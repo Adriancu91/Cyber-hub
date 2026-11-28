@@ -432,3 +432,4 @@
 - 2026-11-28 22:14 — trecere scurtă: nimic nou (os-516 încă netestat, nicio PREDARE nouă); liber.
 - 2026-11-29 00:03 — PREDAREA Cyber-GPU P3h legată (P6-274, proba `--mm-tc-v9`: șase programe `mm_tc_v9`, fiecare pe forma lui); CI verde → **os-517 GATA DE TEST**. os-516 lot 2 TRECE (17 542 simb/s).
 - 2026-11-29 00:18 — trecere scurtă: os-516 lot 6 pe placă 115,9 ms = 26 507 simb/s (record); nimic nou de legat; liber.
+- 2026-11-29 00:48 — trecere scurtă: nicio comandă / PREDARE nouă, CI verde; os-517 (`--mm-tc-v9`) încă nerulat pe placă.

@@ -2088,6 +2088,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-11-29 00:48 — trecere scurtă: nimic nou de legat; se așteaptă rezultatele os-517.
 - rezultat: 2026-11-29 00:18 — trecere scurtă: nimic nou de legat; os-516 lot 6 26 507 simb/s (record); se așteaptă rezultatele os-517.
 - rezultat: 2026-11-28 20:25 — trecere scurtă: nimic nou de legat; se așteaptă rezultatele os-515.
 - rezultat: 2026-11-28 17:50 — trecere scurtă: nimic nou de legat; se așteaptă rezultatele os-513 / os-514.
