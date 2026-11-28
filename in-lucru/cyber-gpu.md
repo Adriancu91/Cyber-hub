@@ -1,1 +1,1 @@
-ocupat · început 2026-11-28 23:13 · sarcina: C-157/C-168 p.3 — comparațiile P5d/P5e/v9 dacă au venit, altfel alegerea pe formă cu v9 în pas (SIMULARE) · estimat gata: 01:15
+liber · terminat 2026-11-29 00:55 · următorul pas: comparațiile os-516 (P5e) / `--mm-tc-v9` (X4, X5) când vin; altfel propunerea treptei de 100 KiB în QMD (v9n 2 → 3 blocuri pe SM, cu predicții)
