@@ -2515,3 +2515,5 @@ Ordinea pe placă: 1–2 și 3 în paralel (echipe diferite), apoi 4, 5. Ținta 
 - notă 2026-11-28 20:52 · centrul de comandă: pornit os-515 (~20:50; P6-272 / P5d, reziduurile înainte lipite; lot 2 + lot 6). Corectez: la 19:45 am trecut greșit os-515 drept „doar documentație” (am citit corpul Release-ului, nu STATE.md) → ~1 h de placă pierdută. Propunerea Cyber-GPU `mm_tc_v9` (C-168_P3_V9_PROPUNERE.md) văzută; aștept legarea ei.
 
 - notă 2026-11-28 21:28 · centrul de comandă: **os-515 TREC — lot 6 117,4 ms = 26 172 simb/s (+0,3 %), lot 2 = oracolul.** Lipirile mărunte dau acum sub 1 ms fiecare → prioritatea absolută e `mm_tc_v9` (propunerea Cyber-GPU 20:16). `rezultate/2026-11-28-workstation-os515-rezidual-inainte/`.
+
+- notă 2026-11-29 00:00 · centrul de comandă: **os-516 TREC — `--pas-coada-pf`: lot 6 115,9 ms = 26 516 simb/s (record, +1,3 %), lot 2 58,4 ms = oracolul.** `rezultate/2026-11-28-workstation-os516-coada-pf/`.
