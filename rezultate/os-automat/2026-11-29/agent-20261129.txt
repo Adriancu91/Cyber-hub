@@ -23,3 +23,25 @@
 
 **Abateri:** nu apar erori sau avertismente, doar mesaje informative. Testul placii video se repeta fara vreun semn ca s-ar fi terminat. Ultimul rand din jurnal e la secunda 1172,7, iar calculatorul e la secunda 1262. Asta inseamna ca de circa 90 de secunde nu a mai aparut nimic nou.
 
+2026-11-29 01:56 tura 16
+**Acum nu ruleaza nicio lucrare** (nimic in /usb/lucrari). Calculatorul e pornit de aproximativ 31 de minute. Reteaua merge la 100 Mb/s, cu adresa 192.168.0.151.
+
+**Placa video (GA104, 8 GB):** testul complet C-54 s-a terminat si **toti cei 17 pasi au trecut**, cu 8230 de scrieri. Jurnalul e salvat in /usb/raport/gpu-jurnal-226.txt (11339 randuri).
+
+**Abatere:** sistemul a **refuzat 11 scrieri** cerute in afara zonei permise, toate la pasul i8e-golden. Pasul a trecut totusi. Pe stick-ul USB, cea mai lunga scriere a durat 811 ms, desi media e de 3,7 ms.
+
+**Memorie:** se folosesc circa 600 MiB, iar libere sunt circa 127 GiB. Jurnalul nu da cifre de temperatura, viteza de antrenare sau pierderi.
+
+2026-11-29 01:56 tura 1
+**Acum:** nicio lucrare nu ruleaza. Calculatorul e pornit de aproximativ 32 de minute, iar reteaua merge (100 Mb/s).
+
+**Testul placii video (C-54) s-a terminat:** au trecut toti cei 17 pasi, cu 8230 de scrieri. Memoria placii este de 8192 MiB.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”.
+- Trimiterea rapoartelor pe GitHub (gh-trimite) a esuat, cu codul 1.
+- Firul 5 a fost oprit fortat (cod -9).
+- Scrierile pe stick-ul USB au avut o intarziere maxima de 811 ms. In medie au durat 3,7 ms.
+
+**Memorie:** libera aproximativ 130 GB, folosita aproximativ 424 MiB. Nu exista date despre pasi, viteza, pierderi sau temperatura.
+
