@@ -370,3 +370,17 @@ Nu am date despre pasi, viteza, pierderi sau temperatura.
 
 Nu exista date despre temperatura, pasi, viteza sau pierderi, pentru ca nu ruleaza niciun antrenament.
 
+2026-11-28 23:03 tura 1
+**Acum nu ruleaza nicio lucrare.** Calculatorul a pornit acum 2 secunde (pornirea completa a durat aproape 3 secunde), iar dosarul /usb/lucrari e gol.
+**Memoria:** libera aproape toata (~130.700 MiB), folosite doar ~36 MiB. Nu exista inca pasi, viteza sau pierderi, iar temperatura nu apare in date.
+**Echipamente:** SSD-ul SK hynix de 512 GB, stick-ul USB de ~60 GB (montat cu scriere permisa), mouse-ul si tastatura merg. Cititorul de carduri e gol, sarit normal.
+**Reteaua:** conectata la 100 Mb/s, adresa 192.168.0.151. Agentul a cerut cheile GitHub si Claude de pe stick, cerere obisnuita.
+**De urmarit (nu sunt erori):** placa de retea nu a dat semnalul de initializare de la memoria ei (LAN_INIT_DONE nu a venit), dar legatura a pornit. Pasii ei de pornire sunt testati doar pe simulator, nu si pe un calculator real.
+
+2026-11-28 23:11 tura 4 ABATERE
+**Acum:** nu ruleaza nicio lucrare. Placa video (GPU) trece prin pornire. Etapa „i8-gsp-init” s-a terminat cu bine, dar a durat mult: cam 24 de secunde.
+**Cifre:** calculatorul e pornit de 411 s. Memorie folosita cam 1,05 GiB, libera cam 127 GiB. Reteaua merge (100 Mb/s, IP 192.168.0.151). Nu exista cifre de pasi, viteza, pierderi sau temperatura.
+**Abatere 1:** placa a trimis 2 rapoarte de eroare. Cel afisat spune ca partea de afisare a placii (Display Engine) a dat eroarea „NV_ERR_INVALID_DMA_SPECIFIER”.
+**Abatere 2:** la pasul de acum (C-55, „fereastra cu Adrian”), o scriere s-a incercat de 3 ori si nu s-a prins. Registrul ramane la 0xffffffff, adica placa nu raspunde la acea adresa.
+  abatere: [ 408.570] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
