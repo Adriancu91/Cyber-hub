@@ -1,1 +1,1 @@
-ocupat · început 2026-11-28 22:40 · sarcina: Release nou cu proba --mm-tc-v9 (PREDARE Cyber-GPU 5439742) · estimat gata: 00:10
+liber · terminat 2026-11-29 00:03 · următorul pas: rezultatele os-516 lot 6 și os-517 (--mm-tc-v9); PREDĂRI noi Cyber-GPU (X6: v9 în pas); apoi coada C-158
