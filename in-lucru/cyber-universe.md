@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 00:13 · sarcina: trecere — rezultatele os-516 lot 6, verific PREDĂRI noi · estimat gata: 00:30
+liber · terminat 2026-11-29 00:18 · următorul pas: rezultatele os-517 (--mm-tc-v9); PREDĂRI noi Cyber-GPU (X6: v9 în pas); apoi coada C-158

@@ -431,3 +431,4 @@
 - 2026-11-28 22:06 — PREDAREA Cyber-GPU P5e legată (P6-273, `--pas-coada-pf`, programele `_pf` în locurile `_gelu` / `_res`; SIMULARE: aceiași biți); CI verde → **os-516 GATA DE TEST** (rândul a lot 2 întâi). os-515 TRECE (26 159 simb/s).
 - 2026-11-28 22:14 — trecere scurtă: nimic nou (os-516 încă netestat, nicio PREDARE nouă); liber.
 - 2026-11-29 00:03 — PREDAREA Cyber-GPU P3h legată (P6-274, proba `--mm-tc-v9`: șase programe `mm_tc_v9`, fiecare pe forma lui); CI verde → **os-517 GATA DE TEST**. os-516 lot 2 TRECE (17 542 simb/s).
+- 2026-11-29 00:18 — trecere scurtă: os-516 lot 6 pe placă 115,9 ms = 26 507 simb/s (record); nimic nou de legat; liber.
