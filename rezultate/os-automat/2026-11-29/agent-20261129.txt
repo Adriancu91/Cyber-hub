@@ -16,3 +16,10 @@
 - **Abateri:** nicio eroare sau avertisment. Jurnalul a tăcut aproximativ 39 de secunde (598,8 → 637,6 s), apoi testul a reluat ciclurile. Ultimul ciclu se oprește la jumătate și nu apare niciun mesaj de final, deci testul pare încă neterminat.
 - **Soneria canalului de lucru:** după scriere se citește 0, dar jurnalul o notează ca „scriere fără recitire”.
 
+2026-11-29 01:45 tura 11
+**Ce ruleaza:** nicio lucrare pornita din /usb/lucrari. In jurnal apare doar testul placii video „C-55 gpu lant: fereastra cu Adrian (P6-42)”. El repeta in bucla aceleasi scrieri in registrele placii video.
+
+**Cifre:** calculatorul e pornit de aproximativ 21 de minute. Memorie libera: circa 127 GiB, folosita: circa 600 MiB. Heap-ul e la 75% (255727 din 340716 KiB). Reteaua merge (100 Mb/s, IP 192.168.0.151, 901 pachete trimise, 1965 primite). Nu exista date despre pasi, viteza, pierderi sau temperatura.
+
+**Abateri:** nu apar erori sau avertismente, doar mesaje informative. Testul placii video se repeta fara vreun semn ca s-ar fi terminat. Ultimul rand din jurnal e la secunda 1172,7, iar calculatorul e la secunda 1262. Asta inseamna ca de circa 90 de secunde nu a mai aparut nimic nou.
+
