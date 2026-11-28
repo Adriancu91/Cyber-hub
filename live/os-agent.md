@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-11-29 01:34 (ceasul OS-ului) · tura 6 · fara abateri noi
+**Actualizat:** 2026-11-29 01:37 (ceasul OS-ului) · tura 7 · fara abateri noi
 
-## Rezumatul lui Claude (2026-11-29 01:34, acum)
+## Rezumatul lui Claude (2026-11-29 01:34; urmatorul la abatere sau la ~10 min)
 - **Ce rulează:** calculatorul e pornit de aproximativ 10,5 minute. Nu e nicio lucrare încărcată. Placa video repetă în buclă testul C-55 („lanțul GPU, fereastra cu Adrian”, P6-42).
 - **Cifre:** pași, viteză, pierderi și temperatură nu apar în date. Memorie liberă: aproximativ 127 GiB; folosită: aproximativ 598 MiB (heap 235 din 341 MiB).
 - **Rețea:** conectată la 100 Mb/s, adresa 192.168.0.151; 497 pachete trimise, 1151 primite.
@@ -15,25 +15,25 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 639.09 s
+pornit de 772.05 s
 $ mem
-memorie: libera 130168 MiB, folosita 612752 KiB (heap 234864 / 340716 KiB)
+memorie: libera 130168 MiB, folosita 612752 KiB (heap 242738 / 340716 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 497, primite 1151
+  pachete trimise 626, primite 1406
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e4000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e4000, RDBAH 00000000, RDH 0000001f, RDT 0000001e, TDH 00000011, TDT 00000011 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e4000, RDBAH 00000000, RDH 0000001e, RDT 0000001d, TDH 00000012, TDT 00000012 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[ 639.040] INFO  gpu: jurnal: bar0 w 0x001700: 0x000010e6 <- 0x0000101f => 0x0000101f
-[ 639.070] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000101f <- 0x0001fff0 => 0x0001fff0
-[ 639.090] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
-[ 639.120] INFO  gpu: jurnal: bar0 w 0xb830a0: 0x00100000 <- 0x00100000 => 0x00100000
-[ 639.150] INFO  gpu: jurnal: bar0 w 0xb830a4: 0x00000000 <- 0x00000000 => 0x00000000
+[ 734.440] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
+[ 734.470] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
+[ 734.490] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x00001b31 => 0x00001b31
+[ 734.520] INFO  gpu: jurnal: bar0 w 0x001700: 0x00001b31 <- 0x0000101f => 0x0000101f
+[ 734.550] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000101f <- 0x0001fff0 => 0x0001fff0
 ```
