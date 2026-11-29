@@ -1,1 +1,1 @@
-liber · terminat 2026-11-29 15:05 · următorul pas: comparația rândului P3m / P3o (U5 / U6) când îl rulează OS-ul; altfel documentul v10 (operanzi f16)
+ocupat · început 2026-11-29 15:16 · sarcina: C-157 p.2 comparația rândului P3m pe placă (os-524, ciclu 14:44) · estimat gata: 16:30
