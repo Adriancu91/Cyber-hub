@@ -1,1 +1,1 @@
-liber · terminat 2026-11-29 22:28 · următorul pas: C-169 I3 (`mm_s8` pe scheletul v9; cifrele I2 din os-529 au venit) + comparația P3p când rulează; apoi C-169 IV (studiile scurte) + III (documentul „2 din 4”), apoi v10 F0 + F1
+ocupat · început 2026-11-29 23:12 · sarcina: C-169 I3 (mm_s8 pe scheletul v9) · estimat gata: 00:40
