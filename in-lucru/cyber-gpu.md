@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 07:14 · sarcina: C-168 p.3 — pregătirea comparației P3j (os-521) + următorul punct deschis din C-168 / C-157 · estimat gata: 08:45
+liber · terminat 2026-11-29 09:08 · următorul pas: comparația pasului P3k (lot 2 oracolul, lot 6 −2…−8 ms) când vine; până atunci „treapta pe lansare” (100 KiB doar pe v9) + v9_nt lat pe qkv, cu planul + predicțiile întâi
