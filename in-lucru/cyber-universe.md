@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 04:13 · sarcina: P6-276 adresa 0 pentru toate v9 în pas (os-517 complet: v9 mai lent) + timpii dX/dW ai v9 în rândurile kt · estimat gata: 05:40
+liber · terminat 2026-11-29 05:00 · următorul pas: CI-ul P6-276 (run 46217823118); treapta 100 KiB / diagnosticul v9 dacă vine PREDARE Cyber-GPU; apoi coada C-158

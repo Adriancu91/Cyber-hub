@@ -435,3 +435,4 @@
 - 2026-11-29 00:48 — trecere scurtă: nicio comandă / PREDARE nouă, CI verde; os-517 (`--mm-tc-v9`) încă nerulat pe placă.
 - 2026-11-29 02:27 — os-517 pe placă: v9 aceiași biți pe toate șase (X4), dar qkv mai lent (v9n_nt 1,135 ms față de v8n 1,006). PREDAREA P3i legată: P6-275 `--pas-v9` (`_nt` lăsat pe v8n); nu încă de testat, aștept comparația Cyber-GPU.
 - 2026-11-29 03:55 — CI P6-275 verde → Release os-519 (`--pas-v9`, qkv rămas pe v8n); LEGAT, nu încă de testat: aștept comparația Cyber-GPU a probei os-517 (dX / dW).
+- 2026-11-29 05:00 — os-517 complet (centrul): niciun v9 mai rapid → os-519 retras; P6-276: `--pas-v9` fără efect (adrese v9 = 0) și timpii dX / dW ai probei v9 în rândurile `kt`; teste locale TREC, CI la coadă.
