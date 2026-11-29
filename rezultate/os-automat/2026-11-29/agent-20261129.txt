@@ -218,3 +218,19 @@ Agentul a citit cheia GitHub si cheia Claude de pe stick, ca de obicei.
 - Dupa etapa „fereastra cu Adrian (P6-42)”, o scriere in placa a fost incercata de 5 ori (adresa 0x110c00), dar nu a avut efect. Placa raspunde mereu cu 0xffffffff, iar etapa pare neterminata.
   abatere: [ 405.180] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
 
+2026-11-29 14:51 tura 1
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de aproximativ 17 minute, iar reteaua merge (100 Mb/s).
+
+**Placa video:** testul a trecut toti cei 17 pasi, cu 4736 scrieri. Placa are 8 GB de memorie.
+
+**Memoria:** liber aproximativ 127 GB, folosit aproximativ 1 GB.
+
+**Pasi, viteza, pierderi, temperatura:** nu apar, pentru ca nu ruleaza nicio invatare.
+
+**Rapoartele:** au fost trimise pe GitHub fara eroare.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri ale placii video care incercau sa iasa din zona permisa, toate la pasul „i8e-golden”. Testul a trecut totusi.
+- Firul 5 s-a oprit fortat (cod -9).
+- O scriere pe stick-ul USB a durat 0,8 secunde, desi in medie dureaza 3,8 milisecunde.
+
