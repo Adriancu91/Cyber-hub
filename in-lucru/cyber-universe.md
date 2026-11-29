@@ -1,1 +1,1 @@
-liber · terminat 2026-11-29 20:42 · următorul pas: rezultatele os-529 (mm_s8, --mm-tc-s8) și os-527; PREDĂRI noi Cyber-GPU (C-169 I3)
+ocupat · început 2026-11-29 21:11 · sarcina: legare PREDARE P3p (C-168, _nt după umplere + dW regula veche) într-un Release · estimat gata: 22:30
