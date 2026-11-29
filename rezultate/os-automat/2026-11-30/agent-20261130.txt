@@ -73,3 +73,10 @@ Abatere mica: la pornirea placii de retea, un semnal de initializare („LAN_INI
 **Pasi, viteza, pierderi, temperatura:** nu exista date, pentru ca nu ruleaza nicio lucrare.
 **Abateri:** niciuna. Jurnalul nu are randuri noi, deci nu sunt erori, avertismente sau teste neterminate.
 
+2026-11-30 01:41 tura 16
+**Ce ruleaza:** testul de antrenare pe placa video (GPU). Calculatorul e pornit de aproximativ 32 de minute. In /usb/lucrari nu e nicio lucrare in asteptare.
+**Antrenare-mini, trecut (verdict 1):** 10 pasi terminati pe placa. Un pas dureaza cam 3,6 ms pe placa si 4,3 ms in total, adica in jur de 17.680 simboluri pe secunda. Cel mai mult timp se duce pe asteptarea rezultatului de la placa (aproximativ 3,6 ms din pas).
+**Pierderi:** rezultatele se potrivesc cu calculul de referinta. Abaterea maxima e de circa 0,0000001 la pierdere, 0,0000088 la greutati si 0,0000006 la norma.
+**Abatere:** testul antrenare-513 are verdict 0. Jurnalul se opreste imediat dupa el (lot de 6 secvente pe pas), deci testul a esuat sau nu s-a terminat inca.
+**Memorie:** aproximativ 126 GiB libera si 1,2 GiB folosita. Heap-ul e ocupat in proportie de 60% (538.427 din 895.096 KiB). Reteaua functioneaza (100 Mb/s, IP 192.168.0.151). Temperatura nu apare in date.
+
