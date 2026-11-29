@@ -71,6 +71,7 @@ Calea spre Windows (estimat, nemăsurat): F1 v7 → ~150 ms; F3 → ~140; F4 →
 Fiecare pas: măsurătoare înainte, schimbare, aceeași măsurătoare după, notă în hub; dacă o dată nouă schimbă diagnosticul, planul se rescrie.
 
 ## 7. Jurnalul analizei
+- 29 nov 13:05 — os-523: dW în fereastră, v9_tn @100k −6 % față de v8n → v9 câștigă pe toate trei formele. Diagnosticul P3l: fără încărcări globale −40 % → frâna F2 rămasă e latența memoriei (alimentarea), nu instrucțiunile de calcul. Direcție: mai multe trepte de preîncărcare / cp.async mai adânc.
 - 29 nov 10:45 — os-522: v9 în pas la 100 KiB → 114,9 ms / 26 726 simb/s (record, ~68 % din Windows), dar câștig doar −1,15 ms (prezis −5…−13). Câștigul lui v9 e mâncat de restul programelor, mai lente la 100 KiB → treapta trebuie aleasă pe fiecare lansare.
 - 29 nov 08:30 — os-521: la 100 KiB memorie comună v9 bate în sfârșit v8r/v8n (qkv −15 %, dX −10 %), aceiași biți. Diagnosticul se schimbă: frâna lui v9 era treapta de memorie (ocupare), nu designul. F2 are acum o cale; dW încă nemăsurat (în afara ferestrei). Fable nu mai e urgent.
 - 29 nov 04:10 — os-517 complet: toate șase variante v9 corecte, toate mai lente decât v8n/v8r (cel mai aproape: v9n_nn dX 0,997 vs 0,948). os-519 (`--pas-v9`) nu merge pe placă. F2 rămâne frâna principală; pasul următor = măsurătoare de diagnostic, nu încă un program.
