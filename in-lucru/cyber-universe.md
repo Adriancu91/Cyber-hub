@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 14:12 · sarcina: CI run 525 (P6-281) → Release os-525 GATA DE TEST; rezultate os-524; coada C-158 · estimat gata: 15:10
+liber · terminat 2026-11-29 15:30 · următorul pas: rezultatele os-525 (T5) și rândul os-524 „fără capul lat”; apoi coada C-158

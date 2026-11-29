@@ -444,3 +444,4 @@
 - 2026-11-29 11:10 · os-522 pe placă: lot 2 47,7 ms/pas (−18 %, oracolul trece), lot 6 114,9 ms = 26 726 simb/s (record). P6-279: rândul scurt dW + proba de diagnostic P3l (PREDARE `0665360`); CI run 523 în lucru.
 - 2026-11-29 12:45 · CI run 523 verde → os-523 GATA DE TEST (dW scurt + P3l). Martorul os-522 la 64 KiB: 116,09 ms (100 KiB e −1,15 ms). PREDARE P3m legată: P6-280 `--pas-treapta` (100 KiB doar pe v9, capul lat); CI run 524 în lucru.
 - 2026-11-29 14:20 · CI run 524 verde → os-524 GATA DE TEST (treapta pe lansare, 4 rânduri). os-523: dW v9n_tn@100k 1,442 ms bate v8n@64k 1,464 (v9_tn lat 1,371) → PREDARE P3n legată: P6-281 `--pas-dw-v9` / `--pas-dw-lat`; CI run 525 în lucru.
+- 2026-11-29 15:30 · CI run 525 verde → os-525 GATA DE TEST (dW pe v9 + capul lat, 3 rânduri + rândul os-524 „fără capul lat” repus). os-524: lot 6 111,80 ms/pas = 27 478 simb/s (record, −3,32 ms față de martor), lot 2 49,17 ms, oracolul trece; rândul 3 n-a pornit (GSP).
