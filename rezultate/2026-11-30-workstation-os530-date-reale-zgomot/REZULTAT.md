@@ -1,0 +1,14 @@
+# 30 nov 01:12 — nucleul os-530, date reale: P3p și martorul `dw-lat`, de câte două ori (zgomotul) — RECORD 28 229 simb/s
+
+- Rulat 30 nov ~01:15–02:05, `ceas 70`, nucleul os-530 (`22db121`), `--date-reale`, lot 6. Sursa: `rezultate/os-automat/2026-11-30/ciclu-auto-20261130-0122/0136/0150…`, `gpu-jurnal-269…`.
+
+| rând | verdict S141 | ms pe pas placă | simb/s |
+|---|---|---|---|
+| (1) P3p | **n-a ajuns la #513:** `antrenare mini pe placa: oprita: memorie insuficienta: 69042176 octeti` (eroare nouă, alta decât E10) | — | — |
+| (2) martor `dw-lat` | ACELEAȘI NUMERE | 109,22 | 28 127 |
+| (3) P3p | ACELEAȘI NUMERE | **108,82** | **28 229** |
+| (4) martor `dw-lat` | (în curs la 01:55) | | |
+
+- **Record nou pe date reale: 108,82 ms = 28 229 simb/s** (≈ 72 % din Windows), cu aceleași numere ca PyTorch în toți cei 10 pași.
+- Toate citirile pe date reale până acum: P3p 108,99 / 108,82; martor 109,46 / 109,22 → P3p e mai rapid cu ~0,4–0,5 ms de fiecare dată; zgomotul dintre porniri ~0,2–0,3 ms pe aceeași variantă.
+- **E11 (nou):** primul rând al pornirii s-a oprit la `antrenare mini` cu „memorie insuficientă” (69 MB). Pentru Cyber Universe.
