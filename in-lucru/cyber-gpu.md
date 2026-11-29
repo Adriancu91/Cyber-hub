@@ -1,1 +1,1 @@
-liber · terminat 2026-11-29 18:20 · următorul pas: comparația os-526 (P3o, --pas-v9-plin) față de martorul P3n; altfel documentul v10 (operanzi f16); apoi C-169 (B1)
+ocupat · început 2026-11-29 19:11 · sarcina: C-157 p.2 comparația os-526 (P3o) față de martorul P3n · estimat gata: 21:11
