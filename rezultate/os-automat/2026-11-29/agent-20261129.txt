@@ -294,3 +294,15 @@ Agentul a citit cheia GitHub si cheia Claude de pe stick, ca de obicei.
 **Memorie si retea:** memoria e libera aproape toata (circa 127 GB liberi, aproximativ 1 GB folosit). Reteaua merge normal: 100 Mb/s, adresa 192.168.0.151.
   abatere: [ 408.110] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
 
+2026-11-29 17:46 tura 7 ABATERE
+Calculatorul merge de vreo 12 minute. Nu ruleaza nicio lucrare de antrenare, deci nu exista pasi, viteza sau pierderi. Nici temperatura nu apare in date.
+
+Placa video a trecut de pornire: procesorul ei intern (GSP) a raspuns „gata, fara eroare”, dar dupa o asteptare lunga de aproape 25 de secunde.
+
+**Abatere:** la pornire, placa a raportat de doua ori o eroare de la partea care se ocupa de ecran: „NV_ERR_INVALID_DMA_SPECIFIER”, adica o adresa de memorie gresita.
+
+**Abatere:** acum ruleaza testul de placa video „C-55, fereastra cu Adrian”. O scriere repetata de 5 ori nu prinde: se trimite 0, dar valoarea ramane 0xffffffff. Testul nu are inca un rezultat final.
+
+Memorie: libere circa 126 GB, folosite circa 1,2 GB. Reteaua merge (100 Mb/s, adresa 192.168.0.151).
+  abatere: [ 728.080] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
