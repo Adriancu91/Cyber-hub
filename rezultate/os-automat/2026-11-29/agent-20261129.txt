@@ -148,3 +148,23 @@ Temperatura nu apare in date.
 
 **Altele:** rapoartele au fost trimise pe GitHub fara erori. Jurnalul complet este in /usb/raport/gpu-jurnal-232.txt.
 
+2026-11-29 12:13 tura 1
+**Acum nu ruleaza nicio lucrare.** In /usb/lucrari nu e nicio fisa, deci nu exista pasi, viteza sau pierderi de raportat. Calculatorul a pornit acum 2 secunde (pornirea a durat in total ~2,9 s). Temperatura nu apare in date.
+
+**Memorie:** aproape toata e libera, ~130.700 MiB (circa 128 GB). Sistemul foloseste doar ~36 MB.
+
+**Retea:** merge, cu adresa 192.168.0.151, dar legatura e doar la 100 Mb/s. Placa de retea a semnalat ca un pas de initializare („LAN_INIT_DONE”) nu s-a terminat, desi conexiunea functioneaza. Pasii pentru acest tip de placa sunt testati doar pe model, nu pe hardware real.
+
+**Discuri:** SSD-ul NVMe de 512 GB e detectat, iar stick-ul USB e montat cu scriere permisa. Cititorul de carduri e gol si a fost sarit (nu e o eroare). Agentul si gh-ia au cerut cheile de pe stick (github.token, claude.cheie).
+
+2026-11-29 12:25 tura 6
+**Acum:** nicio lucrare de antrenare nu ruleaza (lista din /usb/lucrari e goala). Calculatorul e pornit de aproximativ 11 minute (656 s).
+
+**Jurnal:** placa video ruleaza testul „C-55 gpu lant” (nota: „fereastra cu Adrian, P6-42”). Acelasi ciclu de scrieri se repeta cam de doua ori pe secunda. Toate randurile sunt informative, fara erori sau avertismente. Scrierea la „sonerie” nu e verificata prin recitire, iar jurnalul spune ca asa e facuta.
+
+**Memorie:** liberi circa 127 GB, folositi circa 600 MB. Din zona de lucru a sistemului sunt ocupati 254 din 340 MB.
+
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151, 464 de pachete trimise si 1015 primite.
+
+Nu exista date despre pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza nicio lucrare.
+
