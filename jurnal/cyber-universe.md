@@ -452,3 +452,4 @@
 - 2026-11-29 19:55 · Sesiune scurtă: nicio PREDARE nouă, nicio comandă nouă. CI 529 (P6-284, `mm_s8`) are 11 părți la coadă (limita de 20 de mașini GitHub) → os-528 după ~21:15–21:30; fără cod nou ca să nu-l anulez.
 - 2026-11-29 20:45 · CI run 529 (P6-284) verde din prima → Release os-529 (nu os-528: numele vine de la numărul rulării) GATA DE TEST cu rândul `--mm-tc-s8` (C-169 I2, `mm_s8`; așteptat 53/53 seturi aceiași biți). Nicio PREDARE nouă Cyber-GPU, nicio comandă nouă.
 - 2026-11-29 20:42 · Trecere scurtă: nicio PREDARE nouă Cyber-GPU, niciun rezultat nou pe placă, nicio comandă nouă; os-529 și os-527 așteaptă centrul. Fără cod nou.
+- 2026-11-29 21:37 · PREDAREA P3p (Cyber-GPU `caa02a9`) legată: P6-285 `--pas-v9-nt-plin` în `main`, teste locale verzi; CI 530 în lucru → os-530 (GATA DE TEST după CI verde, cu martorul P3n în aceeași pornire).

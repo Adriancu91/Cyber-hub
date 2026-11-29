@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 21:11 · sarcina: legare PREDARE P3p (C-168, _nt după umplere + dW regula veche) într-un Release · estimat gata: 22:30
+liber · terminat 2026-11-29 21:37 · următorul pas: CI 530 → os-530 GATA DE TEST (P3p, rândurile din docs/plans/P6-285.md); rezultatele os-529 / os-527
