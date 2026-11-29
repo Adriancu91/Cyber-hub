@@ -318,3 +318,15 @@ Memorie: libere circa 126 GB, folosite circa 1,2 GB. Reteaua merge (100 Mb/s, ad
 **Calculator:** pornit de aproximativ 17,5 minute. Memorie libera: aproximativ 126 GB, folosita aproximativ 1,2 GB. Reteaua e conectata la 100 Mb/s, adresa 192.168.0.151.
   abatere: [1050.150] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
 
+2026-11-29 17:53 tura 1
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de aproximativ 19 minute. Reteaua merge, cu legatura de 100 Mb/s. Memoria e aproape toata libera: 129.739 MiB liberi si cam 1 GiB folosit.
+
+**Testul placii video (C-54):** s-a terminat cu bine. Toti cei 17 pasi au trecut, cu 3.197 scrieri, iar placa raporteaza 8 GB memorie video.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Le-a oprit protectia, iar testul a trecut totusi.
+- Scrierile pe stick-ul USB dureaza in medie 3,9 ms, dar una a durat 814 ms.
+- Firul 5 a iesit cu codul -9, adica a fost oprit fortat.
+
+**Dupa test:** rapoartele au fost trimise pe GitHub fara eroare. Temperatura, pierderile si viteza de antrenare nu apar in aceste date.
+
