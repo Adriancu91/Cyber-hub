@@ -69,3 +69,14 @@ Agentul și gh-ia au cerut acces la fișierele cu cheile (GitHub și Claude).
 
 **Abateri:** nu sunt erori sau avertismente, toate randurile sunt informative. Testul de pe placa video pare sa se repete fara sa ajunga la un rezultat sau la un sfarsit.
 
+2026-11-29 07:36 tura 11
+**Ce ruleaza:** nicio lucrare in /usb/lucrari. Calculatorul e pornit de aproximativ 21 de minute (1278 s), deci nu exista pasi, viteza sau pierderi de raportat.
+
+**Memorie:** liber aproximativ 127 GiB, folosit aproximativ 598 MiB. Zona de lucru (heap) e plina in proportie de 75% (255650 din 340716 KiB).
+
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151. 880 de pachete trimise, 2080 primite.
+
+**Placa video:** jurnalul arata acelasi ciclu de scrieri repetat la fiecare aproximativ 0,4 secunde, notat „C-55 gpu lant: fereastra cu Adrian (P6-42)”. Scrierea in „soneria canalului de lucru” se citeste inapoi ca 0, dar jurnalul o marcheaza ca scriere fara recitire. Ciclul pare sa se invarta pe loc, fara rezultat vizibil.
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Temperatura nu apare in date.
+
