@@ -21,3 +21,5 @@ Ce ar urca cel mai mult cifra: un client-pilot plătitor; demonstrația la ≥ 1
 
 
 Proiecție orientativă (1 nov): 150+ simb/s + primul calcul pe placă → ~400–800k €; Kronos pe GPU în OS → ~0,5–1 mil. €; Kronos-Cod funcțional + primul client-pilot → ~0,8–1,5 mil. €. Cel mai mare salt îl dă un client sau un produs clar, nu un test tehnic.
+
+| 2026-11-29 dimineața | record lot 6 26 726 simb/s (~68 % din Windows); înmulțirea nouă v9 bate v8r la 100 KiB (qkv −15 %, dX −10 %) | evaluarea neschimbată (~1,0–1,7 mil. €) |
