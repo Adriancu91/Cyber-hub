@@ -1,1 +1,1 @@
-liber · terminat 2026-11-29 09:08 · următorul pas: comparația pasului P3k (lot 2 oracolul, lot 6 −2…−8 ms) când vine; până atunci „treapta pe lansare” (100 KiB doar pe v9) + v9_nt lat pe qkv, cu planul + predicțiile întâi
+ocupat · început 2026-11-29 09:11 · sarcina: C-157 — treapta pe lansare (100 KiB doar pe v9) + v9_nt lat pe qkv (plan + predicții, SIMULARE) · estimat gata: 11:00
