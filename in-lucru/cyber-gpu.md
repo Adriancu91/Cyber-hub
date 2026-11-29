@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 17:13 · sarcina: comparația os-525 (ciclurile 15:59–16:11: --pas-dw-lat / --pas-dw-v9 / martorul P3m) · estimat gata: 18:45
+liber · terminat 2026-11-29 18:20 · următorul pas: comparația os-526 (P3o, --pas-v9-plin) față de martorul P3n; altfel documentul v10 (operanzi f16); apoi C-169 (B1)
