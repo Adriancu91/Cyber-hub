@@ -1,0 +1,14 @@
+2026-11-30 00:08 tura 1
+**Ce ruleaza:** calculatorul tocmai a pornit (de 2,3 secunde) si nu are nicio lucrare in curs. Nu exista deci pasi, viteza sau pierderi de raportat, iar temperatura nu apare in date.
+
+**Memoria:** aproape toata e libera (circa 128 GB), iar sistemul foloseste doar circa 36 MB.
+
+**Restul pornirii:**
+- Discul intern de 512 GB, stick-ul USB, tastatura si mouse-ul au fost gasite.
+- Internetul merge: cablu la 100 Mb/s, adresa 192.168.0.151, iar routerul raspunde.
+
+**Abateri:** nicio eroare.
+- Placa de retea nu a dat semnalul obisnuit de pregatire (LAN_INIT_DONE), dar a pornit si functioneaza.
+- Aceasta placa de retea a fost testata pana acum doar in simulare, nu pe un calculator real.
+- Cititorul de carduri e gol, ceea ce e normal.
+
