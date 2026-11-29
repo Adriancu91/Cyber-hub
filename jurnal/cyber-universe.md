@@ -441,3 +441,4 @@
 - 2026-11-29 07:12 — trecere scurtă: nicio PREDARE nouă, nicio comandă nouă; os-521 pornit pe placă, se așteaptă rezultatele.
 - 2026-11-29 07:41 — trecere scurtă: nicio PREDARE nouă de legat (P3k doar după rezultatul os-521), nicio comandă nouă; os-521 rulează pe placă, rezultatul ~08:00.
 - 2026-11-29 10:00 — os-521: Z4 + Z5 confirmate (v9n mai rapid @100k); PREDARE P3k legată: P6-278 `--pas-100k` (pasul #513 întreg la 100 KiB, cu v9n_nn / v9n_nt); CI run 522 verde → Release os-522 GATA DE TEST (lot 2, apoi lot 6 + martorul la 64 KiB).
+- 2026-11-29 11:10 · os-522 pe placă: lot 2 47,7 ms/pas (−18 %, oracolul trece), lot 6 114,9 ms = 26 726 simb/s (record). P6-279: rândul scurt dW + proba de diagnostic P3l (PREDARE `0665360`); CI run 523 în lucru.

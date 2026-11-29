@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 10:12 · sarcina: rezultatele os-522, rândul scurt dW, PREDARE P3l (--mm-tc-diag) → Release nou · estimat gata: 11:50
+liber · terminat 2026-11-29 11:10 · următorul pas: CI run 523 (P6-279) → Release os-523 GATA DE TEST cu rândurile (1) dW scurt și (2) --mm-tc-diag; apoi rezultatele os-522 (martorul la 64 KiB) și coada C-158
