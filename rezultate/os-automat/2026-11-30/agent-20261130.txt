@@ -28,3 +28,14 @@
 **Temperatura:** nu apare in date.
 **Abateri:** niciuna. Nu sunt randuri noi in jurnal, deci nicio eroare, niciun avertisment si niciun test neterminat.
 
+2026-11-30 00:42 tura 16
+**Ce ruleaza:** testul de antrenare pe placa video. Calculatorul e pornit de aproximativ 32 de minute, iar fisierul cu lucrari (/usb/lucrari) e gol.
+
+**Antrenare-mini:** a trecut (verdict 1). Placa a terminat 10 pasi, cam 3,6 ms pe pas, iar cu tot cu urcari si citiri ies circa 4,3 ms pe pas. Viteza este de aproximativ 17.700 simboluri pe secunda. Aproape tot timpul pasului se duce pe asteptarea placii.
+
+**Comparatia cu oracolul:** pierderea difera cu cel mult 0,0000001, greutatile cu cel mult 0,0000088, iar norma cu cel mult 0,0000006. Sunt diferente foarte mici.
+
+**Antrenare-513:** apare cu verdict 0, adica nereusit sau inca neterminat (lot de 6 secvente pe pas). Jurnalul se opreste aici, deci nu se stie inca rezultatul final.
+
+**Memorie si retea:** memoria e libera aproape toata (circa 126 GiB liberi, aproximativ 1,3 GiB folositi). Reteaua are legatura la 100 Mb/s. Temperatura nu apare in date. Nu sunt erori sau avertismente in jurnal.
+
