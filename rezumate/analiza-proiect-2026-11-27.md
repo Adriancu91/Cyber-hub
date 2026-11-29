@@ -71,6 +71,7 @@ Calea spre Windows (estimat, nemăsurat): F1 v7 → ~150 ms; F3 → ~140; F4 →
 Fiecare pas: măsurătoare înainte, schimbare, aceeași măsurătoare după, notă în hub; dacă o dată nouă schimbă diagnosticul, planul se rescrie.
 
 ## 7. Jurnalul analizei
+- 29 nov 04:10 — os-517 complet: toate șase variante v9 corecte, toate mai lente decât v8n/v8r (cel mai aproape: v9n_nn dX 0,997 vs 0,948). os-519 (`--pas-v9`) nu merge pe placă. F2 rămâne frâna principală; pasul următor = măsurătoare de diagnostic, nu încă un program.
 - 29 nov 02:40 — os-517: `mm_tc_v9` corect, dar mai lent (dX 1,166 vs 0,934 ms) → ipoteza „instrucțiunile întregi sunt frâna” nu se confirmă pe placă. F2 rămâne deschisă cu diagnostic neclar; e locul unde un model mai puternic (Fable) poate ajuta la proiectare — de propus lui Adrian dimineață.
 - 29 nov 00:00 — os-516: citirile cozii înainte −1,1 ms → 26 516 simb/s (67 % din Windows).
 - 28 nov 21:28 — os-515: 26 172 simb/s (67 % din Windows). F4 practic epuizată (lipirile dau < 1 ms). Cyber-GPU a numărat pe listări: v8n/v8r fac ~16 `hmma` și ~230–240 de instrucțiuni întregi/copii pe felie K → cauza plafonului F2; propunerea `mm_tc_v9` le taie.
