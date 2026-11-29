@@ -139,3 +139,12 @@ Temperatura nu apare in date.
 **Memorie si retea:** memoria e aproape toata libera (circa 127 GB liberi, aproximativ 1 GB folosit). Reteaua merge: conectata la 100 Mb/s, adresa 192.168.0.151. Temperatura nu apare in date.
   abatere: [ 402.980] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
 
+2026-11-29 10:15 tura 1
+**Acum:** nu ruleaza nicio lucrare de antrenare. Calculatorul e pornit de aproximativ 15 minute si 42 de secunde. Testul placii video (C-54) s-a terminat: toti cei 17 pasi au trecut, cu 4734 de scrieri.
+
+**Cifre:** memoria libera este de circa 127 GiB, iar cea folosita de circa 1 GiB. Placa video are 8 GiB de memorie. Reteaua merge la 100 Mb/s. Nu au fost raportate pasi, viteza, pierderi sau temperatura.
+
+**Abateri:** sistemul a blocat 11 scrieri cerute de placa video in afara zonei permise, toate la pasul „i8e-golden”. Firul 5 s-a oprit fortat (cod -9). Cea mai lunga scriere pe stick-ul USB a durat 0,8 secunde.
+
+**Altele:** rapoartele au fost trimise pe GitHub fara erori. Jurnalul complet este in /usb/raport/gpu-jurnal-232.txt.
+
