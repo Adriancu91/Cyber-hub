@@ -12,3 +12,12 @@
 - Aceasta placa de retea a fost testata pana acum doar in simulare, nu pe un calculator real.
 - Cititorul de carduri e gol, ceea ce e normal.
 
+2026-11-30 00:20 tura 6
+**Acum nu ruleaza nicio lucrare.** Folderul de lucrari e gol, deci nu exista pasi, viteza sau pierderi de raportat. Calculatorul e pornit de circa 11 minute.
+
+**Memoria:** libera aproximativ 127 GB, folosita circa 926 MB. Zona de lucru interna (heap) e plina in proportie de 96% (622.135 din 648.040 KiB), aproape de limita.
+
+**Reteaua:** e conectata la 100 Mb/s, adresa 192.168.0.151, 488 de pachete trimise si 1.016 primite.
+
+**Altele:** temperatura nu apare in date, iar in jurnal nu sunt randuri noi, deci nicio eroare sau avertisment.
+
