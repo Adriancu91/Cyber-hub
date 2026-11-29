@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 20:42 · sarcina: trecere scurtă C-158 (PREDĂRI / rezultate os-529, os-527) · estimat gata: 21:02
+liber · terminat 2026-11-29 20:42 · următorul pas: rezultatele os-529 (mm_s8, --mm-tc-s8) și os-527; PREDĂRI noi Cyber-GPU (C-169 I3)
