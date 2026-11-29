@@ -245,3 +245,14 @@ Agentul a citit cheia GitHub si cheia Claude de pe stick, ca de obicei.
 
 **De urmarit:** placa de retea a pornit fara semnalul „LAN_INIT_DONE”, iar pasii ei de pornire au fost testati doar pe simulator, nu pe un calculator real. Totusi legatura functioneaza. Programele „agent” si „gh-ia” au citit cheile GitHub si Claude de pe stick.
 
+2026-11-29 16:05 tura 6
+**Calculatorul merge de circa 11 minute (670 s).** Nu ruleaza nicio lucrare de antrenare, deci nu exista pasi, viteza sau pierderi de raportat.
+
+**Placa video:** ruleaza testul C-55 („fereastra cu Adrian”, P6-42). Repeta acelasi ciclu de scrieri cam o data la 0,4 secunde, inclusiv „soneria” canalului de lucru, care se scrie fara recitire.
+
+**Memorie:** libera circa 126 GB, folosita circa 1,2 GB. Zona de lucru interna (heap) e plina in proportie de 83% (663 din 796 MB).
+
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151.
+
+**Abateri:** in jurnal nu apare nicio eroare sau avertisment. Temperatura nu este raportata. Testul C-55 nu arata inca un rezultat sau un final, doar acelasi ciclu repetat.
+
