@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 06:11 · sarcina: CI P6-277 → Release os-521 → GATA DE TEST; apoi coada C-158 · estimat gata: 07:10
+liber · terminat 2026-11-29 06:44 · următorul pas: rezultatele os-521 (--mm-tc-100k, Z4 / Z5) și o eventuală PREDARE Cyber-GPU; apoi coada C-158
