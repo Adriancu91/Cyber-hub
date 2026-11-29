@@ -337,3 +337,9 @@ Discuri: SSD-ul intern de 512 GB si stick-ul USB de 30 GB sunt montate. Cititoru
 Retea: conectata prin cablu la 100 Mb/s, cu adresa 192.168.0.151, iar routerul raspunde.
 Abatere mica: la pornirea placii de retea lipseste un semnal de confirmare (LAN_INIT_DONE), iar pasii pentru acest tip de placa sunt testati doar pe model, nu pe calculatorul real. Totusi reteaua functioneaza si nu apare nicio eroare.
 
+2026-11-29 21:25 tura 6
+**Ce ruleaza:** nicio lucrare pornita. In jurnal apar doar scrieri de test pe placa video (GPU), aceeasi secventa repetata in bucla, cu nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+**Cifre:** pornit de ~11 minute (657 s). Memorie libera ~127 GiB, folosita ~598 MiB, din care zona de lucru 255 / 341 MiB (~75%). Pasi, viteza, pierderi si temperatura nu apar in date.
+**Retea:** conectata la 100 Mb/s, IP 192.168.0.151, 548 pachete trimise si 1236 primite.
+**Abateri:** nicio eroare si niciun avertisment, doar mesaje informative. Testul GPU nu are niciun mesaj de final sau rezultat. Ultimul rand din jurnal e de la 600 s, deci de aproape un minut nu a mai aparut nimic nou.
+
