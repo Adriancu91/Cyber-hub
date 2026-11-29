@@ -387,3 +387,18 @@ Abateri: placa de rețea a raportat că un semnal de inițializare („LAN_INIT_
 - **Memorie si retea:** memorie libera 129795 MiB, folosita circa 970 MiB. Reteaua merge la 100 Mb/s.
 - **Lipsesc din date:** pasi, viteza, pierderi si temperatura.
 
+2026-11-29 23:24 tura 1
+Calculatorul tocmai a pornit (de 2,3 secunde) și **nu rulează nicio lucrare**: lista din /usb/lucrari e goală, deci nu există pași, viteză sau pierderi de raportat.
+Memorie: aproape toată liberă (~130 GB), sistemul folosește doar ~35 MB. Temperatura nu apare în date.
+Discuri găsite: SSD-ul intern de 512 GB și stick-ul USB (montat la /usb, cu scriere permisă). Cititorul de carduri e gol, ceea ce nu e o eroare.
+Rețea: conectată la 100 Mb/s, adresa 192.168.0.151, trafic minim (7 pachete trimise, 6 primite).
+De urmărit: placa de rețea nu a primit semnalul „gata de pornire” (LAN_INIT_DONE), dar funcționează. Pașii ei de pornire au fost testați doar pe simulator, nu pe calculator real.
+Programele „agent” și „gh-ia” au cerut acces la fișierele cu cheia GitHub și cheia Claude de pe stick.
+
+2026-11-29 23:35 tura 6
+**Acum:** a pornit testul nr. 3 pe placa video (I9 c135, include mini-antrenare). Randul din jurnal e taiat, deci nu se vad toate partile testului. Inca nu exista pasi, viteza, pierderi sau temperatura raportate.
+**Inainte:** verificarea placii video (C-54) a trecut la toti cei 17 pasi, cu 4736 scrieri. Rapoartele au fost trimise pe GitHub fara eroare.
+**Abatere:** la pasul „i8e-golden” sistemul a blocat 11 scrieri cerute in afara zonei permise. Protectia a functionat, iar lantul a trecut. Pe stick-ul USB, cea mai lunga scriere a durat 811 ms (media e 4 ms).
+**Memorie:** libera aproximativ 129600 MiB, folosita aproximativ 1165 MiB. Calculatorul e pornit de aproximativ 10,7 minute. Reteaua merge la 100 Mb/s (IP 192.168.0.151).
+**De urmarit:** comanda „lucrare stare” nu s-a terminat in 10 secunde. Lista lucrarilor apare goala („niciuna”).
+
