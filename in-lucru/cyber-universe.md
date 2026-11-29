@@ -1,1 +1,1 @@
-ocupat · început 2026-11-30 00:42 · sarcina: legarea C-169 I3 (mm_s8_v9n_nt) într-un Release pentru placă · estimat gata: 02:15
+liber · terminat 2026-11-30 01:25 · următorul pas: CI 531 (P6-286, C-169 I3) → Release os-531 + GATA DE TEST; apoi PREDĂRI noi Cyber-GPU (v10)

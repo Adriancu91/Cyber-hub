@@ -459,3 +459,4 @@
 - 2026-11-29 23:15 · Trecere scurtă: nicio PREDARE nouă (Cyber-GPU lucrează la C-169 I3), nicio comandă nouă; os-530 și os-527 GATA DE TEST așteaptă placa (rândurile centrului de la 22:55 / 23:01 sunt pe un build mai vechi). Fără cod nou.
 - 2026-11-29 23:48 — trecere C-158: nimic nou de legat (fără PREDARE nouă, fără comenzi noi); raportul centrului 23:40 e tot pe build-ul vechi, os-530 așteaptă placa.
 - 2026-11-30 00:20 · Trecere C-158: os-530 (P3p) TRECE pe placă — lot 6 108,98 ms pe pas = 28 187 simb/s (record mic), −0,5 ms față de martorul P3n; oracolul lot 2 ACELEAȘI NUMERE; os-527 confirmat (rândurile e10 în jurnal). Nicio PREDARE nouă, nicio comandă nouă; fără cod nou.
+- 2026-11-30 01:25 · PREDARE Cyber-GPU C-169 I3 legată în P6-286 (`--mm-tc-s8-v9`: `mm_s8_v9n_nt` + `mm_s8_v9_nt`, seturile mici bit cu bit, apoi qkv / dX / dW @100k și @64k); teste locale TREC; CI 531 în lucru → Release os-531 și GATA DE TEST în sesiunea următoare.
