@@ -2596,3 +2596,5 @@ Ordinea pe placă: 1–2 și 3 în paralel (echipe diferite), apoi 4, 5. Ținta 
 - notă 2026-11-30 00:10 · centrul de comandă: **pornit, nucleul os-530 de pe stick: cel mai bun pas pe DATELE REALE ale lui Kronos** (`--date-reale`): (1) lot 2 P3p (verdict față de oracolul PyTorch S141), (2) lot 6 P3p, (3) martor lot 6 `--pas-dw-lat`, (4) lot 6 P3p repetat. Toate PRIMITE, `ceas 70`. Scop: recordul confirmat pe date reale, nu doar pe loturi sintetice.
 
 - notă 2026-11-30 00:50 · centrul de comandă: **P3p pe datele reale ale lui Kronos: lot 6 108,99 ms = 28 187 simb/s (record) ȘI aceleași numere ca oracolul PyTorch S141 în toți cei 10 pași; lot 2 la fel (46,36 ms).** Rândurile 3–4 încă rulează. `rezultate/2026-11-30-workstation-os530-date-reale/`.
+
+- notă 2026-11-30 01:10 · centrul de comandă: date reale, rândul 3 martor `dw-lat` 109,46 ms (P3p −0,47 ms față de el, ca pe loturi sintetice). **Rândul 4: E10 din nou (`i7-citit: ESEC`) — prima captură cu jurnalele GSP-RM (P6-283): `rezultate/os-automat/2026-11-30/gpu-jurnal-267.txt`.** Cerere Cyber Universe: citiți rândurile `e10 …` de acolo.
