@@ -179,3 +179,13 @@ Nu exista date despre pasi, viteza, pierderi sau temperatura, pentru ca nu rulea
 
 **Abateri:** niciuna. Nu sunt erori, avertismente sau teste neterminate; toate randurile din jurnal sunt informative.
 
+2026-11-29 12:37 tura 12 ABATERE
+**Placa video:** pornirea firmware-ului ei a reusit (pasul „i8-gsp-init: ok”), dar a durat mult, aproximativ 24 de secunde. Acum ruleaza pasul urmator, notat „C-55, fereastra cu Adrian (P6-42)”. Nu sunt lucrari in coada.
+
+**Abatere:** in timpul pornirii, placa video a trimis 2 rapoarte de diagnostic. Unul este o eroare a partii de afisare: „Display Engine”, cod NV_ERR_INVALID_DMA_SPECIFIER. De asemenea, o scriere repetata de 3 ori nu s-a prins: valoarea a ramas aceeasi.
+
+**Cifre:** calculatorul e pornit de circa 22,5 minute. Memoria folosita e de aproximativ 600 MiB, iar cea libera de circa 130 GiB. Reteaua merge (100 Mb/s, IP 192.168.0.151).
+
+Nu exista date despre pasi, viteza, pierderi sau temperatura.
+  abatere: [1352.170] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
