@@ -71,6 +71,7 @@ Calea spre Windows (estimat, nemăsurat): F1 v7 → ~150 ms; F3 → ~140; F4 →
 Fiecare pas: măsurătoare înainte, schimbare, aceeași măsurătoare după, notă în hub; dacă o dată nouă schimbă diagnosticul, planul se rescrie.
 
 ## 7. Jurnalul analizei
+- 29 nov 17:10 — Adrian a aprobat C-169 „calcul propriu” (`idei/2026-11-29-centru-calcul-propriu.md`): scara octeților 4 → 2 → 1 (int8) → ~0,5 (2 din 4). Socoteală: înmulțirile ~70 % din pas → viteza brută realistă ×1,2–2 față de Windows; ×3 doar la timpul până la aceeași notă, cu Kronos v2. Pus în coadă, în spatele lui C-168.
 - 29 nov 16:40 — os-525: dW pe v9 cu capul lat → lot 6 109,0 ms / 28 175 simb/s (record, ~72 % din Windows). Toate trei formele lotului 6 sunt acum pe v9. E10 nou: al doilea rând de antrenare dintr-o pornire pică la pornirea plăcii (de două ori la rând).
 - 29 nov 15:20 — os-524: treapta pe lansare → lot 6 111,8 ms / 27 478 simb/s (record, ~70 % din Windows). Câștigul lui v9 se vede acum întreg. Rămân: dW pe v9 (os-525) și alimentarea din memorie (diag P3l).
 - 29 nov 13:05 — os-523: dW în fereastră, v9_tn @100k −6 % față de v8n → v9 câștigă pe toate trei formele. Diagnosticul P3l: fără încărcări globale −40 % → frâna F2 rămasă e latența memoriei (alimentarea), nu instrucțiunile de calcul. Direcție: mai multe trepte de preîncărcare / cp.async mai adânc.
