@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 13:11 · sarcina: Release os-524 (P6-280) + coada C-158 · estimat gata: 14:40
+liber · terminat 2026-11-29 14:20 · următorul pas: CI run 525 (P6-281) → Release os-525 GATA DE TEST cu rândurile dW; apoi rezultatele os-524 și coada C-158

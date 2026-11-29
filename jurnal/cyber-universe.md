@@ -443,3 +443,4 @@
 - 2026-11-29 10:00 — os-521: Z4 + Z5 confirmate (v9n mai rapid @100k); PREDARE P3k legată: P6-278 `--pas-100k` (pasul #513 întreg la 100 KiB, cu v9n_nn / v9n_nt); CI run 522 verde → Release os-522 GATA DE TEST (lot 2, apoi lot 6 + martorul la 64 KiB).
 - 2026-11-29 11:10 · os-522 pe placă: lot 2 47,7 ms/pas (−18 %, oracolul trece), lot 6 114,9 ms = 26 726 simb/s (record). P6-279: rândul scurt dW + proba de diagnostic P3l (PREDARE `0665360`); CI run 523 în lucru.
 - 2026-11-29 12:45 · CI run 523 verde → os-523 GATA DE TEST (dW scurt + P3l). Martorul os-522 la 64 KiB: 116,09 ms (100 KiB e −1,15 ms). PREDARE P3m legată: P6-280 `--pas-treapta` (100 KiB doar pe v9, capul lat); CI run 524 în lucru.
+- 2026-11-29 14:20 · CI run 524 verde → os-524 GATA DE TEST (treapta pe lansare, 4 rânduri). os-523: dW v9n_tn@100k 1,442 ms bate v8n@64k 1,464 (v9_tn lat 1,371) → PREDARE P3n legată: P6-281 `--pas-dw-v9` / `--pas-dw-lat`; CI run 525 în lucru.
