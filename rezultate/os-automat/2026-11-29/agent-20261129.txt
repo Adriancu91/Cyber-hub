@@ -402,3 +402,15 @@ Programele „agent” și „gh-ia” au cerut acces la fișierele cu cheia Git
 **Memorie:** libera aproximativ 129600 MiB, folosita aproximativ 1165 MiB. Calculatorul e pornit de aproximativ 10,7 minute. Reteaua merge la 100 Mb/s (IP 192.168.0.151).
 **De urmarit:** comanda „lucrare stare” nu s-a terminat in 10 secunde. Lista lucrarilor apare goala („niciuna”).
 
+2026-11-29 23:46 tura 1
+**Acum:** nu ruleaza nicio lucrare (nicio fisa in /usb/lucrari). Calculatorul e pornit de circa 21 de minute, are reteaua conectata (100 Mb/s) si memoria libera e de aproximativ 127 GiB, din care sunt folositi doar circa 1 GiB.
+
+**Testul placii video (C-54):** s-a terminat si toti cei 17 pasi au trecut, cu 4736 scrieri. Raportul este in /usb/raport/gpu-jurnal-262.txt si a fost trimis cu succes pe GitHub.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Protectia a functionat, dar e de urmarit.
+- Firul 5 a fost oprit fortat (cod -9).
+- Pe stick-ul USB, cea mai lunga scriere a durat 814 ms, desi media este de 3.9 ms.
+
+Lipsesc din date pasii, viteza, pierderile si temperatura.
+
