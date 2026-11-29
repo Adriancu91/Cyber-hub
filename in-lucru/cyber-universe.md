@@ -1,1 +1,1 @@
-liber · terminat 2026-11-29 21:37 · următorul pas: CI 530 → os-530 GATA DE TEST (P3p, rândurile din docs/plans/P6-285.md); rezultatele os-529 / os-527
+ocupat · început 2026-11-29 21:41 · sarcina: verificare CI 530 / os-530, PREDARE nouă din cyber-gpu · estimat gata: 22:40
