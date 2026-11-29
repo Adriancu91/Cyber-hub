@@ -268,3 +268,29 @@ Agentul a citit cheia GitHub si cheia Claude de pe stick, ca de obicei.
 
 **Memorie:** aproximativ 1 GB folosit, aproximativ 127 GB liberi. Temperatura nu apare in date. Reteaua merge (100 Mb/s).
 
+2026-11-29 17:33 tura 1
+**Ce ruleaza:** calculatorul a pornit acum 2,3 secunde, iar pornirea a durat 2,9 secunde. Nu ruleaza nicio lucrare, folderul /usb/lucrari e gol. Pasi, viteza si pierderi nu exista, iar temperatura nu e raportata.
+
+**Memoria:** libera aproape toata (130.730 MiB). Sistemul foloseste doar ~36 MB.
+
+**Discuri si USB:** gasite SSD-ul SK hynix de 512 GB si stick-ul USB de 30 GB (merge si scrierea), plus mouse si tastatura. Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
+
+**Internet:** placa de retea are legatura la 100 Mb/s. A primit adresa 192.168.0.151, iar routerul raspunde.
+
+**De urmarit:**
+- La pornirea placii de retea lipseste semnalul de final de initializare (LAN_INIT_DONE), desi reteaua merge.
+- Pasii pentru acest tip de placa au fost testati doar pe simulator, nu pe calculatorul real.
+- Agentul si gh-ia au cerut acces la cheia GitHub si la cheia Claude de pe stick.
+
+2026-11-29 17:41 tura 4 ABATERE
+**Acum:** nu ruleaza nicio lucrare de antrenare, deci nu exista pasi, viteza sau pierderi. Nici temperatura nu apare. Calculatorul e pornit de aproape 7 minute si lucreaza la pornirea placii video (testul C-55, fereastra cu Adrian, P6-42).
+
+**Placa video:** pornirea de baza a reusit (pasul „i8-gsp-init: ok”), dar a durat cam 24 de secunde.
+
+**Abatere:** in timpul pornirii, placa a raportat 2 inregistrari de eroare. Una vine de la partea de afisare (Display Engine), cu codul NV_ERR_INVALID_DMA_SPECIFIER.
+
+**De urmarit:** dupa pornire, aceeasi scriere in placa a fost repetata de 5 ori, iar valoarea nu s-a schimbat (ramane 0xffffffff). Testul pare ca inca asteapta si nu e terminat.
+
+**Memorie si retea:** memoria e libera aproape toata (circa 127 GB liberi, aproximativ 1 GB folosit). Reteaua merge normal: 100 Mb/s, adresa 192.168.0.151.
+  abatere: [ 408.110] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
