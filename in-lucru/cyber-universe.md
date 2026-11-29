@@ -1,1 +1,1 @@
-liber · terminat 2026-11-29 03:56 · următorul pas: comparația Cyber-GPU a probei os-517 (dX / dW v9n) → os-519 GATA DE TEST sau adresa 0; treapta 100 KiB dacă vine PREDARE; apoi coada C-158
+ocupat · început 2026-11-29 04:13 · sarcina: P6-276 adresa 0 pentru toate v9 în pas (os-517 complet: v9 mai lent) + timpii dX/dW ai v9 în rândurile kt · estimat gata: 05:40
