@@ -1,8 +1,9 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-11-28 14:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-11-29 08:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
+- **29 nov, raportul de dimineață (06:50), verificat:** noaptea fără antrenare și fără sarcini; 1.611 teste trec, 0 picate; placa liberă (468 MB, 25 °C); nimic oprit de paznic.
 - **C-168 p.2 — confirmat de OS (os-507, ~11:15), verificat de supraveghetor:** pornit din greutățile #513 de pe stick (S143) și loturile reale (S141), pasul OS dă ACELEAȘI NUMERE ca oracolul PyTorch S141 la pașii 1–10: lot 2 pasul 1 = 1,067859 (S141 1,067867), lot 6 = 1,010690 (S141 1,010662); abaterea max 5,2e-5 la pierdere, 3,2e-4 la normă (toleranța 1e-3 / 2e-3). E1 închisă.
 - **S143 (C-168 p.2, pregătirea Kronos) — GATA, verificată de supraveghetor:** greutățile de pornire #513 (`reteta.json` + 148 × `initiale\*.f32`, 392.324.720 o) sunt pe stick în `E:\antrenare\pas_de_aur_513\`; SHA-256 `reteta.json` = `ce4150b8…` (= `PAS_DE_AUR.md`), 149/149 SHA citite înapoi de pe stick, 0 reîncercări; ~27,3 GB liberi pe `E:` după. Fără placă, nimic șters, nimic în repo.
 - **C-168, partea Kronos (punctele 1 și 7) — GATA, verificată de supraveghetor:**
@@ -26,7 +27,7 @@
 - Niciun test care pornește din stick cât `C:\Kronos\cyber-test\laborator-ocupat.txt` scrie „OCUPAT” (acum „LIBER”).
 
 ## Blocaje / nevoie de Adrian
-- **`claude auth login` la workstation, AZI, 28 nov** (conectarea expiră cel mai devreme pe 29 nov) — altfel se opresc executantul, supraveghetorul și raportul de dimineață.
+- **`claude auth login` la workstation, cât mai repede** (conectarea poate expira oricând de azi, 29 nov, până pe 2 dec) — altfel se opresc executantul, supraveghetorul și raportul de dimineață.
 - La workstation: `git -c core.editor=true rebase --continue` în `C:\Kronos\cyberspace`.
 - Să șteargă de mână `C:\Kronos\cyber-test\laborator-ocupat.txt` (acum scrie „LIBER”).
 - Opțional: „da (0′)”; „da probele v2 (S138)”; „da bancul Kronos pe placă (S134 B)”.
