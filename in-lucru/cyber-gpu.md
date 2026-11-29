@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 03:12 · sarcina: C-168 p.3 comparația os-517 (--mm-tc-v9, X4 / X5) · estimat gata: 04:30
+liber · terminat 2026-11-29 04:35 · următorul pas: comparația probei `--mm-tc-100k` (P3j, Z4 / Z5) când vine; altfel Z3 în pas (pasul mixt rapid la 100 KiB, doar adăugări, SIMULARE)
