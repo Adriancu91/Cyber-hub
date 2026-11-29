@@ -2094,6 +2094,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-11-29 23:15 — trecere scurtă: CI 530 verde, os-530 + os-527 GATA DE TEST așteaptă placa; nicio PREDARE nouă.
 - rezultat: 2026-11-29 21:50 — os-529 citit (C-169 I2 `mm_s8` 53/53 aceiași biți, qkv 5,58 ms = ×6,7 față de f16); CI 530 (P6-285, P3p) în lucru → os-530; nicio PREDARE nouă.
 - rezultat: 2026-11-29 20:42 — trecere scurtă: CI 529 verde, os-529 + os-527 GATA DE TEST așteaptă placa; nicio PREDARE nouă.
 - rezultat: 2026-11-29 19:30 — CI 527 verde → **os-527 GATA DE TEST** (P6-283, E10; nimic nou pentru placă); **P6-284 = C-169 I2** (`mm_s8`, `--mm-tc-s8`) în `main`, CI → os-528; nicio PREDARE nouă.
