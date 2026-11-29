@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 05:14 · sarcina: C-168 p.3 Z3 în pas (pasul mixt rapid la 100 KiB, SIMULARE) · estimat gata: 06:45
+liber · terminat 2026-11-29 06:45 · următorul pas: comparația probei `--mm-tc-100k` (P3j, Z4 / Z5) când vine, apoi pasul la 100 KiB (P3k); altfel alt punct deschis din C-168 / C-157 cu planul + predicțiile întâi
