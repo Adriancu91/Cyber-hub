@@ -363,3 +363,19 @@ In jurnal nu e nimic nou: nicio eroare, niciun avertisment.
 
 Nu am date despre pasi, viteza, pierderi sau temperatura.
 
+2026-11-29 22:38 tura 1
+Calculatorul tocmai a pornit (de 2,3 secunde, pornirea a durat ~2,9 s) și **nu rulează nicio lucrare**, deci nu sunt pași, viteză sau pierderi de raportat. Temperatura nu apare în date.
+Memorie: liberă ~127 GB, folosită ~35 MB. Discul intern de 512 GB, stick-ul USB (montat la /usb, cu scriere permisă), mouse-ul și tastatura au fost găsite și funcționează.
+Rețea: conectată prin cablu la 100 Mb/s, adresa 192.168.0.151, routerul răspunde.
+Abateri: placa de rețea a raportat că un semnal de inițializare („LAN_INIT_DONE”) nu a venit, dar legătura merge. Jurnalul notează și că pașii de pornire ai acestei plăci au fost testați doar pe model, nu pe hardware real. Cititorul de carduri gol a fost sărit, ceea ce nu e o eroare.
+
+2026-11-29 22:50 tura 6
+**Acum nu ruleaza nicio lucrare** (lista din /usb/lucrari e goala). Calculatorul e pornit de aproximativ 11 minute.
+
+- **Testul placii video:** s-a terminat. Toti cei 17 pasi au trecut, cu 4733 de scrieri.
+- **Abatere:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi.
+- **Rapoartele:** au fost trimise pe GitHub fara eroare.
+- **Memorie:** aproximativ 127 GiB libera, aproximativ 974 MiB folosita.
+- **Retea:** conectata la 100 Mb/s.
+- **Lipsesc din date:** pasi de antrenare, viteza, pierderi si temperatura.
+
