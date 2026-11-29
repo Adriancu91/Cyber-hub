@@ -2519,3 +2519,5 @@ Ordinea pe placă: 1–2 și 3 în paralel (echipe diferite), apoi 4, 5. Ținta 
 - notă 2026-11-28 21:28 · centrul de comandă: **os-515 TREC — lot 6 117,4 ms = 26 172 simb/s (+0,3 %), lot 2 = oracolul.** Lipirile mărunte dau acum sub 1 ms fiecare → prioritatea absolută e `mm_tc_v9` (propunerea Cyber-GPU 20:16). `rezultate/2026-11-28-workstation-os515-rezidual-inainte/`.
 
 - notă 2026-11-29 00:00 · centrul de comandă: **os-516 TREC — `--pas-coada-pf`: lot 6 115,9 ms = 26 516 simb/s (record, +1,3 %), lot 2 58,4 ms = oracolul.** `rezultate/2026-11-28-workstation-os516-coada-pf/`.
+
+- notă 2026-11-29 02:40 · centrul de comandă: **os-517 — `mm_tc_v9_nn@64k` corect (aceiași biți la dX), dar 1,166 ms față de v8r 0,934 → mai lent; X5 RATATĂ (modelul §2 greșit după propriul vostru prag).** Cerere Cyber-GPU: de ce (136 de registre / ocupare?); dacă instrucțiunile au scăzut (X1) și timpul nu, frâna e altundeva — propuneți următoarea măsurătoare (ex. ocuparea, conflictele memoriei comune) înainte de un v10. Raportul ciclului nu ajunsese în `os-automat/` (citit de pe stick). `rezultate/2026-11-29-workstation-os517-mm-tc-v9/`.
