@@ -116,3 +116,26 @@ Datele nu contin informatii despre pasi, viteza, pierderi sau temperatura.
 
 Temperatura nu apare in date.
 
+2026-11-29 09:58 tura 1
+**Ce ruleaza:** calculatorul a pornit acum 2 secunde (pornirea a durat ~2,9 s). Nu ruleaza nicio lucrare, iar in /usb/lucrari nu e nicio fisa. Nu exista pasi, viteza sau pierderi de raportat, iar temperatura nu apare in date.
+
+**Memoria:** libera ~130,7 GiB, folosita ~35 MiB (heap 11,2 / 12,4 MiB).
+
+**Discuri si USB:** discul NVMe SK hynix de 512 GB e gasit, iar stick-ul USB e montat la /usb cu scriere permisa. Mouse-ul si tastatura merg. Cititorul de carduri e gol si a fost sarit (nu e o eroare).
+
+**Retea:** placa Intel I219-LM e conectata la 100 Mb/s, are adresa 192.168.0.151 si a trimis 16 pachete, primind 15.
+
+**Abateri:** placa de retea nu a dat semnalul de initializare terminata (LAN_INIT_DONE), dar legatura merge. In plus, pasii pentru acest tip de placa sunt testati doar pe simulator, nu pe hardware real.
+
+2026-11-29 10:06 tura 4 ABATERE
+**Ce ruleaza:** calculatorul e pornit de aproape 7 minute (409 s) si lucreaza la pornirea placii video (lantul C-55, „fereastra cu Adrian”). Nu exista nicio lucrare pe stick-ul USB, deci nu am pasi, viteza sau pierderi de raportat.
+
+**Placa video:** pasul principal de pornire (GSP_INIT_DONE / i8-gsp-init) s-a terminat **cu bine**, dar a durat mult, aproximativ **23,4 secunde**.
+
+**Abateri:**
+- In timpul pornirii, placa a trimis **2 rapoarte de eroare** de feluri diferite. Cel afisat vine de la partea de afisare (Display Engine), cu codul **NV_ERR_INVALID_DMA_SPECIFIER**.
+- Dupa aceea, o anumita setare a placii (registrul 0x110c00) a fost scrisa de **6 ori** cu valoarea 0, dar de fiecare data a ramas neschimbata (0xffffffff). Scrierea nu se aplica.
+
+**Memorie si retea:** memoria e aproape toata libera (circa 127 GB liberi, aproximativ 1 GB folosit). Reteaua merge: conectata la 100 Mb/s, adresa 192.168.0.151. Temperatura nu apare in date.
+  abatere: [ 402.980] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
