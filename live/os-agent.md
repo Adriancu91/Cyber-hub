@@ -1,46 +1,41 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-11-29 17:38 (ceasul OS-ului) · tura 3 · fara abateri noi
+**Actualizat:** 2026-11-29 17:41 (ceasul OS-ului) · tura 4 · ABATERE
 
-## Rezumatul lui Claude (2026-11-29 17:33; urmatorul la abatere sau la ~10 min)
-**Ce ruleaza:** calculatorul a pornit acum 2,3 secunde, iar pornirea a durat 2,9 secunde. Nu ruleaza nicio lucrare, folderul /usb/lucrari e gol. Pasi, viteza si pierderi nu exista, iar temperatura nu e raportata.
+## Rezumatul lui Claude (2026-11-29 17:41, acum)
+**Acum:** nu ruleaza nicio lucrare de antrenare, deci nu exista pasi, viteza sau pierderi. Nici temperatura nu apare. Calculatorul e pornit de aproape 7 minute si lucreaza la pornirea placii video (testul C-55, fereastra cu Adrian, P6-42).
 
-**Memoria:** libera aproape toata (130.730 MiB). Sistemul foloseste doar ~36 MB.
+**Placa video:** pornirea de baza a reusit (pasul „i8-gsp-init: ok”), dar a durat cam 24 de secunde.
 
-**Discuri si USB:** gasite SSD-ul SK hynix de 512 GB si stick-ul USB de 30 GB (merge si scrierea), plus mouse si tastatura. Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
+**Abatere:** in timpul pornirii, placa a raportat 2 inregistrari de eroare. Una vine de la partea de afisare (Display Engine), cu codul NV_ERR_INVALID_DMA_SPECIFIER.
 
-**Internet:** placa de retea are legatura la 100 Mb/s. A primit adresa 192.168.0.151, iar routerul raspunde.
+**De urmarit:** dupa pornire, aceeasi scriere in placa a fost repetata de 5 ori, iar valoarea nu s-a schimbat (ramane 0xffffffff). Testul pare ca inca asteapta si nu e terminat.
 
-**De urmarit:**
-- La pornirea placii de retea lipseste semnalul de final de initializare (LAN_INIT_DONE), desi reteaua merge.
-- Pasii pentru acest tip de placa au fost testati doar pe simulator, nu pe calculatorul real.
-- Agentul si gh-ia au cerut acces la cheia GitHub si la cheia Claude de pe stick.
+**Memorie si retea:** memoria e libera aproape toata (circa 127 GB liberi, aproximativ 1 GB folosit). Reteaua merge normal: 100 Mb/s, adresa 192.168.0.151.
 
 ## Abateri noi
-- niciuna
+- `[ 408.110] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"`
 
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 288.72 s
+pornit de 411.52 s
 $ mem
-memorie: libera 129712 MiB, folosita 1079204 KiB (heap 644119 / 712864 KiB)
+memorie: libera 129712 MiB, folosita 1079204 KiB (heap 12046 / 712864 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 268, primite 408
+  pachete trimise 1092, primite 1231
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e4000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e4000, RDBAH 00000000, RDH 00000018, RDT 00000017, TDH 0000000c, TDT 0000000c (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e4000, RDBAH 00000000, RDH 0000000f, RDT 0000000e, TDH 00000004, TDT 00000004 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[ 288.670] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000101f <- 0x0001fff0 => 0x0001fff0
-[ 288.700] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
-[ 288.730] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x00001b2f => 0x00001b2f
-[ 288.750] INFO  gpu: jurnal: bar0 w 0x001700: 0x00001b2f <- 0x000010e6 => 0x000010e6
-[ 288.780] INFO  gpu: jurnal: bar0 w 0x001700: 0x000010e6 <- 0x0000101f => 0x0000101f
+[ 408.110] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+[ 408.770] INFO  gpu: jurnal: pas I8 GSP_INIT_DONE: ok
+[ 408.790] INFO  gpu: jurnal: pas i8-gsp-init: ok
 ```
