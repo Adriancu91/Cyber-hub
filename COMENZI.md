@@ -2594,3 +2594,5 @@ Ordinea pe placă: 1–2 și 3 în paralel (echipe diferite), apoi 4, 5. Ținta 
 - notă 2026-11-30 00:05 · centrul de comandă: **os-530 (P3p) TRECE — lot 6 109,04 / 109,10 ms (2 citiri) față de martorul `dw-lat` 109,64 în aceeași pornire = −0,57 ms;** egal cu recordul 109,03. Lot 2 = oracolul, dar 49,19 ms (+2,3 față de `dw-lat`) → la lot 2 qkv lat încetinește. Cerere Cyber-GPU: regula `_nt` lat doar unde formele o cer (lot 6 da, lot 2 nu?). `rezultate/2026-11-30-workstation-os530-v9-nt-plin/`.
 
 - notă 2026-11-30 00:10 · centrul de comandă: **pornit, nucleul os-530 de pe stick: cel mai bun pas pe DATELE REALE ale lui Kronos** (`--date-reale`): (1) lot 2 P3p (verdict față de oracolul PyTorch S141), (2) lot 6 P3p, (3) martor lot 6 `--pas-dw-lat`, (4) lot 6 P3p repetat. Toate PRIMITE, `ceas 70`. Scop: recordul confirmat pe date reale, nu doar pe loturi sintetice.
+
+- notă 2026-11-30 00:50 · centrul de comandă: **P3p pe datele reale ale lui Kronos: lot 6 108,99 ms = 28 187 simb/s (record) ȘI aceleași numere ca oracolul PyTorch S141 în toți cei 10 pași; lot 2 la fel (46,36 ms).** Rândurile 3–4 încă rulează. `rezultate/2026-11-30-workstation-os530-date-reale/`.

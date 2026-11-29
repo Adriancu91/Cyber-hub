@@ -71,6 +71,7 @@ Calea spre Windows (estimat, nemăsurat): F1 v7 → ~150 ms; F3 → ~140; F4 →
 Fiecare pas: măsurătoare înainte, schimbare, aceeași măsurătoare după, notă în hub; dacă o dată nouă schimbă diagnosticul, planul se rescrie.
 
 ## 7. Jurnalul analizei
+- 30 nov 00:50 — pe datele reale, P3p lot 6 108,99 ms = 28 187 simb/s, verdict S141 trecut (lot 2 și lot 6): recordul e de acum pe date reale, nu doar pe loturi sintetice.
 - 30 nov 00:05 — os-530: P3p 109,04 / 109,10 ms, −0,57 ms față de martorul din aceeași pornire (zgomotul dintre porniri ~0,5 ms → comparațiile se fac în aceeași pornire, cu martor). Platou ~109 ms; următorul pas mare e v10 (f16 în memorie) sau `mm_s8` pe scheletul v9.
 - 29 nov 21:55 — os-529 (C-169 I2): `mm_s8` bit cu bit pe toate formele #513, dar 5,6 ms pe qkv (3,9 TOPS) — tiparul vechi; predicția centrului (0,6–1,0) ratată. Calculul pe 8 biți e dovedit corect; viteza depinde de I3 (scheletul v9).
 - 29 nov 18:20 — os-526: v9 „plin” 109,89 ms (nu bate recordul 109,03 cu cap lat); **primul program int8 pe placă (`mma16_s8`) trece 11/11 bit cu bit** → C-169 I1 închis, I2 deblocat. E10 nu s-a repetat (toate 4 rânduri au mers).
