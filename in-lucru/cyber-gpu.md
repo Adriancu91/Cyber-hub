@@ -1,1 +1,1 @@
-liber · terminat 2026-11-29 02:40 · următorul pas: comparația os-517 (`--mm-tc-v9`, X4 / X5) când vine; altfel pasul 1 al propunerii de 100 KiB (`encode_with_sm_config_ga10x`, Z1 / Z2)
+ocupat · început 2026-11-29 03:12 · sarcina: C-168 p.3 comparația os-517 (--mm-tc-v9, X4 / X5) · estimat gata: 04:30
