@@ -208,3 +208,13 @@ Reteaua merge: cablu la 100 Mb/s, adresa 192.168.0.151, iar routerul raspunde.
 Abatere mica: placa de retea a semnalat ca un pas de pornire ("LAN_INIT_DONE") nu s-a confirmat, desi apoi a functionat. In plus, pasii pentru acest tip de placa nu au fost inca testati pe un calculator real, ci doar pe model.
 Agentul a citit cheia GitHub si cheia Claude de pe stick, ca de obicei.
 
+2026-11-29 14:41 tura 4 ABATERE
+**Ce ruleaza:** nicio lucrare pe stick. Calculatorul e pornit de aproape 7 minute si porneste placa video. Pasul principal de pornire (GSP) s-a terminat cu „ok” dupa aproximativ 23 de secunde.
+
+**Memoria:** libera aproximativ 127 GiB, folosita aproximativ 1 GiB. **Reteaua:** merge la 100 Mb/s, adresa 192.168.0.151. Nu exista cifre de pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza nicio lucrare.
+
+**Abateri:**
+- Placa video a trimis 2 rapoarte de eroare. Cel descifrat vine de la partea de afisare (Display Engine), cu codul NV_ERR_INVALID_DMA_SPECIFIER.
+- Dupa etapa „fereastra cu Adrian (P6-42)”, o scriere in placa a fost incercata de 5 ori (adresa 0x110c00), dar nu a avut efect. Placa raspunde mereu cu 0xffffffff, iar etapa pare neterminata.
+  abatere: [ 405.180] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
