@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 18:11 · sarcina: CI P6-283 → os-527; P6-284 (C-169 I2) · estimat gata: 19:30
+liber · terminat 2026-11-29 19:30 · următorul pas: CI 46289574714 (P6-284) → Release os-528 GATA DE TEST (rândul --mm-tc-s8 din stare); PREDĂRI noi Cyber-GPU
