@@ -1,41 +1,44 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-11-29 17:52 (ceasul OS-ului) · tura 10 · ABATERE
+**Actualizat:** 2026-11-29 17:53 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-11-29 17:52, acum)
-**Acum:** nu ruleaza nicio lucrare (antrenare), deci nu exista pasi, viteza sau pierderi. Ruleaza pornirea placii video (GPU), pasul C-55, marcat in jurnal ca „fereastra cu Adrian”. Temperatura nu apare in date.
+## Rezumatul lui Claude (2026-11-29 17:53, acum)
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de aproximativ 19 minute. Reteaua merge, cu legatura de 100 Mb/s. Memoria e aproape toata libera: 129.739 MiB liberi si cam 1 GiB folosit.
 
-**Pornirea GPU:** firmware-ul placii (GSP) a pornit si a raspuns „ok”, dar abia dupa circa 24 de secunde de asteptare.
+**Testul placii video (C-54):** s-a terminat cu bine. Toti cei 17 pasi au trecut, cu 3.197 scrieri, iar placa raporteaza 8 GB memorie video.
 
 **Abateri:**
-- Placa a trimis 2 rapoarte de eroare. Unul vine de la partea de afisare (Display Engine): „NV_ERR_INVALID_DMA_SPECIFIER”, adica o adresa de memorie nevalida. 4 mesaje ale placii au fost sarite in timpul asteptarii.
-- La final, s-a scris de 4 ori valoarea 0 intr-un registru al placii, dar acesta a raspuns de fiecare data cu FFFFFFFF. Scrierea nu a avut efect, iar zona aceea pare inaccesibila.
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Le-a oprit protectia, iar testul a trecut totusi.
+- Scrierile pe stick-ul USB dureaza in medie 3,9 ms, dar una a durat 814 ms.
+- Firul 5 a iesit cu codul -9, adica a fost oprit fortat.
 
-**Calculator:** pornit de aproximativ 17,5 minute. Memorie libera: aproximativ 126 GB, folosita aproximativ 1,2 GB. Reteaua e conectata la 100 Mb/s, adresa 192.168.0.151.
+**Dupa test:** rapoartele au fost trimise pe GitHub fara eroare. Temperatura, pierderile si viteza de antrenare nu apar in aceste date.
 
 ## Abateri noi
-- `[1050.150] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"`
+- niciuna
 
-## Cifrele brute (la fiecare 2 min, fara Claude)
+## Cifrele brute (la fiecare 0 min, fara Claude)
 ```
 $ uptime
-pornit de 1053.29 s
+pornit de 1132.73 s
 $ mem
-memorie: libera 129565 MiB, folosita 1229788 KiB (heap 12003 / 795856 KiB)
+memorie: libera 129739 MiB, folosita 1051476 KiB (heap 11486 / 795856 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 3196, primite 3392
+  pachete trimise 3806, primite 3971
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e4000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e4000, RDBAH 00000000, RDH 00000000, RDT 0000001f, TDH 0000001c, TDT 0000001c (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e4000, RDBAH 00000000, RDH 00000003, RDT 00000002, TDH 0000001e, TDT 0000001e (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1050.150] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
-[1051.110] INFO  gpu: jurnal: pas I8 GSP_INIT_DONE: ok
-[1051.130] INFO  gpu: jurnal: pas i8-gsp-init: ok
+[1126.070] INFO  gpu: gpu0: i12-q8-matvec: TRECE
+[1126.080] INFO  gpu: gpu0: i13-strat: TRECE
+[1126.080] INFO  gpu: gpu0: i14-simbol: TRECE
+[1126.090] INFO  gpu: gpu0: bus-master-oprit: TRECE
+[1126.090] INFO  gpu: gpu0: tur-dupa: TRECE
 ```
