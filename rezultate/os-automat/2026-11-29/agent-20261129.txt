@@ -306,3 +306,15 @@ Placa video a trecut de pornire: procesorul ei intern (GSP) a raspuns „gata, f
 Memorie: libere circa 126 GB, folosite circa 1,2 GB. Reteaua merge (100 Mb/s, adresa 192.168.0.151).
   abatere: [ 728.080] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
 
+2026-11-29 17:52 tura 10 ABATERE
+**Acum:** nu ruleaza nicio lucrare (antrenare), deci nu exista pasi, viteza sau pierderi. Ruleaza pornirea placii video (GPU), pasul C-55, marcat in jurnal ca „fereastra cu Adrian”. Temperatura nu apare in date.
+
+**Pornirea GPU:** firmware-ul placii (GSP) a pornit si a raspuns „ok”, dar abia dupa circa 24 de secunde de asteptare.
+
+**Abateri:**
+- Placa a trimis 2 rapoarte de eroare. Unul vine de la partea de afisare (Display Engine): „NV_ERR_INVALID_DMA_SPECIFIER”, adica o adresa de memorie nevalida. 4 mesaje ale placii au fost sarite in timpul asteptarii.
+- La final, s-a scris de 4 ori valoarea 0 intr-un registru al placii, dar acesta a raspuns de fiecare data cu FFFFFFFF. Scrierea nu a avut efect, iar zona aceea pare inaccesibila.
+
+**Calculator:** pornit de aproximativ 17,5 minute. Memorie libera: aproximativ 126 GB, folosita aproximativ 1,2 GB. Reteaua e conectata la 100 Mb/s, adresa 192.168.0.151.
+  abatere: [1050.150] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
