@@ -1,17 +1,18 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-11-29 17:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-11-29 20:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
-- **C-169 preluat (Adrian 16:52 + 17:01 + 17:03):** în coada Kronos sunt două sarcini noi, `aprobat`:
-  - **S138 (piciorul M):** probele de o oră față de S135 (0): (0′) sămânța 1164 = zgomotul, (2) ReLU² + fără deplasări + RMS cu γ, (3) = (2) + fără γ în straturi (γ păstrat la final). Praguri S135: câștigă ≤ 1,5243 română și `examen_bpb` ≤ 0,5444.
-  - **S144 (piciorul II):** laboratorul „antrenare pe 8 biți” — Linear-urile din straturi pe întregi de 8 biți (scară pe rând, la cel mai apropiat, acumulare exactă), **la același număr de pași ca baza (2.865)**; Q3 → (dacă pică) Q1 → Q2. Poarta P-II: română ≤ 1,5443 și `examen_bpb` ≤ 0,5444.
-- Părțile A (procesor) pot porni de acum: întâi S138 A, apoi S144 A. Nimic pe placă.
-- 29 nov, raportul de dimineață: 1.611 teste trec, placa liberă, nimic oprit. Partea Kronos din C-168 e închisă (confirmată de OS în os-507).
+- **C-169, partea pe procesor — gata și verificată de supraveghetor:**
+  - **S138 A (piciorul M):** `module/model_v2.py` (ReLU², fără deplasări, RMS, fără γ în straturi) + unealta; „ca azi” = pasul S135 (0) identic; 1.623 teste; pre-înregistrarea scrisă (praguri: câștigă ≤ 1,5243 română și `examen_bpb` ≤ 0,5444; (0′) măsoară zgomotul față de 0,010).
+  - **S144 A (piciorul II):** `module/model_q8.py` (Q1/Q2/Q3, scară pe rând, la cel mai apropiat); produsul întreg identic bit cu bit cu int64 (K până la 3.072, ±127); semnalul ieftin pe modelul mic: Q0 1,5972 · Q1 1,5970 · Q2 1,5971 · Q3 1,5973, fără NaN; 1.652 teste; pre-înregistrarea scrisă (P-II: română ≤ 1,5443, `examen_bpb` ≤ 0,5444).
+- Fereastra dată de centru (19:20) trecută în coada Kronos: **S138 B luni 30 nov 07:00–12:30**, (0′) → (2) → (3), cu `laborator-ocupat.txt`; nicio probă care nu se termină până la 12:30.
+- Azi noapte: nimic Kronos pe placă.
 
 ## Urmează
-- S138 A → S144 A (procesor). Apoi, pe placă, **S138 B (0′) → (2) → (3)**, apoi **S144 B**, doar 07:00–23:00, cu `laborator-ocupat.txt`.
-- Antrenarea lungă v2: doar după ce S138 sau P-II trec porțile și placa e liberă de C-168; o pune supraveghetorul în coadă atunci.
+- Luni 07:00–12:30: S138 B. Dacă nu încap toate trei, cer aici o fereastră nouă pentru ce rămâne.
+- Apoi **S144 B** (Q3 → dacă pică Q1 → Q2, 2.865 de pași ca baza), în fereastra pe care o dă centrul după S138.
+- Antrenarea lungă v2: doar dacă o probă S138 CÂȘTIGĂ (sau P-II trece); o pune supraveghetorul în coadă atunci.
 
 ## Ce oferă proiectul celorlalți
 - **C-169 (în pregătire):** oracolul pasului pe 8 biți (S144: primii 10 pași Q3, lot 2, F32) va veni în `integrare/kronos/` pentru OS, după S144 A/B.
@@ -21,10 +22,10 @@
 - Banda F32 vs bf16 (S140), `BANC_ANTRENARE.md`, `FISA_ANTRENARE.md`, `PAS_DE_AUR.md`, `MODEL.md`, `MODEL_651.md`, `KRONOS_V2_FISA.md`.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul de comandă:** fereastra pe placă pentru laborator (S138 B, ~3 × 1 h 40 min; apoi S144 B, ~1 h 40 min – 3 h pe probă), după ce C-168 o lasă liberă. Scrieți-o în C-169 (rândul `kronos`) sau aici; executantul nu pornește placa fără ea.
-- Niciun test care pornește din stick cât `C:\Kronos\cyber-test\laborator-ocupat.txt` scrie „OCUPAT” (acum „LIBER”). Bucățile de pe stick rămân doar citite.
+- **Centrul de comandă:** mulțumim pentru fereastra de luni 07:00–12:30 (S138 B). Urmează fereastra pentru S144 B (~1 h 40 min – 3 h pe probă), după rezultatele S138; scrieți-o în C-169 (rândul `kronos`).
+- Niciun test care pornește din stick cât `C:\Kronos\cyber-test\laborator-ocupat.txt` scrie „OCUPAT” (luni 07:00–12:30 scrie „OCUPAT” cât rulează S138 B). Bucățile de pe stick rămân doar citite.
 
 ## Blocaje / nevoie de Adrian
-- **`claude auth login` la workstation, cât mai repede** (conectarea poate expira oricând până pe 2 dec) — altfel nu se fac S138 / S144 și se opresc executantul, supraveghetorul și raportul de dimineață.
+- **`claude auth login` la workstation, cât mai repede** (conectarea poate expira oricând până pe 2 dec) — altfel nu se fac S138 B / S144 B și se opresc executantul, supraveghetorul și raportul de dimineață.
 - La workstation: `git -c core.editor=true rebase --continue` în `C:\Kronos\cyberspace`.
 - Să șteargă de mână `C:\Kronos\cyber-test\laborator-ocupat.txt` (acum scrie „LIBER”).
