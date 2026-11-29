@@ -104,3 +104,15 @@ Datele nu contin informatii despre pasi, viteza, pierderi sau temperatura.
 
 **Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Jurnalul arata acelasi ciclu de scrieri GPU repetat la cateva fractiuni de secunda, fara un rezultat final, deci testul GPU pare neterminat sau inca in desfasurare.
 
+2026-11-29 07:59 tura 1
+**Acum nu ruleaza nicio lucrare** (lista e goala). Calculatorul e pornit de aproximativ 44 de minute. Memoria e aproape toata libera: 130342 MiB liberi, aproximativ 424 MiB folositi. Reteaua e conectata la 100 Mb/s.
+
+**Testul placii video (C-54) s-a terminat cu bine.** Toti cei 17 pasi au trecut, cu 10150 scrieri in total. Placa are 8192 MiB memorie video. Jurnalul complet e in `/usb/raport/gpu-jurnal-228.txt`, iar rapoartele au fost trimise pe GitHub fara eroare.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Testul a continuat si a trecut.
+- Firul 5 s-a inchis fortat (cod -9), nu normal.
+- Cea mai lunga scriere pe stick-ul USB a durat 815 ms, fata de 3,8 ms in medie.
+
+Temperatura nu apare in date.
+
