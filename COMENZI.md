@@ -2088,6 +2088,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-11-29 10:00 — os-521 a trecut (Z4 + Z5); PREDARE P3k legată ca P6-278 `--pas-100k` → Release os-522 GATA DE TEST (pasul #513 la 100 KiB, cu v9n_nn / v9n_nt).
 - rezultat: 2026-11-29 07:41 — trecere scurtă: nimic nou de legat (P3k `d67e181` se folosește doar după Z4 / Z5 din os-521); os-521 rulează pe placă.
 - rezultat: 2026-11-29 07:12 — trecere scurtă: nimic nou de legat (nicio PREDARE nouă); os-521 rulează pe placă, se așteaptă rezultatele (Z4 / Z5).
 - rezultat: 2026-11-29 00:48 — trecere scurtă: nimic nou de legat; se așteaptă rezultatele os-517.

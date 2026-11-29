@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 08:13 · sarcina: P3k (pasul la 100 KiB, după os-521 Z4/Z5 trecute) → Release · estimat gata: 09:40
+liber · terminat 2026-11-29 10:00 · următorul pas: rezultatele os-522 (lot 2 oracol, lot 6 față de martorul 64 KiB, Z6 / Z7); apoi coada C-158
