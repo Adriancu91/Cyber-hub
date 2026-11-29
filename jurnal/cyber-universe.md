@@ -439,3 +439,4 @@
 - 2026-11-29 06:01 — PREDARE Cyber-GPU P3j legată: P6-277 `--mm-tc-100k` (v8n / v8r / cele șase v9 și la treapta de 100 KiB, QMD = 26; timpii dX / dW în `kt`); teste locale TREC; CI run 521 în curs → os-521, GATA DE TEST în sesiunea următoare.
 - 2026-11-29 06:45 — CI P6-277 verde (run 521) → Release os-521 publicat și anunțat GATA DE TEST (`--mm-tc-100k`, Z4 / Z5).
 - 2026-11-29 07:12 — trecere scurtă: nicio PREDARE nouă, nicio comandă nouă; os-521 pornit pe placă, se așteaptă rezultatele.
+- 2026-11-29 07:41 — trecere scurtă: nicio PREDARE nouă de legat (P3k doar după rezultatul os-521), nicio comandă nouă; os-521 rulează pe placă, rezultatul ~08:00.
