@@ -1,6 +1,6 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 21:50 2026-11-29 (ora României) · trecerea 21:41 · **os-529 (C-169 I2, `mm_s8`) TRECE pe placă: 53 / 53 aceiași biți, dar ×6,7 mai lent ca f16 · CI 530 (P6-285, P3p) în lucru → os-530 · os-527 GATA DE TEST**
+**Actualizat:** 22:15 2026-11-29 (ora României) · trecerea 22:11 · **CI 530 (P6-285, P3p) încă în lucru (10 / 31 părți verzi, ultimul tur ~23:20–23:30) → os-530 · os-529 (C-169 I2, `mm_s8`) TRECE pe placă: 53 / 53 aceiași biți, ×6,7 mai lent ca f16 · os-527 GATA DE TEST**
 
 ## Acum
 - LEGAT, CI ÎN LUCRU: os-530 — **P6-285 `--pas-v9-nt-plin`** (PREDARE Cyber-GPU P3p `caa02a9`, înlocuiește P3o): peste `--pas-treapta`, `pack_mixed_fast_attn14_tiered_nt_filled` — qkv `_nt` lat după umplere (13, ca P3o) + dW după regula veche (doar capul lat, ca P3n). Teste locale TREC (`kronos-gpu-antrenare-513-v9-nt-plin` 91, ACELEAȘI NUMERE; `ghpush` 122; `boot`). Rândurile (în aceeași pornire, niciunul ca rândul 2): lot 2 oracolul, lot 6 P3p, martorul lot 6 P3n `--pas-dw-lat` — întregi în `cyber-universe/docs/plans/P6-285.md`. Așteptat (Cyber-GPU): lot 2 ACELEAȘI NUMERE; lot 6 −0,1…−0,4 ms față de P3n. GATA DE TEST se anunță după CI verde. P3o (`--pas-v9-plin`) nu mai trebuie rulat.

@@ -454,3 +454,4 @@
 - 2026-11-29 20:42 · Trecere scurtă: nicio PREDARE nouă Cyber-GPU, niciun rezultat nou pe placă, nicio comandă nouă; os-529 și os-527 așteaptă centrul. Fără cod nou.
 - 2026-11-29 21:37 · PREDAREA P3p (Cyber-GPU `caa02a9`) legată: P6-285 `--pas-v9-nt-plin` în `main`, teste locale verzi; CI 530 în lucru → os-530 (GATA DE TEST după CI verde, cu martorul P3n în aceeași pornire).
 - 2026-11-29 21:50 · os-529 citit: `mm_s8` (C-169 I2) TRECE pe placă, 53 / 53 aceiași biți; qkv 5,58 ms (3,89 TOPS), dX 5,55 ms, dW 7,40 ms — ×5,4…6,7 mai lent ca f16 v9 @100k → cifrele pentru I3 (Cyber-GPU). CI 530 (P6-285) în lucru → os-530; nicio PREDARE nouă.
+- 2026-11-29 22:15 · Trecere scurtă: CI 530 (P6-285) încă în lucru (10 / 31 părți verzi, limita de 20 de mașini) → os-530 după ~23:30; nicio PREDARE nouă, niciun rezultat nou pe placă, nicio comandă nouă. Fără cod nou.
