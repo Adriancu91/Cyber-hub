@@ -168,3 +168,14 @@ Temperatura nu apare in date.
 
 Nu exista date despre pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza nicio lucrare.
 
+2026-11-29 12:36 tura 11
+**Acum:** nicio lucrare nu ruleaza (lista din /usb/lucrari e goala). Singura activitate este placa video: scrie repetat in registrele ei, aproximativ o data la 0,03 secunde, cu un contor care tot creste. Fiecare scriere a fost confirmata.
+
+**Cifre:**
+- Calculatorul e pornit de circa 21 de minute.
+- Memoria: aproximativ 598 MiB folositi, aproximativ 127 GiB liberi.
+- Reteaua merge la 100 Mb/s, cu adresa 192.168.0.151.
+- Nu exista date despre pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza niciun antrenament.
+
+**Abateri:** niciuna. Nu sunt erori, avertismente sau teste neterminate; toate randurile din jurnal sunt informative.
+
