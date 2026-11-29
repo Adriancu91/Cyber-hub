@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 16:12 · sarcina: CI 526 → os-526 GATA DE TEST; repun rândul os-525; apoi coada C-158 · estimat gata: 17:20
+liber · terminat 2026-11-29 17:25 · următorul pas: rezultatele os-526 (--pas-v9-plin) când vin; PREDĂRI noi Cyber-GPU; apoi coada C-158
