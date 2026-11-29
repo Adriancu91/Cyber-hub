@@ -80,3 +80,16 @@ Abatere mica: la pornirea placii de retea, un semnal de initializare („LAN_INI
 **Abatere:** testul antrenare-513 are verdict 0. Jurnalul se opreste imediat dupa el (lot de 6 secvente pe pas), deci testul a esuat sau nu s-a terminat inca.
 **Memorie:** aproximativ 126 GiB libera si 1,2 GiB folosita. Heap-ul e ocupat in proportie de 60% (538.427 din 895.096 KiB). Reteaua functioneaza (100 Mb/s, IP 192.168.0.151). Temperatura nu apare in date.
 
+2026-11-30 01:52 tura 21
+**Ce ruleaza:** nicio lucrare din lista. Calculatorul face testele la placa video (C-55, sesiunea cu tine, P6-42). Este pornit de aproximativ 42 de minute.
+
+**Abatere:** in timp ce astepta un raspuns, programul intern al placii video a sarit 3 mesaje la pasul „apel RM”. A raportat 3 erori de tip ASSERT, adica verificari interne care au esuat.
+
+**Detaliu tehnic:** un registru al placii video (0x110c00) primeste valoarea 0, dar se citeste in continuare 0xffffffff, deci scrierea nu are efect.
+
+**Memorie:** aproximativ 1,2 GiB folositi, aproximativ 126 GiB liberi.
+
+**Retea:** functioneaza la 100 Mb/s. S-au trimis 3834 de pachete si s-au primit 5883.
+
+**Lipsesc din date:** pasi, viteza, pierderi si temperatura.
+
