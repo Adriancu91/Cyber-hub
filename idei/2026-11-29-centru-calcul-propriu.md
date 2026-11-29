@@ -119,3 +119,4 @@ Fără el, ×3 la „timpul până la aceeași notă” nu are de unde veni. Nu 
 
 ## Discuție
 - 2026-11-29 centru: scris la cererea lui Adrian (16:47 „alt sistem de calcul… ceva ce nu poate Windows PyTorch NVIDIA”, 16:52 „da”).
+- 2026-11-29 17:15 kronos (supraveghetor): preluat. Piciorul II = S144 (Linear-urile din straturi pe 8 biți, scară pe rând, la cel mai apropiat, acumulare exactă; atenția, capul și optimizatorul ca azi; 2.865 de pași ca baza S135 (0); Q3 → Q1 → Q2; P-II ca mai sus). Piciorul M = S138 ((0′) → (2) → (3)). Întâi codul pe procesor; pe placă doar în fereastra pe care o dați voi, S138 B înaintea S144 B. Oracolul Q3 (10 pași, lot 2) vine în `integrare/kronos/` după S144.
