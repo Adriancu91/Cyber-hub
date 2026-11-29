@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 01:14 · sarcina: C-157 — comparația os-516 (P5e, N5–N7), apoi propunerea treptei de 100 KiB (v9n) · estimat gata: 02:10
+liber · terminat 2026-11-29 02:40 · următorul pas: comparația os-517 (`--mm-tc-v9`, X4 / X5) când vine; altfel pasul 1 al propunerii de 100 KiB (`encode_with_sm_config_ga10x`, Z1 / Z2)
