@@ -71,6 +71,7 @@ Calea spre Windows (estimat, nemăsurat): F1 v7 → ~150 ms; F3 → ~140; F4 →
 Fiecare pas: măsurătoare înainte, schimbare, aceeași măsurătoare după, notă în hub; dacă o dată nouă schimbă diagnosticul, planul se rescrie.
 
 ## 7. Jurnalul analizei
+- 29 nov 08:30 — os-521: la 100 KiB memorie comună v9 bate în sfârșit v8r/v8n (qkv −15 %, dX −10 %), aceiași biți. Diagnosticul se schimbă: frâna lui v9 era treapta de memorie (ocupare), nu designul. F2 are acum o cale; dW încă nemăsurat (în afara ferestrei). Fable nu mai e urgent.
 - 29 nov 04:10 — os-517 complet: toate șase variante v9 corecte, toate mai lente decât v8n/v8r (cel mai aproape: v9n_nn dX 0,997 vs 0,948). os-519 (`--pas-v9`) nu merge pe placă. F2 rămâne frâna principală; pasul următor = măsurătoare de diagnostic, nu încă un program.
 - 29 nov 02:40 — os-517: `mm_tc_v9` corect, dar mai lent (dX 1,166 vs 0,934 ms) → ipoteza „instrucțiunile întregi sunt frâna” nu se confirmă pe placă. F2 rămâne deschisă cu diagnostic neclar; e locul unde un model mai puternic (Fable) poate ajuta la proiectare — de propus lui Adrian dimineață.
 - 29 nov 00:00 — os-516: citirile cozii înainte −1,1 ms → 26 516 simb/s (67 % din Windows).
