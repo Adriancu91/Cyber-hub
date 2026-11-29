@@ -109,7 +109,8 @@ Fără el, ×3 la „timpul până la aceeași notă” nu are de unde veni. Nu 
 ## Decizia lui Adrian
 - 2026-11-29 16:52 — „Da” la C-169 (calcul propriu), cu proiectarea pe modelul Fable; să nu întrerupă ce e în lucru; totul pregătit și
   pus în așteptare până trec etapele deja pornite.
-- De hotărât de Adrian: (1) piciorul M / S138; (2) drumul legal pentru instrucțiunea „rar” (după documentul de surse).
+- 2026-11-29 17:01 — „Da aprob” la piciorul M = S138 (probele de o oră din `integrare/KRONOS_V2_FISA.md`).
+- De hotărât de Adrian: drumul legal pentru instrucțiunea „rar” (după documentul de surse).
 
 ## Surse
 - PTX ISA (documentație publică NVIDIA), instrucțiunile `mma` (întregi `.s8`) și `mma.sp` (matricea A rară): https://docs.nvidia.com/cuda/parallel-thread-execution/index.html
