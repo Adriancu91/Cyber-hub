@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 19:11 · sarcina: C-157 p.2 comparația os-526 (P3o) față de martorul P3n · estimat gata: 21:11
+liber · terminat 2026-11-29 21:01 · următorul pas: comparația P3p față de P3n când o rulează OS-ul; altfel documentul v10 (operanzi f16); apoi C-169 (B1 / I2)
