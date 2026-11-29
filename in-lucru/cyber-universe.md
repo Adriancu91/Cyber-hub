@@ -1,1 +1,1 @@
-ocupat · început 2026-11-29 20:11 · sarcina: Release os-528 (CI 529, P6-284) + coada C-158 · estimat gata: 21:15
+liber · terminat 2026-11-29 20:39 · următorul pas: rezultatele os-529 (mm_s8, --mm-tc-s8) și os-527; PREDĂRI noi Cyber-GPU (C-169 I3)
