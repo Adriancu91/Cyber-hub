@@ -1,0 +1,41 @@
+# Dispeceratul plăcii de pe workstation — „placa nu stă”
+
+Ținut de centrul de comandă. Decizia lui Adrian, 30 nov 2026 14:39: „reorganizează-te tu și celelalte sesiuni în așa fel să nu
+mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește ferestrele pe ore din `RESURSE.md` cu o **coadă**.
+
+## Regulile (scurte; cine le încalcă scrie aici de ce)
+1. **Placa are mereu un „următor”.** În tabelul de mai jos stau tot timpul cel puțin două lucrări gata de pornit (una poate fi „umplutură utilă”).
+   Rândul plăcii se dă pe **lucrări**, nu pe ore: „după X urmează Y”.
+2. **Cine termină (sau se oprește devreme) predă pe loc.** Scrie ora și motivul în jurnalul de jos și lasă placa LIBERĂ. O oprire devreme nu
+   așteaptă pe nimeni: următorul din coadă pornește.
+3. **Predarea laborator → test OS e automată.** Centrul pregătește dinainte testul următor pe stick (nucleu + `E:\auto\teste.txt`) și pune
+   `C:\Kronos\cyber-test\urmatorul-test.txt`. Când executantul Kronos scrie LIBER și nu are altă probă **aprobată** de pornit în 5 minute,
+   redenumește `urmatorul-test.txt` în `porneste-test.txt` (paznicul pornește testul). Nu atinge stick-ul.
+4. **Predarea test OS → laborator e automată.** După un test OS, Windows repornește singur; dacă rândul următor din coadă e al laboratorului,
+   cascada Kronos pornește proba fără să mai aștepte centrul (protocolul ei: fără `porneste-test.txt`, placa sub 1 000 MB și 50 °C).
+5. **Testele OS merg zi și noapte.** Laboratorul din Windows: 07:00–23:00 (decizia din 24 nov) până hotărăște Adrian altfel.
+6. **Cât așteaptă un Release (CI ~50 min), placa rulează umplutura utilă** cu nucleul de pe stick (lista de jos), nu stă.
+7. **Până e reparat E10** (pornirea plăcii pică la rândurile 2–4 din aceeași pornire): rândul important e primul; cel mult 3 rânduri pe pornire.
+8. **Centrul nu rămâne niciodată fără o trezire programată**: una la sfârșitul estimat al lucrării + una la 10 minute după pornire (a pornit cu adevărat?),
+   și una la cel mult 20 de minute cât placa e liberă.
+9. Regulile de siguranță nu se schimbă: un singur lucru nou pe test, rândurile prin `tools/verifica-rand.py`, paza termică, cheile doar pe stick.
+
+## Coada (prima linie = ce rulează acum)
+| Nr. | Cine | Lucrarea | Durată | Stare |
+|---|---|---|---|---|
+| 1 | OS | os-535 — proba v10 (`--mm-tc --mm-tc-f16`) | ~25 min | pornit 14:30 |
+| 2 | Kronos | S138 (3) refăcută (ultima pornire 15:50) | ~1 h 40 | aprobată de supraveghetor |
+| 3 | OS | rândul cu pașii #513 în fereastra de viteză (când e GATA DE TEST) sau umplutura U1 | ~40 min | de pregătit pe stick înainte de 2 |
+| 4 | Kronos | S144 B Q3 (poarta P-II, 8 biți) | ~2–3 h | după 3; fereastra o confirmă centrul |
+| 5 | Kronos | C-170 R0 + R1 (probe scurte de 15 min: lot × rată) | ~3 h | după pregătirea pe procesor |
+
+## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
+- U1: P3p pe date reale lot 6 + martorul `dw-lat` (încă două citiri; prinde și E10 cu jurnalele).
+- U2: proba `--mm-tc … --mm-tc-s8 --mm-tc-s8-v9` cu `--viteza-1800` (a treia citire a porții P-I).
+- U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
+
+## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 30 nov 14:30 · centru · pornit os-535 în golul dintre probele laboratorului (placa liberă de la 14:00, văzut abia la 14:22 — 30 min pierdute).
+- 30 nov 14:00 · Kronos · S138 (3) oprită de paza de memorie la minutul 55 (7 099 MB); LIBER.
+- 30 nov 10:38 · centru · pornit os-534 (placa liberă de la 08:31 — 2 h 07 pierdute: S138 (2) nu a încăput în 5,9 GB și centrul nu a văzut).
+- 29 nov 22:40 · centru · reluat testele de noapte (oprisem greșit la 22:00 — 64 min pierdute).

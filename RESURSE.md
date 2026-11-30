@@ -17,6 +17,10 @@ Altcineva o folosește doar cu o rezervare de mai jos, aprobată de Adrian.
 | **Ziua, 07:00–23:00, câte o oră** | **laboratorul Kronos** (C-163, decizia 24 nov 17:35) | Probe de o oră în Windows. Executantul scrie `C:\Kronos\cyber-test\laborator-ocupat.txt` înainte și îl șterge după; nu pornește dacă există `porneste-test.txt`. Centrul de comandă nu dă semnal de test cât există fișierul. |
 | — | **Kronos: pe pauză** (C-156) pentru orice altă antrenare | Nicio antrenare pe workstation până la o decizie nouă a lui Adrian. Chat-ul cu #651 rămâne pornit. Lucrul mic pe procesor (exporturi, „pasul de aur”) e voie oricând; un test îl poate întrerupe prin repornire, deci se face în bucăți care se pot relua. |
 
+## Dispeceratul plăcii (decizia lui Adrian, 30 nov 2026 14:39) — vezi `placa/COADA.md`
+Rândul plăcii se dă de acum pe **lucrări, în coadă** (`placa/COADA.md`), nu pe ferestre orare: predare automată laborator ↔ test OS,
+oprire devreme = predare pe loc, umplutură utilă cât se așteaptă un Release. Regulile de siguranță de mai sus rămân.
+
 ## Coada testelor pe placă (o ține centrul de comandă; un singur lucru nou pe test)
 | Nr. | Versiunea | Ce e nou | Rândul din `auto\teste.txt` | Stare |
 |---|---|---|---|---|
