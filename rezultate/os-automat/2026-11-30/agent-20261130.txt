@@ -148,3 +148,22 @@ Jurnalul nu are randuri noi, deci nu apar erori sau avertismente.
 
 **Memorie:** folositi aproximativ 1 GB, liberi aproximativ 127 GB. Nu exista date despre temperatura, viteza sau pierderi.
 
+2026-11-30 03:03 tura 1
+Calculatorul a pornit acum 2,4 secunde și **nu rulează nicio lucrare** (nu există fișe în /usb/lucrari), deci nu sunt pași, viteză sau pierderi de raportat. Nu există date despre temperatură.
+Memorie: aproape toată liberă (130.730 MiB), sistemul folosește doar circa 35 MiB.
+Rețea: placa I219-LM merge la 100 Mb/s, are adresa 192.168.0.151 și comunică cu routerul (5 pachete trimise, 5 primite).
+Discuri: SSD-ul SK hynix de 512 GB și stick-ul USB de 60 GB sunt văzute. Stick-ul e montat la /usb, cu scriere permisă. Cititorul de carduri e gol, ceea ce nu e o eroare.
+De urmărit: placa de rețea a raportat că semnalul „LAN_INIT_DONE” nu a venit, deși legătura funcționează. Pașii ei de pornire sunt testați doar pe model, nu pe acest hardware.
+Agentul a citit cheile de pe stick (github.token, claude.cheie), iar gh-ia a citit github.token.
+
+2026-11-30 03:15 tura 6
+**Ce ruleaza:** nicio lucrare pornita din /usb/lucrari. Calculatorul e pornit de aproape 11 minute (654 s).
+
+**Placa video (GPU):** jurnalul arata un test care repeta acelasi ciclu de scrieri, fara erori sau avertismente. Nota „C-55 gpu lant: fereastra cu Adrian (P6-42)” apare des, iar scrierea „soneriei” canalului de lucru nu e verificata dupa scriere, asa cum spune chiar nota din jurnal. Ultimul rand e de la 578,7 s, adica de acum circa 76 de secunde.
+
+**Memoria:** 130.167 MiB libera, aproximativ 598 MiB folosita. Din zona interna de lucru (heap) e ocupata cam trei sferturi: 256.718 din 340.716 KiB.
+
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151, cu 468 de pachete trimise si 764 primite.
+
+**Lipsesc:** datele de temperatura, pasi, viteza si pierderi nu apar in ce am primit.
+
