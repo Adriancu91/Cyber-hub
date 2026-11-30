@@ -1,1 +1,1 @@
-ocupat · început 2026-11-30 16:15 · sarcina: C-170 G1 / GHID §7 p.1 — compararea os-535 (v10) + v10 pe dX / dW și în pas (F3) în SIMULARE · estimat gata: 18:15
+liber · terminat 2026-11-30 18:06 · următorul pas: C-168 v10 F3b în SIMULARE (lista pasului cu ln_fwd_h16 + f16_copy, cele 13 _nt pe v10, qkv pe v10n; = pasul P3p bit cu bit), apoi nota cu rândul pasului; după el C-170 G4
