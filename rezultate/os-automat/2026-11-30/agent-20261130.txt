@@ -210,3 +210,12 @@ De urmărit: placa de rețea a semnalat „LAN_INIT_DONE nu a venit” la pornir
 
 **Abateri:** nu exista erori sau avertismente. Ultimul rand din jurnal e de la 578,7 s, adica de acum aproximativ 64 de secunde. Nu exista date despre pasi, viteza, pierderi sau temperatura.
 
+2026-11-30 04:10 tura 11
+**Ce ruleaza:** nicio lucrare in coada. Placa video (GPU) e in testul C-55 („lant”, fereastra cu Adrian, P6-42) si repeta acelasi ciclu de scrieri cam de 3 ori pe secunda (jurnal 1244,5–1246,1 s).
+
+**Cifre:** pornit de circa 21 de minute (1270 s). Memorie libera circa 127 GiB, folosita circa 598 MiB. Zona de lucru interna e plina in proportie de 75% (256720 din 340716 KiB). Pasi, viteza, pierderi si temperatura nu apar in date.
+
+**Retea:** legatura functioneaza la 100 Mb/s, adresa 192.168.0.151, cu 910 pachete trimise si 1521 primite.
+
+**Abateri:** nu exista erori sau avertismente, toate randurile sunt informative. Jurnalul noteaza ca semnalul catre canalul de lucru al GPU („soneria”) se trimite fara verificare: se scrie 1, dar la citire apare 0. In aceste randuri, testul C-55 nu arata ca s-a terminat.
+
