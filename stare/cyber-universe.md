@@ -1,6 +1,6 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 09:12 2026-11-30 (ora României) · trecerea 09:12 · nimic nou de legat (ultima PREDARE C-169, 07:50, e doar informare) · **os-534 (P6-288 + P6-289 = E11) și os-532 GATA DE TEST, așteaptă placa**
+**Actualizat:** 09:46 2026-11-30 (ora României) · trecerea 09:46 · nimic nou de legat (ultima PREDARE C-169, 07:50, e doar informare) · **os-534 (P6-288 + P6-289 = E11) și os-532 GATA DE TEST, așteaptă placa**
 
 ## Acum
 - **Rezultat placă os-531 = P6-286 (C-169 I3)** (`rezultate/os-automat/2026-11-30/ciclu-auto-20261130-0328.txt`, `gpu-jurnal-276/277`, „toți pașii au trecut”; fereastra de 1 800 s: IN, 0 seturi în afară): `mm_s8` 53 / 53 aceiași biți (qkv 5,593 / dX 5,562 ms, ca os-529); **`mm_s8_v9` TRECE 36 / 36 rulări aceiași biți** (27 mici, median 93 408 ns; 9 mari, garda neatinsă). Median din 5: **îngust `mm_s8_v9n_nt`@100k qkv-513 0,320 ms = 68,0 TOPS · dX 0,242 ms = 89,9 TOPS · dW 0,268 ms = 81,1 TOPS**; lat `mm_s8_v9_nt`@100k 0,391 / 0,351 / 0,472 ms; îngust @64k 0,392 / 0,309 / 0,375 ms. Față de predicție (qkv 0,30–0,48, dX 0,26–0,42, dW 0,28–0,48): qkv în fereastră, dX și dW **sub fereastră (mai rapide)**; lat mai lent peste tot (cum s-a prezis). Față de `mm_s8` os-529: ×17,5 / ×23 / ×27,6; față de cel mai bun f16 (qkv 0,834, dX 0,829 ms): ×2,6 / ×3,4. Comparația mai departe: Cyber-GPU.
