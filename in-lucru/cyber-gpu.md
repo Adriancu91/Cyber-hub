@@ -1,1 +1,1 @@
-ocupat · început 2026-11-30 20:14 · sarcina: C-170 G4 (documentul despre cererea de viteză / stările de ceas) · estimat gata: 21:30
+liber · terminat 2026-11-30 21:47 · următorul pas: compararea rândului --pas-v10 când îl rulează centrul (H5, H6); fără el v10 F4 (dX / dW pe v10), apoi F3c
