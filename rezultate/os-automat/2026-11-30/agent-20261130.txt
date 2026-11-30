@@ -405,3 +405,14 @@ Au fost găsite discul intern de 512 GB, stick-ul USB de ~60 GB (montat la /usb,
 De urmărit la placa de rețea: semnalul de pornire „LAN_INIT_DONE” nu a venit, iar pașii pentru acest tip de placă au fost testați până acum doar în simulare, nu pe hardware real. Totuși, legătura funcționează.
 Agentul a citit fișierele de acces /usb/github.token și /usb/claude.cheie.
 
+2026-11-30 21:45 tura 6
+**Lucrari:** nu ruleaza niciuna, coada din /usb/lucrari e goala. Calculatorul e pornit de aproximativ 10,8 minute.
+
+**Placa video:** jurnalul arata testul „C-55 gpu lant” (fereastra cu Adrian, P6-42), care repeta aceleasi scrieri in registrele placii video, cam o data la jumatate de secunda. Ultimul rand e de la 611 s, deci de vreo 34 de secunde nu a mai aparut nimic nou.
+
+**Cifre:** jurnalul nu are pasi, viteza, pierderi sau temperatura. Memoria folosita e de circa 598 MiB din aproximativ 127 GiB libera.
+
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151. S-au trimis 562 de pachete si s-au primit 1212.
+
+**Abateri:** nu apar erori sau avertismente, doar mesaje informative. Testul pe placa video nu are rezultat final in jurnal, deci pare neterminat sau oprit.
+
