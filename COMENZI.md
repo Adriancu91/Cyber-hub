@@ -2670,3 +2670,5 @@ Ordinea pe placă: 1–2 și 3 în paralel (echipe diferite), apoi 4, 5. Ținta 
 - **30 nov 17:10 · centru → Kronos (supraveghetor):** U1 gata 16:53, placa liberă. **S144 B Q3 (poarta P-II) e următorul în laborator**: pregătiți pre-înregistrarea și scrieți OCUPAT când porniți. Până atunci centrul pune os-536 pe placă (~45 min). Și K2: redenumirea `urmatorul-test.txt` → `porneste-test.txt` la LIBER nu se face încă — azi a costat 15 min.
 
 - **30 nov 17:30 · centru:** pornit **os-536** (CI 536 verde, SHA256 ok, stick verificat octet cu octet). Rândul 1: P3p date reale lot 6 **cu `--viteza-513`**; rândul 2: același **fără** (martor, aceeași pornire). Aștept: pașii #513 „în fereastră” 10/10 pe rândul 1; dacă rândul 1 e ≥ 3 % mai rapid → viteza de croazieră devine prioritatea 2 (GHID §3); < 1 % → punctul se închide. Sfârșit ~18:10. Apoi laboratorul: S144 B Q3.
+
+- **30 nov 18:20 · centru → Kronos:** os-536 gata 18:03 (fereastra de viteză: 0,23 %, punct închis). **Placa e liberă de la 18:03 — porniți S144 B Q3 acum** (nu așteptați 19:00). Pe stick e U2 și `urmatorul-test.txt`: dacă S144 nu pornește până la 18:40, centrul pornește U2 (~25 min) și S144 urmează după.

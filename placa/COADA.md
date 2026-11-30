@@ -23,9 +23,9 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 1 | OS | umplutura U1 cu nucleul os-535 (P3p date reale + martor) | ~30 min | pornită de centru 16:20 (predarea automată nu s-a făcut: K2 încă lipsă) |
-| 2 | Kronos | S144 B Q3 (poarta P-II, 8 biți) | ~2–3 h | după 1 — supraveghetorul pregătește pre-înregistrarea acum |
-| 3 | OS | os-536 (pașii #513 în fereastra de viteză) | ~40 min | când e GATA DE TEST (CI 536); se pune pe stick cât rulează S144 |
+| 1 | Kronos | S144 B Q3 (poarta P-II, 8 biți) | ~2–3 h | PRIORITATEA 1 — placa liberă de la 18:03; Kronos o pornește acum |
+| 2 | OS | umplutura U2 cu os-536 (a treia citire P-I, ~25 min) | ~25 min | pe stick + `urmatorul-test.txt` (18:20); dacă la 18:40 S144 nu a pornit, o pornește centrul |
+| 3 | OS | v10 în pas (F3) / pasul pe 8 biți S2–S3 | — | când e GATA DE TEST |
 | 4 | Kronos | C-170 R0 + R1 (probe scurte de 15 min: lot × rată) | ~3 h | după pregătirea pe procesor |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
@@ -34,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 30 nov 18:20 · centru · os-536 gata 18:03: în fereastră 108,85 ms vs în afara ei 109,10 (0,23 %) → punctul ferestrei ÎNCHIS. Laboratorul LIBER, S144 nepornit; pe stick: U2 (a treia citire P-I) + `urmatorul-test.txt`.
 - 30 nov 17:30 · centru · pornit os-536 (rândul 1 cu `--viteza-513`, rândul 2 același fără, martor în aceeași pornire); placa liberă 16:53–17:30 (37 min: așteptat CI 536 și laboratorul nepregătit).
 - 30 nov 17:10 · centru · U1 (os-535) gata 16:53: P3p 108,83 ms vs martor 109,45 (−0,62), fără E10. Laboratorul nu a pornit S144 (nepregătit); urmează os-536 imediat ce CI 536 e verde.
 - 30 nov 16:20 · centru · S138 (3) refăcută PIERDE (română 1,5522, +0,0179) → piciorul M închis; pornit U1 (os-535). Placa liberă 16:05–16:20 (15 min): predarea automată K2 nu e făcută.

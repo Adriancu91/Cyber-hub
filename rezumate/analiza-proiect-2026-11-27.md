@@ -71,6 +71,7 @@ Calea spre Windows (estimat, nemăsurat): F1 v7 → ~150 ms; F3 → ~140; F4 →
 Fiecare pas: măsurătoare înainte, schimbare, aceeași măsurătoare după, notă în hub; dacă o dată nouă schimbă diagnosticul, planul se rescrie.
 
 ## 7. Jurnalul analizei
+- 30 nov 18:20: os-536 — pașii în fereastra de viteză maximă nu sunt mai rapizi (0,23 %); placa merge deja la ceas maxim. Punct închis.
 - 30 nov 17:10: U1 os-535 pe date reale: P3p 108,83 ms față de martor 109,45 în aceeași pornire; E10 nu a apărut.
 - 30 nov 16:20: S138 (3) pierde (1,5522, +0,0179) → Kronos v2 (piciorul M) închis; laboratorul trece la S144 Q3 (8 biți la învățare).
 - 30 nov 15:00 — os-535: v10 (f16 în memorie) −18 % pe qkv, poarta trecută. C-170 emis (ținta ×5 = V × R × D, dispeceratul plăcii, memoria pe trepte, viteza de croazieră, rețeta); analiza erorilor: ~5 h 35 de placă pierdute în 17 h 30. Ghidul pentru Opus: `placa/GHID_OPUS.md`.
