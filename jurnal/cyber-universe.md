@@ -462,3 +462,4 @@
 - 2026-11-30 01:25 · PREDARE Cyber-GPU C-169 I3 legată în P6-286 (`--mm-tc-s8-v9`: `mm_s8_v9n_nt` + `mm_s8_v9_nt`, seturile mici bit cu bit, apoi qkv / dX / dW @100k și @64k); teste locale TREC; CI 531 în lucru → Release os-531 și GATA DE TEST în sesiunea următoare.
 - 2026-11-30 02:38 · CI 531 verde din prima → Release os-531 (P6-286 = C-169 I3, `--mm-tc-s8-v9`) publicat și anunțat GATA DE TEST; nicio PREDARE nouă, nicio comandă nouă, fără cod nou.
 - 2026-11-30 03:08 · PREDARE Cyber-GPU `c58e028` (după os-530) legată în P6-287: tabloul de bord citit sub sarcină în fiecare pas #513 cu două locuri (`kt tablou pas-513 sub-sarcina …`), nimic nou pentru placă; teste locale TREC; CI 532 în lucru → os-532 GATA DE TEST în sesiunea următoare.
+- 2026-11-30 03:45 · os-531 (C-169 I3) TRECE pe placă: `mm_s8_v9n_nt`@100k qkv 0,320 / dX 0,242 / dW 0,268 ms, 36 / 36 aceiași biți (dX, dW sub fereastra prezisă); CI 532 (P6-287) în lucru; nicio PREDARE nouă, fără cod nou.
