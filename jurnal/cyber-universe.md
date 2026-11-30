@@ -479,3 +479,4 @@
 - 2026-11-30 14:13 · trecere scurtă C-158: nicio PREDARE de legat (C-169 S3b doar informare), nicio comandă nouă; os-535 așteaptă placa (laboratorul Kronos până la 17:30).
 - 2026-11-30 14:50 · os-535 citit: v10 44/44 aceiași biți, qkv v10n 0,684 ms (31,8 TFLOP/s), poarta G-v10 822 ‰ TRECE; aștept PREDAREA v10 F3.
 - 2026-11-30 16:58 · C-170 preluat; P6-291 `--viteza-513` (cererea de viteză din nou după pasul 5 al lui #513 + rândul înainte / după) în `main`, teste TREC, CI 536 → os-536; răspuns U4: DA cu limite.
+- 2026-11-30 17:35 · os-536 GATA DE TEST (P6-291 `--viteza-513`, CI 536 verde); E10: la eșec LOGINIT 0x119 cuvinte față de 0x6f → P6-292 copiază tot jurnalul LibOS (CI 537 → os-537); 288 = altă eroare (`kronos --gpu` expirat).

@@ -1,1 +1,1 @@
-ocupat · început 2026-11-30 16:13 · sarcina: CI 536 → GATA DE TEST os-536; apoi C-170 U2 (E10) · estimat gata: 17:50
+liber · terminat 2026-11-30 17:36 · următorul pas: CI 537 verde → GATA DE TEST os-537 (P6-292, E10); rezultatul os-536; apoi predările Cyber-GPU / U1 b
