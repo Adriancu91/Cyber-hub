@@ -12,4 +12,4 @@ Pornit de centru 30 nov 23:25, gata 1 dec 00:13. Jurnale: `rezultate/os-automat/
 - **Record nou: 28 380 simb/s** (vechiul 28 238, os-530). Față de Windows / PyTorch (39 115): 0,726×.
 - Predicția: qkv pe v10 = 822 ‰ din v9 la înmulțirea singură; în pas câștigul e mic pentru că qkv e doar o parte a pasului — conform așteptării.
 - E10 nu a apărut (rândurile 2–3 cu resetul din interior).
-- Confirmare: pornită 00:18 cu ordinea inversă (v10 / martor / v10) în aceeași pornire.
+- **Confirmare (00:18–01:08, ordinea inversă, aceeași pornire): v10 108,66 ms / martor 109,26 ms / v10 108,26 ms (28 375 simb/s).** v10 iar mai rapid (−0,8 % în medie, −0,6 % și −0,9 %), aceleași numere ca oracolul, fără E10. **Recordul 28 380 simb/s e confirmat în două porniri.** (Jurnale `2026-12-01/ciclu-auto-20261201-0038 / -0053 / -0108.txt`.)

@@ -23,9 +23,9 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 1 | OS | os-538 confirmare (v10 / martor / v10) | ~45 min | RULEAZĂ din ~00:20 |
-| 2 | Kronos | S144 B Q3 — doar examenele, după repararea `_int_mm` (258 simboluri) | ~30 min | când Kronos raportează reparația |
-| 3 | OS | pasul pe 8 biți S2–S3 / umplutura U3 | — | când e GATA DE TEST; altfel U3 |
+| 1 | Kronos | S144 B Q3 — doar examenele pe modelul salvat | ~30 min | în lucru la Kronos (00:20), pornesc când e Windows |
+| 2 | OS | umplutura U3 (`--p8 --p8-s8`) cu os-538 | ~25 min | după 1 |
+| 3 | OS | pasul pe 8 biți S2–S3 | — | după verdictul P-II + GATA DE TEST |
 | 4 | Kronos | C-170 R0 + R1 (probe scurte de 15 min: lot × rată) | ~3 h | după pregătirea pe procesor |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
@@ -34,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 01:12 · centru · confirmare os-538 gata 01:08: v10 108,66 / martor 109,26 / v10 108,26 → **record 28 380 confirmat**. Placa: Kronos reface examenele S144 (in_lucru 00:20), îi las rândul.
 - 1 dec 00:18 · centru · os-538 gata 00:13: **v10 în pas 108,24 ms = 28 380 simb/s (record)** vs martori 109,06 / 109,18. Pornit confirmarea (v10 / martor / v10). S144 examene: Kronos repară `_int_mm`, laboratorul LIBER.
 - 30 nov 23:25 · centru · pornit os-538 (v10 în pas): martor P3p / `--pas-v10` / martor P3p, date reale lot 6. S144: examenele au căzut de cod (`_int_mm` refuzat la 258 simboluri) → Kronos repară, nu se reiau acum. Placa liberă 22:58–23:25.
 - 30 nov 23:05 · centru · os-537 gata 22:58: 3 rânduri, toate TREC, E10 nu a apărut (3 fotografii de reușită ale jurnalului LibOS). Placa: așteaptă examenele S144 (Kronos) sau os-538 (v10 în pas, CI în lucru).
