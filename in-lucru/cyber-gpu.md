@@ -1,1 +1,1 @@
-liber · terminat 2026-11-30 02:36 · următorul pas: comparația rândului C-169 I3 (OS) când rulează; altfel C-169 III (documentul „2 din 4 sărite”), apoi v10 F0 + F1
+ocupat · început 2026-11-30 03:12 · sarcina: C-169 III (documentul „2 din 4 sărite”, mma.sp) + comparația os-531 dacă apare · estimat gata: 04:30
