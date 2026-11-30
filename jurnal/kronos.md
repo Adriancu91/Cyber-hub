@@ -221,3 +221,4 @@
 - 2026-11-29 08:15 — Raportul de dimineață verificat: noaptea fără sarcini, 1.611 teste trec, placa liberă; coada goală (pauza C-156). Conectarea Claude Code de la workstation poate expira oricând până pe 2 dec (așteaptă `claude auth login` de la Adrian).
 - 2026-11-29 17:15 — C-169 preluat: S138 (probele Kronos v2, piciorul M) și S144 (laboratorul pe 8 biți, piciorul II) în coada Kronos, `aprobat`; părțile A pe procesor de acum, placa doar în fereastra dată de centru, întâi S138 B, apoi S144 B.
 - 2026-11-29 20:15 — S138 A și S144 A gata și verificate de supraveghetor (pasul „ca azi” identic cu S135 (0); 8 biți bit cu bit exact; semnalul ieftin la fel la toate treptele; 1.652 teste). Fereastra centrului pentru S138 B (luni 30 nov 07:00–12:30) trecută în coada Kronos.
+- 2026-11-30 08:15 — Raportul de dimineață verificat (1.652 teste, nimic oprit). S138 B rulează în fereastra centrului: (0′) pornită 07:04 (5.973 MB / 61 °C), apoi (2) și (3) până la 12:30.
