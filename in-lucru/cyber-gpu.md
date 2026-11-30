@@ -1,1 +1,1 @@
-ocupat · început 2026-11-30 14:12 · sarcina: C-169 S3c (rotunjirea lui X în ln_fwd) în SIMULARE · estimat gata: 15:40
+liber · terminat 2026-11-30 15:43 · următorul pas: C-169 nota rândului scurt S2 (8 biți pe placă: lansări, forme, verdicte, predicții de timp, inclusiv piesele S3) în SIMULARE/document; os-535 (v10 F2) și S2 așteaptă fereastra centrului
