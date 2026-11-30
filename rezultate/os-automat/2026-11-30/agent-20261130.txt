@@ -511,3 +511,15 @@ Memorie: aproximativ 127 GiB libera si aproximativ 991 MiB folosita. Zona intern
 Retea: conectata la 100 Mb/s, adresa 192.168.0.151, 581 pachete trimise si 953 primite.
 Temperatura nu apare in date. In jurnal nu sunt randuri noi, deci nu exista erori, avertismente sau teste neterminate.
 
+2026-11-30 23:45 tura 9 ABATERE
+**Acum:** se porneste placa video (pasul C-55, "fereastra cu Adrian"). Calculatorul e pornit de aproximativ 16 minute. Nu e nicio lucrare in coada, iar reteaua merge (100 Mb/s).
+
+**Placa video:** procesorul ei intern (GSP) a pornit cu bine, dar a raspuns greu: dupa circa 26 de secunde.
+
+**Abatere:** placa a trimis 2 rapoarte de eroare. Cel puțin unul vine de la partea de afisare (cod "NV_ERR_INVALID_DMA_SPECIFIER"). In plus, ultima scriere pe placa (repetata de 3 ori) nu s-a pastrat, valoarea a ramas neschimbata.
+
+**Memorie:** folosita circa 1,2 GiB, libera circa 126 GiB.
+
+**Lipsesc din date:** pasi, viteza, pierderi si temperatura nu apar.
+  abatere: [ 968.930] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
