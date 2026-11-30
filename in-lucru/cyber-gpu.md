@@ -1,1 +1,1 @@
-ocupat · început 2026-11-30 03:12 · sarcina: C-169 III (documentul „2 din 4 sărite”, mma.sp) + comparația os-531 dacă apare · estimat gata: 04:30
+liber · terminat 2026-11-30 04:40 · următorul pas: planul „8 biți în pas” (C-169 piciorul I: rotunjirea operanzilor, aranjarea dW, predicțiile înainte, SIMULARE), apoi v10 F0 + F1
