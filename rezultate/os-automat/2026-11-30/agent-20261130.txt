@@ -296,3 +296,14 @@ Memorie: aproximativ 1 GB folosit, aproximativ 127 GB liberi. Reteaua merge la 1
 
 **Abateri:** nicio eroare si niciun avertisment. Singura nota: scrierea in „soneria canalului de lucru” se citeste inapoi ca 0, dar jurnalul o marcheaza ca scriere fara recitire.
 
+2026-11-30 11:22 tura 21
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de aproximativ 42 de minute. Ultimul lucru terminat este testul placii video (GA104, 8 GB), runda C-54.
+
+**Rezultat:** toti cei 17 pasi ai testului placii video au **trecut**, cu 4736 de scrieri.
+
+**Abatere:** sistemul a **refuzat 11 scrieri** cerute in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi.
+
+**Cifre:** memorie libera 129.399 MiB, folosita circa 1,4 GB. Pe stick-ul USB cea mai lenta scriere a durat 0,8 secunde, in medie 3,8 ms. Jurnalul complet este in /usb/raport/gpu-jurnal-287.txt. Reteaua e conectata la 100 Mb/s.
+
+Datele nu contin pasi de antrenare, viteza, pierderi sau temperatura.
+
