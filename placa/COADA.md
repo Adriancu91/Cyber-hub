@@ -34,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 01:38 · centru · placa liberă 01:10–01:38 (Kronos nu a pornit examenele S144, deși le-a marcat în lucru la 00:20) → pornit U3 (`--p8 --p8-s8`, os-538), ~25 min; examenele S144 după.
 - 1 dec 01:12 · centru · confirmare os-538 gata 01:08: v10 108,66 / martor 109,26 / v10 108,26 → **record 28 380 confirmat**. Placa: Kronos reface examenele S144 (in_lucru 00:20), îi las rândul.
 - 1 dec 00:18 · centru · os-538 gata 00:13: **v10 în pas 108,24 ms = 28 380 simb/s (record)** vs martori 109,06 / 109,18. Pornit confirmarea (v10 / martor / v10). S144 examene: Kronos repară `_int_mm`, laboratorul LIBER.
 - 30 nov 23:25 · centru · pornit os-538 (v10 în pas): martor P3p / `--pas-v10` / martor P3p, date reale lot 6. S144: examenele au căzut de cod (`_int_mm` refuzat la 258 simboluri) → Kronos repară, nu se reiau acum. Placa liberă 22:58–23:25.
