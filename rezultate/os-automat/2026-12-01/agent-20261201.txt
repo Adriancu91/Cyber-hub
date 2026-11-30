@@ -69,3 +69,11 @@ Nu exista randuri noi in jurnal, deci nicio eroare sau avertisment.
 **Cifre:** memorie libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB. Placa video are 8 GiB. Reteaua merge la 100 Mb/s. Scrierile pe stick dureaza in medie 4,1 ms, cea mai lunga 812 ms. Pasi, viteza, pierderi si temperatura nu apar in datele primite.
 **Abateri:** sistemul a blocat 11 scrieri care ieseau din zona permisa, toate la pasul „i8e-golden”, desi pasul a trecut. Firul 5 a fost oprit fortat (cod -9).
 
+2026-12-01 01:39 tura 1
+Calculatorul tocmai a pornit (de 2 secunde) și nu rulează nicio lucrare: dosarul /usb/lucrari e gol, deci nu există pași, viteză sau pierderi de raportat.
+Memoria e aproape toată liberă: circa 130 GB liberi, sistemul folosește doar circa 29 MB. Temperatura nu apare în date.
+Toate componentele au pornit: discul NVMe de 512 GB, stick-ul USB (montat la /usb, cu scriere permisă), mouse-ul și tastatura. Pornirea completă a durat circa 6,3 secunde.
+Rețeaua merge: cablu la 100 Mb/s, adresa 192.168.0.151, iar routerul răspunde.
+Nu sunt erori. De reținut: placa de rețea a raportat că semnalul de inițializare (LAN_INIT_DONE) nu a venit, deși apoi a pornit normal. Pașii ei de pornire au fost testați doar pe simulator, nu pe acest tip de calculator. Cititorul de carduri e gol și a fost sărit, ceea ce e normal.
+Agentul a citit cheile de GitHub și Claude de pe stick.
+
