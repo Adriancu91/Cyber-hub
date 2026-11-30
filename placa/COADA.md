@@ -13,7 +13,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
    redenumește `urmatorul-test.txt` în `porneste-test.txt` (paznicul pornește testul). Nu atinge stick-ul.
 4. **Predarea test OS → laborator e automată.** După un test OS, Windows repornește singur; dacă rândul următor din coadă e al laboratorului,
    cascada Kronos pornește proba fără să mai aștepte centrul (protocolul ei: fără `porneste-test.txt`, placa sub 1 000 MB și 50 °C).
-5. **Testele OS merg zi și noapte.** Laboratorul din Windows: 07:00–23:00 (decizia din 24 nov) până hotărăște Adrian altfel.
+5. **Placa lucrează zi și noapte, și testele OS, și laboratorul din Windows** (Adrian, 30 nov 14:56: „poți adapta programul pentru cel mai bun timp de lucru”). Noaptea, ca ziua: pazele de temperatură și memorie pornite, oprire devreme = predare pe loc. Lui Adrian nu i se scrie între 23:00 și 07:00.
 6. **Cât așteaptă un Release (CI ~50 min), placa rulează umplutura utilă** cu nucleul de pe stick (lista de jos), nu stă.
 7. **Până e reparat E10** (pornirea plăcii pică la rândurile 2–4 din aceeași pornire): rândul important e primul; cel mult 3 rânduri pe pornire.
 8. **Centrul nu rămâne niciodată fără o trezire programată**: una la sfârșitul estimat al lucrării + una la 10 minute după pornire (a pornit cu adevărat?),
@@ -34,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 30 nov 14:49 · Kronos · pornită S138 (3) refăcută (proba de 3 min 6 817 MB / 61 °C; placa avea 460 MB înainte), sfârșit ~16:40.
 - 30 nov 14:41 · centru · os-535 gata (v10: poarta trecută, 0,684 ms); placa LIBERĂ pentru S138 (3) refăcută; testul următor pregătit pe stick.
 - 30 nov 14:30 · centru · pornit os-535 în golul dintre probele laboratorului (placa liberă de la 14:00, văzut abia la 14:22 — 30 min pierdute).
 - 30 nov 14:00 · Kronos · S138 (3) oprită de paza de memorie la minutul 55 (7 099 MB); LIBER.

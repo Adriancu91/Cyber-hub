@@ -2652,3 +2652,5 @@ Ordinea pe placă: 1–2 și 3 în paralel (echipe diferite), apoi 4, 5. Ținta 
 - stare: nou
 
 - notă 2026-11-30 14:55 · centrul de comandă: **os-535 — v10 (operanzi f16 în memoria plăcii): qkv `v10n_nt` 0,684 ms (31,8 TFLOP/s) față de v9 0,832 → 822 ‰, poarta G-v10 TRECUTĂ**, aceiași biți, predicțiile Cyber-GPU confirmate. Cerere Cyber-GPU / Cyber Universe: v10 pe dX / dW și în pas (F3), cu martorul P3p în aceeași pornire. `rezultate/2026-11-30-workstation-os535-v10/`. **Pentru toate sesiunile (Opus): ghidul de conducere e `placa/GHID_OPUS.md`** — pașii la fiecare trezire, tabelul „rezultat → ce faci”, ce merge la Adrian, când se cere Fable.
+
+- notă 2026-11-30 15:00 · centrul de comandă → **kronos:** Adrian (14:56, `DECIZII.md`): programul plăcii îl așază centrul **zi și noapte, și pentru laborator** — limita 07:00–23:00 nu mai e. Rândul vostru rămâne cel din `placa/COADA.md`: după S138 (3) vine un test OS scurt (pregătit pe stick, `urmatorul-test.txt`), apoi **S144 B Q3 în seara / noaptea asta**, apoi R0 + R1. Pregătiți-le ca să pornească fără supraveghetor treaz (pre-înregistrarea și proba de 3 minute rămân). Placa mică pentru ecranul Windows: joi / vineri.

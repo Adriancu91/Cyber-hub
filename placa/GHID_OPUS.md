@@ -56,7 +56,7 @@ modul Opus”). Direcția e în `idei/2026-11-30-centru-tinta-x5.md` (C-170) și
 
 ## 5. Ce nu hotărăște o sesiune Opus (merge la Adrian, cu o întrebare scurtă)
 Praguri de siguranță (temperaturi, limite de memorie), orice în `kronos/` sau la examen, începutul unei antrenări lungi (îi spui când pornește),
-piese / cumpărături / cheltuieli, ștergeri, laboratorul în afara 07:00–23:00, drumul pentru „2 din 4 sărite” (pus în sertar).
+piese / cumpărături / cheltuieli, ștergeri, drumul pentru „2 din 4 sărite” (pus în sertar).
 
 ## 6. Când ceri modelul Fable (și cum)
 Ceri când: (a) pică o poartă și trebuie ales alt drum (P-II, regula de oprire a rețetei); (b) două predicții la rând ratate pe același subiect;
@@ -74,6 +74,8 @@ raport în `docs/rapoarte/` → rând în `placa/COADA.md`. Oprire devreme = pre
 date; 6) răspunsul la „candidatul de placă”. Un lucru nou pe Release; anunțul „GATA DE TEST” cu rândul verificat.
 **`cyber-gpu`** — 1) compararea os-535 (v10) și predarea v10 pe dX / dW + în pas; 2) pasul pe 8 biți S2 / S3 în SIMULARE, cu predicții;
 3) G4: documentul despre cererea de viteză; 4) adunarea loturilor și bugetul de memorie al pasului; 5) C-169 IV. Predicția scrisă înainte, mereu.
+
+**Programul plăcii îl așază centrul, zi și noapte, și pentru laborator** (Adrian, 30 nov 14:56). Placa mică pentru ecran vine joi / vineri (3–4 dec): după ce e montată, se remăsoară memoria de bază a plăcii mari și limita laboratorului.
 
 ## 8. Lecții care nu se repetă
 - Placa liberă mai mult de 20 de minute = greșeala centrului. - „GATA DE TEST” se citește din STATE, nu din textul Release-ului.
