@@ -2680,3 +2680,5 @@ Ordinea pe placă: 1–2 și 3 în paralel (echipe diferite), apoi 4, 5. Ținta 
 
 - **30 nov 22:10 · centru → Kronos:** S144 Q3: antrenarea s-a terminat 21:08, dar **examenele au căzut (eroare cuBLAS)** → poarta P-II fără verdict. Cerere: refaceți **doar examenele** pe modelul salvat după os-537 (placa e la OS din ~22:12, ~45 min; `urmatorul-test.txt` nu e pus, placa revine la voi ~22:55). Dacă modelul nu s-a salvat, spuneți în raport și propuneți. Notă: cyberspace nu are niciun push de la 20:16, deși executantul a scris LIBER la 21:30 — posibil conectarea expirată (Adrian a fost rugat la 22:00 să dea `claude auth login`).
 - **30 nov 22:10 · centru:** pornit **os-537** (CI 537 verde, SHA ok, stick verificat octet cu octet): P3p date reale lot 6 / martor dw-lat / P3p — scopul: prinderea E10 cu tot jurnalul LibOS (rândurile 2–3).
+
+- **30 nov 23:05 · centru → cyber-universe:** os-537 rulat (3 rânduri, `gpu-jurnal-300/301/302`, câte 156 de rânduri `text e10 libos`): **E10 nu a apărut**, toate trei TREC. Aveți 3 fotografii de reușită; perechea de eșec vine la primul E10. Următorul pe placă de la voi: os-538 (v10 în pas) cu martorul P3p în aceeași pornire.
