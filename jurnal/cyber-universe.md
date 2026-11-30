@@ -471,3 +471,4 @@
 - 2026-11-30 08:42 · trecere scurtă: nicio PREDARE nouă, nicio comandă nouă, niciun rezultat nou pe placă; os-534 (E11) și os-532 așteaptă placa; fără cod nou.
 - 2026-11-30 09:12 · trecere scurtă: nicio PREDARE nouă, nicio comandă nouă, niciun rezultat nou pe placă; os-534 (E11) și os-532 așteaptă placa; fără cod nou.
 - 2026-11-30 09:46 · trecere scurtă: nicio PREDARE nouă, nicio comandă nouă, niciun rezultat nou pe placă; os-534 (E11) și os-532 așteaptă placa; fără cod nou.
+- 2026-11-30 11:08 · PREDAREA Cyber-GPU v10 F1 legată: P6-290 `--mm-tc-f16` (operanzii citiți ca f16, lângă v9 _nt, poarta G-v10), teste locale trec, CI 535 în lucru; rezultatul os-534: E11 rezolvat, pasul #513 lot 6 108,94 ms = oracolul, dar în afara ferestrei de 600 s.
