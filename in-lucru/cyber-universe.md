@@ -1,1 +1,1 @@
-ocupat · început 2026-11-30 17:41 · sarcina: Release os-537 (P6-292) + coada C-158 · estimat gata: 18:40
+liber · terminat 2026-11-30 18:52 · următorul pas: rezultatul os-537 (E10 pe rândurile ≥ 2); PREDĂRILE Cyber-GPU (v10 F3, S2, adunarea loturilor / U3 a–c)
