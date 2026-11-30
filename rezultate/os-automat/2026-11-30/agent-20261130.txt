@@ -259,3 +259,22 @@ Memorie: aproximativ 1 GB folosit, aproximativ 127 GB liberi. Reteaua merge la 1
 **Raport:** jurnalul testului e salvat pe stick (gpu-jurnal-283.txt) si a fost trimis pe GitHub fara eroare.
 **Abatere:** procesul 5 a fost oprit fortat (cod -9). Scrierea pe stick a avut o intarziere maxima de 0,8 secunde.
 
+2026-11-30 10:38 tura 1
+**Acum:** calculatorul a pornit de 2,4 secunde și nu rulează nicio lucrare. Folderul /usb/lucrari este gol, deci nu există pași, viteză sau pierderi de raportat.
+**Memorie:** liberă aproximativ 128 GB, folosită doar aproximativ 35 MB. Temperatura nu apare în date.
+**Rețea:** placa I219-LM este conectată la 100 Mb/s și are adresa 192.168.0.151. Au trecut 7 pachete trimise și 9 primite.
+**Discuri:** au fost găsite SSD-ul NVMe de 512 GB și stick-ul USB de 60 GB (montat la /usb, cu scriere permisă). Cititorul de carduri e gol, iar asta nu e o eroare.
+**Abateri:** la pornirea plăcii de rețea a lipsit semnalul „LAN_INIT_DONE”, totuși legătura a pornit. Pașii pentru acest tip de placă au fost testați doar pe model, nu pe calculator real.
+**De știut:** agentul și gh-ia au cerut acces la cheile de pe stick (github.token și claude.cheie).
+
+2026-11-30 10:50 tura 6
+**Ruleaza acum:** nicio lucrare; calculatorul e pornit de aproximativ 11 minute (651 s) si asteapta.
+
+**Memoria:** libera aproximativ 127 GB, folosita aproximativ 1 GB. Zona de lucru interna (heap) e plina in proportie de 96% (622072 din 648040 KiB).
+
+**Reteaua:** conectata la 100 Mb/s, adresa 192.168.0.151. S-au trimis 475 de pachete si s-au primit 1066.
+
+**Lipsa din date:** pasi, viteza, pierderi si temperatura nu apar, pentru ca nu ruleaza nicio lucrare.
+
+**Abateri:** niciuna. Jurnalul nu are randuri noi, deci nu sunt erori, avertismente sau teste neterminate.
+
