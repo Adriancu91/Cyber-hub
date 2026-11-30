@@ -1,1 +1,1 @@
-ocupat · început 2026-11-30 18:12 · sarcina: C-168 v10 F3b în SIMULARE (lista pasului cu ln_fwd_h16 + f16_copy, _nt pe v10) · estimat gata: 19:05
+liber · terminat 2026-11-30 19:46 · următorul pas: compararea rândului --pas-v10 când îl rulează centrul (H5, H6); fără el C-170 G4 (documentul despre cererea de viteză), apoi v10 F4 (dX / dW pe v10) și F3c
