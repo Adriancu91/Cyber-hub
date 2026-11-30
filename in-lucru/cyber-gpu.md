@@ -1,1 +1,1 @@
-ocupat · început 2026-11-30 01:12 · sarcina: C-157 p.2 — compararea os-530 (P3p pe loturi sintetice + date reale; lot 2 qkv lat) · estimat gata: 02:45
+liber · terminat 2026-11-30 02:36 · următorul pas: comparația rândului C-169 I3 (OS) când rulează; altfel C-169 III (documentul „2 din 4 sărite”), apoi v10 F0 + F1
