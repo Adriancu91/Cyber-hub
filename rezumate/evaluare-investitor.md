@@ -27,3 +27,4 @@ Proiecție orientativă (1 nov): 150+ simb/s + primul calcul pe placă → ~400�
 | 2026-11-29 seara | record lot 6 28 175 simb/s (~72 % din Windows); toate înmulțirile lotului 6 pe programul nou v9 | evaluarea neschimbată (~1,0–1,7 mil. €) |
 | 2026-11-30 noaptea | record lot 6 **pe datele reale** 28 187 simb/s (~72 % din Windows), cu aceleași numere ca PyTorch în toți cei 10 pași | evaluarea neschimbată (~1,0–1,7 mil. €) |
 | 2026-11-30 02:00 | record pe date reale 28 229 simb/s (108,82 ms, = PyTorch) | neschimbată |
+| 2026-11-30 03:45 | înmulțirea pe 8 biți proprie, 68–90 TOPS, ×2,6–5,1 față de cea mai bună pe 16 biți, rezultate exacte bit cu bit — lucru pe care PyTorch nu-l face la antrenare | +; drumul peste Windows devine realist (încă de dovedit la calitate) |
