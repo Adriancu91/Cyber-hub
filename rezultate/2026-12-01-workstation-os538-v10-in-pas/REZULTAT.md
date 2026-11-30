@@ -1,0 +1,15 @@
+# os-538 — v10 în pasul întreg (`--pas-v10`, P6-293), între doi martori P3p
+
+Pornit de centru 30 nov 23:25, gata 1 dec 00:13. Jurnale: `rezultate/os-automat/2026-11-30/ciclu-auto-20261130-2343 / -2358.txt`, `2026-12-01/ciclu-auto-20261201-0013.txt`. Date reale, lot 6 × 512, aceeași pornire.
+
+| Rând | Pas placă (median, 10 pași) | simb/s | Pasul întreg |
+|---|---|---|---|
+| 1: martor P3p | 109,06 ms | 28 168 | 109,00 ms |
+| 2: **P3p + `--pas-v10`** | **108,24 ms** | **28 380** | 107,92 ms (28 466) |
+| 3: martor P3p | 109,18 ms | 28 135 | 109,13 ms |
+
+- **v10 în pas: −0,88 ms față de media martorilor (109,12) = −0,8 %**, peste zgomotul de 0,3–0,6 ms și încadrat de martori de ambele părți. Toate trei = oracolul S141 în pașii 1–10 (aceleași numere).
+- **Record nou: 28 380 simb/s** (vechiul 28 238, os-530). Față de Windows / PyTorch (39 115): 0,726×.
+- Predicția: qkv pe v10 = 822 ‰ din v9 la înmulțirea singură; în pas câștigul e mic pentru că qkv e doar o parte a pasului — conform așteptării.
+- E10 nu a apărut (rândurile 2–3 cu resetul din interior).
+- Confirmare: pornită 00:18 cu ordinea inversă (v10 / martor / v10) în aceeași pornire.
