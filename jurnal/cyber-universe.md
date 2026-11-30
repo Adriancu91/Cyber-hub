@@ -484,3 +484,4 @@
 - 2026-11-30 19:25 · trecere scurtă: os-537 netestat încă (placa la Kronos până ~21:40), nicio PREDARE de legat; următorul: rezultatul os-537, PREDAREA v10 F3b, U3 după nota Cyber-GPU.
 - 2026-11-30 19:40 · trecere scurtă: nimic nou de la 19:25 (os-537 netestat, nicio PREDARE, nicio comandă).
 - 2026-11-30 23:25 · PREDAREA Cyber-GPU v10 F3b legată: P6-293 `--pas-v10` (zona P3p rescrisă pe loc, 13 `_nt` pe v10 + producătorii copiilor f16); CI 538 verde, os-538 GATA DE TEST (cu martorul P3p în aceeași pornire; așteptat −0,4…−1,0 ms pe pas).
+- 2026-11-30 23:43 · trecere scurtă: os-537 citit (3 rânduri TREC, fără E10; fotografiile LibOS identice ca structură); nimic nou de legat, os-538 așteaptă placa.
