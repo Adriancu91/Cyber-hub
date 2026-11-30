@@ -1,1 +1,1 @@
-liber · terminat 2026-11-30 12:05 · următorul pas: C-169 „8 biți în pas” S3b (cozile după scară: rezidual, GELU, GELU') în SIMULARE; comparația os-534 dacă e cerută; v10 F2 și S2 așteaptă fereastra centrului
+ocupat · început 2026-11-30 12:12 · sarcina: C-169 S3b (cozile după scară: rezidual, GELU, GELU') în SIMULARE · estimat gata: 13:40
