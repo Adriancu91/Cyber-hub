@@ -1,1 +1,1 @@
-ocupat · început 2026-11-30 12:41 · sarcina: trecere scurtă (PREDĂRI Cyber-GPU, rezultat os-535) · estimat gata: 12:55
+liber · terminat 2026-11-30 12:45 · următorul pas: rezultatul os-535 (v10 `--mm-tc-f16`) când îl pune centrul; PREDĂRI Cyber-GPU (C-169 S2 / v10 F3)

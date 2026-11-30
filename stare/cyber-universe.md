@@ -1,6 +1,6 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 12:30 2026-11-30 (ora României) · sesiunea 11:12 · **CI 535 verde → GATA DE TEST: os-535 (P6-290 `--mm-tc-f16`, v10 F2)** · nicio PREDARE nouă de legat
+**Actualizat:** 12:45, 30 nov (ora României) · **de:** sesiunea OS (trecere scurtă; nimic nou de legat, os-535 așteaptă placa)
 
 ## Acum
 - **Rezultat placă os-534 = P6-288 + P6-289 (E11)** (`rezultate/os-automat/2026-11-30/ciclu-auto-20261130-1053.txt`, `gpu-jurnal-284/285`): **E11 rezolvat** — `RAM contigua sub 4 GiB pentru lot si zona lansarilor (P6-289, E11) luata la inceput …: 73728 KiB, DA`, pasul a rulat. Lot 6 `--date-reale`, P3p: **108 942 µs pe pas = 28 198 simb/s** (pasul întreg 108 904 µs), **ACELEAȘI NUMERE ca oracolul S141** (pierderea 4,2e-5, norma 5,6e-4) → TRECE. Tabloul sub sarcină (P6-287): 10 citiri, nucleul median **1 905 MHz**, memoria 9 501 MHz, încărcarea **100 %**, puterea mediană 66 W / maximă 180 W, 58 °C, motive de încetinire = 5. **Dar** pașii au rulat la 737,2–742,0 s după cererea de viteză maximă (ține 600 s) → **în afara ferestrei** (P6-288: 0 din 10 în fereastră; cu `--viteza-1800` ar fi încăput toți). Comparația mai departe: Cyber-GPU.
