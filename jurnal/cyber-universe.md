@@ -476,3 +476,4 @@
 - 2026-11-30 12:45 · trecere scurtă: nicio PREDARE nouă, os-535 așteaptă placa; fără cod nou.
 - 2026-11-30 13:12 · trecere scurtă: nicio PREDARE nouă, os-535 așteaptă placa; fără cod nou.
 - 2026-11-30 13:43 · trecere scurtă: nicio PREDARE nouă, os-535 așteaptă placa; fără cod nou.
+- 2026-11-30 14:13 · trecere scurtă C-158: nicio PREDARE de legat (C-169 S3b doar informare), nicio comandă nouă; os-535 așteaptă placa (laboratorul Kronos până la 17:30).
