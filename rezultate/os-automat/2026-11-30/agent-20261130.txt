@@ -228,3 +228,10 @@ De urmărit: placa de rețea a semnalat „LAN_INIT_DONE nu a venit” la pornir
 - **Lipsesc:** pasii, viteza si pierderile, pentru ca nu ruleaza nicio lucrare. Temperatura nu apare in date.
 - **Abateri:** nicio eroare si niciun avertisment.
 
+2026-11-30 04:27 tura 1
+**Acum nu ruleaza nicio lucrare.** Calculatorul e pornit de aproximativ 37 de minute. Testul placii video (C-54) s-a terminat: **toti cei 17 pasi au trecut**, cu 4736 de scrieri.
+**Abatere 1:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Blocarea a functionat, dar cererile au existat.
+**Abatere 2:** firul 5 s-a oprit cu codul -9, adica a fost oprit fortat, nu s-a incheiat normal.
+Rapoartele au fost trimise pe GitHub fara eroare. Pe stick-ul USB, cea mai lunga scriere a durat 811 ms, iar media a fost de 4 ms.
+Memorie: aproximativ 1 GB folosit, aproximativ 127 GB liberi. Reteaua merge la 100 Mb/s. Nu am primit cifre despre temperatura, viteza de lucru sau pierderi.
+
