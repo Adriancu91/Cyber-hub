@@ -1,1 +1,1 @@
-ocupat · început 2026-11-30 06:11 · sarcina: CI 534 (P6-288+P6-289) → os-534 GATA DE TEST; rezultatele os-532; PREDĂRI Cyber-GPU · estimat gata: 07:40
+liber · terminat 2026-11-30 07:15 · următorul pas: rezultatele os-534 (E11 la primul rând) și os-532; PREDĂRI Cyber-GPU
