@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 00:12 · sarcina: C-157 p.2 — compararea os-538 (--pas-v10, H5/H6) + profilul pasului cu v10 pentru OS · estimat gata: 01:27
+liber · terminat 2026-12-01 01:39 · următorul pas: rândul --pas-v10 cu profilul legat (H5, H6a) sau rândul scurt --mm-tc-f16-dxdw (F4b) când dă centrul fereastra; fără ele F3c (copiile f16 scrise de opt_step)
