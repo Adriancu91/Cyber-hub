@@ -481,3 +481,13 @@ Agentul a citit fișierele de acces /usb/github.token și /usb/claude.cheie.
 
 **Abateri:** nu există erori sau avertismente, toate rândurile sunt informative. La fiecare ciclu, o scriere a GPU (adresa 0xbb0090) nu se păstrează: se scrie 1 și se citește 0. Tot la fiecare ciclu, jurnalul notează că „soneria” canalului de lucru e scrisă fără să fie verificată. Ciclul se repetă identic, fără un rezultat final al testului.
 
+2026-11-30 22:58 tura 1
+**Acum:** nicio lucrare nu ruleaza. Calculatorul e pornit de aproximativ 43 de minute. Testul complet al placii video s-a terminat: **toti cei 17 pasi au trecut**, cu 4736 scrieri. Raportul a fost trimis pe GitHub fara eroare.
+
+**Cifre:** memorie libera aproximativ 127 GiB, folosita aproximativ 1 GiB. Placa video are 8 GiB. Reteaua e conectata la 100 Mb/s. Jurnalul nu are pasi de antrenare, viteza, pierderi sau temperatura.
+
+**Abateri:**
+- Sistemul a blocat **11 scrieri** cerute in afara zonei permise, toate la pasul „i8e-golden”. Blocarea a functionat, iar testul a trecut oricum.
+- **Firul 5 a fost oprit fortat** (cod -9) la 2588 s. Jurnalul nu spune ce era acest fir.
+- O scriere pe stick-ul USB a durat 829 ms, fata de o medie de 4 ms.
+
