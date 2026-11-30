@@ -307,3 +307,10 @@ Memorie: aproximativ 1 GB folosit, aproximativ 127 GB liberi. Reteaua merge la 1
 
 Datele nu contin pasi de antrenare, viteza, pierderi sau temperatura.
 
+2026-11-30 11:26 tura 1
+- **Ce ruleaza:** nicio lucrare activa. Calculatorul e pornit de aproximativ 45 de minute.
+- **Testul placii video (C-54):** s-a terminat si toti cei 17 pasi au trecut (2562 scrieri). Rapoartele au fost trimise pe GitHub fara eroare.
+- **Abatere 1:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Blocarea a functionat, dar e de urmarit.
+- **Abatere 2:** firul 5 s-a oprit fortat (cod -9). Restul firelor s-au incheiat normal.
+- **Cifre:** memorie libera 129573 MiB, folosita ~1,2 GiB. Reteaua merge la 100 Mb/s. Scrierile pe stick au durat in medie 3,7 ms, cea mai lunga 812 ms. Nu am date despre temperatura, pasi de antrenare, viteza sau pierderi.
+
