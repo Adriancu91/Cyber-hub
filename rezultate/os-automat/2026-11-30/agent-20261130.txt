@@ -314,3 +314,18 @@ Datele nu contin pasi de antrenare, viteza, pierderi sau temperatura.
 - **Abatere 2:** firul 5 s-a oprit fortat (cod -9). Restul firelor s-au incheiat normal.
 - **Cifre:** memorie libera 129573 MiB, folosita ~1,2 GiB. Reteaua merge la 100 Mb/s. Scrierile pe stick au durat in medie 3,7 ms, cea mai lunga 812 ms. Nu am date despre temperatura, pasi de antrenare, viteza sau pierderi.
 
+2026-11-30 14:28 tura 1
+Calculatorul a pornit acum 2,4 secunde (pornirea a durat aproape 3 s). **Nu ruleaza nicio lucrare**, iar in /usb/lucrari nu e nicio fisa.
+Memorie: aproape toata e libera (circa 130 GB). Sistemul foloseste doar circa 35 MB.
+Discurile sunt vazute (SSD SK hynix 512 GB si stick-ul USB de 30 GB, cu scriere permisa), la fel mouse-ul si tastatura. Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
+Reteaua merge: legatura la 100 Mb/s, adresa 192.168.0.151, routerul raspunde.
+Abatere: placa de retea a semnalat ca un pas de initializare nu s-a confirmat ("LAN_INIT_DONE nu a venit"), dar legatura functioneaza. Sistemul mai noteaza ca driverul acestei placi e testat doar pe model, nu si pe hardware real.
+Jurnalul nu are date despre temperatura, pasi sau pierderi.
+
+2026-11-30 14:34 tura 1
+- **Acum:** nu ruleaza nicio lucrare (lista din /usb/lucrari e goala). Calculatorul e pornit de aproximativ 5 minute. Reteaua merge la 100 Mb/s, cu adresa 192.168.0.151.
+- **Test placa video (C-54):** toti cei 17 pasi au trecut, cu 4847 scrieri. Placa are 8192 MiB memorie video. Raportul complet e in /usb/raport/gpu-jurnal-290.txt.
+- **De urmarit:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi. Scrierile pe stick-ul USB au durat in medie 3,7 ms, dar cea mai lunga a avut 812 ms.
+- **Abatere:** firul 5 s-a oprit cu codul -9, adica a fost oprit fortat. Celelalte procese s-au terminat normal. Rapoartele au fost trimise pe GitHub fara eroare.
+- **Memorie:** sunt folositi circa 424 MiB, iar liberi raman circa 130 000 MiB. Pasi, viteza, pierderi si temperatura nu apar, pentru ca nu ruleaza nicio lucrare.
+
