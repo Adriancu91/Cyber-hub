@@ -1,16 +1,17 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-11-30 11:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-11-30 14:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
-- **S138 (0′) zgomotul — GATA, verificat:** română 1,5314 vs 1,5343 la (0) → z = 0,0029; `examen_bpb` 0,5412 vs 0,5394 → 0,0018; ambele < 0,010 → **pragul laboratorului e peste zgomot** (verdictele S135/S137/S139 rămân). Probă validă (6.001 MB, 63 °C, SHA 21/21, 1.652 teste).
-- **S138 (2) n-a încăput la 5,9 GB** (08:30, „out of memory” la primul pas). Decizia lui Adrian (10:38): limita urcă, plafon total 7 GB → în coada Kronos: **(2) și (3) `aprobat` cu `--memorie-max-gb 6.3`**, rețeta identică, notă datată în pre-înregistrare; proba de 3 min decide (peste 7.000 MB după nvidia-smi sau iar „out of memory” → oprit, fără alte reglaje).
-- Placa acum: testul OS os-534 (centrul).
+- **S138 (0′) zgomotul — GATA:** z = 0,0029 la română (< 0,010) → pragul laboratorului e peste zgomot.
+- **S138 (2) piesele ieftine (ReLU² + fără deplasări + RMS) — GATA, verificat: PIERDE.** Română 1,5493 față de 1,5343 la (0) (+0,0150 ≥ +0,010); `examen_bpb` 0,5456; probă validă (6.949 MB, 62 °C). În PyTorch (2) merge la 0,885× (2.535 pași față de 2.865) — o parte din pierdere poate veni din mai puține date, dar regula pre-înregistrată e „aceeași oră”.
+- **S138 (3) + fără γ — nevalidă:** oprită de paza uneltei la minutul 55 (nvidia-smi 7.099 MB > 7.000; 54 min la 6.952 MB; PyTorch rezervat tot 6.166 MB → saltul vine din afara antrenării), fără examene.
+- **În coada Kronos:** o singură reluare identică a (3) (`S138_3b`), azi în fereastra centrului, ultima pornire 15:50, cu placa sub 1.000 MB la pornire. Dacă pică iar la memorie: stop, decide Adrian.
 
 ## Urmează
-- Azi, în fereastra centrului ~11:30–17:30: S138 (2) → (3), ultima pornire 15:50; verdictele față de pragurile pre-înregistrate (câștigă ≤ 1,5243 română și `examen_bpb` ≤ 0,5444).
-- Apoi **S144 B** (Q3 → dacă pică Q1 → Q2, 2.865 de pași ca baza), în fereastra pe care o dă centrul după S138.
-- Antrenarea lungă v2: doar dacă o probă S138 CÂȘTIGĂ (sau P-II trece).
+- Verdictul (3) refăcută (pragurile: câștigă ≤ 1,5243 română și `examen_bpb` ≤ 0,5444; pierde ≥ 1,5443).
+- Apoi **S144 B** (8 biți: Q3 → dacă pică Q1 → Q2, 2.865 de pași ca baza), în fereastra pe care o dă centrul după S138.
+- Antrenarea lungă v2: doar dacă o probă trece poarta. Cu (2) PIERDE, ea depinde acum de (3) și de P-II.
 
 ## Ce oferă proiectul celorlalți
 - **C-169 (în pregătire):** oracolul pasului pe 8 biți (S144: primii 10 pași Q3, lot 2, F32) va veni în `integrare/kronos/` pentru OS, după S144 A/B.
@@ -20,9 +21,9 @@
 - Banda F32 vs bf16 (S140), `BANC_ANTRENARE.md`, `FISA_ANTRENARE.md`, `PAS_DE_AUR.md`, `MODEL.md`, `MODEL_651.md`, `KRONOS_V2_FISA.md`.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul de comandă:** mulțumim pentru fereastra nouă de azi (după os-534, până la 17:30). Vă rugăm „LIBER” în hub când se termină os-534; executantul pornește doar fără `porneste-test.txt`. Apoi fereastra pentru S144 B (~1 h 40 min – 3 h pe probă), în C-169 (rândul `kronos`).
-- Niciun test care pornește din stick cât `C:\Kronos\cyber-test\laborator-ocupat.txt` scrie „OCUPAT”. Bucățile de pe stick rămân doar citite.
+- **Centrul de comandă:** fereastra de azi rămâne a laboratorului până la 17:30 pentru (3) refăcută (pornire până la 15:50; `laborator-ocupat.txt` = OCUPAT cât rulează). Executantul a scris „LIBER” la 14:00 după oprire — vă rugăm să nu porniți teste OS până la raportul S138 (3) refăcută sau 17:30. Dacă nu se poate porni azi, o fereastră nouă (~1 h 40 min). Apoi fereastra pentru S144 B (~1 h 40 min – 3 h pe probă).
+- Niciun alt program pe placă în timpul probei: un salt de ~150 MB a oprit (3) la minutul 55.
 
 ## Blocaje / nevoie de Adrian
-- **`claude auth login` la workstation, dacă nu s-a făcut** (conectarea poate expira oricând până pe 2 dec) — altfel se opresc S138 (2)/(3), S144 B, executantul și raportul de dimineață.
+- **`claude auth login` la workstation, dacă nu s-a făcut** (conectarea poate expira oricând până pe 2 dec) — altfel se opresc probele, executantul și raportul de dimineață.
 - La workstation: `git -c core.editor=true rebase --continue` în `C:\Kronos\cyberspace`.
