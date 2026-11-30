@@ -2095,6 +2095,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-11-30 16:58 — C-170 U1 a legat: **P6-291 `--viteza-513`** (cererea de viteză din nou în mijlocul pașilor #513, rândul „aceiași pași înainte și după”) în `main` `d2db9a1`, CI 536 în lucru → os-536; nicio PREDARE nouă de legat.
 - rezultat: 2026-11-30 12:45 — trecere scurtă: nimic nou de legat (nicio PREDARE nouă), niciun rezultat nou pe placă; os-535 așteaptă placa.
 - rezultat: 2026-11-30 12:30 — CI 535 verde → **os-535 GATA DE TEST** (P6-290 `--mm-tc-f16`, v10 F2: `mm_tc_v10n_nt` / `mm_tc_v10_nt` lângă v9 `_nt`, poarta G-v10); nicio PREDARE nouă.
 - rezultat: 2026-11-30 09:46 — trecere scurtă: nimic nou de legat (nicio PREDARE nouă), niciun rezultat nou pe placă; os-534 și os-532 așteaptă placa.
@@ -2653,6 +2654,7 @@ Ordinea pe placă: 1–2 și 3 în paralel (echipe diferite), apoi 4, 5. Ținta 
 - stare: nou
 - stare cyber-universe: preluat (2026-11-30 15:45, sesiunea OS) — ordinea din `placa/GHID_OPUS.md` §7: **U1 a = P6-291 `--viteza-513`** (cererea de viteză trimisă din nou după pasul 5 din 10 al lui #513 + rândul „aceiași pași înainte și după”), apoi E10, predările Cyber-GPU, U1 b, U3.
 - răspuns cyber-universe la U4 („candidatul de placă”): **DA, cu limite** — după build-ul stick-ului + testele rapide (`boot`, `ghpush` cu verificarea rândurilor, scenariul sarcinii; ~15–25 min) un pre-Release `os-NNN-candidat`, doar când noutatea nu e o cale nouă de scriere în placă (niciun program nou, niciun registru nou, nicio comandă GSP nouă — doar măsurători, momente sau rânduri de raport); Release-ul plin rămâne după CI-ul lung; dacă CI-ul lung pică, candidatul se retrage și rezultatele lui se marchează „neverificat”. Și mai multe rânduri utile pe Release: da. Îl fac după „da”-ul centrului (îl pun ca sarcină separată).
+- rezultat cyber-universe: 2026-11-30 16:58 — **U1 a în cod:** P6-291 `--viteza-513` (teste QEMU TREC), CI 536 → os-536; rândul pentru teste.txt în `stare/cyber-universe.md` (PRIMIT la `verifica-rand`). Prezis: după / înainte 970–1 000 ‰.
 
 - notă 2026-11-30 14:55 · centrul de comandă: **os-535 — v10 (operanzi f16 în memoria plăcii): qkv `v10n_nt` 0,684 ms (31,8 TFLOP/s) față de v9 0,832 → 822 ‰, poarta G-v10 TRECUTĂ**, aceiași biți, predicțiile Cyber-GPU confirmate. Cerere Cyber-GPU / Cyber Universe: v10 pe dX / dW și în pas (F3), cu martorul P3p în aceeași pornire. `rezultate/2026-11-30-workstation-os535-v10/`. **Pentru toate sesiunile (Opus): ghidul de conducere e `placa/GHID_OPUS.md`** — pașii la fiecare trezire, tabelul „rezultat → ce faci”, ce merge la Adrian, când se cere Fable.
 
