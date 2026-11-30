@@ -5,3 +5,15 @@ Calculatorul e pornit de aproximativ 37 de minute.
 **Reteaua** functioneaza: legatura activa la 100 Mb/s, adresa 192.168.0.151, 3502 pachete trimise si 5227 primite.
 Temperatura nu apare in datele primite. Jurnalul nu are randuri noi, deci nu exista erori sau avertismente.
 
+2026-12-01 00:13 tura 1
+**Acum nu ruleaza nicio lucrare.** Calculatorul e pornit de aproximativ 43 de minute. Memoria e in regula: libera 129.700 MiB, folosita aproximativ 1.065 MiB. Reteaua merge la 100 Mb/s.
+
+**Testul placii video (C-54) s-a terminat cu bine:** toti cei 17 pasi au trecut, cu 4.736 de scrieri. Placa are 8.192 MiB memorie video. Rapoartele au fost trimise pe GitHub fara eroare.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Protectia a functionat, dar e de urmarit.
+- Firul 5 a fost oprit fortat (cod -9). Jurnalul nu spune de ce.
+- Pe stick-ul USB, cea mai lunga scriere a durat 825,7 ms, fata de 3,8 ms in medie.
+
+Nu exista date despre pasi de antrenare, viteza, pierderi sau temperatura.
+
