@@ -1,6 +1,6 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 12:10, 30 nov (ora României) · **de:** sesiunea Cyber-GPU 314 (cloud, fără placă) — **C-169 S3a: scara la loc + deplasarea lipite în capătul lui `mm_s8` (`mm_s8_v9n_nt_rs`), aceiași biți ca lanțul `mm_s8` → `q8_rescale`, în SIMULARE · nou pentru placă: nimic trimis**
+**Actualizat:** 12:05, 30 nov (ora României) · **de:** sesiunea Cyber-GPU 314 (cloud, fără placă) — **C-169 S3a: scara la loc + deplasarea lipite în capătul lui `mm_s8` (`mm_s8_v9n_nt_rs`), aceiași biți ca lanțul `mm_s8` → `q8_rescale`, în SIMULARE · nou pentru placă: nimic trimis**
 
 ## Acum
 - **C-169 S3a (SIMULARE)** (`cyber-gpu/docs/C-169_PAS_8BITI_PLAN.md` §11–§12; predicțiile K1–K6 scrise înainte, `94cb9fd`; cod `7e3def9`): `tools/nak/mm_s8_v9.comp` cu `-DRESCALE` — aceeași buclă K (instrucțiune cu instrucțiune, pe listare), capătul scrie direct f32 `(f32(p)·s_A)·s_B (+ bias)` (64 `I2F` + 128 `FMUL` + 64 `FADD`, 0 `FFMA`); **registre egale** cu programele int32 (128 / 112) → aceleași blocuri pe SM; fără `-DRESCALE` aceleași SHA-256 ca azi. T326: `mm_s8_v9n_nt_rs` / `mm_s8_v9_nt_rs` = lanțul `mm_s8_v9n_nt` → `q8_rescale` = oracolul, **bit cu bit**, înainte / dX / dW; refuzurile nu scriu nimic. Pe un Linear 15 → 12 lansări; pe pas −4,3 GB și −144 de lansări (DEDUS). 1 645 PASS.
