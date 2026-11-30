@@ -235,3 +235,11 @@ De urmărit: placa de rețea a semnalat „LAN_INIT_DONE nu a venit” la pornir
 Rapoartele au fost trimise pe GitHub fara eroare. Pe stick-ul USB, cea mai lunga scriere a durat 811 ms, iar media a fost de 4 ms.
 Memorie: aproximativ 1 GB folosit, aproximativ 127 GB liberi. Reteaua merge la 100 Mb/s. Nu am primit cifre despre temperatura, viteza de lucru sau pierderi.
 
+2026-11-30 04:33 tura 1
+- Calculatorul a pornit acum 2,4 secunde și **nu rulează nicio lucrare** (folderul cu lucrări de pe stick e gol), deci nu există pași, viteză sau pierderi.
+- **Memorie:** aproape toată e liberă (circa 128 GB). Sistemul folosește doar circa 35 MB. Nu am primit date despre temperatură.
+- **Dispozitive:** mouse-ul, tastatura, discul intern de 512 GB și stick-ul USB de 30 GB merg. Cititorul de carduri e gol, iar asta nu e o eroare.
+- **Internet:** cablul merge la 100 Mb/s, iar calculatorul are adresa 192.168.0.151 și primește răspuns de la router.
+- **De urmărit:** la pornire, placa de rețea a semnalat că un pas de inițializare nu a confirmat ("LAN_INIT_DONE nu a venit"). În plus, pașii pentru acest tip de placă au fost testați doar pe simulator, nu pe calculator real. Deocamdată rețeaua funcționează.
+- Agentul a citit cheile de acces de pe stick (GitHub și Claude), cum face la fiecare pornire.
+
