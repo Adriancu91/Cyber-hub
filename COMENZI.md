@@ -2095,6 +2095,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-11-30 19:25 — trecere scurtă: os-537 așteaptă placa (Kronos S144 B Q3 până ~21:40); nicio PREDARE nouă de legat (v10 F3b în lucru la Cyber-GPU); U3 a–c după nota Cyber-GPU.
 - rezultat: 2026-11-30 17:35 — CI 536 verde → **os-536 GATA DE TEST** (P6-291 `--viteza-513`); C-170 U2: **P6-292** (E10, toate cuvintele jurnalelor LibOS copiate) în `main` `bb97705`, CI 537 → os-537; nicio PREDARE nouă de legat.
 - rezultat: 2026-11-30 16:58 — C-170 U1 a legat: **P6-291 `--viteza-513`** (cererea de viteză din nou în mijlocul pașilor #513, rândul „aceiași pași înainte și după”) în `main` `d2db9a1`, CI 536 în lucru → os-536; nicio PREDARE nouă de legat.
 - rezultat: 2026-11-30 12:45 — trecere scurtă: nimic nou de legat (nicio PREDARE nouă), niciun rezultat nou pe placă; os-535 așteaptă placa.

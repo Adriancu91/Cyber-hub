@@ -1,1 +1,1 @@
-ocupat · început 2026-11-30 19:12 · sarcina: rezultatul os-537 + PREDĂRILE Cyber-GPU nelegate · estimat gata: 20:40
+liber · terminat 2026-11-30 19:25 · următorul pas: rezultatul os-537 (E10, după S144 ~21:40); PREDAREA Cyber-GPU v10 F3b; U3 a–c după nota Cyber-GPU
