@@ -523,3 +523,10 @@ Temperatura nu apare in date. In jurnal nu sunt randuri noi, deci nu exista eror
 **Lipsesc din date:** pasi, viteza, pierderi si temperatura nu apar.
   abatere: [ 968.930] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
 
+2026-11-30 23:56 tura 14
+**Nu ruleaza nicio lucrare** in /usb/lucrari, deci nu exista pasi, viteza sau pierderi de raportat.
+Calculatorul e pornit de aproximativ **27 de minute** (1601 secunde).
+**Memorie:** libera circa 126 GB, folosita circa 1,2 GB. Zona interna de lucru (heap) e plina in proportie de aproximativ 70% (622 din 895 MB).
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151. Pachete trimise 2224, primite 3502.
+**Temperatura** nu apare in date. Nu sunt randuri noi in jurnal, deci nicio eroare sau avertisment.
+
