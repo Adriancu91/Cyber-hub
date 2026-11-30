@@ -385,3 +385,15 @@ Nu am date despre pasi, viteza, pierderi sau temperatura. Jurnalul nu are randur
 **Pasi, viteza, pierderi, temperatura:** nu exista date, pentru ca nu ruleaza niciun antrenament.
 **Probleme:** nu apar erori, avertismente sau teste neterminate.
 
+2026-11-30 18:03 tura 1
+**Acum nu ruleaza nicio lucrare** (lista din /usb/lucrari e goala). Calculatorul e pornit de aproximativ 28,5 minute. Memoria e in regula: libera aproximativ 129.700 MiB, folosita aproximativ 1.064 MiB. Reteaua merge la 100 Mb/s. Temperatura nu apare in date.
+
+**Testul placii video (C-54):** toti cei 17 pasi au trecut, cu 4.736 de scrieri. Placa are 8.192 MiB memorie video.
+
+**Abateri de urmarit:**
+- Sistemul a refuzat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi.
+- Firul 5 s-a oprit cu codul -9, adica a fost oprit fortat, nu s-a terminat normal.
+- Scrierile pe stick-ul USB au durat in medie 3,8 ms, dar cea mai lunga a durat 812,7 ms.
+
+Rapoartele au fost trimise pe GitHub fara eroare.
+
