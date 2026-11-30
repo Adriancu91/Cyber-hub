@@ -12,3 +12,8 @@
 - **Record nou pe date reale: 108,82 ms = 28 229 simb/s** (≈ 72 % din Windows), cu aceleași numere ca PyTorch în toți cei 10 pași.
 - Toate citirile pe date reale până acum: P3p 108,99 / 108,82; martor 109,46 / 109,22 / 109,33 → P3p e mai rapid cu ~0,4–0,5 ms de fiecare dată; zgomotul dintre porniri ~0,2–0,3 ms pe aceeași variantă.
 - **E11 (nou):** primul rând al pornirii s-a oprit la `antrenare mini` cu „memorie insuficientă” (69 MB). Pentru Cyber Universe.
+
+## Pornirea scurtă de la 02:17 (P3p date reale lot 6 × 2)
+- Rândul 1: **E11 din nou** — `antrenare mini … memorie insuficienta` (jurnal `gpu-jurnal-274.txt`, 343 KB, identic ca mărime cu 269). Tipar: **primul rând al pornirii, când e lot 6 pe date reale** (01:12 și 02:17); la 00:10 primul rând a fost lot 2 pe date reale și a mers.
+- Rândul 2: P3p **108,79 ms = 28 238 simb/s** (record mic, = S141).
+- Citirile P3p pe date reale: 108,99 / 108,82 / 108,79 → media 108,87; martorul 109,46 / 109,22 / 109,33 → media 109,34. **P3p −0,47 ms, stabil.**
