@@ -64,3 +64,8 @@ Nu exista randuri noi in jurnal, deci nicio eroare sau avertisment.
 
 **Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Totusi, la fiecare ciclu, o scriere la placa video (adresa 0xbb0090, valoarea 1) se citeste inapoi ca 0, deci valoarea nu ramane scrisa. Jurnalul mai noteaza ca „soneria” canalului de lucru se scrie fara sa fie verificata dupa aceea.
 
+2026-12-01 01:08 tura 1
+**Acum:** nicio lucrare nu ruleaza. Calculatorul e pornit de aproximativ 43 de minute. Testul placii video (C-54) s-a terminat: toti cei 17 pasi au trecut, cu 4775 scrieri. Rapoartele au fost trimise pe GitHub fara eroare.
+**Cifre:** memorie libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB. Placa video are 8 GiB. Reteaua merge la 100 Mb/s. Scrierile pe stick dureaza in medie 4,1 ms, cea mai lunga 812 ms. Pasi, viteza, pierderi si temperatura nu apar in datele primite.
+**Abateri:** sistemul a blocat 11 scrieri care ieseau din zona permisa, toate la pasul „i8e-golden”, desi pasul a trecut. Firul 5 a fost oprit fortat (cod -9).
+
