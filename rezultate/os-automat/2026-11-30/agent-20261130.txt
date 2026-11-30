@@ -252,3 +252,10 @@ Memorie: aproximativ 1 GB folosit, aproximativ 127 GB liberi. Reteaua merge la 1
 
 **Abateri:** in jurnal nu sunt randuri noi, deci nu apar erori sau avertismente. Nu sunt raportati pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza niciun antrenament.
 
+2026-11-30 04:48 tura 1
+**Acum:** nicio lucrare de antrenare nu ruleaza. Calculatorul e pornit de aproximativ 14 minute, iar reteaua merge (100 Mb/s).
+**Memoria:** aproape toata e libera (~127 GiB), sunt folosite doar ~1 GiB. Nu exista date despre pasi, viteza, pierderi sau temperatura.
+**Testul placii video (gpu0) s-a oprit la pasul i7-citit:** „Booter refuzat sau GSP RISC-V oprit”. Primii 5 pasi au trecut, urmatorii 9 au fost sariti, iar curatenia s-a facut corect.
+**Raport:** jurnalul testului e salvat pe stick (gpu-jurnal-283.txt) si a fost trimis pe GitHub fara eroare.
+**Abatere:** procesul 5 a fost oprit fortat (cod -9). Scrierea pe stick a avut o intarziere maxima de 0,8 secunde.
+
