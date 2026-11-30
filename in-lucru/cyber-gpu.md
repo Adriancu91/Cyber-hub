@@ -1,1 +1,1 @@
-liber · terminat 2026-11-30 04:40 · următorul pas: planul „8 biți în pas” (C-169 piciorul I: rotunjirea operanzilor, aranjarea dW, predicțiile înainte, SIMULARE), apoi v10 F0 + F1
+ocupat · început 2026-11-30 05:11 · sarcina: C-169 piciorul I (8 biți în pas: rotunjirea operanzilor, aranjarea dW, predicții, SIMULARE) · estimat gata: 07:00
