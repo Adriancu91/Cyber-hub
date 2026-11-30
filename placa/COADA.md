@@ -34,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 30 nov 17:10 · centru · U1 (os-535) gata 16:53: P3p 108,83 ms vs martor 109,45 (−0,62), fără E10. Laboratorul nu a pornit S144 (nepregătit); urmează os-536 imediat ce CI 536 e verde.
 - 30 nov 16:20 · centru · S138 (3) refăcută PIERDE (română 1,5522, +0,0179) → piciorul M închis; pornit U1 (os-535). Placa liberă 16:05–16:20 (15 min): predarea automată K2 nu e făcută.
 - 30 nov 14:49 · Kronos · pornită S138 (3) refăcută (proba de 3 min 6 817 MB / 61 °C; placa avea 460 MB înainte), sfârșit ~16:40.
 - 30 nov 14:41 · centru · os-535 gata (v10: poarta trecută, 0,684 ms); placa LIBERĂ pentru S138 (3) refăcută; testul următor pregătit pe stick.
