@@ -77,3 +77,13 @@ Rețeaua merge: cablu la 100 Mb/s, adresa 192.168.0.151, iar routerul răspunde.
 Nu sunt erori. De reținut: placa de rețea a raportat că semnalul de inițializare (LAN_INIT_DONE) nu a venit, deși apoi a pornit normal. Pașii ei de pornire au fost testați doar pe simulator, nu pe acest tip de calculator. Cititorul de carduri e gol și a fost sărit, ceea ce e normal.
 Agentul a citit cheile de GitHub și Claude de pe stick.
 
+2026-12-01 01:42 tura 1
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de circa 3 minute si 20 de secunde. Testul placii video (C-54) s-a terminat: **toti cei 17 pasi au trecut**, cu 3197 scrieri. Rapoartele au fost trimise pe GitHub fara eroare.
+
+**Cifre:** placa video are 8192 MiB memorie. Memoria libera e de 130347 MiB, iar cea folosita e de circa 418 MiB. Reteaua e conectata la 100 Mb/s. Nu sunt date de pasi, viteza, pierderi sau temperatura.
+
+**Abateri:**
+- Sistemul a **refuzat 11 scrieri** cerute in afara zonei permise, toate la pasul i8e-golden. Testul a trecut totusi.
+- Firul 5 s-a oprit cu codul -9, adica a fost oprit fortat.
+- Cea mai lunga scriere pe stick-ul USB a durat 813.7 ms, fata de o medie de 3.8 ms.
+
