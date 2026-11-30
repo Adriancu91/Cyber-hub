@@ -1,1 +1,1 @@
-liber · terminat 2026-11-30 23:43 · următorul pas: rezultatul os-538 (--pas-v10 lângă martorul P3p); la primul E10 nou perechea LibOS → Cyber-GPU; U3 a–c după nota Cyber-GPU
+ocupat · început 2026-12-01 00:13 · sarcina: C-168 v10 F4a (--mm-tc-f16-dxdw) → Release os-539 · estimat gata: 02:30
