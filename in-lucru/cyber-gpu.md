@@ -1,1 +1,1 @@
-liber · terminat 2026-11-30 23:49 · următorul pas: compararea rândului --pas-v10 (H5, H6), apoi rândul scurt --mm-tc-f16-dxdw (K6) când dă centrul fereastra; fără ele F3c sau producătorii dY în f16
+ocupat · început 2026-12-01 00:12 · sarcina: C-157 p.2 — compararea os-538 (--pas-v10, H5/H6) + profilul pasului cu v10 pentru OS · estimat gata: 01:27
