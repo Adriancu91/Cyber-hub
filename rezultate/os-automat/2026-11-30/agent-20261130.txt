@@ -167,3 +167,14 @@ Agentul a citit cheile de pe stick (github.token, claude.cheie), iar gh-ia a cit
 
 **Lipsesc:** datele de temperatura, pasi, viteza si pierderi nu apar in ce am primit.
 
+2026-11-30 03:25 tura 11
+**Ce ruleaza:** nicio lucrare pornita din `/usb/lucrari`. Placa video (GPU) ruleaza testul „C-55 gpu lant: fereastra cu Adrian (P6-42)” si repeta aceeasi secventa de scrieri cam la fiecare 0,44 s.
+
+**Calculatorul:** pornit de circa 21 de minute. Memorie folosita ~598 MiB, libera ~127 GiB. Zona de lucru interna (heap) e plina in proportie de ~75% (256718 din 340716 KiB).
+
+**Retea:** conectata la 100 Mb/s, IP 192.168.0.151. 895 de pachete trimise si 1533 primite.
+
+**Lipsesc din date:** pasi, viteza, pierderi si temperatura.
+
+**Abateri:** nu apar erori sau avertismente, toate randurile sunt informative. Totusi, testul GPU nu arata niciun semn ca s-ar fi terminat, doar se repeta. Soneria canalului de lucru primeste 1, dar raspunde 0. Jurnalul precizeaza ca aici nu se face recitire, deci acel 0 ar putea fi normal. Ultimul rand din jurnal e vechi de ~35 de secunde.
+
