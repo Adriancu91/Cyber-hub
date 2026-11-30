@@ -1,6 +1,6 @@
 # Dispeceratul plăcii de pe workstation — „placa nu stă”
 
-Ținut de centrul de comandă. Decizia lui Adrian, 30 nov 2026 14:39: „reorganizează-te tu și celelalte sesiuni în așa fel să nu
+Ținut de centrul de comandă. Cum se conduce de pe Opus: `placa/GHID_OPUS.md`. Decizia lui Adrian, 30 nov 2026 14:39: „reorganizează-te tu și celelalte sesiuni în așa fel să nu
 mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește ferestrele pe ore din `RESURSE.md` cu o **coadă**.
 
 ## Regulile (scurte; cine le încalcă scrie aici de ce)
@@ -23,11 +23,10 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 1 | OS | os-535 — proba v10 (`--mm-tc --mm-tc-f16`) | ~25 min | pornit 14:30 |
-| 2 | Kronos | S138 (3) refăcută (ultima pornire 15:50) | ~1 h 40 | aprobată de supraveghetor |
-| 3 | OS | rândul cu pașii #513 în fereastra de viteză (când e GATA DE TEST) sau umplutura U1 | ~40 min | de pregătit pe stick înainte de 2 |
-| 4 | Kronos | S144 B Q3 (poarta P-II, 8 biți) | ~2–3 h | după 3; fereastra o confirmă centrul |
-| 5 | Kronos | C-170 R0 + R1 (probe scurte de 15 min: lot × rată) | ~3 h | după pregătirea pe procesor |
+| 1 | Kronos | S138 (3) refăcută (ultima pornire 15:50) | ~1 h 40 | aprobată de supraveghetor; placa LIBERĂ de la 14:41 |
+| 2 | OS | umplutura U1 cu nucleul os-535 (P3p date reale + martor) — sau rândul cu pașii în fereastră, dacă e GATA DE TEST | ~30 min | pregătit pe stick + `urmatorul-test.txt` |
+| 3 | Kronos | S144 B Q3 (poarta P-II, 8 biți) | ~2–3 h | după 3; fereastra o confirmă centrul |
+| 4 | Kronos | C-170 R0 + R1 (probe scurte de 15 min: lot × rată) | ~3 h | după pregătirea pe procesor |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
 - U1: P3p pe date reale lot 6 + martorul `dw-lat` (încă două citiri; prinde și E10 cu jurnalele).
@@ -35,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 30 nov 14:41 · centru · os-535 gata (v10: poarta trecută, 0,684 ms); placa LIBERĂ pentru S138 (3) refăcută; testul următor pregătit pe stick.
 - 30 nov 14:30 · centru · pornit os-535 în golul dintre probele laboratorului (placa liberă de la 14:00, văzut abia la 14:22 — 30 min pierdute).
 - 30 nov 14:00 · Kronos · S138 (3) oprită de paza de memorie la minutul 55 (7 099 MB); LIBER.
 - 30 nov 10:38 · centru · pornit os-534 (placa liberă de la 08:31 — 2 h 07 pierdute: S138 (2) nu a încăput în 5,9 GB și centrul nu a văzut).
