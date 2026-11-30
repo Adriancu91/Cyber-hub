@@ -17,3 +17,7 @@
 - Rândul 1: **E11 din nou** — `antrenare mini … memorie insuficienta` (jurnal `gpu-jurnal-274.txt`, 343 KB, identic ca mărime cu 269). Tipar: **primul rând al pornirii, când e lot 6 pe date reale** (01:12 și 02:17); la 00:10 primul rând a fost lot 2 pe date reale și a mers.
 - Rândul 2: P3p **108,79 ms = 28 238 simb/s** (record mic, = S141).
 - Citirile P3p pe date reale: 108,99 / 108,82 / 108,79 → media 108,87; martorul 109,46 / 109,22 / 109,33 → media 109,34. **P3p −0,47 ms, stabil.**
+
+## Pornirea de la 03:47 (nucleul os-531), rândul 2: P3p date reale lot 6
+- 109,20 ms = 28 131 simb/s, = S141. **Atenție:** rândul a rulat după proba lungă `--mm-tc` și raportul spune „lanțul a mai rulat 734 s după cerere (cererea ține 600 s): IEȘIT din fereastră” → o parte din pași nu au fost la viteza maximă. **Ipoteză pentru zgomotul de ~0,3–0,6 ms:** cât din cei 10 pași cad în fereastra de 600 s a rândului. De verificat de Cyber Universe (poate și antrenarea ar trebui să ceară 1 800 s).
+- E11 nu a apărut (primul rând al pornirii a fost proba, nu lot 6 pe date reale) — se potrivește cu tiparul.

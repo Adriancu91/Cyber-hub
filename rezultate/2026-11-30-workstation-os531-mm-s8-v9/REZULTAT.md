@@ -13,3 +13,11 @@
 - Predicția centrului pentru I3 (scrisă 29 nov 17:10): qkv 0,30–0,45 ms — **0,320 ✓**.
 - **Ce NU spune încă:** (1) în pas, operanzii trebuie rotunjiți la 8 biți înainte (o trecere în plus de citit / scris, nemăsurată); (2) la dW proba a ținut B ca [n, k] — în pas, aranjarea poate cere o transpunere; (3) **dacă Kronos învață la fel de bine pe 8 biți se află abia la poarta P-II** (laboratorul S144). Viteza unei înmulțiri singure ≠ viteza pasului.
 - Socoteala (DEDUS): înmulțirile f16 din pasul lot 6 ≈ 70–76 ms din ~109. La ×2,6–5 pe ele, plus costul rotunjirii, pasul ar coborî spre ~55–70 ms ⇒ **~44 000–56 000 simb/s, adică ×1,1–1,4 față de Windows** — de confirmat pe placă, după P-II.
+
+## Confirmare (pornirea de la 03:47, același nucleu, `ciclu-auto-20261130-0413.txt`)
+| formă | prima rulare | a doua | 
+|---|---|---|
+| qkv | 0,320 ms (68,0 TOPS) | **0,318 ms (68,5 TOPS)** |
+| dX | 0,242 ms (89,9 TOPS) | **0,242 ms (90,0 TOPS)** |
+| dW | 0,268 ms (81,1 TOPS) | **0,268 ms (81,2 TOPS)** |
+- Aceleași cifre la ±1 %, iar ambele rulări au fost în fereastra de viteză (0 seturi afară). **Rezultatul e confirmat.**
