@@ -136,3 +136,15 @@ Retea: conectata la 100 Mb/s, adresa 192.168.0.151, 1520 pachete trimise si 2073
 Nu sunt date despre pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza nimic.
 Jurnalul nu are randuri noi, deci nu apar erori sau avertismente.
 
+2026-11-30 02:46 tura 1
+**Acum:** nicio lucrare in curs (dosarul de lucrari e gol). Calculatorul e pornit de aproximativ 27 de minute. Reteaua merge (100 Mb/s), iar rapoartele au fost trimise cu succes pe GitHub.
+
+**Testul placii video:** s-a terminat si toti cei 17 pasi au trecut (4736 scrieri). Placa are 8 GB de memorie video.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri pe care testul le-a cerut in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi.
+- Firul 5 a fost oprit fortat (cod -9).
+- Pe stick, o scriere a durat 812 ms, desi media e de 4 ms.
+
+**Memorie:** folositi aproximativ 1 GB, liberi aproximativ 127 GB. Nu exista date despre temperatura, viteza sau pierderi.
+
