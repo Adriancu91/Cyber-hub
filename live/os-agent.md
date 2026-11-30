@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-11-30 16:46 (ceasul OS-ului) · tura 11 · fara abateri noi
+**Actualizat:** 2026-11-30 16:48 (ceasul OS-ului) · tura 12 · fara abateri noi
 
-## Rezumatul lui Claude (2026-11-30 16:46, acum)
+## Rezumatul lui Claude (2026-11-30 16:46; urmatorul la abatere sau la ~10 min)
 **Acum nu ruleaza nicio lucrare** (lista din /usb/lucrari e goala). Calculatorul e pornit de aproximativ 21 de minute.
 **Memoria:** libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB. Din zona de lucru a sistemului (heap) e ocupat cam 70%: 622.134 din 893.816 KiB.
 **Reteaua merge:** legatura activa la 100 Mb/s, adresa 192.168.0.151, cu 1810 pachete trimise si 2363 primite.
@@ -15,7 +15,7 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1290.45 s
+pornit de 1422.88 s
 $ mem
 memorie: libera 129527 MiB, folosita 1267784 KiB (heap 622134 / 893816 KiB)
 $ lucrare stare
@@ -23,9 +23,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 1810, primite 2363
+  pachete trimise 1988, primite 2564
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e8000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e8000, RDBAH 00000000, RDH 0000001b, RDT 0000001a, TDH 00000012, TDT 00000012 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e8000, RDBAH 00000000, RDH 00000004, RDT 00000003, TDH 00000004, TDT 00000004 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
