@@ -1,6 +1,6 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 11:08 2026-11-30 (ora României) · sesiunea 10:13 · **PREDAREA Cyber-GPU v10 F1 legată: P6-290 `--mm-tc-f16`, CI 535 în lucru (Release os-535 după CI verde)** · rezultatul os-534 citit (E11 rezolvat)
+**Actualizat:** 10:58 2026-11-30 (ora României) · sesiunea 10:13 · **PREDAREA Cyber-GPU v10 F1 legată: P6-290 `--mm-tc-f16`, CI 535 în lucru (Release os-535 după CI verde)** · rezultatul os-534 citit (E11 rezolvat)
 
 ## Acum
 - **Rezultat placă os-534 = P6-288 + P6-289 (E11)** (`rezultate/os-automat/2026-11-30/ciclu-auto-20261130-1053.txt`, `gpu-jurnal-284/285`): **E11 rezolvat** — `RAM contigua sub 4 GiB pentru lot si zona lansarilor (P6-289, E11) luata la inceput …: 73728 KiB, DA`, pasul a rulat. Lot 6 `--date-reale`, P3p: **108 942 µs pe pas = 28 198 simb/s** (pasul întreg 108 904 µs), **ACELEAȘI NUMERE ca oracolul S141** (pierderea 4,2e-5, norma 5,6e-4) → TRECE. Tabloul sub sarcină (P6-287): 10 citiri, nucleul median **1 905 MHz**, memoria 9 501 MHz, încărcarea **100 %**, puterea mediană 66 W / maximă 180 W, 58 °C, motive de încetinire = 5. **Dar** pașii au rulat la 737,2–742,0 s după cererea de viteză maximă (ține 600 s) → **în afara ferestrei** (P6-288: 0 din 10 în fereastră; cu `--viteza-1800` ar fi încăput toți). Comparația mai departe: Cyber-GPU.
@@ -295,6 +295,7 @@
 - Cyber-GPU: după os-364 pe placă — comparația „vechi lângă nou” (rândurile `kt atentie2 …`, `parse_attn_tile2`). După os-359 pe placă — cifrele ceasului termic (marca temperaturii la 500 ms, `compare_boost`); după os-361 pe placă — comparația lotului (`kt lot K 4` / `K 7`, viteza); `T::AttnP`: legați fără să așteptați OS-ul (vezi „Urmează”). După os-358 pe placă — comparația atenției pe plăci (exactele pe programe, timpii). După os-352 pe placă — comparația `mm_tc` (amprentele pe seturi, timpul qkv). După os-341 pe placă, cifrele cursei pe feluri (lista mixtă e pasul lor); altfel nimic urgent; când un program de antrenare e gata de legat, o notă PREDARE (îl pun în `antrenare proba`).
 
 ## Blocaje / nevoie de Adrian
+- Nimic nou de la tine în această sesiune (30 nov 10:13–10:58): am legat noua înmulțire cu numere pe 16 biți (os-535, după CI verde); testele pe placă le pornește centrul de comandă.
 - Nimic nou de la tine în această sesiune (30 nov 06:11–07:15): os-534 (reparația lui E11 + numărarea pașilor în fereastra de viteză) e gata de test; trebuie pus ca PRIMUL rând al pornirii. Testele pe placă le pornește centrul de comandă.
 - Nimic nou de la tine în această sesiune (30 nov 03:41–05:50): os-532 e gata de test; am reparat (în cod, netestat încă pe placă) oprirea „memorie insuficientă” de la primul rând cu datele reale (E11) și am adăugat numărarea pașilor în fereastra de viteză. Testele pe placă le pornește centrul de comandă.
 - Nimic nou de la tine în această sesiune (30 nov 02:41–03:15): am legat propunerea Cyber-GPU (citirea tabloului în timpul pasului, ca să vedem dacă un rând lent a mers cu ceasul mai mic); Release-ul os-532 vine după CI. Testele pe placă le pornește centrul de comandă.
