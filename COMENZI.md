@@ -2095,6 +2095,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-11-30 12:30 — CI 535 verde → **os-535 GATA DE TEST** (P6-290 `--mm-tc-f16`, v10 F2: `mm_tc_v10n_nt` / `mm_tc_v10_nt` lângă v9 `_nt`, poarta G-v10); nicio PREDARE nouă.
 - rezultat: 2026-11-30 09:46 — trecere scurtă: nimic nou de legat (nicio PREDARE nouă), niciun rezultat nou pe placă; os-534 și os-532 așteaptă placa.
 - rezultat: 2026-11-30 09:12 — trecere scurtă: nimic nou de legat (nicio PREDARE nouă), niciun rezultat nou pe placă; os-534 și os-532 așteaptă placa.
 - rezultat: 2026-11-30 08:42 — trecere scurtă: nimic nou de legat (nicio PREDARE nouă), niciun rezultat nou pe placă; os-534 și os-532 așteaptă placa.
