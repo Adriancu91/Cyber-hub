@@ -87,6 +87,7 @@ Aceleași calcule, deci se judecă pe primul tabel (simb/s), cu aceiași biți:
 3. **Lotul:** activările pe 8 biți ocupă de 4 ori mai puțin → lot mai mare în aceiași 8 GB; se măsoară abia după P-I + P-II.
 
 ### Piciorul M — Kronos croit pe placă (cere „da” separat)
+**ÎNCHIS 30 nov 16:20:** S138 (2) pierde 1,5493 (+0,0150), (3) refăcută pierde 1,5522 (+0,0179) față de baza 1,5343. Piesele Kronos v2 nu ajută la rețeta de acum; laboratorul trece la S144 B Q3 (GHID §3).
 Fișa `integrare/KRONOS_V2_FISA.md` e gata din 24 nov; probele de o oră (0′), (2), (3) = **S138** așteaptă „da”-ul lui Adrian.
 Fără el, ×3 la „timpul până la aceeași notă” nu are de unde veni. Nu intră în C-169 până nu spune Adrian.
 

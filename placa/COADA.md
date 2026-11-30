@@ -23,9 +23,9 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 1 | Kronos | S138 (3) refăcută (ultima pornire 15:50) | ~1 h 40 | aprobată de supraveghetor; placa LIBERĂ de la 14:41 |
-| 2 | OS | umplutura U1 cu nucleul os-535 (P3p date reale + martor) — sau rândul cu pașii în fereastră, dacă e GATA DE TEST | ~30 min | pregătit pe stick + `urmatorul-test.txt` |
-| 3 | Kronos | S144 B Q3 (poarta P-II, 8 biți) | ~2–3 h | după 3; fereastra o confirmă centrul |
+| 1 | OS | umplutura U1 cu nucleul os-535 (P3p date reale + martor) | ~30 min | pornită de centru 16:20 (predarea automată nu s-a făcut: K2 încă lipsă) |
+| 2 | Kronos | S144 B Q3 (poarta P-II, 8 biți) | ~2–3 h | după 1 — supraveghetorul pregătește pre-înregistrarea acum |
+| 3 | OS | os-536 (pașii #513 în fereastra de viteză) | ~40 min | când e GATA DE TEST (CI 536); se pune pe stick cât rulează S144 |
 | 4 | Kronos | C-170 R0 + R1 (probe scurte de 15 min: lot × rată) | ~3 h | după pregătirea pe procesor |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
@@ -34,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 30 nov 16:20 · centru · S138 (3) refăcută PIERDE (română 1,5522, +0,0179) → piciorul M închis; pornit U1 (os-535). Placa liberă 16:05–16:20 (15 min): predarea automată K2 nu e făcută.
 - 30 nov 14:49 · Kronos · pornită S138 (3) refăcută (proba de 3 min 6 817 MB / 61 °C; placa avea 460 MB înainte), sfârșit ~16:40.
 - 30 nov 14:41 · centru · os-535 gata (v10: poarta trecută, 0,684 ms); placa LIBERĂ pentru S138 (3) refăcută; testul următor pregătit pe stick.
 - 30 nov 14:30 · centru · pornit os-535 în golul dintre probele laboratorului (placa liberă de la 14:00, văzut abia la 14:22 — 30 min pierdute).
