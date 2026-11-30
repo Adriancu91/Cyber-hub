@@ -1,1 +1,1 @@
-liber · terminat 2026-11-30 03:45 · următorul pas: CI 532 (P6-287) → os-532 GATA DE TEST; PREDĂRI noi Cyber-GPU după os-531
+ocupat · început 2026-11-30 03:42 · sarcina: CI 532 (P6-287) → Release os-532 GATA DE TEST; PREDĂRI Cyber-GPU · estimat gata: 04:10
