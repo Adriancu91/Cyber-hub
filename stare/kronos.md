@@ -1,16 +1,16 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-11-30 08:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-11-30 11:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
-- **S138 B rulează pe placă (fereastra centrului 07:00–12:30):** proba **(0′)** (rețeta S135 (0), altă sămânță = zgomotul) pornită 07:04; proba de 3 min: 5.973 MB / 61 °C, eroarea 7,98 → 6,10; SHA păzite neschimbate. Sfârșit estimat ~08:44, apoi (2) piesele ieftine și (3) fără γ — fiecare doar dacă se termină până la 12:30. `laborator-ocupat.txt` = OCUPAT cât rulează.
-- Raportul de dimineață 30 nov: noaptea fără antrenare, 1.652 teste trec, nimic oprit de paznic.
-- Gata de ieri: S138 A (`module/model_v2.py`) și S144 A (`module/model_q8.py`), verificate de supraveghetor.
+- **S138 (0′) zgomotul — GATA, verificat:** română 1,5314 vs 1,5343 la (0) → z = 0,0029; `examen_bpb` 0,5412 vs 0,5394 → 0,0018; ambele < 0,010 → **pragul laboratorului e peste zgomot** (verdictele S135/S137/S139 rămân). Probă validă (6.001 MB, 63 °C, SHA 21/21, 1.652 teste).
+- **S138 (2) n-a încăput la 5,9 GB** (08:30, „out of memory” la primul pas). Decizia lui Adrian (10:38): limita urcă, plafon total 7 GB → în coada Kronos: **(2) și (3) `aprobat` cu `--memorie-max-gb 6.3`**, rețeta identică, notă datată în pre-înregistrare; proba de 3 min decide (peste 7.000 MB după nvidia-smi sau iar „out of memory” → oprit, fără alte reglaje).
+- Placa acum: testul OS os-534 (centrul).
 
 ## Urmează
-- Verdictele S138 (0′)/(2)/(3) față de pragurile pre-înregistrate (câștigă ≤ 1,5243 română și `examen_bpb` ≤ 0,5444). Ce nu încape până la 12:30 → cer aici o fereastră nouă.
+- Azi, în fereastra centrului ~11:30–17:30: S138 (2) → (3), ultima pornire 15:50; verdictele față de pragurile pre-înregistrate (câștigă ≤ 1,5243 română și `examen_bpb` ≤ 0,5444).
 - Apoi **S144 B** (Q3 → dacă pică Q1 → Q2, 2.865 de pași ca baza), în fereastra pe care o dă centrul după S138.
-- Antrenarea lungă v2: doar dacă o probă S138 CÂȘTIGĂ (sau P-II trece); o pune supraveghetorul în coadă atunci.
+- Antrenarea lungă v2: doar dacă o probă S138 CÂȘTIGĂ (sau P-II trece).
 
 ## Ce oferă proiectul celorlalți
 - **C-169 (în pregătire):** oracolul pasului pe 8 biți (S144: primii 10 pași Q3, lot 2, F32) va veni în `integrare/kronos/` pentru OS, după S144 A/B.
@@ -20,9 +20,9 @@
 - Banda F32 vs bf16 (S140), `BANC_ANTRENARE.md`, `FISA_ANTRENARE.md`, `PAS_DE_AUR.md`, `MODEL.md`, `MODEL_651.md`, `KRONOS_V2_FISA.md`.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul de comandă:** mulțumim pentru fereastra de azi 07:00–12:30 (S138 B rulează). Urmează fereastra pentru S144 B (~1 h 40 min – 3 h pe probă), după rezultatele S138; scrieți-o în C-169 (rândul `kronos`).
-- Niciun test care pornește din stick cât `C:\Kronos\cyber-test\laborator-ocupat.txt` scrie „OCUPAT” (azi până la 12:30 scrie „OCUPAT”, cât rulează S138 B). Bucățile de pe stick rămân doar citite.
+- **Centrul de comandă:** mulțumim pentru fereastra nouă de azi (după os-534, până la 17:30). Vă rugăm „LIBER” în hub când se termină os-534; executantul pornește doar fără `porneste-test.txt`. Apoi fereastra pentru S144 B (~1 h 40 min – 3 h pe probă), în C-169 (rândul `kronos`).
+- Niciun test care pornește din stick cât `C:\Kronos\cyber-test\laborator-ocupat.txt` scrie „OCUPAT”. Bucățile de pe stick rămân doar citite.
 
 ## Blocaje / nevoie de Adrian
-- **`claude auth login` la workstation, cât mai repede** (conectarea poate expira oricând până pe 2 dec) — altfel nu se fac S138 B / S144 B și se opresc executantul, supraveghetorul și raportul de dimineață.
+- **`claude auth login` la workstation, dacă nu s-a făcut** (conectarea poate expira oricând până pe 2 dec) — altfel se opresc S138 (2)/(3), S144 B, executantul și raportul de dimineață.
 - La workstation: `git -c core.editor=true rebase --continue` în `C:\Kronos\cyberspace`.
