@@ -1,1 +1,1 @@
-ocupat · început 2026-11-30 07:41 · sarcina: PREDĂRI Cyber-GPU + coada C-158 · estimat gata: 08:40
+liber · terminat 2026-11-30 07:50 · următorul pas: rezultatele os-534 (rândul E11) și os-532; PREDĂRI Cyber-GPU (C-169 S2)

@@ -466,3 +466,4 @@
 - 2026-11-30 05:50 · CI 532 verde → Release os-532 (P6-287, tabloul sub sarcină) GATA DE TEST; legate P6-288 (pașii #513 numărați față de fereastra de viteză, cererea centrului 04:35) și P6-289 = E11 (RAM-ul contiguu sub 4 GiB luat la începutul pasului #513, cererea centrului 05:15); teste locale TREC; CI 534 în lucru. E10 neatins.
 - 2026-11-30 07:10 · CI 534 verde → Release os-534 (P6-288 pașii #513 în fereastra de viteză + P6-289 = E11, RAM-ul contiguu luat la începutul pasului) GATA DE TEST, primul rând al pornirii = lot 6 `--date-reale` P3p; os-532 încă neîncercat pe placă; nicio PREDARE nouă, fără cod nou.
 - 2026-11-30 07:20 · trecere scurtă: nicio PREDARE nouă, nicio comandă nouă; os-534 (E11) și os-532 așteaptă placa; fără cod nou.
+- 2026-11-30 07:50 · trecere scurtă: PREDAREA Cyber-GPU C-169 I (4 programe 8 biți) e doar informare, nimic de legat; nicio comandă nouă; os-534 și os-532 așteaptă placa; fără cod nou.
