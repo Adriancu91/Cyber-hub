@@ -285,3 +285,14 @@ Memorie: aproximativ 1 GB folosit, aproximativ 127 GB liberi. Reteaua merge la 1
 **Reteaua** merge: legatura e activa la 100 Mb/s, adresa 192.168.0.151, cu 1728 de pachete trimise si 2781 primite.
 **Lipsesc din date:** pasi, viteza, pierderi si temperatura, pentru ca nu ruleaza nimic. Nu apar erori sau avertismente.
 
+2026-11-30 11:12 tura 16
+**Pornit de ~32 minute.** Nu ruleaza nicio lucrare din /usb/lucrari, deci nu exista pasi, viteza sau pierderi de raportat. Temperatura nu apare in date.
+
+**Memoria:** ~126 GiB libera, ~1,3 GiB folosita. Heap-ul este la ~26% (265594 din 1024892 KiB).
+
+**Reteaua merge:** legatura activa la 100 Mb/s, adresa 192.168.0.151, 2934 pachete trimise si 4142 primite.
+
+**Placa video (GPU):** un test („C-55 gpu lant”, fereastra cu Adrian) se repeta cam la fiecare 8,4 secunde. Scrie in registrele placii si valorile se recitesc corect.
+
+**Abateri:** nicio eroare si niciun avertisment. Singura nota: scrierea in „soneria canalului de lucru” se citeste inapoi ca 0, dar jurnalul o marcheaza ca scriere fara recitire.
+
