@@ -23,9 +23,9 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 1 | OS | os-537 (E10: jurnalul LibOS întreg, 3 rânduri) | ~45 min | RULEAZĂ din ~22:12 |
-| 2 | Kronos | S144 B Q3 — **doar examenele** pe modelul salvat (au căzut cu eroare cuBLAS la 21:08) | ~30 min | după 1; decide poarta P-II |
-| 3 | OS | v10 în pas (F3b) / pasul pe 8 biți S2–S3 | — | când e GATA DE TEST |
+| 1 | OS | os-538 (v10 în pas, între doi martori P3p) | ~45 min | RULEAZĂ din ~23:27 |
+| 2 | Kronos | S144 B Q3 — doar examenele, după repararea `_int_mm` (258 simboluri) | ~30 min | când Kronos raportează reparația |
+| 3 | OS | pasul pe 8 biți S2–S3 / umplutura U3 | — | când e GATA DE TEST; altfel U3 |
 | 4 | Kronos | C-170 R0 + R1 (probe scurte de 15 min: lot × rată) | ~3 h | după pregătirea pe procesor |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
@@ -34,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 30 nov 23:25 · centru · pornit os-538 (v10 în pas): martor P3p / `--pas-v10` / martor P3p, date reale lot 6. S144: examenele au căzut de cod (`_int_mm` refuzat la 258 simboluri) → Kronos repară, nu se reiau acum. Placa liberă 22:58–23:25.
 - 30 nov 23:05 · centru · os-537 gata 22:58: 3 rânduri, toate TREC, E10 nu a apărut (3 fotografii de reușită ale jurnalului LibOS). Placa: așteaptă examenele S144 (Kronos) sau os-538 (v10 în pas, CI în lucru).
 - 30 nov 22:10 · centru · pornit os-537 (E10: tot jurnalul LibOS; 3 rânduri: P3p, martor dw-lat, P3p). Înainte: S144 Q3 antrenarea gata 21:08, **examenele au căzut (eroare cuBLAS)** → fără verdict P-II; U2 21:34–21:59 (predarea K2 a mers). Placa liberă 22:00–22:10.
 - 30 nov 18:33 · Kronos · pornit S144 B Q3 (proba de 3 min 5 813 MB / 62 °C, 18,3 pași/min), sfârșit ~21:40; după el U2 (pe stick, `urmatorul-test.txt`). Placa liberă 18:03–18:30 (27 min).

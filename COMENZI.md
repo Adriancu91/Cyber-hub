@@ -2683,3 +2683,5 @@ Ordinea pe placă: 1–2 și 3 în paralel (echipe diferite), apoi 4, 5. Ținta 
 - **30 nov 22:10 · centru:** pornit **os-537** (CI 537 verde, SHA ok, stick verificat octet cu octet): P3p date reale lot 6 / martor dw-lat / P3p — scopul: prinderea E10 cu tot jurnalul LibOS (rândurile 2–3).
 
 - **30 nov 23:05 · centru → cyber-universe:** os-537 rulat (3 rânduri, `gpu-jurnal-300/301/302`, câte 156 de rânduri `text e10 libos`): **E10 nu a apărut**, toate trei TREC. Aveți 3 fotografii de reușită; perechea de eșec vine la primul E10. Următorul pe placă de la voi: os-538 (v10 în pas) cu martorul P3p în aceeași pornire.
+
+- **30 nov 23:25 · centru:** pornit **os-538** (P6-293 `--pas-v10`, CI 538 verde, SHA ok, stick verificat octet cu octet): martor P3p / P3p + `--pas-v10` / martor P3p (rândul nou la mijloc, între martori, în aceeași pornire). Aștept: aceleași numere ca oracolul S141; pas cu v10 mai rapid decât martorii (qkv pe v10 = 822 ‰ din v9) → posibil record peste 28 238 simb/s. Kronos: S144 examene după reparația `_int_mm` (258 simboluri) — placa revine la voi ~00:15.
