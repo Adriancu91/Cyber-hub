@@ -17,5 +17,10 @@ Rulări întregi de 40 de minute, lot 12, sămânța 1163, nota = felia judecăt
 |---|---|---|---|
 | (4) a2-3 | adunare 2, rata 3e-4 | 1,5932 | −0,046 |
 | (5) a1-3 | adunare 1, rata 3e-4 (de 8 ori mai mulți pași) | 1,5730 | −0,066 |
-| (6) scurt-40 | bucăți scurte în primele 40 % | (în lucru la 22:05) | |
+| (6) scurt-40 | bucăți scurte în primele 40 % (adunare 8) | **1,5649** | **−0,074** (cea mai bună din T40) |
 - Rata 3e-4 cu adunarea 2 e mai slabă decât 6e-4 (1,5932 vs 1,5714) → la pași mai mulți rata nu trebuie scăzută. a1-3 ≈ a2-6.
+
+## Verdict T40 (C-171 §2)
+- Toate 5 rețetele bat baza-40; niciuna nu atinge 1,5343 la 40 de minute.
+- **Două pârghii diferite ajută, fiecare cu ≥ 0,03:** bucățile scurte la început (scurt-40, −0,074) și adunarea mică (a2-6, −0,068). → **Următoarea rulare: amândouă împreună la 40 de minute** (bucăți scurte în primele 40 % + adunarea 2, rata 6e-4) — cere o setare nouă în unealtă (fișier nou, cu test), apoi T50 cu câștigătoarea.
+- Ghicitul centrului: cea mai bună 1,545 → ieșit 1,5649 (prea optimist cu 0,02); baza-40 1,64 → 1,6393 (exact). Estimare R (din interpolare baza-40 / baza-60): scurt-40 ≈ baza la ~55 min → R ≈ 1,35 (estimare, nu măsurătoare).
