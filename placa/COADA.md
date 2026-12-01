@@ -33,6 +33,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 10:35 · centru · umplutura os-542 gata 10:18: v10 107,92 ms = **28 464 simb/s (record)** vs martor 108,96. Kronos: S146 B oprită, **R0 PICĂ** (proba de 15 min nu ordonează ca ora) — decide supraveghetorul. Pornit a doua umplutură: `--q8-s2` din nou (fc / proj lente: repetabil?), ~20 min; os-543 (CI) ~11:05–11:40.
 - 1 dec 09:50 · centru · laboratorul tot LIBER (Kronos așteaptă supraveghetorul) → umplutură pe os-542: v10 în pas + martor P3p (verificăm că noul nucleu păstrează recordul), ~30 min.
 - 1 dec 09:45 · centru · os-542 gata 09:31: pasul pe 8 biți S2 corect bit cu bit peste tot; qkv 0,99 ms (×2,3 față de f16 v10), dar fc 16,6 ms și proj 21,2 ms (ajutoarele pe 3072 lente) → Cyber-GPU repară înainte de S3.
 - 1 dec 09:08 · centru · Kronos a oprit S146 B după R0 (1)-15 (09:05, așteaptă supraveghetorul) → pornit **os-542: pasul pe 8 biți S2** (`--mm-tc --q8-s2`, ~20 min), prioritatea 1 după P-II.
