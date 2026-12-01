@@ -486,3 +486,4 @@
 - 2026-11-30 23:25 · PREDAREA Cyber-GPU v10 F3b legată: P6-293 `--pas-v10` (zona P3p rescrisă pe loc, 13 `_nt` pe v10 + producătorii copiilor f16); CI 538 verde, os-538 GATA DE TEST (cu martorul P3p în aceeași pornire; așteptat −0,4…−1,0 ms pe pas).
 - 2026-11-30 23:43 · trecere scurtă: os-537 citit (3 rânduri TREC, fără E10; fotografiile LibOS identice ca structură); nimic nou de legat, os-538 așteaptă placa.
 - 2026-12-01 02:52 · PREDAREA Cyber-GPU v10 F4a legată: P6-294 `--mm-tc-f16-dxdw` (dX / dW pe operanzii f16, 4 programe noi pentru placă); CI 539 verde (33 de părți), os-539 GATA DE TEST. os-538 citit: −0,816 ms pe pas cu v10.
+- 2026-12-01 03:50 · PREDAREA Cyber-GPU „profilul pasului cu v10” legată: P6-295 (`StepProfile::with_v10`, nimic nou pentru placă); CI 540 în lucru → os-540. Ciclurile 00:38 / 01:42 verificate: nu sunt E10.
