@@ -203,3 +203,11 @@ Cititorul de carduri e gol și a fost sărit; asta nu e o eroare.
 **Temperatura** nu apare în datele primite.
 **Jurnal:** nu sunt rânduri noi, deci nicio eroare sau avertisment.
 
+2026-12-01 10:11 tura 11
+**Nu ruleaza nicio lucrare.** Calculatorul e pornit de aproximativ 21 de minute, iar in jurnal nu a aparut nimic nou.
+
+- **Memorie:** sunt libere aproximativ 126 GiB si folosite aproximativ 1,2 GiB. Heap-ul e plin in proportie de aproximativ 70% (622 din 894 MiB).
+- **Retea:** conectata la 100 Mb/s, cu adresa 192.168.0.151. Pana acum s-au trimis 1734 de pachete si s-au primit 2233.
+- **Pasi, viteza, pierderi, temperatura:** nu exista date, pentru ca nu ruleaza nicio lucrare.
+- **Abateri:** nu exista erori sau avertismente. Singura observatie e ca reteaua merge la 100 Mb/s, desi placa suporta si 1 Gb/s.
+
