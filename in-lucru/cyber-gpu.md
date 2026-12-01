@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 13:11 · sarcina: C-157 / C-169 S2b — q8_cols_t v2 (plan + predicții, SIMULARE) · estimat gata: 15:10
+liber · terminat 2026-12-01 14:43 · următorul pas: nota pentru OS cu rândul pasului întreg pe 8 biți (`--pas-q8`, martor `--pas-v10`, predicțiile întâi), apoi C-169 S2b (`q8_cols_t` v2)
