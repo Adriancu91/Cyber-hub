@@ -34,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 13:27 · centru · umplutura os-543 (12:47–13:18): rândul v10 oprit de ceasul termic după pasul 9 (încetinire termică software, 0x20 — prima oară), martorul a mers 108,94 ms. Kronos tot nepornit (nimic din 09:47) → umplutură os-544 `--q8-s2-invers` (~25 min). Adrian anunțat pentru executantul Kronos.
 - 1 dec 12:47 · centru · **os-543 gata 12:31: cu cererea de viteză reînnoită, fc 1,23 ms și proj 1,22 ms (erau 16,5 / 21,2)** → toate înmulțirile mari pe 8 biți ×2,3–2,4 față de f16, aceiași biți. Kronos tot nepornit (LIBER din 09:05) → umplutură os-543: v10 + martor (~30 min).
 - 1 dec 12:05 · centru · placa liberă 11:01–12:05 (S147 aprobat 11:15, dar executantul Kronos n-a trecut) → pornit **os-543** (`--q8-s2 --q8-s2-viteza`, ~25 min). S147 după el.
 - 1 dec 11:30 · centru · a doua rulare `--q8-s2` gata 11:01: identică la microsecundă cu prima (fc / proj lente, determinist). Kronos: S147 (C-171 T40) aprobat de supraveghetor 11:15 → laboratorul preia placa; os-543 merge ca `urmatorul-test.txt` între blocuri.
