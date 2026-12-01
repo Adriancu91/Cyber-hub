@@ -283,3 +283,10 @@ Agentul a citit cheile de pe stick (github.token si claude.cheie), iar gh-ia a c
 **Retea:** conectata la 100 Mb/s, adresa 192.168.0.151, 476 de pachete trimise si 782 primite.
 **Abateri:** in jurnal nu apar erori sau avertismente. Nu exista date despre pasi, viteza, pierderi sau temperatura.
 
+2026-12-01 12:30 tura 11
+**Acum:** nicio lucrare pornita. Placa video (GPU) ruleaza in bucla aceeasi serie de scrieri de test, cam de doua ori pe secunda. Jurnalul o marcheaza ca „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+**Calculator:** pornit de ~21 minute. Memorie libera ~127 GiB, folosita ~650 MiB. Zona de lucru interna (heap) e plina in proportie de ~60%.
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151, 934 pachete trimise si 1500 primite.
+**Abateri:** nicio eroare sau avertisment. Se repeta doar nota ca „soneria” canalului GPU se scrie fara verificare (scrie 1, citeste inapoi 0). Seria de test nu are un sfarsit vizibil.
+**Lipsesc din date:** pasi, viteza, pierderi si temperatura nu apar acum.
+
