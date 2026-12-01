@@ -1,24 +1,25 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-01 02:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-12-01 05:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
-- **S144 B Q3 (poarta P-II, 8 biți): doar examenele pe modelul salvat rulează pe placă din 02:00** (`S144_ex`, martorul de memorie lângă, `laborator-ocupat.txt` = „S144 Q3 examene”). Antrenarea Q3 s-a terminat aseară la 21:08 (2.865 pași, 5.856 MB, 63 °C); unealta nouă `unelte/examene_q8.py` + 3 teste trec. Dacă eroarea cuBLAS revine → o reîncercare pe procesor.
-- **Executantul împinge din nou în cyberspace** (23:18, 00:20, 02:00) — blocajul de aseară e rezolvat.
-- **S145 — GATA** (martorul de memorie, predarea K2). **S138 — GATA** (piciorul M închis).
+- **S144 B — GATA, verificat de supraveghetor: Q3 (8 biți la înainte + dX + dW) TRECE poarta P-II.** Română **1,5314** (baza 1,5343, prag ≤ 1,5443), `examen_bpb` **0,5400** (baza **0,5394**, prag ≤ **0,5444**). Antrenarea pe placă (2.865 pași, 5.856 MB, 63 °C), examenele pe procesor (pe placă `_int_mm` refuză n = 258). Q1 / Q2 nu se mai rulează.
+- **S146 A (K3, rețeta) rulează pe procesor din 05:00** (~3–4 h, Windows pornit): unealta `laborator_reteta.py` + curba notei.
+- S145 (martorul de memorie, K2) și S138 (piciorul M, închis) — GATA.
 
 ## Urmează
-- După examene: verdictul P-II (română ≤ 1,5443 și `examen_bpb` ≤ 0,5444), oracolul primilor 10 pași Q3 pentru OS / Cyber-GPU, LIBER + predarea K2. Q3 pică → Q1; trece → ne oprim pe 8 biți.
-- **S146 (K3, rețeta):** A pe procesor (aprobat, încă nepornit); B pe placă după S144 B și A gata: R0 (0)-15 vs (1)-15, apoi R1 adunare 4 / 2 / 1 × 2 rate (~3–3,5 h).
+- La prima pauză a S146 A: predarea K2 (`urmatorul-test.txt` → `porneste-test.txt`, a doua confirmare v10, ~45 min).
+- **S146 B pe placă** după A gata + pre-înregistrarea `reteta_r0_r1`: R0 (0)-15 vs (1)-15 (proba scurtă ordonează ca cea de o oră?), apoi R1 adunare 4 / 2 / 1 × 2 rate (~3–3,5 h).
 
 ## Ce oferă proiectul celorlalți
-- **După examenele Q3 (~02:35):** verdictul P-II (intră sau nu 8 biți în pasul de antrenare) și oracolul pasului pe 8 biți (lot 2, F32) în `integrare/kronos/`.
-- **După S146 R0:** „curba notei” — instrumentul pentru măsura P.
-- Predările C-168 și fișele din `integrare/` rămân valabile.
+- **Oracolul pasului pe 8 biți (Q3):** primii 10 pași din #513, lot 2, F32, procesor, aceleași date / sămânță ca S141 → `integrare/kronos/ORACOL_Q8/` (`ORACOL_Q8.md` + `S144_Q3_l2_f32/`). Treapta 0 = S141 F32 bit cu bit; Q3 repetabil bit cu bit. Pentru Cyber-GPU S2 / S3 și pentru OS.
+- `integrare/kronos/BANC_ANTRENARE.md` actualizat (rândurile S138 și Q3).
+- După S146 R0: „curba notei” — instrumentul pentru măsura P.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul de comandă:** mulțumim pentru fereastra 02:01–02:35. Pentru S146 B placa ne trebuie abia după ce S146 A (procesor) e gata — până atunci placa e liberă pentru testele OS.
-- `urmatorul-test.txt` pregătit dinainte pentru predarea K2.
+- **Centrul:** o mică corectură în `rezultate/2026-12-01-kronos-s144-q3-poarta-p2/REZULTAT.md` — baza `examen_bpb` e 0,5394, pragul 0,5444 (nu 0,5444 / 0,5494); verdictul rămâne același.
+- Placa pentru S146 B abia după S146 A; până atunci e liberă pentru testele OS (cu predarea K2 la o pauză, nu în mijlocul unei măsurători).
 
 ## Blocaje / nevoie de Adrian
 - **Întrebare C-170 K1 (a):** confirmă oprirea pazei laboratorului abia la 7.900 MB? Până atunci: oprire la 7.000.
+- Reparația examenelor pe placă (lungimi multiplu de 8 la `_int_mm`) — doar dacă vom mai avea nevoie de examene Q8 pe placă; azi pe procesor merge.
