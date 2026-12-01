@@ -398,3 +398,16 @@ Calculatorul e pornit de aproximativ 21 de minute.
 **Reteaua** merge: legatura e activa la 100 Mb/s, adresa e 192.168.0.151, cu 1843 de pachete trimise si 2448 primite.
 Nu exista date despre pasi, viteza, pierderi sau temperatura, fiindca nu ruleaza nimic. Nu apar erori sau avertismente.
 
+2026-12-01 14:33 tura 1
+**Acum nu ruleaza nicio lucrare**: lista din /usb/lucrari e goala. Calculatorul e pornit de aproximativ 29 de minute, memoria e aproape toata libera (circa 1,2 GB folositi din circa 127 GB), iar reteaua e conectata (100 Mb/s).
+
+**Testul placii video (GPU) s-a terminat cu bine:** toti cei 17 pasi au trecut, cu 4736 de scrieri. Jurnalul complet e in /usb/raport/gpu-jurnal-335.txt.
+
+**De observat:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Blocarea in sine a functionat.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub (gh-trimite) a esuat, cu codul 1.
+- Un alt proces (firul 5) a fost oprit fortat, cu codul -9.
+
+Nu exista cifre de antrenare (pasi, viteza, pierderi) si nici temperatura in datele primite.
+
