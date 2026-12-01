@@ -313,3 +313,10 @@ Calculatorul tocmai a pornit (2,5 secunde) și **nu rulează nicio lucrare** în
 Nu exista pasi, viteza, pierderi sau temperatura de raportat, pentru ca nu ruleaza nimic.
 In jurnal nu au aparut randuri noi, deci nu exista erori sau avertismente.
 
+2026-12-01 13:11 tura 11
+**Acum nu ruleaza nicio lucrare** (folderul /usb/lucrari e gol). Calculatorul e pornit de aproximativ 21 de minute.
+**Memoria:** libera ~126 GB, folosita ~1,2 GB. Memoria interna de lucru e plina cam 70% (622 din 894 MB).
+**Reteaua:** conectata la 100 Mb/s, adresa 192.168.0.151. S-au trimis 1.791 pachete si s-au primit 4.828.
+**Pasi, viteza, pierderi:** nu exista, pentru ca nu ruleaza nicio lucrare. Temperatura nu apare in date.
+**Probleme:** niciuna. Nu sunt randuri noi in jurnal, nici erori, nici avertismente.
+
