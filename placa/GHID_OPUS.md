@@ -42,8 +42,9 @@ modul Opus”). Direcția e în `idei/2026-11-30-centru-tinta-x5.md` (C-170) și
 | **Fereastra de viteză: pașii în fereastră ≥ 3 % mai rapizi** decât în afara ei | viteza de croazieră (C-170 p.5b) devine prioritatea 2; recordurile se refac în fereastră |
 | Fereastra: diferență < 1 % | punctul se închide; recordurile de până acum rămân bune |
 | Reînnoirea cererii: temperatura trece de 80 °C | ceasul termic face ce știe; ceri OS o treaptă mai jos ținută constant; nu ridici pragurile |
-| **R1 (lot × rată): timpul până la 1,5343 scade ≥ 25 %** | laboratorul continuă R2, R3; câștigătorul se confirmă la 60 de minute cu două semințe |
-| R1 + R2 sub 25 % | regula de oprire: îi spui lui Adrian că ținta realistă e V (×1,3–2), nu ×5; ceri Fable (§6) |
+| **Rețeta (C-171, „scara bugetelor”)** | urmezi tabelul din `idei/2026-12-01-centru-reteta-scara-bugetelor.md` §2: T40 → T-conf / T30 / T50; o rețetă se judecă doar la bugetul la care a rulat întreagă |
+| T40: nicio rețetă nu bate baza-40 cu ≥ 0,03 | regula de oprire: îi spui lui Adrian că rămân V și D; ceri Fable (§6) |
+| S2 pe 8 biți: aceeași formă merge repede într-un loc și încet în altul | nu e forma, e starea plăcii (ceas / memorie): aștepți proba cu cererea de viteză (os-543) înainte de a cere reparații de programe |
 | Pasul pe 8 biți pe placă: aceleași numere ca oracolul S144 și mai rapid decât martorul | record → `evaluare-investitor`; următorul: lotul mai mare (memoria de 4 ori mai mică) |
 | Pasul pe 8 biți: numere diferite de oracol | nu e record, e eroare: Cyber-GPU / OS repară; niciun timp nu se raportează |
 | Un rând pică cu E10 | îl repui primul în pornirea următoare; a treia oară la rând pe același nucleu → notă prioritară către OS |
@@ -66,8 +67,7 @@ Adrian schimbă modelul și scrie „continuă”, faci partea aceea și treci g
 
 ## 7. Pentru sesiunile proiectelor (Opus): pașii următori, fără interpretări
 **`kronos` (executant + supraveghetor)** — 1) reluarea (3); 2) K1: paza pe două trepte + martorul de memorie pe program (C-170 p.1);
-3) K2: predarea automată (redenumirea `urmatorul-test.txt`); 4) S144 B Q3 când e rândul în `placa/COADA.md`; 5) K3 partea pe procesor: R0
-(curba notei, proba de 15 minute), apoi R1 pe placă. La fiecare probă: pre-înregistrare → proba de 3 minute → proba → verdict după praguri →
+3) K2: predarea automată (redenumirea `urmatorul-test.txt`); 4) S144 B Q3 când e rândul în `placa/COADA.md`; 5) K3: **C-171 scara bugetelor** (T40 blocul A, test OS, blocul B, apoi tabelul de decizie). La fiecare probă: pre-înregistrare → proba de 3 minute → proba → verdict după praguri →
 raport în `docs/rapoarte/` → rând în `placa/COADA.md`. Oprire devreme = predare pe loc. Nimic în `kronos/`, examenul neschimbat.
 **`cyber-universe`** — 1) cererea de viteză înaintea pașilor #513 + rândul „în fereastră / în afara ei”; 2) E10; 3) leagă predările Cyber-GPU
 (v10 în pas, pasul pe 8 biți S2 / S3); 4) reînnoirea cererii sub cheia `viteza maxima continua aprobata`; 5) adunarea loturilor + conducta de
@@ -82,3 +82,6 @@ date; 6) răspunsul la „candidatul de placă”. Un lucru nou pe Release; anun
 - Diferențele sub 0,5 ms se judecă doar față de martorul din aceeași pornire. - Ce s-a măsurat în afara ferestrei de viteză se spune ca atare.
 - O înmulțire rapidă nu înseamnă pas rapid: recordul e doar pasul întreg, cu aceleași numere ca oracolul.
 - Lui Adrian: cifra, ce înseamnă, ce urmează; estimările se numesc estimări.
+- O probă scurtă nu alege rețeta pentru un timp lung (R0, 1 dec): compari doar rulări întregi la același buget.
+- Înainte de `porneste-test.txt`: `laborator-ocupat.txt` **și** `plan/coada.md` din cyberspace (o stare `in_lucru` = nu pornești).
+- Aceeași formă cu timpi diferiți = starea plăcii, nu programul: nu trimite diagnostice înainte să compari forme egale.

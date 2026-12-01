@@ -69,6 +69,7 @@ programelor de ecran) — de aceea primul lucru e un martor care scrie memoria p
   De aceea întâi măsurătoarea.
 
 ## 5. Rețeta (laboratorul Kronos) — unde poate fi cel mai mare câștig
+**1 dec: R0 a picat (proba de 15 minute nu ordonează ca ora) → R0 / R1 sunt înlocuite de C-171, `idei/2026-12-01-centru-reteta-scara-bugetelor.md`.**
 Rețeta de azi: 98 mil. parametri de la zero, lot 12 × 512 × adunare 8 = 49 152 simboluri pe pas, rata de vârf 6e-4, **doar 2 865 de pași într-o oră**.
 - **R0 — instrumentul:** „curba notei” (o felie fixă de română curată, măsurată la fiecare 5 minute) + **proba scurtă de 15 minute**;
   fără ele nu putem spune „în câte minute ajunge la 1,5343”. Se verifică întâi că proba scurtă ordonează rețetele ca proba de o oră.

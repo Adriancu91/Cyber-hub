@@ -23,9 +23,10 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 1 | Kronos | S146 B: restul R0 / R1, după decizia supraveghetorului | ~2–3 h | placa liberă de la 09:31 |
-| 2 | OS | S2b: pasul pe 8 biți cu ajutoarele reparate pe 3072 (fc / proj) | ~20 min | când e GATA DE TEST |
-| 3 | OS | v10 pe dX / dW în pasul întreg (F4b) | ~45 min | când e GATA DE TEST |
+| 1 | OS | os-543: 8 biți S2 cu cererea de viteză înaintea fiecărei forme (`--q8-s2-viteza`) | ~20 min | când CI 543 e verde (~11:05–11:40); până atunci umplutura `--q8-s2` (10:35) |
+| 2 | Kronos | **C-171 / S147: scara bugetelor, T40 blocul A** (a2-6, a4-6, baza-40) | ~2 h 10 | după 1, când supraveghetorul o pune în coadă |
+| 3 | OS | următorul GATA DE TEST (S2b / F4b / os-541 netestat) | ~20–45 min | între blocuri (K2) |
+| 4 | Kronos | C-171 T40 blocul B (a2-3, a1-3, scurt-40) | ~2 h 10 | după 3 |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
 - U1: P3p pe date reale lot 6 + martorul `dw-lat` (încă două citiri; prinde și E10 cu jurnalele).
@@ -33,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 10:55 · centru (Fable) · R0 picat → plan nou pentru rețetă: **C-171 „scara bugetelor”** (rulări întregi de 40 min, ținta absolută 1,5343); R1 vechi nu se mai rulează. Corectat diagnosticul fc / proj (starea plăcii, nu forma).
 - 1 dec 10:35 · centru · umplutura os-542 gata 10:18: v10 107,92 ms = **28 464 simb/s (record)** vs martor 108,96. Kronos: S146 B oprită, **R0 PICĂ** (proba de 15 min nu ordonează ca ora) — decide supraveghetorul. Pornit a doua umplutură: `--q8-s2` din nou (fc / proj lente: repetabil?), ~20 min; os-543 (CI) ~11:05–11:40.
 - 1 dec 09:50 · centru · laboratorul tot LIBER (Kronos așteaptă supraveghetorul) → umplutură pe os-542: v10 în pas + martor P3p (verificăm că noul nucleu păstrează recordul), ~30 min.
 - 1 dec 09:45 · centru · os-542 gata 09:31: pasul pe 8 biți S2 corect bit cu bit peste tot; qkv 0,99 ms (×2,3 față de f16 v10), dar fc 16,6 ms și proj 21,2 ms (ajutoarele pe 3072 lente) → Cyber-GPU repară înainte de S3.
