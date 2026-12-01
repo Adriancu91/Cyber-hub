@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 23:12 · sarcina: CI 549 → GATA DE TEST os-549, apoi următoarea predare / C-158 · estimat gata: 00:40
+liber · terminat 2026-12-01 23:41 · următorul pas: CI 549 completed → rerun-failed-jobs (run 46743232199, partea stick) → verde → GATA DE TEST: os-549 (rândurile os-548 din stare/cyber-universe.md)
