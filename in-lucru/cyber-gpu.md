@@ -1,1 +1,1 @@
-liber · terminat 2026-12-02 00:25 · următorul pas: comparația `--pas-q8` când OS-ul îl rerulează cu bufferul mărit (Q1–Q8); fără el, F3d (`opt_step_h16` în pas) sau `xent_h16`, cu planul + predicțiile întâi
+ocupat · început 2026-12-02 01:12 · sarcina: C-168 v10 F3d (opt_step_h16 legat în pas, plan + predicții întâi) · estimat gata: 03:30
