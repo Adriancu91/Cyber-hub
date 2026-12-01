@@ -375,3 +375,12 @@ Calculatorul a pornit acum 3 secunde si **nu ruleaza nicio lucrare** (nu exista 
 - Un proces (firul 5) a fost oprit fortat (cod -9).
 - Scrierile pe stick-ul USB au fost uneori lente: una a durat 0,8 secunde.
 
+2026-12-01 14:03 tura 1
+Calculatorul a pornit acum aproape 3 secunde. Nu ruleaza nicio lucrare: folderul /usb/lucrari e gol, deci nu exista pasi, viteza sau pierderi de raportat. Temperatura nu apare in date.
+
+Memoria: libere circa 130.729 MiB, folosite doar circa 35 MiB. Discurile sunt vazute (SSD SK hynix de 512 GB si stick USB de 60 GB, montat la /usb cu scriere permisa), la fel mouse-ul si tastatura.
+
+Reteaua merge: cablu conectat la 100 Mb/s, adresa 192.168.0.151 primita de la router.
+
+Abateri: placa de retea a raportat la pornire „LAN_INIT_DONE nu a venit”, dar legatura a pornit normal. Jurnalul mai noteaza ca pasii pentru aceasta placa au fost testati doar pe model, nu pe hardware real. Cititorul de carduri e gol, iar sistemul spune explicit ca nu e o eroare. „agent” si „gh-ia” au citit cheile de pe stick (github.token, claude.cheie).
+
