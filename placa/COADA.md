@@ -23,8 +23,9 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 2b | OS | **S3: pasul pe 8 biți întreg** — prioritatea 1 | ~45 min | când e GATA DE TEST |
-| 3 | Kronos | C-171 T40 blocul B (a2-3, a1-3, scurt-40) | ~2 h 30 | după 2 |
+| 1 | Kronos | C-171 T40 blocul B (a2-3, a1-3, scurt-40) | ~2 h 30 | placa liberă de la 18:48; pornește la trecerea executantului |
+| 2 | OS | **S3: pasul pe 8 biți întreg** — prioritatea 1 | ~45 min | când e GATA DE TEST (`urmatorul-test.txt` după blocul B) |
+| 3 | Kronos | C-171 T50 (cea mai bună din A + B) + R2 la 40 | ~2 h | după 2 |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
 - U1: P3p pe date reale lot 6 + martorul `dw-lat` (încă două citiri; prinde și E10 cu jurnalele).
