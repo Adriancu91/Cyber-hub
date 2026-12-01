@@ -463,3 +463,17 @@ Nu exista cifre de antrenare (pasi, viteza, pierderi) si nici temperatura in dat
 - **Abatere 2:** un proces (firul 5) a fost oprit fortat (cod -9).
 - **De retinut:** la pasul „i8e-golden” sistemul a blocat 11 scrieri cerute in afara zonei permise. Blocarea a functionat, iar testul a trecut. Jurnalul complet e in /usb/raport/gpu-jurnal-339.txt.
 
+2026-12-01 22:13 tura 1
+Calculatorul tocmai a pornit (2,6 secunde) și **nu rulează nicio lucrare**, deci nu există pași, viteză sau pierderi de raportat. Temperatura nu apare în date.
+
+**Memorie:** aproape toată e liberă (circa 130 GB). Sistemul folosește doar circa 35 MB.
+
+**Rețea:** placa merge la 100 Mb/s, cu adresa 192.168.0.151. Discul NVMe de 512 GB, stick-ul USB, tastatura și mouse-ul au fost găsite.
+
+**Abateri mici:**
+- Placa de rețea nu a dat semnalul de inițializare completă (LAN_INIT_DONE), dar legătura funcționează.
+- Pașii ei de pornire sunt testați doar pe model, nu pe acest tip de calculator.
+- Cititorul de carduri e gol și a fost sărit, ceea ce nu e o eroare.
+
+Agentul a citit cheile de acces de pe stick (GitHub și Claude).
+
