@@ -113,3 +113,10 @@ Calculatorul e pornit de aproximativ 21 de minute.
 **Reteaua** merge: legatura activa la 100 Mb/s, adresa 192.168.0.151, 1749 pachete trimise si 3859 primite.
 Nu exista date despre pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza nicio lucrare. Nu apare nicio eroare sau avertisment.
 
+2026-12-01 06:36 tura 16
+- **Ce ruleaza:** nicio lucrare in /usb/lucrari. Calculatorul e pornit de circa 32 de minute. Pe placa video au rulat probe directe; jurnalul noteaza „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+- **Testul de copiere in memoria video:** 64 MiB copiati de 3 ori, in 238–240 µs (median 239 µs), adica circa 281 GB/s. Traficul total (citire + scriere) e de circa 562 GB/s, cam 92,4% din maximul de 608 GB/s. Verificarea a gasit 0 greseli.
+- **Mini-antrenarea:** doar zona de lucru in memoria video e confirmata (1). „Pas lipit”, „lot prin RAM” si „pasul mixt” au valoarea 0, deci sunt nefacute sau nereusite inca. Nu exista cifre de pasi sau pierderi.
+- **Memoria:** libera circa 126 GiB, folosita circa 1,2 GiB (heap circa 228 din 873 MiB). Reteaua e conectata la 100 Mb/s, IP 192.168.0.151. Temperatura nu apare in date.
+- **Abateri:** nicio eroare sau avertisment. Exista doar o nota ca semnalul catre canalul de lucru al placii video s-a trimis fara recitire (citirea inapoi a dat 0).
+
