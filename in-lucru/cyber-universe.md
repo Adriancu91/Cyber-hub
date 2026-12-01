@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 05:41 · sarcina: CI 541 → Release os-541 + GATA DE TEST; PREDĂRI Cyber-GPU · estimat gata: 06:40
+liber · terminat 2026-12-01 06:30 · următorul pas: rezultatele os-541 / os-539; PREDAREA Cyber-GPU F3d când apare
