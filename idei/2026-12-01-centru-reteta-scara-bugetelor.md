@@ -68,5 +68,5 @@ Blocul A = 1–3 (≈ 2 h 10), un test OS între ele, blocul B = 4–6. O rulare
 
 ## 4. Unde suntem cu ×5 (cinstit, 1 dec)
 V = 0,73 (28 464 față de 39 115 simb/s), R = 1 (nemăsurat încă), D = 1. Pentru ×5 ar trebui V × R × D ≥ 5. Șansa rămâne
-**15–20 %**; ce s-a îmbunătățit din 30 nov: 8 biți învață la fel de bine (deschide V ≈ 1,5–2 dacă pasul întreg iese rapid) și știm
+**~15 %** (cazul obișnuit: V 1,5 × R 1,5 × D 1,1 ≈ ×2,5); ce s-a îmbunătățit din 30 nov: 8 biți învață la fel de bine (deschide V ≈ 1,2–1,7 dacă toate înmulțirile mari ies ca qkv, de 2,3 ori mai rapide — estimare, nemăsurat în pas) și știm
 acum cum se măsoară R fără să ne păcălim. Ce s-a închis: Kronos v2, fereastra de viteză.
