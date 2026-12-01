@@ -332,3 +332,19 @@ In jurnal nu au aparut randuri noi, deci nu exista erori sau avertismente.
 - Trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat cu codul 1.
 - Firul 5 a fost oprit fortat (codul -9).
 
+2026-12-01 13:28 tura 1
+Calculatorul a pornit acum 3 secunde si **nu ruleaza nicio lucrare** (nu exista fise in /usb/lucrari), deci nu sunt pasi, viteza sau pierderi de raportat.
+
+**Memorie:** sistemul foloseste circa 35 MiB, iar liberi sunt aproape 128 GiB. Temperatura nu apare in date.
+
+**Retea:** functioneaza la 100 Mb/s, cu adresa 192.168.0.151, iar routerul raspunde.
+
+**Discuri:** au fost gasite discul intern SK hynix de 512 GB si stick-ul USB (montat la /usb, cu scriere permisa). Mouse-ul si tastatura merg.
+
+**Abateri mici:**
+- La placa de retea nu a venit semnalul de pornire LAN_INIT_DONE, dar placa merge oricum.
+- Pasii pentru acest model de placa au fost testati doar in simulare, nu pe hardware real.
+- Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
+
+**Acces la fisiere:** agentul a citit tokenul GitHub si cheia Claude de pe stick, iar gh-ia a citit tokenul GitHub.
+
