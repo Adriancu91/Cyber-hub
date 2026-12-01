@@ -1,13 +1,13 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-01 22:55 (ceasul OS-ului) · tura 20 · fara abateri noi
+**Actualizat:** 2026-12-01 22:57 (ceasul OS-ului) · tura 21 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-01 22:46; urmatorul la abatere sau la ~10 min)
-- **Ce ruleaza:** nicio lucrare nu e pornita (lista din /usb/lucrari e goala). Calculatorul e pornit de circa 32 de minute (1912 s).
-- **Placa video:** repeta acelasi ciclu de test cam la fiecare 8,4 secunde (la 1895, 1903 si 1912 s). Notita lui spune „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
-- **Cifre:** nu exista pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza nicio lucrare. Memoria e aproape toata libera: circa 126 GiB liberi si circa 1,2 GiB folositi. Zona de lucru interna e plina cam 30% (265 din 895 MiB).
-- **Retea:** legatura merge la 100 Mb/s, cu adresa 192.168.0.151. Pana acum s-au trimis 3051 de pachete si s-au primit 4422.
-- **Abateri:** nu apar erori sau avertismente, toate randurile sunt informative. Singura particularitate e „soneria” canalului de lucru (I10), care e scrisa fara sa fie recitita. Jurnalul o noteaza ca atare, nu ca eroare.
+## Rezumatul lui Claude (2026-12-01 22:57, acum)
+**Acum:** nicio lucrare pornita din /usb/lucrari. Calculatorul merge de aproximativ 42 de minute. In jurnal apare doar placa video (GPU), care repeta acelasi ciclu de test cam la fiecare jumatate de secunda, marcat „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+
+**Cifre:** memorie libera ~126 GiB, folosita ~1,2 GiB (heap ~74% plin: 664307 din 895096 KiB). Reteaua e conectata la 100 Mb/s, adresa 192.168.0.151, cu 3539 pachete trimise si 5835 primite. Pasi, viteza, pierderi si temperatura nu apar in date.
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt INFO. Singurul lucru de notat: semnalul catre canalul de lucru al placii video (I10) se citeste inapoi ca 0, dar jurnalul spune ca acolo se scrie fara recitire. Ciclul de test GPU nu are inca un rezultat final in aceste randuri.
 
 ## Abateri noi
 - niciuna
@@ -15,25 +15,25 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 2418.54 s
+pornit de 2542.30 s
 $ mem
-memorie: libera 129525 MiB, folosita 1269068 KiB (heap 622138 / 895096 KiB)
+memorie: libera 129525 MiB, folosita 1269068 KiB (heap 664307 / 895096 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 3469, primite 5583
+  pachete trimise 3539, primite 5835
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 0000000f, RDT 0000000e, TDH 0000000d, TDT 0000000d (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 0000000b, RDT 0000000a, TDH 00000013, TDT 00000013 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1973.120] INFO  gpu: jurnal: valoare kt antrenare-mini trimitere: inregistrarile citite (us median) = 0x0000000d
-[1973.150] INFO  gpu: jurnal: valoare kt antrenare-mini verdict (1/0) = 0x00000001
-[1973.180] INFO  gpu: jurnal: valoare kt antrenare-513 verdict (1/0) = 0x00000000
-[1973.210] INFO  gpu: jurnal: valoare kt pas-513 ram contigua luata la inceput (E11) = 0x00000001
-[1973.240] INFO  gpu: jurnal: valoare kt antrenare-513 lot (secvente pe pas) = 0x00000006
+[2542.320] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
+[2542.350] INFO  gpu: jurnal: bar0 w 0x001700: 0x00000000 <- 0x00001b31 => 0x00001b31
+[2542.380] INFO  gpu: jurnal: bar0 w 0x001700: 0x00001b31 <- 0x0000101f => 0x0000101f
+[2542.410] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000101f <- 0x00000000 => 0x00000000
+[2542.450] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
 ```
