@@ -1,14 +1,17 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-01 18:34 (ceasul OS-ului) · tura 15 · fara abateri noi
+**Actualizat:** 2026-12-01 18:37 (ceasul OS-ului) · tura 16 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-01 18:26; urmatorul la abatere sau la ~10 min)
-**Acum nu ruleaza nicio lucrare** (folderul de lucrari e gol), deci nu exista pasi, viteza sau pierderi de raportat.
-**Calculatorul** e pornit de aproximativ 21,5 minute.
-**Memorie:** libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB. Zona de lucru a sistemului e plina in proportie de aproximativ 70% (622 din 895 MiB).
-**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151. Pachete trimise 1872, primite 3242.
-**Temperatura:** nu apare in datele primite.
-**Abateri:** nu sunt erori sau avertismente, iar jurnalul nu are randuri noi.
+## Rezumatul lui Claude (2026-12-01 18:37, acum)
+**Ce ruleaza:** Nu e nicio lucrare pornita (/usb/lucrari e gol). Placa video face teste scurte, repetate, din seria „C-55 gpu lant” (P6-42). Calculatorul e pornit de aproximativ 32 de minute.
+
+**Cifre:** Un singur pas mic de antrenare a durat pe placa video 2454 µs (aproximativ 2,5 ms). Jurnalul nu arata numar de pasi, viteza, pierderi sau temperatura.
+
+**Memorie:** Sunt folositi aproximativ 1,2 GiB si liberi aproximativ 126 GiB. Zona de lucru a sistemului (heap) foloseste 259 MiB din 874 MiB, adica aproximativ 30%.
+
+**Retea:** Merge, cu legatura la 100 Mb/s si adresa 192.168.0.151. S-au trimis 3126 de pachete si s-au primit 5575.
+
+**Abateri:** Nu apar erori sau avertismente, toate randurile sunt informative. Semnalul de pornire trimis placii video nu se poate verifica dupa trimitere, iar jurnalul precizeaza ca asa functioneaza normal.
 
 ## Abateri noi
 - niciuna
@@ -16,25 +19,21 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1797.05 s
+pornit de 1920.62 s
 $ mem
-memorie: libera 129525 MiB, folosita 1269060 KiB (heap 11926 / 895096 KiB)
+memorie: libera 129525 MiB, folosita 1269064 KiB (heap 265590 / 895096 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 3059, primite 5296
+  pachete trimise 3126, primite 5575
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e4000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e4000, RDBAH 00000000, RDH 00000010, RDT 0000000f, TDH 00000013, TDT 00000013 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e4000, RDBAH 00000000, RDH 00000007, RDT 00000006, TDH 00000016, TDT 00000016 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1797.000] INFO  gpu: jurnal: bar0 w 0x840118: 0x00000616 <- 0x00000614 => 0x00000614
-[1797.030] INFO  gpu: jurnal: bar0 w 0x840114: 0x00005d00 <- 0x00005e00 => 0x00005e00
-[1797.060] INFO  gpu: jurnal: bar0 w 0x84011c: 0x00005e00 <- 0x00005f00 => 0x00005f00
-[1797.090] INFO  gpu: jurnal: bar0 w 0x840118: 0x00000616 <- 0x00000614 => 0x00000614
-[1797.120] INFO  gpu: jurnal: bar0 w 0x840114: 0x00005e00 <- 0x00005f00 => 0x00005f00
+[1910.930] INFO  gpu: jurnal: valoare kt antrenare-mini urcarea arenei o data (us, placa) = 0x00000996
 ```
