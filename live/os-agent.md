@@ -1,13 +1,15 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-01 13:48 (ceasul OS-ului) · tura 10 · fara abateri noi
+**Actualizat:** 2026-12-01 13:50 (ceasul OS-ului) · tura 11 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-01 13:40; urmatorul la abatere sau la ~10 min)
-**Acum:** nicio lucrare pornita. Calculatorul merge de aproximativ 10 minute si 47 de secunde. Jurnalul arata doar placa video, care repeta in bucla acelasi test de scriere, cu nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
-**Memoria:** sunt folositi aproximativ 652 MiB si raman liberi 130112 MiB. Zona de lucru a sistemului e plina in proportie de 60% (236 din 396 MiB).
-**Reteaua:** conectata la 100 Mb/s, adresa 192.168.0.151, cu 556 de pachete trimise si 1323 primite.
-**Abateri:** nu apar erori sau avertismente. Testul placii video repeta aceiasi pasi cam de doua ori pe secunda si nu raporteaza niciun rezultat, deci pare neterminat.
-**Lipsesc din date:** pasi, viteza, pierderi si temperatura nu sunt raportate.
+## Rezumatul lui Claude (2026-12-01 13:50, acum)
+**Ce ruleaza:** nicio lucrare pornita din `/usb/lucrari`. Placa video ruleaza in bucla testul **C-55 (lantul GPU, fereastra cu Adrian, P6-42)**: aceleasi scrieri de registre si „soneria” canalului de lucru, repetate de cateva ori pe secunda.
+
+**Cifre:** o singura masuratoare noua, timpul calculului „kt q8 qkv fused”, de **~0,48 ms** (479 072 ns). Nu apar pasi, viteza, pierderi sau temperatura.
+
+**Calculator:** pornit de ~21 min. Memorie libera ~127 GiB, folosita ~652 MiB (heap la ~60%). Reteaua merge la 100 Mb/s, IP 192.168.0.151.
+
+**Abateri:** nicio eroare si niciun avertisment, doar randuri INFO. Testul C-55 nu arata inca un rezultat final.
 
 ## Abateri noi
 - niciuna
@@ -15,21 +17,21 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1151.31 s
+pornit de 1274.88 s
 $ mem
-memorie: libera 130112 MiB, folosita 668164 KiB (heap 243846 / 396020 KiB)
+memorie: libera 130112 MiB, folosita 668164 KiB (heap 236859 / 396020 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 952, primite 2376
+  pachete trimise 1021, primite 2539
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e4000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e4000, RDBAH 00000000, RDH 00000008, RDT 00000007, TDH 00000018, TDT 00000018 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e4000, RDBAH 00000000, RDH 0000000b, RDT 0000000a, TDH 0000001d, TDT 0000001d (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1150.810] INFO  gpu: jurnal: valoare kt q8 qkv dx lipit=lant (1/0) = 0x00000001
+[1274.570] INFO  gpu: jurnal: valoare kt q8 qkv dw fused suma ns = 0x00074f60
 ```
