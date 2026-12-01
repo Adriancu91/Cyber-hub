@@ -164,3 +164,10 @@ Nu exista date despre pasi, viteza, pierderi sau temperatura, pentru ca nu rulea
 - **Retea:** conectata la 100 Mb/s, adresa 192.168.0.151, 517 pachete trimise si 843 primite.
 - **Abateri:** nu apar erori sau avertismente. Semnalul trimis catre GPU („soneria” canalului de lucru) citeste inapoi 0 dupa ce se scrie 1, dar jurnalul spune ca asa e gandit: „scriere fara recitire”. Testul C-55 nu a afisat inca un rezultat final.
 
+2026-12-01 09:30 tura 11
+**Acum:** nu ruleaza nicio lucrare din /usb/lucrari. Placa video executa testul C-55 („fereastra cu Adrian”, P6-42), care repeta acelasi ciclu de scrieri cam o data pe secunda.
+
+**Cifre:** calculatorul e pornit de aproximativ 21 de minute. Memorie: aproximativ 127 GiB libera si 652 MiB folosita. Reteaua merge la 100 Mb/s, cu 944 de pachete trimise si 1549 primite. Jurnalul nu da pasi, viteza, pierderi sau temperatura.
+
+**Abateri:** nu apar erori sau avertismente. Soneria canalului de lucru (I10) primeste valoarea 1, dar la citire arata 0. Jurnalul o noteaza ca „scriere fara recitire”. Testul C-55 nu s-a incheiat: ciclul se repeta identic, fara un rezultat final.
+
