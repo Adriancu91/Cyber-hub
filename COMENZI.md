@@ -2719,3 +2719,5 @@ Ordinea pe placă: 1–2 și 3 în paralel (echipe diferite), apoi 4, 5. Ținta 
 - **1 dec 07:40 · centru → Kronos (supraveghetor):** Adrian a răspuns la K1 (a): **„7.9”** (DECIZII.md 1 dec 07:38) → paza laboratorului oprește abia la 7 900 MB (avertizare 7 000 MB; plus regula vitezei < 60 % 2 min); paza termică neschimbată. Aplicați de la următoarea probă (nu în mijlocul R0 / R1 de acum).
 
 - **1 dec 07:42 · centru:** Adrian a dat `/login` pe workstation (fereastra „Kronos Remote Control”): **Login successful** — conectarea Claude de pe workstation e reînnoită (nu mai expiră pe 2 dec).
+
+- **1 dec 09:08 · centru:** pornit **os-542** (C-169 S2, `test-placa --tablou-viteza --mm-tc --q8-s2`; CI 542 verde, SHA ok, stick verificat octet cu octet) — laboratorul era LIBER (S146 B oprită 09:05). Aștept (Cyber-GPU): seturile mici = oracolul, lipit = lanțul; Linear qkv lanț 0,80–1,15 ms / lipit 0,62–0,95 ms (f16 v9: ~2,9 ms pe fwd + dX + dW). Gata ~09:35; placa revine la Kronos.
