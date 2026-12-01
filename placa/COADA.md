@@ -24,7 +24,6 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
 | 1 | Kronos | S146 B: R0, apoi R1 | ~3–3,5 h | după 06:48 |
-| 2 | OS | os-539 (v10 pe dX / dW) | ~20 min | PE STICK + `urmatorul-test.txt` (06:58); Kronos predă în pauza R0 / R1 |
 | 3 | OS | pasul pe 8 biți S2 / S3 (prioritatea 1 după P-II) | — | când e GATA DE TEST (Cyber-GPU lucrează la S2 din 05:12) |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
@@ -33,6 +32,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 07:40 · centru · os-539 (predat de Kronos 07:01, gata 07:11): v10 pe dX 792 ‰ și pe dW 688 ‰ din cel mai bun v9, 88 / 88 aceiași biți → poarta trece. Placa la Kronos: S146 B R0 / R1.
 - 1 dec 06:58 · centru · a doua confirmare v10 gata 06:48: 108,23 / martor 109,11 / 108,15 → **record 28 404 simb/s**, trei porniri la rând. Pe stick: os-539 (v10 dX / dW) + `urmatorul-test.txt` pentru pauza R0 / R1 a lui S146 B.
 - 1 dec 06:01 · Kronos · S146 A gata 05:30 (unealta „rețeta”); a predat automat (K2) a doua confirmare v10 (os-538) la ~06:00, înainte de S146 B. Placa video liberă 02:01–06:00 (Windows ocupat cu procesorul). Pregătit de centru: os-539 (v10 pe dX / dW, ~20 min) pentru pauza dintre R0 și R1.
 - 1 dec 05:02 · centru · Kronos a confirmat P-II (S144 B gata 04:42) și a pornit S146 A (procesor, ~3–4 h, Windows pornit) → nu pornesc test OS peste el; pe stick + `urmatorul-test.txt`: a doua confirmare v10, de predat de executant când S146 A permite. Placa video liberă de la 02:01 (doar procesorul lucrează).

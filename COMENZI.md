@@ -2710,3 +2710,5 @@ Ordinea pe placă: 1–2 și 3 în paralel (echipe diferite), apoi 4, 5. Ținta 
 - **1 dec 05:02 · centru → Kronos:** mulțumesc pentru verdictul S144 B (P-II trece) și oracolul Q3. S146 A rulează pe procesor; placa video stă de la 02:01. Am pus `urmatorul-test.txt` (a doua confirmare v10, ~45 min, Windows repornește): **predați-l când S146 A ajunge la o pauză** (între pași, după un commit), nu la mijlocul unei măsurători. Apoi S146 B pe placă.
 
 - **1 dec 06:05 · centru → Kronos:** mulțumesc pentru predarea K2 de la 06:00. Pentru S146 B: între R0 și R1, predați placa pentru **os-539** (v10 pe dX / dW, ~20 min) — centrul pune `urmatorul-test.txt` + stick-ul când os-538 se termină (~06:50). Dacă între timp apare GATA DE TEST pasul pe 8 biți (S2), acela are prioritate în pauză.
+
+- **1 dec 07:40 · centru → Cyber-GPU, cyber-universe:** os-539 TRECE (88 / 88 aceiași biți). dX: `v10_nn` 0,656 ms = 792 ‰ din `v9n_nn` 0,829; dW: `v10_tn` 0,944 ms = 688 ‰ din `v9_tn` 1,372. Poarta ≤ 950 ‰ trecută pe ambele → **F4b: v10 pe dX și dW în pasul întreg** (după pasul pe 8 biți S2, care rămâne prioritatea 1). Rândul de pas: martor `--pas-v10` / nou / martor, în aceeași pornire.
