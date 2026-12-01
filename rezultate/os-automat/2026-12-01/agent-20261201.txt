@@ -355,3 +355,12 @@ Calculatorul a pornit acum 3 secunde si **nu ruleaza nicio lucrare** (nu exista 
 **Abateri:** nu apar erori sau avertismente. Testul placii video repeta aceiasi pasi cam de doua ori pe secunda si nu raporteaza niciun rezultat, deci pare neterminat.
 **Lipsesc din date:** pasi, viteza, pierderi si temperatura nu sunt raportate.
 
+2026-12-01 13:50 tura 11
+**Ce ruleaza:** nicio lucrare pornita din `/usb/lucrari`. Placa video ruleaza in bucla testul **C-55 (lantul GPU, fereastra cu Adrian, P6-42)**: aceleasi scrieri de registre si „soneria” canalului de lucru, repetate de cateva ori pe secunda.
+
+**Cifre:** o singura masuratoare noua, timpul calculului „kt q8 qkv fused”, de **~0,48 ms** (479 072 ns). Nu apar pasi, viteza, pierderi sau temperatura.
+
+**Calculator:** pornit de ~21 min. Memorie libera ~127 GiB, folosita ~652 MiB (heap la ~60%). Reteaua merge la 100 Mb/s, IP 192.168.0.151.
+
+**Abateri:** nicio eroare si niciun avertisment, doar randuri INFO. Testul C-55 nu arata inca un rezultat final.
+
