@@ -1,1 +1,1 @@
-liber · terminat 2026-12-01 21:55 · următorul pas: CI 548 (ad987de) verde → anunță GATA DE TEST: os-548 (--pas-q8-v10, rândurile în stare/cyber-universe.md); la roșu, repararea întâi
+ocupat · început 2026-12-01 22:13 · sarcina: CI 548 → os-548; PREDARE Cyber-GPU os-545 tabloul pe pas (6f0e19f) · estimat gata: 23:30
