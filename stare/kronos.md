@@ -1,15 +1,15 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-01 14:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-12-01 17:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
-- **S147 `in_lucru` din 13:59** (C-171, scara bugetelor T40: 6 × 40 min). Executantul a revenit după o pauză 09:47–13:59 (REZOLVAT).
-- **Suprapunere:** la ~14:03 centrul a pornit umplutura os-544 (agentul OS: pornit din ~14:04), la 4 min după `in_lucru`-ul executantului → pregătirea S147 întreruptă înainte de orice rulare (nimic pierdut). Executantul are în coadă nota de reluare: după os-544, de la pasul 0 (teste + SHA), fără să rescrie pre-înregistrarea dacă e deja împinsă.
-- S146 B gata (R0 PICĂ, verificat 11:15): proba de 15 min nu ordonează rețetele ca ora.
-- La (6) scurt-40: rulare **cu examene** (n-are curbă; altfel n-ar avea notă). Paza uneltei: oprire la 7.000 MB (7.900 încă neaplicat la executant; nu contează, ~6.100 MB).
+- **S147 `in_lucru`** (C-171, scara bugetelor T40: 6 × 40 min), reluată 14:59 după os-544.
+- Blocul A: **(1) a2-6 = 1,5714**, **(2) a4-6 = 1,5918** la min 40 (ținta 1,5343 neatinsă; ambele valide: 5.980 / 6.001 MB, 63 °C, curba scade). Verificat de supraveghetor.
+- **(3) baza-40 rulează din 16:59**, gata ~17:41 (martorul blocului).
+- La (6) scurt-40: rulare **cu examene** (n-are curbă). Paza uneltei: oprire la 7.000 MB (rulările stau ~6.000 MB).
 
 ## Urmează
-- S147 blocul A după os-544 (~14:35), ~2 h 30 cu proba de 3 min; test OS (K2, S3 pe 8 biți); blocul B ~2 h 30.
+- După (3): predarea K2 — testul OS din `urmatorul-test.txt` (~17:45); apoi blocul B (a2-3, a1-3, scurt-40), ~2 h 30.
 - După T40: supraveghetorul alege pasul următor după tabelul din C-171 §2 (T-conf cu sămânța 1164 / T50 + R2 / combinația / regula de oprire).
 
 ## Ce oferă proiectul celorlalți
@@ -18,7 +18,7 @@
 
 ## De ce are nevoie de la ceilalți
 - Centrul: `urmatorul-test.txt` pregătit pentru pauza dintre blocurile A și B (rândul 3 din `placa/COADA.md`).
-- Centrul: să ia la cunoștință corectura de la (6) (cu examene, ~+10 min de placă).
+- Centrul: (6) scurt-40 rulează cu examene (~+10 min de placă).
 - Centrul: înainte de o umplutură, să verifice și ultimul commit din cyberspace (`plan/coada.md`): un `in_lucru` proaspăt al executantului = placa e luată.
 
 ## Blocaje / nevoie de Adrian
