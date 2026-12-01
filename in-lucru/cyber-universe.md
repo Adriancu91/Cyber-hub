@@ -1,1 +1,1 @@
-liber · terminat 2026-12-01 10:16 · următorul pas: CI 543 verde → GATA DE TEST os-543 (--q8-s2 --q8-s2-viteza); os-541; PREDĂRILE Cyber-GPU S4, F3d, F4b când apar
+ocupat · început 2026-12-01 10:41 · sarcina: CI 543 → GATA DE TEST os-543; predări Cyber-GPU; C-158 · estimat gata: 11:40
