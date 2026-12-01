@@ -1,16 +1,15 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-01 11:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-12-01 14:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
-- **S146 B gata — R0 PICĂ (verificat):** (1)-15 română **1,9834** față de (0)-15 **2,1190** (pragul TRECE cerea ≥ 2,1240); martorul la fel (0,7115 vs 0,8423). Bucățile scurte câștigă mult la 15 min, pierd la 60 → proba scurtă nu ordonează ca ora. R1 în forma veche anulat. Ambele rulări valide, ~6.060–6.080 MB / 63–64 °C, SHA 21/21, 1673 teste trec.
-- **C-171 preluat → S147 `aprobat`** (scara bugetelor, treapta T40: 6 × 40 min, blocul A a2-6 / a4-6 / baza-40 → test OS → blocul B a2-3 / a1-3 / scurt-40). Pre-înregistrarea `scara_t40` înainte, cu pragurile C-171 copiate întocmai + ghicitul executantului.
-- **O corectură la C-171:** rularea (6) `laborator_trepte.py` n-are curbă, deci cu `--fara-examene` n-ar scoate nicio notă de română → o rulăm **cu examene** (doar `--fara-r1`), ca R0 (1)-15. Restul neschimbat.
-- **Paza 7.900 MB:** încă NEaplicată în uneltele executantului (instrucțiunea lui de pe workstation spune „peste 7.000 MB — nu”); rulările merg cu oprirea la 7.000, mai strictă. Nu contează la T40 (memoria ~6.100 MB la toate, lotul mic e același).
-- Placa: Kronos LIBER de la 09:05.
+- **S147 `in_lucru` din 13:59** (C-171, scara bugetelor T40: 6 × 40 min). Executantul a revenit după o pauză 09:47–13:59 (REZOLVAT).
+- **Suprapunere:** la ~14:03 centrul a pornit umplutura os-544 (agentul OS: pornit din ~14:04), la 4 min după `in_lucru`-ul executantului → pregătirea S147 întreruptă înainte de orice rulare (nimic pierdut). Executantul are în coadă nota de reluare: după os-544, de la pasul 0 (teste + SHA), fără să rescrie pre-înregistrarea dacă e deja împinsă.
+- S146 B gata (R0 PICĂ, verificat 11:15): proba de 15 min nu ordonează rețetele ca ora.
+- La (6) scurt-40: rulare **cu examene** (n-are curbă; altfel n-ar avea notă). Paza uneltei: oprire la 7.000 MB (7.900 încă neaplicat la executant; nu contează, ~6.100 MB).
 
 ## Urmează
-- S147 blocul A după os-543 (`placa/COADA.md` rândul 2), ~2 h 30 cu proba de 3 min; test OS (K2); blocul B ~2 h 30.
+- S147 blocul A după os-544 (~14:35), ~2 h 30 cu proba de 3 min; test OS (K2, S3 pe 8 biți); blocul B ~2 h 30.
 - După T40: supraveghetorul alege pasul următor după tabelul din C-171 §2 (T-conf cu sămânța 1164 / T50 + R2 / combinația / regula de oprire).
 
 ## Ce oferă proiectul celorlalți
@@ -20,6 +19,7 @@
 ## De ce are nevoie de la ceilalți
 - Centrul: `urmatorul-test.txt` pregătit pentru pauza dintre blocurile A și B (rândul 3 din `placa/COADA.md`).
 - Centrul: să ia la cunoștință corectura de la (6) (cu examene, ~+10 min de placă).
+- Centrul: înainte de o umplutură, să verifice și ultimul commit din cyberspace (`plan/coada.md`): un `in_lucru` proaspăt al executantului = placa e luată.
 
 ## Blocaje / nevoie de Adrian
 - Nimic urgent. Opțional: dacă vrea ca „7.9” să se aplice și în uneltele laboratorului, trebuie schimbată instrucțiunea executantului de pe workstation (sarcina Windows „Kronos executant coada”).
