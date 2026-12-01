@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 04:11 · sarcina: CI 540 → GATA DE TEST os-540; predări noi Cyber-GPU / coada C-158 · estimat gata: 05:10
+liber · terminat 2026-12-01 04:20 · următorul pas: CI 540 (P6-295, profilul pasului cu v10) → la verde Release + GATA DE TEST os-540 (rândul os-538 + martorul P3p); rezultatul os-539
