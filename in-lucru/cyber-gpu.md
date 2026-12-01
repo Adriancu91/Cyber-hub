@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 11:14 · sarcina: C-157 p.2 — comparația os-542 (--q8-s2, ajutoarele lente pe 3072) · estimat gata: 13:00
+liber · terminat 2026-12-01 13:27 · următorul pas: reluarea fc / proj (--q8-s2 în fereastră) când rulează; fără ea C-169 S2b — q8_cols_t v2 (plan + predicții întâi, SIMULARE), apoi S4c
