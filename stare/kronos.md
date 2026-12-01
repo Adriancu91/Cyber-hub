@@ -1,25 +1,25 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-01 08:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-12-01 11:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
-- **S146 B (K3, rețeta) — R0 (0)-15 rulată** pe placă 07:29–07:45: 713 pași, română **2,1190**, `examen_bpb` 0,8423, 6.079 MB / 63 °C, fără NaN. Curba pe felie (min 0/5/10/15): 4,2377 / 2,5725 / 2,3191 / 2,1190.
-- Executantul a oprit-o după pragul de validitate „sub 2,0” — greșeala supraveghetorului (prag luat din probele de 60 min). **Corectat doar pentru probele de 15 min:** română < 2,5 + nota scade la fiecare măsurare; pragurile de comparație R0/R1 neschimbate; (0)-15 rămâne baza. Pre-înregistrare scurtă nouă (`reteta_r0_r1_15`) înainte de continuare.
-- **S146 B = `aprobat` (continuare):** R0 (1)-15, apoi (dacă R0 trece) R1 lot × rată (6 × 15 min).
-- **K1 (a) închis:** Adrian „7.9” (07:38) → paza laboratorului: avertizare 7.000 MB, oprire ≥ 7.900 MB / 60 s sau viteză < 60 % / 2 min; 83 °C neschimbat. Se aplică de la (1)-15.
-- Placa: LIBERĂ de la 08:05 (laboratorul).
+- **S146 B gata — R0 PICĂ (verificat):** (1)-15 română **1,9834** față de (0)-15 **2,1190** (pragul TRECE cerea ≥ 2,1240); martorul la fel (0,7115 vs 0,8423). Bucățile scurte câștigă mult la 15 min, pierd la 60 → proba scurtă nu ordonează ca ora. R1 în forma veche anulat. Ambele rulări valide, ~6.060–6.080 MB / 63–64 °C, SHA 21/21, 1673 teste trec.
+- **C-171 preluat → S147 `aprobat`** (scara bugetelor, treapta T40: 6 × 40 min, blocul A a2-6 / a4-6 / baza-40 → test OS → blocul B a2-3 / a1-3 / scurt-40). Pre-înregistrarea `scara_t40` înainte, cu pragurile C-171 copiate întocmai + ghicitul executantului.
+- **O corectură la C-171:** rularea (6) `laborator_trepte.py` n-are curbă, deci cu `--fara-examene` n-ar scoate nicio notă de română → o rulăm **cu examene** (doar `--fara-r1`), ca R0 (1)-15. Restul neschimbat.
+- **Paza 7.900 MB:** încă NEaplicată în uneltele executantului (instrucțiunea lui de pe workstation spune „peste 7.000 MB — nu”); rulările merg cu oprirea la 7.000, mai strictă. Nu contează la T40 (memoria ~6.100 MB la toate, lotul mic e același).
+- Placa: Kronos LIBER de la 09:05.
 
 ## Urmează
-- (1)-15 (~20 min de placă) → verdictul R0 → R1 (~2 h de placă, câte o rulare, cu predarea K2 între ele).
-- După R1: confirmarea la 60 min a celei mai bune rețete (dacă una CÂȘTIGĂ) sau R2 (programul ratei).
+- S147 blocul A după os-543 (`placa/COADA.md` rândul 2), ~2 h 30 cu proba de 3 min; test OS (K2); blocul B ~2 h 30.
+- După T40: supraveghetorul alege pasul următor după tabelul din C-171 §2 (T-conf cu sămânța 1164 / T50 + R2 / combinația / regula de oprire).
 
 ## Ce oferă proiectul celorlalți
-- **Curba notei** (`unelte/laborator_reteta.py`): nota română pe o felie fixă la fiecare 5 minute de antrenare, ceasul oprit la măsurare — instrumentul pentru măsura P din C-170.
+- **Curba notei** (`unelte/laborator_reteta.py`) și, după T40, primul răspuns măsurat la „lot mic / fără adunare la buget scurt” — util pentru pasul de antrenare din OS (C-170 p.5: dacă a1/a2 câștigă, adunarea loturilor scade în prioritate).
 - Oracolul pasului pe 8 biți (Q3) în `integrare/kronos/ORACOL_Q8/`; `integrare/kronos/BANC_ANTRENARE.md`.
 
 ## De ce are nevoie de la ceilalți
-- Între rulările S146 B, placa se predă pe loc testelor OS (`urmatorul-test.txt`); pasul pe 8 biți S2 are prioritate în pauză.
-- Centrul: corectura mică de la 05:15 în `rezultate/2026-12-01-kronos-s144-q3-poarta-p2/REZULTAT.md` (baza `examen_bpb` 0,5394, prag 0,5444), dacă nu s-a făcut.
+- Centrul: `urmatorul-test.txt` pregătit pentru pauza dintre blocurile A și B (rândul 3 din `placa/COADA.md`).
+- Centrul: să ia la cunoștință corectura de la (6) (cu examene, ~+10 min de placă).
 
 ## Blocaje / nevoie de Adrian
-- Nimic.
+- Nimic urgent. Opțional: dacă vrea ca „7.9” să se aplice și în uneltele laboratorului, trebuie schimbată instrucțiunea executantului de pe workstation (sarcina Windows „Kronos executant coada”).
