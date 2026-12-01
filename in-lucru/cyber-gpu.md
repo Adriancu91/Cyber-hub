@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 15:12 · sarcina: C-157/C-169 nota OS --pas-q8 + S2b (q8_cols_t v2) · estimat gata: 16:40
+liber · terminat 2026-12-01 17:34 · următorul pas: comparația rândului `--pas-q8` (Q1–Q8) când rulează; fără el, pasul pe 8 biți peste v10 (planul + predicțiile întâi)
