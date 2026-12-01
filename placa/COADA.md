@@ -24,9 +24,8 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
 | 1 | Kronos | S146 B: R0, apoi R1 | ~3–3,5 h | după 06:48 |
-
 | 2 | OS | os-539 (v10 pe dX / dW) | ~20 min | PE STICK + `urmatorul-test.txt` (06:58); Kronos predă în pauza R0 / R1 |
-| 4 | OS | pasul pe 8 biți S2 / S3 (prioritatea 1 după P-II) | — | când e GATA DE TEST (Cyber-GPU lucrează la S2 din 05:12) |
+| 3 | OS | pasul pe 8 biți S2 / S3 (prioritatea 1 după P-II) | — | când e GATA DE TEST (Cyber-GPU lucrează la S2 din 05:12) |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
 - U1: P3p pe date reale lot 6 + martorul `dw-lat` (încă două citiri; prinde și E10 cu jurnalele).
