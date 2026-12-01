@@ -136,3 +136,17 @@ Nu exista date despre pasi, viteza, pierderi sau temperatura, pentru ca nu rulea
 
 **Abateri:** la pasul „i8e-golden” sistemul a refuzat 11 scrieri care cereau acces în afara zonei permise. Testul a trecut totuși. Procesul (firul) 5 a fost oprit forțat (cod -9), fără alt motiv în jurnal. O scriere pe stick-ul USB a durat 813,7 ms, față de o medie de 4 ms.
 
+2026-12-01 07:03 tura 1
+**Calculatorul tocmai a pornit (de 2,4 secunde). Nu ruleaza nicio lucrare**, deci nu exista pasi, viteza sau pierderi de raportat. Temperatura nu apare in date.
+
+- **Memoria:** aproape toata e libera (circa 130 GB liberi, sistemul foloseste doar circa 35 MB).
+- **Internetul:** functioneaza prin cablu la 100 Mb/s, cu adresa 192.168.0.151.
+- **Dispozitive gasite:** mouse, tastatura, discul intern de 512 GB si stick-ul USB. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o problema.
+- **De urmarit:** placa de retea a semnalat ca un pas de pornire („LAN_INIT_DONE”) nu s-a confirmat, desi legatura merge. Jurnalul mai spune ca pornirea acestei placi a fost testata doar in simulare, nu si pe un calculator real.
+
+2026-12-01 07:11 tura 1
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de aproximativ 7 minute (434 s). A fost rulat testul placii video (C-54), iar rapoartele au fost trimise pe GitHub fara eroare.
+**Placa video:** toti cei 17 pasi ai testului au trecut, cu 6718 scrieri. Memoria placii este de 8192 MiB.
+**Memoria calculatorului:** sunt folositi aproximativ 624 MiB, iar liberi aproximativ 130.141 MiB. Reteaua e conectata (100 Mb/s). Nu exista date despre temperatura, pasi, viteza sau pierderi.
+**Abateri:** sistemul a blocat 11 scrieri ale placii video in afara zonei permise, toate la pasul „i8e-golden”. Firul 5 a fost oprit fortat (cod -9). Cea mai lenta scriere pe stick-ul USB a durat 811 ms, desi in medie dureaza 3,7 ms.
+
