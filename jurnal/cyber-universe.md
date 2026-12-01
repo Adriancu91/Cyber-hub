@@ -488,3 +488,4 @@
 - 2026-12-01 02:52 · PREDAREA Cyber-GPU v10 F4a legată: P6-294 `--mm-tc-f16-dxdw` (dX / dW pe operanzii f16, 4 programe noi pentru placă); CI 539 verde (33 de părți), os-539 GATA DE TEST. os-538 citit: −0,816 ms pe pas cu v10.
 - 2026-12-01 03:50 · PREDAREA Cyber-GPU „profilul pasului cu v10” legată: P6-295 (`StepProfile::with_v10`, nimic nou pentru placă); CI 540 în lucru → os-540. Ciclurile 00:38 / 01:42 verificate: nu sunt E10.
 - 2026-12-01 04:20 · trecere scurtă: CI 540 încă rulează (os-540 la verde); nicio PREDARE nouă, niciun ciclu nou pe placă; os-539 așteaptă placa.
+- 2026-12-01 05:22 · CI 540 roșu (P6-295 pierdea profilul pasului fără `--pas-v10`) → reparat în P6-296, testele picate trec local; CI 541 în lucru → os-541 (os-540 nu se publică).
