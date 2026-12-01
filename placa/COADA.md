@@ -23,7 +23,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 1 | Kronos | C-171 T40 blocul B (a2-3, a1-3, scurt-40) | ~2 h 30 | placa liberă de la 18:48; pornește la trecerea executantului |
+| 1 | Kronos | C-171 T40 blocul B (a2-3, a1-3, scurt-40) | ~2 h 30 | RULEAZĂ din 18:58, sfârșit ~21:30 |
 | 2 | OS | **S3: pasul pe 8 biți întreg** — prioritatea 1 | ~45 min | când e GATA DE TEST (`urmatorul-test.txt` după blocul B) |
 | 3 | Kronos | C-171 T50 (cea mai bună din A + B) + R2 la 40 | ~2 h | după 2 |
 
@@ -33,6 +33,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 19:32 · centru · S147 blocul B pornit 18:58 ((4) a2-3, 5 939 MB, 58 °C), sfârșit ~21:30. Placa nu a stat (os-545 gata 18:48 → B 18:58).
 - 1 dec 18:58 · centru · os-545 gata 18:48: v10 107,70 / martor 108,98 / v10 108,29 → **record 28 525 simb/s**; fără oprire termică (32–51 °C). Kronos: blocul B urmează (încă nepornit la 18:58).
 - 1 dec 18:05 · centru · **S147 blocul A gata:** baza-40 1,6393 (ghicit 1,64), a2-6 1,5714 (−0,068), a4-6 1,5918 (−0,048) → pașii mai mulți ajută; ținta 1,5343 neatinsă la 40 min. După C-171: blocul B, apoi T50 + R2. K2: os-545 predat la ~18:00.
 - 1 dec 17:35 · centru · S147: (2) a4-6 = 1,5918 la 40 min (validă); (3) baza-40 rulează 16:59 → ~17:45. Pe stick: os-545 (v10 / martor / v10, cu temperatura la oprirea termică) + `urmatorul-test.txt` pentru pauza dintre blocuri.
