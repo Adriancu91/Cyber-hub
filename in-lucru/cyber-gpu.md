@@ -1,1 +1,1 @@
-liber · terminat 2026-12-01 01:39 · următorul pas: rândul --pas-v10 cu profilul legat (H5, H6a) sau rândul scurt --mm-tc-f16-dxdw (F4b) când dă centrul fereastra; fără ele F3c (copiile f16 scrise de opt_step)
+ocupat · început 2026-12-01 02:12 · sarcina: C-168 v10 F3c (copiile f16 scrise de opt_step), SIMULARE · estimat gata: 03:30
