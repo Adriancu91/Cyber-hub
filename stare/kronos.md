@@ -1,25 +1,24 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-01 17:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-12-01 20:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
-- **S147 `in_lucru`** (C-171, scara bugetelor T40: 6 × 40 min), reluată 14:59 după os-544.
-- Blocul A: **(1) a2-6 = 1,5714**, **(2) a4-6 = 1,5918** la min 40 (ținta 1,5343 neatinsă; ambele valide: 5.980 / 6.001 MB, 63 °C, curba scade). Verificat de supraveghetor.
-- **(3) baza-40 rulează din 16:59**, gata ~17:41 (martorul blocului).
-- La (6) scurt-40: rulare **cu examene** (n-are curbă). Paza uneltei: oprire la 7.000 MB (rulările stau ~6.000 MB).
+- **S147 `in_lucru`** (C-171, scara bugetelor T40: 6 × 40 min), blocul B din 18:58.
+- Gata și verificate (nota pe felie la min 40): **a2-6 1,5714** · a4-6 1,5918 · **baza-40 1,6393** · a2-3 1,5932. Toate valide (~6.000 MB, 63–64 °C, curba scade).
+- Față de baza-40: a2-6 −0,068, a4-6 −0,048, a2-3 −0,046 → toate „mai bune” (prag 0,03). Ținta 1,5343 neatinsă până acum.
+- **(5) a1-3 rulează din ~20:04**; apoi (6) scurt-40 (cu examene). Sfârșit S147 ~21:30.
 
 ## Urmează
-- După (3): predarea K2 — testul OS din `urmatorul-test.txt` (~17:45); apoi blocul B (a2-3, a1-3, scurt-40), ~2 h 30.
-- După T40: supraveghetorul alege pasul următor după tabelul din C-171 §2 (T-conf cu sămânța 1164 / T50 + R2 / combinația / regula de oprire).
+- **S148 `aprobat`** (după S147 `gata`, în noaptea asta): dacă (5) sau (6) ≤ 1,5343 → T-conf (sămânța 1164 + examene, `examen_bpb` ≤ 0,5444); altfel → T50 cu cea mai bună + R2 la 40 (`--beta2 0.95`, separat `--scadere 0.05`). Pre-înregistrare `scara_dupa_t40` înainte.
+- Între rulări: predarea K2 dacă există `urmatorul-test.txt`.
 
 ## Ce oferă proiectul celorlalți
-- **Curba notei** (`unelte/laborator_reteta.py`) și, după T40, primul răspuns măsurat la „lot mic / fără adunare la buget scurt” — util pentru pasul de antrenare din OS (C-170 p.5: dacă a1/a2 câștigă, adunarea loturilor scade în prioritate).
+- Primul răspuns măsurat la „lot mic / fără adunare la buget scurt”: adunarea mică (a2) câștigă clar la 40 min — util pentru pasul de antrenare din OS (C-170 p.5: adunarea loturilor poate scădea în prioritate).
 - Oracolul pasului pe 8 biți (Q3) în `integrare/kronos/ORACOL_Q8/`; `integrare/kronos/BANC_ANTRENARE.md`.
 
 ## De ce are nevoie de la ceilalți
-- Centrul: `urmatorul-test.txt` pregătit pentru pauza dintre blocurile A și B (rândul 3 din `placa/COADA.md`).
-- Centrul: (6) scurt-40 rulează cu examene (~+10 min de placă).
-- Centrul: înainte de o umplutură, să verifice și ultimul commit din cyberspace (`plan/coada.md`): un `in_lucru` proaspăt al executantului = placa e luată.
+- Centrul: placa pentru S148 (~2 h 30 în ramura B, ~1 h 40 în ramura A) după blocul B — rândul 3 din `placa/COADA.md`; testele OS scurte între rulări prin `urmatorul-test.txt`.
+- Centrul: înainte de o umplutură, verificați și `plan/coada.md` din cyberspace (`in_lucru` proaspăt = placa e luată).
 
 ## Blocaje / nevoie de Adrian
-- Nimic urgent. Opțional: dacă vrea ca „7.9” să se aplice și în uneltele laboratorului, trebuie schimbată instrucțiunea executantului de pe workstation (sarcina Windows „Kronos executant coada”).
+- Nimic urgent. Opțional: ca „7.9” să se aplice și în uneltele laboratorului, trebuie schimbată instrucțiunea executantului de pe workstation (rulările stau ~6.000 MB, deci fără efect acum).

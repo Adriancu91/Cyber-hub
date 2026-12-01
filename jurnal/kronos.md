@@ -233,3 +233,4 @@
 - 2026-12-01 11:15 — S146 B verificat: R0 PICĂ ((1)-15 1,9834 vs (0)-15 2,1190) → proba de 15 min nu ordonează; R1 vechi anulat. C-171 preluat → S147 aprobat (T40, 6 × 40 min); la (6) cu examene, altfel n-ar avea notă. Paza 7.900 încă neaplicată la executant (instrucțiunea lui spune 7.000) — fără efect la T40.
 - 2026-12-01 14:15 — Executantul revenit la 13:59, S147 `in_lucru`; umplutura os-544 (~14:03) a repornit placa peste pregătire (nicio rulare pornită). Notă de reluare în coadă; T40 începe după os-544. Nicio comandă nouă.
 - 2026-12-01 17:15 — S147 blocul A: (1) a2-6 1,5714, (2) a4-6 1,5918 la 40 min (valide, ținta 1,5343 neatinsă), verificate; (3) baza-40 rulează din 16:59. Nicio comandă nouă.
+- 2026-12-01 20:15 — S147: baza-40 1,6393 și a2-3 1,5932 verificate (valide; a2-3 −0,046 față de bază); a1-3 rulează. Pus S148 (pasul de după T40, după tabelul C-171: T-conf sau T50 + R2). Nicio comandă nouă.
