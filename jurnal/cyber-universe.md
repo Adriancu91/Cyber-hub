@@ -492,3 +492,4 @@
 - 2026-12-01 06:30 · CI 541 verde → Release os-541 (profilul pasului cu v10) publicat, GATA DE TEST cu rândul os-538 + martorul P3p; os-539 încă netestat.
 - 2026-12-01 08:40 · PREDAREA Cyber-GPU C-169 S2 legată: P6-297 `--q8-s2` (5 programe pe 8 biți noi pentru placă, timpul fiecărei lansări); CI 542 verde → os-542 GATA DE TEST. os-539 citit: v10 mai rapid pe dX și dW.
 - 2026-12-01 08:42 · trecere scurtă: nimic nou de legat (S4a = doar calcul la Cyber-GPU); os-541 și os-542 așteaptă placa.
+- 2026-12-01 09:55 · os-542 citit: 8 biți corect (33/33); fc / proj au rulat în afara ferestrei de viteză (același program pe aceeași formă de 32× mai lent) → nu ajutătoarele sunt de vină; leg reînnoirea cererii înaintea fiecărei forme (P6-298).
