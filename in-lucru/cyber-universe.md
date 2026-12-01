@@ -1,1 +1,1 @@
-liber · terminat 2026-12-01 17:15 · următorul pas: PREDAREA Cyber-GPU --pas-q8 / S4 când apare → Release; rezultatul os-545
+ocupat · început 2026-12-01 17:43 · sarcina: legarea PREDĂRII Cyber-GPU C-169 S4d --pas-q8 (+ S2b q8_cols_t_v2) → os-546 · estimat gata: 19:30
