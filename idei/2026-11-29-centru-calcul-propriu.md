@@ -91,6 +91,8 @@ Aceleași calcule, deci se judecă pe primul tabel (simb/s), cu aceiași biți:
 Fișa `integrare/KRONOS_V2_FISA.md` e gata din 24 nov; probele de o oră (0′), (2), (3) = **S138** așteaptă „da”-ul lui Adrian.
 Fără el, ×3 la „timpul până la aceeași notă” nu are de unde veni. Nu intră în C-169 până nu spune Adrian.
 
+**1 dec 04:20 — poarta P-II TRECUTĂ (centru, după cifrele S144 Q3):** română 1,5314 (baza 1,5343), `examen_bpb` 0,5400 (baza 0,5444). Pasul pe 8 biți devine prioritatea 1 pe placă.
+
 ## Ce ar face fiecare proiect
 - `cyber-gpu`: I3 (după I2), documentul de surse pentru III, studiile IV.1 și IV.2; predicții scrise înainte, ca de obicei.
 - `cyber-universe`: leagă I2 (un singur lucru nou pe Release), apoi ce predă Cyber-GPU; rândurile verificate cu `tools/verifica-rand.py`.
