@@ -1,0 +1,301 @@
+== test pe placa din lista automata (P6-96, C-143): raport Cyber Universe OS ==
+nucleu: cyber-universe 0.1.0 (cyber-gpu 408c69c)
+ora: 2026-12-01 12:31:53
+in lucru: test-placa --i9 c135 --tablou-viteza --mm-tc --q8-s2 --q8-s2-viteza (testul pe placa nr. 1 in aceasta pornire, cel mult 4; gpu recupereaza, apoi lantul; de la 2026-12-01 12:31:53; cheile: fisierul de pe stick + DECIZII.md)
+
+-- discurile vazute de OS (doar citire)
+nvme: disc PC801 NVMe SK hynix 512GB (488386 MiB, 1000215216 sectoare; memorie de scriere da, golita cu Flush)
+  nvme partitia 1 (GPT, EFI (sistem)): de la sectorul 2048, 499 MiB, FAT, fara cyber.rw
+  nvme partitia 2 (GPT, rezervata Microsoft): de la sectorul 1024000, 16 MiB, format necunoscut
+  nvme partitia 3 (GPT, date de baza (FAT sau NTFS)): de la sectorul 1056768, 486993 MiB, NTFS
+  nvme partitia 4 (GPT, recuperare Windows): de la sectorul 998418432, 876 MiB, NTFS
+montat la /disk: nvme partitia 1 (doar citire)
+temperatura procesorului: pachetul 37 C, nucleul 0 37 C; TjMax 86 C, pragul de oprire a lucrului lung 76 C
+ceasul de paza (TCO): la portul 0x400 (SMBus 00:1f.4 TCOBASE); oprit; termen 4 x 0,6 s (~4 s pana la repornire)
+ceasul de paza: neactivat (armarea ceasului de paza vine intr-un Release urmator; acum doar citirea starii)
+
+-- gpu recupereaza
+gpu0: 65:00.0 GeForce RTX 3070 Ti (BAR0 0xd7000000), cyber-gpu 408c69c
+gpu0: I7: cele 4 fisiere GSP 570.144 de pe stick verificate (SHA-256)
+gpu0: C-103 pregatire: Booter Unload 40192 B la 0x176c000 (recitit; siguranta SEC2 ucode 3 = versiunea 1); nimic scris in placa
+gpu0: Bus Master pornit (COMMAND 0x0003 -> 0x0007)
+gpu0: C-103: WPR2 nu era ridicat: Booter Unload nu s-a rulat (nimic de coborat, ca driverul NVIDIA)
+gpu0: Bus Master oprit la loc (COMMAND 0x0003, ca inainte)
+gpu0: FWSEC in VBIOS: descriptor v3 la PROM 0x41208, ucode_id 9, 3 semnaturi (masca 0x0007), 59904 octeti
+gpu0: siguranta FWSEC 0x8241e0: versiunea 2 -> semnatura 2 din VBIOS
+gpu0: VRAM 8192 MiB; FRTS 0x1ffe00000..0x1fff00000
+gpu0: WPR2 coborat (pornire rece): bun
+gpu0: criteriul I6-citire: TRECE
+gpu0: C-103: pregatirea I6 trece din nou: `gpu lant` poate rula in aceeasi pornire
+gpu0: jurnalul pe loc: /usb/raport/gpu-jurnal-326.txt (19 randuri, fiecare scris pe loc)
+gpu0: usb: scrieri 247 (total 1442.2 ms, in medie 5.8 ms, cea mai lunga 800.4 ms), sincronizari 28 (total 1.2 ms, in medie 0.0 ms, cea mai lunga 0.0 ms)
+gpu0: configuratie: COMMAND la final 0x0003; 0 scrieri refuzate de garduri
+
+(tabloul de bord al placii: cerut de lista, pornit INAINTE de cererea de viteza maxima, citit inainte / dupa 1 s / la final, cu ceasul termic 80/85/70 grade C)
+
+(cererea de viteza maxima trimisa din nou inaintea fiecarei forme mari a probei q8_s2, cerut de lista (--q8-s2-viteza; P6-298, dupa os-542: fc si proj au rulat in afara ferestrei de 600 s) si aprobat in DECIZII.md (viteza maxima continua aprobata, Adrian 30 nov 14:39): dupa urcarea intrarilor si inainte de prima lansare a formelor qkv, fc si proj, aceeasi comanda ca la inceputul lantului (ks), prin aceleasi cozi GSP-RM, cu ceasul termic pornit; randul `kt q8 <forma> cererea de viteza din nou`; nou pentru placa: doar momentele cererii (aceeasi comanda, niciun program, niciun registru); prezis (DEDUS din os-542, 80 % sigur): fara randuri `IN AFARA FERESTREI` la q8_s2, fc si proj pe Linear intreg lipit intre 1,0 si 1,8 ms, `q8_colmax` pe X 3072 x 768 la fc dW sub 100 us, ca la qkv)
+
+(proba mm_tc, inmultirea antrenarii pe circuitele speciale: ceruta de lista (--mm-tc); dupa textele lui #513, programul mm_tc (nou pentru placa: 64 de registre, blocuri de 128, 24 KiB de memorie partajata + o bariera, grila cu y > 1) de 5 ori cu 5 seturi fixe mici (judecate pe procesor cu marginea scrisa), apoi setul de timp qkv-513 (6144 x 2304 x 768, ~82,6 MB in VRAM, 5 lansari, judecat pe 3 benzi); trece = toate seturile rulate in margine, garzile neatinse; predictia Cyber-GPU: abaterea maxima sub 100 promile, qkv-513 la 8-17 TFLOP/s)
+
+(randul scurt pe 8 biti: cerut de lista (--q8-s2; C-169 S2, nota Cyber-GPU C-169_S2_rand-8biti, 997b1cc): imediat inaintea probei mm_tc (dupa probele f16, daca sunt cerute), lista de lansari q8_linear a unui Linear pe 8 biti, fwd / dX / dW, in doua feluri: lantul (q8_rows / q8_colmax + q8_cols_t, mm_s8_v9n_nt, q8_rescale; 15 lansari pe Linear) si lipit (aceleasi, cu mm_s8_v9n_nt_rs la capat; 12 pe Linear); nou pentru placa: q8_rows, q8_colmax, q8_cols_t, q8_rescale, mm_s8_v9n_nt_rs (n-au rulat pe placa); SHA-256 verificate, mapate cu pagina de paza, toate bufferele in VRAM, fiecare lansare trimisa singura; intai 4 seturi mici (128x128x256, 256x768x128, 128x512x128, 256x768x2304, datele testului T336), out si o garda umplute inainte cu o santinela, verdict BIT CU BIT fata de oracolul q8_step::linear_* (Kronos A, F32); apoi, doar daca toate trec, qkv 3072x768x2304, fc 3072x768x3072, proj 3072x3072x768 (lot 6, date aleatoare): lantul si lipit, cate o incalzire + 20 de rulari ale listei, mediana fiecarei lansari (randuri kt q8 <forma> <produs> <capat> <program>#<i>: <ns>), suma pe produs si pe Linear, verdict lipit = lantul bit cu bit; prezis (Cyber-GPU): seturile mici = oracolul 85 %, lipit = lantul 90 %, qkv fwd 0,14-0,20 ms, Linear qkv intreg lantul 0,80-1,15 ms, lipit 0,62-0,95 ms)
+
+(lista lipita-ln-32 implicit (LayerNorm nou + toate inmultirile pe sferturi, 88 de lansari pe simbol, nimic nou pentru placa; amprenta de referinta 0x6c8501f0); --lipita-ln = implicitul de pana acum, --ln-32 = amandoua comparate, --ln-vechi = LayerNorm vechi, --simplu = lista simpla)
+
+-- run kronos --gpu --n 16 Buna ziua (lantul cu I9 c135, apoi #513 la i14-simbol; DA dat de cheile ciclului)
+kronos: model ales: /usb/kronos/kronos_513_q8_0.kgr (#513, modelul Kronos pentru OS)
+kronos: fara /usb/kronos/kronos_513_q8_0.kgr.sha256: folosesc suma cunoscuta a lui #513
+kronos: SHA-256 66f734b3136206d1be8825b1188b1a90f0c5b00c2e19746547f327f9b95c5859 = suma asteptata
+kronos: modelul cunoscut #513 (kronos_513_q8_0.kgr)
+kronos: reglaj: niciun fisier pentru `Intel-R-Core-TM-i9-10980XE-CPU-3-00GHz` (kronos-calcul --cauta il scrie); valorile implicite
+kronos: /usb/kronos/kronos_513_q8_0.kgr (q8_0, 105 MiB, citit in 15570 ms): 12 straturi, 12 capete, n_emb 768, context 512, vocabular 16384, 98022912 parametri
+kronos: sursa `#513 w2_romana_r1`, tokenizer 214851 octeti; vectori AVX2+FMA, 1 fir, ordine t-j
+kronos: proiectia la generare pe 1 fir (cate capete are modelul)
+kronos: tokenizer Ws: 16127 imbinari, 16384 simboluri (Unicode 15.1.0)
+kronos: textul `Buna ziua` = 3 simboluri [66, 2612, 7464]; decodat inapoi identic
+kronos: --gpu: lantul ferestrei porneste, apoi 16 simboluri pe placa (pot trece cateva minute)
+kronos: --gpu: verificarea dupa placa: fiecare pozitie judecata in nucleu fata de motorul rapid al acestui program (vectori AVX2+FMA, 1 fir, ordine t-j)
+kronos: --gpu: verificarea dupa placa: 18 pozitii calculate de motorul rapid in 280 ms
+kronos: lant: gpu0: ks: viteza maxima ceruta (doar in ciclu, 600 s): inainte P8, cererea acceptata, dupa P0; verdict 1 (Raised)
+kronos: lant: gpu0: kronos --gpu: viteza (placa): urcarea pe procesor pe parti (1 bucati, 569960 us): copia in RAM 69 us (0 promile, 10035 MB/s), pregatirea comenzilor 9 us (0 promile), trimiterea + asteptarea 569882 us (999 promile); cea mai mare: trimiterea + asteptarea
+kronos: lant: gpu0: pas I14 simbol: ok (modelul de control, 29 simboluri comparate cu procesorul si cu vectorii lui Kronos, trimise cu: invalidare inaintea fiecarei lansari; #513 prin kronos --gpu)
+kronos: lant: gpu0: kronos --gpu: fisa modelului: 12 straturi, 12 capete, n_emb 768, context 512, vocabular 16384
+kronos: lant: gpu0: kronos --gpu: pachet kronos-gpt-q8-generare v1: dovedit pe placa (#513, os-346 (22 nov 2026): 16 simboluri identice cu procesorul)
+kronos: lant: gpu0: kronos --gpu: limitele din fisa (cu argmax pe placa): limite (12 straturi): 89 lansari pe simbol (cu copierea logit-urilor in RAM)
+kronos: lant: gpu0: kronos --gpu: limitele din fisa (cu argmax pe placa): limite: comenzi pe simbol: 3592 B (o invalidare), 4304 B (invalidare inaintea fiecarei lansari), 352 B (pe straturi); zona de comenzi: cel putin 16 KiB
+kronos: lant: gpu0: kronos --gpu: limitele din fisa (cu argmax pe placa): limite: pasul valorilor inregistrarilor pe sonerie: cel putin 0x5a
+kronos: lant: gpu0: kronos --gpu: limitele din fisa (cu argmax pe placa): buget VRAM (12 straturi): 142.3 MiB = greutati+lucru 105.6 + cache-uri 36.0 + programe 0.0 + lansari 0.1 + tabele 0.4 MiB
+kronos: lant: gpu0: kronos --gpu: limitele din fisa (cu argmax pe placa): limite: urcarea greutatilor: cel mult 14 bucati de 8 MiB prin arena I11
+kronos: lant: gpu0: kronos --gpu: /usb/kronos/kronos_513_q8_0.kgr (12 straturi, E 768, vocabular 16384, context 512): 3 simboluri date, 16 de generat
+kronos: lant: gpu0: kronos --gpu: viteza (placa): urcarea pe procesor pe parti (14 bucati, 343071 us): copia in RAM 15061 us (43 promile, 7355 MB/s), pregatirea comenzilor 220 us (0 promile), trimiterea + asteptarea 327790 us (955 promile); cea mai mare: trimiterea + asteptarea
+kronos: lant: gpu0: kronos --gpu (lista lipita-ln-32, toate inmultirile pe sferturi): generare (placa): 18 pozitii, 16 simboluri noi; 468.40 simboluri/s (ceasul placii, cu pauzele driverului), 938.12 simboluri/s doar lansarile; median 1070944 ns, cel mai lent 1143488 ns (toate simbolurile cerute)
+kronos: lant: gpu0: kronos --gpu: kt incalzirea: pozitia 0 trimisa o data inainte de ceas pe 1 liste (11633 us in afara ceasului, 12687 cuvinte VRAM la prima)
+kronos: lant: gpu0: kronos --gpu: abaterea maxima a logit-urilor fata de procesor 1.5974045e-5; durata mediana a unui simbol 1070944 ns (ceasul placii)
+kronos: lant: gpu0: kronos --gpu: kt lista: lipita-ln-32 (LayerNorm nou + toate inmultirile pe sferturi) singura (88 lansari pe simbol, cu copierea logit-urilor; amprenta de referinta 0x6c8501f0)
+kronos: lant: gpu0: kronos --gpu: viteza (placa): urcarea greutatilor: 110786560 octeti in 14 bucati; placa 9122 us (12144 MB/s), procesor 343071 us (322 MB/s)
+kronos: lant: gpu0: kronos --gpu: viteza (placa): 18 simboluri; pe placa: median 1070 us lansarile, 1070 us prima-ultima inregistrare (cel mai lent 1143 us) = 938.12 simboluri/s
+kronos: lant: gpu0: kronos --gpu: viteza (placa): cu driverul, jurnalul si ecranul: median 2083 us pe simbol = 477.28 simboluri/s
+kronos: lant: gpu0: kronos --gpu: viteza: placa 938.12 simboluri/s (ceasul placii), cu driverul 477.28 simboluri/s; verificarea dupa placa (motorul rapid /bin/kronos) median 15335 us/pozitie = 62.81 pozitii/s; cu verificare 55.50 simboluri/s
+kronos: lant: gpu0: kronos --gpu: jurnalul in generare: nicio scriere pe stick intre pozitii (randurile de rutina scrise la final); 0 randuri de rutina aruncate
+kronos: lant: gpu0: kronos --gpu: pozitiile lente (placa): 0 din 18 peste 2 x mediana (2083 us); in plus 0 us; suma 37713 us = 477.28 simboluri/s in medie
+kronos: lant: gpu0: kronos --gpu: umbra lansarilor: recitite la final, identice (placa nu rescrie sloturile)
+kronos: lant: gpu0: kronos --gpu: timpul pe simbol (placa, median, 18 simboluri): placa 1070 us, driver 953 us, jurnal 66 us, ecran 0 us = 2083 us (480.07 simboluri/s)
+kronos: lant: gpu0: kronos --gpu: verificarea pe procesor (placa): median 15335 us pe pozitie; cu ea 17438 us pe simbol (57.34 simboluri/s)
+kronos: lant: gpu0: kronos --gpu: dieta driverului: PORNITA (pushbuffer prin umbra, inregistrari nezerorizate); cuvinte VRAM scrise pe simbol (median) 130; citirea logit-urilor 51 us, argmax 88 us (median)
+kronos: lant: gpu0: kronos --gpu: logit-urile: amprenta 0x6c8501f0 (18 pozitii), abaterea maxima 0x37860000 (biti f32)
+kronos: lant: gpu0: kronos --gpu: timpul pe fel de lansare (placa, median pe simbol, 18 simboluri; toate ~1070 us pe simbol):
+kronos: lant: gpu0: kronos --gpu:   atentie          251 us pe simbol (12 lansari; una 20800 ns)
+kronos: lant: gpu0: kronos --gpu:   fc               225 us pe simbol (12 lansari; una 18784 ns)
+kronos: lant: gpu0: kronos --gpu:   qkv              176 us pe simbol (12 lansari; una 14688 ns)
+kronos: lant: gpu0: kronos --gpu:   proj             143 us pe simbol (12 lansari; una 12000 ns)
+kronos: lant: gpu0: kronos --gpu:   logit             87 us pe simbol (1 lansari; una 87936 ns)
+kronos: lant: gpu0: kronos --gpu:   out               73 us pe simbol (12 lansari; una 6112 ns)
+kronos: lant: gpu0: kronos --gpu:   ln1               48 us pe simbol (12 lansari; una 4032 ns)
+kronos: lant: gpu0: kronos --gpu:   ln2               46 us pe simbol (12 lansari; una 3872 ns)
+kronos: lant: gpu0: kronos --gpu:   copiere            7 us pe simbol (1 lansari; una 7392 ns)
+kronos: lant: gpu0: kronos --gpu:   embed              5 us pe simbol (1 lansari; una 5248 ns)
+kronos: lant: gpu0: kronos --gpu:   ln_final           4 us pe simbol (1 lansari; una 4064 ns)
+kronos: lant: gpu0: kronos --gpu: jurnalul pe stick: 662 randuri de rutina tinute in memorie (nu pe ecran), scrise pe stick in 13 scrieri (in generare: doar dupa ultima pozitie, P6-112; in rest la 16 simboluri sau la o secunda; 25 goliri)
+kronos: lant: gpu0: kronos --gpu: 16 simboluri generate pe placa, toate identice cu procesorul (niciun simbol diferit)
+kronos: lant: gpu0: kronos --gpu: copierea VRAM -> VRAM: 65536 KiB x 3, cuvinte gresite 0 din 3; cea mai rapida 239 us, mediana 240 us = 280668 MB/s (561336 MB/s trafic, 923 promile din 608 GB/s)
+kronos: lant: gpu0: kronos --gpu: proba q8_s2 (placa): programul q8_rows (5920 octeti, SHA-256 5b974681718147e2...)
+kronos: lant: gpu0: kronos --gpu: proba q8_s2 (placa): programul q8_colmax (480 octeti, SHA-256 b4cb52047783b451...)
+kronos: lant: gpu0: kronos --gpu: proba q8_s2 (placa): programul q8_cols_t (14656 octeti, SHA-256 cefc5361861b08f6...)
+kronos: lant: gpu0: kronos --gpu: proba q8_s2 (placa): programul q8_rescale (896 octeti, SHA-256 86ad249e86d480b9...)
+kronos: lant: gpu0: kronos --gpu: proba q8_s2 (placa): programul mm_s8_v9n_nt (13552 octeti, SHA-256 a4f44a16a4a073b7...)
+kronos: lant: gpu0: kronos --gpu: proba q8_s2 (placa): programul mm_s8_v9n_nt_rs (17456 octeti, SHA-256 4671a8ce5d2e25da...)
+kronos: lant: gpu0: kronos --gpu: proba q8_s2: lista de lansari q8_linear (lantul 15 / lipit 12 pe Linear); 4 seturi mici (fwd / dX / dW, lantul si lipit) judecate bit cu bit fata de oracolul q8_step::linear_* (Kronos A, F32), apoi qkv / fc / proj la lot 6: lipit = lantul bit cu bit + timpul fiecarei lansari (mediana din 20); piesele verificate pe procesor: DA
+kronos: lant: gpu0: kronos --gpu: kt q8 set 128x128x256 fwd chain: aceiasi biti (placa, 4 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 128x128x256 dx chain: aceiasi biti (placa, 5 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 128x128x256 dw chain: aceiasi biti (placa, 6 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 128x128x256 fwd fused: aceiasi biti (placa, 3 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 128x128x256 dx fused: aceiasi biti (placa, 4 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 128x128x256 dw fused: aceiasi biti (placa, 5 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 256x768x128 fwd chain: aceiasi biti (placa, 4 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 256x768x128 dx chain: aceiasi biti (placa, 5 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 256x768x128 dw chain: aceiasi biti (placa, 6 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 256x768x128 fwd fused: aceiasi biti (placa, 3 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 256x768x128 dx fused: aceiasi biti (placa, 4 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 256x768x128 dw fused: aceiasi biti (placa, 5 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 128x512x128 fwd chain: aceiasi biti (placa, 4 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 128x512x128 dx chain: aceiasi biti (placa, 5 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 128x512x128 dw chain: aceiasi biti (placa, 6 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 128x512x128 fwd fused: aceiasi biti (placa, 3 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 128x512x128 dx fused: aceiasi biti (placa, 4 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 128x512x128 dw fused: aceiasi biti (placa, 5 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 256x768x2304 fwd chain: aceiasi biti (placa, 4 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 256x768x2304 dx chain: aceiasi biti (placa, 5 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 256x768x2304 dw chain: aceiasi biti (placa, 6 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 256x768x2304 fwd fused: aceiasi biti (placa, 3 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 256x768x2304 dx fused: aceiasi biti (placa, 4 lansari)
+kronos: lant: gpu0: kronos --gpu: kt q8 set 256x768x2304 dw fused: aceiasi biti (placa, 5 lansari)
+kronos: lant: gpu0: kronos --gpu: q8_s2 seturile mici: 24 / 24 rulari cu aceiasi biti ca oracolul
+kronos: lant: gpu0: kronos --gpu: proba q8_s2: qkv (3072 x 768 x 2304, t x k x n): 44838912 octeti de intrari f32 urcati si recititi identic din VRAM (fnv 0x2dd22a68) in 10954 ms; blocul 106 MiB
+kronos: lant: gpu0: ks: viteza maxima ceruta (doar in ciclu, 600 s): inainte P0, cererea acceptata, dupa P0; verdict 2 (NoEffect)
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv cererea de viteza din nou: acceptata (apelul 323368 us; --q8-s2-viteza, P6-298)
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv fwd chain q8_rows#0: 35200 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv fwd chain q8_rows#1: 27936 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv fwd chain mm_s8_v9n_nt#2: 155200 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv fwd chain q8_rescale#3: 116512 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv fwd chain suma: 334848 ns (4 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv fwd fused q8_rows#0: 35232 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv fwd fused q8_rows#1: 27968 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv fwd fused mm_s8_v9n_nt_rs#2: 172736 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv fwd fused suma: 235936 ns (3 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv fwd lipit = lantul: aceiasi biti (placa)
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dx chain q8_rows#0: 76768 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dx chain q8_colmax#1: 28640 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dx chain q8_cols_t#2: 47232 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dx chain mm_s8_v9n_nt#3: 123808 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dx chain q8_rescale#4: 41664 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dx chain suma: 318112 ns (5 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dx fused q8_rows#0: 76896 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dx fused q8_colmax#1: 28736 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dx fused q8_cols_t#2: 47392 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dx fused mm_s8_v9n_nt_rs#3: 126176 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dx fused suma: 279200 ns (4 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dx lipit = lantul: aceiasi biti (placa)
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dw chain q8_colmax#0: 64192 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dw chain q8_cols_t#1: 180992 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dw chain q8_colmax#2: 30400 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dw chain q8_cols_t#3: 57600 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dw chain mm_s8_v9n_nt#4: 143168 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dw chain q8_rescale#5: 32544 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dw chain suma: 508896 ns (6 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dw fused q8_colmax#0: 64256 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dw fused q8_cols_t#1: 181024 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dw fused q8_colmax#2: 30496 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dw fused q8_cols_t#3: 57568 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dw fused mm_s8_v9n_nt_rs#4: 146560 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dw fused suma: 479904 ns (5 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv dw lipit = lantul: aceiasi biti (placa)
+kronos: lant: gpu0: kronos --gpu: kt q8 qkv Linear intreg (fwd + dx + dw): lantul 1161856 ns, lipit 995040 ns
+kronos: lant: gpu0: kronos --gpu: proba q8_s2: fc (3072 x 768 x 3072, t x k x n): 56635392 octeti de intrari f32 urcati si recititi identic din VRAM (fnv 0x3bd89f13) in 12888 ms; blocul 137 MiB
+kronos: lant: gpu0: ks: viteza maxima ceruta (doar in ciclu, 600 s): inainte P0, cererea acceptata, dupa P0; verdict 2 (NoEffect)
+kronos: lant: gpu0: kronos --gpu: kt q8 fc cererea de viteza din nou: acceptata (apelul 328235 us; --q8-s2-viteza, P6-298)
+kronos: lant: gpu0: kronos --gpu: kt q8 fc fwd chain q8_rows#0: 35136 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc fwd chain q8_rows#1: 34784 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc fwd chain mm_s8_v9n_nt#2: 210912 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc fwd chain q8_rescale#3: 154272 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc fwd chain suma: 435104 ns (4 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 fc fwd fused q8_rows#0: 35264 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc fwd fused q8_rows#1: 34784 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc fwd fused mm_s8_v9n_nt_rs#2: 230688 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc fwd fused suma: 300736 ns (3 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 fc fwd lipit = lantul: aceiasi biti (placa)
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dx chain q8_rows#0: 116224 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dx chain q8_colmax#1: 30208 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dx chain q8_cols_t#2: 57248 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dx chain mm_s8_v9n_nt#3: 159744 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dx chain q8_rescale#4: 41856 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dx chain suma: 405280 ns (5 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dx fused q8_rows#0: 115712 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dx fused q8_colmax#1: 30016 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dx fused q8_cols_t#2: 57312 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dx fused mm_s8_v9n_nt_rs#3: 163264 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dx fused suma: 366304 ns (4 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dx lipit = lantul: aceiasi biti (placa)
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dw chain q8_colmax#0: 74656 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dw chain q8_cols_t#1: 237344 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dw chain q8_colmax#2: 30816 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dw chain q8_cols_t#3: 57280 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dw chain mm_s8_v9n_nt#4: 160224 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dw chain q8_rescale#5: 41856 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dw chain suma: 602176 ns (6 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dw fused q8_colmax#0: 74624 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dw fused q8_cols_t#1: 237536 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dw fused q8_colmax#2: 30880 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dw fused q8_cols_t#3: 57344 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dw fused mm_s8_v9n_nt_rs#4: 163648 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dw fused suma: 564032 ns (5 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 fc dw lipit = lantul: aceiasi biti (placa)
+kronos: lant: gpu0: kronos --gpu: kt q8 fc Linear intreg (fwd + dx + dw): lantul 1442560 ns, lipit 1231072 ns
+kronos: lant: gpu0: kronos --gpu: proba q8_s2: proj (3072 x 3072 x 768, t x k x n): 56627200 octeti de intrari f32 urcati si recititi identic din VRAM (fnv 0xa9c97f42) in 13852 ms; blocul 144 MiB
+kronos: lant: gpu0: ks: viteza maxima ceruta (doar in ciclu, 600 s): inainte P0, cererea acceptata, dupa P0; verdict 2 (NoEffect)
+kronos: lant: gpu0: kronos --gpu: kt q8 proj cererea de viteza din nou: acceptata (apelul 333132 us; --q8-s2-viteza, P6-298)
+kronos: lant: gpu0: kronos --gpu: kt q8 proj fwd chain q8_rows#0: 115648 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj fwd chain q8_rows#1: 35840 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj fwd chain mm_s8_v9n_nt#2: 159456 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj fwd chain q8_rescale#3: 42784 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj fwd chain suma: 353728 ns (4 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 proj fwd fused q8_rows#0: 115360 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj fwd fused q8_rows#1: 35808 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj fwd fused mm_s8_v9n_nt_rs#2: 166368 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj fwd fused suma: 317536 ns (3 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 proj fwd lipit = lantul: aceiasi biti (placa)
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dx chain q8_rows#0: 35200 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dx chain q8_colmax#1: 29760 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dx chain q8_cols_t#2: 45024 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dx chain mm_s8_v9n_nt#3: 211872 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dx chain q8_rescale#4: 152736 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dx chain suma: 474592 ns (5 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dx fused q8_rows#0: 35296 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dx fused q8_colmax#1: 29568 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dx fused q8_cols_t#2: 45088 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dx fused mm_s8_v9n_nt_rs#3: 220960 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dx fused suma: 330912 ns (4 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dx lipit = lantul: aceiasi biti (placa)
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dw chain q8_colmax#0: 30688 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dw chain q8_cols_t#1: 57120 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dw chain q8_colmax#2: 74048 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dw chain q8_cols_t#3: 237216 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dw chain mm_s8_v9n_nt#4: 165536 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dw chain q8_rescale#5: 41984 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dw chain suma: 606592 ns (6 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dw fused q8_colmax#0: 30912 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dw fused q8_cols_t#1: 57056 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dw fused q8_colmax#2: 74144 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dw fused q8_cols_t#3: 238272 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dw fused mm_s8_v9n_nt_rs#4: 167840 ns
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dw fused suma: 568224 ns (5 lansari, mediana din 20 fiecare)
+kronos: lant: gpu0: kronos --gpu: kt q8 proj dw lipit = lantul: aceiasi biti (placa)
+kronos: lant: gpu0: kronos --gpu: kt q8 proj Linear intreg (fwd + dx + dw): lantul 1434912 ns, lipit 1216672 ns
+kronos: lant: gpu0: kronos --gpu: proba q8_s2: TRECE: 33 / 33 verdicte cu aceiasi biti (24 pe seturi mici fata de oracol, 9 lipit = lantul pe formele mari rulate pe placa)
+kronos: lant: gpu0: kronos --gpu: kt q8_s2 TRECE 33/33
+kronos: lant: gpu0: kronos --gpu: proba mm_tc (placa): programul mm_tc (42112 octeti, SHA-256 f60cd944ab67ae17..., 64 registre, blocuri de 128, 24 KiB partajati), 5 seturi mici cate o trimitere, apoi qkv-513
+kronos: lant: gpu0: kronos --gpu: proba mm_tc: paza ferestrei de viteza maxima (P6-250, BoostPlan::covers_ms), verificata pe numerele os-485: MERGE (v5@64k dX la 677,6 s in fereastra, v6 dX la 722,9 s si dW in afara; 1 800 s ar acoperi tot lantul)
+kronos: lant: gpu0: kronos --gpu: proba mm_tc: qkv-513: 25961472 octeti de intrari urcati si recititi identic din VRAM (fnv 0x7f6be273, asteptat 0x7f6be273) in 10118 ms; bufferul 82587648 octeti
+kronos: lant: gpu0: kronos --gpu: mm_tc (placa): 6 / 6 seturi in margine, 132780 / 132780 elemente exacte fata de model, abaterea maxima 69 promile din margine
+kronos: lant: gpu0: kronos --gpu: mm_tc qkv-513 (placa): mediana 21141696 ns pe 5 lansari = 1.02 TFLOP/s (estimat 8-17)
+kronos: lant: gpu0: kronos --gpu: mm_tc set 16x16x16 (placa): in margine, exacte 256/256, 37 promile, garzi neatinse, 17568 ns
+kronos: lant: gpu0: kronos --gpu: mm_tc set 70x130x33-tb-bias (placa): in margine, exacte 9100/9100, 40 promile, garzi neatinse, 36640 ns
+kronos: lant: gpu0: kronos --gpu: mm_tc set 64x64x96-ta (placa): in margine, exacte 4096/4096, 17 promile, garzi neatinse, 74848 ns
+kronos: lant: gpu0: kronos --gpu: mm_tc set 100x72x200-ta-tb (placa): in margine, exacte 7200/7200, 10 promile, garzi neatinse, 161536 ns
+kronos: lant: gpu0: kronos --gpu: mm_tc set 32x48x64-limite-f16 (placa): in margine, exacte 1536/1536, 69 promile, garzi neatinse, 39200 ns
+kronos: lant: gpu0: kronos --gpu: mm_tc set qkv-513 (placa): in margine, exacte 110592/110592, 5 promile, garzi neatinse, 21141696 ns
+kronos: lant: gpu0: kronos --gpu: proba mm_tc: TRECE: 6 / 6 seturi in margine, 132780 / 132780 elemente exacte fata de model, abaterea maxima 69 promile din margine, qkv-513 21141696 ns = 1.02 TFLOP/s
+kronos: lant: gpu0: kronos --gpu: 16 simboluri generate pe placa (fiecare comparat cu procesorul, dupa placa)
+kronos: lant: gpu0: ks: fereastra de viteza maxima: lantul a mai rulat 376 s dupa cererea acceptata (cererea tine 600 s): IN fereastra; seturi de timpi in afara ferestrei: 0
+kronos: lant: gpu0: ks: inainte de stergere P0, stergerea acceptata, starea de performanta la final: P0
+kronos: lant: gpu0: rezultat lant: toti pasii au trecut (26113 scrieri)
+kronos: continuare: ,
+Imi doresc sa ma intorc la mine,
+Sa ma
+kronos: textul generat `,\nImi doresc sa ma intorc la mine,\nSa ma`
+kronos: simboluri generate: [44, 10, 73, 2524, 10766, 1438, 1505, 1428, 1765, 99, 1547, 3644, 44, 10, 15879, 1505]
+kronos: PE PLACA: 16 simboluri, fiecare comparat in nucleu cu procesorul (dupa placa, motorul rapid al OS-ului) (lantul intreg + textul in 1292030 ms)
+kronos: acelasi text si pe procesor, pentru comparatia de viteza (C-87):
+kronos: continuare: ,
+Imi doresc sa ma intorc la mine,
+Sa ma
+kronos: textul generat `,\nImi doresc sa ma intorc la mine,\nSa ma`
+kronos: simboluri generate: [44, 10, 73, 2524, 10766, 1438, 1505, 1428, 1765, 99, 1547, 3644, 44, 10, 15879, 1505]
+kronos: textul dat (3 simboluri) in 40 ms; 16 simboluri noi in 220 ms = 72.7 simboluri/s
+kronos: comparatie: placa ? simboluri/s (fara randul de viteza al nucleului) / procesor 72.72 simboluri/s; simbolurile IDENTICE
+(kronos a iesit cu codul 0)
+
+-- viteza fata de os-313 (fara cerere de viteza; jurnalul /usb/raport/gpu-jurnal-327.txt)
+timpul placii pe simbol (us, kp toate): os-313 22968 -> acum 1070 (46 la mie)
+copierea VRAM (MB/s, kc): os-313 9165 -> acum 280668 (30623 la mie)
+ln1 pe simbol (us, legat de ceasuri): os-313 2260 -> acum 48 (21 la mie)
+
+-- viteza fata de os-322 (dieta driverului pornita; jurnalul /usb/raport/gpu-jurnal-327.txt)
+driverul pe simbol (us, kt median driver): os-322 3081 -> acum 953 (309 la mie)
+simbolul fara verificare (us, kt): os-322 5802 -> acum 2083 (359 la mie)
+simboluri/s cu driverul: os-322 94.84 -> acum 477.28
+cuvinte VRAM pe simbol (median): 130; citirea logit-urilor 51 us, argmax 88 us (median)
+logit-urile identice bit cu bit cu referinta listei care a rulat (lipita-ln-32)? DA: amprenta 0x6c8501f0, referinta 0x6c8501f0; simbolurile aceleasi fata de os-322
+amprenta logit-urilor de acum (pentru testele urmatoare): 0x6c8501f0
+amprenta fata de referinta: lipita-ln-32 (referinta 0x6c8501f0): ACEEASI
+
+REZULTAT TEST PLACA: kronos: lant: gpu0: rezultat lant: toti pasii au trecut (26113 scrieri); kronos: PE PLACA: 16 simboluri, fiecare comparat in nucleu cu procesorul (dupa placa, motorul rapid al OS-ului) (lantul intreg + textul in 1292030 ms); kronos: lant: gpu0: kronos --gpu: proba mm_tc: TRECE: 6 / 6 seturi in margine, 132780 / 132780 elemente exacte fata de model, abaterea maxima 69 promile din margine, qkv-513 21141696 ns = 1.02 TFLOP/s; kronos: lant: gpu0: kronos --gpu: proba q8_s2: TRECE: 33 / 33 verdicte cu aceiasi biti (24 pe seturi mici fata de oracol, 9 lipit = lantul pe formele mari rulate pe placa)
+-- gata in 1322110 ms
