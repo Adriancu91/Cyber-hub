@@ -24,7 +24,8 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
 | 1 | Kronos | **C-171 / S147: T40 blocul A** (a2-6, a4-6, baza-40) | ~2 h 30 | RULEAZĂ din 14:59, sfârșit ~17:25 |
-| 2 | OS | **S3: pasul pe 8 biți întreg (cu cererea de viteză) + martor v10** — prioritatea 1 | ~45 min | când e GATA DE TEST, între blocuri (`urmatorul-test.txt`) |
+| 2 | OS | os-545: v10 / martor / v10 (temperatura în jurnal) | ~45 min | PE STICK + `urmatorul-test.txt` (17:35), în pauza dintre blocuri |
+| 2b | OS | **S3: pasul pe 8 biți întreg** — prioritatea 1 | ~45 min | când e GATA DE TEST |
 | 3 | Kronos | C-171 T40 blocul B (a2-3, a1-3, scurt-40) | ~2 h 30 | după 2 |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
@@ -33,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 17:35 · centru · S147: (2) a4-6 = 1,5918 la 40 min (validă); (3) baza-40 rulează 16:59 → ~17:45. Pe stick: os-545 (v10 / martor / v10, cu temperatura la oprirea termică) + `urmatorul-test.txt` pentru pauza dintre blocuri.
 - 1 dec 16:32 · centru · S147 (1) a2-6 gata: română 1,5714 la 40 min (validă; ținta 1,5343 neatinsă; centrul ghicise baza-40 ≈ 1,64, cea mai bună ≈ 1,545). (2) a4-6 15:59 → ~16:40, apoi (3) baza-40 → ~17:25. S3 încă nepredat; os-545 (temperatura la oprirea termică) în CI → `urmatorul-test.txt` pentru pauză.
 - 1 dec 15:17 · centru · Kronos: S147 reluat (proba 3 min 5 980 MB / 62 °C), (1) a2-6 pornită 14:59; blocul A până ~17:15. S3 încă nepredat (Cyber-GPU scrie nota `--pas-q8`).
 - 1 dec 14:40 · centru · umplutura os-544 gata 14:33 (v10 108,62 / martor 109,02, fără oprire termică). **Greșeala centrului:** la 14:02 am pornit-o la 3 minute după `S147 in_lucru` (13:59) al executantului Kronos — am citit doar `laborator-ocupat` (LIBER), nu și `plan/coada.md`; pregătirea S147 a fost întreruptă (nicio măsurătoare pierdută). Placa e acum a lui Kronos (S147 reia).
