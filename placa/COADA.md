@@ -23,9 +23,10 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 1 | Kronos | **C-171 / S147: scara bugetelor, T40 blocul A** (a2-6, a4-6, baza-40) | ~2 h 30 | aprobat 11:15; pornește când executantul trece |
-| 2 | OS | os-543 (`--q8-s2-viteza`) + rândul „qkv după proj” când există | ~20 min | între blocuri (`urmatorul-test.txt`) |
-| 3 | Kronos | C-171 T40 blocul B (a2-3, a1-3, scurt-40) | ~2 h 10 | după 3 |
+| 1 | OS | os-543 (`--q8-s2 --q8-s2-viteza`) | ~25 min | RULEAZĂ din ~12:07 |
+| 2 | Kronos | **C-171 / S147: scara bugetelor, T40 blocul A** (a2-6, a4-6, baza-40) | ~2 h 30 | după 1 |
+| 3 | OS | `--q8-s2-invers` (qkv după proj) când e GATA DE TEST | ~25 min | între blocuri (`urmatorul-test.txt`) |
+| 4 | Kronos | C-171 T40 blocul B (a2-3, a1-3, scurt-40) | ~2 h 10 | după 3 |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
 - U1: P3p pe date reale lot 6 + martorul `dw-lat` (încă două citiri; prinde și E10 cu jurnalele).
@@ -33,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 12:05 · centru · placa liberă 11:01–12:05 (S147 aprobat 11:15, dar executantul Kronos n-a trecut) → pornit **os-543** (`--q8-s2 --q8-s2-viteza`, ~25 min). S147 după el.
 - 1 dec 11:30 · centru · a doua rulare `--q8-s2` gata 11:01: identică la microsecundă cu prima (fc / proj lente, determinist). Kronos: S147 (C-171 T40) aprobat de supraveghetor 11:15 → laboratorul preia placa; os-543 merge ca `urmatorul-test.txt` între blocuri.
 - 1 dec 10:55 · centru (Fable) · R0 picat → plan nou pentru rețetă: **C-171 „scara bugetelor”** (rulări întregi de 40 min, ținta absolută 1,5343); R1 vechi nu se mai rulează. Corectat diagnosticul fc / proj (starea plăcii, nu forma).
 - 1 dec 10:35 · centru · umplutura os-542 gata 10:18: v10 107,92 ms = **28 464 simb/s (record)** vs martor 108,96. Kronos: S146 B oprită, **R0 PICĂ** (proba de 15 min nu ordonează ca ora) — decide supraveghetorul. Pornit a doua umplutură: `--q8-s2` din nou (fc / proj lente: repetabil?), ~20 min; os-543 (CI) ~11:05–11:40.
