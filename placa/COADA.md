@@ -34,6 +34,8 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 02:50 · centru · examenele S144 pe placă au căzut iar la 02:00:45 (`torch._int_mm`: CUBLAS_STATUS_NOT_SUPPORTED, m 2304 n 258 k 768); Kronos rulează singura reîncercare **pe procesor** din 02:29 (Windows trebuie să rămână pornit → fără test OS până la LIBER). Placa video stă, dar calculatorul lucrează.
+- 1 dec 02:50 · centru · **greșeala centrului:** confirmarea os-538 de la 00:18 a întrerupt lucrul Kronos început la 00:20 (`laborator-ocupat` arăta încă LIBER). Regula nouă: înainte de `porneste-test.txt`, centrul verifică și `plan/coada.md` din cyberspace (o probă `in_lucru` de la executant = nu pornesc).
 - 1 dec 02:17 · centru · U3 (os-538, `--p8 --p8-s8`) gata ~01:42: TRECE (P8 mma16 6/6 în toleranță, 3 197 scrieri). Kronos: examenele S144 Q3 pe placă din 02:01, sfârșit ~02:35.
 - 1 dec 01:38 · centru · placa liberă 01:10–01:38 (Kronos nu a pornit examenele S144, deși le-a marcat în lucru la 00:20) → pornit U3 (`--p8 --p8-s8`, os-538), ~25 min; examenele S144 după.
 - 1 dec 01:12 · centru · confirmare os-538 gata 01:08: v10 108,66 / martor 109,26 / v10 108,26 → **record 28 380 confirmat**. Placa: Kronos reface examenele S144 (in_lucru 00:20), îi las rândul.
