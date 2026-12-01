@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 23:41 · sarcina: CI 549 (re-rulare părți picate) → GATA DE TEST os-549, apoi C-158 · estimat gata: 01:10
+liber · terminat 2026-12-02 01:17 · următorul pas: CI 550 (run 46768123064) verde → GATA DE TEST: os-550 (rândurile os-548 din stare/cyber-universe.md); la roșu de mediu: commit nou, NU re-rulare (Release-ul dă 403)

@@ -2102,6 +2102,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-02 01:17 — CI 549 verde după re-rularea părților picate, dar Release-ul refuzat (403, re-rulare din sesiune) → **P6-305** (testul `analiza`) + **P6-306** (durate CI), CI 550 în coadă → os-550 (= os-549: `--pas-q8-v10` + rândul mărcilor tabloului).
 - rezultat: 2026-12-01 23:40 — trecere scurtă: nicio PREDARE nouă; CI 549 cu partea `stick` roșie de mediu (oglinda kernel.org de neatins) → **P6-304** (listă de oglinzi în CI, `[skip ci]`); re-rularea părții picate la sesiunea următoare → os-549.
 - rezultat: 2026-12-01 21:55 — CI 547 verde → **os-547 GATA DE TEST** (`--pas-q8`); PREDAREA C-169 S4e legată: **P6-302 `--pas-q8-v10`**, CI 548 în lucru → os-548.
 - rezultat: 2026-12-01 16:35 — CI 545 verde → **os-545 GATA DE TEST** (P6-300, temperatura și puterea la oprirea ceasului termic); profilul pasului cu v10 citit din umplutura 14:18 (os-541 închis); nicio PREDARE nouă.
