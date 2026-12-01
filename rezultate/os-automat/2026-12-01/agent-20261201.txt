@@ -411,3 +411,10 @@ Nu exista date despre pasi, viteza, pierderi sau temperatura, fiindca nu ruleaza
 
 Nu exista cifre de antrenare (pasi, viteza, pierderi) si nici temperatura in datele primite.
 
+2026-12-01 18:04 tura 1
+**Pornit de 2,5 secunde**, nicio lucrare nu ruleaza (nu exista fise in /usb/lucrari), deci nu sunt pasi, viteza sau pierderi de raportat.
+**Memorie:** aproape toata libera (circa 130 GB), sistemul foloseste doar circa 36 MB. Temperatura nu apare in date.
+**Discuri:** SSD-ul SK hynix de 512 GB si stick-ul USB (montat la /usb, cu scriere permisa) merg normal. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
+**Retea:** placa de retea e conectata la 100 Mb/s, cu adresa 192.168.0.151. Routerul raspunde.
+**Abateri:** nu sunt erori sau avertismente. Singura nota este ca, la pornirea placii de retea, un semnal de initializare (LAN_INIT_DONE) nu a venit, dar legatura a pornit oricum. Pasii pentru aceasta placa sunt testati doar pe model, nu si pe hardware real.
+
