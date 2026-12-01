@@ -1,1 +1,1 @@
-liber · terminat 2026-12-01 14:43 · următorul pas: nota pentru OS cu rândul pasului întreg pe 8 biți (`--pas-q8`, martor `--pas-v10`, predicțiile întâi), apoi C-169 S2b (`q8_cols_t` v2)
+ocupat · început 2026-12-01 15:12 · sarcina: C-157/C-169 nota OS --pas-q8 + S2b (q8_cols_t v2) · estimat gata: 16:40
