@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 20:15 · sarcina: C-157 p.2 — comparația os-545 (v10 / martor / v10 cu temperatura) · estimat gata: 21:15
+liber · terminat 2026-12-01 21:38 · următorul pas: comparația rândului `--pas-q8` (Q1–Q8) când rulează; fără el, v10 F4 pe capul legat (cap-dW / cap-dX pe f16) sau F3c, cu planul + predicțiile întâi
