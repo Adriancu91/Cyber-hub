@@ -320,3 +320,15 @@ In jurnal nu au aparut randuri noi, deci nu exista erori sau avertismente.
 **Pasi, viteza, pierderi:** nu exista, pentru ca nu ruleaza nicio lucrare. Temperatura nu apare in date.
 **Probleme:** niciuna. Nu sunt randuri noi in jurnal, nici erori, nici avertismente.
 
+2026-12-01 13:18 tura 1
+**Acum:** nu ruleaza nicio lucrare (lista din /usb/lucrari e goala). Calculatorul e pornit de aproximativ 29 de minute, iar reteaua merge (100 Mb/s, adresa 192.168.0.151).
+
+**Testul placii video (C-54):** s-a terminat si toti cei 17 pasi au trecut, cu 4736 scrieri. Raportul e in /usb/raport/gpu-jurnal-330.txt. Placa are 8192 MiB memorie video.
+
+**Memoria:** sunt folositi aproximativ 1,04 GiB din RAM, iar 129701 MiB sunt liberi. Nu exista date de temperatura, pasi, viteza sau pierderi, pentru ca nu ruleaza niciun antrenament.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden.
+- Trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat cu codul 1.
+- Firul 5 a fost oprit fortat (codul -9).
+
