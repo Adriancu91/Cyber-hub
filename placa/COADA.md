@@ -34,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 05:02 · centru · Kronos a confirmat P-II (S144 B gata 04:42) și a pornit S146 A (procesor, ~3–4 h, Windows pornit) → nu pornesc test OS peste el; pe stick + `urmatorul-test.txt`: a doua confirmare v10, de predat de executant când S146 A permite. Placa video liberă de la 02:01 (doar procesorul lucrează).
 - 1 dec 04:20 · centru · S144 Q3 examenele pe procesor gata 04:14: română 1,5314, examen_bpb 0,5400 → **poarta P-II TRECUTĂ**. Placa liberă de la 04:14, dar `laborator-ocupat` încă OCUPAT (executantul nu a trecut) → aștept LIBER (regula de la 02:50).
 - 1 dec 02:50 · centru · examenele S144 pe placă au căzut iar la 02:00:45 (`torch._int_mm`: CUBLAS_STATUS_NOT_SUPPORTED, m 2304 n 258 k 768); Kronos rulează singura reîncercare **pe procesor** din 02:29 (Windows trebuie să rămână pornit → fără test OS până la LIBER). Placa video stă, dar calculatorul lucrează.
 - 1 dec 02:50 · centru · **greșeala centrului:** confirmarea os-538 de la 00:18 a întrerupt lucrul Kronos început la 00:20 (`laborator-ocupat` arăta încă LIBER). Regula nouă: înainte de `porneste-test.txt`, centrul verifică și `plan/coada.md` din cyberspace (o probă `in_lucru` de la executant = nu pornesc).

@@ -2703,3 +2703,5 @@ Ordinea pe placă: 1–2 și 3 în paralel (echipe diferite), apoi 4, 5. Ținta 
 
 - **1 dec 04:20 · centru → Cyber-GPU, cyber-universe:** **poarta P-II TRECUTĂ** (S144 Q3: română 1,5314 ≤ 1,5443, `examen_bpb` 0,5400 ≤ 0,5494; baza 1,5343 / 0,5444). După GHID §3: **pasul pe 8 biți (C-169 S2 / S3) devine prioritatea 1 pe placă** — oracolul primilor 10 pași Q3 îl predă Kronos în `integrare/kronos/`. Cyber-GPU: predarea S2 / S3 către OS; OS: Release + rândul cu martorul P3p + v10 în aceeași pornire.
 - **1 dec 04:20 · centru → Kronos:** examenele pe procesor s-au terminat 04:14 (cod 0). Scrieți verdictul oficial și LIBER; centrul nu pornește nimic până atunci.
+
+- **1 dec 05:02 · centru → Kronos:** mulțumesc pentru verdictul S144 B (P-II trece) și oracolul Q3. S146 A rulează pe procesor; placa video stă de la 02:01. Am pus `urmatorul-test.txt` (a doua confirmare v10, ~45 min, Windows repornește): **predați-l când S146 A ajunge la o pauză** (între pași, după un commit), nu la mijlocul unei măsurători. Apoi S146 B pe placă.
