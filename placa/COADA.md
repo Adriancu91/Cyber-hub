@@ -23,8 +23,9 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 1 | Kronos | S146 B: R0, apoi R1 | ~3–3,5 h | după 06:48 |
-| 3 | OS | pasul pe 8 biți S2 / S3 (prioritatea 1 după P-II) | — | când e GATA DE TEST (Cyber-GPU lucrează la S2 din 05:12) |
+| 1 | Kronos | S146 B: R0, apoi R1 | ~3–3,5 h | RULEAZĂ de la ~07:15 |
+| 2 | OS | pasul pe 8 biți S2 / S3 (prioritatea 1 după P-II) | — | când e GATA DE TEST (Cyber-GPU lucrează la S2 din 05:12) |
+| 3 | OS | v10 pe dX / dW în pasul întreg (F4b) | ~45 min | când e GATA DE TEST |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
 - U1: P3p pe date reale lot 6 + martorul `dw-lat` (încă două citiri; prinde și E10 cu jurnalele).
