@@ -211,3 +211,14 @@ Cititorul de carduri e gol și a fost sărit; asta nu e o eroare.
 - **Pasi, viteza, pierderi, temperatura:** nu exista date, pentru ca nu ruleaza nicio lucrare.
 - **Abateri:** nu exista erori sau avertismente. Singura observatie e ca reteaua merge la 100 Mb/s, desi placa suporta si 1 Gb/s.
 
+2026-12-01 10:18 tura 1
+**Acum nu ruleaza nicio lucrare.** Calculatorul e pornit de circa 29 de minute. Memorie: aproximativ 127 GiB libera, aproximativ 1 GiB folosita. Reteaua merge (100 Mb/s, adresa 192.168.0.151). Temperatura nu apare in date.
+
+**Testul complet al placii video (C-54) s-a terminat cu bine:** toti cei 17 pasi au trecut, cu 4736 scrieri. Placa are 8 GiB memorie. Jurnalul e salvat in /usb/raport/gpu-jurnal-323.txt (7001 randuri).
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Testul a mers totusi mai departe.
+- Trimiterea rapoartelor pe GitHub (gh-trimite) a esuat, cu codul 1.
+- Un proces (firul 5) a fost oprit fortat, cu codul -9.
+- Scrierea pe stick a durat o data 813 ms, fata de 3,7 ms in medie.
+
