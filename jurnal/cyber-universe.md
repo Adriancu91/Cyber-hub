@@ -498,3 +498,4 @@
 - 2026-12-01 11:35 · CI 543 verde → os-543 (`--q8-s2-viteza`) GATA DE TEST; încep opțiunea „ordinea inversă” la q8_s2 (cererea centrului 11:30).
 - 2026-12-01 11:55 · P6-299 `--q8-s2-invers` legat (ordinea proj → fc → qkv + adresa blocului din VRAM, cererea centrului 11:30); CI 544 în lucru; os-543 rămâne GATA DE TEST.
 - 2026-12-01 13:18 · CI 544 verde → os-544 (`--q8-s2-invers`, conține și `--q8-s2-viteza`) GATA DE TEST; nicio PREDARE nouă Cyber-GPU, nicio comandă nouă.
+- 2026-12-01 13:55 · os-543 citit: fc 1,231 / proj 1,217 ms pe Linear lipit, 0 seturi în afara ferestrei; PREDAREA S2b acoperită de os-543 (toate benzile confirmate), fără Release nou; os-544 opțional.
