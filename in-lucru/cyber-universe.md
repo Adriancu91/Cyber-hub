@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 06:42 · sarcina: P6-297 C-169 S2 --q8-s2 (CI 542 rulează, apoi Release os-542) · estimat gata: 08:30
+liber · terminat 2026-12-01 08:40 · următorul pas: rezultatele os-542 (--q8-s2) / os-541; PREDĂRILE Cyber-GPU S4, F3d, F4b când apar

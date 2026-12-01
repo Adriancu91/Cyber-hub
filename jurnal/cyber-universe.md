@@ -490,3 +490,4 @@
 - 2026-12-01 04:20 · trecere scurtă: CI 540 încă rulează (os-540 la verde); nicio PREDARE nouă, niciun ciclu nou pe placă; os-539 așteaptă placa.
 - 2026-12-01 05:22 · CI 540 roșu (P6-295 pierdea profilul pasului fără `--pas-v10`) → reparat în P6-296, testele picate trec local; CI 541 în lucru → os-541 (os-540 nu se publică).
 - 2026-12-01 06:30 · CI 541 verde → Release os-541 (profilul pasului cu v10) publicat, GATA DE TEST cu rândul os-538 + martorul P3p; os-539 încă netestat.
+- 2026-12-01 08:40 · PREDAREA Cyber-GPU C-169 S2 legată: P6-297 `--q8-s2` (5 programe pe 8 biți noi pentru placă, timpul fiecărei lansări); CI 542 verde → os-542 GATA DE TEST. os-539 citit: v10 mai rapid pe dX și dW.
