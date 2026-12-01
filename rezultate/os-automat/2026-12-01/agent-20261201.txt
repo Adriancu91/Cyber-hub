@@ -171,3 +171,13 @@ Nu exista date despre pasi, viteza, pierderi sau temperatura, pentru ca nu rulea
 
 **Abateri:** nu apar erori sau avertismente. Soneria canalului de lucru (I10) primeste valoarea 1, dar la citire arata 0. Jurnalul o noteaza ca „scriere fara recitire”. Testul C-55 nu s-a incheiat: ciclul se repeta identic, fara un rezultat final.
 
+2026-12-01 09:31 tura 1
+**Acum:** nicio lucrare nu ruleaza. Calculatorul e pornit de aproximativ 22 de minute, iar reteaua merge (100 Mb/s).
+**Placa video:** testul complet (C-54) s-a terminat si toti cei 17 pasi au trecut, cu 26104 scrieri. Placa are 8 GB memorie. Jurnalul e salvat in /usb/raport/gpu-jurnal-320.txt.
+**Memorie:** sunt libere circa 130 GB si folositi circa 478 MB. Nu exista date despre temperatura, viteza sau pierderi.
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”.
+- Trimiterea rapoartelor pe GitHub a esuat (cod 1).
+- Firul 5 a fost oprit fortat (cod -9).
+- O scriere pe stick-ul USB a durat neobisnuit de mult, 0,8 secunde.
+
