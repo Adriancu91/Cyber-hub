@@ -23,9 +23,9 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 1 | Kronos | C-171 T40 blocul B (a2-3, a1-3, scurt-40) | ~2 h 30 | RULEAZĂ din 18:58, sfârșit ~21:30 |
-| 2 | OS | **S3: pasul pe 8 biți întreg** — prioritatea 1 | ~45 min | când e GATA DE TEST (`urmatorul-test.txt` după blocul B) |
-| 3 | Kronos | C-171 T50 (cea mai bună din A + B) + R2 la 40 | ~2 h | după 2 |
+| 1 | Kronos | S147 (6) scurt-40 + examene | ~45 min | RULEAZĂ din 20:59 |
+| 2 | OS | **os-547: pasul întreg pe 8 biți** (q8 lot 2 / martor v10 / q8 lot 6) — prioritatea 1 | ~45 min | PE STICK + `urmatorul-test.txt` (22:05), predat de Kronos prin K2 |
+| 3 | Kronos | S148 (după T40: T50 cu cea mai bună + R2) | ~2 h | după 2 |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
 - U1: P3p pe date reale lot 6 + martorul `dw-lat` (încă două citiri; prinde și E10 cu jurnalele).
@@ -33,6 +33,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 22:06 · centru · S147 (5) a1-3 = 1,5730; (6) scurt-40 rulează 20:59 → ~22:00 + examene. **os-547 = PASUL ÎNTREG PE 8 BIȚI (`--pas-q8`)** pe stick + `urmatorul-test.txt` (înlocuiește umplutura os-545): q8 lot 2 (verdict Q3) / martor v10 lot 6 / q8 lot 6.
 - 1 dec 20:48 · centru · S147 (4) a2-3 = 1,5932 (−0,046 față de baza-40); (5) a1-3 rulează din ~20:04, apoi (6) scurt-40 → ~21:50. S3 încă nepredat (CI 547 = reparația CI 546) → `urmatorul-test.txt` = umplutura os-545 (v10 / martor / v10) pentru după blocul B. Kronos: S148 în coadă (pasul de după T40).
 - 1 dec 19:32 · centru · S147 blocul B pornit 18:58 ((4) a2-3, 5 939 MB, 58 °C), sfârșit ~21:30. Placa nu a stat (os-545 gata 18:48 → B 18:58).
 - 1 dec 18:58 · centru · os-545 gata 18:48: v10 107,70 / martor 108,98 / v10 108,29 → **record 28 525 simb/s**; fără oprire termică (32–51 °C). Kronos: blocul B urmează (încă nepornit la 18:58).

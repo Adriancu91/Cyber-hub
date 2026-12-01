@@ -11,3 +11,11 @@ Rulări întregi de 40 de minute, lot 12, sămânța 1163, nota = felia judecăt
 - **Ținta 1,5343 nu e atinsă la 40 de minute** (ghicit ~40 % că da). **Pașii mai mulți ajută clar**: cu cât adunarea e mai mică, cu atât nota e mai bună (a8 → a4 → a2: 1,639 → 1,592 → 1,571).
 - **Estimarea centrului pentru R (nu e măsurătoare):** între baza-40 (1,6393) și baza-60 (1,5343), a2-6 la 40 de minute (1,5714) corespunde bazei la ~53 de minute → **R ≈ 1,3** dacă a2-6 atinge 1,5343 în ~46–50 de minute. Se dovedește doar cu T50.
 - **Tabelul C-171 §2:** niciuna nu atinge ținta, dar cea mai bună bate baza-40 cu ≥ 0,03 (−0,068) → **după blocul B: T50 cu cea mai bună rețetă (poarta R = 1,2) + R2 la 40 (`--beta2 0.95` și separat `--scadere 0.05`)**. Blocul B (a2-3, a1-3, scurt-40) rămâne: a1-3 testează dacă și mai mulți pași ajută.
+
+## Blocul B (18:58–~22:00)
+| Rulare | Setări | română la 40 min | față de baza-40 |
+|---|---|---|---|
+| (4) a2-3 | adunare 2, rata 3e-4 | 1,5932 | −0,046 |
+| (5) a1-3 | adunare 1, rata 3e-4 (de 8 ori mai mulți pași) | 1,5730 | −0,066 |
+| (6) scurt-40 | bucăți scurte în primele 40 % | (în lucru la 22:05) | |
+- Rata 3e-4 cu adunarea 2 e mai slabă decât 6e-4 (1,5932 vs 1,5714) → la pași mai mulți rata nu trebuie scăzută. a1-3 ≈ a2-6.
