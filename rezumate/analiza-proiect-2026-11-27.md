@@ -71,6 +71,7 @@ Calea spre Windows (estimat, nemăsurat): F1 v7 → ~150 ms; F3 → ~140; F4 →
 Fiecare pas: măsurătoare înainte, schimbare, aceeași măsurătoare după, notă în hub; dacă o dată nouă schimbă diagnosticul, planul se rescrie.
 
 ## 7. Jurnalul analizei
+- 1 dec 09:45: os-542 — calculul pe 8 biți pe placă e corect bit cu bit; pe qkv e de 2,3 ori mai rapid decât f16, dar pe fc / proj e lent (programele ajutătoare pe 3072) → de reparat înainte de pasul întreg.
 - 1 dec 07:40: os-539 — v10 mai rapid și la dX (−21 %) și la dW (−31 %), aceiași biți; urmează v10 pe dX / dW în pasul întreg.
 - 1 dec 04:20: S144 Q3 — antrenarea cu înmulțirile pe 8 biți învață la fel ca baza (română 1,5314 vs 1,5343) → poarta P-II trecută; urmează pasul pe 8 biți pe placă.
 - 1 dec 00:18: os-538 — v10 în pasul întreg: 28 380 simb/s, record (−0,8 % pe pas față de martori, aceleași numere ca oracolul).

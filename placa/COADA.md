@@ -23,8 +23,8 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 1 | OS | os-542: pasul pe 8 biți S2 (`--q8-s2`) | ~20 min | RULEAZĂ din ~09:12 |
-| 2 | Kronos | S146 B: restul R0 / R1, după decizia supraveghetorului | ~2–3 h | oprită 09:05 |
+| 1 | Kronos | S146 B: restul R0 / R1, după decizia supraveghetorului | ~2–3 h | placa liberă de la 09:31 |
+| 2 | OS | S2b: pasul pe 8 biți cu ajutoarele reparate pe 3072 (fc / proj) | ~20 min | când e GATA DE TEST |
 | 3 | OS | v10 pe dX / dW în pasul întreg (F4b) | ~45 min | când e GATA DE TEST |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
@@ -33,6 +33,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 09:45 · centru · os-542 gata 09:31: pasul pe 8 biți S2 corect bit cu bit peste tot; qkv 0,99 ms (×2,3 față de f16 v10), dar fc 16,6 ms și proj 21,2 ms (ajutoarele pe 3072 lente) → Cyber-GPU repară înainte de S3.
 - 1 dec 09:08 · centru · Kronos a oprit S146 B după R0 (1)-15 (09:05, așteaptă supraveghetorul) → pornit **os-542: pasul pe 8 biți S2** (`--mm-tc --q8-s2`, ~20 min), prioritatea 1 după P-II.
 - 1 dec 07:40 · centru · os-539 (predat de Kronos 07:01, gata 07:11): v10 pe dX 792 ‰ și pe dW 688 ‰ din cel mai bun v9, 88 / 88 aceiași biți → poarta trece. Placa la Kronos: S146 B R0 / R1.
 - 1 dec 06:58 · centru · a doua confirmare v10 gata 06:48: 108,23 / martor 109,11 / 108,15 → **record 28 404 simb/s**, trei porniri la rând. Pe stick: os-539 (v10 dX / dW) + `urmatorul-test.txt` pentru pauza R0 / R1 a lui S146 B.
