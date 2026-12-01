@@ -504,3 +504,4 @@
 - 2026-12-01 16:35 · CI 545 verde → Release os-545 GATA DE TEST (P6-300, temperatura la oprirea termică); „os-541” citit din umplutura 14:18 (etapa f16 461 µs, v10 _nt 6,34 ms, −0,4 ms pe pas); nicio PREDARE nouă.
 - 2026-12-01 18:30 · PREDAREA Cyber-GPU C-169 S4d legată: P6-301 `--pas-q8` (pasul întreg pe 8 biți, verdictul față de oracolul Q3 al lui Kronos la lot 2) + `--pas-q8-v2`; CI 546 în lucru → os-546.
 - 2026-12-01 20:50 · CI 546 picat doar de timp (teste-28, toate scenariile trecute); duratele CI refăcute din jurnale; CI 547 în lucru → os-547 cu `--pas-q8` (anunțul GATA DE TEST la sesiunea următoare).
+- 2026-12-01 21:55 · CI 547 verde → Release os-547 GATA DE TEST (`--pas-q8`); PREDAREA Cyber-GPU C-169 S4e legată: P6-302 `--pas-q8-v10` (capul pe v10 peste pasul pe 8 biți), SIMULARE TRECE; CI 548 în lucru → os-548.
