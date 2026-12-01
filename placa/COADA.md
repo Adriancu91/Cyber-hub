@@ -23,7 +23,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 1 | Kronos | **C-171 / S147: T40 blocul A** (a2-6, a4-6, baza-40) | ~2 h 30 | RULEAZĂ din 14:59, sfârșit ~17:15 |
+| 1 | Kronos | **C-171 / S147: T40 blocul A** (a2-6, a4-6, baza-40) | ~2 h 30 | RULEAZĂ din 14:59, sfârșit ~17:25 |
 | 2 | OS | **S3: pasul pe 8 biți întreg (cu cererea de viteză) + martor v10** — prioritatea 1 | ~45 min | când e GATA DE TEST, între blocuri (`urmatorul-test.txt`) |
 | 3 | Kronos | C-171 T40 blocul B (a2-3, a1-3, scurt-40) | ~2 h 30 | după 2 |
 
@@ -33,6 +33,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 16:32 · centru · S147 (1) a2-6 gata: română 1,5714 la 40 min (validă; ținta 1,5343 neatinsă; centrul ghicise baza-40 ≈ 1,64, cea mai bună ≈ 1,545). (2) a4-6 15:59 → ~16:40, apoi (3) baza-40 → ~17:25. S3 încă nepredat; os-545 (temperatura la oprirea termică) în CI → `urmatorul-test.txt` pentru pauză.
 - 1 dec 15:17 · centru · Kronos: S147 reluat (proba 3 min 5 980 MB / 62 °C), (1) a2-6 pornită 14:59; blocul A până ~17:15. S3 încă nepredat (Cyber-GPU scrie nota `--pas-q8`).
 - 1 dec 14:40 · centru · umplutura os-544 gata 14:33 (v10 108,62 / martor 109,02, fără oprire termică). **Greșeala centrului:** la 14:02 am pornit-o la 3 minute după `S147 in_lucru` (13:59) al executantului Kronos — am citit doar `laborator-ocupat` (LIBER), nu și `plan/coada.md`; pregătirea S147 a fost întreruptă (nicio măsurătoare pierdută). Placa e acum a lui Kronos (S147 reia).
 - 1 dec 14:03 · centru · os-544 (ordinea inversă) gata 13:51: aceiași timpi (0,99 / 1,23 / 1,22 ms), fără oprire termică. Kronos tot nepornit → umplutură blândă os-544: v10 + martor (fără cererea de viteză), ~30 min.
