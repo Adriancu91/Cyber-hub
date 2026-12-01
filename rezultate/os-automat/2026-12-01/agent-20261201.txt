@@ -391,3 +391,10 @@ Abateri: placa de retea a raportat la pornire „LAN_INIT_DONE nu a venit”, da
 - **Lipsesc:** nu exista date despre pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza nicio lucrare.
 - **Abateri:** nu apar randuri noi in jurnal, deci nicio eroare sau avertisment. Singurul lucru de remarcat e heap-ul aproape plin.
 
+2026-12-01 14:26 tura 11
+**Acum nu ruleaza nicio lucrare** (folderul /usb/lucrari e gol), iar jurnalul nu are randuri noi.
+Calculatorul e pornit de aproximativ 21 de minute.
+**Memoria:** circa 126 GB libera si circa 1,2 GB folosita. Zona de lucru a programelor e ocupata 70% (607 din 873 MB).
+**Reteaua** merge: legatura e activa la 100 Mb/s, adresa e 192.168.0.151, cu 1843 de pachete trimise si 2448 primite.
+Nu exista date despre pasi, viteza, pierderi sau temperatura, fiindca nu ruleaza nimic. Nu apar erori sau avertismente.
+
