@@ -290,3 +290,11 @@ Agentul a citit cheile de pe stick (github.token si claude.cheie), iar gh-ia a c
 **Abateri:** nicio eroare sau avertisment. Se repeta doar nota ca „soneria” canalului GPU se scrie fara verificare (scrie 1, citeste inapoi 0). Seria de test nu are un sfarsit vizibil.
 **Lipsesc din date:** pasi, viteza, pierderi si temperatura nu apar acum.
 
+2026-12-01 12:32 tura 1
+- **Acum:** nicio lucrare nu ruleaza. Calculatorul e pornit de circa 22 de minute, iar reteaua merge (100 Mb/s, adresa 192.168.0.151).
+- **Testul placii video (lantul C-54) s-a terminat cu bine:** toti cei 17 pasi au trecut, cu 26.113 scrieri. Placa are 8 GiB memorie video. Jurnalul complet e in /usb/raport/gpu-jurnal-327.txt.
+- **Scrieri refuzate:** sistemul a blocat 11 scrieri pe care placa video le-a cerut in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi.
+- **Memoria e aproape toata libera:** circa 127 GiB liberi, circa 478 MiB folositi. Stick-ul USB a avut 72.478 scrieri de cate 3,8 ms in medie. Cea mai lunga a durat 0,8 secunde.
+- **Abateri:** trimiterea rapoartelor pe GitHub (gh-trimite) a esuat cu codul 1. Firul 5 a fost oprit fortat (cod -9).
+- Pasii, viteza, pierderile si temperatura nu apar in datele primite.
+
