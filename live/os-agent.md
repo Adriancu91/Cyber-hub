@@ -1,14 +1,13 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-01 12:57 (ceasul OS-ului) · tura 5 · fara abateri noi
+**Actualizat:** 2026-12-01 13:00 (ceasul OS-ului) · tura 6 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-01 12:48; urmatorul la abatere sau la ~10 min)
-Calculatorul tocmai a pornit (2,5 secunde) și **nu rulează nicio lucrare** în /usb/lucrari, deci nu există pași, viteză sau pierderi de raportat. Temperatura nu apare în date.
-**Memorie:** liberă aproximativ 130,7 GB, folosită de sistem doar 36 MB.
-**Rețea:** cablul merge la 100 Mb/s, adresa primită este 192.168.0.151.
-**Discuri și USB:** discul intern NVMe de 512 GB, stick-ul USB (30 GB, cu scriere permisă), mouse-ul și tastatura sunt pornite. Cititorul de carduri e gol și a fost sărit, ceea ce nu e o eroare.
-**Abateri mici, fără erori:** placa de rețea a raportat că semnalul de inițializare (LAN_INIT_DONE) nu a venit, dar legătura merge. Pașii pentru acest tip de placă sunt testați până acum doar pe model, nu pe hardware real.
-**Acces la chei:** „agent” a citit /usb/github.token și /usb/claude.cheie, iar „gh-ia” a citit /usb/github.token.
+## Rezumatul lui Claude (2026-12-01 13:00, acum)
+**Acum nu ruleaza nicio lucrare.** Calculatorul e pornit de aproximativ 11 minute.
+**Memorie:** libera aproape 127 GB, folosita aproape 1 GB. Zona de lucru interna (heap) e ocupata in proportie de 96% (622137 din 648040 KiB).
+**Retea:** conectat la 100 Mb/s, adresa 192.168.0.151. S-au trimis 542 de pachete si s-au primit 2359.
+Nu exista pasi, viteza, pierderi sau temperatura de raportat, pentru ca nu ruleaza nimic.
+In jurnal nu au aparut randuri noi, deci nu exista erori sau avertismente.
 
 ## Abateri noi
 - niciuna
@@ -16,7 +15,7 @@ Calculatorul tocmai a pornit (2,5 secunde) și **nu rulează nicio lucrare** în
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 522.02 s
+pornit de 645.10 s
 $ mem
 memorie: libera 129767 MiB, folosita 1021516 KiB (heap 622137 / 648040 KiB)
 $ lucrare stare
@@ -24,9 +23,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 472, primite 2064
+  pachete trimise 542, primite 2359
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e4000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e4000, RDBAH 00000000, RDH 00000010, RDT 0000000f, TDH 00000018, TDT 00000018 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e4000, RDBAH 00000000, RDH 00000017, RDT 00000016, TDH 0000001e, TDT 0000001e (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
