@@ -1,1 +1,1 @@
-liber · terminat 2026-12-01 23:05 · următorul pas: CI 549 (47cf1a4) verde → GATA DE TEST: os-549 (rândurile os-548 din stare/cyber-universe.md); la roșu de mediu rerun-failed-jobs, la roșu de cod repararea întâi
+ocupat · început 2026-12-01 23:12 · sarcina: CI 549 → GATA DE TEST os-549, apoi următoarea predare / C-158 · estimat gata: 00:40
