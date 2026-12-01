@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 02:12 · sarcina: C-168 v10 F3c (copiile f16 scrise de opt_step), SIMULARE · estimat gata: 03:30
+liber · terminat 2026-12-01 04:46 · următorul pas: comparațiile de pe placă când vin (--pas-v10 cu profil, --mm-tc-f16-dxdw); fără ele F3d (opt_step_h16 legat în pas, cele 13 f16_copy doar la pornire)
