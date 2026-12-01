@@ -298,3 +298,18 @@ Agentul a citit cheile de pe stick (github.token si claude.cheie), iar gh-ia a c
 - **Abateri:** trimiterea rapoartelor pe GitHub (gh-trimite) a esuat cu codul 1. Firul 5 a fost oprit fortat (cod -9).
 - Pasii, viteza, pierderile si temperatura nu apar in datele primite.
 
+2026-12-01 12:48 tura 1
+Calculatorul tocmai a pornit (2,5 secunde) și **nu rulează nicio lucrare** în /usb/lucrari, deci nu există pași, viteză sau pierderi de raportat. Temperatura nu apare în date.
+**Memorie:** liberă aproximativ 130,7 GB, folosită de sistem doar 36 MB.
+**Rețea:** cablul merge la 100 Mb/s, adresa primită este 192.168.0.151.
+**Discuri și USB:** discul intern NVMe de 512 GB, stick-ul USB (30 GB, cu scriere permisă), mouse-ul și tastatura sunt pornite. Cititorul de carduri e gol și a fost sărit, ceea ce nu e o eroare.
+**Abateri mici, fără erori:** placa de rețea a raportat că semnalul de inițializare (LAN_INIT_DONE) nu a venit, dar legătura merge. Pașii pentru acest tip de placă sunt testați până acum doar pe model, nu pe hardware real.
+**Acces la chei:** „agent” a citit /usb/github.token și /usb/claude.cheie, iar „gh-ia” a citit /usb/github.token.
+
+2026-12-01 13:00 tura 6
+**Acum nu ruleaza nicio lucrare.** Calculatorul e pornit de aproximativ 11 minute.
+**Memorie:** libera aproape 127 GB, folosita aproape 1 GB. Zona de lucru interna (heap) e ocupata in proportie de 96% (622137 din 648040 KiB).
+**Retea:** conectat la 100 Mb/s, adresa 192.168.0.151. S-au trimis 542 de pachete si s-au primit 2359.
+Nu exista pasi, viteza, pierderi sau temperatura de raportat, pentru ca nu ruleaza nimic.
+In jurnal nu au aparut randuri noi, deci nu exista erori sau avertismente.
+
