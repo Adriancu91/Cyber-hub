@@ -435,3 +435,14 @@ Nu exista cifre de antrenare (pasi, viteza, pierderi) si nici temperatura in dat
 **Temperatura:** nu apare in datele primite.
 **Abateri:** nu sunt erori sau avertismente, iar jurnalul nu are randuri noi.
 
+2026-12-01 18:37 tura 16
+**Ce ruleaza:** Nu e nicio lucrare pornita (/usb/lucrari e gol). Placa video face teste scurte, repetate, din seria „C-55 gpu lant” (P6-42). Calculatorul e pornit de aproximativ 32 de minute.
+
+**Cifre:** Un singur pas mic de antrenare a durat pe placa video 2454 µs (aproximativ 2,5 ms). Jurnalul nu arata numar de pasi, viteza, pierderi sau temperatura.
+
+**Memorie:** Sunt folositi aproximativ 1,2 GiB si liberi aproximativ 126 GiB. Zona de lucru a sistemului (heap) foloseste 259 MiB din 874 MiB, adica aproximativ 30%.
+
+**Retea:** Merge, cu legatura la 100 Mb/s si adresa 192.168.0.151. S-au trimis 3126 de pachete si s-au primit 5575.
+
+**Abateri:** Nu apar erori sau avertismente, toate randurile sunt informative. Semnalul de pornire trimis placii video nu se poate verifica dupa trimitere, iar jurnalul precizeaza ca asa functioneaza normal.
+
