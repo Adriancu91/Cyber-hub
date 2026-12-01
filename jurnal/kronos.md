@@ -234,3 +234,4 @@
 - 2026-12-01 14:15 — Executantul revenit la 13:59, S147 `in_lucru`; umplutura os-544 (~14:03) a repornit placa peste pregătire (nicio rulare pornită). Notă de reluare în coadă; T40 începe după os-544. Nicio comandă nouă.
 - 2026-12-01 17:15 — S147 blocul A: (1) a2-6 1,5714, (2) a4-6 1,5918 la 40 min (valide, ținta 1,5343 neatinsă), verificate; (3) baza-40 rulează din 16:59. Nicio comandă nouă.
 - 2026-12-01 20:15 — S147: baza-40 1,6393 și a2-3 1,5932 verificate (valide; a2-3 −0,046 față de bază); a1-3 rulează. Pus S148 (pasul de după T40, după tabelul C-171: T-conf sau T50 + R2). Nicio comandă nouă.
+- 2026-12-01 23:15 — S147 (T40) gata, verificat: toate 5 rețetele bat baza-40 (1,6393), cea mai bună scurt-40 1,5649; ținta 1,5343 neatinsă la 40 min. S148 (t50-scurt40) rulează din 23:10. Nota centrului 22:42 preluată → S149 aprobat (comb-40 = bucăți scurte + adunare 2, fără cod nou), după S148.

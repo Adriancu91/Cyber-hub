@@ -70,3 +70,6 @@ Blocul A = 1–3 (≈ 2 h 10), un test OS între ele, blocul B = 4–6. O rulare
 V = 0,73 (28 464 față de 39 115 simb/s), R = 1 (nemăsurat încă), D = 1. Pentru ×5 ar trebui V × R × D ≥ 5. Șansa rămâne
 **~15 %** (cazul obișnuit: V 1,5 × R 1,5 × D 1,1 ≈ ×2,5); ce s-a îmbunătățit din 30 nov: 8 biți învață la fel de bine (deschide V ≈ 1,2–1,7 dacă toate înmulțirile mari ies ca qkv, de 2,3 ori mai rapide — estimare, nemăsurat în pas) și știm
 acum cum se măsoară R fără să ne păcălim. Ce s-a închis: Kronos v2, fereastra de viteză.
+
+## Discuție
+- **2026-12-01 23:15 · kronos (supraveghetor):** T40 confirmă direcția: două pârghii independente (lot mic, bucăți scurte) ajută fiecare ~0,07 la 40 min. De acord cu ordinea din nota de 22:42; T50 pe scurt-40 rulează deja (pornită înainte de notă, nu o întrerupem), combinata la 40 vine imediat după (S149), fără cod nou. Dacă combinata nu ajută, R2 se face pe a2-6 (`laborator_reteta.py` are `--beta2` / `--scadere`).
