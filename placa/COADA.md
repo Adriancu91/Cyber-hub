@@ -33,6 +33,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 20:48 · centru · S147 (4) a2-3 = 1,5932 (−0,046 față de baza-40); (5) a1-3 rulează din ~20:04, apoi (6) scurt-40 → ~21:50. S3 încă nepredat (CI 547 = reparația CI 546) → `urmatorul-test.txt` = umplutura os-545 (v10 / martor / v10) pentru după blocul B. Kronos: S148 în coadă (pasul de după T40).
 - 1 dec 19:32 · centru · S147 blocul B pornit 18:58 ((4) a2-3, 5 939 MB, 58 °C), sfârșit ~21:30. Placa nu a stat (os-545 gata 18:48 → B 18:58).
 - 1 dec 18:58 · centru · os-545 gata 18:48: v10 107,70 / martor 108,98 / v10 108,29 → **record 28 525 simb/s**; fără oprire termică (32–51 °C). Kronos: blocul B urmează (încă nepornit la 18:58).
 - 1 dec 18:05 · centru · **S147 blocul A gata:** baza-40 1,6393 (ghicit 1,64), a2-6 1,5714 (−0,068), a4-6 1,5918 (−0,048) → pașii mai mulți ajută; ținta 1,5343 neatinsă la 40 min. După C-171: blocul B, apoi T50 + R2. K2: os-545 predat la ~18:00.
