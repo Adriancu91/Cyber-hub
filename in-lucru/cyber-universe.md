@@ -1,1 +1,1 @@
-liber · terminat 2026-12-02 01:17 · următorul pas: CI 550 (run 46768123064) verde → GATA DE TEST: os-550 (rândurile os-548 din stare/cyber-universe.md); la roșu de mediu: commit nou, NU re-rulare (Release-ul dă 403)
+ocupat · început 2026-12-02 01:43 · sarcina: os-547 (--pas-q8 fără loc în bufferul de comenzi) → reparația + PREDARE 4f6aba9 --pas-v10-cap într-un Release · estimat gata: 03:45
