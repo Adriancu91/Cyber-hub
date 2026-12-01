@@ -120,3 +120,12 @@ Nu exista date despre pasi, viteza, pierderi sau temperatura, pentru ca nu rulea
 - **Memoria:** libera circa 126 GiB, folosita circa 1,2 GiB (heap circa 228 din 873 MiB). Reteaua e conectata la 100 Mb/s, IP 192.168.0.151. Temperatura nu apare in date.
 - **Abateri:** nicio eroare sau avertisment. Exista doar o nota ca semnalul catre canalul de lucru al placii video s-a trimis fara recitire (citirea inapoi a dat 0).
 
+2026-12-01 06:47 tura 21
+**Ce ruleaza:** nicio lucrare in coada. In ultimele ~2 secunde placa video (GPU) a repetat de 4 ori acelasi ciclu de test, cam la fiecare jumatate de secunda. In jurnal apare ca „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+
+**Cifre:** calculatorul e pornit de ~42 de minute. Memorie libera ~126 GiB, folosita ~1,3 GiB. Zona de lucru a sistemului e plina 65% (648 din 1001 MiB). Reteaua merge la 100 Mb/s, adresa 192.168.0.151.
+
+**Lipsa date:** nu ruleaza nicio invatare, deci nu exista pasi, viteza sau pierderi. Temperatura nu apare in date.
+
+**Abateri:** nicio eroare sau avertisment, toate randurile sunt informative. Semnalul de pornire trimis placii video („soneria”) se citeste inapoi ca 0, dar jurnalul il marcheaza ca normal: valoarea scrisa acolo nu poate fi verificata prin recitire.
+
