@@ -83,5 +83,5 @@ date; 6) răspunsul la „candidatul de placă”. Un lucru nou pe Release; anun
 - O înmulțire rapidă nu înseamnă pas rapid: recordul e doar pasul întreg, cu aceleași numere ca oracolul.
 - Lui Adrian: cifra, ce înseamnă, ce urmează; estimările se numesc estimări.
 - O probă scurtă nu alege rețeta pentru un timp lung (R0, 1 dec): compari doar rulări întregi la același buget.
-- Înainte de `porneste-test.txt`: `laborator-ocupat.txt` **și** `plan/coada.md` din cyberspace (o stare `in_lucru` = nu pornești).
+- Înainte de `porneste-test.txt`: **`git pull` în cyberspace chiar în minutul pornirii**, apoi `laborator-ocupat.txt` **și** `plan/coada.md` (o stare `in_lucru` = nu pornești; pui `urmatorul-test.txt`). Greșit de două ori pe 1 dec (00:21 și 14:03).
 - Aceeași formă cu timpi diferiți = starea plăcii, nu programul. **O stare a plăcii (ceasul care cade în pauze) se repetă identic la fiecare pornire** — „identic la microsecundă” NU exclude ceasul. Proba care decide: cererea de viteză reînnoită (os-543: fc / proj ×13–17).
