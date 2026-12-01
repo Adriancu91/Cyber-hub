@@ -129,3 +129,10 @@ Nu exista date despre pasi, viteza, pierderi sau temperatura, pentru ca nu rulea
 
 **Abateri:** nicio eroare sau avertisment, toate randurile sunt informative. Semnalul de pornire trimis placii video („soneria”) se citeste inapoi ca 0, dar jurnalul il marcheaza ca normal: valoarea scrisa acolo nu poate fi verificata prin recitire.
 
+2026-12-01 06:48 tura 1
+**Acum:** calculatorul e pornit de aproximativ 43 de minute și nu rulează nicio lucrare. Testul plăcii video (C-54) s-a terminat: toți cei 17 pași au trecut, cu 4775 de scrieri. Rapoartele au fost trimise pe GitHub fără eroare.
+
+**Cifre:** nu rulează nicio antrenare, deci nu există pași, viteză sau pierderi. Placa video are 8192 MiB memorie. Memorie liberă: aproximativ 126 GiB; folosită: aproximativ 1,2 GiB. Jurnalul nu dă temperatura. Rețeaua merge la 100 Mb/s.
+
+**Abateri:** la pasul „i8e-golden” sistemul a refuzat 11 scrieri care cereau acces în afara zonei permise. Testul a trecut totuși. Procesul (firul) 5 a fost oprit forțat (cod -9), fără alt motiv în jurnal. O scriere pe stick-ul USB a durat 813,7 ms, față de o medie de 4 ms.
+
