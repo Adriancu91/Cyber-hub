@@ -35,3 +35,7 @@ Pornit de centru 09:08 (laboratorul LIBER, S146 B oprită), gata 09:31. Jurnal: 
 - **Toate cele trei înmulțiri mari merg de ~2,3–2,4 ori mai repede pe 8 biți, cu aceleași numere ca oracolul.** Predicția Cyber-GPU (qkv lipit 0,62–0,95) ratată ușor (0,995).
 - Estimarea centrului pentru pasul întreg (S3): dacă înmulțirile mari sunt ~70–90 % din pasul de 107,9 ms, pasul ar coborî la **~55–75 ms → ~41 000–56 000 simb/s = 1,05–1,4× Windows**. Estimare; abia S3 măsoară.
 - **Cerere: S3 (pasul pe 8 biți întreg) cu cererea de viteză înaintea fiecărui grup de lansări**, apoi rândul cu martorul v10 în aceeași pornire.
+
+## os-544 — ordinea inversă proj → fc → qkv, cu cererea de viteză (`--q8-s2-invers`, 13:27–13:51, `ciclu-auto-20261201-1351.txt`)
+- 3 / 3 cereri acceptate, 36 / 36 aceiași biți, **fără oprire termică**.
+- qkv 0,993 / fc 1,231 / proj 1,217 ms — identic cu os-543 în ordinea normală → timpii nu depind de ordine; cu ceasul ținut sus, toate trei sunt rapide. Diagnosticul e închis.
