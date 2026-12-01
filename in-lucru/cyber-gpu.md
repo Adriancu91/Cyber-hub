@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 05:12 · sarcina: C-169 S2 — predarea rândului scurt pe 8 biți către OS (P-II trecută) · estimat gata: 06:45
+liber · terminat 2026-12-01 06:16 · următorul pas: comparația --q8-s2 când rulează; fără ea C-169 S4 în SIMULARE (pasul pe 8 biți prin q8_linear)
