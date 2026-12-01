@@ -23,7 +23,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 2 | OS | **os-547: pasul întreg pe 8 biți** (q8 lot 2 / martor v10 / q8 lot 6) — prioritatea 1 | ~45 min | RULEAZĂ din ~22:12 (K2) |
+| 2 | OS | **pasul întreg pe 8 biți** cu bufferul de comenzi mărit — prioritatea 1 | ~45 min | os-547 a căzut (buffer); când e GATA DE TEST noul Release |
 | 3 | Kronos | S148: rularea combinată 40 min (scurt + adunare 2), apoi T50 cu câștigătoarea | ~1–2 h | după 2 (setare nouă în unealtă) |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
@@ -32,6 +32,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 23:40 · centru · os-547 gata 22:58: **`--pas-q8` nu a rulat** (bufferul de comenzi nu are loc pentru cele +408 lansări pe pas); martorul v10 108,12 ms. Fără verdict, fără timp → OS mărește bufferul.
 - 1 dec 22:42 · centru · S147 gata 22:09: scurt-40 = 1,5649 (cea mai bună), a2-6 1,5714, a1-3 1,5730, a4-6 1,5918, a2-3 1,5932, baza-40 1,6393. C-171 §2 → rularea combinată (scurt + adunare 2). K2 ~22:10: pe stick era os-547 (pasul pe 8 biți) → rulează acum.
 - 1 dec 22:06 · centru · S147 (5) a1-3 = 1,5730; (6) scurt-40 rulează 20:59 → ~22:00 + examene. **os-547 = PASUL ÎNTREG PE 8 BIȚI (`--pas-q8`)** pe stick + `urmatorul-test.txt` (înlocuiește umplutura os-545): q8 lot 2 (verdict Q3) / martor v10 lot 6 / q8 lot 6.
 - 1 dec 20:48 · centru · S147 (4) a2-3 = 1,5932 (−0,046 față de baza-40); (5) a1-3 rulează din ~20:04, apoi (6) scurt-40 → ~21:50. S3 încă nepredat (CI 547 = reparația CI 546) → `urmatorul-test.txt` = umplutura os-545 (v10 / martor / v10) pentru după blocul B. Kronos: S148 în coadă (pasul de după T40).
