@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 17:43 · sarcina: legarea PREDĂRII Cyber-GPU C-169 S4d --pas-q8 → os-547 (CI 547 în lucru) · estimat gata: 21:05
+liber · terminat 2026-12-01 20:50 · următorul pas: CI 547 (a210315) verde → anunță GATA DE TEST: os-547 (--pas-q8, rândurile în stare/cyber-universe.md); la roșu, repararea întâi
