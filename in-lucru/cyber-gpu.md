@@ -1,1 +1,1 @@
-liber · terminat 2026-12-01 13:27 · următorul pas: reluarea fc / proj (--q8-s2 în fereastră) când rulează; fără ea C-169 S2b — q8_cols_t v2 (plan + predicții întâi, SIMULARE), apoi S4c
+ocupat · început 2026-12-01 13:11 · sarcina: C-157 / C-169 S2b — q8_cols_t v2 (plan + predicții, SIMULARE) · estimat gata: 15:10
