@@ -268,3 +268,18 @@ Cititorul de carduri e gol și a fost sărit; asta nu e o eroare.
 - Firul 5 a fost oprit fortat (cod -9).
 - Unele scrieri pe stick-ul USB au fost lente, cea mai lunga a durat 0,8 secunde.
 
+2026-12-01 12:09 tura 1
+Calculatorul tocmai a pornit (de 2,5 secunde). Nu ruleaza nicio lucrare, iar in /usb/lucrari nu e nicio fisa, deci nu exista pasi, viteza sau pierderi de raportat.
+Memorie: aproape toata e libera (130729 MiB). Sistemul foloseste doar circa 35 MiB. Temperatura nu apare in date.
+Toate dispozitivele au pornit: mouse, tastatura, discul NVMe de 512 GB si stick-ul USB montat la /usb. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
+Internet: placa de retea e conectata la 100 Mb/s, cu adresa 192.168.0.151. Routerul raspunde.
+De urmarit: la pornirea placii de retea a lipsit semnalul „LAN_INIT_DONE”, totusi legatura functioneaza. Pasii pentru acest tip de placa (I219-LM) au fost testati doar pe model, nu pe calculatorul real.
+Agentul a citit cheile de pe stick (github.token si claude.cheie), iar gh-ia a citit github.token. Accesele sunt inregistrate normal, fara erori.
+
+2026-12-01 12:20 tura 6
+**Acum:** nu ruleaza nicio lucrare din /usb/lucrari. Calculatorul e pornit de aproximativ 10 minute si 42 de secunde.
+**Placa video:** repeta in bucla, cam de doua ori pe secunda, aceeasi serie de scrieri pentru testul C-55 („fereastra cu Adrian”, P6-42). Toate valorile scrise se recitesc corect, cu exceptia soneriei canalului de lucru (I10), care se citeste inapoi 0. Jurnalul o marcheaza insa ca „scriere fara recitire”.
+**Memorie:** libera 130112 MiB, folosita 668172 KiB (cam 650 MB), zona de lucru (heap) plina in proportie de aproximativ 60%.
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151, 476 de pachete trimise si 782 primite.
+**Abateri:** in jurnal nu apar erori sau avertismente. Nu exista date despre pasi, viteza, pierderi sau temperatura.
+
