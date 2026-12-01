@@ -1,0 +1,13 @@
+# S147 — C-171 „scara bugetelor”, treapta T40, blocul A (laboratorul Kronos, Windows + PyTorch)
+
+Rulări întregi de 40 de minute, lot 12, sămânța 1163, nota = felia judecătorului (`romana_bpb`), toate valide (≤ 6 001 MB, ≤ 64 °C). Raport Kronos: cyberspace `3cd173e`.
+
+| Rulare | Setări | română la 40 min | față de baza-40 | Ghicitul centrului (10:50) |
+|---|---|---|---|---|
+| (1) a2-6 | adunare 2, rata 6e-4 (de 4 ori mai mulți pași) | **1,5714** | **−0,068** | cea mai bună 1,545 (1,50–1,60) |
+| (2) a4-6 | adunare 4, rata 6e-4 | 1,5918 | −0,048 | — |
+| (3) baza-40 | adunare 8, rata 6e-4 | 1,6393 | — | **1,64** (1,60–1,69) ✓ |
+
+- **Ținta 1,5343 nu e atinsă la 40 de minute** (ghicit ~40 % că da). **Pașii mai mulți ajută clar**: cu cât adunarea e mai mică, cu atât nota e mai bună (a8 → a4 → a2: 1,639 → 1,592 → 1,571).
+- **Estimarea centrului pentru R (nu e măsurătoare):** între baza-40 (1,6393) și baza-60 (1,5343), a2-6 la 40 de minute (1,5714) corespunde bazei la ~53 de minute → **R ≈ 1,3** dacă a2-6 atinge 1,5343 în ~46–50 de minute. Se dovedește doar cu T50.
+- **Tabelul C-171 §2:** niciuna nu atinge ținta, dar cea mai bună bate baza-40 cu ≥ 0,03 (−0,068) → **după blocul B: T50 cu cea mai bună rețetă (poarta R = 1,2) + R2 la 40 (`--beta2 0.95` și separat `--scadere 0.05`)**. Blocul B (a2-3, a1-3, scurt-40) rămâne: a1-3 testează dacă și mai mulți pași ajută.

@@ -34,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 18:05 · centru · **S147 blocul A gata:** baza-40 1,6393 (ghicit 1,64), a2-6 1,5714 (−0,068), a4-6 1,5918 (−0,048) → pașii mai mulți ajută; ținta 1,5343 neatinsă la 40 min. După C-171: blocul B, apoi T50 + R2. K2: os-545 predat la ~18:00.
 - 1 dec 17:35 · centru · S147: (2) a4-6 = 1,5918 la 40 min (validă); (3) baza-40 rulează 16:59 → ~17:45. Pe stick: os-545 (v10 / martor / v10, cu temperatura la oprirea termică) + `urmatorul-test.txt` pentru pauza dintre blocuri.
 - 1 dec 16:32 · centru · S147 (1) a2-6 gata: română 1,5714 la 40 min (validă; ținta 1,5343 neatinsă; centrul ghicise baza-40 ≈ 1,64, cea mai bună ≈ 1,545). (2) a4-6 15:59 → ~16:40, apoi (3) baza-40 → ~17:25. S3 încă nepredat; os-545 (temperatura la oprirea termică) în CI → `urmatorul-test.txt` pentru pauză.
 - 1 dec 15:17 · centru · Kronos: S147 reluat (proba 3 min 5 980 MB / 62 °C), (1) a2-6 pornită 14:59; blocul A până ~17:15. S3 încă nepredat (Cyber-GPU scrie nota `--pas-q8`).
