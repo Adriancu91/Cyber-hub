@@ -1,1 +1,1 @@
-liber · terminat 2026-12-01 04:46 · următorul pas: comparațiile de pe placă când vin (--pas-v10 cu profil, --mm-tc-f16-dxdw); fără ele F3d (opt_step_h16 legat în pas, cele 13 f16_copy doar la pornire)
+ocupat · început 2026-12-01 05:12 · sarcina: C-169 S2 — predarea rândului scurt pe 8 biți către OS (P-II trecută) · estimat gata: 06:45
