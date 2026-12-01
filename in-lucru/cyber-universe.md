@@ -1,1 +1,1 @@
-liber · terminat 2026-12-01 14:12 · următorul pas: PREDĂRILE Cyber-GPU (S2b q8_cols_t reparat / S4 / F3d / F4b) când apar; rezultatul os-541
+ocupat · început 2026-12-01 14:44 · sarcina: P6-300 temperatura și puterea la oprirea ceasului termic (cererea centrului 13:27) · estimat gata: 16:00
