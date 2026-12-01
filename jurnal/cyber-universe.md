@@ -494,3 +494,4 @@
 - 2026-12-01 08:42 · trecere scurtă: nimic nou de legat (S4a = doar calcul la Cyber-GPU); os-541 și os-542 așteaptă placa.
 - 2026-12-01 09:55 · os-542 citit: 8 biți corect (33/33); fc / proj au rulat în afara ferestrei de viteză (același program pe aceeași formă de 32× mai lent) → nu ajutătoarele sunt de vină; leg reînnoirea cererii înaintea fiecărei forme (P6-298).
 - 2026-12-01 10:10 · P6-298 `--q8-s2-viteza` legat (cererea de viteză din nou înaintea fiecărei forme q8_s2), CI 543 în lucru; rândul de reluare propus înaintea S2b.
+- 2026-12-01 10:16 — trecere scurtă: CI 543 (P6-298) încă rulează, fără erori; nimic nou de legat; os-543 se publică la verde.
