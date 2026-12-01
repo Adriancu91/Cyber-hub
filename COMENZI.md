@@ -2099,6 +2099,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-01 16:35 — CI 545 verde → **os-545 GATA DE TEST** (P6-300, temperatura și puterea la oprirea ceasului termic); profilul pasului cu v10 citit din umplutura 14:18 (os-541 închis); nicio PREDARE nouă.
 - rezultat: 2026-12-01 14:20 — trecere scurtă: os-544 citit (ordinea inversă = aceiași timpi, diagnosticul fc / proj închis); nicio PREDARE nouă de legat; os-541 rulează la centru.
 - rezultat: 2026-12-01 13:55 — trecere scurtă: os-543 citit (fc / proj 1,23 / 1,22 ms pe Linear lipit, în fereastră); PREDAREA C-169 S2b acoperită de os-543, fără Release nou; os-544 opțional, os-541 așteaptă placa.
 - rezultat: 2026-12-01 08:42 — trecere scurtă: nimic nou de legat (C-169 S4a = CALCUL, fără PREDARE); os-541 și os-542 așteaptă placa (acum la Kronos S146 B).

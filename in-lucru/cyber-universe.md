@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 15:43 · sarcina: CI 545 → Release os-545 (P6-300), PREDĂRI Cyber-GPU, coada C-158 · estimat gata: 16:40
+liber · terminat 2026-12-01 16:35 · următorul pas: PREDAREA Cyber-GPU --pas-q8 / S4 când apare → Release; rezultatul os-545
