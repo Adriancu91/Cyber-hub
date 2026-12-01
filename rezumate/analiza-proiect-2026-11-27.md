@@ -71,6 +71,7 @@ Calea spre Windows (estimat, nemăsurat): F1 v7 → ~150 ms; F3 → ~140; F4 →
 Fiecare pas: măsurătoare înainte, schimbare, aceeași măsurătoare după, notă în hub; dacă o dată nouă schimbă diagnosticul, planul se rescrie.
 
 ## 7. Jurnalul analizei
+- 1 dec 12:47: os-543 — pe 8 biți toate trei înmulțirile mari ale lui Kronos merg de ~2,3–2,4 ori mai repede decât f16, aceleași numere; încetineala de dimineață era ceasul plăcii. Urmează pasul întreg (S3).
 - 1 dec 09:45: os-542 — calculul pe 8 biți pe placă e corect bit cu bit; pe qkv e de 2,3 ori mai rapid decât f16, dar pe fc / proj e lent (programele ajutătoare pe 3072) → de reparat înainte de pasul întreg.
 - 1 dec 07:40: os-539 — v10 mai rapid și la dX (−21 %) și la dW (−31 %), aceiași biți; urmează v10 pe dX / dW în pasul întreg.
 - 1 dec 04:20: S144 Q3 — antrenarea cu înmulțirile pe 8 biți învață la fel ca baza (română 1,5314 vs 1,5343) → poarta P-II trecută; urmează pasul pe 8 biți pe placă.

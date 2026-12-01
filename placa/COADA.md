@@ -23,9 +23,9 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 1 | OS | os-543 (`--q8-s2 --q8-s2-viteza`) | ~25 min | RULEAZĂ din ~12:07 |
+| 1 | OS | umplutură os-543: v10 în pas + martor | ~30 min | RULEAZĂ din ~12:47 |
 | 2 | Kronos | **C-171 / S147: scara bugetelor, T40 blocul A** (a2-6, a4-6, baza-40) | ~2 h 30 | după 1 |
-| 3 | OS | `--q8-s2-invers` (qkv după proj) când e GATA DE TEST | ~25 min | între blocuri (`urmatorul-test.txt`) |
+| 3 | OS | **S3: pasul pe 8 biți întreg (cu cererea de viteză) + martor v10** — prioritatea 1 | ~45 min | când e GATA DE TEST |
 | 4 | Kronos | C-171 T40 blocul B (a2-3, a1-3, scurt-40) | ~2 h 10 | după 3 |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
@@ -34,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 12:47 · centru · **os-543 gata 12:31: cu cererea de viteză reînnoită, fc 1,23 ms și proj 1,22 ms (erau 16,5 / 21,2)** → toate înmulțirile mari pe 8 biți ×2,3–2,4 față de f16, aceiași biți. Kronos tot nepornit (LIBER din 09:05) → umplutură os-543: v10 + martor (~30 min).
 - 1 dec 12:05 · centru · placa liberă 11:01–12:05 (S147 aprobat 11:15, dar executantul Kronos n-a trecut) → pornit **os-543** (`--q8-s2 --q8-s2-viteza`, ~25 min). S147 după el.
 - 1 dec 11:30 · centru · a doua rulare `--q8-s2` gata 11:01: identică la microsecundă cu prima (fc / proj lente, determinist). Kronos: S147 (C-171 T40) aprobat de supraveghetor 11:15 → laboratorul preia placa; os-543 merge ca `urmatorul-test.txt` între blocuri.
 - 1 dec 10:55 · centru (Fable) · R0 picat → plan nou pentru rețetă: **C-171 „scara bugetelor”** (rulări întregi de 40 min, ținta absolută 1,5343); R1 vechi nu se mai rulează. Corectat diagnosticul fc / proj (starea plăcii, nu forma).

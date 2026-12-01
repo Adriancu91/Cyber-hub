@@ -84,4 +84,4 @@ date; 6) răspunsul la „candidatul de placă”. Un lucru nou pe Release; anun
 - Lui Adrian: cifra, ce înseamnă, ce urmează; estimările se numesc estimări.
 - O probă scurtă nu alege rețeta pentru un timp lung (R0, 1 dec): compari doar rulări întregi la același buget.
 - Înainte de `porneste-test.txt`: `laborator-ocupat.txt` **și** `plan/coada.md` din cyberspace (o stare `in_lucru` = nu pornești).
-- Aceeași formă cu timpi diferiți = starea plăcii, nu programul: nu trimite diagnostice înainte să compari forme egale.
+- Aceeași formă cu timpi diferiți = starea plăcii, nu programul. **O stare a plăcii (ceasul care cade în pauze) se repetă identic la fiecare pornire** — „identic la microsecundă” NU exclude ceasul. Proba care decide: cererea de viteză reînnoită (os-543: fc / proj ×13–17).
