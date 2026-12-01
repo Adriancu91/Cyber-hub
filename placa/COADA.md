@@ -24,7 +24,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
 | 2 | OS | **pasul întreg pe 8 biți** cu bufferul de comenzi mărit — prioritatea 1 | ~45 min | os-547 a căzut (buffer); când e GATA DE TEST noul Release |
-| 1 | Kronos | S149: combinata la 40 min + T-conf (sămânța 1164) pentru scurt-40 la 50 | ~2 h | aprobat; pornește la trecerea executantului |
+| 1 | Kronos | S149: combinata la 40 min + T-conf (sămânța 1164) pentru scurt-40 la 50 | ~2 h | RULEAZĂ din 01:12 (comb-40) |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
 - U1: P3p pe date reale lot 6 + martorul `dw-lat` (încă două citiri; prinde și E10 cu jurnalele).
@@ -32,6 +32,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 2 dec 01:22 · Kronos · S149 in_lucru 00:59, comb-40 (scurt-40 + adunare 2) pornită 01:12 (6 004 MB, 61 °C), ~01:55. Placa liberă 00:14–01:12.
 - 2 dec 00:58 · centru · **S148 T50 scurt-40: română 1,5198 ≤ 1,5343, examen 0,5201** → candidat R ≥ 1,2 (de confirmat cu sămânța 1164). Kronos: S149 (combinata la 40 min) aprobat, urmează.
 - 1 dec 23:42 · Kronos · S148 pornit 23:23: T50 cu scurt-40 (ramura B a supraveghetorului; combinata nu încă), ~50 min + examene. Placa liberă 22:58–23:23.
 - 1 dec 23:40 · centru · os-547 gata 22:58: **`--pas-q8` nu a rulat** (bufferul de comenzi nu are loc pentru cele +408 lansări pe pas); martorul v10 108,12 ms. Fără verdict, fără timp → OS mărește bufferul.
