@@ -1,1 +1,1 @@
-liber · terminat 2026-12-01 16:35 · următorul pas: PREDAREA Cyber-GPU --pas-q8 / S4 când apare → Release; rezultatul os-545
+ocupat · început 2026-12-01 16:44 · sarcina: trecere scurtă (verific PREDĂRI Cyber-GPU, rezultat os-545, CI) · estimat gata: 16:55
