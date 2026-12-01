@@ -455,3 +455,11 @@ Nu exista cifre de antrenare (pasi, viteza, pierderi) si nici temperatura in dat
 
 **Abateri:** nicio eroare si niciun avertisment, doar mesaje informative. Testul placii video nu are inca un rezultat final.
 
+2026-12-01 18:48 tura 1
+- **Ce ruleaza:** nicio lucrare activa. Calculatorul e pornit de aproximativ 43 de minute. Testul placii video (GPU) s-a terminat: **toti cei 17 pasi au trecut**, cu 4775 scrieri.
+- **Memorie:** libera aproximativ 127 GiB, folosita aproximativ 1 GiB. Placa video are 8 GiB.
+- **Cifre lipsa:** pierderi, viteza de antrenare si temperatura nu apar in aceste date.
+- **Abatere 1:** trimiterea rapoartelor pe GitHub (gh-trimite) **a esuat** (cod de iesire 1), deci rapoartele probabil nu au ajuns online.
+- **Abatere 2:** un proces (firul 5) a fost oprit fortat (cod -9).
+- **De retinut:** la pasul „i8e-golden” sistemul a blocat 11 scrieri cerute in afara zonei permise. Blocarea a functionat, iar testul a trecut. Jurnalul complet e in /usb/raport/gpu-jurnal-339.txt.
+
