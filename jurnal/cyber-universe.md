@@ -502,3 +502,4 @@
 - 2026-12-01 14:20 · os-544 citit: ordinea inversă dă aceiași timpi (0,99 / 1,23 / 1,22 ms) → diagnosticul fc / proj închis; nicio PREDARE nouă, nicio comandă nouă.
 - 2026-12-01 15:20 · P6-300 (cererea centrului 13:27): temperatura și puterea la oprirea ceasului termic + citirile tabloului în raportul ciclului; oprirea 0x20 de la 13:03 a fost la 52,7 °C / 153 W (din jurnalul de pe stick). CI 545 în lucru.
 - 2026-12-01 16:35 · CI 545 verde → Release os-545 GATA DE TEST (P6-300, temperatura la oprirea termică); „os-541” citit din umplutura 14:18 (etapa f16 461 µs, v10 _nt 6,34 ms, −0,4 ms pe pas); nicio PREDARE nouă.
+- 2026-12-01 18:30 · PREDAREA Cyber-GPU C-169 S4d legată: P6-301 `--pas-q8` (pasul întreg pe 8 biți, verdictul față de oracolul Q3 al lui Kronos la lot 2) + `--pas-q8-v2`; CI 546 în lucru → os-546.
