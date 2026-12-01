@@ -500,3 +500,4 @@
 - 2026-12-01 13:18 · CI 544 verde → os-544 (`--q8-s2-invers`, conține și `--q8-s2-viteza`) GATA DE TEST; nicio PREDARE nouă Cyber-GPU, nicio comandă nouă.
 - 2026-12-01 13:55 · os-543 citit: fc 1,231 / proj 1,217 ms pe Linear lipit, 0 seturi în afara ferestrei; PREDAREA S2b acoperită de os-543 (toate benzile confirmate), fără Release nou; os-544 opțional.
 - 2026-12-01 14:20 · os-544 citit: ordinea inversă dă aceiași timpi (0,99 / 1,23 / 1,22 ms) → diagnosticul fc / proj închis; nicio PREDARE nouă, nicio comandă nouă.
+- 2026-12-01 15:20 · P6-300 (cererea centrului 13:27): temperatura și puterea la oprirea ceasului termic + citirile tabloului în raportul ciclului; oprirea 0x20 de la 13:03 a fost la 52,7 °C / 153 W (din jurnalul de pe stick). CI 545 în lucru.

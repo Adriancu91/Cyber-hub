@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 14:44 · sarcina: P6-300 temperatura și puterea la oprirea ceasului termic (cererea centrului 13:27) · estimat gata: 16:00
+liber · terminat 2026-12-01 15:20 · următorul pas: CI 545 verde → Release os-545 (P6-300) + GATA DE TEST; PREDĂRILE Cyber-GPU (S3) când apar
