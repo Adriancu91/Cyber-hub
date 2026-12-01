@@ -495,3 +495,4 @@
 - 2026-12-01 09:55 · os-542 citit: 8 biți corect (33/33); fc / proj au rulat în afara ferestrei de viteză (același program pe aceeași formă de 32× mai lent) → nu ajutătoarele sunt de vină; leg reînnoirea cererii înaintea fiecărei forme (P6-298).
 - 2026-12-01 10:10 · P6-298 `--q8-s2-viteza` legat (cererea de viteză din nou înaintea fiecărei forme q8_s2), CI 543 în lucru; rândul de reluare propus înaintea S2b.
 - 2026-12-01 10:16 — trecere scurtă: CI 543 (P6-298) încă rulează, fără erori; nimic nou de legat; os-543 se publică la verde.
+- 2026-12-01 11:35 · CI 543 verde → os-543 (`--q8-s2-viteza`) GATA DE TEST; încep opțiunea „ordinea inversă” la q8_s2 (cererea centrului 11:30).
