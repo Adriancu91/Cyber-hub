@@ -24,3 +24,8 @@ Rulări întregi de 40 de minute, lot 12, sămânța 1163, nota = felia judecăt
 - Toate 5 rețetele bat baza-40; niciuna nu atinge 1,5343 la 40 de minute.
 - **Două pârghii diferite ajută, fiecare cu ≥ 0,03:** bucățile scurte la început (scurt-40, −0,074) și adunarea mică (a2-6, −0,068). → **Următoarea rulare: amândouă împreună la 40 de minute** (bucăți scurte în primele 40 % + adunarea 2, rata 6e-4) — cere o setare nouă în unealtă (fișier nou, cu test), apoi T50 cu câștigătoarea.
 - Ghicitul centrului: cea mai bună 1,545 → ieșit 1,5649 (prea optimist cu 0,02); baza-40 1,64 → 1,6393 (exact). Estimare R (din interpolare baza-40 / baza-60): scurt-40 ≈ baza la ~55 min → R ≈ 1,35 (estimare, nu măsurătoare).
+
+## S148 — T50 cu scurt-40 (1 dec 23:23 – 2 dec 00:38)
+- **română la 50 de minute: 1,5198 ≤ 1,5343** (ținta atinsă; chiar sub nota bazei la 60 de minute), `examen_bpb` **0,5201 ≤ 0,5444**; validă, SHA 21 / 21, 1673 teste.
+- **Candidat R ≥ 1,2**: rețeta cu bucăți scurte la început atinge nota bazei în cel mult 50 de minute în loc de 60. După C-171 se dovedește cu **T-conf**: aceeași rulare, sămânța 1164, cu examene. Abia după T-conf intră în `evaluare-investitor`.
+- Faptul că la 50 de minute e deja cu 0,0145 sub țintă sugerează că ținta se atinge mai devreme (estimare: ~44–47 min → R ≈ 1,3) — de măsurat cu T40 combinata / T45.

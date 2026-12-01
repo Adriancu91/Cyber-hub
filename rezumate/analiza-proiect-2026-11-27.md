@@ -71,6 +71,7 @@ Calea spre Windows (estimat, nemăsurat): F1 v7 → ~150 ms; F3 → ~140; F4 →
 Fiecare pas: măsurătoare înainte, schimbare, aceeași măsurătoare după, notă în hub; dacă o dată nouă schimbă diagnosticul, planul se rescrie.
 
 ## 7. Jurnalul analizei
+- 2 dec 00:58: S148 — cu rețeta „bucăți scurte la început”, Kronos ajunge la nota de o oră în 50 de minute (1,5198 față de 1,5343, examen 0,5201) → R ≥ 1,2, de confirmat cu a doua sămânță.
 - 1 dec 22:42: rețeta (T40) — bucățile scurte la început și pașii mai mulți ajută fiecare (~0,07 față de bază la 40 min); următorul: ambele împreună, apoi proba de 50 min.
 - 1 dec 18:05: S147 blocul A — cu pași mai mulți și mai mici, Kronos ajunge mai departe în același timp (40 min: 1,5714 față de 1,6393 la rețeta de bază); estimare: aceeași notă în ~3/4 din timp (R ≈ 1,3), de confirmat cu T50.
 - 1 dec 12:47: os-543 — pe 8 biți toate trei înmulțirile mari ale lui Kronos merg de ~2,3–2,4 ori mai repede decât f16, aceleași numere; încetineala de dimineață era ceasul plăcii. Urmează pasul întreg (S3).
