@@ -1,1 +1,1 @@
-ocupat · început 2026-12-01 22:13 · sarcina: CI 548 → os-548; PREDARE Cyber-GPU os-545 tabloul pe pas (6f0e19f) · estimat gata: 23:30
+liber · terminat 2026-12-01 23:05 · următorul pas: CI 549 (47cf1a4) verde → GATA DE TEST: os-549 (rândurile os-548 din stare/cyber-universe.md); la roșu de mediu rerun-failed-jobs, la roșu de cod repararea întâi

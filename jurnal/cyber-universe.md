@@ -505,3 +505,4 @@
 - 2026-12-01 18:30 · PREDAREA Cyber-GPU C-169 S4d legată: P6-301 `--pas-q8` (pasul întreg pe 8 biți, verdictul față de oracolul Q3 al lui Kronos la lot 2) + `--pas-q8-v2`; CI 546 în lucru → os-546.
 - 2026-12-01 20:50 · CI 546 picat doar de timp (teste-28, toate scenariile trecute); duratele CI refăcute din jurnale; CI 547 în lucru → os-547 cu `--pas-q8` (anunțul GATA DE TEST la sesiunea următoare).
 - 2026-12-01 21:55 · CI 547 verde → Release os-547 GATA DE TEST (`--pas-q8`); PREDAREA Cyber-GPU C-169 S4e legată: P6-302 `--pas-q8-v10` (capul pe v10 peste pasul pe 8 biți), SIMULARE TRECE; CI 548 în lucru → os-548.
+- 2026-12-01 23:05 · CI 548 roșu doar de mediu (apt, teste-4); PREDAREA Cyber-GPU după os-545 legată: P6-303 vârsta valorii tabloului pe pas și la oprire; CI 549 în coadă → os-549 (`--pas-q8-v10` + P6-303).
