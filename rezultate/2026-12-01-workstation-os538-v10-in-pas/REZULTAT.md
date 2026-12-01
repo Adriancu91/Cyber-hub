@@ -13,3 +13,4 @@ Pornit de centru 30 nov 23:25, gata 1 dec 00:13. Jurnale: `rezultate/os-automat/
 - Predicția: qkv pe v10 = 822 ‰ din v9 la înmulțirea singură; în pas câștigul e mic pentru că qkv e doar o parte a pasului — conform așteptării.
 - E10 nu a apărut (rândurile 2–3 cu resetul din interior).
 - **Confirmare (00:18–01:08, ordinea inversă, aceeași pornire): v10 108,66 ms / martor 109,26 ms / v10 108,26 ms (28 375 simb/s).** v10 iar mai rapid (−0,8 % în medie, −0,6 % și −0,9 %), aceleași numere ca oracolul, fără E10. **Recordul 28 380 simb/s e confirmat în două porniri.** (Jurnale `2026-12-01/ciclu-auto-20261201-0038 / -0053 / -0108.txt`.)
+- **A doua confirmare (a treia pornire, 06:00–06:48, predată de Kronos prin K2): v10 108,23 ms / martor 109,11 ms / v10 108,15 ms (28 404 simb/s).** v10 iar −0,8 / −0,9 %. **Record actualizat: 28 404 simb/s** (108,15 ms), aceleași numere ca oracolul, fără E10. Jurnale `2026-12-01/ciclu-auto-20261201-0618 / -0633 / -0648.txt`.
