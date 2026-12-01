@@ -364,3 +364,14 @@ Calculatorul a pornit acum 3 secunde si **nu ruleaza nicio lucrare** (nu exista 
 
 **Abateri:** nicio eroare si niciun avertisment, doar randuri INFO. Testul C-55 nu arata inca un rezultat final.
 
+2026-12-01 13:51 tura 1
+**Acum:** nicio lucrare pornita. Calculatorul merge de aproximativ 22 de minute, reteaua e conectata (100 Mb/s), memoria e aproape toata libera (aproximativ 478 MiB folositi). Nu am date despre temperatura.
+
+**Testul placii video** s-a terminat: toti cei 17 pasi au trecut, cu 26.075 scrieri. Jurnalul e salvat in /usb/raport/gpu-jurnal-332.txt.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri ale placii video care incercau sa iasa din zona permisa, toate la pasul „i8e-golden”. Protectia a functionat, dar e un lucru de verificat.
+- Trimiterea rapoartelor pe GitHub („gh-trimite”) a esuat cu cod de eroare 1, deci rapoartele probabil nu au ajuns.
+- Un proces (firul 5) a fost oprit fortat (cod -9).
+- Scrierile pe stick-ul USB au fost uneori lente: una a durat 0,8 secunde.
+
