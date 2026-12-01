@@ -446,3 +446,12 @@ Nu exista cifre de antrenare (pasi, viteza, pierderi) si nici temperatura in dat
 
 **Abateri:** Nu apar erori sau avertismente, toate randurile sunt informative. Semnalul de pornire trimis placii video nu se poate verifica dupa trimitere, iar jurnalul precizeaza ca asa functioneaza normal.
 
+2026-12-01 18:48 tura 21
+**Acum:** nu ruleaza nicio lucrare din /usb/lucrari. Jurnalul arata doar testul placii video (C-55, „fereastra cu Adrian", P6-42), care repeta acelasi ciclu de scrieri cam de doua ori pe secunda.
+
+**Cifre:** pornit de circa 42 de minute. Memorie libera circa 126 GiB, folosita circa 1,2 GiB, heap 74% plin (663826 din 895096 KiB). Datele nu contin pasi, viteza, pierderi sau temperatura.
+
+**Retea:** legatura e activa la 100 Mb/s, adresa 192.168.0.151, 3600 de pachete trimise si 7015 primite.
+
+**Abateri:** nicio eroare si niciun avertisment, doar mesaje informative. Testul placii video nu are inca un rezultat final.
+
