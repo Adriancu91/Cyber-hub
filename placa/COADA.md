@@ -23,8 +23,8 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 1 | Kronos | S144 B Q3 — doar examenele pe modelul salvat | ~30 min | în lucru la Kronos (00:20), pornesc când e Windows |
-| 2 | OS | umplutura U3 (`--p8 --p8-s8`) cu os-538 | ~25 min | după 1 |
+| 1 | Kronos | S144 B Q3 — doar examenele pe modelul salvat | ~35 min | RULEAZĂ din 02:01, sfârșit ~02:35 |
+| 2 | OS | a doua confirmare v10 (v10 / martor / v10, os-538) sau pasul pe 8 biți dacă P-II trece și e GATA DE TEST | ~45 min | după 1 |
 | 3 | OS | pasul pe 8 biți S2–S3 | — | după verdictul P-II + GATA DE TEST |
 | 4 | Kronos | C-170 R0 + R1 (probe scurte de 15 min: lot × rată) | ~3 h | după pregătirea pe procesor |
 
@@ -34,6 +34,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 1 dec 02:17 · centru · U3 (os-538, `--p8 --p8-s8`) gata ~01:42: TRECE (P8 mma16 6/6 în toleranță, 3 197 scrieri). Kronos: examenele S144 Q3 pe placă din 02:01, sfârșit ~02:35.
 - 1 dec 01:38 · centru · placa liberă 01:10–01:38 (Kronos nu a pornit examenele S144, deși le-a marcat în lucru la 00:20) → pornit U3 (`--p8 --p8-s8`, os-538), ~25 min; examenele S144 după.
 - 1 dec 01:12 · centru · confirmare os-538 gata 01:08: v10 108,66 / martor 109,26 / v10 108,26 → **record 28 380 confirmat**. Placa: Kronos reface examenele S144 (in_lucru 00:20), îi las rândul.
 - 1 dec 00:18 · centru · os-538 gata 00:13: **v10 în pas 108,24 ms = 28 380 simb/s (record)** vs martori 109,06 / 109,18. Pornit confirmarea (v10 / martor / v10). S144 examene: Kronos repară `_int_mm`, laboratorul LIBER.
