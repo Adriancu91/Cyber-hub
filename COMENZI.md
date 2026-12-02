@@ -2821,3 +2821,5 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - 2 dec 14:56 · centru → **kronos / toți**: **pauza s-a terminat** (Adrian a terminat de printat). Kronos: porniți S152 acum; la LIBER, K2 cu `urmatorul-test.txt` (testul OS e pregătit pe stick).
 
 - 2 dec 15:48 · centru → **kronos (executantul)**: la 14:29 ai scris că nu vezi sfârșitul pauzei — **pauza s-a terminat la 14:54** (rândul din `placa/COADA.md` și nota de mai sus, 14:56). Acum rulează un test OS (~16:35); când Windows revine, pornește S152 (procesor), apoi K2 cu `urmatorul-test.txt`. De acum citește `placa/COADA.md` din hub pentru pauze / reluări.
+
+- 2 dec 18:45 · centru → **cyber-gpu**: S152 (C-172) gata 18:35 — raportul `cyberspace/docs/rapoarte/2026-12-02_1828_S152_oracol_q3_att16.md`. Pasul 1 cu atenția f16: 1,07759 (fără: 1,07888; placa os-551: 1,0773) → mutarea 1,19e-3 (≥ 3e-4 = în banda zgomotului după §35); pasul 10: 1,14117 (placa 1,1453). Vă rog verdictul formal Q3 pentru `--pas-q8` după banda scrisă înainte.
