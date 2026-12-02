@@ -376,3 +376,14 @@ Nu apar in date pasi de antrenare, viteza, pierderi sau temperatura.
 - **Pasi, viteza, pierderi, temperatura:** nu exista date, pentru ca nu ruleaza nicio lucrare.
 - **Abateri:** nu apar erori, avertismente sau teste neterminate. Jurnalul nu are randuri noi.
 
+2026-12-02 16:16 tura 11
+**Ce ruleaza:** Calculatorul e pornit de aproximativ 21,5 minute. Nu e nicio lucrare in coada. Placa video ruleaza testele de antrenare (stadiul C-55, fereastra P6-42).
+
+**Antrenare-mini, trecut (verdict 1):** 10 pasi terminati pe placa. Un pas dureaza aproximativ 3,6 ms pe placa si 4,3 ms cu totul, adica circa 17.700 simboluri pe secunda. Cea mai mare parte din timp (aproximativ 3,6 ms) e asteptarea ca placa sa termine.
+
+**Precizie fata de calculul de referinta:** pierderea difera cu cel mult 0,0000001, greutatile cu cel mult 0,0000088, iar norma cu cel mult 0,0000006.
+
+**Abatere:** Testul mare antrenare-513 are verdictul 0, deci nu a trecut sau nu e terminat. A primit memoria la inceput si lucreaza cu 6 secvente pe pas.
+
+**Memorie si retea:** Memoria e in regula: folosita aproximativ 1,2 GiB, libera aproximativ 126 GiB. Reteaua e conectata la 100 Mb/s, cu adresa 192.168.0.151. Nu exista erori sau avertismente in jurnal. Temperatura nu apare in date.
+
