@@ -1,1 +1,1 @@
-liber · terminat 2026-12-02 05:00 · următorul pas: comparația `--pas-q8` (os-551) când rulează pe placă (Q1–Q8); fără ea, xent fără dY f32 când capul e pe f16 cu dx (întâi cine mai citește dY f32), cu planul + predicțiile întâi
+ocupat · început 2026-12-02 05:11 · sarcina: C-157/C-168 v10 — comparația --pas-q8 dacă a venit; altfel xent fără dY f32 (plan + predicții întâi) · estimat gata: 07:15
