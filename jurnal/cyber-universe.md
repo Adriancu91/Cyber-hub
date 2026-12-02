@@ -521,3 +521,4 @@
 - 2026-12-02 11:55 · rândul F4c `--pas-v10-cap` citit (os-553): 106,17 față de 108,21 ms (−2,04 ms), aceleași numere ca S141; nimic nou de legat.
 - 2026-12-02 12:20 — trecere scurtă: rândul F4d `--pas-v10-cap-x16` citit (os-553: 105,95 ms, −0,22 ms față de capul pe v10, aceleași numere, 28 994 simb/s); nimic nou de legat.
 - 2026-12-02 12:55 — trecere scurtă: rândul F4e `--pas-v10-cap-o16` citit (os-553: 105,40 ms, −0,63 ms față de F4d, aceleași numere, 29 147 simb/s); toate rândurile os-553 citite; nimic nou de legat.
+- 2026-12-02 13:25 — trecere scurtă: al doilea martor `--pas-v10-cap-x16` citit (os-553: 105,98 ms) → F4e −0,6 ms repetabil; nimic nou de legat.
