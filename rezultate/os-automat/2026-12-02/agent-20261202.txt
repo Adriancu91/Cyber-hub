@@ -415,3 +415,24 @@ Nu există cifre de antrenare (pași, viteză, pierderi), iar temperatura nu apa
 - Firul 5 a fost oprit fortat, cu codul -9.
 - Cea mai lenta scriere pe stick-ul USB a durat 0,8 secunde. Media a fost de 3,9 ms.
 
+2026-12-02 17:18 tura 1
+**Ce ruleaza:** calculatorul a pornit acum 2,7 secunde (pornirea completa a durat circa 3 s). Nu ruleaza nicio lucrare, deci nu exista pasi, viteza sau pierderi de raportat. Temperatura nu apare in date.
+
+**Memorie:** libera aproape 128 GiB (130729 MiB), folosita doar circa 35 MiB.
+
+**Discuri si USB:** discul NVMe SK hynix de 512 GB si stick-ul USB de 60 GB (montat la /usb, cu scriere) functioneaza. Mouse-ul si tastatura sunt pornite. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
+
+**Retea:** placa de retea are legatura la 100 Mb/s si adresa 192.168.0.151.
+
+**De urmarit:**
+- Placa de retea a raportat ca un semnal de initializare („LAN_INIT_DONE”) nu a venit, dar reteaua functioneaza.
+- Pasii de pornire ai acestei placi sunt testati doar pe model, nu pe acest calculator.
+- Agentul a citit cheile `github.token` si `claude.cheie`.
+
+2026-12-02 17:30 tura 6
+**Acum nu ruleaza nicio lucrare.** Folderul de lucrari e gol si nu exista pasi, viteza sau pierderi de raportat.
+Calculatorul e pornit de aproximativ 11 minute.
+**Memorie:** libera circa 127 GB, folosita circa 990 MB. Zona de lucru interna (heap) e plina in proportie de aproximativ 97% (622.146 din 641.124 KiB).
+**Retea:** functioneaza la 100 Mb/s, adresa 192.168.0.151, cu 474 de pachete trimise si 3.207 primite.
+Temperatura nu apare in date. Jurnalul nu are randuri noi, deci nu sunt erori sau avertismente.
+
