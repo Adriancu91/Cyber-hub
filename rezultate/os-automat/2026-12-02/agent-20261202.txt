@@ -436,3 +436,10 @@ Calculatorul e pornit de aproximativ 11 minute.
 **Retea:** functioneaza la 100 Mb/s, adresa 192.168.0.151, cu 474 de pachete trimise si 3.207 primite.
 Temperatura nu apare in date. Jurnalul nu are randuri noi, deci nu sunt erori sau avertismente.
 
+2026-12-02 17:41 tura 11
+**Acum:** calculatorul merge de ~21 min. Nu ruleaza nicio lucrare din /usb/lucrari. Placa video tocmai a terminat testul „antrenare-mini” si a inceput „antrenare-513” (6 secvente pe pas, memoria rezervata la inceput).
+**antrenare-mini (trecut ✔):** 10 pasi pe placa, ~4,3 ms pe pas intreg, din care ~3,6 ms pe placa. Viteza este de ~17.700 simboluri/s. Majoritatea timpului se duce pe asteptarea placii.
+**Precizie fata de referinta:** pierderea difera cu cel mult 0,0000001, greutatile cu cel mult 0,000009, iar norma cu 0,0000006. Diferentele sunt foarte mici.
+**Abatere:** „antrenare-513” are verdict 0, deci nu e trecut (posibil inca neterminat).
+**Sistem:** memorie libera ~126 GiB, folosita ~1,2 GiB (heap 69%). Reteaua e conectata la 100 Mb/s. Temperatura si valoarea pierderii nu apar in date.
+
