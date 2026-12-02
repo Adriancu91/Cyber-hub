@@ -76,3 +76,10 @@ Jurnalul nu are rânduri noi și nu se văd erori sau avertismente.
 - Un semnal de pregatire la resetare (RESET_READY) nu a venit, dar pornirea a continuat.
   abatere: [ 968.470] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
 
+2026-12-02 08:21 tura 14
+- **Lucrari:** niciuna nu ruleaza acum (lista din /usb/lucrari e goala). Calculatorul e pornit de aproximativ 26 de minute.
+- **Pasi, viteza, pierderi:** nu exista cifre, pentru ca nu ruleaza nicio lucrare. **Temperatura:** nu apare in datele primite.
+- **Memoria:** libera aproximativ 126,6 GiB, folosita aproximativ 1,1 GiB. Zona de lucru interna (heap) e ocupata in proportie de aproximativ 81%.
+- **Reteaua:** conectata la 100 Mb/s, adresa 192.168.0.151. S-au trimis 1986 de pachete si s-au primit 2709.
+- **Abateri:** nicio eroare si niciun avertisment. Jurnalul nu are randuri noi.
+
