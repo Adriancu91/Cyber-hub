@@ -332,3 +332,17 @@ Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare. Agentul a cit
 **Retea:** conectata la 100 Mb/s, adresa 192.168.0.151.
 **Abateri:** nicio eroare si niciun avertisment. Soneria canalului de lucru apare cu 0 la recitire, dar jurnalul o noteaza ca scriere fara recitire, deci e normal.
 
+2026-12-02 13:39 tura 17 ABATERE
+**Acum:** calculatorul merge de ~34 min. Nicio lucrare în /usb/lucrari. Ultimele teste pe placa video s-au oprit la 2008 s.
+
+**Testul „antrenare-mini": trecut.** 10 pași pe placă, ~3,6 ms pe pas pe placă și ~4,3 ms pe pas întreg. Viteza e ~17.700 simboluri/s. Aproape tot timpul pasului (~3,6 ms) se duce pe așteptarea plăcii.
+
+**Abateri față de calculul de referință:** foarte mici. Pierderea diferă cu ~0,0000001, greutățile cu ~0,0000088, norma cu ~0,0000006.
+
+**Abatere: testul „antrenare-513" are verdict 0 (nereușit).** Lotul era de 6 secvențe. După el, în jurnal nu mai apare nimic.
+
+**Memorie:** ~126 GiB liberă, ~1,2 GiB folosită (heap ~59% plin). Temperatura nu apare în date.
+
+**Rețea:** merge (100 Mb/s). Avertisment la 2039 s: serverul 140.82.121.5 nu a mai răspuns și conexiunea a fost abandonată.
+  abatere: [2039.800] WARN  tcp: 140.82.121.5:443 nu mai raspunde, renunt
+
