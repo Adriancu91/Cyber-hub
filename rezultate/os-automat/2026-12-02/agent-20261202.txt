@@ -179,3 +179,16 @@ Temperatura nu apare in date. Nicio eroare sau avertisment, iar jurnalul nu are 
 
 **Abateri:** nu apare nicio eroare sau avertisment. Testul GPU repeta la nesfarsit aceleasi scrieri, cam de doua ori pe secunda, si nu apare niciun rezultat sau final. Semnalul de pornire trimis placii video („soneria”) se citeste inapoi ca 0, dar jurnalul spune ca e normal sa nu se poata verifica.
 
+2026-12-02 10:48 tura 1
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de aproximativ 43 de minute. Memorie libera: circa 129.700 MiB, folosita: circa 1.065 MiB. Reteaua merge (100 Mb/s).
+
+**Testul placii video (C-54):** toti cei 17 pasi au trecut, cu 5010 scrieri. Placa are 8192 MiB memorie. Jurnalul e salvat in /usb/raport/gpu-jurnal-359.txt.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri ale placii video care incercau sa iasa din zona permisa, toate la pasul i8e-golden.
+- Trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat (cod 1).
+- Firul 5 a fost oprit fortat (cod -9).
+- O scriere pe stick-ul USB a durat 832 ms, fata de 4,1 ms in medie.
+
+Nu exista date despre pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza nicio antrenare.
+
