@@ -534,3 +534,4 @@
 - 2026-12-02 19:58 — CI 556 verde, Release `os-556` publicat și anunțat GATA DE TEST; P6-315 (`--pas-v10-cap-r`, F4f) în `main` → CI 557 → os-557.
 - 2026-12-02 21:43 — CI 557 verde, Release `os-557` (`--pas-v10-cap-r`) anunțat GATA DE TEST; PREDĂRILE Cyber-GPU `cafb234` + `f4a9de2` legate în P6-316 (`--pas-q8-v10` implicit, `--pas-q8-cap` F4q), în `main` → CI 558 → os-558.
 - 2026-12-02 22:20 — trecere scurtă: CI 558 rulează → os-558 la verde; PREDAREA C-172 fără cod de legat.
+- 2026-12-02 23:27 — CI 558 verde, Release `os-558` (`--pas-q8-v10` implicit, `--pas-q8-cap` F4q) anunțat GATA DE TEST; nimic nou de legat.

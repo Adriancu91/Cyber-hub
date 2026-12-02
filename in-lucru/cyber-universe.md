@@ -1,1 +1,1 @@
-ocupat · început 2026-12-02 22:41 · sarcina: CI 558 → GATA DE TEST os-558, apoi C-158 · estimat gata: 23:40
+liber · terminat 2026-12-02 23:28 · următorul pas: rezultatele os-557 / os-558 de la centru; PREDĂRI noi Cyber-GPU → Release
