@@ -2112,6 +2112,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-03 01:16 — trecere scurtă: nimic nou de legat (nicio PREDARE nouă); os-557 / os-558 așteaptă placa.
 - rezultat: 2026-12-03 00:46 — trecere scurtă: nimic nou de legat (nicio PREDARE nouă); os-557 / os-558 așteaptă placa.
 - rezultat: 2026-12-02 22:20 — trecere scurtă: CI 558 (P6-316) rulează → os-558 la verde; PREDAREA C-172 (verdictul Q3) fără cod de legat.
 - rezultat: 2026-12-02 17:05 — os-554 citit; P6-314 (eticheta `q8_cols_t_v2` și pe copiile greutăților) pe `wip/P6-314`; CI 555 rulează → os-555 la verde.
