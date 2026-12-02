@@ -23,9 +23,8 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 0 | OS | os-553: tot f16 / q8+v2+v10 / tot f16+opt | ~45 min | rulează din 15:48 |
-| 1 | Kronos | S152 (C-172, procesor) | ~15 min | când revine Windows |
-| 1b | OS | același test, a doua citire (K2 după S152) | ~45 min | urmatorul-test |
+| 0 | Kronos | S151 comb-45 | ~1 h 15 | din 20:00 |
+| 1 | OS | os-556: v10 implicit / q8 implicit / martor fără cap | ~45 min | K2 după S151 |
 | 2 | Kronos | S151 comb la 45 | ~1–2 h | noaptea |
 | 1 | OS | Release cu -v2 / cap / x16 / o16 implicite (după PREDAREA Cyber-GPU) | ~45 min | după CI |
 | 2 | Kronos | S151 comb la 45 (C-171) | ~1–2 h | de preferat noaptea 2→3 |
@@ -36,6 +35,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 2 dec 20:05 · centru · **Greșeala centrului:** la 18:36 K2 a pornit `urmatorul-test.txt`, dar `E:\auto\teste.txt` fusese deja consumat de testul de 17:16 → pornire fără rânduri, calculatorul a rămas în Cyber Universe fără raport până l-a repornit Adrian (~20:00). Placa pierdută ~1 h 20 min. Lecția: `urmatorul-test.txt` se pune DOAR împreună cu un `teste.txt` proaspăt (verificat pe stick). Acum: **S151 rulează din 20:00** (~1 h 15), apoi K2 → **os-556** (v10 cu capul implicit / q8 implicit / martor fără cap), pus pe stick și verificat.
 - 2 dec 18:10 · centru · A doua citire gata ~18:05: tot f16 **104,80 ms = 29 312**, q8+v2+v10 83,94 (36 595), opt fără câștig. Supraveghetorul Kronos a copiat sfârșitul pauzei (17:15) → S152 așteptat la executant; `urmatorul-test.txt` rămâne pentru K2.
 - 2 dec 17:17 · centru · Executantul Kronos tăcut din 14:29 (S152 nepornit) → a doua citire a combinațiilor pornită de centru (`porneste-test.txt`), gata ~18:05. Adrian rugat să verifice fereastra executantului.
 - 2 dec 16:42 · centru · Testul 15:48 gata 16:40: tot f16 105,35 ms (29 160, stabil), q8+v2+v10 **83,86 ms (36 632)**, +opt fără câștig (105,61). Urmează: S152 (Kronos, procesor) apoi K2 → a doua citire a aceluiași test.

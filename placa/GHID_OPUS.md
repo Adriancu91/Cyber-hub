@@ -85,3 +85,5 @@ date; 6) răspunsul la „candidatul de placă”. Un lucru nou pe Release; anun
 - O probă scurtă nu alege rețeta pentru un timp lung (R0, 1 dec): compari doar rulări întregi la același buget.
 - Înainte de `porneste-test.txt`: **`git pull` în cyberspace chiar în minutul pornirii**, apoi `laborator-ocupat.txt` **și** `plan/coada.md` (o stare `in_lucru` = nu pornești; pui `urmatorul-test.txt`). Greșit de două ori pe 1 dec (00:21 și 14:03).
 - Aceeași formă cu timpi diferiți = starea plăcii, nu programul. **O stare a plăcii (ceasul care cade în pauze) se repetă identic la fiecare pornire** — „identic la microsecundă” NU exclude ceasul. Proba care decide: cererea de viteză reînnoită (os-543: fc / proj ×13–17).
+
+- (2 dec) `urmatorul-test.txt` doar cu `E:\auto\teste.txt` proaspăt pus și verificat (cmp): un test pornit fără rânduri ține calculatorul în Cyber Universe fără raport (18:36–20:00).
