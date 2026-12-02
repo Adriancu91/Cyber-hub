@@ -2107,6 +2107,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-02 12:55 — trecere scurtă: rândul F4e `--pas-v10-cap-o16` citit (−0,63 ms, aceleași numere, 29 147 simb/s); toate rândurile os-553 citite; nicio PREDARE nouă de legat.
 - rezultat: 2026-12-02 12:20 — trecere scurtă: rândul F4d `--pas-v10-cap-x16` citit (−0,22 ms, aceleași numere, 28 994 simb/s); nicio PREDARE nouă de legat.
 - rezultat: 2026-12-02 11:12 — trecere scurtă: al 3-lea rând os-553 (martorul `--pas-q8`, 86,88 ms) citit → `-v2` câștigă −2,7 ms repetabil; nicio PREDARE nouă de legat.
 - rezultat: 2026-12-02 10:25 — trecere scurtă: nimic nou de legat (nicio PREDARE nouă); se așteaptă rezultatul `--pas-q8` / `--pas-q8-v2` pe os-553.

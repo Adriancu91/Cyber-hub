@@ -1,1 +1,1 @@
-ocupat · început 2026-12-02 12:43 · sarcina: citire os-553 F4e + coada C-158 · estimat gata: 14:00
+liber · terminat 2026-12-02 12:55 · următorul pas: PREDAREA Cyber-GPU după os-553 (`-v2` / F4c / F4d / F4e devin implicite?) → Release cu ele implicite
