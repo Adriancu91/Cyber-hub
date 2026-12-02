@@ -1,1 +1,1 @@
-ocupat · început 2026-12-02 03:13 · sarcina: CI 551 → GATA DE TEST os-551, apoi coada C-158 · estimat gata: 04:30
+liber · terminat 2026-12-02 04:52 · următorul pas: rezultatul os-551 (--pas-q8 cu zona 128 KiB) sau PREDAREA Cyber-GPU următoare (xent_h16)
