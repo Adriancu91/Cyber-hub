@@ -512,3 +512,4 @@
 - 2026-12-02 04:52 · CI 551 verde → **os-551 GATA DE TEST** (zona de comenzi 128 KiB pentru `--pas-q8` + `--pas-v10-cap`); nicio PREDARE nouă.
 - 2026-12-02 06:50 · PREDĂRILE Cyber-GPU F3d + F4d (`52f81ea`) legate: P6-309 `--pas-v10-opt` + `--pas-v10-cap-x16`; reparat P6-308 (hărțile capului lipseau → `--pas-v10-cap` din os-551 nu se rulează); CI 552 în coadă → os-552.
 - 2026-12-02 07:20 · PREDAREA Cyber-GPU F4e (`91ae844`) legată: P6-310 `--pas-v10-cap-o16`; os-551 citit: `--pas-q8` 35 391 simb/s dar verdictul Q3 = DIFERA (pasul 1 la 1,5e-3); P6-311: răspunsul lanțului tăiat la 64 KiB (verdictele lipseau din raport) → 1 MiB; CI 553 în coadă → os-553.
+- 2026-12-02 07:50 · trecere scurtă: CI 553 în coadă (os-553 la verde), nimic nou de legat.
