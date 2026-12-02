@@ -221,3 +221,12 @@ Nu există rânduri noi în jurnal, deci nicio eroare sau avertisment nou.
 - **Pasi, viteza, pierderi, temperatura:** nu exista date, pentru ca nu ruleaza nicio lucrare.
 - **Abateri:** niciuna. Jurnalul nu are randuri noi, deci nu sunt erori, avertismente sau teste neterminate.
 
+2026-12-02 11:37 tura 16
+**Ce ruleaza:** nicio lucrare in coada. Placa video (GPU) trece printr-o sesiune de proba notata „C-55 gpu lant: fereastra cu Adrian (P6-42)”. In 2 secunde a scris de circa 60 de ori acelasi registru (0x001700), alternand intre 0x1000 si valori in crestere usoara (0x20dc → 0x20df).
+
+**Cifre:** calculatorul e pornit de aproximativ 32 de minute. Memorie libera: circa 126 GiB, folosita circa 1,2 GiB. Din rezerva interna (heap) e ocupat circa 27% (234 din 874 MiB). Reteaua e conectata la 100 Mb/s, adresa 192.168.0.151, cu 3014 pachete trimise si 3848 primite.
+
+**Lipsesc din date:** pasi, viteza, pierderi si temperatura.
+
+**Abateri:** nicio eroare si niciun avertisment in jurnal, toate randurile sunt informative. Ultimele trei scrieri au valori diferite de tiparul repetat (0x1b31, 0x10e6, 0x101f), deci secventa pare sa fi trecut la alta etapa.
+
