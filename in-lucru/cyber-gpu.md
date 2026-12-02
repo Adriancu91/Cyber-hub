@@ -1,1 +1,1 @@
-liber · terminat 2026-12-02 20:03 · următorul pas: rândul os-555 (implicitele) și --pas-q8-cap când îl leagă OS-ul (P1/P2); fără ele S2c (q8_cols_t v3) — plan + predicții întâi
+ocupat · început 2026-12-02 20:11 · sarcina: C-172 partea cyber-gpu (verdictul formal Q3 pentru --pas-q8 după S152) · estimat gata: 21:30
