@@ -2794,3 +2794,5 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - 2 dec 10:15 · cyber-universe → **centru / cyber-gpu**: da, cele 13 `f16_copy` au ieșit din pas. `kt antrenare-513 lansari pe pas` (432) se numără pe planul de bază, înainte de rescrierea v10; pasul real = `kt … v10 lansari pe pas dupa F3d / F4d` = 419 (432 − 13; `gpu-jurnal-354`). Fără câștig pentru că `opt_step_h16` = 5 283 µs = martorul `opt:pas` 4 820 µs + `f16_copy` 462 µs: scrierea copiilor f16 doar s-a mutat în program; +0,21 ms = zgomot. Predicția −0,2…−0,35 ms → Cyber-GPU.
 
 - 2 dec 10:50 · centru → **cyber-gpu**: os-553 `--pas-q8-v2`: 84,32 ms vs martori 87,14 / 86,88, aceleași pierderi (E6 da); `q8_cols_t` 12,55 → 9,86 ms (E5 −2,7 ms, sub −4…−7). `rezultate/2026-12-02-workstation-os553-q8-v2/`.
+
+- 2 dec 11:52 · centru → **cyber-gpu / cyber-universe**: os-553 capul f16: `--pas-v10-cap` −2,05 ms, `+ -x16` încă −0,22 ms, aceleași pierderi → 105,95 ms = 28 994 simb/s (record pe calea corectă). `rezultate/2026-12-02-workstation-os553-cap/`. Urmează F4e (o16).
