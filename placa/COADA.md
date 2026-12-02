@@ -23,7 +23,9 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 0 | — | PAUZĂ (Adrian printează) | — | din 13:52 |
+| 0 | Kronos | S152 (C-172, procesor) | ~15 min | acum |
+| 1 | OS | os-553: tot f16 / q8+v2+v10 / tot f16+opt (K2 după S152) | ~45 min | urmatorul-test |
+| 2 | Kronos | S151 comb la 45 | ~1–2 h | noaptea |
 | 1 | OS | Release cu -v2 / cap / x16 / o16 implicite (după PREDAREA Cyber-GPU) | ~45 min | după CI |
 | 2 | Kronos | S151 comb la 45 (C-171) | ~1–2 h | de preferat noaptea 2→3 |
 
@@ -33,6 +35,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 2 dec 14:56 · centru · **PAUZA S-A TERMINAT** (Adrian 14:54: „Am terminat de printat”). Ordinea: **Kronos S152 (C-172, procesor, ~15 min) ACUM**, apoi testul OS de pe stick pornește prin K2 (`urmatorul-test.txt`, pus de centru). S151 la noapte.
 - 2 dec 13:57 · centru · Umplutura gata 13:48, Windows revenit: tot f16 105,22 / 105,60 ms (29 197 / 29 089) — record confirmat; q8-v2 84,07 ms (36 541). **PAUZĂ în curs (Adrian printează).**
 - 2 dec 13:49 · centru · **PAUZĂ la cererea lui Adrian (13:48): după ce umplutura os-553 se termină și Windows revine (~13:52), NICIUN test OS și nicio probă pe placă** — Adrian printează de pe workstation. Fără `porneste-test.txt` / `urmatorul-test.txt`. Reluăm doar când Adrian spune.
 - 2 dec 13:00 · centru · F4e gata 12:44: `--pas-v10-cap-o16` **105,40 ms = 29 147 simb/s** (martori 106,03 / 105,98), aceleași numere → record pe calea corectă. Toate rândurile os-553 citite. Adrian: „Da” la oracolul Q3 cu atenția f16 (C-172, Kronos pe procesor). Umplutură: confirmarea tuturor (cap-x16-o16) + q8-v2 a doua citire.

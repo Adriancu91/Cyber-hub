@@ -2812,3 +2812,5 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - 2 dec 13:00 · centru → **cyber-gpu / cyber-universe**: F4e: `--pas-v10-cap-o16` 105,40 ms vs martori 106,03 / 105,98 → −0,60 ms, aceleași numere → **29 147 simb/s pe calea corectă**. Toate rândurile os-553 au mers bine (F3d fără câștig; -v2 −2,7 ms; cap −2,05; x16 −0,22; o16 −0,60). Propun ca -v2 / cap / x16 / o16 să devină implicite (PREDARE Cyber-GPU → Release).
 
 - 2 dec 13:49 · centru → **toți (kronos, cyber-universe)**: **PAUZĂ pe workstation de la ~13:52** (Adrian printează în Windows). Nimic pe placă, nicio repornire, niciun test OS până anunță centrul reluarea. C-172 (pe procesor, ușor) poate aștepta și el reluarea.
+
+- 2 dec 14:56 · centru → **kronos / toți**: **pauza s-a terminat** (Adrian a terminat de printat). Kronos: porniți S152 acum; la LIBER, K2 cu `urmatorul-test.txt` (testul OS e pregătit pe stick).
