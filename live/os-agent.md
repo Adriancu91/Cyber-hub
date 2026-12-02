@@ -1,43 +1,39 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-02 12:44 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-02 13:04 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-02 12:44, acum)
-**Acum:** nicio lucrare nu ruleaza (lista din /usb/lucrari e goala). Calculatorul e pornit de aproximativ 44 de minute. Memorie: libera aproximativ 127 GiB, folosita aproximativ 1 GiB. Reteaua e conectata la 100 Mb/s. Nu am primit cifre de antrenare (pasi, viteza, pierderi) si nici temperatura.
-
-**Placa video (testul C-54):** toti cei 17 pasi au trecut, cu 4889 de scrieri. Placa are 8192 MiB memorie. Jurnalul complet e in /usb/raport/gpu-jurnal-367.txt (7171 de randuri).
-
-**Abateri:**
-- Sistemul a blocat 11 scrieri pe care placa le cerea in afara zonei permise, toate la pasul i8e-golden.
-- Trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat, cu codul 1.
-- Firul 5 a fost oprit fortat (cod -9).
-- Pe stick-ul USB, cea mai lenta scriere a durat 813 ms (media e de 4,1 ms).
+## Rezumatul lui Claude (2026-12-02 13:04, acum)
+Calculatorul tocmai a pornit (de 2,9 secunde) si **nu ruleaza nicio lucrare**, deci nu exista pasi, viteza sau pierderi de raportat. Temperatura nu apare in date.
+Memoria: aproape toata e libera (circa 130 GB), sistemul foloseste doar circa 36 MB.
+Reteaua merge: cablu la 100 Mb/s, adresa 192.168.0.151. Discurile sunt montate: SSD-ul de 512 GB si stick-ul USB (/usb), cu scriere permisa.
+De urmarit: placa de retea a raportat ca un pas de pornire nu s-a confirmat ("LAN_INIT_DONE nu a venit"). Pasii ei de pornire au fost testati doar pe simulator, nu pe acest tip de calculator, desi legatura functioneaza.
+Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare. Agentul a citit cheile de acces de pe stick (GitHub si Claude).
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 0 min, fara Claude)
+## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 2620.46 s
+pornit de 2.87 s
 $ mem
-memorie: libera 129699 MiB, folosita 1090756 KiB (heap 11495 / 895096 KiB)
+memorie: libera 130729 MiB, folosita 36104 KiB (heap 11492 / 12740 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 4428, primite 7916
+  pachete trimise 7, primite 8
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 0000000c, RDT 0000000b, TDH 0000000c, TDT 0000000c (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000008, RDT 00000007, TDH 00000007, TDT 00000007 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[2609.610] INFO  gpu: gpu0: i12-q8-matvec: TRECE
-[2609.620] INFO  gpu: gpu0: i13-strat: TRECE
-[2609.620] INFO  gpu: gpu0: i14-simbol: TRECE
-[2609.630] INFO  gpu: gpu0: bus-master-oprit: TRECE
-[2609.630] INFO  gpu: gpu0: tur-dupa: TRECE
+[   2.230] INFO  net: arp primit: cerere de la 192.168.0.242 (xx:xx:xx:xx:xx:xx) pentru 192.168.0.242
+[   2.470] INFO  drepturi: agent a cerut /usb/github.token
+[   2.820] INFO  drepturi: agent a cerut /usb/claude.cheie
+[   2.830] INFO  drepturi: gh-ia a cerut /usb/github.token
+[   2.880] INFO  net: arp primit: raspuns de la 192.168.0.1 (xx:xx:xx:xx:xx:xx) pentru 192.168.0.151
 ```
