@@ -1,1 +1,1 @@
-ocupat · început 2026-12-02 03:12 · sarcina: xent_h16 (xent scrie și copia f16 a lui dY), plan + predicții întâi (C-157) · estimat gata: 04:45
+liber · terminat 2026-12-02 05:00 · următorul pas: comparația `--pas-q8` (os-551) când rulează pe placă (Q1–Q8); fără ea, xent fără dY f32 când capul e pe f16 cu dx (întâi cine mai citește dY f32), cu planul + predicțiile întâi
