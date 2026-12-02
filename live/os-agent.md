@@ -1,17 +1,14 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-02 20:44 (ceasul OS-ului) · tura 15 · fara abateri noi
+**Actualizat:** 2026-12-02 20:47 (ceasul OS-ului) · tura 16 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-02 20:35; urmatorul la abatere sau la ~10 min)
-**Acum:** nicio lucrare pe stick. Pe placa video s-a terminat testul mic de antrenare (antrenare-mini) si a inceput pregatirea pentru antrenare-513 (lot de 6 secvente pe pas). Calculatorul e pornit de circa 21 de minute, iar reteaua e conectata (100 Mb/s).
-
-**Testul mic a trecut (verdict 1):** 10 pasi facuti pe placa, cam 3,6 ms de pas pe placa si 4,3 ms de pas intreg. Viteza este de aproximativ 17.758 simboluri pe secunda. Aproape tot timpul pasului se duce pe asteptarea placii (circa 3,6 ms).
-
-**Pierderi:** diferenta fata de calculul de referinta e foarte mica: pierderea difera cu cel mult 0,0000001, greutatile cu cel mult 0,0000088.
-
-**Memoria:** circa 126 GiB libera, 1,2 GiB folosita. Heap-ul e plin in proportie de 70% (622.146 din 895.096 KiB). Temperatura nu apare in date.
-
-**De urmarit:** antrenare-513 are deocamdata verdict 0, deci nu e trecut sau nu e terminat. In jurnal mai apare de mai multe ori nota ca soneria placii se scrie fara recitire (valoarea citita ramane 0). Este marcata doar ca nota, nu ca eroare.
+## Rezumatul lui Claude (2026-12-02 20:47, acum)
+**Ce ruleaza:** nicio lucrare de antrenare. Calculatorul e pornit de aproximativ 32 de minute. Placa video ruleaza o serie de teste de proba (C-55, „fereastra cu Adrian”, P6-42).
+**Teste:** pasul „i11-copiere” a reusit. Dupa el a pornit o noua runda, dar rezultatul ei nu apare inca in jurnal.
+**Memorie:** libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB.
+**Retea:** functioneaza la 100 Mb/s, adresa 192.168.0.151. S-au trimis 3194 de pachete si s-au primit 5023.
+**Lipsesc din date:** pasi, viteza, pierderi si temperatura.
+**Abateri:** nu apar erori sau avertismente. O scriere catre placa video nu a fost verificata prin recitire, dar jurnalul o marcheaza ca normala.
 
 ## Abateri noi
 - niciuna
@@ -19,25 +16,21 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1785.45 s
+pornit de 1918.83 s
 $ mem
-memorie: libera 129687 MiB, folosita 1103336 KiB (heap 11929 / 895096 KiB)
+memorie: libera 129525 MiB, folosita 1269076 KiB (heap 15178 / 895096 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 3032, primite 4791
+  pachete trimise 3194, primite 5023
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e9000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e9000, RDBAH 00000000, RDH 00000017, RDT 00000016, TDH 00000018, TDT 00000018 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e9000, RDBAH 00000000, RDH 0000001f, RDT 0000001e, TDH 0000001a, TDT 0000001a (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1776.570] INFO  gpu: gpu0: i12-q8-matvec: TRECE
-[1776.570] INFO  gpu: gpu0: i13-strat: TRECE
-[1776.580] INFO  gpu: gpu0: i14-simbol: TRECE
-[1776.580] INFO  gpu: gpu0: bus-master-oprit: TRECE
-[1776.590] INFO  gpu: gpu0: tur-dupa: TRECE
+[1917.930] INFO  gpu: jurnal: pas i11-copiere: ok
 ```
