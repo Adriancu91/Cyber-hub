@@ -1,0 +1,6 @@
+2026-12-02 05:44 tura 1
+Calculatorul tocmai a pornit (de 2,5 secunde) și **nu rulează nicio lucrare** acum, deci nu există pași, viteză sau pierderi de raportat.
+Memoria: aproape toată e liberă (circa 130.700 MiB), iar sistemul folosește doar circa 35 MiB. Temperatura nu apare în date.
+Internetul merge: placa de rețea e conectată la 100 Mb/s și a primit adresa 192.168.0.151. Mouse-ul, tastatura, discul NVMe de 512 GB și stick-ul USB de 30 GB au fost găsite și pornite.
+Abateri mici, fără erori sau avertismente: placa de rețea nu a dat semnalul de „inițializare terminată”, dar legătura funcționează. Cititorul de carduri e gol și a fost sărit, ceea ce e normal.
+
