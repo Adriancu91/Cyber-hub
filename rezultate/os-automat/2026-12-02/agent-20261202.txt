@@ -459,3 +459,15 @@ Temperatura nu apare in date. Jurnalul nu are randuri noi, deci nu sunt erori sa
 **Nu exista cifre despre antrenare:** pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza nimic.
 **Nicio abatere:** jurnalul nu are randuri noi, deci nu apar erori sau avertismente.
 
+2026-12-02 18:05 tura 1
+**Acum nu ruleaza nicio lucrare.** Calculatorul e pornit de aproximativ 45 de minute, iar reteaua merge (100 Mb/s).
+
+**Testul placii video (C-54)** s-a terminat: toti cei 17 pasi au trecut, cu 4904 scrieri. Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”.
+
+**Memoria:** libera aproximativ 129.700 MiB, folosita aproximativ 1.065 MiB. Nu exista date despre temperatura, viteza sau pierderi.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub (gh-trimite) a esuat, cu codul 1.
+- Un proces (firul 5) a fost oprit fortat, cu codul -9.
+- Pe stick-ul USB, cea mai lunga scriere a durat 823 ms (media e 3,9 ms).
+
