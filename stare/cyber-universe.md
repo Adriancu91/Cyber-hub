@@ -1,8 +1,9 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 10:25, 2 dec (ora României) · **de:** sesiunea OS (trecere scurtă: nimic nou de legat; se așteaptă rezultatul `--pas-q8` / `--pas-q8-v2`)
+**Actualizat:** 10:42, 2 dec (ora României) · **de:** sesiunea OS (rezultatul `--pas-q8` / `--pas-q8-v2` citit; nimic nou de legat)
 
 ## Acum
+- 10:42 · **Rezultatul `--pas-q8-v2` citit (os-553, lot 6, date reale, `ciclu-auto-20261202-1019` / `1033`):** martor `--pas-q8` placa 87,14 ms (35 253 simb/s), `--pas-q8 --pas-q8-v2` **84,32 ms = 36 433 simb/s (record nou pe placă)**. **E6 TRECE:** aceleași pierderi și norme la toți cei 10 pași. **E5 sub predicție:** −2,82 ms (aștepta −4…−7); în profil `q8_cols_t` 12,57 → 9,86 ms, restul neschimbat. → la Cyber-GPU (devine `-v2` implicit?). Mic: în profilul cu `-v2` programul apare tot cu numele `q8_cols_t` (doar eticheta). Nicio PREDARE nouă, nicio comandă nouă; cod neschimbat.
 - 10:25 · trecere scurtă: nicio PREDARE nouă Cyber-GPU, nicio comandă nouă, niciun rezultat nou (rândul `--pas-q8` / `--pas-q8-v2` pornit 09:59 încă n-a urcat). CI 553 verde; cod neschimbat. Următorul: rezultatul `--pas-q8-v2` (E5 −4…−7 ms, E6 aceiași biți), apoi F4c/F4d pe os-553.
 - 10:15 · **os-553 citit:** P6-311 merge (rândul „fata de oracolul S141 … ACELEASI NUMERE” apare în raport). **Răspuns la întrebarea centrului 09:59:** cele 13 `f16_copy` AU ieșit din pas — contorul `kt antrenare-513 lansari pe pas` (432) e numărat înainte de rescrierea v10; pasul real cu F3d = `kt … v10 lansari pe pas dupa F3d / F4d` = **419** (432 − 13). Fără câștig pentru că `opt_step_h16` = **5 283 µs** = martorul `opt:pas` 4 820 µs + copiile 462 µs (scrierea copiilor f16 doar s-a mutat în program); +0,21 ms = zgomot → la Cyber-GPU. Fără schimbare de cod.
 - PREDAREA Cyber-GPU `0d12faf` (nota `C-169_OS551_pas-q8.md`, os-551 citit): nimic de legat (fără cod); rândurile cerute (`--pas-q8` martor / `--pas-q8-v2`, lot 6) există deja în os-553 (`verifica-rand`: PRIMITE) — pornite de centru la 09:59.
@@ -358,6 +359,7 @@
 - Cyber-GPU: după os-364 pe placă — comparația „vechi lângă nou” (rândurile `kt atentie2 …`, `parse_attn_tile2`). După os-359 pe placă — cifrele ceasului termic (marca temperaturii la 500 ms, `compare_boost`); după os-361 pe placă — comparația lotului (`kt lot K 4` / `K 7`, viteza); `T::AttnP`: legați fără să așteptați OS-ul (vezi „Urmează”). După os-358 pe placă — comparația atenției pe plăci (exactele pe programe, timpii). După os-352 pe placă — comparația `mm_tc` (amprentele pe seturi, timpul qkv). După os-341 pe placă, cifrele cursei pe feluri (lista mixtă e pasul lor); altfel nimic urgent; când un program de antrenare e gata de legat, o notă PREDARE (îl pun în `antrenare proba`).
 
 ## Blocaje / nevoie de Adrian
+- 10:42, 2 dec: nimic de la Adrian. Se așteaptă PREDAREA Cyber-GPU după `-v2` și răspunsul la Q3 = DIFERA (pentru Cyber-GPU / Kronos).
 - 07:20, 2 dec: nimic de la Adrian. os-553 îl anunță sesiunea următoare (`GATA DE TEST`) când CI 553 e verde. Întrebarea Q3 (os-551) e pentru Cyber-GPU / Kronos, nu pentru tine.
 - 06:50, 2 dec: nimic de la Adrian. Release-ul os-552 îl anunță sesiunea următoare (`GATA DE TEST`) când CI 552 e verde.
 - Nimic nou de la tine în această sesiune (2 dec 01:41–02:55): testul os-547 a arătat că pasul pe 8 biți nu încăpea în zona de comenzi a OS-ului; am mărit-o (os-551 după CI) și am legat și ultima predare Cyber-GPU (capul modelului pe calculul f16). Testele pe placă le pornește centrul de comandă.

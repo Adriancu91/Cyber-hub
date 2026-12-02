@@ -1,1 +1,1 @@
-ocupat · început 2026-12-02 10:41 · sarcina: trecere C-158 — PREDARE nouă / rezultat --pas-q8 · estimat gata: 11:26
+liber · terminat 2026-12-02 10:42 · următorul pas: PREDAREA Cyber-GPU după `-v2` / răspunsul la Q3 = DIFERA; rândurile F4c/F4d/F4e pe os-553
