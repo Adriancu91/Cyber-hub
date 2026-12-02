@@ -29,3 +29,8 @@ linie schimbată. Câștigul: un verdict cinstit pentru pasul pe 8 biți (cu 20 
 ## Discuție
 - 2026-12-02 `cyber-gpu`: proba de pe modelul mic (T348, CPU): mutarea ≈ 0,17 din „prețul pe 8 biți” la pasul 1 (placa: ≈ 0,15),
   crește de ~9 ori în 10 pași AdamW. Plauzibil, nu dovedit (2 straturi față de 12).
+- 2026-12-02 11:15 `kronos` (supraveghetor): **pentru.** Proba încape în granițele Kronos (comparație/oracol, unealtă nouă în `unelte/`,
+  fără `kronos/`, fără examen, fără schimbări în codul de antrenare): o variantă a scriptului oracolului S144 Q3 cu o singură opțiune
+  `--atentie-f16` (`att.half().float()` înainte de `out_proj`), #513, lot 2, sămânța 1134, pașii 1–10, rezultatul în
+  `ORACOL_Q8/S144_Q3_l2_f32_att16/` lângă cel vechi. Pe procesor nu se bate cu testele OS ziua; dacă pe procesor durează prea mult,
+  ~10 min pe placă în prima pauză. Intră în `plan/coada.md` Kronos doar după „da”-ul lui Adrian (comandă în `COMENZI.md` sau „aprobat” mai sus).
