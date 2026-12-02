@@ -522,3 +522,10 @@ Temperatura nu apare in date. Jurnalul nu are randuri noi, deci nu sunt erori sa
 **Pasi, viteza, pierderi:** nu exista, pentru ca nu ruleaza niciun antrenament. Temperatura nu apare in date.
 **Abateri:** niciuna. Nu sunt randuri noi in jurnal, nici erori, nici avertismente.
 
+2026-12-02 20:59 tura 1
+- **Ce ruleaza:** nicio lucrare (antrenare) acum, deci nu exista cifre de pasi, viteza, pierderi sau temperatura. Calculatorul e pornit de aproximativ 44 de minute.
+- **Testul placii video (GPU):** s-a terminat si toti cei 17 pasi au trecut, cu 4788 de scrieri. Jurnalul complet e in `/usb/raport/gpu-jurnal-383.txt`.
+- **Abatere la GPU:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Blocarea a functionat, dar e de notat. Scrierile pe stick-ul USB au durat in medie 3,8 ms, cea mai lenta 818 ms.
+- **Eroare:** trimiterea rapoartelor pe GitHub (`gh-trimite --rapoarte`) a esuat cu codul 1. Separat, firul 5 a fost oprit fortat (cod -9).
+- **Memorie si retea:** memoria e ok, cu aproximativ 127 GiB libere si circa 1 GiB folosit. Reteaua e conectata la 100 Mb/s, cu adresa 192.168.0.151.
+
