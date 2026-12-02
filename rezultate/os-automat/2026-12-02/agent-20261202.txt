@@ -237,3 +237,15 @@ Nu există rânduri noi în jurnal, deci nicio eroare sau avertisment nou.
 - **Cifre lipsa:** jurnalul nu arata pasi, viteza, pierderi sau temperatura.
 - **Abateri:** nu exista erori sau avertismente. Proba C-55 nu a dat inca un rezultat sau un final, doar repeta ciclul. Semnalul trimis placii video („soneria”) este scris fara sa fie verificat dupa aceea, asa cum scrie si in nota din jurnal.
 
+2026-12-02 11:48 tura 1
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de aproximativ 43 de minute. Memoria e in regula: libere circa 127 GiB, folosit circa 1 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Testul placii video (lantul C-54):** s-a terminat si toti cei 17 pasi au trecut, cu 4889 de scrieri. Sistemul a blocat 11 scrieri in afara zonei permise, toate la pasul i8e-golden. Raportul este in /usb/raport/gpu-jurnal-363.txt.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat (cod 1).
+- Firul 5 a fost oprit fortat (cod -9).
+- Cea mai lunga scriere pe stick a durat 0.8 s.
+
+Nu am date despre pasi de antrenare, viteza, pierderi sau temperatura.
+
