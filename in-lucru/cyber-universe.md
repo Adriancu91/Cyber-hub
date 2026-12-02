@@ -1,1 +1,1 @@
-liber · terminat 2026-12-02 22:20 · următorul pas: CI 558 (a4b8738, P6-316) verde → GATA DE TEST os-558 (--pas-q8-cap, rândurile din stare); la roșu: reparare întâi
+ocupat · început 2026-12-02 22:41 · sarcina: CI 558 → GATA DE TEST os-558, apoi C-158 · estimat gata: 23:40
