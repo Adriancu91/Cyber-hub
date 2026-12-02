@@ -23,9 +23,9 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 0 | OS | os-553: v10 / v10-opt / v10 | ~45 min | rulează din 09:05 |
-| 1 | Kronos | S151 comb la 45 (C-171) | ~1–2 h | aprobat 08:15, după os-553 |
-| 2 | OS | `--pas-q8-v2` vs `--pas-q8` (E5/E6) + F4c/F4d cap | ~45 min | după S151 (urmatorul-test) |
+| 0 | OS | os-553: q8 / q8-v2 / q8 (lot 6) | ~45 min | rulează din 09:59 |
+| 1 | OS | F4c/F4d cap (`--pas-v10-cap`, `-x16`) | ~45 min | după |
+| 2 | Kronos | S151 comb la 45 (C-171) | ~1–2 h | de preferat noaptea 2→3 |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
 - U1: P3p pe date reale lot 6 + martorul `dw-lat` (încă două citiri; prinde și E10 cu jurnalele).
@@ -33,6 +33,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 2 dec 09:59 · centru · os-553 gata 09:40: `--pas-v10-opt` aceleași pierderi dar +0,21 ms (fără câștig; 432 lansări, nu 412); raportul are acum verdictele (P6-311 OK); rândul 3 a picat la i7-citit (E10). S151 e „de preferat noaptea 2→3”, ziua prioritatea e a centrului → **pornit `--pas-q8` martor / `--pas-q8-v2` / martor** (E5 −4…−7 ms, E6 aceiași biți), gata ~10:45.
 - 2 dec 09:05 · centru · Placa liberă ~08:40–09:05, S151 aprobat dar nepornit (laborator LIBER din 05:45, fără in_lucru) → **os-553 pornit** (`porneste-test.txt`): martor `--pas-v10` / `--pas-v10-opt` (F3d) / martor, lot 6, date reale; verificăm și rândurile de verdict în raport (P6-311). Gata ~09:55; apoi Windows revine și S151 pornește (regula 4). Cyber-GPU 09:10: os-551 verdict NU, caută cauza; următorul rând q8: `--pas-q8-v2` față de `--pas-q8`.
 - 2 dec 08:42 · centru · Umplutura os-551 gata 08:38: abaterea Q3 se repetă identic (pierderi 1,0773 / 1,1453) → sistematică; viteza confirmată 86,90 ms (35 350 simb/s); `--pas-q8-v10` −0,32 ms, aceleași pierderi. Placa → **Kronos S151** (comb la 45, aprobat 08:15). Apoi os-553 (CI încă în lucru).
 - 2 dec 07:48 · centru · **Verdictul Q3 al os-551 = DIFERĂ** (pasul 1 la 1,5e-3 de oracol, prag 2e-4) → 35 391 nu e record, întrebare la Cyber-GPU. Placa liberă din 06:28, fără in_lucru → umplutură os-551 pornită (`porneste-test.txt`): q8 lot 2 repetat (abaterea identică?), q8-v10 lot 6, q8 lot 6. Gata ~08:35.
