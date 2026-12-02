@@ -89,3 +89,14 @@ Memorie: aproape toata e libera (~126 GB). Sunt folositi ~1,2 GB, iar zona de lu
 Retea: conectat la 100 Mb/s, adresa 192.168.0.151. S-au trimis 3235 de pachete si s-au primit 4222.
 Temperatura nu apare in date. Nu sunt randuri noi in jurnal, deci nu am vazut erori sau avertismente.
 
+2026-12-02 08:38 tura 1
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de aproximativ 43 de minute. Memoria e in regula: libere circa 129.700 MiB, folositi circa 1.065 MiB. Reteaua merge la 100 Mb/s.
+
+**Placa video:** testul complet C-54 s-a terminat cu bine, toti cei 17 pasi au trecut, cu 5.010 scrieri. Placa are 8 GiB de memorie.
+
+**De urmarit:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Protectia a functionat, dar e un semn de verificat. Scrierile pe stick-ul USB au durat in medie 4,2 ms, cea mai lunga 815 ms.
+
+**Erori:** trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat (cod 1). Firul 5 a fost oprit fortat (cod -9).
+
+Nu exista date despre pasi de antrenare, viteza, pierderi sau temperatura.
+
