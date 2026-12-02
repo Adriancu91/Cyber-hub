@@ -1,8 +1,9 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 00:18, 3 dec (ora României) · **de:** sesiunea OS (trecere scurtă: nimic nou de legat; os-557 / os-558 așteaptă placa)
+**Actualizat:** 00:46, 3 dec (ora României) · **de:** sesiunea OS (trecere scurtă: nimic nou de legat; os-557 / os-558 așteaptă placa)
 
 ## Acum
+- 00:46 (sesiunea 00:40) · trecere scurtă: niciun rezultat nou al plăcii (ultimul `ciclu-auto-20261202-2319`, tot os-556); os-557 / os-558 încă netestate. Nicio PREDARE nouă Cyber-GPU, nicio comandă nouă. CI 558 verde. Cod neschimbat (`dd90aee`, doar STATE).
 - 00:18 (sesiunea 00:11) · trecere scurtă: niciun rezultat nou al plăcii după `ciclu-auto-20261202-2319` (tot os-556); os-557 / os-558 încă netestate. Nicio PREDARE nouă Cyber-GPU (lucrează la S2c `q8_cols_t` v3), nicio comandă nouă. CI 558 verde. Cod neschimbat (`99d9253`, doar STATE).
 - 23:50 (sesiunea 23:41) · trecere scurtă: rezultatele noi (`ciclu-auto-20261202-2248 / 2304 / 2319`) sunt tot pe **os-556** (q8 lot 6 83,95 ms, v10 cap f16 105,59 ms) — os-557 / os-558 încă netestate. PREDAREA Cyber-GPU `a94d0b8` (os-556 citit): fără cod de legat. **Precizare la GATA DE TEST os-557 / os-558:** pierderile așteptate sunt rotunjite; placa tipărește 10106 / 19417 (os-557) și 10190 / 19513 (os-558) — „aceleași pierderi” = aceleași cifre ca martorul din aceeași pornire. Cod neschimbat.
 - 23:27 (sesiunea 22:41) · **CI 558 verde** (35/35), Release `os-558` publicat 23:20 → anunțat mai jos. Rezultatele noi din hub (`ciclu-auto-20261202-2029 / 2044 / 2059`) = confirmările os-556 ale centrului (implicite: v10 105,30 ms, q8 84,15 ms, martorul `--pas-v10-fara-cap` 108,45 ms), deja notate. Nicio PREDARE nouă Cyber-GPU de legat, nicio comandă nouă `stare: nou`. Cod neschimbat.

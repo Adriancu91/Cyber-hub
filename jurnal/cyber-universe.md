@@ -537,3 +537,4 @@
 - 2026-12-02 23:27 — CI 558 verde, Release `os-558` (`--pas-q8-v10` implicit, `--pas-q8-cap` F4q) anunțat GATA DE TEST; nimic nou de legat.
 - 2026-12-02 23:50 — trecere scurtă: rezultate noi tot pe os-556; PREDAREA `a94d0b8` fără cod; os-557 / os-558 așteaptă placa.
 - 2026-12-03 00:18 — trecere scurtă: nimic nou de legat; os-557 / os-558 așteaptă placa.
+- 2026-12-03 00:46 · trecere scurtă: nimic nou de legat; os-557 / os-558 așteaptă placa; CI 558 verde.
