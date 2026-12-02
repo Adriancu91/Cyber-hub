@@ -543,3 +543,14 @@ Memorie: libera circa 127 GB, folosita circa 1 GB; heap-ul e plin in proportie d
 Retea: conectata la 100 Mb/s, adresa 192.168.0.151; 584 pachete trimise, 913 primite.
 Nu exista pasi, viteza, pierderi sau temperatura de raportat, si nu au aparut randuri noi in jurnal. Nu se vede nicio eroare sau avertisment.
 
+2026-12-02 22:55 tura 11
+**Acum:** nicio lucrare in coada. Ultimul test e „antrenare-mini” pe placa video. Calculatorul e pornit de aproximativ 21 de minute, iar reteaua merge la 100 Mb/s.
+
+**Antrenare-mini a trecut:** 10 pasi terminati, aproximativ 4,3 ms pe pas intreg (din care 3,6 ms pe placa) si aproximativ 17.700 simboluri pe secunda. Rezultatele sunt aproape identice cu calculul de referinta: pierderea difera cu cel mult 0,0000001.
+
+**Memoria:** 127 GiB libera si aproximativ 1,1 GiB folosita. Zona de lucru interna e plina in proportie de 82%. Pe stick nu s-a scris nimic in timpul pasilor.
+
+**Atentie:** testul „antrenare-513” (6 secvente pe pas) are verdictul 0, deci nu a trecut sau nu s-a terminat inca.
+
+**Lipsesc din date:** temperatura si valoarea propriu-zisa a pierderii.
+
