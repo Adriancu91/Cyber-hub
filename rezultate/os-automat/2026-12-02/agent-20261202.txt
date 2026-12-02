@@ -346,3 +346,14 @@ Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare. Agentul a cit
 **Rețea:** merge (100 Mb/s). Avertisment la 2039 s: serverul 140.82.121.5 nu a mai răspuns și conexiunea a fost abandonată.
   abatere: [2039.800] WARN  tcp: 140.82.121.5:443 nu mai raspunde, renunt
 
+2026-12-02 13:49 tura 1
+**Acum nu ruleaza nicio lucrare** (lista din /usb/lucrari e goala). Calculatorul e pornit de aproximativ 43 de minute. Memorie: libera aproximativ 127 GiB, folosita aproximativ 1 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Testul placii video (C-54) s-a terminat bine:** toti cei 17 pasi au trecut, cu 4891 scrieri. Placa are 8 GiB memorie video. Raportul e in /usb/raport/gpu-jurnal-371.txt (7164 randuri).
+
+**De retinut:** sistemul a blocat 11 scrieri care ieseau din zona permisa, toate la pasul i8e-golden, iar testul a trecut totusi. O scriere pe stick-ul USB a durat 817 ms, desi in medie dureaza 3,8 ms.
+
+**Abateri:** trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat cu codul 1. Firul 5 a fost oprit fortat (cod -9).
+
+Nu apar in date pasi de antrenare, viteza, pierderi sau temperatura.
+
