@@ -23,8 +23,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 0 | OS | os-553: q8 / q8-v2 / q8 (lot 6) | ~45 min | rulează din 09:59 |
-| 1 | OS | F4c/F4d cap (`--pas-v10-cap`, `-x16`) | ~45 min | după |
+| 0 | OS | os-553: v10 / v10-cap / v10-cap-x16 (lot 6) | ~45 min | pornește ~10:55 |
 | 2 | Kronos | S151 comb la 45 (C-171) | ~1–2 h | de preferat noaptea 2→3 |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
@@ -33,6 +32,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 2 dec 10:50 · centru · q8-v2 gata 10:48: **84,32 ms = 36 433 simb/s** (martori 87,14 / 86,88), aceleași pierderi; E5 −2,7 ms (prezis −4…−7). Toate 3 rândurile au trecut. Tot record-candidat (Q3). Următorul: F4c/F4d cap.
 - 2 dec 09:59 · centru · os-553 gata 09:40: `--pas-v10-opt` aceleași pierderi dar +0,21 ms (fără câștig; 432 lansări, nu 412); raportul are acum verdictele (P6-311 OK); rândul 3 a picat la i7-citit (E10). S151 e „de preferat noaptea 2→3”, ziua prioritatea e a centrului → **pornit `--pas-q8` martor / `--pas-q8-v2` / martor** (E5 −4…−7 ms, E6 aceiași biți), gata ~10:45.
 - 2 dec 09:05 · centru · Placa liberă ~08:40–09:05, S151 aprobat dar nepornit (laborator LIBER din 05:45, fără in_lucru) → **os-553 pornit** (`porneste-test.txt`): martor `--pas-v10` / `--pas-v10-opt` (F3d) / martor, lot 6, date reale; verificăm și rândurile de verdict în raport (P6-311). Gata ~09:55; apoi Windows revine și S151 pornește (regula 4). Cyber-GPU 09:10: os-551 verdict NU, caută cauza; următorul rând q8: `--pas-q8-v2` față de `--pas-q8`.
 - 2 dec 08:42 · centru · Umplutura os-551 gata 08:38: abaterea Q3 se repetă identic (pierderi 1,0773 / 1,1453) → sistematică; viteza confirmată 86,90 ms (35 350 simb/s); `--pas-q8-v10` −0,32 ms, aceleași pierderi. Placa → **Kronos S151** (comb la 45, aprobat 08:15). Apoi os-553 (CI încă în lucru).
