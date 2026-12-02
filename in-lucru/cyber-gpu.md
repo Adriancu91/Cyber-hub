@@ -1,1 +1,1 @@
-liber · terminat 2026-12-02 17:56 · următorul pas: rândul OS după Release-ul cu -cap/-x16/-o16 implicite (aștept 105,2–105,8 ms) și --pas-v10-cap-r (R5/R6); fără ele S2c (q8_cols_t v3) — plan + predicții întâi
+ocupat · început 2026-12-02 18:11 · sarcina: C-157 coada (rândul OS pentru -cap/xent_r sau S2c q8_cols_t v3 — plan întâi) · estimat gata: 21:11
