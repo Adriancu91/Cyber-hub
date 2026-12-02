@@ -1,12 +1,12 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-02 05:53 (ceasul OS-ului) · tura 5 · fara abateri noi
+**Actualizat:** 2026-12-02 05:55 (ceasul OS-ului) · tura 6 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-02 05:44; urmatorul la abatere sau la ~10 min)
-Calculatorul tocmai a pornit (de 2,5 secunde) și **nu rulează nicio lucrare** acum, deci nu există pași, viteză sau pierderi de raportat.
-Memoria: aproape toată e liberă (circa 130.700 MiB), iar sistemul folosește doar circa 35 MiB. Temperatura nu apare în date.
-Internetul merge: placa de rețea e conectată la 100 Mb/s și a primit adresa 192.168.0.151. Mouse-ul, tastatura, discul NVMe de 512 GB și stick-ul USB de 30 GB au fost găsite și pornite.
-Abateri mici, fără erori sau avertismente: placa de rețea nu a dat semnalul de „inițializare terminată”, dar legătura funcționează. Cititorul de carduri e gol și a fost sărit, ceea ce e normal.
+## Rezumatul lui Claude (2026-12-02 05:55, acum)
+Calculatorul e pornit de aproximativ 11 minute (654 s). Nu ruleaza nicio lucrare: dosarul /usb/lucrari e gol, deci nu sunt pasi, viteza sau pierderi de raportat.
+Memoria: libera aproximativ 127 GB, folosita aproximativ 991 MB. Zona de lucru interna (heap) e plina in proportie de 97% (622145 din 641124 KiB).
+Reteaua functioneaza: legatura activa la 100 Mb/s, adresa 192.168.0.151, 501 pachete trimise si 966 primite.
+Temperatura nu apare in datele primite. In jurnal nu sunt randuri noi, deci nu exista erori sau avertismente noi.
 
 ## Abateri noi
 - niciuna
@@ -14,7 +14,7 @@ Abateri mici, fără erori sau avertismente: placa de rețea nu a dat semnalul d
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 531.64 s
+pornit de 654.67 s
 $ mem
 memorie: libera 129773 MiB, folosita 1014592 KiB (heap 622145 / 641124 KiB)
 $ lucrare stare
@@ -22,9 +22,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 433, primite 831
+  pachete trimise 501, primite 966
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 0000001f, RDT 0000001e, TDH 00000011, TDT 00000011 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000006, RDT 00000005, TDH 00000015, TDT 00000015 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
