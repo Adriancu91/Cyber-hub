@@ -17,3 +17,10 @@ Memorie: libera circa 127 GB, folosita circa 1,1 GB; zona de lucru a sistemului 
 Reteaua merge: legatura la 100 Mb/s, adresa 192.168.0.151, 1723 pachete trimise si 2440 primite.
 Nu exista cifre de pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza nimic. Nu apar erori sau avertismente.
 
+2026-12-02 06:17 tura 16
+**Ce ruleaza:** nicio lucrare in coada. In jurnal apare doar placa video (GPU), care repeta un set de scrieri de proba, cu nota „C-55 lant GPU: fereastra cu Adrian (P6-42)”. Ultima activitate a fost la 1912,9 s.
+**Cifre:** calculatorul e pornit de circa 32 de minute. O masurare pe placa a dat 0x994, adica aproximativ 2,45 ms pentru „urcarea arenei o data”. Nu apar pasi, viteza de antrenare, pierderi sau temperatura.
+**Memorie:** libera circa 126 GiB, folosita circa 1,2 GiB. Zona interna (heap) e plina in proportie de aproximativ 32%.
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151, trafic normal.
+**Abateri:** nicio eroare sau avertisment. Singurul lucru notat: semnalul trimis catre placa („soneria”) se trimite fara verificare dupa scriere, asa ca la recitire apare 0 in loc de 1. Jurnalul il marcheaza ca fiind asa intentionat.
+
