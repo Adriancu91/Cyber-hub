@@ -1,1 +1,1 @@
-ocupat · început 2026-12-02 19:13 · sarcina: CI 556 → os-556; P6-315 (--pas-v10-cap-r) în main → CI 557 · estimat gata: 21:30
+liber · terminat 2026-12-02 19:58 · următorul pas: CI 557 (33d3fa8, P6-315) verde → GATA DE TEST os-557 (--pas-v10-cap-r, rândurile din stare); la roșu: reparare întâi

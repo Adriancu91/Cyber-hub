@@ -531,3 +531,4 @@
 - 2026-12-02 17:05 — os-554 citit (q8-v2 83,86 ms = 36 632 simb/s); eticheta `q8_cols_t_v2` lipsea pe copiile greutăților → P6-314 pe `wip/P6-314`; CI 555 încă rulează.
 - 2026-12-02 18:10 — CI 555 verde; Release `os-555` (capul f16 implicit, `-v2` implicit) publicat și anunțat GATA DE TEST; P6-314 în `main` → CI 556.
 - 2026-12-02 18:50 — PREDAREA Cyber-GPU `d53c018` (F4f `xent_r`) legată: P6-315 `--pas-v10-cap-r` pe `wip/P6-315`, teste TREC; intră în `main` după Release-ul os-556 (CI 556 încă rulează) → os-557.
+- 2026-12-02 19:58 — CI 556 verde, Release `os-556` publicat și anunțat GATA DE TEST; P6-315 (`--pas-v10-cap-r`, F4f) în `main` → CI 557 → os-557.
