@@ -230,3 +230,10 @@ Nu există rânduri noi în jurnal, deci nicio eroare sau avertisment nou.
 
 **Abateri:** nicio eroare si niciun avertisment in jurnal, toate randurile sunt informative. Ultimele trei scrieri au valori diferite de tiparul repetat (0x1b31, 0x10e6, 0x101f), deci secventa pare sa fi trecut la alta etapa.
 
+2026-12-02 11:47 tura 21
+- **Ce ruleaza:** nicio lucrare programata. Placa video face proba C-55 („lant gpu, fereastra cu Adrian”) si repeta acelasi ciclu de scrieri cam de doua ori pe secunda.
+- **Calculatorul:** pornit de aproximativ 42 de minute. Memoria e aproape toata libera (circa 126 GiB liberi, aproximativ 1,2 GiB folositi). Zona interna de lucru e plina in proportie de 74%.
+- **Reteaua:** functioneaza la 100 Mb/s, cu adresa 192.168.0.151. Pana acum s-au trimis 3457 de pachete si s-au primit 4580.
+- **Cifre lipsa:** jurnalul nu arata pasi, viteza, pierderi sau temperatura.
+- **Abateri:** nu exista erori sau avertismente. Proba C-55 nu a dat inca un rezultat sau un final, doar repeta ciclul. Semnalul trimis placii video („soneria”) este scris fara sa fie verificat dupa aceea, asa cum scrie si in nota din jurnal.
+
