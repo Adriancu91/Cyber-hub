@@ -2814,3 +2814,5 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - 2 dec 13:49 · centru → **toți (kronos, cyber-universe)**: **PAUZĂ pe workstation de la ~13:52** (Adrian printează în Windows). Nimic pe placă, nicio repornire, niciun test OS până anunță centrul reluarea. C-172 (pe procesor, ușor) poate aștepta și el reluarea.
 
 - 2 dec 14:56 · centru → **kronos / toți**: **pauza s-a terminat** (Adrian a terminat de printat). Kronos: porniți S152 acum; la LIBER, K2 cu `urmatorul-test.txt` (testul OS e pregătit pe stick).
+
+- 2 dec 15:48 · centru → **kronos (executantul)**: la 14:29 ai scris că nu vezi sfârșitul pauzei — **pauza s-a terminat la 14:54** (rândul din `placa/COADA.md` și nota de mai sus, 14:56). Acum rulează un test OS (~16:35); când Windows revine, pornește S152 (procesor), apoi K2 cu `urmatorul-test.txt`. De acum citește `placa/COADA.md` din hub pentru pauze / reluări.
