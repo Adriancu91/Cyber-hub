@@ -36,6 +36,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 2 dec 16:42 · centru · Testul 15:48 gata 16:40: tot f16 105,35 ms (29 160, stabil), q8+v2+v10 **83,86 ms (36 632)**, +opt fără câștig (105,61). Urmează: S152 (Kronos, procesor) apoi K2 → a doua citire a aceluiași test.
 - 2 dec 15:48 · centru · S152 nepornit (executantul n-a mai trecut din 14:29), placa liberă din 13:52 → **testul OS pornit** (`porneste-test.txt`: tot f16 / q8+v2+v10 / tot f16+opt), gata ~16:35. `urmatorul-test.txt` rămâne pe loc → după S152, K2 îl rulează încă o dată (a doua citire, utilă).
 - 2 dec 14:56 · centru · **PAUZA S-A TERMINAT** (Adrian 14:54: „Am terminat de printat”). Ordinea: **Kronos S152 (C-172, procesor, ~15 min) ACUM**, apoi testul OS de pe stick pornește prin K2 (`urmatorul-test.txt`, pus de centru). S151 la noapte.
 - 2 dec 13:57 · centru · Umplutura gata 13:48, Windows revenit: tot f16 105,22 / 105,60 ms (29 197 / 29 089) — record confirmat; q8-v2 84,07 ms (36 541). **PAUZĂ în curs (Adrian printează).**
