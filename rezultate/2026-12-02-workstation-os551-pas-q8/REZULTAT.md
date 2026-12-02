@@ -29,3 +29,6 @@ Predat de Kronos prin K2 după S150 (~05:40), gata 06:28. Jurnale `rezultate/os-
 - **Viteza confirmată la a doua pornire**: 86,80 → 86,90 ms (0,1 %).
 - **`--pas-q8-v10`**: aceleași pierderi ca `--pas-q8` (W1 da la nivelul pierderilor), −0,32 ms pe pas (W2 prezis −0,1…−0,4: DA).
 - Fără oprire termică (28–40 °C), 0 secțiuni ocupate.
+
+## Verdictul final Q3 (Cyber-GPU, C-172, după oracolul Kronos S152): **DA**
+- Banda B = 0,00129 (atenția rotunjită la f16 mută pasul 1 cu 1,19e-3); placa lot 2: 10/10 pași în bandă (pasul 1 la 0,41 din limită). → `--pas-q8` e corect; **record 36 632 simb/s** (os-554/553, cu `-v2`). Cyber-GPU nu cere încă să fie calea implicită (schimbă rețeta ~1 % la pasul 1) — decid centrul / Adrian după o antrenare lungă Kronos.
