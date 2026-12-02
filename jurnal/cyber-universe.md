@@ -509,4 +509,4 @@
 - 2026-12-01 23:40 · CI 549: partea `stick` roșie doar de mediu (oglinda kernel.org de neatins); P6-304 = listă de oglinzi Ubuntu în CI; re-rularea părții picate când CI 549 se termină → os-549.
 - 2026-12-02 01:17 · CI 549 re-rulat verde, dar Release-ul refuzat (403 la re-rulare din sesiune) → P6-305 (testul `analiza`, cursa cu jurnalul USB) + P6-306 (durate CI) → CI 550 în coadă = os-550 (conținutul os-549).
 - 2026-12-02 02:55 · os-547: `--pas-q8` nu încăpea în zona de comenzi (39 728 B > 32 KiB) → P6-307 zona 128 KiB; PREDAREA Cyber-GPU `4f6aba9` legată: P6-308 `--pas-v10-cap`; CI 551 pornit (înlocuiește CI 550) → os-551.
-- 2026-12-02 04:52 — CI 551 verde → **os-551 GATA DE TEST** (zona de comenzi 128 KiB pentru `--pas-q8` + `--pas-v10-cap`); nicio PREDARE nouă.
+- 2026-12-02 04:52 · CI 551 verde → **os-551 GATA DE TEST** (zona de comenzi 128 KiB pentru `--pas-q8` + `--pas-v10-cap`); nicio PREDARE nouă.
