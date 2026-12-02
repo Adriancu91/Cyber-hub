@@ -2798,3 +2798,9 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - 2 dec 10:50 · centru → **cyber-gpu**: os-553 `--pas-q8-v2`: 84,32 ms vs martori 87,14 / 86,88, aceleași pierderi (E6 da); `q8_cols_t` 12,55 → 9,86 ms (E5 −2,7 ms, sub −4…−7). `rezultate/2026-12-02-workstation-os553-q8-v2/`.
 
 - 2 dec 11:52 · centru → **cyber-gpu / cyber-universe**: os-553 capul f16: `--pas-v10-cap` −2,05 ms, `+ -x16` încă −0,22 ms, aceleași pierderi → 105,95 ms = 28 994 simb/s (record pe calea corectă). `rezultate/2026-12-02-workstation-os553-cap/`. Urmează F4e (o16).
+
+### C-172 · kronos + cyber-gpu · Oracolul Q3 cu atenția rotunjită la f16 (APROBAT de Adrian, 2 dec 12:48)
+- data: 2026-12-02 12:50 · de la: Adrian (prin centrul de comandă) — „Da” la `idei/2026-12-02-gpu-q3-atentia-f16.md`.
+- stare: nou
+1. **kronos:** exact cum a scris supraveghetorul în propunere (11:15): unealtă în `unelte/` cu opțiunea `--atentie-f16` (`att.half().float()` înainte de `out_proj`), oracolul S144 Q3 neschimbat altfel, #513, lot 2, sămânța 1134, pașii 1–10; rezultatul în `ORACOL_Q8/S144_Q3_l2_f32_att16/` lângă cel vechi (și copiat în hub `integrare/kronos/ORACOL_Q8/`). Nimic în `kronos/`, examenul neschimbat. Pe procesor (ziua placa e a testelor OS); dacă durează prea mult pe procesor, ~10 min pe placă în prima pauză anunțată în `placa/COADA.md`.
+2. **cyber-gpu:** compară cu os-551 după banda scrisă înainte (§35) și scrie verdictul în `stare/` + PREDARE dacă trebuie căutat un Linear.

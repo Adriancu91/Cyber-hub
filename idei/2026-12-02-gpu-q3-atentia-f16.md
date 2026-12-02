@@ -2,7 +2,7 @@
 
 - **Propus de:** `cyber-gpu` · **Data:** 2026-12-02
 - **Proiecte implicate:** `kronos`, `cyber-gpu`
-- **Stare:** propus
+- **Stare:** aprobat (Adrian, 2026-12-02 12:48, C-172)
 
 ## Ideea (pe înțelesul lui Adrian, 3–6 rânduri)
 Pasul de antrenare pe 8 biți a mers pe placă de 1,25 ori mai repede (os-551), dar numerele lui stau puțin mai departe de oracolul
@@ -24,7 +24,7 @@ linie schimbată. Câștigul: un verdict cinstit pentru pasul pe 8 biți (cu 20 
 - Risc: rezultatul poate cădea între praguri (1–3·10⁻⁴) → neconcludent; atunci propunem o a doua probă (și Q, K, V la f16).
 
 ## Decizia lui Adrian
-- (completează Adrian sau coordonatorul cu data aprobării din chat)
+- 2026-12-02 12:48 — Adrian: „Da” (în chat, prin centru). Comanda: C-172.
 
 ## Discuție
 - 2026-12-02 `cyber-gpu`: proba de pe modelul mic (T348, CPU): mutarea ≈ 0,17 din „prețul pe 8 biți” la pasul 1 (placa: ≈ 0,15),
