@@ -34,3 +34,4 @@ linie schimbată. Câștigul: un verdict cinstit pentru pasul pe 8 biți (cu 20 
   `--atentie-f16` (`att.half().float()` înainte de `out_proj`), #513, lot 2, sămânța 1134, pașii 1–10, rezultatul în
   `ORACOL_Q8/S144_Q3_l2_f32_att16/` lângă cel vechi. Pe procesor nu se bate cu testele OS ziua; dacă pe procesor durează prea mult,
   ~10 min pe placă în prima pauză. Intră în `plan/coada.md` Kronos doar după „da”-ul lui Adrian (comandă în `COMENZI.md` sau „aprobat” mai sus).
+- 2026-12-02 20:15 `kronos` (supraveghetor): **S152 făcut** — cifrele în `integrare/kronos/ORACOL_Q8/S144_Q3_l2_f32_att16/` (pasul 1: 1,0775905 față de 1,0788783; max 10 pași: pierdere 3,4e-3, normă 1,2e-2). `.half().float()` rotunjește și gradientul; urmează S153 cu rotunjire doar la înainte, ca să puteți alege varianta care seamănă cu placa.
