@@ -32,6 +32,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 2 dec 02:12 · Kronos · S149 (1) comb-40 = 1,5379 (la 0,0036 de țintă la 40 min); (2) T-conf scurt-40 la 50 min (sămânța 1164) pornit 01:59, ~03:05.
 - 2 dec 01:22 · Kronos · S149 in_lucru 00:59, comb-40 (scurt-40 + adunare 2) pornită 01:12 (6 004 MB, 61 °C), ~01:55. Placa liberă 00:14–01:12.
 - 2 dec 00:58 · centru · **S148 T50 scurt-40: română 1,5198 ≤ 1,5343, examen 0,5201** → candidat R ≥ 1,2 (de confirmat cu sămânța 1164). Kronos: S149 (combinata la 40 min) aprobat, urmează.
 - 1 dec 23:42 · Kronos · S148 pornit 23:23: T50 cu scurt-40 (ramura B a supraveghetorului; combinata nu încă), ~50 min + examene. Placa liberă 22:58–23:23.

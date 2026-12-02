@@ -29,3 +29,8 @@ Rulări întregi de 40 de minute, lot 12, sămânța 1163, nota = felia judecăt
 - **română la 50 de minute: 1,5198 ≤ 1,5343** (ținta atinsă; chiar sub nota bazei la 60 de minute), `examen_bpb` **0,5201 ≤ 0,5444**; validă, SHA 21 / 21, 1673 teste.
 - **Candidat R ≥ 1,2**: rețeta cu bucăți scurte la început atinge nota bazei în cel mult 50 de minute în loc de 60. După C-171 se dovedește cu **T-conf**: aceeași rulare, sămânța 1164, cu examene. Abia după T-conf intră în `evaluare-investitor`.
 - Faptul că la 50 de minute e deja cu 0,0145 sub țintă sugerează că ținta se atinge mai devreme (estimare: ~44–47 min → R ≈ 1,3) — de măsurat cu T40 combinata / T45.
+
+## S149 (1) comb-40 — bucăți scurte + adunare 2, 40 de minute (2 dec 01:12–02:00)
+- **română 1,5379** — la 0,0036 de țintă (1,5343) în doar 40 de minute; față de scurt-40 (1,5649) −0,027, sub pragul de 0,03 → după pre-înregistrare „la fel”. Validă.
+- Lectura centrului: combinarea ajută (cea mai bună notă la 40 min de până acum: 1,6393 → 1,5379), dar nu e încă dovedit peste prag. La 40 de minute aproape atinge nota bazei la 60 → **R ar putea fi ≈ 1,45** (estimare).
+- (2) T-conf scurt-40 la 50 min, sămânța 1164 + examene, pornită 01:59.
