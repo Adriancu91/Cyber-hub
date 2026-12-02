@@ -1,1 +1,1 @@
-ocupat · început 2026-12-02 07:13 · sarcina: C-157 p.2 — comparația os-551 (--pas-q8, Q1–Q8 + verdictul Q3 față de oracolul Kronos) · estimat gata: 09:00
+liber · terminat 2026-12-02 09:10 · următorul pas: căutarea benzii pe 8 biți pe CPU (C-169 §33 pasul 1); comparațiile de pe placă au întâietate când vin (q8_cols_t v2, --pas-q8-v10)
