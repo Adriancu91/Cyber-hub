@@ -62,3 +62,17 @@ Rețea: conectată prin cablu la 100 Mb/s, adresa 192.168.0.151. Au plecat 477 d
 Temperatura nu apare în date.
 Jurnalul nu are rânduri noi și nu se văd erori sau avertismente.
 
+2026-12-02 08:10 tura 9 ABATERE
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de circa 16 minute si porneste placa video: procesorul ei intern (GSP) a fost activat.
+
+**Memorie:** libera aproximativ 127 GB, folosita circa 1,1 GB.
+
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151. Pana acum s-au trimis 1576 de pachete si s-au primit 1989.
+
+**Fara date:** pasi, viteza, pierderi si temperatura nu apar.
+
+**Abateri:**
+- Placa video a raportat o eroare in partea de afisare (Display Engine): „NV_ERR_INVALID_DMA_SPECIFIER”.
+- Un semnal de pregatire la resetare (RESET_READY) nu a venit, dar pornirea a continuat.
+  abatere: [ 968.470] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
