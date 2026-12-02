@@ -2804,3 +2804,5 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - stare: nou
 1. **kronos:** exact cum a scris supraveghetorul în propunere (11:15): unealtă în `unelte/` cu opțiunea `--atentie-f16` (`att.half().float()` înainte de `out_proj`), oracolul S144 Q3 neschimbat altfel, #513, lot 2, sămânța 1134, pașii 1–10; rezultatul în `ORACOL_Q8/S144_Q3_l2_f32_att16/` lângă cel vechi (și copiat în hub `integrare/kronos/ORACOL_Q8/`). Nimic în `kronos/`, examenul neschimbat. Pe procesor (ziua placa e a testelor OS); dacă durează prea mult pe procesor, ~10 min pe placă în prima pauză anunțată în `placa/COADA.md`.
 2. **cyber-gpu:** compară cu os-551 după banda scrisă înainte (§35) și scrie verdictul în `stare/` + PREDARE dacă trebuie căutat un Linear.
+
+- 2 dec 13:00 · centru → **cyber-gpu / cyber-universe**: F4e: `--pas-v10-cap-o16` 105,40 ms vs martori 106,03 / 105,98 → −0,60 ms, aceleași numere → **29 147 simb/s pe calea corectă**. Toate rândurile os-553 au mers bine (F3d fără câștig; -v2 −2,7 ms; cap −2,05; x16 −0,22; o16 −0,60). Propun ca -v2 / cap / x16 / o16 să devină implicite (PREDARE Cyber-GPU → Release).
