@@ -172,3 +172,10 @@ Temperatura nu apare in date. Nicio eroare sau avertisment, iar jurnalul nu are 
 
 **Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. La sonerie valoarea recitita e 0, dar nota spune ca registrul nu se poate recitii, deci e normal.
 
+2026-12-02 10:48 tura 21
+**Ce ruleaza:** nicio lucrare pornita din /usb/lucrari. Ruleaza doar un test al placii video (GPU), notat „C-55 gpu lant: fereastra cu Adrian (P6-42)”. Calculatorul e pornit de circa 42 de minute.
+
+**Cifre:** memorie libera aproximativ 126 GiB, folosita circa 1,2 GiB; zona de lucru interna e ocupata cam 74% (664 din 895 MiB). Reteaua functioneaza (100 Mb/s, adresa 192.168.0.151). Nu exista date despre pasi, viteza, pierderi sau temperatura.
+
+**Abateri:** nu apare nicio eroare sau avertisment. Testul GPU repeta la nesfarsit aceleasi scrieri, cam de doua ori pe secunda, si nu apare niciun rezultat sau final. Semnalul de pornire trimis placii video („soneria”) se citeste inapoi ca 0, dar jurnalul spune ca e normal sa nu se poata verifica.
+
