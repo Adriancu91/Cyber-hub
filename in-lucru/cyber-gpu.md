@@ -1,1 +1,1 @@
-ocupat · început 2026-12-02 11:13 · sarcina: C-157 p.2 — compararea os-553 --pas-q8-v2 (E5/E6) + decizia -v2 implicit · estimat gata: 12:15
+liber · terminat 2026-12-02 13:16 · următorul pas: comparațiile F4c/F4d/F4e din os-553 când rulează; fără ele S2c (q8_cols_t v3, prologul pe toate firele) — plan + predicții întâi
