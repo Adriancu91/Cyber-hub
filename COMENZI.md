@@ -2804,7 +2804,7 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 
 ### C-172 · kronos + cyber-gpu · Oracolul Q3 cu atenția rotunjită la f16 (APROBAT de Adrian, 2 dec 12:48)
 - data: 2026-12-02 12:50 · de la: Adrian (prin centrul de comandă) — „Da” la `idei/2026-12-02-gpu-q3-atentia-f16.md`.
-- stare: nou
+- stare: preluat (2026-12-02 14:15, supraveghetor kronos) — partea kronos = sarcina **S152** `aprobat` în `plan/coada.md` (procesor, ~15 min, după ce centrul anunță sfârșitul pauzei de la 13:52; verificare de cinste întâi: fără opțiune = S144_Q3_l2_f32 exact); partea cyber-gpu rămâne la Cyber-GPU
 1. **kronos:** exact cum a scris supraveghetorul în propunere (11:15): unealtă în `unelte/` cu opțiunea `--atentie-f16` (`att.half().float()` înainte de `out_proj`), oracolul S144 Q3 neschimbat altfel, #513, lot 2, sămânța 1134, pașii 1–10; rezultatul în `ORACOL_Q8/S144_Q3_l2_f32_att16/` lângă cel vechi (și copiat în hub `integrare/kronos/ORACOL_Q8/`). Nimic în `kronos/`, examenul neschimbat. Pe procesor (ziua placa e a testelor OS); dacă durează prea mult pe procesor, ~10 min pe placă în prima pauză anunțată în `placa/COADA.md`.
 2. **cyber-gpu:** compară cu os-551 după banda scrisă înainte (§35) și scrie verdictul în `stare/` + PREDARE dacă trebuie căutat un Linear.
 
