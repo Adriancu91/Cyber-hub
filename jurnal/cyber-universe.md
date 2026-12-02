@@ -518,3 +518,4 @@
 - 2026-12-02 10:25 · trecere scurtă: nimic nou de legat; se așteaptă rezultatul `--pas-q8` / `--pas-q8-v2` (os-553).
 - 2026-12-02 10:42 · `--pas-q8-v2` citit pe os-553: aceiași biți, −2,8 ms pe pas, record 36 433 simb/s; nimic nou de legat.
 - 2026-12-02 11:12 · al 3-lea rând os-553 citit: martorul `--pas-q8` 86,88 ms → `-v2` câștigă −2,7 ms repetabil; nimic nou de legat.
+- 2026-12-02 11:55 · rândul F4c `--pas-v10-cap` citit (os-553): 106,17 față de 108,21 ms (−2,04 ms), aceleași numere ca S141; nimic nou de legat.

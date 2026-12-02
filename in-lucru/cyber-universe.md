@@ -1,1 +1,1 @@
-ocupat · început 2026-12-02 11:43 · sarcina: verificare PREDARE / rezultate os-553 + coada C-158 · estimat gata: 12:30
+liber · terminat 2026-12-02 11:55 · următorul pas: PREDAREA Cyber-GPU după `-v2` / F4c (implicite?); rândurile F4d/F4e pe os-553 (martor = --pas-v10-cap)
