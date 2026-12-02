@@ -1,1 +1,1 @@
-liber · terminat 2026-12-02 17:05 · următorul pas: CI 555 verde → GATA DE TEST os-555; apoi wip/P6-314 în main → os-556
+ocupat · început 2026-12-02 17:21 · sarcina: CI os-555 → GATA DE TEST; P6-314 în main → os-556 · estimat gata: 18:30
