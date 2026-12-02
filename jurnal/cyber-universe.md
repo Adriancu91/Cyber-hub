@@ -515,3 +515,4 @@
 - 2026-12-02 07:50 · trecere scurtă: CI 553 în coadă (os-553 la verde), nimic nou de legat.
 - 2026-12-02 08:45 · CI 553 verde → Release os-553 GATA DE TEST (F3d `--pas-v10-opt`, F4d `--pas-v10-cap-x16`, F4e `--pas-v10-cap-o16`, raportul netăiat); nicio PREDARE nouă.
 - 2026-12-02 10:15 — os-553 citit: P6-311 merge, `--pas-v10-opt` fără câștig (copiile au ieșit: 419 lansări; `opt_step_h16` = opt + copii); PREDAREA Cyber-GPU `0d12faf` fără cod.
+- 2026-12-02 10:25 · trecere scurtă: nimic nou de legat; se așteaptă rezultatul `--pas-q8` / `--pas-q8-v2` (os-553).

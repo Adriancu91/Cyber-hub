@@ -2106,6 +2106,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-02 10:25 — trecere scurtă: nimic nou de legat (nicio PREDARE nouă); se așteaptă rezultatul `--pas-q8` / `--pas-q8-v2` pe os-553.
 - rezultat: 2026-12-02 10:15 — os-553 citit (P6-311 merge; `--pas-v10-opt`: copiile au ieșit, 419 lansări, dar `opt_step_h16` costă cât opt + copii → fără câștig); PREDAREA `0d12faf` fără cod, nimic de legat.
 - rezultat: 2026-12-02 08:45 — CI 553 verde → **os-553 GATA DE TEST** (F3d `--pas-v10-opt`, F4d `--pas-v10-cap-x16`, F4e `--pas-v10-cap-o16`, raportul cu verdictele netăiat); nicio PREDARE nouă de legat.
 - rezultat: 2026-12-02 04:52 — CI 551 verde → **os-551 GATA DE TEST** (P6-307 zona de comenzi 128 KiB, ca `--pas-q8` să ruleze; P6-308 `--pas-v10-cap`); nicio PREDARE nouă de legat.
