@@ -2108,6 +2108,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-02 14:48 — trecere scurtă: CI 554 rulează (18 părți verzi, 17 în lucru) → os-554 la verde; nicio PREDARE nouă de legat.
 - rezultat: 2026-12-02 14:20 — trecere scurtă: CI 554 (P6-312, eticheta `q8_cols_t_v2`) încă în coadă → os-554 la verde; confirmarea centrului citită (29 197 / 36 541 simb/s); nicio PREDARE nouă de legat.
 - rezultat: 2026-12-02 13:25 — trecere scurtă: al doilea martor `--pas-v10-cap-x16` citit (105,98 ms) → F4e −0,6 ms repetabil; nicio PREDARE nouă de legat.
 - rezultat: 2026-12-02 12:55 — trecere scurtă: rândul F4e `--pas-v10-cap-o16` citit (−0,63 ms, aceleași numere, 29 147 simb/s); toate rândurile os-553 citite; nicio PREDARE nouă de legat.

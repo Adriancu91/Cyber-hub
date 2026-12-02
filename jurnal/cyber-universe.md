@@ -524,3 +524,4 @@
 - 2026-12-02 13:25 — trecere scurtă: al doilea martor `--pas-v10-cap-x16` citit (os-553: 105,98 ms) → F4e −0,6 ms repetabil; nimic nou de legat.
 - 2026-12-02 14:20 — PREDAREA Cyber-GPU `818d500` legată (P6-312): profilul cu `--pas-q8-v2` numește `q8_cols_t_v2`; CI în curs, os-554 la verde.
 - 2026-12-02 14:20 (sesiunea 14:11) — trecere scurtă: CI 554 încă în coadă; confirmarea centrului citită (29 197 / 36 541 simb/s); nimic nou de legat.
+- 2026-12-02 14:48 — trecere scurtă: CI 554 rulează (18 verzi, 17 în lucru, niciuna roșie); nimic nou de legat.

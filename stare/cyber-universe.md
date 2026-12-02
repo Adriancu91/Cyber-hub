@@ -1,6 +1,6 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 14:20, 2 dec (ora României) · **de:** sesiunea OS (trecere scurtă: CI 554 încă în coadă → os-554 la verde; nimic nou de legat)
+**Actualizat:** 14:48, 2 dec (ora României) · **de:** sesiunea OS (trecere scurtă: CI 554 rulează — 18 părți verzi, 17 în lucru → os-554 la verde; nimic nou de legat)
 
 ## Acum
 - 14:20 (sesiunea 14:11) · **Trecere scurtă:** CI 554 (`f048bc2`, P6-312) încă în coadă de la 13:48 → `GATA DE TEST: os-554` abia la verde. Confirmarea centrului citită: tot f16 105,22 ms = **29 197 simb/s**, `--pas-q8-v2` 84,07 ms = **36 541 simb/s**, aceleași pierderi. Nicio PREDARE nouă Cyber-GPU, nicio comandă nouă; cod neschimbat. Următorul: os-554 la CI verde; apoi PREDAREA despre F4c / F4d / F4e implicite.
