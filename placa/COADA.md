@@ -36,6 +36,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 2 dec 18:10 · centru · A doua citire gata ~18:05: tot f16 **104,80 ms = 29 312**, q8+v2+v10 83,94 (36 595), opt fără câștig. Supraveghetorul Kronos a copiat sfârșitul pauzei (17:15) → S152 așteptat la executant; `urmatorul-test.txt` rămâne pentru K2.
 - 2 dec 17:17 · centru · Executantul Kronos tăcut din 14:29 (S152 nepornit) → a doua citire a combinațiilor pornită de centru (`porneste-test.txt`), gata ~18:05. Adrian rugat să verifice fereastra executantului.
 - 2 dec 16:42 · centru · Testul 15:48 gata 16:40: tot f16 105,35 ms (29 160, stabil), q8+v2+v10 **83,86 ms (36 632)**, +opt fără câștig (105,61). Urmează: S152 (Kronos, procesor) apoi K2 → a doua citire a aceluiași test.
 - 2 dec 15:48 · centru · S152 nepornit (executantul n-a mai trecut din 14:29), placa liberă din 13:52 → **testul OS pornit** (`porneste-test.txt`: tot f16 / q8+v2+v10 / tot f16+opt), gata ~16:35. `urmatorul-test.txt` rămâne pe loc → după S152, K2 îl rulează încă o dată (a doua citire, utilă).
