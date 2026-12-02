@@ -23,8 +23,9 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 0 | Kronos | S151 comb-45 | ~1 h 15 | din 20:00 |
-| 1 | OS | os-556: v10 implicit / q8 implicit / martor fără cap | ~45 min | K2 după S151 |
+| 0 | Kronos | S151 comb-45 | ~1 h | din 21:17 |
+| 1 | Kronos | S153 (procesor) | ~15 min | după S151 |
+| 2 | OS | os-556: q8 lot 2 / v10 / q8+v10 (noaptea) | ~45 min | K2 |
 | 2 | Kronos | S151 comb la 45 | ~1–2 h | noaptea |
 | 1 | OS | Release cu -v2 / cap / x16 / o16 implicite (după PREDAREA Cyber-GPU) | ~45 min | după CI |
 | 2 | Kronos | S151 comb la 45 (C-171) | ~1–2 h | de preferat noaptea 2→3 |
@@ -35,6 +36,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 2 dec 21:27 · centru · os-556 (K2 20:11) gata: v10 implicit 105,30 ms (29 173), q8 implicit 84,15 (36 507), martor fără cap 108,45 → implicitele OK. S151 comb-45 rulează din 21:17 (proba 3 min: 5 990 MB / 62 °C). După: S153 (procesor). Pentru noapte: `urmatorul-test.txt` + `teste.txt` proaspăt (q8 lot 2 pentru Q3 / v10 / q8+v10) pentru K2.
 - 2 dec 20:05 · centru · **Greșeala centrului:** la 18:36 K2 a pornit `urmatorul-test.txt`, dar `E:\auto\teste.txt` fusese deja consumat de testul de 17:16 → pornire fără rânduri, calculatorul a rămas în Cyber Universe fără raport până ~19:50, când a revenit singur în Windows (Adrian NU l-a repornit — cauza revenirii de verificat: probabil limita de timp a buclei automate). Placa pierdută ~1 h 20 min. Lecția: `urmatorul-test.txt` se pune DOAR împreună cu un `teste.txt` proaspăt (verificat pe stick). Acum: **S151 rulează din 20:00** (~1 h 15), apoi K2 → **os-556** (v10 cu capul implicit / q8 implicit / martor fără cap), pus pe stick și verificat.
 - 2 dec 18:10 · centru · A doua citire gata ~18:05: tot f16 **104,80 ms = 29 312**, q8+v2+v10 83,94 (36 595), opt fără câștig. Supraveghetorul Kronos a copiat sfârșitul pauzei (17:15) → S152 așteptat la executant; `urmatorul-test.txt` rămâne pentru K2.
 - 2 dec 17:17 · centru · Executantul Kronos tăcut din 14:29 (S152 nepornit) → a doua citire a combinațiilor pornită de centru (`porneste-test.txt`), gata ~18:05. Adrian rugat să verifice fereastra executantului.
