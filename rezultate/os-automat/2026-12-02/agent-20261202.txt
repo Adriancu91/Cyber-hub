@@ -368,3 +368,11 @@ Nu apar in date pasi de antrenare, viteza, pierderi sau temperatura.
 
 **De retinut:** nu sunt erori. Doua note minore la placa de retea: semnalul de initializare (LAN_INIT_DONE) nu a venit, desi legatura merge. Pasii pentru acest tip de placa au fost testati doar pe model, nu pe calculator real.
 
+2026-12-02 16:05 tura 6
+**Acum nu ruleaza nicio lucrare.** Calculatorul e pornit de aproximativ 11 minute.
+
+- **Memorie:** libera aproximativ 127 GB, folosita aproximativ 1 GB. Zona de lucru interna (heap) e plina in proportie de 97% (622147 din 641124 KiB).
+- **Retea:** functioneaza la 100 Mb/s, adresa 192.168.0.151. S-au trimis 554 de pachete si s-au primit 848.
+- **Pasi, viteza, pierderi, temperatura:** nu exista date, pentru ca nu ruleaza nicio lucrare.
+- **Abateri:** nu apar erori, avertismente sau teste neterminate. Jurnalul nu are randuri noi.
+
