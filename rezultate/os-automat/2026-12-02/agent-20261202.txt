@@ -357,3 +357,14 @@ Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare. Agentul a cit
 
 Nu apar in date pasi de antrenare, viteza, pierderi sau temperatura.
 
+2026-12-02 15:53 tura 1
+**Ce ruleaza:** calculatorul a pornit acum 2,6 secunde. Nicio lucrare nu ruleaza (nu exista fise in /usb/lucrari), deci nu sunt pasi, viteza sau pierderi de raportat. Temperatura nu apare in date.
+
+**Memoria:** aproape toata e libera, circa 130.700 MiB. Sistemul foloseste doar ~35 MiB.
+
+**Hardware:** mouse-ul, tastatura, discul NVMe SK hynix de 512 GB si stick-ul USB de 30 GB (/usb, cu scriere permisa) functioneaza. Cititorul de carduri e gol, iar sistemul spune ca nu e o eroare.
+
+**Retea:** placa I219-LM e conectata la 100 Mb/s, cu adresa 192.168.0.151. Routerul raspunde.
+
+**De retinut:** nu sunt erori. Doua note minore la placa de retea: semnalul de initializare (LAN_INIT_DONE) nu a venit, desi legatura merge. Pasii pentru acest tip de placa au fost testati doar pe model, nu pe calculator real.
+
