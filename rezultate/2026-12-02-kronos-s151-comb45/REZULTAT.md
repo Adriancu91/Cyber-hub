@@ -4,3 +4,5 @@
 - Verdict pre-înregistrat: **„candidat R ≈ 1,33”** (aceeași țintă atinsă în 45 min în loc de 60). Rămâne confirmarea cu sămânța 1164 (programată de Kronos după testul OS de noapte).
 - Proba de 3 min: 5 990 MB / 62 °C; în rulare 3 349 MB / 57 °C.
 - Raport: `cyberspace/docs/rapoarte/2026-12-02_2009_S151_comb_t45.md`.
+
+## Confirmarea (sămânța 1164, 3 dec 23:29–00:49): **română 1,5157, `examen_bpb` 0,5191** → ambele sub țintă → **R ≈ 1,33 CONFIRMAT** (ținta în 45 min în loc de 60). 1675 teste trec la reluare.
