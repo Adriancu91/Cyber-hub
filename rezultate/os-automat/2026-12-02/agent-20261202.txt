@@ -443,3 +443,12 @@ Temperatura nu apare in date. Jurnalul nu are randuri noi, deci nu sunt erori sa
 **Abatere:** „antrenare-513” are verdict 0, deci nu e trecut (posibil inca neterminat).
 **Sistem:** memorie libera ~126 GiB, folosita ~1,2 GiB (heap 69%). Reteaua e conectata la 100 Mb/s. Temperatura si valoarea pierderii nu apar in date.
 
+2026-12-02 17:52 tura 16
+**Acum:** nicio lucrare in coada. Placa video ruleaza testul C-55 („fereastra cu Adrian”, P6-42): aceeasi serie de scrieri se repeta in bucla, cam o data pe secunda. Ultima serie s-a terminat la 1929,1 s.
+
+**Cifre:** calculatorul e pornit de aproximativ 32 de minute. Memoria are 126,5 GiB liberi si 1,2 GiB folositi. Pasi, viteza, pierderi si temperatura nu apar, pentru ca nu ruleaza niciun antrenament.
+
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151. S-au trimis 3107 pachete si s-au primit 7361.
+
+**Abateri:** nu exista erori sau avertismente, toate randurile sunt informative. Soneria canalului de lucru (I10) se citeste inapoi ca 0, dar jurnalul o noteaza ca scriere fara recitire. Testul nu are un final vizibil, doar se repeta.
+
