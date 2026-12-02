@@ -33,6 +33,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 2 dec 13:49 · centru · **PAUZĂ la cererea lui Adrian (13:48): după ce umplutura os-553 se termină și Windows revine (~13:52), NICIUN test OS și nicio probă pe placă** — Adrian printează de pe workstation. Fără `porneste-test.txt` / `urmatorul-test.txt`. Reluăm doar când Adrian spune.
 - 2 dec 13:00 · centru · F4e gata 12:44: `--pas-v10-cap-o16` **105,40 ms = 29 147 simb/s** (martori 106,03 / 105,98), aceleași numere → record pe calea corectă. Toate rândurile os-553 citite. Adrian: „Da” la oracolul Q3 cu atenția f16 (C-172, Kronos pe procesor). Umplutură: confirmarea tuturor (cap-x16-o16) + q8-v2 a doua citire.
 - 2 dec 11:52 · centru · Capul f16 gata 11:48: martor 108,21 → cap 106,17 → cap+x16 **105,95 ms = 28 994 simb/s**, aceleași pierderi → **record pe calea corectă** (era 28 525). Toate 3 rândurile au trecut. Următorul: F4e `--pas-v10-cap-o16`.
 - 2 dec 10:50 · centru · q8-v2 gata 10:48: **84,32 ms = 36 433 simb/s** (martori 87,14 / 86,88), aceleași pierderi; E5 −2,7 ms (prezis −4…−7). Toate 3 rândurile au trecut. Tot record-candidat (Q3). Următorul: F4c/F4d cap.
