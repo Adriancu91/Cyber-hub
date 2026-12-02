@@ -517,3 +517,4 @@
 - 2026-12-02 10:15 — os-553 citit: P6-311 merge, `--pas-v10-opt` fără câștig (copiile au ieșit: 419 lansări; `opt_step_h16` = opt + copii); PREDAREA Cyber-GPU `0d12faf` fără cod.
 - 2026-12-02 10:25 · trecere scurtă: nimic nou de legat; se așteaptă rezultatul `--pas-q8` / `--pas-q8-v2` (os-553).
 - 2026-12-02 10:42 · `--pas-q8-v2` citit pe os-553: aceiași biți, −2,8 ms pe pas, record 36 433 simb/s; nimic nou de legat.
+- 2026-12-02 11:12 · al 3-lea rând os-553 citit: martorul `--pas-q8` 86,88 ms → `-v2` câștigă −2,7 ms repetabil; nimic nou de legat.
