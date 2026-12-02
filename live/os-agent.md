@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-02 11:37 (ceasul OS-ului) · tura 16 · fara abateri noi
+**Actualizat:** 2026-12-02 11:39 (ceasul OS-ului) · tura 17 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-02 11:37, acum)
+## Rezumatul lui Claude (2026-12-02 11:37; urmatorul la abatere sau la ~10 min)
 **Ce ruleaza:** nicio lucrare in coada. Placa video (GPU) trece printr-o sesiune de proba notata „C-55 gpu lant: fereastra cu Adrian (P6-42)”. In 2 secunde a scris de circa 60 de ori acelasi registru (0x001700), alternand intre 0x1000 si valori in crestere usoara (0x20dc → 0x20df).
 
 **Cifre:** calculatorul e pornit de aproximativ 32 de minute. Memorie libera: circa 126 GiB, folosita circa 1,2 GiB. Din rezerva interna (heap) e ocupat circa 27% (234 din 874 MiB). Reteaua e conectata la 100 Mb/s, adresa 192.168.0.151, cu 3014 pachete trimise si 3848 primite.
@@ -17,25 +17,25 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1916.14 s
+pornit de 2052.06 s
 $ mem
-memorie: libera 129525 MiB, folosita 1269068 KiB (heap 239257 / 895096 KiB)
+memorie: libera 129525 MiB, folosita 1269068 KiB (heap 517672 / 895096 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 3014, primite 3848
+  pachete trimise 3175, primite 4057
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000008, RDT 00000007, TDH 00000006, TDT 00000006 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000019, RDT 00000018, TDH 00000007, TDT 00000007 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1916.100] INFO  gpu: jurnal: bar0 w 0x001700: 0x000020df <- 0x00001000 => 0x00001000
-[1916.130] INFO  gpu: jurnal: bar0 w 0x001700: 0x00001000 <- 0x000020df => 0x000020df
-[1916.160] INFO  gpu: jurnal: bar0 w 0x001700: 0x000020df <- 0x00001b31 => 0x00001b31
-[1916.190] INFO  gpu: jurnal: bar0 w 0x001700: 0x00001b31 <- 0x000010e6 => 0x000010e6
-[1916.230] INFO  gpu: jurnal: bar0 w 0x001700: 0x000010e6 <- 0x0000101f => 0x0000101f
+[2002.880] INFO  gpu: jurnal: valoare kt antrenare-mini trimitere: inregistrarile citite (us median) = 0x0000000d
+[2002.910] INFO  gpu: jurnal: valoare kt antrenare-mini verdict (1/0) = 0x00000001
+[2002.940] INFO  gpu: jurnal: valoare kt antrenare-513 verdict (1/0) = 0x00000000
+[2002.970] INFO  gpu: jurnal: valoare kt pas-513 ram contigua luata la inceput (E11) = 0x00000001
+[2003.000] INFO  gpu: jurnal: valoare kt antrenare-513 lot (secvente pe pas) = 0x00000006
 ```
