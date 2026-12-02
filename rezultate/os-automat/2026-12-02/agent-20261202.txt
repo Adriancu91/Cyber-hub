@@ -127,3 +127,14 @@ Memorie: libera aproximativ 126 GB, folosita aproximativ 1,2 GB; zona de lucru (
 Reteaua e conectata la 100 Mb/s, cu adresa 192.168.0.151; s-au trimis 1734 de pachete si s-au primit 2267.
 In jurnal nu au aparut randuri noi si nu se vad erori sau avertismente.
 
+2026-12-02 09:40 tura 1
+**Acum:** nicio lucrare nu ruleaza. Calculatorul e pornit de aproximativ 31 de minute. Reteaua merge (100 Mb/s, adresa 192.168.0.151).
+
+**Testul placii video (GPU) s-a oprit la pasul i7-citit.** Mesajul este „Booter refuzat sau GSP RISC-V oprit”. Primii 5 pasi au trecut, iar urmatorii 9 (de la i8 la i14) au fost sariti. Curatarea a rulat normal. Raportul complet este in /usb/raport/gpu-jurnal-355.txt.
+
+**Cifre:** memoria libera este de aproximativ 127 GiB, iar cea folosita de aproximativ 1 GiB. Placa video are 8 GiB. Pe stick-ul USB s-au facut 28.374 de scrieri, in medie de 4,1 ms fiecare, dar cea mai lunga a durat 810 ms. Nu am date despre temperatura, viteza sau pierderi.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub (gh-trimite) a esuat, cu codul de iesire 1.
+- Firul 5 a fost oprit fortat (cod -9).
+
