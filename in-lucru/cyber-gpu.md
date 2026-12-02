@@ -1,1 +1,1 @@
-ocupat · început 2026-12-02 01:12 · sarcina: C-168 v10 F3d (opt_step_h16 legat în pas, plan + predicții întâi) · estimat gata: 03:30
+liber · terminat 2026-12-02 03:00 · următorul pas: comparația `--pas-q8` când OS-ul îl rerulează cu bufferul mărit (Q1–Q8); fără el, `xent_h16` (xent scrie și copia f16 a lui dY), cu planul + predicțiile întâi
