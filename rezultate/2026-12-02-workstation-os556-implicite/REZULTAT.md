@@ -7,3 +7,7 @@
 | martor `--pas-v10 --pas-v10-fara-cap` | 108,45 ms | 28 326 | 1,0106 / 1,9417 |
 
 - Implicitele merg exact ca opțiunile explicite (aceleași numere, aceleași timpi). Nimic de reparat.
+
+## Noaptea (K2 22:30; `gpu-jurnal-385/386/387`)
+- `--pas-q8` lot 2: pierderi 1,0773 / 1,1453 — **identice cu os-551** (v2 nu schimbă numerele); verificarea veche Q3 tot 0 (așteaptă verdictul Cyber-GPU după S152).
+- `--pas-v10` implicit: 105,59 ms (29 095). `--pas-q8 --pas-q8-v10`: 83,95 ms (36 591), aceleași pierderi.

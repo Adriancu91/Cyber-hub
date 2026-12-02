@@ -36,6 +36,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 2 dec 23:42 · centru · Testul OS de noapte gata (q8 lot 2 identic cu os-551; v10 105,59; q8+v10 83,95). Kronos: confirmarea S151 (sămânța 1164) rulează din 23:29.
 - 2 dec 22:45 · centru · **S151 comb-45: română 1,5150, examen 0,5183 → candidat R ≈ 1,33** (ținta în 45 min). Kronos a predat K2 la 22:30 (os-556 noaptea), confirmarea (sămânța 1164) după.
 - 2 dec 21:27 · centru · os-556 (K2 20:11) gata: v10 implicit 105,30 ms (29 173), q8 implicit 84,15 (36 507), martor fără cap 108,45 → implicitele OK. S151 comb-45 rulează din 21:17 (proba 3 min: 5 990 MB / 62 °C). După: S153 (procesor). Pentru noapte: `urmatorul-test.txt` + `teste.txt` proaspăt (q8 lot 2 pentru Q3 / v10 / q8+v10) pentru K2.
 - 2 dec 20:05 · centru · **Greșeala centrului:** la 18:36 K2 a pornit `urmatorul-test.txt`, dar `E:\auto\teste.txt` fusese deja consumat de testul de 17:16 → pornire fără rânduri, calculatorul a rămas în Cyber Universe fără raport până ~19:50, când a revenit singur în Windows (Adrian NU l-a repornit — cauza revenirii de verificat: probabil limita de timp a buclei automate). Placa pierdută ~1 h 20 min. Lecția: `urmatorul-test.txt` se pune DOAR împreună cu un `teste.txt` proaspăt (verificat pe stick). Acum: **S151 rulează din 20:00** (~1 h 15), apoi K2 → **os-556** (v10 cu capul implicit / q8 implicit / martor fără cap), pus pe stick și verificat.
