@@ -496,3 +496,14 @@ Temperatura nu apare in date. Jurnalul nu are randuri noi, deci nu sunt erori sa
 **Pasi, viteza, pierderi, temperatura:** nu sunt raportate, pentru ca nu ruleaza nicio lucrare si nu exista citire de temperatura.
 **Abateri:** in jurnal nu exista randuri noi, deci nicio eroare sau avertisment. Singurul lucru de urmarit e heap-ul aproape plin.
 
+2026-12-02 20:35 tura 11
+**Acum:** nicio lucrare pe stick. Pe placa video s-a terminat testul mic de antrenare (antrenare-mini) si a inceput pregatirea pentru antrenare-513 (lot de 6 secvente pe pas). Calculatorul e pornit de circa 21 de minute, iar reteaua e conectata (100 Mb/s).
+
+**Testul mic a trecut (verdict 1):** 10 pasi facuti pe placa, cam 3,6 ms de pas pe placa si 4,3 ms de pas intreg. Viteza este de aproximativ 17.758 simboluri pe secunda. Aproape tot timpul pasului se duce pe asteptarea placii (circa 3,6 ms).
+
+**Pierderi:** diferenta fata de calculul de referinta e foarte mica: pierderea difera cu cel mult 0,0000001, greutatile cu cel mult 0,0000088.
+
+**Memoria:** circa 126 GiB libera, 1,2 GiB folosita. Heap-ul e plin in proportie de 70% (622.146 din 895.096 KiB). Temperatura nu apare in date.
+
+**De urmarit:** antrenare-513 are deocamdata verdict 0, deci nu e trecut sau nu e terminat. In jurnal mai apare de mai multe ori nota ca soneria placii se scrie fara recitire (valoarea citita ramane 0). Este marcata doar ca nota, nu ca eroare.
+
