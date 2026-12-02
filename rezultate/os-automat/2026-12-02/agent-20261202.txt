@@ -325,3 +325,10 @@ Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare. Agentul a cit
 - **Pasi, viteza, pierderi, temperatura:** nu exista date, pentru ca nu ruleaza niciun antrenament.
 - **Abateri:** jurnalul nu are randuri noi si nu apare nicio eroare sau avertisment.
 
+2026-12-02 13:37 tura 16
+**Ce ruleaza:** nicio lucrare pornita. Placa video face doar teste scurte de registre, cu notele „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+**Cifre:** calculatorul e pornit de aproximativ 32 de minute. O singura masuratoare noua: urcarea arenei pentru antrenarea-mini a durat 2426 microsecunde (cam 2,4 ms) pe placa. Nu exista date despre pasi, viteza, pierderi sau temperatura.
+**Memorie:** libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB; heap 270 din 895 MiB (aproximativ 30%).
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151.
+**Abateri:** nicio eroare si niciun avertisment. Soneria canalului de lucru apare cu 0 la recitire, dar jurnalul o noteaza ca scriere fara recitire, deci e normal.
+
