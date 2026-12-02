@@ -403,3 +403,15 @@ Nu există cifre de antrenare (pași, viteză, pierderi), iar temperatura nu apa
 **Rețeaua** e conectată la 100 Mb/s, cu adresa 192.168.0.151. S-au trimis 3.664 de pachete și s-au primit 4.837.
 În jurnal nu e nimic nou: **nicio eroare, niciun avertisment și niciun test neterminat**.
 
+2026-12-02 16:40 tura 1
+**Acum:** nicio lucrare nu ruleaza. Calculatorul e pornit de aproximativ 45 de minute, iar reteaua merge (100 Mb/s, adresa 192.168.0.151).
+
+**Testul placii video:** s-a terminat si au trecut toti cei 17 pasi, cu 4904 scrieri. Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Rezultatul este salvat in /usb/raport/gpu-jurnal-375.txt.
+
+**Memoria:** sunt libere 129 699 MiB, iar folositi doar circa 1 065 MiB. Jurnalul nu arata pasi de antrenare, viteza, pierderi sau temperatura.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub („gh-trimite”) a esuat, cu codul 1.
+- Firul 5 a fost oprit fortat, cu codul -9.
+- Cea mai lenta scriere pe stick-ul USB a durat 0,8 secunde. Media a fost de 3,9 ms.
+
