@@ -32,6 +32,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 2 dec 07:48 · centru · **Verdictul Q3 al os-551 = DIFERĂ** (pasul 1 la 1,5e-3 de oracol, prag 2e-4) → 35 391 nu e record, întrebare la Cyber-GPU. Placa liberă din 06:28, fără in_lucru → umplutură os-551 pornită (`porneste-test.txt`): q8 lot 2 repetat (abaterea identică?), q8-v10 lot 6, q8 lot 6. Gata ~08:35.
 - 2 dec 06:42 · centru · **os-551: pasul întreg pe 8 biți rulează — 86,80 ms = 35 391 simb/s (−19,8 % față de v10 108,23, aceeași pornire) = 90 % din Windows.** Verdictul formal Q3 lipsește din jurnal → record-candidat. S150 gata 05:38 (r2-beta2 1,5899, r2-scadere 1,5721: la fel ca a2-6).
 - 2 dec 05:27 · centru · S150 (1) r2-beta2 = 1,5899 (mai slabă decât a2-6, „la fel”); (2) r2-scadere rulează (~05:10–05:30). **os-551 (pasul pe 8 biți cu zona de comenzi 128 KiB)** pe stick + `urmatorul-test.txt` → K2 după S150.
 - 2 dec 04:17 · Kronos · S150 in_lucru 03:29; (1) r2-beta2 pornită 03:42 (~04:23), apoi (2) r2-scadere (~05:10). Placa liberă 03:09–03:42 (pregătire + teste).
