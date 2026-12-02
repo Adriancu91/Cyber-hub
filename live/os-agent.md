@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-02 08:07 (ceasul OS-ului) · tura 7 · fara abateri noi
+**Actualizat:** 2026-12-02 08:09 (ceasul OS-ului) · tura 8 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-02 08:05; urmatorul la abatere sau la ~10 min)
 Calculatorul e pornit de aproximativ 11 minute și **nu rulează nicio lucrare** acum, deci nu există pași, viteză sau pierderi de raportat.
@@ -15,25 +15,25 @@ Jurnalul nu are rânduri noi și nu se văd erori sau avertismente.
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 782.21 s
+pornit de 905.32 s
 $ mem
-memorie: libera 129773 MiB, folosita 1014592 KiB (heap 622083 / 641124 KiB)
+memorie: libera 129653 MiB, folosita 1137728 KiB (heap 11950 / 764020 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 612, primite 1028
+  pachete trimise 1511, primite 1902
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000004, RDT 00000003, TDH 00000004, TDT 00000004 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 0000000e, RDT 0000000d, TDH 00000007, TDT 00000007 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[ 276.920] INFO  gpu: jurnal: valoare kt antrenare-mini trimitere: inregistrarile citite (us median) = 0x0000000e
-[ 276.950] INFO  gpu: jurnal: valoare kt antrenare-mini verdict (1/0) = 0x00000001
-[ 276.980] INFO  gpu: jurnal: valoare kt antrenare-513 verdict (1/0) = 0x00000000
-[ 277.020] INFO  gpu: jurnal: valoare kt pas-513 ram contigua luata la inceput (E11) = 0x00000001
-[ 277.050] INFO  gpu: jurnal: valoare kt antrenare-513 lot (secvente pe pas) = 0x00000002
+[ 905.570] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000db00 <- 0x0000dc00 => 0x0000dc00
+[ 905.600] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[ 905.630] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000dc00 <- 0x0000dd00 => 0x0000dd00
+[ 905.660] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000dc00 <- 0x0000dd00 => 0x0000dd00
+[ 905.680] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
 ```
