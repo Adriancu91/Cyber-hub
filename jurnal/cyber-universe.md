@@ -522,3 +522,4 @@
 - 2026-12-02 12:20 — trecere scurtă: rândul F4d `--pas-v10-cap-x16` citit (os-553: 105,95 ms, −0,22 ms față de capul pe v10, aceleași numere, 28 994 simb/s); nimic nou de legat.
 - 2026-12-02 12:55 — trecere scurtă: rândul F4e `--pas-v10-cap-o16` citit (os-553: 105,40 ms, −0,63 ms față de F4d, aceleași numere, 29 147 simb/s); toate rândurile os-553 citite; nimic nou de legat.
 - 2026-12-02 13:25 — trecere scurtă: al doilea martor `--pas-v10-cap-x16` citit (os-553: 105,98 ms) → F4e −0,6 ms repetabil; nimic nou de legat.
+- 2026-12-02 14:20 — PREDAREA Cyber-GPU `818d500` legată (P6-312): profilul cu `--pas-q8-v2` numește `q8_cols_t_v2`; CI în curs, os-554 la verde.

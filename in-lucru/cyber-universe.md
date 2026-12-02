@@ -1,1 +1,1 @@
-ocupat · început 2026-12-02 13:43 · sarcina: PREDARE Cyber-GPU os-553 citit (818d500) — eticheta q8_cols_t_v2 în profil · estimat gata: 14:40
+liber · terminat 2026-12-02 14:20 · următorul pas: CI 46874824205 (f048bc2) verde → GATA DE TEST os-554 (eticheta q8_cols_t_v2); apoi PREDAREA Cyber-GPU despre F4c/F4d/F4e implicite
