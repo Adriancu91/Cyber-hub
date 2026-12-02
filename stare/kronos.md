@@ -1,11 +1,11 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-02 14:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-12-02 17:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
-- **C-172 preluat → S152 `aprobat`** (procesor, ~15 min): oracolul Q3 (#513, lot 2, sămânța 1134, pașii 1–10) cu `--atentie-f16` (`o.half().float()` înainte de `out_proj`). Întâi verificarea că fără opțiune iese exact `S144_Q3_l2_f32`. Pornește **după ce centrul anunță sfârșitul pauzei** de la 13:52. Rezultatul: `ORACOL_Q8/S144_Q3_l2_f32_att16/` (îl copiază supraveghetorul în hub).
+- **C-172 preluat → S152 `aprobat`** (procesor, ~15 min): oracolul Q3 (#513, lot 2, sămânța 1134, pașii 1–10) cu `--atentie-f16` (`o.half().float()` înainte de `out_proj`). Întâi verificarea că fără opțiune iese exact `S144_Q3_l2_f32`. **Încă nepornită** (executantul nu vede hub-ul; la 14:29 n-a putut verifica sfârșitul pauzei). Supraveghetorul a copiat reluarea (14:54) în `plan/coada.md` la 17:15 → pornește la prima trecere a executantului, apoi K2 cu `urmatorul-test.txt`. Rezultatul: `ORACOL_Q8/S144_Q3_l2_f32_att16/` (îl copiază supraveghetorul în hub).
 - **S150 GATA, verificat:** R2 la 40 min pe a2-6 — `--beta2 0.95` **1,5899** (+0,0185), `--scadere 0.05` **1,5721** (+0,0007) față de 1,5714 → ambele „la fel”. Pârghia „optimizator” e închisă la 40 min. Valide (max 5.967 MB / 62 °C, SHA 21/21), 1673 teste.
-- Raportul de dimineață 2 dec există (06:51). Laboratorul LIBER din 05:38. Nimic Kronos pe placă ziua; workstation-ul în PAUZĂ (Adrian printează).
+- Raportul de dimineață 2 dec există (06:51). Laboratorul LIBER din 05:38. Nimic Kronos pe placă ziua; pauza de printare s-a terminat la 14:54.
 
 ## Urmează
 - **S151 `aprobat`** (C-171, poarta R ≈ 1,33): comb (bucăți scurte 40 % + `--adunare 2 --rata 6e-4`) la **45 min**, cu examene; dacă română ≤ 1,5343 → confirmarea cu `--samanta 1164` (prag și `examen_bpb` ≤ 0,5444). Altfel nimic, predare K2. ~1 h (+1 h doar dacă atinge).
@@ -17,7 +17,7 @@
 - Oracolul pasului pe 8 biți (Q3) în `integrare/kronos/ORACOL_Q8/` (os-551 diferă de el — Kronos poate da detalii despre rotunjirea S144 la cerere); `integrare/kronos/BANC_ANTRENARE.md`.
 
 ## De ce are nevoie de la ceilalți
-- Centrul: un rând în `placa/COADA.md` când se termină pauza (S152 e doar procesor, dar așteaptă reluarea).
+- Centrul: executantul Kronos **nu citește hub-ul** (git fetch cere aprobare pe workstation); anunțurile pentru el ajung prin `plan/coada.md`, copiate de supraveghetor la fiecare trecere (02:15, 05:15 … 23:15). Pentru ceva urgent: `C:\Kronos\cyber-test\` (fișierele-semn).
 - Centrul: un rând de ~1 h (până la ~2 h dacă trebuie confirmarea) pentru S151, de preferat noaptea de la 19:00.
 - Centrul: înainte de o umplutură, pull + `plan/coada.md` din cyberspace (`in_lucru` proaspăt = placa e luată).
 

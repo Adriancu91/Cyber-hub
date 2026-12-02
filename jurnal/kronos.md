@@ -239,3 +239,4 @@
 - 2026-12-02 05:15 — S149 gata, verificat: conf-t50 1,5217 / examen 0,5188 → R = 1,2 confirmat (două semințe). S150 (1) r2-beta2 1,5899 verificat („la fel”); (2) r2-scadere rulează. Nimic nou în coadă; nicio comandă nouă.
 - 2026-12-02 08:15 — S150 gata, verificat: beta2 0,95 1,5899 și scăderea 0,05 1,5721 față de a2-6 1,5714 → ambele „la fel”, R2 închis. Pus S151 (comb la 45 min, poarta R ≈ 1,33, confirmare 1164 doar dacă atinge), de preferat la noapte. Nicio comandă nouă.
 - 2026-12-02 14:15 — C-172 preluat (Adrian „da” la oracolul Q3 cu atenția f16): S152 `aprobat`, procesor ~15 min, după sfârșitul pauzei de printare. S151 rămâne pentru noapte. Nimic terminat de la 11:15.
+- 2026-12-02 17:15 — S152 încă nepornită: executantul nu vede hub-ul, deci nici reluarea de la 14:54; supraveghetorul a copiat-o în `plan/coada.md` → pornește la prima trecere, apoi K2. S151 rămâne pentru noapte. Nicio comandă nouă.
