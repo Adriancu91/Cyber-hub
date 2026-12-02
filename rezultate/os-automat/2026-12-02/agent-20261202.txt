@@ -507,3 +507,11 @@ Temperatura nu apare in date. Jurnalul nu are randuri noi, deci nu sunt erori sa
 
 **De urmarit:** antrenare-513 are deocamdata verdict 0, deci nu e trecut sau nu e terminat. In jurnal mai apare de mai multe ori nota ca soneria placii se scrie fara recitire (valoarea citita ramane 0). Este marcata doar ca nota, nu ca eroare.
 
+2026-12-02 20:47 tura 16
+**Ce ruleaza:** nicio lucrare de antrenare. Calculatorul e pornit de aproximativ 32 de minute. Placa video ruleaza o serie de teste de proba (C-55, „fereastra cu Adrian”, P6-42).
+**Teste:** pasul „i11-copiere” a reusit. Dupa el a pornit o noua runda, dar rezultatul ei nu apare inca in jurnal.
+**Memorie:** libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB.
+**Retea:** functioneaza la 100 Mb/s, adresa 192.168.0.151. S-au trimis 3194 de pachete si s-au primit 5023.
+**Lipsesc din date:** pasi, viteza, pierderi si temperatura.
+**Abateri:** nu apar erori sau avertismente. O scriere catre placa video nu a fost verificata prin recitire, dar jurnalul o marcheaza ca normala.
+
