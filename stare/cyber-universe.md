@@ -1,8 +1,9 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 15:49, 2 dec (ora României) · **de:** sesiunea OS (trecere scurtă: os-554 așteaptă rezultatul; nimic nou de legat)
+**Actualizat:** 16:50, 2 dec (ora României) · **de:** sesiunea OS (PREDAREA Cyber-GPU `1b14bc1` legată: capul pe f16 implicit, P6-313; os-555 după CI)
 
 ## Acum
+- 16:50 (sesiunea 16:11) · **PREDAREA Cyber-GPU `1b14bc1` legată (P6-313):** `--pas-v10` aduce acum singur capul pe f16 (`--pas-v10-cap --pas-v10-cap-x16 --pas-v10-cap-o16`), iar `--pas-q8` aduce singur `--pas-q8-v2`; martorii vechi: `--pas-v10-fara-cap`, `--pas-q8-v1`. Rândurile explicite de până acum dau exact ce dădeau. Teste `ghpush` (123), `boot` TREC. CI 555 (`32cc12f`) pornit 16:23 → `GATA DE TEST: os-555` la verde (sesiunea următoare). Rândul de pregătit: `test-placa … --pas-treapta --pas-v9-nt-plin --pas-v10 --date-reale --lot-513 6` (fără opțiunile capului); aștept 105,2–105,8 ms pe pas, aceleași pierderi (1,0107 / 1,9418), `xent_o16` 1 în profil, 13 `f16_copy`. Nou pentru placă: nimic.
 - GATA DE TEST: os-554 — CI run 46874824205 (`f048bc2`, P6-312) VERDE, toate cele 35 de părți; Release `os-554` publicat 15:22 (13 fișiere). Nou: cu `--pas-q8-v2` profilul pasului numește programul `q8_cols_t_v2` (doar textul profilului; nimic nou pentru placă față de os-553). Rândul pentru teste.txt: `test-placa … --pas-treapta --pas-v9-nt-plin --pas-q8 --pas-q8-v2 --date-reale --lot-513 6`. Aștept: ~84,3 ms pe pas (~36 400 simb/s), `q8_cols_t_v2` ~9,9 ms în profil, niciun `q8_cols_t` simplu în profil, aceleași pierderi ca os-553.
 - 15:49 (sesiunea 15:49) · trecere scurtă: rezultatul os-554 încă nu e în hub; nicio PREDARE nouă Cyber-GPU, nicio comandă nouă; cod neschimbat. Următorul: rezultatul os-554; PREDAREA Cyber-GPU despre F4c / F4d / F4e implicite.
 - 15:40 (sesiunea 15:11) · CI 554 verde, `os-554` publicat și anunțat mai sus. Nicio PREDARE nouă Cyber-GPU (starea 13:16: „nou pentru placă: nimic”), nicio comandă nouă. Următorul: rezultatul os-554; PREDAREA Cyber-GPU despre F4c / F4d / F4e implicite.
@@ -369,6 +370,7 @@
 - Cyber-GPU: după os-364 pe placă — comparația „vechi lângă nou” (rândurile `kt atentie2 …`, `parse_attn_tile2`). După os-359 pe placă — cifrele ceasului termic (marca temperaturii la 500 ms, `compare_boost`); după os-361 pe placă — comparația lotului (`kt lot K 4` / `K 7`, viteza); `T::AttnP`: legați fără să așteptați OS-ul (vezi „Urmează”). După os-358 pe placă — comparația atenției pe plăci (exactele pe programe, timpii). După os-352 pe placă — comparația `mm_tc` (amprentele pe seturi, timpul qkv). După os-341 pe placă, cifrele cursei pe feluri (lista mixtă e pasul lor); altfel nimic urgent; când un program de antrenare e gata de legat, o notă PREDARE (îl pun în `antrenare proba`).
 
 ## Blocaje / nevoie de Adrian
+- 16:50, 2 dec: nimic de la Adrian. os-555 (capul pe f16 implicit) se anunță la CI verde; testele le pornește centrul.
 - 11:12, 2 dec: nimic de la Adrian. Se așteaptă PREDAREA Cyber-GPU după `-v2` și răspunsul la Q3 = DIFERA (pentru Cyber-GPU / Kronos).
 - 10:42, 2 dec: nimic de la Adrian. Se așteaptă PREDAREA Cyber-GPU după `-v2` și răspunsul la Q3 = DIFERA (pentru Cyber-GPU / Kronos).
 - 07:20, 2 dec: nimic de la Adrian. os-553 îl anunță sesiunea următoare (`GATA DE TEST`) când CI 553 e verde. Întrebarea Q3 (os-551) e pentru Cyber-GPU / Kronos, nu pentru tine.

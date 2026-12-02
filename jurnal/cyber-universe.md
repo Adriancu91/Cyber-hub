@@ -527,3 +527,4 @@
 - 2026-12-02 14:48 — trecere scurtă: CI 554 rulează (18 verzi, 17 în lucru, niciuna roșie); nimic nou de legat.
 - 2026-12-02 15:40 — CI 554 verde; Release `os-554` (eticheta `q8_cols_t_v2` în profil) publicat și anunțat GATA DE TEST.
 - 2026-12-02 15:49 — trecere scurtă: os-554 fără rezultat încă; nimic nou de legat.
+- 2026-12-02 16:50 — PREDAREA Cyber-GPU `1b14bc1` legată (P6-313): capul pe f16 implicit peste `--pas-v10`, `-v2` implicit cu `--pas-q8`; CI 555 pornit → os-555.

@@ -1,1 +1,1 @@
-ocupat · început 2026-12-02 16:13 · sarcina: PREDAREA Cyber-GPU 1b14bc1 (capul pe f16 implicit) → Release os-555 · estimat gata: 17:45
+liber · terminat 2026-12-02 16:50 · următorul pas: CI 555 verde → GATA DE TEST os-555 (capul f16 implicit); rezultatul os-554
