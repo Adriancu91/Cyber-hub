@@ -1,1 +1,1 @@
-ocupat · început 2026-12-02 05:11 · sarcina: C-157/C-168 v10 — comparația --pas-q8 dacă a venit; altfel xent fără dY f32 (plan + predicții întâi) · estimat gata: 07:15
+liber · terminat 2026-12-02 06:46 · următorul pas: comparația `--pas-q8` (os-551) când rulează pe placă (Q1–Q8); apoi lanțul capului f16 pe placă (--pas-v10-cap → -x16 → -o16); fără cifre de pe placă, pe C-168 v10 nu mai e un pas mic evident
