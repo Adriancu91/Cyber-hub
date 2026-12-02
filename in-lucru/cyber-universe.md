@@ -1,1 +1,1 @@
-liber · terminat 2026-12-02 18:50 · următorul pas: CI 556 verde → GATA DE TEST os-556; apoi wip/P6-315 (2d2969c) în main fără [skip ci] → CI 557 → os-557 (--pas-v10-cap-r)
+ocupat · început 2026-12-02 19:13 · sarcina: CI 556 → os-556; P6-315 (--pas-v10-cap-r) în main → CI 557 · estimat gata: 21:30
