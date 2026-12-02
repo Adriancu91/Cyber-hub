@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-02 16:16 (ceasul OS-ului) · tura 11 · fara abateri noi
+**Actualizat:** 2026-12-02 16:18 (ceasul OS-ului) · tura 12 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-02 16:16, acum)
+## Rezumatul lui Claude (2026-12-02 16:16; urmatorul la abatere sau la ~10 min)
 **Ce ruleaza:** Calculatorul e pornit de aproximativ 21,5 minute. Nu e nicio lucrare in coada. Placa video ruleaza testele de antrenare (stadiul C-55, fereastra P6-42).
 
 **Antrenare-mini, trecut (verdict 1):** 10 pasi terminati pe placa. Un pas dureaza aproximativ 3,6 ms pe placa si 4,3 ms cu totul, adica circa 17.700 simboluri pe secunda. Cea mai mare parte din timp (aproximativ 3,6 ms) e asteptarea ca placa sa termine.
@@ -19,7 +19,7 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1290.73 s
+pornit de 1429.84 s
 $ mem
 memorie: libera 129525 MiB, folosita 1269072 KiB (heap 622146 / 895096 KiB)
 $ lucrare stare
@@ -27,9 +27,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 1866, primite 2396
+  pachete trimise 2053, primite 2625
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e9000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e9000, RDBAH 00000000, RDH 0000001c, RDT 0000001b, TDH 0000000a, TDT 0000000a (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e9000, RDBAH 00000000, RDH 00000001, RDT 00000000, TDH 00000005, TDT 00000005 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
