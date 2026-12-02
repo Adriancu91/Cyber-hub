@@ -34,3 +34,8 @@ Rulări întregi de 40 de minute, lot 12, sămânța 1163, nota = felia judecăt
 - **română 1,5379** — la 0,0036 de țintă (1,5343) în doar 40 de minute; față de scurt-40 (1,5649) −0,027, sub pragul de 0,03 → după pre-înregistrare „la fel”. Validă.
 - Lectura centrului: combinarea ajută (cea mai bună notă la 40 min de până acum: 1,6393 → 1,5379), dar nu e încă dovedit peste prag. La 40 de minute aproape atinge nota bazei la 60 → **R ar putea fi ≈ 1,45** (estimare).
 - (2) T-conf scurt-40 la 50 min, sămânța 1164 + examene, pornită 01:59.
+
+## S149 (2) T-conf — scurt-40 la 50 min, sămânța 1164, cu examene (2 dec 01:59–03:09)
+- **română 1,5217 ≤ 1,5343, `examen_bpb` 0,5188 ≤ 0,5444** (sămânța 1163: 1,5198 / 0,5201). SHA 21 / 21, 1673 teste.
+- **R ≥ 1,2 DOVEDIT** (două semințe, cu examene): rețeta „bucăți scurte la început” aduce Kronos la nota rețetei de bază de la 60 de minute în cel mult 50 de minute, cu examenul neschimbat și chiar mai bun.
+- Pe direcția C-170: P = V × R × D ≈ 0,73 × 1,2 × 1 ≈ **0,88** față de Windows (estimare de produs, nu o măsurătoare). Următorul pas al rețetei: R2 la 40 (S150), apoi T45 / T40 pentru combinata (care la 40 min a fost la 0,0036 de țintă).
