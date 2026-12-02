@@ -24,3 +24,12 @@ Nu exista cifre de pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza 
 **Retea:** conectata la 100 Mb/s, adresa 192.168.0.151, trafic normal.
 **Abateri:** nicio eroare sau avertisment. Singurul lucru notat: semnalul trimis catre placa („soneria”) se trimite fara verificare dupa scriere, asa ca la recitire apare 0 in loc de 1. Jurnalul il marcheaza ca fiind asa intentionat.
 
+2026-12-02 06:27 tura 21
+**Ce ruleaza:** calculatorul e pornit de aproximativ 42 de minute. Nu ruleaza nicio lucrare in /usb/lucrari. In jurnal apare doar testul placii video „C-55 gpu lant: fereastra cu Adrian (P6-42)”, care repeta aceeasi serie de scrieri in registrele GPU.
+
+**Memoria:** libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB. Din rezerva interna sunt ocupati 664 MB din 895 MB.
+
+**Reteaua:** conectata la 100 Mb/s, adresa 192.168.0.151. Au fost trimise 3336 de pachete si primite 4792.
+
+**Abateri:** nu apar erori sau avertismente, toate randurile sunt informative. Exista o nota repetata despre „soneria” canalului de lucru (I10): scrierea nu este verificata, iar registrul recitit arata 0. Jurnalul nu da pasi, viteza, pierderi sau temperatura.
+
