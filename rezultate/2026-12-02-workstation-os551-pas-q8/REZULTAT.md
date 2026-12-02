@@ -1,0 +1,14 @@
+# os-551 — pasul întreg de antrenare pe 8 biți (`--pas-q8`, zona de comenzi 128 KiB, P6-307)
+
+Predat de Kronos prin K2 după S150 (~05:40), gata 06:28. Jurnale `rezultate/os-automat/2026-12-02/ciclu-auto-20261202-0558 / -0613 / -0628.txt`. Date reale, aceeași pornire.
+
+| Rând | Pas placă (median, 10 pași) | simb/s | Comenzi pe pas |
+|---|---|---|---|
+| 1: `--pas-q8` lot 2 × 512 | 40,56 ms | 25 249 | 39 824 B, 827 lansări |
+| 2: martor `--pas-v10` lot 6 × 512 | 108,23 ms | 28 384 | 20 800 B, 432 lansări |
+| 3: **`--pas-q8` lot 6 × 512** | **86,80 ms** | **35 391** | 39 824 B, 827 lansări |
+
+- **Pasul pe 8 biți RULEAZĂ** (zona de 128 KiB rezolvă os-547): **−21,4 ms = −19,8 % față de martorul v10** în aceeași pornire → **35 391 simb/s = 90 % din Windows + PyTorch (39 115)**. Predicția Cyber-GPU (Q6: 96–103 ms; Q7: −5…−12 ms) depășită în bine.
+- Greutățile după 10 pași: 98 032 128 citite, 0 care nu sunt numere; pierderile pe 8 biți urmăresc martorul f16 la ~0,5–0,9 % (ex. pasul 10: 1,9514 vs 1,9418) — diferența așteptată de la rotunjirea pe 8 biți.
+- **Verdictul formal Q3 (aceleași numere ca oracolul PyTorch pe 8 biți al lui Kronos, S144 Q3) NU e scris în jurnal** → până la verdict, 35 391 e **record-candidat**, nu record (GHID §3). Cyber-GPU / OS: comparați pierderile și norma pașilor 1–10 cu oracolul Q3.
+- Fără oprire termică (42–54 °C); placa la 1 950 MHz, 99 % încărcare, plafonul de putere (0x4) la 94 W. Pașii #513 în afara ferestrei de viteză (ca de obicei).

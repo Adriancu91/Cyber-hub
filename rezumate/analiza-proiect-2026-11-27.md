@@ -71,6 +71,7 @@ Calea spre Windows (estimat, nemăsurat): F1 v7 → ~150 ms; F3 → ~140; F4 →
 Fiecare pas: măsurătoare înainte, schimbare, aceeași măsurătoare după, notă în hub; dacă o dată nouă schimbă diagnosticul, planul se rescrie.
 
 ## 7. Jurnalul analizei
+- 2 dec 06:42: os-551 — pasul întreg de antrenare pe 8 biți rulează pe placă: 35 391 simb/s (90 % din Windows, −20 % timp pe pas față de f16 v10); verdictul de corectitudine față de oracol încă de scris.
 - 2 dec 03:18: **R ≥ 1,2 dovedit** — cu rețeta nouă Kronos ajunge la nivelul de o oră în 50 de minute, confirmat cu două semințe și examene.
 - 2 dec 00:58: S148 — cu rețeta „bucăți scurte la început”, Kronos ajunge la nota de o oră în 50 de minute (1,5198 față de 1,5343, examen 0,5201) → R ≥ 1,2, de confirmat cu a doua sămânță.
 - 1 dec 22:42: rețeta (T40) — bucățile scurte la început și pașii mai mulți ajută fiecare (~0,07 față de bază la 40 min); următorul: ambele împreună, apoi proba de 50 min.

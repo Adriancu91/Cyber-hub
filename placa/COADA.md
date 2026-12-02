@@ -23,8 +23,8 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 ## Coada (prima linie = ce rulează acum)
 | Nr. | Cine | Lucrarea | Durată | Stare |
 |---|---|---|---|---|
-| 2 | OS | **os-551: pasul întreg pe 8 biți** (zona de comenzi 128 KiB): q8 lot 2 / martor v10 / q8 lot 6 — prioritatea 1 | ~45 min | PE STICK + `urmatorul-test.txt` (05:25), K2 după S150 |
-| 1 | Kronos | S150: R2 la 40 (a2-6 cu beta2 0.95 / scădere 0.05) | ~1 h 45 | RULEAZĂ din 03:42 |
+| 2 | OS | verdictul Q3 al pasului pe 8 biți (oracolul) + confirmarea în a doua pornire | ~45 min | după verdictul Cyber-GPU |
+| 1 | Kronos | următorul pas C-171 (supraveghetorul) | — | după S150 (gata 05:38) |
 
 ## Umplutura utilă (cu nucleul de pe stick, oricând placa ar sta)
 - U1: P3p pe date reale lot 6 + martorul `dw-lat` (încă două citiri; prinde și E10 cu jurnalele).
@@ -32,6 +32,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 2 dec 06:42 · centru · **os-551: pasul întreg pe 8 biți rulează — 86,80 ms = 35 391 simb/s (−19,8 % față de v10 108,23, aceeași pornire) = 90 % din Windows.** Verdictul formal Q3 lipsește din jurnal → record-candidat. S150 gata 05:38 (r2-beta2 1,5899, r2-scadere 1,5721: la fel ca a2-6).
 - 2 dec 05:27 · centru · S150 (1) r2-beta2 = 1,5899 (mai slabă decât a2-6, „la fel”); (2) r2-scadere rulează (~05:10–05:30). **os-551 (pasul pe 8 biți cu zona de comenzi 128 KiB)** pe stick + `urmatorul-test.txt` → K2 după S150.
 - 2 dec 04:17 · Kronos · S150 in_lucru 03:29; (1) r2-beta2 pornită 03:42 (~04:23), apoi (2) r2-scadere (~05:10). Placa liberă 03:09–03:42 (pregătire + teste).
 - 2 dec 03:18 · Kronos · S149 gata 03:09: **T-conf scurt-40 (sămânța 1164) 1,5217 / examen 0,5188 → R ≥ 1,2 DOVEDIT.** Urmează S150 (R2 la 40 pe a2-6).
