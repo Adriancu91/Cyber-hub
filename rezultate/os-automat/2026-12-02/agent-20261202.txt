@@ -161,3 +161,14 @@ Memorie: libera circa 126 GB, folosita circa 1,2 GB. Zona de lucru interna (heap
 Reteaua merge: conectat la 100 Mb/s, adresa 192.168.0.151, cu 1803 pachete trimise si 3201 primite.
 Temperatura nu apare in date. Nicio eroare sau avertisment, iar jurnalul nu are randuri noi.
 
+2026-12-02 10:37 tura 16
+**Acum:** nu ruleaza nicio lucrare (folderul de lucrari e gol). Placa video face un test de proba (C-55, „fereastra cu Adrian”, P6-42): scrie de mai multe ori in registrele ei si suna de doua ori „soneria” canalului de lucru.
+
+**Cifre:** pornit de circa 32 de minute. O singura masuratoare din test: urcarea arenei pentru antrenarea mica a durat 2454 µs (circa 2,5 ms). Nu sunt date despre pasi, viteza, pierderi sau temperatura.
+
+**Memorie:** folosit circa 1,2 GiB, liber circa 126 GiB. Zona de lucru (heap) e ocupata cam 30% (265 / 895 MiB).
+
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151. Trimise 3055 de pachete, primite 4875.
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. La sonerie valoarea recitita e 0, dar nota spune ca registrul nu se poate recitii, deci e normal.
+
