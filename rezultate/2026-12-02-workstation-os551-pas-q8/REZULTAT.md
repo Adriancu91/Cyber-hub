@@ -17,3 +17,15 @@ Predat de Kronos prin K2 după S150 (~05:40), gata 06:28. Jurnale `rezultate/os-
 - `kt … q8 fata de oracolul Q3 (Q1-Q4 toate) = 0`. Q1 pasul 1: 1,0773 vs oracol 1,07888 (abatere 1,5e-3, prag 2e-4: NU); Q2 maxim 6,9e-3 la pasul 10 (prag 2e-3: NU); Q3 de 5,9× mai aproape de oracolul pe 8 biți decât de S141 (prag 10×: NU, dar clar pe 8 biți); Q4 norma 0,15 % (DA).
 - **Deci 35 391 simb/s NU e record** (GHID §3: numere diferite de oracol = de reparat). Probabil o diferență de rotunjire int8 între placă și PyTorch. Întrebarea merge la Cyber-GPU (ce diferă între `q8_train` și rețeta S144).
 - Umplutură 07:48 (centru): a doua pornire os-551 — (1) `--pas-q8` lot 2 repetat (abaterea e aceeași la bit? = diferență sistematică, nu întâmplare), (2) `--pas-q8 --pas-q8-v10` lot 6 (W1–W3), (3) `--pas-q8` lot 6 (a doua citire a vitezei).
+
+## A doua pornire os-551 (umplutura 07:48, jurnale `ciclu-auto-20261202-0808/-0823/-0838`, `gpu-jurnal-349/350/351`)
+| Rând | Pas placă (median) | simb/s | Pierderea pasul 1 / pasul 10 |
+|---|---|---|---|
+| `--pas-q8` lot 2 (repetat) | 40,60 ms (prima: 40,56) | 25 223 | **1,0773 / 1,1453 — identic cu prima pornire** |
+| `--pas-q8 --pas-q8-v10` lot 6 | 86,58 ms | 35 479 | 1,0190 / 1,9513 |
+| `--pas-q8` lot 6 (a doua citire) | 86,90 ms (prima: 86,80) | 35 350 | 1,0190 / 1,9513 |
+
+- **Abaterea față de oracolul Q3 se repetă exact** (aceleași pierderi la 4 zecimale; verdictul tot 0) → e o diferență **sistematică** a pasului pe 8 biți (rotunjire / scară), nu întâmplare sau zgomot. De căutat în cod (Cyber-GPU).
+- **Viteza confirmată la a doua pornire**: 86,80 → 86,90 ms (0,1 %).
+- **`--pas-q8-v10`**: aceleași pierderi ca `--pas-q8` (W1 da la nivelul pierderilor), −0,32 ms pe pas (W2 prezis −0,1…−0,4: DA).
+- Fără oprire termică (28–40 °C), 0 secțiuni ocupate.
