@@ -59,6 +59,20 @@ Ce există deja: nucleu, ferestre și mouse, manager de module, USB, disc, rețe
 **Decizie pentru Adrian la O4:** browser 100 % propriu (ani; multă vreme doar site-uri simple) sau aducerea unui motor deschis cu licență
 permisivă (mult mai repede, legal, dar nu „de la zero”). Regulile clean-room rămân: fără GPL, fără cod copiat fără drept.
 
+## 4b. Claude în sistemul nostru, fără Windows și fără cheie API (întrebarea lui Adrian, 3 dec 19:33)
+Claude nu rulează pe calculator, ci pe serverele Anthropic; pe calculator stă doar „fereastra” și „mâinile” (uneltele care execută local).
+Azi în OS există deja agentul de bord (Claude prin cheie API, cu unelte și canal de comenzi semnate din hub). Fără cheie API, pe abonament:
+- **(A) Telecomanda** — sesiunile din cloud (ca centrul de comandă, pe abonament) lucrează în OS prin canalul agentului de bord, lărgit:
+  citit / scris fișiere, construit, rulat, cu confirmările lui Adrian unde trebuie. Aproape totul există; săptămâni, nu luni.
+- **(B) Programul oficial Claude Code direct în OS** — el există doar pentru Windows, macOS și Linux (cerințele oficiale:
+  code.claude.com/docs/en/setup). Ca să-l rulăm neschimbat, OS-ul trebuie să „vorbească Linux” (un strat de compatibilitate scris de noi
+  după documentația publică, clean-room, fără cod GPL). Piesă mare (luni), dar deschide ușa și altor programe gata făcute.
+  Conectarea: cu abonamentul, pe calea oficială a programului.
+- **(C) Emulator de Windows** — fie o mașină virtuală cu Windows adevărat înăuntru (rămânem dependenți de Windows), fie un strat care
+  rulează .exe (Faza 7; ani pentru programe complexe). **Nu pentru scopul ăsta.**
+- **Nu facem:** un client propriu care se dă drept aplicația oficială ca să folosească abonamentul (împotriva regulilor Anthropic).
+Propunerea centrului pentru pasul 2 din ordinea lui Adrian: (A) întâi, (B) ca piesă mare a „uneltelor”.
+
 ## 5. Ordinea propusă și ce se poate face în paralel
 - Placa e una: cursele de viteză → K0 → K1 (100 mil.) → K1 (300 mil.) → K2 … ocupă placa pe rând.
 - **Nu cer placa** și pot merge în paralel, în sesiunile de cloud: O2 (biblioteca), O3 (Wi-Fi), O4 (a), K3 (memoria — cod), datele noi (alegere, licențe, curățare).
