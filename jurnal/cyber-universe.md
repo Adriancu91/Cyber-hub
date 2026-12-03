@@ -543,3 +543,4 @@
 - 2026-12-03 02:44 · PREDAREA Cyber-GPU C-169 S2c legată (P6-317 `--pas-q8-v3`, programul `q8_cols_t_v3`); CI 560 → os-560.
 - 2026-12-03 03:18 · trecere scurtă: CI 560 (os-560, --pas-q8-v3) în lucru, nimic nou de legat; cod neschimbat.
 - 2026-12-03 03:48 · trecere scurtă: CI 560 (os-560) încă în lucru, fără roșu; jurnalele 385–387 = os-556 deja citit; cod neschimbat.
+- 2026-12-03 04:24 · CI 560 verde → os-560 GATA DE TEST (--pas-q8-v3); os-558 citit: --pas-q8-cap 81,13 ms (−2,87 ms, aceleași pierderi); cod neschimbat.
