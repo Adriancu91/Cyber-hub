@@ -1,17 +1,13 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-03 19:25 (ceasul OS-ului) · tura 20 · fara abateri noi
+**Actualizat:** 2026-12-03 19:27 (ceasul OS-ului) · tura 21 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-03 19:16; urmatorul la abatere sau la ~10 min)
-**Ce ruleaza:** nicio lucrare (lista din /usb/lucrari e goala). Calculatorul e pornit de aproximativ 32 de minute.
-
-**Memorie:** aproximativ 126 GiB liberi, aproximativ 1,3 GiB folositi.
-
-**Retea:** conectat la 100 Mb/s, adresa 192.168.0.151; 3049 pachete trimise, 4004 primite.
-
-**Jurnal:** apar doar scrieri repetate in registrele placii video (GPU), toate de tip INFO, cu niste contoare care cresc pas cu pas. La secunda 1908,3 contoarele au pornit iar de la zero si unul dintre registre raspunde acum altfel (602 in loc de 616).
-
-**Abateri:** nu apar erori sau avertismente. Nu exista date despre pasi, viteza, pierderi sau temperatura.
+## Rezumatul lui Claude (2026-12-03 19:27, acum)
+- **Lucrari:** calculatorul e pornit de circa 42 de minute si acum nu ruleaza nicio lucrare (folderul de lucrari e gol).
+- **Memorie:** sunt libere circa 126 GB si sunt folosite circa 1,3 GB. Din spatiul intern de lucru (heap) e ocupat cam 61% (aprox. 608 MB din 1 GB).
+- **Retea:** conectat la 100 Mb/s, cu adresa 192.168.0.151. S-au trimis 3.515 pachete si s-au primit 4.746.
+- **Pasi, viteza, pierderi, temperatura:** nu exista date, pentru ca nu ruleaza nimic si temperatura nu e raportata.
+- **Abateri:** nu sunt randuri noi in jurnal si nu apare nicio eroare, niciun avertisment si niciun test neterminat.
 
 ## Abateri noi
 - niciuna
@@ -19,17 +15,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 2421.52 s
+pornit de 2545.20 s
 $ mem
-memorie: libera 129398 MiB, folosita 1399116 KiB (heap 622102 / 1024892 KiB)
+memorie: libera 129398 MiB, folosita 1399116 KiB (heap 622146 / 1024892 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 3446, primite 4618
+  pachete trimise 3515, primite 4746
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 0000000a, RDT 00000009, TDH 00000016, TDT 00000016 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 0000000a, RDT 00000009, TDH 0000001b, TDT 0000001b (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
