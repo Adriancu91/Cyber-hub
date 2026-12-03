@@ -126,3 +126,10 @@ Pasi de antrenare, viteza, pierderi si temperatura nu sunt raportate, pentru ca 
 - **Lipsesc din date:** pasi, viteza, pierderi si temperatura.
 - **Jurnal:** niciun rand nou, deci nicio eroare sau avertisment.
 
+2026-12-03 08:35 tura 11
+- **Ce ruleaza:** calculatorul e pornit de circa 21 de minute. Pe placa video s-a rulat testul mic de antrenare. Nu e nicio lucrare in coada. Reteaua merge (100 Mb/s).
+- **Testul mic a trecut (verdict 1):** 10 pasi terminati pe placa, cam 3,6 ms pe pas pe placa si cam 4,4 ms pe pas intreg. Viteza e de circa 17.700 simboluri pe secunda. Cea mai mare parte din timp se duce pe asteptarea rezultatului de la placa (~3,6 ms).
+- **Pierderi:** valoarea pierderii nu apare in jurnal. Apare doar diferenta fata de calculul de referinta, care e foarte mica: maxim 0,0000001 la pierdere si 0,0000088 la greutati.
+- **Memorie:** libere ~126 GiB, folosite ~1,2 GiB. Zona de lucru e plina 63% (553 din 874 MiB). Temperatura nu apare in date.
+- **Abatere:** testul mare (antrenare-513, 6 secvente pe pas) are verdict 0, deci nu a trecut sau nu s-a terminat. Memoria pentru el a fost rezervata, dar jurnalul se opreste aici.
+
