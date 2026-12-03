@@ -551,3 +551,4 @@
 - 2026-12-03 08:20 · trecere scurtă: CI 562 în lucru, fără roșu; os-561 citit (q8-v3 77,85 ms); nimic nou de legat; cod neschimbat.
 - 2026-12-03 08:48 · trecere scurtă: CI 562 în lucru, fără roșu; confirmarea os-561 citită (q8-v3 78,08 ms, 39 345 simb/s, aceleași pierderi); nimic nou de legat.
 - 2026-12-03 09:30 · CI 562 verde, Release os-562 (--pas-q8-cap implicit) GATA DE TEST; os-557 citit (--pas-v10-cap-r −0,29 ms, aceleași pierderi); nimic nou de legat; cod neschimbat.
+- 2026-12-03 09:48 · trecere scurtă: al treilea rând os-557 (martorul 105,63 ms) → `--pas-v10-cap-r` −0,35 ms, repetabil; os-562 așteaptă placa; nimic de legat.
