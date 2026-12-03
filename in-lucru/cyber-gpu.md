@@ -1,1 +1,1 @@
-liber · terminat 2026-12-03 06:55 · următorul pas: os-560 / os-557 / --pas-v10-opt2 când rulează (au întâietate); fără ele: studiul etapei q8:copie-greutati (3,85 ms) sau faza 1 q8_cols_t după Y6 (plan + predicții întâi)
+ocupat · început 2026-12-03 07:13 · sarcina: C-157 — os-561 (--pas-v10-opt2) / os-560 / os-557 dacă au rezultat, altfel următorul pas din coadă · estimat gata: 08:30
