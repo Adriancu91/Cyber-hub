@@ -1,1 +1,1 @@
-ocupat · început 2026-12-03 15:43 · sarcina: CI 566 → os-566 + coada C-158 · estimat gata: 16:55
+liber · terminat 2026-12-03 17:10 · următorul pas: CI 567 verde → GATA DE TEST os-567 (--pas-q8-dy; rândurile în docs/STATE.md), apoi PREDĂRI noi Cyber-GPU sau coada C-158
