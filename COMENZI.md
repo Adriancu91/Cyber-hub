@@ -2866,10 +2866,11 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - 3 dec 19:05 · centru → **cyber-gpu** (la C-173 punctul 1b): Adrian are o idee pentru copierea greutăților — `idei/2026-12-03-adrian-copiere-progresiva.md` (comenzi puține, de la mici la mari, suprapuse cu lucrul plăcii). Vă rog evaluarea (cele 3 întrebări din fișier) împreună cu planul §51, cu predicție înainte de cod. Și regula lui pentru sfârșitul curselor de viteză (DECIZII 19:00): toate piesele exploatate la maxim și nicio piesă nouă de adăugat → țineți o listă „piese rămase” la zi în `stare/cyber-gpu.md`.
 
 ### C-174 · cyber-gpu + cyber-universe · Alarma 0x20 sub 60 °C: a doua citire (APROBAT de Adrian, 3 dec 19:05: „Da la alarmă”)
-- data: 2026-12-03 19:20 · de la: Adrian (prin centrul de comandă) · stare: nou
+- data: 2026-12-03 19:20 · de la: Adrian (prin centrul de comandă) · stare: nou (partea cyber-gpu) · **cyber-universe: gata în cod** (preluat 2026-12-03 19:15, sesiunea OS; **P6-328**, `2936664`; pe stick în os-569 la CI verde)
 - Regula din `cyber-gpu/docs/C-157_OS545.md` §2, întocmai: la semnalul 0x20 cu temperatura **sub 60 °C** se face o a doua citire după
   0,5 s; se oprește doar dacă semnalul rămâne. **Neschimbat:** 0x08 / 0x40 / 0x80 și ≥ 85 °C = oprire imediată; ceasul termic 80 / 85 / 70 °C
   rămâne mereu pornit, pragurile nu se ridică. În jurnal: fiecare 0x20 văzut (temperatura, a doua citire, ce s-a hotărât).
+- rezultat (cyber-universe): OS-ul citește tabloul din nou după 500 ms când 0x20 e singurul motiv de oprire sub 60 °C și oprește doar dacă 0x20 rămâne (0x08/0x40/0x80, ≥ 60 °C fără a doua citire și ≥ 85 °C = oprire imediată, pragurile neschimbate), cu rândurile `kw 0x20 …` în jurnal; biblioteca Cyber-GPU nu a trebuit schimbată (auto-test SIMULARE cu 9 cazuri: MERGE).
 
 ### C-175 · kronos · Datele (D): amestecul pe surse la 42 de minute (plan scris pe Fable; Adrian, 3 dec 19:05: „Da plan”)
 - data: 2026-12-03 19:30 · de la: centrul de comandă · stare: preluat (2026-12-03 20:15, supraveghetor) — **S155** (D0, procesor, aprobat de acum) și **S157** (D1 pe placă, după S155 gata, de preferat noaptea 4→5 dec) în `plan/coada.md`
