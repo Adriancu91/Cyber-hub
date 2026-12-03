@@ -201,3 +201,14 @@ Jurnalul nu da cifre de temperatura, viteza sau pierderi.
 
 **Abateri:** nicio eroare si niciun avertisment in jurnal. Singura neregula este o scurta pauza de aproximativ 0,3 secunde in scrierile GPU (intre 1900.99 si 1901.33).
 
+2026-12-03 10:02 tura 21
+**Nimic nu ruleaza acum:** nu e nicio lucrare in /usb/lucrari. Calculatorul e pornit de aproximativ 42 de minute.
+
+**Memoria:** libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB. Zona de lucru (heap) e ocupata in proportie de 69%: 622.082 din 895.096 KiB.
+
+**Reteaua:** conectata la 100 Mb/s, full duplex, cu adresa 192.168.0.151. Pana acum s-au trimis 3.490 de pachete si s-au primit 5.310.
+
+**Lipsesc din date:** pasii, viteza, pierderile si temperatura, pentru ca nu ruleaza niciun antrenament si temperatura nu e raportata.
+
+**Abateri:** niciuna. Nu sunt randuri noi in jurnal, deci nici erori, avertismente sau teste neterminate.
+
