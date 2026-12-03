@@ -110,3 +110,19 @@ Pasi de antrenare, viteza, pierderi si temperatura nu sunt raportate, pentru ca 
 - Firul 5 a fost oprit fortat (codul -9).
 - O scriere pe stick-ul USB a durat 831 ms, fata de 3,9 ms in medie.
 
+2026-12-03 08:13 tura 1
+**Ce ruleaza:** calculatorul tocmai a pornit (de 2,6 secunde). Nu ruleaza nicio lucrare (antrenare sau test), deci nu exista pasi, viteza sau pierderi de raportat. Temperatura nu apare in date.
+
+**Memoria:** libera aproximativ 130 GB, folosita doar ~35 MB.
+
+**Dispozitive:** discul NVMe SK hynix 512 GB, stick-ul USB de 30 GB (montat cu scriere permisa), tastatura si mouse-ul functioneaza. Internetul merge prin cablu la 100 Mb/s, cu adresa 192.168.0.151, iar routerul raspunde.
+
+**De urmarit:** placa de retea a raportat la pornire ca un semnal de initializare („LAN_INIT_DONE”) nu a venit, si pasii ei sunt testati doar pe model, nu pe acest calculator. Totusi, conexiunea functioneaza. Cititorul de carduri este gol, ceea ce nu e o eroare.
+
+2026-12-03 08:24 tura 6
+**Acum nu ruleaza nimic.** Calculatorul e pornit de aproximativ 10-11 minute, iar in dosarul de lucrari nu e nicio lucrare.
+- **Memorie:** libera aproximativ 127 GB, folosita aproximativ 1 GB. Zona interna de lucru (heap) e plina in proportie de 97% (622146 din 641124 KiB).
+- **Retea:** conectata la 100 Mb/s, adresa 192.168.0.151. Au fost trimise 476 de pachete si primite 835.
+- **Lipsesc din date:** pasi, viteza, pierderi si temperatura.
+- **Jurnal:** niciun rand nou, deci nicio eroare sau avertisment.
+
