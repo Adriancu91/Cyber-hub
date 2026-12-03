@@ -98,3 +98,15 @@ Pasi de antrenare, viteza, pierderi si temperatura nu sunt raportate, pentru ca 
 **Pasi, viteza, pierderi, temperatura:** nu exista date, pentru ca nu ruleaza nimic.
 **Abateri:** niciuna. Nu sunt erori, avertismente sau teste neterminate, iar in jurnal nu au aparut randuri noi.
 
+2026-12-03 08:00 tura 1
+**Acum nu ruleaza nicio lucrare.** Calculatorul e pornit de circa 45 de minute, iar reteaua merge (100 Mb/s).
+
+**Testul placii video (C-54) s-a terminat cu bine:** toti cei 17 pasi au trecut, cu 5150 de scrieri. Protectia a blocat 11 scrieri in afara zonei permise, toate la pasul „i8e-golden”. Raportul e in /usb/raport/gpu-jurnal-395.txt.
+
+**Memoria:** sunt libere circa 127 GiB si folosite circa 1 GiB. Jurnalul nu arata pasi de antrenare, viteza, pierderi sau temperatura.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat cu codul 1.
+- Firul 5 a fost oprit fortat (codul -9).
+- O scriere pe stick-ul USB a durat 831 ms, fata de 3,9 ms in medie.
+
