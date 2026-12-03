@@ -6,3 +6,5 @@
 - Raport: `cyberspace/docs/rapoarte/2026-12-02_2009_S151_comb_t45.md`.
 
 ## Confirmarea (sămânța 1164, 3 dec 23:29–00:49): **română 1,5157, `examen_bpb` 0,5191** → ambele sub țintă → **R ≈ 1,33 CONFIRMAT** (ținta în 45 min în loc de 60). 1675 teste trec la reluare.
+
+## S154 — comb-42 (3 dec 02:42): română 1,5297 ≤ 1,5343 → candidat **R ≈ 1,43**; confirmarea (sămânța 1164) pornită 04:28.
