@@ -1,1 +1,1 @@
-liber · terminat 2026-12-03 06:56 · următorul pas: rezultatele os-557 / os-560 / os-561; PREDĂRI noi Cyber-GPU
+ocupat · început 2026-12-03 07:14 · sarcina: P6-319 --pas-q8-cap implicit sub --pas-q8 (PREDARE Cyber-GPU 6d10368) · estimat gata: 08:15
