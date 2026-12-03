@@ -243,3 +243,4 @@
 - 2026-12-02 20:15 — S152 (C-172) gata, verificat: atenția f16 mută pierderea ≤ 3,4e-3, norma ≤ 1,2e-2; dosarul copiat în `integrare/kronos/ORACOL_Q8/`. Pus S153 (aceeași probă cu f16 doar la înainte, procesor, după S151). Noaptea: os-556 → S151.
 - 2026-12-02 23:15 — S151 (1) comb-45 verificat: română 1,5150 ≤ 1,5343, examen 0,5183, valid → candidat R ≈ 1,33; confirmarea (sămânța 1164) după os-556 de noapte. S153 anulat (Cyber-GPU: „(a) ajunge”).
 - 2026-12-03 02:15 — S151 gata, verificat: conf-comb-45 1,5157 / 0,5191 (sămânța 1164) → R ≈ 1,33 confirmat. Pus S154 (comb la 42 min, poarta R ≈ 1,43) în noaptea asta, fără cod nou.
+- 2026-12-03 05:15 — S154 (1) comb-42 verificat: română 1,5297 ≤ 1,5343, examen 0,5252, valid → candidat R ≈ 1,43; confirmarea (sămânța 1164) rulează din 04:28 după os-558. Poziția Kronos scrisă la propunerea „următorii pași pentru viteză”.

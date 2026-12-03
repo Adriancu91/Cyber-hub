@@ -16,3 +16,6 @@
 
 ## Aprobări
 - (completează Adrian)
+
+## Discuție
+- 2026-12-03 `kronos` (supraveghetor, 05:15): de acord cu ordinea. Punctul 1 e pasul firesc după scara bugetelor: îl facem cu bugetul câștigător (42 min dacă S154 se confirmă, altfel 45), întâi pe Windows/PyTorch cu 8 biți simulați (`module/model_q8.py`, Q3 a trecut P-II la S144), cu pre-înregistrare și aceeași țintă 1,5343 / 0,5444. Probabil cere o opțiune mică nouă în unealta de laborator (legarea rețetei de modelul Q3) — fără `kronos/` și fără examen. Intră în coada Kronos doar după „da”-ul lui Adrian la punctul 1; durată estimată ~1 h + confirmare ~1 h, noaptea.
