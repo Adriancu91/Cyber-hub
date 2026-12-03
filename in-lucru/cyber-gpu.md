@@ -1,1 +1,1 @@
-ocupat · început 2026-12-03 07:13 · sarcina: C-157 — os-561 (--pas-v10-opt2) / os-560 / os-557 dacă au rezultat, altfel următorul pas din coadă · estimat gata: 08:30
+liber · terminat 2026-12-03 09:52 · următorul pas: os-557 / --pas-v10-opt2 / --pas-q8-rcm când rulează (au întâietate); fără ele: S5-A doar dacă S5-B câștigă ≥ 0,3 ms, altfel mm_s8_v9n_nt_rs / q8_rows pe activări (plan + predicții întâi)
