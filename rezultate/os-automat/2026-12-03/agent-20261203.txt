@@ -79,3 +79,15 @@ Cititorul de carduri nu are card, așa că a fost sărit (nu e o eroare). Agentu
 
 **Memorie si retea:** sunt libere circa 126 GiB, iar folosit e circa 1,2 GiB (zona de lucru e plina in proportie de 69%). Reteaua e conectata la 100 Mb/s. Temperatura nu apare in date.
 
+2026-12-03 07:46 tura 16
+**Acum:** nu ruleaza nicio lucrare de antrenare. Calculatorul e pornit de aproximativ 31 de minute si face doar teste de pornire a placii video (GPU).
+
+**Placa video:** au reusit pasii de incarcare a programului intern (I6/I7), pornirea procesorului placii (GSP) si citirea jurnalelor ei.
+
+**Abatere:** imediat dupa acesti pasi, placa a raportat o eroare interna de tip **ASSERT** (o verificare care a picat in programul placii). Linia exacta nu e cunoscuta (apare 0). Pornirea placii video nu poate fi considerata reusita inca.
+
+**Memorie:** libera aproximativ 126 GB, folosita aproximativ 1,2 GB.
+**Retea:** conectata la 100 Mb/s, fara probleme.
+
+Pasi de antrenare, viteza, pierderi si temperatura nu sunt raportate, pentru ca nu ruleaza nicio lucrare.
+
