@@ -1,1 +1,1 @@
-ocupat · început 2026-12-03 03:44 · sarcina: trecere scurtă C-158 — CI 560 (os-560), rezultate noi · estimat gata: 03:55
+liber · terminat 2026-12-03 03:48 · următorul pas: CI 560 verde → GATA DE TEST os-560 (--pas-q8-v3); rezultatele os-557 / os-558
