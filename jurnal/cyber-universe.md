@@ -541,3 +541,4 @@
 - 2026-12-03 01:16 · trecere scurtă: nimic nou de legat; os-557 / os-558 așteaptă placa; CI verde.
 - 2026-12-03 01:42 · trecere scurtă: nimic nou de legat; os-557 / os-558 așteaptă placa; CI verde.
 - 2026-12-03 02:44 · PREDAREA Cyber-GPU C-169 S2c legată (P6-317 `--pas-q8-v3`, programul `q8_cols_t_v3`); CI 560 → os-560.
+- 2026-12-03 03:18 · trecere scurtă: CI 560 (os-560, --pas-q8-v3) în lucru, nimic nou de legat; cod neschimbat.
