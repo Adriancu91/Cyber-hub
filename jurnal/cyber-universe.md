@@ -544,3 +544,4 @@
 - 2026-12-03 03:18 · trecere scurtă: CI 560 (os-560, --pas-q8-v3) în lucru, nimic nou de legat; cod neschimbat.
 - 2026-12-03 03:48 · trecere scurtă: CI 560 (os-560) încă în lucru, fără roșu; jurnalele 385–387 = os-556 deja citit; cod neschimbat.
 - 2026-12-03 04:24 · CI 560 verde → os-560 GATA DE TEST (--pas-q8-v3); os-558 citit: --pas-q8-cap 81,13 ms (−2,87 ms, aceleași pierderi); cod neschimbat.
+- 2026-12-03 05:25 · PREDAREA Cyber-GPU 4f764a4 legată (P6-318, --pas-v10-opt2 = opt_step_h16_v2); teste TREC; CI 561 → os-561.
