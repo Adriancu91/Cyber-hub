@@ -272,3 +272,4 @@ Adrian a răspuns „Da” la mesajul centrului care cerea „da / nu” la H1, 
 - 2026-12-02 12:48 · Adrian: „Da” la propunerea Cyber-GPU — oracolul Q3 refăcut cu atenția rotunjită la f16 (C-172).
 - 2026-12-03 13:20 · Adrian: antrenarea cap-coadă (punctul 1 din idei/2026-12-03-centru-urmatorii-pasi-viteza.md) se face abia când nu mai avem loc de câștiguri de viteză și performanță. Până atunci prioritatea = viteza pe placă și rețeta.
 - 2026-12-03 13:21 · Adrian: „Da la toate” pentru punctele 2–7 (câștiguri sigure, atenția proprie, înregistratorul de pas, reglorul automat) → C-173.
+- 2026-12-03 19:00 · Adrian: regula pentru „nu mai e loc de câștig” = doar când suntem siguri că am exploatat toate piesele la maxim ȘI nu mai avem piese noi de adăugat (abia atunci antrenarea cap-coadă). Placa video mică de rezervă: află 4 dec dimineața dacă o primim. Idee proprie pentru copierea greutăților → `idei/2026-12-03-adrian-copiere-progresiva.md`.
