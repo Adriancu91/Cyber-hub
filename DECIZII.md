@@ -270,3 +270,4 @@ Adrian a răspuns „Da” la mesajul centrului care cerea „da / nu” la H1, 
 - 2026-12-01 10:38–10:39 — Adrian: „Anunță-mă când să te pun pe Fable” → „Continuă, ești pe Fable 5.2 high”: centrul reface pe Fable drumul rețetei după R0 picat → C-171 „scara bugetelor” (în cadrul C-170 p.3–4, deja aprobat; nimic în `kronos/`, examenul neschimbat).
 
 - 2026-12-02 12:48 · Adrian: „Da” la propunerea Cyber-GPU — oracolul Q3 refăcut cu atenția rotunjită la f16 (C-172).
+- 2026-12-03 13:20 · Adrian: antrenarea cap-coadă (punctul 1 din idei/2026-12-03-centru-urmatorii-pasi-viteza.md) se face abia când nu mai avem loc de câștiguri de viteză și performanță. Până atunci prioritatea = viteza pe placă și rețeta.
