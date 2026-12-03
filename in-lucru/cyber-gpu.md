@@ -1,1 +1,1 @@
-liber · terminat 2026-12-03 14:30 · următorul pas: --pas-q8-rcm / --pas-v10-cap-r3 / --pas-q8-dy când rulează (au întâietate); fără ele: S6-B doar după D5, altfel mm_s8_v9n_nt_rs (plan + predicții întâi)
+ocupat · început 2026-12-03 15:12 · sarcina: C-157 coada (rezultate noi de pe placă dacă există, altfel pasul următor C-169) · estimat gata: 16:40
