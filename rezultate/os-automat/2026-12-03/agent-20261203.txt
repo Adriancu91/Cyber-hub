@@ -347,3 +347,14 @@ In jurnal nu au aparut randuri noi, deci nu sunt erori, avertismente sau teste n
 **Pasi, viteza, pierderi, temperatura:** nu exista date, pentru ca nu ruleaza nicio lucrare. Temperatura nu apare in starea primita.
 **Abateri:** in jurnal nu e niciun rand nou, deci nicio eroare sau avertisment. Singurul lucru de urmarit e zona de lucru interna, care e aproape plina.
 
+2026-12-03 19:05 tura 11
+**Acum:** testul mic de antrenare pe placa video (antrenare-mini) s-a terminat cu bine: 10 pasi, verdict trecut. Nu ruleaza nicio lucrare din lista. Calculatorul e pornit de aproximativ 21 de minute.
+
+**Viteza:** un pas dureaza pe placa aproximativ 3,6 ms, iar intreg aproximativ 4,3 ms. Cea mai mare parte e asteptarea dupa placa. Se proceseaza aproximativ 17.700 simboluri pe secunda.
+
+**Precizie:** rezultatele se potrivesc cu calculul de referinta. Pierderea difera cu cel mult 0,0000001, iar greutatile cu cel mult 0,0000088.
+
+**Memoria:** aproximativ 1,2 GiB folositi, aproximativ 126 GiB liberi. Reteaua e conectata la 100 Mb/s. Temperatura nu apare in date.
+
+**Abatere:** testul mare (antrenare-513, 6 secvente pe pas) are verdict 0, adica nu e trecut sau nu s-a terminat inca. Memoria pentru el a fost rezervata cu succes la inceput.
+
