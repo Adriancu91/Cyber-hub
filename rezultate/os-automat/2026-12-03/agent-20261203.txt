@@ -244,3 +244,10 @@ Nu am date despre pași, viteză, pierderi sau temperatură, pentru că nu rulea
 **Memorie:** libera aproximativ 129.500 MiB, folosita circa 1,2 GiB. Temperatura nu apare in date. Reteaua e conectata la 100 Mb/s.
 **Abatere:** testul mare (antrenare-513, 6 secvente pe pas) are verdictul 0, adica nu a trecut sau nu s-a terminat inca. Memoria pentru el a fost totusi rezervata.
 
+2026-12-03 10:56 tura 16
+- **Ce ruleaza:** nicio lucrare pornita (lista din /usb/lucrari e goala). Calculatorul merge de aproximativ 32 de minute.
+- **Jurnal:** placa video (GPU) scrie mereu aceleasi 3 setari, cu o valoare care creste treptat. Fiecare scriere a fost acceptata. Sunt doar mesaje informative, fara erori sau avertismente.
+- **Memorie:** ocupat aproximativ 1,2 GB, liber aproximativ 126 GB.
+- **Retea:** conectata la 100 Mb/s, adresa 192.168.0.151. Pachete: 3132 trimise, 4641 primite.
+- **Lipsesc din date:** pasi, viteza, pierderi si temperatura, pentru ca nu ruleaza nicio lucrare.
+
