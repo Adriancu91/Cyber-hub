@@ -68,3 +68,14 @@ Cititorul de carduri nu are card, așa că a fost sărit (nu e o eroare). Agentu
 **Lipsesc:** nu sunt raportate pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza nicio lucrare.
 **Abateri:** in jurnal nu e niciun rand nou, deci nicio eroare sau avertisment. Singurul lucru de urmarit e heap-ul aproape plin.
 
+2026-12-03 07:35 tura 11
+**Ce ruleaza:** calculatorul e pornit de circa 21 de minute. Nu e nicio lucrare in coada. Placa video a rulat testele de antrenare „mini” si „513”.
+
+**Testul mini a trecut (verdict 1):** 10 pasi terminati. Un pas dureaza circa 3,6 ms pe placa si circa 4,3 ms in total. Viteza e de aproximativ 17.700 simboluri pe secunda. Cea mai mare parte din timp (circa 3,6 ms) se duce pe asteptarea ultimului rezultat de la placa.
+
+**Precizie fata de calculul de referinta:** pierderea difera cu cel mult 0,0000001. Greutatile difera cu cel mult 0,0000088, iar norma cu 0,0000006, deci diferentele sunt foarte mici. Nu s-a scris nimic pe stick.
+
+**Abatere:** testul antrenare-513 are verdict 0, adica nu a trecut. A folosit loturi de 6 secvente pe pas, iar memoria necesara a fost rezervata de la inceput.
+
+**Memorie si retea:** sunt libere circa 126 GiB, iar folosit e circa 1,2 GiB (zona de lucru e plina in proportie de 69%). Reteaua e conectata la 100 Mb/s. Temperatura nu apare in date.
+
