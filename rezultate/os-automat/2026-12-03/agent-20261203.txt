@@ -133,3 +133,14 @@ Pasi de antrenare, viteza, pierderi si temperatura nu sunt raportate, pentru ca 
 - **Memorie:** libere ~126 GiB, folosite ~1,2 GiB. Zona de lucru e plina 63% (553 din 874 MiB). Temperatura nu apare in date.
 - **Abatere:** testul mare (antrenare-513, 6 secvente pe pas) are verdict 0, deci nu a trecut sau nu s-a terminat. Memoria pentru el a fost rezervata, dar jurnalul se opreste aici.
 
+2026-12-03 08:46 tura 16
+**Ce ruleaza:** nicio lucrare pornita (lista din /usb/lucrari e goala). Calculatorul e pornit de circa 31,6 minute.
+
+**Placa video:** jurnalul arata doar scrieri repetate in trei registri (0x840114, 0x840118, 0x84011c), aproximativ 10 pe secunda. Un contor creste constant, de la 0x4700 la 0x5A00 in circa 2 secunde.
+
+**Cifre:** nu exista date despre pasi, viteza, pierderi sau temperatura. Memorie: libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB (heap 12 MiB din 874 MiB).
+
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151. Pachete trimise 2992, primite 3947.
+
+**Abateri:** nicio eroare si niciun avertisment; toate randurile sunt informative.
+
