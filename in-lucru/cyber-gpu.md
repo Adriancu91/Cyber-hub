@@ -1,1 +1,1 @@
-liber · terminat 2026-12-03 17:21 · următorul pas: comparațiile --pas-q8-rcm / --pas-v10-cap-r3 / --pas-q8-dy / --pas-q8-pf când rulează (au întâietate); fără ele: C-173 (1b) greutățile ținute gata aranjate pe 8 biți (plan + predicții întâi)
+ocupat · început 2026-12-03 18:13 · sarcina: comparația --pas-q8-rcm (os-563, ciclu-auto 1754/1810) · estimat gata: 19:30
