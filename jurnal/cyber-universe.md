@@ -560,3 +560,4 @@
 - 2026-12-03 17:10 · CI 566 verde → os-566 GATA DE TEST (q8_rows_cm, -opt2 implicit, xent_r3; rândurile în stare); PREDAREA Cyber-GPU `502ee0d` (C-169 S6) legată: P6-326 `--pas-q8-dy` → CI 567 → os-567.
 - 2026-12-03 17:16 · trecere scurtă: CI 567 (P6-326) în coadă → os-567 la verde; nimic nou de legat.
 - 2026-12-03 18:50 · CI 567 verde → os-567 GATA DE TEST (`--pas-q8-dy`); PREDAREA Cyber-GPU `34e9463` (C-169 S7) legată: P6-327 `--pas-q8-pf` → CI 568 → os-568.
+- 2026-12-03 18:46 · trecere scurtă: CI 568 (P6-327 `--pas-q8-pf`) în coadă → os-568 la verde; nicio PREDARE nouă, nicio comandă nouă.

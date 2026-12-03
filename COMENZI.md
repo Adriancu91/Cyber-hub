@@ -2121,6 +2121,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-03 18:46 — trecere scurtă: CI 568 (P6-327 `--pas-q8-pf`) în coadă → os-568 la verde; nicio PREDARE nouă de legat.
 - rezultat: 2026-12-03 17:16 — trecere scurtă: CI 567 (P6-326 `--pas-q8-dy`) în coadă → os-567 la verde; os-566 GATA DE TEST; nicio PREDARE nouă de legat.
 - rezultat: 2026-12-03 15:22 — CI 565 pierdut doar la timp (toate testele trecute) → **P6-325**: CI pe 40 de părți, tabelul duratelor refăcut; CI 566 în lucru → os-566 (`q8_rows_cm`, `-opt2` implicit, `xent_r3`, pe rânduri separate).
 - rezultat: 2026-12-03 13:50 — CI 564 picat doar la timp (mașini CI ~2,2× mai lente) → fără os-564; P6-323 (`xent_r3`) în `main`, CI 565 în lucru → os-565 (cu `q8_rows_cm` și `xent_r3`, pe rânduri separate); C-173 preluată (P6-324, plan).
