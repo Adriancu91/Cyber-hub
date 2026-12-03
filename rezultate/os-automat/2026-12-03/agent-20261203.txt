@@ -485,3 +485,16 @@ Rețeaua e conectată la 100 Mb/s, cu adresa 192.168.0.151. Până acum s-au tri
 Temperatura nu apare în date.
 Jurnalul nu are rânduri noi: nicio eroare, niciun avertisment și niciun test neterminat.
 
+2026-12-03 21:26 tura 1
+**Acum:** nu ruleaza nicio lucrare (folderul de lucrari e gol). Calculatorul e pornit de circa 46 de minute, iar reteaua merge (100 Mb/s).
+
+**Testul placii video (lantul C-54) s-a terminat cu bine:** toti cei 17 pasi au trecut, cu 5150 de scrieri. Placa are 8192 MiB memorie video. Jurnalul complet e in /usb/raport/gpu-jurnal-423.txt.
+
+**Memoria:** libera 129699 MiB, folosita aproximativ 1065 MiB. Jurnalul nu da temperatura, pasi, viteza sau pierderi, pentru ca nu ruleaza niciun antrenament.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat, cu codul 1.
+- Firul 5 a fost oprit fortat (cod -9).
+- Sistemul a refuzat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Lantul a trecut totusi.
+- O scriere pe stick-ul USB a durat 815,6 ms, fata de 4 ms in medie.
+
