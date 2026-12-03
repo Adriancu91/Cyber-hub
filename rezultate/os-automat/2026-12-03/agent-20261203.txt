@@ -238,3 +238,9 @@ Rețea: conectată la 100 Mb/s, adresa 192.168.0.151. 529 de pachete trimise și
 Nu am date despre pași, viteză, pierderi sau temperatură, pentru că nu rulează niciun antrenament.
 În jurnal nu au apărut rânduri noi, deci nu există erori, avertismente sau teste neterminate.
 
+2026-12-03 10:45 tura 11
+**Ce ruleaza:** calculatorul e pornit de aproximativ 21 de minute. Pe placa video a rulat testul mic de antrenare (antrenare-mini) si a trecut (verdict 1). Nu e nicio lucrare in coada din /usb/lucrari.
+**Cifre:** 10 pasi terminati pe placa. Un pas dureaza pe placa cam 3,6 ms, iar intreg cam 4,3 ms. Viteza este de circa 17.700 simboluri pe secunda. Pierderea difera de calculul de referinta cu cel mult 0,0000001, iar greutatile cu cel mult 0,0000088, deci practic la fel.
+**Memorie:** libera aproximativ 129.500 MiB, folosita circa 1,2 GiB. Temperatura nu apare in date. Reteaua e conectata la 100 Mb/s.
+**Abatere:** testul mare (antrenare-513, 6 secvente pe pas) are verdictul 0, adica nu a trecut sau nu s-a terminat inca. Memoria pentru el a fost totusi rezervata.
+
