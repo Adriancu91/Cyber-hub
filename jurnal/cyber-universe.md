@@ -555,3 +555,4 @@
 - 2026-12-03 11:27 · P6-320 în main: `-v3` implicit sub `--pas-q8`, `-cap-r` implicit sub `--pas-v10`, opțiunea `--pas-q8-rcm` (`q8_rows_cm`, nerulat); CI 563 pornit → os-563 la verde.
 - 2026-12-03 12:35 · CI 563 picat doar la limita de timp (mediu); P6-321 (cifrele pașilor la oprirea termică, propunerea Cyber-GPU) + P6-322 (`--pas-v10-opt2` implicit, PREDARE `ace3000`) în main; CI 564 pornit → os-564 (cu `q8_rows_cm`).
 - 2026-12-03 13:23 · P6-323 legat pe wip (PREDARE Cyber-GPU `7f03562`: `--pas-v10-cap-r3` = `xent_r3`, 79 registre, nerulat); teste locale TREC; CI 564 încă rulează (lent) → os-564, apoi P6-323 în main → os-565.
+- 2026-12-03 13:50 · CI 564 picat doar la limita de timp (mașini CI ~2,2× mai lente); P6-323 (`xent_r3`) în main → CI 565 → os-565; C-173 preluată: P6-324, plafonul înregistratorului de pas (≤ 3,7 ms la 8 biți) + propunere către Cyber-GPU.

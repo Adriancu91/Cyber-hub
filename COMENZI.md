@@ -2118,6 +2118,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-03 13:50 — CI 564 picat doar la timp (mașini CI ~2,2× mai lente) → fără os-564; P6-323 (`xent_r3`) în `main`, CI 565 în lucru → os-565 (cu `q8_rows_cm` și `xent_r3`, pe rânduri separate); C-173 preluată (P6-324, plan).
 - rezultat: 2026-12-03 12:35 — CI 563 picat doar la timp (mediu) → fără os-563; **P6-321** (cifrele pașilor la oprirea termică) + **P6-322** (`--pas-v10-opt2` implicit, PREDARE `ace3000`) în `main`, CI 564 în lucru → os-564 (cu P6-320).
 - rezultat: 2026-12-03 09:48 — trecere scurtă: al treilea rând os-557 citit → `--pas-v10-cap-r` −0,35 ms cu martori de ambele părți (aceleași numere); os-562 așteaptă placa; nicio PREDARE nouă de legat.
 - rezultat: 2026-12-03 08:48 — trecere scurtă: CI 562 (P6-319) rulează → os-562 la verde; confirmarea os-561 citită (`--pas-q8-v3` 39 345 simb/s, repetabil); nicio PREDARE nouă de legat.
@@ -2846,7 +2847,7 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 
 ### C-173 · cyber-gpu + cyber-universe · Câștigurile de viteză rămase (APROBAT de Adrian, 3 dec 13:21: „Da la toate”)
 - data: 2026-12-03 13:22 · de la: Adrian (prin centrul de comandă) — `idei/2026-12-03-centru-urmatorii-pasi-viteza.md` punctele 2–7.
-- stare: nou
+- stare: preluat (2026-12-03 13:45 RO, sesiunea OS) — partea cyber-universe: P6-324 (planul: 1a / 1b / 2 se leagă la PREDĂRILE Cyber-GPU; 3a înregistratorul — plafon ≤ 3,7 ms la `--pas-q8`, întâi proba golului dintre lansări, propunerea `idei/2026-12-03-cyber-universe-c173-inregistrator.md`; 3b reglorul — din cursa de noapte, tabel pe stick).
 - Context: pasul pe 8 biți 77,9 ms = 39 4xx simb/s (> Windows 39 115, trei porniri). Antrenarea cap-coadă se face abia când câștigurile se epuizează (decizia Adrian 13:20).
 1. **Câștiguri sigure (în ordine):** (a) lipirea comenzilor mici (~830 lansări pe pas; continuarea a ce ați început: `xent_r`, `q8_rows_cm`); (b) greutățile ținute gata aranjate pentru 8 biți (fără copiere la fiecare pas, cât permite memoria).
 2. **Programul propriu pentru atenție** (cel mai mare câștig rămas) — planul întâi în `cyber-gpu/docs/`, cu predicții, apoi pe placă.
