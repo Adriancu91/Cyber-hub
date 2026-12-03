@@ -558,3 +558,4 @@
 - 2026-12-03 13:50 · CI 564 picat doar la limita de timp (mașini CI ~2,2× mai lente); P6-323 (`xent_r3`) în main → CI 565 → os-565; C-173 preluată: P6-324, plafonul înregistratorului de pas (≤ 3,7 ms la 8 biți) + propunere către Cyber-GPU.
 - 2026-12-03 15:22 · CI 565 pierdut doar la timp (teste-28 trecut, oprit la salvarea memoriei-tampon); P6-325: CI pe 40 de părți + tabelul duratelor refăcut → CI 566 → os-566.
 - 2026-12-03 17:10 · CI 566 verde → os-566 GATA DE TEST (q8_rows_cm, -opt2 implicit, xent_r3; rândurile în stare); PREDAREA Cyber-GPU `502ee0d` (C-169 S6) legată: P6-326 `--pas-q8-dy` → CI 567 → os-567.
+- 2026-12-03 17:16 · trecere scurtă: CI 567 (P6-326) în coadă → os-567 la verde; nimic nou de legat.
