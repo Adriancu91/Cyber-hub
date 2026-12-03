@@ -553,4 +553,4 @@
 - 2026-12-03 09:30 · CI 562 verde, Release os-562 (--pas-q8-cap implicit) GATA DE TEST; os-557 citit (--pas-v10-cap-r −0,29 ms, aceleași pierderi); nimic nou de legat; cod neschimbat.
 - 2026-12-03 09:48 · trecere scurtă: al treilea rând os-557 (martorul 105,63 ms) → `--pas-v10-cap-r` −0,35 ms, repetabil; os-562 așteaptă placa; nimic de legat.
 - 2026-12-03 11:27 · P6-320 în main: `-v3` implicit sub `--pas-q8`, `-cap-r` implicit sub `--pas-v10`, opțiunea `--pas-q8-rcm` (`q8_rows_cm`, nerulat); CI 563 pornit → os-563 la verde.
-- 2026-12-03 12:55 · CI 563 picat doar la limita de timp (mediu); P6-321 (cifrele pașilor la oprirea termică, propunerea Cyber-GPU) + P6-322 (`--pas-v10-opt2` implicit, PREDARE `ace3000`) în main; CI 564 pornit → os-564 (cu `q8_rows_cm`).
+- 2026-12-03 12:35 · CI 563 picat doar la limita de timp (mediu); P6-321 (cifrele pașilor la oprirea termică, propunerea Cyber-GPU) + P6-322 (`--pas-v10-opt2` implicit, PREDARE `ace3000`) în main; CI 564 pornit → os-564 (cu `q8_rows_cm`).

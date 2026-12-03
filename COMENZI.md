@@ -2118,7 +2118,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
-- rezultat: 2026-12-03 12:55 — CI 563 picat doar la timp (mediu) → fără os-563; **P6-321** (cifrele pașilor la oprirea termică) + **P6-322** (`--pas-v10-opt2` implicit, PREDARE `ace3000`) în `main`, CI 564 în lucru → os-564 (cu P6-320).
+- rezultat: 2026-12-03 12:35 — CI 563 picat doar la timp (mediu) → fără os-563; **P6-321** (cifrele pașilor la oprirea termică) + **P6-322** (`--pas-v10-opt2` implicit, PREDARE `ace3000`) în `main`, CI 564 în lucru → os-564 (cu P6-320).
 - rezultat: 2026-12-03 09:48 — trecere scurtă: al treilea rând os-557 citit → `--pas-v10-cap-r` −0,35 ms cu martori de ambele părți (aceleași numere); os-562 așteaptă placa; nicio PREDARE nouă de legat.
 - rezultat: 2026-12-03 08:48 — trecere scurtă: CI 562 (P6-319) rulează → os-562 la verde; confirmarea os-561 citită (`--pas-q8-v3` 39 345 simb/s, repetabil); nicio PREDARE nouă de legat.
 - rezultat: 2026-12-03 08:20 — trecere scurtă: CI 562 (P6-319) rulează → os-562 la verde; os-561 citit (`--pas-q8-v3` 39 461 simb/s); nicio PREDARE nouă de legat.
