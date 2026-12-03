@@ -1,1 +1,1 @@
-ocupat · început 2026-12-03 21:14 · sarcina: C-157 p2 — comparațiile --pas-v10-cap-r3 (os-566, 1859/1915/1931) și --pas-q8-dy (os-567, 1959/2015/2031) · estimat gata: 23:00
+liber · terminat 2026-12-03 21:23 · următorul pas: --pas-q8-wq când rulează (are întâietate); fără el C-173 (2) treapta A1: attn_back_tile0_tc_v5 (NAK refăcut în cloud, SIMULARE, nota pentru OS)
