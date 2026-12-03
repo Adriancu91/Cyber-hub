@@ -1,1 +1,1 @@
-ocupat · început 2026-12-03 05:12 · sarcina: C-157 p.2 comparația os-558 (--pas-q8-cap, P1/P2) · estimat gata: 06:15
+liber · terminat 2026-12-03 06:55 · următorul pas: os-560 / os-557 / --pas-v10-opt2 când rulează (au întâietate); fără ele: studiul etapei q8:copie-greutati (3,85 ms) sau faza 1 q8_cols_t după Y6 (plan + predicții întâi)
