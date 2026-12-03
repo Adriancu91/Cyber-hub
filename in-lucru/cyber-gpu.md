@@ -1,1 +1,1 @@
-ocupat · început 2026-12-03 15:12 · sarcina: C-157 coada (rezultate noi de pe placă dacă există, altfel pasul următor C-169) · estimat gata: 16:40
+liber · terminat 2026-12-03 17:21 · următorul pas: comparațiile --pas-q8-rcm / --pas-v10-cap-r3 / --pas-q8-dy / --pas-q8-pf când rulează (au întâietate); fără ele: C-173 (1b) greutățile ținute gata aranjate pe 8 biți (plan + predicții întâi)
