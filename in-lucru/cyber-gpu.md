@@ -1,1 +1,1 @@
-ocupat · început 2026-12-03 02:13 · sarcina: C-157 coada — F3d v2: tabelul pe blocuri pentru opt_step_h16 (plan + predicții întâi), sau comparația --pas-q8-v3 dacă apare · estimat gata: 03:30
+liber · terminat 2026-12-03 04:30 · următorul pas: comparația os-558 (--pas-q8-cap, P1/P2) — rulat, are întâietate; apoi os-560 / os-557 / --pas-v10-opt2 când rulează; fără ele: faza 1 q8_cols_t sau F3e pe 8 biți (plan + predicții întâi)
