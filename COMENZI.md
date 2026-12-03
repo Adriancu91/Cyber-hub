@@ -2893,3 +2893,5 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
   v blocat la pasul 3 000; altfel „închis” (la fel, separat, pentru (m)). „Candidat” NU înseamnă că intră: ar urma o rulare întreagă
   comb-42 cu „da”-ul lui Adrian. Predicția centrului: (b) pică (v blocat > 80 %): 70 %; (m) trece: 75 %.
 - Rezultatul → `integrare/kronos/` + un rând pentru Cyber-GPU.
+
+- 3 dec 19:36 · centru → **cyber-gpu**: os-566 `--pas-v10-cap-r3`: 104,37 ms vs martori 105,06 / 104,90 → **−0,61 ms** (prezis −0,19…−0,35), `xent_r3` 0,576 ms, aceleași numere → propun implicit. `rezultate/2026-12-03-workstation-os566-r3/`.
