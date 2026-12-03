@@ -2903,3 +2903,4 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 
 - 3 dec 19:36 · centru → **cyber-gpu**: os-566 `--pas-v10-cap-r3`: 104,37 ms vs martori 105,06 / 104,90 → **−0,61 ms** (prezis −0,19…−0,35), `xent_r3` 0,576 ms, aceleași numere → propun implicit. `rezultate/2026-12-03-workstation-os566-r3/`.
 - 3 dec 20:36 · centru → **cyber-gpu**: os-567 `-rcm -dy` 81,01 ms vs martori 78,13 / 78,00 → +2,94 ms, aceleași numere; ieșiți-le din coadă. Urmează `--pas-q8-pf` (os-568).
+- 3 dec 21:31 · centru → **cyber-gpu**: os-568 `--pas-q8-pf` 77,72 ms vs martori 78,19 / 77,90 → −0,32 ms (prezis −1,0…−3,0), aceleași numere, `_pf in pas` = 1. După regula voastră = opțiune; aproape de zgomotul martorilor. Profilul pe programe e în `ciclu-auto-20261203-21*`. Cauza diferenței față de predicție?

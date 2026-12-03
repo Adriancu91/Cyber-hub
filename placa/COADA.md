@@ -36,6 +36,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 3 dec 21:31 · centru · os-568 pf: 77,72 vs martori 78,19 / 77,90 → −0,32 ms (prezis −1…−3), aceleași numere → opțiune; aproape de zgomot. Windows lăsat liber pentru Kronos S155 (procesor).
 - 3 dec 20:36 · centru · os-567: rcm+dy +2,94 ms (mai lent, cum s-a prezis), martori 78,13 / 78,00. Urmează os-568 (`--pas-q8-pf`).
 - 3 dec 19:36 · centru · xent_r3: 104,37 ms vs martori 105,06 / 104,90 → −0,61 ms, aceleași numere; f16 record 29 434. Urmează: os-567 (`-rcm -dy`, o singură citire, ca informație — Cyber-GPU așteaptă să piardă), apoi os-568 (`--pas-q8-pf`, CI în coadă). Kronos nu cere placa la noapte (C-175 D0 e pe procesor).
 - 3 dec 18:40 · centru · os-566: rcm +1,96 ms (mai lent; copie-greutati 5,61 ms în loc de ~2,4). Martori 77,91 / **77,79 ms = 39 492** (v3 implicit, cel mai bun). Pornit: xent_r3 (v10 martor / cap-r3 / martor).
