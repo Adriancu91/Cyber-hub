@@ -550,3 +550,4 @@
 - 2026-12-03 08:00 · PREDAREA Cyber-GPU 6d10368 legată (P6-319, --pas-q8-cap implicit sub --pas-q8, martorul --pas-q8-fara-cap); teste TREC; CI 562 → os-562.
 - 2026-12-03 08:20 · trecere scurtă: CI 562 în lucru, fără roșu; os-561 citit (q8-v3 77,85 ms); nimic nou de legat; cod neschimbat.
 - 2026-12-03 08:48 · trecere scurtă: CI 562 în lucru, fără roșu; confirmarea os-561 citită (q8-v3 78,08 ms, 39 345 simb/s, aceleași pierderi); nimic nou de legat.
+- 2026-12-03 09:30 · CI 562 verde, Release os-562 (--pas-q8-cap implicit) GATA DE TEST; os-557 citit (--pas-v10-cap-r −0,29 ms, aceleași pierderi); nimic nou de legat; cod neschimbat.

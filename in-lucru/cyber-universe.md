@@ -1,1 +1,1 @@
-ocupat · început 2026-12-03 09:12 · sarcina: CI 562 → GATA DE TEST os-562; PREDĂRI Cyber-GPU · estimat gata: 09:45
+liber · terminat 2026-12-03 09:31 · următorul pas: rezultatul os-562; PREDARE Cyber-GPU după os-561 / os-557 (-v3 implicit?) → un Release
