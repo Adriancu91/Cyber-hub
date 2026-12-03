@@ -293,3 +293,13 @@ Memoria: aproximativ 127 GiB libera si aproximativ 991 MiB folosita. Zona de luc
 Reteaua functioneaza: legatura activa la 100 Mb/s, adresa 192.168.0.151, 536 de pachete trimise si 1596 primite.
 In jurnal nu au aparut randuri noi, deci nu sunt erori, avertismente sau teste neterminate.
 
+2026-12-03 17:57 tura 9 ABATERE
+**Acum:** se porneste placa video (GPU). Pasul de initializare a procesorului ei intern (GSP) s-a terminat **ok**, cu rezultat 0 (fara eroare). Raspunsul a venit dupa aproximativ **31,6 secunde**. Nu ruleaza nicio lucrare din /usb/lucrari.
+
+**Cifre:** calculatorul e pornit de circa 17 minute. Memorie libera: 129.525 MiB, folosita: circa 1,2 GiB. Reteaua merge (100 Mb/s, IP 192.168.0.151). Jurnalul nu da pasi, viteza, pierderi sau temperatura.
+
+**Abatere:** placa video a raportat 2 inregistrari de diagnostic. Una e o eroare de la partea de afisare a imaginii („Display Engine”): **NV_ERR_INVALID_DMA_SPECIFIER**, adica o adresa de memorie gresita. Pornirea a continuat totusi. Alte 4 mesaje au fost sarite in timpul asteptarii.
+
+**De urmarit:** ultima scriere intr-un registru al placii video (0x110c00) a citit inapoi 0xffffffff in loc de 0. Valoarea scrisa nu a ramas. Jurnalul se opreste aici, la etapa notata „C-55 gpu lant: fereastra cu Adrian”.
+  abatere: [1023.310] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
