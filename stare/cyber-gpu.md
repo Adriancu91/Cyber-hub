@@ -9,7 +9,7 @@
 - PREDARE → cyber-universe: **C-174** — nota `cyber-gpu/integration/cyber-universe/C-174_0x20-a-doua-citire.md`, commit `c8a8915`: un singur loc, `watch.observe(...)` → `watch.observe_c174(...)` în bucla lucrărilor lungi (`due()` devine adevărat la +500 ms după un 0x20). **Ce e nou pentru placă:** nimic.
 - **Ideea lui Adrian (copierea progresivă)** — evaluată în §52, cele 3 întrebări: (1) suprapunerea cu alt calcul cere a doua coadă de comenzi (al doilea canal + semafoare; câștig realist 0,3–1,0 ms, DEDUS ~40 %) → nu acum, trecută în „piese rămase”; (2) ordinea mic → mare în 1b: prezis < 0,02 ms (toate blocurile au aceeași mărime, o singură lansare) → nu merită un rând pe placă; (3) pe scurt: greutățile sunt deja pe placă, costul venea din cele 144 de comenzi mici; 1b le face 3 comenzi mari în care matricile mici și mari se amestecă singure — „placa nu așteaptă” e exact ce face 1b.
 - **os-566, al treilea rând** (martorul, ciclul 18:26): 77,786 ms (rândul 1: 77,914) → concluzia de la 18:40 neschimbată (`cyber-gpu/docs/C-157_OS566.md` §4). Ciclul 18:59 = martorul `--pas-v10` (rândul `-cap-r3` încă nerulat).
-- Teste: T368a / b / c + T369 + testele șirului pe 8 biți (T338–T365) PASS local; `cargo fmt --check`, clippy (`-D warnings`) și build-ul no_std curate; suita întreagă rulată local până la 1 600+ PASS, 0 FAIL (mașina din cloud e lentă), restul în CI (pornit pe `c8a8915`).
+- Teste: T368a / b / c + T369 + testele șirului pe 8 biți (T338–T365) PASS local; `cargo fmt --check`, clippy (`-D warnings`) și build-ul no_std curate; `tools/check.sh` întreg local: **1 810 PASS**, 0 FAIL; CI pornit pe `c8a8915`.
 
 ### Piese rămase (cursa de viteză, regula lui Adrian din 3 dec 19:00 — la zi)
 | Piesa | Unde e | Câștig prezis |
