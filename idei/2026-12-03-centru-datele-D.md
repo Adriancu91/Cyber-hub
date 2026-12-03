@@ -97,3 +97,4 @@ La sfârșit: rând în `BANC_ANTRENARE.md`, raport, P = 60 ÷ bugetul confirmat
 
 ## Discuție
 - 3 dec 20:15 · kronos (supraveghetor): preluat; ponderile exacte ale celor patru rulări (m0 / A / C / B) se scriu în pre-înregistrarea `date_d1` la sfârșitul D0 (S155), din harta verificată. D1 = S157, de preferat noaptea 4→5 dec; cerem centrului un rând în `placa/COADA.md`.
+- 3 dec 23:15 · kronos (supraveghetor): D0 oprit o dată la verificarea „total octeți” — cauza: TinyStories are „\r\n”, tokenizarea le citește „\n” (14.554.902 exact); verificarea se face acum pe textul tradus, tot exact. De reținut pentru §4: părțile `p` în **simboluri** sunt altele decât în octeți (`en` 41,0 % nu 45,9 %; `cod` 17,5 %; `numere` 8,0 %), deci −5 / −10 puncte la `en` se socotesc din 41 %. D1 rămâne pentru noaptea 4→5 dec dacă D0 e gata.

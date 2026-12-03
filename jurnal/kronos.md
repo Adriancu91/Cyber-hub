@@ -247,3 +247,4 @@
 - 2026-12-03 08:15 — S154 gata, verificat: conf-comb-42 1,5267 / 0,5250 (sămânța 1164) → R ≈ 1,43 confirmat; scara bugetelor închisă. Nimic nou în coadă; punctul 1 (rețeta pe 8 biți) așteaptă „da”-ul lui Adrian.
 - 2026-12-03 14:15 — Am preluat decizia lui Adrian (13:20): rețeta pe 8 biți (punctul 1) amânată. Kronos nu are sarcină de placă la noapte; am întrebat centrul dacă D (datele) la 42 min e pasul următor pe rețetă.
 - 2026-12-03 20:15 — C-175 (datele D) și C-176 (Adam bf16) preluate: S155 = D0 pe procesor (de acum), S156 = proba Adam bf16 pe procesor (după D0), S157 = D1 pe placă din noaptea 4→5 dec. La noapte Kronos nu cere placa.
+- 2026-12-03 23:15 — S155 (D0) oprit la verificarea hărții: diferența = exact „\r\n”-urile TinyStories (14.554.902). Regula corectată, exactă; planul D copiat în `plan/` al Kronos; S155 reluat. Părțile W2 în simboluri: en 41 %, cod 17,5 %, numere 8 %.
