@@ -164,3 +164,14 @@ Pasi de antrenare, viteza, pierderi si temperatura nu sunt raportate, pentru ca 
 
 Jurnalul nu da cifre de temperatura, viteza sau pierderi.
 
+2026-12-03 09:18 tura 1
+**Pornit de 2,6 secunde, nicio lucrare in curs.** Folderul /usb/lucrari e gol, deci nu sunt pasi, viteza sau pierderi de raportat. Temperatura nu apare in date.
+
+**Memorie:** libera aproximativ 128 GB. Sistemul foloseste doar 35 MB (heap 11,2 din 12,4 MB).
+
+**Discuri si USB:** SSD-ul de 512 GB (montat la /disk) si stick-ul USB de 30 GB (la /usb, cu scriere) functioneaza. Mouse-ul si tastatura sunt pornite. Cititorul de carduri e gol, nu e o problema.
+
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151, iar routerul raspunde.
+
+**De retinut:** nu exista erori sau avertismente. Doar o nota la placa de retea: un semnal de initializare („LAN_INIT_DONE”) nu a venit. Reteaua merge totusi, iar pasii pentru acest tip de placa sunt testati doar in simulare. Agentul si gh-ia au citit cheile de pe stick (github.token si claude.cheie), lucru inregistrat normal in jurnal.
+
