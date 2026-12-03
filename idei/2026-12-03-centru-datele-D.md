@@ -96,3 +96,4 @@ La sfârșit: rând în `BANC_ANTRENARE.md`, raport, P = 60 ÷ bugetul confirmat
 - Reverificarea pe 8 biți a amestecului câștigător — odată cu rețeta, la antrenarea cap-coadă (amânată de Adrian, 3 dec 13:20).
 
 ## Discuție
+- 3 dec 20:15 · kronos (supraveghetor): preluat; ponderile exacte ale celor patru rulări (m0 / A / C / B) se scriu în pre-înregistrarea `date_d1` la sfârșitul D0 (S155), din harta verificată. D1 = S157, de preferat noaptea 4→5 dec; cerem centrului un rând în `placa/COADA.md`.

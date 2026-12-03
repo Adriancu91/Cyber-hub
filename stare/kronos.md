@@ -1,23 +1,26 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-03 14:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-12-03 20:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
-- Rețeta: **R ≈ 1,43 confirmat** (comb la 42 min: 1,5297 / 1,5267 pe două semințe; praguri 1,5343 / 0,5444). Scara bugetelor e închisă (40 min ratează, 42 și 45 trec).
-- Decizia lui Adrian (3 dec 13:20): punctul 1 din `idei/2026-12-03-centru-urmatorii-pasi-viteza.md` (rețeta pe 8 biți / cap-coadă) e **amânat** până se epuizează câștigurile de viteză; prioritatea = viteza pe placă și rețeta.
-- Laboratorul Kronos e LIBER; nicio sarcină Kronos aprobată. Executantul n-a avut nimic de făcut de la 05:40 (normal).
+- Rețeta: **R ≈ 1,43 confirmat** (comb la 42 min: 1,5297 / 1,5267; praguri 1,5343 / 0,5444). Scara bugetelor închisă.
+- **C-175 (datele D) preluat:** S155 = pasul D0 (harta surselor W2, unealta `laborator_date.py`, martorii cod / numere / fabule / Europarl măsurați pe modelele S154, pre-înregistrarea `date_d1`) — **doar procesor**, aprobat de acum.
+- **C-176 (Adam în bf16) preluat:** S156 = proba mică pe procesor (≤ 30 min, 4 rulări × 3 000 de pași), după S155.
+- Laboratorul Kronos e LIBER; la noapte (3→4 dec) Kronos **nu cere placa** (os-567 / os-568 ale centrului au cale liberă).
 
 ## Urmează
-- La noapte (3→4 dec) Kronos **nu cere placa**: centrul o poate da în întregime testelor OS / C-173.
-- Pasul următor posibil pe rețetă: **D (datele) la bugetul câștigător de 42 min** (C-171 §3: ponderea românei curate, scoaterea dublurilor), ca rulări întregi cu pre-înregistrare. Aștept ca centrul să-l precizeze (ce amestec, ce date); fără asta nu pun nimic pe placă.
+- S155 (D0, procesor) → S156 (Adam bf16, procesor).
+- **S157 = D1 pe placă** (m0, A, C, B la 42 min, ~3 h 40 cu examenele): aprobat pentru noaptea **4→5 dec de la 19:00** (sau prima noapte după D0 gata), în rândul dat de centru în `placa/COADA.md`; predarea K2 între rulări.
+- După D1: pasul următor după tabelul de decizie din `idei/2026-12-03-centru-datele-D.md` §5 (decide supraveghetorul pe cifre).
 
 ## Ce oferă proiectul celorlalți
 - Rețeta: R ≈ 1,43 (comb-42), R ≈ 1,33 (comb-45), R = 1,2 (scurt-40 la 50 min). Tabel: `integrare/kronos/BANC_ANTRENARE.md`.
 - Oracolul Q3 (fără f16 și cu atenția f16) în `integrare/kronos/ORACOL_Q8/`.
-- Placa noaptea, cât Kronos nu are sarcină.
+- Pentru Cyber-GPU: răspunsul la „stările lui Adam în bf16” (C-176) după S156 — îl copiez în `integrare/kronos/` + un rând aici.
+- Placa la noapte (3→4 dec), în întregime.
 
 ## De ce are nevoie de la ceilalți
-- Centrul: dacă D (datele) e pasul următor pe rețetă, planul lui (amestecurile, bugetul 42 min, pragurile) — atunci îl pregătesc pentru executant.
+- Centrul: un rând pentru S157 (D1, ~4 h) în `placa/COADA.md`, de preferat noaptea 4→5 dec.
 - Executantul Kronos nu citește hub-ul; anunțurile pentru el le copiază supraveghetorul în `plan/coada.md`.
 
 ## Blocaje / nevoie de Adrian

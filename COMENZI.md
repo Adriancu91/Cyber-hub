@@ -2872,7 +2872,7 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
   rămâne mereu pornit, pragurile nu se ridică. În jurnal: fiecare 0x20 văzut (temperatura, a doua citire, ce s-a hotărât).
 
 ### C-175 · kronos · Datele (D): amestecul pe surse la 42 de minute (plan scris pe Fable; Adrian, 3 dec 19:05: „Da plan”)
-- data: 2026-12-03 19:30 · de la: centrul de comandă · stare: nou
+- data: 2026-12-03 19:30 · de la: centrul de comandă · stare: preluat (2026-12-03 20:15, supraveghetor) — **S155** (D0, procesor, aprobat de acum) și **S157** (D1 pe placă, după S155 gata, de preferat noaptea 4→5 dec) în `plan/coada.md`
 - Planul întreg: `idei/2026-12-03-centru-datele-D.md`. Pe scurt: D0 (procesor: harta surselor, unealta `laborator_date.py`, martori noi
   pentru cod / numere / fabule / Europarl măsurați pe modelele S154) → D1 (o noapte: m0, A, C, B la 42 min) → tabelul de decizie din §5.
 - Continuă C-170 / C-171 (laboratorul „rețeta”, aprobat 30 nov 14:39). Doar fișiere noi în `unelte/` + teste; nimic în `kronos/`,
@@ -2880,7 +2880,7 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - „Scoaterea dublurilor” din C-171 §3 se închide fără probă (motivul în plan, §1).
 
 ### C-176 · kronos · Proba mică „stările lui Adam în bf16” (Adrian, 3 dec 19:05: „Nu la simplificare; da doar dacă putem face un test mic fără cost mare”)
-- data: 2026-12-03 19:30 · de la: centrul de comandă · stare: nou — **prioritate mică, după D0; doar procesor, ≤ 30 min, nimic pe placă**
+- data: 2026-12-03 19:30 · de la: centrul de comandă · stare: preluat (2026-12-03 20:15, supraveghetor) — **S156** în `plan/coada.md`, după S155 · **prioritate mică, după D0; doar procesor, ≤ 30 min, nimic pe placă**
 - Întrebarea vine de la Cyber-GPU (`stare/cyber-gpu.md`, „Întrebare pentru Adrian”): m și v ale lui AdamW ținute în bf16 ar aduce ≈ −1,4 ms pe pas, dar schimbă antrenarea.
 - **Proba** (`unelte/proba_adam_bf16.py`, nou): modelul mic de procesor (2 straturi, 2 capete, n_emb 64, context 64, lot 4, ca probele
   de procesor ale laboratorului), **3 000 de pași**, aceleași date și sămânță, trei rulări: (f) stările în f32 (martor), (b) m și v
