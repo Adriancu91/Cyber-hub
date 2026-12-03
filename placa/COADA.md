@@ -36,6 +36,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 3 dec 03:05 · centru · Kronos S154 (comb-42) rulează din 02:42. **os-558** pus pe stick (verificat cmp) + `teste.txt` proaspăt + `urmatorul-test.txt` → K2 după S154: martor q8 (+v2+v10) / `--pas-q8-cap` (prezis ~81,2 ms, ~37 800 simb/s) / martor.
 - 3 dec 01:30 · centru · **S151 confirmat: R ≈ 1,33** (1,5157 / 0,5191, sămânța 1164). Placa liberă din 00:49; nicio versiune OS nouă de testat → liberă până la următorul pas Kronos (supraveghetorul) / Release nou.
 - 3 dec 00:46 · centru · **Verdictul Q3 = DA** (Cyber-GPU după S152) → record 36 632 simb/s recunoscut. Confirmarea S151 rulează (din 23:29). S153 anulat de supraveghetor.
 - 2 dec 23:42 · centru · Testul OS de noapte gata (q8 lot 2 identic cu os-551; v10 105,59; q8+v10 83,95). Kronos: confirmarea S151 (sămânța 1164) rulează din 23:29.

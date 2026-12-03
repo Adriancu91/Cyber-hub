@@ -9,5 +9,10 @@
 3. **Câștigul mare (Cyber-GPU):** program propriu pentru atenție.
 4. **Mai târziu:** loturi mai mari pe 8 biți (memorie eliberată); pasul de actualizare (~5 ms); următorii pași din C-171; datele (curățenie / ordine).
 
+## Unelte propuse (Adrian a întrebat 02:29)
+5. **Înregistratorul de pas** (ca CUDA Graphs): cele ~850 de comenzi ale pasului înregistrate o dată și trimise ca un pachet → mai puțin timp pierdut la pornirea comenzilor.
+6. **Reglorul automat, înainte de antrenare**: încearcă variantele fiecărui program (tăiere, memorie rapidă) și scrie un tabel; antrenarea doar îl citește.
+7. (mai târziu) calcule independente în paralel pe placă. NU un manager dinamic în timpul antrenării deocamdată.
+
 ## Aprobări
 - (completează Adrian)
