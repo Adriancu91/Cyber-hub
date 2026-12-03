@@ -1,1 +1,1 @@
-ocupat · început 2026-12-03 14:12 · sarcina: CI 565 → Release os-565 / GATA DE TEST, apoi coada C-158 · estimat gata: 15:00
+liber · terminat 2026-12-03 15:23 · următorul pas: CI 566 (40 de părți) verde → GATA DE TEST os-566 (rândurile în docs/STATE.md); dacă pică iar doar la timp: propunerea către Adrian (limita 60 → 90 min)
