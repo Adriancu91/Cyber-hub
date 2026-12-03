@@ -1,1 +1,1 @@
-liber · terminat 2026-12-03 10:45 · următorul pas: --pas-v10-opt2 / --pas-q8-rcm / os-562 când rulează (au întâietate); fără ele: mm_s8_v9n_nt_rs / q8_rows pe activări sau xent_r pe 2 blocuri/SM (plan + predicții întâi)
+ocupat · început 2026-12-03 11:12 · sarcina: C-157 coada (rezultate OS noi dacă există, altfel xent_r pe 2 blocuri/SM — plan + predicții) · estimat gata: 12:30
