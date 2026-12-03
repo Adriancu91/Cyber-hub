@@ -566,3 +566,4 @@
 - 2026-12-03 23:08 · CI 569 verde → os-569 GATA DE TEST (C-174); PREDAREA C-173 1b legată: P6-329 `--pas-q8-wq` (copiile greutăților în 3 lansări, aceleași numere în SIMULARE) → CI 571 → os-571.
 - 2026-12-03 23:35 · PREDAREA `dbbee86` legată: P6-330 — `xent_r3` implicit sub `--pas-v10` (martorul `--pas-v10 --pas-v10-cap-r`), pe `wip/` până la os-571; CI 571 rulează.
 - 2026-12-04 00:55 · CI 571 verde → os-571 GATA DE TEST (`--pas-q8-wq`); P6-330 (`xent_r3` implicit sub `--pas-v10`) în `main` → CI 573 → os-573.
+- 2026-12-04 01:39 · PREDAREA C-173 A1 legată: P6-331 `--pas-atentie-v5` (dS fără zerourile inutile), testată local, pe `wip/` până la os-573; planul C-177 (TUF, candidat de placă) scris: `docs/plans/P6-332.md`.

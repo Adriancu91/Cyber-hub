@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 01:11 · sarcina: P6-331 PREDARE Cyber-GPU c2755d5 (--pas-atentie-v5), apoi planul C-177 · estimat gata: 02:40
+liber · terminat 2026-12-04 01:39 · următorul pas: CI 573 verde → GATA DE TEST os-573; apoi `wip/P6-331` (`--pas-atentie-v5`) în `main` → CI → GATA DE TEST
