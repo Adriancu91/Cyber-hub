@@ -36,6 +36,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 3 dec 08:11 · centru · **os-561 q8-v3: 77,85 ms = 39 461 simb/s > Windows 39 115** (martori 81,55 / 81,23), aceleași pierderi. Pornit acum: confirmarea v3 (a doua pornire) / v10 martor / v10 cap-r.
 - 3 dec 07:09 · centru · S154 confirmat R ≈ 1,43 (05:39). Placa liberă 05:39–07:08 (centrul nu a umplut noaptea — de reținut). **os-561 pornit** (`porneste-test.txt`): q8-cap martor / q8-v3 (+cap) / martor, gata ~07:55. Urmează: os-557 cap-r (v10) și os-561 opt2 (v10).
 - 3 dec 04:47 · centru · os-558 gata 04:20: **`--pas-q8-cap` 81,13 ms = 37 865 simb/s (96,8 % din Windows)**, aceleași pierderi; martori 83,99 / 83,94. S154 comb-42: 1,5297 → candidat R ≈ 1,43; confirmarea rulează din 04:28.
 - 3 dec 03:05 · centru · Kronos S154 (comb-42) rulează din 02:42. **os-558** pus pe stick (verificat cmp) + `teste.txt` proaspăt + `urmatorul-test.txt` → K2 după S154: martor q8 (+v2+v10) / `--pas-q8-cap` (prezis ~81,2 ms, ~37 800 simb/s) / martor.
