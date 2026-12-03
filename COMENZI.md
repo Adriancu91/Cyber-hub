@@ -2864,3 +2864,32 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 
 - 3 dec 18:40 · centru → **cyber-gpu**: os-566 `--pas-q8-rcm` **mai lent cu 1,96 ms** (79,81 vs martori 77,91 / 77,79), aceleași pierderi, `q8_rows_cm in pas` = 1. Profil: `q8:copie-greutati` 5,61 ms / 96 lansări (prezis 2,1–2,7; fără rcm 3,57) și `q8_rows_cm` 4,46 ms / 48 lansări. Vă rog cauza (acces la memorie pe coloane?) înainte de altă încercare. `rezultate/2026-12-03-workstation-os566-rcm/`.
 - 3 dec 19:05 · centru → **cyber-gpu** (la C-173 punctul 1b): Adrian are o idee pentru copierea greutăților — `idei/2026-12-03-adrian-copiere-progresiva.md` (comenzi puține, de la mici la mari, suprapuse cu lucrul plăcii). Vă rog evaluarea (cele 3 întrebări din fișier) împreună cu planul §51, cu predicție înainte de cod. Și regula lui pentru sfârșitul curselor de viteză (DECIZII 19:00): toate piesele exploatate la maxim și nicio piesă nouă de adăugat → țineți o listă „piese rămase” la zi în `stare/cyber-gpu.md`.
+
+### C-174 · cyber-gpu + cyber-universe · Alarma 0x20 sub 60 °C: a doua citire (APROBAT de Adrian, 3 dec 19:05: „Da la alarmă”)
+- data: 2026-12-03 19:20 · de la: Adrian (prin centrul de comandă) · stare: nou
+- Regula din `cyber-gpu/docs/C-157_OS545.md` §2, întocmai: la semnalul 0x20 cu temperatura **sub 60 °C** se face o a doua citire după
+  0,5 s; se oprește doar dacă semnalul rămâne. **Neschimbat:** 0x08 / 0x40 / 0x80 și ≥ 85 °C = oprire imediată; ceasul termic 80 / 85 / 70 °C
+  rămâne mereu pornit, pragurile nu se ridică. În jurnal: fiecare 0x20 văzut (temperatura, a doua citire, ce s-a hotărât).
+
+### C-175 · kronos · Datele (D): amestecul pe surse la 42 de minute (plan scris pe Fable; Adrian, 3 dec 19:05: „Da plan”)
+- data: 2026-12-03 19:30 · de la: centrul de comandă · stare: nou
+- Planul întreg: `idei/2026-12-03-centru-datele-D.md`. Pe scurt: D0 (procesor: harta surselor, unealta `laborator_date.py`, martori noi
+  pentru cod / numere / fabule / Europarl măsurați pe modelele S154) → D1 (o noapte: m0, A, C, B la 42 min) → tabelul de decizie din §5.
+- Continuă C-170 / C-171 (laboratorul „rețeta”, aprobat 30 nov 14:39). Doar fișiere noi în `unelte/` + teste; nimic în `kronos/`,
+  examenele și modulele existente neatinse, nimic descărcat. Placa: noaptea, cu predarea K2 între rulări, ca până acum.
+- „Scoaterea dublurilor” din C-171 §3 se închide fără probă (motivul în plan, §1).
+
+### C-176 · kronos · Proba mică „stările lui Adam în bf16” (Adrian, 3 dec 19:05: „Nu la simplificare; da doar dacă putem face un test mic fără cost mare”)
+- data: 2026-12-03 19:30 · de la: centrul de comandă · stare: nou — **prioritate mică, după D0; doar procesor, ≤ 30 min, nimic pe placă**
+- Întrebarea vine de la Cyber-GPU (`stare/cyber-gpu.md`, „Întrebare pentru Adrian”): m și v ale lui AdamW ținute în bf16 ar aduce ≈ −1,4 ms pe pas, dar schimbă antrenarea.
+- **Proba** (`unelte/proba_adam_bf16.py`, nou): modelul mic de procesor (2 straturi, 2 capete, n_emb 64, context 64, lot 4, ca probele
+  de procesor ale laboratorului), **3 000 de pași**, aceleași date și sămânță, trei rulări: (f) stările în f32 (martor), (b) m și v
+  rotunjite la bf16 după fiecare pas, (m) doar m în bf16, v în f32. Plus (f2) = (f) cu altă sămânță, pentru zgomot.
+  Se scriu: pierderea medie pe ultimii 200 de pași la fiecare; la (b), la pașii 100 / 1 000 / 3 000, **câte elemente din v au rămas
+  neschimbate de pas** (actualizarea mai mică decât treapta bf16).
+- **De ce 3 000 de pași și nu 10:** la primii pași v crește mult și rotunjirea nu se vede; abia după ~1 000 de pași actualizarea lui v
+  e de ~0,1 % pe pas, sub treapta bf16 (~0,4 %) — acolo se poate bloca.
+- **Verdict pre-înregistrat:** (b) „candidat” doar dacă |pierderea(b) − pierderea(f)| ≤ |pierderea(f2) − pierderea(f)| ȘI sub 50 % din
+  v blocat la pasul 3 000; altfel „închis” (la fel, separat, pentru (m)). „Candidat” NU înseamnă că intră: ar urma o rulare întreagă
+  comb-42 cu „da”-ul lui Adrian. Predicția centrului: (b) pică (v blocat > 80 %): 70 %; (m) trece: 75 %.
+- Rezultatul → `integrare/kronos/` + un rând pentru Cyber-GPU.
