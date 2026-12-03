@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 00:30 · următorul pas: --pas-q8-wq / --pas-atentie-v5 când rulează (au întâietate); fără ele C-173 (2) treapta A2: attn_back_tile0_tc_v6 (dP recalculat, SIMULARE, nota pentru OS)
+ocupat · început 2026-12-04 01:11 · sarcina: C-157/C-173 (2) A2 attn_back_tile0_tc_v6 (SIMULARE) sau rezultate noi de pe placă · estimat gata: 03:00
