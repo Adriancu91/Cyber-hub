@@ -73,6 +73,21 @@ Azi în OS există deja agentul de bord (Claude prin cheie API, cu unelte și ca
 - **Nu facem:** un client propriu care se dă drept aplicația oficială ca să folosească abonamentul (împotriva regulilor Anthropic).
 Propunerea centrului pentru pasul 2 din ordinea lui Adrian: (A) întâi, (B) ca piesă mare a „uneltelor”.
 
+## 4c. Aplicația oficială Claude în OS și „regulile mai puțin stricte” (Adrian, 3 dec 19:39) — PROPUNERE, neaprobată
+Cerințele oficiale (code.claude.com/docs/en/setup și /desktop-linux): programul de terminal Claude Code = Windows, macOS sau Linux
+(Ubuntu 20.04+, Debian 10+, Alpine), 4 GB RAM, internet, un shell. Aplicația cu fereastră = Windows, macOS sau (beta) Ubuntu 22.04+ /
+Debian 12+, cu tot ce are un Linux de birou în jur (bibliotecile sistemului, grafică, portofelul de parole), iar partea Cowork cere
+virtualizare (KVM + QEMU). Conectarea: cu abonamentul.
+- **(D) „Cutia cu Linux”** — o mașină virtuală scrisă de noi în OS, în care rulează un Ubuntu adevărat, neschimbat, iar în el aplicația
+  oficială, neschimbată, cu un dosar comun cu OS-ul nostru. Dă dintr-odată și browser și orice program de Linux. Luni, teren cunoscut.
+  Limită: partea Cowork cere virtualizare în interiorul cutiei (s-ar putea să nu meargă la început); Chat și Claude Code da.
+- Direct, fără cutie: programul de terminal = stratul „vorbește Linux” (B, luni); aplicația cu fereastră = aproape tot un Linux de birou refăcut (un an sau mai mult) — nerecomandat.
+- **Regulile, propunere „două rafturi”** (schimbă regulile clean-room ale OS-ului → doar cu „da”-ul lui Adrian, scris în DECISIONS):
+  *raftul 1, produsul* — codul nostru rămâne de la zero, fără GPL, proprietar; *raftul 2, atelierul privat* — unelte de lucru: programe
+  deschise NESCHIMBATE (inclusiv GPL: Linux în cutie), ținute separat, niciodată amestecate în codul nostru și niciodată livrate ca ale noastre.
+  Nu se relaxează, privat sau nu: termenii conturilor (abonamentul doar prin aplicațiile oficiale), licența firmware-ului NVIDIA,
+  licențele datelor, cod scurs / dezasamblat.
+
 ## 5. Ordinea propusă și ce se poate face în paralel
 - Placa e una: cursele de viteză → K0 → K1 (100 mil.) → K1 (300 mil.) → K2 … ocupă placa pe rând.
 - **Nu cer placa** și pot merge în paralel, în sesiunile de cloud: O2 (biblioteca), O3 (Wi-Fi), O4 (a), K3 (memoria — cod), datele noi (alegere, licențe, curățare).
