@@ -1,1 +1,1 @@
-ocupat · început 2026-12-03 23:41 · sarcina: verific CI 571 → os-571, apoi wip/P6-330 → os-572 · estimat gata: 00:40
+liber · terminat 2026-12-04 00:56 · următorul pas: CI 573 verde → GATA DE TEST os-573 (`xent_r3` implicit; rândurile în STATE / stare), apoi PREDĂRI noi Cyber-GPU
