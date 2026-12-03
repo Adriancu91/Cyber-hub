@@ -416,3 +416,14 @@ In jurnal nu au aparut randuri noi, deci nu sunt erori, avertismente sau teste n
 
 **Memorie:** folosita circa 1,2 GiB, libera circa 126 GiB (zona de lucru interna e la 544 din 874 MiB). Reteaua e conectata la 100 Mb/s. Temperatura nu apare in date.
 
+2026-12-03 20:16 tura 16
+**Acum:** nu ruleaza nicio lucrare (lista din /usb/lucrari e goala). Calculatorul e pornit de aproximativ 32 de minute si porneste placa video pas cu pas.
+
+**Placa video:** pasii de pregatire s-au terminat cu bine. Programul de pornire al placii (versiunea 570.144) s-a incarcat in aproximativ 9 secunde.
+
+**Abatere:** de doua ori placa nu a confirmat ca e gata de repornire („RESET_READY nu a venit"). Sistemul a mers mai departe, iar jurnalul se opreste in mijlocul acestui pas, deci nu stim inca daca a reusit.
+
+**Memorie si retea:** sunt libere aproximativ 126 GB si sunt folositi aproximativ 1,2 GB. Reteaua merge la 100 Mb/s, la adresa 192.168.0.151.
+
+**Lipsa date:** nu exista inca pasi, viteza sau pierderi, pentru ca nu ruleaza niciun antrenament. Nici temperatura nu este raportata.
+
