@@ -427,3 +427,9 @@ In jurnal nu au aparut randuri noi, deci nu sunt erori, avertismente sau teste n
 
 **Lipsa date:** nu exista inca pasi, viteza sau pierderi, pentru ca nu ruleaza niciun antrenament. Nici temperatura nu este raportata.
 
+2026-12-03 20:27 tura 21
+Calculatorul e pornit de aproximativ 42 de minute și acum nu rulează nicio lucrare (nu există nicio fișă în /usb/lucrari).
+Memorie: liberă circa 126 GiB, folosită circa 1,2 GiB; zona de lucru (heap) e plină în proporție de 69% (622.082 din 895.096 KiB).
+Rețea: conectată la 100 Mb/s, adresa 192.168.0.151, cu 3.685 de pachete trimise și 6.776 primite.
+Nu sunt rânduri noi în jurnal, deci nicio eroare sau avertisment. Pași, viteză, pierderi și temperatură nu apar, pentru că nu rulează nimic.
+
