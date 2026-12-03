@@ -1,1 +1,1 @@
-liber · terminat 2026-12-03 18:50 · următorul pas: CI 568 verde → GATA DE TEST os-568 (--pas-q8-pf; rândurile în docs/STATE.md, sesiunea 17:40), apoi PREDĂRI noi Cyber-GPU
+ocupat · început 2026-12-03 18:42 · sarcina: trecere scurtă (CI 568 în coadă, nicio PREDARE nouă) · estimat gata: 18:50
