@@ -2115,6 +2115,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-03 08:48 — trecere scurtă: CI 562 (P6-319) rulează → os-562 la verde; confirmarea os-561 citită (`--pas-q8-v3` 39 345 simb/s, repetabil); nicio PREDARE nouă de legat.
 - rezultat: 2026-12-03 08:20 — trecere scurtă: CI 562 (P6-319) rulează → os-562 la verde; os-561 citit (`--pas-q8-v3` 39 461 simb/s); nicio PREDARE nouă de legat.
 - rezultat: 2026-12-03 04:24 — CI 560 verde → **os-560 GATA DE TEST** (`--pas-q8-v3`); os-558 citit: `--pas-q8-cap` 81,13 ms (−2,87 ms, aceleași pierderi).
 - rezultat: 2026-12-03 02:44 — PREDAREA Cyber-GPU `cc7cbd5` (C-169 S2c) legată: **P6-317 `--pas-q8-v3`** (`q8_cols_t_v3`, aceiași biți ca v2) în `main`, CI 560 în lucru → os-560; os-557 / os-558 așteaptă placa.
