@@ -12,3 +12,15 @@ Agentul a citit tokenul GitHub si cheia Claude de pe stick, iar gh-ia a citit to
 - **Lipsesc cifre:** nu exista pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza nimic.
 - **Jurnalul** nu are randuri noi. Nu apar erori, avertismente sau teste neterminate.
 
+2026-12-03 03:55 tura 11
+**Acum:** nicio lucrare activa. Calculatorul e pornit de circa 21 de minute, iar reteaua merge (100 Mb/s).
+
+**Testul mic de antrenare pe placa video** a trecut (verdict 1). A facut 10 pasi:
+- un pas dureaza cam 3,6 ms pe placa si 4,4 ms cu totul, din care aproape tot e asteptarea placii (~4,0 ms);
+- viteza e de aproximativ 17.700 simboluri pe secunda;
+- fata de calculul de referinta, abaterile sunt mici: pierderea 0,0000001, greutatile 0,0000088, norma 0,0000006.
+
+**Abatere:** testul mare ("antrenare-513", lot de 6 secvente) are verdictul 0, deci a picat sau nu s-a terminat.
+
+**Memoria:** libera ~126 GiB, folosita ~1,2 GiB (heap 67%). Nu exista date despre temperatura.
+
