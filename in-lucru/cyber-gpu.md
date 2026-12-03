@@ -1,1 +1,1 @@
-liber · terminat 2026-12-03 09:52 · următorul pas: os-557 / --pas-v10-opt2 / --pas-q8-rcm când rulează (au întâietate); fără ele: S5-A doar dacă S5-B câștigă ≥ 0,3 ms, altfel mm_s8_v9n_nt_rs / q8_rows pe activări (plan + predicții întâi)
+ocupat · început 2026-12-03 10:13 · sarcina: C-157 p.2 — comparația os-557 (--pas-v10-cap-r, R5/R6) · estimat gata: 11:15
