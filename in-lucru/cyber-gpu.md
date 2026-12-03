@@ -1,1 +1,1 @@
-liber · terminat 2026-12-03 18:40 · următorul pas: al treilea rând os-566 (martorul) și --pas-q8-pf / --pas-v10-cap-r3 când rulează (au întâietate); fără ele: C-173 (1b) codul — q8_wmax / q8_wscale / q8_wq (plan §51)
+ocupat · început 2026-12-03 19:13 · sarcina: rezultate noi os-56x (dacă au venit), altfel C-173 (1b) codul q8_wmax/q8_wscale/q8_wq · estimat gata: 21:30
