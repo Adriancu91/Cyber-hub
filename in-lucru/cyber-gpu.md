@@ -1,1 +1,1 @@
-ocupat · început 2026-12-03 22:12 · sarcina: os-568 (răspuns la întrebarea centrului) + C-173 (2) treapta A1 attn_back_tile0_tc_v5 (SIMULARE) · estimat gata: 23:40
+liber · terminat 2026-12-04 00:30 · următorul pas: --pas-q8-wq / --pas-atentie-v5 când rulează (au întâietate); fără ele C-173 (2) treapta A2: attn_back_tile0_tc_v6 (dP recalculat, SIMULARE, nota pentru OS)
