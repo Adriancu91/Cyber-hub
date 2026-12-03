@@ -1,1 +1,1 @@
-ocupat · început 2026-12-03 11:12 · sarcina: C-157 coada (rezultate OS noi dacă există, altfel xent_r pe 2 blocuri/SM — plan + predicții) · estimat gata: 12:30
+liber · terminat 2026-12-03 11:45 · următorul pas: --pas-q8-rcm / os-562 / --pas-v10-cap-r3 când rulează (au întâietate); fără ele: mm_s8_v9n_nt_rs sau q8_rows pe activări (plan + predicții întâi)
