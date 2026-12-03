@@ -10,3 +10,5 @@ Pornit de centru 07:08; `gpu-jurnal-393/394/395`, `ciclu-auto-20261203-0729/-074
 
 - Aceleași pierderi (aceleași numere; calea pe 8 biți e verificată Q3 = DA). `q8_cols_t_v3` 6,51 ms (v2 ~9,85; prezis 6,8–8,6 → mai bine). Pasul **−3,54 ms** față de media martorilor (prezis −1…−3: mai bine).
 - **39 461 simb/s > 39 115 (Windows + NVIDIA + PyTorch, aceeași placă, același model, același lot) = 100,9 %.** De confirmat într-o a doua pornire (programată).
+
+## A doua pornire (08:12; `gpu-jurnal-397`): **78,08 ms = 39 345 simb/s (100,6 % din Windows)**, aceleași pierderi → **depășirea Windows CONFIRMATĂ** în două porniri (39 461 / 39 345).
