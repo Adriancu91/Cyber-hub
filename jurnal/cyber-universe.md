@@ -563,3 +563,4 @@
 - 2026-12-03 18:46 · trecere scurtă: CI 568 (P6-327 `--pas-q8-pf`) în coadă → os-568 la verde; nicio PREDARE nouă, nicio comandă nouă.
 - 2026-12-03 20:40 · CI 568 verde → os-568 GATA DE TEST (`--pas-q8-pf`); C-174 (a doua citire la 0x20 sub 60 °C) făcut în OS: P6-328 → CI 569 → os-569.
 - 2026-12-03 20:47 · trecere scurtă: CI 569 (P6-328, C-174) în coadă → os-569 la verde; nicio PREDARE nouă, nicio comandă nouă.
+- 2026-12-03 23:08 · CI 569 verde → os-569 GATA DE TEST (C-174); PREDAREA C-173 1b legată: P6-329 `--pas-q8-wq` (copiile greutăților în 3 lansări, aceleași numere în SIMULARE) → CI 571 → os-571.

@@ -1,1 +1,1 @@
-ocupat · început 2026-12-03 21:10 · sarcina: P6-329 --pas-q8-wq (PREDARE Cyber-GPU C-173 1b) + verificare CI os-569 · estimat gata: 23:40
+liber · terminat 2026-12-03 23:08 · următorul pas: CI 571 verde → GATA DE TEST os-571 (`--pas-q8-wq`, rândurile în STATE), apoi PREDĂRI noi Cyber-GPU / coada C-158
