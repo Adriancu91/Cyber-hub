@@ -272,3 +272,24 @@ Nu am date despre pași, viteză, pierderi sau temperatură, pentru că nu rulea
 - Sistemul a blocat 11 scrieri care ieseau din zona permisa, toate la pasul i8e-golden.
 - O scriere pe stick-ul USB a durat 0,8 secunde, desi media e de 3,9 ms.
 
+2026-12-03 17:38 tura 1
+**Acum nu ruleaza nicio lucrare** (lista din /usb/lucrari e goala). Calculatorul a pornit acum 2,6 secunde.
+
+**Memorie:** aproape toata e libera, circa 130,7 GB. Sistemul foloseste doar ~35 MB. Temperatura nu apare in date.
+
+**Retea:** conectata prin cablu la 100 Mb/s, adresa 192.168.0.151.
+
+**Discuri:** au fost gasite discul intern de 512 GB si stick-ul USB, montat la /usb cu scriere permisa. Cititorul de carduri e gol, iar asta nu e o eroare.
+
+**De urmarit:**
+- Placa de retea a raportat ca un semnal de initializare (LAN_INIT_DONE) nu a venit, dar legatura merge.
+- Pasii de pornire ai placii de retea sunt marcati ca testati doar pe model, nu pe acest calculator.
+- Nu exista erori sau avertismente.
+
+2026-12-03 17:50 tura 6
+Calculatorul e pornit de aproximativ 11 minute. Nu ruleaza nicio lucrare: dosarul /usb/lucrari e gol.
+Nu exista cifre de antrenare (pasi, viteza, pierderi), iar temperatura nu apare in date.
+Memoria: aproximativ 127 GiB libera si aproximativ 991 MiB folosita. Zona de lucru interna (heap) e plina in proportie de 97% (622146 din 641124 KiB). Merita urmarita, dar nu e o eroare.
+Reteaua functioneaza: legatura activa la 100 Mb/s, adresa 192.168.0.151, 536 de pachete trimise si 1596 primite.
+In jurnal nu au aparut randuri noi, deci nu sunt erori, avertismente sau teste neterminate.
+
