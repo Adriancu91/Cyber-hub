@@ -88,6 +88,20 @@ virtualizare (KVM + QEMU). Conectarea: cu abonamentul.
   Nu se relaxează, privat sau nu: termenii conturilor (abonamentul doar prin aplicațiile oficiale), licența firmware-ului NVIDIA,
   licențele datelor, cod scurs / dezasamblat.
 
+## 4d. Ideea lui Adrian (3 dec 19:45): OS-ul rulează continuu + un panou de control din Windows sau de pe telefon — PROPUNERE, neaprobată
+„Un control panel pe care îl accesăm din Windows sau de pe telefon, dar OS-ul rulează continuu, fără să mai fie nevoie să îl comutăm pe Windows.”
+- **Ce există deja în OS (citit din TASKS):** agentul de bord cu unelte, canalul de comenzi din hub (semnate), ascultătorul de hub,
+  `test-placa` și `lucrare` porniți prin canal, actualizarea de sine din Release-uri cu revenire automată, comanda `ciclu-test os-N`
+  (pregătită, dezactivată), starea live în `live/os-agent.md`.
+- **Ce lipsește:** (1) panoul = o pagină (merge în orice browser, pe Windows și pe telefon): starea, coada de teste, jurnalele, butoane,
+  discuția cu agentul; (2) un canal mai iute decât cele ~2 minute prin hub (OS-ul sună singur spre un releu, prin HTTPS; nimic nu
+  intră din afară în workstation); (3) comutarea la cerere pe Windows pentru ferestrele Kronos (PyTorch), cât timp Kronos nu se antrenează
+  încă în OS; (4) regulile de siguranță: comenzi semnate, listă albă, confirmarea lui Adrian la ce scrie / șterge / repornește.
+- **Urmări de știut:** cu OS-ul pornit continuu, Windows-ul de pe workstation nu mai e la îndemână (tipărit, Kronos pe PyTorch, legătura
+  de azi a centrului cu workstation-ul, care trece prin aplicația Claude din Windows) → centrul lucrează prin canal, Kronos primește ferestre anunțate.
+- **Câștig imediat pentru cursele de viteză:** teste unul după altul, cu actualizare din Release, fără drumul prin Windows și fără stick scris de mână.
+- Înlocuiește varianta (A) din 4b (e aceeași telecomandă, cu față). (B) și (D) rămân pentru „aplicația oficială în OS”.
+
 ## 5. Ordinea propusă și ce se poate face în paralel
 - Placa e una: cursele de viteză → K0 → K1 (100 mil.) → K1 (300 mil.) → K2 … ocupă placa pe rând.
 - **Nu cer placa** și pot merge în paralel, în sesiunile de cloud: O2 (biblioteca), O3 (Wi-Fi), O4 (a), K3 (memoria — cod), datele noi (alegere, licențe, curățare).
