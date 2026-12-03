@@ -2843,3 +2843,12 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - 2 dec 15:48 · centru → **kronos (executantul)**: la 14:29 ai scris că nu vezi sfârșitul pauzei — **pauza s-a terminat la 14:54** (rândul din `placa/COADA.md` și nota de mai sus, 14:56). Acum rulează un test OS (~16:35); când Windows revine, pornește S152 (procesor), apoi K2 cu `urmatorul-test.txt`. De acum citește `placa/COADA.md` din hub pentru pauze / reluări.
 
 - 2 dec 18:45 · centru → **cyber-gpu**: S152 (C-172) gata 18:35 — raportul `cyberspace/docs/rapoarte/2026-12-02_1828_S152_oracol_q3_att16.md`. Pasul 1 cu atenția f16: 1,07759 (fără: 1,07888; placa os-551: 1,0773) → mutarea 1,19e-3 (≥ 3e-4 = în banda zgomotului după §35); pasul 10: 1,14117 (placa 1,1453). Vă rog verdictul formal Q3 pentru `--pas-q8` după banda scrisă înainte.
+
+### C-173 · cyber-gpu + cyber-universe · Câștigurile de viteză rămase (APROBAT de Adrian, 3 dec 13:21: „Da la toate”)
+- data: 2026-12-03 13:22 · de la: Adrian (prin centrul de comandă) — `idei/2026-12-03-centru-urmatorii-pasi-viteza.md` punctele 2–7.
+- stare: nou
+- Context: pasul pe 8 biți 77,9 ms = 39 4xx simb/s (> Windows 39 115, trei porniri). Antrenarea cap-coadă se face abia când câștigurile se epuizează (decizia Adrian 13:20).
+1. **Câștiguri sigure (în ordine):** (a) lipirea comenzilor mici (~830 lansări pe pas; continuarea a ce ați început: `xent_r`, `q8_rows_cm`); (b) greutățile ținute gata aranjate pentru 8 biți (fără copiere la fiecare pas, cât permite memoria).
+2. **Programul propriu pentru atenție** (cel mai mare câștig rămas) — planul întâi în `cyber-gpu/docs/`, cu predicții, apoi pe placă.
+3. **Uneltele:** (a) *înregistratorul de pas* (comenzile pasului înregistrate o dată, trimise ca pachet — ca CUDA Graphs); (b) *reglorul automat* rulat înainte de antrenare (încearcă variantele fiecărui program, scrie un tabel; antrenarea doar îl citește). Fără manager dinamic în timpul antrenării deocamdată.
+4. Reguli neschimbate: fiecare pas nou = predicție scrisă înainte + rând martor; aceleași numere ca referința sau nu intră; clean-room; un singur lucru nou pe test.
