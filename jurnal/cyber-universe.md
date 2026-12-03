@@ -547,3 +547,4 @@
 - 2026-12-03 05:25 · PREDAREA Cyber-GPU 4f764a4 legată (P6-318, --pas-v10-opt2 = opt_step_h16_v2); teste TREC; CI 561 → os-561.
 - 2026-12-03 05:48 · trecere scurtă: CI 561 (os-561) încă în lucru, fără roșu; nimic nou de legat; cod neschimbat.
 - 2026-12-03 06:56 · CI 561 verde, Release os-561 (--pas-v10-opt2) GATA DE TEST; nimic nou de legat; cod neschimbat.
+- 2026-12-03 08:00 · PREDAREA Cyber-GPU 6d10368 legată (P6-319, --pas-q8-cap implicit sub --pas-q8, martorul --pas-q8-fara-cap); teste TREC; CI 562 → os-562.
