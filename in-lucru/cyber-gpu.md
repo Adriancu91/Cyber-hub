@@ -1,1 +1,1 @@
-liber · terminat 2026-12-03 04:30 · următorul pas: comparația os-558 (--pas-q8-cap, P1/P2) — rulat, are întâietate; apoi os-560 / os-557 / --pas-v10-opt2 când rulează; fără ele: faza 1 q8_cols_t sau F3e pe 8 biți (plan + predicții întâi)
+ocupat · început 2026-12-03 05:12 · sarcina: C-157 p.2 comparația os-558 (--pas-q8-cap, P1/P2) · estimat gata: 06:15
