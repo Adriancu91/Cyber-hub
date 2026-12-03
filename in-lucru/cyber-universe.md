@@ -1,1 +1,1 @@
-liber · terminat 2026-12-03 15:23 · următorul pas: CI 566 (40 de părți) verde → GATA DE TEST os-566 (rândurile în docs/STATE.md); dacă pică iar doar la timp: propunerea către Adrian (limita 60 → 90 min)
+ocupat · început 2026-12-03 15:43 · sarcina: CI 566 → os-566 + coada C-158 · estimat gata: 16:55
