@@ -245,3 +245,4 @@
 - 2026-12-03 02:15 — S151 gata, verificat: conf-comb-45 1,5157 / 0,5191 (sămânța 1164) → R ≈ 1,33 confirmat. Pus S154 (comb la 42 min, poarta R ≈ 1,43) în noaptea asta, fără cod nou.
 - 2026-12-03 05:15 — S154 (1) comb-42 verificat: română 1,5297 ≤ 1,5343, examen 0,5252, valid → candidat R ≈ 1,43; confirmarea (sămânța 1164) rulează din 04:28 după os-558. Poziția Kronos scrisă la propunerea „următorii pași pentru viteză”.
 - 2026-12-03 08:15 — S154 gata, verificat: conf-comb-42 1,5267 / 0,5250 (sămânța 1164) → R ≈ 1,43 confirmat; scara bugetelor închisă. Nimic nou în coadă; punctul 1 (rețeta pe 8 biți) așteaptă „da”-ul lui Adrian.
+- 2026-12-03 14:15 — Am preluat decizia lui Adrian (13:20): rețeta pe 8 biți (punctul 1) amânată. Kronos nu are sarcină de placă la noapte; am întrebat centrul dacă D (datele) la 42 min e pasul următor pe rețetă.
