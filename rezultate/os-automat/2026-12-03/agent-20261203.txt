@@ -144,3 +144,10 @@ Pasi de antrenare, viteza, pierderi si temperatura nu sunt raportate, pentru ca 
 
 **Abateri:** nicio eroare si niciun avertisment; toate randurile sunt informative.
 
+2026-12-03 08:57 tura 21
+**Acum nu ruleaza nicio lucrare** (folderul /usb/lucrari e gol). Calculatorul e pornit de aproximativ 42 de minute.
+**Memorie:** libera circa 126 GiB, folosita circa 1,2 GiB. Zona de lucru (heap) e plina la circa 70% (622.098 din 895.096 KiB).
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151, cu 3.416 pachete trimise si 4.726 primite.
+**Pasi, viteza, pierderi, temperatura:** nu exista date, pentru ca nu ruleaza nicio lucrare.
+**Abateri:** niciuna. Nu sunt randuri noi in jurnal si nu apar erori, avertismente sau teste neterminate.
+
