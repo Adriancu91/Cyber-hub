@@ -1,1 +1,1 @@
-ocupat · început 2026-12-03 17:42 · sarcina: PREDARE Cyber-GPU 34e9463 --pas-q8-pf (C-169 S7) + CI 567 · estimat gata: 19:30
+liber · terminat 2026-12-03 18:50 · următorul pas: CI 568 verde → GATA DE TEST os-568 (--pas-q8-pf; rândurile în docs/STATE.md, sesiunea 17:40), apoi PREDĂRI noi Cyber-GPU
