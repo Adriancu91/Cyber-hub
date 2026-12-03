@@ -259,3 +259,16 @@ Nu am date despre pași, viteză, pierderi sau temperatură, pentru că nu rulea
 **Temperatura** nu apare in date.
 **Nicio abatere:** jurnalul nu are randuri noi, deci nu sunt erori sau avertismente.
 
+2026-12-03 11:11 tura 1
+**Acum:** nicio lucrare nu ruleaza. Calculatorul e pornit de aproximativ 46 de minute. Reteaua merge (100 Mb/s, adresa 192.168.0.151).
+
+**Testul placii video:** s-a terminat. Toti cei 17 pasi au trecut, cu 4904 scrieri, iar jurnalul e salvat in /usb/raport/gpu-jurnal-407.txt.
+
+**Memorie:** libera aproximativ 129.700 MiB, folosita aproximativ 1.065 MiB. Temperatura nu apare in date.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub (gh-trimite) a esuat, cu codul 1.
+- Firul 5 a fost oprit fortat (codul -9).
+- Sistemul a blocat 11 scrieri care ieseau din zona permisa, toate la pasul i8e-golden.
+- O scriere pe stick-ul USB a durat 0,8 secunde, desi media e de 3,9 ms.
+
