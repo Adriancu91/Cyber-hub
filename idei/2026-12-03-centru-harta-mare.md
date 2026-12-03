@@ -100,6 +100,7 @@ virtualizare (KVM + QEMU). Conectarea: cu abonamentul.
 - **Urmări de știut:** cu OS-ul pornit continuu, Windows-ul de pe workstation nu mai e la îndemână (tipărit, Kronos pe PyTorch, legătura
   de azi a centrului cu workstation-ul, care trece prin aplicația Claude din Windows) → centrul lucrează prin canal, Kronos primește ferestre anunțate.
 - **Câștig imediat pentru cursele de viteză:** teste unul după altul, cu actualizare din Release, fără drumul prin Windows și fără stick scris de mână.
+- **Adrian, 3 dec 19:46–19:50:** „Workstation rămâne pe OS-ul nostru și îl putem controla de pe laptop, din Windows.” — „Mai stăm la viteze, dar adu-mi aminte când aceasta aduce un avantaj mai mare și atunci hotărâm în funcție de situație.” Semnele la care centrul îi reamintește: `placa/GHID_OPUS.md` §1b.
 - Înlocuiește varianta (A) din 4b (e aceeași telecomandă, cu față). (B) și (D) rămân pentru „aplicația oficială în OS”.
 
 ## 5. Ordinea propusă și ce se poate face în paralel

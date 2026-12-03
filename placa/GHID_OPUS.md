@@ -16,6 +16,19 @@ modul Opus”). Direcția e în `idei/2026-11-30-centru-tinta-x5.md` (C-170) și
 7. Lui Adrian îi scrii doar la rezultat, la o problemă sau la o întrebare; scurt, fără termeni tehnici; niciun mesaj între 23:00 și 07:00
    (placa lucrează oricum). Raportul de dimineață = trezire separată la 07:05, cu textul scris atunci, nu cu o zi înainte.
 
+## 1b. De reamintit lui Adrian (cerut de el; verifici la raportul de dimineață, în fiecare zi)
+- **„Workstation-ul rămâne pe OS-ul nostru, controlat de pe laptop” (Adrian, 3 dec 19:50: „mai stăm la viteze, dar adu-mi aminte când
+  aduce un avantaj mai mare și atunci hotărâm”).** Planul: `idei/2026-12-03-centru-harta-mare.md` §4d. **Îi reamintești, cu cifrele
+  zilei, când e adevărat MĂCAR UNUL din semnele de mai jos** (o singură dată pe semn, în raportul de dimineață, cu întrebarea „pornim?”):
+  1. drumul prin Windows costă mult: într-o zi, peste **1 h 30 de placă** pierdută pe reporniri / așteptat Windows-ul / stick (socotești:
+     ~10 min pe test × numărul de teste + golurile dintre teste), sau peste 8 teste OS pe zi;
+  2. Kronos nu mai are nevoie de Windows pe workstation câteva zile la rând (nicio sarcină PyTorch aprobată în `plan/coada.md`), sau
+     Kronos începe antrenarea în OS (K0);
+  3. un test OS trebuie să ruleze ore întregi fără întrerupere (probe lungi, antrenare în OS);
+  4. încă o întâmplare ca 2 dec 18:36 (placa blocată / liberă peste 1 h din cauza drumului Windows ↔ OS sau a stick-ului);
+  5. cursele de viteză se apropie de capăt (lista „piese rămase” a Cyber-GPU aproape goală) → oricum e prima unealtă din pasul 2.
+  Nu pornești nimic din §4d fără „da”-ul lui. Tot acolo așteaptă răspuns: „două rafturi” (§4c) și browserul (§4).
+
 ## 2. Procedura unui test OS pe placă (nu sări pași)
 1. Rândurile: din `cyber-universe/docs/STATE.md` („GATA DE TEST” = Release publicat + CI verde, verificat cu `gh api …/releases` și `…/actions/runs`).
    Citești STATE, nu textul Release-ului. Fiecare rând prin `python3 tools/verifica-rand.py "<rând>"` → „PRIMIT”.
