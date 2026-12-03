@@ -65,6 +65,10 @@ permisivă (mult mai repede, legal, dar nu „de la zero”). Regulile clean-roo
 - Piese care ar schimba harta: o placă video mai mare sau a doua placă (driverul nostru e scris pentru familia RTX 30) — dublează sau triplează ce se poate antrena.
 
 ## Aprobări
-- (completează Adrian, pe trepte)
+- **2026-12-03 19:28 — Adrian, ordinea mare („le facem pe rând”):**
+  1. **întâi trecem de viteze** (cursele de viteză, până la regula lui din 19:00: toate piesele exploatate, nicio piesă nouă);
+  2. **apoi uneltele cu care se poate lucra direct în sistemul nostru, fără Windows** (treptele O);
+  3. **când le avem:** lucrul la unelte continuă și, în paralel, **lunile de antrenare ale lui Kronos** (treptele K).
+  Deci nimic din O2–O6 și K1–K6 nu pornește acum, nici în paralel. Rămâne de hotărât de el, când ajungem acolo: browserul (propriu sau motor deschis).
 
 ## Discuție
