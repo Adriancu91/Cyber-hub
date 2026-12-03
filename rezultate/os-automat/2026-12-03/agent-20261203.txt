@@ -181,3 +181,14 @@ Jurnalul nu da cifre de temperatura, viteza sau pierderi.
 **Reteaua functioneaza:** e conectata la 100 Mb/s, cu adresa 192.168.0.151. Pana acum s-au trimis 531 de pachete si s-au primit 864.
 **Fara erori sau avertismente.** Pasii, viteza, pierderile si temperatura nu apar, pentru ca nu ruleaza nicio lucrare, iar temperatura nu e raportata.
 
+2026-12-03 09:40 tura 11
+**Ce ruleaza:** nicio lucrare din lista (/usb/lucrari e gol). Ultimul lucru din jurnal este testul de antrenare pe placa video. Calculatorul e pornit de circa 21 de minute, iar reteaua merge (100 Mb/s).
+
+**Testul mic de antrenare (antrenare-mini) a trecut:** 10 pasi facuti pe placa, cam 3,6 ms pe pas pe placa si 4,3 ms pe pas intreg. Viteza e de aproximativ 17.700 simboluri/secunda. Aproape tot timpul pasului se duce pe asteptarea placii.
+
+**Rezultatele se potrivesc cu calculul de control:** pierderea difera cu cel mult 0,0000001, greutatile cu cel mult 0,000009. Nu s-a scris nimic pe stick.
+
+**Abatere:** testul mare (antrenare-513, lot de 6 secvente) are verdictul 0, deci nu a trecut sau nu s-a terminat. Memoria pentru el a fost rezervata la inceput.
+
+**Memorie:** sunt libere circa 126 GiB, iar heap-ul e folosit 68% (612.271 din 895.096 KiB). Despre temperatura nu exista date.
+
