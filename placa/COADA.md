@@ -36,6 +36,7 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - U3: `test-placa --p8 --p8-s8` + lot 2 pe date reale (oracolul).
 
 ## Jurnalul plăcii (cel mai nou sus; un rând: ora, cine, ce, de ce)
+- 3 dec 18:40 · centru · os-566: rcm +1,96 ms (mai lent; copie-greutati 5,61 ms în loc de ~2,4). Martori 77,91 / **77,79 ms = 39 492** (v3 implicit, cel mai bun). Pornit: xent_r3 (v10 martor / cap-r3 / martor).
 - 3 dec 11:25 · centru · os-562 gata: q8 implicit 81,27, **q8-v3 77,92 (39 427, a treia citire > Windows)**, f16 cu toate 104,69 (29 342). Placa liberă până la os-563 (CI în lucru) — nimic util de repetat între timp.
 - 3 dec 10:18 · centru · opt2 −0,36 ms (DA), cap-r −0,55 ms (a doua citire). Pornit **os-562**: `--pas-q8` implicit (cu cap) / `--pas-q8 --pas-q8-v3` (record) / v10 + cap-r + opt2.
 - 3 dec 09:13 · centru · cap-r: 105,22 vs martor 105,51 (−0,29 ms, sub prezis). Pornit: v10 martor / opt2 / cap-r (martorul din nou la mijloc ar fi mai curat; aici câștigăm o citire în plus pentru cap-r).

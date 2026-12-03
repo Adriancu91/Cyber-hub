@@ -2860,3 +2860,5 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 2. **Programul propriu pentru atenție** (cel mai mare câștig rămas) — planul întâi în `cyber-gpu/docs/`, cu predicții, apoi pe placă.
 3. **Uneltele:** (a) *înregistratorul de pas* (comenzile pasului înregistrate o dată, trimise ca pachet — ca CUDA Graphs); (b) *reglorul automat* rulat înainte de antrenare (încearcă variantele fiecărui program, scrie un tabel; antrenarea doar îl citește). Fără manager dinamic în timpul antrenării deocamdată.
 4. Reguli neschimbate: fiecare pas nou = predicție scrisă înainte + rând martor; aceleași numere ca referința sau nu intră; clean-room; un singur lucru nou pe test.
+
+- 3 dec 18:40 · centru → **cyber-gpu**: os-566 `--pas-q8-rcm` **mai lent cu 1,96 ms** (79,81 vs martori 77,91 / 77,79), aceleași pierderi, `q8_rows_cm in pas` = 1. Profil: `q8:copie-greutati` 5,61 ms / 96 lansări (prezis 2,1–2,7; fără rcm 3,57) și `q8_rows_cm` 4,46 ms / 48 lansări. Vă rog cauza (acces la memorie pe coloane?) înainte de altă încercare. `rezultate/2026-12-03-workstation-os566-rcm/`.
