@@ -459,3 +459,14 @@ Agentul si gh-ia au citit cheile de pe stick (github.token, claude.cheie). In ju
 
 **Abateri:** in jurnal nu sunt randuri noi si nu apare nicio eroare sau avertisment. Nu exista date despre pasi, viteza, pierderi sau temperatura.
 
+2026-12-03 21:00 tura 11
+**Ce ruleaza:** testele de antrenare pe placa video (C-55). Nu e nicio lucrare in coada. Calculatorul e pornit de aproximativ 21 de minute, iar reteaua merge (100 Mb/s).
+
+**Antrenare-mini a trecut (verdict 1):** 10 pasi terminati, cam 3,6 ms pe pas pe placa si 4,3 ms pe pas intreg, adica aproximativ 17.700 simboluri pe secunda. Aproape tot timpul pasului se duce pe asteptarea placii (circa 3,6 ms).
+
+**Abateri fata de calculul de referinta:** sunt foarte mici. La pierdere abaterea e de 0,0000001, la greutati de 0,0000088, iar la norma de 0,0000006.
+
+**Antrenare-513 nu a trecut inca (verdict 0).** Pana acum doar s-a rezervat memoria si s-a stabilit lotul (6 secvente pe pas).
+
+**Memorie:** circa 126 GiB libera si 1,2 GiB folosita (heap 61%). Jurnalul nu da nicio temperatura si nu apare nicio eroare sau avertisment.
+
