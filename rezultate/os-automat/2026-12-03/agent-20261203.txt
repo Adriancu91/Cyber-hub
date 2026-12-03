@@ -192,3 +192,12 @@ Jurnalul nu da cifre de temperatura, viteza sau pierderi.
 
 **Memorie:** sunt libere circa 126 GiB, iar heap-ul e folosit 68% (612.271 din 895.096 KiB). Despre temperatura nu exista date.
 
+2026-12-03 09:51 tura 16
+**Ce ruleaza:** nicio lucrare pornita. Calculatorul merge de aproximativ 32 de minute. Placa video (GPU) scrie continuu in trei registri, cam o data la 0,03 secunde. Un contor avanseaza constant, de la 0x7300 la 0x8700.
+
+**Cifre:** memorie libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB (heap 12 MiB din 874 MiB). Nu exista date despre pasi, viteza, pierderi sau temperatura.
+
+**Retea:** legatura activa la 100 Mb/s, adresa 192.168.0.151. Pachete: 3054 trimise, 4227 primite.
+
+**Abateri:** nicio eroare si niciun avertisment in jurnal. Singura neregula este o scurta pauza de aproximativ 0,3 secunde in scrierile GPU (intre 1900.99 si 1901.33).
+
