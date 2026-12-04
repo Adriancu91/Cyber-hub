@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 10:35 · următorul pas: comparațiile --pas-q8-wqa (os-577) / --pas-q8-cst / --mm-s8-desparte când rulează (au întâietate); fără ele, următoarea piesă din „piese rămase” (plan + predicții întâi); programul persistent doar după proba --mm-s8-desparte
+ocupat · început 2026-12-04 11:12 · sarcina: C-157 coada — următoarea piesă din „piese rămase” (plan + predicții întâi) · estimat gata: 12:30
