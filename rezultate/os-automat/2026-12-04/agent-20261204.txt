@@ -310,3 +310,9 @@ Discuri gasite: SSD-ul SK hynix de 512 GB si stick-ul USB de 30 GB (montat, se p
 Internet: conectat prin cablu la 100 Mb/s, adresa 192.168.0.151, routerul raspunde.
 De urmarit: placa de retea a dat un mesaj ca un pas de pornire („LAN_INIT_DONE”) nu a venit, si driverul ei a fost testat pana acum doar in simulare. Totusi legatura functioneaza. Cititorul de carduri e gol, asta e normal.
 
+2026-12-04 22:30 tura 6
+Calculatorul e pornit de aproximativ 11 minute (646 s). Acum nu ruleaza nicio lucrare: in /usb/lucrari nu exista nicio fisa.
+Memorie: libera ~127 GB, folosita ~1 GB. Heap-ul e ocupat in proportie de ~96% (622147 din 648040 KiB).
+Retea: legatura activa la 100 Mb/s, IP 192.168.0.151; 549 de pachete trimise si 1041 primite.
+Nu exista date despre pasi, viteza, pierderi sau temperatura. In jurnal nu au aparut randuri noi, deci nu sunt erori sau avertismente.
+
