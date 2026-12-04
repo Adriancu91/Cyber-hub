@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 01:14 · sarcina: C-157 coada — o piesă din profilul os-588 (plan + predicții întâi) · estimat gata: 02:45
+liber · terminat 2026-12-05 01:40 · următorul pas: comparațiile de pe placă când rulează (-lns, --proba-gol-lansari, D3, -pp, -wsf/-wsu, -rw); altfel codul C-169 §77 (P1–P2: capetele -DPMAX + q8_wscale_g)
