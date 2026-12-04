@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 10:10 · sarcina: C-157 — comparațiile q8 dacă au rulat, altfel §63 pasul 2 (mm_s8_v9n_nt_rs_ns + M1/M2) · estimat gata: 11:40
+liber · terminat 2026-12-04 10:35 · următorul pas: comparațiile --pas-q8-wqa (os-577) / --pas-q8-cst / --mm-s8-desparte când rulează (au întâietate); fără ele, următoarea piesă din „piese rămase” (plan + predicții întâi); programul persistent doar după proba --mm-s8-desparte
