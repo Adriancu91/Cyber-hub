@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 11:41 · sarcina: CI 579 → os-579, apoi wip/P6-336 în main · estimat gata: 12:20
+liber · terminat 2026-12-04 13:06 · următorul pas: CI 582 verde → GATA DE TEST os-582 (--mm-s8-desparte); PREDĂRI noi Cyber-GPU; altfel coada C-158

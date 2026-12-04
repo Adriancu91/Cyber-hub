@@ -579,3 +579,4 @@
 - 2026-12-04 08:27 · PREDAREA Cyber-GPU `85f11f3` (`--pas-q8-wqa`, C-173 1a) legată: P6-334 în `main`, teste locale TREC (8 perechi, 113 lansări = T376); CI 577 → os-577.
 - 2026-12-04 10:35 · CI 577 roșu doar din ordinea textelor testului `-q8-wqa` (reparat, os-577 nu se publică); PREDĂRILE `dee88b2` + `c1aac27` + `466d31c` legate: P6-335 (`-wq` / `-v5` implicite, `--pas-q8-cst`) în `main` → CI 579 → os-579.
 - 2026-12-04 11:08 · PREDAREA Cyber-GPU `42ea226` (`--mm-s8-desparte`, C-169 §63) legată: P6-336 pe `wip/P6-336` (în `main` după CI 579), teste locale TREC; CI 579 încă rulează.
+- 2026-12-04 13:05 · CI 579 verde după reîncercarea unei părți (timp depășit pe runner lent) → os-579 GATA DE TEST (`-wqa`, `-cst`; `-wq` / `-v5` implicite); P6-336 (`--mm-s8-desparte`) în `main` → CI 582.
