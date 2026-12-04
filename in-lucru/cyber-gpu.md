@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 07:45 · următorul pas: comparațiile os-576 (-v5 / -v6), apoi --pas-q8-wqa / --pas-q8-cst când rulează (au întâietate); fără ele, următoarea piesă rămasă (rotunjirile X înainte lipite în LayerNorm sau mm_s8_v9n_nt_rs) — plan + predicții întâi
+ocupat · început 2026-12-04 08:12 · sarcina: C-157 — rezultatele noi din OS (os-576 / --pas-q8-*), altfel următoarea piesă C-173 · estimat gata: 09:40
