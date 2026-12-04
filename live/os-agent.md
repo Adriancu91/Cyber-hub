@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-04 14:28 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-04 14:31 (ceasul OS-ului) · tura 2 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-04 14:28, acum)
+## Rezumatul lui Claude (2026-12-04 14:28; urmatorul la abatere sau la ~10 min)
 **Ce ruleaza:** calculatorul tocmai a pornit (de 2,7 secunde). Nu ruleaza nicio lucrare, iar in /usb/lucrari nu e nicio fisa.
 
 **Memorie:** libera aproape toata (circa 130 GB). Sistemul foloseste doar circa 35 MB.
@@ -22,25 +22,25 @@ Pasi, viteza, pierderi si temperatura nu apar, pentru ca nu ruleaza nicio lucrar
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 2.68 s
+pornit de 151.57 s
 $ mem
-memorie: libera 130728 MiB, folosita 36112 KiB (heap 11492 / 12740 KiB)
+memorie: libera 130425 MiB, folosita 346352 KiB (heap 23522 / 74824 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 7, primite 6
+  pachete trimise 204, primite 293
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e9000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e9000, RDBAH 00000000, RDH 00000006, RDT 00000005, TDH 00000007, TDT 00000007 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e9000, RDBAH 00000000, RDH 00000005, RDT 00000004, TDH 0000000c, TDT 0000000c (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[   1.570] INFO  net: DHCP: adresa 192.168.0.151, masca 255.255.255.0, ruta 192.168.0.1, DNS 192.168.0.1, pentru 7200 s
-[   2.310] INFO  drepturi: agent a cerut /usb/github.token
-[   2.650] INFO  drepturi: agent a cerut /usb/claude.cheie
-[   2.670] INFO  drepturi: gh-ia a cerut /usb/github.token
-[   2.690] INFO  net: arp primit: raspuns de la 192.168.0.1 (xx:xx:xx:xx:xx:xx) pentru 192.168.0.151
+[ 151.580] INFO  gpu: jurnal: bar0 w 0xb830a0: 0x00100000 <- 0x00100000 => 0x00100000
+[ 151.620] INFO  gpu: jurnal: bar0 w 0xb830a4: 0x00000000 <- 0x00000000 => 0x00000000
+[ 151.650] INFO  gpu: jurnal: bar0 w 0xb830b0: 0x00000001 <- 0x80000001 => 0x80000001
+[ 151.680] INFO  gpu: jurnal: nota: soneria canalului de lucru (I10): scriere fara recitire
+[ 151.720] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
 ```
