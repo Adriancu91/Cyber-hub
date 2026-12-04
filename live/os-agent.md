@@ -1,17 +1,13 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-04 08:44 (ceasul OS-ului) · tura 15 · fara abateri noi
+**Actualizat:** 2026-12-04 08:46 (ceasul OS-ului) · tura 16 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-04 08:35; urmatorul la abatere sau la ~10 min)
-**Ce ruleaza:** Calculatorul e pornit de aproximativ 21 de minute. Pe placa video s-a incheiat testul mic de antrenare „antrenare-mini” si a trecut (verdict 1). In coada nu asteapta nicio lucrare.
-
-**Pasi si viteza:** S-au facut 10 pasi. Un pas dureaza pe placa aproximativ 3,6 ms, iar un pas intreg aproximativ 4,3 ms. Cea mai mare parte din timp se duce pe asteptarea placii. Viteza este de aproximativ 17.700 simboluri pe secunda.
-
-**Pierderi:** Jurnalul nu arata valoarea pierderii, ci doar cat de departe e rezultatul fata de calculul de referinta. Abaterile sunt foarte mici: pierdere 0,0000001, greutati 0,0000088, norma 0,0000006.
-
-**Memorie, temperatura, retea:** Memoria folosita este de aproximativ 1,2 GiB, iar libera de aproximativ 126 GiB. Zona de lucru e plina cam 59%. Temperatura nu apare in date. Reteaua e conectata la 100 Mb/s.
-
-**Abatere:** Testul mare „antrenare-513” are verdict 0, adica nu a trecut sau nu s-a terminat. Memoria pentru el a fost rezervata la inceput, iar lotul era de 6 secvente pe pas.
+## Rezumatul lui Claude (2026-12-04 08:46, acum)
+**Acum:** nu ruleaza nicio lucrare. Calculatorul porneste placa video (GPU), pas cu pas, si e pornit de aproximativ 31,5 minute.
+**GPU:** pasii I6 (FWSEC-FRTS, WPR2) si I4 (booter_load, booter_unload, bootloader, gsp-570.144) au trecut toti cu „ok”. Pasul gsp a durat cam 9 secunde. Ultimele randuri arata ca se incarca urmatoarea componenta, iar lantul nu s-a terminat inca.
+**Abatere:** de doua ori apare „falcon: RESET_READY nu a venit; continui”. Placa nu a confirmat resetarea, dar programul a mers mai departe.
+**Nota din jurnal:** „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+**Cifre:** pasi, viteza, pierderi si temperatura nu apar acum. Memoria e aproape toata libera: aproximativ 126 GiB liberi, 1,2 GiB folositi. Reteaua merge la 100 Mb/s, fara probleme.
 
 ## Abateri noi
 - niciuna
@@ -19,25 +15,25 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1771.85 s
+pornit de 1895.01 s
 $ mem
-memorie: libera 129524 MiB, folosita 1269064 KiB (heap 665459 / 895096 KiB)
+memorie: libera 129524 MiB, folosita 1269064 KiB (heap 11972 / 895096 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 2164, primite 4312
+  pachete trimise 3075, primite 5206
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000018, RDT 00000017, TDH 00000014, TDT 00000014 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000016, RDT 00000015, TDH 00000003, TDT 00000003 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1771.870] INFO  gpu: jurnal: bar0 w 0xb830b0: 0x00000001 <- 0x80000001 => 0x80000001
-[1771.910] INFO  gpu: jurnal: nota: soneria canalului de lucru (I10): scriere fara recitire
-[1771.950] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
-[1771.980] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
-[1772.020] INFO  gpu: jurnal: bar0 w 0x001700: 0x00000000 <- 0x00001b33 => 0x00001b33
+[1884.630] INFO  gpu: jurnal: pas i6-wpr2-citit: ok
+[1884.720] INFO  gpu: jurnal: pas I4: booter_load-570.144: ok
+[1884.800] INFO  gpu: jurnal: pas I4: booter_unload-570.144: ok
+[1884.870] INFO  gpu: jurnal: pas I4: bootloader-570.144: ok
+[1893.950] INFO  gpu: jurnal: pas I4: gsp-570.144: ok
 ```
