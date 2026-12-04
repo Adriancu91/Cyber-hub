@@ -26,3 +26,10 @@ Temperatura nu apare in date. In jurnal nu e niciun rand nou, deci nu exista ero
 
 **Abateri:** nicio eroare si niciun avertisment. Singurul semn de urmarit e verdictul 0 la antrenare-513.
 
+2026-12-04 05:21 tura 16
+Placa video trece prin pașii de pornire: încărcarea programelor interne (FWSEC-FRTS, zona protejată WPR2, booter și bootloader) s-a terminat cu „ok” la toți pașii.
+Nu rulează nicio lucrare de antrenare, deci nu există pași, viteză sau pierderi de raportat. Temperatura nu apare în date.
+Memorie: liberă circa 126 GiB, folosită circa 1,2 GiB (heap circa 72 MiB din 874 MiB).
+Rețea: conectată la 100 Mb/s, IP 192.168.0.151, 2995 pachete trimise și 3811 primite. Calculatorul este pornit de circa 32 de minute.
+Nu apar erori sau avertismente. Jurnalul se oprește după pasul bootloader, iar pașii următori ai plăcii video nu apar încă.
+
