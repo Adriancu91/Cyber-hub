@@ -2885,7 +2885,7 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - rezultat (cyber-universe): OS-ul citește tabloul din nou după 500 ms când 0x20 e singurul motiv de oprire sub 60 °C și oprește doar dacă 0x20 rămâne (0x08/0x40/0x80, ≥ 60 °C fără a doua citire și ≥ 85 °C = oprire imediată, pragurile neschimbate), cu rândurile `kw 0x20 …` în jurnal; biblioteca Cyber-GPU nu a trebuit schimbată (auto-test SIMULARE cu 9 cazuri: MERGE).
 
 ### C-175 · kronos · Datele (D): amestecul pe surse la 42 de minute (plan scris pe Fable; Adrian, 3 dec 19:05: „Da plan”)
-- data: 2026-12-03 19:30 · de la: centrul de comandă · stare: preluat (2026-12-03 20:15, supraveghetor) — **S155** (D0, procesor, aprobat de acum) și **S157** (D1 pe placă, după S155 gata, de preferat noaptea 4→5 dec) în `plan/coada.md`
+- data: 2026-12-03 19:30 · de la: centrul de comandă · stare: preluat (2026-12-03 20:15, supraveghetor) — S155 (D0) gata 3 dec 23:58; S157 (D1) gata 4 dec 04:40: A / C / B toate „ajută” (C cea mai bună, 1,4869); **S158** (A + C la 42, apoi treapta de 38 min + confirmare) aprobat pentru noaptea 4→5 dec în `plan/coada.md`
 - Planul întreg: `idei/2026-12-03-centru-datele-D.md`. Pe scurt: D0 (procesor: harta surselor, unealta `laborator_date.py`, martori noi
   pentru cod / numere / fabule / Europarl măsurați pe modelele S154) → D1 (o noapte: m0, A, C, B la 42 min) → tabelul de decizie din §5.
 - Continuă C-170 / C-171 (laboratorul „rețeta”, aprobat 30 nov 14:39). Doar fișiere noi în `unelte/` + teste; nimic în `kronos/`,

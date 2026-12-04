@@ -249,3 +249,4 @@
 - 2026-12-03 20:15 — C-175 (datele D) și C-176 (Adam bf16) preluate: S155 = D0 pe procesor (de acum), S156 = proba Adam bf16 pe procesor (după D0), S157 = D1 pe placă din noaptea 4→5 dec. La noapte Kronos nu cere placa.
 - 2026-12-03 23:15 — S155 (D0) oprit la verificarea hărții: diferența = exact „\r\n”-urile TinyStories (14.554.902). Regula corectată, exactă; planul D copiat în `plan/` al Kronos; S155 reluat. Părțile W2 în simboluri: en 41 %, cod 17,5 %, numere 8 %.
 - 2026-12-04 02:15 — S156 (Adam bf16) verificat: m + v închis (v blocat 99 %), doar m candidat → `integrare/kronos/ADAM_BF16.md`, C-176 gata. S157 (D1) pe placă din 00:43: m0 în bandă (1,5291 / 0,5260), A / C / B până ~04:00.
+- 2026-12-04 05:15 — S157 (D1) verificat: m0 în bandă; A 1,5073, C 1,4869, B 1,5006 — toate ajută (prag 1,5182), B + C nepermisă (engleza > 0,535). S158 aprobat pentru noaptea 4→5: A + C la 42, apoi treapta de 38 min cu cea mai bună + confirmare.
