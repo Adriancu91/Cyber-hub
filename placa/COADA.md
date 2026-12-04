@@ -129,3 +129,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 09:20, 4 dec (centru): confirmare v5 peste -wq GATA — −0,70 ms, record 40 752 simb/s (104,2 %). Placa liberă; S158 Kronos de la 19:00.
 - 13:20, 4 dec (centru): os-579 pe stick (cmp 4/4), teste.txt martor --pas-q8 / --pas-q8-wqa / martor; porneste-test scris. Urmează -cst în a doua pornire.
 - 14:25, 4 dec (centru): os-579 -wqa GATA — −2,62 ms → implicit; record 42 202 simb/s (107,9 %). Pornesc -cst.
+- 15:30, 4 dec (centru): os-579 -cst OPRIT (argument invalid: profil v10 cu alt număr de lansări) → cerut reparare. Placa liberă.
