@@ -1,17 +1,26 @@
-# Laborator TUF — raport (scris de centru din raportul sesiunii „Laborator TUF”, 4 dec 2026 21:26)
+# Laborator TUF — raport
 
-**Faza 1 (P6-332 / C-177, pasul 1): GATA.** Ubuntu 24.04.5 LTS (nucleu 7.0.0-44), i7-11800H 16 fire, 64 GB RAM.
+**Actualizat: 2026-12-04 21:47 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-- Instalat: qemu-system-x86 8.2.2, ovmf 2024.02, xorriso, mtools, dosfstools, fdisk, make, python3 3.12.3, git 2.43, curl, jq, gh 2.45; **build-essential (gcc 13.3) — lipsă din plan, fără el „linker cc not found”**; Rust nightly 1.102.0 (2026-12-03) + rust-src + x86_64-unknown-none. Utilizator `adrian` (nu `cyber`) în grupul `kvm`.
-- `tools/env-check.sh` → mediul e complet; `/dev/kvm` merge. Repo-uri doar citite: cyber-universe `0370c29`, cyber-gpu `84380c2`; `git status` curat. `gh` neautentificat.
+## Acum
+Faza 2a (Tailscale) și accesul GitHub: **GATA**. În lucru: măsurarea setului de siguranță al plăcii (P6-332) cu 6 QEMU în paralel.
+
+## Ce s-a făcut
+- **Faza 1 (P6-332 pasul 1): GATA.** Ubuntu 24.04.5 LTS, i7-11800H 16 fire, 64 GB RAM. Instalat: QEMU 8.2.2, OVMF, xorriso, mtools, dosfstools, fdisk, make, python3 3.12, git 2.43, curl, jq, gh 2.45, **build-essential (gcc 13.3, lipsă din plan)**, Rust nightly 1.102.0 (2026-12-03) + rust-src + x86_64-unknown-none. `adrian` în grupul `kvm`. `tools/env-check.sh` → mediul e complet; `/dev/kvm` merge.
 - Construcții: `--usb` ~37 s, `--gpu-scrie --usb` 24 s.
 
-| scenariu (KVM, serial) | CI GitHub | TUF cu build | TUF doar QEMU |
+| scenariu (KVM, unul după altul) | CI GitHub | TUF cu build | TUF doar QEMU |
 |---|---|---|---|
 | boot | 47 s | 21 s | 6 s |
 | gpu-i6 | 64 s | 53 s | 29 s |
 | kronos-gpu-antrenare-513-atentie-ds | 824 s | 143 s | 139 s |
 
-→ scenariul lung **~6× mai rapid**.
+- **Faza 2a — Tailscale: GATA.** Tailscale 1.106.4 instalat cu scriptul oficial, logat cu contul lui Adrian; TUF apare ca `tuf`. Vede workstation-ul `desktop-br58s2c` (ping ~100 ms; deocamdată prin releul Tailscale din Amsterdam, nu direct). Tailscale SSH **oprit**; fără nod de ieșire, fără rute; nicio altă setare schimbată.
+- **GitHub: `gh` autentificat** (contul Adriancu91). TUF scrie DOAR în hub, în `laborator-tuf/`; cyber-universe și cyber-gpu doar citire; fără Release-uri.
 
-**Urmează:** (1) setul de siguranță întreg cu 6 QEMU în paralel (`tools/durate-ci.py`), ținta ≤ 15 min; (2) `build-essential` în P6-332 pasul 1; (3) de la Adrian: Tailscale + acces GitHub; apoi `tools/candidat.sh` (scris de sesiunea OS).
+## Urmează
+1. Setul de siguranță al plăcii (P6-332) cu 6 QEMU în paralel → durata totală vs. ținta ≤ 15 min (rezultat aici, la următoarea actualizare).
+2. `build-essential` de adăugat în P6-332 pasul 1 (sesiunea OS).
+
+## Aștept de la Adrian
+Nimic acum.
