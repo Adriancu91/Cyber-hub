@@ -1,39 +1,46 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-04 14:09 (ceasul OS-ului) · tura 22 · fara abateri noi
+**Actualizat:** 2026-12-04 14:11 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-04 14:07; urmatorul la abatere sau la ~10 min)
-**Nicio lucrare nu ruleaza acum**; folderul de lucrari e gol, deci nu exista pasi, viteza sau pierderi de raportat.
-Calculatorul e pornit de aproximativ **42 de minute**.
-Memorie: libera circa **126 GiB**, folosita circa **1,2 GiB**; zona de lucru a programelor e plina in proportie de aproximativ **70%** (608 din 874 MiB).
-Reteaua functioneaza: conectat la **100 Mb/s**, adresa 192.168.0.151, cu 3572 de pachete trimise si 4574 primite.
-Temperatura nu apare in date. In jurnal nu sunt randuri noi, deci **nicio eroare sau avertisment**.
+## Rezumatul lui Claude (2026-12-04 14:11, acum)
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de circa 46 de minute, iar reteaua merge (100 Mb/s, adresa 192.168.0.151).
+
+**Testul placii video (C-54):** s-a terminat. Toti cei 17 pasi au trecut, cu 5048 scrieri. Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Jurnalul complet e in /usb/raport/gpu-jurnal-439.txt.
+
+**Memoria:** libera aproape 127 GiB, folosita circa 1 GiB.
+
+**Pasi, viteza de invatare, pierderi, temperatura:** nu apar in datele primite.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub (gh-trimite) a esuat, cu codul 1.
+- Firul 5 a fost oprit fortat (codul -9).
+- O scriere pe stick-ul USB a durat 812 ms, desi in medie dureaza 3,9 ms.
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 2 min, fara Claude)
+## Cifrele brute (la fiecare 0 min, fara Claude)
 ```
 $ uptime
-pornit de 2664.90 s
+pornit de 2753.90 s
 $ mem
-memorie: libera 129524 MiB, folosita 1269076 KiB (heap 796646 / 895096 KiB)
+memorie: libera 129698 MiB, folosita 1090764 KiB (heap 11495 / 895096 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 3726, primite 4769
+  pachete trimise 4536, primite 5559
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e9000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e9000, RDBAH 00000000, RDH 00000001, RDT 00000000, TDH 0000000e, TDT 0000000e (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e9000, RDBAH 00000000, RDH 00000017, RDT 00000016, TDH 00000018, TDT 00000018 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[2664.810] INFO  gpu: jurnal: bar0 w 0x001700: 0x00014645 <- 0x00014655 => 0x00014655
-[2664.850] INFO  gpu: jurnal: bar0 w 0x001700: 0x00014655 <- 0x00014645 => 0x00014645
-[2664.890] INFO  gpu: jurnal: bar0 w 0x001700: 0x00014645 <- 0x00014655 => 0x00014655
-[2664.930] INFO  gpu: jurnal: bar0 w 0x001700: 0x00014655 <- 0x00014645 => 0x00014645
-[2664.960] INFO  gpu: jurnal: bar0 w 0x001700: 0x00014645 <- 0x00014655 => 0x00014655
+[2743.220] INFO  gpu: gpu0: i12-q8-matvec: TRECE
+[2743.230] INFO  gpu: gpu0: i13-strat: TRECE
+[2743.230] INFO  gpu: gpu0: i14-simbol: TRECE
+[2743.240] INFO  gpu: gpu0: bus-master-oprit: TRECE
+[2743.240] INFO  gpu: gpu0: tur-dupa: TRECE
 ```
