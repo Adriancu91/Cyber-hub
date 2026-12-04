@@ -569,3 +569,4 @@
 - 2026-12-04 01:39 · PREDAREA C-173 A1 legată: P6-331 `--pas-atentie-v5` (dS fără zerourile inutile), testată local, pe `wip/` până la os-573; planul C-177 (TUF, candidat de placă) scris: `docs/plans/P6-332.md`.
 - 2026-12-04 02:37 · CI 573 verde → os-573 GATA DE TEST (`xent_r3` implicit sub `--pas-v10`); P6-331 (`--pas-atentie-v5`) în `main` → CI 575 → os-575.
 - 2026-12-04 02:47 · trecere scurtă: CI 575 rulează (→ os-575, `--pas-atentie-v5`); nimic nou de legat.
+- 2026-12-04 03:20 · trecere scurtă: CI 575 blocat `queued` (GitHub 502), os-575 întârzie; nimic nou de legat.
