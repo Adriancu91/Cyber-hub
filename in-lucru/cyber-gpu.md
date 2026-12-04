@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 21:30 · următorul pas: comparațiile os-588 (-cst / -csw / -lns / --proba-gol-lansari) când rulează, apoi D3, --pas-q8-pp, --pas-q8-wsf / -wsu; fără ele: următoarea piesă din profilul pasului pe 8 biți (plan + predicții întâi)
+ocupat · început 2026-12-04 22:12 · sarcina: C-157 coada, următoarea piesă din profilul pasului pe 8 biți (C-169, plan + predicții) · estimat gata: 23:10
