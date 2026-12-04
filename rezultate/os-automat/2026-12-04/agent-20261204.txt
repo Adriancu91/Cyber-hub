@@ -40,3 +40,9 @@ Pasi, viteza si pierderi nu exista, pentru ca nu ruleaza nimic. Temperatura nu a
 **Reteaua:** conectata la 100 Mb/s, adresa 192.168.0.151, cu 3404 pachete trimise si 4553 primite.
 Nu apar erori, avertismente sau teste neterminate.
 
+2026-12-04 05:36 tura 1
+**Acum:** nu ruleaza nicio lucrare (lista e goala). Calculatorul e pornit de aproximativ 46 de minute. Reteaua merge la 100 Mb/s, adresa 192.168.0.151.
+**Placa video:** testul complet s-a terminat cu toti cei 17 pasi trecuti (5150 scrieri, 8 GB memorie video). Sistemul a blocat 11 scrieri care ieseau din zona permisa, toate la pasul „i8e-golden”.
+**Memorie:** libera aproximativ 129.698 MiB, folosita aproximativ 1.065 MiB. Nu exista date despre pasi de antrenare, viteza, pierderi sau temperatura.
+**Abateri:** trimiterea rapoartelor pe GitHub (gh-trimite) a esuat cu codul 1. Un alt proces (firul 5) a fost oprit fortat (cod -9). Scrierea pe USB a avut un varf lent de 814,6 ms, desi media a fost 4 ms.
+
