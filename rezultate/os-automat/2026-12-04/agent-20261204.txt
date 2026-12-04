@@ -242,3 +242,10 @@ Pasi, viteza, pierderi si temperatura nu apar, pentru ca nu ruleaza nicio lucrar
 - Dupa initializare, o scriere repetata (0x110c00) primeste mereu **0xffffffff**, adica valoarea nu se schimba. Se intampla la fiecare secunda, de 5 ori pana acum, si poate insemna ca acea zona a placii nu raspunde.
   abatere: [1016.770] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
 
+2026-12-04 14:58 tura 14
+Calculatorul e pornit de aproximativ 27 de minute și **nu rulează nicio lucrare** (folderul de lucrări e gol).
+Fiindcă nu rulează nimic, nu există pași, viteză sau pierderi. Temperatura nu apare în date.
+Memorie: liberi aproximativ 126 GB, folosiți aproximativ 1,2 GB. Heap-ul este ocupat în proporție de aproximativ 70% (622 din 895 MB).
+Rețea: conectată la 100 Mb/s, adresa 192.168.0.151, 2100 de pachete trimise și 3198 primite.
+Jurnalul nu are rânduri noi și nu apar erori sau avertismente.
+
