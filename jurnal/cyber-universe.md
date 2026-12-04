@@ -573,3 +573,4 @@
 - 2026-12-04 04:10 · CI 575 verde → os-575 GATA DE TEST (`--pas-atentie-v5`); PREDARE `61ffcc8` legată: P6-333 `--pas-atentie-v6` în `main` → CI 576 → os-576.
 - 2026-12-04 04:16 · trecere scurtă: CI 576 rulează (→ os-576, `--pas-atentie-v6`); nimic nou de legat.
 - 2026-12-04 04:46 · trecere scurtă: CI 576 rulează (→ os-576, `--pas-atentie-v6`); nimic nou de legat.
+- 2026-12-04 05:58 · CI 576 verde → os-576 GATA DE TEST (`--pas-atentie-v6`; rânduri martor / -v5 / -v6 / martor); nimic nou de legat.
