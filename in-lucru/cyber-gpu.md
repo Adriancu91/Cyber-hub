@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 20:43 · următorul pas: comparațiile os-588 (-cst / -csw / -lns / --proba-gol-lansari) când rulează, apoi D3, --pas-q8-pp, --pas-q8-wsu; fără ele: W3 pentru F (finish_wsf, zona contoarelor, −49 QMD) și nota --pas-q8-wsf
+ocupat · început 2026-12-04 21:12 · sarcina: C-169 §73 W3 pentru F (finish_wsf, −49 QMD) + nota --pas-q8-wsf · estimat gata: 22:45
