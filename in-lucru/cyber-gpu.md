@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 09:30 · următorul pas: comparațiile --pas-q8-wqa (os-577) / --pas-q8-cst când rulează (au întâietate); fără ele, §63 pasul 2: programul de probă mm_s8_v9n_nt_rs_ns + M1/M2, apoi nota --mm-s8-desparte
+ocupat · început 2026-12-04 10:10 · sarcina: C-157 — comparațiile q8 dacă au rulat, altfel §63 pasul 2 (mm_s8_v9n_nt_rs_ns + M1/M2) · estimat gata: 11:40
