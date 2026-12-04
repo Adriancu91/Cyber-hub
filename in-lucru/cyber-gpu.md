@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 07:11 · sarcina: C-157 coada — C-173 (1a) pasul 2 colsum / colsum_part (sau comparațiile de pe placă, dacă au venit) · estimat gata: 08:41
+liber · terminat 2026-12-04 07:45 · următorul pas: comparațiile os-576 (-v5 / -v6), apoi --pas-q8-wqa / --pas-q8-cst când rulează (au întâietate); fără ele, următoarea piesă rămasă (rotunjirile X înainte lipite în LayerNorm sau mm_s8_v9n_nt_rs) — plan + predicții întâi
