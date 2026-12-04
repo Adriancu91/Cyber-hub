@@ -130,3 +130,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 13:20, 4 dec (centru): os-579 pe stick (cmp 4/4), teste.txt martor --pas-q8 / --pas-q8-wqa / martor; porneste-test scris. Urmează -cst în a doua pornire.
 - 14:25, 4 dec (centru): os-579 -wqa GATA — −2,62 ms → implicit; record 42 202 simb/s (107,9 %). Pornesc -cst.
 - 15:30, 4 dec (centru): os-579 -cst OPRIT (argument invalid: profil v10 cu alt număr de lansări) → cerut reparare. Placa liberă.
+- 15:36, 4 dec (centru): os-582 pe stick (cmp 4/4), un rând --mm-tc --mm-s8-desparte; porneste-test scris.
