@@ -127,3 +127,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 07:12, 4 dec (centru): os-576 pe stick (cmp 4/4), teste.txt martor / atentie-v5 / atentie-v6 (3 rânduri, fără al doilea martor — limita de 3), porneste-test scris. Raportul de dimineață trimis; §1b semnul 1 adevărat (9 porniri OS pe 3 dec) → reamintit.
 - 08:17, 4 dec (centru): os-576 GATA — v5 −0,31 ms (de confirmat), v6 +0,86 ms (NU). Pornit confirmarea v5 peste -wq: martor / v5 / martor (teste.txt cmp OK).
 - 09:20, 4 dec (centru): confirmare v5 peste -wq GATA — −0,70 ms, record 40 752 simb/s (104,2 %). Placa liberă; S158 Kronos de la 19:00.
+- 13:20, 4 dec (centru): os-579 pe stick (cmp 4/4), teste.txt martor --pas-q8 / --pas-q8-wqa / martor; porneste-test scris. Urmează -cst în a doua pornire.
