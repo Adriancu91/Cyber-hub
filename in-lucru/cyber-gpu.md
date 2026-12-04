@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 17:11 · sarcina: C-169 §70 — codul -DPERSIST (mm_s8_v9n_nt_rs_pp) + R1–R3 în SIMULARE · estimat gata: 18:30
+liber · terminat 2026-12-04 18:30 · următorul pas: comparațiile os-587 (-csw / -lns / --proba-gol-lansari) când rulează, apoi rândul de probă D3 și --pas-q8-pp (R4–R5, nota C-169_S70_mm-s8-pp.md); fără ele: plan + predicții pentru scara lui q8_wscale în q8_wq
