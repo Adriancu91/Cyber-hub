@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-04 23:45 (ceasul OS-ului) · tura 11 · fara abateri noi
+**Actualizat:** 2026-12-04 23:48 (ceasul OS-ului) · tura 12 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-04 23:45, acum)
+## Rezumatul lui Claude (2026-12-04 23:45; urmatorul la abatere sau la ~10 min)
 **Acum:** nicio lucrare in coada. Placa video a terminat testul mic de antrenare (antrenare-mini), iar testul mare (antrenare-513, lot de 6 secvente pe pas) are verdictul 0, deci nu a trecut. Calculatorul e pornit de aproximativ 21 de minute.
 
 **Testul mic, trecut (verdict 1):** 10 pasi facuti pe placa, cam 3,6 ms pe pas pe placa si 4,4 ms pe pas intreg. Viteza: aproximativ 17.700 simboluri pe secunda. Cea mai mare parte din timp e asteptarea dupa placa (aproximativ 3,6 ms din pas).
@@ -21,17 +21,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1269.94 s
+pornit de 1413.89 s
 $ mem
-memorie: libera 129524 MiB, folosita 1269064 KiB (heap 501524 / 895096 KiB)
+memorie: libera 129524 MiB, folosita 1269064 KiB (heap 622146 / 895096 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 1802, primite 3406
+  pachete trimise 1990, primite 3807
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 0000000e, RDT 0000000d, TDH 0000000a, TDT 0000000a (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 0000001f, RDT 0000001e, TDH 00000006, TDT 00000006 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
