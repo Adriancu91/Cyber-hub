@@ -249,3 +249,11 @@ Memorie: liberi aproximativ 126 GB, folosiți aproximativ 1,2 GB. Heap-ul este o
 Rețea: conectată la 100 Mb/s, adresa 192.168.0.151, 2100 de pachete trimise și 3198 primite.
 Jurnalul nu are rânduri noi și nu apar erori sau avertismente.
 
+2026-12-04 15:02 tura 16 ABATERE
+**Acum:** nicio lucrare pornita. Calculatorul merge de aproximativ 32 de minute, iar in jurnal apare doar testul placii video (GPU), etapa „fereastra cu Adrian” (C-55, P6-42).
+**Memorie:** sunt folositi aproximativ 1,2 GB si liberi aproximativ 126 GB. Reteaua e conectata la 100 Mb/s, cu 3084 de pachete trimise si 4237 primite. Pasi, viteza, pierderi si temperatura nu apar in date.
+**GPU:** pornirea procesorului intern al placii (pasul I8) s-a terminat cu „ok”, dar a durat aproximativ 32 de secunde.
+**Abatere:** in timpul pornirii placa a raportat de 2 ori o eroare la partea de afisare (Display Engine): „NV_ERR_INVALID_DMA_SPECIFIER”.
+**Abatere:** scrierea repetata in registrul 0x110c00 nu se aplica. Se scrie 0, dar valoarea citita ramane 0xffffffff de fiecare data (6 incercari).
+  abatere: [1898.470] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
