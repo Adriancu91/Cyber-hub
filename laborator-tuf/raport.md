@@ -1,6 +1,6 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-04 23:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-04 23:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
 ## Acum
 **Setul de siguranță al plăcii (P6-332): 9 min 36 s „la rece” și 7 min 32 s „la cald”, cu 6 QEMU în paralel; toate 13 TREC de ambele dăți → ținta ≤ 15 min e atinsă.**
@@ -88,9 +88,16 @@ Ce înseamnă:
 - **gh autentificat** (Adriancu91). TUF scrie DOAR în hub, în `laborator-tuf/`; cyber-universe și cyber-gpu doar citire; fără Release-uri.
 
 ## Urmează (propuneri pentru centru / sesiunea OS)
-1. `tests/set-placa.txt` cu cei 12 scenarii de mai sus (+ scenariul opțiunii schimbate) și `tools/candidat.sh` — de scris de sesiunea OS. Scriptul meu de măsurare (6 locuri, cele mai lungi primele) poate fi baza.
-2. `build-essential` de adăugat în P6-332 pasul 1.
-3. Opțional: o a doua măsurare „caldă” (cu cache-ul păstrat), ca să știm durata unui candidat obișnuit.
+1. `tests/set-placa.txt` cu cele 12 scenarii ale setului (+ scenariul opțiunii schimbate) și `tools/candidat.sh` — de scris de sesiunea OS. Scriptul meu de măsurare (locuri separate, cele mai lungi primele, porturile fixe pe rând) poate fi baza; e doar local pe TUF, nu în vreun repo.
+2. Cele 4 reparații de mediu de la „CI complet” (limba, `asteapta=`, testele de procesor, construcțiile mai puține deodată).
+3. `build-essential` de adăugat în P6-332 pasul 1.
+
+## Note
+- cyber-universe și cyber-gpu: neatinse (`git status` curat). Copiile de lucru: `~/proiecte/tuf-lucru/s1…s8` (~16 GB, păstrate pentru rulările calde).
+- Ubuntu face singur actualizările de securitate zilnic (următoarea pe 5 dec ~06:15). Dacă schimbă QEMU sau nucleul, cifrele de mai sus se pot mișca puțin. N-am schimbat setarea.
 
 ## Aștept de la Adrian
 Nimic acum.
+
+---
+**GATA NOAPTEA** — 2026-12-04 23:24. Toate cele 3 puncte ale sarcinii de noapte sunt făcute: măsurarea caldă (7 min 32 s), CI complet (57 min 50 s; 11 picări din mediu, toate trec când mediul e ca pe GitHub), `idei-ubuntu.md` (20 de idei). Fără sudo, fără commit în cyber-universe / cyber-gpu.
