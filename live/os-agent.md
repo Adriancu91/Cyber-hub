@@ -1,15 +1,17 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-04 05:08 (ceasul OS-ului) · tura 10 · fara abateri noi
+**Actualizat:** 2026-12-04 05:10 (ceasul OS-ului) · tura 11 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-04 05:00; urmatorul la abatere sau la ~10 min)
-Calculatorul e pornit de circa 11 minute. Nu ruleaza nicio lucrare: lista din /usb/lucrari e goala, deci nu exista pasi, viteza sau pierderi de raportat.
+## Rezumatul lui Claude (2026-12-04 05:10, acum)
+**Acum:** testul scurt de antrenare pe placa video (antrenare-mini) s-a terminat cu bine, verdict 1 (trecut). A pornit testul mare, **antrenare-513**: deocamdata are **verdict 0** (lot de 6 secvente pe pas, memoria rezervata din start), deci pare inca neterminat. Nicio lucrare in coada.
 
-Memorie: libera aproximativ 127 GB, folosita aproximativ 991 MB. Heap-ul e plin in proportie de 97% (622146 din 641124 KiB).
+**Cifre test mini:** 10 pasi pe placa, cam 3,6 ms pe pas pe placa si 4,3 ms pe pas intreg, aproximativ 17.700 simboluri pe secunda. Cel mai mult timp se duce pe asteptarea placii.
 
-Reteaua e conectata la 100 Mb/s, cu adresa 192.168.0.151. S-au trimis 476 de pachete si s-au primit 776.
+**Pierderi:** fata de calculul de referinta, pierderea difera cu cel mult 0,0000001, iar greutatile cu cel mult 0,0000088. Abaterile sunt foarte mici.
 
-Temperatura nu apare in date. In jurnal nu e niciun rand nou, deci nu exista erori sau avertismente.
+**Calculator:** pornit de circa 21 de minute. Memorie folosita circa 1,2 GiB, libera circa 126 GiB, iar zona de lucru interna e plina cam pe 56%. Reteaua e conectata la 100 Mb/s. Temperatura nu apare in date.
+
+**Abateri:** nicio eroare si niciun avertisment. Singurul semn de urmarit e verdictul 0 la antrenare-513.
 
 ## Abateri noi
 - niciuna
@@ -17,21 +19,25 @@ Temperatura nu apare in date. In jurnal nu e niciun rand nou, deci nu exista ero
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1144.19 s
+pornit de 1266.66 s
 $ mem
-memorie: libera 129524 MiB, folosita 1269064 KiB (heap 286581 / 895096 KiB)
+memorie: libera 129524 MiB, folosita 1269064 KiB (heap 501523 / 895096 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 1687, primite 2171
+  pachete trimise 1754, primite 2305
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 0000001b, RDT 0000001a, TDH 00000017, TDT 00000017 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000001, RDT 00000000, TDH 0000001a, TDT 0000001a (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1131.570] INFO  gpu: jurnal: valoare kt antrenare-mini urcarea arenei o data (us, placa) = 0x00000980
+[1217.340] INFO  gpu: jurnal: valoare kt antrenare-mini trimitere: inregistrarile citite (us median) = 0x0000000d
+[1217.380] INFO  gpu: jurnal: valoare kt antrenare-mini verdict (1/0) = 0x00000001
+[1217.420] INFO  gpu: jurnal: valoare kt antrenare-513 verdict (1/0) = 0x00000000
+[1217.450] INFO  gpu: jurnal: valoare kt pas-513 ram contigua luata la inceput (E11) = 0x00000001
+[1217.490] INFO  gpu: jurnal: valoare kt antrenare-513 lot (secvente pe pas) = 0x00000006
 ```
