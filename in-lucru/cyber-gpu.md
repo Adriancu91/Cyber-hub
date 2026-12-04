@@ -1,1 +1,1 @@
-liber · terminat 2026-12-05 01:25 · următorul pas: comparațiile de pe placă când rulează (-lns, --proba-gol-lansari, D3, -pp, -wsf/-wsu, -rw; martorul -csw); dacă Adrian dă DA la C-178 (2): proba d3h; altfel o piesă din profilul os-588 (plan + predicții întâi)
+ocupat · început 2026-12-05 01:14 · sarcina: C-157 coada — o piesă din profilul os-588 (plan + predicții întâi) · estimat gata: 02:45
