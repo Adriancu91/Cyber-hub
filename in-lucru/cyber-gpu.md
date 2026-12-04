@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 20:11 · sarcina: C-169 §72 cod (q8_wmax_sc + q8_wscale_u, W1–W3 în SIMULARE) · estimat gata: 21:41
+liber · terminat 2026-12-04 20:43 · următorul pas: comparațiile os-588 (-cst / -csw / -lns / --proba-gol-lansari) când rulează, apoi D3, --pas-q8-pp, --pas-q8-wsu; fără ele: W3 pentru F (finish_wsf, zona contoarelor, −49 QMD) și nota --pas-q8-wsf
