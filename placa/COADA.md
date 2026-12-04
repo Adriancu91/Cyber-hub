@@ -124,3 +124,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 29 nov 22:40 · centru · reluat testele de noapte (oprisem greșit la 22:00 — 64 min pierdute).
 - 04:46, 4 dec (centru): os-571 pe stick (cmp 4/4), teste.txt: martor --pas-q8 / --pas-q8 --pas-q8-wq / martor (lot 6, date reale), porneste-test scris după S157 LIBER 04:40.
 - 05:55, 4 dec (centru): os-571 GATA — `-wq` −2,06 ms → implicit; record 40 457 simb/s (103,4 % Windows). Placa liberă.
+- 07:12, 4 dec (centru): os-576 pe stick (cmp 4/4), teste.txt martor / atentie-v5 / atentie-v6 (3 rânduri, fără al doilea martor — limita de 3), porneste-test scris. Raportul de dimineață trimis; §1b semnul 1 adevărat (9 porniri OS pe 3 dec) → reamintit.
