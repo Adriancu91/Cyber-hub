@@ -1,9 +1,32 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-04 21:59 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-04 22:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
 ## Acum
-**Setul de siguranță al plăcii (P6-332) măsurat: 9 min 36 s cu 6 QEMU în paralel, toate 13 TREC → ținta ≤ 15 min e atinsă.** TUF e liber.
+**Setul de siguranță al plăcii (P6-332): 9 min 36 s „la rece” și 7 min 32 s „la cald”, cu 6 QEMU în paralel; toate 13 TREC de ambele dăți → ținta ≤ 15 min e atinsă.**
+Sarcina de noapte (în lucru): (1) măsurarea caldă — GATA; (2) toate scenariile CI pe TUF; (3) idei din Ubuntu.
+
+## Măsurarea „caldă” (4 dec 2026, 22:01–22:08, același commit `0370c29`)
+Aceleași 6 copii, cu tot ce s-a construit data trecută păstrat — așa ar rula un candidat obișnuit.
+
+| scenariu | rece | cald |
+|---|---|---|
+| kronos-gpu-antrenare-513-q8-csw-lns | 574 s | 451 s |
+| kronos-gpu-antrenare-513-q8-pp | 575 s | 451 s |
+| kronos-gpu-antrenare-513-tablou | 398 s | 272 s |
+| kronos-gpu-antrenare-513-atentie-ds | 255 s | 148 s |
+| gpu-tur | 200 s | 104 s |
+| gpu-i14d | 188 s | 90 s |
+| ghpush | 108 s | 79 s |
+| gpu-i9 | 97 s | 97 s |
+| gpu-i6 | 30 s | 30 s |
+| update | 51 s | 23 s |
+| boot | 32 s | 24 s |
+| stick-complet | 35 s | 10 s |
+| build-stick | 62 s | 2 s |
+| **Total (ceas)** | **9 min 36 s** | **7 min 32 s** |
+
+Un candidat obișnuit (cache păstrat) ≈ **7,5 min** de teste; cu `git fetch`, `verifica-rand`, `release-files` și publicarea, estimez ~8–9 min (DEDUS). Durata o dau tot cele două scenarii `q8` (~7,5 min fiecare).
 
 ## Rezultatul măsurării (4 dec 2026, 21:49–21:58, cyber-universe `0370c29`)
 Fiecare din cele 6 locuri are propria copie a codului (`~/proiecte/tuf-lucru/s1…s6`) și construiește **de la zero** (fără cache): durata include construcția. KVM pornit. Durate scoase cu `tools/durate-ci.py`.
