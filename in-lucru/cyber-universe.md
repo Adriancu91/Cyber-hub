@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 00:11 · sarcina: CI 591 → os-591; wip/P6-342 în main → CI → GATA DE TEST · estimat gata: 02:10
+liber · terminat 2026-12-05 01:15 · următorul pas: CI 592 verde → GATA DE TEST os-592 (martor / -wsf / -wsu / martor); apoi wip/P6-344 (P6-343 -rw + P6-344 -cst implicit) rebase pe main → CI → GATA DE TEST (martor / -rw / martor / -rw); coada C-158
