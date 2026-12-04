@@ -171,3 +171,14 @@ Mici abateri, fără erori sau avertismente: placa de rețea a raportat că un s
 - **Jurnal:** nu are randuri noi, deci nu apar erori sau avertismente.
 - **Ce lipseste:** nu exista cifre de pasi, viteza sau pierderi, pentru ca nu ruleaza nimic. Nici temperatura nu apare in date.
 
+2026-12-04 13:45 tura 11
+**Ce ruleaza:** testul mic de antrenare pe placa video (antrenare-mini) a trecut (verdict 1). Nu e nicio lucrare in coada. Calculatorul e pornit de aproximativ 21 de minute.
+
+**Cifre:** 10 pasi terminati pe placa, cam 3,6 ms per pas pe placa si 4,3 ms per pas intreg, adica aproximativ 17.700 simboluri pe secunda. Aproape tot timpul pasului se duce pe asteptarea placii.
+
+**Precizie fata de referinta:** pierderile difera cu cel mult 0,0000001, iar greutatile cu cel mult 0,0000088. Abaterile sunt foarte mici.
+
+**Memorie:** sunt folositi aproximativ 1,2 GB, iar liberi raman aproximativ 126 GB. Zona interna e plina cam 63%. Reteaua merge (100 Mb/s). Nu am primit date despre temperatura.
+
+**Abatere:** testul mare antrenare-513 are verdict 0, deci nu a trecut. A pornit cu 6 secvente pe pas, iar memoria pentru el s-a luat corect la inceput.
+
