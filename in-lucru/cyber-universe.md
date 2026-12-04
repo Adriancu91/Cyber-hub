@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 05:12 · sarcina: trecere scurtă C-158 — verific CI 576 (os-576, --pas-atentie-v6) și PREDĂRI noi · estimat gata: 05:20
+liber · terminat 2026-12-04 05:16 · următorul pas: CI 576 verde → GATA DE TEST os-576 (`--pas-atentie-v6`, rânduri martor / -v5 / -v6 / martor); apoi PREDĂRI noi Cyber-GPU
