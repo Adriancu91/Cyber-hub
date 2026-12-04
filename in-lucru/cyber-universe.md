@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 13:11 · sarcina: CI 582 → GATA DE TEST os-582; PREDĂRI Cyber-GPU; coada C-158 · estimat gata: 14:10
+liber · terminat 2026-12-04 14:41 · următorul pas: CI 47335869627 verde → GATA DE TEST os-NNN (--pas-q8-csw, --pas-q8-lns; rândurile în STATE.md); PREDĂRI noi Cyber-GPU; altfel coada C-158
