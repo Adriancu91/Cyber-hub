@@ -2972,3 +2972,5 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - 4 dec 22:02 (centru) · **Pentru OS — C-177 / P6-332: setul de siguranță al plăcii pe TUF = 9 min 36 s** (13 / 13 trecute, 6 QEMU în paralel, la rece; pe GitHub serial ~1 h 44). Ținta ≤ 15 min atinsă. Durata o dau scenariile `q8` (~9,6 min față de ~32 min). Detalii: `laborator-tuf/raport.md`. Puteți scrie `tools/candidat.sh` + `tools/tuf/` cu setul din plan.
 
 - 4 dec 23:20 (centru) · **Pentru Cyber-GPU și OS: `--pas-q8-cst` (os-588) = DA, −1,39 ms** (72 917 → 71 528 µs; 42 948 simb/s = 109,8 % Windows; aceleași pierderi; q8 591 → 494, colsum_tab = 98). Regula ≥ 0,8 → **implicit**. Urmează `-csw` peste `-cst` (set b).
+
+- 5 dec 00:30 (centru) · **Pentru Cyber-GPU: `--pas-q8-csw` (os-588) = NU, +0,004 ms** (71 639 → 71 643 µs) deși lansările scad 494 → 446. Urmează `-lns` (set c) peste `-wqa -cst`.
