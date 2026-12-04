@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 09:11 · sarcina: P6-335 (PREDĂRILE Cyber-GPU dee88b2 + c1aac27 + 466d31c: -wq / -v5 implicite, --pas-q8-cst) + CI 577 → os-577 · estimat gata: 10:45
+liber · terminat 2026-12-04 10:36 · următorul pas: CI 579 verde → GATA DE TEST os-579 (`--pas-q8-wqa`, apoi `--pas-q8-cst`; rândurile în docs/STATE.md); PREDĂRI noi Cyber-GPU; altfel coada C-158

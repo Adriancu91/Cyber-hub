@@ -577,3 +577,4 @@
 - 2026-12-04 06:15 · trecere scurtă: nimic nou de legat (ultima PREDARE `61ffcc8` legată), os-576 așteaptă testul pe placă; cod neschimbat.
 - 2026-12-04 06:45 · trecere scurtă: nimic nou de legat, os-576 încă netestat; cod neschimbat.
 - 2026-12-04 08:27 · PREDAREA Cyber-GPU `85f11f3` (`--pas-q8-wqa`, C-173 1a) legată: P6-334 în `main`, teste locale TREC (8 perechi, 113 lansări = T376); CI 577 → os-577.
+- 2026-12-04 10:35 · CI 577 roșu doar din ordinea textelor testului `-q8-wqa` (reparat, os-577 nu se publică); PREDĂRILE `dee88b2` + `c1aac27` + `466d31c` legate: P6-335 (`-wq` / `-v5` implicite, `--pas-q8-cst`) în `main` → CI 579 → os-579.
