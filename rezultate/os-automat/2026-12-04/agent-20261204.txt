@@ -290,3 +290,16 @@ Nu există pași, viteză, pierderi sau temperatură de raportat, fiindcă nu ru
 
 Agentul si gh-ia au citit fisierele cu cheile (GitHub si Claude).
 
+2026-12-04 15:43 tura 1
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de aproape 10 minute. Reteaua merge (100 Mb/s), iar memoria e aproape toata libera (~424 MiB folositi).
+
+**Placa video:** testul a trecut toti cei 17 pasi, cu 8921 de scrieri, si a gasit 8 GiB de memorie video. Jurnalul complet e in /usb/raport/gpu-jurnal-445.txt.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri ale placii video care ieseau din zona permisa (la pasul i8e-golden). Protectia a functionat, dar testul a incercat scrieri nepermise.
+- Trimiterea rapoartelor pe GitHub a esuat (gh-trimite a iesit cu codul 1).
+- Un proces (firul 5) a fost oprit fortat (cod -9).
+- O scriere pe stick a durat 823 ms, mult peste media de 4 ms.
+
+Nu am date despre pasi de antrenare, viteza, pierderi sau temperatura.
+
