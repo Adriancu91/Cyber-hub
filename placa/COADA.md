@@ -136,3 +136,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 17:36, 4 dec (centru): niciun Release nou până la 17:45 (CI 584 roșu pe timp → os-587 vine diseară) → placa rămâne pentru S158 Kronos (19:00); os-587 (-csw, -lns) noaptea după S158.
 - 21:30, 4 dec (centru): TUF are Ubuntu 24.04.5; Laborator TUF faza 1 gata (KVM ~6× CI). Raport în laborator-tuf/raport.md.
 - 22:13, 4 dec (centru): S158 Kronos gata 21:10 (A+C: română 1,4879 ✓, examen 0,5480 ✗); os-588 pe stick (cmp 4/4), set (a) martor -wqa / -cst / martor, porneste-test scris. os-590 (D3, -pp) după anunț.
+- 23:20, 4 dec (centru): os-588 -cst DA −1,39 ms → record 42 948 (109,8 %). Pornesc set (b) -csw.
