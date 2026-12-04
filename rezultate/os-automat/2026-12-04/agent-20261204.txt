@@ -182,3 +182,10 @@ Mici abateri, fără erori sau avertismente: placa de rețea a raportat că un s
 
 **Abatere:** testul mare antrenare-513 are verdict 0, deci nu a trecut. A pornit cu 6 secvente pe pas, iar memoria pentru el s-a luat corect la inceput.
 
+2026-12-04 13:56 tura 16
+Calculatorul merge de aproximativ 32 de minute. Nu ruleaza nicio lucrare (niciun antrenament), asa ca nu exista pasi, viteza sau pierderi de raportat.
+Placa video primeste scrieri repetate in aceleasi trei registre, cam 30 pe secunda. Doua valori cresc constant (de la 0x2200 la 0x3600), iar a treia ramane la 0x614. Toate scrierile au fost acceptate.
+Memorie: aproape toata e libera (circa 126 GiB). Sunt folosite doar circa 1,2 GiB.
+Retea: conectata la 100 Mb/s, adresa 192.168.0.151, pachetele circula normal.
+Nu apar erori sau avertismente. Lipsesc datele despre temperatura.
+
