@@ -132,3 +132,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 15:30, 4 dec (centru): os-579 -cst OPRIT (argument invalid: profil v10 cu alt număr de lansări) → cerut reparare. Placa liberă.
 - 15:36, 4 dec (centru): os-582 pe stick (cmp 4/4), un rând --mm-tc --mm-s8-desparte; porneste-test scris.
 - 16:20, 4 dec (centru): os-582 desparte GATA (9/9 trec; D0 12,86 / D1 3,17 / D2 2,04 ms ×12). Placa liberă; S158 Kronos de la 19:00.
+- 16:25, 4 dec (centru): C-178 trimis la cyber-gpu (analiză pe hârtie gpu-unlock; fără cod GPL, fără scrieri pe placă).
