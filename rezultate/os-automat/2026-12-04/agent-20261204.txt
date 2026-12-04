@@ -75,3 +75,10 @@ Temperatura nu apare în date. În jurnal nu sunt rânduri noi, deci nici erori 
 
 **Memorie:** sunt folosiți aproximativ 1,2 GB, iar liberi aproximativ 126 GB. Rezerva internă e plină în proporție de 64%. Temperatura nu apare în date. Nu există erori sau avertismente în jurnal.
 
+2026-12-04 07:46 tura 16
+Calculatorul merge de aproximativ 32 de minute. Nu ruleaza nicio lucrare: dosarul cu lucrari e gol, deci nu exista pasi, viteza sau pierderi de raportat.
+In jurnal apar doar mesaje informative de la placa video, care primeste aceleasi trei setari repetat, cam de 10 ori pe secunda, cu un contor care tot creste (de la 0x5100 la 0x6600).
+Memorie: folosit aproximativ 1,2 GB, liber aproximativ 126 GB.
+Reteaua e conectata la 100 Mb/s, cu adresa 192.168.0.151.
+Temperatura nu apare in date. Nu sunt erori sau avertismente.
+
