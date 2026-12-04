@@ -15,3 +15,14 @@ Reteaua e conectata la 100 Mb/s, cu adresa 192.168.0.151. S-au trimis 476 de pac
 
 Temperatura nu apare in date. In jurnal nu e niciun rand nou, deci nu exista erori sau avertismente.
 
+2026-12-04 05:10 tura 11
+**Acum:** testul scurt de antrenare pe placa video (antrenare-mini) s-a terminat cu bine, verdict 1 (trecut). A pornit testul mare, **antrenare-513**: deocamdata are **verdict 0** (lot de 6 secvente pe pas, memoria rezervata din start), deci pare inca neterminat. Nicio lucrare in coada.
+
+**Cifre test mini:** 10 pasi pe placa, cam 3,6 ms pe pas pe placa si 4,3 ms pe pas intreg, aproximativ 17.700 simboluri pe secunda. Cel mai mult timp se duce pe asteptarea placii.
+
+**Pierderi:** fata de calculul de referinta, pierderea difera cu cel mult 0,0000001, iar greutatile cu cel mult 0,0000088. Abaterile sunt foarte mici.
+
+**Calculator:** pornit de circa 21 de minute. Memorie folosita circa 1,2 GiB, libera circa 126 GiB, iar zona de lucru interna e plina cam pe 56%. Reteaua e conectata la 100 Mb/s. Temperatura nu apare in date.
+
+**Abateri:** nicio eroare si niciun avertisment. Singurul semn de urmarit e verdictul 0 la antrenare-513.
+
