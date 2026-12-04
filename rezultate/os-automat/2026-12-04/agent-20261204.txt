@@ -128,3 +128,10 @@ Temperatura nu apare in date. In jurnal nu sunt randuri noi, deci nu sunt erori 
 
 **Abatere:** Testul mare „antrenare-513” are verdict 0, adica nu a trecut sau nu s-a terminat. Memoria pentru el a fost rezervata la inceput, iar lotul era de 6 secvente pe pas.
 
+2026-12-04 08:46 tura 16
+**Acum:** nu ruleaza nicio lucrare. Calculatorul porneste placa video (GPU), pas cu pas, si e pornit de aproximativ 31,5 minute.
+**GPU:** pasii I6 (FWSEC-FRTS, WPR2) si I4 (booter_load, booter_unload, bootloader, gsp-570.144) au trecut toti cu „ok”. Pasul gsp a durat cam 9 secunde. Ultimele randuri arata ca se incarca urmatoarea componenta, iar lantul nu s-a terminat inca.
+**Abatere:** de doua ori apare „falcon: RESET_READY nu a venit; continui”. Placa nu a confirmat resetarea, dar programul a mers mai departe.
+**Nota din jurnal:** „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+**Cifre:** pasi, viteza, pierderi si temperatura nu apar acum. Memoria e aproape toata libera: aproximativ 126 GiB liberi, 1,2 GiB folositi. Reteaua merge la 100 Mb/s, fara probleme.
+
