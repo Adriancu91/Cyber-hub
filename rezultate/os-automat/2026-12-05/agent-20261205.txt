@@ -7,3 +7,11 @@
 - **Temperatura:** nu apare in date.
 - **Abateri:** niciuna. Jurnalul nu are randuri noi, deci nu sunt erori sau avertismente.
 
+2026-12-05 00:11 tura 1
+- **Ce ruleaza:** nicio lucrare. Calculatorul e pornit de circa 46 de minute. Testul placii video (C-54) s-a terminat.
+- **Placa video:** toti cei 17 pasi au **trecut**, cu 4989 scrieri. Placa are 8 GB memorie.
+- **Memoria calculatorului:** libera circa 127 GB, folosita circa 1 GB. Reteaua merge (100 Mb/s).
+- **Temperatura, viteza si pierderi:** jurnalul nu le arata.
+- ⚠️ **Scrieri blocate:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Protectia a functionat, dar e o abatere.
+- ⚠️ **Rapoartele nu s-au trimis:** trimiterea pe GitHub (gh-trimite) a esuat cu codul 1. In plus, firul 5 a fost oprit fortat (cod -9). Stick-ul USB a scris lent uneori, cel mai mult 0,8 secunde la o scriere.
+
