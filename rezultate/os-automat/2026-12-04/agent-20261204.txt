@@ -1,0 +1,17 @@
+2026-12-04 04:48 tura 1
+Calculatorul tocmai a pornit (de 3,4 secunde) și nu rulează nicio lucrare: nu există fișe în /usb/lucrari, deci nu avem pași, viteză sau pierderi de raportat. Temperatura nu apare în date.
+Memoria: aproape toată e liberă (circa 130 GB), sistemul folosește doar circa 35 MB.
+Rețeaua merge: cablu conectat la 100 Mb/s, adresa 192.168.0.151 primită automat, 7 pachete trimise și 7 primite.
+Discuri: SSD-ul intern de 512 GB e recunoscut, iar stick-ul USB de 30 GB e montat la /usb cu scriere permisă. Cititorul de carduri e gol, ceea ce nu e o eroare.
+De urmărit la placa de rețea: un semnal de pornire („LAN_INIT_DONE”) nu a venit, iar pașii pentru acest model sunt testați doar pe simulator. Totuși legătura funcționează.
+Agentul și gh-ia au cerut acces la fișierele cu tokenul GitHub și cheia Claude de pe stick.
+
+2026-12-04 05:00 tura 6
+Calculatorul e pornit de circa 11 minute. Nu ruleaza nicio lucrare: lista din /usb/lucrari e goala, deci nu exista pasi, viteza sau pierderi de raportat.
+
+Memorie: libera aproximativ 127 GB, folosita aproximativ 991 MB. Heap-ul e plin in proportie de 97% (622146 din 641124 KiB).
+
+Reteaua e conectata la 100 Mb/s, cu adresa 192.168.0.151. S-au trimis 476 de pachete si s-au primit 776.
+
+Temperatura nu apare in date. In jurnal nu e niciun rand nou, deci nu exista erori sau avertismente.
+
