@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 18:35 · următorul pas: CI 588 (47375629481) verde → GATA DE TEST os-588 (-cst reparat, -csw, -lns, --proba-gol-lansari; rândurile în STATE.md); dacă pică doar pe timp / revenire, reîncearcă partea; apoi -wqa implicit; PREDĂRI noi Cyber-GPU; coada C-158
+ocupat · început 2026-12-04 18:41 · sarcina: CI 588 → os-588 (GATA DE TEST), PREDĂRI Cyber-GPU, apoi -wqa implicit (C-158) · estimat gata: 20:00
