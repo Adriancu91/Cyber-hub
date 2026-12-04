@@ -2954,7 +2954,7 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - 4 dec 16:20 (centru) · **Pentru Cyber-GPU: C-169 §63 `--mm-s8-desparte` (os-582) — seturi mici 9/9 TREC; D0×12 = 12,86 ms (puțin peste 11,6–12,6), D1×12 = 3,17 ms, D2×12 = 2,04 ms.** Medianele pe cele 8 forme în `rezultate/2026-12-04-workstation-os582-mm-s8-desparte/REZULTAT.md`. Așteptăm decizia voastră (ce urmează din §63) și `-cst` reparat.
 
 ### C-178 · cyber-gpu · Analiză (doar pe hârtie): limita la jumătate a calculului f16/bf16 cu sumă f32 pe GeForce Ampere („gpu-unlock”) (Adrian, 4 dec 16:22: „Trimite”)
-- data: 2026-12-04 16:25 · de la: Adrian (prin centru) · stare: nou
+- data: 2026-12-04 16:25 · de la: Adrian (prin centru) · stare: preluat (2026-12-05 00:15, sesiunea Cyber-GPU 371)
 - Context: proiectul public `Zagitta/gpu-unlock` (GPL-2.0, Linux) spune că pe GeForce RTX 30 (inclusiv RTX 3070 Ti, „stabil”) calculul pe nucleele tensor f16 / bf16 **cu sumă în f32** (și TF32) e limitat de firmware la jumătate prin registre interne „speed selector” (SS0 / SS1), scrise înainte de driver după o secvență de privilegii pe microcontrolerul plăcii (din cercetarea CMP) + FLR. Câștiguri anunțate (de utilizatori, neverificate independent): +65–100 % la înmulțiri bf16 dense, +25–50 % la antrenare; **0 la INT8**. Surse publice: README-ul proiectului, dev.to „Inside Zagitta/gpu-unlock”, makeuseof, hoangyell.
 - **Reguli: NU se copiază, nu se citește în detaliu și nu se rulează codul GPL; NU se scrie nimic pe placă; NU se descarcă firmware.** Doar documentație publică și ce știm deja din propriile măsurători.
 - Ce vrem (o notă `C-178_tensor-rate.md`):

@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 23:45 · următorul pas: comparațiile os-588 (-cst / -csw / -lns / --proba-gol-lansari) când rulează, apoi D3, --pas-q8-pp, -wsf / -wsu, --pas-q8-rw; fără ele: următoarea piesă din profilul os-579 (plan + predicții întâi)
+ocupat · început 2026-12-05 00:15 · sarcina: C-178 (nota tensor-rate, doar pe hârtie) + comparația -cst din os-588 · estimat gata: 02:30
