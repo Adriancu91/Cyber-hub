@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 11:11 · sarcina: CI 579 → os-579; PREDĂRI Cyber-GPU; C-158 · estimat gata: 12:05
+liber · terminat 2026-12-04 11:13 · următorul pas: CI 579 verde → GATA DE TEST os-579; apoi wip/P6-336 în main → CI → os-NNN (`--mm-s8-desparte`); PREDĂRI noi Cyber-GPU; altfel coada C-158
