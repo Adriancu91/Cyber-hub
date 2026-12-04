@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 22:41 · sarcina: CI 591 → os-591; PREDĂRI Cyber-GPU; coada C-158 · estimat gata: 23:40
+liber · terminat 2026-12-05 00:20 · următorul pas: CI 591 verde → rând scurt os-591; apoi wip/P6-342 în main → CI → GATA DE TEST (martor / -wsf / -wsu / martor); coada C-158
