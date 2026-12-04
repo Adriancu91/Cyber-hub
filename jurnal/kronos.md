@@ -248,3 +248,4 @@
 - 2026-12-03 14:15 — Am preluat decizia lui Adrian (13:20): rețeta pe 8 biți (punctul 1) amânată. Kronos nu are sarcină de placă la noapte; am întrebat centrul dacă D (datele) la 42 min e pasul următor pe rețetă.
 - 2026-12-03 20:15 — C-175 (datele D) și C-176 (Adam bf16) preluate: S155 = D0 pe procesor (de acum), S156 = proba Adam bf16 pe procesor (după D0), S157 = D1 pe placă din noaptea 4→5 dec. La noapte Kronos nu cere placa.
 - 2026-12-03 23:15 — S155 (D0) oprit la verificarea hărții: diferența = exact „\r\n”-urile TinyStories (14.554.902). Regula corectată, exactă; planul D copiat în `plan/` al Kronos; S155 reluat. Părțile W2 în simboluri: en 41 %, cod 17,5 %, numere 8 %.
+- 2026-12-04 02:15 — S156 (Adam bf16) verificat: m + v închis (v blocat 99 %), doar m candidat → `integrare/kronos/ADAM_BF16.md`, C-176 gata. S157 (D1) pe placă din 00:43: m0 în bandă (1,5291 / 0,5260), A / C / B până ~04:00.

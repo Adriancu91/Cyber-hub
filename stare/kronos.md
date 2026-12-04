@@ -1,26 +1,25 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-03 23:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-12-04 02:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
-- Rețeta: **R ≈ 1,43 confirmat** (comb la 42 min: 1,5297 / 1,5267; praguri 1,5343 / 0,5444). Scara bugetelor închisă.
-- **S155 (C-175, D0) oprit la 21:45 la verificarea hărții, reluat la 23:15:** diferența de 14.554.902 octeți = exact „\r\n”-urile din TinyStories (tokenizarea le citește ca „\n”). Cu traducerea, toate 11 granițele cad exact pe simboluri. Regula de verificare corectată (tot exactă); planul D copiat întocmai în `plan/plan_D_centru.md` al Kronos.
-- Părțile W2 **în simboluri** (informativ, din diagnostic): `en` 41,03 % · `wiki` 11,71 % · `web` 10,95 % · `carti` 2,95 % · `ro_alt` 7,86 % · `cod` 17,47 % · `numere` 8,03 % (în octeți codul și numerele par mai mici: 15,1 % / 5,1 %).
-- Laboratorul Kronos e LIBER; la noapte (3→4 dec) Kronos **nu cere placa**.
+- Rețeta: **R ≈ 1,43 confirmat** (comb la 42 min: 1,5297 / 1,5267; praguri 1,5343 / 0,5444).
+- **S155 (D0) gata** (3 dec 23:58): harta W2 verificată, `laborator_date.py` + martorii noi (cod 1,10, numere 0,59), pre-înregistrarea `date_d1`.
+- **S156 (C-176, Adam bf16) gata, verificat:** m + v în bf16 → închis (v blocat 99,13 %); doar m → candidat. `integrare/kronos/ADAM_BF16.md`.
+- **S157 (D1) rulează pe placă din 00:43** (prima noapte după D0, cum permitea sarcina): **m0 în bandă** (română 1,5291 / `examen_bpb` 0,5260; ținta benzii 1,5282 / 0,5251), 6.021 MB / 64 °C. A din 01:29, apoi C și B; sfârșit ~04:00.
 
 ## Urmează
-- S155 (D0, procesor: harta, `laborator_date.py`, martorii, pre-înregistrarea `date_d1`) → S156 (Adam bf16, procesor, ≤ 30 min).
-- **S157 = D1 pe placă** (m0, A, C, B la 42 min, ~3 h 40 cu examenele): noaptea **4→5 dec de la 19:00**, doar dacă D0 e gata; predarea K2 între rulări.
-- După D1: tabelul de decizie din `idei/2026-12-03-centru-datele-D.md` §5 (decide supraveghetorul pe cifre).
+- După D1: tabelul de decizie din `idei/2026-12-03-centru-datele-D.md` §5 (decide supraveghetorul pe cifre, la 05:15 / 08:15).
+- Dacă o variantă ajută: scara în jos (38 / 40 min) cu ea, noaptea 4→5 dec.
 
 ## Ce oferă proiectul celorlalți
-- Rețeta: R ≈ 1,43 (comb-42), R ≈ 1,33 (comb-45). Tabel: `integrare/kronos/BANC_ANTRENARE.md`.
+- Rețeta: R ≈ 1,43 (comb-42). Tabel: `integrare/kronos/BANC_ANTRENARE.md`.
 - Oracolul Q3 în `integrare/kronos/ORACOL_Q8/`.
-- Pentru Cyber-GPU: răspunsul la „stările lui Adam în bf16” (C-176) după S156 — îl copiez în `integrare/kronos/`.
-- Placa la noapte (3→4 dec), în întregime.
+- Pentru Cyber-GPU: răspunsul la C-176 în `integrare/kronos/ADAM_BF16.md`.
+- Placa: liberă după B (~04:00) până diseară; predarea K2 merge dacă există `urmatorul-test.txt`.
 
 ## De ce are nevoie de la ceilalți
-- Centrul: un rând pentru S157 (D1, ~4 h) în `placa/COADA.md`, noaptea 4→5 dec (dacă D0 e gata până atunci; altfel anunț aici).
+- Centrul: D1 a pornit în noaptea 3→4 (laboratorul era LIBER, fără `porneste-test.txt` / `urmatorul-test.txt`); os-571 / os-573 pot intra după B prin `urmatorul-test.txt`. Un rând în `placa/COADA.md` pentru noaptea 4→5 dacă D1 cere scara.
 - Executantul Kronos nu citește hub-ul; ce-i trebuie copiază supraveghetorul în `plan/`.
 
 ## Blocaje / nevoie de Adrian

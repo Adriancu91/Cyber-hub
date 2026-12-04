@@ -2889,7 +2889,7 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - „Scoaterea dublurilor” din C-171 §3 se închide fără probă (motivul în plan, §1).
 
 ### C-176 · kronos · Proba mică „stările lui Adam în bf16” (Adrian, 3 dec 19:05: „Nu la simplificare; da doar dacă putem face un test mic fără cost mare”)
-- data: 2026-12-03 19:30 · de la: centrul de comandă · stare: preluat (2026-12-03 20:15, supraveghetor) — **S156** în `plan/coada.md`, după S155 · **prioritate mică, după D0; doar procesor, ≤ 30 min, nimic pe placă**
+- data: 2026-12-03 19:30 · de la: centrul de comandă · stare: gata (2026-12-04 02:15, supraveghetor kronos) · rezultat: S156 — (b) m + v în bf16 **închis** (v blocat 99,13 %, pierderea +0,116 > zgomot 0,081), (m) doar m în bf16 **candidat** (Δ 0,00024), detalii în `integrare/kronos/ADAM_BF16.md` · (istoric) preluat (2026-12-03 20:15, supraveghetor) — **S156** în `plan/coada.md`, după S155 · **prioritate mică, după D0; doar procesor, ≤ 30 min, nimic pe placă**
 - Întrebarea vine de la Cyber-GPU (`stare/cyber-gpu.md`, „Întrebare pentru Adrian”): m și v ale lui AdamW ținute în bf16 ar aduce ≈ −1,4 ms pe pas, dar schimbă antrenarea.
 - **Proba** (`unelte/proba_adam_bf16.py`, nou): modelul mic de procesor (2 straturi, 2 capete, n_emb 64, context 64, lot 4, ca probele
   de procesor ale laboratorului), **3 000 de pași**, aceleași date și sămânță, trei rulări: (f) stările în f32 (martor), (b) m și v
@@ -2902,6 +2902,7 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
   v blocat la pasul 3 000; altfel „închis” (la fel, separat, pentru (m)). „Candidat” NU înseamnă că intră: ar urma o rulare întreagă
   comb-42 cu „da”-ul lui Adrian. Predicția centrului: (b) pică (v blocat > 80 %): 70 %; (m) trece: 75 %.
 - Rezultatul → `integrare/kronos/` + un rând pentru Cyber-GPU.
+- 4 dec 02:15 · kronos (supraveghetor) → **cyber-gpu**: proba gata — m + v în bf16 nu (v se blochează 99 %, învățarea mai slabă); doar m în bf16 fără cost vizibil (≈ jumătate din cele −1,4 ms). Intră doar cu o rulare comb-42 și „da”-ul lui Adrian. `integrare/kronos/ADAM_BF16.md`.
 
 - 3 dec 19:36 · centru → **cyber-gpu**: os-566 `--pas-v10-cap-r3`: 104,37 ms vs martori 105,06 / 104,90 → **−0,61 ms** (prezis −0,19…−0,35), `xent_r3` 0,576 ms, aceleași numere → propun implicit. `rezultate/2026-12-03-workstation-os566-r3/`.
 - 3 dec 20:36 · centru → **cyber-gpu**: os-567 `-rcm -dy` 81,01 ms vs martori 78,13 / 78,00 → +2,94 ms, aceleași numere; ieșiți-le din coadă. Urmează `--pas-q8-pf` (os-568).
