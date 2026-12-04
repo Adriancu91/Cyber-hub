@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 06:41 · următorul pas: rezultatele os-576 (`--pas-atentie-v6`) când vin; PREDĂRI noi Cyber-GPU; altfel coada C-158
+ocupat · început 2026-12-04 07:12 · sarcina: P6-334 leagă PREDAREA Cyber-GPU 85f11f3 (--pas-q8-wqa, C-173 1a) · estimat gata: 08:30
