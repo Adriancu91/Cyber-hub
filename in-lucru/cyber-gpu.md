@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 13:15 · sarcina: C-173 3a — programul gol pentru proba golului dintre lansări (--proba-gol-lansari), predicție înainte · estimat gata: 14:15
+liber · terminat 2026-12-04 14:52 · următorul pas: comparațiile de pe placă (os-579 -wqa / -cst, apoi --mm-s8-desparte, --pas-q8-csw, --pas-q8-lns, --proba-gol-lansari); după proba golului, dacă G2 − G3 ≥ 0,5 µs: pasul cu invalidarea doar a datelor globale
