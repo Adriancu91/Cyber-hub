@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 12:11 · sarcina: C-157 — comparația os-579 dacă vine; altfel sumele LayerNorm (gama/beta) · estimat gata: 13:06
+liber · terminat 2026-12-04 12:53 · următorul pas: comparațiile de pe placă (os-579 -wqa / -cst, apoi --mm-s8-desparte, --pas-q8-csw, --pas-q8-lns); fără ele nu mai e piesă socotită fără placă (persistentul doar după proba de despărțire)
