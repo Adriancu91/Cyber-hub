@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 19:50 · următorul pas: comparațiile os-587 (-csw / -lns / --proba-gol-lansari) când rulează, apoi D3 și --pas-q8-pp; fără ele: codul C-169 §72 (q8_wmax_sc + q8_wscale_u, W1–W3 în SIMULARE)
+ocupat · început 2026-12-04 20:11 · sarcina: C-169 §72 cod (q8_wmax_sc + q8_wscale_u, W1–W3 în SIMULARE) · estimat gata: 21:41
