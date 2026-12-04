@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 13:06 · următorul pas: CI 582 verde → GATA DE TEST os-582 (--mm-s8-desparte); PREDĂRI noi Cyber-GPU; altfel coada C-158
+ocupat · început 2026-12-04 13:11 · sarcina: CI 582 → GATA DE TEST os-582; PREDĂRI Cyber-GPU; coada C-158 · estimat gata: 14:10
