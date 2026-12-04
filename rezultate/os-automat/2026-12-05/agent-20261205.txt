@@ -43,3 +43,14 @@ Temperatura nu apare in date. In jurnal nu e nimic nou, deci nu sunt erori sau a
 
 **Abatere:** testul mare „antrenare-513” (lot de 6 secvente) are **verdict 0**, deci nu a trecut sau nu s-a terminat. Memoria RAM contigua pentru el a fost totusi luata.
 
+2026-12-05 01:16 tura 16
+**Ce ruleaza:** nicio lucrare in /usb/lucrari. Calculatorul porneste placa video si ii incarca programele interne (firmware).
+
+**Placa video:** toti pasii raportati au reusit: incarcarea codului de pornire, FWSEC-FRTS, citirea zonei protejate WPR2 si cele trei componente de pornire versiunea 570.144 (booter_load, booter_unload, bootloader).
+
+**Cifre:** pornit de circa 32 de minute. Memoria libera e de circa 126 GiB, iar cea folosita de circa 1,2 GiB. Nu exista date despre pasi, viteza, pierderi sau temperatura.
+
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151, cu 3010 pachete trimise si 3928 primite.
+
+**Abateri:** nicio eroare si niciun avertisment in jurnal.
+
