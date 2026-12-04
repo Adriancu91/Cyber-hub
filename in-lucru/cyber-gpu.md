@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 23:15 · sarcina: C-157 / C-169 §75 codul ln_fwd_q8_w + q8_rows_w (un warp pe rând) · estimat gata: 01:15
+liber · terminat 2026-12-04 23:45 · următorul pas: comparațiile os-588 (-cst / -csw / -lns / --proba-gol-lansari) când rulează, apoi D3, --pas-q8-pp, -wsf / -wsu, --pas-q8-rw; fără ele: următoarea piesă din profilul os-579 (plan + predicții întâi)
