@@ -122,3 +122,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 30 nov 14:00 · Kronos · S138 (3) oprită de paza de memorie la minutul 55 (7 099 MB); LIBER.
 - 30 nov 10:38 · centru · pornit os-534 (placa liberă de la 08:31 — 2 h 07 pierdute: S138 (2) nu a încăput în 5,9 GB și centrul nu a văzut).
 - 29 nov 22:40 · centru · reluat testele de noapte (oprisem greșit la 22:00 — 64 min pierdute).
+- 04:46, 4 dec (centru): os-571 pe stick (cmp 4/4), teste.txt: martor --pas-q8 / --pas-q8 --pas-q8-wq / martor (lot 6, date reale), porneste-test scris după S157 LIBER 04:40.
