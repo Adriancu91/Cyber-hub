@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 11:12 · sarcina: C-157 coada — următoarea piesă din „piese rămase” (plan + predicții întâi) · estimat gata: 12:30
+liber · terminat 2026-12-04 11:52 · următorul pas: comparațiile os-579 (-wqa / -cst), apoi --mm-s8-desparte și --pas-q8-csw când rulează (au întâietate); fără ele piesele rămase sunt mici (sumele LayerNorm de socotit)
