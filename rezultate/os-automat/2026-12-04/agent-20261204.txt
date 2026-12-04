@@ -316,3 +316,18 @@ Memorie: libera ~127 GB, folosita ~1 GB. Heap-ul e ocupat in proportie de ~96% (
 Retea: legatura activa la 100 Mb/s, IP 192.168.0.151; 549 de pachete trimise si 1041 primite.
 Nu exista date despre pasi, viteza, pierderi sau temperatura. In jurnal nu au aparut randuri noi, deci nu sunt erori sau avertismente.
 
+2026-12-04 22:40 tura 11
+**Ce ruleaza:** nicio lucrare in coada. Calculatorul e pornit de aproximativ 21 de minute. Pe placa video a rulat testul scurt de antrenare „antrenare-mini” si a trecut (verdict 1). Dupa el a pornit „antrenare-513”, cu lot de 6 secvente pe pas.
+
+**Cifre antrenare-mini:**
+- 10 pasi terminati.
+- Un pas dureaza cam 4,3 ms in total, din care 3,6 ms pe placa. Cea mai mare parte e asteptarea dupa placa.
+- Viteza: aproximativ 17.700 simboluri pe secunda.
+- Pierderile: abatere fata de calculul de referinta de 0,0000001 la pierdere si 0,000009 la greutati, deci foarte mica.
+
+**Memorie:** libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB.
+**Temperatura:** nu apare in date.
+**Retea:** functioneaza, la 100 Mb/s.
+
+**Abatere:** antrenare-513 are deocamdata verdict 0. Jurnalul se opreste imediat dupa pornirea testului, deci pare neterminat. Inca nu e un succes.
+
