@@ -196,3 +196,38 @@ Memorie: libera circa **126 GiB**, folosita circa **1,2 GiB**; zona de lucru a p
 Reteaua functioneaza: conectat la **100 Mb/s**, adresa 192.168.0.151, cu 3572 de pachete trimise si 4574 primite.
 Temperatura nu apare in date. In jurnal nu sunt randuri noi, deci **nicio eroare sau avertisment**.
 
+2026-12-04 14:11 tura 1
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de circa 46 de minute, iar reteaua merge (100 Mb/s, adresa 192.168.0.151).
+
+**Testul placii video (C-54):** s-a terminat. Toti cei 17 pasi au trecut, cu 5048 scrieri. Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Jurnalul complet e in /usb/raport/gpu-jurnal-439.txt.
+
+**Memoria:** libera aproape 127 GiB, folosita circa 1 GiB.
+
+**Pasi, viteza de invatare, pierderi, temperatura:** nu apar in datele primite.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub (gh-trimite) a esuat, cu codul 1.
+- Firul 5 a fost oprit fortat (codul -9).
+- O scriere pe stick-ul USB a durat 812 ms, desi in medie dureaza 3,9 ms.
+
+2026-12-04 14:28 tura 1
+**Ce ruleaza:** calculatorul tocmai a pornit (de 2,7 secunde). Nu ruleaza nicio lucrare, iar in /usb/lucrari nu e nicio fisa.
+
+**Memorie:** libera aproape toata (circa 130 GB). Sistemul foloseste doar circa 35 MB.
+
+**Retea:** functioneaza, la 100 Mb/s, cu adresa 192.168.0.151. Discurile sunt montate: SSD-ul de 512 GB si stick-ul USB de 30 GB, pe care se poate scrie.
+
+**De urmarit:**
+- Placa de retea a raportat ca un pas de pornire nu s-a terminat ("LAN_INIT_DONE nu a venit"), dar legatura merge.
+- Codul placii de retea a fost testat pana acum doar pe simulare, nu pe un calculator real.
+- Cititorul de carduri e gol si a fost sarit. Asta nu e o eroare.
+
+Pasi, viteza, pierderi si temperatura nu apar, pentru ca nu ruleaza nicio lucrare.
+
+2026-12-04 14:40 tura 6
+**Nu ruleaza nicio lucrare** acum; dosarul de lucrari e gol. Calculatorul e pornit de aproximativ 11 minute.
+**Memorie:** libera circa 127 GB, folosita circa 1 GB. Zona de lucru interna (heap) e plina in proportie de 97% (622146 din 641124 KiB).
+**Retea:** placa I219-LM e conectata la 100 Mb/s, cu adresa 192.168.0.151. A trimis 476 pachete si a primit 1164.
+**Fara date despre** pasi, viteza, pierderi si temperatura, pentru ca nu ruleaza nimic.
+**Jurnal:** nu au aparut randuri noi, deci nu exista erori, avertismente sau teste neterminate.
+
