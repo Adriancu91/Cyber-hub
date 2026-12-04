@@ -32,3 +32,14 @@ Calculatorul e pornit de aproximativ 11 minute.
 **Reteaua merge:** legatura activa la 100 Mb/s, adresa 192.168.0.151, 482 de pachete trimise si 847 primite.
 Temperatura nu apare in date. In jurnal nu e nimic nou, deci nu sunt erori sau avertismente.
 
+2026-12-05 01:05 tura 11
+**Ce ruleaza:** testul GPU „antrenare-mini” s-a terminat cu **verdict 1 (trecut)**: 10 pasi pe placa. Nu ruleaza nicio lucrare din /usb/lucrari. Calculatorul e pornit de aproximativ 21 de minute.
+
+**Viteza:** un pas dureaza pe placa aproximativ 3,6 ms, iar un pas intreg aproximativ 4,3 ms. Ritmul este de aproximativ 17.700 simboluri pe secunda. Aproape tot timpul pasului se duce pe asteptarea placii: aproximativ 3,6 ms din 4,1 ms la trimitere.
+
+**Pierderi:** jurnalul nu da valoarea pierderii, doar abaterea fata de calculul de referinta. Pierderea se abate cu aproximativ 0,0000001, iar greutatile cu aproximativ 0,0000088. Sunt valori mici.
+
+**Memorie:** libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB (heap aproximativ 506 din 874 MiB). Reteaua merge la 100 Mb/s. Temperatura nu apare in date.
+
+**Abatere:** testul mare „antrenare-513” (lot de 6 secvente) are **verdict 0**, deci nu a trecut sau nu s-a terminat. Memoria RAM contigua pentru el a fost totusi luata.
+
