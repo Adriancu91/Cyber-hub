@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 16:27 · următorul pas: rândurile -cst / -csw / -lns din nou după ce OS-ul leagă mark_cst (nota C-157_OS579_cst-profil.md); --mm-s8-desparte, --proba-gol-lansari de comparat; altfel plan pentru scara lui q8_wscale în q8_wq
+ocupat · început 2026-12-04 16:12 · sarcina: C-157 coada (rezultate noi de pe placă / pasul următor din coadă) · estimat gata: 17:15
