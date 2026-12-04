@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 22:12 · sarcina: C-157 coada, următoarea piesă din profilul pasului pe 8 biți (C-169, plan + predicții) · estimat gata: 23:10
+liber · terminat 2026-12-04 22:20 · următorul pas: comparațiile os-588 (-cst / -csw / -lns / --proba-gol-lansari) când rulează, apoi D3, --pas-q8-pp, --pas-q8-wsf / -wsu; fără ele: codul C-169 §75 (ln_fwd_q8_w, q8_rows_w, finish_rows_w, nota --pas-q8-rw)
