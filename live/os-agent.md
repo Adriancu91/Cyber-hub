@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-04 22:54 (ceasul OS-ului) · tura 17 · fara abateri noi
+**Actualizat:** 2026-12-04 22:56 (ceasul OS-ului) · tura 18 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-04 22:51; urmatorul la abatere sau la ~10 min)
 **Ce ruleaza:** nicio lucrare. Calculatorul porneste placa video (GPU) pas cu pas. Toate etapele din jurnal au reusit: incarcarea microcodului, FWSEC-FRTS, citirea zonei protejate WPR2 si fisierele booter_load, booter_unload si bootloader (versiunea 570.144).
@@ -21,23 +21,25 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 2049.02 s
+pornit de 2172.47 s
 $ mem
-memorie: libera 129525 MiB, folosita 1267784 KiB (heap 235210 / 893816 KiB)
+memorie: libera 129525 MiB, folosita 1267784 KiB (heap 418415 / 893816 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 3351, primite 5305
+  pachete trimise 3422, primite 5555
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000019, RDT 00000018, TDH 00000017, TDT 00000017 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000013, RDT 00000012, TDH 0000001e, TDT 0000001e (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[2047.000] INFO  gpu: jurnal: valoare kt median argmax (us) = 0x00000058
-[2047.030] INFO  gpu: jurnal: valoare kt abaterea maxima a logit-urilor (f32, biti) = 0x37860000
-[2047.070] INFO  gpu: jurnal: valoare kt amprenta logit-urilor (FNV-1a, toate pozitiile) = 0x6c8501f0
+[2140.270] INFO  gpu: jurnal: valoare kt antrenare-mini trimitere: inregistrarile citite (us median) = 0x0000000d
+[2140.300] INFO  gpu: jurnal: valoare kt antrenare-mini verdict (1/0) = 0x00000001
+[2140.340] INFO  gpu: jurnal: valoare kt antrenare-513 verdict (1/0) = 0x00000000
+[2140.680] INFO  gpu: jurnal: valoare kt pas-513 ram contigua luata la inceput (E11) = 0x00000001
+[2140.720] INFO  gpu: jurnal: valoare kt antrenare-513 lot (secvente pe pas) = 0x00000006
 ```
