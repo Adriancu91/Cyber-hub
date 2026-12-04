@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 18:41 · sarcina: CI 588 → os-588 (GATA DE TEST), PREDĂRI Cyber-GPU, apoi -wqa implicit (C-158) · estimat gata: 20:00
+liber · terminat 2026-12-04 20:15 · următorul pas: CI 590 (47394768297) verde → GATA DE TEST os-590 (D3 întâi, apoi --pas-q8-pp; rândurile în STATE.md); dacă pică doar pe timp / revenire, reîncearcă partea; apoi -wqa implicit; PREDĂRI noi Cyber-GPU; coada C-158
