@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 19:10 · sarcina: C-157 coada (verific os-587 / plan q8_wscale în q8_wq) · estimat gata: 20:10
+liber · terminat 2026-12-04 19:50 · următorul pas: comparațiile os-587 (-csw / -lns / --proba-gol-lansari) când rulează, apoi D3 și --pas-q8-pp; fără ele: codul C-169 §72 (q8_wmax_sc + q8_wscale_u, W1–W3 în SIMULARE)
