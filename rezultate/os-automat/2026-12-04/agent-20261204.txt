@@ -378,3 +378,16 @@ Temperatura nu apare in date. Jurnalul nu are randuri noi, deci nu sunt erori sa
 - **Lipsesc din date:** pasii, viteza, pierderile si temperatura, pentru ca nu ruleaza nimic.
 - **Jurnal:** nu exista randuri noi, deci nicio eroare sau avertisment.
 
+2026-12-04 23:45 tura 11
+**Acum:** nicio lucrare in coada. Placa video a terminat testul mic de antrenare (antrenare-mini), iar testul mare (antrenare-513, lot de 6 secvente pe pas) are verdictul 0, deci nu a trecut. Calculatorul e pornit de aproximativ 21 de minute.
+
+**Testul mic, trecut (verdict 1):** 10 pasi facuti pe placa, cam 3,6 ms pe pas pe placa si 4,4 ms pe pas intreg. Viteza: aproximativ 17.700 simboluri pe secunda. Cea mai mare parte din timp e asteptarea dupa placa (aproximativ 3,6 ms din pas).
+
+**Precizia fata de calculul de referinta:** abaterile sunt foarte mici. Pierderea difera cu cel mult 0,0000001, greutatile cu 0,0000088, iar norma cu 0,0000006.
+
+**Memoria:** aproximativ 126 GiB libere, 1,2 GiB folosite (zona interna: 490 din 874 MiB). Nu s-a scris nimic pe stick. Temperatura nu apare in date.
+
+**Reteaua:** conectata la 100 Mb/s, adresa 192.168.0.151.
+
+**Abatere:** testul antrenare-513 a picat sau nu s-a terminat (verdict 0). Jurnalul nu spune motivul.
+
