@@ -257,3 +257,10 @@ Jurnalul nu are rânduri noi și nu apar erori sau avertismente.
 **Abatere:** scrierea repetata in registrul 0x110c00 nu se aplica. Se scrie 0, dar valoarea citita ramane 0xffffffff de fiecare data (6 incercari).
   abatere: [1898.470] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
 
+2026-12-04 15:13 tura 21
+Calculatorul e pornit de aproximativ 42 de minute și nu rulează nicio lucrare (în /usb/lucrari nu e nimic).
+Memorie: liberă circa 126 GiB, folosită circa 1,2 GiB. Zona de lucru internă e plină în proporție de aproximativ 70% (607 din 874 MiB).
+Rețea: conectată la 100 Mb/s, adresa 192.168.0.151. Trimise 3530 de pachete, primite 4983.
+Nu există pași, viteză, pierderi sau temperatură de raportat, fiindcă nu rulează nicio lucrare.
+În jurnal nu a apărut nimic nou: nicio eroare, niciun avertisment.
+
