@@ -46,3 +46,19 @@ Nu apar erori, avertismente sau teste neterminate.
 **Memorie:** libera aproximativ 129.698 MiB, folosita aproximativ 1.065 MiB. Nu exista date despre pasi de antrenare, viteza, pierderi sau temperatura.
 **Abateri:** trimiterea rapoartelor pe GitHub (gh-trimite) a esuat cu codul 1. Un alt proces (firul 5) a fost oprit fortat (cod -9). Scrierea pe USB a avut un varf lent de 814,6 ms, desi media a fost 4 ms.
 
+2026-12-04 07:13 tura 1
+**Calculatorul tocmai a pornit (acum 2,7 secunde).** Nu ruleaza nicio lucrare: folderul de lucrari de pe stick e gol.
+
+- **Memorie:** foarte multa libera, cam 130 GB. Sistemul foloseste doar ~35 MB.
+- **Pasi, viteza, pierderi, temperatura:** nu exista inca, pentru ca nu ruleaza niciun antrenament.
+- **Discuri si USB:** gasite toate. Discul intern de 512 GB, stick-ul USB (montat cu scriere permisa), mouse-ul si tastatura merg.
+- **Internet:** merge la 100 Mb/s, adresa 192.168.0.151.
+- **De urmarit:** placa de retea a dat un semnal de pornire incomplet ("LAN_INIT_DONE nu a venit"), desi merge. Pornirea ei e testata doar pe simulator, nu pe acest calculator. Cititorul de carduri e gol, dar asta nu e o eroare.
+- **Acces la chei:** agentul si gh-ia au citit cheile GitHub si Claude de pe stick.
+
+2026-12-04 07:25 tura 6
+Calculatorul merge de aproximativ 10 minute și 43 de secunde. **Nu rulează nicio lucrare**: folderul de lucrări e gol, așa că nu există pași, viteză sau pierderi de raportat.
+Memorie: liberă circa 127 GB, folosită aproape 1 GB. Zona de lucru internă (heap) e plină în proporție de **97%** (622.146 din 641.124 KiB).
+Rețeaua funcționează: conectată la 100 Mb/s, adresa 192.168.0.151, cu 482 de pachete trimise și 1.044 primite.
+Temperatura nu apare în date. În jurnal nu sunt rânduri noi, deci nici erori sau avertismente.
+
