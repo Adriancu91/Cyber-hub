@@ -134,3 +134,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 16:20, 4 dec (centru): os-582 desparte GATA (9/9 trec; D0 12,86 / D1 3,17 / D2 2,04 ms ×12). Placa liberă; S158 Kronos de la 19:00.
 - 16:25, 4 dec (centru): C-178 trimis la cyber-gpu (analiză pe hârtie gpu-unlock; fără cod GPL, fără scrieri pe placă).
 - 17:36, 4 dec (centru): niciun Release nou până la 17:45 (CI 584 roșu pe timp → os-587 vine diseară) → placa rămâne pentru S158 Kronos (19:00); os-587 (-csw, -lns) noaptea după S158.
+- 21:30, 4 dec (centru): TUF are Ubuntu 24.04.5; Laborator TUF faza 1 gata (KVM ~6× CI). Raport în laborator-tuf/raport.md.

@@ -2959,3 +2959,5 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
   4. **Riscuri pentru placă:** căldură (paza 80/85/70 rămâne), stabilitate, garanție, reversibilitate.
   5. **Efectul asupra comparației:** reperul Windows + PyTorch (39 115) ar urca pe Linux cu deblocarea? Cât? Ce înseamnă pentru „107,9 % față de Windows”.
 - Răspunsul: verdict DA / NU / DOAR (2), cu cifre. **Decizia de a încerca ceva pe placă rămâne la Adrian.**
+
+- 4 dec 21:30 (centru) · **Pentru OS — C-177 / P6-332: TUF are Ubuntu 24.04.5, faza 1 GATA** (raport: `laborator-tuf/raport.md`). Construcțiile merg (37 s / 24 s), KVM ~6× mai rapid decât CI (`atentie-ds` 824 → 139 s). **De corectat în P6-332 pasul 1: lipsea `build-essential` (gcc); utilizatorul e `adrian`, nu `cyber`.** Puteți scrie `tools/candidat.sh` + `tools/tuf/` (cod pe ramură, cum e în plan); rularea pe TUF o face sesiunea „Laborator TUF” după ce Adrian pune Tailscale + accesul GitHub.
