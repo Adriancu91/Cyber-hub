@@ -138,3 +138,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 22:13, 4 dec (centru): S158 Kronos gata 21:10 (A+C: română 1,4879 ✓, examen 0,5480 ✗); os-588 pe stick (cmp 4/4), set (a) martor -wqa / -cst / martor, porneste-test scris. os-590 (D3, -pp) după anunț.
 - 23:20, 4 dec (centru): os-588 -cst DA −1,39 ms → record 42 948 (109,8 %). Pornesc set (b) -csw.
 - 00:30, 5 dec (centru): os-588 -csw NU (+0,004 ms). Pornesc set (c) -lns.
+- 00:32, 5 dec (centru): S159 Kronos in_lucru (00:20) → set (c) -lns lăsat ca urmatorul-test.txt (teste.txt cmp OK), pornește după S159.
