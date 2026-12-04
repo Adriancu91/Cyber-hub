@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 03:20 · următorul pas: CI 575 (blocat `queued`, GitHub 502) → la nevoie anulare + repornire → GATA DE TEST os-575 (`--pas-atentie-v5`); apoi PREDĂRI noi Cyber-GPU
+ocupat · început 2026-12-04 03:43 · sarcina: PREDARE Cyber-GPU 61ffcc8 (--pas-atentie-v6) + CI 575 → os-575 · estimat gata: 05:00
