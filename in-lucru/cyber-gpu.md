@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 03:33 · următorul pas: comparațiile --pas-q8-wq / --pas-atentie-v5 / --pas-atentie-v6 când rulează (au întâietate); fără ele C-173 (1a) lipirea comenzilor mici (plan + predicții întâi)
+ocupat · început 2026-12-04 04:12 · sarcina: C-173 (1a) lipirea comenzilor mici (plan + predicții, apoi cod în SIMULARE) · estimat gata: 06:30
