@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 07:12 · sarcina: P6-334 leagă PREDAREA Cyber-GPU 85f11f3 (--pas-q8-wqa, C-173 1a) · estimat gata: 08:30
+liber · terminat 2026-12-04 08:27 · următorul pas: CI 577 verde → GATA DE TEST os-577 (`--pas-q8-wqa`); rezultatele os-576; PREDĂRI noi Cyber-GPU; altfel coada C-158
