@@ -61,3 +61,15 @@ Calculatorul e pornit de circa 42 de minute.
 **Retea:** conectata la 100 Mb/s, adresa 192.168.0.151. Pachete trimise: 3417, primite: 4804.
 Temperatura nu apare in date. In jurnal nu sunt randuri noi, erori sau avertismente.
 
+2026-12-05 01:31 tura 1
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de aproximativ 46 de minute. Memoria e in regula: aproximativ 1 GiB folosit si aproximativ 127 GiB liberi. Reteaua merge la 100 Mb/s.
+
+**Placa video:** testul a trecut prin toti cei 17 pasi, cu 4989 de scrieri. Jurnalul e salvat in /usb/raport/gpu-jurnal-457.txt.
+
+**Atentie:**
+- La pasul i8e-golden, protectia a blocat 11 scrieri care ieseau din zona permisa.
+- Trimiterea rapoartelor pe GitHub a esuat (cod de iesire 1).
+- Un proces (firul 5) a fost oprit fortat (cod -9).
+
+Jurnalul nu arata temperatura, viteza de lucru sau pierderile.
+
