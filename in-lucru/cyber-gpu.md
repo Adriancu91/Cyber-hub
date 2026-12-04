@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 18:30 · următorul pas: comparațiile os-587 (-csw / -lns / --proba-gol-lansari) când rulează, apoi rândul de probă D3 și --pas-q8-pp (R4–R5, nota C-169_S70_mm-s8-pp.md); fără ele: plan + predicții pentru scara lui q8_wscale în q8_wq
+ocupat · început 2026-12-04 19:10 · sarcina: C-157 coada (verific os-587 / plan q8_wscale în q8_wq) · estimat gata: 20:10
