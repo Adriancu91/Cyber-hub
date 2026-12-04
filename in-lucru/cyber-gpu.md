@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 04:12 · sarcina: C-173 (1a) lipirea comenzilor mici (plan + predicții, apoi cod în SIMULARE) · estimat gata: 06:30
+liber · terminat 2026-12-04 06:56 · următorul pas: comparațiile --pas-q8-wq / --pas-atentie-v5 / --pas-atentie-v6 / --pas-q8-wqa când rulează (au întâietate); fără ele C-173 (1a) pasul 2: colsum / colsum_part (plan + predicții întâi)
