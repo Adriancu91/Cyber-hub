@@ -351,3 +351,14 @@ Memoria: libera circa 126 GB, folosita circa 1,2 GB. Zona de lucru a programelor
 Reteaua functioneaza: legatura activa la 100 Mb/s, adresa 192.168.0.151, 3630 de pachete trimise si 6311 primite.
 Temperatura nu apare in date. Jurnalul nu are randuri noi, deci nu sunt erori sau avertismente.
 
+2026-12-04 23:06 tura 1
+**Acum nu ruleaza nicio lucrare** (nu exista fise in /usb/lucrari). Calculatorul e pornit de aproximativ 46 de minute. Memoria: ~1,2 GiB folosita, ~126 GiB libera. Reteaua merge (100 Mb/s). Nu am cifre de temperatura, pasi, viteza sau pierderi, pentru ca nu ruleaza niciun antrenament.
+
+**Testul placii video (C-54) s-a terminat cu bine:** toti cei 17 pasi au trecut, cu 5070 scrieri. Placa are 8 GiB memorie video. Jurnalul complet e in /usb/raport/gpu-jurnal-449.txt.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden.
+- Trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat (cod 1).
+- Firul 5 a fost oprit fortat (cod -9).
+- Scrierile pe stick-ul USB au fost uneori lente: cea mai lunga a durat 820 ms, media fiind 4,2 ms.
+
