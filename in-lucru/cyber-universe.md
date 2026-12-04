@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 04:16 · următorul pas: CI 576 verde → GATA DE TEST os-576 (`--pas-atentie-v6`, rânduri martor / -v5 / -v6 / martor); apoi PREDĂRI noi Cyber-GPU
+ocupat · început 2026-12-04 04:41 · sarcina: CI 576 → GATA DE TEST os-576; PREDĂRI Cyber-GPU · estimat gata: 05:20
