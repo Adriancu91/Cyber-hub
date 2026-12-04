@@ -1,10 +1,38 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-04 22:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-04 23:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
 ## Acum
 **Setul de siguranță al plăcii (P6-332): 9 min 36 s „la rece” și 7 min 32 s „la cald”, cu 6 QEMU în paralel; toate 13 TREC de ambele dăți → ținta ≤ 15 min e atinsă.**
-Sarcina de noapte (în lucru): (1) măsurarea caldă — GATA; (2) toate scenariile CI pe TUF; (3) idei din Ubuntu.
+**CI-ul complet pe TUF: 57 min 50 s (8 QEMU), față de 1 h 40 – 2 h ceas / ~23–24 h mașină pe GitHub. 244 / 255 au trecut din prima; celelalte 11 TREC toate când mediul e ca pe GitHub. Nicio greșeală reală în OS.**
+Sarcina de noapte: (1) măsurarea caldă — GATA; (2) CI complet — GATA; (3) idei din Ubuntu — GATA (`laborator-tuf/idei-ubuntu.md`).
+
+## CI complet pe TUF (4 dec 2026, 22:10–23:08, cyber-universe `0370c29` = vârful `main`, codul ca la `ee42681`)
+Toate cele **254 de scenarii** din `tests/scenarios.txt` (cu `CYBER_NET=1`, ca în CI) + partea `stick` (testele pe gazdă crypto / tls / json / rtl8168 / e1000e + cele 2 construcții de stick) = 255 de lucrări, **8 locuri în paralel**, KVM pornit, cele mai lungi primele. Scenariile cu server ajutător pe porturi fixe (`before-*.sh`) au rulat câte unul (ca pe mașini separate în CI).
+
+| | GitHub (CI 590, `ee42681`) | TUF |
+|---|---|---|
+| ceas | 1 h 59 min (precedenta: 1 h 39) | **57 min 50 s** |
+| timp de mașină | ~23,4 h (42 de joburi) | 7,7 h (însumat pe locuri) |
+| rezultat | toate verzi | 244 trec din prima; 11 picate, explicate mai jos |
+
+Cel mai lung pe TUF: `antrenare-mini-placa-kronos` 604 s; scenariile `kronos-gpu-antrenare-513-q8-*` ~500 s fiecare (pe GitHub 1 900 s).
+
+### Cele 11 picări — toate din DIFERENȚE DE MEDIU, nu din cod (pe GitHub nu apar)
+| scenarii | cauza | dovada |
+|---|---|---|
+| `log`, `ahci`, `usb-disk`, `usb-floppy` | **Limba sistemului.** TUF are `ro_RO.UTF-8`; la construirea discului de test, fișierele sunt puse în ordinea sortării din terminal → „docs/, pachete/, salut.txt, Un nume…” în loc de „Un nume…, docs/…” (GitHub: `C.UTF-8`, majusculele întâi). | Rulate din nou cu `LC_ALL=C.UTF-8`: **toate 4 TREC**. |
+| `analiza`, `layout-boot-usb`, `reboot` | **Laptopul prea încărcat** la finalul rulării (încărcare ~24 pe 16 fire, procesorul ~95 °C, multe construcții deodată): nucleul a numărat 63–70 de bătăi de ceas pe secundă în loc de 100 și s-a oprit singur (paza ceasului). | Rulate din nou, singure: **toate 3 TREC**. |
+| `fpu-fx`, `kronos-calcul-1`, `kronos-kgr-1` | **Procesorul văzut cu KVM.** Cu KVM, QEMU dă mașinii procesorul real (`-cpu host`, cu AVX2/XSAVE); aceste teste așteaptă procesorul simplu al QEMU de pe GitHub (fără XSAVE, doar SSE2) și caută textul acelei căi. Calculele ies corecte („= referința (OK)”), doar textul diferă. | Rulate **fără KVM** (într-o copie de lucru locală, repo neatins): **toate 3 TREC**. |
+| `kronos-gpu` | **O „cursă” în unealta de test `tools/qemutest.py`** (`asteapta=`): cu KVM, a doua comandă `kronos` termină în milisecunde, iar textul „simboluri generate” apare ÎNAINTE ca unealta să înceapă să-l aștepte → a treia comandă nu mai e tastată → limita de 300 s. Pe GitHub (lent) ordinea iese mereu bine. Pică de fiecare dată cu KVM (2 din 2). | Fără KVM: **TRECE** (171 s). |
+
+**Setul de siguranță al plăcii NU e atins de niciuna** (cele 13 au trecut de 2 ori, cu KVM).
+
+### Ce ar trebui să facă sesiunea OS ca TUF să ruleze tot CI-ul curat (propuneri)
+1. În `tools/candidat.sh` (și orice rulare pe TUF): `export LC_ALL=C.UTF-8` — sau, mai bine, în `tools/build.sh` ordinea fișierelor pusă explicit (sortare fixă), ca să nu depindă de limbă.
+2. `tools/qemutest.py`, `asteapta=`: textul trebuie căutat de la momentul trimiterii tastei de dinainte, nu de la momentul în care unealta ajunge la `asteapta` (repară `kronos-gpu` cu KVM).
+3. Cele 3 teste de procesor: cu KVM, un model de procesor fix pentru ele (de ex. `-cpu qemu64` în coloana QEMU a scenariului) sau rulate fără KVM — de verificat de sesiunea OS (NETESTAT pe TUF).
+4. Pentru CI-ul complet pe TUF: mai puține construcții deodată (de ex. 8 QEMU, dar construcțiile câte 2–3), ca laptopul să nu se încălzească la ~95 °C și ceasul mașinilor virtuale să nu rămână în urmă.
 
 ## Măsurarea „caldă” (4 dec 2026, 22:01–22:08, același commit `0370c29`)
 Aceleași 6 copii, cu tot ce s-a construit data trecută păstrat — așa ar rula un candidat obișnuit.
