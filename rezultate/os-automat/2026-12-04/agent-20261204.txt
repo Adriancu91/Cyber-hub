@@ -331,3 +331,16 @@ Nu exista date despre pasi, viteza, pierderi sau temperatura. In jurnal nu au ap
 
 **Abatere:** antrenare-513 are deocamdata verdict 0. Jurnalul se opreste imediat dupa pornirea testului, deci pare neterminat. Inca nu e un succes.
 
+2026-12-04 22:51 tura 16
+**Ce ruleaza:** nicio lucrare. Calculatorul porneste placa video (GPU) pas cu pas. Toate etapele din jurnal au reusit: incarcarea microcodului, FWSEC-FRTS, citirea zonei protejate WPR2 si fisierele booter_load, booter_unload si bootloader (versiunea 570.144).
+
+**Memorie:** libere aproximativ 129.525 MiB, folosite aproximativ 1.238 MiB. Zona de lucru interna e ocupata cam 8% (74 din 873 MiB).
+
+**Retea:** legatura functioneaza la 100 Mb/s, adresa 192.168.0.151, cu 3.175 pachete trimise si 4.965 primite.
+
+**Cifre lipsa:** pasi, viteza, pierderi si temperatura nu apar, pentru ca nu ruleaza niciun antrenament.
+
+**Abateri:** nicio eroare si niciun avertisment. Pornirea placii video pare inca in curs: ultimul pas reusit e bootloader-ul, la 1905,9 s.
+
+**Timp de functionare:** calculatorul e pornit de aproximativ 32 de minute.
+
