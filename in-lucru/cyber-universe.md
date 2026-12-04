@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 01:41 · sarcina: CI 573 → os-573; P6-331 (--pas-atentie-v5) în main · estimat gata: 03:10
+liber · terminat 2026-12-04 02:30 · următorul pas: CI 575 verde → GATA DE TEST os-575 (`--pas-atentie-v5`, rândurile în STATE); apoi PREDĂRI noi Cyber-GPU
