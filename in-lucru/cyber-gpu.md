@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 08:20 · următorul pas: comparațiile --pas-q8-wqa / --pas-q8-cst când rulează (au întâietate); fără ele, studiul lui mm_s8_v9n_nt_rs (11,9 ms) — plan + predicții întâi
+ocupat · început 2026-12-04 09:14 · sarcina: C-157 p.2 — comparația ciclurilor 08:29/08:45/09:01 (martor -wq / -wq + -v5 / martor) · estimat gata: 10:15
