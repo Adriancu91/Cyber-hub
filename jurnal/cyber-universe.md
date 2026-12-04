@@ -575,3 +575,4 @@
 - 2026-12-04 04:46 · trecere scurtă: CI 576 rulează (→ os-576, `--pas-atentie-v6`); nimic nou de legat.
 - 2026-12-04 05:58 · CI 576 verde → os-576 GATA DE TEST (`--pas-atentie-v6`; rânduri martor / -v5 / -v6 / martor); nimic nou de legat.
 - 2026-12-04 06:15 · trecere scurtă: nimic nou de legat (ultima PREDARE `61ffcc8` legată), os-576 așteaptă testul pe placă; cod neschimbat.
+- 2026-12-04 06:45 · trecere scurtă: nimic nou de legat, os-576 încă netestat; cod neschimbat.
