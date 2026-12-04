@@ -231,3 +231,14 @@ Pasi, viteza, pierderi si temperatura nu apar, pentru ca nu ruleaza nicio lucrar
 **Fara date despre** pasi, viteza, pierderi si temperatura, pentru ca nu ruleaza nimic.
 **Jurnal:** nu au aparut randuri noi, deci nu exista erori, avertismente sau teste neterminate.
 
+2026-12-04 14:47 tura 9 ABATERE
+**Acum:** pornirea placii video (GPU) a trecut de etapa de initializare (i8-gsp-init: ok). Nu ruleaza nicio lucrare; calculatorul e pornit de aproximativ 17 minute.
+
+**Cifre:** memorie libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB. Reteaua e conectata la 100 Mb/s. Nu apar pasi, viteza, pierderi sau temperatura.
+
+**Abateri:**
+- Placa video a raspuns ca e gata abia dupa **32 de secunde**, desi rezultatul a fost bun.
+- Placa video a trimis un raport de eroare de la partea de afisaj: **NV_ERR_INVALID_DMA_SPECIFIER**.
+- Dupa initializare, o scriere repetata (0x110c00) primeste mereu **0xffffffff**, adica valoarea nu se schimba. Se intampla la fiecare secunda, de 5 ori pana acum, si poate insemna ca acea zona a placii nu raspunde.
+  abatere: [1016.770] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
