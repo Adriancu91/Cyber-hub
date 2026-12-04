@@ -362,3 +362,19 @@ Temperatura nu apare in date. Jurnalul nu are randuri noi, deci nu sunt erori sa
 - Firul 5 a fost oprit fortat (cod -9).
 - Scrierile pe stick-ul USB au fost uneori lente: cea mai lunga a durat 820 ms, media fiind 4,2 ms.
 
+2026-12-04 23:23 tura 1
+**Acum nu ruleaza nicio lucrare.** Calculatorul a pornit de 2,7 secunde, iar in /usb/lucrari nu e nicio fisa.
+**Memoria:** libera aproximativ 130.700 MiB, folosita doar 35 MiB. Pasi, viteza, pierderi si temperatura nu apar.
+**Discuri si USB:** SSD-ul de 512 GB, stick-ul USB de 30 GB (cu scriere permisa), mouse-ul si tastatura merg. Cititorul de carduri e gol, iar asta nu e o problema.
+**Retea:** placa de retea are legatura la 100 Mb/s, adresa 192.168.0.151. Au plecat 7 pachete si au venit 7.
+**Abateri:** nu sunt erori. Placa de retea noteaza ca un semnal de initializare („LAN_INIT_DONE”) nu a venit, dar merge. Driverul ei a fost testat doar pe model, nu pe acest calculator.
+**Acces la chei:** agentul si „gh-ia” au cerut fisierele cu cheile GitHub si Claude de pe stick.
+
+2026-12-04 23:35 tura 6
+**Acum nu ruleaza nicio lucrare**: folderul /usb/lucrari e gol. Calculatorul e pornit de aproximativ 10 minute si 45 de secunde.
+
+- **Memorie:** libera aproximativ 127 GB, folosita aproximativ 991 MB. Zona de lucru interna (heap) e plina in proportie de 97% (622146 din 641124 KiB).
+- **Retea:** functioneaza la 100 Mb/s, adresa 192.168.0.151. S-au trimis 481 de pachete si s-au primit 1470.
+- **Lipsesc din date:** pasii, viteza, pierderile si temperatura, pentru ca nu ruleaza nimic.
+- **Jurnal:** nu exista randuri noi, deci nicio eroare sau avertisment.
+
