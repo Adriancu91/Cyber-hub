@@ -1,1 +1,1 @@
-liber · terminat 2026-12-04 14:52 · următorul pas: comparațiile de pe placă (os-579 -wqa / -cst, apoi --mm-s8-desparte, --pas-q8-csw, --pas-q8-lns, --proba-gol-lansari); după proba golului, dacă G2 − G3 ≥ 0,5 µs: pasul cu invalidarea doar a datelor globale
+ocupat · început 2026-12-04 15:13 · sarcina: C-157 p2 — comparația os-579 -wqa (+ jurnalele 440–442) · estimat gata: 16:30
