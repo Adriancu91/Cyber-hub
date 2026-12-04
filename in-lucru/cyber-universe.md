@@ -1,1 +1,1 @@
-ocupat · început 2026-12-04 15:12 · sarcina: P6-338 (--proba-gol-lansari) pe wip; reîncercarea părții teste-2 din CI 584 → GATA DE TEST os-584 · estimat gata: 17:30
+liber · terminat 2026-12-04 17:20 · următorul pas: CI 587 (47362312687) verde → GATA DE TEST os-587 (--pas-q8-csw, --pas-q8-lns, --proba-gol-lansari; rândurile în STATE.md); dacă pică doar pe timp, reîncearcă partea; PREDĂRI noi Cyber-GPU; altfel coada C-158

@@ -2132,6 +2132,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-04 17:20 — PREDAREA Cyber-GPU `69c93fe` legată: **P6-338** (`--proba-gol-lansari`, C-173 3a, nimic nou pe placă); CI 584 roșu doar pe timp (fără os-584) → limitele CI mărite, P6-337 + P6-338 în CI 587 → os-587.
 - rezultat: 2026-12-04 14:50 — trecere scurtă: CI 47335869627 (P6-337 `--pas-q8-csw` + `--pas-q8-lns`) rulează → os-NNN la verde; nicio PREDARE nouă de legat.
 - rezultat: 2026-12-04 03:20 — trecere scurtă: CI 575 (P6-331 `--pas-atentie-v5`) blocat în coada GitHub (502) → os-575 întârzie; nicio PREDARE nouă de legat.
 - rezultat: 2026-12-04 02:47 — trecere scurtă: CI 575 (P6-331 `--pas-atentie-v5`) rulează → os-575 la verde; nicio PREDARE nouă de legat.
