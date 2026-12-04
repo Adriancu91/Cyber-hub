@@ -15,3 +15,20 @@
 - ⚠️ **Scrieri blocate:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Protectia a functionat, dar e o abatere.
 - ⚠️ **Rapoartele nu s-au trimis:** trimiterea pe GitHub (gh-trimite) a esuat cu codul 1. In plus, firul 5 a fost oprit fortat (cod -9). Stick-ul USB a scris lent uneori, cel mai mult 0,8 secunde la o scriere.
 
+2026-12-05 00:44 tura 1
+**Acum nu ruleaza nicio lucrare.** Calculatorul a pornit acum aproximativ 3 secunde (pornirea completa a durat 2,9 s).
+**Memorie:** sunt libere aproximativ 130 GB, iar sistemul foloseste doar aproximativ 35 MB. Nu exista date despre pasi, viteza, pierderi sau temperatura.
+**Ce a pornit:** mouse-ul, tastatura, discul SSD SK hynix de 512 GB si stick-ul USB de 30 GB (cu scriere permisa). Reteaua functioneaza la 100 Mb/s, cu adresa 192.168.0.151.
+**Abateri:** nu exista erori sau avertismente. Doua lucruri de stiut:
+- Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
+- La pornirea placii de retea, un semnal de pregatire nu a venit la timp, dar legatura functioneaza. Programul placii de retea a fost testat doar pe model, nu si pe acest calculator.
+
+**Acces la chei:** agentul a citit cheia GitHub si cheia Claude de pe stick, iar „gh-ia” a citit cheia GitHub.
+
+2026-12-05 00:55 tura 6
+**Acum nu ruleaza nicio lucrare:** folderul cu lucrari e gol si nu exista antrenament, deci nu sunt pasi, viteza sau pierderi de raportat.
+Calculatorul e pornit de aproximativ 11 minute.
+**Memoria:** libera e mare (circa 127 GB), folosita circa 1 GB. Zona interna de lucru (heap) e insa ocupata in proportie de 97% (622146 din 641124 KiB).
+**Reteaua merge:** legatura activa la 100 Mb/s, adresa 192.168.0.151, 482 de pachete trimise si 847 primite.
+Temperatura nu apare in date. In jurnal nu e nimic nou, deci nu sunt erori sau avertismente.
+
