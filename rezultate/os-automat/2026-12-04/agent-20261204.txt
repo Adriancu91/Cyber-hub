@@ -117,3 +117,14 @@ Memoria: aproximativ 1 GB folosit si aproximativ 127 GB liberi. Zona de lucru in
 Reteaua e conectata la 100 Mb/s, cu adresa 192.168.0.151. S-au trimis 517 pachete si s-au primit 1398.
 Temperatura nu apare in date. In jurnal nu sunt randuri noi, deci nu sunt erori sau avertismente.
 
+2026-12-04 08:35 tura 11
+**Ce ruleaza:** Calculatorul e pornit de aproximativ 21 de minute. Pe placa video s-a incheiat testul mic de antrenare „antrenare-mini” si a trecut (verdict 1). In coada nu asteapta nicio lucrare.
+
+**Pasi si viteza:** S-au facut 10 pasi. Un pas dureaza pe placa aproximativ 3,6 ms, iar un pas intreg aproximativ 4,3 ms. Cea mai mare parte din timp se duce pe asteptarea placii. Viteza este de aproximativ 17.700 simboluri pe secunda.
+
+**Pierderi:** Jurnalul nu arata valoarea pierderii, ci doar cat de departe e rezultatul fata de calculul de referinta. Abaterile sunt foarte mici: pierdere 0,0000001, greutati 0,0000088, norma 0,0000006.
+
+**Memorie, temperatura, retea:** Memoria folosita este de aproximativ 1,2 GiB, iar libera de aproximativ 126 GiB. Zona de lucru e plina cam 59%. Temperatura nu apare in date. Reteaua e conectata la 100 Mb/s.
+
+**Abatere:** Testul mare „antrenare-513” are verdict 0, adica nu a trecut sau nu s-a terminat. Memoria pentru el a fost rezervata la inceput, iar lotul era de 6 secvente pe pas.
+
