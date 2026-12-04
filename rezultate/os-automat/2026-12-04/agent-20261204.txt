@@ -264,3 +264,14 @@ Rețea: conectată la 100 Mb/s, adresa 192.168.0.151. Trimise 3530 de pachete, p
 Nu există pași, viteză, pierderi sau temperatură de raportat, fiindcă nu rulează nicio lucrare.
 În jurnal nu a apărut nimic nou: nicio eroare, niciun avertisment.
 
+2026-12-04 15:16 tura 1
+**Acum:** nicio lucrare nu ruleaza. Calculatorul e pornit de aproximativ 44 de minute. Testul placii video (C-54) s-a terminat: **toti cei 17 pasi au trecut**, cu 5048 de scrieri.
+
+**Cifre:** memoria libera este de aproximativ 127 GiB, iar cea folosita de aproximativ 1 GiB. Placa video are 8 GiB. Pasi, viteza, pierderi si temperatura nu apar in date. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri ale placii video, toate la pasul i8e-golden, pentru ca erau in afara zonei permise. Testul a trecut totusi.
+- Trimiterea rapoartelor pe GitHub (gh-trimite) **a esuat**, cu codul 1.
+- Firul 5 a fost oprit fortat (codul -9).
+- Pe stick, cea mai lunga scriere a durat 0,8 secunde.
+
