@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-04 05:17 (ceasul OS-ului) · tura 14 · fara abateri noi
+**Actualizat:** 2026-12-04 05:19 (ceasul OS-ului) · tura 15 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-04 05:10; urmatorul la abatere sau la ~10 min)
 **Acum:** testul scurt de antrenare pe placa video (antrenare-mini) s-a terminat cu bine, verdict 1 (trecut). A pornit testul mare, **antrenare-513**: deocamdata are **verdict 0** (lot de 6 secvente pe pas, memoria rezervata din start), deci pare inca neterminat. Nicio lucrare in coada.
@@ -19,25 +19,25 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1655.01 s
+pornit de 1778.55 s
 $ mem
-memorie: libera 129524 MiB, folosita 1269064 KiB (heap 622146 / 895096 KiB)
+memorie: libera 129524 MiB, folosita 1269064 KiB (heap 665458 / 895096 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 2020, primite 2755
+  pachete trimise 2088, primite 2894
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000003, RDT 00000002, TDH 00000004, TDT 00000004 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 0000000e, RDT 0000000d, TDH 00000008, TDT 00000008 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1217.340] INFO  gpu: jurnal: valoare kt antrenare-mini trimitere: inregistrarile citite (us median) = 0x0000000d
-[1217.380] INFO  gpu: jurnal: valoare kt antrenare-mini verdict (1/0) = 0x00000001
-[1217.420] INFO  gpu: jurnal: valoare kt antrenare-513 verdict (1/0) = 0x00000000
-[1217.450] INFO  gpu: jurnal: valoare kt pas-513 ram contigua luata la inceput (E11) = 0x00000001
-[1217.490] INFO  gpu: jurnal: valoare kt antrenare-513 lot (secvente pe pas) = 0x00000006
+[1778.520] INFO  gpu: jurnal: bar0 w 0xb830a4: 0x00000000 <- 0x00000000 => 0x00000000
+[1778.560] INFO  gpu: jurnal: bar0 w 0xb830b0: 0x00000001 <- 0x80000001 => 0x80000001
+[1778.600] INFO  gpu: jurnal: nota: soneria canalului de lucru (I10): scriere fara recitire
+[1778.640] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
+[1778.670] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
 ```
