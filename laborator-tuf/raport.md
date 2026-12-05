@@ -1,8 +1,28 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 13:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 13:45 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — SARCINA-03 GATA: panoul complet, cu butoanele și chatul cu Kronos #513 (`wip/tuf-panou-comenzi`, commit-uri `068c417`, `51939e0`, `6c5edb9`)
+## Acum — coada #26: seiful, pașii 1–2 GATA (`wip/tuf-actualizari`, commit-uri `7cf6f70`, `2fc0341`)
+- **Mesajul lui Adrian despre #513 („verifică, mută, pornește chatul”):** era deja făcut la 13:19–13:25 (vezi secțiunea „PANOU COMPLET” de mai jos). Suma și mărimea se potrivesc, modelul e în OS-ul din QEMU, iar chatul răspunde în ~2 s.
+- **Seiful** e un singur fișier criptat, `seif.cus`. Cheia vine din parola lui Adrian, prin Argon2id: 64 MiB, ~1 s, ca ghicirea să fie scumpă. Conținutul e criptat cu ChaCha20-Poly1305.
+  - Cheia și secretele stau doar în memoria nucleului. La închidere sunt șterse.
+  - Programele primesc un secret ca înainte: doar dacă îl cer, și doar pe acela.
+  - Un octet schimbat sau o parolă greșită: seiful nu se deschide.
+- **Comenzile:** `seif creeaza`, `deschide`, `inchide`, `importa` (mută `github.token`, `claude.key` etc. în seif și șterge fișierele text, după verificare), `lista` (doar numele), `schimba-parola`.
+- **Teste:**
+  - criptografia: BLAKE2b și Argon2id, cu vectorii din RFC și față de libargon2;
+  - QEMU `seif` (nou): TRECUT, toate verificările din plan, fără fereastră;
+  - regresii TRECUTE: `drepturi`, `confidentialitate`, `ghpush`, `shell`.
+- **Instalat pe TUF:** `python3-argon2` (apt), doar ca a doua implementare, ca să verific Argon2id.
+- **Rămân:**
+  - fereastra de parolă de pe desktop, la pornire (azi parola se scrie în terminal și se vede);
+  - închiderea după N minute;
+  - pentru #25: fereastra „Permite / Anulează”, notificarea la refuz, panoul din Setări.
+  - Seiful real **nu l-am creat**. Îl creează Adrian cu parola lui, după fereastra de parolă.
+
+**Urmează:** fereastra de parolă a seifului, apoi pașii rămași din #25.
+
+## Gata — SARCINA-03 GATA: panoul complet, cu butoanele și chatul cu Kronos #513 (`wip/tuf-panou-comenzi`, commit-uri `068c417`, `51939e0`, `6c5edb9`)
 - **Modelul #513** a sosit prin Taildrop la 13:19. L-am verificat: 110.859.008 octeți, SHA-256 `66f734b3…5c5859`, se potrivește. E pus doar pe discul de lucru al OS-ului din QEMU de pe TUF (`~/.local/share/cyber-panou/os/`). Nu e în repo și nu e în hub; copia lui Adrian a rămas în `~/Downloads`.
   - Am scos de pe discul de lucru modelul mic de test și istoricul conversației făcut cu el.
 - **Chatul din fila Kronos merge cu #513, pe procesor, fără placă.**
