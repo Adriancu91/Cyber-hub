@@ -1,8 +1,42 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 22:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 23:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #85: depozitul K.G.B. (`kgb-store`) merge în OS — pașii 1, 3 și 4 din P6-TUF-86 GATA (5 dec)
+## Acum — #85 pasul 5: `kgb-core` (nucleul K.G.B.) merge și el în OS (5 dec)
+- **Ramura:** `wip/tuf-kgb` (commit `019d746`).
+- **Ce s-a copiat:** `crates/kgb-core` din K.G.B. `90c42f0` stă acum în `office/kgb/kgb-core`. Diferențele sunt scrise în `PATCH.md`:
+  - știrile RSS (`news`) rămân doar pe Windows: cer `quick-xml`, care nu merge fără `std`;
+  - jurnalul aplicației Windows (`tracing-subscriber`) rămâne doar pe Windows;
+  - restul codului lui Adrian e neatins.
+- **Adăugat în `cyber_std`, fără nicio schimbare în codul K.G.B.:**
+  - fire de execuție (`std::thread`), peste firele OS-ului;
+  - `Uuid::now_v7()`, din ceasul OS-ului;
+  - `catch_unwind`;
+  - citire pe rânduri;
+  - căi scrise în JSON ca text, ca pe Windows.
+- **Test `kgb` (QEMU):** `kgb-proba` rulează în OS **123 de teste** K.G.B. neschimbate: 38 `kgb-store` + 85 `kgb-core`. Acoperă:
+  - spațiul de lucru și modulele cu permisiunile lor;
+  - documentele și fișierele;
+  - partenerii, telefoanele, setările, copiile de siguranță;
+  - schema și manifestele;
+  - **testul de concurență:** 6 fire care scriu, unul care citește și unul care compactează, în paralel. Banii nu apar și nu dispar.
+  
+  Toate 123 trec, plus depozitul scris de un program și recitit de altul. `fsck.fat` e curat după rulare.
+- **Două greșeli găsite și reparate în `cyber_std`, chiar de testele K.G.B.:**
+  - lacătul dintre fire nu dădea rândul pe ordine, așa că testul de concurență stătea pe loc. Acum e lacăt cu bilete, iar testul trece în ~10 s;
+  - ceasul putea da înapoi câteva sute de milisecunde, iar copiile de siguranță zilnice ieșeau în altă ordine. Acum ceasul doar crește.
+- **Pe Linux (gazdă), copia și K.G.B.-ul original dau exact același rezultat:** 142 trec, 13 pică, 1 ignorat. Cele 13 pică pentru că cheia dispozitivului se sigilează doar pe Windows (DPAPI); diferențele din `PATCH.md` nu strică nimic.
+- **Lăsate deoparte în OS, fiecare cu motivul în `office/kgb-proba/build.rs`:**
+  - identitatea, invitațiile, organizația și replicarea: cer cheia DPAPI, deci pică și pe Linux;
+  - jurnalul Windows;
+  - prinderea panicii: în OS, o panică oprește programul modulului, nu doar comanda;
+  - procesul copil;
+  - știrile RSS.
+
+### Întrebare pentru centru (#85, nouă)
+4. **Cheia dispozitivului K.G.B. în OS.** Pe Windows e sigilată cu DPAPI. Pe Linux lipsește, iar invitațiile, organizația și replicarea nu merg fără ea. În OS propun să fie ținută **în seiful OS-ului**, ca orice secret: se deschide cu parola lui Adrian și se citește cu `rights::ask_secret`. Asta e o schimbare mică în `identity.rs`, o ramură nouă lângă DPAPI, scrisă în `PATCH.md`. E în regulă?
+
+## Gata — #85: depozitul K.G.B. (`kgb-store`) merge în OS — pașii 1, 3 și 4 din P6-TUF-86 GATA (5 dec)
 - **Ramura:** `wip/tuf-kgb` (commit `2478221`), pornită din `wip/tuf-fs-seek`, deci conține și pasul 2.
 - **Pasul 1 (răspunsul centrului 1).** Copia e în `office/kgb/`, din `Adriancu91/K.G.B` commit `90c42f0`:
   - `kgb-store` cu testele lui, plus `LICENSES.md`;
