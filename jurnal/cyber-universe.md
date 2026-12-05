@@ -589,3 +589,4 @@
 - 2026-12-05 01:15 · CI 591 verde → os-591 (`-wqa` implicit, fără rând nou); P6-342 (`-wsu` / `-wsf`) în `main` → CI 592; PREDAREA Cyber-GPU `d1c50c6` legată: P6-343 `--pas-q8-rw` (teste locale TREC) + P6-344 `-cst` implicit, pe `wip/P6-344`, în `main` după CI 592.
 - 2026-12-05 02:14 · CI 592 verde → os-592 GATA DE TEST (--pas-q8-wsf / --pas-q8-wsu, C-169 §72). P6-343 (--pas-q8-rw) + P6-344 (-cst implicit) în main → CI 593.
 - 2026-12-05 02:48 · trecere scurtă: CI 593 rulează → os-593 la verde; nicio PREDARE nouă, nicio comandă nouă.
+- 2026-12-05 04:25 · CI 593 verde → os-593 GATA DE TEST (--pas-q8-rw, C-169 §75; -cst implicit sub --pas-q8). PREDAREA a2c9a6a (-lns = NU): nimic de schimbat.

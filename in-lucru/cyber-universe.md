@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 03:41 · sarcina: CI 593 → Release + GATA DE TEST os-593; apoi C-158 · estimat gata: 04:40
+liber · terminat 2026-12-05 04:25 · următorul pas: verdictul os-593 (-rw implicit dacă ≥ 0,3 ms) / PREDĂRI noi Cyber-GPU (§78) / coada C-158
