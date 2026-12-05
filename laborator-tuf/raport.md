@@ -1,17 +1,36 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 08:45 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 09:05 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — SARCINA 01, panoul live
-**Pasul 2 (panoul v0, doar citire): GATA și PORNIT pe TUF.** Ramura `wip/tuf-panou`, commit `b8bc336` (`tools/panou/`; `[skip ci]`, nu schimbă OS-ul).
-- `panou.py` (Python, doar biblioteca standard) citește din hub la 60 s, cu ETag, `live/os-agent.md`, `placa/COADA.md`, `puls.json` (sesiunea vie cea mai nouă de pe `os/live`) și `live/telefon/stare.md`.
-- Pagina are cartonașe: Acum / Memorie și temperatură / Placa — coada / Jurnal / Sesiunea vie / Telefon. Fiecare are vârsta datelor; pastila de sus se face roșie („OS-ul nu mai trimite”) dacă agentul și pulsul tac peste 5 min. IP-urile și MAC-urile sunt ascunse. Doar citire.
-- Ascultă **doar pe adresa Tailscale** a TUF (verificat: pe Tailscale răspunde 200, pe localhost nimic) și refuză `0.0.0.0`.
-- **Teste:** `tools/panou/test_panou.py`, 11 teste fără rețea, toate trec: cititorii, vârsta și tăcerea, ascunderea IP / MAC / IPv6 (orele rămân), fișiere stricate sau lipsă, serverul HTTP, refuzul `0.0.0.0`. Proba pe hub-ul real: agentul de bord (08:21, tura 2) și coada plăcii se văd corect.
-- Serviciul `cyber-panou.service` e pregătit, dar **NEinstalat** (doar după „da”-ul lui Adrian). Acum panoul rulează din sesiunea laboratorului; dacă sesiunea se închide, se oprește.
-- Temperatura apare doar cu pulsul unei sesiuni vii (agentul de bord nu o are). Pasul 3 o aduce mereu.
+## Acum — SARCINA 01, panoul live: pașii 2 și 3 GATA
+Ramura `wip/tuf-panou` (ultimul commit `08ae3f0`; `[skip ci]`, testele rulate pe TUF). E gata de verificat și unit de sesiunea OS.
 
-**Urmează:** pasul 3 (canalul rapid: comanda `panou` în OS + scenariul QEMU `panou`), apoi coada de unelte (#2 coș de gunoi).
+**Pasul 3 (canalul rapid): GATA.**
+- **În OS** (`kernel/src/shell/panou.rs`, câte un rând în `shell/mod.rs`, `auto.rs` și `proc/rights.rs`):
+  - `panou <secunde>` pornește un fir de sistem care trimite starea direct spre TUF (`POST /os/stare`). Lista automată merge mai departe, iar `panou opreste` / `panou stare` îl controlează.
+  - Starea trimisă conține: versiunea, ora, memoria, temperatura (număr), testele de placă, tabloul plăcii, sesiunea vie, ceasul de pază și ultimele 20 de rânduri de jurnal.
+  - Trimiterea e semnată HMAC cu `hub/panou.cheie`. E altă cheie decât `live.cheie` și e ascunsă de programe la fel; adresa stă în `hub/panou.conf`.
+  - Nu scrie pe stick, nu atinge placa. Comanda e pe lista albă.
+- **Pe TUF** (`panou.py`):
+  - Primește stările pe o a doua adresă (`--adresa-os`, rețeaua de acasă), unde nu se dau nici pagina, nici starea.
+  - Verifică semnătura și numărul: 403 pentru semnătură greșită, 409 pentru număr vechi, 410 pentru „nu mai vreau”. Trei de 410 la rând opresc OS-ul.
+  - Pagina primește noutățile pe loc (`/evenimente`) și are cartonașul „Direct de la OS (la câteva secunde)”.
+- **Teste pe TUF (KVM):**
+  - Scenariul QEMU nou `panou` TRECE: forma și câmpurile, jurnalul tăiat sub 16 KiB, refuzurile fără cheie / cu cheie scurtă / fără adresă, 403 și 409 de la server, 6 stări primite, oprire singură după 3 de 410.
+  - `auto`, `ghpush` și `boot` TREC; `build.sh --usb` OK.
+  - `test_panou.py` 15/15. Vectorul de semnătură e același în nucleu și în Python.
+- `docs/LIVE.md` are o secțiune nouă, „Panoul live”, iar planul e actualizat cu ce s-a făcut altfel: semnătura în antet, fir de sistem în loc de buclă, trimitere din nucleu fără program.
+
+**Pasul 2 (panoul din hub):** rulează pe TUF, pe Tailscale (portul 8765), repornit cu codul nou.
+
+**Ca să meargă pe workstation (după unire, de pus de centru, nu de laborator):**
+1. O cheie nouă de ≥ 32 de octeți, în două locuri: pe stick `hub\panou.cheie` și pe TUF `~/.config/cyber-panou/panou.cheie`. Laboratorul o poate genera pe TUF dacă centrul vrea.
+2. Pe stick, `hub\panou.conf` cu `adresa = <adresa TUF de acasă>:8766`.
+3. În `auto\teste.txt`, rândul `panou 5` la început.
+4. Pe TUF, panoul pornit cu `--adresa-os <adresa TUF de acasă>`.
+Atenție: adresa TUF de acasă se poate schimba (DHCP). Ar trebui o rezervare în router; asta e o acțiune a lui Adrian, doar dacă se trece la workstation.
+
+**Urmează:** coada #2, coșul de gunoi (ramura `wip/tuf-cos`).
 
 ## Sarcina de noapte (4 dec) — rezumat
 **Setul de siguranță al plăcii (P6-332): 9 min 36 s „la rece” și 7 min 32 s „la cald”, cu 6 QEMU în paralel; toate 13 TREC de ambele dăți → ținta ≤ 15 min e atinsă.**
