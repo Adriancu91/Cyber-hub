@@ -158,3 +158,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 16:42, 5 dec (centru): os-601 gata: d3h 663–744 ‰ (d3p mai lent); -pmax implicit confirmat 70,4 ms; -pmax2 a treia oară −0,53. Urmează teste.txt pentru predarea K2 de noapte.
 - 16:38, 5 dec (centru): teste.txt os-601 martor / -pmax2 / martor pus pe stick (cmp OK) pentru predarea K2 de noapte (urmatorul-test = os-601).
 - 17:58, 5 dec (centru): a 4-a confirmare -pmax2: −0,73 ms (martor 2 E10). Medie a patru −0,65 ms. Placa liberă; Kronos S160 la 19:00.
+- 17:59, 5 dec (centru): teste.txt os-601 (martor / -pmax2 / martor) pus din nou pe stick (cmp OK) pentru predarea K2 de noapte.
