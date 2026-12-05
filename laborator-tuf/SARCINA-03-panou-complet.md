@@ -26,3 +26,8 @@ Ca de obicei în `laborator-tuf/raport.md`; la sfârșit: „PANOU COMPLET — d
 - Chatul: continuă; modelul #513 îl trimite Adrian prin Taildrop după testul de placă (~13:15) — îl găsești în `~/Downloads` pe TUF; verifici SHA-256 (începe `66f734b3`, se termină `5c5859`, 110.859.008 octeți).
 
 - **13:35 — recordul din panou e vechi (arată 42 948 / 109,8 %).** Sursa oficială de acum: **`placa/record.json`** din hub (îl ține la zi centrul la fiecare record nou; câmpurile `simboluri_s`, `procent_windows`, `versiune`, `data`, `dovada`, plus `cel_mai_bun_cu_optiune`). Citește-l de acolo (ETag, ca restul) și arată în pastilă recordul oficial; opțiunea, mai mic, dedesubt în fila Placa.
+
+- **18:53 — confuzie în panou (Adrian a crezut că workstation-ul e și în Windows și în OS):** banda „OS PORNIT” + cartonașul „OS-ul, direct” arată **OS-ul din QEMU de pe TUF**, dar par să fie workstation-ul. Te rog:
+  1. Banda de sus = **workstation-ul**: „WINDOWS (Kronos / liber)”, „TEST OS pe placă”, „OS PORNIT pe workstation” — dedusă din hub (ciclu-auto, rândurile centrului, `live/kronos.json`), niciodată din OS-ul din QEMU.
+  2. Tot ce vine de la OS-ul din QEMU: etichetă clară **„OS de test pe TUF (QEMU)”**, cartonaș separat, altă culoare.
+  3. Fiecare cartonaș spune în titlu de pe ce calculator e.
