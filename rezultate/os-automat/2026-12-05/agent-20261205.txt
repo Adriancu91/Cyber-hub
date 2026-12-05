@@ -282,3 +282,10 @@ De urmărit: placa de rețea a raportat „LAN_INIT_DONE nu a venit”, iar paș
 
 **Cifre:** calculatorul e pornit de ~32 min. Memorie: ~126 GiB libera, ~1,2 GiB folosita. Reteaua merge la 100 Mb/s. Scrierea pe USB dureaza in medie 3,9 ms, iar cea mai lunga a durat 0,8 s. Nu exista lucrari in coada. Pentru pasi, viteza, pierderi si temperatura nu am cifre.
 
+2026-12-05 11:57 tura 21
+- **Ce ruleaza:** nimic. Nu e nicio lucrare in /usb/lucrari, deci nu exista pasi, viteza sau pierderi de raportat.
+- **Calculatorul:** pornit de aproximativ 42 de minute. Temperatura nu apare in date.
+- **Memoria:** ocupata circa 1,2 GB, libera circa 126 GB. Zona de lucru interna e plina in proportie de aproximativ 70% (607 din 874 MB).
+- **Reteaua:** conectata la 100 Mb/s, adresa 192.168.0.151. Pana acum a trimis 3.542 de pachete si a primit 5.768.
+- **Jurnal:** niciun rand nou, deci nicio eroare sau avertisment.
+
