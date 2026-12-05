@@ -606,3 +606,4 @@
 - 2026-12-05 19:30 · PREDAREA Cyber-GPU 33ec45c (adunarea loturilor) legată pe wip/P6-362 (P6-362); P6-363 `antrenare adunare-sim`: A3 bit cu bit, A4 față de oracol 3,6e-6 (SIMULARE); CI 604 încă rulează, nimic împins în main.
 - 2026-12-05 20:55 · CI 604 verde → os-604 publicat (nimic nou pentru placă); wip/P6-362 (P6-362 + P6-363 adunare-sim) unit în main → CI 605.
 - 2026-12-05 21:55 · CI 605 roșu doar pe ordinea a două rânduri în testul `despre` → reparat, CI 606; PREDAREA f495e03 legată ca versiune (P6-364), întrebare despre capul v10 pentru P6-366; C-184: `pregateste-disc` (P6-365) gata, testat în QEMU + fsck.fat.
+- 2026-12-05 22:45 · CI 606 încă în coadă (niciun roșu); PREDAREA d5db4ba doar de citit; P6-366: în OS --pas-q8 are mereu capul v10 → întrebare pentru Cyber-GPU în idei/, nimic legat.

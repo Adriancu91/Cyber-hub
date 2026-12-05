@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 22:12 · sarcina: CI 606 + coada C-158 (P6-366 / predări Cyber-GPU) · estimat gata: 23:10
+liber · terminat 2026-12-05 22:45 · următorul pas: CI 606 verde → anunț Release (nimic nou pe placă; C-184 pregateste-disc pe stick); dacă e roșu, repară întâi; apoi P6-366 după răspunsul Cyber-GPU (idei/2026-12-05-cyber-universe-p6-366-adunare-cap-v10.md)
