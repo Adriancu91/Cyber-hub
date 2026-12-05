@@ -1,8 +1,52 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 21:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 21:39 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #89: arhiva Kronos pe TUF, pasul 1 GATA (în așteptarea fișierelor)
+## Acum — coada #80: U9 „Stick-ul e calculatorul tău” + mod musafir: PLAN și prima parte GATA (OS: `wip/tuf-stick-acasa`, commit-uri `ecba984` (planul) și `9e15cb5`, din `wip/tuf-test-pc`; plan `P6-TUF-81.md`)
+
+**Planul** e în `docs/plans/P6-TUF-81.md`. Are cinci părți:
+- A: „acasă”, un singur loc pentru datele tale;
+- B: programele trec pe el;
+- C: seiful și modelele Kronos pe stick (în bucăți, pentru limita de 4 GiB a FAT32);
+- D: modul musafir;
+- E: Setări → Sistem.
+
+**Făcut deja (nu depinde de răspunsuri):**
+- **„Acasă”.** Nucleul alege la pornire unde stau datele:
+  - stick-ul, dacă se poate scrie pe el;
+  - altfel discul calculatorului, doar cu `cyber.rw`;
+  - altfel memoria (`/acasa`), care se pierde la oprire.
+
+  Setarea `acasa = "disc"` pune discul tău înaintea stick-ului. Alegerea e scrisă în `/etc/acasa.txt`, pentru programe (`user/src/acasa.rs`), și se vede în terminal cu comanda `acasa`, care arată și unde e seiful.
+- **Modul musafir.** Pornește cu comanda `musafir` sau cu `cyber.musafir` la pornire. De atunci până la repornire **nu se scrie nimic nicăieri**, iar refuzul e pus în două locuri:
+  - în sistemul de fișiere (`write/create/remove/rename` dau „doar citire”);
+  - mai jos, chiar în driverele de disc NVMe, SATA și USB, ca nici o scriere pe ocolite să nu treacă.
+
+  În plus, în modul musafir:
+  - seiful nu se deschide;
+  - `gh-trimite` și trimiterea rapoartelor sunt oprite;
+  - la pornire nu rulează nimic care scrie sau trimite: lista automată, revenirea, actualizările, consola de la distanță, hubul, copiile, planificatele, istoricul.
+
+  Desktopul și terminalul merg, și se lucrează în memorie.
+- **Testul nou `musafir`** trece. În QEMU, cu un disc și un stick, amândouă cu `cyber.rw`, încearcă 8 scrieri prin fișiere și câte o scriere direct prin driver pe fiecare disc. Toate sunt refuzate, iar scrierea în memorie merge. După oprire, **sumele SHA-256 ale discului și stick-ului sunt identice cu cele de dinainte**, adică nimic nu s-a schimbat, verificat octet cu octet.
+- **`tools/test.sh`** acceptă acum `stick=NUME` în scenarii: un stick USB de test pe care se poate scrie.
+- **Nimic vechi nu s-a stricat:** trec boot, disc-propriu, usb-pick, fatwrite, shell, raport, test-pc, auto, seif, copii, setari-mutare și ajutor.
+- Pagina de ajutor nouă: „Stickul e calculatorul tău”. MANUAL-ul e refăcut.
+
+**Rămâne, după răspunsuri:**
+- intrarea „musafir” în meniul de pornire (🟡, vezi întrebarea 4);
+- banda „MOD MUSAFIR” pe ecran;
+- partea B: ~40 de locuri cu `/disk/...` scris direct trec pe „acasă”, în etape;
+- partea C: comanda `kronos pe-stick`;
+- partea E: Setări → Sistem.
+
+### Întrebări pentru centru (#80)
+1. **Modul musafir e pentru Adrian pe un calculator străin, sau pentru altă persoană pe stick-ul lui?** Eu propun a doua variantă: musafirul **nu vede** documentele și seiful de pe stick. Acum seiful nu se deschide, dar documentele se pot citi.
+2. **În modul musafir, rețeaua e permisă?** Eu propun: navigatorul da; trimiterea în hub, rapoartele și sincronizarea nu (așa e făcut acum).
+3. **Pe calculatorul lui Adrian, unde stau datele implicit?** Stick întâi, ca datele să fie aceleași oriunde (așa e acum), sau disc întâi, care e mai rapid? Setarea `acasa = "disc"` există deja.
+4. 🟡 **Pentru o intrare „musafir” în meniul de pornire**, meniul Limine trebuie să se vadă câteva secunde. Acum are `timeout: 0` și pornește direct. Schimb în `timeout: 3`? Altfel modul musafir rămâne doar prin comanda `musafir`.
+
+## Gata — coada #89: arhiva Kronos pe TUF, pasul 1 GATA (în așteptarea fișierelor)
 
 - Pe TUF sunt **833 GB liberi** din 937 GB, deci peste pragul de 300 GB. Am scris asta în `arhiva-kronos/primite.md`.
 - Dosarul `~/arhiva-kronos/primite/` e creat, în afara oricărui depozit Git. Tailscale e pe TUF (1.106.4).
