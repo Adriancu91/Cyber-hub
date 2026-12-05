@@ -1,8 +1,30 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 11:30 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 11:36 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #22, pasul 3b: Ogg Vorbis în player GATA (`wip/tuf-vorbis`, commit `48765ba`)
+## Acum — coada #22, pasul 4: player de filme (AVI MJPEG) GATA (`wip/tuf-video`, commit `725242d`) — coada #22 încheiată
+Ramura e pornită din `wip/tuf-vorbis`, deci conține tot lanțul #15–#22.
+- **Ce face:** programul nou `video` redă filme AVI cu imagine Motion JPEG și sunet. Acesta e formatul camerelor web, al aparatelor foto și al multor camere de bord.
+  - Sunetul dă ceasul, ca imaginea să rămână sincronizată cu el.
+  - Cadrele care nu pot fi decodate la timp sunt sărite, nu arătate cu întârziere.
+  - Filmele fără sunet merg după ceasul sistemului.
+  - Cadrele fără tabele proprii (cum le scriu camerele MJPEG) primesc tabelele standard din specificația JPEG.
+  - Tastele: spațiu = pauză, săgeți = ±5 s, Esc.
+  - Pentru agent: `video info film.avi` și `video cadru film.avi N poza.png`.
+  - Alte coduri (XVID, H.264 etc.) sunt refuzate cu mesaj clar.
+  - Îl găsește lansatorul („film”, „video”).
+- **Teste pe TUF (QEMU):** `video` trece: 12 verificări.
+  - Cadrele scoase de OS diferă de PIL (libjpeg) cu cel mult 3 din 255, în medie 0,14. Asta include cadrele fără tabele Huffman și unul 4:2:2.
+  - Sunetul filmului ajunge exact în WAV-ul scris de QEMU: 523 Hz, 2,000 s.
+  - Captura arată cadrul 13 la secunda 1: sincronizarea e bună.
+  - Trec și `player`, `sunet`, `log`, `lansator`.
+- **Coada #22 e încheiată:** driverul de sunet, WAV, FLAC, Ogg Vorbis și video MJPEG, toate pe ramuri înlănțuite.
+  - Pasul 5 din plan (video modern: WebM / VP8 sau AV1) e opțional și cere plan separat. Nu l-am început.
+  - Pentru încercarea pe laptopul real (se aude?) am nevoie de Adrian de față, la un moment ales de centru.
+
+**Urmează:** coada #23, doar **PLAN**: actualizări automate (fără cod). Apoi planurile #24–#26, care sunt doar planuri pentru centru, și apoi #27, discurile, doar citire.
+
+## Gata — coada #22, pasul 3b: Ogg Vorbis în player GATA (`wip/tuf-vorbis`, commit `48765ba`)
 Ramura e pornită din `wip/tuf-flac`.
 - **Ce face:** playerul cântă acum și fișiere **Ogg Vorbis** (.ogg), formatul liber de muzică comprimată.
   - Decodorul e scris de la zero din specificația publică Xiph: Ogg cu sume de control, cărțile de coduri, „podeaua”, resturile, cuplarea canalelor, transformata inversă (prin FFT) și fereastra.
