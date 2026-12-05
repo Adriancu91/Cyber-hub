@@ -1,8 +1,33 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 22:07 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 22:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #85 pasul 2: poziționare și scurtare în fișiere (SYS_SEEK + SYS_TRUNCATE) — GATA (5 dec)
+## Acum — #85: depozitul K.G.B. (`kgb-store`) merge în OS — pașii 1, 3 și 4 din P6-TUF-86 GATA (5 dec)
+- **Ramura:** `wip/tuf-kgb` (commit `2478221`), pornită din `wip/tuf-fs-seek`, deci conține și pasul 2.
+- **Pasul 1 (răspunsul centrului 1).** Copia e în `office/kgb/`, din `Adriancu91/K.G.B` commit `90c42f0`:
+  - `kgb-store` cu testele lui, plus `LICENSES.md`;
+  - `PATCH.md` cu fiecare diferență: câteva rânduri în `Cargo.toml`, `lib.rs` și `fsutil.rs`;
+  - K.G.B. nu a fost atins.
+- **Pasul 3: `office/cyber_std`.** E partea din `std` pe care o cere K.G.B., scrisă de noi peste apelurile OS-ului. Codul lui Adrian folosește tot `std::fs::File`, `std::path::Path`, `std::io::Write` etc., neschimbate. Conține:
+  - fișiere, dosare, căi, erori, timp, liste, blocări;
+  - numere aleatoare pentru `uuid`, din nucleu.
+  - **Înlocuirea sigură a unui fișier:** OS-ul nu are „redenumire peste un fișier existent”. Fișierul vechi devine întâi `<nume>.inlocuit~`. Dacă se taie curentul la mijloc, la următoarea deschidere se pune la loc. Așa rămâne mereu ori varianta veche, ori cea nouă.
+  - **Abatere de la plan:** `HashMap` vine din cutia `hashbrown` (MIT/Apache), nu din `BTreeMap`. Are aceeași interfață ca `std`, deci a fost mai simplu. Planul e actualizat.
+- **Pasul 4: test nou `kgb` (QEMU, trece).** Programul `/bin/kgb-proba` rulează în OS **chiar testele lui `kgb-store`**: cele 38 de teste din `tests/*.rs`, aceleași ca `cargo test` pe Windows. Testele nu au fost rescrise; la construire se scot doar rândurile `#[test]`. Ce acoperă:
+  - jurnalul tăiat;
+  - lotul neterminat aruncat întreg;
+  - compactarea;
+  - copia de siguranță;
+  - sincronizarea și conflictele.
+  
+  Apoi un program scrie un depozit cu 50 de notițe, iar alt program îl recitește de pe disc. `after-kgb.sh`: `fsck.fat` curat, `MANIFEST`-ul se citește din Linux (format 2, **același format ca pe Windows**, cum a cerut centrul la punctul 2).
+- **Pe gazdă:** aceleași 39 de teste trec pe copie (`cargo test -p kgb-store`).
+- **Schimbare în nucleu:** un program poate ține acum **256** de fișiere deschise, nu 32. Depozitul ține câte un fișier deschis pe fiecare segment de jurnal, ca pe Windows.
+- **Teste vechi rulate din nou, toate trec:** `fs-seek`, `fatwrite`, `shell`, `drepturi`, `ajutor`, `test-unelte`, `fire`.
+- **De știut pentru sesiunea OS:** `tools/build.sh` construiește acum și `office/kgb-proba`. Folosește setările Cargo proprii (`office/kgb-proba/.cargo/`). Pentru `hashbrown` / `getrandom` e nevoie de rețea la prima construire, ca la celelalte dependențe.
+- **Urmează:** pasul 5, `kgb-core` (fără știri, radio, vreme, rețea, conform listei din plan). Apoi #86.
+
+## Gata — #85 pasul 2: poziționare și scurtare în fișiere (SYS_SEEK + SYS_TRUNCATE) — GATA (5 dec)
 - Ramura `wip/tuf-fs-seek` (commit `d317579`, pornită din `wip/tuf-plan-kgb`).
 - **Ce e nou:** un program poate acum să sară la orice loc dintr-un fișier deschis (de la început, de unde e, de la capăt) și poate scurta sau lungi un fișier. Pe FAT32, la scurtare, clusterele de după se eliberează și numărul de spațiu liber rămâne corect. Merge și în memorie. Modul musafir refuză scurtarea pe disc, ca la orice scriere.
 - **Drepturi:** poziționarea e în grupul de bază (`stdio`). Scurtarea cere `wpath` și drept de scriere pe calea fișierului.
