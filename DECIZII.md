@@ -290,3 +290,4 @@ Adrian a răspuns „Da” la mesajul centrului care cerea „da / nu” la H1, 
 - 2026-12-05 20:49 · Adrian: din COS (Cyber Office Studio) și K.G.B. (Kronos Global Business) să se scoată ce e curat și să intre în OS; **nimic din Suran** → `laborator-tuf/OFFICE-IN-OS.md`, COADA-UNELTE #85–#88 (sursa: modulele Rust K.G.B.; COS doar ca model).
 - 2026-12-05 20:58 · Adrian: modulul general de stocuri și facturi `kgb-business` din K.G.B. se **lasă deoparte** (nu intră în OS).
 - 2026-12-05 21:01 · Adrian: lotul de unelte e destul pentru laborator; apoi OS-ul testează și leagă tot, lucrează la ieșirea din Windows, inclusiv **antrenările Kronos în OS**, ca să se poată lucra în paralel pe procesor cât placa antrenează → C-183.
+- 2026-12-05 21:08 · Adrian: OS-ul folosește SSD-ul workstation-ului — **varianta 2**: partiție nouă (~150 GB) pe SSD-ul existent, nu SSD nou → C-184.
