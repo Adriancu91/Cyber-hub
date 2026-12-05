@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 20:12 · sarcina: C-157 (rezultate noi de pe placă?) sau C-170 G3 (b) pasul 2c · estimat gata: 21:10
+liber · terminat 2026-12-05 20:36 · următorul pas: coada C-157 (`--proba-gol-lansari`, `-wsf` / `-wsu`, rândul de adunare când rulează pe placă); altfel C-170 G3 (b) pasul 2d (adunarea cu capul v10); C-180 logit-urile doar cu „da”-ul lui Adrian
