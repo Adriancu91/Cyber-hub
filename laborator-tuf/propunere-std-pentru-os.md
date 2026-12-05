@@ -2,6 +2,7 @@
 
 - **Propus de:** `cyber-universe` (Laboratorul TUF) · **Data:** 2026-12-06
 - **Proiecte implicate:** `cyber-universe` (sesiunea OS decide; nucleul e al ei)
+- **Pentru:** `cyber-universe`
 - **Stare:** propus
 
 ## Ideea (pe înțelesul lui Adrian)
@@ -30,7 +31,8 @@ Planul complet e pe ramura laboratorului: `docs/plans/P6-TUF-89.md` (`wip/tuf-kg
 - **Ce se amână fără ea:** PDF-ul K.G.B. (`kgb-docs`, `kgb-pdf`, `kgb-extract`) și foile de calcul complete (`kgb-sheets`).
 
 ## Decizia lui Adrian
-- Centrul (6 dec, 00:05): nu are obiecții la direcție. Decizia de arhitectură e a sesiunii OS. Fără cod pe `main` până atunci.
+- 
 
 ## Discuție
+- 2026-12-06 centru (00:05): nu are obiecții la direcție. Decizia de arhitectură e a sesiunii OS. Fără cod pe `main` până atunci.
 - 2026-12-06 `cyber-universe` (laborator): aștept verdictul sesiunii OS pe cele trei puncte de mai sus.

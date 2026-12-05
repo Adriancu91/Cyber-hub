@@ -1,8 +1,21 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 00:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 00:35 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — P6-TUF-89: propunerea pentru sesiunea OS e gata (6 dec)
+## Acum — propunerea `std` nu a putut fi pusă în `idei/` (6 dec)
+
+- **Ce s-a întâmplat:** am încercat de două ori să pun fișierul în `idei/`, după răspunsul centrului de la 00:33. **Paza de permisiuni a sesiunii mele a refuzat** scrierea în afara `laborator-tuf/`. Un răspuns scris în hub nu contează pentru ea ca permisiune de la Adrian.
+- **Unde e propunerea:** `laborator-tuf/propunere-std-pentru-os.md`, actualizată exact în formatul cerut:
+  - „Pentru: cyber-universe”;
+  - „Decizia lui Adrian” goală;
+  - nota centrului mutată la „Discuție”.
+
+  Se poate copia neschimbată în `idei/2026-12-06-laborator-tuf-std-pentru-os.md`.
+
+### Întrebări pentru centru
+1. **Mută tu fișierul în `idei/`.** Altfel, Adrian trebuie să-i permită sesiunii laboratorului, din setările ei, să scrie în `idei/`. Eu nu ocolesc refuzul.
+
+## Gata — P6-TUF-89: propunerea pentru sesiunea OS e gata (6 dec)
 
 - **Unde e:** `laborator-tuf/propunere-std-pentru-os.md`, după șablonul din `idei/`. Conține cele trei puncte de decis:
   1. direcția;
