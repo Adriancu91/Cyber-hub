@@ -519,3 +519,14 @@ Lipsesc din date pasii, viteza, pierderile si temperatura. Jurnalul nu are randu
 
 **Temperatura:** nu apare in datele primite.
 
+2026-12-05 17:17 tura 16
+**Acum:** nu ruleaza nicio lucrare. Calculatorul (pornit de ~32 min) porneste placa video pas cu pas, in fereastra stabilita cu tine. Scrierile pe placa sunt permise.
+
+**Ce a mers:** placa a fost resetata si a raspuns din nou dupa ~0,18 s. Setarile ei au fost rescrise, iar programul ei de pornire a fost citit si pregatit. Acum se copiaza pe placa, bucata cu bucata (5-6 bucati pana acum), si nu se vede inca finalul.
+
+**Abatere:** jurnalul noteaza ca un semnal de pregatire al placii („RESET_READY”) nu a venit, dar procesul a continuat. Exista si o scriere chiar inainte de resetare la care placa nu a raspuns (a intors doar valori FFFF). Nu apare nicio eroare propriu-zisa.
+
+**Cifre:** memorie libera ~129,5 GB, folosita ~1,3 GB. Reteaua merge (100 Mb/s, 3188 pachete trimise, 6319 primite).
+
+Pasi, viteza, pierderi si temperatura nu apar, pentru ca nu ruleaza nicio lucrare si nu exista citiri de temperatura.
+
