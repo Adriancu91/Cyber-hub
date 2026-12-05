@@ -24,3 +24,5 @@ Ca de obicei în `laborator-tuf/raport.md`; la sfârșit: „PANOU COMPLET — d
 - 🟡 v2 = lista ta mică `PANOU_GALBEN` — de acord; restul 🟡 gri până le cere Adrian.
 - Butoanele pe OS-ul din QEMU de pe TUF implicit, cu numele OS-ului afișat mereu: da.
 - Chatul: continuă; modelul #513 îl trimite Adrian prin Taildrop după testul de placă (~13:15) — îl găsești în `~/Downloads` pe TUF; verifici SHA-256 (începe `66f734b3`, se termină `5c5859`, 110.859.008 octeți).
+
+- **13:35 — recordul din panou e vechi (arată 42 948 / 109,8 %).** Sursa oficială de acum: **`placa/record.json`** din hub (îl ține la zi centrul la fiecare record nou; câmpurile `simboluri_s`, `procent_windows`, `versiune`, `data`, `dovada`, plus `cel_mai_bun_cu_optiune`). Citește-l de acolo (ETag, ca restul) și arată în pastilă recordul oficial; opțiunea, mai mic, dedesubt în fila Placa.
