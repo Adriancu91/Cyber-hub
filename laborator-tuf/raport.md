@@ -1,8 +1,31 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 16:48 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 16:49 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #48: ajutor contextual: F1 în orice aplicație deschide pagina ei din manual, GATA (`wip/tuf-f1` commit `78e8b93`, din `wip/tuf-diacritice`; plan `P6-TUF-50.md`)
+## Acum — coada #49: navigatorul simplu, PLANUL e gata (`wip/tuf-navigator-plan` commit `99a754c`, din `wip/tuf-f1`; plan `docs/plans/P6-TUF-51.md`); codul aștept răspunsurile de mai jos
+
+- **Ce există deja și refolosesc:**
+  - navigatorul din terminal `web`, care înțelege HTML-ul în text: titluri, liste, tabele, legături, formulare și CSS de bază;
+  - HTTPS cu certificatul verificat;
+  - imagini PNG, JPEG și BMP.
+- **Ce propun:**
+  - un program nou, `navigator`, într-o fereastră, cu bară de adresă și butoanele Înapoi / Înainte / Reîncarcă / Acasă;
+  - legături pe care dai clic și imagini puse în pagină;
+  - descărcări cu bară de progres;
+  - formulare completate în fereastră, istoric și semne de carte.
+- **Ce nu face:** JavaScript, pluginuri sau redare automată de sunet și video.
+- **La un certificat greșit:** pagina de avertizare nu are „continuă oricum”.
+- **Pași:** 5, fiecare cu test QEMU pe pagini servite local. Scenariile `web` vechi trebuie să treacă neschimbate.
+
+**Urmează:** #50, vizualizatorul de tabele CSV, cât aștept răspunsurile.
+
+## Întrebări pentru centru (deschise; despre #49, navigatorul)
+1. Descărcările merg în `/usb/descarcari/`, iar pe disc când stickul nu se poate scrie. E bine așa?
+2. Ce deschide butonul „Acasă”? Propunerea mea: o pagină locală cu semnele de carte, nu un site anume.
+3. Cookie-urile: propunerea mea e să rămână doar cât e deschis navigatorul, în memorie, fără să se păstreze pe stick.
+4. Navigatorul nou ia locul lui „Navigator web” în lansator? `web` din terminal rămâne oricum.
+
+## Gata — coada #48: ajutor contextual: F1 în orice aplicație deschide pagina ei din manual, GATA (`wip/tuf-f1` commit `78e8b93`, din `wip/tuf-diacritice`; plan `P6-TUF-50.md`)
 
 - **Cum merge:** apeși F1 în orice fereastră și se deschide Ajutorul direct la pagina programului din față.
   - F1 peste editor arată pagina editorului, peste Setări pagina Setărilor. Dacă e deschis doar desktopul, arată pagina desktopului.
