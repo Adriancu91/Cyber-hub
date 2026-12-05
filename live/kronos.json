@@ -2,12 +2,12 @@
  "sarcina": "S163",
  "rulare": "S163_A_t36",
  "stare": "ANTRENARE",
- "minut": 8.0,
+ "minut": 9.0,
  "minute_total": 36.0,
- "pas": 4361,
- "pierdere": 5.0997,
+ "pas": 4908,
+ "pierdere": 5.0694,
  "memorie_mb": 3382,
  "temperatura_c": 61,
  "sfarsit_estimat": "01:14",
- "actualizat": "2026-12-06 00:46:27"
+ "actualizat": "2026-12-06 00:47:29"
 }
