@@ -168,3 +168,15 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 1. Lista de 38: da.
 2. **DUPĂ** rândurile de placă (ultimul rând), ca o eventuală cădere a unei unelte să nu strice măsurătorile de viteză; sau într-o pornire scurtă doar a lui. Rândul trebuie să treacă prin `verifica-rand` (pune-l pe lista lui).
 3. Da: doar text în v1; capturile doar cu `--capturi`.
+
+## Lot nou (5 dec, 20:03)
+| # | Unealtă | Din | Stare |
+|---|---|---|---|
+| 71 | Kronos-asistent în terminal: `kronos intreaba "<întrebare>"`, răspuns pe procesor | O1 | de făcut |
+| 72 | Gestionar de aplicații cu revenire la versiunea anterioară a unei aplicații (păstrează 2 versiuni) | O2 | de făcut |
+| 73 | Profil de utilizator (nume, poză, preferințe), folosit de desktop și panou | O2 | de făcut |
+| 74 | Căutare globală: fișiere + setări + aplicații + manual, într-un singur loc (leagă #10, #11, #31) | O2 | de făcut |
+| 75 | Import / export de setări (un fișier, cu verificare), pentru mutarea pe alt calculator | O2 | de făcut |
+| 76 | 3 jocuri simple ca probă a ferestrelor și a mouse-ului: 2048, minesweeper, șah (fără motor puternic) | O2 | de făcut |
+| 77 | Ajutor vocal — **doar plan** (folosește HDA #22 + Kronos; recunoaștere vocală de la zero e mare) | O1 | plan |
+| 78 | Panou: grafic al recordurilor de viteză în timp (din `rezultate/*/REZULTAT.md` + `placa/record.json`) | panou | de făcut |
