@@ -1,8 +1,17 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 13:45 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 13:59 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #26: seiful, pașii 1–2 GATA (`wip/tuf-actualizari`, commit-uri `7cf6f70`, `2fc0341`)
+## Acum — SARCINA-03 (13:35): recordul oficial în panou, GATA (`wip/tuf-panou-comenzi`, commit `17e284a`)
+- Panoul citește acum recordul din `placa/record.json`, sursa oficială.
+- **Pastila de sus** arată recordul oficial: **43 720 simb/s · 111,8 %**, adică os-595.
+- **Fila Placa** arată recordul, versiunea, piesa, data și dovada. Mai jos, cu litere mai mici: „cel mai bun cu opțiune: 44 049 simb/s · 112,6 % · --pas-q8-pmax2 (opțiune, în confirmare)”.
+- Dacă `record.json` lipsește sau e stricat, panoul folosește valoarea veche.
+- Testele panoului au trecut (40). Panoul instalat pe TUF e actualizat. Verificat în pagină după reîncărcare: o fereastră deschisă dinainte arată valoarea veche până la reîncărcare.
+
+**Urmează:** #26, fereastra de parolă a seifului, apoi pașii rămași din #25.
+
+## Gata — coada #26: seiful, pașii 1–2 GATA (`wip/tuf-actualizari`, commit-uri `7cf6f70`, `2fc0341`)
 - **Mesajul lui Adrian despre #513 („verifică, mută, pornește chatul”):** era deja făcut la 13:19–13:25 (vezi secțiunea „PANOU COMPLET” de mai jos). Suma și mărimea se potrivesc, modelul e în OS-ul din QEMU, iar chatul răspunde în ~2 s.
 - **Seiful** e un singur fișier criptat, `seif.cus`. Cheia vine din parola lui Adrian, prin Argon2id: 64 MiB, ~1 s, ca ghicirea să fie scumpă. Conținutul e criptat cu ChaCha20-Poly1305.
   - Cheia și secretele stau doar în memoria nucleului. La închidere sunt șterse.
