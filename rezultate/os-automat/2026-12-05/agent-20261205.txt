@@ -182,3 +182,9 @@ Jurnalul nu are rânduri noi și nu apare nicio eroare sau avertisment.
 
 **Abateri:** de doua ori apare „RESET_READY nu a venit; continui”: placa nu a confirmat ca e gata de resetare, iar programul a mers mai departe fara confirmare. Nu apar erori. Mai e o nota in jurnal: „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
 
+2026-12-05 09:58 tura 21
+Calculatorul merge de aproximativ 42 de minute. Nu ruleaza nicio lucrare, folderul de lucrari e gol, deci nu exista pasi, viteza sau pierderi de raportat.
+Memoria: aproape toata libera (circa 126 GiB). Sunt folositi circa 1,2 GiB, iar heap-ul e ocupat cam 70% (622 din 895 MiB).
+Reteaua functioneaza: legatura la 100 Mb/s, adresa 192.168.0.151, 3526 pachete trimise si 4647 primite.
+Nu exista date despre temperatura. Nu au aparut randuri noi in jurnal, deci nicio eroare sau avertisment.
+
