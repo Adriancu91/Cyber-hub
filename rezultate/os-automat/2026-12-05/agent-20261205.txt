@@ -401,3 +401,13 @@ Calculatorul e pornit de aproximativ 29 de minute.
 **Reteaua** merge: legatura e activa (100 Mb/s), adresa este 192.168.0.151. Au fost trimise 2303 pachete si primite 3790.
 Nu exista date despre temperatura. Jurnalul nu are randuri noi, deci nu apar erori sau avertismente.
 
+2026-12-05 14:04 tura 18 ABATERE
+**Ce ruleaza:** nicio lucrare pornita. Calculatorul merge de circa 34 de minute si lucreaza la pornirea placii video (GPU). Pasul principal, „i8-gsp-init”, s-a terminat cu bine, dupa aproximativ 34 de secunde de asteptare.
+
+**Cifre:** memorie libera aproximativ 129.500 MiB, folosita aproximativ 1,2 GiB. Reteaua merge (100 Mb/s, adresa 192.168.0.151). Nu exista pasi, viteza sau pierderi, pentru ca nu ruleaza nicio antrenare, iar temperatura nu apare in date.
+
+**Abateri:** placa video a trimis 2 rapoarte de eroare. Unul vine de la partea de afisare (Display Engine), cu codul „NV_ERR_INVALID_DMA_SPECIFIER”. Pornirea a continuat totusi.
+
+**Pas neterminat:** acum ruleaza pasul „C-55 gpu lant: fereastra cu Adrian (P6-42)”. O scriere in placa video este repetata cam o data pe secunda (de 5 ori pana acum), dar nu are efect: se scrie 0, iar placa raspunde tot cu valoarea veche (0xffffffff).
+  abatere: [2031.450] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
