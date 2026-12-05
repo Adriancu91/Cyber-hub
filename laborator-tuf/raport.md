@@ -1,8 +1,33 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 15:36 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 15:51 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #39: copii de rezervă, treapta 1 GATA, copiile criptate de pe stick (`wip/tuf-copii` commit `62dda09`, plan `P6-TUF-41.md`)
+## Acum — coada #39: copii de rezervă GATA, toate cele 4 trepte (`wip/tuf-copii` commit `086c710` = OS; `wip/tuf-copii-tuf` commit `128f35b` = OS + panou; plan `P6-TUF-41.md`)
+- **Treapta 2, copiile programate:**
+  - serviciul nou `copii` (în Setări > Pornire, se poate opri);
+  - face o copie o dată pe zi, sau la câte ore scrie `ore = ...` în `config/copii.toml`;
+  - nu în primele 5 minute după pornire și nu cât placa e ocupată;
+  - una ratată se face la prima ocazie.
+- **Treapta 3, copia pe TUF:**
+  - fiecare copie pleacă și spre panou, într-o arhivă separată, fără seif (cum a cerut centrul);
+  - pleacă în bucăți de 1 MiB, semnate cu o cheie derivată din cheia copiilor;
+  - panoul o deschide, verifică fiecare fișier și refuză seiful, cheile și `firmware/`; abia apoi o păstrează în `~/CyberCopii/`;
+  - păstrarea pe TUF are aceeași regulă ca pe stick (7, plus una pe săptămână timp de 4 săptămâni, restul în coș);
+  - dacă TUF nu o primește, copia de pe stick rămâne, iar în jurnal apare de ce.
+- **Proba săptămânală:** pe TUF, cea mai nouă copie se deschide și se verifică din nou. Dacă pică, apare o notificare în panou.
+- **Treapta 4, aplicația „Copii de rezervă”:**
+  - lista copiilor, „Fă o copie acum”, „Verifică”, „Pune la loc tot” (cere „Sigur?”);
+  - pagina din Ajutor;
+  - în panou, fila se numește acum „Sincronizare și copii”.
+- **Teste:**
+  - QEMU TRECUTE: `copii` (cu fereastra și captura ei), `copii-tuf` (3 copii trimise și verificate pe TUF, cea cu seif refuzată, cheie străină refuzată), plus regresiile `aplicatii`, `panou`, `sinc`, `servicii`, `seif`, `stres`, `ajutor`;
+  - Python: `test_copii.py` 9/9, `test_panou` și `test_sinc` OK;
+  - pagina am încercat-o în browser.
+- **Panoul de pe TUF e actualizat.** Copiile rămân oprite până există cheia (`os-qemu.sh pregateste` o face și o pune pe stickul OS-ului din QEMU). Nu am rulat-o acum, ca să nu schimb ISO-ul serviciului.
+
+**Urmează:** #42, Kronos în OS: fereastra de chat pe desktop-ul OS-ului.
+
+## Gata — coada #39, treapta 1: copiile criptate de pe stick (`wip/tuf-copii` commit `62dda09`)
 Am primit răspunsurile centrului de la 15:13 și am început codul.
 - **Comenzile din OS:** `copii acum` face o copie, `copii` arată lista, `copii verifica <copie>` o verifică, `copii pune-la-loc <copie> [fișier]` pune la loc tot sau un fișier, `copii cheie` face cheia o singură dată.
 - **Ce intră:** `documente`, `config`, `sincron` și seiful (doar pe stick).
