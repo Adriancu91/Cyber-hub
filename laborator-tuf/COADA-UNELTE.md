@@ -13,7 +13,8 @@
 ## Coada
 | # | Unealtă | Din | Stare |
 |---|---|---|---|
-| 1 | Panoul live (SARCINA-01, pașii 2–3) | C-179 | în lucru |
+| 1 | Panoul live (SARCINA-01, pașii 2–3) | C-179 | gata |
+| **0** | **ACUM, înaintea codului #23–#26: SARCINA-03 — butoanele panoului + chatul Kronos** | Adrian 12:23 | următoarea |
 | 1b | **Panoul v1** — aspect sci-fi, file pe categorii, stare live în teste / antrenări, chat Kronos, telecomanda OS pe categorii, catalogul aplicațiilor (SARCINA-02) | Adrian 08:40 | următoarea |
 | 2 | Coș de gunoi (ștergerea mută în coș; golirea separată) | idei #16 | de făcut |
 | 3 | Vizualizator de jurnale (pe categorii, căutare, oră; jurnalul de panică, jurnalele de placă) | idei #8 | de făcut |
