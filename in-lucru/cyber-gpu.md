@@ -1,1 +1,1 @@
-liber · terminat 2026-12-05 22:40 · următorul pas: comparațiile de pe placă dacă apar; altfel C-183 G2 (faza pe bucăți, SIMULARE, plan + predicții întâi); apoi C-170 G3 (b) pasul 2d
+ocupat · început 2026-12-05 23:11 · sarcina: C-183 G2 (faza pe bucăți, SIMULARE) din coada C-157 · estimat gata: 00:30
