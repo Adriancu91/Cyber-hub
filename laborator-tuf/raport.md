@@ -1,8 +1,29 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 16:13 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 16:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #44: istoricul pe 24 h al temperaturii și memoriei GATA (`wip/tuf-monitor-24h` commit `eba2735`, din `wip/tuf-editor`; plan `P6-TUF-46.md`)
+## Acum — coada #45: raportul de sănătate la pornire, trimis în panou, GATA (`wip/tuf-sanatate` commit `f6bca93`, din `wip/tuf-copii-tuf`, cea cu panoul; plan `P6-TUF-47.md`)
+
+- **Ce verifică OS-ul la fiecare pornire:** 9 lucruri, fiecare cu „bun”, „atenție” sau „rău” și o explicație:
+  - discul și stick-ul: dacă sunt montate, spațiul liber și dacă se poate scrie pe ele;
+  - memoria, rețeaua (adresa de la DHCP), ceasul și temperatura;
+  - **ce a picat:** programele căzute de la pornire și rapoartele de cădere rămase pe stick sau disc, cu ora lor;
+  - erorile și avertismentele din jurnal;
+  - serviciile oprite din Setări.
+- **Unde ajunge:** OS-ul trimite raportul o dată la pornire, după prima stare primită de panou. Panoul îl arată în fila „Acum”, în cardul „Sănătatea OS-ului la pornire”, cu pornirile de dinainte sub el. Un rând „rău” dă și o notificare.
+  - Raportul e semnat cu aceeași cheie ca stările.
+  - Pe OS se vede oricând cu comanda `sanatate`, care e verde, adică doar citește, și a intrat și în catalogul panoului.
+- **Teste:**
+  - `test_sanatate.py`: 4 teste, toate trec.
+  - Scenariul QEMU `sanatate` (nou): rândurile pe mașina de test, panoul de test primește 200, o cheie greșită primește 403, iar după test panoul a păstrat exact raportul așteptat.
+  - Trec neschimbate `panou`, `aplicatii`, `copii-tuf` și toate suitele Python (panou 49, copii, sinc).
+  - Am verificat cardul și în browser, pe un panou de probă, cu rânduri bune, de atenție și rele; pe ecran îngust rândurile se rup frumos.
+- **Pe TUF:** panoul e actualizat și repornit. Raportul apare când OS-ul din QEMU are această ramură, adică după unire și o imagine nouă.
+- **Notă despre ramuri:** #42–#44 sunt pe lanțul fără panou (`wip/tuf-kronos-os` → `wip/tuf-editor` → `wip/tuf-monitor-24h`). #45 pleacă din `wip/tuf-copii-tuf`, pentru că are nevoie de panou. Toate se unesc fără să se calce, pentru că ating fișiere diferite, cu excepția listelor de teste.
+
+**Urmează:** coada #46 — teme de culoare pentru desktop (întunecat / luminos, fără roz) și mărimea textului.
+
+## Gata — coada #44: istoricul pe 24 h al temperaturii și memoriei GATA (`wip/tuf-monitor-24h` commit `eba2735`, din `wip/tuf-editor`; plan `P6-TUF-46.md`)
 
 - **Înregistrarea:** sistemul notează singur o dată pe minut temperatura procesorului, memoria folosită și încărcarea procesorului. Merge și când monitorul e închis și păstrează ultimele 24 h.
   - Temperatura vine din citirea senzorului procesorului; nu se scrie nimic în procesor.
