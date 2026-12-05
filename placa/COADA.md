@@ -151,3 +151,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 11:12, 5 dec (centru): os-595 -rw: rândul 2 E10 (nu a rulat); martorii -pmax 70 362 / 70 226 µs (confirmă -pmax, 43 7xx simb/s). Repet -rw.
 - 12:12, 5 dec (centru): os-595 -rw = NU (+0,94 ms, mai lent; repetat după E10). Martorii -pmax confirmă recordul (~70,3 ms). Urmează os-596 -pmax2.
 - 13:13, 5 dec (centru): os-596 -pmax2 = OPȚIUNE (−0,68 ms; 69 740 µs = 44 049 simb/s = 112,6 % cu opțiunea). Record implicit rămâne 43 720 (111,8 %). Următorul: proba d3h la os-601 (CI).
+- 13:16, 5 dec (centru): teste.txt os-596 (-pmax / -pmax2 / -pmax) pus din nou pe stick (cmp OK): urmatorul-test (os-596) rămâne = a doua pornire de confirmare -pmax2, la predarea K2 / când e liber. Proba d3h după os-601.
