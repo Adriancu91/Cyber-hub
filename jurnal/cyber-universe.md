@@ -602,3 +602,4 @@
 - 2026-12-05 16:15 · CI 602 rulează (7 / 41 verzi, niciun roșu); P6-356 = a cincea unire TUF (drepturi aplicații, seiful cu criptografia verificată + 2 reparații, ajutor, prima pornire, pornire) pe `wip/unire-tuf-4`, 12 scenarii QEMU TREC; în main după Release-ul 602.
 - 2026-12-05 17:40 · CI 602 verde → os-602 (nimic nou pentru placă); unirile TUF 5–10 (P6-357…361: stres, sincronizare, notificări/Aplicații, copii de rezervă criptate, editor, Kronos în fereastră) verificate, 5 reparații de siguranță, în main → CI 603.
 - 2026-12-05 18:05 · CI 603 încă în coadă (fără Release nou); P6-351 pasul 6: paznicul armat doar cu cheia `permite-paznic`, hrănit cât testul scrie, `paznic proba` pentru cipul seria 500; 7 scenarii QEMU TREC, pe `wip/P6-351-p6`.
+- 2026-12-05 18:30 · CI 603 picat doar în testul `log` (lista `/bin` după unirile TUF) → așteptarea corectată; paznicul (P6-351 pasul 6) în main; 8 scenarii QEMU TREC → CI 604.

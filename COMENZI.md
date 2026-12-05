@@ -2153,6 +2153,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-05 18:30 — CI 603 picat doar în testul `log` (lista `/bin` după unirile TUF) → reparat; punctul 6 (paznicul, P6-351 pasul 6) **în `main`**, 8 scenarii QEMU TREC → CI 604 → Release la verde (nimic nou pentru placă); punctele 7–10 erau deja făcute.
 - rezultat: 2026-12-05 18:05 — CI 603 (unirile TUF 5–10) încă în coada GitHub → Release la verde (nimic nou pentru placă); punctul 6 (ceasul de pază, partea de scriere) = **P6-351 pasul 6** gata în cod pe `wip/P6-351-p6` (armare doar cu cheia `permite-paznic`, `paznic proba`), în `main` după CI 603; pe workstation doar cu Adrian.
 - rezultat: 2026-12-05 14:20 — CI 601 (`--proba-d3h` + `-pmax` implicit) încă rulează (15 / 41 verzi, niciun roșu) → os-601 la verde; între timp: P6-351 pasul 4 (timpul maxim al ciclului din coadă) + uniri TUF P6-352 / P6-354 (36 scenarii QEMU TREC) pe `wip/unire-tuf-2`, în `main` după os-601.
 - rezultat: 2026-12-05 12:55 — PREDAREA Cyber-GPU `4cf8145` legată: **P6-353** (`--pas-q8-pmax` implicit sub `-wqa`, nimic nou pe placă, teste locale TREC) în `main` → CI 601 (cu `--proba-d3h`) → os-601; P6-351 pasul 3 (bucla cozii) pe ramură.
