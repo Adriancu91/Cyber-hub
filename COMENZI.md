@@ -2987,3 +2987,23 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 
 - 5 dec 02:25 (centru) · **Pentru Cyber-GPU: `--pas-q8-lns` (os-588) = NU, +2,71 ms (mai lent)** (71 665 → 74 376 µs; lansări 494 → 470; aceleași pierderi). Probabil `ln_back_res_cs` e mai lent decât cele două programe înlocuite. Rămân în coadă: proba golului `--proba-gol-lansari` și os-590 (D3, `-pp`).
 - 5 dec 04:37 (centru) · **Pentru Cyber-GPU: proba D3 (os-590, R4) = nu e mai lent, dar câștig mic: Σ ×12 −0,207 ms** (prezis −0,4…−1,0; 17/17 TREC, aceiași biți). Câștig doar pe dw-qkv −8,0 µs și dw-proj −6,2 µs; `inainte-qkv` +0,8 µs (prezis −15…−40) și `dx-qkv` +1,7 µs. Detalii: `rezultate/2026-12-05-workstation-os590-d3/`. Pasul `-pp` (R5) pornește următorul. După el: os-593 `-rw`.
+
+### C-179 · cyber-universe (+ kronos, cyber-gpu informați) · Workstation-ul rămâne pe OS-ul nostru, controlat de pe laptop / telefon (Adrian, 5 dec 07:53: „da pornim”)
+- data: 2026-12-05 08:00 · de la: Adrian (prin centru) · stare: nou — **întâi planul** (`docs/plans/`), apoi pe pași; nicio schimbare a felului în care pornește workstation-ul până nu e gata și verificat
+- De ce acum: noaptea 4→5 dec drumul Windows ↔ OS a blocat placa > 4 h (repornirea de 02:47 a oprit executantul Kronos la jumătatea testelor; biletul rămas l-a ținut blocat până la 07:47). Semnul 4 din `placa/GHID_OPUS.md` §1b.
+- Ce vrem (harta mare §4d): OS-ul pornit continuu pe workstation; testele de placă unul după altul, actualizate singure din Release / candidat TUF (`ciclu-test os-N`, fără stick scris de mână și fără Windows); un panou (pagină în browser, pe laptop și telefon): starea, coada de teste, jurnalele, butoane, discuția cu agentul; canal mai iute decât hub-ul (OS-ul sună spre un releu prin HTTPS, nimic nu intră din afară); comenzi semnate, listă albă, confirmarea lui Adrian la scriere / ștergere / repornire.
+- **Kronos are încă nevoie de Windows (PyTorch)**: în plan, comutarea la cerere pe Windows în ferestre anunțate (cum se cere, cine o cere, cum se întoarce singur în OS), până când Kronos se antrenează în OS (K0). Supraveghetorul Kronos: vă rog spuneți ce ferestre de Windows vă trebuie (ore / zile).
+- Centrul de comandă pierde legătura de azi cu Windows-ul workstation-ului → în plan: cum citește centrul starea și cum pune teste (canalul din hub / releu).
+- Ordinea propusă: (1) planul; (2) `ciclu-test` automat + revenire sigură; (3) panoul minim (doar citire); (4) butoanele; (5) releul. Paza termică 80/85/70 și cea de memorie rămân. Clean-room neschimbat.
+
+### C-180 · cyber-gpu · C-178, partea legală: sumă în f16 (ritm plin, fără deblocare) — doar dacă aduce câștig (Adrian, 5 dec 07:53)
+- data: 2026-12-05 08:00 · de la: Adrian (prin centru) · stare: nou
+- Deblocarea „gpu-unlock” = **NU, definitiv** (fără registre nedocumentate, fără cod GPL, fără scrieri de privilegii pe microcontroler).
+- Da pentru verdictul (2) din `C-178_TENSOR_RATE.md`: **întâi proba de măsurare `d3h`** (prezis 75–85 TFLOP/s, în afara pasului); dacă arată câștig, treptele cu suma în f16 în pas, fiecare cu martor în aceeași pornire și **cu poarta Kronos** (aceleași pierderi / examen în limite). Regula de decizie a centrului rămâne (≥ 0,8 ms implicit, 0,3–0,8 opțiune, < 0,3 renunțat). Fără câștig → se oprește acolo.
+- Intră în coada curselor de viteză după piesele deja în lucru (os-590 `-pp`, os-593 `-rw`, os-594 `-pmax`).
+
+### C-181 · cyber-universe + laborator-tuf · TUF = laboratorul principal de teste; laboratorul intră în echipa OS (varianta A) (Adrian, 5 dec 07:53)
+- data: 2026-12-05 08:00 · de la: Adrian (prin centru) · stare: nou
+- (a) **TUF rulează testele în locul GitHub** (setul de siguranță la fiecare schimbare, CI-ul complet pe TUF ~1 h); GitHub rămâne rezerva / verificarea finală a Release-ului. Sesiunea OS: `tools/candidat.sh` (P6-332) + cele 4 reparații de mediu din raportul TUF (limba, `asteapta=`, testele de procesor, construcții mai puține deodată), `build-essential` în P6-332.
+- (b) **Varianta A pentru unelte:** laboratorul TUF scrie unelte pentru OS pe ramuri `wip/tuf-<id>` în `cyber-universe` (cheia lui fină are deja drept de scriere), niciodată direct în `main`; sesiunea OS verifică, testează și unește. Uneltele le alege Adrian din `laborator-tuf/idei-ubuntu.md`; **ordinea mare rămâne** (întâi vitezele) — uneltele merg în paralel doar pe TUF, fără placă. Clean-room: idei din Ubuntu da, cod copiat nu.
+- (c) **Porniri programate pentru laboratorul TUF** (sarcina de noapte și verificări regulate), pregătite de laborator pe TUF cu acordul lui Adrian; rapoartele în `laborator-tuf/`.
