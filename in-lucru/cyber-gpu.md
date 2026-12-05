@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 05:12 · sarcina: C-169 §81 Q1–Q2 (attn_fwd_tc / attn_back_tile_tc16_v4 cu -DPMAX, listare NAK, SIMULARE) · estimat gata: 07:10
+liber · terminat 2026-12-05 06:45 · următorul pas: verifică CI-ul lui 11e3856; comparațiile de pe placă când rulează (os-593 -rw, --proba-gol-lansari, D3 / -pp, -wsf / -wsu, -pmax); altfel C-169 §81 Q3 (pmax_area_attn + finish_pmax_attn, legarea în pas, SIMULARE)
