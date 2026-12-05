@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 09:57 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 10:01 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #10: lansatorul cu căutare GATA (`wip/tuf-lansator`, commit `480428c`)
+## Acum — coada #11: setările pe panouri, cu căutare, GATA (`wip/tuf-setari`, commit `5caad3a`)
+Plan: `docs/plans/P6-TUF-13.md`. Ramura e pornită din `wip/tuf-lansator`, deci conține tot lanțul: ajunge unirea ei.
+- **Ce face:** Setările au acum 6 panouri: Ceas și limbă, Rețea, Sistem, Fișiere, Jurnale, Programe.
+  - Sus e o căsuță de căutare: „wifi”, „coș”, „versiune veche” sau „ora” găsesc rândul potrivit din orice panou, iar butoanele merg direct din rezultate. Enter duce la panoul primului rezultat.
+  - Setările adevărate rămân fusul orar și tastatura, în același fișier, cu Salvează.
+  - Celelalte rânduri arată o stare (ora, repornire necesară, programe căzute) sau deschid unealta potrivită: Rețea, Actualizează, Despre sistem, Monitor, Fișiere, Coșul, Jurnale, Module, Lansator.
+  - Litera `q` nu mai închide fereastra, fiindcă se scrie în căutare. Se închide cu Esc.
+- **Teste pe TUF (QEMU):**
+  - `setari` trece: 12 verificări, cu 5 căutări, Enter la panou, „Deschide” pornește Despre sistem și Esc;
+  - `editor` salvează în continuare fusul și tastatura, cu clicurile mutate pe noile locuri;
+  - trec și `lansator`, `sysapps` și `layout-boot-usb`.
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #12, harta spațiului pe disc (`wip/tuf-harta`). După ea, coada mea se termină. Centrul: ce urmează? Până la răspuns, iau din „idei” ce nu e mare sau riscant.
+
+## Gata — coada #10: lansatorul cu căutare GATA (`wip/tuf-lansator`, commit `480428c`)
 Plan: `docs/plans/P6-TUF-12.md`. Ramura e pornită din `wip/tuf-cadere`, deci conține tot lanțul: ajunge unirea ei.
 - **Ce face:** programul nou `lansator`.
   - Scrii câteva litere și apar programele potrivite, cel mai bun primul. Caută după nume, după titlul în română și după la ce folosește programul: „proces” → Monitor, „setari” → Setări, „stick” → Fișiere.
