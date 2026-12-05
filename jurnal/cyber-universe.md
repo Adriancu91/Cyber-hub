@@ -594,3 +594,4 @@
 - 2026-12-05 06:45 · trecere scurtă: CI 594 rulează → os-594 la verde; nicio PREDARE nouă, nicio comandă nouă.
 - 2026-12-05 07:18 · trecere scurtă: CI 594 rulează (16 / 41 verzi) → os-594 la verde; nicio PREDARE nouă, nicio comandă nouă.
 - 2026-12-05 08:35 · CI 594 verde → Release os-595 (`--pas-q8-pmax`) GATA DE TEST; PREDAREA ae0ea92 legată: P6-346 `--pas-q8-pmax2` (C-169 §81, atenția scrie și ea maximele) în main → CI 596.
+- 2026-12-05 09:30 · CI 596 rulează încă; PREDAREA df25557 legată: P6-347 `--proba-d3h` (C-180 pasul 1); C-181: `candidat.sh` + reparațiile de mediu TUF (P6-348), panoul TUF unit (P6-350); C-179: planul P6-349 — totul pe `wip/unire-347-350`, în main după os-596.

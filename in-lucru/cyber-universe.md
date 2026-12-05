@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 08:40 · sarcina: Release os-596 (--pas-q8-pmax2) + coada C-158 · estimat gata: 10:10
+liber · terminat 2026-12-05 09:30 · următorul pas: CI 596 verde → os-596 GATA DE TEST; apoi wip/unire-347-350 în main (--proba-d3h + panou + candidat.sh) → Release; P6-351
