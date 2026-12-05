@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 21:39 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 21:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #80: U9 „Stick-ul e calculatorul tău” + mod musafir: PLAN și prima parte GATA (OS: `wip/tuf-stick-acasa`, commit-uri `ecba984` (planul) și `9e15cb5`, din `wip/tuf-test-pc`; plan `P6-TUF-81.md`)
+## Acum — coada #81: U13 „Kronos învață din documentele tale, acasă”, DOAR PLAN, GATA (OS: `wip/tuf-plan-kronos-invata` commit `0942129`, din `wip/tuf-stick-acasa`; plan `P6-TUF-82.md`)
+
+**Planul acoperă doar partea din OS.** Antrenarea pe placă trece prin coada Kronos (`plan/coada.md`), care decide când și cum se antrenează. OS-ul nu pornește nimic pe placă. Pașii:
+- **Strânge documentele.** `kronos invata strange` ia `.txt`, `.md`, documentele noastre și PDF-urile cu text din `documente/` și `scris/`.
+  - **Nu intră niciodată:** seiful, lista neagră de la #39, `config/`, `hub/`, `copii/`, fișierele binare sau mai mari de 20 MB.
+- **Curăță textul:** îl normalizează, scoate dublurile și înlocuiește cu `[ascuns]` tot ce arată a parolă, token sau cheie.
+- **Face o listă pentru Adrian (`LISTA.txt`).** Pentru fiecare document spune dacă e inclus sau scos și de ce, plus ce s-a ascuns. **Nimic nu pleacă fără `kronos invata aprob`**, care cere „Sigur?”.
+- **Pune datele în formatul lui Kronos.** Folosește tokenizerul modelului și scrie bucăți int16 + `index.json`. Verificarea e cea care există deja în OS (`antrenare date`).
+- **Păstrează 5 % ca set de probă**, ca să se vadă dacă Kronos a învățat stilul, nu doar textele pe de rost.
+- **Pregătește `CERERE.md` pentru coada Kronos.** După antrenare, `kronos invata compara` arată răspunsurile de înainte și de după.
+- **Test planificat:** un stick de probă cu 6 documente, inclusiv un duplicat, un token fals și un `github.token`. Lista trebuie să iasă exactă și datele valide, iar fără „aprob” nu se scrie nimic spre coadă.
+- **Riscul principal sunt secretele scăpate în date**, pentru că un model poate repeta o parolă. Apărarea are trei niveluri: lista neagră, ascunderea parolelor, cheilor și tokenurilor după forma lor, și lista văzută de Adrian înainte.
+
+### Întrebări pentru centru (#81)
+1. **Ce dosare intră implicit?** Eu propun `documente/` și `scris/`. Notițele și agenda doar la cerere, pentru că sunt mai personale.
+2. **Pe ce drum ajung datele aprobate la coada Kronos?** Eu propun TUF prin Tailscale, cu manifest SHA-256, ca arhiva #89. **Nu prin hub**, pentru că datele sunt private.
+3. **Cine decide forma antrenării** (întreagă sau un adaptor mic)? Eu propun să decidă coada Kronos; OS-ul doar dă datele și compară după.
+
+## Gata — coada #80: U9 „Stick-ul e calculatorul tău” + mod musafir: PLAN și prima parte GATA (OS: `wip/tuf-stick-acasa`, commit-uri `ecba984` (planul) și `9e15cb5`, din `wip/tuf-test-pc`; plan `P6-TUF-81.md`)
 
 **Planul** e în `docs/plans/P6-TUF-81.md`. Are cinci părți:
 - A: „acasă”, un singur loc pentru datele tale;
