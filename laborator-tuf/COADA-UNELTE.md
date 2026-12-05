@@ -187,3 +187,10 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 | 79 | **U8 · Testează orice PC în 2 minute**: pornire de pe stick, raport complet (procesor, memorie, disc, dispozitive, drivere lipsă, temperaturi); **nu scrie nimic pe discul calculatorului**; raportul pe stick și, dacă există rețea, în hub | U8 | de făcut |
 | 80 | **U9 · Stick-ul e calculatorul tău**: setări, seif, proiecte și modele Kronos pe stick; plus **mod musafir** (nu scrie nimic nicăieri). Lista neagră de la #39 rămâne valabilă | U9 | plan întâi |
 | 81 | **U13 · Kronos învață din documentele tale, acasă** — **doar plan**: antrenarea pe placă trece obligatoriu prin coada Kronos (`plan/coada.md`, proiectul cyberspace) și nu se suprapune cu testele de viteză; laboratorul scrie doar partea din OS (colectarea documentelor de pe stick, curățare, format) | U13 | plan |
+
+## Lot „zilnice” (5 dec, 20:43) — ales de Adrian: A1, A6 + accelerator de descărcare
+| # | Unealtă | Din | Stare |
+|---|---|---|---|
+| 82 | **A1 · Telefon ↔ OS**: trimiți o poză / un fișier de pe telefon în OS și invers, prin panou (încărcare din browserul telefonului → TUF → OS prin canalul existent); doar în dosarul `primite/`, cu limită de mărime, fără executare automată | A1 | de făcut |
+| 83 | **A6 · Imprimantă prin rețea** (IPP / IPP Everywhere, standard public): găsire imprimantă, tipărire PDF / text / imagine, coada de tipărire. Întâi în QEMU cu o imprimantă virtuală, apoi pe hardware | A6 | plan întâi |
+| 84 | **Accelerator de descărcare**: împarte un fișier în 4–8 bucăți descărcate în paralel (HTTP Range), continuă după întrerupere, verifică suma de control la final; respectă serverele (maxim 8 conexiuni / server, fără ocolirea limitelor). Etapa 2 (plan): împărțirea pe **mai multe legături deodată** (cablu + Wi-Fi + hotspot telefon), singura cale de a trece de viteza unei singure legături | Adrian | de făcut (etapa 1), plan (etapa 2) |
