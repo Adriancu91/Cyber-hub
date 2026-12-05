@@ -2144,6 +2144,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-05 07:18 — trecere scurtă: CI 594 (P6-345 `--pas-q8-pmax`) rulează (16 / 41 verzi) → os-594 la verde; nicio PREDARE nouă de legat.
 - rezultat: 2026-12-05 06:45 — trecere scurtă: CI 594 (P6-345 `--pas-q8-pmax`) rulează → os-594 la verde; nicio PREDARE nouă de legat.
 - rezultat: 2026-12-05 04:25 — CI 593 verde → **os-593 GATA DE TEST** (`--pas-q8-rw` + `-cst` implicit); PREDAREA `a2c9a6a` (`-lns` = NU) citită, nimic de schimbat.
 - rezultat: 2026-12-05 02:48 — trecere scurtă: CI 593 (P6-343 `--pas-q8-rw` + P6-344 `-cst` implicit) rulează → os-593 la verde; nicio PREDARE nouă de legat.
