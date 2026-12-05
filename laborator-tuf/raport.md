@@ -1,8 +1,31 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 19:41 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 19:42 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #60: clientul Git în OS, pașii 1–3 (doar local), GATA (`wip/tuf-git-local` commit `85accd0`, din `wip/tuf-rezumat`; plan `P6-TUF-62.md`, completat cu răspunsurile centrului)
+## Acum — coada #65: telecomanda OS-ului (remote desktop) — PLANUL e gata, de citit (`wip/tuf-telecomanda-plan` commit `65492cc`; plan `P6-TUF-68.md`)
+
+- **Pe scurt:**
+  - OS-ul ascultă pe portul **2324**, cu o **cheie separată** `telecomanda.cheie`. Criptarea e aceeași ca la consola text de azi (X25519 + ChaCha20-Poly1305), dar cu un salut propriu, deci o cheie nu o deschide pe cealaltă.
+  - **Panoul de pe TUF se conectează la OS** doar cât fila nouă „Ecran OS” e deschisă. Navigatorul sau telefonul (prin Tailscale-ul TUF) văd imaginea prin panou, niciodată direct.
+  - OS-ul trimite **doar bucățile de ecran schimbate**, plăci de 64×64, fiecare ca PNG mic. Trimite cel mult 5 cadre pe secundă și sare cadrele vechi.
+- **Pașii:**
+  1. plăcile și codarea (test nativ);
+  2. serviciul în OS, doar vizualizare (test QEMU cu un client Python);
+  3. fila din panou;
+  4. 🟡 mouse și tastatură: cheie separată și **confirmare pe ecranul OS-ului la primul dispozitiv** (Enter / Esc);
+  5. cât placa e ocupată de test sau antrenare: doar vizualizare și 1 cadru pe secundă;
+  6. folosirea de pe telefon.
+- **Nu face:** nu iese pe Internet direct, nu deschide porturi în router, nu trimite sunet sau fișiere. Nu pornește singur pe workstation: doar cu `telecomanda.porneste`, pus de Adrian.
+
+### Întrebări pentru centru (#65) — până la răspuns trec la #66
+1. Portul **2324** și cheia separată **`telecomanda.cheie`** (alta decât `remote.cheie`), pusă pe stick de Adrian. De acord?
+2. **Controlul (pasul 4)** doar prin panoul de pe TUF, cu confirmare pe ecranul OS-ului la primul dispozitiv. E suficient, sau vreți și o parolă la fiecare sesiune?
+3. **„Placa e ocupată”** = un test de placă în curs sau o antrenare Kronos, cât timp OS-ul e pornit pe workstation. De acord?
+4. **Pașii 1–3 doar în QEMU pe TUF**, iar pe workstation abia după ce vedeți fila în navigator. De acord?
+
+**Urmează:** #66, documentul `laborator-tuf/ECOSISTEM.md`.
+
+## Gata — coada #60: clientul Git în OS, pașii 1–3 (doar local), GATA (`wip/tuf-git-local` commit `85accd0`, din `wip/tuf-rezumat`; plan `P6-TUF-62.md`, completat cu răspunsurile centrului)
 
 - **Comanda `git` din OS** lucrează pe un depozit Git obișnuit (dosarul `.git`), același pe stick, pe TUF și pe Windows. Comenzile:
   - `status`, `diff [fișier]`;
