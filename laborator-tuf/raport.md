@@ -1,8 +1,27 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 14:57 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 15:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #37: conversația cu Kronos păstrată pe TUF + „Șterge conversația” GATA (`wip/tuf-panou-v3`, commit `d58204f`, plan `P6-TUF-39.md`)
+## Acum — coada #38: gestionarul de pornire GATA (`wip/tuf-pornire`, plecată din `wip/tuf-wifi-plan`, commit `00ccdd5`, plan `P6-TUF-40.md`)
+- **Ce pornește cu OS-ul**, fiecare cu pornit / oprit:
+  - desktopul grafic (oprit = consola text);
+  - verificarea actualizărilor;
+  - consola de la distanță;
+  - comenzile din hub;
+  - fereastra seifului.
+
+  Lista automată de teste și revenirea la versiunea veche se văd cu „mereu”: țin de siguranță și nu se opresc de aici.
+- **În Setări, panoul nou „Pornire”:** prima apăsare pe Oprește / Pornește îl face galben, „Sigur? Da”, iar a doua salvează. Se aplică la următoarea pornire. Celelalte setări din fișier rămân neatinse.
+- **În shell:** `servicii`, `servicii opreste <nume>` și `servicii porneste <nume>`. Pentru `revenire` și pentru un nume necunoscut, comanda refuză.
+- La pornire, jurnalul spune ce e oprit.
+- **Teste QEMU TRECUTE:**
+  - `servicii` (shell-ul, apoi Setări > Pornire cu două apăsări; nucleul citește aceeași cheie), captura `tests/screens/servicii.png`;
+  - regresii: desktop, setari, drepturi-setari, seif, prima-pornire.
+- **Când se unește ramura panoului,** intră în listă și `panou` (trimiterea stării la pornire).
+
+**Urmează:** #39, copii de rezervă (întâi planul).
+
+## Gata — coada #37: conversația cu Kronos păstrată pe TUF + „Șterge conversația” GATA (`wip/tuf-panou-v3`, commit `d58204f`, plan `P6-TUF-39.md`)
 - **Chatul nu se mai pierde** la o repornire a panoului. Fiecare întrebare cu răspunsul ei se scrie pe TUF, în `~/.local/share/cyber-panou/kronos-istoric.jsonl`. Conversația stă doar pe laptop, nu în hub și nu în repo.
 - **În fila Kronos:** conversația păstrată (cu ora), apoi întrebările încă pe drum.
 - **Butonul „Șterge conversația”** cere întâi „Sigur?” și șterge fișierul. Întrebările încă pe drum nu se șterg.
