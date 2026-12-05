@@ -1,8 +1,28 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 18:33 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 18:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #60: clientul Git în OS, PLANUL e gata de citit (`wip/tuf-git` commit `7c2e9d5`, plan `docs/plans/P6-TUF-62.md`)
+## Acum — coada #61: compararea fișierelor și dosarelor, GATA (`wip/tuf-compara` commit `dc460f3`, din `wip/tuf-git`; plan `P6-TUF-63.md`)
+
+- **„Compară fișiere și dosare”** (programul `diferente`; numele `compara` rămâne comanda mică a sistemului pentru rapoarte).
+  - **Două fișiere text,** una lângă alta: roșu = doar în primul, verde = doar în al doilea, galben = rând schimbat. n / p sare la diferența următoare sau precedentă.
+  - **Fișierele binare** sunt doar spuse „la fel” sau „diferite”.
+  - **Două dosare,** cu subdosarele: lista cu ce e doar într-o parte, ce diferă și ce e la fel. Enter pe un fișier diferit îl deschide, Esc te întoarce la listă.
+  - **Din terminal și pentru agent:** `diferente --text <a> <b>` scrie diferențele exact ca `diff -u`, sau lista la dosare. Codul de ieșire e 0 = la fel, 1 = diferite, 2 = eroare.
+- **Modulul de comparare** (`user/src/diff.rs`, algoritmul lui Myers) e comun și îl va folosi și `git diff` de la #60.
+- **Verificat și pe TUF, nativ, față de `diff` de pe Linux:**
+  - 400 de perechi aleatoare: tot timpul cel mai mic număr de rânduri schimbate, iar fișierul refăcut din diferențe e exact al doilea;
+  - alte 300 de perechi: ce scriem noi, aplicat cu `patch`, dă exact al doilea fișier.
+- **Ajutor:** pagină nouă „Compararea fișierelor și dosarelor”.
+- **Teste QEMU:**
+  - `diferente` (nou), 22 de verificări: fișiere diferite, la fel și binare; dosare cu fișiere doar într-o parte, diferite, într-un subdosar și cu un dosar doar în A; un dosar comparat cu un fișier e refuzat; fereastra cu lista, Enter, vederea în două coloane și n. Captura e `tests/screens/diferente.png`.
+  - Trec neschimbate `lansator`, `ajutor` și `f1`. Captura `f1` s-a schimbat doar prin pagina nouă.
+- **Nimic instalat** pe TUF. Pentru verificare am folosit doar `diff` și `patch`, care erau deja pe TUF.
+- **Notă:** GitHub a refuzat o dată împingerea ramurii cu o eroare de server (`commit_refs_rules`); a doua oară a mers.
+
+**Urmează:** coada #62 — gestionarul de sarcini planificate. Schimbările sunt 🟡 și cer „Sigur?”. #60, clientul Git, așteaptă răspunsurile la plan; între timp pot începe pașii 1–3, care sunt doar locali.
+
+## Gata (planul) — coada #60: clientul Git în OS, PLANUL e gata de citit (`wip/tuf-git` commit `7c2e9d5`, plan `docs/plans/P6-TUF-62.md`)
 
 - **Ce propun:** un program `git` în OS care lucrează cu depozite Git obișnuite (dosarul `.git`), deci același depozit de pe stick merge și cu Git-ul de pe Windows sau TUF.
 - **În 6 pași, fiecare cu testul lui:**
