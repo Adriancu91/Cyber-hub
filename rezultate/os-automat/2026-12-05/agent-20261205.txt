@@ -175,3 +175,10 @@ Jurnalul nu are rânduri noi și nu apare nicio eroare sau avertisment.
 
 **Lipsesc din date:** temperatura si valoarea efectiva a pierderii nu apar.
 
+2026-12-05 09:47 tura 16
+**Ce ruleaza:** nicio lucrare (lista din /usb/lucrari e goala). Calculatorul porneste placa video: pregatirea memoriei protejate (FWSEC-FRTS, WPR2) si incarcarea firmware-ului 570.144 (booter, bootloader, GSP) au reusit. Acum firmware-ul se copiaza pe bucati in placa; ultima linie e la blocul 8 si copierea pare in desfasurare.
+
+**Cifre:** pornit de circa 32 de minute (1905 s). Memorie: libera aproximativ 126 GB, folosita aproximativ 1,2 GB. Retea: legata la 100 Mb/s, IP 192.168.0.151. Datele nu contin pasi, viteza, pierderi sau temperatura.
+
+**Abateri:** de doua ori apare „RESET_READY nu a venit; continui”: placa nu a confirmat ca e gata de resetare, iar programul a mers mai departe fara confirmare. Nu apar erori. Mai e o nota in jurnal: „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+
