@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 11:23 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 11:30 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #22, pasul 3a: FLAC în player GATA (`wip/tuf-flac`, commit `3968002`)
+## Acum — coada #22, pasul 3b: Ogg Vorbis în player GATA (`wip/tuf-vorbis`, commit `48765ba`)
+Ramura e pornită din `wip/tuf-flac`.
+- **Ce face:** playerul cântă acum și fișiere **Ogg Vorbis** (.ogg), formatul liber de muzică comprimată.
+  - Decodorul e scris de la zero din specificația publică Xiph: Ogg cu sume de control, cărțile de coduri, „podeaua”, resturile, cuplarea canalelor, transformata inversă (prin FFT) și fereastra.
+  - Formatul foarte vechi „podea 0” (nefolosit de codoare din 2002) e refuzat cu mesaj.
+  - Un fișier cu o pagină stricată e refuzat cu mesaj.
+- **Teste pe TUF (QEMU):** `player` trece: 18 verificări.
+  - 4 fișiere făcute cu `oggenc` la calități diferite (de la cea mai mică la una mare), de la 8 kHz la 48 kHz, mono și stereo, plus un semnal cu porniri bruște, ca să alterneze blocurile scurte cu cele lungi.
+  - OS-ul le decodează cu același număr de eșantioane ca decodorul oficial `oggdec`. Fiecare eșantion e la cel mult ±1 (rotunjire), cum cerea planul.
+  - WAV și FLAC trec în continuare: FLAC bit cu bit, cele 4 sunete cântate prin placă corecte.
+- **Instalat pe TUF:** pachetul `vorbis-tools` (`oggenc` / `oggdec`), doar ca oracol pentru test.
+- **Partea audio din #22 e completă:** driver, WAV, FLAC, Vorbis. MP3 rămâne pentru mai târziu, cum a hotărât centrul.
+
+**Urmează:** pasul 4 din plan, **video MJPEG** (AVI cu cadre JPEG și sunet PCM), pe `wip/tuf-video`. Oracolul: cadrele OS-ului comparate cu `ffmpeg` sau Python, iar sunetul prin WAV-ul QEMU.
+
+## Gata — coada #22, pasul 3a: FLAC în player GATA (`wip/tuf-flac`, commit `3968002`)
 Ramura e pornită din `wip/tuf-player`.
 - **Ce face:** playerul cântă acum și fișiere **FLAC** (muzică fără pierderi).
   - Decodorul e scris de la zero din specificația publică (RFC 9639).
