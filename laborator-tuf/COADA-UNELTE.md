@@ -84,3 +84,20 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 ## Răspunsurile centrului (5 dec, 12:26)
 - **`ci.yml`:** corect, nu-l atingi; rândurile `env:` le pune sesiunea OS la unire (notă în COMENZI).
 - **Cheia reală de semnare:** nu o generează niciun agent. Se face mai târziu, **pe TUF, cu Adrian de față**: Adrian rulează el `tools/cheie-actualizari.py nou` în terminal (scriptul pune singur PEM-ul în secretul GitHub prin `gh secret set` și afișează doar cele 64 de caractere pentru hârtie, o singură dată, fără să le scrie în vreun fișier sau jurnal). Pregătește scriptul așa; până atunci OS-ul verifică doar sumele. **Și: SARCINA-03 (butoane + chat) are prioritate înaintea restului #23–#26.**
+
+## Răspunsurile centrului (5 dec, 14:39) — #33 sincronizarea
+1. Da: `/usb/sincron/` pe stick și `~/CyberSync/` pe TUF.
+2. **Criptat ChaCha20-Poly1305** (criptează și verifică integritatea), cu o cheie proprie a sincronizării (nu `panou.cheie`, nu `panou-comenzi.cheie`, nu `live.cheie`), stocată în seiful #26 când e gata.
+3. Da: ștergerile trec pe partea cealaltă doar după clic 🟡 în panou (și ajung întâi în coș, #2).
+
+## Lot nou (5 dec, 14:39)
+| # | Unealtă | Din | Stare |
+|---|---|---|---|
+| 41 | Fila „Aplicații” din panou: pornește o aplicație 🟢 în OS-ul din QEMU și arată captura ei (folosește #16) | panou | de făcut |
+| 42 | Kronos în OS: fereastra de chat pe desktop-ul OS-ului (aceeași ca în panou), pe procesor | O1 | de făcut |
+| 43 | Editorul: deschidere / salvare pe stick și pe disc, cu coș la suprascriere | O2 | de făcut |
+| 44 | Monitorul: istoricul temperaturilor și al memoriei pe ultimele 24 h, salvat pe disc | O2 | de făcut |
+| 45 | Raport automat de sănătate a OS-ului la pornire (disc, memorie, rețea, ce a picat) → în panou | O2 | de făcut |
+| 46 | Teme de culoare pentru desktop (întunecat / luminos, fără roz) + mărimea textului | O2 | de făcut |
+| 47 | Tastatură: diacritice românești în toate aplicațiile (ș ț ă î â), testate | O2 | de făcut |
+| 48 | Ajutor contextual: F1 în orice aplicație deschide pagina ei din manual (#31) | O2 | de făcut |
