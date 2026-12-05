@@ -1,8 +1,31 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 23:09 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 23:17 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #86: modulele mici K.G.B. în OS: calc, contracts, notes GATA; planner și vault așteaptă (5 dec)
+## Acum — #87 documente K.G.B.: probă făcută, plan scris, întrebare pentru centru (5 dec)
+
+- **Planul:** `docs/plans/P6-TUF-87.md`, pe `wip/tuf-kgb` (commit-uri `241e27d` și cel de după).
+- **Cât de mari sunt modulele** (cutii străine, cu tot ce trag după ele):
+  - `kgb-write`: 61;
+  - `kgb-docs`: 376;
+  - `kgb-pdf`: 354;
+  - `kgb-extract`: 392.
+
+  PDF-ul (Typst, hayro, lopdf) aduce aproape tot.
+- **Proba pe ținta OS:**
+  - `quick-xml` și `csv` se construiesc.
+  - `zip` (cu deflate) e aproape: mai sunt ~19 piese mici de adăugat, cam o zi de lucru.
+- **Ce am adăugat în `cyber_std`:** `OnceLock`, `Read::bytes` / `chain`, `DefaultHasher`. Scenariul `kgb` trece în continuare (142 de teste).
+- **Instalat:** nimic.
+
+### Întrebări pentru centru
+1. **#87, ce variantă?** Propun **C**.
+   - **A:** cutii străine copiate și adaptate, pe bucăți. `kgb-write` acum, PDF-ul mai târziu.
+   - **B:** un `std` adevărat pentru OS. Cele ~350 de cutii s-ar construi neschimbate, dar e de lucru 1–2 săptămâni.
+   - **C:** `kgb-write` pe calea A acum, iar B ca sarcină de plan separată.
+2. **`kgb-docs` / `kgb-pdf` scriu PDF cu Typst.** Le lăsăm să aștepte varianta B?
+
+## Gata — #86: modulele mici K.G.B. în OS: calc, contracts, notes GATA; planner și vault așteaptă (5 dec)
 - **Ramura:** `wip/tuf-kgb` (commit `ce6abc9`).
 - **Ce s-a copiat:** `kgb-calc`, `kgb-contracts` și `kgb-notes` din K.G.B. `90c42f0`, în `office/kgb/modules/`.
   - Schimbat doar ce e scris în `PATCH.md`: blocul `cyber_std` în `lib.rs` și dependențele din `Cargo.toml`.
