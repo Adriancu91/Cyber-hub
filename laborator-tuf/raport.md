@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 12:14 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 12:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #23, pasul 1: versiuni semnate GATA (`wip/tuf-actualizari`, commit `af74ce8`)
+## Acum — coada #23, pasul 2: actualizarea în fundal GATA (`wip/tuf-actualizari`, commit `408004a`)
+- **Un fir de sistem caută o versiune nouă** la 5 minute după pornire, apoi o dată pe zi. După o eroare reîncearcă mai repede: 1 h, apoi dublat până la 24 h.
+- **Nu rulează niciodată cât placa e ocupată:**
+  - `laborator-ocupat.txt` nu spune LIBER;
+  - `auto/teste.txt` e pe stick;
+  - o versiune e în încercare;
+  - o `lucrare` e în curs.
+- **Ce instalează singur:** doar o reparație **semnată** cu `fel = "securitate"`. Ea pornește la următoarea repornire aleasă de Adrian, iar desktopul arată deja anunțul de repornire. Nu repornește singur. Instalarea intră în `raport/` și, cu token, în hub.
+- **Restul doar se anunță:** versiunile mari, cele mici și securitatea când politica e „intreaba” sunt scrise în `actualizare-disponibila.txt` pe stick.
+- **Fără cheia de semnare** nu instalează și nu anunță nimic singur. Până se face cheia reală, pe placă nu se schimbă nimic.
+- **Politica** stă în setările obișnuite (`actualizari_securitate`, `actualizari_mari`), nu într-un fișier separat, cum scria planul. Descărcarea dinainte a versiunilor mari nu e făcută: se descarcă la clic.
+- **Teste:**
+  - `update` (QEMU, 51 de verificări) TRECUT. Pe lângă pasul 1, verifică: cu versiune în încercare nu face nimic; cu `auto/teste.txt` nu face nimic; fără cheie nu face nimic; os-44 „mare” doar anunțată; os-45 „securitate” doar anunțată când politica e „intreaba”, apoi instalată singură.
+  - Regresii TRECUTE: `revenire`, `revenire-aleasa`, `lucrare`, `lucrare-reluare`.
+  - Construirea normală: OK.
+
+**Urmează:** pasul 3 din #23: în Setări, panoul „Actualizări” cu cele două alegeri; pe desktop, anunțul „versiune nouă disponibilă” cu fereastra „Instalează acum / Mai târziu / Sari peste”. Apoi trec la #24 (magazinul).
+
+## Gata — coada #23, pasul 1: versiuni semnate GATA (`wip/tuf-actualizari`, commit `af74ce8`)
 - **Deciziile de la 11:49** sunt trecute în planurile P6-TUF-25…28.
 - **`actualizeaza` ia doar versiuni semnate de proiect.** Fiecare versiune are acum:
   - `SHA256SUMS.sig`, o semnătură ECDSA P-256 peste lista de sume (deci acoperă toate fișierele);
