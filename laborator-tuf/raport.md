@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 19:42 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 19:44 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #65: telecomanda OS-ului (remote desktop) — PLANUL e gata, de citit (`wip/tuf-telecomanda-plan` commit `65492cc`; plan `P6-TUF-68.md`)
+## Acum — coada #66: documentul viu `laborator-tuf/ECOSISTEM.md`, GATA (doar în hub)
+
+- **Partea 1, ce are orice sistem bun și cum stăm:** ~70 de unelte, în 4 grupuri (fișiere și disc, aplicații de zi cu zi, sistem, rețea și la distanță). Fiecare are semnul ei:
+  - ✅ unită în `main`;
+  - 🔵 gata, dar doar pe ramură;
+  - 🟡 parțială sau doar plan;
+  - ⬜ lipsește.
+  Starea e luată din raportul uneltelor (#64).
+- **Ce lipsește de tot:** e-mail, cameră și apeluri video, imprimare, înregistrarea ecranului, mai mulți utilizatori, accesibilitate, istoricul clipboard-ului, desktop-uri virtuale, Bluetooth, VPN, somn / baterie.
+- **Partea 2, 20 de idei „unice” (U1–U20)** pentru Adrian să aleagă. Fiecare are pe ce se sprijină și greutatea ei.
+  - Exemple: „Întreabă Kronos” din orice fereastră; erori cu „ce faci acum”; unelte scrise de agenți și primite doar cu testul trecut; jurnalul de decizii cu „Anulează”; cutia neagră cu revenire singură; „testează orice PC în 2 minute”; copii de rezervă verificate prin restaurare de probă; ecranul cu tot ce a ieșit din calculator azi.
+  - **Primele 5 propuse de laborator:** U3, U7, U8, U16, U1.
+
+**Urmează:** lotul de calitate. Încep cu #67: trecerea prin uneltele #2–#30, fiecare folosită cap-coadă în QEMU cu un scenariu realist.
+
+## Gata — coada #65: telecomanda OS-ului (remote desktop) — PLANUL e gata, de citit (`wip/tuf-telecomanda-plan` commit `65492cc`; plan `P6-TUF-68.md`)
 
 - **Pe scurt:**
   - OS-ul ascultă pe portul **2324**, cu o **cheie separată** `telecomanda.cheie`. Criptarea e aceeași ca la consola text de azi (X25519 + ChaCha20-Poly1305), dar cu un salut propriu, deci o cheie nu o deschide pe cealaltă.
