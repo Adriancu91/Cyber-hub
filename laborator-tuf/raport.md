@@ -1,8 +1,22 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 19:45 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 19:49 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #68: `test-unelte` pe hardware real — PLANUL e gata, de citit (`wip/tuf-test-unelte-plan` commit `addc677`; plan `P6-TUF-69.md`). În paralel rulează #67.
+## Acum — coada #70: fila „Aplicații” cu starea reală a fiecărei unelte, GATA și pornită pe TUF (`wip/tuf-panou-aplicatii-stare` commit `ac05f83`, din `wip/tuf-unelte-raport`; plan `P6-TUF-70.md`)
+
+- **Lângă fiecare unealtă, trei pastile:**
+  - **codul:** „în main” sau „doar pe ramură” (numele ramurii apare la trecerea mouse-ului);
+  - **QEMU:** „trec”, „pică” sau „netestat”, din raportul săptămânal al uneltelor (#64);
+  - **hardware:** „pornește”, „pică” sau „încă nu”, din rândurile `unelte: <nume>: OK|PICA` ale unui test de placă (#68).
+- **Intrările vechi din catalog** se leagă singure de rândul lor din coadă, după numele programului sau după „coada #N” din text. Nu mai rămân „plănuit” când unealta e gata.
+- **Uneltele din coadă care lipsesc din catalog** (31) apar la sfârșit, în „Alte unelte din coada laboratorului”.
+- **Raportul uneltelor știe acum și programele fiecărui rând:** cele adăugate de commit-urile planului, sau cele îmbunătățite, dacă sunt cel mult 3.
+- **Teste:** `test_panou.py` (54 de teste, unul nou pentru rândurile de hardware) și `test_unelte.py` (9 teste), toate trec.
+- **Văzut în navigator:** 39 „în main”, 14 „doar pe ramură”, hardware „încă nu” peste tot. Rândul `test-unelte` nu există încă: așteaptă răspunsurile la planul #68.
+
+**Urmează:** termin #67. Cele 42 de scenarii rulează încă în fundal; apoi scenariile cap-coadă și lista.
+
+## Gata — coada #68: `test-unelte` pe hardware real — PLANUL e gata, de citit (`wip/tuf-test-unelte-plan` commit `addc677`; plan `P6-TUF-69.md`). În paralel rulează #67.
 
 - **Un singur rând `test-unelte` în `auto/teste.txt`.** E doar citire, fără placa video, și durează ~3 minute.
   - Pornește pe rând 38 de unelte, fără argumente. Pentru fiecare așteaptă fereastra cel mult 5 s, o fotografiază **doar în memorie** și verifică că nu e goală (cel puțin 4 culori), apoi o închide.
