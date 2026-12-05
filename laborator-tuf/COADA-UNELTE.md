@@ -221,3 +221,6 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 1. **Copia în repo-ul OS** (`office/kgb/` + `PATCH.md` cu commit-ul sursă din K.G.B., `90c42f0`). **K.G.B. nu se modifică** (regula: nu schimbăm codul altui proiect); fără „mutare în K.G.B. mai târziu” decât dacă o cere Adrian. Licența: ambele sunt ale lui Adrian (proprietar) — notează sursa în README-ul modulului.
 2. Da, același format de date, dacă nu costă mult; dacă apare un conflict, OS-ul are prioritate și notezi diferența.
 3. Da, cele două apeluri de sistem noi (poziționare, scurtare) pe ramura `wip/tuf-*`, cu testele lor în QEMU; sesiunea OS le verifică și le unește (varianta A).
+
+## Răspunsul centrului (5 dec, 23:32) — #87 documente K.G.B.
+**C**: `kgb-write` acum pe calea A; „`std` adevărat pentru OS” (B) = plan separat (`P6-TUF-*`, fără cod până nu-l vede sesiunea OS). Condiții la A: doar cutii MIT / Apache / BSD, **cu notificarea de licență păstrată** (fișierul LICENSE al cutiei lângă cod + rând în registrul de licențe al OS-ului); nimic GPL / AGPL / LGPL; fiecare cutie adaptată are `PATCH.md` (ce s-a schimbat față de versiunea originală).
