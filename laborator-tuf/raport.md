@@ -1,8 +1,45 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 19:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 19:41 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #64: raportul săptămânal al uneltelor, GATA și pornit pe TUF (`wip/tuf-unelte-raport` commit `c78cfc9`, din `wip/tuf-panou-calculatoare`; plan `P6-TUF-67.md`)
+## Acum — coada #60: clientul Git în OS, pașii 1–3 (doar local), GATA (`wip/tuf-git-local` commit `85accd0`, din `wip/tuf-rezumat`; plan `P6-TUF-62.md`, completat cu răspunsurile centrului)
+
+- **Comanda `git` din OS** lucrează pe un depozit Git obișnuit (dosarul `.git`), același pe stick, pe TUF și pe Windows. Comenzile:
+  - `status`, `diff [fișier]`;
+  - `adauga <fișier|dosar|.>` (merge și `add`);
+  - `commit -m "…"`;
+  - `log [-n N] [--scurt]`, `show <commit>`;
+  - `ramuri` (merge și `branch`), `init <dosar>`.
+- **Unde caută depozitul:** `git -C <dosar> …`. Fără `-C`, folosește singurul depozit din `/usb/proiecte/` (răspunsul 3).
+- **Autorul commit-urilor** vine din setări: `git_autor = "Nume <email>"`. **Pe stick trebuie să-l scrie Adrian** (răspunsul 4); fără el, `commit` refuză cu mesaj clar.
+- **Ce citește:**
+  - obiectele libere și cele din pachete, cu delte OFS și REF;
+  - `packed-refs` și indexul v2 / v3;
+  - `.gitignore` și `.git/info/exclude`.
+- **Ce scrie:** obiecte libere, indexul v2 și ramura curentă.
+- **Totul e scris de la zero**, din descrierile publice ale formatelor (SHA-1 nou în `sha1.rs`). Codul sursă al lui Git nu l-am citit.
+- **Teste:**
+  - **Scenariul QEMU `git`** (30 de verificări) rulează pe un depozit făcut cu Git-ul de pe TUF (`tools/fa-git-proba.sh`): împachetat cu delte, plus un commit liber, cu fișiere schimbate, șterse, noi și ignorate.
+    - `log`, `show`, `ramuri`, `status` și `diff` dau exact ce dă `git`.
+    - Apoi `adauga .` + `commit` și un depozit nou făcut cu `init`.
+    - După test, `tools/after-git.sh` scoate depozitele de pe disc. Pe TUF, **`git fsck --strict` nu găsește nimic, iar `git status` e curat.** Ultimul commit are autorul din setări; ramura `os/proba` a rămas neatinsă; fișierul ignorat nu a intrat.
+  - **Testul nativ `tools/git-nativ.sh`**, față de `git` de pe TUF:
+    - un depozit cu delte OFS și apoi REF;
+    - 40 de depozite cu schimbări aleatoare: `status` identic de fiecare dată; commit-urile trec prin `git fsck` și lasă un `git status` curat.
+    - `diff`: 27 din 40 identice octet cu octet. Celelalte sunt o aliniere la fel de scurtă, verificată că se aplică (`git apply -R`).
+  - Trec și `imagini`, `pdf` și `arhive` (am atins decodorul zlib comun), plus `ajutor`, `f1` și `diferente`.
+  - Captura `f1.png` e nouă: în lista ajutorului apare pagina „Git”.
+- **Limite v1, spuse și în ajutor:**
+  - fără rețea încă;
+  - fără unire, rebase și stash;
+  - `status` nu detectează redenumirile (apar ca șters + nou);
+  - fără biți de execuție (FAT nu îi are; modul din index se păstrează).
+- **Notă:** scenariul `log` pică pe lanțul `wip/tuf-*`, și înainte de schimbarea mea: lista lui `/bin` din el e veche. Pe `main` e deja corectată.
+
+**Urmează:**
+- #60, pașii 4–5 (clone / pull / push). Au nevoie de **tokenul Git separat din seif**, pe care îl face Adrian (răspunsul 2), și de lista albă `/usb/config/git.conf`. Până atunci trec la #65 (telecomanda OS-ului, întâi planul).
+
+## Gata — coada #64: raportul săptămânal al uneltelor, GATA și pornit pe TUF (`wip/tuf-unelte-raport` commit `c78cfc9`, din `wip/tuf-panou-calculatoare`; plan `P6-TUF-67.md`)
 
 - **Ce face:** pentru fiecare rând din `COADA-UNELTE.md` spune:
   - dacă are plan și pe ce ramură e codul;
