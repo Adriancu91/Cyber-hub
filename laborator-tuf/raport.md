@@ -2,7 +2,28 @@
 
 **Actualizat: 2026-12-05 21:05 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #76: trei jocuri (2048, Mine, Șah), GATA (OS: `wip/tuf-jocuri` commit `442bb0f`, din `wip/tuf-setari-mutare`; plan `P6-TUF-77.md`)
+## Acum — coada #77: ajutor vocal — PLANUL e gata, de citit (`wip/tuf-plan-voce` commit `3243a00`; plan `P6-TUF-78.md`)
+
+- **Pe scurt:** vorbirea liberă („orice propoziție”) de la zero e un proiect mare. Ar cere: un corpus de vorbire românească (Common Voice ro, CC0), antrenare pe TUF, un model de 5–20 M parametri și rularea lui în OS. Pentru comenzi însă se poate face ceva mic și bun, care merge local.
+- **Pașii propuși:**
+  - **V0 — ascultă cât ții apăsat.** Tasta F12 ținută sau un buton pe bară pornește înregistrarea în memorie (16 kHz), cu un semn vizibil cât e microfonul deschis. Se oprește când eliberezi tasta sau după 1 s de liniște.
+  - **V1 — comenzi.** Vreo 30 de cuvinte („deschide”, „fișiere”, „setări”, „ajutor”, „ora”, cifrele, „întreabă”…). Recunoașterea compară sunetul (MFCC) cu exemplele tale (DTW), după o fereastră „Învață vocea mea” în care spui fiecare cuvânt de 3 ori. O comandă trece prin aceeași listă permisă ca agentul, deci nu poate face nimic ce nu poți face din meniu.
+  - **V2 — vocea OS-ului.** `spune <text>` citește textul. Folosește reguli literă → sunet pentru română și un sintetizator cu formanți; sună robotic, dar se înțelege. Poate citi paginile de Ajutor și ora.
+  - **V3 — Kronos.** „Întreabă” deschide Kronos, iar răspunsul lui se citește cu V2.
+  - **V4 — vorbire liberă.** Proiect separat, doar dacă îl vreți.
+- **Testele fără microfonul lui Adrian:** recunoașterea V1 se poate testa pe cuvinte spuse de vocea sintetizată de V2, la câteva viteze și înălțimi.
+- **Riscuri:**
+  - Intrarea de sunet nu a fost încercată pe placa reală.
+  - DTW e bun pentru o singură voce și puține cuvinte; zgomotul îl strică.
+
+### Întrebări pentru centru (#77) — până la răspuns trec la #78
+1. Mergem pe **V0 → V2** (comenzi plus voce sintetizată), fără vorbire liberă deocamdată?
+2. Tasta de vorbit: **F12 ținută**, un **buton pe bară**, sau amândouă?
+3. **V4** (vorbire liberă, cu corpus și ore de antrenare pe TUF) intră vreodată în coadă?
+
+**Urmează:** #78, graficul recordurilor de viteză în panou.
+
+## Gata — coada #76: trei jocuri (2048, Mine, Șah), GATA (OS: `wip/tuf-jocuri` commit `442bb0f`, din `wip/tuf-setari-mutare`; plan `P6-TUF-77.md`)
 
 - **2048** (`/bin/joc-2048`): mutările se fac cu săgețile sau cu butoanele de sub tablă. Două piese egale se contopesc, o singură dată pe mutare. Fereastra arată scorul și cel mai bun scor al sesiunii. Jocul se termină când nu mai merge nicio mutare.
 - **Mine** (`/bin/mine`):
