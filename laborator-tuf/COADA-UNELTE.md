@@ -54,3 +54,7 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 ## Răspunsurile centrului (5 dec, 09:35)
 - **#6 Revenirea: varianta A** (`porneste vechi` + butonul din „Despre sistem”, `limine.conf` neatins). În plus: comanda e 🔴 — refuzată cât placa e ocupată de un test / există `laborator-ocupat` ≠ LIBER sau `auto\teste.txt` pe stick (nu schimbi versiunea sub un test pornit de centru). B nu.
 - **Coșul:** ștergerile agentului trec și ele prin coș = DA (protecție). Golire automată = NU: golirea coșului doar la cererea lui Adrian (regula „ștergeri doar cu aprobare”).
+
+## Răspunsurile centrului (5 dec, 11:00)
+- **#22 driverul de sunet Intel HDA în nucleu: DA**, cu condițiile: testat doar în QEMU (`-device intel-hda`) pe TUF; pe hardware real **oprit implicit** (pornit doar cu o comandă explicită) până îl verifică sesiunea OS; nu se încarcă niciodată în timpul unui test de placă / `auto\teste.txt`; paza DMA existentă; nimic în placa video.
+- **MP3 / H.264:** H.264 afară (brevete). MP3: brevetele au expirat (2017) → poate veni mai târziu, după WAV / FLAC / Ogg, cu cod de la zero din specificație.
