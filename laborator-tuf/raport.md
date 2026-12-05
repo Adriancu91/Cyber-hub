@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 09:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 09:50 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #6: revenirea la versiunea anterioară GATA (`wip/tuf-revenire`, commit `e1d5f75`)
+## Acum — coada #9: raportul când o aplicație cade GATA (`wip/tuf-cadere`, commit `111d265`)
+Plan: `docs/plans/P6-TUF-11.md`. Ramura e pornită din `wip/tuf-revenire`, deci conține tot lanțul: jurnale, despre, repornire și revenire. Ajunge unirea ei.
+- **Ce face:** când un program cade (o eroare de memorie sau o panică), se oprește doar el, ca înainte. În plus:
+  - pe stick (sau pe disc) se scrie `raport/cadere-<program>.txt`, cu cauza, ora, versiunea și ultimele 40 de rânduri din jurnal. Îl arată „Jurnale” la rapoarte, iar `trimite` îl duce în hub;
+  - pe bara desktopului apare un anunț roșu: „<program> a căzut: <cauza> - raport în Jurnale”. Un clic îl ascunde;
+  - comanda `caderi` din shell arată ultimele căderi. E pe lista albă, fiindcă doar citește.
+- **Cum a fost făcut:** apel de sistem nou `crash` (46), cu care un program în panică își trimite mesajul. `sysinfo` 6 dă ultima cădere. Panica nucleului rămâne ca înainte.
+- **Teste pe TUF (QEMU):**
+  - `cadere` trece: 17 verificări, cu o eroare de memorie și o panică de probă, rapoartele, anunțul și clicul, plus captura;
+  - trec și `log`, `fire`, `desktop`, `repornire`, `jurnale`, `sysapps`, `boot` și `auto`.
+- **Notă pentru sesiunea OS:** în scenariul `log`, lista `/bin` era veche. Îi lipseau `despre`, `jurnale` și `web`, iar `web` lipsește și pe `main`, deci pe `main` probabil pică. Pe această ramură am pus lista exactă.
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #10, lansatorul cu căutare (`wip/tuf-lansator`).
+
+## Gata — coada #6: revenirea la versiunea anterioară GATA (`wip/tuf-revenire`, commit `e1d5f75`)
 Plan: `docs/plans/P6-TUF-08.md`. Am făcut **varianta A**, cum a răspuns centrul la 09:35. Meniul de pornire (`limine.conf`) nu e atins. Ramura conține `wip/tuf-repornire` (deci și jurnale și despre): ajunge unirea ei.
 - **Ce face:**
   - comanda `porneste vechi`: versiunea de acum și cea din `boot/vechi/` își schimbă locul. Fiecare fișier e scris alături și citit înapoi înainte să se înlocuiască ceva. A doua comandă te duce înapoi;
