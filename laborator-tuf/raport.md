@@ -1,8 +1,25 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 10:45 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 09:08 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — SARCINA 02: panoul v1 GATA și PORNIT (`http://127.0.0.1:8765/` pe TUF)
+## Acum — coada #2: coșul de gunoi GATA (`wip/tuf-cos`, commit `e88c434`)
+Plan: `docs/plans/P6-TUF-04.md` (P6-TUF-03 rămâne pentru comenzile semnate ale panoului).
+- **În Files, „Sterge” (`s`) mută în coș**, imediat, fișiere și dosare întregi. Fiecare disc are coșul lui (`/usb/.cos`, `/disk/.cos`). Mutarea e o redenumire pe același disc: nu se copiază nimic, merge și la dosare mari. Coșul ține minte de unde a venit fiecare lucru.
+- **Butonul „Cos” (`b`)** deschide coșul. Fiecare rând arată „din <dosarul vechi>”.
+- În coș:
+  - **„Repune” (`i`)** duce lucrul înapoi la locul lui. Dacă dosarul vechi nu mai există, îl pune sus pe disc. Dacă acolo există deja ceva cu același nume, refuză.
+  - **`s` de două ori** șterge definitiv.
+  - **`g` de două ori** golește coșul.
+- Coșul nu se vede în liste. Unde nu se poate face coș (discul din memorie), `s` cere confirmare și șterge definitiv, ca înainte.
+- **Teste pe TUF (QEMU):** `files-usb` trece, 17 verificări: mutare în coș, locul ținut minte, repunere cu conținut identic, ștergere definitivă doar la al doilea `s`, golire doar la al doilea `g`, captura coșului. Trec și `sysapps` (ștergerea pe disc merge acum în coș), `editor` și `boot`.
+- **Instalat pe TUF:** nimic nou.
+- **Rămas pentru mai târziu (de hotărât de centru):**
+  - Agentul și celelalte programe care șterg direct nu trec încă prin coș (ideea #16 pomenește agentul). E un pas mic, dar schimbă ce face agentul, așa că îl fac doar cu „da”.
+  - Golirea automată a coșului (după vârstă sau mărime) nu există; acum golirea e doar manuală.
+
+**Urmează:** coada #3, vizualizatorul de jurnale (`wip/tuf-jurnale`).
+
+## Gata — SARCINA 02: panoul v1 GATA și PORNIT (`http://127.0.0.1:8765/` pe TUF)
 Ramura `wip/tuf-panou`, commit `708cfd6` (`[skip ci]`; nu schimbă OS-ul, doar `tools/panou/`).
 - **Aspect și file:** paleta sci-fi din SARCINA-02 (bleumarin, cyan, albastru, auriu, fără roz). File: Acum · Placa · Kronos · OS · Aplicații și unelte · Jurnale. O coloană pe telefon; fila aleasă rămâne în adresă.
 - **Banda de stare** LIBER / TEST OS / ANTRENARE KRONOS / OS PORNIT e dedusă și arată rândul din care a dedus. Acum arată „TEST OS · os-590 · rândul 3 din 3”, dedus din rândul centrului de la 08:16 și din cele 2 rapoarte `ciclu-auto` de după.
@@ -31,10 +48,10 @@ Ramura `wip/tuf-panou`, commit `708cfd6` (`[skip ci]`; nu schimbă OS-ul, doar `
   - Commit `e64b10a`, instalat. Limita de citire a crescut la 4 MiB, pentru că `coada.md` are ~1 MiB.
 - **Chatul pe procesor în QEMU:** îl leg când vin greutățile și acordul supraveghetorului (C-182).
 
-**Urmează:** coada #2, coșul de gunoi (`wip/tuf-cos`).
+
 
 ## Întrebări pentru centru
-Niciuna deschisă (cele două de la 09:45 au primit răspuns la 09:00 în SARCINA-02).
+- (neblocant, coșul) Să treacă și ștergerile agentului prin coș? Și vreți golire automată (de ex. după 30 de zile)? Până la răspuns nu schimb nimic la agent.
 
 ## Reparat — panoul nu se deschidea în Firefox pe TUF (5 dec, ~09:15)
 **Ce era greșit (greșeala laboratorului):**
