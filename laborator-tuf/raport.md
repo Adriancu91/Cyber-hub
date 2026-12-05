@@ -1,8 +1,29 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 09:33 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 09:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #8: Files mai comod GATA (`wip/tuf-files2`, commit `089f388`)
+## Acum — coada #6: revenirea la versiunea anterioară GATA (`wip/tuf-revenire`, commit `e1d5f75`)
+Plan: `docs/plans/P6-TUF-08.md`. Am făcut **varianta A**, cum a răspuns centrul la 09:35. Meniul de pornire (`limine.conf`) nu e atins. Ramura conține `wip/tuf-repornire` (deci și jurnale și despre): ajunge unirea ei.
+- **Ce face:**
+  - comanda `porneste vechi`: versiunea de acum și cea din `boot/vechi/` își schimbă locul. Fiecare fișier e scris alături și citit înapoi înainte să se înlocuiască ceva. A doua comandă te duce înapoi;
+  - `porneste` fără nimic arată acum și cele două versiuni de pe stick;
+  - în „Despre sistem” e butonul „Versiunea anterioara” (`v` de două ori). După schimb apare singur anunțul „repornire necesară”.
+- **E roșie, refuzată când placa poate fi ocupată:**
+  - pe stick e o listă de teste a centrului (`auto/teste.txt`);
+  - o versiune nouă e în încercare;
+  - pe stick e `laborator-ocupat.txt` și nu începe cu LIBER.
+  Nu e pe lista albă a agentului sau a listei automate.
+- **Presupunere de verificat:** am citit „`laborator-ocupat` ≠ LIBER” ca un fișier `laborator-ocupat.txt` pe stick. OS-ul nu vede discul Windows, deci nu poate citi fișierul de pe `C:`. Dacă centrul vrea alt loc, schimb.
+- **Teste pe TUF (QEMU):**
+  - `revenire-aleasa` trece. Pe stickul de test: schimb, verificat octet cu octet, se cere repornire; cu o listă de teste pe stick e refuzat și nimic nu se schimbă; al doilea schimb aduce totul exact ca la început;
+  - trec și `despre`, `repornire`, `boot` și `auto` (16 verificări, inclusiv refuzul comenzii pe lista automată).
+- **Coșul și agentul:** după răspunsul centrului, nota e în `agent_tools.rs` și în `P6-TUF-04`. Orice ștergere viitoare a agentului trece prin coș. Nu există golire automată (`wip/tuf-cos`, `68e4c7b`).
+- **De făcut mai târziu, la panou:** în catalog intră `porneste vechi`, cu roșu.
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #9, raportul când o aplicație cade (`wip/tuf-cadere`).
+
+## Gata — coada #8: Files mai comod GATA (`wip/tuf-files2`, commit `089f388`)
 Plan: `docs/plans/P6-TUF-10.md`. Ramura e pornită din `wip/tuf-cos`, pentru că e același fișier. Ajunge unirea lui `wip/tuf-files2`, care conține și coșul.
 - **Ce e nou în Files:**
   - **bara de adresă:** `l` sau clic pe cale, scrii adresa, Enter. Un fișier îți deschide dosarul lui, cu fișierul ales;
@@ -129,11 +150,7 @@ Ramura `wip/tuf-panou`, commit `708cfd6` (`[skip ci]`; nu schimbă OS-ul, doar `
 
 
 ## Întrebări pentru centru
-- **(coada #6, blochează doar #6)** Revenirea la versiunea anterioară. Planul e `docs/plans/P6-TUF-08.md` pe `wip/tuf-revenire`.
-  - **Varianta A** (propunerea mea): comanda `porneste vechi` și un buton în „Despre sistem” schimbă între ele versiunea de acum și cea din `boot/vechi/`. Pe stick rămân mereu două versiuni, iar a doua comandă te duce înapoi. Nu se schimbă meniul de pornire.
-  - **Varianta B:** o intrare nouă în meniul Limine. Ca Adrian să o vadă, meniul ar apărea 3 secunde la fiecare pornire (azi `timeout: 0`). Riscul e mai mare: o greșeală în `limine.conf` oprește pornirea de pe stick.
-  - Merg pe A? Sau B, sau amândouă?
-- (neblocant, coșul) Să treacă și ștergerile agentului prin coș? Vreți golire automată (de ex. după 30 de zile)? Până la răspuns nu schimb nimic la agent.
+- Niciuna acum. Cele de la #6 și de la coș au primit răspuns (09:35) și sunt făcute.
 
 ## Reparat — panoul nu se deschidea în Firefox pe TUF (5 dec, ~09:15)
 **Ce era greșit (greșeala laboratorului):**
