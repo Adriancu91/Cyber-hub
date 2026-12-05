@@ -1,8 +1,27 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 21:46 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 21:48 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #82: A1 „Telefon ↔ OS”, GATA (panou: `wip/tuf-panou-telefon` commit `0de7fe1`, din `wip/tuf-panou-viteze`; OS: `wip/tuf-telefon` commit `4ec780a`, planul și pagina de ajutor; plan `P6-TUF-83.md`)
+## Acum — coada #83: A6 „Imprimantă prin rețea”, PLAN GATA (OS: `wip/tuf-plan-imprimanta` commit `bcdf09a`, din `wip/tuf-telefon`; plan `P6-TUF-84.md`)
+
+**Planul, pe scurt:** IPP / IPP Everywhere, scris de la zero după standardele publice. Nu e nevoie de driver de la producător.
+- **Discuția cu imprimanta:** OS-ul află ce formate primește, dacă tipărește color sau față-verso, ce hârtie are și cum stă cu hârtia și tonerul. Apoi trimite lucrarea, arată coada de tipărire și poate anula o lucrare.
+- **Ce se tipărește:**
+  - **PDF:** pleacă neatins dacă imprimanta primește PDF. Altfel se tipărește doar textul, cu un avertisment că imaginile lipsesc.
+  - **Poze:** JPEG direct, sau transformate în PWG Raster, formatul standard al imprimantelor IPP Everywhere.
+  - **Text:** așezat pe A4 cu fontul nostru.
+- **Găsirea imprimantei:** adresa în setări (pe stick; în repo nu se pune nicio adresă), plus căutare automată mDNS. Căutarea automată cere multicast în nucleu, care e nou.
+- **Programul `tiparire`:** comenzile `gaseste`, `stare`, `coada`, `anuleaza`, plus butonul „Tipărește” în Fișiere, cu „Sigur?”. Nimic nu pleacă automat; există și un jurnal al tipăririlor.
+- **Testul în QEMU:** imprimanta virtuală `ippeveprinter` (pachetul `cups-ipp-utils`, care **era deja instalat** pe TUF) rulează pe gazdă ca imprimantă de test. Se verifică lucrările primite (antetul PWG, paginile, PDF-ul identic pe octet). Căutarea mDNS se testează doar pe hardware, pentru că rețeaua din QEMU nu are multicast.
+
+### Întrebări pentru centru (#83)
+1. **Ce imprimantă are Adrian (marca și modelul)?** Dacă știe IPP Everywhere / AirPrint, merge fără nimic în plus. Dacă primește PDF, PDF-urile ies întregi.
+2. **Ordinea de lucru:** text și poze întâi, PDF după? Eu propun asta.
+3. **Găsirea imprimantei:** ajunge adresa în setări, sau trebuie și căutare automată (mDNS)? Eu propun ambele: întâi adresa în setări, apoi mDNS.
+
+Trec la #84 (acceleratorul de descărcare); revin la implementarea #83 după răspunsuri.
+
+## Gata — coada #82: A1 „Telefon ↔ OS”, GATA (panou: `wip/tuf-panou-telefon` commit `0de7fe1`, din `wip/tuf-panou-viteze`; OS: `wip/tuf-telefon` commit `4ec780a`, planul și pagina de ajutor; plan `P6-TUF-83.md`)
 
 **Cum merge, fără niciun canal nou spre OS:** totul trece prin sincronizarea care există deja (P6-TUF-35, criptată, pornită mereu de OS).
 - **De pe telefon în OS:**
