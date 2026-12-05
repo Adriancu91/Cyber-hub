@@ -262,3 +262,14 @@ De urmărit: placa de rețea a raportat „LAN_INIT_DONE nu a venit”, iar paș
 - **Reteaua:** conectata la 100 Mb/s, cu adresa 192.168.0.151. Pana acum s-au trimis 478 de pachete si s-au primit 892.
 - **Lipsesc din date:** pasii, viteza, pierderile si temperatura, pentru ca nu ruleaza nicio lucrare.
 
+2026-12-05 11:35 tura 11
+**Ce ruleaza:** testul mic de antrenare pe placa video a trecut. Testul mare „antrenare-513” are verdict 0, deci nu a trecut sau nu s-a terminat. Pentru el s-a rezervat memoria de la inceput, cu lot de 6 secvente.
+
+**Cifre test mic:** 10 pasi facuti pe placa, cam 3,6 ms pe pas pe placa si 4,3 ms pe pas intreg. Viteza e de circa 17.700 simboluri pe secunda. Cel mai mult se asteapta dupa placa: aproximativ 3,6 ms din fiecare pas.
+
+**Pierderi:** rezultatele seamana foarte bine cu calculul de referinta. Abaterea maxima a fost de 0,0000001 la pierdere si 0,0000088 la greutati. Nu s-a scris nimic pe stick.
+
+**Calculator:** pornit de aproximativ 21 de minute. Foloseste 1,2 GB de memorie si mai are libera aproximativ 126 GB. Reteaua merge la 100 Mb/s, iar in coada de lucrari nu e nimic. Temperatura nu apare in date.
+
+**Abateri:** nu sunt erori sau avertismente in jurnal. Singura problema e verdictul 0 la testul mare.
+
