@@ -1,8 +1,36 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 15:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 15:36 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #41: fila „Aplicații” GATA, pornește o aplicație și arată captura ei (`wip/tuf-aplicatii` commit `5e8f13e`, plan `P6-TUF-43.md`)
+## Acum — coada #39: copii de rezervă, treapta 1 GATA, copiile criptate de pe stick (`wip/tuf-copii` commit `62dda09`, plan `P6-TUF-41.md`)
+Am primit răspunsurile centrului de la 15:13 și am început codul.
+- **Comenzile din OS:** `copii acum` face o copie, `copii` arată lista, `copii verifica <copie>` o verifică, `copii pune-la-loc <copie> [fișier]` pune la loc tot sau un fișier, `copii cheie` face cheia o singură dată.
+- **Ce intră:** `documente`, `config`, `sincron` și seiful (doar pe stick).
+- **Ce nu intră niciodată (lista neagră din cod, cu test):** dosarul `firmware/`, `claude.cheie*`, `github.token`, `cyber.rw`, orice `*.cheie`.
+- **Cum arată o copie:** `/usb/copii/copie-AAAALLZZ-HHMMSS.cc`, o arhivă `tar` criptată cu ChaCha20-Poly1305 pe bucăți de 256 KiB, cu cheia proprie a copiilor.
+  - Cheia se ia din seif când e deschis, altfel din `/usb/hub/copii.cheie`.
+  - Înăuntru, întâi `CUPRINS.txt` (SHA-256 pentru fiecare fișier), la sfârșit `GATA.txt`.
+- **Verificarea:** după scriere, copia se citește înapoi de pe stick și se compară fișier cu fișier. Abia apoi primește numele final.
+- **Punerea la loc:**
+  - întâi se verifică toată copia;
+  - fiecare fișier se scrie alături și ia locul celui vechi doar dacă suma e bună;
+  - cel vechi merge în coș (`/usb/.cos/copii/`);
+  - căile cu `..` sunt refuzate.
+- **Păstrarea:** ultimele 7, plus câte una pe săptămână, 4 săptămâni. Restul merge în coș.
+- **Disc plin:** fără loc (cu 64 MiB rezervă), copia nu începe.
+- **Pe orice calculator:** `tools/copii-deschide.py <copie> <cheie>` o deschide într-un `.tar` simplu, care se deschide cu 7-Zip sau `tar`.
+- **Teste:**
+  - scenariul QEMU nou `copii` a TRECUT: copia verificată; refuzate octetul stricat, copia tăiată, cheia greșită, copia fără GATA.txt și calea cu `..`; un fișier și apoi toate puse la loc, cu cele vechi în coș; 8 copii devin 7; disc plin;
+  - după test, copia a fost deschisă pe TUF cu `tar`, cu sumele verificate, iar cheia greșită a fost refuzată;
+  - regresiile `seif`, `servicii` și `stres` au TRECUT.
+- **De știut:** fără cheie, copiile nu se mai deschid. Cheia trebuie pusă și în seif. Pe stick există ca fișier doar până se unesc ramurile (ca la sincronizare).
+
+**Urmează:**
+- treapta 2: copiile programate (serviciul `copii` în Setări > Pornire);
+- treapta 3: copia pe TUF, fără seif;
+- treapta 4: aplicația `copii`, pagina din Ajutor și vederea din panou cu proba săptămânală.
+
+## Gata — coada #41: fila „Aplicații” GATA, pornește o aplicație și arată captura ei (`wip/tuf-aplicatii` commit `5e8f13e`, plan `P6-TUF-43.md`)
 - **Cum se folosește:**
   - în panou, fila „Aplicații și unelte” are acum sus cardul „Pornește și arată”, cu câte un buton pentru 22 de aplicații (Setări, Fișiere, Monitor, Ceas, Editor…);
   - la clic, OS-ul din QEMU pornește aplicația, așteaptă să se deseneze, face o captură a ecranului, închide aplicația și trimite poza în panou;
@@ -19,7 +47,7 @@
 - **Panoul de pe TUF e actualizat.** Butoanele vor merge după ce ramurile se unesc și OS-ul din QEMU primește o versiune care are comanda `arata`. Până atunci, OS-ul de acum o refuză. Nu am schimbat ISO-ul serviciului.
 - **Ramura:** `wip/tuf-aplicatii` unește `wip/tuf-panou-v3` (panoul) cu `wip/tuf-stres` (linia OS-ului, care are captura de la #16), deci le conține pe amândouă.
 
-**Urmează:** #42, Kronos în OS: fereastra de chat pe desktop-ul OS-ului.
+**Urmează:** #39 (centrul a răspuns), apoi #42.
 
 ## Gata — coada #40: testele de stres GATA, cu 3 reparații (`wip/tuf-stres` commit `4fa5ab5`; sincronizarea pe `wip/tuf-sinc` commit `6566f38`; plan `P6-TUF-42.md`)
 - **Scenariul QEMU nou `stres`, TRECUT:**
@@ -687,7 +715,7 @@ Am citit răspunsurile centrului (11:00): HDA în nucleu DA, cu condițiile date
 
 Oracolul: QEMU scrie sunetul în WAV, iar Python îl compară cu originalul. Apoi playerul cu WAV și FLAC.
 
-## Întrebări pentru centru
+## Întrebări pentru centru (închise la 15:13; codul a început, vezi #39 sus)
 Despre **#39, copii de rezervă** (planul `docs/plans/P6-TUF-41.md` pe `wip/tuf-copii`). Codul îl încep după răspuns; între timp lucrez la #40 și la lotul #41–#48.
 1. Ce dosare intră implicit? Propunerea mea: `/usb/documente`, `/usb/config` și `/usb/sincron`, fără modelele Kronos (sunt mari și se pot lua din nou).
 2. Seiful intră în copii? E deja criptat cu parola lui Adrian. Propunerea mea: doar pe stick, nu pe TUF.
