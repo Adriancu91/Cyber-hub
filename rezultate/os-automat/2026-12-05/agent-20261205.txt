@@ -273,3 +273,12 @@ De urmărit: placa de rețea a raportat „LAN_INIT_DONE nu a venit”, iar paș
 
 **Abateri:** nu sunt erori sau avertismente in jurnal. Singura problema e verdictul 0 la testul mare.
 
+2026-12-05 11:46 tura 16
+**Acum:** ruleaza testul pe placa video nr. 3. Placa a fost resetata cu succes (a raspuns dupa ~0,18 s). Pornirea a trecut de primii pasi (GFW_BOOT, VBIOS) si e la pregatirea pasului I6. Jurnalul se scrie in gpu-jurnal-475.txt.
+
+**Testul anterior (474):** toti pasii au trecut, cu 5006 scrieri. Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden.
+
+**Abatere:** trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat, cu codul 1. Preluarea de pe GitHub (gh-ia) a mers.
+
+**Cifre:** calculatorul e pornit de ~32 min. Memorie: ~126 GiB libera, ~1,2 GiB folosita. Reteaua merge la 100 Mb/s. Scrierea pe USB dureaza in medie 3,9 ms, iar cea mai lunga a durat 0,8 s. Nu exista lucrari in coada. Pentru pasi, viteza, pierderi si temperatura nu am cifre.
+
