@@ -1,8 +1,22 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 09:29 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 09:33 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #7: monitorul cu grafice GATA (`wip/tuf-monitor`, commit `9a43b87`)
+## Acum — coada #8: Files mai comod GATA (`wip/tuf-files2`, commit `089f388`)
+Plan: `docs/plans/P6-TUF-10.md`. Ramura e pornită din `wip/tuf-cos`, pentru că e același fișier. Ajunge unirea lui `wip/tuf-files2`, care conține și coșul.
+- **Ce e nou în Files:**
+  - **bara de adresă:** `l` sau clic pe cale, scrii adresa, Enter. Un fișier îți deschide dosarul lui, cu fișierul ales;
+  - **sortare:** `z` trece prin nume / mărime / tip;
+  - **previzualizare în dreapta:** primele rânduri ale unui text, sau ce fel de fișier e;
+  - **deschidere după tip:** un fișier binar nu mai e trimis în editor, unde apărea stricat.
+  Pe ecrane înguste fereastra rămâne ca înainte, fără previzualizare.
+- **Lăsat pentru un pas separat:** filele (tab-uri) în Files.
+- **Teste pe TUF (QEMU):** `files2` trece, 10 verificări: cele 3 sortări cu ordinea exactă, adresa scrisă, fișierul binar, previzualizarea și captura. Trec și `files-usb`, `sysapps` și `editor`.
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #9, raportul când o aplicație cade (`wip/tuf-cadere`).
+
+## Gata — coada #7: monitorul cu grafice GATA (`wip/tuf-monitor`, commit `9a43b87`)
 Plan: `docs/plans/P6-TUF-09.md`. Ramura e independentă (pornită din `main`).
 - **Ce e nou în `/bin/monitor`:**
   - două grafice pe ultimele 60 de secunde, cu o măsurătoare pe secundă: procesorul și memoria;
@@ -10,8 +24,6 @@ Plan: `docs/plans/P6-TUF-09.md`. Ramura e independentă (pornită din `main`).
   Lista de programe a rămas în același loc.
 - **Teste pe TUF (QEMU):** `monitor` trece, 7 verificări: procesorul ocupat 2 s de test, „3 măsurători”, captura cu graficele, `demo` oprit cu butonul. `sysapps` trece neschimbat.
 - **Instalat pe TUF:** nimic nou.
-
-**Urmează:** coada #8, Files mai comod (bară de adresă, sortare, deschidere după tip; `wip/tuf-files2`).
 
 ## Gata — coada #5: „Repornire necesară” GATA (`wip/tuf-repornire`, commit `6424117`)
 Plan: `docs/plans/P6-TUF-07.md`.
