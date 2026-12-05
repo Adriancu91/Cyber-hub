@@ -203,3 +203,8 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 | 87 | Documente: `kgb-write`, `kgb-docs`, `kgb-pdf`, `kgb-extract` (zip / quick-xml / lopdf / hayro) | office | după #86 |
 | 88 | **Plan**: foi de calcul `kgb-sheets` (formule, import / export `.xlsx` / `.csv`) | office | plan |
 **Interzis în acest lot:** orice din Suran (`suite/src/erp/`, `app/cos/` din K.G.B., fișiere cu DEEE / SIATD / EWC / borderou); interfața Tauri / WebView; `kgb-net`; `kgb-business` (lăsat deoparte de Adrian, 20:58); copierea codului privat COS în hub.
+
+## Sarcină de sprijin (5 dec, 21:23) — ÎNAINTEA celorlalte când apar fișierele (C-185, aprobat de Adrian)
+| # | Sarcină | Din | Stare |
+|---|---|---|---|
+| 89 | **Arhiva Kronos pe TUF**: (1) acum: verifică spațiul liber pe TUF (`df -h ~`) și scrie-l în `laborator-tuf/arhiva-kronos/primite.md`; dacă sunt < 300 GB liberi, spune cât e; (2) când executantul Kronos urcă `laborator-tuf/arhiva-kronos/manifest-*.sha256` și trimite fișierele prin Tailscale: `sudo tailscale file get ~/arhiva-kronos/primite/` (în buclă cât vin), apoi `sha256sum -c` pe manifest; (3) pentru fiecare dosar verificat complet: rândul `OK <dosar> <nr. fișiere> <GB>` în `primite.md`, commit + push; ce nu se potrivește: `EȘEC <dosar> <fișierul>` (nu șterge nimic, cere retrimitere). Fișierele rămân în `~/arhiva-kronos/` (doar citire după verificare: `chmod -R a-w`); **nu intră în niciun depozit Git și nici în hub** (sunt mari) | C-185 | de făcut (pasul 1 acum) |
