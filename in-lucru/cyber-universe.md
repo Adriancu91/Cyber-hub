@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 21:12 · sarcina: CI 605 → Release; PREDĂRI noi / coada C-158 · estimat gata: 22:15
+liber · terminat 2026-12-05 21:48 · următorul pas: CI 606 (P6-364 + P6-365 pregateste-disc + reparația despre) verde → anunț Release (nimic nou pe placă; C-184 pe stick); dacă e roșu, repară întâi; apoi P6-366 după răspunsul Cyber-GPU despre capul v10
