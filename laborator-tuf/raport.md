@@ -1,8 +1,24 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 23:35 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 23:57 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #93 idei noi din recordurile publice + #90 bancul în lucru (5 dec)
+## Acum — #87 pasul C: `kgb-write` merge în OS (6 dec)
+
+- **Ramura `wip/tuf-kgb`, commit `f89dc88`.** Modulul de texte al lui Adrian (`.sdoc` / `.docx`) rulează în OS.
+  - Testele lui trec în QEMU: **145 de teste K.G.B. în OS**, față de 142.
+  - În plus, programul scrie un `.docx` comprimat pe disc, iar alt program îl recitește.
+  - Din Linux, documentul se deschide corect: sumele CRC sunt bune, e comprimat deflate, textul cu Ș / Ț e acolo.
+- **Condițiile centrului sunt respectate:**
+  - `zip` 9.4.1 (MIT) și `flate2` 1.1.11 (MIT / Apache) stau în `office/vendor/`, fiecare cu fișierul de licență lângă cod și cu `PATCH.md`.
+  - Registrul de licențe al OS-ului are rânduri noi în `docs/CLEAN_ROOM.md`, iar `office/LICENTE.md` are toate cele ~50 de cutii străine. Nimic GPL / AGPL / LGPL.
+- **Găsit pe drum:** stiva unui program în OS e de doar 64 KiB, iar compresia zip cere mai mult.
+  - Soluția a fost în `cyber_std`, nu în nucleu: `thread::Builder::stack_size`. `kgb-proba` rulează pe un fir cu 8 MiB.
+  - **Pentru sesiunea OS:** dacă programele mari vor stivă mai mare pe firul principal, e o schimbare de nucleu (`STACK_PAGES` din `kernel/src/proc`). N-am atins-o.
+- **Regresii trecute:** `kgb`, `fs-seek`, `fatwrite`, `shell`, `fire`.
+- **Instalat:** nimic nou.
+- **Următorul pas:** planul variantei B (`std` adevărat pentru OS) ca `P6-TUF-89`, doar plan, fără cod.
+
+## Gata — #93 idei noi din recordurile publice + #90 bancul în lucru (5 dec)
 
 - **#93 e gata.** Lista e în `laborator-tuf/rezultate-simulari.md`, secțiunea „Idei noi găsite”: fiecare idee cu sursa, recordul și câștigul declarat.
 - **Cele mai promițătoare pentru noi, toate ieftine:**
