@@ -112,3 +112,10 @@ Reteaua merge: legatura activa la 100 Mb/s, adresa 192.168.0.151, 481 pachete tr
 Pasi, viteza, pierderi si temperatura nu apar, pentru ca nu ruleaza niciun antrenament.
 In jurnal nu e niciun rand nou, deci nu apar erori, avertismente sau teste neterminate.
 
+2026-12-05 08:40 tura 11
+- **Acum:** calculatorul merge de ~21 min. Nu e nicio lucrare in coada. Placa video a rulat testul de antrenare „mini”, iar apoi a pornit testul „513”, cu lot de 6 secvente pe pas.
+- **Testul mini a trecut (verdict 1):** 10 pasi terminati pe placa, ~3,6 ms pe pas pe placa si ~4,3 ms pe pas intreg. Aproape tot timpul pasului e asteptarea placii (~3,6 ms din ~4,1 ms la trimitere). Viteza e ~17.700 simboluri/s.
+- **Precizia fata de calculul de referinta:** pierderea difera cu cel mult 0,0000001, greutatile cu cel mult 0,0000088, norma cu cel mult 0,0000006.
+- **Memoria:** ~126 GiB libera, ~1,2 GiB folosita, heap ~42% (379 / 895 MiB). Reteaua e conectata la 100 Mb/s. Temperatura nu apare in date.
+- **Abatere:** testul „antrenare-513” are deocamdata verdict 0 (nereusit sau neterminat). Nu apar erori sau avertismente in jurnal.
+
