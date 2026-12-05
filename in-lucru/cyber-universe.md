@@ -1,1 +1,1 @@
-liber · terminat 2026-12-05 16:08 · următorul pas: CI 602 verde → anunț Release (nimic nou pe placă); apoi `wip/unire-tuf-4` (P6-356) în main → CI → Release; apoi ramurile TUF rămase (tuf-stres, tuf-aplicatii, tuf-copii, tuf-panou-v3/tuf-sinc)
+ocupat · început 2026-12-05 16:11 · sarcina: verific CI 602 / Release, apoi wip/unire-tuf-4 (P6-356) în main · estimat gata: 17:30
