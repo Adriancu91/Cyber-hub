@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 12:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 13:35 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #18: editorul de text mai bun GATA (`wip/tuf-editor2`, commit `d615d92`)
+## Acum — coada #19: terminalul cu tab-uri și istoric GATA (`wip/tuf-terminal2`, commit `8017e4c`)
+Plan: `docs/plans/P6-TUF-21.md`. Ramura e pornită din `wip/tuf-editor2`, deci conține tot lanțul: ajunge unirea ei.
+- **Ce face:**
+  - **tab-uri:** fiecare tab are shell-ul lui. Ctrl+T sau „+” deschide unul, Ctrl+W îl închide, Ctrl+J / Ctrl+K sau clic trec de la unul la altul. Tab-ul poartă numele ultimei comenzi;
+  - **istoric:** săgeata Sus aduce înapoi comenzile de dinainte. Ctrl+R le caută după un cuvânt: Enter o rulează, Tab doar o scrie;
+  - istoricul e comun tuturor tab-urilor și **rămâne după repornire**: ultimele 500 de comenzi, în `config/istoric-terminal.txt`;
+  - Ctrl+U / Ctrl+D derulează înapoi prin ce s-a scris (2000 de rânduri pe tab).
+- **Shell-ul din nucleu n-a trebuit schimbat:** totul e în fereastra terminalului.
+- **Teste pe TUF (QEMU):**
+  - scenariul nou `terminal2` trece: 11 verificări. Două tab-uri, o comandă „de ieri” găsită cu Ctrl+R, Sus Sus, închiderea tab-urilor, toate shell-urile oprite și fișierul de istoric verificat exact;
+  - trece și scenariul vechi `terminal` (taste reale).
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #20, ceas, calendar și alarme (`wip/tuf-ceas`).
+
+## Gata — coada #18: editorul de text mai bun GATA (`wip/tuf-editor2`, commit `d615d92`)
 Plan: `docs/plans/P6-TUF-20.md`. Ramura e pornită din `wip/tuf-notite`, deci conține tot lanțul: ajunge unirea ei.
 - **Ce face acum editorul:**
   - **tab-uri:** până la 5 fișiere deschise deodată; Ctrl+O deschide, Ctrl+N face unul nou (la salvare îi cere numele), Ctrl+T sau clic trece la alt tab, Ctrl+W închide;
@@ -16,8 +31,6 @@ Plan: `docs/plans/P6-TUF-20.md`. Ramura e pornită din `wip/tuf-notite`, deci co
   - trec și scenariul vechi `editor` (taste reale, deschidere din Files) și `log`.
 - **Nu are încă:** „anulează” (Ctrl+Z). Îl pot adăuga dacă centrul vrea.
 - **Instalat pe TUF:** nimic nou.
-
-**Urmează:** coada #19, terminalul cu tab-uri și istoric căutabil (`wip/tuf-terminal2`).
 
 ## Gata — coada #17: notițele rapide GATA (`wip/tuf-notite`, commit `7ac5a37`)
 Plan: `docs/plans/P6-TUF-19.md`. Ramura e pornită din `wip/tuf-captura`, deci conține tot lanțul: ajunge unirea ei.
