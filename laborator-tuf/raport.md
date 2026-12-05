@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 16:49 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 16:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #49: navigatorul simplu, PLANUL e gata (`wip/tuf-navigator-plan` commit `99a754c`, din `wip/tuf-f1`; plan `docs/plans/P6-TUF-51.md`); codul aștept răspunsurile de mai jos
+## Acum — coada #50: vizualizatorul de tabele CSV, GATA (`wip/tuf-tabele` commit `5f4fa4c`, din `wip/tuf-f1`; plan `P6-TUF-52.md`)
+
+- **Programul nou „Tabele”:** un fișier `.csv` se deschide din Fișiere, din căutare sau din lansator („tabel”, „excel”). Primul rând e capul de tabel.
+- **Sortare:** clic pe numele unei coloane sortează după ea; încă un clic sortează invers.
+  - Numerele se sortează ca numere, și când sunt scrise românește: „1 234,50”, „1.500”, „99,9”.
+  - Textul se sortează în ordine, fără să conteze diacriticele.
+  - Celulele goale ajung la urmă.
+- **Filtrare:** scrii, și rămân doar rândurile care au cuvintele, cu sau fără diacritice.
+- **Navigare:** săgețile aleg rândul și mută coloanele. Rândul ales se vede întreg jos.
+- **Salvare:** Ctrl+S salvează ce vezi, filtrat și sortat, lângă fișier, ca `<nume>-vedere.csv`. Fișierul original nu e atins.
+- **Fișiere din Excel:** merg cele salvate cu `;` sau tab, cele în Windows-1250 (formatul vechi al Excel-ului românesc) și cele cu ghilimele, inclusiv câmpuri pe mai multe rânduri. Separatorul se ghicește singur.
+- **Teste QEMU:**
+  - `tabele` (nou), pe un tabel de vânzări cu toate cazurile grele: sortare crescătoare și descrescătoare după sumă; filtrul „brasov” găsește cele 2 rânduri din Brașov; fișierul salvat are exact acele rânduri, în ordine; un fișier vechi Windows-1250 se deschide. Captura e `tests/screens/tabele.png`.
+  - Trec neschimbate `lansator`, `files-usb`, `cauta` și `ajutor`.
+- **Nimic instalat** pe TUF pentru sarcina asta.
+
+**Urmează:** coada #51 — editorul de documente simplu: titluri, liste, aldine, salvare și export text.
+
+## Gata (plan) — coada #49: navigatorul simplu, PLANUL e gata (`wip/tuf-navigator-plan` commit `99a754c`, din `wip/tuf-f1`; plan `docs/plans/P6-TUF-51.md`); codul aștept răspunsurile de mai jos
 
 - **Ce există deja și refolosesc:**
   - navigatorul din terminal `web`, care înțelege HTML-ul în text: titluri, liste, tabele, legături, formulare și CSS de bază;
