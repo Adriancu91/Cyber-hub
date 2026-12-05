@@ -1,8 +1,21 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 14:34 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 14:36 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #33: sincronizarea OS ↔ TUF, PLANUL e gata (`wip/tuf-sinc`, `docs/plans/P6-TUF-35.md`, commit `7622638`)
+## Acum — coada #34: planul Wi-Fi GATA (doar plan; `wip/tuf-wifi-plan`, `docs/plans/P6-TUF-36.md`, commit `d56e33e`)
+- **Placa TUF:** Intel AX201 (CNVi, Tiger Lake). Linux de pe TUF încarcă firmware-ul `iwlwifi-QuZ-a0-hr-b0-77.ucode`; l-am citit din jurnalul Linux, fără să ating placa. Adrian descarcă firmware-ul, care stă doar pe stick, cu SHA-256 notat.
+- **Pașii:**
+  - W1: pornirea plăcii și încărcarea firmware-ului;
+  - W2: scanarea; în hub ajung doar numărul rețelelor și canalele, niciodată numele vecinilor;
+  - W3: întâi o rețea deschisă de test, apoi WPA2, apoi WPA3 (SAE pe P-256, care există deja în `crypto/`);
+  - W4: DHCP și internet prin Wi-Fi.
+- **Parola rețelei stă doar în seif.** Fereastra Rețea o cere o singură dată și o pune direct acolo.
+- **Teste fără placă:** vectorii oficiali IEEE 802.11 (anexa J) și un „router” imitat în Python pentru strângerea de mână. Pe placă se testează doar cu Adrian, cu „DA” la fiecare pas.
+- **Întrebări** (în plan, nu mă blochează): ce placă Wi-Fi are workstation-ul (un `lspci -nn` la următorul test)? E bun un hotspot de telefon fără parolă pentru primul test? Întâi WPA2, apoi WPA3?
+
+**Urmează:** #35, fila Jurnale din panou (căutare, filtre, descărcare).
+
+## Gata — coada #33: sincronizarea OS ↔ TUF, PLANUL e gata (`wip/tuf-sinc`, `docs/plans/P6-TUF-35.md`, commit `7622638`)
 - **Un dosar ales** (`/usb/sincron/` pe stick, `~/CyberSync/` pe TUF), prin canalul rapid, doar în rețeaua de acasă.
 - **Comparația e pe trei căi** (OS, TUF și starea de la ultima rundă), deci se vede cine a schimbat ce.
 - **Conflictele** (schimbat pe ambele părți) doar se arată, în fila nouă „Sincronizare” din panou, cu butoane.
