@@ -604,3 +604,4 @@
 - 2026-12-05 18:05 · CI 603 încă în coadă (fără Release nou); P6-351 pasul 6: paznicul armat doar cu cheia `permite-paznic`, hrănit cât testul scrie, `paznic proba` pentru cipul seria 500; 7 scenarii QEMU TREC, pe `wip/P6-351-p6`.
 - 2026-12-05 18:30 · CI 603 picat doar în testul `log` (lista `/bin` după unirile TUF) → așteptarea corectată; paznicul (P6-351 pasul 6) în main; 8 scenarii QEMU TREC → CI 604.
 - 2026-12-05 19:30 · PREDAREA Cyber-GPU 33ec45c (adunarea loturilor) legată pe wip/P6-362 (P6-362); P6-363 `antrenare adunare-sim`: A3 bit cu bit, A4 față de oracol 3,6e-6 (SIMULARE); CI 604 încă rulează, nimic împins în main.
+- 2026-12-05 20:55 · CI 604 verde → os-604 publicat (nimic nou pentru placă); wip/P6-362 (P6-362 + P6-363 adunare-sim) unit în main → CI 605.
