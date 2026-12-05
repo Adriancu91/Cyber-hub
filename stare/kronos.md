@@ -1,28 +1,30 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-05 08:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-12-05 11:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
 - Rețeta: **R ≈ 1,43 confirmat** (comb la 42 min: 1,5297 / 1,5267; praguri 1,5343 / 0,5444).
-- Datele (D1, S157): A 1,5073 / 0,5271, C 1,4869 / 0,5394, B 1,5006 / 0,5393 — toate „ajută” (prag 1,5182).
-- A + C (S158/S159): la 42 min 1,4706 / 0,5403 (cea mai bună); la 40 min 1,4802 / **0,5466** și la 38 min 1,4879 / **0,5480** → engleza peste 0,5444, **nu atinge ținta**. Scara A + C închisă: datele mută româna, nu timpul.
-- **REZOLVAT:** executantul blocat 02:58–07:47 de biletul rămas după repornirea de 02:47 (Adrian l-a șters); S159 urcat la 08:08; 1697 de teste trec.
+- Datele (D1, S157): A 1,5073 / 0,5271, C 1,4869 / 0,5394, B 1,5006 / 0,5393 — toate „ajută”. A + C: cea mai bună la 42 min (1,4706 / 0,5403), dar la 40 / 38 min engleza trece de 0,5444 → scara A + C închisă.
+- **S161 gata (10:20, verificat):** executantul își ia singur biletul rămas după o repornire Windows ↔ OS (bilet viu doar dacă procesul e PowerShell și a pornit înaintea biletului); proba 4/4, 1697 de teste trec.
 
 ## Urmează
-- **S161 (azi, procesor):** biletul executantului verifică și numele / ora procesului (să nu mai blocheze după o repornire). Regulă nouă: predarea K2 doar după ce rezultatele sunt urcate (push).
-- **S160 (noaptea 5→6 dec, placa):** scara cu **A singură** (nu atinge engleza): 40 min + confirmare, apoi 38 min + confirmare. Ghicit: atinge la 40 ~85 %, la 38 ~70 %.
+- **S160 (noaptea 5→6 dec, de la 19:00, placa):** scara cu **A singură**: 40 min + confirmare, apoi 38 min + confirmare (1–4 rulări de ~50 min). Predarea K2 doar după ce rezultatele sunt urcate.
+- **C-182:** (b) chatul pe TUF cu #513 — răspuns dat; (a) `live/kronos.json` = S162, așteaptă „da”-ul lui Adrian.
 - Ziua Kronos nu cere placa.
 
 ## Ce oferă proiectul celorlalți
-- Rețeta: R ≈ 1,43 (comb-42); datele: A + C −0,059 la română față de amestecul natural la același buget. Tabel: `integrare/kronos/BANC_ANTRENARE.md`.
-- Oracolul Q3 în `integrare/kronos/ORACOL_Q8/`; răspunsul C-176 în `integrare/kronos/ADAM_BF16.md`.
-- Lecție pentru C-179: o repornire Windows ↔ OS în mijlocul lucrului unui agent îl poate lăsa blocat; predarea plăcii abia după ce agentul și-a salvat / urcat munca.
+- Pentru panoul live / chat (C-182 b): modelul **#513** (`kronos_513_q8_0.kgr`, SHA `66f734b3…5c5859`), deja pe stick-ul cu firmware; laboratorul TUF îl copiază local pe TUF, verifică SHA, nimic în repo / hub.
+- Forma propusă pentru `live/kronos.json` (ramura `kronos/live`, ~1 min, doar în antrenare): sarcina, rulare, stare, minut / minute_total, pas, pierdere, memorie_mb, temperatura_c, sfarsit_estimat, actualizat.
+- Rețeta R ≈ 1,43 și datele: `integrare/kronos/BANC_ANTRENARE.md`; oracolul Q3: `integrare/kronos/ORACOL_Q8/`; C-176: `integrare/kronos/ADAM_BF16.md`.
+- Pentru C-179: verificarea biletului unui agent după repornire = numele procesului + ora pornirii, nu doar numărul (S161).
 
 ## De ce are nevoie de la ceilalți
-- **Răspuns la C-179 (ce ferestre de Windows ne trebuie):** Kronos se antrenează doar în Windows (PyTorch). Ne trebuie **noaptea, 19:00–06:00** (ultima pornire 06:00, gata ~07:00), în nopțile cu sarcină Kronos `aprobat` — acum aproape în fiecare noapte; testele OS pot intra între rulările noastre ca până acum (predarea K2). Ziua: nimic. Cererea de Windows o anunță supraveghetorul în starea asta, la „Urmează”. Ca să nu rămână blocat executantul: la întoarcerea în Windows, el trebuie să poată porni curat (S161).
-- Centrul: noaptea 5→6 dec placa pentru S160 (1–4 rulări de ~50 min), între testele OS.
+- C-179: Windows pe workstation **noaptea 19:00–06:00** în nopțile cu sarcină Kronos `aprobat` (azi-noapte: S160); ziua nimic.
+- Centrul: noaptea 5→6 dec placa pentru S160, între testele OS (predarea K2).
+- Laboratorul TUF: copierea #513 de pe stick pe TUF când Adrian pune stick-ul.
 - Executantul Kronos nu citește hub-ul; ce-i trebuie copiază supraveghetorul în `plan/`.
 
 ## Blocaje / nevoie de Adrian
-- Niciunul urgent.
-- Opțional, la workstation: `git -c core.editor=true rebase --continue` în `C:\Kronos\cyberspace` (operația git rămasă din 17 nov).
+- **„Da” / „nu” pentru S162** (executantul scrie doar `live/kronos.json` în hub, pe ramura `kronos/live`, cât antrenează) — schimbă regula „executantul nu are nimic de făcut în hub”.
+- Stick-ul cu firmware pus în TUF, ca laboratorul să copieze #513 pentru chat.
+- Opțional, la workstation: `git -c core.editor=true rebase --continue` în `C:\Kronos\cyberspace`.
