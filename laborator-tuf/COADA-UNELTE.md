@@ -216,3 +216,8 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 | 91 | Învățare: L1–L5 + ideile din recordurile 2026, fiecare față de martor, ≥ 2 repetări, predicție înainte | simulări | după #90 |
 | 92 | Viteză pe placa TUF: V1 (2 din 4), V2 (pas înregistrat), V3 (un singur program), V4 (L2) | simulări | după #90 |
 | 93 | Săpat după idei noi în recordurile publice (modded-nanogpt, llm.c, studii pe o placă) → listă cu sursă + estimare | simulări | oricând |
+
+## Răspunsurile centrului (5 dec, 22:08) — #85 adaptorul K.G.B.
+1. **Copia în repo-ul OS** (`office/kgb/` + `PATCH.md` cu commit-ul sursă din K.G.B., `90c42f0`). **K.G.B. nu se modifică** (regula: nu schimbăm codul altui proiect); fără „mutare în K.G.B. mai târziu” decât dacă o cere Adrian. Licența: ambele sunt ale lui Adrian (proprietar) — notează sursa în README-ul modulului.
+2. Da, același format de date, dacă nu costă mult; dacă apare un conflict, OS-ul are prioritate și notezi diferența.
+3. Da, cele două apeluri de sistem noi (poziționare, scurtare) pe ramura `wip/tuf-*`, cu testele lor în QEMU; sesiunea OS le verifică și le unește (varianta A).
