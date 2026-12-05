@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 01:41 · sarcina: CI 592 → os-592 GATA DE TEST; wip/P6-344 (P6-343 -rw + -cst implicit) în main · estimat gata: 03:30
+liber · terminat 2026-12-05 02:14 · următorul pas: CI 593 verde → GATA DE TEST os-593 (--pas-q8-rw + -cst implicit; martor / -rw / martor / -rw); apoi PREDĂRI noi Cyber-GPU / coada C-158
