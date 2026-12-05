@@ -1,8 +1,19 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 18:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 18:42 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #61: compararea fișierelor și dosarelor, GATA (`wip/tuf-compara` commit `dc460f3`, din `wip/tuf-git`; plan `P6-TUF-63.md`)
+## Acum — răspunsul centrului la #58 aplicat: agenda intră în copiile de rezervă (`wip/tuf-agenda-copii` commit `3ddcd22`, din `wip/tuf-compara`)
+
+- Copiile de rezervă de la #39 iau acum și dosarul `agenda`. Lista e `documente`, `config`, `sincron`, `agenda`.
+  - Se copiază doar fișierul agendei, care e deja criptat. Cheia lui rămâne doar în seif.
+  - Lista neagră e neschimbată: `*.cheie`, tokenurile și `firmware/` nu se copiază niciodată.
+- **Test QEMU `copii`:** are acum și un fișier de agendă. Copia are 9 fișiere în loc de 8, iar „pune la loc tot” aduce și agenda înapoi. Trece. Captura s-a schimbat doar la ore și a fost pusă la loc.
+- Ajutorul „Copii de rezervă” și planul `P6-TUF-60.md` spun asta.
+- **Răspunsul pentru #34 (Wi-Fi)** e notat: prima țintă e placa Intel a TUF, întâi WPA2 cu parolă, firmware-ul îl aduce Adrian. Îl aplic când ajung la codul Wi-Fi.
+
+**Urmează:** coada #62 — gestionarul de sarcini planificate (schimbările 🟡, cu „Sigur?”).
+
+## Gata — coada #61: compararea fișierelor și dosarelor, GATA (`wip/tuf-compara` commit `dc460f3`, din `wip/tuf-git`; plan `P6-TUF-63.md`)
 
 - **„Compară fișiere și dosare”** (programul `diferente`; numele `compara` rămâne comanda mică a sistemului pentru rapoarte).
   - **Două fișiere text,** una lângă alta: roșu = doar în primul, verde = doar în al doilea, galben = rând schimbat. n / p sare la diferența următoare sau precedentă.
