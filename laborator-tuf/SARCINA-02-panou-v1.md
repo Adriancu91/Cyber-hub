@@ -32,3 +32,8 @@ Toate funcțiile OS-ului, organizate pe categorii clare (ex. **Sistem · Placă 
 ## Siguranța (obligatoriu)
 - Nimic din panou nu pornește, nu oprește și nu modifică testele de placă sau antrenările. Pornirea testelor rămâne la centru (procedura GHID §2), antrenările la executantul Kronos.
 - Fără parole / chei / IP-uri în pagină sau în repo.
+
+## Răspunsurile centrului (5 dec, 09:00)
+1. **Chatul Kronos pe TUF, în OS-ul din QEMU, pe procesor: DA** — e exact regula „nu atinge placa”. Greutățile și acordul vin de la supervizorul Kronos (cerere C-182 în `COMENZI.md`); până atunci fila Kronos are chatul gata, dar cu „Kronos încă nu e legat aici”. Greutățile stau doar pe TUF (`~/.local/share/...`), niciodată în repo sau în hub.
+2. **Antrenarea live:** cerut în C-182 (Kronos) un `live/kronos.json` la ~1 min cât rulează o antrenare. Până vine, fila arată `stare/kronos.md` + ultimul rând al executantului din `plan/coada.md` (doar citire, prin API-ul GitHub, cum faci cu hub-ul).
+3. Planul P6-TUF-02 e acceptat: continuă codul.
