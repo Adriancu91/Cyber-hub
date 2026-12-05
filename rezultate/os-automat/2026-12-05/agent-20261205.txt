@@ -91,3 +91,9 @@ Calculatorul e pornit de aproximativ 10,5 minute. **Nu ruleaza nicio lucrare** (
 
 **De observat:** la fiecare tura, o scriere pe placa video (registrul 0xbb0090) primeste valoarea 1, dar la recitire arata 0, deci valoarea nu ramane. Nu reiese daca testul are un final; deocamdata pare neterminat.
 
+2026-12-05 02:46 tura 1
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de aproape 12 minute, iar reteaua merge (100 Mb/s).
+**Placa video:** testul complet s-a terminat bine, cu toti cei 17 pasi trecuti (10792 scrieri, 8192 MiB memorie video). Sistemul a blocat 11 scrieri nepermise la pasul „i8e-golden”. Jurnalul e in /usb/raport/gpu-jurnal-459.txt.
+**Memorie:** folositi aproximativ 424 MiB, liberi aproximativ 130339 MiB. Temperatura, pierderile si viteza de antrenare nu apar in date.
+**Probleme:** trimiterea rapoartelor pe GitHub (gh-trimite) a esuat (cod 1). Firul 5 a fost oprit fortat (cod -9). O scriere pe USB a durat 811 ms, mult peste media de 4 ms.
+
