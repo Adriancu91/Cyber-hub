@@ -2,12 +2,12 @@
  "sarcina": "S162",
  "rulare": "S162_proba",
  "stare": "ANTRENARE",
- "minut": 2.0,
+ "minut": 2.33,
  "minute_total": 3.0,
- "pas": 700,
- "pierdere": 4.9995,
+ "pas": 800,
+ "pierdere": 4.6661,
  "memorie_mb": 3321,
  "temperatura_c": 56,
  "sfarsit_estimat": "23:32",
- "actualizat": "2026-12-05 23:31:44"
+ "actualizat": "2026-12-05 23:32:06"
 }
