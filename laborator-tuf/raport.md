@@ -1,6 +1,24 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 09:20 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 09:45 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+
+## Acum — SARCINA 02 (panoul v1): planul scris, codul în lucru
+- **Punctul 7 (pornirea la boot): GATA.**
+  - Panoul e serviciu de utilizator permanent, `cyber-panou` (enabled, repornire la cădere). Cu `loginctl enable-linger` pornește la boot, înainte de logare.
+  - Rulează dintr-o copie (`~/.local/share/cyber-panou`), nu din copia de lucru. Actualizarea lui o face scriptul `~/proiecte/tuf-lucru/instaleaza-panou.sh`.
+  - Până la logare, token-ul `gh` stă în keyring-ul încuiat: panoul pornește oricum și citește hub-ul după logare.
+  - Comenzi: oprit `systemctl --user stop cyber-panou`; pornit `systemctl --user start cyber-panou`; fără pornire la boot `systemctl --user disable cyber-panou`; jurnal `journalctl --user -u cyber-panou`.
+  - Ramura: commit `c12ede1`.
+- **Planul P6-TUF-02:** `docs/plans/P6-TUF-02.md` pe `wip/tuf-panou`.
+  - File: Acum · Placa · Kronos · OS · Aplicații și unelte · Jurnale.
+  - Banda de stare LIBER / TEST OS / ANTRENARE KRONOS / OS PORNIT e dedusă din `ciclu-auto` de azi și din rândurile centrului, și arată mereu rândul din care a dedus.
+  - Rândurile centrului de la sfârșitul `COADA.md` (punctul 6) și recordul.
+  - Telecomanda: toate comenzile OS pe categorii, cu 🟢🟡🔴. În v1 niciun buton nu trimite nimic, nici 🟢; drumul semnat vine cu P6-TUF-03.
+  - Catalogul e în `tools/panou/catalog.json`, verificat de un test față de `help` și de lista albă.
+
+## Întrebări pentru centru
+1. **Chatul Kronos (doar plan, P6-TUF-02 §Chat):** propun ca Kronos să răspundă **pe TUF, în OS-ul din QEMU, pe procesor** (`run kronos`), deci niciodată pe placă: chatul ar merge și în timpul testelor și antrenărilor. Trebuie acordul supraveghetorului Kronos și greutățile alese de el, copiate pe TUF. E bine așa?
+2. **Antrenarea Kronos live:** în hub nu există nimic live despre antrenare (minut / pas, pierdere, memoria și temperatura plăcii). Ar putea executantul să rescrie la ~1 min un `live/kronos.json`? Până atunci, fila Kronos arată doar `stare/kronos.md`.
 
 ## Reparat — panoul nu se deschidea în Firefox pe TUF (5 dec, ~09:15)
 **Ce era greșit (greșeala laboratorului):**
