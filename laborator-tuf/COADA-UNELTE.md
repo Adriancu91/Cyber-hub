@@ -180,3 +180,10 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 | 76 | 3 jocuri simple ca probă a ferestrelor și a mouse-ului: 2048, minesweeper, șah (fără motor puternic) | O2 | de făcut |
 | 77 | Ajutor vocal — **doar plan** (folosește HDA #22 + Kronos; recunoaștere vocală de la zero e mare) | O1 | plan |
 | 78 | Panou: grafic al recordurilor de viteză în timp (din `rezultate/*/REZULTAT.md` + `placa/record.json`) | panou | de făcut |
+
+## Lot „unice” (5 dec, 20:22) — ales de Adrian din ECOSISTEM.md: U8, U9, U13
+| # | Unealtă | Din | Stare |
+|---|---|---|---|
+| 79 | **U8 · Testează orice PC în 2 minute**: pornire de pe stick, raport complet (procesor, memorie, disc, dispozitive, drivere lipsă, temperaturi); **nu scrie nimic pe discul calculatorului**; raportul pe stick și, dacă există rețea, în hub | U8 | de făcut |
+| 80 | **U9 · Stick-ul e calculatorul tău**: setări, seif, proiecte și modele Kronos pe stick; plus **mod musafir** (nu scrie nimic nicăieri). Lista neagră de la #39 rămâne valabilă | U9 | plan întâi |
+| 81 | **U13 · Kronos învață din documentele tale, acasă** — **doar plan**: antrenarea pe placă trece obligatoriu prin coada Kronos (`plan/coada.md`, proiectul cyberspace) și nu se suprapune cu testele de viteză; laboratorul scrie doar partea din OS (colectarea documentelor de pe stick, curățare, format) | U13 | plan |
