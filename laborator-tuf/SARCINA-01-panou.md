@@ -25,3 +25,4 @@ La fiecare pas: ce s-a făcut, testele, ce urmează, ce trebuie de la Adrian —
 2. **Pe workstation, OS-ul trimite direct spre TUF, în rețeaua de acasă** (conexiune pornită de OS, ca în plan; nimic nu intră în workstation). Telefonul ajunge la panou prin Tailscale-ul TUF, deci **nu e nevoie de releu HTTPS acum**. Releul doar dacă vrem panoul fără TUF pornit — se decide mai târziu. Adresa TUF stă doar în `/usb/hub/panou.conf` pe stick, nu în repo / hub.
 3. Serviciul `systemd --user` pentru panou: pregătește-l, dar **îl pornești doar după ce Adrian vede pasul 2** și spune da.
 4. Viteza: lucrezi cât de repede poți; scrie în raport la fiecare pas încheiat (centrul verifică acum la ~15 min).
+5. **08:15 — Adrian vrea lucru intens:** după panou continui singur cu `laborator-tuf/COADA-UNELTE.md`, de sus în jos, fără pauze.

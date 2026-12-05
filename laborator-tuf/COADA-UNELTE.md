@@ -1,0 +1,27 @@
+# Coada de unelte a laboratorului TUF (lucru intens, fără pauze)
+
+**Adrian, 5 dec 08:11:** „vreau să îl pui bine la lucru intens, pentru că are multe unelte de dezvoltat, ca să ajungem să avem un OS util pentru orice, să scăpăm de dependențe.” + 07:57: „Fără raft” — totul de la zero.
+
+## Cum lucrezi
+- Iei sarcinile **de sus în jos**, fără să aștepți: când una e gata (plan → cod → test în QEMU pe TUF → raport), treci singur la următoarea. Te oprești doar dacă ai o întrebare care chiar blochează; atunci o scrii în raport și **treci la următoarea sarcină independentă** cât aștepți răspunsul (centrul verifică la ~10 min).
+- Fiecare unealtă: plan scurt `cyber-universe/docs/plans/P6-TUF-NN.md` (Scop, Pași, Fișiere, Test, Riscuri, Surse), ramura proprie `wip/tuf-<nume>`, cel puțin un test automat în QEMU, README scurt al modulului, sursa de inspirație notată. Cod de la zero, fără biblioteci străine copiate, fără GPL (`cyber-universe/CLAUDE.md` §5–6). Sesiunea OS verifică și unește.
+- Nimic pe placă, nimic pe workstation. Rapoartele în `laborator-tuf/raport.md` (scurt, la fiecare unealtă încheiată), commit + push.
+- Ce rămâne neschimbat: ordinea mare a lui Adrian (cursele de viteză pe placă au întâietate; uneltele merg în paralel doar pe TUF).
+
+## Coada
+| # | Unealtă | Din | Stare |
+|---|---|---|---|
+| 1 | Panoul live (SARCINA-01, pașii 2–3) | C-179 | în lucru |
+| 2 | Coș de gunoi (ștergerea mută în coș; golirea separată) | idei #16 | de făcut |
+| 3 | Vizualizator de jurnale (pe categorii, căutare, oră; jurnalul de panică, jurnalele de placă) | idei #8 | de făcut |
+| 4 | „Despre sistem” (hardware-ul exact, versiunea OS) | idei #13 | de făcut |
+| 5 | „Repornire necesară” după `actualizeaza` | idei #2 | de făcut |
+| 6 | Revenire la versiunea anterioară (ultimele 2 OS pe stick, alegere la pornire) | idei #5 | de făcut |
+| 7 | Monitor de sistem cu grafice 60 s + oprirea unui proces | idei #6 | de făcut |
+| 8 | Files mai comod (bară de adresă, previzualizare, sortare, tab-uri) + deschidere după tipul fișierului | idei #17, #20 | de făcut |
+| 9 | Raport când o aplicație cade (legat de jurnalul de panică) | idei #19 | de făcut |
+| 10 | Lansator cu căutare | idei #11 | de făcut |
+| 11 | Setări pe panouri, cu căutare | idei #14 | de făcut |
+| 12 | Hartă a spațiului pe disc | idei #7 | de făcut |
+
+Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 discuri cu scriere, #18 seif, #15 confidențialitate) vin după, cu plan citit întâi de centru și „da”-ul lui Adrian unde schimbă comportamentul sistemului. Adrian poate reordona oricând coada.
