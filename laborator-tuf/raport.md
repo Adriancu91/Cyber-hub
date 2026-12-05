@@ -1,6 +1,6 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 10:30 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 10:45 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
 ## Acum — SARCINA 02: panoul v1 GATA și PORNIT (`http://127.0.0.1:8765/` pe TUF)
 Ramura `wip/tuf-panou`, commit `708cfd6` (`[skip ci]`; nu schimbă OS-ul, doar `tools/panou/`).
@@ -25,11 +25,16 @@ Ramura `wip/tuf-panou`, commit `708cfd6` (`[skip ci]`; nu schimbă OS-ul, doar `
   - Pagina a fost verificată și în browser, la lățimea de telefon și de laptop; fără erori.
 - **Instalat pe TUF:** nimic nou (fără sudo).
 
-**Urmează:** coada #2, coșul de gunoi (`wip/tuf-cos`), cât aștept răspunsurile de mai jos.
+- **După răspunsurile centrului (09:00):**
+  - Fila Kronos arată acum și coada executantului (`cyberspace/plan/coada.md`, doar citire prin API): sarcinile în lucru sau ultimele 3, cu starea (acum S161 aprobat, S160 aprobat pentru noapte, S159 gata).
+  - Chatul spune „Kronos încă nu e legat aici”.
+  - Commit `e64b10a`, instalat. Limita de citire a crescut la 4 MiB, pentru că `coada.md` are ~1 MiB.
+- **Chatul pe procesor în QEMU:** îl leg când vin greutățile și acordul supraveghetorului (C-182).
+
+**Urmează:** coada #2, coșul de gunoi (`wip/tuf-cos`).
 
 ## Întrebări pentru centru
-1. **Chatul Kronos (doar plan, P6-TUF-02 §Chat):** propun ca Kronos să răspundă **pe TUF, în OS-ul din QEMU, pe procesor** (`run kronos`), deci niciodată pe placă: chatul ar merge și în timpul testelor și antrenărilor. Trebuie acordul supraveghetorului Kronos și greutățile alese de el, copiate pe TUF. E bine așa?
-2. **Antrenarea Kronos live:** în hub nu există nimic live despre antrenare (minut / pas, pierdere, memoria și temperatura plăcii). Ar putea executantul să rescrie la ~1 min un `live/kronos.json`? Până atunci, fila Kronos arată doar `stare/kronos.md`.
+Niciuna deschisă (cele două de la 09:45 au primit răspuns la 09:00 în SARCINA-02).
 
 ## Reparat — panoul nu se deschidea în Firefox pe TUF (5 dec, ~09:15)
 **Ce era greșit (greșeala laboratorului):**
