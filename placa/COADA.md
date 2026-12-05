@@ -142,3 +142,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 02:25, 5 dec (centru): os-588 -lns NU (+2,71 ms). Record rămâne 42 948 (109,8 %). S159 Kronos pe placă până ~02:30.
 - 02:28, 5 dec (centru): os-590 pe stick (cmp 4/4); proba D3 lăsată ca urmatorul-test după S159 AC_t40.
 - 04:37, 5 dec (centru): os-590 D3 = nu e mai lent (Σ ×12 −0,207 ms; prezis −0,4…−1,0; 17/17 TREC). Pasul -pp (martor / q8-pp / martor peste -wqa -cst) pus ca urmatorul-test (S159 încă in_lucru în coadă; teste.txt + kernel os-590 cmp 4/4).
+- 05:47, 5 dec (centru): workstation e în Windows (fișierele lui se văd prin legătura cu calculatorul; laborator-ocupat = LIBER din 02:29, paznicul n-a mai pornit nimic după 02:31). Executantul Kronos nu mai scrie din 01:39 → S159 rămâne `in_lucru` în coadă, deci după regulă -pp rămâne `urmatorul-test.txt` (nu pornesc singur). Pornește când revine executantul sau dimineață, după decizia lui Adrian.
