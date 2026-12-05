@@ -1,8 +1,25 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 09:08 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 09:13 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #2: coșul de gunoi GATA (`wip/tuf-cos`, commit `e88c434`)
+## Acum — coada #3: vizualizatorul de jurnale GATA (`wip/tuf-jurnale`, commit `04d5db2`)
+Plan: `docs/plans/P6-TUF-05.md`. Programul nou e `/bin/jurnale` (apare și în meniul Start, ca toate din `/bin`).
+- **Ce arată:**
+  - **jurnalul sistemului**, cu ora ceasului;
+  - **rapoartele de pe stick și de pe disc** (`raport/`): rapoarte de test și jurnalele plăcii `gpu-jurnal-NNN`, care rămân după o blocare. Cele mai noi apar primele; la fișierele mari se păstrează sfârșitul.
+- **Filtre:**
+  - Nivel: toate / avertismente și erori / doar erori;
+  - Modul: net, gpu, usb...;
+  - Căutare după un cuvânt.
+  Erorile apar roșii, avertismentele portocalii.
+- **Nucleul:** o singură schimbare mică, doar citire. Programele pot cere jurnalul (`sysinfo` tip 3), cu aceleași rânduri ca `log` din shell.
+- **Teste pe TUF (QEMU):** `jurnale` trece, 15 verificări: căutarea găsește exact rândul de test, nivelurile, lista de rapoarte, un raport deschis cu 2 rânduri la „avertismente și erori” și 1 la „doar erori”, captura. Trec și `boot` și `sysapps`.
+- **Instalat pe TUF:** nimic nou.
+- **De știut:** jurnalul de panică al nucleului nu se scrie pe disc; se văd doar jurnalele plăcii scrise pe loc. Unealta #9 (raport la cădere) poate adăuga unul.
+
+**Urmează:** coada #4, „Despre sistem” (`wip/tuf-despre`).
+
+## Gata — coada #2: coșul de gunoi GATA (`wip/tuf-cos`, commit `e88c434`)
 Plan: `docs/plans/P6-TUF-04.md` (P6-TUF-03 rămâne pentru comenzile semnate ale panoului).
 - **În Files, „Sterge” (`s`) mută în coș**, imediat, fișiere și dosare întregi. Fiecare disc are coșul lui (`/usb/.cos`, `/disk/.cos`). Mutarea e o redenumire pe același disc: nu se copiază nimic, merge și la dosare mari. Coșul ține minte de unde a venit fiecare lucru.
 - **Butonul „Cos” (`b`)** deschide coșul. Fiecare rând arată „din <dosarul vechi>”.
@@ -16,8 +33,6 @@ Plan: `docs/plans/P6-TUF-04.md` (P6-TUF-03 rămâne pentru comenzile semnate ale
 - **Rămas pentru mai târziu (de hotărât de centru):**
   - Agentul și celelalte programe care șterg direct nu trec încă prin coș (ideea #16 pomenește agentul). E un pas mic, dar schimbă ce face agentul, așa că îl fac doar cu „da”.
   - Golirea automată a coșului (după vârstă sau mărime) nu există; acum golirea e doar manuală.
-
-**Urmează:** coada #3, vizualizatorul de jurnale (`wip/tuf-jurnale`).
 
 ## Gata — SARCINA 02: panoul v1 GATA și PORNIT (`http://127.0.0.1:8765/` pe TUF)
 Ramura `wip/tuf-panou`, commit `708cfd6` (`[skip ci]`; nu schimbă OS-ul, doar `tools/panou/`).
