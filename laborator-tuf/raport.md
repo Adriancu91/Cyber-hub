@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 21:11 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 21:23 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #78: graficul vitezei în panou, GATA (panou: `wip/tuf-panou-viteze` commit `961d68e`, din `wip/tuf-panou-profil`; pus pe TUF, serviciul `cyber-panou` repornit)
+## Acum — coada #79: U8 „Testează orice PC în 2 minute”, GATA (OS: `wip/tuf-test-pc` commit `5ba7385`, din `wip/tuf-jocuri`; plan `P6-TUF-80.md`)
+
+- **Comanda nouă `test-pc`.** O pornești de pe stick, pe orice calculator, și face un singur raport. Sus scrie verdictul: **BUN**, sau **ATENȚIE** cu lista problemelor (erori de memorie, disc bolnav sau care nu se citește, peste 90 °C). Apoi raportul are:
+  - **sistemul**, ca în „Despre”: modelul, procesorul, memoria, placa video, rețeaua;
+  - **procesorul:** câte procesoare au pornit și o viteză aproximativă, utilă doar pentru comparații;
+  - **memoria:** un sfert din cea liberă (cel mult 512 MiB) e scrisă și citită de două ori, iar raportul spune câte erori au fost;
+  - **fiecare disc:** sănătatea (NVMe / SMART), temperatura, viteza de citire a începutului discului (până la 3 s), partițiile și cum sunt montate;
+  - **dispozitivele:** câte sunt și **care nu au driver**;
+  - temperaturile, rețeaua și sunetul.
+- **Nu scrie nimic pe discurile calculatorului.** Fără `cyber.rw`, discurile sunt montate doar pentru citire, iar `test-pc` scrie numai raportul, pe stick, în `raport/test-pc-<data>-<nr>.txt`. Memoria testată e luată liberă și dată înapoi.
+- **Spre hub:** dacă există rețea și token, raportul pleacă singur prin `gh-trimite --rapoarte`, ca orice raport. Altfel rămâne pe stick.
+- **Cum se pornește:**
+  - **Singur la pornire:** `test-pc` e primit în lista automată a stick-ului (`auto/teste.txt`), deci nu trebuie apăsat nimic. Îl verifică și `tools/verifica-rand.py`.
+  - **Din desktop:** „Testează calculatorul” în lansator deschide terminalul cu `test-pc`.
+  - Există și o pagină de ajutor nouă.
+- **Teste:** scenariul nou `test-pc` trece în QEMU. Are toate secțiunile, verdictul BUN, discul citit cu 129 MiB/s, placa video QEMU apare corect „fără driver”, iar raportul e scris. Trec și lansator, ajutor și auto.
+- **Pe hardware nu e încercat.** Propunere pentru centru: un rând `test-pc` în lista automată, la următorul test pe workstation sau pe ThinkPad.
+
+## Gata — coada #78: graficul vitezei în panou, GATA (panou: `wip/tuf-panou-viteze` commit `961d68e`, din `wip/tuf-panou-profil`; pus pe TUF, serviciul `cyber-panou` repornit)
 
 - **Fila „Placa” are un grafic nou: „Viteza pasului în timp (simboluri/s)”.** Pe el se văd:
   - **un punct pentru fiecare rezultat** din `rezultate/<data>-…/REZULTAT.md`. Punctul e cea mai mare viteză din tabelele care au o coloană `simb/s` (sau `simboluri/s`) și una despre pas. Celelalte tabele nu se iau (de exemplu milisecundele unei probe sau produsele pe procesor);
