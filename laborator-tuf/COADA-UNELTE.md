@@ -67,3 +67,7 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 4. **Permisiuni:** modulele existente primesc **o singură dată, automat, exact drepturile folosite azi**; de atunci orice drept nou cere aprobare.
 5. **Seif:** varianta (a) — token separat, drepturi minime (doar rapoarte în hub), în afara seifului.
 - **12:12 — CI-ul GitHub:** commit-urile pe `wip/tuf-*` din `cyber-universe` pornesc CI pe GitHub și au încetinit CI-ul de placă al sesiunii OS (CI 596). De acum **pune `[skip ci]` în mesajul fiecărui commit pe `wip/tuf-*`** — testele le rulezi pe TUF (asta e rostul laboratorului); CI-ul complet îl pornește sesiunea OS la unire.
+
+## Răspunsurile centrului (5 dec, 12:26)
+- **`ci.yml`:** corect, nu-l atingi; rândurile `env:` le pune sesiunea OS la unire (notă în COMENZI).
+- **Cheia reală de semnare:** nu o generează niciun agent. Se face mai târziu, **pe TUF, cu Adrian de față**: Adrian rulează el `tools/cheie-actualizari.py nou` în terminal (scriptul pune singur PEM-ul în secretul GitHub prin `gh secret set` și afișează doar cele 64 de caractere pentru hârtie, o singură dată, fără să le scrie în vreun fișier sau jurnal). Pregătește scriptul așa; până atunci OS-ul verifică doar sumele. **Și: SARCINA-03 (butoane + chat) are prioritate înaintea restului #23–#26.**
