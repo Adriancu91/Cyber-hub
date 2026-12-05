@@ -289,3 +289,16 @@ De urmărit: placa de rețea a raportat „LAN_INIT_DONE nu a venit”, iar paș
 - **Reteaua:** conectata la 100 Mb/s, adresa 192.168.0.151. Pana acum a trimis 3.542 de pachete si a primit 5.768.
 - **Jurnal:** niciun rand nou, deci nicio eroare sau avertisment.
 
+2026-12-05 12:02 tura 1
+**Acum nu ruleaza nicio lucrare** (lista e goala). Calculatorul e pornit de aproximativ 47 de minute. Memorie: libera ~129.700 MiB, folosita ~1.065 MiB. Reteaua merge la 100 Mb/s.
+
+**Testul placii video (lantul C-54) s-a terminat:** toti cei 17 pasi au trecut, cu 5004 scrieri. Placa are 8192 MiB memorie video.
+
+**Abateri:**
+- Sistemul a **refuzat 11 scrieri** cerute in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi.
+- **Trimiterea rapoartelor pe GitHub a esuat** („gh-trimite --rapoarte” a iesit cu codul 1).
+- Firul 5 a fost **oprit fortat** (codul -9).
+- Scrierea pe stick-ul USB a avut un varf de 823 ms (media e 4 ms).
+
+Nu am primit date despre pasi de antrenare, viteza, pierderi sau temperatura.
+
