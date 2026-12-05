@@ -12,3 +12,14 @@ Pornit 12:12 (centru, `porneste-test`). Rândurile: `-pmax` / `-pmax2` / `-pmax`
 - Aceeași pierdere; 24 de lansări de atenție pe programele `_pm`, cum s-a cerut.
 
 **Verdict: OPȚIUNE** (regula: 0,3–0,8 ms → opțiune, nu implicit; decizia de a-l face implicit rămâne la Cyber-GPU / OS). Cu `-pmax2`: 44 049 simb/s = 112,6 % Windows. **Recordul pasului implicit rămâne `-pmax`: 43 720 simb/s = 111,8 %.**
+
+## A doua pornire (13:22, confirmare) — `gpu-jurnal-481/482/483.txt`
+
+| Rând | us pe pas | simb/s |
+|---|---|---|
+| `-pmax` | 70 478 | 43 586 |
+| **`-pmax2`** | **69 781** | **44 023** |
+| `-pmax` | 70 381 | 43 648 |
+
+- **−0,65 ms** față de media martorilor (prima pornire −0,68). Aceeași pierdere; 24 atenții + 24 producători pe `_pm`.
+- **Confirmat în două porniri: ~−0,66 ms, stabil.** După regulă rămâne „opțiune” (0,3–0,8); decizia implicit / nu: Cyber-GPU + OS.
