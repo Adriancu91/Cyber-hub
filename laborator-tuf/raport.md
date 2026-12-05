@@ -1,8 +1,31 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 16:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 17:00 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #50: vizualizatorul de tabele CSV, GATA (`wip/tuf-tabele` commit `5f4fa4c`, din `wip/tuf-f1`; plan `P6-TUF-52.md`)
+## Acum — coada #51: editorul de documente simplu, GATA (`wip/tuf-documente` commit `073c880`, din `wip/tuf-tabele`; plan `P6-TUF-53.md`)
+
+- **Programul nou „Documente”:** pentru scrisori și rapoarte. Un document nou se face singur în `/usb/documente/`.
+- **Butoane sus:** Titlu, Subtitlu, Text, Listă (cu puncte), 1. Listă (numerotată), Aldin, Salvează și Export text. Au și scurtături: Ctrl+T, Ctrl+B, Ctrl+S, Ctrl+E.
+- **Ce se vede pe ecran:**
+  - titlul e mare și albastru;
+  - cuvintele aldine sunt groase;
+  - listele au puncte sau numere;
+  - rândurile se rup la cuvinte.
+- **Ca într-un procesor de text:** Enter într-o listă face punctul următor; Enter pe un punct gol încheie lista.
+- **Salvare:**
+  - fișierul se salvează întâi alături, ca să nu se piardă documentul dacă discul e plin;
+  - Esc pe un document nesalvat întreabă o dată;
+  - documentul e Markdown simplu, care se poate citi și în Editor;
+  - „Export text” face alături un `.txt` curat, bun de trimis.
+- **Ce lipsește încă:** selecția de text, copierea și anularea. Sunt pașii următori pentru suita office.
+- **Teste QEMU:**
+  - `documente` (nou): un document scris din taste, cu titlu, aldine, o listă și diacritice. Fișierul salvat și textul exportat sunt exact cei așteptați. La redeschidere are 5 paragrafe și butonul „Text” merge. Esc întreabă înainte să închidă fără salvare. Captura e `tests/screens/documente.png`.
+  - Trec neschimbate `lansator` și `ajutor`.
+- **Nimic instalat** pe TUF pentru sarcina asta.
+
+**Urmează:** coada #52 — gestionarul de dispozitive: PCI, USB și drivere încărcate, doar citire.
+
+## Gata — coada #50: vizualizatorul de tabele CSV, GATA (`wip/tuf-tabele` commit `5f4fa4c`, din `wip/tuf-f1`; plan `P6-TUF-52.md`)
 
 - **Programul nou „Tabele”:** un fișier `.csv` se deschide din Fișiere, din căutare sau din lansator („tabel”, „excel”). Primul rând e capul de tabel.
 - **Sortare:** clic pe numele unei coloane sortează după ea; încă un clic sortează invers.
