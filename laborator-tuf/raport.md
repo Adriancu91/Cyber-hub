@@ -1,8 +1,24 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 11:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 12:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #28: Confidențialitate, doar afișare, GATA (`wip/tuf-confidential`, commit `082c226`)
+## Acum — coada #29: profiluri de putere (comutatorul și afișarea) GATA (`wip/tuf-putere`, commit `492a5b6`)
+Ramura e pornită din `wip/tuf-confidential`.
+- **Ce face:** Adrian alege profilul **Economic**, **Echilibrat** (implicit) sau **Performanță**:
+  - din programul nou `putere`, cu trei butoane mari și ce va face fiecare profil;
+  - din Setări → Sistem (îl găsește și căutarea „putere”, „energie”, „baterie”);
+  - din terminal: `putere economic` etc.
+  - Profilul ales apare mic în bara desktopului, lângă ceas.
+- **Nimic nu se schimbă pe calculator sau pe placă:** e doar alegerea salvată. Efectul (nuclee, lucrări grele, placa) așteaptă paza termică a centrului și un plan aprobat.
+- **Reparat pe drum:** Setări rescria fișierul de setări doar cu cheile cunoscute. Acum păstrează orice alt rând.
+- **Teste pe TUF (QEMU):** scenariul nou `putere` trece: 13 verificări.
+  - Fișierul de setări e comparat octet cu octet după schimbare din terminal, din Setări și din fereastră.
+  - Trec și `setari`, `editor`, `desktop` (bara cu eticheta), `lansator`, `log`.
+- **De știut:** meniul Start arată cel mult 28 de programe, iar acum sunt mai multe. Restul se găsesc cu „Caută” (lansatorul). Am adaptat testul `desktop`. Un meniu Start pe două coloane sau cu derulare poate fi o sarcină mică viitoare, dacă centrul vrea.
+
+**Urmează:** coada #30, căutare instantă în fișiere (index de nume, apoi conținut), pe `wip/tuf-cautare`.
+
+## Gata — coada #28: Confidențialitate, doar afișare, GATA (`wip/tuf-confidential`, commit `082c226`)
 Ramura e pornită din `wip/tuf-discuri`.
 - **Ce face:** programul nou `confidentialitate` are cinci pagini și nu schimbă nimic:
   - **Programe:** ce are voie fiecare program pornit: fișiere, internet, pornirea altor programe, ferestre, dosarele pe care le vede, secretele cerute. Cele fără limite apar cu roșu: „poate tot”.
@@ -18,7 +34,7 @@ Ramura e pornită din `wip/tuf-discuri`.
 - **De știut (risc mic, notat în plan):** pagina spune oricărui program că un fișier secret **există**, dar nu ce conține. Dacă centrul vrea, ascund și asta de programele care și-au pus limite.
 - Am citit răspunsurile lui Adrian de la 11:49 („Ok” la planurile #23–#26, cu cele 5 decizii). Le trec în planuri când încep codul lor, după #29–#30.
 
-**Urmează:** coada #29, profiluri de putere: doar comutatorul și afișarea, efectul pe placă nu. Ramura e `wip/tuf-putere`.
+**Urmează:** coada #29.
 
 ## Gata — coada #27: Discuri, doar citire, GATA (`wip/tuf-discuri`, commit `b397d0d`)
 Ramura e pornită din `wip/tuf-planuri` (lanțul întreg).
