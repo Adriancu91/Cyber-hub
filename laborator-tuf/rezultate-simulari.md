@@ -28,6 +28,16 @@ Valoarea e diferența de bpb față de martor la același număr de pași; negat
 | L5c plafonarea logiturilor (15) | −0,005 … 0 | rec. 18; ajută mai mult la vocabular mare |
 | L5d QK-norm | −0,005 … 0 | Mai ales stabilitate; câștigul apare cu lr mai mare |
 
+## Predicții pentru viteză (#92), scrise ÎNAINTE de rulări (6 dec)
+Toate se măsoară pe placa TUF (RTX 3060 Laptop, 30 SM, **3 MB L2**, nu 4 MB ca pe workstation), față de PyTorch obișnuit, pe aceeași muncă. Câștigul e de câte ori e mai rapid.
+
+| Idee | Cum se măsoară | Predicție |
+|---|---|---|
+| V1 „2 din 4” | Înmulțiri de matrici dense față de rare 2:4 (`F.linear`), forme mici (512×2048) și mari (2048×8192) | mari 1,2–1,5×; mici 0,9–1,1×. Câștigul apare doar la matrici mari |
+| V2 pas înregistrat | Pasul întreg de antrenare (înainte + înapoi + AdamW) înregistrat o dată ca graf CUDA, față de pas obișnuit | lot 32 × 512: 1,02–1,10×; lot mic (8, lățime 256): 1,3–2×. Câștigul e la pașii mici, unde lansările costă |
+| V3 un singur program | Un nucleu persistent adevărat e CUDA scris de mână (săptămâni). Se măsoară pasul intermediar: lipirea operațiilor cu `torch.compile` (implicit și `max-autotune`) | 1,1–1,3× implicit; 1,15–1,4× cu `max-autotune`. Lipirea a mai fost încercată în proiect, deci aici e doar confirmare pe TUF |
+| V4 date fierbinți în L2 | O matrice de 2 MB folosită des, cu 128 MB de alte date trecând prin cache; „persistență L2” activată din CUDA | 1,0–1,1×. L2 e mic (3 MB), deci câștigul e mic |
+
 ## Rezultate (se completează după rulări)
 | Idee | Predicție | Măsurat (medie ± zgomot) | Verdict | Cost de legare |
 |---|---|---|---|---|

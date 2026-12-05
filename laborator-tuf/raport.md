@@ -1,8 +1,20 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 23:59 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 00:00 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — planul variantei B de la #87: `std` adevărat pentru OS, doar plan (6 dec)
+## Acum — #90 / #91 rulează pe placa TUF; #92 pregătit, cu predicțiile scrise (6 dec)
+
+- **#91:** cele 18 rulări (martor + L1–L5, câte 2 semințe, ~7 min fiecare) rulează una după alta, cu paza termică.
+  - Placa stă pe la 80 °C la încărcare plină, deci face pauze scurte. Timpul de pauză nu intră în măsurătoare.
+- **#92:**
+  - Proba de viteză (`laborator-tuf/simulari/viteza.py`) e scrisă.
+  - Predicțiile pentru V1–V4 sunt în `rezultate-simulari.md`, înainte de orice rulare.
+  - Pornește după #91, ca să nu se încurce măsurătorile.
+- **Notă:** placa TUF are **3 MB de L2**, nu 4 MB cum scrie la V4.
+- **Notă:** un „megakernel” adevărat (V3) e CUDA scris de mână, de ordinul săptămânilor. Pe TUF se măsoară pasul intermediar (`torch.compile`) și se notează așa în rezultate.
+- **Instalat:** PyTorch 2.11 (CUDA 12.8) + numpy, în `~/laborator-sim/venv`, doar pentru laborator.
+
+## Gata — planul variantei B de la #87: `std` adevărat pentru OS, doar plan (6 dec)
 
 - **Planul:** `docs/plans/P6-TUF-89.md`, pe `wip/tuf-kgb` (`8baf7a0`). Fără cod, cum a cerut centrul.
 - **Pe scurt:**

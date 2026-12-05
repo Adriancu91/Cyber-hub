@@ -46,7 +46,7 @@ class HeatGuard:
                 ["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader,nounits"],
                 capture_output=True, text=True, timeout=10,
             ).stdout
-            return int(out.strip().splitlines()[0])
+            return float(out.strip().splitlines()[0])
         except Exception:
             return 0
 
