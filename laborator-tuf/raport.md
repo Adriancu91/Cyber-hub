@@ -1,8 +1,31 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 20:27 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 20:39 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #72: aplicațiile păstrează versiunea dinainte, cu revenire, GATA (`wip/tuf-aplicatii-inapoi` commit `da29232`, din `wip/tuf-kronos-intreaba`; plan `P6-TUF-73.md`)
+## Acum — coada #73: profilul utilizatorului, GATA (OS: `wip/tuf-profil` commit `7589780`, din `wip/tuf-aplicatii-inapoi`; panou: `wip/tuf-panou-profil` commit `422d4e7`, din `wip/tuf-panou-aplicatii-stare`; plan `P6-TUF-74.md`)
+
+- **Fereastra nouă „Profil”** (`/bin/profil`, deschisă și din Setări > Aspect > Profil) are:
+  - **numele** (îl scrii direct);
+  - **poza**, aleasă din `/usb/poze`, `/disk/poze`, de pe stick sau de pe disc, ori inițialele;
+  - **culoarea**, una din 6;
+  - **„Salut pe desktop”** și **„Nume în panou”**, fiecare da/nu.
+  - Poza se taie pătrat la mijloc și se păstrează mică (96 × 96, `profil.bmp` lângă setări).
+- **Desktopul** arată poza în cerc lângă „Salut, <nume>!”, sau inițialele pe culoarea aleasă dacă nu ai poză. Dacă profilul spune „nu”, nu mai salută.
+- **Panoul live:** OS-ul trimite în pulsul sesiunii live doar numele și culoarea. Panoul le arată în antet, ca un cerc cu inițiale lângă nume.
+  - Poza nu pleacă niciodată din OS.
+  - Dacă „Nume în panou” e pe „nu”, nu se trimite nimic.
+  - Am pus panoul nou pe TUF (serviciul `cyber-panou` repornit). Antetul l-am verificat cu un profil de probă; un OS real încă nu trimite profilul.
+- **Din terminal:** `profil arata | nume <text> | poza <cale>|initiale | culoare <nume> | salut da|nu | panou da|nu`.
+  - Am adăugat o pagină de ajutor cu captura ei și am refăcut `MANUAL.md`.
+- **Teste:**
+  - Scenariul nou `profil` trece. Verifică comenzile, `profil.bmp` (54 + 96·96·3 octeți) și că o poză care lipsește nu schimbă nimic. Verifică `puls.json`: întâi `"profil":{"nume":"Ana Maria","culoare":"verde"}`, apoi `null`. Desktopul apare cu poza, iar fereastra salvează cu Ctrl+S.
+  - Trec și setari, teme, desktop, prima-pornire, ajutor, f1, boot și ghpush.
+  - Panoul: 55 de teste, unul nou pentru profil.
+- **În plus:** am scos un avertisment de compilare venit din #60 (`png::inflate`, nefolosit în unele programe).
+
+**Urmează:** #74, căutarea globală.
+
+## Gata — coada #72: aplicațiile păstrează versiunea dinainte, cu revenire, GATA (`wip/tuf-aplicatii-inapoi` commit `da29232`, din `wip/tuf-kronos-intreaba`; plan `P6-TUF-73.md`)
 
 - **La actualizarea unei aplicații, versiunea veche nu se mai șterge.** Se păstrează două versiuni: cea de acum și cea dinainte.
 - **`magazin inapoi <nume>` pune la loc versiunea dinainte.** Dacă îl rulezi a doua oară, revine la cea nouă.
