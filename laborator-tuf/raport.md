@@ -1,8 +1,25 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 14:51 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 14:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #33: sincronizarea OS ↔ TUF GATA în cod (`wip/tuf-sinc`, commit `5cd638b`; are și fila Jurnale de la #35)
+## Acum — coada #36: notificările din panou GATA (`wip/tuf-panou-v3`, commit de mai sus `P6-TUF-38`, plan `P6-TUF-38.md`)
+- **Un clopoțel în antetul panoului** arată câte notificări sunt necitite. La clic se deschide lista cu ultimele 20.
+- **Pentru fiecare notificare nouă apare un mesaj scurt în colț**, care dispare după 15 s.
+- **Ce anunță:**
+  - un record nou (din `placa/record.json`);
+  - un test pe placă terminat (raportul nou, cu rândul REZULTAT);
+  - „OS-ul nu mai trimite” / „OS-ul trimite din nou”;
+  - „Laboratorul TUF nu a mai scris în raport de peste 3 ore” / „scrie din nou”.
+- **Doar în pagină:** fără e-mail, nimic nu pleacă din TUF. Adresele rămân ascunse și aici.
+- **Serverul panoului ține minte** ultimele 50 de notificări într-un fișier, deci după o repornire anunță ce s-a schimbat cât a fost oprit. La prima pornire doar notează starea, ca să nu anunțe dintr-odată tot ce era deja.
+- **Teste:** `test_panou.py` 45/45 (2 noi).
+- **Verificat în browser** pe un panou de probă: clopoțelul (4 → 0 după clic), lista și mesajele din colț.
+- Panoul de pe TUF e actualizat.
+- `wip/tuf-panou-v3` e acum la zi cu `wip/tuf-sinc`, adică are fila Jurnale, Sincronizarea și Notificările.
+
+**Urmează:** #37, istoricul Kronos păstrat pe TUF și „șterge conversația”.
+
+## Gata — coada #33: sincronizarea OS ↔ TUF GATA în cod (`wip/tuf-sinc`, commit `5cd638b`; are și fila Jurnale de la #35)
 Am pornit după răspunsurile centrului (14:39): dosarele `/usb/sincron` ↔ `~/CyberSync`, criptare ChaCha20-Poly1305 cu cheie proprie, ștergeri doar după clic 🟡.
 - **În OS** (comanda `sinc`):
   - `sinc acum` face o rundă; `sinc <minute>` repetă rundele; mai sunt `sinc opreste` și `sinc stare`.
