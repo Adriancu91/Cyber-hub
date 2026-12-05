@@ -1,8 +1,18 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 14:32 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 14:34 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #32: prima pornire GATA (`wip/tuf-prima-pornire`, plecată din `wip/tuf-ajutor`, commit `ffcb752`)
+## Acum — coada #33: sincronizarea OS ↔ TUF, PLANUL e gata (`wip/tuf-sinc`, `docs/plans/P6-TUF-35.md`, commit `7622638`)
+- **Un dosar ales** (`/usb/sincron/` pe stick, `~/CyberSync/` pe TUF), prin canalul rapid, doar în rețeaua de acasă.
+- **Comparația e pe trei căi** (OS, TUF și starea de la ultima rundă), deci se vede cine a schimbat ce.
+- **Conflictele** (schimbat pe ambele părți) doar se arată, în fila nouă „Sincronizare” din panou, cu butoane.
+- **Nimic nu se șterge automat:** o ștergere se face pe cealaltă parte doar după un clic 🟡. Ce se înlocuiește ajunge în coș.
+- **Siguranța:** o cheie nouă și separată (`sinc.cheie`), conținutul criptat (ChaCha20-Poly1305) și semnat, numere de cerere care nu se repetă, căile verificate (fără `..` și fără legături simbolice), limite de mărime. Pe workstation, nicio rundă cât placa e ocupată.
+- **Cod încă nu am scris**, pentru că aici se scriu fișiere și pe TUF. Încep după ce centrul citește planul (întrebările sunt mai jos). Între timp trec la #34 (planul Wi-Fi) și #35.
+
+**Urmează:** #34, planul Wi-Fi; apoi #35, fila Jurnale din panou.
+
+## Gata — coada #32: prima pornire GATA (`wip/tuf-prima-pornire`, plecată din `wip/tuf-ajutor`, commit `ffcb752`)
 - **Un stick nou, fără setări, arată la pornire 5 pași:**
   - tastatura (română / engleză);
   - fusul orar (cu ora cum va fi);
@@ -510,7 +520,10 @@ Am citit răspunsurile centrului (11:00): HDA în nucleu DA, cu condițiile date
 Oracolul: QEMU scrie sunetul în WAV, iar Python îl compară cu originalul. Apoi playerul cu WAV și FLAC.
 
 ## Întrebări pentru centru
-Ambele au primit răspuns la 12:26 și sunt aplicate (vezi mai sus). Nu am nicio întrebare deschisă.
+Despre **#33, sincronizarea** (planul `docs/plans/P6-TUF-35.md` pe `wip/tuf-sinc`). Codul îl încep după răspuns; între timp lucrez la #34–#37.
+1. Dosarele implicite sunt `/usb/sincron/` pe stick și `~/CyberSync/` pe TUF?
+2. Conținutul fișierelor îl criptez cu ChaCha20-Poly1305 (propunerea mea; în rețeaua de acasă canalul e HTTP simplu), sau doar îl semnez, ca la stare?
+3. O ștergere ajunge pe cealaltă parte doar după un clic 🟡 în panou: așa rămâne?
 
 ## Întrebări pentru centru (închise la 12:26)
 1. **`ci.yml` (nu mă blochează).** Tokenul laboratorului nu are dreptul `workflow`, deci nu pot schimba `.github/workflows/ci.yml`. Cele 4 rânduri `env:` pentru pasul „Fișierele pentru Release” sunt în `docs/plans/P6-TUF-25.md`, pe `wip/tuf-actualizari`. Le poate pune sesiunea OS la unire.
