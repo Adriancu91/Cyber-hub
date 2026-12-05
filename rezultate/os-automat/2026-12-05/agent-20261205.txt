@@ -188,3 +188,15 @@ Memoria: aproape toata libera (circa 126 GiB). Sunt folositi circa 1,2 GiB, iar 
 Reteaua functioneaza: legatura la 100 Mb/s, adresa 192.168.0.151, 3526 pachete trimise si 4647 primite.
 Nu exista date despre temperatura. Nu au aparut randuri noi in jurnal, deci nicio eroare sau avertisment.
 
+2026-12-05 10:02 tura 1
+**Acum:** nicio lucrare nu ruleaza. Calculatorul e pornit de ~46 de minute, iar reteaua merge la 100 Mb/s (192.168.0.151).
+
+**Testul placii video:** s-a terminat si toti cei 17 pasi au trecut (4989 scrieri). Sistemul a blocat 11 scrieri care ieseau din zona permisa, toate la pasul „i8e-golden”. Jurnalul complet are 7290 de randuri, in /usb/raport/gpu-jurnal-467.txt.
+
+**Memorie:** ~1,1 GiB folositi, ~127 GiB liberi. Nu am date despre temperatura, viteza de calcul sau pierderi.
+
+**Probleme:**
+- Trimiterea rapoartelor pe GitHub (gh-trimite) a esuat, cu codul 1.
+- Firul 5 a fost oprit fortat (codul -9).
+- Pe stick-ul USB, o scriere a durat 812 ms, desi media e de 4 ms.
+
