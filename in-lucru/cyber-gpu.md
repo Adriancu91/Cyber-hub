@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 19:13 · sarcina: C-170 G3 (b) pasul 2 (adunarea pe --pas-q8…, plan + predicții) · estimat gata: 21:00
+liber · terminat 2026-12-05 19:48 · următorul pas: coada C-157 (`--proba-gol-lansari`, `-wsf` / `-wsu` când rulează pe placă); altfel C-170 G3 (b) pasul 2c (adunarea pe restul lanțului OS: -cst/-csw, -lns, -pmax, -pp, -wsf/-wsu, -rw, cap v10); C-180 logit-urile doar cu „da”-ul lui Adrian
