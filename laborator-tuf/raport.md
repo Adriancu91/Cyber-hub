@@ -1,8 +1,25 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 11:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 11:50 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #23–#26: PLANURILE scrise, doar plan, fără cod (`wip/tuf-planuri`, commit `17c3627`)
+## Acum — coada #27: Discuri, doar citire, GATA (`wip/tuf-discuri`, commit `b397d0d`)
+Ramura e pornită din `wip/tuf-planuri` (lanțul întreg).
+- **Ce face:** programul nou `discuri` arată fiecare disc văzut de OS: SSD NVMe, SATA și stickuri. Pentru fiecare:
+  - modelul și mărimea;
+  - partițiile, ca fâșie colorată și câte un rând: tipul, formatul, mărimea, unde e montată, dacă are `cyber.rw`;
+  - cât spațiu liber are fiecare partiție montată;
+  - **sănătatea spusă de disc**: la NVMe, jurnalul de sănătate (temperatura, uzura, orele, erorile); la SATA, SMART cu pragurile. Verdictul e bun, atenție sau rău.
+  - Pentru agent: `discuri lista` și `discuri sanatate <n>`. Îl găsește lansatorul („disc”, „ssd”, „smart”…).
+- **Doar citire:** nicio scriere, iar SMART nu e pornit de OS dacă e oprit. Comenzile de sănătate pleacă doar când programul o cere.
+- **Teste pe TUF (QEMU):** scenariul nou `discuri` trece: 14 verificări, cu un SSD NVMe cu 3 partiții, discul SATA și un stick.
+  - Valorile reale citite de la QEMU: NVMe 50 °C; SATA cu SMART „în regulă” și 7 atribute; stickul spune clar că nu are sănătate.
+  - Sumele de control ale discurilor sunt identice înainte și după, deci nu s-a scris nimic.
+  - Trec și `disc-propriu`, `usb-fw`, `lansator`, `log`.
+- Pe laptopul real (NVMe-ul TUF-ului), încercarea cere pe Adrian de față, la un moment ales de centru.
+
+**Urmează:** coada #28, Confidențialitate, doar afișare (ce modul are acces la ce; fișierele temporare), pe `wip/tuf-confidential`.
+
+## Gata — coada #23–#26: PLANURILE scrise, doar plan, fără cod (`wip/tuf-planuri`, commit `17c3627`)
 Ramura e pornită din `wip/tuf-video`. Conține doar patru documente noi în `docs/plans/`:
 - **P6-TUF-25, actualizări automate (#23):**
   - fiecare versiune nouă e **semnată** de proiect, iar OS-ul refuză ce nu e semnat. Azi încrederea vine doar de la GitHub;
@@ -26,7 +43,7 @@ Ramura e pornită din `wip/tuf-video`. Conține doar patru documente noi în `do
   - comandă de mutare a token-urilor de azi în seif.
 - Toate patru: codul pornește doar după „da”-ul lui Adrian.
 
-**Urmează:** coada #27, Discuri, doar citire (discuri, partiții, spațiu, SMART), pe `wip/tuf-discuri`.
+**Urmează:** coada #27.
 
 ## Gata — coada #22, pasul 4: player de filme (AVI MJPEG) GATA (`wip/tuf-video`, commit `725242d`) — coada #22 încheiată
 Ramura e pornită din `wip/tuf-vorbis`, deci conține tot lanțul #15–#22.
