@@ -48,6 +48,19 @@
 | 29 | Profiluri de putere — doar comutatorul și afișarea (efectul pe placă NU: ține de paza termică a centrului) | idei #12 | de făcut |
 | 30 | Căutare instantă în fișiere (index de nume, apoi conținut) | idei #10 | de făcut |
 
+| 31 | Ajutor / manual în OS (comanda `ajutor <subiect>`, pagini scurte în română pentru fiecare unealtă, căutare) | O2 | de făcut |
+| 32 | Prima pornire (setup): limbă, fus orar, nume, rețea — un ecran cu pași, fără parole salvate în clar | O2 | de făcut |
+| 33 | Sincronizare fișiere OS ↔ TUF (un dosar ales, prin canalul rapid, doar în rețeaua de acasă; conflicte arătate, nimic șters automat) | O2 | de făcut (plan întâi) |
+| 34 | Wi-Fi: **doar plan** de conectare (cipul Intel din TUF / workstation, firmware descărcat de Adrian, WPA2/WPA3) | O3 | plan |
+| 35 | Fila „Jurnale” din panou: căutare, filtre, descărcare | panou | de făcut |
+| 36 | Notificări în panou (record nou, test terminat, laborator oprit) — doar în pagină, fără e-mail | panou | de făcut |
+| 37 | Kronos în panou: istoricul conversațiilor păstrat pe TUF, butonul „șterge conversația” (cu confirmare) | panou | de făcut |
+| 38 | Gestionarul de pornire: ce servicii pornesc cu OS-ul, pornit / oprit (🟡) | O2 | de făcut |
+| 39 | Copii de rezervă: un dosar ales → arhivă pe stick / pe TUF, programat, cu verificare | O2 | de făcut (plan întâi) |
+| 40 | Teste de stres pentru uneltele noi (fișiere mari, nume ciudate, disc plin) — în QEMU | calitate | de făcut |
+
+**Regula centrului:** coada are mereu cel puțin 5 sarcini „de făcut”; când scade sub 5, centrul adaugă un lot nou (verifică la ~10 min).
+
 Planurile #23–#26 le citește centrul și le duce lui Adrian; codul lor pornește doar cu „da”-ul lui.
 
 Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 discuri cu scriere, #18 seif, #15 confidențialitate) vin după, cu plan citit întâi de centru și „da”-ul lui Adrian unde schimbă comportamentul sistemului. Adrian poate reordona oricând coada.
