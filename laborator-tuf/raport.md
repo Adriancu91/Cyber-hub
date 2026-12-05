@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 23:18 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 23:35 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #88 plan foi de calcul `kgb-sheets` (5 dec)
+## Acum — #93 idei noi din recordurile publice + #90 bancul în lucru (5 dec)
+
+- **#93 e gata.** Lista e în `laborator-tuf/rezultate-simulari.md`, secțiunea „Idei noi găsite”: fiecare idee cu sursa, recordul și câștigul declarat.
+- **Cele mai promițătoare pentru noi, toate ieftine:**
+  - loturi aliniate pe documente;
+  - codificare pe perechi de octeți (hash);
+  - „smear”;
+  - poarta de atenție;
+  - cautious weight decay;
+  - fereastra de atenție care crește.
+- **Nu se aplică pe Ampere** (TUF / workstation): capul de ieșire în FP8 și FlashAttention 3.
+- **#90:**
+  - Codul bancului e în `laborator-tuf/simulari/` (scris de la zero).
+  - Datele sunt doar text local: manuale Ubuntu, biblioteca Python. Nimic descărcat.
+  - Predicțiile pentru L1–L5 sunt scrise înainte de rulări.
+- **Instalat:** `python3.12-venv`, `python3-pip` (apt). PyTorch + numpy se instalează acum într-un mediu separat, `~/laborator-sim/venv`, doar pentru laborator.
+- **Driverul NVIDIA era deja instalat.** Secure Boot e oprit, deci n-a trebuit nimic de la Adrian.
+
+## Gata — #88 plan foi de calcul `kgb-sheets` (5 dec)
 
 - **Planul:** `docs/plans/P6-TUF-88.md`, pe `wip/tuf-kgb`.
 - **Cât e de mare:** ~2 700 de rânduri de cod Adrian și **133 de cutii străine**, prin cinci biblioteci:

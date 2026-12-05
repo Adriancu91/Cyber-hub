@@ -1,0 +1,76 @@
+# Rezultatele simulărilor de pe TUF (#90–#93)
+
+## Bancul de probă (#90)
+- **Placa:** RTX 3060 Laptop, 6 GB (Ampere, ca workstation-ul). Driverul NVIDIA 620 era deja instalat. Secure Boot e oprit, deci n-a trebuit nimic de la Adrian.
+- **Unelte:** PyTorch într-un mediu separat, doar pentru laborator: `~/laborator-sim/venv`, în afara oricărui depozit Git.
+- **Modelul:** GPT mic pe octeți (fără tokenizator, deci pierderea e direct în biți pe octet, **bpb**): 6 straturi, lățime 512, 8 capete, fereastră de 512 octeți, ~19 M parametri.
+- **Rulare-martor:** AdamW, încălzire 150 de pași, apoi scădere cosinus până la 10 %; 3 000 de pași × 32 × 512 octeți.
+- **Datele:** doar text local, nimic descărcat:
+  - paginile de manual din Ubuntu (~47 MB);
+  - biblioteca Python (~10 MB);
+  - `/usr/share/doc` (~3 MB).
+
+  Sunt împărțite pe documente, iar fiecare al 20-lea document merge în **setul de validare**, folosit doar la măsurare, niciodată la antrenare. Aceleași ferestre de validare la fiecare rulare.
+- **Paza termică:** temperatura plăcii e citită la 5 s. La 80 °C rularea face pauză până la 70 °C, iar la 85 °C se oprește. QEMU-ul și panoul rămân pornite.
+- **Codul de probă:** scris de laborator de la zero (`simulari/banc.py`), cu ideile luate doar din descrierile publice.
+
+## Predicții (scrise ÎNAINTE de rulări, 5 dec)
+Valoarea e diferența de bpb față de martor la același număr de pași; negativ = mai bine. Zgomotul așteptat între două semințe e ±0,005.
+
+| Idee | Predicție | De ce |
+|---|---|---|
+| L1 WSD (constantă, scădere în ultimele 20 %) | 0 … −0,01 | La capăt e cam la fel; câștigul real e că rularea se poate prelungi fără s-o iei de la capăt |
+| L2 ghicește 2 octeți înainte (greutate 0,3) | +0,01 … 0 | La modele mici, studiile arată că ajută puțin sau strică; câștigul apare la modele mari |
+| L3 ferestre scurte întâi (128 → 256 → 512) | −0,005 … +0,005 | Pașii de început sunt mai ieftini, dar aici numărăm pași, nu timp. Câștigul ar fi în timp |
+| L4 fără duplicate și texte slabe | +0,01 … 0 | Validarea are aceeași „murdărie” ca datele brute, deci curățenia poate strica pe ea. Contează pe date mai mari |
+| L5a value embeddings | −0,01 … −0,02 | Unul dintre câștigurile mari din cursă (rec. 14) |
+| L5b legături U-net | −0,005 … −0,015 | rec. 11 (împreună cu lr dublu) |
+| L5c plafonarea logiturilor (15) | −0,005 … 0 | rec. 18; ajută mai mult la vocabular mare |
+| L5d QK-norm | −0,005 … 0 | Mai ales stabilitate; câștigul apare cu lr mai mare |
+
+## Rezultate (se completează după rulări)
+| Idee | Predicție | Măsurat (medie ± zgomot) | Verdict | Cost de legare |
+|---|---|---|---|---|
+
+## Idei noi găsite în recordurile publice (#93)
+Surse:
+- tabelul de recorduri din `KellerJordan/modded-nanogpt`, citit pe 5 dec;
+- articolul LessWrong „How the NanoGPT speedrun WR dropped by 20% in 3 months” (oct. 2025), cu estimări pe idee.
+
+Câștigurile sunt în secunde pe 8×H100. Sunt adesea legate de alte schimbări din același record, deci sunt orientative.
+
+**Pentru învățare (L), încă neîncercate în proiect:**
+
+| Idee | Ce face | Record / câștig declarat | Merită pe bancul nostru? |
+|---|---|---|---|
+| Fereastră de atenție care crește | Fereastra glisantă se lărgește în trepte | rec. 13 (~22 s); LW ~4 s | Da, cu ferestre mai mari decât 512 |
+| Loturi aliniate pe documente | Fiecare fereastră începe la începutul unui document | rec. 26; LW ~3 s | **Da, ieftin**: avem deja granițele documentelor |
+| „Smear” | Adaugă puțin din codificarea cuvântului anterior (poartă învățată) | rec. 34; LW ~1,5 s | Da, ieftin |
+| Poarta de atenție rară | Poartă sigmoid pe ieșirea fiecărui cap | rec. 28; LW ~0,5 s | Da, ieftin |
+| Scoaterea primului strat MLP (și a primei atenții) | Primul MLP aduce cel mai puțin | rec. 30 (~0,8 s), rec. 35 (~1,2 s) | Da |
+| Cap de ieșire și codificare separate („untie”) | Matrice diferite pentru intrare și ieșire | rec. 8 (~72 s) | Martorul nostru le are deja separate |
+| Codificare pe perechi de cuvinte (hash) | Un tabel suplimentar pentru perechea curentă | rec. 62 (~5,6 s) | **Da**: pe octeți ar trebui să ajute mult |
+| „Backout” | Scade din ieșire o parte dintr-un strat de mijloc | rec. 40; LW ~2 s | Opțional |
+| Partial Key Offset / Paired Head Attention | Variații ale atenției | rec. 49, rec. 58 | Opțional, după cele de mai sus |
+| Cautious Weight Decay | Scăderea greutăților doar unde are același semn cu pasul | rec. 43, 50 | Da, ieftin (merge și cu AdamW) |
+| Mărimea lotului care crește în timp | Loturi mici la început, mari la final | rec. 21, 46 | Da |
+| Rata minimă la final 0,1 în loc de 0 | Scăderea nu merge până la zero | rec. 19 | Martorul are deja 0,1 |
+
+**Pentru viteză (V), de adăugat lângă V1–V4:**
+- activări bf16 (rec. 10);
+- capul de ieșire în FP8 (rec. 19): Ampere nu are FP8, deci nu se aplică pe TUF / workstation;
+- FlashAttention 3 (rec. 29): doar Hopper, nu se aplică;
+- un nucleu care unește plafonarea cu pierderea (rec. 60);
+- pasul întreg înregistrat ca graf CUDA (rec. 92): e chiar V2, deci V2 are și sprijin public.
+
+**Deja încercate în proiect, nereluate:** Muon și variantele lui (Polar Express, NorMuon). ReLU² a venit în rec. 5.
+
+**Propunere de ordine pe banc**, după L1–L5:
+1. loturile aliniate pe documente;
+2. codificarea pe perechi;
+3. smear;
+4. poarta de atenție;
+5. cautious weight decay;
+6. fereastra care crește.
+
+Toate sunt ieftine de scris.
