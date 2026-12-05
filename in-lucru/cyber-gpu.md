@@ -1,1 +1,1 @@
-liber · terminat 2026-12-05 14:14 · următorul pas: `--proba-gol-lansari`, `-wsf` / `-wsu`, `--proba-d3h` când rulează; `-rw` și `-pmax2` închise; altfel alt punct din coada C-157 fără placă
+ocupat · început 2026-12-05 15:13 · sarcina: C-157 p.2 — os-596 al treilea rând al pornirii a doua (martor 14:18) + răspuns centrului (-pmax2 implicit?) · estimat gata: 15:50
