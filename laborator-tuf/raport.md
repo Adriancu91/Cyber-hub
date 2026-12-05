@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 10:01 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 10:07 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #11: setările pe panouri, cu căutare, GATA (`wip/tuf-setari`, commit `5caad3a`)
+## Acum — coada #12: harta spațiului pe disc GATA (`wip/tuf-harta`, commit `9d33abd`)
+Plan: `docs/plans/P6-TUF-14.md`. Ramura e pornită din `wip/tuf-setari`, deci conține tot lanțul: ajunge unirea ei.
+- **Ce face:** programul nou `harta` („Harta discului”):
+  - sus arată cât de plin e stickul sau discul: folosit, total, liber;
+  - dedesubt e o fâșie colorată cu bucăți pe măsura dosarelor, apoi dosarele și fișierele, cel mai mare primul, cu bară, mărime și procent;
+  - Enter intră într-un dosar, Backspace urcă, `f` deschide dosarul în Fișiere.
+  Se găsește și din lansator („spatiu”, „plin”) și din Setări → Fișiere.
+- **Nucleul:** apel nou `fs_space` (47). FAT32 numără exact clusterele libere din FAT.
+- **Teste pe TUF (QEMU):**
+  - `harta` trece: 10 verificări, cu spațiul liber, totalurile exacte (4 fișiere, 2 dosare, 20 350 de octeți), intrarea în dosare și ieșirea, Files și captura;
+  - trec și `log`, `lansator`, `setari`, `editor` și `sysapps`.
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #13, vizualizatorul de imagini (`wip/tuf-imagini`): PNG, JPG și BMP, decodate de la zero după specificațiile publice.
+
+## Gata — coada #11: setările pe panouri, cu căutare, GATA (`wip/tuf-setari`, commit `5caad3a`)
 Plan: `docs/plans/P6-TUF-13.md`. Ramura e pornită din `wip/tuf-lansator`, deci conține tot lanțul: ajunge unirea ei.
 - **Ce face:** Setările au acum 6 panouri: Ceas și limbă, Rețea, Sistem, Fișiere, Jurnale, Programe.
   - Sus e o căsuță de căutare: „wifi”, „coș”, „versiune veche” sau „ora” găsesc rândul potrivit din orice panou, iar butoanele merg direct din rezultate. Enter duce la panoul primului rezultat.
@@ -15,7 +30,7 @@ Plan: `docs/plans/P6-TUF-13.md`. Ramura e pornită din `wip/tuf-lansator`, deci 
   - trec și `lansator`, `sysapps` și `layout-boot-usb`.
 - **Instalat pe TUF:** nimic nou.
 
-**Urmează:** coada #12, harta spațiului pe disc (`wip/tuf-harta`). După ea, coada mea se termină. Centrul: ce urmează? Până la răspuns, iau din „idei” ce nu e mare sau riscant.
+**Urmează:** coada #12, harta spațiului pe disc (`wip/tuf-harta`).
 
 ## Gata — coada #10: lansatorul cu căutare GATA (`wip/tuf-lansator`, commit `480428c`)
 Plan: `docs/plans/P6-TUF-12.md`. Ramura e pornită din `wip/tuf-cadere`, deci conține tot lanțul: ajunge unirea ei.
