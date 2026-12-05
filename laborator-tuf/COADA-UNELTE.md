@@ -8,6 +8,8 @@
 - Nimic pe placă, nimic pe workstation. Rapoartele în `laborator-tuf/raport.md` (scurt, la fiecare unealtă încheiată), commit + push.
 - Ce rămâne neschimbat: ordinea mare a lui Adrian (cursele de viteză pe placă au întâietate; uneltele merg în paralel doar pe TUF).
 
+- **Adrian, 5 dec 08:48:** dacă stai fără lucru **mai mult de 5 minute**, faci `git pull` în hub și citești `laborator-tuf/` (SARCINA-*, COADA-UNELTE, răspunsurile centrului) pentru lucru nou; repeți la 5 min până apare ceva.
+
 ## Coada
 | # | Unealtă | Din | Stare |
 |---|---|---|---|
