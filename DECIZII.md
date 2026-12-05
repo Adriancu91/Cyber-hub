@@ -291,4 +291,4 @@ Adrian a răspuns „Da” la mesajul centrului care cerea „da / nu” la H1, 
 - 2026-12-05 20:58 · Adrian: modulul general de stocuri și facturi `kgb-business` din K.G.B. se **lasă deoparte** (nu intră în OS).
 - 2026-12-05 21:01 · Adrian: lotul de unelte e destul pentru laborator; apoi OS-ul testează și leagă tot, lucrează la ieșirea din Windows, inclusiv **antrenările Kronos în OS**, ca să se poată lucra în paralel pe procesor cât placa antrenează → C-183.
 - 2026-12-05 21:08 · Adrian: OS-ul folosește SSD-ul workstation-ului — **varianta 2**: partiție nouă (~150 GB) pe SSD-ul existent, nu SSD nou → C-184.
-- 2026-12-05 21:18 · Adrian: a pus cheia KRONOS_HUB_TOKEN pe workstation (S162 / C-182 deblocat); pentru partiția OS (C-184) SSD-ul are doar ~118 GB liberi → curățenie înainte, prin mutare pe discul SAS, cu aprobarea lui → C-185.
+- 2026-12-05 21:18 · Adrian: a pus cheia KRONOS_HUB_TOKEN pe workstation (S162 / C-182 deblocat); pentru partiția OS (C-184) SSD-ul are doar ~118 GB liberi → curățenie înainte, prin mutare pe discul SAS, cu aprobarea lui → C-185. (21:20: corectat — workstation-ul are doar SSD-ul, nu există disc SAS.)

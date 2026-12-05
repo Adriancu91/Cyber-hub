@@ -3075,9 +3075,9 @@ Motiv (Adrian 21:04): pe stick nu va fi destul loc pentru unelte, office, modele
 - 5 dec 21:10 (centru) · scris. Centrul îi dă lui Adrian pașii exacți când `pregateste-disc` e gata și workstation-ul e liber.
 - 5 dec 21:18 (centru) · **C-182 / S162: Adrian a pus cheia `KRONOS_HUB_TOKEN`** pe workstation („gata am pus cheia”) — echivalent „da S162 varianta 2”. Supraveghetor Kronos: treceți S162 din `oprit` în `aprobat`. Atenție: `setx` se vede doar în procesele pornite DUPĂ — executantul trebuie repornit (după S160, nu în timpul ei). Cheia nu se scrie nicăieri în depozite sau în jurnale.
 
-### C-185 · kronos (supraveghetor + executant) · Loc pe SSD pentru partiția OS (C-184): curățenie în `lucru/` prin MUTARE pe discul SAS (Adrian, 5 dec 21:18)
+### C-185 · kronos (supraveghetor + executant) · Loc pe SSD pentru partiția OS (C-184): curățenie în `lucru/` (fără disc SAS: workstation-ul are DOAR SSD-ul — corectat de Adrian 21:20) (Adrian, 5 dec 21:18)
 Adrian: SSD-ul are doar ~118 GB liberi; „trebuie iar curățat, apoi să facem împărțeala discului”. Ținta: ≥ 250 GB liberi pe C: (150 GB partiția OS + rezervă pentru Kronos).
 1. **Inventar (doar citire, după S160):** mărimea fiecărui dosar din `C:\Kronos\cyberspace\lucru\` (și `C:\Kronos\_arhiva`, `C:\Kronos\arhiva`, cache-urile huggingface / pip / torch din profilul utilizatorului), sortat; ce e folosit de coadă / de examen / de modelul curent (#513) și ce e vechi (rulări închise: `w2_mare_24*`, `avans_s94_mare_*`, `w2_reteta_*`, `teste_tmp*`, `conversatie_chat*` etc.).
-2. **Propunere către Adrian** în `plan/pentru_adrian.md` + raport `docs/rapoarte/`: ce se MUTĂ pe discul SAS (nu se șterge), cât se câștigă. Nimic nu se mută fără „da”-ul lui.
+2. **Propunere către Adrian** în `plan/pentru_adrian.md` + raport `docs/rapoarte/`, în trei grupe: (a) se poate șterge fără pierdere (dosare temporare de test, cache-uri care se refac); (b) rulări vechi cu modele de păstrat → MUTATE pe laptopul TUF prin rețeaua Tailscale (sau pe un disc extern, dacă Adrian are), cu sumă de control înainte de ștergerea de pe workstation; (c) rămân. Cât se câștigă la fiecare. Nimic nu se șterge sau mută fără „da”-ul lui.
 3. Neatinse: jurnalul (`lucru/jurnal`), amprentele, examenul, modelul curent și ce cere rularea următoare. După mutare: testele trec, amprentele verificate.
 - 5 dec 21:20 (centru) · scris.
