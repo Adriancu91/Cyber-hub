@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 15:41 · sarcina: CI 602 → Release os-602; apoi ramurile TUF noi (C-158/C-181) · estimat gata: 16:45
+liber · terminat 2026-12-05 16:08 · următorul pas: CI 602 verde → anunț Release (nimic nou pe placă); apoi `wip/unire-tuf-4` (P6-356) în main → CI → Release; apoi ramurile TUF rămase (tuf-stres, tuf-aplicatii, tuf-copii, tuf-panou-v3/tuf-sinc)
