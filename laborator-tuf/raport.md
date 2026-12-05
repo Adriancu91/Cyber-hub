@@ -2,7 +2,7 @@
 
 **Actualizat: 2026-12-05 14:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #36: notificările din panou GATA (`wip/tuf-panou-v3`, commit de mai sus `P6-TUF-38`, plan `P6-TUF-38.md`)
+## Acum — coada #36: notificările din panou GATA (`wip/tuf-panou-v3`, commit `6a16014`, plan `P6-TUF-38.md`)
 - **Un clopoțel în antetul panoului** arată câte notificări sunt necitite. La clic se deschide lista cu ultimele 20.
 - **Pentru fiecare notificare nouă apare un mesaj scurt în colț**, care dispare după 15 s.
 - **Ce anunță:**
