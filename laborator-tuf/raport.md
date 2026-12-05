@@ -1,8 +1,32 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 19:14 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 19:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — panoul: workstation-ul separat de OS-ul din QEMU (cererea centrului de la 18:53), GATA și pornit pe TUF (`wip/tuf-panou-calculatoare` commit `8bb1975`, din `wip/tuf-panou-export`; plan `P6-TUF-66.md`)
+## Acum — coada #64: raportul săptămânal al uneltelor, GATA și pornit pe TUF (`wip/tuf-unelte-raport` commit `c78cfc9`, din `wip/tuf-panou-calculatoare`; plan `P6-TUF-67.md`)
+
+- **Ce face:** pentru fiecare rând din `COADA-UNELTE.md` spune:
+  - dacă are plan și pe ce ramură e codul;
+  - dacă e deja în `main`;
+  - ce teste QEMU îl acoperă și dacă trec.
+- **Testele unui rând** sunt cele numite în planul lui, plus cele adăugate de commit-urile lui. Pentru rândurile panoului, testele lui (`test_panou.py`).
+- **Stările** sunt: merge / pică / făcut, netestat încă / doar plan / lipsește.
+- **În panou:** fila nouă **„Unelte (raport)”**. Are un rezumat, filtre pe stare și tabelul cu ✓ / ✗ pe fiecare test.
+- **Se reface singur duminică la 03:00.** Testele rulează într-o copie separată a depozitului, niciodată în copia mea de lucru, și durează câteva ore.
+- **Primul raport** (fără rularea tuturor testelor, ~8 s):
+  - 71 de rânduri: 62 făcute, dar netestate încă de raport; 2 doar plan (#34 Wi-Fi și #60 Git); 7 lipsesc (#64–#70, de dinainte de acest commit).
+  - 44 sunt în `main`; 20 sunt doar pe ramura lor `wip/tuf-*`.
+  - Ca probă am rulat rândurile #15 (calculator) și #56 (exportul panoului). Toate testele lor au trecut, deci apar „merge”.
+- **Teste:**
+  - `test_unelte.py`: 9 teste, făcute pe un depozit git mic cu ramuri înlănțuite.
+  - `test_panou.py`: 53 de teste, toate trec. Unul e nou: `/unelte.json` dă 404 înainte de primul raport și nu răspunde pe portul OS-ului.
+- **Văzut în navigator:** fila Unelte, cu filtrul „merg (2)”.
+- **Instalat pe TUF** (serviciu de utilizator, fără sudo):
+  - `~/.config/systemd/user/cyber-unelte.timer` și `cyber-unelte.service`, activate. Prima rulare: duminică 6 dec, la 03:00.
+  - Copia panoului din `~/.local/share/cyber-panou` e actualizată și repornită.
+
+**Urmează:** #60 (clientul Git în OS), pașii locali 1–3, după răspunsurile centrului.
+
+## Gata — panoul: workstation-ul separat de OS-ul din QEMU (cererea centrului de la 18:53), GATA și pornit pe TUF (`wip/tuf-panou-calculatoare` commit `8bb1975`, din `wip/tuf-panou-export`; plan `P6-TUF-66.md`)
 
 - **Banda de sus e acum doar despre workstation.** Deasupra titlului scrie „WORKSTATION (Dell, placa video)”.
   - Stările posibile sunt **WINDOWS · LIBER**, **WINDOWS · KRONOS**, **TEST OS PE PLACĂ** și **OS PORNIT PE WORKSTATION**.
