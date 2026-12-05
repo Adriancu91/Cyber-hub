@@ -1,8 +1,30 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 20:54 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 21:05 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #75: import / export de setări, GATA (OS: `wip/tuf-setari-mutare` commit `19859c2`, din `wip/tuf-cautare-globala`; plan `P6-TUF-76.md`)
+## Acum — coada #76: trei jocuri (2048, Mine, Șah), GATA (OS: `wip/tuf-jocuri` commit `442bb0f`, din `wip/tuf-setari-mutare`; plan `P6-TUF-77.md`)
+
+- **2048** (`/bin/joc-2048`): mutările se fac cu săgețile sau cu butoanele de sub tablă. Două piese egale se contopesc, o singură dată pe mutare. Fereastra arată scorul și cel mai bun scor al sesiunii. Jocul se termină când nu mai merge nicio mutare.
+- **Mine** (`/bin/mine`):
+  - Tabla mică are 9 × 9 cu 10 mine, cea mare 16 × 16 cu 40.
+  - Primul pătrat apăsat nu are niciodată mină, iar pătratele goale se deschid singure.
+  - Steagul se pune cu F sau cu butonul „Steag”. Serverul de ferestre trimite programelor doar butonul stâng al mouse-ului, așa că pentru steag e nevoie de buton.
+- **Șah** (`/bin/sah`):
+  - Tu joci cu albele: clic pe piesă, apoi pe pătrat (punctele arată unde poate merge), sau scrii mutarea, de exemplu „e2e4”.
+  - Toate regulile sunt respectate: rocada, en passant, promovarea, șahul, matul, patul, remiza cu doar regii.
+  - Calculatorul e slab: vede doar 2 semimutări (tastele 1/2/3 schimbă asta).
+  - Butonul Înapoi ia înapoi mutarea ta și răspunsul calculatorului.
+  - Piesele sunt desenate de mine, pixel cu pixel.
+- Fiecare joc are `--verifica`, care verifică regulile:
+  - 2048: alunecarea pieselor;
+  - Mine: numărarea minelor vecine și descoperirea;
+  - Șah: numărul de mutări legale (perft) pe 4 poziții publicate, inclusiv cele grele cu rocadă, en passant și promovări, plus găsirea matului într-o mutare.
+- Jocurile apar în lansator (scrii „joc”) și le pornește și `test-unelte`, deci la un test pe placă vedem dacă merg ferestrele lor. `test-unelte` are acum 43 de unelte, inclusiv Profilul.
+- Am adăugat pagina de ajutor „Jocuri”, cu captura tablei de șah.
+- **Teste:** cele 3 scenarii noi (`joc-2048`, `mine`, `sah`) trec. Fiecare jocul e jucat în fereastră cu tastatura și cu mouse-ul, cu o sămânță fixă, și se face o captură. Trec și lansator, cautare-globala, ajutor și test-unelte (41 din 43; pică doar cele 2 făcute să pice).
+- **Idee pentru centru (nu am făcut-o):** clicul dreapta ar putea fi trimis și el programelor. Asta e o schimbare în serverul de ferestre și ar trebui verificate toate programele care tratează clicurile.
+
+## Gata — coada #75: import / export de setări, GATA (OS: `wip/tuf-setari-mutare` commit `19859c2`, din `wip/tuf-cautare-globala`; plan `P6-TUF-76.md`)
 
 - **Setările se mută acum pe alt calculator printr-un singur fișier,** `setari-cyber.txt`, pus pe stick.
   - Fișierul are: fusul orar, tastatura, tema, mărimea textului, puterea, actualizările, blocarea, profilul **cu poza lui**, și ce e pornit la start.
