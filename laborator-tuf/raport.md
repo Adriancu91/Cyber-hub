@@ -1,8 +1,40 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 18:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 18:31 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #58: agenda și contactele, criptate prin seif, GATA (`wip/tuf-agenda` commit `802e818`, din `wip/tuf-editor-imagini`; plan `P6-TUF-60.md`)
+## Acum — coada #59: înregistrarea audio, GATA în QEMU (`wip/tuf-inregistrare` commit `8815b23`, din `wip/tuf-agenda`; plan `P6-TUF-61.md`)
+
+- **„Înregistrare audio”** înregistrează de la microfonul plăcii de sunet sau, dacă nu are, de la intrarea de linie.
+  - Salvează un fișier WAV (48 kHz, 16 biți, stereo) în `inregistrari/inregistrare-NNN.wav` pe stick, care se ascultă cu `player`.
+  - Fereastra are un buton mare Pornește / Oprește, ceasul și o bară de nivel. Esc salvează ce era în curs. Cel mult 10 minute.
+  - Din terminal: `inregistrare 5` (secunde) sau `inregistrare 5 fisier.wav`. Nu scrie peste un fișier care există.
+- **Driverul plăcii (HDA) știe acum și intrarea:**
+  - găsește singur drumul de la microfon la convertorul de intrare și pornește un flux de intrare separat de cel de redare;
+  - în QEMU, cu `hda-micro` găsește microfonul, cu `hda-duplex` intrarea de linie;
+  - `sunet` arată și intrarea.
+- **Siguranță:**
+  - doar programele sistemului pot înregistra; un modul instalat e refuzat, chiar dacă are dreptul la sunet;
+  - jurnalul scrie cine a pornit înregistrarea;
+  - o înregistrare pe care n-o mai citește nimeni se oprește singură după 2 secunde.
+- **Ajutor:** pagină nouă „Înregistrarea audio”.
+- **Teste QEMU:**
+  - `inregistrare` (nou), 15 verificări:
+    - drumul microfon → convertor;
+    - 2 secunde din terminal dau un WAV corect de 382 384 octeți, scris chiar de placă: inelul pornește umplut cu un model cunoscut, iar acesta a dispărut;
+    - fișierul temporar e șters; un fișier existent și 0 secunde sunt refuzate;
+    - fereastra înregistrează și salvează `inregistrare-001.wav`; captura e `tests/screens/inregistrare.png`;
+    - oprirea singură merge.
+  - Trec neschimbate `sunet`, `player`, `video`, `dispozitive`, `lansator`, `ajutor` și `f1`. Captura `f1` s-a schimbat doar prin pagina nouă.
+- **De știut:**
+  - în QEMU microfonul dă doar liniște, așa că nivelul e 0 %. S-au verificat drumul, ritmul și scrierea de către placă, nu un sunet real;
+  - pe laptop (codec Realtek) trebuie încercat cu centrul, pentru că microfonul intern poate cere un reglaj în plus (VRef sau câștig);
+  - pe hardware real placa pornește doar cu `sunet porneste`, ca până acum.
+- **Nimic instalat** pe TUF pentru sarcina asta.
+- **Notă despre ramuri:** commit-ul a ajuns întâi din greșeală pe `wip/tuf-agenda`, local, nu pe server. L-am mutat pe ramura lui; `wip/tuf-agenda` e la `802e818`, ca pe server.
+
+**Urmează:** coada #60 — clientul Git în OS. Întâi planul (`P6-TUF-62.md`), pe care îl citește centrul.
+
+## Gata — coada #58: agenda și contactele, criptate prin seif, GATA (`wip/tuf-agenda` commit `802e818`, din `wip/tuf-editor-imagini`; plan `P6-TUF-60.md`)
 
 - **„Agenda și contacte”** are două file:
   - Agenda: evenimente cu dată, oră dacă vrei și text;
