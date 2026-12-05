@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 14:26 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 14:32 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #31: ajutorul din OS GATA (`wip/tuf-ajutor`, plecată din `wip/tuf-actualizari`, commit `5cb7abe`)
+## Acum — coada #32: prima pornire GATA (`wip/tuf-prima-pornire`, plecată din `wip/tuf-ajutor`, commit `ffcb752`)
+- **Un stick nou, fără setări, arată la pornire 5 pași:**
+  - tastatura (română / engleză);
+  - fusul orar (cu ora cum va fi);
+  - numele (doar pentru salut);
+  - rețeaua prin cablu (adresa sau „cablul e pus?”);
+  - „Gata”, cu rezumatul.
+
+  Enter = înainte, Backspace = înapoi, Esc = mai târziu (nu se salvează nimic, iar la pornirea următoare întreabă iar).
+- **Fără parole:** pașii nu cer și nu salvează nicio parolă. Pasul de rețea spune că tokenurile și cheile merg în seif.
+- Desktopul arată „Salut, <nume>!” sub logo. Programul se poate porni oricând din Start, are pagină în Ajutor și apare în lansator.
+- Captura: `tests/screens/prima-pornire.png`.
+- **Teste QEMU TRECUTE:**
+  - `prima-pornire` (nou): Esc nu salvează nimic; pașii până la „Termină” salvează exact cele trei setări; cu setări, pașii nu mai apar;
+  - regresii: `desktop`, `terminal`, `seif`, `putere`, `drepturi-aplicatii`, `lansator`, `ajutor`.
+
+**Urmează:** #33, sincronizarea fișierelor OS ↔ TUF (întâi planul).
+
+## Gata — coada #31: ajutorul din OS GATA (`wip/tuf-ajutor`, plecată din `wip/tuf-actualizari`, commit `5cb7abe`)
 - **35 de pagini scurte, în română:** câte una pentru fiecare unealtă (Fișiere, Terminal, Editor, Seif, Drepturi, Setări, Magazin…), plus „Taste și obiceiuri”. Sunt în OS, în `/ajutor`, deci vin pe stick odată cu el.
 - **Fereastra Ajutor:** subiectele în stânga, pagina în dreapta.
   - Scrii și caută singură: „parola” găsește Seiful.
