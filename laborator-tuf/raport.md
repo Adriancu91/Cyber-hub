@@ -1,8 +1,27 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 15:14 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 15:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #40: testele de stres GATA, cu 3 reparații (`wip/tuf-stres` commit `4fa5ab5`; sincronizarea pe `wip/tuf-sinc` commit `6566f38`; plan `P6-TUF-42.md`)
+## Acum — coada #41: fila „Aplicații” GATA, pornește o aplicație și arată captura ei (`wip/tuf-aplicatii` commit `5e8f13e`, plan `P6-TUF-43.md`)
+- **Cum se folosește:**
+  - în panou, fila „Aplicații și unelte” are acum sus cardul „Pornește și arată”, cu câte un buton pentru 22 de aplicații (Setări, Fișiere, Monitor, Ceas, Editor…);
+  - la clic, OS-ul din QEMU pornește aplicația, așteaptă să se deseneze, face o captură a ecranului, închide aplicația și trimite poza în panou;
+  - poza apare lângă butoane, cu mărimea și vârsta ei.
+- **Siguranța:**
+  - merg doar aplicațiile care doar arată lucruri; nucleul are lista lui și refuză orice altceva (putere, seif, actualizări, agent, Kronos, magazin);
+  - captura e semnată cu cheia panoului, iar numele aplicației e semnat și el;
+  - panoul păstrează doar ultima poză a fiecărei aplicații, pe TUF.
+- **Teste:**
+  - scenariul QEMU nou `aplicatii` a TRECUT: Setări pornită, captura de 1280×800 primită de panou, Setări închisă, „putere” refuzat;
+  - panoul: 49/49 (3 teste noi);
+  - regresiile `panou`, `servicii` și `desktop` au TRECUT;
+  - am încercat pagina în browser: butonul, „aștept captura nouă…” și poza care apare.
+- **Panoul de pe TUF e actualizat.** Butoanele vor merge după ce ramurile se unesc și OS-ul din QEMU primește o versiune care are comanda `arata`. Până atunci, OS-ul de acum o refuză. Nu am schimbat ISO-ul serviciului.
+- **Ramura:** `wip/tuf-aplicatii` unește `wip/tuf-panou-v3` (panoul) cu `wip/tuf-stres` (linia OS-ului, care are captura de la #16), deci le conține pe amândouă.
+
+**Urmează:** #42, Kronos în OS: fereastra de chat pe desktop-ul OS-ului.
+
+## Gata — coada #40: testele de stres GATA, cu 3 reparații (`wip/tuf-stres` commit `4fa5ab5`; sincronizarea pe `wip/tuf-sinc` commit `6566f38`; plan `P6-TUF-42.md`)
 - **Scenariul QEMU nou `stres`, TRECUT:**
   - nume ciudate: spații, diacritice, 200 de caractere, emoji, punct la început, 12 dosare unul în altul, redenumire;
   - un fișier de 8 MiB scris și citit înapoi, cu SHA-256;
@@ -21,7 +40,7 @@
 - **Regresii QEMU TRECUTE:** seif, setari, servicii, prima-pornire, putere.
 - `wip/tuf-stres` pleacă din `wip/tuf-pornire`; `wip/tuf-panou-v3` e la zi cu `wip/tuf-sinc`.
 
-**Urmează:** lotul nou: #41, fila „Aplicații” din panou (pornește o aplicație 🟢 în OS-ul din QEMU și arată captura ei).
+**Urmează:** #41.
 
 ## Gata — coada #39: copii de rezervă, PLANUL e gata (`wip/tuf-copii`, `docs/plans/P6-TUF-41.md`, commit `7da5753`)
 - **Un dosar ales se copiază la ore stabilite** într-o arhivă `.tar` obișnuită (se deschide și cu 7-Zip pe Windows), pe stick (`/usb/copii/`), pe TUF (`~/CyberCopii/`, prin canalul rapid, criptat) sau pe amândouă.
