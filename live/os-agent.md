@@ -1,17 +1,13 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-05 09:45 (ceasul OS-ului) · tura 15 · fara abateri noi
+**Actualizat:** 2026-12-05 09:47 (ceasul OS-ului) · tura 16 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-05 09:36; urmatorul la abatere sau la ~10 min)
-**Ce ruleaza:** calculatorul e pornit de aproximativ 21 de minute. Nu e nicio lucrare in coada. Pe placa video s-a rulat testul de antrenare „mini”.
+## Rezumatul lui Claude (2026-12-05 09:47, acum)
+**Ce ruleaza:** nicio lucrare (lista din /usb/lucrari e goala). Calculatorul porneste placa video: pregatirea memoriei protejate (FWSEC-FRTS, WPR2) si incarcarea firmware-ului 570.144 (booter, bootloader, GSP) au reusit. Acum firmware-ul se copiaza pe bucati in placa; ultima linie e la blocul 8 si copierea pare in desfasurare.
 
-**Testul mini a trecut (verdict 1):** 10 pasi terminati, cam 3,6 ms pe pas pe placa si 4,3 ms pe pasul intreg. Viteza este de circa 17.700 simboluri pe secunda. Rezultatele sunt foarte apropiate de calculul de referinta: pierderea difera cu cel mult 0,0000001, iar greutatile cu cel mult 0,000009.
+**Cifre:** pornit de circa 32 de minute (1905 s). Memorie: libera aproximativ 126 GB, folosita aproximativ 1,2 GB. Retea: legata la 100 Mb/s, IP 192.168.0.151. Datele nu contin pasi, viteza, pierderi sau temperatura.
 
-**Abatere:** testul mare „antrenare-513” are verdict 0, deci nu a trecut sau nu s-a terminat. Pentru el a fost rezervata memoria la inceput si lotul are 6 secvente pe pas.
-
-**Memorie si retea:** memoria e aproape toata libera (~126 GiB liberi, ~1,2 GiB folositi). Reteaua e conectata la 100 Mb/s. Nu s-a scris nimic pe stick.
-
-**Lipsesc din date:** temperatura si valoarea efectiva a pierderii nu apar.
+**Abateri:** de doua ori apare „RESET_READY nu a venit; continui”: placa nu a confirmat ca e gata de resetare, iar programul a mers mai departe fara confirmare. Nu apar erori. Mai e o nota in jurnal: „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
 
 ## Abateri noi
 - niciuna
@@ -19,25 +15,25 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1779.02 s
+pornit de 1905.45 s
 $ mem
-memorie: libera 129523 MiB, folosita 1269064 KiB (heap 665977 / 895096 KiB)
+memorie: libera 129523 MiB, folosita 1269064 KiB (heap 11926 / 895096 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 2184, primite 3016
+  pachete trimise 3096, primite 3893
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000008, RDT 00000007, TDH 00000008, TDT 00000008 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000015, RDT 00000014, TDH 00000018, TDT 00000018 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1779.160] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
-[1779.200] INFO  gpu: jurnal: bar0 w 0xb830a0: 0x00100000 <- 0x00100000 => 0x00100000
-[1779.240] INFO  gpu: jurnal: bar0 w 0xb830a4: 0x00000000 <- 0x00000000 => 0x00000000
-[1779.280] INFO  gpu: jurnal: bar0 w 0xb830b0: 0x00000001 <- 0x80000001 => 0x80000001
-[1779.310] INFO  gpu: jurnal: nota: soneria canalului de lucru (I10): scriere fara recitire
+[1894.940] INFO  gpu: jurnal: pas i6-wpr2-citit: ok
+[1895.020] INFO  gpu: jurnal: pas I4: booter_load-570.144: ok
+[1895.100] INFO  gpu: jurnal: pas I4: booter_unload-570.144: ok
+[1895.180] INFO  gpu: jurnal: pas I4: bootloader-570.144: ok
+[1904.010] INFO  gpu: jurnal: pas I4: gsp-570.144: ok
 ```
