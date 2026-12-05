@@ -339,3 +339,13 @@ Nu exista cifre de pasi, viteza, pierderi sau temperatura, pentru ca nu ruleaza 
 **Pasi, viteza, pierderi, temperatura:** nu exista date, pentru ca nu ruleaza nicio lucrare.
 **Abateri:** niciuna. Jurnalul nu are randuri noi, deci nu sunt erori, avertismente sau teste neterminate.
 
+2026-12-05 12:54 tura 18 ABATERE
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de aproximativ 34 de minute si porneste placa video, pas cu pas.
+
+**Cifre:** memoria e aproape toata libera (circa 126 GiB liberi, aproximativ 1,2 GiB folositi). Reteaua merge (100 Mb/s, adresa 192.168.0.151). Nu exista date despre pasi, viteza, pierderi sau temperatura.
+
+**Placa video:** pornirea a avansat. Etapa de predare a reusit si procesorul intern al placii (GSP) e activ.
+
+**Abateri:** placa a raportat o eroare la partea de afisare (NV_ERR_INVALID_DMA_SPECIFIER, de la Display Engine). Inainte, un semnal de „gata de resetare” nu a venit, dar pornirea a continuat.
+  abatere: [2039.520] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
