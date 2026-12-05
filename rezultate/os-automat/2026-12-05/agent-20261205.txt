@@ -422,3 +422,15 @@ Nu exista date despre temperatura. Jurnalul nu are randuri noi, deci nu apar ero
 
 **Jurnalul** nu are randuri noi. Nu apar erori, avertismente sau teste neterminate.
 
+2026-12-05 14:18 tura 1
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de aproximativ 47 de minute, iar reteaua merge (100 Mb/s).
+
+**Testul placii video (GPU):** s-a terminat. Toti cei 17 pasi au trecut, cu 5004 scrieri. Jurnalul complet e in /usb/raport/gpu-jurnal-483.txt.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri care cereau acces in afara zonei permise, toate la pasul „i8e-golden”.
+- Trimiterea rapoartelor pe GitHub (gh-trimite) a esuat, cu codul 1.
+- Un proces (firul 5) a fost oprit fortat (codul -9).
+
+**Cifre:** memorie libera aproximativ 127 GiB, folosita aproximativ 1 GiB. Cea mai lenta scriere pe stick-ul USB a durat 0,8 secunde. Nu am date despre pasi de antrenare, viteza, pierderi sau temperatura.
+
