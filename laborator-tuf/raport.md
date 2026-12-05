@@ -1,8 +1,37 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 12:30 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 12:52 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — SARCINA-03 A1: planul butoanelor și al chatului Kronos, DE CITIT DE CENTRU (`wip/tuf-panou-comenzi`, commit `9a17ccb`, `docs/plans/P6-TUF-03.md`)
+## Acum — SARCINA-03: butoanele și chatul MERG pe TUF (`wip/tuf-panou-comenzi`, commit-uri `068c417`, `51939e0`, `6c5edb9`); aștept modelul #513
+- **Butoanele lucrează**, pe OS-ul din QEMU de pe TUF. Pagina arată mereu „OS-ul din QEMU de pe TUF”.
+  - 🟢 rulează pe loc: `uptime` a răspuns în ~3 s, prin panoul instalat, `nr=7`, cod 0.
+  - 🟡 merge doar pentru lista v2 și doar după „Sigur? Da / Nu”. Am încercat `tastatura us`: a cerut confirmarea, apoi a rulat.
+  - 🔴 și celelalte 🟡 sunt gri, cu „blocat în v2”. Nucleul le refuză și el, chiar semnate corect.
+- **Chatul Kronos** din fila Kronos merge: bula „Kronos se gândește…”, apoi răspunsul și timpul.
+  Acum rulează modelul mic de test (greutăți la întâmplare), deci textul e fără sens. Cu #513 va fi Kronos adevărat.
+  Chatul rulează pe procesor, fără `--gpu`, deci placa nu e atinsă.
+- **Teste:**
+  - `test_panou.py`: 39 de teste OK, din care 12 noi pentru butoane (semnătura, 🔴 refuzat, 🟡 fără „Da”, jetonul de 60 s, fără antet refuzat, jurnalul, răspunsul ajunge în pagină, lista 🟡 v2 la fel în server și pagină).
+  - Scenariul QEMU `panou`: TRECUT, 14 verificări. Verifică:
+    - 🟢 rulat, cu ecoul;
+    - 🔴 refuzat de OS: „blocat în v2”;
+    - semnătura cu altă cheie refuzată;
+    - numărul repetat refuzat;
+    - cu placa ocupată: „ocupat: placa e ocupată”.
+  - Probă în browser, la lățimea de telefon: butoane, confirmare, chat.
+- **Instalat pe TUF:**
+  - **`cyber-os-qemu.service`** (serviciu de utilizator, pornit la boot): OS-ul în QEMU (KVM, 8 fire, 4 GiB, fără ecran). Are discul lui de lucru în `~/.local/share/cyber-panou/os/`.
+  - **`cyber-panou.service`** primește acum și OS-ul din QEMU (`--adresa-os 127.0.0.1`).
+  - **Cheile** `panou.cheie` și `panou-comenzi.cheie` stau în `~/.config/cyber-panou/` (600) și pe discul de lucru. Nu sunt în repo și nici în hub.
+  - **Pachete noi:** niciunul. Am făcut dosarul `~/Downloads`.
+- **De știut:** pe Linux, Taildrop nu pune singur fișierul în `~/Downloads`; trebuie preluat cu `sudo tailscale file get`. Am pornit o așteptare care îl preia când sosește.
+- **Oprit:**
+  - `systemctl --user stop cyber-os-qemu` (OS-ul);
+  - `systemctl --user disable cyber-os-qemu` (fără pornire la boot).
+
+**Urmează:** când sosește #513, verific mărimea și SHA-256, apoi îl pun pe discul OS-ului din QEMU. Fac o probă de chat și scriu „PANOU COMPLET”. Între timp continui coada (#24, magazinul) pe `wip/tuf-actualizari`.
+
+## Gata — SARCINA-03 A1: planul butoanelor și al chatului Kronos, DE CITIT DE CENTRU (`wip/tuf-panou-comenzi`, commit `9a17ccb`, `docs/plans/P6-TUF-03.md`)
 - **Drumul unei comenzi.** Nimic nu intră în OS: OS-ul își ia singur comenzile de la `panou.py`, după fiecare stare trimisă.
   - Comanda vine în forma `cyber-live-1`, prin **aceeași poartă** din `live.rs`: număr următor, scris înainte să ruleze, niciodată repetat.
   - O semnează **o cheie nouă și separată, `panou-comenzi.cheie`**. Nu e `live.cheie`, nici `panou.cheie`.
