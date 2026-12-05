@@ -1,6 +1,6 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 15:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 11:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
 ## Acum — coada #21: PDF v1 GATA (`wip/tuf-pdf`, commit `8713abd`)
 Plan: `docs/plans/P6-TUF-23.md`, treapta v1. Ramura e pornită din `wip/tuf-ceas`, deci conține tot lanțul.
