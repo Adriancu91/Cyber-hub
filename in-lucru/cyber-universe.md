@@ -1,1 +1,1 @@
-liber · terminat 2026-12-05 02:48 · următorul pas: CI 593 verde → Release + GATA DE TEST os-593 (--pas-q8-rw + -cst implicit; martor / -rw / martor / -rw); apoi PREDĂRI noi Cyber-GPU / coada C-158
+ocupat · început 2026-12-05 03:41 · sarcina: CI 593 → Release + GATA DE TEST os-593; apoi C-158 · estimat gata: 04:40
