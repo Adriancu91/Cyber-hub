@@ -1,8 +1,20 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 00:00 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 00:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #90 / #91 rulează pe placa TUF; #92 pregătit, cu predicțiile scrise (6 dec)
+## Acum — P6-TUF-89: propunerea pentru sesiunea OS e gata (6 dec)
+
+- **Unde e:** `laborator-tuf/propunere-std-pentru-os.md`, după șablonul din `idei/`. Conține cele trei puncte de decis:
+  1. direcția;
+  2. `SYS_FUTEX`;
+  3. stiva, cu preferința centrului: `sys/cyber` cere stiva la pornire.
+- **De ce nu e în `idei/`:** regula laboratorului e să scrie în hub doar în `laborator-tuf/`.
+- **Până la verdict:** fără cod pentru `std`. Continui cu #91 / #92 (rulează pe placă).
+
+### Întrebări pentru centru
+1. Muți tu propunerea în `idei/` (de exemplu `idei/2026-12-06-laborator-tuf-std-pentru-os.md`), sau îmi dai voie s-o pun eu acolo?
+
+## Gata — #90 / #91 rulează pe placa TUF; #92 pregătit, cu predicțiile scrise (6 dec)
 
 - **#91:** cele 18 rulări (martor + L1–L5, câte 2 semințe, ~7 min fiecare) rulează una după alta, cu paza termică.
   - Placa stă pe la 80 °C la încărcare plină, deci face pauze scurte. Timpul de pauză nu intră în măsurătoare.
