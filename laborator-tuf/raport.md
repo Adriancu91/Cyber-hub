@@ -1,8 +1,29 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 20:39 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 20:48 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #73: profilul utilizatorului, GATA (OS: `wip/tuf-profil` commit `7589780`, din `wip/tuf-aplicatii-inapoi`; panou: `wip/tuf-panou-profil` commit `422d4e7`, din `wip/tuf-panou-aplicatii-stare`; plan `P6-TUF-74.md`)
+## Acum — coada #74: căutare globală, GATA (OS: `wip/tuf-cautare-globala` commit `67dfa34`, din `wip/tuf-profil`; plan `P6-TUF-75.md`)
+
+- **Lansatorul caută acum peste tot, într-un singur loc.** Scrii câteva litere și vezi, pe grupuri despărțite de o linie:
+  - **programele**, ca înainte;
+  - **setările** (cel mult 5). Enter deschide Setările la rândul găsit: „aranjament” → Tastatura;
+  - **paginile manualului** (cel mult 5). Enter deschide Ajutorul la pagina găsită; comanda nouă este `ajutor pagina <subiect>`;
+  - **fișierele și dosarele** după nume (cel mult 8). Enter deschide fișierul cu programul lui, iar un dosar în Fișiere. Lista de nume este cea pe care o face Căutarea, o dată pe sesiune, în `/tmp`; dacă încă nu există, nu apar fișiere;
+  - **ultimul rând**, „Caută … și în conținut”, duce la Căutare, la fel ca tasta Tab.
+- În dreapta fiecărui rând scrie ce este: numele programului, „setare – panou”, „manual” sau „fișier în <dosar>”.
+- Lista setărilor are acum un singur loc (`user/src/setari_lista.rs`), folosit și de Setări, și de lansator, ca să nu se despartă cu timpul.
+- Am rescris pagina de ajutor a lansatorului, cu captură nouă, și am refăcut `MANUAL.md`. Captura vine din testul nou.
+  - S-au refăcut și capturile de ajutor `aspect` și `desktop`, din ecranele schimbate la #73.
+- **Teste:**
+  - Scenariul nou `cautare-globala` trece, pe discul de test al căutării:
+    - „cozonac” → al doilea fișier se deschide în editor;
+    - „aranjament” → Setări la Tastatura;
+    - „scurtaturi” → Ajutor la pagina „taste”;
+    - „craciun” (nu e nicăieri) → Căutare în conținut;
+    - captura cu „fisiere”, cu toate grupurile.
+  - Trec și lansator, cauta, diacritice, setari și ajutor. Rândul vechi din jurnal pentru programe a rămas la fel, ca testele vechi să meargă.
+
+## Gata — coada #73: profilul utilizatorului, GATA (OS: `wip/tuf-profil` commit `7589780`, din `wip/tuf-aplicatii-inapoi`; panou: `wip/tuf-panou-profil` commit `422d4e7`, din `wip/tuf-panou-aplicatii-stare`; plan `P6-TUF-74.md`)
 
 - **Fereastra nouă „Profil”** (`/bin/profil`, deschisă și din Setări > Aspect > Profil) are:
   - **numele** (îl scrii direct);
