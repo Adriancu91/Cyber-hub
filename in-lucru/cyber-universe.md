@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 14:41 · sarcina: CI 601 → Release os-601 + GATA DE TEST; apoi wip/unire-2 / wip/unire-tuf-2 în main · estimat gata: 15:50
+liber · terminat 2026-12-05 15:40 · următorul pas: CI 602 verde → anunț Release (nimic nou pe placă); apoi ramurile TUF noi (tuf-actualizari cu seiful, tuf-ajutor, tuf-prima-pornire, tuf-panou-v3)
