@@ -97,3 +97,18 @@ Calculatorul e pornit de aproximativ 10,5 minute. **Nu ruleaza nicio lucrare** (
 **Memorie:** folositi aproximativ 424 MiB, liberi aproximativ 130339 MiB. Temperatura, pierderile si viteza de antrenare nu apar in date.
 **Probleme:** trimiterea rapoartelor pe GitHub (gh-trimite) a esuat (cod 1). Firul 5 a fost oprit fortat (cod -9). O scriere pe USB a durat 811 ms, mult peste media de 4 ms.
 
+2026-12-05 08:19 tura 1
+Calculatorul tocmai a pornit (2,7 secunde) și **nu rulează nicio lucrare**, deci nu există pași, viteză sau pierderi de raportat. Temperatura nu apare în date.
+Memoria: liberă ~130,7 GB, folosită ~35 MB.
+Rețeaua merge: 100 Mb/s, adresa 192.168.0.151, routerul răspunde.
+Au pornit discul SSD de 512 GB, stick-ul USB de 30 GB (/usb, cu scriere), mouse-ul și tastatura. Cititorul de carduri e gol, ceea ce e normal.
+De urmărit: placa de rețea a semnalat „LAN_INIT_DONE nu a venit”, dar legătura funcționează. Pașii ei de pornire sunt testați doar pe model, nu pe acest calculator. Nu există erori sau avertismente.
+Agentul și gh-ia au citit cheile de acces de pe stick (GitHub și Claude).
+
+2026-12-05 08:30 tura 6
+Calculatorul e pornit de aproximativ 11 minute (647 secunde) si acum nu ruleaza nicio lucrare.
+Memorie: aproximativ 127 GB libera si aproximativ 1 GB folosita. Zona de lucru interna (heap) e plina in proportie de aproximativ 97% (622146 din 641124 KiB).
+Reteaua merge: legatura activa la 100 Mb/s, adresa 192.168.0.151, 481 pachete trimise si 825 primite.
+Pasi, viteza, pierderi si temperatura nu apar, pentru ca nu ruleaza niciun antrenament.
+In jurnal nu e niciun rand nou, deci nu apar erori, avertismente sau teste neterminate.
+
