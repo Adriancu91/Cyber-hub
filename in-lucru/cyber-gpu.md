@@ -1,1 +1,1 @@
-liber · terminat 2026-12-05 08:02 · următorul pas: CI-ul lui ae0ea92; comparațiile de pe placă când rulează (os-593 -rw, --proba-gol-lansari, D3 / -pp, -wsf / -wsu, -pmax, apoi -pmax2); altfel o piesă nouă din profilul os-588 (plan + predicții întâi; 2b amânat cu motiv)
+ocupat · început 2026-12-05 08:12 · sarcina: C-157/C-169 — CI ae0ea92, citirea rezultatelor de pe placă (os-595 -pmax), altfel o piesă nouă din profilul os-588 (plan + predicții) · estimat gata: 10:30
