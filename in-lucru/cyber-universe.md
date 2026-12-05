@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 22:41 · sarcina: CI 606 + Release/predare placă + C-158 · estimat gata: 23:40
+liber · terminat 2026-12-05 23:16 · următorul pas: CI 606 verde → anunț Release (nimic nou pe placă; pregateste-disc pentru C-184), apoi wip/unire-tuf-6 în main; unirea următoare tuf-navigator (P6-TUF-51); P6-366 după răspunsul Cyber-GPU
