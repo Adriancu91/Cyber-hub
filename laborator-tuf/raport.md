@@ -1,8 +1,36 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 20:48 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 20:54 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #74: căutare globală, GATA (OS: `wip/tuf-cautare-globala` commit `67dfa34`, din `wip/tuf-profil`; plan `P6-TUF-75.md`)
+## Acum — coada #75: import / export de setări, GATA (OS: `wip/tuf-setari-mutare` commit `19859c2`, din `wip/tuf-cautare-globala`; plan `P6-TUF-76.md`)
+
+- **Setările se mută acum pe alt calculator printr-un singur fișier,** `setari-cyber.txt`, pus pe stick.
+  - Fișierul are: fusul orar, tastatura, tema, mărimea textului, puterea, actualizările, blocarea, profilul **cu poza lui**, și ce e pornit la start.
+  - E text simplu (`cheie = "valoare"`), cu un antet și o sumă de verificare **SHA-256** peste tot ce urmează.
+- **Secretele nu pleacă niciodată.** Cheile cu „parola”, „token”, „cheie” sau „secret” sunt lăsate afară la export și refuzate la import. Seiful rămâne pe calculatorul lui.
+- **La import, tot fișierul e refuzat și nu se schimbă nimic** dacă:
+  - antetul nu e al nostru;
+  - suma SHA-256 nu se potrivește (fișier stricat sau schimbat de mână);
+  - un rând e greșit sau o cheie apare de două ori;
+  - o valoare nu e cunoscută (de exemplu o temă care nu există, sau un fus orar în afara intervalului −12…+14);
+  - poza nu e o poză de profil.
+  - Cheile necunoscute, venite de la o versiune mai nouă, se iau, dar sunt numite.
+- **Importul contopește:** cheile din fișier le înlocuiesc pe cele de pe calculator, iar celelalte rămân. Setările vechi se păstrează ca `settings.toml.inainte-import`.
+- **Unde se folosește:**
+  - **În Setări > Fișiere:** „Exporta setarile”, apoi „Importa setarile”. Prima apăsare verifică și spune câte se schimbă; a doua („Sigur?”) le ia.
+  - **Din terminal:** `settings export [cale]`, `settings verifica <cale>` (arată ce s-ar schimba, fără să schimbe), `settings import <cale>`.
+- Am adăugat pagina de ajutor „Mutarea setarilor pe alt calculator”, cu captură, și am refăcut `MANUAL.md`.
+- **Teste:**
+  - Scenariul nou `setari-mutare` trece:
+    - exportul nu conține secretul, dar conține poza;
+    - `verifica` nu schimbă nimic;
+    - după import setările sunt contopite, secretul celuilalt calculator rămâne, copia veche există și poza e identică;
+    - un fișier schimbat de mână și un fișier străin sunt refuzate fără nicio schimbare;
+    - în fereastră merg butoanele Exporta și Importa de două ori.
+  - Trec și setari, ajutor, profil și cautare-globala.
+- **Notă:** ora din antetul fișierului e în UTC.
+
+## Gata — coada #74: căutare globală, GATA (OS: `wip/tuf-cautare-globala` commit `67dfa34`, din `wip/tuf-profil`; plan `P6-TUF-75.md`)
 
 - **Lansatorul caută acum peste tot, într-un singur loc.** Scrii câteva litere și vezi, pe grupuri despărțite de o linie:
   - **programele**, ca înainte;
