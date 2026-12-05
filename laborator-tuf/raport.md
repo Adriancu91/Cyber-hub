@@ -1,8 +1,30 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 13:35 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 14:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #19: terminalul cu tab-uri și istoric GATA (`wip/tuf-terminal2`, commit `8017e4c`)
+## Acum — coada #20: ceas, calendar și alarme GATA (`wip/tuf-ceas`, commit `32e26b9`)
+Plan: `docs/plans/P6-TUF-22.md`. Ramura e pornită din `wip/tuf-terminal2`, deci conține tot lanțul: ajunge unirea ei.
+- **Ce face:** programul nou `ceas` are un ceas mare cu data, un calendar și alarme.
+  - **Ora** e cea a calculatorului plus fusul orar din Setări, la fel ca pe bara desktopului.
+  - **Calendarul** arată luna, cu ziua de azi marcată și sărbătorile legale din România numite: Paștele ortodox, Vinerea Mare și Rusaliile sunt calculate. Săgețile schimbă luna.
+  - **Alarmele** se pun cu `a` și se păstrează în `config/alarme.txt`. La minutul lor apare un panou roșu mare; Esc îl oprește.
+  - **Ora din rețea** (tasta n) e doar citită și comparată cu ceasul de aici, cum cere coada. Ceasul nu e schimbat.
+  - Din terminal sau de către agent: `ceas acum`, `calendar 2026-12`, `paste 2027`, `alarma 07:30 text`, `alarme`, `sterge`, `retea`.
+  - Îl găsește și lansatorul („ceas”, „calendar”, „alarma”).
+- **Teste pe TUF (QEMU):** `ceas` trece: 26 de verificări.
+  - calendarele pe decembrie, aprilie și mai 2026, cu sărbătorile lor;
+  - Paștele pe 2025, 2026 și 2027 (20 aprilie, 12 aprilie, 2 mai);
+  - alarmele din terminal și ora din rețea, de la serverul de test;
+  - o alarmă pusă pe minutul curent sună în fereastră și se oprește.
+  Trec și `lansator` și `log`.
+- **De știut:**
+  - alarmele sună doar cât e deschisă fereastra Ceas. Le-ar putea suna și desktopul, dacă centrul vrea;
+  - deocamdată alarma nu face zgomot: placa de sunet nu are încă driver (coada #22).
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #21, vizualizatorul PDF: întâi planul (`docs/plans/P6-TUF-23.md`), pe care îl pun aici pentru citire.
+
+## Gata — coada #19: terminalul cu tab-uri și istoric GATA (`wip/tuf-terminal2`, commit `8017e4c`)
 Plan: `docs/plans/P6-TUF-21.md`. Ramura e pornită din `wip/tuf-editor2`, deci conține tot lanțul: ajunge unirea ei.
 - **Ce face:**
   - **tab-uri:** fiecare tab are shell-ul lui. Ctrl+T sau „+” deschide unul, Ctrl+W îl închide, Ctrl+J / Ctrl+K sau clic trec de la unul la altul. Tab-ul poartă numele ultimei comenzi;
@@ -14,8 +36,6 @@ Plan: `docs/plans/P6-TUF-21.md`. Ramura e pornită din `wip/tuf-editor2`, deci c
   - scenariul nou `terminal2` trece: 11 verificări. Două tab-uri, o comandă „de ieri” găsită cu Ctrl+R, Sus Sus, închiderea tab-urilor, toate shell-urile oprite și fișierul de istoric verificat exact;
   - trece și scenariul vechi `terminal` (taste reale).
 - **Instalat pe TUF:** nimic nou.
-
-**Urmează:** coada #20, ceas, calendar și alarme (`wip/tuf-ceas`).
 
 ## Gata — coada #18: editorul de text mai bun GATA (`wip/tuf-editor2`, commit `d615d92`)
 Plan: `docs/plans/P6-TUF-20.md`. Ramura e pornită din `wip/tuf-notite`, deci conține tot lanțul: ajunge unirea ei.
