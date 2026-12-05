@@ -1,8 +1,33 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 18:42 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 18:58 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — răspunsul centrului la #58 aplicat: agenda intră în copiile de rezervă (`wip/tuf-agenda-copii` commit `3ddcd22`, din `wip/tuf-compara`)
+## Acum — coada #62: sarcinile planificate, GATA (`wip/tuf-planificate` commit `3478850`, din `wip/tuf-agenda-copii`; plan `P6-TUF-64.md`)
+
+- **„Sarcini planificate”** e o fereastră nouă, cu lista lucrurilor care rulează singure la o oră fixă.
+  - Pentru fiecare sarcină arată când rulează, ce face, când rulează data viitoare și ce a ieșit ultima dată.
+  - **Când poate rula:** `zilnic 08:00`, o zi a săptămânii (`vineri 20:30`) sau `la 4 ore`. Ora e cea de pe bară.
+  - **Ce poate face, doar trei lucruri:**
+    - o copie de rezervă;
+    - o **amintire** pe bara desktopului (de exemplu „ia pastilele”), care stă acolo până dai clic pe ea;
+    - pornește un program al OS-ului, de exemplu agenda.
+  - **Ce nu poate face:** nu rulează comenzi oarecare și nu pornește aplicații instalate sau piesele sistemului (desktop, blocare, seif).
+- **🟡 Orice schimbare întreabă întâi „Sigur?”.** Ctrl+N face o sarcină nouă, Spațiu o pornește sau o oprește, Del o șterge. Enter = da, Esc = nu.
+- **Din terminal:** `planificate` arată lista. `planificate adauga pastile zilnic 08:00 amintire ia pastilele` și `planificate opreste|porneste|sterge <nume>` cer apoi `planificate confirma` (sau `renunta`). `planificate ruleaza <nume>` o pornește acum.
+- **Cum se poartă:**
+  - O sarcină nouă începe să numere de când e adăugată, deci nu pornește chiar atunci.
+  - Una ratată cât calculatorul era oprit rulează o singură dată, la prima ocazie.
+  - Lista e pe stick, în `config/planificate.txt`. Ce a rulat se scrie în `config/planificate.stare`.
+  - Copiile automate ale sistemului rămân în Setări > Pornire. Lista le arată, dar nu le schimbă.
+- **Verificat pe TUF, nativ:** regulile orelor (zilnic, pe zi a săptămânii, la N ore), comparate cu o căutare directă pe 2000 de momente.
+- **Teste QEMU:**
+  - `planificate` (nou), 21 de verificări: shell-ul cu „Sigur?” (nimic nu se scrie înainte de `confirma`, `porneste desktop` e refuzat), rularea la oră fixă (amintirea și `hello`, câte o singură dată), fereastra (oprește, sarcină nouă, ștergere la care renunți) și amintirea pe bara desktopului. Captura e `tests/screens/planificate.png`.
+  - Trec și `desktop`, `repornire`, `lansator`, `ajutor`, `servicii`, `copii` și `f1`. Capturile schimbate doar la oră le-am pus la loc. Captura `repornire` era veche și am păstrat-o pe cea nouă: anunțul de repornire apare ca înainte.
+- Nimic instalat.
+
+**Urmează:** coada #63 — Kronos „rezumă documentul” din editor / PDF, pe procesor. #60 (Git) așteaptă în continuare răspunsurile centrului la cele 5 întrebări; pașii 1–3, doar locali, îi încep după #63.
+
+## Gata — răspunsul centrului la #58 aplicat: agenda intră în copiile de rezervă (`wip/tuf-agenda-copii` commit `3ddcd22`, din `wip/tuf-compara`)
 
 - Copiile de rezervă de la #39 iau acum și dosarul `agenda`. Lista e `documente`, `config`, `sincron`, `agenda`.
   - Se copiază doar fișierul agendei, care e deja criptat. Cheia lui rămâne doar în seif.
