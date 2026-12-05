@@ -1,8 +1,22 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 10:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 10:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #14: arhivele .zip / .tar GATA (`wip/tuf-arhive`, commit `695747a`)
+## Acum — coada #15: calculatorul GATA (`wip/tuf-calculator`, commit `a93bc7c`)
+Plan: `docs/plans/P6-TUF-17.md`. Ramura e pornită din `wip/tuf-arhive`, deci conține tot lanțul: ajunge unirea ei.
+- **Ce face:** programul nou `calculator`, obișnuit și științific într-o singură fereastră, cu conversii de unități.
+  - Butoane pentru cifre, + − × ÷, paranteze, sin/cos/tan, ln/log, rădăcină, putere, n!, %, pi, e, `ans` (ultimul rezultat), mod, grade/radiani;
+  - se poate scrie direct de la tastatură; Enter calculează; se văd ultimele 4 calcule;
+  - conversii: „5 km in mi”, „100 c in f”, „1 gib in mb” (lungime, arie, volum, masă, temperatură, viteză, timp, date);
+  - din terminal sau de către agent: `calculator 2^10+sqrt(16)` tipărește rezultatul.
+  - Îl găsește și lansatorul („calcul”, „conversii”).
+- **Matematica e scrisă de la zero** (fără bibliotecă): comparată pe calculator cu biblioteca Rust pe 200 000 de valori, eroarea cea mai mare e de ~6e-14.
+- **Teste pe TUF (QEMU):** `calculator` trece: 21 de verificări (14 calcule din terminal, din care 3 erori cerute, apoi fereastra cu tastele și captura). Trec și `lansator` și `log`.
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #16, captura de ecran (`wip/tuf-captura`).
+
+## Gata — coada #14: arhivele .zip / .tar GATA (`wip/tuf-arhive`, commit `695747a`)
 Plan: `docs/plans/P6-TUF-16.md`. Ramura e pornită din `wip/tuf-imagini`, deci conține tot lanțul: ajunge unirea ei.
 - **Ce face:** programul nou `arhive` deschide și face ZIP, TAR și TAR.GZ.
   - Din terminal sau de către agent: `arhive lista`, `arhive scoate`, `arhive fa`.
@@ -18,7 +32,6 @@ Plan: `docs/plans/P6-TUF-16.md`. Ramura e pornită din `wip/tuf-imagini`, deci c
 - **În plus:** alocatorul pentru date mari (`heap_mare!`) e acum în bibliotecă și îl folosesc și imaginile.
 - **Instalat pe TUF:** nimic nou.
 
-**Urmează:** coada #15, calculatorul (`wip/tuf-calculator`).
 
 ## Gata — coada #13: vizualizatorul de imagini GATA (`wip/tuf-imagini`, commit `b83a1c5`)
 Plan: `docs/plans/P6-TUF-15.md`. Ramura e pornită din `wip/tuf-harta`, deci conține tot lanțul: ajunge unirea ei.
