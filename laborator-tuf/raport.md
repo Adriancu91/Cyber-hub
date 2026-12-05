@@ -1,8 +1,34 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 18:05 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 18:12 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #56: exportul comenzilor și al notificărilor din panou, GATA (`wip/tuf-panou-export` commit `163f667`, din `wip/tuf-sanatate`, cea cu panoul; plan `P6-TUF-58.md`)
+## Acum — coada #57: editorul de imagini, GATA (`wip/tuf-editor-imagini` commit `ada9c14`, din `wip/tuf-prezentare`; plan `P6-TUF-59.md`)
+
+- **„Editor de imagini”** (programul `foto`) deschide o poză PNG, JPEG sau BMP și o salvează modificată ca PNG nou, lângă ea (`nume-editat.png`). Originalul nu e atins niciodată.
+- **Ce face:**
+  - rotire un sfert la dreapta sau la stânga, în oglindă, răsturnată;
+  - decupare: un cadru galben, restul pozei se întunecă; săgețile mută colțul, Tab sau un clic trece la celălalt colț, Enter taie;
+  - mărime de la 5 % la 400 %. La micșorare face media punctelor, la mărire o trecere lină (biliniară);
+  - mai multă sau mai puțină lumină, alb-negru (gri);
+  - anulare a ultimilor 4 pași (u sau Ctrl+Z), salvare (s sau Ctrl+S);
+  - Esc închide; dacă ceva nu e salvat, întreabă o dată și închide la al doilea Esc.
+- **Se pornește:** din lansator, din Imagini cu tasta `e` (poza deschisă) sau din terminal.
+- **Fără fereastră, pentru terminal și agent:** `foto <poza> -o <iesire.png> <pași>`, de exemplu `marime 50% dreapta lumina 20 decupeaza 0 0 100 80 gri`. Un fișier care există nu se scrie peste.
+- **Ajutor:** pagină nouă „Editorul de imagini”, plus un rând în pagina Imagini.
+- **Teste QEMU:**
+  - `foto` (nou), 28 de verificări:
+    - pașii fără fereastră, cu sumele de control ale pozei după fiecare pas. Le-am verificat separat pe TUF cu alt program (Python), cu același rezultat;
+    - PNG-ul scris se deschide din nou, identic;
+    - refuzuri: fișier existent, decupare în afara pozei, pas necunoscut;
+    - în fereastră: rotire, cadrul de decupare, tăiere, mărime 80 %, anulare, gri, salvare cu Ctrl+S, Esc de două ori.
+    - Captura e `tests/screens/foto.png`, cu cadrul de decupare.
+  - Trec neschimbate `imagini`, `lansator`, `ajutor` și `f1`. Captura `f1` s-a schimbat doar prin pagina nouă din listă.
+- **De știut:** salvează doar PNG (fără pierderi), nu JPEG.
+- **Nimic instalat** pe TUF pentru sarcina asta.
+
+**Urmează:** coada #58 — agenda și contactele (local, pe stick, criptate prin seif).
+
+## Gata — coada #56: exportul comenzilor și al notificărilor din panou, GATA (`wip/tuf-panou-export` commit `163f667`, din `wip/tuf-sanatate`, cea cu panoul; plan `P6-TUF-58.md`)
 
 - **Din panou se poate păstra un fișier text** cu ce s-a apăsat (jurnalul butoanelor) și cu ce a anunțat panoul (notificările), cele vechi primele, fără adrese.
   - În clopoțel: „Descarcă toate notificările (fișier text)”.
