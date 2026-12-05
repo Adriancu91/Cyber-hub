@@ -476,3 +476,13 @@ Lipsesc din date pasii, viteza, pierderile si temperatura. Jurnalul nu are randu
 **Retea:** conectata la 100 Mb/s, adresa 192.168.0.151, 3625 pachete trimise si 5587 primite.
 **Abateri:** nicio eroare si niciun avertisment. Semnalul catre canalul de lucru al placii video se citeste inapoi ca 0, dar jurnalul spune ca asa e normal. Au fost doua mici opriri in bucla, de 0,85 s si 0,34 s.
 
+2026-12-05 16:23 tura 1
+**Acum:** nicio lucrare nu ruleaza. Calculatorul e pornit de vreo 43 de minute, cu memorie libera aproape 127 GiB (folosit circa 1 GiB). Reteaua merge la 100 Mb/s. Temperatura nu apare in date.
+
+**Placa video (testul C-54):** toti cei 17 pasi au trecut, cu 5004 scrieri. Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Jurnalul complet e in /usb/raport/gpu-jurnal-487.txt.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat cu codul 1, deci rapoartele probabil nu au ajuns.
+- Firul 5 a fost oprit fortat (codul -9).
+- Pe stick-ul USB, cea mai lenta scriere a durat 812 ms, desi media e de 4 ms.
+
