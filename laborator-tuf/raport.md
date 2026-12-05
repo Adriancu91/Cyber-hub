@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 16:01 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 16:07 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #42: Kronos în fereastră pe desktopul OS-ului GATA (`wip/tuf-kronos-os` commit `1859f80`, plan `P6-TUF-44.md`)
+## Acum — coada #43: editorul cu lista dosarului și coș la suprascriere GATA (`wip/tuf-editor` commit `c88bf23`, din `wip/tuf-kronos-os`; plan `P6-TUF-45.md`)
+
+- **Deschide (Ctrl+O) și Salvează ca** arată acum lista dosarului: întâi dosarele, apoi fișierele, iar `..` urcă un nivel.
+- **Alegerea fișierului:**
+  - butoanele Stick / Disc sau tasta Tab schimbă locul; un stick lipsă scrie „(nu e pus)”;
+  - Sus/Jos sau clic aleg un rând; la Deschide, începutul numelui scris alege singur rândul;
+  - Enter intră în dosar sau deschide fișierul;
+  - un `/` scris primul înlocuiește toată calea, ca înainte.
+- **Coșul:** când salvezi peste un fișier, varianta lui de dinainte merge în `.cos/editor/<dată-oră>/…` pe stick sau pe disc.
+  - Se întâmplă o singură dată pentru fiecare fișier deschis, ca salvările repetate să nu umple coșul.
+  - Dacă mutarea în coș nu merge, fișierul nu se înlocuiește deloc.
+- **Salvează ca peste alt fișier care există** cere Enter a doua oară. Conținutul vechi al acelui fișier merge tot în coș.
+- **Teste QEMU:**
+  - `editor-fisiere` (nou): două salvări peste a.txt lasă o singură variantă în coș, cea veche. Deschide navighează prin listă până la scrisori/c.txt. Salvează ca peste b.txt cere confirmare, iar b vechi ajunge în coș. Captura: `tests/screens/editor-fisiere.png`.
+  - Trec neschimbate `editor`, `editor2` și `ajutor`.
+
+**Urmează:** coada #44 — monitorul: istoricul temperaturilor și al memoriei pe 24 h, salvat pe disc.
+
+## Gata — coada #42: Kronos în fereastră pe desktopul OS-ului GATA (`wip/tuf-kronos-os` commit `1859f80`, plan `P6-TUF-44.md`)
 
 - **Ce face:** `kronos --fereastra` deschide o fereastră „Kronos” pe desktop, pe procesor. Întrebarea se scrie jos, cu Enter. Răspunsul apare în bule: întrebarea în dreapta, răspunsul în stânga, cele noi jos.
 - Modelul se încarcă o singură dată. Fereastra apare imediat, cu „Se încarcă modelul...”.
