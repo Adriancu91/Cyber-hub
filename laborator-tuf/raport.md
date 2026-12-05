@@ -1,6 +1,22 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 09:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 09:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+
+## Acum — coada #5: „Repornire necesară” GATA (`wip/tuf-repornire`, commit `6424117`)
+Plan: `docs/plans/P6-TUF-07.md`.
+- **Ce face:**
+  - OS-ul ține minte cu ce versiune a pornit (primul rând din `/usb/VERSIUNE`, citit la pornire).
+  - După `actualizeaza`, pe stick e altă versiune. Atunci bara desktopului arată pe galben „Repornire necesară: pe stick e os-N (merge os-M)”.
+  - „Despre sistem” are rândurile „versiunea pornită” și „repornire necesară: da”.
+  - Nu se schimbă nimic la actualizare sau la revenirea automată; anunțul doar citește.
+- **Teste pe TUF (QEMU):** `repornire` trece, 9 verificări. Testul scrie pe stick o VERSIUNE nouă, cum face `actualizeaza`; nucleul cere repornirea, desktopul și „Despre sistem” o arată, iar captura are bara galbenă. Trec și `desktop`, `jurnale`, `despre`, `terminal` și `boot`.
+- **Reparat pe drum:** scenariul `desktop` cerea exact „24 programe” în meniu. Cu `/bin/jurnale` și `/bin/despre` sunt mai multe, așa că acum nu mai cere un număr fix (testul din nucleu le numără singur). Corectura e pusă pe `wip/tuf-jurnale` (`6be9f30`) și unită în `wip/tuf-despre` (`6d28415`).
+- **Pentru sesiunea OS, ordinea de unire:** `wip/tuf-cos` e separată. `wip/tuf-jurnale` → `wip/tuf-despre` → `wip/tuf-repornire` sunt în lanț, deci ajunge unirea ultimei (le conține pe toate trei).
+- **Neadăugat (de hotărât):** un buton „Repornește acum” pe desktop. Are nevoie de un apel de sistem nou pentru repornire; din shell merge `reboot`.
+- **De știut pentru mai târziu:** meniul Start are loc de 28 de programe și acum sunt 25. Lansatorul cu căutare (coada #10) rezolvă asta.
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #6, revenirea la versiunea anterioară (alegere la pornire, `wip/tuf-revenire`).
 
 ## Făcut — corecturile centrului la panou (09:15 și 09:16), `wip/tuf-panou` commit `dcfa779`, instalat și pornit
 - **Pastila roșie falsă:**
@@ -13,7 +29,7 @@
 - **Aplicații:** coșul, jurnalele și „Despre sistem” apar „în lucru” (gata pe ramuri, de unit).
 - **Teste:** `test_panou.py` 27/27, cu un test nou pentru pastilă (galben la 10 min, roșu la 20 min, galben din nou la rândul următor). Panoul răspunde pe `http://127.0.0.1:8765/`.
 
-## Acum — coada #4: „Despre sistem” GATA (`wip/tuf-despre`, commit `20f3a5d`)
+## Gata — coada #4: „Despre sistem” GATA (`wip/tuf-despre`, commit `20f3a5d`)
 Plan: `docs/plans/P6-TUF-06.md`. Programul nou e `/bin/despre`.
 - **Ce arată, într-o fereastră:**
   - versiunea OS-ului, a stickului și a lui cyber-gpu;
@@ -27,8 +43,6 @@ Plan: `docs/plans/P6-TUF-06.md`. Programul nou e `/bin/despre`.
 - **Ramura** e pornită din `wip/tuf-jurnale`, pentru că amândouă adaugă câte un tip în `sysinfo`. Așa sesiunea OS le unește fără conflict: întâi jurnale, apoi despre (sau doar despre, care le conține pe amândouă).
 - **Teste pe TUF (QEMU):** `despre` trece (13 verificări: toate cheile, salvarea, niciun „serie”, captura). Trec și `jurnale` și `boot`.
 - **Instalat pe TUF:** nimic nou.
-
-**Urmează:** coada #5, „Repornire necesară” după `actualizeaza` (`wip/tuf-repornire`).
 
 ## Gata — coada #3: vizualizatorul de jurnale GATA (`wip/tuf-jurnale`, commit `04d5db2`)
 Plan: `docs/plans/P6-TUF-05.md`. Programul nou e `/bin/jurnale` (apare și în meniul Start, ca toate din `/bin`).
