@@ -1,8 +1,40 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 17:38 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 17:51 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #53: setările de rețea, GATA (`wip/tuf-retea-setari` commit `585171c`, din `wip/tuf-dispozitive`; plan `P6-TUF-55.md`)
+## Acum — coada #54: ecranul de blocare, GATA (`wip/tuf-blocare` commit `a1d1b1e`, din `wip/tuf-retea-setari`; plan `P6-TUF-56.md`)
+
+- **„Blochează ecranul”** se pornește din lansator, din meniul Start sau din terminal (`blocare`).
+  - Ascunde toate ferestrele; programele deschise merg mai departe.
+  - Pe ecran rămân doar numele sistemului, ora și câmpul de parolă, cu steluțe.
+- **Se deblochează doar cu parola seifului (#26).**
+  - La blocare seiful se închide, iar parola bună deschide din nou și ecranul, și seiful.
+  - Parola o verifică nucleul. Niciun program nu poate debloca ecranul printr-un apel; doar tastatura de pe ecranul blocat.
+  - Fără seif ecranul nu se blochează, pentru că nu ar avea cu ce să se deblocheze. Apare o fereastră care spune cum se face un seif.
+- **După 3 parole greșite** trebuie așteptat 30 de secunde, apoi tot mai mult.
+- **Cât e blocat:**
+  - tastele și clicurile nu ajung la ferestre;
+  - pozele de ecran (captura, canalul live) văd doar ecranul blocat.
+- **Blocare automată:** Setări > Sistem > „Blocare automată”: oprit, 5, 10, 15, 30 sau 60 de minute fără tastă și fără mouse. Merge și în terminal: `blocare dupa <minute>`. Alegerea se păstrează la pornire.
+- **Ajutor:** pagină nouă „Blocarea ecranului”.
+- **Reparat pe drum:** în Setări, „Navigator web” deschidea navigatorul vechi din terminal; acum deschide fereastra nouă de la #49.
+- **Teste QEMU:**
+  - `blocare` (nou):
+    - fără seif nu se blochează;
+    - cu seif se blochează, seiful se închide și captura unei ferestre e refuzată;
+    - parola greșită lasă ecranul blocat, cea bună îl deblochează și deschide seiful;
+    - se blochează singur după 2 s fără folosire (timp scurtat doar pentru test);
+    - după 3 parole greșite nici cea bună nu merge până trec 30 s.
+    - Captura e `tests/screens/blocare.png`.
+  - Trec neschimbate `setari`, `seif`, `lansator`, `ajutor` și `f1`. Capturile `ajutor` și `f1` s-au schimbat doar prin pagina nouă din listă.
+- **De știut:**
+  - dacă uiți parola, ecranul rămâne blocat; repornirea îl deblochează, dar seiful rămâne închis;
+  - ora de pe ecranul blocat folosește fusul orar din momentul blocării.
+- **Nimic instalat** pe TUF pentru sarcina asta.
+
+**Urmează:** coada #55 — prezentarea de imagini (slideshow dintr-un dosar, pe tot ecranul).
+
+## Gata — coada #53: setările de rețea, GATA (`wip/tuf-retea-setari` commit `585171c`, din `wip/tuf-dispozitive`; plan `P6-TUF-55.md`)
 
 - **Fereastra „Rețea” are acum și setări:**
   - „DHCP automat” (adresa vine de la router) sau „Adresă fixă”, cu Adresă, Mască, Rută și DNS;
