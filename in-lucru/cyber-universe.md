@@ -1,1 +1,1 @@
-liber · terminat 2026-12-05 23:16 · următorul pas: CI 606 verde → anunț Release (nimic nou pe placă; pregateste-disc pentru C-184), apoi wip/unire-tuf-6 în main; unirea următoare tuf-navigator (P6-TUF-51); P6-366 după răspunsul Cyber-GPU
+ocupat · început 2026-12-05 23:43 · sarcina: CI 606 → Release / unire wip/unire-tuf-6 / P6-366 · estimat gata: 00:50
