@@ -202,4 +202,4 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 | 86 | Module mici portate: `kgb-calc`, `kgb-notes`, `kgb-planner`, `kgb-contracts`, `kgb-vault`, cu testele lor în QEMU; legate de calculator #15, notițe #17, agendă #58 | office | după #85 |
 | 87 | Documente: `kgb-write`, `kgb-docs`, `kgb-pdf`, `kgb-extract` (zip / quick-xml / lopdf / hayro) | office | după #86 |
 | 88 | **Plan**: foi de calcul `kgb-sheets` (formule, import / export `.xlsx` / `.csv`) | office | plan |
-**Interzis în acest lot:** orice din Suran (`suite/src/erp/`, `app/cos/` din K.G.B., fișiere cu DEEE / SIATD / EWC / borderou); interfața Tauri / WebView; `kgb-net`; copierea codului privat COS în hub.
+**Interzis în acest lot:** orice din Suran (`suite/src/erp/`, `app/cos/` din K.G.B., fișiere cu DEEE / SIATD / EWC / borderou); interfața Tauri / WebView; `kgb-net`; `kgb-business` (lăsat deoparte de Adrian, 20:58); copierea codului privat COS în hub.

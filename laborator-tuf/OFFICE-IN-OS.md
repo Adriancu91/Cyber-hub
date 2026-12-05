@@ -19,7 +19,7 @@ Cerut de Adrian (20:49): „vezi ce poți să scoți curat din COS (Cyber Office
 2. **Module mici, fără dependențe străine**: `kgb-calc`, `kgb-notes`, `kgb-planner`, `kgb-contracts`, `kgb-vault`. Unde există deja unealta TUF (calculator #15, notițe #17, agendă #58), logica K.G.B. devine motorul ei; interfața rămâne a OS-ului.
 3. **Documente**: `kgb-write`, `kgb-docs`, `kgb-pdf`, `kgb-extract` — depind de zip / quick-xml / lopdf / hayro (MIT/Apache); întâi se verifică dacă merg fără `std` sau prin stratul `std` al OS-ului.
 4. **Foi de calcul**: `kgb-sheets` (motor de formule ironcalc + calamine + umya) — cel mai greu; plan separat.
-5. **Afaceri, generic (nu Suran)**: `kgb-business` (produse, depozite, recepții / ieșiri cu storno, facturi, TVA) — **doar dacă Adrian îl vrea**.
+5. ~~`kgb-business` (stocuri, facturi)~~ — **lăsat deoparte** (Adrian, 20:58). Nu se portează.
 6. Modulele de nișă (service auto, închirieri, rețete, membri, cursuri, avize, mentenanță, piață, lucrări, echipă, știri, programări) — mai târziu, la cerere.
 
 Reguli: codul K.G.B. e al lui Adrian (proprietar), deci se poate prelua; codul străin din dependențe doar cu licența păstrată; fiecare modul portat intră cu testele lui rulate în QEMU.

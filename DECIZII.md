@@ -288,3 +288,4 @@ Adrian a răspuns „Da” la mesajul centrului care cerea „da / nu” la H1, 
 - 2026-12-05 20:43 · Adrian: din aplicațiile zilnice A1–A12 alege **A1 (telefon ↔ OS)** și **A6 (imprimantă)** și cere un **accelerator de descărcare** pe mai multe benzi → COADA-UNELTE #82–#84.
 - 2026-12-05 20:45 · Adrian: acceleratorul (#84) **fără** împărțire pe mai multe legături (cablu + Wi-Fi + hotspot) — doar bucăți în paralel pe aceeași legătură.
 - 2026-12-05 20:49 · Adrian: din COS (Cyber Office Studio) și K.G.B. (Kronos Global Business) să se scoată ce e curat și să intre în OS; **nimic din Suran** → `laborator-tuf/OFFICE-IN-OS.md`, COADA-UNELTE #85–#88 (sursa: modulele Rust K.G.B.; COS doar ca model).
+- 2026-12-05 20:58 · Adrian: modulul general de stocuri și facturi `kgb-business` din K.G.B. se **lasă deoparte** (nu intră în OS).
