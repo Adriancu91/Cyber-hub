@@ -1,8 +1,18 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 14:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 14:57 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #36: notificările din panou GATA (`wip/tuf-panou-v3`, commit `6a16014`, plan `P6-TUF-38.md`)
+## Acum — coada #37: conversația cu Kronos păstrată pe TUF + „Șterge conversația” GATA (`wip/tuf-panou-v3`, commit `d58204f`, plan `P6-TUF-39.md`)
+- **Chatul nu se mai pierde** la o repornire a panoului. Fiecare întrebare cu răspunsul ei se scrie pe TUF, în `~/.local/share/cyber-panou/kronos-istoric.jsonl`. Conversația stă doar pe laptop, nu în hub și nu în repo.
+- **În fila Kronos:** conversația păstrată (cu ora), apoi întrebările încă pe drum.
+- **Butonul „Șterge conversația”** cere întâi „Sigur?” și șterge fișierul. Întrebările încă pe drum nu se șterg.
+- **Teste:** `test_panou.py` 46/46: păstrarea și după repornire, adresele ascunse, ștergerea, refuzul fără „Da”.
+- **Verificat în browser** pe un panou de probă: conversația, dialogul și chatul gol după ștergere.
+- Panoul de pe TUF e actualizat.
+
+**Urmează:** #38, gestionarul de pornire (ce servicii pornesc cu OS-ul).
+
+## Gata — coada #36: notificările din panou GATA (`wip/tuf-panou-v3`, commit `6a16014`, plan `P6-TUF-38.md`)
 - **Un clopoțel în antetul panoului** arată câte notificări sunt necitite. La clic se deschide lista cu ultimele 20.
 - **Pentru fiecare notificare nouă apare un mesaj scurt în colț**, care dispare după 15 s.
 - **Ce anunță:**
