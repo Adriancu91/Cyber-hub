@@ -23,3 +23,7 @@ Pornit 12:12 (centru, `porneste-test`). Rândurile: `-pmax` / `-pmax2` / `-pmax`
 
 - **−0,65 ms** față de media martorilor (prima pornire −0,68). Aceeași pierdere; 24 atenții + 24 producători pe `_pm`.
 - **Confirmat în două porniri: ~−0,66 ms, stabil.** După regulă rămâne „opțiune” (0,3–0,8); decizia implicit / nu: Cyber-GPU + OS.
+
+## A patra măsurătoare (os-601, 16:39) — `gpu-jurnal-489/490/491.txt`
+- martor (`-pmax` implicit) 70 500 µs → **`-pmax2` 69 774 µs (−0,73 ms)**; martorul 2 a dat E10 (`i7-citit: ESEC`), deci o singură comparație.
+- Cele patru: −0,68 / −0,65 / −0,53 / −0,73 → **medie −0,65 ms, stabil**.
