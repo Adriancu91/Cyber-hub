@@ -1,8 +1,39 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 17:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 17:38 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #52: gestionarul de dispozitive, GATA (`wip/tuf-dispozitive` commit `240c6cd`, din `wip/tuf-navigator`; plan `P6-TUF-54.md`)
+## Acum — coada #53: setările de rețea, GATA (`wip/tuf-retea-setari` commit `585171c`, din `wip/tuf-dispozitive`; plan `P6-TUF-55.md`)
+
+- **Fereastra „Rețea” are acum și setări:**
+  - „DHCP automat” (adresa vine de la router) sau „Adresă fixă”, cu Adresă, Mască, Rută și DNS;
+  - la DHCP se poate alege doar serverul DNS; gol înseamnă cel dat de router.
+- **🟡 „Aplică” întreabă întâi „Sigur?”** și spune că conexiunile deschise se pot rupe. Abia la a doua apăsare schimbă pe loc.
+  - Alegerea rămâne și la pornirea următoare, în fișierul de setări.
+  - Nucleul refuză o mască greșită sau o rută din altă rețea.
+  - O setare fixă incompletă găsită la pornire e ignorată, iar OS-ul rămâne pe DHCP.
+- **„Test conexiune”, pe pași:**
+  - placa și adresa;
+  - ruta (ping);
+  - serverul DNS (caută github.com);
+  - internetul (HTTPS).
+  - La fiecare pas care cade spune ce să verifici.
+- **Siguranță:** doar programele sistemului pot schimba rețeaua. O aplicație instalată din magazin o poate folosi, dar nu o poate schimba.
+- **Reparat pe drum:** când se schimbă serverul DNS, răspunsurile ținute minte de la cel vechi se uită. Altfel un DNS greșit părea că merge.
+- **Teste QEMU:**
+  - `retea-setari` (nou):
+    - adresă fixă 10.0.2.50 din fereastră; fără al doilea „Aplică” nu se schimbă nimic;
+    - nucleul o folosește și setările o păstrează;
+    - testul de conexiune trece toți cei 4 pași;
+    - cu un DNS greșit, pasul DNS spune „nu a răspuns”;
+    - înapoi la DHCP din fereastră;
+    - cheile sunt citite ca la pornire.
+    - Captura e `tests/screens/retea-setari.png`.
+  - Trec neschimbate `appnet`, `dns`, `tcp`, `web`, `ajutor`, `lansator` și `dispozitive`. Captura `appnet` e nouă, pentru că fereastra e mai mare.
+- **Nimic instalat** pe TUF pentru sarcina asta.
+
+**Urmează:** coada #54 — ecranul de blocare cu parolă (prin seif), blocare automată după inactivitate.
+
+## Gata — coada #52: gestionarul de dispozitive, GATA (`wip/tuf-dispozitive` commit `240c6cd`, din `wip/tuf-navigator`; plan `P6-TUF-54.md`)
 
 - **Programul nou „Dispozitive”:** din lansator („dispozitive”, „drivere”, „hardware”). Are trei file:
   - **PCI:** plăcile și controlerele, cu numele, clasa, driverul și starea;
