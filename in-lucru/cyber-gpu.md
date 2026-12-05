@@ -1,1 +1,1 @@
-liber · terminat 2026-12-05 15:25 · următorul pas: `--proba-d3h` (os-601), `--proba-gol-lansari`, `-wsf` / `-wsu` când rulează; `-pmax2` închis pe 6 rânduri (opțiune); altfel alt punct din coada C-157 fără placă
+ocupat · început 2026-12-05 16:14 · sarcina: C-157 p.2 / C-180 os-601 --proba-d3h (comparație + pasul următor d3h) · estimat gata: 17:15
