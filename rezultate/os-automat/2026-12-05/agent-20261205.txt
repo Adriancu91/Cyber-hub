@@ -73,3 +73,10 @@ Temperatura nu apare in date. In jurnal nu sunt randuri noi, erori sau avertisme
 
 Jurnalul nu arata temperatura, viteza de lucru sau pierderile.
 
+2026-12-05 02:34 tura 1
+Calculatorul a pornit acum 3 secunde. Nu ruleaza nicio lucrare, iar pe stick nu e nicio fisa de lucrare.
+Memorie: aproape toata libera (circa 130.700 MiB). Sistemul foloseste doar circa 35 MiB.
+Discuri vazute: SSD-ul intern de 512 GB si stick-ul USB, care poate fi si citit si scris. Mouse-ul si tastatura merg.
+Internet: placa de retea e conectata la 100 Mb/s si are adresa 192.168.0.151.
+Abateri: placa de retea a raportat un semnal de pornire care nu a venit, dar functioneaza. Pasii ei de pornire au fost testati doar in simulare, nu pe acest calculator. Cititorul de carduri gol a fost sarit, ceea ce nu e o eroare. Pasi, viteza, pierderi si temperatura nu apar in date.
+
