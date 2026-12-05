@@ -1,8 +1,24 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 15:51 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 16:01 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #39: copii de rezervă GATA, toate cele 4 trepte (`wip/tuf-copii` commit `086c710` = OS; `wip/tuf-copii-tuf` commit `128f35b` = OS + panou; plan `P6-TUF-41.md`)
+## Acum — coada #42: Kronos în fereastră pe desktopul OS-ului GATA (`wip/tuf-kronos-os` commit `1859f80`, plan `P6-TUF-44.md`)
+
+- **Ce face:** `kronos --fereastra` deschide o fereastră „Kronos” pe desktop, pe procesor. Întrebarea se scrie jos, cu Enter. Răspunsul apare în bule: întrebarea în dreapta, răspunsul în stânga, cele noi jos.
+- Modelul se încarcă o singură dată. Fereastra apare imediat, cu „Se încarcă modelul...”.
+- Istoricul e același fișier ca la `kronos --conversatie`: `/usb/kronos/conversatie.txt`.
+- **„Șterge conversația”:** prima apăsare cere „Sigur?”. A doua mută istoricul în `conversatie-vechi-N.txt`, deci nu se pierde nimic.
+- **Pornire:** în lansator e „Kronos (conversație)”, adică programul nou `kronos-chat`, care pornește `kronos --fereastra`. Tot acolo am adăugat și „Copii de rezervă”, care lipsea. Pagina de ajutor Kronos are acum butonul Deschide spre fereastră.
+- **Cod:** generarea unui răspuns e scoasă într-o singură funcție, folosită și de `--conversatie` și de fereastră, ca să nu existe două variante.
+- **Teste QEMU:**
+  - `kronos-fereastra` (nou): două întrebări tastate în fereastră, două răspunsuri în istoric și captura cu bulele (`tests/screens/kronos-fereastra.png`). „Șterge” apăsat o dată nu mută nimic; a doua oară mută istoricul identic. Esc iese cu 0. `kronos-chat` pornește.
+  - Trec și `kronos-kgr` (cu `--conversatie`), `lansator`, `ajutor`.
+- **Limită:** cât timp Kronos generează, fereastra scrie „Kronos se gândește...” și nu primește taste. Cu modelul mare durează câteva secunde.
+- **Pe TUF:** fereastra apare în QEMU-ul de pe TUF după unirea ramurii și o imagine nouă.
+
+**Urmează:** coada #43 — editorul: deschidere și salvare pe stick și pe disc, cu coș la suprascriere.
+
+## Gata — coada #39: copii de rezervă GATA, toate cele 4 trepte (`wip/tuf-copii` commit `086c710` = OS; `wip/tuf-copii-tuf` commit `128f35b` = OS + panou; plan `P6-TUF-41.md`)
 - **Treapta 2, copiile programate:**
   - serviciul nou `copii` (în Setări > Pornire, se poate opri);
   - face o copie o dată pe zi, sau la câte ore scrie `ore = ...` în `config/copii.toml`;
