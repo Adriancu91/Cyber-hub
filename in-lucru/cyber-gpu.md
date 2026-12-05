@@ -1,1 +1,1 @@
-liber · terminat 2026-12-05 09:20 · următorul pas: CI-ul lui 00a856a; comparațiile de pe placă când rulează (os-595 -pmax, os-593 -rw, --proba-gol-lansari, -wsf / -wsu, -pmax2, apoi --proba-d3h H1–H3 / C-180); altfel alt punct din coada C-157 fără placă
+ocupat · început 2026-12-05 10:15 · sarcina: C-157 p.2 os-595 --pas-q8-pmax comparat (P4–P6, rândurile 09:30–10:18) · estimat gata: 12:00
