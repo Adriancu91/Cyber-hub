@@ -1,8 +1,30 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 18:31 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 18:33 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #59: înregistrarea audio, GATA în QEMU (`wip/tuf-inregistrare` commit `8815b23`, din `wip/tuf-agenda`; plan `P6-TUF-61.md`)
+## Acum — coada #60: clientul Git în OS, PLANUL e gata de citit (`wip/tuf-git` commit `7c2e9d5`, plan `docs/plans/P6-TUF-62.md`)
+
+- **Ce propun:** un program `git` în OS care lucrează cu depozite Git obișnuite (dosarul `.git`), deci același depozit de pe stick merge și cu Git-ul de pe Windows sau TUF.
+- **În 6 pași, fiecare cu testul lui:**
+  1. citire locală: ramuri, `log`, `show`, inclusiv obiectele împachetate;
+  2. `status` și `diff`, cu modulul de comparare de la #61;
+  3. commit local, scris așa încât `git fsck` și `git status` de pe TUF să-l accepte;
+  4. `clone` și `pull` prin HTTPS-ul nostru, doar „fast-forward”: dacă ramurile s-au despărțit, refuză cu un mesaj clar;
+  5. `push` 🟡: fără force, doar pe ramurile permise, cu „Sigur?”;
+  6. fereastra, ajutorul și intrarea în lansator.
+- **De la zero:** SHA-1 (folosit doar pentru numele obiectelor), obiectele, indexul, pachetele cu delte și protocolul HTTP al lui Git. Le scriu după documentația publică a formatelor, fără să citesc codul lui Git, care e GPL.
+- **Ce rămâne pe dinafară în prima versiune:** merge în trei părți, rebase, SSH, LFS și depozitele SHA-256.
+
+### Întrebări pentru centru (#60) — încep oricum pașii 1–3 (doar local, fără rețea) după #61
+1. **Push: unde are voie?** Propun doar ramuri `os/*` din depozitele lui Adrian, într-o listă albă (`/usb/config/git.conf`). Niciodată `main`, niciodată force.
+2. **Tokenul:** același `github.token` din seif sau unul separat, doar pentru Git?
+3. **Unde stau depozitele în OS:** propun `/usb/proiecte/<nume>/`.
+4. **Autorul commit-urilor:** „Adrian <adriancu91@users.noreply.github.com>”, scris în setări, sau alt nume?
+5. **Ordinea:** pașii 1–3 acum, iar 4–5 după răspunsurile la 1–2. De acord?
+
+**Urmează:** coada #61 — compararea de fișiere și dosare (diff vizual). Modulul ei de comparare îl va folosi și `git diff`.
+
+## Gata — coada #59: înregistrarea audio, GATA în QEMU (`wip/tuf-inregistrare` commit `8815b23`, din `wip/tuf-agenda`; plan `P6-TUF-61.md`)
 
 - **„Înregistrare audio”** înregistrează de la microfonul plăcii de sunet sau, dacă nu are, de la intrarea de linie.
   - Salvează un fișier WAV (48 kHz, 16 biți, stereo) în `inregistrari/inregistrare-NNN.wav` pe stick, care se ascultă cu `player`.
