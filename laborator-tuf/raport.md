@@ -1,8 +1,32 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 13:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 13:05 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #24, pasul 1: magazinul de aplicații, catalogul semnat GATA (`wip/tuf-actualizari`, commit `541cc7f`); SARCINA-03 așteaptă doar modelul #513
+## Acum — coada #24: magazinul, pașii 2, 3, 5 și 6 GATA (`wip/tuf-actualizari`, commit-uri `02d38c9`, `923bb38`, `4162abe`)
+- **Fereastra „Magazin”** (în lansator, la „magazin”, „aplicatii”):
+  - stânga: categoriile și „Actualizări (n)”;
+  - mijloc: căutarea și lista, cu „instalat” sau „versiune nouă”;
+  - dreapta: pagina aplicației (versiunea, mărimea, descrierea, drepturile cerute);
+  - butonul „Instalează”, „Actualizează” sau „Șterge” cere întâi „Sigur?”.
+  Captura e în `tests/screens/magazin.png`.
+- **Actualizarea pe loc:** datele aplicației (dosarul ei `date/`) rămân. Fișierele noi se scriu întâi lângă cele vechi, deci o greșeală la jumătate lasă aplicația veche întreagă. Comanda: `magazin actualizeaza <nume>|tot`.
+- **De pe stick:** `magazin fisier <pachet>` instalează doar dacă exact acel pachet e în catalogul semnat. Orice altceva e refuzat (nesemnat = niciodată).
+- **Fără rețea:** se folosește ultimul catalog verificat, păstrat pe disc. Un catalog mai vechi decât cel știut e refuzat, ca să nu poată fi servit din nou un catalog cu probleme deja reparate.
+- **Teste:**
+  - QEMU `magazin`: TRECUT. Pe lângă pasul 1, verifică:
+    - instalarea din fereastră după „Sigur?”;
+    - salut 1.0 → 1.1, cu datele păstrate;
+    - catalogul mai vechi refuzat;
+    - copia păstrată folosită fără rețea;
+    - pachetul străin de pe disc refuzat;
+    - pachetul din catalog instalat din fișier.
+  - Regresii: `modules`, `lansator` TRECUTE.
+- **Pasul 4** (la ștergere, datele aplicației merg în coș) așteaptă unirea ramurilor. Coșul (`cos.rs`, #2) e pe `wip/tuf-cos` / `wip/tuf-files2`, nu pe `wip/tuf-actualizari`. Îl leg după ce sesiunea OS le unește.
+- **Modelul #513** nu a sosit încă. Preluarea automată din Taildrop îl așteaptă.
+
+**Urmează:** #25, permisiunile pe aplicații (P6-TUF-27). Fiecare modul existent primește o singură dată, automat, drepturile folosite azi; orice drept nou cere aprobare.
+
+## Gata — coada #24, pasul 1: magazinul de aplicații, catalogul semnat GATA (`wip/tuf-actualizari`, commit `541cc7f`); SARCINA-03 așteaptă doar modelul #513
 - **Programul nou `magazin`** (deocamdată doar comenzi; fereastra vine la pasul 2):
   - `magazin` sau `magazin lista`: aplicațiile pe categorii, cu mărimea, drepturile cerute și ce e deja instalat;
   - `magazin cauta <cuvinte>`;
