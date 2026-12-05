@@ -1,8 +1,32 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 17:00 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 17:16 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #51: editorul de documente simplu, GATA (`wip/tuf-documente` commit `073c880`, din `wip/tuf-tabele`; plan `P6-TUF-53.md`)
+## Acum — coada #49: navigatorul web în fereastră, GATA (`wip/tuf-navigator` commit `7a855f5`, din `wip/tuf-documente` + planul; plan `P6-TUF-51.md`)
+
+- **Programul nou „Navigator web”:** o fereastră cu bară de adresă și butoanele Înapoi, Înainte, Reîncarcă, Acasă și Semn.
+  - Titlurile se văd mari, legăturile subliniate, iar imaginile (PNG, JPEG, BMP) apar în pagină. Textul vine întâi, imaginile pe rând după el.
+  - Tab trece prin legături, câmpuri și butoane; Enter deschide sau trimite. Formularele de căutare merg.
+  - Istoric înapoi/înainte; Ctrl+D pune pagina la semne.
+- **Răspunsurile centrului, aplicate:**
+  - descărcările merg în `/usb/descarcari/`, pe disc dacă stickul nu se poate scrie; nu pornesc niciodată singure; fiecare e notată în `.de-pe-internet.txt` ca venită de pe internet, cu adresa și ora; a doua descărcare cu același nume devine `fisier-2.zip`, nu o suprascrie pe prima;
+  - „Acasă” e o pagină locală cu semnele de carte;
+  - în lansator, „Navigator web” deschide acum navigatorul nou; `web` rămâne comandă în terminal;
+  - fără JavaScript, HTTPS doar cu certificat verificat (pagina de eroare nu are „continuă oricum”), fără parole salvate.
+- **Limite v1, spuse cinstit:**
+  - o descărcare se ține întreagă în memorie, de cel mult 16 MiB, și nu are încă bară de progres (planul o avea);
+  - cookie-urile nu se folosesc deloc deocamdată, nici în memorie, deci site-urile cu autentificare nu merg;
+  - fără rotița mouse-ului; derularea se face din taste;
+  - fără CSS: se vede structura paginii, nu aspectul ei.
+- **O eroare găsită și reparată pe drum:** verificarea dosarului de descărcări nu recunoștea un dosar existent, așa că a doua descărcare eșua. Testul acoperă acum două descărcări la rând.
+- **Teste QEMU:**
+  - `navigator` (nou), pe pagini servite local: pagina cu imaginea ei, o legătură și înapoi, două descărcări (fișierul identic, nota „de pe internet”), formularul de căutare, un semn de carte, pagina Acasă și o adresă greșită. Captura e `tests/screens/navigator.png`.
+  - Trec neschimbate `web` (86 de verificări), `lansator`, `ajutor`, `magazin` și `f1`. Captura `f1` s-a schimbat doar pentru că lista Ajutorului are acum pagina „Navigatorul web”.
+- **Nimic instalat** pe TUF pentru sarcina asta.
+
+**Urmează:** coada #52 — gestionarul de dispozitive: PCI, USB și drivere încărcate, doar citire.
+
+## Gata — coada #51: editorul de documente simplu, GATA (`wip/tuf-documente` commit `073c880`, din `wip/tuf-tabele`; plan `P6-TUF-53.md`)
 
 - **Programul nou „Documente”:** pentru scrisori și rapoarte. Un document nou se face singur în `/usb/documente/`.
 - **Butoane sus:** Titlu, Subtitlu, Text, Listă (cu puncte), 1. Listă (numerotată), Aldin, Salvează și Export text. Au și scurtături: Ctrl+T, Ctrl+B, Ctrl+S, Ctrl+E.
@@ -60,7 +84,7 @@
 
 **Urmează:** #50, vizualizatorul de tabele CSV, cât aștept răspunsurile.
 
-## Întrebări pentru centru (deschise; despre #49, navigatorul)
+## Întrebări pentru centru (închise la 17:00: toate 4 „da”; aplicate în codul #49, vezi sus)
 1. Descărcările merg în `/usb/descarcari/`, iar pe disc când stickul nu se poate scrie. E bine așa?
 2. Ce deschide butonul „Acasă”? Propunerea mea: o pagină locală cu semnele de carte, nu un site anume.
 3. Cookie-urile: propunerea mea e să rămână doar cât e deschis navigatorul, în memorie, fără să se păstreze pe stick.
