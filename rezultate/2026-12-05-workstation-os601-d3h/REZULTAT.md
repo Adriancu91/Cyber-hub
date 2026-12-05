@@ -14,3 +14,12 @@ Pornit 15:36. Rândul `test-placa --tablou-viteza --mm-tc --mm-tc-diag --mm-tc-6
 - **H3 ✗:** `d3p` e **mai lent** decât d3 (1 121–1 361 ‰), departe de 0,30–0,42 ms → **pasul 2 cu `d3p` NU** (regula: doar dacă ≤ 750 ‰).
 
 **Verdict (după regulile din nota C-180):** suma în f16 (`d3h`) aduce un câștig real pe înmulțire (~0,66 din d3 la 100 KiB); `d3p` nu. Decizia pasului următor (folosirea `d3h` în pas, cu poarta Kronos) e la Cyber-GPU.
+
+## Rândurile de pas din aceeași pornire (`gpu-jurnal-486/487.txt`)
+| Rând | us pe pas | simb/s |
+|---|---|---|
+| `-pmax2` | 69 882 | 43 959 |
+| martor (`--pas-q8` gol = `-pmax` implicit în os-601) | 70 407 | 43 632 |
+
+- **`-pmax` implicit confirmat în os-601** (70,4 ms, ca în os-595 / os-596) → recordul implicit rămâne 43 720 simb/s (111,8 %).
+- **`-pmax2` a treia oară: −0,53 ms** (o singură comparație, fără martor înainte). Cele trei: −0,68 / −0,65 / −0,53 → ~−0,62 ms, stabil.
