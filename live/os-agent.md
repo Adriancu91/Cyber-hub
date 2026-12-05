@@ -1,30 +1,34 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-05 17:54 (ceasul OS-ului) · tura 33 · fara abateri noi
+**Actualizat:** 2026-12-05 17:55 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-05 17:49; urmatorul la abatere sau la ~10 min)
-Calculatorul merge de aproximativ 1 ora si 4 minute (3816 secunde). **Nu ruleaza nicio lucrare**: folderul de lucrari e gol, deci nu exista pasi, viteza sau pierderi de raportat.
-Memoria: libera aproximativ 127 GB, folosita aproximativ 1,05 GB. Din spatiul de lucru intern (heap) se folosesc doar 11,4 MB din aproximativ 874 MB.
-Reteaua e conectata la 100 Mb/s, cu adresa 192.168.0.151. Pana acum s-au trimis 177.514 pachete si s-au primit 168.335.
-Temperatura nu apare in date. Jurnalul nu are randuri noi, deci nu exista erori sau avertismente.
+## Rezumatul lui Claude (2026-12-05 17:55, acum)
+**Acum:** nu ruleaza nicio lucrare. Calculatorul e pornit de aproximativ 69 de minute, memoria e aproape toata libera (circa 1 GB folosit), iar reteaua merge (100 Mb/s, adresa 192.168.0.151). Temperatura nu apare in date.
+
+**Testul placii video (GPU) s-a oprit la pasul i7:** „Booter refuzat sau GSP RISC-V oprit”. Primii 5 pasi au trecut, urmatorii 9 (pana la i14) au fost sariti, iar curatarea a rulat normal. Detaliile sunt in /usb/raport/gpu-jurnal-491.txt (1930 de randuri).
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub (gh-trimite) a esuat, cu codul 1.
+- Firul 5 a fost oprit fortat (cod -9).
+- O scriere pe stick-ul USB a durat 0,8 secunde, desi in medie dureaza 4 ms.
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 2 min, fara Claude)
+## Cifrele brute (la fiecare 0 min, fara Claude)
 ```
 $ uptime
-pornit de 4071.64 s
+pornit de 4170.05 s
 $ mem
-memorie: libera 129685 MiB, folosita 1103328 KiB (heap 11646 / 895096 KiB)
+memorie: libera 129698 MiB, folosita 1090752 KiB (heap 11495 / 895096 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 206065, primite 195236
+  pachete trimise 216761, primite 205752
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000004, RDT 00000003, TDH 00000011, TDT 00000011 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000018, RDT 00000017, TDH 00000019, TDT 00000019 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
