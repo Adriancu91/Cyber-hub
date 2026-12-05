@@ -28,3 +28,7 @@
 | 12 | Hartă a spațiului pe disc | idei #7 | de făcut |
 
 Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 discuri cu scriere, #18 seif, #15 confidențialitate) vin după, cu plan citit întâi de centru și „da”-ul lui Adrian unde schimbă comportamentul sistemului. Adrian poate reordona oricând coada.
+
+## Răspunsurile centrului (5 dec, 09:35)
+- **#6 Revenirea: varianta A** (`porneste vechi` + butonul din „Despre sistem”, `limine.conf` neatins). În plus: comanda e 🔴 — refuzată cât placa e ocupată de un test / există `laborator-ocupat` ≠ LIBER sau `auto\teste.txt` pe stick (nu schimbi versiunea sub un test pornit de centru). B nu.
+- **Coșul:** ștergerile agentului trec și ele prin coș = DA (protecție). Golire automată = NU: golirea coșului doar la cererea lui Adrian (regula „ștergeri doar cu aprobare”).
