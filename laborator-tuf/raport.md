@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 11:20 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 11:23 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #22, pasul 2: playerul de sunet (WAV) GATA (`wip/tuf-player`, commit `28019a3`)
+## Acum — coada #22, pasul 3a: FLAC în player GATA (`wip/tuf-flac`, commit `3968002`)
+Ramura e pornită din `wip/tuf-player`.
+- **Ce face:** playerul cântă acum și fișiere **FLAC** (muzică fără pierderi).
+  - Decodorul e scris de la zero din specificația publică (RFC 9639).
+  - Fiecare cadru e verificat cu sumele de control din fișier. Un FLAC stricat e refuzat cu mesaj: „cadrul de la octetul N e stricat”.
+  - Comandă nouă pentru agent: `player pcm fisier.flac iesire.raw` scrie eșantioanele decodate, ca să poată fi comparate cu alt decodor.
+- **Teste pe TUF (QEMU):** `player` trece: 15 verificări.
+  - 6 fișiere FLAC făcute cu `flac` în setări diferite: 8 / 16 / 24 de biți, mono și stereo, 16 kHz până la 96 kHz, predictori simpli și LPC de ordin 32, biți pierduți.
+  - OS-ul le decodează **bit cu bit identic** cu decodorul oficial `flac -d`, comparate pe calculatorul de lucru.
+  - Un FLAC stereo e și cântat; Python îl găsește corect în WAV-ul scris de QEMU: stânga 500 Hz, dreapta 750 Hz, 0,500 s.
+  - Cele 3 fișiere WAV de la pasul 2 se aud în continuare corect.
+- **Instalat pe TUF:** pachetul `flac`, doar ca oracol pentru test.
+
+**Urmează:** **Ogg/Vorbis**: cel mai mare decodor audio din plan, de la zero din specificația Xiph. Testul compară cu `oggdec`, cu toleranță de ±1.
+
+## Gata — coada #22, pasul 2: playerul de sunet (WAV) GATA (`wip/tuf-player`, commit `28019a3`)
 Ramura e pornită din `wip/tuf-sunet`.
 - **Ce face:** programul nou `player` cântă fișiere WAV prin placa de sunet.
   - Formate: 8, 16, 24 și 32 de biți și virgulă mobilă, mono sau stereo, orice frecvență (convertită la 48 kHz).
