@@ -1,6 +1,20 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 09:05 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 09:20 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+
+## Reparat — panoul nu se deschidea în Firefox pe TUF (5 dec, ~09:15)
+**Ce era greșit (greșeala laboratorului):**
+- Serverul mergea, dar asculta DOAR pe adresa Tailscale. De aceea `http://localhost:8765` dădea „Nu se poate conecta”: pe acea adresă nu asculta nimic.
+- Pe laptop, numele `tuf` nu duce la Tailscale, ci la `127.0.1.1` (din `/etc/hosts`, numele propriu al laptopului), unde la fel nu asculta nimic. Un Firefox cu VPN și DNS propriu nu întreabă oricum Tailscale (MagicDNS).
+- Serverul pornea din sesiunea laboratorului și din copia de lucru în care laboratorul schimbă ramurile, deci se putea opri sau schimba singur.
+
+**Ce s-a schimbat:**
+- Panoul ascultă acum și pe `127.0.0.1` (doar laptopul însuși îl vede). Commit `1a27935` pe `wip/tuf-panou`.
+- Rulează dintr-o copie separată, `~/proiecte/tuf-lucru/panou`, ca serviciu de utilizator de fundal (`cyber-panou`, `systemd-run --user`, repornire la cădere). Nu depinde de sesiune.
+- Serviciul e **temporar**: NU pornește singur după repornirea laptopului. Pornirea la boot rămâne pentru „da”-ul lui Adrian.
+- Verificat: `127.0.0.1`, `localhost` și adresa Tailscale răspund toate 200.
+
+**Pe TUF, în Firefox: `http://127.0.0.1:8765/`.** Pe telefon: prin Tailscale (adresa în chat, nu aici).
 
 ## Acum — SARCINA 01, panoul live: pașii 2 și 3 GATA
 Ramura `wip/tuf-panou` (ultimul commit `08ae3f0`; `[skip ci]`, testele rulate pe TUF). E gata de verificat și unit de sesiunea OS.
