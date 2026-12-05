@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 18:11 · sarcina: C-157 / C-170 G3 (b) adunarea loturilor în motor (plan + primul pas în SIMULARE) · estimat gata: 19:20
+liber · terminat 2026-12-05 18:37 · următorul pas: coada C-157 (`--proba-gol-lansari`, `-wsf` / `-wsu` când rulează pe placă); altfel C-170 G3 (b) pasul 2 (adunarea pe `--pas-q8…`, plan + predicții întâi); C-180 logit-urile doar cu „da”-ul lui Adrian
