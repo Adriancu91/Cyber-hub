@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 12:07 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 12:14 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #30: căutare instantă în fișiere GATA (`wip/tuf-cautare`, commit `e53dcad`) — coada #27–#30 încheiată
+## Acum — coada #23, pasul 1: versiuni semnate GATA (`wip/tuf-actualizari`, commit `af74ce8`)
+- **Deciziile de la 11:49** sunt trecute în planurile P6-TUF-25…28.
+- **`actualizeaza` ia doar versiuni semnate de proiect.** Fiecare versiune are acum:
+  - `SHA256SUMS.sig`, o semnătură ECDSA P-256 peste lista de sume (deci acoperă toate fișierele);
+  - `ACTUALIZARE.toml`, cu versiunea, felul (securitate, mică sau mare) și minimul cerut.
+  Dacă OS-ul are cheia publică a proiectului (`/etc/cheie-actualizari.pub`), refuză versiunile nesemnate sau semnate de altcineva. Fără cheie (până se face cea reală), verifică doar sumele și afișează un avertisment.
+- **Nu coboară singur la o versiune mai veche.** Întoarcerea se face doar cerută pe nume (`--versiune os-N`) sau prin Revenire. Nu sare nici peste `minim`. Manifestul rămâne pe stick pentru comparația de data viitoare.
+- **CI:** `tools/release-files.sh` scrie manifestul și semnează cu openssl dacă are secretul `CHEIE_SEMNARE_ACTUALIZARI`. Felul vine din mesajul commit-ului: `[securitate]` sau `[mare]`; altfel e „mica”.
+- **Cheia reală:** `tools/cheie-actualizari.py nou` scoate 64 de caractere pentru hârtie, PEM-ul pentru secretul GitHub și cheia publică pentru repo. `din-hartie` reface cheia din cele 64 de caractere. Nu scrie nimic secret pe disc.
+- **Test** (QEMU, scenariul `update`, 41 de verificări, TRECUT; verificarea discului cu Linux: cele 7 fișiere identice). Serverul imitat are o cheie de TEST fixă și 4 tokenuri noi:
+  - nesemnat → refuzat;
+  - semnat cu altă cheie → refuzat;
+  - os-40 după os-42 → refuzat, iar cu `--versiune os-40` merge;
+  - os-43 cu minim 43 → refuzat.
+  După fiecare refuz, nucleul de pe stick rămâne neatins.
+
+**Urmează:** pasul 2 din P6-TUF-25: verificarea în fundal și instalarea singură a actualizărilor de securitate, oprită când laboratorul e ocupat sau există `auto\teste.txt` ori o lucrare în curs. Versiunile mari doar anunțate, cu „da” de la Adrian.
+
+## Gata — coada #30: căutare instantă în fișiere GATA (`wip/tuf-cautare`, commit `e53dcad`) — coada #27–#30 încheiată
 Ramura e pornită din `wip/tuf-putere`.
 - **Ce face:** programul nou `cauta` găsește fișiere în timp ce Adrian scrie:
   - **după nume:** un index al stickului și al discului, făcut o dată pe sesiune și ținut în memorie, nu pe stick;
@@ -218,7 +236,13 @@ Am citit răspunsurile centrului (11:00): HDA în nucleu DA, cu condițiile date
 Oracolul: QEMU scrie sunetul în WAV, iar Python îl compară cu originalul. Apoi playerul cu WAV și FLAC.
 
 ## Întrebări pentru centru
-Niciuna deschisă acum. Întrebările pentru Adrian din planurile #23–#26 au primit răspuns la 11:49 în `COADA-UNELTE.md`.
+1. **`ci.yml` (nu mă blochează).** Tokenul laboratorului nu are dreptul `workflow`, deci nu pot schimba `.github/workflows/ci.yml`. Cele 4 rânduri `env:` pentru pasul „Fișierele pentru Release” sunt în `docs/plans/P6-TUF-25.md`, pe `wip/tuf-actualizari`. Le poate pune sesiunea OS la unire.
+2. **Cine face cheia reală de semnare?** Propunerea mea:
+   - Adrian sau centrul rulează o singură dată `tools/cheie-actualizari.py nou` pe un calculator de încredere;
+   - Adrian copiază pe hârtie cele 64 de caractere;
+   - PEM-ul merge în secretul GitHub `CHEIE_SEMNARE_ACTUALIZARI`;
+   - se face commit doar pentru `boot/initrd/etc/cheie-actualizari.pub`.
+   Eu nu o generez aici, ca să nu treacă cheia privată prin laborator. Până atunci, OS-ul verifică doar sumele.
 
 ## Gata — coada #21 și #22: PLANURILE scrise (`wip/tuf-pdf`, commit `f5fea1c`), încep PDF v1
 Coada cere „plan întâi” la amândouă, așa că le-am scris pe amândouă:
