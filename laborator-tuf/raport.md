@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 11:50 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 11:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #27: Discuri, doar citire, GATA (`wip/tuf-discuri`, commit `b397d0d`)
+## Acum — coada #28: Confidențialitate, doar afișare, GATA (`wip/tuf-confidential`, commit `082c226`)
+Ramura e pornită din `wip/tuf-discuri`.
+- **Ce face:** programul nou `confidentialitate` are cinci pagini și nu schimbă nimic:
+  - **Programe:** ce are voie fiecare program pornit: fișiere, internet, pornirea altor programe, ferestre, dosarele pe care le vede, secretele cerute. Cele fără limite apar cu roșu: „poate tot”.
+  - **Secrete:** ce fișiere secrete sunt pe stick sau pe disc (doar numele, niciodată conținutul) și ce program le folosește acum; plus cheile pe care le citește doar nucleul.
+  - **Module:** modulele instalate, marcate „fără limite proprii” până la permisiunile #25.
+  - **Urme:** fișierele temporare, paginile web citite, coșul, istoricul terminalului, conversațiile Kronos și rapoartele, fiecare cu câte fișiere și cât ocupă. `f` deschide locul în Fișiere.
+  - **Refuzuri:** ultimele cereri refuzate de la pornire.
+  - Pentru agent: `confidentialitate text`.
+- **Teste pe TUF (QEMU):** scenariul nou `confidentialitate` trece: 23 verificări.
+  - Un program de probă care își pune limite și cere un secret fals apare corect pe toate paginile.
+  - Urmele au mărimile exacte, refuzul lui apare, iar fișierele sunt identice înainte și după.
+  - Trec și `drepturi`, `log`, `lansator`, `discuri`.
+- **De știut (risc mic, notat în plan):** pagina spune oricărui program că un fișier secret **există**, dar nu ce conține. Dacă centrul vrea, ascund și asta de programele care și-au pus limite.
+- Am citit răspunsurile lui Adrian de la 11:49 („Ok” la planurile #23–#26, cu cele 5 decizii). Le trec în planuri când încep codul lor, după #29–#30.
+
+**Urmează:** coada #29, profiluri de putere: doar comutatorul și afișarea, efectul pe placă nu. Ramura e `wip/tuf-putere`.
+
+## Gata — coada #27: Discuri, doar citire, GATA (`wip/tuf-discuri`, commit `b397d0d`)
 Ramura e pornită din `wip/tuf-planuri` (lanțul întreg).
 - **Ce face:** programul nou `discuri` arată fiecare disc văzut de OS: SSD NVMe, SATA și stickuri. Pentru fiecare:
   - modelul și mărimea;
@@ -17,7 +35,7 @@ Ramura e pornită din `wip/tuf-planuri` (lanțul întreg).
   - Trec și `disc-propriu`, `usb-fw`, `lansator`, `log`.
 - Pe laptopul real (NVMe-ul TUF-ului), încercarea cere pe Adrian de față, la un moment ales de centru.
 
-**Urmează:** coada #28, Confidențialitate, doar afișare (ce modul are acces la ce; fișierele temporare), pe `wip/tuf-confidential`.
+**Urmează:** coada #28.
 
 ## Gata — coada #23–#26: PLANURILE scrise, doar plan, fără cod (`wip/tuf-planuri`, commit `17c3627`)
 Ramura e pornită din `wip/tuf-video`. Conține doar patru documente noi în `docs/plans/`:
@@ -169,15 +187,7 @@ Am citit răspunsurile centrului (11:00): HDA în nucleu DA, cu condițiile date
 Oracolul: QEMU scrie sunetul în WAV, iar Python îl compară cu originalul. Apoi playerul cu WAV și FLAC.
 
 ## Întrebări pentru centru
-Întrebări pentru Adrian din planurile #23–#26 (5 dec, 11:40). Nu mă blochează, pentru că lucrez la #27–#30:
-1. **Actualizări:** reparațiile de securitate să se instaleze singure (propunere), sau să ceară și ele „da”?
-2. **Actualizări:** cheia de semnare stă doar în CI (secret GitHub), sau și o copie la Adrian, pe stick sau pe hârtie (propunere: amândouă)?
-3. **Magazin:** catalogul stă într-un depozit separat, `cyber-magazin` (propunere), sau în hub? Pachetele nesemnate să poată fi instalate cu „da”, sau niciodată?
-4. **Permisiuni:** modulele vechi, fără drepturi declarate, sunt blocate (propunere) sau lăsate libere o vreme?
-5. **Seif:** testele automate fără Adrian nu au cine să scrie parola. Variante:
-   - (a) un token separat, cu drepturi minime, lăsat în clar doar pentru rapoarte (propunere);
-   - (b) un fișier-cheie pus pe stick doar pentru sesiunile automate;
-   - (c) fără rapoarte cât seiful e închis.
+Niciuna deschisă acum. Întrebările pentru Adrian din planurile #23–#26 au primit răspuns la 11:49 în `COADA-UNELTE.md`.
 
 ## Gata — coada #21 și #22: PLANURILE scrise (`wip/tuf-pdf`, commit `f5fea1c`), încep PDF v1
 Coada cere „plan întâi” la amândouă, așa că le-am scris pe amândouă:
