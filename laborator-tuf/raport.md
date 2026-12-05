@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 21:05 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 21:11 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #77: ajutor vocal — PLANUL e gata, de citit (`wip/tuf-plan-voce` commit `3243a00`; plan `P6-TUF-78.md`)
+## Acum — coada #78: graficul vitezei în panou, GATA (panou: `wip/tuf-panou-viteze` commit `961d68e`, din `wip/tuf-panou-profil`; pus pe TUF, serviciul `cyber-panou` repornit)
+
+- **Fila „Placa” are un grafic nou: „Viteza pasului în timp (simboluri/s)”.** Pe el se văd:
+  - **un punct pentru fiecare rezultat** din `rezultate/<data>-…/REZULTAT.md`. Punctul e cea mai mare viteză din tabelele care au o coloană `simb/s` (sau `simboluri/s`) și una despre pas. Celelalte tabele nu se iau (de exemplu milisecundele unei probe sau produsele pe procesor);
+  - **linia în trepte „cel mai bun până atunci”**;
+  - **două linii punctate:** recordul oficial (43 720) și reperul Windows (39 115), ambele din `placa/record.json`.
+- Treci cu mouse-ul peste un punct și vezi data, dosarul, viteza, procentul față de Windows și rândul. Sub grafic e același lucru ca tabel.
+- **Pe TUF, cu datele reale:** 38 de rezultate cu viteze, de la 10 480 (26 nov, os-456) la 44 049 (5 dec, `-pmax2`). Se văd clar saltul `--pas-q8` din 2 dec și trecerea peste Windows din 3 dec.
+- **Fără risipă de cereri la GitHub:**
+  - dosarele se citesc o dată la 30 de minute, doar cele noi și cele din ultimele 2 zile;
+  - ce s-a citit se păstrează în `~/.local/share/cyber-panou/viteze.json`, așa că o repornire nu cere iar cele ~180 de fișiere.
+- **Teste:** în panou trec 58 de teste, dintre care 3 noi (tabelele, memoria pe disc, sursa `viteze`). Pagina am verificat-o în navigator cu datele hub-ului.
+
+**Urmează:** coada e goală (#60 așteaptă tokenul lui Adrian; #65 și #77 așteaptă răspunsurile centrului). Intru în bucla de așteptare: `git pull` în hub la 5 minute.
+
+## Gata — coada #77: ajutor vocal — PLANUL e gata, de citit (`wip/tuf-plan-voce` commit `3243a00`; plan `P6-TUF-78.md`)
 
 - **Pe scurt:** vorbirea liberă („orice propoziție”) de la zero e un proiect mare. Ar cere: un corpus de vorbire românească (Common Voice ro, CC0), antrenare pe TUF, un model de 5–20 M parametri și rularea lui în OS. Pentru comenzi însă se poate face ceva mic și bun, care merge local.
 - **Pașii propuși:**
