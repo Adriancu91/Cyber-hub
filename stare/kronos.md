@@ -1,15 +1,16 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-05 17:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-12-05 20:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
 - Rețeta: **R ≈ 1,43 confirmat** (comb la 42 min: 1,5297 / 1,5267; praguri 1,5343 / 0,5444).
 - Datele: A + C cea mai bună la 42 min (1,4706 / 0,5403), dar la 40 / 38 min engleza trece de 0,5444 → scara A + C închisă.
+- **S160 (1), A singură la 40 min: ATINGE ținta** — română 1,5171, `examen_bpb` 0,5310, cod / numere în prag; validă (6.052 MB / 64 °C). Prima treaptă sub 42 min. Confirmarea (sămânța 1164) rulează din 20:00, gata ~20:45.
 - S161 gata: biletul executantului nu mai blochează după o repornire Windows ↔ OS.
 - **S162 (C-182 a) — `oprit` la probă:** unealta `unelte/live_hub.py` + 6 teste gata (1703 teste trec), dar rularea fără om nu are voie să ia tokenul GitHub → **nimic scris încă** în `live/kronos.json` / ramura `kronos/live`.
 
 ## Urmează
-- **S160 (noaptea 5→6 dec, de la 19:00, placa):** scara cu **A singură**: 40 min + confirmare, apoi 38 min + confirmare (1–4 rulări de ~50 min), **fără** starea live. Predarea K2 doar după ce rezultatele sunt urcate.
+- **S160 (în lucru, noaptea 5→6 dec):** după confirmarea la 40 → treapta de 38 min + confirmare (dacă le cere regula), **fără** starea live; placa liberă pentru centru după ~21:40 sau ~23:30. Predarea K2 doar după ce rezultatele sunt urcate.
 - S162 reia proba de 3 min după alegerea lui Adrian (token separat sau probă cu el de față); apoi starea live la fiecare antrenare.
 - Ziua Kronos nu cere placa.
 
