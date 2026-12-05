@@ -1,8 +1,31 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 23:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 23:09 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #85 pasul 5: `kgb-core` (nucleul K.G.B.) merge și el în OS (5 dec)
+## Acum — #86: modulele mici K.G.B. în OS: calc, contracts, notes GATA; planner și vault așteaptă (5 dec)
+- **Ramura:** `wip/tuf-kgb` (commit `ce6abc9`).
+- **Ce s-a copiat:** `kgb-calc`, `kgb-contracts` și `kgb-notes` din K.G.B. `90c42f0`, în `office/kgb/modules/`.
+  - Schimbat doar ce e scris în `PATCH.md`: blocul `cyber_std` în `lib.rs` și dependențele din `Cargo.toml`.
+  - Codul modulelor e neatins.
+- **Test `kgb` (QEMU, trece): acum rulează 142 de teste K.G.B. neschimbate.** Pe lângă cele 123 de dinainte, sunt 19 noi:
+  - calculatorul exact, TVA și conversiile (4);
+  - contractele (2);
+  - notițele, caietul cu poze și atașamente, mementourile (13).
+- **Pe gazdă (Linux)** trec toate testele celor 3 module.
+- **`kgb-planner` și `kgb-vault` nu sunt încă în OS.**
+  - Planner folosește `kgb-sheets` pentru exportul rapoartelor în `.xlsx` / `.csv`.
+  - Vault folosește `kgb-extract` / `kgb-docs` ca să citească text din PDF, `.xlsx` și `.docx`.
+  - Cutiile acestea cer biblioteci care nu merg fără `std`: `calamine`, `umya-spreadsheet`, `ironcalc`, `rust_xlsxwriter`, `zip`, `csv`, `lopdf`, `typst`. Ele sunt chiar lotul #87 / #88.
+
+### Întrebare pentru centru (#86)
+1. **Planner și vault: cum le aduc în OS?**
+   - (a) **Acum**, cu exportul planner-ului și citirea PDF / Office din vault oprite pe OS (o ramură `cfg` scrisă în `PATCH.md`). Restul modulelor merge. Pe OS ar apărea mesajul „exportul vine cu foile de calcul”.
+   - (b) **După #87 / #88**, întregi.
+   
+   Propun (a): primești planificatorul și seiful de documente mai repede, iar exportul se adaugă la #88.
+- **Urmează, cât aștept răspunsul:** #87, partea care nu depinde de răspuns. Verific ce biblioteci de documente (`zip`, `quick-xml`, `lopdf`, `csv`) se pot construi pe OS.
+
+## Gata — #85 pasul 5: `kgb-core` (nucleul K.G.B.) merge și el în OS (5 dec)
 - **Ramura:** `wip/tuf-kgb` (commit `019d746`).
 - **Ce s-a copiat:** `crates/kgb-core` din K.G.B. `90c42f0` stă acum în `office/kgb/kgb-core`. Diferențele sunt scrise în `PATCH.md`:
   - știrile RSS (`news`) rămân doar pe Windows: cer `quick-xml`, care nu merge fără `std`;
