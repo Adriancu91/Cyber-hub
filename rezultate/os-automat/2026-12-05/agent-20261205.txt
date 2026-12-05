@@ -200,3 +200,20 @@ Nu exista date despre temperatura. Nu au aparut randuri noi in jurnal, deci nici
 - Firul 5 a fost oprit fortat (codul -9).
 - Pe stick-ul USB, o scriere a durat 812 ms, desi media e de 4 ms.
 
+2026-12-05 10:29 tura 1
+Calculatorul tocmai a pornit (de 3,5 secunde) și nu rulează nicio lucrare; în /usb/lucrari nu e nicio fișă.
+Nu există cifre de antrenare (pași, viteză, pierderi) și nici temperatură în date.
+Memorie: liberă ~130,7 GB, folosită ~35 MB. Pornirea a durat 2,9 secunde.
+Discuri: SSD-ul de 512 GB și stick-ul USB sunt găsite, iar stick-ul permite scriere. Mouse-ul și tastatura funcționează.
+Rețeaua merge la 100 Mb/s, cu adresa 192.168.0.151.
+Abateri: nicio eroare. Placa de rețea a semnalat „LAN_INIT_DONE nu a venit”, deși legătura a pornit. Pașii ei de pornire au fost testați doar pe model, nu pe calculator. Cititorul de carduri e gol, ceea ce e normal.
+
+2026-12-05 10:40 tura 6
+**Pornit de aproximativ 10 minute și 45 de secunde.** Nicio lucrare nu rulează și nu există fișe de lucru în /usb/lucrari, deci nu există pași, viteză sau pierderi de raportat. Temperatura nu apare în date.
+
+**Memorie:** liberă aproximativ 127 GB, folosită aproximativ 990 MB. Heap-ul este ocupat aproape complet: 622146 din 641124 KiB, adică circa 97%.
+
+**Rețea:** placa Intel I219-LM este conectată la 100 Mb/s, cu adresa 192.168.0.151. Au fost trimise 489 de pachete și primite 830.
+
+**Jurnal:** nu există rânduri noi, deci nici erori sau avertismente noi.
+
