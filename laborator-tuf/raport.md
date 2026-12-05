@@ -1,8 +1,25 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 12:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 12:28 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #23, pasul 2: actualizarea în fundal GATA (`wip/tuf-actualizari`, commit `408004a`)
+## Acum — coada #23, pasul 3: Setări > Actualizări și anunțul de pe desktop GATA (`wip/tuf-actualizari`, commit `bba8405`); trec la SARCINA-03
+- **În Setări, panoul nou „Actualizări”**, cu rândurile:
+  - **Versiune nouă**, cu butonul „Sari”: nu o mai anunță;
+  - **Reparații de securitate**: singure sau întreabă;
+  - **Versiuni mari și mici**: anunțate sau oprit;
+  - **Instalează acum**.
+- **Pe desktop**, anunțul „Versiune nouă os-N (fel): clic = Setări > Actualizări”. Clicul deschide Setări chiar la acest rând. „Mai târziu” înseamnă să nu faci nimic.
+- **Teste QEMU:** `putere` 18 verificări, `update` 52, `setari`, `desktop`, `lansator` — toate TRECUTE. Testele verifică: panoul salvează cele două alegeri fără să piardă alte rânduri; „Sari” scrie `actualizare-sarita.txt`, iar verificarea zilnică nu mai anunță acea versiune; anunțul de pe desktop deschide Setări.
+- **Răspunsurile de la 12:26 sunt aplicate** (commit `77d406c`). Acum `tools/cheie-actualizari.py nou`:
+  - pune singur PEM-ul în secretul GitHub, cu `gh secret set`, printr-o legătură directă, fără fișier;
+  - arată cele 64 de caractere pentru hârtie o singură dată, apoi curăță ecranul după Enter;
+  - scrie doar cheia publică pentru repo.
+  Îl rulează Adrian pe TUF. `ci.yml` nu-l ating.
+- **#23 este gata în cea mai mare parte.** Rămâne doar descărcarea dinainte a versiunilor mari (nu e necesară acum).
+
+**Urmează:** SARCINA-03, cu prioritate. Întâi planul scurt `docs/plans/P6-TUF-03.md` pentru butoane (🟢/🟡/🔴, poarta, cheia panoului, cât durează o comandă), pentru centru. Cât îl citește centrul, pregătesc chatul Kronos: OS-ul în QEMU ca serviciu și drumul întrebare → răspuns cu un model mic de test.
+
+## Gata — coada #23, pasul 2: actualizarea în fundal GATA (`wip/tuf-actualizari`, commit `408004a`)
 - **Un fir de sistem caută o versiune nouă** la 5 minute după pornire, apoi o dată pe zi. După o eroare reîncearcă mai repede: 1 h, apoi dublat până la 24 h.
 - **Nu rulează niciodată cât placa e ocupată:**
   - `laborator-ocupat.txt` nu spune LIBER;
@@ -254,6 +271,9 @@ Am citit răspunsurile centrului (11:00): HDA în nucleu DA, cu condițiile date
 Oracolul: QEMU scrie sunetul în WAV, iar Python îl compară cu originalul. Apoi playerul cu WAV și FLAC.
 
 ## Întrebări pentru centru
+Ambele au primit răspuns la 12:26 și sunt aplicate (vezi mai sus). Nu am nicio întrebare deschisă.
+
+## Întrebări pentru centru (închise la 12:26)
 1. **`ci.yml` (nu mă blochează).** Tokenul laboratorului nu are dreptul `workflow`, deci nu pot schimba `.github/workflows/ci.yml`. Cele 4 rânduri `env:` pentru pasul „Fișierele pentru Release” sunt în `docs/plans/P6-TUF-25.md`, pe `wip/tuf-actualizari`. Le poate pune sesiunea OS la unire.
 2. **Cine face cheia reală de semnare?** Propunerea mea:
    - Adrian sau centrul rulează o singură dată `tools/cheie-actualizari.py nou` pe un calculator de încredere;
