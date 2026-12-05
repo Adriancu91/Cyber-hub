@@ -253,3 +253,4 @@
 - 2026-12-04 20:15 — S158 (1) A + C la 42 min verificat: română 1,4706 / 0,5403, martorii în prag → „ajută”, bate C cu 0,0163 → cea mai bună. S158 (2) A + C la 38 min pe placă din 19:59 (~20:45).
 - 2026-12-04 23:15 — S158 (2) A + C la 38 min verificat: română 1,4879 ✓, dar examen_bpb 0,5480 > 0,5444 → nu atinge ținta (limita e engleza). S159 aprobat: A + C la 40 min (+ confirmare dacă atinge), după testele OS de la noapte sau noaptea 5→6.
 - 2026-12-05 02:15 — S159 (1) A + C la 40 min pornită 01:39 pe placă (după os-588 (c)), sfârșit ~02:30; pre-înreg. date_d3 urcată, 1697 teste trec. Rezultatul îl verific la 05:15.
+- 2026-12-05 05:15 — S159 (1) terminat ~02:31 (placa predată lui os-590 D3), rezultat nescris: workstation-ul tace din 02:46 (executantul din 01:39). Semnalat lui Adrian (repornire în Windows).
