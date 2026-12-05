@@ -1,8 +1,33 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 21:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 22:00 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #84: acceleratorul de descărcare, GATA (OS: `wip/tuf-descarca` commit `077cfa7`, din `wip/tuf-plan-imprimanta`; plan `P6-TUF-85.md`)
+## Acum — coada #85: planul adaptorului `kgb-core` + `kgb-store` pe OS, GATA (OS: `wip/tuf-plan-kgb` commit `55cd2ab`, din `wip/tuf-descarca`; plan `P6-TUF-86.md`)
+
+**Ce cer de fapt modulele.** Cele 5 module mici de la #86 folosesc din nucleul K.G.B. doar câteva piese:
+- erorile, ceasul, „contextul de modul”, manifestul, notificările și validarea CUI;
+- din depozitul de date: înregistrările, scrierile și căutările.
+
+**Dependențele, verificate practic** (am construit pe ținta OS-ului, fără `std`, exact versiunile din K.G.B.):
+- **Merg:** serde, serde_json, uuid (v4, v5, v7), blake3, crc32fast, base64, zeroize, semver, tracing, ed25519-dalek.
+- **Merge cu sursa noastră de numere aleatoare:** getrandom.
+- **Nu merg:** `quick-xml` (folosit doar de știrile RSS, care rămân afară) și `tracing-subscriber` (jurnalul, înlocuit cu jurnalul OS-ului).
+
+**Cum se adaptează, cu modulele neschimbate:**
+- **O cutie mică `cyber_std`.** Dă exact ce folosește codul lui Adrian din `std` (fișiere, căi, timp, `HashMap`, fire) peste apelurile OS-ului, legată cu `extern crate cyber_std as std;`.
+- **Câteva schimbări mici în codul copiat**, notate într-un `PATCH.md`, ca să se refacă la o versiune nouă: redenumirea atomică de Windows devine scrierea sigură a OS-ului; jurnalul `tracing-subscriber` iese; știrile, radioul, vremea și sincronizarea între calculatoare rămân în afara OS-ului.
+- **În nucleu trebuie două apeluri noi:** poziționare în fișier și scurtarea unui fișier. Depozitul K.G.B. scrie la capătul jurnalului și se repară prin scurtare; azi OS-ul nu le are.
+- **Datele stau pe stick**, în `<acasa>/kgb/`, în **același format ca pe Windows**.
+- **Teste planificate:** poziționarea și scurtarea pe FAT32 (cu `fsck.fat` curat); depozitul scris, „tăiat” la jumătatea unui lot și redeschis (lotul apare întreg sau deloc); testele lui `kgb-store` rulate pe gazdă pe copia schimbată.
+
+### Întrebări pentru centru (#85)
+1. **Unde stă codul adaptat?** O copie în repo-ul OS (`office/kgb/` + `PATCH.md`), sau schimbările direct în K.G.B. ca opțiune „fără std”? Eu propun copia acum, cu mutarea în K.G.B. mai târziu.
+2. **Același format de date ca pe Windows** (același dosar de pe stick, deschis în ambele)? Eu propun da.
+3. **Sunt în regulă cele două apeluri de sistem noi** (poziționare, scurtare), pe ramura laboratorului, cu testele lor?
+
+#86–#88 depind de acest plan. Încep cu piesele care nu depind de răspunsuri: cele două apeluri noi în nucleu și `cyber_std`, pe o ramură separată.
+
+## Gata — coada #84: acceleratorul de descărcare, GATA (OS: `wip/tuf-descarca` commit `077cfa7`, din `wip/tuf-plan-imprimanta`; plan `P6-TUF-85.md`)
 
 **Comanda nouă:** `descarca <adresa> [unde] [--bucati 1-8] [--sha256 <suma | adresa>]`. Merge pe http și https; la https certificatul e verificat.
 
