@@ -1,8 +1,37 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 12:52 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 13:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — SARCINA-03: butoanele și chatul MERG pe TUF (`wip/tuf-panou-comenzi`, commit-uri `068c417`, `51939e0`, `6c5edb9`); aștept modelul #513
+## Acum — coada #24, pasul 1: magazinul de aplicații, catalogul semnat GATA (`wip/tuf-actualizari`, commit `541cc7f`); SARCINA-03 așteaptă doar modelul #513
+- **Programul nou `magazin`** (deocamdată doar comenzi; fereastra vine la pasul 2):
+  - `magazin` sau `magazin lista`: aplicațiile pe categorii, cu mărimea, drepturile cerute și ce e deja instalat;
+  - `magazin cauta <cuvinte>`;
+  - `magazin instaleaza <nume>`: instalează întâi ce îi lipsește, apoi aplicația;
+  - `magazin actualizari`;
+  - `magazin sterge <nume>`.
+- **Siguranța, cum a hotărât Adrian (nesemnat = niciodată):**
+  - Catalogul e luat doar dacă semnătura e bună, cu aceeași cheie ca actualizările. Fără cheie în OS, magazinul e închis.
+  - Fiecare pachet trebuie să aibă exact suma SHA-256 din catalogul semnat. `module.toml` din pachet trebuie să aibă același nume și aceeași versiune ca în catalog.
+  - Un pachet refuzat nu lasă nimic pe disc.
+  - Nu se instalează nimic cât `auto/teste.txt` e pe stick.
+- **Catalogul:** `tools/mkcatalog.py` îl face din pachetele `.cum` și îl semnează. Adresa implicită e `cyber-magazin/releases/latest/download/`. Depozitul îl face mai târziu sesiunea OS sau Adrian; până atunci magazinul spune doar că nu găsește catalogul.
+- **Teste:**
+  - QEMU `magazin`: TRECUT, cu un server de catalog imitat (cheia de TEST). Verifică:
+    - fără cheie, refuz;
+    - catalog nesemnat, refuz;
+    - semnătură străină, refuz;
+    - suma greșită, refuz;
+    - alt nume în pachet, refuz;
+    - instalarea cu dependență merge;
+    - „deja instalat”;
+    - actualizări: salut 1.0 → 1.1;
+    - ștergerea merge.
+  - Regresii TRECUTE: `modules`, `update`.
+- **SARCINA-03:** butoanele și chatul merg pe TUF. Modelul #513 nu a sosit încă prin Taildrop; îl așteaptă o preluare automată.
+
+**Urmează:** pasul 2 din #24, fereastra magazinului (categorii, căutare, pagina aplicației, fila Actualizări). Când sosește #513: verificarea, modelul pus în OS-ul din QEMU, „PANOU COMPLET”.
+
+## Gata — SARCINA-03: butoanele și chatul MERG pe TUF (`wip/tuf-panou-comenzi`, commit-uri `068c417`, `51939e0`, `6c5edb9`); aștept modelul #513
 - **Butoanele lucrează**, pe OS-ul din QEMU de pe TUF. Pagina arată mereu „OS-ul din QEMU de pe TUF”.
   - 🟢 rulează pe loc: `uptime` a răspuns în ~3 s, prin panoul instalat, `nr=7`, cod 0.
   - 🟡 merge doar pentru lista v2 și doar după „Sigur? Da / Nu”. Am încercat `tastatura us`: a cerut confirmarea, apoi a rulat.
