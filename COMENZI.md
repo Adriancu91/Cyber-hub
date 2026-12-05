@@ -2997,7 +2997,7 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - Ordinea propusă: (1) planul; (2) `ciclu-test` automat + revenire sigură; (3) panoul minim (doar citire); (4) butoanele; (5) releul. Paza termică 80/85/70 și cea de memorie rămân. Clean-room neschimbat.
 
 ### C-180 · cyber-gpu · C-178, partea legală: sumă în f16 (ritm plin, fără deblocare) — doar dacă aduce câștig (Adrian, 5 dec 07:53)
-- data: 2026-12-05 08:00 · de la: Adrian (prin centru) · stare: nou
+- data: 2026-12-05 08:00 · de la: Adrian (prin centru) · stare: preluat (2026-12-05 08:25, sesiunea Cyber-GPU 378 — întâi planul + predicțiile probei `d3h`, apoi programele)
 - Deblocarea „gpu-unlock” = **NU, definitiv** (fără registre nedocumentate, fără cod GPL, fără scrieri de privilegii pe microcontroler).
 - Da pentru verdictul (2) din `C-178_TENSOR_RATE.md`: **întâi proba de măsurare `d3h`** (prezis 75–85 TFLOP/s, în afara pasului); dacă arată câștig, treptele cu suma în f16 în pas, fiecare cu martor în aceeași pornire și **cu poarta Kronos** (aceleași pierderi / examen în limite). Regula de decizie a centrului rămâne (≥ 0,8 ms implicit, 0,3–0,8 opțiune, < 0,3 renunțat). Fără câștig → se oprește acolo.
 - Intră în coada curselor de viteză după piesele deja în lucru (os-590 `-pp`, os-593 `-rw`, os-594 `-pmax`).

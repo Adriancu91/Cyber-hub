@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 08:12 · sarcina: C-157/C-169 — CI ae0ea92, citirea rezultatelor de pe placă (os-595 -pmax), altfel o piesă nouă din profilul os-588 (plan + predicții) · estimat gata: 10:30
+ocupat · început 2026-12-05 08:12 · sarcina: C-180 — proba `d3h` (sume f16, doar timp): plan + predicții, programele NAK, SIMULARE, nota pentru OS · estimat gata: 10:30
