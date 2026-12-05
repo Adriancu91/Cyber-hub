@@ -1,8 +1,28 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 13:59 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 14:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — SARCINA-03 (13:35): recordul oficial în panou, GATA (`wip/tuf-panou-comenzi`, commit `17e284a`)
+## Acum — coada #26: seiful GATA, cu fereastra de parolă (`wip/tuf-actualizari`, commit `07fa031`)
+- **Fereastra de parolă:** desktopul o deschide singur, o dată, când există un seif închis.
+  - Literele apar ca `*`. Tab sau butonul „Arată” le arată.
+  - Enter deschide seiful. Esc („Mai târziu”) închide fereastra; seiful rămâne închis.
+  - La parolă greșită apare mesajul „parola nu deschide seiful. Mai încearcă.”, cu câmpul gol.
+  - Captura: `tests/screens/seif.png`.
+- **Închiderea singură:** `seif inchide-dupa 15` închide seiful după 15 minute fără folosire (0 = niciodată, și așa e implicit). Setarea se salvează în setări.
+  - Cheia se șterge din memorie la cel mult 30 s după limită.
+  - Niciun secret nu mai e dat după limită.
+- **Teste QEMU TRECUTE:**
+  - `seif`, cu 34 de verificări: tot ce era înainte, plus limita, închiderea singură, fereastra (parolă greșită apoi bună), fereastra pornită de desktop și Esc;
+  - regresii: `desktop`, `sysapps`, `lansator`, `putere`, `drepturi-aplicatii`, `confidentialitate`.
+- **Seiful real nu l-am creat.** Îl face Adrian cu parola lui: `seif creeaza` în terminal, apoi `seif importa`. De la următoarea pornire apare fereastra.
+- **Rămâne pe mai târziu**, mic: nucleul să citească și el secretele din seif. Azi le citește doar din fișiere; tokenul pentru rapoartele automate rămâne oricum afară, cum a ales Adrian.
+
+**Urmează:** #25, pașii rămași:
+- fereastra „Permite / Anulează” la instalarea din Fișiere;
+- notificarea pe desktop la primul refuz;
+- panoul „Aplicații și drepturi” din Setări, cu retragere.
+
+## Gata — SARCINA-03 (13:35): recordul oficial în panou, GATA (`wip/tuf-panou-comenzi`, commit `17e284a`)
 - Panoul citește acum recordul din `placa/record.json`, sursa oficială.
 - **Pastila de sus** arată recordul oficial: **43 720 simb/s · 111,8 %**, adică os-595.
 - **Fila Placa** arată recordul, versiunea, piesa, data și dovada. Mai jos, cu litere mai mici: „cel mai bun cu opțiune: 44 049 simb/s · 112,6 % · --pas-q8-pmax2 (opțiune, în confirmare)”.
