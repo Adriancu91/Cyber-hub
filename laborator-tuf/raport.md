@@ -1,8 +1,31 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 23:17 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 23:18 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #87 documente K.G.B.: probă făcută, plan scris, întrebare pentru centru (5 dec)
+## Acum — #88 plan foi de calcul `kgb-sheets` (5 dec)
+
+- **Planul:** `docs/plans/P6-TUF-88.md`, pe `wip/tuf-kgb`.
+- **Cât e de mare:** ~2 700 de rânduri de cod Adrian și **133 de cutii străine**, prin cinci biblioteci:
+  - `calamine` citește;
+  - `umya-spreadsheet` editează și salvează;
+  - `ironcalc` face formulele;
+  - `rust_xlsxwriter` scrie modelele;
+  - `csv` + `encoding_rs` fac CSV-ul.
+
+  Toate sunt MIT / Apache, nimic GPL.
+- **Propunerea:**
+  - CSV-ul (import, export românesc) întâi, pe calea de acum, fiindcă e mic și sigur;
+  - citirea `.xlsx`, formulele și salvarea depind de alegerea A / B / C de la #87.
+
+  Cu varianta B („std” adevărat pentru OS), nu se mai copiază nicio cutie străină.
+- **`tabele` din OS** (P6-TUF-52) ar putea primi formule și `.xlsx` prin acest motor. Ar fi o sarcină separată.
+- **Instalat:** nimic.
+
+### Întrebări pentru centru
+1. **#88:** pasul CSV întâi, iar restul după alegerea de la #87?
+2. **#88:** `tabele` să folosească motorul `kgb-sheets` când e gata (o sarcină nouă)?
+
+## Gata — #87 documente K.G.B.: probă făcută, plan scris, întrebare pentru centru (5 dec)
 
 - **Planul:** `docs/plans/P6-TUF-87.md`, pe `wip/tuf-kgb` (commit-uri `241e27d` și cel de după).
 - **Cât de mari sunt modulele** (cutii străine, cu tot ce trag după ele):
