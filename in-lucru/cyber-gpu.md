@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 09:15 · sarcina: C-157 p.2 — comparația os-590 -pp (rezultat de pe placă) · estimat gata: 10:15
+liber · terminat 2026-12-05 09:20 · următorul pas: CI-ul lui 00a856a; comparațiile de pe placă când rulează (os-595 -pmax, os-593 -rw, --proba-gol-lansari, -wsf / -wsu, -pmax2, apoi --proba-d3h H1–H3 / C-180); altfel alt punct din coada C-157 fără placă
