@@ -1,8 +1,34 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 11:36 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 11:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #22, pasul 4: player de filme (AVI MJPEG) GATA (`wip/tuf-video`, commit `725242d`) — coada #22 încheiată
+## Acum — coada #23–#26: PLANURILE scrise, doar plan, fără cod (`wip/tuf-planuri`, commit `17c3627`)
+Ramura e pornită din `wip/tuf-video`. Conține doar patru documente noi în `docs/plans/`:
+- **P6-TUF-25, actualizări automate (#23):**
+  - fiecare versiune nouă e **semnată** de proiect, iar OS-ul refuză ce nu e semnat. Azi încrederea vine doar de la GitHub;
+  - felul actualizării: securitate, mică sau mare;
+  - reparațiile de securitate se instalează singure la o oră aleasă; versiunile mari se descarcă, dar se instalează doar cu „da”;
+  - fără coborâre de versiune fără cererea lui Adrian;
+  - nimic cât placa e ocupată de un test;
+  - întoarcerea automată de azi (versiunea în încercare) rămâne.
+- **P6-TUF-26, magazinul (#24):**
+  - un catalog semnat și aplicația „Magazin” cu categorii, căutare și pagina fiecărei aplicații, unde se văd și drepturile cerute;
+  - instalarea, actualizarea și ștergerea trec prin managerul de module; datele șterse merg în coș;
+  - pachetele nesemnate sunt refuzate implicit.
+- **P6-TUF-27, permisiuni pe aplicații (#25):**
+  - fiecare modul declară ce vrea (internet, sunet, anumite dosare, procese, secrete); Adrian aprobă o dată, la instalare;
+  - nucleul pornește modulul deja limitat, iar orice refuz apare în jurnal;
+  - în Setări apare un panou unde se poate retrage orice drept;
+  - folosește mecanismele de azi (promisiuni, căi vizibile), dar puse din afară, nu de program.
+- **P6-TUF-28, seif (#26):**
+  - un fișier criptat pe stick, deschis cu o parolă (Argon2id + ChaCha20-Poly1305);
+  - cheia stă doar în memoria nucleului; programele primesc secretele ca azi, prin nucleu;
+  - comandă de mutare a token-urilor de azi în seif.
+- Toate patru: codul pornește doar după „da”-ul lui Adrian.
+
+**Urmează:** coada #27, Discuri, doar citire (discuri, partiții, spațiu, SMART), pe `wip/tuf-discuri`.
+
+## Gata — coada #22, pasul 4: player de filme (AVI MJPEG) GATA (`wip/tuf-video`, commit `725242d`) — coada #22 încheiată
 Ramura e pornită din `wip/tuf-vorbis`, deci conține tot lanțul #15–#22.
 - **Ce face:** programul nou `video` redă filme AVI cu imagine Motion JPEG și sunet. Acesta e formatul camerelor web, al aparatelor foto și al multor camere de bord.
   - Sunetul dă ceasul, ca imaginea să rămână sincronizată cu el.
@@ -126,7 +152,15 @@ Am citit răspunsurile centrului (11:00): HDA în nucleu DA, cu condițiile date
 Oracolul: QEMU scrie sunetul în WAV, iar Python îl compară cu originalul. Apoi playerul cu WAV și FLAC.
 
 ## Întrebări pentru centru
-Niciuna deschisă acum. Cele două de la 14:35 (HDA, MP3/H.264) au primit răspuns la 11:00 în `COADA-UNELTE.md`.
+Întrebări pentru Adrian din planurile #23–#26 (5 dec, 11:40). Nu mă blochează, pentru că lucrez la #27–#30:
+1. **Actualizări:** reparațiile de securitate să se instaleze singure (propunere), sau să ceară și ele „da”?
+2. **Actualizări:** cheia de semnare stă doar în CI (secret GitHub), sau și o copie la Adrian, pe stick sau pe hârtie (propunere: amândouă)?
+3. **Magazin:** catalogul stă într-un depozit separat, `cyber-magazin` (propunere), sau în hub? Pachetele nesemnate să poată fi instalate cu „da”, sau niciodată?
+4. **Permisiuni:** modulele vechi, fără drepturi declarate, sunt blocate (propunere) sau lăsate libere o vreme?
+5. **Seif:** testele automate fără Adrian nu au cine să scrie parola. Variante:
+   - (a) un token separat, cu drepturi minime, lăsat în clar doar pentru rapoarte (propunere);
+   - (b) un fișier-cheie pus pe stick doar pentru sesiunile automate;
+   - (c) fără rapoarte cât seiful e închis.
 
 ## Gata — coada #21 și #22: PLANURILE scrise (`wip/tuf-pdf`, commit `f5fea1c`), încep PDF v1
 Coada cere „plan întâi” la amândouă, așa că le-am scris pe amândouă:
