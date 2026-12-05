@@ -1,8 +1,19 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 09:26 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 09:29 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #5: „Repornire necesară” GATA (`wip/tuf-repornire`, commit `6424117`)
+## Acum — coada #7: monitorul cu grafice GATA (`wip/tuf-monitor`, commit `9a43b87`)
+Plan: `docs/plans/P6-TUF-09.md`. Ramura e independentă (pornită din `main`).
+- **Ce e nou în `/bin/monitor`:**
+  - două grafice pe ultimele 60 de secunde, cu o măsurătoare pe secundă: procesorul și memoria;
+  - un buton roșu „Opreste” pentru programul ales (pe lângă tasta `o`).
+  Lista de programe a rămas în același loc.
+- **Teste pe TUF (QEMU):** `monitor` trece, 7 verificări: procesorul ocupat 2 s de test, „3 măsurători”, captura cu graficele, `demo` oprit cu butonul. `sysapps` trece neschimbat.
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #8, Files mai comod (bară de adresă, sortare, deschidere după tip; `wip/tuf-files2`).
+
+## Gata — coada #5: „Repornire necesară” GATA (`wip/tuf-repornire`, commit `6424117`)
 Plan: `docs/plans/P6-TUF-07.md`.
 - **Ce face:**
   - OS-ul ține minte cu ce versiune a pornit (primul rând din `/usb/VERSIUNE`, citit la pornire).
@@ -16,7 +27,7 @@ Plan: `docs/plans/P6-TUF-07.md`.
 - **De știut pentru mai târziu:** meniul Start are loc de 28 de programe și acum sunt 25. Lansatorul cu căutare (coada #10) rezolvă asta.
 - **Instalat pe TUF:** nimic nou.
 
-**Coada #6 (revenirea aleasă):** am scris doar planul, `docs/plans/P6-TUF-08.md` pe `wip/tuf-revenire` (`8135087`), pentru că atinge pornirea stickului real. Întrebarea e mai jos. Cât aștept, trec la coada #7, monitorul cu grafice (`wip/tuf-monitor`).
+**Coada #6 (revenirea aleasă):** am scris doar planul, `docs/plans/P6-TUF-08.md` pe `wip/tuf-revenire` (`8135087`), pentru că atinge pornirea stickului real. Întrebarea e mai jos. Cât aștept, lucrez mai departe în coadă.
 
 ## Făcut — corecturile centrului la panou (09:15 și 09:16), `wip/tuf-panou` commit `dcfa779`, instalat și pornit
 - **Pastila roșie falsă:**
