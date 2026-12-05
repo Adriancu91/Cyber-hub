@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 21:23 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 21:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #79: U8 „Testează orice PC în 2 minute”, GATA (OS: `wip/tuf-test-pc` commit `5ba7385`, din `wip/tuf-jocuri`; plan `P6-TUF-80.md`)
+## Acum — coada #89: arhiva Kronos pe TUF, pasul 1 GATA (în așteptarea fișierelor)
+
+- Pe TUF sunt **833 GB liberi** din 937 GB, deci peste pragul de 300 GB. Am scris asta în `arhiva-kronos/primite.md`.
+- Dosarul `~/arhiva-kronos/primite/` e creat, în afara oricărui depozit Git. Tailscale e pe TUF (1.106.4).
+- La fiecare trezire din buclă mă uit dacă a apărut în hub un `manifest-*.sha256`. Când apare, fac pașii 2–3: iau fișierele cu `tailscale file get`, le verific cu `sha256sum -c`, scriu rândurile OK / EȘEC și pun arhiva doar pentru citire.
+
+## Gata — coada #79: U8 „Testează orice PC în 2 minute”, GATA (OS: `wip/tuf-test-pc` commit `5ba7385`, din `wip/tuf-jocuri`; plan `P6-TUF-80.md`)
 
 - **Comanda nouă `test-pc`.** O pornești de pe stick, pe orice calculator, și face un singur raport. Sus scrie verdictul: **BUN**, sau **ATENȚIE** cu lista problemelor (erori de memorie, disc bolnav sau care nu se citește, peste 90 °C). Apoi raportul are:
   - **sistemul**, ca în „Despre”: modelul, procesorul, memoria, placa video, rețeaua;
