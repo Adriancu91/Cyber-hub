@@ -470,3 +470,9 @@ Lipsesc din date pasii, viteza, pierderile si temperatura. Jurnalul nu are randu
 
 **Lipsesc din date:** pasii, viteza, pierderile si temperatura nu sunt raportate.
 
+2026-12-05 16:22 tura 21
+**Acum:** nu ruleaza nicio lucrare (lista din /usb/lucrari e goala). Placa video repeta in bucla testul C-55 „fereastra cu Adrian” (P6-42), cam o data la 0,6 secunde.
+**Cifre:** pornit de ~42,5 minute. Memorie libera ~126 GiB, folosita ~1,2 GiB; zona de lucru a sistemului e plina 74% (~650 din ~874 MiB). Jurnalul nu are pasi, viteza, pierderi sau temperatura.
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151, 3625 pachete trimise si 5587 primite.
+**Abateri:** nicio eroare si niciun avertisment. Semnalul catre canalul de lucru al placii video se citeste inapoi ca 0, dar jurnalul spune ca asa e normal. Au fost doua mici opriri in bucla, de 0,85 s si 0,34 s.
+
