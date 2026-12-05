@@ -506,3 +506,16 @@ Lipsesc din date pasii, viteza, pierderile si temperatura. Jurnalul nu are randu
 
 **Abateri:** jurnalul nu are randuri noi, deci nu apare nicio eroare sau avertisment. Nu exista cifre de pasi, viteza sau pierderi, pentru ca nu ruleaza nimic. Temperatura nu e raportata.
 
+2026-12-05 17:06 tura 11
+**Ce ruleaza:** testul de antrenare „mini” pe placa video s-a terminat cu bine (verdict 1). Nu e nicio lucrare in coada. Calculatorul e pornit de aproximativ 21 de minute, iar reteaua e conectata la 100 Mb/s.
+
+**Cifre mini:** 10 pasi terminati pe placa. Un pas dureaza cam 3,6 ms pe placa si 4,3 ms in total, din care aproape tot e asteptarea dupa placa. Viteza e de circa 17.700 simboluri pe secunda.
+
+**Precizie fata de calculul de referinta:** pierderea difera cu cel mult 0,0000001, greutatile cu 0,0000088, iar norma cu 0,0000006.
+
+**Memoria:** libere aproximativ 126 GiB, folosite circa 1,2 GiB. Zona de lucru a programelor (heap) e plina pe la 42%. Pe stick nu s-a scris nimic.
+
+**Abatere:** testul „antrenare-513” are verdict 0, adica nu a trecut sau nu e confirmat. Memoria ceruta la inceput a fost obtinuta si lotul are 6 secvente pe pas. Jurnalul nu arata cifre de pasi sau de pierdere pentru acest test.
+
+**Temperatura:** nu apare in datele primite.
+
