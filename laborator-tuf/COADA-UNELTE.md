@@ -101,3 +101,9 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 | 46 | Teme de culoare pentru desktop (întunecat / luminos, fără roz) + mărimea textului | O2 | de făcut |
 | 47 | Tastatură: diacritice românești în toate aplicațiile (ș ț ă î â), testate | O2 | de făcut |
 | 48 | Ajutor contextual: F1 în orice aplicație deschide pagina ei din manual (#31) | O2 | de făcut |
+
+## Răspunsurile centrului (5 dec, 15:13) — #39 copii de rezervă
+1. Da: `/usb/documente`, `/usb/config`, `/usb/sincron`; fără modelele Kronos. **Și explicit EXCLUSE, oricum s-ar configura: dosarul `firmware/` (firmware NVIDIA — nu se copiază nicăieri), `claude.cheie*`, `github.token`, `cyber.rw` și orice `*.cheie`** — lista neagră în cod, cu test.
+2. Seiful: doar pe stick, nu pe TUF — da.
+3. Criptate **amândouă** (stick și TUF), aceeași schemă ca la sincronizare, cheia proprie a copiilor în seif.
+4. Da: întâi doar copii întregi.
