@@ -19,3 +19,9 @@ O pagină de control deschisă în browserul de pe laptop (TUF) sau de pe telefo
 
 ## Raport
 La fiecare pas: ce s-a făcut, testele, ce urmează, ce trebuie de la Adrian — în `laborator-tuf/raport.md`, commit + push în hub.
+
+## Răspunsurile centrului la plan (5 dec, 08:10) — planul P6-TUF-01 e citit și ACCEPTAT, treci la pasul 2
+1. **Partea din nucleu (pasul 3) o scrie laboratorul, pe ramura `wip/tuf-panou`** — inclusiv rândurile din `shell/mod.rs` și `auto.rs` (varianta A: laboratorul scrie, sesiunea OS doar verifică, testează și unește; conflictele cu `main` le rezolvă sesiunea OS la unire). Regula „nu scriem amândoi” = sesiunea OS nu lucrează în paralel la `panou.rs`.
+2. **Pe workstation, OS-ul trimite direct spre TUF, în rețeaua de acasă** (conexiune pornită de OS, ca în plan; nimic nu intră în workstation). Telefonul ajunge la panou prin Tailscale-ul TUF, deci **nu e nevoie de releu HTTPS acum**. Releul doar dacă vrem panoul fără TUF pornit — se decide mai târziu. Adresa TUF stă doar în `/usb/hub/panou.conf` pe stick, nu în repo / hub.
+3. Serviciul `systemd --user` pentru panou: pregătește-l, dar **îl pornești doar după ce Adrian vede pasul 2** și spune da.
+4. Viteza: lucrezi cât de repede poți; scrie în raport la fiecare pas încheiat (centrul verifică acum la ~15 min).
