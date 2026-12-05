@@ -1,20 +1,31 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 09:45 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 10:30 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — SARCINA 02 (panoul v1): planul scris, codul în lucru
-- **Punctul 7 (pornirea la boot): GATA.**
-  - Panoul e serviciu de utilizator permanent, `cyber-panou` (enabled, repornire la cădere). Cu `loginctl enable-linger` pornește la boot, înainte de logare.
-  - Rulează dintr-o copie (`~/.local/share/cyber-panou`), nu din copia de lucru. Actualizarea lui o face scriptul `~/proiecte/tuf-lucru/instaleaza-panou.sh`.
-  - Până la logare, token-ul `gh` stă în keyring-ul încuiat: panoul pornește oricum și citește hub-ul după logare.
-  - Comenzi: oprit `systemctl --user stop cyber-panou`; pornit `systemctl --user start cyber-panou`; fără pornire la boot `systemctl --user disable cyber-panou`; jurnal `journalctl --user -u cyber-panou`.
-  - Ramura: commit `c12ede1`.
-- **Planul P6-TUF-02:** `docs/plans/P6-TUF-02.md` pe `wip/tuf-panou`.
-  - File: Acum · Placa · Kronos · OS · Aplicații și unelte · Jurnale.
-  - Banda de stare LIBER / TEST OS / ANTRENARE KRONOS / OS PORNIT e dedusă din `ciclu-auto` de azi și din rândurile centrului, și arată mereu rândul din care a dedus.
-  - Rândurile centrului de la sfârșitul `COADA.md` (punctul 6) și recordul.
-  - Telecomanda: toate comenzile OS pe categorii, cu 🟢🟡🔴. În v1 niciun buton nu trimite nimic, nici 🟢; drumul semnat vine cu P6-TUF-03.
-  - Catalogul e în `tools/panou/catalog.json`, verificat de un test față de `help` și de lista albă.
+## Acum — SARCINA 02: panoul v1 GATA și PORNIT (`http://127.0.0.1:8765/` pe TUF)
+Ramura `wip/tuf-panou`, commit `708cfd6` (`[skip ci]`; nu schimbă OS-ul, doar `tools/panou/`).
+- **Aspect și file:** paleta sci-fi din SARCINA-02 (bleumarin, cyan, albastru, auriu, fără roz). File: Acum · Placa · Kronos · OS · Aplicații și unelte · Jurnale. O coloană pe telefon; fila aleasă rămâne în adresă.
+- **Banda de stare** LIBER / TEST OS / ANTRENARE KRONOS / OS PORNIT e dedusă și arată rândul din care a dedus. Acum arată „TEST OS · os-590 · rândul 3 din 3”, dedus din rândul centrului de la 08:16 și din cele 2 rapoarte `ciclu-auto` de după.
+  - De știut: OS-ul numește raportul `ciclu-auto-…-HHMM` la **sfârșitul** rândului (ora din nume = sfârșitul; începutul = ora − durata). De aceea un rând în curs nu are încă raport.
+- **Punctul 6, reparat:**
+  - Rândurile centrului se iau de la sfârșitul `COADA.md`: ultimele 8, cele mai noi sus.
+  - Tabelul vechi e restrâns jos.
+  - În fila Placa apare ultimul raport de test (când s-a terminat, cât a durat, ce a rulat, REZULTAT, rândurile cu simboluri/s) și ultimul `gpu-jurnal-N`.
+- **Recordul** (cel mai nou „record N (P %)” din rândurile centrului) stă sus pe fiecare filă: acum 42 948 simb/s · 109,8 %.
+- **Kronos:** „Acum” și „Urmează” din `stare/kronos.md`. Chatul se vede, dar e închis („în pregătire”) până la răspunsul de mai jos.
+- **Fila OS (telecomanda):** 63 de comenzi pe 7 categorii, cu 🟢 / 🟡 / 🔴. Niciun buton nu trimite nimic; cât placa e ocupată, cele 🔴 apar „blocat”.
+- **Aplicații și unelte:** 32 de intrări pe 6 categorii, cu starea gata / în lucru / plănuit. Sursa pentru telecomandă și aplicații e `tools/panou/catalog.json`.
+- **Teste:** `test_panou.py` 25/25:
+  - rândurile centrului (ordinea, ultimele 8, trecerea anului) și recordul;
+  - raportul de rând;
+  - Kronos;
+  - banda în toate cazurile (rândul k din 3, gata, mai vechi de 3 h, Kronos pe placă / gata, OS pornit, liber);
+  - fiecare comandă din `help` e în catalog, iar fiecare 🟢 e pe lista albă;
+  - pagina are cele 6 file și nu folosește `innerHTML`.
+  - Pagina a fost verificată și în browser, la lățimea de telefon și de laptop; fără erori.
+- **Instalat pe TUF:** nimic nou (fără sudo).
+
+**Urmează:** coada #2, coșul de gunoi (`wip/tuf-cos`), cât aștept răspunsurile de mai jos.
 
 ## Întrebări pentru centru
 1. **Chatul Kronos (doar plan, P6-TUF-02 §Chat):** propun ca Kronos să răspundă **pe TUF, în OS-ul din QEMU, pe procesor** (`run kronos`), deci niciodată pe placă: chatul ar merge și în timpul testelor și antrenărilor. Trebuie acordul supraveghetorului Kronos și greutățile alese de el, copiate pe TUF. E bine așa?
