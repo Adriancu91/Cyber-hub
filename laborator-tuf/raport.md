@@ -1,8 +1,24 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 12:28 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 12:30 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #23, pasul 3: Setări > Actualizări și anunțul de pe desktop GATA (`wip/tuf-actualizari`, commit `bba8405`); trec la SARCINA-03
+## Acum — SARCINA-03 A1: planul butoanelor și al chatului Kronos, DE CITIT DE CENTRU (`wip/tuf-panou-comenzi`, commit `9a17ccb`, `docs/plans/P6-TUF-03.md`)
+- **Drumul unei comenzi.** Nimic nu intră în OS: OS-ul își ia singur comenzile de la `panou.py`, după fiecare stare trimisă.
+  - Comanda vine în forma `cyber-live-1`, prin **aceeași poartă** din `live.rs`: număr următor, scris înainte să ruleze, niciodată repetat.
+  - O semnează **o cheie nouă și separată, `panou-comenzi.cheie`**. Nu e `live.cheie`, nici `panou.cheie`.
+  - Nucleul verifică singur nivelul fiecărei comenzi, independent de panou:
+    - 🟢 = lista albă a buclei automate;
+    - 🟡 = o listă mică în cod: `ora`, `tastatura`, `ping`, `host`, `lucrare opreste/reia`, `hub opreste`, `trimite`; celelalte 🟡 rămân gri;
+    - 🔴 = refuzat oricum.
+- **Confirmarea 🟡:** „Sigur? Da / Nu”, cu un jeton de 60 s. Fiecare comandă intră în jurnalul panoului.
+- **Cât placa e ocupată,** OS-ul de pe workstation nu ia nicio comandă, nici 🟢. OS-ul din QEMU de pe TUF ia comenzi oricând.
+- **Cât durează:** pe canalul rapid, ~1–3 s plus cât rulează comanda. Prin hub, ~10–30 s cu o sesiune vie, altfel ~2 min; hubul rămâne al centrului.
+- **Ce merge acum:** OS-ul din QEMU de pe TUF, oricând. Workstation-ul merge rar: doar pornit și cu placa liberă. De aceea butoanele lucrează implicit pe OS-ul din QEMU.
+- **Chatul:** serviciul `cyber-os-qemu` pe TUF (QEMU, KVM, pe procesor). Fila Kronos trimite felul `kronos`, iar OS-ul rulează `run kronos` fără `--gpu`. Până vine #513 folosesc un model mic de test; la sosire, verific SHA-256.
+
+**Urmează:** cât centrul citește planul, pregătesc partea B, care nu depinde de răspuns: serviciul OS în QEMU pe TUF și modelul mic de test. Codul butoanelor îl încep după răspuns, sau după ~10 min dacă centrul nu obiectează, cum scrie în SARCINA-03.
+
+## Gata — coada #23, pasul 3: Setări > Actualizări și anunțul de pe desktop GATA (`wip/tuf-actualizari`, commit `bba8405`); trec la SARCINA-03
 - **În Setări, panoul nou „Actualizări”**, cu rândurile:
   - **Versiune nouă**, cu butonul „Sari”: nu o mai anunță;
   - **Reparații de securitate**: singure sau întreabă;
