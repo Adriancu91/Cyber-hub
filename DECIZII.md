@@ -287,3 +287,4 @@ Adrian a răspuns „Da” la mesajul centrului care cerea „da / nu” la H1, 
 - 2026-12-05 20:22 · Adrian: din ideile unice U1–U20 (`laborator-tuf/ECOSISTEM.md`) alege **U8, U9, U13** → COADA-UNELTE #79–#81 (U13 doar plan; antrenarea trece prin coada Kronos). Cere și alte propuneri de aplicații utile zilnic.
 - 2026-12-05 20:43 · Adrian: din aplicațiile zilnice A1–A12 alege **A1 (telefon ↔ OS)** și **A6 (imprimantă)** și cere un **accelerator de descărcare** pe mai multe benzi → COADA-UNELTE #82–#84.
 - 2026-12-05 20:45 · Adrian: acceleratorul (#84) **fără** împărțire pe mai multe legături (cablu + Wi-Fi + hotspot) — doar bucăți în paralel pe aceeași legătură.
+- 2026-12-05 20:49 · Adrian: din COS (Cyber Office Studio) și K.G.B. (Kronos Global Business) să se scoată ce e curat și să intre în OS; **nimic din Suran** → `laborator-tuf/OFFICE-IN-OS.md`, COADA-UNELTE #85–#88 (sursa: modulele Rust K.G.B.; COS doar ca model).
