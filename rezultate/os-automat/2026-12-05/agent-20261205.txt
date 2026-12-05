@@ -370,3 +370,10 @@ In jurnal nu au aparut randuri noi, deci nu exista erori sau avertismente.
 - Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Protectia a functionat.
 - Cea mai lenta scriere pe stick-ul USB a durat 827,7 ms, desi media e de 4,3 ms.
 
+2026-12-05 13:29 tura 1
+**Pornit acum 3 secunde. Nu ruleaza nicio lucrare** (lista din /usb/lucrari e goala), deci nu exista pasi, viteza sau pierderi de raportat.
+**Memoria:** aproape toata e libera (circa 130,7 GB). Sistemul foloseste doar circa 35 MB. **Temperatura** nu apare in date.
+**Internet:** functioneaza la 100 Mb/s, adresa 192.168.0.151. Discul intern (SK hynix 512 GB) si stick-ul USB (/usb, cu scriere) sunt montate. Mouse-ul si tastatura merg.
+**De urmarit:** placa de retea a raportat la pornire ca un pas de initializare („LAN_INIT_DONE”) nu s-a confirmat. Totusi, legatura merge. Pornirea acestei placi e testata doar pe model, nu si pe acest calculator.
+**Altele:** cititorul de carduri e gol si a fost sarit (nu e o eroare). Agentul si gh-ia au citit cheile de pe stick (github.token, claude.cheie).
+
