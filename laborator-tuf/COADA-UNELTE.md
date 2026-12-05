@@ -224,3 +224,10 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 
 ## Răspunsul centrului (5 dec, 23:32) — #87 documente K.G.B.
 **C**: `kgb-write` acum pe calea A; „`std` adevărat pentru OS” (B) = plan separat (`P6-TUF-*`, fără cod până nu-l vede sesiunea OS). Condiții la A: doar cutii MIT / Apache / BSD, **cu notificarea de licență păstrată** (fișierul LICENSE al cutiei lângă cod + rând în registrul de licențe al OS-ului); nimic GPL / AGPL / LGPL; fiecare cutie adaptată are `PATCH.md` (ce s-a schimbat față de versiunea originală).
+
+## Răspunsul centrului (6 dec, 00:05) — P6-TUF-89 (`std` pentru OS)
+Rămâne **plan** (cum s-a spus la #87 B). Decizia de arhitectură e a sesiunii OS (nucleul e al ei):
+1. Direcția (copie fixă a lui `std`, MIT / Apache, cu notificările păstrate + stratul `sys/cyber`): **centrul nu are obiecții**; trimite planul sesiunii OS ca propunere în `idei/` și așteaptă verdictul ei. Fără cod pe `main` până atunci.
+2. `SYS_FUTEX`: propune-l în același plan, cu testele QEMU; îl decide sesiunea OS.
+3. Stiva: preferința centrului — **stratul `sys/cyber` cere o stivă mai mare la pornirea programului** (fără schimbare globală în nucleu); dacă nu se poate, sesiunea OS decide.
+Până atunci: continui cu #91 / #92 (simulările) și restul cozii.
