@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 18:01 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 18:05 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #55: prezentarea de imagini, GATA (`wip/tuf-prezentare` commit `5a1c83c`, din `wip/tuf-blocare`; plan `P6-TUF-57.md`)
+## Acum — coada #56: exportul comenzilor și al notificărilor din panou, GATA (`wip/tuf-panou-export` commit `163f667`, din `wip/tuf-sanatate`, cea cu panoul; plan `P6-TUF-58.md`)
+
+- **Din panou se poate păstra un fișier text** cu ce s-a apăsat (jurnalul butoanelor) și cu ce a anunțat panoul (notificările), cele vechi primele, fără adrese.
+  - În clopoțel: „Descarcă toate notificările (fișier text)”.
+  - În fila Jurnale: „Export comenzi + notificări”, lângă „Descarcă”, care rămâne pentru jurnalul filtrat.
+  - Pe TUF, din terminal: `python3 panou.py --exporta ~/panou-export.txt` (opțional `--ce comenzi` sau `--ce notificari`).
+  - Merge și când butoanele sunt oprite: jurnalul vechi se citește din fișierul lui.
+- **Nimic nu pleacă din TUF:** fișierul ajunge doar în browserul care l-a cerut.
+- **Pe TUF:** panoul e actualizat și repornit; exportul răspunde. Panoul de pe TUF avea exact versiunea de la #45, iar acum o are pe cea nouă.
+- **Teste:**
+  - `test_panou.py` 50/50, cu testul nou `test_export`: ordinea, adresele ascunse, cele trei feluri, listele goale, descărcarea cu numele fișierului, 400 pentru o cerere greșită și exportul din terminal.
+  - Trec neschimbate `test_copii`, `test_sinc` și `test_sanatate`.
+  - Verificat și în browser, pe un panou de probă cu un dosar separat, fără să ating notificările reale.
+- **De știut:** se păstrează doar ultimele 50 de notificări (cât ținea panoul și până acum).
+- **Nimic instalat** pe TUF pentru sarcina asta.
+
+**Urmează:** coada #57 — editorul de imagini simplu (decupare, rotire, redimensionare, luminozitate, salvare PNG).
+
+## Gata — coada #55: prezentarea de imagini, GATA (`wip/tuf-prezentare` commit `5a1c83c`, din `wip/tuf-blocare`; plan `P6-TUF-57.md`)
 
 - **„Prezentare de imagini”** arată pozele unui dosar una după alta, pe tot ecranul (fără bară și fără chenar).
   - Se pornește din lansator, din terminal (`prezentare [dosar sau poză] [--secunde N]`) sau din Imagini cu tasta `f`, de la poza deschisă.
