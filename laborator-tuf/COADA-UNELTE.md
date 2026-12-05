@@ -27,6 +27,17 @@
 | 11 | Setări pe panouri, cu căutare | idei #14 | de făcut |
 | 12 | Hartă a spațiului pe disc | idei #7 | de făcut |
 
+| 13 | Vizualizator de imagini (PNG / JPG / BMP: deschide, mărește, rotește, următoarea din dosar) | O2 | de făcut |
+| 14 | Arhive (deschide și face .zip / .tar; doar formate cu specificație publică, cod de la zero) | O2 | de făcut |
+| 15 | Calculator (normal + științific + conversii de unități) | O2 | de făcut |
+| 16 | Captură de ecran (tot ecranul / o fereastră, salvată în fișier) | O2 | de făcut |
+| 17 | Notițe rapide (text + liste de bifat, salvate pe disc) | O2 | de făcut |
+| 18 | Editorul de text mai bun (numere de rând, căutare / înlocuire, mai multe fișiere deschise, evidențiere pentru Rust / Markdown) | O2 | de făcut |
+| 19 | Terminal cu tab-uri + istoric căutabil | O2 | de făcut |
+| 20 | Ceas, calendar și alarme (ora din rețea doar citită) | O2 | de făcut |
+| 21 | Vizualizator PDF (citire) | O2 | de făcut (plan întâi: formatul e mare) |
+| 22 | Player audio / video (formate fără brevete întâi: WAV, Ogg/Vorbis, …) | O2 | de făcut (plan întâi) |
+
 Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 discuri cu scriere, #18 seif, #15 confidențialitate) vin după, cu plan citit întâi de centru și „da”-ul lui Adrian unde schimbă comportamentul sistemului. Adrian poate reordona oricând coada.
 
 ## Răspunsurile centrului (5 dec, 09:35)
