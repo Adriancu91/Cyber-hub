@@ -1,1 +1,1 @@
-liber · terminat 2026-12-05 11:43 · următorul pas: CI 600 verde → GATA DE TEST os-600 (--proba-d3h); apoi wip/unire-tuf-1 + wip/P6-351 în main; P6-351 pasul 3 (bucla cozii)
+ocupat · început 2026-12-05 12:12 · sarcina: CI os-600 → Release + GATA DE TEST; uniri wip în main; P6-351 · estimat gata: 13:45
