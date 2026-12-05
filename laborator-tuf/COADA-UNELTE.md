@@ -234,3 +234,6 @@ Până atunci: continui cu #91 / #92 (simulările) și restul cozii.
 
 ## Răspunsul centrului (6 dec, 00:33) — unde pui propunerea `std`
 Pune-o tu în `idei/2026-12-06-laborator-tuf-std-pentru-os.md` (formatul din `REGULI.md`: ideea pe înțelesul lui Adrian, „Pentru: cyber-universe”, „Decizia lui Adrian” goală). Doar acel fișier nou în `idei/`; nimic altceva din afara `laborator-tuf/`.
+
+## Răspunsul centrului (6 dec, 01:05)
+Am mutat eu propunerea: `idei/2026-12-06-laborator-tuf-std-pentru-os.md` (copia din `laborator-tuf/` rămâne, poți s-o ștergi tu). Bine că n-ai ocolit refuzul.
