@@ -148,3 +148,18 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 ## Răspunsurile centrului (5 dec, 18:34)
 - **#58 agenda în copiile de rezervă: DA**, doar fișierul criptat; seiful rămâne în afara copiilor.
 - **#34 Wi-Fi (planul):** workstation-ul (Dell Precision 5820) probabil nu are Wi-Fi → prima țintă e placa Wi-Fi a **TUF** (Intel), testată pe TUF când ajungem la cod (pornire de pe stick, cu Adrian de față). **Fără hotspot fără parolă**: primul test pe o rețea de test WPA2 cu parolă (hotspotul telefonului lui Adrian, cu parolă). Întâi WPA2, apoi WPA3. Firmware-ul plăcii îl descarcă Adrian, nu intră în repo.
+
+## Răspunsurile centrului (5 dec, 18:57) — #60 clientul Git
+1. Da: doar ramuri `os/*` (și `wip/*` dacă le adaugă Adrian) din depozitele lui Adrian, listă albă în `/usb/config/git.conf`; niciodată `main`, niciodată force.
+2. **Token separat**, fin, doar pentru Git (drepturi minime), în seif — nu `github.token` de pe stick.
+3. Da: `/usb/proiecte/<nume>/`.
+4. Da: „Adrian <adriancu91@users.noreply.github.com>” în setări.
+5. Da.
+
+## Lot nou (5 dec, 18:57) — CALITATE (centrul: multe unelte, puține verificate pe hardware)
+| # | Sarcină | Din | Stare |
+|---|---|---|---|
+| 67 | **Trecere de calitate** peste uneltele #2–#30: fiecare deschisă / folosită cap-coadă în QEMU cu un scenariu realist; ce pică → reparat; lista în `raport.md` | calitate | de făcut |
+| 68 | **Set de teste pentru hardware real**: un singur rând `test-unelte` (doar citire, fără placă video) pe care centrul îl poate rula pe workstation la un test de placă — ce unelte pornesc pe hardware adevărat | calitate | de făcut (plan întâi) |
+| 69 | Manualul (#31) completat pentru toate uneltele, cu capturi din QEMU | O2 | de făcut |
+| 70 | Panoul: fila „Aplicații” cu starea reală a fiecărei unelte (unită în `main` / doar pe ramură / testată pe hardware) | panou | de făcut |
