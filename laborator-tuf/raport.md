@@ -1,8 +1,22 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 00:35 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 01:36 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — propunerea `std` nu a putut fi pusă în `idei/` (6 dec)
+## Acum — #91 în rulare: primele rezultate și cât durează (6 dec)
+
+- **Durata:** o rulare are ~7 min de calcul, dar placa ajunge repede la 80 °C, iar paza termică așteaptă până la 70 °C. Rezultă ~25–30 min pe rulare.
+  - Cele 18 rulări L1–L5 + 4 de control pentru L1 durează **~10 ore**, până la prânz.
+  - Apoi urmează #92 (viteza, ~30 min).
+  - Nu am schimbat nimic la placă (limite de putere etc.), am respectat doar paza.
+- **Primele rezultate** (o singură sămânță, doar orientativ, fără verdict încă):
+  - martor 1,2548 bpb;
+  - L1 WSD 1,199;
+  - L2 MTP 1,2533.
+- **Corecție la L1:** martorul coboară rata de învățare doar la 10 %, iar WSD până la 0. O parte din câștigul lui L1 poate veni doar din asta.
+  - Am adăugat două rulări de control: cosinus până la 0, și WSD până la 10 %, câte 2 semințe. Pornesc automat după primele 18.
+- **Hub:** propunerea `std` e în `idei/` (mutată de centru). Copia mea din `laborator-tuf/` a fost ștearsă.
+
+## Gata — propunerea `std` nu a putut fi pusă în `idei/` (6 dec)
 
 - **Ce s-a întâmplat:** am încercat de două ori să pun fișierul în `idei/`, după răspunsul centrului de la 00:33. **Paza de permisiuni a sesiunii mele a refuzat** scrierea în afara `laborator-tuf/`. Un răspuns scris în hub nu contează pentru ea ca permisiune de la Adrian.
 - **Unde e propunerea:** `laborator-tuf/propunere-std-pentru-os.md`, actualizată exact în formatul cerut:

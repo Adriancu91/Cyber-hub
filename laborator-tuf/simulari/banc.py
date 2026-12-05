@@ -200,13 +200,15 @@ def dedupe_ranges(train):
 def lr_at(a, step):
     if step < a.warmup:
         return a.lr * (step + 1) / a.warmup
-    if a.sched == "wsd":  # constant, then a straight fall over the last 20 %
+    floor = 0.1 if a.sched in ("cos", "wsd10") else 0.0  # cos / wsd10 end at 10 % of the rate, cos0 / wsd at 0
+    if a.sched.startswith("wsd"):  # constant, then a straight fall over the last 20 %
         decay_start = int(a.steps * 0.8)
         if step < decay_start:
             return a.lr
-        return a.lr * max(0.0, (a.steps - step) / (a.steps - decay_start))
+        p = (step - decay_start) / (a.steps - decay_start)
+        return a.lr * (1 - (1 - floor) * min(1.0, p))
     p = (step - a.warmup) / max(1, a.steps - a.warmup)
-    return a.lr * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * p)))
+    return a.lr * (floor + (1 - floor) * 0.5 * (1 + math.cos(math.pi * p)))
 
 
 def seq_at(a, step):
@@ -244,7 +246,7 @@ def main():
     p.add_argument("--heads", type=int, default=8)
     p.add_argument("--lr", type=float, default=1.5e-3)
     p.add_argument("--warmup", type=int, default=150)
-    p.add_argument("--sched", choices=["cos", "wsd"], default="cos")
+    p.add_argument("--sched", choices=["cos", "cos0", "wsd", "wsd10"], default="cos")
     p.add_argument("--mtp", type=int, default=1, help="L2: predict this many bytes ahead (1 = normal)")
     p.add_argument("--mtp-w", type=float, default=0.3, help="L2: weight of the extra heads")
     p.add_argument("--curriculum", action="store_true", help="L3: short windows first")
