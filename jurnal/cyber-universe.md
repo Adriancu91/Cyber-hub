@@ -593,3 +593,4 @@
 - 2026-12-05 06:28 · PREDAREA a0abc4a legată: P6-345 --pas-q8-pmax (C-169 §77, producătorii perechilor pe _gelu_pm / _geluf_pm) în main → CI 594 → os-594 la verde.
 - 2026-12-05 06:45 · trecere scurtă: CI 594 rulează → os-594 la verde; nicio PREDARE nouă, nicio comandă nouă.
 - 2026-12-05 07:18 · trecere scurtă: CI 594 rulează (16 / 41 verzi) → os-594 la verde; nicio PREDARE nouă, nicio comandă nouă.
+- 2026-12-05 08:35 · CI 594 verde → Release os-595 (`--pas-q8-pmax`) GATA DE TEST; PREDAREA ae0ea92 legată: P6-346 `--pas-q8-pmax2` (C-169 §81, atenția scrie și ea maximele) în main → CI 596.

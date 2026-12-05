@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 07:41 · sarcina: CI 594 → Release os-594 + GATA DE TEST, apoi coada C-158 · estimat gata: 09:00
+liber · terminat 2026-12-05 08:36 · următorul pas: CI 596 verde → Release + GATA DE TEST (--pas-q8-pmax2, după os-595) / coada C-158
