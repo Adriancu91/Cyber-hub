@@ -119,3 +119,14 @@ In jurnal nu e niciun rand nou, deci nu apar erori, avertismente sau teste neter
 - **Memoria:** ~126 GiB libera, ~1,2 GiB folosita, heap ~42% (379 / 895 MiB). Reteaua e conectata la 100 Mb/s. Temperatura nu apare in date.
 - **Abatere:** testul „antrenare-513” are deocamdata verdict 0 (nereusit sau neterminat). Nu apar erori sau avertismente in jurnal.
 
+2026-12-05 08:51 tura 16
+**Acum:** ruleaza testul pe placa nr. 3, lantul GPU (jurnal 463). Placa a fost resetata si a raspuns dupa 0,18 s, iar primii pasi (I2, I3) sunt ok. Calculatorul e pornit de aproximativ 32 de minute.
+
+**Lantul anterior (462):** toti pasii au trecut, cu 4988 scrieri. Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden.
+
+**Eroare:** trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat cu codul 1. Descarcarea (gh-ia) a mers.
+
+**Memorie:** libera aproximativ 126 GiB, folosita aproximativ 1,2 GiB. Pe stick, scrierea cea mai lenta a durat 0,8 s (media 4 ms). Reteaua merge la 100 Mb/s.
+
+**Lipsesc:** nu apar date despre pasi, viteza, pierderi sau temperatura.
+
