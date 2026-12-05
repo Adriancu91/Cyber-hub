@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 10:14 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 10:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #13: vizualizatorul de imagini GATA (`wip/tuf-imagini`, commit `b83a1c5`)
+## Acum — coada #14: arhivele .zip / .tar GATA (`wip/tuf-arhive`, commit `695747a`)
+Plan: `docs/plans/P6-TUF-16.md`. Ramura e pornită din `wip/tuf-imagini`, deci conține tot lanțul: ajunge unirea ei.
+- **Ce face:** programul nou `arhive` deschide și face ZIP, TAR și TAR.GZ.
+  - Din terminal sau de către agent: `arhive lista`, `arhive scoate`, `arhive fa`.
+  - Ca fereastră: lista și butonul „Scoate tot”.
+  - Despachetarea nu scrie niciodată în afara dosarului nou: un ZIP cu `../` e prins și raportat. Nici nu scrie peste ce există.
+- **Scris de la zero** după specificațiile publice (APPNOTE ZIP, POSIX ustar, RFC 1951/1952): un compresor DEFLATE propriu, CRC-32, ZIP, TAR cu nume lungi și gzip.
+- **Verificat în ambele sensuri:**
+  - ce face OS-ul e citit corect de Python;
+  - ce fac Python și GNU tar (ustar, GNU, pax, gz) citim corect, cu aceleași sume.
+- **Teste pe TUF (QEMU):**
+  - `arhive` trece: 15 verificări, plus `tools/after-arhive.sh`. După test, Python citește de pe discul de test arhivele făcute de OS: fișiere identice cu sursele;
+  - trec și `imagini`, `lansator` și `log`.
+- **În plus:** alocatorul pentru date mari (`heap_mare!`) e acum în bibliotecă și îl folosesc și imaginile.
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #15, calculatorul (`wip/tuf-calculator`).
+
+## Gata — coada #13: vizualizatorul de imagini GATA (`wip/tuf-imagini`, commit `b83a1c5`)
 Plan: `docs/plans/P6-TUF-15.md`. Ramura e pornită din `wip/tuf-harta`, deci conține tot lanțul: ajunge unirea ei.
 - **Ce face:** programul nou `imagini` deschide poze PNG, JPEG și BMP.
   - n / p trec la poza următoare sau anterioară din dosar;
