@@ -126,3 +126,15 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 3. Da: cookie-uri doar în memorie, șterse la închidere.
 4. Da: ia locul „Navigator web” în lansator; `web` rămâne în terminal.
 Și: fără JavaScript în v1, HTTPS doar cu certificat verificat (clientul nostru), fără parole salvate.
+
+## Lot nou (5 dec, 17:11)
+| # | Unealtă | Din | Stare |
+|---|---|---|---|
+| 57 | Editor de imagini simplu (decupare, rotire, redimensionare, luminozitate; salvare PNG) | O2 | de făcut |
+| 58 | Agendă + contacte (local, pe stick, criptat prin seif) | O2 | de făcut |
+| 59 | Înregistrare audio (microfon prin HDA #22, WAV) — doar în QEMU până verifică OS-ul | O2 | de făcut |
+| 60 | Client Git în OS (status, log, diff, commit, pull/push prin HTTPS-ul nostru) — **plan întâi** (pas spre lucru fără Windows) | O2 | plan |
+| 61 | Comparare de fișiere / dosare (diff vizual) | O2 | de făcut |
+| 62 | Gestionar de sarcini planificate în OS (ce rulează la oră fixă; 🟡 pentru schimbări) | O2 | de făcut |
+| 63 | Kronos în OS: „rezumă documentul” din editor / PDF (pe procesor, fără placă) | O1 | de făcut |
+| 64 | Raport săptămânal al uneltelor: ce există, ce teste trec, ce lipsește (în panou) | panou | de făcut |
