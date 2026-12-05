@@ -1,1 +1,1 @@
-liber · terminat 2026-12-06 00:46 · următorul pas: CI-ul lui fca0592/02983ca; comparațiile de pe placă dacă apar; altfel C-183 G2 pasul (b): încorporările înapoi (scara 1/K) + lista pasului pe bucăți în train_step + pasul întreg în SIMULARE (predicții întâi)
+ocupat · început 2026-12-06 01:10 · sarcina: C-183 G2 pasul (b): încorporările înapoi + pasul întreg în SIMULARE · estimat gata: 03:30
