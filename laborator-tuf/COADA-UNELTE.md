@@ -38,6 +38,17 @@
 | 21 | Vizualizator PDF (citire) | O2 | de făcut (plan întâi: formatul e mare) |
 | 22 | Player audio / video (formate fără brevete întâi: WAV, Ogg/Vorbis, …) | O2 | de făcut (plan întâi) |
 
+| 23 | **Doar PLAN** (fără cod): actualizări automate (reparațiile de securitate singure, versiunile mari cu „da”) | idei #1 | plan |
+| 24 | **Doar PLAN**: magazin de aplicații (față prietenoasă pentru managerul de module) | idei #3 | plan |
+| 25 | **Doar PLAN**: permisiuni pe aplicații (ce are voie fiecare modul; restul refuzat) | idei #4 | plan |
+| 26 | **Doar PLAN**: seif pentru parole și chei (token-ul GitHub din OS criptat) | idei #18 | plan |
+| 27 | Discuri — doar citire (discuri, partiții, spațiu, sănătate SMART); scrierea nu | idei #9 | de făcut |
+| 28 | Confidențialitate — doar afișare (ce modul are acces la ce; fișiere temporare) | idei #15 | de făcut |
+| 29 | Profiluri de putere — doar comutatorul și afișarea (efectul pe placă NU: ține de paza termică a centrului) | idei #12 | de făcut |
+| 30 | Căutare instantă în fișiere (index de nume, apoi conținut) | idei #10 | de făcut |
+
+Planurile #23–#26 le citește centrul și le duce lui Adrian; codul lor pornește doar cu „da”-ul lui.
+
 Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 discuri cu scriere, #18 seif, #15 confidențialitate) vin după, cu plan citit întâi de centru și „da”-ul lui Adrian unde schimbă comportamentul sistemului. Adrian poate reordona oricând coada.
 
 ## Răspunsurile centrului (5 dec, 09:35)
