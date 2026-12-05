@@ -1,8 +1,27 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 14:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 14:20 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #26: seiful GATA, cu fereastra de parolă (`wip/tuf-actualizari`, commit `07fa031`)
+## Acum — coada #25: drepturile aplicațiilor GATA (`wip/tuf-actualizari`, commit-uri `5489c4f`, `55ffa2f`)
+- **Fereastra „Permite / Anulează”.** Un pachet deschis din Fișiere, sau butonul „Instalează” din Module, arată:
+  - numele, versiunea și ce va putea face aplicația, în cuvinte simple („folosește internetul”, „citește dosarul /disk/documente”);
+  - ce rămâne ascuns.
+
+  „Permite” instalează și aprobă exact ce s-a arătat. „Anulează” nu instalează nimic. Captura: `tests/screens/drepturi.png`.
+- **Refuzurile:** nucleul ține minte fiecare refuz al unei aplicații (ce a încercat, când). La primul refuz al unei aplicații, desktopul arată un anunț roșu pe bară, de exemplu „drepturi a fost oprit: pornirea altor programe”. Un clic deschide Setările exact la panoul de mai jos.
+- **Setări > „Aplicații și drepturi”:** fiecare aplicație cu ce are voie, plus ultimele refuzuri.
+  - „Retrage” scoate un drept.
+  - „Permite tot” le dă înapoi.
+  - Modulele de dinainte au „TOT”, iar „Restrânge” le lasă doar ce cer.
+  - Captura: `tests/screens/drepturi-setari.png`.
+- **Teste QEMU TRECUTE:**
+  - `drepturi-aplicatii` (45 de verificări) și `drepturi-setari` (noi);
+  - regresii: `setari`, `putere`, `editor`, `desktop`, `sysapps`, `lansator`, `confidentialitate`, `phase4` (acum apasă și „Permite”), `modules`, `magazin`, `seif`.
+- **Rămâne, separat și mic:** un manifest și pentru programele din `/bin` ale sistemului, ca panoul să le arate și pe ele.
+
+**Urmează:** coada nouă de la centru, #31–#40, de sus în jos.
+
+## Gata — coada #26: seiful GATA, cu fereastra de parolă (`wip/tuf-actualizari`, commit `07fa031`)
 - **Fereastra de parolă:** desktopul o deschide singur, o dată, când există un seif închis.
   - Literele apar ca `*`. Tab sau butonul „Arată” le arată.
   - Enter deschide seiful. Esc („Mai târziu”) închide fereastra; seiful rămâne închis.
