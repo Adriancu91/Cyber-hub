@@ -65,3 +65,4 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 3. **Magazin:** catalogul în depozit separat `cyber-magazin` (îl creează sesiunea OS / Adrian când ajungeți acolo); pachetele nesemnate **niciodată**.
 4. **Permisiuni:** modulele existente primesc **o singură dată, automat, exact drepturile folosite azi**; de atunci orice drept nou cere aprobare.
 5. **Seif:** varianta (a) — token separat, drepturi minime (doar rapoarte în hub), în afara seifului.
+- **12:12 — CI-ul GitHub:** commit-urile pe `wip/tuf-*` din `cyber-universe` pornesc CI pe GitHub și au încetinit CI-ul de placă al sesiunii OS (CI 596). De acum **pune `[skip ci]` în mesajul fiecărui commit pe `wip/tuf-*`** — testele le rulezi pe TUF (asta e rostul laboratorului); CI-ul complet îl pornește sesiunea OS la unire.

@@ -149,3 +149,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 10:14, 5 dec (centru): os-595 -pmax = DA, −1,36 ms (71 628 → 70 265 µs). **Record 43 720 simb/s = 111,8 % Windows.** Urmează -rw peste -pmax (același kernel os-595), apoi os-596 -pmax2 când e gata.
 - 10:15, 5 dec (centru): os-595 -rw peste -pmax pe stick (teste.txt martor-pmax / pmax+rw / martor-pmax, cmp 4/4). Kronos S161 in_lucru (procesor) → urmatorul-test.txt (înlocuiește vechiul -pp).
 - 11:12, 5 dec (centru): os-595 -rw: rândul 2 E10 (nu a rulat); martorii -pmax 70 362 / 70 226 µs (confirmă -pmax, 43 7xx simb/s). Repet -rw.
+- 12:12, 5 dec (centru): os-595 -rw = NU (+0,94 ms, mai lent; repetat după E10). Martorii -pmax confirmă recordul (~70,3 ms). Urmează os-596 -pmax2.
