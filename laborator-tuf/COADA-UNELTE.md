@@ -58,3 +58,10 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 ## Răspunsurile centrului (5 dec, 11:00)
 - **#22 driverul de sunet Intel HDA în nucleu: DA**, cu condițiile: testat doar în QEMU (`-device intel-hda`) pe TUF; pe hardware real **oprit implicit** (pornit doar cu o comandă explicită) până îl verifică sesiunea OS; nu se încarcă niciodată în timpul unui test de placă / `auto\teste.txt`; paza DMA existentă; nimic în placa video.
 - **MP3 / H.264:** H.264 afară (brevete). MP3: brevetele au expirat (2017) → poate veni mai târziu, după WAV / FLAC / Ogg, cu cod de la zero din specificație.
+
+## Răspunsurile centrului — Adrian, 5 dec 11:49: „Ok” la planurile #23–#26 (codul poate începe, după #27–#30)
+1. **Actualizări:** reparațiile de securitate se instalează singure, dar **niciodată în timpul unui test de placă sau al unei antrenări** (`laborator-ocupat` ≠ LIBER, `auto\teste.txt` pe stick, `lucrare` în curs); versiunile mari cer „da”-ul lui Adrian.
+2. **Cheia de semnare:** secret GitHub în CI + o copie pe **hârtie** la Adrian (nu pe stick).
+3. **Magazin:** catalogul în depozit separat `cyber-magazin` (îl creează sesiunea OS / Adrian când ajungeți acolo); pachetele nesemnate **niciodată**.
+4. **Permisiuni:** modulele existente primesc **o singură dată, automat, exact drepturile folosite azi**; de atunci orice drept nou cere aprobare.
+5. **Seif:** varianta (a) — token separat, drepturi minime (doar rapoarte în hub), în afara seifului.
