@@ -1,8 +1,31 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 17:16 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 17:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #49: navigatorul web în fereastră, GATA (`wip/tuf-navigator` commit `7a855f5`, din `wip/tuf-documente` + planul; plan `P6-TUF-51.md`)
+## Acum — coada #52: gestionarul de dispozitive, GATA (`wip/tuf-dispozitive` commit `240c6cd`, din `wip/tuf-navigator`; plan `P6-TUF-54.md`)
+
+- **Programul nou „Dispozitive”:** din lansator („dispozitive”, „drivere”, „hardware”). Are trei file:
+  - **PCI:** plăcile și controlerele, cu numele, clasa, driverul și starea;
+  - **USB:** ce e conectat, cu portul, furnizorul, viteza și driverul;
+  - **Drivere:** fiecare driver, ce face, ce dispozitive folosește și dacă a pornit; plus cele care sunt mereu în nucleu (tastatura PS/2, ceasul, portul serial, ecranul).
+- **Stările, pe înțeles:**
+  - „pornit” = driverul nostru folosește dispozitivul. Driverul se notează abia după ce a pornit, nu când doar încearcă;
+  - „nepornit” = avem driver, dar nu l-a pornit (de exemplu placa de sunet pe un calculator adevărat);
+  - „fără driver”, „nu are nevoie de driver” (punți, SMBus);
+  - plăcile video: imaginea vine prin firmware;
+  - Wi-Fi: doar identificat.
+- **Doar citire:** nu scrie nimic în dispozitive și nu atinge placa NVIDIA (îi arată doar numele).
+- **Raport:** „s” salvează lista întreagă în `raport/dispozitive.txt` (pe stick sau pe disc), bun de trimis centrului.
+- **Ajutor:** pagină nouă „Dispozitivele și driverele” (merge și cu F1).
+- **Teste QEMU:**
+  - `dispozitive` (nou), cu tastatură și mouse USB și placă de sunet: SATA, rețeaua, USB-ul și sunetul apar „pornit”; puntea gazdă „nu are nevoie”; placa video „prin firmware”; tastatura și mouse-ul USB pornite; fereastra (captură `tests/screens/dispozitive.png`), filele USB și Drivere, raportul salvat.
+  - Trec neschimbate `lansator`, `ajutor`, `f1` și `hw-lista`. Captura `f1` s-a schimbat doar prin pagina nouă din lista Ajutorului.
+- **Ce lipsește:** dispozitivele USB conectate după pornire apar doar dacă driverul USB le-a recunoscut (tastaturi, mouse-uri). Stick-urile băgate mai târziu încă nu apar.
+- **Nimic instalat** pe TUF pentru sarcina asta.
+
+**Urmează:** coada #53 — setările de rețea: DHCP sau IP fix, DNS, test de conexiune.
+
+## Gata — coada #49: navigatorul web în fereastră, GATA (`wip/tuf-navigator` commit `7a855f5`, din `wip/tuf-documente` + planul; plan `P6-TUF-51.md`)
 
 - **Programul nou „Navigator web”:** o fereastră cu bară de adresă și butoanele Înapoi, Înainte, Reîncarcă, Acasă și Semn.
   - Titlurile se văd mari, legăturile subliniate, iar imaginile (PNG, JPEG, BMP) apar în pagină. Textul vine întâi, imaginile pe rând după el.
