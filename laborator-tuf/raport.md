@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 12:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 12:07 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #29: profiluri de putere (comutatorul și afișarea) GATA (`wip/tuf-putere`, commit `492a5b6`)
+## Acum — coada #30: căutare instantă în fișiere GATA (`wip/tuf-cautare`, commit `e53dcad`) — coada #27–#30 încheiată
+Ramura e pornită din `wip/tuf-putere`.
+- **Ce face:** programul nou `cauta` găsește fișiere în timp ce Adrian scrie:
+  - **după nume:** un index al stickului și al discului, făcut o dată pe sesiune și ținut în memorie, nu pe stick;
+  - **după conținut** (Tab): un index al cuvintelor din fișierele text, cu rândul găsit afișat sub fiecare rezultat;
+  - diacriticele și literele mari nu contează: „craciun” găsește „Crăciun”;
+  - Enter deschide fișierul cu programul potrivit (poze, PDF, sunet, filme, arhive, text în editor), săgeata dreapta deschide dosarul;
+  - din lansator („Caută” de pe bară), **Tab** caută textul scris în fișiere;
+  - pe drum: și Fișiere deschide acum pozele, PDF-urile, sunetul etc. cu programul lor, nu totul în editor;
+  - pentru agent: `cauta nume …`, `cauta continut …`.
+- **Teste pe TUF (QEMU):** scenariul nou `cauta` trece: 21 verificări (nume, conținut, mai multe cuvinte, nimic, indexul din memorie, Tab din lansator, captura). Trec și `log`, `lansator`, `desktop`, `editor`.
+- **Coada #27–#30 e încheiată.** Lanțul de ramuri: `wip/tuf-discuri` → `-confidential` → `-putere` → `-cautare`.
+
+**Urmează:** codul pentru #23–#26, cu deciziile lui Adrian de la 11:49. Încep cu #23, actualizările automate (P6-TUF-25), pe `wip/tuf-actualizari`. Întâi trec deciziile în planuri, apoi pasul 1: manifestul și verificarea semnăturii ECDSA P-256 în `actualizeaza`, testate cu serverul imitat.
+
+## Gata — coada #29: profiluri de putere (comutatorul și afișarea) GATA (`wip/tuf-putere`, commit `492a5b6`)
 Ramura e pornită din `wip/tuf-confidential`.
 - **Ce face:** Adrian alege profilul **Economic**, **Echilibrat** (implicit) sau **Performanță**:
   - din programul nou `putere`, cu trei butoane mari și ce va face fiecare profil;
@@ -16,7 +31,7 @@ Ramura e pornită din `wip/tuf-confidential`.
   - Trec și `setari`, `editor`, `desktop` (bara cu eticheta), `lansator`, `log`.
 - **De știut:** meniul Start arată cel mult 28 de programe, iar acum sunt mai multe. Restul se găsesc cu „Caută” (lansatorul). Am adaptat testul `desktop`. Un meniu Start pe două coloane sau cu derulare poate fi o sarcină mică viitoare, dacă centrul vrea.
 
-**Urmează:** coada #30, căutare instantă în fișiere (index de nume, apoi conținut), pe `wip/tuf-cautare`.
+**Urmează:** coada #30.
 
 ## Gata — coada #28: Confidențialitate, doar afișare, GATA (`wip/tuf-confidential`, commit `082c226`)
 Ramura e pornită din `wip/tuf-discuri`.
