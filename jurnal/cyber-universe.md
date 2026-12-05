@@ -591,3 +591,4 @@
 - 2026-12-05 02:48 · trecere scurtă: CI 593 rulează → os-593 la verde; nicio PREDARE nouă, nicio comandă nouă.
 - 2026-12-05 04:25 · CI 593 verde → os-593 GATA DE TEST (--pas-q8-rw, C-169 §75; -cst implicit sub --pas-q8). PREDAREA a2c9a6a (-lns = NU): nimic de schimbat.
 - 2026-12-05 06:28 · PREDAREA a0abc4a legată: P6-345 --pas-q8-pmax (C-169 §77, producătorii perechilor pe _gelu_pm / _geluf_pm) în main → CI 594 → os-594 la verde.
+- 2026-12-05 06:45 · trecere scurtă: CI 594 rulează → os-594 la verde; nicio PREDARE nouă, nicio comandă nouă.
