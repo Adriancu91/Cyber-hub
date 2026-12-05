@@ -80,3 +80,14 @@ Discuri vazute: SSD-ul intern de 512 GB si stick-ul USB, care poate fi si citit 
 Internet: placa de retea e conectata la 100 Mb/s si are adresa 192.168.0.151.
 Abateri: placa de retea a raportat un semnal de pornire care nu a venit, dar functioneaza. Pasii ei de pornire au fost testati doar in simulare, nu pe acest calculator. Cititorul de carduri gol a fost sarit, ceea ce nu e o eroare. Pasi, viteza, pierderi si temperatura nu apar in date.
 
+2026-12-05 02:45 tura 6
+Calculatorul e pornit de aproximativ 10,5 minute. **Nu ruleaza nicio lucrare** (lista din /usb/lucrari e goala), deci nu exista pasi, viteza sau pierderi de raportat.
+
+**Memorie:** libera aproximativ 127 GB, folosita aproximativ 600 MB. Temperatura nu apare in date.
+
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151. Au fost trimise 515 pachete si primite 970.
+
+**Placa video:** repeta in bucla acelasi test (C-55, „fereastra cu Adrian”), cam o tura pe secunda. In jurnal nu apar erori sau avertismente, doar informatii.
+
+**De observat:** la fiecare tura, o scriere pe placa video (registrul 0xbb0090) primeste valoarea 1, dar la recitire arata 0, deci valoarea nu ramane. Nu reiese daca testul are un final; deocamdata pare neterminat.
+
