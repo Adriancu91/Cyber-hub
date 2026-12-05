@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 11:20 · sarcina: C-157 p.2 — rândurile 4–5 os-595 (-pmax) și rândul -rw oprit la I7 · estimat gata: 11:45
+liber · terminat 2026-12-05 11:40 · următorul pas: os-596 `-pmax2` (Q4–Q6, martorul `-pmax`) când rulează, os-593 `-rw` din nou (rândul de azi oprit la I7), `--proba-gol-lansari`, `-wsf` / `-wsu`, `--proba-d3h`; altfel alt punct din coada C-157 fără placă
