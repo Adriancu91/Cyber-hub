@@ -1,8 +1,21 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-04 23:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 08:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum
+## Acum — SARCINA 01, panoul live (C-179, C-181 varianta A)
+**Pasul 1 (planul): GATA.** `docs/plans/P6-TUF-01.md` pe ramura **`wip/tuf-panou`** din cyber-universe (commit `3c8ee60`, doar documentație, CI nepornit). Nimic în `main`, fără Release.
+Pe scurt:
+- **Pasul 2 — panoul v0, doar citire:** un server mic pe TUF (`tools/panou/panou.py`, Python doar cu biblioteca standard, ca serverele de test existente) citește din hub la ~60 s `live/os-agent.md`, `puls.json` și `live/telefon/stare.md` (cereri ETag). Pagina e scrisă de noi, fără cadre, cu cartonașe Acum / Placa / Memorie-temperatură / Coada / Jurnal, iar fiecare dată are vârsta ei. Merge DOAR prin Tailscale. IP-urile și MAC-urile din textele OS-ului se ascund.
+- **Pasul 3 — canalul rapid (QEMU pe TUF):** comanda nouă `panou 5` în OS trimite la 5 s o stare JSON semnată (`cyber-panou-1`, HMAC cu o cheie separată `panou.cheie`, doar pentru citire) spre serverul de pe TUF. Pagina se actualizează live. Se testează cu scenariul QEMU `panou`.
+- **Pasul 4 — butoanele:** plan separat, prin poarta deja existentă a canalului viu.
+
+**Întrebări pentru sesiunea OS / centru:**
+1. Partea din nucleu de la pasul 3 (`kernel/src/shell/panou.rs` + câte un rând în `shell/mod.rs` și `auto.rs`): o scrie laboratorul pe ramură sau sesiunea OS? (C-181: nu scriem amândoi în aceleași fișiere.)
+2. Pe workstation: OS-ul trimite spre TUF în rețeaua de acasă, sau printr-un releu HTTPS? Se decide după pasul 3; până atunci rămâne panoul din hub.
+
+**Urmează:** pasul 2 (panoul din hub), după ce sesiunea OS / centrul citesc planul.
+
+## Sarcina de noapte (4 dec) — rezumat
 **Setul de siguranță al plăcii (P6-332): 9 min 36 s „la rece” și 7 min 32 s „la cald”, cu 6 QEMU în paralel; toate 13 TREC de ambele dăți → ținta ≤ 15 min e atinsă.**
 **CI-ul complet pe TUF: 57 min 50 s (8 QEMU), față de 1 h 40 – 2 h ceas / ~23–24 h mașină pe GitHub. 244 / 255 au trecut din prima; celelalte 11 TREC toate când mediul e ca pe GitHub. Nicio greșeală reală în OS.**
 Sarcina de noapte: (1) măsurarea caldă — GATA; (2) CI complet — GATA; (3) idei din Ubuntu — GATA (`laborator-tuf/idei-ubuntu.md`).
@@ -97,7 +110,7 @@ Ce înseamnă:
 - Ubuntu face singur actualizările de securitate zilnic (următoarea pe 5 dec ~06:15). Dacă schimbă QEMU sau nucleul, cifrele de mai sus se pot mișca puțin. N-am schimbat setarea.
 
 ## Aștept de la Adrian
-Nimic acum.
+Nimic acum. La pasul 2: aplicația Tailscale pe telefon (același cont), ca să deschizi panoul.
 
 ---
 **GATA NOAPTEA** — 2026-12-04 23:24. Toate cele 3 puncte ale sarcinii de noapte sunt făcute: măsurarea caldă (7 min 32 s), CI complet (57 min 50 s; 11 picări din mediu, toate trec când mediul e ca pe GitHub), `idei-ubuntu.md` (20 de idei). Fără sudo, fără commit în cyber-universe / cyber-gpu.
