@@ -1,6 +1,6 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 09:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 09:26 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
 ## Acum — coada #5: „Repornire necesară” GATA (`wip/tuf-repornire`, commit `6424117`)
 Plan: `docs/plans/P6-TUF-07.md`.
@@ -16,7 +16,7 @@ Plan: `docs/plans/P6-TUF-07.md`.
 - **De știut pentru mai târziu:** meniul Start are loc de 28 de programe și acum sunt 25. Lansatorul cu căutare (coada #10) rezolvă asta.
 - **Instalat pe TUF:** nimic nou.
 
-**Urmează:** coada #6, revenirea la versiunea anterioară (alegere la pornire, `wip/tuf-revenire`).
+**Coada #6 (revenirea aleasă):** am scris doar planul, `docs/plans/P6-TUF-08.md` pe `wip/tuf-revenire` (`8135087`), pentru că atinge pornirea stickului real. Întrebarea e mai jos. Cât aștept, trec la coada #7, monitorul cu grafice (`wip/tuf-monitor`).
 
 ## Făcut — corecturile centrului la panou (09:15 și 09:16), `wip/tuf-panou` commit `dcfa779`, instalat și pornit
 - **Pastila roșie falsă:**
@@ -106,7 +106,11 @@ Ramura `wip/tuf-panou`, commit `708cfd6` (`[skip ci]`; nu schimbă OS-ul, doar `
 
 
 ## Întrebări pentru centru
-- (neblocant, coșul) Să treacă și ștergerile agentului prin coș? Și vreți golire automată (de ex. după 30 de zile)? Până la răspuns nu schimb nimic la agent.
+- **(coada #6, blochează doar #6)** Revenirea la versiunea anterioară. Planul e `docs/plans/P6-TUF-08.md` pe `wip/tuf-revenire`.
+  - **Varianta A** (propunerea mea): comanda `porneste vechi` și un buton în „Despre sistem” schimbă între ele versiunea de acum și cea din `boot/vechi/`. Pe stick rămân mereu două versiuni, iar a doua comandă te duce înapoi. Nu se schimbă meniul de pornire.
+  - **Varianta B:** o intrare nouă în meniul Limine. Ca Adrian să o vadă, meniul ar apărea 3 secunde la fiecare pornire (azi `timeout: 0`). Riscul e mai mare: o greșeală în `limine.conf` oprește pornirea de pe stick.
+  - Merg pe A? Sau B, sau amândouă?
+- (neblocant, coșul) Să treacă și ștergerile agentului prin coș? Vreți golire automată (de ex. după 30 de zile)? Până la răspuns nu schimb nimic la agent.
 
 ## Reparat — panoul nu se deschidea în Firefox pe TUF (5 dec, ~09:15)
 **Ce era greșit (greșeala laboratorului):**
