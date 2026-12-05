@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 13:16 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 13:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #25, pasul 1: drepturile aplicațiilor GATA (`wip/tuf-actualizari`, commit `117cacc`)
+## Acum — SARCINA-03 GATA: panoul complet, cu butoanele și chatul cu Kronos #513 (`wip/tuf-panou-comenzi`, commit-uri `068c417`, `51939e0`, `6c5edb9`)
+- **Modelul #513** a sosit prin Taildrop la 13:19. L-am verificat: 110.859.008 octeți, SHA-256 `66f734b3…5c5859`, se potrivește. E pus doar pe discul de lucru al OS-ului din QEMU de pe TUF (`~/.local/share/cyber-panou/os/`). Nu e în repo și nu e în hub; copia lui Adrian a rămas în `~/Downloads`.
+  - Am scos de pe discul de lucru modelul mic de test și istoricul conversației făcut cu el.
+- **Chatul din fila Kronos merge cu #513, pe procesor, fără placă.**
+  - Răspunde în ~2 s, cu 48 de simboluri noi și ~100 simboluri/s, în română.
+  - Exemplu: la „Ce este Cyber Universe?” a răspuns cu o propoziție fluentă, dar inventată („un asteroid din centura principală…”). Asta ține de model, nu de panou.
+  - Răspunsul apare în pagină, cu timpul lui.
+- **Butoanele** (gata de la 12:52) lucrează pe același OS din QEMU:
+  - 🟢 rulează pe loc;
+  - 🟡 v2 cere „Sigur? Da / Nu”;
+  - 🔴 sunt gri, iar nucleul le refuză și el.
+- **Pornesc singure la fiecare pornire a TUF:** `cyber-panou.service` (panoul) și `cyber-os-qemu.service` (OS-ul cu modelul).
+- **Pe telefon:** `http://tuf:8765/` (prin Tailscale), apoi fila **Kronos** pentru chat și fila **OS** pentru butoane. Pe TUF: `http://127.0.0.1:8765/`.
+
+**Urmează:** #26, seiful. BLAKE2b și Argon2id sunt deja gata (commit `7cf6f70`, verificate cu vectorii RFC și cu libargon2), iar nucleul seifului e în lucru. Apoi pașii rămași din #25.
+
+PANOU COMPLET — de văzut de Adrian
+
+## Gata — coada #25, pasul 1: drepturile aplicațiilor GATA (`wip/tuf-actualizari`, commit `117cacc`)
 - **Nucleul pune singur limitele fiecărei aplicații instalate.** Programul unui modul pornește din prima clipă doar cu drepturile aprobate, oricine l-ar porni.
   - Fiecare aplicație își declară drepturile în `module.toml`: „ferestre”, „sunet”, „rețea”, „procese”, „fișiere:<dosar>:citire” etc.
   - Lista aprobată stă lângă dosarul aplicației, unde aplicația nu o vede.
