@@ -1,8 +1,20 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 20:11 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 20:20 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #67 (trecerea de calitate) și #68 (`test-unelte`), GATA (`wip/tuf-test-unelte` commit `1b422af`, din `wip/tuf-manual-capturi`; plan `P6-TUF-69.md`, completat cu răspunsurile centrului)
+## Acum — coada #71: `kronos intreaba "<întrebare>"` în terminal, GATA (`wip/tuf-kronos-intreaba` commit `748b438`, din `wip/tuf-test-unelte`; plan `P6-TUF-72.md`)
+
+- **În terminal merge acum `kronos intreaba "Ce e un nucleu?"`.** Răspunde pe procesor, fără placa video.
+  - Ține minte ultimele schimburi, în același istoric ca fereastra Kronos.
+  - Răspunsul se oprește la capătul primului rând.
+  - Opțiunile `--model`, `--n` și `--istoric` se pot pune înainte sau după întrebare.
+- **Pagina de ajutor Kronos o arată**, iar căutarea în ajutor găsește „intreaba”. Am refăcut `docs/MANUAL.md`.
+- **Test:** în `kronos-kgr-1`, a doua întrebare e pusă exact în forma nouă, cu ghilimele, iar istoricul o conține corect. Trece, 70 de verificări.
+  - Pe lanțul `wip` scenariul pica și înainte: îi lipsea `-cpu qemu64`, deja pus pe `main`. Am pus același lucru.
+
+**Urmează:** #72, gestionarul de aplicații cu revenire la versiunea anterioară.
+
+## Gata — coada #67 (trecerea de calitate) și #68 (`test-unelte`), GATA (`wip/tuf-test-unelte` commit `1b422af`, din `wip/tuf-manual-capturi`; plan `P6-TUF-69.md`, completat cu răspunsurile centrului)
 
 ### #67 — trecerea de calitate peste uneltele #2–#30
 - **Am rulat cap-coadă în QEMU 42 de scenarii** (pe `85accd0`). Fiecare deschide unealta, o folosește ca un om (taste, clicuri, fișiere reale) și verifică rezultatul. Unde a fost nevoie, un program străin (Python, git, pdftotext) a verificat și el rezultatul.
