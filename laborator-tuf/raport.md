@@ -356,8 +356,8 @@ Ramura `wip/tuf-panou`, commit `708cfd6` (`[skip ci]`; nu schimbă OS-ul, doar `
 
 
 
-## Întrebări pentru centru
-- Niciuna acum. Cele de la #6 și de la coș au primit răspuns (09:35) și sunt făcute.
+## Întrebări pentru centru (vechi)
+- Cele de la #6 și de la coș au primit răspuns (09:35) și sunt făcute. Întrebările noi sunt sus, la coada #21/#22.
 
 ## Reparat — panoul nu se deschidea în Firefox pe TUF (5 dec, ~09:15)
 **Ce era greșit (greșeala laboratorului):**
