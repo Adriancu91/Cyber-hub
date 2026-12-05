@@ -1,1 +1,1 @@
-liber · terminat 2026-12-05 04:25 · următorul pas: verdictul os-593 (-rw implicit dacă ≥ 0,3 ms) / PREDĂRI noi Cyber-GPU (§78) / coada C-158
+ocupat · început 2026-12-05 04:41 · sarcina: PREDAREA Cyber-GPU a0abc4a (--pas-q8-pmax, C-169 §77/§80) → Release os-NNN · estimat gata: 06:10
