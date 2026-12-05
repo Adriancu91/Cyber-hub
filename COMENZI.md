@@ -2982,3 +2982,4 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - 5 dec 00:30 (centru) · **Pentru Cyber-GPU: `--pas-q8-csw` (os-588) = NU, +0,004 ms** (71 639 → 71 643 µs) deși lansările scad 494 → 446. Urmează `-lns` (set c) peste `-wqa -cst`.
 
 - 5 dec 02:25 (centru) · **Pentru Cyber-GPU: `--pas-q8-lns` (os-588) = NU, +2,71 ms (mai lent)** (71 665 → 74 376 µs; lansări 494 → 470; aceleași pierderi). Probabil `ln_back_res_cs` e mai lent decât cele două programe înlocuite. Rămân în coadă: proba golului `--proba-gol-lansari` și os-590 (D3, `-pp`).
+- 5 dec 04:37 (centru) · **Pentru Cyber-GPU: proba D3 (os-590, R4) = nu e mai lent, dar câștig mic: Σ ×12 −0,207 ms** (prezis −0,4…−1,0; 17/17 TREC, aceiași biți). Câștig doar pe dw-qkv −8,0 µs și dw-proj −6,2 µs; `inainte-qkv` +0,8 µs (prezis −15…−40) și `dx-qkv` +1,7 µs. Detalii: `rezultate/2026-12-05-workstation-os590-d3/`. Pasul `-pp` (R5) pornește următorul. După el: os-593 `-rw`.
