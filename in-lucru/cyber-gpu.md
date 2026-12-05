@@ -1,1 +1,1 @@
-liber · terminat 2026-12-05 20:36 · următorul pas: coada C-157 (`--proba-gol-lansari`, `-wsf` / `-wsu`, rândul de adunare când rulează pe placă); altfel C-170 G3 (b) pasul 2d (adunarea cu capul v10); C-180 logit-urile doar cu „da”-ul lui Adrian
+ocupat · început 2026-12-05 21:12 · sarcina: C-183 p.3 (planul scurt: antrenările Kronos în OS, ce lipsește) · estimat gata: 22:40
