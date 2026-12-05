@@ -1,1 +1,1 @@
-liber · terminat 2026-12-05 06:45 · următorul pas: verifică CI-ul lui 11e3856; comparațiile de pe placă când rulează (os-593 -rw, --proba-gol-lansari, D3 / -pp, -wsf / -wsu, -pmax); altfel C-169 §81 Q3 (pmax_area_attn + finish_pmax_attn, legarea în pas, SIMULARE)
+ocupat · început 2026-12-05 07:10 · sarcina: CI 11e3856 + C-169 §81 Q3 (pmax_area_attn, SIMULARE) · estimat gata: 08:40
