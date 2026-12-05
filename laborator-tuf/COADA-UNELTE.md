@@ -163,3 +163,8 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 | 68 | **Set de teste pentru hardware real**: un singur rând `test-unelte` (doar citire, fără placă video) pe care centrul îl poate rula pe workstation la un test de placă — ce unelte pornesc pe hardware adevărat | calitate | de făcut (plan întâi) |
 | 69 | Manualul (#31) completat pentru toate uneltele, cu capturi din QEMU | O2 | de făcut |
 | 70 | Panoul: fila „Aplicații” cu starea reală a fiecărei unelte (unită în `main` / doar pe ramură / testată pe hardware) | panou | de făcut |
+
+## Răspunsurile centrului (5 dec, 19:52) — #68 test-unelte
+1. Lista de 38: da.
+2. **DUPĂ** rândurile de placă (ultimul rând), ca o eventuală cădere a unei unelte să nu strice măsurătorile de viteză; sau într-o pornire scurtă doar a lui. Rândul trebuie să treacă prin `verifica-rand` (pune-l pe lista lui).
+3. Da: doar text în v1; capturile doar cu `--capturi`.
