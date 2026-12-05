@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 22:00 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 22:07 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #85: planul adaptorului `kgb-core` + `kgb-store` pe OS, GATA (OS: `wip/tuf-plan-kgb` commit `55cd2ab`, din `wip/tuf-descarca`; plan `P6-TUF-86.md`)
+## Acum — #85 pasul 2: poziționare și scurtare în fișiere (SYS_SEEK + SYS_TRUNCATE) — GATA (5 dec)
+- Ramura `wip/tuf-fs-seek` (commit `d317579`, pornită din `wip/tuf-plan-kgb`).
+- **Ce e nou:** un program poate acum să sară la orice loc dintr-un fișier deschis (de la început, de unde e, de la capăt) și poate scurta sau lungi un fișier. Pe FAT32, la scurtare, clusterele de după se eliberează și numărul de spațiu liber rămâne corect. Merge și în memorie. Modul musafir refuză scurtarea pe disc, ca la orice scriere.
+- **Drepturi:** poziționarea e în grupul de bază (`stdio`). Scurtarea cere `wpath` și drept de scriere pe calea fișierului.
+- **Test nou `fs-seek` (QEMU, trece):** programul `proba-seek` scrie la capăt în 3 bucăți, citește la o poziție, se mută înapoi, suprascrie la mijloc, taie o „coadă ruptă”, lungește cu zerouri, golește și rescrie. Apoi nucleul scurtează direct un fișier de 20 000 de octeți și verifică spațiul eliberat. `after-fs-seek.sh`: `fsck.fat` curat, fișierele citite corect din Linux.
+- **Teste vechi rulate din nou, toate trec:** `fatwrite`, `shell`, `musafir`, `drepturi`, `ajutor`, `test-unelte`.
+- **Urmează:** pasul 3 al planului P6-TUF-86 (`cyber_std`). Pasul 1 (copia K.G.B. în repo) așteaptă răspunsul la întrebarea 1 a #85. Pot construi `cyber_std` fără copie, cu o cutie de probă în afara repo-ului.
+
+## Gata — coada #85: planul adaptorului `kgb-core` + `kgb-store` pe OS, GATA (OS: `wip/tuf-plan-kgb` commit `55cd2ab`, din `wip/tuf-descarca`; plan `P6-TUF-86.md`)
 
 **Ce cer de fapt modulele.** Cele 5 module mici de la #86 folosesc din nucleul K.G.B. doar câteva piese:
 - erorile, ceasul, „contextul de modul”, manifestul, notificările și validarea CUI;
