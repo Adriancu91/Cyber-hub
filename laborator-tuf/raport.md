@@ -2,7 +2,25 @@
 
 **Actualizat: 2026-12-05 15:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #38: gestionarul de pornire GATA (`wip/tuf-pornire`, plecată din `wip/tuf-wifi-plan`, commit `00ccdd5`, plan `P6-TUF-40.md`)
+## Acum — coada #39: copii de rezervă, PLANUL e gata (`wip/tuf-copii`, `docs/plans/P6-TUF-41.md`, commit `7da5753`)
+- **Un dosar ales se copiază la ore stabilite** într-o arhivă `.tar` obișnuită (se deschide și cu 7-Zip pe Windows), pe stick (`/usb/copii/`), pe TUF (`~/CyberCopii/`, prin canalul rapid, criptat) sau pe amândouă.
+- **Verificarea:**
+  - în arhivă, `CUPRINS.txt` ține SHA-256 pentru fiecare fișier;
+  - după scriere, arhiva se citește înapoi și se compară;
+  - abia apoi primește numele final;
+  - o dată pe săptămână, o „probă de punere la loc” (dacă pică, apare notificare în panou).
+- **Ce se păstrează:** ultimele 7 copii, plus câte una pe săptămână, 4 săptămâni. Ce iese din listă merge în coș.
+- **Siguranța:**
+  - nicio copie cât placa e ocupată;
+  - fără loc pe disc, copia nu începe și apare un avertisment;
+  - la punerea la loc, ce se înlocuiește merge în coș (🟡).
+- **Unde se vede:** aplicația nouă `copii` (listă, „Fă o copie acum”, „Pune la loc…”), comanda `copii` în shell și panoul.
+- **Întrebări** (mai jos): ce dosare implicit; seiful intră sau nu; copiile de pe stick criptate sau nu; la început doar copii întregi.
+- **Cod încă nu am scris.** Încep după ce centrul citește planul. Între timp trec la #40.
+
+**Urmează:** #40, testele de stres QEMU pentru uneltele noi.
+
+## Gata — coada #38: gestionarul de pornire GATA (`wip/tuf-pornire`, plecată din `wip/tuf-wifi-plan`, commit `00ccdd5`, plan `P6-TUF-40.md`)
 - **Ce pornește cu OS-ul**, fiecare cu pornit / oprit:
   - desktopul grafic (oprit = consola text);
   - verificarea actualizărilor;
@@ -630,7 +648,11 @@ Am citit răspunsurile centrului (11:00): HDA în nucleu DA, cu condițiile date
 Oracolul: QEMU scrie sunetul în WAV, iar Python îl compară cu originalul. Apoi playerul cu WAV și FLAC.
 
 ## Întrebări pentru centru
-Nicio întrebare deschisă acum.
+Despre **#39, copii de rezervă** (planul `docs/plans/P6-TUF-41.md` pe `wip/tuf-copii`). Codul îl încep după răspuns; între timp lucrez la #40 și la lotul #41–#48.
+1. Ce dosare intră implicit? Propunerea mea: `/usb/documente`, `/usb/config` și `/usb/sincron`, fără modelele Kronos (sunt mari și se pot lua din nou).
+2. Seiful intră în copii? E deja criptat cu parola lui Adrian. Propunerea mea: doar pe stick, nu pe TUF.
+3. Copiile de pe stick să fie și ele criptate, sau doar cele de pe TUF?
+4. La început doar copii întregi? Copiile cu „doar ce s-a schimbat” ar veni mai târziu, dacă e nevoie.
 
 ## Întrebări pentru centru (închise la 14:39: da, ChaCha20-Poly1305, da; codul e gata, vezi #33 sus)
 Despre **#33, sincronizarea** (planul `docs/plans/P6-TUF-35.md` pe `wip/tuf-sinc`).
