@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 09:50 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 09:57 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #9: raportul când o aplicație cade GATA (`wip/tuf-cadere`, commit `111d265`)
+## Acum — coada #10: lansatorul cu căutare GATA (`wip/tuf-lansator`, commit `480428c`)
+Plan: `docs/plans/P6-TUF-12.md`. Ramura e pornită din `wip/tuf-cadere`, deci conține tot lanțul: ajunge unirea ei.
+- **Ce face:** programul nou `lansator`.
+  - Scrii câteva litere și apar programele potrivite, cel mai bun primul. Caută după nume, după titlul în română și după la ce folosește programul: „proces” → Monitor, „setari” → Setări, „stick” → Fișiere.
+  - Enter pornește programul, sus/jos alege, clic pornește, Esc închide.
+  - Pe desktop îl deschid butonul „Cauta” de lângă Start, sau o literă scrisă direct pe desktop.
+  - Meniul Start arată cel mult 28 de programe, iar în `/bin` sunt deja mai multe: lansatorul le găsește pe toate.
+- **Corectură la #9** (`wip/tuf-cadere`, `7922a64`): căderile intenționate ale testelor nucleului nu mai dau anunț roșu și nici raport. Rămâne doar rândul din jurnal.
+- **Teste pe TUF (QEMU):**
+  - `lansator` trece, 19 verificări: butonul Cauta, 7 căutări cu primul rezultat exact, Enter pornește Jurnale, litera „m” pe desktop, Esc;
+  - trec și `desktop`, `repornire`, `sysapps`, `cadere` și `log`. În `log` am scurtat așteptarea listei `/bin`: rândul de jurnal se taie la lungimea maximă.
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #11, setările pe panouri cu căutare (`wip/tuf-setari`).
+
+## Gata — coada #9: raportul când o aplicație cade GATA (`wip/tuf-cadere`, commit `111d265`)
 Plan: `docs/plans/P6-TUF-11.md`. Ramura e pornită din `wip/tuf-revenire`, deci conține tot lanțul: jurnale, despre, repornire și revenire. Ajunge unirea ei.
 - **Ce face:** când un program cade (o eroare de memorie sau o panică), se oprește doar el, ca înainte. În plus:
   - pe stick (sau pe disc) se scrie `raport/cadere-<program>.txt`, cu cauza, ora, versiunea și ultimele 40 de rânduri din jurnal. Îl arată „Jurnale” la rapoarte, iar `trimite` îl duce în hub;
