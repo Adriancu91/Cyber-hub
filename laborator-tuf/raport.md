@@ -1,8 +1,29 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 15:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 15:14 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #39: copii de rezervă, PLANUL e gata (`wip/tuf-copii`, `docs/plans/P6-TUF-41.md`, commit `7da5753`)
+## Acum — coada #40: testele de stres GATA, cu 3 reparații (`wip/tuf-stres` commit `4fa5ab5`; sincronizarea pe `wip/tuf-sinc` commit `6566f38`; plan `P6-TUF-42.md`)
+- **Scenariul QEMU nou `stres`, TRECUT:**
+  - nume ciudate: spații, diacritice, 200 de caractere, emoji, punct la început, 12 dosare unul în altul, redenumire;
+  - un fișier de 8 MiB scris și citit înapoi, cu SHA-256;
+  - un fișier de setări de peste 3 KiB;
+  - discul umplut până la ultimul cluster.
+- **Ce am găsit și am reparat:**
+  1. **Setările se puteau pierde pe disc plin.** Fișierul vechi era șters înainte să se scrie cel nou. Asta valora atât în nucleu (`servicii`), cât și în aplicații (Setări, Prima pornire, Putere, Seif). Acum se scrie întâi o copie nouă și abia apoi o înlocuiește pe cea veche. Pe disc plin, setările rămân exact cum erau.
+  2. **Un fișier de setări mai mare de 2 KiB** era tăiat în tăcere de aplicații, iar la salvare se pierdeau rândurile de la sfârșit. Acum aplicațiile refuză să salveze („fișierul de setări e prea mare pentru acest program”) în loc să taie.
+  3. **Seiful pe disc plin:** o intrare care nu se putea salva rămânea totuși în memorie (se vedea, dar nu era pe disc) și rămânea un fișier `seif.cus.nou`. Acum seiful revine exact la starea dinainte și se redeschide cu intrările vechi.
+- **Sincronizarea, partea de pe TUF** (`test_sinc.py` 14/14):
+  - nume ciudate în ambele sensuri;
+  - fișiere goale;
+  - un fișier de 5 MiB pe 21 de bucăți, în ambele sensuri;
+  - 600 de fișiere;
+  - peste 2000 de fișiere, refuzat.
+- **Regresii QEMU TRECUTE:** seif, setari, servicii, prima-pornire, putere.
+- `wip/tuf-stres` pleacă din `wip/tuf-pornire`; `wip/tuf-panou-v3` e la zi cu `wip/tuf-sinc`.
+
+**Urmează:** lotul nou: #41, fila „Aplicații” din panou (pornește o aplicație 🟢 în OS-ul din QEMU și arată captura ei).
+
+## Gata — coada #39: copii de rezervă, PLANUL e gata (`wip/tuf-copii`, `docs/plans/P6-TUF-41.md`, commit `7da5753`)
 - **Un dosar ales se copiază la ore stabilite** într-o arhivă `.tar` obișnuită (se deschide și cu 7-Zip pe Windows), pe stick (`/usb/copii/`), pe TUF (`~/CyberCopii/`, prin canalul rapid, criptat) sau pe amândouă.
 - **Verificarea:**
   - în arhivă, `CUPRINS.txt` ține SHA-256 pentru fiecare fișier;
