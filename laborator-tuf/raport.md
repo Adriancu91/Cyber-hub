@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 19:49 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 19:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #70: fila „Aplicații” cu starea reală a fiecărei unelte, GATA și pornită pe TUF (`wip/tuf-panou-aplicatii-stare` commit `ac05f83`, din `wip/tuf-unelte-raport`; plan `P6-TUF-70.md`)
+## Acum — coada #69: manualul cu capturi din QEMU, GATA (`wip/tuf-manual-capturi` commit `fedbba6`, din `wip/tuf-git-local`; plan `P6-TUF-71.md`)
+
+- **Fereastra Ajutor (și F1) arată sub text o poză mică a uneltei.** Pozele sunt făcute din capturile testelor QEMU.
+  - Sunt decupate pe fereastra programului, au cel mult 400 × 250 și 64 de culori.
+  - Sunt 48 de pagini cu poză, în total ~345 KiB în initrd. Fără poză rămân doar „git” și „github”, fiindcă n-au fereastră.
+- **`docs/MANUAL.md` este manualul complet**, făcut din aceleași pagini: un cuprins, apoi pentru fiecare unealtă ce pornește, cuvintele de căutare, textul și poza.
+  - Unealta `tools/fa-manual.py` îl reface. Cu `--verifica` spune dacă e vechi.
+- **Unealta `tools/fa-capturi-ajutor.py` reface pozele.** Trebuie rulată după ce se schimbă capturile testelor.
+- **Toate programele pentru utilizator din /bin apar în cel puțin o pagină de ajutor.** În afară rămân doar programele de test: demo, hello, fire, udp, vectori, mod_*, kronos-calcul, fetch.
+- **Teste:** `ajutor` și `f1` trec.
+  - Testul verifică în plus că fiecare poză are pagina ei și că cel puțin 3/4 din pagini au poză.
+  - Capturile `ajutor.png` și `f1.png` sunt actualizate (acum arată poza).
+
+**Urmează:** termin #67. Cele 42 de scenarii rulează încă în fundal; apoi scenariile cap-coadă și lista.
+
+## Gata — coada #70: fila „Aplicații” cu starea reală a fiecărei unelte, GATA și pornită pe TUF (`wip/tuf-panou-aplicatii-stare` commit `ac05f83`, din `wip/tuf-unelte-raport`; plan `P6-TUF-70.md`)
 
 - **Lângă fiecare unealtă, trei pastile:**
   - **codul:** „în main” sau „doar pe ramură” (numele ramurii apare la trecerea mouse-ului);
