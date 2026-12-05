@@ -1,8 +1,24 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 19:44 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 19:45 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #66: documentul viu `laborator-tuf/ECOSISTEM.md`, GATA (doar în hub)
+## Acum — coada #68: `test-unelte` pe hardware real — PLANUL e gata, de citit (`wip/tuf-test-unelte-plan` commit `addc677`; plan `P6-TUF-69.md`). În paralel rulează #67.
+
+- **Un singur rând `test-unelte` în `auto/teste.txt`.** E doar citire, fără placa video, și durează ~3 minute.
+  - Pornește pe rând 38 de unelte, fără argumente. Pentru fiecare așteaptă fereastra cel mult 5 s, o fotografiază **doar în memorie** și verifică că nu e goală (cel puțin 4 culori), apoi o închide.
+  - Notează timpul și cum s-a terminat.
+- **Verificări de hardware, doar citite:** procesor și memorie, PCI / USB / drivere, discuri și SMART, placa de sunet (fără să pornească sunetul), ceasul, rețeaua, un eșantion din monitor.
+- **Rezultatul** sunt rânduri `unelte: <nume>: OK / PICA …` în raportul listei (ajunge oricum în hub) și un rezumat „41 din 44 pornesc”. Panoul (#70) le va arăta ca „testată pe hardware”.
+- **Lăsate afară, cu motiv:** prima-pornire (scrie setările), blocare, seif (cere parola), actualizeaza, Kronos / Claude (modele mari, rețea), desktop.
+
+### Întrebări pentru centru (#68)
+1. Lista de 38 de unelte din plan e bună?
+2. Rândul îl puneți **înainte** de `test-placa` (propunerea mea) sau după?
+3. Capturile ferestrelor de pe hardware: **doar text în v1** (propunerea mea), iar capturile pe stick (~3–5 MB) doar la cerere, cu `--capturi`?
+
+**#67 e în lucru:** cele 42 de scenarii ale uneltelor #2–#30 rulează pe vârful cel mai nou, într-o copie separată. Urmează scenariile „cap-coadă” noi pentru ce lipsește și lista în raport.
+
+## Gata — coada #66: documentul viu `laborator-tuf/ECOSISTEM.md`, GATA (doar în hub)
 
 - **Partea 1, ce are orice sistem bun și cum stăm:** ~70 de unelte, în 4 grupuri (fișiere și disc, aplicații de zi cu zi, sistem, rețea și la distanță). Fiecare are semnul ei:
   - ✅ unită în `main`;
