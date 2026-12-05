@@ -45,3 +45,4 @@ Proiecție orientativă (1 nov): 150+ simb/s + primul calcul pe placă → ~400�
 - 4 dec 2026 (09:15): **record 40 752 simboluri/s = 104,2 % din Windows + NVIDIA + PyTorch**, 75,38 ms pe pas, os-576 (`--pas-q8-wq` + atenția proprie `v5`), aceleași numere, martori 40 327 / 40 425 în aceeași pornire.
 - 4 dec 2026 (14:20): **record 42 202 simboluri/s = 107,9 % din Windows + NVIDIA + PyTorch**, 72,79 ms pe pas, os-579 (`--pas-q8-wqa` peste `-wq` + atenția `v5`), aceleași numere, martori 40 737 / 40 730 în aceeași pornire.
 - 4 dec 2026 (23:15): **record 42 948 simboluri/s = 109,8 % din Windows + NVIDIA + PyTorch**, 71,53 ms pe pas, os-588 (`-wqa` + `-cst`), aceleași numere, martori 42 097 / 42 162.
+- 2026-12-05 10:14 · record nou os-595 `-pmax`: 43 720 simb/s = 111,8 % din Windows + PyTorch (39 115); 70,27 ms pe pas la lot 6.
