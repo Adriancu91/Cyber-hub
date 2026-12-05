@@ -1,8 +1,42 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 14:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 14:51 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #35: fila Jurnale din panou GATA (`wip/tuf-panou-v3`, plecată din `wip/tuf-panou-comenzi`, commit `d9a0e0d`, plan `P6-TUF-37.md`)
+## Acum — coada #33: sincronizarea OS ↔ TUF GATA în cod (`wip/tuf-sinc`, commit `5cd638b`; are și fila Jurnale de la #35)
+Am pornit după răspunsurile centrului (14:39): dosarele `/usb/sincron` ↔ `~/CyberSync`, criptare ChaCha20-Poly1305 cu cheie proprie, ștergeri doar după clic 🟡.
+- **În OS** (comanda `sinc`):
+  - `sinc acum` face o rundă; `sinc <minute>` repetă rundele; mai sunt `sinc opreste` și `sinc stare`.
+  - OS-ul pornește mereu runda, doar spre adrese din rețeaua de acasă, și nu pornește nicio rundă cât placa e ocupată.
+  - Un fișier luat de pe TUF se scrie întâi ca `.sinc-nou` și se verifică cu SHA-256. Abia apoi primește numele adevărat, iar versiunea veche merge în `/usb/.cos/sinc/`.
+- **Pe TUF** (`tools/panou/sinc.py`, legat de `panou.py`):
+  - compară pe trei căi (OS, TUF, starea de la ultima rundă);
+  - o schimbare pe o singură parte trece pe cealaltă;
+  - o schimbare pe ambele părți devine conflict și nu se suprascrie nimic;
+  - un fișier șters pe o parte așteaptă un clic;
+  - ce se înlocuiește pe TUF merge în `~/CyberSync/.sinc-cos/`.
+- **Fila nouă „Sincronizare” din panou:**
+  - ultima rundă;
+  - conflictele, cu butoanele „Păstrează OS” 🟡, „Păstrează TUF” 🟡 și „Amândouă” (copia de pe TUF devine `nume (TUF).ext`);
+  - fișierele șterse pe o parte, cu „Șterge și pe cealaltă parte” 🟡 și „Pune la loc”;
+  - fișierele sărite.
+
+  Alegerea se aplică la runda următoare.
+- **Siguranța:**
+  - fiecare cerere e criptată și semnată (o cheie greșită primește 403);
+  - o cerere repetată e refuzată, iar căile rele (`..`, absolute, legături simbolice) sunt refuzate pe ambele părți;
+  - limitele: cel mult 64 MiB pe fișier, 2000 de fișiere și 1 GiB pe rundă.
+- **Teste TRECUTE:**
+  - `test_sinc.py` 10/10: tot tabelul, clicurile, rundă întreruptă și reluată, repornirea panoului;
+  - QEMU `sinc` (8 verificări, plus verificarea dosarului de pe TUF după test);
+  - `test_panou.py` 43/43;
+  - QEMU `panou` (regresie);
+  - fila verificată în browser pe un panou de probă: dialogul „Sigur?”, alegerea și „Anulează”.
+- **Nepornită încă pe TUF:** panoul instalat arată „oprită: lipsește sinc.cheie”. Pornește după ce ramura intră în OS-ul din QEMU: `os-qemu.sh pregateste` face cheia pe TUF și pe stick. N-am schimbat ISO-ul serviciului QEMU, ca să nu pierd funcțiile de pe celelalte ramuri.
+- **Cheia** stă deocamdată în `hub/sinc.cheie` pe stick. Se mută în seif (#26) când ramurile se unesc; e notat în plan.
+
+**Urmează:** #36, notificările din panou.
+
+## Gata — coada #35: fila Jurnale din panou GATA (`wip/tuf-panou-v3`, plecată din `wip/tuf-panou-comenzi`, commit `d9a0e0d`, plan `P6-TUF-37.md`)
 - **Tot istoricul jurnalului OS-ului**, nu doar ultimele 20 de rânduri:
   - fiecare stare aduce ultimele rânduri, iar serverul panoului păstrează doar ce e nou (fiecare rând o dată);
   - ultimele 5000 de rânduri stau și pe disc (`~/.local/share/cyber-panou/jurnal-os.txt`, cel mult ~2 MiB), deci o repornire a panoului nu pierde istoricul.
@@ -550,7 +584,10 @@ Am citit răspunsurile centrului (11:00): HDA în nucleu DA, cu condițiile date
 Oracolul: QEMU scrie sunetul în WAV, iar Python îl compară cu originalul. Apoi playerul cu WAV și FLAC.
 
 ## Întrebări pentru centru
-Despre **#33, sincronizarea** (planul `docs/plans/P6-TUF-35.md` pe `wip/tuf-sinc`). Codul îl încep după răspuns; între timp lucrez la #34–#37.
+Nicio întrebare deschisă acum.
+
+## Întrebări pentru centru (închise la 14:39: da, ChaCha20-Poly1305, da; codul e gata, vezi #33 sus)
+Despre **#33, sincronizarea** (planul `docs/plans/P6-TUF-35.md` pe `wip/tuf-sinc`).
 1. Dosarele implicite sunt `/usb/sincron/` pe stick și `~/CyberSync/` pe TUF?
 2. Conținutul fișierelor îl criptez cu ChaCha20-Poly1305 (propunerea mea; în rețeaua de acasă canalul e HTTP simplu), sau doar îl semnez, ca la stare?
 3. O ștergere ajunge pe cealaltă parte doar după un clic 🟡 în panou: așa rămâne?
