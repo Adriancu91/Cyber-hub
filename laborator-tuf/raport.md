@@ -1,8 +1,27 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 16:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 16:34 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #45: raportul de sănătate la pornire, trimis în panou, GATA (`wip/tuf-sanatate` commit `f6bca93`, din `wip/tuf-copii-tuf`, cea cu panoul; plan `P6-TUF-47.md`)
+## Acum — coada #46: teme de culoare (întunecat / luminos, fără roz) și mărimea textului, GATA (`wip/tuf-teme` commit `ac2390e`, din `wip/tuf-monitor-24h`; plan `P6-TUF-48.md`)
+
+- **Unde se alege:** în Setări e un panou nou, „Aspect”, cu două rânduri. Se găsește și dacă scrii „tema” sau „litere” în căutarea setărilor.
+  - **Tema:** întunecată, adică albastrul închis de până acum, sau luminoasă, adică gri-albastru deschis. Nicăieri nu e roz.
+  - **Mărimea textului:** normal sau mare. Textul mare face literele de o dată și jumătate mai mari pe bară, în meniul Start și în lansator.
+  - Se apasă „schimbă”, apoi Salvează. Alegerea rămâne și după repornire, în `config/settings.toml`.
+- **Ce se schimbă și când:**
+  - ramele ferestrelor și fundalul se schimbă pe loc;
+  - desktopul, adică bara, meniul Start și logo-ul, se schimbă în cel mult 2 secunde;
+  - lansatorul se schimbă la următoarea deschidere.
+  - Celelalte aplicații, de exemplu editorul și monitorul, își păstrează deocamdată culorile lor.
+- **Teste QEMU:**
+  - `teme` (nou): alegerea se face cu clicuri în Setări; ramele trec pe luminos; fișierul de setări de pe disc are cheile noi; desktopul se redesenează luminos cu litere mari. Captura `tests/screens/teme.png` arată meniul Start deschis.
+  - Trec neschimbate `desktop`, `lansator`, `setari`, `cadere`, `repornire`, `putere`, `drepturi-aplicatii`, `seif`, `prima-pornire` și `ajutor`. Tema întunecată păstrează exact culorile vechi; în capturi s-au schimbat doar ceasul și, în `setari.png`, panoul nou din listă.
+- **Ajutor:** pagina nouă `ajutor aspect`, cu trimiteri din paginile Setări și Desktop.
+- **Nimic instalat** pe TUF pentru sarcina asta.
+
+**Urmează:** coada #47 — diacriticele românești (ă â î ș ț) în toate aplicațiile, testate.
+
+## Gata — coada #45: raportul de sănătate la pornire, trimis în panou, GATA (`wip/tuf-sanatate` commit `f6bca93`, din `wip/tuf-copii-tuf`, cea cu panoul; plan `P6-TUF-47.md`)
 
 - **Ce verifică OS-ul la fiecare pornire:** 9 lucruri, fiecare cu „bun”, „atenție” sau „rău” și o explicație:
   - discul și stick-ul: dacă sunt montate, spațiul liber și dacă se poate scrie pe ele;
