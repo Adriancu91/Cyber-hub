@@ -208,3 +208,11 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 | # | Sarcină | Din | Stare |
 |---|---|---|---|
 | 89 | **Arhiva Kronos pe TUF**: (1) acum: verifică spațiul liber pe TUF (`df -h ~`) și scrie-l în `laborator-tuf/arhiva-kronos/primite.md`; dacă sunt < 300 GB liberi, spune cât e; (2) când executantul Kronos urcă `laborator-tuf/arhiva-kronos/manifest-*.sha256` și trimite fișierele prin Tailscale: `sudo tailscale file get ~/arhiva-kronos/primite/` (în buclă cât vin), apoi `sha256sum -c` pe manifest; (3) pentru fiecare dosar verificat complet: rândul `OK <dosar> <nr. fișiere> <GB>` în `primite.md`, commit + push; ce nu se potrivește: `EȘEC <dosar> <fișierul>` (nu șterge nimic, cere retrimitere). Fișierele rămân în `~/arhiva-kronos/` (doar citire după verificare: `chmod -R a-w`); **nu intră în niciun depozit Git și nici în hub** (sunt mari) | C-185 | de făcut (pasul 1 acum) |
+
+## Lot „simulări idei” (5 dec, 22:05) — cerut de Adrian 21:59; detalii în `SIMULARI-IDEI.md` (excepție de la închiderea cozii din C-183)
+| # | Sarcină | Din | Stare |
+|---|---|---|---|
+| 90 | Banc de probă pe TUF: model mic + date + martor + măsură bpb pe validare; driver NVIDIA / PyTorch doar pentru laborator | simulări | de făcut |
+| 91 | Învățare: L1–L5 + ideile din recordurile 2026, fiecare față de martor, ≥ 2 repetări, predicție înainte | simulări | după #90 |
+| 92 | Viteză pe placa TUF: V1 (2 din 4), V2 (pas înregistrat), V3 (un singur program), V4 (L2) | simulări | după #90 |
+| 93 | Săpat după idei noi în recordurile publice (modded-nanogpt, llm.c, studii pe o placă) → listă cu sursă + estimare | simulări | oricând |
