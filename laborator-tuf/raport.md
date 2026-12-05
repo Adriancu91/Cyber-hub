@@ -1,8 +1,34 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 21:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 21:46 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #81: U13 „Kronos învață din documentele tale, acasă”, DOAR PLAN, GATA (OS: `wip/tuf-plan-kronos-invata` commit `0942129`, din `wip/tuf-stick-acasa`; plan `P6-TUF-82.md`)
+## Acum — coada #82: A1 „Telefon ↔ OS”, GATA (panou: `wip/tuf-panou-telefon` commit `0de7fe1`, din `wip/tuf-panou-viteze`; OS: `wip/tuf-telefon` commit `4ec780a`, planul și pagina de ajutor; plan `P6-TUF-83.md`)
+
+**Cum merge, fără niciun canal nou spre OS:** totul trece prin sincronizarea care există deja (P6-TUF-35, criptată, pornită mereu de OS).
+- **De pe telefon în OS:**
+  - În panou, fila „Sincronizare, telefon și copii”, cardul nou „Telefon ↔ OS”: alegi o poză sau un fișier și apeși „Trimite în OS”.
+  - Fișierul ajunge **doar** în `~/CyberSync/primite/` de pe TUF, iar la următoarea sincronizare în `/usb/sincron/primite/` pe stick.
+- **Din OS pe telefon:**
+  - Pui fișierul în `/usb/sincron/trimise/`.
+  - După sincronizare apare în panou, la „De la OS”, și se descarcă pe telefon. Vine mereu ca descărcare, niciodată deschis în pagină.
+
+**Reguli de siguranță:**
+- cel mult 25 MB pe fișier și 500 MB în tot dosarul `primite/`;
+- numele e curățat (fără căi, fără nume ascunse); un nume care există deja primește „ (2)”, deci nimic nu se suprascrie;
+- fișierul e scris întreg înainte să apară;
+- **fără drept de executare, nimic nu se rulează sau se deschide singur**, nici pe TUF, nici în OS; un nume care arată a program e marcat „pare un program”;
+- trimiterea cere antetul panoului, deci formularul altui site nu poate trimite; ruta nu există pe ascultătorul OS-ului;
+- fiecare fișier primit intră în notificările panoului;
+- fără sincronizare pornită, trimiterea e refuzată cu mesaj clar.
+
+**Teste:**
+- 6 teste noi (`test_telefon.py`), iar toate cele 100 de teste ale panoului trec.
+- Încercat în pagină, pe un ecran de telefon: trimiterea și lista merg.
+- Pagina de ajutor nouă din OS, „Telefon <-> OS”, e în MANUAL; scenariul `ajutor` trece.
+
+**Pe TUF:** panoul live rulează codul nou. **Atenție:** pe TUF nu există încă `~/.config/cyber-panou/sinc.cheie`, deci sincronizarea e oprită, iar cardul spune „Oprit”. Pentru folosire reală, cheia trebuie pusă aceeași pe TUF și pe stick (`hub/sinc.cheie`). Nu am făcut-o eu, pentru că e o cheie; decide centrul / Adrian.
+
+## Gata — coada #81: U13 „Kronos învață din documentele tale, acasă”, DOAR PLAN, GATA (OS: `wip/tuf-plan-kronos-invata` commit `0942129`, din `wip/tuf-stick-acasa`; plan `P6-TUF-82.md`)
 
 **Planul acoperă doar partea din OS.** Antrenarea pe placă trece prin coada Kronos (`plan/coada.md`), care decide când și cum se antrenează. OS-ul nu pornește nimic pe placă. Pașii:
 - **Strânge documentele.** `kronos invata strange` ia `.txt`, `.md`, documentele noastre și PDF-urile cu text din `documente/` și `scris/`.
