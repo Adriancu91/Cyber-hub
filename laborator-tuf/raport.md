@@ -1,8 +1,24 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 20:20 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 20:27 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #71: `kronos intreaba "<întrebare>"` în terminal, GATA (`wip/tuf-kronos-intreaba` commit `748b438`, din `wip/tuf-test-unelte`; plan `P6-TUF-72.md`)
+## Acum — coada #72: aplicațiile păstrează versiunea dinainte, cu revenire, GATA (`wip/tuf-aplicatii-inapoi` commit `da29232`, din `wip/tuf-kronos-intreaba`; plan `P6-TUF-73.md`)
+
+- **La actualizarea unei aplicații, versiunea veche nu se mai șterge.** Se păstrează două versiuni: cea de acum și cea dinainte.
+- **`magazin inapoi <nume>` pune la loc versiunea dinainte.** Dacă îl rulezi a doua oară, revine la cea nouă.
+  - Datele aplicației (dosarul `date/`) merg mereu cu versiunea folosită.
+  - În terminal merg și `mod inapoi <nume>` și `mod versiuni <nume>` (de exemplu „acum 1.1; dinainte 1.0”).
+  - Nu merge cât timp aplicația rulează. Ștergerea aplicației le șterge pe amândouă.
+- **Pentru programe** sunt două apeluri noi de sistem (21/10 și 21/11). Pagina de ajutor a magazinului și `MANUAL.md` le explică.
+- **Teste:**
+  - `magazin`: 1.0 → 1.1 → înapoi 1.0 → din nou 1.1, iar `scor.txt` din datele aplicației rămâne de fiecare dată. O aplicație fără versiune dinainte e refuzată.
+  - `drepturi-aplicatii`: 2.0 → 1.0 → 2.0, refuzat cât timp modulul merge, nu rămâne nimic după ștergere.
+  - `modules` trece.
+- **Am îndreptat și scenariul `magazin` de pe ramura #68.** Pachetul de probă `salut` are acum 30 KiB în loc de 20, din cauza scrierii în bucăți. Corecția e în `wip/tuf-test-unelte`, adusă mai departe prin merge.
+
+**Urmează:** #73, profilul de utilizator.
+
+## Gata — coada #71: `kronos intreaba "<întrebare>"` în terminal, GATA (`wip/tuf-kronos-intreaba` commit `748b438`, din `wip/tuf-test-unelte`; plan `P6-TUF-72.md`)
 
 - **În terminal merge acum `kronos intreaba "Ce e un nucleu?"`.** Răspunde pe procesor, fără placa video.
   - Ține minte ultimele schimburi, în același istoric ca fereastra Kronos.
