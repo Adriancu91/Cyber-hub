@@ -1,6 +1,17 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 09:17 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 09:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+
+## Făcut — corecturile centrului la panou (09:15 și 09:16), `wip/tuf-panou` commit `dcfa779`, instalat și pornit
+- **Pastila roșie falsă:**
+  - Cât e TEST OS și rândul a început de mai puțin de 15 minute, pastila e galbenă: „OS-ul pornește pentru test · rândul a început acum X”.
+  - Începutul rândului e rândul centrului „pornit” sau raportul rândului de dinainte, pentru că fiecare rând repornește OS-ul.
+  - Roșu („nu mai trimite”) apare abia după 15 minute de tăcere.
+- **Fila OS:**
+  - `wifi` e mutat la „Rețea”.
+  - `help` e acum verde și e pus și pe lista albă a OS-ului (`auto.rs`, o linie; testul `auto` trece).
+- **Aplicații:** coșul, jurnalele și „Despre sistem” apar „în lucru” (gata pe ramuri, de unit).
+- **Teste:** `test_panou.py` 27/27, cu un test nou pentru pastilă (galben la 10 min, roșu la 20 min, galben din nou la rândul următor). Panoul răspunde pe `http://127.0.0.1:8765/`.
 
 ## Acum — coada #4: „Despre sistem” GATA (`wip/tuf-despre`, commit `20f3a5d`)
 Plan: `docs/plans/P6-TUF-06.md`. Programul nou e `/bin/despre`.
