@@ -16,3 +16,5 @@ Planul îl citește centrul înainte de cod (răspunde în ~10 min); 🟢 + 🟡
 
 ## Raport
 Ca de obicei în `laborator-tuf/raport.md`; la sfârșit: „PANOU COMPLET — de văzut de Adrian”.
+
+- **12:27 — Adrian a aprobat S162:** în timpul antrenărilor Kronos va exista `live/kronos.json` pe ramura **`kronos/live`** a hub-ului (sarcina, rulare, stare ANTRENARE/LIBER, minut / minute_total, pas, pierdere, memorie_mb, temperatura_c, sfarsit_estimat, actualizat), la ~60 s. Fila Kronos / banda „ANTRENARE KRONOS” îl citește de acolo (până apare, ca acum).
