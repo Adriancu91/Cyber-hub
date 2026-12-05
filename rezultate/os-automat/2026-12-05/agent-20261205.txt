@@ -246,3 +246,19 @@ Abateri: nicio eroare. Placa de rețea a semnalat „LAN_INIT_DONE nu a venit”
 - Firul 5 a fost oprit fortat (cod -9).
 - O scriere pe stick-ul USB a durat neobisnuit de mult: 814 ms, fata de o medie de 4 ms.
 
+2026-12-05 11:13 tura 1
+Calculatorul tocmai a pornit (de 2,7 secunde) și **nu rulează nicio lucrare**. Nu există pași, viteză, pierderi sau temperatură de raportat.
+Memoria: aproape toată liberă (cam 130 GB), folosiți doar ~36 MB.
+Rețeaua merge: cablu la 100 Mb/s, adresa 192.168.0.151, routerul răspunde.
+Discuri găsite: SSD-ul de 512 GB și stick-ul USB (montat la /usb, cu scriere). Mouse-ul și tastatura funcționează. Cititorul de carduri e gol, iar asta nu e o eroare.
+De urmărit: placa de rețea a raportat „LAN_INIT_DONE nu a venit”, iar pașii ei de pornire nu au fost încă testați pe acest tip de calculator, deși legătura funcționează. Agentul și gh-ia au cerut acces la cheile de pe stick (GitHub și Claude).
+
+2026-12-05 11:25 tura 6
+**Nu ruleaza nicio lucrare acum.** In folderul de lucrari nu e nicio fisa, iar jurnalul nu are randuri noi.
+
+- **Pornit de:** aproximativ 10 minute si 45 de secunde.
+- **Memoria:** libera e aproape 127 GB, iar cea folosita e in jur de 990 MB.
+- **Abatere:** zona de lucru a sistemului (heap) e plina in proportie de **97%** (622.146 din 641.124 KiB).
+- **Reteaua:** conectata la 100 Mb/s, cu adresa 192.168.0.151. Pana acum s-au trimis 478 de pachete si s-au primit 892.
+- **Lipsesc din date:** pasii, viteza, pierderile si temperatura, pentru ca nu ruleaza nicio lucrare.
+
