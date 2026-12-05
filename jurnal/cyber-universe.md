@@ -609,3 +609,4 @@
 - 2026-12-05 22:45 · CI 606 încă în coadă (niciun roșu); PREDAREA d5db4ba doar de citit; P6-366: în OS --pas-q8 are mereu capul v10 → întrebare pentru Cyber-GPU în idei/, nimic legat.
 - 2026-12-05 23:15 · CI 606 încă rulează (28/41 verzi, niciun roșu); unirile TUF 11–12 (P6-367 istoric/teme/diacritice/F1/sănătate, P6-368 tabele/documente) pe wip/unire-tuf-6, testate; în main după CI 606.
 - 2026-12-06 00:30 · CI 606 verde → os-606 (pregateste-disc pe stick, nimic nou pentru placă); răspunsul (a) Cyber-GPU → P6-366 pasul 1 (crate-urile 2fbd9e4) + plan; unirile TUF 11–12 în main → CI 607.
+- 2026-12-06 01:35 · CI 607 încă rulează (12/41 verzi, niciun roșu); P6-366 pasul 2 (lanțul pasului ca funcție, fără schimbare) pe wip; P6-369 navigatorul TUF + 3 reparații de siguranță pe wip/unire-tuf-7; nimic nou pentru placă.
