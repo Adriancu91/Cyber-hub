@@ -1,8 +1,22 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 11:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 12:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #16: captura de ecran GATA (`wip/tuf-captura`, commit `0e92e3b`)
+## Acum — coada #17: notițele rapide GATA (`wip/tuf-notite`, commit `7ac5a37`)
+Plan: `docs/plans/P6-TUF-19.md`. Ramura e pornită din `wip/tuf-captura`, deci conține tot lanțul: ajunge unirea ei.
+- **Ce face:** programul nou `notite` ține notițe cu text și liste de bifat.
+  - În stânga e lista notițelor, cu câte sarcini sunt bifate; în dreapta e notița deschisă. Sarcinile se văd ca pătrățele, iar cele bifate sunt gri și tăiate.
+  - Ctrl+N face o notiță nouă, Ctrl+T bifează, Enter începe sarcina următoare. Clic pe pătrățel bifează și el.
+  - Se salvează singure, fără să apeși nimic. Ctrl+D apăsat de două ori mută notița în `notite/sterse/`: nu se șterge nimic.
+  - Fiecare notiță e un fișier Markdown mic (`notite/nota-001.md`, cu `- [ ]` / `- [x]`), care se poate citi și pe alt calculator sau pe GitHub.
+  - Din terminal sau de către agent: `notite lista`, `noua`, `sarcina`, `bifeaza`, `arata`.
+  - Îl găsește și lansatorul („notite”, „liste”, „cumparaturi”).
+- **Teste pe TUF (QEMU):** `notite` trece: 15 verificări. Conținutul fișierelor e verificat exact, după terminal și după scrierea cu tastele în fereastră; e verificată și mutarea în `sterse`. Trec și `lansator` și `log`.
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #18, editorul de text mai bun (`wip/tuf-editor2`).
+
+## Gata — coada #16: captura de ecran GATA (`wip/tuf-captura`, commit `0e92e3b`)
 Plan: `docs/plans/P6-TUF-18.md`. Ramura e pornită din `wip/tuf-calculator`, deci conține tot lanțul: ajunge unirea ei.
 - **Ce face:** programul nou `captura` face o poză întregului ecran sau doar ferestrei de sus și o salvează ca PNG.
   - Fereastra mică: „Tot ecranul”, „Fereastra”, „Peste 3 s”. Ea însăși nu apare în poză și nici cursorul mouse-ului.
@@ -16,8 +30,6 @@ Plan: `docs/plans/P6-TUF-18.md`. Ramura e pornită din `wip/tuf-calculator`, dec
   - trec și `calculator`, `editor`, `lansator` și `log`.
 - **De știut:** tasta „Print Screen” nu există încă în driverul de tastatură, așa că deocamdată captura se pornește din lansator sau din terminal. Pot adăuga tasta dacă centrul vrea.
 - **Instalat pe TUF:** nimic nou.
-
-**Urmează:** coada #17, notițele rapide (`wip/tuf-notite`).
 
 ## Gata — coada #15: calculatorul GATA (`wip/tuf-calculator`, commit `a93bc7c`)
 Plan: `docs/plans/P6-TUF-17.md`. Ramura e pornită din `wip/tuf-arhive`, deci conține tot lanțul: ajunge unirea ei.
