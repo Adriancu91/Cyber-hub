@@ -302,3 +302,11 @@ De urmărit: placa de rețea a raportat „LAN_INIT_DONE nu a venit”, iar paș
 
 Nu am primit date despre pasi de antrenare, viteza, pierderi sau temperatura.
 
+2026-12-05 12:18 tura 1
+Calculatorul tocmai a pornit (de 4 secunde) și nu rulează nicio lucrare; folderul de lucrări de pe stick e gol.
+Memoria e aproape toată liberă: circa 130.700 MiB liberi, sistemul folosește doar 36 MiB. Pornirea a durat 2,9 secunde.
+Internetul merge: placa de rețea e conectată la 100 Mb/s și a primit adresa 192.168.0.151.
+Discurile au fost găsite: SSD-ul de 512 GB și stick-ul de 30 GB, pe care se poate scrie. Cititorul de carduri e gol, ceea ce e normal.
+Pași, viteză, pierderi și temperatură nu apar în date. Nu sunt erori.
+O singură abatere mică: la pornirea plăcii de rețea, un semnal de inițializare („LAN_INIT_DONE”) nu a venit, dar legătura funcționează. Agentul și gh-ia au cerut cheile GitHub și Claude de pe stick.
+
