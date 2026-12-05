@@ -1,8 +1,25 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 10:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 11:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #15: calculatorul GATA (`wip/tuf-calculator`, commit `a93bc7c`)
+## Acum — coada #16: captura de ecran GATA (`wip/tuf-captura`, commit `0e92e3b`)
+Plan: `docs/plans/P6-TUF-18.md`. Ramura e pornită din `wip/tuf-calculator`, deci conține tot lanțul: ajunge unirea ei.
+- **Ce face:** programul nou `captura` face o poză întregului ecran sau doar ferestrei de sus și o salvează ca PNG.
+  - Fereastra mică: „Tot ecranul”, „Fereastra”, „Peste 3 s”. Ea însăși nu apare în poză și nici cursorul mouse-ului.
+  - Fără nume, pozele merg în `capturi/captura-001.png`, `002`… pe stick (sau pe disc); nu scrie niciodată peste un fișier.
+  - Din terminal sau de către agent: `captura ecran`, `captura fereastra [fisier] [--dupa N]`.
+  - Îl găsește și lansatorul („captura”, „screenshot”).
+- **Nucleul:** un apel nou (`SYS_SCREEN_CAPTURE`, 48) în serverul de ferestre. Desenarea ferestrelor e acum o funcție comună pentru ecran și captură.
+- **PNG:** compresie proprie, refolosită de la arhive: un ecran întreg iese în ~24 KiB.
+- **Teste pe TUF (QEMU):**
+  - `captura` trece: 12 verificări, plus `tools/after-captura.sh`. Python citește pozele făcute de OS: fereastra e identică pixel cu pixel cu locul ei din ecran, iar poza făcută cu fereastra capturii deschisă e identică cu ecranul fără ea;
+  - trec și `calculator`, `editor`, `lansator` și `log`.
+- **De știut:** tasta „Print Screen” nu există încă în driverul de tastatură, așa că deocamdată captura se pornește din lansator sau din terminal. Pot adăuga tasta dacă centrul vrea.
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #17, notițele rapide (`wip/tuf-notite`).
+
+## Gata — coada #15: calculatorul GATA (`wip/tuf-calculator`, commit `a93bc7c`)
 Plan: `docs/plans/P6-TUF-17.md`. Ramura e pornită din `wip/tuf-arhive`, deci conține tot lanțul: ajunge unirea ei.
 - **Ce face:** programul nou `calculator`, obișnuit și științific într-o singură fereastră, cu conversii de unități.
   - Butoane pentru cifre, + − × ÷, paranteze, sin/cos/tan, ln/log, rădăcină, putere, n!, %, pi, e, `ans` (ultimul rezultat), mod, grade/radiani;
@@ -13,8 +30,6 @@ Plan: `docs/plans/P6-TUF-17.md`. Ramura e pornită din `wip/tuf-arhive`, deci co
 - **Matematica e scrisă de la zero** (fără bibliotecă): comparată pe calculator cu biblioteca Rust pe 200 000 de valori, eroarea cea mai mare e de ~6e-14.
 - **Teste pe TUF (QEMU):** `calculator` trece: 21 de verificări (14 calcule din terminal, din care 3 erori cerute, apoi fereastra cu tastele și captura). Trec și `lansator` și `log`.
 - **Instalat pe TUF:** nimic nou.
-
-**Urmează:** coada #16, captura de ecran (`wip/tuf-captura`).
 
 ## Gata — coada #14: arhivele .zip / .tar GATA (`wip/tuf-arhive`, commit `695747a`)
 Plan: `docs/plans/P6-TUF-16.md`. Ramura e pornită din `wip/tuf-imagini`, deci conține tot lanțul: ajunge unirea ei.
