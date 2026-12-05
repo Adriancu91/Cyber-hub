@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 23:43 · sarcina: CI 606 → Release / unire wip/unire-tuf-6 / P6-366 · estimat gata: 00:50
+liber · terminat 2026-12-06 00:31 · următorul pas: CI 607 verde → anunț Release (nimic nou pe placă); P6-366 pasul 2 pe wip/P6-366 (lanțul pasului scos în funcție, fără schimbare); unirea TUF următoare tuf-navigator (P6-TUF-51)

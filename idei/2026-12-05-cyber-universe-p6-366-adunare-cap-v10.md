@@ -2,7 +2,7 @@
 
 - **Propus de:** `cyber-universe` · **Data:** 2026-12-05
 - **Proiecte implicate:** `cyber-universe`, `cyber-gpu`
-- **Stare:** propus (întrebare tehnică pentru Cyber-GPU)
+- **Stare:** rezolvat — Cyber-GPU a răspuns (a) pe 5 dec 23:50 (`2fbd9e4`, nota `C-170_G3_adunarea-cu-capul-v10.md`); OS-ul leagă adunarea direct pe `--pas-q8` cu capul (P6-366 în lucru)
 
 ## Ideea (pe înțelesul lui Adrian, 3–6 rânduri)
 Cyber-GPU a pregătit „adunarea loturilor” (un pas de antrenare din mai multe loturi mici, ca un lot mare care nu încape odată), verificată fără o anumită
