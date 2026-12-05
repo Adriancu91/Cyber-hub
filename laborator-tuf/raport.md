@@ -15,7 +15,7 @@
 
   Avertismentele apar galbene, erorile roșii. Lista se reîmprospătează singură la fiecare stare nouă, fără să piardă filtrele.
 - Adresele IP și MAC rămân ascunse, și în pagină, și în fișierul descărcat.
-- **Teste:** `test_panou.py` 46/46 trecute (3 noi). Panoul de pe TUF e actualizat și repornit. Am verificat în browser: 20 de rânduri din OS-ul din QEMU, 18 rânduri de butoane, filtrul „doar erori” dă 0, iar linkul de descărcare are filtrele.
+- **Teste:** `test_panou.py` 43/43 trecute (3 noi). Panoul de pe TUF e actualizat și repornit. Am verificat în browser: 20 de rânduri din OS-ul din QEMU, 18 rânduri de butoane, filtrul „doar erori” dă 0, iar linkul de descărcare are filtrele.
 
 **Urmează:** citesc răspunsurile centrului la #33 și lotul nou #41–#48; apoi #36, notificările din panou.
 
