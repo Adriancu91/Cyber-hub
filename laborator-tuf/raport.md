@@ -1,8 +1,25 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 09:13 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 09:17 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #3: vizualizatorul de jurnale GATA (`wip/tuf-jurnale`, commit `04d5db2`)
+## Acum — coada #4: „Despre sistem” GATA (`wip/tuf-despre`, commit `20f3a5d`)
+Plan: `docs/plans/P6-TUF-06.md`. Programul nou e `/bin/despre`.
+- **Ce arată, într-o fereastră:**
+  - versiunea OS-ului, a stickului și a lui cyber-gpu;
+  - modelul calculatorului și placa de bază;
+  - procesorul (numele exact, câte are, câte merg);
+  - memoria, ecranul, placa video, placa de rețea;
+  - discurile, de cât timp merge, temperatura.
+  Nu arată numere de serie și nici adrese de rețea, ca o captură să poată fi trimisă oricui.
+- **„Salveaza”** scrie același text în `raport/despre-sistem.txt` pe stick; comanda `trimite` îl duce în hub.
+- **Nucleul:** doar citiri, din aceleași surse ca `hw`.
+- **Ramura** e pornită din `wip/tuf-jurnale`, pentru că amândouă adaugă câte un tip în `sysinfo`. Așa sesiunea OS le unește fără conflict: întâi jurnale, apoi despre (sau doar despre, care le conține pe amândouă).
+- **Teste pe TUF (QEMU):** `despre` trece (13 verificări: toate cheile, salvarea, niciun „serie”, captura). Trec și `jurnale` și `boot`.
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #5, „Repornire necesară” după `actualizeaza` (`wip/tuf-repornire`).
+
+## Gata — coada #3: vizualizatorul de jurnale GATA (`wip/tuf-jurnale`, commit `04d5db2`)
 Plan: `docs/plans/P6-TUF-05.md`. Programul nou e `/bin/jurnale` (apare și în meniul Start, ca toate din `/bin`).
 - **Ce arată:**
   - **jurnalul sistemului**, cu ora ceasului;
@@ -16,8 +33,6 @@ Plan: `docs/plans/P6-TUF-05.md`. Programul nou e `/bin/jurnale` (apare și în m
 - **Teste pe TUF (QEMU):** `jurnale` trece, 15 verificări: căutarea găsește exact rândul de test, nivelurile, lista de rapoarte, un raport deschis cu 2 rânduri la „avertismente și erori” și 1 la „doar erori”, captura. Trec și `boot` și `sysapps`.
 - **Instalat pe TUF:** nimic nou.
 - **De știut:** jurnalul de panică al nucleului nu se scrie pe disc; se văd doar jurnalele plăcii scrise pe loc. Unealta #9 (raport la cădere) poate adăuga unul.
-
-**Urmează:** coada #4, „Despre sistem” (`wip/tuf-despre`).
 
 ## Gata — coada #2: coșul de gunoi GATA (`wip/tuf-cos`, commit `e88c434`)
 Plan: `docs/plans/P6-TUF-04.md` (P6-TUF-03 rămâne pentru comenzile semnate ale panoului).
