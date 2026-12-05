@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-05 11:16 (ceasul OS-ului) · tura 2 · fara abateri noi
+**Actualizat:** 2026-12-05 11:18 (ceasul OS-ului) · tura 3 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-05 11:13; urmatorul la abatere sau la ~10 min)
 Calculatorul tocmai a pornit (de 2,7 secunde) și **nu rulează nicio lucrare**. Nu există pași, viteză, pierderi sau temperatură de raportat.
@@ -15,21 +15,25 @@ De urmărit: placa de rețea a raportat „LAN_INIT_DONE nu a venit”, iar paș
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 151.29 s
+pornit de 274.48 s
 $ mem
-memorie: libera 130443 MiB, folosita 327144 KiB (heap 12175 / 74824 KiB)
+memorie: libera 130138 MiB, folosita 639868 KiB (heap 265735 / 340716 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 204, primite 282
+  pachete trimise 273, primite 420
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 0000001a, RDT 00000019, TDH 0000000c, TDT 0000000c (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000004, RDT 00000003, TDH 00000011, TDT 00000011 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[ 150.090] INFO  gpu: jurnal: valoare i9 c135 ultimul pas acceptat (1 grup, 2 canal, 3 PROMOTE, 4 compute, 5 jeton, 6 programat) = 0x00000006
+[ 272.390] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x000020d7 => 0x000020d7
+[ 272.390] INFO  gpu: jurnal: bar0 w 0x001700: 0x000020d7 <- 0x0001fff0 => 0x0001fff0
+[ 272.390] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
+[ 272.390] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x000020dc => 0x000020dc
+[ 272.390] INFO  gpu: jurnal: bar0 w 0x001700: 0x000020dc <- 0x0001fff0 => 0x0001fff0
 ```
