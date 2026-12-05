@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 14:20 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 14:26 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #25: drepturile aplicațiilor GATA (`wip/tuf-actualizari`, commit-uri `5489c4f`, `55ffa2f`)
+## Acum — coada #31: ajutorul din OS GATA (`wip/tuf-ajutor`, plecată din `wip/tuf-actualizari`, commit `5cb7abe`)
+- **35 de pagini scurte, în română:** câte una pentru fiecare unealtă (Fișiere, Terminal, Editor, Seif, Drepturi, Setări, Magazin…), plus „Taste și obiceiuri”. Sunt în OS, în `/ajutor`, deci vin pe stick odată cu el.
+- **Fereastra Ajutor:** subiectele în stânga, pagina în dreapta.
+  - Scrii și caută singură: „parola” găsește Seiful.
+  - Enter pornește programul despre care e pagina.
+  - Captura: `tests/screens/ajutor.png`.
+- **Din terminal:**
+  - `ajutor lista`;
+  - `ajutor fis` (scris pe scurt) arată pagina Fișiere;
+  - `ajutor cauta <cuvinte>`.
+- Lansatorul îl găsește la „help”, „manual”, „cum fac”.
+- **Teste QEMU TRECUTE:** `ajutor` (nou), care verifică și că programul din fiecare pagină există. Regresii: `lansator`, `magazin`.
+
+**Urmează:** #32, prima pornire (limbă, fus orar, nume, rețea).
+
+## Gata — coada #25: drepturile aplicațiilor GATA (`wip/tuf-actualizari`, commit-uri `5489c4f`, `55ffa2f`)
 - **Fereastra „Permite / Anulează”.** Un pachet deschis din Fișiere, sau butonul „Instalează” din Module, arată:
   - numele, versiunea și ce va putea face aplicația, în cuvinte simple („folosește internetul”, „citește dosarul /disk/documente”);
   - ce rămâne ascuns.
