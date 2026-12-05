@@ -384,3 +384,13 @@ Calculatorul e pornit de aproximativ 11 minute (646 s) și **nu rulează nicio l
 **Jurnal:** nu există rânduri noi, deci nicio eroare sau avertisment.
 Nu am date despre pași, viteză, pierderi sau temperatură, pentru că nu rulează niciun antrenament.
 
+2026-12-05 13:47 tura 10 ABATERE
+**Ce ruleaza:** nicio lucrare de antrenare (pasi, viteza si pierderi nu exista). Calculatorul e pornit de circa 18 minute si porneste placa video. Pasul de initializare a placii video s-a terminat cu bine, dar a durat aproape 35 de secunde.
+
+**Abateri:** placa video a trimis 2 rapoarte de eroare. Cel afisat vine de la partea de afisare a imaginii, cu codul „NV_ERR_INVALID_DMA_SPECIFIER”. Dupa aceea, o scriere repetata de 6 ori (cam o data pe secunda) nu are efect: se scrie 0, dar valoarea ramane 0xffffffff. Jurnalul noteaza la fiecare incercare „fereastra cu Adrian (P6-42)”.
+
+**Memorie:** libera circa 126 GiB, folosita circa 1,2 GiB. Temperatura nu apare in date.
+
+**Retea:** conectata la 100 Mb/s, adresa 192.168.0.151.
+  abatere: [1081.530] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
