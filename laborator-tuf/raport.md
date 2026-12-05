@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 17:51 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 18:01 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #54: ecranul de blocare, GATA (`wip/tuf-blocare` commit `a1d1b1e`, din `wip/tuf-retea-setari`; plan `P6-TUF-56.md`)
+## Acum — coada #55: prezentarea de imagini, GATA (`wip/tuf-prezentare` commit `5a1c83c`, din `wip/tuf-blocare`; plan `P6-TUF-57.md`)
+
+- **„Prezentare de imagini”** arată pozele unui dosar una după alta, pe tot ecranul (fără bară și fără chenar).
+  - Se pornește din lansator, din terminal (`prezentare [dosar sau poză] [--secunde N]`) sau din Imagini cu tasta `f`, de la poza deschisă.
+  - Fără dosar caută singură primul dosar cu poze dintre `/usb/poze`, `/usb`, `/disk/poze`, `/disk`.
+  - Fiecare poză încape pe ecran, cu proporțiile păstrate, pe fond negru. Merg PNG, JPEG și BMP.
+- **Taste:** Spațiu = pauză / mai departe; săgeți (sau n / p) = altă poză; Home / End = prima / ultima; + / - = mai mult / mai puțin timp pe poză (2–30 s, 5 la început); Esc = ieșire. Un clic trece la următoarea.
+- Jos apar numele și numărul pozei 3 secunde după fiecare schimbare și tot timpul cât e pauză.
+- **Nou în sistem:** ferestrele „pe tot ecranul” (pot folosi și alte programe mai târziu). Citirea pozelor e acum comună pentru Imagini și Prezentare, fără cod dublat.
+- **Ajutor:** pagină nouă „Prezentarea de imagini”, plus un rând în pagina Imagini.
+- **Teste QEMU:**
+  - `prezentare` (nou): 4 poze pe disc; pornește pe tot ecranul, trece singură la următoarea, pauza oprește trecerea, săgețile, Home / End și + / - merg, Esc închide. Captura e `tests/screens/prezentare.png`.
+  - Trec neschimbate `imagini`, `lansator`, `ajutor`, `desktop`, `blocare` și `f1`. Captura `f1` s-a schimbat doar prin pagina nouă din listă.
+- **De știut:** pozele mici, mărite, arată în pătrățele (mărire simplă, ca să fie rapidă).
+- **Nimic instalat** pe TUF pentru sarcina asta.
+
+**Urmează:** coada #56 — exportul jurnalului de comenzi și al notificărilor din panou, într-un fișier text.
+
+## Gata — coada #54: ecranul de blocare, GATA (`wip/tuf-blocare` commit `a1d1b1e`, din `wip/tuf-retea-setari`; plan `P6-TUF-56.md`)
 
 - **„Blochează ecranul”** se pornește din lansator, din meniul Start sau din terminal (`blocare`).
   - Ascunde toate ferestrele; programele deschise merg mai departe.
