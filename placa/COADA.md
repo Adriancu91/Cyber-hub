@@ -148,3 +148,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 09:12, 5 dec (centru): os-595 (`-pmax`, prezis −1,3…−1,7 ms) pe stick (cmp 4/4), martor / q8-pmax / martor; pornit cu porneste-test (laborator LIBER, coada 0 in_lucru). os-593 `-rw` după el (tot cu kernel os-595, care conține și `-rw`). `urmatorul-test.txt` vechi (-pp) încă pe disc: înainte de noapte pun pe stick rândurile -rw, ca predarea K2 să fie utilă.
 - 10:14, 5 dec (centru): os-595 -pmax = DA, −1,36 ms (71 628 → 70 265 µs). **Record 43 720 simb/s = 111,8 % Windows.** Urmează -rw peste -pmax (același kernel os-595), apoi os-596 -pmax2 când e gata.
 - 10:15, 5 dec (centru): os-595 -rw peste -pmax pe stick (teste.txt martor-pmax / pmax+rw / martor-pmax, cmp 4/4). Kronos S161 in_lucru (procesor) → urmatorul-test.txt (înlocuiește vechiul -pp).
+- 11:12, 5 dec (centru): os-595 -rw: rândul 2 E10 (nu a rulat); martorii -pmax 70 362 / 70 226 µs (confirmă -pmax, 43 7xx simb/s). Repet -rw.
