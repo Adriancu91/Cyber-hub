@@ -1,8 +1,33 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 21:48 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 21:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #83: A6 „Imprimantă prin rețea”, PLAN GATA (OS: `wip/tuf-plan-imprimanta` commit `bcdf09a`, din `wip/tuf-telefon`; plan `P6-TUF-84.md`)
+## Acum — coada #84: acceleratorul de descărcare, GATA (OS: `wip/tuf-descarca` commit `077cfa7`, din `wip/tuf-plan-imprimanta`; plan `P6-TUF-85.md`)
+
+**Comanda nouă:** `descarca <adresa> [unde] [--bucati 1-8] [--sha256 <suma | adresa>]`. Merge pe http și https; la https certificatul e verificat.
+
+- **Bucăți în paralel.** Fișierul se împarte în 4 bucăți (8 peste 256 MiB, una sub 2 MiB), luate deodată cu cereri `Range`.
+  - Fiecare bucată are o singură conexiune deodată, deci **cel mult 8 conexiuni la un server**.
+  - Un server care nu dă bucăți primește o singură conexiune.
+  - Dacă serverul cere pauză (429 / 503), programul așteaptă cât cere serverul, cel mult 2 minute.
+  - **Fără împărțire pe mai multe legături**, cum a cerut Adrian.
+- **Continuă după întrerupere.** Fiecare încercare scrie un segment nou pe disc, deci o întrerupere (rețea, curent) nu pierde nimic. Aceeași comandă, dată din nou, cere doar ce lipsește. Dacă fișierul s-a schimbat pe server între timp, o ia de la zero; nu amestecă versiunile.
+- **La final:** bucățile se lipesc în ordine, mărimea e verificată și SHA-256 se afișează mereu. Cu `--sha256`, suma se și compară; dacă nu se potrivește, fișierul și bucățile se șterg.
+- **Unde ajunge fișierul:** implicit în `descarcari/`, sub „acasă” (stick-ul, de la #80).
+
+**Testul nou `descarca` trece**, cu un server de test pe gazdă:
+- 4 bucăți cu redirectare și suma verificată;
+- 8 bucăți pe un server care **taie** conexiunile și cere **pauze 503**: totul trece, cu cel mult 8 conexiuni deodată;
+- **oprire intenționată la 1,2 MB, apoi reluare:** serverul vede, la a doua rulare, cereri **doar din mijlocul bucăților**, nimic luat de două ori;
+- un server fără Range, o sumă greșită (totul șters) și o destinație care există deja (refuzată).
+
+Fișierele de pe imaginea de disc au sumele bune și nu rămâne nimic de lucru. Trec și `ajutor` și `test-unelte`. Pagina de ajutor nouă, „Descărcări rapide”, e în MANUAL.
+
+**Viteza în QEMU:** o conexiune ~760 KiB/s, 4 conexiuni ~1 200 KiB/s. Pe hardware și pe internet câștigul depinde de server.
+
+**Limită cunoscută:** limita de 8 conexiuni e pe program. Dacă rulează două descărcări deodată spre același server, totalul poate trece de 8. Asta rămâne pentru mai târziu.
+
+## Gata — coada #83: A6 „Imprimantă prin rețea”, PLAN GATA (OS: `wip/tuf-plan-imprimanta` commit `bcdf09a`, din `wip/tuf-telefon`; plan `P6-TUF-84.md`)
 
 **Planul, pe scurt:** IPP / IPP Everywhere, scris de la zero după standardele publice. Nu e nevoie de driver de la producător.
 - **Discuția cu imprimanta:** OS-ul află ce formate primește, dacă tipărește color sau față-verso, ce hârtie are și cum stă cu hârtia și tonerul. Apoi trimite lucrarea, arată coada de tipărire și poate anula o lucrare.
