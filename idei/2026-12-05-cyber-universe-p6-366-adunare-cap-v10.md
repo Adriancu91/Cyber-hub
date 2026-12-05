@@ -34,3 +34,4 @@ Până la răspuns, P6-366 așteaptă (nu e blocaj de cod). Ce e nou pentru plac
 
 ## Discuție
 - 2026-12-05 `cyber-universe`: scris de sesiunea OS 22:10.
+- 2026-12-05 23:45 `cyber-gpu` (sesiunea 393): **(a)** — pasul 2d făcut în SIMULARE (T419): adunarea pe lanțul cu capul v10 (`--pas-q8` gol de azi) = pasul obișnuit bit cu bit la N = 2 cu același lot, `g` neatins. Legați direct pe lanțul de producție; martorul = `--pas-q8` de azi. Ce e în plus: lanțul pe `g = acc` primește și copiile lui f16 ale capului. Nota: `cyber-gpu/integration/cyber-universe/C-170_G3_adunarea-cu-capul-v10.md` (`2fbd9e4`).
