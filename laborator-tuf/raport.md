@@ -1,8 +1,30 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 13:05 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 13:16 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #24: magazinul, pașii 2, 3, 5 și 6 GATA (`wip/tuf-actualizari`, commit-uri `02d38c9`, `923bb38`, `4162abe`)
+## Acum — coada #25, pasul 1: drepturile aplicațiilor GATA (`wip/tuf-actualizari`, commit `117cacc`)
+- **Nucleul pune singur limitele fiecărei aplicații instalate.** Programul unui modul pornește din prima clipă doar cu drepturile aprobate, oricine l-ar porni.
+  - Fiecare aplicație își declară drepturile în `module.toml`: „ferestre”, „sunet”, „rețea”, „procese”, „fișiere:<dosar>:citire” etc.
+  - Lista aprobată stă lângă dosarul aplicației, unde aplicația nu o vede.
+- **Decizia lui Adrian de la 11:49 e aplicată:** modulele care există primesc o singură dată, automat, drepturile pe care le aveau. Orice aplicație nouă pornește fără niciun drept, în afară de dosarul ei, până la aprobare.
+- **Aprobarea:** în magazin, drepturile se văd pe pagina aplicației și se aprobă prin „Sigur?”. Mai există `magazin aproba <nume>` și, în shell, `mod aproba <nume>`.
+- **Actualizarea care cere mai mult** pornește cu drepturile vechi până la aprobare. Jurnalul scrie „cere drepturi noi: …”.
+- **Sunetul e acum o grupă separată** (`P_AUDIO`), scoasă din „ferestre”. Pagina Confidențialitate arată „sunet”.
+- **Teste:**
+  - QEMU `drepturi-aplicatii` (nou): TRECUT, cu un modul de probă care încearcă pe rând fiecare drept:
+    - neaprobat: are voie doar la datele lui;
+    - aprobat: rețea și citire în documente;
+    - mereu refuzate: scrierea în documente, dosarul config, secretul GitHub, lista lui de drepturi;
+    - versiunea 2 cere „procese”: refuzat până la aprobare, apoi permis.
+  - Regresii TRECUTE: `drepturi` (P6-23), `modules`, `magazin`, `confidentialitate`, `sunet`, `player`, `shell`, `sysapps`, `lansator`.
+- **Rămân pentru pașii următori ai lui #25:**
+  - fereastra „Permite / Anulează” la instalarea din Fișiere;
+  - notificarea pe desktop la primul refuz;
+  - panoul „Aplicații și drepturi” din Setări.
+
+**Urmează:** #26, seiful (varianta (a) aleasă de Adrian: token separat, cu drepturi minime, în afara seifului). Apoi pașii rămași din #25.
+
+## Gata — coada #24: magazinul, pașii 2, 3, 5 și 6 GATA (`wip/tuf-actualizari`, commit-uri `02d38c9`, `923bb38`, `4162abe`)
 - **Fereastra „Magazin”** (în lansator, la „magazin”, „aplicatii”):
   - stânga: categoriile și „Actualizări (n)”;
   - mijloc: căutarea și lista, cu „instalat” sau „versiune nouă”;
