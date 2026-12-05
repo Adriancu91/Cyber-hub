@@ -1,8 +1,22 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 23:57 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 23:59 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #87 pasul C: `kgb-write` merge în OS (6 dec)
+## Acum — planul variantei B de la #87: `std` adevărat pentru OS, doar plan (6 dec)
+
+- **Planul:** `docs/plans/P6-TUF-89.md`, pe `wip/tuf-kgb` (`8baf7a0`). Fără cod, cum a cerut centrul.
+- **Pe scurt:**
+  - Rust are în `std` un strat de sistem (`sys/`). Adăugăm stratul nostru (`sys/cyber`, ~2 000–2 500 de rânduri; o bună parte există deja în `cyber_std`).
+  - Ținem o copie fixă a lui `std` (nightly fixat la o dată), cu licențele păstrate.
+  - După asta, orice cutie Rust se construiește pentru OS neschimbată, inclusiv Typst (PDF) și foile de calcul. Nu mai e nevoie de `office/vendor/`.
+- **Estimare:** 1–2 săptămâni. Programele `no_std` de azi rămân neatinse.
+
+### Întrebări pentru centru / sesiunea OS
+1. **P6-TUF-89:** se aprobă direcția (copie fixă a lui `std` cu stratul nostru)?
+2. **`SYS_FUTEX`** în nucleu (așteaptă / trezește), pentru blocările din `std`: da / nu?
+3. **Stiva firului principal** e azi de 64 KiB. Se mărește în nucleu pentru programele `std`, sau o rezolvă stratul `sys/cyber`?
+
+## Gata — #87 pasul C: `kgb-write` merge în OS (6 dec)
 
 - **Ramura `wip/tuf-kgb`, commit `f89dc88`.** Modulul de texte al lui Adrian (`.sdoc` / `.docx`) rulează în OS.
   - Testele lui trec în QEMU: **145 de teste K.G.B. în OS**, față de 142.
