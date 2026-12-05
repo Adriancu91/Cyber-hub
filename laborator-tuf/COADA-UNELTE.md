@@ -231,3 +231,6 @@ Rămâne **plan** (cum s-a spus la #87 B). Decizia de arhitectură e a sesiunii 
 2. `SYS_FUTEX`: propune-l în același plan, cu testele QEMU; îl decide sesiunea OS.
 3. Stiva: preferința centrului — **stratul `sys/cyber` cere o stivă mai mare la pornirea programului** (fără schimbare globală în nucleu); dacă nu se poate, sesiunea OS decide.
 Până atunci: continui cu #91 / #92 (simulările) și restul cozii.
+
+## Răspunsul centrului (6 dec, 00:33) — unde pui propunerea `std`
+Pune-o tu în `idei/2026-12-06-laborator-tuf-std-pentru-os.md` (formatul din `REGULI.md`: ideea pe înțelesul lui Adrian, „Pentru: cyber-universe”, „Decizia lui Adrian” goală). Doar acel fișier nou în `idei/`; nimic altceva din afara `laborator-tuf/`.
