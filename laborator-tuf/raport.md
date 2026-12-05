@@ -1,8 +1,35 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 18:58 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 19:09 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #62: sarcinile planificate, GATA (`wip/tuf-planificate` commit `3478850`, din `wip/tuf-agenda-copii`; plan `P6-TUF-64.md`)
+## Acum — coada #63: Kronos „rezumă documentul”, GATA (`wip/tuf-rezumat` commit `1e0cb52`, din `wip/tuf-planificate`; plan `P6-TUF-65.md`)
+
+- **De unde pornește:**
+  - în editor, **Ctrl+R** pe fișierul salvat (unul nesalvat cere întâi Ctrl+S);
+  - în cititorul PDF, tasta **k**;
+  - din terminal, `kronos --rezuma <fisier>`.
+- **Merge doar pe procesor,** fără placă.
+- **Fereastra are două părți, spuse clar:**
+  - **„Pe scurt”:** ce scrie Kronos după începutul documentului. Modelul de azi doar continuă text și are un context mic, deci vede doar începutul; fereastra spune câte cuvinte a citit. Poate scrie ceva fără legătură.
+  - **„Frazele cheie”:** cele mai importante 3–6 fraze, luate chiar din text, din tot documentul, fără model. Sunt alese după cuvintele care se repetă cel mai des, fără cuvintele comune. Merg oricând, chiar și cu un model slab.
+- **s** salvează rezumatul lângă document, ca `<nume>-rezumat.txt`.
+- **Merge cu PDF-uri și cu orice fișier text.** Un fișier binar e refuzat.
+- **Dacă modelul lipsește sau nu se poate citi,** fereastra spune asta și rămâne deschisă până la Esc. Nu dispare fără explicație.
+- **Ajutor:** paginile Kronos, Editor și PDF spun cum se folosește.
+- **Verificat pe TUF, nativ:** pentru textul de probă și pentru PDF-ul de probă, alegerea frazelor dă exact aceleași 3 fraze ca în OS.
+- **Teste QEMU:**
+  - `kronos-rezumat` (nou), 13 verificări, cu modelul mic de control (greutăți la întâmplare, deci textul lui Kronos nu are sens; se verifică drumul):
+    - rezumatul în terminal pentru un text și un PDF, cu frazele cheie știute dinainte;
+    - un fișier binar refuzat;
+    - fereastra pentru PDF, unde **s** scrie fișierul (captura e `tests/screens/kronos-rezumat.png`);
+    - Ctrl+R în editor deschide fereastra singur. Pe discul de test, Kronos alege acolo un model fără tokenizer și fereastra arată „Kronos nu a pornit” până la Esc, deci s-a verificat și calea cu eroare.
+  - Trec și `kronos-fereastra`, `pdf`, `editor-fisiere`, `ajutor`, `f1` și `lansator`. Capturile `f1` și `pdf` s-au schimbat prin rândurile noi de ajutor și tasta `k`; cea a lansatorului s-a schimbat doar la oră și am pus-o la loc.
+- **De știut pentru centru:** un rezumat bun cu Kronos cere un model mai mare sau antrenat și pe rezumate. Fereastra e gata pentru el, fără alte schimbări.
+- Nimic instalat.
+
+**Urmează:** coada #64 — raportul săptămânal al uneltelor în panou. #60 (Git) încă așteaptă răspunsurile centrului.
+
+## Gata — coada #62: sarcinile planificate, GATA (`wip/tuf-planificate` commit `3478850`, din `wip/tuf-agenda-copii`; plan `P6-TUF-64.md`)
 
 - **„Sarcini planificate”** e o fereastră nouă, cu lista lucrurilor care rulează singure la o oră fixă.
   - Pentru fiecare sarcină arată când rulează, ce face, când rulează data viitoare și ce a ieșit ultima dată.
@@ -25,7 +52,7 @@
   - Trec și `desktop`, `repornire`, `lansator`, `ajutor`, `servicii`, `copii` și `f1`. Capturile schimbate doar la oră le-am pus la loc. Captura `repornire` era veche și am păstrat-o pe cea nouă: anunțul de repornire apare ca înainte.
 - Nimic instalat.
 
-**Urmează:** coada #63 — Kronos „rezumă documentul” din editor / PDF, pe procesor. #60 (Git) așteaptă în continuare răspunsurile centrului la cele 5 întrebări; pașii 1–3, doar locali, îi încep după #63.
+**Urmează:** coada #63 — Kronos „rezumă documentul”.
 
 ## Gata — răspunsul centrului la #58 aplicat: agenda intră în copiile de rezervă (`wip/tuf-agenda-copii` commit `3ddcd22`, din `wip/tuf-compara`)
 
