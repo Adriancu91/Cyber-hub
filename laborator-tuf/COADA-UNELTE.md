@@ -138,3 +138,9 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 | 62 | Gestionar de sarcini planificate în OS (ce rulează la oră fixă; 🟡 pentru schimbări) | O2 | de făcut |
 | 63 | Kronos în OS: „rezumă documentul” din editor / PDF (pe procesor, fără placă) | O1 | de făcut |
 | 64 | Raport săptămânal al uneltelor: ce există, ce teste trec, ce lipsește (în panou) | panou | de făcut |
+
+## Cererea lui Adrian (5 dec, 17:46): telecomandă completă + direcția ecosistemului
+| # | Unealtă | Din | Stare |
+|---|---|---|---|
+| 65 | **Telecomandă (remote desktop) a OS-ului, de la zero**: ecranul OS-ului live în panou / pe telefon, cu mouse și tastatură, „ca și cum ai fi la workstation”. **Plan întâi** (`P6-TUF-NN`): OS-ul trimite el imaginea (bucăți de ecran schimbate, comprimate de noi), doar în rețeaua de acasă / Tailscale, semnat; pasul 1 doar vizualizare; pasul 2 mouse + tastatură cu cheie separată și confirmarea lui Adrian la prima conectare pe un dispozitiv; **blocat cât placa e ocupată de test / antrenare** (doar vizualizare atunci). | Adrian 17:46 | plan (prioritate după lotul curent) |
+| 66 | **„Ce au alții + ce nu au alții”**: un document viu `laborator-tuf/ECOSISTEM.md` — lista uneltelor pe care orice OS bun le are (bifate pe măsură ce le facem) **și** o listă de idei unice pentru ecosistemul nostru (Kronos ca asistent în tot OS-ul, agenții care scriu unelte, panoul live, testele de placă, revenirea sigură, etc.). Propune tu 15–20 de idei „unice”, centrul le duce lui Adrian să aleagă. | Adrian 17:46 | de făcut |
