@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 17:11 · sarcina: C-180 pasul 1b (programele --proba-d3q, promovare la 128 / 256) · estimat gata: 18:40
+liber · terminat 2026-12-05 17:30 · următorul pas: coada C-157 (`--proba-gol-lansari`, `-wsf` / `-wsu` când rulează pe placă); C-180 logit-urile doar cu „da”-ul lui Adrian
