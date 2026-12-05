@@ -1,6 +1,13 @@
 {
- "sarcina": "S162",
- "rulare": "S162_proba",
- "stare": "LIBER",
- "actualizat": "2026-12-05 23:32:49"
+ "sarcina": "S163",
+ "rulare": "S163_A_t36",
+ "stare": "ANTRENARE",
+ "minut": null,
+ "minute_total": 36.0,
+ "pas": null,
+ "pierdere": null,
+ "memorie_mb": 507,
+ "temperatura_c": 32,
+ "sfarsit_estimat": null,
+ "actualizat": "2026-12-06 00:38:10"
 }
