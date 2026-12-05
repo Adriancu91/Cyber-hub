@@ -140,3 +140,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 00:30, 5 dec (centru): os-588 -csw NU (+0,004 ms). Pornesc set (c) -lns.
 - 00:32, 5 dec (centru): S159 Kronos in_lucru (00:20) → set (c) -lns lăsat ca urmatorul-test.txt (teste.txt cmp OK), pornește după S159.
 - 02:25, 5 dec (centru): os-588 -lns NU (+2,71 ms). Record rămâne 42 948 (109,8 %). S159 Kronos pe placă până ~02:30.
+- 02:28, 5 dec (centru): os-590 pe stick (cmp 4/4); proba D3 lăsată ca urmatorul-test după S159 AC_t40.
