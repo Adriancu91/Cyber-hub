@@ -107,3 +107,15 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 2. Seiful: doar pe stick, nu pe TUF — da.
 3. Criptate **amândouă** (stick și TUF), aceeași schemă ca la sincronizare, cheia proprie a copiilor în seif.
 4. Da: întâi doar copii întregi.
+
+## Lot nou (5 dec, 16:13) — coada sub 5 neîncepute
+| # | Unealtă | Din | Stare |
+|---|---|---|---|
+| 49 | **Browser simplu, de la zero** (O4 a): pagini HTML simple, text, linkuri, imagini, descărcări; fără JavaScript — **plan întâi** | O4 | plan |
+| 50 | Vizualizator de tabele CSV (sortare, căutare) — bază pentru suita office | O2 | de făcut |
+| 51 | Editor de documente simplu (titluri, liste, aldine, salvare / export text) — bază pentru suita office | O2 | de făcut |
+| 52 | Gestionar de dispozitive (PCI / USB / drivere încărcate, doar citire) | O2 | de făcut |
+| 53 | Setări de rețea: DHCP / IP fix, DNS, test de conexiune (schimbările 🟡) | O2 | de făcut |
+| 54 | Ecran de blocare cu parolă (prin seiful #26), blocare automată după inactivitate | O2 | de făcut |
+| 55 | Prezentare imagini (slideshow din dosar, pe ecran întreg) | O2 | de făcut |
+| 56 | Panou: export al jurnalului de comenzi și al notificărilor (fișier text) | panou | de făcut |
