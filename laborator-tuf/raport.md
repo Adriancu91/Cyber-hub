@@ -1,8 +1,40 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 18:12 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 18:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #57: editorul de imagini, GATA (`wip/tuf-editor-imagini` commit `ada9c14`, din `wip/tuf-prezentare`; plan `P6-TUF-59.md`)
+## Acum — coada #58: agenda și contactele, criptate prin seif, GATA (`wip/tuf-agenda` commit `802e818`, din `wip/tuf-editor-imagini`; plan `P6-TUF-60.md`)
+
+- **„Agenda și contacte”** are două file:
+  - Agenda: evenimente cu dată, oră dacă vrei și text;
+  - Contacte: nume, telefon, e-mail, notă.
+- **Totul stă pe stick doar criptat,** în `/usb/agenda/agenda.cus`.
+  - Cheia stă numai în seif (#26). Prima deschidere, cu seiful deschis, o face singură; nu e scrisă niciodată ca fișier.
+  - Cu seiful închis agenda rămâne blocată și spune ce trebuie făcut. Fără seif nu pornește deloc.
+  - Dacă fișierul e schimbat chiar și cu un octet, agenda refuză să-l deschidă.
+- **În fereastră:**
+  - Ctrl+N adaugă, cu data de azi deja scrisă; Enter schimbă ce e ales; Del de două ori șterge;
+  - scrii ca să cauți în listă;
+  - evenimentele de azi sunt albastre, cele trecute gri; data de azi ține cont de fusul orar din Setări.
+- **Din terminal:** `agenda azi`, `agenda lista`, `agenda adauga 2026-12-24 18:00 Cina`, `agenda contacte [cuvânt]`, `agenda contact-nou Ion Pop, 0722…, ion@…`.
+- **Intimitate:** în jurnalul sistemului fereastra scrie doar câte evenimente și contacte sunt, niciodată ce conțin.
+- **Nucleul:** `agenda.cheie` e acum un nume de fișier secret, la fel ca tokenurile, vizibil doar programului care îl cere.
+- **Ajutor:** pagină nouă „Agenda și contactele”.
+- **Teste QEMU:**
+  - `agenda` (nou), 23 de verificări, pe un seif de test cu parolă de test:
+    - fără seif rămâne blocată;
+    - cheia apare doar în seif și pe disc nu se vede niciun cuvânt din agendă;
+    - contact nou, căutare, o dată greșită refuzată;
+    - în fereastră un eveniment azi și ștergerea unui contact; captura e `tests/screens/agenda.png`;
+    - cu seiful închis e blocată, redeschis arată tot, iar un octet schimbat e refuzat.
+  - Trec neschimbate `seif`, `confidentialitate`, `copii`, `lansator`, `ajutor`, `f1` și `blocare`. Capturile `ajutor` și `f1` s-au schimbat doar prin pagina nouă din listă.
+- **Nimic instalat** pe TUF pentru sarcina asta.
+
+### Întrebare pentru centru (#58), nu blochează
+1. Agenda (`/usb/agenda/`, fișierul e deja criptat) să intre și în copiile de rezervă de la #39? Acum lista copiilor e `documente`, `config`, `sincron`, deci agenda nu e copiată. Propun „da”, doar fișierul criptat; cheia e în seif, iar seiful nu intră în copii, cum ați cerut.
+
+**Urmează:** coada #59 — înregistrarea audio (microfon prin HDA, fișier WAV), doar în QEMU.
+
+## Gata — coada #57: editorul de imagini, GATA (`wip/tuf-editor-imagini` commit `ada9c14`, din `wip/tuf-prezentare`; plan `P6-TUF-59.md`)
 
 - **„Editor de imagini”** (programul `foto`) deschide o poză PNG, JPEG sau BMP și o salvează modificată ca PNG nou, lângă ea (`nume-editat.png`). Originalul nu e atins niciodată.
 - **Ce face:**
