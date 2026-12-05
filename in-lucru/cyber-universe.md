@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 12:12 · sarcina: CI os-600 → Release + GATA DE TEST; uniri wip în main; P6-351 · estimat gata: 13:45
+liber · terminat 2026-12-05 12:55 · următorul pas: CI 601 verde → Release os-601 + GATA DE TEST (--proba-d3h; martorul --pas-q8 = cu -pmax); apoi wip/unire-tuf-1 + wip/P6-351 în main
