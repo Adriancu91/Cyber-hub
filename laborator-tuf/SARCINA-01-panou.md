@@ -26,3 +26,7 @@ La fiecare pas: ce s-a făcut, testele, ce urmează, ce trebuie de la Adrian —
 3. Serviciul `systemd --user` pentru panou: pregătește-l, dar **îl pornești doar după ce Adrian vede pasul 2** și spune da.
 4. Viteza: lucrezi cât de repede poți; scrie în raport la fiecare pas încheiat (centrul verifică acum la ~15 min).
 5. **08:15 — Adrian vrea lucru intens:** după panou continui singur cu `laborator-tuf/COADA-UNELTE.md`, de sus în jos, fără pauze.
+6. **08:37 — observații după prima privire (Adrian a deschis panoul la http://127.0.0.1:8765):**
+   - Cartonașul „Placa — coada” arată date vechi: tabelul de sus din `placa/COADA.md` nu mai e ținut la zi (S151 / os-556), iar „ultimele din jurnalul plăcii” sunt din 3 dec. **Rândurile noi ale centrului se adaugă la SFÂRȘITUL fișierului** (`- HH:MM, D dec (centru): …`) → arată ultimele ~8 rânduri de la coadă, cele mai noi primele; tabelul vechi scoate-l sau pune-l jos, restrâns.
+   - Adaugă un rând „Acum pe placă”: ultimul `PORNESC TESTUL` / ultimul rând de centru + ultimul `gpu-jurnal-N` / `ciclu-auto-*` din `rezultate/os-automat/<azi>/` (nume și oră), ca să se vadă testul în curs.
+   - Restul arată bine (OS-ul trimite, memoria, jurnalul sistemului).
