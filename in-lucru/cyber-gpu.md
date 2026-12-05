@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 08:12 · sarcina: C-180 — proba `d3h` (sume f16, doar timp): plan + predicții, programele NAK, SIMULARE, nota pentru OS · estimat gata: 10:30
+liber · terminat 2026-12-05 08:40 · următorul pas: CI-ul lui df25557; comparațiile de pe placă când rulează (os-593 -rw, --proba-gol-lansari, -pp, -wsf / -wsu, -pmax, -pmax2, apoi --proba-d3h H1–H3 / C-180); altfel alt punct din coada C-157 fără placă
