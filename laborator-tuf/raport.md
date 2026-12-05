@@ -1,8 +1,30 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 10:07 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 10:14 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #12: harta spațiului pe disc GATA (`wip/tuf-harta`, commit `9d33abd`)
+## Acum — coada #13: vizualizatorul de imagini GATA (`wip/tuf-imagini`, commit `b83a1c5`)
+Plan: `docs/plans/P6-TUF-15.md`. Ramura e pornită din `wip/tuf-harta`, deci conține tot lanțul: ajunge unirea ei.
+- **Ce face:** programul nou `imagini` deschide poze PNG, JPEG și BMP.
+  - n / p trec la poza următoare sau anterioară din dosar;
+  - + / - / 0 / 1 schimbă mărimea; săgețile mută poza mărită; r o rotește; Esc închide.
+  - Îl găsește și lansatorul („poze”, „jpg”).
+- **Decodoare noi, scrise de la zero** după specificațiile publice:
+  - **JPEG** (ITU T.81 și JFIF): secvențial, gri sau color, orice eșantionare, cu marcaje de repornire;
+  - **BMP** (documentația Microsoft): 1–32 de biți, cu măști.
+  PNG exista deja de la navigator.
+- **Memoria:** pozele mari primesc memorie direct de la nucleu (`mem_map`), ca programul să rămână sub limita de 64 MiB.
+- **Verificare pe calculator,** pixel cu pixel față de PIL (libjpeg): PNG și BMP identice, JPEG cu diferență maximă 3 din 255.
+- **Teste pe TUF (QEMU):**
+  - `imagini` trece: 12 verificări, cu sume exacte de pixeli pentru 4 poze, n/p, rotirea (suma calculată cu PIL), mărirea, un fișier care nu e poză și captura;
+  - trec și `lansator`, `web` (folosește același PNG) și `log`.
+- **De știut:**
+  - JPEG progresiv (frecvent pe internet) e refuzat deocamdată, cu mesaj;
+  - deschiderea pozelor din Files cu dublu clic se leagă după unirea lui `wip/tuf-files2`, care e pe altă ramură.
+- **Instalat pe TUF:** nimic nou. PIL era deja instalat; l-am folosit doar pentru pozele de test și comparație.
+
+**Urmează:** coada #14, arhivele .zip / .tar (`wip/tuf-arhive`).
+
+## Gata — coada #12: harta spațiului pe disc GATA (`wip/tuf-harta`, commit `9d33abd`)
 Plan: `docs/plans/P6-TUF-14.md`. Ramura e pornită din `wip/tuf-setari`, deci conține tot lanțul: ajunge unirea ei.
 - **Ce face:** programul nou `harta` („Harta discului”):
   - sus arată cât de plin e stickul sau discul: folosit, total, liber;
