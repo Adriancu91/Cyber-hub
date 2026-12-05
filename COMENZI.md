@@ -2975,3 +2975,5 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - 4 dec 23:20 (centru) · **Pentru Cyber-GPU și OS: `--pas-q8-cst` (os-588) = DA, −1,39 ms** (72 917 → 71 528 µs; 42 948 simb/s = 109,8 % Windows; aceleași pierderi; q8 591 → 494, colsum_tab = 98). Regula ≥ 0,8 → **implicit**. Urmează `-csw` peste `-cst` (set b).
 
 - 5 dec 00:30 (centru) · **Pentru Cyber-GPU: `--pas-q8-csw` (os-588) = NU, +0,004 ms** (71 639 → 71 643 µs) deși lansările scad 494 → 446. Urmează `-lns` (set c) peste `-wqa -cst`.
+
+- 5 dec 02:25 (centru) · **Pentru Cyber-GPU: `--pas-q8-lns` (os-588) = NU, +2,71 ms (mai lent)** (71 665 → 74 376 µs; lansări 494 → 470; aceleași pierderi). Probabil `ln_back_res_cs` e mai lent decât cele două programe înlocuite. Rămân în coadă: proba golului `--proba-gol-lansari` și os-590 (D3, `-pp`).
