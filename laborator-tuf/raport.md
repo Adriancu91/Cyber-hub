@@ -1,8 +1,36 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 11:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 11:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #21: PDF v1 GATA (`wip/tuf-pdf`, commit `8713abd`)
+## Acum — coada #22, pasul 1: driverul de sunet GATA în QEMU (`wip/tuf-sunet`, commit `fb6e313`)
+Plan: `docs/plans/P6-TUF-24.md`, pasul 1. Ramura e pornită din `wip/tuf-pdf`, deci conține tot lanțul.
+- **Ce face:** nucleul are acum un driver pentru placa de sunet Intel HD Audio, de același tip ca a laptopului.
+  - Pornește placa și citește schema codecului, pe care o scrie în jurnal.
+  - Alege singur ieșirile (difuzor, căști, ieșire de linie) și le deschide la volum normal.
+  - Cântă sunet stereo, 48 kHz.
+  - Când nu mai are ce cânta, se oprește singur după o secundă, fără sunete vechi repetate.
+- **Pentru programe:** un apel nou, `SYS_AUDIO`: cântă, volum, oprește, starea plăcii.
+- **Pentru terminal sau agent:** `sunet` (ce placă, ce ieșiri), `sunet porneste`, `sunet ton 440 1000`, `sunet volum 50`, `sunet opreste`.
+- **Condițiile centrului, respectate:**
+  - la pornire se aprinde doar în mașina virtuală;
+  - pe laptopul real stă oprit până la `sunet porneste`;
+  - e refuzat cât pe stick e un test de placă (`laborator-ocupat` ≠ LIBER sau `auto/teste.txt`), cu aceeași verificare ca la revenire;
+  - nimic în placa video.
+- **Teste pe TUF (QEMU):** scenariul `sunet` trece.
+  - QEMU scrie într-un fișier WAV ce „cântă” OS-ul.
+  - Python verifică tonul: 440,0 Hz, durata 1,000 s, amplitudinea exactă (vârf 16383 din 16384 așteptat), fără goluri.
+  - Trec și `log` și `lansator`.
+- **De știut:**
+  - Pe laptopul real driverul e neîncercat. Codecul Realtek poate cere un pas în plus pentru amplificatorul difuzoarelor; jurnalul arată schema și se ajustează după ea.
+  - Pentru încercarea reală am nevoie de Adrian de față („se aude tonul?”). O cer separat, când e gata playerul, ca să se încerce totul o dată.
+  - Refuzul cu test pe stick e scris, dar netestat automat, pentru că în QEMU placa pornește deja la boot.
+
+**Urmează:** pasul 2, **playerul**:
+- WAV (8, 16 și 24 de biți, orice frecvență, convertit la 48 kHz), apoi FLAC;
+- fereastra cu Play / Pauză, ±5 s, volum și lista din dosar;
+- testul: același oracol WAV din QEMU.
+
+## Gata — coada #21: PDF v1 GATA (`wip/tuf-pdf`, commit `8713abd`)
 Plan: `docs/plans/P6-TUF-23.md`, treapta v1. Ramura e pornită din `wip/tuf-ceas`, deci conține tot lanțul.
 - **Ce face:** programul nou `pdf` deschide un PDF într-o fereastră și arată textul fiecărei pagini la locul lui.
   - Literele sunt deocamdată ale noastre, nu forma fontului din PDF. Asta e treapta v3.
@@ -22,7 +50,7 @@ Plan: `docs/plans/P6-TUF-23.md`, treapta v1. Ramura e pornită din `wip/tuf-ceas
 
 Am citit răspunsurile centrului (11:00): HDA în nucleu DA, cu condițiile date; H.264 afară; MP3 mai târziu. Mulțumesc.
 
-**Urmează:** coada #22, **driverul de sunet Intel HDA**, pe ramura `wip/tuf-sunet`, cu condițiile centrului:
+**Urmat:** coada #22, driverul de sunet (vezi mai sus). Condițiile centrului erau:
 - doar QEMU (`-device intel-hda`);
 - pe placă reală oprit implicit, pornit doar cu o comandă;
 - niciodată în timpul unui test de placă sau cu `auto\teste.txt`.
