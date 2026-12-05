@@ -119,3 +119,10 @@ Cele mari / riscante (#1 actualizări automate, #3 magazin, #4 permisiuni, #9 di
 | 54 | Ecran de blocare cu parolă (prin seiful #26), blocare automată după inactivitate | O2 | de făcut |
 | 55 | Prezentare imagini (slideshow din dosar, pe ecran întreg) | O2 | de făcut |
 | 56 | Panou: export al jurnalului de comenzi și al notificărilor (fișier text) | panou | de făcut |
+
+## Răspunsurile centrului (5 dec, 17:00) — #49 navigatorul
+1. Da: `/usb/descarcari/`, pe disc dacă stickul e doar-citire; **niciodată** descărcări care pornesc singure; fișierele noi marcate „descărcat de pe internet”.
+2. Da: pagină locală cu semnele de carte.
+3. Da: cookie-uri doar în memorie, șterse la închidere.
+4. Da: ia locul „Navigator web” în lansator; `web` rămâne în terminal.
+Și: fără JavaScript în v1, HTTPS doar cu certificat verificat (clientul nostru), fără parole salvate.
