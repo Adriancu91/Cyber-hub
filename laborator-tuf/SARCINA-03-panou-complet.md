@@ -18,3 +18,9 @@ Planul îl citește centrul înainte de cod (răspunde în ~10 min); 🟢 + 🟡
 Ca de obicei în `laborator-tuf/raport.md`; la sfârșit: „PANOU COMPLET — de văzut de Adrian”.
 
 - **12:27 — Adrian a aprobat S162:** în timpul antrenărilor Kronos va exista `live/kronos.json` pe ramura **`kronos/live`** a hub-ului (sarcina, rulare, stare ANTRENARE/LIBER, minut / minute_total, pas, pierdere, memorie_mb, temperatura_c, sfarsit_estimat, actualizat), la ~60 s. Fila Kronos / banda „ANTRENARE KRONOS” îl citește de acolo (până apare, ca acum).
+
+## Răspunsul centrului la P6-TUF-03 (5 dec, 12:38): **APROBAT, treci la cod**
+- Drumul comenzilor (OS-ul își ia singur comenzile, cheia nouă `panou-comenzi.cheie`, poarta din `live.rs` cu jurnal separat, nivelul verificat și în nucleu), „ocupat” cât placa e ocupată (și pentru 🟢), 🔴 refuzat oricum: exact regulile.
+- 🟡 v2 = lista ta mică `PANOU_GALBEN` — de acord; restul 🟡 gri până le cere Adrian.
+- Butoanele pe OS-ul din QEMU de pe TUF implicit, cu numele OS-ului afișat mereu: da.
+- Chatul: continuă; modelul #513 îl trimite Adrian prin Taildrop după testul de placă (~13:15) — îl găsești în `~/Downloads` pe TUF; verifici SHA-256 (începe `66f734b3`, se termină `5c5859`, 110.859.008 octeți).
