@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 07:10 · sarcina: CI 11e3856 + C-169 §81 Q3 (pmax_area_attn, SIMULARE) · estimat gata: 08:40
+liber · terminat 2026-12-05 08:02 · următorul pas: CI-ul lui ae0ea92; comparațiile de pe placă când rulează (os-593 -rw, --proba-gol-lansari, D3 / -pp, -wsf / -wsu, -pmax, apoi -pmax2); altfel o piesă nouă din profilul os-588 (plan + predicții întâi; 2b amânat cu motiv)
