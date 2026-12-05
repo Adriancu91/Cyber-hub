@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 16:07 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 16:13 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #43: editorul cu lista dosarului și coș la suprascriere GATA (`wip/tuf-editor` commit `c88bf23`, din `wip/tuf-kronos-os`; plan `P6-TUF-45.md`)
+## Acum — coada #44: istoricul pe 24 h al temperaturii și memoriei GATA (`wip/tuf-monitor-24h` commit `eba2735`, din `wip/tuf-editor`; plan `P6-TUF-46.md`)
+
+- **Înregistrarea:** sistemul notează singur o dată pe minut temperatura procesorului, memoria folosită și încărcarea procesorului. Merge și când monitorul e închis și păstrează ultimele 24 h.
+  - Temperatura vine din citirea senzorului procesorului; nu se scrie nimic în procesor.
+  - Datele stau în `/etc/istoric-sistem.txt`.
+  - La fiecare 10 minute se face o copie în `/disk/config/istoric-sistem.txt`, ca ziua să rămână și după o repornire. La pornire se iau înapoi doar măsurătorile mai noi de 24 h.
+- **Monitorul:** tasta `i` sau butonul „24 h” arată două grafice pe ultimele 24 h, temperatura și memoria, cu repere „-24 h / -12 h / acum”. Fără senzor scrie de ce, de exemplu în mașina virtuală.
+- **Ramura `wip/tuf-monitor` adusă aici:** P6-TUF-09, graficele pe 60 s și butonul Oprește, lipsea din lanțul ramurilor mele. Am unit-o în ramura nouă, cu conflictele rezolvate păstrând ambele părți.
+- **Teste QEMU:**
+  - `istoric` (nou): formatul fișierului; o zi salvată pe disc e luată înapoi fără măsurătoarea de acum 25 h; măsurătoarea nouă se adaugă; copia de pe disc se rescrie; monitorul arată vederea 24 h (captura `tests/screens/istoric.png`).
+  - Trec și `monitor` (captura actualizată, are butonul nou) și `ajutor`.
+- **Pe TUF:** temperaturile reale apar după unire și o imagine nouă pe stick, pe placa reală. QEMU nu are senzor.
+
+**Urmează:** coada #45 — raport automat de sănătate la pornire (disc, memorie, rețea, ce a picat), trimis în panou.
+
+## Gata — coada #43: editorul cu lista dosarului și coș la suprascriere GATA (`wip/tuf-editor` commit `c88bf23`, din `wip/tuf-kronos-os`; plan `P6-TUF-45.md`)
 
 - **Deschide (Ctrl+O) și Salvează ca** arată acum lista dosarului: întâi dosarele, apoi fișierele, iar `..` urcă un nivel.
 - **Alegerea fișierului:**
