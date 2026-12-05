@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 09:41 · sarcina: CI 596 → os-596 GATA DE TEST; wip/unire-347-350 în main → Release (--proba-d3h + panou); P6-351 · estimat gata: 12:00 (astept CI 596)
+liber · terminat 2026-12-05 11:43 · următorul pas: CI 600 verde → GATA DE TEST os-600 (--proba-d3h); apoi wip/unire-tuf-1 + wip/P6-351 în main; P6-351 pasul 3 (bucla cozii)
