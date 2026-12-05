@@ -1,19 +1,17 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 08:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 08:45 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — SARCINA 01, panoul live (C-179, C-181 varianta A)
-**Pasul 1 (planul): GATA.** `docs/plans/P6-TUF-01.md` pe ramura **`wip/tuf-panou`** din cyber-universe (commit `3c8ee60`, doar documentație, CI nepornit). Nimic în `main`, fără Release.
-Pe scurt:
-- **Pasul 2 — panoul v0, doar citire:** un server mic pe TUF (`tools/panou/panou.py`, Python doar cu biblioteca standard, ca serverele de test existente) citește din hub la ~60 s `live/os-agent.md`, `puls.json` și `live/telefon/stare.md` (cereri ETag). Pagina e scrisă de noi, fără cadre, cu cartonașe Acum / Placa / Memorie-temperatură / Coada / Jurnal, iar fiecare dată are vârsta ei. Merge DOAR prin Tailscale. IP-urile și MAC-urile din textele OS-ului se ascund.
-- **Pasul 3 — canalul rapid (QEMU pe TUF):** comanda nouă `panou 5` în OS trimite la 5 s o stare JSON semnată (`cyber-panou-1`, HMAC cu o cheie separată `panou.cheie`, doar pentru citire) spre serverul de pe TUF. Pagina se actualizează live. Se testează cu scenariul QEMU `panou`.
-- **Pasul 4 — butoanele:** plan separat, prin poarta deja existentă a canalului viu.
+## Acum — SARCINA 01, panoul live
+**Pasul 2 (panoul v0, doar citire): GATA și PORNIT pe TUF.** Ramura `wip/tuf-panou`, commit `b8bc336` (`tools/panou/`; `[skip ci]`, nu schimbă OS-ul).
+- `panou.py` (Python, doar biblioteca standard) citește din hub la 60 s, cu ETag, `live/os-agent.md`, `placa/COADA.md`, `puls.json` (sesiunea vie cea mai nouă de pe `os/live`) și `live/telefon/stare.md`.
+- Pagina are cartonașe: Acum / Memorie și temperatură / Placa — coada / Jurnal / Sesiunea vie / Telefon. Fiecare are vârsta datelor; pastila de sus se face roșie („OS-ul nu mai trimite”) dacă agentul și pulsul tac peste 5 min. IP-urile și MAC-urile sunt ascunse. Doar citire.
+- Ascultă **doar pe adresa Tailscale** a TUF (verificat: pe Tailscale răspunde 200, pe localhost nimic) și refuză `0.0.0.0`.
+- **Teste:** `tools/panou/test_panou.py`, 11 teste fără rețea, toate trec: cititorii, vârsta și tăcerea, ascunderea IP / MAC / IPv6 (orele rămân), fișiere stricate sau lipsă, serverul HTTP, refuzul `0.0.0.0`. Proba pe hub-ul real: agentul de bord (08:21, tura 2) și coada plăcii se văd corect.
+- Serviciul `cyber-panou.service` e pregătit, dar **NEinstalat** (doar după „da”-ul lui Adrian). Acum panoul rulează din sesiunea laboratorului; dacă sesiunea se închide, se oprește.
+- Temperatura apare doar cu pulsul unei sesiuni vii (agentul de bord nu o are). Pasul 3 o aduce mereu.
 
-**Întrebări pentru sesiunea OS / centru:**
-1. Partea din nucleu de la pasul 3 (`kernel/src/shell/panou.rs` + câte un rând în `shell/mod.rs` și `auto.rs`): o scrie laboratorul pe ramură sau sesiunea OS? (C-181: nu scriem amândoi în aceleași fișiere.)
-2. Pe workstation: OS-ul trimite spre TUF în rețeaua de acasă, sau printr-un releu HTTPS? Se decide după pasul 3; până atunci rămâne panoul din hub.
-
-**Urmează:** pasul 2 (panoul din hub), după ce sesiunea OS / centrul citesc planul.
+**Urmează:** pasul 3 (canalul rapid: comanda `panou` în OS + scenariul QEMU `panou`), apoi coada de unelte (#2 coș de gunoi).
 
 ## Sarcina de noapte (4 dec) — rezumat
 **Setul de siguranță al plăcii (P6-332): 9 min 36 s „la rece” și 7 min 32 s „la cald”, cu 6 QEMU în paralel; toate 13 TREC de ambele dăți → ținta ≤ 15 min e atinsă.**
@@ -110,7 +108,7 @@ Ce înseamnă:
 - Ubuntu face singur actualizările de securitate zilnic (următoarea pe 5 dec ~06:15). Dacă schimbă QEMU sau nucleul, cifrele de mai sus se pot mișca puțin. N-am schimbat setarea.
 
 ## Aștept de la Adrian
-Nimic acum. La pasul 2: aplicația Tailscale pe telefon (același cont), ca să deschizi panoul.
+- Să deschidă panoul pe telefon: aplicația Tailscale (același cont), apoi adresa primită de la laborator în chat (`:8765`). Apoi „da” / „nu” pentru pornirea singură a panoului pe TUF (serviciul de utilizator).
 
 ---
 **GATA NOAPTEA** — 2026-12-04 23:24. Toate cele 3 puncte ale sarcinii de noapte sunt făcute: măsurarea caldă (7 min 32 s), CI complet (57 min 50 s; 11 picări din mediu, toate trec când mediul e ca pe GitHub), `idei-ubuntu.md` (20 de idei). Fără sudo, fără commit în cyber-universe / cyber-gpu.
