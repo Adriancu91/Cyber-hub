@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 19:09 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 19:14 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #63: Kronos „rezumă documentul”, GATA (`wip/tuf-rezumat` commit `1e0cb52`, din `wip/tuf-planificate`; plan `P6-TUF-65.md`)
+## Acum — panoul: workstation-ul separat de OS-ul din QEMU (cererea centrului de la 18:53), GATA și pornit pe TUF (`wip/tuf-panou-calculatoare` commit `8bb1975`, din `wip/tuf-panou-export`; plan `P6-TUF-66.md`)
+
+- **Banda de sus e acum doar despre workstation.** Deasupra titlului scrie „WORKSTATION (Dell, placa video)”.
+  - Stările posibile sunt **WINDOWS · LIBER**, **WINDOWS · KRONOS**, **TEST OS PE PLACĂ** și **OS PORNIT PE WORKSTATION**.
+  - Le deduce din hub: rândurile centrului, rapoartele `ciclu-auto` și `live/kronos.json` (ramura `kronos/live`, dacă are cel mult 5 minute). Se adaugă OS-ul workstation-ului, când trimite.
+  - **Nu se uită niciodată la OS-ul din QEMU.**
+- **OS-ul din QEMU de pe TUF are cartonașul lui, mov,** „TUF · OS de test în QEMU (nu e workstation-ul)”, și un cartonaș de jurnal la fel. Stările lui (de la 127.0.0.1) nu mai schimbă banda, pastila sau anunțurile despre workstation.
+- **Pastila de sus** spune „Workstation: …”. Cât banda arată Windows, pastila e neutră („în Windows · OS-ul nu rulează acolo acum”), nu roșie.
+- **Fiecare cartonaș are în titlu calculatorul:** „Workstation · …”, „TUF · …” sau „Hub · …”. Raportul de sănătate spune cine l-a trimis.
+- **Fila Kronos** arată antrenarea live din `live/kronos.json` când executantul o publică. Până atunci spune că lipsește.
+- **Teste:** `tools/panou`, 79 de teste unitare, toate trec. Două sunt noi: unul pentru `live/kronos.json` proaspăt, vechi sau LIBER, și unul care verifică că o stare din QEMU nu face banda și nu face pastila verde.
+- **Panoul de pe TUF e repornit cu versiunea nouă.** L-am văzut în navigator: banda „WINDOWS · LIBER”, pastila „Workstation: în Windows”, cartonașul mov al OS-ului din QEMU (trimite).
+
+**Urmează:** coada #64 — raportul săptămânal al uneltelor în panou. Apoi #60 (Git): răspunsurile centrului au venit, deci încep cu pașii locali.
+
+## Gata — coada #63: Kronos „rezumă documentul”, GATA (`wip/tuf-rezumat` commit `1e0cb52`, din `wip/tuf-planificate`; plan `P6-TUF-65.md`)
 
 - **De unde pornește:**
   - în editor, **Ctrl+R** pe fișierul salvat (unul nesalvat cere întâi Ctrl+S);
@@ -27,7 +42,7 @@
 - **De știut pentru centru:** un rezumat bun cu Kronos cere un model mai mare sau antrenat și pe rezumate. Fereastra e gata pentru el, fără alte schimbări.
 - Nimic instalat.
 
-**Urmează:** coada #64 — raportul săptămânal al uneltelor în panou. #60 (Git) încă așteaptă răspunsurile centrului.
+**Urmează:** reparația panoului cerută de centru la 18:53 (workstation separat de QEMU).
 
 ## Gata — coada #62: sarcinile planificate, GATA (`wip/tuf-planificate` commit `3478850`, din `wip/tuf-agenda-copii`; plan `P6-TUF-64.md`)
 
