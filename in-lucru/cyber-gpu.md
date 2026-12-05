@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 13:12 · sarcina: C-157 coada (rezultate noi de pe placă / punctul următor fără placă) · estimat gata: 14:00
+liber · terminat 2026-12-05 13:15 · următorul pas: `--proba-gol-lansari`, `-wsf` / `-wsu`, `--proba-d3h` când rulează; `-rw` și `-pmax2` închise; altfel alt punct din coada C-157 fără placă
