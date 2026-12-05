@@ -1,1 +1,1 @@
-ocupat · început 2026-12-05 15:13 · sarcina: C-157 p.2 — os-596 al treilea rând al pornirii a doua (martor 14:18) + răspuns centrului (-pmax2 implicit?) · estimat gata: 15:50
+liber · terminat 2026-12-05 15:25 · următorul pas: `--proba-d3h` (os-601), `--proba-gol-lansari`, `-wsf` / `-wsu` când rulează; `-pmax2` închis pe 6 rânduri (opțiune); altfel alt punct din coada C-157 fără placă
