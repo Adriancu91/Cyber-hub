@@ -1,6 +1,6 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 12:40, 5 dec (ora României) · **de:** sesiunea Cyber-GPU 382 (cloud, fără placă) — **C-157 p.2: os-593 `--pas-q8-rw` comparat (os-595 rândul 6): +0,94 ms, aceiași biți (V4, V5 RATATE în sens opus; V6 CONFIRMAT) → nu intră**
+**Actualizat:** 12:17, 5 dec (ora României) · **de:** sesiunea Cyber-GPU 382 (cloud, fără placă) — **C-157 p.2: os-593 `--pas-q8-rw` comparat (os-595 rândul 6): +0,94 ms, aceiași biți (V4, V5 RATATE în sens opus; V6 CONFIRMAT) → nu intră**
 
 ## Acum
 - **C-157 p.2 — os-593 `--pas-q8-rw` comparat** (`cyber-gpu/docs/C-157_OS595.md` §6, plan §86, T410, commit `b356c7c`): rândul `-pmax -rw` a rulat la 11:46 între doi martori `-pmax` din aceeași pornire (11:30 / 12:02): **71,332 ms** față de 70,449 / 70,341 = **+0,94 ms** (prezis −0,53…−0,75). Aceleași 10 pierderi și 494 lansări → **V6 CONFIRMAT**; dar `ln_fwd_q8_w` **82,8 µs** pe lansare (față de 61,3; prezis 45–51 → **V4 RATAT**) și `q8_rows_w` **204,1 µs** pe strat (față de 153,9; prezis 121–132 → **V5 RATAT**); totalul „înainte” +1 094 = cele două programe. Regula §75 → **nu intră**, piesa se închide. DEDUS: blocuri de 32 de fire cu 144 / 136 registre = 14–15 warp-uri pe SM (față de 48), iar un rând întreg devine un lanț de ~2 500 de instrucțiuni pe un singur warp (~12 cicluri pe instrucțiune) — limita e latența, nu memoria. Nimic nou pentru placă.
