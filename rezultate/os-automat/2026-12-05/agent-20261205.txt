@@ -223,3 +223,14 @@ Abateri: nicio eroare. Placa de rețea a semnalat „LAN_INIT_DONE nu a venit”
 - **Retea:** functioneaza la 100 Mb/s, adresa 192.168.0.151.
 - **Abateri:** nu apare nicio eroare si niciun avertisment. Jurnalul noteaza doar ca semnalul catre canalul de lucru al placii video se trimite fara verificare inapoi. Nu se vede inca daca modelul kronos a pornit cu bine.
 
+2026-12-05 11:01 tura 16
+**Acum:** placa video pregateste antrenarea „antrenare-513”. Si-a afisat setarile: 5 optiuni pornite, una oprita („q8_cols_t_v2”). Zonele de memorie rezervate sunt 181 MiB, 28 MiB, 96 MiB si circa 14,6 MiB.
+
+**Ultimele secunde:** calculatorul scrie repetat in acelasi registru al placii video, schimband intre doua valori. Spre final una dintre valori a crescut cu 1 (14600 → 14601), probabil a trecut la urmatoarea bucata de memorie.
+
+**Cifre:** pornit de aproximativ 32 de minute. Memorie libera circa 126 GiB, folosita circa 1,2 GiB. Zona interna de lucru (heap) e plina in proportie de 89%. Reteaua functioneaza (100 Mb/s).
+
+**Lipsesc din jurnal:** pasi, viteza, pierderi si temperatura. Nu exista nicio lucrare in /usb/lucrari.
+
+**Abateri:** nicio eroare si niciun avertisment.
+
