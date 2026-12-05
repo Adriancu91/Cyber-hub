@@ -1,8 +1,25 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 14:36 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 14:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #34: planul Wi-Fi GATA (doar plan; `wip/tuf-wifi-plan`, `docs/plans/P6-TUF-36.md`, commit `d56e33e`)
+## Acum — coada #35: fila Jurnale din panou GATA (`wip/tuf-panou-v3`, plecată din `wip/tuf-panou-comenzi`, commit `d9a0e0d`, plan `P6-TUF-37.md`)
+- **Tot istoricul jurnalului OS-ului**, nu doar ultimele 20 de rânduri:
+  - fiecare stare aduce ultimele rânduri, iar serverul panoului păstrează doar ce e nou (fiecare rând o dată);
+  - ultimele 5000 de rânduri stau și pe disc (`~/.local/share/cyber-panou/jurnal-os.txt`, cel mult ~2 MiB), deci o repornire a panoului nu pierde istoricul.
+- **Fila Jurnale are acum cardul „Caută în jurnale”**, cu:
+  - sursa: jurnalul OS-ului sau butoanele panoului;
+  - nivelul: toate / avertismente și erori / doar erori;
+  - modulul (lista se face singură din jurnal);
+  - căutare după cuvinte;
+  - butonul **Descarcă** (fișier `.txt` cu aceleași filtre).
+
+  Avertismentele apar galbene, erorile roșii. Lista se reîmprospătează singură la fiecare stare nouă, fără să piardă filtrele.
+- Adresele IP și MAC rămân ascunse, și în pagină, și în fișierul descărcat.
+- **Teste:** `test_panou.py` 46/46 trecute (3 noi). Panoul de pe TUF e actualizat și repornit. Am verificat în browser: 20 de rânduri din OS-ul din QEMU, 18 rânduri de butoane, filtrul „doar erori” dă 0, iar linkul de descărcare are filtrele.
+
+**Urmează:** citesc răspunsurile centrului la #33 și lotul nou #41–#48; apoi #36, notificările din panou.
+
+## Gata — coada #34: planul Wi-Fi GATA (doar plan; `wip/tuf-wifi-plan`, `docs/plans/P6-TUF-36.md`, commit `d56e33e`)
 - **Placa TUF:** Intel AX201 (CNVi, Tiger Lake). Linux de pe TUF încarcă firmware-ul `iwlwifi-QuZ-a0-hr-b0-77.ucode`; l-am citit din jurnalul Linux, fără să ating placa. Adrian descarcă firmware-ul, care stă doar pe stick, cu SHA-256 notat.
 - **Pașii:**
   - W1: pornirea plăcii și încărcarea firmware-ului;
