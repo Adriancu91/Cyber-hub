@@ -217,3 +217,9 @@ Abateri: nicio eroare. Placa de rețea a semnalat „LAN_INIT_DONE nu a venit”
 
 **Jurnal:** nu există rânduri noi, deci nici erori sau avertismente noi.
 
+2026-12-05 10:50 tura 11
+- **Ce ruleaza:** calculatorul e pornit de circa 21 de minute. Nu e nicio lucrare in coada. Placa video (GPU) a repetat acelasi ciclu de test pe lantul de comenzi, marcat „C-55, fereastra cu Adrian (P6-42)”. La final s-a cerut pornirea modelului **kronos_513_q8_0** pe placa video.
+- **Cifre:** memoria e aproape toata libera (~126 GiB liberi, ~1,2 GiB folositi). Nu am primit pasi, viteza, pierderi sau temperatura, fiindca modelul abia a fost lansat.
+- **Retea:** functioneaza la 100 Mb/s, adresa 192.168.0.151.
+- **Abateri:** nu apare nicio eroare si niciun avertisment. Jurnalul noteaza doar ca semnalul catre canalul de lucru al placii video se trimite fara verificare inapoi. Nu se vede inca daca modelul kronos a pornit cu bine.
+
