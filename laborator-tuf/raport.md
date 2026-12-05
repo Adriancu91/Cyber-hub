@@ -1,8 +1,75 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 19:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 20:11 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #69: manualul cu capturi din QEMU, GATA (`wip/tuf-manual-capturi` commit `fedbba6`, din `wip/tuf-git-local`; plan `P6-TUF-71.md`)
+## Acum — coada #67 (trecerea de calitate) și #68 (`test-unelte`), GATA (`wip/tuf-test-unelte` commit `1b422af`, din `wip/tuf-manual-capturi`; plan `P6-TUF-69.md`, completat cu răspunsurile centrului)
+
+### #67 — trecerea de calitate peste uneltele #2–#30
+- **Am rulat cap-coadă în QEMU 42 de scenarii** (pe `85accd0`). Fiecare deschide unealta, o folosește ca un om (taste, clicuri, fișiere reale) și verifică rezultatul. Unde a fost nevoie, un program străin (Python, git, pdftotext) a verificat și el rezultatul.
+- **Rezultat: 41 trec, 1 pică.**
+  - Pică `log`, doar fiindcă lista lui de programe din /bin e veche pe lanțul `wip`. Pe `main` e deja corectată, deci nu e un defect al uneltelor.
+- **Tabelul:**
+
+| # | Unealta | Scenariul (cap-coadă) | QEMU |
+|---|---|---|---|
+| 2 | Coș de gunoi | files-usb, editor-fisiere | trece |
+| 3 | Jurnale | jurnale | trece |
+| 4 | Despre sistem | despre | trece |
+| 5 | Repornire necesară | repornire, update | trece |
+| 6 | Revenire la versiunea veche | revenire-aleasa | trece |
+| 7 | Monitor | monitor | trece |
+| 8 | Fișiere | files-usb | trece |
+| 9 | Raport la cădere | cadere | trece |
+| 10 | Lansator | lansator | trece |
+| 11 | Setări | setari, layout-boot-usb | trece |
+| 12 | Harta discului | harta | trece |
+| 13 | Imagini | imagini, foto | trece |
+| 14 | Arhive | arhive (Python le citește) | trece |
+| 15 | Calculator | calculator | trece |
+| 16 | Captură | captura | trece |
+| 17 | Notițe | notite | trece |
+| 18 | Editor | editor, editor2 | trece |
+| 19 | Terminal | terminal, terminal2 | trece |
+| 20 | Ceas | ceas | trece |
+| 21 | PDF | pdf (pdftotext dă aceleași cuvinte) | trece |
+| 22 | Player / video | sunet, player, video | trece |
+| 23–26 | actualizări / magazin / permisiuni / seif | update, magazin, drepturi-aplicatii, drepturi-setari, seif | trece |
+| 27 | Discuri | discuri | trece |
+| 28 | Confidențialitate | confidentialitate | trece |
+| 29 | Putere | putere | trece |
+| 30 | Căutare | cauta | trece |
+
+- **Un defect real, găsit de `test-unelte` și reparat:** un fișier mai mare de 64 KiB nu se putea scrie. Nucleul primește cel mult 64 KiB la o scriere, iar biblioteca programelor trimitea totul deodată.
+  - Pățeau așa: o captură bogată (de pildă fereastra Ajutor cu poză), o arhivă, o poză exportată, un document sau o agendă mare, un tabel, textul unui PDF, o înregistrare.
+  - Acum biblioteca scrie în bucăți de 64 KiB, deci toate cele 8 programe sunt reparate deodată.
+  - Am rulat din nou: captura, arhive, foto, documente, agenda, tabele, pdf, cauta și inregistrare trec.
+  - Testul `test-unelte` cere acum o captură PNG pentru fiecare unealtă, deci prinde dacă defectul revine.
+
+### #68 — rândul `test-unelte` pe hardware real
+- **Făcut după răspunsurile centrului:** se scrie singur, ca ultim rând după rândurile de placă:
+
+```
+test-unelte
+```
+
+  - Varianta `test-unelte --capturi` salvează și pozele ferestrelor, ca PNG, în `auto/unelte-<data>/` pe stick (~0,4 MB).
+  - `tools/verifica-rand.py "test-unelte"` → PRIMIT. Unealta verifică acum și acest rând, cu lista albă copiată din codul nucleului.
+- **Ce face:** pornește pe rând 37 de unelte și așteaptă fereastra cel mult 5 s. O fotografiază în memorie și cere cel puțin 4 culori, apoi o închide cu Esc (sau kill după 2 s).
+  - Apoi citește hardware-ul: procesor și memorie, PCI, discuri, placa de sunet (**n-o pornește**), ceas, rețea și un eșantion de monitor.
+  - Rândurile arată ca `unelte: <nume>: OK fereastra in 20 ms, 822x583, 8 culori; inchisa cu Esc`, iar la final rezumatul `unelte: 37 din 37 pornesc; pica: -`. Fila „Aplicații” din panou (#70) le citește deja.
+- **Față de plan:**
+  - 6 unelte cer un fișier și ieșeau fără fereastră: pdf, player, video, arhive, tabele, foto. Acum primesc o mostră mică din initrd (`/probe`, ~58 KiB, făcută de testele noastre), iar foto primește o poză din ajutor.
+  - `web` a ieșit de pe listă, fiindcă e navigatorul text al terminalului: n-are fereastră și cere rețea. Cel cu fereastră e `navigator`. Rămân **37** de unelte în loc de 38.
+- **Teste:** scenariul `test-unelte` trece.
+  - În QEMU pornesc toate cele 37 de unelte.
+  - Două programe sunt stricate intenționat: unul fără fereastră și unul care lipsește. Amândouă apar ca PICA, iar lista merge mai departe.
+  - `after-test-unelte.sh`: Pillow citește toate cele 37 de capturi.
+  - Trec și `auto` și `auto-placa`, adică lista albă și testele de placă simulate.
+- **Durata în QEMU:** ~1 minut pentru toate uneltele, ~2 minute cu `--capturi`.
+
+**Urmează:** coada e goală pentru mine. #60 pașii 4–5 așteaptă tokenul făcut de Adrian și `/usb/config/git.conf`, iar #65 așteaptă răspunsurile centrului. Între timp: `sleep 300`, `git pull`, recitesc coada.
+
+## Gata — coada #69: manualul cu capturi din QEMU, GATA (`wip/tuf-manual-capturi` commit `fedbba6`, din `wip/tuf-git-local`; plan `P6-TUF-71.md`)
 
 - **Fereastra Ajutor (și F1) arată sub text o poză mică a uneltei.** Pozele sunt făcute din capturile testelor QEMU.
   - Sunt decupate pe fereastra programului, au cel mult 400 × 250 și 64 de culori.
