@@ -1,8 +1,24 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 11:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 11:20 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #22, pasul 1: driverul de sunet GATA în QEMU (`wip/tuf-sunet`, commit `fb6e313`)
+## Acum — coada #22, pasul 2: playerul de sunet (WAV) GATA (`wip/tuf-player`, commit `28019a3`)
+Ramura e pornită din `wip/tuf-sunet`.
+- **Ce face:** programul nou `player` cântă fișiere WAV prin placa de sunet.
+  - Formate: 8, 16, 24 și 32 de biți și virgulă mobilă, mono sau stereo, orice frecvență (convertită la 48 kHz).
+  - Fereastra: titlul, formatul, bara de timp, „Cântă / Pauză”, volumul.
+  - Tastele: spațiu = cântă / pauză, săgeți = ±5 s, +/- = volum, n/p = fișierul următor / anterior din același dosar (la sfârșit trece singur la următorul), Esc.
+  - Pentru terminal sau agent: `player info fisier.wav` și `player canta fisier.wav`.
+  - Fișierele comprimate în alt fel (ex. ADPCM) sau stricate sunt refuzate cu mesaj.
+  - Îl găsește lansatorul („muzica”, „sunet”, „player”).
+- **Teste pe TUF (QEMU):** `player` trece: 10 verificări.
+  - 3 fișiere de probă în formate diferite: 16 biți stereo 48 kHz, 8 biți mono 44,1 kHz, 24 biți mono 22,05 kHz.
+  - Python ascultă fișierul WAV scris de QEMU și găsește exact cele 3 sunete: frecvența (440 / 880, 1000, 300 Hz), durata la milisecundă, amplitudinea și stânga / dreapta corecte.
+  - Trec și `sunet`, `log`, `lansator`.
+
+**Urmează:** **FLAC** în player: decodor de la zero din RFC 9639; testul compară bit cu bit cu decodorul `flac` de pe calculatorul de lucru. Apoi Ogg/Vorbis.
+
+## Gata — coada #22, pasul 1: driverul de sunet GATA în QEMU (`wip/tuf-sunet`, commit `fb6e313`)
 Plan: `docs/plans/P6-TUF-24.md`, pasul 1. Ramura e pornită din `wip/tuf-pdf`, deci conține tot lanțul.
 - **Ce face:** nucleul are acum un driver pentru placa de sunet Intel HD Audio, de același tip ca a laptopului.
   - Pornește placa și citește schema codecului, pe care o scrie în jurnal.
