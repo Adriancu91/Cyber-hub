@@ -1,8 +1,25 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 12:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 12:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #17: notițele rapide GATA (`wip/tuf-notite`, commit `7ac5a37`)
+## Acum — coada #18: editorul de text mai bun GATA (`wip/tuf-editor2`, commit `d615d92`)
+Plan: `docs/plans/P6-TUF-20.md`. Ramura e pornită din `wip/tuf-notite`, deci conține tot lanțul: ajunge unirea ei.
+- **Ce face acum editorul:**
+  - **tab-uri:** până la 5 fișiere deschise deodată; Ctrl+O deschide, Ctrl+N face unul nou (la salvare îi cere numele), Ctrl+T sau clic trece la alt tab, Ctrl+W închide;
+  - **numere de rând** în stânga;
+  - **căutare și înlocuire:** Ctrl+F caută și colorează toate potrivirile; Ctrl+H înlocuiește una sau toate (Ctrl+A); Ctrl+G sare la un rând;
+  - **culori pentru Rust și Markdown:** cuvinte cheie, șiruri, comentarii (și pe mai multe rânduri), titluri, liste, cod;
+  - fișiere de până la 1 MiB (înainte: 64 KiB). Salvarea nu poate pierde fișierul vechi dacă scrierea eșuează.
+- **Compatibil cu ce era:** deschiderea din Files, `editor <fisier>`, Ctrl+S și Ctrl+Q merg la fel.
+- **Teste pe TUF (QEMU):**
+  - scenariul nou `editor2` trece: 11 verificări. Conținutul fiecărui fișier salvat e verificat exact, iar captura arată culorile Rust și potrivirile căutării;
+  - trec și scenariul vechi `editor` (taste reale, deschidere din Files) și `log`.
+- **Nu are încă:** „anulează” (Ctrl+Z). Îl pot adăuga dacă centrul vrea.
+- **Instalat pe TUF:** nimic nou.
+
+**Urmează:** coada #19, terminalul cu tab-uri și istoric căutabil (`wip/tuf-terminal2`).
+
+## Gata — coada #17: notițele rapide GATA (`wip/tuf-notite`, commit `7ac5a37`)
 Plan: `docs/plans/P6-TUF-19.md`. Ramura e pornită din `wip/tuf-captura`, deci conține tot lanțul: ajunge unirea ei.
 - **Ce face:** programul nou `notite` ține notițe cu text și liste de bifat.
   - În stânga e lista notițelor, cu câte sarcini sunt bifate; în dreapta e notița deschisă. Sarcinile se văd ca pătrățele, iar cele bifate sunt gri și tăiate.
@@ -13,8 +30,6 @@ Plan: `docs/plans/P6-TUF-19.md`. Ramura e pornită din `wip/tuf-captura`, deci c
   - Îl găsește și lansatorul („notite”, „liste”, „cumparaturi”).
 - **Teste pe TUF (QEMU):** `notite` trece: 15 verificări. Conținutul fișierelor e verificat exact, după terminal și după scrierea cu tastele în fereastră; e verificată și mutarea în `sterse`. Trec și `lansator` și `log`.
 - **Instalat pe TUF:** nimic nou.
-
-**Urmează:** coada #18, editorul de text mai bun (`wip/tuf-editor2`).
 
 ## Gata — coada #16: captura de ecran GATA (`wip/tuf-captura`, commit `0e92e3b`)
 Plan: `docs/plans/P6-TUF-18.md`. Ramura e pornită din `wip/tuf-calculator`, deci conține tot lanțul: ajunge unirea ei.
