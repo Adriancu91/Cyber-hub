@@ -154,3 +154,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 13:16, 5 dec (centru): teste.txt os-596 (-pmax / -pmax2 / -pmax) pus din nou pe stick (cmp OK): urmatorul-test (os-596) rămâne = a doua pornire de confirmare -pmax2, la predarea K2 / când e liber. Proba d3h după os-601.
 - 13:22, 5 dec (centru): modelul #513 ajuns pe TUF (Taildrop, 110 859 008 octeți). os-596 confirmare -pmax / -pmax2 / -pmax pornit (porneste-test, laborator LIBER, coada 0 in_lucru); rezultate ~14:20.
 - 14:27, 5 dec (centru): -pmax2 confirmat (−0,65 ms, a doua pornire). Placa liberă până la os-601 (proba d3h) / Kronos S160 la 19:00.
+- 15:36, 5 dec (centru): os-601 pe stick (cmp 4/4): proba d3h (C-180 pasul 1) / -pmax2 / martor (-pmax implicit). Pornit cu porneste-test; urmatorul-test = os-601. Rezultate ~16:30.
