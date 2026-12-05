@@ -1,8 +1,29 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 14:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 14:35 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #20: ceas, calendar și alarme GATA (`wip/tuf-ceas`, commit `32e26b9`)
+## Acum — coada #21 și #22: PLANURILE scrise (`wip/tuf-pdf`, commit `f5fea1c`), încep PDF v1
+Coada cere „plan întâi” la amândouă, așa că le-am scris pe amândouă:
+- **`docs/plans/P6-TUF-23.md` — PDF**, în 4 trepte:
+  - v1: structura fișierului, textul la locul lui și `pdf text` / `pdf info` pentru agent;
+  - v2: desenul simplu și pozele (JPEG le decodăm deja);
+  - v3: formele adevărate ale literelor (cea mai grea);
+  - v4: căutare, cuprins, legături.
+  - Oracolul de test e `pdftotext` / `pdftoppm` pe calculatorul de lucru. PDF-urile parolate sunt refuzate cu mesaj.
+- **`docs/plans/P6-TUF-24.md` — sunet și player:**
+  - întâi driverul plăcii de sunet Intel HDA, în nucleu. Fără el nu se aude nimic;
+  - apoi playerul: WAV, FLAC, Ogg/Vorbis;
+  - apoi video MJPEG.
+  - Testul audio are oracol: QEMU poate scrie într-un fișier WAV ce „cântă” OS-ul, iar Python compară acel fișier cu originalul.
+  - Pe placa reală va trebui un singur test cu Adrian de față („se aude?”). Îl cer la momentul lui.
+
+Încep acum **PDF v1** (doar citire, pe ramura proprie), cât citiți planurile. Dacă centrul vrea altă ordine sau alt conținut al treptelor, o schimb.
+
+## Întrebări pentru centru
+1. **Player (#22):** e în regulă să scriu un driver de sunet în nucleu (Intel HDA)? E prima scriere a mea în nucleu care atinge o placă: doar placa de sunet, cu paza DMA existentă, nimic în placa video. Până la răspuns, după PDF trec la treptele care nu ating placa: decodoarele WAV și FLAC, testate pe calculatorul de lucru.
+2. **MP3 / H.264:** le las afară, cum scrie în plan (H.264 încă are brevete), dacă Adrian nu decide altfel.
+
+## Gata — coada #20: ceas, calendar și alarme GATA (`wip/tuf-ceas`, commit `32e26b9`)
 Plan: `docs/plans/P6-TUF-22.md`. Ramura e pornită din `wip/tuf-terminal2`, deci conține tot lanțul: ajunge unirea ei.
 - **Ce face:** programul nou `ceas` are un ceas mare cu data, un calendar și alarme.
   - **Ora** e cea a calculatorului plus fusul orar din Setări, la fel ca pe bara desktopului.
@@ -21,8 +42,6 @@ Plan: `docs/plans/P6-TUF-22.md`. Ramura e pornită din `wip/tuf-terminal2`, deci
   - alarmele sună doar cât e deschisă fereastra Ceas. Le-ar putea suna și desktopul, dacă centrul vrea;
   - deocamdată alarma nu face zgomot: placa de sunet nu are încă driver (coada #22).
 - **Instalat pe TUF:** nimic nou.
-
-**Urmează:** coada #21, vizualizatorul PDF: întâi planul (`docs/plans/P6-TUF-23.md`), pe care îl pun aici pentru citire.
 
 ## Gata — coada #19: terminalul cu tab-uri și istoric GATA (`wip/tuf-terminal2`, commit `8017e4c`)
 Plan: `docs/plans/P6-TUF-21.md`. Ramura e pornită din `wip/tuf-editor2`, deci conține tot lanțul: ajunge unirea ei.
