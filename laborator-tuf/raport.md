@@ -1,8 +1,30 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 16:34 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 16:41 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #46: teme de culoare (întunecat / luminos, fără roz) și mărimea textului, GATA (`wip/tuf-teme` commit `ac2390e`, din `wip/tuf-monitor-24h`; plan `P6-TUF-48.md`)
+## Acum — coada #47: diacriticele românești (ă â î ș ț) în toate aplicațiile, testate, GATA (`wip/tuf-diacritice` commit `b29b8f3`, din `wip/tuf-teme`; plan `P6-TUF-49.md`)
+
+- **Ce exista deja:**
+  - tastatura românească, pe PS/2 și pe USB;
+  - literele cu diacritice în font;
+  - aplicațiile de scris le primeau deja: editorul, notițele, terminalul, Kronos, ceasul și jurnalele.
+- **Ce am reparat:**
+  - **Lansatorul, Setările și Ajutorul** primeau în căutare doar litere fără diacritice. Acum primesc orice literă, iar căutarea găsește la fel cu sau fără diacritice: „setări” e totuna cu „setari”, iar formele vechi cu sedilă (ş ţ) sunt tratate la fel.
+  - **Magazinul:** căutarea primește diacritice.
+  - **Prima pornire:** numele poate avea diacritice, de exemplu „Ștefan”.
+  - **Desktopul:** o literă ca „ș”, tastată direct pe desktop, deschide lansatorul cu ea.
+  - **Fișiere:** la redenumire, tastele săgeți nu mai apar ca semne ciudate în nume.
+  - **Căutarea în fișiere** folosește aceeași regulă comună.
+- **Rămas intenționat fără diacritice:** parola seifului. La deblocare tastatura poate fi pe alt aranjament și parola n-ar mai merge. Scrie asta și în `ajutor taste`.
+- **Teste QEMU:**
+  - `diacritice` (nou): lansatorul găsește Setări din „setări”; Setările găsesc Tema din „temă”; Ajutorul găsește pagini din „tastatură”; „ș” pe desktop deschide lansatorul.
+  - În același test, editorul salvează `/disk/însemnări.txt` cu textul „Știință și țară în ăst an: Ă Â Î Ș Ț”. Textul e citit înapoi identic, iar numele cu diacritice apare corect pe disc. Captura e `tests/screens/diacritice.png`.
+  - Trec neschimbate `lansator`, `setari`, `ajutor`, `editor`, `prima-pornire`, `cauta`, `files-usb`, `magazin`, `desktop` și `teme`.
+- **Nimic instalat** pe TUF pentru sarcina asta.
+
+**Urmează:** coada #48 — ajutor contextual: F1 în orice aplicație deschide pagina ei din manual.
+
+## Gata — coada #46: teme de culoare (întunecat / luminos, fără roz) și mărimea textului, GATA (`wip/tuf-teme` commit `ac2390e`, din `wip/tuf-monitor-24h`; plan `P6-TUF-48.md`)
 
 - **Unde se alege:** în Setări e un panou nou, „Aspect”, cu două rânduri. Se găsește și dacă scrii „tema” sau „litere” în căutarea setărilor.
   - **Tema:** întunecată, adică albastrul închis de până acum, sau luminoasă, adică gri-albastru deschis. Nicăieri nu e roz.
