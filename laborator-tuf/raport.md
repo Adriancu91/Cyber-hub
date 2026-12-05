@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 16:41 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 16:48 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #47: diacriticele românești (ă â î ș ț) în toate aplicațiile, testate, GATA (`wip/tuf-diacritice` commit `b29b8f3`, din `wip/tuf-teme`; plan `P6-TUF-49.md`)
+## Acum — coada #48: ajutor contextual: F1 în orice aplicație deschide pagina ei din manual, GATA (`wip/tuf-f1` commit `78e8b93`, din `wip/tuf-diacritice`; plan `P6-TUF-50.md`)
+
+- **Cum merge:** apeși F1 în orice fereastră și se deschide Ajutorul direct la pagina programului din față.
+  - F1 peste editor arată pagina editorului, peste Setări pagina Setărilor. Dacă e deschis doar desktopul, arată pagina desktopului.
+  - Programul din față rămâne deschis și nu primește tasta F1.
+  - Un program fără pagină în manual primește pagina Ajutorului, cu mesajul „nu există o pagină pentru …”.
+  - Merge pe tastatura laptopului și pe o tastatură USB.
+  - În consola text, fără desktop, F1 nu face nimic.
+- **Din terminal:** `ajutor pentru <program>` face același lucru.
+- **Ajutor:** F1 e scris în paginile „Taste” și „Ajutorul”. Titlul paginii Aspect de la #46 l-am scurtat la „Tema și mărimea textului”, pentru că ieșea din listă.
+- **Teste QEMU:**
+  - `f1` (nou): F1 peste editor, peste Setări și cu doar desktopul deschis; apoi un program necunoscut. Captura `tests/screens/f1.png` arată Ajutorul deschis peste editor, la pagina editorului.
+  - Trec neschimbate `ajutor` (captura actualizată pentru titlul nou), `editor`, `setari`, `desktop`, `terminal`, `keyboard`, `usb-kbd`, `keyboard-ro`, `keyboard-ro-usb`, `teme` și `diacritice`.
+- **Lanțul ramurilor de azi:** `wip/tuf-monitor-24h` → `wip/tuf-teme` (#46) → `wip/tuf-diacritice` (#47) → `wip/tuf-f1` (#48). Fiecare pleacă din cea de dinainte, deci ultima le conține pe toate trei.
+- **Nimic instalat** pe TUF pentru sarcina asta.
+
+**Urmează:** în coadă, #49 (browserul simplu) cere întâi un plan. Iau #50, vizualizatorul de tabele CSV, iar planul pentru #49 îl scriu separat.
+
+## Gata — coada #47: diacriticele românești (ă â î ș ț) în toate aplicațiile, testate, GATA (`wip/tuf-diacritice` commit `b29b8f3`, din `wip/tuf-teme`; plan `P6-TUF-49.md`)
 
 - **Ce exista deja:**
   - tastatura românească, pe PS/2 și pe USB;
