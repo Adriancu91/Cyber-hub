@@ -1,14 +1,15 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-05 10:37 (ceasul OS-ului) · tura 5 · fara abateri noi
+**Actualizat:** 2026-12-05 10:40 (ceasul OS-ului) · tura 6 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-05 10:29; urmatorul la abatere sau la ~10 min)
-Calculatorul tocmai a pornit (de 3,5 secunde) și nu rulează nicio lucrare; în /usb/lucrari nu e nicio fișă.
-Nu există cifre de antrenare (pași, viteză, pierderi) și nici temperatură în date.
-Memorie: liberă ~130,7 GB, folosită ~35 MB. Pornirea a durat 2,9 secunde.
-Discuri: SSD-ul de 512 GB și stick-ul USB sunt găsite, iar stick-ul permite scriere. Mouse-ul și tastatura funcționează.
-Rețeaua merge la 100 Mb/s, cu adresa 192.168.0.151.
-Abateri: nicio eroare. Placa de rețea a semnalat „LAN_INIT_DONE nu a venit”, deși legătura a pornit. Pașii ei de pornire au fost testați doar pe model, nu pe calculator. Cititorul de carduri e gol, ceea ce e normal.
+## Rezumatul lui Claude (2026-12-05 10:40, acum)
+**Pornit de aproximativ 10 minute și 45 de secunde.** Nicio lucrare nu rulează și nu există fișe de lucru în /usb/lucrari, deci nu există pași, viteză sau pierderi de raportat. Temperatura nu apare în date.
+
+**Memorie:** liberă aproximativ 127 GB, folosită aproximativ 990 MB. Heap-ul este ocupat aproape complet: 622146 din 641124 KiB, adică circa 97%.
+
+**Rețea:** placa Intel I219-LM este conectată la 100 Mb/s, cu adresa 192.168.0.151. Au fost trimise 489 de pachete și primite 830.
+
+**Jurnal:** nu există rânduri noi, deci nici erori sau avertismente noi.
 
 ## Abateri noi
 - niciuna
@@ -16,7 +17,7 @@ Abateri: nicio eroare. Placa de rețea a semnalat „LAN_INIT_DONE nu a venit”
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 521.70 s
+pornit de 644.71 s
 $ mem
 memorie: libera 129772 MiB, folosita 1014592 KiB (heap 622146 / 641124 KiB)
 $ lucrare stare
@@ -24,9 +25,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 421, primite 706
+  pachete trimise 489, primite 830
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x11e5000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 00000002, RDT 00000001, TDH 00000005, TDT 00000005 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 011e5000, RDBAH 00000000, RDH 0000001e, RDT 0000001d, TDH 00000009, TDT 00000009 (pasii de pornire: log e1000)
   IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
 ```
 
