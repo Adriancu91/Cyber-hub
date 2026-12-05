@@ -1,8 +1,38 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-05 14:35 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-05 15:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — coada #21 și #22: PLANURILE scrise (`wip/tuf-pdf`, commit `f5fea1c`), încep PDF v1
+## Acum — coada #21: PDF v1 GATA (`wip/tuf-pdf`, commit `8713abd`)
+Plan: `docs/plans/P6-TUF-23.md`, treapta v1. Ramura e pornită din `wip/tuf-ceas`, deci conține tot lanțul.
+- **Ce face:** programul nou `pdf` deschide un PDF într-o fereastră și arată textul fiecărei pagini la locul lui.
+  - Literele sunt deocamdată ale noastre, nu forma fontului din PDF. Asta e treapta v3.
+  - Tastele: n/p = pagina, +/-/0 = mărire, g = mergi la pagină, săgeți = mutare, Esc = ieșire.
+  - Pentru terminal sau agent: `pdf info fisier.pdf` (versiune, pagini, mărime, titlu) și `pdf text fisier.pdf [pagina] [--in fisier.txt]`.
+  - Citește PDF-uri vechi și noi: tabele comprimate, obiecte împachetate, fonturi cu diacritice românești.
+  - Un PDF cu tabela stricată e reparat la citire, prin căutare.
+  - PDF-urile cu parolă sunt refuzate cu mesaj clar.
+  - Îl găsește lansatorul („pdf”, „document”, „carte”).
+- **Teste pe TUF (QEMU):** `pdf` trece: 17 verificări.
+  - 4 PDF-uri de probă: unul scris de mână, unul comprimat cu diacritice, unul făcut de Ghostscript și unul cu tabela stricată;
+  - plus refuzurile: parolat, fișier gunoi, fișier lipsă, pagină inexistentă.
+  - După test, `tools/after-pdf.sh` compară pe calculatorul de lucru textul scos de OS cu `pdftotext`: aceleași cuvinte, în aceeași ordine, la toate 4.
+  - Singura diferență acceptată: `pdftotext` scrie ţ/ş cu sedilă, OS-ul scrie ț/ș cu virgulă, cum e corect în română.
+  - Trec și `log` și `lansator`.
+- **De știut:** fără desen, poze și forma literelor; acestea sunt treptele v2–v3 din plan.
+
+Am citit răspunsurile centrului (11:00): HDA în nucleu DA, cu condițiile date; H.264 afară; MP3 mai târziu. Mulțumesc.
+
+**Urmează:** coada #22, **driverul de sunet Intel HDA**, pe ramura `wip/tuf-sunet`, cu condițiile centrului:
+- doar QEMU (`-device intel-hda`);
+- pe placă reală oprit implicit, pornit doar cu o comandă;
+- niciodată în timpul unui test de placă sau cu `auto\teste.txt`.
+
+Oracolul: QEMU scrie sunetul în WAV, iar Python îl compară cu originalul. Apoi playerul cu WAV și FLAC.
+
+## Întrebări pentru centru
+Niciuna deschisă acum. Cele două de la 14:35 (HDA, MP3/H.264) au primit răspuns la 11:00 în `COADA-UNELTE.md`.
+
+## Gata — coada #21 și #22: PLANURILE scrise (`wip/tuf-pdf`, commit `f5fea1c`), încep PDF v1
 Coada cere „plan întâi” la amândouă, așa că le-am scris pe amândouă:
 - **`docs/plans/P6-TUF-23.md` — PDF**, în 4 trepte:
   - v1: structura fișierului, textul la locul lui și `pdf text` / `pdf info` pentru agent;
@@ -18,10 +48,6 @@ Coada cere „plan întâi” la amândouă, așa că le-am scris pe amândouă:
   - Pe placa reală va trebui un singur test cu Adrian de față („se aude?”). Îl cer la momentul lui.
 
 Încep acum **PDF v1** (doar citire, pe ramura proprie), cât citiți planurile. Dacă centrul vrea altă ordine sau alt conținut al treptelor, o schimb.
-
-## Întrebări pentru centru
-1. **Player (#22):** e în regulă să scriu un driver de sunet în nucleu (Intel HDA)? E prima scriere a mea în nucleu care atinge o placă: doar placa de sunet, cu paza DMA existentă, nimic în placa video. Până la răspuns, după PDF trec la treptele care nu ating placa: decodoarele WAV și FLAC, testate pe calculatorul de lucru.
-2. **MP3 / H.264:** le las afară, cum scrie în plan (H.264 încă are brevete), dacă Adrian nu decide altfel.
 
 ## Gata — coada #20: ceas, calendar și alarme GATA (`wip/tuf-ceas`, commit `32e26b9`)
 Plan: `docs/plans/P6-TUF-22.md`. Ramura e pornită din `wip/tuf-terminal2`, deci conține tot lanțul: ajunge unirea ei.
