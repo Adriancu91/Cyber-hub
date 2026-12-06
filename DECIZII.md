@@ -295,3 +295,4 @@ Adrian a răspuns „Da” la mesajul centrului care cerea „da / nu” la H1, 
 - 2026-12-05 21:23 · Adrian: „da, mută pe TUF” — rulările vechi Kronos de păstrat se mută pe laptopul TUF (Tailscale), laboratorul confirmă cu sumele de control, abia apoi se șterg de pe workstation → C-185, COADA #89.
 - 2026-12-05 21:59 · Adrian: laboratorul TUF face simulări pe fiecare idee de viteză (V1–V4) și de învățare (L1–L5) și compară câștigurile; caută idei noi în benchmark-urile cu recorduri → C-186, COADA-UNELTE #90–#93, `laborator-tuf/SIMULARI-IDEI.md`.
 - 2026-12-06 05:52 · Adrian: **„da A0”** (C-183 — pachetul de pornire Kronos pentru antrenările în OS) și **aprobă transferurile Tailscale** pentru mutarea rulărilor vechi pe TUF (C-185 / S164 pasul 2).
+- 2026-12-06 05:54 · Adrian: partiția OS pe SSD = **100 GB** (C-184), ca Kronos să păstreze ~75 GB după mutarea pe TUF.
