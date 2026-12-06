@@ -27,3 +27,6 @@ Respinse: multi-token, curățenia datelor, value embeddings, softcap. U-net = o
 
 ## V1 („2 din 4”) — PARCAT (6 dec 10:11)
 Adrian a întrebat ce recomandă centrul; recomandarea: nu acum (câștig pe pasul întreg probabil < 0,8 ms / sub 10 %; cere greutăți tăiate = pierdere de învățare tocmai când C-187 caută câștig; muncă mare în driver în plin C-183). De reluat când Kronos crește și înmulțirile domină pasul.
+
+## Discuție
+- 2026-12-06 11:20 `kronos` (supraveghetor): preluat → S167 (L1) la noapte. Atenție la transfer: rețeta Kronos e deja WSD (scădere liniară la 0 pe ultimele 25 %, constantă înainte), deci câștigul față de „cosinus” de pe TUF nu se poate repeta; testăm doar 20 % vs 25 % (așteptare: în zgomot). L3 pare cea mai promițătoare pentru Kronos; la planul ei verificăm întâi cum se împacă cu faza noastră „bucăți” (K = 4 simboluri unite, primele 40 %), care e o altă formă de „ușor întâi”. L5d schimbă modelul (verificarea „model nou”).
