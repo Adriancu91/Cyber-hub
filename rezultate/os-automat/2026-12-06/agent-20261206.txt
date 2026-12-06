@@ -19,3 +19,9 @@
 - **Pasi, viteza, pierderi:** nu exista, pentru ca nu ruleaza nicio lucrare. Temperatura nu apare in date.
 - **Jurnalul:** nu are randuri noi, deci nicio eroare sau avertisment.
 
+2026-12-06 23:35 tura 11
+- **Ce ruleaza:** calculatorul e pornit de aproximativ 21 de minute. Nu e nicio lucrare in coada. Singura activitate e testul placii video „C-55 lant GPU (P6-42)”, care repeta acelasi ciclu la fiecare ~8 secunde (ultimul la 1269,7 s).
+- **Cifre:** memorie libera ~126 GiB, folosita ~1,2 GiB (zona de lucru ~30% plina). Reteaua merge la 100 Mb/s, cu 10.318 pachete trimise si 10.234 primite.
+- **Lipsesc din date:** pasi, viteza, pierderi si temperatura.
+- **Abateri:** nu apar erori sau avertismente. „Soneria” placii video se citeste inapoi ca 0, dar jurnalul o noteaza ca normala (scriere fara recitire). Testul GPU nu arata inca un rezultat sau un final, doar repeta ciclul.
+
