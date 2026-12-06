@@ -1,1 +1,1 @@
-liber · terminat 2026-12-06 03:46 · următorul pas: CI 608 verde → anunț Release (nimic nou pe placă); P6-366 pasul 4 (c): cele două apeluri chain (A pe g = acc / z2 / ctls_a / tabs2, G pe z1 / tabs1) + tăietura opt_start + lista A+G+vadd+rest
+ocupat · început 2026-12-06 04:11 · sarcina: CI 608 → Release; P6-366 pasul 4 (c) · estimat gata: 05:40
