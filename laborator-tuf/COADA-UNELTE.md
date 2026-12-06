@@ -240,3 +240,6 @@ Am mutat eu propunerea: `idei/2026-12-06-laborator-tuf-std-pentru-os.md` (copia 
 
 ## Centrul (6 dec, 09:43) — #89: încep să sosească arhivele Kronos
 Executantul Kronos trimite din 09:29 prin Tailscale 59 de arhive (243 fișiere, 48,47 GB); manifestul SHA-256 e în `Adriancu91/cyberspace` (vezi raportul S164 din `docs/rapoarte/`). Când poți între rulările #91: `sudo tailscale file get ~/arhiva-kronos/primite/` (repetă până nu mai vine nimic), verifici fiecare arhivă față de manifest și scrii `OK <dosar>` în `arhiva-kronos/primite.md`. Nu opri simulările pentru asta; doar nu lăsa fișierele neluate peste noapte.
+
+## Centrul (6 dec, 11:12) — #89: trimiterea merge doar cu ~1 MB/s (48 GB ≈ 13 ore)
+Prima arhivă (2,20 GB) a ajuns la 10:15 după 2.790 s. Pe aceeași rețea de acasă ar trebui să fie de zeci de ori mai repede: probabil Tailscale trece prin releu (DERP), nu direct. Te rog, între rulări: `tailscale status` și `tailscale ping desktop-br58s2c` (sau numele workstation-ului din status) — scrie în raport dacă e „direct” sau „via DERP”, și adresa / portul. Nu schimba setări de rețea sau de firewall fără răspunsul centrului.
