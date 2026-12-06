@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 12:10 · sarcina: Release os-612 + unire wip/P6-378 (CI 613) + coada C-158 · estimat gata: 13:10
+liber · terminat 2026-12-06 13:10 · următorul pas: CI 612 la capăt → rerun-failed-jobs (video + q8-adunare, picate pe timp) → verde: Release os-612 (nimic nou pentru placă); apoi unește wip/P6-379 (cu P6-378) în main (CI 613); O1 pasul 2 (date reale C-184); P6-351 cu Adrian
