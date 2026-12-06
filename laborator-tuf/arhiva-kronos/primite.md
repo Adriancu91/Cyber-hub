@@ -13,3 +13,4 @@ Spațiu liber pe TUF: **833 GB liberi** din 937 GB (`df -h ~`, 5 dec), deci pest
 - OK w2_mare_24zcc 5 2.20
 - OK w2_mare_24zcf 5 2.20
 - OK w2_mare_24zcf_b 5 2.20
+- OK w2_mare_24zcg 5 2.20
