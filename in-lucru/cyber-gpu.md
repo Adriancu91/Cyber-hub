@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 03:11 · sarcina: C-183 G2 — CI 6f25d0a, apoi arena rezidentă pe bucăți · estimat gata: 05:30
+liber · terminat 2026-12-06 03:45 · următorul pas: CI-ul lui e46ed0a/d5e7b31/ffc3b85; comparațiile de pe placă dacă apar; altfel C-183 G2 ultimul pas: lanțul --pas-q8 pe bucăți (xent_k pe f16, 8 biți; predicții întâi)
