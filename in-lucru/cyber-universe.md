@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 02:41 · sarcina: CI 607 → anunț Release; unirea wip/P6-366 + wip/unire-tuf-7 în main (CI 608); P6-366 pasul 4 · estimat gata: 03:50
+liber · terminat 2026-12-06 03:46 · următorul pas: CI 608 verde → anunț Release (nimic nou pe placă); P6-366 pasul 4 (c): cele două apeluri chain (A pe g = acc / z2 / ctls_a / tabs2, G pe z1 / tabs1) + tăietura opt_start + lista A+G+vadd+rest
