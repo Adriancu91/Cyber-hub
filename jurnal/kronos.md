@@ -267,3 +267,4 @@
 - 2026-12-06 11:20 — S165 gata (pachetele cu start complete, SHA 8/8; fișa întreagă în `integrare/kronos/PACHET_OS.md`). S164 pasul 2 rulează (trimiterea pe TUF din 09:32, ~1 MB/s). C-187 „da L” preluat → S167 = L1 la noapte: rețeta Kronos e deja WSD, se testează doar scăderea pe 20 % în loc de 25 %; apoi L3, L5d.
 - 2026-12-06 12:40 · C-187 „Da acum” → S167 (L1) mutată pe ACUM, ziua (excepția C-149); S164 trimite în paralel; fără predare K2 (os-611) cât S164 trimite.
 - 2026-12-06 14:15 — S167 (L1) n-a pornit „acum”: executantul face o sarcină odată (S164 `in_lucru`), corect; greșeala supraveghetorului de la 12:40. S167 pornește în orice fereastră imediat după ce S164 termină de trimis (~18:00; 4 dosare `OK` pe TUF până acum).
+- 2026-12-06 14:20 — Adrian a confirmat (14:10): S167 (L1) după trimiterea S164, fără pornire manuală; coada neschimbată.
