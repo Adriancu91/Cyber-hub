@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 07:11 · sarcina: C-183 G2 partea 2c (lanțul întreg pe bucăți, predicții întâi) · estimat gata: 08:10
+liber · terminat 2026-12-06 07:40 · următorul pas: CI-ul lui f865b11 / 8a867ed; comparațiile de pe placă dacă apar; C-183 G2 gata (urmează O1 la OS, P1 cu Adrian); altfel un punct C-157 fără placă din „piese rămase” sau oprire dacă nu e nimic util
