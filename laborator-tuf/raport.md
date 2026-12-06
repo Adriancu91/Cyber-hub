@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 09:53 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 09:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #92 gata: viteza V1–V4 pe placa TUF (6 dec)
+## Acum — #91, partea a doua: ideile din recordurile 2026 (6 dec)
+
+- **De ce:** #91 cere și ideile din recordurile 2026. Au rulat întâi doar L1–L5.
+- **Ce rulează acum** (14 rulări, ~6–7 ore cu paza termică):
+  - R1 aliniere pe documente;
+  - R2 fereastră care crește;
+  - R3 lot care crește;
+  - R4 smear;
+  - R5 poarta de atenție;
+  - R6 fără primul MLP;
+  - N1 perechi de octeți (de la #93).
+- **Predicțiile** sunt scrise înainte, în `rezultate-simulari.md`.
+- **Bancul:** opțiunile noi sunt oprite implicit. Martorul dă exact același rezultat ca înainte (verificat).
+- **#89:** primirea rulează. Încă n-a sosit nicio arhivă.
+
+## Gata — #92 gata: viteza V1–V4 pe placa TUF (6 dec)
 
 Tabelul e în `rezultate-simulari.md` („Rezultate viteză”), datele brute în `simulari/viteza-92.jsonl`.
 

@@ -72,9 +72,15 @@ class HeatGuard:
 
 # ---------------------------------------------------------------- model
 class Block(nn.Module):
-    def __init__(self, d, heads, qknorm):
+    def __init__(self, d, heads, qknorm, attn_gate=False, mlp=True):
         super().__init__()
         self.heads = heads
+        self.mlp = mlp
+        self.attn_gate = attn_gate
+        if attn_gate:  # one sigmoid gate per head, fed by the first 12 numbers of the residual stream
+            self.gate = nn.Linear(12, heads)
+            nn.init.zeros_(self.gate.weight)
+            nn.init.constant_(self.gate.bias, 3.0)  # starts open (~0.95)
         self.ln1 = nn.RMSNorm(d)
         self.qkv = nn.Linear(d, 3 * d, bias=False)
         self.proj = nn.Linear(d, d, bias=False)
@@ -88,7 +94,7 @@ class Block(nn.Module):
         nn.init.zeros_(self.proj.weight)
         nn.init.zeros_(self.down.weight)
 
-    def forward(self, x, ve=None):
+    def forward(self, x, ve=None, mask=None):
         b, t, d = x.shape
         q, k, v = self.qkv(self.ln1(x)).split(d, dim=2)
         if ve is not None:  # value embeddings: a second token embedding mixed into v
@@ -96,9 +102,15 @@ class Block(nn.Module):
         q, k, v = (z.view(b, t, self.heads, d // self.heads).transpose(1, 2) for z in (q, k, v))
         if self.qknorm:
             q, k = self.qn(q), self.kn(k)
-        y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        if mask is None:
+            y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        else:
+            y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)
+        if self.attn_gate:
+            y = y * torch.sigmoid(self.gate(x[..., :12])).transpose(1, 2).unsqueeze(-1)
         x = x + self.proj(y.transpose(1, 2).reshape(b, t, d))
-        x = x + self.down(F.gelu(self.up(self.ln2(x))))
+        if self.mlp:
+            x = x + self.down(F.gelu(self.up(self.ln2(x))))
         return x
 
 
@@ -109,7 +121,17 @@ class GPT(nn.Module):
         self.a = a
         self.emb = nn.Embedding(256, d)
         self.pos = nn.Embedding(a.seq, d)
-        self.blocks = nn.ModuleList(Block(d, a.heads, a.qknorm) for _ in range(a.layers))
+        self.blocks = nn.ModuleList(
+            Block(d, a.heads, a.qknorm, getattr(a, "attn_gate", False), not (i == 0 and getattr(a, "no_first_mlp", False)))
+            for i in range(a.layers)
+        )
+        if getattr(a, "smear", False):  # mix a little of the previous byte's embedding in, through a learned gate
+            self.smear = nn.Linear(12, 1)
+            nn.init.zeros_(self.smear.weight)
+            nn.init.constant_(self.smear.bias, -3.0)  # starts at ~0.05
+        if getattr(a, "bigram", 0):  # a second table for the pair (previous byte, this byte), hashed into `bigram` rows
+            self.bg = nn.Embedding(a.bigram, d)
+            nn.init.normal_(self.bg.weight, std=0.02)
         self.ln = nn.RMSNorm(d)
         self.heads_out = nn.ModuleList(nn.Linear(d, 256, bias=False) for _ in range(a.mtp))
         if a.value_embed:
@@ -117,9 +139,20 @@ class GPT(nn.Module):
         if a.unet:  # skip links: layer i's output goes into layer L-1-i
             self.skip_w = nn.Parameter(torch.ones(a.layers // 2))
 
-    def forward(self, idx, targets, heads=None):
+    def forward(self, idx, targets, heads=None, window=None):
         b, t = idx.shape
-        x = self.emb(idx) + self.pos(torch.arange(t, device=idx.device))
+        x = self.emb(idx)
+        if getattr(self.a, "bigram", 0):
+            prev = torch.cat([torch.zeros_like(idx[:, :1]), idx[:, :-1]], dim=1)
+            x = x + self.bg((prev * 257 + idx) % self.a.bigram)
+        if getattr(self.a, "smear", False):
+            g = torch.sigmoid(self.smear(x[:, 1:, :12]))
+            x = torch.cat([x[:, :1], x[:, 1:] + g * x[:, :-1]], dim=1)
+        x = x + self.pos(torch.arange(t, device=idx.device))
+        mask = None
+        if window is not None and window < t:  # sliding window: each byte sees only the last `window` bytes
+            i = torch.arange(t, device=idx.device)
+            mask = (i[None, :] <= i[:, None]) & (i[:, None] - i[None, :] < window)
         ve = self.ve(idx) if self.a.value_embed else None
         saved = []
         half = len(self.blocks) // 2
@@ -127,7 +160,7 @@ class GPT(nn.Module):
             if self.a.unet and i >= len(self.blocks) - half:
                 x = x + self.skip_w[len(self.blocks) - 1 - i] * saved.pop()
             # value embeddings only in the first and last layers, as in the speedrun records
-            x = blk(x, ve if (ve is not None and (i == 0 or i == len(self.blocks) - 1)) else None)
+            x = blk(x, ve if (ve is not None and (i == 0 or i == len(self.blocks) - 1)) else None, mask)
             if self.a.unet and i < half:
                 saved.append(x)
         x = self.ln(x)
@@ -150,15 +183,22 @@ class Data:
         self.allowed = None
         if a.dedupe:
             self.allowed = dedupe_ranges(self.train)
+        self.doc_starts = None
+        if getattr(a, "doc_align", False):  # windows start where a document starts
+            st = np.load(DATA / "docs-train.npy")[:-1]
+            self.doc_starts = st[st < len(self.train) - 2 * a.seq]
 
-    def batch(self, seq):
+    def batch(self, seq, bs=None):
         a = self.a
         extra = a.mtp
-        if self.allowed is None:
-            ix = self.rng.integers(0, len(self.train) - seq - extra - 1, a.batch)
+        bs = bs or a.batch
+        if self.doc_starts is not None:
+            ix = self.rng.choice(self.doc_starts, bs)
+        elif self.allowed is None:
+            ix = self.rng.integers(0, len(self.train) - seq - extra - 1, bs)
         else:
             starts, ends, w = self.allowed
-            doc = self.rng.choice(len(starts), a.batch, p=w)
+            doc = self.rng.choice(len(starts), bs, p=w)
             ix = [self.rng.integers(starts[k], max(starts[k] + 1, ends[k] - seq - extra - 1)) for k in doc]
         chunk = np.stack([self.train[i : i + seq + extra] for i in ix]).astype(np.int64)
         x = torch.from_numpy(chunk[:, :seq])
@@ -211,6 +251,22 @@ def lr_at(a, step):
     return a.lr * (floor + (1 - floor) * 0.5 * (1 + math.cos(math.pi * p)))
 
 
+def batch_at(a, step):
+    """Batch size schedule: 16 -> 32 -> 48 windows over the thirds of the run (same bytes in total as 32 throughout)."""
+    if not getattr(a, "batch_sched", False):
+        return a.batch
+    p = step / a.steps
+    return a.batch // 2 if p < 1 / 3 else a.batch if p < 2 / 3 else a.batch * 3 // 2
+
+
+def window_at(a, step):
+    """Attention window that grows: 128 -> 256 -> the whole 512 over the thirds of the run."""
+    if not getattr(a, "window_grow", False):
+        return None
+    p = step / a.steps
+    return a.seq // 4 if p < 1 / 3 else a.seq // 2 if p < 2 / 3 else None
+
+
 def seq_at(a, step):
     if not a.curriculum:
         return a.seq
@@ -255,6 +311,13 @@ def main():
     p.add_argument("--unet", action="store_true")
     p.add_argument("--softcap", type=float, default=0.0)
     p.add_argument("--qknorm", action="store_true")
+    p.add_argument("--doc-align", action="store_true", help="R: windows start at a document start")
+    p.add_argument("--window-grow", action="store_true", help="R: attention window 128 -> 256 -> 512")
+    p.add_argument("--batch-sched", action="store_true", help="R: batch 16 -> 32 -> 48")
+    p.add_argument("--smear", action="store_true", help="R: a gated bit of the previous byte's embedding")
+    p.add_argument("--attn-gate", action="store_true", help="R: a sigmoid gate per attention head")
+    p.add_argument("--no-first-mlp", action="store_true", help="R: layer 0 has no MLP")
+    p.add_argument("--bigram", type=int, default=0, help="#93: hashed table for byte pairs, this many rows")
     p.add_argument("--compile", action="store_true")
     a = p.parse_args()
 
@@ -280,10 +343,10 @@ def main():
         seq = seq_at(a, step)
         mult = a.seq // seq  # same bytes per step when the window is shorter
         opt.zero_grad(set_to_none=True)
-        xs, ys = zip(*(data.batch(seq) for _ in range(mult)))
+        xs, ys = zip(*(data.batch(seq, batch_at(a, step)) for _ in range(mult)))
         x, y = torch.cat(xs), torch.cat(ys)
         with torch.autocast("cuda", dtype=torch.bfloat16):
-            losses = fwd(x, y)
+            losses = fwd(x, y, window=window_at(a, step))
             loss = losses[0] + a.mtp_w * sum(losses[1:]) / max(1, len(losses) - 1)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)

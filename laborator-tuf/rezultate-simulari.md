@@ -38,6 +38,19 @@ Toate se măsoară pe placa TUF (RTX 3060 Laptop, 30 SM, **3 MB L2**, nu 4 MB ca
 | V3 un singur program | Un nucleu persistent adevărat e CUDA scris de mână (săptămâni). Se măsoară pasul intermediar: lipirea operațiilor cu `torch.compile` (implicit și `max-autotune`) | 1,1–1,3× implicit; 1,15–1,4× cu `max-autotune`. Lipirea a mai fost încercată în proiect, deci aici e doar confirmare pe TUF |
 | V4 date fierbinți în L2 | O matrice de 2 MB folosită des, cu 128 MB de alte date trecând prin cache; „persistență L2” activată din CUDA | 1,0–1,1×. L2 e mic (3 MB), deci câștigul e mic |
 
+## Predicții pentru ideile din recordurile 2026 (#91, partea a doua), scrise ÎNAINTE de rulări (6 dec)
+Același banc, același martor (1,2439), 2 semințe fiecare. Diferența e față de martor; negativ = mai bine.
+
+| Idee | Cum e făcută aici | Predicție |
+|---|---|---|
+| R1 aliniere pe documente | Fiecare fereastră începe la începutul unui document | 0 … +0,02. Validarea are ferestre luate oriunde, deci antrenarea vede mai rar mijlocul documentelor |
+| R2 fereastră de atenție care crește | 128 → 256 → 512 de octeți, pe treimi | 0 … +0,01 la același număr de pași. Câștigul ar fi în timp, nu în bpb |
+| R3 lot care crește | 16 → 32 → 48 de ferestre pe treimi (același total de octeți) | −0,01 … +0,01 |
+| R4 „smear” | O parte din codificarea octetului anterior, cu poartă învățată (pornește de la ~0,05) | −0,005 … −0,02 |
+| R5 poarta de atenție | Poartă sigmoid pe fiecare cap, din primele 12 numere ale fluxului | −0,005 … 0 |
+| R6 fără primul MLP | Stratul 0 fără MLP | +0,005 … +0,02 (mai puțin calcul, la același număr de pași) |
+| N1 perechi de octeți (#93) | Un tabel în plus pentru perechea (octetul anterior, octetul curent), 8 192 de rânduri (+4,2 M parametri) | −0,02 … −0,05. Pe octeți, perechea poartă multă informație |
+
 ## Rezultate (se completează după rulări)
 Rulări: 3 000 de pași, 2 semințe fiecare. Diferența e media celor două semințe față de media martorului, **1,2439** bpb (1,2548 / 1,2330).
 
