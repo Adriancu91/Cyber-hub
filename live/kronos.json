@@ -2,12 +2,12 @@
  "sarcina": "S167",
  "rulare": "S167_L1_r20",
  "stare": "ANTRENARE",
- "minut": 31.0,
+ "minut": 32.0,
  "minute_total": 38.0,
- "pas": 11215,
- "pierdere": 2.3531,
+ "pas": 11400,
+ "pierdere": 2.3193,
  "memorie_mb": 6061,
- "temperatura_c": 63,
+ "temperatura_c": 64,
  "sfarsit_estimat": "22:47",
- "actualizat": "2026-12-06 22:40:35"
+ "actualizat": "2026-12-06 22:41:37"
 }
