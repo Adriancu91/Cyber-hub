@@ -1,1 +1,1 @@
-liber · terminat 2026-12-06 16:55 · următorul pas: CI 613 terminat → rerun-failed-jobs (teste-4 prezentare) → verde → Release os-613 (C-184 pregateste-disc ≥ 90 GiB); apoi wip/P6-384 (antrenare kronos-date) în main → CI 614; P6-351 cu Adrian
+ocupat · început 2026-12-06 17:11 · sarcina: CI 613 (re-rulare prezentare) → os-613; unire wip/P6-384 · estimat gata: 18:10
