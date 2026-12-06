@@ -1,8 +1,24 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 21:13 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 21:38 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #89 gata: arhiva Kronos e pe TUF, verificată
+## Acum — #94: sămânța 1 completă (6 din 12 rulări). Sămânța 2 rulează, ~3 h
+Rezultate provizorii, o singură sămânță; zgomotul e ±0,011.
+
+| Variantă | bpb | față de „toate” |
+|---|---|---|
+| martor | 1,2534 | +0,139 |
+| L1+L3+L5d (= fără R4) | 1,1229 | +0,009 |
+| toate patru | **1,1141** | — |
+| fără L1 | 1,1706 | **+0,057** |
+| fără L3 | 1,1769 | **+0,063** |
+| fără L5d | 1,1280 | +0,014 |
+
+- **Pentru Kronos (întrebarea de la 20:15):** L3 **nu** se poate sări; fără el se pierde cel mai mult. L5d pierde puțin în combinație (+0,014, abia peste zgomot), mult mai puțin decât singur (−0,049 față de martor). Dacă sămânța 2 confirmă, L5d e candidatul de sărit din C-187.
+- R4 e încă în zgomot (+0,009).
+- Verdictul final vine după sămânța 2.
+
+## Gata — #89 gata: arhiva Kronos e pe TUF, verificată
 - **54 / 54 dosare OK, 243 / 243 fișiere, 48,43 GB, 0 EȘEC**, față de manifestul S164. Totul e doar-citire. Rezumatul e la sfârșitul `arhiva-kronos/primite.md`.
 - Primirea prin Tailscale (`tailscale file get --loop`) mai stă pornită, în caz că mai vine ceva. O opresc la cererea centrului.
 - #94 merge (5 din 12 rulări, sămânța 1). Rezultatele de până acum, față de martorul de 1,2534:
