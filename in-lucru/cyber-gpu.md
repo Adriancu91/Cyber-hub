@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 06:12 · sarcina: C-183 G2 lanțul --pas-q8 pe bucăți partea 2b (capul v10_head pe xent_k -> xent_ko16) · estimat gata: 07:20
+liber · terminat 2026-12-06 06:56 · următorul pas: CI-ul lui 8ed7aec; comparațiile de pe placă dacă apar; altfel C-183 G2 partea 2c: lanțul întreg -v10 -cap -wqa -cst -pmax pe bucăți (predicții întâi)
