@@ -297,3 +297,4 @@ Adrian a răspuns „Da” la mesajul centrului care cerea „da / nu” la H1, 
 - 2026-12-06 05:52 · Adrian: **„da A0”** (C-183 — pachetul de pornire Kronos pentru antrenările în OS) și **aprobă transferurile Tailscale** pentru mutarea rulărilor vechi pe TUF (C-185 / S164 pasul 2).
 - 2026-12-06 05:54 · Adrian: partiția OS pe SSD = **100 GB** (C-184), ca Kronos să păstreze ~75 GB după mutarea pe TUF.
 - 2026-12-06 07:14 · Adrian: **„da init”** — S165 (C-183 A0): inițializarea greutăților de start Kronos pe placă (câteva secunde).
+- 2026-12-06 10:09 · Adrian: **„da L”** — ideile câștigătoare din simulările TUF (L1 WSD, L3 ferestre scurte întâi, L5d QK-norm) se încearcă pe Kronos, pe rând, cu pre-înregistrare și examenul neschimbat → C-187. V1 („2 din 4”) nu a fost cerut.
