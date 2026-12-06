@@ -433,3 +433,4 @@
 - 2026-12-06 13:15 — Sesiunea 404 (programată): **oprire scurtă** — nicio comandă nouă pentru Cyber-GPU, os-611 încă nerulat (S164 trimite, predarea K2 după); CI 9b09997 / 739a324 încă în coada GitHub, niciun roșu; niciun cod.
 - 2026-12-06 14:11 — Sesiunea 405 (programată): **oprire scurtă** — os-611 încă nerulat (S164 trimite pe TUF; Adrian: S167 după transfer); CI 9b09997 verde, 739a324 încă rulează (stable), niciun roșu; nicio comandă nouă; niciun cod.
 - 2026-12-06 15:11 — Sesiunea 406 (programată): **oprire scurtă** — os-611 încă nerulat (S164 trimite pe TUF); CI 739a324 și 9b09997 **verzi**, niciun roșu; nicio comandă nouă; niciun cod.
+- 2026-12-06 16:11 — Sesiunea 407 (programată): **oprire scurtă** — os-611 încă nerulat (Release publicat, așteaptă rularea pe placă); CI 739a324 / 9b09997 verzi; nicio comandă nouă; niciun cod.
