@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 05:12 · sarcina: C-183 G2 lanțul --pas-q8 pe bucăți partea 2a (planul pe bucăți rezident pe new_tiles3) · estimat gata: 06:10
+liber · terminat 2026-12-06 05:40 · următorul pas: CI-ul lui 4456640; comparațiile de pe placă dacă apar; altfel C-183 G2 lanțul --pas-q8 pe bucăți partea 2b: v10_head::plan pe xent_k + rescrierea xent_k -> xent_ko16 (predicții întâi)
