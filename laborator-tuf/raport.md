@@ -1,8 +1,19 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 21:38 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 01:11 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #94: sămânța 1 completă (6 din 12 rulări). Sămânța 2 rulează, ~3 h
+## Acum — #94 gata: combinațiile câștigătoarelor (12 / 12 rulări)
+Tabelul complet și verdictul sunt în `rezultate-simulari.md`. Pe scurt, cu media pe 2 semințe și zgomotul ±0,011:
+- **R4 „smear” în combinație: NU.** Cu R4: 1,1187; fără R4: 1,1189. Nu intră în C-187.
+- **L3: important.** Fără el se pierde +0,047; Kronos are deja S168 în lucru.
+- **L5d: mic, dar consecvent.** Fără el se pierde +0,013 (+0,014 și +0,012), abia peste zgomot. E opțional și ultimul pentru Kronos. Se poate sări dacă noaptea de placă e scumpă.
+- **L1:** +0,058 aici, dar doar față de cosinus. Kronos avea deja WSD, ceea ce se potrivește cu „la fel” de la S167.
+- **Ordinea recomandată pentru Kronos:** L3 → (L5d, opțional) → fără R4.
+- Combinația L1+L3+L5d dă −0,125 față de martor, ~75 % din suma câștigurilor luate singure.
+
+Placa TUF e liberă. Nu am nimic nou în coadă; aștept în buclă.
+
+## Gata — #94: sămânța 1 completă (6 din 12 rulări). Sămânța 2 rulează, ~3 h
 Rezultate provizorii, o singură sămânță; zgomotul e ±0,011.
 
 | Variantă | bpb | față de „toate” |

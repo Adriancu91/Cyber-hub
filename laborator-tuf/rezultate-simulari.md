@@ -159,3 +159,31 @@ Bancul e același (#90), 3000 de pași, 2 semințe pentru fiecare variantă. Mar
   - fără L1: ~+0,03;
   - fără L5d: ~+0,03;
   - fără R4: e chiar (b), ~+0,01.
+
+## Rezultate pentru combinații (#94, 6–7 dec)
+Toate cele 12 rulări s-au terminat (6 variante × 2 semințe), pe același banc și cu același cod ca la #91. Paza termică a pus pauze, dar nu a oprit nimic; cel mai cald punct a fost 83,2 °C. Coloana „față de «toate»” arată cât pierde varianta față de combinația cu toate patru ideile; un număr mai mare înseamnă mai rău. Zgomotul e ±0,011.
+
+| Variantă | sămânța 1 | sămânța 2 | media | față de „toate” | predicție |
+|---|---|---|---|---|---|
+| (a) martor | 1,2534 | 1,2344 | 1,2439 | +0,125 | ~1,244 ✔ |
+| (b) L1+L3+L5d (= fără R4) | 1,1229 | 1,1149 | 1,1189 | **+0,000** | ~1,13 / +0,01 |
+| (c) toate patru | 1,1141 | 1,1233 | **1,1187** | — | ~1,12 ✔ |
+| (d) fără L1 | 1,1706 | 1,1835 | 1,1770 | **+0,058** | +0,03 |
+| (d) fără L3 | 1,1769 | 1,1542 | 1,1656 | **+0,047** | +0,04 ✔ |
+| (d) fără L5d | 1,1280 | 1,1348 | 1,1314 | +0,013 | +0,03 |
+
+Martorul s-a repetat aproape exact (1,2439 acum, 1,2439 la #91), deci bancul nu s-a mișcat.
+
+### Ce înseamnă
+- **Câștigurile se adună în mare parte, dar nu întreg.** L1+L3+L5d dă −0,125 față de martor, cam 75 % din suma câștigurilor luate singure (−0,166). E puțin mai bine decât am prezis (60 %).
+- **R4 „smear”: NU în combinație.** Media cu R4 e identică cu cea fără el (1,1187 față de 1,1189). Pe sămânța 1 a ajutat cu 0,009, pe sămânța 2 a stricat cu 0,008. Câștigul de −0,028 pe care îl avea singur dispare lângă celelalte trei. **Recomandare: R4 nu intră în C-187.**
+- **L3 (curriculum): rămâne important.** Fără el se pierde +0,047, pe ambele semințe (+0,063 și +0,031). Pe Kronos e în lucru (S168), și e bine așa.
+- **L1 (WSD): cea mai mare pierdere aici (+0,058).** Bancul nostru pornește însă de la un program cosinus. Kronos avea deja WSD, iar S167 a arătat „la fel”. Rezultatul de aici e consecvent cu asta: câștigul venea din faza constantă, pe care Kronos o are deja.
+- **L5d (QK-norm): câștig mic, dar real.** Fără el se pierde +0,013 (+0,014 și +0,012), abia peste zgomot și la fel pe ambele semințe. Singur aducea −0,049, deci în combinație păstrează doar ~¼ din câștig. Probabil se suprapune cu WSD și curriculum: toate trei fac antrenarea mai stabilă la rata mare de învățare.
+
+### Ordinea recomandată pentru Kronos (C-187)
+1. **L3** (deja în lucru, S168).
+2. **L5d: opțional, ultimul.** Pe bancul nostru aduce ~1 % în combinație. Dacă o noapte de placă e scumpă, se poate sări fără pierdere mare. Dacă se rulează, pragul „ajută” de pe Kronos trebuie să fie strâns, fiindcă efectul așteptat e mic.
+3. **R4: nu.** Pe bancul nostru nu aduce nimic peste celelalte.
+
+Fișiere: datele în `simulari/rulari-94.jsonl` (cu curbele de învățare), rularea în `simulari/ruleaza-c.sh`.
