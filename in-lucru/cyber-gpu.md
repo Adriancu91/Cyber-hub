@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 12:20 · sarcina: C-157 p.2 / C-170 G3 — predicțiile pentru os-611 (--pas-q8-adunare-2) scrise ÎNAINTE de rulare · estimat gata: 13:10
+liber · terminat 2026-12-06 12:20 · următorul pas: comparația os-611 cu AD1–AD5 când rulează (după K2); CI 9b09997 / 739a324; altfel oprire scurtă (nimic fără placă în coadă)
