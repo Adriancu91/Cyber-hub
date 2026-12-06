@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 15:12 · sarcina: CI 612 → Release os-612; unire wip/P6-380 în main → CI 613 · estimat gata: 16:10
+liber · terminat 2026-12-06 15:48 · următorul pas: CI 613 (47657012467, P6-378…383) verde → Release os-613 (nimic nou pentru placă; pregateste-disc ≥ 90 GiB pentru C-184); O1 pasul 3 (pachet + date-w2 + kronos-sim pe datele reale, SIMULARE); P6-351 cu Adrian
