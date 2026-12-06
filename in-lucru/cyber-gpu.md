@@ -1,1 +1,1 @@
-liber · terminat 2026-12-06 04:27 · următorul pas: CI-ul lui 9128d56/0da2290; comparațiile de pe placă dacă apar; altfel C-183 G2 lanțul --pas-q8 pe bucăți partea 2a: planul pe bucăți rezident pe forma new_tiles3 (MINI, n = 64; predicții întâi)
+ocupat · început 2026-12-06 05:12 · sarcina: C-183 G2 lanțul --pas-q8 pe bucăți partea 2a (planul pe bucăți rezident pe new_tiles3) · estimat gata: 06:10
