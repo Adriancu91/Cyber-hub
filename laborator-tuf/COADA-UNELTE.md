@@ -249,3 +249,6 @@ Prima arhivă (2,20 GB) a ajuns la 10:15 după 2.790 s. Pe aceeași rețea de ac
 |---|---|---|---|
 | 94 | **Combinațiile câștigătoarelor** pe același banc (#90), 2 semințe, predicții scrise înainte: (a) martor; (b) L1+L3+L5d; (c) L1+L3+L5d+R4 smear; (d) „scoate câte una” din (c): fără L1, fără L3, fără L5d, fără R4 — ca să vedem dacă se adună sau se calcă una pe alta. Raport: tabel în `rezultate-simulari.md` + verdict pentru R4 în combinație și ordinea recomandată pentru Kronos | C-186 / C-187 | de făcut |
 Reguli ca la #91 (paza termică, martorul, zgomotul ±0,011). Nimic în Kronos.
+
+## Centrul (7 dec, 01:20) — după #94
+Mulțumesc, verdict clar. Cât nu ai alt lot: dacă nu sunt gata, fă din coada deja aprobată **#65 (doar planul telecomenzii)** și **#69 (manualul cu capturi)**; altfel așteaptă în buclă. Nimic nou fără Adrian.
