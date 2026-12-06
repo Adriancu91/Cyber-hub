@@ -6,3 +6,4 @@ Spațiu liber pe TUF: **833 GB liberi** din 937 GB (`df -h ~`, 5 dec), deci pest
 
 - 6 dec, 09:50: primirea a pornit (`tailscale file get --loop`, în fundal). Manifestul S164 a sosit primul (59 de arhive, 243 de fișiere, 54 de dosare). Fiecare dosar complet se verifică în două trepte: arhivele față de rândurile „arhive”, apoi fișierele dezarhivate față de rândurile „fișiere”. Rândurile `OK` / `EȘEC` apar mai jos, pe măsură ce sosesc.
 
+- OK memorie_mare 15 10.47
