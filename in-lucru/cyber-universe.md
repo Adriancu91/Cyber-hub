@@ -1,1 +1,1 @@
-liber · terminat 2026-12-06 14:55 · următorul pas: CI 612 încercarea 2 (pornită 14:41) verde → Release os-612 (nimic nou pentru placă); apoi unește wip/P6-380 (P6-378…382) în main FĂRĂ [skip ci] → CI 613 → Release (pregateste-disc ≥ 90 GiB pentru C-184); O1 pasul 2b; P6-351 cu Adrian
+ocupat · început 2026-12-06 15:12 · sarcina: CI 612 → Release os-612; unire wip/P6-380 în main → CI 613 · estimat gata: 16:10
