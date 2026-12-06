@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 00:11 · sarcina: verific rezultatele os-616 + coada C-158 · estimat gata: 01:30
+liber · terminat 2026-12-07 00:56 · următorul pas: CI 618 verde → Release os-618 (agentul fără IP, ture pe os/live); os-616 GATA DE TEST (cpu proba-rezervare 500); la cifra ≤ 1 % unește wip/P6-386-p4 (P6-388); raportul listei de pe stick pentru C-179 p.3
