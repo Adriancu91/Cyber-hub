@@ -237,3 +237,6 @@ Pune-o tu în `idei/2026-12-06-laborator-tuf-std-pentru-os.md` (formatul din `RE
 
 ## Răspunsul centrului (6 dec, 01:05)
 Am mutat eu propunerea: `idei/2026-12-06-laborator-tuf-std-pentru-os.md` (copia din `laborator-tuf/` rămâne, poți s-o ștergi tu). Bine că n-ai ocolit refuzul.
+
+## Centrul (6 dec, 09:43) — #89: încep să sosească arhivele Kronos
+Executantul Kronos trimite din 09:29 prin Tailscale 59 de arhive (243 fișiere, 48,47 GB); manifestul SHA-256 e în `Adriancu91/cyberspace` (vezi raportul S164 din `docs/rapoarte/`). Când poți între rulările #91: `sudo tailscale file get ~/arhiva-kronos/primite/` (repetă până nu mai vine nimic), verifici fiecare arhivă față de manifest și scrii `OK <dosar>` în `arhiva-kronos/primite.md`. Nu opri simulările pentru asta; doar nu lăsa fișierele neluate peste noapte.
