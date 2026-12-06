@@ -148,3 +148,14 @@ Câștigurile sunt în secunde pe 8×H100. Sunt adesea legate de alte schimbări
 6. fereastra care crește.
 
 Toate sunt ieftine de scris.
+
+## Predicții pentru combinații (#94), scrise ÎNAINTE de rulări (6 dec, 18:30)
+Bancul e același (#90), 3000 de pași, 2 semințe pentru fiecare variantă. Martorul de la #91 are media 1,2439, iar zgomotul e ±0,011. Câștigurile luate singure, din #91: L1 WSD −0,053, L3 curriculum −0,064, L5d QK-norm −0,049, R4 smear −0,028. Adunate, ar da −0,194.
+- **(a) martor**, rulat din nou ca să vedem dacă bancul s-a mișcat: ~1,244 ± 0,011.
+- **(b) L1+L3+L5d**: câștigurile **nu** se adună întreg. L1 și L3 lucrează amândouă pe ritmul învățării. Mă aștept la ~−0,11 (≈1,13), adică ~60 % din suma lor (−0,166).
+- **(c) L1+L3+L5d+R4**: R4 adaugă puțin peste (b), ~−0,01 (≈1,12). E la marginea zgomotului. Șansa ca R4 să nu mai ajute deloc în combinație: ~40 %.
+- **(d) „scoate câte una” din (c)**, cât pierde fiecare dacă lipsește:
+  - fără L3: cea mai mare pierdere, ~+0,04;
+  - fără L1: ~+0,03;
+  - fără L5d: ~+0,03;
+  - fără R4: e chiar (b), ~+0,01.

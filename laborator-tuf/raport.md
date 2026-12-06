@@ -1,8 +1,13 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 17:33 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 18:16 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #91 partea a doua gata: ideile din recordurile 2026 (6 dec)
+## Acum — #94 pornit (combinațiile câștigătoarelor)
+- Predicțiile sunt scrise înainte de rulări, în `rezultate-simulari.md`: (b) L1+L3+L5d ≈ 1,13; (c) cu R4 ≈ 1,12. Dacă R4 mai ajută în combinație e la marginea zgomotului.
+- Pe bancul #90 rulează 6 variante × 2 semințe = 12 rulări, ~6 ore. Variantele: martorul din nou, L1+L3+L5d, toate patru, fără L1, fără L3, fără L5d. „Fără R4” e chiar varianta L1+L3+L5d. Paza termică e 80/85/70.
+- #89 continuă în paralel: 11 dosare OK, 0 EȘEC, restul încă vin prin Tailscale.
+
+## Gata — #91 partea a doua gata: ideile din recordurile 2026 (6 dec)
 
 Tabelul e în `rezultate-simulari.md`. Zgomotul e ±0,011 bpb.
 
