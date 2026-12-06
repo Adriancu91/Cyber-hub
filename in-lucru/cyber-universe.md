@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 18:42 · sarcina: CI 615 → Release os-615; coada C-158 · estimat gata: 19:40
+liber · terminat 2026-12-06 19:05 · următorul pas: CI 615 verde → os-615; apoi wip/P6-386 în main → os-616 (rândul cpu proba-rezervare 500); P6-351 cu Adrian
