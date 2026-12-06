@@ -2158,6 +2158,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-07 01:48 — trecere scurtă: nicio PREDARE / comandă nouă; CI 618 (P6-389) încă rulează, niciun roșu → os-618 la verde; os-616 așteaptă cifra `cpu proba-rezervare 500`.
 - rezultat: 2026-12-07 01:22 — trecere scurtă: nicio PREDARE / comandă nouă; CI 618 (P6-389) încă rulează, niciun roșu → os-618 la verde; os-616 așteaptă cifra `cpu proba-rezervare 500`.
 - rezultat: 2026-12-06 23:50 — trecere scurtă: nicio PREDARE / comandă nouă, os-616 încă așteaptă cifra `cpu proba-rezervare 500`; P6-388 rămâne pe `wip/P6-386-p4`.
 - rezultat: 2026-12-06 23:45 — nicio PREDARE / comandă nouă, os-616 încă așteaptă cifra de pe workstation; C-183 p.4 pasul 4 = **P6-388** (testul de pe placă pe nucleul rezervat, doar dacă e `cpu rezerva N`) pregătit pe `wip/P6-386-p4`, TREC local; în `main` doar după cifra ≤ 1 %.
