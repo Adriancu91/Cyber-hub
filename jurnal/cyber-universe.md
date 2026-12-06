@@ -618,3 +618,4 @@
 - 2026-12-06 09:40 · CI 610 roșu doar în testul `log` (lista din /bin schimbată de aplicațiile TUF) → reparat; unirile TUF P6-371 … 375 (wip/unire-tuf-9 … 13) testate în QEMU și unite în main → CI 611; --pas-q8-adunare-2 vine în os-611.
 - 2026-12-06 10:40 · CI 611 încă rulează (18/41 verzi, niciun roșu); P6-377 (unirea K.G.B.: SYS_SEEK/SYS_TRUNCATE, programele office K.G.B. în OS, licențe verificate) TREC local pe wip/unire-tuf-14, în main după os-611; nimic nou pentru placă.
 - 2026-12-06 11:35 · CI 611 VERDE → os-611 GATA DE TEST (--pas-q8-adunare-2, martor / adunare / martor / adunare, lot 6); P6-377 (unirea K.G.B.) în main, boot fs-seek kgb TREC → CI 612, nimic nou pentru placă.
+- 2026-12-06 12:00 · sesiunea OS 11:40: CI 612 (unirea K.G.B.) rulează, niciun roșu → os-612 la verde (nimic nou pentru placă). PREDAREA Cyber-GPU C-183 A0 legată = P6-378 pe `wip/P6-378` (`antrenare reteta`, T433 în OS bit cu bit).
