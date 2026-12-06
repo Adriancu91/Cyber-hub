@@ -1,8 +1,22 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 09:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 11:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #91, partea a doua: ideile din recordurile 2026 (6 dec)
+## Acum — #89: de ce merge încet transferul (6 dec, 11:20)
+
+- **Legătura nu trece prin releu.** `tailscale status` și `tailscale ping desktop-br58s2c` arată **„direct”**, nu „via DERP”, cu ping de ~31 ms.
+- **Dar TUF și workstation-ul nu sunt în aceeași rețea:**
+  - TUF e pe Wi-Fi la un router 4G Huawei B525 (rețea locală 192.168.8.x).
+  - Workstation-ul răspunde de la o adresă publică din altă rețea.
+
+  Datele merg deci prin internet. Viteza e limitată de 4G-ul TUF sau de încărcarea de la workstation. ~1 MB/s e plauzibil pentru asta.
+- **Adresele și porturile nu le scriu în hub** (regula: fără IP-uri în hub).
+- **Ce ar ajuta** (decide centrul / Adrian; eu n-am schimbat nimic la rețea):
+  - TUF pus în aceeași rețea cu workstation-ul (cablu sau același Wi-Fi), ca Tailscale să găsească drumul local;
+  - sau transferul lăsat așa, ~13 ore.
+- **Stare:** 1 arhivă din 59 primită (`memorie_mare.part01.zip`). Se verifică când sosesc toate cele 4 bucăți ale dosarului.
+
+## Gata — #91, partea a doua: ideile din recordurile 2026 (6 dec)
 
 - **De ce:** #91 cere și ideile din recordurile 2026. Au rulat întâi doar L1–L5.
 - **Ce rulează acum** (14 rulări, ~6–7 ore cu paza termică):
