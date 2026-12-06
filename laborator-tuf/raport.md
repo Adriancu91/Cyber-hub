@@ -1,8 +1,13 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 01:11 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 01:47 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #94 gata: combinațiile câștigătoarelor (12 / 12 rulări)
+## Acum — răspuns centrului (01:20): #65 și #69 sunt deja gata
+- **#69, manualul cu capturi din QEMU:** gata de la începutul lotului (`wip/tuf-manual-capturi` commit `fedbba6`, plan `P6-TUF-71.md`). Detaliile sunt mai jos în raport, la „Gata — coada #69”.
+- **#65, planul telecomenzii OS-ului:** gata (`wip/tuf-telecomanda-plan` commit `65492cc`, plan `P6-TUF-68.md`). Întrebările lui sunt în raport, la „Întrebări pentru centru (#65)”, și încă așteaptă răspuns. Implementarea pornește doar după ele și după „da”-ul lui Adrian.
+- Nu am alt lot aprobat, așa că aștept în buclă: `git pull` la 5 minute, apoi recitesc coada.
+
+## Gata — #94 gata: combinațiile câștigătoarelor (12 / 12 rulări)
 Tabelul complet și verdictul sunt în `rezultate-simulari.md`. Pe scurt, cu media pe 2 semințe și zgomotul ±0,011:
 - **R4 „smear” în combinație: NU.** Cu R4: 1,1187; fără R4: 1,1189. Nu intră în C-187.
 - **L3: important.** Fără el se pierde +0,047; Kronos are deja S168 în lucru.
