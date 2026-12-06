@@ -302,3 +302,4 @@ Adrian a răspuns „Da” la mesajul centrului care cerea „da / nu” la H1, 
 - 2026-12-06 12:32 · Adrian: transferul lent pe TUF (4G, ~13 h, ~48 GB) **se lasă să continue** (varianta 1).
 - 2026-12-06 12:34 · Adrian: **„Da acum”** — S167 (C-187 L1) pornește ziua, acum, în paralel cu transferul pe TUF (excepție de la C-149).
 - 2026-12-06 14:10 · Adrian: „Lasă-l așa” — S167 (L1) NU rulează în paralel cu transferul; pornește după S164 (transferul se termină ~17:30–18:00), cum a pus supraveghetorul Kronos. Fără pornire manuală.
+- 2026-12-06 18:11 · Adrian: „smear” (R4) se testează întâi în combinație cu L1 / L3 / L5d pe TUF (#94) înainte de Kronos.

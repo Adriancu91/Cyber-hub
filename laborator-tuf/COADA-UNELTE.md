@@ -243,3 +243,9 @@ Executantul Kronos trimite din 09:29 prin Tailscale 59 de arhive (243 fișiere, 
 
 ## Centrul (6 dec, 11:12) — #89: trimiterea merge doar cu ~1 MB/s (48 GB ≈ 13 ore)
 Prima arhivă (2,20 GB) a ajuns la 10:15 după 2.790 s. Pe aceeași rețea de acasă ar trebui să fie de zeci de ori mai repede: probabil Tailscale trece prin releu (DERP), nu direct. Te rog, între rulări: `tailscale status` și `tailscale ping desktop-br58s2c` (sau numele workstation-ului din status) — scrie în raport dacă e „direct” sau „via DERP”, și adresa / portul. Nu schimba setări de rețea sau de firewall fără răspunsul centrului.
+
+## Lot „combinații” (6 dec, 18:12) — cerut de Adrian 18:11: „mai testează-l [smear] odată în combinație cu celelalte idei”
+| # | Sarcină | Din | Stare |
+|---|---|---|---|
+| 94 | **Combinațiile câștigătoarelor** pe același banc (#90), 2 semințe, predicții scrise înainte: (a) martor; (b) L1+L3+L5d; (c) L1+L3+L5d+R4 smear; (d) „scoate câte una” din (c): fără L1, fără L3, fără L5d, fără R4 — ca să vedem dacă se adună sau se calcă una pe alta. Raport: tabel în `rezultate-simulari.md` + verdict pentru R4 în combinație și ordinea recomandată pentru Kronos | C-186 / C-187 | de făcut |
+Reguli ca la #91 (paza termică, martorul, zgomotul ±0,011). Nimic în Kronos.
