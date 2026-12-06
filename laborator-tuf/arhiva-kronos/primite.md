@@ -60,3 +60,6 @@ Spațiu liber pe TUF: **833 GB liberi** din 937 GB (`df -h ~`, 5 dec), deci pest
 - OK laborator__S149_comb40_martor 2 0.00
 - OK laborator__S149_conf_t50_martor 2 0.00
 - OK laborator__S149_proba 3 0.39
+
+## Gata (6 dec, ~21:15)
+**54 / 54 dosare OK, 243 / 243 fișiere, 48,43 GB, 0 EȘEC.** Toate cele 59 de arhive s-au potrivit cu manifestul S164, iar fiecare fișier dezarhivat s-a potrivit cu rândul lui din manifest. Arhivele (`primite/`, ~46 GiB), fișierele dezarhivate (`lucru/`, ~46 GiB) și manifestul sunt toate doar-citire (`chmod a-w`). Nimic din ele nu e în git sau în hub. Pe TUF nu s-a șters nimic, iar Kronos poate face pasul lui următor din C-185.

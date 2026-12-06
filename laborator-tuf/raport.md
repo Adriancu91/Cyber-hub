@@ -1,8 +1,19 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 18:16 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 21:13 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #94 pornit (combinațiile câștigătoarelor)
+## Acum — #89 gata: arhiva Kronos e pe TUF, verificată
+- **54 / 54 dosare OK, 243 / 243 fișiere, 48,43 GB, 0 EȘEC**, față de manifestul S164. Totul e doar-citire. Rezumatul e la sfârșitul `arhiva-kronos/primite.md`.
+- Primirea prin Tailscale (`tailscale file get --loop`) mai stă pornită, în caz că mai vine ceva. O opresc la cererea centrului.
+- #94 merge (5 din 12 rulări, sămânța 1). Rezultatele de până acum, față de martorul de 1,2534:
+  - L1+L3+L5d: 1,1229;
+  - toate patru: 1,1141;
+  - fără L1: 1,1706;
+  - fără L3: 1,1769.
+  
+  Deci L1 și L3 contează mult și în combinație (≈ +0,06 fiecare dacă lipsesc). R4 adaugă ~−0,009, adică în zgomot. Urmează: fără L5d, apoi sămânța 2.
+
+## Gata — #94 pornit (combinațiile câștigătoarelor)
 - Predicțiile sunt scrise înainte de rulări, în `rezultate-simulari.md`: (b) L1+L3+L5d ≈ 1,13; (c) cu R4 ≈ 1,12. Dacă R4 mai ajută în combinație e la marginea zgomotului.
 - Pe bancul #90 rulează 6 variante × 2 semințe = 12 rulări, ~6 ore. Variantele: martorul din nou, L1+L3+L5d, toate patru, fără L1, fără L3, fără L5d. „Fără R4” e chiar varianta L1+L3+L5d. Paza termică e 80/85/70.
 - #89 continuă în paralel: 11 dosare OK, 0 EȘEC, restul încă vin prin Tailscale.
