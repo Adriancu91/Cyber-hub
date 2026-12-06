@@ -1,8 +1,22 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 09:44 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 09:49 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #89: primirea arhivelor Kronos a pornit (6 dec, 09:50)
+## Acum — #91 gata: verdictele L1–L5 (6 dec)
+
+Tabelul complet e în `rezultate-simulari.md`. Datele brute sunt în `simulari/rulari-91.jsonl` (24 de rulări).
+
+| Verdict | Idei |
+|---|---|
+| **DA** | L3 ferestre scurte întâi (−0,064 bpb); L1 WSD (−0,053; controalele arată că vine din faza constantă); L5d QK-norm (−0,049) |
+| **OPȚIUNE** | L5b U-net (−0,018, la limita zgomotului de ±0,011) |
+| **NU** | L2 multi-token, L4 curățenie, L5a value embeddings, L5c softcap (pe acest model) |
+
+- **Martorul e bine reglat:** la alte rate de învățare iese mai rău, deci câștigurile sunt ale ideilor.
+- **Atenție:** e un model mic (19 M, pe octeți). Câștigătoarele trec la Kronos doar cu „da”-ul lui Adrian, unde se re-măsoară.
+- **Acum:** #92 (viteza V1–V4) rulează pe placă. #89 așteaptă arhivele: deocamdată a sosit doar manifestul.
+
+## Gata — #89: primirea arhivelor Kronos a pornit (6 dec, 09:50)
 
 - **Primirea:** `tailscale file get --loop` rulează în fundal, în `~/arhiva-kronos/primite/`. Până acum a sosit doar manifestul S164.
 - **Verificarea** (`~/arhiva-kronos/verifica.py`), pentru fiecare dosar complet:

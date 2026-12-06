@@ -45,16 +45,20 @@ Rulări: 3 000 de pași, 2 semințe fiecare. Diferența e media celor două semi
 
 | Idee | Predicție | Măsurat: diferența (cele 2 semințe) | Verdict | Cost de legare în Kronos |
 |---|---|---|---|---|
-| L1 WSD (scădere până la 0) | 0 … −0,01 | **−0,053** (1,1990 / 1,1822) | se așteaptă controalele (martor cu cosinus până la 0; WSD până la 10 %) | mic: doar programul ratei de învățare |
+| L1 WSD (scădere până la 0) | 0 … −0,01 | **−0,053** (1,1990 / 1,1822) | **DA**. Controalele: cosinus până la 0 = 1,2517 (+0,008, la fel ca martorul); WSD până la 10 % = 1,1954 (−0,049). Câștigul vine din faza lungă cu rată constantă, nu din coborârea până la 0. Și se poate prelungi noapte de noapte | mic: doar programul ratei de învățare |
 | L2 ghicește 2 octeți (greutate 0,3) | +0,01 … 0 | +0,008 (1,2533 / 1,2496) | **NU** la mărimea asta (cum s-a prezis) | mediu: un cap în plus |
 | L3 ferestre scurte întâi (128 → 256 → 512) | ±0,005 | **−0,064** (1,1780 / 1,1828), stabil pe ambele semințe | **DA**, de verificat la Kronos (vezi nota) | mic: doar încărcătorul de date |
 | L4 fără duplicate și texte slabe | +0,01 … 0 | **+0,128** (1,3726 / 1,3703) | **NU** pe validarea asta. Validarea are aceleași „texte slabe” (tabele, cod), deci regula de curățenie le-a scos tocmai pe cele măsurate. Se reia doar cu validare curățată la fel | — |
 | L5a value embeddings | −0,01 … −0,02 | +0,011 (1,2672 / 1,2423) | **NU** aici (în zgomot, semn invers față de cursă) | — |
 | L5b U-net | −0,005 … −0,015 | −0,018 (1,2101 / 1,2421), semințele nu se potrivesc | **OPȚIUNE**: la limita zgomotului, ar mai trebui 2 semințe | mic |
 | L5c softcap 15 | −0,005 … 0 | +0,005 (1,2654 / 1,2326) | **NU** (în zgomot; la 256 de simboluri nu are ce plafona) | — |
-| L5d QK-norm | −0,005 … 0 | **−0,049** (1,2046 / 1,1852), stabil | **DA** (sau martorul are rata prea mare; se verifică) | mic: două normări pe strat |
+| L5d QK-norm | −0,005 … 0 | **−0,049** (1,2046 / 1,1852), stabil | **DA** | mic: două normări pe strat |
 
-**Notă la L1 / L3 / L5d:** câștigurile sunt de 3–5 ori peste zgomot și peste predicție. Pot spune și că martorul nu e bine reglat (rata 1,5e-3). Rulez martorul la 1e-3 și 3e-3: dacă unul dintre ele câștigă la fel de mult, ideea doar „repară” rata.
+**Martorul e bine reglat:** la rata 1e-3 dă 1,3047, iar la 3e-3 dă 1,4307 (o sămânță), ambele mult mai rău decât la 1,5e-3. Deci L1, L3 și L5d câștigă singure, nu doar „repară” o rată proastă.
+
+**De reținut:** e un model mic (19 M), pe octeți, cu 3 000 de pași. La Kronos (mai mare, pe cuvinte) câștigurile trebuie re-măsurate. Ordinea propusă: L3, L1, L5d, apoi poate L5b.
+
+**Predicțiile au greșit mult la L1, L3, L5a și L4:** câștiguri reale de 5–10 ori mai mari la L1 / L3, iar semnul invers la L5a. Asta arată că trucurile din cursă nu se transferă orbește la alt model.
 
 **L3 câștigă probabil și pentru că, la același număr de octeți pe pas, vede de 2–4 ori mai multe bucăți diferite de text la început.** Câștigul ar trebui să se păstreze și la Kronos, dar se măsoară acolo.
 
