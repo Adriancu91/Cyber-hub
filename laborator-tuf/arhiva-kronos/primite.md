@@ -46,3 +46,17 @@ Spațiu liber pe TUF: **833 GB liberi** din 937 GB (`df -h ~`, 5 dec), deci pest
 - OK laborator__S148_t50 3 0.39
 - OK laborator__S149_comb40 3 0.39
 - OK laborator__S149_conf_t50 3 0.39
+- OK laborator__S144_Q3_examene_martor 2 0.00
+- OK laborator__S146_R0_0_martor 2 0.00
+- OK laborator__S146_R0_1_martor 2 0.00
+- OK laborator__S147_a1_3_martor 2 0.00
+- OK laborator__S147_a2_3_martor 2 0.00
+- OK laborator__S147_a2_6_martor 2 0.00
+- OK laborator__S147_a4_6_martor 2 0.00
+- OK laborator__S147_baza40_martor 2 0.00
+- OK laborator__S147_proba_martor 2 0.00
+- OK laborator__S147_scurt40_martor 2 0.00
+- OK laborator__S148_t50_martor 2 0.00
+- OK laborator__S149_comb40_martor 2 0.00
+- OK laborator__S149_conf_t50_martor 2 0.00
+- OK laborator__S149_proba 3 0.39
