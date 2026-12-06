@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 08:12 · sarcina: CI f865b11/8a867ed + următorul punct C-157 fără placă (sau oprire) · estimat gata: 09:30
+liber · terminat 2026-12-06 08:42 · următorul pas: CI-ul lui c93dc14; comparațiile de pe placă dacă apar; O1 (OS) cu nota nouă C-183_A0; când apar reteta.json / start_f32.kgr de la Kronos: potrivirea cu RunConfig; altfel oprire (nimic fără placă în piese rămase)
