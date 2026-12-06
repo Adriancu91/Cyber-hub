@@ -187,6 +187,11 @@ class Data:
         if getattr(a, "doc_align", False):  # windows start where a document starts
             st = np.load(DATA / "docs-train.npy")[:-1]
             self.doc_starts = st[st < len(self.train) - 2 * a.seq]
+        if getattr(a, "doc_tile", False):  # R1b: windows tile each document from its start (every seq bytes)
+            st = np.load(DATA / "docs-train.npy")
+            tiles = [np.arange(b0, b1, a.seq) for b0, b1 in zip(st[:-1], st[1:])]
+            t = np.concatenate(tiles)
+            self.doc_starts = t[t < len(self.train) - 2 * a.seq]
 
     def batch(self, seq, bs=None):
         a = self.a
@@ -312,6 +317,7 @@ def main():
     p.add_argument("--softcap", type=float, default=0.0)
     p.add_argument("--qknorm", action="store_true")
     p.add_argument("--doc-align", action="store_true", help="R: windows start at a document start")
+    p.add_argument("--doc-tile", action="store_true", help="R1b: windows at a document start + k*seq")
     p.add_argument("--window-grow", action="store_true", help="R: attention window 128 -> 256 -> 512")
     p.add_argument("--batch-sched", action="store_true", help="R: batch 16 -> 32 -> 48")
     p.add_argument("--smear", action="store_true", help="R: a gated bit of the previous byte's embedding")
