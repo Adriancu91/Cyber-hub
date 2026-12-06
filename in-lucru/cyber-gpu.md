@@ -1,1 +1,1 @@
-liber · terminat 2026-12-06 11:25 · următorul pas: CI-ul lui c93dc14 / 9b09997; comparațiile de pe placă dacă apar; O1 (OS) cu nota „Sesiunea 402”; altfel oprire (nimic fără placă în coadă)
+ocupat · început 2026-12-06 12:20 · sarcina: C-157 p.2 / C-170 G3 — predicțiile pentru os-611 (--pas-q8-adunare-2) scrise ÎNAINTE de rulare · estimat gata: 13:10
