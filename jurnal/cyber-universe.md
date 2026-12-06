@@ -627,3 +627,4 @@
 - 2026-12-06 19:10 · sesiunea OS 18:40: C-183 punctul 4 = P6-386 (nucleul rezervat pentru firul care hrănește placa: cpu rezerva, cpu proba-rezervare) pe wip/P6-386, TREC local; CI 615 încă rulează, niciun roșu → os-615 (nimic nou pentru placă).
 - 2026-12-06 20:09 · sesiunea OS 19:11: CI 615 verde → Release os-615 publicat (nimic nou pentru placă). P6-386 (nucleul rezervat) unit în main → CI 616 → os-616 cu rândul cpu proba-rezervare 500.
 - 2026-12-06 22:58 · sesiunea OS 20:11: CI 616 — singurul roșu (kronos-rezumat, ordinea fișierelor pe discul de test) reparat în P6-387, partea re-rulată → verde → Release os-616 publicat, GATA DE TEST cu rândul cpu proba-rezervare 500 (doar procesorul).
+- 2026-12-06 23:45 · sesiunea OS 23:12: P6-386 pasul 4 (testul de pe placă pe nucleul rezervat, P6-388) pregătit pe wip/P6-386-p4, TREC local; se unește doar după cifra cpu proba-rezervare de pe workstation (≤ 1 %). os-616 încă GATA DE TEST.
