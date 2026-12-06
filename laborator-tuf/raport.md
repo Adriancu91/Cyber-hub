@@ -1,8 +1,21 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 03:53 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 07:09 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #91: prima sămânță gata pentru toate ideile L (6 dec)
+## Acum — #91: L1–L5 cu 2 semințe, tabelul în `rezultate-simulari.md` (6 dec)
+
+- **Zgomotul:** ±0,011 bpb.
+- **Rezultatele:**
+  - **DA:** L3 (ferestre scurte întâi, −0,064) și L5d (QK-norm, −0,049), stabile pe ambele semințe.
+  - **NU:** L2, L4, L5a, L5c.
+  - **OPȚIUNE:** L5b (U-net, la limita zgomotului).
+  - L1 (WSD, −0,053) așteaptă controalele.
+- **Încă rulează** (~3 ore):
+  - controalele L1;
+  - martorul la alte rate, ca să văd dacă L1 / L3 / L5d doar repară rata martorului.
+- **Apoi #92** (viteza).
+
+## Gata — #91: prima sămânță gata pentru toate ideile L (6 dec)
 
 Aceste valori sunt orientative, fără verdict: încă nu știu zgomotul, adică diferența dintre două semințe. Sămânța 2 vine în ~4–5 ore, iar controalele L1 după ea.
 

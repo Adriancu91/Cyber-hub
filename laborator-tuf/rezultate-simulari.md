@@ -39,8 +39,24 @@ Toate se măsoară pe placa TUF (RTX 3060 Laptop, 30 SM, **3 MB L2**, nu 4 MB ca
 | V4 date fierbinți în L2 | O matrice de 2 MB folosită des, cu 128 MB de alte date trecând prin cache; „persistență L2” activată din CUDA | 1,0–1,1×. L2 e mic (3 MB), deci câștigul e mic |
 
 ## Rezultate (se completează după rulări)
-| Idee | Predicție | Măsurat (medie ± zgomot) | Verdict | Cost de legare |
+Rulări: 3 000 de pași, 2 semințe fiecare. Diferența e media celor două semințe față de media martorului, **1,2439** bpb (1,2548 / 1,2330).
+
+**Zgomotul:** martorul diferă cu 0,022 între semințe, deci **±0,011**. Sub ~0,015 nu se poate spune nimic. Negativ = mai bine.
+
+| Idee | Predicție | Măsurat: diferența (cele 2 semințe) | Verdict | Cost de legare în Kronos |
 |---|---|---|---|---|
+| L1 WSD (scădere până la 0) | 0 … −0,01 | **−0,053** (1,1990 / 1,1822) | se așteaptă controalele (martor cu cosinus până la 0; WSD până la 10 %) | mic: doar programul ratei de învățare |
+| L2 ghicește 2 octeți (greutate 0,3) | +0,01 … 0 | +0,008 (1,2533 / 1,2496) | **NU** la mărimea asta (cum s-a prezis) | mediu: un cap în plus |
+| L3 ferestre scurte întâi (128 → 256 → 512) | ±0,005 | **−0,064** (1,1780 / 1,1828), stabil pe ambele semințe | **DA**, de verificat la Kronos (vezi nota) | mic: doar încărcătorul de date |
+| L4 fără duplicate și texte slabe | +0,01 … 0 | **+0,128** (1,3726 / 1,3703) | **NU** pe validarea asta. Validarea are aceleași „texte slabe” (tabele, cod), deci regula de curățenie le-a scos tocmai pe cele măsurate. Se reia doar cu validare curățată la fel | — |
+| L5a value embeddings | −0,01 … −0,02 | +0,011 (1,2672 / 1,2423) | **NU** aici (în zgomot, semn invers față de cursă) | — |
+| L5b U-net | −0,005 … −0,015 | −0,018 (1,2101 / 1,2421), semințele nu se potrivesc | **OPȚIUNE**: la limita zgomotului, ar mai trebui 2 semințe | mic |
+| L5c softcap 15 | −0,005 … 0 | +0,005 (1,2654 / 1,2326) | **NU** (în zgomot; la 256 de simboluri nu are ce plafona) | — |
+| L5d QK-norm | −0,005 … 0 | **−0,049** (1,2046 / 1,1852), stabil | **DA** (sau martorul are rata prea mare; se verifică) | mic: două normări pe strat |
+
+**Notă la L1 / L3 / L5d:** câștigurile sunt de 3–5 ori peste zgomot și peste predicție. Pot spune și că martorul nu e bine reglat (rata 1,5e-3). Rulez martorul la 1e-3 și 3e-3: dacă unul dintre ele câștigă la fel de mult, ideea doar „repară” rata.
+
+**L3 câștigă probabil și pentru că, la același număr de octeți pe pas, vede de 2–4 ori mai multe bucăți diferite de text la început.** Câștigul ar trebui să se păstreze și la Kronos, dar se măsoară acolo.
 
 ## Idei noi găsite în recordurile publice (#93)
 Surse:
