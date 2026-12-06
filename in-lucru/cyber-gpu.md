@@ -1,1 +1,1 @@
-liber · terminat 2026-12-06 06:56 · următorul pas: CI-ul lui 8ed7aec; comparațiile de pe placă dacă apar; altfel C-183 G2 partea 2c: lanțul întreg -v10 -cap -wqa -cst -pmax pe bucăți (predicții întâi)
+ocupat · început 2026-12-06 07:11 · sarcina: C-183 G2 partea 2c (lanțul întreg pe bucăți, predicții întâi) · estimat gata: 08:10
