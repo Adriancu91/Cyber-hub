@@ -300,3 +300,4 @@ Adrian a răspuns „Da” la mesajul centrului care cerea „da / nu” la H1, 
 - 2026-12-06 10:09 · Adrian: **„da L”** — ideile câștigătoare din simulările TUF (L1 WSD, L3 ferestre scurte întâi, L5d QK-norm) se încearcă pe Kronos, pe rând, cu pre-înregistrare și examenul neschimbat → C-187. V1 („2 din 4”) nu a fost cerut.
 - 2026-12-06 10:11 · V1 („2 din 4”, rar structurat) **parcat** la recomandarea centrului (Adrian a întrebat ce recomandă); de reluat când Kronos crește.
 - 2026-12-06 12:32 · Adrian: transferul lent pe TUF (4G, ~13 h, ~48 GB) **se lasă să continue** (varianta 1).
+- 2026-12-06 12:34 · Adrian: **„Da acum”** — S167 (C-187 L1) pornește ziua, acum, în paralel cu transferul pe TUF (excepție de la C-149).
