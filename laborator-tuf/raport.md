@@ -1,8 +1,20 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 07:09 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 09:44 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #91: L1–L5 cu 2 semințe, tabelul în `rezultate-simulari.md` (6 dec)
+## Acum — #89: primirea arhivelor Kronos a pornit (6 dec, 09:50)
+
+- **Primirea:** `tailscale file get --loop` rulează în fundal, în `~/arhiva-kronos/primite/`. Până acum a sosit doar manifestul S164.
+- **Verificarea** (`~/arhiva-kronos/verifica.py`), pentru fiecare dosar complet:
+  1. arhivele, cu SHA-256 față de manifest;
+  2. dezarhivarea în `~/arhiva-kronos/lucru/`;
+  3. fiecare fișier, cu SHA-256.
+
+  Apoi un rând `OK` / `EȘEC` în `primite.md` și `chmod -R a-w`. Nimic în Git.
+- **Spațiu liber:** 810 GB.
+- **Simulările nu se opresc:** ultima rulare de control, apoi #92.
+
+## Gata — #91: L1–L5 cu 2 semințe, tabelul în `rezultate-simulari.md` (6 dec)
 
 - **Zgomotul:** ±0,011 bpb.
 - **Rezultatele:**
