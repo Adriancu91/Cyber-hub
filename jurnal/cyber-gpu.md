@@ -434,3 +434,4 @@
 - 2026-12-06 14:11 — Sesiunea 405 (programată): **oprire scurtă** — os-611 încă nerulat (S164 trimite pe TUF; Adrian: S167 după transfer); CI 9b09997 verde, 739a324 încă rulează (stable), niciun roșu; nicio comandă nouă; niciun cod.
 - 2026-12-06 15:11 — Sesiunea 406 (programată): **oprire scurtă** — os-611 încă nerulat (S164 trimite pe TUF); CI 739a324 și 9b09997 **verzi**, niciun roșu; nicio comandă nouă; niciun cod.
 - 2026-12-06 16:11 — Sesiunea 407 (programată): **oprire scurtă** — os-611 încă nerulat (Release publicat, așteaptă rularea pe placă); CI 739a324 / 9b09997 verzi; nicio comandă nouă; niciun cod.
+- 2026-12-06 17:11 — Sesiunea 408 (programată): **oprire scurtă** — os-611 încă nerulat (pe stick, așteaptă S164/K2); CI 739a324 / 9b09997 verzi; nicio comandă nouă; niciun cod.
