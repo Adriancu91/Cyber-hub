@@ -1,1 +1,1 @@
-liber · terminat 2026-12-06 12:00 · următorul pas: CI 612 (47633796841) verde → Release os-612 (nimic nou pentru placă), apoi unește wip/P6-378 în main (CI 613); dacă e roșu, repară întâi; P6-376/P6-378 pasul 3 odată cu O1; P6-351 cu Adrian
+ocupat · început 2026-12-06 12:10 · sarcina: Release os-612 + unire wip/P6-378 (CI 613) + coada C-158 · estimat gata: 13:10
