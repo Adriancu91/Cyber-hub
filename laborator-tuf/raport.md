@@ -1,8 +1,27 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 01:36 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 03:53 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #91 în rulare: primele rezultate și cât durează (6 dec)
+## Acum — #91: prima sămânță gata pentru toate ideile L (6 dec)
+
+Aceste valori sunt orientative, fără verdict: încă nu știu zgomotul, adică diferența dintre două semințe. Sămânța 2 vine în ~4–5 ore, iar controalele L1 după ea.
+
+Bpb pe validare, mai mic = mai bine; martorul are 1,2548.
+
+| Idee | Bpb | Diferență față de martor | Predicția |
+|---|---|---|---|
+| L1 WSD | 1,199 | −0,056 | 0 … −0,01 (parțial din coborârea la 0, se verifică) |
+| L2 ghicește 2 octeți | 1,2533 | −0,002 | +0,01 … 0 |
+| L3 ferestre scurte întâi | 1,178 | −0,077 | ±0,005 (**mult peste**) |
+| L4 curățenie | 1,3726 | +0,118 | +0,01 … 0 (mai rău decât prezis) |
+| L5a value embeddings | 1,2672 | +0,012 | −0,01 … −0,02 (invers) |
+| L5b U-net | 1,2101 | −0,045 | −0,005 … −0,015 |
+| L5c softcap 15 | 1,2654 | +0,011 | −0,005 … 0 |
+| L5d QK-norm | 1,2046 | −0,050 | −0,005 … 0 |
+
+**Notă:** câștigurile mari de la L1 / L3 / L5b / L5d par să spună că martorul (lr 1,5e-3) nu e bine reglat. După sămânța 2 propun o rulare cu martorul la alte rate, ca să nu dăm „DA” unor idei care doar repară rata.
+
+## Gata — #91 în rulare: primele rezultate și cât durează (6 dec)
 
 - **Durata:** o rulare are ~7 min de calcul, dar placa ajunge repede la 80 °C, iar paza termică așteaptă până la 70 °C. Rezultă ~25–30 min pe rulare.
   - Cele 18 rulări L1–L5 + 4 de control pentru L1 durează **~10 ore**, până la prânz.
