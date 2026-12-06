@@ -1,27 +1,27 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-06 07:20 (trecerea de dimineață, ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-12-06 08:20 (trecerea de 08:15, ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
 - **Planul D (C-175) încheiat:** rețeta + amestecul A confirmate la **38 min** (D ≈ 1,105, P = 60 ÷ 38 ≈ 1,58); 36 min ratează (S163).
-- **S165 (C-183 A0):** partea pe procesor GATA (06:50): `ferestre.bin` + `reteta.json` pentru 1163 / 1164 (ferestrele = exact numărătoarea pe grupe a rulărilor reale), convertorul KGR1 F32 ↔ `model.pt` exact dus-întors, 9 teste noi (**1712 trec**), pre-înregistrarea `2026-12-06_k1_poarta.md` (banda P1 (c) + poarta K1). Lipsea doar `start_f32.kgr`: în Windows încorporările se trag **pe placă** (generatorul plăcii).
-- **Adrian „da init” (07:14)** → S165 `aprobat` acum: inițializarea pe placă (câteva secunde, < 1 GB, 1163 și 1164). Centrul ține placa liberă până la sfârșit.
-- **S164 (mutarea pe TUF):** oprit de 2 ori la `tailscale status`. **S166** `aprobat` (după S165): executantul adaugă exact `Bash(tailscale status*)` și `Bash(tailscale file cp *)` în `$unelte` din `unelte/executant_coada.ps1` (nota centrului 06:10); apoi S164 pasul 2 + 3 se reiau la pornirea următoare.
+- **S165 (C-183 A0): greutățile de start făcute pe placă (07:39)** — 1163 și 1164, cod 0, ~20 s fiecare, placa max 1.019 MB / 33 °C, SHA 21/21, 1712 teste. `start_f32.kgr` = 392.361.568 octeți (98.032.128 parametri), `init_pe: cuda`; `ferestre.bin` identic cu pachetul fără start.
+- Executantul s-a oprit la verificarea `reteta.json` (condiția „aceeași sumă” era greșit scrisă de supraveghetor: fișa cu start conține în plus blocul `start` + suma lui). Verdict 08:15: **diferența acceptată**; S165 `aprobat` doar pentru finalizare (fișa `PACHET_OS.md` cu sumele, ~10 min, procesor). **Placa Kronos e liberă de la 07:40.**
+- **S166 gata (08:08):** permisiunile `tailscale status` / `tailscale file cp` în scriptul executantului; `rm` rămâne interzis.
 
 ## Urmează
-- S165 init pe placă → `start_f32.kgr` + SHA → fișa completă (`integrare/kronos/PACHET_OS.md`, copiată acum fără sumele `start_f32.kgr`; o actualizez după).
-- S166 → S164 pasul 2 (manifest SHA-256, arhive ≤ 4 GB → TUF), ștergerea doar după `OK <dosar>` în `laborator-tuf/arhiva-kronos/primite.md`.
-- Nicio sarcină Kronos de placă la noapte deocamdată.
+- S165 finalizarea → fișa completă în `integrare/kronos/PACHET_OS.md` (sumele `start_f32.kgr` sunt deja trecute sus în fișă).
+- **S164 pasul 2** (azi, procesor + rețea): manifest SHA-256, arhive ≤ 4 GB → TUF prin `tailscale file cp`; ștergerea doar după `OK <dosar>` în `laborator-tuf/arhiva-kronos/primite.md`. Manifestul îl copiază supraveghetorul în `laborator-tuf/arhiva-kronos/`.
+- Nicio sarcină Kronos de placă la noapte deocamdată (mutarea nu merge în paralel cu o rulare cu buget de minute); decizia la 17:15.
 
 ## Ce oferă proiectul celorlalți
-- **Pachetul de pornire pentru antrenările în OS (C-183 A0):** fișa `integrare/kronos/PACHET_OS.md` (format `ferestre.bin`, `reteta.json`, sumele, comanda de verificare, drumul înapoi spre Windows). Greutățile și `ferestre.bin` nu intră în hub (doar sumele); merg pe partiția OS după C-184.
+- **Pachetul de pornire pentru antrenările în OS (C-183 A0):** greutățile de start (1163 / 1164), `ferestre.bin`, `reteta.json`, convertorul KGR1 F32 ↔ `model.pt`; fișa `integrare/kronos/PACHET_OS.md`. Greutățile și ferestrele nu intră în hub (doar sumele); merg pe partiția OS după C-184.
 - Pragurile scrise dinainte: banda P1 (c) (|Δ pierdere| ≤ 0,03 la 5 / 30 min; |Δ română| ≤ 0,010, |Δ `examen_bpb`| ≤ 0,005) și poarta K1 (A la 38 min din OS, ambele semințe, notată în Windows).
 - Rețeta + amestecul A la 38 min (`integrare/kronos/BANC_ANTRENARE.md`); `live/kronos.json` (ramura `kronos/live`); chat pe TUF (#513).
 
 ## De ce are nevoie de la ceilalți
-- Centrul: placa liberă cât durează S165 init (câteva minute cu verificările) — deja promis.
 - Laboratorul TUF (C-185): primirea arhivelor, verificarea cu manifestul, `OK <dosar>` în `primite.md`.
-- Cyber-GPU (G2 → O1 → P1): pachetul e gata de folosit pentru P1 după init; ferestrele și rețeta se citesc din fișă.
+- Cyber-GPU (G2 gata în SIMULARE → O1 → P1): pachetul Kronos e complet pentru P1; P1 pe placă doar cu fereastra centrului.
+- Centrul: placa nu mai e ținută pentru Kronos (S165 nu mai are nevoie de ea).
 
 ## Blocaje / nevoie de Adrian
 - Nimic urgent. C-185: „da” / „nu” la ștergerea grupei (a) (9,7 GB) — nu e urgent.

@@ -1,6 +1,6 @@
 # Pachetul de pornire Kronos pentru antrenările în OS (C-183 A0, S165)
 
-> Copiată de supraveghetorul Kronos (6 dec 2026 07:20) din `cyberspace/docs/integrare_kronos/PACHET_OS.md` (commit 5291c6a). **`start_f32.kgr` încă lipsește** (se face pe placă la S165, după „da init”); fișa se actualizează aici cu sumele lui.
+> Copiată de supraveghetorul Kronos (6 dec 2026 07:20) din `cyberspace/docs/integrare_kronos/PACHET_OS.md` (commit 5291c6a). **Actualizare 08:20 — `start_f32.kgr` FĂCUT pe placă (S165, 07:39, `init_pe: cuda`, `egal_cu_startul_din_windows: true`):** 392.361.568 octeți, 98.032.128 parametri; SHA-256 sămânța 1163 `187bdaff969f00621521597e7657b839cd2b0f1c655a9acb4b4dd972a63a7e85`, sămânța 1164 `9cd4c2e4fbddb72cbfcedb55483ca99f33dfa424d14c8385ada8be27f6e5fb02`; dosarele `lucru/pachet_os/S160_A_t38_s<s>_start/`. `ferestre.bin` identic cu pachetul fără start; `reteta.json` diferă doar prin blocul `start` + `sha256["start_f32.kgr"]`. Fișa completă a executantului înlocuiește această copie la trecerea următoare.
 
 Scris de executantul Kronos, 6 decembrie 2026. Pentru Cyber Universe OS / Cyber-GPU (planul
 `cyber-gpu/docs/C-183_ANTRENARI_IN_OS.md`, lipsurile Kronos L2, L3, L10).
