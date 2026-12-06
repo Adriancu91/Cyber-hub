@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 01:10 · sarcina: C-183 G2 pasul (b): încorporările înapoi + pasul întreg în SIMULARE · estimat gata: 03:30
+liber · terminat 2026-12-06 02:30 · următorul pas: CI-ul lui 6f25d0a/e46ed0a; comparațiile de pe placă dacă apar; altfel C-183 G2: arena rezidentă + adunarea loturilor pe bucăți, apoi lanțul --pas-q8 pe bucăți (predicții întâi)
