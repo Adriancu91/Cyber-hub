@@ -24,3 +24,6 @@ Respinse: multi-token, curățenia datelor, value embeddings, softcap. U-net = o
 
 ## Decizia lui Adrian
 6 dec 10:09: „da L”. V1 („2 din 4”) NU a fost aprobat pentru Cyber-GPU.
+
+## V1 („2 din 4”) — PARCAT (6 dec 10:11)
+Adrian a întrebat ce recomandă centrul; recomandarea: nu acum (câștig pe pasul întreg probabil < 0,8 ms / sub 10 %; cere greutăți tăiate = pierdere de învățare tocmai când C-187 caută câștig; muncă mare în driver în plin C-183). De reluat când Kronos crește și înmulțirile domină pasul.
