@@ -1,1 +1,1 @@
-liber · terminat 2026-12-06 21:11 · următorul pas: comparația os-611 cu AD1–AD5 când rulează (după S164 → K2); CI 739a324 verde; altfel oprire scurtă
+liber · terminat 2026-12-06 22:11 · următorul pas: comparația os-611 cu AD1–AD5 când rulează (după S164 → K2); CI 739a324 verde; altfel oprire scurtă
