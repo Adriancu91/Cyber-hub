@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 19:11 · sarcina: CI 615 → os-615; wip/P6-386 în main → os-616 · estimat gata: 20:30
+liber · terminat 2026-12-06 20:09 · următorul pas: CI 616 verde → os-616 + GATA DE TEST (cpu proba-rezervare 500); P6-351 cu Adrian
