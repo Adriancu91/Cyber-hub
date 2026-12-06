@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 10:41 · sarcina: CI 611 → os-611 GATA DE TEST; apoi unirea wip/unire-tuf-14 (P6-377) în main · estimat gata: 11:45
+liber · terminat 2026-12-06 11:37 · următorul pas: CI 612 (47633796841, unirea K.G.B.) verde → Release os-612 (nimic nou pentru placă); dacă e roșu, repară întâi; apoi P6-376 pasul 3 odată cu O1, P6-351 cu Adrian

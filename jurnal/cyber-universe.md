@@ -617,3 +617,4 @@
 - 2026-12-06 08:50 · CI 609 oprit la 75 min (scenariul adunării lipsea din tabelul de durate) → tabel reparat; P6-370 (unirea TUF 8) + P6-376 (C-183 G2: crate-urile 8a867ed + `antrenare bucati-sim`, K=1 bit cu bit, K=4 = oracolul) în main → CI 610; --pas-q8-adunare-2 vine în os-610.
 - 2026-12-06 09:40 · CI 610 roșu doar în testul `log` (lista din /bin schimbată de aplicațiile TUF) → reparat; unirile TUF P6-371 … 375 (wip/unire-tuf-9 … 13) testate în QEMU și unite în main → CI 611; --pas-q8-adunare-2 vine în os-611.
 - 2026-12-06 10:40 · CI 611 încă rulează (18/41 verzi, niciun roșu); P6-377 (unirea K.G.B.: SYS_SEEK/SYS_TRUNCATE, programele office K.G.B. în OS, licențe verificate) TREC local pe wip/unire-tuf-14, în main după os-611; nimic nou pentru placă.
+- 2026-12-06 11:35 · CI 611 VERDE → os-611 GATA DE TEST (--pas-q8-adunare-2, martor / adunare / martor / adunare, lot 6); P6-377 (unirea K.G.B.) în main, boot fs-seek kgb TREC → CI 612, nimic nou pentru placă.
