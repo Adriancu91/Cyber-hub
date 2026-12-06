@@ -1,8 +1,22 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 09:49 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 09:53 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #91 gata: verdictele L1–L5 (6 dec)
+## Acum — #92 gata: viteza V1–V4 pe placa TUF (6 dec)
+
+Tabelul e în `rezultate-simulari.md` („Rezultate viteză”), datele brute în `simulari/viteza-92.jsonl`.
+
+| Idee | Rezultat | Verdict |
+|---|---|---|
+| V1 „2 din 4” | 1,04–1,21× pe înmulțiri | OPȚIUNE (cere greutăți tăiate, cu efect pe învățare) |
+| V2 pas înregistrat | 1,00–1,02× | NU pe TUF |
+| V3 lipirea operațiilor | 1,10–1,11× | DA, dar deja știut în proiect; „megakernel” adevărat nemăsurat |
+| V4 L2 | 1,01× | NU (L2 de 3 MB) |
+
+- **Lotul simulări:** #90, #91, #92 și #93 sunt gata. Câștigătoarele (L3, L1, L5d; V1 ca opțiune) așteaptă „da”-ul lui Adrian pentru Kronos / Cyber-GPU.
+- **#89:** primirea arhivelor rulează. Deocamdată a sosit doar manifestul.
+
+## Gata — #91 gata: verdictele L1–L5 (6 dec)
 
 Tabelul complet e în `rezultate-simulari.md`. Datele brute sunt în `simulari/rulari-91.jsonl` (24 de rulări).
 

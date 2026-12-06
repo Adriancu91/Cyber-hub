@@ -1,0 +1,9 @@
+{"idee": "V1-2din4", "forma": [16384, 512, 2048], "dens_ms": 1.819, "rar_ms": 1.741, "zgomot_ms": 0.178, "castig": 1.044, "eroare_max": 0.0625, "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU", "max_temp": 59.78}
+{"idee": "V1-2din4", "forma": [16384, 2048, 512], "dens_ms": 1.523, "rar_ms": 1.288, "zgomot_ms": 0.117, "castig": 1.183, "eroare_max": 0.125, "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU", "max_temp": 59.78}
+{"idee": "V1-2din4", "forma": [16384, 2048, 8192], "dens_ms": 22.702, "rar_ms": 19.569, "zgomot_ms": 2.004, "castig": 1.16, "eroare_max": 0.125, "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU", "max_temp": 59.78}
+{"idee": "V1-2din4", "forma": [16384, 8192, 2048], "dens_ms": 22.753, "rar_ms": 18.781, "zgomot_ms": 1.347, "castig": 1.211, "eroare_max": 0.25, "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU", "max_temp": 59.78}
+{"idee": "V2-pas-inregistrat", "batch": 32, "d": 512, "obisnuit_ms": 140.005, "graf_ms": 140.261, "zgomot_ms": 2.408, "castig": 0.998, "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU", "max_temp": 75.69}
+{"idee": "V2-pas-inregistrat", "batch": 8, "d": 512, "obisnuit_ms": 39.985, "graf_ms": 39.392, "zgomot_ms": 2.318, "castig": 1.015, "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU", "max_temp": 75.69}
+{"idee": "V2-pas-inregistrat", "batch": 8, "d": 256, "obisnuit_ms": 15.134, "graf_ms": 14.792, "zgomot_ms": 0.253, "castig": 1.023, "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU", "max_temp": 77.41}
+{"idee": "V3-mai-putine-nuclee", "rezultate_ms_zgomot_compilare_s": {"obisnuit": [141.704, 1.555, 6.4], "default": [128.885, 1.662, 13.8], "max-autotune": [127.224, 2.286, 75.4]}, "castig_default": 1.099, "castig_max_autotune": 1.114, "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU", "max_temp": 79.78}
+{"idee": "V4-L2", "l2_MB": 3.0, "fara_ms": 3.494, "cu_ms": 3.452, "zgomot_ms": 0.083, "castig": 1.012, "cod_cuda": [0, 0], "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU", "max_temp": 79.78}

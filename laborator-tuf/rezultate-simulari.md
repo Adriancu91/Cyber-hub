@@ -62,6 +62,18 @@ Rulări: 3 000 de pași, 2 semințe fiecare. Diferența e media celor două semi
 
 **L3 câștigă probabil și pentru că, la același număr de octeți pe pas, vede de 2–4 ori mai multe bucăți diferite de text la început.** Câștigul ar trebui să se păstreze și la Kronos, dar se măsoară acolo.
 
+## Rezultate viteză (#92, 6 dec)
+Pe placa TUF, față de PyTorch obișnuit, pe aceeași muncă. Fiecare valoare e mediana a 20–30 de repetări. Datele: `simulari/viteza-92.jsonl`.
+
+| Idee | Predicție | Măsurat | Verdict | Cost de legare în Cyber-GPU |
+|---|---|---|---|---|
+| V1 „2 din 4” | mari 1,2–1,5×; mici 0,9–1,1× | mici: 1,04× (512→2048), 1,18× (2048→512); mari: 1,16× (2048→8192), 1,21× (8192→2048). Eroare față de dens: rotunjire fp16 (≤0,25) | **OPȚIUNE**: ~1,2× doar pe înmulțiri, deci pe pas ar fi mai puțin. Cere greutăți tăiate „2 din 4”, care schimbă și învățarea (de măsurat separat) | mare: tăierea greutăților + reantrenare |
+| V2 pas înregistrat (graf CUDA) | 1,02–1,10× la lot mare; 1,3–2× la lot mic | 1,00× (32×512), 1,015× (8×512), 1,02× (8, lățime 256) | **NU pe TUF**: la aceste mărimi placa e ocupată cu calculul, nu cu lansările. Pe plăci mai rapide cu pași mici poate ajuta (cursa nanogpt) | — |
+| V3 mai puține nuclee (`torch.compile`, ca pas spre „un singur program”) | 1,1–1,3×; 1,15–1,4× cu `max-autotune` | 1,10× implicit; 1,11× cu `max-autotune` (compilare 75 s) | **DA, dar deja știut**: lipirea operațiilor e încercată în proiect. Un nucleu persistent adevărat nu e măsurat (CUDA scris de mână, săptămâni) | — |
+| V4 date fierbinți în L2 (3 MB) | 1,0–1,1× | 1,012× (zgomot ±0,02) | **NU**: în zgomot. L2 e prea mic aici | — |
+
+**Pe scurt:** pe TUF, doar V1 (~1,2× pe înmulțiri mari) și lipirea de la V3 (~1,1×) aduc ceva. V2 și V4 nu. Rezultatele sunt pe placa laptopului (30 SM, 3 MB L2). Pe workstation (Ampere mare) se re-măsoară doar cu „da”-ul lui Adrian.
+
 ## Idei noi găsite în recordurile publice (#93)
 Surse:
 - tabelul de recorduri din `KellerJordan/modded-nanogpt`, citit pe 5 dec;
