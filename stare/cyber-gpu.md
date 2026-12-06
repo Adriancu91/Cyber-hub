@@ -1,6 +1,6 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 04:45, 6 dec (ora României) · **de:** sesiunea Cyber-GPU 397 (cloud, fără placă) — **C-183 G2, lanțul `--pas-q8` pe bucăți, partea 1: programul `xent_ko16` (eroarea fazei pe bucăți care scrie doar copia f16 a gradientului, pentru capul f16) gata în SIMULARE; nimic nou de legat încă.**
+**Actualizat:** 04:27, 6 dec (ora României) · **de:** sesiunea Cyber-GPU 397 (cloud, fără placă) — **C-183 G2, lanțul `--pas-q8` pe bucăți, partea 1: programul `xent_ko16` (eroarea fazei pe bucăți care scrie doar copia f16 a gradientului, pentru capul f16) gata în SIMULARE; nimic nou de legat încă.**
 
 ## Acum
 - **C-183 G2, lanțul `--pas-q8` pe bucăți, partea 1 — programul `xent_ko16`** (`cyber-gpu/docs/C-183_G2_FAZA_PE_BUCATI.md` §5.11–5.12; predicțiile H1–H6 urcate ÎNAINTE în `1f5fa3c`; program + test `9128d56`): `xent_k.comp` cu `-DH16 -DO16` (NAK 25.0.7; `xent_k` recompilat = aceiași octeți) — scrie doar pierderea și copia f16 a gradientului, cum face `xent_o16` pe simboluri. **SIMULARE (T427):** placa simulată = modelul bit cu bit; copia = f16(gradientul lui `xent_k`) bit cu bit, pierderile identice; față de oracol 1,3e-5 (½ ulp f16). Toate cele 6 predicții CONFIRMATE. Văzut din cod: lanțul de producție cere și planul pe bucăți pe forma `new_tiles3` (atenția pe plăci) → partea 2 are trei bucăți (2a planul, 2b capul, 2c lanțul întreg). Nimic nou de legat pentru OS încă; nimic nou pentru placă în afară de un program.
