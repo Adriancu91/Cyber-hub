@@ -32,3 +32,4 @@ Spațiu liber pe TUF: **833 GB liberi** din 937 GB (`df -h ~`, 5 dec), deci pest
 - OK laborator__S138_2 3 0.39
 - OK laborator__S138_3 3 0.39
 - OK laborator__S138_3b 3 0.39
+- OK laborator__S139_P 3 0.39
