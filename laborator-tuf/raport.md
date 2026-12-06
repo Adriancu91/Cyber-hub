@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-06 11:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-06 17:33 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #89: de ce merge încet transferul (6 dec, 11:20)
+## Acum — #91 partea a doua gata: ideile din recordurile 2026 (6 dec)
+
+Tabelul e în `rezultate-simulari.md`. Zgomotul e ±0,011 bpb.
+
+| Verdict | Idei |
+|---|---|
+| **DA** | R4 „smear” (−0,028, ambele semințe) |
+| **OPȚIUNE** | R2 fereastră care crește (−0,017); R6 fără primul MLP (−0,021, nu strică și scoate calcul); N1 perechi de octeți (−0,016) |
+| **NU** | R3 lot care crește (+0,072); R5 poarta de atenție (în zgomot); R1b documente pe bucăți (+0,017) |
+| **Nevalid** | R1 aliniere pe documente (prea puține documente în datele de probă; corectat cu R1b) |
+
+- **Propunere pentru centru:** R4 smear se poate adăuga la C-187, după L1 / L3 / L5d, dacă Adrian vrea. Rămâne decizia lui.
+- **Lotul simulări (#90–#93) e gata.** Placa TUF e liberă.
+- **#89:** 10 dosare verificate OK, niciun EȘEC. Restul sosesc încet.
+
+## Gata — #89: de ce merge încet transferul (6 dec, 11:20)
 
 - **Legătura nu trece prin releu.** `tailscale status` și `tailscale ping desktop-br58s2c` arată **„direct”**, nu „via DERP”, cu ping de ~31 ms.
 - **Dar TUF și workstation-ul nu sunt în aceeași rețea:**

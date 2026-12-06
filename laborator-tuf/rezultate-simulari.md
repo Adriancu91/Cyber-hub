@@ -75,6 +75,25 @@ Rulări: 3 000 de pași, 2 semințe fiecare. Diferența e media celor două semi
 
 **L3 câștigă probabil și pentru că, la același număr de octeți pe pas, vede de 2–4 ori mai multe bucăți diferite de text la început.** Câștigul ar trebui să se păstreze și la Kronos, dar se măsoară acolo.
 
+## Rezultate pentru ideile din recordurile 2026 (#91, partea a doua, 6 dec)
+Față de martor (1,2439), 2 semințe; zgomotul e ±0,011. Datele: `simulari/rulari-91.jsonl` (40 de rulări în total).
+
+| Idee | Predicție | Măsurat: diferența (cele 2 semințe) | Verdict | Cost de legare în Kronos |
+|---|---|---|---|---|
+| R1 aliniere pe documente (fereastra doar la începutul documentului) | 0 … +0,02 | **+5,12** (6,32 / 6,41) | **Test nevalid**: datele au doar ~4 600 de documente, deci doar ~4 600 de ferestre posibile, iar modelul le învață pe de rost. Nu spune nimic despre idee | — |
+| R1b documente pe bucăți (ferestre de la începutul documentului, din 512 în 512) | 0 … +0,02 | +0,017 (1,2641 / 1,2570) | **NU** aici (ca predicția). În cursă ajută la loturi mari, pe date mari | — |
+| R2 fereastră care crește (128 → 256 → 512) | 0 … +0,01 | **−0,017** (1,2298 / 1,2242) | **OPȚIUNE**: puțin mai bine, și pașii de la început sunt mai ieftini | mediu: mască de atenție pe pas |
+| R3 lot care crește (16 → 32 → 48) | −0,01 … +0,01 | +0,072 (1,3257 / 1,3069) | **NU** | — |
+| R4 „smear” | −0,005 … −0,02 | **−0,028** (1,2239 / 1,2084), ambele sub martor | **DA** (cel mai mic dintre câștigători) | mic: o poartă la intrare |
+| R5 poarta de atenție | −0,005 … 0 | −0,010 (1,2415 / 1,2266) | **NU** (în zgomot) | — |
+| R6 fără primul MLP | +0,005 … +0,02 | −0,021 (1,2482 / 1,1978), semințele nu se potrivesc | **OPȚIUNE**: nu strică și scoate calcul (~1/12 din MLP-uri) | mic |
+| N1 perechi de octeți (#93) | −0,02 … −0,05 | −0,016 (1,2278 / 1,2290), stabil | **OPȚIUNE**: mai mic decât prezis. La Kronos, pe cuvinte, ideea se schimbă (perechi de cuvinte) | mediu: +4 M parametri |
+
+**Pe scurt, pe tot #91:**
+- câștigătoare clare: L3, L1, L5d (deja trimise la Kronos, C-187) și R4 smear;
+- opțiuni: L5b, R2, R6, N1;
+- restul NU pe acest banc.
+
 ## Rezultate viteză (#92, 6 dec)
 Pe placa TUF, față de PyTorch obișnuit, pe aceeași muncă. Fiecare valoare e mediana a 20–30 de repetări. Datele: `simulari/viteza-92.jsonl`.
 
