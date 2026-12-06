@@ -612,3 +612,4 @@
 - 2026-12-06 01:35 · CI 607 încă rulează (12/41 verzi, niciun roșu); P6-366 pasul 2 (lanțul pasului ca funcție, fără schimbare) pe wip; P6-369 navigatorul TUF + 3 reparații de siguranță pe wip/unire-tuf-7; nimic nou pentru placă.
 - 2026-12-06 02:40 · CI 607 la 40/41 verzi, niciun roșu; P6-366 pasul 3 (a doua copie a zonelor + acc, sub comutator oprit, fără schimbare) pe wip/P6-366, testat; nimic nou pentru placă.
 - 2026-12-06 03:45 · CI 607 verde → os-607 (nimic nou pentru placă); P6-366 pașii 2–3 + navigatorul TUF (P6-369) uniți în main → CI 608; P6-366 pasul 4 (a)+(b) pe wip, testat; nimic nou pentru placă.
+- 2026-12-06 06:05 · CI 608 verde → os-608 (nimic nou pentru placă); P6-366 adunarea loturilor N = 2 (`--pas-q8-adunare-2`) gata în SIMULARE (= martorul) și unită în main → CI 609; GATA DE TEST la verde.
