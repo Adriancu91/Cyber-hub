@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 19:12 · sarcina: verificarea cozii C-157 (os-611 rulat?) + CI · estimat gata: 19:25
+liber · terminat 2026-12-06 19:14 · următorul pas: comparația os-611 cu AD1–AD5 când rulează (după S164 → S167/K2); CI 739a324 verde; altfel oprire scurtă
