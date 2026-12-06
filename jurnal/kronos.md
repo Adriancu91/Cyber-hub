@@ -268,3 +268,4 @@
 - 2026-12-06 12:40 · C-187 „Da acum” → S167 (L1) mutată pe ACUM, ziua (excepția C-149); S164 trimite în paralel; fără predare K2 (os-611) cât S164 trimite.
 - 2026-12-06 14:15 — S167 (L1) n-a pornit „acum”: executantul face o sarcină odată (S164 `in_lucru`), corect; greșeala supraveghetorului de la 12:40. S167 pornește în orice fereastră imediat după ce S164 termină de trimis (~18:00; 4 dosare `OK` pe TUF până acum).
 - 2026-12-06 14:20 — Adrian a confirmat (14:10): S167 (L1) după trimiterea S164, fără pornire manuală; coada neschimbată.
+- 2026-12-06 17:15 · S164 trimite mai departe pe TUF (9 dosare OK, ~34/48,5 GB) → sfârșit ~21–22; S167 (L1) pornește imediat după, noaptea.
