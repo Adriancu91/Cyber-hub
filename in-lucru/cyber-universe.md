@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 09:42 · sarcina: CI 611 → os-611 GATA DE TEST; apoi wip/tuf-kgb · estimat gata: 10:50
+liber · terminat 2026-12-06 10:42 · următorul pas: CI 611 verde → GATA DE TEST os-611 (--pas-q8-adunare-2); dacă e roșu, repară întâi; apoi wip/unire-tuf-14 (P6-377) în main → CI 612
