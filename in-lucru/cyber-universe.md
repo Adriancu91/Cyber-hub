@@ -1,1 +1,1 @@
-ocupat · început 2026-12-06 07:41 · sarcina: CI 609 → GATA DE TEST os-609; apoi unirea wip/unire-tuf-8 în main · estimat gata: 08:40
+liber · terminat 2026-12-06 08:52 · următorul pas: CI 610 verde → GATA DE TEST os-610 (--pas-q8-adunare-2); apoi wip/unire-tuf-9 în main (conflict mic în TASKS.md), apoi 10, 11, 12+13 câte unul pe CI
