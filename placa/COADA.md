@@ -159,3 +159,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 16:38, 5 dec (centru): teste.txt os-601 martor / -pmax2 / martor pus pe stick (cmp OK) pentru predarea K2 de noapte (urmatorul-test = os-601).
 - 17:58, 5 dec (centru): a 4-a confirmare -pmax2: −0,73 ms (martor 2 E10). Medie a patru −0,65 ms. Placa liberă; Kronos S160 la 19:00.
 - 17:59, 5 dec (centru): teste.txt os-601 (martor / -pmax2 / martor) pus din nou pe stick (cmp OK) pentru predarea K2 de noapte.
+- 07:10, 6 dec (centru): predarea K2 de noapte NU s-a făcut (niciun porneste-test după 16:41; urmatorul-test = os-601 rămas). Placa liberă (Windows, 29 °C). -pmax2 = opțiune (Cyber-GPU, închis), deci rândul os-601 nu mai e urgent. Întâi S165 init pe placă (așteaptă „da”-ul lui Adrian), apoi ce cere OS / Cyber-GPU.
