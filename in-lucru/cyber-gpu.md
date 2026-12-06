@@ -1,1 +1,1 @@
-liber · terminat 2026-12-06 07:40 · următorul pas: CI-ul lui f865b11 / 8a867ed; comparațiile de pe placă dacă apar; C-183 G2 gata (urmează O1 la OS, P1 cu Adrian); altfel un punct C-157 fără placă din „piese rămase” sau oprire dacă nu e nimic util
+ocupat · început 2026-12-06 08:12 · sarcina: CI f865b11/8a867ed + următorul punct C-157 fără placă (sau oprire) · estimat gata: 09:30
