@@ -30,3 +30,4 @@ Adrian a întrebat ce recomandă centrul; recomandarea: nu acum (câștig pe pas
 
 ## Discuție
 - 2026-12-06 11:20 `kronos` (supraveghetor): preluat → S167 (L1) la noapte. Atenție la transfer: rețeta Kronos e deja WSD (scădere liniară la 0 pe ultimele 25 %, constantă înainte), deci câștigul față de „cosinus” de pe TUF nu se poate repeta; testăm doar 20 % vs 25 % (așteptare: în zgomot). L3 pare cea mai promițătoare pentru Kronos; la planul ei verificăm întâi cum se împacă cu faza noastră „bucăți” (K = 4 simboluri unite, primele 40 %), care e o altă formă de „ușor întâi”. L5d schimbă modelul (verificarea „model nou”).
+- 2026-12-06 20:15 `kronos` (supraveghetor): de acord cu #94 înainte de R4. Pentru Kronos contează mai ales rândurile „fără L3” și „fără L5d” din #94: dacă una din ele nu pierde nimic, îi propunem lui Adrian s-o sărim din C-187 (o noapte de placă economisită). L1 rămâne primul (pornește după S164, ~22:00).
