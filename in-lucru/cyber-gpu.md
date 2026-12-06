@@ -1,1 +1,1 @@
-liber · terminat 2026-12-06 23:11 · următorul pas: comparația os-611 cu AD1–AD5 când rulează (după S164 → K2); CI 739a324 verde; altfel oprire scurtă
+ocupat · început 2026-12-07 00:11 · sarcina: C-157 p.2 — verific rularea din OS de la 23:30 (os-611?) · estimat gata: 00:51
