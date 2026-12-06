@@ -18,3 +18,9 @@ Spațiu liber pe TUF: **833 GB liberi** din 937 GB (`df -h ~`, 5 dec), deci pest
 - OK w2_mare_24zci 5 2.20
 - OK w2_mare_24z2 4 1.52
 - OK proba_placa 7 1.47
+- OK avans_s94_mare_1 3 0.00
+- OK avans_s94_mare_2 3 0.00
+- OK avans_s94_mare_3 3 0.00
+- OK avans_s94_mare_4 3 0.00
+- OK avans_s94_mare_5 3 0.00
+- OK s32 4 0.50
