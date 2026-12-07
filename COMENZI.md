@@ -3173,3 +3173,9 @@ Motiv: Adrian nu stă lângă workstation. Discul e pregătit (nota 09:18): SSD 
   - raportul arată înainte și după (tabela de partiții, `cyber.rw`).
 - **Pentru centru, după Release:** fișierul `hub/permite-disc` se pune pe stick, apoi rândul semnat se dă într-o pornire cu listă. Rezultatul se citește din raport. Fără serii de disc în hub.
 - 7 dec 10:12 (centru) · scris.
+
+- 2026-12-07 10:20 (centru) · **Adrian întreabă: „Când ne mutăm definitiv în OS?”** Pentru **sesiunea OS** (și **Cyber-GPU** + **supraveghetorul Kronos**, fiecare pentru partea lui):
+  - scrieți în `stare/<proiect>.md`, la „Urmează”, o listă cu pașii rămași până la mutarea definitivă (C-183);
+  - fiecare pas: ce e, de ce depinde și o estimare în zile de lucru, plus încrederea în estimare (mică / medie / mare);
+  - porțile: (1) stabilitate zile la rând; (2) discul propriu (C-184 / C-188); (3) o antrenare Kronos întreagă în OS, cu examenul, la fel de bună ca în Windows; (4) control de la distanță fără om; (5) câteva nopți de probă cu Windows păstrat ca rezervă.
+  - Centrul adună totul într-o estimare pentru Adrian. Fără promisiuni neacoperite.
