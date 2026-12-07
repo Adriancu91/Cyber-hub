@@ -1,8 +1,21 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 17:12 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 17:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: canvas, iframe gol, poziția elementelor absolute
+## Acum — N2 (#95): poziționare relativă, pagini de la dreapta la stânga, margini
+
+Navigator: [██████░░░░░░░░░░░░░░] 30,3 %
+
+- Deplasările „relative” în procente se calculează acum față de blocul în care stă cutia, nu față de fereastră.
+- Cutiile absolute se mută odată cu blocurile relative din jurul lor.
+- În paginile scrise de la dreapta la stânga, blocurile înguste stau lipite de marginea din dreapta, cum trebuie.
+- Marginile de jos se comportă corect lângă min-height și max-height.
+- Teste WPT: +56 trecute. Au căzut 4 teste care mergeau înainte din noroc: două folosesc JavaScript, două scrierea verticală.
+- Am încercat și foile de stil scrise în codarea japoneză Shift_JIS (cam 40 de teste). Le-am lăsat deoparte, pentru că ar cere un tabel mare de caractere.
+- Testele QEMU: 5 din 5. Commit eb53311 pe wip/tuf-navigator-n2.
+- Bucla CI (#97) merge; Wi-Fi (#96) așteaptă.
+
+## Gata — #95 navigator N2: canvas, iframe gol, poziția elementelor absolute
 Navigator: [██████░░░░░░░░░░░░░░] 30,3 %
 - Paginile cu `<canvas>` sau cu `<iframe>` gol se desenează acum, la mărimea corectă. Canvasul își ia mărimea din atributele lui.
 - Un element absolut de tip bloc aflat după text pornește acum, ca un bloc, sub rândul de text, de la margine.
