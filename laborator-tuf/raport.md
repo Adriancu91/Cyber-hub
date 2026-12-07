@@ -1,8 +1,17 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 13:43 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 13:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigatorul N2: mai multe straturi de fundal
+## Acum — #95 navigatorul N2: imagini SVG
+Navigator: [██████░░░░░░░░░░░░░░] 28,3 %
+
+- Navigatorul desenează acum imagini SVG (iconițe, sigle, desene vectoriale): ca fundal și ca imagine în pagină.
+  Codul SVG e scris de noi, după specificația publică W3C.
+- WPT: +210 teste (cele mai multe la mărimea fundalurilor). 3 pierdute: treceau doar pentru că SVG-ul nu se încărca.
+- QEMU: navigator, navigator-n1, navigator-n2 (cu o stea SVG nouă pe pagină), navigator-public trec. Commit a9ef2e3.
+- Urmează: degradeuri în SVG, `<svg>` direct în pagină, mărimea imaginilor fără dimensiuni.
+
+## Gata — #95 navigatorul N2: mai multe straturi de fundal
 Navigator: [██████░░░░░░░░░░░░░░] 28,1 %
 
 - Un element poate avea acum mai multe imagini / degradeuri de fundal, una peste alta (cum folosesc multe site-uri).
