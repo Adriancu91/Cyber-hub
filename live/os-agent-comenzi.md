@@ -5,4 +5,4 @@ Format: `### A-<număr> · <data ora> · stare: nou|preluat|gata|refuzat` + text
 
 (încă nicio comandă — agentul nu există încă pe placă)
 
-- 1 · preluat · stare · 2026-12-07 10:29
+- 1 · gata · stare · 2026-12-07 10:29 · rezultat: $ uptime / pornit de 40.42 s / $ mem / memorie: libera 130478 MiB, folosita 278908 KiB (heap 23624 / 86488 KiB) / $ lucrare stare / lucrarile din /usb/lucrari: / niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md) / $ net / I219-LM  MAC xx:x …
