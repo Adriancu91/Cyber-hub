@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 15:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 15:30 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: proporții în flex
+## Acum — #95 navigator N2: tabele aliniate pe linia de bază
+Navigator: [██████░░░░░░░░░░░░░░] 29,6 %
+- Textul din celulele aceluiași rând de tabel stă acum pe aceeași linie, iar tabelele puse în text se aliniază cu textul din jur.
+- Teste WPT: +33, 0 pierdute. Așezare 7221, flex/grid 1485. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
+- #97 CI viu; #96 așteaptă.
+
+## Gata — #95 navigator N2: proporții în flex
 Navigator: [██████░░░░░░░░░░░░░░] 29,6 %
 - Casetele cu proporție fixă din rânduri și coloane flex își iau corect latura lipsă.
 - Teste WPT: +7, 0 pierdute. Așezare 7188, flex/grid 1485. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
