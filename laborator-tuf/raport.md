@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 16:11 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 16:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: coloanele tabelelor
+## Acum — #95 navigator N2: înălțimea rândurilor după font
+Navigator: [██████░░░░░░░░░░░░░░] 29,9 %
+- Distanța dintre rânduri (când pagina nu o cere explicit) vine acum din fontul folosit, ca în browserele obișnuite.
+- Teste WPT: +63, 7 pierdute. Așezare 7559. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
+- #97 CI viu; #96 așteaptă.
+
+## Gata — #95 navigator N2: coloanele tabelelor
 Navigator: [██████░░░░░░░░░░░░░░] 29,9 %
 - Coloanele declarate cu `<col>` își arată acum culoarea de fundal și chenarul.
 - Teste WPT: +50, 6 pierdute (schimbări din JavaScript). Așezare 7504. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
