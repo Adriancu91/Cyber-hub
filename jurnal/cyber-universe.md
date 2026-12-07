@@ -644,3 +644,4 @@
 - 2026-12-07 08:23 · sesiunea OS 08:10: CI 620 tot în coadă; P6-393 (unirea N1 pașii 5–7: imagini JPEG/GIF/WebP, pagini publice) pe wip, se unește după os-620.
 - 2026-12-07 09:50 · sesiunea OS 08:41: CI 620 verde → os-620 publicat (GATA DE TEST: lista automată repornește după panică, heap pe rânduri); P6-393 (imaginile N1) în main, CI 621.
 - 2026-12-07 10:30 · sesiunea OS 10:10: P6-394 — proba `pregateste-disc` pe un SSD SATA ca Kingston-ul lui Adrian (223,5 GiB, MSR + partiție RAW) TRECE; AHCI vede controlerul workstation-ului (00:17.0); CI 621 în lucru.
+- 2026-12-07 10:55 · sesiunea OS 10:40: CI 621 roșu doar din încetineala GitHub la `navigator-public` → P6-395 (150 s / pagină); proba SATA P6-394 în main; CI 622 → os-622, nimic nou pentru placă.

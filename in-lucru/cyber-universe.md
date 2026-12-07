@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 10:41 · sarcina: CI 621 → os-621, apoi unirea wip/P6-394 (proba SATA) în main · estimat gata: 11:30
+liber · terminat 2026-12-07 10:55 · următorul pas: CI 622 verde → os-622 (nimic nou pentru placă); pregateste-disc pe SATA cu Adrian de față; cifra os-616
