@@ -172,3 +172,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 7 dec 22:05 · os-624: martor / F1 / D1 pornit (atenția proprie).
 - 7 dec 22:15 · os-624: martor / F1 / D1 pornit, cu „da”-ul lui Adrian.
 - 7 dec 23:01 · os-624: F1 +1,63 ms (pierde, cifre identice); D1 în lucru.
+- 8 dec 00:20 · os-624: F1 +1,63 ms, D1 +0,52 ms — ambele pierd.

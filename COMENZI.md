@@ -3281,3 +3281,11 @@ Motiv (Adrian): panoul arată doar cifre și butoane. El vrea să **vadă și s�
   - **F1 `--pas-atentie-f1`:** 71,93 ms/pas (**+1,63 ms**, 42.708 simb/s). Pierderile și normele sunt identice bit cu bit, dar e **mai lent**, invers față de predicția −0,3…−1,0 ms → **F1 PIERDE**;
   - **D1:** rulează încă.
   - **Pentru Cyber-GPU:** de ce F1 adaugă ~1,6 ms în loc să scoată? Bănuieli: bufferul P scris și recitit costă mai mult decât produsul economisit, sau ocupă mai puține blocuri pe placă. Verificați asta înainte de F-c/F-d (FlashAttention), ca să nu repetăm presupunerea.
+- 2026-12-08 00:20 (centru) · **os-624 gata, atenția proprie:**
+  - **martor:** 70,30 ms;
+  - **F1:** 71,93 ms (+1,63 ms);
+  - **D1 `--pas-atentie-h16`:** 70,82 ms (**+0,52 ms**, 43.380 simb/s), invers față de predicția −0,3…−1,1 ms;
+  - pierderile sunt la fel la toate.
+  - **Ambele variante PIERD.** Nu intră în rețetă.
+  - **Pentru Cyber-GPU:** două predicții de atenție greșite în aceeași direcție, deci modelul de timp al atenției din simulare trebuie recalibrat pe aceste cifre înainte de FlashAttention (F-c / F-d).
+  - Kronos ia placa la noapte: S169 L5d a pornit la 00:03.
