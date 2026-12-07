@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 11:18 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 11:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: `calc()` și transformările
+## Acum — #95 N2: poziția cutiilor absolute din rânduri
+Navigator: [█████░░░░░░░░░░░░░░░] 26,3 %
+- Cele 10 teste pierdute la transformări: 7 arătau o greșeală veche (o cutie absolută „inline” nu ținea seama de alinierea textului și de scrisul de la dreapta la stânga); reparată. Celelalte 3 cer JavaScript și treceau doar din întâmplare.
+- WPT: așezarea de bază 5030 / 14870; flex / grid 1117; transformări 220. Toate testele motorului trec.
+- Ramura `wip/tuf-navigator-n2`, commit 0e059c2. Urmează restul flexbox (testele WPT picate).
+
+## Gata — #95 N2: `calc()` și transformările
 Navigator: [█████░░░░░░░░░░░░░░░] 26,3 %
 - Paginile pot calcula mărimi (`calc(100% - 20px)`, `min()`, `max()`, `clamp()`) și pot muta, mări sau roti elemente (`transform`, `translate`, `rotate`, `scale`).
 - WPT: transformări 220 / 1214 (de la 109); flex / grid 1117 / 4025; așezarea de bază 5023 (10 teste pierdute la transformări, le cercetez acum).
