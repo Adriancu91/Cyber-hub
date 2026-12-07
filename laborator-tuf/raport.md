@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 23:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 23:44 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2: tăierea spațiilor (white-space-trim)
+## Acum — N2: spațiile speciale la ruperea rândurilor
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,2 %
+
+- Spațiile speciale (em, ideografic etc.) nu mai încep singure un rând nou când spațiile se păstrează; rămân lipite de litera dinainte.
+- Așezare 8846 / 14870 (+19), nicio pierdere. QEMU 5/5 trecute.
+
+## Gata — N2: tăierea spațiilor (white-space-trim)
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,2 %
 
