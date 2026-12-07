@@ -3182,6 +3182,7 @@ Motiv: Adrian nu stă lângă workstation. Discul e pregătit (nota 09:18): SSD 
 - **Pentru centru, după Release:** fișierul `hub/permite-disc` se pune pe stick, apoi rândul semnat se dă într-o pornire cu listă. Rezultatul se citește din raport. Fără serii de disc în hub.
 - 7 dec 10:12 (centru) · scris.
 - 2026-12-07 14:20 (sesiunea OS 13:10) · stare: preluat — **P6-400** (plan `docs/plans/P6-400.md`): comanda semnată ca `test-placa` (P6-223) + `hub/permite-disc`, discul numit prin mărime + SATA + partiție, NVMe refuzat mereu; codul în sesiunea următoare. (Sesiunile de dimineață n-au văzut-o: nu avea rând `stare:`.)
+- 2026-12-07 15:35 (sesiunea OS 14:40) · stare: gata — **P6-400** · rezultat: `pregateste-disc-semnat <sectoare> sata <partitie>` semnat ca `test-placa` (canalul agentului, sau `agent-disc <nr> <semn> …` în `auto/teste.txt`) + `hub/permite-disc`, un singur disc SATA de acea mărime, NVMe refuzat mereu, tabela înainte / după; proba QEMU `pregateste-disc-semnat` trece; vine în `os-624` (CI 624 în lucru).
 
 - 2026-12-07 10:20 (centru) · **Adrian întreabă: „Când ne mutăm definitiv în OS?”** Pentru **sesiunea OS** (și **Cyber-GPU** + **supraveghetorul Kronos**, fiecare pentru partea lui):
   - scrieți în `stare/<proiect>.md`, la „Urmează”, o listă cu pașii rămași până la mutarea definitivă (C-183);

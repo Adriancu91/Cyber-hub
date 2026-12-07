@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 14:41 · sarcina: CI 623 → os-623 GATA DE TEST; unire wip/P6-398 → CI 624 · estimat gata: 15:40
+liber · terminat 2026-12-07 15:36 · următorul pas: CI 624 verde → os-624 GATA DE TEST F1 + D1 (martor / F1 / D1 / martor) + C-188 (pregateste-disc-semnat); apoi P6-399 pasul 2 (serviciul telecomanda)
