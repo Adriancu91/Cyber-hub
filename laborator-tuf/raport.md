@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 22:23 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 22:29 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: textul monospace și tabelele absolute
+## Acum — #95 N2: blocuri lângă imagini plutitoare
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,0 %
+
+- Casetele care nu încap lângă o imagine sau un panou plutitor coboară acum corect sub el, și când lățimea lor e în procente.
+- Spațiul de după un element care „sare” sub un panou plutitor e acum calculat ca în browsere.
+- Teste de așezare trecute: 8630 (+6), flex / grid 1574 (+1), nicio pierdere. QEMU: 5 din 5.
+
+## Gata — #95 N2: textul monospace și tabelele absolute
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,0 %
 
