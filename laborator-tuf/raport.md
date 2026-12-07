@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 10:17 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 10:27 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: grid mai complet, „grid-lanes”, ordinea de desen
+## Acum — #95 N2: variabilele CSS (`--nume`, `var()`)
+Navigator: [█████░░░░░░░░░░░░░░░] 26,0 %
+- Paginile pot folosi acum variabile CSS (`--culoare: …; color: var(--culoare, rezervă)`), moștenite, și în prescurtări; ciclurile și variabilele lipsă sunt tratate cum cere standardul.
+- WPT: așezarea de bază 5006 / 14870 (de la 4866); flex / grid 1109 / 4025. Toate testele motorului trec.
+- Ramura `wip/tuf-navigator-n2`, commit 6acfe17. Urmează `calc()`, apoi transformările simple.
+- #97: bucla CI merge.
+
+## Gata — #95 navigator N2: grid mai complet, „grid-lanes”, ordinea de desen
 Navigator: [█████░░░░░░░░░░░░░░░] 25,9 %
 
 - **Pe `wip/tuf-navigator-n2`** (commit `39ca8a1`):
