@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 15:01 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 15:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: pagini de la dreapta la stânga în grid / flex (7 dec)
+## Acum — #95 navigator N2: spațiile de la capătul rândului în `pre-wrap` (7 dec)
+Navigator: [██████░░░░░░░░░░░░░░] 29,5 %
+- În textul cu spațiile păstrate (`pre-wrap`, ca în căsuțele de text), spațiile de la capăt nu mai mută cuvintele pe rândul următor și nu mai strică alinierea la dreapta / centru când nu încap.
+- WPT +28, 0 pierdute (așezarea de bază 7090 → 7118).
+- Testele motorului și QEMU (navigator, n1, n2, stil, web) trec.
+- Ramura `wip/tuf-navigator-n2`, împinsă. #97 CI viu; #96 așteaptă.
+
+## Gata — #95 navigator N2: pagini de la dreapta la stânga în grid / flex (7 dec)
 Navigator: [██████░░░░░░░░░░░░░░] 29,5 %
 - Grid-urile și rândurile flex în `direction: rtl` (arabă, ebraică) pornesc acum din dreapta.
 - `margin-inline-start` și celelalte proprietăți „logice” se pun pe partea corectă în paginile de la dreapta la stânga.
