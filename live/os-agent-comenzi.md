@@ -4,3 +4,5 @@ Scrie aici DOAR centrul de comandă. Agentul din OS citește fișierul la ~2 min
 Format: `### A-<număr> · <data ora> · stare: nou|preluat|gata|refuzat` + textul comenzii + `rezultat:`.
 
 (încă nicio comandă — agentul nu există încă pe placă)
+
+- 1 · nou · stare
