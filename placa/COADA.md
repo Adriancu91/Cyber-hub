@@ -170,3 +170,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 7 dec 16:14 · lotul 8/9 refuzat la 15:17 (--date-reale doar lot 2/6); reluat fără --date-reale.
 - 7 dec 17:05 · RECORD 46.016 simb/s (117,6 %) la lot 9; lot 8 = 45.481; ambele în predicții.
 - 7 dec 22:05 · os-624: martor / F1 / D1 pornit (atenția proprie).
+- 7 dec 22:15 · os-624: martor / F1 / D1 pornit, cu „da”-ul lui Adrian.
