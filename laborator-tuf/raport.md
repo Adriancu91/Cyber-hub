@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 23:16 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 23:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2: text-wrap și spațiile Unicode
+## Acum — N2: regula WPT pentru referințe multiple
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,1 %
+
+- Unele teste WPT au două imagini de referință alternative. Unealta noastră cerea potrivire cu amândouă; regula oficială WPT cere cel puțin una. Am corectat unealta după documentația WPT (nu e umflare).
+- Așezare 8791 / 14870 (+30). QEMU 5/5 trecute.
+
+## Gata — N2: text-wrap și spațiile Unicode
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,1 %
 
