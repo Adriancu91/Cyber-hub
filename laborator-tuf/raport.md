@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 12:32 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 12:37 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: fundalul paginii
+## Acum — #95 N2: prima literă stilizată (`::first-letter`)
+Navigator: [█████░░░░░░░░░░░░░░░] 27,0 %
+- Navigatorul desenează acum prima literă a unui paragraf cu stilul ei. Exemplu: inițiala mare de la începutul unui articol. Punctuația din jurul literei e inclusă, cum cere standardul.
+- WPT: așezarea de bază 5662 / 14870 (de la 5305, +358), niciun test pierdut.
+- Commit a65f340 pe `wip/tuf-navigator-n2`. Urmează: `::first-line` (primul rând), apoi straturile multiple de fundal.
+
+## Gata — #95 N2: fundalul paginii
 Navigator: [█████░░░░░░░░░░░░░░░] 26,7 %
 - Fundalul paginii (de la `html` sau `body`) acoperă acum tot ecranul, cu imagine cu tot.
 - Am reparat o greșeală veche de așezare: marginile primului paragraf coborau toată pagina, deși nu trebuiau.
