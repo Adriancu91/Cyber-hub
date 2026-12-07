@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 08:41 · sarcina: Release os-620 + unire wip/P6-393 · estimat gata: 10:10
+liber · terminat 2026-12-07 09:50 · următorul pas: CI 621 verde → os-621 (nimic nou pentru placă); os-616 cpu proba-rezervare 500 → P6-388
