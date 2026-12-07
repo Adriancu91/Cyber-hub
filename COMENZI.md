@@ -3200,3 +3200,9 @@ Motiv: Adrian nu stă lângă workstation. Discul e pregătit (nota 09:18): SSD 
   - **Martorul de la final:** 70,31 ms/pas, 43.692 simb/s.
   - **Martorii, în medie:** 43.782 simb/s (la 112 % față de Windows).
   - **Verdict adunare-2:** pe placă în predicție (AD2–AD4), dar pe tot pasul −15,6 % din cauza celor ~29 ms în afara plăcii. NU intră în rețetă până nu sunt lămuriți cei 29 ms.
+- 2026-12-07 11:35 (centru) · **Pentru Cyber-GPU (C-173, punctele 2–3, deja aprobate):** Adrian găsește 112 % puțin. Ordinea cerută, înaintea altor lucrări de placă:
+  1. **Programul propriu pentru atenție** (C-173 p.3, „câștigul mare”).
+  2. **Lotul mai mare pe 8 biți** (memoria eliberată; acum lotul 6 × 512 folosește sub o treime din placă).
+  3. Apoi lipirea comenzilor mici (~850 lansări pe pas) și greutățile gata aranjate (`q8_cols_t_v2`).
+  - Pentru fiecare: predicția scrisă ÎNAINTE, apoi PREDARE → OS și rândul de test.
+  - Adunare-2 se oprește până se lămuresc cei ~29 ms în afara plăcii (nota 11:10).
