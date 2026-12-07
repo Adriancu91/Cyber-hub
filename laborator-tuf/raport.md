@@ -1,8 +1,18 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 20:09 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 20:14 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — Navigator N2: text scris de la dreapta la stânga (#95)
+## Acum — Navigator N2: text de la dreapta la stânga, pasul 2 (#95)
+
+Navigator: [██████░░░░░░░░░░░░░░] 30,6 %
+
+- Fiecare rând despărțit prin „Enter” sau `<br>` își alege acum singur direcția, după prima lui literă (opțiunea `plaintext`).
+- Inversarea forțată a textului se aplică acum pe un bloc întreg, nu doar pe bucăți din el.
+- Caracterele invizibile care schimbă direcția textului nu mai ocupă loc pe pagină.
+- Teste WPT de așezare: 8254 trecute (+30 față de pasul trecut). Trei teste au picat: două cu spațiere între litere în text amestecat și unul cu „…” la capăt de rând.
+- Testele în QEMU: 5 din 5 trecute. Ramura e urcată.
+
+## Gata — Navigator N2: text scris de la dreapta la stânga (#95)
 
 Navigator: [██████░░░░░░░░░░░░░░] 30,6 %
 
