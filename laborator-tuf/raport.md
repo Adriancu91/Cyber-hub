@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 17:01 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 17:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: liste goale
+## Acum — #95 navigator N2: `aspect-ratio` la blocuri
+Navigator: [██████░░░░░░░░░░░░░░] 30,2 %
+- Un bloc cu înălțime fixă și raport de aspect își calculează acum singur lățimea. Exemplu: înălțime 100 și raport 1/1 dau un pătrat.
+- Formele `auto 4/1` respectă regula din standard: raportul se aplică pe interiorul cutiei.
+- WPT: 17 teste câștigate, niciunul pierdut. Așezarea de bază are acum 7854 de teste trecute.
+- Corectură la raportul de dinainte: am scris greșit „buline lui”; corect este „bulina lui”.
+- Testele motorului trec (unul nou). QEMU: 5/5. Bucla CI #97 rulează, #96 așteaptă.
+
+## Gata — #95 navigator N2: liste goale
 Navigator: [██████░░░░░░░░░░░░░░] 30,2 %
 - Un element de listă fără conținut are acum înălțimea unui rând, iar buline lui stă la locul corect. Așa fac și browserele.
 - WPT: 6 teste câștigate, niciunul pierdut. Așezarea de bază are acum 7837 de teste trecute.
