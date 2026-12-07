@@ -1,8 +1,13 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 13:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 13:11 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: tabele fără `<table>`
+## Acum — #95 N2: rânduri de tabel anonime
+Navigator: [██████░░░░░░░░░░░░░░] 27,9 %
+- Am corectat regula care adună celulele rătăcite într-un singur rând. Am reparat și textul care se pierdea dintr-o celulă anonimă care avea și blocuri.
+- WPT: așezarea de bază 6549 / 14870 (+5), niciun test pierdut. Commit b743f34.
+
+## Gata — #95 N2: tabele fără `<table>`
 Navigator: [██████░░░░░░░░░░░░░░] 27,9 %
 - Unele site-uri așază conținutul ca tabel doar prin CSS (`display: table-cell`), fără `<table>`. Navigatorul pune acum un tabel în jurul acestor celule, cum cere standardul. Înainte, celulele ieșeau una sub alta.
 - WPT: așezarea de bază 6544 / 14870 (de la 6488). Am câștigat 62 de teste și am pierdut 9: trei cer JavaScript, trei sunt transformări pe un grup de rânduri, iar trei sunt cazuri rare.
