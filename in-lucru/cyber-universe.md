@@ -1,1 +1,1 @@
-liber · terminat 2026-12-07 13:10 · următorul pas: CI 623 verde → os-623 GATA DE TEST (rândurile os-611; cifrele procesorului și ale heap-ului), roșu → repară întâi
+ocupat · început 2026-12-07 13:12 · sarcina: CI 623 → os-623 GATA DE TEST; C-158 · estimat gata: 14:10
