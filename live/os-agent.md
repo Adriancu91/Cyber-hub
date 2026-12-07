@@ -1,13 +1,17 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-07 22:39 (ceasul OS-ului) · tura 10 · fara abateri noi
+**Actualizat:** 2026-12-07 22:41 (ceasul OS-ului) · tura 11 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-07 22:30; urmatorul la abatere sau la ~10 min)
-Calculatorul e pornit de aproximativ 11 minute (649 s). Ruleaza lista automata, pasul 1 din 3: un test lung al placii (viteza, antrenare, atentie, pasi v5–v9, date reale etc.). Raportul se scrie in /usb/auto/raport-20261207-2219.txt.
-Nu exista alte lucrari in curs, iar in jurnal nu a aparut niciun rand nou. Din acest motiv nu am cifre de pasi, viteza, pierderi sau temperatura.
-Memorie: liber aproximativ 127 GiB, folosit aproximativ 1 GiB. Zona de lucru (heap) e plina in proportie de 96% (633962 din 659872 KiB).
-Reteaua e conectata la 100 Mb/s (588 de pachete trimise, 1126 primite).
-Nu apare nicio eroare. Testul din pasul 1 nu s-a terminat inca.
+## Rezumatul lui Claude (2026-12-07 22:41, acum)
+**Acum ruleaza:** pasul 2 din 3 al listei automate, testul placii video. Calculatorul e pornit de circa 21 de minute.
+
+**Antrenarea mica (antrenare-mini) a trecut (verdict 1):** 10 pasi facuti pe placa, cam 4,3 ms pe pas intreg, din care 3,6 ms pe placa. Viteza e de aproximativ 17.700 simboluri pe secunda.
+
+**Pierderea:** abaterea fata de calculul de referinta e foarte mica (pierdere 0,0000001, greutati 0,0000088).
+
+**Abatere:** antrenare-513 (lot de 6 secvente) arata deocamdata verdict 0. Inca nu se vede daca a picat sau doar nu s-a terminat.
+
+**Memorie:** libera circa 126 GiB, folosita circa 1,2 GiB. Reteaua merge la 100 Mb/s. Temperatura nu apare in date, iar in jurnal nu sunt erori sau avertismente.
 
 ## Abateri noi
 - niciuna
@@ -15,20 +19,17 @@ Nu apare nicio eroare. Testul din pasul 1 nu s-a terminat inca.
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1153.89 s
+pornit de 1291.44 s
 $ mem
-memorie: libera 129498 MiB, folosita 1282708 KiB (heap 132757 / 905648 KiB)
+memorie: libera 129498 MiB, folosita 1282708 KiB (heap 393364 / 905648 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
-
-(comanda inca ruleaza dupa 10 s; nu mai astept)
-$ net
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
-cyber> net
+$ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 1795, primite 2562
+  pachete trimise 1866, primite 2707
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1d64000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01d64000, RDBAH 00000000, RDH 00000002, RDT 00000001, TDH 00000003, TDT 00000003 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01d64000, RDBAH 00000000, RDH 00000013, RDT 00000012, TDH 0000000a, TDT 0000000a (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261207-2219.txt); ultimul rand pornit: [2/3] test-placa --tablou-viteza --antrenare-mini --vram --antrenare-513 --placi3 --mm-placi --colsum-impartit --mixt-513 --mixt-513-rapid --lot-prin-ram --doua-locuri --atentie-tc16 --atentie-v4 --atentie-ds --pas-v5 --pas-v6 --pas-v7 --pas-v8 --pas-v8-garda --pas-atentie-fwd-tc --pas-rezidual-lipit --pas-gelu-lipit --pas-v8r --pas-gelu-inainte-lipit --pas-rezidual-inainte-lipit --pas-coada-pf --pas-v9 --pas-100k --pas-treapta --pas-v9-nt-plin --pas-q8 --pas-atentie-f1 --date-reale --lot-513 6
@@ -36,9 +37,9 @@ in lucru (/usb/auto/raport-20261207-2219.txt); ultimul rand pornit: [2/3] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[1152.020] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
-[1152.060] INFO  gpu: jurnal: bar0 w 0x001700: 0x00000000 <- 0x00001250 => 0x00001250
-[1152.090] INFO  gpu: jurnal: bar0 w 0x001700: 0x00001250 <- 0x0000101f => 0x0000101f
-[1152.130] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000101f <- 0x00000000 => 0x00000000
-[1167.110] INFO  gpu: jurnal: text kg kronos --gpu model = "kronos_513_q8_0.kgr"
+[1265.660] INFO  gpu: jurnal: valoare kt antrenare-mini trimitere: inregistrarile citite (us median) = 0x0000000e
+[1265.700] INFO  gpu: jurnal: valoare kt antrenare-mini verdict (1/0) = 0x00000001
+[1265.740] INFO  gpu: jurnal: valoare kt antrenare-513 verdict (1/0) = 0x00000000
+[1265.780] INFO  gpu: jurnal: valoare kt pas-513 ram contigua luata la inceput (E11) = 0x00000001
+[1265.820] INFO  gpu: jurnal: valoare kt antrenare-513 lot (secvente pe pas) = 0x00000006
 ```
