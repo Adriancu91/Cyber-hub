@@ -1,8 +1,18 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 22:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 23:07 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: `margin-trim`
+## Acum — N2: ruperea rândurilor (word-break, wbr)
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,1 %
+
+- `break-all` respectă acum punctuația: nu începe un rând cu punct, bară sau paranteză de închidere.
+- `keep-all` ține împreună cuvintele chinezești / japoneze / coreene; rupe după virgula ideografică, iar dacă nimic nu încape, rupe totuși.
+- `auto-phrase` (japoneză) ghicește frazele simplu; `<wbr>` marchează acum un loc de rupere.
+- Așezare 8736 / 14870 (+18). O pierdere acceptată: un test thailandez care trecea din întâmplare.
+- QEMU 5/5 trecute. Commit `107cbca` pe `wip/tuf-navigator-n2`.
+
+## Gata — #95 N2: `margin-trim`
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,1 %
 
