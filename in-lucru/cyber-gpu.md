@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 13:12 · sarcina: centrul 11:35 p.2 — lotul mai mare pe 8 biți (plan + predicții întâi) · estimat gata: 14:05
+liber · terminat 2026-12-07 14:00 · următorul pas: rândurile F1 / h16 / lot 8 / lot 9 pe placă; altfel P refăcut pe attn_fwd_tc (lot 12), SIMULARE
