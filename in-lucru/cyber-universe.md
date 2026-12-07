@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 11:41 · sarcina: CI 622 → os-622, apoi wip/P6-396 → os-623 · estimat gata: 13:10
+liber · terminat 2026-12-07 13:10 · următorul pas: CI 623 verde → os-623 GATA DE TEST (rândurile os-611; cifrele procesorului și ale heap-ului), roșu → repară întâi

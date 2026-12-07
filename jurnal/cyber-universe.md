@@ -646,3 +646,4 @@
 - 2026-12-07 10:30 · sesiunea OS 10:10: P6-394 — proba `pregateste-disc` pe un SSD SATA ca Kingston-ul lui Adrian (223,5 GiB, MSR + partiție RAW) TRECE; AHCI vede controlerul workstation-ului (00:17.0); CI 621 în lucru.
 - 2026-12-07 10:55 · sesiunea OS 10:40: CI 621 roșu doar din încetineala GitHub la `navigator-public` → P6-395 (150 s / pagină); proba SATA P6-394 în main; CI 622 → os-622, nimic nou pentru placă.
 - 2026-12-07 11:40 · Nota centrului 11:10 (adunare-2 ~29 ms în afara plăcii): pașii neregulați 66–970 ms + pasul 1 de 157,7 s pe procesor → bănuiala alocatorul pe heap fărâmițat; P6-396 (diagnostic pe procesor) pe `wip/P6-396`, intră după os-622.
+- 2026-12-07 13:10 · sesiunea OS 11:40: CI 622 verde → os-622 (nimic nou pentru placă); P6-396 (diagnosticul procesorului în pașii #513) în main → CI 623 → os-623 GATA DE TEST la verde.
