@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 11:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 11:33 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: poziția cutiilor absolute din rânduri
+## Acum — #95 N2: imaginile din flexbox / grid
+Navigator: [█████░░░░░░░░░░░░░░░] 26,4 %
+- Imaginile puse direct într-un rând flex sau într-o grilă nu se desenau deloc; acum se desenează (+53 teste WPT flex / grid: 1170 / 4025).
+- Așezarea de bază 5038 / 14870. Toate testele motorului trec.
+- Unealta WPT primește acum și un singur fișier și poate salva imaginile test / referință, ca să văd diferențele.
+- Ramura `wip/tuf-navigator-n2`, commit d9edc96. Urmează `aspect-ratio` (raportul lățime / înălțime, des folosit pe site-uri noi).
+
+## Gata — #95 N2: poziția cutiilor absolute din rânduri
 Navigator: [█████░░░░░░░░░░░░░░░] 26,3 %
 - Cele 10 teste pierdute la transformări: 7 arătau o greșeală veche (o cutie absolută „inline” nu ținea seama de alinierea textului și de scrisul de la dreapta la stânga); reparată. Celelalte 3 cer JavaScript și treceau doar din întâmplare.
 - WPT: așezarea de bază 5030 / 14870; flex / grid 1117; transformări 220. Toate testele motorului trec.
