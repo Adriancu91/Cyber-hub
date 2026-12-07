@@ -1,1 +1,1 @@
-liber · terminat 2026-12-07 03:48 · următorul pas: os-618 de pus pe stick; os-616 GATA DE TEST (cpu proba-rezervare 500); la cifra ≤ 1 % unește wip/P6-386-p4 (P6-388, CI verde); raportul listei de pe stick pentru C-179 p.3
+ocupat · început 2026-12-07 04:12 · sarcina: trecere C-158 (verific rezultate os-616 / raport stick / comenzi noi) · estimat gata: 04:25
