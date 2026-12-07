@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 16:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 17:01 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: culori `rec2020`, rotații exacte
+## Acum — #95 navigator N2: liste goale
+Navigator: [██████░░░░░░░░░░░░░░] 30,2 %
+- Un element de listă fără conținut are acum înălțimea unui rând, iar buline lui stă la locul corect. Așa fac și browserele.
+- WPT: 6 teste câștigate, niciunul pierdut. Așezarea de bază are acum 7837 de teste trecute.
+- Testele motorului trec (unul nou). QEMU: 5/5. Commit 46a0f9b. Bucla CI #97 rulează, #96 așteaptă.
+
+## Gata — #95 navigator N2: culori `rec2020`, rotații exacte
 Navigator: [██████░░░░░░░░░░░░░░] 30,2 %
 - Culorile din spațiul `rec2020` ies acum exact ca în browsere: am folosit formula nouă din standard.
 - O rotație de 360° (sau 90°, 180°) nu mai strică puțin marginile textului.
