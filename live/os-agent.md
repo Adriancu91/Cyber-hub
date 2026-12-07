@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-07 11:08 (ceasul OS-ului) · tura 19 · fara abateri noi
+**Actualizat:** 2026-12-07 11:11 (ceasul OS-ului) · tura 20 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-07 11:01; urmatorul la abatere sau la ~10 min)
 **Ce ruleaza:** lista automata e la pasul 2 din 3, testul de placa video (`test-placa`) cu multe probe. Raportul se scrie in `/usb/auto/raport-20261207-1028.txt`. Calculatorul e pornit de circa 32 de minute. Nu exista lucrari in `/usb/lucrari`.
@@ -15,17 +15,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 2306.33 s
+pornit de 2443.33 s
 $ mem
-memorie: libera 125446 MiB, folosita 5432372 KiB (heap 26720 / 4970012 KiB)
+memorie: libera 125446 MiB, folosita 5432372 KiB (heap 374807 / 4970012 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 4191, primite 6309
+  pachete trimise 4256, primite 6495
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1d53000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01d53000, RDBAH 00000000, RDH 00000005, RDT 00000004, TDH 0000001f, TDT 0000001f (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01d53000, RDBAH 00000000, RDH 0000001f, RDT 0000001e, TDH 00000000, TDT 00000000 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261207-1028.txt); ultimul rand pornit: [3/3] test-placa --tablou-viteza --antrenare-mini --vram --antrenare-513 --placi3 --mm-placi --colsum-impartit --mixt-513 --mixt-513-rapid --lot-prin-ram --doua-locuri --atentie-tc16 --atentie-v4 --atentie-ds --pas-v5 --pas-v6 --pas-v7 --pas-v8 --pas-v8-garda --pas-atentie-fwd-tc --pas-rezidual-lipit --pas-gelu-lipit --pas-v8r --pas-gelu-inainte-lipit --pas-rezidual-inainte-lipit --pas-coada-pf --pas-v9 --pas-100k --pas-treapta --pas-v9-nt-plin --pas-q8 --date-reale --lot-513 6
@@ -33,9 +33,9 @@ in lucru (/usb/auto/raport-20261207-1028.txt); ultimul rand pornit: [3/3] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[2306.220] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000101f <- 0x00000000 => 0x00000000
-[2306.280] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
-[2306.320] INFO  gpu: jurnal: bar0 w 0x001700: 0x00000000 <- 0x0000124f => 0x0000124f
-[2306.360] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000124f <- 0x000010e6 => 0x000010e6
-[2306.400] INFO  gpu: jurnal: bar0 w 0x001700: 0x000010e6 <- 0x0000101f => 0x0000101f
+[2421.090] INFO  gpu: jurnal: valoare kt antrenare-mini trimitere: inregistrarile citite (us median) = 0x0000000d
+[2421.130] INFO  gpu: jurnal: valoare kt antrenare-mini verdict (1/0) = 0x00000001
+[2421.170] INFO  gpu: jurnal: valoare kt antrenare-513 verdict (1/0) = 0x00000000
+[2421.220] INFO  gpu: jurnal: valoare kt pas-513 ram contigua luata la inceput (E11) = 0x00000001
+[2421.260] INFO  gpu: jurnal: valoare kt antrenare-513 lot (secvente pe pas) = 0x00000006
 ```
