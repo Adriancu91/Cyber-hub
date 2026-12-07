@@ -1,1 +1,1 @@
-liber · terminat 2026-12-07 05:51 · următorul pas: CI 619 verde → Release os-619 (navigatorul v2, nimic nou pentru placă); commit-urile noi de pe wip/tuf-navigator-n1 de unit; os-616 GATA DE TEST (cpu proba-rezervare 500) → la ≤ 1 % unește wip/P6-386-p4 (P6-388); raportul listei de pe stick pentru C-179 p.3
+ocupat · început 2026-12-07 06:11 · sarcina: Release os-619 + coada C-158 (navigator N1, P6-388) · estimat gata: 07:30
