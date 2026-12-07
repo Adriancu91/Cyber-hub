@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 06:08 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 06:13 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N1, pasul 3 (așezarea paginii) gata
+## Acum — #95 N1 pasul 4 (fonturi) gata
+- Commit `5729a9e` pe `wip/tuf-navigator-n1`: cititor TrueType propriu (cmap 4/12, glife simple și compuse, kern), rasterizator propriu (arie acumulată, regula non-zero, margini netezite), cache de glife, înclinat/îngroșat făcut din contur.
+- Fonturile Go (BSD-3, licența păstrată în `boot/initrd/fonts/LICENSE-Go`) — au singure ș/ț cu virgulă; pentru alte fonturi se compun din s/t + virgulă.
+- Teste: 4 grupe noi (toate glifele celor 6 fonturi, metrici, măsurare, „O” gol în mijloc cu margini netede); toate testele vechi trec.
+- Pagina Wikipedia se așază cu fontul Go în ~22 ms.
+- Urmează pasul 5: pictarea + `/bin/navigator` pe motorul nou.
+
+## Gata — #95 N1, pasul 3 (așezarea paginii) gata
 
 Ramura `wip/tuf-navigator-n1` (commit 1b95477), modulul `web/src/layout/`:
 - **Arborele de cutii** din DOM și stiluri (blocuri anonime, elemente inline rupte în jurul blocurilor, rânduri și
