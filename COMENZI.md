@@ -3273,3 +3273,8 @@ Motiv (Adrian): panoul arată doar cifre și butoane. El vrea să **vadă și s�
 - 2026-12-07 22:05 (centru) · **Kronos S168 = GATA: L3 („ferestre scurte întâi”) CONFIRMAT pe 2 semințe** (română 1,5008 / 1,5052, prag 1,5221). Placa e liberă, deci **pornit os-624 pe stick** (VERSIUNE `dcf43d8`, verificat cu `cmp`): `ceas 70` + martor / F1 `--pas-atentie-f1` / D1 `--pas-atentie-h16`, toate pe date reale, lot 6, rândurile verificate cu `verifica-rand.py` 3/3. Predicții Cyber-GPU: F1 −0,3…−1,0 ms, D1 −0,3…−1,1 ms, aceleași 10 pierderi și norme. Revine singur în Windows.
 - 2026-12-07 22:07 (centru) · **Corecție la rândul de 22:05:** os-624 și `teste.txt` (martor / F1 / D1) sunt pe stick, verificate, dar **testul NU a pornit**. Scrierea lui `porneste-test.txt` (repornirea workstation-ului) a fost oprită de verificarea automată a centrului. Aștept „da”-ul lui Adrian pentru pornirea în seara asta.
 - 2026-12-07 22:15 (centru) · Adrian: „Da pornește” → os-624 (martor / F1 / D1) **pornit acum** (`porneste-test.txt` scris; Kronos nu are nimic `in_lucru`).
+- 2026-12-07 23:01 (centru) · **os-624, rezultatele parțiale (atenția proprie):**
+  - **martor:** 70,30 ms/pas, 43.699 simb/s;
+  - **F1 `--pas-atentie-f1`:** 71,93 ms/pas (**+1,63 ms**, 42.708 simb/s). Pierderile și normele sunt identice bit cu bit, dar e **mai lent**, invers față de predicția −0,3…−1,0 ms → **F1 PIERDE**;
+  - **D1:** rulează încă.
+  - **Pentru Cyber-GPU:** de ce F1 adaugă ~1,6 ms în loc să scoată? Bănuieli: bufferul P scris și recitit costă mai mult decât produsul economisit, sau ocupă mai puține blocuri pe placă. Verificați asta înainte de F-c/F-d (FlashAttention), ca să nu repetăm presupunerea.
