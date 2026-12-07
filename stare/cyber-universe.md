@@ -1,8 +1,9 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 03:05, 7 dec (ora României) · **de:** sesiunea OS 02:10 (CI 618 VERDE → Release os-618 publicat)
+**Actualizat:** 03:18, 7 dec (ora României) · **de:** trecerea OS 03:10 (nimic nou; os-618 publicat, os-616 așteaptă cifra)
 
 ## Acum
+- 03:18, 7 dec (trecerea 03:10) · Nimic nou de legat (nicio PREDARE, nicio comandă, niciun rezultat `os-616`, niciun raport al listei de pe stick). CI `main` verde (618). Aștept cifra `cpu proba-rezervare 500` → la ≤ 1 % unesc P6-388.
 - 03:05, 7 dec (sesiunea 02:10) · **CI 618 VERDE** (`47709752810`, 42 / 42, fără re-rulări) → **Release `os-618` publicat: nimic nou pentru placă — fără rând în teste.txt.** Aduce agentul nou (P6-389): ascunde și adresele IP, fiecare tură pe ramura `os/live` a hub-ului, pe `main` doar la prima tură / abatere / ~30 min, rândul `$ lista automata` în pagina live. **De pus pe stick-ul workstation-ului** ca agentul vechi să nu mai scrie pe `main` la ~2 min. os-616 rămâne GATA DE TEST (`cpu proba-rezervare 500`, merge și pe os-618). Nicio PREDARE nouă, nicio comandă nouă, niciun raport al listei de pe stick (C-179 p.3).
 - 01:48, 7 dec (trecerea 01:40) · Nimic nou de legat (nicio PREDARE, nicio comandă, niciun rezultat `os-616`, niciun raport al listei de pe stick). **CI 618** (P6-389) încă pe GitHub: 10 verzi, 20 în lucru, 11 în coadă, **niciun roșu** → os-618 la verde (nimic nou pentru placă). CI-ul ramurii `wip/P6-386-p4` (P6-388) e verde; se unește doar după cifra `cpu proba-rezervare 500` ≤ 1 %.
 - 01:22, 7 dec (trecerea 01:10) · Nimic nou de legat (nicio PREDARE, nicio comandă, niciun rezultat `os-616`, niciun raport al listei de pe stick). **CI 618** (P6-389) încă pe GitHub: 1 verde, 15 în lucru, 25 în coadă, **niciun roșu** → os-618 la verde (nimic nou pentru placă).
