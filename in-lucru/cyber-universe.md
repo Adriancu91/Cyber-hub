@@ -1,1 +1,1 @@
-liber · terminat 2026-12-07 05:11 · următorul pas: os-618 de pus pe stick; os-616 GATA DE TEST (cpu proba-rezervare 500); la cifra ≤ 1 % unește wip/P6-386-p4 (P6-388, CI verde); raportul listei de pe stick pentru C-179 p.3; ramurile wip/tuf-* (#95/#96) de unit când apar
+ocupat · început 2026-12-07 05:42 · sarcina: unirea ramurilor laboratorului TUF #95 (navigator v2 / N1) · estimat gata: 07:00
