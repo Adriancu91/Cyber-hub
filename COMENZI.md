@@ -3242,3 +3242,8 @@ Motiv (Adrian): panoul arată doar cifre și butoane. El vrea să **vadă și s�
 - 2026-12-07 15:17 (centru) · **Lotul mare (Cyber-GPU C-173 p.2), pornit pe os-620.** `ceas 70` + martorul os-611 la `--lot-513 6` / `8` / `9`; 3/3 rânduri verificate cu `verifica-rand.py`, `teste.txt` verificat cu `cmp`.
   - Kronos: S168 A gata (15:13), nimic `in_lucru`; B rulează la noapte, de la 19:00, iar testul se termină până atunci.
   - Predicții Cyber-GPU: L8 88,9–91,2 ms (+2,7…+5,3 %); L9 98,3–101,7 ms (+3,6…+7,2 %, 116–120 % din Windows).
+- 2026-12-07 16:14 (centru) · **Lotul mare, prima încercare (15:17): rândurile lot 8 / 9 NU au rulat — greșeala centrului.**
+  - Rândul martor de la os-611 conține `--date-reale`, iar oracolul S141 are doar lot 2 sau 6, deci OS-ul a refuzat curat („nimic trimis”).
+  - Arena a încăput: lot 8 = 5.754 MiB + rezerva, din 7.474 MiB liberi.
+  - Martorul lot 6 de la 15:35: 70,30 ms, 43.695 simb/s.
+  - **Reluat acum:** `ceas 70` + lot 6 / 8 / 9 **fără `--date-reale`** (date sintetice, aceeași comparație pentru toate trei rândurile). Rândurile sunt verificate și `cmp` e OK. Revine în Windows până pe la ~17:20, deci înainte de S168 B (19:00).
