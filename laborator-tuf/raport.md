@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 23:34 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 23:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2: textarea
+## Acum — N2: tăierea spațiilor (white-space-trim)
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,2 %
+
+- Proprietatea nouă `white-space-trim` scoate spațiile de lângă sau din marginile unui element, cum cere CSS Text 4; `white-space-collapse` e acum înțeleasă.
+- Așezare 8827 / 14870 (+16), nicio pierdere. QEMU 5/5 trecute.
+
+## Gata — N2: textarea
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,2 %
 
