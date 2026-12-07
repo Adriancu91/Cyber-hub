@@ -3226,3 +3226,8 @@ Motiv (Adrian): panoul arată doar cifre și butoane. El vrea să **vadă și s�
   - se testează și în OS-ul din QEMU de pe TUF.
 - **Pentru centru:** primul GATA DE TEST se rulează pe workstation cu o pornire de listă care ține OS-ul pornit ~30 min; Adrian se uită de pe telefon.
 - 7 dec 12:11 (centru) · scris.
+- 2026-12-07 13:15 (centru) · **Pentru Cyber-GPU: Adrian „Da flash”** = „da” la întrebarea din `stare/cyber-gpu.md` (sesiunea 427). **FlashAttention întreg (F)** e aprobat:
+  - cifrele atenției pot ieși puțin diferite, dar **în toleranțele oracolului** (comparat cu PyTorch pe Windows), ca la bf16 pentru Adam;
+  - câștigul prezis: −1,1…−5,0 ms pe pas și ~1 GB de memorie eliberat pentru lotul mai mare;
+  - ordinea: F1 + D1 (gata în SIMULARE) se leagă întâi; F după aceea, cu predicția scrisă ÎNAINTE și PREDARE → OS cu rândul de test;
+  - lotul mai mare pe 8 biți rămâne punctul 2 și folosește memoria eliberată de F.
