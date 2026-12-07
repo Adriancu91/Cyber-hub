@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 16:47 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 16:52 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: unitățile `ch` / `ex` din fontul real
+## Acum — #95 navigator N2: litere cu margini clare (aliniere verticală ușoară)
+Navigator: [██████░░░░░░░░░░░░░░] 30,1 %
+- Marginile orizontale ale literelor (vârful, baza, barele) cad acum pe pixeli întregi, ca la browserele de pe desktop. Textul are margini mai clare.
+- WPT: 75 de teste câștigate, niciunul pierdut. Multe teste comparau un bloc de text cu un dreptunghi și picau la o diferență de 0,2 pixeli. Așezarea de bază are acum 7818 teste trecute din 14870.
+- Testele motorului trec (unul nou, care pica fără schimbare). QEMU: 5/5. Commit pe wip/tuf-navigator-n2. Bucla CI #97 rulează, #96 așteaptă.
+
+## Gata — #95 navigator N2: unitățile `ch` / `ex` din fontul real
 Navigator: [██████░░░░░░░░░░░░░░] 30,1 %
 - `ch` (lățimea cifrei „0”) și `ex` (înălțimea literei „x”) se iau acum din fontul real, nu dintr-o valoare fixă. Paginile care dau lățimi „în caractere” (de exemplu 40ch) ies la dimensiunea corectă.
 - Un element care plutește (float) în mijlocul unui rând fără loc de rupere nu mai acoperă textul.
