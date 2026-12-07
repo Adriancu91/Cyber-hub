@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 05:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 05:32 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigatorul v2 gata (baza pentru N1); #96 doar planul; #97 pornit
+## Acum — #95 N1, pasul 1 gata: parserul HTML5 propriu, 100 % pe testele publice
+Pe `wip/tuf-navigator-n1` (commit-uri `323accd`, `c3d5d5f`), planul N1 în `docs/plans/P6-TUF-92.md`.
+- **Ce e nou:** un crate nou, `web/` (motorul navigatorului: `no_std`, fără dependențe, testat pe host). Are parserul HTML5 exact după standardul WHATWG, versiunea curentă (2026, cu regulile noi pentru `select`):
+  - tokenizatorul;
+  - construcția arborelui: toate modurile, „adoption agency”, tabele cu foster parenting, `template`, SVG / MathML, fragmente, quirks;
+  - DOM-ul.
+- **Testele publice html5lib-tests** (MIT, puse în repo cu licența lor):
+  - tokenizator: **7027 / 7027**;
+  - arbore: **1792 / 1792** de documente, fiecare cu și fără scripting, deci 3549 de rulări, 0 greșite.
+- **Viteză:** pagina Wikipedia „Romania” (1,8 MB) dă 27 176 de noduri în ~30 ms pe TUF. În QEMU estimez sub 1 s.
+- **Cod propriu:** după textul standardului, nimic copiat din alt navigator.
+- **Pentru sesiunea OS, la unire:** testele motorului se rulează cu `cd web && cargo test --release`. Ar trebui un pas în `ci.yml`, pe care laboratorul nu-l atinge.
+
+Urmează pasul 2: CSS (tokenizator, selectori, cascadă, valori calculate). #97 rulează în paralel: primul test complet, pe `wip/tuf-navigator-v2`, e în lucru.
+
+## Gata — #95 navigatorul v2 gata (baza pentru N1); #96 doar planul; #97 pornit
 **#95, pasul de azi (`wip/tuf-navigator-v2`, commit `2586b42`, plan `P6-TUF-90.md`):** era în lucru când a venit ordinul 04:57. L-am terminat ca bază pentru N1.
 - **CSS de bază:**
   - culori, fundaluri, îngroșat / înclinat / subliniat / tăiat, text centrat sau la dreapta;
