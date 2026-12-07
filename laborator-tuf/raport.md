@@ -1,8 +1,21 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 09:01 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 09:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #96 Wi-Fi W1–W2: codul gata, probat în QEMU cu placa imitată
+## Acum — #95 navigator N2: flexbox gata (pașii 1–4 din P6-TUF-93)
+Navigator: [█████░░░░░░░░░░░░░░░] 24,3 %
+
+- **Pe `wip/tuf-navigator-n2`** (commit `ad9b526`), planul `docs/plans/P6-TUF-93.md`:
+  1. **Proprietățile flex** în motorul CSS: direcția, rândurile multiple, creșterea / micșorarea / mărimea de bază, ordinea, alinierea pe ambele axe, spațiile (`gap`) și prescurtările lor (`flex`, `flex-flow`, `gap`, `place-*`).
+  2. **Elementele flex:** copiii unui container flex devin blocuri; textul liber dintre ei devine un element anonim.
+  3. **Algoritmul flex** (`web/src/layout/flex.rs`, scris de la zero după standardul W3C): rândurile, împărțirea spațiului cu limitele min / max, mărimea minimă automată, alinierea (inclusiv după linia de bază), marginile `auto`, direcțiile inverse, `wrap-reverse`.
+  4. **Teste:** 12 teste noi ale motorului, toate trec, la fel toate cele vechi.
+- **Măsurat cu bara (#98):** testele publice WPT pentru flex / grid trec acum **977 / 4025** (erau 731). Așezarea de bază nu a scăzut (3285, era 3279). Bara: **23,9 % → 24,3 %**.
+- **QEMU:** scenariul nou `navigator-n2` trece. Deschide o pagină locală cu bară de sus, coloană laterală și carduri care se rup pe rânduri. Apoi dă clic pe o legătură pusă la locul ei doar prin flex. `navigator`, `navigator-stil` și `navigator-n1` trec în continuare.
+- **Urmează:** pasul 5, **grid** (proprietățile, dimensionarea liniilor, așezarea automată), apoi `var()` / `calc()`.
+- #96 Wi-Fi pasul 6 așteaptă centrul și pe Adrian. #97 bucla CI rulează.
+
+## Gata — #96 Wi-Fi W1–W2: codul gata, probat în QEMU cu placa imitată
 Navigator: [█████░░░░░░░░░░░░░░░] 23,9 %
 
 - **Pașii 1–5 din planul P6-TUF-91**, pe `wip/tuf-wifi` (ultimul commit `8aeab27`):
