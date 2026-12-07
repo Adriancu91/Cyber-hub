@@ -171,3 +171,27 @@ Nu apare nicio eroare. Testul din pasul 1 nu s-a terminat inca.
 
 **Calculatorul** e pornit de aproximativ 32 de minute. Memorie libera: circa 126 GiB, folosita: circa 1,3 GiB. Reteaua merge la 100 Mb/s.
 
+2026-12-07 23:03 tura 21
+**Acum ruleaza:** lista automata, la ultimul pas (3 din 3), un test lung al placii (viteza, antrenari mici, memoria placii, date reale etc.). Raportul se scrie in /usb/auto/raport-20261207-2219.txt.
+
+**Pornit de:** aproximativ 43 de minute. Nicio lucrare in coada.
+
+**Memorie:** libera aproximativ 126 GiB, folosita aproximativ 1,35 GiB. Heap-ul e plin cam 61% (634 din 1037 MiB).
+
+**Retea:** legatura e activa la 100 Mb/s (3573 pachete trimise, 5512 primite).
+
+**Abateri:** in jurnal nu au aparut randuri noi, deci nu sunt cifre de pasi, viteza, pierderi sau temperatura. Testul nu s-a terminat inca. Nu se vad erori.
+
+2026-12-07 23:08 tura 1
+**Acum:** calculatorul e pornit de aproximativ 48 de minute. Lista automata ruleaza ultimul rand (3 din 3): un test lung al placii video, cu multe probe. Raportul se scrie in `/usb/auto/raport-20261207-2219.txt`.
+
+**Placa video:** toti cei 17 pasi de pornire au trecut, cu 5004 scrieri. Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Jurnalul complet are 7309 randuri.
+
+**Memorie si retea:** memoria libera e de circa 126 GiB, iar cea folosita de circa 1,2 GiB. Reteaua e conectata la 100 Mb/s. Scrierile pe USB dureaza in medie 4 ms, cea mai lunga 813 ms.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub („gh-trimite --rapoarte”) a esuat (cod 1).
+- Firul 5 a fost oprit fortat (cod -9).
+
+Jurnalul nu arata pierderi de antrenare, viteza pe pas sau temperatura.
+
