@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 02:11 · sarcina: C-158 — CI 618 → Release os-618; verific os-616 / PREDARE / comenzi · estimat gata: 02:45
+liber · terminat 2026-12-07 03:00 · următorul pas: os-618 publicat (de pus pe stick); os-616 GATA DE TEST (cpu proba-rezervare 500); la cifra ≤ 1 % unește wip/P6-386-p4 (P6-388, CI verde); raportul listei de pe stick pentru C-179 p.3
