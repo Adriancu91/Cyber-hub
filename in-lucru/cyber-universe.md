@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 19:12 · sarcina: CI 625 → os-625, rezultate os-623/624, coada C-158 · estimat gata: 20:30
+liber · terminat 2026-12-07 19:46 · următorul pas: CI 625 verde → os-625 (nimic nou pentru placă); apoi P6-402 în main → CI 626, apoi P6-403; rezultatele os-623 / os-624

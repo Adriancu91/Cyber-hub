@@ -2160,6 +2160,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-07 19:45 — CI 625 (telecomanda) încă rulează, niciun roșu → os-625 la verde (nimic nou pentru placă); nicio PREDARE / comandă nouă; uniri TUF P6-402 + P6-403 pregătite pe ramuri (C-181 b).
 - rezultat: 2026-12-07 03:18 — trecere scurtă: nicio PREDARE / comandă nouă; CI 618 verde, os-618 publicat; os-616 așteaptă cifra `cpu proba-rezervare 500`.
 - rezultat: 2026-12-07 01:48 — trecere scurtă: nicio PREDARE / comandă nouă; CI 618 (P6-389) încă rulează, niciun roșu → os-618 la verde; os-616 așteaptă cifra `cpu proba-rezervare 500`.
 - rezultat: 2026-12-07 01:22 — trecere scurtă: nicio PREDARE / comandă nouă; CI 618 (P6-389) încă rulează, niciun roșu → os-618 la verde; os-616 așteaptă cifra `cpu proba-rezervare 500`.
@@ -3056,6 +3057,8 @@ stare: preluat (2026-12-01 11:15, supraveghetor) — sarcina **S147** în `plan/
 - 5 dec 15:40 (sesiunea OS) · progres (b): P6-355 = `wip/tuf-panou-comenzi` (P6-TUF-03, butoanele + chatul Kronos) verificat și unit (reparat: `panou-comenzi.cheie` și jurnalul ei doar ale nucleului); `main` are acum unirile TUF P6-352 / P6-354 / P6-355 → CI 602 → Release. Rămân de unit: `tuf-actualizari` (+6, cu seiful), `tuf-ajutor`, `tuf-prima-pornire`, `tuf-panou-v3`, planurile `tuf-sinc` / `tuf-wifi-plan`.
 
 - 5 dec 23:15 (sesiunea OS) · progres (b): unirile 11–12 pe `wip/unire-tuf-6` — P6-367 (`wip/tuf-f1` + `wip/tuf-sanatate`: P6-TUF-46…50) și P6-368 (`wip/tuf-documente`: P6-TUF-52/53), verificate și testate (15 scenarii QEMU); în `main` după CI 606. Rămân: `tuf-navigator` (P6-TUF-51) … `tuf-kgb` (P6-TUF-86) + ramurile `tuf-panou-*`, `tuf-unelte-raport` și planurile laterale.
+
+- 7 dec 19:45 (sesiunea OS) · progres (b): **P6-402** = `wip/tuf-navigator-n1` pasul 7 (P6-TUF-92: heap cu liste pe mărimi, Wikipedia; păstrat 150 s pe pagină, limita 720 s) și **P6-403** = `wip/tuf-wifi` (P6-TUF-91 pașii 1–5; nimic scris în placă înainte de DA, firmware-ul nu e în repo) — verificate, TREC local (12 + 6 scenarii), pe ramuri; în `main` câte una după os-625. Pasul 6 Wi-Fi (proba pe laptop cu firmware-ul pe stick) rămâne la centru + Adrian. `wip/tuf-navigator-n2` încă în lucru la laborator.
 
 ### C-182 · kronos (supraveghetor + executant) · Kronos în panoul live: starea antrenării la minut + chatul pe procesor, pe TUF (Adrian, 5 dec 08:40)
 - data: 2026-12-05 09:00 · de la: Adrian (prin centru) · stare: preluat (2026-12-05 11:15, supraveghetor kronos) · (b) gata din partea Kronos · (a) preluat (2026-12-05 14:15, supraveghetor) — **S162 `aprobat`** în `plan/coada.md` (după „Da”-ul lui Adrian, 12:25); rândul din `cyberspace/CLAUDE.md` îl pune executantul ca prim pas al S162; azi pe procesor, activă la S160 dacă e gata înainte de 18:45
