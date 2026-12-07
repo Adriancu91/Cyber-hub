@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 15:15 · sarcina: C-173 F pasul F-b (NAK + attn_fwd_fa în SIMULARE) · estimat gata: 16:15
+liber · terminat 2026-12-07 15:42 · următorul pas: comparația lotului mare 6/8/9 (rulează acum) și rândurile F1 / h16; altfel C-173 F pasul F-c (attn_dsum + attn_back_kv_fa în SIMULARE)
