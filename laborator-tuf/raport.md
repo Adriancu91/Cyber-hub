@@ -1,8 +1,17 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 21:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 22:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: textul aliniat la ambele margini (justify)
+## Acum — #95 N2: liste și tabele (d43936d)
+
+Navigator: [██████░░░░░░░░░░░░░░] 30,9 %
+
+- Bulinele și numerele listelor puse „înăuntru” stau acum pe primul rând, lângă text, cum arată în browserele mari.
+- Numărătoarea listelor merge singură pentru fiecare element; spațiile goale dintr-un tabel nu mai fac celule în plus.
+- Teste de așezare trecute: 8569 (+25). Două pierderi acceptate: una cere JavaScript, una e un caz rar de text de la dreapta la stânga.
+- Testele OS în QEMU: 5 din 5 trecute. Bucla CI #97 merge.
+
+## Gata — #95 N2: textul aliniat la ambele margini (justify)
 Navigator: [██████░░░░░░░░░░░░░░] 30,9 %
 - Textul aliniat la ambele margini se vede acum corect: cuvintele se întind pe toată lățimea rândului (înainte se calcula, dar nu se desena).
 - Taburile, spațiul fără întrerupere și alți separatori de cuvinte se poartă ca în standard la aliniere.
