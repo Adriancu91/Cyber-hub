@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 12:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 13:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: contoarele CSS
+## Acum — #95 N2: tabele fără `<table>`
+Navigator: [██████░░░░░░░░░░░░░░] 27,9 %
+- Unele site-uri așază conținutul ca tabel doar prin CSS (`display: table-cell`), fără `<table>`. Navigatorul pune acum un tabel în jurul acestor celule, cum cere standardul. Înainte, celulele ieșeau una sub alta.
+- WPT: așezarea de bază 6544 / 14870 (de la 6488). Am câștigat 62 de teste și am pierdut 9: trei cer JavaScript, trei sunt transformări pe un grup de rânduri, iar trei sunt cazuri rare.
+- Commit 14ff75b pe `wip/tuf-navigator-n2`.
+
+## Gata — #95 N2: contoarele CSS
 Navigator: [██████░░░░░░░░░░░░░░] 27,8 %
 - Navigatorul știe acum să numeroteze singur titluri și secțiuni: 1., 1.i, 1.ii, 2. … sau 1.2.3. Așa arată cuprinsurile din multe documentații. Merg cifrele obișnuite, cele romane, literele și bulinele.
 - WPT: așezarea de bază 6488 / 14870 (de la 6353). Am câștigat 140 de teste și am pierdut 5 care treceau doar din întâmplare.
