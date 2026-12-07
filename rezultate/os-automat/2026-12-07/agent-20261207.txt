@@ -62,3 +62,35 @@ Jurnalul nu are cifre de pasi de antrenare, viteza, pierderi sau temperatura.
 - Placa de retea a raportat la pornire ca un pas de initializare ("LAN_INIT_DONE") nu a venit. Totusi legatura merge.
 - Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
 
+2026-12-07 15:30 tura 6
+**Ce ruleaza:** lista automata e la pasul 1 din 3, testul de placa (cu multe variante, inclusiv antrenare). Raportul se scrie in /usb/auto/raport-20261207-1519.txt. Nu ruleaza nicio lucrare separata.
+**Cifre:** calculatorul e pornit de aproximativ 11 minute. Memorie libera: circa 127 GB, folosita circa 1 GB. Zona de lucru interna (heap) e plina in proportie de 96%: 634 din 660 MB. Pentru pasi, viteza, pierderi si temperatura nu exista date.
+**Retea:** conectata la 100 Mb/s, cu 559 pachete trimise si 1225 primite.
+**Abateri:** nu sunt erori si nici avertismente. Jurnalul nu are randuri noi, iar testul nu s-a terminat inca.
+
+2026-12-07 15:41 tura 11
+**Acum ruleaza:** lista automata, pasul 2 din 3 (`test-placa`, cu multe teste). Calculatorul e pornit de circa 21,5 minute. Reteaua e conectata la 100 Mb/s.
+
+**antrenare-mini a trecut (verdict 1):** 10 pasi terminati pe placa. Un pas dureaza circa 3,6 ms pe placa si circa 4,3 ms cu tot cu transferurile. Viteza este de circa 17.700 simboluri pe secunda. Rezultatele sunt foarte apropiate de calculul de referinta: pierderea difera cu cel mult 0,0000001, greutatile cu cel mult 0,0000088.
+
+**Abatere:** testul antrenare-513 are deocamdata verdict 0, adica nu a trecut sau nu s-a terminat. A pornit cu 8 secvente pe pas, iar rezultatul final nu apare inca in jurnal.
+
+**Memorie:** sunt folositi circa 1,2 GiB si mai sunt liberi circa 126 GiB. Heap-ul este folosit cam 43% (384 din 884 MiB).
+
+**Temperatura:** nu apare in datele primite. In jurnal nu sunt erori sau avertismente.
+
+2026-12-07 15:49 tura 1
+**Acum ruleaza** lista automata, randul 3 din 3: testul mare al placii video. Calculatorul e pornit de aproximativ 29 de minute.
+
+**Placa video:** toti cei 17 pasi au trecut, cu 3213 scrieri. Placa are 8192 MiB memorie proprie.
+
+**Memorie:** libera 129675 MiB, folosita circa 1,05 GiB. Reteaua merge la 100 Mb/s.
+
+**Lipsesc din datele noi:** pasi de antrenare, viteza, pierderi si temperatura.
+
+**Abateri:**
+- Sistemul a refuzat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden.
+- Trimiterea rapoartelor pe GitHub (gh-trimite) a esuat, cu codul 1.
+- Firul 5 a fost oprit fortat (cod -9).
+- O scriere pe stick a durat 814 ms, desi media e 4,1 ms.
+
