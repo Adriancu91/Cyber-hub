@@ -1,8 +1,17 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 20:42 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 20:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2 (#95): spațiile ideografice
+## Acum — N2 (#95): rândurile în chineză / japoneză
+
+Navigator: [██████░░░░░░░░░░░░░░] 30,8 %
+
+- Ideogramele pe care fontul nu le are ocupă acum lățimea lor reală (un pătrat întreg), ca rândurile să se rupă la fel ca într-un navigator obișnuit.
+- Un rând nu mai începe cu o paranteză de închidere sau cu un semn de punctuație chinezesc / japonez, și nu se mai termină cu o paranteză de deschidere (regulile Unicode de rupere a rândului).
+- WPT așezarea de bază: 8443 (de la 8276), +171. 4 teste pierdute, care treceau din noroc (funcții de spațiere a punctuației încă nefăcute).
+- Testele pe calculator trec; QEMU 5 din 5. Commit pe wip/tuf-navigator-n2.
+
+## Gata — N2 (#95): spațiile ideografice
 
 Navigator: [██████░░░░░░░░░░░░░░] 30,7 %
 
