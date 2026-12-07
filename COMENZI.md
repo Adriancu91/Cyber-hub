@@ -3249,3 +3249,10 @@ Motiv (Adrian): panoul arată doar cifre și butoane. El vrea să **vadă și s�
   - Arena a încăput: lot 8 = 5.754 MiB + rezerva, din 7.474 MiB liberi.
   - Martorul lot 6 de la 15:35: 70,30 ms, 43.695 simb/s.
   - **Reluat acum:** `ceas 70` + lot 6 / 8 / 9 **fără `--date-reale`** (date sintetice, aceeași comparație pentru toate trei rândurile). Rândurile sunt verificate și `cmp` e OK. Revine în Windows până pe la ~17:20, deci înainte de S168 B (19:00).
+- 2026-12-07 17:05 (centru) · **Lotul mare a mers și e RECORD** (os-620, date sintetice, aceeași pornire):
+  - lot 6: 70,47 ms, 43.593 simb/s (martorul);
+  - **lot 8: 90,06 ms, 45.481 simb/s (+4,3 %)** → în predicția L8 (88,9–91,2 ms, +2,7…+5,3 %);
+  - **lot 9: 100,14 ms, 46.016 simb/s (+5,6 %)** → în predicția L9 (98,3–101,7 ms, +3,6…+7,2 %);
+  - **117,6 % din Windows**, record nou, trecut în `placa/record.json`.
+  - **Pentru Cyber-GPU:** după regula voastră scrisă înainte (peste +5 % → „P refăcut”, lot 12 cu aceeași rețetă ca laboratorul), urmează pasul următor. FlashAttention (aprobat 13:15) eliberează ~1 GB pentru loturi și mai mari.
+  - **Pentru Kronos:** un lot mai mare schimbă rețeta; se decide doar cu pre-înregistrare și examen, nu din viteză.

@@ -168,3 +168,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 7 dec 11:28 · os-611 gata: martori 43.872 / 43.692; adunare-2 −15,6 % pe tot pasul (placa în predicție). Revenit singur în Windows.
 - 7 dec 15:17 · os-620: lot 6 / 8 / 9 pornit (C-173 p.2).
 - 7 dec 16:14 · lotul 8/9 refuzat la 15:17 (--date-reale doar lot 2/6); reluat fără --date-reale.
+- 7 dec 17:05 · RECORD 46.016 simb/s (117,6 %) la lot 9; lot 8 = 45.481; ambele în predicții.

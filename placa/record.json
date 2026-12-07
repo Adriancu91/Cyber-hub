@@ -1,11 +1,22 @@
 {
-  "simboluri_s": 43720,
-  "procent_windows": 111.8,
-  "us_pe_pas": 70265,
+  "simboluri_s": 46016,
+  "procent_windows": 117.6,
+  "us_pe_pas": 100138,
   "reper_windows_simboluri_s": 39115,
-  "versiune": "os-595",
-  "piesa": "--pas-q8-pmax (implicit)",
-  "data": "2026-12-05 10:14",
-  "dovada": "rezultate/2026-12-05-workstation-os595-pmax/REZULTAT.md",
-  "cel_mai_bun_cu_optiune": {"simboluri_s": 44049, "procent_windows": 112.6, "piesa": "--pas-q8-pmax2 (opțiune, în confirmare)", "dovada": "rezultate/2026-12-05-workstation-os596-pmax2/REZULTAT.md"}
+  "versiune": "os-620",
+  "piesa": "--pas-q8 (-pmax implicit) cu --lot-513 9 (lot 9 x 512, date sintetice)",
+  "data": "2026-12-07 16:41",
+  "dovada": "rezultate/os-automat/2026-12-07/ciclu-auto-20261207-1641.txt",
+  "cel_mai_bun_cu_optiune": {
+    "simboluri_s": 44049,
+    "procent_windows": 112.6,
+    "piesa": "--pas-q8-pmax2 (opțiune, în confirmare)",
+    "dovada": "rezultate/2026-12-05-workstation-os596-pmax2/REZULTAT.md"
+  },
+  "record_anterior": {
+    "simboluri_s": 43720,
+    "procent_windows": 111.8,
+    "versiune": "os-595",
+    "lot": 6
+  }
 }
