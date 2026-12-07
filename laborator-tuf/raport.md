@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 13:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 14:02 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigatorul N2: imagini SVG
+## Acum — #95 navigatorul N2: `<svg>` direct în pagină; imaginile „bloc” reparate
+Navigator: [██████░░░░░░░░░░░░░░] 28,6 %
+
+- Desenele SVG scrise direct în pagină (iconițe, sigle) apar acum.
+- Reparat un defect vechi: imaginile puse ca bloc (`img { display: block }`, foarte des pe site-uri) nu se desenau.
+- WPT: +155 teste, 3 pierdute (scriere verticală, încă nesuportată). QEMU: navigator, n1, n2, stil trec. Commit e45eabe.
+- Urmează: stilurile paginii pentru formele SVG (fill / stroke / transform din CSS), degradeuri SVG.
+
+## Gata — #95 navigatorul N2: imagini SVG
 Navigator: [██████░░░░░░░░░░░░░░] 28,3 %
 
 - Navigatorul desenează acum imagini SVG (iconițe, sigle, desene vectoriale): ca fundal și ca imagine în pagină.
