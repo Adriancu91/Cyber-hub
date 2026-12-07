@@ -1,8 +1,13 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 13:20 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 13:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: culorile moderne (`oklch`, `lab`, `color()`)
+## Acum — #95 N2: amestecul de culori (`color-mix`)
+Navigator: [██████░░░░░░░░░░░░░░] 28,1 %
+- Navigatorul amestecă acum două culori, cum cere CSS Color 5 (`color-mix`). Tailwind 4 face așa transparența: de exemplu, „negru la 50 %” pe fundaluri și umbre.
+- WPT: +2 teste (cele mai multe teste `color-mix` cer JavaScript). Commit 7c30fa8.
+
+## Gata — #95 N2: culorile moderne (`oklch`, `lab`, `color()`)
 Navigator: [██████░░░░░░░░░░░░░░] 28,1 %
 - Navigatorul înțelege acum culorile scrise în spațiile noi din CSS Color 4: `oklch`, `oklab`, `lab`, `lch` și `color(display-p3 …)`. Tailwind 4, folosit de multe site-uri noi, își scrie toate culorile în `oklch`. Înainte, ele lipseau.
 - Am mai reparat culorile vechi de sistem și o rotunjire: multe culori ieșeau cu o nuanță mai închise.
