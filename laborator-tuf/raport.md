@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 22:36 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 22:41 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: tab-uri și text generat
+## Acum — #95 N2: alinierea pe verticală în rând
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,0 %
+
+- Textul mare aliniat „sus” sau „jos” într-un rând stă acum unde trebuie, iar restul rândului se așază ca în browsere.
+- Teste de așezare trecute: 8675 (+8), flex / grid 1575 (+1). O pierdere acceptată: un test experimental care trecea din întâmplare.
+- QEMU: 5 din 5.
+
+## Gata — #95 N2: tab-uri și text generat
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,0 %
 
