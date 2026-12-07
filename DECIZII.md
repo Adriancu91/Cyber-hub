@@ -307,3 +307,4 @@ Adrian a răspuns „Da” la mesajul centrului care cerea „da / nu” la H1, 
 - 2026-12-07 04:57 · Adrian: navigatorul OS „super complet, gen Chrome / Firefox”, laboratorul nu se oprește până nu e complet (trepte N1–N4, inclusiv motor JavaScript propriu — înlocuiește limita „fără JS” de la #49); în paralel laboratorul rulează testele care rulau pe GitHub (#97). Parolele: tot nu se salvează.
 
 - 2026-12-07 08:20 · Adrian: „da sterge acum” — S164 pasul 3 (ștergerea a 54 de dosare Kronos deja copiate și verificate pe TUF, 48,4 GB, + 59 arhive temporare). Excepție o singură dată la regula executantului.
+- 2026-12-07 10:11 · Adrian: „Da de la distanță” → C-188: SSD-ul nou pentru OS se poate formata de la distanță, printr-o comandă semnată, în locul codului de pe ecran.
