@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 14:02 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 14:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigatorul N2: `<svg>` direct în pagină; imaginile „bloc” reparate
+## Acum — #95 navigatorul N2: degradeuri și modele în SVG
+Navigator: [██████░░░░░░░░░░░░░░] 28,9 %
+
+- Desenele SVG pot avea acum culori în degrade (liniar, radial) și modele repetate (`pattern`), ca pe site-uri.
+- WPT: +103 teste, 0 pierdute. QEMU navigator-n2 trece. Commit 0302e9f.
+- Urmează: stilurile paginii (CSS) aplicate formelor SVG, apoi alte puncte N2.
+
+## Gata — #95 navigatorul N2: `<svg>` direct în pagină; imaginile „bloc” reparate
 Navigator: [██████░░░░░░░░░░░░░░] 28,6 %
 
 - Desenele SVG scrise direct în pagină (iconițe, sigle) apar acum.
