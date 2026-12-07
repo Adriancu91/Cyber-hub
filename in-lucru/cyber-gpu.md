@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 22:12 · sarcina: C-173 F-d 2d (F7 în pasul pe 8 biți al OS-ului, SIMULARE) · estimat gata: 23:40
+liber · terminat 2026-12-07 23:20 · următorul pas: F-6/F-7 când OS-ul rulează --pas-atentie-fa (nota F-e); altfel --lot-prin-ram + F7 în SIMULARE; comparațiile F1/D1 dacă rulează
