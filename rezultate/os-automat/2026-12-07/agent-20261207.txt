@@ -144,3 +144,30 @@ Reteaua merge la 100 Mb/s si a primit adresa. Placa de retea a raportat totusi �
 
 Nu apar erori. Cititorul de carduri gol a fost sarit, ceea ce e normal.
 
+2026-12-07 22:30 tura 6
+Calculatorul e pornit de aproximativ 11 minute (649 s). Ruleaza lista automata, pasul 1 din 3: un test lung al placii (viteza, antrenare, atentie, pasi v5–v9, date reale etc.). Raportul se scrie in /usb/auto/raport-20261207-2219.txt.
+Nu exista alte lucrari in curs, iar in jurnal nu a aparut niciun rand nou. Din acest motiv nu am cifre de pasi, viteza, pierderi sau temperatura.
+Memorie: liber aproximativ 127 GiB, folosit aproximativ 1 GiB. Zona de lucru (heap) e plina in proportie de 96% (633962 din 659872 KiB).
+Reteaua e conectata la 100 Mb/s (588 de pachete trimise, 1126 primite).
+Nu apare nicio eroare. Testul din pasul 1 nu s-a terminat inca.
+
+2026-12-07 22:41 tura 11
+**Acum ruleaza:** pasul 2 din 3 al listei automate, testul placii video. Calculatorul e pornit de circa 21 de minute.
+
+**Antrenarea mica (antrenare-mini) a trecut (verdict 1):** 10 pasi facuti pe placa, cam 4,3 ms pe pas intreg, din care 3,6 ms pe placa. Viteza e de aproximativ 17.700 simboluri pe secunda.
+
+**Pierderea:** abaterea fata de calculul de referinta e foarte mica (pierdere 0,0000001, greutati 0,0000088).
+
+**Abatere:** antrenare-513 (lot de 6 secvente) arata deocamdata verdict 0. Inca nu se vede daca a picat sau doar nu s-a terminat.
+
+**Memorie:** libera circa 126 GiB, folosita circa 1,2 GiB. Reteaua merge la 100 Mb/s. Temperatura nu apare in date, iar in jurnal nu sunt erori sau avertismente.
+
+2026-12-07 22:52 tura 16
+**Acum ruleaza** pasul 3 din 3 al listei automate: testul pe placa video, pornit de cateva secunde. Nu are inca pasi, viteza, pierderi sau temperatura.
+
+**Inainte de test:** pornirea placii video a mers bine, toti cei 17 pasi au trecut (5004 scrieri). Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”.
+
+**Abatere:** trimiterea rapoartelor pe GitHub a esuat (s-a oprit cu cod de eroare 1). Descarcarea de pe GitHub a mers.
+
+**Calculatorul** e pornit de aproximativ 32 de minute. Memorie libera: circa 126 GiB, folosita: circa 1,3 GiB. Reteaua merge la 100 Mb/s.
+
