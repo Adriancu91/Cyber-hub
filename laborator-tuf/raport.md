@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 15:36 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 15:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: tabele cu lățimi fixe
+## Acum — #95 navigator N2: legendele tabelelor
+Navigator: [██████░░░░░░░░░░░░░░] 29,7 %
+- Titlul unui tabel (caption) stă acum în afara chenarului și culorii de fundal ale tabelului; bucățile de tabel puse greșit în pagină nu mai apar ca blocuri colorate.
+- Teste WPT: +15, 0 pierdute. Așezare 7283. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
+- #97 CI viu; #96 așteaptă.
+
+## Gata — #95 navigator N2: tabele cu lățimi fixe
 Navigator: [██████░░░░░░░░░░░░░░] 29,7 %
 - Tabelele cu „table-layout: fixed” și coloanele declarate cu `<col>` au acum lățimile cerute de pagină.
 - Teste WPT: +50, 2 pierdute (cazuri de margine). Așezare 7268, flex/grid 1486. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
