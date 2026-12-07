@@ -271,3 +271,4 @@
 - 2026-12-06 17:15 · S164 trimite mai departe pe TUF (9 dosare OK, ~34/48,5 GB) → sfârșit ~21–22; S167 (L1) pornește imediat după, noaptea.
 - 2026-12-06 20:15 · S164: 33/54 dosare OK pe TUF (~45,3/48,5 GB, 0 EȘEC) → sfârșit ~22:00; S167 (L1) imediat după. R4 așteaptă combinațiile TUF #94.
 - 2026-12-06 23:15 · S167 (L1) verificat: 1,5229 > 1,5221 → la fel, L1 închis. TUF: 54/54 OK → S164 pasul 3 (ștergerea) aprobat. S168 = L3 în coadă (unealtă pe procesor, apoi placa noaptea).
+- 2026-12-07 02:15 · Workstation-ul în OS din ~23:14, agentul OS tace din 23:47 → executantul Kronos n-a lucrat de la 23:08 (S164 pas 3 + S168 L3 așteaptă Windows). R4 scos (#94), ordinea L3 → L5d.
