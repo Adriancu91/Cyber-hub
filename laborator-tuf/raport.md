@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 06:29 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 06:47 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N1 pasul 5 (pictarea + navigatorul pe motorul nou) gata
+## Acum — #95 N1 pasul 6 gata (imaginile noi)
+- **WebP cu pierderi (VP8)** scris de la zero după RFC 6386: antet, segmente, moduri 16x16 / 4x4 / croma, coeficienți, transformate, filtrul de buclă, culori. Tabelele constante sunt extrase din textul RFC cu un script (`tools/vp8-tabele.py`), nu copiate din cod.
+- Comparat cu libwebp (prin PIL) pe 6 imagini de test: diferență de cel mult 1-2 niveluri de culoare (conversia de culoare e a noastră). Fișierele tăiate sau stricate sunt refuzate fără cădere. Un WebP 1920x1200 se decodează în ~60 ms.
+- Pasul 6 complet: JPEG progresiv, PNG întrețesut, GIF, WebP fără și cu pierderi.
+- QEMU: `navigator`, `navigator-stil`, `navigator-n1` trec. Pagina N1 are acum și un WebP cu pierderi + alfa, un GIF animat și un JPEG progresiv.
+- Commit `6d6b071` pe `wip/tuf-navigator-n1`. Nimic instalat.
+- Urmează: pasul 7 (paginile obișnuite: Wikipedia, documentații, un blog), apoi #97 (repornirea buclei CI cu codul nou).
+
+## Gata — #95 N1 pasul 5 (pictarea + navigatorul pe motorul nou) gata
 - Commit-uri `5cb533b`, `7eb00e1`: pictarea proprie (ordinea de desen din CSS 2.1, tăieri, transparență, clic pe cutiile așezate) și `/bin/navigator` rescris pe motorul nou.
 - Navigatorul aduce acum și foile de stil legate ale paginii; imaginile își iau locul și pagina se reașază când sosesc; clicul și Tab găsesc legăturile, câmpurile și butoanele.
 - QEMU pe TUF: `navigator` (20 verificări), `navigator-stil`, `navigator-n1` (nou: captură + clic pe o legătură așezată absolut), `web`, `navigator-public` (cu internet: example.com, debian.org, gnu.org) — toate trec. gnu.org se vede cu culorile și meniul lui.
