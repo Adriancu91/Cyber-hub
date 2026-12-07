@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 00:28 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 00:51 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — Navigator N2: flex-wrap balance (8 dec)
+## Acum — Navigator N2: line-clamp și înălțimi în procente (8 dec)
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,4 %
+
+- Tăierea textului la un număr de rânduri (`line-clamp`) ține cont acum de margini, de elementele poziționate și de float-uri. Și „…” arată corect, inclusiv în text de la dreapta la stânga.
+- Paginile vechi fără doctype calculează înălțimile în procente ca în browsere.
+- Așezare: 8898 din 14870 (+53), nicio pierdere. Construirea și cele 5 teste QEMU au trecut.
+
+## Gata — Navigator N2: flex-wrap balance (8 dec)
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,4 %
 
