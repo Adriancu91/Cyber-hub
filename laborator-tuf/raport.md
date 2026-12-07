@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 12:21 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 12:32 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: navigatorul din OS descarcă imaginile de fundal
+## Acum — #95 N2: fundalul paginii
+Navigator: [█████░░░░░░░░░░░░░░░] 26,7 %
+- Fundalul paginii (de la `html` sau `body`) acoperă acum tot ecranul, cu imagine cu tot.
+- Am reparat o greșeală veche de așezare: marginile primului paragraf coborau toată pagina, deși nu trebuiau.
+- WPT: așezarea de bază 5305 / 14870 (de la 5286), niciun test pierdut. QEMU `navigator-n2` trece.
+- Commit f32ac66 pe `wip/tuf-navigator-n2`. Urmează: mai multe straturi de fundal, apoi restul eșecurilor flexbox / grid.
+
+## Gata — #95 N2: navigatorul din OS descarcă imaginile de fundal
 Navigator: [█████░░░░░░░░░░░░░░░] 26,6 %
 - Navigatorul din OS descarcă acum și imaginile de fundal din CSS (`background: url(...)`). Adresele sunt citite față de fișierul de stil care le conține. Un PNG de fundal își păstrează transparența.
 - QEMU `navigator-n2` trece. Pagina de probă are acum o imagine de fundal, colțuri rotunjite și un degradeu, iar testul verifică că imaginea s-a descărcat.
