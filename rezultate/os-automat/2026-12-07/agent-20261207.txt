@@ -51,3 +51,14 @@
 
 Jurnalul nu are cifre de pasi de antrenare, viteza, pierderi sau temperatura.
 
+2026-12-07 15:19 tura 1
+**Acum:** calculatorul tocmai a pornit (de 3,4 secunde). Ruleaza primul din 3 pasi ai testelor automate pentru placa, cu raportul in /usb/auto/raport-20261207-1519.txt. Testele abia au inceput, deci nu sunt inca rezultate.
+
+**Cifre:** nu exista inca pasi, viteza sau pierderi, iar temperatura nu apare in date. Memoria e aproape toata libera: aproximativ 130.700 MiB liberi, iar sistemul foloseste doar ~47 MiB.
+
+**Retea:** functioneaza la 100 Mb/s, are adresa prin DHCP, iar pachetele circula (66 trimise, 57 primite).
+
+**Abateri:** nu sunt erori sau avertismente. Doua lucruri de stiut:
+- Placa de retea a raportat la pornire ca un pas de initializare ("LAN_INIT_DONE") nu a venit. Totusi legatura merge.
+- Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
+
