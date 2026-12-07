@@ -259,3 +259,18 @@ Mulțumesc, verdict clar. Cât nu ai alt lot: dacă nu sunt gata, fă din coada 
 | 95 | **Navigatorul web v2** (peste P6-53 text + P6-TUF-51 fereastră, deja în `main`): CSS de bază (culori, fonturi, blocuri, tabele), formulare simple (GET/POST), imagini PNG/JPG, file (tab-uri), istoric + semne de carte, descărcări în `primite/`, HTTPS cu verificarea certificatului. **Fără JavaScript, fără parole salvate** (regula #49). Teste QEMU pe pagini locale + 3 site-uri publice simple | O4 / Adrian | de făcut |
 | 96 | **Wi-Fi W1–W2 (C-118, `docs/WIFI.md` din cyber-universe)** pe placa Intel AX201 din TUF: codul pentru pornirea plăcii (încărcarea firmware-ului de pe stick, „ALIVE”) și scanarea pasivă, scris din iwlwifi citit **doar ca specificație** (fără cod copiat) + IEEE 802.11. **Întâi plan + cod testat în QEMU cât se poate** (fără placă reală). Proba pe hardware cere: (a) firmware-ul Intel descărcat de Adrian (îi dă centrul pașii), (b) TUF pornit din stick în OS — laboratorul se oprește atunci; centrul o programează cu Adrian. Nicio scriere în placă fără „DA” | C-118 / Adrian | plan + cod |
 Reguli: ramuri `wip/tuf-*`, sesiunea OS unește (varianta A); clean-room (`docs/CLEAN_ROOM.md`).
+
+## Ordinul lui Adrian (7 dec, 04:57) — navigatorul „super complet, gen Chrome / Firefox”, fără oprire până e complet; în paralel testele care rulau pe GitHub
+**#95 se lărgește** (înlocuiește limita „fără JavaScript” de la #49 — Adrian cere un navigator complet). Se face pe trepte, fiecare terminată cu teste QEMU și unită de sesiunea OS înainte de următoarea; nu te oprești după o treaptă, treci la următoarea:
+| Treaptă | Ce | Gata când |
+|---|---|---|
+| N1 | HTML5 corect (parserul standard WHATWG), DOM, CSS 2.1 complet (cutii, float, poziționare, tabele), fonturi, imagini PNG/JPG/GIF/WebP, file, istoric, semne de carte, descărcări, HTTPS cu certificate | paginile statice uzuale (Wikipedia, documentație, bloguri) arată corect |
+| N2 | CSS modern: flexbox, grid, media queries, variabile, transformări simple | site-urile moderne fără JS se așază corect |
+| N3 | **Motor JavaScript propriu** (ECMAScript: interpretor, apoi optimizări), DOM din JS, evenimente, `fetch`, cookie-uri, localStorage | pagini interactive simple + suita de teste a standardului (test262, părți) |
+| N4 | Ce mai lipsește pentru site-urile mari: SVG, canvas, video / audio (formate fără brevete întâi), WebSocket, izolarea fiecărei file (proces separat), blocarea reclamelor / urmăririi | site-urile de zi cu zi ale lui Adrian merg |
+Reguli permanente: **fără parole salvate** (doar prin seiful OS, #26, când Adrian cere); fiecare filă în izolare (siguranță); clean-room — standardele WHATWG / W3C / ECMA-262 și testele lor publice (WPT, test262) se pot folosi; cod străin doar MIT / Apache / BSD cu notificarea păstrată, nimic GPL / MPL copiat; raport la fiecare treaptă. Realist: N1–N2 = săptămâni, N3–N4 = luni.
+
+| # | Sarcină | Stare |
+|---|---|---|
+| 97 | **Testele care rulau pe GitHub (CI), rulate pe TUF** (C-181: TUF = laboratorul principal de teste, GitHub rezervă): la fiecare commit nou pe `main` și pe ramurile `wip/*` ale cyber-universe — build + toate scenariile QEMU (`tools/candidat.sh` / `tools/test.sh`), rezultatul în `laborator-tuf/teste-os.md` (commit, verde / roșu, ce scenariu a picat, durata). Când pică ceva pe TUF înainte de CI → notă scurtă pentru sesiunea OS. Rulează în paralel cu #95, cu prioritate mică (nu încurcă simulările / panoul) | în paralel, permanent |
+#96 (Wi-Fi) rămâne în coadă, după treapta N1.
