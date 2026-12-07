@@ -1,14 +1,13 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-07 10:38 (ceasul OS-ului) · tura 5 · fara abateri noi
+**Actualizat:** 2026-12-07 10:40 (ceasul OS-ului) · tura 6 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-07 10:28; urmatorul la abatere sau la ~10 min)
-- **Ce ruleaza:** calculatorul a pornit acum 3 secunde. A inceput lista automata, pasul 1 din 3: testul placii (test-placa). Raportul se scrie in /usb/auto/raport-20261207-1028.txt.
-- **Pasi, viteza, pierderi:** inca nu exista, testul abia a pornit. Nu e nicio alta lucrare in asteptare.
-- **Temperatura:** nu apare in date.
-- **Memoria:** libere aproximativ 130.700 MiB (circa 128 GB). Sistemul foloseste doar aproximativ 47 MB.
-- **Discuri si retea:** toate discurile si stick-ul sunt montate. Reteaua merge la 100 Mb/s, cu adresa primita.
-- **Abateri:** nu sunt erori sau avertismente. Placa de retea a raportat ca un semnal de initializare („LAN_INIT_DONE”) nu a venit, dar legatura functioneaza. Cititorul de carduri gol a fost sarit, ceea ce e normal.
+## Rezumatul lui Claude (2026-12-07 10:40, acum)
+**Acum ruleaza:** lista automata, la primul din 3 pasi: testul mare al placii (viteza, antrenare, atentie, date reale si altele). Raportul se scrie in /usb/auto/raport-20261207-1028.txt.
+**Timp:** calculatorul e pornit de aproximativ 11 minute.
+**Memorie:** libera aproximativ 127 GiB, folosita aproximativ 1 GiB. Zona de lucru interna (heap) e plina in proportie de 97% (634 din 653 MiB).
+**Retea:** conectata la 100 Mb/s, fara probleme vizibile.
+**Abateri:** in jurnal nu a aparut niciun rand nou, deci testul inca nu a raportat nimic. Nu am primit cifre despre pasi, viteza, pierderi sau temperatura. Nu exista nicio lucrare in asteptare.
 
 ## Abateri noi
 - niciuna
@@ -16,7 +15,7 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 532.97 s
+pornit de 656.23 s
 $ mem
 memorie: libera 129745 MiB, folosita 1029348 KiB (heap 633802 / 652788 KiB)
 $ lucrare stare
@@ -24,9 +23,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 605, primite 1283
+  pachete trimise 675, primite 1476
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1d53000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01d53000, RDBAH 00000000, RDH 00000003, RDT 00000002, TDH 0000001d, TDT 0000001d (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01d53000, RDBAH 00000000, RDH 00000004, RDT 00000003, TDH 00000003, TDT 00000003 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261207-1028.txt); ultimul rand pornit: [1/3] test-placa --tablou-viteza --antrenare-mini --vram --antrenare-513 --placi3 --mm-placi --colsum-impartit --mixt-513 --mixt-513-rapid --lot-prin-ram --doua-locuri --atentie-tc16 --atentie-v4 --atentie-ds --pas-v5 --pas-v6 --pas-v7 --pas-v8 --pas-v8-garda --pas-atentie-fwd-tc --pas-rezidual-lipit --pas-gelu-lipit --pas-v8r --pas-gelu-inainte-lipit --pas-rezidual-inainte-lipit --pas-coada-pf --pas-v9 --pas-100k --pas-treapta --pas-v9-nt-plin --pas-q8 --date-reale --lot-513 6
