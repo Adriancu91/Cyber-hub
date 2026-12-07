@@ -274,3 +274,25 @@ Reguli permanente: **fără parole salvate** (doar prin seiful OS, #26, când Ad
 |---|---|---|
 | 97 | **Testele care rulau pe GitHub (CI), rulate pe TUF** (C-181: TUF = laboratorul principal de teste, GitHub rezervă): la fiecare commit nou pe `main` și pe ramurile `wip/*` ale cyber-universe — build + toate scenariile QEMU (`tools/candidat.sh` / `tools/test.sh`), rezultatul în `laborator-tuf/teste-os.md` (commit, verde / roșu, ce scenariu a picat, durata). Când pică ceva pe TUF înainte de CI → notă scurtă pentru sesiunea OS. Rulează în paralel cu #95, cu prioritate mică (nu încurcă simulările / panoul) | în paralel, permanent |
 #96 (Wi-Fi) rămâne în coadă, după treapta N1.
+
+## Cerut de Adrian (7 dec, 06:07) — bara de procente „cât de aproape suntem de un navigator complet”
+- **#98** (parte din #95, nu oprește N1–N4): **o bară de progres măsurată, nu estimată**, pentru `wip/tuf-navigator-v2`.
+  - **Lista de funcții:** o listă fixă (`laborator-tuf/navigator-progres.md`) cu ce are un navigator complet de azi. Grupe:
+    - HTML;
+    - CSS: layout, flex/grid, animații;
+    - JavaScript (ECMAScript);
+    - DOM/API-uri web: fetch, storage, cookies, WebSocket, workers;
+    - media: imagini, audio, video;
+    - SVG/canvas;
+    - rețea/TLS/HTTP2;
+    - securitate: izolarea proceselor, same-origin, CSP;
+    - interfață: taburi, istoric, descărcări, căutare, zoom, imprimare;
+    - accesibilitate, extensii/adblock, unelte de dezvoltator.
+  - **Ponderea unei grupe:** fiecare grupă are o pondere. Procentul ei vine din teste publice, acolo unde există:
+    - html5lib pentru parser;
+    - test262 pentru JS;
+    - Web Platform Tests (WPT) pe directoare pentru CSS și DOM.
+    - Unde nu există teste: bifare funcție cu funcție, fiecare cu testul ei automat.
+  - **Ieșire:** la fiecare raport, o linie de forma `Navigator: [██████░░░░░░░░░░░░░░] 31,4 %`. Linia are totalul ponderat și câte o linie pe grupă, cu sursa cifrei (teste trecute / total).
+  - **Fără umflare:** o grupă netestată contează 0 %. Procentul crește doar din teste trecute, nu din cod scris. Lista și ponderile se fixează o dată, la pornire. Dacă se schimbă, se notează motivul.
+  - Clean-room ca la #95. WPT și test262 sunt suite publice de teste (BSD / licența lor), puse cu licența păstrată.
