@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 22:44 · sarcina: rezultatele os-623 (procesorul in pasul) + CI 627 → os-627 · estimat gata: 23:40
+liber · terminat 2026-12-07 22:55 · următorul pas: CI 627 verde → os-627 GATA DE TEST (nimic nou pentru placă; proba C-189 cu `telecomanda 30`); rândul adunare-2 / F1 / D1 pe os-624 → decizia P6-397
