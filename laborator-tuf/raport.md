@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 23:59 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 00:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2: alinierea în grid-lanes
+## Acum — N2: grid-lanes pe rânduri
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,3 %
+
+- În „grid-lanes” pe rânduri, înălțimile în procente se socotesc acum din rândul lor; numărul de piste repetate e corect și pentru `minmax` cu limitele inversate.
+- Flex / grid 1657 / 4025 (+19), nicio pierdere. QEMU 5/5 trecute.
+
+## Gata — N2: alinierea în grid-lanes
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,3 %
 
