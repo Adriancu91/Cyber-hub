@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 23:49 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 23:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2: display cu două cuvinte
+## Acum — N2: grid-lanes cu subgrid, contain
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,2 %
+
+- Un „grid-lanes” pus în alt grid poate folosi acum coloanele părintelui (subgrid); `contain` și `container-type` sunt înțelese în parte; aliniere nouă `flow-start` / `flow-end`.
+- Flex / grid 1619 / 4025 (+28), nicio pierdere. QEMU 5/5 trecute.
+
+## Gata — N2: display cu două cuvinte
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,2 %
 
