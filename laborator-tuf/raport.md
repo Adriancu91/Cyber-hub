@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 23:07 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 23:16 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2: ruperea rândurilor (word-break, wbr)
+## Acum — N2: text-wrap și spațiile Unicode
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,1 %
+
+- `text-wrap: balance` face rândurile unui titlu cam de aceeași lungime (fără să rupă cuvinte); `text-wrap: nowrap` ține textul pe un rând.
+- Spațiile speciale (em, en, subțire etc.) au acum lățimea corectă și nu mai apar ca pătrățele.
+- Așezare 8761 / 14870 (+25), nicio pierdere. QEMU 5/5 trecute.
+
+## Gata — N2: ruperea rândurilor (word-break, wbr)
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,1 %
 
