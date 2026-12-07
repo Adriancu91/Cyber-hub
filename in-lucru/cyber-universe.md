@@ -1,1 +1,1 @@
-liber · terminat 2026-12-07 14:20 · următorul pas: CI 623 verde → os-623 GATA DE TEST (rândurile os-611); apoi unește wip/P6-398 (F1 + D1) → CI 624 → os-624 GATA DE TEST (martor / F1 / D1 / martor); apoi P6-400 (C-188)
+ocupat · început 2026-12-07 14:41 · sarcina: CI 623 → os-623 GATA DE TEST; unire wip/P6-398 → CI 624 · estimat gata: 15:40
