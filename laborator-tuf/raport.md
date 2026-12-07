@@ -1,8 +1,18 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 20:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 21:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2 (#95): rândurile în chineză / japoneză
+## Acum — N2 (#95): proporții, `<picture>`, linia de bază în grid
+
+Navigator: [██████░░░░░░░░░░░░░░] 30,8 %
+
+- Casetele cu proporție fixă (aspect-ratio) își iau lățimea din înălțime și când sunt măsurate „cât conținutul”; o poză într-o coloană flex respectă proporția cerută.
+- Pozele din `<picture>` / `srcset` (foarte folosite pe site-urile moderne) se încarcă acum din sursa potrivită, în navigator și la teste.
+- În grid, elementele aliniate „pe linia de bază” stau acum pe aceeași linie a textului.
+- WPT: așezarea de bază 8456 (+13), flex / grid 1572 (+5 net). 7 teste pierdute care treceau din noroc (referința lor ignora și ea linia de bază).
+- Testele pe calculator trec; QEMU 5 din 5. Commit pe wip/tuf-navigator-n2.
+
+## Gata — N2 (#95): rândurile în chineză / japoneză
 
 Navigator: [██████░░░░░░░░░░░░░░] 30,8 %
 
