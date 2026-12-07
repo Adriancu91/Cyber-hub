@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 22:17 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 22:23 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: foi importate și primul rând (2274cab)
+## Acum — #95 N2: textul monospace și tabelele absolute
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,0 %
+
+- Textul cu litere de lățime fixă (cod, `pre`) are acum mărimea implicită din browsere (13px), nu 16px.
+- Un tabel poziționat absolut nu se mai întinde pe toată lățimea; rămâne cât conținutul lui.
+- Teste de așezare trecute: 8624 (+8), flex / grid 1573 (+1), nicio pierdere. QEMU: 5 din 5.
+
+## Gata — #95 N2: foi importate și primul rând (2274cab)
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,0 %
 
