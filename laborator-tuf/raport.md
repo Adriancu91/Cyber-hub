@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 16:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 16:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: înălțimea rândurilor după font
+## Acum — #95 navigator N2: înălțimea tabelelor (bara trece de 30 %)
+Navigator: [██████░░░░░░░░░░░░░░] 30,0 %
+- Un tabel căruia pagina îi cere o înălțime își întinde acum rândurile pe toată înălțimea.
+- Teste WPT: +52, 0 pierdute. Așezare 7610. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
+- #97 CI viu; #96 așteaptă.
+
+## Gata — #95 navigator N2: înălțimea rândurilor după font
 Navigator: [██████░░░░░░░░░░░░░░] 29,9 %
 - Distanța dintre rânduri (când pagina nu o cere explicit) vine acum din fontul folosit, ca în browserele obișnuite.
 - Teste WPT: +63, 7 pierdute. Așezare 7559. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
