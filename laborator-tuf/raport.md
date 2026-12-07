@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 11:33 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 11:50 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: imaginile din flexbox / grid
+## Acum — #95 N2: `aspect-ratio`
+Navigator: [█████░░░░░░░░░░░░░░░] 26,5 %
+- Elementele pot avea acum un raport lățime / înălțime fix (`aspect-ratio`, folosit des pentru imagini, video și carduri), cu regula standardului: cutia crește dacă textul nu încape.
+- WPT: așezarea de bază 5095 / 14870 (de la 5038); flex / grid 1173. Toate testele motorului trec.
+- Ramura `wip/tuf-navigator-n2`, commit 9ea6be6. Urmează: proprietățile logice (`inline-size`, `margin-inline` …), des folosite pe site-uri noi, apoi restul flexbox.
+
+## Gata — #95 N2: imaginile din flexbox / grid
 Navigator: [█████░░░░░░░░░░░░░░░] 26,4 %
 - Imaginile puse direct într-un rând flex sau într-o grilă nu se desenau deloc; acum se desenează (+53 teste WPT flex / grid: 1170 / 4025).
 - Așezarea de bază 5038 / 14870. Toate testele motorului trec.
