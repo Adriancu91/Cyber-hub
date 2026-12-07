@@ -1,0 +1,8 @@
+2026-12-07 10:28 tura 1
+- **Ce ruleaza:** calculatorul a pornit acum 3 secunde. A inceput lista automata, pasul 1 din 3: testul placii (test-placa). Raportul se scrie in /usb/auto/raport-20261207-1028.txt.
+- **Pasi, viteza, pierderi:** inca nu exista, testul abia a pornit. Nu e nicio alta lucrare in asteptare.
+- **Temperatura:** nu apare in date.
+- **Memoria:** libere aproximativ 130.700 MiB (circa 128 GB). Sistemul foloseste doar aproximativ 47 MB.
+- **Discuri si retea:** toate discurile si stick-ul sunt montate. Reteaua merge la 100 Mb/s, cu adresa primita.
+- **Abateri:** nu sunt erori sau avertismente. Placa de retea a raportat ca un semnal de initializare („LAN_INIT_DONE”) nu a venit, dar legatura functioneaza. Cititorul de carduri gol a fost sarit, ceea ce e normal.
+
