@@ -1,1 +1,1 @@
-liber · terminat 2026-12-07 21:46 · următorul pas: CI 626 (workflow_dispatch) verde → os-626 vine cu următorul push de cod (P6-397 / C-158); rezultatele os-623 / os-624
+ocupat · început 2026-12-07 21:41 · sarcina: verific CI 626, os-626, C-158 punctul următor · estimat gata: 23:00
