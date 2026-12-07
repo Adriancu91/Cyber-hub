@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 15:53 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 15:59 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: desene SVG în pagini XHTML
+## Acum — #95 navigator N2: casete poziționate absolut
+Navigator: [██████░░░░░░░░░░░░░░] 29,7 %
+- Casetele fixate cu sus/jos/stânga/dreapta și margini „auto” se centrează acum corect; în textul de la dreapta la stânga pornesc din dreapta.
+- Teste WPT: +20, 0 pierdute. Așezare 7370. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
+- #97 CI viu; #96 așteaptă.
+
+## Gata — #95 navigator N2: desene SVG în pagini XHTML
 Navigator: [██████░░░░░░░░░░░░░░] 29,7 %
 - Desenele SVG scrise cu prefix (`svg:svg`) în paginile XHTML apar acum.
 - Teste WPT: +35, 0 pierdute. Așezare 7350. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
