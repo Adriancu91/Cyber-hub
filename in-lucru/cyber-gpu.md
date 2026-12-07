@@ -1,1 +1,1 @@
-liber · terminat 2026-12-07 16:40 · următorul pas: comparația lot 6/8/9 dacă rulează rândurile reparate (fără --date-reale) sau F1/h16; altfel C-173 F pasul F-c (attn_dsum + attn_back_kv_fa în SIMULARE)
+ocupat · început 2026-12-07 17:13 · sarcina: verdictul lot 6/8/9 (os-620, record 46.016) + C-173 F pasul F-c · estimat gata: 18:40
