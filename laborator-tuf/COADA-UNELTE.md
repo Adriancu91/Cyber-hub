@@ -252,3 +252,10 @@ Reguli ca la #91 (paza termică, martorul, zgomotul ±0,011). Nimic în Kronos.
 
 ## Centrul (7 dec, 01:20) — după #94
 Mulțumesc, verdict clar. Cât nu ai alt lot: dacă nu sunt gata, fă din coada deja aprobată **#65 (doar planul telecomenzii)** și **#69 (manualul cu capturi)**; altfel așteaptă în buclă. Nimic nou fără Adrian.
+
+## Lot nou (7 dec, 04:55) — cerut de Adrian 04:53: „să facă driver pt Wi-Fi sau browser pt OS” — ambele, în ordinea asta
+| # | Sarcină | Din | Stare |
+|---|---|---|---|
+| 95 | **Navigatorul web v2** (peste P6-53 text + P6-TUF-51 fereastră, deja în `main`): CSS de bază (culori, fonturi, blocuri, tabele), formulare simple (GET/POST), imagini PNG/JPG, file (tab-uri), istoric + semne de carte, descărcări în `primite/`, HTTPS cu verificarea certificatului. **Fără JavaScript, fără parole salvate** (regula #49). Teste QEMU pe pagini locale + 3 site-uri publice simple | O4 / Adrian | de făcut |
+| 96 | **Wi-Fi W1–W2 (C-118, `docs/WIFI.md` din cyber-universe)** pe placa Intel AX201 din TUF: codul pentru pornirea plăcii (încărcarea firmware-ului de pe stick, „ALIVE”) și scanarea pasivă, scris din iwlwifi citit **doar ca specificație** (fără cod copiat) + IEEE 802.11. **Întâi plan + cod testat în QEMU cât se poate** (fără placă reală). Proba pe hardware cere: (a) firmware-ul Intel descărcat de Adrian (îi dă centrul pașii), (b) TUF pornit din stick în OS — laboratorul se oprește atunci; centrul o programează cu Adrian. Nicio scriere în placă fără „DA” | C-118 / Adrian | plan + cod |
+Reguli: ramuri `wip/tuf-*`, sesiunea OS unește (varianta A); clean-room (`docs/CLEAN_ROOM.md`).
