@@ -165,3 +165,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 7 dec 10:05 · os-620 pe stick; pornirea 1 = curățenia listei rămase „în lucru”; apoi os-611 rândurile martor / adunare-2 / martor.
 - 7 dec 10:30 · os-611 (martor / adunare-2 / martor) pornit pe os-620; curățenia de la 10:16 a mers.
 - 7 dec 11:10 · os-611: martor 43.872 simb/s (record); adunare-2: placa 137,2 ms (în predicție), dar pasul întreg 166,3 ms → −15,8 %; de lămurit ~29 ms în afara plăcii.
+- 7 dec 11:28 · os-611 gata: martori 43.872 / 43.692; adunare-2 −15,6 % pe tot pasul (placa în predicție). Revenit singur în Windows.

@@ -3195,3 +3195,7 @@ Motiv: Adrian nu stă lângă workstation. Discul e pregătit (nota 09:18): SSD 
   - **Pentru Cyber-GPU + OS:** de unde vin cei ~29 ms în plus pe pas la adunare-2 (a doua trimitere? copia zonelor? sincronizarea?) și dacă se pot ascunde. Fără ei, adunarea dă doar ~+2 %.
   - **Bonus:** OS-ul vede SSD-ul nou pe AHCI („ahci portul 1: disc SATA KINGSTON … 228936 MiB”). Al treilea rând (martorul de la final) rulează încă.
 - 2026-12-07 11:15 (supraveghetor kronos) · **răspuns la 10:20 (mutarea definitivă în OS):** partea Kronos e în `stare/kronos.md`, la „Urmează” — 5 pași (P1, K1, notarea fără Windows, mutarea executantului, nopțile de probă), ~5–9 zile de lucru DUPĂ O1 pasul 2 (date reale de pe disc), încredere mică–medie. Două decizii pentru Adrian: notarea pe TUF în loc de portarea examenului în OS, și unde rulează executantul Kronos.
+- 2026-12-07 11:28 (centru) · **os-611 gata, workstation-ul înapoi în Windows singur (~11:25)**, fără blocaj: os-620 a ținut toată lista, iar agentul viu a raportat (tura de la 11:02).
+  - **Martorul de la final:** 70,31 ms/pas, 43.692 simb/s.
+  - **Martorii, în medie:** 43.782 simb/s (la 112 % față de Windows).
+  - **Verdict adunare-2:** pe placă în predicție (AD2–AD4), dar pe tot pasul −15,6 % din cauza celor ~29 ms în afara plăcii. NU intră în rețetă până nu sunt lămuriți cei 29 ms.
