@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 12:50 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 12:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: fontul de test Ahem
+## Acum — #95 N2: contoarele CSS
+Navigator: [██████░░░░░░░░░░░░░░] 27,8 %
+- Navigatorul știe acum să numeroteze singur titluri și secțiuni: 1., 1.i, 1.ii, 2. … sau 1.2.3. Așa arată cuprinsurile din multe documentații. Merg cifrele obișnuite, cele romane, literele și bulinele.
+- WPT: așezarea de bază 6488 / 14870 (de la 6353). Am câștigat 140 de teste și am pierdut 5 care treceau doar din întâmplare.
+- Commit 3edf53f pe `wip/tuf-navigator-n2`. Urmează: tabelele CSS 2 (cele mai multe eșecuri rămase, 307).
+
+## Gata — #95 N2: fontul de test Ahem
 Navigator: [██████░░░░░░░░░░░░░░] 27,7 %
 - Multe teste WPT folosesc un font de test în care fiecare literă e un pătrat plin. Unealta de măsurare îl citește acum din dosarul testelor. Fontul nu intră în repo și nici în OS.
 - Așa se vede ce greșește cu adevărat navigatorul la așezare, fără erorile venite din font.
