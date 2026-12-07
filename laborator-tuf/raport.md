@@ -1,8 +1,19 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 17:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 18:23 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2 (#95): poziționare relativă, pagini de la dreapta la stânga, margini
+## Acum — N2 (#95): blocuri lângă elementele flotante, margini după „clear”
+
+Navigator: [██████░░░░░░░░░░░░░░] 30,3 %
+
+- Cutiile de lățime fixă care încep un context nou coboară sub elementele flotante până încap lângă ele.
+- Marginile care urmează după o cutie mutată de „clear” rămân acum în blocul părinte.
+- Teste WPT: +16, nicio pierdere. Așezarea de bază: 7965 din 14870.
+- Testele QEMU: 5 din 5. Commit 0807977 pe wip/tuf-navigator-n2.
+- Urmează conflictele de chenare în tabele.
+- Bucla CI (#97) merge; Wi-Fi (#96) așteaptă.
+
+## Gata — N2 (#95): poziționare relativă, pagini de la dreapta la stânga, margini
 
 Navigator: [██████░░░░░░░░░░░░░░] 30,3 %
 
