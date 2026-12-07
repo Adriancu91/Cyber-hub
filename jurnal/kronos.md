@@ -275,3 +275,4 @@
 - 2026-12-07 08:15 · Workstation înapoi în Windows (08:09). S164 pasul 3 (ștergerea) oprit corect de executant: cere da-ul lui Adrian → propus, nimic șters. S168 A (procesor) azi, B noaptea 7→8.
 - 2026-12-07 11:15 · S164 gata (Adrian a șters 08:26, C: 160 GB liberi). S168 A încă nepornită: executantul tace din 08:15 (probabil commit local care blochează `git pull`). Partea Kronos din planul de mutare în OS: ~5–9 zile după O1 pasul 2.
 - 2026-12-07 14:15 · Workstation în Windows din 11:28, dar executantul tot tace din 08:15 (probabil commitul local blochează `git pull`) → S168 A nepornită; B noaptea 7→8 doar dacă A e gata până seara. Adrian anunțat din nou.
+- 2026-12-07 17:15 · REZOLVAT: Adrian a reparat copia Git (14:37), executantul lucrează iar. S168 A (L3, unealta + teste + pre-înregistrare) gata 15:13, verificat; S168 B pe placă noaptea 7→8 de la 19:00.
