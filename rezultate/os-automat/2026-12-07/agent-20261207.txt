@@ -133,3 +133,14 @@ Jurnalul nu are cifre de pasi de antrenare, viteza, pierderi sau temperatura.
 - Firul 5 a fost oprit fortat (codul -9).
 - O scriere pe stick-ul USB a durat 814 ms, mult peste media de 4 ms.
 
+2026-12-07 22:19 tura 1
+Calculatorul a pornit acum 3 secunde. A inceput lista automata: ruleaza primul din 3 pasi, un test lung al placii video (viteza, antrenare, atentie si altele), cu raportul in /usb/auto/raport-20261207-2219.txt.
+
+Inca nu exista cifre de antrenare (pasi, viteza, pierderi), iar temperatura nu apare in date.
+
+Memoria e aproape toata libera: 130704 MiB liberi, sistemul foloseste doar ~47 MiB.
+
+Reteaua merge la 100 Mb/s si a primit adresa. Placa de retea a raportat totusi „LAN_INIT_DONE nu a venit”, iar pasii ei au fost testati doar pe model, nu pe hardware real.
+
+Nu apar erori. Cititorul de carduri gol a fost sarit, ceea ce e normal.
+
