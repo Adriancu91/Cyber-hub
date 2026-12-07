@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 01:18 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 01:42 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — Navigator N2: echilibrare sub line-clamp (8 dec)
+## Acum — Navigator N2: plasarea în grid-lanes (8 dec)
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,5 %
+
+- În grilele „zidărie” (grid-lanes), la egalitate un element merge acum după elementul pus înainte, nu mereu în prima coloană.
+- Alinierea elementelor puse în goluri (`dense`) e corectă.
+- Flex / grid: 1777 din 4025 (+56), nicio pierdere. Construirea și cele 5 teste QEMU au trecut.
+
+## Gata — Navigator N2: echilibrare sub line-clamp (8 dec)
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,5 %
 
