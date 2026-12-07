@@ -1,1 +1,1 @@
-ocupat · început 2026-12-08 01:15 · sarcina: C-173 F: F7 cu acumularea loturilor (--pas-q8-adunare-2) în SIMULARE · estimat gata: 02:15
+liber · terminat 2026-12-08 01:30 · următorul pas: F-6/F-7 când OS-ul rulează --pas-atentie-fa (os-629, nota F-e); altfel următorul punct nefăcut din C-157 / C-173
