@@ -1,1 +1,1 @@
-liber · terminat 2026-12-07 18:55 · următorul pas: CI 625 verde → os-625 (telecomanda, nimic nou pentru placă, fără rând în teste.txt); apoi rezultatele os-623 / os-624; C-189 pasul 5 (proba pe workstation) când e `telecomanda.cheie` pe stick
+ocupat · început 2026-12-07 19:12 · sarcina: CI 625 → os-625, rezultate os-623/624, coada C-158 · estimat gata: 20:30
