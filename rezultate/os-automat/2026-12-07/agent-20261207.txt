@@ -101,3 +101,35 @@ Jurnalul nu are cifre de pasi de antrenare, viteza, pierderi sau temperatura.
 - **Discuri si retea:** stick-ul, discul NVMe, discul SATA, mouse-ul si tastatura merg. Internetul e conectat la 100 Mb/s.
 - **Abateri:** nicio eroare si niciun avertisment. Placa de retea a raportat ca un pas de pornire („LAN_INIT_DONE”) nu a venit, dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit; asta e normal.
 
+2026-12-07 16:30 tura 6
+**Ce ruleaza:** lista automata, pasul 2 din 3 (testele pe placa video). Raportul se scrie in /usb/auto/raport-20261207-1618.txt. Calculatorul e pornit de aproximativ 11 minute.
+
+**Viteza:** placa video produce aproximativ 941 simboluri/s, procesorul aproximativ 477. Cu verificarea pe procesor viteza scade la aproximativ 55–56 simboluri/s. Un simbol dureaza aproximativ 1,07 ms pe placa si aproximativ 17,8 ms cu verificare, pentru ca verificarea singura ia aproximativ 15,7 ms. Datele urca spre placa cu aproximativ 12.100 MB/s, fata de 74 MB/s pe procesor.
+
+**Corectitudine:** testul a rulat pe 18 simboluri. Nu au fost pozitii lente, randuri pierdute sau date stricate de placa. Diferenta maxima fata de procesor e foarte mica (aproximativ 0,000016). Cel mai mult timp merge pe partea de „atentie” (aproximativ 250 µs din fiecare simbol).
+
+**Memorie si retea:** sunt libere aproximativ 126 GiB si folosite aproximativ 1,1 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente, iar testul inca ruleaza. Nu exista date despre temperatura sau pierderi. In jurnal e si o nota: „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+
+2026-12-07 16:41 tura 11
+**Ce ruleaza:** lista automata e la ultimul pas (3 din 3), un test lung al placii video. Raportul se scrie in `/usb/auto/raport-20261207-1618.txt`. Nu e nicio lucrare in coada.
+
+**Cifre:** calculatorul e pornit de circa 21 de minute. Memorie libera: ~126 GiB, folosita: ~1,15 GiB, iar zona de lucru (heap) e plina in proportie de ~83%. Reteaua e conectata la 100 Mb/s. Pasi, viteza, pierderi sau temperatura nu apar in datele primite.
+
+**Jurnal:** apare doar acelasi ciclu de scrieri in placa video, repetat identic cam la 0,65 s, fara rezultate noi. Nu sunt erori sau avertismente. Scrierea la „sonerie” care nu se recitește e marcata in jurnal ca normala.
+
+**De urmarit:** testul nu s-a terminat inca.
+
+2026-12-07 16:42 tura 1
+**Ce ruleaza:** lista automata e la ultimul rand (3/3), un test lung al placii video. Raportul se scrie in /usb/auto/raport-20261207-1618.txt. Calculatorul e pornit de aproximativ 22 de minute.
+
+**Placa video:** toti cei 17 pasi de pornire si test au trecut (5464 scrieri, VRAM 8192 MiB). Sistemul a blocat 11 scrieri care cereau acces in afara zonei permise, toate la pasul i8e-golden.
+
+**Cifre:** memorie libera aproximativ 127 GiB, folosita aproximativ 1 GiB. Reteaua merge (100 Mb/s). Pasii de antrenare, viteza, pierderile si temperatura nu apar in aceste date.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat cu codul 1.
+- Firul 5 a fost oprit fortat (codul -9).
+- O scriere pe stick-ul USB a durat 814 ms, mult peste media de 4 ms.
+
