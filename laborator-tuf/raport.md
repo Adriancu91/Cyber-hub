@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 12:37 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 12:44 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: prima literă stilizată (`::first-letter`)
+## Acum — #95 N2: text tăiat după N rânduri (`line-clamp`)
+Navigator: [█████░░░░░░░░░░░░░░░] 27,1 %
+- Navigatorul taie acum textul după un număr dat de rânduri și pune „…” la capăt. Multe site-uri de știri și magazine folosesc asta pentru rezumate. Merge și forma veche `-webkit-line-clamp`.
+- WPT: așezarea de bază 5745 / 14870 (de la 5662). Am câștigat 95 de teste și am pierdut 11 care treceau doar din întâmplare (cer JavaScript).
+- Commit dbe1526 pe `wip/tuf-navigator-n2`. Urmează: `::first-line`, apoi straturile multiple de fundal.
+
+## Gata — #95 N2: prima literă stilizată (`::first-letter`)
 Navigator: [█████░░░░░░░░░░░░░░░] 27,0 %
 - Navigatorul desenează acum prima literă a unui paragraf cu stilul ei. Exemplu: inițiala mare de la începutul unui articol. Punctuația din jurul literei e inclusă, cum cere standardul.
 - WPT: așezarea de bază 5662 / 14870 (de la 5305, +358), niciun test pierdut.
