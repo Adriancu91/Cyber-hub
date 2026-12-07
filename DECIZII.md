@@ -308,3 +308,4 @@ Adrian a răspuns „Da” la mesajul centrului care cerea „da / nu” la H1, 
 
 - 2026-12-07 08:20 · Adrian: „da sterge acum” — S164 pasul 3 (ștergerea a 54 de dosare Kronos deja copiate și verificate pe TUF, 48,4 GB, + 59 arhive temporare). Excepție o singură dată la regula executantului.
 - 2026-12-07 10:11 · Adrian: „Da de la distanță” → C-188: SSD-ul nou pentru OS se poate formata de la distanță, printr-o comandă semnată, în locul codului de pe ecran.
+- 2026-12-07 12:10 · Adrian: „Da e bine” → C-189: panoul live pe pauză; sesiunea OS face „ecranul la distanță” (întâi vezi, apoi folosești OS-ul de pe telefon).

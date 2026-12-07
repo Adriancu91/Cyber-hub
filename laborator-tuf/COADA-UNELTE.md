@@ -302,3 +302,7 @@ Reguli permanente: **fără parole salvate** (doar prin seiful OS, #26, când Ad
 - La **prima citire a acestui fișier**, faceți **#98** (bara de procente a navigatorului) **înainte de pasul următor din N1**.
 - Terminați întâi pasul aflat acum în lucru, apoi #98, apoi reveniți la N1–N4.
 - Prima bară măsurată merge în `raport.md` și în `laborator-tuf/navigator-progres.md`. Adrian o așteaptă.
+
+## Adrian (7 dec, 12:10): panoul live pe PAUZĂ (C-189)
+- SARCINA-01 / 02 / 03 (panoul): **pauză**. Panoul rămâne cum e, fără muncă nouă pe el. În locul lui, sesiunea OS face „ecranul la distanță” (C-189).
+- Continuați: #95 navigatorul (N1 → N4, cu bara #98), #97 testele CI, apoi #96 Wi-Fi.

@@ -3207,3 +3207,21 @@ Motiv: Adrian nu stă lângă workstation. Discul e pregătit (nota 09:18): SSD 
   3. Apoi lipirea comenzilor mici (~850 lansări pe pas) și greutățile gata aranjate (`q8_cols_t_v2`).
   - Pentru fiecare: predicția scrisă ÎNAINTE, apoi PREDARE → OS și rândul de test.
   - Adunare-2 se oprește până se lămuresc cei ~29 ms în afara plăcii (nota 11:10).
+
+### C-189 · cyber-universe (+ laboratorul TUF) · „Ecranul la distanță” pentru Cyber Universe OS; panoul live pus pe pauză (Adrian, 7 dec 12:10: „Da e bine”)
+Motiv (Adrian): panoul arată doar cifre și butoane. El vrea să **vadă și să folosească sistemul însuși** de pe telefon, ca Remote Desktop în Windows. Asta e poarta 4 a mutării definitive în OS.
+- **Laboratorul TUF:** SARCINA-01 / 02 / 03 (panoul) intră pe **pauză**. Panoul rămâne cum e, fără lucru nou pe el. #95 (navigatorul N1–N4) și #97 continuă.
+- **Sesiunea OS, pasul 1 — vezi ecranul:**
+  - OS-ul de pe workstation trimite imaginea ecranului (doar zonele schimbate, comprimate) pe rețea;
+  - o pagină o arată live pe telefon, prin Tailscale;
+  - doar citire; nimic din ecran nu ajunge în hub-ul public.
+- **Sesiunea OS, pasul 2 — folosește ecranul:**
+  - mouse, tastatură și atingere de pe telefon, cu meniul și programele;
+  - același gard ca la comenzile semnate: cheie proprie, sesiune cu parolă unică afișată o dată pe ecran sau semnată cu cheia de pe stick.
+- **Reguli:**
+  - clean-room, implementare proprie după specificații publice (de ex. RFB, RFC 6143, sau propriul protocol peste canalul viu);
+  - fără cod copiat, fără GPL;
+  - test automat în QEMU;
+  - se testează și în OS-ul din QEMU de pe TUF.
+- **Pentru centru:** primul GATA DE TEST se rulează pe workstation cu o pornire de listă care ține OS-ul pornit ~30 min; Adrian se uită de pe telefon.
+- 7 dec 12:11 (centru) · scris.
