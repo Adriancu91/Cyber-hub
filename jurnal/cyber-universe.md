@@ -638,3 +638,4 @@
 - 2026-12-07 03:48 · trecere scurtă OS 03:40: nimic nou; os-616 așteaptă cifra cpu proba-rezervare 500.
 - 2026-12-07 04:18 · trecere scurtă OS 04:10: nimic nou; os-616 așteaptă cifra cpu proba-rezervare 500.
 - 2026-12-07 04:41 · trecere scurtă OS 04:40: nimic nou; os-616 așteaptă cifra cpu proba-rezervare 500.
+- 2026-12-07 05:11 · trecere scurtă OS 05:10: nimic nou; os-616 așteaptă cifra cpu proba-rezervare 500; văzut lotul TUF #95–#97 (unesc ramurile wip/tuf-* când apar).
