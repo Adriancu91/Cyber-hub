@@ -1,1 +1,1 @@
-liber · terminat 2026-12-07 16:40 · următorul pas: CI 624 verde → os-624 GATA DE TEST F1 + D1 (martor / F1 / D1 / martor) + C-188; apoi wip/P6-399 (pașii 2 + 4) în main → os-625; apoi P6-399 4b (parola într-o fereastră a desktopului)
+ocupat · început 2026-12-07 16:42 · sarcina: CI 624 → os-624 GATA DE TEST; apoi wip/P6-399 (pașii 2 + 4) în main · estimat gata: 17:40
