@@ -1,1 +1,1 @@
-liber · terminat 2026-12-07 22:55 · următorul pas: CI 627 verde → os-627 GATA DE TEST (nimic nou pentru placă; proba C-189 cu `telecomanda 30`); rândul adunare-2 / F1 / D1 pe os-624 → decizia P6-397
+ocupat · început 2026-12-07 23:12 · sarcina: CI 627 → os-627; rezultate os-624 / adunare-2; coada C-158 · estimat gata: 00:10
