@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 06:13 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 06:29 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N1 pasul 4 (fonturi) gata
+## Acum — #95 N1 pasul 5 (pictarea + navigatorul pe motorul nou) gata
+- Commit-uri `5cb533b`, `7eb00e1`: pictarea proprie (ordinea de desen din CSS 2.1, tăieri, transparență, clic pe cutiile așezate) și `/bin/navigator` rescris pe motorul nou.
+- Navigatorul aduce acum și foile de stil legate ale paginii; imaginile își iau locul și pagina se reașază când sosesc; clicul și Tab găsesc legăturile, câmpurile și butoanele.
+- QEMU pe TUF: `navigator` (20 verificări), `navigator-stil`, `navigator-n1` (nou: captură + clic pe o legătură așezată absolut), `web`, `navigator-public` (cu internet: example.com, debian.org, gnu.org) — toate trec. gnu.org se vede cu culorile și meniul lui.
+- O schimbare de comportament: textul alb pe fundal alb rămâne invizibil, ca în orice navigator (v2 îl forța vizibil).
+- Urmează pasul 6: JPEG progresiv, GIF, WebP.
+
+## Gata — #95 N1 pasul 4 (fonturi) gata
 - Commit `5729a9e` pe `wip/tuf-navigator-n1`: cititor TrueType propriu (cmap 4/12, glife simple și compuse, kern), rasterizator propriu (arie acumulată, regula non-zero, margini netezite), cache de glife, înclinat/îngroșat făcut din contur.
 - Fonturile Go (BSD-3, licența păstrată în `boot/initrd/fonts/LICENSE-Go`) — au singure ș/ț cu virgulă; pentru alte fonturi se compun din s/t + virgulă.
 - Teste: 4 grupe noi (toate glifele celor 6 fonturi, metrici, măsurare, „O” gol în mijloc cu margini netede); toate testele vechi trec.
