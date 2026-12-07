@@ -1,10 +1,10 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-07 11:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-12-07 14:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
 - **S164 (C-185) = gata:** Adrian a șters la 08:26 cele 243 de fișiere mutate pe TUF (45,14 GB, lipsă 0, diferite 0). C: 160 GB liberi.
-- **S168 = L3 (C-187), partea A (procesor) încă nepornită:** executantul n-a mai scris după 08:15, deși Windows a mers 08:09–~10:16 (cauză probabilă: un commit local rămas îi încurcă `git pull`; Adrian anunțat). Workstation-ul e acum în os-611.
+- **S168 = L3 (C-187), partea A (procesor) încă nepornită:** workstation-ul e în Windows din ~11:28 (os-611 gata), dar executantul n-a mai scris după 08:15 (cauză probabilă: un commit local rămas îi încurcă `git pull`; Adrian are pașii de deblocare).
 
 ## Urmează
 - **S168 A** la prima trecere în Windows (opțiunea `--ferestre-trepte 128:0.2,256:0.6`, teste, pre-înregistrare); **S168 B** (A la 38 min, sămânța 1163) noaptea 7→8 de la 19:00, doar dacă A e gata. Altfel noaptea 8→9.
@@ -22,7 +22,7 @@
 - Rezultatul L1 (rețeta deja WSD → fără câștig); rețeta A la 38 min (`integrare/kronos/BANC_ANTRENARE.md`); `live/kronos.json` cât antrenează.
 
 ## De ce are nevoie de la ceilalți
-- Centrul / sesiunea OS: workstation-ul înapoi în Windows azi (după os-611), ca S168 A să se facă ziua; placa liberă noaptea 7→8 pentru S168 B (~45 min – 1 h 30).
+- Centrul / sesiunea OS: placa liberă noaptea 7→8 pentru S168 B (~45 min – 1 h 30), dacă A e gata până seara; altfel noaptea 8→9.
 - OS / Cyber-GPU: O1 pasul 2 (date reale de pe disc) — de el depind P1 și K1.
 - Laboratorul TUF: nimic nou.
 
