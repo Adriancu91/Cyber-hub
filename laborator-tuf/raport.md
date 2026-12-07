@@ -1,8 +1,29 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 09:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 09:47 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: flexbox gata (pașii 1–4 din P6-TUF-93)
+## Acum — #95 navigator N2: grid (prima trecere) + o măsurătoare corectată
+Navigator: [█████░░░░░░░░░░░░░░░] 25,5 %
+
+- **Pe `wip/tuf-navigator-n2`** (commit `8f1b559`), pasul 5 din P6-TUF-93:
+  - **Grid**, scris de la zero după standardul W3C:
+    - liniile grilei, cu `repeat()`, `auto-fill` / `auto-fit`, `minmax()`, `fr`, nume de linii și zone (`grid-template-areas`);
+    - așezarea elementelor după numere, nume și `span`, plus așezarea automată (pe rânduri sau coloane, `dense`);
+    - dimensionarea liniilor după conținut și alinierea.
+  - **9 teste noi**, toate trec, la fel toate cele vechi.
+- **Măsurătoarea corectată (bara #98):**
+  - Multe pagini de test WPT sunt fișiere XHTML, cu stilul închis într-o secțiune `CDATA`. Unealta noastră le citea ca HTML și pierdea stilul. Afectate: 2477 de fișiere.
+  - Acum unealta le citește ca XML, cum fac și navigatoarele.
+  - Unele „treceri” vechi erau false: testul și pagina de referință ieșeau la fel de greșit. Acestea au dispărut din cifre. Exemplul principal: testele `grid-lanes`, care treceau doar pentru că nici testul, nici referința nu aveau stil.
+  - Cifrele noi, toate cinstite:
+    - așezarea de bază: **4810 / 14870** (erau 3285);
+    - flex / grid: **893 / 4025**;
+    - bara: **24,3 % → 25,5 %**.
+- **QEMU:** pagina `/n2` are acum și o galerie grid, care se rupe singură pe coloane, și o grilă cu zone. `navigator-n2` trece.
+- **#97:** bucla CI se oprise la 07:19, în timpul unei rulări. Am repornit-o la 09:23.
+- **Urmează** (aici sunt cele mai multe teste picate): alinierea în grid (37 / 456 trec), `grid-lanes` (158 / 1077), restul flexbox (450 / 1099). Apoi `var()` / `calc()`.
+
+## Gata — #95 navigator N2: flexbox gata (pașii 1–4 din P6-TUF-93)
 Navigator: [█████░░░░░░░░░░░░░░░] 24,3 %
 
 - **Pe `wip/tuf-navigator-n2`** (commit `ad9b526`), planul `docs/plans/P6-TUF-93.md`:
