@@ -1,8 +1,29 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 07:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 08:21 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #98 bara de progres a navigatorului (măsurată)
+## Acum — N1 încheiat: Wikipedia se deschide în sistem
+Navigator: [█████░░░░░░░░░░░░░░░] 23,9 %
+
+- **Pasul 7 din N1 (paginile uzuale) gata.**
+  - Scenariul `navigator-public` deschide, în 4 file, `example.com`, documentația Python, blogul Rust și articolul Wikipedia Cluj-Napoca.
+  - Articolul are 2,5 MB, 19 746 cutii și 225 imagini. Descărcarea durează ~5 s, motorul ~0,25 s. Textul, legăturile și diacriticele apar.
+  - Coloanele și meniurile Wikipedia folosesc flexbox, deci se văd încă una sub alta. Asta vine la N2.
+- **Cauza „Wikipedia nu se încarcă” nu era rețeaua, ci memoria programelor:**
+  - alocatorul căuta la fiecare alocare prin tot heap-ul. Acum blocurile mici au liste pe mărimi;
+  - heap-ul navigatorului se umplea și se fragmenta. Acum crește singur cu zone de 16 MiB cerute de la nucleu: la Wikipedia, de la 48 la 80 MiB.
+  - Navigatorul scrie acum, pentru fiecare pagină, timpii și memoria în jurnal.
+- **Teste:**
+  - `navigator-public` trece;
+  - trec 14 din 14 scenarii ale programelor care folosesc același alocator (fire, navigator, navigator-n1, foto, pdf, git, player, video …);
+  - pe gazdă, un test de stres cu sute de mii de alocări la întâmplare trece.
+- **De notat:** fiecare foaie de stil deschide o conexiune TLS nouă (0,3–0,5 s fiecare). Se poate îmbunătăți mai târziu.
+- **Bara a rămas la 23,9 %:** pasul ăsta a reparat viteza și memoria, nu a adăugat o funcție nouă cu test.
+- **N1 are toți cei 7 pași făcuți** pe `wip/tuf-navigator-n1` (commit `a0ee3e8`). Ramura e gata de unit de sesiunea OS.
+- Nimic instalat.
+- **Urmează:** #96 Wi-Fi (plan + cod testat în QEMU, fără placă), apoi N2 (flexbox / grid).
+
+## Gata — #98 bara de progres a navigatorului (măsurată)
 Navigator: [█████░░░░░░░░░░░░░░░] 23,9 %
 
 | Grupă | Pondere | Procent | Sursa |
