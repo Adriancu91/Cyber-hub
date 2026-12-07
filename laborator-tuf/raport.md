@@ -1,8 +1,17 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 14:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 14:18 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigatorul N2: degradeuri și modele în SVG
+## Acum — #95 navigatorul N2: SVG cu stilurile paginii, imagini `data:`, GIF transparent
+Navigator: [██████░░░░░░░░░░░░░░] 29,2 %
+
+- Formele SVG se rotesc / mută și după foile de stil ale paginii (și în jurul punctului cerut).
+- Imaginile scrise direct în adresă (`data:`, foarte des la iconițe) se încarcă acum, fără rețea.
+- GIF-urile și PNG-urile transparente lasă să se vadă ce e sub ele; imaginile „bloc” au mărimea lor corectă.
+- WPT: +121, 1 pierdut (un defect vechi de tăiere ieșit la iveală, notat). QEMU: 6 teste navigator trec. Commit 7ef62e2.
+- Urmează: tăierea cutiilor poziționate (defectul de mai sus), apoi alte puncte N2.
+
+## Gata — #95 navigatorul N2: degradeuri și modele în SVG
 Navigator: [██████░░░░░░░░░░░░░░] 28,9 %
 
 - Desenele SVG pot avea acum culori în degrade (liniar, radial) și modele repetate (`pattern`), ca pe site-uri.
