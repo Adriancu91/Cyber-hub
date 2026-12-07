@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 22:29 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 22:36 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: blocuri lângă imagini plutitoare
+## Acum — #95 N2: tab-uri și text generat
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,0 %
+
+- Textul cu tab-uri (de exemplu cod) se aliniază acum pe coloane, ca în browsere; mărimea tab-ului se poate alege din stil.
+- Câteva cazuri de text adăugat de stil (în paginile XHTML sau în coloane de tabel) se afișează acum corect.
+- Teste de așezare trecute: 8667 (+37), nicio pierdere. QEMU: 5 din 5.
+
+## Gata — #95 N2: blocuri lângă imagini plutitoare
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,0 %
 
