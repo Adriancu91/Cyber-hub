@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 14:27 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 14:32 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: tăierea `overflow` pentru cutiile poziționate (7 dec)
+## Acum — #95 navigator N2: culorile SVG din foile de stil ale paginii (7 dec)
+Navigator: [██████░░░░░░░░░░░░░░] 29,2 %
+- `fill`, `stroke` și restul proprietăților de pictare SVG vin acum și din CSS-ul paginii (regulile bat atributele, cum cere SVG 2); `vector-effect: non-scaling-stroke`.
+- WPT +1 net, 0 pierdute. Testele motorului și QEMU (navigator, n2, stil, web) trec.
+- Ramura `wip/tuf-navigator-n2`, împinsă. #97 CI viu; #96 așteaptă.
+
+## Gata — #95 navigator N2: tăierea `overflow` pentru cutiile poziționate (7 dec)
 Navigator: [██████░░░░░░░░░░░░░░] 29,2 %
 - O cutie cu `overflow` taie acum și copiii poziționați care îi aparțin; `overflow` pe `body` ține de fereastră; proprietatea nouă `overflow-clip-margin`.
 - WPT: +27 teste, 2 pierdute (cer JavaScript; treceau din întâmplare). Testele motorului și QEMU (navigator, n1, n2, stil, public) trec.
