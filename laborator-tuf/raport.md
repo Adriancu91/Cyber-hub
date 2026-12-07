@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 23:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 23:59 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2: grid-lanes cu subgrid, contain
+## Acum — N2: alinierea în grid-lanes
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,3 %
+
+- În „grid-lanes” (zidărie), elementele se pot acum întinde, centra sau lipi de capăt în locul liber de sub ele.
+- Flex / grid 1638 / 4025 (+19), nicio pierdere. QEMU 5/5 trecute.
+
+## Gata — N2: grid-lanes cu subgrid, contain
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,2 %
 
