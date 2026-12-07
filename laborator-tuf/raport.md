@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 15:59 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 16:07 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: casete poziționate absolut
+## Acum — #95 navigator N2: tabele cu chenare unite
+Navigator: [██████░░░░░░░░░░░░░░] 29,8 %
+- Tabelele cu „border-collapse” au acum o singură linie între celule, aleasă după regulile CSS (cea mai groasă câștigă etc.).
+- Teste WPT: +95, 5 pierdute (testele acelea schimbă chenarul din JavaScript). Așezare 7460. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
+- #97 CI viu; #96 așteaptă.
+
+## Gata — #95 navigator N2: casete poziționate absolut
 Navigator: [██████░░░░░░░░░░░░░░] 29,7 %
 - Casetele fixate cu sus/jos/stânga/dreapta și margini „auto” se centrează acum corect; în textul de la dreapta la stânga pornesc din dreapta.
 - Teste WPT: +20, 0 pierdute. Așezare 7370. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
