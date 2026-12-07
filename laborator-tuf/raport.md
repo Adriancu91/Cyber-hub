@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 00:08 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 00:28 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2: grid-lanes, umplerea golurilor
+## Acum — Navigator N2: flex-wrap balance (8 dec)
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,4 %
+
+- Containerele flex pot împărți acum elementele pe linii de lungimi egale (`flex-wrap: balance`), cu un număr minim de linii (`flex-line-count`).
+- Flex / grid: 1721 din 4025 (+29), nicio pierdere. Construirea și cele 5 teste QEMU au trecut.
+- Testele care mai pică aici cer JavaScript.
+
+## Gata — N2: grid-lanes, umplerea golurilor
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,3 %
 
