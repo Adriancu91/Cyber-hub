@@ -657,3 +657,4 @@
 - 2026-12-07 22:00 · sesiunea 21:41: C-189 pasul 5 = P6-404 (`telecomanda <minute>` în lista automată: OS-ul rămâne pornit cu ecranul la distanță, apoi repornește) în main; CI 627 → os-627 (Wikipedia + Wi-Fi + P6-404).
 - 2026-12-07 22:12 · sesiunea 22:11: trecere scurtă — CI 627 încă rulează (niciun roșu), nimic nou de legat.
 - 2026-12-07 22:55 · sesiunea 22:40: CI 627 încă rulează (niciun roșu); martorul os-624 cu diagnosticul procesorului: 43 699 simb/s, procesorul nu frânează pasul → P6-397 așteaptă rândul adunare-2.
+- 2026-12-08 01:35 · sesiunea 23:10: CI 628 verde → os-628 GATA DE TEST (nimic nou pentru placă); PREDAREA Cyber-GPU 436 (FlashAttention F7, `--pas-atentie-fa`) legată → P6-405 în main, scenariu nou de SIMULARE trece (ACELEAȘI NUMERE pe 8 biți); CI 629 → os-629 = GATA DE TEST F7.

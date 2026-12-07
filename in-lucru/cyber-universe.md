@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 23:12 · sarcina: CI 627 → os-627; rezultate os-624 / adunare-2; coada C-158 · estimat gata: 00:10
+liber · terminat 2026-12-08 01:35 · următorul pas: CI 629 verde → os-629 GATA DE TEST F7 (rândurile în STATE.md: martor / +--pas-atentie-fa / lot 12); rândul adunare-2 / F1 / D1 pe os-624 → decizia P6-397
