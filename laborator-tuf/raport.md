@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 12:44 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 12:50 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: text tăiat după N rânduri (`line-clamp`)
+## Acum — #95 N2: fontul de test Ahem
+Navigator: [██████░░░░░░░░░░░░░░] 27,7 %
+- Multe teste WPT folosesc un font de test în care fiecare literă e un pătrat plin. Unealta de măsurare îl citește acum din dosarul testelor. Fontul nu intră în repo și nici în OS.
+- Așa se vede ce greșește cu adevărat navigatorul la așezare, fără erorile venite din font.
+- WPT: așezarea de bază 6353 / 14870 (de la 5745), flex / grid 1248 (de la 1177). Am câștigat 694 de teste și am pierdut 15 care treceau doar din întâmplare.
+- Commit ad08b52 pe `wip/tuf-navigator-n2`. Urmează: eșecurile scoase acum la iveală (spații, rupere de rând).
+
+## Gata — #95 N2: text tăiat după N rânduri (`line-clamp`)
 Navigator: [█████░░░░░░░░░░░░░░░] 27,1 %
 - Navigatorul taie acum textul după un număr dat de rânduri și pune „…” la capăt. Multe site-uri de știri și magazine folosesc asta pentru rezumate. Merge și forma veche `-webkit-line-clamp`.
 - WPT: așezarea de bază 5745 / 14870 (de la 5662). Am câștigat 95 de teste și am pierdut 11 care treceau doar din întâmplare (cer JavaScript).
