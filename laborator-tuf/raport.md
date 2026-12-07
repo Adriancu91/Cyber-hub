@@ -1,8 +1,20 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 19:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 19:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — Navigator N2: chenarul paginii și imagini în conținutul generat (#95)
+## Acum — Navigator N2: dimensiuni minime/maxime, float-uri și direcția textului (#95)
+
+Navigator: [██████░░░░░░░░░░░░░░] 30,5 %
+
+- Tabelele, coloanele și legendele de tabel respectă acum lățimile și înălțimile minime și maxime.
+- Înălțimile în procente se calculează corect și în cutiile goale și în cutiile puse în linie.
+- Ce nu încape lângă o imagine sau o cutie plutitoare coboară acum sub ea, ca în browsere.
+- Ferestrele încorporate și desenele fără proporție proprie își păstrează lățimea obișnuită.
+- În paginile scrise de la dreapta la stânga, textul se aliniază acum la dreapta.
+- Teste WPT de așezare: 8173 trecute (+91 față de pasul trecut). Câteva teste în arabă și ebraică treceau din noroc și acum pică. Ele vor trece când navigatorul va ști să ordoneze astfel de texte.
+- Testele în QEMU: 5 din 5 trecute. Ramura e urcată.
+
+## Gata — Navigator N2: chenarul paginii și imagini în conținutul generat (#95)
 
 Navigator: [██████░░░░░░░░░░░░░░] 30,4 %
 
