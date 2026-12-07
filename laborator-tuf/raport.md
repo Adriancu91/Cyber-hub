@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 23:44 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 23:49 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2: spațiile speciale la ruperea rândurilor
+## Acum — N2: display cu două cuvinte
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,2 %
+
+- Forma nouă `display: inline flex` (două cuvinte) e acum înțeleasă.
+- Flex / grid 1591 / 4025 (+15), așezare 8845 (−1). 28 de teste care treceau din întâmplare acum pică cinstit (cer lucruri încă nefăcute). QEMU 5/5 trecute.
+
+## Gata — N2: spațiile speciale la ruperea rândurilor
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,2 %
 
