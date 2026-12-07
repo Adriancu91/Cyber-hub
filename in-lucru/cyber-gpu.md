@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 04:11 · sarcina: verificare os-611 / coada C-157 · estimat gata: 04:26
+liber · terminat 2026-12-07 04:11 · următorul pas: comparația os-611 cu AD1–AD5 când rulează (martorul 70 330 µs, AD4 ~137,3 ± 0,7 ms); CI 739a324 verde; altfel oprire scurtă
