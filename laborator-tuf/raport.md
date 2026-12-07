@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 11:50 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 12:18 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: `aspect-ratio`
+## Acum — #95 N2: colțuri rotunjite, degradeuri, imagini de fundal
+Navigator: [█████░░░░░░░░░░░░░░░] 26,6 %
+- Motorul desenează acum colțuri rotunjite (`border-radius`), degradeuri (liniare, radiale, repetate) și imagini de fundal (mărime, poziție, repetare), plus transparența imaginilor PNG.
+- Prescurtările logice (`border-inline`, `inset-block` …) sunt citite.
+- WPT: așezarea de bază 5286 / 14870 (de la 5095); flex / grid 1175. Toate testele motorului și ale decodorului de imagini trec.
+- Ramura `wip/tuf-navigator-n2`, commit c43f6c7. Urmează: navigatorul din OS să descarce imaginile de fundal, apoi test QEMU.
+
+## Gata — #95 N2: `aspect-ratio`
 Navigator: [█████░░░░░░░░░░░░░░░] 26,5 %
 - Elementele pot avea acum un raport lățime / înălțime fix (`aspect-ratio`, folosit des pentru imagini, video și carduri), cu regula standardului: cutia crește dacă textul nu încape.
 - WPT: așezarea de bază 5095 / 14870 (de la 5038); flex / grid 1173. Toate testele motorului trec.
