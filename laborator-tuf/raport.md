@@ -1,8 +1,13 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 13:11 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 13:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: rânduri de tabel anonime
+## Acum — #95 N2: semnul invizibil de la începutul fișierelor
+Navigator: [██████░░░░░░░░░░░░░░] 28,0 %
+- Unele pagini și fișiere de stil încep cu un semn invizibil (BOM). Navigatorul îl afișa ca un pătrățel și uneori trecea pagina în modul vechi de compatibilitate. Acum semnul e ignorat, cum cere standardul.
+- WPT: așezarea de bază 6623 / 14870, flex / grid 1269. Am câștigat 95 de teste și n-am pierdut niciunul. Commit 77c0b49.
+
+## Gata — #95 N2: rânduri de tabel anonime
 Navigator: [██████░░░░░░░░░░░░░░] 27,9 %
 - Am corectat regula care adună celulele rătăcite într-un singur rând. Am reparat și textul care se pierdea dintr-o celulă anonimă care avea și blocuri.
 - WPT: așezarea de bază 6549 / 14870 (+5), niciun test pierdut. Commit b743f34.
