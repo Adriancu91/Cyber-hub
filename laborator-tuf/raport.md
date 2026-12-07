@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 15:49 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 15:53 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: textul tăiat cu „…”
+## Acum — #95 navigator N2: desene SVG în pagini XHTML
+Navigator: [██████░░░░░░░░░░░░░░] 29,7 %
+- Desenele SVG scrise cu prefix (`svg:svg`) în paginile XHTML apar acum.
+- Teste WPT: +35, 0 pierdute. Așezare 7350. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
+- #97 CI viu; #96 așteaptă.
+
+## Gata — #95 navigator N2: textul tăiat cu „…”
 Navigator: [██████░░░░░░░░░░░░░░] 29,7 %
 - Când un paragraf e scurtat la câteva rânduri, „…” încape acum în rând (pleacă ultimul cuvânt dacă trebuie), iar casetele din interior își păstrează marginea de jos.
 - Teste WPT: +11, 0 pierdute. Așezare 7315. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
