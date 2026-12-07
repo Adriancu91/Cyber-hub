@@ -1,8 +1,18 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 19:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 19:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2 (#95): fundaluri „fixed”
+## Acum — Navigator N2: chenarul paginii și imagini în conținutul generat (#95)
+
+Navigator: [██████░░░░░░░░░░░░░░] 30,4 %
+
+- Chenarul pus pe elementul rădăcină al paginii se vede acum și când fundalul lui trece pe toată fereastra.
+- Imaginile puse prin `content: url(...)` înainte sau după un element se desenează acum, în navigator și în bancul de teste.
+- Teste WPT de așezare: 8082 trecute (+18 față de pasul trecut).
+- Testele în QEMU: 5 din 5 trecute. Ramura wip/tuf-navigator-n2 e urcată.
+- Urmează: înălțimi și lățimi minime/maxime pe tabele, legende de tabel și coloane.
+
+## Gata — N2 (#95): fundaluri „fixed”
 
 Navigator: [██████░░░░░░░░░░░░░░] 30,4 %
 
