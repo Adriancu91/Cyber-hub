@@ -1,8 +1,17 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 19:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 20:09 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — Navigator N2: dimensiuni minime/maxime, float-uri și direcția textului (#95)
+## Acum — Navigator N2: text scris de la dreapta la stânga (#95)
+
+Navigator: [██████░░░░░░░░░░░░░░] 30,6 %
+
+- Navigatorul știe acum să așeze textul în ebraică și arabă în ordinea corectă, chiar amestecat cu text latin și cu cifre. Regulile sunt cele din standardul Unicode, scrise de noi de la zero.
+- Merg și elementele care schimbă direcția textului: `<bdo>`, `<bdi>`, `dir=auto` și proprietatea CSS `unicode-bidi`.
+- Teste WPT de așezare: 8224 trecute (+51 față de pasul trecut). Trei teste au picat: două cu tab-uri în text de la dreapta la stânga și unul experimental.
+- Testele în QEMU: 5 din 5 trecute. Ramura e urcată.
+
+## Gata — Navigator N2: dimensiuni minime/maxime, float-uri și direcția textului (#95)
 
 Navigator: [██████░░░░░░░░░░░░░░] 30,5 %
 
