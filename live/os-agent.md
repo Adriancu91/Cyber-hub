@@ -12,7 +12,7 @@
 - Folosita: aproximativ 1,3 GB.
 - Zona de lucru interna e plina in proportie de circa 90% (809.015 din 900.316 KiB).
 
-**Reteaua:** e conectata la 100 Mb/s, cu adresa 192.168.0.151. S-au trimis 10.726 pachete si s-au primit 10.945.
+**Reteaua:** e conectata la 100 Mb/s, cu adresa x.x.x.x. S-au trimis 10.726 pachete si s-au primit 10.945.
 
 **Jurnalul:** contine doar mesaje informative de la placa video. Aceasta scrie mereu in aceeasi adresa (0x001700), cam la fiecare 0,04 secunde, alternand intre cateva valori. Nu sunt erori, avertismente sau teste neterminate.
 
@@ -33,7 +33,7 @@ $ net
   pachete trimise 10726, primite 10945
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x17e9000
   registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 017e9000, RDBAH 00000000, RDH 00000001, RDT 00000000, TDH 00000006, TDT 00000006 (pasii de pornire: log e1000)
-  IPv4 192.168.0.151  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
+  IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 ```
 
 ## Ultimele randuri importante din jurnal

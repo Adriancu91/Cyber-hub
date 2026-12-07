@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 06:11 · sarcina: Release os-619 + coada C-158 (navigator N1, P6-388) · estimat gata: 07:30
+liber · terminat 2026-12-07 07:46 · următorul pas: CI 620 verde → Release os-620 (P6-391 lista automată: panica repornește, heap pe rânduri; P6-392 navigatorul N1) GATA DE TEST fără rând nou; os-616 cpu proba-rezervare 500 → P6-388; raportul listei de pe stick (C-179 p.3)
