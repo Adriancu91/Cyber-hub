@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 22:45 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 22:51 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: imagini în `<object>` și `<embed>`
+## Acum — #95 N2: titluri „run-in”
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,0 %
+
+- Titlurile care intră în paragraful de după ele (run-in) se așază acum corect și când conțin bucăți de tabel sau trebuie să sară sub o imagine plutitoare.
+- Teste de așezare trecute: 8689 (+9), nicio pierdere. QEMU: 5 din 5.
+
+## Gata — #95 N2: imagini în `<object>` și `<embed>`
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,0 %
 
