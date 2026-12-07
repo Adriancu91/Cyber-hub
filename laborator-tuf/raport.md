@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 14:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 15:01 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: elementele absolute din grid și flex se aliniază (7 dec)
+## Acum — #95 navigator N2: pagini de la dreapta la stânga în grid / flex (7 dec)
+Navigator: [██████░░░░░░░░░░░░░░] 29,5 %
+- Grid-urile și rândurile flex în `direction: rtl` (arabă, ebraică) pornesc acum din dreapta.
+- `margin-inline-start` și celelalte proprietăți „logice” se pun pe partea corectă în paginile de la dreapta la stânga.
+- WPT +13, 7 pierdute (toate cu scriere verticală, încă nefăcută; treceau din întâmplare). Flex / grid 1452.
+- Testele motorului și QEMU (navigator, n1, n2, stil, web) trec.
+- Ramura `wip/tuf-navigator-n2`, împinsă. #97 CI viu; #96 așteaptă.
+
+## Gata — #95 navigator N2: elementele absolute din grid și flex se aliniază (7 dec)
 Navigator: [██████░░░░░░░░░░░░░░] 29,4 %
 - Un element cu `position: absolute` pus într-un grid sau flex, fără `top` / `left`, se așază acum după regulile de aliniere (`align-self`, `justify-self`, `justify-content`), nu mereu în colțul din stânga sus; și `safe` (nu iese pe sus când nu încape).
 - WPT +43, 4 pierdute (JavaScript, scriere verticală — încă nefăcută, un test „tentative”). Flex / grid 1409 → 1446.
