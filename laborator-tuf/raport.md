@@ -1,8 +1,18 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 21:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 21:41 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2 (#95): proporții, `<picture>`, linia de bază în grid
+## Acum — #95 N2: float-uri și ordinea de desenare (CSS 2), plus bucla CI #97 repornită
+Navigator: [██████░░░░░░░░░░░░░░] 30,9 %
+- Rândurile înalte (cu casete inline) ocolesc acum float-urile pe toată înălțimea lor; float-urile și tabelele care nu încap coboară corect sub celelalte float-uri.
+- Elementele poziționate din interiorul unui float se desenează în ordinea corectă; fundalurile inline-urilor imbricate la fel.
+- Inline-urile cu poziție relativă își mută acum textul; rândurile prea lungi în scrierea dreapta-la-stânga ies spre stânga.
+- În fișierele XHTML, foile de stil cu `&gt;` se citesc corect, deci multe teste CSS 2 își aplică acum selectorii.
+- Teste WPT de așezare: 8456 → 8496 (+40). O singură pierdere, acceptată (testul cere JavaScript).
+- Testele QEMU ale navigatorului: 5 din 5 trec. Commit `ee56c3d` pe `wip/tuf-navigator-n2`.
+- #97: bucla CI se oprise la 11:23 din cauza unei greșeli în scriptul de raport; am reparat-o și rulează din nou (testează acum `main`).
+
+## Gata — N2 (#95): proporții, `<picture>`, linia de bază în grid
 
 Navigator: [██████░░░░░░░░░░░░░░] 30,8 %
 
