@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 13:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 13:35 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: amestecul de culori (`color-mix`)
+## Acum — #95 navigatorul N2: căderea pe docs.python.org reparată
+Navigator: [██████░░░░░░░░░░░░░░] 28,1 %
+
+- Navigatorul cădea în QEMU pe docs.python.org (după foile de stil): umpluse stiva programului (64 KB).
+- Cauza: pasul „tabele anonime” punea pe stivă, la fiecare nivel al paginii, 6,4 KB. Acum: 128 de octeți pe nivel.
+- Pagina se desenează acum cu 8 KB de stivă. QEMU: navigator, navigator-n2, navigator-public trec. Testele motorului trec.
+- Commit 02e30b1 pe wip/tuf-navigator-n2. Urmează: alte pași N2 (straturi multiple de fundal, ::first-line, flex/grid).
+
+## Gata — #95 N2: amestecul de culori (`color-mix`)
 Navigator: [██████░░░░░░░░░░░░░░] 28,1 %
 - Navigatorul amestecă acum două culori, cum cere CSS Color 5 (`color-mix`). Tailwind 4 face așa transparența: de exemplu, „negru la 50 %” pe fundaluri și umbre.
 - WPT: +2 teste (cele mai multe teste `color-mix` cer JavaScript). Commit 7c30fa8.
