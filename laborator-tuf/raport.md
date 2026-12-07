@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 20:27 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 20:42 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2 (#95): subgrid în grid
+## Acum — N2 (#95): spațiile ideografice
+
+Navigator: [██████░░░░░░░░░░░░░░] 30,7 %
+
+- Spațiul folosit în textul chinezesc / japonez (U+3000) și celelalte spații speciale nu se mai lipesc de cuvinte: rândul se poate rupe după ele, iar la capătul rândului „atârnă” (se văd, dar nu lățesc caseta și nu strică alinierea).
+- WPT așezarea de bază: 8276 (+22), niciun test pierdut. Testele pe calculator trec; QEMU 5 din 5.
+- Urmează: lățimea corectă a ideogramelor când fontul nu le are (158 de teste de rupere a rândului în chineză).
+
+## Gata — N2 (#95): subgrid în grid
 
 Navigator: [██████░░░░░░░░░░░░░░] 30,7 %
 
