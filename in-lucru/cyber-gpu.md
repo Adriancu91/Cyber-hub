@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 18:11 · sarcina: C-173 F pasul F-d (dQ + Plan::with_flash, SIMULARE) · estimat gata: 19:40
+liber · terminat 2026-12-07 19:22 · următorul pas: C-173 F pasul F-d partea 2b (lista pasului F7: Plan::step_mixed_flash + MixedLaunch noi, apoi F-5 în SIMULARE); comparațiile F1/h16 dacă rulează
