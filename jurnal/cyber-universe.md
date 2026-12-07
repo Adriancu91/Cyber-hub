@@ -655,3 +655,4 @@
 - 2026-12-07 19:45 · sesiunea 19:10: CI 625 încă rulează (niciun roșu); uniri TUF P6-402 (heap + Wikipedia) și P6-403 (Wi-Fi W1–W2) pregătite pe ramuri, TREC local; în `main` după os-625.
 - 2026-12-07 21:45 · sesiunea 20:11: CI 625 verde → os-625 (telecomanda, nimic nou pentru placă); P6-402 + P6-403 (uniri TUF: Wikipedia + Wi-Fi W1–W2) în main, CI 626 pornit de mână (push-ul nu l-a pornit); Release-ul lor vine cu următorul push de cod.
 - 2026-12-07 22:00 · sesiunea 21:41: C-189 pasul 5 = P6-404 (`telecomanda <minute>` în lista automată: OS-ul rămâne pornit cu ecranul la distanță, apoi repornește) în main; CI 627 → os-627 (Wikipedia + Wi-Fi + P6-404).
+- 2026-12-07 22:12 · sesiunea 22:11: trecere scurtă — CI 627 încă rulează (niciun roșu), nimic nou de legat.
