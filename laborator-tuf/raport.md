@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 16:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 16:30 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: `display: run-in`
+## Acum — #95 navigator N2: spații la capăt de rând și rupere de cuvinte
+Navigator: [██████░░░░░░░░░░░░░░] 30,0 %
+- În textul cu spații păstrate (`pre-wrap`), aliniat la dreapta sau la centru, spațiul de la ruperea rândului nu mai mută textul spre stânga.
+- `word-break: break-all` umple rândul cu începutul cuvântului înainte să-l rupă. `break-word` rupe un cuvânt doar când acesta nu încape altfel.
+- WPT +8. A căzut 1 test care mergea înainte din noroc (folosește o proprietate pe care motorul nu o are încă). Așezarea de bază are acum 7632 de teste trecute.
+- Testele motorului trec (unul nou). QEMU: 5/5. Commit cc4f789. Bucla CI #97 rulează, #96 așteaptă.
+
+## Gata — #95 navigator N2: `display: run-in`
 Navigator: [██████░░░░░░░░░░░░░░] 30,0 %
 - Un titlu marcat „run-in” intră acum la începutul paragrafului care îl urmează, pe același rând. Dacă după el vine altceva decât un bloc, rămâne pe rândul lui.
 - WPT: +24 teste câștigate. 9 teste au căzut, dar mergeau înainte doar din noroc: își schimbă pagina din JavaScript, pe care rularea WPT nu îl execută. Așezarea de bază are acum 7625 de teste trecute din 14870.
