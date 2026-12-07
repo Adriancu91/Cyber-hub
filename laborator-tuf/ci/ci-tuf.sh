@@ -23,6 +23,9 @@ exec 6>"$CI/ci-tuf.lock"
 flock -n 6 || { echo "ci-tuf: ruleaza deja"; exit 0; }
 [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 
+# Push through the GitHub CLI's login (no credential is stored anywhere here).
+gpush() { git -c credential.helper= -c credential.helper='!gh auth git-credential' push -q; }
+
 report() {   # $1 = row for the table, $2 = branch and commit (for the commit message)
     cd "$HUB" || return
     git pull -q --rebase 2>/dev/null
@@ -39,7 +42,7 @@ lines.insert(i + 1, row)
 open(p, "w").write("\n".join(lines))
 EOF
     git add $f && git -c user.name="Laborator TUF" -c user.email="adriancu91@users.noreply.github.com" commit -q -m "lab #97: testele OS pe TUF — $2" \
-        && { git push -q 2>/dev/null || { git pull -q --rebase && git push -q; }; }
+        && { gpush 2>/dev/null || { git pull -q --rebase && gpush; }; }
 }
 
 one_pass() {
