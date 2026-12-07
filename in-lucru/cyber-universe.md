@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 16:42 · sarcina: CI 624 → os-624 GATA DE TEST; apoi wip/P6-399 (pașii 2 + 4) în main · estimat gata: 17:40
+liber · terminat 2026-12-07 18:55 · următorul pas: CI 625 verde → os-625 (telecomanda, nimic nou pentru placă, fără rând în teste.txt); apoi rezultatele os-623 / os-624; C-189 pasul 5 (proba pe workstation) când e `telecomanda.cheie` pe stick
