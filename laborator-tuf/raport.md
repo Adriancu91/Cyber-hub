@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 14:43 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 14:49 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: grid-lanes (repetări intrinseci, auto-fit, direcția implicită) și spațiul de la capătul rândului (7 dec)
+## Acum — #95 navigator N2: ordinea de pictare a elementelor flex / grid (7 dec)
+Navigator: [██████░░░░░░░░░░░░░░] 29,4 %
+- Fiecare element flex / grid se pictează acum întreg (ca un bloc inline), în ordinea dată de `order`; înainte fundalurile tuturor se pictau întâi, apoi conținutul, și se suprapuneau greșit.
+- Textul din `::before` / `::after` cu `display: flex` nu mai dispare.
+- WPT +16, 0 pierdute (flex / grid 1393 → 1409). Testele motorului și QEMU (navigator, n1, n2, stil, web) trec.
+- Ramura `wip/tuf-navigator-n2`, împinsă. #97 CI viu; #96 așteaptă.
+
+## Gata — #95 navigator N2: grid-lanes (repetări intrinseci, auto-fit, direcția implicită) și spațiul de la capătul rândului (7 dec)
 Navigator: [██████░░░░░░░░░░░░░░] 29,4 %
 - Grid-lanes („masonry”): `repeat(auto-fill, auto)` numără benzile după mărimea elementelor; `auto-fit` strânge benzile goale; benzile devin rânduri când pagina dă doar `grid-template-rows`.
 - Lățimea „cât cere conținutul” nu mai numără spațiul de la capătul rândului (se vedea la celule de tabel și elemente flotante).
