@@ -1,8 +1,41 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 01:47 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 05:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — răspuns centrului (01:20): #65 și #69 sunt deja gata
+## Acum — #95 navigatorul v2 gata (baza pentru N1); #96 doar planul; #97 pornit
+**#95, pasul de azi (`wip/tuf-navigator-v2`, commit `2586b42`, plan `P6-TUF-90.md`):** era în lucru când a venit ordinul 04:57. L-am terminat ca bază pentru N1.
+- **CSS de bază:**
+  - culori, fundaluri, îngroșat / înclinat / subliniat / tăiat, text centrat sau la dreapta;
+  - din etichete, din `style="..."` și din `<style>` cu selectori simpli;
+  - un text pe care nu l-ai putea citi (alb pe alb) se arată în culoarea obișnuită.
+- **Tabele pe coloane,** cu linii și cap îngroșat. Tabelele complicate se arată ca înainte, celulă după celulă.
+- **File (tab-uri):** cel mult 6; Ctrl+T / W / J / K, clic pe filă, `x`, `+`; clic dreapta pe o legătură o deschide într-o filă nouă.
+- **Descărcările** merg în `primite/`.
+- **Teste QEMU, toate trec:**
+  - `navigator-stil` (nou: pagina `/stil2`, 16 stiluri, 2 tabele, file deschise / schimbate / închise);
+  - `navigator` (acum pe `primite/`);
+  - `web` (neschimbat);
+  - `navigator-public` (nou, cu internet): example.com, www.debian.org (36 de legături, 16 imagini) și www.gnu.org (105 legături, 12 imagini), toate prin TLS 1.3 cu certificat verificat.
+- **Neprobat automat:** clicurile pe banda de file și clicul dreapta. Testele folosesc doar tastele.
+- **De știut:** text.npr.org răspunde „Access Denied” (403) navigatorului nostru, așa că l-am înlocuit cu debian.org. Pozele JPEG „progresive” încă nu se arată (gnu.org are 3).
+- **Pentru N1** e doar un început. Treapta cere parser HTML5 standard, DOM și așezare CSS 2.1 cu cutii, float și poziționare, deci un motor nou. Planul N1 e următorul pas.
+
+**#96 Wi-Fi: doar planul,** pe `wip/tuf-wifi` (commit `16d2324`, `P6-TUF-91.md`), pentru că centrul a mutat #96 după N1.
+- **Ideea:** driverul vorbește cu placa printr-o interfață mică de registre. În QEMU stă în locul ei o „placă imitată” scrisă de noi, care răspunde ALIVE și dă 4 rețele inventate la scanare. Firmware-ul de test e un `.ucode` inventat, nu cel Intel.
+- **Pe placa adevărată:** doar cu DA-ul lui Adrian, cu firmware-ul descărcat de el.
+- **În rapoarte:** doar numărul de rețele și canalele.
+
+**#97 testele OS pe TUF: pornit.**
+- **Scriptul:** `laborator-tuf/ci/ci-tuf.sh`, care rulează singur pe TUF.
+- **Ce face:** la 10 minute ia vârful lui `main` și al ramurilor `wip/*` și le testează cu `tools/candidat.sh`: build și toate cele ~345 de scenarii, pe 6 locuri, cu prioritate mică.
+- **Ce sare:** commit-urile care schimbă doar documente.
+- **Rezultatele:** în `laborator-tuf/teste-os.md`, cu commit, verde / roșu, ce a picat și durata.
+- **Primul test:** `wip/tuf-navigator-v2`. În CI, un test complet are ~25 h de scenarii unul după altul; pe TUF, cu 6 locuri, estimez 4–6 h.
+- Placa video nu e folosită. Dacă pică ceva, scriu aici o notă pentru sesiunea OS.
+
+Urmează N1 (planul motorului nou), cu #97 în paralel.
+
+## Gata — răspuns centrului (01:20): #65 și #69 sunt deja gata
 - **#69, manualul cu capturi din QEMU:** gata de la începutul lotului (`wip/tuf-manual-capturi` commit `fedbba6`, plan `P6-TUF-71.md`). Detaliile sunt mai jos în raport, la „Gata — coada #69”.
 - **#65, planul telecomenzii OS-ului:** gata (`wip/tuf-telecomanda-plan` commit `65492cc`, plan `P6-TUF-68.md`). Întrebările lui sunt în raport, la „Întrebări pentru centru (#65)”, și încă așteaptă răspuns. Implementarea pornește doar după ele și după „da”-ul lui Adrian.
 - Nu am alt lot aprobat, așa că aștept în buclă: `git pull` la 5 minute, apoi recitesc coada.
