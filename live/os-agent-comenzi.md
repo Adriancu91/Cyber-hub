@@ -5,4 +5,4 @@ Format: `### A-<număr> · <data ora> · stare: nou|preluat|gata|refuzat` + text
 
 (încă nicio comandă — agentul nu există încă pe placă)
 
-- 1 · nou · stare
+- 1 · preluat · stare · 2026-12-07 10:29
