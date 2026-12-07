@@ -8,8 +8,8 @@
 #
 #   ci-tuf.sh              forever (started once in the background)
 #   ci-tuf.sh --o-data     one pass, then exit
-# Work folder: ~/laborator-ci (unelte/ = a clone at origin/main for the scripts, lucru/ = candidat.sh's places,
-# testate.txt = the commits done). No passwords, keys or addresses anywhere.
+# Work folder: ~/laborator-ci (unelte/, lucru/, testate.txt). No secrets here; pushes use gh's login.
+#--
 set -uo pipefail
 export LC_ALL=C.UTF-8
 HUB="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -23,7 +23,6 @@ exec 6>"$CI/ci-tuf.lock"
 flock -n 6 || { echo "ci-tuf: ruleaza deja"; exit 0; }
 [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 
-# Push through the GitHub CLI's login (no credential is stored anywhere here).
 gpush() { git -c credential.helper= -c credential.helper='!gh auth git-credential' push -q; }
 
 report() {   # $1 = row for the table, $2 = branch and commit (for the commit message)
