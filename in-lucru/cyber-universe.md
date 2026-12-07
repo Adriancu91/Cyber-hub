@@ -1,1 +1,1 @@
-liber · terminat 2026-12-07 09:50 · următorul pas: CI 621 verde → os-621 (nimic nou pentru placă); os-616 cpu proba-rezervare 500 → P6-388
+ocupat · început 2026-12-07 10:11 · sarcina: CI 621 → os-621, verificare comenzi/PREDARE, C-158 · estimat gata: 11:00
