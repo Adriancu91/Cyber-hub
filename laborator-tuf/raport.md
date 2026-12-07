@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 00:51 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 01:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — Navigator N2: line-clamp și înălțimi în procente (8 dec)
+## Acum — Navigator N2: liste numerotate invers (8 dec)
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,5 %
+
+- Listele numerotate invers (`<ol reversed>`) pornesc acum de la numărul corect. Asta și când unele elemente au o valoare dată sau numără cu alt pas.
+- Așezare: 8919 din 14870 (+21), nicio pierdere. Construirea și cele 5 teste QEMU au trecut.
+
+## Gata — Navigator N2: line-clamp și înălțimi în procente (8 dec)
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,4 %
 
