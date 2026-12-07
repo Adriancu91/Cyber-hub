@@ -1,1 +1,1 @@
-liber · terminat 2026-12-07 08:50 · următorul pas: CI 620 verde → Release os-620 (GATA DE TEST lista automată, fără rând nou), apoi unește wip/P6-393 (N1 5–7) în main → CI 621; os-616 cpu proba-rezervare 500 → P6-388
+liber · terminat 2026-12-07 08:23 · următorul pas: CI 620 verde → Release os-620 (GATA DE TEST lista automată, fără rând nou), apoi unește wip/P6-393 (N1 5–7) în main → CI 621; os-616 cpu proba-rezervare 500 → P6-388
