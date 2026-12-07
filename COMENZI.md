@@ -3182,3 +3182,12 @@ Motiv: Adrian nu stă lângă workstation. Discul e pregătit (nota 09:18): SSD 
   - porțile: (1) stabilitate zile la rând; (2) discul propriu (C-184 / C-188); (3) o antrenare Kronos întreagă în OS, cu examenul, la fel de bună ca în Windows; (4) control de la distanță fără om; (5) câteva nopți de probă cu Windows păstrat ca rezervă.
   - Centrul adună totul într-o estimare pentru Adrian. Fără promisiuni neacoperite.
 - 2026-12-07 10:30 (centru) · **Curățenia os-620 a mers:** paznicul a pornit-o la 10:16 (după restartul lui Adrian a reapărut intrarea USB; e doar una, SSD-ul Kingston nu încurcă). OS-ul a marcat INTRERUPT în `raport-20261206-2314`, a redenumit lista în `teste-facut-20261207-1018`, a șters marcajul și a revenit singur în Windows. **Pornit acum testul os-611 pe os-620:** `ceas 70` + martor / adunare-2 / martor, rândurile verificate cu `verifica-rand.py` (3/3 primite), `teste.txt` verificat cu `cmp`. Kronos nu are nimic `in_lucru`.
+- 2026-12-07 11:10 (centru) · **os-611 pe os-620, primele 2 rânduri** (rezultate/os-automat/2026-12-07):
+  - **martorul:** 70,02 ms/pas (placa 70,25), **43.872 simb/s**, nou record față de 43.720;
+  - **adunare-2:**
+    - placa **137,19 ms/pas** → AD4 în bandă (136,4–137,8);
+    - pierderile și normele identice bit cu bit cu martorul → AD2 și AD3 confirmate;
+    - **dar pasul întreg durează 166,32 ms**, adică ~29 ms în afara plăcii, pe procesor sau la trimitere;
+    - pe 6.144 de simboluri: după timpul plăcii **+2,1 %** (AD5 prezicea +2,3…+2,6 %), după timpul real **−15,8 %** (36.940 față de 43.872).
+  - **Pentru Cyber-GPU + OS:** de unde vin cei ~29 ms în plus pe pas la adunare-2 (a doua trimitere? copia zonelor? sincronizarea?) și dacă se pot ascunde. Fără ei, adunarea dă doar ~+2 %.
+  - **Bonus:** OS-ul vede SSD-ul nou pe AHCI („ahci portul 1: disc SATA KINGSTON … 228936 MiB”). Al treilea rând (martorul de la final) rulează încă.

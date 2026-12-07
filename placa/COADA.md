@@ -164,3 +164,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 23:40, 6 dec (centru): S167 (L1) gata 23:08 — „la fel” (română 1,5229 > 1,5221), L1 închis; S168 = L3 în coadă. Workstation-ul a pornit în OS după S167 (predarea K2): la 23:30 raport automat din OS (ciclu-auto-20261206-2330, gpu-jurnal-493: lista automată c135, antrenare-513 ~70,4 ms / 43 645 simb/s). De verificat dimineață dacă au rulat și rândurile os-611 din teste.txt (martor / adunare-2 / martor).
 - 7 dec 10:05 · os-620 pe stick; pornirea 1 = curățenia listei rămase „în lucru”; apoi os-611 rândurile martor / adunare-2 / martor.
 - 7 dec 10:30 · os-611 (martor / adunare-2 / martor) pornit pe os-620; curățenia de la 10:16 a mers.
+- 7 dec 11:10 · os-611: martor 43.872 simb/s (record); adunare-2: placa 137,2 ms (în predicție), dar pasul întreg 166,3 ms → −15,8 %; de lămurit ~29 ms în afara plăcii.
