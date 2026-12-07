@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 13:17 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 13:20 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: testele scrise în XHTML
+## Acum — #95 N2: culorile moderne (`oklch`, `lab`, `color()`)
+Navigator: [██████░░░░░░░░░░░░░░] 28,1 %
+- Navigatorul înțelege acum culorile scrise în spațiile noi din CSS Color 4: `oklch`, `oklab`, `lab`, `lch` și `color(display-p3 …)`. Tailwind 4, folosit de multe site-uri noi, își scrie toate culorile în `oklch`. Înainte, ele lipseau.
+- Am mai reparat culorile vechi de sistem și o rotunjire: multe culori ieșeau cu o nuanță mai închise.
+- WPT: așezarea de bază 6784 / 14870 (de la 6632). Am câștigat 154 de teste și am pierdut 2, cazuri extreme. Commit fb08edb.
+
+## Gata — #95 N2: testele scrise în XHTML
 Navigator: [██████░░░░░░░░░░░░░░] 28,0 %
 - Unele teste sunt scrise în XHTML, unde `<div/>` înseamnă un element deschis și închis pe loc. Parserul are acum un mod pentru asta.
 - WPT: așezarea de bază 6632 / 14870, flex / grid 1289. Am câștigat 29 de teste și n-am pierdut niciunul. Commit 92b204f.
