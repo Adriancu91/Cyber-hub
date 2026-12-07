@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 13:35 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 13:43 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigatorul N2: căderea pe docs.python.org reparată
+## Acum — #95 navigatorul N2: mai multe straturi de fundal
+Navigator: [██████░░░░░░░░░░░░░░] 28,1 %
+
+- Un element poate avea acum mai multe imagini / degradeuri de fundal, una peste alta (cum folosesc multe site-uri).
+- WPT: +6 teste, 0 pierdute. QEMU: navigator, navigator-n2, navigator-public trec. Commit 87f8663.
+- Urmează: ::first-line, flex / grid, currentcolor în color-mix.
+
+## Gata — #95 navigatorul N2: căderea pe docs.python.org reparată
 Navigator: [██████░░░░░░░░░░░░░░] 28,1 %
 
 - Navigatorul cădea în QEMU pe docs.python.org (după foile de stil): umpluse stiva programului (64 KB).
