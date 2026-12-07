@@ -1,8 +1,18 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 20:14 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 20:27 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — Navigator N2: text de la dreapta la stânga, pasul 2 (#95)
+## Acum — N2 (#95): subgrid în grid
+
+Navigator: [██████░░░░░░░░░░░░░░] 30,7 %
+
+- Grilele pot avea acum „subgrile”: o grilă pusă în altă grilă folosește coloanele și rândurile părintelui, ca elementele să stea aliniate între ele (folosit des pe site-uri moderne).
+- Conținutul subgrilei mărește la nevoie coloanele părintelui; numele liniilor trec de la părinte la subgrilă.
+- Teste WPT flex / grid: 1567 (de la 1520). Testele directe de subgrid: 58 trec (de la 30).
+- 11 teste „grid-lanes/subgrid” care treceau din noroc nu mai trec; subgrila de tip „grid-lanes” în „grid-lanes” rămâne de făcut.
+- Testele pe calculator trec; QEMU: 5 din 5 (navigator, n1, n2, stil, web). Commit pe wip/tuf-navigator-n2.
+
+## Gata — Navigator N2: text de la dreapta la stânga, pasul 2 (#95)
 
 Navigator: [██████░░░░░░░░░░░░░░] 30,6 %
 
