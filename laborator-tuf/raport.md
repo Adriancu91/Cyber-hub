@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 21:41 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 21:48 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: float-uri și ordinea de desenare (CSS 2), plus bucla CI #97 repornită
+## Acum — #95 N2: conținut generat și inline-uri tăiate de blocuri
+Navigator: [██████░░░░░░░░░░░░░░] 30,9 %
+- Un text inline întrerupt de un bloc nu mai desenează chenarul pe partea tăiată (ca în browsere).
+- Numerotarea armeană și georgiană pentru liste și contoare funcționează.
+- Textul generat cu `::before` / `::after` poate fi acum element de listă (cu buline) sau celulă de tabel.
+- Teste WPT de așezare: 8496 → 8518 (+22), nicio pierdere. Testele QEMU ale navigatorului: 5 din 5.
+- Commit `c72e8b4` pe `wip/tuf-navigator-n2`. Bucla CI #97 rulează.
+
+## Gata — #95 N2: float-uri și ordinea de desenare (CSS 2), plus bucla CI #97 repornită
 Navigator: [██████░░░░░░░░░░░░░░] 30,9 %
 - Rândurile înalte (cu casete inline) ocolesc acum float-urile pe toată înălțimea lor; float-urile și tabelele care nu încap coboară corect sub celelalte float-uri.
 - Elementele poziționate din interiorul unui float se desenează în ordinea corectă; fundalurile inline-urilor imbricate la fel.
