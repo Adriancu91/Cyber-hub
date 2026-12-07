@@ -296,3 +296,8 @@ Reguli permanente: **fără parole salvate** (doar prin seiful OS, #26, când Ad
   - **Ieșire:** la fiecare raport, o linie de forma `Navigator: [██████░░░░░░░░░░░░░░] 31,4 %`. Linia are totalul ponderat și câte o linie pe grupă, cu sursa cifrei (teste trecute / total).
   - **Fără umflare:** o grupă netestată contează 0 %. Procentul crește doar din teste trecute, nu din cod scris. Lista și ponderile se fixează o dată, la pornire. Dacă se schimbă, se notează motivul.
   - Clean-room ca la #95. WPT și test262 sunt suite publice de teste (BSD / licența lor), puse cu licența păstrată.
+
+## URGENT — Adrian (7 dec, 06:30): #98 înaintea oricărui alt pas
+- La **prima citire a acestui fișier**, faceți **#98** (bara de procente a navigatorului) **înainte de pasul următor din N1**.
+- Terminați întâi pasul aflat acum în lucru, apoi #98, apoi reveniți la N1–N4.
+- Prima bară măsurată merge în `raport.md` și în `laborator-tuf/navigator-progres.md`. Adrian o așteaptă.
