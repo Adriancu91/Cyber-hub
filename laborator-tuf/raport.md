@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 05:32 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 05:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N1, pasul 1 gata: parserul HTML5 propriu, 100 % pe testele publice
+## Acum — #95 N1, pasul 2 (CSS) gata
+
+Ramura `wip/tuf-navigator-n1` (commit f402833), în crate-ul `web/`:
+- **Sintaxa CSS 3** (tokenizator + parser), **selectorii** de nivel 3 + `:not` / `:is` / `:where` / `:nth-child(… of S)`,
+  **culorile** CSS 3/4 (hex, nume, sistem, `rgb` / `hsl` / `hwb`), **~75 de proprietăți** cu prescurtările lor,
+  **`@media`** (inclusiv intervalele noi) și **`@supports`**.
+- **Cascada** completă (origine, `!important`, specificitate, ordine, atributul `style`, indiciile HTML vechi ca `bgcolor`
+  și `<font>`), moștenirea, valorile calculate, `::before` / `::after` / `::marker`, foaia implicită scrisă după standardul HTML.
+- **Teste:** suita publică css-parsing-tests (CC0) 2099 / 2099 (sintaxă 149, An+B 128, culori 1822), plus testele noastre
+  pentru selectori și cascadă (16 grupe). HTML-ul rămâne 7027 / 7027 + 1792 / 1792.
+- **Viteza:** pagina Wikipedia de 1,8 MB cu cele două foi ale ei: CSS 13 ms, cascada pentru 13 861 de elemente 30 ms
+  (de la 153 ms, după un filtru al strămoșilor), 2,2 MiB de stiluri.
+- Ce lipsește încă și vine mai târziu: `var()` (N2), `calc()`, `color(display-p3 …)`, CSS imbricat.
+- Instalat pe TUF: `valgrind` (pentru măsurarea vitezei).
+
+**Urmează:** pasul 3 — așezarea (layout): bloc, inline, margini, float, poziționare, tabele, liste.
+**#97:** prima rulare completă (345 de scenarii pe `wip/tuf-navigator-v2`) încă merge; după ea repornesc bucla cu codul nou.
+
+## Gata — #95 N1, pasul 1 gata: parserul HTML5 propriu, 100 % pe testele publice
 Pe `wip/tuf-navigator-n1` (commit-uri `323accd`, `c3d5d5f`), planul N1 în `docs/plans/P6-TUF-92.md`.
 - **Ce e nou:** un crate nou, `web/` (motorul navigatorului: `no_std`, fără dependențe, testat pe host). Are parserul HTML5 exact după standardul WHATWG, versiunea curentă (2026, cu regulile noi pentru `select`):
   - tokenizatorul;
