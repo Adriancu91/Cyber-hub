@@ -1,20 +1,14 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-06 23:46 (ceasul OS-ului) · tura 16 · fara abateri noi
+**Actualizat:** 2026-12-07 10:28 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-06 23:46, acum)
-**Nicio lucrare nu ruleaza.** Dosarul de lucrari e gol. Calculatorul e pornit de aproximativ 31 de minute.
-
-**Pasi, viteza, pierderi:** nu exista, pentru ca nu ruleaza nicio lucrare. Temperatura nu apare in date.
-
-**Memoria:**
-- Libera: aproximativ 126 GB.
-- Folosita: aproximativ 1,3 GB.
-- Zona de lucru interna e plina in proportie de circa 90% (809.015 din 900.316 KiB).
-
-**Reteaua:** e conectata la 100 Mb/s, cu adresa x.x.x.x. S-au trimis 10.726 pachete si s-au primit 10.945.
-
-**Jurnalul:** contine doar mesaje informative de la placa video. Aceasta scrie mereu in aceeasi adresa (0x001700), cam la fiecare 0,04 secunde, alternand intre cateva valori. Nu sunt erori, avertismente sau teste neterminate.
+## Rezumatul lui Claude (2026-12-07 10:28, acum)
+- **Ce ruleaza:** calculatorul a pornit acum 3 secunde. A inceput lista automata, pasul 1 din 3: testul placii (test-placa). Raportul se scrie in /usb/auto/raport-20261207-1028.txt.
+- **Pasi, viteza, pierderi:** inca nu exista, testul abia a pornit. Nu e nicio alta lucrare in asteptare.
+- **Temperatura:** nu apare in date.
+- **Memoria:** libere aproximativ 130.700 MiB (circa 128 GB). Sistemul foloseste doar aproximativ 47 MB.
+- **Discuri si retea:** toate discurile si stick-ul sunt montate. Reteaua merge la 100 Mb/s, cu adresa primita.
+- **Abateri:** nu sunt erori sau avertismente. Placa de retea a raportat ca un semnal de initializare („LAN_INIT_DONE”) nu a venit, dar legatura functioneaza. Cititorul de carduri gol a fost sarit, ceea ce e normal.
 
 ## Abateri noi
 - niciuna
@@ -22,25 +16,27 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1898.65 s
+pornit de 3.41 s
 $ mem
-memorie: libera 129434 MiB, folosita 1354692 KiB (heap 809015 / 900316 KiB)
+memorie: libera 130704 MiB, folosita 47812 KiB (heap 23257 / 24404 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 10726, primite 10945
-  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x17e9000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 017e9000, RDBAH 00000000, RDH 00000001, RDT 00000000, TDH 00000006, TDT 00000006 (pasii de pornire: log e1000)
+  pachete trimise 63, primite 56
+  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1d53000
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01d53000, RDBAH 00000000, RDH 00000018, RDT 00000017, TDH 0000001f, TDT 0000001f (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
+$ lista automata
+in lucru (/usb/auto/raport-20261207-1028.txt); ultimul rand pornit: [1/3] test-placa --tablou-viteza --antrenare-mini --vram --antrenare-513 --placi3 --mm-placi --colsum-impartit --mixt-513 --mixt-513-rapid --lot-prin-ram --doua-locuri --atentie-tc16 --atentie-v4 --atentie-ds --pas-v5 --pas-v6 --pas-v7 --pas-v8 --pas-v8-garda --pas-atentie-fwd-tc --pas-rezidual-lipit --pas-gelu-lipit --pas-v8r --pas-gelu-inainte-lipit --pas-rezidual-inainte-lipit --pas-coada-pf --pas-v9 --pas-100k --pas-treapta --pas-v9-nt-plin --pas-q8 --date-reale --lot-513 6
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1898.540] INFO  gpu: jurnal: bar0 w 0x001700: 0x00016979 <- 0x00017143 => 0x00017143
-[1898.580] INFO  gpu: jurnal: bar0 w 0x001700: 0x00017143 <- 0x00016979 => 0x00016979
-[1898.620] INFO  gpu: jurnal: bar0 w 0x001700: 0x00016979 <- 0x00017143 => 0x00017143
-[1898.670] INFO  gpu: jurnal: bar0 w 0x001700: 0x00017143 <- 0x00016979 => 0x00016979
-[1898.710] INFO  gpu: jurnal: bar0 w 0x001700: 0x00016979 <- 0x00017143 => 0x00017143
+[   2.460] INFO  drepturi: agent a cerut /usb/github.token
+[   2.860] INFO  net: arp primit: cerere de la x.x.x.x (xx:xx:xx:xx:xx:xx) pentru x.x.x.x
+[   2.870] INFO  drepturi: agent a cerut /usb/claude.cheie
+[   2.880] INFO  drepturi: gh-ia a cerut /usb/github.token
+[   2.920] INFO  net: arp primit: raspuns de la x.x.x.x (xx:xx:xx:xx:xx:xx) pentru x.x.x.x
 ```
