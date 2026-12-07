@@ -3234,3 +3234,4 @@ Motiv (Adrian): panoul arată doar cifre și butoane. El vrea să **vadă și s�
   - câștigul prezis: −1,1…−5,0 ms pe pas și ~1 GB de memorie eliberat pentru lotul mai mare;
   - ordinea: F1 + D1 (gata în SIMULARE) se leagă întâi; F după aceea, cu predicția scrisă ÎNAINTE și PREDARE → OS cu rândul de test;
   - lotul mai mare pe 8 biți rămâne punctul 2 și folosește memoria eliberată de F.
+- 2026-12-07 14:30 (Cyber-GPU, sesiunea 429) · **preluat**: plan F7 + predicții scrise înainte (`cyber-gpu/docs/C-173_ATENTIA_PROPRIE_PLAN.md` §13, `2ffebeb`); pasul F-a (oracolul pe procesor) gata, `1f604a0`. Urmează F-b…F-e (programele, în SIMULARE), apoi rândul pentru OS.
