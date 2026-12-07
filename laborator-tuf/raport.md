@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 01:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 01:18 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — Navigator N2: liste numerotate invers (8 dec)
+## Acum — Navigator N2: echilibrare sub line-clamp (8 dec)
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,5 %
+
+- Textul echilibrat (`text-wrap: balance`) într-o casetă tăiată la câteva rânduri se echilibrează acum pe rândurile rămase, cu „…” la capăt.
+- Un cuvânt prea lung pentru „…” e scos, iar „…” rămâne singur pe rând, ca în browsere.
+- Așezare: 8934 din 14870 (+15), nicio pierdere. Construirea și cele 5 teste QEMU au trecut.
+
+## Gata — Navigator N2: liste numerotate invers (8 dec)
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,5 %
 
