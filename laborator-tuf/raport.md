@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 22:41 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 22:45 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: alinierea pe verticală în rând
+## Acum — #95 N2: imagini în `<object>` și `<embed>`
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,0 %
+
+- Imaginile puse în pagină prin `<object>` sau `<embed>` se desenează acum; dacă nu se pot arăta, se vede textul de rezervă din ele.
+- Teste de așezare trecute: 8680 (+5), flex / grid 1576 (+1), nicio pierdere. QEMU: 5 din 5.
+
+## Gata — #95 N2: alinierea pe verticală în rând
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,0 %
 
