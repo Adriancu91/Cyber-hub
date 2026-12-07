@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 12:18 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 12:21 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: colțuri rotunjite, degradeuri, imagini de fundal
+## Acum — #95 N2: navigatorul din OS descarcă imaginile de fundal
+Navigator: [█████░░░░░░░░░░░░░░░] 26,6 %
+- Navigatorul din OS descarcă acum și imaginile de fundal din CSS (`background: url(...)`). Adresele sunt citite față de fișierul de stil care le conține. Un PNG de fundal își păstrează transparența.
+- QEMU `navigator-n2` trece. Pagina de probă are acum o imagine de fundal, colțuri rotunjite și un degradeu, iar testul verifică că imaginea s-a descărcat.
+- Ramura `wip/tuf-navigator-n2`, commit 61bc3a4. Urmează: fundalul pe toată pagina (`html` / `body`), apoi mai multe straturi de fundal.
+
+## Gata — #95 N2: colțuri rotunjite, degradeuri, imagini de fundal
 Navigator: [█████░░░░░░░░░░░░░░░] 26,6 %
 - Motorul desenează acum colțuri rotunjite (`border-radius`), degradeuri (liniare, radiale, repetate) și imagini de fundal (mărime, poziție, repetare), plus transparența imaginilor PNG.
 - Prescurtările logice (`border-inline`, `inset-block` …) sunt citite.
