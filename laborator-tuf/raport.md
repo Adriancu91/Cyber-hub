@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 15:21 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 15:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: proporții (aspect-ratio) în grid
+## Acum — #95 navigator N2: proporții în flex
+Navigator: [██████░░░░░░░░░░░░░░] 29,6 %
+- Casetele cu proporție fixă din rânduri și coloane flex își iau corect latura lipsă.
+- Teste WPT: +7, 0 pierdute. Așezare 7188, flex/grid 1485. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
+- #97 CI viu; #96 așteaptă. Urmează: tabele CSS2 și poziționare.
+
+## Gata — #95 navigator N2: proporții (aspect-ratio) în grid
 Navigator: [██████░░░░░░░░░░░░░░] 29,6 %
 - Casetele cu proporție fixă (ex. pătrat 1/1) își calculează corect latura lipsă și în grid, și când se măsoară lățimea după conținut; limitele de înălțime trec și pe lățime.
 - Teste WPT: +25 câștigate, 2 pierdute (cazuri de margine). Așezare 7182, flex/grid 1485.
