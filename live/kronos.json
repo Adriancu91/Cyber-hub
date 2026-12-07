@@ -1,6 +1,13 @@
 {
- "sarcina": "S168",
- "rulare": "S168_L3_r1_conf",
- "stare": "LIBER",
- "actualizat": "2026-12-07 21:08:05"
+ "sarcina": "S169",
+ "rulare": "S169_L5d_r1",
+ "stare": "ANTRENARE",
+ "minut": null,
+ "minute_total": 38.0,
+ "pas": null,
+ "pierdere": null,
+ "memorie_mb": 496,
+ "temperatura_c": 47,
+ "sfarsit_estimat": null,
+ "actualizat": "2026-12-08 00:03:26"
 }
