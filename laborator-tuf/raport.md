@@ -1,8 +1,17 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 22:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 22:17 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: liste și tabele (d43936d)
+## Acum — #95 N2: foi importate și primul rând (2274cab)
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,0 %
+
+- Paginile care își împart stilul în mai multe fișiere (prin `@import`) se văd acum corect, și în navigator.
+- Stilul pentru „primul rând al unui paragraf” (de exemplu, primul rând colorat altfel) funcționează acum.
+- Teste de așezare trecute: 8616 (+47), nicio pierdere. Testele OS în QEMU: 5 din 5.
+- Sărite: câteva teste cu text japonez în codificarea Shift_JIS (ar cere un tabel mare de caractere).
+
+## Gata — #95 N2: liste și tabele (d43936d)
 
 Navigator: [██████░░░░░░░░░░░░░░] 30,9 %
 
