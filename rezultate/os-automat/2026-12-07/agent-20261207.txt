@@ -29,3 +29,25 @@
 
 **Abateri:** nicio eroare si niciun avertisment, doar mesaje obisnuite de la placa video. Aceeasi secventa de scrieri se repeta cam la fiecare 0,6 secunde. Mesajul „scriere fara recitire” apare constant si e doar informativ. Testul nu s-a terminat inca.
 
+2026-12-07 11:13 tura 21
+- **Ce ruleaza:** lista automata e la ultimul pas, 3 din 3: un test lung al placii (viteza, antrenari mici, memoria placii, atentie, pasi de antrenare, date reale). Raportul se scrie in /usb/auto/raport-20261207-1028.txt. Nu e nicio alta lucrare in asteptare.
+- **Calculatorul:** e pornit de aproximativ 43 de minute. Memoria e foarte libera: cam 122 GiB liberi si doar ~5,2 GiB folositi.
+- **Reteaua:** merge, cu legatura la 100 Mb/s (4331 pachete trimise, 6710 primite).
+- **Cifre lipsa:** nu am inca pasi, viteza, pierderi sau temperatura, pentru ca jurnalul nu are randuri noi.
+- **Abateri:** nu apare nicio eroare sau avertisment. Testul nu s-a terminat inca, asa ca rezultatul lui nu se cunoaste.
+
+2026-12-07 11:22 tura 1
+**Ce ruleaza:** lista automata e la ultimul pas (3 din 3), testul mare al placii video. Calculatorul e pornit de aproximativ 51 de minute.
+
+**Placa video:** toti cei 17 pasi de verificare au trecut, cu 5004 scrieri. Placa are 8 GB memorie.
+
+**Memorie:** sunt libere aproximativ 123 GB. Se folosesc aproximativ 5 GB.
+
+**Abateri:**
+- Protectia a blocat 11 scrieri care ieseau din zona permisa, toate la pasul „i8e-golden”.
+- Trimiterea rapoartelor pe GitHub a esuat (cod 1).
+- Firul 5 a fost oprit fortat (cod -9).
+- O scriere pe stick-ul USB a durat aproape o secunda.
+
+Jurnalul nu are cifre de pasi de antrenare, viteza, pierderi sau temperatura.
+
