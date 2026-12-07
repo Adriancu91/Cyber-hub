@@ -1,8 +1,13 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 13:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 13:17 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: semnul invizibil de la începutul fișierelor
+## Acum — #95 N2: testele scrise în XHTML
+Navigator: [██████░░░░░░░░░░░░░░] 28,0 %
+- Unele teste sunt scrise în XHTML, unde `<div/>` înseamnă un element deschis și închis pe loc. Parserul are acum un mod pentru asta.
+- WPT: așezarea de bază 6632 / 14870, flex / grid 1289. Am câștigat 29 de teste și n-am pierdut niciunul. Commit 92b204f.
+
+## Gata — #95 N2: semnul invizibil de la începutul fișierelor
 Navigator: [██████░░░░░░░░░░░░░░] 28,0 %
 - Unele pagini și fișiere de stil încep cu un semn invizibil (BOM). Navigatorul îl afișa ca un pătrățel și uneori trecea pagina în modul vechi de compatibilitate. Acum semnul e ignorat, cum cere standardul.
 - WPT: așezarea de bază 6623 / 14870, flex / grid 1269. Am câștigat 95 de teste și n-am pierdut niciunul. Commit 77c0b49.
