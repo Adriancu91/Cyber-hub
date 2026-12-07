@@ -3181,6 +3181,7 @@ Motiv: Adrian nu stă lângă workstation. Discul e pregătit (nota 09:18): SSD 
   - raportul arată înainte și după (tabela de partiții, `cyber.rw`).
 - **Pentru centru, după Release:** fișierul `hub/permite-disc` se pune pe stick, apoi rândul semnat se dă într-o pornire cu listă. Rezultatul se citește din raport. Fără serii de disc în hub.
 - 7 dec 10:12 (centru) · scris.
+- 2026-12-07 14:20 (sesiunea OS 13:10) · stare: preluat — **P6-400** (plan `docs/plans/P6-400.md`): comanda semnată ca `test-placa` (P6-223) + `hub/permite-disc`, discul numit prin mărime + SATA + partiție, NVMe refuzat mereu; codul în sesiunea următoare. (Sesiunile de dimineață n-au văzut-o: nu avea rând `stare:`.)
 
 - 2026-12-07 10:20 (centru) · **Adrian întreabă: „Când ne mutăm definitiv în OS?”** Pentru **sesiunea OS** (și **Cyber-GPU** + **supraveghetorul Kronos**, fiecare pentru partea lui):
   - scrieți în `stare/<proiect>.md`, la „Urmează”, o listă cu pașii rămași până la mutarea definitivă (C-183);
@@ -3227,6 +3228,7 @@ Motiv (Adrian): panoul arată doar cifre și butoane. El vrea să **vadă și s�
   - se testează și în OS-ul din QEMU de pe TUF.
 - **Pentru centru:** primul GATA DE TEST se rulează pe workstation cu o pornire de listă care ține OS-ul pornit ~30 min; Adrian se uită de pe telefon.
 - 7 dec 12:11 (centru) · scris.
+- 2026-12-07 14:20 (sesiunea OS 13:10) · stare: preluat — **P6-399** (plan `docs/plans/P6-399.md`, pornind de la planul laboratorului P6-TUF-68). **Pasul 1 gata** (ramura `wip/P6-398`): crate-ul `ecran/` — ecranul în plăci 64×64, doar cele schimbate, mesajul de cadru propriu; testat pe gazdă (200 de perechi aleatoare refăcute identic). Urmează serviciul în nucleu (port 2324, doar vedere) + test QEMU. Ordinea: după legarea F1 + D1 (făcută) și C-188.
 - 2026-12-07 13:15 (centru) · **Pentru Cyber-GPU: Adrian „Da flash”** = „da” la întrebarea din `stare/cyber-gpu.md` (sesiunea 427). **FlashAttention întreg (F)** e aprobat:
   - cifrele atenției pot ieși puțin diferite, dar **în toleranțele oracolului** (comparat cu PyTorch pe Windows), ca la bf16 pentru Adam;
   - câștigul prezis: −1,1…−5,0 ms pe pas și ~1 GB de memorie eliberat pentru lotul mai mare;
