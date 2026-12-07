@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 14:32 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 14:43 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: culorile SVG din foile de stil ale paginii (7 dec)
+## Acum — #95 navigator N2: grid-lanes (repetări intrinseci, auto-fit, direcția implicită) și spațiul de la capătul rândului (7 dec)
+Navigator: [██████░░░░░░░░░░░░░░] 29,4 %
+- Grid-lanes („masonry”): `repeat(auto-fill, auto)` numără benzile după mărimea elementelor; `auto-fit` strânge benzile goale; benzile devin rânduri când pagina dă doar `grid-template-rows`.
+- Lățimea „cât cere conținutul” nu mai numără spațiul de la capătul rândului (se vedea la celule de tabel și elemente flotante).
+- WPT: +144, 20 pierdute (17 subgrid în grid-lanes, încă nefăcut, 3 cu JavaScript; treceau din întâmplare). Flex / grid 1304 → 1393.
+- Testele motorului și QEMU (navigator, n1, n2, stil, web) trec; 3 capturi QEMU actualizate (tabelele fără spațiul final).
+- Ramura `wip/tuf-navigator-n2`, împinsă. #97 CI viu; #96 așteaptă.
+
+## Gata — #95 navigator N2: culorile SVG din foile de stil ale paginii (7 dec)
 Navigator: [██████░░░░░░░░░░░░░░] 29,2 %
 - `fill`, `stroke` și restul proprietăților de pictare SVG vin acum și din CSS-ul paginii (regulile bat atributele, cum cere SVG 2); `vector-effect: non-scaling-stroke`.
 - WPT +1 net, 0 pierdute. Testele motorului și QEMU (navigator, n2, stil, web) trec.
