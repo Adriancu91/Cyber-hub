@@ -1,8 +1,17 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 19:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 19:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2 (#95): tăiere cu `clip`, tabele
+## Acum — N2 (#95): fundaluri „fixed”
+
+Navigator: [██████░░░░░░░░░░░░░░] 30,4 %
+
+- Imaginile de fundal cu `background-attachment: fixed` stau acum pe loc față de fereastră când pagina se derulează.
+- Teste WPT: +16. A căzut un test provizoriu care mergea din noroc (folosește `will-change`, pe care încă nu îl avem). Așezarea de bază: 8065 din 14870.
+- Testele QEMU: 5 din 5. Commit pe wip/tuf-navigator-n2.
+- Bucla CI (#97) merge; Wi-Fi (#96) așteaptă.
+
+## Gata — N2 (#95): tăiere cu `clip`, tabele
 
 Navigator: [██████░░░░░░░░░░░░░░] 30,4 %
 
