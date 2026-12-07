@@ -6,3 +6,26 @@
 - **Discuri si retea:** toate discurile si stick-ul sunt montate. Reteaua merge la 100 Mb/s, cu adresa primita.
 - **Abateri:** nu sunt erori sau avertismente. Placa de retea a raportat ca un semnal de initializare („LAN_INIT_DONE”) nu a venit, dar legatura functioneaza. Cititorul de carduri gol a fost sarit, ceea ce e normal.
 
+2026-12-07 10:40 tura 6
+**Acum ruleaza:** lista automata, la primul din 3 pasi: testul mare al placii (viteza, antrenare, atentie, date reale si altele). Raportul se scrie in /usb/auto/raport-20261207-1028.txt.
+**Timp:** calculatorul e pornit de aproximativ 11 minute.
+**Memorie:** libera aproximativ 127 GiB, folosita aproximativ 1 GiB. Zona de lucru interna (heap) e plina in proportie de 97% (634 din 653 MiB).
+**Retea:** conectata la 100 Mb/s, fara probleme vizibile.
+**Abateri:** in jurnal nu a aparut niciun rand nou, deci testul inca nu a raportat nimic. Nu am primit cifre despre pasi, viteza, pierderi sau temperatura. Nu exista nicio lucrare in asteptare.
+
+2026-12-07 10:51 tura 11
+**Acum ruleaza:** testul automat al placii video (pasul 2 din 3), cu mai multe probe la rand. Calculatorul e pornit de circa 21 de minute. Nu e nicio lucrare in coada.
+
+**Cifre:** jurnalul nu arata pasi, viteza, pierderi sau temperatura. Ultimul rand spune doar ca proba „antrenare-mini” a facut 0 scrieri pe stick. Memorie libera: circa 129 GB, folosita circa 1,2 GB.
+
+**Placa video:** repeta aceeasi serie de comenzi cam la fiecare 8 secunde. Toate randurile sunt informative.
+
+**Abateri:** nicio eroare si niciun avertisment. Testul nu s-a terminat inca. Reteaua e conectata la 100 Mb/s.
+
+2026-12-07 11:01 tura 16
+**Ce ruleaza:** lista automata e la pasul 2 din 3, testul de placa video (`test-placa`) cu multe probe. Raportul se scrie in `/usb/auto/raport-20261207-1028.txt`. Calculatorul e pornit de circa 32 de minute. Nu exista lucrari in `/usb/lucrari`.
+
+**Cifre:** jurnalul nu arata pasi, viteza, pierderi sau temperatura. Memoria: libera ~126 GiB, folosita ~1,3 GiB, heap ~75% ocupat (684 / 907 MiB). Reteaua e conectata la 100 Mb/s (2934 pachete trimise, 4690 primite).
+
+**Abateri:** nicio eroare si niciun avertisment, doar mesaje obisnuite de la placa video. Aceeasi secventa de scrieri se repeta cam la fiecare 0,6 secunde. Mesajul „scriere fara recitire” apare constant si e doar informativ. Testul nu s-a terminat inca.
+
