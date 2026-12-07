@@ -1,8 +1,33 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 08:21 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 09:01 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N1 încheiat: Wikipedia se deschide în sistem
+## Acum — #96 Wi-Fi W1–W2: codul gata, probat în QEMU cu placa imitată
+Navigator: [█████░░░░░░░░░░░░░░░] 23,9 %
+
+- **Pașii 1–5 din planul P6-TUF-91**, pe `wip/tuf-wifi` (ultimul commit `8aeab27`):
+  1. **Cititorul cadrelor Wi-Fi** (beacon / probe response): numele, canalul, securitatea (deschisă, WEP, WPA, WPA2, WPA3, mixt, Enterprise, OWE), rețelele ascunse. Cadrele stricate sunt refuzate întregi.
+  2. **Citirea firmware-ului `.ucode`** doar ca format: secțiunile, versiunea, tabelul comenzilor. Fișierul e primit doar cu suma SHA-256 din `SUME.txt` și doar pentru versiunea 77.
+  3. **Pornirea (W1):** placa gata, ceasul, memoria DMA păzită, „context info” cu firmware-ul copiat, apoi ALIVE.
+  4. **Scanarea pasivă (W2):** comenzile de după ALIVE, cererea de scanare pe 38 de canale (2,4 + 5 GHz), cadrele auzite, sfârșitul scanării. Radioul doar ascultă.
+  5. **Comenzile reale** `wifi porneste` / `wifi scaneaza`:
+     - întâi verifică placa și firmware-ul de pe stick, apoi **întreabă DA**;
+     - fără DA, nimic nu e scris în placă;
+     - la sfârșit placa se oprește.
+     `test tot` are rândul nou „wifi-firmware”, care doar citește fișierul. Am adăugat și pagina de ajutor `wifi`.
+- **Teste QEMU, toate trec:**
+  - `wifi`, `wifi-pornire` (pornire bună, fără ALIVE, placa ținută de chipset, copie de firmware greșită, fără placă);
+  - `wifi-scanare`: 4 rețele inventate, una ascunsă, un cadru tăiat ignorat;
+  - `testtot`, `ajutor`.
+- **Placa imitată e scrisă după aceeași citire a specificației ca driverul.** Dacă am citit ceva greșit, greșesc amândouă la fel. Lista valorilor de verificat pe placă e în `kernel/src/drivers/README.md`, iar pașii probei pe laptop în `docs/WIFI.md`.
+- **Pentru centru și Adrian (pasul 6, când îl programați):**
+  - Adrian pune pe stick, în `firmware/`, fișierul `iwlwifi-QuZ-a0-hr-b0-77.ucode` din `linux-firmware` și `SUME.txt` (rândul dat de `sha256sum`);
+  - apoi, pe laptop pornit de pe stick: `test tot`, `wifi porneste` → DA, `wifi scaneaza` → DA, cu o poză după fiecare;
+  - laboratorul se oprește cât durează proba.
+- Firmware-ul nu e în repo și nici în hub. Specificația iwlwifi a fost citită doar pentru offset-uri și câmpuri; codul e scris de noi. Nimic instalat.
+- **Urmează:** N2 (flexbox / grid) pe navigator.
+
+## Gata — N1 încheiat: Wikipedia se deschide în sistem
 Navigator: [█████░░░░░░░░░░░░░░░] 23,9 %
 
 - **Pasul 7 din N1 (paginile uzuale) gata.**
