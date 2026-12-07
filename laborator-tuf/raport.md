@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 22:51 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 22:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: titluri „run-in”
+## Acum — #95 N2: `margin-trim`
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,1 %
+
+- O proprietate CSS nouă, care taie spațiile goale de la marginile unei casete (sus și jos), funcționează acum.
+- Teste de așezare trecute: 8718 (+29), nicio pierdere. QEMU: 5 din 5.
+
+## Gata — #95 N2: titluri „run-in”
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,0 %
 
