@@ -1,8 +1,26 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 09:47 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 10:17 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: grid (prima trecere) + o măsurătoare corectată
+## Acum — #95 navigator N2: grid mai complet, „grid-lanes”, ordinea de desen
+Navigator: [█████░░░░░░░░░░░░░░░] 25,9 %
+
+- **Pe `wip/tuf-navigator-n2`** (commit `39ca8a1`):
+  - **Ordinea de desen** (regula CSS 2.1, anexa E): ce are `z-index` negativ stă acum sub conținutul obișnuit, nu peste el. Elementele flex / grid se desenează în ordinea dată de `order`.
+  - **Grid:**
+    - înălțimile în procente se socotesc față de zona elementului;
+    - golurile în procente;
+    - elementele cu `position: absolute` stau în zona lor din grilă.
+  - **`grid-lanes`** (CSS Grid 3, aranjamentul tip „zid de cărămizi”): fiecare element intră în coloana unde poate sta cel mai sus. Merge pe coloane sau pe rânduri, și în sens invers.
+  - **Teste noi** pentru toate acestea (grid 12, pictare 5), toate trec.
+- **Măsurat (#98):**
+  - flex / grid: **1109 / 4025** (erau 893);
+  - așezarea de bază: 4866;
+  - bara: **25,5 % → 25,9 %**.
+- **Ce mai ține în loc multe teste grid / grid-lanes:** paginile lor de referință folosesc `transform` și `calc()`. Ambele sunt pașii următori din planul N2.
+- **Urmează:** `var()` / `calc()`, apoi transformările simple.
+
+## Gata — #95 navigator N2: grid (prima trecere) + o măsurătoare corectată
 Navigator: [█████░░░░░░░░░░░░░░░] 25,5 %
 
 - **Pe `wip/tuf-navigator-n2`** (commit `8f1b559`), pasul 5 din P6-TUF-93:
