@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 17:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 17:12 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: `aspect-ratio` la blocuri
+## Acum — #95 navigator N2: canvas, iframe gol, poziția elementelor absolute
+Navigator: [██████░░░░░░░░░░░░░░] 30,3 %
+- Paginile cu `<canvas>` sau cu `<iframe>` gol se desenează acum, la mărimea corectă. Canvasul își ia mărimea din atributele lui.
+- Un element absolut de tip bloc aflat după text pornește acum, ca un bloc, sub rândul de text, de la margine.
+- Imaginile cu înălțime în procente se calculează față de blocul care le cuprinde.
+- WPT: 72 de teste câștigate, 2 căzute (mergeau înainte din noroc). Așezarea de bază are acum 7900 de teste trecute, flex/grid 1512.
+- Testele motorului trec (unul nou). QEMU: 5/5. Bucla CI #97 rulează, #96 așteaptă.
+
+## Gata — #95 navigator N2: `aspect-ratio` la blocuri
 Navigator: [██████░░░░░░░░░░░░░░] 30,2 %
 - Un bloc cu înălțime fixă și raport de aspect își calculează acum singur lățimea. Exemplu: înălțime 100 și raport 1/1 dau un pătrat.
 - Formele `auto 4/1` respectă regula din standard: raportul se aplică pe interiorul cutiei.
