@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 16:30 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 16:37 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: spații la capăt de rând și rupere de cuvinte
+## Acum — #95 navigator N2: ruperea rândurilor (`line-break: anywhere`, `break-spaces`)
+Navigator: [██████░░░░░░░░░░░░░░] 30,0 %
+- Am reparat o eroare: când un cuvânt lung era rupt de două ori, ultimele bucăți de text dispăreau de pe pagină.
+- Am adăugat proprietatea `line-break: anywhere`: textul se poate rupe între oricare două caractere.
+- Un cuvânt lung singur pe rând se rupe acum corect. Emoji compuse și literele cu semne combinate nu mai sunt tăiate la mijloc.
+- WPT +68. A căzut 1 test care mergea înainte din noroc. Așezarea de bază are acum 7699 de teste trecute din 14870.
+- Testele motorului trec (unul nou). QEMU: 5/5. Bucla CI #97 rulează, #96 așteaptă.
+
+## Gata — #95 navigator N2: spații la capăt de rând și rupere de cuvinte
 Navigator: [██████░░░░░░░░░░░░░░] 30,0 %
 - În textul cu spații păstrate (`pre-wrap`), aliniat la dreapta sau la centru, spațiul de la ruperea rândului nu mai mută textul spre stânga.
 - `word-break: break-all` umple rândul cu începutul cuvântului înainte să-l rupă. `break-word` rupe un cuvânt doar când acesta nu încape altfel.
