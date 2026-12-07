@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 21:48 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 21:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N2: conținut generat și inline-uri tăiate de blocuri
+## Acum — #95 N2: textul aliniat la ambele margini (justify)
+Navigator: [██████░░░░░░░░░░░░░░] 30,9 %
+- Textul aliniat la ambele margini se vede acum corect: cuvintele se întind pe toată lățimea rândului (înainte se calcula, dar nu se desena).
+- Taburile, spațiul fără întrerupere și alți separatori de cuvinte se poartă ca în standard la aliniere.
+- Mici reparații la spații (după caractere invizibile) și la majusculele de la început de cuvânt.
+- Teste WPT de așezare: 8518 → 8544 (+26), nicio pierdere. Testele QEMU ale navigatorului: 5 din 5.
+- Commit pe `wip/tuf-navigator-n2`. Bucla CI #97 rulează.
+
+## Gata — #95 N2: conținut generat și inline-uri tăiate de blocuri
 Navigator: [██████░░░░░░░░░░░░░░] 30,9 %
 - Un text inline întrerupt de un bloc nu mai desenează chenarul pe partea tăiată (ca în browsere).
 - Numerotarea armeană și georgiană pentru liste și contoare funcționează.
