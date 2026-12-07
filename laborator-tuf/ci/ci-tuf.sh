@@ -23,7 +23,7 @@ exec 6>"$CI/ci-tuf.lock"
 flock -n 6 || { echo "ci-tuf: ruleaza deja"; exit 0; }
 [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 
-report() {   # $1 = row for the table
+report() {   # $1 = row for the table, $2 = branch and commit (for the commit message)
     cd "$HUB" || return
     git pull -q --rebase 2>/dev/null
     local f=laborator-tuf/teste-os.md
@@ -77,10 +77,10 @@ one_pass() {
     passed=$(grep -c '\] TRECE ' "$CI/lucru/candidat.log" 2>/dev/null)
     failed=$(grep '\] PICA ' "$CI/lucru/candidat.log" 2>/dev/null | sed 's/.*PICA  *\([^ ]*\).*/\1/' | tr '\n' ' ')
     if (( rc == 0 )); then
-        report "| $when | \`$branch\` | \`$short\` | **verde** ($passed scenarii) | — | $d |"
+        report "| $when | \`$branch\` | \`$short\` | **verde** ($passed scenarii) | — | $d |" "$branch $short"
     else
         local why=${failed:-$(tail -1 "$CI/lucru/candidat.log" 2>/dev/null | sed 's/^\[candidat [0-9:]*\] //' | cut -c1-120)}
-        report "| $when | \`$branch\` | \`$short\` | **roșu** ($passed trecute) | $why | $d |"
+        report "| $when | \`$branch\` | \`$short\` | **roșu** ($passed trecute) | $why | $d |" "$branch $short"
     fi
     echo "$pick $rc $branch" >> "$CI/testate.txt"
     log "$branch $short: cod $rc, $d"
