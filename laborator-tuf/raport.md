@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 01:42 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 01:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — Navigator N2: plasarea în grid-lanes (8 dec)
+## Acum — Navigator N2: contain-intrinsic-size (8 dec)
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
+
+- Casetele cu `contain: size` iau acum mărimea dată în `contain-intrinsic-size`, oricât conținut ar avea.
+- Așezare: 8959 (+25). Flex / grid: 1790 (+13). Construirea și cele 5 teste QEMU au trecut.
+- O pierdere acceptată (un test cu canvas, care trecea doar din întâmplare). E notată în plan.
+
+## Gata — Navigator N2: plasarea în grid-lanes (8 dec)
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,5 %
 
