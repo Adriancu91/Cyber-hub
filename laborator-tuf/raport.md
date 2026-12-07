@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 16:37 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 16:47 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: ruperea rândurilor (`line-break: anywhere`, `break-spaces`)
+## Acum — #95 navigator N2: unitățile `ch` / `ex` din fontul real
+Navigator: [██████░░░░░░░░░░░░░░] 30,1 %
+- `ch` (lățimea cifrei „0”) și `ex` (înălțimea literei „x”) se iau acum din fontul real, nu dintr-o valoare fixă. Paginile care dau lățimi „în caractere” (de exemplu 40ch) ies la dimensiunea corectă.
+- Un element care plutește (float) în mijlocul unui rând fără loc de rupere nu mai acoperă textul.
+- Un cuvânt care trece peste marginea unei cutii inline nu mai e rupt greșit.
+- WPT: 51 de teste câștigate, 6 căzute (mergeau înainte doar din noroc). Așezarea de bază are acum 7743 de teste trecute, iar bara a trecut de 30,1 %.
+- Testele motorului trec (unul nou). QEMU: 5/5. Bucla CI #97 rulează, #96 așteaptă.
+
+## Gata — #95 navigator N2: ruperea rândurilor (`line-break: anywhere`, `break-spaces`)
 Navigator: [██████░░░░░░░░░░░░░░] 30,0 %
 - Am reparat o eroare: când un cuvânt lung era rupt de două ori, ultimele bucăți de text dispăreau de pe pagină.
 - Am adăugat proprietatea `line-break: anywhere`: textul se poate rupe între oricare două caractere.
