@@ -1,8 +1,14 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 15:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 15:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: unitatea `lh` și `line-clamp: auto` (7 dec)
+## Acum — #95 navigator N2: lățimi după conținut (min-content / max-content / fit-content)
+Navigator: [██████░░░░░░░░░░░░░░] 29,6 %
+- Lățimea unui bloc poate fi acum „cât cel mai lung cuvânt”, „cât tot textul pe un rând” sau „cât încape, dar nu mai mult de X”.
+- Teste WPT: +81 câștigate, 34 pierdute (doar cazuri care treceau din întâmplare: subgrid și scris vertical). Așezare 7162, flex/grid 1482.
+- Test nou în motor, QEMU 5/5 trecute. Commit pe wip/tuf-navigator-n2. #97 CI viu; #96 așteaptă.
+
+## Gata — #95 navigator N2: unitatea `lh` și `line-clamp: auto` (7 dec)
 Navigator: [██████░░░░░░░░░░░░░░] 29,5 %
 - Unitatea `lh` (înălțimea unui rând) e înțeleasă, și în `calc()`.
 - `line-clamp: auto` taie textul la câte rânduri încap în înălțimea dată, cu „…” la capăt.
