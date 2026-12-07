@@ -1,1 +1,1 @@
-ocupat · început 2026-12-07 15:42 · sarcina: CI 624 → os-624 GATA DE TEST (F1 + D1, C-188); apoi P6-399 pasul 2 · estimat gata: 17:00
+liber · terminat 2026-12-07 16:05 · următorul pas: CI 624 verde → os-624 GATA DE TEST F1 + D1 (martor / F1 / D1 / martor) + C-188; apoi wip/P6-399 în main → os-625 (telecomanda); apoi P6-399 pasul 4 (controlul)

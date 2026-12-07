@@ -649,3 +649,4 @@
 - 2026-12-07 13:10 · sesiunea OS 11:40: CI 622 verde → os-622 (nimic nou pentru placă); P6-396 (diagnosticul procesorului în pașii #513) în main → CI 623 → os-623 GATA DE TEST la verde.
 - 2026-12-07 14:20 · sesiunea OS 13:10: PREDAREA Cyber-GPU 427 (F1 + D1) legată pe `wip/P6-398` (TREC local; intră după CI 623 → os-624); C-189 → P6-399 pasul 1 (plăcile ecranului); C-188 → P6-400 planificat; lista pașilor până la mutarea în OS scrisă la „Urmează”.
 - 2026-12-07 15:35 · sesiunea OS 14:40: CI 623 verde → os-623 GATA DE TEST (diagnosticul procesorului, rândurile os-611); C-188 → P6-400 gata (pregateste-disc semnat de la distanță, NVMe refuzat mereu); F1 + D1 + P6-400 în main → CI 624 → os-624.
+- 2026-12-07 16:05 · sesiunea OS 15:41: C-189 pasul 2 (telecomanda: ecranul la distanță, doar vedere, port 2324, test QEMU TRECE) pe `wip/P6-399`; CI 624 încă rulează (niciun roșu) → os-624 la verde.
