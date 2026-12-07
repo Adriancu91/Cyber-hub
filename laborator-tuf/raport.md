@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 16:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 16:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 navigator N2: înălțimea tabelelor (bara trece de 30 %)
+## Acum — #95 navigator N2: `display: run-in`
+Navigator: [██████░░░░░░░░░░░░░░] 30,0 %
+- Un titlu marcat „run-in” intră acum la începutul paragrafului care îl urmează, pe același rând. Dacă după el vine altceva decât un bloc, rămâne pe rândul lui.
+- WPT: +24 teste câștigate. 9 teste au căzut, dar mergeau înainte doar din noroc: își schimbă pagina din JavaScript, pe care rularea WPT nu îl execută. Așezarea de bază are acum 7625 de teste trecute din 14870.
+- Testele motorului trec, inclusiv unul nou. QEMU: 5/5 trecute.
+- Commit c5e9284 pe wip/tuf-navigator-n2. Bucla CI #97 rulează. #96 (Wi-Fi) așteaptă.
+
+## Gata — #95 navigator N2: înălțimea tabelelor (bara trece de 30 %)
 Navigator: [██████░░░░░░░░░░░░░░] 30,0 %
 - Un tabel căruia pagina îi cere o înălțime își întinde acum rândurile pe toată înălțimea.
 - Teste WPT: +52, 0 pierdute. Așezare 7610. QEMU 5/5. Commit pe wip/tuf-navigator-n2.
