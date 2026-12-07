@@ -1,8 +1,34 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 06:47 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 07:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N1 pasul 6 gata (imaginile noi)
+## Acum — #98 bara de progres a navigatorului (măsurată)
+Navigator: [█████░░░░░░░░░░░░░░░] 23,9 %
+
+| Grupă | Pondere | Procent | Sursa |
+|---|---|---|---|
+| HTML (parserul) | 8 | 100 % | html5lib 10576 / 10581 |
+| CSS: așezare, flex / grid, animații | 22 | 19,1 % | WPT: așezare 3279 / 14870, flex / grid 731 / 4025, animații 106 / 1214 |
+| JavaScript | 22 | 0 % | nu avem încă motor JS (N3) |
+| DOM / API-uri web | 12 | 0,1 % | WPT 1 / 1897 (aproape toate cer JS) |
+| Media | 6 | 53,3 % | 8 / 15 funcții cu test |
+| SVG / canvas | 6 | 0 % | 0 / 4 |
+| Rețea / TLS / HTTP | 7 | 36,4 % | 4 / 11 |
+| Securitate | 8 | 25 % | 2 / 8 |
+| Interfață | 6 | 66,7 % | 8 / 12 |
+| Accesibilitate, extensii, unelte | 3 | 0 % | 0 / 4 |
+
+- **Cum se calculează:** doar din teste trecute, cu `tools/navigator-progres.py`. Lista, ponderile și regulile sunt în `laborator-tuf/navigator-progres.md`, fixate azi.
+- **CSS și DOM:** WPT, pe dosare fixe, la un commit fix. Testul și referința se desenează cu motorul nostru și se compară. Testele cu JS, SVG, canvas sau iframe contează ca picate.
+- **Pasul 7 din N1 (început):**
+  - Documentația Python și blogul Rust se deschid în sistem. Scenariul `navigator-public` trece.
+  - Meniurile lor cu flexbox se văd simplificat; asta vine la N2.
+  - **Problemă deschisă:** Wikipedia nu se încarcă în QEMU (rețea, răspunsuri mari). E notată și urmează.
+- **#97:** primul rând din `teste-os.md` era roșu din cauza mea: rulam teste manuale în același timp. Reluat, e verde. Bucla CI repornită.
+- Commit `dd0978f` pe `wip/tuf-navigator-n1`. Nimic instalat. WPT descărcat doar local (`~/laborator-ci/wpt-src`), nu în repo.
+- **Urmează:** pasul 7 (Wikipedia în QEMU), apoi N2.
+
+## Gata — #95 N1 pasul 6 gata (imaginile noi)
 - **WebP cu pierderi (VP8)** scris de la zero după RFC 6386: antet, segmente, moduri 16x16 / 4x4 / croma, coeficienți, transformate, filtrul de buclă, culori. Tabelele constante sunt extrase din textul RFC cu un script (`tools/vp8-tabele.py`), nu copiate din cod.
 - Comparat cu libwebp (prin PIL) pe 6 imagini de test: diferență de cel mult 1-2 niveluri de culoare (conversia de culoare e a noastră). Fișierele tăiate sau stricate sunt refuzate fără cădere. Un WebP 1920x1200 se decodează în ~60 ms.
 - Pasul 6 complet: JPEG progresiv, PNG întrețesut, GIF, WebP fără și cu pierderi.

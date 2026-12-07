@@ -1,0 +1,12 @@
+# Testele OS-ului pe TUF (coada #97)
+
+Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârful lui `main` și al ramurilor `wip/*`, cu prioritate mică. Cel mai nou rând e primul.
+
+| Când | Ramura | Commit | Rezultat | Ce a picat | Durata |
+|---|---|---|---|---|---|
+| 07.12 05:18 | `wip/tuf-navigator-v2` | `2586b42` | **roșu** (343 trecute) | inregistrare magazin  | 1 h 53 min |
+
+**Note**
+- **07.12, `2586b42` roșu:** reluate singure pe același commit, `inregistrare` și `magazin` trec amândouă.
+  - **Cauza:** testele mele manuale de navigator rulau în același timp, pe aceleași porturi de server de test.
+  - **Nu e o problemă în cod.** Testele manuale țin de acum lacătul de porturi al CI-ului.
