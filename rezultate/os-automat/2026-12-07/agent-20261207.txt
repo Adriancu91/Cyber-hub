@@ -94,3 +94,10 @@ Jurnalul nu are cifre de pasi de antrenare, viteza, pierderi sau temperatura.
 - Firul 5 a fost oprit fortat (cod -9).
 - O scriere pe stick a durat 814 ms, desi media e 4,1 ms.
 
+2026-12-07 16:18 tura 1
+- **Ce ruleaza:** calculatorul a pornit acum cateva secunde. Lista automata a inceput primul din 3 pasi: un set lung de teste pe placa grafica. Inca nu sunt rezultate (pasi, viteza, pierderi). Raportul se scrie in /usb/auto/raport-20261207-1618.txt.
+- **Memorie:** foarte multa libera (circa 130 GB). Sistemul foloseste doar circa 47 MB.
+- **Temperatura:** nu apare in date.
+- **Discuri si retea:** stick-ul, discul NVMe, discul SATA, mouse-ul si tastatura merg. Internetul e conectat la 100 Mb/s.
+- **Abateri:** nicio eroare si niciun avertisment. Placa de retea a raportat ca un pas de pornire („LAN_INIT_DONE”) nu a venit, dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit; asta e normal.
+
