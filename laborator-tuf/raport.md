@@ -1,8 +1,23 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 05:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 06:08 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — #95 N1, pasul 2 (CSS) gata
+## Acum — #95 N1, pasul 3 (așezarea paginii) gata
+
+Ramura `wip/tuf-navigator-n1` (commit 1b95477), modulul `web/src/layout/`:
+- **Arborele de cutii** din DOM și stiluri (blocuri anonime, elemente inline rupte în jurul blocurilor, rânduri și
+  celule de tabel lipsă, marcajele listelor cu numere / romane / litere, textul din `::before` / `::after`).
+- **Blocuri:** lățimi, `margin: auto` (centrare), marginile care se strâng ca în CSS 2.1, `clear`, float-uri la stânga
+  și la dreapta cu textul curgând pe lângă ele.
+- **Rânduri de text:** spațiile albe după regulile CSS (`pre`, `nowrap` ...), ruperea rândurilor, aliniere
+  stânga / dreapta / centru / justify, `vertical-align`, înălțimea rândurilor.
+- **Tabele** cu lățimi automate de coloane, `colspan` / `rowspan`, spațiere; **poziționare** relativă, absolută, fixă.
+- **Teste:** 13 grupe noi (`tests/layout.rs`), toate trec; tot restul motorului trece în continuare.
+- **Viteza:** pagina Wikipedia întreagă (13 522 de cutii) se așază în ~16 ms pe TUF.
+
+**Urmează:** pasul 4 — fonturile adevărate (cititorul TrueType și rasterizatorul nostru, fontul Go cu licența BSD).
+
+## Gata — #95 N1, pasul 2 (CSS) gata
 
 Ramura `wip/tuf-navigator-n1` (commit f402833), în crate-ul `web/`:
 - **Sintaxa CSS 3** (tokenizator + parser), **selectorii** de nivel 3 + `:not` / `:is` / `:where` / `:nth-child(… of S)`,
