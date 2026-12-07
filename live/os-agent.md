@@ -1,17 +1,15 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-07 22:50 (ceasul OS-ului) · tura 15 · fara abateri noi
+**Actualizat:** 2026-12-07 22:52 (ceasul OS-ului) · tura 16 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-07 22:41; urmatorul la abatere sau la ~10 min)
-**Acum ruleaza:** pasul 2 din 3 al listei automate, testul placii video. Calculatorul e pornit de circa 21 de minute.
+## Rezumatul lui Claude (2026-12-07 22:52, acum)
+**Acum ruleaza** pasul 3 din 3 al listei automate: testul pe placa video, pornit de cateva secunde. Nu are inca pasi, viteza, pierderi sau temperatura.
 
-**Antrenarea mica (antrenare-mini) a trecut (verdict 1):** 10 pasi facuti pe placa, cam 4,3 ms pe pas intreg, din care 3,6 ms pe placa. Viteza e de aproximativ 17.700 simboluri pe secunda.
+**Inainte de test:** pornirea placii video a mers bine, toti cei 17 pasi au trecut (5004 scrieri). Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”.
 
-**Pierderea:** abaterea fata de calculul de referinta e foarte mica (pierdere 0,0000001, greutati 0,0000088).
+**Abatere:** trimiterea rapoartelor pe GitHub a esuat (s-a oprit cu cod de eroare 1). Descarcarea de pe GitHub a mers.
 
-**Abatere:** antrenare-513 (lot de 6 secvente) arata deocamdata verdict 0. Inca nu se vede daca a picat sau doar nu s-a terminat.
-
-**Memorie:** libera circa 126 GiB, folosita circa 1,2 GiB. Reteaua merge la 100 Mb/s. Temperatura nu apare in date, iar in jurnal nu sunt erori sau avertismente.
+**Calculatorul** e pornit de aproximativ 32 de minute. Memorie libera: circa 126 GiB, folosita: circa 1,3 GiB. Reteaua merge la 100 Mb/s.
 
 ## Abateri noi
 - niciuna
@@ -19,27 +17,27 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1806.67 s
+pornit de 1930.32 s
 $ mem
-memorie: libera 129370 MiB, folosita 1414040 KiB (heap 808923 / 1036724 KiB)
+memorie: libera 129406 MiB, folosita 1377176 KiB (heap 24459 / 1036724 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 2174, primite 3391
+  pachete trimise 3109, primite 4335
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1d64000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01d64000, RDBAH 00000000, RDH 0000001f, RDT 0000001e, TDH 0000001e, TDT 0000001e (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01d64000, RDBAH 00000000, RDH 0000000f, RDT 0000000e, TDH 00000005, TDT 00000005 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261207-2219.txt); ultimul rand pornit: [2/3] test-placa --tablou-viteza --antrenare-mini --vram --antrenare-513 --placi3 --mm-placi --colsum-impartit --mixt-513 --mixt-513-rapid --lot-prin-ram --doua-locuri --atentie-tc16 --atentie-v4 --atentie-ds --pas-v5 --pas-v6 --pas-v7 --pas-v8 --pas-v8-garda --pas-atentie-fwd-tc --pas-rezidual-lipit --pas-gelu-lipit --pas-v8r --pas-gelu-inainte-lipit --pas-rezidual-inainte-lipit --pas-coada-pf --pas-v9 --pas-100k --pas-treapta --pas-v9-nt-plin --pas-q8 --pas-atentie-f1 --date-reale --lot-513 6
+in lucru (/usb/auto/raport-20261207-2219.txt); ultimul rand pornit: [3/3] test-placa --tablou-viteza --antrenare-mini --vram --antrenare-513 --placi3 --mm-placi --colsum-impartit --mixt-513 --mixt-513-rapid --lot-prin-ram --doua-locuri --atentie-tc16 --atentie-v4 --atentie-ds --pas-v5 --pas-v6 --pas-v7 --pas-v8 --pas-v8-garda --pas-atentie-fwd-tc --pas-rezidual-lipit --pas-gelu-lipit --pas-v8r --pas-gelu-inainte-lipit --pas-rezidual-inainte-lipit --pas-coada-pf --pas-v9 --pas-100k --pas-treapta --pas-v9-nt-plin --pas-q8 --pas-atentie-h16 --date-reale --lot-513 6
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1806.620] INFO  gpu: jurnal: bar0 w 0x001700: 0x00014615 <- 0x00014605 => 0x00014605
-[1806.670] INFO  gpu: jurnal: bar0 w 0x001700: 0x00014605 <- 0x00014615 => 0x00014615
-[1806.710] INFO  gpu: jurnal: bar0 w 0x001700: 0x00014615 <- 0x00014605 => 0x00014605
-[1806.750] INFO  gpu: jurnal: bar0 w 0x001700: 0x00014605 <- 0x00014615 => 0x00014615
-[1806.800] INFO  gpu: jurnal: bar0 w 0x001700: 0x00014615 <- 0x00014605 => 0x00014605
+[1907.580] INFO  gpu: gpu0: i12-q8-matvec: TRECE
+[1907.580] INFO  gpu: gpu0: i13-strat: TRECE
+[1907.590] INFO  gpu: gpu0: i14-simbol: TRECE
+[1907.590] INFO  gpu: gpu0: bus-master-oprit: TRECE
+[1907.600] INFO  gpu: gpu0: tur-dupa: TRECE
 ```
