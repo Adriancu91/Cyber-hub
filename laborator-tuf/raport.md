@@ -1,8 +1,22 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 18:23 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 19:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2 (#95): blocuri lângă elementele flotante, margini după „clear”
+## Acum — N2 (#95): tăiere cu `clip`, tabele
+
+Navigator: [██████░░░░░░░░░░░░░░] 30,4 %
+
+- Proprietatea CSS `clip: rect(...)` funcționează. Ea taie o cutie poziționată și tot ce e în ea.
+- Tabele:
+  - Chenarele egale se aleg după regula din standard: câștigă celula din stânga și cea de deasupra.
+  - Tabelele inline își iau înălțimea cerută.
+  - Grupurile de rânduri și coloanele își desenează și imaginile de fundal.
+  - Tabelele scrise de la dreapta la stânga își pun prima coloană în dreapta.
+- Teste WPT: +86. A căzut un test care mergea din noroc, pentru că folosește JavaScript. Așezarea de bază: 8049 din 14870.
+- Testele QEMU: 5 din 5. Commit pe wip/tuf-navigator-n2.
+- Bucla CI (#97) merge; Wi-Fi (#96) așteaptă.
+
+## Gata — N2 (#95): blocuri lângă elementele flotante, margini după „clear”
 
 Navigator: [██████░░░░░░░░░░░░░░] 30,3 %
 
