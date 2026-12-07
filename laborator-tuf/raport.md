@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 00:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 00:08 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2: grid-lanes pe rânduri
+## Acum — N2: grid-lanes, umplerea golurilor
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,3 %
+
+- `grid-lanes-pack: dense`: elementele mici umplu acum golurile rămase între cele mari, ca într-un zid bine zidit.
+- Flex / grid 1692 / 4025 (+35), nicio pierdere. QEMU 5/5 trecute.
+
+## Gata — N2: grid-lanes pe rânduri
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,3 %
 
