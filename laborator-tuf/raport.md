@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-07 23:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-07 23:34 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2: regula WPT pentru referințe multiple
+## Acum — N2: textarea
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,2 %
+
+- Câmpul de text mare (`<textarea>`) își arată acum textul, cu spațiile și rândurile păstrate, în mărimea dată de coloane și rânduri.
+- Așezare 8811 / 14870 (+20), flex / grid 1576, nicio pierdere. QEMU 5/5 trecute.
+
+## Gata — N2: regula WPT pentru referințe multiple
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,1 %
 
