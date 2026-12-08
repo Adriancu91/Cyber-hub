@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 03:35 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 03:47 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 67: blocuri anonime și înălțimi procentuale
+## Acum — N2, lotul 68: casete goale la capătul blocului
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
+
+- O casetă goală la sfârșitul unui bloc nu mai e împinsă în jos de marginea de jos a blocului părinte (ca în browsere).
+- +7 teste (așezare 8988), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 67: blocuri anonime și înălțimi procentuale
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
 
