@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 08:30 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 08:34 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 118: bloc gol într-un părinte gol
+## Acum — N2, lotul 119: `overflow` pe tabel nu taie titlul
+
+Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
+
+- `overflow: hidden` pe un tabel taie acum doar rândurile; titlul tabelului (`caption`) rămâne desenat în afara tăieturii.
+- WPT așezare 9021 / 14870 (+3). Test de desen nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 118: bloc gol într-un părinte gol
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
