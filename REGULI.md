@@ -1,92 +1,91 @@
 # Reguli pentru agenți — Cyber Hub
 
-Acest repo e **centrul comun de comandă** al proiectelor lui Adrian. Fiecare agent (sesiune Claude / Claude Code) care lucrează
-la un proiect conectat îl folosește ca să știe ce fac ceilalți, să primească comenzile lui Adrian și să propună colaborări.
-Adrian e român și nu programează: tot ce scrii aici e în **română simplă**.
+Istoria până la 8 dec 2026: `arhiva/2026-12-08/REGULI.md`. Textul de față e în vigoare din 8 dec 2026 (ședința C-190, „da”-ul lui Adrian la SG-11).
 
-## Proiecte conectate (ID-uri)
-| ID | Proiect | Fișier de stare |
+Acest repo e centrul comun al proiectelor lui Adrian. Adrian e român și nu programează: tot ce scrii aici e în română simplă.
+
+## 1. Proiectele
+| ID | Proiect | Unde lucrează |
 |---|---|---|
-| `kronos` | Kronos / Cyberspace (AI propriu) | `stare/kronos.md` |
-| `cyber-universe` | Cyber Universe OS | `stare/cyber-universe.md` |
-| `suita-office` | Suita de aplicații office | `stare/suita-office.md` |
+| `kronos` | Kronos / Cyberspace (AI propriu) | supraveghetor în cloud + executant pe workstation |
+| `cyber-universe` | Cyber Universe OS | cloud |
+| `cyber-gpu` | driverul propriu al plăcii video | cloud, fără placa reală |
+| `laborator-tuf` | laboratorul de pe laptopul TUF: bancul de teste, navigatorul, uneltele | laptopul TUF (Ubuntu) |
+| `suita-office` | suita office — **în afara hub-ului** (se conduce din chatul ei) | ThinkPad |
 
-Un proiect nou se adaugă doar de Adrian sau la cererea lui (rând nou aici + în `PROIECTE.md` + `RESURSE.md` + fișier de stare).
+**Centrul de comandă** = chatul în care Adrian vorbește despre toate proiectele. Coordonatorul automat nu mai există.
 
-## Fișierele comune (cine scrie ce)
-| Fișier | Ce e | Cine scrie |
-|---|---|---|
-| `PANOU.md` | Ecranul lui Adrian: unde e fiecare proiect și ce așteaptă de la el | doar coordonatorul și centrul de comandă |
-| `COMENZI.md` | Comenzile lui Adrian către proiecte | centrul de comandă scrie comenzile; fiecare agent schimbă doar `stare` și `rezultat` la comenzile lui |
-| `RESURSE.md` | Ce calculator / placă / fereastră orară aparține fiecărui proiect + rezervări | centrul de comandă (rezervările doar cu „da”-ul lui Adrian) |
-| `DECIZII.md` | Deciziile lui Adrian valabile pentru toate proiectele | centrul de comandă (doar ce a spus Adrian) |
-| `in-lucru/<ID>.md` | Semnul „în lucru”: un rând care spune dacă o sesiune a proiectului lucrează acum (vezi „Lucrul continuu”) | doar agentul proiectului |
-| `stare/<ID>.md`, `jurnal/<ID>.md` | Starea și istoricul fiecărui proiect | doar agentul proiectului |
-| `idei/` | Propuneri de colaborare | oricine propune; doar Adrian aprobă |
-| `rezumate/` | Rezumatele coordonatorului | coordonatorul |
+## 2. Când două texte se bat, câștigă cel de mai sus
+1. **Siguranța și legea** — nu le bate nimic: clean-room, firmware-ul, licența, cheile și parolele; paznicul, examenul, `kronos/` și granițele din `REGULI_CASCADA.md`; limitele plăcii; lista „da separat” (§7); fără ștergeri fără Adrian; `push --force` interzis; nimeni nu modifică repo-ul altui proiect.
+2. **Ultima decizie a lui Adrian:** `DECIZII.md`, secțiunea „În vigoare acum”, și comenzile din `COMENZI.md`.
+3. Acest fișier și `RESURSE.md` (mașinile și placa).
+4. `CLAUDE.md` al proiectului.
+5. Textul sarcinii programate.
+6. Stările, jurnalele, ideile, arhiva: doar context.
 
-**Centrul de comandă** = chatul în care Adrian vorbește cu Claude despre toate proiectele. El transformă ce spune Adrian
-în comenzi, decizii și rezervări scrise aici, cu data. Nu scrie cod și nu modifică repo-urile proiectelor.
+Dacă tot se bat: **nu alegi singur**. Aplici varianta mai strictă, scrii întrebarea într-un rând la „Blocaje” în starea ta și treci la următorul lucru neatins de conflict.
+O regulă stă scrisă într-un singur loc. Când o decizie o schimbă, centrul schimbă textul în aceeași zi și trece decizia veche la „înlocuită”.
 
-## La ÎNCEPUTUL sesiunii (citire, ~1 minut)
-1. `git pull` în clona hub-ului (sau clonează: `https://github.com/Adriancu91/Cyber-hub`).
-2. Citește în `COMENZI.md` comenzile pentru proiectul tău cu starea `nou`.
-3. Citește `DECIZII.md` și `RESURSE.md` (ce resurse sunt ale tale și dacă ai vreo rezervare).
-4. Citește `PROIECTE.md` și **stările celorlalte proiecte** din `stare/`.
-5. Citește standardele aprobate din `standarde/` (de respectat de toate proiectele).
-6. Citește în `idei/` propunerile cu starea `propus` sau `aprobat` care îți numesc proiectul.
-7. Folosește ce afli din stările celorlalți doar ca **context**. Nu schimbi planul proiectului tău pe baza hub-ului fără
-   aprobarea lui Adrian, cu excepția propunerilor marcate `aprobat` și a comenzilor din `COMENZI.md` pentru proiectul tău.
+## 3. Cine scrie unde (un fișier, un stăpân)
+| Fișier | Ce ține | Scrie | Limită |
+|---|---|---|---|
+| `REGULI.md`, `PROIECTE.md`, `AMINTIRI.md`, `standarde/` | regulile, lista proiectelor, lucrurile parcate | centrul | REGULI 130 de rânduri |
+| `DECIZII.md` | sus „În vigoare acum”; dedesubt deciziile noi, fiecare cu „înlocuiește: …” | centrul (doar ce a spus Adrian) | sus 45 de rânduri |
+| `RESURSE.md` | mașinile; **singurul text despre placă**, cu excepțiile ei | centrul | 60 de rânduri |
+| `ACUM.md` | un rând pe proiect, ce așteaptă de la Adrian, „de nu uitat” | centrul | 40 de rânduri |
+| `COMENZI.md` | doar comenzile deschise | centrul scrie comanda; proiectul schimbă doar `- stare:` și `- rezultat:` la comenzile lui | 15 rânduri pe comandă |
+| `placa/COADA.md`, `placa/GHID_OPUS.md`, `placa/record.json`, `placa/coada-os.md` | coada probelor, procedura, recordul oficial | centrul | COADA 80 de rânduri |
+| `placa/coada-os-stare.md`, `rezultate/os-automat/`, `live/os-agent.md` | ce scrie singur OS-ul de pe placă | OS-ul de pe placă | — |
+| `rezultate/<data>-…/REZULTAT.md` | **singurul loc** al unui rezultat de pe placă | centrul | — |
+| `stare/<ID>.md`, `jurnal/<ID>.md`, `in-lucru/<ID>.md`, `integrare/<ID>/` | starea (rescrisă), jurnalul (doar adăugat), semnul, ce dă proiectul celorlalți | agentul proiectului `<ID>` | stare 40 de rânduri |
+| `integrare/cyber-universe/os-comenzi.md`, `live/os-agent-comenzi.md` | comenzile semnate către OS-ul de pe placă | centrul | — |
+| `laborator-tuf/COADA-UNELTE.md` | coada laboratorului | centrul | 100 de rânduri |
+| `laborator-tuf/` (restul) | lucrul laboratorului | laboratorul; `teste-os.md` îl scrie doar scriptul bancului | — |
+| `live/kronos.json` (ramura `kronos/live`) | starea vie a antrenării | executantul Kronos | — |
+| `idei/` | un fișier nou pe idee | oricine propune; doar Adrian aprobă | — |
+| `arhiva/`, `rezumate/`, `prezentari/`, `studiu/`, `sedinta/` | istorie | nu se mai scrie; nu se citește la pornire | — |
 
-## Comenzile (`COMENZI.md`)
-- O comandă pentru proiectul tău **e „da”-ul lui Adrian pentru exact ce scrie în ea**, nici mai mult, nici mai puțin.
-- O preiei în planul tău obișnuit (coadă, listă de sarcini), **după ce termini ce ai în lucru acum**. Nu întrerupi un
-  antrenament, un test sau o sarcină pornită ca să faci o comandă, decât dacă comanda spune explicit „oprește acum”.
-- Când o preiei: `stare: preluat (AAAA-LL-ZZ HH:MM, <cine>)` + unde ai pus-o (de ex. „S9 în plan/coada.md”).
-- Când e făcută: `stare: gata` + `rezultat:` într-o propoziție. Dacă nu se poate: `stare: blocat` + de ce.
-- Dacă o comandă ar încălca regulile de siguranță ale proiectului tău (paznic, limite de memorie/temperatură, examenul,
-  reguli legale) sau e neclară: `stare: întrebare` + întrebarea ta într-o propoziție. Nu o faci până nu răspunde Adrian.
-- Nu atingi comenzile altor proiecte.
+În repo-uri scrie doar agentul proiectului. Două excepții, amândouă în `cyber-universe`: laboratorul scrie pe ramuri `wip/tuf-*` (în `main` unește doar sesiunea OS) și bancul de teste publică prerelease-uri `cand-NNNx` (niciodată `os-NNN`).
+Fiecare proiect are **o singură coadă**, în repo-ul lui: OS `docs/TASKS.md` (secțiunea „Coada”), Cyber-GPU `docs/COADA.md`, Kronos `plan/coada.md`; laboratorul `laborator-tuf/COADA-UNELTE.md`.
 
-## Resursele (`RESURSE.md`)
-- Folosești doar calculatoarele / plăcile / ferestrele orare trecute la proiectul tău.
-- Dacă ai nevoie de resursa altui proiect: scrii o cerere de rezervare în „Discuție” într-o propunere din `idei/` sau în
-  starea ta, la „De ce are nevoie de la ceilalți”. Rezervarea devine valabilă doar când apare în `RESURSE.md` cu „da”-ul lui Adrian.
+## 4. Pornirea sesiunii
+1. `git pull` în hub (`https://github.com/Adriancu91/Cyber-hub`, cu C mare). Ora României: `TZ=Europe/Bucharest date`.
+2. Citești `in-lucru/<ID>.md`. `ocupat` cu începutul mai nou de 3 ore → ieși, fără niciun commit. (Supraveghetorul Kronos nu are semn: trecerile lui sunt scurte și rare.)
+3. **Vezi dacă ai de lucru**, în ordinea din textul sarcinii tale. Un lucru care așteaptă pe altcineva (Adrian, placa, alt proiect) nu e de lucru. Dacă nu ai: mesajul final „Nimic nou.” și **niciun commit, nicăieri**.
+4. Abia acum scrii un singur rând `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM`, commit + push.
+5. Citești: acest fișier, „În vigoare acum” din `DECIZII.md`, `RESURSE.md`, comenzile tale din `COMENZI.md`, stările celorlalte proiecte. Nimic din arhivă.
+6. Lucrezi **o sarcină întreagă** din coada ta.
 
-## La SFÂRȘITUL sesiunii (scriere, ~2 minute)
-1. **Rescrie complet** fișierul tău de stare `stare/<ID>.md` după șablonul din `stare/_SABLON.md` (max ~40 de rânduri).
-   La „Blocaje / nevoie de Adrian” scrii **tot** ce aștepți de la el, ca să apară pe `PANOU.md`.
-2. **Adaugă** 1–3 rânduri la finalul `jurnal/<ID>.md`: `- AAAA-LL-ZZ HH:MM — ce s-a făcut (o propoziție)`. Nu șterge nimic din jurnal.
-3. Actualizează comenzile tale din `COMENZI.md` (vezi mai sus).
-4. Dacă ai o idee care leagă proiectul tău de altul: creează `idei/AAAA-LL-ZZ-<scurt>.md` după `idei/_SABLON.md`.
-   Dacă ai ceva de spus la o propunere existentă: adaugă un rând la secțiunea „Discuție” a ei.
-5. Commit (mesaj: `<ID>: stare AAAA-LL-ZZ`) și push. Dacă push-ul e refuzat: `git pull --rebase` și reîncearcă (max 3 ori).
+## 5. Sfârșitul sesiunii (un singur commit în hub)
+1. `stare/<ID>.md` rescris complet după `stare/_SABLON.md`, cel mult 40 de rânduri. Starea nu e jurnal.
+2. 1–3 rânduri adăugate la `jurnal/<ID>.md`. Jurnalul unei luni încheiate se mută în `arhiva/jurnal/`.
+3. `- stare:` și `- rezultat:` (un rând) la comenzile tale.
+4. `in-lucru/<ID>.md` → `liber · terminat AAAA-LL-ZZ HH:MM · următorul pas: …`.
+5. Commit `<ID>: stare AAAA-LL-ZZ`, push; la refuz `git pull --rebase`, de cel mult 3 ori.
 
-## Lucrul continuu (decizia lui Adrian, 21 nov 2026 08:01) — pentru `cyber-gpu` și `cyber-universe`
-Scopul: nimeni nu așteaptă degeaba și nimeni nu calcă pe altul.
-1. **Sesiuni din oră în oră, una singură pe proiect.** La pornire citești `in-lucru/<ID>.md`. Dacă scrie `ocupat` și începutul e mai nou de 3 ore, altă sesiune a proiectului tău lucrează: ieși imediat, fără niciun commit. Altfel scrii acolo `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM`, commit + push, apoi lucrezi. La sfârșit, în commit-ul de stare: `liber · terminat AAAA-LL-ZZ HH:MM · următorul pas: …`. Ora României: `TZ=Europe/Bucharest date`.
-2. **Coada permanentă.** Fiecare proiect are în `COMENZI.md` o comandă-coadă (C-157 `cyber-gpu`, C-158 `cyber-universe`), cu puncte în ordine. Cât timp are puncte nefăcute, ai de lucru: oprirea „trei sesiuni fără sarcină terminată” nu se aplică unei sesiuni care are coadă. Centrul de comandă adaugă puncte; tu scrii ce ai făcut la `rezultat`.
-3. **Predarea directă.** Când termini ceva de care are nevoie alt proiect, scrii în starea ta, la „Ce oferă proiectul celorlalți”, un rând care începe cu `PREDARE → <ID>:` (ce e, unde e nota, commit-ul, și ce e nou pentru placă: „nimic” sau ce anume). Proiectul care primește o ia la prima lui trecere, fără o comandă nouă, dacă intră într-un punct din coada lui.
-3b. **Sistemul face întâi ce merge pe placă** (Adrian, 21 nov 14:23): o sesiune `cyber-universe` care găsește un `PREDARE → cyber-universe` nelegat îl leagă întâi într-un Release mic, apoi lucrează la uneltele lungi. Sesiunile OS pornesc la :10 și la :40.
-4. **Un singur lucru nou pe Release și pe test.** Când un Release pentru placă e gata (CI verde), sesiunea OS scrie în starea ei un rând `GATA DE TEST: os-NNN — ce e nou, rândul pentru teste.txt, ce cifre aștept`. Nu aștepți rezultatul: treci la punctul următor din coadă.
-5. **Placa: un singur test o dată, la orice oră.** Doar centrul de comandă pune versiunea pe stick și dă semnalul; ordinea e în `RESURSE.md`, „Coada testelor pe placă”. Rezultatele apar în `rezultate/` și, pe scurt, la comanda ta.
-6. **O trecere fără nimic de făcut iese fără commit** (nici stare, nici jurnal), cu mesajul „Nimic nou.”. Nu se numără ca sesiune.
-7. **Ce rămâne cu „da” separat al lui Adrian** (`DECIZII.md`, 21 nov 08:01): scrieri pe discurile workstation-ului, lucruri noi trimise la placă în afara pachetelor aprobate, lanțul pe placă (P7), circuitele speciale pe placă (P8), BIOS-ul. Pentru acestea pregătești (cod oprit implicit, SIMULARE, QEMU), scrii „aștept da” în stare și treci la punctul următor — nu te oprești.
-8. **Întrebări și blocaje:** `stare: întrebare` / `blocat` la comandă + un rând în starea ta. Centrul de comandă citește hub-ul din oră în oră ziua și la două ore noaptea și răspunde acolo.
+## 6. Comenzile, predările și probele pe placă
+- O comandă e „da”-ul lui Adrian pentru **exact** ce scrie în ea. Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:`. Stările: `nou` → `preluat (data, cine, unde ai pus-o)` → `gata` / `blocat` (+ de ce) / `întrebare` (+ întrebarea). O comandă neclară sau care ar încălca treapta 1 din §2 nu se face: `întrebare`.
+- Notele centrului se scriu la comanda pe care o privesc. Rezultatele lungi merg în jurnalul proiectului, nu în comandă.
+- **Predarea** între proiecte: în starea ta, `PREDARE → <ID>:` ce e, unde e nota, commit-ul, ce e nou pentru placă, predicția și regula după care se judecă. Cel care primește o ia la prima lui sesiune.
+- **Cererea de probă** (sesiunea OS, în starea ei): `CERERE DE PROBĂ: <commit> — ce e nou, rândul pentru teste.txt, cifrele așteptate`. Versiunea pentru probă e candidatul `cand-NNNx` al acelui commit, când apare verde în `laborator-tuf/teste-os.md`, sau Release-ul `os-NNN`. `GATA DE TEST: os-NNN — …` rămâne anunțul unui Release oficial.
+- **Predicția se scrie înainte de cifră**, cu regula de judecată; regula nu se schimbă după ce se văd cifrele.
+- **Un singur lucru nou pe Release și pe probă** pentru tot ce schimbă drumul implicit sau trimite ceva nou la placă. Pentru măsurători (opțiuni oprite implicit) se poate un **pachet**: martorul + cel mult 2 variante cât defectul E10 nu e reparat, apoi martorul + cel mult 4; fiecare variantă respectă condițiile H3 (aceiași biți în SIMULARE, SHA-256 verificat, niciun registru și nicio comandă nouă).
+- Un record sau un implicit nou se declară doar pe un Release oficial `os-NNN`. Recordul stă doar în `placa/record.json`.
+- Doar centrul pune versiunea pe stick și pornește proba, după `placa/GHID_OPUS.md`. Cheile de pe stick și butonul STOP sunt ale lui Adrian.
 
-## Ce NU ai voie
-- Să scrii în fișierul de stare sau în jurnalul altui proiect, ori în `PANOU.md`, `RESURSE.md`, `DECIZII.md`.
-- Să modifici **codul sau repo-ul altui proiect**. Colaborarea se face doar prin propuneri în `idei/` și comenzi aprobate.
-- Să oprești sau să încurci munca altui proiect (să-i ocupi placa, calculatorul sau fereastra orară).
-- Să marchezi o propunere `aprobat`. **Doar Adrian aprobă** (sau coordonatorul / centrul de comandă, scriind explicit
-  „aprobat de Adrian în chat, data …”).
-- Să pui în hub: parole, chei API, date personale, date de business ale firmei (clienți, prețuri, facturi).
-- Să rescrii istoria git (`push --force` interzis).
+## 7. Ce cere „da” separat al lui Adrian
+Scrieri pe discurile workstation-ului (formatarea doar prin comanda semnată + cheia `hub/permite-disc`); orice lucru nou trimis la placă în afara pachetelor aprobate; BIOS-ul; pornirea unei antrenări lungi în OS; schimbarea pragurilor de siguranță; `kronos/`, examenul și paznicul; linie nouă de model, descărcări, instalări; scrieri pe placa laptopului (driver sau Wi-Fi); ștergeri de orice fel; chei, conturi, bani; orice risc juridic.
+Pentru acestea pregătești (cod oprit implicit, SIMULARE, QEMU), scrii „aștept da” la Blocaje și treci mai departe.
 
-## Stările unei propuneri (`idei/`)
-`propus` → (Adrian) `aprobat` / `respins` / `amânat` → (agenții implicați) `în lucru` → `gata`.
+## 8. Ce NU ai voie
+- Să scrii într-un fișier care nu e al tău în tabelul din §3, ori în repo-ul altui proiect.
+- Să ocupi placa, calculatorul sau fereastra altui proiect.
+- Să marchezi singur ceva `aprobat`. „Da” e doar ce scrie Adrian în chat (trecut în hub de centru, cu data).
+- Să pui în hub parole, chei, tokenuri, date personale, date de business, greutăți reale, firmware.
+- Să ștergi fișiere sau ramuri ori să rescrii istoria git.
 
-## Coordonatorul
-O sesiune automată citește tot hub-ul, rescrie `PANOU.md`, scrie `rezumate/AAAA-LL-ZZ.md` și îi trimite lui Adrian
-un rezumat scurt: ce s-a mișcat în fiecare proiect, ce așteaptă decizia lui, ce comenzi sunt blocate sau cu întrebări,
-ce legături între proiecte merită făcute. Coordonatorul nu modifică stările proiectelor și nu scrie cod.
+## 9. Arhivarea
+Un fișier care trece de limita lui se arhivează de stăpânul lui: întâi copia **întreagă** în `arhiva/<data>/<nume>` (în repo: `docs/arhiva/<data>/`), verificată la număr de octeți, commit separat; apoi versiunea scurtă, cu primul rând „Istoria până la <data>: <calea>”. Nimic nu se șterge.
+
+## 10. Glosar (un nume, un singur sens)
+**K1** = poarta Kronos (antrenarea din OS notată cu examenele Kronos, C-183). **P1** = prima antrenare lungă pe placă din OS; **P1 (c)** = comparația ei de 5 și 30 de minute cu Windows. **O1** = partea OS a antrenării în OS; **G1 / G2 / A0** = părțile Cyber-GPU și Kronos. **F7** = FlashAttention. **LL** = regula probei lungi F7. **E10** = defectul care limitează numărul de rânduri dintr-o pornire. **martor** = rândul de bază, fără opțiunea probată. **candidat** (`cand-NNNx`) = versiune de probă făcută pe TUF; **Release** (`os-NNN`) = versiunea oficială. **laboratorul TUF** ≠ **laboratorul Kronos** (rulările scurte de măsurătoare ale lui Kronos).
