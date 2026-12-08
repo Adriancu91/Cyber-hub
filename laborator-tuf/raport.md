@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 06:31 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 06:35 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 93: grila auto-fit fără lățime dată
+## Acum — N2, lotul 94: grila întinsă într-un rând flex
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- O grilă care stă într-un rând flex și e întinsă pe toată înălțimea lui se așază din nou la acea înălțime, așa că rândurile ei `1fr` o împart corect.
+- +1 test flex / grid (1938 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 93: grila auto-fit fără lățime dată
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
