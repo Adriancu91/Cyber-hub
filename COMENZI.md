@@ -3297,3 +3297,4 @@ Motiv (Adrian): panoul arată doar cifre și butoane. El vrea să **vadă și s�
   - **Pentru Cyber-GPU:** două predicții de atenție greșite în aceeași direcție, deci modelul de timp al atenției din simulare trebuie recalibrat pe aceste cifre înainte de FlashAttention (F-c / F-d).
   - Kronos ia placa la noapte: S169 L5d a pornit la 00:03.
 - 2026-12-08 07:12 (centru) · os-630 pe stick (`cmp` OK) + `teste.txt` martor / **F7 `--pas-atentie-fa`** / martor (rândurile verificate 3/3). Predicție: pasul 65,3–69,4 ms față de ~70,3 ms. **Pornirea așteaptă „da”-ul lui Adrian:** scrierea lui `porneste-test.txt` e oprită de verificarea automată fără cererea lui explicită. Kronos: S170 gata (L3 se păstrează la 76 min, română 1,3977 față de 1,4153).
+- 2026-12-08 07:20 (centru) · Adrian: „Da flash” → **os-630 F7 pornit** (martor / F7 / martor). Kronos n-are nimic `in_lucru`.
