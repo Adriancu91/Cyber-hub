@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 06:39 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 06:44 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 95: lățime în procente cu aspect-ratio
+## Acum — N2, lotul 96: înălțime în procente cu aspect-ratio
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- La măsurarea lățimii, un copil cu `height: 100%` și `aspect-ratio` își ia înălțimea de la părinte (când e cunoscută) și din ea lățimea.
+- +3 teste (așezare 9006 / 14870, flex / grid 1940 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 95: lățime în procente cu aspect-ratio
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
