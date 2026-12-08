@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 06:51 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 06:57 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 97: elemente absolute mai adânci într-o grilă
+## Acum — N2, lotul 98: `visibility: collapse` în flex
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Un element flex ascuns cu `visibility: collapse` nu mai ocupă loc pe lungime, dar rândul lui își păstrează înălțimea pe care ar fi avut-o cu el.
+- +6 teste flex / grid (1954 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 97: elemente absolute mai adânci într-o grilă
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
