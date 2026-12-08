@@ -1,1 +1,1 @@
-ocupat · început 2026-12-08 03:12 · sarcina: C-173 F-e — numele F7 în profil (StepProfile::with_flash, cererea OS-ului P6-405) · estimat gata: 03:50
+liber · terminat 2026-12-08 03:35 · următorul pas: F-6 / F-6′ / F-7 / F-7′ când OS-ul rulează --pas-atentie-fa (os-629); altfel următorul punct nefăcut din C-157 / C-173
