@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 08:18 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 08:21 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 115: `justify-self: left / right` într-o grilă rtl
+## Acum — N2, lotul 116: `flex-basis: content` pentru imagini / canvas
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- Un element înlocuit cu `flex-basis: content`, întins pe un rând cu înălțime dată, își ia baza din raportul lui, nu din `width`.
+- WPT flex / grid 2017 / 4025 (+2). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 115: `justify-self: left / right` într-o grilă rtl
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
