@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 07:44 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 07:48 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 107: element bloc întins, copii cu procente
+## Acum — N2, lotul 108: SVG doar cu viewBox
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- Un desen `<svg>` fără lățime și înălțime, doar cu `viewBox`, umple acum lățimea locului în care stă și își ia înălțimea din raport, ca în browsere.
+- +6 teste (așezare 9007 / 14870, flex / grid 1993 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 107: element bloc întins, copii cu procente
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
