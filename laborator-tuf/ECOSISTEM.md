@@ -1,11 +1,13 @@
 # Ecosistemul Cyber Universe — ce au alții, ce avem, ce nu are nimeni
 
-**Document viu** (coada #66). **Început: 2026-12-05 19:58 (ora României)** · scris de sesiunea „Laborator TUF”.
+**Document viu** (coada #66). **Început: 2026-12-05 19:58 · adus la zi: 2026-12-08 12:45 (ora României)** · scris de sesiunea „Laborator TUF”.
+
+**La 8 dec:** toate ramurile `wip/tuf-*` ale uneltelor sunt unite în `main`. Singura ramură neunită e `wip/tuf-navigator-n2` (172 de commit-uri, navigatorul N2), care așteaptă sesiunea OS după predarea laboratorului (C-193, pasul 2).
 Se actualizează când se termină o unealtă. Starea vine din raportul săptămânal al uneltelor (#64, fila „Unelte” din panou).
 
 **Semne:**
 - ✅ = gata și unit în `main`;
-- 🔵 = gata, dar doar pe ramura ei `wip/tuf-*` (așteaptă unirea de către centru);
+- 🔵 = gata, dar doar pe ramura ei `wip/tuf-*` (așteaptă unirea de către sesiunea OS);
 - 🟡 = parțial sau doar plan;
 - ⬜ = lipsește.
 
@@ -22,7 +24,7 @@ Se actualizează când se termină o unealtă. Starea vine din raportul săptăm
 | Hartă a spațiului pe disc | ✅ | `harta` (#12) |
 | Discuri și partiții (doar citire) | ✅ | `discuri` (#27) |
 | Arhive ZIP / TAR / GZ | ✅ | `arhive` (#14) |
-| Comparare de fișiere și dosare | 🔵 | `diferente` (#61) |
+| Comparare de fișiere și dosare | ✅ | `diferente` (#61) |
 | Copii de rezervă | ✅ | `copii` (#39) |
 | Sincronizare între calculatoare | ✅ | `sinc` (#33), OS ↔ TUF |
 | Restaurare de probă a copiilor (verificare) | ⬜ | ideea 18 de mai jos |
@@ -32,20 +34,20 @@ Se actualizează când se termină o unealtă. Starea vine din raportul săptăm
 | Unealtă | La noi | Unde |
 |---|---|---|
 | Editor de text (căutare, înlocuire, tab-uri) | ✅ | `editor` (#18, #43) |
-| Editor de documente (titluri, liste, aldine) | 🔵 | `documente` (#51) |
+| Editor de documente (titluri, liste, aldine) | ✅ | `documente` (#51) |
 | Foi de calcul | 🟡 | `tabele` (#50), doar citire CSV, fără formule |
 | Prezentări | 🟡 | `prezentare` (#55), doar imagini, nu diapozitive cu text |
 | Cititor PDF | ✅ | `pdf` (#21) |
-| Imagini: vizualizare și editare simplă | ✅ / 🔵 | `imagini` (#13), `foto` (#57) |
+| Imagini: vizualizare și editare simplă | ✅ | `imagini` (#13), `foto` (#57) |
 | Muzică și filme | ✅ | `player`, `video` (#22) |
-| Înregistrare audio | 🔵 | `inregistrare` (#59), doar în QEMU |
+| Înregistrare audio | ✅ | `inregistrare` (#59), doar în QEMU |
 | Captură de ecran | ✅ | `captura` (#16) |
 | Înregistrare video a ecranului | ⬜ | — |
 | Calculator | ✅ | #15 (testele trec, vezi #64) |
 | Notițe | ✅ | `notite` (#17) |
 | Ceas, calendar, alarme | ✅ | `ceas` (#20) |
-| Agendă și contacte | 🔵 | `agenda` (#58), criptată prin seif |
-| Navigator web | 🔵 | `navigator` (#49), HTML simplu |
+| Agendă și contacte | ✅ | `agenda` (#58), criptată prin seif |
+| Navigator web | ✅ / 🔵 | `navigator` (#49), N1 în `main`; N2 (CSS: flex, grid, tabele, poziționare) pe `wip/tuf-navigator-n2`; bara navigatorului 32,0 % (`navigator-progres.md`); fără JavaScript până la N3 |
 | E-mail | ⬜ | — |
 | Apeluri video, cameră | ⬜ | lipsesc driverele de cameră |
 | Imprimare | ⬜ | — |
@@ -55,26 +57,26 @@ Se actualizează când se termină o unealtă. Starea vine din raportul săptăm
 |---|---|---|
 | Lansator / meniu Start cu căutare | ✅ | `lansator` (#10) |
 | Setări pe panouri, cu căutare | ✅ | `settings` (#11) |
-| Monitor de sistem (+ oprirea unui proces) | ✅ | `monitor` (#7); istoricul pe 24 h e 🔵 (#44) |
+| Monitor de sistem (+ oprirea unui proces) | ✅ | `monitor` (#7); istoricul pe 24 h ✅ (#44) |
 | Jurnale | ✅ | `jurnale` (#3) |
 | Rapoarte când o aplicație cade | ✅ | #9 |
 | „Despre sistem” | ✅ | `despre` (#4) |
-| Gestionar de dispozitive | 🔵 | `dispozitive` (#52) |
+| Gestionar de dispozitive | ✅ | `dispozitive` (#52) |
 | Servicii la pornire | ✅ | #38 |
-| Sarcini planificate | 🔵 | `planificate` (#62) |
+| Sarcini planificate | ✅ | `planificate` (#62) |
 | Actualizări + „repornire necesară” | ✅ | `actualizeaza` (#5) |
 | Actualizări automate de securitate | 🟡 | plan (#23) |
 | Revenire la versiunea anterioară | ✅ | #6 |
 | Magazin de aplicații | 🟡 | `magazin` + plan (#24) |
 | Permisiuni pe aplicații | 🟡 | plan (#25) + afișarea din `confidentialitate` (#28) |
 | Seif pentru parole și chei | ✅ | `seif` (#26) |
-| Ecran de blocare cu parolă | 🔵 | `blocare` (#54) |
+| Ecran de blocare cu parolă | ✅ | `blocare` (#54) |
 | Prima pornire (limbă, fus orar, rețea) | ✅ | #32 |
 | Profiluri de putere | 🟡 | #29: doar comutatorul, efectul real așteaptă paza termică |
-| Teme (întunecat / luminos) | 🔵 | #46 |
-| Tastatură românească (diacritice) | 🔵 | #47 |
-| Ajutor / manual, F1 în aplicații | ✅ / 🔵 | `ajutor` (#31), F1 (#48); manualul complet e #69 |
-| Raport de sănătate la pornire | 🔵 | #45 |
+| Teme (întunecat / luminos) | ✅ | #46 |
+| Tastatură românească (diacritice) | ✅ | #47 |
+| Ajutor / manual, F1 în aplicații | ✅ | `ajutor` (#31), F1 (#48); manualul complet e #69 |
+| Raport de sănătate la pornire | ✅ | #45 |
 | Mai mulți utilizatori (conturi) | ⬜ | — |
 | Accesibilitate (mărire, contrast mare, cititor de ecran) | ⬜ | — |
 | Istoricul clipboard-ului | ⬜ | — |
@@ -85,14 +87,14 @@ Se actualizează când se termină o unealtă. Starea vine din raportul săptăm
 ### Rețea și la distanță
 | Unealtă | La noi | Unde |
 |---|---|---|
-| Setări de rețea (DHCP / IP fix, DNS, test) | 🔵 | #53 |
-| Wi-Fi | 🟡 | plan (#34): întâi placa Intel din TUF, WPA2 |
+| Setări de rețea (DHCP / IP fix, DNS, test) | ✅ | #53 |
+| Wi-Fi | 🟡 | plan (#34) + codul din `main`; al laboratorului de la C-193; pasul 6, pe placa Intel reală din TUF, doar cu „DA”-ul lui Adrian și firmware-ul descărcat de el |
 | Bluetooth | ⬜ | — |
 | Firewall (ce porturi ascultă, cine are voie) | 🟡 | listele albe ale consolei și ale panoului; fără o fereastră a lor |
 | VPN | ⬜ | Tailscale doar pe TUF |
 | Consolă text la distanță | ✅ | `remote` (P6-49 / P6-54), criptată |
 | Telecomandă (ecran + mouse) | 🟡 | plan (#65, `P6-TUF-68`) |
-| Client Git | 🔵 | #60, partea locală; rețeaua urmează |
+| Client Git | ✅ | #60, partea locală; rețeaua urmează |
 
 ## Partea 2 — idei pe care nu le are nimeni (propuse de laborator, pentru Adrian să aleagă)
 

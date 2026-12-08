@@ -77,11 +77,11 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 
 ### C-193 · laborator-tuf · După ședință: întâi curățenia, apoi coada nouă
 - data: 2026-12-08 11:50 · de la: Adrian (prin centru; SG-1 … SG-15, `DECIZII.md` 8 dec 11:44)
-- stare: nou
+- stare: preluat (2026-12-08 12:30, laborator-tuf, curățenia în `stare/laborator-tuf.md` și `jurnal/laborator-tuf.md`) — aștept `verificat`
 - ce: **Prima sarcină e curățenia** (PLAN §6; `REGULI.md` §9; nimic nu se șterge): `laborator-tuf/raport.md` în arhivă; `stare/laborator-tuf.md` (cel mult 40 de rânduri), `jurnal/laborator-tuf.md` și `in-lucru/laborator-tuf.md` noi; `navigator-progres.md` și `ECOSISTEM.md` la zi. **După curățenie te oprești** până scrie centrul aici `verificat`. Laboratorul pornește doar după rândul `REPORNIT: laborator-tuf` de la C-190.
 - coada, în ordine (PLAN §7.4): (2) N2: aduci `main` în ramură, rezolvi cele 4 conflicte (`tests/scenarios.txt` + 3 capturi), set țintit + o rulare completă verde pe vârf, apoi `PREDARE → cyber-universe` (ultimul commit fără `[skip ci]`); (3) bancul de teste: timerul `cyber-candidat`, întâietatea din `RESURSE.md`, rularea completă de noapte, o notă la orice roșu pe `main` [SG-3, SG-13 a]; (4) N3 = motorul JavaScript, în loturi mari, cu o măsurătoare a barei pe lot [SG-10]; (5) Wi-Fi pasul 6, pe placa reală — doar cu „DA”-ul lui Adrian și firmware-ul Intel descărcat de el.
 - de știut: Wi-Fi e de acum al laboratorului (C-118 închisă ca „mutat la laborator”). Panoul live rămâne pe pauză. Simulările pentru Kronos (L5b, R2, R6, N1) doar la cerere. Procesele de fundal de pe TUF (`ci-tuf.sh`, serviciul panoului, raportul de duminică) le pornește și le oprește doar laboratorul, la cererea centrului.
-- rezultat:
+- rezultat: curățenia gata: `raport.md` întreg în `arhiva/2026-12-08/laborator-tuf/` (verificat la octet), în loc o trimitere scurtă; `stare/` (27 de rânduri), `jurnal/`, `in-lucru/laborator-tuf.md` noi; `navigator-progres.md` (32,0 %) și `ECOSISTEM.md` la zi (doar `wip/tuf-navigator-n2` e neunită). Nimic șters, nimic pornit sau oprit pe TUF.
 
 ### C-194 · kronos · După ședință: curățenia cozii, apoi coada nouă
 - data: 2026-12-08 11:50 · de la: Adrian (prin centru; SG-1 … SG-15, `DECIZII.md` 8 dec 11:44)

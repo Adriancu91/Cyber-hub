@@ -1,17 +1,17 @@
 # #98 — Bara de progres a navigatorului (măsurată, nu estimată)
 
-Arată cât de aproape e navigatorul nostru de un navigator complet de azi. Măsurătoarea se face pe `wip/tuf-navigator-n1`,
-care conține tot din `wip/tuf-navigator-v2`. Cifra vine **doar din teste trecute**. Se calculează cu
+Arată cât de aproape e navigatorul nostru de un navigator complet de azi. Măsurătoarea se face pe `wip/tuf-navigator-n2`
+(N1 și V2 sunt deja în `main`). Cifra vine **doar din teste trecute**. Se calculează cu
 `python3 tools/navigator-progres.py <copie WPT>`, din repo-ul OS.
 
-## Ultima măsurătoare (7 dec 2026)
+## Ultima măsurătoare (8 dec 2026, lotul 131, commit `c74f3495`)
 
-Navigator: [█████░░░░░░░░░░░░░░░] 23,9 %
+Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
 
 | Grupă | Pondere | Procent | Sursa cifrei |
 |---|---|---|---|
 | HTML (parserul) | 8 | 100,0 % | html5lib: tokenizator 7027 / 7032, arbore 3549 / 3549 = 10576 / 10581 |
-| CSS: așezare, flex / grid, animații | 22 | 19,1 % | WPT: așezare (CSS 2 și modulele de bază) 3279 / 14870 (pondere 60); flex / grid 731 / 4025 (pondere 25); animații, tranziții, transformări 106 / 1214 (pondere 15) |
+| CSS: așezare, flex / grid, animații | 22 | 55,6 % | WPT: așezare (CSS 2 și modulele de bază) 9055 / 14870 (pondere 60); flex / grid 2020 / 4025 (pondere 25); animații, tranziții, transformări 528 / 1214 (pondere 15) |
 | JavaScript (ECMAScript) | 22 | 0,0 % | test262 nerulat: nu există încă motor JavaScript (treapta N3) |
 | DOM / API-uri web: fetch, stocare, cookie-uri, WebSocket, workers | 12 | 0,1 % | WPT dom, fetch, webstorage, websockets, workers, cookies: 1 / 1897 (aproape toate cer JavaScript) |
 | Media: imagini, audio, video | 6 | 53,3 % | listă de funcții: 8 / 15 cu test automat |
@@ -22,6 +22,8 @@ Navigator: [█████░░░░░░░░░░░░░░░] 23,9 %
 | Accesibilitate, extensii / adblock, unelte de dezvoltator | 3 | 0,0 % | listă de funcții: 0 / 4 cu test automat |
 
 WPT la commit-ul 77889c948cfa; testele care cer JavaScript, SVG, canvas, iframe contează ca picate.
+
+Mersul barei: 7 dec 23,9 % → 8 dec 32,0 %. Tot câștigul e la CSS (19,1 % → 55,6 %): WPT așezare 3279 → 9055, flex / grid 731 → 2020, animații 106 → 528. Loturile 93–131 sunt în `docs/plans/P6-TUF-93.md` din repo-ul OS.
 
 ## Regulile (fixate o dată, 7 dec 2026)
 - **Grupele și ponderile** (total 100): HTML (parserul) 8, CSS: așezare, flex / grid, animații 22, JavaScript (ECMAScript) 22, DOM / API-uri web: fetch, stocare, cookie-uri, WebSocket, workers 12, Media: imagini, audio, video 6, SVG / canvas 6, Rețea / TLS / HTTP 7, Securitate: izolare, same-origin, CSP 8, Interfață: file, istoric, descărcări, căutare, zoom, imprimare 6, Accesibilitate, extensii / adblock, unelte de dezvoltator 3.
