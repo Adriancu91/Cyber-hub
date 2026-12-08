@@ -1,1 +1,1 @@
-ocupat · început 2026-12-08 18:36 · sarcina: C-195 (paznicul: SMI_EN citit, proba refuzată dacă TCO_EN nu se poate opri, proba din lista automată, permite-disc de unică folosință, ceasul plăcii pe ora locală) · estimat gata: 20:45
+liber · terminat 2026-12-08 19:05 · următorul pas: C191-3 banda rapidă (cand- primit ca os-, candidat.sh nu șterge un candidat cu probă în așteptare, rândul scurt); proba paznicului C-195 pe placă cu „da”-ul lui Adrian
