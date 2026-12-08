@@ -661,3 +661,4 @@
 - 2026-12-08 02:45 · sesiunea 01:40: CI 629 (F7) încă în coadă pe GitHub; PREDAREA Cyber-GPU 439 (F7 + adunare-2) legată → P6-406 pe wip/P6-406, scenariu nou de SIMULARE trece; nimic nou pentru placă.
 - 2026-12-08 03:50 · sesiunea 02:40: CI 629 verde → os-629 GATA DE TEST F7 (3 rânduri); PREDAREA Cyber-GPU 440 (beeb8d5) legată → P6-407 (F7 pe program în raport); P6-406 + P6-407 în main → CI 630.
 - 2026-12-08 06:35 · sesiunea 04:11: CI 630 verde → os-630 GATA DE TEST (nimic nou pentru placă; rândul F7 dă și timpul pe program); PREDAREA Cyber-GPU 441 (a7e9f53, profilul F7 pe nume) legată → P6-408 în main → CI 631; nimic nou pentru placă.
+- 2026-12-08 07:20 · trecerea 07:10: CI 631 încă în coadă (niciun roșu) → os-631 la verde; nicio PREDARE / comandă nouă; nimic nou pentru placă.
