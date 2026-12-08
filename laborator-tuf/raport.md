@@ -1,8 +1,17 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 02:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 02:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 60: imagini întinse în grid
+## Acum — N2, lotul 61: goluri și margini procentuale în grid
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
+
+- Golurile procentuale dintre rândurile unui grid se calculează după înălțimea finală (și după min-height).
+- Marginile procentuale ale unui element din grid se iau din lățimea celulei lui.
+- Pistele care nu au loc rămân la început cu space-around / space-evenly.
+- +12 teste (flex / grid 1812 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 60: imagini întinse în grid
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
 
