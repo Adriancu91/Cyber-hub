@@ -174,3 +174,4 @@ mai pierdeți timp; văd că de multe ori placa stă degeaba”. Înlocuiește f
 - 7 dec 23:01 · os-624: F1 +1,63 ms (pierde, cifre identice); D1 în lucru.
 - 8 dec 00:20 · os-624: F1 +1,63 ms, D1 +0,52 ms — ambele pierd.
 - 8 dec 07:20 · os-630: martor / F7 (FlashAttention) / martor pornit.
+- 8 dec 08:12 · os-630: F7 63,91 ms (−9,1 %), 48.069 simb/s la lot 6 — record provizoriu, așteaptă verdictul pe normă.

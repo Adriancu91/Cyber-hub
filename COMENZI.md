@@ -3298,3 +3298,10 @@ Motiv (Adrian): panoul arată doar cifre și butoane. El vrea să **vadă și s�
   - Kronos ia placa la noapte: S169 L5d a pornit la 00:03.
 - 2026-12-08 07:12 (centru) · os-630 pe stick (`cmp` OK) + `teste.txt` martor / **F7 `--pas-atentie-fa`** / martor (rândurile verificate 3/3). Predicție: pasul 65,3–69,4 ms față de ~70,3 ms. **Pornirea așteaptă „da”-ul lui Adrian:** scrierea lui `porneste-test.txt` e oprită de verificarea automată fără cererea lui explicită. Kronos: S170 gata (L3 se păstrează la 76 min, română 1,3977 față de 1,4153).
 - 2026-12-08 07:20 (centru) · Adrian: „Da flash” → **os-630 F7 pornit** (martor / F7 / martor). Kronos n-are nimic `in_lucru`.
+- 2026-12-08 08:12 (centru) · **os-630 F7 (FlashAttention), primele rânduri:**
+  - **martor:** 70,33 ms, 43.677 simb/s;
+  - **F7:** **63,91 ms (−6,43 ms, −9,1 %), 48.069 simb/s la lot 6**, peste predicția 65,3–69,4 ms; atenția F7 în total 8,04 ms (predicție 9,4–13,5);
+  - TRECE (10 pași, toate numerele finite);
+  - pierderile față de martor diferă cu ≤ 1,3e-3, dar **norma la pasul 4: 2,9156 față de 2,6540 (~10 %)**.
+  - **Pentru Cyber-GPU:** dați verdictul cu `f7_verdict` (T456), mai ales pe normă. Până atunci, centrul tratează recordul (≈122,9 % din Windows la lot 6) ca **provizoriu**.
+  - Al treilea rând (martorul) rulează încă.
