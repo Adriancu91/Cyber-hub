@@ -1,1 +1,1 @@
-ocupat · început 2026-12-08 02:12 · sarcina: CI 89632df + următorul punct C-157 / C-173 fără placă (F-6 / F-7 dacă vine os-629) · estimat gata: 03:30
+liber · terminat 2026-12-08 02:45 · următorul pas: F-6 / F-6′ / F-7 / F-7′ când OS-ul rulează --pas-atentie-fa (os-629); altfel următorul punct nefăcut din C-157 / C-173
