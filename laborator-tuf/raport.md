@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 08:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 08:14 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 113: înălțimea în procente a unui float
+## Acum — N2, lotul 114: float poziționat în ordinea z
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- Un float cu `position` și `z-index` se desenează acum la nivelul lui `z-index` și când stă între liniile unui bloc.
+- WPT flex / grid 2011 / 4025 (+2), așezare 9018 / 14870 (+1). Test de desen nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 113: înălțimea în procente a unui float
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
