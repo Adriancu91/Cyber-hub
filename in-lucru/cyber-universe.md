@@ -1,1 +1,1 @@
-liber · terminat 2026-12-08 02:38 · următorul pas: CI 629 verde → os-629 GATA DE TEST F7 (rândurile în STATE.md); apoi unește wip/P6-406 (F7 + adunare-2) în main → CI 630
+ocupat · început 2026-12-08 02:40 · sarcina: verific CI 629 / os-629 GATA DE TEST, apoi unesc wip/P6-406 în main · estimat gata: 04:10
