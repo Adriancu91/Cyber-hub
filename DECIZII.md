@@ -64,3 +64,5 @@ Adus la zi: 8 dec 2026, după ședința C-190. Data din paranteză e decizia de 
   - **SG-13 — da.** Drepturi: (a) tokenul de pe TUF poate publica un prerelease `cand-NNNx`; (b) un tag stabil nou pe `cyber-gpu`. Îl ghidează centrul. Înlocuiește: nimic.
   - **SG-14 — da.** Centrul vechi și-a scris predarea și se închide; centrul nou lucrează din `sedinta/2026-12-08/CENTRU-PORNIRE.md`. Înlocuiește: nimic.
   - **SG-15 — da** („Da, repornește-l doar pentru veghe”). Supraveghetorul Kronos rămâne pornit în pauză doar ca să vegheze S171 la noapte: nu aprobă nimic nou, nu face curățenie. Înlocuiește: nimic (excepție la pauza C-190).
+- 2026-12-08 12:02 · Adrian: „Da” la repornirea Cyber Universe OS — textul nou al sarcinii programate, orarul la 2 ore (:35); prima sesiune face doar curățenia din C-191 și se oprește până la `verificat`. Înlocuiește: nimic (C-190: repornire proiect cu proiect; sarcina „a doua pornire pe oră (:10)” rămâne oprită, SG-4).
+- 2026-12-08 12:02 · Adrian, despre vizita la workstation (SG-9): „Vin diseară pe la ora 18:00-19:00”. Înlocuiește: nimic.
