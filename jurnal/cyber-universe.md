@@ -658,3 +658,4 @@
 - 2026-12-07 22:12 · sesiunea 22:11: trecere scurtă — CI 627 încă rulează (niciun roșu), nimic nou de legat.
 - 2026-12-07 22:55 · sesiunea 22:40: CI 627 încă rulează (niciun roșu); martorul os-624 cu diagnosticul procesorului: 43 699 simb/s, procesorul nu frânează pasul → P6-397 așteaptă rândul adunare-2.
 - 2026-12-08 01:35 · sesiunea 23:10: CI 628 verde → os-628 GATA DE TEST (nimic nou pentru placă); PREDAREA Cyber-GPU 436 (FlashAttention F7, `--pas-atentie-fa`) legată → P6-405 în main, scenariu nou de SIMULARE trece (ACELEAȘI NUMERE pe 8 biți); CI 629 → os-629 = GATA DE TEST F7.
+- 2026-12-08 02:45 · sesiunea 01:40: CI 629 (F7) încă în coadă pe GitHub; PREDAREA Cyber-GPU 439 (F7 + adunare-2) legată → P6-406 pe wip/P6-406, scenariu nou de SIMULARE trece; nimic nou pentru placă.
