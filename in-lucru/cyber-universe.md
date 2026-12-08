@@ -1,1 +1,1 @@
-ocupat · început 2026-12-08 14:40 · sarcina: C191-2 (P6-409) --pasi-513 N + rândurile pachetului F7 · estimat gata: 16:40
+liber · terminat 2026-12-08 15:49 · următorul pas: C191-2b proba de cauză F7 (normele pe 75 de grupuri, nota C-192_F7_pachet)
