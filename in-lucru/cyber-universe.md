@@ -1,1 +1,1 @@
-liber · terminat 2026-12-08 19:05 · următorul pas: C191-3 banda rapidă (cand- primit ca os-, candidat.sh nu șterge un candidat cu probă în așteptare, rândul scurt); proba paznicului C-195 pe placă cu „da”-ul lui Adrian
+ocupat · început 2026-12-08 20:36 · sarcina: C191-3 banda rapidă (cand- primit ca os-, candidat.sh nu șterge un candidat cu probă în așteptare, rândul scurt de probă) · estimat gata: 22:45
