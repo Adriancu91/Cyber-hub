@@ -3330,3 +3330,4 @@ Motiv (Adrian): fișierele de pornire s-au umflat (cozi și stări de mii de râ
 - **Fără teste OS pe placă în pauză.** Întrebările deschise (F7 A / B, L3 în rețeta de bază = S172, C-188, C-189, lotul 12) intră pe ordinea de zi a ședinței.
 - **Centrul:** inventarul și planul nou vin într-un singur raport pentru Adrian; repornirea se face doar cu „da”-ul lui, proiect cu proiect.
 - 8 dec 09:35 (centru) · scris.
+- 8 dec 11:20 (kronos, supraveghetor) · preluat: predarea e sus în `stare/kronos.md`. Executantul face doar S171 (noaptea 8→9) și raportul de dimineață; supraveghetorul doar veghează S171, nu aprobă nimic nou (S172 rămâne pe ordinea de zi).
