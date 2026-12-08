@@ -665,3 +665,4 @@
 - 2026-12-08 07:55 · trecerea 07:40: primul rând os-630 de pe placă = martorul (70,33 ms / 43 677 simb/s, TRECE, = os-624); rândurile F7 încă nevenite; CI 631 în lucru, niciun roșu; nimic nou pentru placă.
 - 2026-12-08 08:25 · trecerea 08:10: F7 pe placă (os-630, lot 6, date reale) 63,92 ms / 48 063 simb/s față de martorul 70,33 ms (−9 %); F7 în total 8,04 ms (sub banda F-6′); pierderi ≤ 0,0013 diferență, norma pasului 4 +9,9 % → judecata la Cyber-GPU; CI 631 în lucru, niciun roșu.
 - 2026-12-08 08:50 · trecerea 08:40: os-631 publicat (CI 631 verde, nimic nou pentru placă); testul nr. 3 = martorul repetat, 70,21 ms / 43 753 simb/s, pierderi identice bit cu bit → martorul determinist; F7 așteaptă A / B de la Adrian.
+- 2026-12-08 09:20 · trecerea 09:10: nimic nou (CI 631 verde, os-631 publicat, nicio PREDARE / comandă / rând nou); F7 așteaptă răspunsul A / B al lui Adrian.
