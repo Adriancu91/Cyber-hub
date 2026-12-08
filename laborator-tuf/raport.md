@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 07:18 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 07:23 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 101: baza flex sigură
+## Acum — N2, lotul 102: coloana flex cu max-height
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- O coloană flex fără înălțime dată, al cărei conținut trece de `max-height`, își micșorează elementele până încap (și invers, le mărește până la `min-height`); copiii lor cu înălțimi în procente rămân `auto`.
+- +6 teste flex / grid (1971 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 101: baza flex sigură
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
