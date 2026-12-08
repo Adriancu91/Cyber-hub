@@ -1,6 +1,6 @@
 # Centrul de comandă — fișierul de pornire al chatului NOU
 
-**Statut:** PROPUNERE (8 dec 2026, forma a doua), scrisă la cererea lui Adrian. Devine fișierul tău de lucru după „da”-ul lui la SG-14 (`PLAN.md` §1).
+**Statut:** ÎN VIGOARE de la 8 dec 2026, 11:44 („da” la SG-14; răspunsurile în §3). Scrisă ca propunere (forma a doua) la cererea lui Adrian.
 Citește în ordinea asta și nimic altceva la început: (1) acest fișier; (2) `PLAN.md`; (3) `RAPORT.md`; (4) `ciorne/` (cele trei texte); (5) `PREDARE-CENTRU-VECHI.md`, dacă există; (6) `REGULI.md`, `RESURSE.md` și `placa/GHID_OPUS.md` de azi; (7) din `DECIZII.md`, tot ce e scris după 1 dec. Fișierele mari (`COMENZI.md`, stările, jurnalele) le deschizi doar când cauți ceva anume.
 
 ## 1. Cine ești și ce ai voie
@@ -21,7 +21,22 @@ Citește în ordinea asta și nimic altceva la început: (1) acest fișier; (2) 
 ## 3. Răspunsurile lui Adrian (le completezi aici, apoi le treci în `DECIZII.md`)
 | Decizia | Răspuns | Data, ora |
 |---|---|---|
-| SG-1 … SG-15 (textul lor: `PLAN.md` §1) | _de completat, pe fiecare număr_ | |
+| SG-1 (pachetul F7) | **da** | 8 dec 11:44 |
+| SG-2 (pachetul de probă) | **da** | 8 dec 11:44 |
+| SG-3 (candidatul rapid de pe TUF) | **da** | 8 dec 11:44 |
+| SG-4 (orarul: OS la 2 ore, Cyber-GPU la 3 ore) | **da** | 8 dec 11:44 |
+| SG-5 (placa: ziua OS / driver, noaptea Kronos) | **da** | 8 dec 11:44 |
+| SG-6 (memoria plăcii la Kronos) | **(a)** — rămâne oprirea la 7.000 MB | 8 dec 11:44 |
+| SG-7 (S172, L3 în rețeta de bază) | **încă nu** — întâi a doua sămânță la bugetul lung | 8 dec 11:44 |
+| SG-8 (după F7: antrenarea lungă în OS înaintea uneltelor) | **da** | 8 dec 11:44 |
+| SG-9 (vizita la workstation) | **da** — ziua și ora încă nespuse | 8 dec 11:44 |
+| SG-10 (N2 se unește, apoi N3 = motorul JavaScript) | **da** la N2 / N3; Wi-Fi pe placa reală rămâne cu „DA” separat | 8 dec 11:44 |
+| SG-11 (curățenia și organizarea) | **da** | 8 dec 11:44 |
+| SG-12 (cele vechi, fără răspuns) | **cum scrie în plan** | 8 dec 11:44 |
+| SG-13 (drepturile: prerelease de pe TUF; tag nou la Cyber-GPU) | **da** | 8 dec 11:44 |
+| SG-14 (centrul vechi se închide; pornește chatul nou) | **da** | 8 dec 11:44 |
+| SG-15 (supraveghetorul Kronos doar pentru veghea S171) | **da** — „Da, repornește-l doar pentru veghe” | 8 dec 11:44 |
+Cuvintele lui Adrian în chat: 11:41 „Majoritatea cum recomanzi”; la întrebarea centrului „la care numere vrei altceva?”, 11:44: „Niciuna: toate 15 cum e recomandat”. Trecute pe numere în `DECIZII.md`.
 Până la răspuns, nimic din plan nu e în vigoare. Un „da la tot” se scrie tot pe numere. La „nu” scoți rândurile marcate cu acel [SG-n] din `ciorne/` și din `SARCINI-PROGRAMATE.md`.
 
 ## 4. Primele tale acțiuni, în ordine (nu sări pași)
