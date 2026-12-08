@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 07:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 07:44 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 106: `flex-basis: fit-content(…)` și `stretch(…)`
+## Acum — N2, lotul 107: element bloc întins, copii cu procente
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- Într-un rând flex, un element obișnuit (bloc) întins pe înălțimea rândului se așază din nou la acea înălțime dacă are copii cu înălțimi în procente.
+- +6 teste flex / grid (1988 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 106: `flex-basis: fit-content(…)` și `stretch(…)`
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
