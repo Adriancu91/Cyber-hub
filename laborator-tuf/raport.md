@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 09:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 09:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 128: `stretch` absolut de la poziția statică
+## Acum — N2, lotul 129: tabel cu `max-height`, alinierea `th`
+
+Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
+
+- Un tabel nu mai e tăiat sub rândurile lui de `max-height`; celulele `th` se centrează doar dacă nu moștenesc altă aliniere.
+- WPT așezare 9050 / 14870 (+4). Două teste unitare noi; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 128: `stretch` absolut de la poziția statică
 
 Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
 
