@@ -1,1 +1,1 @@
-ocupat · început 2026-12-08 06:41 · sarcina: CI 631 → Release os-631 + PREDARE nouă dacă e · estimat gata: 07:30
+liber · terminat 2026-12-08 06:41 · următorul pas: CI 631 verde → os-631 GATA DE TEST (nimic nou pentru placă; profilul F7 pe nume); apoi rezultatele os-629/630 F7

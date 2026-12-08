@@ -2160,6 +2160,7 @@ Format:
   10. **Examenul lui Kronos în OS (unealta 7)** și, când Cyber-GPU are ce lega, **motorul de antrenare** (treapta 3) — doar pregătire, QEMU / SIMULARE; pe placă doar cu o comandă nouă.
 - ce rămâne cu „da” separat al lui Adrian: lanțul pe placă (P7), circuitele speciale pe placă (P8), orice scriere pe discurile workstation-ului, schimbarea ordinii din BIOS (o face el).
 - stare: în lucru (coadă permanentă)
+- rezultat: 2026-12-08 06:41 — trecere scurtă: CI 631 (profilul F7 pe nume) încă în coada GitHub, niciun roșu → os-631 la verde (nimic nou pentru placă); nicio PREDARE / comandă nouă.
 - rezultat: 2026-12-07 22:12 — trecere scurtă: CI 627 rulează (niciun roșu) → os-627 la verde; nicio PREDARE / comandă nouă.
 - rezultat: 2026-12-07 22:00 — nicio PREDARE / comandă nouă; C-189 pasul 5 = **P6-404** (`telecomanda <minute>` în listă: OS-ul rămâne pornit cu ecranul la distanță) în `main` → CI 627 → `os-627` (cu Wikipedia + Wi-Fi W1–W2; nimic nou pentru placă).
 - rezultat: 2026-12-07 19:45 — CI 625 (telecomanda) încă rulează, niciun roșu → os-625 la verde (nimic nou pentru placă); nicio PREDARE / comandă nouă; uniri TUF P6-402 + P6-403 pregătite pe ramuri (C-181 b).
