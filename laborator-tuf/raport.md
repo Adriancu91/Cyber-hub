@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 06:23 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 06:26 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 91: butoane cu mărimea ca în browsere
+## Acum — N2, lotul 92: bifele de formular
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Căsuțele de bifat și butoanele radio au acum mărimea și marginile din browsere (13 × 13 px), iar o mărime cerută de pagină le include chenarul.
+- +2 teste (flex / grid 1936 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 91: butoane cu mărimea ca în browsere
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
