@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 04:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 04:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 70: înălțimi min-content neîntinse
+## Acum — N2, lotul 71: coloane de grid măsurate prin raport
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
+
+- Un grid își lărgește corect coloana după un element cu înălțime în procente și raport (aspect-ratio, imagine, canvas) pus în rânduri fixe.
+- +6 teste (flex / grid 1847 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 70: înălțimi min-content neîntinse
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
 
