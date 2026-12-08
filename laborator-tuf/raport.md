@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 09:12 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 09:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 127: element înlocuit întins lângă un float
+## Acum — N2, lotul 128: `stretch` absolut de la poziția statică
+
+Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
+
+- Un element absolut întins pornește acum de la locul lui firesc (poziția statică) când n-are `left` / `top`; imaginile și canvas-urile pot avea și `height: stretch`.
+- WPT așezare 9046 / 14870 (+6). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 127: element înlocuit întins lângă un float
 
 Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
 
