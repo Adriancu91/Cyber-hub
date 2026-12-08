@@ -2,12 +2,12 @@
  "sarcina": "S171",
  "rulare": "S171_A_t152",
  "stare": "ANTRENARE",
- "minut": 99.0,
+ "minut": 100.0,
  "minute_total": 152.0,
- "pas": 40737,
- "pierdere": 2.094,
+ "pas": 40922,
+ "pierdere": 2.0567,
  "memorie_mb": 6090,
- "temperatura_c": 63,
+ "temperatura_c": 64,
  "sfarsit_estimat": "22:11",
- "actualizat": "2026-12-08 21:18:44"
+ "actualizat": "2026-12-08 21:19:47"
 }
