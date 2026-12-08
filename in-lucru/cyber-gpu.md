@@ -1,1 +1,1 @@
-liber · terminat 2026-12-08 08:17 · următorul pas: F-7 / F-7′ (judge_f7) când vine rândul lot 12; răspunsul lui Adrian A/B la F7 (§27)
+ocupat · început 2026-12-08 09:15 · sarcina: C-173 F §28 — de ce norma pasului 4 se mută ~10 % la F7 (pe hârtie, din cifrele plăcii) · estimat gata: 10:10
