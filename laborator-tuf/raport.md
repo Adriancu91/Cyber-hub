@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 07:52 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 07:57 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 109: rândurile grilei și min-height / max-height
+## Acum — N2, lotul 110: fișierele XHTML ca XML
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- Paginile `.xht` / `.xhtml` se citesc acum ca XML: elementele rămân exact unde sunt scrise (de pildă o celulă de tabel direct într-un `div`), fără reparațiile pe care le face HTML.
+- +5 teste (așezare 9011 / 14870, flex / grid 1996 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 109: rândurile grilei și min-height / max-height
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
