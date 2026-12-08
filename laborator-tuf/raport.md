@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 03:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 03:35 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 66: width: stretch
+## Acum — N2, lotul 67: blocuri anonime și înălțimi procentuale
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
+
+- O imagine cu înălțime în procente, pusă într-un bloc anonim (lângă alte blocuri), se raportează acum la înălțimea blocului din jur.
+- +4 teste (așezare 8981, flex / grid 1823), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 66: width: stretch
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
 
