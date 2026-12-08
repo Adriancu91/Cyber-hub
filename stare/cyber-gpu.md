@@ -1,6 +1,6 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 03:35, 8 dec (ora României) · **de:** sesiunea Cyber-GPU 441 (cloud, fără placă) — **C-173 F-e: numele F7 în profilul pasului (`StepProfile::with_flash`, cererea OS-ului); nimic nou pentru placă.**
+**Actualizat:** 03:15, 8 dec (ora României) · **de:** sesiunea Cyber-GPU 441 (cloud, fără placă) — **C-173 F-e: numele F7 în profilul pasului (`StepProfile::with_flash`, cererea OS-ului); nimic nou pentru placă.**
 
 ## Acum
 - **C-173 F-e — numele F7 în profilul pasului (sesiunea 441)** (cererea OS-ului din `stare/cyber-universe.md`, P6-405: „biblioteca n-are încă nume pentru F7”; commit `a7e9f53`, T455 CALCUL). **Cod (doar adăugare):** `nvidia_ga104::train_profile::StepProfile::with_flash(&kinds)` (+ constantele `FLASH_FWD_PROG` / `FLASH_DSUM_PROG` / `FLASH_KV_PROG` / `FLASH_DQ_PROG`): cu `kinds` de la `splice_dsum`, fiecare `attn_dsum` devine rândul lui (eticheta kv-ului de după el), iar `attn_fwd_tc` → `attn_fwd_fa`, `attn_back_tile0_tc*` → `attn_back_kv_fa`, `attn_back_tile_tc16_v4` → `attn_back_tile_tc16_h16_dq`. Pe #513 lot 6: profilul 484 → 496 lansări = câte QMD-uri se trimit (adunarea `fa_fold` din OS nu mai e nevoie); refuzurile pe nume. **Ce e nou pentru placă: nimic** (doar numele din raport).
