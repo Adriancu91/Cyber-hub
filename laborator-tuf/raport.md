@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 04:34 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 04:47 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 72: coloanele de grid recalculate după rânduri
+## Acum — N2, lotul 73: elemente de grid întinse
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
+
+- Un element din grid întins pe rândul lui dă copiilor o înălțime definită (procentele lor se calculează din ea), și în grid-lanes.
+- O imagine din grid cu max-height în procente își măsoară corect coloana.
+- +4 teste (flex / grid 1856 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 72: coloanele de grid recalculate după rânduri
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
 
