@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 08:49 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 08:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 123: `fit-content(L)` fără margini și padding
+## Acum — N2, lotul 124: `height: stretch` pentru blocuri
+
+Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
+
+- `height: stretch` e acum înțeles: un bloc umple înălțimea părintelui, cu regula nouă pentru marginile care s-ar strânge prin părinte.
+- WPT așezare 9032 / 14870 (+3). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 123: `fit-content(L)` fără margini și padding
 
 Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
 
