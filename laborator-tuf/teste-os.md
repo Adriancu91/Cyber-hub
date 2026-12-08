@@ -4,6 +4,7 @@ Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârfu
 
 | Când | Ramura | Commit | Rezultat | Ce a picat | Durata |
 |---|---|---|---|---|---|
+| 08.12 16:29 | `wip/P6-405` | `3717db6` | **roșu** (354 trecute) | inregistrare usb-disk-hs  | 1 h 52 min |
 | 08.12 16:28 | `wip/tuf-navigator-n2` | `55965b7` | **roșu** (0 trecute) | constructia stick-ului a picat (s1/build-*.log) | 0 h 1 min |
 | 08.12 16:27 | `main` | `34d9cbe` | **roșu** (0 trecute) | constructia stick-ului a picat (s1/build-*.log) | 0 h 0 min |
 | 08.12 14:37 | `wip/P6-406` | `af04985` | **verde** (357 scenarii) | — | 1 h 50 min |
