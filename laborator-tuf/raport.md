@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 05:52 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 05:57 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 86: tabelele în flex nu se mai strâng
+## Acum — N2, lotul 87: coloane flex care se rup pe mai multe linii
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Un container flex pe coloană, cu înălțime fixă, care își împarte elementele pe mai multe coloane, își calculează corect lățimea (nu se mai suprapun coloanele peste ce urmează).
+- +6 teste, 1 pierdut (`balance-002`: trecea din întâmplare, referința lui era la fel de greșită; acum referința e corectă). flex / grid 1926 / 4025; QEMU 5/5.
+
+## Gata — N2, lotul 86: tabelele în flex nu se mai strâng
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
