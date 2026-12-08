@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 08:37 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 08:41 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 120: `min/max-height` la elemente absolute
+## Acum — N2, lotul 121: rădăcina care plutește
+
+Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
+
+- Un `html` cu `float` se strânge acum la lățimea conținutului și plutește la stânga / dreapta paginii.
+- WPT așezare 9024 / 14870 (+1). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 120: `min/max-height` la elemente absolute
 
 Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
 
