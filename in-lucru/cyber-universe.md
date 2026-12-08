@@ -1,1 +1,1 @@
-ocupat · început 2026-12-08 02:40 · sarcina: verific CI 629 / os-629 GATA DE TEST, apoi unesc wip/P6-406 în main · estimat gata: 04:10
+liber · terminat 2026-12-08 03:50 · următorul pas: CI 630 verde → os-630 GATA DE TEST (nimic nou pentru placă; rândul F7 dă timpul pe program); apoi rezultatele os-629 F7
