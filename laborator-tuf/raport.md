@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 08:14 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 08:18 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 114: float poziționat în ordinea z
+## Acum — N2, lotul 115: `justify-self: left / right` într-o grilă rtl
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- Elementele absolute dintr-o grilă de la dreapta la stânga respectă acum `left` / `right` ca margini fizice.
+- WPT flex / grid 2015 / 4025 (+4). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 114: float poziționat în ordinea z
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
