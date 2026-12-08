@@ -11,3 +11,28 @@
 
 Nu apar erori sau avertismente.
 
+2026-12-08 07:35 tura 6
+**Acum ruleaza** lista automata, testul 1 din 3: verificarea placii video (viteza, antrenare, atentie, pasi etc.). Raportul se scrie in `raport-20261208-0724.txt`. Nu sunt alte lucrari in asteptare.
+
+**Calculatorul** e pornit de aproximativ 11 minute. Memoria e aproape toata libera (circa 127 GB liberi, aproximativ 1 GB folosit).
+
+**Reteaua** merge: legatura e activa la 100 Mb/s, cu 577 de pachete trimise si 869 primite.
+
+**De urmarit:** testul nu a scris inca niciun rand in jurnal, asa ca nu exista cifre de pasi, viteza, pierderi sau temperatura. Zona interna de lucru (heap) e plina in proportie de aproximativ 97% (634028 din 652956 KiB). Nu apare nicio eroare.
+
+2026-12-08 07:46 tura 11
+**Acum:** lista automata e la pasul 2 din 3, testul lung al placii video (raport in /usb/auto/raport-20261208-0724.txt). Calculatorul e pornit de aproximativ 21,5 minute.
+
+**Antrenarea mica a trecut (verdict 1):** 10 pasi terminati pe placa, cam 3,6 ms pe pas pe placa si 4,3 ms pe pas intreg, aproximativ 17.700 simboluri pe secunda. Pierderea se abate de la calculul de control cu cel mult 0,0000001, deci practic identic.
+
+**Abatere:** antrenarea mare (513) a raportat verdict 0, adica nereusit, cu lot de 6 secvente pe pas. Memoria rezervata la inceput a fost luata cu succes.
+
+**Memorie:** aproximativ 126 GiB libera, aproximativ 1,2 GiB folosita, heap cam 43% plin. Nu exista date de temperatura in aceste randuri. Reteaua e conectata la 100 Mb/s, fara erori.
+
+2026-12-08 07:57 tura 16
+**Ruleaza acum:** lista automata e la ultimul pas (3/3), testul pe placa video (nr. 3), pornit la 1922 s. Rezultatele lui nu au aparut inca: nu exista pasi, viteza, pierderi sau temperatura.
+**Lantul anterior de pe placa:** toti cei 17 pasi au trecut, cu 4937 de scrieri. Adaptoarele au refuzat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Placa are 8192 MiB memorie video.
+**Abatere:** trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat, cu codul 1. Preluarea de pe GitHub (gh-ia) a mers.
+**Calculator:** pornit de aproximativ 32 de minute. Memorie libera 129532 MiB, folosita circa 1,2 GiB. Reteaua e conectata la 100 Mb/s. Nu e nicio lucrare in coada.
+**Stick USB:** cea mai lunga scriere a durat 830 ms (in medie 4,3 ms).
+
