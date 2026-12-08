@@ -1,8 +1,36 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 09:29 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 09:32 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 130: spațiul dintre conținutul inline al unui tabel
+## Predare pentru ședință (C-190)
+
+1. **Gata și merge:** navigatorul N2, loturile 93–131 pe `wip/tuf-navigator-n2` (ultimul c74f3495). Navigator 32,0 %; WPT așezare 9055 / 14870, flex / grid 2020 / 4025.
+   Bucla CI #97 (`ci-tuf.sh`) rulează singură și testează `main` și ramurile wip. Bara #98 și scorul Navigator se calculează automat după fiecare lot.
+2. **La jumătate:** #95 N2 continuă pe `wip/tuf-navigator-n2` și nu e încă în `main`. #96 Wi-Fi nu a început; e în coadă după N1/N2.
+3. **Așteptăm:** sesiunea OS să unească `wip/tuf-navigator-n2` în `main`. „DA” de la Adrian pentru scrierea pe placă la #96 Wi-Fi.
+4. **Ne încetinește:**
+   - La pornire citim `raport.md` (4207 rânduri) și `COADA-UNELTE.md` (309 rânduri). Raportul ar trebui arhivat.
+   - Bara durează 25–30 min pe lot, iar în timpul ei nu putem modifica sursele.
+   - Loturile sunt mici: +1…+8 teste fiecare.
+5. **Posibil omis:**
+   - `min-height` / `max-height: stretch`.
+   - Cutii pentru grupurile de rânduri din tabele.
+   - Modurile de scriere verticale.
+   - Teste WPT care cer JavaScript (zeci doar la `stretch`).
+   - O curățare a raportului vechi.
+6. **Următorii 3 pași:**
+   1. Unirea N2 în `main` prin sesiunea OS.
+   2. N3: modurile de scriere și tabelele.
+   3. #96 Wi-Fi, după „DA”.
+
+## Acum — N2, lotul 131: coloanele de după celule
+
+Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
+
+- Coloanele declarate cu `<col>` cu lățime fixă după ultima celulă ocupă acum loc în tabel.
+- WPT așezare 9055 / 14870 (+3). Test unitar nou; bara: 5 trecute, 0 eșuate. Commit c74f3495 pe `wip/tuf-navigator-n2`.
+
+## Gata — N2, lotul 130: spațiul dintre conținutul inline al unui tabel
 
 Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
 
