@@ -1,1 +1,1 @@
-ocupat · început 2026-12-08 18:06 · sarcina: C-192 nr. 5 — ce s-a ales de lanțul pe placă P7 + commit-ul propus pentru tag-ul stabil nou [SG-13 b] · estimat gata: 19:40
+liber · terminat 2026-12-08 18:10 · următorul pas: C-192 nr. 2 — verdictul pachetului F7 cu `f7_long` când apar rândurile CERERII OS `fcd0e80`; nr. 5 — tag-ul `stabil-2026-12-08` pe `89632df` îl pune centrul
