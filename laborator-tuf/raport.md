@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 08:02 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 08:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 111: space-around / space-evenly la depășire
+## Acum — N2, lotul 112: `left` / `right` într-o coloană flex
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- `justify-content: left` / `right` într-o coloană flex înseamnă acum „de la început” (sus), cum cere specificația.
+- WPT flex / grid 2007 / 4025 (+7), așezare 9011 / 14870. Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 111: space-around / space-evenly la depășire
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
