@@ -4,6 +4,7 @@ Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârfu
 
 | Când | Ramura | Commit | Rezultat | Ce a picat | Durata |
 |---|---|---|---|---|---|
+| 08.12 05:13 | `main` | `521016a` | **verde** (357 scenarii) | — | 2 h 6 min |
 | 08.12 03:26 | `wip/tuf-navigator-n2` | `c535339` | **roșu** (345 trecute) | navigator-public inregistrare  | 1 h 46 min |
 | 08.12 01:27 | `main` | `e9e4d09` | **verde** (356 scenarii) | — | 1 h 58 min |
 | 07.12 23:34 | `main` | `5daa764` | **verde** (355 scenarii) | — | 1 h 52 min |
