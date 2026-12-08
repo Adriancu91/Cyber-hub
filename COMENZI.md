@@ -46,6 +46,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 - stare: blocat — așteaptă vizita lui Adrian (SG-9; PLAN §7.6 nr. 2)
 - ce: SSD-ul SATA nou devine discul OS-ului. Formatarea se face cu comanda semnată `pregateste-disc-semnat` (P6-400) și doar dacă pe stick există fișierul `hub/permite-disc`. Garduri: un singur disc SATA de acea mărime, o singură partiție goală de cel puțin 90 GiB; discul NVMe cu Windows e refuzat mereu; raportul arată tabela înainte și după. Fără serii de disc în hub.
 - rezultat: codul e gata, în `os-624` și în versiunile de după (7 dec). Rămâne la centru: fișierul `hub/permite-disc` pe stick și rândul semnat, cu Adrian de față.
+- notă centru (8 dec 12:20): rândul semnat e pregătit la centru (numărul 41; discul verificat în raportul din 7 dec: SATA, 468862128 sectoare, partiția 2 „date de bază”, fără format). Stick-ul e conectat la chatul centrului. Mai trebuie doar `hub/permite-disc` (îl pune centrul, pentru pornirea aceea) și „da”-ul lui Adrian în acel moment.
 - notă centru (8 dec): după formatare se reverifică `paznic-test.ps1` — găsește stick-ul după un nume care se potrivește și cu SSD-ul nou (din predarea centrului vechi, §2).
 
 ### C-189 · cyber-universe (+ laborator-tuf) · „Ecranul la distanță” pentru OS; panoul live pe pauză
