@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 09:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 09:29 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 129: tabel cu `max-height`, alinierea `th`
+## Acum — N2, lotul 130: spațiul dintre conținutul inline al unui tabel
+
+Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
+
+- Spațiul dintre două bucăți de text puse direct într-un tabel nu mai dispare.
+- WPT așezare 9052 / 14870 (+2). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 129: tabel cu `max-height`, alinierea `th`
 
 Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
 
