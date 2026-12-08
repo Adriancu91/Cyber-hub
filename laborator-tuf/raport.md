@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 04:52 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 04:58 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 74: flex, lățimea din înălțimea dată
+## Acum — N2, lotul 75: flex, elemente întinse prin proporții
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
+
+- Într-un rând flex cu înălțime fixă, o cutie cu proporție dată sau o imagine întinsă pe înălțime își ia lățimea din proporția ei.
+- +5 teste (flex / grid 1862 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 74: flex, lățimea din înălțimea dată
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
 
