@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 08:34 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 08:37 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 119: `overflow` pe tabel nu taie titlul
+## Acum — N2, lotul 120: `min/max-height` la elemente absolute
+
+Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
+
+- Un element absolut își aplică `min-height` / `max-height` înainte de copii, așa că procentele copiilor ies din înălțimea reală.
+- WPT așezare 9023 / 14870 (+2). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 119: `overflow` pe tabel nu taie titlul
 
 Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
 
