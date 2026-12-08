@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 05:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 05:11 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 76: overflow pe body, imagini întinse în grid
+## Acum — N2, lotul 77: grid, coloane refăcute pentru copii procentuali
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
+
+- Dacă un copil al unui element de grid are înălțime în procente și rândul se știe abia la final, coloanele se recalculează o dată cu înălțimea aflată.
+- +2 teste (flex / grid 1874 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 76: overflow pe body, imagini întinse în grid
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
 
