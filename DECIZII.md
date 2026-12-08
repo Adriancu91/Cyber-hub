@@ -311,3 +311,4 @@ Adrian a răspuns „Da” la mesajul centrului care cerea „da / nu” la H1, 
 - 2026-12-07 12:10 · Adrian: „Da e bine” → C-189: panoul live pe pauză; sesiunea OS face „ecranul la distanță” (întâi vezi, apoi folosești OS-ul de pe telefon).
 - 2026-12-07 13:15 · Adrian: „Da flash” → Cyber-GPU face FlashAttention întreg (cifre în toleranța oracolului PyTorch; −1…−5 ms pe pas și ~1 GB eliberat pentru lotul mare).
 - 2026-12-08 09:12 · Adrian: „1” → F7 (FlashAttention, −9 %) doar după ce Cyber-GPU lămurește abaterea, iar o antrenare mai lungă martor/F7 arată că învață la fel.
+- 2026-12-08 09:27 · Adrian: ședință generală a proiectului → C-190: pauză pentru toate proiectele de la 8 dec 12:00 (Kronos S171 rulează la noapte), inventar + curățenie + plan nou de la centru, repornire doar cu „da”-ul lui.

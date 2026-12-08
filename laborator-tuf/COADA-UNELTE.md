@@ -3,6 +3,7 @@
 **Adrian, 5 dec 08:11:** „vreau să îl pui bine la lucru intens, pentru că are multe unelte de dezvoltat, ca să ajungem să avem un OS util pentru orice, să scăpăm de dependențe.” + 07:57: „Fără raft” — totul de la zero.
 
 ## Cum lucrezi
+- **PAUZĂ de la 8 dec, 12:00 — ședința generală (C-190 din `COMENZI.md`, Adrian 8 dec 09:27):** terminați lotul aflat în lucru, scrieți sus în `raport.md` secțiunea `## Predare pentru ședință (C-190)` (cel mult 20 de rânduri, cele 6 puncte din C-190), apoi **opriți-vă** până la repornirea anunțată aici. Nimic nu se șterge.
 - **NOU, Adrian 7 dec 06:30 — ordinele noi se iau între pași:** după FIECARE pas încheiat (înainte să începi pasul următor), `git pull` în hub și citește secțiunile noi de la sfârșitul acestui fișier. Ce e marcat URGENT se face primul. **Acum: #98 (bara de procente a navigatorului) înaintea pasului 7.**
 - Iei sarcinile **de sus în jos**, fără să aștepți: când una e gata (plan → cod → test în QEMU pe TUF → raport), treci singur la următoarea. Te oprești doar dacă ai o întrebare care chiar blochează; atunci o scrii în raport și **treci la următoarea sarcină independentă** cât aștepți răspunsul (centrul verifică la ~10 min).
 - Fiecare unealtă: plan scurt `cyber-universe/docs/plans/P6-TUF-NN.md` (Scop, Pași, Fișiere, Test, Riscuri, Surse), ramura proprie `wip/tuf-<nume>`, cel puțin un test automat în QEMU, README scurt al modulului, sursa de inspirație notată. Cod de la zero, fără biblioteci străine copiate, fără GPL (`cyber-universe/CLAUDE.md` §5–6). Sesiunea OS verifică și unește.

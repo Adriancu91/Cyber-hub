@@ -3313,3 +3313,19 @@ Motiv (Adrian): panoul arată doar cifre și butoane. El vrea să **vadă și s�
   - **Pentru Cyber-GPU:** căutați întâi cauza abaterii, înainte de orice alt pas cu F7: pierderea la pasul 8 1,31e-3 > 1e-3; norma față de S141 F32 1,3e-1 la F7 și 2,9e-2 la martor; pasul 4 +9,9 %. Sunt suspecte rotunjirea dS în f16, lse, sau D = Σ dO·O în f16. Scrieți predicția ÎNAINTE și aduceți varianta reparată cu un rând de test.
   - **Judecătorul final** e o antrenare mai lungă, martor față de F7, pe aceleași date reale, cu aceeași regulă scrisă înainte. Practic: un rând OS cu multe mai multe trepte decât 10 (cât permite oracolul / datele de pe disc) sau, când există, P1 (c) / K1 cu pachetul S165. **Pentru sesiunea OS:** spuneți ce lungime e posibilă acum.
   - F7 nu devine implicit până atunci, iar recordul 48.069 rămâne provizoriu.
+
+### C-190 · TOATE proiectele (cyber-universe, cyber-gpu, kronos, laboratorul TUF) · ȘEDINȚA GENERALĂ — pauză de la 8 dec, 12:00 (Adrian, 8 dec 09:24–09:27)
+Motiv (Adrian): fișierele de pornire s-au umflat (cozi și stări de mii de rânduri), pașii au devenit mici, iar chaturile lungi greșesc mai des. Facem o pauză, un inventar, curățenie și un plan nou. **Nu se pierde nimic: nimeni nu șterge nimic în pauză.**
+- **Până la 12:00 (ora României):** terminați pasul aflat în lucru. Nu începeți lucrări mari noi și nu lăsați `main` rupt; munca neterminată rămâne pe ramura ei `wip/…`.
+- **Predarea pentru ședință** — sus în `stare/<proiect>.md` (laboratorul: sus în `laborator-tuf/raport.md`), sub titlul `## Predare pentru ședință (C-190)`, **cel mult 20 de rânduri**:
+  1. ce e gata și merge (3–5 rânduri);
+  2. ce e la jumătate și pe ce ramură;
+  3. ce așteptați de la Adrian sau de la alt proiect;
+  4. ce vă încetinește: reguli, fișiere lungi citite la pornire (care și cât), pași prea mici, așteptări;
+  5. ce credeți că s-a omis sau s-a uitat;
+  6. cei mai importanți 3 pași următori, în ordinea voastră.
+- **După 12:00:** o sesiune care pornește și vede C-190 fără rândul „ÎNCHEIAT” de mai jos **se oprește imediat** (fără cod, fără commit; mesajul final: „Pauză: ședința generală C-190.”). Centrul pune pe pauză și sarcinile programate.
+- **Excepție, Kronos:** S171 (152 min, fără / cu L3; aprobat de supraveghetor 08:15) **rulează la noapte, cum e programat** — placa nu stă degeaba, iar rezultatul e o măsurătoare. Executantul face doar S171 și raportul de dimineață; nimic nou nu se aprobă în pauză.
+- **Fără teste OS pe placă în pauză.** Întrebările deschise (F7 A / B, L3 în rețeta de bază = S172, C-188, C-189, lotul 12) intră pe ordinea de zi a ședinței.
+- **Centrul:** inventarul și planul nou vin într-un singur raport pentru Adrian; repornirea se face doar cu „da”-ul lui, proiect cu proiect.
+- 8 dec 09:35 (centru) · scris.
