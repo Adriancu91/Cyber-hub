@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 04:58 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 05:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 75: flex, elemente întinse prin proporții
+## Acum — N2, lotul 76: overflow pe body, imagini întinse în grid
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
+
+- `overflow: hidden` pus pe body ține de fereastră: pagina nu se mai deplasează cu câțiva pixeli din cauza lui.
+- O imagine întinsă pe un rând fix din grid își dă coloanei lățimea corectă.
+- +10 teste (flex / grid 1872 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 75: flex, elemente întinse prin proporții
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
 
