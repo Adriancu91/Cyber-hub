@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 06:35 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 06:39 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 94: grila întinsă într-un rând flex
+## Acum — N2, lotul 95: lățime în procente cu aspect-ratio
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Când o grilă își măsoară coloanele, un element cu lățime în procente și cu `aspect-ratio` își ia lățimea din înălțime și raport (procentul nu are încă la ce se raporta).
+- +1 test de așezare (9005 / 14870), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 94: grila întinsă într-un rând flex
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
