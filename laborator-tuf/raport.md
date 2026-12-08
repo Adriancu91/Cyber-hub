@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 03:58 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 04:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 69: clear și marginile primului copil
+## Acum — N2, lotul 70: înălțimi min-content neîntinse
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
+
+- Un element din grid sau flex cu `height: min-content` (sau max-content, fit-content) păstrează înălțimea conținutului și nu mai e întins.
+- +18 teste (flex / grid 1841 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 69: clear și marginile primului copil
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
 
