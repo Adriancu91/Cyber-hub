@@ -35,6 +35,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 - data: 2026-12-05 08:00 · de la: Adrian (5 dec 07:53 „da pornim”; 08:45 „doar 1” = paznicul din OS)
 - stare: blocat — pasul 2 (P6-351, coada de probe din hub) așteaptă proba paznicului la vizita lui Adrian (SG-9; `sedinta/2026-12-08/PLAN.md` §7.6 nr. 1)
 - ce: OS-ul pornit continuu pe workstation; probele de placă una după alta, luate singure din Release sau din candidat, fără stick scris de mână și fără Windows. Dacă OS-ul se blochează, îl repornește doar paznicul din OS, pe ultima versiune bună. Planul: `docs/plans/P6-349.md` (pașii 2–8). Când are Kronos nevoie de Windows scrie în `RESURSE.md`, „Placa”.
+- **proba paznicului 2026-12-08 ~18:04 (os-630, Adrian la tastatură, cu `hub/permite-paznic`):** `paznic proba` în fereastra Terminal → NICIUN rând afișat, tot sistemul înghețat (mouse, ecran), stick-ul clipind continuu; NICIO repornire în ~4 minute (așteptat: repornire în ~5 s sau verdictul după ~10 s). Oprit de la buton 18:08. De aflat de sesiunea OS: (1) de ce a înghețat (somnul probei pe firul ferestrei? scrieri pe stick în buclă?), (2) de ce ceasul TCO nu a repornit placa (NO_REBOOT pus de firmware Dell?). Proba se reia doar după corectură, de preferat din consola text.
 - rezultat: pasul 1 (planul) gata pe 5 dec. P6-351 așteaptă proba pe workstation.
 
 ### C-183 · cyber-universe + cyber-gpu + kronos · Direcția: legăm tot, ieșim din Windows, antrenările Kronos în OS
@@ -46,6 +47,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 ### C-188 · cyber-universe · Formatarea SSD-ului SATA nou, confirmată de la distanță
 - data: 2026-12-07 10:12 · de la: Adrian (7 dec 10:11 „Da de la distanță”)
 - **pornit** 2026-12-08 17:12 (centrul, cu „da formatare” al lui Adrian la 17:11, Adrian de față): `os-630`, lista `ceas 60` / `agent-disc 41 …` / `cpu proba-rezervare 500`; `hub\permite-disc` pus pe stick.
+- **GATA** 2026-12-08 17:54 (os-630, agent-disc 43): `pregateste-disc: GATA: disc 1 partitia 2 = FAT32 "CYBERDATE", 7323651 clustere de 32 KiB, cu cyber.rw`. Înainte: 17:19 și 17:28 refuzat corect (NTFS vechi pe Kingston; „fără formatare” din Windows lasă semnătura NTFS) → Adrian a golit discul cu `diskpart clean all` (17:38–17:48). La pornirea următoare OS-ul a deschis „Prima pornire” (setările noi). De știut pentru OS: ceasul plăcii e pe ora locală (Windows) — fusul ales UTC+0 ca ora să iasă corectă.
 - stare: blocat — așteaptă vizita lui Adrian (SG-9; PLAN §7.6 nr. 2)
 - ce: SSD-ul SATA nou devine discul OS-ului. Formatarea se face cu comanda semnată `pregateste-disc-semnat` (P6-400) și doar dacă pe stick există fișierul `hub/permite-disc`. Garduri: un singur disc SATA de acea mărime, o singură partiție goală de cel puțin 90 GiB; discul NVMe cu Windows e refuzat mereu; raportul arată tabela înainte și după. Fără serii de disc în hub.
 - rezultat: codul e gata, în `os-624` și în versiunile de după (7 dec). Rămâne la centru: fișierul `hub/permite-disc` pe stick și rândul semnat, cu Adrian de față.

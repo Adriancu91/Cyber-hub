@@ -40,3 +40,4 @@ Până e reparat defectul E10: martorul + cel mult 2 variante într-o pornire, r
 - 3 dec 01:30 · centru · **S151 confirmat: R ≈ 1,33** (1,5157 / 0,5191, sămânța 1164). Placa liberă din 00:49; nicio versiune OS nouă de testat → liberă până la următorul pas Kronos (supraveghetorul) / Release nou.
 - 3 dec 00:46 · centru · **Verdictul Q3 = DA** (Cyber-GPU după S152) → record 36 632 simb/s recunoscut. Confirmarea S151 rulează (din 23:29). S153 anulat de supraveghetor.
 - 2 dec 23:42 · centru · Testul OS de noapte gata (q8 lot 2 identic cu os-551; v10 105,59; q8+v10 83,95). Kronos: confirmarea S151 (sămânța 1164) rulează din 23:29.
+| 2026-12-08 17:12–18:08 | vizita lui Adrian: `cpu proba-rezervare 500` +0,0 % TRECE (P6-388); formatarea Kingston GATA la a treia încercare (17:54); `paznic proba` a înghețat sistemul, fără repornire (C-179) |
