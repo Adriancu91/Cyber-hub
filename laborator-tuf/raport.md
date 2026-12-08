@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 05:37 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 05:43 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 83: grid, rânduri în procente și fracții
+## Acum — N2, lotul 84: aliniere „safe” în flex
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Cu alinierea „safe”, conținutul care nu încape într-un container flex rămâne lipit de început (vizibil), nu iese în afară sus sau la stânga.
+- Proprietățile vechi `-webkit-box-align` / `-webkit-box-pack` sunt înțelese.
+- +6 teste (flex / grid 1908 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 83: grid, rânduri în procente și fracții
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
