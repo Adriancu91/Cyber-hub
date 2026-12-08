@@ -1,1 +1,1 @@
-ocupat · început 2026-12-08 20:36 · sarcina: C191-3 banda rapidă (cand- primit ca os-, candidat.sh nu șterge un candidat cu probă în așteptare, rândul scurt de probă) · estimat gata: 22:45
+liber · terminat 2026-12-08 20:50 · următorul pas: C191-4 defectul E10 (pachetul limitat la 3 rânduri dintr-o pornire); proba F7 (fcd0e80) și proba paznicului pe placă, pornite de centru
