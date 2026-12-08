@@ -34,6 +34,7 @@ Rânduri de probă rămase pentru când se reia placa: pachetul F7; „adunare-2
 | Valoarea proiectului în € (aceeași cifră, urmărită în timp) | centrul | la cerere |
 | Un singur reper Windows (azi apar trei valori) | Cyber-GPU + centrul | C-192 nr. 3 |
 | După formatarea SSD-ului: reverificat cum găsește paznicul stick-ul | centrul | la vizită |
+| `D:\hub\permite-paznic` pus pe stick (8 dec 12:25, „pune permite paznic”); `permite-disc` NU — vine doar cu „da”-ul lui Adrian la formatare | centrul | la vizită |
 | Textele noi ale sarcinilor programate (cele vechi sunt în `arhiva/2026-12-08/sarcini-programate-vechi.md`) | centrul | la repornirea fiecărui proiect |
 | Chatul centrului: stick-ul neconectat și fără linie de comandă pe workstation | centrul + Adrian | înainte de prima probă |
 | Amintirile condiționate | centrul | `AMINTIRI.md` |
