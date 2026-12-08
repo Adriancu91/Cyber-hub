@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 08:41 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 08:45 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 121: rădăcina care plutește
+## Acum — N2, lotul 122: `fit-content(L)` în lățimile intrinseci
+
+Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
+
+- Un bloc cu `width: fit-content(L)` contează acum corect la lățimea min-content / max-content a părintelui.
+- WPT așezare 9026 / 14870 (+2). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 121: rădăcina care plutește
 
 Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
 
