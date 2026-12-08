@@ -2,12 +2,12 @@
  "sarcina": "S170",
  "rulare": "S170_A_t76",
  "stare": "ANTRENARE",
- "minut": 25.0,
+ "minut": 26.0,
  "minute_total": 76.0,
- "pas": 13296,
- "pierdere": 4.6321,
+ "pas": 13830,
+ "pierdere": 4.6178,
  "memorie_mb": 3347,
  "temperatura_c": 61,
  "sfarsit_estimat": "03:57",
- "actualizat": "2026-12-08 03:06:10"
+ "actualizat": "2026-12-08 03:07:12"
 }
