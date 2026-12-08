@@ -278,3 +278,4 @@
 - 2026-12-07 17:15 · REZOLVAT: Adrian a reparat copia Git (14:37), executantul lucrează iar. S168 A (L3, unealta + teste + pre-înregistrare) gata 15:13, verificat; S168 B pe placă noaptea 7→8 de la 19:00.
 - 2026-12-07 20:15 (supraveghetor): S168 B pornit la timp — proba de 3 min validă (6.038 MB / 62 °C), L3 (1) rulată 19:34–~20:12, examenele în curs; verdictul la 23:15. Nicio comandă nouă.
 - 2026-12-07 23:15 · S168 (L3) verificat: CONFIRMAT pe 2 semințe (română 1,5008 / 1,5052 vs 1,5281 / 1,5218 la S160). S169 = L5d (QK-norm) peste L3, aprobat (C-187): procesor întâi, placa noaptea.
+- 2026-12-08 02:15 · S169 (L5d peste L3) verificat: „la fel (în zgomot)” (română 1,4964 vs 1,5008, prag 1,4948) → C-187 închisă (L1 nu, L3 da, L5d nu). S170 aprobat: L3 la buget dublu (76 min), cu și fără, sămânța 1163, noaptea.
