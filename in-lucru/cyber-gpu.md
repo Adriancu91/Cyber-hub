@@ -1,1 +1,1 @@
-ocupat · început 2026-12-08 15:08 · sarcina: C-192 curățenia (stare ≤40, IMPLEMENTATION_STATUS ≤200, docs/COADA.md), apoi nr. 2 din coadă · estimat gata: 17:30
+liber · terminat 2026-12-08 15:20 · următorul pas: C-192 nr. 2 — citesc rândurile pachetului F7 (proba lungă + normele pe grupuri) cu `f7_long` când le publică OS-ul (P6-409); CI `ab1478c` în lucru la plecare
