@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 06:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 06:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 89: coloane flex rupte la înălțimea maximă
+## Acum — N2, lotul 90: reparat roșul din CI (navigatorul cădea pe docs.python.org)
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Bucla CI a arătat roșu pe ramura mea. `inregistrare` trece reluat singur. `navigator-public` era o problemă reală: navigatorul se oprea pe docs.python.org pentru că îi rămânea mică memoria de lucru (stiva).
+- Am micșorat de peste 10 ori cât consumă fiecare nivel de pagină; pagina merge acum și cu jumătate din stivă. `navigator-public` și cele 5 scenarii de navigator trec în QEMU. Test automat nou pentru pagini foarte adânci.
+- Nota din `teste-os.md` explică rândul roșu.
+
+## Gata — N2, lotul 89: coloane flex rupte la înălțimea maximă
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 

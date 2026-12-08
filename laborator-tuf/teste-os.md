@@ -13,6 +13,7 @@ Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârfu
 | 07.12 05:18 | `wip/tuf-navigator-v2` | `2586b42` | **roșu** (343 trecute) | inregistrare magazin  | 1 h 53 min |
 
 **Note**
+- **08.12, `c535339` roșu:** `inregistrare` trece reluat singur (pică doar împreună cu restul, ca pe 07.12). `navigator-public` era o cădere reală: navigatorul își umplea stiva de 64 KiB pe docs.python.org (construirea cutiilor costa ~6–7 KiB pe nivel de imbricare). Reparat în `7bff8ec` (sub 0,5 KiB pe nivel); `navigator-public` trece în QEMU.
 - **07.12, `2586b42` roșu:** reluate singure pe același commit, `inregistrare` și `magazin` trec amândouă.
   - **Cauza:** testele mele manuale de navigator rulau în același timp, pe aceleași porturi de server de test.
   - **Nu e o problemă în cod.** Testele manuale țin de acum lacătul de porturi al CI-ului.
