@@ -38,3 +38,5 @@ Rânduri de probă rămase pentru când se reia placa: pachetul F7; „adunare-2
 | Textele noi ale sarcinilor programate (cele vechi sunt în `arhiva/2026-12-08/sarcini-programate-vechi.md`) | centrul | la repornirea fiecărui proiect |
 | Chatul centrului: stick-ul neconectat și fără linie de comandă pe workstation | centrul + Adrian | înainte de prima probă |
 | Amintirile condiționate | centrul | `AMINTIRI.md` |
+| Ajutorul de pe workstation cu listă fixă de acțiuni (Adrian 8 dec 18:21; nu „orice comandă”) — de făcut altă dată, cu el de față la instalare | centrul + Adrian | la cererea lui |
+| `D:\hub\permite-disc`: șters de Adrian? de verificat; altfel C-195 nr. 4 | centrul | la verificarea de 20:50 |
