@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 05:43 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 05:48 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 84: aliniere „safe” în flex
+## Acum — N2, lotul 85: tabele în flex, înălțimea fără legende
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Înălțimea dată unui tabel nu mai include legenda lui (titlul de deasupra/dedesubt), ca în browsere.
+- Un tabel așezat într-un container flex se întinde corect, cu legende cu tot.
+- +6 teste (flex / grid 1914 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 84: aliniere „safe” în flex
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
