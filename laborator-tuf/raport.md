@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 04:47 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 04:52 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 73: elemente de grid întinse
+## Acum — N2, lotul 74: flex, lățimea din înălțimea dată
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
+
+- Într-un container flex cu înălțime fixă, o imagine cu înălțime procentuală își ia lățimea corectă din proporții.
+- +1 test (flex / grid 1857 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 73: elemente de grid întinse
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
 
