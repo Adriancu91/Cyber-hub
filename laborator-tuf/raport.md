@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 07:13 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 07:18 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 100: coloane flex fără înălțime dată
+## Acum — N2, lotul 101: baza flex sigură
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- Într-o coloană flex fără înălțime dată, doar o bază flex sigură (o lungime, sau `auto` cu înălțime dată) le dă copiilor o înălțime sigură; `flex-basis: content` sau `0%` nu.
+- +3 teste flex / grid (1965 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 100: coloane flex fără înălțime dată
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
