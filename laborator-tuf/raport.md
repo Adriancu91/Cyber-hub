@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 02:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 02:34 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 61: goluri și margini procentuale în grid
+## Acum — N2, lotul 62: aspect-ratio în grid
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
+
+- Un element cu aspect-ratio dintr-un grid umple coloana și își ia înălțimea din raport; întins pe rând, lățimea urmează raportul.
+- În grid-lanes, înălțimea urmează raportul.
+- +6 teste (așezare 8962, flex / grid 1815), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 61: goluri și margini procentuale în grid
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
 
