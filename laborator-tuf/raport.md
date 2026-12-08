@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 06:00 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 06:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 88: coloane flex cu înălțime în procente
+## Acum — N2, lotul 89: coloane flex rupte la înălțimea maximă
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Coloanele flex care se rup pe mai multe linii țin cont și de înălțimea maximă și de ordinea cerută a elementelor când își calculează lățimea.
+- +3 teste (flex / grid 1930 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 88: coloane flex cu înălțime în procente
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
