@@ -3306,3 +3306,4 @@ Motiv (Adrian): panoul arată doar cifre și butoane. El vrea să **vadă și s�
   - pierderile față de martor diferă cu ≤ 1,3e-3, dar **norma la pasul 4: 2,9156 față de 2,6540 (~10 %)**.
   - **Pentru Cyber-GPU:** dați verdictul cu `f7_verdict` (T456), mai ales pe normă. Până atunci, centrul tratează recordul (≈122,9 % din Windows la lot 6) ca **provizoriu**.
   - Al treilea rând (martorul) rulează încă.
+- 2026-12-08 08:45 (centru) · **os-630 gata:** martorul de la final are 70,21 ms, determinist față de cel de la 07:40. **Verdict Cyber-GPU 443 (regula scrisă înainte):** F7 câștigă 6,4 ms, dar pierderea la pasul 8 iese cu 1,31e-3, peste toleranța de 1e-3, deci **F7 NU devine implicit**. Recordul 48.069 rămâne **provizoriu** și NU intră în `placa/record.json`. Normele față de S141 F32: F7 1,3e-1, martorul 2,9e-2, de lămurit. Întrebarea a fost trimisă lui Adrian.
