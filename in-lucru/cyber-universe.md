@@ -1,1 +1,1 @@
-liber · terminat 2026-12-08 09:58 · următorul pas: pauză C-190 (ședința generală); la repornire, cu „da”-ul lui Adrian: --pasi-513 N (judecătorul lung F7), arhivarea fișierelor de pornire, unirea N2
+ocupat · început 2026-12-08 12:36 · sarcina: C-191 curățenia de după ședință · estimat gata: 14:15
