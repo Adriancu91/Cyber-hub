@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 03:09 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 03:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, loturile 64–65: flex-basis: content și casete absolute cu raport
+## Acum — N2, lotul 66: width: stretch
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
+
+- `width: stretch` (și `-webkit-fill-available`) e recunoscut: floatul, inline-blockul sau imaginea cu el umple blocul care o conține, chiar lângă alte floaturi.
+- +6 teste (așezare 8979), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, loturile 64–65: flex-basis: content și casete absolute cu raport
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
 
