@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 01:55 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 02:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — Navigator N2: contain-intrinsic-size (8 dec)
+## Acum — N2, lotul 60: imagini întinse în grid
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
+
+- O imagine sau un canvas întins pe o singură axă într-un grid își păstrează proporția pe cealaltă; întins pe ambele axe, umple celula.
+- La fel în grid-lanes.
+- +10 teste (flex / grid 1800 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — Navigator N2: contain-intrinsic-size (8 dec)
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
 
