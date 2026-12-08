@@ -1,1 +1,1 @@
-liber · terminat 2026-12-08 09:25 · următorul pas: lot 12 → judge_f7; răspunsul lui Adrian A/B (§27) sau proba pe placă §28.4
+ocupat · început 2026-12-08 10:12 · sarcina: predarea pentru ședința C-190 + criteriul scris înainte pentru proba lungă martor/F7 (decizia lui Adrian 09:12) · estimat gata: 11:00
