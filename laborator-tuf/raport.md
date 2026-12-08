@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 07:32 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 07:36 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 104: imaginea într-o coloană flex strâmtă
+## Acum — N2, lotul 105: imaginea într-un rând flex strâmt
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- Într-un rând flex prea îngust, o imagine se micșorează până la lățimea care îi vine din înălțime prin raport (sau din mărimea ei naturală, ținută între `min-height` și `max-height`), nu mai puțin.
+- +3 teste flex / grid (1980 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 104: imaginea într-o coloană flex strâmtă
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
