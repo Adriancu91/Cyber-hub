@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 07:48 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 07:52 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 108: SVG doar cu viewBox
+## Acum — N2, lotul 109: rândurile grilei și min-height / max-height
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- O grilă fără înălțime dată, mai scundă decât `min-height` (sau mai înaltă decât `max-height`), își reface rândurile în înălțimea finală: rândurile `auto` și `fr` o umplu. La fel grila „lanes”.
+- +2 teste flex / grid (1995 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 108: SVG doar cu viewBox
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
