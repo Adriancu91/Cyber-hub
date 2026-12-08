@@ -1,58 +1,45 @@
 # Resursele: cine lucrează unde
 
-Ca agenții să nu se calce pe picioare: fiecare calculator și fiecare fereastră orară are un singur stăpân.
-Altcineva o folosește doar cu o rezervare de mai jos, aprobată de Adrian.
+Istoria până la 8 dec 2026: `arhiva/2026-12-08/RESURSE.md`.
+Acesta e **singurul text despre placă**: `REGULI_CASCADA.md`, `placa/COADA.md` și ghidul trimit aici, nu îl repetă. Îl scrie doar centrul de comandă.
 
-## Calculatoare
-| Resursă | Stăpân | Cine lucrează acolo | Reguli |
+## Mașinile
+| Mașina | A cui e | Cine lucrează acolo | Reguli |
 |---|---|---|---|
-| Workstation-ul Kronos (calculatorul de la firmă, placa video) — Kronos lucrează (E2) și cât e Adrian plecat; fereastră OS/GPU la întoarcere | `kronos` | executantul Kronos (Claude Code), la fiecare 30 de minute | **de la 19 nov 2026 22:33 vezi „Workstation: ferestre” mai jos** (testele driver/OS au întâietate; Kronos antrenează în ferestrele rămase); inventarul K0 din Windows (doar citire) e permis oricând |
-| Laptopul lui Adrian (ThinkPad L15) — rezervat suitei până își atinge ținta (~1–2 săptămâni de la 20 oct) | `suita-office` | sesiunile Claude Code ale suitei, pornite de sarcina locală „Suite – lucru continuu” (verifică la 5 minute) | doar suita; repornirea laptopului (de ex. pentru stick-ul OS) doar cu rezervare |
-| Cloud (sesiuni programate) | toate | supraveghetorul Kronos (la :15), Cyber Universe OS (la :40), coordonatorul hub-ului | fiecare lucrează doar în repo-ul lui + fișierele lui din hub |
+| **Workstation** (RTX 3070 Ti 8 GB, 128 GB RAM) | vezi „Placa” | executantul Kronos (în Windows); probele OS / driver (OS-ul nostru, de pe stick); centrul (chatul legat de workstation) | fără mașină virtuală; în afara Windows, doar OS-ul nostru atinge placa |
+| **Laptopul TUF** (RTX 3060 6 GB, 64 GB RAM, Ubuntu) | `laborator-tuf` | sesiunea laboratorului, bancul de teste, simulările | memoria video sub ~5,5 GB; paza termică 80 / 85 / 70 °C; nicio scriere a driverului nostru sau a Wi-Fi-ului în plăcile lui fără „DA” |
+| **ThinkPad L15** | `suita-office` | sesiunile suitei | în afara hub-ului |
+| **Cloud** | toate | sesiunile programate (vezi „Orarul”) | fiecare doar în repo-ul lui și în fișierele lui din hub |
 
-## Workstation: placa video (decizia lui Adrian, 21 nov 2026 08:01 — înlocuiește ferestrele din 19 nov)
-| Când | A cui e placa | Reguli |
+Legătura workstation ↔ TUF: Tailscale.
+
+## Placa workstation-ului
+| Când | A cui e | Reguli |
 |---|---|---|
-| **La orice oră, zi și noapte** | **testele Cyber-GPU / Cyber Universe** (ciclul automat C-143, pornit doar de centrul de comandă prin paznicul de pe workstation) | Un singur test o dată; un test ține ~10–15 minute (Windows → stick → test → Windows). Cheile lui Adrian de pe stick și butonul `C:\Kronos\cyber-test\STOP` rămân stăpâne. |
-| **Ziua, 07:00–23:00, câte o oră** | **laboratorul Kronos** (C-163, decizia 24 nov 17:35) | Probe de o oră în Windows. Executantul scrie `C:\Kronos\cyber-test\laborator-ocupat.txt` înainte și îl șterge după; nu pornește dacă există `porneste-test.txt`. Centrul de comandă nu dă semnal de test cât există fișierul. |
-| — | **Kronos: pe pauză** (C-156) pentru orice altă antrenare | Nicio antrenare pe workstation până la o decizie nouă a lui Adrian. Chat-ul cu #651 rămâne pornit. Lucrul mic pe procesor (exporturi, „pasul de aur”) e voie oricând; un test îl poate întrerupe prin repornire, deci se face în bucăți care se pot relua. |
+| **Ziua, 07:00–19:00** | probele OS / driver, din `placa/COADA.md` | o singură probă odată; doar centrul o pornește; pachetul de probă după `REGULI.md` §6 |
+| **Noaptea, 19:00–07:00** | Kronos (laboratorul Kronos; ultima pornire e scrisă în sarcină) | o singură sarcină grea odată; pre-înregistrare înainte; granițele din `REGULI_CASCADA.md` |
+| Linia lungă de conversație (#651 și urmașii) | pe pauză | până la o decizie nouă a lui Adrian |
 
-## Dispeceratul plăcii (decizia lui Adrian, 30 nov 2026 14:39) — vezi `placa/COADA.md`
-Rândul plăcii se dă de acum pe **lucrări, în coadă** (`placa/COADA.md`), nu pe ferestre orare: predare automată laborator ↔ test OS,
-oprire devreme = predare pe loc, umplutură utilă cât se așteaptă un Release. Regulile de siguranță de mai sus rămân.
+**Kronos lucrează în Windows.** În nopțile cu sarcină Kronos aprobată, workstation-ul trebuie să fie în Windows la 19:00; nu se lasă în OS peste noapte.
+**Predarea plăcii:** doar după ce rezultatele sunt scrise și urcate. Biletele (`porneste-test.txt`, `urmatorul-test.txt`, `laborator-ocupat.txt`) se verifică la fiecare predare; un bilet rămas se raportează, nu se șterge pe ghicite.
+**Limite.** Temperatura: paznicul Kronos la 83 °C; în OS, 80 / 85 / 70 °C. Memoria: în OS, rezervă de cel puțin 256 MiB; la Kronos, oprire la 7.000 MB.
+**Butonul STOP** (`C:\Kronos\cyber-test\STOP`) și cheile de pe stick sunt ale lui Adrian.
 
-## Coada testelor pe placă (o ține centrul de comandă; un singur lucru nou pe test)
-| Nr. | Versiunea | Ce e nou | Rândul din `auto\teste.txt` | Stare |
-|---|---|---|---|---|
-| 1 | `os-323` | tabloul de bord al plăcii (temperatură, ceasuri, stare) | `test-placa --tablou` | **făcut 21 nov 08:21 — merge** (35,8 °C, P8, 25 W; oprirea zonei refuzată) → `rezultate/2026-11-21-workstation-os323-tablou/` |
-| 2 | `os-323` | proba de reset din interior (FLR) | `test-placa --flr-proba` | **făcut 21 nov 08:32 — merge** (placa răspunde după 0,13 s; al doilea lanț trece toți pașii) → `rezultate/2026-11-21-workstation-os323-flr/` |
-| 3 | `os-324` | „dieta driverului” (C-154) | `test-placa` | **făcut 21 nov 11:01 — merge** (driverul 3 081 → 1 347 µs; 109 simb/s, mediana 245) → `rezultate/2026-11-21-workstation-os324-dieta/` |
-| 4 | `os-328` | calculele lipite (P3) | `test-placa --lipit` | **făcut 21 nov 12:56 — merge** (simbolul median 3 284 µs = 304,5 simb/s; media 120 din cauza a 2 poziții lente) → `rezultate/2026-11-21-workstation-os328-p3/` |
-| 4b | `os-329` | fără scriere pe stick în mijlocul generării (P6-112) + lista lipită implicită | `test-placa` | **făcut 21 nov 15:56 — merge: media 262 simb/s, de 2 ori Windows/PyTorch (129)** → `rezultate/2026-11-21-workstation-os329-pozitii/` |
-| 4c | `os-331` | LayerNorm nou (P6-114) | `test-placa --ln-nou` | **făcut 21 nov 17:26 — merge: media 348 simb/s (a doua rulare), LayerNorm ~4 µs** → `rezultate/2026-11-21-workstation-os331-ln/` |
-| 4d | `os-332` | poziția 0 — încălzirea (P6-116) | `test-placa --ln-nou` | **făcut 21 nov 19:16 — merge: nicio poziție lentă; media 351 simb/s (LayerNorm nou), de 2,7 ori Windows** → `rezultate/2026-11-21-workstation-os332-pozitia0/` |
-| — | `os-328` | **proba agentului viu** (C-159 pasul 1; doar citiri + refuzuri; nu atinge placa) | `live 10`, apoi `live 2` | **făcut 21 nov 13:03 și 13:18 — trecută** (61 de comenzi, zero abateri) → `rezultate/2026-11-21-workstation-agentul-viu-proba/`; sesiunea C după reparația `live.cheie` secret |
-| 5 | următorul | Kronos #651 pe placă (P6) | de stabilit de sesiunea OS | după 3–4 |
-| 6 | `os-335` | **P8 — primul calcul cu circuitele speciale** (aprobat de Adrian, 21 nov 16:18) | `test-placa --p8` | **făcut 21 nov 22:21 — TRECE** (6/6 seturi, identitate exactă, ~6 µs) → `rezultate/2026-11-21-workstation-os335-p8/` |
-| 7 | de anunțat | **prima comandă pe placă din modul viu** (`test-placa` trimis prin canalul viu; cheia e pe stick din 16:12) | `live 10` + comanda trimisă de centrul de comandă | așteaptă Release-ul OS cu comanda de placă a modului viu (C-161 p.1); test separat, anunțat lui Adrian |
-| 7b | de anunțat | **P7 — lanțul pe placă**, treptele 1, 2, 3 (aprobat de Adrian, 21 nov 16:27; fiecare treaptă = test separat) | de anunțat de sesiunea OS | după poziția lentă, P8 și predările în așteptare; așteaptă predările Cyber-GPU pe trepte |
-| 8 | mai târziu | **motorul de antrenare:** un program „înapoi” singur, apoi „pasul de aur” al modelului mic | de anunțat de sesiunea OS | C-160 / C-161; antrenarea adevărată (ore) doar cu decizia nouă a lui Adrian |
-Sesiunea OS anunță o versiune gata prin rândul `GATA DE TEST:` din `stare/cyber-universe.md`; centrul de comandă o trece aici.
+## Excepții în vigoare (le scrie doar centrul, cu data și cu până când)
+| De când — până când | Ce | Aprobat |
+|---|---|---|
+| 8 dec 12:00 — până la repornire | pauza C-190: fără probe OS pe placă; Kronos rulează doar S171 (noaptea 8→9 dec, de la 19:00) | Adrian, 8 dec 09:27 |
+| 8 dec 11:50 — până la `REPORNIT: kronos` | supraveghetorul Kronos e pornit doar ca să vegheze S171: nu aprobă nimic nou, nu face curățenie | Adrian, 8 dec 11:44 (SG-15) |
 
-## Program în cloud (ora României)
+## Bancul de teste de pe TUF
+Întâietatea: (1) candidatul de placă, (2) verificarea dinaintea unirii unei ramuri, (3) lucrul laboratorului, (4) rularea completă de noapte, (5) simulările. Dacă TUF e ocupat sau oprit mai mult de 30 de minute, proba trece pe Release-ul GitHub.
+
+## Orarul sesiunilor din cloud (ora României)
 | Sesiune | Când |
 |---|---|
 | Kronos supraveghetor | 02:15, 05:15, 08:15, 11:15, 14:15, 17:15, 20:15, 23:15 |
-| Cyber Universe OS (de la 21 nov 2026 14:23: de două ori pe oră, cu semnul „în lucru”) | în fiecare oră, la :10 și la :40 |
-| Cyber-GPU (de la 21 nov 2026: din oră în oră, cu semnul „în lucru”; 19–21 nov: 8 pe zi) | în fiecare oră, la :10 |
-| Coordonatorul hub-ului (rescrie PANOU.md) | 08:50, 14:50, 20:50 |
-| Centrul de comandă (citește hub-ul, pune versiunile pe stick, pornește testele, răspunde la întrebări) | ziua din oră în oră, noaptea la două ore |
+| Cyber Universe OS | la 2 ore, la :35 |
+| Cyber-GPU | la 3 ore, la :05 |
+| Centrul | verificări la :50, din 2 în 2 ore între 07 și 23, plus o trezire pentru fiecare rezultat așteptat; niciodată fără o trezire în așteptare |
 
-## Rezervări (doar cu „da”-ul lui Adrian)
-| Când | Resursă | Pentru | Motiv | Aprobat |
-|---|---|---|---|---|
-| _(niciuna)_ | | | | |
-
-## Cereri care așteaptă
-- Niciuna. Testul OS-ului pe stick (B-001 / P3-09) se face pe **alt calculator**, nu pe ThinkPad (decizia lui Adrian, 20 oct 21:37);
-  suita nu se oprește. Adrian îl face când are timp, posibil pe 21 oct.
+Cât ține pauza C-190, sesiunile OS și Cyber-GPU sunt oprite; orarul de mai sus li se pune la repornire.
