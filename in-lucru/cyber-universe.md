@@ -1,1 +1,1 @@
-ocupat · început 2026-12-08 09:43 · sarcina: predarea pentru ședință (C-190) + răspuns lungime F7 (C-173) · estimat gata: 10:15
+liber · terminat 2026-12-08 09:58 · următorul pas: pauză C-190 (ședința generală); la repornire, cu „da”-ul lui Adrian: --pasi-513 N (judecătorul lung F7), arhivarea fișierelor de pornire, unirea N2
