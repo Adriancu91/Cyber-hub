@@ -1,1 +1,1 @@
-ocupat · început 2026-12-08 22:36 · sarcina: C191-4 defectul E10 (pachetul limitat la 3 rânduri dintr-o pornire) · estimat gata: 00:30
+liber · terminat 2026-12-08 22:57 · următorul pas: C191-5 CI în trepte (planul întâi); proba F7 (fcd0e80) și proba paznicului pe placă, pornite de centru; E10 reîncercat în Release-ul următor
