@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 05:20 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 05:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 79: imagini întinse în flex, controale de formular
+## Acum — N2, lotul 80: min-height: min-content în flex
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Un element dintr-o coloană flex cu `min-height: min-content` nu mai e strivit sub înălțimea conținutului, nici când are bară de derulare sau înălțime maximă mai mică.
+- +4 teste (flex / grid 1887 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 79: imagini întinse în flex, controale de formular
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
 
