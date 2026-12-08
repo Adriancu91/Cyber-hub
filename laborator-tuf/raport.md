@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 08:21 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 08:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 116: `flex-basis: content` pentru imagini / canvas
+## Acum — N2, lotul 117: coloană flex cu wrap, înălțime automată
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- O coloană flex care se rupe în linii la `max-height` are acum înălțimea celei mai lungi linii, nu toată `max-height`.
+- WPT flex / grid 2019 / 4025 (+2). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 116: `flex-basis: content` pentru imagini / canvas
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
