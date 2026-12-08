@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 05:29 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 05:32 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 81: svg fără proporție întins în grid
+## Acum — N2, lotul 82: grid, piste goale restrânse
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Într-un grid `auto-fit`, coloanele și rândurile goale dispar cu tot cu spațiul dintre ele, iar cele rămase se lățesc corect.
+- +5 teste (flex / grid 1893 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 81: svg fără proporție întins în grid
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
