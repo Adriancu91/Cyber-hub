@@ -1,0 +1,20 @@
+# jurnal gpu P6-40, cyber-gpu 408c69c, comanda: gpu recupereaza
+[    6.067772] gpu: pas I4: booter_load-570.144: ok
+[    6.154783] gpu: pas I4: booter_unload-570.144: ok
+[    6.238913] gpu: pas I4: bootloader-570.144: ok
+[   16.167942] gpu: pas I4: gsp-570.144: ok
+[   16.487874] gpu: bar0 r 0x824148 = 0x00000001
+[   16.527294] gpu: cfg  r 0x004 = 0x00100003
+[   16.566034] gpu: cfg  w 0x004: 0x00100003 <- 0x00000007 => 0x00100007
+[   16.604860] gpu: pas I5g Bus Master pornit: ok
+[   16.643482] gpu: nota: C-103 gpu recupereaza: fereastra cu Adrian (P6-74)
+[   16.682737] gpu: nota: C-103 Booter Unload: WPR2 nu e ridicat, nimic de coborat (sarit, ca RM)
+[   16.724335] gpu: cfg  w 0x004: 0x00100007 <- 0x00000003 => 0x00100003
+[   16.763708] gpu: bar0 r 0x300000 = 0xeb7faa55
+[   16.803404] gpu: pas I3: VBIOS prin PROM: ok
+[   16.842557] gpu: pas I3: descriptorul FWSEC: ok
+[   16.881854] gpu: bar0 r 0x8241e0 = 0x00000003
+[   16.921232] gpu: pas I6 pregatire: semnatura FWSEC aleasa (doar citire): ok
+[   16.960726] gpu: bar0 r 0x1183a4 = 0x00002000
+[   17.000949] gpu: bar0 r 0x1fa828 = 0x00000000
+[   17.040567] gpu: pas I6 pregatire (doar citire): ok
