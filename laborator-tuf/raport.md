@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 05:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 05:20 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 78: procente la imagini și copii în grid
+## Acum — N2, lotul 79: imagini întinse în flex, controale de formular
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
+
+- O imagine întinsă pe înălțimea unui rând flex își ia lățimea din acea înălțime (nu mai rămâne la mărimea fișierului).
+- Câmpurile de formular nu se mai deformează proporțional când li se schimbă o singură dimensiune.
+- +9 teste (așezare 9004, flex / grid 1883), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 78: procente la imagini și copii în grid
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
 
