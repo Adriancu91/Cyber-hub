@@ -1,1 +1,1 @@
-liber · terminat 2026-12-08 12:50 · următorul pas: după `verificat` la C-191, C191-2 `--pasi-513 N` + rândurile pachetului F7
+ocupat · început 2026-12-08 14:40 · sarcina: C191-2 (P6-409) --pasi-513 N + rândurile pachetului F7 · estimat gata: 16:40
