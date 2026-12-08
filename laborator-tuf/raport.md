@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 05:11 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 05:15 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 77: grid, coloane refăcute pentru copii procentuali
+## Acum — N2, lotul 78: procente la imagini și copii în grid
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
+
+- O imagine cu înălțime în procente care nu are față de ce se calcula își ia înălțimea din proporții.
+- Copiii cu înălțime procentuală ai unui element de grid întins primesc înălțimea rândului.
+- +2 teste (flex / grid 1876 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 77: grid, coloane refăcute pentru copii procentuali
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
 
