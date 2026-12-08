@@ -28,7 +28,7 @@ Legătura workstation ↔ TUF: Tailscale.
 ## Excepții în vigoare (le scrie doar centrul, cu data și cu până când)
 | De când — până când | Ce | Aprobat |
 |---|---|---|
-| 8 dec 12:00 — până la rândul „ÎNCHEIAT” de la C-190 | pauza C-190: lucrează doar proiectele cu rând `REPORNIT` (de la 12:05: `cyber-universe`); Kronos rulează doar S171 (noaptea 8→9 dec, de la 19:00) | Adrian, 8 dec 09:27 și 12:02 |
+| 8 dec 12:00 — până la rândul „ÎNCHEIAT” de la C-190 | pauza C-190: lucrează doar proiectele cu rând `REPORNIT` (8 dec: `cyber-universe` 12:05, `cyber-gpu` și `laborator-tuf` 12:22); Kronos rulează doar S171 (noaptea 8→9 dec, de la 19:00) | Adrian, 8 dec 09:27 și 12:02 |
 | 8 dec 11:50 — până la `REPORNIT: kronos` | supraveghetorul Kronos e pornit doar ca să vegheze S171: nu aprobă nimic nou, nu face curățenie | Adrian, 8 dec 11:44 (SG-15) |
 
 ## Bancul de teste de pe TUF
@@ -42,4 +42,4 @@ Legătura workstation ↔ TUF: Tailscale.
 | Cyber-GPU | la 3 ore, la :05 |
 | Centrul | verificări la :50, din 2 în 2 ore între 07 și 23, plus o trezire pentru fiecare rezultat așteptat; niciodată fără o trezire în așteptare |
 
-Cât ține pauza C-190, o sesiune pornește doar după rândul ei `REPORNIT` de la C-190: OS — repornit pe 8 dec la 12:05, cu orarul de mai sus; Cyber-GPU — încă oprit.
+Cât ține pauza C-190, o sesiune pornește doar după rândul ei `REPORNIT` de la C-190: OS — repornit pe 8 dec la 12:05; Cyber-GPU — repornit pe 8 dec la 12:22; amândouă cu orarul de mai sus.

@@ -26,6 +26,8 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 - `VEGHE: supraveghetorul Kronos, 2026-12-08 11:50` — pornit doar ca să vegheze S171 [SG-15, „da” la 11:44]: nu aprobă nimic nou, nu face curățenie, nu preia C-194. Starea și jurnalul lui din hub le scrie ca de obicei.
 - rezultat: predările proiectelor și pachetul ședinței sunt în `sedinta/2026-12-08/`. Răspunsurile lui Adrian la SG-1 … SG-15: `DECIZII.md`, 8 dec 11:44. Cele patru sarcini programate au fost oprite pe 8 dec la 11:32.
 - `REPORNIT: cyber-universe, 2026-12-08 12:05` — „da”-ul lui Adrian la 12:02. Sarcina programată are textul nou și orarul la 2 ore (:35); prima sesiune face doar curățenia din C-191 și se oprește până la `verificat`. Probele OS de zi se pot relua, pornite doar de centru.
+- `REPORNIT: cyber-gpu, 2026-12-08 12:22` — „da gpu” (Adrian, 12:20). Textul nou al sarcinii, orarul la 3 ore (:05); prima sesiune (15:05) face doar curățenia din C-192.
+- `REPORNIT: laborator-tuf, 2026-12-08 12:22` — „da laborator” (Adrian, 12:20). Prima sesiune face doar curățenia din C-193; mesajul de pornire i-l lipește Adrian.
 
 ## Deschise dinainte de ședință
 
