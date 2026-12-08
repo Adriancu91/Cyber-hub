@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 06:44 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 06:51 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 96: înălțime în procente cu aspect-ratio
+## Acum — N2, lotul 97: elemente absolute mai adânci într-o grilă
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Un element `position: absolute` al cărui bloc conținător e o grilă poziționată își ia aria din liniile grilei chiar dacă nu e copil direct al ei.
+- O arie care se termină după coloane `auto-fit` strânse se oprește la ultima coloană deschisă.
+- +8 teste flex / grid (1948 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 96: înălțime în procente cu aspect-ratio
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
