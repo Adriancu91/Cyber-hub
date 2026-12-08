@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 02:34 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 02:46 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 62: aspect-ratio în grid
+## Acum — N2, lotul 63: înălțimi procentuale cu aspect-ratio
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
+
+- O înălțime în procente fără bază se poartă ca „auto”, deci raportul dă înălțimea.
+- Gridul își măsoară corect coloanele când un element are înălțime în procente într-un rând fix (de ex. o imagine cu height: 100%).
+- +10 teste (așezare 8966, flex / grid 1821), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 62: aspect-ratio în grid
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
 
