@@ -1,0 +1,13 @@
+2026-12-08 07:24 tura 1
+**Acum:** calculatorul a pornit de 3,6 secunde (pornire in circa 3 s). Ruleaza lista automata, primul test din 3 (*test-placa*, cu multe probe), cu raportul in `/usb/auto/raport-20261208-0724.txt`. Nu exista alte lucrari in curs.
+
+**Cifre:** inca nu sunt date de la test (pasi, viteza, pierderi). Nici temperatura nu apare in date. Memoria libera este de aproximativ 130 GB, iar sistemul foloseste circa 47 MB. Spatiul intern de lucru (heap) e plin in proportie de 96% (23.422 din 24.472 KiB).
+
+**Hardware:** mouse-ul, tastatura, stick-ul USB de 30 GB si cele doua discuri (SSD NVMe de 512 GB si Kingston de 240 GB) au fost gasite. Internetul merge, dar placa de retea s-a conectat doar la 100 Mb/s.
+
+**Abateri:**
+- Placa de retea a raportat la pornire ca un semnal de initializare (LAN_INIT_DONE) nu a venit, totusi functioneaza.
+- Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
+
+Nu apar erori sau avertismente.
+
