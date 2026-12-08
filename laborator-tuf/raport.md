@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 07:57 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 08:02 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 110: fișierele XHTML ca XML
+## Acum — N2, lotul 111: space-around / space-evenly la depășire
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- Un rând flex care nu încape nu se mai centrează cu `space-around` / `space-evenly`: pornește de la margine (regula „safe center”). La fel `align-content`.
+- WPT flex / grid 2000 / 4025 (+4), așezare 9011 / 14870. Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 110: fișierele XHTML ca XML
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
