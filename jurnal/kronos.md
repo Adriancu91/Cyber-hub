@@ -283,3 +283,4 @@
 - 2026-12-08 08:15 · S170 verificat: „L3 se păstrează la 76 min” (română 1,3977 vs 1,4153, g −0,0176); bugetul dublu singur −0,113. S171 aprobat: A la 152 min, fără/cu L3, noaptea 8→9. S172 (L3 în rețeta de bază) propus pentru Adrian. Nicio comandă nouă.
 - 2026-12-08 11:15 · C-190: predarea pentru ședință scrisă sus în stare/kronos.md. Pauză de la 12:00; Kronos face doar S171 la noapte (aprobat 08:15) și raportul de dimineață. Nimic nou în cyberspace de la 08:15.
 - 2026-12-08 17:15 · Veghe (C-190): deciziile ședinței trecute în coadă (SG-7: S172 încă nu; SG-6 a; SG-5). S171 rămâne la noapte de la 19:00 — workstation-ul trebuie scos din OS (formatarea C-188, 17:12) până atunci. Nicio comandă nouă pentru kronos (C-194 în așteptare).
+- 2026-12-08 20:15 · Workstation-ul înapoi în Windows; S171 (0) pornit 19:39 (pytest 1726, SHA 21/21), la 20:14 3.400 MB / 61 °C. Nicio comandă nouă pentru kronos (C-194 în așteptare).
