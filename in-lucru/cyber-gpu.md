@@ -1,1 +1,1 @@
-liber · terminat 2026-12-08 07:11 · următorul pas: F-6 / F-6′ / F-7 / F-7′ cu f7_verdict când OS-ul rulează --pas-atentie-fa (os-630 pe stick, așteaptă da-ul lui Adrian); altfel nimic socotit fără placă în C-157 / C-173
+ocupat · început 2026-12-08 08:11 · sarcina: C-173 F — citesc primul rând F7 de pe placă (os-630, ciclul 07:56) cu f7_verdict · estimat gata: 09:41
