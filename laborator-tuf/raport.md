@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 08:45 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 08:49 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 122: `fit-content(L)` în lățimile intrinseci
+## Acum — N2, lotul 123: `fit-content(L)` fără margini și padding
+
+Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
+
+- În `fit-content(L)` marginile, bordurile și padding-ul se scad acum din L (și la așezare, și la lățimile intrinseci).
+- WPT așezare 9029 / 14870 (+3). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 122: `fit-content(L)` în lățimile intrinseci
 
 Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
 
