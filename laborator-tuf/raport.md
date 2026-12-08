@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 05:48 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 05:52 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 85: tabele în flex, înălțimea fără legende
+## Acum — N2, lotul 86: tabelele în flex nu se mai strâng
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Un tabel pus într-un container flex îngust nu mai devine mai îngust decât conținutul lui (textul și celulele nu se mai revarsă peste el).
+- +7 teste (flex / grid 1921 / 4025), 0 pierdute; QEMU 5/5.
+- Lăsat: un caz de tabel cu legendă și înălțime fixă într-un rând flex (încercarea strica alte teste).
+
+## Gata — N2, lotul 85: tabele în flex, înălțimea fără legende
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
