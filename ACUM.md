@@ -1,13 +1,14 @@
 # ACUM — unde suntem
 
-**Actualizat:** 2026-12-08 12:00 · **de:** centrul de comandă · Ține locul lui `PANOU.md`. Amănuntele: `stare/`, `COMENZI.md`.
+**Actualizat:** 2026-12-08 11:59 · **de:** centrul de comandă · Ține locul lui `PANOU.md`. Amănuntele: `stare/`, `COMENZI.md`.
 
 ## Așteaptă de la tine, Adrian
 1. „Da” pentru repornirea fiecărui proiect, pe rând: OS → Cyber-GPU → laboratorul. Kronos iese din „doar veghe” după ce citim S171.
 2. Ziua și ora vizitei la workstation (30–45 de minute). Lista: `sedinta/2026-12-08/PLAN.md` §7.6.
 3. Cele două drepturi tehnice (tokenul de pe TUF; tag nou la Cyber-GPU) — te ghidează centrul.
 4. De pe workstation, doar cu „da”: curățenia rapoartelor vechi de pe stick; fișierul rătăcit `--help` din dosarul Kronos.
-5. Mai târziu: notarea examenelor Kronos pe TUF; unde rulează executantul Kronos după mutarea în OS; propunerea „`std` pentru OS”.
+5. La un record nou mai aducem la zi `rezumate/evaluare-investitor.md`, sau intră la „prezentările nu se actualizează acum”?
+6. Mai târziu: notarea examenelor Kronos pe TUF; unde rulează executantul Kronos după mutarea în OS; propunerea „`std` pentru OS”.
 
 ## Proiectele
 | Proiect | Acum | Următorul pas |
@@ -33,6 +34,6 @@ Rânduri de probă rămase pentru când se reia placa: pachetul F7; „adunare-2
 | Valoarea proiectului în € (aceeași cifră, urmărită în timp) | centrul | la cerere |
 | Un singur reper Windows (azi apar trei valori) | Cyber-GPU + centrul | C-192 nr. 3 |
 | După formatarea SSD-ului: reverificat cum găsește paznicul stick-ul | centrul | la vizită |
-| Textele vechi ale sarcinilor programate, copiate în arhivă | centrul | înainte de a pune textele noi |
+| Textele noi ale sarcinilor programate (cele vechi sunt în `arhiva/2026-12-08/sarcini-programate-vechi.md`) | centrul | la repornirea fiecărui proiect |
 | Chatul centrului: stick-ul neconectat și fără linie de comandă pe workstation | centrul + Adrian | înainte de prima probă |
 | Amintirile condiționate | centrul | `AMINTIRI.md` |
