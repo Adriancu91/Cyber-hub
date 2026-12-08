@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 09:07 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 09:12 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 126: `min/max-width: stretch`, margini lângă float-uri
+## Acum — N2, lotul 127: element înlocuit întins lângă un float
+
+Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
+
+- Un canvas / o imagine de bloc cu `width: stretch` umple acum banda liberă de lângă float-uri.
+- WPT așezare 9040 / 14870 (+2). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 126: `min/max-width: stretch`, margini lângă float-uri
 
 Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
 
