@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 09:00 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 09:07 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 125: `stretch` la elemente absolute
+## Acum — N2, lotul 126: `min/max-width: stretch`, margini lângă float-uri
+
+Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
+
+- `min-width` / `max-width: stretch` sunt acum înțelese; un bloc care începe un context nou lângă un float își poate întinde marginile peste float.
+- WPT așezare 9038 / 14870 (+2). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 125: `stretch` la elemente absolute
 
 Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
 
