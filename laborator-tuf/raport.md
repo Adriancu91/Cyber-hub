@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 05:32 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 05:37 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 82: grid, piste goale restrânse
+## Acum — N2, lotul 83: grid, rânduri în procente și fracții
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Într-un grid fără înălțime fixă, rândurile date în procente sau în fracții mici (sub 1) se calculează a doua oară, față de înălțimea pe care o formează; la fel în grid-lanes.
+- +9 teste (flex / grid 1902 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 82: grid, piste goale restrânse
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
