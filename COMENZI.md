@@ -45,6 +45,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 
 ### C-188 · cyber-universe · Formatarea SSD-ului SATA nou, confirmată de la distanță
 - data: 2026-12-07 10:12 · de la: Adrian (7 dec 10:11 „Da de la distanță”)
+- **pornit** 2026-12-08 17:12 (centrul, cu „da formatare” al lui Adrian la 17:11, Adrian de față): `os-630`, lista `ceas 60` / `agent-disc 41 …` / `cpu proba-rezervare 500`; `hub\permite-disc` pus pe stick.
 - stare: blocat — așteaptă vizita lui Adrian (SG-9; PLAN §7.6 nr. 2)
 - ce: SSD-ul SATA nou devine discul OS-ului. Formatarea se face cu comanda semnată `pregateste-disc-semnat` (P6-400) și doar dacă pe stick există fișierul `hub/permite-disc`. Garduri: un singur disc SATA de acea mărime, o singură partiție goală de cel puțin 90 GiB; discul NVMe cu Windows e refuzat mereu; raportul arată tabela înainte și după. Fără serii de disc în hub.
 - rezultat: codul e gata, în `os-624` și în versiunile de după (7 dec). Rămâne la centru: fișierul `hub/permite-disc` pe stick și rândul semnat, cu Adrian de față.
