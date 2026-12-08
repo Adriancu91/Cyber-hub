@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 06:19 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 06:23 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 90: reparat roșul din CI (navigatorul cădea pe docs.python.org)
+## Acum — N2, lotul 91: butoane cu mărimea ca în browsere
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Butoanele și listele de alegere (select) au acum lățimea cerută de pagină cu tot cu chenar, ca în browsere (înainte ieșeau cu câțiva pixeli mai late).
+- +4 teste (flex / grid 1934 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 90: reparat roșul din CI (navigatorul cădea pe docs.python.org)
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
