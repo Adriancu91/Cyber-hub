@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 07:28 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 07:32 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 103: calc(infinity) și baze flex fixe
+## Acum — N2, lotul 104: imaginea într-o coloană flex strâmtă
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- Într-o coloană flex prea scundă, o imagine nu se mai micșorează sub înălțimea care îi vine din lățime prin raport (minimul automat), chiar dacă are o înălțime dată mai mare.
+- +3 teste flex / grid (1977 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 103: calc(infinity) și baze flex fixe
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
