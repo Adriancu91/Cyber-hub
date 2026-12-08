@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 07:36 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 07:40 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 105: imaginea într-un rând flex strâmt
+## Acum — N2, lotul 106: `flex-basis: fit-content(…)` și `stretch(…)`
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- `flex-basis` înțelege acum `fit-content(L)` și `stretch(L)`; un element flex cu `width: fit-content(L)` se socotește la fel.
+- +2 teste flex / grid (1982 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 105: imaginea într-un rând flex strâmt
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
