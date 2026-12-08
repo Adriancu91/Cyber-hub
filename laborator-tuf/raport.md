@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 08:06 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 08:10 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 112: `left` / `right` într-o coloană flex
+## Acum — N2, lotul 113: înălțimea în procente a unui float
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- Un float cu `height` în procente primea 0; acum ia procentul din înălțimea blocului părinte.
+- WPT așezare 9017 / 14870 (+6), flex / grid 2009 / 4025 (+2). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 112: `left` / `right` într-o coloană flex
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
