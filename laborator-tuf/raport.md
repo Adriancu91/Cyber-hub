@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 07:23 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 07:28 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 102: coloana flex cu max-height
+## Acum — N2, lotul 103: calc(infinity) și baze flex fixe
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- `calc()` înțelege acum constantele `pi`, `e`, `infinity`, `NaN`; un `flex-grow` infinit ia tot spațiul liber.
+- O bază flex în procente, într-o coloană fără înălțime, se socotește după conținut; un element flex fix (fără creștere / micșorare) cu bază în px contează cu lățimea bazei când se măsoară rândul.
+- +3 teste flex / grid (1974 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 102: coloana flex cu max-height
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
