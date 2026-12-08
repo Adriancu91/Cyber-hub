@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 07:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 07:13 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 99: rândul flex unic și min-height
+## Acum — N2, lotul 100: coloane flex fără înălțime dată
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- Într-o coloană flex fără înălțime dată, un element care are doar înălțimea conținutului nu le mai dă copiilor o înălțime sigură: `height: 50%` la un copil rămâne `auto`, ca în browsere.
+- +1 test flex / grid (1962 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 99: rândul flex unic și min-height
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
