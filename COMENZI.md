@@ -88,6 +88,14 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 - de știut: Wi-Fi e de acum al laboratorului (C-118 închisă ca „mutat la laborator”). Panoul live rămâne pe pauză. Simulările pentru Kronos (L5b, R2, R6, N1) doar la cerere. Procesele de fundal de pe TUF (`ci-tuf.sh`, serviciul panoului, raportul de duminică) le pornește și le oprește doar laboratorul, la cererea centrului.
 - rezultat: curățenia gata: `raport.md` întreg în `arhiva/2026-12-08/laborator-tuf/` (verificat la octet), în loc o trimitere scurtă; `stare/` (27 de rânduri), `jurnal/`, `in-lucru/laborator-tuf.md` noi; `navigator-progres.md` (32,0 %) și `ECOSISTEM.md` la zi (doar `wip/tuf-navigator-n2` e neunită). Nimic șters, nimic pornit sau oprit pe TUF.
 
+### C-195 · cyber-universe · Paznicul a înghețat workstation-ul la proba din 8 dec; permisiunea de formatare de unică folosință
+- data: 2026-12-08 18:20 · de la: Adrian (chat 18:16 „poți să analizezi de ce s-a blocat?”; 18:14 paznicul rămâne pe stick ca proba să meargă și fără el de față)
+- stare: nou
+- ce s-a văzut (os-630, workstation, cheia `hub/permite-paznic` pe stick): `paznic proba` tastat în fereastra Terminal → niciun rând afișat; mouse-ul și ecranul înghețate complet; LED-ul stick-ului clipind continuu; nicio repornire în ~4 min; oprit de la buton. În `config/` de pe stick ultima scriere e istoricul terminalului (18:05:18); niciun jurnal după.
+- analiza centrului (de verificat, nu e verdict): shell-ul are firul lui (`term.rs`), deci așteptarea de 10 s din `tco::probe` NU putea îngheța mouse-ul → procesorul întreg s-a oprit, cel mai probabil în SMM: la primul termen TCO, PCH-ul trimite un SMI dacă `TCO_EN` (SMI_EN, PMBASE + 0x30, bitul 13) e pus, iar firmware-ul Dell îl tratează și nu mai iese / nu repornește. Codul nostru nu citește și nu atinge SMI_EN (driverul iTCO_wdt din Linux îl tratează explicit — de citit ca specificație, clean-room).
+- de făcut, în ordine: (1) în `paznic` (doar citire): afișează SMI_EN (TCO_EN, GBL_SMI_EN), GBL_SMI_LOCK și TCO1_CNT, ca să vedem pe placă ce e pornit; (2) proba nu mai pornește dacă TCO_EN e pus și nu se poate opri — spune de ce; (3) proba se poate cere și din lista automată, cu cheia de pe stick, ca s-o poată porni centrul fără Adrian de față (pornirea rămâne cu „da”-ul lui în chat); (4) `hub/permite-disc` devine de unică folosință: după `pregateste-disc: GATA` OS-ul îl redenumește `permite-disc-folosit-<data>`; (5) ceasul plăcii pe workstation e pe ora locală (Windows) — o setare „ceasul plăcii e ora locală”, ca fusul să poată fi UTC+2. Totul testat în QEMU; pe placă doar prin probă pornită de centru.
+- rezultat:
+
 ### C-194 · kronos · După ședință: curățenia cozii, apoi coada nouă
 - data: 2026-12-08 11:50 · de la: Adrian (prin centru; SG-1 … SG-15, `DECIZII.md` 8 dec 11:44)
 - stare: în așteptare — devine `nou` când centrul scrie `REPORNIT: kronos` la C-190 (după citirea S171). Până atunci supraveghetorul doar veghează S171.
