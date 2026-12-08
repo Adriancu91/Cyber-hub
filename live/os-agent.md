@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-08 07:57 (ceasul OS-ului) · tura 16 · fara abateri noi
+**Actualizat:** 2026-12-08 07:59 (ceasul OS-ului) · tura 17 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-08 07:57, acum)
+## Rezumatul lui Claude (2026-12-08 07:57; urmatorul la abatere sau la ~10 min)
 **Ruleaza acum:** lista automata e la ultimul pas (3/3), testul pe placa video (nr. 3), pornit la 1922 s. Rezultatele lui nu au aparut inca: nu exista pasi, viteza, pierderi sau temperatura.
 **Lantul anterior de pe placa:** toti cei 17 pasi au trecut, cu 4937 de scrieri. Adaptoarele au refuzat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Placa are 8192 MiB memorie video.
 **Abatere:** trimiterea rapoartelor pe GitHub (gh-trimite --rapoarte) a esuat, cu codul 1. Preluarea de pe GitHub (gh-ia) a mers.
@@ -15,17 +15,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1935.18 s
+pornit de 2074.58 s
 $ mem
-memorie: libera 129532 MiB, folosita 1247132 KiB (heap 24465 / 906928 KiB)
+memorie: libera 129496 MiB, folosita 1284000 KiB (heap 32323 / 906928 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 3116, primite 3899
+  pachete trimise 3285, primite 4132
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1d64000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01d64000, RDBAH 00000000, RDH 0000001b, RDT 0000001a, TDH 0000000c, TDT 0000000c (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01d64000, RDBAH 00000000, RDH 00000004, RDT 00000003, TDH 00000015, TDT 00000015 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261208-0724.txt); ultimul rand pornit: [3/3] test-placa --tablou-viteza --antrenare-mini --vram --antrenare-513 --placi3 --mm-placi --colsum-impartit --mixt-513 --mixt-513-rapid --lot-prin-ram --doua-locuri --atentie-tc16 --atentie-v4 --atentie-ds --pas-v5 --pas-v6 --pas-v7 --pas-v8 --pas-v8-garda --pas-atentie-fwd-tc --pas-rezidual-lipit --pas-gelu-lipit --pas-v8r --pas-gelu-inainte-lipit --pas-rezidual-inainte-lipit --pas-coada-pf --pas-v9 --pas-100k --pas-treapta --pas-v9-nt-plin --pas-q8 --date-reale --lot-513 6
@@ -33,9 +33,5 @@ in lucru (/usb/auto/raport-20261208-0724.txt); ultimul rand pornit: [3/3] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[1906.260] INFO  gpu: gpu0: i12-q8-matvec: TRECE
-[1906.260] INFO  gpu: gpu0: i13-strat: TRECE
-[1906.270] INFO  gpu: gpu0: i14-simbol: TRECE
-[1906.270] INFO  gpu: gpu0: bus-master-oprit: TRECE
-[1906.270] INFO  gpu: gpu0: tur-dupa: TRECE
+[2072.320] INFO  gpu: jurnal: pas i12-q8-matvec: ok
 ```
