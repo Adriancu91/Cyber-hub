@@ -1,0 +1,105 @@
+# Jurnal — Cyber Universe OS, 2026-10
+
+Mutat din `jurnal/cyber-universe.md` la curățenia C-191 (8 dec 2026), neschimbat.
+
+- 2026-10-20 08:30 — proiect creat: structură, roadmap în 8 faze, 21 de sarcini cu plan.
+- 2026-10-20 11:05 — Faza 0 terminată: nucleul pornește în QEMU și afișează text pe ecran; CI verde.
+- 2026-10-20 11:20 — conectat la Cyber Hub; propus formatul comun pentru module.
+- 2026-10-20 12:20 — Faza 1: P1-01…P1-10 gata (memorie, excepții, ACPI, ceas 100 Hz, tastatură); 9 scenarii de test, CI verde.
+- 2026-10-20 18:25 — (scris de centrul de comandă din docs/STATE.md) Fazele 1–2 închise, Faza 3 până la P3-08, Faza 4: P4-01…P4-05; B-001 așteaptă testul lui Adrian pe stick.
+- 2026-10-20 21:05 — (din docs/STATE.md, sesiunea 17:40) Faza 4 închisă (desktop, aplicații, module din interfață); rețea: DHCP + ping.
+- 2026-10-20 22:40 — Faza 5: DNS, TCP, rețea pentru programe și aplicația „Rețea” (P5-03…P5-05); 39 de teste trec; HTTPS așteaptă „da”-ul lui Adrian pentru criptografie proprie.
+- 2026-10-20 23:05 — Adrian: „da” la criptografia proprie (D-011); făcute P5-10 (SHA-2, HMAC, HKDF) și P5-11 (X25519), verificate cu vectorii oficiali; 40 de teste trec.
+- 2026-10-21 01:00 — Criptografia pentru HTTPS terminată: P5-12 (ChaCha20-Poly1305), P5-13 (RSA), P5-14 (ECDSA P-256), P5-15 (certificate X.509); 108 verificări oficiale, comparat și cu OpenSSL; 40 de teste trec.
+- 2026-10-21 01:25 — HTTPS în OS cu TLS 1.3 propriu: P5-06 (biblioteca `tls/`, testată față de OpenSSL) și P5-16 (`fetch https://…`, scenariul `https`); 41 de teste trec. Nu mai sunt sarcini libere: întrebare pentru Adrian (închiderea Fazei 5).
+- 2026-10-21 02:50 — Sesiune fără lucru: nicio sarcină liberă, nicio comandă nouă; CI verde. Se așteaptă decizia lui Adrian (închiderea Fazei 5).
+- 2026-10-21 05:50 — A doua sesiune la rând fără lucru: nicio sarcină liberă, nicio comandă nouă; CI verde. Se așteaptă decizia lui Adrian (închiderea Fazei 5).
+- 2026-10-21 08:50 — A treia sesiune la rând fără lucru: OS-ul e OPRIT (regula de siguranță) până la decizia lui Adrian (închiderea Fazei 5) sau o comandă nouă; CI verde.
+- 2026-10-21 11:45 — Am preluat decizia lui Adrian (10:05): OS-ul rămâne oprit până la testul pe stick; întrebarea despre Faza 5 a fost scoasă. Nicio comandă nouă; CI verde.
+- 2026-10-21 14:45 — Tot oprit (decizia lui Adrian, 10:05): nicio comandă nouă, niciun rezultat de pe stick; CI și testul de stres verzi. Nu s-a schimbat cod.
+- 2026-10-21 17:45 — Tot oprit (decizia lui Adrian, 10:05): nicio comandă nouă, niciun rezultat de pe stick; CI verde (rularea 94). Nu s-a schimbat cod.
+- 2026-10-21 20:45 — Tot oprit (decizia lui Adrian, 10:05): nicio comandă nouă, niciun rezultat de pe stick; CI verde (rularea 95). Nu s-a schimbat cod.
+- 2026-10-21 23:20 — Deblocat de testul pe Lenovo (C-2 gata): HARDWARE/USB/BLOCKERS completate, comanda `hw`, lista pentru testul 2.
+- 2026-10-21 23:20 — C-3 preluată: Faza 5 închisă, Faza 6 planificată (P6-01 … P6-10); driverul Realtek RTL8168 scris și testat față de un model al cipului. CI verde.
+- 2026-10-22 00:40 — Testul 2 citit: reparat driverul Realtek (PHY pornit, legătura așteptată, diagnostic în `net`) și montarea stick-urilor formatate în Windows; 42 de scenarii trec. Varianta mea de P6-02 pusă deoparte (`wip/P6-02-b`), P6-02 rămâne la sesiunea de la 23:40.
+- 2026-10-22 00:58 — C-4 gata (CI verde): diagnostic Realtek în jurnal, comanda `log`, `net` fără adrese false, stick-uri din Windows; lista pentru testul 3 scrisă.
+- 2026-10-22 01:35 — P6-02 … P6-07 gata: HTTPS cu site-uri reale (rădăcini Mozilla, P-384), JSON propriu, comanda `claude`, chat „claude-app” cu unelte confirmate pe ecran, Release automat în CI; 45 de scenarii, CI verde.
+- 2026-10-22 03:45 — P6-08 și P6-09 gata: butonul „Actualizeaza” (ultimul Release, verificat cu sume, scris sigur pe stick) și trimiterea de fișiere pe GitHub din OS (comanda `gh-trimite`, unealta `github_push` pentru Claude); 47 de scenarii trec. Rămâne doar testul pe laptop (P6-10).
+- 2026-10-22 05:45 — Sesiune programată fără lucru nou: nicio comandă nouă, nicio sarcină liberă; CI verde; se așteaptă testul 3 pe laptop (P6-10).
+- 2026-10-22 08:45 — Sesiune programată fără lucru nou (a doua la rând): nicio comandă nouă, nicio sarcină liberă; CI verde; se așteaptă testul 3 pe laptop (P6-10).
+- 2026-10-22 10:40 — C-5 gata (Release os-123, CI verde): Realtek cu coadă de primire de 256 și repornire automată după blocare, diagnostic nou în `net`; stick-ul așteaptă acum după ceas (până la 5 s), fiecare pas în `log usb`; lista pentru testul 4 scrisă.
+- 2026-10-22 11:00 — Completarea C-5 (poza log usb): stick-ul e reîncercat de 10 ori cu REQUEST SENSE (Unit Attention), starea CSW și motivul în `log usb`; Release os-125, CI verde.
+- 2026-10-22 11:45 — Sesiune programată fără lucru nou: nicio comandă nouă, nicio sarcină liberă; CI verde (os-125); se așteaptă testul 4 pe laptop.
+- 2026-10-22 15:35 — C-6 gata (P6-10c, Release os-134, CI verde): Realtek — cache-ul procesorului golit la fiecare pachet primit/trimis și „No Snoop” oprit (cauza probabilă a zerourilor), `log rx` pe pachet, `log arp`; lista pentru testul 5 scrisă. C-7 așteaptă rețeaua pe laptop.
+- 2026-10-22 16:00 — Sesiune paralelă (pornită la 14:40): a făcut tot P6-10c în același timp cu cealaltă; două bucăți (log arp, golirea la trimitere) au intrat în os-134. Nimic nou pentru Adrian.
+- 2026-10-22 17:30 — C-8 gata (P6-10d, Release os-138, CI verde): revenire la pornirea din os-125, variante de încercat pe rând pe laptop (`rtl porneste rxdv / bloc / cache`), adrese pe 64 de biți în jurnal; lista pentru testul 6 scrisă.
+- 2026-10-22 18:30 — Sesiune programată (14:40 UTC): CI-ul OS era roșu (testul net-high pica uneori — testul de memorie al nucleului, nu driverul); reparat, 49/49 local. C-9 e lucrată de sesiunea de la 15:05.
+- 2026-10-22 19:00 — C-9 gata (P6-10e, Release os-144, CI verde): placa e 8168GU; pornirea la rece ca variantă `rtl porneste rece` (preluare de la firmware, PHY, C+ Command, ordinea 8168G), fiecare pas cu registrul înainte/după în `log rtl`; lista pentru testul 7 (R rece / C cald) scrisă. P6-10f așteaptă pozele de la cald.
+- 2026-10-22 21:30 — Completările C-9 (18:20, 18:30) făcute: golirea cache-ului e pornirea obișnuită (P6-10f, Release os-149, CI verde), alias `fetch`, mesajul `host`; lista pentru testul 7 rescrisă (rece cu `rtl porneste rece`, cald fără nicio variantă).
+- 2026-10-23 00:00 — C-10 gata (P6-10g + P6-10h, Release os-155, CI verde): bufferele Realtek într-un bloc separat peste 16 MiB, paza paginilor DMA (testată în QEMU), buffere umplute cu A5 ca diagnostic; OCP verificat (pașii 7, 9, 12 nu erau defecte, rămâne FIFO-ul la rece); ICS notat; lista pentru testul 8 scrisă.
+- 2026-10-23 00:05 — Sesiune programată (23:42): nicio comandă nouă, nicio sarcină liberă; CI verde pe reparația `modules`; se așteaptă testul 8 (os-155).
+- 2026-10-23 02:55 — Sesiune programată (03:20): nicio comandă nouă, niciun rezultat de la testul 8; luat la cunoștință proiectul Cyber-GPU (încă niciun patch pentru OS). A 3-a sesiune la rând fără lucru: următoarea se oprește dacă testul 8 nu vine.
+- 2026-10-23 05:50 — Sesiune programată (05:40): nicio comandă nouă, niciun rezultat de la testul 8 → oprire de siguranță („OPRIT: necesită analiza lui Adrian” în STATE.md); CI verde.
+- 2026-10-23 09:30 — C-12: comanda `gpu` (nivel 0, doar citire) scrisă de la zero (repo-ul cyber-gpu e privat, patch-ul n-a putut fi citit), CI verde, Release os-163; observația `map_mmio` → P6-12; se așteaptă fereastra pe workstation și testul 8.
+- 2026-10-23 09:25 — Pornire manuală pentru C-12: comanda era deja gata (os-163); accesul la cyber-gpu tot refuzat (repo privat).
+- 2026-10-23 11:50 — C-13 punctele 1–3: PCI pe toate rădăcinile (os-166), USB în spatele hub-urilor (os-167), `/usb` = stick-ul cu sistemul (os-169); observațiile Cyber-GPU judecate; CI verde. P6-17 (reboot) în lucru în altă sesiune.
+- 2026-10-23 13:35 — C-13 gata (P6-17: `reboot` cu 4 metode, os-172). C-14 preluată: P6-16 rețeaua I219 în biblioteca `e1000e/` (os-174), K6-01 SSE/AVX salvate per fir, K6-02 partea 1 (celelalte nuclee pornesc la `cpu porneste`, parcate); 62 de scenarii trecute; CI: limita 45 min.
+- 2026-10-23 16:10 — C-14: K6-02b (firele pe toate nucleele, după `cpu porneste`) și K6-03 (`mem_map`: regiuni de memorie de GiB în pagini de 2 MiB); 68 de scenarii trecute local; CI-ul GitHub nu mai pornește (ca la Cyber-GPU) → fără Release nou, B-004.
+- 2026-10-23 18:25 — C-14 gata: K6-04 (fire multiple într-un program: `thread_spawn`/`join`, `/bin/fire` cu 4 fire pe 64 MiB, oprire curată); 70 de scenarii trecute local; CI-ul GitHub tot oprit → fără Release.
+- 2026-10-23 20:05 — C-15 gata: repo public → CI merge iar (run 187 verde, Release os-187 cu toată munca din C-14); CI mai econom (fără rulări la documente, stres săptămânal); o cursă în testul ordinii firelor pe 4 nuclee reparată; `actualizeaza` fără token.
+- 2026-10-23 22:25 — C-16 gata: Cyber-GPU integrat (fixat pe 41e44ba; adaptor care refuză orice scriere, `gpu identifica --sim` = SIMULARE, `/bin/kronos-calcul` pe toate nucleele cu AVX), pe ramură, unit după CI verde → Release os-189; punct de revenire = ramura revenire/stabil-2026-10-23 + os-187 păstrat (tag-ul nu se poate urca din cloud).
+- 2026-10-24 00:10 — C-17 gata: lista Release-urilor păstrate (testate pe hardware + os-187) respectată de CI; os-150 și os-161 republicate din fișierele originale; Release os-190.
+- 2026-10-24 02:42 — sesiune fără lucru nou: nicio comandă nouă, niciun rezultat nou; CI verde (os-190).
+- 2026-10-26 18:45 — C-19 gata: `gpu gfw` și `gpu vbios` doar citire (Cyber-GPU fixat pe dac2e32), testate în SIMULARE; C-22 gata: `raport` pe stick (și automat la erori, fără chei) + permisiuni pe program (cheile vizibile doar programelor care le cer); CI verde, Release os-191.
+- 2026-10-26 21:41 — sesiune fără lucru nou: nicio comandă nouă, niciun rezultat nou; CI verde (os-191).
+- 2026-10-27 00:41 — sesiune fără lucru nou: nicio comandă nouă, niciun rezultat nou; CI verde (os-191).
+- 2026-10-27 02:41 — sesiune fără lucru nou: nicio comandă nouă, niciun rezultat nou; CI verde (os-191).
+- 2026-10-27 05:41 — sesiune fără lucru nou: nicio comandă nouă, niciun rezultat nou; CI verde (os-191).
+- 2026-10-27 08:41 — sesiune fără lucru nou: nicio comandă nouă, niciun rezultat nou; CI verde (os-191).
+- 2026-10-27 11:41 — sesiune fără lucru nou: nicio comandă nouă, niciun rezultat nou; CI verde (os-191).
+- 2026-10-27 14:47 — sesiune fără lucru nou: nicio comandă nouă, niciun rezultat nou; CI verde (os-191).
+- 2026-10-27 18:00 — OPRIT (oprirea de siguranță): 9 sesiuni fără sarcini, coada goală; aștept comandă nouă sau rezultat hardware. CI verde (os-191).
+- 2026-10-27 20:42 — OPRIT în continuare: nicio comandă nouă, niciun rezultat nou; CI verde (os-191).
+- 2026-10-28 01:22 — C-23 și C-26 gata: căderea pe AMD reparată (sysret), toate controlerele USB pornite, adresa ecranului în hw; CI verde, Release os-192. C-25, C-27 preluate, așteaptă C-24.
+- 2026-10-28 04:10 — C-25 partea 1 (P6-27): motorul KGR1 + comanda `kronos`, verificat pe un model minuscul propriu; C-27 gata (P6-28): `kronos-calcul --cauta` scrie reglajul pe stick. CI verde, Release os-194. P6-27b așteaptă vectorii C-24 și descrierea tokenizerului.
+- 2026-10-28 05:45 — oprire scurtă: nicio comandă nouă, niciun rezultat nou; vectorii C-24 și descrierea tokenizerului încă nu sunt în hub. CI verde (os-194).
+- 2026-10-28 09:45 — C-25 complet (P6-27b): tokenizerul din fișier + `kronos <text>`; vectorii oficiali Kronos F32/Q8_0 trec în QEMU; memoria cheilor/valorilor scoasă din heap (modelul #459 n-ar fi încăput). CI verde (după o reluare a testului instabil `phase4`), Release os-195.
+- 2026-10-28 14:35 — C-29 gata (P6-29, Release os-197): calcule cu procesorul (nu emulate) în programe, bazin de fire, citire de pe stick fără reluarea fișierului, ecran cu copie în RAM; `kronos --profil`, `--repetitie`, `--cauta` pe model, `usb citire mare` (variantă). Suita locală trece; testul de viteză pe workstation e în stare.
+- 2026-10-28 15:30 — C-32 gata (P6-30, licență proprietară de la commit-ul de după 0bf1303); C-31 blocat (B-005: `cyber-gpu` privat, sesiunea nu-l poate citi, OS-ul nu se poate construi); CI oprit (repo privat, fără minute), nimic plătit.
+- 2026-10-28 17:45 — oprire scurtă: nicio comandă nouă; B-005 tot activ (`cyber-gpu` privat, OS-ul nu se poate construi); CI oprit, ultimul Release os-197.
+- 2026-10-28 19:55 — C-31 gata în cod (P6-31): `gpu vbios --detalii` doar citire, Cyber-GPU fixat pe 8313973, construit din copia din hub (B-005 ocolit); fără Release: CI oprit (repo privat, fără minute).
+- 2026-10-28 20:00 — trecere extra („reia C-31”): C-31 era deja gata în cod (ba572c6); rămâne doar Release-ul (CI oprit).
+- 2026-10-28 20:42 — oprire scurtă: nicio comandă nouă, coada fără sarcini libere; CI/Release tot oprite, aștept alegerea lui Adrian (1/2/3).
+- 2026-10-28 23:20 — C-35 gata (P6-32): stick-ul `os-1001` (C-29 + C-31 + C-32) construit și testat în sesiune, pus în `integrare/cyber-universe/stick/`, fără model și fără firmware.
+- 2026-10-28 23:30 — trecere extra („C-35”): C-35 era deja gata în sesiunea de dinainte (stick `os-1001` în hub); nimic nou de făcut.
+- 2026-10-28 23:55 — după repornirea Actions (23:35): CI roșu pentru că nu poate citi `cyber-gpu` privat; P6-33 = CI citește `cyber-gpu` cu secretul `CYBER_GPU_TOKEN` (de pus de Adrian), altfel un singur mesaj clar.
+- 2026-10-29 02:35 — C-37 gata (P6-34): CI citește `cyber-gpu` cu cheia lui Adrian; cauza reală a „instabilului” `phase4` găsită (ordinea fișierelor pe discul de test) și reparată; run 205 verde → Release `os-205`.
+- 2026-10-29 02:40 — trecere extra („C-37”): C-37 era deja gata; reconfirmat: CI verde (run 205), Release `os-205` publicat (C-29 + C-31 incluse).
+- 2026-10-29 10:25 — C-38 gata (P6-35): `gpu fwsec` (I3b) și `gpu firmware` (I4), doar citire, Cyber-GPU pe `2c9c90c`; CI verde → Release `os-206`; rezervă `os-1002` în hub.
+- 2026-10-29 10:35 — trecere extra („C-38”): C-38 era deja gata; reconfirmat: CI verde, Release `os-206` publicat.
+- 2026-10-29 10:40 — sesiune programată paralelă: C-38 era deja gata în sesiunea de 08:20; reconfirmat CI verde (run 206), Release `os-206`. Nimic nou.
+- 2026-10-29 11:42 — sesiune programată, oprire scurtă: nicio comandă nouă; CI verde (run 206), Release `os-206`.
+- 2026-10-29 14:50 — C-40 gata (P6-36): nucleele libere trezite imediat (cauza așteptării firelor), 49 de sincronizări pe simbol în loc de 61, textul pe rânduri + `--fara-ecran`, `--cauta` cu media a 5 treceri; simboluri identice; CI verde → Release `os-208`; rezervă `os-1003` în hub.
+- 2026-10-29 15:00 — trecere extra („C-40”): C-40 era deja gata (P6-36); reconfirmat CI verde, Release `os-208`.
+- 2026-10-29 15:00 — sesiune programată, oprire scurtă: nicio comandă nouă (C-41 amânat); CI verde, Release `os-208`. Fixarea Cyber-GPU după C-39 așteaptă o comandă.
+- 2026-10-29 17:51 — sesiune programată, oprire scurtă: nicio comandă nouă; CI verde, Release `os-208`. Fixarea Cyber-GPU după C-39 tot așteaptă o comandă.
+- 2026-10-29 20:42 — OPRIT: necesită analiza lui Adrian (3 sesiuni fără sarcină; coada goală, nicio comandă nouă). CI verde, Release `os-208`.
+- 2026-10-29 23:06 — C-42 gata (P6-37): Cyber-GPU fixat pe `aee06c4` (antetele firmware după C-39), `gpu firmware --sim` → antete citite 4/4; CI verde, Release `os-209`. Oprirea ridicată de comandă.
+- 2026-10-29 23:15 — trecere extra („C-42”): C-42 era deja gata (P6-37); reconfirmat CI verde, Release `os-209`.
+- 2026-10-29 23:41 — sesiune programată, oprire scurtă: nicio comandă nouă pentru `cyber-universe`; CI verde (run 209), Release `os-209`, nimic construit.
+- 2026-10-30 02:42 — sesiune programată, oprire scurtă: nicio comandă nouă pentru `cyber-universe`; CI verde (run 209), Release `os-209`, nimic construit.
+- 2026-10-30 05:41 — sesiune programată: nicio comandă nouă; 3 sesiuni la rând fără sarcină (coada goală) → OPRIT: necesită analiza lui Adrian. CI verde (run 209), Release `os-209`.
+- 2026-10-30 08:42 — sesiune programată: nicio comandă nouă; rămâne OPRIT (coada goală, necesită analiza lui Adrian). CI verde (run 209), Release `os-209`.
+- 2026-10-30 11:45 — sesiune programată: nicio comandă nouă; rămâne OPRIT (coada goală, necesită analiza lui Adrian). CI verde (run 209), Release `os-209`.
+- 2026-10-30 14:49 — sesiune programată: nicio comandă nouă; rămâne OPRIT (coada goală, necesită analiza lui Adrian). CI verde (run 209), Release `os-209`.
+- 2026-10-30 17:46 — sesiune programată: nicio comandă nouă; rămâne OPRIT (coada goală, necesită analiza lui Adrian). CI verde (run 209), Release `os-209`.
+- 2026-10-30 20:41 — sesiune programată: nicio comandă nouă; rămâne OPRIT (coada goală, necesită analiza lui Adrian). CI verde (run 209), Release `os-209`.
+- 2026-10-30 23:41 — sesiune programată: nicio comandă nouă; rămâne OPRIT (coada goală, necesită analiza lui Adrian). CI verde (run 209), Release `os-209`.
+- 2026-10-31 02:41 — sesiune programată: nicio comandă nouă; rămâne OPRIT (coada goală, necesită analiza lui Adrian). CI verde (run 209), Release `os-209`.
+- 2026-10-31 05:41 — sesiune programată: nicio comandă nouă; rămâne OPRIT (coada goală, necesită analiza lui Adrian). CI verde (run 209), Release `os-209`.
+- 2026-10-31 08:41 — sesiune programată: nicio comandă nouă; rămâne OPRIT (coada goală, necesită analiza lui Adrian). CI verde (run 209), Release `os-209`.
+- 2026-10-31 11:41 — sesiune programată: nicio comandă nouă; rămâne OPRIT (coada goală, necesită analiza lui Adrian). CI verde (run 209), Release `os-209`.
+- 2026-10-31 16:05 — C-46 gata (P6-38): `kronos` știe de #477 (și #459 rezervă), alege 477 > 459, `run kronos --control` pentru testul pe hardware; CI verde, Release `os-210`.
+- 2026-10-31 17:42 — sesiune programată: nicio comandă nouă, coada fără sarcini libere → oprire scurtă. CI verde (run 210), Release `os-210`; așteptăm Release-ul `kronos-kgr1-477` (Adrian).
+- 2026-10-31 20:41 — sesiune programată: nicio comandă nouă, coada fără sarcini libere → oprire scurtă. CI verde, Release `os-210`; așteptăm Release-ul `kronos-kgr1-477` (Adrian). Dacă și sesiunea următoare e fără sarcină → OPRIT.
+- 2026-10-31 23:41 — sesiune programată: nicio comandă nouă, a treia sesiune la rând fără sarcină → OPRIT (coada goală, necesită analiza lui Adrian). CI verde, Release `os-210`.
