@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 08:56 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 09:00 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 124: `height: stretch` pentru blocuri
+## Acum — N2, lotul 125: `stretch` la elemente absolute
+
+Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
+
+- Un element absolut cu `width` / `height: stretch` umple acum blocul care îl conține.
+- WPT așezare 9036 / 14870 (+4). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 124: `height: stretch` pentru blocuri
 
 Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
 
