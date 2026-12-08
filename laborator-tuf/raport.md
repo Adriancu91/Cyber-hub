@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 03:47 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 03:58 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 68: casete goale la capătul blocului
+## Acum — N2, lotul 69: clear și marginile primului copil
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
+
+- O casetă cu `clear` ține cont și de marginile primilor ei copii când decide cât coboară sub floaturi; dacă trebuie să coboare, copilul începe chiar sub float.
+- +14 teste (așezare 9002 / 14870), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 68: casete goale la capătul blocului
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
 
