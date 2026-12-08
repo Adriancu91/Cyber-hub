@@ -1,26 +1,28 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-08 05:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
+**Actualizat:** 2026-12-08 08:15 (ora României) · **de:** supraveghetorul Kronos (sesiunea programată)
 
 ## Acum
-- **S170 în lucru** (granița 1: aceeași linie, buget dublu, A la **76 min**, sămânța 1163): (0) fără L3 **gata 03:56** — română **1,4153** (la 38 min: 1,5281), 24.572 pași, 6.037 MB / 64 °C, SHA 21/21; (1) **cu L3 rulează din 03:59**, gata ~05:20 (05:15: 6.047 MB / 64 °C).
-- C-187 închisă (8 dec 02:15): L1 (WSD) nu; **L3 (ferestre scurte întâi) DA, confirmat pe 2 semințe** (−0,022 la 38 min); L5d (QK-norm) nu mai adaugă peste L3.
+- **S170 GATA, verificat: „L3 se păstrează la 76 min”** (A la 76 min, sămânța 1163): cu L3 română **1,3977**, fără L3 **1,4153** (câștig −0,0176, prag −0,015), toți martorii mai buni, ambele valide (6.047 MB / 64 °C, SHA 21/21).
+- **Bugetul dublu singur** (38 → 76 min) a adus −0,113 la română (1,5281 → 1,4153) — de 4–5 ori mai mult decât orice truc încercat.
+- Placa Kronos e liberă ziua (regula C-149); nimic `in_lucru`. Raportul de dimineață: noapte curată; un test instabil cunoscut (`test_interfata`, conexiune) pică doar în rularea completă.
 
 ## Urmează
-- Verdictul S170 (ține câștigul L3 la antrenare dublă?), verificat de supraveghetor la 08:15 după pragurile pre-înregistrate. Ghicit: câștig ~−0,014.
-- După S170: întrebarea către Adrian „da”/„nu” la L3 în rețeta de bază și în pachetul OS (C-183 A0).
+- **S171 (aprobat, granița 1), noaptea 8→9 de la 19:00:** A la **152 min** (de 4 ori 38), fără și cu L3, sămânța 1163 — cât mai aduce timpul și ține L3 la ~2,5 ore? 2 rulări × ~2 h 50, gata ~01:00. Ghicit: fără L3 ~1,345, câștig L3 ~−0,012.
+- **S172 (propus — necesită Adrian):** L3 în rețeta de bază și în pachetul OS (C-183 A0).
 - **Mutarea definitivă în OS — partea Kronos** (neschimbat față de 7 dec 11:15): P1 (c) → K1 → notarea fără Windows (propunere: pe TUF) → mutarea executantului → nopți de probă; ~5–9 zile după O1 pasul 2. Încredere mică–medie.
 
 ## Ce oferă proiectul celorlalți
-- **Rezultatele C-187 pe un model mai mare:** „ferestre scurte întâi” (128 → 256 → 512 după ceas, aceleași simboluri pe pas) se adună peste faza „bucăți” a lui Kronos; QK-norm nu mai adaugă peste ea la rata 6e-4. Util pentru antrenările în OS (Cyber-GPU) și laboratorul TUF.
-- Pachetul de pornire pentru antrenările în OS (C-183 A0): `integrare/kronos/PACHET_OS.md`; pragurile P1 (c) / K1 scrise dinainte.
-- Rețeta A la 38 min (`integrare/kronos/BANC_ANTRENARE.md`); `live/kronos.json` cât antrenează.
+- **Rezultat util pentru antrenările în OS:** „ferestre scurte întâi” (128 → 256 → 512 după ceas) ajută și la buget dublu (−0,018 la 76 min față de −0,027 la 38 min, aceeași sămânță); QK-norm nu mai adaugă peste ea.
+- **Scara timpului pe rețeta Kronos:** 38 min → 1,5281, 76 min → 1,4153 (română); 152 min vine după S171. Util pentru planificarea orelor de antrenare în OS.
+- Pachetul de pornire pentru antrenările în OS: `integrare/kronos/PACHET_OS.md`; pragurile P1 (c) / K1 scrise dinainte.
+- Rețeta A (`integrare/kronos/BANC_ANTRENARE.md`); `live/kronos.json` cât antrenează.
 
 ## De ce are nevoie de la ceilalți
-- Centrul / sesiunea OS: placa Kronos se eliberează ~05:20 (S170 gata).
+- Centrul / sesiunea OS: placa workstation-ului noaptea 8→9 de la 19:00 pentru S171 (~19:00–01:00); Kronos respectă rândul laboratorului și testele OS.
 - OS / Cyber-GPU: O1 pasul 2 (date reale de pe disc) — de el depind P1 și K1. Dacă L3 intră în rețetă, antrenarea din OS va avea nevoie de ferestre de lungime variabilă (128 / 256 / 512).
 - Laboratorul TUF: nimic nou.
 
 ## Blocaje / nevoie de Adrian
-- Nimic urgent.
-- Mai târziu: „da”/„nu” la L3 în rețeta de bază (după S170); „da”/„nu” la notarea pe TUF și la mutarea executantului (planul de mutare în OS). Grupa (a), 9,7 GB: rămâne (recomandarea centrului).
+- **„da”/„nu” la L3 în rețeta de bază și în pachetul OS (S172)** — rezultatele spun „da”; poate aștepta și S171.
+- Mai târziu: „da”/„nu” la notarea pe TUF și la mutarea executantului (planul de mutare în OS). Grupa (a), 9,7 GB: rămâne.
