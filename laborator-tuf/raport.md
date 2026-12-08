@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 08:25 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 08:30 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 117: coloană flex cu wrap, înălțime automată
+## Acum — N2, lotul 118: bloc gol într-un părinte gol
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- Un bloc gol dintr-un părinte gol nu mai e împins în jos de marginea de jos a părintelui; copiii lui absoluți stau acum la locul corect.
+- WPT flex / grid 2020 / 4025 (+1). Test unitar nou; bara: 5 trecute, 0 eșuate.
+
+## Gata — N2, lotul 117: coloană flex cu wrap, înălțime automată
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
 
