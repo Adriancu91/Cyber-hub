@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 05:24 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 05:29 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 80: min-height: min-content în flex
+## Acum — N2, lotul 81: svg fără proporție întins în grid
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- Un desen svg fără proporție proprie, cerut întins într-un grid, umple acum toată înălțimea rândului.
+- +1 test (flex / grid 1888 / 4025), 0 pierdute; QEMU 5/5.
+- Lăsat: un test flex în care un container acoperă un float (ordinea de desenare nu e clară din standard).
+
+## Gata — N2, lotul 80: min-height: min-content în flex
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
