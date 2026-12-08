@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 04:22 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 04:34 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 71: coloane de grid măsurate prin raport
+## Acum — N2, lotul 72: coloanele de grid recalculate după rânduri
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
+
+- Gridul își recalculează coloanele după ce află înălțimea rândurilor, când un element are înălțime în procente (pasul 3 din algoritmul gridului).
+- +5 teste (flex / grid 1852 / 4025), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 71: coloane de grid măsurate prin raport
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,7 %
 
