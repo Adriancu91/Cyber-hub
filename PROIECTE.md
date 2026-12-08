@@ -1,42 +1,40 @@
 # Harta proiectelor
 
+Istoria până la 8 dec 2026: `arhiva/2026-12-08/PROIECTE.md`. Regulile: `REGULI.md`. Mașinile, placa și orarul: `RESURSE.md`. Principiile lui Adrian: `DECIZII.md`, „În vigoare acum”.
+
 ## Kronos / Cyberspace (`kronos`)
-- **Ce e:** AI propriu, construit de la zero. Platforma se numește Cyberspace, nucleul AI se numește Kronos. Are module conectabile.
+- **Ce e:** AI propriu, construit de la zero. Platforma se numește Cyberspace, nucleul AI se numește Kronos.
 - **Unde e codul:** repo privat `Adriancu91/cyberspace`.
-- **Cum se lucrează:** Claude Code pe stația de lucru a lui Adrian execută sarcini din `plan/coada.md`; un supraveghetor în cloud verifică de 8 ori pe zi (2:15, 5:15 … 23:15) și pune sarcinile următoare.
+- **Cum se lucrează:** executantul (pe workstation, în Windows) face sarcinile aprobate din `plan/coada.md`; supraveghetorul din cloud trece de 8 ori pe zi, verifică rezultatele față de pragurile scrise dinainte și pune sarcina următoare. Placa e a lui noaptea.
 
 ## Cyber Universe OS (`cyber-universe`)
 - **Ce e:** sistem de operare propriu, minim și modular, scris de la zero (nucleu Rust, x86_64, UEFI).
-- **Unde e codul:** repo **privat** `Adriancu91/cyber-universe` (public 23–28 oct; privat din 28 oct 14:33).
-- **Cum se lucrează:** sesiuni automate în cloud, de 8 ori pe zi (2:40, 5:40, 8:40 … 23:40), după `docs/TASKS.md`.
+- **Unde e codul:** repo `Adriancu91/cyber-universe`. Versiunile oficiale se numesc `os-NNN`.
+- **Cum se lucrează:** o sesiune în cloud, la 2 ore, cu o sarcină întreagă din secțiunea „Coada” din `docs/TASKS.md`. Probele pe placă le pornește doar centrul.
 
-## Suita office (`suita-office`)
-- **Ce e:** suită proprie de aplicații: foi de calcul cu formule, documente, PDF, prezentări, editare imagini, notițe, video.
-- **Unde e codul:** deocamdată doar local, pe laptopul lui Adrian (nu e încă pe GitHub).
-- **Cum se lucrează:** sesiuni Claude Code în cascadă, continuu, pe laptopul lui Adrian (ThinkPad), cu lista ei de sarcini.
-  Adrian o dirijează direct, în chatul ei. **În hub doar raportează și propune colaborări; nu primește comenzi prin `COMENZI.md`.**
+## Cyber-GPU (`cyber-gpu`)
+- **Ce e:** driverul propriu de calcul pentru placa video (RTX 3070 Ti), fără grafică: puterea de calcul pentru Kronos în Cyber Universe OS.
+- **Unde e codul:** repo `Adriancu91/cyber-gpu`, ramura `g0-g2-fundatie`.
+- **Cum se lucrează:** o sesiune în cloud, la 3 ore, fără placa reală (totul e SIMULARE până la proba pe placă). Coada: `docs/COADA.md`. Ce e gata pentru OS se anunță cu `PREDARE → cyber-universe` în `stare/cyber-gpu.md`; nu scrie în repo-ul OS.
 
-## Cyber-GPU (`cyber-gpu`) — din 23 octombrie 2026
-- **Ce e:** driverul propriu de calcul pentru placa video (întâi NVIDIA RTX 3070 Ti / GA104), fără grafică, doar putere de calcul pentru
-  Kronos în Cyber Universe OS. Rust `no_std`, clean-room (aceleași reguli ca OS-ul: `cyber-universe/docs/CLEAN_ROOM.md`, D-013).
-- **Unde e codul:** repo **privat** `Adriancu91/cyber-gpu` (public 23–28 oct; privat din 28 oct 14:33; workspace separat; intră mai târziu ca crate în `cyber-universe`, ca `rtl8168/`).
-- **Cum se lucrează:** din 23 oct 10:25, **sesiune programată în cloud de 4 ori pe zi (01:25, 07:25, 13:25, 19:25)**, fără placa reală; înainte: sesiuni pornite de Adrian pe laptop, după prompt-ul „MASTER PROMPT — CYBER-GPU v1.0”
-  și documentele din `idei/2026-10-23_*`. **Nu modifică** `cyber-universe` sau alte repo-uri: schimbările necesare în OS se livrează ca
-  patch-uri documentate, pe care le preia sesiunea OS. Testele pe RTX se fac **doar pe workstation, într-o fereastră aprobată de Adrian**
-  (workstation-ul e al lui Kronos). Raportează în hub: `stare/cyber-gpu.md`, `jurnal/cyber-gpu.md`.
+## Laboratorul TUF (`laborator-tuf`)
+- **Ce e:** laptopul ASUS TUF (Ubuntu) ca mașină de lucru: bancul de teste al OS-ului (candidații `cand-NNNx`, verificarea dinaintea unirii, rularea completă de noapte), navigatorul web, uneltele, Wi-Fi, simulările la cerere.
+- **Unde e lucrul:** în hub, dosarul `laborator-tuf/`; în `cyber-universe`, pe ramuri `wip/tuf-*` (în `main` unește doar sesiunea OS).
+- **Cum se lucrează:** sesiune locală pe TUF, fără sarcină în cloud. Coada: `laborator-tuf/COADA-UNELTE.md`.
 
-## Legături cunoscute între proiecte
-| De la | Către | Legătura | Când |
+## Suita office (`suita-office`) — în afara hub-ului
+- **Ce e:** suita proprie de aplicații office (Cyber Office Studio). Lucrează pe ThinkPad; Adrian o conduce direct, din chatul ei.
+- **În hub:** nu primește comenzi și nu se dirijează de aici. Adormită în hub din 6 nov 2026 (ultima veste în `stare/suita-office.md`).
+
+## Centrul de comandă
+Chatul în care Adrian vorbește despre toate proiectele. Scrie comenzile, deciziile, regulile plăcii și `ACUM.md`; pune versiunile pe stick și pornește probele. Nu scrie cod și nu scrie în repo-urile proiectelor.
+
+## Legături între proiecte
+| De la | Către | Legătura | Unde se urmărește |
 |---|---|---|---|
-| suita-office | kronos | Suita devine modul pe platforma Cyberspace (variantă Kronos) | după ce suita e terminată și testată de oameni |
-| suita-office | cyber-universe | Suita devine set de aplicații de sistem în Cyber Universe | Faza 5 a OS-ului |
-| kronos | cyber-universe | Kronos ca asistent/modul AI integrat în OS | Faza 5 a OS-ului |
-| cyber-universe | kronos | OS ușor, optimizat pentru a rula Kronos pe hardware slab | pe termen lung |
-| cyber-gpu | cyber-universe | driverul de calcul GPU devine crate în OS (backend `nvidia-ga104`), prin patch-uri de integrare | după primul calcul demonstrat pe RTX |
-| cyber-gpu | kronos | runtime-ul tensorial pentru rularea/antrenarea lui Kronos fără CUDA | după K6-GPU și măsurătoarea K10 |
+| cyber-gpu | cyber-universe | driverul intră în OS; fiecare lucru gata vine ca `PREDARE` | `stare/cyber-gpu.md` |
+| kronos | cyber-universe + cyber-gpu | antrenările Kronos în OS, cu examenul Kronos ca poartă (K1) | C-183 |
+| laborator-tuf | cyber-universe | ramurile `wip/tuf-*`; candidații de probă | `laborator-tuf/teste-os.md`, C-193 |
+| suita-office | cyber-universe | din COS și K.G.B. intră în OS doar ce e curat; nimic din Suran | `laborator-tuf/OFFICE-IN-OS.md` |
 
-## Principii comune ale lui Adrian (valabile pentru toate proiectele)
-- Totul construit de la zero, cel puțin 90% propriu.
-- Modular: nucleu central + module care se pot adăuga și scoate.
-- Rapid și economic pe hardware slab.
-- Fiecare pas reversibil.
+**Ținta comună:** de 5 ori mai repede decât Windows + PyTorch până la aceeași calitate (măsura P = viteza × rețeta × datele): `idei/2026-11-30-centru-tinta-x5.md`.
