@@ -46,3 +46,5 @@ Proiecție orientativă (1 nov): 150+ simb/s + primul calcul pe placă → ~400�
 - 4 dec 2026 (14:20): **record 42 202 simboluri/s = 107,9 % din Windows + NVIDIA + PyTorch**, 72,79 ms pe pas, os-579 (`--pas-q8-wqa` peste `-wq` + atenția `v5`), aceleași numere, martori 40 737 / 40 730 în aceeași pornire.
 - 4 dec 2026 (23:15): **record 42 948 simboluri/s = 109,8 % din Windows + NVIDIA + PyTorch**, 71,53 ms pe pas, os-588 (`-wqa` + `-cst`), aceleași numere, martori 42 097 / 42 162.
 - 2026-12-05 10:14 · record nou os-595 `-pmax`: 43 720 simb/s = 111,8 % din Windows + PyTorch (39 115); 70,27 ms pe pas la lot 6.
+
+- 2026-12-08 22:40 · cifra urmărită (cost de înlocuire Kronos + OS + Cyber-GPU + suita + uneltele laboratorului): **~8,9 mil. € (6–13)**, după ziua de 8 dec (discul OS formatat, nucleul rezervat TRECE, paznicul reparat în cod, N2 în test); ritm ~1,3 mil. €/săptămână. Timp fără AI: firmă de 20–25 de oameni ~3 ani + 3–6 luni pregătire (50–100 ani-om, ~550.000 de rânduri în cele trei depozite).
