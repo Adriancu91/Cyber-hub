@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 06:57 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 07:04 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 98: `visibility: collapse` în flex
+## Acum — N2, lotul 99: rândul flex unic și min-height
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,9 %
+
+- Un container flex pe un singur rând, fără înălțime dată, își face rândul cel puțin cât `min-height`; elementele întinse iau acea înălțime.
+- Un element întins ai cărui copii au înălțimi în procente se așază din nou la înălțimea întinsă, ca procentele să aibă la ce se raporta.
+- +8 teste flex / grid (1961 / 4025), −1: `align-items-008`, care schimbă stilul din script (nu rulăm scripturile) și trecea din întâmplare. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 98: `visibility: collapse` în flex
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
