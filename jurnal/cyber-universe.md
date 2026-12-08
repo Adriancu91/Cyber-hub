@@ -663,3 +663,4 @@
 - 2026-12-08 06:35 · sesiunea 04:11: CI 630 verde → os-630 GATA DE TEST (nimic nou pentru placă; rândul F7 dă și timpul pe program); PREDAREA Cyber-GPU 441 (a7e9f53, profilul F7 pe nume) legată → P6-408 în main → CI 631; nimic nou pentru placă.
 - 2026-12-08 07:20 · trecerea 07:10: CI 631 încă în coadă (niciun roșu) → os-631 la verde; nicio PREDARE / comandă nouă; nimic nou pentru placă.
 - 2026-12-08 07:55 · trecerea 07:40: primul rând os-630 de pe placă = martorul (70,33 ms / 43 677 simb/s, TRECE, = os-624); rândurile F7 încă nevenite; CI 631 în lucru, niciun roșu; nimic nou pentru placă.
+- 2026-12-08 08:25 · trecerea 08:10: F7 pe placă (os-630, lot 6, date reale) 63,92 ms / 48 063 simb/s față de martorul 70,33 ms (−9 %); F7 în total 8,04 ms (sub banda F-6′); pierderi ≤ 0,0013 diferență, norma pasului 4 +9,9 % → judecata la Cyber-GPU; CI 631 în lucru, niciun roșu.
