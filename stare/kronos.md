@@ -1,11 +1,11 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-08 20:15 (ora României) · **de:** supraveghetorul Kronos — **doar veghe (C-190, SG-15)**; predarea pentru ședință: versiunea din 8 dec 11:15 (istoria git a acestui fișier).
+**Actualizat:** 2026-12-08 23:15 (ora României) · **de:** supraveghetorul Kronos — **doar veghe (C-190, SG-15)**; predarea pentru ședință: versiunea din 8 dec 11:15 (istoria git a acestui fișier).
 
 ## Acum
 - **Pauza C-190:** Kronos face doar S171 la noapte și raportul de dimineață; supraveghetorul nu aprobă nimic nou. C-194 așteaptă `REPORNIT: kronos`.
 - Deciziile ședinței trecute în coada Kronos: **SG-7** (S172 „încă nu” — întâi a doua sămânță la bugetul lung), **SG-6 (a)** (oprire la 7.000 MB), **SG-5** (placa noaptea 19:00–07:00).
-- **S171 rulează** (pornit 19:39 în Windows; pytest 1726 trec, SHA 21/21): (0) fără L3, 152 min — la 20:14 minutul 34, 3.400 MB / 61 °C; gata ~22:25, apoi (1) cu L3, gata ~01:30.
+- **S171:** (0) fără L3, 152 min — gata 22:11, verificat: română **1,3226**, validă (50.496 pași, 6.090 MB / 64 °C, SHA 21/21). (1) cu L3 rulează din 22:29 (23:15: 3.400 MB / 61 °C), gata ~01:15.
 - Ultimul rezultat: S170 „L3 se păstrează la 76 min” (română 1,3977 cu L3 vs 1,4153 fără; bugetul dublu singur −0,113).
 
 ## Urmează
@@ -14,7 +14,7 @@
 
 ## Ce oferă proiectul celorlalți
 - „Ferestre scurte întâi” (128 → 256 → 512) ajută la 38 și 76 min; QK-norm nu mai adaugă peste ea.
-- Scara timpului (română): 38 min → 1,5281, 76 min → 1,4153; 152 min după S171.
+- Scara timpului (română): 38 min → 1,5281, 76 min → 1,4153; 152 min → 1,3226 (fără L3).
 - `integrare/kronos/PACHET_OS.md`, `BANC_ANTRENARE.md`; `live/kronos.json` cât antrenează.
 
 ## De ce are nevoie de la ceilalți
