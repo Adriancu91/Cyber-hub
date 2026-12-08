@@ -1,184 +1,154 @@
 # Ședința generală C-190 — PLANUL NOU: organizare, sarcini, repornire
 
-**Statut:** PROPUNERE (8 dec 2026). Intră în vigoare bucată cu bucată, doar cu „da”-ul lui Adrian la deciziile din §1. De ce: vezi `RAPORT.md`.
+**Statut:** PROPUNERE (8 dec 2026, forma a doua, după o verificare independentă). Intră în vigoare bucată cu bucată, doar cu „da”-ul lui Adrian la deciziile din §1. De ce: `RAPORT.md`. Textele noi ale regulilor: `ciorne/`.
+Deciziile ședinței se numesc **SG-1 … SG-15** (ca să nu se încurce cu D-001…D-015 din OS sau cu familia „D1” a atenției).
 
 ## 0. Cele cinci principii ale planului
 1. **O regulă stă scrisă într-un singur loc.** Celelalte fișiere trimit la ea, nu o repetă.
-2. **Un fișier are un singur stăpân.** Nimeni altcineva nu scrie în el.
-3. **Starea e scurtă și se rescrie; istoria se adaugă în jurnal.** Niciun fișier citit la pornire nu trece de limita lui (§5).
+2. **Un fișier are un singur stăpân** (la `COMENZI.md`: centrul; proiectele ating doar `stare` și `rezultat` la comenzile lor).
+3. **Starea e scurtă și se rescrie; istoria se adaugă în jurnal.** Niciun fișier citit la pornire nu trece de limita lui.
 4. **O sesiune = o sarcină întreagă din coadă.** Cine nu are de lucru iese fără niciun commit.
-5. **Placa nu stă și nu așteaptă un Release întreg:** probele merg pe candidatul rapid de pe TUF, în pachete.
+5. **Placa nu așteaptă un Release întreg:** probele merg pe candidatul rapid de pe TUF, în pachete.
 
-## 1. Deciziile cerute lui Adrian (răspuns: „da” / „nu” / altceva, pe număr)
-| Nr. | Ce hotărăști | Recomandarea mea |
-|---|---|---|
-| **D1** | Proba lungă F7: 1 000 de pași martor + 1 000 cu F7, lot 6, date reale, regula LL-1…LL-3 scrisă înainte; în același pachet rândul F7 lot 12. | **da** — e singurul drum spre cauză și spre decizie |
-| **D2** | „Pachetul de probă”: într-un test pot intra cel mult 4 variante + martorul, fiecare cu predicția scrisă înainte și verdict propriu. Doar pentru opțiuni oprite implicit. Tot ce schimbă drumul implicit rămâne „un singur lucru nou pe test”. | **da** |
-| **D3** | Probele pe placă folosesc candidatul rapid de pe TUF (`cand-NNN`, ~10 min). Release-ul oficial `os-NNN` de pe GitHub se face o dată pe noapte sau la cerere; un record sau un implicit nou se declară doar pe un Release oficial. Simulările generațiilor vechi trec în rularea săptămânală. | **da** |
-| **D4** | Orarul: OS la 2 ore, Cyber-GPU la 3 ore, Kronos neschimbat (§4). | **da** |
-| **D5** | Placa: ziua 07–19 probele OS / driver, noaptea 19–07 Kronos. „Pauza” C-156 se înlocuiește cu: laboratorul Kronos rulează noaptea, supraveghetorul aprobă singur rulări care încap într-o noapte, pe rețeta existentă; linia lungă de conversație rămâne pe pauză. | **da** |
-| **D6** | Memoria plăcii la Kronos: avertizare la 7.000 MB, oprire la 7.900 MB (decizia ta din 1 dec), scrisă la fel peste tot. Până la „da” rămâne oprirea la 7.000. | **da** |
-| **D7** | S172 (L3 în rețeta de bază): întâi a doua sămânță la bugetul lung, apoi hotărâm. | **încă nu** |
-| **D8** | După verdictul F7 oprim micro-vitezele (sub ~1 ms) și mutăm efortul pe antrenarea lungă în OS (P1 (c) → poarta K1). | **da** |
-| **D9** | O vizită a ta la workstation (30–45 min), cu lista din §7.6. | **da** — spune când |
-| **D10** | Laboratorul: N2 se unește, apoi N3 = motorul JavaScript, în loturi mari. Wi-Fi pe placa reală: „DA” + firmware-ul Intel, când vrei tu. | **da** la N2 / N3; Wi-Fi când ai timp |
-| **D11** | Curățenia și organizarea din §5–§6: arhivarea (fără ștergeri), `REGULI.md` nou, `cyber-gpu` și `laborator-tuf` trecute ca proiecte, coordonatorul desființat, `ACUM.md` în loc de `PANOU.md`, închiderea comenzilor vechi (lista în `RAPORT.md` §3). | **da** |
-| **D12** | Vechi, rămase fără răspuns: C-180 (logit f16) — nu acum; C-178 — nu; scrierile pe placa laptopului (C-116) — parcat; cheia API (C-159 pasul 5) — parcat; bibliotecile străine din `office/vendor/` — un rând în DECIZII că sunt permise cu licența notată, sau se rescriu. | cum scrie în stânga |
-| **D13** | Drepturi: (a) tokenul de pe TUF să poată publica un prerelease `cand-NNN`; (b) cineva cu drept să pună un tag stabil nou pe `cyber-gpu`. | **da** — te ghidează centrul |
-| **D14** | Centrul vechi își scrie predarea și se închide; pornește chatul nou din `CENTRU-PORNIRE.md`. | **da** |
-Scadență care se apropie și nu e a nimănui: decizia de hardware „la jumătatea lui decembrie”.
+## 1. Deciziile cerute lui Adrian (răspunzi pe număr: „da” / „nu” / altceva)
+| Nr. | Ce hotărăști | Ce înlocuiește | Recomandarea mea |
+|---|---|---|---|
+| **SG-1** | Pachetul F7, după cele două condiții ale tale din 8 dec 09:12: (a) proba de cauză a Cyber-GPU (planul lor §28.4); (b) proba lungă — 1 000 de pași martor + 1 000 cu F7, lot 6, date reale, regula LL scrisă înainte; (c) rândul F7 lot 12. F7 devine implicit doar dacă trec și (a), și (b). | — | **da** |
+| **SG-2** | „Pachetul de probă”: într-o pornire, martorul + cel mult 2 variante cât defectul E10 nu e reparat, apoi martorul + cel mult 4. Doar opțiuni oprite implicit, fiecare cu predicția scrisă înainte, cu condițiile H3 (aceiași biți în SIMULARE, SHA-256 verificat, niciun registru și nicio comandă nouă). Tot ce schimbă drumul implicit rămâne „un singur lucru nou”. | lărgește excepția H3 (24 nov); atinge D-013 din OS (22 oct) | **da** |
+| **SG-3** | Probele pe placă folosesc candidatul rapid de pe TUF (`cand-NNNx`, ~10 min). Release-ul oficial `os-NNN` se face pe GitHub o dată pe noapte sau la cerere; un record sau un implicit nou se declară doar pe el. Simulările generațiilor vechi trec în rularea săptămânală. | GHID §2 („GATA DE TEST = Release + CI verde”) | **da** |
+| **SG-4** | Orarul: OS la 2 ore, Cyber-GPU la 3 ore, Kronos neschimbat (§4). | orarul din 21 nov | **da** |
+| **SG-5** | Placa: ziua 07–19 probele OS / driver, noaptea 19–07 Kronos. Laboratorul Kronos rulează noaptea; supraveghetorul aprobă singur rulări care încap într-o noapte, pe rețeta existentă; linia lungă de conversație rămâne pe pauză. | C-156 (21 nov), H1 (24 nov), rândul „pe lucrări” (30 nov) | **da** |
+| **SG-6** | Memoria plăcii la Kronos: **(a)** rămâne oprirea la 7.000 MB, cum e azi în cod și în regulile lui (vârful săptămânii: 6.553 MB), și îndreptăm doar textul din hub; sau **(b)** 7.000 avertizare / 7.900 oprire (decizia ta din 1 dec), care cere schimbări în `cyberspace` (config, reguli, instrucțiunea executantului). | la (a): decizia din 1 dec | **(a)**, dacă nicio rulare nu s-a oprit degeaba la 7.000 |
+| **SG-7** | S172 (L3 în rețeta de bază): întâi a doua sămânță la bugetul lung, apoi hotărâm. | — | **încă nu** |
+| **SG-8** | După verdictul F7 oprim micro-vitezele (sub ~1 ms; lista în §7.2, cu tot cu reglorul automat aprobat pe 3 dec) și trecem la antrenarea lungă în OS (P1 → P1 (c) → poarta K1), **înaintea uneltelor**. | ordinea din 3 dec (viteze → unelte → antrenare) | **da** — abia în OS contează viteza câștigată |
+| **SG-9** | O vizită a ta la workstation (30–45 min), cu lista din §7.6. | — | **da** — spune când |
+| **SG-10** | Laboratorul: N2 se unește, apoi N3 = motorul JavaScript, în loturi mari. Wi-Fi pe placa reală: „DA” + firmware-ul Intel, când vrei tu. | — | **da** la N2 / N3 |
+| **SG-11** | Curățenia și organizarea: arhivarea (fără ștergeri), cele trei texte din `ciorne/` (`REGULI.md`, „În vigoare acum”, `RESURSE.md`), `cyber-gpu` și `laborator-tuf` trecute ca proiecte, coordonatorul desființat, `ACUM.md` în loc de `PANOU.md`, închiderea comenzilor vechi (`RAPORT.md` §3), cozile-comandă C-157 și C-158 închise. | REGULI.md de azi | **da** |
+| **SG-12** | Vechi, fără răspuns: C-180 (logit f16) — nu acum; C-178 — nu; scrierile pe placa laptopului (C-116) — parcat; cheia API (C-159 pasul 5) — parcat; pasul 3 din C-189 (fila din panou) — parcat cât panoul e pe pauză; fazele P3-10 și P6-10 — închise cu ce există; P5-07 / P5-08 — redefinite ca „office în OS pe drumul K.G.B.”; bibliotecile din `office/vendor/` — permise cu licența notată. | — | cum scrie în stânga |
+| **SG-13** | Drepturi: (a) tokenul de pe TUF să poată publica un prerelease `cand-NNNx`; (b) un tag stabil nou pe `cyber-gpu`. | — | **da** — te ghidează centrul |
+| **SG-14** | Centrul vechi își scrie predarea și se închide; pornește chatul nou din `CENTRU-PORNIRE.md`. | — | **da** |
+| **SG-15** | Supraveghetorul Kronos rămâne pornit în pauză **doar ca să vegheze S171** la noapte (nu aprobă nimic nou, nu face curățenie). | — | **da** |
+Vin mai târziu, nu acum: notarea examenelor pe TUF; unde rulează executantul Kronos după mutarea în OS; propunerea „`std` pentru OS” (după verdictul sesiunii OS).
 
 ## 2. Cine face ce (un singur responsabil pe lucru)
 | Cine | Răspunde de | Nu face |
 |---|---|---|
-| **Centrul de comandă** (chat nou, pe workstation) | Comenzi, decizii, `RESURSE.md`, `ACUM.md`, coada plăcii, pornirea probelor, **aducerea la zi a regulilor în aceeași zi cu decizia**, închiderea comenzilor | Cod; fișierele de stare ale proiectelor |
-| **Cyber Universe OS** (cloud) | Codul OS-ului, legarea predărilor, unirile în `main`, Release-ul oficial | Probele pe placă; codul driverului |
-| **Cyber-GPU** (cloud) | Driverul, predicțiile scrise înainte, verdictele pe cifrele de pe placă | Repo-ul OS |
-| **Kronos** (supraveghetor în cloud + executant pe workstation) | Antrenările, examenele, pragurile, nopțile plăcii | Testele OS; hub-ul în afara fișierelor lui |
-| **Laboratorul TUF** (laptopul TUF) | **Bancul de teste** (candidați, verificarea dinaintea unirii, rularea completă de noapte), navigatorul, uneltele, Wi-Fi, simulările la cerere | `main`, Release-uri, placa workstation-ului |
-| **Suita office** | Rămâne în chatul ei, în afara hub-ului | — |
-Lucruri care aveau doi stăpâni și primesc unul: **Wi-Fi** → laboratorul (C-118 a sesiunii OS se închide ca „mutat la laborator”). **Testele** → laboratorul ține bancul, sesiunea OS ține Release-ul oficial. **Ecranul la distanță** → sesiunea OS; pasul 3 nu mai depinde de panoul TUF. **Regulile plăcii** → centrul, în `RESURSE.md`.
+| **Centrul de comandă** (chat nou, pe workstation) | comenzi, decizii, `RESURSE.md`, `ACUM.md`, coada plăcii, pornirea probelor, **aducerea la zi a regulilor în aceeași zi cu decizia**, închiderea comenzilor, lista „de nu uitat” | cod; stările și repo-urile proiectelor |
+| **Cyber Universe OS** (cloud) | codul OS-ului, legarea predărilor, unirile în `main`, Release-ul oficial | probele pe placă; codul driverului |
+| **Cyber-GPU** (cloud) | driverul, predicțiile scrise înainte, verdictele pe cifrele de pe placă | repo-ul OS |
+| **Kronos** (supraveghetor + executant) | antrenările, examenele, pragurile, nopțile plăcii | testele OS |
+| **Laboratorul TUF** | **bancul de teste** (candidați, verificarea dinaintea unirii, rularea completă de noapte), navigatorul, uneltele, Wi-Fi, simulările la cerere | `main`, Release-uri oficiale, placa workstation-ului |
+| **Suita office** | rămâne în chatul ei, în afara hub-ului | — |
+Lucruri care aveau doi stăpâni și primesc unul: **Wi-Fi** → laboratorul (C-118 se închide ca „mutat la laborator”). **Testele** → laboratorul ține bancul, sesiunea OS ține Release-ul oficial. **Regulile plăcii** → centrul, în `RESURSE.md`.
 
-## 3. Bucla nouă de test (unde câștigăm timpul)
+## 3. Bucla nouă de test (unde câștigăm timpul) — după SG-3
 | Banda | Unde | Ce | Cât | Pentru |
 |---|---|---|---|---|
-| **Rapidă** | TUF | `tools/candidat.sh`: setul de siguranță al plăcii (`tests/set-placa.txt`) + scenariile opțiunii schimbate → prerelease `cand-NNN` | ~8–10 min | orice probă pe placă |
-| **De unire** | TUF | set țintit pe zona schimbată (de ex. navigator = 7 scenarii + testele pe gazdă) | 10–20 min | înainte ca o ramură `wip/*` să fie unită |
-| **Oficială** | GitHub | CI complet fără istoric → `os-NNN` | ~55 min, o dată pe noapte sau la cerere | recorduri, implicite, versiunea „bună” |
-| **Istoric** | GitHub (săptămânal) sau TUF noaptea | toate generațiile vechi (v4…v10 etc.) | ore | să nu se strice ce e vechi |
+| **Rapidă** | TUF | `tools/candidat.sh`: setul de siguranță al plăcii (`tests/set-placa.txt`) + scenariile opțiunii schimbate → prerelease `cand-NNNx` | 7,5–9,6 min (măsurat 4 dec) | orice probă pe placă |
+| **De unire** | TUF | set țintit pe zona schimbată (de ex. navigator = 7 scenarii + testele pe gazdă) | 10–20 min | înainte de unirea unei ramuri `wip/*` |
+| **Oficială** | GitHub | CI complet fără istoric → `os-NNN` | ~55 min, pe noapte sau la cerere | recorduri, implicite, versiunea „bună” |
+| **Istoric** | GitHub, săptămânal | toate generațiile vechi | ore | să nu se strice ce e vechi |
+Cum curge o probă:
+1. Sesiunea OS urcă commit-ul cu `[candidat]` în mesaj și scrie în starea ei `CERERE DE PROBĂ: <commit> — ce e nou, rândul pentru teste.txt, cifrele așteptate`.
+2. Bancul de pe TUF îl construiește și scrie rezultatul în `laborator-tuf/teste-os.md` (fișierul lui).
+3. Centrul vede candidatul verde și pornește proba. **Nimeni nu așteaptă o sesiune care vine la 2 ore.**
 Reguli:
-- **Întâietatea pe TUF:** (1) candidatul de placă, (2) verificarea dinaintea unirii, (3) lucrul laboratorului, (4) rularea completă de noapte, (5) simulările. TUF e un singur laptop (ajunge la ~95 °C la CI complet): când e ocupat sau oprit, proba trece pe Release-ul GitHub — nimeni nu așteaptă după el mai mult de 30 de minute.
-- **Cinstit:** TUF e mai rapid la seturi mici și nu are coadă (7,5–9,6 min față de ~1 h 44 pe GitHub pentru același set; scenariile lungi de 3–4 ori mai repede). Suita completă în fundal durează pe TUF ~2 ore, față de ~55 min pe GitHub. De aceea Release-ul oficial rămâne pe GitHub.
-- **Pachetul de probă** (D2): variantele unei idei merg împreună, cu martorul, într-o singură pornire. Fiecare are predicția scrisă înainte și verdict propriu.
-- **Versiunea unui test în așteptare nu se șterge:** sesiunea OS o trece în `RELEASES_PASTRATE.md` când scrie `GATA DE TEST`.
-- **Ce lipsește ca banda rapidă să meargă** (sarcini în §7): OS-ul să primească `cand-NNN` și coada din hub (P6-351, cu proba paznicului la vizita D9); timerul `cyber-candidat` instalat pe TUF; dreptul de publicare (D13 a). Până atunci probele merg ca azi.
+- **Întâietatea pe TUF** e în `ciorne/RESURSE.md`. TUF e un singur laptop (~95 °C la CI complet): dacă e ocupat sau oprit peste 30 de minute, proba trece pe Release-ul GitHub.
+- **Cinstit:** TUF e mai rapid la seturi mici și nu are coadă (scenariile lungi ale driverului: 451–575 s față de ~1 900 s pe GitHub). Suita completă în fundal durează pe TUF ~2 ore, față de ~55 min pe GitHub; de aceea Release-ul oficial rămâne acolo.
+- **Versiunea unei probe în așteptare nu se șterge.** Azi GitHub păstrează doar ultimele 5 Release-uri, iar `candidat.sh` doar ultimii 3 candidați. Până se repară (sarcina OS 3): cel mult 3 candidați în așteptare, iar Release-urile cu probă în așteptare se trec în `docs/RELEASES_PASTRATE.md`.
+- **Ce lipsește ca banda rapidă să meargă:** OS-ul să primească `cand-` (P6-351, cu proba paznicului la vizita SG-9); timerul `cyber-candidat` pe TUF; dreptul de publicare (SG-13 a). **Până atunci probele merg ca azi.**
 
-## 4. Orarul sesiunilor (ca să nu se calce)
+## 4. Orarul sesiunilor — după SG-4
 | Sesiune | Când (ora României) | Azi |
 |---|---|---|
 | Kronos supraveghetor | 02:15, 05:15, 08:15, 11:15, 14:15, 17:15, 20:15, 23:15 | neschimbat |
-| Cyber Universe OS | la 2 ore, la **:35** (00:35, 02:35 …) | de 2 ori pe oră, :10 și :40 |
-| Cyber-GPU | la 3 ore, la **:05** (00:05, 03:05 …) | din oră în oră, :10 |
-| Centrul | la evenimente; verificări programate la **:50** | „din oră în oră” |
-| Laboratorul TUF | sesiune locală continuă + bancul de teste în fundal | la fel |
-Minutele sunt diferite (:05, :15, :35, :50) ca două sesiuni să nu împingă în hub în aceeași clipă. Regulile de pornire, aceleași pentru toți:
-1. `git pull` în hub. Citești `in-lucru/<ID>.md`: `ocupat` mai nou de 3 ore → ieși, fără commit.
-2. **Te uiți dacă ai de lucru** (coada ta, comenzile `nou`, predările, rezultatele noi). Dacă nu → ieși cu „Nimic nou.”, **fără niciun commit** (nici `in-lucru`, nici stare, nici jurnal, nici în repo).
-3. Abia acum scrii `ocupat · început … · sarcina: …`, commit + push, și lucrezi **o sarcină întreagă**.
-4. La sfârșit: starea rescrisă (≤ 40 de rânduri), 1–3 rânduri în jurnal, `liber · terminat … · următorul pas: …`, un singur commit în hub.
+| Cyber Universe OS | la 2 ore, la **:35** | de 2 ori pe oră (:10 și :40) |
+| Cyber-GPU | la 3 ore, la **:05** | din oră în oră (:10) |
+| Centrul | verificări la **:50**, din 2 în 2 ore între 07 și 23, plus o trezire pentru fiecare rezultat așteptat | „din oră în oră” |
+| Laboratorul TUF | sesiune locală + bancul de teste în fundal | la fel |
+Minutele sunt diferite ca două sesiuni să nu împingă în hub în aceeași clipă. Regulile de pornire și de sfârșit (întâi vezi dacă ai de lucru, abia apoi scrii `ocupat`; fără lucru = niciun commit): `ciorne/REGULI.md` §4–§5.
 
-## 5. Harta fișierelor (cine scrie unde) și ordinea de întâietate
-**Când două texte se bat, câștigă cel de mai sus:**
-1. Siguranța și legea: clean-room, firmware-ul, licența, cheile, paznicul și examenul Kronos, limitele plăcii, „fără ștergeri fără Adrian”. Nimic nu le bate.
-2. Ultima decizie a lui Adrian: `DECIZII.md`, secțiunea „În vigoare acum”, și comenzile din `COMENZI.md`.
-3. `REGULI.md` din hub (și `RESURSE.md` pentru mașini și placă).
-4. `CLAUDE.md` al proiectului.
-5. Textul sarcinii programate.
-6. Stările, jurnalele, ideile, acest pachet: doar context.
-Dacă tot se bat: sesiunea **nu alege singură**. Scrie întrebarea într-un rând în starea ei, la „Blocaje”, și trece la următorul lucru neatins de conflict.
+## 5. Harta fișierelor și ordinea de întâietate
+Sunt scrise o singură dată, în `ciorne/REGULI.md` §2–§3. Ce se schimbă față de azi:
+- Apar treapta de siguranță deasupra oricărui alt text și regula „dacă tot se bat, aplici varianta mai strictă și întrebi”.
+- Apar ca proiecte `cyber-gpu` și `laborator-tuf` (cu stare, jurnal și semn `in-lucru` proprii).
+- `ACUM.md` în locul `PANOU.md`; coordonatorul dispare.
+- Tot ce ține de placă stă în `RESURSE.md`, cu excepțiile ei; `placa/COADA.md` ține doar coada și ultimele 20 de rânduri de jurnal.
+- Un rezultat de pe placă se scrie într-un singur loc (`rezultate/…/REZULTAT.md`); recordul doar în `placa/record.json`.
+- Fiecare proiect are o singură coadă, în repo-ul lui; C-157 și C-158 se închid.
+- Starea are cel mult 40 de rânduri; ce se scria în stare ca jurnal merge în jurnal.
 
-| Fișier (hub) | Ce ține | Stăpân | Limită |
-|---|---|---|---|
-| `REGULI.md` | cine scrie ce, pornirea și sfârșitul sesiunii, întâietatea, glosarul | centrul | 120 de rânduri |
-| `DECIZII.md` | sus „În vigoare acum”; dedesubt deciziile noi, cu „înlocuiește: …” | centrul | sus 40 de rânduri |
-| `RESURSE.md` | mașinile; **singurul text despre placă** (cine, când, limite, cum pornește o probă) | centrul | 60 de rânduri |
-| `ACUM.md` (în locul `PANOU.md`) | un rând pe proiect + ce așteaptă de la Adrian | centrul | 40 de rânduri |
-| `COMENZI.md` | doar comenzile deschise; fiecare cu `- data:`, `- stare:`, `- ce:`, `- rezultat:` | centrul scrie comanda; proiectul doar `stare` și `rezultat` (un rând) | 15 rânduri pe comandă |
-| `placa/COADA.md` | coada probelor și ultimele 20 de rânduri de jurnal | centrul | 80 de rânduri |
-| `placa/record.json` | recordul oficial (un singur loc) | centrul | — |
-| `stare/<ID>.md`, `jurnal/<ID>.md`, `in-lucru/<ID>.md` | starea (rescrisă), jurnalul (adăugat), semnul | agentul proiectului `<ID>` | stare 40 de rânduri |
-| `laborator-tuf/COADA-UNELTE.md` | coada laboratorului | centrul | 100 de rânduri |
-| `laborator-tuf/` (restul), `laborator-tuf/teste-os.md` | lucrul laboratorului; rezultatele bancului | laboratorul; scriptul `ci-tuf.sh` | — |
-| `rezultate/<data>-…/REZULTAT.md` | **singurul loc** al unui rezultat de pe placă; restul doar trimit la el | centrul (`rezultate/os-automat/` îl scrie OS-ul de pe placă) | — |
-| `integrare/<ID>/` | ce dă proiectul `<ID>` celorlalți | proiectul `<ID>` | — |
-| `live/kronos.json` (ramura `kronos/live`) | starea vie a antrenării | executantul Kronos | — |
-| `idei/` | un fișier nou pe idee | oricine propune; doar Adrian aprobă | — |
-| `arhiva/` | copiile întregi ale fișierelor vechi | cine arhivează | nu se citește la pornire |
-În repo-uri scrie doar agentul proiectului. Singura excepție: laboratorul scrie în `cyber-universe` pe ramuri `wip/tuf-*`; în `main` unește doar sesiunea OS. Fiecare proiect are **o singură coadă**, în repo-ul lui: OS `docs/TASKS.md` (secțiunea „Coada”), Cyber-GPU `docs/COADA.md`, Kronos `plan/coada.md`, laboratorul `laborator-tuf/COADA-UNELTE.md`. Cozile-comandă C-157 și C-158 se închid. Legătura între proiecte rămâne rândul `PREDARE → <ID>:` din stare.
-Notele centrului pentru un proiect: fie la comanda pe care o privesc, fie comandă nouă, scurtă. Niciodată sub altă comandă.
-
-## 6. Curățenia (prima sarcină a fiecăruia, înainte de orice lucru nou)
-**Metoda, aceeași pentru toți — nimic nu se șterge:**
-1. Copiezi fișierul vechi **întreg** în arhivă (`arhiva/2026-12-08/<nume>` în hub; `docs/arhiva/2026-12-08/<nume>` în repo; la Kronos `plan/arhiva/`). Verifici că are același număr de octeți. Commit: „arhivă: copie exactă a <nume>”.
-2. Scrii versiunea scurtă, cu primul rând „Istoria până la 8 dec 2026: <calea din arhivă>”. Commit separat.
-3. Ramurile nu se șterg: se scrie doar lista lor (unită / neunită) într-un fișier. Ștergerea e a lui Adrian.
+## 6. Curățenia (prima sarcină a fiecăruia, înainte de orice lucru nou) — după SG-11
+**Metoda (aceeași pentru toți, nimic nu se șterge):** `ciorne/REGULI.md` §9 — întâi copia întreagă în arhivă, verificată la octet, commit separat; apoi versiunea scurtă. Ramurile nu se șterg: se scrie doar lista lor.
 | Cine | Ce arhivează și scurtează | Gata când |
 |---|---|---|
-| Centrul | `COMENZI.md` (întreg în arhivă; cel nou cu ~20 de comenzi deschise, rescrise scurt, fiecare cu trimitere la arhivă), `DECIZII.md`, `RESURSE.md`, `PROIECTE.md`, `PANOU.md` → `ACUM.md`, `REGULI.md`, GHID, `placa/COADA.md`, `COADA-UNELTE.md`, `stare/cyber-universe-F2.md` / `-F4.md`, starea suitei marcată „adormit” | setul de pornire din hub < 400 de rânduri |
-| Cyber Universe OS | `docs/STATE.md` (≤ 150), `docs/TASKS.md` („Coada” + deschise + tabelul fazelor), `CLAUDE.md` adus la zi, `docs/SCHEDULE.md`, lista ramurilor, `stare/cyber-universe.md` (≤ 40) | pornirea citește < 500 de rânduri |
-| Cyber-GPU | `stare/cyber-gpu.md` (≤ 40, cu trei tabele: lanțul implicit și cifra martor; predările deschise; direcțiile închise), `docs/IMPLEMENTATION_STATUS.md` (≤ 200), `docs/COADA.md` nou | pornirea citește < 500 de rânduri |
-| Kronos (supraveghetorul) | `plan/coada.md` (sarcinile vii sus, ≤ 15 KB), `plan/pentru_adrian.md` (ultimele 3 zile); `REGULI_CASCADA.md` și `CLAUDE.md` aduse la zi **doar cu „da”-ul lui Adrian** | coada < 300 de rânduri |
+| Centrul | `COMENZI.md` (întreg în arhivă; cel nou cu comenzile deschise rescrise scurt), `DECIZII.md` (capul din `ciorne/`), `RESURSE.md`, `REGULI.md`, `PROIECTE.md`, `PANOU.md` → `ACUM.md`, GHID, `placa/COADA.md`, `COADA-UNELTE.md` | REGULI + „În vigoare acum” + RESURSE + ACUM < 300 de rânduri |
+| Cyber Universe OS | `docs/STATE.md` (≤ 150), `docs/TASKS.md` („Coada” + deschise + tabelul fazelor), `docs/jurnal/` nou, `CLAUDE.md` și `docs/SCHEDULE.md` aduse la zi, lista ramurilor, `stare/cyber-universe.md` (≤ 40), `stare/cyber-universe-F2.md` și `-F4.md` → arhivă | pornirea citește < 500 de rânduri |
+| Cyber-GPU | `stare/cyber-gpu.md` (≤ 40: lanțul implicit și cifra martor; predările deschise; direcțiile închise), `docs/IMPLEMENTATION_STATUS.md` (≤ 200), `docs/COADA.md` nou | pornirea citește < 500 de rânduri |
+| Kronos (supraveghetorul) | `plan/coada.md`: sarcinile vii sus, istoria în `plan/arhiva/` — **doar ziua, când nicio sarcină nu e `aprobat` sau `in_lucru`** (în acel fișier scrie și executantul) | coada ≤ 300 de rânduri |
 | Laboratorul TUF | `raport.md` → arhivă; `stare/laborator-tuf.md`, `jurnal/laborator-tuf.md`, `in-lucru/laborator-tuf.md` noi; `navigator-progres.md` și `ECOSISTEM.md` la zi | starea ≤ 40 de rânduri |
-Capcana de la `COMENZI.md`: notele active stau uneori sub altă comandă (de ex. rezultatele F7 sub C-165). De aceea se arhivează fișierul **întreg**, iar comenzile deschise se rescriu de mână, verificând ultimele note din coada fișierului.
+`REGULI_CASCADA.md`, `CLAUDE.md` din `cyberspace`, `config/` și instrucțiunea executantului **nu se ating în curățenie**; se schimbă doar dacă o cere SG-5 sau SG-6 (b), cu „da”-ul lui Adrian, prin executant.
+Capcana de la `COMENZI.md`: notele active stau uneori sub altă comandă (rezultatele F7 sunt sub C-165). De aceea se arhivează fișierul întreg, iar comenzile deschise se rescriu de mână, citind și ultimele note din coada fișierului. Starea suitei nu se atinge; „adormit din 6 nov” se scrie în `PROIECTE.md`.
 
 ## 7. Sarcinile, redistribuite (în ordinea de lucru)
-**Etapele:** (0) curățenia → (1) închidem viteza: proba lungă F7 → (2) antrenarea lungă în OS: P1 (c) → poarta K1 → (3) uneltele. Benzile merg în paralel fiindcă folosesc resurse diferite: placa ziua (probe), placa noaptea (Kronos), TUF (teste + navigator), cloud (cod).
+**Etapele:** (0) curățenia → (1) închidem viteza: pachetul F7 → (2) antrenarea lungă în OS: P1 → P1 (c) → K1 → (3) uneltele. Benzile merg în paralel fiindcă folosesc resurse diferite: placa ziua (probe), placa noaptea (Kronos), TUF (teste + navigator), cloud (cod).
 
 ### 7.1 Cyber Universe OS
 | # | Sarcina | Depinde de |
 |---|---|---|
-| 1 | Curățenia proprie (§6) | D11 |
-| 2 | `--pasi-513 N` + rândurile probei lungi F7 și lot 12, într-un pachet | D1, D2 |
-| 3 | Banda rapidă: OS-ul primește `cand-NNN`; regula „versiunea în așteptare nu se șterge” | D3 |
-| 4 | CI în trepte: istoricul în rularea săptămânală; Release oficial la cerere / pe noapte (plan scris întâi) | D3 |
-| 5 | Unirea N2, după ce laboratorul predă ramura la zi și verde (ultimul commit fără `[skip ci]`) | laborator #2 |
-| 6 | Antrenarea lungă pe date reale de pe disc (O1 pasul 2), apoi P1 pe placă | SSD formatat (D9), „da” la pornire |
-| 7 | Verdictul pe cele 3 puncte ale propunerii „`std` pentru OS” | — |
-| 8 | P6-388, P6-399 pasul 5 (după vizită); B-007; E10 | D9 |
+| 1 | Curățenia proprie (§6) | SG-11 |
+| 2 | `--pasi-513 N` + rândurile pachetului F7 (proba de cauză, proba lungă, lot 12) | SG-1 |
+| 3 | Banda rapidă: OS-ul primește `cand-`; `candidat.sh` nu șterge un candidat cu probă în așteptare; un rând scurt de probă (un singur cuvânt pentru lanțul de bază, în locul celor 32 de opțiuni) | SG-3 |
+| 4 | Defectul E10 (limitează pachetul la 3 rânduri) | — |
+| 5 | CI în trepte: istoricul în rularea săptămânală; Release oficial la cerere / pe noapte (plan scris întâi); decizia nouă din `docs/DECISIONS.md` care înlocuiește D-013 | SG-2, SG-3 |
+| 6 | Unirea N2, după predarea laboratorului (ultimul commit fără `[skip ci]`) | laborator 2 |
+| 7 | Antrenarea lungă pe date reale de pe disc (O1 pasul 2), apoi P1 pe placă; ferestre de 128 / 256 / 512 dacă L3 intră în rețetă | SSD formatat (SG-9), „da” la pornire, SG-7 |
+| 8 | Verdictul pe cele 3 puncte ale propunerii „`std` pentru OS” | — |
+| 9 | După vizită: P6-388, P6-399 pasul 5 | SG-9 |
+| 10 | Etapa 3, uneltele rămase în urmă: agentul de bord, discul propriu (checkpoint-urile), managerul de lucrări; B-007; oprirea la `i7-citit` | — |
 ### 7.2 Cyber-GPU
 | # | Sarcina | Depinde de |
 |---|---|---|
-| 1 | Curățenia proprie (§6) | D11 |
-| 2 | Proba lungă: verdict după regula LL; în același pachet, dacă se poate, măsurătoarea „dO lângă subnormale” | OS #2, placa |
-| 3 | Dacă F7 trece: implicit, apoi lot 12; recordul oficial pe date reale, la același lot ca reperul Windows; un singur reper Windows | #2 |
-| 4 | Antrenarea în OS: G1 / G2 / A0 pe placă, împreună cu OS | OS #6 |
-| 5 | Punct stabil nou (tag) | D13 b |
-Parcate (D8, D12): C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`, Adam bf16, reglorul automat, GA106.
+| 1 | Curățenia proprie (§6) | SG-11 |
+| 2 | Pachetul F7: cauza abaterii (§28.4) și verdictul probei lungi după regula LL; dacă se poate, în același pachet măsurătoarea „dO lângă subnormale” | OS 2, placa |
+| 3 | Dacă F7 trece amândouă condițiile: implicit, apoi lot 12; recordul oficial pe date reale, la același lot ca reperul Windows; un singur reper Windows | 2 |
+| 4 | Antrenarea în OS: G1 / G2 / A0 pe placă, împreună cu OS; ferestre scurte dacă intră L3 | OS 7 |
+| 5 | Punct stabil nou (tag); de verificat ce s-a ales de lanțul pe placă P7 | SG-13 b |
+Parcate (SG-8, SG-12): C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`, `--proba-gol-lansari`, Adam bf16, reglorul automat, scrierile pe GA106.
 ### 7.3 Kronos
 | # | Sarcina | Depinde de |
 |---|---|---|
-| 1 | S171 la noapte (aprobat), citit dimineața | — |
-| 2 | Curățenia (§6) | D11 |
-| 3 | A doua sămânță la bugetul lung, înainte de S172 | D7 |
-| 4 | „Lanțul nopții” scris dinainte: 2–3 rulări cu ce urmează după fiecare verdict, în pragurile pre-înregistrate, ca placa să nu stea între treceri | D5 |
-| 5 | P1 (c) și poarta K1 împreună cu OS (pragurile sunt scrise) | OS #6 |
+| 1 | S171 la noapte (aprobat), citit dimineața | SG-15 |
+| 2 | Curățenia cozii, ziua (§6) | SG-11 |
+| 3 | A doua sămânță la bugetul lung, înainte de S172 | SG-7 |
+| 4 | Nopți pline: **o singură sarcină pe noapte care cuprinde toate rulările necondiționate ce încap în fereastră** (cum e S171), aprobată dinainte de supraveghetor; executantul nu alege nimic | SG-5 |
+| 5 | P1 (c) și poarta K1 împreună cu OS (pragurile sunt scrise) | OS 7 |
 ### 7.4 Laboratorul TUF
 | # | Sarcina | Depinde de |
 |---|---|---|
-| 1 | Curățenia (§6) | D11 |
+| 1 | Curățenia (§6) | SG-11 |
 | 2 | N2: aduce `main` în ramură, rezolvă cele 4 conflicte (`tests/scenarios.txt` + 3 capturi), set țintit + **o rulare completă verde pe vârf**, apoi `PREDARE → cyber-universe` | — |
-| 3 | Bancul de teste: timerul `cyber-candidat`, întâietatea din §3, rularea completă de noapte, o notă la orice roșu pe `main` | D3, D13 a |
-| 4 | N3 = motorul JavaScript, în loturi mari (o măsurătoare a barei pe lot, nu pe fiecare test) | D10 |
+| 3 | Bancul de teste: timerul `cyber-candidat`, întâietatea, rularea completă de noapte, o notă la orice roșu pe `main` | SG-3, SG-13 a |
+| 4 | N3 = motorul JavaScript, în loturi mari (o măsurătoare a barei pe lot) | SG-10 |
 | 5 | Wi-Fi pasul 6, pe placa reală | „DA” + firmware |
 Umplutură, doar la cerere: simulările pentru Kronos (L5b, R2, R6, N1).
 ### 7.5 Centrul de comandă
-Curățenia hub-ului → comenzile noi (câte una pe proiect, cu „prima sarcină: curățenia”) → repornirea pe rând (§8) → dispeceratul plăcii în pachete → `ACUM.md` la zi.
-### 7.6 Lista pentru vizita lui Adrian la workstation (D9)
+Curățenia hub-ului → comenzile noi (câte una pe proiect) → repornirea pe rând (§8) → dispeceratul plăcii → `ACUM.md` la zi. Rânduri de probă rămase de rulat când se reia placa: pachetul F7, „adunare-2” cu F7, `cpu proba-rezervare 500`.
+**„De nu uitat”** (centrul le ține în `ACUM.md`, cu stăpân și dată): decizia de hardware — Adrian, amintire pe 14 dec; estimarea „când ne mutăm în OS” — centrul, după prima antrenare lungă în OS; cheia reală de semnare a actualizărilor — laboratorul + Adrian; D-011 (verificarea criptografiei) și D-015 (avocatul) — Adrian; raportul de dimineață de la 07:05 și `AMINTIRI.md` — rămân cum sunt.
+### 7.6 Lista pentru vizita lui Adrian la workstation (SG-9)
 1. Proba paznicului (cheia `hub/permite-paznic`) — deschide coada de teste din hub (P6-351).
 2. Formatarea SSD-ului SATA (C-188) — deschide antrenarea lungă pe date reale.
 3. Proba ecranului la distanță, ~30 min (`telecomanda.cheie`, C-189 pasul 5).
 4. Rândul `cpu proba-rezervare 500` (P6-388).
-5. Opțional: tag-ul stabil pentru Cyber-GPU și dreptul tokenului TUF (D13).
+5. Opțional: tag-ul stabil pentru Cyber-GPU și dreptul tokenului TUF (SG-13).
 Centrul pregătește dinainte fiecare pas și îți spune exact ce apeși.
 
 ## 8. Repornirea, în ordine (ca să nu se suprapună nimic)
-1. **Acum → 12:00:** pauza intră cum e scris în C-190. Sarcinile programate se opresc. Toate `in-lucru` sunt `liber`.
-2. **Adrian** citește pachetul și răspunde la D1–D14.
-3. **Centrul vechi** își scrie predarea (`sedinta/2026-12-08/PREDARE-CENTRU-VECHI.md`: tot ce știe și nu e în hub) și nu mai scrie nimic după aceea.
-4. **Centrul nou** pornește din `CENTRU-PORNIRE.md`. Cât toate celelalte sunt oprite, e singurul care scrie în hub: face curățenia hub-ului (§6), scrie deciziile, comenzile noi și `RESURSE.md`.
-5. **Sarcinile programate primesc textele noi** (`SARCINI-PROGRAMATE.md`) și orarul nou, cât sunt încă oprite.
-6. **Proiectele repornesc pe rând**, fiecare cu „da”-ul tău: întâi OS, apoi Cyber-GPU, apoi Kronos (supraveghetorul; S171 rulează oricum la noapte), apoi laboratorul. **Prima sesiune a fiecăruia face doar curățenia.** Centrul verifică limita din §6 înainte de a porni următorul.
-7. Centrul scrie rândul „ÎNCHEIAT” la C-190 **pentru fiecare proiect în parte**, în clipa în care îl repornește.
+1. **Înainte de 12:00, dacă se poate:** Adrian lipește în chatul vechi al centrului textul din `CENTRU-PORNIRE.md` §7 (ca el să nu mai facă un al doilea inventar la 12:00, ci doar pauza și predarea lui).
+2. **12:00:** pauza intră cum scrie în C-190; cele patru sarcini programate se opresc. Cu SG-15, supraveghetorul Kronos se repornește imediat, doar pentru veghea S171.
+3. **Adrian** răspunde la SG-1 … SG-15.
+4. **Centrul nou** pornește din `CENTRU-PORNIRE.md`. Cât celelalte sunt oprite, e singura sesiune care scrie în hub (bancul de pe TUF scrie doar `laborator-tuf/teste-os.md`, pe care centrul nu-l atinge). Face curățenia hub-ului (§6), pune cele trei texte din `ciorne/`, scrie deciziile și comenzile noi.
+5. **Sarcinile programate primesc textele noi** (`SARCINI-PROGRAMATE.md`), cât sunt oprite, după verificarea dinainte din `CENTRU-PORNIRE.md` §4 pasul 6.
+6. **Proiectele repornesc pe rând**, fiecare cu „da”-ul tău: OS → Cyber-GPU → laboratorul; Kronos iese din „doar veghe” după citirea S171. **Prima sesiune a fiecăruia face doar curățenia și se oprește**; următoarea pornește abia după ce centrul scrie „verificat” la comanda de curățenie.
+7. La fiecare repornire centrul adaugă la C-190 un rând `REPORNIT: <proiect>, data ora`. Rândul **„ÎNCHEIAT” se scrie o singură dată, la sfârșit**, când toate sunt repornite. Laboratorul și executantul Kronos (care nu sunt sarcini în cloud) pornesc doar la rândul lor `REPORNIT`.
 8. Lucrul nou începe cu etapa 1 (§7).
-
-## 9. Glosar (un nume, un singur sens)
-| Nume | Sensul păstrat | Celelalte sensuri se numesc |
-|---|---|---|
-| **K1** | poarta Kronos: antrenarea din OS notată cu examenele Kronos (C-183) | „paza de memorie” (C-170); „treapta limba” (harta mare) |
-| **P1 (c)** | proba de 5 și 30 de minute din OS față de Windows | — |
-| **L1, L3, L5d** | ideile de învățare din simulările TUF | — |
-| **F7** | FlashAttention, varianta de pe placă | — |
-| **martor** | rândul de bază de azi, fără opțiunea probată | — |
-| **candidat** (`cand-NNN`) | versiune de probă făcută pe TUF | **Release** (`os-NNN`) = versiunea oficială de pe GitHub |
-| Laborator | la TUF: **laboratorul TUF**; la Kronos: **laboratorul Kronos** (rulările scurte de măsurătoare) | — |
-Laboratorul TUF folosește de acum o singură numerotare pentru sarcini: `P6-TUF-NN`.
