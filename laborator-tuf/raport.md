@@ -1,8 +1,15 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 06:26 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 06:31 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 92: bifele de formular
+## Acum — N2, lotul 93: grila auto-fit fără lățime dată
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
+
+- O grilă cu `repeat(auto-fit, …)` care își ia lățimea din conținut folosește acum `max-width` ca să știe câte coloane are; coloanele goale se strâng.
+- +1 test flex / grid (1937 / 4025), nimic pierdut. Bara: build bun, QEMU 5 / 5.
+
+## Gata — N2, lotul 92: bifele de formular
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,8 %
 
