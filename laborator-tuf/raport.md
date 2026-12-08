@@ -1,8 +1,16 @@
 # Laborator TUF — raport
 
-**Actualizat: 2026-12-08 02:46 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
+**Actualizat: 2026-12-08 03:09 (ora României)** · scris de sesiunea „Laborator TUF” (pe laptopul TUF)
 
-## Acum — N2, lotul 63: înălțimi procentuale cu aspect-ratio
+## Acum — N2, loturile 64–65: flex-basis: content și casete absolute cu raport
+
+Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
+
+- `flex-basis: content` e recunoscut; o coloană flex cu raport își rupe liniile în înălțimea dată de raport.
+- O casetă absolută cu înălțime proprie își ia lățimea din raport, iar lățimea ei automată respectă max-height prin raport.
+- +7 teste (așezare 8973, flex / grid 1821), 0 pierdute; QEMU 5/5.
+
+## Gata — N2, lotul 63: înălțimi procentuale cu aspect-ratio
 
 Navigator: [██████░░░░░░░░░░░░░░] 31,6 %
 
