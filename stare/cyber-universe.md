@@ -1,10 +1,11 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-09 21:33 (ora României) · **de:** sesiunea OS 20:38 (C191-7 treapta 1, P6-423)
+**Actualizat:** 2026-12-09 23:30 (ora României) · **de:** sesiunea OS 22:35 (C191-6 unirea N2, P6-424)
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md` (întreagă, 710 rânduri; acolo și F2 / F4).
 
 ## Acum
-- **C191-7 pornit (decizia lui Adrian 9 dec 19:04), treapta 1 gata în cod (P6-423, `7e61517` [candidat]):** `antrenare copiaza-date` pune datele lui Kronos de pe stick pe discul `CYBERDATE` (`/disk/antrenare/date`), verificate ca la Kronos, sigur la orice tăietură; `--pasi-513` primește acum până la 4 000 de pași (~5 min). QEMU: TRECE. Release `os-647` verde; CI pe `main` verde; nimic roșu.
+- **C191-7 pornit (decizia lui Adrian 9 dec 19:04), treapta 1 gata în cod (P6-423, `7e61517` [candidat]):** `antrenare copiaza-date` pune datele lui Kronos de pe stick pe discul `CYBERDATE` (`/disk/antrenare/date`), verificate ca la Kronos, sigur la orice tăietură; `--pasi-513` primește acum până la 4 000 de pași (~5 min). QEMU: TRECE; CI 649 VERDE. Release `os-647` verde; nimic roșu.
+- **N2 unit în `main` (P6-424, `017ea4c`, 23:20):** `wip/tuf-navigator-n2` (`03bf0b4c`, PREDAREA laboratorului 19:40), fără conflicte; QEMU local 9 / 9 (`web`, `navigator*`, `net`, `layout-boot-usb`, `boot`, `antrenare-copiaza-date`). CI 650 pornit. Nimic nou pentru placă (doar paginile se așază mai bine).
 
 CERERE DE PROBĂ: 7e61517 — C191-7 treapta 1 (~5 min de antrenare #513 pe datele de pe discul CYBERDATE). Candidatul `cand-` al acestui commit când e verde în `laborator-tuf/teste-os.md`. Ce e nou: datele citite de pe discul propriu (copiate întâi de pe stick) și 4 000 de pași în loc de cel mult 2 000 (nimic nou pentru placă: același pas #513). Rândurile pentru `teste.txt`, în ordine, o pornire:
 `antrenare copiaza-date`
@@ -23,8 +24,8 @@ CERERE DE PROBĂ: fcd0e80 — pachetul F7 (SG-1 a + b), neschimbată, încă în
 
 ## Urmează
 - C191-7 treapta 2 (30 min): loturile trase pe rând, punctele de control pe placă, cererea de viteză reînnoită — după proba curată a treptei 1.
-- Cât treapta 1 așteaptă proba: unirea N2 (`wip/tuf-navigator-n2` `03bf0b4c`, PREDAREA laboratorului de la 19:40), apoi treapta 2.
-- Rularea de noapte (10 dec, 02:41): Release nou (cod nou după `ae4b728`: P6-422 + P6-423).
+- Cât treapta 1 așteaptă proba: treapta 2 în cod (unirea N2 e făcută); CI 650 de urmărit (un roșu pe `navigator*` / `web` merge la laborator).
+- Rularea de noapte (10 dec, 02:41): Release nou (cod nou după `ae4b728`: P6-422 + P6-423 + N2).
 
 ## Ce oferă proiectul celorlalți
 - `antrenare copiaza-date` (datele lui Kronos pe discul OS-ului) + `--pasi-513` până la 4 000 (P6-423).
