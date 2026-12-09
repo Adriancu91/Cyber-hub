@@ -1,1 +1,1 @@
-liber · terminat 2026-12-09 05:20 · următorul pas: de urmărit CI 641 și rularea de noapte (Release); apoi C191-10 mai departe (punctele de control la kronos-date)
+ocupat · început 2026-12-09 06:40 · sarcina: C191-10 (P6-418, punctele de control la kronos-date) · estimat gata: 08:30
