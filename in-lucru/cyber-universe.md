@@ -1,1 +1,1 @@
-liber · terminat 2026-12-09 18:38 · următorul pas: proba pe placă (F7 + E10) pe os-647 o pornește centrul; coada OS altfel așteaptă (PREDAREA N2, „da”, vizita lui Adrian)
+ocupat · început 2026-12-09 20:38 · sarcina: C191-7 treapta 1 (P6-423: antrenarea #513 pe datele reale de pe discul CYBERDATE, ~5 min) · estimat gata: 22:50
