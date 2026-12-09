@@ -1,1 +1,1 @@
-liber · terminat 2026-12-09 14:56 · următorul pas: de urmărit CI 648 și rularea de noapte (Release); coada OS altfel așteaptă (PREDAREA N2, „da”, proba E10 pe placă)
+ocupat · început 2026-12-09 18:36 · sarcina: anunț GATA DE TEST os-647 (Release verde ae4b728, E10 + paznic) · estimat gata: 19:30
