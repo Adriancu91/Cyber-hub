@@ -59,6 +59,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 - data: 2026-12-07 12:15 · de la: Adrian (7 dec 12:10 „Da e bine”)
 - stare: blocat — proba pe workstation (~30 de minute, pasul 5) așteaptă vizita lui Adrian (SG-9; PLAN §7.6 nr. 3); pasul 3 (fila din panou) e parcat cât panoul e pe pauză (SG-12)
 - ce: Adrian vrea să vadă și să folosească OS-ul de pe telefon, ca Remote Desktop: întâi doar vede ecranul, apoi mouse, tastatură și atingere, cu o parolă unică arătată doar pe ecranul OS-ului. Nimic din ecran nu ajunge în hub. Panoul live al laboratorului rămâne pe pauză, fără lucru nou.
+- **notă centru 2026-12-09 19:10:** „da” al lui Adrian (19:06) → cheia `telecomanda.cheie` (40 de caractere, aleasă la întâmplare, diferită de celelalte chei) e pe stick, `D:\telecomanda.cheie` (= `/usb/telecomanda.cheie`), verificată octet cu octet; nu e scrisă nicăieri în hub. Proba (`telecomanda 30` în `auto\teste.txt`, P6-404) o pornește centrul în fereastra 07–09, fără vizita lui Adrian (direcția din 9 dec 19:04). Sesiunea OS: spune în `stare/cyber-universe.md` ce trebuie ca Adrian să vadă ecranul de pe telefon (clientul, unde stă cheia la el).
 - rezultat: P6-399 pașii 1, 2, 4 și 4b sunt în `main` (`os-625`); rândul `telecomanda <minute>` din `auto\teste.txt` (P6-404) e în `os-627`. Neprobat încă pe workstation.
 
 ## Comenzile de după ședință (una pe proiect)
