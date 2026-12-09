@@ -17,6 +17,7 @@ Legătura workstation ↔ TUF: Tailscale.
 | Când | A cui e | Reguli |
 |---|---|---|
 | **Ziua, 07:00–19:00** | probele OS / driver, din `placa/COADA.md` | o singură probă odată; doar centrul o pornește; pachetul de probă după `REGULI.md` §6 |
+| **Ziua, fără probă OS gata** (din 9 dec, Adrian) | Kronos — sarcini care se termină până la 18:30 sau se opresc la cererea centrului când apare o probă | probele OS au întâietate ziua |
 | **Noaptea, 19:00–07:00** | Kronos (laboratorul Kronos; ultima pornire e scrisă în sarcină) | o singură sarcină grea odată; pre-înregistrare înainte; granițele din `REGULI_CASCADA.md` |
 | Linia lungă de conversație (#651 și urmașii) | pe pauză | până la o decizie nouă a lui Adrian |
 
