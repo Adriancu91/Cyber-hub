@@ -1,6 +1,13 @@
 {
- "sarcina": "S171",
- "rulare": "S171_L3_t152",
- "stare": "LIBER",
- "actualizat": "2026-12-09 01:02:04"
+ "sarcina": "S173",
+ "rulare": "S173_A_t152_s1164",
+ "stare": "ANTRENARE",
+ "minut": null,
+ "minute_total": 152.0,
+ "pas": null,
+ "pierdere": null,
+ "memorie_mb": 528,
+ "temperatura_c": 32,
+ "sfarsit_estimat": null,
+ "actualizat": "2026-12-09 09:08:39"
 }
