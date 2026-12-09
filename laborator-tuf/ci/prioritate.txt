@@ -1,3 +1,2 @@
 # Ramurile testate ÎNAINTEA lui main de ci-tuf.sh (una pe rând, fără „origin/”).
 # Le pune centrul când o ramură așteaptă o rulare completă pentru o predare (REGULI.md §4); le scoate după predare.
-wip/tuf-navigator-n2
