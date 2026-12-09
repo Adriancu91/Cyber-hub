@@ -16,9 +16,11 @@ Legătura workstation ↔ TUF: Tailscale.
 ## Placa workstation-ului
 | Când | A cui e | Reguli |
 |---|---|---|
-| **Ziua, 07:00–19:00** | probele OS / driver, din `placa/COADA.md` | o singură probă odată; doar centrul o pornește; pachetul de probă după `REGULI.md` §6 |
-| **Ziua, fără probă OS gata** (din 9 dec, Adrian) | Kronos — sarcini care se termină până la 18:30 sau se opresc la cererea centrului când apare o probă | probele OS au întâietate ziua |
-| **Noaptea, 19:00–07:00** | Kronos (laboratorul Kronos; ultima pornire e scrisă în sarcină) | o singură sarcină grea odată; pre-înregistrare înainte; granițele din `REGULI_CASCADA.md` |
+| **07:00–09:00 · fereastra de probe OS** | probele OS / driver gata din `placa/COADA.md` (pornite de centru) | dacă nu e nicio probă gata la 07:00, Kronos începe ziua imediat |
+| **09:00–18:30 · ziua lui Kronos** | Kronos: sarcini de zi (≤ 2 rulări de ~2 h 30) | o probă OS apărută peste zi **nu oprește** o rulare pornită: așteaptă capătul ei sau fereastra de 18:30 |
+| **18:30–19:00 · a doua fereastră de probe** | o probă OS scurtă, dacă e una gata | altfel placa trece direct la noapte |
+| **19:00–07:00 · noaptea lui Kronos** | Kronos: o „noapte plină” (toate rulările care încap) | o singură sarcină grea odată; pre-înregistrare înainte; granițele din `REGULI_CASCADA.md` |
+| **Oricând placa e liberă** | **rezerva lui Kronos** (C-196) | executantul o pornește singur în ≤ 30 min; se oprește doar la capătul ei |
 | Linia lungă de conversație (#651 și urmașii) | pe pauză | până la o decizie nouă a lui Adrian |
 
 **Kronos lucrează în Windows.** În nopțile cu sarcină Kronos aprobată, workstation-ul trebuie să fie în Windows la 19:00; nu se lasă în OS peste noapte.
