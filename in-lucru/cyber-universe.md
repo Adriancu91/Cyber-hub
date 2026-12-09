@@ -1,1 +1,1 @@
-ocupat · început 2026-12-09 20:38 · sarcina: C191-7 treapta 1 (P6-423: antrenarea #513 pe datele reale de pe discul CYBERDATE, ~5 min) · estimat gata: 22:50
+liber · terminat 2026-12-09 21:34 · următorul pas: proba treptei 1 (C191-7, `7e61517`) o pornește centrul; sesiunea următoare: unirea N2 după CI 649, apoi treapta 2 (30 min)
