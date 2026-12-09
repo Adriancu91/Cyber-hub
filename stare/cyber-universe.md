@@ -1,24 +1,25 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-09 03:15 (ora României) · **de:** sesiunea OS 02:35 (P6-415 CI roșu, P6-416 = C191-8)
+**Actualizat:** 2026-12-09 05:20 (ora României) · **de:** sesiunea OS 04:35 (P6-417 = C191-10, prima bucată)
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md` (întreagă, 710 rânduri; acolo și F2 / F4).
 
 ## Acum
-- **CI roșu reparat (P6-415, `df21c04`):** CI 639 pica la scenariul `prima-pornire` (cursă: desktop-ul își scria rândul după
-  ce pornea fereastra; acum îl scrie înainte). Scenariul trece de 3 ori din 3 în QEMU. CI 640 = verificarea fixului (în lucru).
-- **CI 638 (E10): teste verzi, dar Release-ul `os-638` a fost refuzat de GitHub** (`HTTP 403` la crearea Release-ului, ca la
-  os-549). `ci.yml` nu s-a schimbat la permisiuni; tokenul rulărilor pornite din sesiunea cloud nu mai poate face Release.
-  Din P6-414 push-ul nu mai face Release: îl face rularea de noapte (00:41 UTC = 02:41) sau cea la cerere. Ultimul Release: `os-631`.
-- **C191-8 gata (P6-416, D-018):** verdictul pe „`std` pentru OS”: direcția DA; `SYS_FUTEX` DA ca al doilea pas, scris de
-  sesiunea OS; stiva mare o face `sys/cyber` singur (nucleul neschimbat). Laboratorul începe doar cu „da”-ul lui Adrian.
+- **CI 640 VERDE** (`df21c04`, fixul `prima-pornire`). **Rularea de noapte din 9 dec nu a pornit deloc pe GitHub** (nicio
+  rulare `schedule` după 7 dec) → încă niciun Release nou; ultimul rămâne `os-631`. Încercăm din nou noaptea următoare.
+- **P6-417 gata (`84a857e`, CI 641 în lucru): punctele de control ale rulării Kronos pe discul propriu.** `antrenare kronos-sim
+  --dosar <cale> --punct-la N` salvează starea la fiecare N pași; după o pană (simulată cu `--taie-la K`), `--reia` continuă de
+  la ultimul punct și ajunge la **același model, bit cu bit** (și același `progres.csv`). Doar SIMULARE (QEMU), nimic pentru placă.
+- C191-8 (D-018, `std` pentru OS) și P6-415 gata din sesiunea trecută.
 
 CERERE DE PROBĂ: fcd0e80 — pachetul F7, ambele probe (SG-1 a + b) într-o pornire; **înlocuiește cererea `f42bb9e`** (al cărei candidat nu se putea construi). Candidatul `cand-` al acestui commit când e verde în `laborator-tuf/teste-os.md`. Ce e nou: doar `--norme-grupuri` (copii VRAM → RAM ale gradientului la pașii 1–10, ca greutățile de la sfârșit; nimic nou pentru placă). Aceeași pornire, în ordine (martor + 2 variante, E10); rândurile întregi în repo, `docs/STATE.md` → „Ultima sesiune” (verificate cu `tools/verifica-rand.py`):
 
 ## Urmează
-- De urmărit: CI 640 verde; rularea de noapte face Release-ul (cu E10 + paznicul `1bae05d`). Dacă și ea primește 403: Blocaje.
-- Coada din `docs/TASKS.md`: C191-10 (uneltele etapei 3); C191-6 după PREDAREA N2; C191-7 după „da”; C191-9 după vizita lui Adrian.
+- De urmărit: CI 641 verde; rularea de noapte (10 dec, 02:41) pornește și face Release-ul (cu E10 + paznicul `1bae05d`). Dacă
+  nu pornește iar sau primește 403: Blocaje.
+- Coada din `docs/TASKS.md`: C191-10 continuă (punctele de control și la `kronos-date`, apoi agentul de bord / managerul de lucrări / B-007); C191-6 după PREDAREA N2; C191-7 după „da”; C191-9 după vizita lui Adrian.
 
 ## Ce oferă proiectul celorlalți
+- Punctele de control `--punct-la` / `--reia` (P6-417) pentru antrenarea lungă în OS (C191-7).
 - Treptele CI (P6-414): Release la cerere oricând (comanda: `docs/NOTITE-TESTE.md` → „CI în trepte”).
 - `E10 recunoscut` (P6-413); `--baza` (P6-412); `--norme-grupuri` / `--pasi-513 N` (P6-410 / 409); rândul `SMI (paznic)` (P6-411).
 - Laboratorului TUF: verdictul `std` (D-018 în `docs/DECISIONS.md`; rând în „Discuție” la propunere).
