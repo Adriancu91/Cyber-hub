@@ -1,16 +1,18 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-09 23:30 (ora României) · **de:** sesiunea OS 22:35 (C191-6 unirea N2, P6-424)
+**Actualizat:** 2026-12-10 01:45 (ora României) · **de:** sesiunea OS 00:35 (C191-7 treapta 2, P6-425)
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md` (întreagă, 710 rânduri; acolo și F2 / F4).
 
 ## Acum
-- **C191-7 pornit (decizia lui Adrian 9 dec 19:04), treapta 1 gata în cod (P6-423, `7e61517` [candidat]):** `antrenare copiaza-date` pune datele lui Kronos de pe stick pe discul `CYBERDATE` (`/disk/antrenare/date`), verificate ca la Kronos, sigur la orice tăietură; `--pasi-513` primește acum până la 4 000 de pași (~5 min). QEMU: TRECE; CI 649 VERDE. Release `os-647` verde; nimic roșu.
-- **N2 unit în `main` (P6-424, `017ea4c`, 23:20):** `wip/tuf-navigator-n2` (`03bf0b4c`, PREDAREA laboratorului 19:40), fără conflicte; QEMU local 9 / 9 (`web`, `navigator*`, `net`, `layout-boot-usb`, `boot`, `antrenare-copiaza-date`). CI 650 pornit. Nimic nou pentru placă (doar paginile se așază mai bine).
+- **C191-7 treapta 2 (~30 min) gata în cod (P6-425, `6e8325a` [candidat], CI 651 în lucru):** până la 26 000 de pași; ceasul de siguranță al listei (20 min pe test) e împins după fiecare pas, ca 30 min să nu fie tăiate (un pas blocat tot repornește mașina în 5 min); **viteza ținută** (`--viteza-513` cu `--pasi-513`: aceeași cerere `ks` după pasul 1, apoi la 480 s, ceasul termic pornit). QEMU: TRECE.
+- **Găsit și reparat:** după curățenia din 8 dec, decizia „viteza maximă continuă” (30 nov 14:39) e punctul 14 din „În vigoare acum”, cu diacritice; OS-ul căuta textul vechi, deci `--viteza-513` și `--q8-s2-viteza` erau oprite în tăcere de atunci. Acum găsește și forma de azi (titlurile / propozițiile tot nu contează).
 
 CERERE DE PROBĂ: 7e61517 — C191-7 treapta 1 (~5 min de antrenare #513 pe datele de pe discul CYBERDATE). Candidatul `cand-` al acestui commit când e verde în `laborator-tuf/teste-os.md`. Ce e nou: datele citite de pe discul propriu (copiate întâi de pe stick) și 4 000 de pași în loc de cel mult 2 000 (nimic nou pentru placă: același pas #513). Rândurile pentru `teste.txt`, în ordine, o pornire:
 `antrenare copiaza-date`
 `test-placa --baza --date-reale --lot-513 6 --pasi-513 4000`
 Cifre așteptate: copia ~2,68 GB (27 de bucăți) → `GATA: /disk/antrenare/date trece verificarea lui Kronos`, aceeași amprentă ca pe stick (a doua oară: `DEJA PE DISC`, nimic scris); la #513 rândul `datele reale ale lui Kronos din /disk/antrenare/date`, pașii 1–10 = os-630/631 bit cu bit (pierderea pasul 1 1,010662), ~70 ms pe pas, 4 000 de rânduri `pas-lung`, fără NaN, fără oprirea termică. Treapta 2 (30 min) doar după una curată.
+
+CERERE DE PROBĂ (DOAR după o treaptă 1 curată): 6e8325a — C191-7 treapta 2, ~30 min de antrenare #513 pe datele de pe CYBERDATE (deja copiate de treapta 1), cu viteza ținută. Ce e nou: doar momentele cererii de viteză (după pasul 1, apoi la 480 s) și mai mulți pași. Rândul pentru `teste.txt`: `test-placa --baza --date-reale --viteza-513 --lot-513 6 --pasi-513 26000`. Cifre așteptate: citirea loturilor câteva minute (rândul arată ms); pașii 1–10 = os-630/631 bit cu bit (pasul 1 1,010662); ~70 ms pe pas → ~30 min (~35 min cu lanțul); `viteza tinuta: 4 cereri, 4 acceptate`; `ceasul de siguranta al listei: impins de ~26 000 de ori`; fără NaN, fără oprirea termică.
 
 GATA DE TEST: os-647 — neschimbat de la 18:38 (nou pe drumul implicit doar reîncercarea E10; F7 și paznicul oprite implicit); textul întreg: versiunea de la 18:38 a acestui fișier (istoria git).
 
@@ -23,15 +25,13 @@ CERERE DE PROBĂ: fcd0e80 — pachetul F7 (SG-1 a + b), neschimbată, încă în
 - Comanda: `python3 telecomanda-client.py <adresa> --cheie telecomanda.cheie --png ecran.png` → `ecran.png` se rescrie la fiecare cadru (îl deschizi în galerie). Doar vedere; controlul cere parola unică de pe ecranul OS-ului. Pagina din panou (fila „Ecran OS”) e parcată (SG-12).
 
 ## Urmează
-- C191-7 treapta 2 (30 min): loturile trase pe rând, punctele de control pe placă, cererea de viteză reînnoită — după proba curată a treptei 1.
-- Cât treapta 1 așteaptă proba: treapta 2 în cod (unirea N2 e făcută); CI 650 de urmărit (un roșu pe `navigator*` / `web` merge la laborator).
-- Rularea de noapte (10 dec, 02:41): Release nou (cod nou după `ae4b728`: P6-422 + P6-423 + N2).
-
+- C191-7 treapta 3 (2 h) în cod: punctele de control pe placă (greutăți + Adam din VRAM pe disc, `--punct-la` / `--reia`), apoi loturile trase pe rând.
+- CI 651 (`6e8325a`) de urmărit; Release-ul de noapte (02:41) îl include (P6-422 + P6-423 + N2 + P6-425).
 ## Ce oferă proiectul celorlalți
-- `antrenare copiaza-date` + `--pasi-513` până la 4 000 (P6-423); navigatorul N2 în `main` (P6-424); punctele de control `--punct-la` / `--reia` (P6-417 … P6-421); treptele CI (P6-414); `E10 recunoscut` (P6-413); `--baza` (P6-412); rândul SMI (P6-411).
+- `--pasi-513` până la 26 000 + viteza ținută + ceasul listei împins (P6-425); `antrenare copiaza-date` (P6-423); navigatorul N2 în `main` (P6-424); punctele de control `--punct-la` / `--reia` (P6-417 … P6-421); treptele CI (P6-414); `E10 recunoscut` (P6-413); `--baza` (P6-412); rândul SMI (P6-411).
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** proba treptei 1 (cererea de sus); proba F7 (fcd0e80 sau `os-647`); `telecomanda 30` (C-189); proba paznicului (`paznic`, apoi `paznic proba`).
+- **Centrul:** proba treptei 1 (cererea de sus), apoi, dacă e curată, a treptei 2; proba F7 (fcd0e80 sau `os-647`); `telecomanda 30` (C-189); proba paznicului (`paznic`, apoi `paznic proba`).
 - **Cyber-GPU:** verdictul LL și cauza (după proba F7).
 
 ## Blocaje / nevoie de Adrian
