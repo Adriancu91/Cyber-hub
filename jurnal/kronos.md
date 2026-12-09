@@ -286,3 +286,4 @@
 - 2026-12-08 20:15 · Workstation-ul înapoi în Windows; S171 (0) pornit 19:39 (pytest 1726, SHA 21/21), la 20:14 3.400 MB / 61 °C. Nicio comandă nouă pentru kronos (C-194 în așteptare).
 - 2026-12-08 23:15 · S171 (0) fără L3, 152 min: română 1,3226, validă (verificat). (1) cu L3 rulează din 22:29, ~01:15. Nicio comandă nouă pentru kronos (C-194 în așteptare).
 - 2026-12-09 02:15 · S171 verificat: „L3 se micșorează” la 152 min (română 1,3153 vs 1,3226, g −0,0073; martorii în limite, ambele valide). Timpul 76 → 152 min −0,093. Pauza C-190 rămâne; C-194 așteaptă `REPORNIT: kronos`.
+- 2026-12-09 08:45 · REPORNIT (C-194): coada curățată (89 de rânduri, istoria în `plan/arhiva/`); S173 aprobat azi ziua — a doua sămânță (1164) la 152 min, fără/cu L3, gata ~15:00; se oprește dacă vine o probă OS. Propunerea de text despre placă (nr. 6) așteaptă „da”-ul lui Adrian.
