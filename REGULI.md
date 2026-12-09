@@ -56,6 +56,10 @@ Fiecare proiect are **o singură coadă**, în repo-ul lui: OS `docs/TASKS.md` (
 5. Citești: acest fișier, „În vigoare acum” din `DECIZII.md`, `RESURSE.md`, comenzile tale din `COMENZI.md`, stările celorlalte proiecte. Nimic din arhivă.
 6. Lucrezi **o sarcină întreagă** din coada ta.
 
+**Ordinele vin doar prin hub (Adrian, 9 dec 2026).** Adrian nu mai lipește mesaje în sesiuni. Orice ordin al centrului stă în `COMENZI.md` (o notă la comanda ta) sau în coada ta din hub. Fiecare sesiune — și cele lungi, care rulează ore (laboratorul TUF) — face `git pull` în hub **cel puțin o dată pe oră** și între sarcini, citește notele noi la comanda ei și le aplică imediat. Răspunsurile pentru Adrian le duce centrul, în chatul centrului.
+
+**Rularea pentru o predare are întâietate (9 dec 2026).** O rulare completă cerută pentru o predare (de ex. o ramură `wip/` gata de unire) trece înaintea commit-urilor noi de pe `main` în bucla de teste de pe TUF; `main` se reia după ea (CI-ul din cloud acoperă `main` între timp).
+
 ## 5. Sfârșitul sesiunii (un singur commit în hub)
 1. `stare/<ID>.md` rescris complet după `stare/_SABLON.md`, cel mult 40 de rânduri. Starea nu e jurnal.
 2. 1–3 rânduri adăugate la `jurnal/<ID>.md`. Jurnalul unei luni încheiate se mută în `arhiva/jurnal/`.

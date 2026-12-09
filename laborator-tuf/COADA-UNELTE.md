@@ -4,6 +4,8 @@ Istoria până la 8 dec 2026 (toate loturile #1 – #98 și răspunsurile centru
 O scrie centrul de comandă. Regulile de lucru: `REGULI.md` §4–§5 (pornirea și sfârșitul sesiunii), cu semnul `in-lucru/laborator-tuf.md`. Comanda în vigoare: C-193 din `COMENZI.md`.
 
 ## Cum lucrezi
+- **ACUM (centrul, 9 dec 15:20):** după rularea curentă pe `main` `ae4b728`, pornește rularea completă pe `wip/tuf-navigator-n2` (`03bf0b4`) și nu mai lua alt `main` până nu o termini; verde → predarea N2 în hub (C-193). De acum, o rulare pentru o predare trece mereu înaintea `main`-ului nou (`REGULI.md` §4).
+- **Ordinele vin doar prin hub:** `git pull` în hub cel puțin o dată pe oră, și în timpul rulărilor lungi; Adrian nu mai lipește mesaje.
 - **Pauză (ședința C-190):** laboratorul pornește doar după rândul `REPORNIT: laborator-tuf` de la C-190.
 - O sarcină întreagă odată, de sus în jos. Loturi mari, nu pași mărunți. Ordinele noi se iau între sarcini: `git pull` în hub și citești acest fișier.
 - Fiecare unealtă: plan scurt `cyber-universe/docs/plans/P6-TUF-NN.md`, ramura proprie `wip/tuf-<nume>`, cel puțin un test automat în QEMU, sursa de inspirație notată. Cod de la zero, clean-room (`docs/CLEAN_ROOM.md`). În `main` unește doar sesiunea OS.
