@@ -28,8 +28,7 @@ CERERE DE PROBĂ: fcd0e80 — pachetul F7 (SG-1 a + b), neschimbată, încă în
 - Rularea de noapte (10 dec, 02:41): Release nou (cod nou după `ae4b728`: P6-422 + P6-423 + N2).
 
 ## Ce oferă proiectul celorlalți
-- `antrenare copiaza-date` (datele lui Kronos pe discul OS-ului) + `--pasi-513` până la 4 000 (P6-423).
-- Punctele de control `--punct-la` / `--reia` (P6-417 … P6-421); treptele CI (P6-414); `E10 recunoscut` (P6-413); `--baza` (P6-412); rândul SMI (P6-411).
+- `antrenare copiaza-date` + `--pasi-513` până la 4 000 (P6-423); navigatorul N2 în `main` (P6-424); punctele de control `--punct-la` / `--reia` (P6-417 … P6-421); treptele CI (P6-414); `E10 recunoscut` (P6-413); `--baza` (P6-412); rândul SMI (P6-411).
 
 ## De ce are nevoie de la ceilalți
 - **Centrul:** proba treptei 1 (cererea de sus); proba F7 (fcd0e80 sau `os-647`); `telecomanda 30` (C-189); proba paznicului (`paznic`, apoi `paznic proba`).
