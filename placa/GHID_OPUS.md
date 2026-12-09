@@ -1,5 +1,8 @@
 # Ghidul centrului: probele pe placă și trezirile
 
+**Pentru Adrian se scrie doar în română** — orice mesaj, inclusiv răspunsurile la verificările programate și rapoartele automate (Adrian, 9 dec 2026).
+
+
 Istoria până la 8 dec 2026 (ghidul din 30 nov, cu tabelul de decizie și pașii pe proiecte): `arhiva/2026-12-08/GHID_OPUS.md`.
 Adus la zi de centru pe 8 dec 2026, după ședința C-190. Regulile plăcii: `RESURSE.md`, „Placa”. Regulile probelor: `REGULI.md` §6. Aici e doar **cum se face**. Ce nu e aici → §5.
 
