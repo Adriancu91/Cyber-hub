@@ -1,1 +1,1 @@
-ocupat · început 2026-12-09 02:40 · sarcina: CI roșu pe main (rularea 638: Release refuzat 403; rularea 639: scenariul prima-pornire) · estimat gata: 04:30
+liber · terminat 2026-12-09 03:10 · următorul pas: de urmărit CI 640 și rularea de noapte (Release, fără 403); apoi C191-10 (uneltele etapei 3)

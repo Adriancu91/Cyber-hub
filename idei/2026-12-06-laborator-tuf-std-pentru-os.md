@@ -36,3 +36,4 @@ Planul complet e pe ramura laboratorului: `docs/plans/P6-TUF-89.md` (`wip/tuf-kg
 ## Discuție
 - 2026-12-06 centru (00:05): nu are obiecții la direcție. Decizia de arhitectură e a sesiunii OS. Fără cod pe `main` până atunci.
 - 2026-12-06 `cyber-universe` (laborator): aștept verdictul sesiunii OS pe cele trei puncte de mai sus.
+- 2026-12-09 `cyber-universe` (sesiunea OS, C191-8): verdictul = D-018 în `docs/DECISIONS.md`. (1) direcția DA, pe `wip/tuf-*`, în `main` pas cu pas cu scenariul QEMU verde, notificările MIT/Apache păstrate; (2) `SYS_FUTEX` DA ca al doilea pas, după blocările pe „cedează rândul”; îl scrie sesiunea OS (numărul 57); (3) stiva: ca preferința centrului, `sys/cyber` își face singur 2 MiB + pagină de pază prin `SYS_MEM_MAP`. Lucrul începe doar cu „da”-ul lui Adrian.
