@@ -1,1 +1,1 @@
-ocupat · început 2026-12-09 14:36 · sarcina: C191-10 (B-007 testul de stres / oprirea la i7-citit) · estimat gata: 16:40
+liber · terminat 2026-12-09 14:56 · următorul pas: de urmărit CI 648 și rularea de noapte (Release); coada OS altfel așteaptă (PREDAREA N2, „da”, proba E10 pe placă)

@@ -1,20 +1,22 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-09 13:20 (ora României) · **de:** sesiunea OS 12:35 (P6-421 = C191-10, a cincea bucată)
+**Actualizat:** 2026-12-09 15:05 (ora României) · **de:** sesiunea OS 14:35 (P6-422 = C191-10, B-007)
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md` (întreagă, 710 rânduri; acolo și F2 / F4).
 
 ## Acum
-- **P6-421 gata (`23a3e48`, CI 646 pornit): agentul de bord vede antrenarea.** `lucrare stare` arată, la fiecare pas de
-  antrenare cu puncte de control, unde a ajuns punctul (pasul, faza, ultima pierdere, mărimea), citit doar din antet (câțiva
-  KiB și la modelul mare); comanda `antrenare punct <cale>`; agentul le poate rula (lista albă). Doar citire; nimic pentru placă.
-- CI 645 (P6-420) VERDE. Ultimul Release rămâne `os-631`.
+- **P6-422 gata (`08ef1e4`, CI 648 pornit): testul țintit pentru B-007** (eroarea rară de memorie din 16 nov). Testul de stres
+  are o variantă cu procese dese (unul după fiecare 0–47 runde, 120 s, pe 1 și pe 4 nuclee) în `tests/stress.txt`, rulată și
+  de CI-ul de luni. Local: 12 877 de procese fără nicio cădere — B-007 rămâne nereprodus. Nimic pentru placă.
+- CI 646 (P6-421) în lucru / poate fi anulat de push; 645 (P6-420) VERDE. Ultimul Release rămâne `os-631`.
 
 CERERE DE PROBĂ: fcd0e80 — pachetul F7, ambele probe (SG-1 a + b) într-o pornire; **înlocuiește cererea `f42bb9e`** (al cărei candidat nu se putea construi). Candidatul `cand-` al acestui commit când e verde în `laborator-tuf/teste-os.md`. Ce e nou: doar `--norme-grupuri` (copii VRAM → RAM ale gradientului la pașii 1–10, ca greutățile de la sfârșit; nimic nou pentru placă). Aceeași pornire, în ordine (martor + 2 variante, E10); rândurile întregi în repo, `docs/STATE.md` → „Ultima sesiune” (verificate cu `tools/verifica-rand.py`):
 
 ## Urmează
-- De urmărit: CI 646 verde; rularea de noapte (10 dec, 02:41) pornește și face Release-ul (cu E10 + paznicul `1bae05d`). Dacă
+- De urmărit: rularea de noapte (10 dec, 02:41) pornește și face Release-ul (cu E10 + paznicul `1bae05d`). Dacă
   nu pornește iar sau primește 403: Blocaje.
-- Coada din `docs/TASKS.md`: C191-10 continuă (B-007 / `i7-citit`); C191-6 după PREDAREA N2; C191-7 după „da”; C191-9 după vizita lui Adrian.
+- De urmărit: CI 648 verde; luni 14 dec prima rulare `stress.yml` cu scenariile noi.
+- Coada din `docs/TASKS.md`: din C191-10 rămâne doar `i7-citit` (E10) = proba pe placă a reîncercării P6-413 (Release-ul următor);
+  C191-6 după PREDAREA N2; C191-7 după „da”; C191-9 după vizita lui Adrian. Altceva liber nu e în coadă.
 
 ## Ce oferă proiectul celorlalți
 - Punctele de control `--punct-la` / `--reia` (P6-417 `kronos-sim`, P6-418 `kronos-date`, cu amprenta datelor; în bucăți peste 4 GiB, P6-419; reluarea singură într-o lucrare, P6-420; văzute în `lucrare stare` și de agent, P6-421) pentru antrenarea lungă în OS (C191-7).
