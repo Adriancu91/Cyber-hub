@@ -1,1 +1,1 @@
-ocupat · început 2026-12-09 10:36 · sarcina: C191-10 (C-191 nr. 10, următoarea bucată: agentul de bord / managerul de lucrări) · estimat gata: 12:40
+liber · terminat 2026-12-09 11:16 · următorul pas: de urmărit CI 645 și rularea de noapte (Release); apoi C191-10 mai departe (agentul de bord / B-007 / i7-citit)
