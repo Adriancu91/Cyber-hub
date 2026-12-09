@@ -2,12 +2,12 @@
  "sarcina": "S174",
  "rulare": "S174_A_t304",
  "stare": "ANTRENARE",
- "minut": 263.0,
+ "minut": 264.01,
  "minute_total": 304.0,
- "pas": 88456,
- "pierdere": 1.8648,
+ "pas": 88641,
+ "pierdere": 1.8252,
  "memorie_mb": 6063,
  "temperatura_c": 64,
  "sfarsit_estimat": "00:14",
- "actualizat": "2026-12-09 23:33:43"
+ "actualizat": "2026-12-09 23:34:45"
 }
