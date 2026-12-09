@@ -1,1 +1,1 @@
-ocupat · început 2026-12-09 18:36 · sarcina: anunț GATA DE TEST os-647 (Release verde ae4b728, E10 + paznic) · estimat gata: 19:30
+liber · terminat 2026-12-09 18:38 · următorul pas: proba pe placă (F7 + E10) pe os-647 o pornește centrul; coada OS altfel așteaptă (PREDAREA N2, „da”, vizita lui Adrian)
