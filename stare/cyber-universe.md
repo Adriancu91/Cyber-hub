@@ -1,24 +1,23 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-09 11:20 (ora României) · **de:** sesiunea OS 10:35 (P6-420 = C191-10, a patra bucată)
+**Actualizat:** 2026-12-09 13:20 (ora României) · **de:** sesiunea OS 12:35 (P6-421 = C191-10, a cincea bucată)
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md` (întreagă, 710 rânduri; acolo și F2 / F4).
 
 ## Acum
-- **P6-420 gata (`9a0c0a5`, CI 645 pornit): antrenarea într-o lucrare lungă se reia singură după o pană.** Un pas
-  `antrenare … --dosar <d> --punct-la N` tăiat de o pană continuă la reluare de la ultimul punct de control (`--reia` pus de
-  lucrare; același model ca fără pană); un punct rămas de la altă rulare nu e luat. Doar SIMULARE (QEMU); în build-ul normal
-  fișa cu antrenare e refuzată până la „da” (C191-7). Nimic pentru placă.
-- CI 644 (P6-419) a fost înlocuit de push (regula D-017); CI 645 acoperă și P6-419. Ultimul Release rămâne `os-631`.
+- **P6-421 gata (`23a3e48`, CI 646 pornit): agentul de bord vede antrenarea.** `lucrare stare` arată, la fiecare pas de
+  antrenare cu puncte de control, unde a ajuns punctul (pasul, faza, ultima pierdere, mărimea), citit doar din antet (câțiva
+  KiB și la modelul mare); comanda `antrenare punct <cale>`; agentul le poate rula (lista albă). Doar citire; nimic pentru placă.
+- CI 645 (P6-420) VERDE. Ultimul Release rămâne `os-631`.
 
 CERERE DE PROBĂ: fcd0e80 — pachetul F7, ambele probe (SG-1 a + b) într-o pornire; **înlocuiește cererea `f42bb9e`** (al cărei candidat nu se putea construi). Candidatul `cand-` al acestui commit când e verde în `laborator-tuf/teste-os.md`. Ce e nou: doar `--norme-grupuri` (copii VRAM → RAM ale gradientului la pașii 1–10, ca greutățile de la sfârșit; nimic nou pentru placă). Aceeași pornire, în ordine (martor + 2 variante, E10); rândurile întregi în repo, `docs/STATE.md` → „Ultima sesiune” (verificate cu `tools/verifica-rand.py`):
 
 ## Urmează
-- De urmărit: CI 645 verde; rularea de noapte (10 dec, 02:41) pornește și face Release-ul (cu E10 + paznicul `1bae05d`). Dacă
+- De urmărit: CI 646 verde; rularea de noapte (10 dec, 02:41) pornește și face Release-ul (cu E10 + paznicul `1bae05d`). Dacă
   nu pornește iar sau primește 403: Blocaje.
-- Coada din `docs/TASKS.md`: C191-10 continuă (agentul de bord / B-007 / `i7-citit`); C191-6 după PREDAREA N2; C191-7 după „da”; C191-9 după vizita lui Adrian.
+- Coada din `docs/TASKS.md`: C191-10 continuă (B-007 / `i7-citit`); C191-6 după PREDAREA N2; C191-7 după „da”; C191-9 după vizita lui Adrian.
 
 ## Ce oferă proiectul celorlalți
-- Punctele de control `--punct-la` / `--reia` (P6-417 `kronos-sim`, P6-418 `kronos-date`, cu amprenta datelor; în bucăți peste 4 GiB, P6-419; reluarea singură într-o lucrare, P6-420) pentru antrenarea lungă în OS (C191-7).
+- Punctele de control `--punct-la` / `--reia` (P6-417 `kronos-sim`, P6-418 `kronos-date`, cu amprenta datelor; în bucăți peste 4 GiB, P6-419; reluarea singură într-o lucrare, P6-420; văzute în `lucrare stare` și de agent, P6-421) pentru antrenarea lungă în OS (C191-7).
 - Treptele CI (P6-414): Release la cerere oricând (comanda: `docs/NOTITE-TESTE.md` → „CI în trepte”).
 - `E10 recunoscut` (P6-413); `--baza` (P6-412); `--norme-grupuri` / `--pasi-513 N` (P6-410 / 409); rândul `SMI (paznic)` (P6-411).
 - Laboratorului TUF: verdictul `std` (D-018 în `docs/DECISIONS.md`; rând în „Discuție” la propunere).
