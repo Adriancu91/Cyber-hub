@@ -28,6 +28,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 - `REPORNIT: cyber-universe, 2026-12-08 12:05` — „da”-ul lui Adrian la 12:02. Sarcina programată are textul nou și orarul la 2 ore (:35); prima sesiune face doar curățenia din C-191 și se oprește până la `verificat`. Probele OS de zi se pot relua, pornite doar de centru.
 - `REPORNIT: cyber-gpu, 2026-12-08 12:22` — „da gpu” (Adrian, 12:20). Textul nou al sarcinii, orarul la 3 ore (:05); prima sesiune (15:05) face doar curățenia din C-192.
 - `REPORNIT: laborator-tuf, 2026-12-08 12:22` — „da laborator” (Adrian, 12:20). Prima sesiune face doar curățenia din C-193; mesajul de pornire i-l lipește Adrian.
+- `REPORNIT: kronos, 2026-12-09 08:25` — „Da” (Adrian, 08:23), după citirea S171 („L3 se micșorează”, −0,0073 la 152 min). Supraveghetorul iese din „doar veghe” și ia C-194: întâi curățenia cozii (doar ziua, fără sarcină `aprobat`/`in_lucru`), apoi coada; prima sarcină de noapte = a doua sămânță la 152 min (C-194 nr. 3).
 
 ## Deschise dinainte de ședință
 
@@ -98,7 +99,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 
 ### C-194 · kronos · După ședință: curățenia cozii, apoi coada nouă
 - data: 2026-12-08 11:50 · de la: Adrian (prin centru; SG-1 … SG-15, `DECIZII.md` 8 dec 11:44)
-- stare: în așteptare — devine `nou` când centrul scrie `REPORNIT: kronos` la C-190 (după citirea S171). Până atunci supraveghetorul doar veghează S171.
+- stare: nou (de la `REPORNIT: kronos`, 2026-12-09 08:25)
 - ce: **Curățenia cozii** (PLAN §6): în `plan/coada.md` sarcinile vii sus, istoria în `plan/arhiva/`, cel mult 300 de rânduri — doar ziua, când nicio sarcină nu e `aprobat` sau `in_lucru` (în fișier scrie și executantul). `REGULI_CASCADA.md`, `CLAUDE.md`, `config/` și instrucțiunea executantului nu se ating în curățenie. Tot acum: caută-ți comenzile în `arhiva/2026-12-08/COMENZI-inchise.md` și scrie la `rezultat` ce punct viu lipsește de mai jos.
 - coada, în ordine (PLAN §7.3): (1) S171, citit dimineața; (3) a doua sămânță la bugetul lung, înainte de S172 [SG-7: S172 — încă nu]; (4) nopți pline: o singură sarcină pe noapte, cu toate rulările necondiționate care încap în fereastră, aprobată dinainte [SG-5]; (5) P1 (c) și poarta K1, împreună cu OS; (6) textul despre placă din `REGULI_CASCADA.md` și `CLAUDE.md` adus la zi, ca să trimită la `RESURSE.md`: supraveghetorul scrie propunerea exactă în `pentru_adrian.md`; se schimbă prin executant doar după „da”-ul lui Adrian pe acel text.
 - de știut: [SG-5] placa e a lui Kronos noaptea, 19:00–07:00; regula stă doar în `RESURSE.md`, „Placa”; dacă `REGULI_CASCADA.md` spune altceva, se aplică varianta mai strictă. [SG-6 (a)] oprirea la 7.000 MB rămâne cum e în cod. C-156 („Kronos pe pauză”) e înlocuită de SG-5; linia lungă de conversație rămâne pe pauză.
