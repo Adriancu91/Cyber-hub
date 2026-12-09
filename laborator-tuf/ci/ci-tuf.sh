@@ -48,12 +48,17 @@ one_pass() {
     [[ -d "$CI/unelte/.git" ]] || git clone -q "$URL" "$CI/unelte" || { log "clone a picat"; return; }
     git -C "$CI/unelte" fetch -q origin '+refs/heads/main:refs/remotes/origin/main' '+refs/heads/wip/*:refs/remotes/origin/wip/*' || { log "fetch a picat"; return; }
     git -C "$CI/unelte" checkout -q --force origin/main
-    # The branches, main first, then wip/* newest first.
+    # The branches: first the ones in ci/prioritate.txt (a branch waiting for a handover, set by the command centre,
+    # REGULI.md §4, 9 dec 2026), then main, then wip/* newest first.
     local pick="" branch=""
     while read -r ref sha; do
+        [[ -z $sha ]] && continue
         grep -q "^$sha" "$CI/testate.txt" && continue
         pick=$sha; branch=${ref#refs/remotes/origin/}; break
     done < <(
+        grep -v '^[[:space:]]*#' "$HUB/laborator-tuf/ci/prioritate.txt" 2>/dev/null | sed 's/[[:space:]]//g' | grep . | while read -r b; do
+            git -C "$CI/unelte" for-each-ref --format='%(refname) %(objectname)' "refs/remotes/origin/$b"
+        done
         git -C "$CI/unelte" for-each-ref --format='%(refname) %(objectname)' refs/remotes/origin/main
         git -C "$CI/unelte" for-each-ref --sort=-committerdate --format='%(refname) %(objectname)' 'refs/remotes/origin/wip/'
     )
