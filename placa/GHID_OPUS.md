@@ -2,6 +2,8 @@
 
 **Pentru Adrian se scrie doar în română** — orice mesaj, inclusiv răspunsurile la verificările programate și rapoartele automate (Adrian, 9 dec 2026).
 
+**„Da” permanent (Adrian, 9 dec 15:09):** probele din pachetele deja aprobate (doar măsurători) le pornește centrul singur, în ferestrele de probe din `RESURSE.md` (07–09, 18:30–19), fără să întrebe. Cu „da” separat în chat rămân: formatări / scrieri pe discuri, `paznic`, firmware, orice lucru nou pe placă în afara pachetelor. O probă nu oprește o rulare Kronos pornită.
+
 
 Istoria până la 8 dec 2026 (ghidul din 30 nov, cu tabelul de decizie și pașii pe proiecte): `arhiva/2026-12-08/GHID_OPUS.md`.
 Adus la zi de centru pe 8 dec 2026, după ședința C-190. Regulile plăcii: `RESURSE.md`, „Placa”. Regulile probelor: `REGULI.md` §6. Aici e doar **cum se face**. Ce nu e aici → §5.
