@@ -1,1 +1,1 @@
-ocupat · început 2026-12-08 15:08 · sarcina: C-193 nr. 2, N2 (main în ramură, conflicte, rulare completă, predare) · estimat gata: 18:30
+ocupat · început 2026-12-08 15:08 · sarcina: C-193 nr. 2, N2 (rularea completă pe 064e7e2 a ieșit cu 357 din 359, două teste picate de la încărcare; main 84a857e adus, vârful 03bf0b4 așteaptă rularea completă) · estimat gata: 11:00
