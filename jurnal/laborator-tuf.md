@@ -5,3 +5,4 @@ Istoria până la 8 dec 2026: `arhiva/2026-12-08/laborator-tuf/raport.md`.
 - 2026-12-08 09:35 — N2 lotul 131 (coloanele `<col>` de după celule), `c74f3495`; bara 32,0 %, WPT așezare 9055. Predarea pentru ședința C-190, apoi pauză.
 - 2026-12-08 12:30 — C-193, curățenia: raport.md arhivat (copie întreagă, verificată la octet); stare, jurnal și in-lucru noi; navigator-progres.md și ECOSISTEM.md la zi (toate uneltele `wip/tuf-*` sunt în `main`, doar N2 nu). Fără cod; nimic din fundal atins.
 - 2026-12-09 19:40 — C-193 nr. 2, N2: `main` adus de două ori (ultima `84a857e`, fără conflicte), set țintit 8 / 8, rularea completă pe `03bf0b4` verde (361). PREDARE → cyber-universe în stare. Primul roșu (357 / 359) a fost de la temporizator, sub încărcare.
+- 2026-12-10 18:35 — Pană de curent, TUF repornit la 18:28. Serviciile au pornit singure; bucla CI #97 e oprită și așteaptă cererea centrului ca s-o repornesc.

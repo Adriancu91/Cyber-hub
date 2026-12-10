@@ -3,6 +3,7 @@
 **Actualizat:** 2026-12-09 19:40 (ora României) · **de:** sesiunea Laborator TUF — C-193 nr. 2 (N2) gata, predat.
 
 ## Acum
+- **10 dec 18:28: pană de curent, TUF repornit.** Panoul (`cyber-panou`, `cyber-os-qemu`) și `cyber-unelte.timer` au pornit singure. Bucla CI #97 (`ci-tuf.sh`) **nu** a repornit (ultima rulare întreruptă: `wip/P6-396` `61b6b47`, de la 15:56). N-o pornesc fără cererea centrului.
 - **PREDARE → cyber-universe:** navigatorul N2 (loturile 93–131: CSS, așezare, tabele, flex / grid), gata de unit în `main`.
   - Ramura `wip/tuf-navigator-n2`, vârful `03bf0b4c` (unirea cu `main` `84a857e`; ultimul commit fără `[skip ci]`), 177 de commit-uri peste `main`. Se unește fără conflicte și cu `main` de acum (`5bb5d25`, 11 commit-uri în urmă, verificat cu `git merge-tree`).
   - Rularea completă pe TUF: **verde, 361 de scenarii** (9 dec 17:46, 1 h 47 min, `laborator-tuf/teste-os.md`). Setul țintit: 8 / 8 (`web`, `navigator`, `navigator-stil`, `navigator-n1`, `navigator-n2`, `navigator-public`, `net`, `layout-boot-usb`).
