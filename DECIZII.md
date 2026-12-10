@@ -6,6 +6,8 @@ Aici stă doar ce a hotărât Adrian. Sus: ce e în vigoare acum. Dedesubt: deci
 ## În vigoare acum
 Adus la zi: 8 dec 2026, după ședința C-190. Data din paranteză e decizia de origine, de găsit în arhivă; fiecare rând a fost comparat cu ea.
 
+- 2026-11-18 17:48 — **ciclu-test activat** (Adrian: „Da chei”), în vigoare: ciclul automat de probe pe placă (lista de pe stick, cheia `hub/permite-test-placa`) merge fără Adrian de față. Repus aici pe 10 dec 2026 08:00 cu „Da”-ul lui Adrian (07:59): curățenia din 8 dec îl mutase doar în arhivă, iar OS-ul îl caută în acest fișier (`shell/ciclu.rs`) — proba F7 de la 07:14 a fost refuzată din cauza asta.
+
 **Principii**
 1. Totul de la zero, cel puțin 90 % propriu, modular, rapid pe hardware slab, în pași reversibili; niciun proiect nu modifică repo-ul altuia (principiile permanente).
 2. Kronos e un AI propriu, fără alt AI ca nucleu, profesor sau evaluator (22 oct 01:42). Claude stă lângă Kronos, nu în el (25 nov 09:55).
