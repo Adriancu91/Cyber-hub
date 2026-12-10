@@ -1,1 +1,1 @@
-liber · terminat 2026-12-10 06:52 · următorul pas: CI 653 (`5202c53`, P6-427) de urmărit; coada C-191 fără cod liber — treptele 1–4 așteaptă probele centrului, în ordine
+ocupat · început 2026-12-10 08:40 · sarcina: C-191 nota 07:15 — Release la cerere din main (treptele C191-7 1–4 + N2), anunțat GATA DE TEST · estimat gata: 11:30
