@@ -4,6 +4,7 @@ Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârfu
 
 | Când | Ramura | Commit | Rezultat | Ce a picat | Durata |
 |---|---|---|---|---|---|
+| 10.12 13:24 | `main` | `d13ee1f` | **roșu** (363 trecute) | stres inregistrare gpu-rec editor-fisiere drepturi-aplicatii  | 2 h 31 min |
 | 10.12 11:42 | `wip/P6-398` | `e138cfd` | **roșu** (348 trecute) | inregistrare  | 1 h 42 min |
 | 10.12 09:59 | `wip/P6-400` | `a18ce78` | **roșu** (347 trecute) | ghpush video  | 1 h 42 min |
 | 10.12 08:09 | `main` | `03c5c41` | **verde** (367 scenarii) | — | 1 h 49 min |
