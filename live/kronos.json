@@ -2,13 +2,13 @@
  "sarcina": "S178",
  "rulare": "S178_A_t304_s1164",
  "stare": "ANTRENARE",
- "minut": 71.0,
+ "minut": 72.0,
  "minute_total": 304.0,
- "pas": 37223,
- "pierdere": 4.4107,
+ "pas": 37751,
+ "pierdere": 4.413,
  "ctx": null,
  "memorie_mb": 3349,
  "temperatura_c": 61,
- "sfarsit_estimat": "00:34",
- "actualizat": "2026-12-10 20:41:58"
+ "sfarsit_estimat": "00:35",
+ "actualizat": "2026-12-10 20:43:01"
 }
