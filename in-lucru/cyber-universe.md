@@ -1,1 +1,1 @@
-liber · terminat 2026-12-10 19:24 · următorul pas: CI 657 / Release-ul os-656 (dacă apare, de anunțat); proba treptei 1 pe os-654 (centrul); „da” pentru paznicul pe nucleu (cheia permite-paznic-nucleu)
+ocupat · început 2026-12-10 20:36 · sarcina: C-197 nota 19:40 — treapta 1: verdict clar, medie pe ferestre + validare, jurnal mai scurt (P6-431) · estimat gata: 22:30
