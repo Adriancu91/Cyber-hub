@@ -1,1 +1,1 @@
-ocupat · început 2026-12-10 18:36 · sarcina: CI 656 roșu pe main (calculator, captura goală la rularea de noapte) · estimat gata: 19:26
+liber · terminat 2026-12-10 19:24 · următorul pas: CI 657 / Release-ul os-656 (dacă apare, de anunțat); proba treptei 1 pe os-654 (centrul); „da” pentru paznicul pe nucleu (cheia permite-paznic-nucleu)
