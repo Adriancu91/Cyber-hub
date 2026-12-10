@@ -1,0 +1,13 @@
+# C-193 nr. 3: one pass of the board-candidate bench on TUF (laborator-tuf/ci/candidat-ceas.sh). Installed once:
+#   cp laborator-tuf/ci/cyber-candidat.{service,timer} ~/.config/systemd/user/ && systemctl --user daemon-reload
+#   systemctl --user enable --now cyber-candidat.timer
+[Unit]
+Description=Cyber Universe: candidatul de placa pe TUF (setul de siguranta, apoi cand-NNNx)
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=LC_ALL=C.UTF-8
+ExecStart=%h/proiecte/cyber-hub/laborator-tuf/ci/candidat-ceas.sh
+StandardOutput=append:%h/laborator-ci/candidat-ceas.out
+StandardError=append:%h/laborator-ci/candidat-ceas.out

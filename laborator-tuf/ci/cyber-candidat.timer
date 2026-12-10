@@ -1,0 +1,10 @@
+# C-193 nr. 3: every 5 minutes, a new `[candidat]` commit on main? (cyber-candidat.service)
+[Unit]
+Description=Cyber Universe: la 5 minute, un candidat de placa nou?
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target

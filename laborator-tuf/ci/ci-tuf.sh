@@ -4,11 +4,11 @@
 # tools/candidat.sh (parallel copies, build locks, the `ports` lock), at low priority (nice 19, idle I/O).
 # Only the tip of a branch is tested (older commits in between are skipped, like CI's cancel-in-progress); a commit
 # that only changes documents (docs/, *.md, tests/screens/) is noted and skipped, like CI's paths-ignore.
-# The result goes to laborator-tuf/teste-os.md in the hub (commit, green / red, failed scenarios, duration).
+# Result: laborator-tuf/teste-os.md (a red main also: rosu-main.md).
 #
-#   ci-tuf.sh              forever (started once in the background)
+#   ci-tuf.sh              forever (service ci/cyber-ci-tuf.service)
 #   ci-tuf.sh --o-data     one pass, then exit
-# Work folder: ~/laborator-ci (unelte/, lucru/, testate.txt). No secrets here; pushes use gh's login.
+# Work folder: ~/laborator-ci. No secrets; pushes use gh's login.                        
 #--
 set -uo pipefail
 export LC_ALL=C.UTF-8
@@ -40,6 +40,7 @@ i = next(k for k, l in enumerate(lines) if l.startswith("|---"))
 lines.insert(i + 1, row)
 open(p, "w").write("\n".join(lines))
 EOF
+    "$HUB/laborator-tuf/ci/nota-rosu.sh" "$1" "$2"
     git add $f && git -c user.name="Laborator TUF" -c user.email="adriancu91@users.noreply.github.com" commit -q -m "lab #97: testele OS pe TUF — $2" \
         && { gpush 2>/dev/null || { git pull -q --rebase && gpush; }; }
 }

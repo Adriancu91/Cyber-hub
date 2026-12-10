@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# C-193 nr. 3 (SG-3, SG-13 a): the board-candidate bench on TUF. Run every 5 minutes by cyber-candidat.timer.
+# The newest commit of `main` from the last 2 days with `[candidat]` in its message, not tried yet, gets the board's
+# safety set through the repo's tools/candidat.sh (a clean copy of main in ~/laborator-ci/candidat-unelte); when it
+# passes, a prerelease `cand-NNNx` on GitHub. The row goes to laborator-tuf/teste-os.md, like the CI loop's.
+# Priority on TUF (RESURSE.md, "Bancul de teste"): the candidate is (1), the CI loop runs at nice 19, the candidate at
+# nice 5, 4 QEMU (64 GB RAM shared with the loop's 6); both hold the same `ports` lock (~/cyber-candidat/locks/ports.lock -> the loop's), so fixed ports never clash.
+# A commit is tried once (~/laborator-ci/candidati.txt); a red one waits for a new `[candidat]` commit.
+set -uo pipefail
+export LC_ALL=C.UTF-8
+HUB="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+CI="$HOME/laborator-ci"
+URL="https://github.com/Adriancu91/cyber-universe.git"
+T="$CI/candidat-unelte"
+exec 6>"$CI/candidat-ceas.lock"
+flock -n 6 || exit 0
+[[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
+touch "$CI/candidati.txt"
+mkdir -p "$HOME/cyber-candidat/locks" "$CI/lucru/locks"
+[[ -e "$HOME/cyber-candidat/locks/ports.lock" ]] || ln -s "$CI/lucru/locks/ports.lock" "$HOME/cyber-candidat/locks/ports.lock"
+
+[[ -d "$T/.git" ]] || git clone -q "$URL" "$T" || exit 1
+git -C "$T" fetch -q origin || exit 1
+git -C "$T" checkout -q --force origin/main || exit 1
+sha=""
+while read -r c; do
+    grep -q "^$c" "$CI/candidati.txt" || { sha=$c; }
+    break
+done < <(git -C "$T" log origin/main --since="2 days ago" --grep='[candidat]' --fixed-strings --format=%H)
+[[ -n $sha ]] || exit 0
+short=${sha:0:7}; when=$(date '+%d.%m %H:%M'); t0=$(date +%s)
+echo "$sha" >> "$CI/candidati.txt"
+echo "[candidat-ceas $(date '+%m-%d %H:%M')] main $short: setul placii"
+CYBER_NET=1 CYBER_CANDIDAT_DIR="$HOME/cyber-candidat" CYBER_CANDIDAT_URL="$URL" nice -n 5 \
+    "$T/tools/candidat.sh" --commit "$sha" --publica --locuri 4 > "$CI/candidat-ultima.txt" 2>&1
+rc=$?
+dur=$(( $(date +%s) - t0 )); d="$((dur / 60)) min"
+log="$HOME/cyber-candidat/candidat.log"
+tag=$(sed -n 's/.*publicat \(cand-[0-9a-z]*\).*/\1/p' "$log" | tail -1)
+n=$(grep -c '\] TRECE ' "$log")
+if (( rc == 0 )); then
+    row="| $when | \`main\` [candidat] | \`$short\` | **candidat bun** \`${tag:-nepublicat}\` ($n scenarii) | — | $d |"
+else
+    why=$(grep '\] PICA ' "$log" | sed 's/.*PICA  *\([^ ]*\).*/\1/' | tr '\n' ' ')
+    why=${why:-$(tail -1 "$log" | sed 's/^\[candidat [0-9:]*\] //' | cut -c1-120)}
+    row="| $when | \`main\` [candidat] | \`$short\` | **candidat picat** ($n trecute) | $why | $d |"
+fi
+echo "[candidat-ceas $(date '+%m-%d %H:%M')] main $short: cod $rc, $d ${tag:-}"
+cd "$HUB" || exit 1
+git pull -q --rebase 2>/dev/null
+python3 - laborator-tuf/teste-os.md "$row" <<'P'
+import sys
+p, row = sys.argv[1], sys.argv[2]
+lines = open(p).read().split("\n")
+i = next(k for k, l in enumerate(lines) if l.startswith("|---"))
+lines.insert(i + 1, row)
+open(p, "w").write("\n".join(lines))
+P
+gpush() { git -c credential.helper= -c credential.helper='!gh auth git-credential' push -q; }
+git add laborator-tuf/teste-os.md && git -c user.name="Laborator TUF" -c user.email="adriancu91@users.noreply.github.com" \
+    commit -q -m "lab: candidatul de placa main $short ${tag:-}" && { gpush 2>/dev/null || { git pull -q --rebase && gpush; }; }
+exit 0

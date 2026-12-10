@@ -1,0 +1,20 @@
+# The CI loop #97 (ci-tuf.sh) as a user service on TUF, so it starts again by itself after a reboot
+# (C-193, centre note 10 Dec 2026 18:33, after the power cut). Installed once:
+#   cp laborator-tuf/ci/cyber-ci-tuf.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+#   systemctl --user enable --now cyber-ci-tuf      # linger is already on (the live panel), so it starts at boot
+[Unit]
+Description=Cyber Universe OS - bucla CI #97 pe TUF (ci-tuf.sh)
+After=network-online.target
+
+[Service]
+ExecStart=%h/proiecte/cyber-hub/laborator-tuf/ci/ci-tuf.sh
+StandardOutput=append:%h/laborator-ci/ci-tuf.out
+StandardError=append:%h/laborator-ci/ci-tuf.out
+# The test runs are long; stopping must not leave half a run: give QEMU and the builds time to end.
+KillMode=control-group
+TimeoutStopSec=60
+Restart=always
+RestartSec=60
+
+[Install]
+WantedBy=default.target
