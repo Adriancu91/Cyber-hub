@@ -2,39 +2,36 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-gpu/stare-cyber-gpu.md` (
 
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 2026-12-08 18:10 (ora României) · **de:** sesiunea Cyber-GPU 447 (cloud, fără placă) — C-192 nr. 5, partea din cloud
+**Actualizat:** 2026-12-10 09:50 (ora României) · **de:** sesiunea Cyber-GPU 448 (cloud, fără placă) — C-192 nr. 2, verdictul F7
 
 ## Acum
-- **Lanțul implicit** (pe placă, MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Cifra martor** (os-630, lot 6, date
-  reale, de două ori identic): **70,334 ms pe pas = 43 675 simb/s** (~112 % din Windows). Recordul oficial: doar `placa/record.json`.
-- **F7** (FlashAttention) pe placă: 63,9 ms pe pas (−6,4 ms), dar **oprit**: pierderea pasului 8 se abate 1,31e-3 > 1e-3.
-- **C-192 nr. 2** (pachetul F7): partea noastră gata (`f7_long`, `ab1478c`, CI verde); OS-ul a legat `--norme-grupuri` și a cerut
-  proba (`fcd0e80`). Aștept rândurile de pe placă.
-- **C-192 nr. 5, partea din cloud gata** (`cyber-gpu/docs/C-192_NR5_PUNCT_STABIL_P7.md`, `29f3933`):
-  (a) **tag-ul `stabil-2026-10-23` nu există pe GitHub** — `cyber-gpu` n-are niciun tag; revenirea e doar commit-ul `41e44ba`.
-  (b) **Propus pentru tag-ul nou: `89632df`** = driverul din os-630 (martorul MĂSURAT), CI verde stable + nightly; interfața publică
-  față de `41e44ba` doar prin adăugare (excepția știută: `GSP_VERSION` → 570.144). Comenzile exacte pentru centru sunt în notă.
-  (c) **P7 (lanțul pe placă):** aprobat 21 nov, niciodată început (niciun cod, nicio treaptă predată). Plafonul la antrenare:
-  494 lansări × 1,44–5 µs = 0,71–2,47 ms din 70,3 (1–3,5 %, CALCUL) → recomand să rămână nefăcut; decizia e a lui Adrian.
+- **Lanțul implicit** (pe placă, MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Cifra martor** os-630 (lot 6, date
+  reale): **70,334 ms pe pas = 43 675 simb/s**; os-647 l-a repetat: 70,369 ms (43 655). Recordul oficial: doar `placa/record.json`.
+- **Verdictul pachetului F7 (os-647, regulile scrise înainte, neschimbate; `cyber-gpu` §31 din `docs/C-173_ATENTIA_PROPRIE_PLAN.md`,
+  T460, `91db36b`; CI: fmt + clippy verzi, testele lungi încă rulau la 10:00): F7 RĂMÂNE OPRIT.**
+  (b) proba lungă PICĂ: LL-1 0,014 % (≤ 1 %) TRECE, LL-2 +0,06 % (≤ +2 %) TRECE, **LL-3 PICĂ**: mediana normelor 1,0005, dar
+  **61 de pași** ieșiți din ±5 % (cel mult 20). (a) cauza: **AltGrup** la toți pașii 1–10 (nu atenția înapoi).
+  Predicțiile mele: LL-1 / LL-2 nimerite, LL-3 (55 %) și „Atenție” (60 %) ratate. (c) subnormalele: nemăsurat.
+- Observație (nu regulă): F7 schimbă și drumul înainte (pierderea pasului 1 deja alta, −3,8e-4), deci proba de cauză nu putea
+  izola atenția înapoi; media învățării e aceeași, norma pe pas „tremură” peste prag. F7 ar da +10,1 % (63,899 ms/pas).
+- C-192 nr. 5 (cloud, `29f3933`): tag-ul vechi nu e pe GitHub; propus `stabil-2026-12-08` pe `89632df`; P7 recomandat nefăcut.
 
 ## Predări deschise
-| Către | Ce | Nota / commit | Nou pentru placă | Predicția și regula |
-|---|---|---|---|---|
-| PREDARE → cyber-universe | **pachetul F7** (P6-409 / P6-410, legat de OS în `fcd0e80`): `pas-lung` pe 1 000 de pași martor + F7; normele pe grupuri la pașii 1–10 | `integration/cyber-universe/C-192_F7_pachet.md`, `ab1478c` | nimic (copii VRAM → RAM) | §30.4: LL-1 70 %, LL-2 65 %, LL-3 55 %; cauza Atenție(s·) 60 % / AltGrup 25 % / Nimic 15 %; regula §29.3 + §30.2 |
+- niciuna (pachetul F7 închis cu verdictul de mai sus; OS-ul nu are nimic de legat).
 
 ## Închise — nu se reiau
 | Ce | Cifra de pe placă |
 |---|---|
+| F7 implicit după regula LL / §30.2 | os-647: LL-3 61 > 20, AltGrup la pașii 1–10 |
 | atenția A2, B; F1, D1 | os-576 +1,14 ms; os-624 +1,65 / +0,55 ms |
 | `-rw`, `-lns`, `-pp` / `--mm-s8-d3`, `-rcm`, `-dy`, `-pf` | mai lente sau prea mici (os-566…os-595) |
 | `-pmax2` | os-596 −0,66 ms, Q4 ratat → rămâne opțiune |
 | înregistratorul de pas; capul înapoi cu sume f16 (`d3q`) | gol 1,44 µs < 2 µs; 192 de registre |
-Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`, `--proba-gol-lansari`, Adam bf16, reglorul, GA106. P7: nefăcut (recomandarea mea, nu decizie).
+Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`, `--proba-gol-lansari`, Adam bf16, reglorul, GA106. P7: nefăcut (recomandarea mea).
 
 ## Ce aștept
-- **De la placă / centru:** rândurile CERERII OS `fcd0e80` → verdictul (a) + (b) cu `f7_long`, fără să schimb regulile. Apoi nr. 3.
-- **De la centru:** tag-ul `stabil-2026-12-08` pe `89632df` [SG-13 b] (din cloud nu se poate) și, dacă vrea, și cel vechi pe `41e44ba`;
-  `verificat` la curățenia C-192.
+- **De la Adrian / centru:** ce se face cu F7 după C-197 (închis, sau plan nou cu regulă nouă scrisă înainte) — eu nu schimb regula.
+- **De la OS:** C-191 nr. 7 / C-197 pentru nr. 4 (antrenarea în OS: G1 / G2 / A0). **De la centru:** tag-ul pe `89632df`.
 
 ## Blocaje / nevoie de Adrian
-- Doar de știut: P7 rămâne nefăcut dacă nu spune altfel. F7 rămâne oprit până la verdict.
+- Doar de știut: F7 rămâne oprit (a picat după regula pe care a aprobat-o). Tag-ul nou nu-l pot urca din cloud.
