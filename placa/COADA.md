@@ -41,3 +41,4 @@ Până e reparat defectul E10: martorul + cel mult 2 variante într-o pornire, r
 - 3 dec 00:46 · centru · **Verdictul Q3 = DA** (Cyber-GPU după S152) → record 36 632 simb/s recunoscut. Confirmarea S151 rulează (din 23:29). S153 anulat de supraveghetor.
 - 2 dec 23:42 · centru · Testul OS de noapte gata (q8 lot 2 identic cu os-551; v10 105,59; q8+v10 83,95). Kronos: confirmarea S151 (sămânța 1164) rulează din 23:29.
 | 2026-12-08 17:12–18:08 | vizita lui Adrian: `cpu proba-rezervare 500` +0,0 % TRECE (P6-388); formatarea Kingston GATA la a treia încercare (17:54); `paznic proba` a înghețat sistemul, fără repornire (C-179) |
+| 2026-12-10 07:14 | proba F7 pornită de centru („da” permanent 9 dec 15:09): `os-647` (kernel-gpu-scrie, SHA verificate), lista `ceas 70` / martor / F7 / F7 lot 12 (CERERE `fcd0e80` pe os-647), stick verificat octet cu octet; `telecomanda 30` amânat până citim rândul SMI al paznicului din raportul ăstuia |
