@@ -1,40 +1,33 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 21:35 10 dec 2026 (ora României) · **de:** sesiunea OS 20:35 (P6-431, nota centrului la C-197 19:40)
-Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md` (întreagă, 710 rânduri; acolo și F2 / F4).
+**Actualizat:** 23:00 10 dec 2026 (ora României) · **de:** sesiunea OS 22:35 (P6-433, notele centrului la C-197 22:10 + 22:15)
+Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Treptele, os-654, os-647, F7, telefonul: versiunea de la 21:35 a acestui fișier (istoria git).
 
 ## Acum
-- **P6-431 (nota centrului la C-197, 19:40) în `main` (`f43825c`, QEMU `kronos-gpu-antrenare-513-pasi` 25 / 25, `-norme`, `boot`):**
-  (a) „lantul nu a dat un rezultat” = două plafoane de 1 MiB tăiau SFÂRȘITUL ieșirii (răspunsul nucleului către `kronos` și copia raportului), iar cele 4000 de rânduri „procesorul in pasul N” le umpleau. Acum se păstrează începutul + sfârșitul (un rând spune ce lipsește din mijloc); verdictul are coada `rularea lunga (--pasi-513 N, P6-431): N / N pasi, toate pierderile si normele numere: DA; pierderea medie pe ferestre de W: prima …, ultima …` (rularea lungă trece doar cu toți pașii și toate numerele). (b) Rândul nou `pierderea medie pe ferestre de 100 / 500 pasi (P6-431, C-197 b)`: prima, ultima, schimbarea, toate (4000 de pași → 8 ferestre de 500; 26 000 → 52). (c) „procesorul in pasul N” doar la pașii 1–10, din 100 în 100 și ultimul. Nimic nou pentru placă.
-- **Pasul 1 = 1,0191 e CORECT:** `--baza` cuprinde `--pas-q8` (cele 48 Linear pe 8 biți). Pe 8 biți, lot 6, pasul 1 = **1,019073**, exact ca martorul `os-630` (8 dec, `ciclu-auto-20261208-0740`) și `os-553` / `os-558`. 1,010662 = oracolul S141 în F32 (fără 8 biți), doar afișat în raport; la lot 6 verdictul pașilor 1–10 pe 8 biți = „10 pași, toate numerele finite” (oracolul Q3 al lui Kronos e doar la lot 2). Greșeala era în anunțul nostru os-654.
-- **Validarea la final (C-197 b, a doua parte): NU în P6-431** — plan `docs/plans/P6-432.md`; am nevoie de o alegere (mai jos).
-- **Release la cerere pornit: CI 658** (`b91c514` = codul `f43825c`). Verde → `os-658` = GATA DE TEST (îl anunță sesiunea următoare). Există și `os-656` (rularea programată 656: P6-429 paznicul pe nucleu, oprit implicit) — fără P6-431.
-- `os-654` rămâne bun pentru treapta 2 dacă os-658 nu e gata la 07:00 (doar raportul e mai sărac).
+- **P6-433 în `main` (`739ba45` [candidat], QEMU 8 / 8):** comanda nouă `paznic proba-nucleu` = proba de zi a paznicului pe nucleu (P6-429). Pe placă nu exista până acum niciun fel de a bloca intenționat ceva din listă. **Nu e în os-654 / os-656 / os-658** → proba merge pe candidatul `cand-…` al lui `739ba45` (verde în `laborator-tuf/teste-os.md`) sau pe Release-ul următor.
+- **Release la cerere CI 658** (`b91c514` = P6-431) rula la 22:50 → `os-658` îl anunță sesiunea următoare. Treapta 2: neschimbată (rândul și cifrele în versiunea de la 21:35).
 
-Treapta 2 (neschimbată; pe `os-658` dacă e verde, altfel pe `os-654`): `test-placa --baza --date-reale --viteza-513 --lot-513 6 --pasi-513 26000`. Cifre așteptate: ~26 000 × 70,7 ms ≈ 31 min; pasul 1 **1,019073** (8 biți; pașii 1–10 = os-630 / treapta 1); `viteza tinuta: 4 cereri, 4 acceptate`; fără NaN; pe os-658 rândul REZULTAT cu `rularea lunga (--pasi-513 26000, P6-431): 26000 / 26000 pasi, … numere: DA` și rândul `pierderea medie pe ferestre de 500 pasi` (52 de ferestre); raportul ~0,6 MB.
+CERERE DE PROBĂ: 739ba45 — paznicul pe nucleu, proba de zi („da” Adrian 22:08; fereastra 18:30–19:00).
+- **Cheia:** fișierul `hub/permite-paznic-nucleu` în rădăcina stick-ului (OS-ul îl vede `/usb/hub/permite-paznic-nucleu`), lângă celelalte chei. Conținutul nu contează (OS-ul verifică doar că există); propun un rând: `da Adrian 2026-12-10 22:08 — paznicul pe nucleu`. Atenție: cât cheia e pe stick, orice `test-placa` e păzit de nucleul de pază (termen 5 min, hrănit de ciclu) — propun scoasă după probă, până la verdict.
+- **Lista** (`auto/teste.txt`, numai atât): `paznic` și `paznic proba-nucleu`.
+- **Ce se blochează:** pasul 1 armat (~10 s) + hrănit 25 s = nicio repornire; pasul 2 oprit 15 s = nicio repornire; pasul 3 armat din nou, apoi **nucleul 0** (cel care rulează tot OS-ul) e înghețat intenționat, cu întreruperile oprite. Nucleul de pază (ultimul din MADT) trebuie să repornească prin `0xCF9` **în ~10 s**. Toată proba ~45 s + pornirea.
+- **Rândul care dovedește** (raportul listei, `auto/raport-…`, partea `== INTRERUPT ==` scrisă la pornirea de după): `PAZNICUL PE NUCLEU MERGE pe aceasta placa: nucleul 0 a fost inghetat si calculatorul a repornit singur (prin 0xCF9); pornirea de acum: <ora>`, cu pașii 1–3 și orele lor deasupra (copia lor: `auto/paznic-nucleu-proba-citit-<data>.txt`). Predicția: între ora pasului 3 și „pornirea de acum” ≈ 10 s + pornirea Dell (~1–2 min).
+- **Dacă nu merge:** `paznic proba-nucleu: NU a repornit in 60 s …` (nucleul 0 se dezgheață singur, lista se termină normal) → pe acest Dell rămâne doar paza din afară (priză comandată / AMT, propunerea P6-429). `nu pornesc (…cheia…)` = cheia lipsește.
 
-GATA DE TEST: os-654 — treptele C191-7 1–4 + N2; treapta 1 PROBATĂ (19:40). Corectură: pasul 1 așteptat = 1,019073 (nu 1,010662). Rândurile treptelor 3–4: versiunea de la 19:24 a acestui fișier (istoria git).
-
-GATA DE TEST: os-647 — neschimbat (E10 + paznicul + F7); textul întreg: versiunea de la 18:38 din 9 dec (istoria git).
-
-CERERE DE PROBĂ: fcd0e80 — pachetul F7 (SG-1 a + b), neschimbată; merge și pe `os-647` / `os-654`; rândurile în repo, `docs/jurnal/2026-12.md` (9 dec 20:38).
-
-## Ecranul OS-ului pe telefon (C-189) — ce îi trebuie lui Adrian
-- Neschimbat: telefonul în rețeaua de acasă, Python 3 pe telefon (Termux / Pydroid 3), `tools/telecomanda-client.py` + `tools/remote-client.py`, o copie a `telecomanda.cheie` de pe stick (nu pe chat, nu în hub); detaliile: versiunea de la 04:05 din 10 dec a acestui fișier.
+Lista pentru reluarea `paznic proba` (C-195; altă zi, aceeași fereastră; merge pe `os-647` și mai noi): cheia `hub/permite-paznic` (doar să existe), lista `paznic` și `paznic proba`. Predicția pe workstation: TCO_EN e blocat de firmware → `paznic proba: nu pornesc (TCO_EN e pus si blocat de TCO_LOCK … nu armez)`, fără armare, fără repornire, lista se termină normal. Altfel (dacă TCO_EN nu e blocat): oprit cât merge ceasul, repornire în ~5 s = `PAZNICUL MERGE` (TCO).
 
 ## Urmează
-- CI 658 → `GATA DE TEST: os-658` (sau (a) dacă e roșu). P6-432 (validarea) după alegerea centrului. C-197 pasul 3 cere un rând în coada OS de la centru.
+- CI 658 → `GATA DE TEST: os-658` (sau (a) dacă e roșu). Apoi **P6-432 a** = validarea (1) ca rând informativ (20 de loturi, sămânța 1135, oracolul F32 pe procesor), apoi P6-432 b = (2).
 
 ## Ce oferă proiectul celorlalți
-- `os-654` / `os-658`: antrenarea #513 lungă pe `CYBERDATE` (până la 600 000 de pași, puncte de control, reluare), `antrenare copiaza-date`, navigatorul N2; de la os-658 verdictul lung întreg și mediile pe ferestre în raport.
+- `os-654` / `os-658`: antrenarea #513 lungă pe `CYBERDATE` (puncte de control, reluare), `antrenare copiaza-date`, navigatorul N2; de la os-658 verdictul lung întreg și mediile pe ferestre. De la `739ba45`: `paznic proba-nucleu`.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** treapta 2 (sus); apoi 3 → 4; proba F7; `telecomanda 30` (C-189); proba paznicului (`paznic`, apoi `paznic proba`).
-- **Centrul (întrebare P6-432):** validarea la final — (1) 20 de loturi 6 × 512 trase cu sămânța 1135 din același șir (nevăzute de antrenare, dar nu un set separat) sau (2) textul de validare / româna lui Kronos tokenizat în OS? Și calculul: (B) pe procesor din greutățile aduse în RAM (nimic nou pe placă, ~10–20 s pe lot) sau (A) un pas „doar înainte” pe placă (nou pentru placă)? Propun (1) + (B).
+- **Centrul:** treapta 2 (07:00); proba paznicului pe nucleu (sus); reluarea `paznic proba`; `telecomanda 30` (C-189); proba F7.
+- **Centrul (întrebare P6-432 b):** pentru setul (2), se poate folosi textul de validare română **tokenizat de Kronos în Windows** (un fișier de simboluri pe stick, copiat cu `antrenare copiaza-date`, ca datele de antrenare)? Tokenizerul BPE al lui Kronos nu există în OS; refăcut bit cu bit e mai mult de o sesiune și un risc în plus. Până la răspuns fac (1).
 - **Cyber-GPU:** verdictul LL și cauza (după proba F7).
 
 ## Blocaje / nevoie de Adrian
-- Aștept „da”: paznicul pe nucleu pe placă (cheia `permite-paznic-nucleu` + o probă de zi pornită de centru). Priza comandată / AMT = bani / BIOS, doar propunere.
-- „Da” pentru lucrul laboratorului la `std` (P6-TUF-89; verdictul tehnic DA, D-018). „Da” pentru reluarea `paznic proba` (C-195). `cpu proba-rezervare 500` la vizită.
+- Priza comandată / AMT = bani / BIOS, doar propunere. `cpu proba-rezervare 500` la vizită.
 - O noapte întreagă de antrenare în OS (treapta 4) intră în fereastra lui Kronos: hotărăsc centrul și Adrian când.
 - Puncte vii în afara cozii C-191: P6-351, P6-12 (`map_mmio`), P5-07 / P5-08. Parcate: C-41, C-159 p.5, C-116, P6-399 p.3.
