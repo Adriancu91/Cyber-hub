@@ -103,6 +103,19 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 - de făcut, în ordine: (1) în `paznic` (doar citire): afișează SMI_EN (TCO_EN, GBL_SMI_EN), GBL_SMI_LOCK și TCO1_CNT, ca să vedem pe placă ce e pornit; (2) proba nu mai pornește dacă TCO_EN e pus și nu se poate opri — spune de ce; (3) proba se poate cere și din lista automată, cu cheia de pe stick, ca s-o poată porni centrul fără Adrian de față (pornirea rămâne cu „da”-ul lui în chat); (4) `hub/permite-disc` devine de unică folosință: după `pregateste-disc: GATA` OS-ul îl redenumește `permite-disc-folosit-<data>`; (5) ceasul plăcii pe workstation e pe ora locală (Windows) — o setare „ceasul plăcii e ora locală”, ca fusul să poată fi UTC+2. Totul testat în QEMU; pe placă doar prin probă pornită de centru.
 - rezultat: P6-411 în `main` (`1bae05d`, QEMU: `paznic-proba` 9/9 cu TCO_EN pus și cu TCO_LOCK, `tco`, `auto`, `pregateste-disc-semnat`, `ceas` trec): (1) rândul `SMI (paznic)` la `paznic`, (2) TCO_EN oprit cât merge ceasul, refuz dacă e blocat, (3) `paznic proba` în listă, (4) `permite-disc-folosit-<data>` după GATA, (5) `ceas placa local`; proba pe placă = pe Release-ul următor sau un candidat, cu „da”-ul lui Adrian.
 
+### C-197 · toate · PRIORITATEA NR. 1: mutarea permanentă în OS; vitezele și rețetele după
+- data: 2026-12-10 07:25 · de la: Adrian (chat 07:20: „Acum aș vrea să ne concentrăm mai mult pe mutarea permanentă în OS. Iar după aceea continuăm pe viteze și rețete mai bune.”)
+- stare: nou
+- **Ținta („mutat permanent”):** workstation-ul stă pornit în Cyber Universe zi și noapte; Kronos învață acolo, de pe discul `CYBERDATE`, cu puncte de control și reluare; rezultatele ajung singure în hub; Adrian vede și folosește ecranul de pe telefon; Windows rămâne doar ca rezervă, pornit la nevoie.
+- **Pașii, în ordine (fiecare cu proba lui pe placă, pornită de centru):**
+  1. **Antrenarea în OS, treptele C191-7** (5 min → 30 min → 2 h → o noapte), pe un Release la cerere. — **OS**
+  2. **Ecranul la distanță** (C-189): proba de 30 min, apoi folosit de Adrian de pe telefon (clientul și pașii scriși simplu în `stare/cyber-universe.md`). — **OS** (+ laboratorul pentru clientul de telefon, dacă e nevoie)
+  3. **OS-ul rămâne pornit după listă** și ia singur sarcina următoare (fără întoarcerea în Windows): o coadă de antrenări din hub/stick, citită de OS, cu rezultatele scrise înapoi (agentul de bord). — **OS**
+  4. **Executantul Kronos în OS:** ce face azi executantul din Windows (pre-înregistrare, pornire, raport) se face din OS sau din cloud pe rezultatele OS; poarta K1 (OS ≥ Windows la același buget). — **Kronos (supraveghetorul) + OS**
+  5. **Nopțile se mută în OS** după o noapte curată (treapta 4) și K1 trecută; Windows doar ca rezervă. — **centrul**
+- **Ce se oprește până atunci:** experimentele noi de viteză și de rețetă (Cyber-GPU: după verdictul F7 de azi, doar ce ajută antrenarea lungă în OS — stabilitate, puncte de control, memorie; Kronos: fără rețete noi, doar pachetele OS, K1 și rezerva C-196). Laboratorul: întâi ce ajută pașii 2–3 (clientul ecranului, testele treptelor), apoi navigatorul.
+- rezultat:
+
 ### C-196 · kronos · Placa nu mai stă degeaba: rezerva mereu gata, noaptea aprobată din timp
 - data: 2026-12-09 15:15 · de la: Adrian (chat 15:05: „un plan de lucru în așa fel încât workstation să nu stea degeaba … dacă stă degeaba cheltuim curent, dacă lucrează continuu câștigăm timp”)
 - stare: preluat (2026-12-09 17:15, supraveghetor) — `plan/coada.md`: **S175** = rezerva (aprobat, sămânța 1165: 38 min și 152 min, fără / cu L3; prima rulare scurtă azi până la 18:55); **S174** = noaptea 9→10 (aprobat la 17:15: 304 min fără și cu L3); orele plăcii pe 24 h în raportul de dimineață și în `stare/kronos.md`
