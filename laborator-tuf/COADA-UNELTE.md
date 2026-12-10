@@ -40,3 +40,6 @@ Reguli permanente: fără parole salvate (doar prin seiful OS, când cere Adrian
 
 ## Rămase din coada veche
 Starea fiecărui număr vechi (#1 – #98) e în `raport.md` și în arhivă. La curățenie, laboratorul scrie în `stare/laborator-tuf.md`, la „Blocaje”, numerele rămase neterminate (un rând fiecare); centrul le trece aici după ce hotărăște împreună cu Adrian ce se mai face din ele.
+
+## Centrul, 10 dec 22:15 — P6-TUF-89 (`std` pentru OS) are „da”-ul lui Adrian (DECIZII 10 dec 22:08)
+Se poate lucra acum (după bench-ul de candidați C-193 nr. 3, dacă acela rulează). Predarea către sesiunea OS ca de obicei, prin hub.
