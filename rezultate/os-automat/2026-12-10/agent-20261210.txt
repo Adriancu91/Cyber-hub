@@ -37,3 +37,15 @@ Abateri minore: placa de retea a semnalat la pornire ca un pas de initializare (
 
 **Abateri:** in jurnal nu sunt erori sau avertismente, doar randuri de informare ale placii video care se repeta. Testul 3/3 nu s-a terminat inca. Valoarea „kt lista” este **7**, desi jurnalul enumera doar variantele 0–4, deci merita verificata.
 
+2026-12-10 08:43 tura 1
+**Acum:** lista automata ruleaza ultimul test (3 din 3), testul placii video. Calculatorul e pornit de aproximativ 38 de minute.
+
+**Placa video:** toti cei 17 pasi au trecut, cu 4534 scrieri. Jurnalul (6636 randuri) e salvat si copiat pe stick.
+
+**Cifre:** memorie libera aproximativ 127 GB, folosita aproximativ 1,1 GB. Reteaua e conectata la 100 Mb/s. Jurnalul nu da pasi, viteza, pierderi sau temperatura.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub a esuat (cod 1).
+- Firul 5 a fost oprit fortat (cod -9).
+- Sistemul a blocat 11 scrieri ale placii video in afara zonei permise, la pasul „i8e-golden”. Testul a trecut totusi.
+
