@@ -1,1 +1,1 @@
-ocupat · început 2026-12-10 20:36 · sarcina: C-197 nota 19:40 — treapta 1: verdict clar, medie pe ferestre + validare, jurnal mai scurt (P6-431) · estimat gata: 22:30
+liber · terminat 2026-12-10 21:30 · următorul pas: CI 658 → GATA DE TEST os-658 (treapta 2); P6-432 (validarea) după răspunsul centrului
