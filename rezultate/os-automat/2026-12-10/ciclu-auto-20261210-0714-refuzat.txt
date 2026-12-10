@@ -1,0 +1,6 @@
+== rand REFUZAT din lista automata (P6-236): raport Cyber Universe OS ==
+nucleu: cyber-universe 0.1.0 (cyber-gpu 408c69c)
+ora: 2026-12-10 07:14:02
+randul [1/3]: test-placa --baza --date-reale --lot-513 6 --pasi-513 1000 --norme-grupuri
+REFUZAT: ciclul de test e DEZACTIVAT: in DECIZII.md din hub nu e nicio decizie cu `ciclu-test activat` (regula de azi: scrieri pe placa doar cu Adrian de fata)
+nimic nu s-a scris in placa; restul listei a continuat.
