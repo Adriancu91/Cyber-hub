@@ -2,13 +2,13 @@
  "sarcina": "S175",
  "rulare": "S175_L3_t152_s1165",
  "stare": "ANTRENARE",
- "minut": 144.0,
+ "minut": 145.0,
  "minute_total": 152.0,
- "pas": 47292,
- "pierdere": 1.8618,
+ "pas": 47476,
+ "pierdere": 1.8547,
  "ctx": 512,
  "memorie_mb": 6067,
  "temperatura_c": 64,
  "sfarsit_estimat": "18:11",
- "actualizat": "2026-12-10 18:03:21"
+ "actualizat": "2026-12-10 18:04:23"
 }
