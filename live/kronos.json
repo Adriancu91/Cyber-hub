@@ -1,13 +1,6 @@
 {
  "sarcina": "S174",
  "rulare": "S174_L3_t304",
- "stare": "ANTRENARE",
- "minut": null,
- "minute_total": 304.0,
- "pas": null,
- "pierdere": null,
- "memorie_mb": 6045,
- "temperatura_c": 64,
- "sfarsit_estimat": null,
- "actualizat": "2026-12-10 05:33:44"
+ "stare": "LIBER",
+ "actualizat": "2026-12-10 05:34:46"
 }
