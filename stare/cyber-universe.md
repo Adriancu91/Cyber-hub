@@ -1,9 +1,10 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-10 11:00 (ora României) · **de:** sesiunea OS 08:35 (Release la cerere, P6-428)
+**Actualizat:** 2026-12-10 13:15 (ora României) · **de:** sesiunea OS 12:35 (P6-429, nota C-195 de la 08:55)
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md` (întreagă, 710 rânduri; acolo și F2 / F4).
 
 ## Acum
+- **P6-429 (nota centrului la C-195, 08:55) — repornirea la blocaj fără TCO:** „paznicul pe nucleu propriu” în `main` (`b1cc36b`, QEMU 10 / 10; CI 655 pornit). Un nucleu doar pentru pază (în afara planificatorului, întreruperile oprite) urmărește hrănirea ciclului și repornește prin `0xCF9` (NU prin `RESET_REG` din FADT, care pe workstation e portul `0xB2` = tot SMI). Armat de ciclu când TCO-ul e refuzat. **Oprit pe placă** până la cheia nouă `/usb/hub/permite-paznic-nucleu` („da” al lui Adrian). Nu prinde o înghețare a întregii mașini (toate nucleele în SMI): pentru aceea, propunerile din `docs/plans/P6-429.md` — priză comandată din rețea + „pornește după căderea curentului” în BIOS (sau AMT), plus citirea tabelei `WDDT` și a opțiunii „Watchdog” din BIOS-ul Dell la vizită.
 - **Release la cerere `os-654` VERDE** (nota centrului C-191, 10 dec 07:15): CI 654 din `main` `03c5c41` (= codul `5202c53`), 43 / 43. Are toate cele 4 trepte C191-7 (P6-423, P6-425, P6-426, P6-427) + navigatorul N2 (P6-424). CI 653 (P6-427) VERDE după reluarea unei părți: la `gpu-rec` mașina GitHub a pierdut două taste; local trece.
 
 GATA DE TEST: os-654 — C191-7 treapta 1 (~5 min), antrenarea #513 pe datele reale ale lui Kronos de pe discul `CYBERDATE`. Ce e nou pentru probă: doar treapta 1 (copia datelor + 4 000 de pași); treptele 2–4 sunt în același Release, dar se probează pe rând, fiecare doar după cea dinainte curată. Rândurile, o pornire: `antrenare copiaza-date`, apoi `test-placa --baza --date-reale --lot-513 6 --pasi-513 4000`. Cifre așteptate: copia ~2,68 GB → `GATA: /disk/antrenare/date trece verificarea lui Kronos`; pașii 1–10 = os-630/631 bit cu bit (pasul 1 1,010662); ~70 ms pe pas (~5 min); fără NaN, fără oprirea termică.
@@ -31,6 +32,7 @@ CERERE DE PROBĂ: fcd0e80 — pachetul F7 (SG-1 a + b), neschimbată; merge și 
 - **Cyber-GPU:** verdictul LL și cauza (după proba F7).
 
 ## Blocaje / nevoie de Adrian
+- Aștept „da”: paznicul pe nucleu pe placă (cheia `permite-paznic-nucleu` pe stick + o probă de zi cu un test care se blochează, pornită de centru). Priza comandată / AMT = bani / BIOS, doar propunere.
 - „Da” pentru lucrul laboratorului la `std` (1–2 săptămâni, P6-TUF-89; verdictul tehnic e DA, D-018).
 - „Da” pentru reluarea `paznic proba` pe placă (C-195). `cpu proba-rezervare 500` la vizită.
 - O noapte întreagă de antrenare în OS (treapta 4) intră în fereastra lui Kronos: hotărăsc centrul și Adrian când.

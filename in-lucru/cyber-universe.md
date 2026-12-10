@@ -1,1 +1,1 @@
-ocupat · început 2026-12-10 12:36 · sarcina: nota centrului la C-195 (8:55) — repornirea la blocaj fără ceasul TCO, pentru nopțile în OS · estimat gata: 14:30
+liber · terminat 2026-12-10 13:15 · următorul pas: proba treptei 1 pe os-654 (centrul); „da” pentru paznicul pe nucleu (cheia permite-paznic-nucleu)
