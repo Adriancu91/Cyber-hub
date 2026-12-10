@@ -1,1 +1,1 @@
-liber · terminat 2026-12-10 21:30 · următorul pas: CI 658 → GATA DE TEST os-658 (treapta 2); P6-432 (validarea) după răspunsul centrului
+ocupat · început 2026-12-10 22:38 · sarcina: C-197 notele 22:10 + 22:15 (listele paznicului pe nucleu și paznic proba; P6-432 validarea la final) · estimat gata: 00:20
