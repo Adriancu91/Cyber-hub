@@ -10,3 +10,9 @@
 
 Discurile si stick-ul s-au montat fara probleme. Cititorul de carduri gol nu este o eroare.
 
+2026-12-10 08:03 tura 1
+Calculatorul a pornit acum 5 secunde. Ruleaza lista automata, pasul 1 din 3: testul pe placa, cu date reale (lot 6, 1000 de pasi). Testul abia a inceput, deci nu exista inca pasi, viteza sau pierderi.
+Memorie: libera ~130 GB, sistemul foloseste ~47 MB. Temperatura nu apare in date.
+Reteaua merge (100 Mb/s, adresa primita). Discurile si stick-ul USB sunt montate cu scriere permisa.
+Abateri minore: placa de retea a semnalat la pornire ca un pas de initializare (LAN_INIT_DONE) nu a venit, dar legatura functioneaza; pasii placii de retea sunt testati doar pe model. Cititorul de carduri e gol (nu e eroare). Ultimul rand din jurnal e taiat.
+
