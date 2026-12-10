@@ -58,3 +58,24 @@ Abateri minore: placa de retea a semnalat la pornire ca un pas de initializare (
 
 **De urmarit:** testul e in desfasurare, deci rezultatul nu se stie inca.
 
+2026-12-10 19:10 tura 6
+- **Ce ruleaza:** lista automata e la ultimul test din 2, pe placa video, cu date reale (lot 6, 4000 de pasi). Calculatorul e pornit de aproximativ 21 de minute.
+- **Placa video:** toate cele 17 etape de verificare au trecut, cu 92.784 de scrieri.
+- **Abatere:** sistemul a blocat 11 scrieri care ieseau din zona permisa, toate la etapa „i8e-golden”. Blocarea e o protectie, deci placa nu a fost afectata, dar e o abatere de notat.
+- **Memorie:** aproximativ 126 GiB libere, aproximativ 1,2 GiB folosite. Reteaua e conectata la 100 Mb/s.
+- **Lipsesc din date:** pasii facuti, viteza, pierderile si temperatura. Testul nu e marcat ca terminat.
+- **Jurnalul complet** e salvat pe stick: `/usb/raport/gpu-jurnal-520.txt`.
+
+2026-12-10 19:11 tura 1
+**Acum ruleaza:** lista automata, pasul 2 din 2: testul placii video cu date reale (lot 6, 4000 de pasi). Calculatorul e pornit de aproximativ 22 de minute.
+
+**Placa video:** toti cei 17 pasi de verificare au trecut, cu 92.784 de scrieri. Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”.
+
+**Lipsesc din jurnal:** pierderile, viteza si temperatura. Lista arata testul tot „in lucru”.
+
+**Memorie:** aproape toata libera (~129.671 MiB). Sunt folositi doar ~1,1 GB.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub a esuat (cod 1).
+- Firul 5 a fost oprit fortat (cod -9). Din jurnal nu reiese ce rula pe el.
+
