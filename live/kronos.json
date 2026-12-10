@@ -1,6 +1,14 @@
 {
  "sarcina": "S175",
- "rulare": "S175_L3_t38_s1165",
- "stare": "LIBER",
- "actualizat": "2026-12-10 12:17:45"
+ "rulare": "S175_A_t152_s1165",
+ "stare": "ANTRENARE",
+ "minut": null,
+ "minute_total": 152.0,
+ "pas": null,
+ "pierdere": null,
+ "ctx": null,
+ "memorie_mb": 501,
+ "temperatura_c": 35,
+ "sfarsit_estimat": null,
+ "actualizat": "2026-12-10 12:39:04"
 }
