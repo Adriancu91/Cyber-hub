@@ -1,1 +1,1 @@
-ocupat · început 2026-12-11 00:38 · sarcina: P6-432 a (validarea (1) la finalul rulării lungi #513, pe procesor) · estimat gata: 03:30
+liber · terminat 2026-12-11 02:00 · următorul pas: CI 661 (P6-432 a); P6-432 b după răspunsul centrului / Kronos (textele de validare); treapta 2 pe os-658 = centrul
