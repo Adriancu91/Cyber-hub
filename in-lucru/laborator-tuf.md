@@ -1,1 +1,1 @@
-liber · terminat 2026-12-09 19:40 · următorul pas: C-193 nr. 3, bancul de teste (timerul cyber-candidat)
+ocupat · început 2026-12-10 22:11 · sarcina: P6-TUF-89 (std pentru OS), pasul 2; pasul 1 așteaptă rularea completă · estimat gata: 2026-12-11 03:00

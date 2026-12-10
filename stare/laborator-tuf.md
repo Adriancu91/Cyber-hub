@@ -1,31 +1,32 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-09 19:40 (ora României) · **de:** sesiunea Laborator TUF — C-193 nr. 2 (N2) gata, predat.
+**Actualizat:** 2026-12-10 22:40 (ora României) · **de:** sesiunea Laborator TUF — C-193 nr. 3 gata, P6-TUF-89 pasul 1 gata.
 
 ## Acum
-- **10 dec 18:28: pană de curent, TUF repornit.** Panoul (`cyber-panou`, `cyber-os-qemu`) și `cyber-unelte.timer` au pornit singure. Bucla CI #97 (`ci-tuf.sh`) **nu** a repornit (ultima rulare întreruptă: `wip/P6-396` `61b6b47`, de la 15:56). N-o pornesc fără cererea centrului.
-- **PREDARE → cyber-universe:** navigatorul N2 (loturile 93–131: CSS, așezare, tabele, flex / grid), gata de unit în `main`.
-  - Ramura `wip/tuf-navigator-n2`, vârful `03bf0b4c` (unirea cu `main` `84a857e`; ultimul commit fără `[skip ci]`), 177 de commit-uri peste `main`. Se unește fără conflicte și cu `main` de acum (`5bb5d25`, 11 commit-uri în urmă, verificat cu `git merge-tree`).
-  - Rularea completă pe TUF: **verde, 361 de scenarii** (9 dec 17:46, 1 h 47 min, `laborator-tuf/teste-os.md`). Setul țintit: 8 / 8 (`web`, `navigator`, `navigator-stil`, `navigator-n1`, `navigator-n2`, `navigator-public`, `net`, `layout-boot-usb`).
-  - Rularea dinainte, pe `064e7e2`, a ieșit 357 / 359: `net` și `layout-boot-usb` au picat cu „temporizator: [68..77] întreruperi într-o secundă (așteptat 100)”, de la încărcarea TUF. Pe vârful nou au trecut. Același fel de roșu sporadic apare și pe `main` (`25c54f1`, `13bfd81`).
-  - Cele 4 conflicte rezolvate: `tests/scenarios.txt` (ambele rânduri) + capturile `navigator*.png`, regenerate.
-  - Reparația stick-ului (imaginea USB de 128 MiB) e deja în `main` (`e08e873`).
-  - Nou pentru placă: nimic (navigatorul rulează la fel; doar paginile se așază mai bine). Bara navigatorului: 32,0 %.
-  - Predicția: după unire, CI-ul și bucla TUF pe `main` ies verzi. Regula: un roșu pe `main` doar pe `net` / `layout-boot-usb` / altul cu „temporizator” se reia o dată; un roșu pe un scenariu `navigator*` sau `web` e al nostru și îl repar pe ramură.
-- Merg singure pe TUF și nu le-am atins: bucla CI #97 (`ci-tuf.sh`), `cyber-os-qemu` + `cyber-panou` (panoul live, pe pauză după C-189), raportul uneltelor (`cyber-unelte.timer`, duminica la 03:00).
-- Ramuri: neunită e doar `wip/tuf-navigator-n2`. Nicio ramură nu s-a șters.
+- **Bancul de teste pe TUF (C-193 nr. 3, nota 18:33) — gata, pornește singur la boot** (`laborator-tuf/ci/README.md`):
+  - bucla CI #97 e serviciul `cyber-ci-tuf` (repornită 22:11 după pana de 18:28; reia `wip/P6-396` `61b6b47`);
+  - ceasul candidatului `cyber-candidat.timer` (la 5 min): commit-ul nou de pe `main` cu `[candidat]` → setul plăcii → prerelease `cand-NNNx` + rând în `teste-os.md`. Primul: **`cand-656a`** = `b1cc36b` (P6-429, paznicul pe nucleu), 11 / 11 în 13 min, publicat 22:35;
+  - un roșu pe `main` lasă singur o notă pentru OS în `laborator-tuf/rosu-main.md` (scenariul + primele rânduri ale motivului);
+  - întâietatea din `RESURSE.md`: candidatul rulează imediat (nice 5, 4 QEMU), bucla la nice 19; `prioritate.txt` înaintea lui `main`; un singur lacăt de porturi pentru toate.
+- **P6-TUF-89 (`std` pentru OS, D-018) — pasul 1 gata** pe `wip/tuf-std` (`8d6f88a` + `8d376c1`):
+  - ținta `x86_64-cyber`, stratul nostru `sys/*/cyber` ca patch (`std-cyber/std.patch`) peste `rust-src`-ul lui `nightly-2026-12-04`, construit de `tools/std-cyber.sh` (chemat de `build.sh`);
+  - `/bin/hello-std`: `println!`, argumente, `Vec`, `HashMap`, 8 MiB, `exit`; scenariul **`std-hello` trece** în QEMU; `boot`, `fire`, `kgb` trec neschimbate.
+  - Aștept rularea completă a buclei pe vârf, apoi `PREDARE → cyber-universe` (pasul 1 în `main`, după D-018).
+- N2 e predat (9 dec, `wip/tuf-navigator-n2` `03bf0b4c`) și așteaptă unirea de la sesiunea OS.
+- Merg singure pe TUF: `cyber-ci-tuf`, `cyber-candidat.timer`, panoul (`cyber-os-qemu` + `cyber-panou`, pe pauză după C-189), `cyber-unelte.timer`.
 
-## Urmează (C-193, în ordine)
-1. Bancul de teste: timerul `cyber-candidat`, întâietatea din `RESURSE.md`, rularea completă de noapte, o notă la orice roșu pe `main`.
-2. N3 = motorul JavaScript, în loturi mari, cu o măsurătoare a barei pe lot.
-3. Wi-Fi pasul 6, pe placa reală — doar cu „DA”-ul lui Adrian și firmware-ul Intel descărcat de el.
+## Urmează
+1. P6-TUF-89 pasul 2: ceasul (`time`), `stdin`, pagina de pază a stivei; apoi pasul 3 (`fs`) și pasul 4 (fire; `SYS_FUTEX` = sesiunea OS).
+2. C-197: întâi ce ajută pașii 2–3 (clientul ecranului de telefon, testele treptelor), dacă centrul cere ceva anume.
+3. N3 = motorul JavaScript (după cele de mai sus).
+4. Wi-Fi pasul 6 pe placa reală — doar cu „DA”-ul lui Adrian și firmware-ul Intel descărcat de el.
 
 ## Ce oferă proiectul celorlalți
-- Bancul de teste QEMU de pe TUF (`laborator-tuf/teste-os.md`), candidații `cand-NNNx`, bucla CI #97.
-- Bara navigatorului (`laborator-tuf/navigator-progres.md`) și harta uneltelor (`laborator-tuf/ECOSISTEM.md`).
+- Bancul de pe TUF: candidații `cand-NNNx`, `teste-os.md`, `rosu-main.md`, bucla CI #97.
+- Bara navigatorului (`laborator-tuf/navigator-progres.md`), harta uneltelor (`laborator-tuf/ECOSISTEM.md`).
 
 ## De ce are nevoie de la ceilalți
-- Sesiunea OS: unirea `wip/tuf-navigator-n2` în `main`, predată acum (vârful `03bf0b4c`).
+- Sesiunea OS: unirea N2 (`03bf0b4c`); mai târziu pasul 1 `std` și `SYS_FUTEX` la pasul „fire”.
 
 ## Blocaje / nevoie de Adrian
 - Wi-Fi pasul 6: „DA” + firmware-ul Intel (nu acum).
