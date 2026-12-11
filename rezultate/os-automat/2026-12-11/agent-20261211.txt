@@ -215,3 +215,11 @@ Nu apar erori sau avertismente. La placa de rețea apare un mesaj că un semnal 
 
 **Abateri:** nu apar erori sau avertismente. Toate citirile placii au reusit, iar reteaua e conectata la 100 Mb/s.
 
+2026-12-11 23:42 tura 21 ABATERE
+**Ce ruleaza:** lista automata, pasul 2 din 2, un test pe placa video cu date reale (100000 de pasi, lot 6, salvare la fiecare 10000 de pasi). Calculatorul e pornit de aproximativ 42 de minute.
+
+**Cifre:** jurnalul nu arata inca pasul curent, viteza, pierderea sau temperatura. Memoria folosita e de circa 5,6 GiB, iar cea libera de circa 122 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** un avertisment la secunda 2520, cand o conexiune externa (portul 443) nu a mai raspuns si sistemul a renuntat la ea. Placa video repeta in bucla aceleasi scrieri in registre, fara erori. Ultimul rand din jurnal e de acum circa 20 de secunde. Nu e nicio lucrare in /usb/lucrari.
+  abatere: [2520.780] WARN  tcp: x.x.x.x:443 nu mai raspunde, renunt
+
