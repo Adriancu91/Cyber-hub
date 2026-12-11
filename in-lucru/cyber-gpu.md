@@ -1,1 +1,1 @@
-ocupat · început 2026-12-11 18:12 · sarcina: C-197 nota 15:30 — ce înseamnă 0x20 la 60 °C (ceasul termic, treapta 3A) · estimat gata: 20:00
+liber · terminat 2026-12-11 18:50 · următorul pas: verdictul 0x20 după treapta 3A bis (dacă Adrian aprobă regula); de verificat CI-ul lui e967e32

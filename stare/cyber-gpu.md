@@ -2,22 +2,23 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-gpu/stare-cyber-gpu.md` (
 
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 2026-12-10 09:50 (ora României) · **de:** sesiunea Cyber-GPU 448 (cloud, fără placă) — C-192 nr. 2, verdictul F7
+**Actualizat:** 2026-12-11 18:45 (ora României) · **de:** sesiunea Cyber-GPU 449 (cloud, fără placă) — C-197 nota 15:30 (0x20)
 
 ## Acum
 - **Lanțul implicit** (pe placă, MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Cifra martor** os-630 (lot 6, date
   reale): **70,334 ms pe pas = 43 675 simb/s**; os-647 l-a repetat: 70,369 ms (43 655). Recordul oficial: doar `placa/record.json`.
-- **Verdictul pachetului F7 (os-647, regulile scrise înainte, neschimbate; `cyber-gpu` §31 din `docs/C-173_ATENTIA_PROPRIE_PLAN.md`,
-  T460, `91db36b`; CI: fmt + clippy verzi, testele lungi încă rulau la 10:00): F7 RĂMÂNE OPRIT.**
-  (b) proba lungă PICĂ: LL-1 0,014 % (≤ 1 %) TRECE, LL-2 +0,06 % (≤ +2 %) TRECE, **LL-3 PICĂ**: mediana normelor 1,0005, dar
-  **61 de pași** ieșiți din ±5 % (cel mult 20). (a) cauza: **AltGrup** la toți pașii 1–10 (nu atenția înapoi).
-  Predicțiile mele: LL-1 / LL-2 nimerite, LL-3 (55 %) și „Atenție” (60 %) ratate. (c) subnormalele: nemăsurat.
-- Observație (nu regulă): F7 schimbă și drumul înainte (pierderea pasului 1 deja alta, −3,8e-4), deci proba de cauză nu putea
-  izola atenția înapoi; media învățării e aceeași, norma pe pas „tremură” peste prag. F7 ar da +10,1 % (63,899 ms/pas).
-- C-192 nr. 5 (cloud, `29f3933`): tag-ul vechi nu e pe GitHub; propus `stabil-2026-12-08` pe `89632df`; P7 recomandat nefăcut.
+- **C-197 nota 15:30 — 0x20 la 60 °C (sesiunea 449, `docs/C-197_0X20.md`, `e967e32`): NU e dovedit fals.** NVIDIA (NVML):
+  0x20 = firmware-ul coboară ceasurile ca nucleul **și memoria** să stea sub maxim; RTX 3070 Ti are GDDR6X, iar temperatura
+  memoriei **nu e în tablou** (RUSD are doar GPU și HBM). 60 °C pe nucleu nu exclude memoria fierbinte. 0x20 nu e frâna de
+  urgență (aceea e 0x08 / 0x40); pașii au rămas ~70,7 ms. Propunere (regulă de siguranță = „da”-ul lui Adrian): 0x20 notat,
+  oprire doar la 0x20 ținut 5 min la rând, ceasul nucleului sub 50 %, sau fără temperatură; 0x08 / 0x40 / 0x80 și 85 °C ca acum.
+  Cod gata, oprit implicit: `Watch::observe_c197`, T461 (SIMULARE). NETESTAT pe placă.
 
 ## Predări deschise
-- niciuna (pachetul F7 închis cu verdictul de mai sus; OS-ul nu are nimic de legat).
+- **PREDARE → cyber-universe:** `Watch::observe_c197` (C-197 nota 15:30, P6-438) — nota `integration/cyber-universe/C-197_0x20_nota.md`,
+  `e967e32`. Nou pentru placă: nimic trimis la placă, doar ce face OS-ul cu bitul 0x20. Se leagă doar cu „da”-ul lui Adrian.
+  Predicția (3A bis, 2 h): 0x20 revine 65 %; pasul în ±2 % în întinderile 0x20: 70 %; nicio gardă: 75 %. Regula: pasul > +5 %
+  într-o întindere 0x20 sau o gardă → înapoi la oprirea imediată.
 
 ## Închise — nu se reiau
 | Ce | Cifra de pe placă |
@@ -30,8 +31,10 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-gpu/stare-cyber-gpu.md` (
 Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`, `--proba-gol-lansari`, Adam bf16, reglorul, GA106. P7: nefăcut (recomandarea mea).
 
 ## Ce aștept
-- **De la Adrian / centru:** ce se face cu F7 după C-197 (închis, sau plan nou cu regulă nouă scrisă înainte) — eu nu schimb regula.
+- **De la Adrian:** „da” sau „nu” pentru regula nouă la 0x20 (notat în loc de oprire, cu cele 3 garduri). Opțional: temperatura
+  memoriei sub Windows (HWiNFO, „Memory Junction”) la aceeași sarcină — ar lămuri dacă 0x20 e căldura memoriei.
+- **De la Adrian / centru:** ce se face cu F7 (închis, sau plan nou cu regulă nouă scrisă înainte) — eu nu schimb regula.
 - **De la OS:** C-191 nr. 7 / C-197 pentru nr. 4 (antrenarea în OS: G1 / G2 / A0). **De la centru:** tag-ul pe `89632df`.
 
 ## Blocaje / nevoie de Adrian
-- Doar de știut: F7 rămâne oprit (a picat după regula pe care a aprobat-o). Tag-ul nou nu-l pot urca din cloud.
+- Decizia la 0x20 (mai sus). De știut: F7 rămâne oprit (os-647, sesiunea 448); tag-ul nou (`89632df`) nu-l pot urca din cloud.
