@@ -1,0 +1,6 @@
+2026-12-11 07:04 tura 1
+Calculatorul a pornit acum 3,7 secunde și rulează automat testul pe placă (1 din 1): date reale, 26000 de pași, lot de 6. Testul abia a început, deci încă nu există cifre de pași, viteză, pierderi sau temperatură.
+Memoria e aproape toată liberă: circa 130 GB liberi, sistemul folosește doar circa 48 MB.
+Discurile și stick-ul USB sunt montate cu scriere permisă. Internetul merge pe cablu la 100 Mb/s și a primit adresă.
+Nu apar erori sau avertismente. La placa de rețea apare un mesaj că un semnal de pornire („LAN_INIT_DONE”) n-a venit, dar legătura funcționează. Cititorul de carduri e gol și a fost sărit, ceea ce nu e o problemă.
+
