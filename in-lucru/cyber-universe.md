@@ -1,1 +1,1 @@
-ocupat · început 2026-12-11 12:36 · sarcina: C-197 nota 10:55 (B) — P6-435 b (startul din pachetul Kronos), apoi c/d dacă e timp · estimat gata: 14:30
+liber · terminat 2026-12-11 13:04 · următorul pas: CI 666 (P6-435 b) verde; apoi P6-435 c (ferestre.bin, după răspunsul Kronos despre W2) și d (lot 12 × 2)

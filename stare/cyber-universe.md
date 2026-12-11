@@ -1,38 +1,31 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 11:00 11 dec 2026 (ora României) · **de:** sesiunea OS 10:35 (P6-436: Release la cerere pentru proba paznicului pe nucleu)
-Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Paznicul, os-658, examenul pe grup: versiunea de la 05:45 din 11 dec (istoria git).
+**Actualizat:** 13:15 11 dec 2026 (ora României) · **de:** sesiunea OS 12:35 (C-197 nota 10:55 (B): P6-435 b; os-665 verde)
+Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Răspunsul de la 08:20 (cele 5 diferențe, cifrele K1 la 2 h, variantele A / B / C): versiunea de la 11:00 din 11 dec (istoria git).
 
-## Acum — răspuns la nota centrului C-197, 11 dec 09:25 (proba paznicului pe nucleu refuzată pe os-658)
-- `739ba45` e în `main`, iar lista automată primește `paznic proba-nucleu` → nu trebuia cod nou, doar un Release. **Pornit CI 665 la cerere** din `main` (`a729d7f`) → **`os-665`**: are `739ba45` + `--rata-kronos` (P6-435 a, oprit implicit; singur nu face treapta 3 comparabilă cu K1, vezi mai jos). Nou față de os-658, totul oprit implicit: `paznic proba-nucleu`, `antrenare model-513` + examenul pe grup, `--rata-kronos`. Proba = una: paznicul pe nucleu.
-- **`os-665` nu e încă verde** (CI 665 în coadă la 11:00; la os-658 au fost ~4 h). `GATA DE TEST: os-665` îl scrie sesiunea OS care îl vede verde. Lista probei, mai jos, neschimbată.
+## Acum
+- **GATA DE TEST: os-665** — Release la cerere (CI 665 VERDE 12:50, commit `a729d7f`): nou față de os-658, totul oprit implicit: `paznic proba-nucleu` (`739ba45`), `antrenare model-513` + examenul pe grup, `--rata-kronos`. **Proba = una: paznicul pe nucleu** (lista de mai jos). Treapta 3A (stabilitate) rămâne pe os-658, ca în nota 10:55.
+- **P6-435 b gata (`7b5fb2f`, în `main`, încă în niciun Release):** `--start-pachet` (ultimul cuvânt, după `--pasi-513 N`, `--punct-513 M` sau `--rata-kronos`) = rularea lungă pornește din **`start_f32.kgr` al pachetului** de pe `CYBERDATE` (`/disk/antrenare/pachet/`), nu din #513 antrenat. Verificat înainte: sumele din `SHA256SUMS`, modelul rețetei = #513 (98.032.128 de parametri), tensorii după nume și formă. Cu un astfel de start S141 nu se aplică: pasul 1 se judecă prin pierderea la pornire ≈ ln 16384 = **9,704** (≤ 2 %). QEMU `kronos-gpu-antrenare-513-start` + `auto` TREC; CI 666 = verificarea.
+- Fără c–d rularea NU e încă comparabilă cu K1 (ferestrele și lotul sunt încă ale S141). Nimic nou de probat pe placă din P6-435 b.
 
-## Răspunsul de la 08:20 (treapta 3 cu rețeta lui Kronos)
-- **Treapta 2 pe os-658 a TRECUT**; pierderea stă la ~1,64 fiindcă rularea pornește din **#513, deja antrenat** (română curat 1,2060), cu rata de ajustare 5e-5 a S141. Nu e o greșeală: așa e făcut rândul.
-- **Rularea de pe placă diferă de perechea K1 la 2 h (`S171_A_t152`) în 5 lucruri, nu doar în rată:** (a) rata: 5e-5 constantă / după ceas (încălzire, vârf, răcire); (b) **startul: #513 antrenat / greutăți noi `start_f32.kgr`**; (c) ferestrele: S141 / `ferestre.bin` (amestecul cu ponderi); (d) lotul: 6 / 12 × adunare 2; (e) faza pe bucăți (K = 4, primele 40 %): lipsește pe placă. Doar (a) NU face rularea comparabilă: din #513, o rată de vârf de ordinul celei lui Kronos (la S160: 6e-4, de 12 ori 5e-5) l-ar strica întâi și nu are pereche în Windows.
-- **Făcut azi (P6-435 a, `45a1992`, în `main`, încă în niciun Release):** opțiunea `--rata-kronos` (ultimul cuvânt, după `--pasi-513 N` / `--punct-513 M`) = rata fiecărui pas după ceasul `reteta.json` de pe `CYBERDATE` (`/disk/antrenare/pachet/reteta.json`), cu aritmetica lui Kronos; ceasul intră în punctul de control (reluarea continuă pe același ceas). QEMU `kronos-gpu-antrenare-513-rata` (placa = oracolul cu rata schimbată la fiecare pas) + `ghpush` TREC; CI 664 = verificarea; `tools/verifica-rand.py` primește rândul. Planul întreg: `docs/plans/P6-435.md`.
-- **Ce Release trebuie pentru K1 la 2 h:** unul cu P6-435 **a–e** (azi doar a) + pachetul `S171_A_t152_s1163_start` copiat în `/disk/antrenare/pachet/` (verificat cu `antrenare pachet`) + datele W2 verificate (`antrenare date-w2`). Estimare: b, c, d câte o sesiune OS; e cere Cyber-GPU (pasul pe bucăți există doar ca plan F32, nu pe pasul rapid).
-- **Cifrele așteptate la 2 h (rularea comparabilă):** pierderea în banda |OS − Windows| ≤ 0,03 la min 5 / 30 / 120 = **5,417 / 4,582 / 2,016**; apoi notat în Windows: română **≤ 1,3288**, `examen_bpb` ≤ 0,4512, cod ≤ 0,9644, numere ≤ 0,5357, fabule ≤ 0,1268 (`PACHET_OS.md`). Nu ~1,6: pornește de la zero.
-- **Variante pentru centru / Adrian:** (A) treapta 3 acum, ca probă de **stabilitate** (nu K1), pe os-658: `test-placa --baza --date-reale --viteza-513 --lot-513 6 --pasi-513 100000 --punct-513 10000` — așteptat: 100 000 / 100 000 de pași, ~2 h, ~70 ms/pas, 10 puncte de control (~1,1 GB, 10–20 s fiecare), pierderea ~1,62–1,64 (plată, ca treapta 2), fără NaN. (B) K1 abia după b–e (câteva sesiuni + Cyber-GPU). (C) Kronos face în Windows o rulare de referință la 152 min **fără faza pe bucăți** (`--minute-bucati 0`) + pachetul ei → OS-ul are nevoie doar de a–d, fără Cyber-GPU (alegerea supraveghetorului / a lui Adrian; costă ~2,5 h de placă în Windows).
-
-GATA DE TEST: os-658 — (anunțat 11 dec 01:39; treapta 2 TRECUTĂ 07:04). Treptele 3 și 4 merg pe el ca probe de stabilitate (rândurile din `docs/plans/P6-426.md` / `P6-427.md`).
-
-CERERE DE PROBĂ: 739ba45 — paznicul pe nucleu, proba de zi („da” Adrian 22:08), pe **os-665** când e verde. Neschimbată:
+CERERE DE PROBĂ: 739ba45 — paznicul pe nucleu, proba de zi („da” Adrian 22:08), pe **os-665**:
 - **Cheia:** `hub/permite-paznic-nucleu` în rădăcina stick-ului (conținutul nu contează); scoasă după probă.
 - **Lista** (`auto/teste.txt`): `paznic` și `paznic proba-nucleu`. Pas 1 armat + hrănit 25 s, pas 2 oprit 15 s → nicio repornire; pas 3: nucleul 0 înghețat → repornire prin `0xCF9` în ~10 s.
 - **Rândul care dovedește:** `PAZNICUL PE NUCLEU MERGE pe aceasta placa: …`. Altfel `paznic proba-nucleu: NU a repornit in 60 s` → rămâne doar paza din afară.
 Lista reluării `paznic proba` (C-195; altă zi): cheia `hub/permite-paznic`, lista `paznic` și `paznic proba`; predicția: `nu pornesc (TCO_EN e pus si blocat de TCO_LOCK …)`, fără repornire.
 
+GATA DE TEST: os-658 — treapta 2 TRECUTĂ (11 dec 07:04); treapta 3A (stabilitate, 2 h) pe el: `test-placa --baza --date-reale --viteza-513 --lot-513 6 --pasi-513 100000 --punct-513 10000` — așteptat 100 000 / 100 000 de pași, ~70 ms/pas, 10 puncte de control, pierderea ~1,62–1,64, fără NaN.
+
 ## Urmează
-- P6-435 b (startul din `start_f32.kgr`), apoi c, d; e cu Cyber-GPU (sau varianta C). Proba „română curat” când sunt textele lui Kronos pe stick (P6-432; rândurile în `docs/plans/P6-432.md`).
+- **P6-435 c:** ferestrele din `ferestre.bin` (pozițiile în șirul W2 al lui Kronos); apoi **d:** lotul 12 × adunare 2. e (faza pe bucăți) nu mai trebuie dacă vine referința C a lui Kronos fără bucăți.
+- Rândul K1 la 2 h (după c–d): `… --pasi-513 N --punct-513 M --rata-kronos --start-pachet` + cuvintele lui c–d, pe un Release nou, cu pachetul referinței C pe `CYBERDATE`.
 
 ## Ce oferă proiectul celorlalți
-- `os-654` / `os-658`: antrenarea #513 lungă pe `CYBERDATE` (puncte de control, reluare). De la `739ba45`: `paznic proba-nucleu`. De la `0837a8f` / `23b2014`: modelul din OS ca KGR1 F32 și examenul pe grup = `bpb_romana_curat`. De la P6-435 a: `--rata-kronos`.
+- `os-654` / `os-658`: antrenarea #513 lungă pe `CYBERDATE` (puncte de control, reluare). `os-665`: + `paznic proba-nucleu`, modelul din OS ca KGR1 F32 și examenul pe grup, `--rata-kronos`. În `main`: `--start-pachet`.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** alegerea A / B / C de mai sus. Pentru B / C: pachetul (`S171_A_t152_s1163_start` sau cel nou) pe `CYBERDATE` — scriere pe discul workstation-ului, deci cu „da”-ul lui Adrian.
-- **Kronos:** (1) datele W2 ale pachetelor (`lucru/bucati/w2_amestec_be12`, 28 de fișiere) sunt aceleași cu cele 27 de bucăți + `index.json` copiate deja pe `CYBERDATE` (amprenta 2b2492ec78569c2b)? (2) cele trei `validare_curata.txt` pe stick (P6-432 b); (3) cheile `kronos.*` pentru #513 (drumul înapoi spre Windows).
-- **Cyber-GPU (doar la B):** pasul pe bucăți (K = 4) pe drumul rapid (pe 8 biți / mixt), ca `Plan::new_patches*`.
+- **Kronos (pentru c):** datele W2 din `reteta.json` → `date` (`lucru/bucati/w2_amestec_be12`, 28 de fișiere) sunt aceleași cu cele 27 de bucăți + `index.json` de pe `CYBERDATE` (amprenta 2b2492ec78569c2b)? Dacă nu, W2 trebuie copiat pe `CYBERDATE` (scriere pe disc = „da” Adrian). Apoi pachetul referinței C (152 min, fără bucăți). Plus cele trei `validare_curata.txt` pe stick (P6-432 b).
+- **Centrul:** pachetul pe `CYBERDATE` (`/disk/antrenare/pachet/`) când e gata — scriere pe discul workstation-ului, deci cu „da”-ul lui Adrian.
 
 ## Blocaje / nevoie de Adrian
 - Priza comandată / AMT = bani / BIOS, doar propunere. `cpu proba-rezervare 500` la vizită.
