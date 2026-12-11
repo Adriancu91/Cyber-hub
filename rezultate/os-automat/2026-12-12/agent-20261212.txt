@@ -1,0 +1,23 @@
+2026-12-12 00:04 tura 31
+**Ruleaza:** testul automat 2 din 2 (`test-placa`, 100.000 de pasi, lot 6). Calculatorul e pornit de circa 1 ora si 3 minute. Jurnalul nu arata inca pasi, viteza sau pierderi.
+
+**Placa video:** lucreaza la maxim (P0), cu nucleul incarcat 100% si memoria 77%. Ceasul nucleului e 1905–1920 MHz, iar al memoriei 9501 MHz.
+
+**Temperatura si putere:** placa are circa 67 °C. Consuma circa 278 W, aproape de limita de 290 W. Placa incetineste putin, dar nu din cauza caldurii.
+
+**Memoria calculatorului:** sunt folositi circa 5,6 GiB, iar circa 122 GiB sunt liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Toate citirile placii au reusit, fara sectiuni blocate.
+
+2026-12-12 00:11 tura 1
+**Acum:** lista automata ruleaza pasul 2 din 2, testul placii video pe date reale (100.000 de pasi, lot 6, verificare la fiecare 10.000). Calculatorul e pornit de aproximativ 70 de minute.
+
+**Placa video:** toti cei 17 pasi de verificare au trecut, cu 1.105.930 de scrieri. Jurnalul a fost copiat pe stick (gpu-jurnal-528.txt).
+
+**Cifre:** memoria are 122 GiB libera si aproximativ 5,5 GiB folosita. Jurnalul nu arata inca pasi, viteza, pierderi sau temperatura pentru test.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri in afara zonei permise, toate la pasul „i8e-golden”.
+- Trimiterea rapoartelor pe GitHub (gh-trimite) a esuat, cu codul 1.
+- Un proces (firul 5) a fost oprit fortat, cu codul -9.
+
