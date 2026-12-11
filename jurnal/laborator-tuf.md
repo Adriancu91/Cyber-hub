@@ -7,3 +7,4 @@ Istoria până la 8 dec 2026: `arhiva/2026-12-08/laborator-tuf/raport.md`.
 - 2026-12-09 19:40 — C-193 nr. 2, N2: `main` adus de două ori (ultima `84a857e`, fără conflicte), set țintit 8 / 8, rularea completă pe `03bf0b4` verde (361). PREDARE → cyber-universe în stare. Primul roșu (357 / 359) a fost de la temporizator, sub încărcare.
 - 2026-12-10 18:35 — Pană de curent, TUF repornit la 18:28. Serviciile au pornit singure; bucla CI #97 e oprită și așteaptă cererea centrului ca s-o repornesc.
 - 2026-12-10 22:40 — C-193 nr. 3: bucla CI repornită ca serviciu (pornește la boot), ceasul candidatului, nota la roșu pe main; primul candidat cand-656a (P6-429) verde și publicat. P6-TUF-89 pasul 1: std-hello trece în QEMU (wip/tuf-std 8d6f88a).
+- 2026-12-11 21:40 — P6-TUF-89 pasul 1 predat (wip/tuf-std 8d376c1, rularea completă verde 369). TUF repornit 21:28: serviciile au pornit singure; candidatul cb145cf, tăiat, se reia (ceasul reia de acum candidații întrerupți).
