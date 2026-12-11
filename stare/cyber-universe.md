@@ -1,32 +1,34 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 17:40 11 dec 2026 (ora României) · **de:** sesiunea OS 14:35 (P6-435 d; CI 666 roșu reparat = P6-437)
-Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Răspunsul de la 08:20 (cele 5 diferențe, cifrele K1 la 2 h, variantele A / B / C): versiunea de la 11:00 din 11 dec (istoria git); lista reluării `paznic proba` (C-195): versiunea de la 13:04 din 11 dec.
+**Actualizat:** 20:55 11 dec 2026 (ora României) · **de:** sesiunea OS 18:35 (P6-438 + P6-439, notele centrului 15:30 / 16:30)
+Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. CERERE DE PROBĂ `d731519` (memoria la lot 12, `--adunare-loturi`) și răspunsul de la 08:20: versiunea de la 17:40 din 11 dec (istoria git).
 
 ## Acum
-- **P6-435 d gata (`d731519`, în `main`):** `--adunare-loturi` (ultimul cuvânt, doar cu `--pas-q8-adunare-2`, pe o rulare lungă) = fiecare pas al optimizatorului primește **două loturi diferite**, trase unul după altul — la `--lot-513 12` = 24 de ferestre pe pas, ca Kronos `--lot 12 --adunare 2`. Pierderea pasului = media pe ambele loturi; S141 / Q3 nu judecă. QEMU (lot prin RAM + două locuri, ca pe placă): placa = oracolul pe lotul dublu (pasul 1 9,7308, abaterea 2,4e-6). Reparat tot acum: adunarea cu două locuri ar fi oprit rândul pe placă („mai multe parti decat zone”).
-- **CI 666 a fost roșu** (doar un test al rândurilor, din sesiunea de la 12:35) → P6-437 reparat; **CI 667** (`d731519`) = verificarea.
-- **Notele centrului 15:30 și 16:30 preluate** în Coada OS: P6-438 (ceasul termic: 0x20 la 60 °C + punctul de control ~98 s) și P6-439 (paznicul pe nucleu pornit implicit în rulările lungi). Le face sesiunea următoare, apoi un Release pentru treapta 3A bis.
+- **P6-438 gata (`cb145cf`, în `main`):**
+  - **0x20:** după Cyber-GPU (`e967e32`) 0x20 NU e dovedit fals (ține și memoria GDDR6X sub maxim). Regula lor (0x20 doar notat; oprire la 0x20 ținut 5 min, la ceasul nucleului sub 50 % sau fără temperatură; 0x08 / 0x40 / 0x80 și 85 °C imediat) e în cod, dar **pornește doar cu cheia nouă a lui Adrian `/usb/hub/permite-0x20-notat`** pe stick. Fără cheie nimic nu se schimbă: 0x20 la 60 °C oprește ca azi. Raportul fiecărui test spune ce regulă e în vigoare.
+  - **Punctul de control (~98 s / 1,1 GB):** cauza, din cod: discul SATA primea comenzi de câte 4 KiB, iar fiecare cluster nou de 32 KiB mai costa un cluster de zerouri și ~10 scrieri de un sector. Acum: 128 KiB pe comandă, clusterele luate dintr-odată, scrierile vecine unite (fsck.fat curat în QEMU).
+- **P6-439 gata:** paznicul pe nucleu era deja armat în fiecare test din listă când cheia e pe stick (raportul 18:03 de pe `os-665`). Golul reparat: o rulare lungă care nu scrie rânduri 30 de minute nu mai e luată drept blocată (pașii ei țin paznicul hrănit).
+- **CI 667 VERDE** (`d731519`, P6-437 verificat). **Release la cerere CI 670** (`cb145cf`) pornit 20:46 → `os-670` pentru treapta 3A bis; `GATA DE TEST` îl scrie sesiunea următoare, când e verde.
 
-CERERE DE PROBĂ: d731519 [candidat] — **memoria la lot 12 cu loturi diferite în adunare** (doar după 3A bis / când placa are loc; nu e K1):
-- **Rândul pentru `teste.txt`:** `test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 12 --pasi-513 200 --adunare-loturi` (fără `--date-reale`: loturile vin din datele lui Kronos de pe `CYBERDATE`, sămânța 0; greutăți noi).
-- **Ce aflăm:** dacă arena lotului 12 + `acc` (392 MB) + a doua copie a zonelor + zonele lotului A încap în cei 8 GB. Dacă nu: rândul `NU A RULAT … nu incap` cu cifrele (atunci varianta lot 6 × adunare 4).
-- **Cifrele așteptate:** pasul 1 ≈ ln 16384 = 9,70 (greutăți noi); 200 / 200 de pași, numere finite; ~4 × timpul pasului de la lot 6 (~280 ms/pas, ~1 min de pași); rândul `loturi diferite in adunare (--adunare-loturi, P6-435 d …)`.
+CERERE DE PROBĂ: cb145cf [candidat] — **treapta 3A bis** (punctul de control mai repede; ceasul termic neschimbat fără cheie; paznicul pe nucleu ca pe `os-665`):
+- **Rândul pentru `teste.txt`:** `test-placa --baza --date-reale --viteza-513 --lot-513 6 --pasi-513 100000 --punct-513 10000` (același ca 3A; sau pe `os-670` când e GATA DE TEST).
+- **Cifrele așteptate:** rândurile `punct de control dupa pasul …`: „scrierea” **10–30 s** (înainte ~98 s; sub 40 s = reparat, peste 60 s = cauza e în altă parte); pașii ~70,7 ms; 10 puncte, recitite cu SHA.
+- **Ce rămâne:** dacă revine 0x20 la ~60 °C, fără cheie testul se oprește ca la 3A. Cu cheia (= „da”-ul lui Adrian), predicțiile Cyber-GPU: 0x20 revine 65 %, pasul în ±2 % în întinderile 0x20 70 %, nicio gardă 75 %; regula: pasul > +5 % într-o întindere 0x20 sau o gardă → înapoi la oprirea imediată.
 
 ## Urmează
-- P6-438 + P6-439 (notele 15:30 / 16:30) → Release → treapta 3A bis (2 h), apoi treapta 4 = prima noapte în OS.
+- CI 669 / 670 (`cb145cf`) — roșu → reparat întâi; verde → `GATA DE TEST: os-670` + `RELEASES_PASTRATE.md`.
 - **P6-435 c** (ferestrele din `ferestre.bin`): după răspunsul Kronos la S181 pasul 0 (datele W2 = cele de pe `CYBERDATE`?).
-- Rândul K1 la 2 h (după c): `… --pas-q8-adunare-2 … --lot-513 12 --pasi-513 N --punct-513 M --rata-kronos --start-pachet --adunare-loturi` + cuvântul lui c, pe un Release nou, cu pachetul referinței C (S181) pe `CYBERDATE`.
+- Rândul K1 la 2 h (după c), pe un Release nou, cu pachetul referinței C (S181) pe `CYBERDATE`.
 
 ## Ce oferă proiectul celorlalți
-- `os-654` / `os-658`: antrenarea #513 lungă pe `CYBERDATE` (puncte de control, reluare). `os-665`: + paznicul pe nucleu (MERGE pe placă), modelul din OS ca KGR1 F32 și examenul pe grup, `--rata-kronos`. În `main`: `--start-pachet`, `--adunare-loturi`.
+- `os-654` / `os-658`: antrenarea #513 lungă pe `CYBERDATE`. `os-665`: + paznicul pe nucleu, modelul KGR1 F32 și examenul pe grup, `--rata-kronos`. În `main`: `--start-pachet`, `--adunare-loturi`, regula C-197 (cu cheie), punctul de control mai repede.
 
 ## De ce are nevoie de la ceilalți
-- **Kronos (pentru c):** răspunsul S181 pasul 0 (datele W2 = cele 27 de bucăți de pe `CYBERDATE`?). Dacă nu, W2 copiat pe `CYBERDATE` (scriere pe disc = „da” Adrian). Apoi pachetul S181 (152 min, fără bucăți) și cele trei `validare_curata.txt` pe stick (P6-432 b).
-- **Cyber-GPU (P6-438):** ce înseamnă motivul 0x20 al plăcii la 60 °C (nota 15:30).
-- **Centrul:** pachetul pe `CYBERDATE` (`/disk/antrenare/pachet/`) când e gata — scriere pe discul workstation-ului, deci cu „da”-ul lui Adrian.
+- **Kronos (pentru c):** răspunsul S181 pasul 0; apoi pachetul S181 și cele trei `validare_curata.txt` pe stick (P6-432 b).
+- **Centrul:** pachetul pe `CYBERDATE` (`/disk/antrenare/pachet/`) — scriere pe discul workstation-ului, cu „da”-ul lui Adrian.
 
 ## Blocaje / nevoie de Adrian
+- **Aștept „da” (P6-438):** regula nouă la 0x20 = cheia `permite-0x20-notat` pe stick (o pune doar Adrian). Opțional: temperatura memoriei sub Windows (HWiNFO, „Memory Junction”) la aceeași sarcină.
 - Priza comandată / AMT = bani / BIOS, doar propunere. `cpu proba-rezervare 500` la vizită.
-- O noapte întreagă de antrenare în OS (treapta 4) intră în fereastra lui Kronos: hotărăsc centrul și Adrian când.
+- O noapte întreagă în OS (treapta 4) intră în fereastra lui Kronos: hotărăsc centrul și Adrian când.
 - Puncte vii în afara cozii C-191: P6-351, P6-12 (`map_mmio`), P5-07 / P5-08. Parcate: C-41, C-159 p.5, C-116, P6-399 p.3.
