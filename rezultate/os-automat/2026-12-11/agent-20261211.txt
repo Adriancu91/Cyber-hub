@@ -49,3 +49,10 @@ Nu apar erori sau avertismente. La placa de rețea apare un mesaj că un semnal 
 - Firul 5 a fost oprit fortat (cod -9).
 - Sistemul a blocat 11 scrieri cerute in afara zonei permise, la pasul `i8e-golden`. Protectia a functionat, dar e un semn de urmarit.
 
+2026-12-11 13:08 tura 1
+- **Ce ruleaza:** calculatorul a pornit acum 4 secunde. Testul automat `test-placa` (100000 pasi, lot 6) e pornit, dar inca nu are cifre: pasi, viteza si pierderi nu apar inca.
+- **Memorie:** libera 130701 MiB, folosita 48880 KiB. Temperatura nu e raportata.
+- **Retea:** placa I219-LM merge pe cablu la 100 Mb/s si a primit adresa prin DHCP. Discurile (NVMe, SATA, stick USB) sunt montate.
+- **De urmarit:** la pornirea placii de retea jurnalul spune „LAN_INIT_DONE nu a venit”. Totusi, legatura functioneaza. Pasii pentru acest tip de placa sunt testati doar pe model, nu pe hardware real.
+- **Altele:** nu sunt erori sau avertismente. Cititorul de carduri e gol (normal), iar sunetul e oprit implicit.
+
