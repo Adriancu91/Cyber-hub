@@ -4,6 +4,18 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-11 07:01 · `fee6581` · picat:  sinc inregistrare  
+- `sinc`:
+  - - lipseste textul: 'test: sinc: cai, adrese, pecete, fara cheie OK'
+  - - lipseste textul: 'test: sinc: ocupat si cheie gresita refuzate'
+  - - lipseste textul: 'sinc: 3 trimise, 2 luate, 0 sterse aici (in cos), 1 conflicte, 1 asteapta un clic, 1 sarite'
+  - - lipseste textul: 'test: sinc: runda 1: 3 trimise, 2 luate, conflictul neatins, stergerea asteapta, cel mare sarit OK'
+- `inregistrare`:
+  - - lipseste textul: 'test: inregistrare:'
+  - - lipseste textul: 'exista deja (nu scriu peste)'
+  - - lipseste textul: 'inregistrare: folosire'
+  - - lipseste textul: 'inregistrare: pornita, in /disk/inregistrari/inregistrare-001.wav'
+
 ## 2026-12-11 05:18 · `774aff0` · picat:  kronos-kgr kronos-kgr-1  
 - `kronos-kgr`:
   - - lipseste textul: 'biti 2185.359; bpb 4.6997'
