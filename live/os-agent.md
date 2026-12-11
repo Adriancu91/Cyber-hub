@@ -1,36 +1,36 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-11 14:14 (ceasul OS-ului) · tura 31 · fara abateri noi
+**Actualizat:** 2026-12-11 14:28 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-11 14:14, acum)
-**Ce ruleaza:** testul automat `test-placa` (date reale, 100000 de pasi, salvare la fiecare 10000) e in lucru. Calculatorul e pornit de circa 1 ora si 3 minute.
+## Rezumatul lui Claude (2026-12-11 14:28, acum)
+**Ce ruleaza:** testul automat al placii video (`test-placa`, 100.000 de pasi). Calculatorul e pornit de aproximativ 76 de minute.
 
-**Placa video:** lucreaza la maxim (nucleu 100%, memorie 74%), la 1920 MHz nucleul si 9501 MHz memoria. Temperatura e de circa 67 °C. Consuma 279 W din limita de 290 W.
+**Placa video:** verificarea a trecut, toti cei 17 pasi au trecut (1.178.115 scrieri). Jurnalul e copiat pe stick.
 
-**Memoria calculatorului:** liberi aproximativ 122 GiB, folositi aproximativ 5,6 GiB. Reteaua e conectata (100 Mb/s).
+**Cifre:** jurnalul nu arata inca pasi, viteza, pierderi sau temperatura. Memoria e in regula: 125 GiB liberi, aproximativ 5,4 GiB folositi.
 
 **Abateri:**
-- Placa e incetinita usor de limita de putere (cod 0x4), nu de temperatura.
-- Nu apar erori sau avertismente.
-- In aceste randuri nu exista inca cifre despre pasii facuti, viteza sau pierderi, deci progresul testului nu se vede inca.
+- Calculatorul a blocat 11 scrieri ale placii in afara zonei permise, la pasul `i8e-golden`. Lantul a trecut totusi.
+- Trimiterea rapoartelor pe GitHub (`gh-trimite`) a esuat (cod 1).
+- Un proces (firul 5) a fost oprit fortat (cod -9).
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 2 min, fara Claude)
+## Cifrele brute (la fiecare 0 min, fara Claude)
 ```
 $ uptime
-pornit de 3804.16 s
+pornit de 4580.29 s
 $ mem
-memorie: libera 124992 MiB, folosita 5895592 KiB (heap 505202 / 5509500 KiB)
+memorie: libera 125169 MiB, folosita 5714224 KiB (heap 24452 / 5509500 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 2446, primite 4511
+  pachete trimise 3050, primite 5597
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1e5c000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01e5c000, RDBAH 00000000, RDH 0000001f, RDT 0000001e, TDH 0000000e, TDT 0000000e (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01e5c000, RDBAH 00000000, RDH 0000001d, RDT 0000001c, TDH 0000000a, TDT 0000000a (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261211-1308.txt); ultimul rand pornit: [1/1] test-placa --baza --date-reale --viteza-513 --lot-513 6 --pasi-513 100000 --punct-513 10000
@@ -38,9 +38,9 @@ in lucru (/usb/auto/raport-20261211-1308.txt); ultimul rand pornit: [1/1] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[3804.290] INFO  gpu: jurnal: valoare kd motivele incetinirii (masca; 0x20/0x40 = termic) = 0x00000004
-[3804.290] INFO  gpu: jurnal: valoare kd puterea medie a placii (mW) = 0x0004414b
-[3804.290] INFO  gpu: jurnal: valoare kd limita de putere impusa (mW) = 0x00046cd0
-[3804.290] INFO  gpu: jurnal: valoare kd sectiuni citite (biti: 0 ceasuri, 1 motive, 2 incarcare, 3 stare, 4 temperatura, 5 putere medie, 6 limita) = 0x0000007f
-[3804.290] INFO  gpu: jurnal: valoare kd sectiuni ocupate dupa 10 incercari (aceiasi biti) = 0x00000000
+[4519.990] INFO  gpu: gpu0: i12-q8-matvec: TRECE
+[4520.000] INFO  gpu: gpu0: i13-strat: TRECE
+[4520.000] INFO  gpu: gpu0: i14-simbol: TRECE
+[4520.000] INFO  gpu: gpu0: bus-master-oprit: TRECE
+[4520.010] INFO  gpu: gpu0: tur-dupa: TRECE
 ```
