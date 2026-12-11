@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-11 19:29 · `2038f7a` · picat:  inregistrare  
+- `inregistrare`:
+  - - lipseste textul: 'test: inregistrare:'
+  - - lipseste textul: 'exista deja (nu scriu peste)'
+  - - lipseste textul: 'inregistrare: folosire'
+  - - lipseste textul: 'inregistrare: pornita, in /disk/inregistrari/inregistrare-001.wav'
+
 ## 2026-12-11 15:54 · `c6edce8` · picat:  ghpush  
 - `ghpush`:
   - - lipseste textul: 'test: ciclu-test: eticheta q8_cols_t_v2 in profil (P6-312, P6-314: si copiile greutatilor) OK'
