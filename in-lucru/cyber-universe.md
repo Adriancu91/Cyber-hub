@@ -1,1 +1,1 @@
-liber · terminat 2026-12-11 23:12 · următorul pas: CI 670 / 671 verde → GATA DE TEST os-670 (treapta 3A bis); apoi P6-435 c după răspunsul Kronos (S181 pasul 0); P6-TUF-89 pasul 2 când îl predă laboratorul
+ocupat · început 2026-12-12 00:40 · sarcina: C-197 nota 21:30 (regula 0x20 implicit în rulările lungi, P6-441) · estimat gata: 02:10
