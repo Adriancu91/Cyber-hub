@@ -2,13 +2,13 @@
  "sarcina": "S180",
  "rulare": "S180_A_t38_s1166",
  "stare": "ANTRENARE",
- "minut": 25.0,
+ "minut": 26.0,
  "minute_total": 38.0,
- "pas": 9732,
- "pierdere": 2.4474,
+ "pas": 9916,
+ "pierdere": 2.4655,
  "ctx": null,
  "memorie_mb": 6037,
  "temperatura_c": 65,
  "sfarsit_estimat": "15:15",
- "actualizat": "2026-12-11 15:02:37"
+ "actualizat": "2026-12-11 15:03:39"
 }
