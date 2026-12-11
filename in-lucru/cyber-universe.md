@@ -1,1 +1,1 @@
-liber · terminat 2026-12-11 02:00 · următorul pas: CI 661 (P6-432 a); P6-432 b după răspunsul centrului / Kronos (textele de validare); treapta 2 pe os-658 = centrul
+ocupat · început 2026-12-11 02:36 · sarcina: P6-432 b (examenul pe procesor pe cele trei validări Kronos = „română curat”, partea OS) · estimat gata: 04:45
