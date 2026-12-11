@@ -5,7 +5,8 @@
 # passes, a prerelease `cand-NNNx` on GitHub. The row goes to laborator-tuf/teste-os.md, like the CI loop's.
 # Priority on TUF (RESURSE.md, "Bancul de teste"): the candidate is (1), the CI loop runs at nice 19, the candidate at
 # nice 5, 4 QEMU (64 GB RAM shared with the loop's 6); both hold the same `ports` lock (~/cyber-candidat/locks/ports.lock -> the loop's), so fixed ports never clash.
-# A commit is tried once (~/laborator-ci/candidati.txt); a red one waits for a new `[candidat]` commit.
+# A commit is tried once (~/laborator-ci/candidati.txt: "<sha> <code>" once it ends); a red one waits for a new
+# `[candidat]` commit. A try cut by a reboot or a power cut has no code there, so the next pass runs it again.
 set -uo pipefail
 export LC_ALL=C.UTF-8
 HUB="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -24,16 +25,16 @@ git -C "$T" fetch -q origin || exit 1
 git -C "$T" checkout -q --force origin/main || exit 1
 sha=""
 while read -r c; do
-    grep -q "^$c" "$CI/candidati.txt" || { sha=$c; }
+    grep -q "^$c [0-9]" "$CI/candidati.txt" || { sha=$c; }
     break
 done < <(git -C "$T" log origin/main --since="2 days ago" --grep='[candidat]' --fixed-strings --format=%H)
 [[ -n $sha ]] || exit 0
 short=${sha:0:7}; when=$(date '+%d.%m %H:%M'); t0=$(date +%s)
-echo "$sha" >> "$CI/candidati.txt"
 echo "[candidat-ceas $(date '+%m-%d %H:%M')] main $short: setul placii"
 CYBER_NET=1 CYBER_CANDIDAT_DIR="$HOME/cyber-candidat" CYBER_CANDIDAT_URL="$URL" nice -n 5 \
     "$T/tools/candidat.sh" --commit "$sha" --publica --locuri 4 > "$CI/candidat-ultima.txt" 2>&1
 rc=$?
+echo "$sha $rc" >> "$CI/candidati.txt"
 dur=$(( $(date +%s) - t0 )); d="$((dur / 60)) min"
 log="$HOME/cyber-candidat/candidat.log"
 tag=$(sed -n 's/.*publicat \(cand-[0-9a-z]*\).*/\1/p' "$log" | tail -1)
