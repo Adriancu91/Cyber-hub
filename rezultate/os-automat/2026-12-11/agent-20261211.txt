@@ -123,3 +123,26 @@ Nu apar erori sau avertismente. La placa de rețea apare un mesaj că un semnal 
 - Nu apar erori sau avertismente.
 - In aceste randuri nu exista inca cifre despre pasii facuti, viteza sau pierderi, deci progresul testului nu se vede inca.
 
+2026-12-11 14:25 tura 36
+**Ce ruleaza:** testul automat pe placa video (100.000 de pasi, lot 6, salvare la fiecare 10.000), inca in lucru. Calculatorul e pornit de aproximativ 1 h 14 min.
+
+**Placa video:** incarcare 100%, memoria placii 76%, temperatura aproximativ 67 °C, nucleul la 1920 MHz si memoria la 9501 MHz, in starea de performanta maxima (P0). Consuma aproximativ 279 W, aproape de limita de 290 W.
+
+**Pasi, viteza, pierderi:** nu apar in randurile noi din jurnal, deci nu stiu cat a avansat testul.
+
+**Memoria calculatorului:** aproximativ 5,6 GiB folositi si aproximativ 122 GiB liberi. Reteaua e conectata la 100 Mb/s. In folderul de lucrari nu e nicio lucrare.
+
+**Abateri:** nicio eroare sau avertisment. Placa raporteaza un motiv de incetinire (codul 0x04), dar nu e cel de supraincalzire.
+
+2026-12-11 14:28 tura 1
+**Ce ruleaza:** testul automat al placii video (`test-placa`, 100.000 de pasi). Calculatorul e pornit de aproximativ 76 de minute.
+
+**Placa video:** verificarea a trecut, toti cei 17 pasi au trecut (1.178.115 scrieri). Jurnalul e copiat pe stick.
+
+**Cifre:** jurnalul nu arata inca pasi, viteza, pierderi sau temperatura. Memoria e in regula: 125 GiB liberi, aproximativ 5,4 GiB folositi.
+
+**Abateri:**
+- Calculatorul a blocat 11 scrieri ale placii in afara zonei permise, la pasul `i8e-golden`. Lantul a trecut totusi.
+- Trimiterea rapoartelor pe GitHub (`gh-trimite`) a esuat (cod 1).
+- Un proces (firul 5) a fost oprit fortat (cod -9).
+
