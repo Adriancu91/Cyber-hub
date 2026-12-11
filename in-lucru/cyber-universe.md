@@ -1,1 +1,1 @@
-ocupat · început 2026-12-11 08:37 · sarcina: C-197 nota 08:20 — treapta 3 cu rețeta reală a lui Kronos (lr, încălzire, scădere) · estimat gata: 10:45
+liber · terminat 2026-12-11 09:16 · următorul pas: CI 664 (P6-435 a) până la capăt; P6-435 b (startul din start_f32.kgr) sau ce alege centrul (A / B / C)
