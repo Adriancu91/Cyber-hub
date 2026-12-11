@@ -1,1 +1,1 @@
-liber · terminat 2026-12-10 10:00 · următorul pas: nimic liber în coadă — F7 închis (PICĂ); nr. 4 așteaptă OS-ul (C-197), nr. 5 tag-ul de la centru; de verificat CI-ul lui 91db36b
+ocupat · început 2026-12-11 18:12 · sarcina: C-197 nota 15:30 — ce înseamnă 0x20 la 60 °C (ceasul termic, treapta 3A) · estimat gata: 20:00
