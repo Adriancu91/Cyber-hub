@@ -39,3 +39,13 @@ Nu apar erori sau avertismente. La placa de rețea apare un mesaj că un semnal 
 
 **Abateri:** nu apar erori sau avertismente. Toate citirile de la placa au reusit, iar reteaua merge (100 Mb/s).
 
+2026-12-11 07:42 tura 1
+**Acum:** lista automata ruleaza `test-placa` cu 26000 de pasi (pornit de ~37 min). Pasii de pornire ai placii video au trecut toti (17 din 17, 576796 scrieri), iar jurnalul e copiat pe stick. Inca nu apar pasi de calcul, viteza, pierderi sau temperatura.
+
+**Memorie:** libera ~127 GiB, folosita ~1,05 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub (`gh-trimite`) a esuat (cod 1).
+- Firul 5 a fost oprit fortat (cod -9).
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, la pasul `i8e-golden`. Protectia a functionat, dar e un semn de urmarit.
+
