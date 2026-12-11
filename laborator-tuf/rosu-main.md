@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-11 15:54 · `c6edce8` · picat:  ghpush  
+- `ghpush`:
+  - - lipseste textul: 'test: ciclu-test: eticheta q8_cols_t_v2 in profil (P6-312, P6-314: si copiile greutatilor) OK'
+  - - lipseste textul: 'test: ciclu-test: forma (cu --i9, implicit c135), test-placa, recuperarea, randul real din DECIZII.md, starea si fazele dupa repornire OK'
+  - - lipseste textul: 'test: live: poarta comenzilor (semnatura, numarul, o singura data, placa fara cheie) si ecoul OK'
+  - - lipseste textul: 'K-7 REFUZAT: ciclu-test os-42 (ciclul de test e DEZACTIVAT: lipseste /etc/hub/permite-test-placa'
+
 ## 2026-12-11 07:01 · `fee6581` · picat:  sinc inregistrare  
 - `sinc`:
   - - lipseste textul: 'test: sinc: cai, adrese, pecete, fara cheie OK'
