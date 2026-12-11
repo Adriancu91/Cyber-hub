@@ -182,3 +182,36 @@ Nu apar erori sau avertismente. La placa de rețea apare un mesaj că un semnal 
 - Nu apar erori sau avertismente.
 - Ultimul rand din jurnal e taiat, iar testul pe placa nu are inca rezultate.
 
+2026-12-11 23:10 tura 6
+**Acum ruleaza:** lista automata, pasul 2 din 2: testul pe placa video cu date reale (100.000 de pasi, lot 6, salvare la fiecare 10.000). Calculatorul e pornit de aproximativ 11 minute.
+
+**Progres:** jurnalul nu arata inca numarul de pasi, viteza sau pierderile.
+
+**Placa video:** lucreaza la 100% (memoria ei la 74%), temperatura 66 °C, ceas 1920 MHz, consum 280 W din limita de 290 W.
+
+**Memoria calculatorului:** folosita aproximativ 3,4 GB, libera aproximativ 124 GB.
+
+**Abateri:** fara erori sau avertismente. Placa e franata usor de limita de putere (cod 0x4), nu de temperatura.
+
+2026-12-11 23:21 tura 11
+**Ruleaza:** lista automata, pasul 2 din 2: testul placii pe date reale (100.000 de pasi, punct de salvare la 10.000). Jurnalul nu arata inca pasul curent, viteza sau pierderile. Calculatorul e pornit de circa 21 de minute.
+
+**Placa video:** 66,8 °C, incarcare 100% pe nucleu si 71% pe memorie, ceasuri 1935 / 9501 MHz, la viteza maxima. Consuma 282 W din limita de 290 W.
+
+**Abateri:** fara erori sau avertismente. Placa e franata usor de limita de putere (codul 0x04), nu de temperatura. Toate citirile de stare au reusit.
+
+**Calculator:** memorie folosita ~5,6 GiB, libera ~122 GiB. Reteaua e conectata (100 Mb/s). Nu sunt lucrari in asteptare.
+
+2026-12-11 23:31 tura 16
+**Ce ruleaza:** testul automat 2 din 2, `test-placa` pe date reale (100.000 de pasi, lot 6, salvare la fiecare 10.000). Raportul se scrie in `/usb/auto/raport-20261211-2258.txt`. Calculatorul e pornit de aproximativ 32 de minute.
+
+**Placa video:** lucreaza la maxim (stare P0), nucleul e incarcat 100% si memoria 72%. Ceasurile sunt 1920 MHz la nucleu si 9501 MHz la memorie. Temperatura e de 66 °C.
+
+**Putere:** placa consuma cam 279 W din limita de 290 W, deci e aproape de plafon. Exista un motiv de incetinire activ (cod 0x4), dar nu e de la caldura.
+
+**Memoria calculatorului:** sunt libere aproximativ 122 GiB si ocupate 5,6 GiB.
+
+**Lipsesc din jurnal:** pasii facuti, viteza si pierderile testului, asa ca nu se vede inca cat a avansat.
+
+**Abateri:** nu apar erori sau avertismente. Toate citirile placii au reusit, iar reteaua e conectata la 100 Mb/s.
+
