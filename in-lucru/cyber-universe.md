@@ -1,1 +1,1 @@
-ocupat · început 2026-12-11 04:40 · sarcina: CI 662 roșu (kronos-kgr-1, P6-432 b) · estimat gata: 06:40
+liber · terminat 2026-12-11 05:45 · următorul pas: CI 663 (P6-434) până la capăt; proba „română curat” după ce Kronos pune cele trei validări pe stick; treapta 2 pe os-658 = centrul
