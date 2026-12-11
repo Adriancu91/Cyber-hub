@@ -146,3 +146,16 @@ Nu apar erori sau avertismente. La placa de rețea apare un mesaj că un semnal 
 - Trimiterea rapoartelor pe GitHub (`gh-trimite`) a esuat (cod 1).
 - Un proces (firul 5) a fost oprit fortat (cod -9).
 
+2026-12-11 17:58 tura 1
+**Acum ruleaza** lista automata, pasul 2 din 2: un test al placii video (200 de pasi, loturi de 12). Calculatorul e pornit de doar 4 secunde, deci nu sunt inca cifre despre pasi facuti, viteza sau pierderi.
+
+**Memoria:** libere aproximativ 130 GB, folosite de sistem aproximativ 48 MB. Nu am date despre temperatura.
+
+**Ce s-a pornit:**
+- Mouse-ul, tastatura (aranjament romanesc), stick-ul /usb (30 GB) si discul SATA /disk (cu scriere permisa).
+- Reteaua merge la 100 Mb/s, cu adresa primita automat.
+
+**Abateri:** nicio eroare si niciun avertisment.
+- Placa de retea a raportat la pornire ca un pas de initializare (LAN_INIT_DONE) nu a venit, dar legatura functioneaza.
+- Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
+
