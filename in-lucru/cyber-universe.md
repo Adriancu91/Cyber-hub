@@ -1,1 +1,1 @@
-ocupat · început 2026-12-11 22:38 · sarcina: PREDARE laborator-tuf P6-TUF-89 pasul 1 (unirea wip/tuf-std în main) · estimat gata: 00:30
+liber · terminat 2026-12-11 23:12 · următorul pas: CI 670 / 671 verde → GATA DE TEST os-670 (treapta 3A bis); apoi P6-435 c după răspunsul Kronos (S181 pasul 0); P6-TUF-89 pasul 2 când îl predă laboratorul
