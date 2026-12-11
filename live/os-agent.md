@@ -1,37 +1,34 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-11 07:41 (ceasul OS-ului) · tura 18 · fara abateri noi
+**Actualizat:** 2026-12-11 07:42 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-11 07:36; urmatorul la abatere sau la ~10 min)
-**Ce ruleaza:** testul automat pe placa video (1 din 1), cu date reale, loturi de 6 si 26000 de pasi tinta. Raportul se scrie in `raport-20261211-0704.txt`. Calculatorul e pornit de aproximativ 32 de minute.
+## Rezumatul lui Claude (2026-12-11 07:42, acum)
+**Acum:** lista automata ruleaza `test-placa` cu 26000 de pasi (pornit de ~37 min). Pasii de pornire ai placii video au trecut toti (17 din 17, 576796 scrieri), iar jurnalul e copiat pe stick. Inca nu apar pasi de calcul, viteza, pierderi sau temperatura.
 
-**Pasi, viteza, pierderi:** in randurile noi nu apar, asa ca nu stiu inca cat a avansat testul.
+**Memorie:** libera ~127 GiB, folosita ~1,05 GiB. Reteaua merge (100 Mb/s).
 
-**Placa video:** lucreaza la 100%, cu memoria ocupata 71%. Temperatura e de 66 °C, iar ceasurile sunt 1935 MHz la nucleu si 9501 MHz la memorie, in modul de performanta maxima (P0).
-
-**Putere:** placa consuma 280 W dintr-o limita de 290 W. Apare un motiv de incetinire (cod 4), dar nu e din cauza caldurii.
-
-**Memoria calculatorului:** sunt libere aproximativ 126 GiB si folosita circa 1,2 GiB.
-
-**Abateri:** nu apar erori sau avertismente. Toate citirile de la placa au reusit, iar reteaua merge (100 Mb/s).
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub (`gh-trimite`) a esuat (cod 1).
+- Firul 5 a fost oprit fortat (cod -9).
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, la pasul `i8e-golden`. Protectia a functionat, dar e un semn de urmarit.
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 2 min, fara Claude)
+## Cifrele brute (la fiecare 0 min, fara Claude)
 ```
 $ uptime
-pornit de 2159.67 s
+pornit de 2200.88 s
 $ mem
-memorie: libera 129494 MiB, folosita 1284988 KiB (heap 25061 / 907920 KiB)
+memorie: libera 129671 MiB, folosita 1103620 KiB (heap 24595 / 907920 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 1486, primite 5385
+  pachete trimise 3274, primite 6857
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1e5c000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01e5c000, RDBAH 00000000, RDH 00000009, RDT 00000008, TDH 0000000e, TDT 0000000e (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01e5c000, RDBAH 00000000, RDH 00000009, RDT 00000008, TDH 0000000a, TDT 0000000a (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261211-0704.txt); ultimul rand pornit: [1/1] test-placa --baza --date-reale --viteza-513 --lot-513 6 --pasi-513 26000
