@@ -1,1 +1,1 @@
-liber · terminat 2026-12-11 13:04 · următorul pas: CI 666 (P6-435 b) verde; apoi P6-435 c (ferestre.bin, după răspunsul Kronos despre W2) și d (lot 12 × 2)
+ocupat · început 2026-12-11 14:37 · sarcina: P6-435 d (lotul 12 × adunare 2, C-197 nota 10:55 (B)) · estimat gata: 16:30
