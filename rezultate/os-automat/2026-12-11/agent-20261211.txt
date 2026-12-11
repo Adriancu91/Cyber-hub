@@ -159,3 +159,15 @@ Nu apar erori sau avertismente. La placa de rețea apare un mesaj că un semnal 
 - Placa de retea a raportat la pornire ca un pas de initializare (LAN_INIT_DONE) nu a venit, dar legatura functioneaza.
 - Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
 
+2026-12-11 18:04 tura 1
+**Ce ruleaza:** lista automata e in lucru, la pasul 2 din 2: un test pe placa video (200 de pasi, loturi de 12). Calculatorul e pornit de circa 5 minute.
+
+**Placa video:** toti cei 17 pasi de pregatire au trecut, cu 13.911 scrieri. Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Placa are 8 GB memorie.
+
+**Cifre:** memorie libera ~123 GB, folosita ~4,9 GB. Reteaua merge (100 Mb/s). Pentru testul in curs nu au aparut inca pasi facuti, viteza, pierderi sau temperatura.
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub a esuat (cod 1).
+- Un proces (firul 5) a fost oprit fortat (cod -9).
+- Dupa asta, agentul a cerut cheile pentru GitHub si Claude.
+
