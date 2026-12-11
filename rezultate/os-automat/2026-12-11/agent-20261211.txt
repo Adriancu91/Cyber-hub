@@ -56,3 +56,36 @@ Nu apar erori sau avertismente. La placa de rețea apare un mesaj că un semnal 
 - **De urmarit:** la pornirea placii de retea jurnalul spune „LAN_INIT_DONE nu a venit”. Totusi, legatura functioneaza. Pasii pentru acest tip de placa sunt testati doar pe model, nu pe hardware real.
 - **Altele:** nu sunt erori sau avertismente. Cititorul de carduri e gol (normal), iar sunetul e oprit implicit.
 
+2026-12-11 13:20 tura 6
+**Ce ruleaza:** testul automat pe placa video (1 din 1, `test-placa`, 100.000 de pasi, salvare la fiecare 10.000). Raportul inca se scrie. Calculatorul e pornit de aproximativ 11 minute.
+
+**Placa video:** lucreaza la maximum (99% nucleu, 73% memorie), cu ceasurile la 1905 MHz (nucleu) si 9501 MHz (memorie). Are 66,5 °C si consuma 279 W, aproape de limita de 290 W.
+
+**Memoria calculatorului:** folosit aproximativ 1,2 GiB, liber aproximativ 126 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e de la caldura. In aceste randuri nu apar pasii facuti, viteza sau pierderile testului.
+
+2026-12-11 13:31 tura 11
+**Ce ruleaza:** testul automat al placii video (test-placa, 100.000 pasi, salvare la fiecare 10.000). Calculatorul e pornit de aproximativ 21 de minute, iar raportul se scrie in /usb/auto/raport-20261211-1308.txt.
+
+**Pasi, viteza, pierderi:** aceste cifre nu apar in randurile noi din jurnal, deci nu se vede cat a avansat testul.
+
+**Placa video:** e incarcata 100%, iar memoria ei 74%. Temperatura e de 67 °C, nucleul merge la 1920 MHz si memoria la 9501 MHz, pe treapta maxima de performanta.
+
+**Consum:** placa trage 279 W din limita de 290 W (96%). Apare un motiv de incetinire cu codul 0x4. Nu e de la caldura; cel mai probabil e limita de putere, dar jurnalul nu o spune direct.
+
+**Memoria calculatorului:** sunt folositi aproximativ 5,6 GiB, iar liberi raman aproximativ 122 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Toate citirile de la placa au reusit, fara sectiuni blocate.
+
+2026-12-11 13:41 tura 16
+**Ce ruleaza:** testul automat pe placa video (1 din 1), cu date reale, planificat la 100.000 de pasi, lot 6, cu salvare la fiecare 10.000 de pasi. Calculatorul e pornit de aproximativ 32 de minute.
+
+**Placa video:** 62,9 °C. Nucleul e incarcat 99% la 1935 MHz, memoria 74% la 9501 MHz, in starea de performanta maxima (P0).
+
+**Putere:** placa consuma 278,6 W din limita de 290 W. Are o incetinire cu codul 0x4, care nu e termica; cel mai probabil vine de la apropierea de limita de putere.
+
+**Memoria calculatorului:** sunt folositi aproximativ 5,6 GiB si sunt liberi aproximativ 122 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori si nici avertismente. Randurile noi nu contin pasul curent, viteza sau pierderea, asa ca nu se vede cat a avansat testul. Nu sunt lucrari puse la coada.
+
