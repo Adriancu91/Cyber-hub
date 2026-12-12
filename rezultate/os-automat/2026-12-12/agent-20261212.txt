@@ -135,3 +135,33 @@
 
 **Altele:** reteaua e conectata la 100 Mb/s. Nu e nicio lucrare in coada si nu apar erori in jurnal.
 
+2026-12-12 19:50 tura 36
+**Ce ruleaza:** lista automata e la pasul 2 din 2. Ruleaza testul placii video pe date reale, cu 400.000 de pasi in total, loturi de 6 si un punct de salvare la fiecare 20.000. Calculatorul e pornit de aproximativ 1 ora si 14 minute.
+
+**Progres:** randurile noi nu arata la ce pas a ajuns testul, ce viteza are sau ce pierderi are.
+
+**Placa video:** e incarcata 100% (memoria ei 76%) si sta la 66 °C. Ceasurile sunt 1920 MHz la nucleu si 9501 MHz la memorie. Consuma aproximativ 279 W din limita de 290 W.
+
+**Calculatorul:** foloseste aproximativ 5,7 GB de memorie, iar aproximativ 122 GB sunt libere. Reteaua merge normal.
+
+**Abateri:** nu sunt erori sau avertismente. Placa raporteaza un motiv de incetinire cu codul 0x4, dar nu e din cauza temperaturii. Testul nu s-a terminat inca.
+
+2026-12-12 20:01 tura 41
+**Ce ruleaza:** lista automata, pasul 2 din 2: testul placii video pe date reale, cu 400.000 de pasi tinta (lot 6, punct de control la fiecare 20.000). Jurnalul nu arata inca pasul curent, viteza sau pierderile.
+
+**Placa video:** lucreaza la maximum, cu nucleul incarcat 100% si memoria 72%. Are 66 °C, nucleul la 1935 MHz si memoria la 9501 MHz. Consuma ~280 W din limita de 290 W.
+
+**Incetinire:** placa semnaleaza un motiv de incetinire (cod 0x4), dar nu e termic.
+
+**Calculator:** pornit de ~1 h 24 min. Memoria folosita e ~5,7 GiB, iar libera ~122 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment in randurile noi.
+
+2026-12-12 20:11 tura 46
+**Acum ruleaza:** lista automata, partea 2 din 2: testul pe placa video (`test-placa`) cu date reale, planificat pentru 400.000 de pasi. Calculatorul e pornit de aproximativ 1 ora si 35 de minute.
+**Pasi, viteza, pierderi:** randurile noi nu contin aceste cifre, deci nu se vede cat a avansat testul.
+**Placa video:** e incarcata 100%, iar memoria ei 74%. Merge la viteza maxima (P0), cu nucleul la 1920 MHz si memoria la 9501 MHz.
+**Temperatura si consum:** placa are aproximativ 66 °C si consuma cam 279 W, aproape de limita de 290 W. Placa raporteaza ca e incetinita, dar nu din cauza caldurii.
+**Memoria calculatorului:** sunt folosiți aproximativ 5,7 GiB si raman liberi aproximativ 122 GiB. Reteaua e conectata (100 Mb/s).
+**Abateri:** nu apare nicio eroare sau avertisment.
+
