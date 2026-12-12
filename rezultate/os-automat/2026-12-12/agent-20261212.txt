@@ -196,3 +196,36 @@
 
 **Abateri:** nu apar erori sau avertismente. Nicio lucrare nu e programata in `/usb/lucrari`.
 
+2026-12-12 20:55 tura 66
+**Ce ruleaza:** lista automata, pasul 2 din 2: testul placii video pe date reale (400.000 de pasi, lot 6). Calculatorul e pornit de aproximativ 2 ore si 16 minute.
+
+**Placa video:** e incarcata 100%, iar memoria ei 74%. Temperatura e de 66 °C. Consuma 279 W din limita de 290 W.
+
+**Ceasuri:** nucleul merge la 1920 MHz, memoria la 9501 MHz.
+
+**Lipsesc din jurnal:** pasii facuti, viteza si pierderile. Nu le pot raporta.
+
+**Memoria calculatorului:** 5,7 GiB folosita, aproximativ 122 GiB libera.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu din cauza temperaturii. Probabil e legat de limita de putere.
+
+2026-12-12 21:06 tura 71
+**Acum ruleaza** pasul 2 din 2 al listei automate: testul pe placa video cu date reale (400.000 de pasi, lot 6). Randurile noi nu arata pasul atins, viteza sau pierderile, asa ca nu se vede cat a avansat.
+
+**Placa video:** lucreaza la maximum (P0, nucleu 100% ocupat, memoria placii 76%). Are **66 °C**, consuma **~280 W** din limita de 290 W, cu ceasuri de 1920 MHz (nucleu) si 9501 MHz (memorie).
+
+**Incetinire:** placa raporteaza un motiv de incetinire (cod 0x4), dar nu e de la temperatura.
+
+**Calculatorul** e pornit de aproximativ 2 ore si 27 de minute. Foloseste ~5,7 GB de memorie si are libera ~122 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Nu exista nicio lucrare in coada.
+
+2026-12-12 21:16 tura 76
+**Ce ruleaza:** testul automat pe placa video, al doilea din doi (400.000 de pasi, lot 6, salvare la fiecare 20.000). Raportul e in /usb/auto/raport-20261212-1833.txt. Calculatorul e pornit de aproximativ 2 h 37 min. Nu sunt alte lucrari in coada.
+
+**Placa video:** lucreaza la 100%, memoria ei e ocupata 71%. Temperatura e de circa 66 °C. Consuma aproximativ 278 W, aproape de limita de 290 W. Ceasul nucleului e 1905 MHz, al memoriei 9501 MHz. Placa incetineste putin, dar nu din cauza caldurii.
+
+**Memoria calculatorului:** sunt libere circa 122 GiB, iar programele folosesc doar 5,7 GiB. Reteaua e conectata (100 Mb/s).
+
+**Abateri:** nu apar erori sau avertismente. Jurnalul nu arata inca pasii facuti, viteza sau pierderile testului.
+
