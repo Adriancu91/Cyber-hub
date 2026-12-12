@@ -1,1 +1,1 @@
-ocupat · început 2026-12-12 04:40 · sarcina: P6-435 c (ferestrele din ferestre.bin; răspunsul Kronos W2 = aceleași date, jurnal Kronos 11 dec 17:15) · estimat gata: 06:40
+liber · terminat 2026-12-12 05:52 · următorul pas: CI 673 (reluat) verde → GATA DE TEST os-673; CI 675 (P6-435 c); apoi P6-435: oprirea la buget + punctele de control cu adunarea
