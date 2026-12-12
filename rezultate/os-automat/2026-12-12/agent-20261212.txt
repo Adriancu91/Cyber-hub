@@ -266,3 +266,34 @@
 
 **Abateri:** nicio eroare si niciun avertisment. Reteaua e conectata la 100 Mb/s. Nu e nicio lucrare in coada.
 
+2026-12-12 22:00 tura 96
+**Ce ruleaza:** lista automata, la ultimul test (2 din 2): test pe placa video cu date reale, 400.000 de pasi, cu salvare la fiecare 20.000. Calculatorul e pornit de aproximativ 3 ore si 19 minute.
+
+**Pasi, viteza, pierderi:** nu apar in randurile noi, deci nu stiu cat a avansat testul.
+
+**Placa video:** 66 °C, lucreaza la 100% (memoria ei la 76%), ceas 1920 MHz, memorie 9501 MHz, in starea de performanta maxima.
+
+**Putere:** consuma aproximativ 279 W din limita de 290 W. Placa raporteaza un motiv de incetinire (cod 0x4) care nu e de la temperatura. Cel mai probabil e de la limita de putere.
+
+**Memoria calculatorului:** sunt folositi aproximativ 6 GiB, iar liberi raman aproximativ 122 GiB.
+
+**Abateri:** nicio eroare si niciun avertisment. Nu exista alte lucrari in asteptare.
+
+2026-12-12 22:11 tura 101
+**Ce ruleaza:** lista automata e la testul 2 din 2 (`test-placa` pe date reale, 400.000 de pasi, salvare la fiecare 20.000). Nu exista alte lucrari. Calculatorul e pornit de aproximativ 3 ore si 30 de minute.
+
+**Placa video:** lucreaza la 100% pe nucleu si 76% pe memorie, in modul de viteza maxima. Temperatura e de circa 66°C. Ceasul nucleului e 1920 MHz, iar al memoriei 9501 MHz. Consuma circa 279 W, aproape de limita de 290 W.
+
+**Memoria calculatorului:** circa 6 GB folosite, circa 122 GB libere. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nu apar erori si nici avertismente. Placa e franata usor, dar nu din cauza caldurii. Toate citirile de la placa au reusit. Randurile noi nu contin pasul curent, viteza sau pierderile testului, deci nu se vede cat a avansat.
+
+2026-12-12 22:21 tura 106
+**Ce ruleaza:** lista automata, pasul 2 din 2, testul pe placa video cu date reale: 400.000 de pasi, lot 6, salvare la fiecare 20.000 de pasi.
+
+**Cifre:** jurnalul nu arata inca pasul curent, viteza, pierderea sau temperatura. Se vad doar comenzile repetate catre placa video, la cateva sutimi de secunda, deci placa primeste lucru.
+
+**Sistem:** pornit de aproximativ 3 ore si 40 de minute. Memoria e ocupata cam 6 GiB, iar libere sunt circa 124.587 MiB (aproximativ 122 GiB). Reteaua functioneaza la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Testul nu s-a terminat inca.
+
