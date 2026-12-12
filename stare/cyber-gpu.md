@@ -2,7 +2,7 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-gpu/stare-cyber-gpu.md` (
 
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 2026-12-12 03:40 (ora României) · **de:** sesiunea Cyber-GPU 450 (cloud, fără placă) — verdictul C-197 după 3A bis
+**Actualizat:** 2026-12-12 10:45 (ora României) · **de:** sesiunea Cyber-GPU 451 (cloud, fără placă) — rândul C-197 din P6-442
 
 ## Acum
 - **Lanțul implicit** (pe placă, MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Cifra martor** os-630 (lot 6, date
@@ -11,11 +11,15 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-gpu/stare-cyber-gpu.md` (
   pași, 70,75 ms (+0,07 % față de 3A), 67 °C, **nicio gardă → P3 DA, regula nedeclanșată: regula C-197 rămâne pentru treapta 4.**
   P1 (a revenit 0x20?) și P2 (pasul în întinderile 0x20) **nedecise**: rândul de rezumat C-197 al raportului nu e în hub; în
   cele 5 citiri ale agentului apare doar 0x04 (plafonul de putere). Citirea mecanică: `c197_verdict`, T462 (CALCUL).
+- **Primul rând de rezumat C-197 în hub** (P6-442, `cand-668b`; sesiunea 451, `docs/C-197_P6-442_REZUMAT.md`, `2c84b48`):
+  1 întindere 0x20 de **144 ms**, ceasul minim **992 ‰**, 34..66 °C, fără oprire → P1 DA, P3 DA; P2 nedecis: rândul pe
+  întindere se pierde în OS la rulările lungi (tamponul pașilor neafișați) → propunere OS, nu pentru noaptea de azi.
 - Predicția pentru treapta 4 (noaptea, scrisă înainte): nicio gardă în 8 h 70 %; cea mai lungă întindere 0x20 sub 60 s 70 %;
   pasul median în ±1 % față de 70,75 ms 75 %. Regula: ca la 3A bis (> +5 % într-o întindere sau o gardă → oprirea imediată).
 
 ## Predări deschise
-- Niciuna. `Watch::observe_c197` (P6-438 / P6-441) e legată în OS și a trecut 3A bis; verdictul de mai sus.
+- Niciuna. `Watch::observe_c197` e legată în OS (3A bis, P6-442). Propunere (nu predare): păstrarea rândului pe întindere,
+  `integration/cyber-universe/C-197_rand_intindere.md` — o trece centrul în `COMENZI.md` dacă vrea P2 la nopțile următoare.
 
 ## Închise — nu se reiau
 | Ce | Cifra de pe placă |
