@@ -21,3 +21,12 @@
 - Trimiterea rapoartelor pe GitHub (gh-trimite) a esuat, cu codul 1.
 - Un proces (firul 5) a fost oprit fortat, cu codul -9.
 
+2026-12-12 07:14 tura 1
+**Acum ruleaza:** pasul 2 din 2 al listei automate, un test pe placa video cu date reale: 20000 de pasi, lot 6, salvare la fiecare 5000 de pasi. Calculatorul a pornit acum 4 secunde, iar testul abia incepe.
+
+**Cifre:** inca nu exista pasi facuti, viteza, pierderi sau temperatura. Memoria este aproape toata libera (circa 130700 MiB), sistemul foloseste doar circa 48 MiB.
+
+**Retea si discuri:** reteaua merge (100 Mb/s, adresa primita). Discurile si stick-ul USB sunt montate normal. Cititorul de carduri este gol, ceea ce nu e o problema.
+
+**De urmarit:** placa de retea a raportat la pornire ca un semnal de initializare (LAN_INIT_DONE) nu a venit, dar legatura functioneaza. Ultimul rand din jurnal este taiat, deci nu se vede lista completa a testelor pornite. Nu apar erori.
+
