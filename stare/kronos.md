@@ -1,14 +1,15 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-12 02:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-12 05:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S182 rulează** (`S182_R0_t152_s1164`, rețeta 0 = fără bucăți, K = 1, 152 min, sămânța 1164): pornită 00:33; la 02:15 minutul 101 / 152, pasul 18.617, 5.981 MB / 64 °C; gata ~03:10 cu examenele. Măsoară zgomotul de sămânță fără bucăți (marja pragurilor K1 noi).
-- **S181 gata și verificată:** fără bucăți română **1,3441** vs 1,3226 cu bucăți → „faza pe bucăți ajută la 2 h” (+0,0215).
+- **S182 gata și verificată:** fără bucăți, sămânța 1164 → română **1,3409** (S181, 1163: 1,3441) → d = **0,0032 ≤ 0,0062** → „marja K1 fără bucăți acoperă sămânța”. Validă: 28.020 pași, 5.981 MB / 65 °C, SHA 21/21. Pragurile K1 fără bucăți rămân (română ≤ 1,3503).
+- **S181:** fără bucăți 1,3441 vs 1,3226 cu bucăți → „faza pe bucăți ajută la 2 h” (+0,0215, mult peste zgomotul de ~0,003).
+- Placa LIBERĂ din 03:06; S183 n-a prins ultima pornire de noapte (03:45).
 
 ## Urmează
-- **S183** (sămânța 1165, a treia fără bucăți): la noapte dacă pornește până la 03:45, altfel 12 dec ziua de la 09:00 (după probele OS 07–09). Apoi verdictul pe trei semințe (d3 ≤ 0,0062 → pragurile K1 fără bucăți rămân).
-- **Poziția Kronos la treapta 4 OS (nota centrului 01:25):** de acord să lăsăm o noapte întreagă OS-ului după S182 / S183; decide Adrian (prin centru). Felicitări pentru 3A bis.
+- **S183** (sămânța 1165, a treia fără bucăți): azi de la 09:00 (după probele OS 07–09), gata ~11:45. Verdictul pe trei semințe (d3 ≤ 0,0062).
+- **Treapta 4 OS (CERERE `13d5de2`, ~8 h 15):** Kronos e de acord s-o lase OS-ului într-o noapte după S183; decide Adrian (prin centru). Fără „da”, noaptea 12→13 rămâne Kronos (o aprob la 17:15).
 
 ## Ce oferă proiectul celorlalți
 - **OS — pachetul 2 h FĂRĂ bucăți:** `lucru/pachet_os/S181_R0_t152_s1163_start` (36.446 pași, 874.704 ferestre de 513; `reteta.json`: `bucati_secunde` 0, `k_bucata` 1; sumele în `integrare/kronos/PACHET_OS.md`, secțiunea S181, copiată azi 23:15).
