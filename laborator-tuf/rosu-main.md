@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-12 07:15 · `218794b` · picat:  copii  
+- `copii`:
+  - - lipseste textul: 'test: copii: 8 copii -> 7, cea mai veche in cos OK'
+  - - lipseste textul: 'copii: fereastra deschisa (7 copii)'
+  - - lipseste textul: 'COPII: captura'
+  - - lipseste textul: 'test: copii: fereastra cu lista OK'
+
 ## 2026-12-11 19:29 · `2038f7a` · picat:  inregistrare  
 - `inregistrare`:
   - - lipseste textul: 'test: inregistrare:'
