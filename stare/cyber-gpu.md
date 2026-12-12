@@ -2,18 +2,16 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-gpu/stare-cyber-gpu.md` (
 
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 2026-12-12 10:45 (ora României) · **de:** sesiunea Cyber-GPU 451 (cloud, fără placă) — rândul C-197 din P6-442
+**Actualizat:** 2026-12-12 09:35 (ora României) · **de:** sesiunea Cyber-GPU 451 (cloud, fără placă) — rândul C-197 din P6-442
 
 ## Acum
 - **Lanțul implicit** (pe placă, MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Cifra martor** os-630 (lot 6, date
   reale): **70,334 ms pe pas = 43 675 simb/s**; os-647 l-a repetat: 70,369 ms (43 655). Recordul oficial: doar `placa/record.json`.
 - **Verdictul C-197 după treapta 3A bis** (sesiunea 450, `docs/C-197_3A_BIS_VERDICT.md`, `31122ff`): 100 000 / 100 000 de
   pași, 70,75 ms (+0,07 % față de 3A), 67 °C, **nicio gardă → P3 DA, regula nedeclanșată: regula C-197 rămâne pentru treapta 4.**
-  P1 (a revenit 0x20?) și P2 (pasul în întinderile 0x20) **nedecise**: rândul de rezumat C-197 al raportului nu e în hub; în
-  cele 5 citiri ale agentului apare doar 0x04 (plafonul de putere). Citirea mecanică: `c197_verdict`, T462 (CALCUL).
-- **Primul rând de rezumat C-197 în hub** (P6-442, `cand-668b`; sesiunea 451, `docs/C-197_P6-442_REZUMAT.md`, `2c84b48`):
-  1 întindere 0x20 de **144 ms**, ceasul minim **992 ‰**, 34..66 °C, fără oprire → P1 DA, P3 DA; P2 nedecis: rândul pe
-  întindere se pierde în OS la rulările lungi (tamponul pașilor neafișați) → propunere OS, nu pentru noaptea de azi.
+  P1 / P2 **nedecise** (rândul de rezumat al 3A bis nu e în hub). Citirea mecanică: `c197_verdict`, T462 / T463 (CALCUL).
+- **Rezumatul C-197 din P6-442** (sesiunea 451, `docs/C-197_P6-442_REZUMAT.md`, `2c84b48`): 1 întindere 0x20 de **144 ms**,
+  ceasul **992 ‰**, fără oprire → P1, P3 DA; P2 nedecis: rândul pe întindere se pierde în OS (propunerea de mai jos).
 - Predicția pentru treapta 4 (noaptea, scrisă înainte): nicio gardă în 8 h 70 %; cea mai lungă întindere 0x20 sub 60 s 70 %;
   pasul median în ±1 % față de 70,75 ms 75 %. Regula: ca la 3A bis (> +5 % într-o întindere sau o gardă → oprirea imediată).
 
@@ -34,9 +32,9 @@ Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`,
 ## Ce aștept
 - **De la centru:** din `D:\auto\raport-20261211-2258.txt`, rândul `kw ceas termic rezumat: … citiri, temperatura …` și
   rândurile `kw 0x20 notat (C-197) la …`, copiate neschimbate în `rezultate/os-automat/2026-12-12/` → închid P1 / P2.
-  Tot de la centru: tag-ul pe `89632df`. Opțional, Adrian: temperatura memoriei sub Windows (HWiNFO, „Memory Junction”).
+  Tot de la centru: tag-ul pe `89632df`. Opțional, Adrian: „Memory Junction” sub Windows (HWiNFO).
 - **De la Adrian / centru:** ce se face cu F7 (închis, sau plan nou cu regulă nouă scrisă înainte) — eu nu schimb regula.
 - **De la OS:** C-191 nr. 7 / C-197 pentru nr. 4 (antrenarea în OS: G1 / G2 / A0); treapta 4 (noaptea) pentru predicția de sus.
 
 ## Blocaje / nevoie de Adrian
-- Niciuna nouă. De știut: F7 rămâne oprit (os-647); tag-ul nou (`89632df`) nu-l pot urca din cloud.
+- Niciuna nouă. F7 rămâne oprit (os-647); tag-ul nou (`89632df`) nu-l pot urca din cloud.
