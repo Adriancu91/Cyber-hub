@@ -2,23 +2,20 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-gpu/stare-cyber-gpu.md` (
 
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 2026-12-11 18:45 (ora României) · **de:** sesiunea Cyber-GPU 449 (cloud, fără placă) — C-197 nota 15:30 (0x20)
+**Actualizat:** 2026-12-12 03:40 (ora României) · **de:** sesiunea Cyber-GPU 450 (cloud, fără placă) — verdictul C-197 după 3A bis
 
 ## Acum
 - **Lanțul implicit** (pe placă, MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Cifra martor** os-630 (lot 6, date
   reale): **70,334 ms pe pas = 43 675 simb/s**; os-647 l-a repetat: 70,369 ms (43 655). Recordul oficial: doar `placa/record.json`.
-- **C-197 nota 15:30 — 0x20 la 60 °C (sesiunea 449, `docs/C-197_0X20.md`, `e967e32`): NU e dovedit fals.** NVIDIA (NVML):
-  0x20 = firmware-ul coboară ceasurile ca nucleul **și memoria** să stea sub maxim; RTX 3070 Ti are GDDR6X, iar temperatura
-  memoriei **nu e în tablou** (RUSD are doar GPU și HBM). 60 °C pe nucleu nu exclude memoria fierbinte. 0x20 nu e frâna de
-  urgență (aceea e 0x08 / 0x40); pașii au rămas ~70,7 ms. Propunere (regulă de siguranță = „da”-ul lui Adrian): 0x20 notat,
-  oprire doar la 0x20 ținut 5 min la rând, ceasul nucleului sub 50 %, sau fără temperatură; 0x08 / 0x40 / 0x80 și 85 °C ca acum.
-  Cod gata, oprit implicit: `Watch::observe_c197`, T461 (SIMULARE). NETESTAT pe placă.
+- **Verdictul C-197 după treapta 3A bis** (sesiunea 450, `docs/C-197_3A_BIS_VERDICT.md`, `31122ff`): 100 000 / 100 000 de
+  pași, 70,75 ms (+0,07 % față de 3A), 67 °C, **nicio gardă → P3 DA, regula nedeclanșată: regula C-197 rămâne pentru treapta 4.**
+  P1 (a revenit 0x20?) și P2 (pasul în întinderile 0x20) **nedecise**: rândul de rezumat C-197 al raportului nu e în hub; în
+  cele 5 citiri ale agentului apare doar 0x04 (plafonul de putere). Citirea mecanică: `c197_verdict`, T462 (CALCUL).
+- Predicția pentru treapta 4 (noaptea, scrisă înainte): nicio gardă în 8 h 70 %; cea mai lungă întindere 0x20 sub 60 s 70 %;
+  pasul median în ±1 % față de 70,75 ms 75 %. Regula: ca la 3A bis (> +5 % într-o întindere sau o gardă → oprirea imediată).
 
 ## Predări deschise
-- **PREDARE → cyber-universe:** `Watch::observe_c197` (C-197 nota 15:30, P6-438) — nota `integration/cyber-universe/C-197_0x20_nota.md`,
-  `e967e32`. Nou pentru placă: nimic trimis la placă, doar ce face OS-ul cu bitul 0x20. Se leagă doar cu „da”-ul lui Adrian.
-  Predicția (3A bis, 2 h): 0x20 revine 65 %; pasul în ±2 % în întinderile 0x20: 70 %; nicio gardă: 75 %. Regula: pasul > +5 %
-  într-o întindere 0x20 sau o gardă → înapoi la oprirea imediată.
+- Niciuna. `Watch::observe_c197` (P6-438 / P6-441) e legată în OS și a trecut 3A bis; verdictul de mai sus.
 
 ## Închise — nu se reiau
 | Ce | Cifra de pe placă |
@@ -31,10 +28,11 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-gpu/stare-cyber-gpu.md` (
 Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`, `--proba-gol-lansari`, Adam bf16, reglorul, GA106. P7: nefăcut (recomandarea mea).
 
 ## Ce aștept
-- **De la Adrian:** „da” sau „nu” pentru regula nouă la 0x20 (notat în loc de oprire, cu cele 3 garduri). Opțional: temperatura
-  memoriei sub Windows (HWiNFO, „Memory Junction”) la aceeași sarcină — ar lămuri dacă 0x20 e căldura memoriei.
+- **De la centru:** din `D:\auto\raport-20261211-2258.txt`, rândul `kw ceas termic rezumat: … citiri, temperatura …` și
+  rândurile `kw 0x20 notat (C-197) la …`, copiate neschimbate în `rezultate/os-automat/2026-12-12/` → închid P1 / P2.
+  Tot de la centru: tag-ul pe `89632df`. Opțional, Adrian: temperatura memoriei sub Windows (HWiNFO, „Memory Junction”).
 - **De la Adrian / centru:** ce se face cu F7 (închis, sau plan nou cu regulă nouă scrisă înainte) — eu nu schimb regula.
-- **De la OS:** C-191 nr. 7 / C-197 pentru nr. 4 (antrenarea în OS: G1 / G2 / A0). **De la centru:** tag-ul pe `89632df`.
+- **De la OS:** C-191 nr. 7 / C-197 pentru nr. 4 (antrenarea în OS: G1 / G2 / A0); treapta 4 (noaptea) pentru predicția de sus.
 
 ## Blocaje / nevoie de Adrian
-- Decizia la 0x20 (mai sus). De știut: F7 rămâne oprit (os-647, sesiunea 448); tag-ul nou (`89632df`) nu-l pot urca din cloud.
+- Niciuna nouă. De știut: F7 rămâne oprit (os-647); tag-ul nou (`89632df`) nu-l pot urca din cloud.
