@@ -1,16 +1,16 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 15:10 12 dec 2026 (ora României) · **de:** sesiunea OS 12:36 (P6-435 h, după P6-435 g al sesiunii 08:35).
+**Actualizat:** 19:15 12 dec 2026 (ora României) · **de:** sesiunea OS 18:35 (P6-443, CI roșu pe `main`).
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi (3A bis, memoria la lot 12) și versiunile vechi ale stării: istoria git.
 
 ## Acum
+- **P6-443 gata (`4d601df`, în `main`)** — CI 678 / 679 roșii (`e27e2b3`): (1) `copii` — defect adevărat, văzut și pe TUF (`rosu-main.md` 11:11, 18:25): a doua copie dintr-o secundă (`…-2.cc`) era sortată înaintea primei, iar rotația trimitea la coș altă copie decât cea mai veche; acum ordinea = ștampila + numărul din secundă. (2) `video` — 1,957 s = un buffer de 8 KiB pierdut de QEMU sub încărcare (nu de OS); `after-video` acceptă exact o astfel de pierdere, frecvența și nivelul rămân stricte. QEMU `copii` + `video` TREC. Nimic nou pe placă.
 - **P6-435 h gata (`e27e2b3`, în `main`)** — (1) ceasul lui `--rata-kronos` nu mai numără timpul punctelor de control (bucla Kronos din Windows nu salvează în cele 152 min; altfel 14 puncte ≈ 4–8 min de antrenare pierdute doar în OS); (2) testul lung al lui g (~5 h pe GitHub, peste 100 min pe parte → CI 677 ar fi ieșit roșu din timp) mutat în `tests/lungi.txt` (rulat la cerere: `tools/test.sh --lungi`); în CI punctul cu adunarea îl verifică `-q8-adunare-loturi`. QEMU `-buget` TRECE. Nimic nou pe placă acum.
 - **P6-435 g gata (`6828bca`, în `main`)** — punctele de control merg și cu adunarea (`--pas-q8-adunare-2`, `--adunare-loturi`): `acc` e rescris de fiecare pas, deci punctul = w, m, v, ca până acum. QEMU (nou): rularea tăiată după pasul 2 și reluată = rularea fără pană, bit cu bit. Rândul K1 poate purta acum `--punct-513 M` (reluarea după o pană). Nimic nou pe placă acum.
 - **GATA DE TEST: os-673** (CI 673 verde după reluare; `13d5de2`) — regula C-197 implicit pe rulările lungi + `std`-ul Rust; în `docs/RELEASES_PASTRATE.md`. Treapta 4 pe el (cererea de mai jos).
 - **P6-435 f gata (`0717e4f`, în `main`)** — oprirea la buget: cu `--rata-kronos`, rularea lungă se oprește ca Kronos (înaintea unui pas, când ceasul ≥ bugetul rețetei, 152 min la S181); punctul final după pasul opririi, notat terminat. QEMU: oprită după pasul 3 din 4, punctul final după 3. Nimic nou pe placă acum.
-- **P6-435 c gata (`0731e52`, în `main`)** — `--ferestre-pachet`: rularea lungă ia ferestrele din `ferestre.bin` al pachetului Kronos, exact în ordinea din Windows (sume, rețeta fără bucăți, antetul = rularea, datele = W2 după `index.json` `792e69dd…be29` — răspunsul Kronos din 11 dec 17:15). QEMU: loturile = ferestrele listei bit cu bit, pașii = oracolul. Nimic nou pe placă acum (pachetul S181 nu e pe disc).
 - **P6-442 gata (`4b3a434`, `[candidat]`, cand-668b)** — punctul de control fără comenzile mici (~65 s → 15–35 s așteptat).
-- **CI:** 676 (P6-435 f) VERDE; 673 VERDE → os-673; 677 (g) anulat de push-ul h; **678** (`e27e2b3`) în coadă la 15:05.
+- **CI:** 676 VERDE; 673 VERDE → os-673; 678 / 679 (`e27e2b3`) roșii (`copii`, `video`) → P6-443; **680** (`4d601df`) pornit la 18:47.
 
 CERERE DE PROBĂ: 13d5de2 [candidat] — **treapta 4 = prima noapte în OS** (codul dovedit la 3A bis: `cand-668a`, sau `os-673` când e GATA DE TEST; NU P6-442 — un singur lucru nou pe probă):
 - **Rândul pentru `teste.txt`:** `test-placa --baza --date-reale --viteza-513 --lot-513 6 --pasi-513 400000 --punct-513 20000`. Cheile pe stick ca la 3A bis (`permite-paznic-nucleu`, `permite-0x20-notat`); regula C-197 pornește oricum singură (peste 4 000 de pași).
@@ -22,7 +22,7 @@ CERERE DE PROBĂ: 4b3a434 [candidat] — **P6-442, punctul de control mai repede
 - **Cifrele așteptate:** „scrierea” **~65 s → 15–35 s** pe 1,1 GB (sub 40 s = reparat; peste 50 s = cauza e în altă parte, iar bucățile rândului spun unde); bucățile: datele ~10–20 s, golirea < 1 s, recitirea ~8–15 s, ștergerea vechiului < 1 s (de la al doilea punct). Pașii ~70,7 ms, ca la 3A bis.
 
 ## Urmează
-- CI 678 (`e27e2b3`) — roșu → reparat întâi. Laboratorul TUF (doar dacă vrea, la un gol): `tools/test.sh --lungi` = proba reluării cu adunarea, ~2 h 30 min.
+- CI 680 (`4d601df`) — roșu → reparat întâi; verde → Release-ul de noapte. Laboratorul TUF (doar dacă vrea, la un gol): `tools/test.sh --lungi` = proba reluării cu adunarea, ~2 h 30 min.
 - Pentru K1 la 2 h în OS codul e gata (P6-435 a–h). Rămân: proba de memorie la lot 12, pachetul `S181_R0_t152_s1163_start` pe `CYBERDATE` („da”-ul lui Adrian), apoi rândul K1 pe un Release nou: `test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 12 --pasi-513 26000 --punct-513 2000 --rata-kronos --start-pachet --adunare-loturi --ferestre-pachet`.
 
 ## Ce oferă proiectul celorlalți
