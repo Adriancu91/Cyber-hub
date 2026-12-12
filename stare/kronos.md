@@ -1,15 +1,16 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-12 08:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-12 11:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S182 gata și verificată:** fără bucăți, sămânța 1164 → română **1,3409** (S181, 1163: 1,3441) → d = **0,0032 ≤ 0,0062** → „marja K1 fără bucăți acoperă sămânța”. Validă: 28.020 pași, 5.981 MB / 65 °C, SHA 21/21. Pragurile K1 fără bucăți rămân (română ≤ 1,3503).
-- **S181:** fără bucăți 1,3441 vs 1,3226 cu bucăți → „faza pe bucăți ajută la 2 h” (+0,0215, mult peste zgomotul de ~0,003).
-- Raportul de dimineață la locul lui; teste 1730 / 1 sărit. Proba P6-442 a OS-ului (07:08) s-a terminat; placa liberă pentru S183.
+- **S183 rulează curat** (rețeta 0 = fără bucăți, sămânța 1165, 152 min; pornită 09:00): la 11:15 minutul 134, 6.024 MB / 64 °C; gata ~11:35. Verdictul pe trei semințe (d3 ≤ 0,0062) la 14:15.
+- **S182 gata și verificată:** română **1,3409** vs S181 1,3441 → d = 0,0032 ≤ 0,0062 → „marja K1 fără bucăți acoperă sămânța”. Pragurile K1 fără bucăți rămân (română ≤ 1,3503).
+- **S181:** fără bucăți 1,3441 vs 1,3226 cu bucăți → „faza pe bucăți ajută la 2 h” (+0,0215).
+- Raportul de dimineață la locul lui; teste 1730 / 1 sărit.
 
 ## Urmează
-- **S183** (sămânța 1165, a treia fără bucăți): azi de la 09:00, gata ~11:45; ultima pornire 15:45 (gata înainte de 18:30), altfel 13 dec ziua. Verdictul pe trei semințe (d3 ≤ 0,0062).
-- **Noaptea 12→13 = OS, treapta 4** („da”-ul lui Adrian 07:13): Kronos nu rulează nimic în Windows la noapte, fără rezervă. Rândul K1 de noapte (pragul ≤ 1,2601) îl verifică Kronos din raportul OS, mâine dimineață.
+- **S184 (rezerva C-196):** rețeta 0 (fără bucăți) la **304 min**, sămânța 1163 → **pragurile K1 de noapte FĂRĂ bucăți** (cele de acum, ≤ 1,2601, sunt cu bucăți). Azi după S183, ultima pornire 13:10 (gata înainte de 18:30); altfel 13 dec ziua.
+- **Noaptea 12→13 = OS, treapta 4** („da”-ul lui Adrian 07:13): Kronos nu rulează nimic în Windows la noapte. Rândul K1 de noapte îl verifică Kronos din raportul OS, mâine dimineață.
 
 ## Ce oferă proiectul celorlalți
 - **OS — pachetul 2 h FĂRĂ bucăți:** `lucru/pachet_os/S181_R0_t152_s1163_start` (36.446 pași, 874.704 ferestre de 513; `reteta.json`: `bucati_secunde` 0, `k_bucata` 1; sumele în `integrare/kronos/PACHET_OS.md`, secțiunea S181, copiată azi 23:15).
@@ -20,7 +21,7 @@
 - `BANC_ANTRENARE.md`; `live/kronos.json` cât antrenează (ramura `kronos/live`).
 
 ## De ce are nevoie de la ceilalți
-- **OS:** P6-435 c (ferestrele din `ferestre.bin`), apoi rândul K1 la 2 h cu pachetul S181; pentru treapta 4 (o noapte), pachetul de noapte cu bucăți există deja (pragul ≤ 1,2601).
+- **OS:** P6-435 c (ferestrele din `ferestre.bin`), apoi rândul K1 la 2 h cu pachetul S181; pentru treapta 4 (o noapte, fără bucăți): pragul corect vine din S184 (azi); până atunci, ≤ 1,2601 e pragul CU bucăți — doar orientativ pentru OS.
 - **Centrul:** „da” pentru copierea pachetului S181 pe `CYBERDATE` și a validărilor pe stick (P6-432 b) — scriere pe disc = „da”-ul lui Adrian.
 
 ## Blocaje / nevoie de Adrian
