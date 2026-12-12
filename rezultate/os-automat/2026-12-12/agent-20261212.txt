@@ -30,3 +30,42 @@
 
 **De urmarit:** placa de retea a raportat la pornire ca un semnal de initializare (LAN_INIT_DONE) nu a venit, dar legatura functioneaza. Ultimul rand din jurnal este taiat, deci nu se vede lista completa a testelor pornite. Nu apar erori.
 
+2026-12-12 07:25 tura 6
+**Ce ruleaza:** lista automata, pasul 2 din 2: testul placii video pe date reale (20.000 de pasi, salvare la fiecare 5.000). Calculatorul e pornit de aproximativ 11 minute.
+
+**Placa video:** lucreaza la 100%, memoria ei e folosita 76%. Are 66,5 °C, consuma aproximativ 279 W din limita de 290 W. Ceasul nucleului e 1920 MHz, al memoriei 9501 MHz.
+
+**Abateri:** nu sunt erori. Placa e franata usor de limita de putere, nu de caldura (cod 0x4). Soneria canalului de lucru e scrisa fara verificare, dar jurnalul o noteaza ca normala.
+
+**Lipsesc din jurnal:** pasul curent, viteza si pierderea, deci nu stiu cat a avansat testul.
+
+**Memorie si retea:** sunt folositi aproximativ 1,2 GB, iar liberi sunt aproximativ 126 GB. Reteaua e conectata la 100 Mb/s, fara probleme.
+
+2026-12-12 07:36 tura 11
+**Ruleaza:** pasul 2 din 2 al testului automat de placa (date reale, 20000 de pasi, lot 6). Calculatorul e pornit de aproximativ 21 de minute.
+**Progres:** jurnalul nu arata inca pasi facuti, viteza sau pierderi, deci nu se vede cat a avansat testul.
+**Placa video:** lucreaza la maxim (nucleu 100%, memorie 77%, ceas 1935 MHz), la aproximativ 66 °C. Consuma cam 280 W din limita de 290 W.
+**Incetinire:** placa raporteaza o incetinire cu codul 0x4, care nu e din cauza temperaturii.
+**Memoria calculatorului:** sunt folositi aproximativ 4,5 GiB si sunt liberi aproximativ 123 GiB. Reteaua e conectata.
+**Abateri:** nu apar erori sau avertismente. Testul e inca in curs.
+
+2026-12-12 07:46 tura 16
+**Acum:** ruleaza automatizarea, pasul 2 din 2: testul placii video cu date reale (20.000 de pasi, punct de salvare la fiecare 5.000). Calculatorul e pornit de aproximativ 32 de minute.
+
+**Placa video:** toti cei 17 pasi de verificare au trecut, cu 445.588 de scrieri. Jurnalul a fost salvat si copiat pe stick, iar programul de trimitere pe GitHub a cerut cheia de acces.
+
+**Abatere:** sistemul a blocat 11 scrieri care ieseau din zona permisa, toate la pasul „i8e-golden”. Lantul a trecut totusi complet.
+
+**Memorie:** 4,3 GiB folositi, aproximativ 123 GiB liberi.
+
+**Lipsesc:** jurnalul nu arata inca pasi, viteza, pierderi sau temperatura, asa ca testul de 20.000 de pasi nu are progres raportat.
+
+2026-12-12 07:47 tura 1
+**Ce ruleaza:** lista automata e in lucru, la pasul 2 din 2 (test-placa cu date reale, 20000 de pasi). In jurnal nu apar inca pasi, viteza, pierderi sau temperatura.
+
+**Placa video:** toti cei 17 pasi de verificare au trecut (445588 scrieri). Adaptoarele au blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden.
+
+**Abateri:** trimiterea rapoartelor pe GitHub a esuat (cod 1). Un alt proces (firul 5) a fost oprit fortat (cod -9).
+
+**Memorie:** folositi aproximativ 4,3 GiB, liberi aproximativ 123 GiB. Calculatorul e pornit de circa 32 de minute, iar reteaua merge (100 Mb/s).
+
