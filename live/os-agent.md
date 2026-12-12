@@ -1,19 +1,15 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-12 22:08 (ceasul OS-ului) · tura 100 · fara abateri noi
+**Actualizat:** 2026-12-12 22:11 (ceasul OS-ului) · tura 101 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-12 22:00; urmatorul la abatere sau la ~10 min)
-**Ce ruleaza:** lista automata, la ultimul test (2 din 2): test pe placa video cu date reale, 400.000 de pasi, cu salvare la fiecare 20.000. Calculatorul e pornit de aproximativ 3 ore si 19 minute.
+## Rezumatul lui Claude (2026-12-12 22:11, acum)
+**Ce ruleaza:** lista automata e la testul 2 din 2 (`test-placa` pe date reale, 400.000 de pasi, salvare la fiecare 20.000). Nu exista alte lucrari. Calculatorul e pornit de aproximativ 3 ore si 30 de minute.
 
-**Pasi, viteza, pierderi:** nu apar in randurile noi, deci nu stiu cat a avansat testul.
+**Placa video:** lucreaza la 100% pe nucleu si 76% pe memorie, in modul de viteza maxima. Temperatura e de circa 66°C. Ceasul nucleului e 1920 MHz, iar al memoriei 9501 MHz. Consuma circa 279 W, aproape de limita de 290 W.
 
-**Placa video:** 66 °C, lucreaza la 100% (memoria ei la 76%), ceas 1920 MHz, memorie 9501 MHz, in starea de performanta maxima.
+**Memoria calculatorului:** circa 6 GB folosite, circa 122 GB libere. Reteaua merge la 100 Mb/s.
 
-**Putere:** consuma aproximativ 279 W din limita de 290 W. Placa raporteaza un motiv de incetinire (cod 0x4) care nu e de la temperatura. Cel mai probabil e de la limita de putere.
-
-**Memoria calculatorului:** sunt folositi aproximativ 6 GiB, iar liberi raman aproximativ 122 GiB.
-
-**Abateri:** nicio eroare si niciun avertisment. Nu exista alte lucrari in asteptare.
+**Abateri:** nu apar erori si nici avertismente. Placa e franata usor, dar nu din cauza caldurii. Toate citirile de la placa au reusit. Randurile noi nu contin pasul curent, viteza sau pierderile testului, deci nu se vede cat a avansat.
 
 ## Abateri noi
 - niciuna
@@ -21,17 +17,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 12449.37 s
+pornit de 12571.98 s
 $ mem
-memorie: libera 124587 MiB, folosita 6309832 KiB (heap 1090151 / 5922808 KiB)
+memorie: libera 124587 MiB, folosita 6309832 KiB (heap 1096998 / 5922808 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 8094, primite 18996
+  pachete trimise 8163, primite 19155
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1f7b000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01f7b000, RDBAH 00000000, RDH 00000014, RDT 00000013, TDH 0000001e, TDT 0000001e (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01f7b000, RDBAH 00000000, RDH 00000013, RDT 00000012, TDH 00000003, TDT 00000003 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261212-1833.txt); ultimul rand pornit: [2/2] test-placa --baza --date-reale --viteza-513 --lot-513 6 --pasi-513 400000 --punct-513 20000
@@ -39,9 +35,9 @@ in lucru (/usb/auto/raport-20261212-1833.txt); ultimul rand pornit: [2/2] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[12449.470] INFO  gpu: jurnal: valoare kd motivele incetinirii (masca; 0x20/0x40 = termic) = 0x00000004
-[12449.470] INFO  gpu: jurnal: valoare kd puterea medie a placii (mW) = 0x00044045
-[12449.470] INFO  gpu: jurnal: valoare kd limita de putere impusa (mW) = 0x00046cd0
-[12449.470] INFO  gpu: jurnal: valoare kd sectiuni citite (biti: 0 ceasuri, 1 motive, 2 incarcare, 3 stare, 4 temperatura, 5 putere medie, 6 limita) = 0x0000007f
-[12449.470] INFO  gpu: jurnal: valoare kd sectiuni ocupate dupa 10 incercari (aceiasi biti) = 0x00000000
+[12572.060] INFO  gpu: jurnal: valoare kd motivele incetinirii (masca; 0x20/0x40 = termic) = 0x00000004
+[12572.060] INFO  gpu: jurnal: valoare kd puterea medie a placii (mW) = 0x00044322
+[12572.060] INFO  gpu: jurnal: valoare kd limita de putere impusa (mW) = 0x00046cd0
+[12572.060] INFO  gpu: jurnal: valoare kd sectiuni citite (biti: 0 ceasuri, 1 motive, 2 incarcare, 3 stare, 4 temperatura, 5 putere medie, 6 limita) = 0x0000007f
+[12572.060] INFO  gpu: jurnal: valoare kd sectiuni ocupate dupa 10 incercari (aceiasi biti) = 0x00000000
 ```
