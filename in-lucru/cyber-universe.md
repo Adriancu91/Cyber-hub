@@ -1,1 +1,1 @@
-liber · terminat 2026-12-12 05:52 · următorul pas: CI 673 (reluat) verde → GATA DE TEST os-673; CI 675 (P6-435 c); apoi P6-435: oprirea la buget + punctele de control cu adunarea
+ocupat · început 2026-12-12 06:36 · sarcina: P6-435 f (oprirea la buget a rulării lungi, ca Kronos) / g (punctele de control cu adunarea) · estimat gata: 08:30
