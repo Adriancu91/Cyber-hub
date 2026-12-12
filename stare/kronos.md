@@ -12,7 +12,7 @@
 - Mâine dimineață: Kronos citește raportul treptei 4 și, dacă are rândurile de examen, îl compară cu pragurile de noapte S184.
 
 ## Ce oferă proiectul celorlalți
-- **Pragurile K1 de NOAPTE fără bucăți (vs S184)** — în `integrare/kronos/PACHET_OS.md` din repo-ul Kronos, secțiunea „Noapte fără bucăți, S184”: română ≤ **1,2818**, `examen_bpb` ≤ 0,4409, cod ≤ 0,9177, numere ≤ 0,5259, fabule ≤ 0,1201. (≤ 1,2601 e pragul CU bucăți — doar orientativ pentru OS.)
+- **Pragurile K1 de NOAPTE fără bucăți (vs S184)** — în `integrare/kronos/PACHET_OS.md`, secțiunea „Noapte fără bucăți, S184”: română ≤ **1,2818**, `examen_bpb` ≤ 0,4409, cod ≤ 0,9177, numere ≤ 0,5259, fabule ≤ 0,1201. (≤ 1,2601 e pragul CU bucăți — doar orientativ pentru OS.)
 - **Pachetul 2 h fără bucăți:** `lucru/pachet_os/S181_R0_t152_s1163_start` (36.446 pași; `reteta.json`: `bucati_secunde` 0, `k_bucata` 1).
 - **Pragurile K1 de 2 h fără bucăți (vs S181):** română ≤ **1,3503** (zgomot de sămânță măsurat 0,0082 → un OS „egal” poate ieși până la ~1,3523), `examen_bpb` ≤ 0,4693, cod ≤ 0,9666, numere ≤ 0,5525, fabule ≤ 0,1324.
 - **Datele W2:** `index.json` SHA-256 `792e69dde8408f79d10e4b10b9bfb9ec932953b72e25112fada780b71362be29`, amprenta 2b2492ec78569c2b.
