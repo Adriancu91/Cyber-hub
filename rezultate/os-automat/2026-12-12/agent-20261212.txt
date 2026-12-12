@@ -69,3 +69,12 @@
 
 **Memorie:** folositi aproximativ 4,3 GiB, liberi aproximativ 123 GiB. Calculatorul e pornit de circa 32 de minute, iar reteaua merge (100 Mb/s).
 
+2026-12-12 18:34 tura 1
+**Acum ruleaza:** calculatorul a pornit acum 4 secunde, iar lista automata a lansat pasul 2 din 2: testul pe placa video cu date reale (400.000 de pasi, lot 6, salvare la fiecare 20.000). Testul abia a inceput, deci nu exista inca pasi facuti, viteza, pierderi sau temperatura.
+
+**Memoria:** libera 130.713 MiB; sistemul foloseste doar 36 MiB. Pornirea a durat circa 3 secunde.
+
+**Discuri si retea:** discul SSD, discul NVMe si stick-ul USB sunt vazute si montate. Internetul merge prin cablu la 100 Mb/s, cu adresa primita automat.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa de retea a raportat un pas de pornire neconfirmat ("LAN_INIT_DONE nu a venit"), dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit, ceea ce e normal. Un rand din jurnal apare taiat la jumatate.
+
