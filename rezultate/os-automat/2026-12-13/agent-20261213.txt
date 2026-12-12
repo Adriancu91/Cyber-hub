@@ -60,3 +60,34 @@
 
 **Abateri:** nicio eroare si niciun avertisment. Jurnalul nu arata inca pasii facuti, viteza sau pierderile, deci testul e inca neterminat.
 
+2026-12-13 01:15 tura 186
+**Ce ruleaza:** lista automata e in lucru, la testul 2 din 2 (`test-placa` pe date reale, 400.000 de pasi, salvare la fiecare 20.000). Calculatorul e pornit de aproximativ 6 ore si 27 de minute.
+
+**Progres:** jurnalul nu arata inca pasi, viteza, pierderi sau temperatura. Contine doar scrieri repetate ale placii video, care apar ciclic, cam la fiecare 20-30 ms.
+
+**Memorie:** aproximativ 121 GiB libera si 6,7 GiB folosita, din care heap 3,9 din 6,4 GiB.
+
+**Retea:** conectata, 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Nota „scriere fara recitire” de la canalul de lucru e marcata in jurnal ca normala.
+
+2026-12-13 01:26 tura 191
+**Ce ruleaza:** lista automata, pasul 2 din 2: testul placii video pe date reale (400.000 de pasi, lot 6, salvare la fiecare 20.000). Raportul se scrie in /usb/auto/raport-20261212-1833.txt. Calculatorul e pornit de aproximativ 6 ore si 37 de minute.
+
+**Placa video:** lucreaza la maximum, cu nucleul incarcat 100% si memoria 77%. Ceasurile sunt 1920 MHz la nucleu si 9501 MHz la memorie. Temperatura e de aproximativ 66 °C.
+
+**Putere:** consuma aproximativ 278 W din limita de 290 W (circa 96%). Incetinirea semnalata are codul 0x4, adica nu e de la caldura; pare legata de limita de putere.
+
+**Memoria calculatorului:** aproximativ 6,7 GiB folositi si 121 GiB liberi.
+
+**Abateri:** nu apar erori sau avertismente. In aceste randuri nu sunt cifre de pasi, viteza sau pierderi, deci progresul testului nu se vede de aici. Reteaua e conectata (100 Mb/s).
+
+2026-12-13 01:36 tura 196
+**Acum ruleaza** pasul 2 din 2 al listei automate: testul pe placa video cu date reale (400.000 de pasi, lot 6, salvare la fiecare 20.000). Calculatorul e pornit de aproximativ 6 ore si 48 de minute.
+
+**Placa video:** lucreaza la 100%, memoria ei e ocupata 71%, la 66 °C. Ceasul nucleului e 1905 MHz, al memoriei 9501 MHz. Consuma 278 W, aproape de limita de 290 W.
+
+**Calculatorul:** foloseste circa 6,7 GiB de memorie si mai are libere circa 121 GiB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nu apare nicio eroare. Placa este incetinita usor din alt motiv decat temperatura (cod 0x04). In randurile noi nu apar pasii facuti, viteza sau pierderile.
+
