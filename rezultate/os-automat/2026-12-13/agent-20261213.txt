@@ -1,0 +1,31 @@
+2026-12-13 00:10 tura 156
+**Ce ruleaza:** lista automata e la testul 2 din 2 (test-placa pe date reale, 400.000 de pasi). Raportul se scrie in /usb/auto/raport-20261212-1833.txt. Nu exista lucrari separate in /usb/lucrari. Calculatorul merge de aproximativ 5 ore si 25 de minute.
+
+**Placa video:** lucreaza la 100% pe nucleu si 77% pe memorie, la viteza maxima (P0). Ceasul nucleului e 1920 MHz, iar al memoriei 9501 MHz. Temperatura e de 66 °C. Consuma 278 W dintr-o limita de 290 W.
+
+**Abateri:** placa raporteaza o incetinire cu codul 0x4, care nu e de la temperatura. Nu apar erori sau avertismente. Toate cele 7 citiri ale placii au reusit.
+
+**Lipsesc din aceste randuri:** pasul curent, viteza si pierderile testului.
+
+**Memorie:** sunt folositi aproximativ 6,4 GiB si raman liberi 121 GiB.
+
+**Retea:** legatura e activa, la 100 Mb/s.
+
+2026-12-13 00:21 tura 161
+**Acum ruleaza:** lista automata, pasul 2 din 2: `test-placa` pe date reale, cu 400.000 de pasi in total, lot 6 si salvare la fiecare 20.000 de pasi. Calculatorul e pornit de circa 5 h 35 min. Nu e nicio lucrare in /usb/lucrari.
+
+**Placa video:** merge la 100% incarcare, cu memoria placii incarcata 72%. Ceasul nucleului e 1920 MHz, iar al memoriei 9501 MHz. Temperatura e stabila, 66 °C. Consuma circa 279 W, aproape de limita impusa de 290 W.
+
+**Calculatorul:** foloseste circa 6,4 GiB de memorie si mai are libera circa 121 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apare nicio eroare si niciun avertisment. Placa e putin franata (cod 0x4), dar nu din cauza caldurii; probabil e limita de putere, pentru ca e aproape atinsa. Randurile noi nu arata pasul curent, viteza sau pierderea, asa ca nu pot spune cat a avansat testul.
+
+2026-12-13 00:32 tura 166
+**Ce ruleaza:** lista automata, pasul 2 din 2: testul placii video pe date reale, cu 400.000 de pasi in total. Calculatorul e pornit de circa 5 ore si 45 de minute.
+
+**Placa video:** lucreaza la 100%, memoria ei e folosita 71%. Temperatura e 66 °C. Consuma 278 W din limita de 290 W, la 1920 MHz (memoria la 9501 MHz).
+
+**Memoria calculatorului:** liberi aproximativ 121 GiB, folositi 6,4 GiB.
+
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza o limitare activa (cod 0x4), dar nu este de la temperatura. Jurnalul nu arata inca pasul curent, viteza sau pierderile, iar testul nu s-a terminat.
+
