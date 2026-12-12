@@ -105,3 +105,33 @@
 
 **Abateri:** nu apar erori sau avertismente. Placa raporteaza un motiv de incetinire (cod 0x04), care nu e termic. Probabil e legat de consumul apropiat de limita. In randurile noi nu apar pasii atinsi, viteza sau pierderile testului, deci nu se vede cat a avansat.
 
+2026-12-12 19:17 tura 21
+**Ce ruleaza:** lista automata e la testul 2 din 2 (`test-placa`, cu date reale, lot 6, 400.000 pasi, punct de salvare la 20.000). Calculatorul e pornit de aproximativ 42 de minute.
+
+**Placa video:** lucreaza la 100%, memoria ei e ocupata 71%, temperatura e 66 °C, iar ceasurile sunt 1905 MHz (nucleu) si 9501 MHz (memorie).
+
+**Putere:** placa consuma aproximativ 279 W din limita de 290 W. Apare o incetinire cu codul 0x4, care nu e de la caldura. Nu am gasit pasul curent, viteza sau pierderea testului, iar fara ele nu se vede cat a progresat.
+
+**Memorie si retea:** calculatorul foloseste aproximativ 5,7 GiB si are aproximativ 122 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Testul e inca neterminat.
+
+2026-12-12 19:28 tura 26
+- **Ce ruleaza:** calculatorul e pornit de circa 53 de minute. Merge lista automata, la ultimul pas (2 din 2): un test pe placa video cu date reale, planificat pentru 400.000 de pasi, cu salvare la fiecare 20.000.
+- **Cifre:** jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura. Memoria e in regula: ocupat aproximativ 5,7 GB, liber aproximativ 122 GB. Reteaua e conectata la 100 Mb/s (2087 pachete trimise, 5179 primite).
+- **Jurnal:** apar doar mesaje obisnuite (INFO) de la placa video, aceeasi secventa repetata la cateva sutimi de secunda. Nu e nicio eroare si niciun avertisment.
+- **Abateri:** comanda care arata starea lucrarilor nu a raspuns in 10 secunde si a fost lasata in urma. Ultimul rand din jurnal e de acum circa 30 de secunde, iar de atunci nu a mai aparut nimic nou.
+
+2026-12-12 19:39 tura 31
+**Ce ruleaza:** automatul face pasul 2 din 2, testul pe placa video cu date reale (400.000 de pasi, lot 6, punct de control la fiecare 20.000). Calculatorul e pornit de circa 63 de minute.
+
+**Progres:** randurile noi nu arata numarul de pasi, viteza sau pierderile, deci nu se vede cat a avansat testul.
+
+**Placa video:** lucreaza la maximum (nucleu 100%, memorie 76%), cu ceasurile la 1920 MHz (nucleu) si 9501 MHz (memorie). Temperatura e de circa 66 °C. Consuma circa 279 W, aproape de limita de 290 W.
+
+**Abatere usoara:** placa raporteaza o incetinire (cod 0x4) care nu e din cauza caldurii. Probabil vine de la apropierea de limita de putere.
+
+**Memorie:** sunt folositi circa 5,7 GiB si liberi circa 122 GiB.
+
+**Altele:** reteaua e conectata la 100 Mb/s. Nu e nicio lucrare in coada si nu apar erori in jurnal.
+
