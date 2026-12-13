@@ -1,0 +1,261 @@
+//! Objects in an arena with indices (ECMA-262 6.1.7, 10.1): property storage, descriptors, the kinds of
+//! objects, and the garbage collector's view of them.
+
+use crate::value::{JsStr, ObjId, PropKey, SymId, Value};
+use alloc::boxed::Box;
+use alloc::collections::BTreeMap;
+use alloc::rc::Rc;
+use alloc::vec::Vec;
+
+#[derive(Clone, Debug)]
+pub enum Slot {
+    Data(Value),
+    Accessor { get: Option<ObjId>, set: Option<ObjId> },
+}
+
+#[derive(Clone, Debug)]
+pub struct Prop {
+    pub slot: Slot,
+    pub writable: bool,
+    pub enumerable: bool,
+    pub configurable: bool,
+}
+
+impl Prop {
+    pub fn data(v: Value, w: bool, e: bool, c: bool) -> Prop {
+        Prop { slot: Slot::Data(v), writable: w, enumerable: e, configurable: c }
+    }
+}
+
+/// A property descriptor with optional fields (6.2.6).
+#[derive(Clone, Debug, Default)]
+pub struct Desc {
+    pub value: Option<Value>,
+    pub writable: Option<bool>,
+    pub get: Option<Option<ObjId>>,
+    pub set: Option<Option<ObjId>>,
+    pub enumerable: Option<bool>,
+    pub configurable: Option<bool>,
+}
+
+impl Desc {
+    pub fn is_accessor(&self) -> bool {
+        self.get.is_some() || self.set.is_some()
+    }
+    pub fn is_data(&self) -> bool {
+        self.value.is_some() || self.writable.is_some()
+    }
+    pub fn data(v: Value, w: bool, e: bool, c: bool) -> Desc {
+        Desc { value: Some(v), writable: Some(w), enumerable: Some(e), configurable: Some(c), get: None, set: None }
+    }
+    pub fn from_prop(p: &Prop) -> Desc {
+        match &p.slot {
+            Slot::Data(v) => Desc::data(v.clone(), p.writable, p.enumerable, p.configurable),
+            Slot::Accessor { get, set } => Desc {
+                value: None,
+                writable: None,
+                get: Some(*get),
+                set: Some(*set),
+                enumerable: Some(p.enumerable),
+                configurable: Some(p.configurable),
+            },
+        }
+    }
+}
+
+/// Ordered property storage: insertion order kept, lookups through a B-tree index.
+#[derive(Clone, Debug, Default)]
+pub struct PropMap {
+    entries: Vec<Option<(PropKey, Prop)>>,
+    index: BTreeMap<PropKey, u32>,
+}
+
+impl PropMap {
+    pub fn get(&self, k: &PropKey) -> Option<&Prop> {
+        let i = *self.index.get(k)? as usize;
+        self.entries.get(i)?.as_ref().map(|(_, p)| p)
+    }
+    pub fn get_mut(&mut self, k: &PropKey) -> Option<&mut Prop> {
+        let i = *self.index.get(k)? as usize;
+        self.entries.get_mut(i)?.as_mut().map(|(_, p)| p)
+    }
+    pub fn insert(&mut self, k: PropKey, p: Prop) {
+        if let Some(&i) = self.index.get(&k) {
+            if let Some(Some(e)) = self.entries.get_mut(i as usize) {
+                e.1 = p;
+                return;
+            }
+        }
+        self.index.insert(k.clone(), self.entries.len() as u32);
+        self.entries.push(Some((k, p)));
+    }
+    pub fn remove(&mut self, k: &PropKey) -> bool {
+        let Some(i) = self.index.remove(k) else { return false };
+        if let Some(e) = self.entries.get_mut(i as usize) {
+            *e = None;
+        }
+        // Compact when many holes accumulate.
+        if self.entries.len() > 16 && self.index.len() * 2 < self.entries.len() {
+            let old = core::mem::take(&mut self.entries);
+            self.index.clear();
+            for (k, p) in old.into_iter().flatten() {
+                self.index.insert(k.clone(), self.entries.len() as u32);
+                self.entries.push(Some((k, p)));
+            }
+        }
+        true
+    }
+    pub fn len(&self) -> usize {
+        self.index.len()
+    }
+    pub fn is_empty(&self) -> bool {
+        self.index.is_empty()
+    }
+    /// Keys in OrdinaryOwnPropertyKeys order: array indices ascending, then strings, then symbols, each in
+    /// insertion order.
+    pub fn keys(&self) -> Vec<PropKey> {
+        let mut idx: Vec<(u32, PropKey)> = Vec::new();
+        let mut strs = Vec::new();
+        let mut syms = Vec::new();
+        for (k, _) in self.entries.iter().flatten() {
+            match k {
+                PropKey::Str(s) => match s.array_index() {
+                    Some(i) => idx.push((i, k.clone())),
+                    None => strs.push(k.clone()),
+                },
+                PropKey::Sym(_) => syms.push(k.clone()),
+            }
+        }
+        idx.sort_by_key(|(i, _)| *i);
+        let mut out: Vec<PropKey> = idx.into_iter().map(|(_, k)| k).collect();
+        out.extend(strs);
+        out.extend(syms);
+        out
+    }
+    pub fn values(&self) -> impl Iterator<Item = &Prop> {
+        self.entries.iter().flatten().map(|(_, p)| p)
+    }
+}
+
+/// A native function: Rust code called with (vm, this, args, new_target).
+pub type NativeFn = fn(&mut crate::vm::Vm, Value, &[Value], Option<ObjId>) -> Result<Value, Value>;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CtorKind {
+    /// Not a constructor (methods, arrows, generators, async functions).
+    None,
+    Base,
+    Derived,
+}
+
+pub struct Closure {
+    pub template: Rc<crate::compiler::FuncTemplate>,
+    pub env: crate::vm::EnvId,
+    pub home: Option<ObjId>,
+    pub ctor: CtorKind,
+    /// Class constructors: the instance fields and private methods to install (as closures over the class env).
+    pub fields: Vec<crate::vm::FieldDef>,
+    pub is_class_ctor: bool,
+}
+
+pub enum Kind {
+    Ordinary,
+    Array,
+    Function(Box<Closure>),
+    Native { f: NativeFn, ctor: bool, data: Value },
+    Bound { target: ObjId, this: Value, args: Vec<Value> },
+    Error,
+    Boolean(bool),
+    Number(f64),
+    String(JsStr),
+    Symbol(SymId),
+    BigInt(Value),
+    Arguments,
+    /// Iterators over arrays / strings / keys made by the engine: (iterated object, next index, kind).
+    ArrayIter { obj: Value, next: u32, kind: u8, done: bool },
+    ForIn { keys: Vec<PropKey>, obj: ObjId, next: usize },
+    Generator(Box<crate::vm::GenState>),
+    Promise(Box<crate::vm::PromiseState>),
+    Date(f64),
+    RegExp { source: JsStr, flags: JsStr },
+    Map(Vec<Option<(Value, Value)>>),
+    Set(Vec<Option<Value>>),
+    /// Host-defined object: reads / writes of its properties go to the host (N3b, DOM nodes).
+    Host(u64),
+}
+
+pub struct Object {
+    pub proto: Option<ObjId>,
+    pub extensible: bool,
+    pub props: PropMap,
+    pub kind: Kind,
+    /// Private names (`#x`): (name identity, value / accessor).
+    pub private: Vec<(crate::vm::PrivateName, Slot)>,
+    pub mark: bool,
+}
+
+impl Object {
+    pub fn new(proto: Option<ObjId>, kind: Kind) -> Object {
+        Object { proto, extensible: true, props: PropMap::default(), kind, private: Vec::new(), mark: false }
+    }
+    pub fn is_callable(&self) -> bool {
+        matches!(self.kind, Kind::Function(_) | Kind::Native { .. } | Kind::Bound { .. })
+    }
+}
+
+/// Visits every value an object holds (for the garbage collector).
+pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::EnvId>) {
+    if let Some(p) = o.proto {
+        out.push(Value::Obj(p));
+    }
+    for p in o.props.values() {
+        trace_slot(&p.slot, out);
+    }
+    for (_, s) in &o.private {
+        trace_slot(s, out);
+    }
+    match &o.kind {
+        Kind::Function(c) => {
+            envs.push(c.env);
+            if let Some(h) = c.home {
+                out.push(Value::Obj(h));
+            }
+            for f in &c.fields {
+                f.trace(out);
+            }
+        }
+        Kind::Native { data, .. } => out.push(data.clone()),
+        Kind::Bound { target, this, args } => {
+            out.push(Value::Obj(*target));
+            out.push(this.clone());
+            out.extend(args.iter().cloned());
+        }
+        Kind::BigInt(v) => out.push(v.clone()),
+        Kind::ArrayIter { obj, .. } => out.push(obj.clone()),
+        Kind::ForIn { obj, .. } => out.push(Value::Obj(*obj)),
+        Kind::Generator(g) => g.trace(out, envs),
+        Kind::Promise(p) => p.trace(out),
+        Kind::Map(m) => {
+            for (k, v) in m.iter().flatten() {
+                out.push(k.clone());
+                out.push(v.clone());
+            }
+        }
+        Kind::Set(s) => out.extend(s.iter().flatten().cloned()),
+        _ => {}
+    }
+}
+
+fn trace_slot(s: &Slot, out: &mut Vec<Value>) {
+    match s {
+        Slot::Data(v) => out.push(v.clone()),
+        Slot::Accessor { get, set } => {
+            if let Some(g) = get {
+                out.push(Value::Obj(*g));
+            }
+            if let Some(s) = set {
+                out.push(Value::Obj(*s));
+            }
+        }
+    }
+}

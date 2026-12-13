@@ -32,7 +32,12 @@ const OUT_DIR: &str = "/tmp/test262-rezultate";
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.first().map(|s| s.as_str()) == Some("--worker") {
-        worker(Path::new(&args[1]));
+        // A big stack for the parser's recursion (its depth is limited by the engine).
+        let root = PathBuf::from(&args[1]);
+        let t = std::thread::Builder::new().stack_size(512 << 20).spawn(move || worker(&root));
+        if let Ok(t) = t {
+            let _ = t.join();
+        }
         return;
     }
     let Some(root) = args.first().map(PathBuf::from) else {
@@ -347,7 +352,7 @@ fn run_mode(
     raw: bool,
     cache: &mut HashMap<String, String>,
 ) -> (String, String) {
-    let limits = Limits { max_steps: 200_000_000, ..Limits::default() };
+    let limits = Limits { max_steps: 50_000_000, max_memory_bytes: 256 << 20, ..Limits::default() };
     let host = TestHost { printed: String::new(), dir: path.parent().unwrap_or(root).to_path_buf() };
     let mut engine = Engine::new(host, limits);
     let source = if strict { format!("\"use strict\";\n{src}") } else { src.to_string() };

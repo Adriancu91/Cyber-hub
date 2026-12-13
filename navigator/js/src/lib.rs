@@ -10,7 +10,14 @@
 extern crate alloc;
 
 pub mod ast;
+mod bigint;
+mod builtins;
+pub mod compiler;
 mod json_check;
+mod math;
+mod object;
+mod value;
+pub mod vm;
 pub mod lexer;
 pub mod module;
 pub mod parser;
@@ -22,7 +29,7 @@ use alloc::string::String;
 
 /// Everything the engine needs from the outside world goes through this trait.
 /// The engine never touches clocks, files, the network or randomness by itself.
-pub trait Host {
+pub trait Host: core::any::Any {
     /// Output of `print(...)` (used by test262's async tests) and of console-like functions.
     fn print(&mut self, _text: &str) {}
     /// Milliseconds since the Unix epoch (UTC).
@@ -82,21 +89,31 @@ pub enum JsError {
 
 /// One engine instance = one realm with its own global object.
 pub struct Engine<H: Host> {
-    host: H,
+    vm: vm::Vm,
     limits: Limits,
+    _host: core::marker::PhantomData<H>,
 }
 
 impl<H: Host> Engine<H> {
     pub fn new(host: H, limits: Limits) -> Self {
-        Engine { host, limits }
+        Engine { vm: vm::Vm::new(alloc::boxed::Box::new(host), limits), limits, _host: core::marker::PhantomData }
     }
 
     pub fn host(&self) -> &H {
-        &self.host
+        let any: &dyn core::any::Any = &*self.vm.host;
+        // The box always holds the H given to `new`.
+        match any.downcast_ref::<H>() {
+            Some(h) => h,
+            None => unreachable!("engine host has the type it was created with"),
+        }
     }
 
     pub fn host_mut(&mut self) -> &mut H {
-        &mut self.host
+        let any: &mut dyn core::any::Any = &mut *self.vm.host;
+        match any.downcast_mut::<H>() {
+            Some(h) => h,
+            None => unreachable!("engine host has the type it was created with"),
+        }
     }
 
     pub fn limits(&self) -> Limits {
@@ -120,14 +137,15 @@ impl<H: Host> Engine<H> {
 
     /// Runs `source` as a Script in the global scope.
     pub fn eval_script(&mut self, source: &str, _name: &str) -> Result<(), JsError> {
-        self.parse(source, false)?;
-        Err(JsError::Unsupported("execution not written yet".into()))
+        let prog = self.parse(source, false)?;
+        let code = compiler::Compiler::new().compile_script(&prog).map_err(|e| JsError::Unsupported(e.0))?;
+        self.vm.run_script(code).map(|_| ())
     }
 
     /// Loads, links and evaluates `source` as a Module named `name`.
     pub fn eval_module(&mut self, source: &str, name: &str) -> Result<(), JsError> {
         let prog = self.parse(source, true)?;
-        module::load_and_link(&mut self.host, name, &prog, self.limits.max_nesting)?;
+        module::load_and_link(&mut *self.vm.host, name, &prog, self.limits.max_nesting)?;
         Err(JsError::Unsupported("modules not written yet".into()))
     }
 

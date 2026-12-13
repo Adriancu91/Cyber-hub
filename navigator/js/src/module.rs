@@ -225,7 +225,7 @@ fn resolve_export(mods: &[ModuleRecord], m: usize, name: &str, set: &mut Vec<(us
 }
 
 /// Loads the whole graph from `root` (already parsed) and checks that every import and re-export resolves.
-pub fn load_and_link<H: Host>(host: &mut H, root_name: &str, root: &Program, max_depth: u32) -> Result<(), JsError> {
+pub fn load_and_link(host: &mut dyn Host, root_name: &str, root: &Program, max_depth: u32) -> Result<(), JsError> {
     let mut mods = alloc::vec![record_of(root_name, root)?];
     let mut i = 0;
     while i < mods.len() {

@@ -27,10 +27,20 @@ text sursă (UTF-8 de la gazdă)
 - Procese-lucrător cu limită de 20 s pe test; un lucrător căzut se repornește, testul lui = picat.
 - Lista picatelor: `/tmp/test262-rezultate/picate-<dosar>.txt`; motivele cele mai dese: `/tmp/test262-rezultate/motive.txt`.
 
-## Ce s-a refolosit din `cyber-universe` (doar citit, nimic copiat încă)
+## Mașina, cum e făcută (J2-1)
+- **Cod intermediar:** un `Vec<Op>` pe funcție (`src/compiler.rs`), cu constante, funcții interioare și descrierea mediilor (`ScopeInfo`: nume, fel, loc).
+- **Variabilele** se rezolvă la compilare în (salturi de medii, loc) acolo unde lanțul e static; globalele și ce e în `with` se caută după nume la rulare. Mediul unei funcții: locul 0 = `this`, 1 = `new.target`, 2 = funcția însăși, apoi parametrii, variabilele, legăturile lexicale și **locurile ascunse** (iteratoare, enumeratoare, valoarea din `switch`, excepția prinsă) — așa stiva de operanzi e goală între instrucțiuni, iar generatoarele vor putea păstra cadrul întreg.
+- **`finally` și închiderea iteratoarelor** la `break` / `continue` / `return` se scriu în cod la fiecare ieșire (blocul `finally` e compilat din nou acolo); la excepții, un handler îl rulează și aruncă mai departe.
+- **Apelurile JavaScript → JavaScript** pun un cadru nou pe stiva motorului (fără recursie pe stiva gazdei). Funcțiile native care cheamă înapoi JavaScript (de ex. `Array.prototype.map`) pornesc o buclă interioară: adâncimea acestor reintrări e limitată la 400 (apoi `RangeError`).
+- **Bugetul de pași** se scade la fiecare instrucțiune și în buclele funcțiilor native (`Vm::charge`); **memoria** se estimează din numărul de obiecte și medii vii; depășirea oricărei limite oprește tot, fără să ruleze handlerele (`JsError::StepBudget` / `CallDepth` / `OutOfMemory`).
+- **Colectorul de gunoi:** marcare și măturare peste obiecte și medii, pornit la ~200 000 de alocări, doar când nu e în curs o funcție nativă (ca valorile ținute de codul Rust să nu dispară).
+
+## Ce s-a refolosit din `cyber-universe`
 - `web/examples/wpt.rs`: modelul rulatorului (fire de lucru, contor comun, lista picatelor). Rulatorul nostru e scris din nou, cu procese separate.
 - `web/rust-toolchain.toml`: același lanț de unelte.
-- De folosit mai târziu (se copiază cu fișierul și commit-ul notate în `PROVENIENTA.md`): `user/src/mate.rs` (matematica fără `std`, pentru `Math`), `json/` (numere ↔ text), `web/tools/` (modelul generării tabelelor Unicode).
+- **Copiat:** `user/src/mate.rs` (commit `f2f6806`) → `src/math.rs`: funcțiile matematice fără bibliotecă (pentru `Math` și `**`).
+- Citit ca model: `web/tools/` (generarea tabelelor) → `tools/gen_unicode.py`, scris din nou pentru Unicode 17.
+- De folosit mai târziu: `json/` (numere ↔ text) pentru `JSON`.
 
 ## Schimbări
 - (niciuna încă)
