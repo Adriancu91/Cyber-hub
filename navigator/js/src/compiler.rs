@@ -68,6 +68,11 @@ pub enum Op {
     CheckGlobalVar(u32),
     /// EvalDeclarationInstantiation (sloppy): a var name may not hoist over a lexical binding (SyntaxError).
     EvalCheckVar { name: u32, in_params: bool },
+    /// Annex B.3.3.2 / B.3.3.3 in script or sloppy eval code: decides whether a block function also gets a
+    /// var binding (creating it unless `declared`); pushes the decision.
+    AnnexBDeclare { name: u32, declared: bool, eval: bool },
+    /// Pops a block function's value and stores it in the variable environment's binding.
+    AnnexBSetVar(u32),
     /// When the eval's variable environment is the global one: CanDeclareGlobalFunction / Var (TypeError).
     EvalCheckGlobalFn(u32),
     EvalCheckGlobalVar(u32),
@@ -342,6 +347,9 @@ struct FnState {
     body_env: bool,
     /// A method (it has a [[HomeObject]]: `super.x` is allowed in direct eval).
     is_method: bool,
+    /// Script / sloppy eval code: Annex B.3.3 block functions and the hidden slot holding whether their
+    /// var binding was created (decided at run time).
+    annexb_slots: Vec<(String, u32)>,
 }
 
 pub struct CompileError(pub String);
@@ -381,6 +389,7 @@ impl FnState {
             is_eval: false,
             body_env: false,
             is_method: false,
+            annexb_slots: Vec::new(),
             has_eval: false,
             in_params: false,
         }
@@ -1137,9 +1146,13 @@ impl Compiler {
             let mut ab = Vec::new();
             annex_b_names(&prog.body, &mut ab, false);
             for n in ab {
-                if !lex.iter().any(|(l, _, _)| *l == n) && !vars.contains(&n) {
+                if !lex.iter().any(|(l, _, _)| *l == n) {
                     let k = self.name(&n);
-                    self.emit(Op::DeclareGlobalVar(k));
+                    let declared = vars.contains(&n) || fnames.contains(&n);
+                    self.emit(Op::AnnexBDeclare { name: k, declared, eval: false });
+                    let h = self.hidden();
+                    self.set_hidden(h);
+                    self.f().annexb_slots.push((n, h));
                 }
             }
         }
@@ -1207,6 +1220,19 @@ impl Compiler {
                 if !fnames.contains(v) {
                     let n = self.name(v);
                     self.emit(Op::EvalCheckGlobalVar(n));
+                }
+            }
+            let lexn: Vec<String> = lexical_decls(&prog.body, true).into_iter().map(|(n, _, _)| n).collect();
+            let mut ab = Vec::new();
+            annex_b_names(&prog.body, &mut ab, false);
+            for n in ab {
+                if !lexn.contains(&n) {
+                    let k = self.name(&n);
+                    let declared = vars.contains(&n) || fnames.contains(&n);
+                    self.emit(Op::AnnexBDeclare { name: k, declared, eval: true });
+                    let h = self.hidden();
+                    self.set_hidden(h);
+                    self.f().annexb_slots.push((n, h));
                 }
             }
             for v in &vars {
@@ -1708,39 +1734,48 @@ impl Compiler {
         }
         // Only when no enclosing (non-function) scope declares the name lexically.
         let mut blocked = false;
-        for sc in f.scopes[1..n - 1].iter() {
-            if sc.bindings.iter().any(|b| b.name == name) {
+        let first = 1 + usize::from(f.body_env);
+        for sc in f.scopes[first.min(n - 1)..n - 1].iter() {
+            if sc.bindings.iter().any(|b| b.name == name && b.kind != BKind::CatchParam && b.kind != BKind::Hidden) {
                 blocked = true;
             }
         }
-        let fn_has = f.scopes[0].bindings.iter().any(|b| b.name == name && matches!(b.kind, BKind::Let | BKind::Const));
+        // B.3.3.1: not over a parameter, a lexical declaration of the function or `arguments`.
+        let fn_code = !f.global && !f.is_eval;
+        let fn_has = f.scopes[..first.min(n)].iter().any(|sc| {
+            sc.bindings.iter().any(|b| b.name == name && (matches!(b.kind, BKind::Let | BKind::Const) || (fn_code && b.kind == BKind::Param)))
+        }) || (fn_code && name == "arguments");
         if blocked || fn_has {
             return;
         }
-        self.get_var(name);
-        if self.f().global {
+        if self.f().global || self.f().is_eval {
+            // Script / eval code: only if the var binding was found definable at the start (B.3.3.2, B.3.3.3).
+            let Some(h) = self.f().annexb_slots.iter().find(|(n, _)| n == name).map(|x| x.1) else { return };
+            self.get_hidden(h);
+            let j = self.emit(Op::JumpIfFalse(0));
+            self.get_var(name);
             let nm = self.name(name);
-            self.emit(Op::SetName { name: nm, strict: false });
-            self.emit(Op::Pop);
+            self.emit(Op::AnnexBSetVar(nm));
+            let here = self.here();
+            self.patch(j, here);
             return;
         }
+        // The variable scope: the function scope, or the body's own one (parameter expressions).
+        let vs = usize::from(self.f().body_env);
+        self.get_var(name);
         let f = self.f();
-        let exists = f.scopes[0].bindings.iter().any(|b| b.name == name);
-        if !exists {
-            // Declared at function start as var (undefined) by hoisting would be ideal; bind now.
-            let slot = {
-                let sc = &mut f.scopes[0];
+        let hops = f.scopes.iter().skip(vs + 1).filter(|s| s.has_env).count() as u32;
+        let Some(sc) = f.scopes.get_mut(vs) else { return };
+        let slot = match sc.bindings.iter().find(|b| b.name == name) {
+            Some(b) => b.slot,
+            None => {
+                // Declared at function start as var (undefined) by hoisting would be ideal; bind now.
                 let slot = sc.next_slot;
                 sc.next_slot += 1;
                 sc.bindings.push(Binding { name: name.to_string(), slot, kind: BKind::Var });
                 slot
-            };
-            let hops = self.hops_to_fn_scope();
-            self.emit(Op::InitLocal { hops, slot });
-            return;
-        }
-        let hops = self.hops_to_fn_scope();
-        let slot = self.f().scopes[0].bindings.iter().find(|b| b.name == name).map(|b| b.slot).unwrap_or(0);
+            }
+        };
         self.emit(Op::InitLocal { hops, slot });
     }
 
@@ -2175,8 +2210,17 @@ impl Compiler {
         let mut starts = Vec::new();
         for c in cases {
             starts.push(self.here());
+            let strict = self.f().strict;
             for s in &c.body {
                 self.stmt(s, result)?;
+                // Annex B.3.3: function declarations directly in a case clause, as in a block.
+                if !strict {
+                    if let Stmt::Function(f) = s {
+                        if let (Some(n), false, false) = (&f.name, f.is_async, f.is_generator) {
+                            self.annex_b_copy(n);
+                        }
+                    }
+                }
             }
         }
         let end = self.here();

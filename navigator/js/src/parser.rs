@@ -1017,7 +1017,8 @@ impl Parser {
             let decls = self.var_declarations(kind, true)?;
             if decls.len() == 1 && (self.is_kw("of") || self.is_kw("in")) {
                 let is_of = self.is_kw("of");
-                let d = decls.into_iter().next().unwrap_or(VarDecl { target: Pattern::Ident(String::new()), init: None });
+                let mut d = decls.into_iter().next().unwrap_or(VarDecl { target: Pattern::Ident(String::new()), init: None });
+                let annex_init = d.init.is_some() && !is_of;
                 if let Some(_) = d.init {
                     // Annex B: `for (var x = 1 in obj)` in non-strict code with a simple binding.
                     let ok = !is_of && kind == VarKind::Var && !self.f.strict && matches!(d.target, Pattern::Ident(_));
@@ -1035,7 +1036,12 @@ impl Parser {
                 let right = if is_of { self.assign(false)? } else { self.expression(false)? };
                 self.expect(")")?;
                 let body = self.loop_body(chain)?;
+                // B.3.5: the initializer runs once, before the object expression.
+                let pre = if annex_init { Some(Stmt::Var(VarKind::Var, alloc::vec![VarDecl { target: d.target.clone(), init: d.init.take() }])) } else { None };
                 let head = ForHead::Var(kind, d.target);
+                if let Some(pre) = pre {
+                    return Ok(Stmt::Block(alloc::vec![pre, Stmt::ForIn { head, right, body: Box::new(body) }]));
+                }
                 return Ok(if is_of {
                     Stmt::ForOf { head, right, body: Box::new(body), is_await }
                 } else {

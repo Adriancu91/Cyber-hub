@@ -2177,6 +2177,16 @@ impl Vm {
                     return self.type_error(&alloc::format!("Cannot declare global variable '{}'", name.to_rust()));
                 }
             }
+            Op::AnnexBDeclare { name, declared, eval } => {
+                let name = self.kname(name);
+                let ok = self.annex_b_declare(&name, declared, eval)?;
+                self.push(Value::Bool(ok));
+            }
+            Op::AnnexBSetVar(n) => {
+                let v = self.pop();
+                let name = self.kname(n);
+                self.annex_b_set_var(&name, v)?;
+            }
             Op::EvalCheckVar { name, in_params } => {
                 let name = self.kname(name);
                 self.eval_check_var(&name, in_params)?;
@@ -3130,6 +3140,88 @@ impl Vm {
             return self.throw("SyntaxError", &alloc::format!("Identifier '{}' has already been declared", name.to_rust()));
         }
         Ok(())
+    }
+
+    /// Annex B.3.3.2 (script) / B.3.3.3 (sloppy eval): whether a block function `name` gets a var binding in
+    /// the variable environment; creates it when needed (`declared` = already declared by a var / function).
+    fn annex_b_declare(&mut self, name: &JsStr, declared: bool, eval: bool) -> Res<bool> {
+        use crate::compiler::BKind;
+        let mut cur = self.env(self.cur_env()).and_then(|e| e.parent);
+        let mut var_env = None;
+        while let Some(e) = cur {
+            let Some(en) = self.env(e) else { break };
+            let parent = en.parent;
+            if en.with_obj.is_none() {
+                if let Some(sc) = &en.scope {
+                    if sc.var_scope {
+                        var_env = Some(e);
+                        break;
+                    }
+                    if sc.names.iter().any(|(n, k, _)| n == name && *k != BKind::Hidden && *k != BKind::CatchParam) {
+                        return Ok(false);
+                    }
+                }
+            }
+            cur = parent;
+        }
+        match var_env {
+            Some(e) => {
+                if !declared {
+                    let has = self.env(e).is_some_and(|en| {
+                        en.scope.as_ref().is_some_and(|sc| sc.names.iter().any(|(n, k, _)| n == name && *k != BKind::Hidden))
+                            || en.extra.iter().any(|(n, _)| n == name)
+                    });
+                    if !has {
+                        if let Some(en) = self.env_mut(e) {
+                            en.extra.push((name.clone(), Value::Undefined));
+                        }
+                    }
+                }
+                Ok(true)
+            }
+            None => {
+                if self.global_lex.contains_key(name) || !self.can_declare_global_var(name) {
+                    return Ok(false);
+                }
+                if !declared {
+                    let g = self.global;
+                    let k = PropKey::Str(name.clone());
+                    if self.get_own_property(g, &k).is_none() {
+                        self.define_own_property(g, k, Desc::data(Value::Undefined, true, true, eval))?;
+                    }
+                }
+                Ok(true)
+            }
+        }
+    }
+
+    /// Stores a block function's value in the variable environment's binding (Annex B.3.3).
+    fn annex_b_set_var(&mut self, name: &JsStr, v: Value) -> Res<()> {
+        let mut cur = Some(self.cur_env());
+        while let Some(e) = cur {
+            let Some(en) = self.env(e) else { break };
+            let parent = en.parent;
+            if en.with_obj.is_none() && en.scope.as_ref().is_some_and(|s| s.var_scope) {
+                let slot = en.scope.as_ref().and_then(|sc| sc.names.iter().find(|(n, k, _)| n == name && *k != crate::compiler::BKind::Hidden).map(|x| x.2 as usize));
+                if let Some(en) = self.env_mut(e) {
+                    match slot {
+                        Some(s) => {
+                            if let Some(x) = en.slots.get_mut(s) {
+                                *x = v;
+                            }
+                        }
+                        None => match en.extra.iter_mut().find(|(n, _)| n == name) {
+                            Some(x) => x.1 = v,
+                            None => en.extra.push((name.clone(), v)),
+                        },
+                    }
+                }
+                return Ok(());
+            }
+            cur = parent;
+        }
+        let g = self.global;
+        self.put(&Value::Obj(g), PropKey::Str(name.clone()), v, false)
     }
 
     fn declare_eval_binding(&mut self, name: JsStr, value: Option<Value>) -> Res<()> {

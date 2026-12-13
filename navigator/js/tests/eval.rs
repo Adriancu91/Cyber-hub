@@ -89,3 +89,15 @@ fn declaration_instantiation_checks() {
     assert_eq!(run("var r; function f(a = b, b){} try { f() } catch (e) { r = e.name } print(r)"), "ReferenceError");
     assert_eq!(run("var x = 'out'; var p; function f(_ = p = function(){ return x }){ var x = 'in'; } f(); print(p())"), "out");
 }
+
+#[test]
+fn annex_b_block_functions_and_super() {
+    // B.3.3: block functions in sloppy eval / global code / switch cases also set the var binding.
+    assert_eq!(run("(function(){ eval('{ function f() { return 1 } }'); print(typeof f) })()"), "function");
+    assert_eq!(run("switch (1) { case 1: function g() {} } print(typeof g)"), "function");
+    assert_eq!(run("(function(f){ { function f() {} } print(typeof f) })(5)"), "number");
+    // B.3.5: for (var x = init in obj).
+    assert_eq!(run("for (var a = 7 in {}); print(a)"), "7");
+    // super[key]: the home object's prototype is read before the key is converted.
+    assert_eq!(run("var p = {v: 1}; var o = { __proto__: p, m() { super.v += 1; return [this.v, p.v] } }; print(o.m())"), "2,1");
+}
