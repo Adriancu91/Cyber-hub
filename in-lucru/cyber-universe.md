@@ -1,1 +1,1 @@
-ocupat · început 2026-12-13 16:36 · sarcina: C-198 pasul 1.5 (examenul în OS: română, examen_bpb, cod, numere, fabule) · estimat gata: 19:15
+liber · terminat 2026-12-13 16:57 · următorul pas: CI 690 → GATA DE TEST os-690; apoi PLAN-OS 3.1 (coada din hub, P6-351); predarea Cyber-GPU 2.4 cere acces la cyber-gpu

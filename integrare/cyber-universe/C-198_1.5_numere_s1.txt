@@ -1,0 +1,2107 @@
+822 kg = 822.000 g; 98 kg 822 g = 98.822 g
+507 + 779 = 779 + 507 = 1286; 507 + 0 = 507; 507 * 1 = 507; 507 * 0 = 0
+808 kg = 808.000 g; 27 kg 808 g = 27.808 g
+Sam are 100 lei și cheltuiește 33 lei. Îi rămân 67 lei.
+33661 / 41 = 821
+665 < 1220, 1220 > 665, 665 == 665, 665 != 667, 554 <= 665
+993 km = 993.000 m; 55 m = 5500 cm; 55 cm = 550 mm
+Am plătit cu 200 lei pentru ceva de 196 lei și am primit rest 4 lei.
+x = 224
+y = 779
+print(x + y)  # 1003
+print(x * 2)  # 448
+Patru sute douăzeci și opt se scrie 428. Eight hundred fifty-nine is written 859.
+<|endoftext|>
+742 kg = 742.000 g; 38 kg 742 g = 38.742 g
+602 603 604 605 606 607 608 609 610 611 612 613
+519 = cinci sute nouăsprezece = five hundred nineteen
+Ioana are 191 lei și cheltuiește 24 lei. Îi rămân 167 lei.
+02:28 + 170 min = 05:18
+Preț: 400 lei. Reducere 10%: 40 lei. Preț nou: 360 lei.
+720 < 1589, 1589 > 720, 720 == 720, 720 != 731, 720 <= 868
+65 ore = 3900 minute = 234.000 secunde; 173 minute = 2 h 53 min
+Cartea are 287 de pagini. După 26 de pagini citite, mai rămân 261 de pagini.
+Mia are 148 lei și cheltuiește 27 lei. Îi rămân 121 lei.
+At 100 km/h, you travel 300 km in 3 hours.
+<|endoftext|>
+10 ori 9 fac 90
+Am plătit cu 150 lei pentru ceva de 125 lei și am primit rest 25 lei.
+Double 234 is 468. Half of 468 is 234.
+Cel mai mare dintre 598, 185, 881, 93, 817, 564, 816, 871 este 881, iar cel mai mic este 93.
+85 comes before 86, and 87 comes after 86.
+Am plătit cu 200 lei pentru ceva de 194 lei și am primit rest 6 lei.
+x = 639
+y = 189
+print(x + y)  # 828
+print(x * 2)  # 1278
+(85 + 35) * 10 = 1200, dar 85 + 35 * 10 = 435
+Un dreptunghi de 32 m pe 31 m are aria 992 m² și perimetrul 126 m.
+Luna aprilie este luna 4 din an și are 30 zile.
+75% of 200 is 150
+406 - 18 = 388
+Cel mai mare dintre 721, 518, 694, 436, 557, 852, 225 este 852, iar cel mai mic este 225.
+Sam has 647 steps and gets 818 more. Now Sam has 1465 steps.
+Elena are 8 lei și cheltuiește 8 lei. Îi rămân 0 lei.
+From 2032 to 2049 is 17 years.
+Erau 317 pisici. Au dispărut 74 de pisici. Au rămas 243 de pisici.
+56th, 57th, 58th; the 56th comes before the 57th
+585 rotunjit la zeci este 590; la sute este 600.
+49 ore = 2940 minute = 176.400 secunde; 39 minute = 0 h 39 min
+Luna octombrie este luna 10 din an și are 31 zile.
+106 < 1067, 1067 > 106, 106 == 106, 106 != 118, 106 <= 960
+511 < 529, 529 > 511, 511 == 511, 511 != 518, 17 <= 511
+<|endoftext|>
+205 + 878 + 7 = 1090
+From 1938 to 1951 is 13 years.
+Cartea are 290 de pagini. După 5 pagini citite, mai rămân 285 de pagini.
+sorted([173, 170, 932, 551, 218], reverse=True) == [932, 551, 218, 173, 170]
+23² = 529
+240 + 888 = 888 + 240 = 1128; 240 + 0 = 240; 240 * 1 = 240; 240 * 0 = 0
+Dublul lui 20 este 40. Jumătatea lui 40 este 20.
+09.06.1926 = 1926-06-09 = 9 iunie 1926
+Luna februarie este luna 2 din an și are 28 zile (29 în anii bisecți).
+230 kg = 230.000 g; 73 kg 230 g = 73.230 g
+Cartea are 167 de pagini. După 30 de pagini citite, mai rămân 137 de pagini.
+Erau 809 cărți. Au dispărut 112 cărți. Au rămas 697 de cărți.
+sum([5, 24, 30]) = 59; max = 30; min = 5; len = 3
+41st, 42nd, 43rd; the 41st comes before the 42nd
+sorted([932, 987, 387, 825, 993, 555, 931], reverse=True) == [993, 987, 932, 931, 825, 555, 387]
+<|endoftext|>
+A notebook costs $183.99. 7 of them cost $1287.93.
+41 km = 41.000 m; 4 m = 400 cm; 4 cm = 40 mm
+324 comes before 325, and 326 comes after 325.
+160 birds are shared by 10 children: each one gets 16.
+20% din 120 = 24
+Dublul lui 481 este 962. Jumătatea lui 962 este 481.
+48 de copaci se împart la 6 copii: fiecare primește 8.
+A notebook costs $149.10. 11 of them cost $1640.10.
+34 * 70 = 2380
+[297, 768, 811, 367] sortat crescător: [297, 367, 768, 811]
+Un pix costă 40,00 lei. 10 bucăți costă 400,00 lei.
+A ticket costs $171.00. 4 of them cost $684.00.
+La cursă: primul Maria, al doilea Ioana, al treilea Andrei, al patrulea Sara. Maria a fost pe locul 1, iar Sara pe locul 4.
+A toy costs $185.00. 7 of them cost $1295.00.
+550 = 10 * 55 + 0; 550 // 10 = 55; 550 % 10 = 0
+<|endoftext|>
+28 ** 2 == 784
+Am plătit cu 150 lei pentru ceva de 102 lei și am primit rest 48 lei.
+O pâine costă 166,99 lei. 11 bucăți costă 1836,89 lei.
+18 l = 18.000 ml; 5940 ml = 5,94 l
+848 < 1132, 1132 > 848, 848 == 848, 848 != 856, 283 <= 848
+91 + 239 = 330
+The difference between 512 and 324 is 188, and their sum is 836.
+Un dreptunghi de 32 m pe 44 m are aria 1408 m² și perimetrul 152 m.
+14² = 196
+(66 + 99) * 7 = 1155, dar 66 + 99 * 7 = 759
+42, 65, 88, 111, 134, 157, 180, 203, 226, 249, ... (din 23 în 23); urmează 272
+sorted([918, 620, 983, 526], reverse=True) == [983, 918, 620, 526]
+20 hours = 1200 minutes; 181 minutes = 3 h 1 min; 20 weeks = 140 days
+10 martie 2002 a fost într-o zi de duminică.
+Preț: 20 lei. Reducere 20%: 4 lei. Preț nou: 16 lei.
+Am plătit cu 50 lei pentru ceva de 24 lei și am primit rest 26 lei.
+sorted([992, 794, 631, 862, 990], reverse=True) == [992, 990, 862, 794, 631]
+Dimineața erau 34 °C, iar la prânz -5 °C: o diferență de 39 grade.
+Lily are 393 de monede și mai primește 964 de monede. Acum are 1357 de monede.
+Sam has 450 letters and gets 131 more. Now Sam has 581 letters.
+52275 : 85 = 615
+387 + 767 = 1154
+543 = cinci sute patruzeci și trei = five hundred forty-three
+32 hours = 1920 minutes; 621 minutes = 10 h 21 min; 32 weeks = 224 days
+25% of 100 is 25
+8 times 7 is 56
+7th, 8th, 9th; the 7th comes before the 8th
+x = 765
+y = 13
+print(x + y)  # 778
+print(x * 2)  # 1530
+Cartea are 432 de pagini. După 37 de pagini citite, mai rămân 395 de pagini.
+116th, 117th, 118th; the 116th comes before the 117th
+<|endoftext|>
+23:43 + 147 min = 02:10
+1 lei + 36 lei + 82 lei = 119 lei; 1 € + 36 € = 37 €; 1 RON
+903 cm = 9 m 3 cm; 903 g; 95 t = 95.000 kg
+sum([89, 21, 57, 79, 85]) = 331; max = 89; min = 21; len = 5
+55 lei + 52 lei + 44 lei = 151 lei; 55 € + 52 € = 107 €; 55 RON
+600 rotunjit la zeci este 600; la sute este 600.
+990 + 664 = 1654
+28.11.2012 = 2012-11-28 = 28 noiembrie 2012
+51 hours = 3060 minutes; 960 minutes = 16 h 0 min; 51 weeks = 357 days
+There are 10 rows of 27 letters: 270 letters in all.
+Erau 561 de zile. Au dispărut 312 zile. Au rămas 249 de zile.
+13 lei + 96 lei + 76 lei = 185 lei; 13 € + 96 € = 109 €; 13 RON
+September 24, 1963 was a Tuesday.
+21 cm = 0 m 21 cm; 21 g; 22 t = 22.000 kg
+Cel mai mare dintre 411, 651, 705, 282 este 705, iar cel mai mic este 282.
+68 ore = 4080 minute = 244.800 secunde; 214 minute = 3 h 34 min
+89 × 66 = 5874
+<|endoftext|>
+Am plătit cu 150 lei pentru ceva de 143 lei și am primit rest 7 lei.
+72 hours = 4320 minutes; 731 minutes = 12 h 11 min; 72 weeks = 504 days
+La 26 zile după 1 octombrie 2032 este 27 octombrie 2032.
+62 hours = 3720 minutes; 177 minutes = 2 h 57 min; 62 weeks = 434 days
+5 cars are shared by 5 children: each one gets 1.
+Sara has 414 coins and gets 326 more. Now Sara has 740 coins.
+148, 163, 178, 193, 208, 223, 238, 253, 268, ... (din 15 în 15); urmează 283
+Blocul are 61 de etaje. Maria stă la etajul 34, cu 27 etaje sub ultimul.
+5 ori 7 fac 35
+504 comes before 505, and 506 comes after 505.
+Ana has 48 letters and gets 58 more. Now Ana has 106 letters.
+507 cm = 5 m 7 cm; 507 g; 91 t = 91.000 kg
+176 este un număr par; 177 este impar.
+Andrei was born in 1988. In 2037 they were 49 years old.
+290 < 764, 764 > 290, 290 == 290, 290 != 300, 290 <= 473
+732 + 264 = 264 + 732 = 996; 732 + 0 = 732; 732 * 1 = 732; 732 * 0 = 0
+932 kg = 932.000 g; 28 kg 932 g = 28.932 g
+<|endoftext|>
+Dublul lui 455 este 910. Jumătatea lui 910 este 455.
+At 12 km/h, you travel 36 km in 3 hours.
+396 - 148 = 248
+261 kg = 261.000 g; 17 kg 261 g = 17.261 g
+17 lei + 6 lei + 36 lei = 59 lei; 17 € + 6 € = 23 €; 17 RON
+34th, 35th, 36th; the 34th comes before the 35th
+162, 170, 178, 186, 194, 202, ... (din 8 în 8); urmează 210
+<|endoftext|>
+76 l = 76.000 ml; 8070 ml = 8,07 l
+14 august 2008 a fost într-o zi de joi.
+562 rotunjit la zeci este 560; la sute este 600.
+Erau 945 de pisici. Au dispărut 436 de pisici. Au rămas 509 pisici.
+sorted([181, 999, 98, 154, 60, 940], reverse=True) == [999, 940, 181, 154, 98, 60]
+872 - 438 = 434
+Dimineața erau 12 °C, iar la prânz 3 °C: o diferență de 9 grade.
+<|endoftext|>
+Blocul are 91 de etaje. Ana stă la etajul 9, cu 82 etaje sub ultimul.
+256 is even; 257 is odd.
+880 - 35 = 845
+La cursă: primul Max, al doilea Elena, al treilea Maria, al patrulea Mihai. Max a fost pe locul 1, iar Mihai pe locul 4.
+La 22 zile după 12 ianuarie 1944 este 3 februarie 1944.
+Blocul are 57 de etaje. Ben stă la etajul 7, cu 50 etaje sub ultimul.
+460 cm = 4 m 60 cm; 460 g; 68 t = 68.000 kg
+399 400 401 402 403 404 405 406 407 408
+5 × 38 = 190
+<|endoftext|>
+11:17 + 84 min = 12:41
+804 805 806 807 808 809 810 811 812 813
+Dimineața erau 9 °C, iar la prânz 3 °C: o diferență de 6 grade.
+995 = nouă sute nouăzeci și cinci = nine hundred ninety-five
+15 ** 2 == 225
+La cursă: primul Mia, al doilea Ioana, al treilea Ana, al patrulea Sara. Mia a fost pe locul 1, iar Sara pe locul 4.
+5424 : 24 = 226
+Numărul 636 are cifrele 6, 3, 6; suma cifrelor este 15.
+80 × 73 = 5840
+10 ore = 600 minute = 36.000 secunde; 876 minute = 14 h 36 min
+At 4 km/h, you travel 24 km in 6 hours.
+A ball costs $73.00. 5 of them cost $365.00.
+17:58 + 49 min = 18:47
+sorted([417, 206, 8, 764, 544, 788], reverse=True) == [788, 764, 544, 417, 206, 8]
+May 26, 1987 was a Tuesday.
+Luna ianuarie este luna 1 din an și are 31 zile.
+6 aprilie 1982 a fost într-o zi de marți.
+306 + 712 = 1018
+53 lei + 70 lei + 67 lei = 190 lei; 53 € + 70 € = 123 €; 53 RON
+Din 2013 până în 2071 au trecut 58 ani.
+Am plătit cu 200 lei pentru ceva de 151 lei și am primit rest 49 lei.
+435 km = 435.000 m; 95 m = 9500 cm; 95 cm = 950 mm
+From 1972 to 1975 is 3 years.
+<|endoftext|>
+There are 22 rows of 25 pages: 550 pages in all.
+5th, 6th, 7th; the 5th comes before the 6th
+Max are 835 de scaune și mai primește 268 de scaune. Acum are 1103 scaune.
+53 hours = 3180 minutes; 295 minutes = 4 h 55 min; 53 weeks = 371 days
+Erau 761 de monede. Au dispărut 296 de monede. Au rămas 465 de monede.
+Sam was born in 2039. In 2067 they were 28 years old.
+Patru sute treisprezece se scrie 413. Seven hundred thirty-five is written 735.
+989 + 153 = 1142
+<|endoftext|>
+491 < 1285, 1285 > 491, 491 == 491, 491 != 494, 491 <= 793
+192 kg = 192.000 g; 1 kg 192 g = 1.192 g
+La 35 zile după 16 februarie 1909 este 23 martie 1909.
+June 10, 1908 was a Wednesday.
+123rd, 124th, 125th; the 123rd comes before the 124th
+[693, 659, 89, 887, 399] sortat crescător: [89, 399, 659, 693, 887]
+458 + 301 = 301 + 458 = 759; 458 + 0 = 458; 458 * 1 = 458; 458 * 0 = 0
+Mihai are 120 de cutii și mai primește 622 de cutii. Acum are 742 de cutii.
+La 11 zile după 11 ianuarie 2026 este 22 ianuarie 2026.
+<|endoftext|>
+x = 761
+y = 909
+print(x + y)  # 1670
+print(x * 2)  # 1522
+112 ferestre se împart la 7 copii: fiecare primește 16.
+La cursă: primul Max, al doilea Mihai, al treilea Andrei, al patrulea Mia. Max a fost pe locul 1, iar Mia pe locul 4.
+723 + 252 + 8 = 983
+417 - 199 = 218
+Am plătit cu 200 lei pentru ceva de 156 lei și am primit rest 44 lei.
+712 + 313 = 313 + 712 = 1025; 712 + 0 = 712; 712 * 1 = 712; 712 * 0 = 0
+376 = 12 * 31 + 4; 376 // 12 = 31; 376 % 12 = 4
+The difference between 777 and 185 is 592, and their sum is 962.
+25% din 800 = 200
+15.12.1922 = 1922-12-15 = 15 decembrie 1922
+231 cm = 2 m 31 cm; 231 g; 12 t = 12.000 kg
+[176, 701, 118, 231, 576, 204, 515, 581] sortat crescător: [118, 176, 204, 231, 515, 576, 581, 701]
+Un dreptunghi de 1 m pe 50 m are aria 50 m² și perimetrul 102 m.
+La 6 zile după 2 iunie 2010 este 8 iunie 2010.
+Înainte de 125 vine 124, iar după 125 vine 126.
+920 - 256 = 664
+June 23, 1916 was a Friday.
+275 - 254 = 21
+20.01.1914 = 1914-01-20 = 20 ianuarie 1914
+Numărul 382 are cifrele 3, 8, 2; suma cifrelor este 13.
+03:22 + 165 min = 06:07
+<|endoftext|>
+Șase sute douăzeci și doi se scrie 622. Nine hundred fifty-one is written 951.
+636 cm = 6 m 36 cm; 636 g; 93 t = 93.000 kg
+A coffee costs $108.25. 8 of them cost $866.00.
+563 km = 563.000 m; 18 m = 1800 cm; 18 cm = 180 mm
+23 ore = 1380 minute = 82.800 secunde; 113 minute = 1 h 53 min
+445 + 281 = 726
+30² = 900
+La cursă: primul Max, al doilea Sara, al treilea Radu, al patrulea Mia. Max a fost pe locul 1, iar Mia pe locul 4.
+80 hours = 4800 minutes; 32 minutes = 0 h 32 min; 80 weeks = 560 days
+Max are 34 lei și cheltuiește 9 lei. Îi rămân 25 lei.
+5 ori 3 fac 15
+818 is even; 819 is odd.
+Numărul 552 are cifrele 5, 5, 2; suma cifrelor este 12.
+Diferența dintre 764 și 575 este 189, iar suma lor este 1339.
+Luna mai este luna 5 din an și are 31 zile.
+420 = patru sute douăzeci = four hundred twenty
+797 + 38 = 835
+sorted([142, 543, 520, 781, 364, 564, 277, 801], reverse=True) == [801, 781, 564, 543, 520, 364, 277, 142]
+Blocul are 120 de etaje. Sara stă la etajul 16, cu 104 etaje sub ultimul.
+(15 + 6) * 7 = 147, dar 15 + 6 * 7 = 57
+Numărul 323 are cifrele 3, 2, 3; suma cifrelor este 8.
+920 km = 920.000 m; 99 m = 9900 cm; 99 cm = 990 mm
+A 19 m by 49 m rectangle has an area of 931 m² and a perimeter of 136 m.
+Un bilet costă 180,00 lei. 12 bucăți costă 2160,00 lei.
+14.05.1920 = 1920-05-14 = 14 mai 1920
+3 lei + 62 lei + 27 lei = 92 lei; 3 € + 62 € = 65 €; 3 RON
+Luna decembrie este luna 12 din an și are 31 zile.
+254 = 16 * 15 + 14; 254 // 16 = 15; 254 % 16 = 14
+La cursă: primul Sam, al doilea Lily, al treilea Mia, al patrulea Mihai. Sam a fost pe locul 1, iar Mihai pe locul 4.
+<|endoftext|>
+Un bilet costă 69,10 lei. 4 bucăți costă 276,40 lei.
+22 iulie 1919 a fost într-o zi de marți.
+Dimineața erau 29 °C, iar la prânz 4 °C: o diferență de 25 grade.
+37 l = 37.000 ml; 8180 ml = 8,18 l
+1² = 1
+40, 62, 84, 106, 128, 150, ... (din 22 în 22); urmează 172
+November 29, 1942 was a Sunday.
+223 224 225 226 227 228 229 230 231 232 233
+75% of 800 is 600
+83 lei + 7 lei + 50 lei = 140 lei; 83 € + 7 € = 90 €; 83 RON
+656 - 96 = 560
+Erau 800 de mere. Au dispărut 246 de mere. Au rămas 554 de mere.
+91 lei + 41 lei + 99 lei = 231 lei; 91 € + 41 € = 132 €; 91 RON
+Lily are 115 lei și cheltuiește 24 lei. Îi rămân 91 lei.
+Dimineața erau 32 °C, iar la prânz -3 °C: o diferență de 35 grade.
+Din 1927 până în 2000 au trecut 73 ani.
+6 ori 3 fac 18
+Diferența dintre 393 și 285 este 108, iar suma lor este 678.
+Nouă sute optzeci și trei se scrie 983. Two hundred sixty is written 260.
+568 569 570 571 572 573 574 575 576 577 578 579
+February 21, 1935 was a Thursday.
+80 km = 80.000 m; 20 m = 2000 cm; 20 cm = 200 mm
+415 + 391 + 8 = 814
+133 cm = 1 m 33 cm; 133 g; 87 t = 87.000 kg
+<|endoftext|>
+247 + 870 + 8 = 1125
+12 ori 3 fac 36
+La cursă: primul Radu, al doilea Sam, al treilea Ana, al patrulea Maria. Radu a fost pe locul 1, iar Maria pe locul 4.
+sorted([381, 772, 454, 261, 633, 59, 53, 848], reverse=True) == [848, 772, 633, 454, 381, 261, 59, 53]
+Cel mai mare dintre 979, 945, 644, 841, 105 este 979, iar cel mai mic este 105.
+445 = 8 * 55 + 5; 445 // 8 = 55; 445 % 8 = 5
+Mia are 102 lei și cheltuiește 15 lei. Îi rămân 87 lei.
+733 + 592 = 1325
+163, 169, 175, 181, 187, 193, 199, 205, 211, 217, ... (din 6 în 6); urmează 223
+65 ore = 3900 minute = 234.000 secunde; 568 minute = 9 h 28 min
+Erau 994 de monede. Au dispărut 282 de monede. Au rămas 712 monede.
+3 lei + 59 lei + 97 lei = 159 lei; 3 € + 59 € = 62 €; 3 RON
+Dublul lui 464 este 928. Jumătatea lui 928 este 464.
+Diferența dintre 764 și 43 este 721, iar suma lor este 807.
+514 < 709, 709 > 514, 514 == 514, 514 != 524, 194 <= 514
+Am plătit cu 100 lei pentru ceva de 51 lei și am primit rest 49 lei.
+Ioana are 471 de scrisori și mai primește 47 de scrisori. Acum are 518 scrisori.
+30 boxes are shared by 10 children: each one gets 3.
+78th, 79th, 80th; the 78th comes before the 79th
+Max was born in 1963. In 1970 they were 7 years old.
+A pen costs $110.50. 11 of them cost $1215.50.
+570 kg = 570.000 g; 36 kg 570 g = 36.570 g
+Orașul are 69.772.050 locuitori. The city has 69,772,050 people. Fără separatori: 69772050.
+<|endoftext|>
+117 cm = 1 m 17 cm; 117 g; 5 t = 5.000 kg
+9 times 1 is 9
+497 kg = 497.000 g; 82 kg 497 g = 82.497 g
+Cartea are 53 de pagini. După 11 pagini citite, mai rămân 42 de pagini.
+Ben are 371 de zile și mai primește 221 de zile. Acum are 592 de zile.
+414 cm = 4 m 14 cm; 414 g; 41 t = 41.000 kg
+<|endoftext|>
+La cursă: primul Elena, al doilea Andrei, al treilea Maria, al patrulea Lily. Elena a fost pe locul 1, iar Lily pe locul 4.
+Un caiet costă 147,10 lei. 11 bucăți costă 1618,10 lei.
+Înainte de 241 vine 240, iar după 241 vine 242.
+x = 491
+y = 48
+print(x + y)  # 539
+print(x * 2)  # 982
+34, 36, 38, 40, 42, 44, 46, 48, ... (din 2 în 2); urmează 50
+[323, 427, 767, 167] sortat crescător: [167, 323, 427, 767]
+Numărul 43 are cifrele 4, 3; suma cifrelor este 7.
+55 l = 55.000 ml; 5390 ml = 5,39 l
+Ben are 204 stele și mai primește 240 de stele. Acum are 444 de stele.
+Sam has 520 houses and gets 127 more. Now Sam has 647 houses.
+La cursă: primul Elena, al doilea Ana, al treilea Sara, al patrulea Sam. Elena a fost pe locul 1, iar Sam pe locul 4.
+920 - 259 = 661
+(5 + 68) * 3 = 219, dar 5 + 68 * 3 = 209
+453 + 295 = 295 + 453 = 748; 453 + 0 = 453; 453 * 1 = 453; 453 * 0 = 0
+A notebook costs $84.99. 12 of them cost $1019.88.
+88 hours = 5280 minutes; 193 minutes = 3 h 13 min; 88 weeks = 616 days
+Sunt 2 rânduri cu câte 17 scrisori: în total 34 de scrisori.
+sum([43, 9, 82, 53, 24]) = 211; max = 82; min = 9; len = 5
+696 is even; 697 is odd.
+<|endoftext|>
+98 lei + 51 lei + 78 lei = 227 lei; 98 € + 51 € = 149 €; 98 RON
+Preț: 120 lei. Reducere 50%: 60 lei. Preț nou: 60 lei.
+Double 356 is 712. Half of 712 is 356.
+40618 / 46 = 883
+x = 554
+y = 759
+print(x + y)  # 1313
+print(x * 2)  # 1108
+09:37 + 13 min = 09:50
+16 × 99 = 1584
+419 = 2 * 209 + 1; 419 // 2 = 209; 419 % 2 = 1
+Cartea are 817 pagini. După 37 de pagini citite, mai rămân 780 de pagini.
+At 80 km/h, you travel 720 km in 9 hours.
+sorted([417, 960, 237, 622, 43], reverse=True) == [960, 622, 417, 237, 43]
+29 ore = 1740 minute = 104.400 secunde; 645 minute = 10 h 45 min
+93rd, 94th, 95th; the 93rd comes before the 94th
+Diferența dintre 721 și 703 este 18, iar suma lor este 1424.
+At 100 km/h, you travel 600 km in 6 hours.
+85 lei + 36 lei + 55 lei = 176 lei; 85 € + 36 € = 121 €; 85 RON
+318 + 770 = 770 + 318 = 1088; 318 + 0 = 318; 318 * 1 = 318; 318 * 0 = 0
+27² = 729
+(17 + 38) * 10 = 550, dar 17 + 38 * 10 = 397
+Numărul 907 are cifrele 9, 0, 7; suma cifrelor este 16.
+7 * 1 = 7
+28 lei + 61 lei + 26 lei = 115 lei; 28 € + 61 € = 89 €; 28 RON
+14² = 196
+La 36 zile după 23 septembrie 1910 este 29 octombrie 1910.
+[334, 416, 122, 16, 576, 189] sortat crescător: [16, 122, 189, 334, 416, 576]
+A toy costs $24.10. 4 of them cost $96.40.
+927 - 825 = 102
+Cel mai mare dintre 852, 453, 153, 236 este 852, iar cel mai mic este 153.
+984 - 293 = 691
+26 ore = 1560 minute = 93.600 secunde; 454 minute = 7 h 34 min
+<|endoftext|>
+696 ÷ 12 = 58
+sum([92, 4, 92, 32]) = 220; max = 92; min = 4; len = 4
+La cursă: primul Max, al doilea Ben, al treilea Lily, al patrulea Elena. Max a fost pe locul 1, iar Elena pe locul 4.
+La 54 zile după 15 iunie 1976 este 8 august 1976.
+La cursă: primul Sara, al doilea Max, al treilea Lily, al patrulea Maria. Sara a fost pe locul 1, iar Maria pe locul 4.
+Preț: 120 lei. Reducere 25%: 30 lei. Preț nou: 90 lei.
+27 iulie 1984 a fost într-o zi de vineri.
+07.04.1954 = 1954-04-07 = 7 aprilie 1954
+30.09.1922 = 1922-09-30 = 30 septembrie 1922
+660 + 642 + 4 = 1306
+832 = 13 * 64 + 0; 832 // 13 = 64; 832 % 13 = 0
+Dimineața erau -1 °C, iar la prânz -16 °C: o diferență de 15 grade.
+14:58 + 28 min = 15:26
+Elena are 702 pisici și mai primește 325 de pisici. Acum are 1027 de pisici.
+Tom are 9 lei și cheltuiește 9 lei. Îi rămân 0 lei.
+Am plătit cu 100 lei pentru ceva de 91 lei și am primit rest 9 lei.
+190 km = 190.000 m; 49 m = 4900 cm; 49 cm = 490 mm
+Ana has 908 birds and gets 630 more. Now Ana has 1538 birds.
+237 comes before 238, and 239 comes after 238.
+7 kg = 7.000 g; 26 kg 7 g = 26.007 g
+Maria are 230 de trepte și mai primește 379 de trepte. Acum are 609 trepte.
+sum([74, 65, 60, 23, 65, 45]) = 332; max = 74; min = 23; len = 6
+20% din 60 = 12
+(7 + 47) * 7 = 378, dar 7 + 47 * 7 = 336
+56 × 82 = 4592
+350 + 168 = 518
+911 - 491 = 420
+<|endoftext|>
+Blocul are 106 etaje. Ioana stă la etajul 5, cu 101 etaje sub ultimul.
+Din 2033 până în 2111 au trecut 78 ani.
+sorted([346, 425, 871, 73, 268, 64, 674], reverse=True) == [871, 674, 425, 346, 268, 73, 64]
+3 l = 3.000 ml; 3310 ml = 3,31 l
+Erau 324 de case. Au dispărut 233 de case. Au rămas 91 de case.
+Erau 978 de monede. Au dispărut 501 monede. Au rămas 477 de monede.
+sum([78, 27, 35, 45, 98, 83]) = 366; max = 98; min = 27; len = 6
+<|endoftext|>
+37 hours = 2220 minutes; 590 minutes = 9 h 50 min; 37 weeks = 259 days
+Un dreptunghi de 7 m pe 26 m are aria 182 m² și perimetrul 66 m.
+9, 33, 57, 81, 105, 129, 153, 177, 201, 225, ... (din 24 în 24); urmează 249
+758 + 72 = 72 + 758 = 830; 758 + 0 = 758; 758 * 1 = 758; 758 * 0 = 0
+717 cm = 7 m 17 cm; 717 g; 42 t = 42.000 kg
+461 este un număr impar; 462 este par.
+Un dreptunghi de 53 m pe 23 m are aria 1219 m² și perimetrul 152 m.
+70 hours = 4200 minutes; 679 minutes = 11 h 19 min; 70 weeks = 490 days
+Andrei are 454 de scaune și mai primește 778 de scaune. Acum are 1232 de scaune.
+10 times 6 is 60
+502 = 3 * 167 + 1; 502 // 3 = 167; 502 % 3 = 1
+Preț: 120 lei. Reducere 10%: 12 lei. Preț nou: 108 lei.
+(95 + 80) * 4 = 700, dar 95 + 80 * 4 = 415
+Preț: 60 lei. Reducere 25%: 15 lei. Preț nou: 45 lei.
+Am plătit cu 150 lei pentru ceva de 130 lei și am primit rest 20 lei.
+Un dreptunghi de 8 m pe 28 m are aria 224 m² și perimetrul 72 m.
+Dimineața erau 8 °C, iar la prânz 32 °C: o diferență de 24 grade.
+O pâine costă 94,10 lei. 5 bucăți costă 470,50 lei.
+sorted([396, 140, 454, 406, 186, 486, 459, 534], reverse=True) == [534, 486, 459, 454, 406, 396, 186, 140]
+Blocul are 90 de etaje. Ben stă la etajul 32, cu 58 etaje sub ultimul.
+11 ** 2 == 121
+70 x 29 = 2030
+454 = patru sute cincizeci și patru = four hundred fifty-four
+Înainte de 887 vine 886, iar după 887 vine 888.
+Mia are 760 de cutii și mai primește 878 de cutii. Acum are 1638 de cutii.
+17.10.1962 = 1962-10-17 = 17 octombrie 1962
+Dimineața erau 21 °C, iar la prânz -11 °C: o diferență de 32 grade.
+Diferența dintre 435 și 105 este 330, iar suma lor este 540.
+Din 1957 până în 2008 au trecut 51 ani.
+<|endoftext|>
+Înainte de 297 vine 296, iar după 297 vine 298.
+16 lei + 69 lei + 41 lei = 126 lei; 16 € + 69 € = 85 €; 16 RON
+23:37 + 82 min = 00:59
+Un dreptunghi de 32 m pe 45 m are aria 1440 m² și perimetrul 154 m.
+32 lei + 7 lei + 42 lei = 81 lei; 32 € + 7 € = 39 €; 32 RON
+779 = șapte sute șaptezeci și nouă = seven hundred seventy-nine
+Luna aprilie este luna 4 din an și are 30 zile.
+Înainte de 793 vine 792, iar după 793 vine 794.
+La 15 zile după 31 octombrie 1962 este 15 noiembrie 1962.
+25% din 40 = 10
+sorted([974, 156, 114, 546, 809, 750, 837], reverse=True) == [974, 837, 809, 750, 546, 156, 114]
+Orașul are 43.695.099 locuitori. The city has 43,695,099 people. Fără separatori: 43695099.
+A coffee costs $164.75. 10 of them cost $1647.50.
+(19 + 16) * 10 = 350, dar 19 + 16 * 10 = 179
+Am plătit cu 150 lei pentru ceva de 134 lei și am primit rest 16 lei.
+Un dreptunghi de 39 m pe 9 m are aria 351 m² și perimetrul 96 m.
+166, 169, 172, 175, 178, 181, ... (din 3 în 3); urmează 184
+Ioana are 145 lei și cheltuiește 15 lei. Îi rămân 130 lei.
+758 < 1115, 1115 > 758, 758 == 758, 758 != 761, 356 <= 758
+A toy costs $136.99. 5 of them cost $684.95.
+1 hours = 60 minutes; 817 minutes = 13 h 37 min; 1 weeks = 7 days
+<|endoftext|>
+52569 / 99 = 531
+160 pages are shared by 10 children: each one gets 16.
+380 < 1044, 1044 > 380, 380 == 380, 380 != 387, 380 <= 663
+La 13 zile după 15 ianuarie 1966 este 28 ianuarie 1966.
+243 = 14 * 17 + 5; 243 // 14 = 17; 243 % 14 = 5
+Un caiet costă 158,99 lei. 11 bucăți costă 1748,89 lei.
+840 + 838 = 1678
+<|endoftext|>
+Luna martie este luna 3 din an și are 31 zile.
+Sunt 20 de rânduri cu câte 25 de scaune: în total 500 de scaune.
+Am plătit cu 200 lei pentru ceva de 177 lei și am primit rest 23 lei.
+49392 / 56 = 882
+La cursă: primul Ana, al doilea Sam, al treilea Mihai, al patrulea Ben. Ana a fost pe locul 1, iar Ben pe locul 4.
+April 18, 1984 was a Wednesday.
+sum([66, 48, 61, 93]) = 268; max = 93; min = 48; len = 4
+<|endoftext|>
+La 38 zile după 26 ianuarie 1912 este 4 martie 1912.
+715 kg = 715.000 g; 48 kg 715 g = 48.715 g
+9612 ÷ 89 = 108
+Cu 20 km/h, în 2 ore se parcurg 40 km.
+588 cm = 5 m 88 cm; 588 g; 55 t = 55.000 kg
+643 + 41 = 684
+635 = 10 * 63 + 5; 635 // 10 = 63; 635 % 10 = 5
+Cartea are 106 pagini. După 18 pagini citite, mai rămân 88 de pagini.
+Am plătit cu 200 lei pentru ceva de 191 lei și am primit rest 9 lei.
+187 cm = 1 m 87 cm; 187 g; 42 t = 42.000 kg
+Cartea are 661 de pagini. După 26 de pagini citite, mai rămân 635 de pagini.
+O pâine costă 162,00 lei. 6 bucăți costă 972,00 lei.
+There are 10 rows of 29 stars: 290 stars in all.
+457 458 459 460 461 462 463 464 465 466 467 468
+La cursă: primul Maria, al doilea Ben, al treilea Mihai, al patrulea Sam. Maria a fost pe locul 1, iar Sam pe locul 4.
+662 + 272 = 934
+<|endoftext|>
+19:39 + 164 min = 22:23
+587 kg = 587.000 g; 58 kg 587 g = 58.587 g
+543 km = 543.000 m; 44 m = 4400 cm; 44 cm = 440 mm
+631 - 56 = 575
+(69 + 20) * 5 = 445, dar 69 + 20 * 5 = 169
+12 ori 10 fac 120
+74 ore = 4440 minute = 266.400 secunde; 293 minute = 4 h 53 min
+610 + 271 = 881
+Sara s-a născut în 1950. În 2005 avea 55 ani.
+786 - 219 = 567
+Orașul are 47.619.140 locuitori. The city has 47,619,140 people. Fără separatori: 47619140.
+Ioana has 525 days and gets 934 more. Now Ioana has 1459 days.
+57 * 41 = 2337
+158 < 866, 866 > 158, 158 == 158, 158 != 168, 158 <= 707
+701 + 749 = 1450
+A toy costs $68.10. 6 of them cost $408.60.
+390 km = 390.000 m; 85 m = 8500 cm; 85 cm = 850 mm
+26th, 27th, 28th; the 26th comes before the 27th
+Cartea are 391 de pagini. După 7 pagini citite, mai rămân 384 de pagini.
+(64 + 46) * 3 = 330, dar 64 + 46 * 3 = 202
+103rd, 104th, 105th; the 103rd comes before the 104th
+Erau 439 de zile. Au dispărut 146 de zile. Au rămas 293 de zile.
+March 1, 1977 was a Tuesday.
+sum([65, 98, 13, 41, 19]) = 236; max = 98; min = 13; len = 5
+<|endoftext|>
+99 comes before 100, and 101 comes after 100.
+Un bilet costă 193,00 lei. 6 bucăți costă 1158,00 lei.
+6 aprilie 1968 a fost într-o zi de sâmbătă.
+Preț: 20 lei. Reducere 20%: 4 lei. Preț nou: 16 lei.
+Luna octombrie este luna 10 din an și are 31 zile.
+37 * 78 = 2886
+August 14, 1907 was a Wednesday.
+5 times 2 is 10
+42 l = 42.000 ml; 8710 ml = 8,71 l
+There are 21 rows of 9 steps: 189 steps in all.
+28 hours = 1680 minutes; 719 minutes = 11 h 59 min; 28 weeks = 196 days
+315 rotunjit la zeci este 320; la sute este 300.
+Sara was born in 1900. In 1933 they were 33 years old.
+33 * 51 = 1683
+40 × 49 = 1960
+39 < 496, 496 > 39, 39 == 39, 39 != 44, 39 <= 456
+Înainte de 668 vine 667, iar după 668 vine 669.
+4896 : 68 = 72
+113 114 115 116 117 118 119 120
+x = 315
+y = 219
+print(x + y)  # 534
+print(x * 2)  # 630
+Erau 946 de scaune. Au dispărut 272 de scaune. Au rămas 674 de scaune.
+Diferența dintre 895 și 10 este 885, iar suma lor este 905.
+14816 ÷ 32 = 463
+<|endoftext|>
+199 + 651 = 850
+Preț: 20 lei. Reducere 20%: 4 lei. Preț nou: 16 lei.
+Double 467 is 934. Half of 934 is 467.
+36 lei + 46 lei + 34 lei = 116 lei; 36 € + 46 € = 82 €; 36 RON
+Cartea are 596 de pagini. După 30 de pagini citite, mai rămân 566 de pagini.
+184 < 962, 962 > 184, 184 == 184, 184 != 193, 184 <= 777
+632 + 213 = 845
+Preț: 200 lei. Reducere 10%: 20 lei. Preț nou: 180 lei.
+420 is even; 421 is odd.
+<|endoftext|>
+x = 45
+y = 222
+print(x + y)  # 267
+print(x * 2)  # 90
+546 comes before 547, and 548 comes after 547.
+491 - 215 = 276
+413 km = 413.000 m; 37 m = 3700 cm; 37 cm = 370 mm
+sum([22, 27, 72, 59, 84, 13]) = 277; max = 84; min = 13; len = 6
+Mihai are 680 de mașini și mai primește 416 mașini. Acum are 1096 de mașini.
+Lily was born in 1985. In 2051 they were 66 years old.
+58, 71, 84, 97, 110, 123, 136, 149, 162, ... (din 13 în 13); urmează 175
+Sunt 4 rânduri cu câte 2 scrisori: în total 8 scrisori.
+Dimineața erau -13 °C, iar la prânz 20 °C: o diferență de 33 grade.
+Dimineața erau 2 °C, iar la prânz 12 °C: o diferență de 10 grade.
+21² = 441
+703 = 17 * 41 + 6; 703 // 17 = 41; 703 % 17 = 6
+[260, 123, 293, 265, 25, 579, 86, 332] sortat crescător: [25, 86, 123, 260, 265, 293, 332, 579]
+24 ore = 1440 minute = 86.400 secunde; 679 minute = 11 h 19 min
+7 times 11 is 77
+Numărul 888 are cifrele 8, 8, 8; suma cifrelor este 24.
+O sută șapte se scrie 107. Five hundred seventy-eight is written 578.
+36 = treizeci și șase = thirty-six
+Dublul lui 8 este 16. Jumătatea lui 16 este 8.
+23:54 + 15 min = 00:09
+524 + 202 + 8 = 734
+Ana are 239 de ouă și mai primește 85 de ouă. Acum are 324 de ouă.
+<|endoftext|>
+(5 + 55) * 11 = 660, dar 5 + 55 * 11 = 610
+Diferența dintre 959 și 263 este 696, iar suma lor este 1222.
+sum([65, 54, 34, 56, 43, 72]) = 324; max = 72; min = 34; len = 6
+Orașul are 21.526.010 locuitori. The city has 21,526,010 people. Fără separatori: 21526010.
+293 294 295 296 297 298 299 300 301 302
+Orașul are 38.434.924 locuitori. The city has 38,434,924 people. Fără separatori: 38434924.
+555 = 10 * 55 + 5; 555 // 10 = 55; 555 % 10 = 5
+673 < 748, 748 > 673, 673 == 673, 673 != 679, 74 <= 673
+31² = 961
+sorted([155, 115, 393, 58, 176], reverse=True) == [393, 176, 155, 115, 58]
+The difference between 562 and 479 is 83, and their sum is 1041.
+25% din 800 = 200
+Luna noiembrie este luna 11 din an și are 30 zile.
+La 53 zile după 29 octombrie 1914 este 21 decembrie 1914.
+447 448 449 450 451 452 453 454 455
+7 times 2 is 14
+<|endoftext|>
+23 l = 23.000 ml; 9940 ml = 9,94 l
+sorted([209, 488, 969, 721, 238, 367, 631, 540], reverse=True) == [969, 721, 631, 540, 488, 367, 238, 209]
+Maria are 730 de păsări și mai primește 167 de păsări. Acum are 897 de păsări.
+Blocul are 45 de etaje. Lily stă la etajul 23, cu 22 etaje sub ultimul.
+A ticket costs $7.50. 5 of them cost $37.50.
+Orașul are 80.081.287 locuitori. The city has 80,081,287 people. Fără separatori: 80081287.
+22 pencils are shared by 11 children: each one gets 2.
+Cinci sute șaptezeci și unu se scrie 571. Seven hundred sixty-two is written 762.
+50% of 200 is 100
+50 lei + 14 lei + 91 lei = 155 lei; 50 € + 14 € = 64 €; 50 RON
+April 27, 1943 was a Tuesday.
+La cursă: primul Lily, al doilea Elena, al treilea Ana, al patrulea Maria. Lily a fost pe locul 1, iar Maria pe locul 4.
+13 ianuarie 2018 a fost într-o zi de sâmbătă.
+450 km = 450.000 m; 41 m = 4100 cm; 41 cm = 410 mm
+La cursă: primul Elena, al doilea Sam, al treilea Max, al patrulea Radu. Elena a fost pe locul 1, iar Radu pe locul 4.
+415 + 753 = 1168
+<|endoftext|>
+There are 7 rows of 14 letters: 98 letters in all.
+sum([72, 60, 92, 37]) = 261; max = 92; min = 37; len = 4
+610 km = 610.000 m; 33 m = 3300 cm; 33 cm = 330 mm
+101st, 102nd, 103rd; the 101st comes before the 102nd
+72 l = 72.000 ml; 9490 ml = 9,49 l
+Am plătit cu 200 lei pentru ceva de 165 lei și am primit rest 35 lei.
+<|endoftext|>
+A coffee costs $9.10. 12 of them cost $109.20.
+Nouă sute șaizeci se scrie 960. Two hundred seventy-seven is written 277.
+540 / 60 = 9
+Un caiet costă 61,00 lei. 5 bucăți costă 305,00 lei.
+sorted([592, 673, 116, 44], reverse=True) == [673, 592, 116, 44]
+1050 : 7 = 150
+Cartea are 637 de pagini. După 32 de pagini citite, mai rămân 605 pagini.
+136 trees are shared by 8 children: each one gets 17.
+176 cm = 1 m 76 cm; 176 g; 42 t = 42.000 kg
+24 de cărți se împart la 6 copii: fiecare primește 4.
+x = 678
+y = 48
+print(x + y)  # 726
+print(x * 2)  # 1356
+98 hours = 5880 minutes; 638 minutes = 10 h 38 min; 98 weeks = 686 days
+Am plătit cu 50 lei pentru ceva de 31 lei și am primit rest 19 lei.
+798 cm = 7 m 98 cm; 798 g; 17 t = 17.000 kg
+O minge costă 191,00 lei. 7 bucăți costă 1337,00 lei.
+Opt sute treizeci și trei se scrie 833. Six hundred ninety is written 690.
+La 22 zile după 9 aprilie 2036 este 1 mai 2036.
+146 = o sută patruzeci și șase = one hundred forty-six
+<|endoftext|>
+921 is odd; 922 is even.
+Double 101 is 202. Half of 202 is 101.
+5 times 1 is 5
+Cel mai mare dintre 783, 495, 92, 528, 818, 852, 282 este 852, iar cel mai mic este 92.
+111 + 436 + 8 = 555
+20% din 80 = 16
+La cursă: primul Andrei, al doilea Maria, al treilea Sam, al patrulea Ben. Andrei a fost pe locul 1, iar Ben pe locul 4.
+Am plătit cu 100 lei pentru ceva de 88 lei și am primit rest 12 lei.
+At 60 km/h, you travel 360 km in 6 hours.
+sorted([955, 401, 347, 586], reverse=True) == [955, 586, 401, 347]
+18:50 + 177 min = 21:47
+22 ** 2 == 484
+108 coins are shared by 9 children: each one gets 12.
+<|endoftext|>
+(80 + 97) * 2 = 354, dar 80 + 97 * 2 = 274
+x = 902
+y = 548
+print(x + y)  # 1450
+print(x * 2)  # 1804
+17 iunie 2011 a fost într-o zi de vineri.
+50% din 200 = 100
+30.12.2015 = 2015-12-30 = 30 decembrie 2015
+Erau 679 de păsări. Au dispărut 506 păsări. Au rămas 173 de păsări.
+Maria are 799 de flori și mai primește 39 de flori. Acum are 838 de flori.
+663 + 526 = 526 + 663 = 1189; 663 + 0 = 663; 663 * 1 = 663; 663 * 0 = 0
+25% din 20 = 5
+Erau 592 de cutii. Au dispărut 303 cutii. Au rămas 289 de cutii.
+269 + 818 + 7 = 1094
+902 + 689 = 689 + 902 = 1591; 902 + 0 = 902; 902 * 1 = 902; 902 * 0 = 0
+82nd, 83rd, 84th; the 82nd comes before the 83rd
+sum([79, 80, 89]) = 248; max = 89; min = 79; len = 3
+07:39 + 91 min = 09:10
+Un caiet costă 183,00 lei. 10 bucăți costă 1830,00 lei.
+Sara s-a născut în 2017. În 2021 avea 4 ani.
+Max has 289 letters and gets 825 more. Now Max has 1114 letters.
+441 = patru sute patruzeci și unu = four hundred forty-one
+Preț: 200 lei. Reducere 25%: 50 lei. Preț nou: 150 lei.
+176 pencils are shared by 11 children: each one gets 16.
+Un dreptunghi de 51 m pe 41 m are aria 2091 m² și perimetrul 184 m.
+800 cm = 8 m 0 cm; 800 g; 31 t = 31.000 kg
+Numărul 974 are cifrele 9, 7, 4; suma cifrelor este 20.
+La 17 zile după 1 decembrie 1970 este 18 decembrie 1970.
+Înainte de 634 vine 633, iar după 634 vine 635.
+O cafea costă 112,50 lei. 3 bucăți costă 337,50 lei.
+Un bilet costă 66,25 lei. 5 bucăți costă 331,25 lei.
+<|endoftext|>
+From 1901 to 1902 is 1 years.
+30.01.1946 = 1946-01-30 = 30 ianuarie 1946
+10 l = 10.000 ml; 2050 ml = 2,05 l
+2nd, 3rd, 4th; the 2nd comes before the 3rd
+Sara are 196 lei și cheltuiește 12 lei. Îi rămân 184 lei.
+La 11 zile după 11 mai 1974 este 22 mai 1974.
+Double 436 is 872. Half of 872 is 436.
+519 < 1130, 1130 > 519, 519 == 519, 519 != 525, 519 <= 610
+299 + 634 + 6 = 939
+791 comes before 792, and 793 comes after 792.
+A coffee costs $6.00. 5 of them cost $30.00.
+99, 108, 117, 126, 135, 144, 153, ... (din 9 în 9); urmează 162
+384 - 267 = 117
+There are 14 rows of 26 coins: 364 coins in all.
+36 hours = 2160 minutes; 294 minutes = 4 h 54 min; 36 weeks = 252 days
+A pen costs $40.10. 11 of them cost $441.10.
+From 1912 to 1922 is 10 years.
+21 ** 2 == 441
+955 is odd; 956 is even.
+Am plătit cu 100 lei pentru ceva de 50 lei și am primit rest 50 lei.
+Sunt 13 rânduri cu câte 20 de copaci: în total 260 de copaci.
+17 iulie 1967 a fost într-o zi de luni.
+January 30, 1936 was a Thursday.
+Lily are 881 de cutii și mai primește 706 cutii. Acum are 1587 de cutii.
+226 kg = 226.000 g; 80 kg 226 g = 80.226 g
+Dimineața erau 31 °C, iar la prânz 29 °C: o diferență de 2 grade.
+Ben are 389 de cutii și mai primește 647 de cutii. Acum are 1036 de cutii.
+<|endoftext|>
+Am plătit cu 200 lei pentru ceva de 175 lei și am primit rest 25 lei.
+Erau 574 de mere. Au dispărut 15 mere. Au rămas 559 de mere.
+37, 42, 47, 52, 57, ... (din 5 în 5); urmează 62
+42nd, 43rd, 44th; the 42nd comes before the 43rd
+222 cm = 2 m 22 cm; 222 g; 51 t = 51.000 kg
+Blocul are 67 de etaje. Sara stă la etajul 16, cu 51 etaje sub ultimul.
+155 + 250 + 5 = 410
+<|endoftext|>
+2 times 6 is 12
+580 = 6 * 96 + 4; 580 // 6 = 96; 580 % 6 = 4
+Am plătit cu 50 lei pentru ceva de 31 lei și am primit rest 19 lei.
+Double 342 is 684. Half of 684 is 342.
+10 ori 8 fac 80
+La cursă: primul Maria, al doilea Ben, al treilea Andrei, al patrulea Ioana. Maria a fost pe locul 1, iar Ioana pe locul 4.
+290 kg = 290.000 g; 14 kg 290 g = 14.290 g
+867 cm = 8 m 67 cm; 867 g; 55 t = 55.000 kg
+857 - 307 = 550
+7 februarie 2014 a fost într-o zi de vineri.
+La 28 zile după 21 septembrie 1953 este 19 octombrie 1953.
+sum([82, 13, 21, 64]) = 180; max = 82; min = 13; len = 4
+391 + 969 = 1360
+O carte costă 125,50 lei. 10 bucăți costă 1255,00 lei.
+Lily has 610 coins and gets 684 more. Now Lily has 1294 coins.
+Andrei are 3 lei și cheltuiește 3 lei. Îi rămân 0 lei.
+5 l = 5.000 ml; 3240 ml = 3,24 l
+27.02.2026 = 2026-02-27 = 27 februarie 2026
+Mihai are 37 lei și cheltuiește 30 lei. Îi rămân 7 lei.
+Am plătit cu 50 lei pentru ceva de 19 lei și am primit rest 31 lei.
+542 + 419 = 419 + 542 = 961; 542 + 0 = 542; 542 * 1 = 542; 542 * 0 = 0
+Numărul 174 are cifrele 1, 7, 4; suma cifrelor este 12.
+From 2024 to 2086 is 62 years.
+<|endoftext|>
+65 ore = 3900 minute = 234.000 secunde; 828 minute = 13 h 48 min
+9, 29, 49, 69, 89, 109, 129, ... (din 20 în 20); urmează 149
+The difference between 666 and 540 is 126, and their sum is 1206.
+4 martie 1925 a fost într-o zi de miercuri.
+Cel mai mare dintre 958, 683, 954, 763, 367, 462 este 958, iar cel mai mic este 367.
+O sută nouăzeci și șapte se scrie 197. Nine hundred sixteen is written 916.
+84 flowers are shared by 7 children: each one gets 12.
+Cu 50 km/h, în 3 ore se parcurg 150 km.
+Tom has 669 pencils and gets 226 more. Now Tom has 895 pencils.
+Radu are 54 de mere și mai primește 984 de mere. Acum are 1038 de mere.
+333 km = 333.000 m; 92 m = 9200 cm; 92 cm = 920 mm
+91 * 81 = 7371
+Orașul are 46.630.732 locuitori. The city has 46,630,732 people. Fără separatori: 46630732.
+904 - 871 = 33
+Luna aprilie este luna 4 din an și are 30 zile.
+0² = 0
+2 times 10 is 20
+Ioana are 572 de ferestre și mai primește 661 de ferestre. Acum are 1233 de ferestre.
+06:08 + 36 min = 06:44
+15 l = 15.000 ml; 7050 ml = 7,05 l
+Înainte de 9 vine 8, iar după 9 vine 10.
+Ioana are 184 lei și cheltuiește 24 lei. Îi rămân 160 lei.
+14:22 + 75 min = 15:37
+Erau 1001 case. Au dispărut 192 de case. Au rămas 809 case.
+869 - 54 = 815
+sorted([474, 2, 999, 805, 652, 251, 135, 728], reverse=True) == [999, 805, 728, 652, 474, 251, 135, 2]
+Luna aprilie este luna 4 din an și are 30 zile.
+80 hours = 4800 minutes; 865 minutes = 14 h 25 min; 80 weeks = 560 days
+Dublul lui 177 este 354. Jumătatea lui 354 este 177.
+There are 27 rows of 19 cars: 513 cars in all.
+<|endoftext|>
+48th, 49th, 50th; the 48th comes before the 49th
+948 kg = 948.000 g; 64 kg 948 g = 64.948 g
+Numărul 443 are cifrele 4, 4, 3; suma cifrelor este 11.
+Un dreptunghi de 38 m pe 21 m are aria 798 m² și perimetrul 118 m.
+10 ore = 600 minute = 36.000 secunde; 667 minute = 11 h 7 min
+357 rotunjit la zeci este 360; la sute este 400.
+x = 337
+y = 8
+print(x + y)  # 345
+print(x * 2)  # 674
+30.09.2021 = 2021-09-30 = 30 septembrie 2021
+722 - 521 = 201
+20755 ÷ 35 = 593
+961 cm = 9 m 61 cm; 961 g; 24 t = 24.000 kg
+A loaf of bread costs $64.99. 8 of them cost $519.92.
+O carte costă 93,25 lei. 6 bucăți costă 559,50 lei.
+133 cm = 1 m 33 cm; 133 g; 88 t = 88.000 kg
+9 ori 9 fac 81
+134, 151, 168, 185, 202, 219, 236, 253, 270, 287, ... (din 17 în 17); urmează 304
+18.06.1974 = 1974-06-18 = 18 iunie 1974
+[966, 522, 545, 986, 58] sortat crescător: [58, 522, 545, 966, 986]
+881 kg = 881.000 g; 71 kg 881 g = 71.881 g
+Cel mai mare dintre 272, 235, 369, 340, 748, 141, 96, 261 este 748, iar cel mai mic este 96.
+424 = patru sute douăzeci și patru = four hundred twenty-four
+Am plătit cu 200 lei pentru ceva de 173 lei și am primit rest 27 lei.
+Orașul are 64.756.983 locuitori. The city has 64,756,983 people. Fără separatori: 64756983.
+122 + 599 = 721
+63rd, 64th, 65th; the 63rd comes before the 64th
+Am plătit cu 50 lei pentru ceva de 19 lei și am primit rest 31 lei.
+50% din 200 = 100
+Diferența dintre 991 și 308 este 683, iar suma lor este 1299.
+941 < 1366, 1366 > 941, 941 == 941, 941 != 945, 424 <= 941
+Sam s-a născut în 2030. În 2059 avea 29 ani.
+<|endoftext|>
+36860 ÷ 76 = 485
+16 ore = 960 minute = 57.600 secunde; 769 minute = 12 h 49 min
+At 4 km/h, you travel 12 km in 3 hours.
+41st, 42nd, 43rd; the 41st comes before the 42nd
+The difference between 794 and 217 is 577, and their sum is 1011.
+28.04.1985 = 1985-04-28 = 28 aprilie 1985
+<|endoftext|>
+53rd, 54th, 55th; the 53rd comes before the 54th
+61 hours = 3660 minutes; 592 minutes = 9 h 52 min; 61 weeks = 427 days
+Blocul are 55 de etaje. Maria stă la etajul 5, cu 50 etaje sub ultimul.
+Mia has 460 flowers and gets 934 more. Now Mia has 1394 flowers.
+Am plătit cu 100 lei pentru ceva de 82 lei și am primit rest 18 lei.
+18, 21, 24, 27, 30, 33, ... (din 3 în 3); urmează 36
+<|endoftext|>
+29 hours = 1740 minutes; 389 minutes = 6 h 29 min; 29 weeks = 203 days
+2 hours = 120 minutes; 275 minutes = 4 h 35 min; 2 weeks = 14 days
+125 rotunjit la zeci este 130; la sute este 100.
+706 cm = 7 m 6 cm; 706 g; 54 t = 54.000 kg
+75537 / 99 = 763
+Tom are 111 lei și cheltuiește 6 lei. Îi rămân 105 lei.
+Mia s-a născut în 1954. În 1959 avea 5 ani.
+96 hours = 5760 minutes; 270 minutes = 4 h 30 min; 96 weeks = 672 days
+89 * 4 = 356
+Blocul are 78 de etaje. Max stă la etajul 11, cu 67 etaje sub ultimul.
+991 + 271 = 1262
+28 martie 1983 a fost într-o zi de luni.
+393 394 395 396 397 398
+Preț: 120 lei. Reducere 50%: 60 lei. Preț nou: 60 lei.
+8 + 130 = 130 + 8 = 138; 8 + 0 = 8; 8 * 1 = 8; 8 * 0 = 0
+sum([70, 66, 37, 11, 6, 54]) = 244; max = 70; min = 6; len = 6
+58 * 46 = 2668
+340 kg = 340.000 g; 85 kg 340 g = 85.340 g
+Ioana are 210 creioane și mai primește 618 creioane. Acum are 828 de creioane.
+La 48 zile după 23 august 1914 este 10 octombrie 1914.
+<|endoftext|>
+57 lei + 50 lei + 47 lei = 154 lei; 57 € + 50 € = 107 €; 57 RON
+Max are 164 lei și cheltuiește 27 lei. Îi rămân 137 lei.
+179 + 315 + 4 = 498
+The difference between 793 and 137 is 656, and their sum is 930.
+496 < 1015, 1015 > 496, 496 == 496, 496 != 506, 496 <= 518
+Luna septembrie este luna 9 din an și are 30 zile.
+Erau 701 monede. Au dispărut 518 monede. Au rămas 183 de monede.
+O carte costă 172,75 lei. 5 bucăți costă 863,75 lei.
+Sam has 282 days and gets 626 more. Now Sam has 908 days.
+452 - 399 = 53
+15.07.1940 = 1940-07-15 = 15 iulie 1940
+793 + 696 = 696 + 793 = 1489; 793 + 0 = 793; 793 * 1 = 793; 793 * 0 = 0
+158 rotunjit la zeci este 160; la sute este 200.
+Numărul 678 are cifrele 6, 7, 8; suma cifrelor este 21.
+Șaptezeci și șapte se scrie 77. Two is written 2.
+<|endoftext|>
+Ana has 136 houses and gets 563 more. Now Ana has 699 houses.
+There are 8 rows of 28 houses: 224 houses in all.
+sum([42, 64, 13, 1, 84, 7]) = 211; max = 84; min = 1; len = 6
+20% of 40 is 8
+There are 24 rows of 27 steps: 648 steps in all.
+Diferența dintre 807 și 317 este 490, iar suma lor este 1124.
+Double 12 is 24. Half of 24 is 12.
+239 + 262 = 262 + 239 = 501; 239 + 0 = 239; 239 * 1 = 239; 239 * 0 = 0
+<|endoftext|>
+79 + 134 = 213
+21 l = 21.000 ml; 2420 ml = 2,42 l
+631 + 471 = 1102
+Numărul 202 are cifrele 2, 0, 2; suma cifrelor este 4.
+x = 835
+y = 97
+print(x + y)  # 932
+print(x * 2)  # 1670
+845 + 826 + 6 = 1677
+Erau 308 ferestre. Au dispărut 144 de ferestre. Au rămas 164 de ferestre.
+Preț: 20 lei. Reducere 10%: 2 lei. Preț nou: 18 lei.
+406 rotunjit la zeci este 410; la sute este 400.
+26 lei + 67 lei + 95 lei = 188 lei; 26 € + 67 € = 93 €; 26 RON
+183, 195, 207, 219, 231, 243, 255, 267, ... (din 12 în 12); urmează 279
+2 ori 12 fac 24
+Luna august este luna 8 din an și are 31 zile.
+Am plătit cu 150 lei pentru ceva de 118 lei și am primit rest 32 lei.
+932 + 697 + 6 = 1635
+859 860 861 862 863 864 865 866
+La 13 zile după 9 decembrie 1900 este 22 decembrie 1900.
+Erau 822 de ouă. Au dispărut 737 de ouă. Au rămas 85 de ouă.
+318 = trei sute optsprezece = three hundred eighteen
+32 hours = 1920 minutes; 852 minutes = 14 h 12 min; 32 weeks = 224 days
+July 1, 2019 was a Monday.
+<|endoftext|>
+Luna august este luna 8 din an și are 31 zile.
+Un pix costă 176,00 lei. 5 bucăți costă 880,00 lei.
+175 + 202 + 8 = 385
+91st, 92nd, 93rd; the 91st comes before the 92nd
+1 ori 2 fac 2
+Erau 689 de trepte. Au dispărut 61 de trepte. Au rămas 628 de trepte.
+<|endoftext|>
+A toy costs $181.99. 9 of them cost $1637.91.
+A pen costs $103.50. 5 of them cost $517.50.
+Cel mai mare dintre 431, 579, 258, 621, 742, 132, 95 este 742, iar cel mai mic este 95.
+(59 + 55) * 6 = 684, dar 59 + 55 * 6 = 389
+312 + 522 + 4 = 838
+Ana was born in 1983. In 2050 they were 67 years old.
+Din 2023 până în 2076 au trecut 53 ani.
+<|endoftext|>
+Am plătit cu 150 lei pentru ceva de 106 lei și am primit rest 44 lei.
+518 - 29 = 489
+x = 759
+y = 99
+print(x + y)  # 858
+print(x * 2)  # 1518
+534 535 536 537 538 539
+29.10.2012 = 2012-10-29 = 29 octombrie 2012
+35th, 36th, 37th; the 35th comes before the 36th
+8 ori 9 fac 72
+930 = nouă sute treizeci = nine hundred thirty
+23² = 529
+Ben s-a născut în 1971. În 2028 avea 57 ani.
+Cel mai mare dintre 717, 489, 256, 652, 920 este 920, iar cel mai mic este 256.
+Dimineața erau 18 °C, iar la prânz -17 °C: o diferență de 35 grade.
+824 + 505 = 505 + 824 = 1329; 824 + 0 = 824; 824 * 1 = 824; 824 * 0 = 0
+148 + 909 = 909 + 148 = 1057; 148 + 0 = 148; 148 * 1 = 148; 148 * 0 = 0
+O sută cincizeci și șase se scrie 156. Eight hundred ninety-nine is written 899.
+Un dreptunghi de 11 m pe 51 m are aria 561 m² și perimetrul 124 m.
+La 40 zile după 29 mai 1948 este 8 iulie 1948.
+33 × 62 = 2046
+Luna mai este luna 5 din an și are 31 zile.
+Lily are 39 lei și cheltuiește 12 lei. Îi rămân 27 lei.
+803 + 908 + 7 = 1718
+Preț: 20 lei. Reducere 20%: 4 lei. Preț nou: 16 lei.
+31² = 961
+4 iulie 1938 a fost într-o zi de luni.
+Erau 418 flori. Au dispărut 329 de flori. Au rămas 89 de flori.
+La cursă: primul Elena, al doilea Tom, al treilea Ana, al patrulea Maria. Elena a fost pe locul 1, iar Maria pe locul 4.
+<|endoftext|>
+603 rotunjit la zeci este 600; la sute este 600.
+13728 : 52 = 264
+286 + 381 = 381 + 286 = 667; 286 + 0 = 286; 286 * 1 = 286; 286 * 0 = 0
+Dublul lui 455 este 910. Jumătatea lui 910 este 455.
+Sunt 6 rânduri cu câte 8 mașini: în total 48 de mașini.
+75% of 20 is 15
+230 este un număr par; 231 este impar.
+106 + 684 = 684 + 106 = 790; 106 + 0 = 106; 106 * 1 = 106; 106 * 0 = 0
+Erau 931 de păsări. Au dispărut 147 de păsări. Au rămas 784 de păsări.
+11 lei + 64 lei + 77 lei = 152 lei; 11 € + 64 € = 75 €; 11 RON
+50869 ÷ 91 = 559
+Cel mai mare dintre 95, 760, 148, 935, 927, 834, 391 este 935, iar cel mai mic este 95.
+<|endoftext|>
+La 10 zile după 21 iulie 2031 este 31 iulie 2031.
+7645 ÷ 11 = 695
+13:43 + 102 min = 15:25
+Diferența dintre 879 și 842 este 37, iar suma lor este 1721.
+396 is even; 397 is odd.
+29.06.2012 = 2012-06-29 = 29 iunie 2012
+(94 + 85) * 3 = 537, dar 94 + 85 * 3 = 349
+902 - 334 = 568
+sum([15, 86, 50, 7, 3, 17]) = 178; max = 86; min = 3; len = 6
+<|endoftext|>
+Tom are 519 ouă și mai primește 499 de ouă. Acum are 1018 ouă.
+142 + 582 + 11 = 735
+Max are 195 lei și cheltuiește 33 lei. Îi rămân 162 lei.
+31 + 852 = 852 + 31 = 883; 31 + 0 = 31; 31 * 1 = 31; 31 * 0 = 0
+Lily are 118 lei și cheltuiește 21 lei. Îi rămân 97 lei.
+4 lei + 99 lei + 68 lei = 171 lei; 4 € + 99 € = 103 €; 4 RON
+Max has 113 steps and gets 828 more. Now Max has 941 steps.
+Mia was born in 1923. In 1996 they were 73 years old.
+September 25, 1921 was a Sunday.
+97th, 98th, 99th; the 97th comes before the 98th
+A pen costs $13.10. 9 of them cost $117.90.
+358 + 78 = 78 + 358 = 436; 358 + 0 = 358; 358 * 1 = 358; 358 * 0 = 0
+(81 + 36) * 3 = 351, dar 81 + 36 * 3 = 189
+<|endoftext|>
+O jucărie costă 178,50 lei. 4 bucăți costă 714,00 lei.
+The difference between 556 and 454 is 102, and their sum is 1010.
+[481, 152, 203, 201, 185, 313] sortat crescător: [152, 185, 201, 203, 313, 481]
+x = 968
+y = 172
+print(x + y)  # 1140
+print(x * 2)  # 1936
+Cel mai mare dintre 911, 957, 407, 696, 95, 919, 832 este 957, iar cel mai mic este 95.
+367 = trei sute șaizeci și șapte = three hundred sixty-seven
+153 154 155 156 157 158 159 160 161 162
+29.07.1900 = 1900-07-29 = 29 iulie 1900
+641 - 218 = 423
+Maria has 665 pages and gets 39 more. Now Maria has 704 pages.
+A ticket costs $165.00. 3 of them cost $495.00.
+Ioana are 911 monede și mai primește 33 de monede. Acum are 944 de monede.
+12 iulie 1957 a fost într-o zi de vineri.
+79 lei + 67 lei + 7 lei = 153 lei; 79 € + 67 € = 146 €; 79 RON
+463 = 18 * 25 + 13; 463 // 18 = 25; 463 % 18 = 13
+Din 1920 până în 1940 au trecut 20 ani.
+7 august 1920 a fost într-o zi de sâmbătă.
+938 = nouă sute treizeci și opt = nine hundred thirty-eight
+7 august 1907 a fost într-o zi de miercuri.
+253 + 31 = 31 + 253 = 284; 253 + 0 = 253; 253 * 1 = 253; 253 * 0 = 0
+766 este un număr par; 767 este impar.
+La 59 zile după 7 august 1964 este 5 octombrie 1964.
+A notebook costs $115.50. 11 of them cost $1270.50.
+2 times 2 is 4
+946 cm = 9 m 46 cm; 946 g; 32 t = 32.000 kg
+x = 904
+y = 935
+print(x + y)  # 1839
+print(x * 2)  # 1808
+sorted([732, 416, 216, 475, 968], reverse=True) == [968, 732, 475, 416, 216]
+sum([48, 19, 73]) = 140; max = 73; min = 19; len = 3
+308 + 262 = 262 + 308 = 570; 308 + 0 = 308; 308 * 1 = 308; 308 * 0 = 0
+Blocul are 68 de etaje. Sam stă la etajul 26, cu 42 etaje sub ultimul.
+<|endoftext|>
+From 1926 to 1968 is 42 years.
+612 < 659, 659 > 612, 612 == 612, 612 != 624, 46 <= 612
+827 + 110 + 12 = 949
+Dublul lui 288 este 576. Jumătatea lui 576 este 288.
+Cel mai mare dintre 510, 521, 772, 218, 821, 879, 284 este 879, iar cel mai mic este 218.
+Dublul lui 114 este 228. Jumătatea lui 228 este 114.
+50% of 60 is 30
+Preț: 200 lei. Reducere 25%: 50 lei. Preț nou: 150 lei.
+750 kg = 750.000 g; 85 kg 750 g = 85.750 g
+388 389 390 391 392 393 394 395 396 397
+1 ** 2 == 1
+30th, 31st, 32nd; the 30th comes before the 31st
+21st, 22nd, 23rd; the 21st comes before the 22nd
+Dublul lui 427 este 854. Jumătatea lui 854 este 427.
+33 ore = 1980 minute = 118.800 secunde; 952 minute = 15 h 52 min
+Orașul are 83.886.027 locuitori. The city has 83,886,027 people. Fără separatori: 83886027.
+Ben are 49 de păsări și mai primește 254 de păsări. Acum are 303 păsări.
+14 ore = 840 minute = 50.400 secunde; 192 minute = 3 h 12 min
+17:48 + 93 min = 19:21
+Luna aprilie este luna 4 din an și are 30 zile.
+Luna februarie este luna 2 din an și are 28 zile (29 în anii bisecți).
+11 ori 6 fac 66
+Preț: 60 lei. Reducere 50%: 30 lei. Preț nou: 30 lei.
+7 times 4 is 28
+<|endoftext|>
+A loaf of bread costs $85.99. 10 of them cost $859.90.
+144, 150, 156, 162, 168, 174, 180, 186, ... (din 6 în 6); urmează 192
+19 mai 2025 a fost într-o zi de luni.
+Cel mai mare dintre 544, 361, 355, 677, 834, 864, 565 este 864, iar cel mai mic este 355.
+Blocul are 47 de etaje. Maria stă la etajul 6, cu 41 etaje sub ultimul.
+50% of 480 is 240
+Orașul are 91.301.127 locuitori. The city has 91,301,127 people. Fără separatori: 91301127.
+O minge costă 74,50 lei. 11 bucăți costă 819,50 lei.
+La 31 zile după 25 august 2025 este 25 septembrie 2025.
+4 x 10 = 40
+453 - 92 = 361
+Un caiet costă 22,75 lei. 9 bucăți costă 204,75 lei.
+sum([37, 1, 77, 32, 69, 81]) = 297; max = 81; min = 1; len = 6
+1 times 4 is 4
+Cu 4 km/h, în 3 ore se parcurg 12 km.
+Lily s-a născut în 1913. În 1953 avea 40 ani.
+67 = șaizeci și șapte = sixty-seven
+14 hours = 840 minutes; 644 minutes = 10 h 44 min; 14 weeks = 98 days
+23, 31, 39, 47, 55, ... (din 8 în 8); urmează 63
+Mia was born in 1994. In 2065 they were 71 years old.
+Cel mai mare dintre 496, 637, 376, 153, 560, 119, 211 este 637, iar cel mai mic este 119.
+Diferența dintre 803 și 14 este 789, iar suma lor este 817.
+From 1979 to 2057 is 78 years.
+Cu 120 km/h, în 2 ore se parcurg 240 km.
+Preț: 40 lei. Reducere 10%: 4 lei. Preț nou: 36 lei.
+Double 122 is 244. Half of 244 is 122.
+(8 + 39) * 3 = 141, dar 8 + 39 * 3 = 125
+Un dreptunghi de 56 m pe 57 m are aria 3192 m² și perimetrul 226 m.
+<|endoftext|>
+[595, 511, 952, 134, 182, 390, 2, 186] sortat crescător: [2, 134, 182, 186, 390, 511, 595, 952]
+sum([31, 53, 84, 75]) = 243; max = 84; min = 31; len = 4
+(75 + 1) * 2 = 152, dar 75 + 1 * 2 = 77
+100, 120, 140, 160, 180, 200, 220, ... (din 20 în 20); urmează 240
+(21 + 66) * 12 = 1044, dar 21 + 66 * 12 = 813
+Numărul 984 are cifrele 9, 8, 4; suma cifrelor este 21.
+22² = 484
+94 ore = 5640 minute = 338.400 secunde; 45 minute = 0 h 45 min
+35 ore = 2100 minute = 126.000 secunde; 876 minute = 14 h 36 min
+126th, 127th, 128th; the 126th comes before the 127th
+Numărul 827 are cifrele 8, 2, 7; suma cifrelor este 17.
+20 lei + 55 lei + 16 lei = 91 lei; 20 € + 55 € = 75 €; 20 RON
+59 lei + 13 lei + 26 lei = 98 lei; 59 € + 13 € = 72 €; 59 RON
+sum([96, 47, 81, 13, 48, 81]) = 366; max = 96; min = 13; len = 6
+Sunt 12 rânduri cu câte 29 de trepte: în total 348 de trepte.
+Andrei has 681 windows and gets 816 more. Now Andrei has 1497 windows.
+sum([63, 82, 32, 4]) = 181; max = 82; min = 4; len = 4
+<|endoftext|>
+Luna aprilie este luna 4 din an și are 30 zile.
+939 + 237 + 4 = 1180
+Erau 899 de ferestre. Au dispărut 676 de ferestre. Au rămas 223 de ferestre.
+At 50 km/h, you travel 300 km in 6 hours.
+464 - 403 = 61
+216 kg = 216.000 g; 88 kg 216 g = 88.216 g
+A 57 m by 10 m rectangle has an area of 570 m² and a perimeter of 134 m.
+Orașul are 42.383.187 locuitori. The city has 42,383,187 people. Fără separatori: 42383187.
+Lily has 328 birds and gets 72 more. Now Lily has 400 birds.
+July 23, 1991 was a Tuesday.
+480 kg = 480.000 g; 28 kg 480 g = 28.480 g
+950 < 1340, 1340 > 950, 950 == 950, 950 != 953, 389 <= 950
+90, 92, 94, 96, 98, 100, 102, 104, 106, ... (din 2 în 2); urmează 108
+Andrei are 194 lei și cheltuiește 24 lei. Îi rămân 170 lei.
+Dimineața erau -3 °C, iar la prânz 27 °C: o diferență de 30 grade.
+sum([19, 24, 1]) = 44; max = 24; min = 1; len = 3
+75th, 76th, 77th; the 75th comes before the 76th
+Am plătit cu 50 lei pentru ceva de 38 lei și am primit rest 12 lei.
+<|endoftext|>
+The difference between 825 and 683 is 142, and their sum is 1508.
+Am plătit cu 200 lei pentru ceva de 180 lei și am primit rest 20 lei.
+Orașul are 11.861.932 locuitori. The city has 11,861,932 people. Fără separatori: 11861932.
+(6 + 89) * 6 = 570, dar 6 + 89 * 6 = 540
+18 lei + 31 lei + 54 lei = 103 lei; 18 € + 31 € = 49 €; 18 RON
+sorted([263, 968, 306, 547, 922], reverse=True) == [968, 922, 547, 306, 263]
+Preț: 60 lei. Reducere 50%: 30 lei. Preț nou: 30 lei.
+396 < 588, 588 > 396, 396 == 396, 396 != 402, 191 <= 396
+605 + 688 = 1293
+8 ori 5 fac 40
+Ioana are 991 de creioane și mai primește 533 de creioane. Acum are 1524 de creioane.
+483 - 247 = 236
+[916, 469, 837, 478, 787, 439, 248] sortat crescător: [248, 439, 469, 478, 787, 837, 916]
+La 19 zile după 13 august 1918 este 1 septembrie 1918.
+July 1, 1904 was a Friday.
+943 + 680 = 680 + 943 = 1623; 943 + 0 = 943; 943 * 1 = 943; 943 * 0 = 0
+320 comes before 321, and 322 comes after 321.
+741 742 743 744 745 746 747 748
+La cursă: primul Radu, al doilea Max, al treilea Elena, al patrulea Mia. Radu a fost pe locul 1, iar Mia pe locul 4.
+Luna martie este luna 3 din an și are 31 zile.
+80 de creioane se împart la 5 copii: fiecare primește 16.
+June 13, 1971 was a Sunday.
+<|endoftext|>
+Sam are 781 de scrisori și mai primește 95 de scrisori. Acum are 876 de scrisori.
+63 l = 63.000 ml; 4460 ml = 4,46 l
+[716, 546, 490, 584, 614, 551, 135, 244] sortat crescător: [135, 244, 490, 546, 551, 584, 614, 716]
+sum([32, 72, 44, 70, 42, 66]) = 326; max = 72; min = 32; len = 6
+01.02.1906 = 1906-02-01 = 1 februarie 1906
+21:16 + 63 min = 22:19
+866 - 265 = 601
+86 × 75 = 6450
+110 cărți se împart la 10 copii: fiecare primește 11.
+A ticket costs $58.25. 12 of them cost $699.00.
+Un dreptunghi de 41 m pe 46 m are aria 1886 m² și perimetrul 174 m.
+Ana has 478 trees and gets 684 more. Now Ana has 1162 trees.
+sum([20, 0, 54, 4]) = 78; max = 54; min = 0; len = 4
+6 times 9 is 54
+876 cm = 8 m 76 cm; 876 g; 49 t = 49.000 kg
+<|endoftext|>
+325 + 501 = 826
+76 lei + 49 lei + 3 lei = 128 lei; 76 € + 49 € = 125 €; 76 RON
+La 26 zile după 12 august 1952 este 7 septembrie 1952.
+Preț: 60 lei. Reducere 50%: 30 lei. Preț nou: 30 lei.
+25 l = 25.000 ml; 3390 ml = 3,39 l
+Am plătit cu 150 lei pentru ceva de 106 lei și am primit rest 44 lei.
+749 rotunjit la zeci este 750; la sute este 700.
+38 km = 38.000 m; 19 m = 1900 cm; 19 cm = 190 mm
+Înainte de 987 vine 986, iar după 987 vine 988.
+203 + 418 + 7 = 628
+05.07.2006 = 2006-07-05 = 5 iulie 2006
+Un caiet costă 147,00 lei. 12 bucăți costă 1764,00 lei.
+109th, 110th, 111th; the 109th comes before the 110th
+351 este un număr impar; 352 este par.
+La 8 zile după 27 decembrie 1907 este 4 ianuarie 1908.
+183 < 855, 855 > 183, 183 == 183, 183 != 191, 183 <= 671
+73 ore = 4380 minute = 262.800 secunde; 847 minute = 14 h 7 min
+63 l = 63.000 ml; 2120 ml = 2,12 l
+759 kg = 759.000 g; 81 kg 759 g = 81.759 g
+29 mai 1964 a fost într-o zi de vineri.
+826 = opt sute douăzeci și șase = eight hundred twenty-six
+919 + 290 = 290 + 919 = 1209; 919 + 0 = 919; 919 * 1 = 919; 919 * 0 = 0
+19 ** 2 == 361
+Dublul lui 40 este 80. Jumătatea lui 80 este 40.
+69 lei + 1 lei + 8 lei = 78 lei; 69 € + 1 € = 70 €; 69 RON
+552 - 369 = 183
+<|endoftext|>
+Blocul are 113 etaje. Mihai stă la etajul 30, cu 83 etaje sub ultimul.
+Blocul are 85 de etaje. Tom stă la etajul 6, cu 79 etaje sub ultimul.
+181 + 775 = 956
+73 ore = 4380 minute = 262.800 secunde; 199 minute = 3 h 19 min
+Numărul 500 are cifrele 5, 0, 0; suma cifrelor este 5.
+60 stars are shared by 10 children: each one gets 6.
+October 28, 1953 was a Wednesday.
+Cartea are 501 pagini. După 37 de pagini citite, mai rămân 464 de pagini.
+472 comes before 473, and 474 comes after 473.
+May 15, 1948 was a Saturday.
+Înainte de 134 vine 133, iar după 134 vine 135.
+Erau 844 de creioane. Au dispărut 792 de creioane. Au rămas 52 de creioane.
+Andrei has 593 coins and gets 298 more. Now Andrei has 891 coins.
+October 23, 2004 was a Saturday.
+From 1922 to 1928 is 6 years.
+La cursă: primul Ioana, al doilea Andrei, al treilea Sam, al patrulea Tom. Ioana a fost pe locul 1, iar Tom pe locul 4.
+O minge costă 199,00 lei. 10 bucăți costă 1990,00 lei.
+From 1970 to 2049 is 79 years.
+878 - 867 = 11
+Diferența dintre 858 și 658 este 200, iar suma lor este 1516.
+Sam are 115 lei și cheltuiește 12 lei. Îi rămân 103 lei.
+85 ore = 5100 minute = 306.000 secunde; 220 minute = 3 h 40 min
+Erau 796 de pagini. Au dispărut 341 de pagini. Au rămas 455 de pagini.
+67 x 79 = 5293
+558 kg = 558.000 g; 32 kg 558 g = 32.558 g
+Un bilet costă 116,25 lei. 10 bucăți costă 1162,50 lei.
+661 cm = 6 m 61 cm; 661 g; 42 t = 42.000 kg
+<|endoftext|>
+121, 130, 139, 148, 157, 166, 175, 184, 193, ... (din 9 în 9); urmează 202
+88 lei + 50 lei + 32 lei = 170 lei; 88 € + 50 € = 138 €; 88 RON
+Maria s-a născut în 1989. În 1998 avea 9 ani.
+December 23, 1996 was a Monday.
+9th, 10th, 11th; the 9th comes before the 10th
+352 + 76 = 76 + 352 = 428; 352 + 0 = 352; 352 * 1 = 352; 352 * 0 = 0
+766 = șapte sute șaizeci și șase = seven hundred sixty-six
+Diferența dintre 691 și 401 este 290, iar suma lor este 1092.
+551 kg = 551.000 g; 17 kg 551 g = 17.551 g
+Preț: 200 lei. Reducere 50%: 100 lei. Preț nou: 100 lei.
+287 + 22 = 22 + 287 = 309; 287 + 0 = 287; 287 * 1 = 287; 287 * 0 = 0
+Cel mai mare dintre 180, 761, 193, 516, 385, 845, 290, 902 este 902, iar cel mai mic este 180.
+Orașul are 95.393.572 locuitori. The city has 95,393,572 people. Fără separatori: 95393572.
+x = 162
+y = 304
+print(x + y)  # 466
+print(x * 2)  # 324
+33 cm = 0 m 33 cm; 33 g; 79 t = 79.000 kg
+Radu was born in 1905. In 1917 they were 12 years old.
+At 90 km/h, you travel 450 km in 5 hours.
+89th, 90th, 91st; the 89th comes before the 90th
+5 * 12 = 60
+Mia s-a născut în 1988. În 1991 avea 3 ani.
+05.01.2032 = 2032-01-05 = 5 ianuarie 2032
+A book costs $27.99. 10 of them cost $279.90.
+Sunt 15 rânduri cu câte 27 de pietre: în total 405 pietre.
+Preț: 40 lei. Reducere 20%: 8 lei. Preț nou: 32 lei.
+39 l = 39.000 ml; 7390 ml = 7,39 l
+48 de trepte se împart la 6 copii: fiecare primește 8.
+270 271 272 273 274 275 276
+Dimineața erau 2 °C, iar la prânz -12 °C: o diferență de 14 grade.
+<|endoftext|>
+Diferența dintre 753 și 42 este 711, iar suma lor este 795.
+Numărul 56 are cifrele 5, 6; suma cifrelor este 11.
+Un dreptunghi de 20 m pe 18 m are aria 360 m² și perimetrul 76 m.
+A 53 m by 6 m rectangle has an area of 318 m² and a perimeter of 118 m.
+03:59 + 91 min = 05:30
+x = 67
+y = 375
+print(x + y)  # 442
+print(x * 2)  # 134
+583 + 362 = 945
+24 martie 1917 a fost într-o zi de sâmbătă.
+Cel mai mare dintre 111, 221, 382, 68, 524, 141, 410 este 524, iar cel mai mic este 68.
+30 ** 2 == 900
+February 4, 1927 was a Friday.
+Cu 12 km/h, în 3 ore se parcurg 36 km.
+877 - 873 = 4
+Radu has 224 letters and gets 8 more. Now Radu has 232 letters.
+75% din 200 = 150
+77 de ouă se împart la 11 copii: fiecare primește 7.
+La 11 zile după 26 iulie 2029 este 6 august 2029.
+8 × 27 = 216
+133, 134, 135, 136, 137, 138, 139, 140, 141, ... (din 1 în 1); urmează 142
+Preț: 400 lei. Reducere 20%: 80 lei. Preț nou: 320 lei.
+A pen costs $59.00. 2 of them cost $118.00.
+Cartea are 301 pagini. După 18 pagini citite, mai rămân 283 de pagini.
+La 19 zile după 10 martie 2037 este 29 martie 2037.
+105 km = 105.000 m; 70 m = 7000 cm; 70 cm = 700 mm
+24.10.1999 = 1999-10-24 = 24 octombrie 1999
+<|endoftext|>
+325 + 558 = 883
+409 410 411 412 413 414
+50th, 51st, 52nd; the 50th comes before the 51st
+Cel mai mare dintre 619, 724, 897, 268, 7, 68 este 897, iar cel mai mic este 7.
+71st, 72nd, 73rd; the 71st comes before the 72nd
+Dimineața erau 15 °C, iar la prânz -11 °C: o diferență de 26 grade.
+O carte costă 98,25 lei. 8 bucăți costă 786,00 lei.
+46 ore = 2760 minute = 165.600 secunde; 297 minute = 4 h 57 min
+329 is odd; 330 is even.
+71st, 72nd, 73rd; the 71st comes before the 72nd
+A 7 m by 43 m rectangle has an area of 301 m² and a perimeter of 100 m.
+Ioana s-a născut în 1976. În 2038 avea 62 ani.
+O pâine costă 116,25 lei. 9 bucăți costă 1046,25 lei.
+50% of 800 is 400
+At 100 km/h, you travel 900 km in 9 hours.
+Cu 50 km/h, în 5 ore se parcurg 250 km.
+5 august 1917 a fost într-o zi de duminică.
+(38 + 73) * 4 = 444, dar 38 + 73 * 4 = 330
+856 + 901 = 1757
+27.02.1928 = 1928-02-27 = 27 februarie 1928
+Mia has 138 pencils and gets 624 more. Now Mia has 762 pencils.
+x = 672
+y = 505
+print(x + y)  # 1177
+print(x * 2)  # 1344
+6 ore = 360 minute = 21.600 secunde; 815 minute = 13 h 35 min
+50% din 40 = 20
+35 l = 35.000 ml; 7220 ml = 7,22 l
+x = 652
+y = 704
+print(x + y)  # 1356
+print(x * 2)  # 1304
+Luna februarie este luna 2 din an și are 28 zile (29 în anii bisecți).
+From 1924 to 1959 is 35 years.
+472 + 196 = 196 + 472 = 668; 472 + 0 = 472; 472 * 1 = 472; 472 * 0 = 0
+<|endoftext|>
+sorted([191, 263, 965, 316, 881, 420, 832, 301], reverse=True) == [965, 881, 832, 420, 316, 301, 263, 191]
+875 comes before 876, and 877 comes after 876.
+269 270 271 272 273 274 275 276
+43 × 6 = 258
+618 comes before 619, and 620 comes after 619.
+(86 + 24) * 3 = 330, dar 86 + 24 * 3 = 158
+922 - 831 = 91
+Lily are 157 lei și cheltuiește 36 lei. Îi rămân 121 lei.
+<|endoftext|>
+[900, 245, 534, 995, 948, 246, 677, 110] sortat crescător: [110, 245, 246, 534, 677, 900, 948, 995]
+99th, 100th, 101st; the 99th comes before the 100th
+Sam s-a născut în 1905. În 1949 avea 44 ani.
+O carte costă 186,75 lei. 4 bucăți costă 747,00 lei.
+43 hours = 2580 minutes; 538 minutes = 8 h 58 min; 43 weeks = 301 days
+50 l = 50.000 ml; 320 ml = 0,32 l
+A ball costs $100.10. 10 of them cost $1001.00.
+(53 + 59) * 11 = 1232, dar 53 + 59 * 11 = 702
+[47, 580, 635, 406, 75] sortat crescător: [47, 75, 406, 580, 635]
+Ioana has 540 apples and gets 413 more. Now Ioana has 953 apples.
+A 14 m by 7 m rectangle has an area of 98 m² and a perimeter of 42 m.
+Sunt 13 rânduri cu câte 24 de pisici: în total 312 pisici.
+Luna mai este luna 5 din an și are 31 zile.
+96 l = 96.000 ml; 1650 ml = 1,65 l
+221 222 223 224 225 226 227 228
+Cartea are 344 de pagini. După 34 de pagini citite, mai rămân 310 pagini.
+Cel mai mare dintre 586, 400, 196, 822, 820, 725, 907, 882 este 907, iar cel mai mic este 196.
+8424 / 72 = 117
+O pâine costă 143,99 lei. 7 bucăți costă 1007,93 lei.
+Sam are 69 lei și cheltuiește 33 lei. Îi rămân 36 lei.
+318 + 469 + 2 = 789
+<|endoftext|>
+Mihai are 30 lei și cheltuiește 30 lei. Îi rămân 0 lei.
+127th, 128th, 129th; the 127th comes before the 128th
+Am plătit cu 200 lei pentru ceva de 167 lei și am primit rest 33 lei.
+135 este un număr impar; 136 este par.
+The difference between 783 and 14 is 769, and their sum is 797.
+x = 296
+y = 904
+print(x + y)  # 1200
+print(x * 2)  # 592
+84 * 21 = 1764
+Luna mai este luna 5 din an și are 31 zile.
+01.06.2018 = 2018-06-01 = 1 iunie 2018
+239 rotunjit la zeci este 240; la sute este 200.
+[174, 647, 299, 58, 114] sortat crescător: [58, 114, 174, 299, 647]
+693 + 31 = 724
+57 lei + 93 lei + 95 lei = 245 lei; 57 € + 93 € = 150 €; 57 RON
+08.11.2012 = 2012-11-08 = 8 noiembrie 2012
+Numărul 412 are cifrele 4, 1, 2; suma cifrelor este 7.
+<|endoftext|>
+O cafea costă 184,25 lei. 12 bucăți costă 2211,00 lei.
+Am plătit cu 100 lei pentru ceva de 74 lei și am primit rest 26 lei.
+Diferența dintre 379 și 364 este 15, iar suma lor este 743.
+[279, 346, 977, 357, 251, 786, 287, 999] sortat crescător: [251, 279, 287, 346, 357, 786, 977, 999]
+166 comes before 167, and 168 comes after 167.
+La 30 zile după 15 decembrie 1977 este 14 ianuarie 1978.
+sorted([404, 389, 193, 205, 908, 634, 136, 38], reverse=True) == [908, 634, 404, 389, 205, 193, 136, 38]
+A 55 m by 52 m rectangle has an area of 2860 m² and a perimeter of 214 m.
+sorted([874, 989, 246, 327, 317, 18], reverse=True) == [989, 874, 327, 317, 246, 18]
+Numărul 263 are cifrele 2, 6, 3; suma cifrelor este 11.
+November 9, 2028 was a Thursday.
+[955, 435, 715, 972, 158, 236] sortat crescător: [158, 236, 435, 715, 955, 972]
+La cursă: primul Andrei, al doilea Elena, al treilea Mihai, al patrulea Max. Andrei a fost pe locul 1, iar Max pe locul 4.
+Orașul are 98.239.227 locuitori. The city has 98,239,227 people. Fără separatori: 98239227.
+13 august 2029 a fost într-o zi de luni.
+Sara are 153 lei și cheltuiește 6 lei. Îi rămân 147 lei.
+192 < 554, 554 > 192, 192 == 192, 192 != 195, 192 <= 361
+Un dreptunghi de 26 m pe 19 m are aria 494 m² și perimetrul 90 m.
+285 = 9 * 31 + 6; 285 // 9 = 31; 285 % 9 = 6
+5 times 6 is 30
+O pâine costă 92,00 lei. 10 bucăți costă 920,00 lei.
+Cartea are 296 de pagini. După 20 de pagini citite, mai rămân 276 de pagini.
+A pen costs $74.99. 10 of them cost $749.90.
+102 + 925 + 12 = 1039
+<|endoftext|>
+23 ** 2 == 529
+O carte costă 15,99 lei. 10 bucăți costă 159,90 lei.
+127 cm = 1 m 27 cm; 127 g; 39 t = 39.000 kg
+8 times 6 is 48
+26696 / 94 = 284
+188 este un număr par; 189 este impar.
+96 km = 96.000 m; 52 m = 5200 cm; 52 cm = 520 mm
+10 hours = 600 minutes; 154 minutes = 2 h 34 min; 10 weeks = 70 days
+608 = 8 * 76 + 0; 608 // 8 = 76; 608 % 8 = 0
+690 691 692 693 694
+Radu s-a născut în 2032. În 2090 avea 58 ani.
+Cel mai mare dintre 967, 662, 272, 785, 61, 38, 537 este 967, iar cel mai mic este 38.
+22246 ÷ 98 = 227
+May 30, 1906 was a Wednesday.
+Tom are 195 lei și cheltuiește 9 lei. Îi rămân 186 lei.
+The difference between 236 and 232 is 4, and their sum is 468.
+984 km = 984.000 m; 92 m = 9200 cm; 92 cm = 920 mm
+94 hours = 5640 minutes; 68 minutes = 1 h 8 min; 94 weeks = 658 days
+862 km = 862.000 m; 24 m = 2400 cm; 24 cm = 240 mm
+La cursă: primul Ioana, al doilea Tom, al treilea Ben, al patrulea Mia. Ioana a fost pe locul 1, iar Mia pe locul 4.
+Blocul are 85 de etaje. Lily stă la etajul 31, cu 54 etaje sub ultimul.
+Mihai has 102 cats and gets 697 more. Now Mihai has 799 cats.
+150, 173, 196, 219, 242, ... (din 23 în 23); urmează 265
+At 80 km/h, you travel 80 km in 1 hours.
+Din 2029 până în 2104 au trecut 75 ani.
+7 ori 8 fac 56
+10% of 480 is 48
+<|endoftext|>
+Șase sute optzeci și patru se scrie 684. Six hundred fifty-eight is written 658.
+759 = șapte sute cincizeci și nouă = seven hundred fifty-nine
+874 - 463 = 411
+Înainte de 218 vine 217, iar după 218 vine 219.
+Diferența dintre 644 și 421 este 223, iar suma lor este 1065.
+Cu 60 km/h, în 6 ore se parcurg 360 km.
+A loaf of bread costs $118.25. 12 of them cost $1419.00.
+367 = 15 * 24 + 7; 367 // 15 = 24; 367 % 15 = 7
+Radu was born in 2020. In 2080 they were 60 years old.
+351 352 353 354 355 356
+La 4 zile după 25 mai 2026 este 29 mai 2026.
+<|endoftext|>
+sum([66, 10, 39, 9, 56]) = 180; max = 66; min = 9; len = 5
+A loaf of bread costs $62.25. 2 of them cost $124.50.
+167, 180, 193, 206, 219, 232, 245, 258, 271, 284, ... (din 13 în 13); urmează 297
+57 hours = 3420 minutes; 388 minutes = 6 h 28 min; 57 weeks = 399 days
+13 lei + 94 lei + 63 lei = 170 lei; 13 € + 94 € = 107 €; 13 RON
+408 = patru sute opt = four hundred eight
+994 - 946 = 48
+03.02.2004 = 2004-02-03 = 3 februarie 2004
+75% of 200 is 150
+Cu 120 km/h, în 5 ore se parcurg 600 km.
+La cursă: primul Mia, al doilea Sara, al treilea Maria, al patrulea Ioana. Mia a fost pe locul 1, iar Ioana pe locul 4.
+7 ** 2 == 49
+652 + 665 = 665 + 652 = 1317; 652 + 0 = 652; 652 * 1 = 652; 652 * 0 = 0
+473 = 3 * 157 + 2; 473 // 3 = 157; 473 % 3 = 2
+Din 1909 până în 1968 au trecut 59 ani.
+<|endoftext|>
+666 rotunjit la zeci este 670; la sute este 700.
+218 < 348, 348 > 218, 218 == 218, 218 != 220, 129 <= 218
+A 24 m by 22 m rectangle has an area of 528 m² and a perimeter of 92 m.
+20:03 + 83 min = 21:26
+786 = șapte sute optzeci și șase = seven hundred eighty-six
+421 is odd; 422 is even.
+Cu 4 km/h, în 8 ore se parcurg 32 km.
+O carte costă 180,75 lei. 6 bucăți costă 1084,50 lei.
+Luna ianuarie este luna 1 din an și are 31 zile.
+Ioana has 936 houses and gets 674 more. Now Ioana has 1610 houses.
+sum([70, 4, 67]) = 141; max = 70; min = 4; len = 3
+Diferența dintre 975 și 667 este 308, iar suma lor este 1642.
+10 = zece = ten
+91 lei + 56 lei + 92 lei = 239 lei; 91 € + 56 € = 147 €; 91 RON
+20% of 40 is 8
+O sută șaptezeci și unu se scrie 171. Seven hundred nine is written 709.
+133 kg = 133.000 g; 96 kg 133 g = 96.133 g
+A toy costs $199.50. 7 of them cost $1396.50.
+47 × 67 = 3149
+792 - 61 = 731
+6 + 570 = 570 + 6 = 576; 6 + 0 = 6; 6 * 1 = 6; 6 * 0 = 0
+198 rotunjit la zeci este 200; la sute este 200.
+<|endoftext|>
+Numărul 517 are cifrele 5, 1, 7; suma cifrelor este 13.
+Cel mai mare dintre 291, 875, 822, 930, 303, 499, 521, 331 este 930, iar cel mai mic este 291.
+O pâine costă 157,99 lei. 3 bucăți costă 473,97 lei.
+Numărul 67 are cifrele 6, 7; suma cifrelor este 13.
+November 28, 1958 was a Friday.
+260 261 262 263 264 265 266 267 268 269 270
+14.12.1955 = 1955-12-14 = 14 decembrie 1955
+Diferența dintre 950 și 736 este 214, iar suma lor este 1686.
+O cafea costă 180,10 lei. 7 bucăți costă 1260,70 lei.
+Cartea are 805 pagini. După 35 de pagini citite, mai rămân 770 de pagini.
+Am plătit cu 150 lei pentru ceva de 130 lei și am primit rest 20 lei.
+330 kg = 330.000 g; 13 kg 330 g = 13.330 g
+Un pix costă 127,00 lei. 9 bucăți costă 1143,00 lei.
+sum([39, 70, 79, 94, 31]) = 313; max = 94; min = 31; len = 5
+Cel mai mare dintre 647, 958, 192, 798 este 958, iar cel mai mic este 192.
+sum([26, 20, 26, 51, 96]) = 219; max = 96; min = 20; len = 5
+<|endoftext|>
+244 + 846 + 9 = 1099
+98 hours = 5880 minutes; 947 minutes = 15 h 47 min; 98 weeks = 686 days
+A 60 m by 35 m rectangle has an area of 2100 m² and a perimeter of 190 m.
+(37 + 5) * 5 = 210, dar 37 + 5 * 5 = 62
+946 - 26 = 920
+Ioana s-a născut în 2028. În 2047 avea 19 ani.
+Trei sute șaizeci și opt se scrie 368. Seven hundred fifty-four is written 754.
+La cursă: primul Radu, al doilea Ben, al treilea Sam, al patrulea Elena. Radu a fost pe locul 1, iar Elena pe locul 4.
+sum([2, 1, 98]) = 101; max = 98; min = 1; len = 3
+4 ori 8 fac 32
+(25 + 74) * 5 = 495, dar 25 + 74 * 5 = 395
+La cursă: primul Ioana, al doilea Mia, al treilea Elena, al patrulea Sam. Ioana a fost pe locul 1, iar Sam pe locul 4.
+Blocul are 42 de etaje. Mia stă la etajul 5, cu 37 etaje sub ultimul.
+A book costs $147.50. 7 of them cost $1032.50.
+sorted([898, 673, 830, 333, 845, 949, 864], reverse=True) == [949, 898, 864, 845, 830, 673, 333]
+Diferența dintre 394 și 71 este 323, iar suma lor este 465.
+Cel mai mare dintre 810, 287, 311, 61, 487, 486 este 810, iar cel mai mic este 61.
+152 + 820 = 820 + 152 = 972; 152 + 0 = 152; 152 * 1 = 152; 152 * 0 = 0
+38 kg = 38.000 g; 32 kg 38 g = 32.038 g
+247 248 249 250 251 252 253 254 255 256 257
+75% din 200 = 150
+Ana are 197 lei și cheltuiește 12 lei. Îi rămân 185 lei.
+<|endoftext|>
+Mihai s-a născut în 1908. În 1985 avea 77 ani.
+187 comes before 188, and 189 comes after 188.
+Blocul are 73 de etaje. Radu stă la etajul 24, cu 49 etaje sub ultimul.
+Blocul are 79 de etaje. Max stă la etajul 12, cu 67 etaje sub ultimul.
+O carte costă 46,00 lei. 3 bucăți costă 138,00 lei.
+14² = 196
+110 kg = 110.000 g; 58 kg 110 g = 58.110 g
+December 15, 1997 was a Monday.
+Preț: 100 lei. Reducere 50%: 50 lei. Preț nou: 50 lei.
+<|endoftext|>
+Am plătit cu 100 lei pentru ceva de 98 lei și am primit rest 2 lei.
+[177, 836, 939, 504] sortat crescător: [177, 504, 836, 939]
+May 7, 1905 was a Sunday.
+462 463 464 465 466 467 468
+Preț: 400 lei. Reducere 25%: 100 lei. Preț nou: 300 lei.
+27th, 28th, 29th; the 27th comes before the 28th
+13² = 169
+15561 ÷ 21 = 741
+676 is even; 677 is odd.
+22² = 484
+41808 / 78 = 536
+207 + 45 + 12 = 264
+Elena are 162 lei și cheltuiește 36 lei. Îi rămân 126 lei.
+A toy costs $30.25. 10 of them cost $302.50.
+01.09.2007 = 2007-09-01 = 1 septembrie 2007
+Double 386 is 772. Half of 772 is 386.
+877 - 845 = 32
+Numărul 812 are cifrele 8, 1, 2; suma cifrelor este 11.
+<|endoftext|>
+La 31 zile după 12 iunie 1938 este 13 iulie 1938.
+599 + 657 = 657 + 599 = 1256; 599 + 0 = 599; 599 * 1 = 599; 599 * 0 = 0
+72 x 31 = 2232
+172 - 21 = 151
+862 + 574 = 574 + 862 = 1436; 862 + 0 = 862; 862 * 1 = 862; 862 * 0 = 0
+[268, 290, 282, 748, 390, 490, 121] sortat crescător: [121, 268, 282, 290, 390, 490, 748]
+Orașul are 26.423.866 locuitori. The city has 26,423,866 people. Fără separatori: 26423866.
+10% of 120 is 12
+5124 ÷ 14 = 366
+Numărul 203 are cifrele 2, 0, 3; suma cifrelor este 5.
+963 < 1304, 1304 > 963, 963 == 963, 963 != 974, 340 <= 963
+<|endoftext|>
+August 7, 2009 was a Friday.
+19 is odd; 20 is even.
+169 = 8 * 21 + 1; 169 // 8 = 21; 169 % 8 = 1
+3rd, 4th, 5th; the 3rd comes before the 4th
+There are 8 rows of 26 birds: 208 birds in all.
+Din 1941 până în 1986 au trecut 45 ani.
+La 49 zile după 5 septembrie 1981 este 24 octombrie 1981.
+Cu 80 km/h, în 4 ore se parcurg 320 km.
+Diferența dintre 478 și 408 este 70, iar suma lor este 886.
+593 is odd; 594 is even.
+A ball costs $176.50. 2 of them cost $353.00.
+(58 + 28) * 12 = 1032, dar 58 + 28 * 12 = 394
+<|endoftext|>
+309 + 742 = 1051
+x = 612
+y = 491
+print(x + y)  # 1103
+print(x * 2)  # 1224
+760 cm = 7 m 60 cm; 760 g; 34 t = 34.000 kg
+930 - 925 = 5
+5 ore = 300 minute = 18.000 secunde; 716 minute = 11 h 56 min
+98 ore = 5880 minute = 352.800 secunde; 942 minute = 15 h 42 min
+Radu was born in 1953. In 2033 they were 80 years old.
+Cel mai mare dintre 413, 511, 891, 908, 886, 878, 831 este 908, iar cel mai mic este 413.
+O minge costă 61,99 lei. 11 bucăți costă 681,89 lei.
+91st, 92nd, 93rd; the 91st comes before the 92nd
+10% din 60 = 6
+33 ore = 1980 minute = 118.800 secunde; 518 minute = 8 h 38 min
+73 x 22 = 1606
+844 - 148 = 696
+<|endoftext|>
+A ticket costs $192.00. 7 of them cost $1344.00.
+977 km = 977.000 m; 75 m = 7500 cm; 75 cm = 750 mm
+986 + 856 = 1842
+Diferența dintre 789 și 81 este 708, iar suma lor este 870.
+278 = două sute șaptezeci și opt = two hundred seventy-eight
+298 comes before 299, and 300 comes after 299.
+194, 202, 210, 218, 226, 234, 242, 250, 258, ... (din 8 în 8); urmează 266
+36 de creioane se împart la 9 copii: fiecare primește 4.
+Am plătit cu 150 lei pentru ceva de 122 lei și am primit rest 28 lei.
+Un bilet costă 3,00 lei. 10 bucăți costă 30,00 lei.
+16 iulie 1941 a fost într-o zi de miercuri.
+17 ** 2 == 289
+551 + 761 + 11 = 1323
+Am plătit cu 150 lei pentru ceva de 106 lei și am primit rest 44 lei.
+306 km = 306.000 m; 63 m = 6300 cm; 63 cm = 630 mm
+La cursă: primul Ioana, al doilea Ben, al treilea Radu, al patrulea Tom. Ioana a fost pe locul 1, iar Tom pe locul 4.
+From 1997 to 2065 is 68 years.
+25.07.1987 = 1987-07-25 = 25 iulie 1987
+427 kg = 427.000 g; 28 kg 427 g = 28.427 g
+Cel mai mare dintre 650, 973, 21, 84 este 973, iar cel mai mic este 21.
+72 lei + 81 lei + 23 lei = 176 lei; 72 € + 81 € = 153 €; 72 RON
+426 : 1 = 426
+La cursă: primul Lily, al doilea Tom, al treilea Andrei, al patrulea Mia. Lily a fost pe locul 1, iar Mia pe locul 4.
+594 595 596 597 598 599 600 601 602 603 604 605
+<|endoftext|>
+50% din 480 = 240
+Max was born in 1961. In 2026 they were 65 years old.
+Numărul 228 are cifrele 2, 2, 8; suma cifrelor este 12.
+50% din 100 = 50
+Lily are 26 lei și cheltuiește 12 lei. Îi rămân 14 lei.
+La 25 zile după 5 aprilie 1946 este 30 aprilie 1946.
+La 24 zile după 2 martie 1907 este 26 martie 1907.
+Luna mai este luna 5 din an și are 31 zile.
+Am plătit cu 150 lei pentru ceva de 101 lei și am primit rest 49 lei.
+La cursă: primul Tom, al doilea Ana, al treilea Andrei, al patrulea Ben. Tom a fost pe locul 1, iar Ben pe locul 4.
+<|endoftext|>
+779 + 597 = 597 + 779 = 1376; 779 + 0 = 779; 779 * 1 = 779; 779 * 0 = 0
+A loaf of bread costs $109.50. 7 of them cost $766.50.
+La cursă: primul Tom, al doilea Elena, al treilea Radu, al patrulea Ana. Tom a fost pe locul 1, iar Ana pe locul 4.
+Din 1978 până în 2032 au trecut 54 ani.
+Ana are 116 lei și cheltuiește 36 lei. Îi rămân 80 lei.
+64 lei + 86 lei + 43 lei = 193 lei; 64 € + 86 € = 150 €; 64 RON
+x = 851
+y = 113
+print(x + y)  # 964
+print(x * 2)  # 1702
+13 l = 13.000 ml; 7190 ml = 7,19 l
+22:03 + 131 min = 00:14
+La 11 zile după 26 martie 1983 este 6 aprilie 1983.
+601 cm = 6 m 1 cm; 601 g; 27 t = 27.000 kg
+602 + 671 = 671 + 602 = 1273; 602 + 0 = 602; 602 * 1 = 602; 602 * 0 = 0
+10² = 100
+Cel mai mare dintre 708, 309, 955, 406, 407, 237, 931 este 955, iar cel mai mic este 237.
+Double 124 is 248. Half of 248 is 124.
+Înainte de 246 vine 245, iar după 246 vine 247.
+28.11.1901 = 1901-11-28 = 28 noiembrie 1901
+<|endoftext|>
+17 septembrie 2013 a fost într-o zi de marți.
+53 < 188, 188 > 53, 53 == 53, 53 != 62, 53 <= 134
+Sam has 301 trees and gets 246 more. Now Sam has 547 trees.
+78 hours = 4680 minutes; 231 minutes = 3 h 51 min; 78 weeks = 546 days
+A coffee costs $107.10. 9 of them cost $963.90.
+526 km = 526.000 m; 17 m = 1700 cm; 17 cm = 170 mm
+545 + 157 = 702
+Am plătit cu 150 lei pentru ceva de 140 lei și am primit rest 10 lei.
+Ioana has 560 letters and gets 830 more. Now Ioana has 1390 letters.
+15.09.2035 = 2035-09-15 = 15 septembrie 2035
+Cel mai mare dintre 504, 679, 755, 253, 128, 213, 47, 526 este 755, iar cel mai mic este 47.
+Luna august este luna 8 din an și are 31 zile.
+Cel mai mare dintre 45, 89, 37, 293 este 293, iar cel mai mic este 37.
+Am plătit cu 50 lei pentru ceva de 31 lei și am primit rest 19 lei.
+(44 + 36) * 5 = 400, dar 44 + 36 * 5 = 224
+677 = șase sute șaptezeci și șapte = six hundred seventy-seven
+Diferența dintre 865 și 177 este 688, iar suma lor este 1042.
+8 times 10 is 80
+<|endoftext|>
+830 - 79 = 751
+418 rotunjit la zeci este 420; la sute este 400.
+La 50 zile după 30 august 1954 este 19 octombrie 1954.
+872 km = 872.000 m; 39 m = 3900 cm; 39 cm = 390 mm
+24 februarie 1982 a fost într-o zi de miercuri.
+Ben was born in 1997. In 2030 they were 33 years old.
+29 l = 29.000 ml; 2150 ml = 2,15 l
+Sara has 614 pencils and gets 720 more. Now Sara has 1334 pencils.
+At 50 km/h, you travel 50 km in 1 hours.
+(85 + 32) * 3 = 351, dar 85 + 32 * 3 = 181
+Diferența dintre 941 și 856 este 85, iar suma lor este 1797.
+6 times 2 is 12
+22 ** 2 == 484
+La cursă: primul Sara, al doilea Andrei, al treilea Elena, al patrulea Maria. Sara a fost pe locul 1, iar Maria pe locul 4.
+A 60 m by 13 m rectangle has an area of 780 m² and a perimeter of 146 m.
+589 rotunjit la zeci este 590; la sute este 600.
+26² = 676
+20% din 120 = 24
+49 < 356, 356 > 49, 49 == 49, 49 != 53, 49 <= 306
+Double 164 is 328. Half of 328 is 164.
+Am plătit cu 200 lei pentru ceva de 162 lei și am primit rest 38 lei.
+10 times 10 is 100
+474 + 517 = 991
+777 - 510 = 267
+Șase sute șaptezeci și doi se scrie 672. Seven hundred eleven is written 711.
+sum([49, 54, 8, 63, 23, 65]) = 262; max = 65; min = 8; len = 6
+<|endoftext|>
+Orașul are 48.490.965 locuitori. The city has 48,490,965 people. Fără separatori: 48490965.
+12 ori 10 fac 120
+32 lei + 84 lei + 10 lei = 126 lei; 32 € + 84 € = 116 €; 32 RON
+sorted([576, 447, 503, 780, 951], reverse=True) == [951, 780, 576, 503, 447]
+Trei sute treizeci și unu se scrie 331. Two hundred twenty-seven is written 227.
+La 23 zile după 13 septembrie 1985 este 6 octombrie 1985.
+28, 50, 72, 94, 116, ... (din 22 în 22); urmează 138
+x = 546
+y = 312
+print(x + y)  # 858
+print(x * 2)  # 1092
+473 + 745 = 1218
+14:28 + 116 min = 16:24
+12 lei + 74 lei + 52 lei = 138 lei; 12 € + 74 € = 86 €; 12 RON
+407 kg = 407.000 g; 13 kg 407 g = 13.407 g
+11:25 + 123 min = 13:28
+A ticket costs $53.75. 5 of them cost $268.75.
+(63 + 44) * 11 = 1177, dar 63 + 44 * 11 = 547
+318 + 91 + 5 = 414
+Înainte de 536 vine 535, iar după 536 vine 537.
+Blocul are 70 de etaje. Mia stă la etajul 33, cu 37 etaje sub ultimul.
+A 9 m by 58 m rectangle has an area of 522 m² and a perimeter of 134 m.
+Din 2028 până în 2033 au trecut 5 ani.
+117th, 118th, 119th; the 117th comes before the 118th
+Cu 80 km/h, în 6 ore se parcurg 480 km.
+Double 33 is 66. Half of 66 is 33.
+20% of 200 is 40
+Erau 352 de mașini. Au dispărut 6 mașini. Au rămas 346 de mașini.
+Sara was born in 1953. In 2005 they were 52 years old.
+793 km = 793.000 m; 34 m = 3400 cm; 34 cm = 340 mm
+<|endoftext|>
+47 lei + 82 lei + 56 lei = 185 lei; 47 € + 82 € = 129 €; 47 RON
+The difference between 672 and 178 is 494, and their sum is 850.
+24 kg = 24.000 g; 28 kg 24 g = 28.024 g
+Mihai s-a născut în 1907. În 1916 avea 9 ani.
+42 * 16 = 672
+La 33 zile după 1 ianuarie 1948 este 3 februarie 1948.
+25 iulie 1906 a fost într-o zi de miercuri.
+46746 ÷ 63 = 742
+14 mai 1917 a fost într-o zi de luni.
+Erau 503 ferestre. Au dispărut 378 de ferestre. Au rămas 125 de ferestre.
+2 times 9 is 18
+25% of 200 is 50
+Cel mai mare dintre 370, 256, 558, 738, 130, 226, 761 este 761, iar cel mai mic este 130.
+Mihai are 342 de mere și mai primește 682 de mere. Acum are 1024 de mere.
+Orașul are 18.846.446 locuitori. The city has 18,846,446 people. Fără separatori: 18846446.
+483 + 475 = 958
+January 7, 1968 was a Sunday.
+Cel mai mare dintre 521, 266, 303, 154 este 521, iar cel mai mic este 154.
+A 57 m by 44 m rectangle has an area of 2508 m² and a perimeter of 202 m.
+88 km = 88.000 m; 66 m = 6600 cm; 66 cm = 660 mm
+<|endoftext|>
+A notebook costs $93.75. 9 of them cost $843.75.
+33200 ÷ 40 = 830
+427 cm = 4 m 27 cm; 427 g; 84 t = 84.000 kg
+11 ** 2 == 121
+15826 : 82 = 193
+x = 727
+y = 676
+print(x + y)  # 1403
+print(x * 2)  # 1454
+221 - 171 = 50
+Andrei are 177 de pietre și mai primește 433 de pietre. Acum are 610 pietre.
+Ana are 525 de cutii și mai primește 480 de cutii. Acum are 1005 cutii.
+44 lei + 78 lei + 85 lei = 207 lei; 44 € + 78 € = 122 €; 44 RON
+Preț: 20 lei. Reducere 50%: 10 lei. Preț nou: 10 lei.
+Diferența dintre 196 și 102 este 94, iar suma lor este 298.
+<|endoftext|>
+Blocul are 57 de etaje. Andrei stă la etajul 28, cu 29 etaje sub ultimul.
+Cel mai mare dintre 829, 40, 522, 583, 838, 320, 833, 494 este 838, iar cel mai mic este 40.
+534 comes before 535, and 536 comes after 535.
+Din 1955 până în 2029 au trecut 74 ani.
+August 11, 1943 was a Wednesday.
+A 36 m by 43 m rectangle has an area of 1548 m² and a perimeter of 158 m.
+Tom are 154 lei și cheltuiește 27 lei. Îi rămân 127 lei.
+La 15 zile după 25 aprilie 1996 este 10 mai 1996.
+A 22 m by 35 m rectangle has an area of 770 m² and a perimeter of 114 m.
+A toy costs $43.75. 5 of them cost $218.75.
+Preț: 120 lei. Reducere 50%: 60 lei. Preț nou: 60 lei.
+41 l = 41.000 ml; 300 ml = 0,30 l
+916 + 428 = 428 + 916 = 1344; 916 + 0 = 916; 916 * 1 = 916; 916 * 0 = 0
+363 ÷ 3 = 121
+Ana are 22 lei și cheltuiește 9 lei. Îi rămân 13 lei.
+There are 28 rows of 30 houses: 840 houses in all.
+Blocul are 114 etaje. Ben stă la etajul 30, cu 84 etaje sub ultimul.
+The difference between 348 and 344 is 4, and their sum is 692.
+Erau 407 creioane. Au dispărut 289 de creioane. Au rămas 118 creioane.
+666 + 684 + 2 = 1352
+633 = 14 * 45 + 3; 633 // 14 = 45; 633 % 14 = 3
+298 + 354 + 11 = 663
+Luna iunie este luna 6 din an și are 30 zile.
+3 x 72 = 216
+12.11.1920 = 1920-11-12 = 12 noiembrie 1920
+28 ore = 1680 minute = 100.800 secunde; 170 minute = 2 h 50 min
+Am plătit cu 100 lei pentru ceva de 57 lei și am primit rest 43 lei.
+A notebook costs $101.00. 2 of them cost $202.00.
+<|endoftext|>
+sum([17, 81, 5, 34, 73, 45]) = 255; max = 81; min = 5; len = 6
+Dimineața erau -12 °C, iar la prânz -2 °C: o diferență de 10 grade.
+[882, 506, 29, 778, 615, 806] sortat crescător: [29, 506, 615, 778, 806, 882]
+x = 51
+y = 572
+print(x + y)  # 623
+print(x * 2)  # 102
+24 * 15 = 360
+7 rotunjit la zeci este 10; la sute este 0.
+52 = 6 * 8 + 4; 52 // 6 = 8; 52 % 6 = 4
+<|endoftext|>
+661 = 11 * 60 + 1; 661 // 11 = 60; 661 % 11 = 1
+632 rotunjit la zeci este 630; la sute este 600.
+76 l = 76.000 ml; 3880 ml = 3,88 l
+Mia are 181 de ouă și mai primește 397 de ouă. Acum are 578 de ouă.
+Mia are 677 de pietre și mai primește 120 de pietre. Acum are 797 de pietre.
+Preț: 120 lei. Reducere 10%: 12 lei. Preț nou: 108 lei.
+Cartea are 837 de pagini. După 35 de pagini citite, mai rămân 802 pagini.
+May 4, 1970 was a Monday.
+Ioana has 995 apples and gets 907 more. Now Ioana has 1902 apples.
+Cu 50 km/h, în 1 ore se parcurg 50 km.
+Preț: 20 lei. Reducere 20%: 4 lei. Preț nou: 16 lei.
+766 + 23 + 5 = 794
+70, 82, 94, 106, 118, 130, 142, 154, ... (din 12 în 12); urmează 166
+17 kg = 17.000 g; 49 kg 17 g = 49.017 g
+Erau 758 de flori. Au dispărut 446 de flori. Au rămas 312 flori.
+11 times 4 is 44
+169 km = 169.000 m; 79 m = 7900 cm; 79 cm = 790 mm
+Ana are 396 de pietre și mai primește 387 de pietre. Acum are 783 de pietre.
+20 hours = 1200 minutes; 554 minutes = 9 h 14 min; 20 weeks = 140 days
+Am plătit cu 200 lei pentru ceva de 185 lei și am primit rest 15 lei.
+24 de mașini se împart la 4 copii: fiecare primește 6.
+200 kg = 200.000 g; 51 kg 200 g = 51.200 g
+(57 + 7) * 8 = 512, dar 57 + 7 * 8 = 113
+677 + 891 + 4 = 1572
+Luna septembrie este luna 9 din an și are 30 zile.
+446 < 1384, 1384 > 446, 446 == 446, 446 != 458, 446 <= 937
+430 - 194 = 236
+<|endoftext|>
+Max s-a născut în 1967. În 2005 avea 38 ani.
+Cel mai mare dintre 85, 58, 187, 840 este 840, iar cel mai mic este 58.
+O minge costă 109,75 lei. 2 bucăți costă 219,50 lei.
+Lily are 500 de păsări și mai primește 262 de păsări. Acum are 762 de păsări.
+12:48 + 180 min = 15:48
+Double 404 is 808. Half of 808 is 404.
+Șapte sute șaizeci și nouă se scrie 769. Nine hundred thirty-two is written 932.
+sum([70, 79, 93, 25]) = 267; max = 93; min = 25; len = 4
+69 = șaizeci și nouă = sixty-nine
+Preț: 20 lei. Reducere 20%: 4 lei. Preț nou: 16 lei.
+84 ore = 5040 minute = 302.400 secunde; 48 minute = 0 h 48 min
+560 = 15 * 37 + 5; 560 // 15 = 37; 560 % 15 = 5
+7 times 1 is 7
+La 31 zile după 29 iunie 1901 este 30 iulie 1901.
+Dimineața erau -3 °C, iar la prânz -10 °C: o diferență de 7 grade.
+379 = trei sute șaptezeci și nouă = three hundred seventy-nine
+892 893 894 895 896 897
+1 ori 5 fac 5
+Dimineața erau 34 °C, iar la prânz -17 °C: o diferență de 51 grade.
+51 + 993 + 4 = 1048
+18 lei + 41 lei + 74 lei = 133 lei; 18 € + 41 € = 59 €; 18 RON
+889 / 7 = 127
+913 - 634 = 279
+9 februarie 1998 a fost într-o zi de luni.
+179 km = 179.000 m; 59 m = 5900 cm; 59 cm = 590 mm
+19.01.1922 = 1922-01-19 = 19 ianuarie 1922
+804 + 46 = 46 + 804 = 850; 804 + 0 = 804; 804 * 1 = 804; 804 * 0 = 0
+520 is even; 521 is odd.
+32 ore = 1920 minute = 115.200 secunde; 628 minute = 10 h 28 min
+Luna august este luna 8 din an și are 31 zile.
+<|endoftext|>
+Diferența dintre 732 și 591 este 141, iar suma lor este 1323.
+19 l = 19.000 ml; 8390 ml = 8,39 l
+sorted([847, 223, 511, 710, 4, 100], reverse=True) == [847, 710, 511, 223, 100, 4]
+19:42 + 64 min = 20:46
+Cel mai mare dintre 631, 538, 356, 215, 748 este 748, iar cel mai mic este 215.
+Blocul are 91 de etaje. Max stă la etajul 11, cu 80 etaje sub ultimul.
+<|endoftext|>
+From 1954 to 1979 is 25 years.
+Numărul 364 are cifrele 3, 6, 4; suma cifrelor este 13.
+74 l = 74.000 ml; 7530 ml = 7,53 l
+15² = 225
+Elena are 168 lei și cheltuiește 18 lei. Îi rămân 150 lei.
+Ana are 44 lei și cheltuiește 18 lei. Îi rămân 26 lei.
+Tom are 98 lei și cheltuiește 24 lei. Îi rămân 74 lei.
+Nouă sute douăzeci și nouă se scrie 929. One hundred thirty-three is written 133.
+637 kg = 637.000 g; 12 kg 637 g = 12.637 g
+105, 119, 133, 147, 161, 175, 189, 203, 217, ... (din 14 în 14); urmează 231
+399 + 862 = 1261
+Blocul are 90 de etaje. Sara stă la etajul 37, cu 53 etaje sub ultimul.
+26730 : 45 = 594
+432 + 795 = 795 + 432 = 1227; 432 + 0 = 432; 432 * 1 = 432; 432 * 0 = 0
+La 51 zile după 27 octombrie 1925 este 17 decembrie 1925.
+La cursă: primul Mia, al doilea Mihai, al treilea Sara, al patrulea Elena. Mia a fost pe locul 1, iar Elena pe locul 4.
+938 km = 938.000 m; 27 m = 2700 cm; 27 cm = 270 mm
+<|endoftext|>
+43 lei + 93 lei + 32 lei = 168 lei; 43 € + 93 € = 136 €; 43 RON
+795 = șapte sute nouăzeci și cinci = seven hundred ninety-five
+77 pages are shared by 7 children: each one gets 11.
+78 x 51 = 3978
+O cafea costă 83,00 lei. 11 bucăți costă 913,00 lei.
+20% of 40 is 8
+Un pix costă 117,10 lei. 6 bucăți costă 702,60 lei.
+Diferența dintre 746 și 430 este 316, iar suma lor este 1176.
+Double 3 is 6. Half of 6 is 3.
+241 + 721 = 721 + 241 = 962; 241 + 0 = 241; 241 * 1 = 241; 241 * 0 = 0
+Luna august este luna 8 din an și are 31 zile.
+Preț: 400 lei. Reducere 25%: 100 lei. Preț nou: 300 lei.
+689 < 785, 785 > 689, 689 == 689, 689 != 692, 95 <= 689
+La cursă: primul Mia, al doilea Ana, al treilea Andrei, al patrulea Lily. Mia a fost pe locul 1, iar Lily pe locul 4.
+Dimineața erau -17 °C, iar la prânz -7 °C: o diferență de 10 grade.
+Numărul 338 are cifrele 3, 3, 8; suma cifrelor este 14.
+Maria has 497 boxes and gets 171 more. Now Maria has 668 boxes.
+79 hours = 4740 minutes; 942 minutes = 15 h 42 min; 79 weeks = 553 days
+Preț: 20 lei. Reducere 50%: 10 lei. Preț nou: 10 lei.
+00:22 + 51 min = 01:13
+823 kg = 823.000 g; 20 kg 823 g = 20.823 g
+There are 10 rows of 23 coins: 230 coins in all.
+50 ore = 3000 minute = 180.000 secunde; 127 minute = 2 h 7 min
+Cartea are 577 de pagini. După 35 de pagini citite, mai rămân 542 de pagini.
+October 10, 1950 was a Tuesday.
+Cel mai mare dintre 376, 777, 820, 452, 221, 405, 48 este 820, iar cel mai mic este 48.
+<|endoftext|>
+x = 341
+y = 671
+print(x + y)  # 1012
+print(x * 2)  # 682
+126th, 127th, 128th; the 126th comes before the 127th
+Blocul are 68 de etaje. Radu stă la etajul 14, cu 54 etaje sub ultimul.
+18768 : 48 = 391
+May 10, 1940 was a Friday.
+84, 102, 120, 138, 156, 174, 192, ... (din 18 în 18); urmează 210
+284 < 547, 547 > 284, 284 == 284, 284 != 293, 262 <= 284
+399 km = 399.000 m; 99 m = 9900 cm; 99 cm = 990 mm
+O cafea costă 157,10 lei. 12 bucăți costă 1885,20 lei.
+Lily are 175 lei și cheltuiește 18 lei. Îi rămân 157 lei.
+59 hours = 3540 minutes; 348 minutes = 5 h 48 min; 59 weeks = 413 days
+Șapte sute șaptezeci și doi se scrie 772. Eight hundred thirty-one is written 831.
+Sara are 967 de păsări și mai primește 534 de păsări. Acum are 1501 păsări.
+941 = nouă sute patruzeci și unu = nine hundred forty-one
+55 56 57 58 59 60 61 62
+<|endoftext|>
+Elena was born in 1941. In 2013 they were 72 years old.
+(92 + 76) * 8 = 1344, dar 92 + 76 * 8 = 700
+A notebook costs $90.00. 7 of them cost $630.00.
+Double 317 is 634. Half of 634 is 317.
+A ball costs $80.10. 2 of them cost $160.20.
+Radu s-a născut în 1998. În 2079 avea 81 ani.
+71 lei + 46 lei + 83 lei = 200 lei; 71 € + 46 € = 117 €; 71 RON
+498 + 851 = 1349
+07:13 + 175 min = 10:08
+657 < 1049, 1049 > 657, 657 == 657, 657 != 663, 391 <= 657
+6 l = 6.000 ml; 7000 ml = 7,00 l
+890 = 14 * 63 + 8; 890 // 14 = 63; 890 % 14 = 8
+La cursă: primul Ana, al doilea Mihai, al treilea Sara, al patrulea Ben. Ana a fost pe locul 1, iar Ben pe locul 4.
+110 : 2 = 55
+La cursă: primul Sam, al doilea Ben, al treilea Max, al patrulea Lily. Sam a fost pe locul 1, iar Lily pe locul 4.
+25% of 80 is 20
+02:16 + 138 min = 04:34
+sum([72, 28, 49, 1]) = 150; max = 72; min = 1; len = 4
+Luna noiembrie este luna 11 din an și are 30 zile.
+64 ore = 3840 minute = 230.400 secunde; 525 minute = 8 h 45 min
+41 lei + 45 lei + 92 lei = 178 lei; 41 € + 45 € = 86 €; 41 RON
+Cu 5 km/h, în 5 ore se parcurg 25 km.
+The difference between 876 and 558 is 318, and their sum is 1434.
+20% of 100 is 20
+Andrei has 868 houses and gets 68 more. Now Andrei has 936 houses.
+20 l = 20.000 ml; 2030 ml = 2,03 l
+28 de pisici se împart la 4 copii: fiecare primește 7.
+91 lei + 20 lei + 27 lei = 138 lei; 91 € + 20 € = 111 €; 91 RON
+Cel mai mare dintre 808, 790, 469, 835, 851, 45, 598, 322 este 851, iar cel mai mic este 45.
+O cafea costă 52,00 lei. 8 bucăți costă 416,00 lei.
+<|endoftext|>
+10.04.2026 = 2026-04-10 = 10 aprilie 2026
+Maria s-a născut în 1985. În 2019 avea 34 ani.
+Luna februarie este luna 2 din an și are 28 zile (29 în anii bisecți).
+988 comes before 989, and 990 comes after 989.
+sum([1, 0, 82, 61, 40]) = 184; max = 82; min = 0; len = 5
+12 * 13 = 156
+<|endoftext|>
+22 de flori se împart la 11 copii: fiecare primește 2.
+885 + 456 = 1341
+38 cm = 0 m 38 cm; 38 g; 90 t = 90.000 kg
+O carte costă 165,75 lei. 2 bucăți costă 331,50 lei.
+441 442 443 444 445 446
+The difference between 392 and 229 is 163, and their sum is 621.
+Cu 100 km/h, în 8 ore se parcurg 800 km.
+O sută douăzeci și opt se scrie 128. Six hundred forty-six is written 646.
+376 + 172 = 172 + 376 = 548; 376 + 0 = 376; 376 * 1 = 376; 376 * 0 = 0
+Orașul are 62.799.076 locuitori. The city has 62,799,076 people. Fără separatori: 62799076.
+Din 2003 până în 2026 au trecut 23 ani.
+O jucărie costă 57,99 lei. 7 bucăți costă 405,93 lei.
+Cel mai mare dintre 864, 831, 959, 96 este 959, iar cel mai mic este 96.
+829 830 831 832 833 834 835 836 837 838 839
+8 times 8 is 64
+622 rotunjit la zeci este 620; la sute este 600.
+674 = șase sute șaptezeci și patru = six hundred seventy-four
+Ben s-a născut în 1910. În 1965 avea 55 ani.
+At 90 km/h, you travel 270 km in 3 hours.
+<|endoftext|>
+50 * 30 = 1500
+25% of 360 is 90
+Erau 520 de stele. Au dispărut 215 stele. Au rămas 305 stele.
+Din 1975 până în 2007 au trecut 32 ani.
+79992 / 88 = 909
+La cursă: primul Ben, al doilea Tom, al treilea Max, al patrulea Maria. Ben a fost pe locul 1, iar Maria pe locul 4.
+sum([21, 23, 83, 37, 31]) = 195; max = 83; min = 21; len = 5
+978 + 229 = 229 + 978 = 1207; 978 + 0 = 978; 978 * 1 = 978; 978 * 0 = 0
+Sunt 14 rânduri cu câte 3 mere: în total 42 de mere.
+782 + 487 = 487 + 782 = 1269; 782 + 0 = 782; 782 * 1 = 782; 782 * 0 = 0
+September 8, 1913 was a Monday.
+835 = opt sute treizeci și cinci = eight hundred thirty-five
+A toy costs $24.50. 6 of them cost $147.00.
+749 < 1410, 1410 > 749, 749 == 749, 749 != 756, 660 <= 749
+A book costs $46.99. 7 of them cost $328.93.
+0 x 27 = 0
+Dimineața erau 18 °C, iar la prânz 11 °C: o diferență de 7 grade.
+Luna august este luna 8 din an și are 31 zile.
+Sara s-a născut în 2033. În 2064 avea 31 ani.
+(74 + 30) * 9 = 936, dar 74 + 30 * 9 = 344
+50 rotunjit la zeci este 50; la sute este 100.
+20% din 800 = 160
+570 este un număr par; 571 este impar.
+8 ** 2 == 64
+<|endoftext|>
+Sam are 991 de trepte și mai primește 73 de trepte. Acum are 1064 de trepte.
+121 de scaune se împart la 11 copii: fiecare primește 11.
+10.12.2007 = 2007-12-10 = 10 decembrie 2007
+Preț: 400 lei. Reducere 10%: 40 lei. Preț nou: 360 lei.
+815 comes before 816, and 817 comes after 816.
+18 august 1940 a fost într-o zi de duminică.
+Elena has 660 steps and gets 50 more. Now Elena has 710 steps.
+271 kg = 271.000 g; 27 kg 271 g = 27.271 g
+September 16, 2003 was a Tuesday.
+Sunt 14 rânduri cu câte 5 păsări: în total 70 de păsări.
+Sam has 188 stars and gets 816 more. Now Sam has 1004 stars.
+1 ori 6 fac 6
+x = 805
+y = 194
+print(x + y)  # 999
+print(x * 2)  # 1610
+676 = 7 * 96 + 4; 676 // 7 = 96; 676 % 7 = 4
+Ben are 144 de scaune și mai primește 425 de scaune. Acum are 569 de scaune.
+788 is even; 789 is odd.
+October 7, 1962 was a Sunday.
+Numărul 463 are cifrele 4, 6, 3; suma cifrelor este 13.
+61 < 931, 931 > 61, 61 == 61, 61 != 72, 61 <= 869
+860 - 365 = 495
+La cursă: primul Maria, al doilea Ana, al treilea Sam, al patrulea Sara. Maria a fost pe locul 1, iar Sara pe locul 4.
+17:54 + 73 min = 19:07
+Din 1977 până în 1983 au trecut 6 ani.
+481 ÷ 13 = 37
+x = 321
+y = 766
+print(x + y)  # 1087
+print(x * 2)  # 642
+347 is odd; 348 is even.
+9 times 6 is 54
+O sută treizeci se scrie 130. Four hundred forty-four is written 444.
+978 + 720 + 8 = 1706
+<|endoftext|>
+x = 920
+y = 429
+print(x + y)  # 1349
+print(x * 2)  # 1840
+La cursă: primul Mihai, al doilea Ioana, al treilea Ana, al patrulea Radu. Mihai a fost pe locul 1, iar Radu pe locul 4.
+Am plătit cu 200 lei pentru ceva de 179 lei și am primit rest 21 lei.
+Dimineața erau -5 °C, iar la prânz -10 °C: o diferență de 5 grade.
+2520 ÷ 8 = 315
+65 66 67 68 69
+<|endoftext|>
+Preț: 400 lei. Reducere 50%: 200 lei. Preț nou: 200 lei.
+1 x 23 = 23
+Preț: 80 lei. Reducere 10%: 8 lei. Preț nou: 72 lei.
+294 295 296 297 298 299 300 301
+102 + 846 = 846 + 102 = 948; 102 + 0 = 102; 102 * 1 = 102; 102 * 0 = 0
+Orașul are 1.391.382 locuitori. The city has 1,391,382 people. Fără separatori: 1391382.
+5809 : 37 = 157
+(17 + 37) * 8 = 432, dar 17 + 37 * 8 = 313
+Luna octombrie este luna 10 din an și are 31 zile.
+68 hours = 4080 minutes; 282 minutes = 4 h 42 min; 68 weeks = 476 days
+97 hours = 5820 minutes; 476 minutes = 7 h 56 min; 97 weeks = 679 days
+10² = 100
+1 ianuarie 1987 a fost într-o zi de joi.
+O jucărie costă 64,00 lei. 9 bucăți costă 576,00 lei.
+Cartea are 713 pagini. După 43 de pagini citite, mai rămân 670 de pagini.
+8 ianuarie 2020 a fost într-o zi de miercuri.
+Numărul 551 are cifrele 5, 5, 1; suma cifrelor este 11.
+<|endoftext|>
+Elena was born in 2003. In 2010 they were 7 years old.
+852 km = 852.000 m; 40 m = 4000 cm; 40 cm = 400 mm
+99th, 100th, 101st; the 99th comes before the 100th
+94 ore = 5640 minute = 338.400 secunde; 71 minute = 1 h 11 min
+Cartea are 784 de pagini. După 3 pagini citite, mai rămân 781 de pagini.
+La cursă: primul Maria, al doilea Sara, al treilea Mihai, al patrulea Radu. Maria a fost pe locul 1, iar Radu pe locul 4.
+24 hours = 1440 minutes; 10 minutes = 0 h 10 min; 24 weeks = 168 days
+43 lei + 21 lei + 73 lei = 137 lei; 43 € + 21 € = 64 €; 43 RON
+sum([53, 26, 78, 21, 63, 22]) = 263; max = 78; min = 21; len = 6
+877 + 576 = 1453
+27 ore = 1620 minute = 97.200 secunde; 892 minute = 14 h 52 min
+Mia are 453 de pietre și mai primește 985 de pietre. Acum are 1438 de pietre.
+Două sute patruzeci se scrie 240. Five hundred seventy-five is written 575.
+La cursă: primul Ana, al doilea Elena, al treilea Ben, al patrulea Max. Ana a fost pe locul 1, iar Max pe locul 4.
+La cursă: primul Andrei, al doilea Ioana, al treilea Mihai, al patrulea Radu. Andrei a fost pe locul 1, iar Radu pe locul 4.
+29.03.1915 = 1915-03-29 = 29 martie 1915
+October 20, 2016 was a Thursday.
+Max are 734 de pagini și mai primește 483 de pagini. Acum are 1217 pagini.
+O minge costă 163,00 lei. 3 bucăți costă 489,00 lei.
+Am plătit cu 100 lei pentru ceva de 91 lei și am primit rest 9 lei.
+[520, 339, 457, 35, 977, 160] sortat crescător: [35, 160, 339, 457, 520, 977]
+4 times 11 is 44
+Double 480 is 960. Half of 960 is 480.
+Cel mai mare dintre 85, 376, 582, 656 este 656, iar cel mai mic este 85.
+La cursă: primul Sara, al doilea Sam, al treilea Elena, al patrulea Lily. Sara a fost pe locul 1, iar Lily pe locul 4.
+394 = trei sute nouăzeci și patru = three hundred ninety-four
+Luna decembrie este luna 12 din an și are 31 zile.
+Erau 878 de cutii. Au dispărut 405 cutii. Au rămas 473 de cutii.
+O cafea costă 161,99 lei. 11 bucăți costă 1781,89 lei.
+Dublul lui 161 este 322. Jumătatea lui 322 este 161.
