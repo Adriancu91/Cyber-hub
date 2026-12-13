@@ -35,6 +35,12 @@ text sursă (UTF-8 de la gazdă)
 - **Bugetul de pași** se scade la fiecare instrucțiune și în buclele funcțiilor native (`Vm::charge`); **memoria** se estimează din numărul de obiecte și medii vii; depășirea oricărei limite oprește tot, fără să ruleze handlerele (`JsError::StepBudget` / `CallDepth` / `OutOfMemory`).
 - **Colectorul de gunoi:** marcare și măturare peste obiecte și medii, pornit la ~200 000 de alocări, doar când nu e în curs o funcție nativă (ca valorile ținute de codul Rust să nu dispară).
 
+## Obiectele gazdei (J2-4, pentru N3b)
+- Gazda dă obiecte cu un număr al ei (`HostValue::Object(id)`); motorul le arată JavaScript-ului ca obiecte `Kind::Host(id)`, același obiect pentru același număr.
+- Citirea / scrierea unei proprietăți întreabă întâi gazda (`Host::host_get`, `host_set`); dacă gazda nu o știe, merge lookup-ul obișnuit.
+- Funcțiile gazdei (`HostValue::Function(id)`) se cheamă prin `Host::host_call(id, this, args)`; o eroare a gazdei devine `TypeError`.
+- Funcțiile JavaScript date gazdei (ascultători de evenimente) ajung ca `HostValue::JsObject`; gazda le ține în viață cu `Engine::keep_alive` și le cheamă cu `Engine::call_js`.
+
 ## Ce s-a refolosit din `cyber-universe`
 - `web/examples/wpt.rs`: modelul rulatorului (fire de lucru, contor comun, lista picatelor). Rulatorul nostru e scris din nou, cu procese separate.
 - `web/rust-toolchain.toml`: același lanț de unelte.

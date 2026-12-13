@@ -169,6 +169,10 @@ pub struct Vm {
     pub roots: Vec<Value>,
     /// Stands in for a missing object (never reached by valid ids).
     dead: Object,
+    /// The native function being run (so it can read its own data).
+    pub current_native: Option<ObjId>,
+    /// Host objects and host functions already given to JavaScript: (host id, is function) -> object.
+    pub host_objects: BTreeMap<(u64, bool), ObjId>,
 }
 
 pub type Res<T> = Result<T, Value>;
@@ -230,6 +234,8 @@ impl Vm {
             template_cache: Vec::new(),
             roots: Vec::new(),
             dead: Object::new(None, Kind::Ordinary),
+            current_native: None,
+            host_objects: BTreeMap::new(),
         };
         vm.global_env = vm.alloc_env(None, 0, NO_SCOPE);
         crate::builtins::setup(&mut vm);
@@ -795,6 +801,11 @@ impl Vm {
     pub fn has_property(&mut self, o: ObjId, k: &PropKey) -> Res<bool> {
         let mut cur = Some(o);
         while let Some(c) = cur {
+            if let Kind::Host(id) = self.obj(c).kind {
+                if self.host_get(id, k).is_some() {
+                    return Ok(true);
+                }
+            }
             if self.get_own_property(c, k).is_some() {
                 return Ok(true);
             }
@@ -814,6 +825,11 @@ impl Vm {
             n += 1;
             if n > 100_000 {
                 return self.throw("RangeError", "prototype chain too long");
+            }
+            if let Kind::Host(id) = self.obj(c).kind {
+                if let Some(v) = self.host_get(id, k) {
+                    return Ok(v);
+                }
             }
             if let Some(d) = self.get_own_property(c, k) {
                 if let Some(v) = d.value {
@@ -874,8 +890,16 @@ impl Vm {
         }
     }
 
-    /// OrdinarySet (10.1.9.2).
+    /// OrdinarySet (10.1.9.2); host objects may take the write first.
     pub fn set(&mut self, o: ObjId, k: PropKey, v: Value, receiver: Value) -> Res<bool> {
+        if let Kind::Host(id) = self.obj(o).kind {
+            if let PropKey::Str(name) = &k {
+                let hv = self.to_host_value(&v);
+                if self.host.host_set(id, &name.to_rust(), hv) {
+                    return Ok(true);
+                }
+            }
+        }
         let mut cur = Some(o);
         let mut own_desc = None;
         while let Some(c) = cur {
@@ -966,6 +990,67 @@ impl Vm {
         true
     }
 
+    // ------------------------------------------------------------------ host objects (N3b: the DOM)
+
+    fn host_get(&mut self, id: u64, k: &PropKey) -> Option<Value> {
+        let PropKey::Str(name) = k else { return None };
+        let hv = self.host.host_get(id, &name.to_rust())?;
+        Some(self.from_host_value(hv))
+    }
+
+    /// The JavaScript object standing for host object `id` (the same object every time).
+    pub fn host_object(&mut self, id: u64, function: bool) -> ObjId {
+        if let Some(o) = self.host_objects.get(&(id, function)) {
+            return *o;
+        }
+        let o = if function {
+            let f = self.make_native("", 0, host_function_call, false);
+            if let Some(obj) = self.obj_mut(f) {
+                if let Kind::Native { data, .. } = &mut obj.kind {
+                    *data = Value::Num(id as f64);
+                }
+            }
+            f
+        } else {
+            let p = self.intr.object_proto;
+            self.alloc(Object::new(p, Kind::Host(id)))
+        };
+        self.host_objects.insert((id, function), o);
+        o
+    }
+
+    pub fn from_host_value(&mut self, v: crate::HostValue) -> Value {
+        use crate::HostValue as H;
+        match v {
+            H::Undefined => Value::Undefined,
+            H::Null => Value::Null,
+            H::Bool(b) => Value::Bool(b),
+            H::Number(n) => Value::Num(n),
+            H::String(s) => Value::str(&s),
+            H::Object(id) => Value::Obj(self.host_object(id, false)),
+            H::Function(id) => Value::Obj(self.host_object(id, true)),
+            H::JsObject(o) => {
+                if self.objects.get(o as usize).is_some_and(|x| x.is_some()) { Value::Obj(ObjId(o)) } else { Value::Undefined }
+            }
+        }
+    }
+
+    pub fn to_host_value(&mut self, v: &Value) -> crate::HostValue {
+        use crate::HostValue as H;
+        match v {
+            Value::Undefined | Value::Empty | Value::Sym(_) => H::Undefined,
+            Value::Null => H::Null,
+            Value::Bool(b) => H::Bool(*b),
+            Value::Num(n) => H::Number(*n),
+            Value::Str(s) => H::String(s.to_rust()),
+            Value::BigInt(b) => H::Number(b.to_f64()),
+            Value::Obj(o) => match self.obj(*o).kind {
+                Kind::Host(id) => H::Object(id),
+                _ => H::JsObject(o.0),
+            },
+        }
+    }
+
     // ------------------------------------------------------------------ functions
 
     pub fn make_native(&mut self, name: &str, length: u32, f: NativeFn, ctor: bool) -> ObjId {
@@ -1024,7 +1109,9 @@ impl Vm {
                     return self.throw("RangeError", "Maximum call stack size exceeded");
                 }
                 self.native_depth += 1;
+                let saved = self.current_native.replace(fo);
                 let r = nf(self, this, args, None);
+                self.current_native = saved;
                 self.native_depth -= 1;
                 r
             }
@@ -1077,7 +1164,9 @@ impl Vm {
                     return self.throw("RangeError", "Maximum call stack size exceeded");
                 }
                 self.native_depth += 1;
+                let saved = self.current_native.replace(fo);
                 let r = nf(self, Value::Undefined, args, Some(nt));
+                self.current_native = saved;
                 self.native_depth -= 1;
                 r
             }
@@ -2957,6 +3046,9 @@ impl Vm {
         for (_, o) in &self.template_cache {
             vals.push(Value::Obj(*o));
         }
+        for o in self.host_objects.values() {
+            vals.push(Value::Obj(*o));
+        }
         let i = &self.intr;
         for o in [i.object_proto, i.function_proto, i.array_proto, i.string_proto, i.number_proto, i.boolean_proto, i.symbol_proto, i.bigint_proto, i.error_proto, i.iterator_proto, i.array_iter_proto, i.array_values, i.throw_type_error, i.eval].into_iter().flatten() {
             vals.push(Value::Obj(o));
@@ -3076,3 +3168,23 @@ fn same_value_static(a: &Value, b: &Value) -> bool {
     }
 }
 
+
+/// Calls a host function: its id is the data of the native function object.
+fn host_function_call(vm: &mut Vm, this: Value, args: &[Value], _nt: Option<ObjId>) -> Res<Value> {
+    let id = match vm.current_native.map(|f| &vm.obj(f).kind) {
+        Some(Kind::Native { data: Value::Num(n), .. }) => *n as u64,
+        _ => return vm.type_error("not a host function"),
+    };
+    let this_id = match &this {
+        Value::Obj(o) => match vm.obj(*o).kind {
+            Kind::Host(h) => Some(h),
+            _ => None,
+        },
+        _ => None,
+    };
+    let hargs: Vec<crate::HostValue> = args.iter().map(|a| vm.to_host_value(a)).collect();
+    match vm.host.host_call(id, this_id, &hargs) {
+        Ok(v) => Ok(vm.from_host_value(v)),
+        Err(msg) => vm.type_error(&msg),
+    }
+}

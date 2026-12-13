@@ -27,6 +27,22 @@ mod unicode_tables;
 
 use alloc::string::String;
 
+/// A value crossing between the engine and the host (host objects, N3b: the DOM).
+#[derive(Clone, Debug, PartialEq)]
+pub enum HostValue {
+    Undefined,
+    Null,
+    Bool(bool),
+    Number(f64),
+    String(String),
+    /// A host object, by the host's own id (the engine gives JavaScript the same object for the same id).
+    Object(u64),
+    /// A host function, by the host's own id.
+    Function(u64),
+    /// A JavaScript object, by its engine id (keep it alive with `Engine::keep_alive`).
+    JsObject(u32),
+}
+
 /// Everything the engine needs from the outside world goes through this trait.
 /// The engine never touches clocks, files, the network or randomness by itself.
 pub trait Host: core::any::Any {
@@ -48,6 +64,18 @@ pub trait Host: core::any::Any {
     /// Returns the resolved name and the source, or `None` when it cannot be loaded.
     fn load_module(&mut self, _specifier: &str, _referrer: &str) -> Option<(String, String)> {
         None
+    }
+    /// Reads property `key` of host object `obj`; `None` = no such property (normal lookup goes on).
+    fn host_get(&mut self, _obj: u64, _key: &str) -> Option<HostValue> {
+        None
+    }
+    /// Writes property `key` of host object `obj`; `false` = not handled (an ordinary property is made).
+    fn host_set(&mut self, _obj: u64, _key: &str, _value: HostValue) -> bool {
+        false
+    }
+    /// Calls host function `func` with `this` (a host object or none); an error becomes a TypeError.
+    fn host_call(&mut self, _func: u64, _this: Option<u64>, _args: &[HostValue]) -> Result<HostValue, String> {
+        Err("not a host function".into())
     }
 }
 
@@ -118,6 +146,28 @@ impl<H: Host> Engine<H> {
 
     pub fn limits(&self) -> Limits {
         self.limits
+    }
+
+    /// Makes host object `id` visible to scripts as the global `name` (for example `document`).
+    pub fn define_host_global(&mut self, name: &str, id: u64) {
+        let o = self.vm.host_object(id, false);
+        let g = self.vm.global;
+        let _ = self.vm.define_own_property(g, value::PropKey::from_str(name), object::Desc::data(value::Value::Obj(o), true, false, true));
+    }
+
+    /// Keeps a JavaScript object (given to the host as `HostValue::JsObject`) from being collected.
+    pub fn keep_alive(&mut self, obj: u32) {
+        self.vm.roots.push(value::Value::Obj(value::ObjId(obj)));
+    }
+
+    /// Calls a JavaScript function given to the host (an event listener, for example).
+    pub fn call_js(&mut self, func: u32, args: &[HostValue]) -> Result<HostValue, JsError> {
+        let f = value::Value::Obj(value::ObjId(func));
+        let a: alloc::vec::Vec<value::Value> = args.iter().cloned().map(|v| self.vm.from_host_value(v)).collect();
+        match self.vm.call(&f, value::Value::Undefined, &a) {
+            Ok(v) => Ok(self.vm.to_host_value(&v)),
+            Err(e) => Err(self.vm.to_js_error(e)),
+        }
     }
 
     /// Adds the `$262` object test262 expects from its host (used by the test runner).

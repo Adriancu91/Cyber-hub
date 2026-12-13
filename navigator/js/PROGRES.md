@@ -18,6 +18,7 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 | 2026-12-13 | J2-1 | nucleul de execuție, partea 1: valorile, șirurile UTF-16, obiectele în arenă cu proprietăți și descriptori, mediile, compilatorul la cod intermediar, mașina cu cadre explicite (buget de pași, limită de adâncime), funcțiile și închiderile, `this`, excepțiile cu try / catch / finally, obiectele de bază cât cere harness-ul (`Object`, `Function`, erorile, `Array` / `String` minime) | gata: harness-ul rulează; încă lipsesc clasele, generatoarele / `async`, `eval`, `RegExp`, `Date`, `Promise`, `Map` / `Set`, `JSON`, tablourile tipate |
 | 2026-12-13 | J2-2 | `eval` direct și indirect (codul compilat în contextul apelantului, `var`-urile adăugate la rulare în mediul funcției, `this` / `new.target` / `super` găsite prin medii), constructorul `Function` | gata |
 | 2026-12-13 | J2-3 | obiectul `arguments` legat de parametri (modul nestrict), funcțiile din blocuri după anexa B.3.3, valorile de completare ale instrucțiunilor, numele funcțiilor anonime prin paranteze, `$262` pentru rulator (`global`, `evalScript`, `gc`) | gata |
+| 2026-12-13 | J2-4 | obiectele gazdei (pentru DOM la N3b): `HostValue`, `Host::host_get` / `host_set` / `host_call`, `Engine::define_host_global`, `keep_alive`, `call_js`; test propriu `tests/host.rs` | gata (nu schimbă cifra test262) |
 
 ## Un rând pe sesiune
 | Data | Lot | Trecute / total | Procent |
