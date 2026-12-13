@@ -49,4 +49,4 @@ text sursă (UTF-8 de la gazdă)
 - De folosit mai târziu: `json/` (numere ↔ text) pentru `JSON`.
 
 ## Schimbări
-- (niciuna încă)
+- 2026-12-14 (J2-6), completări, nu schimbări de drum: (1) un nume care nu se rezolvă la compilare se rezolvă o dată la rulare într-o „legătură” (`Binding`: obiect `with` / global, mediu declarativ, `let` global, nerezolvat), citită și scrisă apoi de aceleași instrucțiuni — ca referințele din standard; (2) apelurile în poziție de coadă din codul strict (`TailCall`) înlocuiesc cadrul curent, deci stiva nu crește; (3) când parametrii au expresii, corpul funcției primește propriul mediu de variabile (ca în standard), iar `eval` din parametri își pune `var`-urile în mediul parametrilor; (4) `[[IsHTMLDDA]]` (anexa B.3.6) e doar pentru gazda test262 (`Vm::htmldda`).

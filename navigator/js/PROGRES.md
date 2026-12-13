@@ -4,9 +4,9 @@ Măsura: `navigator/CLAUDE.md` §5 — test262 `e4a5a93b`, `test/language` + `te
 Comanda: `cargo run --release --example test262 -- <copia test262>` (din `navigator/js/`).
 
 ## Ultima măsurătoare
-2026-12-13 · **19 084 / 48 974 = 39,0 %** · language 10 948 / 23 979 (45,7 %) · built-ins 7 575 / 23 909 (31,7 %) · annexB 561 / 1 086 (51,7 %)
-(0 căderi; 9 teste opresc bugetul de pași / memoria — numărate ca picate)
-(trec doar testele negative de sintaxă: motorul parsează tot, dar încă nu execută nimic)
+2026-12-14 · **19 570 / 48 974 = 40,0 %** · language 11 146 / 23 979 (46,5 %) · built-ins 7 582 / 23 909 (31,7 %) · annexB 842 / 1 086 (77,5 %)
+(0 căderi; 9 teste opresc bugetul de pași / memoria — numărate ca picate; toate în `Array`, treapta J3)
+(în `test/language` mai pică doar ~160 de teste care nu țin de clase / generatoare / `async` / module / RegExp / BigInt / Proxy; ~12 670 sunt „nesuportate”, aproape toate clase și generatoare — treapta J3)
 
 ## Loturile
 | Data | Treaptă | Lot | Stare |
@@ -33,3 +33,4 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 | 2026-12-13 | J2-2 (`eval`, `Function`) | 18 769 / 48 974 | 38,3 % |
 | 2026-12-13 | J2-3 (`arguments`, anexa B, `$262`) | 18 945 / 48 974 | 38,7 % |
 | 2026-12-13 | J2-4 + J2-5 (obiectele gazdei, corecturi) — sfârșitul sesiunii 1 | 19 084 / 48 974 | 39,0 % |
+| 2026-12-14 | J2-6 + J2-7 (corecturi J2, anexa B) — sfârșitul sesiunii 2 | 19 570 / 48 974 | 40,0 % |
