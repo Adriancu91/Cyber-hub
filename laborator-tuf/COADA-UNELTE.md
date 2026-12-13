@@ -12,15 +12,23 @@ O scrie centrul de comandă. Regulile de lucru: `REGULI.md` §4–§5 (pornirea 
 - Nimic pe placa workstation-ului. Nicio scriere a driverului nostru sau a Wi-Fi-ului în plăcile laptopului fără „DA”-ul lui Adrian.
 - Starea ta e `stare/laborator-tuf.md` (cel mult 40 de rânduri, rescrisă); ce ai făcut se adaugă în `jurnal/laborator-tuf.md`.
 
-## Coada (în ordine)
+## Coada (în ordine) — din `PLAN-OS.md` (C-198, 13 dec 2026)
+Numerele din paranteză sunt pașii din plan. Bancul și candidații merg mereu, înaintea oricărui rând.
 | Nr. | Sarcina | Depinde de | Stare |
 |---|---|---|---|
-| 1 | **Curățenia:** `raport.md` în arhivă; `stare/laborator-tuf.md`, `jurnal/laborator-tuf.md`, `in-lucru/laborator-tuf.md` noi; `navigator-progres.md` și `ECOSISTEM.md` la zi. După ea te oprești până scrie centrul `verificat` la C-193. | `REPORNIT` | de făcut |
-| 2 | **N2 se unește:** aduci `main` în ramură, rezolvi cele 4 conflicte (`tests/scenarios.txt` + 3 capturi), set țintit + o rulare completă verde pe vârf, apoi `PREDARE → cyber-universe` (ultimul commit fără `[skip ci]`). | 1 | de făcut |
-| 3 | **Bancul de teste:** timerul `cyber-candidat` (candidații `cand-NNNx`), întâietatea din `RESURSE.md`, rularea completă de noapte, o notă la orice roșu pe `main`. | dreptul tokenului de pe TUF (SG-13 a, cu Adrian) | de făcut |
-| 4 | **N3 = motorul JavaScript propriu** (interpretor, apoi optimizări; DOM din JS, evenimente, `fetch`, cookie-uri, localStorage), în loturi mari, cu o măsurătoare a barei pe lot. | 2 | de făcut |
-| 5 | **Wi-Fi pasul 6, pe placa reală** (Intel AX201). | „DA”-ul lui Adrian + firmware-ul Intel descărcat de el | așteaptă |
-| — | La cerere: simulările pentru Kronos (L5b, R2, R6, N1). | cererea centrului | — |
+| 1 | **(1.1)** Publicarea candidatului `61c14bd` (`cand-673a`): testele au trecut 11 / 11, publicarea a picat — reîncearcă sau scrie de ce a picat. | — | de făcut ACUM |
+| 2 | **(2.2)** Planul scurt al drumului de la telefon la workstation, împreună cu sesiunea OS, pentru D1-A (releu prin TUF: OS-ul sună el spre TUF, telefonul intră prin Tailscale) și D1-B (legătură proprie în OS + un port în router). Workstation-ul și TUF sunt în locuri diferite. | — | de făcut |
+| 3 | **(2.6)** Pagina de telefon (în navigatorul telefonului, nimic de instalat): ecranul OS-ului, atingere = clic, tastatură; butoane cu cod de confirmare (stare, oprește antrenarea, repornește). | D1 ales de Adrian | așteaptă D1 |
+| 4 | **(4.3)** `std` pașii 2–4: ceas, intrare, pagina de pază a stivei, fișiere, fire (`SYS_FUTEX` = sesiunea OS). | — | de făcut |
+| 5 | **(4.2)** Editorul pentru cod: culori pe limbaj (Rust, Python, Markdown), căutare în tot proiectul, arbore de fișiere, diferențe; terminal cu file. | — | de făcut |
+| 6 | **(N3a, N3b)** Motorul JavaScript propriu, apoi pagina condusă din JavaScript (DOM, evenimente, cereri de rețea, cookie-uri, stocare locală), în loturi mari, cu bara măsurată pe lot. | 4 | de făcut |
+| 7 | **(5.1, 5.2, 5.3)** Documente .docx cu formatare, tabele, imagini + export PDF; foi .xlsx cu formule; PDF cu adnotări și formulare; .pptx (vedere). Proba: fișierele suitei office. | 4 | de făcut |
+| 8 | **(5.4, 5.5)** Imprimarea prin rețea + butonul „Imprimă” (documente, PDF, navigator); scanarea dacă e cazul. Partea de sistem (USB, coada) = sesiunea OS. | D4 (modelul imprimantei) | așteaptă D4 |
+| 9 | **(N-rețea, N4)** TLS 1.2, HTTP/2, compresie, cache; SVG, canvas, video / audio libere, WebSocket, izolarea filelor, same-origin, CSP, blocarea reclamelor, căutare în pagină, zoom, istoric, imprimarea paginii. | 6 | de făcut |
+| 10 | **(5.6)** E-mailul. | D5 | așteaptă D5 |
+| 11 | **(N5, N-poartă)** WebAssembly, baze de date în pagină, criptografie, fire de lucru, apeluri; apoi lista de site-uri a lui Adrian (D2), bara ≥ 90 %. | 9, D2 | de făcut |
+| 12 | Wi-Fi pasul 6, pe placa reală (Intel AX201). | „DA”-ul lui Adrian + firmware-ul descărcat de el | așteaptă |
+| — | La cerere: simulările pentru Kronos; ziua uneltelor pe workstation (5.7), cu centrul. | cererea centrului | — |
 
 ## Navigatorul: treptele (ordinul lui Adrian, 7 dec 04:57)
 | Treaptă | Ce | Gata când |

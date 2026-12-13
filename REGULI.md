@@ -33,6 +33,7 @@ O regulă stă scrisă într-un singur loc. Când o decizie o schimbă, centrul 
 | `DECIZII.md` | sus „În vigoare acum”; dedesubt deciziile noi, fiecare cu „înlocuiește: …” | centrul (doar ce a spus Adrian) | sus 45 de rânduri |
 | `RESURSE.md` | mașinile; **singurul text despre placă**, cu excepțiile ei | centrul | 60 de rânduri |
 | `ACUM.md` | un rând pe proiect, ce așteaptă de la Adrian, „de nu uitat” | centrul | 40 de rânduri |
+| `PLAN-OS.md` | drumul până la OS-ul fără Windows: țintele, etapele, pașii pe sesiuni (C-198) | centrul (starea unui pas doar după dovadă) | 160 de rânduri |
 | `COMENZI.md` | doar comenzile deschise | centrul scrie comanda; proiectul schimbă doar `- stare:` și `- rezultat:` la comenzile lui | 15 rânduri pe comandă |
 | `placa/COADA.md`, `placa/GHID_OPUS.md`, `placa/record.json`, `placa/coada-os.md` | coada probelor, procedura, recordul oficial | centrul | COADA 80 de rânduri |
 | `placa/coada-os-stare.md`, `rezultate/os-automat/`, `live/os-agent.md` | ce scrie singur OS-ul de pe placă | OS-ul de pe placă | — |
