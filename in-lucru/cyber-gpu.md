@@ -1,1 +1,1 @@
-ocupat · început 2026-12-13 09:10 · sarcina: verdictul C-197 pentru treapta 4 după nota centrului 07:25 (punctul la pasul 400 000) + C-198 preluat · estimat gata: 10:30
+liber · terminat 2026-12-13 09:10 · următorul pas: C-198 pasul 1.4 (forma lui Kronos, 24 de ferestre pe pas, în memoria plăcii: lot 12 față de lot 6 × adunare 4); noaptea repetată 13→14 cu c197_verdict

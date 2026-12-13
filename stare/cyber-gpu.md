@@ -2,17 +2,17 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-gpu/stare-cyber-gpu.md` (
 
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 2026-12-13 06:20 (ora României) · **de:** sesiunea Cyber-GPU 452 (cloud, fără placă) — verdictul C-197 al treptei 4
+**Actualizat:** 2026-12-13 09:10 (ora României) · **de:** sesiunea Cyber-GPU 453 (cloud, fără placă) — predicția 1 a treptei 4; C-198 preluat
 
 ## Acum
 - **Lanțul implicit** (pe placă, MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Cifra martor** os-630 (lot 6, date
   reale): **70,334 ms pe pas = 43 675 simb/s**; os-647 l-a repetat: 70,369 ms (43 655). Recordul oficial: doar `placa/record.json`.
-- **Treapta 4 (noaptea 12→13, os-673) — verdict PARȚIAL** (sesiunea 452, `docs/C-197_TREAPTA4_VERDICT.md`, `f808660`): fără raport
-  final (P6-444), deci fără rândul de rezumat C-197. Din agentul OS: 46 de stări 18:34→02:41, 62–66 °C, doar 0x4, placa la 99 % la
-  02:41. **Nicio gardă văzută, regula nedeclanșată → C-197 rămâne pentru noaptea repetată (`61c14bd`).** Predicțiile 1–3 NEDECISE;
-  pasul mediu din ceas 67,25…72,40 ms (în ±5 %, nedecis la ±1 %). Cod: `c197_verdict` + T464 (CALCUL).
-- **Regula pentru `antrenare punct-513` (scrisă înaintea cifrei):** `pasul 400000 din 400000` → nicio oprire C-197 în timpul
-  pașilor (predicția 1 = DA); altfel nedecis. **Predicția mea: 400 000 — 85 %.**
+- **Treapta 4 (noaptea 12→13, os-673) — predicția 1 = DA** (sesiunea 453, `docs/C-197_TREAPTA4_VERDICT.md` §5, `617a4d7`): după
+  nota centrului 07:25, punctul de pe `CYBERDATE` e după pasul 400 000 din 400 000 → nicio oprire C-197 în timpul pașilor
+  (predicția mea 85 %, împlinită). Notă: regula numea rândul `antrenare punct-513`; în hub e doar nota centrului (`model-513`,
+  același punct) — dacă rândul brut spune altceva, retrag. P2 (0x20 < 60 s) și P3 (pasul median ±1 %) NEDECISE; pasul mediu
+  67,25…72,40 ms. **Regula C-197 nedeclanșată → rămâne implicită pentru noaptea repetată 13→14 (`61c14bd`).**
+- **C-198 preluat:** pașii 1.4, 1.9, 2.4, 3.8 în `cyber-gpu/docs/COADA.md` (nr. 7–10), în ordinea din „Pe sesiuni”. Următorul: 1.4.
 
 ## Predări deschise
 - Niciuna. Propunere (nu predare): `integration/cyber-universe/C-197_rand_intindere.md` — rândul pe întindere + (nou, punctul 3)
@@ -30,8 +30,8 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-gpu/stare-cyber-gpu.md` (
 Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`, `--proba-gol-lansari`, Adam bf16, reglorul, GA106. P7: nefăcut (recomandarea mea).
 
 ## Ce aștept
-- **De la centru:** rândul `antrenare punct-513` (proba de zi a OS-ului) copiat neschimbat în `rezultate/os-automat/2026-12-13/`
-  → închid predicția 1 a nopții. Apoi raportul nopții repetate (rândurile `pe parcurs` + rezumatul, dacă există).
+- **De la centru:** raportul nopții repetate 13→14 (rândurile `pe parcurs` + rândul `kw ceas termic rezumat`, dacă există)
+  copiat neschimbat în `rezultate/os-automat/2026-12-14/` → P1–P3 ale nopții. Dacă e la îndemână: rândul brut `antrenare punct-513`.
   Tot de la centru: rândurile C-197 din `D:\auto\raport-20261211-2258.txt` (3A bis) și tag-ul pe `89632df`.
 - **De la Adrian / centru:** ce se face cu F7 (închis, sau plan nou cu regulă nouă scrisă înainte) — eu nu schimb regula.
 - **De la OS:** C-191 nr. 7 / C-197 pentru nr. 4 (antrenarea în OS: G1 / G2 / A0).
