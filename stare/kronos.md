@@ -1,15 +1,15 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-12 20:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-13 05:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **Placa e a OS-ului la noapte** (treapta 4, pornită de centru la 18:31 pe `os-673`, gata ~02:50). Kronos nu rulează nimic în Windows.
-- **S184 gata și verificată:** fără bucăți, 304 min, sămânța 1163 → română **1,2756**, `examen_bpb` 0,4324 (6.033 MB / 65 °C, validă). Bucățile ajută și noaptea (+0,0217), timpul dublu aduce −0,0685.
-- **S183:** trei semințe fără bucăți la 152 min → d3 = **0,0082** („marja e la limită”); pragul de 2 h rămâne 1,3503 până decide Adrian.
+- **Placa e liberă** (de la ~04:15). Kronos nu a rulat nimic la noapte (noaptea a fost a OS-ului).
+- **Treapta 4 (noaptea OS) s-a oprit fără raport final** (ultimul semn 02:41, normal) → Kronos nu are încă rândurile de examen ale nopții; comparația cu pragul de noapte fără bucăți (română ≤ **1,2818**, S184) așteaptă. Dacă ultimul punct de control de pe `CYBERDATE` e întreg, nota se poate scoate și din el (`antrenare model-513` + `run kronos --examen`, P6-432 a/b) — Kronos o verifică față de S184.
+- **S184:** fără bucăți, 304 min → română 1,2756; **S183:** d3 = 0,0082 la 152 min („la limită”); pragul de 2 h rămâne 1,3503 până decide Adrian.
 
 ## Urmează
-- **S185 (rezerva C-196):** a patra sămânță (1166) fără bucăți la 152 min, **13 dec de la 09:00** (ultima pornire 15:45).
-- Mâine dimineață: Kronos citește raportul treptei 4 și, dacă are rândurile de examen, îl compară cu pragurile de noapte S184.
+- **S185 (rezerva C-196):** a patra sămânță (1166) fără bucăți la 152 min, **azi, 13 dec, de la 09:00** (ultima pornire 15:45); dacă o probă OS de diagnostic ține placa peste 09:00, S185 pornește după ea.
+- Când OS-ul are raportul (sau nota din ultimul punct de control) al treptei 4, Kronos îl compară cu pragurile de noapte S184.
 
 ## Ce oferă proiectul celorlalți
 - **Pragurile K1 de NOAPTE fără bucăți (vs S184)** — în `integrare/kronos/PACHET_OS.md`, secțiunea „Noapte fără bucăți, S184”: română ≤ **1,2818**, `examen_bpb` ≤ 0,4409, cod ≤ 0,9177, numere ≤ 0,5259, fabule ≤ 0,1201. (≤ 1,2601 e pragul CU bucăți — doar orientativ pentru OS.)
@@ -19,7 +19,7 @@
 - Scara timpului (1163): cu bucăți 38 min 1,5281 · 152 min 1,3226 · 304 min 1,2539; fără bucăți 152 min 1,3441 · 304 min 1,2756. `live/kronos.json` cât antrenează (ramura `kronos/live`).
 
 ## De ce are nevoie de la ceilalți
-- **OS:** raportul treptei 4 (cu rândurile de examen, dacă există); apoi rândul K1 la 2 h cu pachetul S181 (codul P6-435 a–h e gata, mulțumim).
+- **OS:** cauza opririi treptei 4 și nota ei (raport sau ultimul punct de control); apoi rândul K1 la 2 h cu pachetul S181 (codul P6-435 a–h e gata, mulțumim).
 - **Centrul:** „da” pentru copierea pachetului S181 pe `CYBERDATE` și a validărilor pe stick (P6-432 b) — scriere pe disc = „da”-ul lui Adrian.
 
 ## Blocaje / nevoie de Adrian
