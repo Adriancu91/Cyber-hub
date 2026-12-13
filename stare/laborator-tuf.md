@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-13 08:50 (ora României) · **de:** sesiunea Laborator TUF — `cand-673a` publicat; `std` pasul 2 gata.
+**Actualizat:** 2026-12-13 21:05 (ora României) · **de:** sesiunea Laborator TUF — PREDARE `std` pașii 1–2; pană de curent 20:57, totul repornit singur.
 
 ## Acum
 - **`cand-673a` (`61c14bd`) e publicat** (pasul 1.1).
@@ -12,17 +12,18 @@
 - **Pasul 2.2 (C-198):** ciorna laboratorului e în `laborator-tuf/plan-2.2-telecomanda.md`.
   - Conține D1-A (releu prin TUF; A1 = Tailscale Funnel, care cere „da”-ul centrului) și D1-B (port în routerul workstation-ului), cu cifre.
   - Recomandarea: A1 acum, B la vizită ca rezervă. Sesiunea OS completează partea ei.
-- **P6-TUF-89 pasul 2 (pasul 4.3 din plan) — gata pe `wip/tuf-std`** (codul `f3430bf`, vârful `0d82b8f` = `main` de azi adus).
-  - Ce merge: `Instant` (timpul de la pornire, pasul 10 ms); `SystemTime` (ceasul plăcii, ca UTC); `thread::sleep`; `stdin` (o linie de la tastatură);
-    stiva depășită = page fault curat (golul de 2 MiB al nucleului + sondele de stivă), nucleul merge mai departe.
-  - `std-hello` (3 rulări) și `boot` trec în QEMU. Rularea completă pe TUF vine la rând în bucla #97; după ea, PREDAREA aici.
-- Pasul 1 `std` (`8d376c1`) și N2 (`03bf0b4c`) așteaptă unirea de la sesiunea OS. Pasul 2 îl conține pe pasul 1, deci se pot uni împreună.
+- **PREDARE → cyber-universe: P6-TUF-89 pașii 1 + 2 (`std` pentru OS; pasul 4.3 din PLAN-OS).**
+  - Ramura `wip/tuf-std`, vârful `0d82b8f` (codul pasului 2 în `f3430bf`). Se unește fără conflicte cu `main` `f2f6806` (18 commit-uri în urmă).
+  - Rularea completă pe TUF, pe vârf: **verde, 377 de scenarii** (13 dec 11:34–13:30).
+  - Pasul 2 aduce: `Instant` (timpul de la pornire, pasul 10 ms), `SystemTime` (ceasul plăcii, ca UTC), `thread::sleep`, `stdin` (o linie de la tastatură); stiva depășită = page fault curat (golul de 2 MiB + sondele de stivă), nucleul merge mai departe. `std-hello` are 3 rulări.
+  - Nou pentru placă: nimic (programul e doar în initrd). Predicția: CI pe `main` după unire verde; un roșu pe `std-hello` e al meu.
+- Pana de curent de azi (TUF repornit la 20:57): serviciile au pornit singure; rularea `main` `f2f6806`, tăiată, se reia în bucla #97.
+- N2 (`03bf0b4c`) așteaptă unirea de la sesiunea OS.
 
 ## Urmează (coada C-198, `COADA-UNELTE.md`)
-1. Rularea completă pe `wip/tuf-std` → predarea pașilor 1 + 2 `std`.
-2. `std` pașii 3–4: `fs` + `path` (scenariul `fs-seek` cu `std::fs`), apoi firele (`SYS_FUTEX` = sesiunea OS).
-3. Editorul pentru cod (4.2), apoi N3a / N3b (JavaScript), în loturi mari.
-4. Pagina de telefon (2.6) după D1 ales de Adrian. Wi-Fi pasul 6 doar cu „DA” + firmware-ul Intel.
+1. `std` pașii 3–4: `fs` + `path` (scenariul `fs-seek` cu `std::fs`), apoi firele (`SYS_FUTEX` = sesiunea OS).
+2. Editorul pentru cod (4.2), apoi N3a / N3b (JavaScript), în loturi mari.
+3. Pagina de telefon (2.6) după D1 ales de Adrian. Wi-Fi pasul 6 doar cu „DA” + firmware-ul Intel.
 
 ## Ce oferă proiectul celorlalți
 - Bancul de pe TUF: candidații `cand-NNNx`, `teste-os.md`, `rosu-main.md`, bucla CI #97.
