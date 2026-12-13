@@ -34,6 +34,20 @@ echo "[candidat-ceas $(date '+%m-%d %H:%M')] main $short: setul placii"
 CYBER_NET=1 CYBER_CANDIDAT_DIR="$HOME/cyber-candidat" CYBER_CANDIDAT_URL="$URL" nice -n 5 \
     "$T/tools/candidat.sh" --commit "$sha" --publica --locuri 4 > "$CI/candidat-ultima.txt" 2>&1
 rc=$?
+# The safety set passed but the upload failed (GitHub HTTP 408 on ~400 MB, 13 Dec): publish the same files again,
+# up to 3 times, a minute apart. The files and their SHA256SUMS stay where candidat.sh left them.
+lg="$HOME/cyber-candidat/candidat.log"
+bad=$(sed -n 's/.*publicarea \(cand-[0-9a-z]*\) a picat.*/\1/p' "$lg" | tail -1)
+rel=$(grep "CANDIDAT BUN: $short" "$lg" | tail -1 | sed -n 's/.*fisierele in \(.*\)$/\1/p')
+if (( rc != 0 )) && [[ -n $bad && -d $rel ]] && grep -q "$sha" "$rel/CANDIDAT" && (cd "$rel" && sha256sum -c --quiet SHA256SUMS); then
+    for i in 1 2 3; do
+        sleep 60
+        gh release create "$bad" --repo Adriancu91/cyber-universe --target "$sha" --prerelease \
+            --title "$bad (candidat de placa)" \
+            --notes "Candidat de placa, NU Release: setul de siguranta al placii a trecut pe TUF ($(grep -c '\] TRECE ' "$lg") scenarii). CI-ul complet urmeaza; os-NNN il inlocuieste. (Publicare reluata dupa o incarcare picata.)" \
+            "$rel"/* >> "$lg" 2>&1 && { echo "[candidat $(date +%T)] publicat $bad (reluat, incercarea $i)" >> "$lg"; rc=0; break; }
+    done
+fi
 echo "$sha $rc" >> "$CI/candidati.txt"
 dur=$(( $(date +%s) - t0 )); d="$((dur / 60)) min"
 log="$HOME/cyber-candidat/candidat.log"
