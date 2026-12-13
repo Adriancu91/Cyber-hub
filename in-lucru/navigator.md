@@ -1,1 +1,1 @@
-liber · terminat 2026-12-13 22:34 · următorul pas: răspunsul centrului la întrebarea din stare (clasele în J2?); până atunci corecturi J2
+ocupat · început 2026-12-14 00:18 · sarcina: J2-6 corecturi J2 în test/language (fără clase / generatoare) · estimat gata: 02:45
