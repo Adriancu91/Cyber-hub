@@ -91,3 +91,32 @@
 
 **Abateri:** nu apare nicio eroare. Placa este incetinita usor din alt motiv decat temperatura (cod 0x04). In randurile noi nu apar pasii facuti, viteza sau pierderile.
 
+2026-12-13 01:47 tura 201
+**Ruleaza acum:** lista automata, pasul 2 din 2: testul placii video pe date reale (400.000 de pasi, salvare la fiecare 20.000). Jurnalul nu arata inca pasul curent sau pierderile.
+
+**Placa video:** lucreaza la maximum (nucleu 100%, memorie 73%), 66 °C, ceas nucleu 1920 MHz, ceas memorie 9501 MHz. Consuma circa 279 W din limita de 290 W.
+
+**Calculatorul:** pornit de aproape 7 ore. Memorie folosita circa 6,7 GB, libera circa 121 GB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza un motiv de incetinire (cod 4), dar nu e de la temperatura.
+
+2026-12-13 01:58 tura 206
+**Ce ruleaza:** lista automata, testul 2 din 2 (`test-placa`, date reale, 400.000 de pasi, lot 6). Raportul se scrie in `/usb/auto/raport-20261212-1833.txt`. Calculatorul e pornit de aproximativ 7 ore si 9 minute.
+
+**Placa video:** lucreaza la maximum (stare P0, nucleu 100%, memorie 76%). Ceasul nucleului e 1920 MHz, al memoriei 9501 MHz, iar temperatura e de circa 66 °C.
+
+**Putere:** placa consuma aproximativ 278 W, aproape de limita impusa de 290 W. Apare un motiv de incetinire (cod 0x4), dar nu este de la temperatura.
+
+**Memoria calculatorului:** circa 121 GiB libere si circa 6,7 GiB folosite.
+
+**Pasi, viteza, pierderi:** randurile noi din jurnal nu arata nici progresul pasilor, nici viteza, nici pierderile, deci testul pare inca neterminat. Nu apar erori sau avertismente, doar mesaje normale de informare.
+
+2026-12-13 02:09 tura 211
+**Acum ruleaza:** lista automata, pasul 2 din 2: testul placii pe date reale (400.000 de pasi, lot 6, punct de control la 20.000). Calculatorul e pornit de circa 7 ore si 19 minute.
+
+**Placa video:** temperatura 66°C, incarcare 100% pe nucleu si 71% pe memorie, ceasuri 1935 / 9501 MHz, regim maxim (P0). Consum 277 W din limita de 290 W.
+
+**Memoria:** ~6,7 GiB folosita, ~121 GiB libera. Reteaua e conectata (100 Mb/s).
+
+**Abateri:** nicio eroare sau avertisment. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e de la caldura. Jurnalul nu arata inca pasul atins, viteza sau pierderile.
+
