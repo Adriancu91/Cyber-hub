@@ -1,1 +1,1 @@
-liber · terminat 2026-12-13 09:10 · următorul pas: C-198 pasul 1.4 (forma lui Kronos, 24 de ferestre pe pas, în memoria plăcii: lot 12 față de lot 6 × adunare 4); noaptea repetată 13→14 cu c197_verdict
+ocupat · început 2026-12-13 12:10 · sarcina: C-198 pasul 1.4 (forma lui Kronos în memoria plăcii: lot 6 × adunare 4; bugetul de memorie, predicția și citirea probei de 200 de pași) · estimat gata: 14:40
