@@ -49,7 +49,7 @@ Poarta etapei: 1.7 trecut. 1.9 poate merge în paralel cu Etapa 2, dar trebuie t
 Workstation-ul și TUF sunt în locuri diferite, iar azi ecranul se vede doar din aceeași rețea. Întâi se alege drumul (decizia D1).
 | Nr. | Cine | Pasul | Depinde de | Gata când |
 |---|---|---|---|---|
-| 2.1 | Adrian | **D1:** drumul de la telefon la workstation (variantele la „Decizii”) | — | ales |
+| 2.1 | Adrian | **D1:** drumul de la telefon la workstation — **ales 13 dec: A (releu prin TUF, Tailscale Funnel)** | — | ✓ ales |
 | 2.2 | OS + laborator | planul scurt al drumului ales (cine pornește legătura, ce chei, ce se vede în jurnal) | 2.1 | plan în repo, citit de centru |
 | 2.3 | OS | telecomanda pornește singură la pornirea OS-ului; legătura o pornește OS-ul spre afară | 2.2 | probă QEMU + pe workstation |
 | 2.4 | OS + Cyber-GPU | ecranul rămâne viu **cât antrenează placa**: vedere mereu, control cu gardurile de azi; viteza antrenării scade cel mult 1 % | — | probă pe placă, cu cifra |
@@ -133,7 +133,7 @@ Laboratorul și agentul Navigator scriu, sesiunea OS unește. Bara măsurată: 3
 |---|---|---|
 | D0 | noaptea repetată în OS (pasul 1.2) | acum |
 | DK | „da” pentru pachetul S181 pe disc (1.3); marja K1 (0,0062 sau 0,0082) | acum |
-| D1 | drumul telecomenzii: **(A)** releu prin TUF — OS-ul sună el spre TUF, telefonul intră prin Tailscale; cel mai repede, depinde de TUF pornit; **(B)** legătură proprie criptată în OS + un port deschis în routerul de la workstation; fără TUF, cere acces la router; **(C)** o cutie mică în rețeaua workstation-ului (cumpărată) | înainte de Etapa 2 |
+| D1 | drumul telecomenzii — **ALES 13 dec 21:31: A** (releu prin TUF: OS-ul sună el spre adresa publică Tailscale Funnel a TUF, un singur port; telefonul intră prin Tailscale; criptarea rămâne între OS și pagină). La vizită se hotărăște rezerva: **(B)** un port în routerul de la workstation sau **(C)** o cutie mică cu Tailscale în rețeaua workstation-ului (fără nimic public) | rezerva: la vizită |
 | D2 | lista celor 15–20 de site-uri care trebuie să meargă | până la N3b |
 | D3 | construirea OS-ului în OS (compilatorul în OS) | după Etapa 4 |
 | D4 | modelul imprimantei (și dacă scanează) | înainte de 5.4 |

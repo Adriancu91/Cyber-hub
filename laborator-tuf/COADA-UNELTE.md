@@ -17,8 +17,8 @@ Numerele din paranteză sunt pașii din plan. Bancul și candidații merg mereu,
 | Nr. | Sarcina | Depinde de | Stare |
 |---|---|---|---|
 | 1 | **(1.1)** Publicarea candidatului `61c14bd` (`cand-673a`): testele au trecut 11 / 11, publicarea a picat — reîncearcă sau scrie de ce a picat. | — | de făcut ACUM |
-| 2 | **(2.2)** Planul scurt al drumului de la telefon la workstation, împreună cu sesiunea OS, pentru D1-A (releu prin TUF: OS-ul sună el spre TUF, telefonul intră prin Tailscale) și D1-B (legătură proprie în OS + un port în router). Workstation-ul și TUF sunt în locuri diferite. | — | de făcut |
-| 3 | **(2.6)** Pagina de telefon (în navigatorul telefonului, nimic de instalat): ecranul OS-ului, atingere = clic, tastatură; butoane cu cod de confirmare (stare, oprește antrenarea, repornește). | D1 ales de Adrian | așteaptă D1 |
+| 2 | **(2.2)** Planul drumului telecomenzii: ciorna e gata (`plan-2.2-telecomanda.md`). **D1 = A1** (Adrian, 13 dec 21:31). Completează planul cu sesiunea OS; apoi **releul de pe TUF** (trece doar octeții, nu vede ecranul; jurnal al legăturilor; limită de încercări). Funnel se pornește doar când releul e gata și testat local, pe un singur port; scrii în stare adresa NU, doar „pornit / oprit” și cum se oprește. | — | de făcut ACUM (după banc) |
+| 3 | **(2.6)** Pagina de telefon (în navigatorul telefonului, nimic de instalat): ecranul OS-ului, atingere = clic, tastatură; butoane cu cod de confirmare (stare, oprește antrenarea, repornește). | releul (rândul 2) | de făcut |
 | 4 | **(4.3)** `std` pașii 2–4: ceas, intrare, pagina de pază a stivei, fișiere, fire (`SYS_FUTEX` = sesiunea OS). | — | de făcut |
 | 5 | **(4.2)** Editorul pentru cod: culori pe limbaj (Rust, Python, Markdown), căutare în tot proiectul, arbore de fișiere, diferențe; terminal cu file. | — | de făcut |
 | 6 | **(N3a, N3b)** Motorul JavaScript și pagina condusă din JavaScript: **mutate la agentul Navigator** (C-199, 13 dec; `navigator/COADA.md`). Laboratorul rămâne stăpânul lui `web/`: la N3b lucrează împreună, la nota centrului. Unealta barei (`tools/navigator-progres.py`) ia cifra JavaScript din `navigator/js/PROGRES.md`. | — | mutat |
