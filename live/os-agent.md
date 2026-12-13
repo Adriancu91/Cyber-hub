@@ -1,17 +1,13 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-13 02:59 (ceasul OS-ului) · tura 234 · fara abateri noi
+**Actualizat:** 2026-12-13 18:40 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-13 02:52; urmatorul la abatere sau la ~10 min)
-**Acum ruleaza:** lista automata, pasul 2 din 2: `test-placa` cu date reale, lot 6, tinta 400.000 de pasi. Calculatorul e pornit de circa 8 ore.
+## Rezumatul lui Claude (2026-12-13 18:40, acum)
+**Ce ruleaza:** lista automata e la ultimul pas (3 din 3), un test pe placa cu date reale: 400.000 de pasi, lot 6, cu salvare la fiecare 20.000 de pasi. Testul abia a pornit (la secunda 80), deci **nu exista inca pasi, viteza sau pierderi**.
 
-**Placa video:** incarcata 100%, memoria ei 77%. Temperatura e de circa 66 °C, stabila. Ceasurile sunt la 1920 MHz (nucleu) si 9501 MHz (memorie). Consuma circa 278 W din limita de 290 W.
+**Calculatorul:** pornit de 81 de secunde, memorie libera aproximativ 130.600 MiB (ocupat doar aproximativ 129 MiB). **Temperatura nu apare** in date. Discurile, stick-ul USB si reteaua functioneaza.
 
-**Calculatorul:** foloseste circa 6,7 GiB de memorie si mai are libera circa 121 GiB. Reteaua e conectata la 100 Mb/s.
-
-**Pasi, viteza, pierderi:** randurile noi nu arata cati pasi s-au facut, viteza sau pierderile. Raportul e in `/usb/auto/raport-20261212-1833.txt`.
-
-**Abateri:** nu apare nicio eroare sau avertisment. Placa e franata, dar nu din cauza temperaturii (cod 0x4).
+**De urmarit:** placa de retea merge doar la 100 Mb/s. La pornirea ei a aparut mesajul „LAN_INIT_DONE nu a venit”, care e trecut ca informare, nu ca eroare. Nu exista erori sau avertismente. Cititorul de carduri e gol, iar sistemul precizeaza ca asta nu e o eroare.
 
 ## Abateri noi
 - niciuna
@@ -19,27 +15,27 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 29263.04 s
+pornit de 80.71 s
 $ mem
-memorie: libera 123463 MiB, folosita 7460900 KiB (heap 2033584 / 7071628 KiB)
+memorie: libera 130620 MiB, folosita 132324 KiB (heap 24602 / 108620 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 18971, primite 42260
-  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1f7b000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01f7b000, RDBAH 00000000, RDH 00000014, RDT 00000013, TDH 0000001b, TDT 0000001b (pasii de pornire: log e1000)
+  pachete trimise 58, primite 144
+  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1e7e000
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01e7e000, RDBAH 00000000, RDH 00000010, RDT 0000000f, TDH 0000001a, TDT 0000001a (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261212-1833.txt); ultimul rand pornit: [2/2] test-placa --baza --date-reale --viteza-513 --lot-513 6 --pasi-513 400000 --punct-513 20000
+in lucru (/usb/auto/raport-20261213-1838.txt); ultimul rand pornit: [3/3] test-placa --baza --date-reale --viteza-513 --lot-513 6 --pasi-513 400000 --punct-513 20000
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[29038.610] INFO  gpu: jurnal: valoare kt antrenare-513 lansari mm_tc pe pas = 0x00000063
-[29038.620] INFO  gpu: jurnal: valoare kt antrenare-513 us in afara placii pe pas (median) = 0x00000000
-[29039.110] INFO  gpu: jurnal: valoare kt antrenare-513 profilul pasului (pasi cititi intregi) = 0x00061a80
-[29057.800] INFO  gpu: jurnal: valoare kt antrenare-513 = oracolul procesorului in pasii 1-9 (1/0) = 0x00000001
-[29057.810] INFO  gpu: jurnal: valoare kt antrenare-513 verdict (1/0) = 0x00000001
+[  79.710] INFO  drepturi: agent a cerut /usb/github.token
+[  79.720] INFO  drepturi: gh-ia a cerut /usb/github.token
+[  80.230] INFO  drepturi: agent a cerut /usb/claude.cheie
+[  80.840] INFO  proces: firul 6 a iesit cu codul 0
+[  80.900] INFO  auto: test-placa nr. 1: cheile sunt puse; testul pe placa porneste (I9 c135 --tablou-viteza --antrenare-mini --vram --antrenare-513 --placi3 --mm-placi --colsum-impartit --mixt-513 --mixt-513-rapid --lot-prin-ram --doua-locuri --atentie-tc
 ```
