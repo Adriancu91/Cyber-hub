@@ -4,7 +4,7 @@ Măsura: `navigator/CLAUDE.md` §5 — test262 `e4a5a93b`, `test/language` + `te
 Comanda: `cargo run --release --example test262 -- <copia test262>` (din `navigator/js/`).
 
 ## Ultima măsurătoare
-2026-12-13 · **18 769 / 48 974 = 38,3 %** · language 10 678 / 23 979 (44,5 %) · built-ins 7 569 / 23 909 (31,7 %) · annexB 522 / 1 086 (48,1 %)
+2026-12-13 · **18 945 / 48 974 = 38,7 %** · language 10 809 / 23 979 (45,1 %) · built-ins 7 575 / 23 909 (31,7 %) · annexB 561 / 1 086 (51,7 %)
 (0 căderi; 9 teste opresc bugetul de pași / memoria — numărate ca picate)
 (trec doar testele negative de sintaxă: motorul parsează tot, dar încă nu execută nimic)
 
@@ -17,6 +17,7 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 | 2026-12-13 | J1-3 | încărcarea și legarea modulelor fără execuție (`src/module.rs`: înregistrările de modul, ResolveExport, exporturi ambigue / circulare, atribute `with { type: "json" }`, module JSON validate) | gata: toate cele 4 632 de teste negative de parsare / rezolvare din `test/language` trec → **pragul J1 atins** |
 | 2026-12-13 | J2-1 | nucleul de execuție, partea 1: valorile, șirurile UTF-16, obiectele în arenă cu proprietăți și descriptori, mediile, compilatorul la cod intermediar, mașina cu cadre explicite (buget de pași, limită de adâncime), funcțiile și închiderile, `this`, excepțiile cu try / catch / finally, obiectele de bază cât cere harness-ul (`Object`, `Function`, erorile, `Array` / `String` minime) | gata: harness-ul rulează; încă lipsesc clasele, generatoarele / `async`, `eval`, `RegExp`, `Date`, `Promise`, `Map` / `Set`, `JSON`, tablourile tipate |
 | 2026-12-13 | J2-2 | `eval` direct și indirect (codul compilat în contextul apelantului, `var`-urile adăugate la rulare în mediul funcției, `this` / `new.target` / `super` găsite prin medii), constructorul `Function` | gata |
+| 2026-12-13 | J2-3 | obiectul `arguments` legat de parametri (modul nestrict), funcțiile din blocuri după anexa B.3.3, valorile de completare ale instrucțiunilor, numele funcțiilor anonime prin paranteze, `$262` pentru rulator (`global`, `evalScript`, `gc`) | gata |
 
 ## Un rând pe sesiune
 | Data | Lot | Trecute / total | Procent |
@@ -27,3 +28,4 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 | 2026-12-13 | J1-3 (legarea modulelor) — J1 gata | 4 831 / 48 974 | 9,9 % |
 | 2026-12-13 | J2-1 (nucleul de execuție, partea 1) | 17 772 / 48 974 | 36,3 % |
 | 2026-12-13 | J2-2 (`eval`, `Function`) | 18 769 / 48 974 | 38,3 % |
+| 2026-12-13 | J2-3 (`arguments`, anexa B, `$262`) | 18 945 / 48 974 | 38,7 % |

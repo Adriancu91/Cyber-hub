@@ -355,6 +355,7 @@ fn run_mode(
     let limits = Limits { max_steps: 50_000_000, max_memory_bytes: 256 << 20, ..Limits::default() };
     let host = TestHost { printed: String::new(), dir: path.parent().unwrap_or(root).to_path_buf() };
     let mut engine = Engine::new(host, limits);
+    engine.enable_test262_host();
     let source = if strict { format!("\"use strict\";\n{src}") } else { src.to_string() };
     let name = path.to_string_lossy().into_owned();
 

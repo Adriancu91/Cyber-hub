@@ -440,6 +440,95 @@ fn lexical_decls(body: &[Stmt], top_level_fn_is_var: bool) -> Vec<(String, BKind
     out
 }
 
+/// Annex B.3.3: names of plain function declarations in nested blocks (they also get a `var` binding),
+/// skipping those where `var F` would clash with a let / const / class of an enclosing block.
+fn annex_b_names(body: &[Stmt], out: &mut Vec<String>, nested: bool) {
+    annex_b_list(body, out, nested, &mut Vec::new());
+}
+
+fn block_lexical_names(body: &[Stmt]) -> Vec<String> {
+    lexical_decls(body, false).into_iter().filter(|(_, k, _)| *k != BKind::Fn).map(|(n, _, _)| n).collect()
+}
+
+fn annex_b_list(body: &[Stmt], out: &mut Vec<String>, nested: bool, outer: &mut Vec<String>) {
+    let mine = if nested { block_lexical_names(body) } else { Vec::new() };
+    let n0 = outer.len();
+    for s in body {
+        annex_b_stmt(s, out, nested, outer, &mine);
+    }
+    outer.truncate(n0);
+}
+
+fn annex_b_stmt(s: &Stmt, out: &mut Vec<String>, nested: bool, outer: &mut Vec<String>, mine: &[String]) {
+    let enter = |b: &[Stmt], out: &mut Vec<String>, outer: &mut Vec<String>| {
+        let n0 = outer.len();
+        outer.extend(mine.iter().cloned());
+        annex_b_list(b, out, true, outer);
+        outer.truncate(n0);
+    };
+    match s {
+        Stmt::Function(f) if nested && !f.is_async && !f.is_generator => {
+            if let Some(n) = &f.name {
+                if !out.contains(n) && !outer.contains(n) {
+                    out.push(n.clone());
+                }
+            }
+        }
+        Stmt::Block(b) => enter(b, out, outer),
+        Stmt::If(_, a, b) => {
+            enter(core::slice::from_ref(&**a), out, outer);
+            if let Some(b) = b {
+                enter(core::slice::from_ref(&**b), out, outer);
+            }
+        }
+        Stmt::For { init, body, .. } => {
+            let n0 = outer.len();
+            if let Some(ForInit::Var(k, decls)) = init {
+                if *k != VarKind::Var {
+                    for d in decls {
+                        crate::parser::bound_names(&d.target, outer);
+                    }
+                }
+            }
+            enter(core::slice::from_ref(&**body), out, outer);
+            outer.truncate(n0);
+        }
+        Stmt::ForIn { head, body, .. } | Stmt::ForOf { head, body, .. } => {
+            let n0 = outer.len();
+            if let ForHead::Var(k, p) = head {
+                if *k != VarKind::Var {
+                    crate::parser::bound_names(p, outer);
+                }
+            }
+            enter(core::slice::from_ref(&**body), out, outer);
+            outer.truncate(n0);
+        }
+        Stmt::While(_, body) | Stmt::DoWhile(body, _) | Stmt::With(_, body) => enter(core::slice::from_ref(&**body), out, outer),
+        Stmt::Labeled(_, b) => annex_b_stmt(b, out, nested, outer, mine),
+        Stmt::Switch(_, cases) => {
+            let all: Vec<Stmt> = cases.iter().flat_map(|c| c.body.iter().cloned()).collect();
+            enter(&all, out, outer);
+        }
+        Stmt::Try { block, param, handler, finalizer } => {
+            enter(block, out, outer);
+            if let Some(h) = handler {
+                let n0 = outer.len();
+                if let Some(p) = param {
+                    if !matches!(p, Pattern::Ident(_)) {
+                        crate::parser::bound_names(p, outer);
+                    }
+                }
+                enter(h, out, outer);
+                outer.truncate(n0);
+            }
+            if let Some(f) = finalizer {
+                enter(f, out, outer);
+            }
+        }
+        _ => {}
+    }
+}
+
 fn top_functions(body: &[Stmt]) -> Vec<Rc<Function>> {
     let mut out = Vec::new();
     for s in body {
@@ -966,7 +1055,18 @@ impl Compiler {
             let n = self.name(v);
             self.emit(Op::DeclareGlobalVar(n));
         }
-        for (name, kind, _) in lexical_decls(&prog.body, true) {
+        let lex = lexical_decls(&prog.body, true);
+        if !prog.strict {
+            let mut ab = Vec::new();
+            annex_b_names(&prog.body, &mut ab, false);
+            for n in ab {
+                if !lex.iter().any(|(l, _, _)| *l == n) && !vars.contains(&n) {
+                    let k = self.name(&n);
+                    self.emit(Op::DeclareGlobalVar(k));
+                }
+            }
+        }
+        for (name, kind, _) in lex {
             let n = self.name(&name);
             self.emit(Op::DeclareGlobalLex { name: n, is_const: kind == BKind::Const });
         }
@@ -1169,6 +1269,18 @@ impl Compiler {
                 self.emit(Op::InitLocal { hops: 0, slot });
             }
         }
+        if !func.strict {
+            let mut ab = Vec::new();
+            annex_b_names(&func.body, &mut ab, false);
+            for n in ab {
+                let lexical = lex.iter().any(|(l, _, _)| *l == n);
+                if !pnames.contains(&n) && !vars.contains(&n) && !lexical && n != "arguments" {
+                    let slot = self.bind(&n, BKind::Var);
+                    self.emit(Op::Undef);
+                    self.emit(Op::InitLocal { hops: 0, slot });
+                }
+            }
+        }
         for (n, k, _) in &lex {
             let slot = self.bind(n, *k);
             let _ = slot;
@@ -1206,6 +1318,13 @@ impl Compiler {
 
     /// Compiles a statement. `result` = hidden slot receiving completion values (script top level).
     fn stmt(&mut self, s: &Stmt, result: Option<u32>) -> CR<()> {
+        if let Some(r) = result {
+            // Control statements complete with undefined unless their body produced a value (UpdateEmpty).
+            if matches!(s, Stmt::If(..) | Stmt::For { .. } | Stmt::ForIn { .. } | Stmt::ForOf { .. } | Stmt::While(..) | Stmt::DoWhile(..) | Stmt::Switch(..) | Stmt::Try { .. } | Stmt::With(..)) {
+                self.emit(Op::Undef);
+                self.set_hidden(r);
+            }
+        }
         match s {
             Stmt::Expr(e) => {
                 self.expr(e)?;
@@ -2123,7 +2242,7 @@ impl Compiler {
                 Ok(())
             }
             (Expr::Class(c), Some(n)) if c.name.is_none() => self.class(c, Some(n)),
-            (Expr::Paren(inner), _) if false => self.expr_named(inner, name),
+            (Expr::Paren(inner), Some(_)) => self.expr_named(inner, name),
             _ => self.expr(e),
         }
     }

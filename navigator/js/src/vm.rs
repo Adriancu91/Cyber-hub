@@ -550,10 +550,34 @@ impl Vm {
         true
     }
 
+    /// The environment slot a mapped arguments object aliases for key `k`.
+    fn arg_mapping(&self, o: ObjId, k: &PropKey) -> Option<(EnvId, u32)> {
+        if let Kind::MappedArguments { env, map } = &self.obj(o).kind {
+            let i = k.array_index()? as usize;
+            return map.get(i).copied().flatten().map(|s| (*env, s));
+        }
+        None
+    }
+
+    fn unmap_arg(&mut self, o: ObjId, k: &PropKey) {
+        let Some(i) = k.array_index() else { return };
+        if let Some(obj) = self.obj_mut(o) {
+            if let Kind::MappedArguments { map, .. } = &mut obj.kind {
+                if let Some(m) = map.get_mut(i as usize) {
+                    *m = None;
+                }
+            }
+        }
+    }
+
     pub fn get_own_property(&self, o: ObjId, k: &PropKey) -> Option<Desc> {
         let obj = self.obj(o);
         if let Some(p) = obj.props.get(k) {
-            return Some(Desc::from_prop(p));
+            let mut d = Desc::from_prop(p);
+            if let Some((env, slot)) = self.arg_mapping(o, k) {
+                d.value = Some(self.env(env).and_then(|e| e.slots.get(slot as usize).cloned()).unwrap_or(Value::Undefined));
+            }
+            return Some(d);
         }
         if let Kind::String(s) = &obj.kind {
             if let Some(i) = k.array_index() {
@@ -567,6 +591,31 @@ impl Vm {
 
     /// ValidateAndApplyPropertyDescriptor via OrdinaryDefineOwnProperty, with the Array exotic rules.
     pub fn define_own_property(&mut self, o: ObjId, k: PropKey, d: Desc) -> Res<bool> {
+        if let Some((env, slot)) = self.arg_mapping(o, &k) {
+            // Arguments exotic [[DefineOwnProperty]] (10.4.4.2).
+            let mut nd = d.clone();
+            if d.is_data() && d.value.is_none() && d.writable == Some(false) {
+                nd.value = Some(self.env(env).and_then(|e| e.slots.get(slot as usize).cloned()).unwrap_or(Value::Undefined));
+            }
+            if !self.ordinary_define(o, k.clone(), nd) {
+                return Ok(false);
+            }
+            if d.is_accessor() {
+                self.unmap_arg(o, &k);
+            } else {
+                if let Some(v) = d.value.clone() {
+                    if let Some(e) = self.env_mut(env) {
+                        if let Some(s) = e.slots.get_mut(slot as usize) {
+                            *s = v;
+                        }
+                    }
+                }
+                if d.writable == Some(false) {
+                    self.unmap_arg(o, &k);
+                }
+            }
+            return Ok(true);
+        }
         if matches!(self.obj(o).kind, Kind::Array) {
             if let PropKey::Str(s) = &k {
                 if s.eq_str("length") {
@@ -889,6 +938,7 @@ impl Vm {
                     if let Some(obj) = self.obj_mut(o) {
                         obj.props.remove(k);
                     }
+                    self.unmap_arg(o, k);
                     Ok(true)
                 } else {
                     Ok(false)
@@ -2437,7 +2487,30 @@ impl Vm {
                     Some(Kind::Function(c)) => c.template.strict || !c.template.simple_params,
                     _ => true,
                 };
-                let a = self.make_arguments(args, func, strict);
+                let a = self.make_arguments(args.clone(), func, strict);
+                if !strict {
+                    // Map each index to its parameter's slot (the last parameter of a name wins).
+                    let names: Vec<String> = match func.map(|f| &self.obj(f).kind) {
+                        Some(Kind::Function(c)) => c.template.ast.params.iter().map(|p| match &p.pattern {
+                            crate::ast::Pattern::Ident(n) => n.clone(),
+                            _ => String::new(),
+                        }).collect(),
+                        _ => Vec::new(),
+                    };
+                    let n = names.len().min(args.len());
+                    let mut map = vec![None; n];
+                    let mut seen: Vec<&String> = Vec::new();
+                    for i in (0..n).rev() {
+                        if !seen.contains(&&names[i]) {
+                            seen.push(&names[i]);
+                            map[i] = Some(3 + i as u32);
+                        }
+                    }
+                    let env = self.frames.last().map(|f| f.fn_env).unwrap_or(self.global_env);
+                    if let Some(o) = self.obj_mut(a) {
+                        o.kind = Kind::MappedArguments { env, map };
+                    }
+                }
                 self.push(Value::Obj(a));
             }
             Op::GetArg(i) => {
@@ -2600,6 +2673,29 @@ impl Vm {
         };
         let global = !prog.strict;
         let code = match crate::compiler::Compiler::new().compile_eval(&prog, global) {
+            Ok(c) => c,
+            Err(e) => return self.fatal(JsError::Unsupported(e.0)),
+        };
+        let info = code.scopes.first().cloned();
+        let n = info.as_ref().map(|i| i.nslots).unwrap_or(0);
+        let genv = self.global_env;
+        let env = self.alloc_env(Some(genv), n, info);
+        let depth = self.frames.len();
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env });
+        self.native_depth += 1;
+        let r = self.run(depth);
+        self.native_depth -= 1;
+        r
+    }
+
+    /// Runs `text` as a new Script (global declarations), from native code; returns its completion value.
+    pub fn eval_script_text(&mut self, text: &str) -> Res<Value> {
+        let prog = match crate::parser::parse_program(text, false, self.limits.max_nesting) {
+            Ok(p) => p,
+            Err(e) if e.unsupported => return self.fatal(JsError::Unsupported(e.msg)),
+            Err(e) => return self.throw("SyntaxError", &e.msg),
+        };
+        let code = match crate::compiler::Compiler::new().compile_script(&prog) {
             Ok(c) => c,
             Err(e) => return self.fatal(JsError::Unsupported(e.0)),
         };

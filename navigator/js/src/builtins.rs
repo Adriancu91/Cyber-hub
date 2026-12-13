@@ -573,7 +573,7 @@ fn obj_to_string(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<
             let o = vm.to_object(&t)?;
             let builtin = match &vm.obj(o).kind {
                 Kind::Array => "Array",
-                Kind::Arguments => "Arguments",
+                Kind::Arguments | Kind::MappedArguments { .. } => "Arguments",
                 Kind::Function(_) | Kind::Native { .. } | Kind::Bound { .. } => "Function",
                 Kind::Error => "Error",
                 Kind::Boolean(_) => "Boolean",
@@ -2372,4 +2372,40 @@ fn reflect_define_property(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<Ob
     let k = vm.to_property_key(&arg(args, 1))?;
     let d = to_desc(vm, &arg(args, 2))?;
     Ok(Value::Bool(vm.define_own_property(o, k, d)?))
+}
+
+// ---------------------------------------------------------------------- $262 (the test262 host object)
+
+/// Defines `$262` (test262 INTERPRETING.md): global, evalScript, gc; realms and agents are not supported.
+pub fn setup_test262(vm: &mut Vm) {
+    let p = vm.intr.object_proto;
+    let o = vm.new_object(p);
+    let g = vm.global;
+    value_prop(vm, g, "$262", Value::Obj(o), true, false, true);
+    value_prop(vm, o, "global", Value::Obj(g), true, false, true);
+    method(vm, o, "evalScript", 1, t262_eval_script);
+    method(vm, o, "gc", 0, t262_gc);
+    method(vm, o, "createRealm", 0, t262_unsupported);
+    method(vm, o, "detachArrayBuffer", 1, t262_unsupported);
+    let agent = vm.new_object(p);
+    value_prop(vm, o, "agent", Value::Obj(agent), true, false, true);
+    for n in ["start", "broadcast", "getReport", "sleep", "monotonicNow"] {
+        method(vm, agent, n, 1, t262_unsupported);
+    }
+}
+
+fn t262_eval_script(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let src = vm.to_string(&arg(args, 0))?.to_rust();
+    vm.eval_script_text(&src)
+}
+
+fn t262_gc(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    if vm.native_depth <= 1 {
+        vm.gc();
+    }
+    Ok(Value::Undefined)
+}
+
+fn t262_unsupported(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    vm.fatal(crate::JsError::Unsupported("$262 realms / agents / detachArrayBuffer".into()))
 }

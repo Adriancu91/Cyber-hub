@@ -120,6 +120,11 @@ impl<H: Host> Engine<H> {
         self.limits
     }
 
+    /// Adds the `$262` object test262 expects from its host (used by the test runner).
+    pub fn enable_test262_host(&mut self) {
+        builtins::setup_test262(&mut self.vm);
+    }
+
     /// Parses `source` as a Script (or a Module) and reports early errors, without running anything.
     pub fn check_syntax(&mut self, source: &str, is_module: bool) -> Result<(), JsError> {
         self.parse(source, is_module).map(|_| ())

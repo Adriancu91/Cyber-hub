@@ -171,6 +171,8 @@ pub enum Kind {
     Symbol(SymId),
     BigInt(Value),
     Arguments,
+    /// Sloppy-mode arguments object: index i aliases slot `map[i]` of `env` (None = unmapped).
+    MappedArguments { env: crate::vm::EnvId, map: Vec<Option<u32>> },
     /// Iterators over arrays / strings / keys made by the engine: (iterated object, next index, kind).
     ArrayIter { obj: Value, next: u32, kind: u8, done: bool },
     ForIn { keys: Vec<PropKey>, obj: ObjId, next: usize },
@@ -231,6 +233,7 @@ pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::
             out.extend(args.iter().cloned());
         }
         Kind::BigInt(v) => out.push(v.clone()),
+        Kind::MappedArguments { env, .. } => envs.push(*env),
         Kind::ArrayIter { obj, .. } => out.push(obj.clone()),
         Kind::ForIn { obj, .. } => out.push(Value::Obj(*obj)),
         Kind::Generator(g) => g.trace(out, envs),
