@@ -2082,6 +2082,47 @@ impl Vm {
                 let r = self.delete_binding(b, &name)?;
                 self.push(Value::Bool(r));
             }
+            Op::CheckGlobalLex(n) => {
+                let name = self.kname(n);
+                if self.global_lex.contains_key(&name) {
+                    return self.throw("SyntaxError", &alloc::format!("Identifier '{}' has already been declared", name.to_rust()));
+                }
+                let g = self.global;
+                if self.get_own_property(g, &PropKey::Str(name.clone())).is_some_and(|d| d.configurable == Some(false)) {
+                    return self.throw("SyntaxError", &alloc::format!("Cannot redeclare restricted global property '{}'", name.to_rust()));
+                }
+            }
+            Op::CheckGlobalVarName(n) => {
+                let name = self.kname(n);
+                if self.global_lex.contains_key(&name) {
+                    return self.throw("SyntaxError", &alloc::format!("Identifier '{}' has already been declared", name.to_rust()));
+                }
+            }
+            Op::CheckGlobalFn(n) => {
+                let name = self.kname(n);
+                if !self.can_declare_global_fn(&name) {
+                    return self.type_error(&alloc::format!("Cannot declare global function '{}'", name.to_rust()));
+                }
+            }
+            Op::CheckGlobalVar(n) => {
+                let name = self.kname(n);
+                if !self.can_declare_global_var(&name) {
+                    return self.type_error(&alloc::format!("Cannot declare global variable '{}'", name.to_rust()));
+                }
+            }
+            Op::EvalCheckVar { name, in_params } => {
+                let name = self.kname(name);
+                self.eval_check_var(&name, in_params)?;
+            }
+            Op::EvalCheckGlobalFn(n) | Op::EvalCheckGlobalVar(n) => {
+                let name = self.kname(n);
+                if self.eval_var_env_is_global() {
+                    let ok = if matches!(op, Op::EvalCheckGlobalFn(_)) { self.can_declare_global_fn(&name) } else { self.can_declare_global_var(&name) };
+                    if !ok {
+                        return self.type_error(&alloc::format!("Cannot declare global binding '{}'", name.to_rust()));
+                    }
+                }
+            }
             Op::DeclareGlobalVar(n) => {
                 let name = self.kname(n);
                 let k = PropKey::Str(name);
@@ -2943,6 +2984,68 @@ impl Vm {
     }
 
     /// A `var` or function declared by sloppy direct eval code, in the nearest var scope.
+    fn can_declare_global_fn(&self, name: &JsStr) -> bool {
+        let g = self.global;
+        match self.get_own_property(g, &PropKey::Str(name.clone())) {
+            None => self.obj(g).extensible,
+            Some(d) if d.configurable == Some(true) => true,
+            Some(d) => !d.is_accessor() && d.writable == Some(true) && d.enumerable == Some(true),
+        }
+    }
+
+    fn can_declare_global_var(&self, name: &JsStr) -> bool {
+        let g = self.global;
+        self.get_own_property(g, &PropKey::Str(name.clone())).is_some() || self.obj(g).extensible
+    }
+
+    /// Whether the running eval code's variable environment is the global one (no function scope around it).
+    fn eval_var_env_is_global(&self) -> bool {
+        let mut cur = self.env(self.cur_env()).and_then(|e| e.parent);
+        while let Some(e) = cur {
+            let Some(en) = self.env(e) else { break };
+            if en.scope.as_ref().is_some_and(|s| s.var_scope) {
+                return false;
+            }
+            cur = en.parent;
+        }
+        true
+    }
+
+    /// EvalDeclarationInstantiation step 3: a `var` in sloppy eval may not hoist over a lexical binding between
+    /// the eval and its variable environment (Annex B.3.4: simple catch parameters excepted).
+    fn eval_check_var(&mut self, name: &JsStr, in_params: bool) -> Res<()> {
+        use crate::compiler::BKind;
+        let mut cur = self.env(self.cur_env()).and_then(|e| e.parent);
+        while let Some(e) = cur {
+            let Some(en) = self.env(e) else { break };
+            let parent = en.parent;
+            if en.with_obj.is_none() {
+                if let Some(sc) = &en.scope {
+                    let found = sc.names.iter().find(|(n, k, _)| n == name && *k != BKind::Hidden).map(|x| x.1);
+                    if sc.var_scope {
+                        let clash = match found {
+                            Some(BKind::Let | BKind::Const) => true,
+                            Some(_) => in_params && ((sc.has_this && name.to_rust() == "arguments") || matches!(found, Some(BKind::Param))),
+                            None => false,
+                        };
+                        if clash {
+                            return self.throw("SyntaxError", &alloc::format!("Identifier '{}' has already been declared", name.to_rust()));
+                        }
+                        return Ok(());
+                    }
+                    if matches!(found, Some(k) if k != BKind::CatchParam && k != BKind::SelfName) {
+                        return self.throw("SyntaxError", &alloc::format!("Identifier '{}' has already been declared", name.to_rust()));
+                    }
+                }
+            }
+            cur = parent;
+        }
+        if self.global_lex.contains_key(name) {
+            return self.throw("SyntaxError", &alloc::format!("Identifier '{}' has already been declared", name.to_rust()));
+        }
+        Ok(())
+    }
+
     fn declare_eval_binding(&mut self, name: JsStr, value: Option<Value>) -> Res<()> {
         let mut cur = Some(self.cur_env());
         while let Some(e) = cur {

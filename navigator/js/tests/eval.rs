@@ -77,3 +77,15 @@ fn proper_tail_calls() {
     assert_eq!(run("'use strict'; function f(n){ if (n === 0) return 'ok'; return f(n - 1); } print(f(200000))"), "ok");
     assert_eq!(run("'use strict'; function f(n){ return n === 0 ? 'ok' : (0, f(n - 1)); } print(f(200000))"), "ok");
 }
+
+#[test]
+fn declaration_instantiation_checks() {
+    // A sloppy eval `var` may not hoist over a lexical binding; simple catch parameters are exempt.
+    assert_eq!(run("var r; function f(){ let x; try { eval('var x'); } catch (e) { r = e.name } } f(); print(r)"), "SyntaxError");
+    assert_eq!(run("try { throw 1 } catch (e) { eval('var e = 2'); } print(typeof e)"), "undefined");
+    // Global vars and functions created by eval are configurable.
+    assert_eq!(run("eval('var q = 1'); print(Object.getOwnPropertyDescriptor(this, 'q').configurable)"), "true");
+    // Parameter expressions: TDZ, and the body has its own variable environment.
+    assert_eq!(run("var r; function f(a = b, b){} try { f() } catch (e) { r = e.name } print(r)"), "ReferenceError");
+    assert_eq!(run("var x = 'out'; var p; function f(_ = p = function(){ return x }){ var x = 'in'; } f(); print(p())"), "out");
+}

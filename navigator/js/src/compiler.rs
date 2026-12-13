@@ -47,6 +47,18 @@ pub enum Op {
     /// Pops a function and defines it as a global.
     DeclareGlobalFn(u32),
     DeclareGlobalLex { name: u32, is_const: bool },
+    /// GlobalDeclarationInstantiation checks (before any binding is created): a lexical name (SyntaxError if
+    /// already lexical or a restricted global property), a var name (SyntaxError if lexical), a function /
+    /// var that must be definable on the global object (TypeError).
+    CheckGlobalLex(u32),
+    CheckGlobalVarName(u32),
+    CheckGlobalFn(u32),
+    CheckGlobalVar(u32),
+    /// EvalDeclarationInstantiation (sloppy): a var name may not hoist over a lexical binding (SyntaxError).
+    EvalCheckVar { name: u32, in_params: bool },
+    /// When the eval's variable environment is the global one: CanDeclareGlobalFunction / Var (TypeError).
+    EvalCheckGlobalFn(u32),
+    EvalCheckGlobalVar(u32),
     InitGlobalLex(u32),
     GetProp(u32),
     /// obj -> obj value
@@ -213,6 +225,8 @@ pub enum BKind {
     /// The name of a named function expression / class inside its body (assignments ignored in sloppy code).
     SelfName,
     Private,
+    /// A simple `catch (e)` parameter (Annex B.3.4: `var e` in eval may redeclare it).
+    CatchParam,
 }
 
 #[derive(Clone, Debug)]
@@ -308,6 +322,8 @@ struct FnState {
     has_eval: bool,
     /// Compiling parameter initializers (a direct eval there may not declare `arguments`).
     in_params: bool,
+    /// The body has its own variable environment (parameter expressions).
+    body_env: bool,
 }
 
 pub struct CompileError(pub String);
@@ -345,6 +361,7 @@ impl FnState {
             is_async: false,
             pending_labels: Vec::new(),
             is_eval: false,
+            body_env: false,
             has_eval: false,
             in_params: false,
         }
@@ -1064,11 +1081,35 @@ impl Compiler {
         // Global declarations (GlobalDeclarationInstantiation, simplified): vars, functions, lexicals.
         let mut vars = Vec::new();
         var_names(&prog.body, &mut vars);
+        let lex = lexical_decls(&prog.body, true);
+        let tops = top_functions(&prog.body);
+        let fnames: Vec<String> = tops.iter().filter_map(|f| f.name.clone()).collect();
+        for (name, _, _) in &lex {
+            let n = self.name(name);
+            self.emit(Op::CheckGlobalLex(n));
+        }
+        for v in vars.iter().chain(fnames.iter()) {
+            let n = self.name(v);
+            self.emit(Op::CheckGlobalVarName(n));
+        }
+        let mut seen: Vec<&String> = Vec::new();
+        for f in fnames.iter().rev() {
+            if !seen.contains(&f) {
+                seen.push(f);
+                let n = self.name(f);
+                self.emit(Op::CheckGlobalFn(n));
+            }
+        }
+        for v in &vars {
+            if !fnames.contains(v) {
+                let n = self.name(v);
+                self.emit(Op::CheckGlobalVar(n));
+            }
+        }
         for v in &vars {
             let n = self.name(v);
             self.emit(Op::DeclareGlobalVar(n));
         }
-        let lex = lexical_decls(&prog.body, true);
         if !prog.strict {
             let mut ab = Vec::new();
             annex_b_names(&prog.body, &mut ab, false);
@@ -1083,7 +1124,7 @@ impl Compiler {
             let n = self.name(&name);
             self.emit(Op::DeclareGlobalLex { name: n, is_const: kind == BKind::Const });
         }
-        for func in top_functions(&prog.body) {
+        for func in tops {
             let idx = self.function_template(&func)?;
             self.emit(Op::Closure(idx));
             let n = self.name(func.name.as_deref().unwrap_or(""));
@@ -1105,14 +1146,7 @@ impl Compiler {
     /// environment is the global one; otherwise sloppy vars go to the nearest var scope at run time.
     pub fn compile_eval(&mut self, prog: &Program, global: bool, in_params: bool) -> CR<Rc<Code>> {
         let strict = prog.strict;
-        if in_params && !strict {
-            let mut vars = Vec::new();
-            var_names(&prog.body, &mut vars);
-            vars.extend(top_functions(&prog.body).iter().filter_map(|f| f.name.clone()));
-            if vars.iter().any(|v| v == "arguments") {
-                return Err(CompileError("!eval in parameters may not declare 'arguments'".into()));
-            }
-        }
+        let _ = global;
         let mut st = FnState::new(strict, false, false);
         st.is_eval = true;
         self.fns.push(st);
@@ -1133,18 +1167,37 @@ impl Compiler {
                 self.init_var(f.name.as_deref().unwrap_or(""));
             }
         } else {
+            // EvalDeclarationInstantiation: every check before any binding is created.
+            for v in vars.iter().chain(fnames.iter()) {
+                let n = self.name(v);
+                self.emit(Op::EvalCheckVar { name: n, in_params });
+            }
+            let mut seen: Vec<&String> = Vec::new();
+            for f in fnames.iter().rev() {
+                if !seen.contains(&f) {
+                    seen.push(f);
+                    let n = self.name(f);
+                    self.emit(Op::EvalCheckGlobalFn(n));
+                }
+            }
+            for v in &vars {
+                if !fnames.contains(v) {
+                    let n = self.name(v);
+                    self.emit(Op::EvalCheckGlobalVar(n));
+                }
+            }
             for v in &vars {
                 if fnames.contains(v) {
                     continue;
                 }
                 let n = self.name(v);
-                self.emit(if global { Op::DeclareGlobalVar(n) } else { Op::DeclareEvalVar(n) });
+                self.emit(Op::DeclareEvalVar(n));
             }
             for f in &funcs {
                 let idx = self.function_template(f)?;
                 self.emit(Op::Closure(idx));
                 let n = self.name(f.name.as_deref().unwrap_or(""));
-                self.emit(if global { Op::DeclareGlobalFn(n) } else { Op::DeclareEvalFn(n) });
+                self.emit(Op::DeclareEvalFn(n));
             }
         }
         for (name, kind, _) in lexical_decls(&prog.body, true) {
@@ -1249,8 +1302,11 @@ impl Compiler {
                 }
             }
         } else {
+            // Parameters are in their TDZ until bound, in order.
             for n in &pnames {
-                self.bind(n, BKind::Let);
+                let slot = self.bind(n, BKind::Let);
+                self.emit(Op::Empty);
+                self.emit(Op::InitLocal { hops: 0, slot });
             }
         }
         // `arguments`
@@ -1305,12 +1361,32 @@ impl Compiler {
                 self.bind_pattern(r, true)?;
             }
             self.f().in_params = false;
-        }
-        for v in &vars {
-            if !pnames.contains(v) && !(v == "arguments" && needs_args) {
+            // Parameter expressions: the body gets its own variable environment (FunctionDeclarationInstantiation
+            // step 28), so closures in the parameters do not see the body's declarations.
+            self.push_scope(true, false);
+            let idx = self.cur_info();
+            if let Some(info) = self.f().infos.get_mut(idx as usize) {
+                info.var_scope = true;
+            }
+            self.emit(Op::PushEnv(idx));
+            self.f().body_env = true;
+            for v in &vars {
+                let same = pnames.contains(v) || (v == "arguments" && needs_args);
+                if same {
+                    self.get_var(v);
+                } else {
+                    self.emit(Op::Undef);
+                }
                 let slot = self.bind(v, BKind::Var);
-                self.emit(Op::Undef);
                 self.emit(Op::InitLocal { hops: 0, slot });
+            }
+        } else {
+            for v in &vars {
+                if !pnames.contains(v) && !(v == "arguments" && needs_args) {
+                    let slot = self.bind(v, BKind::Var);
+                    self.emit(Op::Undef);
+                    self.emit(Op::InitLocal { hops: 0, slot });
+                }
             }
         }
         if !func.strict {
@@ -1354,6 +1430,9 @@ impl Compiler {
         }
         self.emit(Op::Undef);
         self.emit(Op::Return);
+        if self.f().body_env {
+            self.pop_scope();
+        }
         self.pop_scope();
         Ok(())
     }
@@ -1485,8 +1564,9 @@ impl Compiler {
                     let t = self.hidden();
                     self.set_hidden(t);
                     self.cleanup_all()?;
-                    // Every environment pushed in this function has been popped: hops = 0.
-                    self.emit(Op::GetLocalRaw { hops: 0, slot: t });
+                    // Every environment pushed in this function has been popped (but the body's own one).
+                    let hops = u32::from(self.f().body_env);
+                    self.emit(Op::GetLocalRaw { hops, slot: t });
                 }
                 self.emit(Op::Return);
             }
@@ -2107,8 +2187,9 @@ impl Compiler {
                     self.f().ctrl.push(Ctrl::Env);
                     let mut names = Vec::new();
                     crate::parser::bound_names(p, &mut names);
+                    let simple = matches!(p, Pattern::Ident(_));
                     for n in &names {
-                        self.bind(n, BKind::Let);
+                        self.bind(n, if simple { BKind::CatchParam } else { BKind::Let });
                     }
                     self.bind_pattern(p, true)?;
                     self.block(h, result, Vec::new())?;
