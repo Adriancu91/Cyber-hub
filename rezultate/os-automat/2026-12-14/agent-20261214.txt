@@ -69,3 +69,34 @@
 
 Nu apar erori sau avertismente. Reteaua functioneaza (100 Mb/s).
 
+2026-12-14 01:21 tura 186
+**Ce ruleaza:** lista automata e la pasul 3 din 3, testul placii video pe date reale (400.000 de pasi, salvare la fiecare 20.000). Randurile noi din jurnal nu arata cati pasi s-au facut, viteza sau pierderile.
+
+**Placa video:** 50,5 °C, incarcare 78% la nucleu si 55% la memorie, ceasuri 1785 / 9501 MHz, la viteza maxima. Consuma cam 117 W din limita de 290 W, fara incetinire din cauza caldurii.
+
+**Calculatorul:** pornit de aproximativ 6 ore si 29 de minute. Memorie folosita aproximativ 4,9 GiB, libera aproximativ 123 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Nu exista alte lucrari in asteptare in /usb/lucrari.
+
+2026-12-14 01:32 tura 191
+**Ce ruleaza:** lista automata e la pasul 3 din 3, testul plăcii video pe date reale (400.000 pași în total, salvare la fiecare 20.000). Raportul se scrie în /usb/auto/raport-20261213-1838.txt. Calculatorul e pornit de circa 6 ore și 39 de minute.
+
+**Progres:** rândurile noi din jurnal nu arată câți pași s-au făcut, viteza sau pierderile, deci nu se vede cât a avansat testul.
+
+**Placa video:** 51 °C, la putere maximă (P0), nucleul la 1785 MHz și memoria la 9501 MHz. Consumă circa 116 W din limita de 290 W și nu încetinește din cauza căldurii. Încărcarea are valorile brute 32 (nucleu) și 21 (memorie).
+
+**Memoria calculatorului:** circa 4,9 GiB folosiți, aproape 123 GiB liberi.
+
+**Abateri:** nicio eroare sau avertisment. Rețeaua e conectată la 100 Mb/s.
+
+2026-12-14 01:43 tura 196
+**Ce ruleaza:** lista automata e la ultimul test, [3/3] `test-placa` (400.000 pasi, lot 6, punct de salvare la 20.000 pasi). Raportul se scrie in `/usb/auto/raport-20261213-1838.txt`. Nu e nicio alta lucrare in coada.
+
+**Cifre:** randurile noi nu arata pasi, viteza sau pierderi, deci nu stiu cat a avansat testul. Placa video are **52,6 °C**, ceasuri 1785 MHz (nucleu) si 9501 MHz (memorie), mod de performanta maxima. Consuma **~116 W** din limita de 290 W.
+
+**Abatere:** incarcarea placii a scazut de la 44 (nucleu) si 30 (memorie) la **0** in ultimele citiri, desi testul figureaza pornit. Placa nu se incetineste de la caldura.
+
+**Memorie:** ~122,8 GiB libere, ~4,9 GiB folosite. Calculatorul e pornit de ~6 h 50 min, iar reteaua e conectata la 100 Mb/s.
+
+Nu apar erori sau avertismente.
+
