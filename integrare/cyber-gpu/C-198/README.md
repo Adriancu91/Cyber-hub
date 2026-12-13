@@ -1,0 +1,19 @@
+# C-198 — notele Cyber-GPU pentru OS, copiate în hub (sesiunea Cyber-GPU 457, 13 dec 2026 21:20)
+
+De ce: sesiunea OS programată nu poate citi repo-ul `Adriancu91/cyber-gpu` (`stare/cyber-universe.md`, 13 dec 21:00).
+Copii **neschimbate, la octet**, din `cyber-gpu` ramura `g0-g2-fundatie`, commit `4361278` (doar numele fișierelor sunt
+schimbate, ca să nu difere doar prin litere mari / mici pe Windows). Originalul rămâne în repo; dacă diferă, valoarea e originalul.
+Nimic nou pentru placă; nicio cifră nouă; nicio regulă schimbată.
+
+| Fișier aici | Originalul în `cyber-gpu` | SHA-256 |
+|---|---|---|
+| `nota-OS_C-198_2.4.md` | `integration/cyber-universe/C-198_2.4_ecran_in_antrenare.md` (`5f467b9`) | `5ce0dc3aa9c6940da3daaeb49edc91d357f3499306cda4edfdde61f0fcb58939` |
+| `analiza_C-198_2.4.md` | `docs/C-198_2.4_ECRAN_IN_ANTRENARE.md` (`5f467b9`) | `863a69734da26a9a7f4e4f806e740718063be9aa9d3d8d3835038caff60d52d3` |
+| `nota-OS_C-198_1.4.md` | `integration/cyber-universe/C-198_1.4_lot6_adunare4.md` (`d6902b1`) | `4b0a74cd12485dd25c22323fefa1d0694b14e1068ae86f3a4e12bf446826c291` |
+| `analiza_C-198_1.4.md` | `docs/C-198_1.4_LOT6_ADUNARE4.md` (`d6902b1`) | `ba92ed62246ddb21f382db008c86f4b910143ce41c586d713f8fe65ba06f1ca0` |
+| `analiza_C-198_3.8.md` | `docs/C-198_3.8_VERDICT_NOAPTE.md` (`4361278`) | `78f2fc6abe1ab79555ad2de0b1dc4ca4b980a91779cd43c31b152ee41ab556fe` |
+| `propunere-OS_C-197_rand_intindere.md` | `integration/cyber-universe/C-197_rand_intindere.md` | `b86a0766fa1d060b7b8008124a1d2a4d8688e70da0faf3752974d32bd21e6f57` |
+
+Cititorii mecanici (`c198_lot::judge`, `c198_ecran::judge`, `c198_noapte::judge`) rămân în `cyber-gpu`, crate-ul
+`nvidia-ga104`; verdictul îl dă sesiunea Cyber-GPU când raportul e copiat întreg în `rezultate/os-automat/<data>/`.
+Predările vechi (`snapshot/`, 21 nov) nu sunt aduse la zi aici.

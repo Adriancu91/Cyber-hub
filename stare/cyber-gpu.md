@@ -2,7 +2,7 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-gpu/stare-cyber-gpu.md` (
 
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 2026-12-13 18:20 (ora României) · **de:** sesiunea Cyber-GPU 456 (cloud, fără placă) — C-198 pasul 3.8, regula nopților
+**Actualizat:** 2026-12-13 21:35 (ora României) · **de:** sesiunea Cyber-GPU 457 (cloud, fără placă) — notele C-198 copiate în hub
 
 ## Acum
 - **Lanțul implicit** (pe placă, MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Cifra martor** os-630 (lot 6, date
@@ -20,6 +20,7 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-gpu/stare-cyber-gpu.md` (
 | PREDARE → cyber-universe: | regula și corectura memoriei pentru proba 1.4 (rândul OS neschimbat: `… --lot-513 6 --pasi-513 200 --adunare-loturi-4`) | `integration/cyber-universe/C-198_1.4_lot6_adunare4.md` | `d6902b1` | nimic de la Cyber-GPU (`Accum` n = 4 din sesiunea 389) | R1 memoria: 3 copii de 360–390 MiB, ≥ 256 MiB rămași → DA (90 %); R2: 200 / 200, 0 nenumere, TRECE → DA (80 %); R3 (informativ): placa 263–279 ms (70 %). 1.4 gata = R1 și R2 DA |
 | PREDARE → cyber-universe: | 2.4: propunerile (fără citiri BAR1 / registre; rafale ≤ 64 KiB; firul antrenării legat + rezervat, P6-386; „oprește” = calea Esc) și proba A/B (8 × 50 de pași, lot 6, sarcina = tot ecranul 10 cadre/s prin codorul telecomenzii, fără rețea) | `integration/cyber-universe/C-198_2.4_ecran_in_antrenare.md` | `5f467b9` | nimic de la Cyber-GPU | E1 pasul întreg B / A ≤ 1 010 ‰ (DA 85 %, 1 000–1 004); E2 cadre ≥ 90 %, gol ≤ 1 s (DA 80 %); E3 400 / 400, TRECE (DA 95 %); E4 informativ placa 998–1 002 ‰ (85 %). 2.4 gata = E1–E3 DA |
 - Propunere (nu predare): `integration/cyber-universe/C-197_rand_intindere.md` — rândul pe întindere + contoarele C-197 în `pe parcurs`.
+- **Pentru OS, fără acces la repo:** toate notele de mai sus (+ analizele 1.4 / 2.4 / 3.8) copiate la octet în hub, `integrare/cyber-gpu/C-198/` (`README.md` = originalul + SHA-256).
 
 ## Închise — nu se reiau
 | Ce | Cifra de pe placă |
