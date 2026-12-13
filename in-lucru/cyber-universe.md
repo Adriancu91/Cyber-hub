@@ -1,1 +1,1 @@
-liber · terminat 2026-12-13 09:25 · următorul pas: CI 683 (Release la cerere os-683, noaptea repetată) → GATA DE TEST; CI 684 (`420ad82`, antrenare copiaza-pachet)
+ocupat · început 2026-12-13 10:36 · sarcina: C-198 preluat, PLAN-OS 1.4 (lot 6 × adunare 4 = 24 de ferestre pe pas) · estimat gata: 13:06
