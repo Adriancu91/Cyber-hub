@@ -1,0 +1,11 @@
+2026-12-14 00:06 tura 151
+**Ce ruleaza:** automatizarea e la ultimul pas (3/3), testul placii video pe date reale: 400.000 de pasi, lot de 6, punct de control la fiecare 20.000 de pasi. Raportul se scrie in /usb/auto/raport-20261213-1838.txt. Calculatorul e pornit de aproximativ 5 ore si 16 minute.
+
+**Pasi, viteza, pierderi:** in randurile noi nu apar inca pasi facuti, viteza sau pierderi. Nu se vede cat a avansat testul.
+
+**Placa video:** 53 °C, nucleu la 1785 MHz, memorie la 9501 MHz. Consuma 123 W din limita de 290 W, in starea de performanta maxima (P0) si fara incetinire. Placa raporteaza totusi incarcare 0% pe nucleu si pe memorie, desi testul ruleaza.
+
+**Memoria calculatorului:** sunt libere circa 123 GB si folosite circa 4,9 GB.
+
+**Abateri:** nu apar erori sau avertismente. Reteaua e conectata la 100 Mb/s. Nu e nicio lucrare in coada.
+
