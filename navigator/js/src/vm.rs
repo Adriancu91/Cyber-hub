@@ -206,6 +206,9 @@ pub struct Vm {
     dead: Object,
     /// The native function being run (so it can read its own data).
     pub current_native: Option<ObjId>,
+    /// Annex B.3.6: the test262 host's object with an [[IsHTMLDDA]] slot (falsy, typeof "undefined",
+    /// loosely equal to null / undefined).
+    pub htmldda: Option<ObjId>,
     /// Host objects and host functions already given to JavaScript: (host id, is function) -> object.
     pub host_objects: BTreeMap<(u64, bool), ObjId>,
 }
@@ -270,6 +273,7 @@ impl Vm {
             roots: Vec::new(),
             dead: Object::new(None, Kind::Ordinary),
             current_native: None,
+            htmldda: None,
             host_objects: BTreeMap::new(),
         };
         vm.global_env = vm.alloc_env(None, 0, NO_SCOPE);
@@ -546,8 +550,17 @@ impl Vm {
         matches!(v, Value::Obj(o) if matches!(self.obj(*o).kind, Kind::Array))
     }
 
+    /// ToBoolean, with the [[IsHTMLDDA]] object being falsy (B.3.6.1).
+    pub fn to_boolean(&self, v: &Value) -> bool {
+        match v {
+            Value::Obj(o) if Some(*o) == self.htmldda => false,
+            _ => v.truthy(),
+        }
+    }
+
     pub fn type_of(&self, v: &Value) -> &'static str {
         match v {
+            Value::Obj(o) if Some(*o) == self.htmldda => "undefined",
             Value::Undefined | Value::Empty => "undefined",
             Value::Null => "object",
             Value::Bool(_) => "boolean",
@@ -1380,6 +1393,7 @@ impl Vm {
     pub fn loose_equals(&mut self, a: &Value, b: &Value) -> Res<bool> {
         Ok(match (a, b) {
             (Value::Undefined | Value::Null, Value::Undefined | Value::Null) => true,
+            (Value::Undefined | Value::Null, Value::Obj(o)) | (Value::Obj(o), Value::Undefined | Value::Null) if Some(*o) == self.htmldda => true,
             (Value::Num(_), Value::Str(s)) => self.strict_equals(a, &Value::Num(string_to_number(s.units()))),
             (Value::Str(s), Value::Num(_)) => self.strict_equals(&Value::Num(string_to_number(s.units())), b),
             (Value::BigInt(x), Value::Str(s)) | (Value::Str(s), Value::BigInt(x)) => {
@@ -1536,7 +1550,7 @@ impl Vm {
         let h = self.get(*t, &PropKey::Sym(self.wk.has_instance))?;
         if !h.is_nullish() {
             let r = self.call(&h, target.clone(), &[v.clone()])?;
-            return Ok(r.truthy());
+            return Ok(self.to_boolean(&r));
         }
         if !self.is_callable(target) {
             return self.type_error("Right-hand side of 'instanceof' is not callable");
@@ -1589,7 +1603,7 @@ impl Vm {
         let r = self.call(next, it.clone(), &[])?;
         let Value::Obj(ro) = r else { return self.type_error("Iterator result is not an object") };
         let done = self.get(ro, &PropKey::from_str("done"))?;
-        if done.truthy() {
+        if self.to_boolean(&done) {
             return Ok(None);
         }
         Ok(Some(self.get(ro, &PropKey::from_str("value"))?))
@@ -1799,7 +1813,8 @@ impl Vm {
     fn unscopable(&mut self, w: ObjId, k: &PropKey) -> Res<bool> {
         let u = self.get(w, &PropKey::Sym(self.wk.unscopables))?;
         if let Value::Obj(uo) = u {
-            return Ok(self.get(uo, k)?.truthy());
+            let x = self.get(uo, k)?;
+            return Ok(self.to_boolean(&x));
         }
         Ok(false)
     }
@@ -2372,25 +2387,25 @@ impl Vm {
             Op::Jump(t) => self.jump(t),
             Op::JumpIfFalse(t) => {
                 let v = self.pop();
-                if !v.truthy() {
+                if !self.to_boolean(&v) {
                     self.jump(t);
                 }
             }
             Op::JumpIfTrue(t) => {
                 let v = self.pop();
-                if v.truthy() {
+                if self.to_boolean(&v) {
                     self.jump(t);
                 }
             }
             Op::JumpIfFalseKeep(t) => {
-                if !self.peek(0).truthy() {
+                if !self.to_boolean(&self.peek(0)) {
                     self.jump(t);
                 } else {
                     self.pop();
                 }
             }
             Op::JumpIfTrueKeep(t) => {
-                if self.peek(0).truthy() {
+                if self.to_boolean(&self.peek(0)) {
                     self.jump(t);
                 } else {
                     self.pop();
@@ -3397,7 +3412,7 @@ impl Vm {
     fn unary(&mut self, op: crate::ast::UnaryOp, v: Value) -> Res<Value> {
         use crate::ast::UnaryOp::*;
         Ok(match op {
-            Not => Value::Bool(!v.truthy()),
+            Not => Value::Bool(!self.to_boolean(&v)),
             Void => Value::Undefined,
             Plus => Value::Num(self.to_number(&v)?),
             Neg => match self.to_numeric(&v)? {
@@ -3476,6 +3491,9 @@ impl Vm {
         let mut vals: Vec<Value> = Vec::new();
         let mut envs: Vec<EnvId> = Vec::new();
         vals.push(Value::Obj(self.global));
+        if let Some(d) = self.htmldda {
+            vals.push(Value::Obj(d));
+        }
         envs.push(self.global_env);
         for (v, _) in self.global_lex.values() {
             vals.push(v.clone());

@@ -668,16 +668,16 @@ pub fn to_desc(vm: &mut Vm, v: &Value) -> Res<Desc> {
     let mut d = Desc::default();
     let has = |vm: &mut Vm, n: &str| vm.has_property(o, &PropKey::from_str(n));
     if has(vm, "enumerable")? {
-        d.enumerable = Some(vm.get(o, &PropKey::from_str("enumerable"))?.truthy());
+        d.enumerable = { let x = vm.get(o, &PropKey::from_str("enumerable"))?; Some(vm.to_boolean(&x)) };
     }
     if has(vm, "configurable")? {
-        d.configurable = Some(vm.get(o, &PropKey::from_str("configurable"))?.truthy());
+        d.configurable = { let x = vm.get(o, &PropKey::from_str("configurable"))?; Some(vm.to_boolean(&x)) };
     }
     if has(vm, "value")? {
         d.value = Some(vm.get(o, &PropKey::from_str("value"))?);
     }
     if has(vm, "writable")? {
-        d.writable = Some(vm.get(o, &PropKey::from_str("writable"))?.truthy());
+        d.writable = { let x = vm.get(o, &PropKey::from_str("writable"))?; Some(vm.to_boolean(&x)) };
     }
     if has(vm, "get")? {
         let g = vm.get(o, &PropKey::from_str("get"))?;
@@ -1466,7 +1466,7 @@ fn array_concat(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res
         let spreadable = match &e {
             Value::Obj(eo) => {
                 let s = vm.get(*eo, &PropKey::Sym(vm.wk.is_concat_spreadable))?;
-                if s.is_undefined() { vm.is_array(&e) } else { s.truthy() }
+                if s.is_undefined() { vm.is_array(&e) } else { vm.to_boolean(&s) }
             }
             _ => false,
         };
@@ -1590,7 +1590,7 @@ fn array_iterate(vm: &mut Vm, t: Value, args: &[Value], mode: u8) -> Res<Value> 
                     }
                 }
                 2 => {
-                    if r.truthy() {
+                    if vm.to_boolean(&r) {
                         if let Some(a) = out {
                             vm.create_data(a, key_n(to), v)?;
                             to += 1.0;
@@ -1598,22 +1598,22 @@ fn array_iterate(vm: &mut Vm, t: Value, args: &[Value], mode: u8) -> Res<Value> 
                     }
                 }
                 3 => {
-                    if r.truthy() {
+                    if vm.to_boolean(&r) {
                         return Ok(Value::Bool(true));
                     }
                 }
                 4 => {
-                    if !r.truthy() {
+                    if !vm.to_boolean(&r) {
                         return Ok(Value::Bool(false));
                     }
                 }
                 5 => {
-                    if r.truthy() {
+                    if vm.to_boolean(&r) {
                         return Ok(v);
                     }
                 }
                 6 => {
-                    if r.truthy() {
+                    if vm.to_boolean(&r) {
                         return Ok(Value::Num(k));
                     }
                 }
@@ -2207,7 +2207,7 @@ fn number_is_finite(_vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) 
 }
 
 fn boolean_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) -> Res<Value> {
-    let b = arg(args, 0).truthy();
+    let b = vm.to_boolean(&arg(args, 0));
     match nt {
         None => Ok(Value::Bool(b)),
         Some(nt) => {
@@ -2382,6 +2382,9 @@ pub fn setup_test262(vm: &mut Vm) {
     method(vm, o, "evalScript", 1, t262_eval_script);
     method(vm, o, "gc", 0, t262_gc);
     method(vm, o, "createRealm", 0, t262_unsupported);
+    let dda = vm.make_native("", 0, t262_htmldda_call, false);
+    vm.htmldda = Some(dda);
+    value_prop(vm, o, "IsHTMLDDA", Value::Obj(dda), true, false, true);
     method(vm, o, "detachArrayBuffer", 1, t262_unsupported);
     let agent = vm.new_object(p);
     value_prop(vm, o, "agent", Value::Obj(agent), true, false, true);
@@ -2393,6 +2396,11 @@ pub fn setup_test262(vm: &mut Vm) {
 fn t262_eval_script(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let src = vm.to_string(&arg(args, 0))?.to_rust();
     vm.eval_script_text(&src)
+}
+
+/// Calling the [[IsHTMLDDA]] object with no argument or "" returns null (INTERPRETING.md).
+fn t262_htmldda_call(_vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    Ok(Value::Null)
 }
 
 fn t262_gc(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
