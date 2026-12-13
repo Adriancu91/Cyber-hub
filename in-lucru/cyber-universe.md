@@ -1,1 +1,1 @@
-ocupat · început 2026-12-13 08:38 · sarcina: nota centrului 13 dec 08:25 (OS): rândul care duce pachetul S181 + validările de pe stick pe CYBERDATE; Release la cerere după CI 681 · estimat gata: 10:45
+liber · terminat 2026-12-13 09:25 · următorul pas: CI 683 (Release la cerere os-683, noaptea repetată) → GATA DE TEST; CI 684 (`420ad82`, antrenare copiaza-pachet)
