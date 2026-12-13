@@ -169,3 +169,38 @@
 
 **De urmarit:** placa de retea merge doar la 100 Mb/s. La pornirea ei a aparut mesajul „LAN_INIT_DONE nu a venit”, care e trecut ca informare, nu ca eroare. Nu exista erori sau avertismente. Cititorul de carduri e gol, iar sistemul precizeaza ca asta nu e o eroare.
 
+2026-12-13 18:51 tura 6
+**Ce ruleaza:** lista automata, ultimul pas din 3, testul placii video cu date reale (400.000 de pasi, lot 6). Testul nu s-a terminat inca. Calculatorul e pornit de aproximativ 12 minute.
+
+**Pasi, viteza, pierderi:** randurile noi din jurnal nu contin aceste cifre.
+
+**Placa video:** lucreaza la 100% pe nucleu si 71% pe memorie, la 66 °C. Ceasurile sunt 1920 MHz (nucleu) si 9501 MHz (memorie), in starea de performanta maxima.
+
+**Putere:** placa trage aproximativ 282,6 W din limita de 290 W. Placa se incetineste usor pentru ca a atins limita de putere, nu din cauza caldurii.
+
+**Memoria calculatorului:** 1,3 GB folositi, aproximativ 126 GB liberi.
+
+**Abateri:** nu apar erori sau avertismente.
+
+2026-12-13 19:02 tura 11
+**Ruleaza acum:** pasul 3 din 3 al listei automate, testul pe placa video cu date reale (400.000 de pasi, lot 6). Calculatorul e pornit de aproximativ 23 de minute. Nu ruleaza nicio alta lucrare.
+
+**Placa video:** temperatura e aproximativ 67 °C, iar nucleul e incarcat 100% la 1935 MHz. Memoria placii e ocupata 77%, la 9501 MHz. Consuma aproximativ 285 W, din limita de 290 W.
+
+**Incetinire:** placa raporteaza un motiv de incetinire cu codul 0x4. Nu e din cauza caldurii (acelea ar fi codurile 0x20 sau 0x40), iar consumul este aproape de limita de putere.
+
+**Memoria calculatorului:** sunt libere aproximativ 126 GB si folosite aproximativ 1,3 GB. Zona de lucru interna e plina in proportie de aproximativ 41%. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Jurnalul nu arata pasii facuti, viteza sau pierderile testului, asa ca nu se vede cat a avansat.
+
+2026-12-13 19:13 tura 16
+**Ce ruleaza:** testul automat 3 din 3, „test-placa” pe date reale. Are 400.000 de pasi si raporteaza la fiecare 20.000. Calculatorul e pornit de aproximativ 33 de minute.
+
+**Placa video:** lucreaza la maxim (nucleu 100%, memorie 77%), la 1920 MHz. Are 66 °C, deci temperatura e in regula.
+
+**Consum:** circa 279 W din limita de 290 W. Incetinirea semnalata nu e din cauza caldurii (cod 0x04), probabil din cauza limitei de putere.
+
+**Memoria calculatorului:** folositi circa 4,6 GB, liberi circa 123 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. In randurile noi nu apar inca pasii, viteza sau pierderile testului, deci progresul nu se poate vedea de aici.
+
