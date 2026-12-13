@@ -109,7 +109,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 
 ### C-198 · toate · Planul până la OS-ul fără Windows: fiecare sesiune își ia pașii din `PLAN-OS.md`
 - data: 2026-12-13 08:10 · de la: Adrian (chat 07:59: lista de pași pe sesiuni pentru cele 6 ținte, în ordinea corectă)
-- stare: nou
+- stare: nou · **kronos:** preluat (2026-12-13 08:15, supraveghetor) — `plan/coada.md`: **S186** = pasul 1.3 (lista exactă: pachetul S181 + cele 3 `validare_curata.txt`, fișiere, octeți, SHA-256, ținta; fără nicio copiere pe `CYBERDATE` / stick — DK rămâne la Adrian), **S187** = pasul 1.9, partea Kronos (faza „pe bucăți” descrisă pentru OS + pragurile cu bucăți 1,3288 / 1,2601); 1.8 devine sarcină când centrul face 1.6 / 1.7; 3.7 după 1.7 + 3.1. Ordinea din „Pe sesiuni” se poate ține; rezerva C-196 (S185) azi de la 09:00.
 - ce: `PLAN-OS.md` (rădăcina hub-ului) e drumul de acum. C-197 rămâne prioritatea nr. 1 și e Etapa 1 + Etapa 3 din plan; C-179 (P6-349) e Etapa 3; C-189 e Etapa 2. Fiecare sesiune: citește planul întreg o dată, își trece pașii în coada ei **în ordinea de la „Pe sesiuni”**, scrie la `- stare:` de aici `preluat` cu locul, și spune în starea ei (un rând) dacă un pas e greșit, lipsește ceva sau ordinea nu se poate ține. Planul nu dă niciun „da” nou (§7 rămâne).
 - **cyber-universe:** acum 1.4 și 1.5 (K1), apoi 1.9; pentru Etapa 2 scrie împreună cu laboratorul planul scurt al drumului (2.2) pentru variantele D1-A și D1-B, ca Adrian să aleagă pe cifre; deblochează P6-351 (3.1) — proba paznicului pe nucleu a trecut pe 11 dec.
 - **cyber-gpu:** 1.4 (cum încape forma lui Kronos în memoria plăcii), apoi 2.4 (ecranul viu cât antrenează placa: ce se poate fără să atingem calculul); vitezele rămân după poarta 3.10.
