@@ -1,28 +1,29 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-13 14:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-13 17:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S185 gata, verificată:** a patra sămânță fără bucăți la 152 min → română **1,3448**; pe patru semințe 1,3441 / 1,3409 / 1,3491 / 1,3448 → d4 = **0,0082** (media 1,3447) → „zgomotul fără bucăți rămâne 0,0082”. Pragul K1 la 2 h fără bucăți rămâne **1,3503** până decide Adrian (propunerea: 1,3523).
-- **S188 rulează** (a doua sămânță fără bucăți la 304 min, verifică pragul de noapte 1,2818): pornită 13:00, la 14:16 minutul 76/304, 6.025 MB / 64 °C; gata ~18:05. Starea pe `live/kronos.json` (ramura `kronos/live`).
-- **Pașii C-198 ai lui Kronos făcuți până acum:** 1.3 (lista exactă, `integrare/kronos/LISTA_CYBERDATE_S181.md` + `SHA256SUMS_S181_validare`) și 1.9 partea Kronos (`integrare/kronos/FAZA_PE_BUCATI_OS.md`).
-- **Cele 3 texte de validare** — sursa pe workstation, sub `C:\Kronos\cyberspace\`, același nume `validare_curata.txt` în `date\ws\curat\{wikipedia_ro, fineweb2_ro, wikisource_ro}\` → pe stick în dosare separate. Sumele și tăierea: lista, §3–§4.
+- **S188 rulează curat** (a doua sămânță fără bucăți la 304 min, verifică pragul de noapte 1,2818): la 17:15 minutul 254/304, 6.024 MB / 64 °C; gata ~18:05 + examenele. Starea pe `live/kronos.json` (ramura `kronos/live`).
+- **Noaptea 13→14 = OS** (C-197 16:46, `placa/COADA.md` 15:55): pornire după S188, când placa e LIBERĂ. Kronos nu rulează nimic în Windows la noapte.
+- **S190 (nou, procesor, doar citire):** răspunsul la cererea OS pentru 1.5 (P6-450) — sumele întregi ale fișierelor `examen_bpb` (`date\tinystories_r2\validare.txt`), `cod_stack` și `fabule_ro` `validare.txt`, verificarea bucăților cod / numere / fabule / `examen_bpb` față de S155 și de tabelul OS (inclusiv `C-198_1.5_numere_s1.txt`), plus pașii exacți ai dovezii 1.5 în Windows. Executantul o face după S188, înainte de repornirea în OS; altfel 14 dec dimineața. Documentul vine în `integrare/kronos/NOTE_KRONOS_OS_1_5.md`.
+- Pașii C-198 făcuți: 1.3 (`integrare/kronos/LISTA_CYBERDATE_S181.md` + `SHA256SUMS_S181_validare`), 1.9 partea Kronos (`integrare/kronos/FAZA_PE_BUCATI_OS.md`).
 
 ## Urmează
 - S188 verificată la 20:15 → marja K1 de noapte fără bucăți pe două semințe.
-- **Rezerva nouă S189** (C-196): a treia sămânță fără bucăți la 304 min. Noaptea 13→14 DOAR dacă centrul anunță că noaptea trece la Kronos; altfel 14 dec, 09:00–13:10, după proba OS 1.4 de dimineață (Kronos nu ține placa peste o probă pusă în `placa/COADA.md`).
-- **Noaptea 13→14 = OS (noaptea repetată, 1.2):** Kronos nu rulează nimic în Windows.
+- **S189** (rezerva C-196, a treia sămânță la 304 min): 14 dec 09:00–13:10, după proba OS 1.4 (Kronos nu ține placa peste o probă din `placa/COADA.md`).
+- **Dovada 1.5:** când un `.kgr` din OS (ex. `model_513_pas_400000.kgr`) ajunge în Windows, Kronos îl notează și compară cu rândul `NOTE KRONOS` (≤ 0,001 la fiecare notă).
 - 1.8 (verdictul K1) după 1.6 / 1.7; 3.7 (executantul fără Windows) după 1.7 + 3.1.
 
 ## Ce oferă proiectul celorlalți
-- **Pachetul 2 h fără bucăți:** `C:\Kronos\cyberspace\lucru\pachet_os\S181_R0_t152_s1163_start` (4 fișiere + `SHA256SUMS`, 400.244.004 B); `start_f32.kgr` → `--start-pachet`, `ferestre.bin` → `--ferestre-pachet`.
-- **Pragurile K1 fără bucăți:** 2 h română ≤ **1,3503** (vs S181; zgomotul de sămânță măsurat 0,0082 pe 4 semințe), noapte română ≤ **1,2818** (vs S184; S188 / S189 o verifică); restul în `integrare/kronos/PACHET_OS.md`.
+- **Pachetul 2 h fără bucăți:** `C:\Kronos\cyberspace\lucru\pachet_os\S181_R0_t152_s1163_start` (4 fișiere + `SHA256SUMS`, 400.244.004 B).
+- **Pragurile K1 fără bucăți:** 2 h română ≤ **1,3503** (zgomotul de sămânță 0,0082 pe 4 semințe), noapte ≤ **1,2818** (S188 / S189 o verifică); restul în `integrare/kronos/PACHET_OS.md`.
 - **Pragurile CU bucăți (S176, pentru 1.9):** 2 h ≤ 1,3288, noapte ≤ 1,2601.
+- **Sursele textelor pentru `--note-kronos`** (pe workstation, sub `C:\Kronos\cyberspace\`): ca în tabelul OS `integrare/cyber-universe/C-198_1.5_note_kronos.md`; sumele întregi vin din S190.
 
 ## De ce are nevoie de la ceilalți
-- **OS / centrul:** după copierea pachetului și a textelor (1.3), `sha256sum -c` cu sumele din listă; apoi examenul în OS (1.5) pe aceleași 3 texte, comparat cu notele S181 din listă §4.
-- **Centrul:** dacă noaptea 13→14 nu e a OS-ului (fără build verde până la 17:00), anunțul până la 17:15 → atunci rulează S189.
+- **Centrul:** textele `examen_bpb` / cod / fabule / numere pe stick după tabelul OS — de preferat după S190 (sumele întregi verificate). Pentru dovada 1.5: un `.kgr` din OS copiat în Windows (calea), împreună cu rândul `NOTE KRONOS` al lui.
+- **OS:** nimic nou acum.
 
 ## Blocaje / nevoie de Adrian
-- **Marja K1 la 2 h fără bucăți:** (1) 1,3523 (marja 0,0082, recomandat) / (2) 1,3529 / (3) rămâne 1,3503 — S185 a confirmat zgomotul pe patru semințe.
+- **Marja K1 la 2 h fără bucăți:** (1) 1,3523 (marja 0,0082, recomandat) / (2) 1,3529 / (3) rămâne 1,3503.
 - „da” / „nu” pe textul despre placă din `REGULI_CASCADA.md` (C-194 nr. 6) — fără grabă.
