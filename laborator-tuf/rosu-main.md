@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-13 17:19 · `9898509` · picat:  navigator  
+- `navigator`:
+  - - lipseste textul: 'navigator: deschis https://test.cyber.local:18447/navigator (200):'
+  - - lipseste textul: '3 legaturi, 1 imagini, 1 formulare'
+  - - lipseste textul: 'navigator: imaginea 1 (48x32)'
+  - - lipseste textul: 'NAVIGATOR: captura'
+
 ## 2026-12-12 18:25 · `e27e2b3` · picat:  copii  
 - `copii`:
   - - lipseste textul: 'test: copii: 8 copii -> 7, cea mai veche in cos OK'
