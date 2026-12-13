@@ -1,1 +1,1 @@
-ocupat · început 2026-12-11 21:40 · sarcina: P6-TUF-89 pasul 2 (ceasul, stdin, pagina de pază) · estimat gata: 2026-12-12 01:00
+ocupat · început 2026-12-13 08:50 · sarcina: rularea completă pe wip/tuf-std (std pașii 1–2), apoi std pasul 3 (fs) · estimat gata: 2026-12-13 16:00

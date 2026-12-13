@@ -8,3 +8,4 @@ Istoria până la 8 dec 2026: `arhiva/2026-12-08/laborator-tuf/raport.md`.
 - 2026-12-10 18:35 — Pană de curent, TUF repornit la 18:28. Serviciile au pornit singure; bucla CI #97 e oprită și așteaptă cererea centrului ca s-o repornesc.
 - 2026-12-10 22:40 — C-193 nr. 3: bucla CI repornită ca serviciu (pornește la boot), ceasul candidatului, nota la roșu pe main; primul candidat cand-656a (P6-429) verde și publicat. P6-TUF-89 pasul 1: std-hello trece în QEMU (wip/tuf-std 8d6f88a).
 - 2026-12-11 21:40 — P6-TUF-89 pasul 1 predat (wip/tuf-std 8d376c1, rularea completă verde 369). TUF repornit 21:28: serviciile au pornit singure; candidatul cb145cf, tăiat, se reia (ceasul reia de acum candidații întrerupți).
+- 2026-12-13 08:50 — cand-673a publicat (reluat după HTTP 408; bancul reîncearcă de acum singur). Ciorna 2.2 (D1-A / D1-B). P6-TUF-89 pasul 2 (ceas, somn, stdin, stiva) gata pe wip/tuf-std f3430bf, QEMU trece; rularea completă urmează.
