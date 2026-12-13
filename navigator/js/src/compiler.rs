@@ -168,6 +168,12 @@ pub enum Op {
     Await,
     /// Generator start marker (the function returns its generator object here).
     InitialYield,
+    /// Resolves a name inside `with`: pushes the object that holds it, or undefined (normal lookup).
+    ResolveRef(u32),
+    /// ref -> ref value
+    GetNameRef(u32),
+    /// ref value -> value
+    SetNameRef { name: u32, strict: bool },
     /// Pushes argument i of the current call.
     GetArg(u32),
     /// Pushes an array of the arguments from index i.
@@ -298,6 +304,8 @@ struct FnState {
     is_eval: bool,
     /// The function contains a sloppy direct eval: names it does not declare are looked up at run time.
     has_eval: bool,
+    /// Compiling parameter initializers (a direct eval there may not declare `arguments`).
+    in_params: bool,
 }
 
 pub struct CompileError(pub String);
@@ -334,6 +342,7 @@ impl FnState {
             pending_labels: Vec::new(),
             is_eval: false,
             has_eval: false,
+            in_params: false,
         }
     }
 }
@@ -1090,8 +1099,16 @@ impl Compiler {
 
     /// Compiles eval code (19.2.1.3 EvalDeclarationInstantiation, simplified): `global` = the variable
     /// environment is the global one; otherwise sloppy vars go to the nearest var scope at run time.
-    pub fn compile_eval(&mut self, prog: &Program, global: bool) -> CR<Rc<Code>> {
+    pub fn compile_eval(&mut self, prog: &Program, global: bool, in_params: bool) -> CR<Rc<Code>> {
         let strict = prog.strict;
+        if in_params && !strict {
+            let mut vars = Vec::new();
+            var_names(&prog.body, &mut vars);
+            vars.extend(top_functions(&prog.body).iter().filter_map(|f| f.name.clone()));
+            if vars.iter().any(|v| v == "arguments") {
+                return Err(CompileError("!eval in parameters may not declare 'arguments'".into()));
+            }
+        }
         let mut st = FnState::new(strict, false, false);
         st.is_eval = true;
         self.fns.push(st);
@@ -1250,6 +1267,7 @@ impl Compiler {
         let tops = top_functions(&func.body);
         // Non-simple parameters: evaluate them in order (with defaults and patterns) from the arguments.
         if !simple {
+            self.f().in_params = true;
             for (i, p) in func.params.iter().enumerate() {
                 self.emit(Op::GetArg(i as u32));
                 if let Some(init) = &p.init {
@@ -1261,6 +1279,7 @@ impl Compiler {
                 self.emit(Op::RestArgs(func.params.len() as u32));
                 self.bind_pattern(r, true)?;
             }
+            self.f().in_params = false;
         }
         for v in &vars {
             if !pnames.contains(v) && !(v == "arguments" && needs_args) {
@@ -2085,7 +2104,8 @@ impl Compiler {
                     }
                     MemberProp::Computed(k) => {
                         self.expr(k)?;
-                        self.emit(Op::ToPropertyKey);
+                        // value obj key -> obj key value
+                        self.emit(Op::Rot3);
                         self.emit(Op::Rot3);
                         self.emit(Op::SetElem { strict });
                     }
@@ -2115,6 +2135,48 @@ impl Compiler {
         if binding { self.bind_pattern(t, init) } else { self.assign_pattern(t, false) }
     }
 
+    /// Evaluates a member-expression assignment target before its value (pushes obj [key]); returns the kind
+    /// for `finish_target`: 0 = not a member (assigned by `pattern_target`), 1 = named, 2 = computed.
+    fn prep_target(&mut self, t: &Pattern, binding: bool) -> CR<u8> {
+        if binding {
+            return Ok(0);
+        }
+        let Pattern::Expr(e) = t else { return Ok(0) };
+        match strip_paren(e) {
+            Expr::Member { obj, prop: MemberProp::Name(_), .. } => {
+                self.expr(obj)?;
+                Ok(1)
+            }
+            Expr::Member { obj, prop: MemberProp::Computed(k), .. } => {
+                self.expr(obj)?;
+                self.expr(k)?;
+                Ok(2)
+            }
+            _ => Ok(0),
+        }
+    }
+
+    /// Stores the value on the stack into a target prepared by `prep_target` (pops everything).
+    fn finish_target(&mut self, t: &Pattern, kind: u8, init: bool, binding: bool) -> CR<()> {
+        let strict = self.f().strict;
+        match (kind, t) {
+            (1, Pattern::Expr(e)) => {
+                if let Expr::Member { prop: MemberProp::Name(n), .. } = strip_paren(e) {
+                    let k = self.name(n);
+                    self.emit(Op::SetProp { name: k, strict });
+                    self.emit(Op::Pop);
+                }
+                Ok(())
+            }
+            (2, _) => {
+                self.emit(Op::SetElem { strict });
+                self.emit(Op::Pop);
+                Ok(())
+            }
+            _ => self.pattern_target(t, init, binding),
+        }
+    }
+
     fn destructure(&mut self, p: &Pattern, init: bool, binding: bool) -> CR<()> {
         match p {
             Pattern::Object { props, rest } => {
@@ -2128,46 +2190,43 @@ impl Compiler {
                     self.set_hidden(ks);
                     keys_slot = Some(ks);
                 }
+                let kslot = self.hidden();
                 for (key, target, def) in props {
-                    self.get_hidden(src);
+                    // The source key first, then the target reference, then the value.
                     match key {
                         PropKey::Computed(k) => {
                             self.expr(k)?;
                             self.emit(Op::ToPropertyKey);
-                            if let Some(ks) = keys_slot {
-                                self.emit(Op::Dup);
-                                self.get_hidden(ks);
-                                self.emit(Op::Swap);
-                                self.emit(Op::ArrayPush);
-                                self.emit(Op::Pop);
-                            }
-                            self.emit(Op::GetElem);
                         }
                         other => {
-                            let name = prop_key_name(other);
-                            if let Some(ks) = keys_slot {
-                                self.get_hidden(ks);
-                                let c = self.konst(Value::Str(name.clone()));
-                                self.emit(Op::Const(c));
-                                self.emit(Op::ArrayPush);
-                                self.emit(Op::Pop);
-                            }
-                            let c = self.konst(Value::Str(name));
+                            let c = self.konst(Value::Str(prop_key_name(other)));
                             self.emit(Op::Const(c));
-                            self.emit(Op::GetElem);
                         }
                     }
+                    if let Some(ks) = keys_slot {
+                        self.emit(Op::Dup);
+                        self.get_hidden(ks);
+                        self.emit(Op::Swap);
+                        self.emit(Op::ArrayPush);
+                        self.emit(Op::Pop);
+                    }
+                    self.set_hidden(kslot);
+                    let kind = self.prep_target(target, binding)?;
+                    self.get_hidden(src);
+                    self.get_hidden(kslot);
+                    self.emit(Op::GetElem);
                     if let Some(d) = def {
                         self.default_value(d, pattern_name(target))?;
                     }
-                    self.pattern_target(target, init, binding)?;
+                    self.finish_target(target, kind, init, binding)?;
                 }
                 if let (Some(r), Some(ks)) = (rest, keys_slot) {
+                    let kind = self.prep_target(r, binding)?;
                     self.emit(Op::NewObject);
                     self.get_hidden(src);
                     self.get_hidden(ks);
                     self.emit(Op::CopyDataPropsExcept);
-                    self.pattern_target(r, init, binding)?;
+                    self.finish_target(r, kind, init, binding)?;
                 }
                 Ok(())
             }
@@ -2184,22 +2243,25 @@ impl Compiler {
                 let code = self.hid_code(it);
                 let h = self.emit(Op::PushHandler(0));
                 for el in elems {
-                    self.emit(Op::IterNextOrUndef { it: code });
                     match el {
                         None => {
+                            self.emit(Op::IterNextOrUndef { it: code });
                             self.emit(Op::Pop);
                         }
                         Some((t, d)) => {
+                            let kind = self.prep_target(t, binding)?;
+                            self.emit(Op::IterNextOrUndef { it: code });
                             if let Some(d) = d {
                                 self.default_value(d, pattern_name(t))?;
                             }
-                            self.pattern_target(t, init, binding)?;
+                            self.finish_target(t, kind, init, binding)?;
                         }
                     }
                 }
                 if let Some(r) = rest {
+                    let kind = self.prep_target(r, binding)?;
                     self.emit(Op::IterRest { it: code });
-                    self.pattern_target(r, init, binding)?;
+                    self.finish_target(r, kind, init, binding)?;
                 }
                 self.emit(Op::PopHandler);
                 self.emit(Op::IterClose { it: code });
@@ -2527,7 +2589,6 @@ impl Compiler {
                     }
                     MemberProp::Computed(k) => {
                         self.expr(k)?;
-                        self.emit(Op::ToPropertyKey);
                         self.emit(Op::GetElemKeep);
                         // obj key value -> obj value
                         self.emit(Op::Swap);
@@ -2643,6 +2704,9 @@ impl Compiler {
         if self.f().strict {
             flags |= 1;
         }
+        if self.f().in_params {
+            flags |= 64;
+        }
         // The nearest non-arrow function decides new.target / super / arguments.
         let mut global = true;
         for f in self.fns.iter().rev() {
@@ -2739,6 +2803,22 @@ impl Compiler {
         let op = if inc { Op::Inc } else { Op::Dec };
         let strict = self.f().strict;
         match target {
+            Expr::Ident(n) if self.resolve(n).is_none() && self.in_with() => {
+                let k = self.name(n);
+                self.emit(Op::ResolveRef(k));
+                self.emit(Op::GetNameRef(k));
+                self.emit(Op::ToNumeric);
+                if !prefix {
+                    // ref old -> old ref old
+                    self.emit(Op::Dup);
+                    self.emit(Op::Rot3);
+                }
+                self.emit(op);
+                self.emit(Op::SetNameRef { name: k, strict });
+                if !prefix {
+                    self.emit(Op::Pop);
+                }
+            }
             Expr::Ident(n) => {
                 self.get_var(n);
                 self.emit(Op::ToNumeric);
@@ -2773,7 +2853,6 @@ impl Compiler {
                     }
                     MemberProp::Computed(kx) => {
                         self.expr(kx)?;
-                        self.emit(Op::ToPropertyKey);
                         self.emit(Op::GetElemKeep);
                         self.emit(Op::ToNumeric);
                         // obj key old
@@ -2806,7 +2885,14 @@ impl Compiler {
         let strict = self.f().strict;
         match (op, target) {
             (None, Pattern::Ident(n)) => {
-                // Reference first (unresolvable in strict throws at PutValue, after evaluating the value).
+                if self.resolve(n).is_none() && self.in_with() {
+                    // The reference is resolved before the value (it may be a `with` object).
+                    let k = self.name(n);
+                    self.emit(Op::ResolveRef(k));
+                    self.expr_named(value, Some(n))?;
+                    self.emit(Op::SetNameRef { name: k, strict });
+                    return Ok(());
+                }
                 self.expr_named(value, Some(n))?;
                 self.set_var(n);
             }
@@ -2821,7 +2907,6 @@ impl Compiler {
                         }
                         MemberProp::Computed(k) => {
                             self.expr(k)?;
-                            self.emit(Op::ToPropertyKey);
                             self.expr(value)?;
                             self.emit(Op::SetElem { strict });
                         }
@@ -2861,6 +2946,14 @@ impl Compiler {
                 self.expr(value)?;
                 self.emit(Op::Dup);
                 self.destructure(p, false, false)?;
+            }
+            (Some(op), Pattern::Ident(n)) if !matches!(op, BinOp::And | BinOp::Or | BinOp::Nullish) && self.resolve(n).is_none() && self.in_with() => {
+                let k = self.name(n);
+                self.emit(Op::ResolveRef(k));
+                self.emit(Op::GetNameRef(k));
+                self.expr(value)?;
+                self.emit(Op::Bin(op));
+                self.emit(Op::SetNameRef { name: k, strict });
             }
             (Some(op), Pattern::Ident(n)) => {
                 self.get_var(n);
@@ -2920,7 +3013,6 @@ impl Compiler {
                     }
                     MemberProp::Computed(kx) => {
                         self.expr(kx)?;
-                        self.emit(Op::ToPropertyKey);
                         self.emit(Op::GetElemKeep);
                         if logical {
                             let j = match op {

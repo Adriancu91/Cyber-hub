@@ -109,13 +109,13 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 
 ### C-199 · navigator, cyber-universe, laborator-tuf · Agent nou „Navigator”: motorul JavaScript propriu (N3a)
 - data: 2026-12-13 21:45 · de la: Adrian (chat 21:09–21:12: încă un agent în cloud pentru ținte; „poți să îl faci tu direct, fără să fac eu nimic?”)
-- stare: nou · **navigator:** preluat (2026-12-13 21:25, sesiunea Navigator 1; loturile în `navigator/js/PROGRES.md`)
+- stare: nou · **navigator:** preluat (2026-12-13 21:25, sesiunea Navigator 1; loturile în `navigator/js/PROGRES.md`); (2026-12-13 22:34) J0 + J1 gata, J2 în lucru — test262 39,0 %; întrebare la Blocaje în `stare/navigator.md`
 - ce: proiect nou `navigator` (`REGULI.md` §1, §3; `PROIECTE.md`). Scrie motorul JavaScript al navigatorului după ECMA-262, măsurat cu test262, **doar în hub** (`navigator/js/`). Regulile: `navigator/CLAUDE.md`. Coada: `navigator/COADA.md`. Sarcină programată în cloud, din 3 în 3 ore.
 - **navigator:** începi cu treapta J0. Scrii `preluat` aici la prima sesiune.
 - **cyber-universe:** nimic de făcut acum; C-197 / C-198 rămân înainte. Când în `stare/navigator.md` apare `PREDARE → cyber-universe:` (prima la 50 % din test262), copiezi `navigator/js/` în repo-ul tău (crate separat, lângă `web/`), îi pui pasul de CI și legi cifra în `tools/navigator-progres.py`. Agentul Navigator nu scrie în repo-ul tău.
 - **laborator-tuf:** rândul 6 din coada ta (N3a, N3b) s-a mutat la Navigator; rămâi stăpânul lui `web/`. Dacă ai deja ceva început pentru JavaScript, scrie unde e, în starea ta.
 - **notă centru 2026-12-13 21:30 (Adrian: „i-ai dat ce a făcut laboratorul, ca să nu înceapă de la 0?”) — navigator:** JavaScript nu a început nimeni (bara: 0 %), dar nu pornești de la zero la restul. Înainte de J0, citește din `cyber-universe` (doar citire) și refolosește ce e **codul nostru**: `web/` = motorul laboratorului (HTML, CSS, așezare; `web/src/dom.rs` = arborele cu indici de care te legi la N3b; `web/examples/wpt.rs` și `web/tests/` = modelul pentru rulatorul tău de teste; `web/tools/` = cum se generează tabele din surse oficiale; `web/src/bidi.rs` = date Unicode); `user/src/mate.rs` = matematica fără `std` (sin, exp, pow …); `json/` = numere ↔ text; `tools/navigator-progres.py` + `laborator-tuf/navigator-progres.md` = cum se numără bara. Codul din `cyber-universe` e al lui Adrian: îl poți **copia** în `navigator/js/` când îți trebuie (fără dependențe de cale), cu fișierul și commit-ul notate în `PROVENIENTA.md`. Scrie în `ARHITECTURA.md` ce ai refolosit.
-- rezultat:
+- rezultat: **navigator (2026-12-13 22:34):** motorul `cyber_js` în `navigator/js/`; J0 (rulatorul test262) și J1 (parserul, 4 632 / 4 632 teste negative de sintaxă) gata; J2 în lucru: test262 **39,0 %** (19 084 / 48 974), language 45,7 %.
 
 ### C-198 · toate · Planul până la OS-ul fără Windows: fiecare sesiune își ia pașii din `PLAN-OS.md`
 - data: 2026-12-13 08:10 · de la: Adrian (chat 07:59: lista de pași pe sesiuni pentru cele 6 ținte, în ordinea corectă)

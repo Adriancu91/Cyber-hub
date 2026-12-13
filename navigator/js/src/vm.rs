@@ -2058,9 +2058,13 @@ impl Vm {
                 self.push(v);
             }
             Op::GetElemKeep => {
-                let kv = self.peek(0);
-                let o = self.peek(1);
+                let kv = self.pop();
+                let o = self.peek(0);
+                if o.is_nullish() {
+                    return self.type_error("Cannot read properties of undefined or null");
+                }
                 let k = self.to_property_key(&kv)?;
+                self.push(k.to_value());
                 let v = self.get_v(&o, &k)?;
                 self.push(v);
             }
@@ -2704,6 +2708,59 @@ impl Vm {
                 }
                 self.push(v);
             }
+            Op::ResolveRef(n) => {
+                let name = self.kname(n);
+                let k = PropKey::Str(name.clone());
+                let mut cur = Some(self.cur_env());
+                let mut found = Value::Undefined;
+                while let Some(e) = cur {
+                    let Some(en) = self.env(e) else { break };
+                    let parent = en.parent;
+                    if let Some(w) = en.with_obj {
+                        if self.has_property(w, &k)? && !self.unscopable(w, &k)? {
+                            found = Value::Obj(w);
+                            break;
+                        }
+                    } else if en.scope.as_ref().is_some_and(|sc| sc.names.iter().any(|(x, kk, _)| *x == name && *kk != crate::compiler::BKind::Hidden)) || en.extra.iter().any(|(x, _)| *x == name) {
+                        break;
+                    }
+                    cur = parent;
+                }
+                self.push(found);
+            }
+            Op::GetNameRef(n) => {
+                let r = self.peek(0);
+                let name = self.kname(n);
+                let v = match r {
+                    Value::Obj(o) => self.get(o, &PropKey::Str(name))?,
+                    _ => {
+                        let env = self.cur_env();
+                        match self.lookup_name(env, &name)? {
+                            Some(v) => v,
+                            None => return self.throw("ReferenceError", &alloc::format!("{} is not defined", name.to_rust())),
+                        }
+                    }
+                };
+                self.push(v);
+            }
+            Op::SetNameRef { name, strict } => {
+                let v = self.pop();
+                let r = self.pop();
+                let name = self.kname(name);
+                match r {
+                    Value::Obj(o) => {
+                        let ok = self.set(o, PropKey::Str(name), v.clone(), Value::Obj(o))?;
+                        if !ok && strict {
+                            return self.type_error("Cannot assign to read only property");
+                        }
+                    }
+                    _ => {
+                        let env = self.cur_env();
+                        self.assign_name(env, &name, v.clone(), strict)?;
+                    }
+                }
+                self.push(v);
+            }
             Op::Debugger | Op::Nop => {}
             other => {
                 let what = match other {
@@ -2737,8 +2794,9 @@ impl Vm {
             Err(e) => return self.throw("SyntaxError", &e.msg),
         };
         let global = flags & 2 != 0 && !prog.strict;
-        let code = match crate::compiler::Compiler::new().compile_eval(&prog, global) {
+        let code = match crate::compiler::Compiler::new().compile_eval(&prog, global, flags & 64 != 0) {
             Ok(c) => c,
+            Err(e) if e.0.starts_with('!') => return self.throw("SyntaxError", &e.0[1..]),
             Err(e) => return self.fatal(JsError::Unsupported(e.0)),
         };
         let info = code.scopes.first().cloned();
@@ -2761,7 +2819,7 @@ impl Vm {
             Err(e) => return self.throw("SyntaxError", &e.msg),
         };
         let global = !prog.strict;
-        let code = match crate::compiler::Compiler::new().compile_eval(&prog, global) {
+        let code = match crate::compiler::Compiler::new().compile_eval(&prog, global, false) {
             Ok(c) => c,
             Err(e) => return self.fatal(JsError::Unsupported(e.0)),
         };
