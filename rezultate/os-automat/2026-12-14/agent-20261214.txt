@@ -9,3 +9,34 @@
 
 **Abateri:** nu apar erori sau avertismente. Reteaua e conectata la 100 Mb/s. Nu e nicio lucrare in coada.
 
+2026-12-14 00:17 tura 156
+**Ce ruleaza:** lista automata e la ultimul pas, **3 din 3**: testul pe placa video cu date reale, planificat pentru **400.000 de pasi**, cu salvare la fiecare 20.000. Randurile noi nu arata inca la ce pas a ajuns, ce viteza are sau ce pierderi are.
+
+**Placa video:** **52 °C**, fara incetinire din cauza caldurii. Merge la viteza maxima, cu nucleul la 1785 MHz si memoria la 9501 MHz. Incarcarea e de 76 la nucleu si 54 la memorie (valori brute). Consuma **~115 W** din limita de 290 W.
+
+**Calculator:** pornit de ~5 h 26 min. Memoria e aproape toata libera: ~123 GB liberi, ~4,9 GB folositi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Toate cele 7 tipuri de citiri de pe placa au reusit.
+
+2026-12-14 00:27 tura 161
+**Ruleaza acum:** lista automata e la ultimul test, **3 din 3** (`test-placa`, pe date reale): **400.000 de pasi** planificati, lot de 6, punct de salvare la fiecare 20.000 de pasi. Raportul se scrie in `/usb/auto/raport-20261213-1838.txt`. Calculatorul e pornit de aproximativ **5 ore si 37 de minute**.
+
+**Placa video:**
+- temperatura **51°C**, fara incetinire
+- ceas nucleu **1785 MHz**, ceas memorie **9501 MHz**
+- incarcare: nucleu 46, memorie 35 (valori brute)
+- consum **117 W** din limita de **290 W**
+
+**Memoria:** **4,9 GiB** folosite, **123 GiB** libere. Heap-ul (memoria interna a sistemului) e la **1 din 4,6 GiB**. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare sau avertisment. In randurile noi nu apar inca pasi facuti, viteza sau pierderi, deci progresul testului nu se vede de aici.
+
+2026-12-14 00:38 tura 166
+**Ce ruleaza:** lista automata e la ultimul pas (3/3), testul placii cu date reale: 400.000 de pasi in total, lot 6, salvare la fiecare 20.000. Randurile noi nu arata cati pasi s-au facut, ce viteza are sau ce pierderi are.
+
+**Placa video:** 50,7 °C, consuma cam 123 W din limita de 290 W, ceasuri 1785 MHz (nucleu) si 9501 MHz (memorie), la putere maxima (P0) si fara incetinire. Incarcarea nucleului si a memoriei apare insa 0, desi testul ruleaza.
+
+**Memorie:** folosita aproximativ 4,9 GiB, libera aproximativ 123 GiB.
+
+**Abateri:** nicio eroare sau avertisment. Calculatorul e pornit de aproximativ 5 h 47 min, iar reteaua merge la 100 Mb/s.
+
