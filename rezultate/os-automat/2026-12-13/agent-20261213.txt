@@ -320,3 +320,32 @@
 
 **Abateri:** nicio eroare si niciun avertisment. Exista o singura nota: comanda trimisa placii video nu poate fi verificata dupa scriere, lucru marcat ca normal in jurnal.
 
+2026-12-13 21:34 tura 81
+**Ce ruleaza:** lista automata, ultimul pas (3 din 3): testul placii video pe date reale, 400.000 de pasi in total. Calculatorul e pornit de aproximativ 2 ore si 49 de minute.
+
+**Pasi, viteza, pierderi:** randurile noi nu contin aceste cifre, deci nu stim inca cat a avansat testul.
+
+**Placa video:** 56 °C, la putere maxima de lucru (P0). Nucleul e ocupat 50% la 1950 MHz, memoria 36% la 9501 MHz. Consuma 171 W din limita de 290 W.
+
+**Memoria calculatorului:** ocupati aproximativ 4,6 GiB, liberi aproximativ 123 GiB. Reteaua e conectata (100 Mb/s).
+
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza un motiv de incetinire (codul 0x4), dar nu este de la temperatura.
+
+2026-12-13 21:44 tura 86
+**Ce ruleaza:** lista automata e la ultimul pas din 3, adica testul pe placa video cu date reale. Are 400.000 de pasi, lot 6 si un punct de salvare la fiecare 20.000 de pasi. Raportul se scrie in `/usb/auto/raport-20261213-1838.txt`.
+
+**Cifre:** jurnalul nou nu arata inca pasul curent, viteza, pierderile sau temperatura. Contine doar scrieri repetate catre placa video, la cateva sutimi de secunda distanta.
+
+**Memorie:** libera aproximativ 123 GB, folosita aproximativ 4,6 GB. Zona de lucru interna e plina in proportie de 70%.
+
+**Altele:** calculatorul merge de aproximativ 3 ore. Reteaua e conectata la 100 Mb/s. Nu exista lucrari in asteptare.
+
+**Abateri:** nu apare nicio eroare sau avertisment, toate randurile sunt informative. Testul nu s-a terminat inca.
+
+2026-12-13 21:55 tura 91
+**Ruleaza:** testul automat, pasul 3 din 3 (test-placa pe date reale, 400.000 de pasi, salvare la fiecare 20.000). Calculatorul e pornit de aproximativ 3 ore si 10 minute.
+**Progres:** jurnalul nu arata inca numarul de pasi facuti, viteza sau pierderile.
+**Placa video:** 55,5 °C, nucleul la 1965 MHz, memoria la 9501 MHz, consum de 159-163 W din limita de 290 W. Placa e incetinita, dar nu din cauza temperaturii.
+**Memorie:** 4,6 GiB folositi, aproximativ 123 GiB liberi. Reteaua e conectata la 100 Mb/s.
+**Abateri:** nu apar erori sau avertismente. Ciudat este ca incarcarea placii apare 0, desi placa consuma aproximativ 160 W.
+
