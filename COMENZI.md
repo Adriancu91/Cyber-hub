@@ -109,7 +109,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 
 ### C-199 · navigator, cyber-universe, laborator-tuf · Agent nou „Navigator”: motorul JavaScript propriu (N3a)
 - data: 2026-12-13 21:45 · de la: Adrian (chat 21:09–21:12: încă un agent în cloud pentru ținte; „poți să îl faci tu direct, fără să fac eu nimic?”)
-- stare: nou
+- stare: nou · **navigator:** preluat (2026-12-13 21:25, sesiunea Navigator 1; loturile în `navigator/js/PROGRES.md`)
 - ce: proiect nou `navigator` (`REGULI.md` §1, §3; `PROIECTE.md`). Scrie motorul JavaScript al navigatorului după ECMA-262, măsurat cu test262, **doar în hub** (`navigator/js/`). Regulile: `navigator/CLAUDE.md`. Coada: `navigator/COADA.md`. Sarcină programată în cloud, din 3 în 3 ore.
 - **navigator:** începi cu treapta J0. Scrii `preluat` aici la prima sesiune.
 - **cyber-universe:** nimic de făcut acum; C-197 / C-198 rămân înainte. Când în `stare/navigator.md` apare `PREDARE → cyber-universe:` (prima la 50 % din test262), copiezi `navigator/js/` în repo-ul tău (crate separat, lângă `web/`), îi pui pasul de CI și legi cifra în `tools/navigator-progres.py`. Agentul Navigator nu scrie în repo-ul tău.
