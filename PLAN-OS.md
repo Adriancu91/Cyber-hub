@@ -21,7 +21,7 @@ Regulile rămân cele din `REGULI.md` (un singur lucru nou pe probă, „da” s
 4. **Etapa 4 — Spațiul de lucru pentru cod** (Ț4).
 5. **Etapa 5 — Lucrurile de zi cu zi** (Ț6, prima parte).
 6. **Etapa 6 — Fără Windows** (Ț6, finalul).
-7. **Linia N — Navigatorul complet** (Ț3) merge **în paralel, de acum**, la laborator: e cel mai lung drum și nu blochează etapele 1–4.
+7. **Linia N — Navigatorul complet** (Ț3) merge **în paralel, de acum**, la laborator și la agentul Navigator (C-199): e cel mai lung drum și nu blochează etapele 1–4.
 
 ## Unde suntem azi (13 dec)
 - **Există și merg:** antrenarea lungă în OS (400 000 de pași, o noapte), punctele de control, paznicul pe nucleu, regula de căldură, agentul de veghe care scrie în hub; ecranul la distanță (vedere + control, doar în aceeași rețea, cu un client Python); actualizarea de pe GitHub cu revenire automată (de pe stick); desktopul cu zeci de unelte; Git local; aplicația Claude cu unelte; navigatorul fără JavaScript (bara 32 %).
@@ -87,7 +87,7 @@ Se sprijină pe planul existent `docs/plans/P6-349.md` (C-179), deblocat de prob
 Limită spusă cinstit: construirea și testele rulează pe GitHub și pe TUF (Linux), nu pe Windows. Construirea **în** OS (compilatorul și testele în OS) e decizia D3, mult mai târziu.
 
 ## Linia N — Navigatorul complet (în paralel, de acum; luni)
-Laboratorul scrie, sesiunea OS unește. Bara măsurată: 32 % (`laborator-tuf/navigator-progres.md`).
+Laboratorul și agentul Navigator scriu, sesiunea OS unește. Bara măsurată: 32 % (`laborator-tuf/navigator-progres.md`). **N3a și N3b sunt ale agentului Navigator** (C-199, 13 dec; treptele lui: `navigator/COADA.md`); restul liniei e al laboratorului.
 | Nr. | Pasul | Gata când |
 |---|---|---|
 | N3a | motorul JavaScript propriu | testele standardului (test262) |
@@ -123,7 +123,8 @@ Laboratorul scrie, sesiunea OS unește. Bara măsurată: 32 % (`laborator-tuf/na
 - **Cyber Universe OS:** 1.4 → 1.5 → 1.9 → 2.2 → 2.3 → 2.4 → 2.5 → 2.7 → 3.1 → 3.2 → 3.3 → 3.5 → 3.6 → 3.7 → 4.1 → 4.4 → 4.5 → 4.6 → 5.4 (partea de sistem) → 5.7. Mereu: unirea ramurilor laboratorului, un Release la cerere pentru probe.
 - **Cyber-GPU:** 1.4 (memoria pentru lot) → 1.9 (partea lui) → 2.4 (ecranul cât antrenează) → 3.8 (verdictul fiecărei nopți, E10) → după 3.10: vitezele (F7 și restul).
 - **Kronos:** 1.3 → 1.8 → 1.9 (rețeta „pe bucăți” descrisă pentru OS, pragurile) → 3.7 (executantul fără Windows) → după 3.10: rețete noi, Kronos mai mare. Până la 3.10 ține rezerva C-196 în ferestrele libere.
-- **Laboratorul TUF:** mereu bancul și candidații (1.1 acum) → 2.2 → 2.6 → 4.3 → 4.2 → **N3a → N3b** → 5.1 → 5.2 → 5.3 → 5.4 (partea lui) → N-rețea → N4 → 5.6 → N5 → 5.5. Navigatorul se lucrează în loturi mari între celelalte.
+- **Laboratorul TUF:** mereu bancul și candidații (1.1 acum) → 2.2 → 2.6 → 4.3 → 4.2 → 5.1 → 5.2 → 5.3 → 5.4 (partea lui) → N-rețea → N4 → 5.6 → N5 → 5.5. Navigatorul se lucrează în loturi mari între celelalte.
+- **Navigator (agent nou, C-199):** N3a (treptele J0 → J5 din `navigator/COADA.md`, predări la 50 / 75 / 90 % din test262) → N3b, la nota centrului.
 - **Suita office:** oprită (5.8).
 - **Centrul:** probele (1.2, 1.6, 1.7, 2.8, 3.4, 3.10), deciziile lui Adrian trecute în hub, 3.9, 6.1, starea acestui plan.
 

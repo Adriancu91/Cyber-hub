@@ -22,6 +22,11 @@ Istoria până la 8 dec 2026: `arhiva/2026-12-08/PROIECTE.md`. Regulile: `REGULI
 - **Unde e lucrul:** în hub, dosarul `laborator-tuf/`; în `cyber-universe`, pe ramuri `wip/tuf-*` (în `main` unește doar sesiunea OS).
 - **Cum se lucrează:** sesiune locală pe TUF, fără sarcină în cloud. Coada: `laborator-tuf/COADA-UNELTE.md`.
 
+## Navigator (`navigator`)
+- **Ce e:** agentul care scrie motorul JavaScript propriu al navigatorului (treapta N3a), după standardul ECMA-262, măsurat cu test262. Pornit pe 13 dec 2026 (C-199).
+- **Unde e lucrul:** în hub, dosarul `navigator/` (codul în `navigator/js/`, crate-ul `cyber_js`). Nu scrie în niciun repo; sesiunea OS îi copiază codul la predare.
+- **Cum se lucrează:** sarcină programată în cloud, fără placă. Regulile: `navigator/CLAUDE.md`. Coada: `navigator/COADA.md`.
+
 ## Suita office (`suita-office`) — în afara hub-ului
 - **Ce e:** suita proprie de aplicații office (Cyber Office Studio). Lucrează pe ThinkPad; Adrian o conduce direct, din chatul ei.
 - **În hub:** nu primește comenzi și nu se dirijează de aici. Adormită în hub din 6 nov 2026 (ultima veste în `stare/suita-office.md`).
@@ -35,6 +40,7 @@ Chatul în care Adrian vorbește despre toate proiectele. Scrie comenzile, deciz
 | cyber-gpu | cyber-universe | driverul intră în OS; fiecare lucru gata vine ca `PREDARE` | `stare/cyber-gpu.md` |
 | kronos | cyber-universe + cyber-gpu | antrenările Kronos în OS, cu examenul Kronos ca poartă (K1) | C-183 |
 | laborator-tuf | cyber-universe | ramurile `wip/tuf-*`; candidații de probă | `laborator-tuf/teste-os.md`, C-193 |
+| navigator | cyber-universe + laborator-tuf | motorul JavaScript intră în navigator; predări la 50 / 75 / 90 % din test262 | `stare/navigator.md`, C-199 |
 | suita-office | cyber-universe | din COS și K.G.B. intră în OS doar ce e curat; nimic din Suran | `laborator-tuf/OFFICE-IN-OS.md` |
 
 **Ținta comună:** de 5 ori mai repede decât Windows + PyTorch până la aceeași calitate (măsura P = viteza × rețeta × datele): `idei/2026-11-30-centru-tinta-x5.md`.

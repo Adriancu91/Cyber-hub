@@ -11,6 +11,7 @@ Acest repo e centrul comun al proiectelor lui Adrian. Adrian e român și nu pro
 | `cyber-universe` | Cyber Universe OS | cloud |
 | `cyber-gpu` | driverul propriu al plăcii video | cloud, fără placa reală |
 | `laborator-tuf` | laboratorul de pe laptopul TUF: bancul de teste, navigatorul, uneltele | laptopul TUF (Ubuntu) |
+| `navigator` | agentul Navigator: motorul JavaScript propriu al navigatorului (C-199) | cloud, fără placă; codul în hub, `navigator/js/` |
 | `suita-office` | suita office — **în afara hub-ului** (se conduce din chatul ei) | ThinkPad |
 
 **Centrul de comandă** = chatul în care Adrian vorbește despre toate proiectele. Coordonatorul automat nu mai există.
@@ -41,13 +42,15 @@ O regulă stă scrisă într-un singur loc. Când o decizie o schimbă, centrul 
 | `stare/<ID>.md`, `jurnal/<ID>.md`, `in-lucru/<ID>.md`, `integrare/<ID>/` | starea (rescrisă), jurnalul (doar adăugat), semnul, ce dă proiectul celorlalți | agentul proiectului `<ID>` | stare 40 de rânduri |
 | `integrare/cyber-universe/os-comenzi.md`, `live/os-agent-comenzi.md` | comenzile semnate către OS-ul de pe placă | centrul | — |
 | `laborator-tuf/COADA-UNELTE.md` | coada laboratorului | centrul | 100 de rânduri |
+| `navigator/CLAUDE.md`, `navigator/COADA.md` | regulile și coada agentului Navigator | centrul | — |
+| `navigator/` (restul) | codul motorului JavaScript (`navigator/js/`) și progresul lui | agentul `navigator` | — |
 | `laborator-tuf/` (restul) | lucrul laboratorului | laboratorul; `teste-os.md` îl scrie doar scriptul bancului | — |
 | `live/kronos.json` (ramura `kronos/live`) | starea vie a antrenării | executantul Kronos | — |
 | `idei/` | un fișier nou pe idee | oricine propune; doar Adrian aprobă | — |
 | `arhiva/`, `rezumate/`, `prezentari/`, `studiu/`, `sedinta/` | istorie | nu se mai scrie; nu se citește la pornire | — |
 
 În repo-uri scrie doar agentul proiectului. Două excepții, amândouă în `cyber-universe`: laboratorul scrie pe ramuri `wip/tuf-*` (în `main` unește doar sesiunea OS) și bancul de teste publică prerelease-uri `cand-NNNx` (niciodată `os-NNN`).
-Fiecare proiect are **o singură coadă**, în repo-ul lui: OS `docs/TASKS.md` (secțiunea „Coada”), Cyber-GPU `docs/COADA.md`, Kronos `plan/coada.md`; laboratorul `laborator-tuf/COADA-UNELTE.md`.
+Fiecare proiect are **o singură coadă**, în repo-ul lui: OS `docs/TASKS.md` (secțiunea „Coada”), Cyber-GPU `docs/COADA.md`, Kronos `plan/coada.md`; laboratorul `laborator-tuf/COADA-UNELTE.md`; Navigator `navigator/COADA.md` (el nu are repo: scrie doar în hub, iar sesiunea OS îi copiază codul la predare).
 
 ## 4. Pornirea sesiunii
 1. `git pull` în hub (`https://github.com/Adriancu91/Cyber-hub`, cu C mare). Ora României: `TZ=Europe/Bucharest date`.
