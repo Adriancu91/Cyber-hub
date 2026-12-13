@@ -380,3 +380,26 @@
 
 **Abateri:** nu sunt erori si nici avertismente. Reteaua e conectata la 100 Mb/s.
 
+2026-12-13 22:39 tura 111
+**Ce ruleaza:** lista automata e la ultimul test din 3, `test-placa`, cu date reale: 400.000 de pasi, lot 6, salvare la fiecare 20.000 de pasi. Calculatorul e pornit de aproximativ 3 h 52 min.
+**Placa video:** 53 °C, nucleu la 1785 MHz, memorie la 9501 MHz, stare de performanta maxima (P0). Incarcarea e mica: nucleul la 28%, memoria la 22%. Consumul e de circa 127-129 W, din limita de 290 W, si nu incetineste din cauza caldurii.
+**Memorie:** libera aproximativ 123 GiB, folosita circa 4,6 GiB.
+**Lipsuri:** jurnalul nu arata inca pasul la care a ajuns testul, viteza sau pierderile. De aceea nu se vede cat a avansat.
+**Abateri:** nu apare nicio eroare sau avertisment. Reteaua merge (100 Mb/s), iar in `/usb/lucrari` nu e nicio lucrare.
+
+2026-12-13 22:50 tura 116
+**Ce ruleaza:** lista automata e la ultimul pas (3 din 3), un test pe placa video cu date reale: 400.000 de pasi in total, loturi de 6, cu salvare la fiecare 20.000 de pasi. Testul e inca in lucru.
+
+**Cifre:** calculatorul e pornit de aproximativ 4 ore. Memoria are liber circa 123 GB, iar folosit circa 4,6 GB. Jurnalul nu arata inca pasul curent, viteza, pierderile sau temperatura.
+
+**Jurnal:** apar doar mesaje obisnuite de la placa video, aceeasi secventa repetata la cateva sutimi de secunda. Nu apare nicio eroare si niciun avertisment.
+
+**Altele:** reteaua e conectata la 100 Mb/s. In dosarul de lucrari nu e nicio lucrare.
+
+2026-12-13 23:01 tura 121
+**Ce ruleaza:** lista automata e la ultimul pas (3 din 3), testul placii video pe date reale: 400.000 de pasi, cu punct de control la fiecare 20.000. Calculatorul e pornit de aproximativ 4 ore si 13 minute.
+**Pasi, viteza, pierderi:** randurile noi din jurnal nu arata inca pasi facuti, viteza sau pierderi, deci testul nu s-a terminat.
+**Placa video:** 53,7 °C, la putere maxima de lucru (P0). Nucleul merge la 1785 MHz, memoria la 9501 MHz. Consuma aproximativ 128 W din limita de 290 W, iar incarcarea bruta este 59 la nucleu si 39 la memorie. Nu incetineste din cauza caldurii sau din alt motiv.
+**Memoria calculatorului:** sunt folositi aproximativ 4,6 GiB si sunt liberi aproximativ 123 GiB. Reteaua e conectata la 100 Mb/s.
+**Abateri:** nu apar erori sau avertismente. Nu exista lucrari in /usb/lucrari.
+
