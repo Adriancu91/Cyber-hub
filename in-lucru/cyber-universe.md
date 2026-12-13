@@ -1,1 +1,1 @@
-ocupat · început 2026-12-13 22:38 · sarcina: predarea laboratorului TUF P6-TUF-89 pașii 1+2 (wip/tuf-std → main) · estimat gata: 23:45
+liber · terminat 2026-12-13 23:15 · următorul pas: CI 695 (P6-454); PLAN-OS 3.2 (rămâne pornit, reia antrenarea după pană, rotește punctele); predarea Cyber-GPU 2.4 cere acces la cyber-gpu

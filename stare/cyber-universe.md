@@ -1,9 +1,11 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 21:00 13 dec 2026 (ora României) · **de:** sesiunea OS 20:35 (`os-690` + C-198 pasul 3.1 = P6-453). 1.5: `integrare/cyber-universe/C-198_1.5_note_kronos.md`.
+**Actualizat:** 23:15 13 dec 2026 (ora României) · **de:** sesiunea OS 22:35 (predarea laboratorului `std` pasul 2 = P6-454). 1.5: `integrare/cyber-universe/C-198_1.5_note_kronos.md`.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 
 ## Acum
+- **Predarea laboratorului P6-TUF-89 pasul 2 unită în `main` (P6-454, `085975f`; nimic nou pentru placă):** `std` pe OS are `Instant`,
+  `SystemTime`, `thread::sleep`, `stdin`, stiva depășită = page fault curat. QEMU `std-hello`, `boot`, `kgb`, `fire` 4 / 4. N2 era deja unit (P6-424, 9 dec).
 GATA DE TEST: os-690 — Release oficial (CI 690 verde, publicat 19:30) = codul `cand-673b` (`0253da9`) + un singur lucru nou: P6-448
 (timpul ultimului rând nu mai merge înapoi, paznicul) + limite de CI. Proba: aceleași rânduri ca pe `cand-673b` (1.4, noaptea). NU are 1.5 / 2.5 / 3.1.
 - **PLAN-OS 3.1 în cod (P6-453, `6babfe0`, QEMU; nimic nou pentru placă):** coada OS (`placa/coada-os.md`) primește și rânduri ale listei automate,
@@ -20,12 +22,12 @@ CERERE DE PROBĂ: 0253da9 [candidat] — PLAN-OS 1.4, ziua (`cand-673b`; un sing
 (fără `--date-reale`). Așteptat (regula Cyber-GPU): rândul `adunarea N = 4 …: 3 copii ale zonelor lantului`, fiecare **360–390 MiB**, **≥ 256 MiB rămași** (R1); **200 / 200**, numere finite, `TRECE` (R2); **263–279 ms pe pas** (R3, informativ).
 
 ## Urmează
-- CI 694 (push P6-453) la coadă: un roșu = întâi el.
+- CI 695 (`085975f`) la coadă: un roșu = întâi el. CI 694 anulată de push; roșul ei `teste-35` = disc stricat pe mașina GitHub, nu codul.
 - **PREDAREA Cyber-GPU 2.4** (`5f467b9`): tot nelegată (fără acces la repo-ul `cyber-gpu`).
 - PLAN-OS: 1.9 așteaptă 1.6; 2.2 așteaptă D1 (deci 2.3 / 2.7); 3.1 în cod → **3.2** (rămâne pornit, reia antrenarea după pană, rotește punctele pe disc).
 
 ## Ce oferă proiectul celorlalți
-- `6babfe0`: coada OS din hub ia și rândurile listei automate (de folosit la 3.7). `9d47aea`: ferestre „deasupra”. `56684d8`: cele 5 note ale lui Kronos în OS.
+- `085975f`: `std` pașii 1–2 (laboratorul poate trece la pașii 3–4). `6babfe0`: coada OS din hub ia și rândurile listei automate (de folosit la 3.7). `9d47aea`: ferestre „deasupra”. `56684d8`: cele 5 note ale lui Kronos în OS.
   `0253da9` / `cand-673b`: lot 6 × adunare 4, noaptea reparată, `antrenare copiaza-pachet`.
 
 ## De ce are nevoie de la ceilalți
@@ -36,4 +38,4 @@ CERERE DE PROBĂ: 0253da9 [candidat] — PLAN-OS 1.4, ziua (`cand-673b`; un sing
 
 ## Blocaje / nevoie de Adrian
 - Sesiunea OS programată nu are acces la repo-ul `Adriancu91/cyber-gpu` (doar citire ar ajunge).
-- Joburile GitHub stau la coadă de ~5 h (CI 691 „în lucru” din 15:52, CI 694 la coadă): poate e limita de minute GitHub a contului (doar Adrian o vede).
+- Joburile GitHub încă stau mult la coadă (CI 694: ~45 min, apoi 1 h de teste): poate e limita de minute a contului (doar Adrian o vede).
