@@ -120,6 +120,29 @@ pub fn parse_program(source: &str, module: bool, max_depth: u32) -> R<Program> {
     Ok(Program { body, strict: p.f.strict, module })
 }
 
+/// Where a direct `eval` runs: what its code may contain (19.2.1.1, PerformEval steps on the context).
+#[derive(Clone, Copy, Debug, Default)]
+pub struct EvalCtx {
+    pub strict: bool,
+    pub new_target: bool,
+    pub super_prop: bool,
+    pub super_call: bool,
+    pub no_arguments: bool,
+}
+
+/// Parses the code of an `eval` call as a Script with the restrictions of its context.
+pub fn parse_eval(source: &str, ctx: EvalCtx, max_depth: u32) -> R<Program> {
+    let mut p = Parser::new(source, false, max_depth)?;
+    p.f.strict = ctx.strict;
+    p.f.new_target = ctx.new_target;
+    p.f.super_prop = ctx.super_prop;
+    p.f.super_call = ctx.super_call;
+    p.f.no_arguments = ctx.no_arguments;
+    p.scopes.push(Scope { is_function: true, ..Scope::default() });
+    let body = p.script_body()?;
+    Ok(Program { body, strict: p.f.strict, module: false })
+}
+
 impl Parser {
     pub(crate) fn new(source: &str, module: bool, max_depth: u32) -> R<Self> {
         let mut lex = Lexer::new(source, module);

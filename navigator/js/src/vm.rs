@@ -23,6 +23,8 @@ pub struct Env {
     pub slots: Vec<Value>,
     pub scope: Option<Rc<ScopeInfo>>,
     pub with_obj: Option<ObjId>,
+    /// Bindings added at run time by sloppy direct eval (`var` / function declarations).
+    pub extra: Vec<(JsStr, Value)>,
     pub mark: bool,
 }
 
@@ -124,6 +126,7 @@ pub struct Intrinsics {
     pub errors: Vec<(String, ObjId, ObjId)>,
     pub array_values: Option<ObjId>,
     pub throw_type_error: Option<ObjId>,
+    pub eval: Option<ObjId>,
 }
 
 pub struct WellKnown {
@@ -265,7 +268,7 @@ impl Vm {
         if self.free_envs.is_empty() && self.envs.len() % 4096 == 0 {
             self.over_memory();
         }
-        let e = Env { parent, slots: vec![Value::Undefined; n as usize], scope, with_obj: None, mark: false };
+        let e = Env { parent, slots: vec![Value::Undefined; n as usize], scope, with_obj: None, extra: Vec::new(), mark: false };
         if let Some(i) = self.free_envs.pop() {
             self.envs[i as usize] = Some(e);
             return EnvId(i);
@@ -1483,6 +1486,9 @@ impl Vm {
                     return Ok(Some(v));
                 }
             }
+            if let Some((_, v)) = self.env(e).and_then(|en| en.extra.iter().find(|(n, _)| n == name)) {
+                return Ok(Some(v.clone()));
+            }
             cur = parent;
         }
         if let Some((v, _)) = self.global_lex.get(name) {
@@ -1533,6 +1539,12 @@ impl Vm {
                             *s = v;
                         }
                     }
+                    return Ok(());
+                }
+            }
+            if let Some(en) = self.env_mut(e) {
+                if let Some(x) = en.extra.iter_mut().find(|(n, _)| n == name) {
+                    x.1 = v;
                     return Ok(());
                 }
             }
@@ -2483,6 +2495,53 @@ impl Vm {
                 }
                 self.push(v);
             }
+            Op::CallEval { argc, flags } => {
+                let n = argc as usize;
+                let args: Vec<Value> = {
+                    let Some(f) = self.frames.last_mut() else { return Ok(()) };
+                    let at = f.stack.len().saturating_sub(n);
+                    f.stack.split_off(at)
+                };
+                let this = self.pop();
+                let callee = self.pop();
+                if callee.as_obj().is_some() && callee.as_obj() == self.intr.eval {
+                    self.direct_eval(args, flags)?;
+                } else {
+                    self.call_value(callee, this, args)?;
+                }
+            }
+            Op::DeclareEvalVar(n) | Op::DeclareEvalFn(n) => {
+                let name = self.kname(n);
+                let is_fn = matches!(op, Op::DeclareEvalFn(_));
+                let value = if is_fn { Some(self.pop()) } else { None };
+                self.declare_eval_binding(name, value)?;
+            }
+            Op::ThisDynamic | Op::NewTargetDynamic | Op::FnDynamic => {
+                let slot = match op {
+                    Op::ThisDynamic => 0,
+                    Op::NewTargetDynamic => 1,
+                    _ => 2,
+                };
+                let mut cur = Some(self.cur_env());
+                let mut found = None;
+                while let Some(e) = cur {
+                    let Some(en) = self.env(e) else { break };
+                    if en.scope.as_ref().is_some_and(|s| s.has_this) {
+                        found = Some(en.slots.get(slot).cloned().unwrap_or(Value::Undefined));
+                        break;
+                    }
+                    cur = en.parent;
+                }
+                let v = match (found, slot) {
+                    (Some(v), _) => v,
+                    (None, 0) => Value::Obj(self.global),
+                    (None, _) => Value::Undefined,
+                };
+                if slot == 0 && matches!(v, Value::Empty) {
+                    return self.throw("ReferenceError", "Must call super constructor in derived class before accessing 'this'");
+                }
+                self.push(v);
+            }
             Op::Debugger | Op::Nop => {}
             other => {
                 let what = match other {
@@ -2490,6 +2549,122 @@ impl Vm {
                     _ => "operation",
                 };
                 return self.fatal(JsError::Unsupported(what.into()));
+            }
+        }
+        Ok(())
+    }
+
+    /// PerformEval for a direct call: compiles the code in the caller's context and pushes its frame.
+    fn direct_eval(&mut self, args: Vec<Value>, flags: u32) -> Res<()> {
+        let x = args.into_iter().next().unwrap_or(Value::Undefined);
+        let Value::Str(src) = x else {
+            self.push(x);
+            return Ok(());
+        };
+        let ctx = crate::parser::EvalCtx {
+            strict: flags & 1 != 0,
+            new_target: flags & 4 != 0,
+            super_prop: flags & 8 != 0,
+            super_call: flags & 16 != 0,
+            no_arguments: flags & 32 != 0,
+        };
+        let text = src.to_rust();
+        let prog = match crate::parser::parse_eval(&text, ctx, self.limits.max_nesting) {
+            Ok(p) => p,
+            Err(e) if e.unsupported => return self.fatal(JsError::Unsupported(e.msg)),
+            Err(e) => return self.throw("SyntaxError", &e.msg),
+        };
+        let global = flags & 2 != 0 && !prog.strict;
+        let code = match crate::compiler::Compiler::new().compile_eval(&prog, global) {
+            Ok(c) => c,
+            Err(e) => return self.fatal(JsError::Unsupported(e.0)),
+        };
+        let info = code.scopes.first().cloned();
+        let n = info.as_ref().map(|i| i.nslots).unwrap_or(0);
+        let cur = self.cur_env();
+        let env = self.alloc_env(Some(cur), n, info);
+        if self.frames.len() as u32 >= self.limits.max_call_depth {
+            return self.throw("RangeError", "Maximum call stack size exceeded");
+        }
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env });
+        Ok(())
+    }
+
+    /// Indirect eval and other global code from a string (the Function constructor): runs to completion.
+    pub fn eval_global(&mut self, text: &str, strict: bool) -> Res<Value> {
+        let ctx = crate::parser::EvalCtx { strict, ..Default::default() };
+        let prog = match crate::parser::parse_eval(text, ctx, self.limits.max_nesting) {
+            Ok(p) => p,
+            Err(e) if e.unsupported => return self.fatal(JsError::Unsupported(e.msg)),
+            Err(e) => return self.throw("SyntaxError", &e.msg),
+        };
+        let global = !prog.strict;
+        let code = match crate::compiler::Compiler::new().compile_eval(&prog, global) {
+            Ok(c) => c,
+            Err(e) => return self.fatal(JsError::Unsupported(e.0)),
+        };
+        let info = code.scopes.first().cloned();
+        let n = info.as_ref().map(|i| i.nslots).unwrap_or(0);
+        let genv = self.global_env;
+        let env = self.alloc_env(Some(genv), n, info);
+        let depth = self.frames.len();
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env });
+        self.native_depth += 1;
+        let r = self.run(depth);
+        self.native_depth -= 1;
+        r
+    }
+
+    /// A `var` or function declared by sloppy direct eval code, in the nearest var scope.
+    fn declare_eval_binding(&mut self, name: JsStr, value: Option<Value>) -> Res<()> {
+        let mut cur = Some(self.cur_env());
+        while let Some(e) = cur {
+            let Some(en) = self.env(e) else { break };
+            let parent = en.parent;
+            if en.scope.as_ref().is_some_and(|s| s.var_scope) {
+                let sc = en.scope.clone();
+                if let Some(sc) = sc {
+                    if let Some((_, _, slot)) = sc.names.iter().find(|(n, k, _)| *n == name && *k != crate::compiler::BKind::Hidden) {
+                        if let Some(v) = value {
+                            if let Some(en) = self.env_mut(e) {
+                                if let Some(s) = en.slots.get_mut(*slot as usize) {
+                                    *s = v;
+                                }
+                            }
+                        }
+                        return Ok(());
+                    }
+                }
+                if let Some(en) = self.env_mut(e) {
+                    match en.extra.iter_mut().find(|(n, _)| *n == name) {
+                        Some(x) => {
+                            if let Some(v) = value {
+                                x.1 = v;
+                            }
+                        }
+                        None => en.extra.push((name, value.unwrap_or(Value::Undefined))),
+                    }
+                }
+                return Ok(());
+            }
+            cur = parent;
+        }
+        // No function scope: the global object.
+        let g = self.global;
+        let k = PropKey::Str(name);
+        match value {
+            Some(v) => {
+                let existing = self.get_own_property(g, &k);
+                let d = match existing {
+                    Some(e) if e.configurable == Some(false) => Desc { value: Some(v), ..Desc::default() },
+                    _ => Desc::data(v, true, true, true),
+                };
+                self.define_or_throw(g, k, d)?;
+            }
+            None => {
+                if self.get_own_property(g, &k).is_none() {
+                    self.define_own_property(g, k, Desc::data(Value::Undefined, true, true, true))?;
+                }
             }
         }
         Ok(())
@@ -2687,7 +2862,7 @@ impl Vm {
             vals.push(Value::Obj(*o));
         }
         let i = &self.intr;
-        for o in [i.object_proto, i.function_proto, i.array_proto, i.string_proto, i.number_proto, i.boolean_proto, i.symbol_proto, i.bigint_proto, i.error_proto, i.iterator_proto, i.array_iter_proto, i.array_values, i.throw_type_error].into_iter().flatten() {
+        for o in [i.object_proto, i.function_proto, i.array_proto, i.string_proto, i.number_proto, i.boolean_proto, i.symbol_proto, i.bigint_proto, i.error_proto, i.iterator_proto, i.array_iter_proto, i.array_values, i.throw_type_error, i.eval].into_iter().flatten() {
             vals.push(Value::Obj(o));
         }
         for (_, a, b) in &i.errors {
@@ -2722,6 +2897,7 @@ impl Vm {
                     vals.push(Value::Obj(w));
                 }
                 vals.extend(env.slots.iter().cloned());
+                vals.extend(env.extra.iter().map(|(_, v)| v.clone()));
                 continue;
             }
             break;

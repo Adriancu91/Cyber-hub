@@ -176,6 +176,17 @@ pub enum Op {
     ToStr,
     /// Throws a ReferenceError with the message constant.
     ThrowRef(u32),
+    /// f this args... -> result; a direct eval when f is %eval%. `flags`: 1 strict, 2 global code,
+    /// 4 new.target allowed, 8 super property, 16 super call, 32 no `arguments`.
+    CallEval { argc: u32, flags: u32 },
+    /// Declares a `var` of sloppy eval code in the nearest var scope (or the global object).
+    DeclareEvalVar(u32),
+    /// Pops a function and binds it as a `var` of sloppy eval code.
+    DeclareEvalFn(u32),
+    /// `this` / `new.target` / the active function, found by walking the environments (eval code).
+    ThisDynamic,
+    NewTargetDynamic,
+    FnDynamic,
     /// obj key fn -> obj key fn, with the function's home object = obj.
     SetHome2,
     Debugger,
@@ -201,6 +212,10 @@ pub struct ScopeInfo {
     /// (name, kind, slot)
     pub names: Vec<(JsStr, BKind, u32)>,
     pub nslots: u32,
+    /// The environment of a non-arrow function: slots 0..3 = this, new.target, the function.
+    pub has_this: bool,
+    /// A var scope (function, arrow or eval code): where sloppy direct eval puts its `var`s.
+    pub var_scope: bool,
 }
 
 pub struct Code {
@@ -279,6 +294,10 @@ struct FnState {
     is_generator: bool,
     is_async: bool,
     pending_labels: Vec<String>,
+    /// Eval code: `this` & co. are found at run time; names it does not declare are dynamic.
+    is_eval: bool,
+    /// The function contains a sloppy direct eval: names it does not declare are looked up at run time.
+    has_eval: bool,
 }
 
 pub struct CompileError(pub String);
@@ -313,6 +332,8 @@ impl FnState {
             is_generator: false,
             is_async: false,
             pending_labels: Vec::new(),
+            is_eval: false,
+            has_eval: false,
         }
     }
 }
@@ -431,6 +452,27 @@ fn top_functions(body: &[Stmt]) -> Vec<Rc<Function>> {
         }
     }
     out
+}
+
+/// Does the function contain a direct `eval(...)` call (not inside nested non-arrow functions)?
+fn contains_direct_eval(f: &Function) -> bool {
+    let mut found = false;
+    let mut check = |x: &Expr| {
+        if let Expr::Call { callee, .. } = x {
+            if matches!(&**callee, Expr::Ident(n) if n == "eval") {
+                found = true;
+            }
+        }
+    };
+    for p in &f.params {
+        if let Some(e) = &p.init {
+            walk_expr(e, &mut check);
+        }
+    }
+    for s in &f.body {
+        walk_stmt(s, &mut check);
+    }
+    found
 }
 
 fn contains_arguments_fn(f: &Function) -> bool {
@@ -757,7 +799,10 @@ impl Compiler {
 
     fn push_scope(&mut self, has_env: bool, is_with: bool) {
         let f = self.f();
-        f.infos.push(ScopeInfo { names: Vec::new(), nslots: 0 });
+        let first = f.scopes.is_empty();
+        let has_this = first && !f.is_arrow && !f.global && !f.is_eval;
+        let var_scope = first && !f.global && !f.is_eval;
+        f.infos.push(ScopeInfo { names: Vec::new(), nslots: 0, has_this, var_scope });
         let info = (f.infos.len() - 1) as u32;
         f.scopes.push(CScope { bindings: Vec::new(), has_env, is_with, info, next_slot: 0 });
     }
@@ -836,6 +881,10 @@ impl Compiler {
                 if sc.has_env {
                     hops += 1;
                 }
+            }
+            // Sloppy direct eval may add vars here at run time; eval code sees its context only by name.
+            if (f.has_eval && !f.strict) || f.is_eval {
+                return None;
             }
         }
         None
@@ -939,6 +988,61 @@ impl Compiler {
         Ok(self.finish_fn())
     }
 
+    /// Compiles eval code (19.2.1.3 EvalDeclarationInstantiation, simplified): `global` = the variable
+    /// environment is the global one; otherwise sloppy vars go to the nearest var scope at run time.
+    pub fn compile_eval(&mut self, prog: &Program, global: bool) -> CR<Rc<Code>> {
+        let strict = prog.strict;
+        let mut st = FnState::new(strict, false, false);
+        st.is_eval = true;
+        self.fns.push(st);
+        self.push_scope(true, false);
+        let mut vars = Vec::new();
+        var_names(&prog.body, &mut vars);
+        let funcs = top_functions(&prog.body);
+        let fnames: Vec<String> = funcs.iter().filter_map(|f| f.name.clone()).collect();
+        if strict {
+            for v in vars.iter().chain(fnames.iter()) {
+                let slot = self.bind(v, BKind::Var);
+                self.emit(Op::Undef);
+                self.emit(Op::InitLocal { hops: 0, slot });
+            }
+            for f in &funcs {
+                let idx = self.function_template(f)?;
+                self.emit(Op::Closure(idx));
+                self.init_var(f.name.as_deref().unwrap_or(""));
+            }
+        } else {
+            for v in &vars {
+                if fnames.contains(v) {
+                    continue;
+                }
+                let n = self.name(v);
+                self.emit(if global { Op::DeclareGlobalVar(n) } else { Op::DeclareEvalVar(n) });
+            }
+            for f in &funcs {
+                let idx = self.function_template(f)?;
+                self.emit(Op::Closure(idx));
+                let n = self.name(f.name.as_deref().unwrap_or(""));
+                self.emit(if global { Op::DeclareGlobalFn(n) } else { Op::DeclareEvalFn(n) });
+            }
+        }
+        for (name, kind, _) in lexical_decls(&prog.body, true) {
+            let slot = self.bind(&name, kind);
+            self.emit(Op::Empty);
+            self.emit(Op::InitLocal { hops: 0, slot });
+        }
+        let result = self.hidden();
+        self.emit(Op::Undef);
+        self.set_hidden(result);
+        for s in &prog.body {
+            self.stmt(s, Some(result))?;
+        }
+        self.get_hidden(result);
+        self.emit(Op::Return);
+        self.pop_scope();
+        Ok(self.finish_fn())
+    }
+
     fn finish_fn(&mut self) -> Rc<Code> {
         let f = self.fns.pop().unwrap_or_else(|| FnState::new(false, false, false));
         let scopes = f.infos.into_iter().map(Rc::new).collect();
@@ -958,6 +1062,7 @@ impl Compiler {
         let mut st = FnState::new(func.strict, is_arrow, false);
         st.is_generator = func.is_generator;
         st.is_async = func.is_async;
+        st.has_eval = contains_direct_eval(func);
         self.fns.push(st);
         let r = self.function_body(func);
         let uses_arguments = self.f().uses_arguments;
@@ -1027,7 +1132,8 @@ impl Compiler {
             }
         }
         // `arguments`
-        let needs_args = !is_arrow && contains_arguments_fn(func) && !pnames.iter().any(|n| n == "arguments");
+        let has_eval = self.f().has_eval;
+        let needs_args = !is_arrow && (contains_arguments_fn(func) || has_eval) && !pnames.iter().any(|n| n == "arguments");
         if needs_args {
             let slot = self.bind("arguments", BKind::Var);
             self.f().arguments_slot = Some(slot);
@@ -2102,10 +2208,14 @@ impl Compiler {
                 self.emit(Op::SuperGet);
             }
             Expr::SuperCall(_) => return unsupported("super()"),
-            Expr::NewTarget => {
-                let hops = self.fn_hops()?;
-                self.emit(Op::NewTarget { hops });
-            }
+            Expr::NewTarget => match self.fn_hops() {
+                Ok(hops) => {
+                    self.emit(Op::NewTarget { hops });
+                }
+                Err(_) => {
+                    self.emit(Op::NewTargetDynamic);
+                }
+            },
             Expr::ImportMeta | Expr::ImportCall(..) | Expr::ImportPhaseCall(..) => return unsupported("modules"),
             Expr::Array(items) => {
                 self.emit(Op::NewArray);
@@ -2166,8 +2276,17 @@ impl Compiler {
             }
             Expr::Call { callee, args, optional } => {
                 if let Expr::Ident(n) = &**callee {
-                    if n == "eval" {
-                        return unsupported("eval");
+                    if n == "eval" && !optional && !args.iter().any(|a| matches!(a, Arg::Spread(_))) {
+                        self.get_var(n);
+                        self.emit(Op::Undef);
+                        for a in args {
+                            if let Arg::Expr(x) = a {
+                                self.expr(x)?;
+                            }
+                        }
+                        let flags = self.eval_flags();
+                        self.emit(Op::CallEval { argc: args.len() as u32, flags });
+                        return Ok(());
                     }
                 }
                 self.callee_with_this(callee)?;
@@ -2354,6 +2473,9 @@ impl Compiler {
             if f.global {
                 return Err(CompileError("global".into()));
             }
+            if f.is_eval {
+                return Err(CompileError("eval".into()));
+            }
             let n = f.scopes.len();
             for (i, sc) in f.scopes.iter().enumerate().rev() {
                 if i == 0 && !f.is_arrow {
@@ -2373,6 +2495,9 @@ impl Compiler {
             Ok(hops) => {
                 self.emit(Op::This { hops });
             }
+            Err(e) if e.0 == "eval" => {
+                self.emit(Op::ThisDynamic);
+            }
             Err(_) => {
                 self.emit(Op::GlobalThis);
             }
@@ -2381,9 +2506,47 @@ impl Compiler {
     }
 
     fn home_fn(&mut self) -> CR<()> {
-        let hops = self.fn_hops().map_err(|_| CompileError("super outside method".into()))?;
-        self.emit(Op::GetLocalRaw { hops, slot: 2 });
+        match self.fn_hops() {
+            Ok(hops) => {
+                self.emit(Op::GetLocalRaw { hops, slot: 2 });
+            }
+            Err(e) if e.0 == "eval" => {
+                self.emit(Op::FnDynamic);
+            }
+            Err(_) => return Err(CompileError("super outside method".into())),
+        }
         Ok(())
+    }
+
+    /// Flags of a direct eval made here (see `Op::CallEval`).
+    fn eval_flags(&mut self) -> u32 {
+        let mut flags = 0;
+        if self.f().strict {
+            flags |= 1;
+        }
+        // The nearest non-arrow function decides new.target / super / arguments.
+        let mut global = true;
+        for f in self.fns.iter().rev() {
+            if f.is_arrow {
+                continue;
+            }
+            if f.is_eval {
+                // Nested eval: inherits nothing statically; allow what the runtime context allows.
+                global = false;
+                flags |= 4 | 8;
+                break;
+            }
+            if !f.global {
+                global = false;
+                flags |= 4;
+                flags |= 8;
+            }
+            break;
+        }
+        if global {
+            flags |= 2;
+        }
+        flags
     }
 
     fn unary(&mut self, op: UnaryOp, x: &Expr) -> CR<()> {

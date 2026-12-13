@@ -72,6 +72,8 @@ pub fn setup(vm: &mut Vm) {
     method(vm, global, "isFinite", 1, global_is_finite);
     method(vm, global, "parseFloat", 1, global_parse_float);
     method(vm, global, "parseInt", 2, global_parse_int);
+    let ev = method(vm, global, "eval", 1, global_eval);
+    vm.intr.eval = Some(ev);
 
     // %ThrowTypeError%
     let tte = vm.make_native("", 0, throw_type_error, false);
@@ -494,6 +496,16 @@ fn global_parse_int(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -
         v = digits.parse::<f64>().unwrap_or(v);
     }
     Ok(Value::Num(if neg { -v } else { v }))
+}
+
+fn global_eval(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    match arg(args, 0) {
+        Value::Str(s) => {
+            let text = s.to_rust();
+            vm.eval_global(&text, false)
+        }
+        other => Ok(other),
+    }
 }
 
 fn throw_type_error(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -945,8 +957,31 @@ fn fn_proto_call(_vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Re
     Ok(Value::Undefined)
 }
 
-fn function_construct(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
-    vm.fatal(crate::JsError::Unsupported("Function constructor (dynamic code)".into()))
+/// CreateDynamicFunction (20.2.1.1.1), for plain functions: the source is assembled and compiled as global code.
+fn function_construct(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let mut params = String::new();
+    let n = args.len();
+    for (i, a) in args.iter().take(n.saturating_sub(1)).enumerate() {
+        if i > 0 {
+            params.push(',');
+        }
+        params.push_str(&vm.to_string(a)?.to_rust());
+    }
+    let body = if n == 0 { String::new() } else { vm.to_string(&args[n - 1])?.to_rust() };
+    // The parameters and the body must each be valid on their own (no `*/)` tricks across them).
+    let check_params = alloc::format!("(function anonymous({params}\n) {{}})");
+    let check_body = alloc::format!("(function anonymous() {{\n{body}\n}})");
+    for c in [&check_params, &check_body] {
+        let ctx = crate::parser::EvalCtx::default();
+        if let Err(e) = crate::parser::parse_eval(c, ctx, vm.limits.max_nesting) {
+            if e.unsupported {
+                return vm.fatal(crate::JsError::Unsupported(e.msg));
+            }
+            return vm.throw("SyntaxError", &e.msg);
+        }
+    }
+    let src = alloc::format!("(function anonymous({params}\n) {{\n{body}\n}})");
+    vm.eval_global(&src, false)
 }
 
 fn fn_call(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
