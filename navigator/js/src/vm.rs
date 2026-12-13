@@ -1478,7 +1478,7 @@ impl Vm {
                 if y.is_nan() || (x.abs() == 1.0 && y.is_infinite()) {
                     f64::NAN
                 } else {
-                    crate::math::pow(x, y)
+                    crate::math::js_pow(x, y)
                 }
             }
             Shl => (to_int32(x).wrapping_shl(to_uint32(y) & 31)) as f64,
@@ -2056,6 +2056,15 @@ impl Vm {
                 let name = self.kname(n);
                 let env = self.cur_env();
                 match self.lookup_name(env, &name)? {
+                    Some(v) => self.push(v),
+                    None => return self.throw("ReferenceError", &alloc::format!("{} is not defined", name.to_rust())),
+                }
+            }
+            Op::GetNameStrict(n) => {
+                let name = self.kname(n);
+                let env = self.cur_env();
+                let b = self.resolve_binding(env, &name)?;
+                match self.get_binding(b, &name, true)? {
                     Some(v) => self.push(v),
                     None => return self.throw("ReferenceError", &alloc::format!("{} is not defined", name.to_rust())),
                 }
@@ -2832,6 +2841,17 @@ impl Vm {
                     self.call_value(callee, this, args)?;
                 }
             }
+            Op::CallEvalSpread { flags } => {
+                let arr = self.pop();
+                let this = self.pop();
+                let callee = self.pop();
+                let args = self.array_to_vec(&arr)?;
+                if callee.as_obj().is_some() && callee.as_obj() == self.intr.eval {
+                    self.direct_eval(args, flags)?;
+                } else {
+                    self.call_value(callee, this, args)?;
+                }
+            }
             Op::DeclareEvalVar(n) | Op::DeclareEvalFn(n) => {
                 let name = self.kname(n);
                 let is_fn = matches!(op, Op::DeclareEvalFn(_));
@@ -2869,6 +2889,14 @@ impl Vm {
                 let env = self.cur_env();
                 let b = self.resolve_binding(env, &name)?;
                 self.push(b.to_value());
+            }
+            Op::RefThis => {
+                let r = self.pop();
+                let t = match Binding::from_value(&r) {
+                    Binding::Obj(o) if o != self.global => Value::Obj(o),
+                    _ => Value::Undefined,
+                };
+                self.push(t);
             }
             Op::GetNameRef { name: n, strict } => {
                 let b = Binding::from_value(&self.peek(0));

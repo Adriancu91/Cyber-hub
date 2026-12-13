@@ -1070,14 +1070,10 @@ fn fn_has_instance(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> 
 // ---------------------------------------------------------------------- Error
 
 fn error_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) -> Res<Value> {
-    // The active function is not known here: use newTarget, or find the error kind from `this` call path.
-    let nt = match nt {
+    // Called as a function: NewTarget is the active function itself.
+    let nt = match nt.or(vm.current_native) {
         Some(n) => n,
-        None => {
-            // Called as a function: behaves like `new` with the function itself; we find it through the
-            // constructor list by matching the native function pointer is not possible, so use Error.
-            return error_plain_call(vm, args);
-        }
+        None => return error_plain_call(vm, args),
     };
     let default = vm.intr.error_proto;
     let proto = vm.proto_from_ctor(nt, default)?;

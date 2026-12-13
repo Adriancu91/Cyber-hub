@@ -247,6 +247,56 @@ pub fn pow(a: f64, b: f64) -> f64 {
     exp(b * ln(a))
 }
 
+/// Number::exponentiate (ECMA-262 6.1.6.1.3): the special cases first, then `pow`.
+pub fn js_pow(base: f64, e: f64) -> f64 {
+    if e.is_nan() {
+        return f64::NAN;
+    }
+    if e == 0.0 {
+        return 1.0;
+    }
+    if base.is_nan() {
+        return f64::NAN;
+    }
+    let odd_int = e.is_finite() && floor(e) == e && (e.abs() < 9007199254740992.0) && (e.abs() as u64) % 2 == 1;
+    if base == f64::INFINITY {
+        return if e > 0.0 { f64::INFINITY } else { 0.0 };
+    }
+    if base == f64::NEG_INFINITY {
+        return if e > 0.0 {
+            if odd_int { f64::NEG_INFINITY } else { f64::INFINITY }
+        } else if odd_int {
+            -0.0
+        } else {
+            0.0
+        };
+    }
+    if base == 0.0 {
+        let neg = base.is_sign_negative();
+        return if e > 0.0 {
+            if neg && odd_int { -0.0 } else { 0.0 }
+        } else if neg && odd_int {
+            f64::NEG_INFINITY
+        } else {
+            f64::INFINITY
+        };
+    }
+    if e.is_infinite() {
+        let a = base.abs();
+        if a == 1.0 {
+            return f64::NAN;
+        }
+        return if (a > 1.0) == (e > 0.0) { f64::INFINITY } else { 0.0 };
+    }
+    if base < 0.0 {
+        if floor(e) != e {
+            return f64::NAN;
+        }
+        let r = pow(-base, e);
+        return if odd_int { -r } else { r };
+    }
+    pow(base, e)
+}
 
 /// The f64 methods `core` does not have without a maths library.
 pub trait FloatExt {

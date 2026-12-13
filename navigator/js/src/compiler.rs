@@ -40,6 +40,8 @@ pub enum Op {
     /// Initializes a binding (pops).
     InitLocal { hops: u32, slot: u32 },
     GetName(u32),
+    /// GetName in strict code (a binding deleted from a `with` object meanwhile is a ReferenceError).
+    GetNameStrict(u32),
     SetName { name: u32, strict: bool },
     TypeofName(u32),
     DeleteName(u32),
@@ -184,6 +186,8 @@ pub enum Op {
     InitialYield,
     /// Resolves a name inside `with`: pushes the object that holds it, or undefined (normal lookup).
     ResolveRef(u32),
+    /// ref -> this value of a call through that reference (the `with` object, else undefined)
+    RefThis,
     /// ref -> ref value
     GetNameRef { name: u32, strict: bool },
     /// ref value -> value
@@ -199,6 +203,8 @@ pub enum Op {
     /// f this args... -> result; a direct eval when f is %eval%. `flags`: 1 strict, 2 global code,
     /// 4 new.target allowed, 8 super property, 16 super call, 32 no `arguments`.
     CallEval { argc: u32, flags: u32 },
+    /// f this argsArray -> result (direct eval with spread arguments)
+    CallEvalSpread { flags: u32 },
     /// Declares a `var` of sloppy eval code in the nearest var scope (or the global object).
     DeclareEvalVar(u32),
     /// Pops a function and binds it as a `var` of sloppy eval code.
@@ -1020,7 +1026,11 @@ impl Compiler {
             }
             None => {
                 let n = self.name(name);
-                self.emit(Op::GetName(n));
+                if self.f().strict {
+                    self.emit(Op::GetNameStrict(n));
+                } else {
+                    self.emit(Op::GetName(n));
+                }
             }
         }
     }
@@ -1461,10 +1471,22 @@ impl Compiler {
             Stmt::Var(kind, decls) => {
                 for d in decls {
                     match &d.init {
-                        Some(init) => {
-                            self.expr_named(init, pattern_name(&d.target))?;
-                            self.bind_pattern(&d.target, *kind != VarKind::Var)?;
-                        }
+                        Some(init) => match &d.target {
+                            Pattern::Ident(n) if *kind == VarKind::Var && self.resolve(n).is_none() => {
+                                // `var x = e` is PutValue on a reference resolved before `e` (it may be a
+                                // `with` object).
+                                let strict = self.f().strict;
+                                let k = self.name(n);
+                                self.emit(Op::ResolveRef(k));
+                                self.expr_named(init, Some(n))?;
+                                self.emit(Op::SetNameRef { name: k, strict });
+                                self.emit(Op::Pop);
+                            }
+                            _ => {
+                                self.expr_named(init, pattern_name(&d.target))?;
+                                self.bind_pattern(&d.target, *kind != VarKind::Var)?;
+                            }
+                        },
                         None => {
                             if *kind != VarKind::Var {
                                 self.emit(Op::Undef);
@@ -2640,6 +2662,15 @@ impl Compiler {
                         self.emit(Op::CallEval { argc: args.len() as u32, flags });
                         return Ok(());
                     }
+                    if n == "eval" && !optional {
+                        // eval(...xs) is still a direct eval.
+                        self.get_var(n);
+                        self.emit(Op::Undef);
+                        self.spread_array(args)?;
+                        let flags = self.eval_flags();
+                        self.emit(Op::CallEvalSpread { flags });
+                        return Ok(());
+                    }
                 }
                 self.callee_with_this(callee)?;
                 let mut nullish_jump = None;
@@ -2775,6 +2806,15 @@ impl Compiler {
                 self.this()?;
             }
             Expr::Paren(inner) if matches!(**inner, Expr::Member { .. }) => self.callee_with_this(inner)?,
+            Expr::Ident(n) if self.resolve(n).is_none() && (self.in_with() || self.fns.iter().any(|f| f.is_eval)) => {
+                // Inside `with`, the object holding the name is the `this` of the call.
+                let strict = self.f().strict;
+                let k = self.name(n);
+                self.emit(Op::ResolveRef(k));
+                self.emit(Op::GetNameRef { name: k, strict });
+                self.emit(Op::Swap);
+                self.emit(Op::RefThis);
+            }
             _ => {
                 self.expr(callee)?;
                 self.emit(Op::Undef);
@@ -2907,7 +2947,7 @@ impl Compiler {
         let strict = self.f().strict;
         match op {
             UnaryOp::TypeOf => {
-                if let Expr::Ident(n) = x {
+                if let Expr::Ident(n) = strip_paren(x) {
                     if self.resolve(n).is_none() {
                         let k = self.name(n);
                         self.emit(Op::TypeofName(k));
@@ -3333,6 +3373,7 @@ fn strip_paren(e: &Expr) -> &Expr {
 
 fn is_anonymous_fn(e: &Expr) -> bool {
     match e {
+        Expr::Paren(i) => is_anonymous_fn(i),
         Expr::Function(f) => f.name.is_none(),
         Expr::Class(c) => c.name.is_none(),
         _ => false,
