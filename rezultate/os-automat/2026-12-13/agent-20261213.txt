@@ -151,3 +151,21 @@
 
 **Abateri:** nu apar erori sau avertismente. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu este termic. Toate citirile placii au reusit.
 
+2026-12-13 02:52 tura 231
+**Acum ruleaza:** lista automata, pasul 2 din 2: `test-placa` cu date reale, lot 6, tinta 400.000 de pasi. Calculatorul e pornit de circa 8 ore.
+
+**Placa video:** incarcata 100%, memoria ei 77%. Temperatura e de circa 66 °C, stabila. Ceasurile sunt la 1920 MHz (nucleu) si 9501 MHz (memorie). Consuma circa 278 W din limita de 290 W.
+
+**Calculatorul:** foloseste circa 6,7 GiB de memorie si mai are libera circa 121 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Pasi, viteza, pierderi:** randurile noi nu arata cati pasi s-au facut, viteza sau pierderile. Raportul e in `/usb/auto/raport-20261212-1833.txt`.
+
+**Abateri:** nu apare nicio eroare sau avertisment. Placa e franata, dar nu din cauza temperaturii (cod 0x4).
+
+2026-12-13 18:40 tura 1
+**Ce ruleaza:** lista automata e la ultimul pas (3 din 3), un test pe placa cu date reale: 400.000 de pasi, lot 6, cu salvare la fiecare 20.000 de pasi. Testul abia a pornit (la secunda 80), deci **nu exista inca pasi, viteza sau pierderi**.
+
+**Calculatorul:** pornit de 81 de secunde, memorie libera aproximativ 130.600 MiB (ocupat doar aproximativ 129 MiB). **Temperatura nu apare** in date. Discurile, stick-ul USB si reteaua functioneaza.
+
+**De urmarit:** placa de retea merge doar la 100 Mb/s. La pornirea ei a aparut mesajul „LAN_INIT_DONE nu a venit”, care e trecut ca informare, nu ca eroare. Nu exista erori sau avertismente. Cititorul de carduri e gol, iar sistemul precizeaza ca asta nu e o eroare.
+
