@@ -1,1 +1,1 @@
-liber · terminat 2026-12-13 12:56 · următorul pas: CI 688 (os-688) → GATA DE TEST; apoi PLAN-OS 3.1 (P6-351, coada din hub); 1.5 după 1.3
+ocupat · început 2026-12-13 14:38 · sarcina: CI 688 (Release la cerere) roșu — teste-10, kronos-gpu-antrenare-513-q8-wqa oprit la 3600 s · estimat gata: 16:00
