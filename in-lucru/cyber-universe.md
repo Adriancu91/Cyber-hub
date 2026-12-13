@@ -1,1 +1,1 @@
-liber · terminat 2026-12-13 05:46 · următorul pas: CI 681 (`61c14bd`, P6-444); proba P6-444 (întâi `antrenare punct-513`, apoi noaptea) la centru
+ocupat · început 2026-12-13 08:38 · sarcina: nota centrului 13 dec 08:25 (OS): rândul care duce pachetul S181 + validările de pe stick pe CYBERDATE; Release la cerere după CI 681 · estimat gata: 10:45
