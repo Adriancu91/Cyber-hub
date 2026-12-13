@@ -8,18 +8,13 @@
   - Am reluat-o la 08:43; sumele `SHA256SUMS` și mărimile celor 14 fișiere sunt cele testate.
   - De azi bancul reîncearcă singur o publicare picată (3 încercări, la un minut).
   - Rămâne ciorna `cand-665b` (Draft, nevăzută public, tăiată de repornirea din 11 dec); n-o șterg.
-- **Bancul pe TUF merge singur:** `cyber-ci-tuf` (bucla #97), `cyber-candidat.timer` (candidații), nota la roșu pe `main`.
-  - Candidați publicați: `cand-656a`, `cand-656b`, `cand-665a`, `cand-668a`, `cand-668b`, `cand-673a`.
+- **Bancul pe TUF merge singur:** `cyber-ci-tuf` (bucla #97), `cyber-candidat.timer` (candidații, ultimul `cand-673a`), nota la roșu pe `main`.
 - **Pasul 2.2 (C-198):** ciorna laboratorului e în `laborator-tuf/plan-2.2-telecomanda.md`.
   - Conține D1-A (releu prin TUF; A1 = Tailscale Funnel, care cere „da”-ul centrului) și D1-B (port în routerul workstation-ului), cu cifre.
   - Recomandarea: A1 acum, B la vizită ca rezervă. Sesiunea OS completează partea ei.
 - **P6-TUF-89 pasul 2 (pasul 4.3 din plan) — gata pe `wip/tuf-std`** (codul `f3430bf`, vârful `0d82b8f` = `main` de azi adus).
-  - Ce merge:
-    - `Instant` (timpul de la pornire, pasul 10 ms);
-    - `SystemTime` (ceasul plăcii, ca UTC);
-    - `thread::sleep`;
-    - `stdin` (o linie de la tastatură);
-    - stiva depășită = page fault curat (golul de 2 MiB al nucleului + sondele de stivă), nucleul merge mai departe.
+  - Ce merge: `Instant` (timpul de la pornire, pasul 10 ms); `SystemTime` (ceasul plăcii, ca UTC); `thread::sleep`; `stdin` (o linie de la tastatură);
+    stiva depășită = page fault curat (golul de 2 MiB al nucleului + sondele de stivă), nucleul merge mai departe.
   - `std-hello` (3 rulări) și `boot` trec în QEMU. Rularea completă pe TUF vine la rând în bucla #97; după ea, PREDAREA aici.
 - Pasul 1 `std` (`8d376c1`) și N2 (`03bf0b4c`) așteaptă unirea de la sesiunea OS. Pasul 2 îl conține pe pasul 1, deci se pot uni împreună.
 
