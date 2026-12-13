@@ -18,6 +18,41 @@ pub struct EnvId(pub u32);
 
 pub type PrivateName = SymId;
 
+/// `CallEval` flag: the call is in tail position.
+pub const TAIL_EVAL: u32 = 1 << 30;
+
+/// Where an identifier resolved (the base of a Reference Record).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Binding {
+    Unresolvable,
+    /// An object environment record: a `with` object or the global object.
+    Obj(ObjId),
+    /// A declarative environment (a scope slot or a binding added by sloppy eval).
+    Decl(EnvId),
+    /// A global `let` / `const` / `class`.
+    GlobalLex,
+}
+
+impl Binding {
+    /// Encodes the binding as an internal stack value (never visible to programs).
+    pub fn to_value(self) -> Value {
+        match self {
+            Binding::Unresolvable => Value::Undefined,
+            Binding::Obj(o) => Value::Obj(o),
+            Binding::Decl(e) => Value::Num(e.0 as f64),
+            Binding::GlobalLex => Value::Bool(true),
+        }
+    }
+    pub fn from_value(v: &Value) -> Binding {
+        match v {
+            Value::Obj(o) => Binding::Obj(*o),
+            Value::Num(n) => Binding::Decl(EnvId(*n as u32)),
+            Value::Bool(true) => Binding::GlobalLex,
+            _ => Binding::Unresolvable,
+        }
+    }
+}
+
 pub struct Env {
     pub parent: Option<EnvId>,
     pub slots: Vec<Value>,
@@ -1606,7 +1641,8 @@ impl Vm {
         e
     }
 
-    fn lookup_name(&mut self, env: EnvId, name: &JsStr) -> Res<Option<Value>> {
+    /// ResolveBinding: walks the environment chain for `name`.
+    pub(crate) fn resolve_binding(&mut self, env: EnvId, name: &JsStr) -> Res<Binding> {
         let mut cur = Some(env);
         while let Some(e) = cur {
             let Some(en) = self.env(e) else { break };
@@ -1614,34 +1650,150 @@ impl Vm {
             if let Some(w) = en.with_obj {
                 let k = PropKey::Str(name.clone());
                 if self.has_property(w, &k)? && !self.unscopable(w, &k)? {
-                    return Ok(Some(self.get(w, &k)?));
+                    return Ok(Binding::Obj(w));
                 }
-            } else if let Some(sc) = &en.scope {
-                if let Some((_, _, slot)) = sc.names.iter().find(|(n, k, _)| n == name && *k != crate::compiler::BKind::Hidden) {
-                    let v = en.slots.get(*slot as usize).cloned().unwrap_or(Value::Undefined);
-                    if matches!(v, Value::Empty) {
-                        return self.throw("ReferenceError", &alloc::format!("Cannot access '{}' before initialization", name.to_rust()));
-                    }
-                    return Ok(Some(v));
+            } else {
+                if en.scope.as_ref().is_some_and(|sc| sc.names.iter().any(|(n, k, _)| n == name && *k != crate::compiler::BKind::Hidden)) {
+                    return Ok(Binding::Decl(e));
                 }
-            }
-            if let Some((_, v)) = self.env(e).and_then(|en| en.extra.iter().find(|(n, _)| n == name)) {
-                return Ok(Some(v.clone()));
+                if en.extra.iter().any(|(n, _)| n == name) {
+                    return Ok(Binding::Decl(e));
+                }
             }
             cur = parent;
         }
-        if let Some((v, _)) = self.global_lex.get(name) {
-            if matches!(v, Value::Empty) {
-                return self.throw("ReferenceError", &alloc::format!("Cannot access '{}' before initialization", name.to_rust()));
-            }
-            return Ok(Some(v.clone()));
+        if self.global_lex.contains_key(name) {
+            return Ok(Binding::GlobalLex);
         }
         let k = PropKey::Str(name.clone());
         let g = self.global;
         if self.has_property(g, &k)? {
-            return Ok(Some(self.get(g, &k)?));
+            return Ok(Binding::Obj(g));
         }
-        Ok(None)
+        Ok(Binding::Unresolvable)
+    }
+
+    /// GetBindingValue; None for an unresolvable reference.
+    pub(crate) fn get_binding(&mut self, b: Binding, name: &JsStr, strict: bool) -> Res<Option<Value>> {
+        match b {
+            Binding::Unresolvable => Ok(None),
+            Binding::Obj(o) => {
+                let k = PropKey::Str(name.clone());
+                if strict && !self.has_property(o, &k)? {
+                    return self.throw("ReferenceError", &alloc::format!("{} is not defined", name.to_rust()));
+                }
+                Ok(Some(self.get(o, &k)?))
+            }
+            Binding::GlobalLex => {
+                let v = self.global_lex.get(name).map(|x| x.0.clone()).unwrap_or(Value::Undefined);
+                if matches!(v, Value::Empty) {
+                    return self.throw("ReferenceError", &alloc::format!("Cannot access '{}' before initialization", name.to_rust()));
+                }
+                Ok(Some(v))
+            }
+            Binding::Decl(e) => {
+                let Some(en) = self.env(e) else { return Ok(Some(Value::Undefined)) };
+                if let Some(sc) = &en.scope {
+                    if let Some((_, _, slot)) = sc.names.iter().find(|(n, k, _)| n == name && *k != crate::compiler::BKind::Hidden) {
+                        let v = en.slots.get(*slot as usize).cloned().unwrap_or(Value::Undefined);
+                        if matches!(v, Value::Empty) {
+                            return self.throw("ReferenceError", &alloc::format!("Cannot access '{}' before initialization", name.to_rust()));
+                        }
+                        return Ok(Some(v));
+                    }
+                }
+                Ok(Some(en.extra.iter().find(|(n, _)| n == name).map(|x| x.1.clone()).unwrap_or(Value::Undefined)))
+            }
+        }
+    }
+
+    /// SetMutableBinding / PutValue on a resolved binding.
+    pub(crate) fn put_binding(&mut self, b: Binding, name: &JsStr, v: Value, strict: bool) -> Res<()> {
+        match b {
+            Binding::Unresolvable => {
+                if strict {
+                    return self.throw("ReferenceError", &alloc::format!("{} is not defined", name.to_rust()));
+                }
+                let g = self.global;
+                self.put(&Value::Obj(g), PropKey::Str(name.clone()), v, false)
+            }
+            Binding::Obj(o) => {
+                let k = PropKey::Str(name.clone());
+                if strict && !self.has_property(o, &k)? {
+                    return self.throw("ReferenceError", &alloc::format!("{} is not defined", name.to_rust()));
+                }
+                self.put(&Value::Obj(o), k, v, strict)
+            }
+            Binding::GlobalLex => {
+                let Some((cur, is_const)) = self.global_lex.get(name).cloned() else { return Ok(()) };
+                if matches!(cur, Value::Empty) {
+                    return self.throw("ReferenceError", &alloc::format!("Cannot access '{}' before initialization", name.to_rust()));
+                }
+                if is_const {
+                    return self.type_error("Assignment to constant variable.");
+                }
+                self.global_lex.insert(name.clone(), (v, false));
+                Ok(())
+            }
+            Binding::Decl(e) => {
+                let found = self.env(e).and_then(|en| en.scope.as_ref()).and_then(|sc| {
+                    sc.names.iter().find(|(n, k, _)| n == name && *k != crate::compiler::BKind::Hidden).map(|(_, k, s)| (*k, *s as usize))
+                });
+                if let Some((kind, slot)) = found {
+                    let cur_v = self.env(e).and_then(|x| x.slots.get(slot).cloned()).unwrap_or(Value::Undefined);
+                    if matches!(cur_v, Value::Empty) {
+                        return self.throw("ReferenceError", &alloc::format!("Cannot access '{}' before initialization", name.to_rust()));
+                    }
+                    match kind {
+                        crate::compiler::BKind::Const => return self.type_error("Assignment to constant variable."),
+                        crate::compiler::BKind::SelfName => {
+                            if strict {
+                                return self.type_error("Assignment to constant variable.");
+                            }
+                            return Ok(());
+                        }
+                        _ => {}
+                    }
+                    if let Some(en) = self.env_mut(e) {
+                        if let Some(s) = en.slots.get_mut(slot) {
+                            *s = v;
+                        }
+                    }
+                    return Ok(());
+                }
+                if let Some(en) = self.env_mut(e) {
+                    if let Some(x) = en.extra.iter_mut().find(|(n, _)| n == name) {
+                        x.1 = v;
+                    }
+                }
+                Ok(())
+            }
+        }
+    }
+
+    /// The `delete name` operator (sloppy code only).
+    pub(crate) fn delete_binding(&mut self, b: Binding, name: &JsStr) -> Res<bool> {
+        match b {
+            Binding::Unresolvable => Ok(true),
+            Binding::Obj(o) => self.delete(o, &PropKey::Str(name.clone())),
+            Binding::GlobalLex => Ok(false),
+            Binding::Decl(e) => {
+                let in_scope = self.env(e).and_then(|en| en.scope.as_ref()).is_some_and(|sc| sc.names.iter().any(|(n, k, _)| n == name && *k != crate::compiler::BKind::Hidden));
+                if in_scope {
+                    return Ok(false);
+                }
+                // Bindings created by sloppy direct eval are deletable.
+                if let Some(en) = self.env_mut(e) {
+                    en.extra.retain(|(n, _)| n != name);
+                }
+                Ok(true)
+            }
+        }
+    }
+
+    fn lookup_name(&mut self, env: EnvId, name: &JsStr) -> Res<Option<Value>> {
+        let b = self.resolve_binding(env, name)?;
+        self.get_binding(b, name, false)
     }
 
     fn unscopable(&mut self, w: ObjId, k: &PropKey) -> Res<bool> {
@@ -1653,58 +1805,8 @@ impl Vm {
     }
 
     fn assign_name(&mut self, env: EnvId, name: &JsStr, v: Value, strict: bool) -> Res<()> {
-        let mut cur = Some(env);
-        while let Some(e) = cur {
-            let Some(en) = self.env(e) else { break };
-            let parent = en.parent;
-            if let Some(w) = en.with_obj {
-                let k = PropKey::Str(name.clone());
-                if self.has_property(w, &k)? && !self.unscopable(w, &k)? {
-                    return self.put(&Value::Obj(w), k, v, strict);
-                }
-            } else if let Some(sc) = en.scope.clone() {
-                if let Some((_, kind, slot)) = sc.names.iter().find(|(n, k, _)| n == name && *k != crate::compiler::BKind::Hidden) {
-                    let slot = *slot as usize;
-                    let kind = *kind;
-                    let cur_v = self.env(e).and_then(|x| x.slots.get(slot).cloned()).unwrap_or(Value::Undefined);
-                    if matches!(cur_v, Value::Empty) {
-                        return self.throw("ReferenceError", &alloc::format!("Cannot access '{}' before initialization", name.to_rust()));
-                    }
-                    if kind == crate::compiler::BKind::Const {
-                        return self.type_error("Assignment to constant variable.");
-                    }
-                    if let Some(en) = self.env_mut(e) {
-                        if let Some(s) = en.slots.get_mut(slot) {
-                            *s = v;
-                        }
-                    }
-                    return Ok(());
-                }
-            }
-            if let Some(en) = self.env_mut(e) {
-                if let Some(x) = en.extra.iter_mut().find(|(n, _)| n == name) {
-                    x.1 = v;
-                    return Ok(());
-                }
-            }
-            cur = parent;
-        }
-        if let Some((cur, is_const)) = self.global_lex.get(name).cloned() {
-            if matches!(cur, Value::Empty) {
-                return self.throw("ReferenceError", &alloc::format!("Cannot access '{}' before initialization", name.to_rust()));
-            }
-            if is_const {
-                return self.type_error("Assignment to constant variable.");
-            }
-            self.global_lex.insert(name.clone(), (v, false));
-            return Ok(());
-        }
-        let k = PropKey::Str(name.clone());
-        let g = self.global;
-        if strict && !self.has_property(g, &k)? {
-            return self.throw("ReferenceError", &alloc::format!("{} is not defined", name.to_rust()));
-        }
-        self.put(&Value::Obj(g), k, v, strict)
+        let b = self.resolve_binding(env, name)?;
+        self.put_binding(b, name, v, strict)
     }
 
     // ------------------------------------------------------------------ the interpreter loop
@@ -1975,9 +2077,9 @@ impl Vm {
             }
             Op::DeleteName(n) => {
                 let name = self.kname(n);
-                let k = PropKey::Str(name.clone());
-                let g = self.global;
-                let r = if self.global_lex.contains_key(&name) { false } else { self.delete(g, &k)? };
+                let env = self.cur_env();
+                let b = self.resolve_binding(env, &name)?;
+                let r = self.delete_binding(b, &name)?;
                 self.push(Value::Bool(r));
             }
             Op::DeclareGlobalVar(n) => {
@@ -2110,6 +2212,17 @@ impl Vm {
                 let this = self.pop();
                 let callee = self.pop();
                 self.call_value(callee, this, args)?;
+            }
+            Op::TailCall(argc) => {
+                let n = argc as usize;
+                let args: Vec<Value> = {
+                    let Some(f) = self.frames.last_mut() else { return Ok(()) };
+                    let at = f.stack.len().saturating_sub(n);
+                    f.stack.split_off(at)
+                };
+                let this = self.pop();
+                let callee = self.pop();
+                self.tail_call_value(callee, this, args)?;
             }
             Op::CallSpread => {
                 let arr = self.pop();
@@ -2671,7 +2784,9 @@ impl Vm {
                 let this = self.pop();
                 let callee = self.pop();
                 if callee.as_obj().is_some() && callee.as_obj() == self.intr.eval {
-                    self.direct_eval(args, flags)?;
+                    self.direct_eval(args, flags & !TAIL_EVAL)?;
+                } else if flags & TAIL_EVAL != 0 {
+                    self.tail_call_value(callee, this, args)?;
                 } else {
                     self.call_value(callee, this, args)?;
                 }
@@ -2710,36 +2825,16 @@ impl Vm {
             }
             Op::ResolveRef(n) => {
                 let name = self.kname(n);
-                let k = PropKey::Str(name.clone());
-                let mut cur = Some(self.cur_env());
-                let mut found = Value::Undefined;
-                while let Some(e) = cur {
-                    let Some(en) = self.env(e) else { break };
-                    let parent = en.parent;
-                    if let Some(w) = en.with_obj {
-                        if self.has_property(w, &k)? && !self.unscopable(w, &k)? {
-                            found = Value::Obj(w);
-                            break;
-                        }
-                    } else if en.scope.as_ref().is_some_and(|sc| sc.names.iter().any(|(x, kk, _)| *x == name && *kk != crate::compiler::BKind::Hidden)) || en.extra.iter().any(|(x, _)| *x == name) {
-                        break;
-                    }
-                    cur = parent;
-                }
-                self.push(found);
+                let env = self.cur_env();
+                let b = self.resolve_binding(env, &name)?;
+                self.push(b.to_value());
             }
-            Op::GetNameRef(n) => {
-                let r = self.peek(0);
+            Op::GetNameRef { name: n, strict } => {
+                let b = Binding::from_value(&self.peek(0));
                 let name = self.kname(n);
-                let v = match r {
-                    Value::Obj(o) => self.get(o, &PropKey::Str(name))?,
-                    _ => {
-                        let env = self.cur_env();
-                        match self.lookup_name(env, &name)? {
-                            Some(v) => v,
-                            None => return self.throw("ReferenceError", &alloc::format!("{} is not defined", name.to_rust())),
-                        }
-                    }
+                let v = match self.get_binding(b, &name, strict)? {
+                    Some(v) => v,
+                    None => return self.throw("ReferenceError", &alloc::format!("{} is not defined", name.to_rust())),
                 };
                 self.push(v);
             }
@@ -2747,18 +2842,7 @@ impl Vm {
                 let v = self.pop();
                 let r = self.pop();
                 let name = self.kname(name);
-                match r {
-                    Value::Obj(o) => {
-                        let ok = self.set(o, PropKey::Str(name), v.clone(), Value::Obj(o))?;
-                        if !ok && strict {
-                            return self.type_error("Cannot assign to read only property");
-                        }
-                    }
-                    _ => {
-                        let env = self.cur_env();
-                        self.assign_name(env, &name, v.clone(), strict)?;
-                    }
-                }
+                self.put_binding(Binding::from_value(&r), &name, v.clone(), strict)?;
                 self.push(v);
             }
             Op::Debugger | Op::Nop => {}
@@ -3051,6 +3135,24 @@ impl Vm {
     }
 
     /// A call from the interpreter: closures get a new frame (no host recursion).
+    /// A call in tail position: when the callee is a plain function, its frame replaces the current one.
+    fn tail_call_value(&mut self, callee: Value, this: Value, args: Vec<Value>) -> Res<()> {
+        let plain = match &callee {
+            Value::Obj(fo) => matches!(&self.obj(*fo).kind, Kind::Function(c) if !c.is_class_ctor && !c.template.is_generator && !c.template.is_async),
+            _ => false,
+        };
+        let replace = plain && self.frames.last().is_some_and(|f| !f.is_construct && f.handlers.is_empty());
+        let before = self.frames.len();
+        self.call_value(callee, this, args)?;
+        if replace && self.frames.len() == before + 1 && before >= 1 {
+            if let Some(new) = self.frames.pop() {
+                self.frames.pop();
+                self.frames.push(new);
+            }
+        }
+        Ok(())
+    }
+
     fn call_value(&mut self, callee: Value, this: Value, args: Vec<Value>) -> Res<()> {
         if let Value::Obj(fo) = &callee {
             if let Kind::Function(c) = &self.obj(*fo).kind {

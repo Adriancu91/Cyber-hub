@@ -59,3 +59,21 @@ fn errors_are_clean() {
         other => panic!("{other:?}"),
     }
 }
+
+#[test]
+fn references_and_function_names() {
+    // The reference is resolved before the right-hand side (with / eval / delete).
+    assert_eq!(run("var x = 3; var r = (function(){ x *= (eval('var x = 2'), 4); return x; })(); print(r, x)"), "2 12");
+    assert_eq!(run("this.p = 3; var o = {p: 'c'}; var r; with (o) { delete p; r = p; } print(r)"), "3");
+    assert_eq!(run("var o = {a: 1}; with (o) { a ||= 5; a &&= 6; } print(o.a, typeof a)"), "6 undefined");
+    // A named function expression sees its own (read-only) name.
+    assert_eq!(run("var g = function h(){ return h; }; print(g() === g, typeof h)"), "true undefined");
+    assert_eq!(run("'use strict'; var r; try { (function f(){ f = 1; })(); } catch (e) { r = e.name } print(r)"), "TypeError");
+}
+
+#[test]
+fn proper_tail_calls() {
+    // Strict tail calls do not grow the frame stack.
+    assert_eq!(run("'use strict'; function f(n){ if (n === 0) return 'ok'; return f(n - 1); } print(f(200000))"), "ok");
+    assert_eq!(run("'use strict'; function f(n){ return n === 0 ? 'ok' : (0, f(n - 1)); } print(f(200000))"), "ok");
+}

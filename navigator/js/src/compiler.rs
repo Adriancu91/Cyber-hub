@@ -64,6 +64,8 @@ pub enum Op {
     Call(u32),
     /// f this argsArray -> result
     CallSpread,
+    /// Like Call, but in tail position: the current frame is replaced when the callee is a plain function.
+    TailCall(u32),
     /// f args... -> result
     New(u32),
     NewSpread,
@@ -171,7 +173,7 @@ pub enum Op {
     /// Resolves a name inside `with`: pushes the object that holds it, or undefined (normal lookup).
     ResolveRef(u32),
     /// ref -> ref value
-    GetNameRef(u32),
+    GetNameRef { name: u32, strict: bool },
     /// ref value -> value
     SetNameRef { name: u32, strict: bool },
     /// Pushes argument i of the current call.
@@ -314,6 +316,8 @@ pub struct Compiler {
     fns: Vec<FnState>,
     /// Pending jumps of optional chains: (function depth, op index).
     chain: Vec<(usize, usize)>,
+    /// Set just before compiling a named function expression: its name gets a binding inside it.
+    next_is_fn_expr: bool,
 }
 
 type CR<T> = Result<T, CompileError>;
@@ -838,7 +842,7 @@ pub fn simple_params(f: &Function) -> bool {
 
 impl Compiler {
     pub fn new() -> Self {
-        Compiler { fns: Vec::new(), chain: Vec::new() }
+        Compiler { fns: Vec::new(), chain: Vec::new(), next_is_fn_expr: false }
     }
 
     fn f(&mut self) -> &mut FnState {
@@ -1213,6 +1217,7 @@ impl Compiler {
     /// Function scope layout: slot 0 = this, 1 = new.target, 2 = the function itself (non-arrow functions),
     /// then parameters, `arguments`, vars, lexicals, hidden slots.
     fn function_body(&mut self, func: &Rc<Function>) -> CR<()> {
+        let is_fn_expr = core::mem::replace(&mut self.next_is_fn_expr, false);
         self.push_scope(true, false);
         let is_arrow = func.kind == FnKind::Arrow;
         if !is_arrow {
@@ -1265,6 +1270,26 @@ impl Compiler {
         var_names(&func.body, &mut vars);
         let lex = lexical_decls(&func.body, true);
         let tops = top_functions(&func.body);
+        // A named function expression sees its own name (immutable), unless something inside declares it.
+        if is_fn_expr {
+            if let Some(n) = &func.name {
+                let mut ab = Vec::new();
+                if !func.strict {
+                    annex_b_names(&func.body, &mut ab, false);
+                }
+                let taken = pnames.contains(n)
+                    || vars.contains(n)
+                    || ab.contains(n)
+                    || lex.iter().any(|(l, _, _)| l == n)
+                    || tops.iter().any(|t| t.name.as_ref() == Some(n))
+                    || self.f().scopes.last().is_some_and(|sc| sc.bindings.iter().any(|b| b.name == *n));
+                if !taken {
+                    let slot = self.bind(n, BKind::SelfName);
+                    self.emit(Op::GetLocalRaw { hops: 0, slot: 2 });
+                    self.emit(Op::InitLocal { hops: 0, slot });
+                }
+            }
+        }
         // Non-simple parameters: evaluate them in order (with defaults and patterns) from the arguments.
         if !simple {
             self.f().in_params = true;
@@ -1446,6 +1471,9 @@ impl Compiler {
             }
             Stmt::Continue(label) => self.jump_out(label.as_deref(), true)?,
             Stmt::Break(label) => self.jump_out(label.as_deref(), false)?,
+            Stmt::Return(Some(e)) if self.tail_ok() => {
+                self.tail_return(e)?;
+            }
             Stmt::Return(e) => {
                 match e {
                     Some(e) => self.expr(e)?,
@@ -1622,6 +1650,67 @@ impl Compiler {
     /// Encodes a hidden slot with the hops from the current scope (for iterator / enumerator ops).
     fn hid_code(&mut self, slot: u32) -> u32 {
         slot | (self.hops_to_fn_scope() << 24)
+    }
+
+    /// IsInTailPosition for a `return` here: strict function code, not a generator / async body, and nothing
+    /// (finally, catch, iterator, disposal) to run after the call.
+    fn tail_ok(&mut self) -> bool {
+        let f = self.f();
+        f.strict && !f.global && !f.is_eval && !f.is_generator && !f.is_async && !self.has_cleanup()
+    }
+
+    /// Compiles `return e` with the calls in tail position as tail calls (PrepareForTailCall).
+    fn tail_return(&mut self, e: &Expr) -> CR<()> {
+        match e {
+            Expr::Paren(i) => return self.tail_return(i),
+            Expr::Cond(t, a, b) => {
+                self.expr(t)?;
+                let j = self.emit(Op::JumpIfFalse(0));
+                self.tail_return(a)?;
+                let h = self.here();
+                self.patch(j, h);
+                return self.tail_return(b);
+            }
+            Expr::Binary(op @ (BinOp::And | BinOp::Or | BinOp::Nullish), a, b) => {
+                self.expr(a)?;
+                let j = match op {
+                    BinOp::And => self.emit(Op::JumpIfFalseKeep(0)),
+                    BinOp::Or => self.emit(Op::JumpIfTrueKeep(0)),
+                    _ => self.emit(Op::JumpIfNotNullishKeep(0)),
+                };
+                self.tail_return(b)?;
+                let h = self.here();
+                self.patch(j, h);
+                self.emit(Op::Return);
+                return Ok(());
+            }
+            Expr::Seq(list) if !list.is_empty() => {
+                let n = list.len();
+                for x in &list[..n - 1] {
+                    self.expr(x)?;
+                    self.emit(Op::Pop);
+                }
+                return self.tail_return(&list[n - 1]);
+            }
+            _ => {}
+        }
+        self.expr(e)?;
+        let is_call = match e {
+            Expr::Call { callee, optional: false, .. } => !matches!(&**callee, Expr::Ident(n) if n == "eval"),
+            Expr::Tagged(..) => true,
+            _ => false,
+        };
+        if is_call || matches!(e, Expr::Call { optional: false, .. }) {
+            if let Some(last) = self.f().ops.last_mut() {
+                match last {
+                    Op::Call(n) if is_call => *last = Op::TailCall(*n),
+                    Op::CallEval { flags, .. } => *flags |= crate::vm::TAIL_EVAL,
+                    _ => {}
+                }
+            }
+        }
+        self.emit(Op::Return);
+        Ok(())
     }
 
     fn has_cleanup(&mut self) -> bool {
@@ -2418,6 +2507,7 @@ impl Compiler {
             }
             Expr::Object(props) => self.object(props)?,
             Expr::Function(f) => {
+                self.next_is_fn_expr = f.name.is_some() && f.kind != FnKind::Arrow;
                 let idx = self.function_template(f)?;
                 self.emit(Op::Closure(idx));
             }
@@ -2803,10 +2893,10 @@ impl Compiler {
         let op = if inc { Op::Inc } else { Op::Dec };
         let strict = self.f().strict;
         match target {
-            Expr::Ident(n) if self.resolve(n).is_none() && self.in_with() => {
+            Expr::Ident(n) if self.resolve(n).is_none() => {
                 let k = self.name(n);
                 self.emit(Op::ResolveRef(k));
-                self.emit(Op::GetNameRef(k));
+                self.emit(Op::GetNameRef { name: k, strict });
                 self.emit(Op::ToNumeric);
                 if !prefix {
                     // ref old -> old ref old
@@ -2885,7 +2975,7 @@ impl Compiler {
         let strict = self.f().strict;
         match (op, target) {
             (None, Pattern::Ident(n)) => {
-                if self.resolve(n).is_none() && self.in_with() {
+                if self.resolve(n).is_none() {
                     // The reference is resolved before the value (it may be a `with` object).
                     let k = self.name(n);
                     self.emit(Op::ResolveRef(k));
@@ -2947,13 +3037,33 @@ impl Compiler {
                 self.emit(Op::Dup);
                 self.destructure(p, false, false)?;
             }
-            (Some(op), Pattern::Ident(n)) if !matches!(op, BinOp::And | BinOp::Or | BinOp::Nullish) && self.resolve(n).is_none() && self.in_with() => {
+            (Some(op), Pattern::Ident(n)) if !matches!(op, BinOp::And | BinOp::Or | BinOp::Nullish) && self.resolve(n).is_none() => {
                 let k = self.name(n);
                 self.emit(Op::ResolveRef(k));
-                self.emit(Op::GetNameRef(k));
+                self.emit(Op::GetNameRef { name: k, strict });
                 self.expr(value)?;
                 self.emit(Op::Bin(op));
                 self.emit(Op::SetNameRef { name: k, strict });
+            }
+            (Some(op), Pattern::Ident(n)) if self.resolve(n).is_none() => {
+                // Logical assignment to a dynamic name: the reference is resolved once.
+                let k = self.name(n);
+                self.emit(Op::ResolveRef(k));
+                self.emit(Op::GetNameRef { name: k, strict });
+                let j = match op {
+                    BinOp::And => self.emit(Op::JumpIfFalseKeep(0)),
+                    BinOp::Or => self.emit(Op::JumpIfTrueKeep(0)),
+                    _ => self.emit(Op::JumpIfNotNullishKeep(0)),
+                };
+                self.expr_named(value, Some(n))?;
+                self.emit(Op::SetNameRef { name: k, strict });
+                let done = self.emit(Op::Jump(0));
+                let h = self.here();
+                self.patch(j, h);
+                self.emit(Op::Swap);
+                self.emit(Op::Pop);
+                let h = self.here();
+                self.patch(done, h);
             }
             (Some(op), Pattern::Ident(n)) => {
                 self.get_var(n);
