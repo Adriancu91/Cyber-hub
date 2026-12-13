@@ -2,16 +2,17 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-gpu/stare-cyber-gpu.md` (
 
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 2026-12-13 15:20 (ora României) · **de:** sesiunea Cyber-GPU 455 (cloud, fără placă) — C-198 pasul 2.4, partea fără placă
+**Actualizat:** 2026-12-13 18:20 (ora României) · **de:** sesiunea Cyber-GPU 456 (cloud, fără placă) — C-198 pasul 3.8, regula nopților
 
 ## Acum
 - **Lanțul implicit** (pe placă, MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Cifra martor** os-630 (lot 6, date
   reale): **70,334 ms pe pas = 43 675 simb/s**; os-647 l-a repetat: 70,369 ms (43 655). Recordul oficial: doar `placa/record.json`.
 - **C-198 1.4** (lot 6 × adunare 4 = 24 de ferestre, OS `0253da9`) — CALCUL (`cyber-gpu/docs/C-198_1.4_LOT6_ADUNARE4.md`, `d6902b1`):
   o copie = 372,5 MiB la lot 6 → 3 copii, ~903 MiB rămași → **încape**; pasul prezis **271,1 ms**. Regula: `c198_lot::judge`.
-- **C-198 2.4** (ecranul viu cât antrenează) — CALCUL (`cyber-gpu/docs/C-198_2.4_ECRAN_IN_ANTRENARE.md`, `5f467b9`): placa nu simte
-  ecranul (≤ 0,02 %); riscul e pe procesor (rafalele în BAR1 peste PCIe, ~85 µs pe pas; firele pe procesorul antrenării).
-- **C-197:** treapta 4 — P1 DA, P2 / P3 nedecise, regula nedeclanșată → rămâne implicită pentru noaptea repetată 13→14 (`61c14bd`).
+- **C-198 2.4** (ecranul cât antrenează, `5f467b9`): placa nu-l simte (≤ 0,02 %); riscul e pe procesor (BAR1, firele) — vezi predarea.
+- **C-198 3.8** (verdictul fiecărei nopți) — regula N1 căldura / N2 memoria / N3 erorile plăcii / N4 E10 scrisă ÎNAINTEA nopții 13→14
+  (`cyber-gpu/docs/C-198_3.8_VERDICT_NOAPTE.md`, `4361278`, cititorul `c198_noapte::judge`). Predicții: N1 DA 90 %, N2 DA 75 %, N3 DA 70 %, fără E10 85 %.
+- **C-197:** treapta 4 — P1 DA, P2 / P3 nedecise, regula nedeclanșată → implicită și în noaptea 13→14 (`cand-673b`).
 
 ## Predări deschise
 | Către | Ce | Nota | Commit | Nou pentru placă | Predicția și regula |
@@ -32,9 +33,7 @@ Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`,
 
 ## Ce aștept
 - **De la centru:** raportul probei 1.4 (200 de pași, `0253da9`) copiat neschimbat în `rezultate/os-automat/<data>/` → R1–R3.
-  Raportul nopții repetate 13→14 (rândurile `pe parcurs` + `kw ceas termic rezumat`) → P1–P3 ale nopții. Tag-ul pe `89632df`.
+  Raportul nopții 13→14 copiat **întreg și neschimbat** (nu doar o notă) → C-197 P1–P3 și 3.8 N1–N4. Tag-ul pe `89632df`.
 - **De la Adrian / centru:** ce se face cu F7 (închis, sau plan nou cu regulă nouă scrisă înainte) — eu nu schimb regula.
-- **De la OS:** proba A/B a lui 2.4 (după 2.3 / propuneri) → `c198_ecran::judge`; C-191 nr. 7 / C-197 pentru nr. 4. Următorul meu pas din coadă: 3.8.
-
-## Blocaje / nevoie de Adrian
-- Niciuna nouă. F7 rămâne oprit (os-647); tag-ul nou (`89632df`) nu-l pot urca din cloud.
+- **De la OS:** proba A/B a lui 2.4 (după 2.3 / propuneri) → `c198_ecran::judge`; C-191 nr. 7 / C-197 pentru nr. 4. Coada mea: nimic liber fără o cifră nouă.
+- **Blocaje:** niciuna nouă. F7 rămâne oprit (os-647); tag-ul nou (`89632df`) nu-l pot urca din cloud.

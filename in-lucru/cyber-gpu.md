@@ -1,1 +1,1 @@
-ocupat · început 2026-12-13 18:15 · sarcina: C-198 pasul 3.8 (verdictul fiecărei nopți: căldură, memorie, erori ale plăcii; E10), partea fără placă · estimat gata: 20:00
+liber · terminat 2026-12-13 18:20 · următorul pas: verdictul nopții 13→14 (`c198_noapte::judge` + `c197_verdict`) când raportul întreg e în hub; proba 1.4 cu `c198_lot::judge`; proba A/B 2.4 cu `c198_ecran::judge` când o face OS-ul
