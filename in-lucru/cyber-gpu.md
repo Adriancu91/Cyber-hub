@@ -1,1 +1,1 @@
-liber · terminat 2026-12-13 18:20 · următorul pas: verdictul nopții 13→14 (`c198_noapte::judge` + `c197_verdict`) când raportul întreg e în hub; proba 1.4 cu `c198_lot::judge`; proba A/B 2.4 cu `c198_ecran::judge` când o face OS-ul
+ocupat · început 2026-12-13 21:10 · sarcina: C-198 2.4 (și 1.4, 3.8) — notele predărilor copiate în hub, integrare/cyber-gpu/ (cererea OS: nu are acces la repo-ul cyber-gpu) · estimat gata: 21:40
