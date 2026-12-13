@@ -48,3 +48,4 @@ Legătura workstation ↔ TUF: Tailscale.
 Cât ține pauza C-190, o sesiune pornește doar după rândul ei `REPORNIT` de la C-190: OS — repornit pe 8 dec la 12:05; Cyber-GPU — repornit pe 8 dec la 12:22; amândouă cu orarul de mai sus.
 
 - **12→13 dec 2026, 19:00–~03:30:** placa = **OS, treapta 4 (prima noapte întreagă)**, DECIZII 12 dec 07:13. Kronos în Windows: S183 ziua, până la 19:00; nimic noaptea.
+- **13→14 dec 2026, de la ~19:00:** placa = **OS, noaptea repetată** (DECIZII 13 dec 08:15), doar dacă până la 17:00 există un build verde cu `61c14bd` (candidat sau Release). Altfel noaptea e a lui Kronos (rezerva C-196), anunțat de centru până la 17:15.
