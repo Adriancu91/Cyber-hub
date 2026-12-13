@@ -204,3 +204,30 @@
 
 **Abateri:** nicio eroare si niciun avertisment. In randurile noi nu apar inca pasii, viteza sau pierderile testului, deci progresul nu se poate vedea de aici.
 
+2026-12-13 19:24 tura 21
+**Acum ruleaza:** pasul 3 din 3 al listei automate, testul pe placa video cu date reale (400.000 de pasi, lot 6, salvare la fiecare 20.000). Jurnalul nu arata inca pasul curent, viteza sau pierderea.
+
+**Placa video:** lucreaza la 100%, la 66 °C, nucleul la 1905 MHz, memoria la 9501 MHz si 76% ocupata. Consuma circa 279 W din limita de 290 W.
+
+**Calculatorul:** pornit de aproximativ 44 de minute. Foloseste 4,6 GiB de memorie si mai are libera circa 123 GiB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza un motiv de incetinire (cod 0x4) care nu e de la temperatura; probabil e legat de limita de putere, de care e aproape.
+
+2026-12-13 19:34 tura 26
+**Ce ruleaza:** lista automata, pasul 3 din 3: testul pe placa video cu date reale. Are 400.000 de pasi in total, lot de 6 si un punct de salvare la fiecare 20.000 de pasi. Raportul se scrie in /usb/auto/raport-20261213-1838.txt.
+
+**Cifre:** jurnalul nu arata inca pasul curent, viteza, pierderile sau temperatura. Contine doar scrieri tehnice in placa video, care se repeta la cateva sutimi de secunda.
+
+**Calculatorul:** porneste de aproximativ 54 de minute. Memoria folosita e de circa 4,6 GB, iar libera de circa 123 GB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Testul e inca in desfasurare, deci nu are un rezultat final.
+
+2026-12-13 19:45 tura 31
+**Ce ruleaza:** lista automata e la pasul 3 din 3, testul pe placa video cu date reale: 400.000 de pasi, lot 6, punct de control la fiecare 20.000. In randurile noi nu apar inca pasul curent, viteza sau pierderile.
+
+**Placa video:** temperatura 62,7 °C, putere 238 W din limita de 290 W, nucleu la 1950 MHz, memorie la 9501 MHz, stare P0 (performanta maxima). Incarcarea e 73 la nucleu si 57 la memorie.
+
+**Calculatorul:** pornit de aproximativ 1 ora si 4 minute. Memorie libera circa 123 GiB, folosita circa 4,6 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e de la temperatura. Nu exista lucrari in /usb/lucrari.
+
