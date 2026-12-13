@@ -4,6 +4,7 @@ Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârfu
 
 | Când | Ramura | Commit | Rezultat | Ce a picat | Durata |
 |---|---|---|---|---|---|
+| 13.12 09:37 | `main` | `08ecaaa` | **verde** (378 scenarii) | — | 1 h 56 min |
 | 13.12 08:01 | `wip/P6-376` | `f36fbf0` | **roșu** (317 trecute) | log testtot  | 1 h 36 min |
 | 13.12 08:43 | `main` [candidat] | `61c14bd` | **candidat bun** `cand-673a` (11 scenarii) — publicare reluată de laborator (prima a picat: GitHub HTTP 408 la încărcare); sumele și mărimile celor 14 fișiere verificate | — | 21 min (încărcarea) |
 | 13.12 06:04 | `main` | `61c14bd` | **verde** (377 scenarii) | — | 1 h 56 min |
