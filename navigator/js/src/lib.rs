@@ -9,6 +9,12 @@
 
 extern crate alloc;
 
+pub mod ast;
+pub mod lexer;
+pub mod parser;
+mod parser_expr;
+mod unicode_tables;
+
 use alloc::string::String;
 
 /// Everything the engine needs from the outside world goes through this trait.
@@ -95,17 +101,29 @@ impl<H: Host> Engine<H> {
     }
 
     /// Parses `source` as a Script (or a Module) and reports early errors, without running anything.
-    pub fn check_syntax(&mut self, _source: &str, _is_module: bool) -> Result<(), JsError> {
-        Err(JsError::Unsupported("parser not written yet".into()))
+    pub fn check_syntax(&mut self, source: &str, is_module: bool) -> Result<(), JsError> {
+        self.parse(source, is_module).map(|_| ())
+    }
+
+    fn parse(&mut self, source: &str, is_module: bool) -> Result<ast::Program, JsError> {
+        parser::parse_program(source, is_module, self.limits.max_nesting).map_err(|e| {
+            if e.unsupported {
+                JsError::Unsupported(e.msg)
+            } else {
+                JsError::Syntax(alloc::format!("{} (at {})", e.msg, e.pos))
+            }
+        })
     }
 
     /// Runs `source` as a Script in the global scope.
-    pub fn eval_script(&mut self, _source: &str, _name: &str) -> Result<(), JsError> {
+    pub fn eval_script(&mut self, source: &str, _name: &str) -> Result<(), JsError> {
+        self.parse(source, false)?;
         Err(JsError::Unsupported("execution not written yet".into()))
     }
 
     /// Loads, links and evaluates `source` as a Module named `name`.
-    pub fn eval_module(&mut self, _source: &str, _name: &str) -> Result<(), JsError> {
+    pub fn eval_module(&mut self, source: &str, _name: &str) -> Result<(), JsError> {
+        self.parse(source, true)?;
         Err(JsError::Unsupported("modules not written yet".into()))
     }
 
