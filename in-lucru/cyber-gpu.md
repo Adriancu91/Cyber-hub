@@ -1,1 +1,1 @@
-liber · terminat 2026-12-13 06:17 · următorul pas: rândul `antrenare punct-513` din hub citit cu parse_point_513 / night_no_guard (regula din C-197_TREAPTA4_VERDICT.md §3), apoi noaptea repetată (61c14bd)
+ocupat · început 2026-12-13 09:10 · sarcina: verdictul C-197 pentru treapta 4 după nota centrului 07:25 (punctul la pasul 400 000) + C-198 preluat · estimat gata: 10:30
