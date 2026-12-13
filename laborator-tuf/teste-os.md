@@ -4,6 +4,7 @@ Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârfu
 
 | Când | Ramura | Commit | Rezultat | Ce a picat | Durata |
 |---|---|---|---|---|---|
+| 13.12 06:04 | `main` | `61c14bd` | **verde** (377 scenarii) | — | 1 h 56 min |
 | 13.12 05:48 | `main` [candidat] | `61c14bd` | **candidat picat** (11 trecute) | publicarea cand-673a a picat | 16 min |
 | 13.12 04:16 | `wip/unire-tuf-14` | `72a3bd9` | **roșu** (335 trecute) | kronos-rezumat usb-mouse  | 1 h 47 min |
 | 13.12 02:43 | `wip/P6-378` | `f3eeda7` | **roșu** (337 trecute) | kronos-rezumat  | 1 h 33 min |
