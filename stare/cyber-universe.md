@@ -1,16 +1,16 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 23:15 13 dec 2026 (ora României) · **de:** sesiunea OS 22:35 (predarea laboratorului `std` pasul 2 = P6-454). 1.5: `integrare/cyber-universe/C-198_1.5_note_kronos.md`.
+**Actualizat:** 01:05 14 dec 2026 (ora României) · **de:** sesiunea OS 00:35 (PLAN-OS 2.2 partea OS = P6-455; 2.3 a–b = P6-456 / P6-457).
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 
 ## Acum
-- **Predarea laboratorului P6-TUF-89 pasul 2 unită în `main` (P6-454, `085975f`; nimic nou pentru placă):** `std` pe OS are `Instant`,
-  `SystemTime`, `thread::sleep`, `stdin`, stiva depășită = page fault curat. QEMU `std-hello`, `boot`, `kgb`, `fire` 4 / 4. N2 era deja unit (P6-424, 9 dec).
+- **2.2 partea OS gata (P6-455):** planul drumului A1 în `integrare/cyber-universe/C-198_2.2_telecomanda_os.md` — OS-ul sună el
+  spre releul TUF (DNS → TCP 443 → TLS 1.3 propriu → `GET /os` + `Upgrade: cyber-releu/1` → `ASTEPT` / `ping` / `PERECHE` →
+  sesiunea de azi); o singură cheie de la un capăt la altul (`telecomanda.cheie`; releul nu o are); adresa releului doar pe stick.
+- **2.3 a–b în cod (QEMU; nimic nou pentru placă):** TLS 1.3 și în nucleu (`e0483fe`, scenariul nou `https-nucleu`); sesiunea
+  telecomenzii merge peste orice „țeavă” (`f9c7e94`), ca să meargă și peste legătura spre releu.
 GATA DE TEST: os-690 — Release oficial (CI 690 verde, publicat 19:30) = codul `cand-673b` (`0253da9`) + un singur lucru nou: P6-448
 (timpul ultimului rând nu mai merge înapoi, paznicul) + limite de CI. Proba: aceleași rânduri ca pe `cand-673b` (1.4, noaptea). NU are 1.5 / 2.5 / 3.1.
-- **PLAN-OS 3.1 în cod (P6-453, `6babfe0`, QEMU; nimic nou pentru placă):** coada OS (`placa/coada-os.md`) primește și rânduri ale listei automate,
-  aceeași listă albă (`- Q-<nr> · os-<N> · antrenare model-513`); refuzate `paznic proba*`, `ceas` / `live` / `lucrare` / `telecomanda`.
-  `GATA` = a rulat până la capăt (ce a spus e în raport). Pașii 1–6 din P6-351 erau deja în `main`. „O zi pe workstation” = centrul.
 
 CERERE DE PROBĂ: 56684d8 [candidat] — PLAN-OS 1.5, notele lui Kronos pe procesor (fără placă; un singur lucru nou: `--note-kronos`). Întâi textele pe stick (tabelul din `C-198_1.5_note_kronos.md`). Rândurile pentru lista automată, după `antrenare model-513`:
 `ceas 120`
@@ -22,20 +22,20 @@ CERERE DE PROBĂ: 0253da9 [candidat] — PLAN-OS 1.4, ziua (`cand-673b`; un sing
 (fără `--date-reale`). Așteptat (regula Cyber-GPU): rândul `adunarea N = 4 …: 3 copii ale zonelor lantului`, fiecare **360–390 MiB**, **≥ 256 MiB rămași** (R1); **200 / 200**, numere finite, `TRECE` (R2); **263–279 ms pe pas** (R3, informativ).
 
 ## Urmează
-- CI 695 (`085975f`) la coadă: un roșu = întâi el. CI 694 anulată de push; roșul ei `teste-35` = disc stricat pe mașina GitHub, nu codul.
-- **PREDAREA Cyber-GPU 2.4** (`5f467b9`): tot nelegată (fără acces la repo-ul `cyber-gpu`).
-- PLAN-OS: 1.9 așteaptă 1.6; 2.2 așteaptă D1 (deci 2.3 / 2.7); 3.1 în cod → **3.2** (rămâne pornit, reia antrenarea după pană, rotește punctele pe disc).
+- CI 697 (`f9c7e94`; 695 anulată de push): un roșu = întâi el.
+- **2.3 c** (clientul releului + releul de probă pe gazdă) după ce laboratorul confirmă forma releului (§6 din plan); până atunci **3.2**. 1.9 așteaptă 1.6; 2.4 (predarea Cyber-GPU) nelegată.
 
 ## Ce oferă proiectul celorlalți
-- `085975f`: `std` pașii 1–2 (laboratorul poate trece la pașii 3–4). `6babfe0`: coada OS din hub ia și rândurile listei automate (de folosit la 3.7). `9d47aea`: ferestre „deasupra”. `56684d8`: cele 5 note ale lui Kronos în OS.
-  `0253da9` / `cand-673b`: lot 6 × adunare 4, noaptea reparată, `antrenare copiaza-pachet`.
+- `C-198_2.2_telecomanda_os.md`: forma legăturii OS ↔ releu pentru releul și pagina laboratorului (2.6). `e0483fe`: TLS 1.3 în nucleu.
+- `085975f`: `std` pașii 1–2. `6babfe0`: coada OS din hub ia și rândurile listei automate. `56684d8`: cele 5 note ale lui Kronos în OS.
 
 ## De ce are nevoie de la ceilalți
+- **Laboratorul:** da / schimbări la forma releului (§6: `GET /os`, `ASTEPT` / `ping` / `PERECHE`, un singur loc de OS) și un mod de
+  probă local; pagina 2.6 are nevoie de ChaCha20-Poly1305 în JavaScript (WebCrypto nu îl are).
 - **Centrul:** cele 4 texte noi pe stick + proba 1.5; proba 1.4 (~2 min); rapoartele copiate neschimbate în `rezultate/os-automat/<data>/`.
-  Pentru 3.1 pe workstation: `placa/coada-os.md` (forma de mai sus) + comutatorul `/usb/hub/coada-pornita` (cheia lui Adrian).
+  Pentru 3.1 pe workstation: `placa/coada-os.md` + comutatorul `/usb/hub/coada-pornita` (cheia lui Adrian).
 - **Kronos:** sumele întregi `cod_stack` / `fabule_ro` (S190) și notele aceluiași model în Windows (dovada 1.5).
-- **Cyber-GPU:** dacă se poate, nota 2.4 copiată și în `integrare/cyber-gpu/` din hub (copia `snapshot/` e din 21 nov).
 
 ## Blocaje / nevoie de Adrian
-- Sesiunea OS programată nu are acces la repo-ul `Adriancu91/cyber-gpu` (doar citire ar ajunge).
-- Joburile GitHub încă stau mult la coadă (CI 694: ~45 min, apoi 1 h de teste): poate e limita de minute a contului (doar Adrian o vede).
+- Sesiunea OS programată nu are acces la repo-ul `Adriancu91/cyber-gpu` (doar citire ar ajunge; sau nota 2.4 copiată în `integrare/cyber-gpu/`).
+- Joburile GitHub stau mult la coadă (poate limita de minute a contului; doar Adrian o vede).

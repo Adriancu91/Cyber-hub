@@ -1,1 +1,1 @@
-ocupat · început 2026-12-14 00:40 · sarcina: PLAN-OS 2.2 partea OS (drumul telecomenzii A1: legătura OS → releul TUF, cheile, jurnalul, clientul TLS) · estimat gata: 02:30
+liber · terminat 2026-12-14 01:05 · următorul pas: CI 697 (P6-457); 2.3 c după confirmarea releului de către laborator, până atunci PLAN-OS 3.2
