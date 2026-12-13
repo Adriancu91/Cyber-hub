@@ -1,6 +1,14 @@
 {
- "sarcina": "S185",
- "rulare": "S185_R0_t152_s1166",
- "stare": "LIBER",
- "actualizat": "2026-12-13 12:03:07"
+ "sarcina": "S188",
+ "rulare": "S188_R0_t304_s1164",
+ "stare": "ANTRENARE",
+ "minut": null,
+ "minute_total": 304.0,
+ "pas": null,
+ "pierdere": null,
+ "ctx": null,
+ "memorie_mb": 526,
+ "temperatura_c": 34,
+ "sfarsit_estimat": null,
+ "actualizat": "2026-12-13 13:00:16"
 }
