@@ -4,6 +4,18 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-13 19:54 · `00a39df` · picat:  gpu-rec editor2  
+- `gpu-rec`:
+  - - lipseste textul: 'cyber> gpu recupereaza --x'
+  - - lipseste textul: 'gpu recupereaza: optiune necunoscuta: --x'
+  - - lipseste textul: 'cyber> test-gata'
+  - - lipseste textul: 'TEST READY'
+- `editor2`:
+  - - lipseste textul: 'editor: salvat /disk/cod/b.md ('
+  - - lipseste textul: 'editor: deschis /disk/cod/c.txt (0 octeti)'
+  - - lipseste textul: 'editor: salvat /disk/cod/c.txt (10 octeti)'
+  - - lipseste textul: 'editor: salvat /disk/cod/d.txt (1 octeti)'
+
 ## 2026-12-13 17:19 · `9898509` · picat:  navigator  
 - `navigator`:
   - - lipseste textul: 'navigator: deschis https://test.cyber.local:18447/navigator (200):'
