@@ -17,6 +17,7 @@
 | Cyber-GPU | **repornit 8 dec 12:22** (la 3 ore, la :05). F7: 63,9 ms pe pas, oprit — abaterea 1,31e-3 e peste pragul 1e-3 | C-192: curățenia, apoi cauza abaterii F7 |
 | Kronos | repornit 9 dec 08:25. S171: L3 −0,0073 la 152 min (română 1,3153). S172: încă nu | C-194: curățenia cozii, apoi a doua sămânță la 152 min (noaptea) |
 | Laboratorul TUF | **repornit 8 dec 12:22**. N2 neunit (4 conflicte); navigatorul la 32 % | C-193: curățenia, apoi N2 |
+| Navigator (agent nou) | pornit 13 dec (C-199): motorul JavaScript propriu; sarcină în cloud la :17, din 3 în 3 ore; prima sesiune 14 dec 00:17 | treapta J0 (`navigator/COADA.md`) |
 | Suita office | în afara hub-ului | — |
 
 ## Placa
