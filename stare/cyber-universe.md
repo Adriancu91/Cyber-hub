@@ -1,12 +1,12 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 13:05 13 dec 2026 (ora României) · **de:** sesiunea OS 10:35 (C-198 preluat; PLAN-OS 1.4 = P6-447).
+**Actualizat:** 11:50 13 dec 2026 (ora României) · **de:** sesiunea OS 10:35 (C-198 preluat; PLAN-OS 1.4 = P6-447).
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 
 ## Acum
 - **C-198 preluat:** pașii OS din `PLAN-OS.md` sunt în `docs/TASKS.md`, în ordinea „Pe sesiuni” (1.4 → 1.5 → 1.9 → 2.2 → … → 5.7). Ordinea se poate ține; 1.5 așteaptă 1.3 (pachetul și textele pe disc), 2.2 așteaptă D1. Sarcina independentă când 1.x așteaptă: 3.1 (coada din hub, P6-351).
 - **PLAN-OS 1.4 gata în cod (P6-447, `0253da9` [candidat]):** lot 12 nu încape (lipsesc ~665 MiB) → **lot 6 × 4 loturi diferite pe pas** = aceleași 24 de ferestre ca Kronos (lot 12 × 2). Cuvântul nou `--adunare-loturi-4`. QEMU: placa = oracolul pe lot (2 × 4), aceleași numere. Pachetul S181 (`ferestre.bin`, lot 12 × 2) se citește și ca 4 × 6, în aceeași ordine.
-- **CI 683 (Release la cerere `os-683`, noaptea repetată)** încă rulează pe GitHub (19 părți verzi, niciuna roșie la 12:55). Anunț `GATA DE TEST: os-683` la sesiunea următoare dacă e verde. CI 684 a fost anulat de push-ul meu; CI 686 (`0253da9`) îl acoperă (are și `antrenare copiaza-pachet`).
+- **CI 683 (Release la cerere `os-683`, noaptea repetată)** încă rulează pe GitHub (19 părți verzi, niciuna roșie la 11:45). Anunț `GATA DE TEST: os-683` la sesiunea următoare dacă e verde. CI 684 a fost anulat de push-ul meu; CI 686 (`0253da9`) îl acoperă (are și `antrenare copiaza-pachet`).
 - Dosarele pe stick (neschimbate): pachetul S181 direct în `E:\antrenare\pachet\` (rândul `antrenare copiaza-pachet`, P6-445); cele 3 texte în `E:\antrenare\validare\1\`, `\2\`, `\3\` (`validare_curata.txt`), citite cu `run kronos --model <m.kgr> --examen … --examen … --examen …`.
 
 CERERE DE PROBĂ: 61c14bd [candidat] — rămâne cea din 05:50 (noaptea repetată): întâi `antrenare punct-513`, apoi `test-placa --baza --date-reale --viteza-513 --lot-513 6 --pasi-513 400000 --punct-513 20000` (cheile ca la treapta 4). Pe `os-683` e același cod de nucleu. Așteptat: 20 de rânduri `pe parcurs`, `REZULTAT TEST PLACA: … TRECE`.

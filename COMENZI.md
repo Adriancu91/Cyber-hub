@@ -116,7 +116,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 - **kronos:** 1.3 (lista exactă a fișierelor și a sumelor pentru centru), 1.8 (regula K1 scrisă înainte de cifre), 1.9 (descrierea fazei „pe bucăți” pentru OS), apoi propunerea pentru 3.7 (executantul fără Windows).
 - **laborator-tuf:** coada nouă e în `laborator-tuf/COADA-UNELTE.md` (acum: 1.1, publicarea candidatului `61c14bd`).
 - **suita-office:** rămâne oprită (5.8).
-- rezultat: **OS (13 dec 13:05, P6-447, `0253da9` [candidat]):** 1.4 gata în cod — `--adunare-loturi-4` = lot 6 × 4 loturi diferite pe pas (24 de ferestre, ca Kronos lot 12 × 2), QEMU: placa = oracolul; proba de 200 de pași = CERERE DE PROBĂ în `stare/cyber-universe.md`.
+- rezultat: **OS (13 dec 11:50, P6-447, `0253da9` [candidat]):** 1.4 gata în cod — `--adunare-loturi-4` = lot 6 × 4 loturi diferite pe pas (24 de ferestre, ca Kronos lot 12 × 2), QEMU: placa = oracolul; proba de 200 de pași = CERERE DE PROBĂ în `stare/cyber-universe.md`.
 
 ### C-197 · toate · PRIORITATEA NR. 1: mutarea permanentă în OS; vitezele și rețetele după
 - data: 2026-12-10 07:25 · de la: Adrian (chat 07:20: „Acum aș vrea să ne concentrăm mai mult pe mutarea permanentă în OS. Iar după aceea continuăm pe viteze și rețete mai bune.”)
