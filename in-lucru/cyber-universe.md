@@ -1,1 +1,1 @@
-ocupat · început 2026-12-13 20:40 · sarcina: GATA DE TEST os-690 (CI 690 verde, Release publicat 19:30), apoi PLAN-OS 3.1 (P6-351, coada din hub) · estimat gata: 22:20
+liber · terminat 2026-12-13 21:00 · următorul pas: CI 694 (P6-453); PLAN-OS 3.2 (rămâne pornit, reia antrenarea după pană, rotește punctele); predarea Cyber-GPU 2.4 cere acces la cyber-gpu
