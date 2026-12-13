@@ -32,6 +32,16 @@ pub enum Op {
     Rot3,
     /// a b c d -> d a b c
     Rot4,
+    /// a b c d e -> e a b c d
+    Rot5,
+    /// a b c -> a b c a b c
+    Dup3,
+    /// this key fn -> this key base (GetSuperBase of the home object, before ToPropertyKey)
+    SuperBase,
+    /// this key base -> value
+    SuperGetBase,
+    /// this key base value -> value
+    SuperSetBase { strict: bool },
     GetLocal { hops: u32, slot: u32, name: u32 },
     /// Like GetLocal but without the TDZ check (for `typeof` of hidden slots and internal use).
     GetLocalRaw { hops: u32, slot: u32 },
@@ -330,6 +340,8 @@ struct FnState {
     in_params: bool,
     /// The body has its own variable environment (parameter expressions).
     body_env: bool,
+    /// A method (it has a [[HomeObject]]: `super.x` is allowed in direct eval).
+    is_method: bool,
 }
 
 pub struct CompileError(pub String);
@@ -368,6 +380,7 @@ impl FnState {
             pending_labels: Vec::new(),
             is_eval: false,
             body_env: false,
+            is_method: false,
             has_eval: false,
             in_params: false,
         }
@@ -1247,6 +1260,7 @@ impl Compiler {
         st.is_generator = func.is_generator;
         st.is_async = func.is_async;
         st.has_eval = contains_direct_eval(func);
+        st.is_method = !matches!(func.kind, FnKind::Normal | FnKind::Arrow);
         self.fns.push(st);
         let r = self.function_body(func);
         let uses_arguments = self.f().uses_arguments;
@@ -2183,6 +2197,28 @@ impl Compiler {
         Ok(())
     }
 
+    /// A finally block: its completion value counts only if it ends abruptly (`break` / `continue`), as
+    /// UpdateEmpty(F, undefined); otherwise the value from before it is kept.
+    fn finally_body(&mut self, fb: &[Stmt], result: Option<u32>) -> CR<()> {
+        let Some(r) = result else {
+            for s in fb {
+                self.stmt(s, None)?;
+            }
+            return Ok(());
+        };
+        let saved = self.hidden();
+        self.get_hidden(r);
+        self.set_hidden(saved);
+        self.emit(Op::Undef);
+        self.set_hidden(r);
+        for s in fb {
+            self.stmt(s, Some(r))?;
+        }
+        self.get_hidden(saved);
+        self.set_hidden(r);
+        Ok(())
+    }
+
     fn try_stmt(&mut self, block: &[Stmt], param: &Option<Pattern>, handler: &Option<Vec<Stmt>>, finalizer: &Option<Vec<Stmt>>, result: Option<u32>) -> CR<()> {
         let fin_body = finalizer.as_ref().map(|f| Rc::new(f.clone()));
         let mut fin_handler = None;
@@ -2232,17 +2268,13 @@ impl Compiler {
         if let (Some(fb), Some(fh)) = (fin_body, fin_handler) {
             self.f().ctrl.pop();
             self.emit(Op::PopHandler);
-            for s in fb.iter() {
-                self.stmt(s, None)?;
-            }
+            self.finally_body(&fb, result)?;
             let skip = self.emit(Op::Jump(0));
             let catch = self.here();
             self.patch(fh, catch);
             let t = self.hidden();
             self.set_hidden(t);
-            for s in fb.iter() {
-                self.stmt(s, None)?;
-            }
+            self.finally_body(&fb, result)?;
             self.get_hidden(t);
             self.emit(Op::Throw);
             let end = self.here();
@@ -2565,20 +2597,8 @@ impl Compiler {
             }
             Expr::This => self.this()?,
             Expr::SuperMember(p) => {
-                self.this()?;
-                match p {
-                    MemberProp::Name(n) => {
-                        let k = self.konst(Value::str(n));
-                        self.emit(Op::Const(k));
-                    }
-                    MemberProp::Computed(x) => {
-                        self.expr(x)?;
-                        self.emit(Op::ToPropertyKey);
-                    }
-                    MemberProp::Private(_) => return unsupported("super private"),
-                }
-                self.home_fn()?;
-                self.emit(Op::SuperGet);
+                self.super_ref(p)?;
+                self.emit(Op::SuperGetBase);
             }
             Expr::SuperCall(_) => return unsupported("super()"),
             Expr::NewTarget => match self.fn_hops() {
@@ -2806,6 +2826,17 @@ impl Compiler {
                 self.this()?;
             }
             Expr::Paren(inner) if matches!(**inner, Expr::Member { .. }) => self.callee_with_this(inner)?,
+            Expr::Paren(inner) if matches!(&**inner, Expr::OptChain(m) if matches!(**m, Expr::Member { .. })) => {
+                // (a?.b)() keeps `a` as this; a short-circuited chain gives undefined, undefined.
+                let Expr::OptChain(m) = &**inner else { return unsupported("optional chain") };
+                let saved = self.chain_start();
+                self.callee_with_this(m)?;
+                let done = self.emit(Op::Jump(0));
+                self.chain_end(saved);
+                self.emit(Op::Undef);
+                let h = self.here();
+                self.patch(done, h);
+            }
             Expr::Ident(n) if self.resolve(n).is_none() && (self.in_with() || self.fns.iter().any(|f| f.is_eval)) => {
                 // Inside `with`, the object holding the name is the `this` of the call.
                 let strict = self.f().strict;
@@ -2910,6 +2941,22 @@ impl Compiler {
     }
 
     /// Flags of a direct eval made here (see `Op::CallEval`).
+    /// Pushes `this key base` for a super property reference (MakeSuperPropertyReference).
+    fn super_ref(&mut self, p: &MemberProp) -> CR<()> {
+        self.this()?;
+        match p {
+            MemberProp::Name(n) => {
+                let k = self.konst(Value::str(n));
+                self.emit(Op::Const(k));
+            }
+            MemberProp::Computed(x) => self.expr(x)?,
+            MemberProp::Private(_) => return unsupported("super private"),
+        }
+        self.home_fn()?;
+        self.emit(Op::SuperBase);
+        Ok(())
+    }
+
     fn eval_flags(&mut self) -> u32 {
         let mut flags = 0;
         if self.f().strict {
@@ -2933,7 +2980,9 @@ impl Compiler {
             if !f.global {
                 global = false;
                 flags |= 4;
-                flags |= 8;
+                if f.is_method {
+                    flags |= 8;
+                }
             }
             break;
         }
@@ -3082,6 +3131,27 @@ impl Compiler {
                     MemberProp::Private(_) => return unsupported("private"),
                 }
             }
+            Expr::SuperMember(p) => {
+                self.super_ref(p)?;
+                self.emit(Op::Swap);
+                self.emit(Op::ToPropertyKey);
+                self.emit(Op::Swap);
+                self.emit(Op::Dup3);
+                self.emit(Op::SuperGetBase);
+                self.emit(Op::ToNumeric);
+                // this key base old
+                if !prefix {
+                    self.emit(Op::Dup);
+                    self.emit(Op::Rot5);
+                    // old this key base old
+                    self.emit(op);
+                    self.emit(Op::SuperSetBase { strict });
+                    self.emit(Op::Pop);
+                } else {
+                    self.emit(op);
+                    self.emit(Op::SuperSetBase { strict });
+                }
+            }
             Expr::Paren(inner) => return self.update(inc, prefix, inner),
             _ => {
                 self.expr(target)?;
@@ -3130,21 +3200,9 @@ impl Compiler {
                     self.assign_to_expr(e)?;
                 }
                 Expr::SuperMember(p) => {
-                    self.this()?;
-                    match p {
-                        MemberProp::Name(n) => {
-                            let k = self.konst(Value::str(n));
-                            self.emit(Op::Const(k));
-                        }
-                        MemberProp::Computed(x) => {
-                            self.expr(x)?;
-                            self.emit(Op::ToPropertyKey);
-                        }
-                        MemberProp::Private(_) => return unsupported("super private"),
-                    }
+                    self.super_ref(p)?;
                     self.expr(value)?;
-                    self.home_fn()?;
-                    self.emit(Op::SuperSet { strict });
+                    self.emit(Op::SuperSetBase { strict });
                 }
                 _ => {
                     self.expr(e)?;
@@ -3204,6 +3262,42 @@ impl Compiler {
                         self.expr(value)?;
                         self.emit(Op::Bin(op));
                         self.set_var(n);
+                    }
+                }
+            }
+            (Some(op), Pattern::Expr(e)) if matches!(strip_paren(e), Expr::SuperMember(_)) => {
+                let Expr::SuperMember(p) = strip_paren(e) else { return unsupported("super") };
+                self.super_ref(p)?;
+                // GetValue converts the key once; the same key is used by PutValue.
+                self.emit(Op::Swap);
+                self.emit(Op::ToPropertyKey);
+                self.emit(Op::Swap);
+                self.emit(Op::Dup3);
+                self.emit(Op::SuperGetBase);
+                match op {
+                    BinOp::And | BinOp::Or | BinOp::Nullish => {
+                        let j = match op {
+                            BinOp::And => self.emit(Op::JumpIfFalseKeep(0)),
+                            BinOp::Or => self.emit(Op::JumpIfTrueKeep(0)),
+                            _ => self.emit(Op::JumpIfNotNullishKeep(0)),
+                        };
+                        self.expr(value)?;
+                        self.emit(Op::SuperSetBase { strict });
+                        let done = self.emit(Op::Jump(0));
+                        let h = self.here();
+                        self.patch(j, h);
+                        // this key base v -> v
+                        self.emit(Op::Rot4);
+                        self.emit(Op::Pop);
+                        self.emit(Op::Pop);
+                        self.emit(Op::Pop);
+                        let h = self.here();
+                        self.patch(done, h);
+                    }
+                    _ => {
+                        self.expr(value)?;
+                        self.emit(Op::Bin(op));
+                        self.emit(Op::SuperSetBase { strict });
                     }
                 }
             }

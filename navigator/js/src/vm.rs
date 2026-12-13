@@ -2011,6 +2011,64 @@ impl Vm {
                 self.push(a);
                 self.push(b);
             }
+            Op::Rot5 => {
+                let e = self.pop();
+                let d = self.pop();
+                let c = self.pop();
+                let b = self.pop();
+                let a = self.pop();
+                self.push(e);
+                self.push(a);
+                self.push(b);
+                self.push(c);
+                self.push(d);
+            }
+            Op::Dup3 => {
+                let c = self.peek(0);
+                let b = self.peek(1);
+                let a = self.peek(2);
+                self.push(a);
+                self.push(b);
+                self.push(c);
+            }
+            Op::SuperBase => {
+                let f = self.pop();
+                let home = match f {
+                    Value::Obj(fo) => match &self.obj(fo).kind {
+                        Kind::Function(c) => c.home,
+                        _ => None,
+                    },
+                    _ => None,
+                };
+                let Some(h) = home else { return self.type_error("'super' keyword unexpected here") };
+                let base = match self.obj(h).proto {
+                    Some(p) => Value::Obj(p),
+                    None => Value::Null,
+                };
+                self.push(base);
+            }
+            Op::SuperGetBase => {
+                let base = self.pop();
+                let k = self.pop();
+                let this = self.pop();
+                let key = self.to_property_key(&k)?;
+                let Value::Obj(p) = base else { return self.type_error("Cannot read properties of null (super)") };
+                let v = self.get_with_receiver(p, &key, this)?;
+                self.push(v);
+            }
+            Op::SuperSetBase { strict } => {
+                let v = self.pop();
+                let base = self.pop();
+                let k = self.pop();
+                let this = self.pop();
+                let key = self.to_property_key(&k)?;
+                let Value::Obj(p) = base else { return self.type_error("Cannot set properties of null (super)") };
+                let ok = self.set(p, key, v.clone(), this)?;
+                if !ok && strict {
+                    return self.type_error("Cannot assign to read only property");
+                }
+                self.push(v);
+            }
             Op::Rot4 => {
                 let d = self.pop();
                 let c = self.pop();
