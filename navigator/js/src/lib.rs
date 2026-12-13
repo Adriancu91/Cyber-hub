@@ -10,7 +10,9 @@
 extern crate alloc;
 
 pub mod ast;
+mod json_check;
 pub mod lexer;
+pub mod module;
 pub mod parser;
 mod parser_expr;
 pub mod regexp;
@@ -123,8 +125,9 @@ impl<H: Host> Engine<H> {
     }
 
     /// Loads, links and evaluates `source` as a Module named `name`.
-    pub fn eval_module(&mut self, source: &str, _name: &str) -> Result<(), JsError> {
-        self.parse(source, true)?;
+    pub fn eval_module(&mut self, source: &str, name: &str) -> Result<(), JsError> {
+        let prog = self.parse(source, true)?;
+        module::load_and_link(&mut self.host, name, &prog, self.limits.max_nesting)?;
         Err(JsError::Unsupported("modules not written yet".into()))
     }
 

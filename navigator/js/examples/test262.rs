@@ -366,6 +366,20 @@ fn run_mode(
         };
     }
 
+    // Resolution-time negative tests: loading and linking must fail before anything runs (the harness
+    // cannot change module resolution).
+    if meta.negative_phase.as_deref() == Some("resolution") && module {
+        return match engine.eval_module(&source, &name) {
+            Err(JsError::Thrown { name, .. }) if Some(name.as_str()) == meta.negative_type.as_deref() => ("pass".into(), String::new()),
+            Err(JsError::Unsupported(w)) => ("unsupported".into(), w),
+            Err(e) => {
+                let (st, why) = err_text(&e);
+                (st, format!("aștepta {:?} la rezolvare, a primit {why}", meta.negative_type))
+            }
+            Ok(()) => ("fail".into(), format!("aștepta {:?} la rezolvare, modulul s-a legat", meta.negative_type)),
+        };
+    }
+
     if !raw {
         let mut files: Vec<String> = vec!["assert.js".into(), "sta.js".into()];
         if flag(meta, "async") {
