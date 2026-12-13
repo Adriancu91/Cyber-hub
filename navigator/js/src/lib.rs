@@ -13,6 +13,7 @@ pub mod ast;
 pub mod lexer;
 pub mod parser;
 mod parser_expr;
+pub mod regexp;
 mod unicode_tables;
 
 use alloc::string::String;

@@ -236,6 +236,8 @@ pub enum Expr {
     NewTarget,
     ImportMeta,
     ImportCall(Box<Expr>, Option<Box<Expr>>),
+    /// `import.defer(x)` (phase 1) / `import.source(x)` (phase 2) — proposals tested by test262.
+    ImportPhaseCall(u8, Box<Expr>),
     Array(Vec<Option<Arg>>),
     Object(Vec<ObjProp>),
     Function(Rc<Function>),
@@ -267,6 +269,8 @@ pub enum ModuleName {
 
 #[derive(Clone, Debug)]
 pub struct ImportDecl {
+    /// 0 = normal, 1 = `import defer`, 2 = `import source` (proposals tested by test262).
+    pub phase: u8,
     pub default: Option<String>,
     pub namespace: Option<String>,
     /// (imported name, local name)

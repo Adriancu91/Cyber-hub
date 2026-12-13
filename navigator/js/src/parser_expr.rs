@@ -5,7 +5,6 @@ use crate::lexer::Tok;
 use crate::parser::{DeclKind, Fctx, Parser, R};
 use alloc::boxed::Box;
 use alloc::rc::Rc;
-use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
 
@@ -612,7 +611,12 @@ impl Parser {
                 self.leave();
                 return self.err("cannot use new with import()");
             }
-            self.import_expression()
+            let e = self.import_expression();
+            if matches!(e, Ok(Expr::ImportPhaseCall(..))) {
+                self.leave();
+                return self.err("cannot use new with an import call");
+            }
+            e
         } else {
             self.primary()
         };
@@ -682,7 +686,18 @@ impl Parser {
         self.advance()?; // import
         if self.eat(".")? {
             if self.is_kw("defer") || self.is_kw("source") {
-                return self.unsup("import phases (proposal, not in ECMA-262)");
+                let phase = if self.is_kw("defer") { 1 } else { 2 };
+                self.advance()?;
+                if !self.is("(") {
+                    return self.err("expected '(' after import phase");
+                }
+                self.advance()?;
+                if self.is(")") || self.is("...") {
+                    return self.err("import phase call needs one argument");
+                }
+                let spec = self.assign(false)?;
+                self.expect(")")?;
+                return Ok(Expr::ImportPhaseCall(phase, Box::new(spec)));
             }
             if !self.is_kw("meta") {
                 return self.err("expected import.meta");
@@ -744,15 +759,14 @@ impl Parser {
                 self.prev_end = t.end;
                 self.tok = next;
                 let Tok::Regex { body, flags } = t.tok else { return self.err_at("bad regular expression", pos) };
-                let mut seen = String::new();
-                for c in flags.chars() {
-                    if !"dgimsuyv".contains(c) || seen.contains(c) {
-                        return self.err_at("invalid regular expression flags", pos);
-                    }
-                    seen.push(c);
-                }
-                if seen.contains('u') && seen.contains('v') {
+                if !crate::regexp::valid_flags(&flags) {
                     return self.err_at("invalid regular expression flags", pos);
+                }
+                let cps: Vec<u32> = body.chars().map(|c| c as u32).collect();
+                match crate::regexp::parse(&cps, &flags) {
+                    Ok(_) => {}
+                    Err(crate::regexp::RegexError::Syntax(m)) => return self.err_at(m, pos),
+                    Err(crate::regexp::RegexError::TooDeep) => return self.unsup("regular expression nested too deeply"),
                 }
                 Ok(Expr::Regex { body, flags })
             }

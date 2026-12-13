@@ -1694,7 +1694,7 @@ impl Parser {
 
     fn import_decl(&mut self) -> R<Stmt> {
         self.advance()?; // import
-        let mut d = ImportDecl { default: None, namespace: None, named: Vec::new(), specifier: Vec::new(), attributes: Vec::new() };
+        let mut d = ImportDecl { phase: 0, default: None, namespace: None, named: Vec::new(), specifier: Vec::new(), attributes: Vec::new() };
         if let Tok::Str { .. } = self.tok.tok {
             d.specifier = self.module_specifier()?;
             d.attributes = self.with_clause()?;
@@ -1702,10 +1702,42 @@ impl Parser {
             return Ok(Stmt::Import(Box::new(d)));
         }
         let mut need_more = true;
-        if self.is_kw("defer") || self.is_kw("source") {
-            let next = self.peek()?;
-            if matches!(next.tok, Tok::P("*")) || matches!(&next.tok, Tok::Ident { name, .. } if name != "from") {
-                return self.unsup("import phases (proposal, not in ECMA-262)");
+        if self.is_kw("defer") && matches!(self.peek()?.tok, Tok::P("*")) {
+            // `import defer * as ns from "m"`
+            self.advance()?;
+            self.advance()?;
+            self.expect_kw("as")?;
+            let pos = self.tok.start;
+            let n = self.binding_ident()?;
+            self.declare(&n, DeclKind::Lexical, pos)?;
+            d.phase = 1;
+            d.namespace = Some(n);
+            self.expect_kw("from")?;
+            d.specifier = self.module_specifier()?;
+            d.attributes = self.with_clause()?;
+            self.semicolon()?;
+            return Ok(Stmt::Import(Box::new(d)));
+        }
+        if self.is_kw("source") {
+            // `import source x from "m"` (two-token lookahead: binding, then `from`).
+            let save = self.lex.pos;
+            let a = self.lex.next();
+            let b = self.lex.next();
+            self.lex.pos = save;
+            if let (Ok(a), Ok(b)) = (a, b) {
+                if matches!(a.tok, Tok::Ident { .. }) && matches!(&b.tok, Tok::Ident { name, escaped: false } if name == "from") {
+                    self.advance()?;
+                    let pos = self.tok.start;
+                    let n = self.binding_ident()?;
+                    self.declare(&n, DeclKind::Lexical, pos)?;
+                    d.phase = 2;
+                    d.default = Some(n);
+                    self.expect_kw("from")?;
+                    d.specifier = self.module_specifier()?;
+                    d.attributes = self.with_clause()?;
+                    self.semicolon()?;
+                    return Ok(Stmt::Import(Box::new(d)));
+                }
             }
         }
         if matches!(self.tok.tok, Tok::Ident { .. }) {

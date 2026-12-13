@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Generates src/unicode_tables.rs from the official Unicode Character Database files.
 
-Usage: python3 tools/gen_unicode.py <folder with DerivedCoreProperties.txt and DerivedGeneralCategory.txt>
+Usage: python3 tools/gen_unicode.py <folder with DerivedCoreProperties.txt, DerivedGeneralCategory.txt and
+PropertyValueAliases.txt>
 Source: https://www.unicode.org/Public/17.0.0/ucd/ (DerivedCoreProperties.txt,
-extracted/DerivedGeneralCategory.txt), Unicode 17.0.0 — the version test262 e4a5a93b tests.
+extracted/DerivedGeneralCategory.txt, PropertyValueAliases.txt), Unicode 17.0.0 — the version test262 e4a5a93b tests.
 """
 import sys, os
 
@@ -39,6 +40,26 @@ def emit(name, ranges):
         s += "    " + " ".join(f"(0x{a:X}, 0x{b:X})," for a, b in ranges[i:i + 6]) + "\n"
     return s + "];\n\n"
 
+def read_values(path, prop):
+    vals = set()
+    for line in open(path, encoding='utf-8'):
+        line = line.split('#', 1)[0].strip()
+        if not line:
+            continue
+        parts = [x.strip() for x in line.split(';')]
+        if parts[0] != prop:
+            continue
+        for v in parts[1:]:
+            if v and v != 'n/a':
+                vals.add(v)
+    return sorted(vals)
+
+def emit_names(name, vals):
+    s = f"pub static {name}: &[&str] = &[\n"
+    for i in range(0, len(vals), 8):
+        s += "    " + " ".join(f'"{v}",' for v in vals[i:i + 8]) + "\n"
+    return s + "];\n\n"
+
 def main():
     d = sys.argv[1]
     dcp = os.path.join(d, 'DerivedCoreProperties.txt')
@@ -49,6 +70,11 @@ def main():
     out += emit("ID_START", read_prop(dcp, 'ID_Start'))
     out += emit("ID_CONTINUE", read_prop(dcp, 'ID_Continue'))
     out += emit("SPACE_SEPARATOR", read_prop(dgc, 'Zs'))
+    pva = os.path.join(d, 'PropertyValueAliases.txt')
+    out += "/// Values and aliases of General_Category (PropertyValueAliases.txt), sorted.\n"
+    out += emit_names("GC_VALUES", read_values(pva, 'gc'))
+    out += "/// Values and aliases of Script / Script_Extensions (PropertyValueAliases.txt), sorted.\n"
+    out += emit_names("SCRIPT_VALUES", read_values(pva, 'sc'))
     here = os.path.dirname(os.path.abspath(__file__))
     open(os.path.join(here, '..', 'src', 'unicode_tables.rs'), 'w').write(out)
 
