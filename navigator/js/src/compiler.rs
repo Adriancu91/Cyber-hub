@@ -182,6 +182,8 @@ pub enum Op {
     ForInNext { slot: u32, exit: u32 },
     RequireObjectCoercible,
     TemplateObject(u32),
+    /// A regular expression literal: (body, flags) constants.
+    RegExpLit(u32, u32),
     Arguments,
     /// Creates a class: [heritage] ctor -> F proto. The name is constant `name`, or the property key on the
     /// stack under the operands when `name_from_stack`.
@@ -2936,7 +2938,11 @@ impl Compiler {
                 }
                 self.emit(Op::Call(1 + lit.exprs.len() as u32));
             }
-            Expr::Regex { .. } => return unsupported("RegExp literals"),
+            Expr::Regex { body, flags } => {
+                let kb = self.konst(Value::str(body));
+                let kf = self.konst(Value::str(flags));
+                self.emit(Op::RegExpLit(kb, kf));
+            }
             Expr::Ident(n) => {
                 if n == "undefined" && self.resolve(n).is_none() && !self.in_with() {
                     self.get_var(n);

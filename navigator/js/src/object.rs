@@ -181,7 +181,9 @@ pub enum Kind {
     Generator(Box<crate::vm::GenState>),
     Promise(Box<crate::vm::PromiseState>),
     Date(f64),
-    RegExp { source: JsStr, flags: JsStr },
+    RegExp(Box<crate::regexp_builtins::ReData>),
+    /// %RegExpStringIteratorPrototype% instances (22.2.9).
+    RegExpStringIter { r: ObjId, s: JsStr, global: bool, full: bool, done: bool },
     Map(Vec<Option<(Value, Value)>>),
     Set(Vec<Option<Value>>),
     WeakMap(Vec<Option<(Value, Value)>>),
@@ -279,6 +281,7 @@ pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::
             }
         }
         Kind::TypedArray(v) | Kind::DataView(v) => out.push(Value::Obj(v.buf)),
+        Kind::RegExpStringIter { r, .. } => out.push(Value::Obj(*r)),
         Kind::DisposeStack(v) => {
             for (a, b) in v {
                 out.push(a.clone());

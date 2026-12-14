@@ -536,15 +536,9 @@ pub fn split(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Va
     Ok(Value::Obj(vm.new_array(out)))
 }
 
-/// RegExpCreate(pattern, flags) through the realm's RegExp constructor (absent until RegExp exists).
+/// RegExpCreate(pattern, flags).
 fn regexp_create(vm: &mut Vm, pattern: &Value, flags: &str) -> Res<Value> {
-    let g = vm.global;
-    let c = vm.get(g, &PropKey::from_str("RegExp"))?;
-    if !vm.is_constructor(&c) {
-        return vm.fatal(crate::JsError::Unsupported("RegExp".into()));
-    }
-    let p = if pattern.is_undefined() { Value::str("") } else { Value::Str(vm.to_string(pattern)?) };
-    vm.construct(&c, &[p, Value::str(flags)], None)
+    crate::regexp_builtins::regexp_create(vm, pattern, &Value::str(flags))
 }
 
 fn match_like(vm: &mut Vm, t: Value, args: &[Value], sym: SymId, flags: &str, name: &str) -> Res<Value> {

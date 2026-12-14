@@ -212,6 +212,9 @@ pub struct Intrinsics {
     pub dataview_proto: Option<ObjId>,
     pub date_proto: Option<ObjId>,
     pub string_iter_proto: Option<ObjId>,
+    pub regexp_proto: Option<ObjId>,
+    pub regexp_ctor: Option<ObjId>,
+    pub regexp_string_iter_proto: Option<ObjId>,
     pub errors: Vec<(String, ObjId, ObjId)>,
     pub array_values: Option<ObjId>,
     pub throw_type_error: Option<ObjId>,
@@ -3492,6 +3495,11 @@ impl Vm {
                 if self.peek(0).is_nullish() {
                     return self.type_error("Cannot destructure undefined or null");
                 }
+            }
+            Op::RegExpLit(b, f) => {
+                let (Value::Str(body), Value::Str(flags)) = (self.konst(b), self.konst(f)) else { return self.type_error("bad regular expression literal") };
+                let r = crate::regexp_builtins::literal(self, &body, &flags)?;
+                self.push(r);
             }
             Op::TemplateObject(i) => {
                 let code = self.code();
