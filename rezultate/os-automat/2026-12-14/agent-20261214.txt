@@ -188,3 +188,32 @@ Nu apar erori sau avertismente.
 
 **Abateri:** nicio eroare si niciun avertisment. Placa raporteaza totusi incarcare 0, desi consuma peste 100 W, deci citirea incarcarii pare nesigura. Testul 3/3 nu s-a terminat inca.
 
+2026-12-14 03:31 tura 246
+**Ruleaza acum:** automatul este la ultimul test (3 din 3), `test-placa` pe date reale, cu 400.000 de pasi. Jurnalul nu arata inca pasi, viteza sau pierderi. Nicio lucrare in coada. Calculatorul e pornit de aproximativ 8 ore si 34 de minute.
+
+**Placa video:** 50°C, nucleul la 1785 MHz, memoria la 9501 MHz, regim maxim (P0). Consuma intre 109 si 116 W, din limita de 290 W. Nu incetineste din cauza caldurii.
+
+**Memoria calculatorului:** aproximativ 4,9 GiB folositi, aproximativ 123 GiB liberi.
+
+**De urmarit:** desi testul ruleaza, placa raporteaza incarcare 0 la nucleu si la memorie. Nu apar erori sau avertismente. Reteaua functioneaza (100 Mb/s).
+
+2026-12-14 03:42 tura 251
+**Ce ruleaza:** lista automata, ultimul pas (3/3): testul pe placa video cu date reale, planificat la 400.000 de pasi. Nu sunt lucrari separate in coada. Calculatorul e pornit de aproximativ 8 h 45 min.
+
+**Cifre:** placa video are 50 °C, merge la turatie maxima (ceas 1785 MHz, memorie 9501 MHz) si consuma 106–116 W din limita de 290 W. Nu incetineste din cauza caldurii. Memoria calculatorului e mult libera (~123 GiB), iar programul foloseste ~4,9 GiB.
+
+**Lipsesc:** in aceste randuri nu apar pasul curent, viteza sau pierderile testului.
+
+**Abateri:** nu sunt erori sau avertismente. Ciudat: incarcarea placii apare 0, desi consuma peste 100 W. Reteaua e conectata la 100 Mb/s.
+
+2026-12-14 03:53 tura 256
+**Ce ruleaza:** lista automata e la ultimul test din 3 (test pe placa video, 400.000 de pasi, cu salvare la fiecare 20.000). Calculatorul e pornit de aproximativ 8 ore si 55 de minute.
+
+**Pasi, viteza, pierderi:** jurnalul nou nu are inca cifre de la test, doar citiri de la placa video.
+
+**Placa video:** are 50–51 °C si consuma 106 W din limita de 290 W. Nucleul merge la 1785 MHz, iar memoria la 9501 MHz, in starea de performanta maxima. Nu incetineste din cauza caldurii.
+
+**Abatere:** incarcarea placii apare 0% (nucleu si memorie), desi testul figureaza ca pornit. Nu exista erori sau avertismente.
+
+**Memoria si reteaua:** memoria are 4,9 GiB folositi si circa 123 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
