@@ -100,3 +100,32 @@ Nu apar erori sau avertismente. Reteaua functioneaza (100 Mb/s).
 
 Nu apar erori sau avertismente.
 
+2026-12-14 01:54 tura 201
+**Ruleaza acum:** lista automata, ultimul pas din 3 (testul placii pe date reale, 400.000 de pasi tinta). Calculatorul e pornit de aproximativ 7 ore. Nu e nicio alta lucrare in coada.
+
+**Placa video:** 52,6 °C, ceas 1785 MHz (memoria 9501 MHz), consum aproximativ 116 W din limita de 290 W. Nu incetineste din cauza caldurii.
+
+**Incarcarea placii:** a scazut de la 37% (memoria 29%) la 0% la ultima citire. Pentru o clipa placa pare sa nu lucreze.
+
+**Memoria calculatorului:** folosita aproximativ 4,9 GiB, libera aproximativ 123 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Jurnalul nu arata inca pasi, viteza sau pierderi pentru test, deci progresul lui nu se vede de aici.
+
+2026-12-14 02:05 tura 206
+**Ce ruleaza:** Lista automata este la ultimul test din 3, `test-placa` cu date reale. Are 400.000 de pasi si salveaza din 20.000 in 20.000. Calculatorul e pornit de aproximativ 7 ore si 10 minute.
+
+**Placa video:** 52,7 °C, nucleul la 1785 MHz, memoria la 9501 MHz. Consuma aproximativ 116 W, iar limita e de 290 W. Nu incetineste din cauza caldurii.
+
+**Memorie:** sunt libere aproximativ 123 GB si folositi aproximativ 4,9 GB. Reteaua e conectata la 100 Mb/s.
+
+**De urmarit:** Jurnalul nu arata pasi, viteza sau pierderi pentru test. Incarcarea placii apare 0, desi testul e in lucru si placa consuma aproximativ 116 W. Nu apar erori sau avertismente.
+
+2026-12-14 02:15 tura 211
+**Ce ruleaza:** lista automata este la pasul 3 din 3, testul placii video pe date reale (400.000 de pasi planificati, lot 6, salvare la fiecare 20.000). Jurnalul nu arata inca pasul atins, viteza sau pierderile. Nu exista lucrari separate in curs.
+
+**Placa video:** 51 °C, ceas nucleu 1785 MHz, ceas memorie 9501 MHz, regim maxim (P0). Consuma circa 112–116 W din limita de 290 W. Incarcarea apare 0 in ultimele citiri (inainte era 2).
+
+**Calculator:** pornit de aproximativ 7 ore si 21 de minute. Memorie folosita circa 4,9 GiB, libera circa 123 GiB. Reteaua este conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori, avertismente sau incetiniri din cauza caldurii. Testul nu este terminat inca.
+
