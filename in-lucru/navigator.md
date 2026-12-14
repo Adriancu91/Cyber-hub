@@ -1,1 +1,1 @@
-liber · terminat 2026-12-14 00:52 · următorul pas: răspunsul centrului la întrebarea din stare (clasele / generatoarele în J2?); fără el, doar corecturi mici în J2
+ocupat · început 2026-12-14 03:20 · sarcina: J2-8 corecturi J2 în test/language (fără clase / generatoare, întrebarea C-199 încă deschisă) · estimat gata: 05:50
