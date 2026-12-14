@@ -1,1 +1,1 @@
-ocupat · început 2026-12-14 21:12 · sarcina: verdictul R-S1…R-S3 al predării „scurgerea #513” pe proba cand-691c (8cd624c, 20 000 de pași) · estimat gata: 22:30
+liber · terminat 2026-12-14 21:12 (sesiunea 460, începută 21:12) · următorul pas: G1–G3 pe proba P6-470 (`c7b20f3`); R-S1…R-S3 + 3.8 pe prima noapte lungă în OS; proba 1.4 cu `c198_lot::judge`; proba A/B 2.4 cu `c198_ecran::judge`
