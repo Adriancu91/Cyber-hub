@@ -1,1 +1,1 @@
-liber · terminat 2026-12-14 10:15 (sesiunea 459, începută 09:08) · următorul pas: verdictul R-S1…R-S3 + 3.8 pe noaptea cu reparația (`31c1349` în OS); proba 1.4 cu `c198_lot::judge`; proba A/B 2.4 cu `c198_ecran::judge`
+ocupat · început 2026-12-14 21:12 · sarcina: verdictul R-S1…R-S3 al predării „scurgerea #513” pe proba cand-691c (8cd624c, 20 000 de pași) · estimat gata: 22:30
