@@ -287,6 +287,9 @@ struct TestHost {
 }
 
 impl Host for TestHost {
+    fn now_ms(&mut self) -> f64 {
+        std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs_f64() * 1000.0).unwrap_or(0.0).floor()
+    }
     fn print(&mut self, text: &str) {
         self.printed.push_str(text);
         self.printed.push('\n');

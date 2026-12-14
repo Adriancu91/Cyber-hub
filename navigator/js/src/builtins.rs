@@ -685,8 +685,10 @@ pub fn setup(vm: &mut Vm) {
     crate::regexp_builtins::setup(vm);
     crate::iterhelpers::setup(vm);
     crate::disposable::setup(vm);
+    crate::disposable::setup_async(vm);
     crate::proxy::setup(vm);
     crate::uri::setup(vm);
+    crate::selfhost::setup(vm);
 }
 
 fn getter_setter_proto(vm: &mut Vm, object_proto: ObjId) {

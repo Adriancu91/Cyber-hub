@@ -169,7 +169,8 @@ pub fn record_of(name: &str, prog: &Program) -> Result<ModuleRecord, JsError> {
         match m.imports.iter().find(|i| i.local == local) {
             None => m.local_exports.push(e),
             Some(ie) => match &ie.import {
-                ImportName::Namespace => m.local_exports.push(e),
+                // A re-exported namespace import is an indirect `export * as` (ParseModule step 10.a.ii).
+                ImportName::Namespace => m.indirect_exports.push(ExportEntry { export: e.export, request: Some(ie.request), import: None, local: None }),
                 ImportName::Name(n) => m.indirect_exports.push(ExportEntry { export: e.export, request: Some(ie.request), import: Some(n.clone()), local: None }),
             },
         }

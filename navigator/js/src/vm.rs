@@ -219,6 +219,7 @@ pub struct Intrinsics {
     pub iter_helper_proto: Option<ObjId>,
     pub wrap_valid_proto: Option<ObjId>,
     pub disposable_stack_proto: Option<ObjId>,
+    pub async_disposable_stack_proto: Option<ObjId>,
     pub errors: Vec<(String, ObjId, ObjId)>,
     pub array_values: Option<ObjId>,
     pub throw_type_error: Option<ObjId>,
@@ -456,6 +457,19 @@ impl Vm {
         Ok(())
     }
 
+    /// A SuppressedError { error, suppressed } (DisposeResources step 3.e.iii).
+    pub fn suppressed_error(&mut self, e: Value, old: Value) -> Value {
+        let err = self.make_error("SuppressedError", "");
+        if let Value::Obj(eo) = err {
+            if let Some(obj) = self.obj_mut(eo) {
+                obj.props.remove(&PropKey::from_str("message"));
+                obj.props.insert(PropKey::from_str("error"), Prop::data(e, true, false, true));
+                obj.props.insert(PropKey::from_str("suppressed"), Prop::data(old, true, false, true));
+            }
+        }
+        err
+    }
+
     /// DisposeResources: calls the dispose methods in reverse order; errors are chained with
     /// SuppressedError. `completion` = Some(exception) when the scope is left by a throw.
     pub fn dispose_resources(&mut self, st: &Value, mut completion: Option<Value>) -> Res<()> {
@@ -466,23 +480,13 @@ impl Vm {
             },
             _ => Vec::new(),
         };
-        for (value, method) in list.into_iter().rev() {
+        for (value, method, _) in list.into_iter().rev() {
             if let Err(e) = self.call(&method, value, &[]) {
                 if self.fatal.is_some() {
                     return Err(Value::Empty);
                 }
                 completion = Some(match completion {
-                    Some(old) => {
-                        let err = self.make_error("SuppressedError", "");
-                        if let Value::Obj(eo) = err {
-                            if let Some(obj) = self.obj_mut(eo) {
-                                obj.props.remove(&PropKey::from_str("message"));
-                                obj.props.insert(PropKey::from_str("error"), Prop::data(e, true, false, true));
-                                obj.props.insert(PropKey::from_str("suppressed"), Prop::data(old, true, false, true));
-                            }
-                        }
-                        err
-                    }
+                    Some(old) => self.suppressed_error(e, old),
                     None => e,
                 });
             }
@@ -1566,6 +1570,12 @@ impl Vm {
         if let Some(obj) = self.obj_mut(o) {
             obj.props.insert(PropKey::from_str("length"), Prop::data(Value::Num(t.length as f64), false, false, true));
             obj.props.insert(PropKey::from_str("name"), Prop::data(Value::Str(t.name.clone()), false, false, true));
+            // Sloppy plain functions: own `arguments` / `caller` set to null (an extension 17.1 allows), so
+            // reading them never reaches the throwing accessors of %Function.prototype%.
+            if !t.strict && t.kind == crate::ast::FnKind::Normal && !t.is_generator && !t.is_async && !t.is_arrow {
+                obj.props.insert(PropKey::from_str("arguments"), Prop::data(Value::Null, false, false, false));
+                obj.props.insert(PropKey::from_str("caller"), Prop::data(Value::Null, false, false, false));
+            }
         }
         if t.is_generator {
             let gp = if t.is_async { self.intr.async_generator_proto } else { self.intr.generator_proto };
@@ -2882,6 +2892,11 @@ impl Vm {
         self.frames.last_mut().and_then(|f| f.stack.pop()).unwrap_or(Value::Undefined)
     }
 
+    /// Pushes onto the running frame's operand stack (for native helpers of instructions).
+    pub fn push_value(&mut self, v: Value) {
+        self.push(v);
+    }
+
     fn push(&mut self, v: Value) {
         if let Some(f) = self.frames.last_mut() {
             f.stack.push(v);
@@ -3729,7 +3744,39 @@ impl Vm {
                 let o = self.alloc(Object::new(None, Kind::DisposeStack(Vec::new())));
                 self.set_hidden(slot, Value::Obj(o));
             }
-            Op::DisposeAdd { slot } => {
+            Op::DisposeAdd { slot, is_async: true } => {
+                let v = self.frames.last().and_then(|f| f.stack.last().cloned()).unwrap_or(Value::Undefined);
+                let m = if v.is_nullish() {
+                    Value::Undefined
+                } else {
+                    let Value::Obj(o) = v else { return self.type_error("await using declarations need an object with a [Symbol.asyncDispose] or [Symbol.dispose] method") };
+                    let m = crate::disposable::async_dispose_method(self, o)?;
+                    if m.is_undefined() {
+                        return self.type_error("await using declarations need an object with a [Symbol.asyncDispose] or [Symbol.dispose] method");
+                    }
+                    m
+                };
+                if let Value::Obj(st) = self.hidden(slot) {
+                    if let Some(Object { kind: Kind::DisposeStack(list), .. }) = self.obj_mut(st) {
+                        list.push((v, m, true));
+                    }
+                }
+            }
+            Op::DisposeAsyncStep { slot, end } => {
+                if crate::disposable::async_step(self, slot_obj(&self.hidden(slot)))? {
+                    self.jump(end);
+                }
+            }
+            Op::DisposeAsyncError { slot } => {
+                let e = self.pop();
+                crate::disposable::async_error(self, slot_obj(&self.hidden(slot)), e);
+            }
+            Op::DisposeAsyncEnd { slot } => {
+                if let Some(e) = crate::disposable::async_end(self, slot_obj(&self.hidden(slot))) {
+                    return Err(e);
+                }
+            }
+            Op::DisposeAdd { slot, is_async: false } => {
                 let v = self.frames.last().and_then(|f| f.stack.last().cloned()).unwrap_or(Value::Undefined);
                 if !v.is_nullish() {
                     let Value::Obj(o) = v else { return self.type_error("using declarations need an object with a [Symbol.dispose] method") };
@@ -3742,7 +3789,7 @@ impl Vm {
                     }
                     if let Value::Obj(st) = self.hidden(slot) {
                         if let Some(Object { kind: Kind::DisposeStack(list), .. }) = self.obj_mut(st) {
-                            list.push((v, m));
+                            list.push((v, m, false));
                         }
                     }
                 }
@@ -5348,6 +5395,13 @@ fn compatible_desc(cur: &Desc, d: &Desc) -> bool {
         }
     }
     true
+}
+
+fn slot_obj(v: &Value) -> Option<ObjId> {
+    match v {
+        Value::Obj(o) => Some(*o),
+        _ => None,
+    }
 }
 
 fn same_value_static(a: &Value, b: &Value) -> bool {
