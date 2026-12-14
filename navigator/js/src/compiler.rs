@@ -217,8 +217,16 @@ pub enum Op {
     HasPrivate { hops: u32, slot: u32 },
     /// Creates a new private name into a local slot (`kind` 1 field, 2 method, 3 accessor).
     NewPrivateName { hops: u32, slot: u32, name: u32, kind: u8 },
+    /// Generators: value -> (suspends with {value, done: false}); on resume the stack has `value mode`.
     Yield,
+    /// Like Yield but the value (an inner iterator result of `yield*`) is given as it is.
     YieldDelegate,
+    /// After a yield: `value mode` -> value (mode 0 next), throws it (1 throw), or jumps to `ret` with the
+    /// value (2 return: the return path of the function).
+    GenResume { ret: u32 },
+    /// One step of `yield*` with the inner iterator in hidden slots `it` (iterator, next, received, mode):
+    /// pushes the inner result to yield, or the final value and jumps to `exit` (done) / `ret` (return).
+    YieldStarStep { it: u32, exit: u32, ret: u32 },
     Await,
     /// Generator start marker (the function returns its generator object here).
     InitialYield,
@@ -957,6 +965,7 @@ impl Compiler {
                 | Op::JumpIfNullishUndef(t)
                 | Op::PushHandler(t) => *t = target,
                 Op::IterStep { exit, .. } | Op::ForInNext { exit, .. } => *exit = target,
+                Op::GenResume { ret } => *ret = target,
                 _ => {}
             }
         }
@@ -2988,7 +2997,8 @@ impl Compiler {
                     }
                 }
             }
-            Expr::Yield { .. } | Expr::Await(_) => return unsupported("generators / async"),
+            Expr::Yield { arg, delegate } => self.yield_expr(arg.as_deref(), *delegate)?,
+            Expr::Await(_) => return unsupported("generators / async"),
             Expr::Paren(x) => self.expr(x)?,
         }
         Ok(())
@@ -3784,6 +3794,16 @@ impl Compiler {
         self.push_scope(true, false);
         let idx = self.cur_info();
         self.emit(Op::PushEnv(idx));
+        self.f().ctrl.push(Ctrl::Env);
+        let r = self.class_body(c, name, name_from_stack);
+        self.f().ctrl.pop();
+        r?;
+        self.emit(Op::PopEnv);
+        self.pop_scope();
+        Ok(())
+    }
+
+    fn class_body(&mut self, c: &Class, name: Option<&str>, name_from_stack: bool) -> CR<()> {
         let mut name_slot = None;
         if let Some(n) = &c.name {
             let slot = self.bind(n, BKind::Const);
@@ -3951,8 +3971,75 @@ impl Compiler {
             self.emit(Op::InitLocal { hops: 0, slot });
         }
         self.emit(Op::FinishClass);
-        self.emit(Op::PopEnv);
-        self.pop_scope();
+        Ok(())
+    }
+
+    /// The `return` path of a generator resumed by `return(value)`: the value is on the stack.
+    fn return_path(&mut self) -> CR<()> {
+        if self.has_cleanup() {
+            let t = self.hidden();
+            self.set_hidden(t);
+            self.cleanup_all()?;
+            let hops = u32::from(self.f().body_env);
+            self.emit(Op::GetLocalRaw { hops, slot: t });
+        }
+        self.emit(Op::Return);
+        Ok(())
+    }
+
+    fn yield_expr(&mut self, arg: Option<&Expr>, delegate: bool) -> CR<()> {
+        if self.f().is_async {
+            return unsupported("async generators");
+        }
+        if !delegate {
+            match arg {
+                Some(a) => self.expr(a)?,
+                None => {
+                    self.emit(Op::Undef);
+                }
+            }
+            self.emit(Op::Yield);
+            let j = self.emit(Op::GenResume { ret: 0 });
+            let skip = self.emit(Op::Jump(0));
+            let r = self.here();
+            self.patch(j, r);
+            self.return_path()?;
+            let end = self.here();
+            self.patch(skip, end);
+            return Ok(());
+        }
+        match arg {
+            Some(a) => self.expr(a)?,
+            None => {
+                self.emit(Op::Undef);
+            }
+        }
+        self.emit(Op::GetIterator);
+        let it = self.hidden();
+        self.hidden();
+        self.hidden();
+        self.hidden();
+        let hops = self.hops_to_fn_scope();
+        self.emit(Op::InitLocal { hops, slot: it + 1 });
+        self.emit(Op::InitLocal { hops, slot: it });
+        self.emit(Op::Undef);
+        self.emit(Op::InitLocal { hops, slot: it + 2 });
+        self.emit(Op::Num(0.0));
+        self.emit(Op::InitLocal { hops, slot: it + 3 });
+        let code = self.hid_code(it);
+        let top = self.here();
+        let step = self.emit(Op::YieldStarStep { it: code, exit: 0, ret: 0 });
+        self.emit(Op::YieldDelegate);
+        self.emit(Op::InitLocal { hops, slot: it + 3 });
+        self.emit(Op::InitLocal { hops, slot: it + 2 });
+        self.emit(Op::Jump(top));
+        let ret = self.here();
+        self.return_path()?;
+        let exit = self.here();
+        if let Some(Op::YieldStarStep { exit: e, ret: r, .. }) = self.f().ops.get_mut(step) {
+            *e = exit;
+            *r = ret;
+        }
         Ok(())
     }
 

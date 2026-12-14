@@ -91,7 +91,8 @@ impl FieldDef {
 
 pub struct GenState {
     pub frame: Option<Frame>,
-    pub running: bool,
+    /// 0 suspended at the start, 1 suspended at a yield, 2 executing, 3 completed.
+    pub state: u8,
 }
 
 impl GenState {
@@ -132,6 +133,8 @@ pub struct Frame {
     pub is_construct: bool,
     /// The function environment (slot 0 = this).
     pub fn_env: EnvId,
+    /// The generator object whose body this frame runs.
+    pub generator: Option<ObjId>,
 }
 
 impl Frame {
@@ -147,6 +150,9 @@ impl Frame {
         }
         if let Some(t) = &self.construct_this {
             out.push(t.clone());
+        }
+        if let Some(g) = self.generator {
+            out.push(Value::Obj(g));
         }
     }
 }
@@ -171,6 +177,8 @@ pub struct Intrinsics {
     pub error_proto: Option<ObjId>,
     pub iterator_proto: Option<ObjId>,
     pub array_iter_proto: Option<ObjId>,
+    pub generator_proto: Option<ObjId>,
+    pub generator_function_proto: Option<ObjId>,
     pub errors: Vec<(String, ObjId, ObjId)>,
     pub array_values: Option<ObjId>,
     pub throw_type_error: Option<ObjId>,
@@ -1174,7 +1182,7 @@ impl Vm {
     }
 
     pub fn make_closure(&mut self, t: &Rc<FuncTemplate>, env: EnvId) -> ObjId {
-        let p = if t.is_generator || t.is_async { self.intr.function_proto } else { self.intr.function_proto };
+        let p = if t.is_generator && !t.is_async { self.intr.generator_function_proto } else { self.intr.function_proto };
         let ctor = if t.is_arrow || t.is_generator || t.is_async || matches!(t.kind, crate::ast::FnKind::Method | crate::ast::FnKind::Getter | crate::ast::FnKind::Setter | crate::ast::FnKind::ClassField) {
             CtorKind::None
         } else {
@@ -1184,6 +1192,13 @@ impl Vm {
         if let Some(obj) = self.obj_mut(o) {
             obj.props.insert(PropKey::from_str("length"), Prop::data(Value::Num(t.length as f64), false, false, true));
             obj.props.insert(PropKey::from_str("name"), Prop::data(Value::Str(t.name.clone()), false, false, true));
+        }
+        if t.is_generator && !t.is_async {
+            let gp = self.intr.generator_proto;
+            let proto = self.new_object(gp);
+            if let Some(obj) = self.obj_mut(o) {
+                obj.props.insert(PropKey::from_str("prototype"), Prop::data(Value::Obj(proto), true, false, false));
+            }
         }
         if ctor == CtorKind::Base {
             let proto = self.plain_object();
@@ -1314,8 +1329,8 @@ impl Vm {
             Kind::Function(c) => (c.template.clone(), c.env, c.ctor),
             _ => return self.type_error("not a function"),
         };
-        if t.is_generator || t.is_async {
-            return self.fatal(JsError::Unsupported("generators / async functions".into()));
+        if t.is_async {
+            return self.fatal(JsError::Unsupported("async functions".into()));
         }
         let Some(code) = t.code.borrow().clone() else { return self.type_error("function has no code") };
         let info = code.scopes.first().cloned();
@@ -1378,6 +1393,7 @@ impl Vm {
             construct_this,
             is_construct: new_target.is_some(),
             fn_env: env,
+            generator: None,
         });
         Ok(())
     }
@@ -1389,7 +1405,7 @@ impl Vm {
         let genv = self.global_env;
         let env = self.alloc_env(Some(genv), n, info);
         let depth = self.frames.len();
-        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env });
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None });
         let r = self.run(depth);
         self.frames.truncate(depth);
         match r {
@@ -1990,14 +2006,142 @@ impl Vm {
                         return Ok(Some(r));
                     }
                 }
+                Op::InitialYield => {
+                    if let Some(r) = self.initial_yield(depth)? {
+                        return Ok(Some(r));
+                    }
+                }
+                Op::Yield | Op::YieldDelegate => {
+                    let v = self.pop();
+                    let v = if matches!(op, Op::Yield) { self.create_iter_result(v, false) } else { v };
+                    if let Some(r) = self.suspend_generator(v, depth) {
+                        return Ok(Some(r));
+                    }
+                }
                 other => self.exec(other)?,
             }
         }
     }
 
+    /// Delivers the result of a frame that just left the stack to its caller.
+    fn deliver(&mut self, v: Value, depth: usize) -> Option<Value> {
+        if self.frames.len() <= depth {
+            return Some(v);
+        }
+        if let Some(f) = self.frames.last_mut() {
+            f.stack.push(v);
+        }
+        None
+    }
+
+    /// The start of a generator body (after FunctionDeclarationInstantiation): the generator object is
+    /// created, the frame is kept in it and the object is returned to the caller.
+    fn initial_yield(&mut self, depth: usize) -> Res<Option<Value>> {
+        let fo = self.frames.last().and_then(|f| f.func);
+        let default = self.intr.generator_proto;
+        let proto = match fo {
+            Some(f) => match self.get(f, &PropKey::from_str("prototype"))? {
+                Value::Obj(p) => Some(p),
+                _ => default,
+            },
+            None => default,
+        };
+        let Some(mut frame) = self.frames.pop() else { return Ok(Some(Value::Undefined)) };
+        let g = self.alloc(Object::new(proto, Kind::Generator(Box::new(GenState { frame: None, state: 0 }))));
+        frame.generator = Some(g);
+        if let Some(Object { kind: Kind::Generator(gs), .. }) = self.objects.get_mut(g.0 as usize).and_then(|x| x.as_mut()) {
+            gs.frame = Some(frame);
+        }
+        Ok(self.deliver(Value::Obj(g), depth))
+    }
+
+    /// A yield: the frame goes back into its generator object; `v` is the result of the resumption.
+    fn suspend_generator(&mut self, v: Value, depth: usize) -> Option<Value> {
+        let frame = self.frames.pop()?;
+        if let Some(g) = frame.generator {
+            if let Some(Object { kind: Kind::Generator(gs), .. }) = self.objects.get_mut(g.0 as usize).and_then(|x| x.as_mut()) {
+                gs.frame = Some(frame);
+                gs.state = 1;
+            }
+        }
+        self.deliver(v, depth)
+    }
+
+    /// GeneratorResume / GeneratorResumeAbrupt: `mode` 0 next, 1 throw, 2 return.
+    pub fn generator_resume(&mut self, this: &Value, v: Value, mode: u8) -> Res<Value> {
+        let g = match this {
+            Value::Obj(o) if matches!(self.obj(*o).kind, Kind::Generator(_)) => *o,
+            _ => return self.type_error("next method called on incompatible receiver"),
+        };
+        let state = match &self.obj(g).kind {
+            Kind::Generator(gs) => gs.state,
+            _ => 3,
+        };
+        let set_state = |vm: &mut Vm, st: u8| {
+            if let Some(Object { kind: Kind::Generator(gs), .. }) = vm.objects.get_mut(g.0 as usize).and_then(|x| x.as_mut()) {
+                gs.state = st;
+                if st == 3 {
+                    gs.frame = None;
+                }
+            }
+        };
+        match (state, mode) {
+            (2, _) => return self.type_error("Generator is already running"),
+            (3, 0) => return Ok(self.create_iter_result(Value::Undefined, true)),
+            (3, 1) => return Err(v),
+            (3, _) => return Ok(self.create_iter_result(v, true)),
+            (0, 1) => {
+                set_state(self, 3);
+                return Err(v);
+            }
+            (0, 2) => {
+                set_state(self, 3);
+                return Ok(self.create_iter_result(v, true));
+            }
+            _ => {}
+        }
+        if self.native_depth > 400 || self.frames.len() as u32 >= self.limits.max_call_depth {
+            return self.throw("RangeError", "Maximum call stack size exceeded");
+        }
+        let frame = match self.objects.get_mut(g.0 as usize).and_then(|x| x.as_mut()) {
+            Some(Object { kind: Kind::Generator(gs), .. }) => {
+                gs.state = 2;
+                gs.frame.take()
+            }
+            _ => None,
+        };
+        let Some(mut frame) = frame else { return self.type_error("Generator is already running") };
+        if state == 1 {
+            frame.stack.push(v);
+            frame.stack.push(Value::Num(mode as f64));
+        }
+        let depth = self.frames.len();
+        self.frames.push(frame);
+        self.native_depth += 1;
+        let r = self.run(depth);
+        self.native_depth -= 1;
+        if r.is_err() {
+            let st = match &self.obj(g).kind {
+                Kind::Generator(gs) => gs.state,
+                _ => 3,
+            };
+            if st == 2 {
+                set_state(self, 3);
+            }
+        }
+        r
+    }
+
     fn do_return(&mut self, v: Value, depth: usize) -> Res<Option<Value>> {
         let Some(frame) = self.frames.pop() else { return Ok(Some(v)) };
         let mut result = v;
+        if let Some(g) = frame.generator {
+            if let Some(Object { kind: Kind::Generator(gs), .. }) = self.objects.get_mut(g.0 as usize).and_then(|x| x.as_mut()) {
+                gs.state = 3;
+                gs.frame = None;
+            }
+            result = self.create_iter_result(result, true);
+        }
         if frame.is_construct {
             if !matches!(result, Value::Obj(_)) {
                 // Base: the created object. Derived: `this` from the environment (after super()).
@@ -3134,6 +3278,56 @@ impl Vm {
                 self.push(v);
             }
             Op::Debugger | Op::Nop => {}
+            Op::GenResume { ret } => {
+                let mode = self.pop();
+                let v = self.pop();
+                match mode {
+                    Value::Num(m) if m == 1.0 => return Err(v),
+                    Value::Num(m) if m == 2.0 => {
+                        self.push(v);
+                        self.jump(ret);
+                    }
+                    _ => self.push(v),
+                }
+            }
+            Op::YieldStarStep { it, exit, ret } => {
+                let iter = self.hidden(it);
+                let next = self.hidden(it + 1);
+                let received = self.hidden(it + 2);
+                let mode = match self.hidden(it + 3) {
+                    Value::Num(m) => m as u8,
+                    _ => 0,
+                };
+                let inner = match mode {
+                    0 => self.call(&next, iter.clone(), &[received])?,
+                    1 => {
+                        let m = self.get_method(&iter, "throw")?;
+                        if m.is_undefined() {
+                            self.iter_close(&iter)?;
+                            return self.type_error("The iterator does not provide a 'throw' method");
+                        }
+                        self.call(&m, iter.clone(), &[received])?
+                    }
+                    _ => {
+                        let m = self.get_method(&iter, "return")?;
+                        if m.is_undefined() {
+                            self.push(received);
+                            self.jump(ret);
+                            return Ok(());
+                        }
+                        self.call(&m, iter.clone(), &[received])?
+                    }
+                };
+                let Value::Obj(io) = inner else { return self.type_error("Iterator result is not an object") };
+                let done = self.get(io, &PropKey::from_str("done"))?;
+                if self.to_boolean(&done) {
+                    let v = self.get(io, &PropKey::from_str("value"))?;
+                    self.push(v);
+                    self.jump(if mode == 2 { ret } else { exit });
+                } else {
+                    self.push(inner);
+                }
+            }
             Op::MakeClass { has_heritage, name, name_from_stack } => {
                 let ctor = self.pop();
                 let heritage = if has_heritage { Some(self.pop()) } else { None };
@@ -3336,7 +3530,7 @@ impl Vm {
         if self.frames.len() as u32 >= self.limits.max_call_depth {
             return self.throw("RangeError", "Maximum call stack size exceeded");
         }
-        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env });
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None });
         Ok(())
     }
 
@@ -3358,7 +3552,7 @@ impl Vm {
         let genv = self.global_env;
         let env = self.alloc_env(Some(genv), n, info);
         let depth = self.frames.len();
-        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env });
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None });
         self.native_depth += 1;
         let r = self.run(depth);
         self.native_depth -= 1;
@@ -3381,7 +3575,7 @@ impl Vm {
         let genv = self.global_env;
         let env = self.alloc_env(Some(genv), n, info);
         let depth = self.frames.len();
-        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env });
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None });
         self.native_depth += 1;
         let r = self.run(depth);
         self.native_depth -= 1;
@@ -3835,6 +4029,19 @@ impl Vm {
         }
     }
 
+    /// GetMethod(V, P): undefined when absent, TypeError when not callable.
+    pub fn get_method(&mut self, v: &Value, name: &str) -> Res<Value> {
+        let m = self.get_v(v, &PropKey::from_str(name))?;
+        if m.is_nullish() {
+            return Ok(Value::Undefined);
+        }
+        if !self.is_callable(&m) {
+            let msg = alloc::format!("{name} is not a function");
+            return self.type_error(&msg);
+        }
+        Ok(m)
+    }
+
     /// Private names of the classes around the running code (for direct eval), without `#`.
     fn visible_private_names(&self) -> Vec<String> {
         let mut out = Vec::new();
@@ -4079,7 +4286,7 @@ impl Vm {
                 if c.is_class_ctor {
                     return self.type_error("Class constructor cannot be invoked without 'new'");
                 }
-                if !(c.template.is_generator || c.template.is_async) {
+                if !c.template.is_async {
                     return self.push_call_frame(*fo, this, args, None);
                 }
             }

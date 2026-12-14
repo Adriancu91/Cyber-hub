@@ -235,6 +235,33 @@ pub fn setup(vm: &mut Vm) {
         o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("Array Iterator"), false, false, true));
     }
 
+    // Generators (27.3, 27.5)
+    let generator_proto = vm.new_object(Some(iterator_proto));
+    vm.intr.generator_proto = Some(generator_proto);
+    method(vm, generator_proto, "next", 1, generator_next);
+    method(vm, generator_proto, "return", 1, generator_return);
+    method(vm, generator_proto, "throw", 1, generator_throw);
+    if let Some(o) = vm.obj_mut(generator_proto) {
+        o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("Generator"), false, false, true));
+    }
+    let gen_fn_proto = vm.new_object(Some(function_proto));
+    vm.intr.generator_function_proto = Some(gen_fn_proto);
+    value_prop(vm, gen_fn_proto, "prototype", Value::Obj(generator_proto), false, false, true);
+    value_prop(vm, generator_proto, "constructor", Value::Obj(gen_fn_proto), false, false, true);
+    if let Some(o) = vm.obj_mut(gen_fn_proto) {
+        o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("GeneratorFunction"), false, false, true));
+    }
+    let function_ctor = match vm.get(vm.global, &PropKey::from_str("Function")) {
+        Ok(Value::Obj(f)) => Some(f),
+        _ => None,
+    };
+    let gen_fn_ctor = vm.make_native("GeneratorFunction", 1, generator_function_construct, true);
+    if let Some(o) = vm.obj_mut(gen_fn_ctor) {
+        o.proto = function_ctor;
+    }
+    value_prop(vm, gen_fn_ctor, "prototype", Value::Obj(gen_fn_proto), false, false, false);
+    value_prop(vm, gen_fn_proto, "constructor", Value::Obj(gen_fn_ctor), false, false, true);
+
     // Array
     let array_proto = vm.alloc(Object::new(Some(object_proto), Kind::Array));
     value_prop(vm, array_proto, "length", Value::Num(0.0), true, false, false);
@@ -981,8 +1008,28 @@ fn fn_proto_call(_vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Re
     Ok(Value::Undefined)
 }
 
+fn generator_next(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    vm.generator_resume(&t, arg(args, 0), 0)
+}
+
+fn generator_throw(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    vm.generator_resume(&t, arg(args, 0), 1)
+}
+
+fn generator_return(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    vm.generator_resume(&t, arg(args, 0), 2)
+}
+
+fn generator_function_construct(vm: &mut Vm, _t: Value, args: &[Value], n: Option<ObjId>) -> Res<Value> {
+    dynamic_function(vm, args, n, "function*")
+}
+
 /// CreateDynamicFunction (20.2.1.1.1), for plain functions: the source is assembled and compiled as global code.
-fn function_construct(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+fn function_construct(vm: &mut Vm, _t: Value, args: &[Value], n: Option<ObjId>) -> Res<Value> {
+    dynamic_function(vm, args, n, "function")
+}
+
+fn dynamic_function(vm: &mut Vm, args: &[Value], new_target: Option<ObjId>, kw: &str) -> Res<Value> {
     let mut params = String::new();
     let n = args.len();
     for (i, a) in args.iter().take(n.saturating_sub(1)).enumerate() {
@@ -993,8 +1040,8 @@ fn function_construct(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>)
     }
     let body = if n == 0 { String::new() } else { vm.to_string(&args[n - 1])?.to_rust() };
     // The parameters and the body must each be valid on their own (no `*/)` tricks across them).
-    let check_params = alloc::format!("(function anonymous({params}\n) {{}})");
-    let check_body = alloc::format!("(function anonymous() {{\n{body}\n}})");
+    let check_params = alloc::format!("({kw} anonymous({params}\n) {{}})");
+    let check_body = alloc::format!("({kw} anonymous() {{\n{body}\n}})");
     for c in [&check_params, &check_body] {
         let ctx = crate::parser::EvalCtx::default();
         if let Err(e) = crate::parser::parse_eval(c, ctx, vm.limits.max_nesting) {
@@ -1004,8 +1051,17 @@ fn function_construct(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>)
             return vm.throw("SyntaxError", &e.msg);
         }
     }
-    let src = alloc::format!("(function anonymous({params}\n) {{\n{body}\n}})");
-    vm.eval_global(&src, false)
+    let src = alloc::format!("({kw} anonymous({params}\n) {{\n{body}\n}})");
+    let f = vm.eval_global(&src, false)?;
+    // The prototype comes from the new target (GetPrototypeFromConstructor).
+    if let (Some(nt), Value::Obj(fo)) = (new_target, &f) {
+        let fallback = vm.obj(*fo).proto;
+        let p = vm.proto_from_ctor(nt, fallback)?;
+        if let Some(o) = vm.obj_mut(*fo) {
+            o.proto = p;
+        }
+    }
+    Ok(f)
 }
 
 fn fn_call(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {

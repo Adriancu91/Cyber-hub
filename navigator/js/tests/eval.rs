@@ -141,3 +141,18 @@ print(E.name, new E().ab(), E[Symbol.iterator], new E().f.name);
 "#;
     assert_eq!(run(src), "10 11 m10!7 s 5 14 1 A B true false\nm10!7\nTypeError\nReferenceError\nE 1 3 f");
 }
+
+#[test]
+fn generators() {
+    let src = r#"
+function* g(a){ var x = yield a; try { yield x*2; yield 99; } finally { print('fin'); } return 'end'; }
+var it = g(5);
+print(it.next().value, it.next(3).value, it.return(7).value, it.next().done);
+function* d(){ var r = yield* g(1); print('r', r); yield 'last'; }
+var out=[]; for (var v of d()) out.push(v); print(out.join(','));
+var it2 = g(1); it2.next(); try { it2.throw(new Error('x')) } catch(e){ print('caught', e.message) }
+class K { *m(){ yield this.v } constructor(){ this.v=4 } } print(new K().m().next().value);
+var GF = Object.getPrototypeOf(g).constructor; print([...new GF('a', 'yield a; yield a+1')(10)].join());
+"#;
+    assert_eq!(run(src), "fin\n5 6 7 true\nfin\nr end\n1,NaN,99,last\ncaught x\n4\n10,11");
+}
