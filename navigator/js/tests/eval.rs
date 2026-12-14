@@ -238,3 +238,8 @@ try { JSON.parse('{a:1}') } catch (e) { print(e.constructor.name) }
 "#;
     assert_eq!(run(src), "25 xA false {\"a\":[1,25,\"xA\"],\"b\":{\"c\":null}}\n{\n  \"a\": [\n    1,\n    {}\n  ]\n}\n\"\\ud800\" {\"y\":2} false\nTypeError\nSyntaxError");
 }
+
+#[test]
+fn bigint_function() {
+    assert_eq!(run("print(BigInt(10) + 1n, BigInt('0x10'), BigInt.asIntN(8, 255n), BigInt.asUintN(8, -1n), BigInt.asIntN(64, -5n)); try { BigInt(1.5) } catch (e) { print(e.constructor.name) }"), "11 16 -1 255 -5\nRangeError");
+}

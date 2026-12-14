@@ -30,6 +30,7 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 | 2026-12-14 | J4-1 | colecțiile: `Map`, `Set` (cu metodele noi `union` / `intersection` / `difference` / `symmetricDifference` / `isSubsetOf` / `isSupersetOf` / `isDisjointFrom`), `Map.groupBy`, iteratorii lor, `WeakMap`, `WeakSet`, `WeakRef`, `FinalizationRegistry` (J3 a cerut `Map` / `Set`, J4 pe cele slabe), plus `getOrInsert` / `getOrInsertComputed` (propunere testată de test262) | gata: built-ins 35,4 → 39,2 %, total 64,9 → 66,8 %
 | 2026-12-14 | J3-5 | ce lipsea din `Array` (J3): `reduceRight`, `copyWithin`, `flat`, `flatMap`, `findLast`, `findLastIndex`, `at`, `with`, `toSorted`, `toReversed`, `toSpliced`, `@@unscopables`; ArraySpeciesCreate în `map` / `filter` / `slice` / `splice` / `concat`; `Array.from` / `Array.of` după standard (constructorul `this`, închiderea iteratorului) | gata: built-ins 39,2 → 41,3 %, total 66,8 → 67,8 %
 | 2026-12-14 | J3-6 | `JSON` (J3): `JSON.parse` (cu `reviver`) și `JSON.stringify` (cu `replacer` funcție sau listă, `space`, `toJSON`, cicluri, surogate singure scrise ca `\uXXXX`), `JSON[@@toStringTag]` | gata: built-ins 41,3 → 42,1 %, total 67,8 → 68,2 %
+| 2026-12-14 | J4-2 | `BigInt` ca funcție globală (conversia după standard), `BigInt.asIntN`, `BigInt.asUintN` | gata: built-ins 42,1 → 42,5 %, total 68,2 → 68,4 %
 
 ## Un rând pe sesiune
 | Data | Lot | Trecute / total | Procent |

@@ -507,3 +507,62 @@ fn divrem_mag(a: &[u32], b: &[u32]) -> (Vec<u32>, Vec<u32>) {
     trim(&mut r);
     (q, r)
 }
+
+impl BigInt {
+    /// |self| mod 2^bits.
+    fn low_bits(&self, bits: u64) -> BigInt {
+        let limbs = (bits / 32) as usize;
+        let rest = (bits % 32) as u32;
+        let mut mag: Vec<u32> = self.mag.iter().take(limbs + 1).copied().collect();
+        if mag.len() > limbs {
+            if rest == 0 {
+                mag.truncate(limbs);
+            } else if let Some(l) = mag.get_mut(limbs) {
+                *l &= (1u32 << rest) - 1;
+            }
+        }
+        trim(&mut mag);
+        BigInt { neg: false, mag }
+    }
+
+    fn pow2(bits: u64) -> BigInt {
+        let mut mag = alloc::vec![0u32; (bits / 32) as usize + 1];
+        if let Some(l) = mag.last_mut() {
+            *l = 1u32 << (bits % 32);
+        }
+        BigInt { neg: false, mag }
+    }
+
+    /// BigInt.asUintN: self mod 2^bits. None if the result would exceed `max_bits`.
+    pub fn as_uint_n(&self, bits: u64, max_bits: u64) -> Option<BigInt> {
+        if !self.neg {
+            if bits >= self.bit_len() {
+                return Some(self.clone());
+            }
+            return Some(self.low_bits(bits));
+        }
+        let m = self.low_bits(bits);
+        if m.is_zero() {
+            return Some(m);
+        }
+        if bits > max_bits {
+            return None;
+        }
+        Some(BigInt::pow2(bits).sub(&m))
+    }
+
+    /// BigInt.asIntN: self wrapped into [-2^(bits-1), 2^(bits-1)).
+    pub fn as_int_n(&self, bits: u64, max_bits: u64) -> Option<BigInt> {
+        if bits == 0 {
+            return Some(BigInt::zero());
+        }
+        if bits > self.bit_len() {
+            return Some(self.clone());
+        }
+        let u = self.as_uint_n(bits, max_bits)?;
+        if u.bit_len() == bits {
+            return Some(u.sub(&BigInt::pow2(bits)));
+        }
+        Some(u)
+    }
+}

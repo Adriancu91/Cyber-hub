@@ -596,6 +596,9 @@ pub fn setup(vm: &mut Vm) {
     // BigInt.prototype (the prototype of BigInt values; the BigInt constructor itself comes with J4)
     let bigint_proto = vm.new_object(Some(object_proto));
     vm.intr.bigint_proto = Some(bigint_proto);
+    let bigint_ctor = ctor(vm, "BigInt", 1, bigint_construct, bigint_proto);
+    method(vm, bigint_ctor, "asIntN", 2, bigint_as_int_n);
+    method(vm, bigint_ctor, "asUintN", 2, bigint_as_uint_n);
     method(vm, bigint_proto, "toString", 0, bigint_to_string);
     method(vm, bigint_proto, "toLocaleString", 0, bigint_to_locale_string);
     method(vm, bigint_proto, "valueOf", 0, bigint_value_of);
@@ -3194,4 +3197,66 @@ fn array_to_spliced(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) ->
         r += 1.0;
     }
     Ok(Value::Obj(a))
+}
+
+// ---------------------------------------------------------------------- BigInt (21.2)
+
+/// ToBigInt(argument).
+fn to_bigint(vm: &mut Vm, v: &Value) -> Res<crate::bigint::BigInt> {
+    let p = vm.to_primitive(v, "number")?;
+    match &p {
+        Value::BigInt(b) => Ok((**b).clone()),
+        Value::Bool(b) => Ok(crate::bigint::BigInt::from_i64(*b as i64)),
+        Value::Str(s) => match crate::vm::string_to_bigint(s) {
+            Some(b) => Ok(b),
+            None => vm.throw("SyntaxError", "Cannot convert string to a BigInt"),
+        },
+        Value::Undefined | Value::Null => vm.type_error("Cannot convert undefined or null to a BigInt"),
+        Value::Num(_) => vm.type_error("Cannot convert a Number to a BigInt"),
+        _ => vm.type_error("Cannot convert value to a BigInt"),
+    }
+}
+
+fn bigint_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) -> Res<Value> {
+    if nt.is_some() {
+        return vm.type_error("BigInt is not a constructor");
+    }
+    let p = vm.to_primitive(&arg(args, 0), "number")?;
+    if let Value::Num(n) = p {
+        if !n.is_finite() || n.trunc() != n {
+            return vm.throw("RangeError", "The number cannot be converted to a BigInt because it is not an integer");
+        }
+        return match crate::bigint::BigInt::from_f64_int(n) {
+            Some(b) => Ok(Value::BigInt(alloc::rc::Rc::new(b))),
+            None => vm.throw("RangeError", "The number cannot be converted to a BigInt"),
+        };
+    }
+    Ok(Value::BigInt(alloc::rc::Rc::new(to_bigint(vm, &p)?)))
+}
+
+/// ToIndex(value).
+fn to_index(vm: &mut Vm, v: &Value) -> Res<u64> {
+    let i = vm.to_integer_or_infinity(v)?;
+    if !(0.0..=9007199254740991.0).contains(&i) {
+        return vm.throw("RangeError", "Invalid index");
+    }
+    Ok(i as u64)
+}
+
+fn bigint_as_n(vm: &mut Vm, args: &[Value], signed: bool) -> Res<Value> {
+    let bits = to_index(vm, &arg(args, 0))?;
+    let b = to_bigint(vm, &arg(args, 1))?;
+    let r = if signed { b.as_int_n(bits, 1 << 22) } else { b.as_uint_n(bits, 1 << 22) };
+    match r {
+        Some(x) => Ok(Value::BigInt(alloc::rc::Rc::new(x))),
+        None => vm.throw("RangeError", "Maximum BigInt size exceeded"),
+    }
+}
+
+fn bigint_as_int_n(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    bigint_as_n(vm, args, true)
+}
+
+fn bigint_as_uint_n(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    bigint_as_n(vm, args, false)
 }
