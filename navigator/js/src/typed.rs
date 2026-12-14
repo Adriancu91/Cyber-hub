@@ -238,7 +238,7 @@ pub fn buf_ref(vm: &Vm, b: ObjId) -> Option<&Buf> {
     }
 }
 
-fn buf_mut(vm: &mut Vm, b: ObjId) -> Option<&mut Buf> {
+pub(crate) fn buf_mut(vm: &mut Vm, b: ObjId) -> Option<&mut Buf> {
     match &mut vm.obj_mut(b)?.kind {
         Kind::ArrayBuffer(x) => Some(x),
         _ => None,
@@ -741,7 +741,7 @@ fn species_create(vm: &mut Vm, ex: ObjId, ty: Ty, args: &[Value]) -> Res<(ObjId,
 }
 
 /// TypedArrayCreateSameType.
-fn create_same_type(vm: &mut Vm, ty: Ty, len: usize) -> Res<(ObjId, View)> {
+pub(crate) fn create_same_type(vm: &mut Vm, ty: Ty, len: usize) -> Res<(ObjId, View)> {
     let c = intrinsic_ctor(vm, ty);
     create_from_ctor(vm, &c, &[Value::Num(len as f64)])
 }

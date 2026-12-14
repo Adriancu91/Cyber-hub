@@ -296,6 +296,8 @@ pub fn setup(vm: &mut Vm) {
         for (n, l, f) in [
             ("all", 1, pr::promise_all as NativeFn),
             ("allSettled", 1, pr::promise_all_settled),
+            ("allKeyed", 1, pr::promise_all_keyed),
+            ("allSettledKeyed", 1, pr::promise_all_settled_keyed),
             ("any", 1, pr::promise_any),
             ("race", 1, pr::promise_race),
             ("reject", 1, pr::promise_reject_static),
@@ -599,6 +601,13 @@ pub fn setup(vm: &mut Vm) {
     method(vm, number_ctor, "isNaN", 1, number_is_nan);
     method(vm, number_ctor, "isFinite", 1, number_is_finite);
     method(vm, number_ctor, "isSafeInteger", 1, number_is_safe_integer);
+    // Number.parseFloat / Number.parseInt are the global functions themselves.
+    for n in ["parseFloat", "parseInt"] {
+        let f = vm.obj(global).props.get(&PropKey::from_str(n)).map(|p| p.slot.clone());
+        if let Some(Slot::Data(f)) = f {
+            value_prop(vm, number_ctor, n, f, true, false, true);
+        }
+    }
     let boolean_proto = vm.alloc(Object::new(Some(object_proto), Kind::Boolean(false)));
     vm.intr.boolean_proto = Some(boolean_proto);
     ctor(vm, "Boolean", 1, boolean_construct, boolean_proto);
@@ -688,6 +697,8 @@ pub fn setup(vm: &mut Vm) {
     crate::disposable::setup_async(vm);
     crate::proxy::setup(vm);
     crate::uri::setup(vm);
+    crate::extras::setup(vm);
+    crate::base64::setup(vm);
     crate::selfhost::setup(vm);
 }
 
@@ -1285,13 +1296,24 @@ fn object_from_entries(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>
         return vm.type_error("Object.fromEntries requires an iterable");
     }
     let o = vm.plain_object();
-    let items = vm.iterate_to_vec(&it)?;
-    for e in items {
-        let Value::Obj(eo) = e else { return vm.type_error("Iterator value is not an entry object") };
-        let k = vm.get(eo, &PropKey::index(0))?;
-        let v = vm.get(eo, &PropKey::index(1))?;
-        let k = vm.to_property_key(&k)?;
-        vm.create_data(o, k, v)?;
+    // AddEntriesFromIterable: one entry at a time; the iterator is closed on any error.
+    let (iter, next) = vm.get_iterator(&it)?;
+    loop {
+        let Some(e) = vm.iter_step(&iter, &next)? else { break };
+        let r = (|| -> Res<()> {
+            let Value::Obj(eo) = e else { return vm.type_error("Iterator value is not an entry object") };
+            let k = vm.get(eo, &PropKey::index(0))?;
+            let v = vm.get(eo, &PropKey::index(1))?;
+            let k = vm.to_property_key(&k)?;
+            vm.create_data(o, k, v)?;
+            Ok(())
+        })();
+        if let Err(err) = r {
+            if vm.fatal.is_none() {
+                let _ = vm.iter_close(&iter);
+            }
+            return Err(err);
+        }
     }
     Ok(Value::Obj(o))
 }
@@ -1992,6 +2014,9 @@ fn array_concat(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res
 fn array_index_of(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let o = vm.to_object(&t)?;
     let len = len_of(vm, o)?;
+    if len == 0.0 {
+        return Ok(Value::Num(-1.0));
+    }
     let target = arg(args, 0);
     let mut k = rel_index(vm, &arg(args, 1), len, 0.0)?;
     while k < len {
@@ -2011,6 +2036,9 @@ fn array_index_of(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> R
 fn array_last_index_of(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let o = vm.to_object(&t)?;
     let len = len_of(vm, o)?;
+    if len == 0.0 {
+        return Ok(Value::Num(-1.0));
+    }
     let target = arg(args, 0);
     let mut k = if args.len() > 1 {
         let f = vm.to_integer_or_infinity(&arg(args, 1))?;
@@ -2035,6 +2063,9 @@ fn array_last_index_of(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>)
 fn array_includes(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let o = vm.to_object(&t)?;
     let len = len_of(vm, o)?;
+    if len == 0.0 {
+        return Ok(Value::Bool(false));
+    }
     let target = arg(args, 0);
     let mut k = rel_index(vm, &arg(args, 1), len, 0.0)?;
     while k < len {
@@ -2652,7 +2683,7 @@ fn number_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) -
     }
 }
 
-fn this_number(vm: &mut Vm, t: &Value) -> Res<f64> {
+pub fn this_number(vm: &mut Vm, t: &Value) -> Res<f64> {
     match t {
         Value::Num(n) => Ok(*n),
         Value::Obj(o) => match &vm.obj(*o).kind {
@@ -2752,7 +2783,7 @@ fn number_to_fixed(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> 
     if !x.is_finite() || x.abs() >= 1e21 {
         return Ok(Value::str(&number_to_string(x)));
     }
-    Ok(Value::str(&alloc::format!("{:.*}", f as usize, x)))
+    Ok(Value::str(&crate::extras::to_fixed(x, f as usize)))
 }
 
 fn number_is_integer(_vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {

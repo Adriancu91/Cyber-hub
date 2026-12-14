@@ -725,6 +725,9 @@ impl Vm {
         if crate::module::is_namespace(self, o) {
             return Ok(p.is_none()); // SetImmutablePrototype
         }
+        if Some(o) == self.intr.object_proto {
+            return Ok(self.obj(o).proto == p); // %Object.prototype% is an immutable prototype exotic object
+        }
         Ok(self.set_prototype_of(o, p))
     }
 

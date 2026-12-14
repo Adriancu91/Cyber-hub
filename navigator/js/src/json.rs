@@ -463,6 +463,13 @@ fn serialize(vm: &mut Vm, st: &mut S, key: JsStr, holder: ObjId, out: &mut Vec<u
             }
         }
         Value::BigInt(_) => return vm.type_error("Do not know how to serialize a BigInt"),
+        // JSON.rawJSON objects are written as their text (SerializeJSONProperty, raw JSON step).
+        Value::Obj(o) if matches!(vm.obj(*o).kind, Kind::RawJson) => {
+            let o = *o;
+            let t = vm.get(o, &PropKey::from_str("rawJSON"))?;
+            let t = vm.to_string(&t)?;
+            out.extend_from_slice(t.units());
+        }
         Value::Obj(o) if !vm.is_callable(&value) => {
             let o = *o;
             if vm.htmldda == Some(o) {

@@ -26,6 +26,8 @@ mod promise;
 mod proxy;
 mod uri;
 mod selfhost;
+mod extras;
+mod base64;
 mod strings;
 mod typed;
 mod value;

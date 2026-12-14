@@ -230,6 +230,8 @@ pub enum Kind {
     Proxy { target: Option<ObjId>, handler: Option<ObjId>, call: bool, ctor: bool },
     /// Internal: a module binding seen through an import (environment, slot); never given to scripts.
     ImportRef { env: crate::vm::EnvId, slot: u32 },
+    /// An object made by JSON.rawJSON ([[IsRawJSON]]).
+    RawJson,
     /// A module namespace exotic object (10.4.6).
     Namespace(Box<crate::module::Namespace>),
 }
