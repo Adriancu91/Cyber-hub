@@ -218,6 +218,7 @@ pub struct Intrinsics {
     pub iterator_ctor: Option<ObjId>,
     pub iter_helper_proto: Option<ObjId>,
     pub wrap_valid_proto: Option<ObjId>,
+    pub disposable_stack_proto: Option<ObjId>,
     pub errors: Vec<(String, ObjId, ObjId)>,
     pub array_values: Option<ObjId>,
     pub throw_type_error: Option<ObjId>,
@@ -451,7 +452,7 @@ impl Vm {
 
     /// DisposeResources: calls the dispose methods in reverse order; errors are chained with
     /// SuppressedError. `completion` = Some(exception) when the scope is left by a throw.
-    fn dispose_resources(&mut self, st: &Value, mut completion: Option<Value>) -> Res<()> {
+    pub fn dispose_resources(&mut self, st: &Value, mut completion: Option<Value>) -> Res<()> {
         let list = match st {
             Value::Obj(o) => match self.obj_mut(*o) {
                 Some(Object { kind: Kind::DisposeStack(list), .. }) => core::mem::take(list),

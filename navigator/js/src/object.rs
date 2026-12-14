@@ -195,6 +195,8 @@ pub enum Kind {
     Promise(Box<crate::vm::PromiseState>),
     Date(f64),
     RegExp(Box<crate::regexp_builtins::ReData>),
+    /// A DisposableStack: disposed or pending, and its internal resource stack (a `DisposeStack` object).
+    DisposableStack { disposed: bool, stack: ObjId },
     /// Iterator helpers (27.1.2.1) and Iterator.from's wrappers (27.1.3.2.1.1).
     IterHelper(Box<crate::iterhelpers::Helper>),
     IterWrap { it: Value, next: Value },
@@ -300,6 +302,7 @@ pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::
         Kind::Array(e) => out.extend(e.iter().filter(|v| !matches!(v, Value::Empty)).cloned()),
         Kind::RegExpStringIter { r, .. } => out.push(Value::Obj(*r)),
         Kind::IterHelper(h) => h.trace(out),
+        Kind::DisposableStack { stack, .. } => out.push(Value::Obj(*stack)),
         Kind::IterWrap { it, next } => {
             out.push(it.clone());
             out.push(next.clone());
