@@ -1,1 +1,1 @@
-ocupat · început 2026-12-14 06:35 · sarcina: nota centrului C-197 14 dec 04:50 (de ce placa trage ~106 W în noaptea 13→14) · estimat gata: 08:30
+liber · terminat 2026-12-14 06:25 (sesiunea 458, începută ~06:10) · următorul pas: verdictul nopții 13→14 (`c197_lent::judge` + `c198_noapte::judge` + `c197_verdict`) când raportul întreg e în hub; proba 1.4 cu `c198_lot::judge`; proba A/B 2.4 cu `c198_ecran::judge`
