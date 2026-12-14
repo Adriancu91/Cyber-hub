@@ -1,1 +1,1 @@
-ocupat · început 2026-12-14 12:36 · sarcina: C-199 PREDAREA Navigator (cyber_js b1fbd7ee în repo, lângă web/, CI + bara) · estimat gata: 15:00
+liber · terminat 2026-12-14 12:53 · următorul pas: CI pe 1aae27f (P6-458 … P6-466); probele #513 și C-200 la centru; apoi PLAN-OS 4.1 (Git cu rețea) sau 3.5
