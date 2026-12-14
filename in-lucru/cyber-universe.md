@@ -1,1 +1,1 @@
-liber · terminat 2026-12-14 05:00 · următorul pas: CI 700 pe P6-460 (9c619df); apoi PLAN-OS 3.3 (Windows o dată și înapoi), 2.7 b
+ocupat · început 2026-12-14 06:40 · sarcina: C-198 pasul 3.3 (pleacă în Windows o dată și întoarce-te, P6-349 pasul 7) · estimat gata: 08:10
