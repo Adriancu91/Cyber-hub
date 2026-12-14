@@ -301,3 +301,36 @@ Nu apar erori sau avertismente.
 
 **De urmărit:** încărcarea raportată a plăcii e 0% deși testul rulează, iar jurnalul nu arată progresul. Nu apar erori sau avertismente, iar rețeaua e conectată (100 Mb/s).
 
+2026-12-14 05:41 tura 306
+**Ce ruleaza:** lista automata, pasul 3 din 3, testul pe placa video cu date reale (400.000 de pasi, lot 6, salvare la fiecare 20.000 de pasi). Calculatorul e pornit de circa 10 ore si 40 de minute.
+
+**Progres:** randurile noi nu arata pasul curent, viteza sau pierderile, deci nu le putem raporta acum.
+
+**Placa video:** 49 °C, fara incetinire, la viteza maxima (ceas 1785 MHz, memorie 9501 MHz). Incarcarea e mica: nucleul la 37 si memoria la 28 (valori brute). Consuma circa 103-106 W din limita de 290 W.
+
+**Memoria:** circa 4,9 GiB folositi si 122,8 GiB liberi.
+
+**Reteaua:** legatura e activa, la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Testul e inca in lucru.
+
+2026-12-14 05:52 tura 311
+**Ce ruleaza:** lista automata, ultimul test din 3 (test pe placa video cu date reale, 400.000 de pasi). Raportul se scrie in /usb/auto/raport-20261213-1838.txt. Nu ruleaza nicio alta lucrare.
+
+**Placa video:** 50,6 °C si nu incetineste. Ceasul nucleului e la 1785 MHz, iar al memoriei la 9501 MHz. Incarcarea e de 78 la nucleu si 55 la memorie, ca valori brute. Consumul e de aproximativ 97 W, din limita de 290 W.
+
+**Calculatorul:** merge de aproximativ 10 ore si 50 de minute. Foloseste circa 4,9 GiB de memorie si mai are libere circa 123 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Lipsesc din jurnal:** pasii facuti, viteza si pierderile. Randurile noi contin doar citiri ale placii, asa ca progresul testului nu se vede inca.
+
+**Abateri:** nu apar erori sau avertismente. La o citire de cu o jumatate de secunda inainte, incarcarea placii era 0, dar apoi a revenit la 78.
+
+2026-12-14 06:03 tura 316
+**Ruleaza acum:** pasul 3 din 3 al listei automate, un test pe placa video cu date reale (400.000 de pasi planificati, salvare la fiecare 20.000). Jurnalul nu arata inca pasul curent, viteza sau pierderile.
+
+**Placa video:** 49 °C, putere maxima, fara incetinire. Consuma cam 102–106 W din limita de 290 W. Incarcarea e mica: nucleul ~29, memoria ~19.
+
+**Calculatorul:** pornit de aproximativ 11 ore. Memorie folosita ~4,9 GiB, libera ~123 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment in randurile noi.
+
