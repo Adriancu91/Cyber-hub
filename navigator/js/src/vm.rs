@@ -278,6 +278,10 @@ pub struct Vm {
     pub host_objects: BTreeMap<(u64, bool), ObjId>,
     /// The job queue (promise reactions, thenable resolution), run by the host with `Engine::run_jobs`.
     pub jobs: alloc::collections::VecDeque<crate::promise::Job>,
+    /// The module map: every module loaded so far (16.2.1.7 HostLoadImportedModule keeps them once per name).
+    pub modules: Vec<crate::module::ModInst>,
+    /// Name of the script being run (the referrer of `import()` in scripts).
+    pub script_name: alloc::string::String,
 }
 
 pub type Res<T> = Result<T, Value>;
@@ -348,6 +352,8 @@ impl Vm {
             htmldda: None,
             host_objects: BTreeMap::new(),
             jobs: alloc::collections::VecDeque::new(),
+            modules: Vec::new(),
+            script_name: alloc::string::String::new(),
         };
         vm.global_env = vm.alloc_env(None, 0, NO_SCOPE);
         crate::builtins::setup(&mut vm);
@@ -653,14 +659,16 @@ impl Vm {
                 Kind::Function(c) => c.ctor != CtorKind::None,
                 Kind::Native { ctor, .. } => *ctor,
                 Kind::Bound { target, .. } => self.is_constructor(&Value::Obj(*target)),
+                Kind::Proxy { ctor, .. } => *ctor,
                 _ => false,
             },
             _ => false,
         }
     }
 
-    pub fn is_array(&self, v: &Value) -> bool {
-        matches!(v, Value::Obj(o) if matches!(self.obj(*o).kind, Kind::Array(_)))
+    /// IsArray (7.2.2): sees through proxies; TypeError on a revoked one.
+    pub fn is_array(&mut self, v: &Value) -> Res<bool> {
+        crate::proxy::is_array(self, v)
     }
 
     /// ToBoolean, with the [[IsHTMLDDA]] object being falsy (B.3.6.1).
@@ -697,6 +705,53 @@ impl Vm {
         self.obj(o).proto
     }
 
+    /// [[GetPrototypeOf]], with proxies.
+    pub fn get_proto(&mut self, o: ObjId) -> Res<Option<ObjId>> {
+        if crate::proxy::is_proxy(self, o) {
+            return crate::proxy::get_prototype_of(self, o);
+        }
+        Ok(self.obj(o).proto)
+    }
+
+    /// [[SetPrototypeOf]], with proxies.
+    pub fn set_proto(&mut self, o: ObjId, p: Option<ObjId>) -> Res<bool> {
+        if crate::proxy::is_proxy(self, o) {
+            return crate::proxy::set_prototype_of(self, o, p);
+        }
+        if crate::module::is_namespace(self, o) {
+            return Ok(p.is_none()); // SetImmutablePrototype
+        }
+        Ok(self.set_prototype_of(o, p))
+    }
+
+    /// [[IsExtensible]], with proxies.
+    pub fn is_extensible(&mut self, o: ObjId) -> Res<bool> {
+        if crate::proxy::is_proxy(self, o) {
+            return crate::proxy::is_extensible(self, o);
+        }
+        Ok(self.obj(o).extensible)
+    }
+
+    /// [[PreventExtensions]], with proxies.
+    pub fn prevent_ext(&mut self, o: ObjId) -> Res<bool> {
+        if crate::proxy::is_proxy(self, o) {
+            return crate::proxy::prevent_extensions(self, o);
+        }
+        Ok(self.prevent_extensions(o))
+    }
+
+    /// [[GetOwnProperty]], with proxies.
+    pub fn get_own_prop(&mut self, o: ObjId, k: &PropKey) -> Res<Option<Desc>> {
+        if crate::proxy::is_proxy(self, o) {
+            return crate::proxy::get_own_property(self, o, k);
+        }
+        if crate::module::is_namespace(self, o) {
+            return crate::module::ns_get_own(self, o, k);
+        }
+        Ok(self.get_own_property(o, k))
+    }
+
+    /// OrdinarySetPrototypeOf (10.1.2.1); a proxy in the new chain ends the cycle check.
     pub fn set_prototype_of(&mut self, o: ObjId, p: Option<ObjId>) -> bool {
         if self.obj(o).proto == p {
             return true;
@@ -708,6 +763,9 @@ impl Vm {
         while let Some(c) = cur {
             if c == o {
                 return false;
+            }
+            if crate::proxy::is_proxy(self, c) {
+                break;
             }
             cur = self.obj(c).proto;
         }
@@ -772,6 +830,12 @@ impl Vm {
 
     /// ValidateAndApplyPropertyDescriptor via OrdinaryDefineOwnProperty, with the Array exotic rules.
     pub fn define_own_property(&mut self, o: ObjId, k: PropKey, d: Desc) -> Res<bool> {
+        if crate::proxy::is_proxy(self, o) {
+            return crate::proxy::define_own_property(self, o, k, d);
+        }
+        if crate::module::is_namespace(self, o) {
+            return crate::module::ns_define(self, o, k, d);
+        }
         if let Some(v) = crate::typed::view_of(self, o) {
             if let Some(i) = crate::typed::canonical_numeric(&k) {
                 return crate::typed::ta_define(self, &v, i, &d);
@@ -1125,6 +1189,12 @@ impl Vm {
     pub fn has_property(&mut self, o: ObjId, k: &PropKey) -> Res<bool> {
         let mut cur = Some(o);
         while let Some(c) = cur {
+            if crate::proxy::is_proxy(self, c) {
+                return crate::proxy::has(self, c, k);
+            }
+            if crate::module::is_namespace(self, c) {
+                return Ok(crate::module::ns_has(self, c, k));
+            }
             if let Kind::Host(id) = self.obj(c).kind {
                 if self.host_get(id, k).is_some() {
                     return Ok(true);
@@ -1154,6 +1224,12 @@ impl Vm {
             n += 1;
             if n > 100_000 {
                 return self.throw("RangeError", "prototype chain too long");
+            }
+            if crate::proxy::is_proxy(self, c) {
+                return crate::proxy::get(self, c, k, receiver);
+            }
+            if crate::module::is_namespace(self, c) {
+                return crate::module::ns_get(self, c, k);
             }
             if let Kind::Host(id) = self.obj(c).kind {
                 if let Some(v) = self.host_get(id, k) {
@@ -1237,6 +1313,12 @@ impl Vm {
         let mut cur = Some(o);
         let mut own_desc = None;
         while let Some(c) = cur {
+            if crate::proxy::is_proxy(self, c) {
+                return crate::proxy::set(self, c, k, v, receiver);
+            }
+            if crate::module::is_namespace(self, c) {
+                return Ok(false);
+            }
             if let Some(tv) = crate::typed::view_of(self, c) {
                 if let Some(i) = crate::typed::canonical_numeric(&k) {
                     // TypedArray [[Set]] (10.4.5.6).
@@ -1261,7 +1343,7 @@ impl Vm {
                 return Ok(false);
             }
             let Value::Obj(r) = receiver else { return Ok(false) };
-            if let Some(ed) = self.get_own_property(r, &k) {
+            if let Some(ed) = self.get_own_prop(r, &k)? {
                 if ed.is_accessor() || ed.writable == Some(false) {
                     return Ok(false);
                 }
@@ -1301,6 +1383,12 @@ impl Vm {
     }
 
     pub fn delete(&mut self, o: ObjId, k: &PropKey) -> Res<bool> {
+        if crate::proxy::is_proxy(self, o) {
+            return crate::proxy::delete(self, o, k);
+        }
+        if crate::module::is_namespace(self, o) {
+            return Ok(crate::module::ns_delete(self, o, k));
+        }
         if let Some(i) = k.array_index() {
             if let Some(Object { kind: Kind::Array(e), .. }) = self.obj_mut(o) {
                 if let Some(v) = e.get_mut(i as usize) {
@@ -1336,6 +1424,12 @@ impl Vm {
     }
 
     pub fn own_keys(&mut self, o: ObjId) -> Res<Vec<PropKey>> {
+        if crate::proxy::is_proxy(self, o) {
+            return crate::proxy::own_keys(self, o);
+        }
+        if crate::module::is_namespace(self, o) {
+            return Ok(crate::module::ns_own_keys(self, o));
+        }
         let obj = self.obj(o);
         let mut keys = obj.props.keys();
         if let Kind::TypedArray(v) = &obj.kind {
@@ -1500,12 +1594,14 @@ impl Vm {
             Closure,
             Native(NativeFn),
             Bound(ObjId, Value, Vec<Value>),
+            Proxy,
             No,
         }
         let k = match &self.obj(fo).kind {
             Kind::Function(_) => K::Closure,
             Kind::Native { f, .. } => K::Native(*f),
             Kind::Bound { target, this, args } => K::Bound(*target, this.clone(), args.clone()),
+            Kind::Proxy { call: true, .. } => K::Proxy,
             _ => K::No,
         };
         match k {
@@ -1540,6 +1636,7 @@ impl Vm {
                 self.native_depth -= 1;
                 r
             }
+            K::Proxy => crate::proxy::call(self, fo, this, args),
             K::No => self.type_error("not a function"),
         }
     }
@@ -1556,11 +1653,13 @@ impl Vm {
             Closure,
             Native(NativeFn),
             Bound(ObjId, Vec<Value>),
+            Proxy,
         }
         let k = match &self.obj(fo).kind {
             Kind::Function(_) => K::Closure,
             Kind::Native { f, .. } => K::Native(*f),
             Kind::Bound { target, args, .. } => K::Bound(*target, args.clone()),
+            Kind::Proxy { .. } => K::Proxy,
             _ => return self.type_error("not a constructor"),
         };
         match k {
@@ -1580,6 +1679,7 @@ impl Vm {
                 let nt2 = if nt == fo { t } else { nt };
                 self.construct(&Value::Obj(t), &bargs, Some(nt2))
             }
+            K::Proxy => crate::proxy::construct(self, fo, args, nt),
             K::Closure => {
                 let depth = self.frames.len();
                 self.push_call_frame(fo, Value::Undefined, args.to_vec(), Some(nt))?;
@@ -1970,7 +2070,8 @@ impl Vm {
         let p = self.get(*co, &PropKey::from_str("prototype"))?;
         let Value::Obj(p) = p else { return self.type_error("Function has non-object prototype in instanceof check") };
         loop {
-            match self.obj(o).proto {
+            self.charge()?;
+            match self.get_proto(o)? {
                 None => return Ok(false),
                 Some(q) => {
                     if q == p {
@@ -2957,6 +3058,30 @@ impl Vm {
                     return self.throw("ReferenceError", &alloc::format!("Cannot access '{n}' before initialization"));
                 }
                 self.push(v);
+            }
+            Op::GetImport { hops, slot, name } => {
+                let v = self.get_slot(hops, slot);
+                let n = self.kname(name).to_rust();
+                let v = crate::module::deref(self, v, &n)?;
+                self.push(v);
+            }
+            Op::ImportMeta(m) => {
+                let v = crate::module::import_meta(self, m);
+                self.push(v);
+            }
+            Op::DynImport { referrer, has_opts } => {
+                let opts = if has_opts { Some(self.pop()) } else { None };
+                let spec = self.pop();
+                let r = if referrer == u32::MAX {
+                    self.script_name.clone()
+                } else {
+                    match self.konst(referrer) {
+                        Value::Str(s) => s.to_rust(),
+                        _ => self.script_name.clone(),
+                    }
+                };
+                let p = crate::module::dynamic_import(self, r, spec, opts)?;
+                self.push(p);
             }
             Op::GetLocalRaw { hops, slot } => {
                 let v = self.get_slot(hops, slot);
@@ -4947,7 +5072,7 @@ impl Vm {
             if excluded.contains(&k) {
                 continue;
             }
-            if let Some(d) = self.get_own_property(from, &k) {
+            if let Some(d) = self.get_own_prop(from, &k)? {
                 if d.enumerable == Some(true) {
                     let v = self.get(from, &k)?;
                     self.create_data(target, k, v)?;
@@ -4971,13 +5096,13 @@ impl Vm {
                     continue;
                 }
                 seen.push(k.clone());
-                if let Some(d) = self.get_own_property(c, &k) {
+                if let Some(d) = self.get_own_prop(c, &k)? {
                     if d.enumerable == Some(true) {
                         out.push(k);
                     }
                 }
             }
-            cur = self.obj(c).proto;
+            cur = self.get_proto(c)?;
         }
         Ok(out)
     }
@@ -5107,6 +5232,9 @@ impl Vm {
             f.trace(&mut vals, &mut envs);
         }
         vals.extend(self.roots.iter().cloned());
+        for m in &self.modules {
+            m.trace(&mut vals, &mut envs);
+        }
         for (_, o) in &self.template_cache {
             vals.push(Value::Obj(*o));
         }

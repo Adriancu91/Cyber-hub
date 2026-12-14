@@ -38,6 +38,9 @@ Testul de viteză (`cargo run --release --example viteza`, fixat la J4): **≈ 5
 | 2026-12-14 | J5-3 | ajutoarele `Iterator`: constructorul abstract, `Iterator.from` / `concat` / `zip` / `zipKeyed`, `map` / `filter` / `take` / `drop` / `flatMap` / `chunks` / `windows` (leneșe, mașini de stare), `reduce` / `toArray` / `forEach` / `some` / `every` / `find` / `includes` / `join`, `%IteratorHelperPrototype%`, `%WrapForValidIteratorPrototype%` | gata: `built-ins/Iterator` 674 / 685 (restul cer `Proxy`)
 | 2026-12-14 | J5-4 | `Atomics` pentru un singur agent (`add` … `xor`, `compareExchange`, `load` / `store`, `wait` / `waitAsync` / `notify` fără alți agenți, `pause`, `isLockFree`) | gata: `built-ins/Atomics` 262 / 389 (restul cer agenți `$262.agent`)
 | 2026-12-14 | J5-5 | `DisposableStack` (`adopt`, `defer`, `use`, `move`, `dispose`, `disposed`) | gata: 87 / 93 (restul cer `AsyncDisposableStack`)
+| 2026-12-14 | J5-6 | `Proxy` (10.5, 28.2): obiectele exotice cu toate cele 13 capcane și verificările lor (invarianții), `Proxy.revocable`; metodele interne ale motorului (`[[GetPrototypeOf]]`, `[[GetOwnProperty]]`, `[[IsExtensible]]` …) trec prin proxy peste tot unde le cere standardul (`Object.*`, `Reflect.*`, `for-in`, `JSON`, `instanceof`, `IsArray`) | gata: `built-ins/Proxy` 273 / 311 (restul cer `$262.createRealm`), total 84,4 → 85,3 %
+| 2026-12-14 | J5-7 | funcțiile URI (`encodeURI`, `encodeURIComponent`, `decodeURI`, `decodeURIComponent`) și anexa B `escape` / `unescape` | gata: 206 / 208 (2 teste depășesc bugetul de pași)
+| 2026-12-14 | J5-8 | execuția modulelor: harta modulelor, legarea (importurile ca legături vii spre mediul modulului care exportă), corpul modulului ca generator oprit după InitializeEnvironment, `export default`, obiectele namespace (10.4.6), `await` la nivelul de sus, `import()` dinamic cu atribute, `import.meta` | în lucru
 
 ## Un rând pe sesiune
 | Data | Lot | Trecute / total | Procent |

@@ -685,6 +685,8 @@ pub fn setup(vm: &mut Vm) {
     crate::regexp_builtins::setup(vm);
     crate::iterhelpers::setup(vm);
     crate::disposable::setup(vm);
+    crate::proxy::setup(vm);
+    crate::uri::setup(vm);
 }
 
 fn getter_setter_proto(vm: &mut Vm, object_proto: ObjId) {
@@ -859,19 +861,19 @@ fn object_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) -
 fn obj_has_own(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let k = vm.to_property_key(&arg(args, 0))?;
     let o = vm.to_object(&t)?;
-    Ok(Value::Bool(vm.get_own_property(o, &k).is_some()))
+    Ok(Value::Bool(vm.get_own_prop(o, &k)?.is_some()))
 }
 
 fn object_has_own(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let o = vm.to_object(&arg(args, 0))?;
     let k = vm.to_property_key(&arg(args, 1))?;
-    Ok(Value::Bool(vm.get_own_property(o, &k).is_some()))
+    Ok(Value::Bool(vm.get_own_prop(o, &k)?.is_some()))
 }
 
 fn obj_is_prototype_of(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let Value::Obj(mut v) = arg(args, 0) else { return Ok(Value::Bool(false)) };
     let o = vm.to_object(&t)?;
-    while let Some(p) = vm.obj(v).proto {
+    while let Some(p) = vm.get_proto(v)? {
         vm.charge()?;
         if p == o {
             return Ok(Value::Bool(true));
@@ -884,7 +886,7 @@ fn obj_is_prototype_of(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>)
 fn obj_property_is_enumerable(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let k = vm.to_property_key(&arg(args, 0))?;
     let o = vm.to_object(&t)?;
-    Ok(Value::Bool(vm.get_own_property(o, &k).is_some_and(|d| d.enumerable == Some(true))))
+    Ok(Value::Bool(vm.get_own_prop(o, &k)?.is_some_and(|d| d.enumerable == Some(true))))
 }
 
 fn obj_to_string(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -893,8 +895,10 @@ fn obj_to_string(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<
         Value::Null => return Ok(Value::str("[object Null]")),
         _ => {
             let o = vm.to_object(&t)?;
+            let is_arr = vm.is_array(&Value::Obj(o))?;
             let builtin = match &vm.obj(o).kind {
-                Kind::Array(_) => "Array",
+                _ if is_arr => "Array",
+                Kind::Proxy { call: true, .. } => "Function",
                 Kind::Arguments | Kind::MappedArguments { .. } => "Arguments",
                 Kind::Function(_) | Kind::Native { .. } | Kind::Bound { .. } => "Function",
                 Kind::Error => "Error",
@@ -926,7 +930,7 @@ fn obj_value_of(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<V
 
 fn proto_getter(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let o = vm.to_object(&t)?;
-    Ok(vm.obj(o).proto.map(Value::Obj).unwrap_or(Value::Null))
+    Ok(vm.get_proto(o)?.map(Value::Obj).unwrap_or(Value::Null))
 }
 
 fn proto_setter(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -940,7 +944,7 @@ fn proto_setter(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res
         Value::Null => None,
         _ => return Ok(Value::Undefined),
     };
-    if !vm.set_prototype_of(o, proto) {
+    if !vm.set_proto(o, proto)? {
         return vm.type_error("Object.prototype.__proto__ setter failed");
     }
     Ok(Value::Undefined)
@@ -948,7 +952,7 @@ fn proto_setter(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res
 
 fn object_get_prototype_of(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let o = vm.to_object(&arg(args, 0))?;
-    Ok(vm.obj(o).proto.map(Value::Obj).unwrap_or(Value::Null))
+    Ok(vm.get_proto(o)?.map(Value::Obj).unwrap_or(Value::Null))
 }
 
 fn object_set_prototype_of(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -962,7 +966,7 @@ fn object_set_prototype_of(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<Ob
         _ => return vm.type_error("Object prototype may only be an Object or null"),
     };
     if let Value::Obj(oo) = o {
-        if !vm.set_prototype_of(oo, proto) {
+        if !vm.set_proto(oo, proto)? {
             return vm.type_error("Object.setPrototypeOf failed");
         }
     }
@@ -1062,7 +1066,7 @@ fn define_properties(vm: &mut Vm, o: ObjId, props: &Value) -> Res<()> {
     let keys = vm.own_keys(p)?;
     let mut descs = Vec::new();
     for k in keys {
-        if let Some(d) = vm.get_own_property(p, &k) {
+        if let Some(d) = vm.get_own_prop(p, &k)? {
             if d.enumerable == Some(true) {
                 let dv = vm.get(p, &k)?;
                 descs.push((k, to_desc(vm, &dv)?));
@@ -1084,7 +1088,7 @@ fn object_define_properties(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<O
 fn object_get_own_property_descriptor(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let o = vm.to_object(&arg(args, 0))?;
     let k = vm.to_property_key(&arg(args, 1))?;
-    match vm.get_own_property(o, &k) {
+    match vm.get_own_prop(o, &k)? {
         Some(d) => Ok(from_desc(vm, &d)),
         None => Ok(Value::Undefined),
     }
@@ -1095,7 +1099,7 @@ fn object_get_own_property_descriptors(vm: &mut Vm, _t: Value, args: &[Value], _
     let keys = vm.own_keys(o)?;
     let out = vm.plain_object();
     for k in keys {
-        if let Some(d) = vm.get_own_property(o, &k) {
+        if let Some(d) = vm.get_own_prop(o, &k)? {
             let dv = from_desc(vm, &d);
             vm.create_data(out, k, dv)?;
         }
@@ -1124,7 +1128,7 @@ fn enumerable_own(vm: &mut Vm, o: ObjId, kind: u8) -> Res<Vec<Value>> {
         if let PropKey::Sym(_) = k {
             continue;
         }
-        if let Some(d) = vm.get_own_property(o, &k) {
+        if let Some(d) = vm.get_own_prop(o, &k)? {
             if d.enumerable == Some(true) {
                 match kind {
                     0 => out.push(k.to_value()),
@@ -1161,13 +1165,13 @@ fn object_entries(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> 
 
 /// SetIntegrityLevel (7.3.15): false when [[PreventExtensions]] fails.
 fn set_integrity(vm: &mut Vm, o: ObjId, frozen: bool) -> Res<bool> {
-    if !vm.prevent_extensions(o) {
+    if !vm.prevent_ext(o)? {
         return Ok(false);
     }
     let keys = vm.own_keys(o)?;
     for k in keys {
         let d = if frozen {
-            match vm.get_own_property(o, &k) {
+            match vm.get_own_prop(o, &k)? {
                 None => continue,
                 Some(cur) if cur.is_accessor() => Desc { configurable: Some(false), ..Desc::default() },
                 Some(_) => Desc { configurable: Some(false), writable: Some(false), ..Desc::default() },
@@ -1182,11 +1186,11 @@ fn set_integrity(vm: &mut Vm, o: ObjId, frozen: bool) -> Res<bool> {
 
 /// TestIntegrityLevel (7.3.16).
 fn test_integrity(vm: &mut Vm, o: ObjId, frozen: bool) -> Res<bool> {
-    if vm.obj(o).extensible {
+    if vm.is_extensible(o)? {
         return Ok(false);
     }
     for k in vm.own_keys(o)? {
-        if let Some(d) = vm.get_own_property(o, &k) {
+        if let Some(d) = vm.get_own_prop(o, &k)? {
             if d.configurable == Some(true) {
                 return Ok(false);
             }
@@ -1235,7 +1239,7 @@ fn object_is_sealed(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -
 fn object_prevent_extensions(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let v = arg(args, 0);
     if let Value::Obj(o) = v {
-        if !vm.prevent_extensions(o) {
+        if !vm.prevent_ext(o)? {
             return vm.type_error("Cannot prevent extensions");
         }
     }
@@ -1244,7 +1248,7 @@ fn object_prevent_extensions(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<
 
 fn object_is_extensible(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     Ok(Value::Bool(match arg(args, 0) {
-        Value::Obj(o) => vm.obj(o).extensible,
+        Value::Obj(o) => vm.is_extensible(o)?,
         _ => false,
     }))
 }
@@ -1262,7 +1266,7 @@ fn object_assign(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> R
         let from = vm.to_object(src)?;
         let keys = vm.own_keys(from)?;
         for k in keys {
-            if let Some(d) = vm.get_own_property(from, &k) {
+            if let Some(d) = vm.get_own_prop(from, &k)? {
                 if d.enumerable == Some(true) {
                     let v = vm.get(from, &k)?;
                     vm.put(&Value::Obj(to), k, v, true)?;
@@ -1407,7 +1411,7 @@ fn fn_bind(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Valu
     let proto = vm.obj(target).proto;
     let b = vm.alloc(Object::new(proto, Kind::Bound { target, this, args: bargs.clone() }));
     let mut len = 0.0;
-    if vm.get_own_property(target, &PropKey::from_str("length")).is_some() {
+    if vm.get_own_prop(target, &PropKey::from_str("length"))?.is_some() {
         if let Value::Num(n) = vm.get(target, &PropKey::from_str("length"))? {
             if n == f64::INFINITY {
                 len = f64::INFINITY;
@@ -1609,7 +1613,7 @@ fn array_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) ->
 }
 
 fn array_is_array(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
-    Ok(Value::Bool(vm.is_array(&arg(args, 0))))
+    Ok(Value::Bool(vm.is_array(&arg(args, 0))?))
 }
 
 fn array_of(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -1950,7 +1954,7 @@ fn array_concat(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res
         let spreadable = match &e {
             Value::Obj(eo) => {
                 let s = vm.get(*eo, &PropKey::Sym(vm.wk.is_concat_spreadable))?;
-                if s.is_undefined() { vm.is_array(&e) } else { vm.to_boolean(&s) }
+                if s.is_undefined() { vm.is_array(&e)? } else { vm.to_boolean(&s) }
             }
             _ => false,
         };
@@ -2875,7 +2879,7 @@ fn math_random(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<V
 
 fn reflect_get_prototype_of(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let Value::Obj(o) = arg(args, 0) else { return vm.type_error("Reflect.getPrototypeOf called on non-object") };
-    Ok(vm.obj(o).proto.map(Value::Obj).unwrap_or(Value::Null))
+    Ok(vm.get_proto(o)?.map(Value::Obj).unwrap_or(Value::Null))
 }
 
 fn reflect_own_keys(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -2952,7 +2956,7 @@ fn reflect_get(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res
 fn reflect_get_own_property_descriptor(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let o = reflect_target(vm, args, "getOwnPropertyDescriptor")?;
     let k = vm.to_property_key(&arg(args, 1))?;
-    match vm.get_own_property(o, &k) {
+    match vm.get_own_prop(o, &k)? {
         Some(d) => Ok(from_desc(vm, &d)),
         None => Ok(Value::Undefined),
     }
@@ -2960,12 +2964,12 @@ fn reflect_get_own_property_descriptor(vm: &mut Vm, _t: Value, args: &[Value], _
 
 fn reflect_is_extensible(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let o = reflect_target(vm, args, "isExtensible")?;
-    Ok(Value::Bool(vm.obj(o).extensible))
+    Ok(Value::Bool(vm.is_extensible(o)?))
 }
 
 fn reflect_prevent_extensions(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let o = reflect_target(vm, args, "preventExtensions")?;
-    Ok(Value::Bool(vm.prevent_extensions(o)))
+    Ok(Value::Bool(vm.prevent_ext(o)?))
 }
 
 fn reflect_set(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -2982,7 +2986,7 @@ fn reflect_set_prototype_of(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<O
         Value::Null => None,
         _ => return vm.type_error("Object prototype may only be an Object or null"),
     };
-    Ok(Value::Bool(vm.set_prototype_of(o, proto)))
+    Ok(Value::Bool(vm.set_proto(o, proto)?))
 }
 
 // ---------------------------------------------------------------------- binary data (25.1 - 25.3, 23.2)
@@ -3221,7 +3225,7 @@ fn array_create(vm: &mut Vm, len: f64) -> Res<ObjId> {
 
 /// ArraySpeciesCreate(originalArray, length).
 fn array_species_create(vm: &mut Vm, original: ObjId, len: f64) -> Res<ObjId> {
-    if !vm.is_array(&Value::Obj(original)) {
+    if !vm.is_array(&Value::Obj(original))? {
         return array_create(vm, len);
     }
     let mut c = vm.get(original, &PropKey::from_str("constructor"))?;
@@ -3322,7 +3326,7 @@ fn flatten_into(vm: &mut Vm, target: ObjId, source: ObjId, slen: f64, start: f64
             if !mapper.is_undefined() {
                 el = vm.call(mapper, this_arg.clone(), &[el, Value::Num(si), Value::Obj(source)])?;
             }
-            let flatten = depth > 0.0 && vm.is_array(&el);
+            let flatten = depth > 0.0 && vm.is_array(&el)?;
             if flatten {
                 let Value::Obj(eo) = el else { continue };
                 if vm.native_depth > 400 {

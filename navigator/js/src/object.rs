@@ -220,6 +220,12 @@ pub enum Kind {
     DataView(crate::typed::View),
     /// Internal: a DisposableResource stack of a `using` scope, as (value, dispose method) pairs.
     DisposeStack(Vec<(Value, Value)>),
+    /// A Proxy exotic object (10.5); target / handler are None once revoked; call / ctor fixed at creation.
+    Proxy { target: Option<ObjId>, handler: Option<ObjId>, call: bool, ctor: bool },
+    /// Internal: a module binding seen through an import (environment, slot); never given to scripts.
+    ImportRef { env: crate::vm::EnvId, slot: u32 },
+    /// A module namespace exotic object (10.4.6).
+    Namespace(Box<crate::module::Namespace>),
 }
 
 pub struct Object {
@@ -237,7 +243,7 @@ impl Object {
         Object { proto, extensible: true, props: PropMap::default(), kind, private: Vec::new(), mark: false }
     }
     pub fn is_callable(&self) -> bool {
-        matches!(self.kind, Kind::Function(_) | Kind::Native { .. } | Kind::Bound { .. })
+        matches!(self.kind, Kind::Function(_) | Kind::Native { .. } | Kind::Bound { .. } | Kind::Proxy { call: true, .. })
     }
 }
 
@@ -270,6 +276,12 @@ pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::
             out.extend(args.iter().cloned());
         }
         Kind::BigInt(v) => out.push(v.clone()),
+        Kind::ImportRef { env, .. } => envs.push(*env),
+        Kind::Namespace(ns) => out.extend(ns.refs.iter().cloned()),
+        Kind::Proxy { target, handler, .. } => {
+            out.extend(target.map(Value::Obj));
+            out.extend(handler.map(Value::Obj));
+        }
         Kind::MappedArguments { env, .. } => envs.push(*env),
         Kind::ArrayIter { obj, .. } => out.push(obj.clone()),
         Kind::ForIn { obj, .. } => out.push(Value::Obj(*obj)),

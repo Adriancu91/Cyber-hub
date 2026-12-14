@@ -43,6 +43,12 @@ pub enum Op {
     /// this key base value -> value
     SuperSetBase { strict: bool },
     GetLocal { hops: u32, slot: u32, name: u32 },
+    /// Reads an import binding (through its `ImportRef`, with the TDZ check of the exporting module).
+    GetImport { hops: u32, slot: u32, name: u32 },
+    /// `import.meta` of module `n`.
+    ImportMeta(u32),
+    /// `import(specifier[, options])`: referrer name constant (u32::MAX = the running script).
+    DynImport { referrer: u32, has_opts: bool },
     /// Like GetLocal but without the TDZ check (for `typeof` of hidden slots and internal use).
     GetLocalRaw { hops: u32, slot: u32 },
     /// Assigns the top of the stack (kept); `kind` 0 = mutable, 1 = const (throws TypeError), 2 = silent const.
@@ -305,6 +311,8 @@ pub enum BKind {
     Private,
     /// A simple `catch (e)` parameter (Annex B.3.4: `var e` in eval may redeclare it).
     CatchParam,
+    /// A module import binding: the slot holds an `ImportRef` to the exporting module's binding (or a namespace).
+    Import,
 }
 
 #[derive(Clone, Debug)]
@@ -411,6 +419,8 @@ struct FnState {
     /// Script / sloppy eval code: Annex B.3.3 block functions and the hidden slot holding whether their
     /// var binding was created (decided at run time).
     annexb_slots: Vec<(String, u32)>,
+    /// Module code: index of the module (`import.meta`); no `arguments` object.
+    module: Option<u32>,
     /// A derived class constructor (`super()` allowed in direct eval).
     is_derived_ctor: bool,
     /// A class field initializer or static block (`arguments` is an early error in direct eval).
@@ -432,6 +442,10 @@ pub struct Compiler {
     /// Set just before compiling a field initializer: the name for an anonymous function value
     /// (Some(name), or None for a computed key read at run time).
     next_field_name: Option<Option<String>>,
+    /// Module compilation: the import bindings of the module (local name, namespace?) and its index.
+    next_module: Option<(Vec<(String, bool)>, u32)>,
+    /// Name of the script or module being compiled (the referrer of `import()`).
+    pub referrer: Option<String>,
 }
 
 type CR<T> = Result<T, CompileError>;
@@ -468,6 +482,7 @@ impl FnState {
             async_iters: Vec::new(),
             has_eval: false,
             in_params: false,
+            module: None,
         }
     }
 }
@@ -694,6 +709,38 @@ fn contains_direct_eval(f: &Function) -> bool {
     }
     for s in &f.body {
         walk_stmt(s, &mut check);
+    }
+    found
+}
+
+/// Module code with `await` outside functions (async arrows count too: a conservative answer only changes the
+/// order of evaluation, not its result).
+fn has_top_level_await(body: &[Stmt]) -> bool {
+    fn stmt_await(s: &Stmt) -> bool {
+        match s {
+            Stmt::ForOf { is_await: true, .. } => true,
+            Stmt::Var(VarKind::AwaitUsing, _) => true,
+            Stmt::Block(b) => b.iter().any(stmt_await),
+            Stmt::If(_, a, b) => stmt_await(a) || b.as_deref().is_some_and(stmt_await),
+            Stmt::For { init, body, .. } => matches!(init, Some(ForInit::Var(VarKind::AwaitUsing, _))) || stmt_await(body),
+            Stmt::ForIn { body, .. } | Stmt::ForOf { body, .. } | Stmt::While(_, body) | Stmt::DoWhile(body, _) | Stmt::Labeled(_, body) => stmt_await(body),
+            Stmt::Switch(_, cases) => cases.iter().any(|c| c.body.iter().any(stmt_await)),
+            Stmt::Try { block, handler, finalizer, .. } => {
+                block.iter().any(stmt_await) || handler.as_ref().is_some_and(|h| h.iter().any(stmt_await)) || finalizer.as_ref().is_some_and(|h| h.iter().any(stmt_await))
+            }
+            _ => false,
+        }
+    }
+    let mut found = false;
+    for s in body {
+        if stmt_await(s) {
+            return true;
+        }
+        walk_stmt(s, &mut |x| {
+            if matches!(x, Expr::Await(_)) {
+                found = true;
+            }
+        });
     }
     found
 }
@@ -963,7 +1010,7 @@ pub fn simple_params(f: &Function) -> bool {
 
 impl Compiler {
     pub fn new() -> Self {
-        Compiler { fns: Vec::new(), chain: Vec::new(), next_is_fn_expr: false, next_default_ctor: false, next_field_name: None }
+        Compiler { fns: Vec::new(), chain: Vec::new(), next_is_fn_expr: false, next_default_ctor: false, next_field_name: None, next_module: None, referrer: None }
     }
 
     fn f(&mut self) -> &mut FnState {
@@ -1121,6 +1168,10 @@ impl Compiler {
             self.note_arguments();
         }
         match self.resolve(name) {
+            Some((hops, slot, BKind::Import)) => {
+                let n = self.name(name);
+                self.emit(Op::GetImport { hops, slot, name: n });
+            }
             Some((hops, slot, _)) => {
                 let n = self.name(name);
                 self.emit(Op::GetLocal { hops, slot, name: n });
@@ -1143,7 +1194,7 @@ impl Compiler {
             Some((hops, slot, kind)) => {
                 let n = self.name(name);
                 let k = match kind {
-                    BKind::Const => 1,
+                    BKind::Const | BKind::Import => 1,
                     BKind::SelfName => {
                         if strict { 1 } else { 2 }
                     }
@@ -1184,6 +1235,56 @@ impl Compiler {
     }
 
     // ------------------------------------------------------------------ entry points
+
+    /// Compiles a Module body as a generator function (async when it has top-level `await`): calling it runs
+    /// InitializeEnvironment (hoisted functions, TDZ bindings) and stops at the start, so the linker can fill the
+    /// import slots; resuming it evaluates the module. `imports` = (local name, namespace import?).
+    pub fn compile_module(&mut self, prog: &Program, imports: Vec<(String, bool)>, index: u32) -> CR<(Rc<FuncTemplate>, bool)> {
+        let mut body = Vec::new();
+        for s in &prog.body {
+            match s {
+                Stmt::Import(d) => {
+                    if d.phase != 0 {
+                        return unsupported("import defer / import source (proposals)");
+                    }
+                }
+                Stmt::Export(e) => match &**e {
+                    ExportDecl::Named { .. } | ExportDecl::All { .. } => {}
+                    ExportDecl::Decl(d) => body.push(d.clone()),
+                    ExportDecl::DefaultDecl(Stmt::Function(f)) if f.name.is_none() => {
+                        let mut g = (**f).clone();
+                        g.name = Some("*default*".into());
+                        body.push(Stmt::Function(Rc::new(g)));
+                    }
+                    ExportDecl::DefaultDecl(Stmt::Class(c)) if c.name.is_none() => {
+                        body.push(Stmt::Var(VarKind::Let, alloc::vec![VarDecl { target: Pattern::Ident("*default*".into()), init: Some(Expr::Class(c.clone())) }]));
+                    }
+                    ExportDecl::DefaultDecl(d) => body.push(d.clone()),
+                    ExportDecl::Default(e) => {
+                        body.push(Stmt::Var(VarKind::Let, alloc::vec![VarDecl { target: Pattern::Ident("*default*".into()), init: Some(e.clone()) }]));
+                    }
+                },
+                other => body.push(other.clone()),
+            }
+        }
+        let tla = has_top_level_await(&body);
+        let func = Rc::new(Function {
+            name: None,
+            kind: FnKind::Normal,
+            is_async: tla,
+            is_generator: true,
+            params: Vec::new(),
+            rest: None,
+            body,
+            expression_body: false,
+            strict: true,
+            start: 0,
+            end: 0,
+        });
+        self.next_module = Some((imports, index));
+        let t = self.compile_function(&func, Some(""))?;
+        Ok((t, tla))
+    }
 
     /// Compiles a Script. Top-level declarations become globals.
     pub fn compile_script(&mut self, prog: &Program) -> CR<Rc<Code>> {
@@ -1379,7 +1480,10 @@ impl Compiler {
                 return Err(e);
             }
         };
-        let name = name_override.map(|s| s.to_string()).or_else(|| func.name.clone()).unwrap_or_default();
+        let mut name = name_override.map(|s| s.to_string()).or_else(|| func.name.clone()).unwrap_or_default();
+        if name == "*default*" {
+            name = "default".into();
+        }
         Ok(Rc::new(FuncTemplate {
             code: RefCell::new(Some(code)),
             name: str16(&name),
@@ -1410,6 +1514,13 @@ impl Compiler {
             self.bind("%this", BKind::Hidden);
             self.bind("%newtarget", BKind::Hidden);
             self.bind("%fn", BKind::Hidden);
+        }
+        // Module code: the import bindings come first (filled in by the linker before the body runs).
+        if let Some((imports, idx)) = self.next_module.take() {
+            self.f().module = Some(idx);
+            for (n, ns) in imports {
+                self.bind(&n, if ns { BKind::Const } else { BKind::Import });
+            }
         }
         // Async functions: the promise exists before the parameters are evaluated (their errors reject it).
         if func.is_async && !func.is_generator {
@@ -1480,7 +1591,7 @@ impl Compiler {
         }
         // `arguments`
         let has_eval = self.f().has_eval;
-        let needs_args = !is_arrow && (contains_arguments_fn(func) || has_eval) && !pnames.iter().any(|n| n == "arguments");
+        let needs_args = !is_arrow && self.f().module.is_none() && (contains_arguments_fn(func) || has_eval) && !pnames.iter().any(|n| n == "arguments");
         if needs_args {
             let slot = self.bind("arguments", BKind::Var);
             self.f().arguments_slot = Some(slot);
@@ -1811,7 +1922,9 @@ impl Compiler {
                 self.emit(Op::Throw);
             }
             Stmt::Try { block, param, handler, finalizer } => self.try_stmt(block, param, handler, finalizer, result)?,
-            Stmt::Import(_) | Stmt::Export(_) => return unsupported("modules"),
+            // Module code: imports are bound before the body; exports were unwrapped by `compile_module`.
+            Stmt::Import(_) => {}
+            Stmt::Export(_) => return unsupported("export outside module top level"),
         }
         Ok(())
     }
@@ -2869,6 +2982,7 @@ impl Compiler {
 
     /// Compiles an expression; anonymous functions / classes get `name` (NamedEvaluation).
     fn expr_named(&mut self, e: &Expr, name: Option<&str>) -> CR<()> {
+        let name = if name == Some("*default*") { Some("default") } else { name };
         match (e, name) {
             (Expr::Function(f), Some(n)) if f.name.is_none() => {
                 let t = self.compile_function(f, Some(n))?;
@@ -2988,7 +3102,24 @@ impl Compiler {
                     self.emit(Op::NewTargetDynamic);
                 }
             },
-            Expr::ImportMeta | Expr::ImportCall(..) | Expr::ImportPhaseCall(..) => return unsupported("modules"),
+            Expr::ImportMeta => match self.fns.iter().rev().find_map(|f| f.module) {
+                Some(m) => {
+                    self.emit(Op::ImportMeta(m));
+                }
+                None => return unsupported("import.meta outside a module"),
+            },
+            Expr::ImportCall(spec, opts) => {
+                self.expr(spec)?;
+                if let Some(o) = opts {
+                    self.expr(o)?;
+                }
+                let referrer = match self.referrer.clone() {
+                    Some(r) => self.konst(Value::Str(str16(&r))),
+                    None => u32::MAX,
+                };
+                self.emit(Op::DynImport { referrer, has_opts: opts.is_some() });
+            }
+            Expr::ImportPhaseCall(..) => return unsupported("import.source / import.defer (proposals)"),
             Expr::Array(items) => {
                 self.emit(Op::NewArray);
                 for it in items {
