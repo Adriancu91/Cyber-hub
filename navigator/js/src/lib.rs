@@ -12,6 +12,7 @@ extern crate alloc;
 pub mod ast;
 mod bigint;
 mod builtins;
+mod collections;
 pub mod compiler;
 mod json_check;
 mod math;

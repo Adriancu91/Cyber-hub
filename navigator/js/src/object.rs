@@ -184,6 +184,13 @@ pub enum Kind {
     RegExp { source: JsStr, flags: JsStr },
     Map(Vec<Option<(Value, Value)>>),
     Set(Vec<Option<Value>>),
+    WeakMap(Vec<Option<(Value, Value)>>),
+    WeakSet(Vec<Option<Value>>),
+    /// Map / Set iterators: (collection, next index, 0 keys / 1 values / 2 entries, Set iterator?).
+    CollIter { obj: Option<ObjId>, next: u32, kind: u8, set: bool },
+    WeakRef(Value),
+    /// FinalizationRegistry: the cleanup callback and the (target, held value, unregister token) cells.
+    FinReg { cleanup: Value, cells: Vec<(Value, Value, Value)> },
     /// Host-defined object: reads / writes of its properties go to the host (N3b, DOM nodes).
     Host(u64),
     /// Internal: a DisposableResource stack of a `using` scope, as (value, dispose method) pairs.
@@ -249,7 +256,23 @@ pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::
                 out.push(v.clone());
             }
         }
-        Kind::Set(s) => out.extend(s.iter().flatten().cloned()),
+        Kind::Set(s) | Kind::WeakSet(s) => out.extend(s.iter().flatten().cloned()),
+        Kind::WeakMap(m) => {
+            for (k, v) in m.iter().flatten() {
+                out.push(k.clone());
+                out.push(v.clone());
+            }
+        }
+        Kind::CollIter { obj: Some(o), .. } => out.push(Value::Obj(*o)),
+        Kind::WeakRef(v) => out.push(v.clone()),
+        Kind::FinReg { cleanup, cells } => {
+            out.push(cleanup.clone());
+            for (a, b, c) in cells {
+                out.push(a.clone());
+                out.push(b.clone());
+                out.push(c.clone());
+            }
+        }
         Kind::DisposeStack(v) => {
             for (a, b) in v {
                 out.push(a.clone());

@@ -199,3 +199,17 @@ async function* inner(){ yield 'i1'; await null; yield 'i2'; }
 "#;
     assert_eq!(run_jobs(src), "1 xundefined 2 3 4 i1 i2 fin n1 fin r5true a b fin ct");
 }
+
+#[test]
+fn keyed_collections() {
+    let src = r#"
+var m = new Map([[1, 'a'], [NaN, 'n']]); m.set(-0, 'z');
+var ks = []; for (var [k, v] of m) { ks.push(k + v); if (k === 1) m.set('late', 'l'); }
+print(ks.join(), m.size, m.get(NaN), m.has(0), m.delete(1), m.size);
+var s = new Set([1, 2, 2, 3]); print(s.size, [...s.union(new Set([4]))].join(), [...s.intersection(new Set([2, 9]))].join(), s.isSubsetOf(new Set([1, 2, 3, 4])));
+var wm = new WeakMap(), key = {}; wm.set(key, 5); print(wm.get(key), wm.has({}));
+try { wm.set(1, 2) } catch (e) { print(e.constructor.name) }
+print(Object.prototype.toString.call(m.entries()), Map.groupBy([1, 2, 3], x => x % 2).get(1).join());
+"#;
+    assert_eq!(run(src), "1a,NaNn,0z,latel 4 n true true 3\n3 1,2,3,4 2 true\n5 false\nTypeError\n[object Map Iterator] 1,3");
+}

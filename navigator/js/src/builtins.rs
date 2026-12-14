@@ -35,6 +35,12 @@ fn value_prop(vm: &mut Vm, o: ObjId, name: &str, v: Value, w: bool, e: bool, c: 
     }
 }
 
+fn value_prop_sym(vm: &mut Vm, o: ObjId, sym: SymId, v: Value) {
+    if let Some(obj) = vm.obj_mut(o) {
+        obj.props.insert(PropKey::Sym(sym), Prop::data(v, true, false, true));
+    }
+}
+
 fn getter(vm: &mut Vm, o: ObjId, key: PropKey, name: &str, f: NativeFn) {
     let g = vm.make_native(name, 0, f, false);
     if let Some(obj) = vm.obj_mut(o) {
@@ -352,6 +358,104 @@ pub fn setup(vm: &mut Vm) {
         method(vm, afs, "next", 1, pr::afs_next);
         method(vm, afs, "return", 1, pr::afs_return);
         method(vm, afs, "throw", 1, pr::afs_throw);
+    }
+
+    // Keyed collections (24) and weak references (26)
+    {
+        use crate::collections as co;
+        let sp = vm.wk.species;
+        let itsym = vm.wk.iterator;
+        let mk_proto = |vm: &mut Vm, tagname: &str| {
+            let p = vm.new_object(Some(object_proto));
+            if let Some(o) = vm.obj_mut(p) {
+                o.props.insert(PropKey::Sym(tag), Prop::data(Value::str(tagname), false, false, true));
+            }
+            p
+        };
+        // Map
+        let mp = mk_proto(vm, "Map");
+        vm.intr.map_proto = Some(mp);
+        let mc = ctor(vm, "Map", 0, co::map_construct, mp);
+        getter(vm, mc, PropKey::Sym(sp), "get [Symbol.species]", return_this);
+        method(vm, mc, "groupBy", 2, co::map_group_by);
+        for (n, l, f) in [
+            ("get", 1, co::map_get as NativeFn),
+            ("set", 2, co::map_set_m),
+            ("has", 1, co::map_has),
+            ("delete", 1, co::map_delete),
+            ("clear", 0, co::map_clear),
+            ("forEach", 1, co::map_for_each),
+            ("keys", 0, co::map_keys),
+            ("values", 0, co::map_values),
+            ("getOrInsert", 2, co::map_get_or_insert),
+            ("getOrInsertComputed", 2, co::map_get_or_insert_computed),
+        ] {
+            method(vm, mp, n, l, f);
+        }
+        let entries = method(vm, mp, "entries", 0, co::map_entries);
+        value_prop_sym(vm, mp, itsym, Value::Obj(entries));
+        getter(vm, mp, PropKey::from_str("size"), "get size", co::map_size);
+        let mip = vm.new_object(Some(iterator_proto));
+        vm.intr.map_iter_proto = Some(mip);
+        method(vm, mip, "next", 0, co::map_iter_next);
+        if let Some(o) = vm.obj_mut(mip) {
+            o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("Map Iterator"), false, false, true));
+        }
+        // Set
+        let stp = mk_proto(vm, "Set");
+        vm.intr.set_proto = Some(stp);
+        let sc = ctor(vm, "Set", 0, co::set_construct, stp);
+        getter(vm, sc, PropKey::Sym(sp), "get [Symbol.species]", return_this);
+        for (n, l, f) in [
+            ("add", 1, co::set_add_m as NativeFn),
+            ("has", 1, co::set_has),
+            ("delete", 1, co::set_delete),
+            ("clear", 0, co::set_clear),
+            ("forEach", 1, co::set_for_each),
+            ("entries", 0, co::set_entries),
+            ("union", 1, co::set_union),
+            ("intersection", 1, co::set_intersection),
+            ("difference", 1, co::set_difference),
+            ("symmetricDifference", 1, co::set_symmetric_difference),
+            ("isSubsetOf", 1, co::set_is_subset_of),
+            ("isSupersetOf", 1, co::set_is_superset_of),
+            ("isDisjointFrom", 1, co::set_is_disjoint_from),
+        ] {
+            method(vm, stp, n, l, f);
+        }
+        let values = method(vm, stp, "values", 0, co::set_values);
+        value_prop(vm, stp, "keys", Value::Obj(values), true, false, true);
+        value_prop_sym(vm, stp, itsym, Value::Obj(values));
+        getter(vm, stp, PropKey::from_str("size"), "get size", co::set_size);
+        let sip = vm.new_object(Some(iterator_proto));
+        vm.intr.set_iter_proto = Some(sip);
+        method(vm, sip, "next", 0, co::set_iter_next);
+        if let Some(o) = vm.obj_mut(sip) {
+            o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("Set Iterator"), false, false, true));
+        }
+        // WeakMap / WeakSet
+        let wmp = mk_proto(vm, "WeakMap");
+        vm.intr.weakmap_proto = Some(wmp);
+        ctor(vm, "WeakMap", 0, co::weakmap_construct, wmp);
+        for (n, l, f) in [("get", 1, co::weakmap_get as NativeFn), ("set", 2, co::weakmap_set), ("has", 1, co::weakmap_has), ("delete", 1, co::weakmap_delete), ("getOrInsert", 2, co::weakmap_get_or_insert), ("getOrInsertComputed", 2, co::weakmap_get_or_insert_computed)] {
+            method(vm, wmp, n, l, f);
+        }
+        let wsp = mk_proto(vm, "WeakSet");
+        vm.intr.weakset_proto = Some(wsp);
+        ctor(vm, "WeakSet", 0, co::weakset_construct, wsp);
+        for (n, l, f) in [("add", 1, co::weakset_add as NativeFn), ("has", 1, co::weakset_has), ("delete", 1, co::weakset_delete)] {
+            method(vm, wsp, n, l, f);
+        }
+        // WeakRef / FinalizationRegistry
+        let wrp = mk_proto(vm, "WeakRef");
+        vm.intr.weakref_proto = Some(wrp);
+        ctor(vm, "WeakRef", 1, co::weakref_construct, wrp);
+        method(vm, wrp, "deref", 0, co::weakref_deref);
+        let frp = mk_proto(vm, "FinalizationRegistry");
+        vm.intr.finreg_proto = Some(frp);
+        ctor(vm, "FinalizationRegistry", 1, co::finreg_construct, frp);
+        method(vm, frp, "register", 2, co::finreg_register);
+        method(vm, frp, "unregister", 1, co::finreg_unregister);
     }
 
     // Array

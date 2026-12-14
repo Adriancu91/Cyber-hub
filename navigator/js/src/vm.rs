@@ -194,6 +194,14 @@ pub struct Intrinsics {
     pub async_generator_function_proto: Option<ObjId>,
     pub async_from_sync_proto: Option<ObjId>,
     pub async_iterator_proto: Option<ObjId>,
+    pub map_proto: Option<ObjId>,
+    pub set_proto: Option<ObjId>,
+    pub weakmap_proto: Option<ObjId>,
+    pub weakset_proto: Option<ObjId>,
+    pub map_iter_proto: Option<ObjId>,
+    pub set_iter_proto: Option<ObjId>,
+    pub weakref_proto: Option<ObjId>,
+    pub finreg_proto: Option<ObjId>,
     pub errors: Vec<(String, ObjId, ObjId)>,
     pub array_values: Option<ObjId>,
     pub throw_type_error: Option<ObjId>,
@@ -4830,7 +4838,7 @@ impl Vm {
             vals.push(Value::Obj(*o));
         }
         let i = &self.intr;
-        for o in [i.object_proto, i.function_proto, i.array_proto, i.string_proto, i.number_proto, i.boolean_proto, i.symbol_proto, i.bigint_proto, i.error_proto, i.iterator_proto, i.array_iter_proto, i.array_values, i.throw_type_error, i.eval, i.generator_proto, i.generator_function_proto, i.promise_proto, i.promise_ctor, i.async_function_proto, i.async_generator_proto, i.async_generator_function_proto, i.async_from_sync_proto, i.async_iterator_proto].into_iter().flatten() {
+        for o in [i.object_proto, i.function_proto, i.array_proto, i.string_proto, i.number_proto, i.boolean_proto, i.symbol_proto, i.bigint_proto, i.error_proto, i.iterator_proto, i.array_iter_proto, i.array_values, i.throw_type_error, i.eval, i.generator_proto, i.generator_function_proto, i.promise_proto, i.promise_ctor, i.async_function_proto, i.async_generator_proto, i.async_generator_function_proto, i.async_from_sync_proto, i.async_iterator_proto, i.map_proto, i.set_proto, i.weakmap_proto, i.weakset_proto, i.map_iter_proto, i.set_iter_proto, i.weakref_proto, i.finreg_proto].into_iter().flatten() {
             vals.push(Value::Obj(o));
         }
         for j in &self.jobs {
