@@ -30,6 +30,7 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 | 2026-12-14 | J3-5 | ce lipsea din `Array` (J3): `reduceRight`, `copyWithin`, `flat`, `flatMap`, `findLast`, `findLastIndex`, `at`, `with`, `toSorted`, `toReversed`, `toSpliced`, `@@unscopables`; ArraySpeciesCreate în `map` / `filter` / `slice` / `splice` / `concat`; `Array.from` / `Array.of` după standard (constructorul `this`, închiderea iteratorului) | gata: built-ins 39,2 → 41,3 %, total 66,8 → 67,8 %
 | 2026-12-14 | J3-6 | `JSON` (J3): `JSON.parse` (cu `reviver`) și `JSON.stringify` (cu `replacer` funcție sau listă, `space`, `toJSON`, cicluri, surogate singure scrise ca `\uXXXX`), `JSON[@@toStringTag]` | gata: built-ins 41,3 → 42,1 %, total 67,8 → 68,2 %
 | 2026-12-14 | J4-2 | `BigInt` ca funcție globală (conversia după standard), `BigInt.asIntN`, `BigInt.asUintN` | gata: built-ins 42,1 → 42,5 %, total 68,2 → 68,4 %
+| 2026-12-14 | J4-3 | memoria binară: `ArrayBuffer` (și redimensionabil, `transfer`, `detached`), `SharedArrayBuffer`, `%TypedArray%` cu cele 12 tablouri tipate (`Int8Array` … `Float16Array`, `BigInt64Array`) ca obiecte exotice, toate metodele lor, `DataView`; `$262.detachArrayBuffer`; `Object.freeze` / `seal` după standard | în lucru
 
 ## Un rând pe sesiune
 | Data | Lot | Trecute / total | Procent |
