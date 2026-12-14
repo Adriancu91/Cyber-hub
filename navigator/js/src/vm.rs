@@ -63,16 +63,27 @@ pub struct Env {
     pub mark: bool,
 }
 
+/// A class element kept on the class constructor ([[Fields]], [[PrivateMethods]], static elements).
 #[derive(Clone)]
 pub struct FieldDef {
+    /// Property key, or the private name (`Value::Sym`) for private elements.
     pub key: Value,
+    /// Initializer / method / getter / static block body.
     pub init: Option<ObjId>,
+    /// Private accessors: the setter.
+    pub setter: Option<ObjId>,
+    /// 0 public field, 1 private field, 2 private method, 3 private accessor, 5 static block.
+    pub kind: u8,
+    pub is_static: bool,
 }
 
 impl FieldDef {
     pub fn trace(&self, out: &mut Vec<Value>) {
         out.push(self.key.clone());
         if let Some(i) = self.init {
+            out.push(Value::Obj(i));
+        }
+        if let Some(i) = self.setter {
             out.push(Value::Obj(i));
         }
     }
@@ -142,6 +153,8 @@ impl Frame {
 
 pub struct SymbolInfo {
     pub description: Option<JsStr>,
+    /// Private names: 1 field, 2 method, 3 accessor (0 = an ordinary symbol).
+    pub private: u8,
 }
 
 /// The well-known intrinsic objects of the realm.
@@ -255,7 +268,7 @@ impl Vm {
             "Symbol.dispose",
             "Symbol.asyncDispose",
         ];
-        let symbols = names.iter().map(|n| SymbolInfo { description: Some(JsStr::from_str(n)) }).collect();
+        let symbols = names.iter().map(|n| SymbolInfo { description: Some(JsStr::from_str(n)), private: 0 }).collect();
         let mut vm = Vm {
             objects: Vec::new(),
             free_objects: Vec::new(),
@@ -370,7 +383,7 @@ impl Vm {
     }
 
     pub fn new_symbol(&mut self, description: Option<JsStr>) -> SymId {
-        self.symbols.push(SymbolInfo { description });
+        self.symbols.push(SymbolInfo { description, private: 0 });
         SymId((self.symbols.len() - 1) as u32)
     }
 
@@ -1162,12 +1175,12 @@ impl Vm {
 
     pub fn make_closure(&mut self, t: &Rc<FuncTemplate>, env: EnvId) -> ObjId {
         let p = if t.is_generator || t.is_async { self.intr.function_proto } else { self.intr.function_proto };
-        let ctor = if t.is_arrow || t.is_generator || t.is_async || matches!(t.kind, crate::ast::FnKind::Method | crate::ast::FnKind::Getter | crate::ast::FnKind::Setter) {
+        let ctor = if t.is_arrow || t.is_generator || t.is_async || matches!(t.kind, crate::ast::FnKind::Method | crate::ast::FnKind::Getter | crate::ast::FnKind::Setter | crate::ast::FnKind::ClassField) {
             CtorKind::None
         } else {
             CtorKind::Base
         };
-        let o = self.alloc(Object::new(p, Kind::Function(Box::new(Closure { template: t.clone(), env, home: None, ctor, fields: Vec::new(), is_class_ctor: false }))));
+        let o = self.alloc(Object::new(p, Kind::Function(Box::new(Closure { template: t.clone(), env, home: None, ctor, fields: Vec::new(), is_class_ctor: false, field_key: Value::Undefined }))));
         if let Some(obj) = self.obj_mut(o) {
             obj.props.insert(PropKey::from_str("length"), Prop::data(Value::Num(t.length as f64), false, false, true));
             obj.props.insert(PropKey::from_str("name"), Prop::data(Value::Str(t.name.clone()), false, false, true));
@@ -3121,6 +3134,163 @@ impl Vm {
                 self.push(v);
             }
             Op::Debugger | Op::Nop => {}
+            Op::MakeClass { has_heritage, name, name_from_stack } => {
+                let ctor = self.pop();
+                let heritage = if has_heritage { Some(self.pop()) } else { None };
+                let name_v = if name_from_stack { self.peek(0) } else { self.konst(name) };
+                self.make_class(ctor, heritage, name_v)?;
+            }
+            Op::DefineMethod { name, kind } => {
+                let f = self.pop();
+                let o = self.peek(0);
+                let k = PropKey::Str(self.kname(name));
+                self.define_method(&o, k, f, kind)?;
+            }
+            Op::DefineMethodElem { kind } => {
+                let f = self.pop();
+                let k = self.pop();
+                let o = self.peek(0);
+                let k = self.to_property_key(&k)?;
+                self.define_method(&o, k, f, kind)?;
+            }
+            Op::AddField { kind, is_static } => {
+                let init = self.pop();
+                let key = self.pop();
+                let proto = self.peek(0);
+                let fc = self.peek(1);
+                let home = if is_static { fc.clone() } else { proto };
+                if let Value::Obj(io) = init {
+                    self.set_home(&init, &home);
+                    if let Some(Object { kind: Kind::Function(c), .. }) = self.objects.get_mut(io.0 as usize).and_then(|x| x.as_mut()) {
+                        c.field_key = key.clone();
+                    }
+                }
+                let def = FieldDef { key, init: init.as_obj(), setter: None, kind, is_static };
+                self.push_field_def(&fc, def);
+            }
+            Op::AddPrivateMethod { hops, slot, kind, is_static } => {
+                let f = self.pop();
+                let proto = self.peek(0);
+                let fc = self.peek(1);
+                let home = if is_static { fc.clone() } else { proto };
+                self.set_home(&f, &home);
+                let pn = self.get_slot(hops, slot);
+                let Value::Obj(fco) = fc else { return Ok(()) };
+                if let Some(Object { kind: Kind::Function(c), .. }) = self.objects.get_mut(fco.0 as usize).and_then(|x| x.as_mut()) {
+                    let fo = f.as_obj();
+                    if kind == 0 {
+                        c.fields.push(FieldDef { key: pn, init: fo, setter: None, kind: 2, is_static });
+                    } else {
+                        let existing = c.fields.iter_mut().find(|d| d.kind == 3 && d.is_static == is_static && matches!((&d.key, &pn), (Value::Sym(a), Value::Sym(b)) if a == b));
+                        let d = match existing {
+                            Some(d) => d,
+                            None => {
+                                c.fields.push(FieldDef { key: pn, init: None, setter: None, kind: 3, is_static });
+                                match c.fields.last_mut() {
+                                    Some(d) => d,
+                                    None => return Ok(()),
+                                }
+                            }
+                        };
+                        if kind == 1 {
+                            d.init = fo;
+                        } else {
+                            d.setter = fo;
+                        }
+                    }
+                }
+            }
+            Op::FinishClass => {
+                let f = self.peek(0);
+                self.finish_class(&f)?;
+            }
+            Op::InitFields => {
+                let this = self.get_slot(0, 0);
+                let f = self.get_slot(0, 2);
+                self.initialize_instance_elements(&this, &f)?;
+            }
+            Op::FieldKey => {
+                let fo = self.frames.last().and_then(|f| f.func);
+                let k = match fo.map(|o| &self.obj(o).kind) {
+                    Some(Kind::Function(c)) => c.field_key.clone(),
+                    _ => Value::Undefined,
+                };
+                self.push(k);
+            }
+            Op::GetSuperCtor => {
+                let f = self.pop();
+                let p = match f {
+                    Value::Obj(o) => match self.obj(o).proto {
+                        Some(p) => Value::Obj(p),
+                        None => Value::Null,
+                    },
+                    _ => Value::Null,
+                };
+                self.push(p);
+            }
+            Op::SuperCall { argc, hops } => {
+                let n = argc as usize;
+                let mut args = Vec::with_capacity(n);
+                for _ in 0..n {
+                    args.push(self.pop());
+                }
+                args.reverse();
+                let func = self.pop();
+                let r = self.super_call(func, args, hops)?;
+                self.push(r);
+            }
+            Op::SuperCallSpread { hops } => {
+                let arr = self.pop();
+                let func = self.pop();
+                let args = self.array_to_vec(&arr)?;
+                let r = self.super_call(func, args, hops)?;
+                self.push(r);
+            }
+            Op::SuperCallDefault => {
+                let f = self.get_slot(0, 2);
+                let func = match f {
+                    Value::Obj(o) => match self.obj(o).proto {
+                        Some(p) => Value::Obj(p),
+                        None => Value::Null,
+                    },
+                    _ => Value::Null,
+                };
+                let args = self.frames.last().map(|f| f.args.clone()).unwrap_or_default();
+                let r = self.super_call(func, args, 0)?;
+                self.push(r);
+            }
+            Op::NewPrivateName { hops, slot, name, kind } => {
+                let d = self.kname(name);
+                let id = self.new_symbol(Some(d));
+                if let Some(si) = self.symbols.get_mut(id.0 as usize) {
+                    si.private = kind;
+                }
+                self.set_slot(hops, slot, Value::Sym(id));
+            }
+            Op::GetPrivate { hops, slot, keep } => {
+                let o = self.pop();
+                let pn = self.private_name(hops, slot);
+                let v = self.private_get(&o, &pn)?;
+                if keep {
+                    self.push(o);
+                }
+                self.push(v);
+            }
+            Op::SetPrivate { hops, slot } => {
+                let v = self.pop();
+                let o = self.pop();
+                let pn = self.private_name(hops, slot);
+                self.private_set(&o, &pn, v.clone())?;
+                self.push(v);
+            }
+            Op::HasPrivate { hops, slot } => {
+                let o = self.pop();
+                let pn = self.private_name(hops, slot);
+                let Value::Obj(oo) = o else { return self.type_error("Cannot use 'in' operator to search for a private field in a non-object") };
+                let Value::Sym(p) = pn else { return self.type_error("bad private name") };
+                let found = self.obj(oo).private.iter().any(|(n, _)| *n == p);
+                self.push(Value::Bool(found));
+            }
             other => {
                 let what = match other {
                     Op::Yield | Op::YieldDelegate | Op::Await | Op::InitialYield => "generators / async",
@@ -3147,7 +3317,8 @@ impl Vm {
             no_arguments: flags & 32 != 0,
         };
         let text = src.to_rust();
-        let prog = match crate::parser::parse_eval(&text, ctx, self.limits.max_nesting) {
+        let privates = self.visible_private_names();
+        let prog = match crate::parser::parse_eval_privates(&text, ctx, self.limits.max_nesting, privates) {
             Ok(p) => p,
             Err(e) if e.unsupported => return self.fatal(JsError::Unsupported(e.msg)),
             Err(e) => return self.throw("SyntaxError", &e.msg),
@@ -3414,6 +3585,336 @@ impl Vm {
             }
         }
         Ok(())
+    }
+
+    // ------------------------------------------------------------------ classes (15.7)
+
+    /// ClassDefinitionEvaluation steps for the constructor: [[Prototype]]s, `prototype`, `constructor`, name.
+    /// Pushes F and the prototype object.
+    fn make_class(&mut self, ctor: Value, heritage: Option<Value>, name: Value) -> Res<()> {
+        let Value::Obj(f) = ctor else { return self.type_error("bad class constructor") };
+        let (proto_parent, ctor_parent) = match heritage.clone() {
+            None => (self.intr.object_proto, self.intr.function_proto),
+            Some(Value::Null) => (None, self.intr.function_proto),
+            Some(h) => {
+                if !self.is_constructor(&h) {
+                    return self.type_error("Class extends value is not a constructor or null");
+                }
+                let Value::Obj(ho) = h else { return self.type_error("Class extends value is not a constructor or null") };
+                let pp = self.get(ho, &PropKey::from_str("prototype"))?;
+                match pp {
+                    Value::Obj(p) => (Some(p), Some(ho)),
+                    Value::Null => (None, Some(ho)),
+                    _ => return self.type_error("Class extends value does not have valid prototype property"),
+                }
+            }
+        };
+        let derived = heritage.is_some();
+        let proto = self.new_object(proto_parent);
+        let name = match &name {
+            Value::Sym(s) => match self.symbols.get(s.0 as usize).and_then(|i| i.description.clone()) {
+                Some(d) if self.symbols.get(s.0 as usize).is_some_and(|i| i.private != 0) => d,
+                Some(d) => JsStr::from_str("[").concat(&d).concat(&JsStr::from_str("]")),
+                None => JsStr::from_str(""),
+            },
+            Value::Str(s) => s.clone(),
+            other => self.to_string(other)?,
+        };
+        if let Some(o) = self.obj_mut(f) {
+            o.proto = ctor_parent;
+            if let Kind::Function(c) = &mut o.kind {
+                c.is_class_ctor = true;
+                c.home = Some(proto);
+                c.ctor = if derived { CtorKind::Derived } else { CtorKind::Base };
+            }
+            o.props.insert(PropKey::from_str("name"), Prop::data(Value::Str(name), false, false, true));
+            o.props.insert(PropKey::from_str("prototype"), Prop::data(Value::Obj(proto), false, false, false));
+        }
+        if let Some(po) = self.obj_mut(proto) {
+            po.props.insert(PropKey::from_str("constructor"), Prop::data(Value::Obj(f), true, false, true));
+        }
+        self.push(Value::Obj(f));
+        self.push(Value::Obj(proto));
+        Ok(())
+    }
+
+    fn define_method(&mut self, o: &Value, k: PropKey, f: Value, kind: u8) -> Res<()> {
+        let Value::Obj(oo) = o else { return Ok(()) };
+        let d = match kind {
+            1 => Desc { get: Some(f.as_obj()), enumerable: Some(false), configurable: Some(true), ..Desc::default() },
+            2 => Desc { set: Some(f.as_obj()), enumerable: Some(false), configurable: Some(true), ..Desc::default() },
+            _ => Desc::data(f, true, false, true),
+        };
+        self.define_or_throw(*oo, k, d)
+    }
+
+    fn push_field_def(&mut self, f: &Value, def: FieldDef) {
+        let Value::Obj(fo) = f else { return };
+        if let Some(o) = self.obj_mut(*fo) {
+            if let Kind::Function(c) = &mut o.kind {
+                c.fields.push(def);
+            }
+        }
+    }
+
+    fn class_fields(&self, f: &Value) -> Vec<FieldDef> {
+        match f {
+            Value::Obj(fo) => match &self.obj(*fo).kind {
+                Kind::Function(c) => c.fields.clone(),
+                _ => Vec::new(),
+            },
+            _ => Vec::new(),
+        }
+    }
+
+    /// The end of ClassDefinitionEvaluation: static private methods, then static fields and blocks.
+    fn finish_class(&mut self, f: &Value) -> Res<()> {
+        let Value::Obj(fo) = f else { return Ok(()) };
+        let mut statics = Vec::new();
+        if let Some(o) = self.obj_mut(*fo) {
+            if let Kind::Function(c) = &mut o.kind {
+                let all = core::mem::take(&mut c.fields);
+                for d in all {
+                    if d.is_static {
+                        statics.push(d);
+                    } else {
+                        c.fields.push(d);
+                    }
+                }
+            }
+        }
+        let base = self.roots.len();
+        for d in &statics {
+            d.trace(&mut self.roots);
+        }
+        let r = self.finish_class_inner(f, &statics);
+        self.roots.truncate(base);
+        r
+    }
+
+    fn finish_class_inner(&mut self, f: &Value, statics: &[FieldDef]) -> Res<()> {
+        for d in statics.iter().filter(|d| d.kind == 2 || d.kind == 3) {
+            self.private_method_add(f, d)?;
+        }
+        for d in statics.iter().filter(|d| d.kind != 2 && d.kind != 3) {
+            if d.kind == 5 {
+                if let Some(b) = d.init {
+                    self.call(&Value::Obj(b), f.clone(), &[])?;
+                }
+            } else {
+                self.define_field(f, d)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// InitializeInstanceElements(O, constructor).
+    pub fn initialize_instance_elements(&mut self, o: &Value, ctor: &Value) -> Res<()> {
+        let defs = self.class_fields(ctor);
+        if defs.is_empty() {
+            return Ok(());
+        }
+        for d in defs.iter().filter(|d| d.kind == 2 || d.kind == 3) {
+            self.private_method_add(o, d)?;
+        }
+        for d in defs.iter().filter(|d| d.kind == 0 || d.kind == 1) {
+            self.define_field(o, d)?;
+        }
+        Ok(())
+    }
+
+    fn private_method_add(&mut self, o: &Value, d: &FieldDef) -> Res<()> {
+        let (Value::Obj(oo), Value::Sym(pn)) = (o, &d.key) else { return Ok(()) };
+        if self.obj(*oo).private.iter().any(|(n, _)| n == pn) {
+            return self.type_error("Cannot initialize private methods of class twice on the same object");
+        }
+        if !self.obj(*oo).extensible {
+            return self.type_error("Cannot add private methods to a non-extensible object");
+        }
+        let slot = if d.kind == 2 {
+            Slot::Data(d.init.map(Value::Obj).unwrap_or(Value::Undefined))
+        } else {
+            Slot::Accessor { get: d.init, set: d.setter }
+        };
+        let pn = *pn;
+        if let Some(obj) = self.obj_mut(*oo) {
+            obj.private.push((pn, slot));
+        }
+        Ok(())
+    }
+
+    /// DefineField(receiver, fieldRecord).
+    fn define_field(&mut self, o: &Value, d: &FieldDef) -> Res<()> {
+        let v = match d.init {
+            Some(i) => self.call(&Value::Obj(i), o.clone(), &[])?,
+            None => Value::Undefined,
+        };
+        let Value::Obj(oo) = o else { return Ok(()) };
+        if d.kind == 1 {
+            let Value::Sym(pn) = d.key else { return Ok(()) };
+            if self.obj(*oo).private.iter().any(|(n, _)| *n == pn) {
+                return self.type_error("Cannot initialize a private field twice on the same object");
+            }
+            if !self.obj(*oo).extensible {
+                return self.type_error("Cannot add private fields to a non-extensible object");
+            }
+            if let Some(obj) = self.obj_mut(*oo) {
+                obj.private.push((pn, Slot::Data(v)));
+            }
+            return Ok(());
+        }
+        let k = self.to_property_key(&d.key)?;
+        if !self.create_data(*oo, k, v)? {
+            return self.type_error("Cannot define class field");
+        }
+        Ok(())
+    }
+
+    fn private_desc(&self, pn: &Value) -> String {
+        match pn {
+            Value::Sym(s) => self.symbols.get(s.0 as usize).and_then(|i| i.description.clone()).map(|d| d.to_rust()).unwrap_or_default(),
+            _ => String::new(),
+        }
+    }
+
+    /// PrivateGet(O, P).
+    fn private_get(&mut self, o: &Value, pn: &Value) -> Res<Value> {
+        let (Value::Obj(oo), Value::Sym(p)) = (o, pn) else {
+            let m = alloc::format!("Cannot read private member {} from a non-object", self.private_desc(pn));
+            return self.type_error(&m);
+        };
+        let slot = self.obj(*oo).private.iter().find(|(n, _)| n == p).map(|(_, s)| s.clone());
+        match slot {
+            None => {
+                let m = alloc::format!("Cannot read private member {} from an object whose class did not declare it", self.private_desc(pn));
+                self.type_error(&m)
+            }
+            Some(Slot::Data(v)) => Ok(v),
+            Some(Slot::Accessor { get: Some(g), .. }) => self.call(&Value::Obj(g), o.clone(), &[]),
+            Some(Slot::Accessor { get: None, .. }) => {
+                let m = alloc::format!("'{}' was defined without a getter", self.private_desc(pn));
+                self.type_error(&m)
+            }
+        }
+    }
+
+    /// PrivateSet(O, P, value).
+    fn private_set(&mut self, o: &Value, pn: &Value, v: Value) -> Res<()> {
+        let (Value::Obj(oo), Value::Sym(p)) = (o, pn) else {
+            let m = alloc::format!("Cannot write private member {} to a non-object", self.private_desc(pn));
+            return self.type_error(&m);
+        };
+        let p = *p;
+        let kind = self.symbols.get(p.0 as usize).map(|i| i.private).unwrap_or(0);
+        let oo = *oo;
+        let Some(i) = self.obj(oo).private.iter().position(|(n, _)| *n == p) else {
+            let m = alloc::format!("Cannot write private member {} to an object whose class did not declare it", self.private_desc(pn));
+            return self.type_error(&m);
+        };
+        match self.obj(oo).private.get(i).map(|(_, s)| s.clone()) {
+            Some(Slot::Data(_)) if kind == 2 => {
+                let m = alloc::format!("Private method {} is not writable", self.private_desc(pn));
+                self.type_error(&m)
+            }
+            Some(Slot::Data(_)) => {
+                if let Some(obj) = self.obj_mut(oo) {
+                    if let Some(e) = obj.private.get_mut(i) {
+                        e.1 = Slot::Data(v);
+                    }
+                }
+                Ok(())
+            }
+            Some(Slot::Accessor { set: Some(s), .. }) => {
+                self.call(&Value::Obj(s), o.clone(), &[v])?;
+                Ok(())
+            }
+            _ => {
+                let m = alloc::format!("'{}' was defined without a setter", self.private_desc(pn));
+                self.type_error(&m)
+            }
+        }
+    }
+
+    /// Private names of the classes around the running code (for direct eval), without `#`.
+    fn visible_private_names(&self) -> Vec<String> {
+        let mut out = Vec::new();
+        let mut cur = Some(self.cur_env());
+        while let Some(e) = cur {
+            let Some(en) = self.env(e) else { break };
+            if let Some(sc) = &en.scope {
+                for (n, k, _) in &sc.names {
+                    if *k == crate::compiler::BKind::Private {
+                        let r = n.to_rust();
+                        let r = r.strip_prefix('#').unwrap_or(&r).into();
+                        if !out.contains(&r) {
+                            out.push(r);
+                        }
+                    }
+                }
+            }
+            cur = en.parent;
+        }
+        out
+    }
+
+    /// The private name bound at (hops, slot); hops = u32::MAX: looked up by the name constant `slot`.
+    fn private_name(&self, hops: u32, slot: u32) -> Value {
+        if hops != u32::MAX {
+            return self.get_slot(hops, slot);
+        }
+        let name = self.kname(slot);
+        let mut cur = Some(self.cur_env());
+        while let Some(e) = cur {
+            let Some(en) = self.env(e) else { break };
+            if let Some(sc) = &en.scope {
+                if let Some((_, _, s)) = sc.names.iter().find(|(n, k, _)| *k == crate::compiler::BKind::Private && *n == name) {
+                    return en.slots.get(*s as usize).cloned().unwrap_or(Value::Undefined);
+                }
+            }
+            cur = en.parent;
+        }
+        Value::Undefined
+    }
+
+    /// The function environment `hops` up (u32::MAX: the nearest one, found at run time).
+    fn fn_env_at(&self, hops: u32) -> Option<EnvId> {
+        if hops != u32::MAX {
+            return Some(self.env_at(self.cur_env(), hops));
+        }
+        let mut cur = Some(self.cur_env());
+        while let Some(e) = cur {
+            let en = self.env(e)?;
+            if en.scope.as_ref().is_some_and(|s| s.has_this) {
+                return Some(e);
+            }
+            cur = en.parent;
+        }
+        None
+    }
+
+    /// SuperCall evaluation (13.3.7.1) after the arguments: Construct, BindThisValue, InitializeInstanceElements.
+    fn super_call(&mut self, func: Value, args: Vec<Value>, hops: u32) -> Res<Value> {
+        let Some(fe) = self.fn_env_at(hops) else { return self.throw("SyntaxError", "'super' keyword unexpected here") };
+        let (nt, active) = match self.env(fe) {
+            Some(e) => (e.slots.get(1).cloned().unwrap_or(Value::Undefined), e.slots.get(2).cloned().unwrap_or(Value::Undefined)),
+            None => (Value::Undefined, Value::Undefined),
+        };
+        if !self.is_constructor(&func) {
+            return self.type_error("Super constructor is not a constructor");
+        }
+        let Value::Obj(nto) = nt else { return self.throw("SyntaxError", "'super' keyword unexpected here") };
+        let result = self.construct(&func, &args, Some(nto))?;
+        let bound = self.env(fe).and_then(|e| e.slots.first().cloned()).unwrap_or(Value::Undefined);
+        if !matches!(bound, Value::Empty) {
+            return self.throw("ReferenceError", "Super constructor may only be called once");
+        }
+        if let Some(e) = self.env_mut(fe) {
+            if let Some(s) = e.slots.first_mut() {
+                *s = result.clone();
+            }
+        }
+        self.initialize_instance_elements(&result, &active)?;
+        Ok(result)
     }
 
     fn set_home(&mut self, f: &Value, o: &Value) {

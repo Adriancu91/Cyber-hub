@@ -122,3 +122,22 @@ fn using_declarations() {
     // `(x) = function () {}` is not a NamedEvaluation.
     assert_eq!(run("var f; (f) = function () {}; print('[' + f.name + ']')"), "[]");
 }
+
+#[test]
+fn classes() {
+    let src = r#"
+class A { constructor(x){ this.x = x; } get y(){ return this.x+1; } static s(){ return 's'; } m(){ return 'm'+this.x; } }
+class B extends A { z = 5; #p = 7; constructor(){ super(10); } m(){ return super.m() + '!' + this.#p; }
+  static t(){ return super.s(); } get #q(){ return this.#p*2 } q(){ return this.#q } static { this.st = 1; }
+  static has(o){ return #p in o; } }
+var b = new B();
+print(b.x, b.y, b.m(), B.t(), b.z, b.q(), B.st, A.name, B.name, B.has(b), B.has({}));
+class C extends B {}
+print(new C().m());
+try { A() } catch (e) { print(e.constructor.name) }
+try { class D extends B { constructor(){} } new D() } catch (e) { print(e.constructor.name) }
+var E = class { static [Symbol.iterator] = 3; ['a'+'b']() { return 1 } f = function(){}; };
+print(E.name, new E().ab(), E[Symbol.iterator], new E().f.name);
+"#;
+    assert_eq!(run(src), "10 11 m10!7 s 5 14 1 A B true false\nm10!7\nTypeError\nReferenceError\nE 1 3 f");
+}

@@ -98,8 +98,6 @@ pub enum Op {
     /// f args... -> result
     New(u32),
     NewSpread,
-    SuperCall(u32),
-    SuperCallSpread,
     SuperGet,
     SuperSet { strict: bool },
     Return,
@@ -185,23 +183,40 @@ pub enum Op {
     RequireObjectCoercible,
     TemplateObject(u32),
     Arguments,
-    /// Creates a class: [heritage?] ctor -> ctor proto (see compile_class)
-    ClassHeritage,
-    MakeClass { has_heritage: bool },
-    /// ctor fieldInit -> ctor (adds an instance field initializer)
-    AddField { is_private: bool },
-    /// target -> target (runs the field initializers of the active function on `this`)
+    /// Creates a class: [heritage] ctor -> F proto. The name is constant `name`, or the property key on the
+    /// stack under the operands when `name_from_stack`.
+    MakeClass { has_heritage: bool, name: u32, name_from_stack: bool },
+    /// obj fn -> obj (class method / getter / setter: non-enumerable; `kind` 0 method, 1 get, 2 set)
+    DefineMethod { name: u32, kind: u8 },
+    /// obj key fn -> obj
+    DefineMethodElem { kind: u8 },
+    /// F proto key init -> F proto: a field (`kind` 0 public, 1 private, 5 static block) added to the
+    /// class's list (`init` is a function or undefined).
+    AddField { kind: u8, is_static: bool },
+    /// F proto fn -> F proto: a private method (`kind` 0), getter (1) or setter (2).
+    AddPrivateMethod { hops: u32, slot: u32, kind: u8, is_static: bool },
+    /// F -> F: static private methods, then static fields and blocks in order.
+    FinishClass,
+    /// Base class constructors: InitializeInstanceElements(this, F) before the body.
     InitFields,
-    /// obj -> obj value (private get / set with the private name from a local slot)
-    GetPrivate { hops: u32, slot: u32 },
+    /// Pushes the property key of the field whose initializer is running (computed keys: anonymous names).
+    FieldKey,
+    /// fn -> fn.[[Prototype]] (GetSuperConstructor)
+    GetSuperCtor,
+    /// superCtor args... -> result (`hops` to the constructor's environment; u32::MAX = found at run time)
+    SuperCall { argc: u32, hops: u32 },
+    /// superCtor argsArray -> result
+    SuperCallSpread { hops: u32 },
+    /// Default derived constructor: super(...arguments) without iterating them.
+    SuperCallDefault,
+    /// obj -> value (`keep`: obj -> obj value)
+    GetPrivate { hops: u32, slot: u32, keep: bool },
     /// obj val -> val
     SetPrivate { hops: u32, slot: u32 },
-    /// obj -> bool
+    /// obj -> bool (`#x in obj`)
     HasPrivate { hops: u32, slot: u32 },
-    /// Creates a new private name (symbol) into a local slot.
-    NewPrivateName { hops: u32, slot: u32, name: u32 },
-    /// obj fn -> obj (private method / getter / setter definition on the class constructor list)
-    AddPrivateMethod { hops: u32, slot: u32, kind: u8, is_static: bool },
+    /// Creates a new private name into a local slot (`kind` 1 field, 2 method, 3 accessor).
+    NewPrivateName { hops: u32, slot: u32, name: u32, kind: u8 },
     Yield,
     YieldDelegate,
     Await,
@@ -362,6 +377,10 @@ struct FnState {
     /// Script / sloppy eval code: Annex B.3.3 block functions and the hidden slot holding whether their
     /// var binding was created (decided at run time).
     annexb_slots: Vec<(String, u32)>,
+    /// A derived class constructor (`super()` allowed in direct eval).
+    is_derived_ctor: bool,
+    /// A class field initializer or static block (`arguments` is an early error in direct eval).
+    is_field: bool,
 }
 
 pub struct CompileError(pub String);
@@ -372,6 +391,11 @@ pub struct Compiler {
     chain: Vec<(usize, usize)>,
     /// Set just before compiling a named function expression: its name gets a binding inside it.
     next_is_fn_expr: bool,
+    /// Set just before compiling a default derived constructor (its body is `super(...args)`).
+    next_default_ctor: bool,
+    /// Set just before compiling a field initializer: the name for an anonymous function value
+    /// (Some(name), or None for a computed key read at run time).
+    next_field_name: Option<Option<String>>,
 }
 
 type CR<T> = Result<T, CompileError>;
@@ -403,6 +427,8 @@ impl FnState {
             body_env: false,
             is_method: false,
             annexb_slots: Vec::new(),
+            is_derived_ctor: false,
+            is_field: false,
             has_eval: false,
             in_params: false,
         }
@@ -900,7 +926,7 @@ pub fn simple_params(f: &Function) -> bool {
 
 impl Compiler {
     pub fn new() -> Self {
-        Compiler { fns: Vec::new(), chain: Vec::new(), next_is_fn_expr: false }
+        Compiler { fns: Vec::new(), chain: Vec::new(), next_is_fn_expr: false, next_default_ctor: false, next_field_name: None }
     }
 
     fn f(&mut self) -> &mut FnState {
@@ -1300,6 +1326,8 @@ impl Compiler {
         st.is_async = func.is_async;
         st.has_eval = contains_direct_eval(func);
         st.is_method = !matches!(func.kind, FnKind::Normal | FnKind::Arrow);
+        st.is_derived_ctor = func.kind == FnKind::DerivedConstructor;
+        st.is_field = func.kind == FnKind::ClassField;
         self.fns.push(st);
         let r = self.function_body(func);
         let uses_arguments = self.f().uses_arguments;
@@ -1334,12 +1362,46 @@ impl Compiler {
     /// then parameters, `arguments`, vars, lexicals, hidden slots.
     fn function_body(&mut self, func: &Rc<Function>) -> CR<()> {
         let is_fn_expr = core::mem::replace(&mut self.next_is_fn_expr, false);
+        let default_ctor = core::mem::replace(&mut self.next_default_ctor, false);
+        let field_name = self.next_field_name.take();
         self.push_scope(true, false);
         let is_arrow = func.kind == FnKind::Arrow;
         if !is_arrow {
             self.bind("%this", BKind::Hidden);
             self.bind("%newtarget", BKind::Hidden);
             self.bind("%fn", BKind::Hidden);
+        }
+        // Base class constructors initialize the instance elements before the parameters ([[Construct]]).
+        if func.kind == FnKind::ClassConstructor {
+            self.emit(Op::InitFields);
+        }
+        if default_ctor && func.kind == FnKind::DerivedConstructor {
+            self.emit(Op::SuperCallDefault);
+            self.emit(Op::Pop);
+        }
+        // Field initializers: `return <expr>` with NamedEvaluation of anonymous functions / classes.
+        if func.kind == FnKind::ClassField && func.expression_body {
+            if let Some(Stmt::Return(Some(e))) = func.body.first() {
+                match &field_name {
+                    Some(Some(n)) => self.expr_named(e, Some(n))?,
+                    Some(None) if is_anonymous_fn(e) => {
+                        self.emit(Op::FieldKey);
+                        match strip_paren(e) {
+                            Expr::Class(c) => self.class_impl(c, None, true)?,
+                            other => {
+                                self.expr(other)?;
+                                self.emit(Op::SetFnName(0));
+                            }
+                        }
+                        self.emit(Op::Swap);
+                        self.emit(Op::Pop);
+                    }
+                    _ => self.expr(e)?,
+                }
+                self.emit(Op::Return);
+                self.pop_scope();
+                return Ok(());
+            }
         }
         // Parameter names.
         let mut pnames = Vec::new();
@@ -2467,7 +2529,11 @@ impl Compiler {
                         self.emit(Op::Rot3);
                         self.emit(Op::SetElem { strict });
                     }
-                    MemberProp::Private(_) => return unsupported("private names"),
+                    MemberProp::Private(p) => {
+                        let (hops, slot) = self.private_ref(p)?;
+                        self.emit(Op::Swap);
+                        self.emit(Op::SetPrivate { hops, slot });
+                    }
                 }
                 self.emit(Op::Pop);
                 Ok(())
@@ -2510,6 +2576,10 @@ impl Compiler {
                 self.expr(k)?;
                 Ok(2)
             }
+            Expr::Member { obj, prop: MemberProp::Private(_), .. } => {
+                self.expr(obj)?;
+                Ok(3)
+            }
             _ => Ok(0),
         }
     }
@@ -2529,6 +2599,14 @@ impl Compiler {
             (2, _) => {
                 self.emit(Op::SetElem { strict });
                 self.emit(Op::Pop);
+                Ok(())
+            }
+            (3, Pattern::Expr(e)) => {
+                if let Expr::Member { prop: MemberProp::Private(p), .. } = strip_paren(e) {
+                    let (hops, slot) = self.private_ref(p)?;
+                    self.emit(Op::SetPrivate { hops, slot });
+                    self.emit(Op::Pop);
+                }
                 Ok(())
             }
             _ => self.pattern_target(t, init, binding),
@@ -2734,7 +2812,31 @@ impl Compiler {
                 self.super_ref(p)?;
                 self.emit(Op::SuperGetBase);
             }
-            Expr::SuperCall(_) => return unsupported("super()"),
+            Expr::SuperCall(args) => {
+                let hops = match self.fn_hops() {
+                    Ok(h) => {
+                        self.emit(Op::GetLocalRaw { hops: h, slot: 2 });
+                        h
+                    }
+                    Err(e) if e.0 == "eval" => {
+                        self.emit(Op::FnDynamic);
+                        u32::MAX
+                    }
+                    Err(_) => return unsupported("super() outside a constructor"),
+                };
+                self.emit(Op::GetSuperCtor);
+                if args.iter().any(|a| matches!(a, Arg::Spread(_))) {
+                    self.spread_array(args)?;
+                    self.emit(Op::SuperCallSpread { hops });
+                } else {
+                    for a in args {
+                        if let Arg::Expr(x) = a {
+                            self.expr(x)?;
+                        }
+                    }
+                    self.emit(Op::SuperCall { argc: args.len() as u32, hops });
+                }
+            }
             Expr::NewTarget => match self.fn_hops() {
                 Ok(hops) => {
                     self.emit(Op::NewTarget { hops });
@@ -2789,7 +2891,11 @@ impl Compiler {
                     self.emit(Op::Bin(*op));
                 }
             },
-            Expr::PrivateIn(..) => return unsupported("private names"),
+            Expr::PrivateIn(p, x) => {
+                let (hops, slot) = self.private_ref(p)?;
+                self.expr(x)?;
+                self.emit(Op::HasPrivate { hops, slot });
+            }
             Expr::Assign { op, target, value } => self.assign(*op, target, value)?,
             Expr::Cond(t, a, b) => {
                 self.expr(t)?;
@@ -2924,7 +3030,10 @@ impl Compiler {
                 self.expr(k)?;
                 self.emit(Op::GetElem);
             }
-            MemberProp::Private(_) => return unsupported("private names"),
+            MemberProp::Private(p) => {
+                let (hops, slot) = self.private_ref(p)?;
+                self.emit(Op::GetPrivate { hops, slot, keep: false });
+            }
         }
         Ok(())
     }
@@ -2950,7 +3059,10 @@ impl Compiler {
                         self.emit(Op::Swap);
                         self.emit(Op::Pop);
                     }
-                    MemberProp::Private(_) => return unsupported("private names"),
+                    MemberProp::Private(p) => {
+                        let (hops, slot) = self.private_ref(p)?;
+                        self.emit(Op::GetPrivate { hops, slot, keep: true });
+                    }
                 }
                 // obj f -> f obj
                 self.emit(Op::Swap);
@@ -3117,6 +3229,12 @@ impl Compiler {
                 if f.is_method {
                     flags |= 8;
                 }
+                if f.is_derived_ctor {
+                    flags |= 16;
+                }
+                if f.is_field {
+                    flags |= 32;
+                }
             }
             break;
         }
@@ -3262,7 +3380,21 @@ impl Compiler {
                             self.emit(Op::SetElem { strict });
                         }
                     }
-                    MemberProp::Private(_) => return unsupported("private"),
+                    MemberProp::Private(p) => {
+                        let (hops, slot) = self.private_ref(p)?;
+                        self.emit(Op::GetPrivate { hops, slot, keep: true });
+                        self.emit(Op::ToNumeric);
+                        if !prefix {
+                            self.emit(Op::Dup);
+                            self.emit(Op::Rot3);
+                            self.emit(op);
+                            self.emit(Op::SetPrivate { hops, slot });
+                            self.emit(Op::Pop);
+                        } else {
+                            self.emit(op);
+                            self.emit(Op::SetPrivate { hops, slot });
+                        }
+                    }
                 }
             }
             Expr::SuperMember(p) => {
@@ -3325,7 +3457,11 @@ impl Compiler {
                             self.expr(value)?;
                             self.emit(Op::SetElem { strict });
                         }
-                        MemberProp::Private(_) => return unsupported("private"),
+                        MemberProp::Private(p) => {
+                            let (hops, slot) = self.private_ref(p)?;
+                            self.expr(value)?;
+                            self.emit(Op::SetPrivate { hops, slot });
+                        }
                     }
                 }
                 Expr::Paren(_) | Expr::Ident(_) => {
@@ -3496,7 +3632,30 @@ impl Compiler {
                             self.emit(Op::SetElem { strict });
                         }
                     }
-                    MemberProp::Private(_) => return unsupported("private"),
+                    MemberProp::Private(p) => {
+                        let (hops, slot) = self.private_ref(p)?;
+                        self.emit(Op::GetPrivate { hops, slot, keep: true });
+                        if logical {
+                            let j = match op {
+                                BinOp::And => self.emit(Op::JumpIfFalseKeep(0)),
+                                BinOp::Or => self.emit(Op::JumpIfTrueKeep(0)),
+                                _ => self.emit(Op::JumpIfNotNullishKeep(0)),
+                            };
+                            self.expr(value)?;
+                            self.emit(Op::SetPrivate { hops, slot });
+                            let skip = self.emit(Op::Jump(0));
+                            let h = self.here();
+                            self.patch(j, h);
+                            self.emit(Op::Swap);
+                            self.emit(Op::Pop);
+                            let end = self.here();
+                            self.patch(skip, end);
+                        } else {
+                            self.expr(value)?;
+                            self.emit(Op::Bin(op));
+                            self.emit(Op::SetPrivate { hops, slot });
+                        }
+                    }
                 }
             }
             _ => return unsupported("compound assignment target"),
@@ -3586,8 +3745,222 @@ impl Compiler {
         Ok(())
     }
 
-    fn class(&mut self, _c: &Class, _name: Option<&str>) -> CR<()> {
-        unsupported("classes")
+    fn class(&mut self, c: &Class, name: Option<&str>) -> CR<()> {
+        self.class_impl(c, name, false)
+    }
+
+    /// The binding of a private name `#name` (hops, slot), visible from here.
+    fn private_ref(&mut self, name: &str) -> CR<(u32, u32)> {
+        let key = alloc::format!("#{name}");
+        let mut hops = 0u32;
+        for f in self.fns.iter().rev() {
+            for sc in f.scopes.iter().rev() {
+                if let Some(b) = sc.bindings.iter().find(|b| b.name == key && b.kind == BKind::Private) {
+                    return Ok((hops, b.slot));
+                }
+                if sc.has_env {
+                    hops += 1;
+                }
+            }
+            if f.is_eval {
+                // Eval code: the name is looked up in the environments at run time.
+                let k = self.konst(Value::str(&key));
+                return Ok((u32::MAX, k));
+            }
+        }
+        unsupported("private name")
+    }
+
+    /// ClassDefinitionEvaluation (15.7.14). Leaves the class constructor on the stack. With
+    /// `name_from_stack`, the class name is the property key on top of the stack (kept there).
+    fn class_impl(&mut self, c: &Class, name: Option<&str>, name_from_stack: bool) -> CR<()> {
+        let saved_strict = core::mem::replace(&mut self.f().strict, true);
+        let r = self.class_inner(c, name, name_from_stack);
+        self.f().strict = saved_strict;
+        r
+    }
+
+    fn class_inner(&mut self, c: &Class, name: Option<&str>, name_from_stack: bool) -> CR<()> {
+        self.push_scope(true, false);
+        let idx = self.cur_info();
+        self.emit(Op::PushEnv(idx));
+        let mut name_slot = None;
+        if let Some(n) = &c.name {
+            let slot = self.bind(n, BKind::Const);
+            self.emit(Op::Empty);
+            self.emit(Op::InitLocal { hops: 0, slot });
+            name_slot = Some(slot);
+        }
+        // The heritage sees the class binding (in its TDZ) but the outer private names.
+        if let Some(h) = &c.heritage {
+            self.expr(h)?;
+        }
+        // Private names of the class body.
+        let mut privs: Vec<(String, u8)> = Vec::new();
+        for m in &c.members {
+            let (key, kind) = match m {
+                ClassMember::Method { key: PropKey::Private(p), kind, .. } => {
+                    (p, if matches!(kind, PropKind::Get | PropKind::Set) { 3 } else { 2 })
+                }
+                ClassMember::Field { key: PropKey::Private(p), .. } | ClassMember::Accessor { key: PropKey::Private(p), .. } => (p, 1),
+                _ => continue,
+            };
+            if !privs.iter().any(|(n, _)| n == key) {
+                privs.push((key.clone(), kind));
+            }
+        }
+        for (p, kind) in &privs {
+            let key = alloc::format!("#{p}");
+            let slot = self.bind(&key, BKind::Private);
+            let n = self.konst(Value::str(&key));
+            self.emit(Op::NewPrivateName { hops: 0, slot, name: n, kind: *kind });
+        }
+        // The constructor.
+        let derived = c.heritage.is_some();
+        let ctor = match &c.constructor {
+            Some(f) => f.clone(),
+            None => {
+                self.next_default_ctor = true;
+                Rc::new(Function {
+                    name: None,
+                    kind: if derived { FnKind::DerivedConstructor } else { FnKind::ClassConstructor },
+                    is_async: false,
+                    is_generator: false,
+                    params: Vec::new(),
+                    rest: None,
+                    body: Vec::new(),
+                    expression_body: false,
+                    strict: true,
+                    start: c.start,
+                    end: c.end,
+                })
+            }
+        };
+        let cname = name.unwrap_or("");
+        let t = self.compile_function(&ctor, Some(cname));
+        self.next_default_ctor = false;
+        let t = t?;
+        let fs = self.f();
+        fs.funcs.push(t);
+        let fidx = (fs.funcs.len() - 1) as u32;
+        self.emit(Op::Closure(fidx));
+        let nk = self.konst(Value::str(cname));
+        self.emit(Op::MakeClass { has_heritage: derived, name: nk, name_from_stack });
+        // Stack: F proto. Elements in order.
+        for m in &c.members {
+            match m {
+                ClassMember::Method { key, kind, is_static, func } => {
+                    let mk = match kind {
+                        PropKind::Get => 1,
+                        PropKind::Set => 2,
+                        _ => 0u8,
+                    };
+                    if let PropKey::Private(p) = key {
+                        let fname = match mk {
+                            1 => alloc::format!("get #{p}"),
+                            2 => alloc::format!("set #{p}"),
+                            _ => alloc::format!("#{p}"),
+                        };
+                        let (hops, slot) = self.private_ref(p)?;
+                        let idx = self.method_template(func, &fname)?;
+                        self.emit(Op::Closure(idx));
+                        self.emit(Op::AddPrivateMethod { hops, slot, kind: mk, is_static: *is_static });
+                        continue;
+                    }
+                    if *is_static {
+                        self.emit(Op::Swap);
+                    }
+                    match key {
+                        PropKey::Computed(k) => {
+                            self.expr(k)?;
+                            self.emit(Op::ToPropertyKey);
+                            let idx = self.function_template(func)?;
+                            self.emit(Op::Closure(idx));
+                            self.emit(Op::SetHome2);
+                            self.emit(Op::SetFnName(mk));
+                            self.emit(Op::DefineMethodElem { kind: mk });
+                        }
+                        other => {
+                            let pname = prop_key_name(other);
+                            let rust = pname.to_rust();
+                            let fname = match mk {
+                                1 => alloc::format!("get {rust}"),
+                                2 => alloc::format!("set {rust}"),
+                                _ => rust.clone(),
+                            };
+                            let idx = self.method_template(func, &fname)?;
+                            self.emit(Op::Closure(idx));
+                            self.emit(Op::SetHome);
+                            let k = self.konst(Value::Str(pname));
+                            self.emit(Op::DefineMethod { name: k, kind: mk });
+                        }
+                    }
+                    if *is_static {
+                        self.emit(Op::Swap);
+                    }
+                }
+                ClassMember::Field { key, is_static, init } => {
+                    let (kind, fname) = match key {
+                        PropKey::Private(p) => {
+                            let (hops, slot) = self.private_ref(p)?;
+                            self.emit(Op::GetLocalRaw { hops, slot });
+                            (1u8, Some(alloc::format!("#{p}")))
+                        }
+                        PropKey::Computed(k) => {
+                            self.expr(k)?;
+                            self.emit(Op::ToPropertyKey);
+                            (0, None)
+                        }
+                        other => {
+                            let pname = prop_key_name(other);
+                            let rust = pname.to_rust();
+                            let k = self.konst(Value::Str(pname));
+                            self.emit(Op::Const(k));
+                            (0, Some(rust))
+                        }
+                    };
+                    match init {
+                        Some(f) => {
+                            self.next_field_name = Some(fname);
+                            let t = self.compile_function(f, Some(""));
+                            self.next_field_name = None;
+                            let t = t?;
+                            let fs = self.f();
+                            fs.funcs.push(t);
+                            let idx = (fs.funcs.len() - 1) as u32;
+                            self.emit(Op::Closure(idx));
+                        }
+                        None => {
+                            self.emit(Op::Undef);
+                        }
+                    }
+                    self.emit(Op::AddField { kind, is_static: *is_static });
+                }
+                ClassMember::Accessor { .. } => return unsupported("auto-accessors"),
+                ClassMember::StaticBlock(f) => {
+                    self.emit(Op::Undef);
+                    let idx = self.method_template(f, "")?;
+                    self.emit(Op::Closure(idx));
+                    self.emit(Op::AddField { kind: 5, is_static: true });
+                }
+            }
+        }
+        self.emit(Op::Pop);
+        if let Some(slot) = name_slot {
+            self.emit(Op::Dup);
+            self.emit(Op::InitLocal { hops: 0, slot });
+        }
+        self.emit(Op::FinishClass);
+        self.emit(Op::PopEnv);
+        self.pop_scope();
+        Ok(())
+    }
+
+    fn method_template(&mut self, func: &Rc<Function>, name: &str) -> CR<u32> {
+        let t = self.compile_function(func, Some(name))?;
+        let fs = self.f();
+        fs.funcs.push(t);
+        Ok((fs.funcs.len() - 1) as u32)
     }
 }
 

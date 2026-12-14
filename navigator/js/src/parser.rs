@@ -132,7 +132,16 @@ pub struct EvalCtx {
 
 /// Parses the code of an `eval` call as a Script with the restrictions of its context.
 pub fn parse_eval(source: &str, ctx: EvalCtx, max_depth: u32) -> R<Program> {
+    parse_eval_privates(source, ctx, max_depth, Vec::new())
+}
+
+/// Like `parse_eval`, with the private names of the enclosing classes visible (PerformEval step 7).
+pub fn parse_eval_privates(source: &str, ctx: EvalCtx, max_depth: u32, privates: Vec<String>) -> R<Program> {
     let mut p = Parser::new(source, false, max_depth)?;
+    let has_privates = !privates.is_empty();
+    if has_privates {
+        p.privates.push(PrivateScope { declared: privates.into_iter().map(|n| (n, 0, false)).collect(), used: Vec::new() });
+    }
     p.f.strict = ctx.strict;
     p.f.new_target = ctx.new_target;
     p.f.super_prop = ctx.super_prop;
@@ -140,6 +149,14 @@ pub fn parse_eval(source: &str, ctx: EvalCtx, max_depth: u32) -> R<Program> {
     p.f.no_arguments = ctx.no_arguments;
     p.scopes.push(Scope { is_function: true, ..Scope::default() });
     let body = p.script_body()?;
+    if has_privates {
+        let scope = p.privates.pop().unwrap_or_default();
+        for (n, pos) in scope.used {
+            if !scope.declared.iter().any(|(d, _, _)| *d == n) {
+                return p.err_at("undeclared private name", pos);
+            }
+        }
+    }
     Ok(Program { body, strict: p.f.strict, module: false })
 }
 

@@ -156,6 +156,8 @@ pub struct Closure {
     /// Class constructors: the instance fields and private methods to install (as closures over the class env).
     pub fields: Vec<crate::vm::FieldDef>,
     pub is_class_ctor: bool,
+    /// Field initializers: the field's property key (NamedEvaluation with computed keys).
+    pub field_key: Value,
 }
 
 pub enum Kind {
@@ -227,6 +229,7 @@ pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::
             for f in &c.fields {
                 f.trace(out);
             }
+            out.push(c.field_key.clone());
         }
         Kind::Native { data, .. } => out.push(data.clone()),
         Kind::Bound { target, this, args } => {
