@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-14 16:38 · `5258f94` · picat:  fs-seek  
+- `fs-seek`:
+  - - lipseste textul: 'proba-seek: scriere la capat (3 bucati, 5000 octeti) da'
+  - - lipseste textul: 'proba-seek: citire la pozitia 2500 da'
+  - - lipseste textul: 'proba-seek: pozitii gresite refuzate da'
+  - - lipseste textul: 'proba-seek: scurtare la 3100 da'
+
 ## 2026-12-14 12:27 · `6a6fa7e` · picat:  auto-panica  
 - `auto-panica`:
   - - lipseste textul: 'auto: lista /disk/auto/teste.txt: 3 comenzi, ceasul de siguranta 5 min'
