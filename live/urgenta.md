@@ -6,4 +6,4 @@ Fiecare treaptă se termină cu REPORNIRE în Windows (niciodată stingere).
 Format: `- <nr> · nou · opreste|opreste-acum|reporneste · <motiv scurt>`
 
 
-- 1 · preluat · opreste · proba C-200 (cand-691c, testul 2) · 2026-12-14 18:14
+- 1 · gata · opreste · proba C-200 (cand-691c, testul 2) · 2026-12-14 18:15 · rezultat: oprire sigura dupa 67 s: lucrul s-a incheiat (punctul de control si raportul scrise de el); repornesc (Windows revine)
