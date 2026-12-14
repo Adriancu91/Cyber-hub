@@ -414,3 +414,30 @@ Nu apar erori sau avertismente.
 
 **De urmarit:** la placa de retea, semnalul de initializare (LAN_INIT_DONE) nu a venit. Placa a pornit totusi normal. In plus, pasii pentru acest tip de placa sunt testati doar pe model, nu pe hardware real.
 
+2026-12-14 17:50 tura 6
+**Ruleaza acum:** testul automat al placii video, pasul 2 din 3 (`test-placa`, 20000 de pasi, salvare la fiecare 5000). In jurnal nu apar inca pasi, viteza sau pierderi.
+
+**Placa video:** 66,6 °C, nucleul ocupat 99%, memoria placii 74%. Nucleul merge la 1935 MHz, memoria la 9501 MHz.
+
+**Putere:** placa consuma 279,5 W, aproape de limita de 290 W. Placa raporteaza o incetinire cu codul 0x04, care nu e de la temperatura.
+
+**Calculatorul:** pornit de aproximativ 11 minute. Memorie libera aproximativ 123 GiB, folosita aproximativ 4,5 GiB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Toate citirile de la placa au reusit si nu e nicio lucrare in coada.
+
+2026-12-14 18:01 tura 11
+**Ruleaza acum:** testul automat 2 din 3, „test-placa --baza” (lot 6, 20.000 de pasi, salvare la fiecare 5.000). Calculatorul e pornit de aproximativ 21 de minute. Nu este nicio lucrare in coada.
+
+**Placa video:** lucreaza la 100%, cu memoria video incarcata 72%. Temperatura este de aproximativ 66 °C, ceasul nucleului 1920 MHz, iar al memoriei 9501 MHz. Consuma aproximativ 277 W dintr-o limita de 290 W.
+
+**Memoria calculatorului:** aproximativ 4,5 GB folositi, 123 GB liberi.
+
+**Abateri:** nu apare nicio eroare. Placa raporteaza o incetinire cu codul 0x4, care nu inseamna supraincalzire. Consumul este aproape de limita de putere. In randurile noi din jurnal nu exista inca pasii facuti, viteza sau pierderile testului.
+
+2026-12-14 18:12 tura 16
+- **Ce ruleaza:** lista automata, pasul 3 din 3: testul placii (varianta de baza, lot 6, 8000 de pasi, cu un punct de control la fiecare 500). Raportul se scrie in /usb/auto/raport-20261214-1738.txt. Nu sunt alte lucrari in coada.
+- **Cifre:** calculatorul e pornit de vreo 32 de minute. Memorie: libera aproximativ 123 GiB, folosita aproximativ 4,5 GiB. Reteaua merge la 100 Mb/s. In jurnal nu apar inca pasi facuti, viteza, pierderi sau temperatura.
+- **Placa video:** repeta acelasi ciclu de scrieri cam la fiecare 8 secunde (la 1930, 1938 si 1947 s). Nota „scriere fara recitire” la sonerie e marcata ca normala, nu ca eroare.
+- **Altele:** programul gh-ia a cerut fisierul cu cheia GitHub (/usb/github.token). Firul 34 s-a incheiat normal (cod 0).
+- **Abateri:** nicio eroare si niciun avertisment. Testul de placa e inca in desfasurare, deci rezultatul lui nu e cunoscut.
+
