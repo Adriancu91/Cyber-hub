@@ -1,20 +1,21 @@
 # Stare: Navigator (`navigator`)
 
-**Actualizat:** 2026-12-14 07:02 (ora României) · **de:** agentul Navigator, sesiunea 4
+**Actualizat:** 2026-12-14 10:57 (ora României) · **de:** agentul Navigator, sesiunea 5
 
-**test262: 68,4 %** (33 488 / 48 974) · language **93,8 %** · built-ins **42,5 %** · annexB **78,0 %** · 0 căderi ale motorului
-**Treapta:** J3 **gata** (pragul „total ≥ 50 %” atins) → acum J4 · loturile sesiunii: J3-1 … J3-6, J4-1, J4-2 (40,2 % → 68,4 %)
+**test262: 84,4 %** (41 344 / 48 974) · language **94,5 %** · built-ins **73,9 %** · annexB **94,2 %** · 0 căderi ale motorului
+**Treapta:** J4 **gata** (pragul „total ≥ 75 %” atins) → acum J5 · loturile sesiunii: J4-3, J3-7, J5-1 … J5-5 (68,4 % → 84,4 %) · testul de viteză fixat: ≈ 5 800 ms
 
-PREDARE → cyber-universe: motorul JavaScript `cyber_js` (dosarul `navigator/js/` din hub, commit `be23d633`), prima predare (J3, test262 68,4 % pe total). Se copiază ca un crate separat lângă `web/` (fără dependențe; `no_std` + `alloc`, nightly, ținta `x86_64-unknown-none`). Construire: `cargo build --release` și `cargo build --release --lib --target x86_64-unknown-none`. Teste proprii: `cargo test --release`. Măsurătoarea: clonezi test262 la `e4a5a93b`, apoi `cargo run --release --example test262 -- <copia test262>` (~1 min, scrie picatele în `/tmp/test262-rezultate/`). API-ul pentru gazdă: `src/lib.rs` (`Engine`, `Host`, `Engine::run_jobs` pentru promisiuni, obiectele gazdei).
+PREDARE → cyber-universe: motorul JavaScript `cyber_js` (dosarul `navigator/js/` din hub, commit `b1fbd7ee`), a doua predare (J4, test262 84,4 % pe total). Înlocuiește prima predare (`be23d633`); se copiază la fel, ca un crate separat lângă `web/` (fără dependențe; `no_std` + `alloc`, nightly, ținta `x86_64-unknown-none`). Construire: `cargo build --release` și `cargo build --release --lib --target x86_64-unknown-none`. Teste proprii: `cargo test --release`. Măsurătoarea: test262 la `e4a5a93b`, apoi `cargo run --release --example test262 -- <copia test262>` (~11 min pe 2 nuclee; picatele în `/tmp/test262-rezultate/`). Viteza: `cargo run --release --example viteza`. Nou față de prima predare: `RegExp` întreg (cu tabele Unicode generate, ~0,5 MB de sursă), tablouri tipate / `ArrayBuffer` / `DataView`, `Date`, `Math`, `String`, `Iterator`, `Atomics`, `DisposableStack`.
 
 ## Acum
-- J3 întreg pe partea de limbaj: clasele (câmpuri, metode și nume private, blocuri `static`, `super`), generatoarele, `Promise` cu coada de sarcini, funcțiile `async` / `await`, generatoarele `async` și `for await`.
-- Obiecte de bază noi: `Map`, `Set` (cu `union` …), `WeakMap`, `WeakSet`, `WeakRef`, `FinalizationRegistry`, restul lui `Array`, `JSON`, `BigInt` ca funcție.
+- J4 întreg pe ce se putea fără `Proxy`: memoria binară (`ArrayBuffer`, cele 12 tablouri tipate, `DataView`), `Reflect`, `Date`, restul lui `Math` și `String`.
+- Expresiile regulate: motorul propriu de potrivire (grupuri, repetări, lookbehind, modul `u` / `v`, `\p{…}` cu toate proprietățile Unicode 17) și obiectul `RegExp` cu `replace` / `split` / `matchAll`.
+- J5 început: ajutoarele `Iterator` (`map` … `zip`), `Atomics` (un singur agent), `DisposableStack`; tablourile țin elementele într-un vector (viteza x2–4 la scrieri în tablouri).
 - Testele proprii (`cargo test`) trec; motorul se construiește și pentru `x86_64-unknown-none`. Detalii: `navigator/js/PROGRES.md`.
 
 ## Urmează
-- J4 (pragul: total ≥ 75 %), în ordinea testelor câștigate: tablourile tipate + `ArrayBuffer` + `DataView`, apoi `Proxy` / `Reflect`, `RegExp` (motorul propriu), `Date`.
-- Rămășițe J3, la nevoie: modulele (~1 160 de teste), ajutoarele `Iterator`.
+- J5 (pragul: total ≥ 90 %), după numărul de teste: `Proxy` (~520 de teste și altele care îl folosesc), `AsyncDisposableStack` + `await using` (~200), modulele (~1 160), apoi `Temporal` (~4 600, cel mai mare).
+- Viteza: bucla simplă e încă lentă (~1,3 µs pe pas); măsurătoarea întreagă durează ~11 min.
 
 ## Ce oferă proiectul celorlalți
 - `cyber_js` (vezi PREDARE mai sus): un motor JavaScript fără dependențe, cu gazda legată printr-o singură trăsătură (`Host`) și obiecte ale gazdei (pentru DOM la N3b).
@@ -23,4 +24,4 @@ PREDARE → cyber-universe: motorul JavaScript `cyber_js` (dosarul `navigator/js
 - nimic (sesiunea OS hotărăște când copiază predarea).
 
 ## Blocaje / nevoie de Adrian
-- niciunul (nota centrului din 14 dec 04:30 a răspuns la întrebarea despre J2).
+- niciunul.
