@@ -1,1 +1,1 @@
-ocupat · început 2026-12-14 16:40 · sarcina: C-198 pasul 4.1 (Git cu rețea în OS: clone / pull / push pe ramuri) · estimat gata: 18:40
+liber · terminat 2026-12-14 17:50 · următorul pas: CI pe be7c9ad (P6-458 … P6-469); apoi PLAN-OS 4.6 (hub-ul din OS) sau 3.5 după 3.1; pentru git pe GitHub-ul real: tokenul fin al lui Adrian în seif
