@@ -2230,19 +2230,7 @@ fn array_sort(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<V
         }
         k += 1.0;
     }
-    // Insertion sort with the comparator (stable; errors propagate).
-    let mut sorted: Vec<Value> = Vec::with_capacity(items.len());
-    for v in items {
-        let mut pos = sorted.len();
-        while pos > 0 {
-            let c = sort_compare(vm, &f, &sorted[pos - 1], &v)?;
-            if c <= 0.0 {
-                break;
-            }
-            pos -= 1;
-        }
-        sorted.insert(pos, v);
-    }
+    let sorted = merge_sort_values(vm, items, &f)?;
     let n = sorted.len();
     for (i, v) in sorted.into_iter().enumerate() {
         vm.put(&Value::Obj(o), key_n(i as f64), v, true)?;
@@ -2254,6 +2242,38 @@ fn array_sort(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<V
         k += 1.0;
     }
     Ok(Value::Obj(o))
+}
+
+/// A stable bottom-up merge sort with SortCompare (the comparator may throw).
+fn merge_sort_values(vm: &mut Vm, items: Vec<Value>, f: &Value) -> Res<Vec<Value>> {
+    let n = items.len();
+    let mut a = items;
+    let mut width = 1;
+    while width < n {
+        let mut out = Vec::with_capacity(n);
+        let mut i = 0;
+        while i < n {
+            let mid = (i + width).min(n);
+            let end = (i + 2 * width).min(n);
+            let (mut l, mut r) = (i, mid);
+            while l < mid && r < end {
+                vm.charge()?;
+                if sort_compare(vm, f, &a[r], &a[l])? < 0.0 {
+                    out.push(a[r].clone());
+                    r += 1;
+                } else {
+                    out.push(a[l].clone());
+                    l += 1;
+                }
+            }
+            out.extend_from_slice(&a[l..mid]);
+            out.extend_from_slice(&a[r..end]);
+            i = end;
+        }
+        a = out;
+        width *= 2;
+    }
+    Ok(a)
 }
 
 fn sort_compare(vm: &mut Vm, f: &Value, a: &Value, b: &Value) -> Res<f64> {
@@ -3413,19 +3433,7 @@ fn array_to_sorted(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> 
     vm.roots.extend(items.iter().cloned());
     vm.roots.push(Value::Obj(a));
     let r: Res<Vec<Value>> = (|| {
-        let mut sorted: Vec<Value> = Vec::with_capacity(items.len());
-        for v in items {
-            let mut pos = sorted.len();
-            while pos > 0 {
-                let c = sort_compare(vm, &f, &sorted[pos - 1], &v)?;
-                if c <= 0.0 {
-                    break;
-                }
-                pos -= 1;
-            }
-            sorted.insert(pos, v);
-        }
-        Ok(sorted)
+        merge_sort_values(vm, items, &f)
     })();
     vm.roots.truncate(base);
     for (i, v) in r?.into_iter().enumerate() {
