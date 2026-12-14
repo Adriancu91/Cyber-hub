@@ -319,6 +319,39 @@ pub fn setup(vm: &mut Vm) {
         }
         value_prop(vm, afc, "prototype", Value::Obj(afp), false, false, false);
         value_prop(vm, afp, "constructor", Value::Obj(afc), false, false, true);
+
+        // %AsyncIteratorPrototype%, async generators (27.1.3, 27.4, 27.6), %AsyncFromSyncIteratorPrototype%
+        use crate::promise as pr;
+        let aip = vm.new_object(Some(object_proto));
+        vm.intr.async_iterator_proto = Some(aip);
+        let ai = vm.wk.async_iterator;
+        sym_method(vm, aip, ai, "[Symbol.asyncIterator]", 0, return_this);
+        let agp = vm.new_object(Some(aip));
+        vm.intr.async_generator_proto = Some(agp);
+        method(vm, agp, "next", 1, pr::async_gen_next);
+        method(vm, agp, "return", 1, pr::async_gen_return);
+        method(vm, agp, "throw", 1, pr::async_gen_throw);
+        if let Some(o) = vm.obj_mut(agp) {
+            o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("AsyncGenerator"), false, false, true));
+        }
+        let agfp = vm.new_object(Some(function_proto));
+        vm.intr.async_generator_function_proto = Some(agfp);
+        value_prop(vm, agfp, "prototype", Value::Obj(agp), false, false, true);
+        value_prop(vm, agp, "constructor", Value::Obj(agfp), false, false, true);
+        if let Some(o) = vm.obj_mut(agfp) {
+            o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("AsyncGeneratorFunction"), false, false, true));
+        }
+        let agfc = vm.make_native("AsyncGeneratorFunction", 1, async_generator_function_construct, true);
+        if let Some(o) = vm.obj_mut(agfc) {
+            o.proto = function_ctor;
+        }
+        value_prop(vm, agfc, "prototype", Value::Obj(agfp), false, false, false);
+        value_prop(vm, agfp, "constructor", Value::Obj(agfc), false, false, true);
+        let afs = vm.new_object(Some(aip));
+        vm.intr.async_from_sync_proto = Some(afs);
+        method(vm, afs, "next", 1, pr::afs_next);
+        method(vm, afs, "return", 1, pr::afs_return);
+        method(vm, afs, "throw", 1, pr::afs_throw);
     }
 
     // Array
@@ -1077,6 +1110,10 @@ fn generator_throw(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> 
 
 fn generator_return(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     vm.generator_resume(&t, arg(args, 0), 2)
+}
+
+fn async_generator_function_construct(vm: &mut Vm, _t: Value, args: &[Value], n: Option<ObjId>) -> Res<Value> {
+    dynamic_function(vm, args, n, "async function*")
 }
 
 fn async_function_construct(vm: &mut Vm, _t: Value, args: &[Value], n: Option<ObjId>) -> Res<Value> {

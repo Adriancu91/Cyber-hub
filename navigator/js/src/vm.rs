@@ -93,10 +93,13 @@ pub struct GenState {
     pub frame: Option<Frame>,
     /// 0 suspended at the start, 1 suspended at a yield, 2 executing, 3 completed.
     pub state: u8,
-    /// 0 generator, 1 async function (an internal object: never given to scripts).
+    /// 0 generator, 1 async function (an internal object: never given to scripts), 2 async generator
+    /// (state 4 = draining-queue).
     pub kind: u8,
     /// Async functions: the promise returned to the caller.
     pub promise: Option<ObjId>,
+    /// Async generators: the AsyncGeneratorQueue (mode 0 next, 1 throw, 2 return; value; capability).
+    pub queue: Vec<(u8, Value, crate::promise::Capability)>,
 }
 
 impl GenState {
@@ -106,6 +109,12 @@ impl GenState {
         }
         if let Some(p) = self.promise {
             out.push(Value::Obj(p));
+        }
+        for (_, v, c) in &self.queue {
+            out.push(v.clone());
+            out.push(c.promise.clone());
+            out.push(c.resolve.clone());
+            out.push(c.reject.clone());
         }
     }
 }
@@ -181,6 +190,10 @@ pub struct Intrinsics {
     pub promise_proto: Option<ObjId>,
     pub promise_ctor: Option<ObjId>,
     pub async_function_proto: Option<ObjId>,
+    pub async_generator_proto: Option<ObjId>,
+    pub async_generator_function_proto: Option<ObjId>,
+    pub async_from_sync_proto: Option<ObjId>,
+    pub async_iterator_proto: Option<ObjId>,
     pub errors: Vec<(String, ObjId, ObjId)>,
     pub array_values: Option<ObjId>,
     pub throw_type_error: Option<ObjId>,
@@ -1187,9 +1200,11 @@ impl Vm {
     }
 
     pub fn make_closure(&mut self, t: &Rc<FuncTemplate>, env: EnvId) -> ObjId {
-        let p = if t.is_generator && !t.is_async {
+        let p = if t.is_generator && t.is_async {
+            self.intr.async_generator_function_proto
+        } else if t.is_generator {
             self.intr.generator_function_proto
-        } else if t.is_async && !t.is_generator {
+        } else if t.is_async {
             self.intr.async_function_proto
         } else {
             self.intr.function_proto
@@ -1204,8 +1219,8 @@ impl Vm {
             obj.props.insert(PropKey::from_str("length"), Prop::data(Value::Num(t.length as f64), false, false, true));
             obj.props.insert(PropKey::from_str("name"), Prop::data(Value::Str(t.name.clone()), false, false, true));
         }
-        if t.is_generator && !t.is_async {
-            let gp = self.intr.generator_proto;
+        if t.is_generator {
+            let gp = if t.is_async { self.intr.async_generator_proto } else { self.intr.generator_proto };
             let proto = self.new_object(gp);
             if let Some(obj) = self.obj_mut(o) {
                 obj.props.insert(PropKey::from_str("prototype"), Prop::data(Value::Obj(proto), true, false, false));
@@ -1340,9 +1355,7 @@ impl Vm {
             Kind::Function(c) => (c.template.clone(), c.env, c.ctor),
             _ => return self.type_error("not a function"),
         };
-        if t.is_async && t.is_generator {
-            return self.fatal(JsError::Unsupported("async generators".into()));
-        }
+
         let Some(code) = t.code.borrow().clone() else { return self.type_error("function has no code") };
         let info = code.scopes.first().cloned();
         let nslots = info.as_ref().map(|i| i.nslots).unwrap_or(0);
@@ -1984,6 +1997,24 @@ impl Vm {
                         let popped = self.frames.pop();
                         // An exception leaving an async function rejects its promise instead.
                         if let Some(a) = popped.and_then(|f| f.generator) {
+                            if matches!(&self.obj(a).kind, Kind::Generator(gs) if gs.kind == 2) {
+                                let base = self.roots.len();
+                                self.roots.push(Value::Obj(a));
+                                self.roots.push(exc.clone());
+                                let r = self.ag_finish(a, 1, exc.clone());
+                                self.roots.truncate(base);
+                                if let Err(e) = r {
+                                    if self.fatal.is_some() {
+                                        self.frames.truncate(depth);
+                                        return Err(e);
+                                    }
+                                }
+                                if let Some(v) = self.deliver(Value::Undefined, depth) {
+                                    return Ok(v);
+                                }
+                                handled = true;
+                                break;
+                            }
                             if let Some(p) = self.async_promise(a) {
                                 if let Some(Object { kind: Kind::Generator(gs), .. }) = self.objects.get_mut(a.0 as usize).and_then(|x| x.as_mut()) {
                                     gs.state = 3;
@@ -2043,15 +2074,54 @@ impl Vm {
                     let p = crate::promise::promise_resolve(self, &pc, v)?;
                     let a = self.frames.last().and_then(|f| f.generator);
                     let (Some(a), Value::Obj(po)) = (a, p) else { return self.type_error("await outside an async function") };
-                    let Some(ap) = self.async_promise(a) else { return self.type_error("await outside an async function") };
+                    let kind = match &self.obj(a).kind {
+                        Kind::Generator(gs) => gs.kind,
+                        _ => 0,
+                    };
+                    if kind == 0 {
+                        return self.type_error("await outside an async function");
+                    }
+                    // The caller of an async function gets its promise; an async generator's resumer gets nothing.
+                    let out = match self.async_promise(a) {
+                        Some(ap) => Value::Obj(ap),
+                        None => Value::Undefined,
+                    };
                     crate::promise::perform_then(self, po, crate::promise::Handler::Await(a), crate::promise::Handler::Await(a), None);
                     let Some(frame) = self.frames.pop() else { return Ok(Some(Value::Undefined)) };
                     if let Some(Object { kind: Kind::Generator(gs), .. }) = self.objects.get_mut(a.0 as usize).and_then(|x| x.as_mut()) {
                         gs.frame = Some(frame);
-                        gs.state = 1;
+                        if kind == 1 {
+                            gs.state = 1;
+                        }
                     }
-                    if let Some(r) = self.deliver(Value::Obj(ap), depth) {
+                    if let Some(r) = self.deliver(out, depth) {
                         return Ok(Some(r));
+                    }
+                }
+                Op::AsyncGenYield => {
+                    let v = self.pop();
+                    let Some(g) = self.frames.last().and_then(|f| f.generator) else { return self.type_error("yield outside a generator") };
+                    self.ag_complete_step(g, 0, v, false)?;
+                    let head = match &self.obj(g).kind {
+                        Kind::Generator(gs) => gs.queue.first().map(|(m, v, _)| (*m, v.clone())),
+                        _ => None,
+                    };
+                    match head {
+                        Some((m, v)) => {
+                            // Execution continues without suspending the generator.
+                            self.push(v);
+                            self.push(Value::Num(m as f64));
+                        }
+                        None => {
+                            let Some(frame) = self.frames.pop() else { return Ok(Some(Value::Undefined)) };
+                            if let Some(Object { kind: Kind::Generator(gs), .. }) = self.objects.get_mut(g.0 as usize).and_then(|x| x.as_mut()) {
+                                gs.frame = Some(frame);
+                                gs.state = 1;
+                            }
+                            if let Some(r) = self.deliver(Value::Undefined, depth) {
+                                return Ok(Some(r));
+                            }
+                        }
                     }
                 }
                 Op::Yield | Op::YieldDelegate => {
@@ -2086,13 +2156,14 @@ impl Vm {
             // AsyncFunctionStart: the body goes on now; the caller gets the promise at the first await.
             let pp = self.intr.promise_proto;
             let p = crate::promise::new_promise(self, pp);
-            let a = self.alloc(Object::new(None, Kind::Generator(Box::new(GenState { frame: None, state: 2, kind: 1, promise: Some(p) }))));
+            let a = self.alloc(Object::new(None, Kind::Generator(Box::new(GenState { frame: None, state: 2, kind: 1, promise: Some(p), queue: Vec::new() }))));
             if let Some(f) = self.frames.last_mut() {
                 f.generator = Some(a);
             }
             return Ok(None);
         }
-        let default = self.intr.generator_proto;
+        let is_async_gen = fo.is_some_and(|f| matches!(&self.obj(f).kind, Kind::Function(c) if c.template.is_async));
+        let default = if is_async_gen { self.intr.async_generator_proto } else { self.intr.generator_proto };
         let proto = match fo {
             Some(f) => match self.get(f, &PropKey::from_str("prototype"))? {
                 Value::Obj(p) => Some(p),
@@ -2101,7 +2172,7 @@ impl Vm {
             None => default,
         };
         let Some(mut frame) = self.frames.pop() else { return Ok(Some(Value::Undefined)) };
-        let g = self.alloc(Object::new(proto, Kind::Generator(Box::new(GenState { frame: None, state: 0, kind: 0, promise: None }))));
+        let g = self.alloc(Object::new(proto, Kind::Generator(Box::new(GenState { frame: None, state: 0, kind: if is_async_gen { 2 } else { 0 }, promise: None, queue: Vec::new() }))));
         frame.generator = Some(g);
         if let Some(Object { kind: Kind::Generator(gs), .. }) = self.objects.get_mut(g.0 as usize).and_then(|x| x.as_mut()) {
             gs.frame = Some(frame);
@@ -2197,7 +2268,7 @@ impl Vm {
     /// Resumes a suspended async function after an await (a job): `mode` 0 fulfilled, 1 rejected.
     pub fn async_resume(&mut self, a: ObjId, v: Value, mode: u8) -> Res<()> {
         let frame = match self.objects.get_mut(a.0 as usize).and_then(|x| x.as_mut()) {
-            Some(Object { kind: Kind::Generator(gs), .. }) if gs.state == 1 => {
+            Some(Object { kind: Kind::Generator(gs), .. }) if gs.kind != 0 => {
                 gs.state = 2;
                 gs.frame.take()
             }
@@ -2214,10 +2285,197 @@ impl Vm {
         r.map(|_| ())
     }
 
+    // ------------------------------------------------------------------ async generators (27.6.3)
+
+    /// AsyncGeneratorCompleteStep: settles the first request (`mode` 0 normal, 1 throw).
+    pub fn ag_complete_step(&mut self, g: ObjId, mode: u8, v: Value, done: bool) -> Res<()> {
+        let req = match self.obj_mut(g) {
+            Some(Object { kind: Kind::Generator(gs), .. }) if !gs.queue.is_empty() => Some(gs.queue.remove(0)),
+            _ => None,
+        };
+        let Some((_, _, cap)) = req else { return Ok(()) };
+        if mode == 1 {
+            self.call(&cap.reject, Value::Undefined, &[v])?;
+        } else {
+            let r = self.create_iter_result(v, done);
+            self.call(&cap.resolve, Value::Undefined, &[r])?;
+        }
+        Ok(())
+    }
+
+    /// The end of an async generator body (AsyncGeneratorStart closure): complete, then drain the queue.
+    fn ag_finish(&mut self, g: ObjId, mode: u8, v: Value) -> Res<()> {
+        if let Some(Object { kind: Kind::Generator(gs), .. }) = self.obj_mut(g) {
+            gs.state = 4;
+            gs.frame = None;
+        }
+        self.ag_complete_step(g, mode, v, true)?;
+        self.ag_drain_queue(g)
+    }
+
+    /// AsyncGeneratorDrainQueue.
+    pub fn ag_drain_queue(&mut self, g: ObjId) -> Res<()> {
+        loop {
+            let head = match &self.obj(g).kind {
+                Kind::Generator(gs) => gs.queue.first().map(|(m, v, _)| (*m, v.clone())),
+                _ => None,
+            };
+            let Some((m, v)) = head else { break };
+            if m == 2 {
+                return self.ag_await_return(g);
+            }
+            if m == 1 {
+                self.ag_complete_step(g, 1, v, true)?;
+            } else {
+                self.ag_complete_step(g, 0, Value::Undefined, true)?;
+            }
+        }
+        if let Some(Object { kind: Kind::Generator(gs), .. }) = self.obj_mut(g) {
+            gs.state = 3;
+        }
+        Ok(())
+    }
+
+    /// AsyncGeneratorAwaitReturn.
+    pub fn ag_await_return(&mut self, g: ObjId) -> Res<()> {
+        let v = match &self.obj(g).kind {
+            Kind::Generator(gs) => gs.queue.first().map(|(_, v, _)| v.clone()).unwrap_or(Value::Undefined),
+            _ => Value::Undefined,
+        };
+        let pc = self.intr.promise_ctor.map(Value::Obj).unwrap_or(Value::Undefined);
+        match crate::promise::promise_resolve(self, &pc, v) {
+            Ok(Value::Obj(p)) => {
+                crate::promise::perform_then(self, p, crate::promise::Handler::AgReturn(g), crate::promise::Handler::AgReturn(g), None);
+                Ok(())
+            }
+            Ok(_) => Ok(()),
+            Err(e) => {
+                if self.fatal.is_some() {
+                    return Err(e);
+                }
+                self.ag_complete_step(g, 1, e, true)?;
+                self.ag_drain_queue(g)
+            }
+        }
+    }
+
+    /// %AsyncGeneratorPrototype%.next / throw / return (`mode` 0 / 1 / 2).
+    pub fn ag_enqueue(&mut self, this: &Value, v: Value, mode: u8) -> Res<Value> {
+        let pc = self.intr.promise_ctor.map(Value::Obj).unwrap_or(Value::Undefined);
+        let cap = crate::promise::new_capability(self, &pc)?;
+        let g = match this {
+            Value::Obj(o) if matches!(&self.obj(*o).kind, Kind::Generator(gs) if gs.kind == 2) => *o,
+            _ => {
+                let e = self.make_error("TypeError", "not an async generator");
+                self.call(&cap.reject, Value::Undefined, &[e])?;
+                return Ok(cap.promise);
+            }
+        };
+        let mut state = match &self.obj(g).kind {
+            Kind::Generator(gs) => gs.state,
+            _ => 3,
+        };
+        if mode == 1 && state == 0 {
+            if let Some(Object { kind: Kind::Generator(gs), .. }) = self.obj_mut(g) {
+                gs.state = 3;
+                gs.frame = None;
+            }
+            state = 3;
+        }
+        if state == 3 && mode != 2 {
+            if mode == 1 {
+                self.call(&cap.reject, Value::Undefined, &[v])?;
+            } else {
+                let r = self.create_iter_result(Value::Undefined, true);
+                self.call(&cap.resolve, Value::Undefined, &[r])?;
+            }
+            return Ok(cap.promise);
+        }
+        let promise = cap.promise.clone();
+        if let Some(Object { kind: Kind::Generator(gs), .. }) = self.obj_mut(g) {
+            gs.queue.push((mode, v.clone(), cap));
+        }
+        let base = self.roots.len();
+        self.roots.push(promise.clone());
+        let r = match (state, mode) {
+            (0 | 3, 2) => {
+                if let Some(Object { kind: Kind::Generator(gs), .. }) = self.obj_mut(g) {
+                    gs.state = 4;
+                    gs.frame = None;
+                }
+                self.ag_await_return(g)
+            }
+            (0, _) | (1, _) => self.ag_resume(g, v, mode, state),
+            _ => Ok(()),
+        };
+        self.roots.truncate(base);
+        r?;
+        Ok(promise)
+    }
+
+    /// AsyncGeneratorResume.
+    fn ag_resume(&mut self, g: ObjId, v: Value, mode: u8, state: u8) -> Res<()> {
+        if self.native_depth > 400 || self.frames.len() as u32 >= self.limits.max_call_depth {
+            return self.throw("RangeError", "Maximum call stack size exceeded");
+        }
+        let frame = match self.obj_mut(g) {
+            Some(Object { kind: Kind::Generator(gs), .. }) => {
+                gs.state = 2;
+                gs.frame.take()
+            }
+            _ => None,
+        };
+        let Some(mut frame) = frame else { return Ok(()) };
+        if state == 1 {
+            frame.stack.push(v);
+            frame.stack.push(Value::Num(mode as f64));
+        }
+        let depth = self.frames.len();
+        self.frames.push(frame);
+        self.native_depth += 1;
+        let r = self.run(depth);
+        self.native_depth -= 1;
+        r.map(|_| ())
+    }
+
+    /// GetIterator(obj, async): the async iterator and its `next` (CreateAsyncFromSyncIterator if needed).
+    pub fn get_async_iterator(&mut self, v: &Value) -> Res<(Value, Value)> {
+        let m = self.get_v(v, &PropKey::Sym(self.wk.async_iterator))?;
+        if m.is_nullish() {
+            let (si, sn) = self.get_iterator(v)?;
+            let p = self.intr.async_from_sync_proto;
+            let o = self.new_object(p);
+            if let Some(obj) = self.obj_mut(o) {
+                obj.props.insert(PropKey::from_str("%iter"), Prop::data(si, false, false, false));
+                obj.props.insert(PropKey::from_str("%next"), Prop::data(sn, false, false, false));
+            }
+            let next = self.get(o, &PropKey::from_str("next"))?;
+            return Ok((Value::Obj(o), next));
+        }
+        if !self.is_callable(&m) {
+            return self.type_error("object is not async iterable");
+        }
+        let it = self.call(&m, v.clone(), &[])?;
+        if !matches!(it, Value::Obj(_)) {
+            return self.type_error("Result of the Symbol.asyncIterator method is not an object");
+        }
+        let next = self.get_v(&it, &PropKey::from_str("next"))?;
+        Ok((it, next))
+    }
+
     fn do_return(&mut self, v: Value, depth: usize) -> Res<Option<Value>> {
         let Some(frame) = self.frames.pop() else { return Ok(Some(v)) };
         let mut result = v;
         if let Some(g) = frame.generator {
+            if matches!(&self.obj(g).kind, Kind::Generator(gs) if gs.kind == 2) {
+                let base = self.roots.len();
+                self.roots.push(Value::Obj(g));
+                self.roots.push(result.clone());
+                let r = self.ag_finish(g, 0, result);
+                self.roots.truncate(base);
+                r?;
+                return Ok(self.deliver(Value::Undefined, depth));
+            }
             let promise = self.async_promise(g);
             if let Some(Object { kind: Kind::Generator(gs), .. }) = self.objects.get_mut(g.0 as usize).and_then(|x| x.as_mut()) {
                 gs.state = 3;
@@ -3373,6 +3631,145 @@ impl Vm {
                 self.push(v);
             }
             Op::Debugger | Op::Nop => {}
+            Op::GetAsyncIterator => {
+                let v = self.pop();
+                let (it, next) = self.get_async_iterator(&v)?;
+                self.push(it);
+                self.push(next);
+            }
+            Op::AgAwaitIfReturn { skip } => {
+                let mode = self.peek(0);
+                if matches!(mode, Value::Num(m) if m == 2.0) {
+                    self.pop();
+                } else {
+                    self.jump(skip);
+                }
+            }
+            Op::AsyncYieldStarCall { it, ret_await, close_await } => {
+                let iter = self.hidden(it);
+                let next = self.hidden(it + 1);
+                let received = self.hidden(it + 2);
+                let mode = match self.hidden(it + 3) {
+                    Value::Num(m) => m as u8,
+                    _ => 0,
+                };
+                match mode {
+                    0 => {
+                        let r = self.call(&next, iter, &[received])?;
+                        self.push(r);
+                    }
+                    1 => {
+                        let m = self.get_method(&iter, "throw")?;
+                        if m.is_undefined() {
+                            let rm = self.get_method(&iter, "return")?;
+                            if rm.is_undefined() {
+                                return self.type_error("The iterator does not provide a 'throw' method");
+                            }
+                            let r = self.call(&rm, iter, &[])?;
+                            self.push(r);
+                            self.jump(close_await);
+                        } else {
+                            let r = self.call(&m, iter, &[received])?;
+                            self.push(r);
+                        }
+                    }
+                    _ => {
+                        let m = self.get_method(&iter, "return")?;
+                        if m.is_undefined() {
+                            self.push(received);
+                            self.jump(ret_await);
+                        } else {
+                            let r = self.call(&m, iter, &[received])?;
+                            self.push(r);
+                        }
+                    }
+                }
+            }
+            Op::AsyncYieldStarResult { it, exit, ret } => {
+                let inner = self.pop();
+                let mode = match self.hidden(it + 3) {
+                    Value::Num(m) => m as u8,
+                    _ => 0,
+                };
+                let Value::Obj(io) = inner else { return self.type_error("Iterator result is not an object") };
+                let done = self.get(io, &PropKey::from_str("done"))?;
+                let v = self.get(io, &PropKey::from_str("value"))?;
+                self.push(v);
+                if self.to_boolean(&done) {
+                    self.jump(if mode == 2 { ret } else { exit });
+                }
+            }
+            Op::AsyncYieldStarCloseCheck => {
+                let r = self.pop();
+                if !matches!(r, Value::Obj(_)) {
+                    return self.type_error("Iterator result is not an object");
+                }
+                return self.type_error("The iterator does not provide a 'throw' method");
+            }
+            Op::AsyncIterNext { it } => {
+                let iter = self.hidden(it);
+                let next = self.hidden(it + 1);
+                let r = self.call(&next, iter, &[])?;
+                self.push(r);
+            }
+            Op::AsyncIterResult { it, exit } => {
+                let r = self.pop();
+                let Value::Obj(ro) = r else { return self.type_error("Iterator result is not an object") };
+                let done = self.get(ro, &PropKey::from_str("done"))?;
+                if self.to_boolean(&done) {
+                    self.set_hidden(it + 2, Value::Bool(true));
+                    self.jump(exit);
+                } else {
+                    let v = self.get(ro, &PropKey::from_str("value"))?;
+                    self.push(v);
+                }
+            }
+            Op::AsyncIterReturn { it, skip } => {
+                if self.hidden(it + 2).truthy() {
+                    self.jump(skip);
+                    return Ok(());
+                }
+                self.set_hidden(it + 2, Value::Bool(true));
+                let iter = self.hidden(it);
+                let m = self.get_method(&iter, "return")?;
+                if m.is_undefined() {
+                    self.jump(skip);
+                } else {
+                    let r = self.call(&m, iter, &[])?;
+                    self.push(r);
+                }
+            }
+            Op::AsyncIterCheckObj => {
+                let r = self.pop();
+                if !matches!(r, Value::Obj(_)) {
+                    return self.type_error("Iterator result is not an object");
+                }
+            }
+            Op::AsyncIterReturnThrow { it, skip } => {
+                if self.hidden(it + 2).truthy() {
+                    self.jump(skip);
+                    return Ok(());
+                }
+                self.set_hidden(it + 2, Value::Bool(true));
+                let iter = self.hidden(it);
+                let r = match self.get_method(&iter, "return") {
+                    Ok(m) if !m.is_undefined() => self.call(&m, iter, &[]),
+                    Ok(_) => {
+                        self.jump(skip);
+                        return Ok(());
+                    }
+                    Err(e) => Err(e),
+                };
+                match r {
+                    Ok(v) => self.push(v),
+                    Err(e) => {
+                        if self.fatal.is_some() {
+                            return Err(e);
+                        }
+                        self.jump(skip);
+                    }
+                }
+            }
             Op::GenResume { ret } => {
                 let mode = self.pop();
                 let v = self.pop();
@@ -4381,9 +4778,7 @@ impl Vm {
                 if c.is_class_ctor {
                     return self.type_error("Class constructor cannot be invoked without 'new'");
                 }
-                if !(c.template.is_async && c.template.is_generator) {
-                    return self.push_call_frame(*fo, this, args, None);
-                }
+                return self.push_call_frame(*fo, this, args, None);
             }
         }
         if !self.is_callable(&callee) {
@@ -4435,7 +4830,7 @@ impl Vm {
             vals.push(Value::Obj(*o));
         }
         let i = &self.intr;
-        for o in [i.object_proto, i.function_proto, i.array_proto, i.string_proto, i.number_proto, i.boolean_proto, i.symbol_proto, i.bigint_proto, i.error_proto, i.iterator_proto, i.array_iter_proto, i.array_values, i.throw_type_error, i.eval, i.generator_proto, i.generator_function_proto, i.promise_proto, i.promise_ctor, i.async_function_proto].into_iter().flatten() {
+        for o in [i.object_proto, i.function_proto, i.array_proto, i.string_proto, i.number_proto, i.boolean_proto, i.symbol_proto, i.bigint_proto, i.error_proto, i.iterator_proto, i.array_iter_proto, i.array_values, i.throw_type_error, i.eval, i.generator_proto, i.generator_function_proto, i.promise_proto, i.promise_ctor, i.async_function_proto, i.async_generator_proto, i.async_generator_function_proto, i.async_from_sync_proto, i.async_iterator_proto].into_iter().flatten() {
             vals.push(Value::Obj(o));
         }
         for j in &self.jobs {

@@ -20,6 +20,8 @@ pub struct Capability {
 pub enum Handler {
     Js(Value),
     Await(ObjId),
+    /// AsyncGeneratorAwaitReturn of an async generator.
+    AgReturn(ObjId),
 }
 
 /// A PromiseReaction Record.
@@ -60,7 +62,7 @@ impl Reaction {
         }
         match &self.handler {
             Handler::Js(v) => out.push(v.clone()),
-            Handler::Await(o) => out.push(Value::Obj(*o)),
+            Handler::Await(o) | Handler::AgReturn(o) => out.push(Value::Obj(*o)),
         }
     }
 }
@@ -330,6 +332,10 @@ fn run_job_inner(vm: &mut Vm, job: Job) -> Res<()> {
     match job {
         Job::Reaction(r, argument) => match r.handler {
             Handler::Await(a) => vm.async_resume(a, argument, if r.reject { 1 } else { 0 }),
+            Handler::AgReturn(g) => {
+                vm.ag_complete_step(g, if r.reject { 1 } else { 0 }, argument, true)?;
+                vm.ag_drain_queue(g)
+            }
             Handler::Js(h) => {
                 let res = if h.is_undefined() {
                     if r.reject { Err(argument) } else { Ok(argument) }
@@ -702,4 +708,146 @@ fn element_fn(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<
     let which = if status == 3 { Comb::Any } else { Comb::All };
     finish_one(vm, shared, which)?;
     Ok(Value::Undefined)
+}
+
+// ---------------------------------------------------------------------- %AsyncFromSyncIteratorPrototype% (27.1.6)
+
+fn afs_record(vm: &Vm, t: &Value) -> (Value, Value) {
+    match t {
+        Value::Obj(o) => (rec_get(vm, *o, "%iter"), rec_get(vm, *o, "%next")),
+        _ => (Value::Undefined, Value::Undefined),
+    }
+}
+
+fn reject_with(vm: &mut Vm, cap: &Capability, e: Value) -> Res<Value> {
+    if !catchable(vm) {
+        return Err(e);
+    }
+    vm.call(&cap.reject, Value::Undefined, &[e])?;
+    Ok(cap.promise.clone())
+}
+
+fn intrinsic_capability(vm: &mut Vm) -> Res<Capability> {
+    let pc = promise_ctor_value(vm);
+    new_capability(vm, &pc)
+}
+
+pub fn afs_next(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let cap = intrinsic_capability(vm)?;
+    let (si, sn) = afs_record(vm, &t);
+    let r = if args.is_empty() { vm.call(&sn, si.clone(), &[]) } else { vm.call(&sn, si.clone(), &args[..1]) };
+    let r = match r {
+        Ok(Value::Obj(o)) => Value::Obj(o),
+        Ok(_) => {
+            let e = vm.make_error("TypeError", "iterator result is not an object");
+            return reject_with(vm, &cap, e);
+        }
+        Err(e) => return reject_with(vm, &cap, e),
+    };
+    afs_continuation(vm, r, cap, si, true)
+}
+
+pub fn afs_return(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let cap = intrinsic_capability(vm)?;
+    let (si, _) = afs_record(vm, &t);
+    let m = match vm.get_method(&si, "return") {
+        Ok(m) => m,
+        Err(e) => return reject_with(vm, &cap, e),
+    };
+    if m.is_undefined() {
+        let r = vm.create_iter_result(arg(args, 0), true);
+        vm.call(&cap.resolve, Value::Undefined, &[r])?;
+        return Ok(cap.promise);
+    }
+    let r = if args.is_empty() { vm.call(&m, si.clone(), &[]) } else { vm.call(&m, si.clone(), &args[..1]) };
+    let r = match r {
+        Ok(Value::Obj(o)) => Value::Obj(o),
+        Ok(_) => {
+            let e = vm.make_error("TypeError", "iterator result is not an object");
+            return reject_with(vm, &cap, e);
+        }
+        Err(e) => return reject_with(vm, &cap, e),
+    };
+    afs_continuation(vm, r, cap, si, false)
+}
+
+pub fn afs_throw(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let cap = intrinsic_capability(vm)?;
+    let (si, _) = afs_record(vm, &t);
+    let m = match vm.get_method(&si, "throw") {
+        Ok(m) => m,
+        Err(e) => return reject_with(vm, &cap, e),
+    };
+    if m.is_undefined() {
+        if let Err(e) = vm.iter_close(&si) {
+            return reject_with(vm, &cap, e);
+        }
+        let e = vm.make_error("TypeError", "The iterator does not provide a 'throw' method");
+        return reject_with(vm, &cap, e);
+    }
+    let r = match vm.call(&m, si.clone(), &[arg(args, 0)]) {
+        Ok(Value::Obj(o)) => Value::Obj(o),
+        Ok(_) => {
+            let e = vm.make_error("TypeError", "iterator result is not an object");
+            return reject_with(vm, &cap, e);
+        }
+        Err(e) => return reject_with(vm, &cap, e),
+    };
+    afs_continuation(vm, r, cap, si, true)
+}
+
+fn afs_continuation(vm: &mut Vm, result: Value, cap: Capability, si: Value, close_on_rejection: bool) -> Res<Value> {
+    let Value::Obj(ro) = result else { return Ok(cap.promise) };
+    let done = match vm.get(ro, &PropKey::from_str("done")) {
+        Ok(d) => vm.to_boolean(&d),
+        Err(e) => return reject_with(vm, &cap, e),
+    };
+    let value = match vm.get(ro, &PropKey::from_str("value")) {
+        Ok(v) => v,
+        Err(e) => return reject_with(vm, &cap, e),
+    };
+    let pc = promise_ctor_value(vm);
+    let vw = match promise_resolve(vm, &pc, value) {
+        Ok(v) => v,
+        Err(e) => {
+            if !done && close_on_rejection && catchable(vm) {
+                let _ = vm.iter_close(&si);
+            }
+            return reject_with(vm, &cap, e);
+        }
+    };
+    let Value::Obj(vwo) = vw else { return Ok(cap.promise) };
+    let on_f = native_with(vm, 1, afs_unwrap, Value::Bool(done));
+    let on_r = if done || !close_on_rejection { Value::Undefined } else { native_with(vm, 1, afs_close_rethrow, si) };
+    let promise = cap.promise.clone();
+    perform_then(vm, vwo, Handler::Js(on_f), Handler::Js(on_r), Some(cap));
+    Ok(promise)
+}
+
+fn afs_unwrap(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let done = matches!(native_data(vm), Value::Bool(true));
+    Ok(vm.create_iter_result(arg(args, 0), done))
+}
+
+fn afs_close_rethrow(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let si = native_data(vm);
+    let _ = vm.iter_close(&si);
+    if !catchable(vm) {
+        return Err(Value::Empty);
+    }
+    Err(arg(args, 0))
+}
+
+// ---------------------------------------------------------------------- %AsyncGeneratorPrototype% (27.6.1)
+
+pub fn async_gen_next(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    vm.ag_enqueue(&t, arg(args, 0), 0)
+}
+
+pub fn async_gen_throw(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    vm.ag_enqueue(&t, arg(args, 0), 1)
+}
+
+pub fn async_gen_return(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    vm.ag_enqueue(&t, arg(args, 0), 2)
 }

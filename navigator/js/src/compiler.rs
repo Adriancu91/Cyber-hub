@@ -227,6 +227,30 @@ pub enum Op {
     /// One step of `yield*` with the inner iterator in hidden slots `it` (iterator, next, received, mode):
     /// pushes the inner result to yield, or the final value and jumps to `exit` (done) / `ret` (return).
     YieldStarStep { it: u32, exit: u32, ret: u32 },
+    /// Async generators: AsyncGeneratorYield of the value; on resume the stack has `value mode`.
+    AsyncGenYield,
+    /// `value mode` -> if mode is 2 (return): `value`, else jumps to `skip` leaving `value mode`.
+    AgAwaitIfReturn { skip: u32 },
+    /// Async `yield*`, before the await: calls next / throw / return of the inner iterator (hidden slots `it`:
+    /// iterator, next, received, mode). No `return` method: pushes the received value, jumps to `ret_await`.
+    /// No `throw` method: calls `return` (if any), jumps to `close_await`.
+    AsyncYieldStarCall { it: u32, ret_await: u32, close_await: u32 },
+    /// After the await: the inner result -> its value to yield; or the final value and a jump to `exit` (done)
+    /// / `ret` (done after a return).
+    AsyncYieldStarResult { it: u32, exit: u32, ret: u32 },
+    /// After awaiting `return()` of an inner iterator without `throw`: checks the result, throws a TypeError.
+    AsyncYieldStarCloseCheck,
+    /// `for await`: pushes Call(next, iterator) (to be awaited).
+    AsyncIterNext { it: u32 },
+    /// `for await`: the awaited result -> its value, or jumps to `exit` when done.
+    AsyncIterResult { it: u32, exit: u32 },
+    /// AsyncIteratorClose, normal completion: pushes Call(return, iterator) (to be awaited) or jumps to `skip`.
+    AsyncIterReturn { it: u32, skip: u32 },
+    /// Pops the awaited result of `return()`: TypeError if it is not an object.
+    AsyncIterCheckObj,
+    /// AsyncIteratorClose with a throw completion: like AsyncIterReturn, errors of getting / calling `return`
+    /// are ignored.
+    AsyncIterReturnThrow { it: u32, skip: u32 },
     Await,
     /// Generator start marker (the function returns its generator object here).
     InitialYield,
@@ -389,6 +413,8 @@ struct FnState {
     is_derived_ctor: bool,
     /// A class field initializer or static block (`arguments` is an early error in direct eval).
     is_field: bool,
+    /// Hidden iterator slots of the `for await` loops (closed with AsyncIteratorClose).
+    async_iters: Vec<u32>,
 }
 
 pub struct CompileError(pub String);
@@ -437,6 +463,7 @@ impl FnState {
             annexb_slots: Vec::new(),
             is_derived_ctor: false,
             is_field: false,
+            async_iters: Vec::new(),
             has_eval: false,
             in_params: false,
         }
@@ -966,6 +993,8 @@ impl Compiler {
                 | Op::PushHandler(t) => *t = target,
                 Op::IterStep { exit, .. } | Op::ForInNext { exit, .. } => *exit = target,
                 Op::GenResume { ret } => *ret = target,
+                Op::AgAwaitIfReturn { skip } | Op::AsyncIterReturn { skip, .. } | Op::AsyncIterReturnThrow { skip, .. } => *skip = target,
+                Op::AsyncIterResult { exit, .. } => *exit = target,
                 _ => {}
             }
         }
@@ -1707,9 +1736,13 @@ impl Compiler {
             Stmt::ForIn { head, right, body } => self.for_in(head, right, body, result)?,
             Stmt::ForOf { head, right, body, is_await } => {
                 if *is_await {
-                    return unsupported("for await");
+                    if !self.f().is_async {
+                        return unsupported("top-level for await");
+                    }
+                    self.for_await(head, right, body, result)?
+                } else {
+                    self.for_of(head, right, body, result)?
                 }
-                self.for_of(head, right, body, result)?
             }
             Stmt::Continue(label) => self.jump_out(label.as_deref(), true)?,
             Stmt::Break(label) => self.jump_out(label.as_deref(), false)?,
@@ -1718,7 +1751,13 @@ impl Compiler {
             }
             Stmt::Return(e) => {
                 match e {
-                    Some(e) => self.expr(e)?,
+                    Some(e) => {
+                        self.expr(e)?;
+                        if self.f().is_async && self.f().is_generator {
+                            self.emit(Op::Await);
+                            self.emit(Op::GenResume { ret: 0 });
+                        }
+                    }
                     None => {
                         self.emit(Op::Undef);
                     }
@@ -2063,7 +2102,7 @@ impl Compiler {
             Ctrl::Loop { iter: Some(it), depth, .. } => {
                 let hops = self.hops_at(*depth);
                 self.emit(Op::PopHandler);
-                self.emit(Op::IterClose { it: *it | (hops << 24) });
+                self.iter_close(*it, hops);
             }
             Ctrl::Env => {
                 self.emit(Op::PopEnv);
@@ -2071,6 +2110,21 @@ impl Compiler {
             _ => {}
         }
         Ok(())
+    }
+
+    /// IteratorClose / AsyncIteratorClose (normal completion) of the loop iterator in hidden slot `it`.
+    fn iter_close(&mut self, it: u32, hops: u32) {
+        let code = it | (hops << 24);
+        if self.f().async_iters.contains(&it) {
+            let j = self.emit(Op::AsyncIterReturn { it: code, skip: 0 });
+            self.emit(Op::Await);
+            self.emit(Op::GenResume { ret: 0 });
+            self.emit(Op::AsyncIterCheckObj);
+            let h = self.here();
+            self.patch(j, h);
+        } else {
+            self.emit(Op::IterClose { it: code });
+        }
     }
 
     fn jump_out(&mut self, label: Option<&str>, is_continue: bool) -> CR<()> {
@@ -2099,7 +2153,7 @@ impl Compiler {
             if let Ctrl::Loop { iter: Some(it), depth, .. } = &ctrl[t] {
                 let hops = self.hops_at(*depth);
                 self.emit(Op::PopHandler);
-                self.emit(Op::IterClose { it: *it | (hops << 24) });
+                self.iter_close(*it, hops);
             }
         }
         let j = self.emit(Op::Jump(0));
@@ -2318,6 +2372,76 @@ impl Compiler {
         self.patch(h, catch);
         let code = self.hid_code(it);
         self.emit(Op::IterCloseThrow { it: code });
+        let end = self.here();
+        self.patch(step, end);
+        for c in continues {
+            self.patch(c, cont);
+        }
+        for b in breaks {
+            self.patch(b, end);
+        }
+        Ok(())
+    }
+
+    fn for_await(&mut self, head: &ForHead, right: &Expr, body: &Stmt, result: Option<u32>) -> CR<()> {
+        let labels = core::mem::take(&mut self.f().pending_labels);
+        self.for_rhs(head, right)?;
+        self.emit(Op::GetAsyncIterator);
+        // Hidden slots: it (iterator), it+1 (next), it+2 (done flag), it+3 (exception while closing).
+        let it = self.hidden();
+        self.hidden();
+        self.hidden();
+        self.hidden();
+        self.f().async_iters.push(it);
+        let hops = self.hops_to_fn_scope();
+        self.emit(Op::InitLocal { hops, slot: it + 1 });
+        self.emit(Op::InitLocal { hops, slot: it });
+        let top = self.here();
+        let code = self.hid_code(it);
+        self.emit(Op::AsyncIterNext { it: code });
+        self.emit(Op::Await);
+        self.emit(Op::GenResume { ret: 0 });
+        let step = self.emit(Op::AsyncIterResult { it: code, exit: 0 });
+        let h = self.emit(Op::PushHandler(0));
+        let depth = self.f().scopes.len();
+        self.f().ctrl.push(Ctrl::Loop { labels, breaks: Vec::new(), continues: Vec::new(), iter: Some(it), depth });
+        let scoped = self.for_head_assign(head)?;
+        let using = self.f().for_dispose.take();
+        let r = self.stmt(body, result);
+        if let (Some(d), true) = (using, r.is_ok()) {
+            self.end_dispose_scope(d);
+        }
+        if scoped {
+            self.f().ctrl.pop();
+            self.pop_scope();
+            self.emit(Op::PopEnv);
+        }
+        r?;
+        let (breaks, continues) = self.pop_loop();
+        let cont = self.here();
+        self.emit(Op::PopHandler);
+        self.emit(Op::Jump(top));
+        // A throw in the body: AsyncIteratorClose with the throw completion, then rethrow.
+        let catch = self.here();
+        self.patch(h, catch);
+        let code = self.hid_code(it);
+        let hops = self.hops_to_fn_scope();
+        self.emit(Op::InitLocal { hops, slot: it + 3 });
+        let j = self.emit(Op::AsyncIterReturnThrow { it: code, skip: 0 });
+        let h2 = self.emit(Op::PushHandler(0));
+        self.emit(Op::Await);
+        self.emit(Op::GenResume { ret: 0 });
+        self.emit(Op::PopHandler);
+        self.emit(Op::Pop);
+        let j2 = self.emit(Op::Jump(0));
+        let c2 = self.here();
+        self.patch(h2, c2);
+        self.emit(Op::Pop);
+        let skip = self.here();
+        self.patch(j, skip);
+        self.patch(j2, skip);
+        self.emit(Op::GetLocalRaw { hops, slot: it + 3 });
+        self.emit(Op::Throw);
         let end = self.here();
         self.patch(step, end);
         for c in continues {
@@ -3003,8 +3127,8 @@ impl Compiler {
             }
             Expr::Yield { arg, delegate } => self.yield_expr(arg.as_deref(), *delegate)?,
             Expr::Await(x) => {
-                if !self.f().is_async || self.f().is_generator {
-                    return unsupported(if self.f().is_async { "async generators" } else { "top-level await" });
+                if !self.f().is_async {
+                    return unsupported("top-level await");
                 }
                 self.expr(x)?;
                 self.emit(Op::Await);
@@ -4000,7 +4124,7 @@ impl Compiler {
 
     fn yield_expr(&mut self, arg: Option<&Expr>, delegate: bool) -> CR<()> {
         if self.f().is_async {
-            return unsupported("async generators");
+            return self.async_yield(arg, delegate);
         }
         if !delegate {
             match arg {
@@ -4048,6 +4172,81 @@ impl Compiler {
         self.return_path()?;
         let exit = self.here();
         if let Some(Op::YieldStarStep { exit: e, ret: r, .. }) = self.f().ops.get_mut(step) {
+            *e = exit;
+            *r = ret;
+        }
+        Ok(())
+    }
+
+    /// `yield` / `yield*` in an async generator (27.6.3.8 AsyncGeneratorYield, 15.5.5 yield*).
+    fn async_yield(&mut self, arg: Option<&Expr>, delegate: bool) -> CR<()> {
+        match arg {
+            Some(a) => self.expr(a)?,
+            None => {
+                self.emit(Op::Undef);
+            }
+        }
+        if !delegate {
+            self.emit(Op::Await);
+            self.emit(Op::GenResume { ret: 0 });
+            self.emit(Op::AsyncGenYield);
+            let j = self.emit(Op::GenResume { ret: 0 });
+            let skip = self.emit(Op::Jump(0));
+            let r = self.here();
+            self.patch(j, r);
+            // A return resumption: await the value, then return.
+            self.emit(Op::Await);
+            self.emit(Op::GenResume { ret: 0 });
+            self.return_path()?;
+            let end = self.here();
+            self.patch(skip, end);
+            return Ok(());
+        }
+        self.emit(Op::GetAsyncIterator);
+        let it = self.hidden();
+        self.hidden();
+        self.hidden();
+        self.hidden();
+        let hops = self.hops_to_fn_scope();
+        self.emit(Op::InitLocal { hops, slot: it + 1 });
+        self.emit(Op::InitLocal { hops, slot: it });
+        self.emit(Op::Undef);
+        self.emit(Op::InitLocal { hops, slot: it + 2 });
+        self.emit(Op::Num(0.0));
+        self.emit(Op::InitLocal { hops, slot: it + 3 });
+        let code = self.hid_code(it);
+        let top = self.here();
+        let call = self.emit(Op::AsyncYieldStarCall { it: code, ret_await: 0, close_await: 0 });
+        self.emit(Op::Await);
+        self.emit(Op::GenResume { ret: 0 });
+        let res = self.emit(Op::AsyncYieldStarResult { it: code, exit: 0, ret: 0 });
+        self.emit(Op::AsyncGenYield);
+        let j = self.emit(Op::AgAwaitIfReturn { skip: 0 });
+        self.emit(Op::Await);
+        self.emit(Op::GenResume { ret: 0 });
+        self.emit(Op::Num(2.0));
+        let sk = self.here();
+        self.patch(j, sk);
+        self.emit(Op::InitLocal { hops, slot: it + 3 });
+        self.emit(Op::InitLocal { hops, slot: it + 2 });
+        self.emit(Op::Jump(top));
+        // No `throw` method: the awaited result of `return()`, then a TypeError.
+        let close_await = self.here();
+        self.emit(Op::Await);
+        self.emit(Op::GenResume { ret: 0 });
+        self.emit(Op::AsyncYieldStarCloseCheck);
+        // No `return` method: await the received value, then return it.
+        let ret_await = self.here();
+        self.emit(Op::Await);
+        self.emit(Op::GenResume { ret: 0 });
+        let ret = self.here();
+        self.return_path()?;
+        let exit = self.here();
+        if let Some(Op::AsyncYieldStarCall { ret_await: a, close_await: c, .. }) = self.f().ops.get_mut(call) {
+            *a = ret_await;
+            *c = close_await;
+        }
+        if let Some(Op::AsyncYieldStarResult { exit: e, ret: r, .. }) = self.f().ops.get_mut(res) {
             *e = exit;
             *r = ret;
         }

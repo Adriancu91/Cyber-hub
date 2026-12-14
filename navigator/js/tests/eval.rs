@@ -180,3 +180,22 @@ Promise.resolve().then(()=>0).then(()=>0).then(()=>0).then(()=>0).then(() => pri
 "#;
     assert_eq!(run_jobs(src), "f1 sync f2:3 caught boom fin then:6 all:1,2 any:AggregateError1 c:x");
 }
+
+#[test]
+fn async_generators_and_for_await() {
+    let src = r#"
+var log = [];
+async function* g(){ try { var x = yield 1; log.push('x'+x); yield Promise.resolve(2); yield* [3, 4]; yield* inner(); } finally { log.push('fin'); } return 9; }
+async function* inner(){ yield 'i1'; await null; yield 'i2'; }
+(async () => {
+  for await (var v of g()) log.push(v);
+  var it = g();
+  var r = await it.next(); log.push('n'+r.value);
+  r = await it.return(5); log.push('r'+r.value+r.done);
+  for await (var w of [Promise.resolve('a'), 'b']) { log.push(w); if (w === 'a') continue; break; }
+  try { for await (var z of g()) { throw new Error('t') } } catch (e) { log.push('c'+e.message) }
+  print(log.join(' '));
+})();
+"#;
+    assert_eq!(run_jobs(src), "1 xundefined 2 3 4 i1 i2 fin n1 fin r5true a b fin ct");
+}
