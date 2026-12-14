@@ -4,9 +4,10 @@ Măsura: `navigator/CLAUDE.md` §5 — test262 `e4a5a93b`, `test/language` + `te
 Comanda: `cargo run --release --example test262 -- <copia test262>` (din `navigator/js/`).
 
 ## Ultima măsurătoare
-2026-12-14 · **33 488 / 48 974 = 68,4 %** · language 22 485 / 23 979 (93,8 %) · built-ins 10 156 / 23 909 (42,5 %) · annexB 847 / 1 086 (78,0 %)
-(0 căderi; 2 teste opresc bugetul de pași — numărate ca picate)
-(ce lipsește, după numărul de teste: `Temporal` ~4 200, tablourile tipate / `ArrayBuffer` / `DataView` ~3 000, `RegExp` (motorul de potrivire) ~1 900, modulele ~1 160, `Date` ~750, `Iterator` (ajutoarele) ~440, `Proxy` / `Reflect` ~420, `await using` / `DisposableStack` ~230)
+2026-12-14 · **41 344 / 48 974 = 84,4 %** · language 22 653 / 23 979 (94,5 %) · built-ins 17 668 / 23 909 (73,9 %) · annexB 1 023 / 1 086 (94,2 %)
+(0 căderi, 0 bugete depășite; măsurătoarea întreagă durează acum ~11 min, din cauza celor 442 de teste `property-escapes`, care construiesc șiruri cu toate caracterele Unicode)
+(ce lipsește, după numărul de teste: `Temporal` ~4 600, modulele ~1 160, `Proxy` ~520 (+ ce depinde de el), `$262` realms / agenți ~300, `AsyncDisposableStack` + `await using` ~200, `ShadowRealm` ~60, `ArrayBuffer` imuabil (propunere) ~60)
+Testul de viteză (`cargo run --release --example viteza`, fixat la J4): **≈ 5 800 ms** (cea mai bună din 3 rulări pe program; mașina din cloud variază ±30 %).
 
 ## Loturile
 | Data | Treaptă | Lot | Stare |
@@ -33,7 +34,10 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 | 2026-12-14 | J4-3 | memoria binară: `ArrayBuffer` (și redimensionabil, `transfer`, `detached`), `SharedArrayBuffer`, `%TypedArray%` cu cele 12 tablouri tipate (`Int8Array` … `Float16Array`, `BigInt64Array`) ca obiecte exotice, toate metodele lor, `DataView`; `$262.detachArrayBuffer`; `Object.freeze` / `seal` după standard; `Reflect` complet (fără `Proxy`); restul lui `Math`; `Date` întreg | gata: built-ins 42,5 → 61,1 % (cu J3-7), total 68,4 → 77,9 % — **pragul J4 (total ≥ 75 %) atins**; testul de viteză fixat (`examples/viteza.rs`)
 | 2026-12-14 | J3-7 | restul lui `String` (J3): `replace` / `replaceAll` / `split` / `match` / `matchAll` / `search` prin simbolurile argumentului, GetSubstitution, `lastIndexOf`, `padStart` / `padEnd`, `at`, `codePointAt`, `concat`, `trimStart` / `trimEnd`, `isWellFormed` / `toWellFormed`, litere mari / mici pe UTF-16, `String.raw`, `String.fromCodePoint`, anexa B (`substr`, `anchor` …), `%StringIteratorPrototype%` | gata (măsurat împreună cu J4-3)
 | 2026-12-14 | J5-1 | `RegExp` (J4 rămas, acum J5 „ce a rămas”, cele mai multe teste): potrivirea (program compilat din arborele parserului, mașină cu revenire pe stiva ei: grupuri, repetări, înapoi-referințe, lookahead / lookbehind, `i` / `m` / `s` și modificatori, modul `u` / `v` cu clase de șiruri), obiectul `RegExp` și literalele, `exec` / `test`, simbolurile `@@match` … `@@split`, `matchAll`, `RegExp.escape`, `compile` (anexa B); tabelul de pliere a literelor generat din Unicode 17 | gata: total 77,9 → 81,3 %
-| 2026-12-14 | J5-2 | `\p{…}` în expresii regulate (categorii generale, scripturi, extensiile lor, proprietățile binare, proprietățile de șiruri emoji în modul `v`), tabele generate din Unicode 17 (`tools/gen_unicode_props.py`); viteza, partea 1: tablourile păstrează elementele într-un vector dens, accesul `a[i]` fără a face cheia text | gata: 611 / 613 → 613 / 613 teste `property-escapes`; testul de viteză 6 119 → (vezi starea)
+| 2026-12-14 | J5-2 | `\p{…}` în expresii regulate (categorii generale, scripturi, extensiile lor, proprietățile binare, proprietățile de șiruri emoji în modul `v`), tabele generate din Unicode 17 (`tools/gen_unicode_props.py`); viteza, partea 1: tablourile păstrează elementele într-un vector dens, accesul `a[i]` fără a face cheia text | gata: 611 / 613 → 613 / 613 teste `property-escapes`; testul de viteză ≈ 5 800 ms
+| 2026-12-14 | J5-3 | ajutoarele `Iterator`: constructorul abstract, `Iterator.from` / `concat` / `zip` / `zipKeyed`, `map` / `filter` / `take` / `drop` / `flatMap` / `chunks` / `windows` (leneșe, mașini de stare), `reduce` / `toArray` / `forEach` / `some` / `every` / `find` / `includes` / `join`, `%IteratorHelperPrototype%`, `%WrapForValidIteratorPrototype%` | gata: `built-ins/Iterator` 674 / 685 (restul cer `Proxy`)
+| 2026-12-14 | J5-4 | `Atomics` pentru un singur agent (`add` … `xor`, `compareExchange`, `load` / `store`, `wait` / `waitAsync` / `notify` fără alți agenți, `pause`, `isLockFree`) | gata: `built-ins/Atomics` 262 / 389 (restul cer agenți `$262.agent`)
+| 2026-12-14 | J5-5 | `DisposableStack` (`adopt`, `defer`, `use`, `move`, `dispose`, `disposed`) | gata: 87 / 93 (restul cer `AsyncDisposableStack`)
 
 ## Un rând pe sesiune
 | Data | Lot | Trecute / total | Procent |
@@ -49,3 +53,4 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 | 2026-12-14 | J2-6 + J2-7 (corecturi J2, anexa B) — sfârșitul sesiunii 2 | 19 570 / 48 974 | 40,0 % |
 | 2026-12-14 | J2-8 (BigInt în operatori, `using`, `SuppressedError`) — sesiunea 3 | 19 675 / 48 974 | 40,2 % |
 | 2026-12-14 | J3-1 … J3-6, J4-1, J4-2 (clase, generatoare, `Promise` + `async`, generatoare `async` + `for await`, colecțiile, restul lui `Array`, `JSON`, `BigInt`) — sesiunea 4 | 33 488 / 48 974 | 68,4 % |
+| 2026-12-14 | J4-3, J3-7 (pragul J4 atins), J5-1 … J5-5 (RegExp + `\p{…}`, tablouri dense, Iterator, Atomics, DisposableStack) — sesiunea 5 | 41 344 / 48 974 | 84,4 % |
