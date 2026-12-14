@@ -217,3 +217,30 @@ Nu apar erori sau avertismente.
 
 **Memoria si reteaua:** memoria are 4,9 GiB folositi si circa 123 GiB liberi. Reteaua e conectata la 100 Mb/s.
 
+2026-12-14 04:04 tura 261
+**Ce ruleaza:** lista automata e la pasul 3 din 3, testul placii video pe date reale (400.000 de pasi, lot 6, punct de control la 20.000). Jurnalul nu arata inca pasii facuti, viteza sau pierderile.
+
+**Placa video:** 49,5 °C, consum 106–116 W din limita de 290 W, ceas nucleu 1785 MHz, memorie 9501 MHz, stare P0 (performanta maxima). Nu e incetinita de caldura.
+
+**Calculator:** pornit de aproximativ 9 ore. Memorie folosita aproximativ 4,9 GiB, libera aproximativ 123 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. De notat doar ca incarcarea placii apare 0, desi testul ruleaza.
+
+2026-12-14 04:15 tura 266
+**Acum ruleaza:** lista automata, ultimul pas (3 din 3): testul placii pe date reale, cu tinta de 400.000 pasi. Calculatorul e pornit de aproximativ 9 ore si 16 minute.
+
+**Placa video:** 51 °C, fara incetinire din cauza caldurii, ceas 1785 MHz (memorie 9501 MHz). Consuma cam 106 W din limita de 290 W.
+
+**Memorie:** aproximativ 4,9 GiB folositi, aproximativ 123 GiB liberi. Reteaua e conectata (100 Mb/s).
+
+**De urmarit:** in jurnal nu apar inca pasi, viteza sau pierderi, deci progresul testului nu se vede. Incarcarea placii a scazut de la 9 la 0 in ultimele citiri, asa ca placa pare sa nu lucreze in acest moment. Nu apar erori sau avertismente.
+
+2026-12-14 04:25 tura 271
+**Ce ruleaza:** lista automata e la ultimul test din 3 (test pe placa video cu date reale: 400.000 de pasi, lot 6, salvare la fiecare 20.000). Jurnalul nu arata inca pasul atins, viteza sau pierderile. Nu e alta lucrare pornita. Calculatorul merge de aproximativ 9 ore si 26 de minute.
+
+**Placa video:** 49 °C, nucleul la 1785 MHz, memoria la 9501 MHz, in starea de performanta maxima (P0), fara incetinire din cauza caldurii. Consuma in medie 106–112 W, din limita de 290 W.
+
+**Memorie si retea:** sunt folositi aproximativ 4,9 GB si sunt liberi aproximativ 123 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza incarcarea 0, desi consuma peste 100 W, iar testul 3/3 nu este terminat.
+
