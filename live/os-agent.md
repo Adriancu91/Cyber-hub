@@ -1,17 +1,13 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-14 17:39 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-14 18:12 (ceasul OS-ului) · tura 16 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-14 17:39, acum)
-**Ruleaza:** lista automata, pasul 2 din 3: testul placii (`test-placa`, lot 6, 20.000 de pasi). Calculatorul e pornit de doar 6 secunde, deci nu exista inca pasi facuti, viteza sau pierderi in jurnal. Lucrari in /usb/lucrari: niciuna.
-
-**Memorie:** libera ~130.700 MiB, folosita ~49 MiB (heap 24.600 din 25.476 KiB). Temperatura nu apare in date.
-
-**Retea:** placa I219-LM merge, legatura la 100 Mb/s, adresa primita prin DHCP.
-
-**Discuri:** NVMe 512 GB, SSD Kingston 240 GB (montat la /disk) si stick-ul la /usb, toate vazute. Cititorul de carduri e gol, dar asta nu e o eroare.
-
-**De urmarit:** la placa de retea, semnalul de initializare (LAN_INIT_DONE) nu a venit. Placa a pornit totusi normal. In plus, pasii pentru acest tip de placa sunt testati doar pe model, nu pe hardware real.
+## Rezumatul lui Claude (2026-12-14 18:12, acum)
+- **Ce ruleaza:** lista automata, pasul 3 din 3: testul placii (varianta de baza, lot 6, 8000 de pasi, cu un punct de control la fiecare 500). Raportul se scrie in /usb/auto/raport-20261214-1738.txt. Nu sunt alte lucrari in coada.
+- **Cifre:** calculatorul e pornit de vreo 32 de minute. Memorie: libera aproximativ 123 GiB, folosita aproximativ 4,5 GiB. Reteaua merge la 100 Mb/s. In jurnal nu apar inca pasi facuti, viteza, pierderi sau temperatura.
+- **Placa video:** repeta acelasi ciclu de scrieri cam la fiecare 8 secunde (la 1930, 1938 si 1947 s). Nota „scriere fara recitire” la sonerie e marcata ca normala, nu ca eroare.
+- **Altele:** programul gh-ia a cerut fisierul cu cheia GitHub (/usb/github.token). Firul 34 s-a incheiat normal (cod 0).
+- **Abateri:** nicio eroare si niciun avertisment. Testul de placa e inca in desfasurare, deci rezultatul lui nu e cunoscut.
 
 ## Abateri noi
 - niciuna
@@ -19,27 +15,27 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 6.32 s
+pornit de 1947.96 s
 $ mem
-memorie: libera 130701 MiB, folosita 49016 KiB (heap 24600 / 25476 KiB)
+memorie: libera 126118 MiB, folosita 4741204 KiB (heap 280291 / 4357232 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 50, primite 43
+  pachete trimise 3729, primite 5237
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1f7f000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01f7f000, RDBAH 00000000, RDH 0000000b, RDT 0000000a, TDH 00000012, TDT 00000012 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01f7f000, RDBAH 00000000, RDH 00000015, RDT 00000014, TDH 00000011, TDT 00000011 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261214-1738.txt); ultimul rand pornit: [2/3] test-placa --baza --lot-513 6 --pasi-513 20000 --punct-513 5000
+in lucru (/usb/auto/raport-20261214-1738.txt); ultimul rand pornit: [3/3] test-placa --baza --lot-513 6 --pasi-513 8000 --punct-513 500
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[   5.140] INFO  drepturi: agent a cerut /usb/github.token
-[   5.700] INFO  drepturi: agent a cerut /usb/claude.cheie
-[   5.750] INFO  pe parcurs: oprire de urgenta: activa (hub live/urgenta.md, la ~2 min) · ore-max: 1 h
-[   6.120] INFO  drepturi: gh-ia a cerut /usb/github.token
-[   6.450] INFO  net: arp primit: raspuns de la x.x.x.x (xx:xx:xx:xx:xx:xx) pentru x.x.x.x
+[1947.070] INFO  gpu: jurnal: bar0 w 0x001700: 0x00000000 <- 0x000020d7 => 0x000020d7
+[1947.070] INFO  gpu: jurnal: bar0 w 0x001700: 0x000020d7 <- 0x00000000 => 0x00000000
+[1947.070] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
+[1947.070] INFO  gpu: jurnal: bar0 w 0x001700: 0x00000000 <- 0x000020dc => 0x000020dc
+[1947.070] INFO  gpu: jurnal: bar0 w 0x001700: 0x000020dc <- 0x00000000 => 0x00000000
 ```
