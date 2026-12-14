@@ -1,1 +1,1 @@
-liber · terminat 2026-12-14 22:49 · următorul pas: CI pe a2cb3b9; probele P6-470 și P6-471 la centru; apoi P6-473 (C-201 p.2 b) sau PLAN-OS 4.6
+ocupat · început 2026-12-15 00:36 · sarcina: reparare CI roșu pe main (a2cb3b9, scenariul kronos-gpu-antrenare-513-buget) · estimat gata: 02:36
