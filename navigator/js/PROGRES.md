@@ -4,10 +4,10 @@ Măsura: `navigator/CLAUDE.md` §5 — test262 `e4a5a93b`, `test/language` + `te
 Comanda: `cargo run --release --example test262 -- <copia test262>` (din `navigator/js/`).
 
 ## Ultima măsurătoare
-2026-12-14 · **41 344 / 48 974 = 84,4 %** · language 22 653 / 23 979 (94,5 %) · built-ins 17 668 / 23 909 (73,9 %) · annexB 1 023 / 1 086 (94,2 %)
-(0 căderi, 0 bugete depășite; măsurătoarea întreagă durează acum ~11 min, din cauza celor 442 de teste `property-escapes`, care construiesc șiruri cu toate caracterele Unicode)
-(ce lipsește, după numărul de teste: `Temporal` ~4 600, modulele ~1 160, `Proxy` ~520 (+ ce depinde de el), `$262` realms / agenți ~300, `AsyncDisposableStack` + `await using` ~200, `ShadowRealm` ~60, `ArrayBuffer` imuabil (propunere) ~60)
-Testul de viteză (`cargo run --release --example viteza`, fixat la J4): **≈ 5 800 ms** (cea mai bună din 3 rulări pe program; mașina din cloud variază ±30 %).
+2026-12-14 · **44 137 / 48 974 = 90,1 %** · language 23 933 / 23 979 (99,8 %) · built-ins 19 121 / 23 909 (80,0 %) · annexB 1 083 / 1 086 (99,7 %) — **pragul J5 (total ≥ 90 %) atins**
+(0 căderi; 2 teste depășesc bugetul de pași (`decodeURI` cu 1 milion de pași de buclă); măsurătoarea întreagă ~10 min pe 2 nuclee)
+(ce lipsește, după numărul de teste: `Temporal` ~4 600 (aproape tot ce a rămas), agenții `$262.agent` (`Atomics.wait` / `notify` cu mai multe fire) ~110, decoratorii (propunere) ~20, ordinea `await` între module ~6, șirurile cu surogate singure în textul sursă ~6)
+Testul de viteză (`cargo run --release --example viteza`, fixat la J4): **≈ 4 900 ms** (mașina din cloud variază ±30 %).
 
 ## Loturile
 | Data | Treaptă | Lot | Stare |
@@ -66,3 +66,4 @@ Testul de viteză (`cargo run --release --example viteza`, fixat la J4): **≈ 5
 | 2026-12-14 | J2-8 (BigInt în operatori, `using`, `SuppressedError`) — sesiunea 3 | 19 675 / 48 974 | 40,2 % |
 | 2026-12-14 | J3-1 … J3-6, J4-1, J4-2 (clase, generatoare, `Promise` + `async`, generatoare `async` + `for await`, colecțiile, restul lui `Array`, `JSON`, `BigInt`) — sesiunea 4 | 33 488 / 48 974 | 68,4 % |
 | 2026-12-14 | J4-3, J3-7 (pragul J4 atins), J5-1 … J5-5 (RegExp + `\p{…}`, tablouri dense, Iterator, Atomics, DisposableStack) — sesiunea 5 | 41 344 / 48 974 | 84,4 % |
+| 2026-12-14 | J5-6 … J5-17 (Proxy, URI, modulele, `await using` + AsyncDisposableStack, Array.fromAsync, obiecte mici, base64, import defer, ArrayBuffer imuabil, legacy RegExp, tărâmuri, ShadowRealm) — sesiunea 6, **pragul J5 atins** | 44 137 / 48 974 | 90,1 % |
