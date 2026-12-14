@@ -270,3 +270,34 @@ Nu apar erori sau avertismente.
 **Calculatorul:** pornit de ~9 h 58 min; memorie libera ~123 GiB, folosita ~4,9 GiB. Reteaua e conectata (100 Mb/s).
 **Abateri:** nicio eroare si niciun avertisment. Testul nu s-a terminat inca.
 
+2026-12-14 05:09 tura 291
+**Acum ruleaza:** pasul 3 din 3 al listei automate, testul pe placa video cu date reale (400.000 de pasi, lot de 6). Calculatorul e pornit de aproximativ 10 ore si 8 minute.
+
+**Progres:** in randurile noi nu apar pasul curent, viteza sau pierderile, deci progresul nu se poate vedea de aici.
+
+**Placa video:** are 49 °C, ruleaza la viteza maxima (nucleu 1785 MHz, memorie 9501 MHz) si consuma circa 106 W din limita de 290 W. Nu a incetinit de la caldura.
+
+**Memoria:** sunt folositi circa 4,9 GiB si liberi circa 123 GiB. Zona interna de lucru e ocupata cam un sfert (1,2 din 4,6 GiB).
+
+**De urmarit:** fara erori sau avertismente. Totusi, incarcarea placii a scazut de la 69 la 0 in ultimele doua citiri (memoria placii, de la 49 la 0), desi testul figureaza inca in lucru. Reteaua e conectata (100 Mb/s).
+
+2026-12-14 05:20 tura 296
+**Acum ruleaza** pasul 3 din 3 al listei automate: testul placii video pe date reale, cu 400.000 de pasi, lot de 6 si salvare la fiecare 20.000 de pasi. Calculatorul e pornit de aproximativ 10 ore si 19 minute.
+
+**Placa video** are 49 °C, nucleul la 1785 MHz, memoria la 9501 MHz si consuma circa 106 W din limita de 290 W. Nu e incetinita si lucreaza in starea de performanta maxima.
+
+**Memoria calculatorului:** sunt folositi circa 4,9 GiB si liberi circa 123 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Jurnalul nu arata insa pasul curent, viteza sau pierderile testului. Incarcarea placii se citeste 0, desi testul e in lucru, asa ca nu se vede din aceste randuri daca testul avanseaza.
+
+2026-12-14 05:30 tura 301
+**Ce ruleaza:** automatizarea e la pasul 3 din 3: testul plăcii video cu date reale, 400.000 de pași, lot 6, punct de control la fiecare 20.000. Calculatorul e pornit de aproximativ 10,5 ore.
+
+**Pași, viteză, pierderi:** jurnalul nu arată încă progresul testului.
+
+**Placa video:** 51 °C, nucleul la 1785 MHz, memoria la 9501 MHz, în starea de performanță maximă (P0). Consumă aproximativ 106 W din limita de 290 W și nu se încetinește din cauza căldurii.
+
+**Memoria calculatorului:** liber aproximativ 123 GiB, folosit aproximativ 4,9 GiB.
+
+**De urmărit:** încărcarea raportată a plăcii e 0% deși testul rulează, iar jurnalul nu arată progresul. Nu apar erori sau avertismente, iar rețeaua e conectată (100 Mb/s).
+
