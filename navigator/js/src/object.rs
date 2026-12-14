@@ -184,6 +184,8 @@ pub enum Kind {
     Set(Vec<Option<Value>>),
     /// Host-defined object: reads / writes of its properties go to the host (N3b, DOM nodes).
     Host(u64),
+    /// Internal: a DisposableResource stack of a `using` scope, as (value, dispose method) pairs.
+    DisposeStack(Vec<(Value, Value)>),
 }
 
 pub struct Object {
@@ -245,6 +247,12 @@ pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::
             }
         }
         Kind::Set(s) => out.extend(s.iter().flatten().cloned()),
+        Kind::DisposeStack(v) => {
+            for (a, b) in v {
+                out.push(a.clone());
+                out.push(b.clone());
+            }
+        }
         _ => {}
     }
 }

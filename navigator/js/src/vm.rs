@@ -178,6 +178,8 @@ pub struct WellKnown {
     pub replace: SymId,
     pub search: SymId,
     pub split: SymId,
+    pub dispose: SymId,
+    pub async_dispose: SymId,
 }
 
 pub struct Vm {
@@ -233,6 +235,8 @@ impl Vm {
             replace: SymId(10),
             search: SymId(11),
             split: SymId(12),
+            dispose: SymId(13),
+            async_dispose: SymId(14),
         };
         let names = [
             "Symbol.iterator",
@@ -248,6 +252,8 @@ impl Vm {
             "Symbol.replace",
             "Symbol.search",
             "Symbol.split",
+            "Symbol.dispose",
+            "Symbol.asyncDispose",
         ];
         let symbols = names.iter().map(|n| SymbolInfo { description: Some(JsStr::from_str(n)) }).collect();
         let mut vm = Vm {
@@ -378,6 +384,49 @@ impl Vm {
             return Err(Value::Empty);
         }
         Ok(())
+    }
+
+    /// DisposeResources (9.4.?): calls the dispose methods in reverse order; errors are chained with
+    /// SuppressedError. `completion` = Some(exception) when the scope is left by a throw.
+    fn dispose_resources(&mut self, st: &Value, mut completion: Option<Value>) -> Res<()> {
+        let list = match st {
+            Value::Obj(o) => match self.obj_mut(*o) {
+                Some(Object { kind: Kind::DisposeStack(list), .. }) => core::mem::take(list),
+                _ => Vec::new(),
+            },
+            _ => Vec::new(),
+        };
+        for (value, method) in list.into_iter().rev() {
+            if let Err(e) = self.call(&method, value, &[]) {
+                if self.fatal.is_some() {
+                    return Err(Value::Empty);
+                }
+                completion = Some(match completion {
+                    Some(old) => {
+                        let err = self.make_error("SuppressedError", "");
+                        if let Value::Obj(eo) = err {
+                            if let Some(obj) = self.obj_mut(eo) {
+                                obj.props.remove(&PropKey::from_str("message"));
+                                obj.props.insert(PropKey::from_str("error"), Prop::data(e, true, false, true));
+                                obj.props.insert(PropKey::from_str("suppressed"), Prop::data(old, true, false, true));
+                            }
+                        }
+                        err
+                    }
+                    None => e,
+                });
+            }
+        }
+        match completion {
+            Some(e) => Err(e),
+            None => Ok(()),
+        }
+    }
+
+    /// `n` steps of native work at once (big-number arithmetic).
+    pub fn charge_n(&mut self, n: u64) -> Res<()> {
+        self.steps = self.steps.saturating_add(n);
+        self.charge()
     }
 
     // ------------------------------------------------------------------ errors
@@ -1397,8 +1446,10 @@ impl Vm {
             (Value::Num(_), Value::Str(s)) => self.strict_equals(a, &Value::Num(string_to_number(s.units()))),
             (Value::Str(s), Value::Num(_)) => self.strict_equals(&Value::Num(string_to_number(s.units())), b),
             (Value::BigInt(x), Value::Str(s)) | (Value::Str(s), Value::BigInt(x)) => {
-                let n = string_to_number(s.units());
-                n.fract() == 0.0 && x.to_f64() == n && n.is_finite()
+                match string_to_bigint(s) {
+                    Some(y) => **x == y,
+                    None => false,
+                }
             }
             (Value::Bool(x), _) => return self.loose_equals(&Value::Num(*x as u8 as f64), b),
             (_, Value::Bool(y)) => return self.loose_equals(a, &Value::Num(*y as u8 as f64)),
@@ -1410,7 +1461,7 @@ impl Vm {
                 let p = self.to_primitive(a, "default")?;
                 return self.loose_equals(&p, b);
             }
-            (Value::BigInt(x), Value::Num(n)) | (Value::Num(n), Value::BigInt(x)) => n.is_finite() && n.fract() == 0.0 && x.to_f64() == *n,
+            (Value::BigInt(x), Value::Num(n)) | (Value::Num(n), Value::BigInt(x)) => !n.is_nan() && x.cmp_f64(*n) == core::cmp::Ordering::Equal,
             _ => self.strict_equals(a, b),
         })
     }
@@ -1459,12 +1510,47 @@ impl Vm {
         use crate::ast::BinOp::*;
         match (&a, &b) {
             (Value::BigInt(x), Value::BigInt(y)) => {
-                return Ok(Value::BigInt(Rc::new(match op {
+                const MAX_BITS: u64 = 1 << 22;
+                let r = match op {
                     Add => x.add(y),
                     Sub => x.sub(y),
-                    Mul => x.mul(y),
+                    Mul => {
+                        if x.bit_len() + y.bit_len() > MAX_BITS {
+                            return self.throw("RangeError", "Maximum BigInt size exceeded");
+                        }
+                        self.charge_n((x.mag.len() * y.mag.len() / 64) as u64)?;
+                        x.mul(y)
+                    }
+                    Div | Mod => {
+                        self.charge_n((x.mag.len() * y.mag.len().max(1) / 2) as u64)?;
+                        let Some((q, r)) = x.div_rem(y) else { return self.throw("RangeError", "Division by zero") };
+                        if op == Div { q } else { r }
+                    }
+                    Exp => {
+                        if y.neg {
+                            return self.throw("RangeError", "Exponent must be non-negative");
+                        }
+                        let limbs = (x.bit_len().saturating_sub(1)).saturating_mul(y.to_u64_sat()).min(MAX_BITS) / 32 + 1;
+                        self.charge_n(limbs.saturating_mul(limbs) / 64)?;
+                        match x.pow(y, MAX_BITS) {
+                            Some(r) => r,
+                            None => return self.throw("RangeError", "Maximum BigInt size exceeded"),
+                        }
+                    }
+                    Shl | Shr => {
+                        let amount = if op == Shl { (**y).clone() } else { y.negate() };
+                        match x.shift_left(&amount, MAX_BITS) {
+                            Some(r) => r,
+                            None => return self.throw("RangeError", "Maximum BigInt size exceeded"),
+                        }
+                    }
+                    UShr => return self.type_error("BigInts have no unsigned right shift, use >> instead"),
+                    BitAnd => x.bitop(y, 0),
+                    BitOr => x.bitop(y, 1),
+                    BitXor => x.bitop(y, 2),
                     _ => return self.fatal(JsError::Unsupported("BigInt operator".into())),
-                })));
+                };
+                return Ok(Value::BigInt(Rc::new(r)));
             }
             (Value::BigInt(_), _) | (_, Value::BigInt(_)) => {
                 if let (Value::BigInt(_), Value::Num(_)) | (Value::Num(_), Value::BigInt(_)) = (&a, &b) {
@@ -1521,19 +1607,25 @@ impl Vm {
         }
         match (&pa, &pb) {
             (Value::BigInt(x), Value::BigInt(y)) => return Ok(Some(x.cmp(y) == core::cmp::Ordering::Less)),
+            (Value::BigInt(x), Value::Str(t)) => {
+                return Ok(string_to_bigint(t).map(|y| x.cmp(&y) == core::cmp::Ordering::Less));
+            }
+            (Value::Str(t), Value::BigInt(y)) => {
+                return Ok(string_to_bigint(t).map(|x| x.cmp(y) == core::cmp::Ordering::Less));
+            }
             (Value::BigInt(x), _) => {
                 let n = self.to_number(&pb)?;
                 if n.is_nan() {
                     return Ok(None);
                 }
-                return Ok(Some(x.to_f64() < n));
+                return Ok(Some(x.cmp_f64(n) == core::cmp::Ordering::Less));
             }
             (_, Value::BigInt(y)) => {
                 let n = self.to_number(&pa)?;
                 if n.is_nan() {
                     return Ok(None);
                 }
-                return Ok(Some(n < y.to_f64()));
+                return Ok(Some(y.cmp_f64(n) == core::cmp::Ordering::Greater));
             }
             _ => {}
         }
@@ -2732,6 +2824,37 @@ impl Vm {
                     self.iter_close(&iter)?;
                 }
             }
+            Op::DisposeNew { slot } => {
+                let o = self.alloc(Object::new(None, Kind::DisposeStack(Vec::new())));
+                self.set_hidden(slot, Value::Obj(o));
+            }
+            Op::DisposeAdd { slot } => {
+                let v = self.frames.last().and_then(|f| f.stack.last().cloned()).unwrap_or(Value::Undefined);
+                if !v.is_nullish() {
+                    let Value::Obj(o) = v else { return self.type_error("using declarations need an object with a [Symbol.dispose] method") };
+                    let m = self.get(o, &PropKey::Sym(self.wk.dispose))?;
+                    if m.is_nullish() {
+                        return self.type_error("using declarations need an object with a [Symbol.dispose] method");
+                    }
+                    if !self.is_callable(&m) {
+                        return self.type_error("[Symbol.dispose] is not a function");
+                    }
+                    if let Value::Obj(st) = self.hidden(slot) {
+                        if let Some(Object { kind: Kind::DisposeStack(list), .. }) = self.obj_mut(st) {
+                            list.push((v, m));
+                        }
+                    }
+                }
+            }
+            Op::Dispose { slot } => {
+                let st = self.hidden(slot);
+                self.dispose_resources(&st, None)?;
+            }
+            Op::DisposeThrow { slot } => {
+                let exc = self.pop();
+                let st = self.hidden(slot);
+                self.dispose_resources(&st, Some(exc))?;
+            }
             Op::IterCloseThrow { it } => {
                 let exc = self.pop();
                 if !self.hidden(it + 2).truthy() {
@@ -3646,4 +3769,14 @@ fn host_function_call(vm: &mut Vm, this: Value, args: &[Value], _nt: Option<ObjI
         Ok(v) => Ok(vm.from_host_value(v)),
         Err(msg) => vm.type_error(&msg),
     }
+}
+
+/// StringToBigInt (7.1.14) on a JavaScript string.
+pub fn string_to_bigint(s: &JsStr) -> Option<crate::bigint::BigInt> {
+    let units = s.units();
+    if units.iter().any(|&u| u > 0x7f && !matches!(u, 0xa0 | 0xfeff | 0x1680 | 0x2000..=0x200a | 0x2028 | 0x2029 | 0x202f | 0x205f | 0x3000)) {
+        return None;
+    }
+    let text: String = units.iter().map(|&u| char::from_u32(u as u32).unwrap_or('\u{0}')).collect();
+    crate::bigint::BigInt::from_js_string(&text)
 }

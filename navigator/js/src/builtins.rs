@@ -169,6 +169,18 @@ pub fn setup(vm: &mut Vm) {
         vm.intr.errors.push((name.into(), c, p));
     }
 
+    // SuppressedError (explicit resource management, 20.5.8)
+    {
+        let p = vm.new_object(Some(error_proto));
+        let c = ctor(vm, "SuppressedError", 3, suppressed_error_construct, p);
+        if let Some(o) = vm.obj_mut(c) {
+            o.proto = Some(error_ctor);
+        }
+        value_prop(vm, p, "name", Value::str("SuppressedError"), true, false, true);
+        value_prop(vm, p, "message", Value::str(""), true, false, true);
+        vm.intr.errors.push(("SuppressedError".into(), c, p));
+    }
+
     // Symbol
     let symbol_proto = vm.new_object(Some(object_proto));
     vm.intr.symbol_proto = Some(symbol_proto);
@@ -187,6 +199,8 @@ pub fn setup(vm: &mut Vm) {
         ("replace", vm.wk.replace),
         ("search", vm.wk.search),
         ("split", vm.wk.split),
+        ("dispose", vm.wk.dispose),
+        ("asyncDispose", vm.wk.async_dispose),
     ];
     for (n, s) in wk {
         value_prop(vm, symbol_ctor, n, Value::Sym(s), false, false, false);
@@ -319,6 +333,16 @@ pub fn setup(vm: &mut Vm) {
     ctor(vm, "Boolean", 1, boolean_construct, boolean_proto);
     method(vm, boolean_proto, "toString", 0, boolean_to_string);
     method(vm, boolean_proto, "valueOf", 0, boolean_value_of);
+
+    // BigInt.prototype (the prototype of BigInt values; the BigInt constructor itself comes with J4)
+    let bigint_proto = vm.new_object(Some(object_proto));
+    vm.intr.bigint_proto = Some(bigint_proto);
+    method(vm, bigint_proto, "toString", 0, bigint_to_string);
+    method(vm, bigint_proto, "toLocaleString", 0, bigint_to_locale_string);
+    method(vm, bigint_proto, "valueOf", 0, bigint_value_of);
+    if let Some(o) = vm.obj_mut(bigint_proto) {
+        o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("BigInt"), false, false, true));
+    }
 
     // Math
     let math = vm.new_object(Some(object_proto));
@@ -1079,6 +1103,23 @@ fn error_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) ->
     let proto = vm.proto_from_ctor(nt, default)?;
     let o = vm.alloc(Object::new(proto, Kind::Error));
     init_error(vm, o, args)?;
+    Ok(Value::Obj(o))
+}
+
+fn suppressed_error_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) -> Res<Value> {
+    let default = vm.intr.errors.iter().find(|(n, _, _)| n == "SuppressedError").map(|(_, _, p)| *p);
+    let proto = match nt.or(vm.current_native) {
+        Some(n) => vm.proto_from_ctor(n, default)?,
+        None => default,
+    };
+    let o = vm.alloc(Object::new(proto, Kind::Error));
+    let msg = arg(args, 2);
+    if !msg.is_undefined() {
+        let s = vm.to_string(&msg)?;
+        value_prop(vm, o, "message", Value::Str(s), true, false, true);
+    }
+    value_prop(vm, o, "error", arg(args, 0), true, false, true);
+    value_prop(vm, o, "suppressed", arg(args, 1), true, false, true);
     Ok(Value::Obj(o))
 }
 
@@ -2129,6 +2170,36 @@ fn this_number(vm: &mut Vm, t: &Value) -> Res<f64> {
         },
         _ => vm.type_error("not a Number"),
     }
+}
+
+fn this_bigint(vm: &mut Vm, t: &Value) -> Res<alloc::rc::Rc<crate::bigint::BigInt>> {
+    match t {
+        Value::BigInt(b) => Ok(b.clone()),
+        Value::Obj(o) => match &vm.obj(*o).kind {
+            Kind::BigInt(Value::BigInt(b)) => Ok(b.clone()),
+            _ => vm.type_error("not a BigInt"),
+        },
+        _ => vm.type_error("not a BigInt"),
+    }
+}
+
+fn bigint_value_of(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    Ok(Value::BigInt(this_bigint(vm, &t)?))
+}
+
+fn bigint_to_string(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let x = this_bigint(vm, &t)?;
+    let r = if arg(args, 0).is_undefined() { 10.0 } else { vm.to_integer_or_infinity(&arg(args, 0))? };
+    if !(2.0..=36.0).contains(&r) {
+        return vm.throw("RangeError", "toString() radix must be between 2 and 36");
+    }
+    vm.charge_n((x.mag.len() * x.mag.len() / 64) as u64)?;
+    Ok(Value::str(&x.to_string_radix(r as u32)))
+}
+
+fn bigint_to_locale_string(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let x = this_bigint(vm, &t)?;
+    Ok(Value::str(&x.to_string_radix(10)))
 }
 
 fn number_value_of(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {

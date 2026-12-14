@@ -170,6 +170,14 @@ pub enum Op {
     IterClose { it: u32 },
     /// Closes the iterator and rethrows the exception on the stack.
     IterCloseThrow { it: u32 },
+    /// `using`: a new, empty DisposableResource stack in hidden slot `slot`.
+    DisposeNew { slot: u32 },
+    /// `using x = v`: AddDisposableResource(stack, v) for the value on top of the stack (kept).
+    DisposeAdd { slot: u32 },
+    /// Leaving a `using` scope normally (or by break / continue / return): DisposeResources.
+    Dispose { slot: u32 },
+    /// Leaving a `using` scope by an exception (on the stack): DisposeResources, then rethrow.
+    DisposeThrow { slot: u32 },
     /// obj -> enumerator
     ForInStart,
     /// enumerator in hidden slot -> key | jump when done
@@ -316,6 +324,8 @@ enum Ctrl {
     Block { labels: Vec<String>, breaks: Vec<usize> },
     Switch { labels: Vec<String>, breaks: Vec<usize> },
     Finally { body: Rc<Vec<Stmt>>, depth: usize },
+    /// A scope with `using` declarations: its DisposableResource stack is in hidden slot `slot`.
+    Dispose { slot: u32, depth: usize },
     Handler,
     Env,
 }
@@ -328,6 +338,8 @@ struct FnState {
     funcs: Vec<Rc<FuncTemplate>>,
     templates: Vec<Rc<TemplateLit>>,
     ctrl: Vec<Ctrl>,
+    /// The `using` scope just opened by a for-of head (taken by `for_of`).
+    for_dispose: Option<(u32, usize)>,
     strict: bool,
     is_arrow: bool,
     /// Script top level: var / function / let at the top are globals.
@@ -378,6 +390,7 @@ impl FnState {
             funcs: Vec::new(),
             templates: Vec::new(),
             ctrl: Vec::new(),
+            for_dispose: None,
             strict,
             is_arrow,
             global,
@@ -1475,8 +1488,16 @@ impl Compiler {
         }
         let saved = func.body.len();
         let _ = saved;
-        for s in &func.body {
-            self.stmt(s, None)?;
+        if has_using(&func.body) {
+            let d = self.begin_dispose_scope();
+            for s in &func.body {
+                self.stmt(s, None)?;
+            }
+            self.end_dispose_scope(d);
+        } else {
+            for s in &func.body {
+                self.stmt(s, None)?;
+            }
         }
         self.emit(Op::Undef);
         self.emit(Op::Return);
@@ -1524,6 +1545,11 @@ impl Compiler {
                             }
                             _ => {
                                 self.expr_named(init, pattern_name(&d.target))?;
+                                if *kind == VarKind::Using {
+                                    if let Some(code) = self.dispose_code() {
+                                        self.emit(Op::DisposeAdd { slot: code });
+                                    }
+                                }
                                 self.bind_pattern(&d.target, *kind != VarKind::Var)?;
                             }
                         },
@@ -1701,6 +1727,7 @@ impl Compiler {
                 }
             }
         }
+        let using = if has_using(body) { Some(self.begin_dispose_scope()) } else { None };
         let r: CR<()> = (|| {
             for s in body {
                 self.stmt(s, result)?;
@@ -1715,6 +1742,13 @@ impl Compiler {
             }
             Ok(())
         })();
+        if let Some(d) = using {
+            if r.is_ok() {
+                self.end_dispose_scope(d);
+            } else {
+                self.f().ctrl.pop();
+            }
+        }
         if needs_env {
             self.f().ctrl.pop();
             self.pop_scope();
@@ -1803,6 +1837,40 @@ impl Compiler {
         slot | (self.hops_to_fn_scope() << 24)
     }
 
+    /// Opens a `using` scope (DisposeNew + handler); returns (slot, handler op) for `end_dispose_scope`.
+    fn begin_dispose_scope(&mut self) -> (u32, usize) {
+        let ds = self.hidden();
+        let code = self.hid_code(ds);
+        self.emit(Op::DisposeNew { slot: code });
+        let h = self.emit(Op::PushHandler(0));
+        let depth = self.f().scopes.len();
+        self.f().ctrl.push(Ctrl::Dispose { slot: ds, depth });
+        (ds, h)
+    }
+
+    /// Closes a `using` scope: DisposeResources on the normal path and on the exception path.
+    fn end_dispose_scope(&mut self, (ds, h): (u32, usize)) {
+        self.f().ctrl.pop();
+        self.emit(Op::PopHandler);
+        let code = self.hid_code(ds);
+        self.emit(Op::Dispose { slot: code });
+        let j = self.emit(Op::Jump(0));
+        let c = self.here();
+        self.patch(h, c);
+        self.emit(Op::DisposeThrow { slot: code });
+        let e = self.here();
+        self.patch(j, e);
+    }
+
+    /// The hidden slot of the innermost `using` scope, encoded for the current scope.
+    fn dispose_code(&mut self) -> Option<u32> {
+        let slot = self.f().ctrl.iter().rev().find_map(|c| match c {
+            Ctrl::Dispose { slot, .. } => Some(*slot),
+            _ => None,
+        })?;
+        Some(self.hid_code(slot))
+    }
+
     /// IsInTailPosition for a `return` here: strict function code, not a generator / async body, and nothing
     /// (finally, catch, iterator, disposal) to run after the call.
     fn tail_ok(&mut self) -> bool {
@@ -1865,7 +1933,7 @@ impl Compiler {
     }
 
     fn has_cleanup(&mut self) -> bool {
-        self.f().ctrl.iter().any(|c| matches!(c, Ctrl::Finally { .. } | Ctrl::Handler | Ctrl::Loop { iter: Some(_), .. }))
+        self.f().ctrl.iter().any(|c| matches!(c, Ctrl::Finally { .. } | Ctrl::Dispose { .. } | Ctrl::Handler | Ctrl::Loop { iter: Some(_), .. }))
     }
 
     /// Before `return`: runs finally blocks and closes iterators of every enclosing statement.
@@ -1911,6 +1979,11 @@ impl Compiler {
             }
             Ctrl::Handler => {
                 self.emit(Op::PopHandler);
+            }
+            Ctrl::Dispose { slot, depth } => {
+                let hops = self.hops_at(*depth);
+                self.emit(Op::PopHandler);
+                self.emit(Op::Dispose { slot: *slot | (hops << 24) });
             }
             Ctrl::Loop { iter: Some(it), depth, .. } => {
                 let hops = self.hops_at(*depth);
@@ -1972,6 +2045,7 @@ impl Compiler {
     fn for_stmt(&mut self, init: &Option<ForInit>, test: &Option<Expr>, update: &Option<Expr>, body: &Stmt, result: Option<u32>) -> CR<()> {
         let labels = core::mem::take(&mut self.f().pending_labels);
         let mut lexical = false;
+        let mut using = None;
         if let Some(ForInit::Var(k, decls)) = init {
             if *k != VarKind::Var {
                 lexical = true;
@@ -1983,12 +2057,15 @@ impl Compiler {
                 for d in decls {
                     crate::parser::bound_names(&d.target, &mut names);
                 }
-                let kind = if *k == VarKind::Const { BKind::Const } else { BKind::Let };
+                let kind = if *k == VarKind::Let { BKind::Let } else { BKind::Const };
                 for n in &names {
                     let slot = self.bind(n, kind);
                     self.emit(Op::Empty);
                     self.emit(Op::InitLocal { hops: 0, slot });
                 }
+            }
+            if *k == VarKind::Using {
+                using = Some(self.begin_dispose_scope());
             }
             self.stmt(&Stmt::Var(*k, decls.clone()), None)?;
         } else if let Some(ForInit::Expr(e)) = init {
@@ -2025,6 +2102,9 @@ impl Compiler {
         for b in breaks {
             self.patch(b, end);
         }
+        if let Some(d) = using {
+            self.end_dispose_scope(d);
+        }
         if lexical {
             self.f().ctrl.pop();
             self.pop_scope();
@@ -2054,6 +2134,12 @@ impl Compiler {
                     let slot = self.bind(n, kind);
                     self.emit(Op::Empty);
                     self.emit(Op::InitLocal { hops: 0, slot });
+                }
+                if *k == VarKind::Using {
+                    let d = self.begin_dispose_scope();
+                    let code = self.hid_code(d.0);
+                    self.emit(Op::DisposeAdd { slot: code });
+                    self.f().for_dispose = Some(d);
                 }
                 self.bind_pattern(p, true)?;
                 Ok(true)
@@ -2138,7 +2224,11 @@ impl Compiler {
         let depth = self.f().scopes.len();
         self.f().ctrl.push(Ctrl::Loop { labels, breaks: Vec::new(), continues: Vec::new(), iter: Some(it), depth });
         let scoped = self.for_head_assign(head)?;
+        let using = self.f().for_dispose.take();
         let r = self.stmt(body, result);
+        if let (Some(d), true) = (using, r.is_ok()) {
+            self.end_dispose_scope(d);
+        }
         if scoped {
             self.f().ctrl.pop();
             self.pop_scope();
@@ -3537,3 +3627,8 @@ pub fn prop_key_name(k: &PropKey) -> JsStr {
 
 #[allow(dead_code)]
 fn _unused(_: Box<u8>, _: vec::Vec<u8>) {}
+
+/// Whether a statement list declares `using` bindings directly (a scope with a DisposableResource stack).
+fn has_using(body: &[Stmt]) -> bool {
+    body.iter().any(|s| matches!(s, Stmt::Var(VarKind::Using, _)))
+}

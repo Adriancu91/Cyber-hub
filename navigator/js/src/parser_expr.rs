@@ -116,6 +116,14 @@ impl Parser {
             }
             return Ok(lhs);
         };
+        // `(x) = function () {}`: a parenthesized target is not an IdentifierRef, so no NamedEvaluation (13.15.2).
+        let paren_ident = matches!(&lhs, Expr::Paren(_)) && {
+            let mut inner = &lhs;
+            while let Expr::Paren(i) = inner {
+                inner = i;
+            }
+            matches!(inner, Expr::Ident(_))
+        };
         let target = if op.is_none() && matches!(lhs, Expr::Object(_) | Expr::Array(_)) {
             let p = self.to_pattern(lhs, false, start)?;
             self.cover_init.truncate(cover_before);
@@ -129,6 +137,7 @@ impl Parser {
         };
         self.advance()?;
         let value = self.assign(no_in)?;
+        let value = if paren_ident { Expr::Seq(alloc::vec![value]) } else { value };
         Ok(Expr::Assign { op, target: Box::new(target), value: Box::new(value) })
     }
 

@@ -990,13 +990,13 @@ impl Parser {
             match &next.tok {
                 Tok::Ident { name, .. } if !next.nl_before && name != "in" && name != "of" => Some(VarKind::Using),
                 Tok::Ident { name, .. } if !next.nl_before && name == "of" => {
-                    // `for (using of of x)` declares `of`; `for (using of x)` uses `using` as an identifier.
+                    // `for (using of ...)` is never a for-of declaration ([lookahead != using of]): `using` is an
+                    // identifier there; only `for (using of = ...; ...)` declares `of`.
                     let save = self.lex.pos;
                     let _ = self.lex.next();
                     let third = self.lex.next();
                     self.lex.pos = save;
                     match third {
-                        Ok(t) if matches!(&t.tok, Tok::Ident { name, .. } if name == "of") => Some(VarKind::Using),
                         Ok(t) if matches!(t.tok, Tok::P("=") | Tok::P(";")) => Some(VarKind::Using),
                         _ => None,
                     }
