@@ -683,6 +683,7 @@ pub fn setup(vm: &mut Vm) {
     setup_binary_data(vm);
     crate::date::setup(vm);
     crate::regexp_builtins::setup(vm);
+    crate::iterhelpers::setup(vm);
 }
 
 fn getter_setter_proto(vm: &mut Vm, object_proto: ObjId) {

@@ -195,6 +195,9 @@ pub enum Kind {
     Promise(Box<crate::vm::PromiseState>),
     Date(f64),
     RegExp(Box<crate::regexp_builtins::ReData>),
+    /// Iterator helpers (27.1.2.1) and Iterator.from's wrappers (27.1.3.2.1.1).
+    IterHelper(Box<crate::iterhelpers::Helper>),
+    IterWrap { it: Value, next: Value },
     /// %RegExpStringIteratorPrototype% instances (22.2.9).
     RegExpStringIter { r: ObjId, s: JsStr, global: bool, full: bool, done: bool },
     Map(Vec<Option<(Value, Value)>>),
@@ -296,6 +299,11 @@ pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::
         Kind::TypedArray(v) | Kind::DataView(v) => out.push(Value::Obj(v.buf)),
         Kind::Array(e) => out.extend(e.iter().filter(|v| !matches!(v, Value::Empty)).cloned()),
         Kind::RegExpStringIter { r, .. } => out.push(Value::Obj(*r)),
+        Kind::IterHelper(h) => h.trace(out),
+        Kind::IterWrap { it, next } => {
+            out.push(it.clone());
+            out.push(next.clone());
+        }
         Kind::DisposeStack(v) => {
             for (a, b) in v {
                 out.push(a.clone());

@@ -14,6 +14,7 @@ mod bigint;
 mod builtins;
 mod collections;
 mod date;
+mod iterhelpers;
 pub mod compiler;
 mod json;
 mod json_check;
