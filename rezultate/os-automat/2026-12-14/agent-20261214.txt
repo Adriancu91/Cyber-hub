@@ -129,3 +129,30 @@ Nu apar erori sau avertismente.
 
 **Abateri:** nu apar erori, avertismente sau incetiniri din cauza caldurii. Testul nu este terminat inca.
 
+2026-12-14 02:26 tura 216
+**Ce ruleaza:** lista automata e la ultimul test (3 din 3), un test pe placa video cu date reale: 400.000 de pasi in total, loturi de 6, salvare la fiecare 20.000 de pasi. Jurnalul nu arata inca pasul la care a ajuns, viteza sau pierderile. Nu e alta lucrare in asteptare.
+
+**Placa video:** 51 °C, fara incetinire din cauza caldurii. Merge la putere maxima (P0), cu nucleul la 1785 MHz si memoria la 9501 MHz. Consuma in medie 116 W, din limita de 290 W.
+
+**Calculatorul:** pornit de aproximativ 7 ore si 31 de minute. Memorie folosita: aproximativ 4,9 GB, libera: aproximativ 123 GB. Reteaua e conectata (100 Mb/s).
+
+**Abateri:** nu apar erori sau avertismente. Un singur lucru de observat: incarcarea placii apare 0 (atat nucleul, cat si memoria), desi testul ruleaza si placa trage 116 W.
+
+2026-12-14 02:37 tura 221
+**Ruleaza acum:** lista automata, ultimul test (3 din 3), un test pe placa video cu date reale: 400.000 de pasi, salvare la fiecare 20.000, lot 6. Calculatorul e pornit de aproximativ 7 ore si 42 de minute.
+
+**Placa video:** 52 °C, ceasul nucleului 1785 MHz, ceasul memoriei 9501 MHz. Consuma in jur de 116 W din limita de 290 W. Nu e incetinita de caldura.
+
+**Memoria:** aproximativ 4,9 GiB folositi, 123 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Jurnalul nu arata inca numarul de pasi facuti, viteza sau pierderile, iar incarcarea placii apare 0 in citirile brute. Testul 3/3 nu s-a terminat.
+
+2026-12-14 02:48 tura 226
+**Acum ruleaza:** lista automata, pasul 3 din 3: testul placii video cu date reale (400.000 de pasi, salvare la fiecare 20.000). Calculatorul e pornit de aproximativ 7 ore si 52 de minute.
+
+**Placa video:** 51,8 °C, consum cam 115 W din limita de 290 W, fara incetinire din cauza caldurii. Ritmul de lucru e la maxim (nucleu 1785 MHz, memorie 9501 MHz).
+
+**Memoria:** folosit aproximativ 4,9 GB, liber aproximativ 123 GB. Reteaua merge la 100 Mb/s.
+
+**De urmarit:** in jurnal nu apar inca pasi, viteza sau pierderi pentru acest test. Incarcarea placii a scazut de la aproximativ 63 la 0 in ultimele citiri. Nu exista erori sau avertismente. Testul inca ruleaza.
+
