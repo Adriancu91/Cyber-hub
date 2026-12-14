@@ -4,6 +4,11 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-15 00:55 · `695d0d4` · picat:  kronos-gpu-antrenare-513-buget  
+- `kronos-gpu-antrenare-513-buget`:
+  - - lipseste textul: 'ceasul retetei fara punctele de control (P6-435 h): punctele acestei porniri 1,'
+  - | [ 355.710] INFO  proces: firul 22 a iesit cu codul 0
+
 ## 2026-12-14 20:43 · `966f792` · picat:  raport  
 - `raport`:
   - - lipseste textul: 'raport: /disk/raport/'
