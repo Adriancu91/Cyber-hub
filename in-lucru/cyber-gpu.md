@@ -1,1 +1,1 @@
-ocupat · început 2026-12-14 09:08 · sarcina: verdictul nopții 13→14 (D1–D3, 3.8) din nota centrului 07:40 + scurgerea din bucla #513 (analiza, partea Cyber-GPU) · estimat gata: 11:30
+liber · terminat 2026-12-14 10:15 (sesiunea 459, începută 09:08) · următorul pas: verdictul R-S1…R-S3 + 3.8 pe noaptea cu reparația (`31c1349` în OS); proba 1.4 cu `c198_lot::judge`; proba A/B 2.4 cu `c198_ecran::judge`
