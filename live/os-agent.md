@@ -1,15 +1,17 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-14 07:08 (ceasul OS-ului) · tura 346 · fara abateri noi
+**Actualizat:** 2026-12-14 17:39 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-14 07:08, acum)
-**Ruleaza:** lista automata, ultimul test din 3 (3/3): test pe placa video cu date reale, 400.000 de pasi, salvare la fiecare 20.000. Calculatorul e pornit de aproximativ 12 ore.
+## Rezumatul lui Claude (2026-12-14 17:39, acum)
+**Ruleaza:** lista automata, pasul 2 din 3: testul placii (`test-placa`, lot 6, 20.000 de pasi). Calculatorul e pornit de doar 6 secunde, deci nu exista inca pasi facuti, viteza sau pierderi in jurnal. Lucrari in /usb/lucrari: niciuna.
 
-**Cifre:** jurnalul nou nu arata inca pasi, viteza sau pierderi. Placa video are 47 °C, 1785 MHz pe nucleu si 9501 MHz pe memorie. Consuma aproximativ 106 W din limita de 290 W si nu incetineste din cauza caldurii.
+**Memorie:** libera ~130.700 MiB, folosita ~49 MiB (heap 24.600 din 25.476 KiB). Temperatura nu apare in date.
 
-**Memoria:** sunt libere aproximativ 123 GB si folositi aproximativ 4,9 GB.
+**Retea:** placa I219-LM merge, legatura la 100 Mb/s, adresa primita prin DHCP.
 
-**De urmarit:** incarcarea placii a scazut de la 77 la 0 in ultimele citiri. Nu apar erori sau avertismente. Reteaua functioneaza la 100 Mb/s.
+**Discuri:** NVMe 512 GB, SSD Kingston 240 GB (montat la /disk) si stick-ul la /usb, toate vazute. Cititorul de carduri e gol, dar asta nu e o eroare.
+
+**De urmarit:** la placa de retea, semnalul de initializare (LAN_INIT_DONE) nu a venit. Placa a pornit totusi normal. In plus, pasii pentru acest tip de placa sunt testati doar pe model, nu pe hardware real.
 
 ## Abateri noi
 - niciuna
@@ -17,27 +19,27 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 43418.84 s
+pornit de 6.32 s
 $ mem
-memorie: libera 125708 MiB, folosita 5161692 KiB (heap 1291592 / 4776908 KiB)
+memorie: libera 130701 MiB, folosita 49016 KiB (heap 24600 / 25476 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 28204, primite 71981
-  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1e7e000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01e7e000, RDBAH 00000000, RDH 0000000d, RDT 0000000c, TDH 0000000c, TDT 0000000c (pasii de pornire: log e1000)
+  pachete trimise 50, primite 43
+  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1f7f000
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01f7f000, RDBAH 00000000, RDH 0000000b, RDT 0000000a, TDH 00000012, TDT 00000012 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261213-1838.txt); ultimul rand pornit: [3/3] test-placa --baza --date-reale --viteza-513 --lot-513 6 --pasi-513 400000 --punct-513 20000
+in lucru (/usb/auto/raport-20261214-1738.txt); ultimul rand pornit: [2/3] test-placa --baza --lot-513 6 --pasi-513 20000 --punct-513 5000
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[43418.740] INFO  gpu: jurnal: valoare kd motivele incetinirii (masca; 0x20/0x40 = termic) = 0x00000000
-[43418.740] INFO  gpu: jurnal: valoare kd puterea medie a placii (mW) = 0x00019d04
-[43418.740] INFO  gpu: jurnal: valoare kd limita de putere impusa (mW) = 0x00046cd0
-[43418.740] INFO  gpu: jurnal: valoare kd sectiuni citite (biti: 0 ceasuri, 1 motive, 2 incarcare, 3 stare, 4 temperatura, 5 putere medie, 6 limita) = 0x0000007f
-[43418.740] INFO  gpu: jurnal: valoare kd sectiuni ocupate dupa 10 incercari (aceiasi biti) = 0x00000000
+[   5.140] INFO  drepturi: agent a cerut /usb/github.token
+[   5.700] INFO  drepturi: agent a cerut /usb/claude.cheie
+[   5.750] INFO  pe parcurs: oprire de urgenta: activa (hub live/urgenta.md, la ~2 min) · ore-max: 1 h
+[   6.120] INFO  drepturi: gh-ia a cerut /usb/github.token
+[   6.450] INFO  net: arp primit: raspuns de la x.x.x.x (xx:xx:xx:xx:xx:xx) pentru x.x.x.x
 ```
