@@ -1688,3 +1688,211 @@ pub fn math_f16round(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) 
     let n = vm.to_number(&arg(args, 0))?;
     Ok(Value::Num(f16_to_f64(f64_to_f16(n))))
 }
+
+// ---------------------------------------------------------------------- Atomics (25.4), one agent
+
+/// ValidateIntegerTypedArray: the view (waitable = only Int32Array / BigInt64Array).
+fn atomic_view(vm: &mut Vm, t: &Value, waitable: bool) -> Res<View> {
+    let (_, v, _) = validate(vm, t)?;
+    let ok = if waitable { matches!(v.ty, Ty::I32 | Ty::BI64) } else { !matches!(v.ty, Ty::U8C | Ty::F16 | Ty::F32 | Ty::F64) };
+    if !ok {
+        return vm.type_error("Atomics: invalid typed array type");
+    }
+    Ok(v)
+}
+
+/// ValidateAtomicAccess: the byte index of element `idx`.
+fn atomic_index(vm: &mut Vm, v: &View, idx: &Value) -> Res<usize> {
+    let len = ta_length(vm, v).unwrap_or(0);
+    let i = to_index(vm, idx)?;
+    if i >= len as f64 {
+        return vm.throw("RangeError", "Atomics: index out of range");
+    }
+    Ok(i as usize * v.ty.size() + v.offset)
+}
+
+/// RevalidateAtomicAccess after the value conversions.
+fn atomic_revalidate(vm: &mut Vm, v: &View, byte: usize) -> Res<()> {
+    let Some(len) = ta_length(vm, v) else { return vm.type_error("Atomics: typed array is detached or out of bounds") };
+    if byte >= v.offset + len * v.ty.size() {
+        return vm.throw("RangeError", "Atomics: index out of range");
+    }
+    Ok(())
+}
+
+fn atomic_value(vm: &mut Vm, ty: Ty, x: &Value) -> Res<Value> {
+    if ty.is_big() {
+        Ok(Value::BigInt(Rc::new(crate::builtins::to_bigint(vm, x)?)))
+    } else {
+        let n = vm.to_integer_or_infinity(x)?;
+        Ok(Value::Num(if n == 0.0 { 0.0 } else { n }))
+    }
+}
+
+fn raw_u64(vm: &Vm, b: ObjId, byte: usize, n: usize) -> u64 {
+    let mut out = [0u8; 8];
+    if let Some(x) = buf_ref(vm, b) {
+        if let Some(s) = x.data.get(byte..byte + n) {
+            out[..n].copy_from_slice(s);
+        }
+    }
+    u64::from_le_bytes(out)
+}
+
+fn write_u64(vm: &mut Vm, b: ObjId, byte: usize, n: usize, val: u64) {
+    if let Some(x) = buf_mut(vm, b) {
+        if let Some(d) = x.data.get_mut(byte..byte + n) {
+            d.copy_from_slice(&val.to_le_bytes()[..n]);
+        }
+    }
+}
+
+/// AtomicReadModifyWrite: 0 add, 1 and, 2 exchange, 3 or, 4 sub, 5 xor.
+fn atomic_rmw(vm: &mut Vm, args: &[Value], op: u8) -> Res<Value> {
+    let v = atomic_view(vm, &arg(args, 0), false)?;
+    let byte = atomic_index(vm, &v, &arg(args, 1))?;
+    let val = atomic_value(vm, v.ty, &arg(args, 2))?;
+    atomic_revalidate(vm, &v, byte)?;
+    let n = v.ty.size();
+    let old_val = read_raw(vm, v.buf, byte, v.ty, true);
+    let old = raw_u64(vm, v.buf, byte, n);
+    let arg_raw = u64::from_le_bytes(encode(v.ty, &val));
+    let new = match op {
+        0 => old.wrapping_add(arg_raw),
+        1 => old & arg_raw,
+        2 => arg_raw,
+        3 => old | arg_raw,
+        4 => old.wrapping_sub(arg_raw),
+        _ => old ^ arg_raw,
+    };
+    write_u64(vm, v.buf, byte, n, new);
+    Ok(old_val)
+}
+
+macro_rules! rmw {
+    ($name:ident, $op:expr) => {
+        pub fn $name(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+            atomic_rmw(vm, args, $op)
+        }
+    };
+}
+
+rmw!(atomics_add, 0);
+rmw!(atomics_and, 1);
+rmw!(atomics_exchange, 2);
+rmw!(atomics_or, 3);
+rmw!(atomics_sub, 4);
+rmw!(atomics_xor, 5);
+
+pub fn atomics_load(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let v = atomic_view(vm, &arg(args, 0), false)?;
+    let byte = atomic_index(vm, &v, &arg(args, 1))?;
+    atomic_revalidate(vm, &v, byte)?;
+    Ok(read_raw(vm, v.buf, byte, v.ty, true))
+}
+
+pub fn atomics_store(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let v = atomic_view(vm, &arg(args, 0), false)?;
+    let byte = atomic_index(vm, &v, &arg(args, 1))?;
+    let val = atomic_value(vm, v.ty, &arg(args, 2))?;
+    atomic_revalidate(vm, &v, byte)?;
+    write_raw(vm, v.buf, byte, v.ty, &val, true);
+    Ok(val)
+}
+
+pub fn atomics_compare_exchange(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let v = atomic_view(vm, &arg(args, 0), false)?;
+    let byte = atomic_index(vm, &v, &arg(args, 1))?;
+    let expected = atomic_value(vm, v.ty, &arg(args, 2))?;
+    let replacement = atomic_value(vm, v.ty, &arg(args, 3))?;
+    atomic_revalidate(vm, &v, byte)?;
+    let n = v.ty.size();
+    let old_val = read_raw(vm, v.buf, byte, v.ty, true);
+    let old = raw_u64(vm, v.buf, byte, n);
+    let mask = if n == 8 { u64::MAX } else { (1u64 << (8 * n)) - 1 };
+    let exp = u64::from_le_bytes(encode(v.ty, &expected)) & mask;
+    if old == exp {
+        let rep = u64::from_le_bytes(encode(v.ty, &replacement));
+        write_u64(vm, v.buf, byte, n, rep);
+    }
+    Ok(old_val)
+}
+
+pub fn atomics_is_lock_free(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let n = vm.to_integer_or_infinity(&arg(args, 0))?;
+    Ok(Value::Bool(n == 1.0 || n == 2.0 || n == 4.0 || n == 8.0))
+}
+
+/// Atomics.wait in an agent that cannot be woken by another: the checks, then "not-equal" or "timed-out".
+pub fn atomics_wait(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let v = atomic_view(vm, &arg(args, 0), true)?;
+    if !is_shared(vm, v.buf) {
+        return vm.type_error("Atomics.wait requires a shared typed array");
+    }
+    let byte = atomic_index(vm, &v, &arg(args, 1))?;
+    let val = atomic_value(vm, v.ty, &arg(args, 2))?;
+    let q = vm.to_number(&arg(args, 3))?;
+    let _timeout = if q.is_nan() { f64::INFINITY } else { q.max(0.0) };
+    let cur = read_raw(vm, v.buf, byte, v.ty, true);
+    let n = v.ty.size();
+    let mask = if n == 8 { u64::MAX } else { (1u64 << (8 * n)) - 1 };
+    let a = u64::from_le_bytes(encode(v.ty, &val)) & mask;
+    let b = u64::from_le_bytes(encode(v.ty, &cur)) & mask;
+    if a != b {
+        return Ok(Value::str("not-equal"));
+    }
+    Ok(Value::str("timed-out"))
+}
+
+pub fn atomics_notify(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let v = atomic_view(vm, &arg(args, 0), true)?;
+    let _byte = atomic_index(vm, &v, &arg(args, 1))?;
+    let c = arg(args, 2);
+    if !c.is_undefined() {
+        let n = vm.to_integer_or_infinity(&c)?;
+        let _ = n.max(0.0);
+    }
+    Ok(Value::Num(0.0))
+}
+
+pub fn atomics_pause(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    match arg(args, 0) {
+        Value::Undefined => Ok(Value::Undefined),
+        Value::Num(n) if n.is_finite() && crate::math::FloatExt::trunc(n) == n => Ok(Value::Undefined),
+        _ => vm.type_error("Atomics.pause: argument must be an integral Number"),
+    }
+}
+
+/// Atomics.waitAsync in a single agent: "not-equal", "timed-out" at once for a zero timeout, otherwise a
+/// promise for "timed-out" (no other agent can notify).
+pub fn atomics_wait_async(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let v = atomic_view(vm, &arg(args, 0), true)?;
+    if !is_shared(vm, v.buf) {
+        return vm.type_error("Atomics.waitAsync requires a shared typed array");
+    }
+    let byte = atomic_index(vm, &v, &arg(args, 1))?;
+    let val = atomic_value(vm, v.ty, &arg(args, 2))?;
+    let q = vm.to_number(&arg(args, 3))?;
+    let timeout = if q.is_nan() { f64::INFINITY } else { q.max(0.0) };
+    let cur = read_raw(vm, v.buf, byte, v.ty, true);
+    let n = v.ty.size();
+    let mask = if n == 8 { u64::MAX } else { (1u64 << (8 * n)) - 1 };
+    let a = u64::from_le_bytes(encode(v.ty, &val)) & mask;
+    let b = u64::from_le_bytes(encode(v.ty, &cur)) & mask;
+    let result = vm.plain_object();
+    let (is_async, value) = if a != b {
+        (false, Value::str("not-equal"))
+    } else if timeout == 0.0 {
+        (false, Value::str("timed-out"))
+    } else {
+        let pp = vm.intr.promise_proto;
+        let p = crate::promise::new_promise(vm, pp);
+        if timeout.is_finite() {
+            crate::promise::resolve_promise(vm, p, Value::str("timed-out"))?;
+        }
+        (true, Value::Obj(p))
+    };
+    vm.create_data(result, PropKey::from_str("async"), Value::Bool(is_async))?;
+    vm.create_data(result, PropKey::from_str("value"), value)?;
+    Ok(Value::Obj(result))
+}

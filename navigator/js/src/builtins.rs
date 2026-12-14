@@ -3122,6 +3122,29 @@ fn setup_binary_data(vm: &mut Vm) {
         }
     }
     set_tag(vm, dvp, "DataView");
+    // Atomics (25.4)
+    let at = vm.new_object(object_proto);
+    let g = vm.global;
+    value_prop(vm, g, "Atomics", Value::Obj(at), true, false, true);
+    for (n, l, f) in [
+        ("add", 3, ty::atomics_add as NativeFn),
+        ("and", 3, ty::atomics_and),
+        ("compareExchange", 4, ty::atomics_compare_exchange),
+        ("exchange", 3, ty::atomics_exchange),
+        ("isLockFree", 1, ty::atomics_is_lock_free),
+        ("load", 2, ty::atomics_load),
+        ("notify", 3, ty::atomics_notify),
+        ("or", 3, ty::atomics_or),
+        ("pause", 0, ty::atomics_pause),
+        ("store", 3, ty::atomics_store),
+        ("sub", 3, ty::atomics_sub),
+        ("wait", 4, ty::atomics_wait),
+        ("waitAsync", 4, ty::atomics_wait_async),
+        ("xor", 3, ty::atomics_xor),
+    ] {
+        method(vm, at, n, l, f);
+    }
+    set_tag(vm, at, "Atomics");
 }
 
 // ---------------------------------------------------------------------- $262 (the test262 host object)
