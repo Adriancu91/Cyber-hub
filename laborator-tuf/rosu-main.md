@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-14 20:43 · `966f792` · picat:  raport  
+- `raport`:
+  - - lipseste textul: 'raport: /disk/raport/'
+  - - lipseste textul: '1.txt scris'
+  - - lipseste textul: 'automat (eroare in jurnal'
+  - - lipseste textul: 'raport automat (eroare in jurnal): scris /disk/raport/'
+
 ## 2026-12-14 16:38 · `5258f94` · picat:  fs-seek  
 - `fs-seek`:
   - - lipseste textul: 'proba-seek: scriere la capat (3 bucati, 5000 octeti) da'
