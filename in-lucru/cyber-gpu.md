@@ -1,1 +1,1 @@
-ocupat · început 2026-12-15 00:08 · sarcina: C-201 p.3 (regula D1–D3 / N1 re-înregistrată pentru noaptea K1 1.7) · estimat gata: 02:00
+liber · terminat 2026-12-15 00:30 (sesiunea 461, începută 00:08) · următorul pas: raportul 1.6 → c201_k1::judge + sfatul pentru 1.7; răspunsul centrului despre pachetul de noapte; G1–G3 pe proba P6-470; 1.4 / 2.4 la probe
