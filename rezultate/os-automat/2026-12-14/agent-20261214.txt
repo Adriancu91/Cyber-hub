@@ -394,3 +394,23 @@ Nu apar erori sau avertismente.
 
 **De urmarit:** incarcarea placii a scazut de la 77 la 0 in ultimele citiri. Nu apar erori sau avertismente. Reteaua functioneaza la 100 Mb/s.
 
+2026-12-14 07:19 tura 351
+**Ce ruleaza:** lista automata e la ultimul pas, 3 din 3: testul placii video pe date reale, planificat la 400.000 de pasi (lot 6, salvare la fiecare 20.000). Randurile noi nu arata pasul curent, viteza sau pierderile. Nu e nicio lucrare in /usb/lucrari.
+
+**Placa video:** 48,5 °C, consum ~96 W din limita de 290 W. Ceasuri 1785 MHz (nucleu) si 9501 MHz (memorie), in starea de performanta maxima (P0). Incarcarea bruta e 22 (nucleu) si 16 (memorie). Nu incetineste, nici din cauza caldurii.
+
+**Calculatorul:** pornit de ~12,2 ore. Memorie folosita ~4,9 GiB, libera ~123 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment, toate senzorii placii au fost cititi. Scrierea la „soneria canalului de lucru” e notata in jurnal ca scriere fara recitire, deci e asteptat sa se citeasca 0.
+
+2026-12-14 17:39 tura 1
+**Ruleaza:** lista automata, pasul 2 din 3: testul placii (`test-placa`, lot 6, 20.000 de pasi). Calculatorul e pornit de doar 6 secunde, deci nu exista inca pasi facuti, viteza sau pierderi in jurnal. Lucrari in /usb/lucrari: niciuna.
+
+**Memorie:** libera ~130.700 MiB, folosita ~49 MiB (heap 24.600 din 25.476 KiB). Temperatura nu apare in date.
+
+**Retea:** placa I219-LM merge, legatura la 100 Mb/s, adresa primita prin DHCP.
+
+**Discuri:** NVMe 512 GB, SSD Kingston 240 GB (montat la /disk) si stick-ul la /usb, toate vazute. Cititorul de carduri e gol, dar asta nu e o eroare.
+
+**De urmarit:** la placa de retea, semnalul de initializare (LAN_INIT_DONE) nu a venit. Placa a pornit totusi normal. In plus, pasii pentru acest tip de placa sunt testati doar pe model, nu pe hardware real.
+
