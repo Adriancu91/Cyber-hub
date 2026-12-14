@@ -10,7 +10,7 @@ fn main() {
     let mut e = Engine::new(H, Limits::default());
     for a in std::env::args().skip(1) {
         let src = std::fs::read_to_string(&a).unwrap_or_default();
-        if let Err(err) = e.eval_script(&src, &a) {
+        if let Err(err) = e.eval_script(&src, &a).and_then(|_| e.run_jobs()) {
             println!("ERR {a}: {err:?}");
         }
     }

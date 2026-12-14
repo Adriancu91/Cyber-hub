@@ -1380,6 +1380,10 @@ impl Compiler {
             self.bind("%newtarget", BKind::Hidden);
             self.bind("%fn", BKind::Hidden);
         }
+        // Async functions: the promise exists before the parameters are evaluated (their errors reject it).
+        if func.is_async && !func.is_generator {
+            self.emit(Op::InitialYield);
+        }
         // Base class constructors initialize the instance elements before the parameters ([[Construct]]).
         if func.kind == FnKind::ClassConstructor {
             self.emit(Op::InitFields);
@@ -1554,7 +1558,7 @@ impl Compiler {
                 self.emit(Op::InitLocal { hops, slot });
             }
         }
-        if func.is_generator || func.is_async {
+        if func.is_generator {
             self.emit(Op::InitialYield);
         }
         let saved = func.body.len();
@@ -2998,7 +3002,14 @@ impl Compiler {
                 }
             }
             Expr::Yield { arg, delegate } => self.yield_expr(arg.as_deref(), *delegate)?,
-            Expr::Await(_) => return unsupported("generators / async"),
+            Expr::Await(x) => {
+                if !self.f().is_async || self.f().is_generator {
+                    return unsupported(if self.f().is_async { "async generators" } else { "top-level await" });
+                }
+                self.expr(x)?;
+                self.emit(Op::Await);
+                self.emit(Op::GenResume { ret: 0 });
+            }
             Expr::Paren(x) => self.expr(x)?,
         }
         Ok(())

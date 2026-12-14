@@ -181,6 +181,18 @@ pub fn setup(vm: &mut Vm) {
         vm.intr.errors.push(("SuppressedError".into(), c, p));
     }
 
+    // AggregateError (20.5.7)
+    {
+        let p = vm.new_object(Some(error_proto));
+        let c = ctor(vm, "AggregateError", 2, aggregate_error_construct, p);
+        if let Some(o) = vm.obj_mut(c) {
+            o.proto = Some(error_ctor);
+        }
+        value_prop(vm, p, "name", Value::str("AggregateError"), true, false, true);
+        value_prop(vm, p, "message", Value::str(""), true, false, true);
+        vm.intr.errors.push(("AggregateError".into(), c, p));
+    }
+
     // Symbol
     let symbol_proto = vm.new_object(Some(object_proto));
     vm.intr.symbol_proto = Some(symbol_proto);
@@ -261,6 +273,53 @@ pub fn setup(vm: &mut Vm) {
     }
     value_prop(vm, gen_fn_ctor, "prototype", Value::Obj(gen_fn_proto), false, false, false);
     value_prop(vm, gen_fn_proto, "constructor", Value::Obj(gen_fn_ctor), false, false, true);
+
+    // Promise (27.2)
+    {
+        use crate::promise as pr;
+        let promise_proto = vm.new_object(Some(object_proto));
+        vm.intr.promise_proto = Some(promise_proto);
+        let pc = ctor(vm, "Promise", 1, pr::promise_construct, promise_proto);
+        vm.intr.promise_ctor = Some(pc);
+        method(vm, promise_proto, "then", 2, pr::promise_then);
+        method(vm, promise_proto, "catch", 1, pr::promise_catch);
+        method(vm, promise_proto, "finally", 1, pr::promise_finally);
+        if let Some(o) = vm.obj_mut(promise_proto) {
+            o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("Promise"), false, false, true));
+        }
+        for (n, l, f) in [
+            ("all", 1, pr::promise_all as NativeFn),
+            ("allSettled", 1, pr::promise_all_settled),
+            ("any", 1, pr::promise_any),
+            ("race", 1, pr::promise_race),
+            ("reject", 1, pr::promise_reject_static),
+            ("resolve", 1, pr::promise_resolve_static),
+            ("try", 1, pr::promise_try),
+            ("withResolvers", 0, pr::promise_with_resolvers),
+        ] {
+            method(vm, pc, n, l, f);
+        }
+        let sp = vm.wk.species;
+        getter(vm, pc, PropKey::Sym(sp), "get [Symbol.species]", return_this);
+    }
+    // AsyncFunction (27.7)
+    {
+        let afp = vm.new_object(Some(function_proto));
+        vm.intr.async_function_proto = Some(afp);
+        if let Some(o) = vm.obj_mut(afp) {
+            o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("AsyncFunction"), false, false, true));
+        }
+        let function_ctor = match vm.get(vm.global, &PropKey::from_str("Function")) {
+            Ok(Value::Obj(f)) => Some(f),
+            _ => None,
+        };
+        let afc = vm.make_native("AsyncFunction", 1, async_function_construct, true);
+        if let Some(o) = vm.obj_mut(afc) {
+            o.proto = function_ctor;
+        }
+        value_prop(vm, afc, "prototype", Value::Obj(afp), false, false, false);
+        value_prop(vm, afp, "constructor", Value::Obj(afc), false, false, true);
+    }
 
     // Array
     let array_proto = vm.alloc(Object::new(Some(object_proto), Kind::Array));
@@ -1020,6 +1079,10 @@ fn generator_return(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) ->
     vm.generator_resume(&t, arg(args, 0), 2)
 }
 
+fn async_function_construct(vm: &mut Vm, _t: Value, args: &[Value], n: Option<ObjId>) -> Res<Value> {
+    dynamic_function(vm, args, n, "async function")
+}
+
 fn generator_function_construct(vm: &mut Vm, _t: Value, args: &[Value], n: Option<ObjId>) -> Res<Value> {
     dynamic_function(vm, args, n, "function*")
 }
@@ -1176,6 +1239,21 @@ fn suppressed_error_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option
     }
     value_prop(vm, o, "error", arg(args, 0), true, false, true);
     value_prop(vm, o, "suppressed", arg(args, 1), true, false, true);
+    Ok(Value::Obj(o))
+}
+
+fn aggregate_error_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) -> Res<Value> {
+    let default = vm.intr.errors.iter().find(|(n, _, _)| n == "AggregateError").map(|(_, _, p)| *p);
+    let proto = match nt.or(vm.current_native) {
+        Some(n) => vm.proto_from_ctor(n, default)?,
+        None => default,
+    };
+    let o = vm.alloc(Object::new(proto, Kind::Error));
+    let rest = if args.len() > 1 { &args[1..] } else { &[] };
+    init_error(vm, o, rest)?;
+    let list = vm.iterate_to_vec(&arg(args, 0))?;
+    let a = vm.new_array(list);
+    value_prop(vm, o, "errors", Value::Obj(a), true, false, true);
     Ok(Value::Obj(o))
 }
 

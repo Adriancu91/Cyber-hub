@@ -16,6 +16,7 @@ pub mod compiler;
 mod json_check;
 mod math;
 mod object;
+mod promise;
 mod value;
 pub mod vm;
 pub mod lexer;
@@ -206,6 +207,19 @@ impl<H: Host> Engine<H> {
 
     /// Runs queued jobs (promise reactions) until the queue is empty.
     pub fn run_jobs(&mut self) -> Result<(), JsError> {
+        while let Some(job) = self.vm.jobs.pop_front() {
+            if let Err(e) = self.vm.charge() {
+                self.vm.jobs.clear();
+                return Err(self.vm.to_js_error(e));
+            }
+            if let Err(e) = promise::run_job(&mut self.vm, job) {
+                if self.vm.fatal.is_some() {
+                    self.vm.jobs.clear();
+                    return Err(self.vm.to_js_error(e));
+                }
+                // An error escaping a job is reported to the host and the queue goes on (HostReportErrors).
+            }
+        }
         Ok(())
     }
 }

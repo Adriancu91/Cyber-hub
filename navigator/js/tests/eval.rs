@@ -156,3 +156,27 @@ var GF = Object.getPrototypeOf(g).constructor; print([...new GF('a', 'yield a; y
 "#;
     assert_eq!(run(src), "fin\n5 6 7 true\nfin\nr end\n1,NaN,99,last\ncaught x\n4\n10,11");
 }
+
+fn run_jobs(src: &str) -> String {
+    let mut e = Engine::new(Out::default(), Limits::default());
+    if let Err(err) = e.eval_script(src, "t.js").and_then(|_| e.run_jobs()) {
+        return format!("ERR {err:?}");
+    }
+    e.host().0.trim_end().to_string()
+}
+
+#[test]
+fn promises_and_async() {
+    let src = r#"
+var log = [];
+async function f(x){ log.push('f1'); var y = await x; log.push('f2:'+y); return y*2; }
+f(3).then(v => log.push('then:'+v));
+log.push('sync');
+(async () => { try { await Promise.reject(new Error('boom')) } catch(e) { log.push('caught '+e.message) } })();
+Promise.all([1, Promise.resolve(2)]).then(a => log.push('all:'+a));
+Promise.any([Promise.reject(1)]).catch(e => log.push('any:'+e.constructor.name+e.errors));
+new Promise((res, rej) => rej('x')).finally(() => log.push('fin')).catch(e => log.push('c:'+e));
+Promise.resolve().then(()=>0).then(()=>0).then(()=>0).then(()=>0).then(() => print(log.join(' ')));
+"#;
+    assert_eq!(run_jobs(src), "f1 sync f2:3 caught boom fin then:6 all:1,2 any:AggregateError1 c:x");
+}

@@ -93,6 +93,10 @@ pub struct GenState {
     pub frame: Option<Frame>,
     /// 0 suspended at the start, 1 suspended at a yield, 2 executing, 3 completed.
     pub state: u8,
+    /// 0 generator, 1 async function (an internal object: never given to scripts).
+    pub kind: u8,
+    /// Async functions: the promise returned to the caller.
+    pub promise: Option<ObjId>,
 }
 
 impl GenState {
@@ -100,18 +104,13 @@ impl GenState {
         if let Some(f) = &self.frame {
             f.trace(out, envs);
         }
+        if let Some(p) = self.promise {
+            out.push(Value::Obj(p));
+        }
     }
 }
 
-pub struct PromiseState {
-    pub value: Value,
-}
-
-impl PromiseState {
-    pub fn trace(&self, out: &mut Vec<Value>) {
-        out.push(self.value.clone());
-    }
-}
+pub use crate::promise::PromiseState;
 
 #[derive(Clone)]
 pub struct Handler {
@@ -179,6 +178,9 @@ pub struct Intrinsics {
     pub array_iter_proto: Option<ObjId>,
     pub generator_proto: Option<ObjId>,
     pub generator_function_proto: Option<ObjId>,
+    pub promise_proto: Option<ObjId>,
+    pub promise_ctor: Option<ObjId>,
+    pub async_function_proto: Option<ObjId>,
     pub errors: Vec<(String, ObjId, ObjId)>,
     pub array_values: Option<ObjId>,
     pub throw_type_error: Option<ObjId>,
@@ -234,6 +236,8 @@ pub struct Vm {
     pub htmldda: Option<ObjId>,
     /// Host objects and host functions already given to JavaScript: (host id, is function) -> object.
     pub host_objects: BTreeMap<(u64, bool), ObjId>,
+    /// The job queue (promise reactions, thenable resolution), run by the host with `Engine::run_jobs`.
+    pub jobs: alloc::collections::VecDeque<crate::promise::Job>,
 }
 
 pub type Res<T> = Result<T, Value>;
@@ -302,6 +306,7 @@ impl Vm {
             current_native: None,
             htmldda: None,
             host_objects: BTreeMap::new(),
+            jobs: alloc::collections::VecDeque::new(),
         };
         vm.global_env = vm.alloc_env(None, 0, NO_SCOPE);
         crate::builtins::setup(&mut vm);
@@ -1182,7 +1187,13 @@ impl Vm {
     }
 
     pub fn make_closure(&mut self, t: &Rc<FuncTemplate>, env: EnvId) -> ObjId {
-        let p = if t.is_generator && !t.is_async { self.intr.generator_function_proto } else { self.intr.function_proto };
+        let p = if t.is_generator && !t.is_async {
+            self.intr.generator_function_proto
+        } else if t.is_async && !t.is_generator {
+            self.intr.async_function_proto
+        } else {
+            self.intr.function_proto
+        };
         let ctor = if t.is_arrow || t.is_generator || t.is_async || matches!(t.kind, crate::ast::FnKind::Method | crate::ast::FnKind::Getter | crate::ast::FnKind::Setter | crate::ast::FnKind::ClassField) {
             CtorKind::None
         } else {
@@ -1329,8 +1340,8 @@ impl Vm {
             Kind::Function(c) => (c.template.clone(), c.env, c.ctor),
             _ => return self.type_error("not a function"),
         };
-        if t.is_async {
-            return self.fatal(JsError::Unsupported("async functions".into()));
+        if t.is_async && t.is_generator {
+            return self.fatal(JsError::Unsupported("async generators".into()));
         }
         let Some(code) = t.code.borrow().clone() else { return self.type_error("function has no code") };
         let info = code.scopes.first().cloned();
@@ -1970,7 +1981,22 @@ impl Vm {
                             handled = true;
                             break;
                         }
-                        self.frames.pop();
+                        let popped = self.frames.pop();
+                        // An exception leaving an async function rejects its promise instead.
+                        if let Some(a) = popped.and_then(|f| f.generator) {
+                            if let Some(p) = self.async_promise(a) {
+                                if let Some(Object { kind: Kind::Generator(gs), .. }) = self.objects.get_mut(a.0 as usize).and_then(|x| x.as_mut()) {
+                                    gs.state = 3;
+                                    gs.frame = None;
+                                }
+                                crate::promise::reject_promise(self, p, exc.clone());
+                                if let Some(v) = self.deliver(Value::Obj(p), depth) {
+                                    return Ok(v);
+                                }
+                                handled = true;
+                                break;
+                            }
+                        }
                     }
                     if !handled {
                         return Err(exc);
@@ -2011,6 +2037,23 @@ impl Vm {
                         return Ok(Some(r));
                     }
                 }
+                Op::Await => {
+                    let v = self.pop();
+                    let pc = self.intr.promise_ctor.map(Value::Obj).unwrap_or(Value::Undefined);
+                    let p = crate::promise::promise_resolve(self, &pc, v)?;
+                    let a = self.frames.last().and_then(|f| f.generator);
+                    let (Some(a), Value::Obj(po)) = (a, p) else { return self.type_error("await outside an async function") };
+                    let Some(ap) = self.async_promise(a) else { return self.type_error("await outside an async function") };
+                    crate::promise::perform_then(self, po, crate::promise::Handler::Await(a), crate::promise::Handler::Await(a), None);
+                    let Some(frame) = self.frames.pop() else { return Ok(Some(Value::Undefined)) };
+                    if let Some(Object { kind: Kind::Generator(gs), .. }) = self.objects.get_mut(a.0 as usize).and_then(|x| x.as_mut()) {
+                        gs.frame = Some(frame);
+                        gs.state = 1;
+                    }
+                    if let Some(r) = self.deliver(Value::Obj(ap), depth) {
+                        return Ok(Some(r));
+                    }
+                }
                 Op::Yield | Op::YieldDelegate => {
                     let v = self.pop();
                     let v = if matches!(op, Op::Yield) { self.create_iter_result(v, false) } else { v };
@@ -2038,6 +2081,17 @@ impl Vm {
     /// created, the frame is kept in it and the object is returned to the caller.
     fn initial_yield(&mut self, depth: usize) -> Res<Option<Value>> {
         let fo = self.frames.last().and_then(|f| f.func);
+        let is_async = fo.is_some_and(|f| matches!(&self.obj(f).kind, Kind::Function(c) if c.template.is_async && !c.template.is_generator));
+        if is_async {
+            // AsyncFunctionStart: the body goes on now; the caller gets the promise at the first await.
+            let pp = self.intr.promise_proto;
+            let p = crate::promise::new_promise(self, pp);
+            let a = self.alloc(Object::new(None, Kind::Generator(Box::new(GenState { frame: None, state: 2, kind: 1, promise: Some(p) }))));
+            if let Some(f) = self.frames.last_mut() {
+                f.generator = Some(a);
+            }
+            return Ok(None);
+        }
         let default = self.intr.generator_proto;
         let proto = match fo {
             Some(f) => match self.get(f, &PropKey::from_str("prototype"))? {
@@ -2047,7 +2101,7 @@ impl Vm {
             None => default,
         };
         let Some(mut frame) = self.frames.pop() else { return Ok(Some(Value::Undefined)) };
-        let g = self.alloc(Object::new(proto, Kind::Generator(Box::new(GenState { frame: None, state: 0 }))));
+        let g = self.alloc(Object::new(proto, Kind::Generator(Box::new(GenState { frame: None, state: 0, kind: 0, promise: None }))));
         frame.generator = Some(g);
         if let Some(Object { kind: Kind::Generator(gs), .. }) = self.objects.get_mut(g.0 as usize).and_then(|x| x.as_mut()) {
             gs.frame = Some(frame);
@@ -2070,7 +2124,7 @@ impl Vm {
     /// GeneratorResume / GeneratorResumeAbrupt: `mode` 0 next, 1 throw, 2 return.
     pub fn generator_resume(&mut self, this: &Value, v: Value, mode: u8) -> Res<Value> {
         let g = match this {
-            Value::Obj(o) if matches!(self.obj(*o).kind, Kind::Generator(_)) => *o,
+            Value::Obj(o) if matches!(&self.obj(*o).kind, Kind::Generator(gs) if gs.kind == 0) => *o,
             _ => return self.type_error("next method called on incompatible receiver"),
         };
         let state = match &self.obj(g).kind {
@@ -2132,15 +2186,56 @@ impl Vm {
         r
     }
 
+    /// The promise of an async function state object (None for generators).
+    fn async_promise(&self, a: ObjId) -> Option<ObjId> {
+        match &self.obj(a).kind {
+            Kind::Generator(gs) if gs.kind == 1 => gs.promise,
+            _ => None,
+        }
+    }
+
+    /// Resumes a suspended async function after an await (a job): `mode` 0 fulfilled, 1 rejected.
+    pub fn async_resume(&mut self, a: ObjId, v: Value, mode: u8) -> Res<()> {
+        let frame = match self.objects.get_mut(a.0 as usize).and_then(|x| x.as_mut()) {
+            Some(Object { kind: Kind::Generator(gs), .. }) if gs.state == 1 => {
+                gs.state = 2;
+                gs.frame.take()
+            }
+            _ => None,
+        };
+        let Some(mut frame) = frame else { return Ok(()) };
+        frame.stack.push(v);
+        frame.stack.push(Value::Num(mode as f64));
+        let depth = self.frames.len();
+        self.frames.push(frame);
+        self.native_depth += 1;
+        let r = self.run(depth);
+        self.native_depth -= 1;
+        r.map(|_| ())
+    }
+
     fn do_return(&mut self, v: Value, depth: usize) -> Res<Option<Value>> {
         let Some(frame) = self.frames.pop() else { return Ok(Some(v)) };
         let mut result = v;
         if let Some(g) = frame.generator {
+            let promise = self.async_promise(g);
             if let Some(Object { kind: Kind::Generator(gs), .. }) = self.objects.get_mut(g.0 as usize).and_then(|x| x.as_mut()) {
                 gs.state = 3;
                 gs.frame = None;
             }
-            result = self.create_iter_result(result, true);
+            match promise {
+                Some(p) => {
+                    // The frame is gone: keep the value alive while resolving (it may run getters).
+                    let base = self.roots.len();
+                    self.roots.push(result.clone());
+                    self.roots.push(Value::Obj(p));
+                    let r = crate::promise::resolve_promise(self, p, result);
+                    self.roots.truncate(base);
+                    r?;
+                    result = Value::Obj(p);
+                }
+                None => result = self.create_iter_result(result, true),
+            }
         }
         if frame.is_construct {
             if !matches!(result, Value::Obj(_)) {
@@ -4286,7 +4381,7 @@ impl Vm {
                 if c.is_class_ctor {
                     return self.type_error("Class constructor cannot be invoked without 'new'");
                 }
-                if !c.template.is_async {
+                if !(c.template.is_async && c.template.is_generator) {
                     return self.push_call_frame(*fo, this, args, None);
                 }
             }
@@ -4340,8 +4435,11 @@ impl Vm {
             vals.push(Value::Obj(*o));
         }
         let i = &self.intr;
-        for o in [i.object_proto, i.function_proto, i.array_proto, i.string_proto, i.number_proto, i.boolean_proto, i.symbol_proto, i.bigint_proto, i.error_proto, i.iterator_proto, i.array_iter_proto, i.array_values, i.throw_type_error, i.eval].into_iter().flatten() {
+        for o in [i.object_proto, i.function_proto, i.array_proto, i.string_proto, i.number_proto, i.boolean_proto, i.symbol_proto, i.bigint_proto, i.error_proto, i.iterator_proto, i.array_iter_proto, i.array_values, i.throw_type_error, i.eval, i.generator_proto, i.generator_function_proto, i.promise_proto, i.promise_ctor, i.async_function_proto].into_iter().flatten() {
             vals.push(Value::Obj(o));
+        }
+        for j in &self.jobs {
+            j.trace(&mut vals);
         }
         for (_, a, b) in &i.errors {
             vals.push(Value::Obj(*a));
