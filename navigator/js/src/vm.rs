@@ -4529,6 +4529,18 @@ impl Vm {
         }
     }
 
+    /// GetMethod(V, @@sym).
+    pub fn get_method_sym(&mut self, v: &Value, sym: SymId) -> Res<Value> {
+        let m = self.get_v(v, &PropKey::Sym(sym))?;
+        if m.is_nullish() {
+            return Ok(Value::Undefined);
+        }
+        if !self.is_callable(&m) {
+            return self.type_error("method is not a function");
+        }
+        Ok(m)
+    }
+
     /// GetMethod(V, P): undefined when absent, TypeError when not callable.
     pub fn get_method(&mut self, v: &Value, name: &str) -> Res<Value> {
         let m = self.get_v(v, &PropKey::from_str(name))?;

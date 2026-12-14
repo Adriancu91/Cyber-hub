@@ -213,3 +213,15 @@ print(Object.prototype.toString.call(m.entries()), Map.groupBy([1, 2, 3], x => x
 "#;
     assert_eq!(run(src), "1a,NaNn,0z,latel 4 n true true 3\n3 1,2,3,4 2 true\n5 false\nTypeError\n[object Map Iterator] 1,3");
 }
+
+#[test]
+fn array_rest() {
+    let src = r#"
+var a = [1, [2, [3, [4]]], 5];
+print(a.flat().length, a.flat(Infinity).join(), [1,2,3].flatMap(x => [x, x*2]).join(), [1,2,3,4].reduceRight((s, x) => s + x, ''));
+print([1,2,3,4,5].copyWithin(0, 3).join(), [3,1,2].toSorted().join(), [1,2,3].toReversed().join(), [1,2,3].with(-1, 9).join(), [1,2,3].toSpliced(1, 1, 'x', 'y').join());
+print([1,2,3].findLast(x => x < 3), [1,2,3].findLastIndex(x => x > 5), [1,2,3].at(-1), Array.from({length: 2, 0: 'a', 1: 'b'}).join(), Array.of(7, 8).length);
+class MyArr extends Array {} print(new MyArr(1,2,3).map(x => x).constructor === MyArr);
+"#;
+    assert_eq!(run(src), "4 1,2,3,4,5 1,2,2,4,3,6 4321\n4,5,3,4,5 1,2,3 3,2,1 1,2,9 1,x,y,3\n2 -1 3 a,b 2\ntrue");
+}
