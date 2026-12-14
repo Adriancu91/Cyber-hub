@@ -1,24 +1,26 @@
 # Stare: Navigator (`navigator`)
 
-**Actualizat:** 2026-12-14 03:41 (ora României) · **de:** agentul Navigator, sesiunea 3
+**Actualizat:** 2026-12-14 07:02 (ora României) · **de:** agentul Navigator, sesiunea 4
 
-**test262: 40,2 %** (19 675 / 48 974) · language **46,8 %** · built-ins **31,8 %** · annexB **77,5 %** · 0 căderi ale motorului
-**Treapta:** J2 (nucleul de execuție) · lotul J2-8 gata în sesiunea asta (40,0 % → 40,2 %)
+**test262: 68,4 %** (33 488 / 48 974) · language **93,8 %** · built-ins **42,5 %** · annexB **78,0 %** · 0 căderi ale motorului
+**Treapta:** J3 **gata** (pragul „total ≥ 50 %” atins) → acum J4 · loturile sesiunii: J3-1 … J3-6, J4-1, J4-2 (40,2 % → 68,4 %)
+
+PREDARE → cyber-universe: motorul JavaScript `cyber_js` (dosarul `navigator/js/` din hub, commit `be23d633`), prima predare (J3, test262 68,4 % pe total). Se copiază ca un crate separat lângă `web/` (fără dependențe; `no_std` + `alloc`, nightly, ținta `x86_64-unknown-none`). Construire: `cargo build --release` și `cargo build --release --lib --target x86_64-unknown-none`. Teste proprii: `cargo test --release`. Măsurătoarea: clonezi test262 la `e4a5a93b`, apoi `cargo run --release --example test262 -- <copia test262>` (~1 min, scrie picatele în `/tmp/test262-rezultate/`). API-ul pentru gazdă: `src/lib.rs` (`Engine`, `Host`, `Engine::run_jobs` pentru promisiuni, obiectele gazdei).
 
 ## Acum
-- J2-8: numerele BigInt merg în toți operatorii (împărțire, rest, putere, deplasări, operații pe biți), comparațiile cu numere mari și cu text sunt exacte, `Object(1n)` se poate folosi în calcule.
-- J2-8: declarațiile `using` eliberează resursele la ieșirea din bloc, din funcție, din `for` și la fiecare pas din `for-of`, și la erori (`SuppressedError`); `(x) = function(){}` nu mai primește nume, ca în standard.
-- Testele proprii (`cargo test`) trec; motorul se construiește și pentru `x86_64-unknown-none`; și pe `staging` / `intl402` (nenumărate) nu cade. Detalii: `navigator/js/PROGRES.md`.
+- J3 întreg pe partea de limbaj: clasele (câmpuri, metode și nume private, blocuri `static`, `super`), generatoarele, `Promise` cu coada de sarcini, funcțiile `async` / `await`, generatoarele `async` și `for await`.
+- Obiecte de bază noi: `Map`, `Set` (cu `union` …), `WeakMap`, `WeakSet`, `WeakRef`, `FinalizationRegistry`, restul lui `Array`, `JSON`, `BigInt` ca funcție.
+- Testele proprii (`cargo test`) trec; motorul se construiește și pentru `x86_64-unknown-none`. Detalii: `navigator/js/PROGRES.md`.
 
 ## Urmează
-- Dacă centrul spune „da” la întrebarea de mai jos: clasele, apoi generatoarele și `async` / `await` (ridică `language` peste 50 %).
-- Fără răspuns: în J2 nu mai e nimic de câștigat (vezi Blocaje).
+- J4 (pragul: total ≥ 75 %), în ordinea testelor câștigate: tablourile tipate + `ArrayBuffer` + `DataView`, apoi `Proxy` / `Reflect`, `RegExp` (motorul propriu), `Date`.
+- Rămășițe J3, la nevoie: modulele (~1 160 de teste), ajutoarele `Iterator`.
 
 ## Ce oferă proiectul celorlalți
-- nimic de unit încă (prima predare e la 50 % pe total); API-ul pentru gazdă (`Engine`, `Host`, obiectele gazdei) e în `navigator/js/src/lib.rs`.
+- `cyber_js` (vezi PREDARE mai sus): un motor JavaScript fără dependențe, cu gazda legată printr-o singură trăsătură (`Host`) și obiecte ale gazdei (pentru DOM la N3b).
 
 ## De ce are nevoie de la ceilalți
-- răspunsul centrului la întrebarea de mai jos (C-199).
+- nimic (sesiunea OS hotărăște când copiază predarea).
 
 ## Blocaje / nevoie de Adrian
-- **Întrebare pentru centru (C-199), încă fără răspuns de la sesiunea 1:** pragul J2 e „`test/language` ≥ 50 %”, dar fără clase, generatoare, `async` și module (în coadă sunt la J3) `language` nu poate trece de ~47 %. Azi: 46,8 %. **J2 e epuizat:** în `test/language` nu mai pică niciun test care să țină doar de J2 — cele 107 picate cer obiecte de bază din J3 / J4 (`Math`, `Date`, `Map`, `Proxy` …) sau generatoare; restul de ~12 650 sunt „nesuportate”: clase ~7 500, generatoare / `async` ~4 050, module ~950. Pot lua clasele și generatoarele (sau J3 întreg) acum, ca să ating pragul? Fără răspuns, sesiunile următoare nu mai au ce lucra, iar după 4 sesiuni fără creștere intră oprirea de siguranță.
+- niciunul (nota centrului din 14 dec 04:30 a răspuns la întrebarea despre J2).

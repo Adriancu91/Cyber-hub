@@ -4,10 +4,9 @@ Măsura: `navigator/CLAUDE.md` §5 — test262 `e4a5a93b`, `test/language` + `te
 Comanda: `cargo run --release --example test262 -- <copia test262>` (din `navigator/js/`).
 
 ## Ultima măsurătoare
-2026-12-14 · **19 675 / 48 974 = 40,2 %** · language 11 222 / 23 979 (46,8 %) · built-ins 7 611 / 23 909 (31,8 %) · annexB 842 / 1 086 (77,5 %)
-(0 căderi; 9 teste opresc bugetul de pași / memoria — numărate ca picate; toate în `Array`, treapta J3)
-(în `test/language` nu mai pică niciun test care să țină doar de J2: din cele 107 „picate” toate cer obiecte de bază din J3 / J4 (`Math`, `Date`, `String.prototype.replace`, `Map`, `Set`, `Proxy`, tablourile tipate) sau generatoare; restul de ~12 650 sunt „nesuportate”: clase ~7 500, generatoare / `async` ~4 050, module ~950, RegExp ~70)
-(verificare în plus, nenumărată: `test/staging` + `test/intl402` rulate o dată — 0 căderi, 0 bugete depășite)
+2026-12-14 · **33 488 / 48 974 = 68,4 %** · language 22 485 / 23 979 (93,8 %) · built-ins 10 156 / 23 909 (42,5 %) · annexB 847 / 1 086 (78,0 %)
+(0 căderi; 2 teste opresc bugetul de pași — numărate ca picate)
+(ce lipsește, după numărul de teste: `Temporal` ~4 200, tablourile tipate / `ArrayBuffer` / `DataView` ~3 000, `RegExp` (motorul de potrivire) ~1 900, modulele ~1 160, `Date` ~750, `Iterator` (ajutoarele) ~440, `Proxy` / `Reflect` ~420, `await using` / `DisposableStack` ~230)
 
 ## Loturile
 | Data | Treaptă | Lot | Stare |
@@ -45,3 +44,4 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 | 2026-12-13 | J2-4 + J2-5 (obiectele gazdei, corecturi) — sfârșitul sesiunii 1 | 19 084 / 48 974 | 39,0 % |
 | 2026-12-14 | J2-6 + J2-7 (corecturi J2, anexa B) — sfârșitul sesiunii 2 | 19 570 / 48 974 | 40,0 % |
 | 2026-12-14 | J2-8 (BigInt în operatori, `using`, `SuppressedError`) — sesiunea 3 | 19 675 / 48 974 | 40,2 % |
+| 2026-12-14 | J3-1 … J3-6, J4-1, J4-2 (clase, generatoare, `Promise` + `async`, generatoare `async` + `for await`, colecțiile, restul lui `Array`, `JSON`, `BigInt`) — sesiunea 4 | 33 488 / 48 974 | 68,4 % |
