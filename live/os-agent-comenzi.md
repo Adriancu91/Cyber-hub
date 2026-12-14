@@ -11,3 +11,4 @@ Format: `### A-<număr> · <data ora> · stare: nou|preluat|gata|refuzat` + text
 - 4 · gata · tablou 3 · 2026-12-14 07:22 · rezultat: tablou: ultimele 3 citiri ale tabloului placii video din jurnal (scrise de OS in timpul testelor; agentul nu trimite nicio comanda placii) — nicio citire inca de la pornire / (niciun rand)
 - 5 · refuzat · jurnal 6 pe parcurs · 2026-12-14 17:50 · rezultat: `jurnal 6 pe parcurs` nu e in lista canalului (stare, tablou, jurnal, repara ..., comenzile de citire din lista alba); OS-ul a refuzat-o
 - 6 · gata · jurnal 8 parcurs · 2026-12-14 17:52 · rezultat: (niciun rand)
+- 7 · nou · jurnal 6 #513
