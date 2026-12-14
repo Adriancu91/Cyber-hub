@@ -48,6 +48,8 @@ Testul de viteză (`cargo run --release --example viteza`, fixat la J4): **≈ 5
 | 2026-12-14 | J5-13 | `import defer` (spațiul de nume amânat, evaluat la prima folosire, cu dependențele asincrone evaluate devreme), `import.defer()` / `import.source()` dinamice, modulele text (`with { type: "text" }`) | gata: `language/import` + `dynamic-import` + `module-code` 1 721 / 1 736
 | 2026-12-14 | J5-14 | `ArrayBuffer` imuabil (propunere): `transferToImmutable`, `sliceToImmutable`, `immutable`; scrierile prin tablouri tipate, `DataView`, `Atomics`, `setFromBase64` / `setFromHex` refuzate, elementele văzute ca nescriibile | gata
 | 2026-12-14 | J5-15 | anexa „legacy RegExp”: `RegExp.$1` … `$9`, `input` / `$_`, `lastMatch`, `lastParen`, `leftContext`, `rightContext`, `compile` refuzat pe subclase; închiderea iteratorului la destructurare când un generator e închis la un `yield` din valoarea implicită; `for (await using …)` la nivelul de sus al unui modul | gata
+| 2026-12-14 | J5-16 | tărâmurile (realms, 9.3): `$262.createRealm`, fiecare funcție își ține tărâmul, mașina trece în tărâmul funcției la apel (și înapoi), GetFunctionRealm pentru prototipul implicit al constructorilor, `%Array%` din alt tărâm la ArraySpeciesCreate, erorile claselor din tărâmul lor | gata: 186 / 193 teste cu `createRealm`
+| 2026-12-14 | J5-17 | `ShadowRealm` (`evaluate`, `importValue`, funcțiile împachetate între tărâmuri); `Function.prototype.toString` cu nume doar când sunt IdentifierName | gata: `ShadowRealm` 63 / 64
 
 ## Un rând pe sesiune
 | Data | Lot | Trecute / total | Procent |

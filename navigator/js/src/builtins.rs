@@ -477,6 +477,7 @@ pub fn setup(vm: &mut Vm) {
     value_prop(vm, array_proto, "length", Value::Num(0.0), true, false, false);
     vm.intr.array_proto = Some(array_proto);
     let array_ctor = ctor(vm, "Array", 1, array_construct, array_proto);
+    vm.intr.array_ctor = Some(array_ctor);
     method(vm, array_ctor, "isArray", 1, array_is_array);
     method(vm, array_ctor, "of", 0, array_of);
     method(vm, array_ctor, "from", 1, array_from);
@@ -699,6 +700,7 @@ pub fn setup(vm: &mut Vm) {
     crate::uri::setup(vm);
     crate::extras::setup(vm);
     crate::base64::setup(vm);
+    crate::shadow::setup(vm);
     crate::selfhost::setup(vm);
 }
 
@@ -1464,7 +1466,15 @@ fn fn_to_string(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<V
         },
         _ => String::new(),
     };
-    Ok(Value::str(&alloc::format!("function {name}() {{ [native code] }}")))
+    // NativeFunction syntax: an optional get / set, then a name only if it is an IdentifierName.
+    let (prefix, base) = match name.strip_prefix("get ").or_else(|| name.strip_prefix("set ")) {
+        Some(b) => (&name[..4], b),
+        None => ("", name.as_str()),
+    };
+    let ident = !base.is_empty()
+        && base.chars().enumerate().all(|(i, c)| c == '$' || c == '_' || c.is_alphabetic() || (i > 0 && c.is_alphanumeric()));
+    let shown = if ident { alloc::format!("{prefix}{base}") } else { String::from(prefix.trim_end()) };
+    Ok(Value::str(&alloc::format!("function {shown}() {{ [native code] }}")))
 }
 
 fn fn_has_instance(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -1479,7 +1489,9 @@ fn error_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) ->
         Some(n) => n,
         None => return error_plain_call(vm, args),
     };
-    let default = vm.intr.error_proto;
+    // The NativeError's own prototype when this is TypeError & co. (the intrinsic default of the constructor).
+    let me = vm.current_native;
+    let default = vm.intr.errors.iter().find(|(_, c, _)| Some(*c) == me).map(|(_, _, p)| *p).or(vm.intr.error_proto);
     let proto = vm.proto_from_ctor(nt, default)?;
     let o = vm.alloc(Object::new(proto, Kind::Error));
     init_error(vm, o, args)?;
@@ -3199,7 +3211,7 @@ pub fn setup_test262(vm: &mut Vm) {
     value_prop(vm, o, "global", Value::Obj(g), true, false, true);
     method(vm, o, "evalScript", 1, t262_eval_script);
     method(vm, o, "gc", 0, t262_gc);
-    method(vm, o, "createRealm", 0, t262_unsupported);
+    method(vm, o, "createRealm", 0, t262_create_realm);
     let dda = vm.make_native("", 0, t262_htmldda_call, false);
     vm.htmldda = Some(dda);
     value_prop(vm, o, "IsHTMLDDA", Value::Obj(dda), true, false, true);
@@ -3231,6 +3243,15 @@ fn t262_gc(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value
 fn t262_detach(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     crate::typed::detach(vm, &arg(args, 0))?;
     Ok(Value::Null)
+}
+
+/// $262.createRealm(): the `$262` object of a new realm.
+fn t262_create_realm(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    if vm.realms.len() > 64 {
+        return vm.fatal(crate::JsError::OutOfMemory);
+    }
+    let g = vm.create_realm();
+    vm.get(g, &PropKey::from_str("$262"))
 }
 
 fn t262_unsupported(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -3265,6 +3286,15 @@ fn array_species_create(vm: &mut Vm, original: ObjId, len: f64) -> Res<ObjId> {
         return array_create(vm, len);
     }
     let mut c = vm.get(original, &PropKey::from_str("constructor"))?;
+    // A constructor that is another realm's %Array% counts as undefined (ArraySpeciesCreate step 4).
+    if let Value::Obj(co) = c {
+        if vm.is_constructor(&c) {
+            let r = vm.get_function_realm(co)?;
+            if r != vm.cur_realm && vm.realms.get(r as usize).and_then(|st| st.intr.array_ctor) == Some(co) {
+                c = Value::Undefined;
+            }
+        }
+    }
     if let Value::Obj(co) = c {
         let sp = vm.wk.species;
         c = vm.get(co, &PropKey::Sym(sp))?;

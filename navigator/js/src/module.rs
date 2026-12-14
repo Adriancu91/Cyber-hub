@@ -711,6 +711,15 @@ pub fn run_root(vm: &mut Vm, name: &str, prog: Program) -> Res<()> {
     evaluate(vm, root)
 }
 
+/// Loads, links and evaluates module `specifier` and returns its namespace (ShadowRealm.prototype.importValue).
+pub fn import_namespace(vm: &mut Vm, specifier: &str, referrer: &str) -> Res<ObjId> {
+    let m = fetch_one(vm, specifier, referrer, 0)?;
+    fetch_graph(vm, m)?;
+    link(vm, m)?;
+    evaluate(vm, m)?;
+    namespace(vm, m)
+}
+
 /// `import.meta` of module `m` (created on first use, with no properties).
 pub fn import_meta(vm: &mut Vm, m: u32) -> Value {
     let m = m as usize;

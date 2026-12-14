@@ -143,6 +143,8 @@ pub struct Frame {
     pub fn_env: EnvId,
     /// The generator object whose body this frame runs.
     pub generator: Option<ObjId>,
+    /// The realm of the running function (the VM switches to it while this frame runs).
+    pub realm: u32,
 }
 
 impl Frame {
@@ -222,8 +224,21 @@ pub struct Intrinsics {
     pub async_disposable_stack_proto: Option<ObjId>,
     pub errors: Vec<(String, ObjId, ObjId)>,
     pub array_values: Option<ObjId>,
+    pub array_ctor: Option<ObjId>,
+    pub shadow_realm_proto: Option<ObjId>,
     pub throw_type_error: Option<ObjId>,
     pub eval: Option<ObjId>,
+}
+
+/// The per-realm part of the VM (9.3 Realms) for realms not running now; the running realm's state lives in
+/// the `Vm` fields themselves (`intr`, `global`, …) and is swapped in and out by `switch_realm`.
+pub struct RealmState {
+    pub intr: Intrinsics,
+    pub global: ObjId,
+    pub global_env: EnvId,
+    pub global_lex: BTreeMap<JsStr, (Value, bool)>,
+    pub template_cache: Vec<(usize, ObjId)>,
+    pub regexp_statics: Vec<Value>,
 }
 
 pub struct WellKnown {
@@ -286,6 +301,12 @@ pub struct Vm {
     /// The legacy RegExp static values (input, lastMatch, lastParen, leftContext, rightContext, $1-$9);
     /// `Empty` = invalidated by a match of a subclass instance.
     pub regexp_statics: Vec<Value>,
+    /// The running realm (0 = the first one).
+    pub cur_realm: u32,
+    /// Every realm's state when more than one exists (the running one's entry is a placeholder).
+    pub realms: Vec<RealmState>,
+    /// The [[Realm]] of functions made in realms other than 0.
+    pub fn_realms: BTreeMap<u32, u32>,
 }
 
 pub type Res<T> = Result<T, Value>;
@@ -359,6 +380,9 @@ impl Vm {
             modules: Vec::new(),
             script_name: alloc::string::String::new(),
             regexp_statics: Vec::new(),
+            cur_realm: 0,
+            realms: Vec::new(),
+            fn_realms: BTreeMap::new(),
         };
         vm.global_env = vm.alloc_env(None, 0, NO_SCOPE);
         crate::builtins::setup(&mut vm);
@@ -384,12 +408,127 @@ impl Vm {
         if self.free_objects.is_empty() && self.objects.len() % 4096 == 0 {
             self.over_memory();
         }
-        if let Some(i) = self.free_objects.pop() {
+        let callable = self.cur_realm != 0 && o.is_callable();
+        let id = if let Some(i) = self.free_objects.pop() {
             self.objects[i as usize] = Some(o);
-            return ObjId(i);
+            ObjId(i)
+        } else {
+            self.objects.push(Some(o));
+            ObjId((self.objects.len() - 1) as u32)
+        };
+        if callable {
+            self.fn_realms.insert(id.0, self.cur_realm);
         }
-        self.objects.push(Some(o));
-        ObjId((self.objects.len() - 1) as u32)
+        id
+    }
+
+    // ------------------------------------------------------------------ realms (9.3)
+
+    /// Makes realm `r` the running one (swaps the realm-specific fields).
+    pub fn switch_realm(&mut self, r: u32) {
+        if r == self.cur_realm || (r as usize) >= self.realms.len() {
+            return;
+        }
+        let cur = self.cur_realm as usize;
+        for idx in [cur, r as usize] {
+            let st = &mut self.realms[idx];
+            core::mem::swap(&mut self.intr, &mut st.intr);
+            core::mem::swap(&mut self.global, &mut st.global);
+            core::mem::swap(&mut self.global_env, &mut st.global_env);
+            core::mem::swap(&mut self.global_lex, &mut st.global_lex);
+            core::mem::swap(&mut self.template_cache, &mut st.template_cache);
+            core::mem::swap(&mut self.regexp_statics, &mut st.regexp_statics);
+        }
+        self.cur_realm = r;
+    }
+
+    /// The realm of function `o` (bound functions and proxies: their target's); revoked proxies give the
+    /// running realm.
+    pub fn fn_realm(&self, o: ObjId) -> u32 {
+        if self.realms.is_empty() {
+            return 0;
+        }
+        let mut cur = o;
+        for _ in 0..10_000 {
+            match &self.obj(cur).kind {
+                Kind::Bound { target, .. } => cur = *target,
+                Kind::Proxy { target: Some(t), .. } => cur = *t,
+                Kind::Proxy { .. } => return self.cur_realm,
+                _ => return self.fn_realms.get(&cur.0).copied().unwrap_or(0),
+            }
+        }
+        self.cur_realm
+    }
+
+    /// GetFunctionRealm (7.3.24): TypeError for a revoked proxy.
+    pub fn get_function_realm(&mut self, o: ObjId) -> Res<u32> {
+        let mut cur = o;
+        for _ in 0..10_000 {
+            match &self.obj(cur).kind {
+                Kind::Bound { target, .. } => cur = *target,
+                Kind::Proxy { target: Some(t), .. } => cur = *t,
+                Kind::Proxy { .. } => return self.type_error("Cannot get the realm of a revoked proxy"),
+                _ => return Ok(if self.realms.is_empty() { 0 } else { self.fn_realms.get(&cur.0).copied().unwrap_or(0) }),
+            }
+        }
+        Ok(self.cur_realm)
+    }
+
+    /// The intrinsic objects of a realm as a flat list (the same order for every realm).
+    fn intrinsic_list(i: &Intrinsics) -> Vec<Option<ObjId>> {
+        let mut v = alloc::vec![
+            i.object_proto, i.function_proto, i.array_proto, i.string_proto, i.number_proto, i.boolean_proto, i.symbol_proto,
+            i.bigint_proto, i.error_proto, i.iterator_proto, i.array_iter_proto, i.generator_proto, i.generator_function_proto,
+            i.promise_proto, i.promise_ctor, i.async_function_proto, i.async_generator_proto, i.async_generator_function_proto,
+            i.async_from_sync_proto, i.async_iterator_proto, i.map_proto, i.set_proto, i.weakmap_proto, i.weakset_proto,
+            i.map_iter_proto, i.set_iter_proto, i.weakref_proto, i.finreg_proto, i.arraybuffer_proto, i.arraybuffer_ctor,
+            i.sab_proto, i.sab_ctor, i.typed_array_proto, i.dataview_proto, i.date_proto, i.string_iter_proto, i.regexp_proto,
+            i.regexp_ctor, i.regexp_string_iter_proto, i.iterator_ctor, i.iter_helper_proto, i.wrap_valid_proto,
+            i.disposable_stack_proto, i.async_disposable_stack_proto, i.array_values, i.throw_type_error, i.eval, i.array_ctor,
+            i.shadow_realm_proto,
+        ];
+        v.extend(i.ta_ctors.iter().copied());
+        v.extend(i.ta_protos.iter().copied());
+        for (_, a, b) in &i.errors {
+            v.push(Some(*a));
+            v.push(Some(*b));
+        }
+        v
+    }
+
+    /// The same intrinsic as `o` (of the running realm) in realm `r`.
+    fn intrinsic_in_realm(&self, o: Option<ObjId>, r: u32) -> Option<ObjId> {
+        let o = o?;
+        let st = self.realms.get(r as usize)?;
+        let mine = Self::intrinsic_list(&self.intr);
+        let k = mine.iter().position(|x| *x == Some(o))?;
+        Self::intrinsic_list(&st.intr).get(k).copied().flatten().or(Some(o))
+    }
+
+    /// $262.createRealm: a new realm with its own intrinsics and global object; returns its global.
+    pub fn create_realm(&mut self) -> ObjId {
+        self.create_realm_inner(true)
+    }
+
+    /// A new realm (the last of `realms`); `test262` adds the `$262` object to its global.
+    pub fn create_realm_inner(&mut self, test262: bool) -> ObjId {
+        if self.realms.is_empty() {
+            self.realms.push(RealmState { intr: Intrinsics::default(), global: self.global, global_env: self.global_env, global_lex: BTreeMap::new(), template_cache: Vec::new(), regexp_statics: Vec::new() });
+        }
+        let genv = self.alloc_env(None, 0, NO_SCOPE);
+        self.realms.push(RealmState { intr: Intrinsics::default(), global: self.global, global_env: genv, global_lex: BTreeMap::new(), template_cache: Vec::new(), regexp_statics: Vec::new() });
+        let id = (self.realms.len() - 1) as u32;
+        let saved = self.cur_realm;
+        let dda = self.htmldda;
+        self.switch_realm(id);
+        crate::builtins::setup(self);
+        if test262 {
+            crate::builtins::setup_test262(self);
+        }
+        let g = self.global;
+        self.htmldda = dda;
+        self.switch_realm(saved);
+        g
     }
 
     pub fn alloc_env(&mut self, parent: Option<EnvId>, n: u32, scope: Option<Rc<ScopeInfo>>) -> EnvId {
@@ -1609,6 +1748,16 @@ impl Vm {
         o
     }
 
+    /// The TypeError of calling a class constructor, made in the constructor's realm (10.2.1 step 2).
+    fn class_call_error(&mut self, f: ObjId) -> Value {
+        let saved = self.cur_realm;
+        let r = self.fn_realm(f);
+        self.switch_realm(r);
+        let e = self.make_error("TypeError", "Class constructor cannot be invoked without 'new'");
+        self.switch_realm(saved);
+        e
+    }
+
     /// Call(F, thisValue, args).
     pub fn call(&mut self, f: &Value, this: Value, args: &[Value]) -> Res<Value> {
         let Value::Obj(fo) = f else { return self.type_error("not a function") };
@@ -1618,6 +1767,7 @@ impl Vm {
             Native(NativeFn),
             Bound(ObjId, Value, Vec<Value>),
             Proxy,
+            Wrapped,
             No,
         }
         let k = match &self.obj(fo).kind {
@@ -1625,6 +1775,7 @@ impl Vm {
             Kind::Native { f, .. } => K::Native(*f),
             Kind::Bound { target, this, args } => K::Bound(*target, this.clone(), args.clone()),
             Kind::Proxy { call: true, .. } => K::Proxy,
+            Kind::Wrapped { .. } => K::Wrapped,
             _ => K::No,
         };
         match k {
@@ -1634,7 +1785,11 @@ impl Vm {
                 }
                 self.native_depth += 1;
                 let saved = self.current_native.replace(fo);
+                let realm = self.cur_realm;
+                let fr = self.fn_realm(fo);
+                self.switch_realm(fr);
                 let r = nf(self, this, args, None);
+                self.switch_realm(realm);
                 self.current_native = saved;
                 self.native_depth -= 1;
                 r
@@ -1646,20 +1801,26 @@ impl Vm {
             K::Closure => {
                 if let Kind::Function(c) = &self.obj(fo).kind {
                     if c.is_class_ctor {
-                        return self.type_error("Class constructor cannot be invoked without 'new'");
+                        return Err(self.class_call_error(fo));
                     }
                 }
                 if self.native_depth > 400 {
                     return self.throw("RangeError", "Maximum call stack size exceeded");
                 }
+                let realm = self.cur_realm;
                 let depth = self.frames.len();
-                self.push_call_frame(fo, this, args.to_vec(), None)?;
+                if let Err(e) = self.push_call_frame(fo, this, args.to_vec(), None) {
+                    self.switch_realm(realm);
+                    return Err(e);
+                }
                 self.native_depth += 1;
                 let r = self.run(depth);
                 self.native_depth -= 1;
+                self.switch_realm(realm);
                 r
             }
             K::Proxy => crate::proxy::call(self, fo, this, args),
+            K::Wrapped => crate::shadow::call_wrapped(self, fo, this, args),
             K::No => self.type_error("not a function"),
         }
     }
@@ -1692,7 +1853,11 @@ impl Vm {
                 }
                 self.native_depth += 1;
                 let saved = self.current_native.replace(fo);
+                let realm = self.cur_realm;
+                let fr = self.fn_realm(fo);
+                self.switch_realm(fr);
                 let r = nf(self, Value::Undefined, args, Some(nt));
+                self.switch_realm(realm);
                 self.current_native = saved;
                 self.native_depth -= 1;
                 r
@@ -1704,11 +1869,16 @@ impl Vm {
             }
             K::Proxy => crate::proxy::construct(self, fo, args, nt),
             K::Closure => {
+                let realm = self.cur_realm;
                 let depth = self.frames.len();
-                self.push_call_frame(fo, Value::Undefined, args.to_vec(), Some(nt))?;
+                if let Err(e) = self.push_call_frame(fo, Value::Undefined, args.to_vec(), Some(nt)) {
+                    self.switch_realm(realm);
+                    return Err(e);
+                }
                 self.native_depth += 1;
                 let r = self.run(depth);
                 self.native_depth -= 1;
+                self.switch_realm(realm);
                 r
             }
         }
@@ -1719,7 +1889,11 @@ impl Vm {
         let p = self.get(nt, &PropKey::from_str("prototype"))?;
         Ok(match p {
             Value::Obj(o) => Some(o),
-            _ => default,
+            _ => {
+                // The intrinsic default of the constructor's realm (GetFunctionRealm).
+                let r = self.get_function_realm(nt)?;
+                if r != self.cur_realm { self.intrinsic_in_realm(default, r) } else { default }
+            }
         })
     }
 
@@ -1732,6 +1906,8 @@ impl Vm {
             Kind::Function(c) => (c.template.clone(), c.env, c.ctor),
             _ => return self.type_error("not a function"),
         };
+        let realm = self.fn_realm(fo);
+        self.switch_realm(realm);
 
         let Some(code) = t.code.borrow().clone() else { return self.type_error("function has no code") };
         let info = code.scopes.first().cloned();
@@ -1795,6 +1971,7 @@ impl Vm {
             is_construct: new_target.is_some(),
             fn_env: env,
             generator: None,
+            realm,
         });
         Ok(())
     }
@@ -1806,7 +1983,7 @@ impl Vm {
         let genv = self.global_env;
         let env = self.alloc_env(Some(genv), n, info);
         let depth = self.frames.len();
-        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None });
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None, realm: self.cur_realm });
         let r = self.run(depth);
         self.frames.truncate(depth);
         match r {
@@ -2429,6 +2606,12 @@ impl Vm {
                 self.gc();
             }
             let fi = self.frames.len().wrapping_sub(1);
+            if let Some(f) = self.frames.get(fi) {
+                if f.realm != self.cur_realm {
+                    let r = f.realm;
+                    self.switch_realm(r);
+                }
+            }
             let Some(frame) = self.frames.get_mut(fi) else { return Ok(Some(Value::Undefined)) };
             let Some(op) = frame.code.ops.get(frame.pc).cloned() else {
                 return self.do_return(Value::Undefined, depth);
@@ -4478,7 +4661,7 @@ impl Vm {
         if self.frames.len() as u32 >= self.limits.max_call_depth {
             return self.throw("RangeError", "Maximum call stack size exceeded");
         }
-        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None });
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None, realm: self.cur_realm });
         Ok(())
     }
 
@@ -4500,7 +4683,7 @@ impl Vm {
         let genv = self.global_env;
         let env = self.alloc_env(Some(genv), n, info);
         let depth = self.frames.len();
-        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None });
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None, realm: self.cur_realm });
         self.native_depth += 1;
         let r = self.run(depth);
         self.native_depth -= 1;
@@ -4523,7 +4706,7 @@ impl Vm {
         let genv = self.global_env;
         let env = self.alloc_env(Some(genv), n, info);
         let depth = self.frames.len();
-        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None });
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None, realm: self.cur_realm });
         self.native_depth += 1;
         let r = self.run(depth);
         self.native_depth -= 1;
@@ -5245,7 +5428,7 @@ impl Vm {
         if let Value::Obj(fo) = &callee {
             if let Kind::Function(c) = &self.obj(*fo).kind {
                 if c.is_class_ctor {
-                    return self.type_error("Class constructor cannot be invoked without 'new'");
+                    return Err(self.class_call_error(*fo));
                 }
                 return self.push_call_frame(*fo, this, args, None);
             }
@@ -5312,6 +5495,20 @@ impl Vm {
             vals.push(Value::Obj(*a));
             vals.push(Value::Obj(*b));
         }
+        for (k, st) in self.realms.iter().enumerate() {
+            if k as u32 == self.cur_realm {
+                continue;
+            }
+            vals.push(Value::Obj(st.global));
+            envs.push(st.global_env);
+            vals.extend(Self::intrinsic_list(&st.intr).into_iter().flatten().map(Value::Obj));
+            for (v, _) in st.global_lex.values() {
+                vals.push(v.clone());
+            }
+            for (_, o) in &st.template_cache {
+                vals.push(Value::Obj(*o));
+            }
+        }
         loop {
             if let Some(v) = vals.pop() {
                 if let Value::Obj(o) = v {
@@ -5351,6 +5548,9 @@ impl Vm {
                 Some(_) => {
                     *slot = None;
                     self.free_objects.push(i as u32);
+                    if !self.fn_realms.is_empty() {
+                        self.fn_realms.remove(&(i as u32));
+                    }
                 }
                 None => {}
             }

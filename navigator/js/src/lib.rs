@@ -28,6 +28,7 @@ mod uri;
 mod selfhost;
 mod extras;
 mod base64;
+mod shadow;
 mod strings;
 mod typed;
 mod value;

@@ -232,6 +232,10 @@ pub enum Kind {
     ImportRef { env: crate::vm::EnvId, slot: u32 },
     /// An object made by JSON.rawJSON ([[IsRawJSON]]).
     RawJson,
+    /// A ShadowRealm object: the index of its realm.
+    ShadowRealm(u32),
+    /// A wrapped function exotic object (ShadowRealm): calls cross realms with wrapped values.
+    Wrapped { target: ObjId },
     /// A module namespace exotic object (10.4.6).
     Namespace(Box<crate::module::Namespace>),
 }
@@ -251,7 +255,7 @@ impl Object {
         Object { proto, extensible: true, props: PropMap::default(), kind, private: Vec::new(), mark: false }
     }
     pub fn is_callable(&self) -> bool {
-        matches!(self.kind, Kind::Function(_) | Kind::Native { .. } | Kind::Bound { .. } | Kind::Proxy { call: true, .. })
+        matches!(self.kind, Kind::Function(_) | Kind::Native { .. } | Kind::Bound { .. } | Kind::Proxy { call: true, .. } | Kind::Wrapped { .. })
     }
 }
 
@@ -285,6 +289,7 @@ pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::
         }
         Kind::BigInt(v) => out.push(v.clone()),
         Kind::ImportRef { env, .. } => envs.push(*env),
+        Kind::Wrapped { target } => out.push(Value::Obj(*target)),
         Kind::Namespace(ns) => out.extend(ns.refs.iter().cloned()),
         Kind::Proxy { target, handler, .. } => {
             out.extend(target.map(Value::Obj));
