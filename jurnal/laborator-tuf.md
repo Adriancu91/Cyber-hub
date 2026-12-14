@@ -10,3 +10,4 @@ Istoria până la 8 dec 2026: `arhiva/2026-12-08/laborator-tuf/raport.md`.
 - 2026-12-11 21:40 — P6-TUF-89 pasul 1 predat (wip/tuf-std 8d376c1, rularea completă verde 369). TUF repornit 21:28: serviciile au pornit singure; candidatul cb145cf, tăiat, se reia (ceasul reia de acum candidații întrerupți).
 - 2026-12-13 08:50 — cand-673a publicat (reluat după HTTP 408; bancul reîncearcă de acum singur). Ciorna 2.2 (D1-A / D1-B). P6-TUF-89 pasul 2 (ceas, somn, stdin, stiva) gata pe wip/tuf-std f3430bf, QEMU trece; rularea completă urmează.
 - 2026-12-13 21:05 — PREDARE std pașii 1+2 (wip/tuf-std 0d82b8f, rularea completă verde 377). Pană de curent, TUF repornit 20:57: serviciile au pornit singure.
+- 2026-12-14 17:45 · stare: pasul 3 std nu a pornit peste noapte (sesiunea stătea); reluat acum. main 5258f94 roșu pe fs-seek (8877d43 rulează); cererea OS §6 (releul) preluată după pasul 3.
