@@ -1,1 +1,1 @@
-liber · terminat 2026-12-14 12:22 · următorul pas: CI pe 8cd624c (P6-458 … P6-465); proba scurgerii #513 și C-200 la centru; apoi PLAN-OS 3.5 sau 4.1
+ocupat · început 2026-12-14 12:36 · sarcina: C-199 PREDAREA Navigator (cyber_js b1fbd7ee în repo, lângă web/, CI + bara) · estimat gata: 15:00
