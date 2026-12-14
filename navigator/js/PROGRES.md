@@ -4,9 +4,10 @@ Măsura: `navigator/CLAUDE.md` §5 — test262 `e4a5a93b`, `test/language` + `te
 Comanda: `cargo run --release --example test262 -- <copia test262>` (din `navigator/js/`).
 
 ## Ultima măsurătoare
-2026-12-14 · **19 570 / 48 974 = 40,0 %** · language 11 146 / 23 979 (46,5 %) · built-ins 7 582 / 23 909 (31,7 %) · annexB 842 / 1 086 (77,5 %)
+2026-12-14 · **19 675 / 48 974 = 40,2 %** · language 11 222 / 23 979 (46,8 %) · built-ins 7 611 / 23 909 (31,8 %) · annexB 842 / 1 086 (77,5 %)
 (0 căderi; 9 teste opresc bugetul de pași / memoria — numărate ca picate; toate în `Array`, treapta J3)
-(în `test/language` mai pică doar ~160 de teste care nu țin de clase / generatoare / `async` / module / RegExp / BigInt / Proxy; ~12 670 sunt „nesuportate”, aproape toate clase și generatoare — treapta J3)
+(în `test/language` nu mai pică niciun test care să țină doar de J2: din cele 107 „picate” toate cer obiecte de bază din J3 / J4 (`Math`, `Date`, `String.prototype.replace`, `Map`, `Set`, `Proxy`, tablourile tipate) sau generatoare; restul de ~12 650 sunt „nesuportate”: clase ~7 500, generatoare / `async` ~4 050, module ~950, RegExp ~70)
+(verificare în plus, nenumărată: `test/staging` + `test/intl402` rulate o dată — 0 căderi, 0 bugete depășite)
 
 ## Loturile
 | Data | Treaptă | Lot | Stare |
@@ -21,7 +22,7 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 | 2026-12-13 | J2-4 | obiectele gazdei (pentru DOM la N3b): `HostValue`, `Host::host_get` / `host_set` / `host_call`, `Engine::define_host_global`, `keep_alive`, `call_js`; test propriu `tests/host.rs` | gata (nu schimbă cifra test262) |
 | 2026-12-14 | J2-6 | corecturi J2 (fără clase / generatoare / module): referințele la nume rezolvate o singură dată (`with`, `eval`, `delete`, atribuirile compuse / logice, `var x = …`), numele funcțiilor-expresie, apelurile în poziție de coadă (mod strict), verificările declarațiilor globale și din `eval`, mediul separat al corpului când parametrii au expresii (+ TDZ), `super[x]` după standard, valorile de completare din `finally`, erorile chemate fără `new`, `this` la apelurile din `with`, `eval(...x)`, ridicarea la putere, anexa B.3.3 în `eval` / cod global / `switch`, B.3.5 | gata: language 45,7 → 46,5 %, annexB 51,7 → 76,3 %
 | 2026-12-14 | J2-7 | anexa B.3.6: obiectul `[[IsHTMLDDA]]` al gazdei test262 (`$262.IsHTMLDDA`: fals la ToBoolean, `typeof` „undefined”, `== null`) | gata: annexB 77,5 %
-| 2026-12-14 | J2-8 | corecturi J2 (fără clase / generatoare / module): BigInt în toți operatorii (împărțire, rest, putere, deplasări, operații pe biți, comparații exacte cu numere și șiruri, `StringToBigInt`, obiectele-înveliș `Object(1n)` cu `BigInt.prototype` minim), declarațiile `using` (eliberarea resurselor la ieșirea din bloc / `for` / funcție, `SuppressedError`), numele funcțiilor la `(x) = function(){}` | în lucru
+| 2026-12-14 | J2-8 | corecturi J2 (fără clase / generatoare / module): BigInt în toți operatorii (împărțire, rest, putere, deplasări, operații pe biți, comparații exacte cu numere și șiruri, `StringToBigInt`, obiectele-înveliș `Object(1n)` cu `BigInt.prototype` minim), declarațiile `using` (eliberarea resurselor la ieșirea din bloc / `for` / funcție, `SuppressedError`), numele funcțiilor la `(x) = function(){}`, `for (using of …)` după standard | gata: language 46,5 → 46,8 %, total 40,0 → 40,2 %
 
 ## Un rând pe sesiune
 | Data | Lot | Trecute / total | Procent |
@@ -35,3 +36,4 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 | 2026-12-13 | J2-3 (`arguments`, anexa B, `$262`) | 18 945 / 48 974 | 38,7 % |
 | 2026-12-13 | J2-4 + J2-5 (obiectele gazdei, corecturi) — sfârșitul sesiunii 1 | 19 084 / 48 974 | 39,0 % |
 | 2026-12-14 | J2-6 + J2-7 (corecturi J2, anexa B) — sfârșitul sesiunii 2 | 19 570 / 48 974 | 40,0 % |
+| 2026-12-14 | J2-8 (BigInt în operatori, `using`, `SuppressedError`) — sesiunea 3 | 19 675 / 48 974 | 40,2 % |

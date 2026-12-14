@@ -101,3 +101,24 @@ fn annex_b_block_functions_and_super() {
     // super[key]: the home object's prototype is read before the key is converted.
     assert_eq!(run("var p = {v: 1}; var o = { __proto__: p, m() { super.v += 1; return [this.v, p.v] } }; print(o.m())"), "2,1");
 }
+
+#[test]
+fn bigint_operators() {
+    assert_eq!(run("print(7n / 2n, -7n / 2n, -7n % 2n, 2n ** 64n, -5n >> 1n, 1n << 70n)"), "3 -3 -1 18446744073709551616 -3 1180591620717411303424");
+    assert_eq!(run("print(-5n & 3n, -5n | 3n, -5n ^ 3n, ~5n, Object(2n) * 3n, (255n).toString(16))"), "3 -5 -8 -6 6 ff");
+    // Exact comparisons with Numbers and strings (StringToBigInt).
+    assert_eq!(run("print(2n ** 64n == 18446744073709551616, 900719925474099102n == '900719925474099101', 1n > '0.', 1n < 1.5, -2n < -1.5)"), "true false false true true");
+    assert_eq!(run("try { 1n / 0n } catch (e) { print(e.name) } try { 1n >>> 0n } catch (e) { print(e.name) }"), "RangeError\nTypeError");
+}
+
+#[test]
+fn using_declarations() {
+    let r = "var log = []; function R(n) { return { [Symbol.dispose]() { log.push(n) } } }";
+    assert_eq!(run(&format!("{r} {{ using a = R(1), b = R(2); log.push(0) }} print(log)")), "0,2,1");
+    assert_eq!(run(&format!("{r} function f() {{ using a = R(1); {{ using b = R(2); return 3 }} }} print(f(), log)")), "3 2,1");
+    assert_eq!(run(&format!("{r} for (using x of [R(1), R(2)]) log.push(0); print(log)")), "0,1,0,2");
+    assert_eq!(run("try { { using a = { [Symbol.dispose]() { throw 1 } }; throw 2 } } catch (e) { print(e.name, e.error, e.suppressed) }"), "SuppressedError 1 2");
+    assert_eq!(run("try { { using a = 1 } } catch (e) { print(e.name) }"), "TypeError");
+    // `(x) = function () {}` is not a NamedEvaluation.
+    assert_eq!(run("var f; (f) = function () {}; print('[' + f.name + ']')"), "[]");
+}

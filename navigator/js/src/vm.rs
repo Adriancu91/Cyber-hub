@@ -386,7 +386,7 @@ impl Vm {
         Ok(())
     }
 
-    /// DisposeResources (9.4.?): calls the dispose methods in reverse order; errors are chained with
+    /// DisposeResources: calls the dispose methods in reverse order; errors are chained with
     /// SuppressedError. `completion` = Some(exception) when the scope is left by a throw.
     fn dispose_resources(&mut self, st: &Value, mut completion: Option<Value>) -> Res<()> {
         let list = match st {
