@@ -244,3 +244,29 @@ Nu apar erori sau avertismente.
 
 **Abateri:** nu apar erori sau avertismente. Placa raporteaza incarcarea 0, desi consuma peste 100 W, iar testul 3/3 nu este terminat.
 
+2026-12-14 04:36 tura 276
+**Ce ruleaza:** lista automata e la ultimul test din 3 (test-placa pe date reale, 400.000 de pasi, salvare la fiecare 20.000). Calculatorul e pornit de aproximativ 9 ore si 37 de minute.
+
+**Placa video:** 49 °C, fara incetinire. Ceasurile sunt 1785 MHz (nucleu) si 9501 MHz (memorie). Incarcarea e mica: 19 la nucleu si 16 la memorie (valori brute). Consuma intre 106 si 113 W, din limita de 290 W.
+
+**Memorie:** 4,9 GiB folositi si aproximativ 123 GiB liberi.
+
+**Retea:** conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Randurile noi nu arata pasul curent, viteza sau pierderile testului, deci progresul lui nu se poate vedea de aici.
+
+2026-12-14 04:47 tura 281
+**Ce ruleaza:** lista automata, pasul 3 din 3: testul pe placa video cu date reale (400.000 de pasi, lot 6). Calculatorul e pornit de aproximativ 9 ore si 47 de minute.
+
+**Placa video:** 50,5 °C, consum de aproximativ 106 W din limita de 290 W, ceasuri 1785 MHz (nucleu) si 9501 MHz (memorie). Placa e la performanta maxima (P0) si nu e franata de caldura.
+
+**Memoria:** sunt folositi aproximativ 4,9 GiB, iar aproximativ 123 GiB sunt liberi. Reteaua functioneaza (100 Mb/s).
+
+**De urmarit:** placa raporteaza incarcare 0, desi testul e in lucru. Randurile noi nu arata pasi, viteza sau pierderi, deci progresul testului nu se vede de aici. Nu apar erori sau avertismente.
+
+2026-12-14 04:58 tura 286
+**Ruleaza acum:** lista automata, ultimul pas (3 din 3), un test pe placa video cu date reale: 400.000 de pasi, cu salvare la fiecare 20.000. Jurnalul nu arata inca pasul atins, viteza sau pierderile.
+**Placa video:** 50,7 °C, consuma ~106 W din limita de 290 W, nucleu la 1785 MHz si memorie la 9501 MHz. Ruleaza la performanta maxima, fara incetinire din cauza caldurii.
+**Calculatorul:** pornit de ~9 h 58 min; memorie libera ~123 GiB, folosita ~4,9 GiB. Reteaua e conectata (100 Mb/s).
+**Abateri:** nicio eroare si niciun avertisment. Testul nu s-a terminat inca.
+
