@@ -243,3 +243,13 @@ try { JSON.parse('{a:1}') } catch (e) { print(e.constructor.name) }
 fn bigint_function() {
     assert_eq!(run("print(BigInt(10) + 1n, BigInt('0x10'), BigInt.asIntN(8, 255n), BigInt.asUintN(8, -1n), BigInt.asIntN(64, -5n)); try { BigInt(1.5) } catch (e) { print(e.constructor.name) }"), "11 16 -1 255 -5\nRangeError");
 }
+
+#[test]
+fn binary_data() {
+    assert_eq!(run("var a = new Uint8Array([1, 2, 300]); a[1] = -1; print(a.join(), a.length, a.byteLength)"), "1,255,44 3 3");
+    assert_eq!(run("var b = new ArrayBuffer(8); var d = new DataView(b); d.setFloat64(0, 1.5); print(new Uint8Array(b)[0], d.getFloat64(0))"), "63 1.5");
+    assert_eq!(run("var c = new Uint8ClampedArray([1.5, 2.5, -3, 999]); print(c.join())"), "2,2,0,255");
+    assert_eq!(run("var f = new Float16Array([1/3, 65520, 0.1]); print(f[0], f[1], f[2])"), "0.333251953125 Infinity 0.0999755859375");
+    assert_eq!(run("var r = new ArrayBuffer(4, {maxByteLength: 8}); var t = new Int16Array(r); r.resize(8); print(t.length, Object.isFrozen(Object.freeze(new Int8Array(0))))"), "4 true");
+    assert_eq!(run("var x = new BigInt64Array([-1n]); print(new BigUint64Array(x.buffer)[0], [...new Int8Array([3, 1, 2]).sort()].join())"), "18446744073709551615 1,2,3");
+}

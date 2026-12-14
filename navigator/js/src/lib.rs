@@ -19,6 +19,7 @@ mod json_check;
 mod math;
 mod object;
 mod promise;
+mod typed;
 mod value;
 pub mod vm;
 pub mod lexer;

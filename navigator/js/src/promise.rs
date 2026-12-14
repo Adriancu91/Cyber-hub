@@ -394,7 +394,7 @@ pub fn promise_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjI
     out
 }
 
-fn species_constructor(vm: &mut Vm, o: ObjId, default: Value) -> Res<Value> {
+pub(crate) fn species_constructor(vm: &mut Vm, o: ObjId, default: Value) -> Res<Value> {
     let c = vm.get(o, &PropKey::from_str("constructor"))?;
     if c.is_undefined() {
         return Ok(default);

@@ -202,6 +202,14 @@ pub struct Intrinsics {
     pub set_iter_proto: Option<ObjId>,
     pub weakref_proto: Option<ObjId>,
     pub finreg_proto: Option<ObjId>,
+    pub arraybuffer_proto: Option<ObjId>,
+    pub arraybuffer_ctor: Option<ObjId>,
+    pub sab_proto: Option<ObjId>,
+    pub sab_ctor: Option<ObjId>,
+    pub typed_array_proto: Option<ObjId>,
+    pub ta_ctors: Vec<Option<ObjId>>,
+    pub ta_protos: Vec<Option<ObjId>>,
+    pub dataview_proto: Option<ObjId>,
     pub errors: Vec<(String, ObjId, ObjId)>,
     pub array_values: Option<ObjId>,
     pub throw_type_error: Option<ObjId>,
@@ -722,6 +730,11 @@ impl Vm {
 
     pub fn get_own_property(&self, o: ObjId, k: &PropKey) -> Option<Desc> {
         let obj = self.obj(o);
+        if let Kind::TypedArray(v) = &obj.kind {
+            if let Some(i) = crate::typed::canonical_numeric(k) {
+                return crate::typed::ta_own_desc(self, v, i);
+            }
+        }
         if let Some(p) = obj.props.get(k) {
             let mut d = Desc::from_prop(p);
             if let Some((env, slot)) = self.arg_mapping(o, k) {
@@ -741,6 +754,11 @@ impl Vm {
 
     /// ValidateAndApplyPropertyDescriptor via OrdinaryDefineOwnProperty, with the Array exotic rules.
     pub fn define_own_property(&mut self, o: ObjId, k: PropKey, d: Desc) -> Res<bool> {
+        if let Some(v) = crate::typed::view_of(self, o) {
+            if let Some(i) = crate::typed::canonical_numeric(&k) {
+                return crate::typed::ta_define(self, &v, i, &d);
+            }
+        }
         if let Some((env, slot)) = self.arg_mapping(o, &k) {
             // Arguments exotic [[DefineOwnProperty]] (10.4.4.2).
             let mut nd = d.clone();
@@ -950,6 +968,11 @@ impl Vm {
                     return Ok(true);
                 }
             }
+            if let Some(v) = crate::typed::view_of(self, c) {
+                if let Some(i) = crate::typed::canonical_numeric(k) {
+                    return Ok(crate::typed::valid_index(self, &v, i));
+                }
+            }
             if self.get_own_property(c, k).is_some() {
                 return Ok(true);
             }
@@ -973,6 +996,11 @@ impl Vm {
             if let Kind::Host(id) = self.obj(c).kind {
                 if let Some(v) = self.host_get(id, k) {
                     return Ok(v);
+                }
+            }
+            if let Some(v) = crate::typed::view_of(self, c) {
+                if let Some(i) = crate::typed::canonical_numeric(k) {
+                    return Ok(crate::typed::ta_get(self, &v, i));
                 }
             }
             if let Some(d) = self.get_own_property(c, k) {
@@ -1047,6 +1075,18 @@ impl Vm {
         let mut cur = Some(o);
         let mut own_desc = None;
         while let Some(c) = cur {
+            if let Some(tv) = crate::typed::view_of(self, c) {
+                if let Some(i) = crate::typed::canonical_numeric(&k) {
+                    // TypedArray [[Set]] (10.4.5.6).
+                    if matches!(&receiver, Value::Obj(r) if *r == c) {
+                        crate::typed::ta_set(self, &tv, i, &v)?;
+                        return Ok(true);
+                    }
+                    if !crate::typed::valid_index(self, &tv, i) {
+                        return Ok(true);
+                    }
+                }
+            }
             if let Some(d) = self.get_own_property(c, &k) {
                 own_desc = Some(d);
                 break;
@@ -1099,6 +1139,11 @@ impl Vm {
     }
 
     pub fn delete(&mut self, o: ObjId, k: &PropKey) -> Res<bool> {
+        if let Some(v) = crate::typed::view_of(self, o) {
+            if let Some(i) = crate::typed::canonical_numeric(k) {
+                return Ok(!crate::typed::valid_index(self, &v, i));
+            }
+        }
         match self.get_own_property(o, k) {
             None => Ok(true),
             Some(d) => {
@@ -1118,6 +1163,11 @@ impl Vm {
     pub fn own_keys(&mut self, o: ObjId) -> Res<Vec<PropKey>> {
         let obj = self.obj(o);
         let mut keys = obj.props.keys();
+        if let Kind::TypedArray(v) = &obj.kind {
+            let mut idx = crate::typed::ta_index_keys(self, v);
+            idx.extend(keys);
+            return Ok(idx);
+        }
         if let Kind::String(s) = &obj.kind {
             let mut idx: Vec<PropKey> = (0..s.len() as u32).map(PropKey::index).collect();
             keys.retain(|k| k.array_index().is_none_or(|i| i as usize >= s.len()));
@@ -1128,6 +1178,11 @@ impl Vm {
     }
 
     pub fn prevent_extensions(&mut self, o: ObjId) -> bool {
+        if let Some(v) = crate::typed::view_of(self, o) {
+            if !crate::typed::ta_fixed_length(self, &v) {
+                return false;
+            }
+        }
         if let Some(obj) = self.obj_mut(o) {
             obj.extensible = false;
         }

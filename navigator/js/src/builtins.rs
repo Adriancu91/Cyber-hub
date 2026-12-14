@@ -649,6 +649,25 @@ pub fn setup(vm: &mut Vm) {
     method(vm, reflect, "construct", 2, reflect_construct);
     method(vm, reflect, "has", 2, reflect_has);
     method(vm, reflect, "defineProperty", 3, reflect_define_property);
+    for (n, l, f) in [
+        ("deleteProperty", 2, reflect_delete_property as NativeFn),
+        ("get", 2, reflect_get),
+        ("getOwnPropertyDescriptor", 2, reflect_get_own_property_descriptor),
+        ("isExtensible", 1, reflect_is_extensible),
+        ("preventExtensions", 1, reflect_prevent_extensions),
+        ("set", 3, reflect_set),
+        ("setPrototypeOf", 2, reflect_set_prototype_of),
+    ] {
+        method(vm, reflect, n, l, f);
+    }
+    {
+        let tag = vm.wk.to_string_tag;
+        if let Some(o) = vm.obj_mut(reflect) {
+            o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("Reflect"), false, false, true));
+        }
+    }
+    method(vm, math, "f16round", 1, crate::typed::math_f16round);
+    setup_binary_data(vm);
 }
 
 fn getter_setter_proto(vm: &mut Vm, object_proto: ObjId) {
@@ -1123,38 +1142,51 @@ fn object_entries(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> 
     Ok(Value::Obj(vm.new_array(v)))
 }
 
-fn set_integrity(vm: &mut Vm, o: ObjId, frozen: bool) {
-    if let Some(obj) = vm.obj_mut(o) {
-        obj.extensible = false;
-        let keys = obj.props.keys();
-        for k in keys {
-            if let Some(p) = obj.props.get_mut(&k) {
-                p.configurable = false;
-                if frozen && matches!(p.slot, Slot::Data(_)) {
-                    p.writable = false;
-                }
+/// SetIntegrityLevel (7.3.15): false when [[PreventExtensions]] fails.
+fn set_integrity(vm: &mut Vm, o: ObjId, frozen: bool) -> Res<bool> {
+    if !vm.prevent_extensions(o) {
+        return Ok(false);
+    }
+    let keys = vm.own_keys(o)?;
+    for k in keys {
+        let d = if frozen {
+            match vm.get_own_property(o, &k) {
+                None => continue,
+                Some(cur) if cur.is_accessor() => Desc { configurable: Some(false), ..Desc::default() },
+                Some(_) => Desc { configurable: Some(false), writable: Some(false), ..Desc::default() },
+            }
+        } else {
+            Desc { configurable: Some(false), ..Desc::default() }
+        };
+        vm.define_or_throw(o, k, d)?;
+    }
+    Ok(true)
+}
+
+/// TestIntegrityLevel (7.3.16).
+fn test_integrity(vm: &mut Vm, o: ObjId, frozen: bool) -> Res<bool> {
+    if vm.obj(o).extensible {
+        return Ok(false);
+    }
+    for k in vm.own_keys(o)? {
+        if let Some(d) = vm.get_own_property(o, &k) {
+            if d.configurable == Some(true) {
+                return Ok(false);
+            }
+            if frozen && d.is_data() && d.writable == Some(true) {
+                return Ok(false);
             }
         }
     }
-}
-
-fn test_integrity(vm: &mut Vm, o: ObjId, frozen: bool) -> bool {
-    let obj = vm.obj(o);
-    if obj.extensible {
-        return false;
-    }
-    if let Kind::String(s) = &obj.kind {
-        if !s.is_empty() && !frozen {
-            // string indices are non-configurable
-        }
-    }
-    obj.props.values().all(|p| !p.configurable && (!frozen || !matches!(p.slot, Slot::Data(_)) || !p.writable))
+    Ok(true)
 }
 
 fn object_freeze(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let v = arg(args, 0);
     if let Value::Obj(o) = v {
-        set_integrity(vm, o, true);
+        if !set_integrity(vm, o, true)? {
+            return vm.type_error("Cannot freeze object");
+        }
     }
     Ok(v)
 }
@@ -1162,21 +1194,23 @@ fn object_freeze(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> R
 fn object_seal(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let v = arg(args, 0);
     if let Value::Obj(o) = v {
-        set_integrity(vm, o, false);
+        if !set_integrity(vm, o, false)? {
+            return vm.type_error("Cannot seal object");
+        }
     }
     Ok(v)
 }
 
 fn object_is_frozen(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     Ok(Value::Bool(match arg(args, 0) {
-        Value::Obj(o) => test_integrity(vm, o, true),
+        Value::Obj(o) => test_integrity(vm, o, true)?,
         _ => true,
     }))
 }
 
 fn object_is_sealed(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     Ok(Value::Bool(match arg(args, 0) {
-        Value::Obj(o) => test_integrity(vm, o, false),
+        Value::Obj(o) => test_integrity(vm, o, false)?,
         _ => true,
     }))
 }
@@ -1184,7 +1218,9 @@ fn object_is_sealed(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -
 fn object_prevent_extensions(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let v = arg(args, 0);
     if let Value::Obj(o) = v {
-        vm.prevent_extensions(o);
+        if !vm.prevent_extensions(o) {
+            return vm.type_error("Cannot prevent extensions");
+        }
     }
     Ok(v)
 }
@@ -1726,6 +1762,9 @@ fn array_unshift(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Re
     let len = len_of(vm, o)?;
     let n = args.len() as f64;
     if n > 0.0 {
+        if len + n > 9007199254740991.0 {
+            return vm.type_error("Array length exceeds the maximum");
+        }
         let mut k = len;
         while k > 0.0 {
             vm.charge()?;
@@ -2254,6 +2293,13 @@ fn array_iter_next(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Re
         return Ok(vm.create_iter_result(Value::Undefined, true));
     }
     let len = match &obj {
+        Value::Obj(o) if matches!(vm.obj(*o).kind, Kind::TypedArray(_)) => {
+            let v = crate::typed::view_of(vm, *o);
+            match v.and_then(|v| crate::typed::ta_length(vm, &v)) {
+                Some(n) => n as f64,
+                None => return vm.type_error("typed array is detached or out of bounds"),
+            }
+        }
         Value::Obj(o) => {
             if let Kind::String(s) = &vm.obj(*o).kind {
                 if kind == 3 {
@@ -2514,7 +2560,10 @@ fn string_repeat(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Re
     if s.len() as f64 * n > (1u64 << 28) as f64 {
         return vm.throw("RangeError", "Invalid string length");
     }
-    let mut v = Vec::new();
+    if s.is_empty() || n == 0.0 {
+        return Ok(Value::str(""));
+    }
+    let mut v = Vec::with_capacity(s.len() * n as usize);
     for _ in 0..n as usize {
         vm.charge()?;
         v.extend_from_slice(s.units());
@@ -2832,6 +2881,205 @@ fn reflect_define_property(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<Ob
     Ok(Value::Bool(vm.define_own_property(o, k, d)?))
 }
 
+fn reflect_target(vm: &mut Vm, args: &[Value], name: &str) -> Res<ObjId> {
+    match arg(args, 0) {
+        Value::Obj(o) => Ok(o),
+        _ => {
+            let m = alloc::format!("Reflect.{name} called on non-object");
+            vm.type_error(&m)
+        }
+    }
+}
+
+fn reflect_delete_property(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let o = reflect_target(vm, args, "deleteProperty")?;
+    let k = vm.to_property_key(&arg(args, 1))?;
+    Ok(Value::Bool(vm.delete(o, &k)?))
+}
+
+fn reflect_get(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let o = reflect_target(vm, args, "get")?;
+    let k = vm.to_property_key(&arg(args, 1))?;
+    let r = if args.len() > 2 { args[2].clone() } else { Value::Obj(o) };
+    vm.get_with_receiver(o, &k, r)
+}
+
+fn reflect_get_own_property_descriptor(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let o = reflect_target(vm, args, "getOwnPropertyDescriptor")?;
+    let k = vm.to_property_key(&arg(args, 1))?;
+    match vm.get_own_property(o, &k) {
+        Some(d) => Ok(from_desc(vm, &d)),
+        None => Ok(Value::Undefined),
+    }
+}
+
+fn reflect_is_extensible(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let o = reflect_target(vm, args, "isExtensible")?;
+    Ok(Value::Bool(vm.obj(o).extensible))
+}
+
+fn reflect_prevent_extensions(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let o = reflect_target(vm, args, "preventExtensions")?;
+    Ok(Value::Bool(vm.prevent_extensions(o)))
+}
+
+fn reflect_set(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let o = reflect_target(vm, args, "set")?;
+    let k = vm.to_property_key(&arg(args, 1))?;
+    let r = if args.len() > 3 { args[3].clone() } else { Value::Obj(o) };
+    Ok(Value::Bool(vm.set(o, k, arg(args, 2), r)?))
+}
+
+fn reflect_set_prototype_of(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let o = reflect_target(vm, args, "setPrototypeOf")?;
+    let proto = match arg(args, 1) {
+        Value::Obj(p) => Some(p),
+        Value::Null => None,
+        _ => return vm.type_error("Object prototype may only be an Object or null"),
+    };
+    Ok(Value::Bool(vm.set_prototype_of(o, proto)))
+}
+
+// ---------------------------------------------------------------------- binary data (25.1 - 25.3, 23.2)
+
+fn setup_binary_data(vm: &mut Vm) {
+    use crate::typed as ty;
+    let object_proto = vm.intr.object_proto;
+    let tag = vm.wk.to_string_tag;
+    let sp = vm.wk.species;
+    let set_tag = |vm: &mut Vm, o: ObjId, name: &str| {
+        if let Some(obj) = vm.obj_mut(o) {
+            obj.props.insert(PropKey::Sym(tag), Prop::data(Value::str(name), false, false, true));
+        }
+    };
+    // ArrayBuffer
+    let abp = vm.new_object(object_proto);
+    vm.intr.arraybuffer_proto = Some(abp);
+    let abc = ctor(vm, "ArrayBuffer", 1, ty::ab_construct, abp);
+    vm.intr.arraybuffer_ctor = Some(abc);
+    method(vm, abc, "isView", 1, ty::ab_is_view);
+    getter(vm, abc, PropKey::Sym(sp), "get [Symbol.species]", return_this);
+    getter(vm, abp, PropKey::from_str("byteLength"), "get byteLength", ty::ab_byte_length);
+    getter(vm, abp, PropKey::from_str("detached"), "get detached", ty::ab_detached);
+    getter(vm, abp, PropKey::from_str("maxByteLength"), "get maxByteLength", ty::ab_max_byte_length);
+    getter(vm, abp, PropKey::from_str("resizable"), "get resizable", ty::ab_resizable);
+    method(vm, abp, "resize", 1, ty::ab_resize);
+    method(vm, abp, "slice", 2, ty::ab_slice);
+    method(vm, abp, "transfer", 0, ty::ab_transfer);
+    method(vm, abp, "transferToFixedLength", 0, ty::ab_transfer_fixed);
+    set_tag(vm, abp, "ArrayBuffer");
+    // SharedArrayBuffer
+    let sabp = vm.new_object(object_proto);
+    vm.intr.sab_proto = Some(sabp);
+    let sabc = ctor(vm, "SharedArrayBuffer", 1, ty::sab_construct, sabp);
+    vm.intr.sab_ctor = Some(sabc);
+    getter(vm, sabc, PropKey::Sym(sp), "get [Symbol.species]", return_this);
+    getter(vm, sabp, PropKey::from_str("byteLength"), "get byteLength", ty::sab_byte_length);
+    getter(vm, sabp, PropKey::from_str("growable"), "get growable", ty::sab_growable);
+    getter(vm, sabp, PropKey::from_str("maxByteLength"), "get maxByteLength", ty::sab_max_byte_length);
+    method(vm, sabp, "grow", 1, ty::sab_grow);
+    method(vm, sabp, "slice", 2, ty::sab_slice);
+    set_tag(vm, sabp, "SharedArrayBuffer");
+    // %TypedArray%
+    let tap = vm.new_object(object_proto);
+    vm.intr.typed_array_proto = Some(tap);
+    let tac = vm.make_native("TypedArray", 0, ty::typed_array_abstract, true);
+    value_prop(vm, tac, "prototype", Value::Obj(tap), false, false, false);
+    value_prop(vm, tap, "constructor", Value::Obj(tac), true, false, true);
+    method(vm, tac, "from", 1, ty::ta_from);
+    method(vm, tac, "of", 0, ty::ta_of);
+    getter(vm, tac, PropKey::Sym(sp), "get [Symbol.species]", return_this);
+    getter(vm, tap, PropKey::from_str("buffer"), "get buffer", ty::ta_buffer);
+    getter(vm, tap, PropKey::from_str("byteLength"), "get byteLength", ty::ta_byte_length);
+    getter(vm, tap, PropKey::from_str("byteOffset"), "get byteOffset", ty::ta_byte_offset);
+    getter(vm, tap, PropKey::from_str("length"), "get length", ty::ta_length_getter);
+    getter(vm, tap, PropKey::Sym(tag), "get [Symbol.toStringTag]", ty::ta_to_string_tag);
+    for (n, l, f) in [
+        ("at", 1, ty::ta_at as NativeFn),
+        ("copyWithin", 2, ty::ta_copy_within),
+        ("entries", 0, ty::ta_entries),
+        ("every", 1, ty::ta_every),
+        ("fill", 1, ty::ta_fill),
+        ("filter", 1, ty::ta_filter),
+        ("find", 1, ty::ta_find),
+        ("findIndex", 1, ty::ta_find_index),
+        ("findLast", 1, ty::ta_find_last),
+        ("findLastIndex", 1, ty::ta_find_last_index),
+        ("forEach", 1, ty::ta_for_each),
+        ("includes", 1, ty::ta_includes),
+        ("indexOf", 1, ty::ta_index_of),
+        ("join", 1, ty::ta_join),
+        ("keys", 0, ty::ta_keys),
+        ("lastIndexOf", 1, ty::ta_last_index_of),
+        ("map", 1, ty::ta_map),
+        ("reduce", 1, ty::ta_reduce),
+        ("reduceRight", 1, ty::ta_reduce_right),
+        ("reverse", 0, ty::ta_reverse),
+        ("set", 1, ty::ta_set_method),
+        ("slice", 2, ty::ta_slice),
+        ("some", 1, ty::ta_some),
+        ("sort", 1, ty::ta_sort),
+        ("subarray", 2, ty::ta_subarray),
+        ("toLocaleString", 0, ty::ta_to_locale_string),
+        ("toReversed", 0, ty::ta_to_reversed),
+        ("toSorted", 1, ty::ta_to_sorted),
+        ("with", 2, ty::ta_with),
+    ] {
+        method(vm, tap, n, l, f);
+    }
+    let values = method(vm, tap, "values", 0, ty::ta_values);
+    let itsym = vm.wk.iterator;
+    value_prop_sym(vm, tap, itsym, Value::Obj(values));
+    let array_to_string = vm.intr.array_proto.map(|ap| vm.obj(ap).props.get(&PropKey::from_str("toString")).map(|p| p.slot.clone()));
+    if let Some(Some(Slot::Data(f))) = array_to_string {
+        value_prop(vm, tap, "toString", f, true, false, true);
+    }
+    // The twelve constructors.
+    vm.intr.ta_ctors = vec![None; 12];
+    vm.intr.ta_protos = vec![None; 12];
+    for (i, t) in ty::ALL.iter().enumerate() {
+        let p = vm.new_object(Some(tap));
+        let c = vm.make_native(t.name(), 3, ty::ta_construct, true);
+        if let Some(o) = vm.obj_mut(c) {
+            o.proto = Some(tac);
+            if let Kind::Native { data, .. } = &mut o.kind {
+                *data = Value::Num(i as f64);
+            }
+        }
+        value_prop(vm, c, "prototype", Value::Obj(p), false, false, false);
+        value_prop(vm, p, "constructor", Value::Obj(c), true, false, true);
+        let bpe = Value::Num(t.size() as f64);
+        value_prop(vm, c, "BYTES_PER_ELEMENT", bpe.clone(), false, false, false);
+        value_prop(vm, p, "BYTES_PER_ELEMENT", bpe, false, false, false);
+        let g = vm.global;
+        value_prop(vm, g, t.name(), Value::Obj(c), true, false, true);
+        vm.intr.ta_ctors[i] = Some(c);
+        vm.intr.ta_protos[i] = Some(p);
+    }
+    // DataView
+    let dvp = vm.new_object(object_proto);
+    vm.intr.dataview_proto = Some(dvp);
+    ctor(vm, "DataView", 1, ty::dv_construct, dvp);
+    getter(vm, dvp, PropKey::from_str("buffer"), "get buffer", ty::dv_buffer);
+    getter(vm, dvp, PropKey::from_str("byteLength"), "get byteLength", ty::dv_byte_length);
+    getter(vm, dvp, PropKey::from_str("byteOffset"), "get byteOffset", ty::dv_byte_offset);
+    for (i, t) in ty::ALL.iter().enumerate() {
+        if *t == ty::Ty::U8C {
+            continue;
+        }
+        for (get, f) in [(true, ty::dv_get as NativeFn), (false, ty::dv_set)] {
+            let name = alloc::format!("{}{}", if get { "get" } else { "set" }, ty::dv_stem(*t));
+            let m = method(vm, dvp, &name, if get { 1 } else { 2 }, f);
+            if let Some(o) = vm.obj_mut(m) {
+                if let Kind::Native { data, .. } = &mut o.kind {
+                    *data = Value::Num(i as f64);
+                }
+            }
+        }
+    }
+    set_tag(vm, dvp, "DataView");
+}
+
 // ---------------------------------------------------------------------- $262 (the test262 host object)
 
 /// Defines `$262` (test262 INTERPRETING.md): global, evalScript, gc; realms and agents are not supported.
@@ -2847,7 +3095,7 @@ pub fn setup_test262(vm: &mut Vm) {
     let dda = vm.make_native("", 0, t262_htmldda_call, false);
     vm.htmldda = Some(dda);
     value_prop(vm, o, "IsHTMLDDA", Value::Obj(dda), true, false, true);
-    method(vm, o, "detachArrayBuffer", 1, t262_unsupported);
+    method(vm, o, "detachArrayBuffer", 1, t262_detach);
     let agent = vm.new_object(p);
     value_prop(vm, o, "agent", Value::Obj(agent), true, false, true);
     for n in ["start", "broadcast", "getReport", "sleep", "monotonicNow"] {
@@ -2870,6 +3118,11 @@ fn t262_gc(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value
         vm.gc();
     }
     Ok(Value::Undefined)
+}
+
+fn t262_detach(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    crate::typed::detach(vm, &arg(args, 0))?;
+    Ok(Value::Null)
 }
 
 fn t262_unsupported(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -3202,7 +3455,7 @@ fn array_to_spliced(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) ->
 // ---------------------------------------------------------------------- BigInt (21.2)
 
 /// ToBigInt(argument).
-fn to_bigint(vm: &mut Vm, v: &Value) -> Res<crate::bigint::BigInt> {
+pub(crate) fn to_bigint(vm: &mut Vm, v: &Value) -> Res<crate::bigint::BigInt> {
     let p = vm.to_primitive(v, "number")?;
     match &p {
         Value::BigInt(b) => Ok((**b).clone()),

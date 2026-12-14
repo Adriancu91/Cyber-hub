@@ -193,6 +193,11 @@ pub enum Kind {
     FinReg { cleanup: Value, cells: Vec<(Value, Value, Value)> },
     /// Host-defined object: reads / writes of its properties go to the host (N3b, DOM nodes).
     Host(u64),
+    /// ArrayBuffer / SharedArrayBuffer data (25.1, 25.2).
+    ArrayBuffer(Box<crate::typed::Buf>),
+    /// A TypedArray exotic object (10.4.5).
+    TypedArray(crate::typed::View),
+    DataView(crate::typed::View),
     /// Internal: a DisposableResource stack of a `using` scope, as (value, dispose method) pairs.
     DisposeStack(Vec<(Value, Value)>),
 }
@@ -273,6 +278,7 @@ pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::
                 out.push(c.clone());
             }
         }
+        Kind::TypedArray(v) | Kind::DataView(v) => out.push(Value::Obj(v.buf)),
         Kind::DisposeStack(v) => {
             for (a, b) in v {
                 out.push(a.clone());
