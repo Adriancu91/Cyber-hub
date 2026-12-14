@@ -1,1 +1,1 @@
-ocupat · început 2026-12-14 20:40 · sarcina: C-201 p.1 (punctul de control nu mai e un singur loc) + p.2 (niciodată blocat în OS) · estimat gata: 23:00
+liber · terminat 2026-12-14 22:49 · următorul pas: CI pe a2cb3b9; probele P6-470 și P6-471 la centru; apoi P6-473 (C-201 p.2 b) sau PLAN-OS 4.6
