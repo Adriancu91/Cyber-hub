@@ -17,6 +17,7 @@ pub mod compiler;
 mod json;
 mod json_check;
 mod math;
+mod mathfn;
 mod object;
 mod promise;
 mod typed;

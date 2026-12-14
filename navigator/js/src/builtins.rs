@@ -667,6 +667,7 @@ pub fn setup(vm: &mut Vm) {
         }
     }
     method(vm, math, "f16round", 1, crate::typed::math_f16round);
+    crate::mathfn::setup(vm, math);
     setup_binary_data(vm);
 }
 
