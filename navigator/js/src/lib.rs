@@ -13,6 +13,7 @@ pub mod ast;
 mod bigint;
 mod builtins;
 mod collections;
+mod date;
 pub mod compiler;
 mod json;
 mod json_check;
