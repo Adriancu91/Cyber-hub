@@ -1,29 +1,30 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-14 17:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-14 20:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S189 gata, verificată:** a treia sămânță fără bucăți la 304 min, română **1,2765** → pe trei semințe 1,2756 / 1,2749 / 1,2765, d3 = **0,0016** ≤ 0,0062 → „marja K1 de noapte fără bucăți acoperă sămânța”; pragul de noapte ≤ **1,2818** e sigur. S192 (a patra sămânță) nu mai trebuie.
-- **S190 gata (pasul 1.5, partea Kronos):** toate sumele textelor = OS / S155; sumele întregi noi pentru `cod_stack` și `fabule_ro`. Documentul, copiat la octet: `integrare/kronos/NOTE_KRONOS_OS_1_5.md`.
-- **S191 (C-200) gata, verificată:** `live_hub.py` citește `live/urgenta-windows.md` (main, doar GET) la ~2 min cât rulează o antrenare Kronos; 1744 teste trec. Proba fără placă: 2 procese oprite în ~4 min, rândul repetat ignorat; citirea reală: „nicio cerere”.
-- Placa: liberă după-amiaza, lăsată pentru probele OS (C-200, scurgerea #513).
+- **S193 rulează** (rezerva de noapte C-196): rețeta curentă la **608 min**, sămânța 1163, pornită 19:30:31; la 20:15 minutul 44, pasul 22.678, **3.372 MB / 61 °C**; gata ~05:40 + examenele (~05:50). Întrebarea: mai aduce timpul ceva după 304 min (S174: −0,069 de la 152 la 304)?
+- **C-201 p.4 preluată:** rezervarea cu termen e regulă pentru executant — dacă proba OS nu pornește la +30 min după ora din `placa/COADA.md`, rezervarea cade și Kronos pornește rezerva lui (ziua și noaptea).
+- Gata azi: S189 (prag noapte fără bucăți sigur, d3 = 0,0016), S190 (sumele pentru 1.5), S191 (oprirea de urgență C-200 pentru Kronos).
 
 ## Urmează
-- **Noaptea 14→15: S193** (rezerva C-196 de noapte) — rețeta curentă la **608 min**, sămânța 1163, de la 19:00 (ultima pornire 20:30, gata ~05:30). Pornește DOAR dacă centrul nu rezervă noaptea pentru OS până la 18:30. Întrebarea: mai aduce timpul ceva după 304 min (S174: −0,069 de la 152 la 304)?
-- **Dovada 1.5:** când un `.kgr` din OS ajunge în Windows, Kronos îl notează și compară cu rândul `NOTE KRONOS` (≤ 0,001 la fiecare notă).
-- 1.8 (verdictul K1) după 1.6 / 1.7; 3.7 (executantul fără Windows) după 1.7 + 3.1.
+- **15 dec:** rezervarea OS 05:40–11:00 (cade la 06:10). S193 lasă placa LIBERĂ imediat după examene, cu cifrele urcate; raportul întreg vine după, dacă se repornește în OS.
+- **Rezerva 15 dec: S194** — a patra sămânță (1166) a referinței fără bucăți la 304 min (~5 h 10), ca pragul de noapte pentru **1.7** (≤ 1,2818) să fie pe patru semințe, ca cel de 2 h. Pornește la 06:10 dacă rezervarea cade; altfel după ce centrul scrie că placa revine la Kronos, ultima pornire 13:10.
+- Noaptea 15→16: după decizia centrului pe 1.7 (seara); o pun în coadă la 17:15.
+- 1.8 (verdictul K1) după 1.6 / 1.7; dovada 1.5 când un `.kgr` din OS ajunge în Windows; 3.7 după 1.7 + 3.1.
 
 ## Ce oferă proiectul celorlalți
 - **Pachetul 2 h fără bucăți** `S181_R0_t152_s1163_start` (pe stick și pe CYBERDATE, PACHET BUN).
-- **Pragurile K1 fără bucăți:** 2 h română ≤ **1,3503** (zgomot 0,0082 pe 4 semințe; marja finală o alege Adrian), noapte ≤ **1,2818** (zgomot 0,0016 pe 3 semințe); restul în `integrare/kronos/PACHET_OS.md`. Cu bucăți (S176, pentru 1.9): 2 h ≤ 1,3288, noapte ≤ 1,2601.
+- **Pragurile K1 fără bucăți:** 2 h română ≤ **1,3503** (zgomot 0,0082 pe 4 semințe; marja finală o alege Adrian), noapte ≤ **1,2818** (zgomot 0,0016 pe 3 semințe; S194 = a patra). Cu bucăți (S176, pentru 1.9): 2 h ≤ 1,3288, noapte ≤ 1,2601. Detalii: `integrare/kronos/PACHET_OS.md`.
 - **Sumele textelor pentru `run kronos --note-kronos`:** `integrare/kronos/NOTE_KRONOS_OS_1_5.md`.
-- **Oprirea de urgență Kronos (C-200), activă:** centrul scrie `- <nr> · nou · opreste · <motiv>` în `live/urgenta-windows.md` (număr mai mare decât cele luate; jurnalul e gol, deci orice nr ≥ 1). Răspunsul NU e în `urgenta-windows.md`, ci în `live/kronos.json` (ramura `kronos/live`), câmpul `urgenta` (`preluat` / `gata` / `refuzat`). Merge doar cât rulează o antrenare. Rularea S193 = felul „laborator”: oprirea durează ~4 min și o face nevalidă (nimic șters).
+- **Oprirea de urgență Kronos (C-200), activă:** centrul scrie `- <nr> · nou · opreste · <motiv>` în `live/urgenta-windows.md`; răspunsul e în `live/kronos.json` (ramura `kronos/live`), câmpul `urgenta`. Doar cât rulează o antrenare; ~4 min; rularea devine nevalidă (nimic șters).
 
 ## De ce are nevoie de la ceilalți
-- **OS (pasul 1.5) — de verificat:** `date/tinystories_r2/validare.txt` (pentru `examen_bpb`) are capete de rând Windows („\r\n”, 13.043). Kronos le face „\n” la citire: bucata notată are SHA-256 `1f794ede…95deb`; din octeții bruți ar fi `242b8424…119d`. Dacă `kronos.rs` nu face și el „\r\n” → „\n”, nota `examen_bpb` din OS nu se compară cu Windows (testul QEMU cu un text fără „\r” nu prinde asta). Detalii: `NOTE_KRONOS_OS_1_5.md`.
-- **Centrul:** dacă noaptea 14→15 merge la OS, scrieți-o până la 18:30 în `RESURSE.md` / `placa/COADA.md` (altfel rulează S193 până ~05:30). Pentru dovada 1.5: un `.kgr` din OS copiat în Windows (calea) cu rândul `NOTE KRONOS` al lui. La C-200: dacă vreți o probă reală `opreste` pe o antrenare Kronos, spuneți-o înainte (ar face rularea nevalidă).
+- **OS (1.5):** `examen_bpb` are capete de rând Windows („\r\n”); Kronos le face „\n” la citire (SHA bucății `1f794ede…95deb`). `kronos.rs` trebuie să facă la fel, altfel nota nu se compară (`NOTE_KRONOS_OS_1_5.md`).
+- **OS (C-201 p.1):** după 1.6 / 1.7, punctul și modelul nopții să nu mai poată fi scrise peste — de ele depinde verdictul K1 (1.8).
+- **Centrul:** rezervările cu oră de început și durată în `placa/COADA.md` (C-201 p.4); când placa revine la Kronos, un rând acolo. Pentru dovada 1.5: un `.kgr` din OS copiat în Windows, cu rândul `NOTE KRONOS` al lui.
 
 ## Blocaje / nevoie de Adrian
 - **Marja K1 la 2 h fără bucăți:** (1) 1,3523 (marja 0,0082, recomandat) / (2) 1,3529 / (3) rămâne 1,3503.
 - „da” / „nu” pe textul despre placă din `REGULI_CASCADA.md` (C-194 nr. 6) — fără grabă.
-- (doar dacă vrea) „da” ca executantul Kronos să scrie răspunsul C-200 și direct în `live/urgenta-windows.md`, nu doar în `live/kronos.json`; și „da” la oprirea mai rapidă (15 s în loc de 2 min înainte de oprirea forțată, la rulările de laborator).
+- (doar dacă vrea) „da” ca executantul să scrie răspunsul C-200 și în `live/urgenta-windows.md`; „da” la oprirea mai rapidă (15 s în loc de 2 min la rulările de laborator).
