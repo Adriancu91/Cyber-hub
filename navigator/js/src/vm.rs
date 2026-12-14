@@ -283,6 +283,9 @@ pub struct Vm {
     pub modules: Vec<crate::module::ModInst>,
     /// Name of the script being run (the referrer of `import()` in scripts).
     pub script_name: alloc::string::String,
+    /// The legacy RegExp static values (input, lastMatch, lastParen, leftContext, rightContext, $1-$9);
+    /// `Empty` = invalidated by a match of a subclass instance.
+    pub regexp_statics: Vec<Value>,
 }
 
 pub type Res<T> = Result<T, Value>;
@@ -355,6 +358,7 @@ impl Vm {
             jobs: alloc::collections::VecDeque::new(),
             modules: Vec::new(),
             script_name: alloc::string::String::new(),
+            regexp_statics: Vec::new(),
         };
         vm.global_env = vm.alloc_env(None, 0, NO_SCOPE);
         crate::builtins::setup(&mut vm);
@@ -1583,7 +1587,7 @@ impl Vm {
             // reading them never reaches the throwing accessors of %Function.prototype%.
             if !t.strict && t.kind == crate::ast::FnKind::Normal && !t.is_generator && !t.is_async && !t.is_arrow {
                 obj.props.insert(PropKey::from_str("arguments"), Prop::data(Value::Null, false, false, false));
-                obj.props.insert(PropKey::from_str("caller"), Prop::data(Value::Null, false, false, false));
+                obj.props.insert(PropKey::from_str("caller"), Prop::data(Value::Undefined, false, false, false));
             }
         }
         if t.is_generator {

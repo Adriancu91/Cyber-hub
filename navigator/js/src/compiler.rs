@@ -393,6 +393,9 @@ enum Ctrl {
     Dispose { slot: u32, depth: usize, is_async: bool },
     Handler,
     Env,
+    /// An array destructuring in progress: a `return` out of it (a generator closed at a `yield` inside a
+    /// default value) closes its iterator.
+    IterClose { it: u32, depth: usize },
 }
 
 struct FnState {
@@ -727,6 +730,7 @@ fn has_top_level_await(body: &[Stmt]) -> bool {
     fn stmt_await(s: &Stmt) -> bool {
         match s {
             Stmt::ForOf { is_await: true, .. } => true,
+            Stmt::ForOf { head: ForHead::Var(VarKind::AwaitUsing, _), .. } => true,
             Stmt::Var(VarKind::AwaitUsing, _) => true,
             Stmt::Block(b) => b.iter().any(stmt_await),
             Stmt::If(_, a, b) => stmt_await(a) || b.as_deref().is_some_and(stmt_await),
@@ -2202,7 +2206,7 @@ impl Compiler {
     }
 
     fn has_cleanup(&mut self) -> bool {
-        self.f().ctrl.iter().any(|c| matches!(c, Ctrl::Finally { .. } | Ctrl::Dispose { .. } | Ctrl::Handler | Ctrl::Loop { iter: Some(_), .. }))
+        self.f().ctrl.iter().any(|c| matches!(c, Ctrl::Finally { .. } | Ctrl::Dispose { .. } | Ctrl::Handler | Ctrl::Loop { iter: Some(_), .. } | Ctrl::IterClose { .. }))
     }
 
     /// Before `return`: runs finally blocks and closes iterators of every enclosing statement.
@@ -2258,7 +2262,7 @@ impl Compiler {
                     self.emit(Op::Dispose { slot: *slot | (hops << 24) });
                 }
             }
-            Ctrl::Loop { iter: Some(it), depth, .. } => {
+            Ctrl::Loop { iter: Some(it), depth, .. } | Ctrl::IterClose { it, depth } => {
                 let hops = self.hops_at(*depth);
                 self.emit(Op::PopHandler);
                 self.iter_close(*it, hops);
@@ -2974,6 +2978,9 @@ impl Compiler {
                 self.emit(Op::InitLocal { hops, slot: it + 2 });
                 let code = self.hid_code(it);
                 let h = self.emit(Op::PushHandler(0));
+                let depth = self.f().scopes.len();
+                self.f().ctrl.push(Ctrl::IterClose { it, depth });
+                let r = (|| -> CR<()> {
                 for el in elems {
                     match el {
                         None => {
@@ -2995,6 +3002,10 @@ impl Compiler {
                     self.emit(Op::IterRest { it: code });
                     self.finish_target(r, kind, init, binding)?;
                 }
+                Ok(())
+                })();
+                self.f().ctrl.pop();
+                r?;
                 self.emit(Op::PopHandler);
                 self.emit(Op::IterClose { it: code });
                 let skip = self.emit(Op::Jump(0));

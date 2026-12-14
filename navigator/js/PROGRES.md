@@ -47,6 +47,7 @@ Testul de viteză (`cargo run --release --example viteza`, fixat la J4): **≈ 5
 | 2026-12-14 | J5-12 | `Uint8Array` ↔ base64 / hex (`fromBase64`, `fromHex`, `toBase64`, `toHex`, `setFromBase64`, `setFromHex`) | gata: 68 / 70 (2 cer `ArrayBuffer` imuabil)
 | 2026-12-14 | J5-13 | `import defer` (spațiul de nume amânat, evaluat la prima folosire, cu dependențele asincrone evaluate devreme), `import.defer()` / `import.source()` dinamice, modulele text (`with { type: "text" }`) | gata: `language/import` + `dynamic-import` + `module-code` 1 721 / 1 736
 | 2026-12-14 | J5-14 | `ArrayBuffer` imuabil (propunere): `transferToImmutable`, `sliceToImmutable`, `immutable`; scrierile prin tablouri tipate, `DataView`, `Atomics`, `setFromBase64` / `setFromHex` refuzate, elementele văzute ca nescriibile | gata
+| 2026-12-14 | J5-15 | anexa „legacy RegExp”: `RegExp.$1` … `$9`, `input` / `$_`, `lastMatch`, `lastParen`, `leftContext`, `rightContext`, `compile` refuzat pe subclase; închiderea iteratorului la destructurare când un generator e închis la un `yield` din valoarea implicită; `for (await using …)` la nivelul de sus al unui modul | gata
 
 ## Un rând pe sesiune
 | Data | Lot | Trecute / total | Procent |
