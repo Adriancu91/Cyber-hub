@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-14 06:05 (ceasul OS-ului) · tura 317 · fara abateri noi
+**Actualizat:** 2026-12-14 06:07 (ceasul OS-ului) · tura 318 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-14 06:03; urmatorul la abatere sau la ~10 min)
 **Ruleaza acum:** pasul 3 din 3 al listei automate, un test pe placa video cu date reale (400.000 de pasi planificati, salvare la fiecare 20.000). Jurnalul nu arata inca pasul curent, viteza sau pierderile.
@@ -17,17 +17,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 39779.49 s
+pornit de 39902.80 s
 $ mem
-memorie: libera 125708 MiB, folosita 5161692 KiB (heap 1256388 / 4776908 KiB)
+memorie: libera 125708 MiB, folosita 5161692 KiB (heap 1257713 / 4776908 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 25962, primite 61611
+  pachete trimise 26032, primite 61923
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1e7e000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01e7e000, RDBAH 00000000, RDH 0000000b, RDT 0000000a, TDH 0000000a, TDT 0000000a (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01e7e000, RDBAH 00000000, RDH 00000003, RDT 00000002, TDH 00000010, TDT 00000010 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261213-1838.txt); ultimul rand pornit: [3/3] test-placa --baza --date-reale --viteza-513 --lot-513 6 --pasi-513 400000 --punct-513 20000
@@ -35,9 +35,9 @@ in lucru (/usb/auto/raport-20261213-1838.txt); ultimul rand pornit: [3/3] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[39779.830] INFO  gpu: jurnal: valoare kd motivele incetinirii (masca; 0x20/0x40 = termic) = 0x00000000
-[39779.830] INFO  gpu: jurnal: valoare kd puterea medie a placii (mW) = 0x00017c14
-[39779.830] INFO  gpu: jurnal: valoare kd limita de putere impusa (mW) = 0x00046cd0
-[39779.830] INFO  gpu: jurnal: valoare kd sectiuni citite (biti: 0 ceasuri, 1 motive, 2 incarcare, 3 stare, 4 temperatura, 5 putere medie, 6 limita) = 0x0000007f
-[39779.830] INFO  gpu: jurnal: valoare kd sectiuni ocupate dupa 10 incercari (aceiasi biti) = 0x00000000
+[39903.120] INFO  gpu: jurnal: valoare kd motivele incetinirii (masca; 0x20/0x40 = termic) = 0x00000000
+[39903.120] INFO  gpu: jurnal: valoare kd puterea medie a placii (mW) = 0x00019eee
+[39903.120] INFO  gpu: jurnal: valoare kd limita de putere impusa (mW) = 0x00046cd0
+[39903.120] INFO  gpu: jurnal: valoare kd sectiuni citite (biti: 0 ceasuri, 1 motive, 2 incarcare, 3 stare, 4 temperatura, 5 putere medie, 6 limita) = 0x0000007f
+[39903.120] INFO  gpu: jurnal: valoare kd sectiuni ocupate dupa 10 incercari (aceiasi biti) = 0x00000000
 ```
