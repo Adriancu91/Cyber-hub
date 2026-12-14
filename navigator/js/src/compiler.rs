@@ -48,7 +48,7 @@ pub enum Op {
     /// `import.meta` of module `n`.
     ImportMeta(u32),
     /// `import(specifier[, options])`: referrer name constant (u32::MAX = the running script).
-    DynImport { referrer: u32, has_opts: bool },
+    DynImport { referrer: u32, has_opts: bool, phase: u8 },
     /// Like GetLocal but without the TDZ check (for `typeof` of hidden slots and internal use).
     GetLocalRaw { hops: u32, slot: u32 },
     /// Assigns the top of the stack (kept); `kind` 0 = mutable, 1 = const (throws TypeError), 2 = silent const.
@@ -1253,8 +1253,8 @@ impl Compiler {
         for s in &prog.body {
             match s {
                 Stmt::Import(d) => {
-                    if d.phase != 0 {
-                        return unsupported("import defer / import source (proposals)");
+                    if d.phase == 2 {
+                        return unsupported("import source (proposal)");
                     }
                 }
                 Stmt::Export(e) => match &**e {
@@ -3161,9 +3161,16 @@ impl Compiler {
                     Some(r) => self.konst(Value::Str(str16(&r))),
                     None => u32::MAX,
                 };
-                self.emit(Op::DynImport { referrer, has_opts: opts.is_some() });
+                self.emit(Op::DynImport { referrer, has_opts: opts.is_some(), phase: 0 });
             }
-            Expr::ImportPhaseCall(..) => return unsupported("import.source / import.defer (proposals)"),
+            Expr::ImportPhaseCall(phase, spec) => {
+                self.expr(spec)?;
+                let referrer = match self.referrer.clone() {
+                    Some(r) => self.konst(Value::Str(str16(&r))),
+                    None => u32::MAX,
+                };
+                self.emit(Op::DynImport { referrer, has_opts: false, phase: *phase });
+            }
             Expr::Array(items) => {
                 self.emit(Op::NewArray);
                 for it in items {

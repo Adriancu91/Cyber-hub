@@ -1200,7 +1200,7 @@ impl Vm {
                 return crate::proxy::has(self, c, k);
             }
             if crate::module::is_namespace(self, c) {
-                return Ok(crate::module::ns_has(self, c, k));
+                return crate::module::ns_has(self, c, k);
             }
             if let Kind::Host(id) = self.obj(c).kind {
                 if self.host_get(id, k).is_some() {
@@ -1394,7 +1394,7 @@ impl Vm {
             return crate::proxy::delete(self, o, k);
         }
         if crate::module::is_namespace(self, o) {
-            return Ok(crate::module::ns_delete(self, o, k));
+            return crate::module::ns_delete(self, o, k);
         }
         if let Some(i) = k.array_index() {
             if let Some(Object { kind: Kind::Array(e), .. }) = self.obj_mut(o) {
@@ -1435,7 +1435,7 @@ impl Vm {
             return crate::proxy::own_keys(self, o);
         }
         if crate::module::is_namespace(self, o) {
-            return Ok(crate::module::ns_own_keys(self, o));
+            return crate::module::ns_own_keys(self, o);
         }
         let obj = self.obj(o);
         let mut keys = obj.props.keys();
@@ -3087,7 +3087,7 @@ impl Vm {
                 let v = crate::module::import_meta(self, m);
                 self.push(v);
             }
-            Op::DynImport { referrer, has_opts } => {
+            Op::DynImport { referrer, has_opts, phase } => {
                 let opts = if has_opts { Some(self.pop()) } else { None };
                 let spec = self.pop();
                 let r = if referrer == u32::MAX {
@@ -3098,7 +3098,7 @@ impl Vm {
                         _ => self.script_name.clone(),
                     }
                 };
-                let p = crate::module::dynamic_import(self, r, spec, opts)?;
+                let p = crate::module::dynamic_import(self, r, spec, opts, phase)?;
                 self.push(p);
             }
             Op::GetLocalRaw { hops, slot } => {

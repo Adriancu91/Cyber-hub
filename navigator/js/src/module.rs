@@ -14,13 +14,18 @@ use alloc::vec::Vec;
 #[derive(Clone, Debug)]
 pub struct Request {
     pub specifier: String,
-    pub json: bool,
+    /// The module type: 0 JavaScript, 1 JSON, 2 text (`with { type: "..." }`).
+    pub json: u8,
+    /// Requested with `import defer`: linked, but evaluated only on first use of its namespace.
+    pub defer: bool,
 }
 
 #[derive(Clone, Debug)]
 pub enum ImportName {
     Name(String),
     Namespace,
+    /// `import defer * as ns`.
+    DeferredNamespace,
 }
 
 #[derive(Clone, Debug)]
@@ -49,7 +54,8 @@ pub struct ModuleRecord {
     pub local_exports: Vec<ExportEntry>,
     pub indirect_exports: Vec<ExportEntry>,
     pub star_exports: Vec<ExportEntry>,
-    pub json: bool,
+    /// 0 JavaScript, 1 JSON module, 2 text module (a synthetic module with one `default` export).
+    pub json: u8,
 }
 
 fn name_of(m: &ModuleName) -> String {
@@ -63,23 +69,24 @@ fn syntax(msg: &str) -> JsError {
     JsError::Thrown { name: "SyntaxError".into(), message: msg.to_string() }
 }
 
-fn request_of(reqs: &mut Vec<Request>, spec: &Str16, attrs: &[(ModuleName, Str16)]) -> Result<usize, JsError> {
-    let mut json = false;
+fn request_of(reqs: &mut Vec<Request>, spec: &Str16, attrs: &[(ModuleName, Str16)], defer: bool) -> Result<usize, JsError> {
+    let mut json = 0;
     for (k, v) in attrs {
-        // HostGetSupportedImportAttributes: only `type` is supported, with the value "json".
+        // HostGetSupportedImportAttributes: only `type` is supported, with the values "json" and "text".
         if name_of(k) != "type" {
             return Err(syntax("unsupported import attribute"));
         }
-        if String::from_utf16_lossy(v) != "json" {
-            return Err(syntax("unsupported module type"));
-        }
-        json = true;
+        json = match String::from_utf16_lossy(v).as_str() {
+            "json" => 1,
+            "text" => 2,
+            _ => return Err(syntax("unsupported module type")),
+        };
     }
     let specifier = String::from_utf16_lossy(spec);
-    if let Some(i) = reqs.iter().position(|r| r.specifier == specifier && r.json == json) {
+    if let Some(i) = reqs.iter().position(|r| r.specifier == specifier && r.json == json && r.defer == defer) {
         return Ok(i);
     }
-    reqs.push(Request { specifier, json });
+    reqs.push(Request { specifier, json, defer });
     Ok(reqs.len() - 1)
 }
 
@@ -90,7 +97,13 @@ pub fn record_of(name: &str, prog: &Program) -> Result<ModuleRecord, JsError> {
     for s in &prog.body {
         match s {
             Stmt::Import(d) => {
-                let r = request_of(&mut m.requests, &d.specifier, &d.attributes)?;
+                let r = request_of(&mut m.requests, &d.specifier, &d.attributes, d.phase == 1)?;
+                if d.phase == 1 {
+                    if let Some(l) = &d.namespace {
+                        m.imports.push(ImportEntry { request: r, import: ImportName::DeferredNamespace, local: l.clone() });
+                    }
+                    continue;
+                }
                 if d.phase == 2 {
                     // Source phase import: the module's source object, not a binding of it.
                     continue;
@@ -107,7 +120,7 @@ pub fn record_of(name: &str, prog: &Program) -> Result<ModuleRecord, JsError> {
             }
             Stmt::Export(e) => match &**e {
                 ExportDecl::Named { specs, from: Some((spec, attrs)) } => {
-                    let r = request_of(&mut m.requests, spec, attrs)?;
+                    let r = request_of(&mut m.requests, spec, attrs, false)?;
                     for (local, exported) in specs {
                         exports.push(ExportEntry { export: Some(name_of(exported)), request: Some(r), import: Some(name_of(local)), local: None });
                     }
@@ -118,7 +131,7 @@ pub fn record_of(name: &str, prog: &Program) -> Result<ModuleRecord, JsError> {
                     }
                 }
                 ExportDecl::All { alias, from, attributes } => {
-                    let r = request_of(&mut m.requests, from, attributes)?;
+                    let r = request_of(&mut m.requests, from, attributes, false)?;
                     match alias {
                         Some(a) => exports.push(ExportEntry { export: Some(name_of(a)), request: Some(r), import: None, local: None }),
                         None => m.star_exports.push(ExportEntry { export: None, request: Some(r), import: None, local: None }),
@@ -171,6 +184,8 @@ pub fn record_of(name: &str, prog: &Program) -> Result<ModuleRecord, JsError> {
             Some(ie) => match &ie.import {
                 // A re-exported namespace import is an indirect `export * as` (ParseModule step 10.a.ii).
                 ImportName::Namespace => m.indirect_exports.push(ExportEntry { export: e.export, request: Some(ie.request), import: None, local: None }),
+                // A re-exported deferred namespace stays a local binding holding that object.
+                ImportName::DeferredNamespace => m.local_exports.push(e),
                 ImportName::Name(n) => m.indirect_exports.push(ExportEntry { export: e.export, request: Some(ie.request), import: Some(n.clone()), local: None }),
             },
         }
@@ -195,7 +210,7 @@ fn resolve_export(mods: &[ModInst], m: usize, name: &str, set: &mut Vec<(usize, 
     }
     set.push((m, name.to_string()));
     let rec = &mods[m].rec;
-    if rec.json {
+    if rec.json != 0 {
         return if name == "default" { Some(Resolved::Binding(m, "default".into())) } else { None };
     }
     for e in &rec.local_exports {
@@ -248,6 +263,8 @@ pub struct ModInst {
     /// Names of the module environment's bindings and their slots.
     pub slots: Vec<(String, u32)>,
     pub ns: Option<ObjId>,
+    /// The deferred namespace (`import defer`), a different object from `ns`.
+    pub dns: Option<ObjId>,
     pub meta: Option<ObjId>,
     /// 0 loaded, 1 linked, 2 evaluating, 3 evaluated, 4 evaluated with an error.
     pub status: u8,
@@ -261,6 +278,7 @@ impl ModInst {
         out.push(self.body.clone());
         out.push(self.error.clone());
         out.extend(self.ns.map(Value::Obj));
+        out.extend(self.dns.map(Value::Obj));
         out.extend(self.meta.map(Value::Obj));
         envs.extend(self.env);
     }
@@ -269,6 +287,8 @@ impl ModInst {
 /// A module namespace exotic object (10.4.6): sorted export names and, for each, an `ImportRef` or a namespace.
 pub struct Namespace {
     pub module: u32,
+    /// A deferred namespace: string keys (but "then") evaluate the module first.
+    pub deferred: bool,
     pub names: Vec<JsStr>,
     pub refs: Vec<Value>,
 }
@@ -287,6 +307,7 @@ fn new_inst(rec: ModuleRecord, prog: Option<Program>, json_text: Option<String>)
         env: None,
         slots: Vec::new(),
         ns: None,
+        dns: None,
         meta: None,
         status: 0,
         error: Value::Undefined,
@@ -295,7 +316,7 @@ fn new_inst(rec: ModuleRecord, prog: Option<Program>, json_text: Option<String>)
 }
 
 /// Finds or loads module `specifier` (as JSON or not) requested from `referrer`; returns its index.
-fn fetch_one(vm: &mut Vm, specifier: &str, referrer: &str, json: bool) -> Res<usize> {
+fn fetch_one(vm: &mut Vm, specifier: &str, referrer: &str, json: u8) -> Res<usize> {
     let Some((resolved, source)) = vm.host.load_module(specifier, referrer) else {
         let e = vm.make_error("TypeError", &alloc::format!("Cannot find module '{specifier}'"));
         return Err(e);
@@ -303,11 +324,11 @@ fn fetch_one(vm: &mut Vm, specifier: &str, referrer: &str, json: bool) -> Res<us
     if let Some(k) = vm.modules.iter().position(|m| m.rec.name == resolved && m.rec.json == json) {
         return Ok(k);
     }
-    let inst = if json {
-        if !crate::json_check::is_valid_json(&source) {
+    let inst = if json != 0 {
+        if json == 1 && !crate::json_check::is_valid_json(&source) {
             return Err(syntax_err(vm, "invalid JSON module"));
         }
-        let mut i = new_inst(ModuleRecord { name: resolved, json: true, ..ModuleRecord::default() }, None, Some(source));
+        let mut i = new_inst(ModuleRecord { name: resolved, json, ..ModuleRecord::default() }, None, Some(source));
         i.fetched = true;
         i
     } else {
@@ -400,6 +421,7 @@ pub fn link(vm: &mut Vm, root: usize) -> Res<()> {
             let Some(&target) = vm.modules[m].rec.loaded.get(ie.request) else { continue };
             let v = match &ie.import {
                 ImportName::Namespace => Value::Obj(namespace(vm, target)?),
+                ImportName::DeferredNamespace => Value::Obj(deferred_namespace(vm, target)?),
                 ImportName::Name(n) => match resolve_export(&vm.modules, target, n.as_str(), &mut Vec::new()) {
                     Some(Resolved::Binding(bm, local)) => binding_ref(vm, bm, &local),
                     Some(Resolved::Namespace(nm)) => Value::Obj(namespace(vm, nm)?),
@@ -428,7 +450,11 @@ fn instantiate(vm: &mut Vm, m: usize) -> Res<()> {
         return Ok(());
     }
     if let Some(text) = vm.modules[m].json_text.clone() {
-        let v = crate::json::json_parse(vm, Value::Undefined, &[Value::Str(JsStr::from_str(&text))], None)?;
+        let v = if vm.modules[m].rec.json == 2 {
+            Value::Str(JsStr::from_str(&text))
+        } else {
+            crate::json::json_parse(vm, Value::Undefined, &[Value::Str(JsStr::from_str(&text))], None)?
+        };
         let env = vm.alloc_env(None, 1, None);
         if let Some(e) = vm.env_mut(env) {
             e.slots[0] = v;
@@ -438,7 +464,7 @@ fn instantiate(vm: &mut Vm, m: usize) -> Res<()> {
         return Ok(());
     }
     let Some(prog) = vm.modules[m].prog.take() else { return vm.type_error("module has no source") };
-    let imports: Vec<(String, bool)> = vm.modules[m].rec.imports.iter().map(|i| (i.local.clone(), matches!(i.import, ImportName::Namespace))).collect();
+    let imports: Vec<(String, bool)> = vm.modules[m].rec.imports.iter().map(|i| (i.local.clone(), matches!(i.import, ImportName::Namespace | ImportName::DeferredNamespace))).collect();
     let mut c = crate::compiler::Compiler::new();
     c.referrer = Some(vm.modules[m].rec.name.clone());
     let (t, tla) = match c.compile_module(&prog, imports, m as u32) {
@@ -485,7 +511,7 @@ fn exported_names(vm: &Vm, m: usize, set: &mut Vec<usize>) -> Vec<String> {
     }
     set.push(m);
     let rec = &vm.modules[m].rec;
-    if rec.json {
+    if rec.json != 0 {
         return alloc::vec!["default".into()];
     }
     let mut names: Vec<String> = Vec::new();
@@ -510,13 +536,29 @@ pub fn namespace(vm: &mut Vm, m: usize) -> Res<ObjId> {
     if let Some(ns) = vm.modules[m].ns {
         return Ok(ns);
     }
-    let o = vm.alloc(Object::new(None, Kind::Namespace(Box::new(Namespace { module: m as u32, names: Vec::new(), refs: Vec::new() }))));
+    make_namespace(vm, m, false)
+}
+
+/// The deferred namespace of module `m` (import defer proposal).
+pub fn deferred_namespace(vm: &mut Vm, m: usize) -> Res<ObjId> {
+    if let Some(ns) = vm.modules[m].dns {
+        return Ok(ns);
+    }
+    make_namespace(vm, m, true)
+}
+
+fn make_namespace(vm: &mut Vm, m: usize, deferred: bool) -> Res<ObjId> {
+    let o = vm.alloc(Object::new(None, Kind::Namespace(Box::new(Namespace { module: m as u32, deferred, names: Vec::new(), refs: Vec::new() }))));
     let tag = vm.wk.to_string_tag;
     if let Some(obj) = vm.obj_mut(o) {
         obj.extensible = false;
-        obj.props.insert(PropKey::Sym(tag), Prop::data(Value::str("Module"), false, false, false));
+        obj.props.insert(PropKey::Sym(tag), Prop::data(Value::str(if deferred { "Deferred Module" } else { "Module" }), false, false, false));
     }
-    vm.modules[m].ns = Some(o);
+    if deferred {
+        vm.modules[m].dns = Some(o);
+    } else {
+        vm.modules[m].ns = Some(o);
+    }
     let names = exported_names(vm, m, &mut Vec::new());
     let mut list: Vec<(JsStr, Value)> = Vec::new();
     for n in names {
@@ -564,9 +606,14 @@ pub fn evaluate(vm: &mut Vm, m: usize) -> Res<()> {
     }
     vm.modules[m].status = 2;
     let deps = vm.modules[m].rec.loaded.clone();
-    for d in deps {
-        if let Err(e) = evaluate(vm, d) {
-            return fail(vm, m, e);
+    for (i, d) in deps.into_iter().enumerate() {
+        let defer = vm.modules[m].rec.requests.get(i).is_some_and(|r| r.defer);
+        // A deferred import evaluates only its asynchronous dependencies now.
+        let list = if defer { gather_async(vm, d) } else { alloc::vec![d] };
+        for x in list {
+            if let Err(e) = evaluate(vm, x) {
+                return fail(vm, m, e);
+            }
         }
     }
     if vm.modules[m].json_text.is_some() {
@@ -597,6 +644,33 @@ pub fn evaluate(vm: &mut Vm, m: usize) -> Res<()> {
         }
         Err(e) => fail(vm, m, e),
     }
+}
+
+/// GatherAsynchronousTransitiveDependencies: the modules with top-level await under a deferred import.
+fn gather_async(vm: &Vm, m: usize) -> Vec<usize> {
+    let mut out = Vec::new();
+    let mut seen = Vec::new();
+    let mut stack = alloc::vec![m];
+    while let Some(x) = stack.pop() {
+        if seen.contains(&x) {
+            continue;
+        }
+        seen.push(x);
+        if matches!(vm.modules[x].status, 3 | 4) {
+            continue;
+        }
+        if vm.modules[x].tla {
+            out.push(x);
+            continue;
+        }
+        let rec = &vm.modules[x].rec;
+        for (i, d) in rec.loaded.iter().enumerate() {
+            if !rec.requests.get(i).is_some_and(|r| r.defer) {
+                stack.push(*d);
+            }
+        }
+    }
+    out
 }
 
 fn fail(vm: &mut Vm, m: usize, e: Value) -> Res<()> {
@@ -652,12 +726,12 @@ pub fn import_meta(vm: &mut Vm, m: u32) -> Value {
 
 /// EvaluateImportCall (13.3.10.1): loading, linking and evaluation happen at once; the promise settles with
 /// the namespace or the error.
-pub fn dynamic_import(vm: &mut Vm, referrer: String, spec: Value, opts: Option<Value>) -> Res<Value> {
+pub fn dynamic_import(vm: &mut Vm, referrer: String, spec: Value, opts: Option<Value>, phase: u8) -> Res<Value> {
     let pp = vm.intr.promise_proto;
     let p = crate::promise::new_promise(vm, pp);
     let r = (|| -> Res<ObjId> {
         let s = vm.to_string(&spec)?;
-        let mut json = false;
+        let mut json = 0u8;
         if let Some(o) = opts {
             if !o.is_undefined() {
                 let Value::Obj(oo) = o else { return vm.type_error("The second argument of import() must be an object") };
@@ -680,17 +754,28 @@ pub fn dynamic_import(vm: &mut Vm, referrer: String, spec: Value, opts: Option<V
                         if k != "type" {
                             return vm.type_error("Unsupported import attribute");
                         }
-                        if v != "json" {
-                            return vm.type_error("Unsupported module type");
-                        }
-                        json = true;
+                        json = match v.as_str() {
+                            "json" => 1,
+                            "text" => 2,
+                            _ => return vm.type_error("Unsupported module type"),
+                        };
                     }
                 }
             }
         }
         let m = fetch_one(vm, &s.to_rust(), &referrer, json)?;
+        if phase == 2 {
+            // import.source: a source text module has no source object (GetModuleSource).
+            return vm.throw("SyntaxError", "a JavaScript module has no source phase representation");
+        }
         fetch_graph(vm, m)?;
         link(vm, m)?;
+        if phase == 1 {
+            for x in gather_async(vm, m) {
+                evaluate(vm, x)?;
+            }
+            return deferred_namespace(vm, m);
+        }
         evaluate(vm, m)?;
         namespace(vm, m)
     })();
@@ -723,10 +808,52 @@ pub fn is_namespace(vm: &Vm, o: ObjId) -> bool {
     matches!(vm.obj(o).kind, Kind::Namespace(_))
 }
 
+/// IsSymbolLikeNamespaceKey: symbols, and "then" on a deferred namespace, act as ordinary properties.
+fn symbol_like(vm: &Vm, o: ObjId, k: &PropKey) -> bool {
+    match k {
+        PropKey::Sym(_) => true,
+        PropKey::Str(s) => s.eq_str("then") && matches!(&vm.obj(o).kind, Kind::Namespace(ns) if ns.deferred),
+    }
+}
+
+/// ReadyForSyncExecution: nothing in the graph is evaluating or needs top-level await.
+fn ready_sync(vm: &Vm, m: usize, seen: &mut Vec<usize>) -> bool {
+    if seen.contains(&m) {
+        return true;
+    }
+    seen.push(m);
+    match vm.modules[m].status {
+        3 | 4 => return true,
+        2 => return false,
+        _ => {}
+    }
+    if vm.modules[m].tla {
+        return false;
+    }
+    let deps: Vec<usize> = vm.modules[m].rec.loaded.clone();
+    deps.into_iter().all(|d| ready_sync(vm, d, seen))
+}
+
+/// GetModuleExportsList: a deferred namespace evaluates its module (synchronously) on first use.
+fn exports_ready(vm: &mut Vm, o: ObjId) -> Res<()> {
+    let m = match &vm.obj(o).kind {
+        Kind::Namespace(ns) if ns.deferred => ns.module as usize,
+        _ => return Ok(()),
+    };
+    if vm.modules[m].status != 3 {
+        if vm.modules[m].status != 4 && !ready_sync(vm, m, &mut Vec::new()) {
+            return vm.type_error("deferred module is not ready for synchronous evaluation");
+        }
+        evaluate(vm, m)?;
+    }
+    Ok(())
+}
+
 pub fn ns_get_own(vm: &mut Vm, o: ObjId, k: &PropKey) -> Res<Option<crate::object::Desc>> {
-    if let PropKey::Sym(_) = k {
+    if symbol_like(vm, o, k) {
         return Ok(vm.get_own_property(o, k));
     }
+    exports_ready(vm, o)?;
     let Some((_, r)) = ns_index(vm, o, k) else { return Ok(None) };
     let v = deref(vm, r, &key_name(k))?;
     Ok(Some(crate::object::Desc::data(v, true, true, false)))
@@ -740,7 +867,7 @@ fn key_name(k: &PropKey) -> String {
 }
 
 pub fn ns_define(vm: &mut Vm, o: ObjId, k: PropKey, d: crate::object::Desc) -> Res<bool> {
-    if let PropKey::Sym(_) = k {
+    if symbol_like(vm, o, &k) {
         return Ok(vm.ordinary_define(o, k, d));
     }
     let Some(cur) = ns_get_own(vm, o, &k)? else { return Ok(false) };
@@ -753,46 +880,48 @@ pub fn ns_define(vm: &mut Vm, o: ObjId, k: PropKey, d: crate::object::Desc) -> R
     Ok(true)
 }
 
-pub fn ns_has(vm: &Vm, o: ObjId, k: &PropKey) -> bool {
-    match k {
-        PropKey::Sym(_) => vm.get_own_property(o, k).is_some(),
-        _ => ns_index(vm, o, k).is_some(),
+pub fn ns_has(vm: &mut Vm, o: ObjId, k: &PropKey) -> Res<bool> {
+    if symbol_like(vm, o, k) {
+        return Ok(vm.get_own_property(o, k).is_some());
     }
+    exports_ready(vm, o)?;
+    Ok(ns_index(vm, o, k).is_some())
 }
 
 pub fn ns_get(vm: &mut Vm, o: ObjId, k: &PropKey) -> Res<Value> {
-    if let PropKey::Sym(_) = k {
+    if symbol_like(vm, o, k) {
         return Ok(vm.get_own_property(o, k).and_then(|d| d.value).unwrap_or(Value::Undefined));
     }
+    exports_ready(vm, o)?;
     match ns_index(vm, o, k) {
         None => Ok(Value::Undefined),
         Some((_, r)) => deref(vm, r, &key_name(k)),
     }
 }
 
-pub fn ns_delete(vm: &mut Vm, o: ObjId, k: &PropKey) -> bool {
-    match k {
-        PropKey::Sym(_) => {
-            match vm.get_own_property(o, k) {
-                None => true,
-                Some(d) if d.configurable == Some(true) => {
-                    if let Some(obj) = vm.obj_mut(o) {
-                        obj.props.remove(k);
-                    }
-                    true
+pub fn ns_delete(vm: &mut Vm, o: ObjId, k: &PropKey) -> Res<bool> {
+    if symbol_like(vm, o, k) {
+        return Ok(match vm.get_own_property(o, k) {
+            None => true,
+            Some(d) if d.configurable == Some(true) => {
+                if let Some(obj) = vm.obj_mut(o) {
+                    obj.props.remove(k);
                 }
-                _ => false,
+                true
             }
-        }
-        _ => ns_index(vm, o, k).is_none(),
+            _ => false,
+        });
     }
+    exports_ready(vm, o)?;
+    Ok(ns_index(vm, o, k).is_none())
 }
 
-pub fn ns_own_keys(vm: &Vm, o: ObjId) -> Vec<PropKey> {
+pub fn ns_own_keys(vm: &mut Vm, o: ObjId) -> Res<Vec<PropKey>> {
+    exports_ready(vm, o)?;
     let mut out: Vec<PropKey> = match &vm.obj(o).kind {
-        Kind::Namespace(ns) => ns.names.iter().map(|n| PropKey::Str(n.clone())).collect(),
+        Kind::Namespace(ns) => ns.names.iter().filter(|n| !(ns.deferred && n.eq_str("then"))).map(|n| PropKey::Str(n.clone())).collect(),
         _ => Vec::new(),
     };
     out.extend(vm.obj(o).props.keys());
-    out
+    Ok(out)
 }
