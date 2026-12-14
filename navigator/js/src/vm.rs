@@ -211,6 +211,7 @@ pub struct Intrinsics {
     pub ta_protos: Vec<Option<ObjId>>,
     pub dataview_proto: Option<ObjId>,
     pub date_proto: Option<ObjId>,
+    pub string_iter_proto: Option<ObjId>,
     pub errors: Vec<(String, ObjId, ObjId)>,
     pub array_values: Option<ObjId>,
     pub throw_type_error: Option<ObjId>,

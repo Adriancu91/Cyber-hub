@@ -563,6 +563,18 @@ pub fn setup(vm: &mut Vm) {
         method(vm, string_proto, n, l, f);
     }
     sym_method(vm, string_proto, it_sym, "[Symbol.iterator]", 0, string_iterator);
+    crate::strings::setup(vm, string_ctor, string_proto);
+    {
+        // %StringIteratorPrototype% (22.1.5.1)
+        let ip = vm.intr.iterator_proto;
+        let sip = vm.new_object(ip);
+        method(vm, sip, "next", 0, string_iter_next);
+        let tag = vm.wk.to_string_tag;
+        if let Some(o) = vm.obj_mut(sip) {
+            o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("String Iterator"), false, false, true));
+        }
+        vm.intr.string_iter_proto = Some(sip);
+    }
 
     // Number, Boolean
     let number_proto = vm.alloc(Object::new(Some(object_proto), Kind::Number(0.0)));
@@ -2285,6 +2297,14 @@ fn array_entries(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<
     make_array_iter(vm, t, 2)
 }
 
+fn string_iter_next(vm: &mut Vm, t: Value, a: &[Value], n: Option<ObjId>) -> Res<Value> {
+    let ok = matches!(&t, Value::Obj(o) if matches!(vm.obj(*o).kind, Kind::ArrayIter { kind: 3, .. }));
+    if !ok {
+        return vm.type_error("not a String Iterator");
+    }
+    array_iter_next(vm, t, a, n)
+}
+
 fn array_iter_next(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let Value::Obj(it) = t else { return vm.type_error("not an Array Iterator") };
     let (obj, idx, kind, done) = match &vm.obj(it).kind {
@@ -2576,7 +2596,7 @@ fn string_repeat(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Re
 fn string_iterator(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let s = coerce_string(vm, &t)?;
     let so = vm.to_object(&Value::Str(s))?;
-    let p = vm.intr.array_iter_proto;
+    let p = vm.intr.string_iter_proto;
     let it = vm.alloc(Object::new(p, Kind::ArrayIter { obj: Value::Obj(so), next: 0, kind: 3, done: false }));
     Ok(Value::Obj(it))
 }

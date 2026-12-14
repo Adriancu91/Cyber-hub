@@ -21,6 +21,7 @@ mod math;
 mod mathfn;
 mod object;
 mod promise;
+mod strings;
 mod typed;
 mod value;
 pub mod vm;
