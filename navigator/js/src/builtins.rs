@@ -360,6 +360,18 @@ pub fn setup(vm: &mut Vm) {
         method(vm, afs, "throw", 1, pr::afs_throw);
     }
 
+    // JSON (25.5)
+    {
+        let j = vm.new_object(Some(object_proto));
+        method(vm, j, "parse", 2, crate::json::json_parse);
+        method(vm, j, "stringify", 3, crate::json::json_stringify);
+        if let Some(o) = vm.obj_mut(j) {
+            o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("JSON"), false, false, true));
+        }
+        let g = vm.global;
+        value_prop(vm, g, "JSON", Value::Obj(j), true, false, true);
+    }
+
     // Keyed collections (24) and weak references (26)
     {
         use crate::collections as co;

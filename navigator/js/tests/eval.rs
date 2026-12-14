@@ -225,3 +225,16 @@ class MyArr extends Array {} print(new MyArr(1,2,3).map(x => x).constructor === 
 "#;
     assert_eq!(run(src), "4 1,2,3,4,5 1,2,2,4,3,6 4321\n4,5,3,4,5 1,2,3 3,2,1 1,2,9 1,x,y,3\n2 -1 3 a,b 2\ntrue");
 }
+
+#[test]
+fn json() {
+    let src = r#"
+var o = JSON.parse('{"a": [1, 2.5e1, "x\\u0041"], "b": {"c": null, "d": true}}', function (k, v) { return k === 'd' ? undefined : v; });
+print(o.a[1], o.a[2], 'd' in o.b, JSON.stringify(o));
+print(JSON.stringify({a: [1, {}], b: undefined, c: function(){}}, null, 2));
+print(JSON.stringify('\ud800'), JSON.stringify({x: 1, y: 2}, ['y']), JSON.stringify(1 === 0));
+try { var c = {}; c.c = c; JSON.stringify(c) } catch (e) { print(e.constructor.name) }
+try { JSON.parse('{a:1}') } catch (e) { print(e.constructor.name) }
+"#;
+    assert_eq!(run(src), "25 xA false {\"a\":[1,25,\"xA\"],\"b\":{\"c\":null}}\n{\n  \"a\": [\n    1,\n    {}\n  ]\n}\n\"\\ud800\" {\"y\":2} false\nTypeError\nSyntaxError");
+}

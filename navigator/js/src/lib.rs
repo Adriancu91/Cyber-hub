@@ -14,6 +14,7 @@ mod bigint;
 mod builtins;
 mod collections;
 pub mod compiler;
+mod json;
 mod json_check;
 mod math;
 mod object;
