@@ -68,6 +68,8 @@ impl Desc {
 pub struct PropMap {
     entries: Vec<Option<(PropKey, Prop)>>,
     index: BTreeMap<PropKey, u32>,
+    /// How many keys are array indices (lets array writes skip prototypes without index properties).
+    indices: u32,
 }
 
 impl PropMap {
@@ -86,11 +88,20 @@ impl PropMap {
                 return;
             }
         }
+        if k.array_index().is_some() {
+            self.indices += 1;
+        }
         self.index.insert(k.clone(), self.entries.len() as u32);
         self.entries.push(Some((k, p)));
     }
+    pub fn index_count(&self) -> u32 {
+        self.indices
+    }
     pub fn remove(&mut self, k: &PropKey) -> bool {
         let Some(i) = self.index.remove(k) else { return false };
+        if k.array_index().is_some() {
+            self.indices -= 1;
+        }
         if let Some(e) = self.entries.get_mut(i as usize) {
             *e = None;
         }
@@ -162,7 +173,9 @@ pub struct Closure {
 
 pub enum Kind {
     Ordinary,
-    Array,
+    /// An Array exotic object; its dense elements [0, len) live here (Value::Empty = not here: absent, or kept
+    /// in `props` with other attributes). Every element here is { writable, enumerable, configurable }.
+    Array(Vec<Value>),
     Function(Box<Closure>),
     Native { f: NativeFn, ctor: bool, data: Value },
     Bound { target: ObjId, this: Value, args: Vec<Value> },
@@ -281,6 +294,7 @@ pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::
             }
         }
         Kind::TypedArray(v) | Kind::DataView(v) => out.push(Value::Obj(v.buf)),
+        Kind::Array(e) => out.extend(e.iter().filter(|v| !matches!(v, Value::Empty)).cloned()),
         Kind::RegExpStringIter { r, .. } => out.push(Value::Obj(*r)),
         Kind::DisposeStack(v) => {
             for (a, b) in v {

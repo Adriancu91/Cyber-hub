@@ -33,6 +33,7 @@ pub mod regexp;
 mod regexp_builtins;
 mod regex_exec;
 mod casefold_table;
+mod unicode_props;
 mod unicode_tables;
 
 use alloc::string::String;

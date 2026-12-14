@@ -19,6 +19,9 @@ pub enum ClassItem {
     Nested(Box<Class>),
     /// `\q{abc|d}` (v mode).
     Strings(Vec<Vec<u32>>),
+    /// A resolved property (made by the matcher's compiler, never by the parser): an index into
+    /// `unicode_props::TABLES`.
+    Table { idx: u16, negated: bool },
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

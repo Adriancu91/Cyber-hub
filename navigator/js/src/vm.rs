@@ -265,6 +265,8 @@ pub struct Vm {
     dead: Object,
     /// The native function being run (so it can read its own data).
     pub current_native: Option<ObjId>,
+    /// The key "length", made once.
+    pub k_length: PropKey,
     /// Annex B.3.6: the test262 host's object with an [[IsHTMLDDA]] slot (falsy, typeof "undefined",
     /// loosely equal to null / undefined).
     pub htmldda: Option<ObjId>,
@@ -338,6 +340,7 @@ impl Vm {
             roots: Vec::new(),
             dead: Object::new(None, Kind::Ordinary),
             current_native: None,
+            k_length: PropKey::from_str("length"),
             htmldda: None,
             host_objects: BTreeMap::new(),
             jobs: alloc::collections::VecDeque::new(),
@@ -418,12 +421,9 @@ impl Vm {
 
     pub fn new_array(&mut self, items: Vec<Value>) -> ObjId {
         let p = self.intr.array_proto;
-        let a = self.alloc(Object::new(p, Kind::Array));
         let n = items.len();
+        let a = self.alloc(Object::new(p, Kind::Array(items)));
         if let Some(o) = self.obj_mut(a) {
-            for (i, v) in items.into_iter().enumerate() {
-                o.props.insert(PropKey::index(i as u32), Prop::data(v, true, true, true));
-            }
             o.props.insert(PropKey::from_str("length"), Prop::data(Value::Num(n as f64), true, false, false));
         }
         a
@@ -656,7 +656,7 @@ impl Vm {
     }
 
     pub fn is_array(&self, v: &Value) -> bool {
-        matches!(v, Value::Obj(o) if matches!(self.obj(*o).kind, Kind::Array))
+        matches!(v, Value::Obj(o) if matches!(self.obj(*o).kind, Kind::Array(_)))
     }
 
     /// ToBoolean, with the [[IsHTMLDDA]] object being falsy (B.3.6.1).
@@ -735,6 +735,15 @@ impl Vm {
 
     pub fn get_own_property(&self, o: ObjId, k: &PropKey) -> Option<Desc> {
         let obj = self.obj(o);
+        if let Kind::Array(e) = &obj.kind {
+            if let Some(i) = k.array_index() {
+                if let Some(v) = e.get(i as usize) {
+                    if !matches!(v, Value::Empty) {
+                        return Some(Desc::data(v.clone(), true, true, true));
+                    }
+                }
+            }
+        }
         if let Kind::TypedArray(v) = &obj.kind {
             if let Some(i) = crate::typed::canonical_numeric(k) {
                 return crate::typed::ta_own_desc(self, v, i);
@@ -789,18 +798,18 @@ impl Vm {
             }
             return Ok(true);
         }
-        if matches!(self.obj(o).kind, Kind::Array) {
+        if matches!(self.obj(o).kind, Kind::Array(_)) {
             if let PropKey::Str(s) = &k {
                 if s.eq_str("length") {
                     return self.array_set_length(o, d);
                 }
                 if let Some(idx) = s.array_index() {
                     let len = self.array_len(o);
-                    let len_writable = self.obj(o).props.get(&PropKey::from_str("length")).map(|p| p.writable).unwrap_or(true);
+                    let len_writable = self.obj(o).props.get(&self.k_length.clone()).map(|p| p.writable).unwrap_or(true);
                     if idx as f64 >= len && !len_writable {
                         return Ok(false);
                     }
-                    if !self.ordinary_define(o, k, d) {
+                    if !self.array_define_index(o, idx, k, d) {
                         return Ok(false);
                     }
                     if idx as f64 >= len {
@@ -825,8 +834,147 @@ impl Vm {
         Ok(self.ordinary_define(o, k, d))
     }
 
+    /// [[DefineOwnProperty]] of an array element, keeping plain elements in the dense part.
+    fn array_define_index(&mut self, o: ObjId, idx: u32, k: PropKey, d: Desc) -> bool {
+        let i = idx as usize;
+        let plain = !d.is_accessor() && d.writable != Some(false) && d.enumerable != Some(false) && d.configurable != Some(false);
+        let extensible = self.obj(o).extensible;
+        let in_dense = matches!(&self.obj(o).kind, Kind::Array(e) if e.get(i).is_some_and(|v| !matches!(v, Value::Empty)));
+        if in_dense {
+            if plain {
+                if let Some(v) = d.value {
+                    if let Some(Object { kind: Kind::Array(e), .. }) = self.obj_mut(o) {
+                        e[i] = v;
+                    }
+                }
+                return true;
+            }
+            // Leaves the dense part: becomes an ordinary property with the new attributes.
+            let old = match self.obj_mut(o) {
+                Some(Object { kind: Kind::Array(e), .. }) => core::mem::replace(&mut e[i], Value::Empty),
+                _ => Value::Undefined,
+            };
+            if let Some(obj) = self.obj_mut(o) {
+                obj.props.insert(k.clone(), Prop::data(old, true, true, true));
+            }
+            return self.ordinary_define(o, k, d);
+        }
+        let in_props = self.obj(o).props.get(&k).is_some();
+        let new_plain = plain && d.writable == Some(true) && d.enumerable == Some(true) && d.configurable == Some(true);
+        let dense_len = match &self.obj(o).kind {
+            Kind::Array(e) => e.len(),
+            _ => 0,
+        };
+        if !in_props && extensible && new_plain && i <= dense_len + 64 && i < (1 << 26) {
+            let v = d.value.unwrap_or(Value::Undefined);
+            if let Some(Object { kind: Kind::Array(e), .. }) = self.obj_mut(o) {
+                if i >= e.len() {
+                    e.resize(i + 1, Value::Empty);
+                }
+                e[i] = v;
+            }
+            return true;
+        }
+        self.ordinary_define(o, k, d)
+    }
+
+    /// `o[n]` without making the key string, when the answer is plain: a dense array element or a typed array
+    /// element.
+    fn fast_get_elem(&self, o: ObjId, n: f64) -> Option<Value> {
+        match &self.obj(o).kind {
+            Kind::Array(e) => {
+                if n >= 0.0 && n < e.len() as f64 && n.fract() == 0.0 {
+                    match &e[n as usize] {
+                        Value::Empty => None,
+                        v => Some(v.clone()),
+                    }
+                } else {
+                    None
+                }
+            }
+            Kind::TypedArray(v) => Some(crate::typed::ta_get(self, v, if n == 0.0 { 0.0 } else { n })),
+            _ => None,
+        }
+    }
+
+    /// `o[n] = v` without the key string: an existing dense element, an append to a plain array whose
+    /// prototypes have no index properties, or a typed array element. False = take the general path.
+    fn fast_set_elem(&mut self, o: ObjId, n: f64, v: &Value) -> Res<bool> {
+        if let Kind::TypedArray(tv) = &self.obj(o).kind {
+            let tv = *tv;
+            crate::typed::ta_set(self, &tv, if n == 0.0 { 0.0 } else { n }, v)?;
+            return Ok(true);
+        }
+        if !(n >= 0.0 && n < 4294967295.0 && n.fract() == 0.0) {
+            return Ok(false);
+        }
+        let i = n as usize;
+        let (dense_len, has) = match &self.obj(o).kind {
+            Kind::Array(e) => (e.len(), e.get(i).is_some_and(|x| !matches!(x, Value::Empty))),
+            _ => return Ok(false),
+        };
+        if has {
+            if let Some(Object { kind: Kind::Array(e), .. }) = self.obj_mut(o) {
+                e[i] = v.clone();
+            }
+            return Ok(true);
+        }
+        if i != dense_len || !self.obj(o).extensible || i >= (1 << 26) {
+            return Ok(false);
+        }
+        let len = self.array_len(o);
+        let lw = self.obj(o).props.get(&self.k_length).is_some_and(|p| p.writable);
+        if !lw || (i as f64) < len && self.obj(o).props.index_count() > 0 {
+            return Ok(false);
+        }
+        // No prototype may have an index property (it could be a setter or read-only).
+        let mut cur = self.obj(o).proto;
+        while let Some(c) = cur {
+            let co = self.obj(c);
+            let plain = match &co.kind {
+                Kind::Ordinary | Kind::Function(_) | Kind::Native { .. } => true,
+                Kind::Array(e) => e.is_empty(),
+                _ => false,
+            };
+            if !plain || co.props.index_count() > 0 {
+                return Ok(false);
+            }
+            cur = co.proto;
+        }
+        if self.obj(o).props.index_count() > 0 && self.obj(o).props.get(&PropKey::index(i as u32)).is_some() {
+            return Ok(false);
+        }
+        let kl = self.k_length.clone();
+        if let Some(obj) = self.obj_mut(o) {
+            if let Kind::Array(e) = &mut obj.kind {
+                e.push(v.clone());
+            }
+            if (i as f64) >= len {
+                if let Some(p) = obj.props.get_mut(&kl) {
+                    p.slot = Slot::Data(Value::Num(i as f64 + 1.0));
+                }
+            }
+        }
+        Ok(true)
+    }
+
+    /// Moves every dense element of an array into its ordinary properties (before code that walks `props`).
+    pub fn array_spill(&mut self, o: ObjId) {
+        let elems = match self.obj_mut(o) {
+            Some(Object { kind: Kind::Array(e), .. }) => core::mem::take(e),
+            _ => return,
+        };
+        if let Some(obj) = self.obj_mut(o) {
+            for (i, v) in elems.into_iter().enumerate() {
+                if !matches!(v, Value::Empty) {
+                    obj.props.insert(PropKey::index(i as u32), Prop::data(v, true, true, true));
+                }
+            }
+        }
+    }
+
     pub fn array_len(&self, o: ObjId) -> f64 {
-        match self.obj(o).props.get(&PropKey::from_str("length")) {
+        match self.obj(o).props.get(&self.k_length.clone()) {
             Some(Prop { slot: Slot::Data(Value::Num(n)), .. }) => *n,
             _ => 0.0,
         }
@@ -834,7 +982,7 @@ impl Vm {
 
     fn array_set_length(&mut self, o: ObjId, d: Desc) -> Res<bool> {
         let Some(v) = d.value.clone() else {
-            return Ok(self.ordinary_define(o, PropKey::from_str("length"), d));
+            return Ok(self.ordinary_define(o, self.k_length.clone(), d));
         };
         let n = self.to_number(&v)?;
         let len32 = to_uint32(n);
@@ -845,18 +993,23 @@ impl Vm {
         let mut nd = d.clone();
         nd.value = Some(Value::Num(len32 as f64));
         if (len32 as f64) >= old {
-            return Ok(self.ordinary_define(o, PropKey::from_str("length"), nd));
+            return Ok(self.ordinary_define(o, self.k_length.clone(), nd));
         }
-        let writable = self.obj(o).props.get(&PropKey::from_str("length")).map(|p| p.writable).unwrap_or(true);
+        let writable = self.obj(o).props.get(&self.k_length.clone()).map(|p| p.writable).unwrap_or(true);
         if !writable {
             return Ok(false);
         }
         let new_writable = nd.writable != Some(false);
         nd.writable = Some(true);
-        if !self.ordinary_define(o, PropKey::from_str("length"), nd) {
+        if !self.ordinary_define(o, self.k_length.clone(), nd) {
             return Ok(false);
         }
-        // Delete indices >= new length, from the end.
+        // Delete indices >= new length, from the end (the dense ones are all configurable).
+        if let Some(Object { kind: Kind::Array(e), .. }) = self.obj_mut(o) {
+            if e.len() > len32 as usize {
+                e.truncate(len32 as usize);
+            }
+        }
         let mut idx: Vec<u32> = self.obj(o).props.keys().iter().filter_map(|k| k.array_index()).filter(|i| *i >= len32).collect();
         idx.sort_unstable();
         while let Some(i) = idx.pop() {
@@ -1144,6 +1297,19 @@ impl Vm {
     }
 
     pub fn delete(&mut self, o: ObjId, k: &PropKey) -> Res<bool> {
+        if let Some(i) = k.array_index() {
+            if let Some(Object { kind: Kind::Array(e), .. }) = self.obj_mut(o) {
+                if let Some(v) = e.get_mut(i as usize) {
+                    if !matches!(v, Value::Empty) {
+                        *v = Value::Empty;
+                        while matches!(e.last(), Some(Value::Empty)) {
+                            e.pop();
+                        }
+                        return Ok(true);
+                    }
+                }
+            }
+        }
         if let Some(v) = crate::typed::view_of(self, o) {
             if let Some(i) = crate::typed::canonical_numeric(k) {
                 return Ok(!crate::typed::valid_index(self, &v, i));
@@ -1172,6 +1338,22 @@ impl Vm {
             let mut idx = crate::typed::ta_index_keys(self, v);
             idx.extend(keys);
             return Ok(idx);
+        }
+        if let Kind::Array(e) = &obj.kind {
+            if e.iter().any(|v| !matches!(v, Value::Empty)) {
+                let mut idx: Vec<(u32, PropKey)> = e.iter().enumerate().filter(|(_, v)| !matches!(v, Value::Empty)).map(|(i, _)| (i as u32, PropKey::index(i as u32))).collect();
+                let mut rest = Vec::new();
+                for k in keys {
+                    match k.array_index() {
+                        Some(i) => idx.push((i, k)),
+                        None => rest.push(k),
+                    }
+                }
+                idx.sort_by_key(|(i, _)| *i);
+                let mut out: Vec<PropKey> = idx.into_iter().map(|(_, k)| k).collect();
+                out.extend(rest);
+                return Ok(out);
+            }
         }
         if let Kind::String(s) = &obj.kind {
             let mut idx: Vec<PropKey> = (0..s.len() as u32).map(PropKey::index).collect();
@@ -2955,6 +3137,12 @@ impl Vm {
             Op::GetElem => {
                 let kv = self.pop();
                 let o = self.pop();
+                if let (Value::Obj(oo), Value::Num(n)) = (&o, &kv) {
+                    if let Some(v) = self.fast_get_elem(*oo, *n) {
+                        self.push(v);
+                        return Ok(());
+                    }
+                }
                 if o.is_nullish() {
                     return self.type_error("Cannot read properties of undefined or null");
                 }
@@ -2977,6 +3165,12 @@ impl Vm {
                 let v = self.pop();
                 let kv = self.pop();
                 let o = self.pop();
+                if let (Value::Obj(oo), Value::Num(n)) = (&o, &kv) {
+                    if self.fast_set_elem(*oo, *n, &v)? {
+                        self.push(v);
+                        return Ok(());
+                    }
+                }
                 if o.is_nullish() {
                     return self.type_error("Cannot set properties of undefined or null");
                 }
@@ -4724,6 +4918,7 @@ impl Vm {
     }
 
     pub fn freeze(&mut self, o: ObjId) {
+        self.array_spill(o);
         if let Some(obj) = self.obj_mut(o) {
             obj.extensible = false;
             let keys = obj.props.keys();

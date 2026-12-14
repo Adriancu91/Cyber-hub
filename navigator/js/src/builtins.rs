@@ -471,7 +471,7 @@ pub fn setup(vm: &mut Vm) {
     }
 
     // Array
-    let array_proto = vm.alloc(Object::new(Some(object_proto), Kind::Array));
+    let array_proto = vm.alloc(Object::new(Some(object_proto), Kind::Array(Vec::new())));
     value_prop(vm, array_proto, "length", Value::Num(0.0), true, false, false);
     vm.intr.array_proto = Some(array_proto);
     let array_ctor = ctor(vm, "Array", 1, array_construct, array_proto);
@@ -892,7 +892,7 @@ fn obj_to_string(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<
         _ => {
             let o = vm.to_object(&t)?;
             let builtin = match &vm.obj(o).kind {
-                Kind::Array => "Array",
+                Kind::Array(_) => "Array",
                 Kind::Arguments | Kind::MappedArguments { .. } => "Arguments",
                 Kind::Function(_) | Kind::Native { .. } | Kind::Bound { .. } => "Function",
                 Kind::Error => "Error",

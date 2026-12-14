@@ -226,7 +226,8 @@ impl Compiler<'_> {
     }
 
     fn class(&mut self, cl: &Class, cx: &Cx) -> Result<(), CompileError> {
-        check_class(cl)?;
+        let resolved = resolve_class(cl)?;
+        let cl = &resolved;
         if self.vmode && has_strings(cl) {
             // A class of strings: the longest strings first, then single characters, then the empty string.
             let mut strs: Vec<Vec<u32>> = Vec::new();
@@ -278,20 +279,72 @@ impl Compiler<'_> {
     }
 }
 
-fn check_class(cl: &Class) -> Result<(), CompileError> {
+fn prop_index(key: &str) -> Option<u16> {
+    let t = crate::unicode_props::KEYS;
+    t.binary_search_by(|p| p.0.cmp(key)).ok().map(|i| t[i].1)
+}
+
+/// Replaces `\p{..}` items by their tables (properties of strings by their sequences too).
+fn resolve_class(cl: &Class) -> Result<Class, CompileError> {
+    let mut items = Vec::with_capacity(cl.items.len());
     for it in &cl.items {
-        match it {
-            ClassItem::Property { name, value, .. } => {
-                if value.is_none() && matches!(name.as_str(), "Any" | "ASCII" | "ASCII_Hex_Digit" | "AHex") {
-                    continue;
+        items.push(match it {
+            ClassItem::Property { name, value, negated } => {
+                let neg = *negated;
+                let found = match value {
+                    Some(v) => {
+                        let prefix = match name.as_str() {
+                            "General_Category" | "gc" => "gc",
+                            "Script" | "sc" => "sc",
+                            _ => "scx",
+                        };
+                        prop_index(&alloc::format!("{prefix}:{v}")).map(|idx| ClassItem::Table { idx, negated: neg })
+                    }
+                    None => {
+                        if let Some(idx) = prop_index(&alloc::format!("gc:{name}")).or_else(|| prop_index(&alloc::format!("bin:{name}"))) {
+                            Some(ClassItem::Table { idx, negated: neg })
+                        } else if let Some(idx) = prop_index(&alloc::format!("str:{name}")) {
+                            let seqs: Vec<Vec<u32>> = crate::unicode_props::STRINGS
+                                .iter()
+                                .find(|(n, _)| *n == name.as_str())
+                                .map(|(_, v)| v.iter().map(|s| s.to_vec()).collect())
+                                .unwrap_or_default();
+                            Some(ClassItem::Nested(alloc::boxed::Box::new(Class {
+                                negated: false,
+                                op: SetOp::Union,
+                                items: vec![ClassItem::Table { idx, negated: false }, ClassItem::Strings(seqs)],
+                            })))
+                        } else {
+                            None
+                        }
+                    }
+                };
+                match found {
+                    Some(x) => x,
+                    None => return Err(CompileError::Unsupported(alloc::format!("Unicode property \\p{{{name}}}"))),
                 }
-                return Err(CompileError::Unsupported(alloc::format!("Unicode property \\p{{{name}}}")));
             }
-            ClassItem::Nested(c) => check_class(c)?,
-            _ => {}
+            ClassItem::Nested(c) => ClassItem::Nested(alloc::boxed::Box::new(resolve_class(c)?)),
+            other => other.clone(),
+        });
+    }
+    Ok(Class { negated: cl.negated, op: cl.op, items })
+}
+
+fn table_contains(idx: u16, c: u32) -> bool {
+    let Some(t) = crate::unicode_props::TABLES.get(idx as usize) else { return false };
+    // flat [lo, hi, lo, hi ...]: find the last lo <= c
+    let n = t.len() / 2;
+    let (mut lo, mut hi) = (0usize, n);
+    while lo < hi {
+        let mid = (lo + hi) / 2;
+        if t[2 * mid] <= c {
+            lo = mid + 1;
+        } else {
+            hi = mid;
         }
     }
-    Ok(())
+    lo > 0 && c <= t[2 * (lo - 1) + 1]
 }
 
 fn has_strings(cl: &Class) -> bool {
@@ -355,15 +408,8 @@ fn item_contains(it: &ClassItem, c: u32, word_extra: bool) -> bool {
         ClassItem::Digit(neg) => (0x30..=0x39).contains(&c) != *neg,
         ClassItem::Word(neg) => is_word(c, word_extra) != *neg,
         ClassItem::Space(neg) => is_space(c) != *neg,
-        ClassItem::Property { name, negated, .. } => {
-            let r = match name.as_str() {
-                "Any" => true,
-                "ASCII" => c < 0x80,
-                "ASCII_Hex_Digit" | "AHex" => matches!(c, 0x30..=0x39 | 0x41..=0x46 | 0x61..=0x66),
-                _ => false,
-            };
-            r != *negated
-        }
+        ClassItem::Property { .. } => false,
+        ClassItem::Table { idx, negated } => table_contains(*idx, c) != *negated,
         ClassItem::Nested(cl) => class_contains(cl, c, word_extra),
         ClassItem::Strings(v) => v.iter().any(|s| s.len() == 1 && s[0] == c),
     }
