@@ -3049,6 +3049,9 @@ fn setup_binary_data(vm: &mut Vm) {
     method(vm, abp, "slice", 2, ty::ab_slice);
     method(vm, abp, "transfer", 0, ty::ab_transfer);
     method(vm, abp, "transferToFixedLength", 0, ty::ab_transfer_fixed);
+    method(vm, abp, "transferToImmutable", 0, ty::ab_transfer_immutable);
+    method(vm, abp, "sliceToImmutable", 2, ty::ab_slice_immutable);
+    getter(vm, abp, PropKey::from_str("immutable"), "get immutable", ty::ab_immutable);
     set_tag(vm, abp, "ArrayBuffer");
     // SharedArrayBuffer
     let sabp = vm.new_object(object_proto);

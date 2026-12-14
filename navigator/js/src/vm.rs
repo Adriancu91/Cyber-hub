@@ -977,6 +977,9 @@ impl Vm {
     fn fast_set_elem(&mut self, o: ObjId, n: f64, v: &Value) -> Res<bool> {
         if let Kind::TypedArray(tv) = &self.obj(o).kind {
             let tv = *tv;
+            if crate::typed::is_immutable(self, tv.buf) {
+                return Ok(false);
+            }
             crate::typed::ta_set(self, &tv, if n == 0.0 { 0.0 } else { n }, v)?;
             return Ok(true);
         }
@@ -1329,6 +1332,9 @@ impl Vm {
             if let Some(tv) = crate::typed::view_of(self, c) {
                 if let Some(i) = crate::typed::canonical_numeric(&k) {
                     // TypedArray [[Set]] (10.4.5.6).
+                    if crate::typed::is_immutable(self, tv.buf) {
+                        return Ok(false);
+                    }
                     if matches!(&receiver, Value::Obj(r) if *r == c) {
                         crate::typed::ta_set(self, &tv, i, &v)?;
                         return Ok(true);

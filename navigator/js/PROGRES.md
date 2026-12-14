@@ -46,6 +46,7 @@ Testul de viteză (`cargo run --release --example viteza`, fixat la J4): **≈ 5
 | 2026-12-14 | J5-11 | obiecte de bază mai mici: `Number.prototype.toExponential` / `toPrecision` / `toLocaleString` și `toFixed` cu cifre exacte (rotunjire „spre n mai mare”), anexa B `__defineGetter__` / `__defineSetter__` / `__lookupGetter__` / `__lookupSetter__`, `Object.prototype` cu prototip imuabil, `Error.isError`, accesorul `Error.prototype.stack`, `Object.groupBy`, `Array.prototype.toLocaleString`, `JSON.rawJSON` / `JSON.isRawJSON`, `%AsyncIteratorPrototype%[@@asyncDispose]`, `Promise.allKeyed` / `allSettledKeyed`, `Promise.try` fără împachetare, `Object.fromEntries` cu închiderea iteratorului, `Number.parseFloat` / `parseInt` = funcțiile globale | gata
 | 2026-12-14 | J5-12 | `Uint8Array` ↔ base64 / hex (`fromBase64`, `fromHex`, `toBase64`, `toHex`, `setFromBase64`, `setFromHex`) | gata: 68 / 70 (2 cer `ArrayBuffer` imuabil)
 | 2026-12-14 | J5-13 | `import defer` (spațiul de nume amânat, evaluat la prima folosire, cu dependențele asincrone evaluate devreme), `import.defer()` / `import.source()` dinamice, modulele text (`with { type: "text" }`) | gata: `language/import` + `dynamic-import` + `module-code` 1 721 / 1 736
+| 2026-12-14 | J5-14 | `ArrayBuffer` imuabil (propunere): `transferToImmutable`, `sliceToImmutable`, `immutable`; scrierile prin tablouri tipate, `DataView`, `Atomics`, `setFromBase64` / `setFromHex` refuzate, elementele văzute ca nescriibile | gata
 
 ## Un rând pe sesiune
 | Data | Lot | Trecute / total | Procent |

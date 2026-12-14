@@ -279,6 +279,9 @@ fn result_object(vm: &mut Vm, read: usize, written: usize) -> Res<Value> {
 
 fn set_from_base64(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let (_, v) = validate_u8(vm, &t)?;
+    if crate::typed::is_immutable(vm, v.buf) {
+        return vm.type_error("Cannot write to a Uint8Array backed by an immutable ArrayBuffer");
+    }
     let s = this_string(vm, &arg(args, 0))?;
     let o = options(vm, &arg(args, 1))?;
     let url = alphabet(vm, o)?;
@@ -294,6 +297,9 @@ fn set_from_base64(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> 
 
 fn set_from_hex(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let (_, v) = validate_u8(vm, &t)?;
+    if crate::typed::is_immutable(vm, v.buf) {
+        return vm.type_error("Cannot write to a Uint8Array backed by an immutable ArrayBuffer");
+    }
     let s = this_string(vm, &arg(args, 0))?;
     let Some(len) = crate::typed::ta_length(vm, &v) else { return vm.type_error("typed array is detached or out of bounds") };
     let (read, bytes, err) = from_hex(s.units(), len);
