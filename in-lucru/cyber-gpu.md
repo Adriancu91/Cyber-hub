@@ -1,1 +1,1 @@
-liber · terminat 2026-12-14 21:12 (sesiunea 460, începută 21:12) · următorul pas: G1–G3 pe proba P6-470 (`c7b20f3`); R-S1…R-S3 + 3.8 pe prima noapte lungă în OS; proba 1.4 cu `c198_lot::judge`; proba A/B 2.4 cu `c198_ecran::judge`
+ocupat · început 2026-12-15 00:08 · sarcina: C-201 p.3 (regula D1–D3 / N1 re-înregistrată pentru noaptea K1 1.7) · estimat gata: 02:00
