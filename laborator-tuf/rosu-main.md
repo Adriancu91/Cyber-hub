@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-14 12:27 · `6a6fa7e` · picat:  auto-panica  
+- `auto-panica`:
+  - - lipseste textul: 'auto: lista /disk/auto/teste.txt: 3 comenzi, ceasul de siguranta 5 min'
+  - - lipseste textul: 'auto: [1/3] uptime'
+  - - lipseste textul: 'auto: [2/3] test-panica'
+  - - lipseste textul: 'PANIC: test-panica: panica intentionata in lista automata'
+
 ## 2026-12-13 19:54 · `00a39df` · picat:  gpu-rec editor2  
 - `gpu-rec`:
   - - lipseste textul: 'cyber> gpu recupereaza --x'
