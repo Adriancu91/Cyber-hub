@@ -25,6 +25,10 @@ fn main() {
         }
         let src = std::fs::read_to_string(&a).unwrap_or_default();
         let name = std::fs::canonicalize(&a).map(|p| p.to_string_lossy().into_owned()).unwrap_or(a.clone());
+        if std::env::var("DUMP").is_ok() {
+            println!("{}", e.disassemble(&src).unwrap_or_default());
+            continue;
+        }
         let r = if module { e.eval_module(&src, &name) } else { e.eval_script(&src, &name) };
         if let Err(err) = r.and_then(|_| e.run_jobs()) {
             println!("ERR {a}: {err:?}");

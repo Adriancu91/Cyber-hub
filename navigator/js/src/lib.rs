@@ -17,6 +17,7 @@ mod date;
 mod disposable;
 mod iterhelpers;
 pub mod compiler;
+mod hashindex;
 mod json;
 mod json_check;
 mod math;
@@ -231,6 +232,15 @@ impl<H: Host> Engine<H> {
                 JsError::Syntax(alloc::format!("{} (at {})", e.msg, e.pos))
             }
         })
+    }
+
+    /// The intermediate code of a Script as text (for work on the engine itself).
+    pub fn disassemble(&mut self, source: &str) -> Result<String, JsError> {
+        let prog = self.parse(source, false)?;
+        let code = compiler::Compiler::new().compile_script(&prog).map_err(|e| JsError::Unsupported(e.0))?;
+        let mut out = String::new();
+        code.dump("script", &mut out);
+        Ok(out)
     }
 
     /// Runs `source` as a Script in the global scope.

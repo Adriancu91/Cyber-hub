@@ -159,6 +159,14 @@ pub enum Op {
     PushEnv(u32),
     PopEnv,
     CopyEnv,
+    /// Several instructions in one (see `fuse`): `a op b`, `a op k`, `a[b]`, `a.prop`, `a++` in a statement.
+    LocalLocalBin { a: Loc, hops: u8, slot: u16, op: BinOp },
+    LocalNumBin { a: Loc, k: i32, op: BinOp },
+    LocalLocalElem { a: Loc, hops: u8, slot: u16 },
+    LocalProp { a: Loc, prop: u32 },
+    LocalStep { a: Loc, up: bool },
+    /// `PopEnv` when nothing can have kept the environment.
+    FreeEnv,
     PushWith,
     PushHandler(u32),
     PopHandler,
@@ -348,6 +356,11 @@ pub struct Code {
     pub templates: Vec<Rc<TemplateLit>>,
     /// The scope of the function environment.
     pub fn_scope: u32,
+    /// Something may keep an environment of this code after its frame is gone (closures, `arguments`, `eval`,
+    /// generators). Otherwise the environments are given back as soon as the frame leaves them.
+    pub captures: bool,
+    /// For each instruction: the place where it last found its property (a guess checked at every use).
+    pub hints: Vec<core::cell::Cell<u32>>,
 }
 
 pub struct FuncTemplate {
@@ -371,6 +384,43 @@ pub struct FuncTemplate {
 impl core::fmt::Debug for FuncTemplate {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         write!(f, "FuncTemplate({:?})", self.name)
+    }
+}
+
+/// A variable in short form (see `Op::GetLocal`).
+#[derive(Clone, Copy, Debug)]
+pub struct Loc {
+    pub hops: u8,
+    pub slot: u16,
+    pub name: u16,
+}
+
+impl Op {
+    /// The instruction a fused one stands in the place of.
+    pub fn first(self) -> Op {
+        match self {
+            Op::LocalLocalBin { a, .. } | Op::LocalNumBin { a, .. } | Op::LocalLocalElem { a, .. } | Op::LocalProp { a, .. } | Op::LocalStep { a, .. } => {
+                Op::GetLocal { hops: a.hops as u32, slot: a.slot as u32, name: a.name as u32 }
+            }
+            other => other,
+        }
+    }
+}
+
+const _: () = assert!(core::mem::size_of::<Op>() <= 16);
+
+impl Code {
+    /// One line per instruction, then the inner functions.
+    pub fn dump(&self, name: &str, out: &mut String) {
+        out.push_str(&alloc::format!("== {name} (captures: {})\n", self.captures));
+        for (i, o) in self.ops.iter().enumerate() {
+            out.push_str(&alloc::format!("{i:5} {o:?}\n"));
+        }
+        for f in &self.funcs {
+            if let Some(c) = &*f.code.borrow() {
+                c.dump(&f.name.to_rust(), out);
+            }
+        }
     }
 }
 
@@ -404,6 +454,8 @@ enum Ctrl {
 }
 
 struct FnState {
+    /// The scope closed last (an index of `infos`).
+    popped_info: u32,
     scopes: Vec<CScope>,
     infos: Vec<ScopeInfo>,
     ops: Vec<Op>,
@@ -449,6 +501,8 @@ pub struct CompileError(pub String);
 
 pub struct Compiler {
     fns: Vec<FnState>,
+    /// The names of the compilation, one string each.
+    strings: alloc::collections::BTreeMap<String, JsStr>,
     /// Pending jumps of optional chains: (function depth, op index).
     chain: Vec<(usize, usize)>,
     /// Set just before compiling a named function expression: its name gets a binding inside it.
@@ -473,6 +527,7 @@ fn unsupported<T>(what: &str) -> CR<T> {
 impl FnState {
     fn new(strict: bool, is_arrow: bool, global: bool) -> FnState {
         FnState {
+            popped_info: u32::MAX,
             scopes: Vec::new(),
             infos: Vec::new(),
             ops: Vec::new(),
@@ -885,6 +940,39 @@ fn walk_stmt(s: &Stmt, f: &mut dyn FnMut(&Expr)) {
     }
 }
 
+/// Puts one instruction in the place of the first of a few that often come together. The others stay where they
+/// are, so jumps between them still work; when the short way does not apply, the machine runs the first one as it
+/// was (`Op::first`) and goes on with them.
+fn fuse(ops: &mut [Op]) {
+    let local = |o: Option<&Op>| match o {
+        Some(Op::GetLocal { hops, slot, name }) => Some(Loc { hops: u8::try_from(*hops).ok()?, slot: u16::try_from(*slot).ok()?, name: u16::try_from(*name).ok()? }),
+        _ => None,
+    };
+    for i in 0..ops.len() {
+        let Some(a) = local(ops.get(i)) else { continue };
+        let new = match (ops.get(i + 1), ops.get(i + 2)) {
+            (Some(Op::GetLocal { hops, slot, .. }), Some(next)) => match (u8::try_from(*hops), u16::try_from(*slot), next) {
+                (Ok(hops), Ok(slot), Op::Bin(op)) => Op::LocalLocalBin { a, hops, slot, op: *op },
+                (Ok(hops), Ok(slot), Op::GetElem) => Op::LocalLocalElem { a, hops, slot },
+                _ => continue,
+            },
+            (Some(Op::Num(x)), Some(Op::Bin(op))) if *x as i32 as f64 == *x && !(*x == 0.0 && x.is_sign_negative()) => Op::LocalNumBin { a, k: *x as i32, op: *op },
+            (Some(Op::GetProp(n)), _) => Op::LocalProp { a, prop: *n },
+            (Some(Op::ToNumeric), Some(o @ (Op::Inc | Op::Dec))) => match (ops.get(i + 3), ops.get(i + 4)) {
+                (Some(Op::SetLocal { hops, slot, kind: 0, .. }), Some(Op::Pop)) if *hops == a.hops as u32 && *slot == a.slot as u32 => Op::LocalStep { a, up: matches!(o, Op::Inc) },
+                _ => continue,
+            },
+            _ => continue,
+        };
+        ops[i] = new;
+    }
+}
+
+/// Can any of these instructions make something that keeps the environment they run in?
+fn keeps_env(ops: &[Op]) -> bool {
+    ops.iter().any(|o| matches!(o, Op::Closure(_) | Op::Arguments | Op::CallEval { .. } | Op::CallEvalSpread { .. } | Op::InitialYield | Op::MakeClass { .. } | Op::PushWith))
+}
+
 fn walk_class(c: &Class, f: &mut dyn FnMut(&Expr)) {
     if let Some(h) = &c.heritage {
         walk_expr(h, f);
@@ -1041,7 +1129,7 @@ pub fn simple_params(f: &Function) -> bool {
 
 impl Compiler {
     pub fn new() -> Self {
-        Compiler { fns: Vec::new(), chain: Vec::new(), next_is_fn_expr: false, next_default_ctor: false, next_field_name: None, next_module: None, referrer: None }
+        Compiler { fns: Vec::new(), strings: Default::default(), chain: Vec::new(), next_is_fn_expr: false, next_default_ctor: false, next_field_name: None, next_module: None, referrer: None }
     }
 
     fn f(&mut self) -> &mut FnState {
@@ -1088,15 +1176,23 @@ impl Compiler {
     }
 
     fn name(&mut self, s: &str) -> u32 {
+        // One string per name in the whole compilation: equal names are then mostly the same pointer.
+        let x = match self.strings.get(s) {
+            Some(x) => x.clone(),
+            None => {
+                let x = JsStr::from_str(s);
+                x.hash();
+                self.strings.insert(s.into(), x.clone());
+                x
+            }
+        };
         let f = self.f();
         for (i, c) in f.consts.iter().enumerate() {
-            if let Value::Str(x) = c {
-                if x.eq_str(s) {
-                    return i as u32;
-                }
+            if matches!(c, Value::Str(y) if y.ptr_eq(&x)) {
+                return i as u32;
             }
         }
-        f.consts.push(Value::str(s));
+        f.consts.push(Value::Str(x));
         (f.consts.len() - 1) as u32
     }
 
@@ -1115,11 +1211,32 @@ impl Compiler {
     fn pop_scope(&mut self) {
         let f = self.f();
         if let Some(s) = f.scopes.pop() {
+            f.popped_info = s.info;
             if let Some(info) = f.infos.get_mut(s.info as usize) {
                 info.nslots = s.next_slot;
                 info.names = s.bindings.iter().map(|b| (str16(&b.name), b.kind, b.slot)).collect();
             }
         }
+    }
+
+    /// Leaves the environment of the scope just popped. When no instruction since its `PushEnv` can have kept it,
+    /// it is given back at once, and a loop uses one environment for all its rounds.
+    fn end_env(&mut self) {
+        let f = self.f();
+        let info = f.popped_info;
+        let start = f.ops.iter().rposition(|o| matches!(o, Op::PushEnv(i) if *i == info));
+        if let Some(body) = start.and_then(|s| f.ops.get_mut(s..)) {
+            if !keeps_env(body) {
+                for o in body.iter_mut() {
+                    if matches!(o, Op::CopyEnv) {
+                        *o = Op::Nop;
+                    }
+                }
+                self.emit(Op::FreeEnv);
+                return;
+            }
+        }
+        self.emit(Op::PopEnv);
     }
 
     fn cur_info(&mut self) -> u32 {
@@ -1491,9 +1608,11 @@ impl Compiler {
     }
 
     fn finish_fn(&mut self) -> Rc<Code> {
-        let f = self.fns.pop().unwrap_or_else(|| FnState::new(false, false, false));
+        let mut f = self.fns.pop().unwrap_or_else(|| FnState::new(false, false, false));
         let scopes = f.infos.into_iter().map(Rc::new).collect();
-        Rc::new(Code { ops: f.ops, globals: f.consts.iter().map(|_| Default::default()).collect(), consts: f.consts, funcs: f.funcs, scopes, templates: f.templates, fn_scope: 0 })
+        let captures = keeps_env(&f.ops);
+        fuse(&mut f.ops);
+        Rc::new(Code { captures, hints: f.ops.iter().map(|_| Default::default()).collect(), ops: f.ops, globals: f.consts.iter().map(|_| Default::default()).collect(), consts: f.consts, funcs: f.funcs, scopes, templates: f.templates, fn_scope: 0 })
     }
 
     /// Creates the template of a nested function and compiles its body.
@@ -1785,7 +1904,11 @@ impl Compiler {
         }
         match s {
             Stmt::Expr(e) => {
-                self.expr(e)?;
+                match (strip_paren(e), result) {
+                    // Nobody sees the old value.
+                    (Expr::Update { inc, target, .. }, None) => self.update(*inc, true, target)?,
+                    _ => self.expr(e)?,
+                }
                 match result {
                     Some(r) => self.set_hidden(r),
                     None => {
@@ -1941,7 +2064,7 @@ impl Compiler {
                 self.f().ctrl.pop();
                 self.pop_scope();
                 r?;
-                self.emit(Op::PopEnv);
+                self.end_env();
             }
             Stmt::Switch(disc, cases) => self.switch(disc, cases, result)?,
             Stmt::Labeled(label, body) => {
@@ -2029,7 +2152,7 @@ impl Compiler {
             self.f().ctrl.pop();
             self.pop_scope();
             if r.is_ok() {
-                self.emit(Op::PopEnv);
+                self.end_env();
             }
         }
         r
@@ -2417,7 +2540,10 @@ impl Compiler {
             self.emit(Op::CopyEnv);
         }
         if let Some(u) = update {
-            self.expr(u)?;
+            match strip_paren(u) {
+                Expr::Update { inc, target, .. } => self.update(*inc, true, target)?,
+                _ => self.expr(u)?,
+            }
             self.emit(Op::Pop);
         }
         self.emit(Op::Jump(top));
@@ -2434,7 +2560,7 @@ impl Compiler {
         if lexical {
             self.f().ctrl.pop();
             self.pop_scope();
-            self.emit(Op::PopEnv);
+            self.end_env();
         }
         Ok(())
     }
@@ -2491,7 +2617,7 @@ impl Compiler {
                 let r = self.expr(right);
                 self.f().ctrl.pop();
                 self.pop_scope();
-                self.emit(Op::PopEnv);
+                self.end_env();
                 return r;
             }
         }
@@ -2514,7 +2640,7 @@ impl Compiler {
         if scoped {
             self.f().ctrl.pop();
             self.pop_scope();
-            self.emit(Op::PopEnv);
+            self.end_env();
         }
         r?;
         let (breaks, continues) = self.pop_loop();
@@ -2558,7 +2684,7 @@ impl Compiler {
         if scoped {
             self.f().ctrl.pop();
             self.pop_scope();
-            self.emit(Op::PopEnv);
+            self.end_env();
         }
         r?;
         let (breaks, continues) = self.pop_loop();
@@ -2611,7 +2737,7 @@ impl Compiler {
         if scoped {
             self.f().ctrl.pop();
             self.pop_scope();
-            self.emit(Op::PopEnv);
+            self.end_env();
         }
         r?;
         let (breaks, continues) = self.pop_loop();
@@ -2722,7 +2848,7 @@ impl Compiler {
         if needs_env {
             self.f().ctrl.pop();
             self.pop_scope();
-            self.emit(Op::PopEnv);
+            self.end_env();
         }
         Ok(())
     }
@@ -2783,7 +2909,7 @@ impl Compiler {
                     self.block(h, result, Vec::new())?;
                     self.f().ctrl.pop();
                     self.pop_scope();
-                    self.emit(Op::PopEnv);
+                    self.end_env();
                 }
                 None => {
                     self.emit(Op::Pop);

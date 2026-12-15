@@ -17,6 +17,7 @@ fn arg(args: &[Value], i: usize) -> Value {
 }
 
 /// The internal slots of a RegExp instance.
+#[derive(Clone)]
 pub struct ReData {
     pub source: JsStr,
     pub flags: JsStr,
@@ -62,6 +63,20 @@ fn pattern_units(p: &JsStr, unicode: bool) -> Vec<u32> {
 
 /// Parses and compiles; a SyntaxError (or an unsupported feature) as the error.
 fn build(vm: &mut Vm, p: &JsStr, f: &JsStr) -> Res<ReData> {
+    if let Some(i) = vm.regexps.iter().position(|d| d.source == *p && d.flags == *f) {
+        let d = vm.regexps.remove(i);
+        vm.regexps.push(d.clone());
+        return Ok(ReData { realm: vm.cur_realm, ..d });
+    }
+    let d = build_new(vm, p, f)?;
+    if vm.regexps.len() >= 64 {
+        vm.regexps.remove(0);
+    }
+    vm.regexps.push(d.clone());
+    Ok(d)
+}
+
+fn build_new(vm: &mut Vm, p: &JsStr, f: &JsStr) -> Res<ReData> {
     let fs = f.to_rust();
     if !crate::regexp::valid_flags(&fs) || f.units().iter().any(|&c| c > 0x7f) {
         let m = alloc::format!("Invalid regular expression flags '{fs}'");
@@ -92,8 +107,9 @@ fn alloc_re(vm: &mut Vm, nt: Option<ObjId>) -> Res<ObjId> {
         None => default,
     };
     let o = vm.alloc(Object::new(proto, Kind::Ordinary));
+    let kl = vm.keys.last_index.clone();
     if let Some(obj) = vm.obj_mut(o) {
-        obj.props.insert(PropKey::from_str("lastIndex"), Prop::data(Value::Undefined, true, false, false));
+        obj.props.insert(kl, Prop::data(Value::Undefined, true, false, false));
     }
     Ok(o)
 }
@@ -106,7 +122,7 @@ fn initialize(vm: &mut Vm, o: ObjId, pattern: &Value, flags: &Value) -> Res<Valu
     if let Some(obj) = vm.obj_mut(o) {
         obj.kind = Kind::RegExp(Box::new(d));
     }
-    vm.put(&Value::Obj(o), PropKey::from_str("lastIndex"), Value::Num(0.0), true)?;
+    vm.put(&Value::Obj(o), vm.keys.last_index.clone(), Value::Num(0.0), true)?;
     Ok(Value::Obj(o))
 }
 
@@ -201,7 +217,7 @@ fn substr(s: &JsStr, a: usize, b: usize) -> Value {
 
 /// RegExpBuiltinExec.
 fn builtin_exec(vm: &mut Vm, r: ObjId, s: &JsStr) -> Res<Value> {
-    let li = vm.get(r, &PropKey::from_str("lastIndex"))?;
+    let li = vm.get(r, &vm.keys.last_index.clone())?;
     let mut last = vm.to_length(&li)?;
     let Some(d) = data(vm, r) else { return vm.type_error("not a RegExp") };
     let flags = d.flags.clone();
@@ -218,7 +234,7 @@ fn builtin_exec(vm: &mut Vm, r: ObjId, s: &JsStr) -> Res<Value> {
     let caps = loop {
         if last > len {
             if global || sticky {
-                vm.put(&Value::Obj(r), PropKey::from_str("lastIndex"), Value::Num(0.0), true)?;
+                vm.put(&Value::Obj(r), vm.keys.last_index.clone(), Value::Num(0.0), true)?;
             }
             return Ok(Value::Null);
         }
@@ -226,7 +242,7 @@ fn builtin_exec(vm: &mut Vm, r: ObjId, s: &JsStr) -> Res<Value> {
             Some(c) => break c,
             None => {
                 if sticky {
-                    vm.put(&Value::Obj(r), PropKey::from_str("lastIndex"), Value::Num(0.0), true)?;
+                    vm.put(&Value::Obj(r), vm.keys.last_index.clone(), Value::Num(0.0), true)?;
                     return Ok(Value::Null);
                 }
                 last = advance(s.units(), last, full_unicode);
@@ -236,7 +252,7 @@ fn builtin_exec(vm: &mut Vm, r: ObjId, s: &JsStr) -> Res<Value> {
     let none = regex_exec::none();
     let end = caps[1];
     if global || sticky {
-        vm.put(&Value::Obj(r), PropKey::from_str("lastIndex"), Value::Num(end as f64), true)?;
+        vm.put(&Value::Obj(r), vm.keys.last_index.clone(), Value::Num(end as f64), true)?;
     }
     let n = prog.ncap as usize;
     let a = vm.new_array(Vec::new());
@@ -472,11 +488,11 @@ fn get_flags_string(vm: &mut Vm, r: ObjId) -> Res<JsStr> {
 }
 
 fn set_last_index(vm: &mut Vm, r: ObjId, v: f64) -> Res<()> {
-    vm.put(&Value::Obj(r), PropKey::from_str("lastIndex"), Value::Num(v), true)
+    vm.put(&Value::Obj(r), vm.keys.last_index.clone(), Value::Num(v), true)
 }
 
 fn get_last_index(vm: &mut Vm, r: ObjId) -> Res<f64> {
-    let v = vm.get(r, &PropKey::from_str("lastIndex"))?;
+    let v = vm.get(r, &vm.keys.last_index.clone())?;
     vm.to_length(&v)
 }
 
@@ -510,14 +526,14 @@ pub fn sym_match(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Re
 pub fn sym_search(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let r = this_obj(vm, &t, "[Symbol.search]")?;
     let s = vm.to_string(&arg(args, 0))?;
-    let prev = vm.get(r, &PropKey::from_str("lastIndex"))?;
+    let prev = vm.get(r, &vm.keys.last_index.clone())?;
     if !vm.same_value(&prev, &Value::Num(0.0)) {
         set_last_index(vm, r, 0.0)?;
     }
     let res = regexp_exec(vm, r, &s)?;
-    let cur = vm.get(r, &PropKey::from_str("lastIndex"))?;
+    let cur = vm.get(r, &vm.keys.last_index.clone())?;
     if !vm.same_value(&cur, &prev) {
-        vm.put(&Value::Obj(r), PropKey::from_str("lastIndex"), prev, true)?;
+        vm.put(&Value::Obj(r), vm.keys.last_index.clone(), prev, true)?;
     }
     match res {
         Value::Obj(ro) => vm.get(ro, &PropKey::from_str("index")),
