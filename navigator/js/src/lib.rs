@@ -278,6 +278,12 @@ impl<H: Host> Engine<H> {
         self.vm.steps = 0;
     }
 
+    /// The value of the last uncaught exception (for `window.onerror`), once.
+    pub fn take_thrown(&mut self) -> Option<HostValue> {
+        let v = self.vm.last_thrown.take()?;
+        Some(self.vm.to_host_value(&v))
+    }
+
     /// The host's time zone is another one now: `Host::time_zone` will be asked again.
     pub fn time_zone_changed(&mut self) {
         self.vm.local_zone = None;

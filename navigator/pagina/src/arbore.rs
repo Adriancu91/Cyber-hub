@@ -1,0 +1,380 @@
+//! A small page tree of our own: enough to test the bridge without the real page engine (`web/`).
+
+use crate::html;
+use crate::tree::*;
+use crate::xml;
+use alloc::rc::Rc;
+use alloc::string::{String, ToString};
+use alloc::vec::Vec;
+
+#[derive(Clone, Debug)]
+pub struct Attr {
+    pub ns: Rc<str>,
+    pub prefix: Rc<str>,
+    pub local: Rc<str>,
+    pub value: String,
+}
+
+#[derive(Clone, Debug)]
+struct Item {
+    kind: NodeKind,
+    doc: Node,
+    parent: Option<Node>,
+    first: Option<Node>,
+    last: Option<Node>,
+    prev: Option<Node>,
+    next: Option<Node>,
+    ns: Rc<str>,
+    prefix: Rc<str>,
+    local: Rc<str>,
+    /// Text, or the public id of a doctype.
+    data: String,
+    system_id: String,
+    attrs: Vec<Attr>,
+    content: Option<Node>,
+    html: bool,
+    quirks: bool,
+}
+
+/// The outside world of the test page.
+#[derive(Default)]
+pub struct World {
+    pub url: String,
+    pub now_ms: Option<fn() -> f64>,
+    pub load: Option<fn(&str) -> Option<String>>,
+    pub lines: Vec<String>,
+}
+
+pub struct Arbore {
+    items: Vec<Item>,
+    empty: Rc<str>,
+    html_ns: Rc<str>,
+    parser: Option<html::Parser>,
+    /// An XML page is read at once; its scripts wait here, in document order.
+    xml: Option<String>,
+    scripts: Vec<Node>,
+    pub world: World,
+}
+
+impl Default for Arbore {
+    fn default() -> Self {
+        Arbore::new(true)
+    }
+}
+
+impl Arbore {
+    /// A page with an empty document (node 0).
+    pub fn new(html: bool) -> Self {
+        let mut a = Arbore { items: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parser: None, xml: None, scripts: Vec::new(), world: World::default() };
+        a.new_document(html);
+        a
+    }
+
+    /// Starts reading `text` as the HTML source of the page; `parser_resume` does the work.
+    pub fn open(&mut self, text: &str) {
+        self.parser = Some(html::Parser::new(text, 0, None));
+    }
+
+    /// Starts reading `text` as an XML page (XHTML, SVG).
+    pub fn open_xml(&mut self, text: &str) {
+        self.xml = Some(text.to_string());
+    }
+
+    pub fn set_quirks(&mut self, doc: Node, quirks: bool) {
+        if let Some(i) = self.items.get_mut(doc as usize) {
+            i.quirks = quirks;
+        }
+    }
+
+    fn intern(&self, s: &str) -> Rc<str> {
+        if s.is_empty() {
+            self.empty.clone()
+        } else if s == HTML_NS {
+            self.html_ns.clone()
+        } else {
+            s.into()
+        }
+    }
+
+    fn at(&self, n: Node) -> Option<&Item> {
+        self.items.get(n as usize)
+    }
+
+    fn at_mut(&mut self, n: Node) -> Option<&mut Item> {
+        self.items.get_mut(n as usize)
+    }
+
+    fn push(&mut self, kind: NodeKind, doc: Node) -> (Node, &mut Item) {
+        let id = self.items.len() as Node;
+        let e = self.empty.clone();
+        self.items.push(Item {
+            kind,
+            doc,
+            parent: None,
+            first: None,
+            last: None,
+            prev: None,
+            next: None,
+            ns: e.clone(),
+            prefix: e.clone(),
+            local: e,
+            data: String::new(),
+            system_id: String::new(),
+            attrs: Vec::new(),
+            content: None,
+            html: false,
+            quirks: false,
+        });
+        let last = self.items.len() - 1;
+        (id, &mut self.items[last])
+    }
+}
+
+impl Pagina for Arbore {
+    fn document(&self) -> Node {
+        0
+    }
+    fn kind(&self, n: Node) -> Option<NodeKind> {
+        self.at(n).map(|i| i.kind)
+    }
+    fn parent(&self, n: Node) -> Option<Node> {
+        self.at(n)?.parent
+    }
+    fn first_child(&self, n: Node) -> Option<Node> {
+        self.at(n)?.first
+    }
+    fn last_child(&self, n: Node) -> Option<Node> {
+        self.at(n)?.last
+    }
+    fn next_sibling(&self, n: Node) -> Option<Node> {
+        self.at(n)?.next
+    }
+    fn prev_sibling(&self, n: Node) -> Option<Node> {
+        self.at(n)?.prev
+    }
+    fn owner_document(&self, n: Node) -> Node {
+        self.at(n).map_or(0, |i| i.doc)
+    }
+    fn is_html_document(&self, doc: Node) -> bool {
+        self.at(doc).is_some_and(|i| i.html)
+    }
+    fn is_quirks(&self, doc: Node) -> bool {
+        self.at(doc).is_some_and(|i| i.quirks)
+    }
+    fn namespace(&self, n: Node) -> &str {
+        self.at(n).map_or("", |i| &i.ns)
+    }
+    fn prefix(&self, n: Node) -> &str {
+        self.at(n).map_or("", |i| &i.prefix)
+    }
+    fn local_name(&self, n: Node) -> &str {
+        self.at(n).map_or("", |i| &i.local)
+    }
+    fn data(&self, n: Node) -> &str {
+        self.at(n).map_or("", |i| &i.data)
+    }
+    fn doctype_ids(&self, n: Node) -> (&str, &str) {
+        self.at(n).map_or(("", ""), |i| (&i.data, &i.system_id))
+    }
+    fn attr_count(&self, el: Node) -> usize {
+        self.at(el).map_or(0, |i| i.attrs.len())
+    }
+    fn attr_at(&self, el: Node, i: usize) -> Option<AttrRef<'_>> {
+        self.at(el)?.attrs.get(i).map(|a| AttrRef { ns: &a.ns, prefix: &a.prefix, local: &a.local, value: &a.value })
+    }
+
+    fn new_document(&mut self, html: bool) -> Node {
+        let id = self.items.len() as Node;
+        let (_, i) = self.push(NodeKind::Document, id);
+        i.html = html;
+        id
+    }
+
+    fn new_node(&mut self, doc: Node, what: NewNode<'_>) -> Node {
+        let (n, template) = match what {
+            NewNode::Element { ns, prefix, local } => {
+                let (ns, prefix, local) = (self.intern(ns), self.intern(prefix), self.intern(local));
+                let template = &*ns == HTML_NS && &*local == "template";
+                let (n, i) = self.push(NodeKind::Element, doc);
+                (i.ns, i.prefix, i.local) = (ns, prefix, local);
+                (n, template)
+            }
+            NewNode::Text(s) => {
+                let (n, i) = self.push(NodeKind::Text, doc);
+                i.data = s.to_string();
+                (n, false)
+            }
+            NewNode::CData(s) => {
+                let (n, i) = self.push(NodeKind::CData, doc);
+                i.data = s.to_string();
+                (n, false)
+            }
+            NewNode::Comment(s) => {
+                let (n, i) = self.push(NodeKind::Comment, doc);
+                i.data = s.to_string();
+                (n, false)
+            }
+            NewNode::Pi { target, data } => {
+                let (n, i) = self.push(NodeKind::Pi, doc);
+                i.local = target.into();
+                i.data = data.to_string();
+                (n, false)
+            }
+            NewNode::Doctype { name, public_id, system_id } => {
+                let (n, i) = self.push(NodeKind::Doctype, doc);
+                i.local = name.into();
+                i.data = public_id.to_string();
+                i.system_id = system_id.to_string();
+                (n, false)
+            }
+            NewNode::Fragment => (self.push(NodeKind::Fragment, doc).0, false),
+        };
+        if template {
+            let (c, _) = self.push(NodeKind::Fragment, doc);
+            if let Some(i) = self.at_mut(n) {
+                i.content = Some(c);
+            }
+        }
+        n
+    }
+
+    fn insert(&mut self, parent: Node, child: Node, before: Option<Node>) {
+        if self.at(parent).is_none() || self.at(child).is_none_or(|c| c.parent.is_some()) || parent == child {
+            return;
+        }
+        let before = before.filter(|b| self.parent(*b) == Some(parent));
+        let prev = match before {
+            Some(b) => self.prev_sibling(b),
+            None => self.last_child(parent),
+        };
+        if let Some(c) = self.at_mut(child) {
+            (c.parent, c.prev, c.next) = (Some(parent), prev, before);
+        }
+        match prev.and_then(|p| self.at_mut(p)) {
+            Some(p) => p.next = Some(child),
+            None => {
+                if let Some(p) = self.at_mut(parent) {
+                    p.first = Some(child);
+                }
+            }
+        }
+        match before.and_then(|b| self.at_mut(b)) {
+            Some(b) => b.prev = Some(child),
+            None => {
+                if let Some(p) = self.at_mut(parent) {
+                    p.last = Some(child);
+                }
+            }
+        }
+    }
+
+    fn remove(&mut self, child: Node) {
+        let Some(c) = self.at_mut(child) else { return };
+        let Some(parent) = c.parent.take() else { return };
+        let (prev, next) = (c.prev.take(), c.next.take());
+        match prev.and_then(|p| self.at_mut(p)) {
+            Some(p) => p.next = next,
+            None => {
+                if let Some(p) = self.at_mut(parent) {
+                    p.first = next;
+                }
+            }
+        }
+        match next.and_then(|n| self.at_mut(n)) {
+            Some(n) => n.prev = prev,
+            None => {
+                if let Some(p) = self.at_mut(parent) {
+                    p.last = prev;
+                }
+            }
+        }
+    }
+
+    fn set_owner_document(&mut self, n: Node, doc: Node) {
+        if let Some(i) = self.at_mut(n) {
+            i.doc = doc;
+        }
+    }
+    fn set_data(&mut self, n: Node, data: &str) {
+        if let Some(i) = self.at_mut(n) {
+            i.data = data.to_string();
+        }
+    }
+    fn set_attr(&mut self, el: Node, ns: &str, prefix: &str, local: &str, value: &str) {
+        let (rns, rprefix) = (self.intern(ns), self.intern(prefix));
+        let Some(i) = self.at_mut(el) else { return };
+        match i.attrs.iter_mut().find(|a| &*a.local == local && &*a.ns == ns) {
+            Some(a) => a.value = value.to_string(),
+            None => i.attrs.push(Attr { ns: rns, prefix: rprefix, local: local.into(), value: value.to_string() }),
+        }
+    }
+    fn remove_attr(&mut self, el: Node, ns: &str, local: &str) {
+        if let Some(i) = self.at_mut(el) {
+            i.attrs.retain(|a| !(&*a.local == local && &*a.ns == ns));
+        }
+    }
+    fn template_content(&mut self, el: Node) -> Option<Node> {
+        self.at(el)?.content
+    }
+    fn attach_shadow(&mut self, el: Node) -> Option<Node> {
+        let doc = self.owner_document(el);
+        Some(self.push(NodeKind::Fragment, doc).0)
+    }
+
+    fn parse_fragment(&mut self, context: Node, html: &str) -> Node {
+        let doc = self.owner_document(context);
+        let frag = self.new_node(doc, NewNode::Fragment);
+        let ctx = (self.namespace(context).to_string(), self.local_name(context).to_string());
+        let mut p = html::Parser::new(html, doc, Some((frag, ctx)));
+        while let ParserStop::Script(_) = p.run(self) {}
+        frag
+    }
+
+    fn parse_document(&mut self, doc: Node, text: &str) -> Result<(), String> {
+        if self.is_html_document(doc) {
+            let mut p = html::Parser::new(text, doc, None);
+            while let ParserStop::Script(_) = p.run(self) {}
+            Ok(())
+        } else {
+            xml::parse_into(self, doc, text)
+        }
+    }
+
+    fn parser_resume(&mut self) -> ParserStop {
+        if let Some(t) = self.xml.take() {
+            if let Err(e) = xml::parse_into(self, 0, &t) {
+                self.log(&e);
+            }
+            let mut n = Some(0);
+            while let Some(x) = n {
+                if self.local_name(x) == "script" && self.kind(x) == Some(NodeKind::Element) {
+                    self.scripts.push(x);
+                }
+                n = next_in_tree(self, x, 0);
+            }
+            self.scripts.reverse();
+        }
+        if let Some(s) = self.scripts.pop() {
+            return ParserStop::Script(s);
+        }
+        let Some(mut p) = self.parser.take() else { return ParserStop::End };
+        let stop = p.run(self);
+        if stop != ParserStop::End {
+            self.parser = Some(p);
+        }
+        stop
+    }
+
+    fn url(&self) -> String {
+        if self.world.url.is_empty() { "about:blank".into() } else { self.world.url.clone() }
+    }
+    fn now_ms(&mut self) -> f64 {
+        self.world.now_ms.map_or(0.0, |f| f())
+    }
+    fn log(&mut self, text: &str) {
+        self.world.lines.push(text.to_string());
+    }
+    fn load_text(&mut self, url: &str) -> Option<String> {
+        self.world.load.and_then(|f| f(url))
+    }
+}

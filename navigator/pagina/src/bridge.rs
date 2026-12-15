@@ -1,0 +1,618 @@
+//! The bridge: gives the prelude (`js/*.js`) its small set of functions over [`Pagina`], and runs the page's
+//! scripts, timers and jobs. A call with a wrong node number answers with a neutral value; it never panics.
+
+use crate::selectors::{self, Ctx, List};
+use crate::serialize;
+use crate::tree::*;
+use crate::url;
+use alloc::collections::BTreeMap;
+use alloc::format;
+use alloc::rc::Rc;
+use alloc::string::{String, ToString};
+use alloc::vec::Vec;
+use cyber_js::{Engine, Host, HostValue as V, JsError, Limits};
+
+/// The prelude, in the order it runs. All files share one function scope.
+const PRELUDE: &[&str] = &[
+    include_str!("js/00-baza.js"),
+    include_str!("js/10-evenimente.js"),
+    include_str!("js/20-noduri.js"),
+    include_str!("js/30-elemente.js"),
+    include_str!("js/40-documente.js"),
+    include_str!("js/50-intervale.js"),
+    include_str!("js/90-fereastra.js"),
+];
+
+macro_rules! ops {
+    ($($name:ident),* $(,)?) => {
+        #[allow(non_camel_case_types, clippy::upper_case_acronyms)]
+        #[derive(Clone, Copy)]
+        enum Op { $($name),* }
+        const OPS: &[(&str, Op)] = &[$((stringify!($name), Op::$name)),*];
+    };
+}
+
+ops!(
+    kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
+    removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements,
+);
+
+/// The engine's host: the page, plus the functions the prelude has registered.
+pub struct Bridge<P: Pagina> {
+    pub page: P,
+    hooks: BTreeMap<String, u32>,
+    /// Selectors already parsed (the last ones used).
+    selectors: Vec<(String, Rc<List>)>,
+}
+
+fn node(args: &[V], i: usize) -> Option<Node> {
+    match args.get(i) {
+        Some(V::Number(n)) if *n >= 0.0 && *n < u32::MAX as f64 => Some(*n as Node),
+        _ => None,
+    }
+}
+
+fn text(args: &[V], i: usize) -> &str {
+    match args.get(i) {
+        Some(V::String(s)) => s,
+        _ => "",
+    }
+}
+
+fn num(args: &[V], i: usize) -> f64 {
+    match args.get(i) {
+        Some(V::Number(n)) => *n,
+        _ => 0.0,
+    }
+}
+
+fn flag(args: &[V], i: usize) -> bool {
+    matches!(args.get(i), Some(V::Bool(true)))
+}
+
+fn some(n: Option<Node>) -> V {
+    n.map_or(V::Null, |n| V::Number(n as f64))
+}
+
+fn s(t: &str) -> V {
+    V::String(t.to_string())
+}
+
+/// "" = null.
+fn opt(t: &str) -> V {
+    if t.is_empty() { V::Null } else { s(t) }
+}
+
+fn list(n: Vec<Node>) -> V {
+    V::List(n.into_iter().map(|n| V::Number(n as f64)).collect())
+}
+
+impl<P: Pagina + 'static> Bridge<P> {
+    fn selector(&mut self, t: &str) -> Option<Rc<List>> {
+        if let Some((_, l)) = self.selectors.iter().find(|x| x.0 == t) {
+            return Some(l.clone());
+        }
+        let l = Rc::new(selectors::parse(t).ok()?);
+        if self.selectors.len() >= 64 {
+            self.selectors.remove(0);
+        }
+        self.selectors.push((t.to_string(), l.clone()));
+        Some(l)
+    }
+
+    fn collect(&self, root: Node, mut keep: impl FnMut(&P, Node) -> bool) -> V {
+        let mut out = Vec::new();
+        let mut n = next_in_tree(&self.page, root, root);
+        while let Some(x) = n {
+            if self.page.kind(x) == Some(NodeKind::Element) && keep(&self.page, x) {
+                out.push(x);
+            }
+            n = next_in_tree(&self.page, x, root);
+        }
+        list(out)
+    }
+
+    /// -1: `a` is before `b` in tree order, 1: after, 0: the same; None: different trees.
+    fn order(&self, a: Node, b: Node) -> Option<i32> {
+        let path = |mut n: Node| {
+            let mut v = alloc::vec![n];
+            while let Some(p) = self.page.parent(n) {
+                v.push(p);
+                n = p;
+            }
+            v.reverse();
+            v
+        };
+        let (pa, pb) = (path(a), path(b));
+        if pa[0] != pb[0] {
+            return None;
+        }
+        let common = pa.iter().zip(&pb).take_while(|(x, y)| x == y).count();
+        let (x, y) = match (pa.get(common), pb.get(common)) {
+            (None, None) => return Some(0),
+            (None, _) => return Some(-1),
+            (_, None) => return Some(1),
+            (Some(x), Some(y)) => (*x, *y),
+        };
+        // Both directions at once, so that the cost is the distance between them.
+        let (mut f, mut g) = (self.page.next_sibling(x), self.page.prev_sibling(x));
+        loop {
+            if f == Some(y) {
+                return Some(-1);
+            }
+            if g == Some(y) {
+                return Some(1);
+            }
+            if f.is_none() && g.is_none() {
+                return None;
+            }
+            f = f.and_then(|n| self.page.next_sibling(n));
+            g = g.and_then(|n| self.page.prev_sibling(n));
+        }
+    }
+
+    fn adopt(&mut self, root: Node, doc: Node) {
+        let mut todo = alloc::vec![root];
+        while let Some(r) = todo.pop() {
+            let mut n = Some(r);
+            while let Some(x) = n {
+                self.page.set_owner_document(x, doc);
+                if self.page.local_name(x) == "template" {
+                    if let Some(c) = self.page.template_content(x) {
+                        todo.push(c);
+                    }
+                }
+                n = next_in_tree(&self.page, x, r);
+            }
+        }
+    }
+
+    fn call(&mut self, op: Op, a: &[V]) -> Result<V, String> {
+        // Most functions work on a node given first.
+        let n = node(a, 0).unwrap_or(u32::MAX);
+        let p = &mut self.page;
+        Ok(match op {
+            Op::kind => V::Number(p.kind(n).map_or(0, |k| k as u8) as f64),
+            Op::parent => some(p.parent(n)),
+            Op::first => some(p.first_child(n)),
+            Op::last => some(p.last_child(n)),
+            Op::next => some(p.next_sibling(n)),
+            Op::prev => some(p.prev_sibling(n)),
+            Op::owner => V::Number(p.owner_document(n) as f64),
+            Op::name => V::List(alloc::vec![opt(p.namespace(n)), opt(p.prefix(n)), s(p.local_name(n))]),
+            Op::data => s(p.data(n)),
+            Op::setData => {
+                p.set_data(n, text(a, 1));
+                V::Undefined
+            }
+            Op::ids => {
+                let (x, y) = p.doctype_ids(n);
+                V::List(alloc::vec![s(x), s(y)])
+            }
+            Op::create => {
+                let (x, y, z) = (text(a, 2), text(a, 3), text(a, 4));
+                let what = match num(a, 1) as u8 {
+                    1 => NewNode::Element { ns: x, prefix: y, local: z },
+                    3 => NewNode::Text(x),
+                    4 => NewNode::CData(x),
+                    7 => NewNode::Pi { target: x, data: y },
+                    8 => NewNode::Comment(x),
+                    10 => NewNode::Doctype { name: x, public_id: y, system_id: z },
+                    _ => NewNode::Fragment,
+                };
+                V::Number(p.new_node(n, what) as f64)
+            }
+            Op::newDoc => V::Number(p.new_document(flag(a, 0)) as f64),
+            Op::insert => {
+                if let Some(c) = node(a, 1) {
+                    p.insert(n, c, node(a, 2));
+                }
+                V::Undefined
+            }
+            Op::remove => {
+                p.remove(n);
+                V::Undefined
+            }
+            Op::adopt => {
+                if let Some(d) = node(a, 1) {
+                    self.adopt(n, d);
+                }
+                V::Undefined
+            }
+            Op::attr => attr(p, n, text(a, 1)).map_or(V::Null, s),
+            Op::attrNs => {
+                let (ns, local) = (text(a, 1), text(a, 2));
+                (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).find(|x| x.ns == ns && x.local == local).map_or(V::Null, |x| s(x.value))
+            }
+            Op::attrs => {
+                let mut out = Vec::new();
+                for i in 0..p.attr_count(n) {
+                    if let Some(x) = p.attr_at(n, i) {
+                        out.extend([opt(x.ns), opt(x.prefix), s(x.local), s(x.value)]);
+                    }
+                }
+                V::List(out)
+            }
+            Op::setAttr => {
+                p.set_attr(n, text(a, 1), text(a, 2), text(a, 3), text(a, 4));
+                V::Undefined
+            }
+            Op::removeAttr => {
+                p.remove_attr(n, text(a, 1), text(a, 2));
+                V::Undefined
+            }
+            Op::query => {
+                let Some(l) = self.selector(text(a, 1)) else { return Ok(V::Null) };
+                list(l.select(&self.page, n, &Ctx::new(Some(n)), flag(a, 2)))
+            }
+            Op::matches => {
+                let Some(l) = self.selector(text(a, 1)) else { return Ok(V::Null) };
+                V::Bool(l.matches(&self.page, n, &Ctx::new(node(a, 2).or(Some(n)))))
+            }
+            Op::byTag => {
+                // (root, qualified name): getElementsByTagName; (root, local, namespace or null for any, true): …NS.
+                let q = text(a, 1);
+                if flag(a, 3) {
+                    let any_ns = matches!(a.get(2), Some(V::Null));
+                    let ns = text(a, 2);
+                    return Ok(self.collect(n, |p, x| (q == "*" || p.local_name(x) == q) && (any_ns || p.namespace(x) == ns)));
+                }
+                let html = p.is_html_document(p.owner_document(n));
+                let low = q.to_ascii_lowercase();
+                self.collect(n, |p, x| {
+                    if q == "*" {
+                        return true;
+                    }
+                    let want = if html && p.namespace(x) == HTML_NS { low.as_str() } else { q };
+                    let pre = p.prefix(x);
+                    if pre.is_empty() { p.local_name(x) == want } else { want.strip_prefix(pre).and_then(|r| r.strip_prefix(':')) == Some(p.local_name(x)) }
+                })
+            }
+            Op::byClass => {
+                let want: Vec<&str> = text(a, 1).split(is_ascii_ws).filter(|t| !t.is_empty()).collect();
+                if want.is_empty() {
+                    return Ok(V::List(Vec::new()));
+                }
+                let quirks = p.is_quirks(p.owner_document(n));
+                self.collect(n, |p, x| {
+                    attr(p, x, "class").is_some_and(|c| want.iter().all(|w| c.split(is_ascii_ws).any(|t| t == *w || (quirks && t.eq_ignore_ascii_case(w)))))
+                })
+            }
+            Op::byAttr => {
+                let (k, v) = (text(a, 1), text(a, 2));
+                let html_only = flag(a, 3);
+                self.collect(n, |p, x| attr(p, x, k) == Some(v) && (!html_only || p.namespace(x) == HTML_NS))
+            }
+            Op::elements => self.collect(n, |_, _| true),
+            Op::contains => {
+                let mut m = node(a, 1);
+                while let Some(x) = m {
+                    if x == n {
+                        return Ok(V::Bool(true));
+                    }
+                    m = p.parent(x);
+                }
+                V::Bool(false)
+            }
+            Op::rootOf => {
+                let mut x = n;
+                while let Some(y) = p.parent(x) {
+                    x = y;
+                }
+                V::Number(x as f64)
+            }
+            Op::order => match node(a, 1).and_then(|b| self.order(n, b)) {
+                Some(o) => V::Number(o as f64),
+                None => V::Null,
+            },
+            Op::text => {
+                let mut out = String::new();
+                let mut m = next_in_tree(p, n, n);
+                while let Some(x) = m {
+                    if matches!(p.kind(x), Some(NodeKind::Text | NodeKind::CData)) {
+                        out.push_str(p.data(x));
+                    }
+                    m = next_in_tree(p, x, n);
+                }
+                V::String(out)
+            }
+            Op::content => some(p.template_content(n)),
+            Op::shadow => some(p.attach_shadow(n)),
+            Op::parseFragment => V::Number(p.parse_fragment(n, text(a, 1)) as f64),
+            Op::parseDoc => match p.parse_document(n, text(a, 1)) {
+                Ok(()) => V::Null,
+                Err(e) => V::String(e),
+            },
+            Op::children => {
+                let mut out = Vec::new();
+                let mut m = p.first_child(n);
+                while let Some(x) = m {
+                    out.push(x);
+                    m = p.next_sibling(x);
+                }
+                list(out)
+            }
+            Op::childCount => {
+                let (mut k, mut m) = (0u32, p.first_child(n));
+                while let Some(x) = m {
+                    k += 1;
+                    m = p.next_sibling(x);
+                }
+                V::Number(k as f64)
+            }
+            Op::index => {
+                let (mut k, mut m) = (0u32, p.prev_sibling(n));
+                while let Some(x) = m {
+                    k += 1;
+                    m = p.prev_sibling(x);
+                }
+                V::Number(k as f64)
+            }
+            Op::log => {
+                p.log(text(a, 0));
+                V::Undefined
+            }
+            Op::now => V::Number(p.now_ms()),
+            Op::url => V::String(p.url()),
+            Op::resolve => url::resolve(text(a, 0), text(a, 1)).map_or(V::Null, V::String),
+            Op::on => {
+                if let Some(V::JsObject(f)) = a.get(1) {
+                    self.hooks.insert(text(a, 0).to_string(), *f);
+                }
+                V::Undefined
+            }
+            Op::isHtml => V::Bool(p.is_html_document(n)),
+            Op::quirks => V::Bool(p.is_quirks(n)),
+            Op::html => V::String(serialize::html(p, n, flag(a, 1))),
+            Op::xml => serialize::xml(p, n, flag(a, 1)).map_or(V::Null, V::String),
+            Op::validName => V::Bool(crate::xml::is_name(text(a, 0))),
+            Op::rects => V::List(p.rects(n).into_iter().flat_map(|r| [r.x, r.y, r.w, r.h]).map(V::Number).collect()),
+            Op::style => p.computed_style(n, text(a, 1)).map_or(V::Null, V::String),
+            Op::viewport => {
+                let (w, h) = p.viewport();
+                V::List(alloc::vec![V::Number(w), V::Number(h)])
+            }
+            Op::scroll => {
+                let (x, y) = p.scroll(node(a, 0));
+                V::List(alloc::vec![V::Number(x), V::Number(y)])
+            }
+            Op::setScroll => {
+                p.set_scroll(node(a, 0), num(a, 1), num(a, 2));
+                V::Undefined
+            }
+            Op::redraw => {
+                p.redraw();
+                V::Undefined
+            }
+            Op::forget => {
+                p.forget(n);
+                V::Undefined
+            }
+            Op::loadText => p.load_text(text(a, 0)).map_or(V::Null, V::String),
+        })
+    }
+}
+
+impl<P: Pagina + 'static> Host for Bridge<P> {
+    fn print(&mut self, text: &str) {
+        self.page.log(text);
+    }
+    fn now_ms(&mut self) -> f64 {
+        self.page.now_ms()
+    }
+    fn time_zone(&mut self) -> Option<String> {
+        self.page.time_zone()
+    }
+    fn random_u64(&mut self) -> u64 {
+        self.page.random_u64()
+    }
+    fn load_module(&mut self, specifier: &str, referrer: &str) -> Option<(String, String)> {
+        let u = url::resolve(specifier, referrer)?;
+        let t = self.page.load_text(&u)?;
+        Some((u, t))
+    }
+    /// Only the prelude ever sees this object.
+    fn host_get(&mut self, obj: u64, key: &str) -> Option<V> {
+        if obj != 0 {
+            return None;
+        }
+        OPS.iter().position(|(n, _)| *n == key).map(|i| V::Function(i as u64))
+    }
+    fn host_call(&mut self, func: u64, _this: Option<u64>, args: &[V]) -> Result<V, String> {
+        match OPS.get(func as usize) {
+            Some((_, op)) => self.call(*op, args),
+            None => Err("not a function of the page".into()),
+        }
+    }
+}
+
+/// A page with its scripts: one JavaScript engine over one [`Pagina`].
+pub struct Page<P: Pagina + 'static> {
+    engine: Engine<Bridge<P>>,
+}
+
+impl<P: Pagina + 'static> Page<P> {
+    /// Makes the engine and runs the prelude. An error here is a defect of ours, not of the page.
+    pub fn new(page: P, limits: Limits) -> Result<Self, JsError> {
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new() }, limits);
+        engine.define_host_global("__gazda", 0);
+        engine.eval_script(&prelude(), "cyber:pagina")?;
+        // Nothing in the page refers to these functions: only we do.
+        let hooks: Vec<u32> = engine.host().hooks.values().copied().collect();
+        for f in hooks {
+            engine.keep_alive(f);
+        }
+        Ok(Page { engine })
+    }
+
+    pub fn page(&self) -> &P {
+        &self.engine.host().page
+    }
+    pub fn page_mut(&mut self) -> &mut P {
+        &mut self.engine.host_mut().page
+    }
+    pub fn engine(&mut self) -> &mut Engine<Bridge<P>> {
+        &mut self.engine
+    }
+
+    /// Calls a function registered by the prelude, then the promise jobs.
+    fn hook(&mut self, name: &str, args: &[V]) -> V {
+        let Some(f) = self.engine.host().hooks.get(name).copied() else { return V::Undefined };
+        let r = self.engine.call_js(f, args);
+        let v = match r {
+            Ok(v) => v,
+            Err(e) => {
+                self.page_mut().log(&format!("[{name}] {}", describe(&e)));
+                V::Undefined
+            }
+        };
+        self.jobs();
+        v
+    }
+
+    fn jobs(&mut self) {
+        if let Err(e) = self.engine.run_jobs() {
+            self.page_mut().log(&describe(&e));
+        }
+    }
+
+    /// Runs one classic script as a task of the page; an uncaught error goes to `window.onerror`.
+    pub fn run_script(&mut self, source: &str, name: &str) -> Result<(), JsError> {
+        self.engine.new_task();
+        let r = self.engine.eval_script(source, name);
+        self.finish(r)
+    }
+
+    /// Runs one module script.
+    pub fn run_module(&mut self, source: &str, name: &str) -> Result<(), JsError> {
+        self.engine.new_task();
+        let r = self.engine.eval_module(source, name);
+        self.finish(r)
+    }
+
+    fn finish(&mut self, r: Result<(), JsError>) -> Result<(), JsError> {
+        if let Err(e) = &r {
+            let value = self.engine.take_thrown();
+            let known = value.is_some();
+            self.hook("error", &[V::String(describe(e)), value.unwrap_or(V::Undefined), V::Bool(known)]);
+        }
+        self.jobs();
+        r
+    }
+
+    /// Reads the whole page: the parser stops at every script, which runs before the rest is read. Then the
+    /// deferred scripts, `DOMContentLoaded` and `load`.
+    pub fn load(&mut self) {
+        let mut deferred = Vec::new();
+        loop {
+            match self.page_mut().parser_resume() {
+                ParserStop::End => break,
+                ParserStop::Script(n) => {
+                    if self.hook("prepare", &[V::Number(n as f64)]) == V::Bool(true) {
+                        let module = self.is_module(n);
+                        if module || (attr(self.page(), n, "src").is_some() && attr(self.page(), n, "defer").is_some()) {
+                            deferred.push(n);
+                        } else {
+                            self.run_element(n);
+                        }
+                    }
+                }
+            }
+        }
+        self.hook("state", &[s("interactive")]);
+        for n in deferred {
+            self.run_element(n);
+        }
+        self.engine.new_task();
+        self.hook("state", &[s("loaded")]);
+        self.engine.new_task();
+        self.hook("state", &[s("complete")]);
+    }
+
+    fn is_module(&self, n: Node) -> bool {
+        attr(self.page(), n, "type").is_some_and(|t| t.trim_matches(is_ascii_ws).eq_ignore_ascii_case("module"))
+    }
+
+    /// Runs a script element already accepted by the prelude.
+    pub fn run_element(&mut self, n: Node) {
+        let module = self.is_module(n);
+        let page_url = self.page().url();
+        let (source, name) = match attr(self.page(), n, "src") {
+            Some(src) => {
+                let u = url::resolve(src, &page_url).unwrap_or_default();
+                match self.page_mut().load_text(&u) {
+                    Some(t) => (t, u),
+                    None => {
+                        self.page_mut().log(&format!("script not found: {u}"));
+                        self.hook("scriptEnd", &[V::Number(n as f64), V::Bool(false), V::Bool(true)]);
+                        return;
+                    }
+                }
+            }
+            None => {
+                let mut t = String::new();
+                let mut c = self.page().first_child(n);
+                while let Some(x) = c {
+                    if self.page().kind(x) == Some(NodeKind::Text) || self.page().kind(x) == Some(NodeKind::CData) {
+                        t.push_str(self.page().data(x));
+                    }
+                    c = self.page().next_sibling(x);
+                }
+                (t, page_url)
+            }
+        };
+        let external = attr(self.page(), n, "src").is_some();
+        self.hook("scriptStart", &[if module { V::Null } else { V::Number(n as f64) }]);
+        let r = if module { self.run_module(&source, &name) } else { self.run_script(&source, &name) };
+        let _ = r;
+        self.hook("scriptEnd", &[V::Number(n as f64), V::Bool(true), V::Bool(external)]);
+        self.run_inserted();
+    }
+
+    /// Scripts that other scripts put into the page.
+    fn run_inserted(&mut self) {
+        while let V::Number(n) = self.hook("nextScript", &[]) {
+            self.run_element(n as Node);
+        }
+    }
+
+    /// Runs one timer (or animation frame) that is due; false = nothing to do now.
+    pub fn run_timer(&mut self) -> bool {
+        self.engine.new_task();
+        let ran = self.hook("runTimer", &[]) == V::Bool(true);
+        self.run_inserted();
+        ran
+    }
+
+    /// Milliseconds until the next timer; `None` = no timer is waiting.
+    pub fn next_timer(&mut self) -> Option<f64> {
+        match self.hook("nextTimer", &[]) {
+            V::Number(n) => Some(n),
+            _ => None,
+        }
+    }
+}
+
+/// The whole prelude as one script.
+fn prelude() -> String {
+    let mut t = String::from("(function (gazda) { 'use strict';\n");
+    for part in PRELUDE {
+        t.push_str(part);
+        t.push('\n');
+    }
+    t.push_str("})(__gazda); delete globalThis.__gazda; delete globalThis.print;\n");
+    t
+}
+
+fn describe(e: &JsError) -> String {
+    match e {
+        JsError::Syntax(m) => format!("SyntaxError: {m}"),
+        JsError::Thrown { name, message } if name.is_empty() => message.clone(),
+        JsError::Thrown { name, message } => format!("{name}: {message}"),
+        JsError::Unsupported(m) => format!("unsupported: {m}"),
+        JsError::StepBudget => "the script ran for too long".into(),
+        JsError::CallDepth => "RangeError: too much recursion".into(),
+        JsError::OutOfMemory => "out of memory".into(),
+    }
+}

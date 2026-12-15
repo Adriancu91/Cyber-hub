@@ -380,6 +380,8 @@ pub struct Vm {
     pub module_async_count: u64,
     /// Name of the script being run (the referrer of `import()` in scripts).
     pub script_name: alloc::string::String,
+    /// The last exception handed to the host (`Engine::take_thrown`).
+    pub last_thrown: Option<Value>,
     /// The legacy RegExp static values (input, lastMatch, lastParen, leftContext, rightContext, $1-$9);
     /// `Empty` = invalidated by a match of a subclass instance.
     pub regexp_statics: crate::regexp_builtins::Statics,
@@ -491,6 +493,7 @@ impl Vm {
             waits: Vec::new(),
             module_async_count: 0,
             script_name: alloc::string::String::new(),
+            last_thrown: None,
             regexp_statics: Default::default(),
             cur_realm: 0,
             realms: Vec::new(),
@@ -2293,6 +2296,7 @@ impl Vm {
             other => (String::new(), self.to_string(other).map(|s| s.to_rust()).unwrap_or_default()),
         };
         self.fatal = None;
+        self.last_thrown = Some(e);
         JsError::Thrown { name, message }
     }
 
@@ -6538,6 +6542,7 @@ impl Vm {
             f.trace(&mut vals, &mut envs);
         }
         vals.extend(self.roots.iter().cloned());
+        vals.extend(self.last_thrown.iter().cloned());
         for m in &self.modules {
             m.trace(&mut vals, &mut envs);
         }
