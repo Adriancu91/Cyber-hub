@@ -109,6 +109,7 @@ function navigate(v) {
   if (u.split('#')[0] !== old.split('#')[0] || !u.includes('#')) return;
   if (u === old) return;
   doc.url = u;
+  findTarget(doc);
   addTimer(() => dispatch(S(win), win, makeEvent(HashChangeEvent, 'hashchange', { oldURL: old, newURL: u })), 0, false, []);
 }
 function followLink(a) { if (a.href !== '') navigate(a.href); }
@@ -327,13 +328,35 @@ constructorFor('Option', ([text = '', value, defaultSelected = false, selected =
 // ---- hooks (only the page's own realm talks to bridge.rs)
 
 const fireOn = (target, type, init) => dispatch(S(target), target, makeEvent(Event, type, init));
+/** Nodes the parser has put into the page since the last time (only those that somebody here waits for). */
+function parsed(ids) {
+  X.version++;
+  for (const id of ids) {
+    const p = hParent(id);
+    if (p === null) continue;
+    if (X.observing) queueTree(S(wrap(p)), [wrap(id)], [], wrap(hPrev(id)), wrap(hNext(id)));
+    if (hKind(id) !== ELEMENT) continue;
+    const s = S(wrap(id));
+    parsedAttributes(s);
+    if (X.customElementsUsed && connected(s)) upgradeIfDefined(id);
+    if ((s.local === 'iframe' || s.local === 'frame') && connected(s)) createFrame(s);
+  }
+}
+/** The element named by the address's fragment (`:target`). */
+function findTarget(d) {
+  const m = /#(.+)$/.exec(d.url);
+  let e = null;
+  if (m) {
+    e = firstById(d, m[1]);
+    if (!e) try { e = firstById(d, decodeURIComponent(m[1])); } catch { /* not an encoded name */ }
+  }
+  hTarget(d.id, e ? S(e).id : null);
+}
 function pageState(id, state) {
   const d = S(wrap(id)), w = d.view;
   X.version++;
   if (state === 'interactive') {
-    // Handlers and other attributes written in the page.
-    for (const id of hElements(d.id)) { const a = hAttrs(id); for (let i = 0; i < a.length; i += 4) if (a[i] === null && a[i + 2].startsWith('on')) { parsedAttributes(S(wrap(id))); break; } }
-    scanFrames(d);
+    findTarget(d);
     d.readyState = 'interactive';
     fireOn(d.self, 'readystatechange');
   } else if (state === 'loaded') fireOn(d.self, 'DOMContentLoaded', { bubbles: true });
@@ -346,7 +369,8 @@ function pageState(id, state) {
   }
 }
 if (!frame) {
-  hOn('prepare', (id) => { X.version++; const s = S(wrap(id)); scanFrames(docState(s)); return prepareScript(s); });
+  hOn('prepare', (id) => { X.version++; return prepareScript(S(wrap(id))); });
+  hOn('parsed', parsed);
   hOn('scriptStart', (id, module) => { X.version++; const d = docState(S(wrap(id))); d.currentScript = module ? null : wrap(id); d.writePoint = null; X.running = d.view ?? win; });
   hOn('scriptEnd', (id, ok, external) => { docState(S(wrap(id))).currentScript = null; X.running = win; if (external) fireOn(wrap(id), ok ? 'load' : 'error'); });
   hOn('nextScript', () => waitingScripts.shift());

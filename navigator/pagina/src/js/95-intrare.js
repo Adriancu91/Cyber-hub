@@ -32,6 +32,7 @@ const TouchEvent = eventClass('TouchEvent', UIEvent, [['touches', 'touches', nul
 for (const k of ['touches', 'targetTouches', 'changedTouches']) {
   oDefine(TouchEvent.prototype, k, { ...oGetDesc({ get [k]() { const s = S(this); return (s[k] ??= CONVERT.touches([])); } }, k), enumerable: true, configurable: true });
 }
+EVENT_INTERFACES.touchevent = TouchEvent;
 handlerAccessors(win, ['touchstart', 'touchend', 'touchmove', 'touchcancel']);
 
 const pointer = { over: null, x: 0, y: 0, down: new Map(), buttons: 0, clicks: 0, clickTime: 0, clickTarget: null, mods: {} };

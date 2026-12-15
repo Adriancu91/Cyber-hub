@@ -54,6 +54,9 @@ pub struct Arbore {
     /// An XML page is read at once; its scripts wait here, in document order.
     xml: Vec<(Node, String)>,
     scripts: Vec<(Node, Node)>,
+    /// What the page's parser has inserted (`Some` while it works).
+    log: Option<Vec<Node>>,
+    parsed: Vec<Node>,
     pub world: World,
 }
 
@@ -66,7 +69,7 @@ impl Default for Arbore {
 impl Arbore {
     /// A page with an empty document (node 0).
     pub fn new(html: bool) -> Self {
-        let mut a = Arbore { items: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), world: World::default() };
+        let mut a = Arbore { items: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), log: None, parsed: Vec::new(), world: World::default() };
         a.new_document(html);
         a
     }
@@ -79,12 +82,6 @@ impl Arbore {
     /// Starts reading `text` as an XML page (XHTML, SVG).
     pub fn open_xml(&mut self, text: &str) {
         self.xml.push((0, text.to_string()));
-    }
-
-    pub fn set_quirks(&mut self, doc: Node, quirks: bool) {
-        if let Some(i) = self.items.get_mut(doc as usize) {
-            i.quirks = quirks;
-        }
     }
 
     fn intern(&self, s: &str) -> Rc<str> {
@@ -161,6 +158,11 @@ impl Pagina for Arbore {
     }
     fn is_quirks(&self, doc: Node) -> bool {
         self.at(doc).is_some_and(|i| i.quirks)
+    }
+    fn set_quirks(&mut self, doc: Node, quirks: bool) {
+        if let Some(i) = self.at_mut(doc) {
+            i.quirks = quirks;
+        }
     }
     fn namespace(&self, n: Node) -> &str {
         self.at(n).map_or("", |i| &i.ns)
@@ -242,6 +244,9 @@ impl Pagina for Arbore {
     fn insert(&mut self, parent: Node, child: Node, before: Option<Node>) {
         if self.at(parent).is_none() || self.at(child).is_none_or(|c| c.parent.is_some()) || parent == child {
             return;
+        }
+        if let Some(l) = &mut self.log {
+            l.push(child);
         }
         let before = before.filter(|b| self.parent(*b) == Some(parent));
         let prev = match before {
@@ -349,10 +354,17 @@ impl Pagina for Arbore {
         }
     }
 
+    fn parser_inserted(&mut self) -> Vec<Node> {
+        core::mem::take(&mut self.parsed)
+    }
+
     fn parser_resume(&mut self, doc: Node) -> ParserStop {
         if let Some(i) = self.xml.iter().position(|x| x.0 == doc) {
             let (_, t) = self.xml.remove(i);
-            if let Err(e) = xml::parse_into(self, doc, &t) {
+            self.log = Some(Vec::new());
+            let r = xml::parse_into(self, doc, &t);
+            self.parsed.extend(self.log.take().unwrap_or_default());
+            if let Err(e) = r {
                 self.log(&e);
             }
             let first = self.scripts.len();
@@ -370,7 +382,9 @@ impl Pagina for Arbore {
         }
         let Some(i) = self.parsers.iter().position(|x| x.0 == doc) else { return ParserStop::End };
         let (_, mut p) = self.parsers.remove(i);
+        self.log = Some(Vec::new());
         let stop = p.run(self);
+        self.parsed.extend(self.log.take().unwrap_or_default());
         if stop != ParserStop::End {
             self.parsers.push((doc, p));
         }

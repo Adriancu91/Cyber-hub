@@ -37,7 +37,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target,
 );
 
 /// The engine's host: the page, plus the functions the prelude has registered.
@@ -46,6 +46,11 @@ pub struct Bridge<P: Pagina> {
     hooks: BTreeMap<String, u32>,
     /// Selectors already parsed (the last ones used).
     selectors: Vec<(String, Rc<List>)>,
+    /// Which nodes made by the parser the prelude wants to hear about: 0 = frames and `on…` attributes, 1 = also
+    /// possible custom elements, 2 = all.
+    watch: u8,
+    /// The `:target` element of each document.
+    targets: BTreeMap<Node, Node>,
 }
 
 fn node(args: &[V], i: usize) -> Option<Node> {
@@ -101,6 +106,10 @@ impl<P: Pagina + 'static> Bridge<P> {
         }
         self.selectors.push((t.to_string(), l.clone()));
         Some(l)
+    }
+
+    fn target_of(&self, n: Node) -> Option<Node> {
+        self.targets.get(&self.page.owner_document(n)).copied()
     }
 
     fn collect(&self, root: Node, mut keep: impl FnMut(&P, Node) -> bool) -> V {
@@ -246,11 +255,12 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::query => {
                 let Some(l) = self.selector(text(a, 1)) else { return Ok(V::Null) };
-                list(l.select(&self.page, n, &Ctx::new(Some(n)), flag(a, 2)))
+                let cx = Ctx::new(Some(n), self.target_of(n));
+                list(l.select(&self.page, n, &cx, flag(a, 2)))
             }
             Op::matches => {
                 let Some(l) = self.selector(text(a, 1)) else { return Ok(V::Null) };
-                V::Bool(l.matches(&self.page, n, &Ctx::new(node(a, 2).or(Some(n)))))
+                V::Bool(l.matches(&self.page, n, &Ctx::new(node(a, 2).or(Some(n)), self.target_of(n))))
             }
             Op::byTag => {
                 // (root, qualified name): getElementsByTagName; (root, local, namespace or null for any, true): …NS.
@@ -260,7 +270,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                     let ns = text(a, 2);
                     return Ok(self.collect(n, |p, x| (q == "*" || p.local_name(x) == q) && (any_ns || p.namespace(x) == ns)));
                 }
-                let html = p.is_html_document(p.owner_document(n));
+                let html = flag(a, 4);
                 let low = q.to_ascii_lowercase();
                 self.collect(n, |p, x| {
                     if q == "*" {
@@ -370,6 +380,21 @@ impl<P: Pagina + 'static> Bridge<P> {
             Op::xml => serialize::xml(p, n, flag(a, 1)).map_or(V::Null, V::String),
             Op::validName => V::Bool(crate::xml::is_name(text(a, 0))),
             Op::rects => V::List(p.rects(n).into_iter().flat_map(|r| [r.x, r.y, r.w, r.h]).map(V::Number).collect()),
+            Op::byTags => {
+                let names: Vec<&str> = text(a, 1).split(' ').collect();
+                self.collect(n, |p, x| names.contains(&p.local_name(x)))
+            }
+            Op::watch => {
+                self.watch = num(a, 0) as u8;
+                V::Undefined
+            }
+            Op::target => {
+                match node(a, 1) {
+                    Some(t) => self.targets.insert(n, t),
+                    None => self.targets.remove(&n),
+                };
+                V::Undefined
+            }
             Op::hit => list(p.hit_test(num(a, 0), num(a, 1))),
             Op::style => p.computed_style(n, text(a, 1)).map_or(V::Null, V::String),
             Op::viewport => {
@@ -438,7 +463,7 @@ pub struct Page<P: Pagina + 'static> {
 impl<P: Pagina + 'static> Page<P> {
     /// Makes the engine and runs the prelude. An error here is a defect of ours, not of the page.
     pub fn new(page: P, limits: Limits) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new() }, limits);
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new() }, limits);
         engine.set_prelude(&prelude())?;
         engine.run_prelude(&[V::Object(0)])?;
         // Nothing in the page refers to these functions: only we do.
@@ -516,7 +541,9 @@ impl<P: Pagina + 'static> Page<P> {
         let id = V::Number(doc as f64);
         let mut deferred = Vec::new();
         loop {
-            match self.page_mut().parser_resume(doc) {
+            let stop = self.page_mut().parser_resume(doc);
+            self.parsed();
+            match stop {
                 ParserStop::End => break,
                 ParserStop::Script(n) => {
                     if self.hook("prepare", &[V::Number(n as f64)]) == V::Bool(true) {
@@ -541,6 +568,25 @@ impl<P: Pagina + 'static> Page<P> {
         self.engine.new_task();
         self.hook("state", &[id, s("complete")]);
         self.run_waiting(depth);
+    }
+
+    /// Tells the prelude about the new nodes it has to do something for.
+    fn parsed(&mut self) {
+        let host = self.engine.host_mut();
+        let watch = host.watch;
+        let mut new = host.page.parser_inserted();
+        let p = &host.page;
+        if watch < 2 {
+            new.retain(|&n| {
+                p.kind(n) == Some(NodeKind::Element)
+                    && (matches!(p.local_name(n), "iframe" | "frame")
+                        || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || (watch == 1 && a.local == "is"))
+                        || (watch == 1 && p.local_name(n).contains('-')))
+            });
+        }
+        if !new.is_empty() {
+            self.hook("parsed", &[list(new)]);
+        }
     }
 
     fn is_module(&self, n: Node) -> bool {

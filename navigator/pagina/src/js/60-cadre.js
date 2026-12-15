@@ -90,12 +90,6 @@ function refreshFrames(d) {
   for (let i = n; i < (s.frameCount ?? 0); i++) delete w[i];
   s.frameCount = n;
 }
-/** Frames written in the page, found while it is read. */
-function scanFrames(d) {
-  if (!d.view) return;
-  for (const tag of ['iframe', 'frame']) for (const id of hByTag(d.id, tag)) createFrame(S(wrap(id)));
-}
-
 /** "Process the iframe attributes". */
 function navigateFrame(s, first) {
   const srcdoc = s.local === 'iframe' ? hAttr(s.id, 'srcdoc') : null, src = hAttr(s.id, 'src');
@@ -137,7 +131,7 @@ function nextFrame() {
     const f = X.frames.shift();
     if (!f) return null;
     if (!f.s.frame || !connected(f.s)) continue;
-    if (f.url.startsWith('about:blank')) { f.text = ''; f.contentType = 'text/html'; }
+    if (f.url.startsWith('about:blank') && f.text === null) { f.text = ''; f.contentType = 'text/html'; }
     X.loading = f;
     return f.url;
   }
@@ -185,7 +179,6 @@ function framesRemoved(id) {
     const s = S(wrap(x));
     if (s.frame) {
       const w = s.frame;
-      fireUnload(w);
       killWindow(w);
       s.frame = null;
       any = true;
@@ -193,13 +186,6 @@ function framesRemoved(id) {
   }
   if (any) refreshFrames(parent);
 }
-function fireUnload(w) {
-  const d = S(w).api.document;
-  for (const f of childFrames(S(d))) fireUnload(f.frame);
-  dispatch(S(w), w, makeEvent(win.PageTransitionEvent, 'pagehide'), d);
-  dispatch(S(w), w, makeEvent(Event, 'unload'), d);
-}
-
 // ---- structured clone (HTML 2.7)
 
 function structuredClone(value) {

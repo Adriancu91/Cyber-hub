@@ -100,6 +100,8 @@ pub trait Pagina {
     fn is_quirks(&self, _doc: Node) -> bool {
         false
     }
+    /// Set by the parser for pages without a proper doctype.
+    fn set_quirks(&mut self, _doc: Node, _quirks: bool) {}
     /// Elements only; "" = no namespace.
     fn namespace(&self, n: Node) -> &str;
     /// Elements only; "" = no prefix.
@@ -149,6 +151,10 @@ pub trait Pagina {
     fn parser_resume(&mut self, _doc: Node) -> ParserStop {
         ParserStop::End
     }
+
+    /// Nodes the parser has put into documents since the last call, in order. Without them, scripts do not see the
+    /// parser's changes (MutationObserver), frames and custom elements.
+    fn parser_inserted(&mut self) -> Vec<Node>;
 
     // ---- layout (0 / None without layout)
     /// Width and height of the viewport, in CSS pixels.

@@ -56,6 +56,7 @@ enum Simple {
     Is(Box<List>),
     Has(Box<List>),
     Lang(Vec<String>),
+    Target,
     Link,
     Checked,
     Enabled,
@@ -70,7 +71,7 @@ enum Simple {
 
 /// Pseudo-classes that depend on the user or the screen: known, not matched from scripts yet.
 const QUIET: &[&str] = &[
-    "hover", "active", "focus", "focus-visible", "focus-within", "target", "target-within", "visited", "default", "indeterminate", "valid", "invalid",
+    "hover", "active", "focus", "focus-visible", "focus-within", "target-within", "visited", "default", "indeterminate", "valid", "invalid",
     "in-range", "out-of-range", "user-valid", "user-invalid", "autofill", "fullscreen", "modal", "open", "popover-open", "picture-in-picture",
     "playing", "paused", "seeking", "buffering", "stalled", "muted", "volume-locked", "current", "past", "future", "host", "before", "after",
     "first-line", "first-letter", "blank", "local-link", "active-view-transition",
@@ -486,6 +487,7 @@ impl Parser {
             "only-child" => Simple::Only { same_type: false },
             "only-of-type" => Simple::Only { same_type: true },
             "link" | "any-link" => Simple::Link,
+            "target" => Simple::Target,
             "checked" => Simple::Checked,
             "enabled" => Simple::Enabled,
             "disabled" => Simple::Disabled,
@@ -564,12 +566,14 @@ impl Parser {
 pub struct Ctx {
     /// What `:scope` means.
     pub scope: Option<Node>,
+    /// What `:target` means.
+    pub target: Option<Node>,
     anchor: Option<Node>,
 }
 
 impl Ctx {
-    pub fn new(scope: Option<Node>) -> Self {
-        Ctx { scope, anchor: None }
+    pub fn new(scope: Option<Node>, target: Option<Node>) -> Self {
+        Ctx { scope, target, anchor: None }
     }
 }
 
@@ -811,7 +815,7 @@ impl Simple {
             Simple::Not(l) => !l.matches(p, el, cx),
             Simple::Is(l) => l.matches(p, el, cx),
             Simple::Has(l) => {
-                let inner = Ctx { scope: cx.scope, anchor: Some(el) };
+                let inner = Ctx { scope: cx.scope, target: cx.target, anchor: Some(el) };
                 l.0.iter().any(|c| has(p, el, c, &inner))
             }
             Simple::Lang(ranges) => {
@@ -832,6 +836,7 @@ impl Simple {
                     r == "*" || (!r.is_empty() && lang.get(..r.len()).is_some_and(|h| h.eq_ignore_ascii_case(r)) && matches!(lang.as_bytes().get(r.len()), None | Some(b'-')))
                 })
             }
+            Simple::Target => cx.target == Some(el),
             Simple::Link => p.namespace(el) == HTML_NS && matches!(p.local_name(el), "a" | "area") && attr(p, el, "href").is_some(),
             Simple::Checked => {
                 p.namespace(el) == HTML_NS

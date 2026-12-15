@@ -191,6 +191,7 @@ impl Parser {
                 if self.frag.is_none() && self.mode == Mode::Initial {
                     let d = p.new_node(self.doc, NewNode::Doctype { name: &name, public_id: public.as_deref().unwrap_or(""), system_id: system.as_deref().unwrap_or("") });
                     p.insert(self.doc, d, None);
+                    p.set_quirks(self.doc, name != "html" || public.as_deref().is_some_and(|x| x.to_ascii_lowercase().starts_with("-//w3c//dtd html 3")));
                     self.mode = Mode::BeforeHtml;
                 }
                 None
@@ -461,7 +462,10 @@ impl Parser {
     fn need<P: Pagina>(&mut self, p: &mut P, mode: Mode) {
         while self.mode < mode {
             match self.mode {
-                Mode::Initial => self.mode = Mode::BeforeHtml,
+                Mode::Initial => {
+                    p.set_quirks(self.doc, true);
+                    self.mode = Mode::BeforeHtml;
+                }
                 Mode::BeforeHtml => {
                     self.open(p, "html", &[]);
                     self.mode = Mode::BeforeHead;
@@ -575,6 +579,7 @@ impl Parser {
                     return None;
                 }
                 if self.mode < Mode::BeforeHead {
+                    self.need(p, Mode::BeforeHtml);
                     self.open(p, "html", &t.attrs);
                     self.mode = Mode::BeforeHead;
                 } else if let Some(h) = self.stack.first().map(|o| o.node) {

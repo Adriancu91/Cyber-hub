@@ -136,6 +136,13 @@ function setAttrNode(el, attr) {
     for (let i = 0; i < l.length; i += 4) if (l[i] === a.ns && l[i + 2] === a.local) before = attrNode(el, l[i], l[i + 1], l[i + 2]);
     const b = S(before);
     b.value = old; b.doc = wrap(hOwner(el.id)); b.el = null;
+    if (b.prefix !== a.prefix) {
+      // The new attribute takes the place of the old one, with its own prefix.
+      let from = 0;
+      while (l[from] !== a.ns || l[from + 2] !== a.local) from += 4;
+      for (let i = from; i < l.length; i += 4) hRemoveAttr(el.id, l[i] ?? '', l[i + 2]);
+      for (let i = from; i < l.length; i += 4) hSetAttr(el.id, l[i] ?? '', (i === from ? a.prefix : l[i + 1]) ?? '', l[i + 2], l[i + 3]);
+    }
   }
   (el.attrNodes ??= new Map()).set(attrKey(a.ns, a.local), attr);
   const value = a.value;
@@ -407,7 +414,7 @@ function insertAdjacent(s, where, node) {
 }
 /** The same arguments give the same live collection. */
 function cached(s, key, make) { return ((s.collections ??= new Map()).get(key)) ?? (s.collections.set(key, make()), s.collections.get(key)); }
-const byTagName = (s, name) => cached(s, `t${name}`, () => collection(() => hByTag(s.id, name)));
+const byTagName = (s, name) => { const html = isHtmlDoc(s); return cached(s, `t${html}${name}`, () => collection(() => hByTag(s.id, name, null, false, html))); };
 const byTagNameNS = (s, ns, local) => cached(s, `n${ns ?? ''} ${local}`, () => collection(() => hByTag(s.id, local, ns === '*' ? null : ns ?? '', true)));
 const byClassName = (s, names) => cached(s, `c${names}`, () => collection(() => hByClass(s.id, names)));
 
@@ -473,8 +480,8 @@ function checkSlots(root) {
     if ((slot.shown ?? '') !== now) { slot.shown = now; signalSlot(slot); }
   }
 }
-function childrenChanged(parent) {
-  if (parent.k === ELEMENT) elementChildrenChanged(parent);
+function childrenChanged(parent, removed) {
+  if (parent.k === ELEMENT && !removed) elementChildrenChanged(parent);
   if (!X.shadowsUsed) return;
   if (parent.shadow) checkSlots(S(parent.shadow));
   const r = rootState(parent);
@@ -775,7 +782,13 @@ const G = win;
 member(HTMLTemplateElement, {
   get content() {
     const s = E(this), c = wrap(hContent(s.id));
-    if (c) S(c).templateHost = this;
+    if (c && !S(c).templateHost) {
+      S(c).templateHost = this;
+      // Contents live in a document of their own, where nothing runs.
+      const d = docState(s);
+      if (!d.inert) { d.inert = S(wrap(newDoc(hIsHtml(d.id)))); d.inert.inert = d.inert; }
+      hAdopt(S(c).id, d.inert.id);
+    }
     return c;
   },
 });
@@ -1161,7 +1174,7 @@ class CustomElementRegistry {
     const def = { name: n, local, C: constructor, callbacks, observed };
     customNames.set(n, def);
     customClasses.set(constructor, def);
-    X.customElementsUsed = true;
+    if (!X.customElementsUsed) { X.customElementsUsed = true; if (!X.observing) hWatch(1); }
     if (document) for (const id of hElements(S(document).id)) upgradeIfDefined(id, def);
     const w = customWaiting.get(n);
     if (w) { customWaiting.delete(n); w.resolve(constructor); }
