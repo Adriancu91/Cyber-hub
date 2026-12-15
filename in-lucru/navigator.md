@@ -1,1 +1,1 @@
-liber · terminat 2026-12-15 10:39 · următorul pas: aștept nota centrului la C-199 (fusurile orare reale / viteza / N3b); Temporal gata, test262 99,9 %
+ocupat · început 2026-12-15 18:17 · sarcina: nota centrului 17:10 — resturile test262, apoi viteza (setul fix de 10 scripturi) · estimat gata: 21:00
