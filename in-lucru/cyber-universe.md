@@ -1,1 +1,1 @@
-liber · terminat 2026-12-15 02:51 · următorul pas: CI pe 05b40a3; 3.5 când centrul închide 3.1 (apoi 4.5); 1.9 după 1.6
+ocupat · început 2026-12-15 04:37 · sarcina: os-708 anunțat + P6-476 (nota Cyber-GPU C-197: raportul spune ce driver a rulat) · estimat gata: 05:52
