@@ -1,15 +1,16 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-15 07:34 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-15 14:43 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-15 07:34, acum)
-**Acum:** calculatorul tocmai a pornit (acum ~5 secunde). Lista automata ruleaza pasul 2 din 2: `test-placa` (8000 de pasi, lot 6). Inca nu are cifre de pasi, viteza sau pierderi. Nicio lucrare in /usb/lucrari. Pornirea a durat ~3 s.
+## Rezumatul lui Claude (2026-12-15 14:43, acum)
+**Acum ruleaza:** lista automata, la pasul 2 din 2: un test pe placa video (20.000 de pasi, salvare la fiecare 5.000). Raportul se scrie in /usb/auto/raport-20261215-1443.txt.
 
-**Memorie:** libera ~130 GB, sistemul foloseste ~49 MB (heap aproape plin: 25112 din 25476 KiB). Temperatura nu apare in date.
+**Cifre:** calculatorul e pornit de cateva secunde. Memoria e aproape toata libera (~130 GB liberi, ~62 MB folositi). Inca nu exista pasi facuti, viteza, pierderi sau temperatura, pentru ca testul abia a pornit.
 
-**Retea:** merge, 100 Mb/s, adresa primita (DHCP), 49 pachete trimise / 47 primite. Discurile (NVMe 512 GB, SSD Kingston, stick-ul /usb) si tastatura/mouse-ul sunt recunoscute.
-
-**De urmarit:** testul nu e terminat inca. Placa de retea a raportat ca un semnal de pornire (LAN_INIT_DONE) nu a venit, dar legatura functioneaza; pasii ei sunt testati doar pe model, nu pe acest calculator. Cititorul de carduri e gol (nu e eroare). Oprirea de urgenta e activa, cu o limita de 1 ora.
+**De urmarit:**
+- Jurnalul arata „test-placa nr. 1”, iar lista spune pasul 2/2. Ultimul rand e taiat, deci nu se vede inca nimic de la pasul 2.
+- Placa de retea functioneaza, dar doar la 100 Mb/s. La pornire a aparut nota „LAN_INIT_DONE nu a venit”, fara efect vizibil.
+- Nu exista erori. Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
 
 ## Abateri noi
 - niciuna
@@ -17,27 +18,27 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 4.66 s
+pornit de 5.09 s
 $ mem
-memorie: libera 130700 MiB, folosita 49016 KiB (heap 25112 / 25476 KiB)
+memorie: libera 130686 MiB, folosita 63872 KiB (heap 25809 / 27708 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 49, primite 47
-  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1f7f000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01f7f000, RDBAH 00000000, RDH 0000000f, RDT 0000000e, TDH 00000011, TDT 00000011 (pasii de pornire: log e1000)
+  pachete trimise 89, primite 72
+  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1fad000
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01fad000, RDBAH 00000000, RDH 00000008, RDT 00000007, TDH 00000019, TDT 00000019 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261215-0733.txt); ultimul rand pornit: [2/2] test-placa --baza --lot-513 6 --pasi-513 8000 --punct-513 500
+in lucru (/usb/auto/raport-20261215-1443.txt); ultimul rand pornit: [2/2] test-placa --baza --lot-513 6 --pasi-513 20000 --punct-513 5000
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[   3.480] INFO  net: arp primit: raspuns de la x.x.x.x (xx:xx:xx:xx:xx:xx) pentru x.x.x.x
-[   4.030] INFO  drepturi: agent a cerut /usb/claude.cheie
-[   4.300] INFO  drepturi: gh-ia a cerut /usb/github.token
-[   4.480] INFO  proces: firul 7 a iesit cu codul 0
-[   4.540] INFO  pe parcurs: oprire de urgenta: activa (hub live/urgenta.md, la ~2 min) · ore-max: 1 h
+[   5.010] INFO  proces: firul 5 a iesit cu codul 0
+[   5.080] INFO  drepturi: gh-ia a cerut /usb/github.token
+[   6.010] INFO  net: arp primit: cerere de la x.x.x.x (xx:xx:xx:xx:xx:xx) pentru x.x.x.x
+[   6.820] INFO  proces: firul 9 a iesit cu codul 0
+[   6.880] INFO  auto: test-placa nr. 1: cheile sunt puse; testul pe placa porneste (I9 c135 --tablou-viteza --antrenare-mini --vram --antrenare-513 --placi3 --mm-placi --colsum-impartit --mixt-513 --mixt-513-rapid --lot-prin-ram --doua-locuri --atentie-tc
 ```
