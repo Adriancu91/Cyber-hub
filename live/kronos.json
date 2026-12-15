@@ -2,13 +2,13 @@
  "sarcina": "S194",
  "rulare": "S194_R0_t304_s1166",
  "stare": "ANTRENARE",
- "minut": 285.0,
+ "minut": 286.0,
  "minute_total": 304.0,
- "pas": 52513,
- "pierdere": 1.8089,
+ "pas": 52697,
+ "pierdere": 1.8212,
  "ctx": null,
  "memorie_mb": 6003,
  "temperatura_c": 64,
  "sfarsit_estimat": "13:34",
- "actualizat": "2026-12-15 13:15:37"
+ "actualizat": "2026-12-15 13:16:39"
 }
