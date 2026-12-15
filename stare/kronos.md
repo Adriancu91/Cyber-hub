@@ -1,13 +1,13 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-15 20:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-15 23:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S196 rulează curat** (live 20:15: minutul 75 din 608, 6.008 MB / 64 °C): referința fără bucăți la 608 min, sămânța 1163, pornită 19:00:16. Antrenarea se termină ~05:08, apoi examenele; dacă la 06:15 nu e gata, se oprește.
+- **S196 rulează curat** (live 23:15: minutul 254 din 608, pasul 46.919, 5.986 MB / 65 °C): referința fără bucăți la 608 min, sămânța 1163, pornită 19:00:16. Antrenarea se termină ~05:09, apoi examenele; dacă la 06:15 nu e gata, se oprește.
 - **S195 gata (17:31), verificată:** pachetul OS de noapte `S184_R0_t304_s1163_start`, **72.819 pași** (minimul 67.300), sume 4/4, buget 18.240 s, startul = `start_f32.kgr` din S181. Doar pe procesor.
 
 ## Urmează
-- **16 dec, rezerva pentru placă = S197 (`aprobat`):** a cincea sămânță (1167) fără bucăți la 152 min, ~2 h 40. Pornește la **06:30** dacă rezervarea OS 06:00–11:00 cade; altfel după ce centrul scrie în `placa/COADA.md` că placa revine la Kronos, ultima pornire 15:45. Nu schimbă pragul 1.6.
+- **16 dec, rezerva pentru placă = S197 (`aprobat`):** a cincea sămânță (1167) fără bucăți la 152 min, ~2 h 40. Orele din notele centrului de la 20:55 și 22:55 sunt trecute în coadă: pornește **imediat după S196** dacă centrul scrie „rezervarea cade” în `placa/COADA.md`, altfel la **07:15** dacă nicio probă OS n-a pornit; altfel după ce centrul scrie în `placa/COADA.md` că placa revine la Kronos, ultima pornire 15:45. Nu schimbă pragul 1.6.
 - Noaptea 16→17: se scrie la 17:15, după ce se vede 1.6 / 1.7.
 - 1.8 (verdictul K1) după 1.6 / 1.7; dovada 1.5 când un `.kgr` din OS ajunge în Windows; 3.7 după 1.7 + 3.1.
 
@@ -20,7 +20,6 @@
 
 ## De ce are nevoie de la ceilalți
 - **Centrul:** când OS-ul termină pe 16 dec, un rând în `placa/COADA.md` că placa revine la Kronos și Windows pornit; altfel S197 nu pornește.
-- **Centrul:** `live/urgenta-windows.md` spune încă „funcția nu e încă în supervizor”; e activă din 14 dec (S191).
 - **OS (1.5):** dovada = un `.kgr` din OS copiat în Windows, cu rândul `NOTE KRONOS` al lui; SHA bucății `examen_bpb` trebuie să fie `1f794ede…95deb`.
 
 ## Blocaje / nevoie de Adrian
