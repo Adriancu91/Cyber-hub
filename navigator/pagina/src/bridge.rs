@@ -40,7 +40,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers,
 );
 
 /// The engine's host: the page, plus the functions the prelude has registered.
@@ -451,6 +451,46 @@ impl<P: Pagina + 'static> Bridge<P> {
                 p.set_storage(flag(a, 0), text(a, 1), some(2), some(3));
                 V::Undefined
             }
+            Op::cookies => V::String(p.cookies(text(a, 0))),
+            Op::setCookie => {
+                p.set_cookie(text(a, 0), text(a, 1));
+                V::Undefined
+            }
+            Op::navigate => {
+                // (url, method, body, type, replace, new window, by the user, download name)
+                let string = |i| match a.get(i) {
+                    Some(V::String(t)) => Some(t.clone()),
+                    _ => None,
+                };
+                p.navigate(Navigation {
+                    url: text(a, 0).into(),
+                    method: text(a, 1).into(),
+                    body: match a.get(2) {
+                        Some(V::Bytes(b)) => Some(b.clone()),
+                        _ => None,
+                    },
+                    content_type: text(a, 3).into(),
+                    replace: flag(a, 4),
+                    new_window: flag(a, 5),
+                    by_user: flag(a, 6),
+                    download: string(7),
+                });
+                V::Undefined
+            }
+            Op::historyChanged => {
+                let url = text(a, 1).to_string();
+                p.history_changed(match num(a, 0) as i32 {
+                    0 => HistoryChange::Push(url),
+                    1 => HistoryChange::Replace(url),
+                    _ => HistoryChange::Go(num(a, 2) as i32, url),
+                });
+                V::Undefined
+            }
+            Op::historyGo => {
+                p.history_go(num(a, 0) as i32);
+                V::Undefined
+            }
+            Op::historyOthers => V::Number(p.history_others() as f64),
             Op::cancel => {
                 p.cancel_request(num(a, 0) as u32);
                 V::Undefined
@@ -756,6 +796,26 @@ impl<P: Pagina + 'static> Page<P> {
             Err(e) => self.hook("network", &[id, V::Number(0.0), V::String(e)]),
         };
         self.run_waiting(0);
+    }
+
+    /// The user's Back / Forward. False = the entry belongs to another document, the browser has to load it.
+    pub fn go(&mut self, delta: i32) -> bool {
+        self.engine.new_task();
+        let r = self.hook("go", &[V::Number(delta as f64)]) == V::Bool(true);
+        self.run_waiting(0);
+        r
+    }
+
+    /// Before the page is left: false = the page asks the user to confirm (`beforeunload`).
+    pub fn may_leave(&mut self) -> bool {
+        self.engine.new_task();
+        self.hook("leave", &[V::Bool(false)]) != V::Bool(false)
+    }
+
+    /// The page is left now (`pagehide`, `unload`).
+    pub fn leave(&mut self) {
+        self.engine.new_task();
+        self.hook("leave", &[V::Bool(true)]);
     }
 
     // ---- the user: `target` is the element under the pointer (`Pagina::hit_test`)

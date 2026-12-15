@@ -82,6 +82,33 @@ pub struct Resource {
     pub body: String,
 }
 
+/// The page wants to go somewhere: a link, a form, `location`, `window.open`.
+#[derive(Clone, PartialEq, Debug, Default)]
+pub struct Navigation {
+    pub url: String,
+    /// "GET" or "POST".
+    pub method: String,
+    pub body: Option<Vec<u8>>,
+    pub content_type: String,
+    /// Takes the place of the current history entry.
+    pub replace: bool,
+    /// In a new tab.
+    pub new_window: bool,
+    /// Started by the user (a click, a key); a new tab without it is a popup.
+    pub by_user: bool,
+    /// `<a download>`: the suggested file name (maybe empty).
+    pub download: Option<String>,
+}
+
+/// History entries made inside the document (`pushState`, `#fragment`).
+#[derive(Clone, PartialEq, Debug)]
+pub enum HistoryChange {
+    Push(String),
+    Replace(String),
+    /// Moved by this many entries, now at this address.
+    Go(i32, String),
+}
+
 /// One HTTP exchange asked for by a script. The bridge applies the rules (same-origin, CORS, redirects): the page
 /// engine sends exactly this and answers with whatever comes back, redirects included.
 #[derive(Clone, PartialEq, Debug, Default)]
@@ -228,6 +255,21 @@ pub trait Pagina {
     /// The same for a synchronous `XMLHttpRequest`: waits for the answer. `None` = it failed.
     fn request_now(&mut self, _r: Request) -> Option<Response> {
         None
+    }
+    /// `document.cookie` of a document at `url` (without the HttpOnly ones).
+    fn cookies(&mut self, _url: &str) -> String {
+        String::new()
+    }
+    fn set_cookie(&mut self, _url: &str, _text: &str) {}
+    /// Leaves the page (or opens a tab). The page goes on until its place is taken.
+    fn navigate(&mut self, _n: Navigation) {}
+    /// The address bar and the list of visited places have to follow.
+    fn history_changed(&mut self, _c: HistoryChange) {}
+    /// `history.go()` past the entries of this document.
+    fn history_go(&mut self, _delta: i32) {}
+    /// Entries of other documents in this tab's history.
+    fn history_others(&self) -> u32 {
+        0
     }
     /// What a site (`origin`) has kept: `localStorage` (`local`) or this tab's `sessionStorage`.
     fn storage(&mut self, _local: bool, _origin: &str) -> Vec<(String, String)> {

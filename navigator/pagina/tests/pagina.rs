@@ -203,3 +203,36 @@ fn nothing_brings_it_down() {
         }
     });
 }
+
+#[test]
+fn leaving_and_history() {
+    run(|| {
+        let mut p = open(
+            "<a id=a href='#sus'>x</a><a id=b href='/alt?x=1' target=_blank>y</a><form id=f method=post action=/trimite><input name=n value='a b'><input id=r name=r required><button id=g>ok</button></form><script>
+            onpopstate = (e) => console.log('pop', JSON.stringify(e.state), location.pathname); onhashchange = (e) => console.log(location.hash, document.querySelector(':target'));
+            r.oninvalid = () => console.log(r.validity.valueMissing, r.validationMessage);
+            history.pushState({ k: 1 }, '', '/unu'); history.pushState(null, '', 'doi'); console.log(history.length, location.href);
+            try { history.pushState(null, '', 'https://alt.ro/') } catch (e) { console.log(e.name) }
+            document.cookie = 'c=1; path=/'; document.cookie = 'd=2; domain=alt.ro'; console.log(document.cookie)</script>",
+        );
+        let click = |p: &mut Page<Arbore>, id: &str| {
+            let n = Some(by_id(p, id));
+            for k in ["move", "down", "up"] {
+                p.mouse(k, n, 1.0, 1.0, 0);
+            }
+        };
+        assert_eq!(lines(&mut p), ["3 https://exemplu.ro/doi", "SecurityError", "c=1"]);
+        assert!(p.go(-1));
+        assert!(!p.go(-5));
+        click(&mut p, "a");
+        click(&mut p, "g");
+        assert_eq!(lines(&mut p), ["pop {\"k\":1} /unu", "true Completează acest câmp.", "#sus null"]);
+        p.key(true, "z", "KeyZ");
+        click(&mut p, "b");
+        click(&mut p, "g");
+        let n = &p.page().world.navigations;
+        assert_eq!((n.len(), n[0].url.as_str(), n[0].new_window, n[0].by_user), (2, "https://exemplu.ro/alt?x=1", true, true));
+        assert_eq!((n[1].method.as_str(), n[1].url.as_str(), n[1].body.as_deref()), ("POST", "https://exemplu.ro/trimite", Some(&b"n=a+b&r=z"[..])));
+        assert!(p.may_leave());
+    });
+}

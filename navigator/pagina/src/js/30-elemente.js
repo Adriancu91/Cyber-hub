@@ -896,9 +896,11 @@ const formOf = (s) => {
 for (const n of ['Input', 'Button', 'Select', 'TextArea', 'Output', 'FieldSet', 'Object']) {
   member(G[`HTML${n}Element`], {
     get form() { return formOf(E(this)); },
-    get willValidate() { E(this); return n === 'Input' || n === 'Select' || n === 'TextArea'; },
-    get validationMessage() { return E(this).customError ?? ''; },
-    checkValidity() { return !E(this).customError; }, reportValidity() { return !E(this).customError; }, setCustomValidity(m) { E(this).customError = str(m); },
+    get willValidate() { return willValidate(E(this)); },
+    get validity() { const s = E(this); return (s.validity ??= brand(oCreate(ValidityState.prototype), { el: s })); },
+    get validationMessage() { const s = E(this), p = willValidate(s) ? problems(s) : []; return p.length === 0 ? '' : p.includes('customError') ? s.customError : MESSAGES[p[0]]; },
+    checkValidity() { return checkField(E(this)); },
+    reportValidity() { const s = E(this), ok = checkField(s); if (!ok) focusElement(s); return ok; }, setCustomValidity(m) { E(this).customError = str(m); },
   });
 }
 for (const n of ['Input', 'Button', 'Select', 'TextArea', 'Output', 'Progress', 'Meter']) {
@@ -1023,7 +1025,8 @@ member(G.HTMLFormElement, {
   get action() { const s = E(this), v = hAttr(s.id, 'action'); return v ? hResolve(v, baseUrl(docState(s))) ?? v : docState(s).url; }, set action(v) { changeAttr(E(this), null, null, 'action', str(v)); },
   get method() { const t = lower(hAttr(E(this).id, 'method') ?? ''); return t === 'post' || t === 'dialog' ? t : 'get'; }, set method(v) { changeAttr(E(this), null, null, 'method', str(v)); },
   get enctype() { const t = lower(hAttr(E(this).id, 'enctype') ?? ''); return t === 'multipart/form-data' || t === 'text/plain' ? t : 'application/x-www-form-urlencoded'; }, set enctype(v) { changeAttr(E(this), null, null, 'enctype', str(v)); },
-  checkValidity() { return formControls(E(this)).every((id) => wrap(id).checkValidity()); }, reportValidity() { return this.checkValidity(); },
+  checkValidity() { return formControls(E(this)).map((id) => checkField(S(wrap(id)))).every((ok) => ok); },
+  reportValidity() { const bad = formControls(E(this)).map((id) => S(wrap(id))).filter((s) => !checkField(s)); if (bad.length) focusElement(bad[0]); return bad.length === 0; },
   submit() { submitForm(E(this), null, false); },
   requestSubmit(submitter = null) { submitForm(E(this), submitter, true); },
   reset() { resetForm(E(this)); },
@@ -1062,12 +1065,107 @@ function resetForm(s) {
   if (!dispatch(s, s.self, makeEvent(Event, 'reset', { bubbles: true, cancelable: true }))) return;
   for (const id of formControls(s, true)) { const c = S(wrap(id)); c.value = undefined; c.checked = undefined; if (c.local === 'select') for (const o of optionsOf(c)) S(wrap(o)).selected = undefined; }
 }
+/** HTML 4.10.22.3 "form submission algorithm". `events` = with validation and the submit event (a button, requestSubmit). */
 function submitForm(s, submitter, events) {
+  const d = docState(s);
+  if (!connected(s) || !d.view) return;
+  const sub = submitter && submitter !== s.self ? S(submitter) : null;
+  const own = (name) => (sub ? hAttr(sub.id, `form${name}`) : null) ?? hAttr(s.id, name);
   if (events) {
-    if (!connected(s)) return;
-    if (!dispatch(s, s.self, makeEvent(win.SubmitEvent, 'submit', { bubbles: true, cancelable: true, submitter }))) return;
+    if (sub && (sub.k !== ELEMENT || !['submit', 'image'].includes(submitter.type))) throw new TypeError('not a submit button');
+    if (sub && formOf(sub) !== s.self) fail('NotFoundError', 'The button belongs to another form');
+    if (s.submitting) return;
+    s.submitting = true;
+    try {
+      if (hAttr(s.id, 'novalidate') === null && !(sub && hAttr(sub.id, 'formnovalidate') !== null) && !s.self.reportValidity()) return;
+      if (!dispatch(s, s.self, makeEvent(win.SubmitEvent, 'submit', { bubbles: true, cancelable: true, submitter: sub ? submitter : null }))) return;
+    } finally { s.submitting = false; }
   }
-  // Leaving the page comes with the network lot (B4).
+  if (!connected(s)) return;
+  const list = formEntries(s, sub ? submitter : null).map(([k, v]) => [k, typeof v === 'string' ? v : v]);
+  const action = own('action'), u = action === null || action === '' ? d.url : hResolve(action, baseUrl(d));
+  if (u === null) return;
+  let method = lower(own('method') ?? 'get');
+  if (method === 'dialog') { const dialog = s.self.closest('dialog'); if (dialog) dialog.close(sub ? hAttr(sub.id, 'value') ?? undefined : undefined); return; }
+  const target = own('target') ?? '', text = list.map(([k, v]) => [k, typeof v === 'string' ? v : S(v).name]);
+  if (method !== 'post') {
+    const to = /^(https?|file|data):/.test(u) ? hUrlSet(u, SEARCH, `?${formText(text)}`)[HREF] : u;
+    goTo(d.view, target, to, (w) => S(w).api.navigate(to));
+    return;
+  }
+  const type = lower(own('enctype') ?? '');
+  let bytes, mime;
+  if (type === 'multipart/form-data') [bytes, mime] = multipart(list);
+  else if (type === 'text/plain') { mime = type; bytes = utf8(text.map(([k, v]) => `${k}=${v}\r\n`).join('')); } else { mime = 'application/x-www-form-urlencoded'; bytes = utf8(formText(text)); }
+  goTo(d.view, target, u, (w) => {
+    const f = S(w).frame;
+    if (!f) hNavigate(u, 'POST', bytes.slice().buffer, mime, false, false, X.byUser, null);
+    else exchange({ method: 'POST', url: u, headers: [['Content-Type', mime], ['Accept', 'text/html,*/*']], bytes, cookies: true }, (a) => { if (a.error === undefined) queueFrame(f, u, utf8Text(a.bytes), (headerOf(a.headers, 'content-type') ?? 'text/html').split(';')[0].trim()); });
+  }, 'POST', bytes.slice().buffer, mime);
+}
+
+// ---- constraint validation (HTML 4.10.21)
+
+const FLAGS = ['valueMissing', 'typeMismatch', 'patternMismatch', 'tooLong', 'tooShort', 'rangeUnderflow', 'rangeOverflow', 'stepMismatch', 'badInput', 'customError'];
+class ValidityState {
+  constructor() { illegal(); }
+  get valid() { return problems(S(this).el).length === 0; }
+}
+for (const f of FLAGS) oDefine(ValidityState.prototype, f, { ...oGetDesc({ get [f]() { return problems(S(this).el).includes(f); } }, f), enumerable: true, configurable: true });
+idl(ValidityState);
+const EMAIL = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+const willValidate = (s) => {
+  if (s.ns !== HTML || !['input', 'button', 'select', 'textarea'].includes(s.local) || hMatches(s.id, ':disabled') || hMatches(s.id, 'datalist *')) return false;
+  if (s.local === 'input') return !['hidden', 'reset', 'button'].includes(inputType(s)) && !(hAttr(s.id, 'readonly') !== null && TEXT_TYPES.has(inputType(s)));
+  return s.local === 'textarea' ? hAttr(s.id, 'readonly') === null : s.local !== 'button' || s.self.type === 'submit';
+};
+/** What is wrong with the value of a field (names of the ValidityState flags). */
+function problems(s) {
+  const out = [];
+  if (s.customError) out.push('customError');
+  if (s.ns !== HTML || !['input', 'select', 'textarea'].includes(s.local)) return out;
+  const type = s.local === 'input' ? inputType(s) : s.local, v = s.self.value, required = hAttr(s.id, 'required') !== null;
+  const changeable = !hMatches(s.id, ':disabled') && hAttr(s.id, 'readonly') === null;
+  if (type === 'radio') { const g = radioGroup(s); if (g.some((o) => hAttr(o.id, 'required') !== null) && !g.some(isChecked)) out.push('valueMissing'); return out; }
+  if (type === 'checkbox') { if (required && !isChecked(s)) out.push('valueMissing'); return out; }
+  if (required && v === '' && (changeable || type === 'select') && !['hidden', 'range', 'color', 'submit', 'image', 'reset', 'button'].includes(type)) out.push('valueMissing');
+  if (v === '') return out;
+  const many = type === 'email' && hAttr(s.id, 'multiple') !== null, list = many ? v.split(',').map((x) => x.trim()) : [v];
+  if (type === 'email' && !list.every((x) => EMAIL.test(x))) out.push('typeMismatch');
+  if (type === 'url' && hUrlParse(v, null) === null) out.push('typeMismatch');
+  const pattern = hAttr(s.id, 'pattern');
+  if (pattern !== null && ['text', 'search', 'tel', 'url', 'email', 'password'].includes(type)) {
+    let re = null;
+    try { new RegExp(pattern, 'v'); re = new RegExp(`^(?:${pattern})$`, 'v'); } catch { /* a wrong pattern is ignored */ }
+    if (re && !list.every((x) => re.test(x))) out.push('patternMismatch');
+  }
+  if (s.value !== undefined && s.typed && (type === 'textarea' || TEXT_TYPES.has(type))) {
+    const max = parseInt(hAttr(s.id, 'maxlength'), 10), min = parseInt(hAttr(s.id, 'minlength'), 10);
+    if (max >= 0 && v.length > max) out.push('tooLong');
+    if (min >= 0 && v.length < min) out.push('tooShort');
+  }
+  if (type === 'number' || type === 'range') {
+    const n = Number(v), low = parseFloat(hAttr(s.id, 'min')), high = parseFloat(hAttr(s.id, 'max')), step = hAttr(s.id, 'step');
+    if (Number.isNaN(n)) out.push('badInput');
+    if (n < low) out.push('rangeUnderflow');
+    if (n > high) out.push('rangeOverflow');
+    const by = parseFloat(step) > 0 ? parseFloat(step) : 1, from = Number.isNaN(low) ? parseFloat(hAttr(s.id, 'value')) || 0 : low;
+    if (lower(step ?? '') !== 'any') { const k = (n - from) / by; if (Math.abs(k - Math.round(k)) > 1e-9 * Math.max(1, Math.abs(k))) out.push('stepMismatch'); }
+  } else if (['date', 'month', 'week', 'time', 'datetime-local'].includes(type)) {
+    const low = hAttr(s.id, 'min'), high = hAttr(s.id, 'max');
+    if (low && v < low) out.push('rangeUnderflow');
+    if (high && v > high) out.push('rangeOverflow');
+  }
+  return out;
+}
+const MESSAGES = {
+  valueMissing: 'Completează acest câmp.', typeMismatch: 'Valoarea nu are forma cerută.', patternMismatch: 'Valoarea nu are forma cerută.', tooLong: 'Textul e prea lung.', tooShort: 'Textul e prea scurt.',
+  rangeUnderflow: 'Valoarea e prea mică.', rangeOverflow: 'Valoarea e prea mare.', stepMismatch: 'Valoarea nu e una dintre cele permise.', badInput: 'Scrie un număr.',
+};
+function checkField(s) {
+  if (!willValidate(s) || problems(s).length === 0) return true;
+  dispatch(s, s.self, makeEvent(Event, 'invalid', { cancelable: true }));
+  return false;
 }
 
 // ---- activation: what a click does (DOM "legacy-pre-activation behavior", "activation behavior")

@@ -128,19 +128,8 @@ function newStorage(kind) {
 }
 const storageOf = (kind) => (kind === 'local' ? (localStore ??= newStorage(kind)) : (sessionStore ??= newStorage(kind)));
 let localStore = null, sessionStore = null;
-const { cookies } = X;
-const cookieText = () => [...cookies].map(([k, v]) => (k ? `${k}=${v}` : v)).join('; ');
-function setCookie(text) {
-  const [pair, ...attrs] = text.split(';'), i = pair.indexOf('=');
-  const k = i < 0 ? '' : pair.slice(0, i).trim(), v = (i < 0 ? pair : pair.slice(i + 1)).trim();
-  let gone = false;
-  for (const a of attrs) {
-    const [n, x = ''] = a.split('=').map((t) => t.trim());
-    if (lower(n) === 'max-age' && parseInt(x, 10) <= 0) gone = true;
-    if (lower(n) === 'expires' && Date.parse(x) <= hNow()) gone = true;
-  }
-  if (gone) cookies.delete(k); else cookies.set(k, v);
-}
+const cookieText = () => hCookies(S(document).url);
+const setCookie = (text) => { hSetCookie(S(document).url, text); };
 
 // ---- location, history, navigator, screen
 
@@ -156,38 +145,97 @@ class Location {
   get hash() { const x = urlParts()[5] ?? ''; return x === '#' ? '' : x; }
   set hash(v) { const t = str(v); navigate(t.startsWith('#') ? t : `#${t}`); }
   assign(u) { need(arguments, 1); navigate(str(u)); }
-  replace(u) { need(arguments, 1); navigate(str(u)); }
-  reload() { S(this); }
+  replace(u) { need(arguments, 1); navigate(str(u), true); }
+  reload() { S(this); const f = S(win).frame; if (f) goFrame(f, S(document).url, false); else hNavigate(S(document).url.split('#')[0], 'GET', null, '', true, false, X.byUser, null); }
   toString() { return this.href; }
 }
 idl(Location);
 const location = brand(oCreate(Location.prototype), {});
-/** Only moves inside the page work until the network lot (B4 / B5). */
-function navigate(v) {
-  const doc = S(document), old = doc.url, u = hResolve(v, baseUrl(doc));
+/** `location = …`: inside the document when only the fragment changes, else the frame or the page is left. */
+function navigate(v, replace = false) {
+  const doc = S(document), old = doc.url, u = hResolve(usv(v), baseUrl(S(S(X.running).api.document)));
   if (u === null) fail('SyntaxError', `'${v}' is not a valid address`);
-  if (u.split('#')[0] !== old.split('#')[0] || !u.includes('#')) return;
-  if (u === old) return;
+  if (u.includes('#') && u.split('#')[0] === old.split('#')[0]) { toFragment(u, replace || u === old); return; }
+  if (u.startsWith('javascript:')) { runScriptUrl(u); return; }
+  if (S(win).frame) { goFrame(S(win).frame, u, false); return; }
+  hNavigate(u, 'GET', null, '', replace || doc.readyState !== 'complete', false, X.byUser, null);
+}
+function runScriptUrl(u) {
+  let code;
+  try { code = decodeURIComponent(u.slice(11)); } catch { code = u.slice(11); }
+  addTimer(() => S(win).api.run(code), 0, false, []);
+}
+function toFragment(u, replace) {
+  const doc = S(document), old = doc.url;
+  if (replace) entries[entryAt] = { url: u, state: null }; else { entries.length = entryAt + 1; entries.push({ url: u, state: null }); entryAt++; }
+  S(history).state = null;
   doc.url = u;
   findTarget(doc);
-  addTimer(() => dispatch(S(win), win, makeEvent(HashChangeEvent, 'hashchange', { oldURL: old, newURL: u })), 0, false, []);
+  if (!frame) hHistoryChanged(replace ? 1 : 0, u);
+  if (u !== old) addTimer(() => dispatch(S(win), win, makeEvent(HashChangeEvent, 'hashchange', { oldURL: old, newURL: u })), 0, false, []);
 }
-function followLink(a) { if (a.href !== '') navigate(a.href); }
+/** A link was followed (`a`, `area`). */
+function followLink(a) {
+  const s = S(a), d = docState(s), v = d.view, url = hAttr(s.id, 'href');
+  if (!v || S(v).dead || url === null) return;
+  const u = hResolve(url, baseUrl(d)), download = hAttr(s.id, 'download');
+  if (u === null) return;
+  if (download !== null) { hNavigate(u, 'GET', null, '', false, false, X.byUser, download); return; }
+  goTo(v, hAttr(s.id, 'target') ?? '', u, (w) => S(w).api.navigate(u));
+}
+/** Finds the window named by `target` and lets `go` work on it, or opens a tab. */
+function goTo(from, target, u, go, method = 'GET', body = null, type = '') {
+  const t = lower(target);
+  let w = from;
+  if (t === '_parent' || t === '_top') { do { const f = S(w).frame; if (!f) break; w = docState(f).view; } while (t === '_top'); } else if (t === '_blank') w = null;
+  else if (t !== '' && t !== '_self') w = X.windows.find((x) => !S(x).dead && S(x).frame && hAttr(S(x).frame.id, 'name') === target) ?? null;
+  if (w === null) hNavigate(u, method, body, type, false, true, X.byUser, null); else go(w);
+}
+
+// The entries of this document in the tab's history (the others are the page engine's).
+const entries = [];
+let entryAt = 0;
 class History {
   constructor() { illegal(); }
-  get length() { S(this); return 1; }
+  get length() { S(this); return entries.length + (frame ? 0 : hHistoryOthers()); }
   get state() { return S(this).state; }
-  get scrollRestoration() { return S(this).restoration; } set scrollRestoration(v) { S(this).restoration = str(v); }
-  pushState(state, unused, url) { need(arguments, 2); S(this).state = state; changeUrl(url); }
-  replaceState(state, unused, url) { need(arguments, 2); S(this).state = state; changeUrl(url); }
-  back() { S(this); } forward() { S(this); } go() { S(this); }
+  get scrollRestoration() { return S(this).restoration; }
+  set scrollRestoration(v) { const t = str(v); if (t === 'auto' || t === 'manual') S(this).restoration = t; }
+  pushState(state, unused, url = null) { need(arguments, 2); changeEntry(S(this), state, url, false); }
+  replaceState(state, unused, url = null) { need(arguments, 2); changeEntry(S(this), state, url, true); }
+  back() { S(this); traverse(-1); }
+  forward() { S(this); traverse(1); }
+  go(d = 0) { S(this); const n = d | 0; if (n === 0) location.reload(); else traverse(n); }
 }
 idl(History);
-function changeUrl(url) {
-  if (url === undefined || url === null) return;
-  const doc = S(document), u = hResolve(str(url), baseUrl(doc));
-  if (u === null || /^[^/]*\/\/[^/]*/.exec(u)?.[0] !== /^[^/]*\/\/[^/]*/.exec(doc.url)?.[0]) fail('SecurityError', 'The address belongs to another site');
+const history = brand(oCreate(History.prototype), { state: null, restoration: 'auto' });
+function changeEntry(h, state, url, replace) {
+  if (S(win).dead) fail('SecurityError', 'The page is gone');
+  const doc = S(document), data = structuredClone(state);
+  let u = doc.url;
+  if (url !== null && url !== undefined) {
+    const p = hUrlParse(usv(url), baseUrl(doc)), q = hUrlParse(doc.url, null);
+    if (p === null || [PROTOCOL, USERNAME, PASSWORD, HOST].some((i) => p[i] !== q[i]) || (!/^(https?|file):$/.test(p[PROTOCOL]) && p[HREF].split('#')[0] !== q[HREF].split('#')[0]) || (p[PROTOCOL] === 'file:' && p[PATHNAME] !== q[PATHNAME])) fail('SecurityError', 'The address belongs to another site');
+    u = p[HREF];
+  }
+  if (replace) entries[entryAt] = { url: u, state: data }; else { entries.length = entryAt + 1; entries.push({ url: u, state: data }); entryAt++; }
+  h.state = data;
   doc.url = u;
+  if (!frame) hHistoryChanged(replace ? 1 : 0, u);
+}
+function traverse(d) { addTimer(() => { if (!goEntry(d) && !frame) hHistoryGo(d); }, 0, false, []); }
+/** Moves between the entries of this document; false = there is none there. */
+function goEntry(d) {
+  const e = entries[entryAt + d], doc = S(document), old = doc.url;
+  if (!e || S(win).dead) return false;
+  entryAt += d;
+  doc.url = e.url;
+  S(history).state = structuredClone(e.state);
+  findTarget(doc);
+  if (!frame) hHistoryChanged(2, e.url, d);
+  dispatch(S(win), win, makeEvent(win.PopStateEvent, 'popstate', { state: S(history).state }));
+  if (old.split('#')[0] === e.url.split('#')[0] && old !== e.url) dispatch(S(win), win, makeEvent(HashChangeEvent, 'hashchange', { oldURL: old, newURL: e.url }));
+  return true;
 }
 class Navigator {
   constructor() { illegal(); }
@@ -273,10 +321,11 @@ brand(win, {
     evaluate(text) { const r = X.running; X.running = win; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; } },
     event: (name, type, init) => makeEvent(win[name], type, init),
     get document() { return document; },
-    storage: storageOf,
-    open(id, url, contentType) { X.makers.set(id, makeWrapper); document = wrap(id); const s = S(document); s.url = url; s.view = win; s.readyState = 'loading'; s.contentType = contentType; return win; },
+    storage: storageOf, navigate,
+    open(id, url, contentType) { X.makers.set(id, makeWrapper); document = wrap(id); const s = S(document); s.url = url; s.view = win; s.readyState = 'loading'; s.contentType = contentType; entries.length = 0; entries.push({ url, state: null }); entryAt = 0; return win; },
   },
 });
+entries.push({ url: frame ? frame.url : S(document).url, state: null });
 X.windows.push(win);
 if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackBase = frame.base; s.origin = frame.origin; s.contentType = frame.contentType; if (frame.loading) s.readyState = 'loading'; }
 {
@@ -295,7 +344,6 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   };
   const performance = brand(oCreate(EventTarget.prototype), { listeners: null });
   Object.assign(performance, { now: performanceNow, timeOrigin: startTime, mark() {}, measure() {}, clearMarks() {}, clearMeasures() {}, getEntries: () => [], getEntriesByName: () => [], getEntriesByType: () => [], toJSON: () => ({ timeOrigin: startTime }) });
-  const history = brand(oCreate(History.prototype), { state: null, restoration: 'auto' });
   const navigator = brand(oCreate(Navigator.prototype), { languages: Object.freeze(['ro-RO', 'ro', 'en']) });
   const screen = { get width() { return hViewport()[0]; }, get height() { return hViewport()[1]; }, get availWidth() { return hViewport()[0]; }, get availHeight() { return hViewport()[1]; }, colorDepth: 24, pixelDepth: 24, availLeft: 0, availTop: 0 };
   const computed = new Map();
@@ -316,7 +364,8 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     matchMedia(q) { need(arguments, 1); return media(q); },
     alert(t) { hLog(`[alert] ${t === undefined ? '' : str(t)}`); }, confirm() { return false; }, prompt() { return null; },
     scroll(x, y) { scrollPage(x, y, false); }, scrollTo(x, y) { scrollPage(x, y, false); }, scrollBy(x, y) { scrollPage(x, y, true); },
-    focus() {}, blur() {}, close() {}, stop() {}, print() {}, open() { return null; },
+    focus() {}, blur() {}, close() {}, stop() {}, print() {},
+    open(url = '', target = '_blank') { const u = str(url) === '' ? 'about:blank' : hResolve(usv(url), baseUrl(S(document))); if (u === null) fail('SyntaxError', `'${str(url)}' is not a valid address`); let w = null; goTo(win, str(target), u, (x) => { w = x; if (u !== 'about:blank') S(x).api.navigate(u); }); return w; },
     postMessage(message, target, transfer) {
       need(arguments, 1);
       const from = X.running, data = structuredClone(message), origin = originText(S(S(from).api.document));
@@ -448,4 +497,10 @@ if (!frame) {
   hOn('frameOpen', openFrame);
   hOn('frameLoaded', frameLoaded);
   hOn('network', networkAnswer);
+  hOn('go', goEntry);
+  hOn('leave', (now) => {
+    if (now) { dispatch(S(win), win, makeEvent(win.PageTransitionEvent, 'pagehide'), document); dispatch(S(win), win, makeEvent(Event, 'unload'), document); return true; }
+    const e = makeEvent(BeforeUnloadEvent, 'beforeunload', { cancelable: true });
+    return dispatch(S(win), win, e) && !S(e).answer;
+  });
 }

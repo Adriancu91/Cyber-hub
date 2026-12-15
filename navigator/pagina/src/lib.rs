@@ -11,6 +11,7 @@ extern crate alloc;
 
 pub mod arbore;
 mod bridge;
+pub mod cookies;
 mod encoding;
 mod encoding_tables;
 pub mod html;
@@ -23,4 +24,4 @@ pub mod xml;
 
 pub use bridge::{Bridge, Page};
 pub use cyber_js::{HostValue, JsError, Limits};
-pub use tree::{AttrRef, NewNode, Node, NodeKind, Pagina, ParserStop, Rect, Request, Resource, Response};
+pub use tree::{AttrRef, HistoryChange, Navigation, NewNode, Node, NodeKind, Pagina, ParserStop, Rect, Request, Resource, Response};

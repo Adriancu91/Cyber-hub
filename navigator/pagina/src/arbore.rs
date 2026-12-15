@@ -1,7 +1,9 @@
 //! A small page tree of our own: enough to test the bridge without the real page engine (`web/`).
 
+use crate::cookies;
 use crate::html;
 use crate::tree::*;
+use crate::url::Url;
 use crate::xml;
 use alloc::rc::Rc;
 use alloc::string::{String, ToString};
@@ -46,6 +48,10 @@ pub struct World {
     /// Exchanges that wait for their answer (the test gives it with `Page::response`).
     pub requests: Vec<Request>,
     /// Answers a synchronous request.
+    pub cookies: cookies::Jar,
+    /// Where the page wanted to go, and the changes of its history.
+    pub navigations: Vec<Navigation>,
+    pub history: Vec<HistoryChange>,
     pub exchange: Option<fn(&Request) -> Option<Response>>,
 }
 
@@ -427,6 +433,22 @@ impl Pagina for Arbore {
     }
     fn log(&mut self, text: &str) {
         self.world.lines.push(text.to_string());
+    }
+    fn cookies(&mut self, url: &str) -> String {
+        let now = self.now_ms();
+        Url::parse(url, None).map_or_else(String::new, |u| self.world.cookies.get(&u, false, cookies::From::SameSite, now))
+    }
+    fn set_cookie(&mut self, url: &str, text: &str) {
+        let now = self.now_ms();
+        if let Some(u) = Url::parse(url, None) {
+            self.world.cookies.set(&u, text, false, cookies::From::SameSite, now);
+        }
+    }
+    fn navigate(&mut self, n: Navigation) {
+        self.world.navigations.push(n);
+    }
+    fn history_changed(&mut self, c: HistoryChange) {
+        self.world.history.push(c);
     }
     fn request(&mut self, r: Request) {
         self.world.requests.push(r);
