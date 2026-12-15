@@ -51,8 +51,8 @@ fn wrap_function(vm: &mut Vm, realm: u32, target: ObjId) -> Res<Value> {
     vm.switch_realm(saved);
     let r = (|| -> Res<()> {
         let mut l = 0.0;
-        if vm.get_own_prop(target, &PropKey::from_str("length"))?.is_some() {
-            if let Value::Num(n) = vm.get(target, &PropKey::from_str("length"))? {
+        if vm.get_own_prop(target, &vm.key("length"))?.is_some() {
+            if let Value::Num(n) = vm.get(target, &vm.key("length"))? {
                 l = if n == f64::INFINITY {
                     f64::INFINITY
                 } else if n == f64::NEG_INFINITY {
@@ -63,7 +63,7 @@ fn wrap_function(vm: &mut Vm, realm: u32, target: ObjId) -> Res<Value> {
                 };
             }
         }
-        let name = match vm.get(target, &PropKey::from_str("name"))? {
+        let name = match vm.get(target, &vm.key("name"))? {
             Value::Str(s) => s,
             _ => JsStr::from_str(""),
         };

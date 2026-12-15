@@ -1043,7 +1043,7 @@ pub fn dynamic_import(vm: &mut Vm, referrer: String, spec: Value, opts: Option<V
         if let Some(o) = opts {
             if !o.is_undefined() {
                 let Value::Obj(oo) = o else { return vm.type_error("The second argument of import() must be an object") };
-                let w = vm.get(oo, &PropKey::from_str("with"))?;
+                let w = vm.get(oo, &vm.key("with"))?;
                 if !w.is_undefined() {
                     let Value::Obj(wo) = w else { return vm.type_error("The 'with' option of import() must be an object") };
                     let keys = vm.own_keys(wo)?;

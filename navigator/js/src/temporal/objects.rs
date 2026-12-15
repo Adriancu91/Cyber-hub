@@ -575,12 +575,12 @@ natives! {
         let mut time = Value::Undefined;
         let tz = match &item {
             Value::Obj(o) => {
-                let z = vm.get(*o, &PropKey::from_str("timeZone"))?;
+                let z = vm.get(*o, &vm.key("timeZone"))?;
                 if z.is_undefined() {
                     to_time_zone(vm, &item)?
                 } else {
                     let tz = to_time_zone(vm, &z)?;
-                    time = vm.get(*o, &PropKey::from_str("plainTime"))?;
+                    time = vm.get(*o, &vm.key("plainTime"))?;
                     tz
                 }
             }

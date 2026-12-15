@@ -174,7 +174,7 @@ fn item_calendar(vm: &mut Vm, o: ObjId) -> Res<()> {
     if slot(vm, &Value::Obj(o)).is_some_and(|s| s.has_calendar()) {
         return Ok(());
     }
-    let c = vm.get(o, &PropKey::from_str("calendar"))?;
+    let c = vm.get(o, &vm.key("calendar"))?;
     if c.is_undefined() { Ok(()) } else { to_calendar(vm, &c) }
 }
 

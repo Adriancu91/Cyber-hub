@@ -447,7 +447,7 @@ fn clamped_index(vm: &mut Vm, v: &Value, len: usize) -> Res<usize> {
 
 fn max_option(vm: &mut Vm, options: &Value) -> Res<Option<f64>> {
     let Value::Obj(o) = options else { return Ok(None) };
-    let m = vm.get(*o, &PropKey::from_str("maxByteLength"))?;
+    let m = vm.get(*o, &vm.key("maxByteLength"))?;
     if m.is_undefined() {
         return Ok(None);
     }
@@ -996,7 +996,7 @@ fn list_from_method(vm: &mut Vm, obj: &Value, m: &Value) -> Res<Vec<Value>> {
     if !matches!(it, Value::Obj(_)) {
         return vm.type_error("Result of the Symbol.iterator method is not an object");
     }
-    let next = vm.get_v(&it, &PropKey::from_str("next"))?;
+    let next = vm.get_v(&it, &vm.key("next"))?;
     let mut out = Vec::new();
     while let Some(x) = vm.iter_step(&it, &next)? {
         vm.charge()?;
@@ -1015,7 +1015,7 @@ fn from_elements(vm: &mut Vm, ty: Ty, proto: Option<ObjId>, src: ObjId) -> Res<V
     let len = match &list {
         Some(l) => l.len() as f64,
         None => {
-            let l = vm.get(src, &PropKey::from_str("length"))?;
+            let l = vm.get(src, &vm.key("length"))?;
             vm.to_length(&l)?
         }
     };
@@ -1066,7 +1066,7 @@ pub fn ta_from(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<
         return Ok(Value::Obj(o));
     }
     let src = vm.to_object(&source)?;
-    let l = vm.get(src, &PropKey::from_str("length"))?;
+    let l = vm.get(src, &vm.key("length"))?;
     let len = vm.to_length(&l)?;
     let (o, v) = create_from_ctor(vm, &t, &[Value::Num(len)])?;
     let mut k = 0.0;
@@ -1377,7 +1377,7 @@ fn join(vm: &mut Vm, v: &View, len: usize, sep: &JsStr, locale: bool) -> Res<Val
             continue;
         }
         let s = if locale {
-            let f = vm.get_v(&x, &PropKey::from_str("toLocaleString"))?;
+            let f = vm.get_v(&x, &vm.key("toLocaleString"))?;
             let r = vm.call(&f, x.clone(), &[])?;
             vm.to_string(&r)?
         } else {
@@ -1480,7 +1480,7 @@ pub fn ta_set_method(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -
     }
     let tlen = revalidate(vm, &target)?;
     let src = vm.to_object(&source)?;
-    let l = vm.get(src, &PropKey::from_str("length"))?;
+    let l = vm.get(src, &vm.key("length"))?;
     let slen = vm.to_length(&l)?;
     if off == f64::INFINITY || slen + off > tlen as f64 {
         return vm.throw("RangeError", "offset is out of bounds");
@@ -2086,8 +2086,8 @@ pub fn atomics_wait_async(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<Obj
             (true, Value::Obj(promise))
         }
     };
-    vm.create_data(result, PropKey::from_str("async"), Value::Bool(is_async))?;
-    vm.create_data(result, PropKey::from_str("value"), value)?;
+    vm.create_data(result, vm.key("async"), Value::Bool(is_async))?;
+    vm.create_data(result, vm.key("value"), value)?;
     Ok(Value::Obj(result))
 }
 

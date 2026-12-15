@@ -768,7 +768,7 @@ pub fn to_json(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Va
             return Ok(Value::Null);
         }
     }
-    let f = vm.get(o, &PropKey::from_str("toISOString"))?;
+    let f = vm.get(o, &vm.key("toISOString"))?;
     if !vm.is_callable(&f) {
         return vm.type_error("toISOString is not a function");
     }

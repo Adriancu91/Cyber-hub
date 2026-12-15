@@ -269,7 +269,7 @@ pub fn setup(vm: &mut Vm) {
     if let Some(o) = vm.obj_mut(gen_fn_proto) {
         o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("GeneratorFunction"), false, false, true));
     }
-    let function_ctor = match vm.get(vm.global, &PropKey::from_str("Function")) {
+    let function_ctor = match vm.get(vm.global, &vm.key("Function")) {
         Ok(Value::Obj(f)) => Some(f),
         _ => None,
     };
@@ -317,7 +317,7 @@ pub fn setup(vm: &mut Vm) {
         if let Some(o) = vm.obj_mut(afp) {
             o.props.insert(PropKey::Sym(tag), Prop::data(Value::str("AsyncFunction"), false, false, true));
         }
-        let function_ctor = match vm.get(vm.global, &PropKey::from_str("Function")) {
+        let function_ctor = match vm.get(vm.global, &vm.key("Function")) {
             Ok(Value::Obj(f)) => Some(f),
             _ => None,
         };
@@ -859,7 +859,7 @@ fn return_this(_vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<V
 
 fn object_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) -> Res<Value> {
     if let Some(nt) = nt {
-        let object_ctor = vm.get(vm.global, &PropKey::from_str("Object")).ok().and_then(|v| v.as_obj());
+        let object_ctor = vm.get(vm.global, &vm.key("Object")).ok().and_then(|v| v.as_obj());
         if Some(nt) != object_ctor {
             let dp = vm.intr.object_proto;
             let p = vm.proto_from_ctor(nt, dp)?;
@@ -935,7 +935,7 @@ fn obj_to_string(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<
 }
 
 fn obj_to_locale_string(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
-    let f = vm.get_v(&t, &PropKey::from_str("toString"))?;
+    let f = vm.get_v(&t, &vm.key("toString"))?;
     vm.call(&f, t, &[])
 }
 
@@ -1009,26 +1009,26 @@ pub fn to_desc(vm: &mut Vm, v: &Value) -> Res<Desc> {
     let mut d = Desc::default();
     let has = |vm: &mut Vm, n: &str| vm.has_property(o, &PropKey::from_str(n));
     if has(vm, "enumerable")? {
-        d.enumerable = { let x = vm.get(o, &PropKey::from_str("enumerable"))?; Some(vm.to_boolean(&x)) };
+        d.enumerable = { let x = vm.get(o, &vm.key("enumerable"))?; Some(vm.to_boolean(&x)) };
     }
     if has(vm, "configurable")? {
-        d.configurable = { let x = vm.get(o, &PropKey::from_str("configurable"))?; Some(vm.to_boolean(&x)) };
+        d.configurable = { let x = vm.get(o, &vm.key("configurable"))?; Some(vm.to_boolean(&x)) };
     }
     if has(vm, "value")? {
-        d.value = Some(vm.get(o, &PropKey::from_str("value"))?);
+        d.value = Some(vm.get(o, &vm.key("value"))?);
     }
     if has(vm, "writable")? {
-        d.writable = { let x = vm.get(o, &PropKey::from_str("writable"))?; Some(vm.to_boolean(&x)) };
+        d.writable = { let x = vm.get(o, &vm.key("writable"))?; Some(vm.to_boolean(&x)) };
     }
     if has(vm, "get")? {
-        let g = vm.get(o, &PropKey::from_str("get"))?;
+        let g = vm.get(o, &vm.key("get"))?;
         if !g.is_undefined() && !vm.is_callable(&g) {
             return vm.type_error("Getter must be a function");
         }
         d.get = Some(g.as_obj());
     }
     if has(vm, "set")? {
-        let s = vm.get(o, &PropKey::from_str("set"))?;
+        let s = vm.get(o, &vm.key("set"))?;
         if !s.is_undefined() && !vm.is_callable(&s) {
             return vm.type_error("Setter must be a function");
         }
@@ -1417,7 +1417,7 @@ pub fn create_list_from_array_like(vm: &mut Vm, v: &Value) -> Res<Vec<Value>> {
         return Ok(Vec::new());
     }
     let Value::Obj(o) = v else { return vm.type_error("CreateListFromArrayLike called on non-object") };
-    let len = vm.get(*o, &PropKey::from_str("length"))?;
+    let len = vm.get(*o, &vm.key("length"))?;
     let n = vm.to_length(&len)?;
     if n > 10_000_000.0 {
         return vm.throw("RangeError", "Too many arguments");
@@ -1440,8 +1440,8 @@ fn fn_bind(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Valu
     let proto = vm.obj(target).proto;
     let b = vm.alloc(Object::new(proto, Kind::Bound { target, this, args: bargs.clone() }));
     let mut len = 0.0;
-    if vm.get_own_prop(target, &PropKey::from_str("length"))?.is_some() {
-        if let Value::Num(n) = vm.get(target, &PropKey::from_str("length"))? {
+    if vm.get_own_prop(target, &vm.key("length"))?.is_some() {
+        if let Value::Num(n) = vm.get(target, &vm.key("length"))? {
             if n == f64::INFINITY {
                 len = f64::INFINITY;
             } else if n.is_finite() {
@@ -1449,7 +1449,7 @@ fn fn_bind(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Valu
             }
         }
     }
-    let name = match vm.get(target, &PropKey::from_str("name"))? {
+    let name = match vm.get(target, &vm.key("name"))? {
         Value::Str(s) => s,
         _ => JsStr::from_str(""),
     };
@@ -1471,7 +1471,7 @@ fn fn_to_string(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<V
         }
     }
     let name = match &t {
-        Value::Obj(o) => match vm.get(*o, &PropKey::from_str("name")) {
+        Value::Obj(o) => match vm.get(*o, &vm.key("name")) {
             Ok(Value::Str(s)) => s.to_rust(),
             _ => String::new(),
         },
@@ -1557,8 +1557,8 @@ fn init_error(vm: &mut Vm, o: ObjId, args: &[Value]) -> Res<()> {
         value_prop(vm, o, "message", Value::Str(s), true, false, true);
     }
     if let Value::Obj(opts) = arg(args, 1) {
-        if vm.has_property(opts, &PropKey::from_str("cause"))? {
-            let c = vm.get(opts, &PropKey::from_str("cause"))?;
+        if vm.has_property(opts, &vm.key("cause"))? {
+            let c = vm.get(opts, &vm.key("cause"))?;
             value_prop(vm, o, "cause", c, true, false, true);
         }
     }
@@ -1567,9 +1567,9 @@ fn init_error(vm: &mut Vm, o: ObjId, args: &[Value]) -> Res<()> {
 
 fn error_to_string(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let Value::Obj(o) = t else { return vm.type_error("Error.prototype.toString called on non-object") };
-    let name = vm.get(o, &PropKey::from_str("name"))?;
+    let name = vm.get(o, &vm.key("name"))?;
     let name = if name.is_undefined() { JsStr::from_str("Error") } else { vm.to_string(&name)? };
-    let msg = vm.get(o, &PropKey::from_str("message"))?;
+    let msg = vm.get(o, &vm.key("message"))?;
     let msg = if msg.is_undefined() { JsStr::from_str("") } else { vm.to_string(&msg)? };
     if name.is_empty() {
         return Ok(Value::Str(msg));
@@ -1700,7 +1700,7 @@ fn array_from(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<V
         };
         let it = vm.call(&using, items.clone(), &[])?;
         let Value::Obj(io) = it else { return vm.type_error("Result of the Symbol.iterator method is not an object") };
-        let next = vm.get(io, &PropKey::from_str("next"))?;
+        let next = vm.get(io, &vm.key("next"))?;
         let base = vm.roots.len();
         vm.roots.push(Value::Obj(a));
         vm.roots.push(it.clone());
@@ -1905,7 +1905,7 @@ fn array_join(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<V
 
 fn array_to_string(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let o = vm.to_object(&t)?;
-    let j = vm.get(o, &PropKey::from_str("join"))?;
+    let j = vm.get(o, &vm.key("join"))?;
     if vm.is_callable(&j) {
         return vm.call(&j, Value::Obj(o), &[]);
     }
@@ -3308,7 +3308,7 @@ pub fn abstract_module_source(vm: &mut Vm) -> ObjId {
 /// A module source object of class `name`: %AbstractModuleSource%.prototype <- its class's prototype <- it.
 pub fn new_module_source(vm: &mut Vm, name: &str) -> Res<ObjId> {
     let c = abstract_module_source(vm);
-    let Value::Obj(base) = vm.get(c, &PropKey::from_str("prototype"))? else { return vm.type_error("bad %AbstractModuleSource%") };
+    let Value::Obj(base) = vm.get(c, &vm.key("prototype"))? else { return vm.type_error("bad %AbstractModuleSource%") };
     let p = vm.new_object(Some(base));
     Ok(vm.alloc(Object::new(Some(p), Kind::ModuleSource(JsStr::from_str(name)))))
 }
@@ -3341,7 +3341,7 @@ fn t262_create_realm(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) ->
         return vm.fatal(crate::JsError::OutOfMemory);
     }
     let g = vm.create_realm();
-    vm.get(g, &PropKey::from_str("$262"))
+    vm.get(g, &vm.key("$262"))
 }
 
 // ---------------------------------------------------------------------- Array, the rest (23.1)
@@ -3371,7 +3371,7 @@ fn array_species_create(vm: &mut Vm, original: ObjId, len: f64) -> Res<ObjId> {
     if !vm.is_array(&Value::Obj(original))? {
         return array_create(vm, len);
     }
-    let mut c = vm.get(original, &PropKey::from_str("constructor"))?;
+    let mut c = vm.get(original, &vm.key("constructor"))?;
     // A constructor that is another realm's %Array% counts as undefined (ArraySpeciesCreate step 4).
     if let Value::Obj(co) = c {
         if vm.is_constructor(&c) {

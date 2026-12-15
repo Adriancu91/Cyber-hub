@@ -300,7 +300,7 @@ pub struct RealmState {
     pub global_env: EnvId,
     pub global_lex: GlobalLex,
     pub template_cache: Vec<(usize, ObjId)>,
-    pub regexp_statics: Vec<Value>,
+    pub regexp_statics: crate::regexp_builtins::Statics,
 }
 
 pub struct WellKnown {
@@ -359,6 +359,8 @@ pub struct Vm {
     direct: (usize, u8),
     /// Compiled regular expressions used lately.
     pub regexps: Vec<crate::regexp_builtins::ReData>,
+    /// See `key`.
+    names: core::cell::RefCell<Vec<Option<((usize, usize), PropKey)>>>,
     /// Operand stacks and argument lists of finished frames, to be used again.
     spare: Vec<Vec<Value>>,
     /// Annex B.3.6: the test262 host's object with an [[IsHTMLDDA]] slot (falsy, typeof "undefined",
@@ -378,7 +380,7 @@ pub struct Vm {
     pub script_name: alloc::string::String,
     /// The legacy RegExp static values (input, lastMatch, lastParen, leftContext, rightContext, $1-$9);
     /// `Empty` = invalidated by a match of a subclass instance.
-    pub regexp_statics: Vec<Value>,
+    pub regexp_statics: crate::regexp_builtins::Statics,
     /// The running realm (0 = the first one).
     pub cur_realm: u32,
     /// Every realm's state when more than one exists (the running one's entry is a placeholder).
@@ -388,6 +390,9 @@ pub struct Vm {
 }
 
 pub type Res<T> = Result<T, Value>;
+
+/// Places of `Vm::key`'s table.
+const NAME_SLOTS: usize = 509;
 
 /// The fewest allocations between two collections.
 const GC_MIN: usize = 200_000;
@@ -472,6 +477,7 @@ impl Vm {
                 last_index: PropKey::from_str("lastIndex"),
             },
             chars: (0..256).map(|u| JsStr::from_units(vec![u])).collect(),
+            names: Default::default(),
             direct: (0, 0),
             regexps: Vec::new(),
             spare: Vec::new(),
@@ -482,7 +488,7 @@ impl Vm {
             waits: Vec::new(),
             module_async_count: 0,
             script_name: alloc::string::String::new(),
-            regexp_statics: Vec::new(),
+            regexp_statics: Default::default(),
             cur_realm: 0,
             realms: Vec::new(),
             fn_realms: BTreeMap::new(),
@@ -617,10 +623,10 @@ impl Vm {
     /// A new realm (the last of `realms`); `test262` adds the `$262` object to its global.
     pub fn create_realm_inner(&mut self, test262: bool) -> ObjId {
         if self.realms.is_empty() {
-            self.realms.push(RealmState { intr: Intrinsics::default(), global: self.global, global_env: self.global_env, global_lex: GlobalLex::default(), template_cache: Vec::new(), regexp_statics: Vec::new() });
+            self.realms.push(RealmState { intr: Intrinsics::default(), global: self.global, global_env: self.global_env, global_lex: GlobalLex::default(), template_cache: Vec::new(), regexp_statics: Default::default() });
         }
         let genv = self.alloc_env(None, 0, NO_SCOPE);
-        self.realms.push(RealmState { intr: Intrinsics::default(), global: self.global, global_env: genv, global_lex: GlobalLex::default(), template_cache: Vec::new(), regexp_statics: Vec::new() });
+        self.realms.push(RealmState { intr: Intrinsics::default(), global: self.global, global_env: genv, global_lex: GlobalLex::default(), template_cache: Vec::new(), regexp_statics: Default::default() });
         let id = (self.realms.len() - 1) as u32;
         let saved = self.cur_realm;
         let dda = self.htmldda;
@@ -691,6 +697,24 @@ impl Vm {
             v.clear();
             self.spare.push(v);
         }
+    }
+
+    /// The property key of a name written in the engine's code; made once (found again by the name's address).
+    pub fn key(&self, name: &'static str) -> PropKey {
+        let at = (name.as_ptr() as usize, name.len());
+        let slot = at.0.wrapping_mul(31).wrapping_add(at.1) % NAME_SLOTS;
+        let mut names = self.names.borrow_mut();
+        if let Some(Some((a, k))) = names.get(slot) {
+            if *a == at {
+                return k.clone();
+            }
+        }
+        let k = PropKey::from_str(name);
+        if names.is_empty() {
+            names.resize(NAME_SLOTS, None);
+        }
+        names[slot] = Some((at, k.clone()));
+        k
     }
 
     /// The one-unit string `u`.
@@ -2228,15 +2252,15 @@ impl Vm {
         let (name, message) = match &e {
             Value::Obj(o) => {
                 let o = *o;
-                let ctor = self.get(o, &PropKey::from_str("constructor")).ok();
+                let ctor = self.get(o, &self.key("constructor")).ok();
                 let name = match ctor {
-                    Some(Value::Obj(c)) => match self.get(c, &PropKey::from_str("name")) {
+                    Some(Value::Obj(c)) => match self.get(c, &self.key("name")) {
                         Ok(Value::Str(s)) => s.to_rust(),
                         _ => String::new(),
                     },
                     _ => String::new(),
                 };
-                let msg = match self.get(o, &PropKey::from_str("message")) {
+                let msg = match self.get(o, &self.key("message")) {
                     Ok(Value::Str(s)) => s.to_rust(),
                     _ => String::new(),
                 };
@@ -2496,7 +2520,7 @@ impl Vm {
             return self.instance_of(v, &t);
         }
         let Value::Obj(mut o) = v.clone() else { return Ok(false) };
-        let p = self.get(*co, &PropKey::from_str("prototype"))?;
+        let p = self.get(*co, &self.key("prototype"))?;
         let Value::Obj(p) = p else { return self.type_error("Function has non-object prototype in instanceof check") };
         loop {
             self.charge()?;

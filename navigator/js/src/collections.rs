@@ -226,8 +226,8 @@ fn fill_loop(vm: &mut Vm, o: ObjId, it: &Value, next: &Value, adder: &Value, pai
         let r: Res<()> = (|| {
             if pairs {
                 let Value::Obj(io) = item else { return vm.type_error("Iterator value is not an entry object") };
-                let k = vm.get(io, &PropKey::from_str("0"))?;
-                let v = vm.get(io, &PropKey::from_str("1"))?;
+                let k = vm.get(io, &vm.key("0"))?;
+                let v = vm.get(io, &vm.key("1"))?;
                 vm.call(adder, Value::Obj(o), &[k, v])?;
             } else {
                 vm.call(adder, Value::Obj(o), &[item])?;
@@ -507,7 +507,7 @@ struct SetRec {
 
 fn get_set_record(vm: &mut Vm, v: &Value) -> Res<SetRec> {
     let Value::Obj(o) = v else { return vm.type_error("set-like argument is not an object") };
-    let raw = vm.get(*o, &PropKey::from_str("size"))?;
+    let raw = vm.get(*o, &vm.key("size"))?;
     let num = vm.to_number(&raw)?;
     if num.is_nan() {
         return vm.type_error("set-like size is NaN");
@@ -516,11 +516,11 @@ fn get_set_record(vm: &mut Vm, v: &Value) -> Res<SetRec> {
     if size < 0.0 {
         return vm.throw("RangeError", "set-like size is negative");
     }
-    let has = vm.get(*o, &PropKey::from_str("has"))?;
+    let has = vm.get(*o, &vm.key("has"))?;
     if !vm.is_callable(&has) {
         return vm.type_error("set-like has is not a function");
     }
-    let keys = vm.get(*o, &PropKey::from_str("keys"))?;
+    let keys = vm.get(*o, &vm.key("keys"))?;
     if !vm.is_callable(&keys) {
         return vm.type_error("set-like keys is not a function");
     }
@@ -536,7 +536,7 @@ fn rec_has(vm: &mut Vm, r: &SetRec, v: &Value) -> Res<bool> {
 fn rec_keys(vm: &mut Vm, r: &SetRec) -> Res<(Value, Value)> {
     let it = vm.call(&r.keys, r.obj.clone(), &[])?;
     let Value::Obj(io) = it else { return vm.type_error("keys() result is not an object") };
-    let next = vm.get(io, &PropKey::from_str("next"))?;
+    let next = vm.get(io, &vm.key("next"))?;
     Ok((it, next))
 }
 
@@ -544,11 +544,11 @@ fn rec_keys(vm: &mut Vm, r: &SetRec) -> Res<(Value, Value)> {
 fn step(vm: &mut Vm, it: &Value, next: &Value) -> Res<Option<Value>> {
     let r = vm.call(next, it.clone(), &[])?;
     let Value::Obj(ro) = r else { return vm.type_error("iterator result is not an object") };
-    let done = vm.get(ro, &PropKey::from_str("done"))?;
+    let done = vm.get(ro, &vm.key("done"))?;
     if vm.to_boolean(&done) {
         return Ok(None);
     }
-    Ok(Some(vm.get(ro, &PropKey::from_str("value"))?))
+    Ok(Some(vm.get(ro, &vm.key("value"))?))
 }
 
 fn new_set_from(vm: &mut Vm, items: Coll<Value>) -> Value {
