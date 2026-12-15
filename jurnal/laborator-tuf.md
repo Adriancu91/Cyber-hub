@@ -12,3 +12,4 @@ Istoria până la 8 dec 2026: `arhiva/2026-12-08/laborator-tuf/raport.md`.
 - 2026-12-13 21:05 — PREDARE std pașii 1+2 (wip/tuf-std 0d82b8f, rularea completă verde 377). Pană de curent, TUF repornit 20:57: serviciile au pornit singure.
 - 2026-12-14 17:45 · stare: pasul 3 std nu a pornit peste noapte (sesiunea stătea); reluat acum. main 5258f94 roșu pe fs-seek (8877d43 rulează); cererea OS §6 (releul) preluată după pasul 3.
 - 2026-12-15 15:30 · P6-TUF-89 pasul 3 (std::fs + std::path) gata în cod pe wip/tuf-std (c5161e2, vârf de41c2b cu main 665d8d9); std-hello + fs-seek trec în QEMU; PREDARE după rularea completă. Următorul: releul (§6).
+- 2026-12-15 23:58 · PREDARE std pasul 3: wip/tuf-std de41c2b verde pe TUF (393 de scenarii), fără conflicte cu main 6990321. Următorul: releul (§6), modul local.
