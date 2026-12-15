@@ -1,1 +1,1 @@
-liber · terminat 2026-12-15 23:58 · următorul pas: N3b, lotul B6 (`indexedDB`, `EventSource`, `Worker`) și schimbările laboratorului la trăsătura `Pagina`
+ocupat · început 2026-12-16 00:21 · sarcina: N3b, lotul B6 partea 2 (`Worker`, `indexedDB`, `EventSource`, răspunsuri pe bucăți) · estimat gata: 03:11
