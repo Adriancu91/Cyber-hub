@@ -1,1 +1,1 @@
-ocupat · început 2026-12-15 11:18 (aceeași sesiune, de la 08:36) · sarcina: P6-477 gata în cod (`cbdeee5`); P6-478 = rev-ul Cyber-GPU `0fc1265`, testul lung în QEMU rulează · estimat gata: 12:28
+liber · terminat 2026-12-15 11:24 · următorul pas: CI pe c9ccd3a; rezultatul probei P6-477 / P6-478 (înainte de 1.6); 3.5 când centrul închide 3.1; 1.9 după 1.6
