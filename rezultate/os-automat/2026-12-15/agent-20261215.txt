@@ -57,3 +57,12 @@
 - **De urmarit:** la pornirea placii de retea, un semnal asteptat nu a venit („LAN_INIT_DONE nu a venit”), desi legatura functioneaza. Pasii de pornire pentru aceasta placa au fost testati doar pe simulare, nu pe calculator real.
 - **Normal:** cititorul de carduri e gol si a fost sarit. Sunetul e oprit pana il pornesti tu. Oprirea de urgenta e activa, cu limita de 1 ora.
 
+2026-12-15 07:34 tura 1
+**Acum:** calculatorul tocmai a pornit (acum ~5 secunde). Lista automata ruleaza pasul 2 din 2: `test-placa` (8000 de pasi, lot 6). Inca nu are cifre de pasi, viteza sau pierderi. Nicio lucrare in /usb/lucrari. Pornirea a durat ~3 s.
+
+**Memorie:** libera ~130 GB, sistemul foloseste ~49 MB (heap aproape plin: 25112 din 25476 KiB). Temperatura nu apare in date.
+
+**Retea:** merge, 100 Mb/s, adresa primita (DHCP), 49 pachete trimise / 47 primite. Discurile (NVMe 512 GB, SSD Kingston, stick-ul /usb) si tastatura/mouse-ul sunt recunoscute.
+
+**De urmarit:** testul nu e terminat inca. Placa de retea a raportat ca un semnal de pornire (LAN_INIT_DONE) nu a venit, dar legatura functioneaza; pasii ei sunt testati doar pe model, nu pe acest calculator. Cititorul de carduri e gol (nu e eroare). Oprirea de urgenta e activa, cu o limita de 1 ora.
+
