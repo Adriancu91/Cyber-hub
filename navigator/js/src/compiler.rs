@@ -1290,11 +1290,7 @@ impl Compiler {
         let mut body = Vec::new();
         for s in &prog.body {
             match s {
-                Stmt::Import(d) => {
-                    if d.phase == 2 {
-                        return unsupported("import source (proposal)");
-                    }
-                }
+                Stmt::Import(_) => {}
                 Stmt::Export(e) => match &**e {
                     ExportDecl::Named { .. } | ExportDecl::All { .. } => {}
                     ExportDecl::Decl(d) => body.push(d.clone()),
@@ -3161,7 +3157,7 @@ impl Compiler {
                 self.emit(Op::Call(1 + lit.exprs.len() as u32));
             }
             Expr::Regex { body, flags } => {
-                let kb = self.konst(Value::str(body));
+                let kb = self.konst(Value::Str(JsStr::from_units(body.clone())));
                 let kf = self.konst(Value::str(flags));
                 self.emit(Op::RegExpLit(kb, kf));
             }
@@ -4204,12 +4200,16 @@ impl Compiler {
         }
         // Private names of the class body.
         let mut privs: Vec<(String, u8)> = Vec::new();
-        for m in &c.members {
+        for (mi, m) in c.members.iter().enumerate() {
+            if let ClassMember::Accessor { .. } = m {
+                privs.push((alloc::format!(" accessor{mi}"), 1));
+            }
             let (key, kind) = match m {
                 ClassMember::Method { key: PropKey::Private(p), kind, .. } => {
                     (p, if matches!(kind, PropKind::Get | PropKind::Set) { 3 } else { 2 })
                 }
-                ClassMember::Field { key: PropKey::Private(p), .. } | ClassMember::Accessor { key: PropKey::Private(p), .. } => (p, 1),
+                ClassMember::Field { key: PropKey::Private(p), .. } => (p, 1),
+                ClassMember::Accessor { key: PropKey::Private(p), .. } => (p, 3),
                 _ => continue,
             };
             if !privs.iter().any(|(n, _)| n == key) {
@@ -4255,7 +4255,7 @@ impl Compiler {
         let nk = self.konst(Value::str(cname));
         self.emit(Op::MakeClass { has_heritage: derived, name: nk, name_from_stack });
         // Stack: F proto. Elements in order.
-        for m in &c.members {
+        for (mi, m) in c.members.iter().enumerate() {
             match m {
                 ClassMember::Method { key, kind, is_static, func } => {
                     let mk = match kind {
@@ -4307,44 +4307,16 @@ impl Compiler {
                         self.emit(Op::Swap);
                     }
                 }
-                ClassMember::Field { key, is_static, init } => {
-                    let (kind, fname) = match key {
-                        PropKey::Private(p) => {
-                            let (hops, slot) = self.private_ref(p)?;
-                            self.emit(Op::GetLocalRaw { hops, slot });
-                            (1u8, Some(alloc::format!("#{p}")))
-                        }
-                        PropKey::Computed(k) => {
-                            self.expr(k)?;
-                            self.emit(Op::ToPropertyKey);
-                            (0, None)
-                        }
-                        other => {
-                            let pname = prop_key_name(other);
-                            let rust = pname.to_rust();
-                            let k = self.konst(Value::Str(pname));
-                            self.emit(Op::Const(k));
-                            (0, Some(rust))
-                        }
+                ClassMember::Field { key, is_static, init } => self.class_field(key, *is_static, init, None)?,
+                ClassMember::Accessor { key, is_static, init, start, end } => {
+                    self.auto_accessor(key, *is_static, (*start, *end), &c.text, &alloc::format!(" accessor{mi}"))?;
+                    let shown = match key {
+                        PropKey::Private(p) => Some(alloc::format!("#{p}")),
+                        PropKey::Computed(_) => None,
+                        other => Some(prop_key_name(other).to_rust()),
                     };
-                    match init {
-                        Some(f) => {
-                            self.next_field_name = Some(fname);
-                            let t = self.compile_function(f, Some(""));
-                            self.next_field_name = None;
-                            let t = t?;
-                            let fs = self.f();
-                            fs.funcs.push(t);
-                            let idx = (fs.funcs.len() - 1) as u32;
-                            self.emit(Op::Closure(idx));
-                        }
-                        None => {
-                            self.emit(Op::Undef);
-                        }
-                    }
-                    self.emit(Op::AddField { kind, is_static: *is_static });
+                    self.class_field(&PropKey::Private(alloc::format!(" accessor{mi}")), *is_static, init, shown.as_deref())?;
                 }
-                ClassMember::Accessor { .. } => return unsupported("auto-accessors"),
                 ClassMember::StaticBlock(f) => {
                     self.emit(Op::Undef);
                     let idx = self.method_template(f, "")?;
@@ -4359,6 +4331,99 @@ impl Compiler {
             self.emit(Op::InitLocal { hops: 0, slot });
         }
         self.emit(Op::FinishClass);
+        Ok(())
+    }
+
+    /// A field of a class: its key, initializer and place in the class's list. `shown` = the name an anonymous
+    /// function in the initializer gets, when it is not the key.
+    fn class_field(&mut self, key: &PropKey, is_static: bool, init: &Option<Rc<Function>>, shown: Option<&str>) -> CR<()> {
+        let (kind, fname) = match key {
+            PropKey::Private(p) => {
+                let (hops, slot) = self.private_ref(p)?;
+                self.emit(Op::GetLocalRaw { hops, slot });
+                (1u8, Some(alloc::format!("#{p}")))
+            }
+            PropKey::Computed(k) => {
+                self.expr(k)?;
+                self.emit(Op::ToPropertyKey);
+                (0, None)
+            }
+            other => {
+                let pname = prop_key_name(other);
+                let rust = pname.to_rust();
+                let k = self.konst(Value::Str(pname));
+                self.emit(Op::Const(k));
+                (0, Some(rust))
+            }
+        };
+        match init {
+            Some(f) => {
+                self.next_field_name = Some(shown.map(String::from).or(fname));
+                let t = self.compile_function(f, Some(""));
+                self.next_field_name = None;
+                let t = t?;
+                let fs = self.f();
+                fs.funcs.push(t);
+                let idx = (fs.funcs.len() - 1) as u32;
+                self.emit(Op::Closure(idx));
+            }
+            None => {
+                self.emit(Op::Undef);
+            }
+        }
+        self.emit(Op::AddField { kind, is_static });
+        Ok(())
+    }
+
+    /// The getter and the setter of `accessor key`, over the private field `#storage`.
+    fn auto_accessor(&mut self, key: &PropKey, is_static: bool, span: (usize, usize), text: &Rc<crate::lexer::Source>, storage: &str) -> CR<()> {
+        let field = || Expr::Member { obj: Box::new(Expr::This), prop: MemberProp::Private(storage.into()), optional: false };
+        let func = |kind: FnKind, params: Vec<Param>, stmt: Stmt| {
+            Rc::new(Function { name: None, kind, is_async: false, is_generator: false, params, rest: None, body: alloc::vec![stmt], expression_body: false, strict: true, start: span.0, end: span.1, text: text.clone() })
+        };
+        let getter = func(FnKind::Getter, Vec::new(), Stmt::Return(Some(field())));
+        let set = Expr::Assign { op: None, target: Box::new(Pattern::Expr(Box::new(field()))), value: Box::new(Expr::Ident("v".into())) };
+        let setter = func(FnKind::Setter, alloc::vec![Param { pattern: Pattern::Ident("v".into()), init: None }], Stmt::Expr(set));
+        let mut computed = None;
+        if let PropKey::Computed(k) = key {
+            // The key is evaluated once.
+            self.expr(k)?;
+            self.emit(Op::ToPropertyKey);
+            let slot = self.hidden();
+            self.set_hidden(slot);
+            computed = Some(slot);
+        }
+        for (mk, f) in [(1u8, getter), (2, setter)] {
+            let prefix = if mk == 1 { "get" } else { "set" };
+            if let PropKey::Private(p) = key {
+                let (hops, slot) = self.private_ref(p)?;
+                let idx = self.method_template(&f, &alloc::format!("{prefix} #{p}"))?;
+                self.emit(Op::Closure(idx));
+                self.emit(Op::AddPrivateMethod { hops, slot, kind: mk, is_static });
+                continue;
+            }
+            if is_static {
+                self.emit(Op::Swap);
+            }
+            if let Some(slot) = computed {
+                self.get_hidden(slot);
+                let idx = self.function_template(&f)?;
+                self.emit(Op::Closure(idx));
+                self.emit(Op::SetHome2);
+                self.emit(Op::SetFnName(mk));
+                self.emit(Op::DefineMethodElem { kind: mk });
+            } else {
+                let pname = prop_key_name(key);
+                let idx = self.method_template(&f, &alloc::format!("{prefix} {}", pname.to_rust()))?;
+                self.emit(Op::Closure(idx));
+                self.emit(Op::SetHome);
+                let k = self.konst(Value::Str(pname));
+                self.emit(Op::DefineMethod { name: k, kind: mk });
+            }
+            if is_static {
+                self.emit(Op::Swap);
+            }
+        }
         Ok(())
     }
 

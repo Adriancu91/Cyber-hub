@@ -124,9 +124,8 @@ fn shadow_evaluate(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> 
     let realm = this_shadow(vm, &t, "evaluate")?;
     let Value::Str(src) = arg(args, 0) else { return vm.type_error("ShadowRealm.prototype.evaluate: the source must be a string") };
     let caller = vm.cur_realm;
-    let text = src.to_rust();
     // Early errors are a SyntaxError of the caller's realm.
-    if let Err(e) = crate::parser::parse_program(&text, false, vm.limits.max_nesting) {
+    if let Err(e) = crate::parser::parse_program(src.units(), false, vm.limits.max_nesting) {
         if e.unsupported {
             return vm.fatal(crate::JsError::Unsupported(e.msg));
         }
@@ -134,7 +133,7 @@ fn shadow_evaluate(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> 
     }
     vm.switch_realm(realm);
     // As an indirect eval: `let` / `const` stay local to each call.
-    let r = vm.eval_global(&text, false);
+    let r = vm.eval_global(src.units(), false);
     vm.switch_realm(caller);
     match r {
         Ok(v) => wrapped_value(vm, caller, v),

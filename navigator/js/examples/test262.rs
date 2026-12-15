@@ -471,6 +471,10 @@ impl Host for TestHost {
         let src = std::fs::read_to_string(&path).ok()?;
         Some((path.to_string_lossy().into_owned(), src))
     }
+    /// INTERPRETING.md: `<module source>` is a module with a valid module source object.
+    fn load_module_source(&mut self, specifier: &str, _referrer: &str) -> Option<(String, String)> {
+        (specifier == "<module source>").then(|| (specifier.to_string(), "Test262Module".to_string()))
+    }
     fn load_module_bytes(&mut self, specifier: &str, referrer: &str) -> Option<(String, Vec<u8>)> {
         let base = Path::new(referrer).parent().map(|p| p.to_path_buf()).unwrap_or_else(|| self.dir.clone());
         let path = std::fs::canonicalize(base.join(specifier)).ok()?;

@@ -103,6 +103,11 @@ pub trait Host: core::any::Any {
     fn load_module_bytes(&mut self, _specifier: &str, _referrer: &str) -> Option<(String, alloc::vec::Vec<u8>)> {
         None
     }
+    /// A module that is not JavaScript but has a source object (`import source`), for example WebAssembly: its
+    /// resolved name and the class name of the object. Asked when `load_module` does not know `specifier`.
+    fn load_module_source(&mut self, _specifier: &str, _referrer: &str) -> Option<(String, String)> {
+        None
+    }
     /// Reads property `key` of host object `obj`; `None` = no such property (normal lookup goes on).
     fn host_get(&mut self, _obj: u64, _key: &str) -> Option<HostValue> {
         None

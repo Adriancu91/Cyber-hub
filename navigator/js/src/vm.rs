@@ -265,6 +265,8 @@ pub struct Intrinsics {
     pub array_values: Option<ObjId>,
     pub array_ctor: Option<ObjId>,
     pub shadow_realm_proto: Option<ObjId>,
+    /// %AbstractModuleSource%, made at its first use.
+    pub abstract_module_source: Option<ObjId>,
     /// Duration, PlainDate, PlainTime, PlainDateTime, PlainYearMonth, PlainMonthDay, Instant, ZonedDateTime.
     pub temporal_protos: Vec<Option<ObjId>>,
     pub throw_type_error: Option<ObjId>,
@@ -532,7 +534,7 @@ impl Vm {
             i.sab_proto, i.sab_ctor, i.typed_array_proto, i.dataview_proto, i.date_proto, i.string_iter_proto, i.regexp_proto,
             i.regexp_ctor, i.regexp_string_iter_proto, i.iterator_ctor, i.iter_helper_proto, i.wrap_valid_proto,
             i.disposable_stack_proto, i.async_disposable_stack_proto, i.array_values, i.throw_type_error, i.eval, i.array_ctor,
-            i.shadow_realm_proto,
+            i.shadow_realm_proto, i.abstract_module_source,
         ];
         v.extend(i.ta_ctors.iter().copied());
         v.extend(i.ta_protos.iter().copied());
@@ -5063,9 +5065,8 @@ impl Vm {
             super_call: flags & 16 != 0,
             no_arguments: flags & 32 != 0,
         };
-        let text = src.to_rust();
         let privates = self.visible_private_names();
-        let prog = match crate::parser::parse_eval_privates(&text, ctx, self.limits.max_nesting, privates) {
+        let prog = match crate::parser::parse_eval_privates(src.units(), ctx, self.limits.max_nesting, privates) {
             Ok(p) => p,
             Err(e) if e.unsupported => return self.fatal(JsError::Unsupported(e.msg)),
             Err(e) => return self.throw("SyntaxError", &e.msg),
@@ -5088,7 +5089,7 @@ impl Vm {
     }
 
     /// Indirect eval and other global code from a string (the Function constructor): runs to completion.
-    pub fn eval_global(&mut self, text: &str, strict: bool) -> Res<Value> {
+    pub fn eval_global(&mut self, text: impl Into<crate::lexer::Source>, strict: bool) -> Res<Value> {
         let ctx = crate::parser::EvalCtx { strict, ..Default::default() };
         let prog = match crate::parser::parse_eval(text, ctx, self.limits.max_nesting) {
             Ok(p) => p,
@@ -5113,7 +5114,7 @@ impl Vm {
     }
 
     /// Runs `text` as a new Script (global declarations), from native code; returns its completion value.
-    pub fn eval_script_text(&mut self, text: &str) -> Res<Value> {
+    pub fn eval_script_text(&mut self, text: impl Into<crate::lexer::Source>) -> Res<Value> {
         let prog = match crate::parser::parse_program(text, false, self.limits.max_nesting) {
             Ok(p) => p,
             Err(e) if e.unsupported => return self.fatal(JsError::Unsupported(e.msg)),

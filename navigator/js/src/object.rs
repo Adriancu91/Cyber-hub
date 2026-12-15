@@ -278,6 +278,8 @@ pub enum Kind {
     ImportRef { env: crate::vm::EnvId, slot: u32 },
     /// An object made by JSON.rawJSON ([[IsRawJSON]]).
     RawJson,
+    /// A module source object (source phase imports), with its class name.
+    ModuleSource(JsStr),
     /// A ShadowRealm object: the index of its realm.
     ShadowRealm(u32),
     /// A wrapped function exotic object (ShadowRealm): calls cross realms with wrapped values.

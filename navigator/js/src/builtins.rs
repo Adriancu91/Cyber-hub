@@ -841,8 +841,7 @@ fn global_parse_int(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -
 fn global_eval(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     match arg(args, 0) {
         Value::Str(s) => {
-            let text = s.to_rust();
-            vm.eval_global(&text, false)
+            vm.eval_global(s.units(), false)
         }
         other => Ok(other),
     }
@@ -1357,29 +1356,32 @@ fn function_construct(vm: &mut Vm, _t: Value, args: &[Value], n: Option<ObjId>) 
 }
 
 fn dynamic_function(vm: &mut Vm, args: &[Value], new_target: Option<ObjId>, kw: &str) -> Res<Value> {
-    let mut params = String::new();
+    let mut params: Vec<u16> = Vec::new();
     let n = args.len();
     for (i, a) in args.iter().take(n.saturating_sub(1)).enumerate() {
         if i > 0 {
-            params.push(',');
+            params.push(b',' as u16);
         }
-        params.push_str(&vm.to_string(a)?.to_rust());
+        params.extend_from_slice(vm.to_string(a)?.units());
     }
-    let body = if n == 0 { String::new() } else { vm.to_string(&args[n - 1])?.to_rust() };
+    let body = if n == 0 { JsStr::from_str("") } else { vm.to_string(&args[n - 1])? };
+    let assemble = |parts: &[&[u16]]| -> Vec<u16> { parts.concat() };
+    let u = |s: &str| -> Vec<u16> { s.encode_utf16().collect() };
+    let head = u(&alloc::format!("({kw} anonymous("));
     // The parameters and the body must each be valid on their own (no `*/)` tricks across them).
-    let check_params = alloc::format!("({kw} anonymous({params}\n) {{}})");
-    let check_body = alloc::format!("({kw} anonymous() {{\n{body}\n}})");
+    let check_params = assemble(&[&head, &params, &u("\n) {})")]);
+    let check_body = assemble(&[&head, &u(") {\n"), body.units(), &u("\n})")]);
     for c in [&check_params, &check_body] {
         let ctx = crate::parser::EvalCtx::default();
-        if let Err(e) = crate::parser::parse_eval(c, ctx, vm.limits.max_nesting) {
+        if let Err(e) = crate::parser::parse_eval(c.as_slice(), ctx, vm.limits.max_nesting) {
             if e.unsupported {
                 return vm.fatal(crate::JsError::Unsupported(e.msg));
             }
             return vm.throw("SyntaxError", &e.msg);
         }
     }
-    let src = alloc::format!("({kw} anonymous({params}\n) {{\n{body}\n}})");
-    let f = vm.eval_global(&src, false)?;
+    let src = assemble(&[&head, &params, &u("\n) {\n"), body.units(), &u("\n})")]);
+    let f = vm.eval_global(src.as_slice(), false)?;
     // The prototype comes from the new target (GetPrototypeFromConstructor).
     if let (Some(nt), Value::Obj(fo)) = (new_target, &f) {
         let fallback = vm.obj(*fo).proto;
@@ -1463,8 +1465,8 @@ fn fn_to_string(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<V
     if let Value::Obj(o) = &t {
         if let Kind::Function(c) = &vm.obj(*o).kind {
             let f = &c.template.ast;
-            if let Some(text) = f.text.get(f.start..f.end).filter(|x| !x.is_empty()) {
-                return Ok(Value::str(&text.iter().collect::<String>()));
+            if f.start < f.end {
+                return Ok(Value::Str(JsStr::from_units(f.text.units(f.start, f.end))));
             }
         }
     }
@@ -3236,13 +3238,24 @@ pub fn setup_test262(vm: &mut Vm) {
     value_prop(vm, o, "agent", Value::Obj(agent), true, false, true);
 }
 
-/// %AbstractModuleSource% (28.3, source phase imports); this engine has no module source objects of its own.
-fn abstract_module_source(vm: &mut Vm) -> ObjId {
+/// %AbstractModuleSource% (28.3, source phase imports); the host says which modules have a source object
+/// (`Host::load_module_source`).
+pub fn abstract_module_source(vm: &mut Vm) -> ObjId {
+    if let Some(c) = vm.intr.abstract_module_source {
+        return c;
+    }
     fn construct(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
         vm.type_error("AbstractModuleSource is not a constructor for scripts")
     }
-    fn tag(_vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
-        Ok(Value::Undefined)
+    /// The [[ModuleSourceClassName]] of a module source object.
+    fn tag(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
+        Ok(match &t {
+            Value::Obj(o) => match &vm.obj(*o).kind {
+                Kind::ModuleSource(name) => Value::Str(name.clone()),
+                _ => Value::Undefined,
+            },
+            _ => Value::Undefined,
+        })
     }
     let op = vm.intr.object_proto;
     let p = vm.new_object(op);
@@ -3251,12 +3264,21 @@ fn abstract_module_source(vm: &mut Vm) -> ObjId {
     value_prop(vm, p, "constructor", Value::Obj(c), true, false, true);
     let k = vm.wk.to_string_tag;
     getter(vm, p, PropKey::Sym(k), "get [Symbol.toStringTag]", tag);
+    vm.intr.abstract_module_source = Some(c);
     c
 }
 
+/// A module source object of class `name`: %AbstractModuleSource%.prototype <- its class's prototype <- it.
+pub fn new_module_source(vm: &mut Vm, name: &str) -> Res<ObjId> {
+    let c = abstract_module_source(vm);
+    let Value::Obj(base) = vm.get(c, &PropKey::from_str("prototype"))? else { return vm.type_error("bad %AbstractModuleSource%") };
+    let p = vm.new_object(Some(base));
+    Ok(vm.alloc(Object::new(Some(p), Kind::ModuleSource(JsStr::from_str(name)))))
+}
+
 fn t262_eval_script(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
-    let src = vm.to_string(&arg(args, 0))?.to_rust();
-    vm.eval_script_text(&src)
+    let src = vm.to_string(&arg(args, 0))?;
+    vm.eval_script_text(src.units())
 }
 
 /// Calling the [[IsHTMLDDA]] object with no argument or "" returns null (INTERPRETING.md).
