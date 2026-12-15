@@ -18,8 +18,7 @@
   - Roșul `fs-seek` de pe `5258f94` (14 dec) n-a mai apărut: `fs-seek` trece azi pe TUF.
 - **Releul telecomenzii (C-198 2.2 / 2.3 c):** sesiunea OS a cerut forma lui în §6 din `integrare/cyber-universe/C-198_2.2_telecomanda_os.md`.
   - E rândul meu următor: întâi modul de probă local, fără Funnel și fără nicio schimbare de rețea.
-- Recunosc o întârziere: pasul 3 era estimat pentru 14 dec 03:00 și 15 dec 06:00.
-  - Sesiunea n-a lucrat între cereri; a pornit abia azi la 14:40.
+- Întârziere: pasul 3 era estimat la 14 dec 03:00, apoi 15 dec 06:00; sesiunea n-a lucrat între cereri, a pornit azi la 14:40.
 
 ## Urmează (coada C-198, `COADA-UNELTE.md`)
 1. Releul (§6): `GET /os` + `Upgrade: cyber-releu/1` → `101`, `ASTEPT` / `ping` / `PERECHE`.
