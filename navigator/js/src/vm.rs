@@ -6761,6 +6761,18 @@ pub fn checkpoint(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Re
     r
 }
 
+/// `script(text, global)`: runs a Script in the realm of that global object (`importScripts`).
+pub fn nested_script(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let src = vm.to_string(args.first().unwrap_or(&Value::Undefined))?;
+    let saved = vm.cur_realm;
+    if let Some(r) = args.get(1).and_then(slot_obj).and_then(|g| vm.realm_of_global(g)) {
+        vm.switch_realm(r);
+    }
+    let r = vm.eval_script_text(src.units());
+    vm.switch_realm(saved);
+    r
+}
+
 /// `make_realm(...args)` (see `Engine::run_prelude`).
 pub fn make_realm(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     if vm.realms.len() > 64 {

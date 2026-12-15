@@ -278,12 +278,14 @@ impl<H: Host> Engine<H> {
     }
 
     /// Runs the prelude here: its function is called with `make_realm` and `args`. `make_realm.checkpoint()` empties
-    /// the job queue at once. `make_realm(...more)` makes a new
+    /// the job queue at once; `make_realm.script(text, global)` runs a Script in the realm of `global`. `make_realm(...more)` makes a new
     /// realm, runs the prelude there as `f(make_realm, ...more)` and returns what that returns.
     pub fn run_prelude(&mut self, args: &[HostValue]) -> Result<HostValue, JsError> {
         let maker = value::Value::Obj(self.vm.make_native("", 0, vm::make_realm, false));
         let check = self.vm.make_native("checkpoint", 0, vm::checkpoint, false);
+        let script = self.vm.make_native("script", 2, vm::nested_script, false);
         if let value::Value::Obj(m) = &maker {
+            let _ = self.vm.define_own_property(*m, value::PropKey::from_str("script"), object::Desc::data(value::Value::Obj(script), false, false, false));
             let _ = self.vm.define_own_property(*m, value::PropKey::from_str("checkpoint"), object::Desc::data(value::Value::Obj(check), false, false, false));
         }
         let mut a = alloc::vec![maker];

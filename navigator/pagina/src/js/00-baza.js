@@ -4,6 +4,7 @@
 // wrappers, the private brand, the queues. `frame` says which frame this realm is for (null = the page itself).
 
 const win = globalThis;
+const nativeNames = frame?.worker ? win.Object.getOwnPropertyNames(win).filter((k) => k !== 'print') : null;
 // The page may change its globals later; the prelude keeps the original ones.
 const {
   Object, Array, Map, Set, Math, JSON, Promise, Reflect, Proxy, Symbol, String, Number, Date, WeakRef, TypeError, SyntaxError, RangeError, Error, Function, Uint8Array, RegExp,
@@ -27,7 +28,7 @@ const {
   setScroll: hSetScroll, rootOf: hRootOf, elements: hElements, loadText: hLoadText, hit: hHit, byTags: hByTags, watch: hWatch, target: hTarget, urlParse: hUrlParse, urlSet: hUrlSet, utf8: hUtf8, decode: hDecode,
   encoding: hEncoding, percentDecode: hPercentDecode, percentBytes: hPercentBytes, blobKeep: hBlobKeep, blobDrop: hBlobDrop, hash: hHash, request: hRequest, cancel: hCancel, requestNow: hRequestNow, stored: hStored, store: hStore, cookies: hCookies, setCookie: hSetCookie, navigate: hNavigate,
   historyChanged: hHistoryChanged, historyGo: hHistoryGo, historyOthers: hHistoryOthers, random: hRandom, sheet: hSheet, sheetText: hSheetText, image: hImage, getAttr: hGetAttr, inHtml: hInHtml, leaf: hLeaf,
-  socketOpen: hSocketOpen, socketSend: hSocketSend, socketClose: hSocketClose, database: hDatabase, setDatabase: hSetDatabase, dropDatabase: hDropDatabase,
+  socketOpen: hSocketOpen, socketSend: hSocketSend, socketClose: hSocketClose, loadScript: hLoadScript, database: hDatabase, setDatabase: hSetDatabase, dropDatabase: hDropDatabase,
 } = gazda;
 
 const HTML = 'http://www.w3.org/1999/xhtml', SVG = 'http://www.w3.org/2000/svg', MATHML = 'http://www.w3.org/1998/Math/MathML';
@@ -208,5 +209,6 @@ function reportException(e, w = win) {
       handled = !dispatch(S(w), w, ev);
     } finally { X.reporting = false; }
   }
-  if (!handled) hLog(message);
+  if (handled) return;
+  if (frame?.worker) frame.report(message, S(document).url, 1, 1); else hLog(message);
 }

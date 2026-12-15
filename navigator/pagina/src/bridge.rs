@@ -35,6 +35,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/85-intl.js"),
     include_str!("js/86-baze.js"),
     include_str!("js/95-intrare.js"),
+    include_str!("js/97-lucratori.js"),
 ];
 
 macro_rules! ops {
@@ -49,7 +50,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, database, setDatabase, dropDatabase,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, loadScript, database, setDatabase, dropDatabase,
 );
 
 /// The engine's host: the page, plus the functions the prelude has registered.
@@ -623,6 +624,8 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Undefined
             }
             Op::loadText => self.load(text(a, 0)).map_or(V::Null, |r| V::String(r.body)),
+            // (media type, text) of a script that a worker needs at once.
+            Op::loadScript => self.load(text(a, 0)).map_or(V::Null, |r| V::List(alloc::vec![V::String(r.content_type), V::String(r.body)])),
             Op::blobKeep => {
                 self.local.keep(text(a, 0), text(a, 1), bytes(a, 2));
                 V::Undefined
@@ -896,6 +899,26 @@ impl<P: Pagina + 'static> Page<P> {
             self.hook("frameLoaded", &[V::Number(doc as f64)]);
             self.run_scripts();
         }
+        while let V::String(url) = self.hook("nextWorker", &[]) {
+            self.run_worker(&url);
+        }
+    }
+
+    /// Makes a worker and runs its script.
+    fn run_worker(&mut self, url: &str) {
+        let r = self.engine.host_mut().load(url);
+        let ok = r.is_some();
+        let r = r.unwrap_or(Resource { url: String::new(), content_type: String::new(), body: String::new() });
+        self.engine.new_task();
+        let V::JsObject(global) = self.hook("workerOpen", &[V::Bool(ok), V::String(r.content_type), V::String(r.url.clone())]) else { return };
+        let module = self.hook("workerModule", &[]) == V::Bool(true);
+        let name = if r.url.is_empty() { url } else { &r.url };
+        self.engine.new_task();
+        let e = if module { self.engine.eval_module_in(global, &r.body, name) } else { self.engine.eval_script_in(global, &r.body, name) };
+        // The error is already reported to the worker.
+        let _ = self.finish(e, None);
+        self.engine.new_task();
+        self.hook("workerStarted", &[]);
     }
 
     /// The answer of an exchange started with `Pagina::request`; `Err` = it failed (why).
