@@ -301,6 +301,7 @@ function eventParent(s, e) {
 
 /** DOM "retarget": `a` as seen from `b`. */
 function retarget(a, b) {
+  if (!X.shadowsUsed) return a;
   for (;;) {
     if (a === null || !branded(a) || S(a).id === undefined) return a;
     const root = rootState(S(a));
@@ -311,7 +312,7 @@ function retarget(a, b) {
 
 /** DOM "dispatch": false when the event was canceled. */
 function dispatch(s, target, event, targetOverride) {
-  const e = S(event);
+  const e = S(event), shadows = X.shadowsUsed;
   e.dispatching = true;
   let activation = null, clear = false;
   const related = retarget(e.relatedTarget ?? null, target);
@@ -321,7 +322,7 @@ function dispatch(s, target, event, targetOverride) {
     const isClick = e.type === 'click' && e.clientX !== undefined;
     const push = (t, shadowTarget, rel, slotInClosed) => {
       const st = S(t), closedRoot = !!st.host && st.mode === 'closed';
-      const inShadow = st.id !== undefined && !!rootState(st).host;
+      const inShadow = shadows && st.id !== undefined && !!rootState(st).host;
       e.path.push({ target: t, state: st, shadowTarget, related: rel, rootOfClosed: closedRoot, slotInClosed, inShadow });
     };
     push(target, targetOverride ?? target, related, false);
@@ -339,8 +340,8 @@ function dispatch(s, target, event, targetOverride) {
       }
       if (ps.id !== undefined && assignedSlot(ps)) slottable = parent;
       const rel = retarget(e.relatedTarget ?? original ?? null, parent);
-      const root = shadowTarget !== null && branded(shadowTarget) && S(shadowTarget).id !== undefined ? rootState(S(shadowTarget)) : null;
-      if (ps.api !== undefined || (ps.id !== undefined && root && includesShadow(root, ps))) {
+      const root = shadows && shadowTarget !== null && branded(shadowTarget) && S(shadowTarget).id !== undefined ? rootState(S(shadowTarget)) : null;
+      if (!shadows || ps.api !== undefined || (ps.id !== undefined && root && includesShadow(root, ps))) {
         if (isClick && e.bubbles && activation === null && hasActivation(ps)) activation = parent;
         push(parent, null, rel, slotInClosed);
       } else if (parent === rel) {
@@ -353,7 +354,7 @@ function dispatch(s, target, event, targetOverride) {
       if (parent !== null) parent = eventParent(ps, e);
       slotInClosed = false;
     }
-    for (let i = e.path.length - 1; i >= 0; i--) {
+    if (shadows) for (let i = e.path.length - 1; i >= 0; i--) {
       if (e.path[i].shadowTarget !== null) {
         const t = e.path[i].shadowTarget, r = e.path[i].related;
         const inShadow = (x) => x !== null && branded(x) && S(x).id !== undefined && !!rootState(S(x)).host;

@@ -45,7 +45,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf,
 );
 
 /// The engine's host: the page, plus the functions the prelude has registered.
@@ -270,6 +270,31 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Undefined
             }
             Op::attr => attr(p, n, text(a, 1)).map_or(V::Null, s),
+            // getAttribute: the first attribute with this qualified name.
+            Op::getAttr => {
+                let q = text(a, 1);
+                let html = p.namespace(n) == HTML_NS && p.is_html_document(p.owner_document(n));
+                let same = |have: &str, q: &str| if html { have.len() == q.len() && have.bytes().zip(q.bytes()).all(|(x, y)| x == y.to_ascii_lowercase()) } else { have == q };
+                for i in 0..p.attr_count(n) {
+                    let Some(x) = p.attr_at(n, i) else { break };
+                    let hit = if x.prefix.is_empty() {
+                        same(x.local, q)
+                    } else {
+                        q.len() == x.prefix.len() + 1 + x.local.len()
+                            && q.is_char_boundary(x.prefix.len())
+                            && q.as_bytes().get(x.prefix.len()) == Some(&b':')
+                            && same(x.prefix, &q[..x.prefix.len()])
+                            && same(x.local, &q[x.prefix.len() + 1..])
+                    };
+                    if hit {
+                        return Ok(s(x.value));
+                    }
+                }
+                V::Null
+            }
+            Op::inHtml => V::Bool(p.is_html_document(p.owner_document(n))),
+            // Without a parent and without children.
+            Op::leaf => V::Bool(p.parent(n).is_none() && p.first_child(n).is_none()),
             Op::attrNs => {
                 let (ns, local) = (text(a, 1), text(a, 2));
                 (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).find(|x| x.ns == ns && x.local == local).map_or(V::Null, |x| s(x.value))

@@ -21,6 +21,8 @@ const htmlElement = (s) => { const r = rootElement(s); if (r === null) return nu
 /** The namespace `createElement` uses. */
 const defaultNs = (s) => (hIsHtml(s.id) || s.contentType === 'application/xhtml+xml' ? HTML : null);
 
+/** Names already checked by createElement, with their lower case. */
+const tagNames = new Map();
 class Document extends Node {
   constructor() {
     const id = newDoc(false), s = { k: DOCUMENT };
@@ -46,10 +48,13 @@ class Document extends Node {
     need(arguments, 1);
     const s = D(this);
     let n = str(name);
-    if (!validElementName(n)) fail('InvalidCharacterError', `'${n}' is not a valid element name`);
-    if (hIsHtml(s.id)) n = lower(n);
+    const html = (s.html ??= hIsHtml(s.id)), known = html ? tagNames.get(n) : undefined;
+    if (known !== undefined) n = known; else {
+      if (!validElementName(n)) fail('InvalidCharacterError', `'${n}' is not a valid element name`);
+      if (html) { const l = lower(n); if (tagNames.size < 1000) tagNames.set(n, l); n = l; }
+    }
     const is = typeof options === 'object' && options !== null && options.is !== undefined ? str(options.is) : null;
-    return createElementIn(s.id, defaultNs(s), null, n, is, true).self;
+    return createElementIn(s.id, html ? HTML : defaultNs(s), null, n, is, true).self;
   }
   createElementNS(ns, name, options) {
     need(arguments, 2);

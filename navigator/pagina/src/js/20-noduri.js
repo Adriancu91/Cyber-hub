@@ -60,7 +60,7 @@ function N(o) {
 }
 const docId = (s) => hOwner(s.id);
 const docState = (s) => (s.k === ATTRIBUTE ? S(attrDoc(s)) : S(wrap(hOwner(s.id))));
-const isHtmlDoc = (s) => hIsHtml(hOwner(s.id));
+const isHtmlDoc = (s) => hInHtml(s.id);
 
 /** The root, without going through shadow roots. */
 function rootState(s) {
@@ -93,8 +93,8 @@ function validElementName(n) {
 const validAttrName = (n) => n.length > 0 && !/[\t\n\f\r \0/=>]/.test(n);
 const validPrefix = (n) => n.length > 0 && !/[\t\n\f\r \0/>]/.test(n);
 const validDoctypeName = (n) => !/[\t\n\f\r \0>]/.test(n);
-const lower = (n) => (/[A-Z]/.test(n) ? n.replace(/[A-Z]+/g, (c) => c.toLowerCase()) : n);
-const upper = (n) => (/[a-z]/.test(n) ? n.replace(/[a-z]+/g, (c) => c.toUpperCase()) : n);
+const lower = (n) => (n !== n.toLowerCase() ? n.replace(/[A-Z]+/g, (c) => c.toLowerCase()) : n);
+const upper = (n) => (n !== n.toUpperCase() ? n.replace(/[a-z]+/g, (c) => c.toUpperCase()) : n);
 
 /** "Validate and extract": [namespace, prefix, local name]. */
 function extract(ns, q, isElement) {
@@ -134,8 +134,8 @@ function trackLive(list, s) {
 /** `all` = the new node takes the place of every child (replaceChildren). */
 function checkInsert(parent, node, child, replacing, all) {
   if (parent.k !== DOCUMENT && parent.k !== FRAGMENT && parent.k !== ELEMENT) fail('HierarchyRequestError', 'This node cannot have children');
-  // Host-including inclusive ancestor.
-  for (let p = parent; ;) {
+  // Host-including inclusive ancestor: a node without children can only be the parent itself.
+  if (node.k === ATTRIBUTE || node === parent || hFirst(node.id) !== null || node.host || node.templateHost) for (let p = parent; ;) {
     if (hContains(node.id, p.id)) fail('HierarchyRequestError', 'The new child contains the parent');
     const r = rootState(p), host = r.host ?? r.templateHost;
     if (!host) break;
@@ -220,6 +220,11 @@ function insertNode(node, parent, before, quiet) {
 /** What happens after nodes got a new parent: custom elements, scripts. */
 function inserted(ids, parent) {
   childrenChanged(parent);
+  if (!X.customElementsUsed && !X.shadowsUsed && ids.length === 1 && hFirst(ids[0]) === null) {
+    // One node alone, the usual case: only a script or a frame has something to do.
+    const w = wrappers[ids[0]], l = w ? S(w).local : undefined;
+    if (l !== 'script' && l !== 'iframe' && l !== 'frame') return;
+  }
   if (!X.customElementsUsed && !ids.some((id) => hKind(id) === ELEMENT)) return;
   if (!connected(parent)) return;
   // Scripts and frames start in tree order, when every node is already in its place ("post-connection steps").

@@ -25,7 +25,8 @@ fn main() {
             eprintln!("first page: {:?}", t.elapsed());
         }
         let t = std::time::Instant::now();
-        let mut page = match Page::with_prelude(tree, Limits::default(), &mut cache) {
+        let limits = Limits { max_steps: 10_000_000_000, ..Limits::default() };
+        let mut page = match Page::with_prelude(tree, limits, &mut cache) {
             Ok(p) => p,
             Err(e) => return println!("prelude: {e:?}"),
         };

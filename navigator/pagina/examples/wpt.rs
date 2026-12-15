@@ -298,7 +298,12 @@ fn one(t: &str) {
     let mut xml = [".xhtml", ".xht", ".xml", ".svg"].iter().any(|e| t.ends_with(e));
     let page_text = if t.ends_with(".js") {
         xml = false;
-        let mut h = String::from("<!doctype html><meta charset=utf-8><title></title><script src=/resources/testharness.js></script><script src=/resources/testharnessreport.js></script><div id=log></div>");
+        let mut h = String::from("<!doctype html><meta charset=utf-8><title></title>");
+        if t.ends_with(".any.js") {
+            // The wrapper the WPT server writes around these files.
+            h.push_str("<script>self.GLOBAL = { isWindow: () => true, isWorker: () => false, isShadowRealm: () => false };</script>");
+        }
+        h.push_str("<script src=/resources/testharness.js></script><script src=/resources/testharnessreport.js></script><div id=log></div>");
         for m in text.lines().take_while(|l| l.starts_with("//") || l.is_empty()) {
             if let Some(s) = m.strip_prefix("// META: script=") {
                 h.push_str(&format!("<script src=\"{}\"></script>", s.trim()));

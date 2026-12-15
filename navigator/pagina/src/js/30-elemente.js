@@ -232,7 +232,7 @@ class Element extends Node {
   hasAttributes() { return hAttrs(E(this).id).length > 0; }
   get attributes() { const s = E(this); return (s.attrMap ??= makeList(NamedNodeMap.prototype, attrMapHandler, { el: s })); }
   getAttributeNames() { const l = hAttrs(E(this).id), out = []; for (let i = 0; i < l.length; i += 4) out.push(l[i + 1] === null ? l[i + 2] : `${l[i + 1]}:${l[i + 2]}`); return out; }
-  getAttribute(name) { need(arguments, 1); const a = findAttr(E(this), str(name)); return a ? a[3] : null; }
+  getAttribute(name) { need(arguments, 1); return hGetAttr(E(this).id, str(name)); }
   getAttributeNS(ns, local) { need(arguments, 2); return hAttrNs(E(this).id, nsArg(ns) ?? '', str(local)); }
   setAttribute(name, value) {
     need(arguments, 2);
@@ -261,7 +261,7 @@ class Element extends Node {
     if (force === undefined || force) { changeAttr(s, null, null, s.ns === HTML && isHtmlDoc(s) ? lower(n) : n, ''); return true; }
     return false;
   }
-  hasAttribute(name) { need(arguments, 1); return findAttr(E(this), str(name)) !== null; }
+  hasAttribute(name) { need(arguments, 1); return hGetAttr(E(this).id, str(name)) !== null; }
   hasAttributeNS(ns, local) { need(arguments, 2); return hAttrNs(E(this).id, nsArg(ns) ?? '', str(local)) !== null; }
   getAttributeNode(name) { need(arguments, 1); const s = E(this), a = findAttr(s, str(name)); return a && attrNode(s, a[0], a[1], a[2]); }
   getAttributeNodeNS(ns, local) {
