@@ -1,1 +1,1 @@
-ocupat · început 2026-12-16 00:36 · sarcina: P6-486 unirea std pasul 3 (wip/tuf-std, predarea laboratorului), apoi P6-487 a șasea predare Navigator · estimat gata: 03:20
+liber · terminat 2026-12-16 01:57 · următorul pas: Release-ul os-726 (testele verzi, publicarea la coadă) → GATA DE TEST; CI 727 pe 34d500d; 2.3 c după forma releului
