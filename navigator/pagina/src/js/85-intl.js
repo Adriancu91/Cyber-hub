@@ -322,8 +322,8 @@ class DateTimeFormat {
   constructor(locales = undefined, options = undefined) { return dateFormat(new.target ? this : oCreate(DateTimeFormat.prototype), locales, options, 'any', 'date'); }
   get format() { const s = S(this); return bound(s, (d) => join(dateParts(s, d))); }
   formatToParts(d) { return dateParts(S(this), d); }
-  formatRange(a, b) { need(arguments, 2); const s = S(this), x = join(dateParts(s, a)), y = join(dateParts(s, b)); return x === y ? x : `${x} – ${y}`; }
-  formatRangeToParts(a, b) { need(arguments, 2); const s = S(this), m = (l, source) => l.map((p) => ({ ...p, source })); return [...m(dateParts(s, a), 'startRange'), { type: 'literal', value: ' – ', source: 'shared' }, ...m(dateParts(s, b), 'endRange')]; }
+  formatRange(a, b) { if (arguments.length < 2) few(2, arguments.length); const s = S(this), x = join(dateParts(s, a)), y = join(dateParts(s, b)); return x === y ? x : `${x} – ${y}`; }
+  formatRangeToParts(a, b) { if (arguments.length < 2) few(2, arguments.length); const s = S(this), m = (l, source) => l.map((p) => ({ ...p, source })); return [...m(dateParts(s, a), 'startRange'), { type: 'literal', value: ' – ', source: 'shared' }, ...m(dateParts(s, b), 'endRange')]; }
   resolvedOptions() {
     const s = S(this), r = { locale: s.locale, calendar: 'gregory', numberingSystem: 'latn', timeZone: s.timeZone };
     if (s.hour || s.timeStyle) { r.hourCycle = s.hourCycle; r.hour12 = s.hourCycle === 'h12' || s.hourCycle === 'h11'; }
@@ -349,7 +349,7 @@ class RelativeTimeFormat {
   }
   format(value, unit) { return join(this.formatToParts(value, unit)); }
   formatToParts(value, unit) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = S(this), l = isEn(s.locale) ? 'en' : 'ro', n = Number(value), u = str(unit).replace(/s$/, '');
     if (!TIME_UNITS.en[u]) throw new RangeError(`Invalid unit argument for format() '${str(unit)}'`);
     if (!Number.isFinite(n)) throw new RangeError('Invalid number');
@@ -445,13 +445,13 @@ const REGIONS = { ro: { RO: 'România', MD: 'Republica Moldova', US: 'Statele Un
 const LANGUAGES = { ro: { ro: 'română', en: 'engleză', de: 'germană', fr: 'franceză', it: 'italiană', es: 'spaniolă', hu: 'maghiară', ru: 'rusă', uk: 'ucraineană' }, en: { ro: 'Romanian', en: 'English', de: 'German', fr: 'French', it: 'Italian', es: 'Spanish', hu: 'Hungarian', ru: 'Russian', uk: 'Ukrainian' } };
 class DisplayNames {
   constructor(locales, options) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const o = optionsArg(options), type = opt(o, 'type', ['language', 'region', 'script', 'currency', 'calendar', 'dateTimeField'], undefined);
     if (type === undefined) throw new TypeError('Required option "type" must not be undefined');
     brand(this, { locale: pickLocale(locales), type, fallback: opt(o, 'fallback', ['code', 'none'], 'code'), style: opt(o, 'style', ['long', 'short', 'narrow'], 'long') });
   }
   of(code) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this), l = isEn(s.locale) ? 'en' : 'ro', c = str(code);
     const name = s.type === 'region' ? REGIONS[l][upper(c)] : s.type === 'language' ? LANGUAGES[l][lower(c.split('-')[0])] : s.type === 'currency' ? CURRENCY_NAMES[l][upper(c)]?.[0] : undefined;
     return name ?? (s.fallback === 'code' ? c : undefined);

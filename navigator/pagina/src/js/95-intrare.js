@@ -3,7 +3,7 @@
 
 class Touch {
   constructor(init) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const d = dict(init);
     if (d.identifier === undefined || d.target === undefined) throw new TypeError('identifier and target are required');
     const t = CONVERT.target(d.target);
@@ -22,7 +22,7 @@ idl(Touch);
 class TouchList {
   constructor() { illegal(); }
   get length() { return S(this).items.length; }
-  item(i) { need(arguments, 1); return S(this).items[i >>> 0] ?? null; }
+  item(i) { if (arguments.length < 1) few(1, arguments.length); return S(this).items[i >>> 0] ?? null; }
 }
 idl(TouchList);
 oDefine(TouchList.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true });

@@ -21,14 +21,14 @@ const observerArg = (f) => { if (typeof f !== 'function') throw new TypeError('T
 const elementArg = (v) => { if (branded(v) && S(v).k === ELEMENT) return S(v); throw new TypeError('not an Element'); };
 
 class IntersectionObserverEntry {
-  constructor(init) { need(arguments, 1); brand(this, { ...dict(init) }); }
+  constructor(init) { if (arguments.length < 1) few(1, arguments.length); brand(this, { ...dict(init) }); }
   get time() { return S(this).time; } get rootBounds() { return S(this).rootBounds; } get boundingClientRect() { return S(this).boundingClientRect; }
   get intersectionRect() { return S(this).intersectionRect; } get isIntersecting() { return S(this).isIntersecting; } get intersectionRatio() { return S(this).intersectionRatio; } get target() { return S(this).target; }
 }
 idl(IntersectionObserverEntry);
 class IntersectionObserver {
   constructor(callback, options = undefined) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const f = observerArg(callback), d = dict(options), root = d.root ?? null;
     if (root !== null && !(branded(root) && (S(root).k === ELEMENT || S(root).k === DOCUMENT))) throw new TypeError('root is not an Element');
     const margin = str(d.rootMargin ?? '0px').trim().split(/\s+/).map((t) => { const m = /^(-?[\d.]+)(px|%)$/.exec(t === '0' ? '0px' : t); if (!m) fail('SyntaxError', 'rootMargin has to be in px or %'); return [+m[1], m[2]]; });
@@ -46,8 +46,8 @@ class IntersectionObserver {
   get rootMargin() { return S(this).margin.map(([n, u]) => `${n}${u}`).join(' '); }
   get scrollMargin() { S(this); return '0px 0px 0px 0px'; }
   get thresholds() { return S(this).thresholds; }
-  observe(target) { need(arguments, 1); const s = S(this), t = elementArg(target); if (!s.targets.has(t)) s.targets.set(t, { index: -1, inside: false }); watchLayout(s); }
-  unobserve(target) { need(arguments, 1); const s = S(this); s.targets.delete(elementArg(target)); if (s.targets.size === 0) layoutWatchers.delete(s); }
+  observe(target) { if (arguments.length < 1) few(1, arguments.length); const s = S(this), t = elementArg(target); if (!s.targets.has(t)) s.targets.set(t, { index: -1, inside: false }); watchLayout(s); }
+  unobserve(target) { if (arguments.length < 1) few(1, arguments.length); const s = S(this); s.targets.delete(elementArg(target)); if (s.targets.size === 0) layoutWatchers.delete(s); }
   disconnect() { const s = S(this); s.targets.clear(); s.queue = []; layoutWatchers.delete(s); }
   takeRecords() { const s = S(this), q = s.queue; s.queue = []; return q; }
 }
@@ -79,7 +79,7 @@ class ResizeObserverEntry {
 idl(ResizeObserverEntry);
 class ResizeObserver {
   constructor(callback) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = { callback: observerArg(callback), self: this, targets: new Map() };
     s.look = () => {
       const out = [];
@@ -95,8 +95,8 @@ class ResizeObserver {
     };
     brand(this, s);
   }
-  observe(target, options = undefined) { need(arguments, 1); dict(options); const s = S(this); s.targets.set(elementArg(target), null); watchLayout(s); }
-  unobserve(target) { need(arguments, 1); const s = S(this); s.targets.delete(elementArg(target)); if (s.targets.size === 0) layoutWatchers.delete(s); }
+  observe(target, options = undefined) { if (arguments.length < 1) few(1, arguments.length); dict(options); const s = S(this); s.targets.set(elementArg(target), null); watchLayout(s); }
+  unobserve(target) { if (arguments.length < 1) few(1, arguments.length); const s = S(this); s.targets.delete(elementArg(target)); if (s.targets.size === 0) layoutWatchers.delete(s); }
   disconnect() { const s = S(this); s.targets.clear(); layoutWatchers.delete(s); }
 }
 idl(ResizeObserver);
@@ -106,7 +106,7 @@ idl(ResizeObserver);
 class MessagePort extends EventTarget {
   constructor() { illegal(); }
   postMessage(message, options = undefined) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this), ports = (Array.isArray(options) ? options : dict(options).transfer ?? []).filter((p) => branded(p) && S(p).port);
     const data = structuredClone(message), to = s.other;
     if (!to) return;
@@ -142,10 +142,10 @@ class MessageChannel {
 }
 idl(MessageChannel);
 class BroadcastChannel extends EventTarget {
-  constructor(name) { need(arguments, 1); super(); const s = S(this); Object.assign(s, { name: str(name), self: this, open: true, window: win, origin: originOf(S(document)) }); X.channels.push(s); }
+  constructor(name) { if (arguments.length < 1) few(1, arguments.length); super(); const s = S(this); Object.assign(s, { name: str(name), self: this, open: true, window: win, origin: originOf(S(document)) }); X.channels.push(s); }
   get name() { return S(this).name; }
   postMessage(message) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this);
     if (!s.open) fail('InvalidStateError', 'The channel is closed');
     const data = structuredClone(message), origin = originText(S(document));
@@ -162,7 +162,7 @@ idl(BroadcastChannel);
 class SubtleCrypto {
   constructor() { illegal(); }
   async digest(algorithm, data) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     S(this);
     const name = upper(str(typeof algorithm === 'object' && algorithm !== null ? algorithm.name : algorithm)), bits = { 'SHA-256': 256, 'SHA-384': 384, 'SHA-512': 512 }[name], b = bytesOf(data);
     if (!bits) fail('NotSupportedError', `'${name}' is not available`);
@@ -178,7 +178,7 @@ class Crypto {
   constructor() { illegal(); }
   get subtle() { return S(this).subtle; }
   getRandomValues(view) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     S(this);
     const tag = ArrayBuffer.isView(view) ? view[Symbol.toStringTag] : '';
     if (!/^(Int|Uint|BigInt|BigUint)(8|16|32|64)(Clamped)?Array$/.test(tag)) fail('TypeMismatchError', 'A typed array of whole numbers is expected');
@@ -194,7 +194,7 @@ idl(Crypto);
 
 const CSS = {
   escape(v) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const t = str(v);
     let out = '';
     for (let i = 0; i < t.length; i++) {
@@ -208,7 +208,7 @@ const CSS = {
   },
   /** Only what the list of known properties says; the page engine knows more (to be asked through `Pagina`). */
   supports(a, b) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     if (b !== undefined) return KNOWN_CSS.has(lower(str(a))) || str(a).startsWith('--');
     const m = /^\s*\(?\s*([\w-]+)\s*:[^()]+\)?\s*$/.exec(str(a));
     return m !== null && (KNOWN_CSS.has(lower(m[1])) || m[1].startsWith('--'));
@@ -222,7 +222,7 @@ for (const k of ['px', 'em', 'rem', 'percent', 'vw', 'vh', 'deg', 's', 'ms', 'nu
 class DataTransferItemList {
   constructor() { illegal(); }
   get length() { return S(this).list.length; }
-  add(data, type = undefined) { const s = S(this); if (branded(data) && S(data).blob) s.list.push({ kind: 'file', type: S(data).type, data }); else { need(arguments, 2); const t = lower(str(type)); if (s.list.some((i) => i.kind === 'string' && i.type === t)) fail('NotSupportedError', 'The type is already there'); s.list.push({ kind: 'string', type: t, data: str(data) }); } return itemOf(s.list[s.list.length - 1]); }
+  add(data, type = undefined) { const s = S(this); if (branded(data) && S(data).blob) s.list.push({ kind: 'file', type: S(data).type, data }); else { if (arguments.length < 2) few(2, arguments.length); const t = lower(str(type)); if (s.list.some((i) => i.kind === 'string' && i.type === t)) fail('NotSupportedError', 'The type is already there'); s.list.push({ kind: 'string', type: t, data: str(data) }); } return itemOf(s.list[s.list.length - 1]); }
   remove(i) { S(this).list.splice(i >>> 0, 1); }
   clear() { S(this).list.length = 0; }
 }
@@ -237,8 +237,8 @@ class DataTransfer {
   get items() { return S(this).items; }
   get types() { const s = S(this); return Object.freeze([...s.list.filter((i) => i.kind === 'string').map((i) => i.type), ...(s.list.some((i) => i.kind === 'file') ? ['Files'] : [])]); }
   get files() { return makeList(FileList.prototype, fileListHandler, { items: S(this).list.filter((i) => i.kind === 'file').map((i) => i.data) }); }
-  getData(type) { need(arguments, 1); const t = dataType(type); return S(this).list.find((i) => i.kind === 'string' && i.type === t)?.data ?? ''; }
-  setData(type, data) { need(arguments, 2); const s = S(this), t = dataType(type), d = str(data); const i = s.list.findIndex((x) => x.kind === 'string' && x.type === t); if (i >= 0) s.list.splice(i, 1); s.list.push({ kind: 'string', type: t, data: d }); }
+  getData(type) { if (arguments.length < 1) few(1, arguments.length); const t = dataType(type); return S(this).list.find((i) => i.kind === 'string' && i.type === t)?.data ?? ''; }
+  setData(type, data) { if (arguments.length < 2) few(2, arguments.length); const s = S(this), t = dataType(type), d = str(data); const i = s.list.findIndex((x) => x.kind === 'string' && x.type === t); if (i >= 0) s.list.splice(i, 1); s.list.push({ kind: 'string', type: t, data: d }); }
   clearData(type = undefined) { const s = S(this), t = type === undefined ? null : dataType(type); for (let i = s.list.length - 1; i >= 0; i--) if (s.list[i].kind === 'string' && (t === null || s.list[i].type === t)) s.list.splice(i, 1); }
   setDragImage() { S(this); }
 }

@@ -99,10 +99,10 @@ idl(QuotaExceededError);
 class Storage {
   constructor() { illegal(); }
   get length() { return S(this).a.map.size; }
-  key(i) { need(arguments, 1); return [...S(this).a.map.keys()][i >>> 0] ?? null; }
-  getItem(k) { need(arguments, 1); return S(this).a.map.get(str(k)) ?? null; }
-  setItem(k, v) { need(arguments, 2); store(S(this), str(k), str(v)); }
-  removeItem(k) { need(arguments, 1); const s = S(this), n = str(k); if (s.a.map.has(n)) store(s, n, null); }
+  key(i) { if (arguments.length < 1) few(1, arguments.length); return [...S(this).a.map.keys()][i >>> 0] ?? null; }
+  getItem(k) { if (arguments.length < 1) few(1, arguments.length); return S(this).a.map.get(str(k)) ?? null; }
+  setItem(k, v) { if (arguments.length < 2) few(2, arguments.length); store(S(this), str(k), str(v)); }
+  removeItem(k) { if (arguments.length < 1) few(1, arguments.length); const s = S(this), n = str(k); if (s.a.map.has(n)) store(s, n, null); }
   clear() {
     const s = S(this), { a } = s;
     if (a.map.size === 0) return;
@@ -144,8 +144,8 @@ class Location {
   get search() { const x = urlParts()[4] ?? ''; return x === '?' ? '' : x; }
   get hash() { const x = urlParts()[5] ?? ''; return x === '#' ? '' : x; }
   set hash(v) { const t = str(v); navigate(t.startsWith('#') ? t : `#${t}`); }
-  assign(u) { need(arguments, 1); navigate(str(u)); }
-  replace(u) { need(arguments, 1); navigate(str(u), true); }
+  assign(u) { if (arguments.length < 1) few(1, arguments.length); navigate(str(u)); }
+  replace(u) { if (arguments.length < 1) few(1, arguments.length); navigate(str(u), true); }
   reload() { S(this); const f = S(win).frame; if (f) goFrame(f, S(document).url, false); else hNavigate(S(document).url.split('#')[0], 'GET', null, '', true, false, X.byUser, null); }
   toString() { return this.href; }
 }
@@ -201,8 +201,8 @@ class History {
   get state() { return S(this).state; }
   get scrollRestoration() { return S(this).restoration; }
   set scrollRestoration(v) { const t = str(v); if (t === 'auto' || t === 'manual') S(this).restoration = t; }
-  pushState(state, unused, url = null) { need(arguments, 2); changeEntry(S(this), state, url, false); }
-  replaceState(state, unused, url = null) { need(arguments, 2); changeEntry(S(this), state, url, true); }
+  pushState(state, unused, url = null) { if (arguments.length < 2) few(2, arguments.length); changeEntry(S(this), state, url, false); }
+  replaceState(state, unused, url = null) { if (arguments.length < 2) few(2, arguments.length); changeEntry(S(this), state, url, true); }
   back() { S(this); traverse(-1); }
   forward() { S(this); traverse(1); }
   go(d = 0) { S(this); const n = d | 0; if (n === 0) location.reload(); else traverse(n); }
@@ -349,25 +349,25 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   const computed = new Map();
   const bar = { visible: true };
   const functions = {
-    setTimeout(f, ms = 0, ...args) { need(arguments, 1); return pageTimer(addTimer(handlerArg(f), ms, false, args, X.nesting)); },
-    setInterval(f, ms = 0, ...args) { need(arguments, 1); return pageTimer(addTimer(handlerArg(f), ms, true, args, X.nesting)); },
+    setTimeout(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); return pageTimer(addTimer(handlerArg(f), ms, false, args, X.nesting)); },
+    setInterval(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); return pageTimer(addTimer(handlerArg(f), ms, true, args, X.nesting)); },
     clearTimeout(id = 0) { timers.delete(id | 0); },
     clearInterval(id = 0) { timers.delete(id | 0); },
-    requestAnimationFrame(f) { need(arguments, 1); if (typeof f !== 'function') throw new TypeError('not a function'); const id = pageTimer(addTimer(f, 16, false, [])); timers.get(id).frame = true; return id; },
+    requestAnimationFrame(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); const id = pageTimer(addTimer(f, 16, false, [])); timers.get(id).frame = true; return id; },
     cancelAnimationFrame(id) { timers.delete(id | 0); },
-    requestIdleCallback(f) { need(arguments, 1); return pageTimer(addTimer(() => f({ didTimeout: false, timeRemaining: () => 10 }), 1, false, [])); },
+    requestIdleCallback(f) { if (arguments.length < 1) few(1, arguments.length); return pageTimer(addTimer(() => f({ didTimeout: false, timeRemaining: () => 10 }), 1, false, [])); },
     cancelIdleCallback(id) { timers.delete(id | 0); },
-    queueMicrotask(f) { need(arguments, 1); if (typeof f !== 'function') throw new TypeError('not a function'); microtask(() => { try { f(); } catch (x) { reportException(x); } }); },
-    reportError(e) { need(arguments, 1); reportException(e); },
-    getComputedStyle(el) { need(arguments, 1); const s = E(el); if (!computed.has(s)) computed.set(s, styleObject({ computed: s })); return computed.get(s); },
+    queueMicrotask(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); microtask(() => { try { f(); } catch (x) { reportException(x); } }); },
+    reportError(e) { if (arguments.length < 1) few(1, arguments.length); reportException(e); },
+    getComputedStyle(el) { if (arguments.length < 1) few(1, arguments.length); const s = E(el); if (!computed.has(s)) computed.set(s, styleObject({ computed: s })); return computed.get(s); },
     getSelection() { return selection; },
-    matchMedia(q) { need(arguments, 1); return media(q); },
+    matchMedia(q) { if (arguments.length < 1) few(1, arguments.length); return media(q); },
     alert(t) { hLog(`[alert] ${t === undefined ? '' : str(t)}`); }, confirm() { return false; }, prompt() { return null; },
     scroll(x, y) { scrollPage(x, y, false); }, scrollTo(x, y) { scrollPage(x, y, false); }, scrollBy(x, y) { scrollPage(x, y, true); },
     focus() {}, blur() {}, close() {}, stop() {}, print() {},
     open(url = '', target = '_blank') { const u = str(url) === '' ? 'about:blank' : hResolve(usv(url), baseUrl(S(document))); if (u === null) fail('SyntaxError', `'${str(url)}' is not a valid address`); let w = null; goTo(win, str(target), u, (x) => { w = x; if (u !== 'about:blank') S(x).api.navigate(u); }); return w; },
     postMessage(message, target, transfer) {
-      need(arguments, 1);
+      if (arguments.length < 1) few(1, arguments.length);
       const from = X.running, data = structuredClone(message), origin = originText(S(S(from).api.document));
       const to = typeof target === 'object' && target !== null ? target.targetOrigin ?? '/' : target === undefined ? '/' : str(target);
       if (to !== '*' && to !== '/' && hResolve('/', to) === null) fail('SyntaxError', `'${to}' is not an origin`);
@@ -378,10 +378,10 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
       }, 0, false, []);
     },
     fetch,
-    structuredClone(v) { need(arguments, 1); return structuredClone(v); },
-    btoa(text) { need(arguments, 1); const t = str(text); for (let i = 0; i < t.length; i++) if (t.charCodeAt(i) > 255) fail('InvalidCharacterError', 'Only Latin-1 text'); return Uint8Array.from(t, (c) => c.charCodeAt(0)).toBase64(); },
+    structuredClone(v) { if (arguments.length < 1) few(1, arguments.length); return structuredClone(v); },
+    btoa(text) { if (arguments.length < 1) few(1, arguments.length); const t = str(text); for (let i = 0; i < t.length; i++) if (t.charCodeAt(i) > 255) fail('InvalidCharacterError', 'Only Latin-1 text'); return Uint8Array.from(t, (c) => c.charCodeAt(0)).toBase64(); },
     atob(text) {
-      need(arguments, 1);
+      if (arguments.length < 1) few(1, arguments.length);
       let t = str(text).replace(/[\t\n\f\r ]+/g, '');
       if (t.length % 4 === 0) t = t.replace(/==?$/, '');
       if (t.length % 4 === 1 || /[^A-Za-z0-9+/]/.test(t)) fail('InvalidCharacterError', 'Not base64');

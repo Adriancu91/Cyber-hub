@@ -8,20 +8,20 @@ const [HREF, ORIGIN, PROTOCOL, USERNAME, PASSWORD, HOST, HOSTNAME, PORT, PATHNAM
 const usv = (v) => { const s = `${v}`; return s.isWellFormed() ? s : s.toWellFormed(); };
 class URL {
   constructor(url, base = undefined) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const p = hUrlParse(usv(url), base === undefined ? null : usv(base));
     if (p === null) throw new TypeError(`'${str(url)}' is not a valid address`);
     brand(this, { parts: p, params: null });
   }
-  static parse(url, base = undefined) { need(arguments, 1); const p = hUrlParse(usv(url), base === undefined ? null : usv(base)); return p === null ? null : brand(oCreate(URL.prototype), { parts: p, params: null }); }
-  static canParse(url, base = undefined) { need(arguments, 1); return hUrlParse(usv(url), base === undefined ? null : usv(base)) !== null; }
+  static parse(url, base = undefined) { if (arguments.length < 1) few(1, arguments.length); const p = hUrlParse(usv(url), base === undefined ? null : usv(base)); return p === null ? null : brand(oCreate(URL.prototype), { parts: p, params: null }); }
+  static canParse(url, base = undefined) { if (arguments.length < 1) few(1, arguments.length); return hUrlParse(usv(url), base === undefined ? null : usv(base)) !== null; }
   static createObjectURL(blob) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = blobArg(blob), id = `blob:${originText(S(document))}/${uuid()}`;
     X.blobs.set(id, s);
     return id;
   }
-  static revokeObjectURL(url) { need(arguments, 1); X.blobs.delete(str(url)); }
+  static revokeObjectURL(url) { if (arguments.length < 1) few(1, arguments.length); X.blobs.delete(str(url)); }
   get href() { return S(this).parts[HREF]; }
   set href(v) { const s = S(this), p = hUrlParse(usv(v), null); if (p === null) throw new TypeError(`'${str(v)}' is not a valid address`); s.parts = p; refreshParams(s); }
   get origin() { return S(this).parts[ORIGIN]; }
@@ -84,7 +84,7 @@ function pairIterable(C, name, list) {
   const make = (o, kind) => brand(oCreate(proto), { over: S(o), kind, i: 0 });
   mixin([C], {
     entries() { return make(this, 0); }, keys() { return make(this, 1); }, values() { return make(this, 2); },
-    forEach(f, self = undefined) { need(arguments, 1); if (typeof f !== 'function') throw new TypeError('not a function'); const s = S(this); for (let i = 0; i < list(s).length; i++) { const [k, v] = list(s)[i]; rApply(f, self, [v, k, this]); } },
+    forEach(f, self = undefined) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); const s = S(this); for (let i = 0; i < list(s).length; i++) { const [k, v] = list(s)[i]; rApply(f, self, [v, k, this]); } },
   });
   oDefine(C.prototype, Symbol.iterator, { value: C.prototype.entries, writable: true, configurable: true });
 }
@@ -96,13 +96,13 @@ class URLSearchParams {
     brand(this, { list, url: null });
   }
   get size() { return S(this).list.length; }
-  append(k, v) { need(arguments, 2); const s = S(this); s.list.push([usv(k), usv(v)]); writeParams(s); }
-  delete(k, v = undefined) { need(arguments, 1); const s = S(this), n = usv(k), x = v === undefined ? undefined : usv(v); s.list = s.list.filter((p) => p[0] !== n || (x !== undefined && p[1] !== x)); writeParams(s); }
-  get(k) { need(arguments, 1); const n = usv(k); return S(this).list.find((p) => p[0] === n)?.[1] ?? null; }
-  getAll(k) { need(arguments, 1); const n = usv(k); return S(this).list.filter((p) => p[0] === n).map((p) => p[1]); }
-  has(k, v = undefined) { need(arguments, 1); const n = usv(k), x = v === undefined ? undefined : usv(v); return S(this).list.some((p) => p[0] === n && (x === undefined || p[1] === x)); }
+  append(k, v) { if (arguments.length < 2) few(2, arguments.length); const s = S(this); s.list.push([usv(k), usv(v)]); writeParams(s); }
+  delete(k, v = undefined) { if (arguments.length < 1) few(1, arguments.length); const s = S(this), n = usv(k), x = v === undefined ? undefined : usv(v); s.list = s.list.filter((p) => p[0] !== n || (x !== undefined && p[1] !== x)); writeParams(s); }
+  get(k) { if (arguments.length < 1) few(1, arguments.length); const n = usv(k); return S(this).list.find((p) => p[0] === n)?.[1] ?? null; }
+  getAll(k) { if (arguments.length < 1) few(1, arguments.length); const n = usv(k); return S(this).list.filter((p) => p[0] === n).map((p) => p[1]); }
+  has(k, v = undefined) { if (arguments.length < 1) few(1, arguments.length); const n = usv(k), x = v === undefined ? undefined : usv(v); return S(this).list.some((p) => p[0] === n && (x === undefined || p[1] === x)); }
   set(k, v) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = S(this), n = usv(k), x = usv(v), i = s.list.findIndex((p) => p[0] === n);
     if (i < 0) s.list.push([n, x]); else { s.list[i][1] = x; s.list = s.list.filter((p, j) => j <= i || p[0] !== n); }
     writeParams(s);
@@ -129,7 +129,7 @@ class TextEncoder {
   get encoding() { S(this); return 'utf-8'; }
   encode(t = '') { S(this); return utf8(usv(t)); }
   encodeInto(t, into) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     S(this);
     if (Object.prototype.toString.call(into) !== '[object Uint8Array]') throw new TypeError('not a Uint8Array');
     let read = 0, written = 0;
@@ -221,7 +221,7 @@ class Blob {
 idl(Blob);
 class File extends Blob {
   constructor(parts, name, options = undefined) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     super(parts, options);
     const d = dict(options), s = S(this);
     s.name = usv(name);
@@ -242,17 +242,17 @@ class FileReader extends EventTarget {
   get readyState() { return S(this).ready; }
   get result() { return S(this).result; }
   get error() { return S(this).error; }
-  readAsArrayBuffer(b) { need(arguments, 1); readFile(this, b, (s) => s.bytes.slice().buffer); }
+  readAsArrayBuffer(b) { if (arguments.length < 1) few(1, arguments.length); readFile(this, b, (s) => s.bytes.slice().buffer); }
   readAsText(b, label = undefined) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     readFile(this, b, (s) => {
       const n = (label !== undefined && hEncoding(lower(str(label)))) || hEncoding(/charset=([^;]+)/i.exec(s.type)?.[1] ?? '') || 'UTF-8';
       const x = s.bytes, bom = x[0] === 0xef && x[1] === 0xbb && x[2] === 0xbf ? 'UTF-8' : x[0] === 0xfe && x[1] === 0xff ? 'UTF-16BE' : x[0] === 0xff && x[1] === 0xfe ? 'UTF-16LE' : null;
       return new TextDecoder(bom ?? n).decode(x);
     });
   }
-  readAsDataURL(b) { need(arguments, 1); readFile(this, b, (s) => `data:${s.type || 'application/octet-stream'};base64,${s.bytes.toBase64()}`); }
-  readAsBinaryString(b) { need(arguments, 1); readFile(this, b, (s) => latin1(s.bytes)); }
+  readAsDataURL(b) { if (arguments.length < 1) few(1, arguments.length); readFile(this, b, (s) => `data:${s.type || 'application/octet-stream'};base64,${s.bytes.toBase64()}`); }
+  readAsBinaryString(b) { if (arguments.length < 1) few(1, arguments.length); readFile(this, b, (s) => latin1(s.bytes)); }
   abort() { const s = S(this); if (s.ready !== 1) { s.result = null; return; } s.turn++; s.ready = 2; s.result = null; fire(this, 'abort'); if (s.ready !== 1) fire(this, 'loadend'); }
 }
 idl(FileReader, { constants: { EMPTY: 0, LOADING: 1, DONE: 2 } });
@@ -298,13 +298,13 @@ class FormData {
     }
     brand(this, s);
   }
-  append(name, value, filename) { need(arguments, 2); if (arguments.length > 2) blobArg(value); S(this).list.push([usv(name), entryValue(value, filename)]); }
-  delete(name) { need(arguments, 1); const s = S(this), n = usv(name); s.list = s.list.filter((p) => p[0] !== n); }
-  get(name) { need(arguments, 1); const n = usv(name); return S(this).list.find((p) => p[0] === n)?.[1] ?? null; }
-  getAll(name) { need(arguments, 1); const n = usv(name); return S(this).list.filter((p) => p[0] === n).map((p) => p[1]); }
-  has(name) { need(arguments, 1); const n = usv(name); return S(this).list.some((p) => p[0] === n); }
+  append(name, value, filename) { if (arguments.length < 2) few(2, arguments.length); if (arguments.length > 2) blobArg(value); S(this).list.push([usv(name), entryValue(value, filename)]); }
+  delete(name) { if (arguments.length < 1) few(1, arguments.length); const s = S(this), n = usv(name); s.list = s.list.filter((p) => p[0] !== n); }
+  get(name) { if (arguments.length < 1) few(1, arguments.length); const n = usv(name); return S(this).list.find((p) => p[0] === n)?.[1] ?? null; }
+  getAll(name) { if (arguments.length < 1) few(1, arguments.length); const n = usv(name); return S(this).list.filter((p) => p[0] === n).map((p) => p[1]); }
+  has(name) { if (arguments.length < 1) few(1, arguments.length); const n = usv(name); return S(this).list.some((p) => p[0] === n); }
   set(name, value, filename) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     if (arguments.length > 2) blobArg(value);
     const s = S(this), n = usv(name), v = entryValue(value, filename), i = s.list.findIndex((p) => p[0] === n);
     if (i < 0) s.list.push([n, v]); else { s.list[i] = [n, v]; s.list = s.list.filter((p, j) => j <= i || p[0] !== n); }
@@ -374,7 +374,7 @@ function parseMultipart(bytes, mark) {
 const readerOf = (v) => { const s = S(v); if (!s.stream) throw new TypeError('Illegal invocation'); return s; };
 class ReadableStreamDefaultReader {
   constructor(stream) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const st = streamArg(stream);
     if (st.reader) throw new TypeError('The stream is locked');
     const s = { stream: st, closed: Promise.withResolvers() };
@@ -473,7 +473,7 @@ class ReadableStream {
     try { for (;;) { const { value, done } = await r.read(); if (done) { finished = true; return; } yield value; } } catch (x) { finished = true; throw x; } finally { if (!finished && !keep) await r.cancel(); r.releaseLock(); }
   }
   static from(list) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const it = (list[Symbol.asyncIterator] ?? list[Symbol.iterator]);
     if (typeof it !== 'function') throw new TypeError('not iterable');
     const i = rApply(it, list, []);
@@ -529,9 +529,9 @@ class Headers {
     const s = brandHeaders(this, 'none');
     if (init !== undefined) fillHeaders(s, init);
   }
-  append(k, v) { need(arguments, 2); appendHeader(S(this), byteString(k), trimValue(byteString(v))); }
+  append(k, v) { if (arguments.length < 2) few(2, arguments.length); appendHeader(S(this), byteString(k), trimValue(byteString(v))); }
   delete(k) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this), n = byteString(k);
     if (!TOKEN.test(n)) throw new TypeError('Bad header name');
     if (s.guard === 'immutable') throw new TypeError('The headers cannot be changed');
@@ -539,11 +539,11 @@ class Headers {
     if (s.guard === 'request-no-cors' && !['accept', 'accept-language', 'content-language', 'content-type', 'range'].includes(lower(n))) return;
     s.list = s.list.filter((h) => lower(h[0]) !== lower(n));
   }
-  get(k) { need(arguments, 1); const n = byteString(k); if (!TOKEN.test(n)) throw new TypeError('Bad header name'); return getHeader(S(this), n); }
+  get(k) { if (arguments.length < 1) few(1, arguments.length); const n = byteString(k); if (!TOKEN.test(n)) throw new TypeError('Bad header name'); return getHeader(S(this), n); }
   getSetCookie() { return S(this).list.filter((h) => lower(h[0]) === 'set-cookie').map((h) => h[1]); }
-  has(k) { need(arguments, 1); const n = byteString(k); if (!TOKEN.test(n)) throw new TypeError('Bad header name'); return getHeader(S(this), n) !== null; }
+  has(k) { if (arguments.length < 1) few(1, arguments.length); const n = byteString(k); if (!TOKEN.test(n)) throw new TypeError('Bad header name'); return getHeader(S(this), n) !== null; }
   set(k, v) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = S(this), n = byteString(k), x = trimValue(byteString(v));
     if (!headerAllowed(s, n, x)) return;
     setHeader(s, n, x);
@@ -664,7 +664,7 @@ const oneOf = (v, list, what) => { const t = str(v); if (!list.includes(t)) thro
 const POLICIES = ['', 'no-referrer', 'no-referrer-when-downgrade', 'same-origin', 'origin', 'strict-origin', 'origin-when-cross-origin', 'strict-origin-when-cross-origin', 'unsafe-url'];
 class Request {
   constructor(input, init = undefined) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const d = dict(init);
     let s, from = null;
     if (branded(input) && S(input).method !== undefined && S(input).headers) { from = S(input); s = { ...from, headers: null, body: from.body, bodyStream: undefined, used: false }; } else {
@@ -738,14 +738,14 @@ class Response {
   }
   static error() { return brand(oCreate(Response.prototype), { type: 'error', url: '', redirected: false, status: 0, statusText: '', headers: newHeaders('immutable'), body: null, used: false }); }
   static redirect(url, status = 302) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const u = hUrlParse(usv(url), baseUrl(S(document))), n = status & 0xffff;
     if (u === null) throw new TypeError('Bad address');
     if (![301, 302, 303, 307, 308].includes(n)) throw new RangeError('Not a redirect status');
     return brand(oCreate(Response.prototype), { type: 'default', url: '', redirected: false, status: n, statusText: '', headers: newHeaders('immutable', [['Location', u[HREF]]]), body: null, used: false });
   }
   static json(data, init = undefined) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const t = JSON.stringify(data);
     if (t === undefined) throw new TypeError('The value cannot be written as JSON');
     const s = { type: 'default', url: '', redirected: false, status: 200, statusText: '', headers: newHeaders('response'), body: null, used: false };
@@ -929,7 +929,7 @@ function referrerFor(r, p) {
 function fetch(input, init = undefined) {
   const p = Promise.withResolvers();
   let r;
-  try { need(arguments, 1); r = new Request(input, init); } catch (x) { p.reject(x); return p.promise; }
+  try { if (arguments.length < 1) few(1, arguments.length); r = new Request(input, init); } catch (x) { p.reject(x); return p.promise; }
   const s = S(r), signal = S(s.signal);
   if (signal.aborted) { s.body?.stream && !S(s.body.stream).reader && s.body.stream.cancel(signal.reason).catch(() => {}); p.reject(signal.reason); return p.promise; }
   let stop = () => {}, response = null;
@@ -977,7 +977,7 @@ class XMLHttpRequest extends XMLHttpRequestEventTarget {
   }
   get readyState() { return S(this).ready; }
   open(method, url, async = true, user = null, password = null) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = S(this);
     let m = byteString(method);
     if (!TOKEN.test(m)) fail('SyntaxError', `'${m}' is not a method`);
@@ -993,7 +993,7 @@ class XMLHttpRequest extends XMLHttpRequestEventTarget {
     if (s.ready !== 1) { s.ready = 1; fireReady(this); }
   }
   setRequestHeader(k, v) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = S(this), n = byteString(k), x = trimValue(byteString(v));
     if (s.ready !== 1 || s.sending) fail('InvalidStateError', 'The request is not open');
     if (!TOKEN.test(n) || /[\0\r\n]/.test(x)) fail('SyntaxError', 'Bad header');
@@ -1061,9 +1061,9 @@ class XMLHttpRequest extends XMLHttpRequestEventTarget {
   get responseURL() { const a = S(this).answer; return a ? a.url.replace(/#.*$/s, '') : ''; }
   get status() { const a = S(this).answer; return a ? a.status : 0; }
   get statusText() { const a = S(this).answer; return a ? a.text : ''; }
-  getResponseHeader(k) { need(arguments, 1); const a = S(this).answer, n = lower(byteString(k)); return a ? headerOf(a.headers, n) : null; }
+  getResponseHeader(k) { if (arguments.length < 1) few(1, arguments.length); const a = S(this).answer, n = lower(byteString(k)); return a ? headerOf(a.headers, n) : null; }
   getAllResponseHeaders() { const a = S(this).answer; if (!a) return ''; const names = [...new Set(a.headers.map((h) => lower(h[0])))].sort((x, y) => (upper(x) < upper(y) ? -1 : 1)); return names.map((n) => `${n}: ${headerOf(a.headers, n)}\r\n`).join(''); }
-  overrideMimeType(t) { need(arguments, 1); const s = S(this); if (s.ready > 2) fail('InvalidStateError', 'The answer is already here'); s.mime = parseMime(str(t)) ?? { essence: 'application/octet-stream', params: new Map() }; }
+  overrideMimeType(t) { if (arguments.length < 1) few(1, arguments.length); const s = S(this); if (s.ready > 2) fail('InvalidStateError', 'The answer is already here'); s.mime = parseMime(str(t)) ?? { essence: 'application/octet-stream', params: new Map() }; }
   get responseType() { return S(this).kind; }
   set responseType(v) {
     const s = S(this), t = str(v);

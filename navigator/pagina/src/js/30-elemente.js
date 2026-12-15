@@ -95,13 +95,13 @@ function parsedAttributes(el) {
 class NamedNodeMap {
   constructor() { illegal(); }
   get length() { return hAttrs(S(this).el.id).length / 4; }
-  item(i) { need(arguments, 1); return elementAttrs(S(this).el)[i >>> 0]?.self ?? null; }
-  getNamedItem(name) { need(arguments, 1); const el = S(this).el, a = findAttr(el, str(name)); return a && attrNode(el, a[0], a[1], a[2]); }
-  getNamedItemNS(ns, local) { need(arguments, 2); return S(this).el.self.getAttributeNodeNS(ns, local); }
-  setNamedItem(attr) { need(arguments, 1); return setAttrNode(S(this).el, attr); }
-  setNamedItemNS(attr) { need(arguments, 1); return setAttrNode(S(this).el, attr); }
+  item(i) { if (arguments.length < 1) few(1, arguments.length); return elementAttrs(S(this).el)[i >>> 0]?.self ?? null; }
+  getNamedItem(name) { if (arguments.length < 1) few(1, arguments.length); const el = S(this).el, a = findAttr(el, str(name)); return a && attrNode(el, a[0], a[1], a[2]); }
+  getNamedItemNS(ns, local) { if (arguments.length < 2) few(2, arguments.length); return S(this).el.self.getAttributeNodeNS(ns, local); }
+  setNamedItem(attr) { if (arguments.length < 1) few(1, arguments.length); return setAttrNode(S(this).el, attr); }
+  setNamedItemNS(attr) { if (arguments.length < 1) few(1, arguments.length); return setAttrNode(S(this).el, attr); }
   removeNamedItem(name) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const el = S(this).el, a = findAttr(el, str(name));
     if (!a) fail('NotFoundError', 'No such attribute');
     const node = attrNode(el, a[0], a[1], a[2]);
@@ -109,7 +109,7 @@ class NamedNodeMap {
     return node;
   }
   removeNamedItemNS(ns, local) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const el = S(this).el, n = nsArg(ns), l = str(local);
     if (hAttrNs(el.id, n ?? '', l) === null) fail('NotFoundError', 'No such attribute');
     const node = el.self.getAttributeNodeNS(n, l);
@@ -167,12 +167,12 @@ function updateTokens(s, list) {
 class DOMTokenList {
   constructor() { illegal(); }
   get length() { return tokenSet(S(this)).length; }
-  item(i) { need(arguments, 1); return tokenSet(S(this))[i >>> 0] ?? null; }
-  contains(token) { need(arguments, 1); return tokenSet(S(this)).includes(str(token)); }
+  item(i) { if (arguments.length < 1) few(1, arguments.length); return tokenSet(S(this))[i >>> 0] ?? null; }
+  contains(token) { if (arguments.length < 1) few(1, arguments.length); return tokenSet(S(this)).includes(str(token)); }
   add(...list) { const s = S(this); list = list.map(str); list.forEach(checkToken); const t = tokenSet(s).slice(); for (const x of list) if (!t.includes(x)) t.push(x); updateTokens(s, t); }
   remove(...list) { const s = S(this); list = list.map(str); list.forEach(checkToken); updateTokens(s, tokenSet(s).filter((x) => !list.includes(x))); }
   toggle(token, force = undefined) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this), x = str(token);
     checkToken(x);
     const t = tokenSet(s);
@@ -184,7 +184,7 @@ class DOMTokenList {
     return false;
   }
   replace(token, newToken) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = S(this), a = str(token), b = str(newToken);
     if (a === '' || b === '') fail('SyntaxError', 'Empty token');
     checkToken(a); checkToken(b);
@@ -196,7 +196,7 @@ class DOMTokenList {
     return true;
   }
   supports(token) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this);
     if (!s.supported) throw new TypeError('This list has no supported tokens');
     return s.supported.includes(lower(str(token)));
@@ -232,10 +232,10 @@ class Element extends Node {
   hasAttributes() { return hAttrs(E(this).id).length > 0; }
   get attributes() { const s = E(this); return (s.attrMap ??= makeList(NamedNodeMap.prototype, attrMapHandler, { el: s })); }
   getAttributeNames() { const l = hAttrs(E(this).id), out = []; for (let i = 0; i < l.length; i += 4) out.push(l[i + 1] === null ? l[i + 2] : `${l[i + 1]}:${l[i + 2]}`); return out; }
-  getAttribute(name) { need(arguments, 1); return hGetAttr(E(this).id, str(name)); }
-  getAttributeNS(ns, local) { need(arguments, 2); return hAttrNs(E(this).id, nsArg(ns) ?? '', str(local)); }
+  getAttribute(name) { if (arguments.length < 1) few(1, arguments.length); return hGetAttr(E(this).id, str(name)); }
+  getAttributeNS(ns, local) { if (arguments.length < 2) few(2, arguments.length); return hAttrNs(E(this).id, nsArg(ns) ?? '', str(local)); }
   setAttribute(name, value) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = E(this);
     let n = str(name);
     const v = str(value);
@@ -246,14 +246,14 @@ class Element extends Node {
     changeAttr(s, null, null, n, v);
   }
   setAttributeNS(ns, name, value) {
-    need(arguments, 3);
+    if (arguments.length < 3) few(3, arguments.length);
     const s = E(this), [n, prefix, local] = extract(nsArg(ns), str(name), false);
     changeAttr(s, n, prefix, local, str(value));
   }
-  removeAttribute(name) { need(arguments, 1); const s = E(this), a = findAttr(s, str(name)); if (a) dropAttr(s, a[0], a[2]); }
-  removeAttributeNS(ns, local) { need(arguments, 2); dropAttr(E(this), nsArg(ns), str(local)); }
+  removeAttribute(name) { if (arguments.length < 1) few(1, arguments.length); const s = E(this), a = findAttr(s, str(name)); if (a) dropAttr(s, a[0], a[2]); }
+  removeAttributeNS(ns, local) { if (arguments.length < 2) few(2, arguments.length); dropAttr(E(this), nsArg(ns), str(local)); }
   toggleAttribute(name, force = undefined) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = E(this), n = str(name);
     if (!validAttrName(n)) fail('InvalidCharacterError', `'${n}' is not a valid attribute name`);
     const a = findAttr(s, n);
@@ -261,26 +261,26 @@ class Element extends Node {
     if (force === undefined || force) { changeAttr(s, null, null, s.ns === HTML && isHtmlDoc(s) ? lower(n) : n, ''); return true; }
     return false;
   }
-  hasAttribute(name) { need(arguments, 1); return hGetAttr(E(this).id, str(name)) !== null; }
-  hasAttributeNS(ns, local) { need(arguments, 2); return hAttrNs(E(this).id, nsArg(ns) ?? '', str(local)) !== null; }
-  getAttributeNode(name) { need(arguments, 1); const s = E(this), a = findAttr(s, str(name)); return a && attrNode(s, a[0], a[1], a[2]); }
+  hasAttribute(name) { if (arguments.length < 1) few(1, arguments.length); return hGetAttr(E(this).id, str(name)) !== null; }
+  hasAttributeNS(ns, local) { if (arguments.length < 2) few(2, arguments.length); return hAttrNs(E(this).id, nsArg(ns) ?? '', str(local)) !== null; }
+  getAttributeNode(name) { if (arguments.length < 1) few(1, arguments.length); const s = E(this), a = findAttr(s, str(name)); return a && attrNode(s, a[0], a[1], a[2]); }
   getAttributeNodeNS(ns, local) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = E(this), n = nsArg(ns), k = str(local), l = hAttrs(s.id);
     for (let i = 0; i < l.length; i += 4) if (l[i] === n && l[i + 2] === k) return attrNode(s, n, l[i + 1], k);
     return null;
   }
-  setAttributeNode(attr) { need(arguments, 1); return setAttrNode(E(this), attr); }
-  setAttributeNodeNS(attr) { need(arguments, 1); return setAttrNode(E(this), attr); }
+  setAttributeNode(attr) { if (arguments.length < 1) few(1, arguments.length); return setAttrNode(E(this), attr); }
+  setAttributeNodeNS(attr) { if (arguments.length < 1) few(1, arguments.length); return setAttrNode(E(this), attr); }
   removeAttributeNode(attr) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = E(this), a = A(attr);
     if (a.el !== s) fail('NotFoundError', 'The attribute is not on this element');
     dropAttr(s, a.ns, a.local);
     return attr;
   }
   attachShadow(init) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = E(this), d = dict(init), mode = str(d.mode);
     if (mode !== 'open' && mode !== 'closed') throw new TypeError('mode must be "open" or "closed"');
     return attachShadow(s, { mode, delegatesFocus: !!d.delegatesFocus, slotAssignment: d.slotAssignment === undefined ? 'named' : str(d.slotAssignment), clonable: !!d.clonable, serializable: !!d.serializable });
@@ -288,7 +288,7 @@ class Element extends Node {
   get shadowRoot() { const r = E(this).shadow; return r && S(r).mode === 'open' ? r : null; }
   get assignedSlot() { const slot = assignedSlot(E(this)); return slot && rootState(S(slot)).mode === 'open' ? slot : null; }
   closest(selectors) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = E(this), t = str(selectors);
     for (let id = s.id; id !== null && hKind(id) === ELEMENT; id = hParent(id)) {
       const m = hMatches(id, t, s.id);
@@ -297,20 +297,20 @@ class Element extends Node {
     }
     return null;
   }
-  matches(selectors) { need(arguments, 1); const m = hMatches(E(this).id, str(selectors)); if (m === null) badSelector(selectors); return m; }
-  webkitMatchesSelector(selectors) { need(arguments, 1); const m = hMatches(E(this).id, str(selectors)); if (m === null) badSelector(selectors); return m; }
-  getElementsByTagName(name) { need(arguments, 1); return byTagName(E(this), str(name)); }
-  getElementsByTagNameNS(ns, local) { need(arguments, 2); return byTagNameNS(E(this), nsArg(ns), str(local)); }
-  getElementsByClassName(names) { need(arguments, 1); return byClassName(E(this), str(names)); }
+  matches(selectors) { if (arguments.length < 1) few(1, arguments.length); const m = hMatches(E(this).id, str(selectors)); if (m === null) badSelector(selectors); return m; }
+  webkitMatchesSelector(selectors) { if (arguments.length < 1) few(1, arguments.length); const m = hMatches(E(this).id, str(selectors)); if (m === null) badSelector(selectors); return m; }
+  getElementsByTagName(name) { if (arguments.length < 1) few(1, arguments.length); return byTagName(E(this), str(name)); }
+  getElementsByTagNameNS(ns, local) { if (arguments.length < 2) few(2, arguments.length); return byTagNameNS(E(this), nsArg(ns), str(local)); }
+  getElementsByClassName(names) { if (arguments.length < 1) few(1, arguments.length); return byClassName(E(this), str(names)); }
   insertAdjacentElement(where, element) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = E(this), w = str(where);
     if (!branded(element) || S(element).k !== ELEMENT) throw new TypeError('The argument is not an Element');
     return insertAdjacent(s, w, S(element));
   }
-  insertAdjacentText(where, data) { need(arguments, 2); const s = E(this), w = str(where); insertAdjacent(s, w, newText(hOwner(s.id), str(data))); }
+  insertAdjacentText(where, data) { if (arguments.length < 2) few(2, arguments.length); const s = E(this), w = str(where); insertAdjacent(s, w, newText(hOwner(s.id), str(data))); }
   insertAdjacentHTML(where, text) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = E(this), w = lower(str(where)), t = str(text);
     let context;
     if (w === 'beforebegin' || w === 'afterend') {
@@ -528,11 +528,11 @@ class CSSStyleDeclaration {
   get cssText() { const s = S(this); return s.computed ? '' : styleText(s); }
   set cssText(v) { const s = S(this); if (s.computed) fail('NoModificationAllowedError'); s.map = null; const t = str(v); if (s.el) { s.el.styleWriting = true; hSetAttr(s.el.id, '', '', 'style', t); s.el.styleWriting = false; } else s.text = t; writeStyle(s); }
   get length() { const s = S(this); return s.computed ? 0 : styleMap(s).size; }
-  item(i) { need(arguments, 1); const s = S(this); return s.computed ? '' : [...styleMap(s).keys()][i >>> 0] ?? ''; }
-  getPropertyValue(name) { need(arguments, 1); return styleValue(S(this), cssLower(str(name))); }
-  getPropertyPriority(name) { need(arguments, 1); const s = S(this); return !s.computed && styleMap(s).get(cssLower(str(name)))?.[1] ? 'important' : ''; }
+  item(i) { if (arguments.length < 1) few(1, arguments.length); const s = S(this); return s.computed ? '' : [...styleMap(s).keys()][i >>> 0] ?? ''; }
+  getPropertyValue(name) { if (arguments.length < 1) few(1, arguments.length); return styleValue(S(this), cssLower(str(name))); }
+  getPropertyPriority(name) { if (arguments.length < 1) few(1, arguments.length); const s = S(this); return !s.computed && styleMap(s).get(cssLower(str(name)))?.[1] ? 'important' : ''; }
   setProperty(name, value, priority = '') {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = S(this), k = cssLower(str(name)), v = strNullEmpty(value).trim(), p = lower(strNullEmpty(priority));
     if (s.computed) fail('NoModificationAllowedError');
     if (v === '') { if (styleMap(s).delete(k)) writeStyle(s); return; }
@@ -541,7 +541,7 @@ class CSSStyleDeclaration {
     styleMap(s).set(k, [v, p === 'important']);
     writeStyle(s);
   }
-  removeProperty(name) { need(arguments, 1); const s = S(this), k = cssLower(str(name)), old = styleValue(s, k); if (s.computed) fail('NoModificationAllowedError'); if (styleMap(s).delete(k)) writeStyle(s); return old; }
+  removeProperty(name) { if (arguments.length < 1) few(1, arguments.length); const s = S(this), k = cssLower(str(name)), old = styleValue(s, k); if (s.computed) fail('NoModificationAllowedError'); if (styleMap(s).delete(k)) writeStyle(s); return old; }
   get parentRule() { S(this); return null; }
 }
 const cssLower = (n) => (n.startsWith('--') ? n : lower(n));
@@ -839,7 +839,7 @@ member(G.HTMLTableElement, {
     if (n === 0) { const b = this.tBodies[this.tBodies.length - 1] ?? insertPart(this, 'tbody'); b.appendChild(row); } else if (i === -1 || i === n) rows[n - 1].parentNode.appendChild(row); else rows[i].parentNode.insertBefore(row, rows[i]);
     return row;
   },
-  deleteRow(index) { need(arguments, 1); deleteFrom(this.rows, index); },
+  deleteRow(index) { if (arguments.length < 1) few(1, arguments.length); deleteFrom(this.rows, index); },
 });
 const htmlElementLike = (el, name) => wrap(hCreate(hOwner(S(el).id), ELEMENT, HTML, '', name));
 const htmlChildren = (s, name) => hChildren(s.id).filter((c) => { if (hKind(c) !== ELEMENT) return false; const n = hName(c); return n[0] === HTML && n[2] === name; });
@@ -867,14 +867,14 @@ function deleteFrom(list, index) {
 member(G.HTMLTableSectionElement, {
   get rows() { const s = E(this); return cached(s, 'rows', () => collection(() => htmlChildren(s, 'tr'))); },
   insertRow(index = -1) { const r = this.rows, i = index | 0; if (i < -1 || i > r.length) fail('IndexSizeError'); const row = htmlElementLike(this, 'tr'); this.insertBefore(row, i === -1 ? null : r[i] ?? null); return row; },
-  deleteRow(index) { need(arguments, 1); deleteFrom(this.rows, index); },
+  deleteRow(index) { if (arguments.length < 1) few(1, arguments.length); deleteFrom(this.rows, index); },
 });
 member(G.HTMLTableRowElement, {
   get cells() { const s = E(this); return cached(s, 'cells', () => collection(() => hChildren(s.id).filter((c) => hKind(c) === ELEMENT && hName(c)[0] === HTML && ['td', 'th'].includes(hName(c)[2])))); },
   get rowIndex() { let t = E(this) && this.parentElement; if (t && t.localName !== 'table') t = t.parentElement; return t && t.localName === 'table' ? [...t.rows].indexOf(this) : -1; },
   get sectionRowIndex() { const p = this.parentElement; return p && p.rows ? [...p.rows].indexOf(this) : -1; },
   insertCell(index = -1) { const r = this.cells, i = index | 0; if (i < -1 || i > r.length) fail('IndexSizeError'); const c = htmlElementLike(this, 'td'); this.insertBefore(c, i === -1 ? null : r[i] ?? null); return c; },
-  deleteCell(index) { need(arguments, 1); deleteFrom(this.cells, index); },
+  deleteCell(index) { if (arguments.length < 1) few(1, arguments.length); deleteFrom(this.cells, index); },
 });
 member(G.HTMLTableCellElement, {
   get cellIndex() { const p = E(this) && this.parentElement; return p && p.cells ? [...p.cells].indexOf(this) : -1; },
@@ -953,7 +953,7 @@ const selectionMembers = {
   get selectionStart() { return (E(this).selection ?? [0, 0])[0]; }, set selectionStart(v) { const s = E(this); s.selection = [v >>> 0, Math.max(v >>> 0, (s.selection ?? [0, 0])[1])]; },
   get selectionEnd() { return (E(this).selection ?? [0, 0])[1]; }, set selectionEnd(v) { const s = E(this); s.selection = [Math.min((s.selection ?? [0, 0])[0], v >>> 0), v >>> 0]; },
   get selectionDirection() { return E(this).selection?.[2] ?? 'none'; }, set selectionDirection(v) { const s = E(this); s.selection = [...(s.selection ?? [0, 0]).slice(0, 2), str(v)]; },
-  setSelectionRange(a, b, dir = 'none') { need(arguments, 2); const n = this.value.length, e = Math.min(b >>> 0, n); E(this).selection = [Math.min(a >>> 0, e), e, str(dir)]; },
+  setSelectionRange(a, b, dir = 'none') { if (arguments.length < 2) few(2, arguments.length); const n = this.value.length, e = Math.min(b >>> 0, n); E(this).selection = [Math.min(a >>> 0, e), e, str(dir)]; },
   select() { E(this).selection = [0, this.value.length, 'none']; },
   setRangeText(t) { const s = E(this), [a, b] = s.selection ?? [0, 0], v = this.value, x = str(t); this.value = v.slice(0, a) + x + v.slice(b); s.selection = [a, a + x.length]; },
 };
@@ -1251,7 +1251,7 @@ const validCustomName = (n) => /^[a-z][^\t\n\f\r \0/>A-Z]*-[^\t\n\f\r \0/>A-Z]*$
 class CustomElementRegistry {
   constructor() { illegal(); }
   define(name, constructor, options) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     S(this);
     if (typeof constructor !== 'function') throw new TypeError('Not a constructor');
     try { rConstruct(Object, [], constructor); } catch { throw new TypeError('Not a constructor'); }
@@ -1283,17 +1283,17 @@ class CustomElementRegistry {
     const w = customWaiting.get(n);
     if (w) { customWaiting.delete(n); w.resolve(constructor); }
   }
-  get(name) { need(arguments, 1); S(this); return customNames.get(str(name))?.C; }
-  getName(C) { need(arguments, 1); S(this); return customClasses.get(C)?.name ?? null; }
+  get(name) { if (arguments.length < 1) few(1, arguments.length); S(this); return customNames.get(str(name))?.C; }
+  getName(C) { if (arguments.length < 1) few(1, arguments.length); S(this); return customClasses.get(C)?.name ?? null; }
   whenDefined(name) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const n = str(name);
     if (!validCustomName(n)) return Promise.reject(new DOMException('Bad name', 'SyntaxError'));
     if (customNames.has(n)) return Promise.resolve(customNames.get(n).C);
     if (!customWaiting.has(n)) customWaiting.set(n, Promise.withResolvers());
     return customWaiting.get(n).promise;
   }
-  upgrade(root) { need(arguments, 1); for (const id of inclusiveDescendants(nodeArg(root).id)) upgradeIfDefined(id); }
+  upgrade(root) { if (arguments.length < 1) few(1, arguments.length); for (const id of inclusiveDescendants(nodeArg(root).id)) upgradeIfDefined(id); }
 }
 idl(CustomElementRegistry);
 const definitionFor = (doc, ns, local, is) => {

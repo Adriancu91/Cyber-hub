@@ -5,7 +5,7 @@ let trustedEvent = false;
 
 class Event {
   constructor(type, init = undefined) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const t = str(type), d = dict(init);
     const s = {
       type: t, target: null, related: null, current: null, phase: NONE, bubbles: !!d.bubbles, cancelable: !!d.cancelable, composed: !!d.composed,
@@ -57,7 +57,7 @@ class Event {
   get defaultPrevented() { return S(this).canceled; }
   get composed() { return S(this).composed; }
   get timeStamp() { return S(this).time; }
-  initEvent(type, bubbles = false, cancelable = false) { need(arguments, 1); initEvent(S(this), type, bubbles, cancelable); }
+  initEvent(type, bubbles = false, cancelable = false) { if (arguments.length < 1) few(1, arguments.length); initEvent(S(this), type, bubbles, cancelable); }
 }
 const isTrustedGetter = oGetDesc({ get isTrusted() { return S(this).trusted; } }, 'isTrusted').get;
 idl(Event, { constants: { NONE, CAPTURING_PHASE, AT_TARGET, BUBBLING_PHASE } });
@@ -87,7 +87,7 @@ const CONVERT = {
 function eventClass(name, Parent, members, extra = {}, options = {}) {
   const C = { [name]: class extends Parent {
     constructor(type, init = undefined) {
-      need(arguments, 1);
+      if (arguments.length < 1) few(1, arguments.length);
       super(type, init);
       const s = S(this), d = dict(init);
       for (const [key, conv, def] of members) {
@@ -105,7 +105,7 @@ function eventClass(name, Parent, members, extra = {}, options = {}) {
 
 const CustomEvent = eventClass('CustomEvent', Event, [['detail', 'any', null]], {
   initCustomEvent(type, bubbles = false, cancelable = false, detail = null) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this);
     if (initEvent(s, type, bubbles, cancelable)) s.detail = detail;
   },
@@ -113,7 +113,7 @@ const CustomEvent = eventClass('CustomEvent', Event, [['detail', 'any', null]], 
 const ErrorEvent = eventClass('ErrorEvent', Event, [['message', 'str', ''], ['filename', 'str', ''], ['lineno', 'ulong', 0], ['colno', 'ulong', 0], ['error', 'any', undefined]]);
 const UIEvent = eventClass('UIEvent', Event, [['view', 'window', null], ['detail', 'long', 0], ['which', 'ulong', 0]], {
   initUIEvent(type, bubbles = false, cancelable = false, view = null, detail = 0) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this), v = CONVERT.window(view);
     if (initEvent(s, type, bubbles, cancelable)) { s.view = v; s.detail = detail | 0; }
   },
@@ -123,7 +123,7 @@ const EXTRA_MODIFIERS = [['AltGraph', 'modifierAltGraph'], ['CapsLock', 'modifie
   ['NumLock', 'modifierNumLock'], ['ScrollLock', 'modifierScrollLock'], ['Super', 'modifierSuper'], ['Symbol', 'modifierSymbol'], ['SymbolLock', 'modifierSymbolLock']];
 const modifierState = {
   getModifierState(key) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const k = str(key), s = S(this);
     const own = { Control: 'ctrlKey', Shift: 'shiftKey', Alt: 'altKey', Meta: 'metaKey' }[k];
     return own ? s[own] : !!(s.mods && s.mods[k]);
@@ -139,7 +139,7 @@ const MouseEvent = eventClass('MouseEvent', UIEvent, [
   get offsetX() { return S(this).clientX; }, get offsetY() { return S(this).clientY; },
   initMouseEvent(type, bubbles = false, cancelable = false, view = null, detail = 0, screenX = 0, screenY = 0, clientX = 0, clientY = 0, ctrlKey = false,
     altKey = false, shiftKey = false, metaKey = false, button = 0, relatedTarget = null) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this);
     const more = { view: CONVERT.window(view), detail: detail | 0, screenX: screenX | 0, screenY: screenY | 0, clientX: clientX | 0, clientY: clientY | 0,
       ctrlKey: !!ctrlKey, altKey: !!altKey, shiftKey: !!shiftKey, metaKey: !!metaKey, button: button | 0, relatedTarget: CONVERT.target(relatedTarget) };
@@ -162,7 +162,7 @@ const KeyboardEvent = eventClass('KeyboardEvent', UIEvent, [
 ], {
   ...modifierState,
   initKeyboardEvent(type, bubbles = false, cancelable = false, view = null, key = '', location = 0, ctrlKey = false, altKey = false, shiftKey = false, metaKey = false) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this);
     const more = { view: CONVERT.window(view), key: str(key), location: location >>> 0, ctrlKey: !!ctrlKey, altKey: !!altKey, shiftKey: !!shiftKey, metaKey: !!metaKey };
     if (initEvent(s, type, bubbles, cancelable)) Object.assign(s, more);
@@ -172,21 +172,21 @@ const InputEvent = eventClass('InputEvent', UIEvent, [['data', 'strOrNull', null
   { getTargetRanges() { S(this); return []; } });
 const CompositionEvent = eventClass('CompositionEvent', UIEvent, [['data', 'str', '']], {
   initCompositionEvent(type, bubbles = false, cancelable = false, view = null, data = '') {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this), v = CONVERT.window(view), d = str(data);
     if (initEvent(s, type, bubbles, cancelable)) { s.view = v; s.data = d; }
   },
 });
 const TextEvent = eventClass('TextEvent', UIEvent, [['data', 'str', '']], {
   initTextEvent(type, bubbles = false, cancelable = false, view = null, data = 'undefined') {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this), v = CONVERT.window(view), d = str(data);
     if (initEvent(s, type, bubbles, cancelable)) { s.view = v; s.data = d; }
   },
 });
 const MessageEvent = eventClass('MessageEvent', Event, [['data', 'any', null], ['origin', 'str', ''], ['lastEventId', 'str', ''], ['source', 'any', null], ['ports', 'targets', []]], {
   initMessageEvent(type, bubbles = false, cancelable = false, data = null, origin = '', lastEventId = '', source = null, ports = []) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this);
     if (initEvent(s, type, bubbles, cancelable)) Object.assign(s, { data, origin: str(origin), lastEventId: str(lastEventId), source, ports: Array.from(ports) });
   },
@@ -194,7 +194,7 @@ const MessageEvent = eventClass('MessageEvent', Event, [['data', 'any', null], [
 const HashChangeEvent = eventClass('HashChangeEvent', Event, [['oldURL', 'str', ''], ['newURL', 'str', '']]);
 const StorageEvent = eventClass('StorageEvent', Event, [['key', 'strOrNull', null], ['oldValue', 'strOrNull', null], ['newValue', 'strOrNull', null], ['url', 'str', ''], ['storageArea', 'any', null]], {
   initStorageEvent(type, bubbles = false, cancelable = false, key = null, oldValue = null, newValue = null, url = '', storageArea = null) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this);
     if (initEvent(s, type, bubbles, cancelable)) Object.assign(s, { key: strOrNull(key), oldValue: strOrNull(oldValue), newValue: strOrNull(newValue), url: str(url), storageArea });
   },
@@ -229,11 +229,11 @@ const EVENT_INTERFACES = {
 class EventTarget {
   constructor() { brand(this, { listeners: null }); }
   addEventListener(type, callback, options = undefined) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     addListener(S(this ?? win), this ?? win, str(type), callback, options);
   }
   removeEventListener(type, callback, options = undefined) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = S(this ?? win), t = str(type), cb = listenerArg(callback);
     const capture = typeof options === 'object' && options !== null || typeof options === 'function' ? !!options.capture : !!options;
     const list = s.listeners;
@@ -242,7 +242,7 @@ class EventTarget {
     if (i >= 0) removeListener(s, list[i]);
   }
   dispatchEvent(event) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const self = this ?? win, s = S(self);
     if (!branded(event) || S(event).phase === undefined) throw new TypeError('not an Event');
     const e = S(event);
@@ -517,7 +517,7 @@ class AbortSignal extends EventTarget {
   }
   static abort(reason) { const x = newSignal(); signalAbort(S(x), x, reason, true); return x; }
   static timeout(ms) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const n = +ms;
     if (!Number.isFinite(n) || n < 0 || n > Number.MAX_SAFE_INTEGER) throw new TypeError('bad time');
     const x = newSignal();
@@ -525,7 +525,7 @@ class AbortSignal extends EventTarget {
     return x;
   }
   static any(signals) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const list = Array.from(signals);
     for (const x of list) if (!branded(x) || S(x).aborted === undefined) throw new TypeError('not an AbortSignal');
     const out = newSignal(), o = S(out);

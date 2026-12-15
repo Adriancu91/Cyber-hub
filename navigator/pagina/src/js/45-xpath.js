@@ -148,14 +148,14 @@ class XPathResult {
   get invalidIteratorState() { const s = S(this); return (s.type === 4 || s.type === 5) && s.version !== X.version; }
   get snapshotLength() { const s = S(this); if (s.type !== 6 && s.type !== 7) throw new TypeError('Another type of result'); return s.nodes.length; }
   iterateNext() { const s = S(this); if (s.type !== 4 && s.type !== 5) throw new TypeError('Another type of result'); if (s.version !== X.version) fail('InvalidStateError', 'The document has changed'); return s.nodes[s.i++] ?? null; }
-  snapshotItem(i) { need(arguments, 1); const s = S(this); if (s.type !== 6 && s.type !== 7) throw new TypeError('Another type of result'); return s.nodes[i >>> 0] ?? null; }
+  snapshotItem(i) { if (arguments.length < 1) few(1, arguments.length); const s = S(this); if (s.type !== 6 && s.type !== 7) throw new TypeError('Another type of result'); return s.nodes[i >>> 0] ?? null; }
 }
 idl(XPathResult, { constants: { ANY_TYPE: 0, NUMBER_TYPE: 1, STRING_TYPE: 2, BOOLEAN_TYPE: 3, UNORDERED_NODE_ITERATOR_TYPE: 4, ORDERED_NODE_ITERATOR_TYPE: 5, UNORDERED_NODE_SNAPSHOT_TYPE: 6, ORDERED_NODE_SNAPSHOT_TYPE: 7, ANY_UNORDERED_NODE_TYPE: 8, FIRST_ORDERED_NODE_TYPE: 9 } });
 const single = (o, type) => { const s = S(o); if (s.type !== type) throw new TypeError('Another type of result'); return s.value; };
 class XPathExpression {
   constructor() { illegal(); }
   evaluate(node, type = 0, result = null) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const n = nodeArg(node), want = type & 0xffff;
     if (![ELEMENT, ATTRIBUTE, TEXT, CDATA, PI, COMMENT, DOCUMENT].includes(n.k)) fail('NotSupportedError', 'XPath does not work from this node');
     const v = S(this).run({ node, pos: 1, size: 1 }), kind = want === 0 ? (Array.isArray(v) ? 4 : typeof v === 'number' ? 1 : typeof v === 'string' ? 2 : 3) : want;
@@ -168,9 +168,9 @@ class XPathExpression {
 idl(XPathExpression);
 const resolverOf = (r) => (p) => { if (r === null || r === undefined) return null; if (typeof r === 'function') return strOrNull(r(p)); if (typeof r.lookupNamespaceURI === 'function') return strOrNull(r.lookupNamespaceURI(p)); throw new TypeError('not a namespace resolver'); };
 const xpathMembers = {
-  createExpression(expression, resolver = null) { need(arguments, 1); return brand(oCreate(XPathExpression.prototype), { run: xpCompile(str(expression), resolverOf(resolver)) }); },
-  createNSResolver(node) { need(arguments, 1); nodeArg(node); return node; },
-  evaluate(expression, node, resolver = null, type = 0, result = null) { need(arguments, 2); nodeArg(node); return xpathMembers.createExpression(expression, resolver).evaluate(node, type, result); },
+  createExpression(expression, resolver = null) { if (arguments.length < 1) few(1, arguments.length); return brand(oCreate(XPathExpression.prototype), { run: xpCompile(str(expression), resolverOf(resolver)) }); },
+  createNSResolver(node) { if (arguments.length < 1) few(1, arguments.length); nodeArg(node); return node; },
+  evaluate(expression, node, resolver = null, type = 0, result = null) { if (arguments.length < 2) few(2, arguments.length); nodeArg(node); return xpathMembers.createExpression(expression, resolver).evaluate(node, type, result); },
 };
 class XPathEvaluator { constructor() { brand(this, {}); } }
 mixin([Document, XPathEvaluator], xpathMembers);

@@ -12,7 +12,7 @@ idl(AbstractRange);
 function R(o) { const s = S(o); if (s.so === undefined) throw new TypeError('Illegal invocation'); return s; }
 class StaticRange extends AbstractRange {
   constructor(init) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const d = dict(init);
     for (const k of ['startContainer', 'startOffset', 'endContainer', 'endOffset']) if (d[k] === undefined) throw new TypeError(`${k} is missing`);
     const a = nodeArg(d.startContainer), b = nodeArg(d.endContainer);
@@ -68,23 +68,23 @@ const partly = (r, id) => hContains(id, r.sc) !== hContains(id, r.ec);
 class Range extends AbstractRange {
   constructor() { const d = S(document).id; return newRange(d, 0, d, 0, new.target.prototype); }
   get commonAncestorContainer() { return wrap(commonAncestor(R(this))); }
-  setStart(node, offset) { need(arguments, 2); const r = R(this), [n, i] = boundary(node, offset); setStart(r, n, i); }
-  setEnd(node, offset) { need(arguments, 2); const r = R(this), [n, i] = boundary(node, offset); setEnd(r, n, i); }
-  setStartBefore(node) { need(arguments, 1); const r = R(this), [n, i] = parentPoint(node, 0); setStart(r, n, i); }
-  setStartAfter(node) { need(arguments, 1); const r = R(this), [n, i] = parentPoint(node, 1); setStart(r, n, i); }
-  setEndBefore(node) { need(arguments, 1); const r = R(this), [n, i] = parentPoint(node, 0); setEnd(r, n, i); }
-  setEndAfter(node) { need(arguments, 1); const r = R(this), [n, i] = parentPoint(node, 1); setEnd(r, n, i); }
+  setStart(node, offset) { if (arguments.length < 2) few(2, arguments.length); const r = R(this), [n, i] = boundary(node, offset); setStart(r, n, i); }
+  setEnd(node, offset) { if (arguments.length < 2) few(2, arguments.length); const r = R(this), [n, i] = boundary(node, offset); setEnd(r, n, i); }
+  setStartBefore(node) { if (arguments.length < 1) few(1, arguments.length); const r = R(this), [n, i] = parentPoint(node, 0); setStart(r, n, i); }
+  setStartAfter(node) { if (arguments.length < 1) few(1, arguments.length); const r = R(this), [n, i] = parentPoint(node, 1); setStart(r, n, i); }
+  setEndBefore(node) { if (arguments.length < 1) few(1, arguments.length); const r = R(this), [n, i] = parentPoint(node, 0); setEnd(r, n, i); }
+  setEndAfter(node) { if (arguments.length < 1) few(1, arguments.length); const r = R(this), [n, i] = parentPoint(node, 1); setEnd(r, n, i); }
   collapse(toStart = false) { const r = R(this); if (toStart) { r.ec = r.sc; r.eo = r.so; } else { r.sc = r.ec; r.so = r.eo; } }
-  selectNode(node) { need(arguments, 1); const r = R(this), [p, i] = parentPoint(node, 0); r.sc = p; r.so = i; r.ec = p; r.eo = i + 1; }
+  selectNode(node) { if (arguments.length < 1) few(1, arguments.length); const r = R(this), [p, i] = parentPoint(node, 0); r.sc = p; r.so = i; r.ec = p; r.eo = i + 1; }
   selectNodeContents(node) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const r = R(this), n = nodeArg(node);
     if (n.k === DOCTYPE) fail('InvalidNodeTypeError', 'A doctype cannot hold a range');
     if (n.k === ATTRIBUTE) fail('NotSupportedError');
     r.sc = r.ec = n.id; r.so = 0; r.eo = nodeLength(n.id);
   }
   compareBoundaryPoints(how, source) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const r = R(this), h = how & 0xffff, o = R(source);
     if (h > 3) fail('NotSupportedError', 'Unknown comparison');
     if (hRootOf(r.sc) !== hRootOf(o.sc)) fail('WrongDocumentError', 'The ranges are in different trees');
@@ -94,9 +94,9 @@ class Range extends AbstractRange {
   deleteContents() { deleteContents(R(this)); }
   extractContents() { return takeContents(R(this), true).self; }
   cloneContents() { return takeContents(R(this), false).self; }
-  insertNode(node) { need(arguments, 1); insertIntoRange(R(this), nodeArg(node)); }
+  insertNode(node) { if (arguments.length < 1) few(1, arguments.length); insertIntoRange(R(this), nodeArg(node)); }
   surroundContents(parent) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const r = R(this), p = nodeArg(parent);
     for (const end of [r.sc, r.ec]) for (let n = end; n !== null; n = hParent(n)) if (!isText(n) && partly(r, n)) fail('InvalidStateError', 'The range cuts a node in two');
     if (p.k === DOCUMENT || p.k === DOCTYPE || p.k === FRAGMENT || p.k === ATTRIBUTE) fail('InvalidNodeTypeError', 'This node cannot surround anything');
@@ -109,21 +109,21 @@ class Range extends AbstractRange {
   cloneRange() { const r = R(this); return newRange(r.sc, r.so, r.ec, r.eo); }
   detach() { R(this); }
   isPointInRange(node, offset) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const r = R(this), n = nodeArg(node), i = offset >>> 0;
     if (n.k === ATTRIBUTE || hRootOf(n.id) !== hRootOf(r.sc)) return false;
     boundary(node, i);
     return comparePoints(n.id, i, r.sc, r.so) !== -1 && comparePoints(n.id, i, r.ec, r.eo) !== 1;
   }
   comparePoint(node, offset) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const r = R(this), n = nodeArg(node), i = offset >>> 0;
     if (n.k === ATTRIBUTE || hRootOf(n.id) !== hRootOf(r.sc)) fail('WrongDocumentError', 'The node is in another tree');
     boundary(node, i);
     return comparePoints(n.id, i, r.sc, r.so) === -1 ? -1 : comparePoints(n.id, i, r.ec, r.eo) === 1 ? 1 : 0;
   }
   intersectsNode(node) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const r = R(this), n = nodeArg(node);
     if (n.k === ATTRIBUTE || hRootOf(n.id) !== hRootOf(r.sc)) return false;
     const p = hParent(n.id);
@@ -141,7 +141,7 @@ class Range extends AbstractRange {
     return out;
   }
   createContextualFragment(text) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const r = R(this), t = str(text);
     let e = r.sc;
     if (hKind(e) !== ELEMENT) e = isData(e) ? hParent(e) : null;
@@ -236,13 +236,13 @@ class Selection {
   get isCollapsed() { const r = S(this).range; return !r || r.collapsed; }
   get type() { const r = S(this).range; return !r ? 'None' : r.collapsed ? 'Caret' : 'Range'; }
   get direction() { const s = S(this); return !s.range || s.range.collapsed ? 'none' : s.backward ? 'backward' : 'forward'; }
-  getRangeAt(i) { need(arguments, 1); const r = S(this).range; if ((i >>> 0) !== 0 || !r) fail('IndexSizeError', 'No such range'); return r; }
-  addRange(r) { need(arguments, 1); R(r); const s = S(this); if (!s.range && rootState(S(r.startContainer)).self === document) { s.range = r; s.backward = false; } }
-  removeRange(r) { need(arguments, 1); R(r); const s = S(this); if (s.range !== r) fail('NotFoundError', 'Not the selected range'); s.range = null; }
+  getRangeAt(i) { if (arguments.length < 1) few(1, arguments.length); const r = S(this).range; if ((i >>> 0) !== 0 || !r) fail('IndexSizeError', 'No such range'); return r; }
+  addRange(r) { if (arguments.length < 1) few(1, arguments.length); R(r); const s = S(this); if (!s.range && rootState(S(r.startContainer)).self === document) { s.range = r; s.backward = false; } }
+  removeRange(r) { if (arguments.length < 1) few(1, arguments.length); R(r); const s = S(this); if (s.range !== r) fail('NotFoundError', 'Not the selected range'); s.range = null; }
   removeAllRanges() { S(this).range = null; }
   empty() { S(this).range = null; }
   collapse(node, offset = 0) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this);
     if (node === null || node === undefined) { s.range = null; return; }
     const [n, i] = boundary(node, offset);
@@ -252,17 +252,17 @@ class Selection {
   setPosition(node, offset = 0) { this.collapse(node, offset); }
   collapseToStart() { const s = S(this); if (!s.range) fail('InvalidStateError', 'Nothing is selected'); this.collapse(s.range.startContainer, s.range.startOffset); }
   collapseToEnd() { const s = S(this); if (!s.range) fail('InvalidStateError', 'Nothing is selected'); this.collapse(s.range.endContainer, s.range.endOffset); }
-  extend(node, offset = 0) { need(arguments, 1); const s = S(this); if (!s.range) fail('InvalidStateError', 'Nothing is selected'); this.setBaseAndExtent(this.anchorNode, this.anchorOffset, node, offset); }
+  extend(node, offset = 0) { if (arguments.length < 1) few(1, arguments.length); const s = S(this); if (!s.range) fail('InvalidStateError', 'Nothing is selected'); this.setBaseAndExtent(this.anchorNode, this.anchorOffset, node, offset); }
   setBaseAndExtent(a, i, b, j) {
-    need(arguments, 4);
+    if (arguments.length < 4) few(4, arguments.length);
     const s = S(this), [x, p] = boundary(a, i), [y, q] = boundary(b, j);
     if (shadowRootState(S(a)).self !== document || shadowRootState(S(b)).self !== document) return;
     s.backward = comparePoints(x, p, y, q) === 1;
     s.range = s.backward ? newRange(y, q, x, p) : newRange(x, p, y, q);
   }
-  selectAllChildren(node) { need(arguments, 1); const n = nodeArg(node); if (n.k === DOCTYPE) fail('InvalidNodeTypeError'); this.setBaseAndExtent(node, 0, node, hChildCount(n.id)); }
+  selectAllChildren(node) { if (arguments.length < 1) few(1, arguments.length); const n = nodeArg(node); if (n.k === DOCTYPE) fail('InvalidNodeTypeError'); this.setBaseAndExtent(node, 0, node, hChildCount(n.id)); }
   deleteFromDocument() { const r = S(this).range; if (r) r.deleteContents(); }
-  containsNode(node, partial = false) { need(arguments, 1); const r = S(this).range, n = nodeArg(node); if (!r) return false; return partial ? r.intersectsNode(node) : contained(R(r), n.id); }
+  containsNode(node, partial = false) { if (arguments.length < 1) few(1, arguments.length); const r = S(this).range, n = nodeArg(node); if (!r) return false; return partial ? r.intersectsNode(node) : contained(R(r), n.id); }
   toString() { const r = S(this).range; return r ? r.toString() : ''; }
 }
 idl(Selection);

@@ -37,8 +37,8 @@ class CSSRule {
 idl(CSSRule, { constants: { STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, MARGIN_RULE: 9, NAMESPACE_RULE: 10, COUNTER_STYLE_RULE: 11, SUPPORTS_RULE: 12 } });
 class CSSGroupingRule extends CSSRule {
   get cssRules() { return ruleList(S(this)); }
-  insertRule(text, index = 0) { need(arguments, 1); const s = S(this); return insertRule(s, str(text), index >>> 0, s.sheet, this); }
-  deleteRule(index) { need(arguments, 1); const s = S(this); deleteRule(s, index >>> 0, s.sheet); }
+  insertRule(text, index = 0) { if (arguments.length < 1) few(1, arguments.length); const s = S(this); return insertRule(s, str(text), index >>> 0, s.sheet, this); }
+  deleteRule(index) { if (arguments.length < 1) few(1, arguments.length); const s = S(this); deleteRule(s, index >>> 0, s.sheet); }
 }
 idl(CSSGroupingRule);
 class CSSStyleRule extends CSSGroupingRule {
@@ -61,16 +61,16 @@ class CSSKeyframesRule extends CSSRule {
   set name(v) { const s = S(this); s.head = `@keyframes ${str(v)}`; sheetChanged(s.sheet); }
   get cssRules() { return ruleList(S(this)); }
   get length() { return S(this).rules.length; }
-  appendRule(t) { need(arguments, 1); const s = S(this), [r] = cutRules(str(t)); if (r) { s.rules.push(makeRule(r, s.sheet, this, true)); sheetChanged(s.sheet); } }
-  findRule(k) { need(arguments, 1); return S(this).rules.map((r) => r.self).find((r) => r.keyText === str(k)) ?? null; }
-  deleteRule(k) { need(arguments, 1); const s = S(this), i = s.rules.findLastIndex((r) => r.head === str(k)); if (i >= 0) { s.rules.splice(i, 1); sheetChanged(s.sheet); } }
+  appendRule(t) { if (arguments.length < 1) few(1, arguments.length); const s = S(this), [r] = cutRules(str(t)); if (r) { s.rules.push(makeRule(r, s.sheet, this, true)); sheetChanged(s.sheet); } }
+  findRule(k) { if (arguments.length < 1) few(1, arguments.length); return S(this).rules.map((r) => r.self).find((r) => r.keyText === str(k)) ?? null; }
+  deleteRule(k) { if (arguments.length < 1) few(1, arguments.length); const s = S(this), i = s.rules.findLastIndex((r) => r.head === str(k)); if (i >= 0) { s.rules.splice(i, 1); sheetChanged(s.sheet); } }
 }
 idl(CSSKeyframesRule);
 class CSSFontFaceRule extends CSSRule { get style() { const s = S(this); return (s.styleSelf ??= styleObject(s.decl)); } }
 idl(CSSFontFaceRule);
 class CSSImportRule extends CSSRule { get href() { return /["']([^"']*)["']|url\(([^)"']*)\)/.exec(S(this).head)?.slice(1).find(Boolean) ?? ''; } get media() { return mediaList(''); } get styleSheet() { return null; } }
 idl(CSSImportRule);
-class CSSRuleList { constructor() { illegal(); } get length() { return S(this).of.rules.length; } item(i) { need(arguments, 1); return S(this).of.rules[i >>> 0]?.self ?? null; } }
+class CSSRuleList { constructor() { illegal(); } get length() { return S(this).of.rules.length; } item(i) { if (arguments.length < 1) few(1, arguments.length); return S(this).of.rules[i >>> 0]?.self ?? null; } }
 idl(CSSRuleList);
 oDefine(CSSRuleList.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true });
 const ruleListHandler = listHandler({ items: (s) => s.of.rules.map((r) => r.self) });
@@ -145,11 +145,11 @@ class CSSStyleSheet extends StyleSheet {
   get cssRules() { return ruleList(readable(S(this))); }
   get rules() { return ruleList(readable(S(this))); }
   get ownerRule() { S(this); return null; }
-  insertRule(text, index = 0) { need(arguments, 1); const s = readable(S(this)); return insertRule(s, str(text), index >>> 0, s, null); }
-  deleteRule(index) { need(arguments, 1); const s = readable(S(this)); deleteRule(s, index >>> 0, s); }
+  insertRule(text, index = 0) { if (arguments.length < 1) few(1, arguments.length); const s = readable(S(this)); return insertRule(s, str(text), index >>> 0, s, null); }
+  deleteRule(index) { if (arguments.length < 1) few(1, arguments.length); const s = readable(S(this)); deleteRule(s, index >>> 0, s); }
   addRule(selector = 'undefined', style = 'undefined', index = undefined) { const s = readable(S(this)); insertRule(s, `${str(selector)} { ${str(style)} }`, index === undefined ? s.rules.length : index >>> 0, s, null); return -1; }
   removeRule(index = 0) { const s = readable(S(this)); deleteRule(s, index >>> 0, s); }
-  replaceSync(text) { need(arguments, 1); const s = S(this); if (!s.made) fail('NotAllowedError', 'Only for sheets made by scripts'); s.rules = cutRules(str(text)).filter((r) => !/^@import/i.test(r[0])).map((r) => makeRule(r, s, null)); sheetChanged(s); }
+  replaceSync(text) { if (arguments.length < 1) few(1, arguments.length); const s = S(this); if (!s.made) fail('NotAllowedError', 'Only for sheets made by scripts'); s.rules = cutRules(str(text)).filter((r) => !/^@import/i.test(r[0])).map((r) => makeRule(r, s, null)); sheetChanged(s); }
   async replace(text) { this.replaceSync(text); return this; }
 }
 idl(CSSStyleSheet);
@@ -173,7 +173,7 @@ function sheetOf(s) {
   st.rules = cutRules(text ?? '').filter((r) => r[1] !== null || r[0].startsWith('@')).map((r) => makeRule(r, st, null));
   return (s.sheet = brand(o, st));
 }
-class StyleSheetList { constructor() { illegal(); } get length() { return sheetsOf(S(this)).length; } item(i) { need(arguments, 1); return sheetsOf(S(this))[i >>> 0] ?? null; } }
+class StyleSheetList { constructor() { illegal(); } get length() { return sheetsOf(S(this)).length; } item(i) { if (arguments.length < 1) few(1, arguments.length); return sheetsOf(S(this))[i >>> 0] ?? null; } }
 idl(StyleSheetList);
 oDefine(StyleSheetList.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true });
 const sheetsOf = (s) => hByTags(s.root.id, 'style link').map((id) => S(wrap(id))).filter((x) => x.ns === HTML || x.ns === SVG).map(sheetOf).filter(Boolean);

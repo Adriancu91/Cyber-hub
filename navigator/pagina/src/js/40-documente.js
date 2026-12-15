@@ -40,12 +40,12 @@ class Document extends Node {
   get contentType() { return D(this).contentType; }
   get doctype() { for (const c of hChildren(D(this).id)) if (hKind(c) === DOCTYPE) return wrap(c); return null; }
   get documentElement() { return wrap(rootElement(D(this))); }
-  getElementsByTagName(name) { need(arguments, 1); return byTagName(D(this), str(name)); }
-  getElementsByTagNameNS(ns, local) { need(arguments, 2); return byTagNameNS(D(this), nsArg(ns), str(local)); }
-  getElementsByClassName(names) { need(arguments, 1); return byClassName(D(this), str(names)); }
-  getElementById(id) { need(arguments, 1); const i = str(id); return i === '' ? null : firstById(D(this), i); }
+  getElementsByTagName(name) { if (arguments.length < 1) few(1, arguments.length); return byTagName(D(this), str(name)); }
+  getElementsByTagNameNS(ns, local) { if (arguments.length < 2) few(2, arguments.length); return byTagNameNS(D(this), nsArg(ns), str(local)); }
+  getElementsByClassName(names) { if (arguments.length < 1) few(1, arguments.length); return byClassName(D(this), str(names)); }
+  getElementById(id) { if (arguments.length < 1) few(1, arguments.length); const i = str(id); return i === '' ? null : firstById(D(this), i); }
   createElement(name, options) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = D(this);
     let n = str(name);
     const html = (s.html ??= hIsHtml(s.id)), known = html ? tagNames.get(n) : undefined;
@@ -57,37 +57,37 @@ class Document extends Node {
     return createElementIn(s.id, html ? HTML : defaultNs(s), null, n, is, true).self;
   }
   createElementNS(ns, name, options) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = D(this), [n, prefix, local] = extract(nsArg(ns), str(name), true);
     const is = typeof options === 'object' && options !== null && options.is !== undefined ? str(options.is) : null;
     return createElementIn(s.id, n, prefix, local, is, true).self;
   }
   createDocumentFragment() { return wrap(hCreate(D(this).id, FRAGMENT)); }
-  createTextNode(data) { need(arguments, 1); return wrap(hCreate(D(this).id, TEXT, str(data))); }
+  createTextNode(data) { if (arguments.length < 1) few(1, arguments.length); return wrap(hCreate(D(this).id, TEXT, str(data))); }
   createCDATASection(data) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = D(this), d = str(data);
     if (hIsHtml(s.id)) fail('NotSupportedError', 'Only XML documents have CDATA sections');
     if (d.includes(']]>')) fail('InvalidCharacterError', "The text contains ']]>'");
     return wrap(hCreate(s.id, CDATA, d));
   }
-  createComment(data) { need(arguments, 1); return wrap(hCreate(D(this).id, COMMENT, str(data))); }
+  createComment(data) { if (arguments.length < 1) few(1, arguments.length); return wrap(hCreate(D(this).id, COMMENT, str(data))); }
   createProcessingInstruction(target, data) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = D(this), t = str(target), d = str(data);
     if (!hValidName(t)) fail('InvalidCharacterError', `'${t}' is not a valid name`);
     if (d.includes('?>')) fail('InvalidCharacterError', "The text contains '?>'");
     return wrap(hCreate(s.id, PI, t, d));
   }
   importNode(node, options = false) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = D(this), n = nodeArg(node);
     const deep = typeof options === 'object' && options !== null ? !options.selfOnly : !!options;
     if (n.k === DOCUMENT || n.host) fail('NotSupportedError', 'This node cannot be imported');
     return cloneNode(n, s.id, deep).self;
   }
   adoptNode(node) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = D(this), n = nodeArg(node);
     if (n.k === DOCUMENT) fail('NotSupportedError', 'A document cannot be adopted');
     if (n.host) fail('HierarchyRequestError', 'A shadow root cannot be adopted');
@@ -97,14 +97,14 @@ class Document extends Node {
     return node;
   }
   createAttribute(name) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = D(this), n = str(name);
     if (!validAttrName(n)) fail('InvalidCharacterError', `'${n}' is not a valid attribute name`);
     return newAttr(this, null, null, hIsHtml(s.id) ? lower(n) : n, '');
   }
-  createAttributeNS(ns, name) { need(arguments, 2); D(this); const [n, prefix, local] = extract(nsArg(ns), str(name), false); return newAttr(this, n, prefix, local, ''); }
+  createAttributeNS(ns, name) { if (arguments.length < 2) few(2, arguments.length); D(this); const [n, prefix, local] = extract(nsArg(ns), str(name), false); return newAttr(this, n, prefix, local, ''); }
   createEvent(name) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     D(this);
     const X = EVENT_INTERFACES[lower(str(name))];
     if (!X) fail('NotSupportedError', `'${str(name)}' is not a known event interface`);
@@ -114,14 +114,14 @@ class Document extends Node {
   }
   createRange() { const s = D(this); return newRange(s.id, 0, s.id, 0); }
   createNodeIterator(root, whatToShow = 0xffffffff, filter = null) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     D(this);
     const r = nodeArg(root), s = { root: r.self, show: whatToShow >>> 0, filter: filterArg(filter), reference: r.id, before: true, active: false, iterates: true };
     if (r.k !== ATTRIBUTE) trackLive(liveIterators, s);
     return brand(oCreate(NodeIterator.prototype), s);
   }
   createTreeWalker(root, whatToShow = 0xffffffff, filter = null) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     D(this);
     const r = nodeArg(root);
     return brand(oCreate(TreeWalker.prototype), { root: r.self, show: whatToShow >>> 0, filter: filterArg(filter), current: r.self, active: false });
@@ -181,7 +181,7 @@ class Document extends Node {
   get anchors() { const s = D(this); return cached(s, 'anchors', () => collection(() => hByTag(s.id, 'a', HTML, true).filter((id) => hAttr(id, 'name') !== null))); }
   get applets() { const s = D(this); return cached(s, 'applets', () => collection(() => [])); }
   get all() { const s = D(this); return cached(s, 'all', () => collection(() => hElements(s.id))); }
-  getElementsByName(name) { need(arguments, 1); const s = D(this), n = str(name); return cached(s, `name${n}`, () => liveList(() => hByAttr(s.id, 'name', n, true))); }
+  getElementsByName(name) { if (arguments.length < 1) few(1, arguments.length); const s = D(this), n = str(name); return cached(s, `name${n}`, () => liveList(() => hByAttr(s.id, 'name', n, true))); }
   get currentScript() { return D(this).currentScript ?? null; }
   get defaultView() { return D(this).view; }
   hasFocus() { return !!D(this).view; }
@@ -194,14 +194,14 @@ class Document extends Node {
   get scrollingElement() { return this.documentElement; }
   get fullscreenEnabled() { D(this); return false; }
   get fullscreenElement() { D(this); return null; }
-  elementFromPoint(x, y) { need(arguments, 2); D(this); return wrap(hHit(+x, +y)[0] ?? null); }
-  elementsFromPoint(x, y) { need(arguments, 2); D(this); return wrapAll(hHit(+x, +y)); }
+  elementFromPoint(x, y) { if (arguments.length < 2) few(2, arguments.length); D(this); return wrap(hHit(+x, +y)[0] ?? null); }
+  elementsFromPoint(x, y) { if (arguments.length < 2) few(2, arguments.length); D(this); return wrapAll(hHit(+x, +y)); }
   getSelection() { return D(this).view ? selection : null; }
   open() { const s = D(this); if (!hIsHtml(s.id)) fail('InvalidStateError'); replaceAll(null, s); s.written = ''; return this; }
   close() { D(this); }
   write(...text) { writeDocument(D(this), text.map(str).join('')); }
   writeln(...text) { writeDocument(D(this), `${text.map(str).join('')}\n`); }
-  static parseHTMLUnsafe(html) { need(arguments, 1); return parseHtmlDocument(str(html)); }
+  static parseHTMLUnsafe(html) { if (arguments.length < 1) few(1, arguments.length); return parseHtmlDocument(str(html)); }
 }
 mixin([Document], parentMixin);
 idl(Document, { unscopables: PARENT_NODE });
@@ -233,13 +233,13 @@ function writeDocument(s, text) {
 class DOMImplementation {
   constructor() { illegal(); }
   createDocumentType(name, publicId, systemId) {
-    need(arguments, 3);
+    if (arguments.length < 3) few(3, arguments.length);
     const n = str(name), p = str(publicId), y = str(systemId);
     if (!validDoctypeName(n)) fail('InvalidCharacterError', `'${n}' is not a valid name`);
     return wrap(hCreate(S(this).doc.id, DOCTYPE, n, p, y));
   }
   createDocument(ns, name, doctype = null) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const n = nsArg(ns), q = strNullEmpty(name), dt = nodeOrNull(doctype);
     if (dt && dt.k !== DOCTYPE) throw new TypeError('not a DocumentType');
     const s = S(wrap(newDoc(false)));
@@ -278,7 +278,7 @@ function parseHtmlDocument(text) {
 class DOMParser {
   constructor() { brand(this, {}); }
   parseFromString(text, type) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     S(this);
     const x = str(text), t = str(type);
     if (t === 'text/html') return parseHtmlDocument(x);
@@ -302,7 +302,7 @@ class DOMParser {
 idl(DOMParser);
 class XMLSerializer {
   constructor() { brand(this, {}); }
-  serializeToString(root) { need(arguments, 1); S(this); const s = nodeArg(root); return s.k === ATTRIBUTE ? attrValue(s) : xmlText(s.id, true); }
+  serializeToString(root) { if (arguments.length < 1) few(1, arguments.length); S(this); const s = nodeArg(root); return s.k === ATTRIBUTE ? attrValue(s) : xmlText(s.id, true); }
 }
 idl(XMLSerializer);
 

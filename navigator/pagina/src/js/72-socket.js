@@ -2,7 +2,7 @@
 
 class WebSocket extends EventTarget {
   constructor(url, protocols = []) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     super();
     const u = hUrlParse(usv(url), baseUrl(S(document)));
     if (u === null) fail('SyntaxError', `'${str(url)}' is not a valid address`);
@@ -25,7 +25,7 @@ class WebSocket extends EventTarget {
   get binaryType() { return S(this).binary; }
   set binaryType(v) { const t = str(v); if (t === 'blob' || t === 'arraybuffer') S(this).binary = t; }
   send(data) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = S(this);
     if (s.ready === 0) fail('InvalidStateError', 'The connection is not open yet');
     const b = branded(data) && S(data).blob ? S(data).bytes : bytesOf(data), bytes = b ?? utf8(usv(data));

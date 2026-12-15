@@ -342,12 +342,12 @@ idl(MutationRecord);
 
 class MutationObserver {
   constructor(callback) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     if (typeof callback !== 'function') throw new TypeError('The callback is not a function');
     brand(this, { callback, nodes: [], records: [], self: this, order: X.serial++ });
   }
   observe(target, options) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const m = S(this), t = nodeArg(target), d = dict(options);
     const o = {
       childList: !!d.childList, subtree: !!d.subtree, attributes: d.attributes === undefined ? undefined : !!d.attributes,
@@ -440,7 +440,7 @@ const microtask = (f) => { rApply(then, resolved, [f]); };
 class NodeList {
   constructor() { illegal(); }
   get length() { return listItems(S(this)).length; }
-  item(i) { need(arguments, 1); return listItems(S(this))[i >>> 0] ?? null; }
+  item(i) { if (arguments.length < 1) few(1, arguments.length); return listItems(S(this))[i >>> 0] ?? null; }
 }
 for (const key of ['entries', 'forEach', 'keys', 'values']) oDefine(NodeList.prototype, key, { value: Array.prototype[key], writable: true, enumerable: true, configurable: true });
 idl(NodeList);
@@ -463,8 +463,8 @@ const liveList = (compute) => makeList(NodeList.prototype, nodeListHandler, { it
 class HTMLCollection {
   constructor() { illegal(); }
   get length() { return listItems(S(this)).length; }
-  item(i) { need(arguments, 1); return listItems(S(this))[i >>> 0] ?? null; }
-  namedItem(name) { need(arguments, 1); return namedInCollection(S(this), str(name)) ?? null; }
+  item(i) { if (arguments.length < 1) few(1, arguments.length); return listItems(S(this))[i >>> 0] ?? null; }
+  namedItem(name) { if (arguments.length < 1) few(1, arguments.length); return namedInCollection(S(this), str(name)) ?? null; }
 }
 idl(HTMLCollection);
 oDefine(HTMLCollection.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true });
@@ -580,10 +580,10 @@ class Node extends EventTarget {
     if (s.host) fail('NotSupportedError', 'A shadow root cannot be cloned');
     return cloneNode(s, null, !!deep).self;
   }
-  isEqualNode(other) { need(arguments, 1); const s = N(this), o = nodeOrNull(other); return o !== null && equalNodes(s, o); }
-  isSameNode(other) { need(arguments, 1); const s = N(this), o = nodeOrNull(other); return s === o; }
+  isEqualNode(other) { if (arguments.length < 1) few(1, arguments.length); const s = N(this), o = nodeOrNull(other); return o !== null && equalNodes(s, o); }
+  isSameNode(other) { if (arguments.length < 1) few(1, arguments.length); const s = N(this), o = nodeOrNull(other); return s === o; }
   compareDocumentPosition(other) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     let a = nodeArg(other), b = N(this);
     if (a === b) return 0;
     let attr1 = null, attr2 = null;
@@ -604,14 +604,14 @@ class Node extends EventTarget {
     return order < 0 ? 2 : 4;
   }
   contains(other) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = N(this), o = nodeOrNull(other);
     if (o === null) return false;
     if (s.k === ATTRIBUTE || o.k === ATTRIBUTE) return s === o;
     return hContains(s.id, o.id);
   }
   lookupPrefix(ns) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const n = nsArg(ns), e = namespaceElement(N(this));
     if (n === null || e === null) return null;
     for (let id = e.id; id !== null && hKind(id) === ELEMENT; id = hParent(id)) {
@@ -622,17 +622,17 @@ class Node extends EventTarget {
     }
     return null;
   }
-  lookupNamespaceURI(prefix) { need(arguments, 1); return locateNamespace(N(this), nsArg(prefix)); }
-  isDefaultNamespace(ns) { need(arguments, 1); return locateNamespace(N(this), null) === nsArg(ns); }
+  lookupNamespaceURI(prefix) { if (arguments.length < 1) few(1, arguments.length); return locateNamespace(N(this), nsArg(prefix)); }
+  isDefaultNamespace(ns) { if (arguments.length < 1) few(1, arguments.length); return locateNamespace(N(this), null) === nsArg(ns); }
   insertBefore(node, child) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const s = N(this), n = nodeArg(node), c = nodeOrNull(child);
     return preInsert(n, s, c);
   }
-  appendChild(node) { need(arguments, 1); const s = N(this); return preInsert(nodeArg(node), s, null); }
-  replaceChild(node, child) { need(arguments, 2); const s = N(this), n = nodeArg(node), c = nodeArg(child); return replaceChild(s, n, c); }
+  appendChild(node) { if (arguments.length < 1) few(1, arguments.length); const s = N(this); return preInsert(nodeArg(node), s, null); }
+  replaceChild(node, child) { if (arguments.length < 2) few(2, arguments.length); const s = N(this), n = nodeArg(node), c = nodeArg(child); return replaceChild(s, n, c); }
   removeChild(child) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = N(this), c = nodeArg(child);
     if (c.k === ATTRIBUTE || s.k === ATTRIBUTE || hParent(c.id) !== s.id) fail('NotFoundError', 'Not a child of this node');
     removeNode(c);
@@ -784,19 +784,19 @@ class CharacterData extends Node {
   set data(v) { setCharData(C(this), strNullEmpty(v)); }
   get length() { return hData(C(this).id).length; }
   substringData(offset, count) {
-    need(arguments, 2);
+    if (arguments.length < 2) few(2, arguments.length);
     const d = hData(C(this).id), o = offset >>> 0, n = count >>> 0;
     if (o > d.length) fail('IndexSizeError', 'The offset is past the end');
     return d.slice(o, o + n);
   }
-  appendData(data) { need(arguments, 1); const s = C(this); replaceData(s, hData(s.id).length, 0, str(data)); }
-  insertData(offset, data) { need(arguments, 2); replaceData(C(this), offset >>> 0, 0, str(data)); }
-  deleteData(offset, count) { need(arguments, 2); replaceData(C(this), offset >>> 0, count >>> 0, ''); }
-  replaceData(offset, count, data) { need(arguments, 3); replaceData(C(this), offset >>> 0, count >>> 0, str(data)); }
+  appendData(data) { if (arguments.length < 1) few(1, arguments.length); const s = C(this); replaceData(s, hData(s.id).length, 0, str(data)); }
+  insertData(offset, data) { if (arguments.length < 2) few(2, arguments.length); replaceData(C(this), offset >>> 0, 0, str(data)); }
+  deleteData(offset, count) { if (arguments.length < 2) few(2, arguments.length); replaceData(C(this), offset >>> 0, count >>> 0, ''); }
+  replaceData(offset, count, data) { if (arguments.length < 3) few(3, arguments.length); replaceData(C(this), offset >>> 0, count >>> 0, str(data)); }
 }
 class Text extends CharacterData {
   constructor(data = '') { return newCharacter(new.target, TEXT, str(data)); }
-  splitText(offset) { need(arguments, 1); return splitText(C(this), offset >>> 0).self; }
+  splitText(offset) { if (arguments.length < 1) few(1, arguments.length); return splitText(C(this), offset >>> 0).self; }
   get wholeText() {
     const s = C(this), isText = (id) => id !== null && (hKind(id) === TEXT || hKind(id) === CDATA);
     let first = s.id, out = '';
@@ -899,15 +899,15 @@ const parentMixin = {
   prepend(...nodes) { const s = N(this), n = nodesArg(nodes, hOwner(s.id)), f = hFirst(s.id); preInsert(n, s, f === null ? null : S(wrap(f))); },
   append(...nodes) { const s = N(this); preInsert(nodesArg(nodes, hOwner(s.id)), s, null); },
   replaceChildren(...nodes) { const s = N(this), n = nodesArg(nodes, hOwner(s.id)); checkInsert(s, n, null, false, true); replaceAll(n, s); },
-  moveBefore(node, child) { need(arguments, 2); moveBefore(N(this), nodeArg(node), nodeOrNull(child)); },
+  moveBefore(node, child) { if (arguments.length < 2) few(2, arguments.length); moveBefore(N(this), nodeArg(node), nodeOrNull(child)); },
   querySelector(selectors) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = N(this), r = hQuery(s.id, str(selectors), true);
     if (r === null) badSelector(selectors);
     return r.length ? wrap(r[0]) : null;
   },
   querySelectorAll(selectors) {
-    need(arguments, 1);
+    if (arguments.length < 1) few(1, arguments.length);
     const s = N(this), r = hQuery(s.id, str(selectors), false);
     if (r === null) badSelector(selectors);
     return staticList(wrapAll(r));
@@ -956,7 +956,7 @@ function moveBefore(parent, node, child) {
 
 class DocumentFragment extends Node {
   constructor() { return adoptWrapper(hCreate(S(document).id, FRAGMENT), oCreate(new.target.prototype), { k: FRAGMENT }); }
-  getElementById(id) { need(arguments, 1); const i = str(id); return i === '' ? null : firstById(N(this), i); }
+  getElementById(id) { if (arguments.length < 1) few(1, arguments.length); const i = str(id); return i === '' ? null : firstById(N(this), i); }
 }
 const firstById = (s, id) => { const l = hByAttr(s.id, 'id', id, false); return l.length ? wrap(l[0]) : null; };
 mixin([DocumentFragment], parentMixin);

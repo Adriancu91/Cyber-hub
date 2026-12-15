@@ -193,6 +193,8 @@ pub struct Frame {
     pub env: EnvId,
     pub func: Option<ObjId>,
     pub args: Vec<Value>,
+    /// How many arguments the call had (kept even when `args` is not).
+    pub argc: u32,
     pub handlers: Vec<Handler>,
     /// For [[Construct]] of a base constructor: the object created for `this`.
     pub construct_this: Option<Value>,
@@ -2270,6 +2272,7 @@ impl Vm {
             stack: self.spare.pop().unwrap_or_default(),
             env,
             func: Some(fo),
+            argc: args.len() as u32,
             args,
             handlers: Vec::new(),
             construct_this,
@@ -2288,7 +2291,7 @@ impl Vm {
         let genv = self.global_env;
         let env = self.alloc_env(Some(genv), n, info);
         let depth = self.frames.len();
-        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None, realm: self.cur_realm });
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), argc: 0, handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None, realm: self.cur_realm });
         let r = self.run(depth);
         self.frames.truncate(depth);
         match r {
@@ -5093,6 +5096,10 @@ impl Vm {
                 let v = self.frames.last().and_then(|f| f.args.get(i as usize).cloned()).unwrap_or(Value::Undefined);
                 self.push(v);
             }
+            Op::ArgCount => {
+                let n = self.frames.last().map_or(0, |f| f.argc);
+                self.push(Value::Num(n as f64));
+            }
             Op::RestArgs(i) => {
                 let v: Vec<Value> = self.frames.last().map(|f| f.args.iter().skip(i as usize).cloned().collect()).unwrap_or_default();
                 let a = self.new_array(v);
@@ -5632,7 +5639,7 @@ impl Vm {
         if self.frames.len() as u32 >= self.limits.max_call_depth {
             return self.throw("RangeError", "Maximum call stack size exceeded");
         }
-        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None, realm: self.cur_realm });
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), argc: 0, handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None, realm: self.cur_realm });
         Ok(())
     }
 
@@ -5654,7 +5661,7 @@ impl Vm {
         let genv = self.global_env;
         let env = self.alloc_env(Some(genv), n, info);
         let depth = self.frames.len();
-        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None, realm: self.cur_realm });
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), argc: 0, handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None, realm: self.cur_realm });
         self.native_depth += 1;
         let r = self.run(depth);
         self.native_depth -= 1;
@@ -5677,7 +5684,7 @@ impl Vm {
         let genv = self.global_env;
         let env = self.alloc_env(Some(genv), n, info);
         let depth = self.frames.len();
-        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None, realm: self.cur_realm });
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), argc: 0, handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None, realm: self.cur_realm });
         self.native_depth += 1;
         let r = self.run(depth);
         self.native_depth -= 1;
@@ -6455,7 +6462,7 @@ impl Vm {
         }
         let stack = self.spare.pop().unwrap_or_default();
         let realm = self.cur_realm;
-        self.frames.push(Frame { code, pc: 0, stack, env, func: Some(fo), args: Vec::new(), handlers: Vec::new(), construct_this, is_construct: construct, fn_env: env, generator: None, realm });
+        self.frames.push(Frame { code, pc: 0, stack, env, func: Some(fo), args: Vec::new(), argc: n as u32, handlers: Vec::new(), construct_this, is_construct: construct, fn_env: env, generator: None, realm });
         Ok(true)
     }
 

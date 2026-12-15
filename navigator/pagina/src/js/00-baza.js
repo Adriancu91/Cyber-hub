@@ -57,9 +57,7 @@ const strOrNull = (v) => (v === null || v === undefined ? null : `${v}`);
 const nsArg = (v) => { const s = strOrNull(v); return s === '' ? null : s; };
 /** [LegacyNullToEmptyString] */
 const strNullEmpty = (v) => (v === null ? '' : `${v}`);
-const need = (args, n) => {
-  if (args.length < n) throw new TypeError(`${n} argument${n > 1 ? 's' : ''} required, but only ${args.length} present`);
-};
+const few = (n, got) => { throw new TypeError(`${n} argument${n > 1 ? 's' : ''} required, but only ${got} present`); };
 const dict = (v) => {
   if (v === undefined || v === null) return {};
   if (typeof v !== 'object' && typeof v !== 'function') throw new TypeError('The options are not an object');
