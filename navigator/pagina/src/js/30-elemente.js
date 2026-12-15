@@ -1118,6 +1118,7 @@ function focusElement(s, doc = docState(s)) {
   if (old === s) return;
   doc.active = s;
   const fire = (x, type, bubbles, other) => dispatch(x, x.self, makeEvent(FocusEvent, type, { bubbles, composed: true, relatedTarget: other ? other.self : null }));
+  if (old) commitChange(old);
   if (old && connected(old)) { fire(old, 'blur', false, s); fire(old, 'focusout', true, s); }
   if (s && doc.active === s) { fire(s, 'focus', false, old); fire(s, 'focusin', true, old); }
 }

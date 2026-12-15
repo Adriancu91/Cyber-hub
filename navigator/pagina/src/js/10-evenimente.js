@@ -384,7 +384,7 @@ function dispatch(s, target, event, targetOverride) {
   return !e.canceled;
 }
 
-const LEGACY_TYPES = { animationend: 'webkitAnimationEnd', animationiteration: 'webkitAnimationIteration', animationstart: 'webkitAnimationStart', transitionend: 'webkitTransitionEnd' };
+const LEGACY_TYPES = { animationend: 'webkitAnimationEnd', animationiteration: 'webkitAnimationIteration', animationstart: 'webkitAnimationStart', transitionend: 'webkitTransitionEnd', wheel: 'mousewheel' };
 
 function invoke(e, event, i, capture) {
   const step = e.path[i];

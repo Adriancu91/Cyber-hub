@@ -21,6 +21,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/40-documente.js"),
     include_str!("js/50-intervale.js"),
     include_str!("js/90-fereastra.js"),
+    include_str!("js/95-intrare.js"),
 ];
 
 macro_rules! ops {
@@ -35,7 +36,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit,
 );
 
 /// The engine's host: the page, plus the functions the prelude has registered.
@@ -368,6 +369,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             Op::xml => serialize::xml(p, n, flag(a, 1)).map_or(V::Null, V::String),
             Op::validName => V::Bool(crate::xml::is_name(text(a, 0))),
             Op::rects => V::List(p.rects(n).into_iter().flat_map(|r| [r.x, r.y, r.w, r.h]).map(V::Number).collect()),
+            Op::hit => list(p.hit_test(num(a, 0), num(a, 1))),
             Op::style => p.computed_style(n, text(a, 1)).map_or(V::Null, V::String),
             Op::viewport => {
                 let (w, h) = p.viewport();
@@ -575,6 +577,43 @@ impl<P: Pagina + 'static> Page<P> {
         while let V::Number(n) = self.hook("nextScript", &[]) {
             self.run_element(n as Node);
         }
+    }
+
+    // ---- the user: `target` is the element under the pointer (`Pagina::hit_test`)
+
+    /// `kind` = "move", "down" or "up"; `button` = 0 left, 1 middle, 2 right.
+    pub fn mouse(&mut self, kind: &str, target: Option<Node>, x: f64, y: f64, button: u8) {
+        self.engine.new_task();
+        self.hook("mouse", &[s(kind), some(target), V::Number(x), V::Number(y), V::Number(button as f64)]);
+        self.run_inserted();
+    }
+
+    /// `kind` = "start", "move", "end" or "cancel"; `id` = the finger. False = the page does not want scrolling.
+    pub fn touch(&mut self, kind: &str, target: Option<Node>, x: f64, y: f64, id: u32) -> bool {
+        self.engine.new_task();
+        let r = self.hook("touch", &[s(kind), some(target), V::Number(x), V::Number(y), V::Number(id as f64)]);
+        self.run_inserted();
+        r != V::Bool(false)
+    }
+
+    /// False = the page does not want scrolling.
+    pub fn wheel(&mut self, target: Option<Node>, x: f64, y: f64, dx: f64, dy: f64) -> bool {
+        self.engine.new_task();
+        let r = self.hook("wheel", &[some(target), V::Number(x), V::Number(y), V::Number(dx), V::Number(dy)]);
+        self.run_inserted();
+        r != V::Bool(false)
+    }
+
+    /// `down` / up of a key; `key` and `code` as in UI Events ("a", "Enter"; "KeyA", "Enter").
+    pub fn key(&mut self, down: bool, key: &str, code: &str) {
+        self.engine.new_task();
+        self.hook("key", &[s(if down { "down" } else { "up" }), s(key), s(code)]);
+        self.run_inserted();
+    }
+
+    /// For the test runner only: test pages may ask for input through `__intrare`.
+    pub fn enable_test_input(&mut self) {
+        self.hook("testInput", &[]);
     }
 
     /// Runs one timer (or animation frame) that is due; false = nothing to do now.

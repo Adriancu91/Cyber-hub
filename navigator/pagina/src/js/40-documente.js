@@ -190,8 +190,8 @@ class Document extends Node {
   get styleSheets() { D(this); return brand([], {}); }
   get fullscreenEnabled() { D(this); return false; }
   get fullscreenElement() { D(this); return null; }
-  elementFromPoint() { D(this); return null; }
-  elementsFromPoint() { D(this); return []; }
+  elementFromPoint(x, y) { need(arguments, 2); D(this); return wrap(hHit(+x, +y)[0] ?? null); }
+  elementsFromPoint(x, y) { need(arguments, 2); D(this); return wrapAll(hHit(+x, +y)); }
   getSelection() { return D(this).view ? selection : null; }
   open() { const s = D(this); if (!hIsHtml(s.id)) fail('InvalidStateError'); replaceAll(null, s); s.written = ''; return this; }
   close() { D(this); }

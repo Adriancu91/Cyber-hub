@@ -147,6 +147,10 @@ pub trait Pagina {
     fn rects(&mut self, _el: Node) -> Vec<Rect> {
         Vec::new()
     }
+    /// Elements at a point of the viewport, the topmost first.
+    fn hit_test(&mut self, _x: f64, _y: f64) -> Vec<Node> {
+        Vec::new()
+    }
     /// Computed value of a CSS property, as text.
     fn computed_style(&mut self, _el: Node, _property: &str) -> Option<String> {
         None

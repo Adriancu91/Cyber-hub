@@ -365,6 +365,21 @@ impl Pagina for Arbore {
         stop
     }
 
+    /// There is no layout here: every element of the body fills the page, so the last one is on top.
+    fn hit_test(&mut self, _x: f64, _y: f64) -> Vec<Node> {
+        let mut out = Vec::new();
+        let mut n = Some(0);
+        while let Some(x) = n {
+            let hidden = self.kind(x) == Some(NodeKind::Element) && matches!(self.local_name(x), "head" | "script" | "style" | "template" | "noscript");
+            if self.kind(x) == Some(NodeKind::Element) && !hidden {
+                out.push(x);
+            }
+            n = if hidden { next_skipping(self, x, 0) } else { next_in_tree(self, x, 0) };
+        }
+        out.reverse();
+        out
+    }
+
     fn url(&self) -> String {
         if self.world.url.is_empty() { "about:blank".into() } else { self.world.url.clone() }
     }

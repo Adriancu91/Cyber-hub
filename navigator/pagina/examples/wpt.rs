@@ -22,6 +22,45 @@ const HOST: &str = "web-platform.test:8000";
 const REPORT: &str = "setup({output: false}); add_completion_callback(function (tests, status) { console.log('@@' + JSON.stringify([status.status, status.message || '', \
     tests.map(function (t) { return [t.name, t.status, t.message || '']; })])); });";
 
+/// The vendor part of testdriver: real input, given to the page the way the browser's window will give it.
+const VENDOR: &str = r#"
+(function () {
+  const I = window.__intrare, d = window.test_driver_internal;
+  const tick = () => new Promise((r) => setTimeout(r, 16));
+  const at = (x, y) => document.elementsFromPoint(x, y)[0] || document.documentElement;
+  const codes = { '\uE007': 'Enter', '\uE006': 'Enter', '\uE004': 'Tab', '\uE003': 'Backspace', '\uE008': 'Shift', '\uE009': 'Control', '\uE00A': 'Alt', '\uE00C': 'Escape', '\uE012': 'ArrowLeft',
+    '\uE013': 'ArrowUp', '\uE014': 'ArrowRight', '\uE015': 'ArrowDown', '\uE017': 'Delete', '\uE00D': ' ', '\uE03D': 'Meta' };
+  const key = (type, c) => { const k = codes[c] || c; I.key(type, k, k.length === 1 ? (/[a-z]/i.test(k) ? 'Key' + k.toUpperCase() : k === ' ' ? 'Space' : '') : k); };
+  d.in_automation = true;
+  d.click = async (el) => { I.mouse('move', el, 1, 1, 0); I.mouse('down', el, 1, 1, 0); I.mouse('up', el, 1, 1, 0); await tick(); };
+  d.send_keys = async (el, keys) => { el.focus(); for (const c of keys) { key('down', c); key('up', c); } await tick(); };
+  d.action_sequence = async (sources) => {
+    const n = Math.max(0, ...sources.map((s) => s.actions.length)), state = new Map();
+    for (let i = 0; i < n; i++) {
+      for (const s of sources) {
+        const a = s.actions[i];
+        if (!a || a.type === 'pause') continue;
+        if (s.type === 'key') { key(a.type === 'keyDown' ? 'down' : 'up', a.value); continue; }
+        const p = state.get(s.id) || { x: 0, y: 0, el: null, down: false };
+        state.set(s.id, p);
+        const touch = s.parameters && s.parameters.pointerType === 'touch';
+        if (a.type === 'pointerMove' || a.type === 'scroll') {
+          if (a.origin && typeof a.origin === 'object') { p.el = a.origin; p.x = a.x; p.y = a.y; } else if (a.origin === 'pointer') { p.x += a.x; p.y += a.y; } else { p.x = a.x; p.y = a.y; p.el = at(a.x, a.y); }
+          if (a.type === 'scroll') I.wheel(p.el, p.x, p.y, a.deltaX, a.deltaY);
+          else if (!touch) I.mouse('move', p.el, p.x, p.y, 0);
+          else if (p.down) I.touch('move', p.el, p.x, p.y, 0);
+        } else if (a.type === 'pointerDown') { p.down = true; if (touch) I.touch('start', p.el, p.x, p.y, 0); else I.mouse('down', p.el, p.x, p.y, a.button); }
+        else if (a.type === 'pointerUp') { p.down = false; if (touch) I.touch('end', p.el, p.x, p.y, 0); else I.mouse('up', p.el, p.x, p.y, a.button); }
+      }
+      await tick();
+    }
+  };
+  // No layout: the checks of "is it in view" cannot be made.
+  window.test_driver.click = (el) => d.click(el);
+  window.test_driver.send_keys = (el, keys) => d.send_keys(el, keys);
+})();
+"#;
+
 static ROOT: OnceLock<PathBuf> = OnceLock::new();
 /// Milliseconds the virtual clock is ahead.
 static AHEAD: AtomicU64 = AtomicU64::new(0);
@@ -40,6 +79,9 @@ fn load(url: &str) -> Option<String> {
     let path = path.split(['?', '#']).next()?.trim_start_matches('/');
     if path == "resources/testharnessreport.js" {
         return Some(REPORT.into());
+    }
+    if path == "resources/testdriver-vendor.js" {
+        return Some(VENDOR.into());
     }
     let bytes = std::fs::read(ROOT.get()?.join(path)).ok()?;
     Some(String::from_utf8_lossy(&bytes).into_owned())
@@ -191,6 +233,7 @@ fn one(t: &str) {
         Ok(p) => p,
         Err(e) => return println!("prelude: {e:?}"),
     };
+    page.enable_test_input();
     page.load();
     let verbose = std::env::var("V").is_ok();
     let start = Instant::now();
