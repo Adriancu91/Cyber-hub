@@ -1,1 +1,1 @@
-ocupat · început 2026-12-15 18:17 · sarcina: nota centrului 17:10 — resturile test262, apoi viteza (setul fix de 10 scripturi) · estimat gata: 21:00
+liber · terminat 2026-12-15 19:59 · următorul pas: lotul B0 din navigator/js/docs/PLAN-N3b.md (crate-ul navigator/pagina și trăsătura Pagina)
