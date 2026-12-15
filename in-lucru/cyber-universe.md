@@ -1,1 +1,1 @@
-ocupat · început 2026-12-15 18:36 · sarcina: P6-482 gata (2f74203a); P6-483 a cincea predare Navigator (C-199) · estimat gata: 21:25
+liber · terminat 2026-12-15 21:02 · următorul pas: candidatul și CI-ul lui 31cf17b (1.6 + 3.2); wip/tuf-std pasul 3 când îl predă laboratorul; 2.3 c după forma releului
