@@ -1,1 +1,1 @@
-ocupat · început 2026-12-15 08:36 · sarcina: P6-477 (C-197 nota 07:05: alocatorul parcurge 0,5–2 mil. noduri pe pas) · estimat gata: 11:06
+ocupat · început 2026-12-15 11:18 (aceeași sesiune, de la 08:36) · sarcina: P6-477 gata în cod (`cbdeee5`); P6-478 = rev-ul Cyber-GPU `0fc1265`, testul lung în QEMU rulează · estimat gata: 12:28
