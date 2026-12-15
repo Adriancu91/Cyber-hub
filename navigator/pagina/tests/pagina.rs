@@ -1,0 +1,205 @@
+//! Our own tests of the bridge: small pages, what they log, and that nothing a page does can bring the engine down.
+
+use cyber_pagina::arbore::Arbore;
+use cyber_pagina::{Limits, Node, Page, Pagina, Request, Resource, Response};
+use std::sync::atomic::{AtomicU64, Ordering};
+
+static CLOCK: AtomicU64 = AtomicU64::new(1_000_000);
+
+fn now() -> f64 {
+    CLOCK.load(Ordering::Relaxed) as f64
+}
+
+fn load(url: &str) -> Option<Resource> {
+    let body = match url {
+        "https://exemplu.ro/a.js" => "console.log('a.js', document.currentScript.src)",
+        "https://exemplu.ro/cadru.html" => "<p id=p>cadru<script>parent.postMessage([1, {x: 2}], '*')</script>",
+        "https://alt.ro/cadru.html" => "<script>try { parent.document } catch (e) { parent.postMessage(e.name, '*') }</script>",
+        _ => return None,
+    };
+    Some(Resource { url: String::new(), content_type: if url.ends_with(".js") { "text/javascript" } else { "text/html" }.into(), body: body.into() })
+}
+
+fn open(html: &str) -> Page<Arbore> {
+    let mut tree = Arbore::new(true);
+    tree.world.url = "https://exemplu.ro/pagina.html".into();
+    tree.world.now_ms = Some(now);
+    tree.world.load = Some(load);
+    tree.open(html);
+    let mut p = Page::new(tree, Limits { max_steps: 20_000_000, ..Limits::default() }).expect("the prelude runs");
+    p.load();
+    p
+}
+
+/// Runs the timers (the clock jumps) and gives back what was logged.
+fn lines(p: &mut Page<Arbore>) -> Vec<String> {
+    for _ in 0..1000 {
+        match p.next_timer() {
+            Some(ms) => {
+                CLOCK.fetch_add(ms.ceil() as u64, Ordering::Relaxed);
+                p.run_timer();
+            }
+            None => break,
+        }
+    }
+    p.page_mut().world.lines.drain(..).collect()
+}
+
+/// Tests share the stack needs of the parser (deep recursion is limited, but not small).
+fn run(f: fn()) {
+    std::thread::Builder::new().stack_size(256 << 20).spawn(f).unwrap().join().unwrap();
+}
+
+fn by_id(p: &Page<Arbore>, id: &str) -> Node {
+    let t = p.page();
+    let mut n = Some(t.document());
+    while let Some(x) = n {
+        if cyber_pagina::tree::attr(t, x, "id") == Some(id) {
+            return x;
+        }
+        n = cyber_pagina::tree::next_in_tree(t, x, t.document());
+    }
+    panic!("no element {id}")
+}
+
+#[test]
+fn nodes_and_selectors() {
+    run(|| {
+        let mut p = open(
+            "<!doctype html><title> Un  titlu </title><ul id=l><li class='a b'>unu<li>doi</ul><script>
+            const l = document.getElementById('l'), n = document.createElement('LI');
+            n.textContent = '<3'; l.append(n, 'text'); l.firstElementChild.classList.toggle('b');
+            console.log(document.title, l.children.length, l.innerHTML);
+            console.log(document.querySelector('ul > li:nth-child(2)').textContent, document.querySelectorAll('li:not(.a)').length);
+            try { document.querySelector('li[') } catch (e) { console.log(e.name) }
+            try { l.appendChild(document.body) } catch (e) { console.log(e.name, e instanceof DOMException, e instanceof Error) }</script>",
+        );
+        let out = lines(&mut p);
+        assert_eq!(out[0], "Un titlu 3 <li class=\"a\">unu</li><li>doi</li><li>&lt;3</li>text");
+        assert_eq!(out[1..], ["doi 2", "SyntaxError", "HierarchyRequestError true true"]);
+    });
+}
+
+#[test]
+fn scripts_run_in_order() {
+    run(|| {
+        let mut p = open(
+            "<script>console.log(1, document.readyState); document.addEventListener('DOMContentLoaded', () => console.log('dcl'));
+            onload = () => console.log('load', document.readyState); Promise.resolve().then(() => console.log('job'))</script>
+            <script src=a.js></script><script defer src=a.js></script><script>console.log(2); setTimeout(() => console.log('timer'))</script>
+            <script>throw new TypeError('rau')</script><script>onerror = (m) => { console.log('prins', m); return true }; nu_exista()</script>",
+        );
+        let a = "a.js https://exemplu.ro/a.js";
+        assert_eq!(
+            lines(&mut p),
+            ["1 loading", "job", a, "2", "Uncaught TypeError: rau", "prins Uncaught ReferenceError: nu_exista is not defined", a, "dcl", "load complete", "timer"]
+        );
+    });
+}
+
+#[test]
+fn user_input() {
+    run(|| {
+        let mut p = open(
+            "<form id=f><label id=e for=c>bifa</label><input type=checkbox id=c><input id=t name=t><button id=b>ok</button></form><script>
+            c.onchange = () => console.log('change', c.checked); f.onsubmit = (e) => { e.preventDefault(); console.log('submit', new FormData(f).get('t')) };
+            t.addEventListener('input', (e) => console.log(e.inputType, t.value)); t.addEventListener('change', () => console.log('schimbat'));</script>",
+        );
+        for id in ["e", "t"] {
+            let n = Some(by_id(&p, id));
+            for k in ["move", "down", "up"] {
+                p.mouse(k, n, 1.0, 1.0, 0);
+            }
+        }
+        for k in ["a", "b", "Backspace", "Enter"] {
+            p.key(true, k, "");
+            p.key(false, k, "");
+        }
+        assert_eq!(lines(&mut p), ["change true", "insertText a", "insertText ab", "deleteContentBackward a", "schimbat", "submit a"]);
+    });
+}
+
+#[test]
+fn frames_are_separate() {
+    run(|| {
+        let mut p = open(
+            "<script>onmessage = (e) => console.log(JSON.stringify(e.data), e.origin)</script><iframe id=a src=cadru.html></iframe><iframe id=b src=https://alt.ro/cadru.html></iframe>
+            <script>onload = () => { console.log(a.contentDocument.getElementById('p').firstChild.data, a.contentWindow.Array === Array, b.contentDocument);
+            try { b.contentWindow.document } catch (e) { console.log(e.name) } }</script>",
+        );
+        assert_eq!(
+            lines(&mut p),
+            ["cadru false null", "SecurityError", "[1,{\"x\":2}] https://exemplu.ro", "\"SecurityError\" https://alt.ro"]
+        );
+    });
+}
+
+#[test]
+fn fetch_and_cors() {
+    run(|| {
+        let mut p = open(
+            "<script>const t = (u, o) => fetch(u, o).then((r) => r.text()).then((x) => console.log(u, x), (e) => console.log(u, e.name));
+            t('/a'); t('https://alt.ro/nu'); t('https://alt.ro/da'); t('/muta', { method: 'POST', body: 'x' })</script>",
+        );
+        let reply = |status, h: &[(&str, &str)], body: &str| Response {
+            status,
+            status_text: String::new(),
+            headers: h.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(),
+            body: body.into(),
+        };
+        loop {
+            let asked: Vec<Request> = p.page_mut().world.requests.drain(..).collect();
+            if asked.is_empty() {
+                break;
+            }
+            for r in asked {
+                let a = match r.url.as_str() {
+                    "https://alt.ro/da" => reply(200, &[("Access-Control-Allow-Origin", "*")], "voie"),
+                    "https://exemplu.ro/muta" => reply(302, &[("Location", "/b")], ""),
+                    u => reply(200, &[], &format!("{} {u}", r.method)),
+                };
+                p.response(r.id, Ok(a));
+            }
+        }
+        let mut out = lines(&mut p);
+        out.sort();
+        assert_eq!(out, ["/a GET https://exemplu.ro/a", "/muta GET https://exemplu.ro/b", "https://alt.ro/da voie", "https://alt.ro/nu TypeError"]);
+    });
+}
+
+#[test]
+fn addresses() {
+    for (r, b, want) in [
+        ("../x?q#h", "http://A.ro:80/p/q/r", Some("http://a.ro/p/x?q#h")),
+        ("//b.ro", "https://a.ro/", Some("https://b.ro/")),
+        ("http://0x7f.1/", "about:blank", Some("http://127.0.0.1/")),
+        ("http://[1:0:0:2::3]/", "about:blank", Some("http://[1:0:0:2::3]/")),
+        ("http://ț.ro", "about:blank", Some("http://xn--0la.ro/")),
+        ("http://a b/", "about:blank", None),
+        ("x", "mailto:a@b", None),
+    ] {
+        assert_eq!(cyber_pagina::url::resolve(r, b).as_deref(), want, "{r} against {b}");
+    }
+}
+
+/// Broken markup, deep trees, endless scripts and recursion: an error in the log, never a panic.
+#[test]
+fn nothing_brings_it_down() {
+    run(|| {
+        let deep = "<div>".repeat(20_000);
+        for html in [
+            "<script>while (true);</script><script>console.log('viu')</script>",
+            "<script>function f() { f() } f()</script><script>console.log('viu')</script>",
+            "<script>let d = document.body ?? document.documentElement; for (let i = 0; i < 5000; i++) d = d.appendChild(document.createElement('p')); d = document.cloneNode(true).textContent</script><script>console.log('viu')</script>",
+            "<script>addEventListener('x', () => dispatchEvent(new Event('x'))); dispatchEvent(new Event('x'))</script><script>console.log('viu')</script>",
+            "<script>const o = new MutationObserver(() => {}); o.observe(document, { subtree: true, childList: true }); document.documentElement.innerHTML = '<table><td><svg><p></table>&#x110000;&#0;'; console.log('viu')</script>",
+            "<script>try { new DOMParser().parseFromString('<a><b></a>', 'text/xml').querySelector(':is(,x,[)') } catch {} console.log('viu')</script>",
+            "<!doctype <html><script><!--\n</scr</script><table><tr><select><option></table></b></i><!-- <script>console.log('nu')</script>",
+            deep.as_str(),
+        ] {
+            let mut p = open(html);
+            let out = lines(&mut p);
+            assert!(!html.contains("viu") || out.iter().any(|l| l == "viu"), "{html:.80}: {out:?}");
+        }
+    });
+}

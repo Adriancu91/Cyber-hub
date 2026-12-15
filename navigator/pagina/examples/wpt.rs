@@ -115,6 +115,8 @@ fn load_text(url: &str) -> Option<String> {
         return None;
     }
     let path = path.split(['?', '#']).next()?.trim_start_matches('/');
+    // The WPT server gives this file under another name.
+    let path = if path == "resources/WebIDLParser.js" { "resources/webidl2/lib/webidl2.js" } else { path };
     if path == "resources/testharnessreport.js" {
         return Some(REPORT.into());
     }

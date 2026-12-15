@@ -4,7 +4,7 @@ const NONE = 0, CAPTURING_PHASE = 1, AT_TARGET = 2, BUBBLING_PHASE = 3;
 let trustedEvent = false;
 
 class Event {
-  constructor(type, init) {
+  constructor(type, init = undefined) {
     need(arguments, 1);
     const t = str(type), d = dict(init);
     const s = {
@@ -86,7 +86,7 @@ const CONVERT = {
 };
 function eventClass(name, Parent, members, extra = {}, options = {}) {
   const C = { [name]: class extends Parent {
-    constructor(type, init) {
+    constructor(type, init = undefined) {
       need(arguments, 1);
       super(type, init);
       const s = S(this), d = dict(init);
@@ -405,6 +405,8 @@ function invoke(e, event, i, capture) {
 }
 /** The window a target belongs to (undefined = none any more). */
 const windowOf = (s) => (s.k !== undefined ? docState(s).view : s.api !== undefined ? s.self : win);
+/** "Clean up after running script": the promise jobs run as soon as no script of the page is at work. */
+const cleanUp = () => { if (--X.depth === 0) checkpoint(); };
 function innerInvoke(e, event, list, step, capture) {
   let found = false;
   const w = windowOf(step.state), ws = w ? S(w) : null;
@@ -417,6 +419,7 @@ function innerInvoke(e, event, list, step, capture) {
     const before = ws?.event, running = X.running;
     if (ws) { X.running = w; ws.event = step.inShadow ? undefined : event; }
     if (l.passive) e.passive = true;
+    X.depth++;
     try {
       if (l.handler) l.handler(event, e);
       else if (typeof l.callback === 'function') rApply(l.callback, e.current, [event]);
@@ -426,6 +429,7 @@ function innerInvoke(e, event, list, step, capture) {
         rApply(f, l.callback, [event]);
       }
     } catch (x) { reportException(x, w ?? win); }
+    cleanUp();
     e.passive = false;
     if (ws) { ws.event = before; X.running = running; }
     if (e.stopNow) return found;

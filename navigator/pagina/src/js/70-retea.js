@@ -21,7 +21,7 @@ class URL {
     X.blobs.set(id, s);
     return id;
   }
-  static revokeObjectURL(url) { need(arguments, 1); X.blobs.delete(str(url).split('#')[0]); }
+  static revokeObjectURL(url) { need(arguments, 1); X.blobs.delete(str(url)); }
   get href() { return S(this).parts[HREF]; }
   set href(v) { const s = S(this), p = hUrlParse(usv(v), null); if (p === null) throw new TypeError(`'${str(v)}' is not a valid address`); s.parts = p; refreshParams(s); }
   get origin() { return S(this).parts[ORIGIN]; }
@@ -214,7 +214,7 @@ class Blob {
     return brand(oCreate(Blob.prototype), { blob: true, bytes: s.bytes.slice(a, Math.max(a, b)), type: blobType(str(type)) });
   }
   stream() { const b = blobArg(this).bytes; return byteStream(() => b); }
-  async text() { return utf8Text(blobArg(this).bytes); }
+  async text() { return utf8Text(blobArg(this).bytes).replace(/^\ufeff/, ''); }
   async arrayBuffer() { return blobArg(this).bytes.slice().buffer; }
   async bytes() { return blobArg(this).bytes.slice(); }
 }

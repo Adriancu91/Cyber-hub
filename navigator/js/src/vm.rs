@@ -382,6 +382,8 @@ pub struct Vm {
     pub script_name: alloc::string::String,
     /// The host's own script for the start of every realm (`Engine::set_prelude`).
     pub prelude: Option<Rc<Code>>,
+    /// The job queue is being emptied (a checkpoint inside it does nothing).
+    pub in_jobs: bool,
     /// The last exception handed to the host (`Engine::take_thrown`).
     pub last_thrown: Option<Value>,
     /// The legacy RegExp static values (input, lastMatch, lastParen, leftContext, rightContext, $1-$9);
@@ -496,6 +498,7 @@ impl Vm {
             module_async_count: 0,
             script_name: alloc::string::String::new(),
             last_thrown: None,
+            in_jobs: false,
             prelude: None,
             regexp_statics: Default::default(),
             cur_realm: 0,
@@ -6726,6 +6729,30 @@ fn same_value_static(a: &Value, b: &Value) -> bool {
     }
 }
 
+
+/// `checkpoint()`: "perform a microtask checkpoint" in the middle of the host's own script, for example between
+/// two listeners of an event. Does nothing while the queue is already being emptied.
+pub fn checkpoint(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    if vm.in_jobs {
+        return Ok(Value::Undefined);
+    }
+    vm.in_jobs = true;
+    let depth = vm.native_depth;
+    // Called straight from a script the host started: no native code holds values, the collector may run.
+    if depth == 2 {
+        vm.native_depth = 0;
+    }
+    let mut r = Ok(Value::Undefined);
+    while let Some(job) = vm.next_job() {
+        if vm.charge().is_err() || (crate::promise::run_job(vm, job).is_err() && vm.fatal.is_some()) {
+            r = Err(Value::Empty);
+            break;
+        }
+    }
+    vm.native_depth = depth;
+    vm.in_jobs = false;
+    r
+}
 
 /// `make_realm(...args)` (see `Engine::run_prelude`).
 pub fn make_realm(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {

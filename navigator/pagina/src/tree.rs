@@ -229,6 +229,12 @@ pub trait Pagina {
     fn request_now(&mut self, _r: Request) -> Option<Response> {
         None
     }
+    /// What a site (`origin`) has kept: `localStorage` (`local`) or this tab's `sessionStorage`.
+    fn storage(&mut self, _local: bool, _origin: &str) -> Vec<(String, String)> {
+        Vec::new()
+    }
+    /// One change: `value` `None` = the key is removed, `key` `None` = everything is.
+    fn set_storage(&mut self, _local: bool, _origin: &str, _key: Option<&str>, _value: Option<&str>) {}
     /// An external script or the page of a frame, by absolute address, redirects followed.
     fn load(&mut self, _url: &str) -> Option<Resource> {
         None

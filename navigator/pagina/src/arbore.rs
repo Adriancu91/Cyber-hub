@@ -61,6 +61,7 @@ pub struct Arbore {
     /// What the page's parser has inserted (`Some` while it works).
     log: Option<Vec<Node>>,
     parsed: Vec<Node>,
+    random: u64,
     pub world: World,
 }
 
@@ -73,7 +74,7 @@ impl Default for Arbore {
 impl Arbore {
     /// A page with an empty document (node 0).
     pub fn new(html: bool) -> Self {
-        let mut a = Arbore { items: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), log: None, parsed: Vec::new(), world: World::default() };
+        let mut a = Arbore { items: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), log: None, parsed: Vec::new(), random: 0x9E37_79B9_7F4A_7C15, world: World::default() };
         a.new_document(html);
         a
     }
@@ -415,6 +416,14 @@ impl Pagina for Arbore {
     }
     fn now_ms(&mut self) -> f64 {
         self.world.now_ms.map_or(0.0, |f| f())
+    }
+    /// SplitMix64 (public domain algorithm), mixed with the clock.
+    fn random_u64(&mut self) -> u64 {
+        self.random = self.random.wrapping_add(0x9E37_79B9_7F4A_7C15) ^ (self.now_ms() as u64) << 20;
+        let mut z = self.random;
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        z ^ (z >> 31)
     }
     fn log(&mut self, text: &str) {
         self.world.lines.push(text.to_string());

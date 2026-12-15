@@ -29,6 +29,8 @@ function addTimer(f, delay, repeat, args, nested = 0) {
   timers.set(id, { id, win, f, ms, repeat, args, at: hNow() + ms, nested });
   return id;
 }
+/** A timer asked for by the page itself. */
+const pageTimer = (id) => { timers.get(id).page = true; return id; };
 const handlerArg = (f) => (typeof f === 'function' ? f : str(f));
 function nextTimer() {
   let best = null;
@@ -42,32 +44,90 @@ function runTimer() {
   X.nesting = t.nested + 1;
   const w = S(t.win), running = X.running;
   X.running = t.win;
+  // The browser's own tasks (`page` not set) let the promise jobs run between the listeners they call.
+  if (t.page) X.depth++;
   try {
     if (typeof t.f === 'function') rApply(t.f, t.win, t.frame ? [w.api.now()] : t.args);
     else w.api.run(t.f);
-  } catch (x) { reportException(x, t.win); } finally { X.nesting = 0; X.running = running; }
+  } catch (x) { reportException(x, t.win); } finally { if (t.page) X.depth--; X.nesting = 0; X.running = running; }
   return true;
 }
 
-// ---- storage for one page: kept in memory until the network lot (B5)
+// ---- localStorage and sessionStorage (HTML 12.2): one map per site, shared by its frames; the page engine keeps them
 
+const QUOTA = 5 * 1024 * 1024;
+/** The map of this document's site: { map, size }. */
+function area(kind) {
+  const d = S(document), o = originOf(d);
+  if (o.startsWith('null:')) fail('SecurityError', 'This document has no storage');
+  const key = `${kind} ${o}`;
+  let a = X.storage.get(key);
+  if (!a) {
+    const map = new Map(), old = hStored(kind === 'local', o);
+    let size = 0;
+    for (let i = 0; i + 1 < old.length; i += 2) { map.set(old[i], old[i + 1]); size += old[i].length + old[i + 1].length; }
+    X.storage.set(key, (a = { map, size, kind, origin: o, users: [] }));
+  }
+  return a;
+}
+/** Changes one entry (value null = removes it) and tells the other windows of the site. */
+function store(s, k, v) {
+  const { a } = s, old = a.map.get(k) ?? null;
+  if (old === v) return;
+  if (v !== null) {
+    const size = a.size + v.length + (old === null ? k.length : -old.length);
+    if (size > QUOTA) throw new QuotaExceededError('The storage is full', { quota: QUOTA, requested: size });
+    a.size = size; a.map.set(k, v);
+  } else { a.size -= k.length + old.length; a.map.delete(k); }
+  hStore(a.kind === 'local', a.origin, k, v);
+  storageEvent(s, k, old, v);
+}
+function storageEvent(s, key, oldValue, newValue) {
+  const url = S(document).url;
+  for (const [w, o] of s.a.users) {
+    if (w === win || S(w).dead) continue;
+    addTimer(() => { if (!S(w).dead) dispatch(S(w), w, S(w).api.event('StorageEvent', 'storage', { key, oldValue, newValue, url, storageArea: o })); }, 0, false, []);
+  }
+}
+class QuotaExceededError extends DOMException {
+  constructor(message = '', options = undefined) { super(message, 'QuotaExceededError'); const d = dict(options), s = S(this); s.quota = d.quota === undefined ? null : +d.quota; s.requested = d.requested === undefined ? null : +d.requested; }
+  get quota() { return S(this).quota; }
+  get requested() { return S(this).requested; }
+}
+idl(QuotaExceededError);
 class Storage {
   constructor() { illegal(); }
-  get length() { return S(this).map.size; }
-  key(i) { need(arguments, 1); return [...S(this).map.keys()][i >>> 0] ?? null; }
-  getItem(k) { need(arguments, 1); return S(this).map.get(str(k)) ?? null; }
-  setItem(k, v) { need(arguments, 2); S(this).map.set(str(k), str(v)); }
-  removeItem(k) { need(arguments, 1); S(this).map.delete(str(k)); }
-  clear() { S(this).map.clear(); }
+  get length() { return S(this).a.map.size; }
+  key(i) { need(arguments, 1); return [...S(this).a.map.keys()][i >>> 0] ?? null; }
+  getItem(k) { need(arguments, 1); return S(this).a.map.get(str(k)) ?? null; }
+  setItem(k, v) { need(arguments, 2); store(S(this), str(k), str(v)); }
+  removeItem(k) { need(arguments, 1); const s = S(this), n = str(k); if (s.a.map.has(n)) store(s, n, null); }
+  clear() {
+    const s = S(this), { a } = s;
+    if (a.map.size === 0) return;
+    a.map.clear(); a.size = 0;
+    hStore(a.kind === 'local', a.origin, null, null);
+    storageEvent(s, null, null, null);
+  }
 }
 idl(Storage);
-const storageHandler = listHandler({
-  items: () => [], named: (s, k) => s.map.get(k), names: (s) => [...s.map.keys()], setNamed: (s, k, v) => s.map.set(k, str(v)), deleteNamed: (s, k) => s.map.delete(k),
-});
-storageHandler.get = (t, k, r) => (typeof k !== 'string' || k in t ? rGet(t, k, r) : S(t).map.get(k));
-storageHandler.set = (t, k, v, r) => { if (typeof k !== 'string') return rSet(t, k, v); S(t).map.set(k, str(v)); return true; };
-const storage = (map) => makeList(Storage.prototype, storageHandler, { map });
-const localStore = storage(X.local), sessionStore = storage(X.session);
+/** Every name is a key, numbers too; only the members of the prototype come first. */
+const storageHandler = {
+  get: (t, k, r) => (typeof k !== 'string' || k in t ? rGet(t, k, r) : S(t).a.map.get(k)),
+  has: (t, k) => k in t || (typeof k === 'string' && S(t).a.map.has(k)),
+  set(t, k, v, r) { if (typeof k !== 'string') return rSet(t, k, v); store(S(t), k, str(v)); return true; },
+  deleteProperty(t, k) { const s = S(t); if (typeof k === 'string' && !(k in t) && s.a.map.has(k)) { store(s, k, null); return true; } return Reflect.deleteProperty(t, k); },
+  defineProperty(t, k, d) { if (typeof k !== 'string') return Reflect.defineProperty(t, k, d); if ('get' in d || 'set' in d) return false; store(S(t), k, str(d.value)); return true; },
+  getOwnPropertyDescriptor(t, k) { if (typeof k !== 'string' || k in t) return oGetDesc(t, k); const v = S(t).a.map.get(k); return v === undefined ? undefined : { value: v, writable: true, enumerable: true, configurable: true }; },
+  ownKeys(t) { return [...[...S(t).a.map.keys()].filter((k) => !(k in t)), ...rOwnKeys(t)]; },
+  preventExtensions: () => false,
+};
+function newStorage(kind) {
+  const a = area(kind), o = makeList(Storage.prototype, storageHandler, { a });
+  a.users.push([win, o]);
+  return o;
+}
+let localStore = null, sessionStore = null;
 const { cookies } = X;
 const cookieText = () => [...cookies].map(([k, v]) => (k ? `${k}=${v}` : v)).join('; ');
 function setCookie(text) {
@@ -209,7 +269,7 @@ brand(win, {
   listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, customNames: customNamesHere,
   api: {
     report: (e) => reportException(e), Function, now: performanceNow,
-    run(text) { const r = X.running; X.running = win; try { runText(text); } catch (x) { reportException(x); } finally { X.running = r; } },
+    run(text) { const r = X.running; X.running = win; X.depth++; try { runText(text); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
     evaluate(text) { const r = X.running; X.running = win; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; } },
     event: (name, type, init) => makeEvent(win[name], type, init),
     get document() { return document; },
@@ -239,13 +299,13 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   const computed = new Map();
   const bar = { visible: true };
   const functions = {
-    setTimeout(f, ms = 0, ...args) { need(arguments, 1); return addTimer(handlerArg(f), ms, false, args, X.nesting); },
-    setInterval(f, ms = 0, ...args) { need(arguments, 1); return addTimer(handlerArg(f), ms, true, args, X.nesting); },
+    setTimeout(f, ms = 0, ...args) { need(arguments, 1); return pageTimer(addTimer(handlerArg(f), ms, false, args, X.nesting)); },
+    setInterval(f, ms = 0, ...args) { need(arguments, 1); return pageTimer(addTimer(handlerArg(f), ms, true, args, X.nesting)); },
     clearTimeout(id = 0) { timers.delete(id | 0); },
     clearInterval(id = 0) { timers.delete(id | 0); },
-    requestAnimationFrame(f) { need(arguments, 1); if (typeof f !== 'function') throw new TypeError('not a function'); const id = addTimer(f, 16, false, []); timers.get(id).frame = true; return id; },
+    requestAnimationFrame(f) { need(arguments, 1); if (typeof f !== 'function') throw new TypeError('not a function'); const id = pageTimer(addTimer(f, 16, false, [])); timers.get(id).frame = true; return id; },
     cancelAnimationFrame(id) { timers.delete(id | 0); },
-    requestIdleCallback(f) { need(arguments, 1); return addTimer(() => f({ didTimeout: false, timeRemaining: () => 10 }), 1, false, []); },
+    requestIdleCallback(f) { need(arguments, 1); return pageTimer(addTimer(() => f({ didTimeout: false, timeRemaining: () => 10 }), 1, false, [])); },
     cancelIdleCallback(id) { timers.delete(id | 0); },
     queueMicrotask(f) { need(arguments, 1); if (typeof f !== 'function') throw new TypeError('not a function'); microtask(() => { try { f(); } catch (x) { reportException(x); } }); },
     reportError(e) { need(arguments, 1); reportException(e); },
@@ -299,7 +359,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   }
   let opener = null, windowName = '', status = '';
   const plain = {
-    history: [() => history], navigator: [() => navigator], clientInformation: [() => navigator], customElements: [() => registry], localStorage: [() => localStore], sessionStorage: [() => sessionStore],
+    history: [() => history], navigator: [() => navigator], clientInformation: [() => navigator], customElements: [() => registry], localStorage: [() => (localStore ??= newStorage('local'))], sessionStorage: [() => (sessionStore ??= newStorage('session'))],
     frameElement: [() => (frame && sameOrigin(S(document), docState(frame.element)) && !S(win).dead ? frame.element.self : null)], closed: [() => false], isSecureContext: [() => /^(https|file):/.test(S(document).url)], opener: [() => opener, (v) => { opener = v; }], name: [() => windowName, (v) => { windowName = str(v); }],
     status: [() => status, (v) => { status = str(v); }], crossOriginIsolated: [() => false],
   };
@@ -372,8 +432,8 @@ function pageState(id, state) {
 if (!frame) {
   hOn('prepare', (id) => { X.version++; return prepareScript(S(wrap(id))); });
   hOn('parsed', parsed);
-  hOn('scriptStart', (id, module) => { X.version++; const d = docState(S(wrap(id))); d.currentScript = module ? null : wrap(id); d.writePoint = null; X.running = d.view ?? win; });
-  hOn('scriptEnd', (id, ok, external) => { docState(S(wrap(id))).currentScript = null; X.running = win; if (external) fireOn(wrap(id), ok ? 'load' : 'error'); });
+  hOn('scriptStart', (id, module) => { X.version++; const d = docState(S(wrap(id))); d.currentScript = module ? null : wrap(id); d.writePoint = null; X.running = d.view ?? win; X.depth++; });
+  hOn('scriptEnd', (id, ok, external) => { if (X.depth > 0) X.depth--; docState(S(wrap(id))).currentScript = null; X.running = win; if (external) fireOn(wrap(id), ok ? 'load' : 'error'); });
   hOn('nextScript', () => waitingScripts.shift());
   hOn('scriptWindow', (id) => docState(S(wrap(id))).view);
   hOn('scriptUrl', (id) => { const s = S(wrap(id)), src = hAttr(id, 'src'), d = docState(s); return src === null ? d.url : hResolve(src, baseUrl(d)) ?? ''; });

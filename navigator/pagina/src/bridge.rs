@@ -40,7 +40,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store,
 );
 
 /// The engine's host: the page, plus the functions the prelude has registered.
@@ -442,6 +442,15 @@ impl<P: Pagina + 'static> Bridge<P> {
                 p.request(request(a, num(a, 0) as u32, 1));
                 V::Undefined
             }
+            Op::stored => V::List(p.storage(flag(a, 0), text(a, 1)).into_iter().flat_map(|(k, v)| [V::String(k), V::String(v)]).collect()),
+            Op::store => {
+                let some = |i| match a.get(i) {
+                    Some(V::String(t)) => Some(t.as_str()),
+                    _ => None,
+                };
+                p.set_storage(flag(a, 0), text(a, 1), some(2), some(3));
+                V::Undefined
+            }
             Op::cancel => {
                 p.cancel_request(num(a, 0) as u32);
                 V::Undefined
@@ -565,6 +574,7 @@ impl<P: Pagina + 'static> Page<P> {
         let v = match r {
             Ok(v) => v,
             Err(e) => {
+                self.engine.new_task();
                 self.page_mut().log(&format!("[{name}] {}", describe(&e)));
                 V::Undefined
             }
@@ -596,6 +606,8 @@ impl<P: Pagina + 'static> Page<P> {
     /// `element` = the script element, when there is one (its window gets the error).
     fn finish(&mut self, r: Result<(), JsError>, element: Option<Node>) -> Result<(), JsError> {
         if let Err(e) = &r {
+            // The report is work of ours: it has its own budget, even when the script has used up its one.
+            self.engine.new_task();
             let value = self.engine.take_thrown();
             let known = value.is_some();
             self.hook("error", &[V::String(describe(e)), value.unwrap_or(V::Undefined), V::Bool(known), some(element)]);

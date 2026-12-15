@@ -270,10 +270,15 @@ impl<H: Host> Engine<H> {
         Ok(())
     }
 
-    /// Runs the prelude here: its function is called with `make_realm` and `args`. `make_realm(...more)` makes a new
+    /// Runs the prelude here: its function is called with `make_realm` and `args`. `make_realm.checkpoint()` empties
+    /// the job queue at once. `make_realm(...more)` makes a new
     /// realm, runs the prelude there as `f(make_realm, ...more)` and returns what that returns.
     pub fn run_prelude(&mut self, args: &[HostValue]) -> Result<HostValue, JsError> {
         let maker = value::Value::Obj(self.vm.make_native("", 0, vm::make_realm, false));
+        let check = self.vm.make_native("checkpoint", 0, vm::checkpoint, false);
+        if let value::Value::Obj(m) = &maker {
+            let _ = self.vm.define_own_property(*m, value::PropKey::from_str("checkpoint"), object::Desc::data(value::Value::Obj(check), false, false, false));
+        }
         let mut a = alloc::vec![maker];
         for v in args {
             a.push(self.vm.from_host_value(v.clone()));
@@ -349,6 +354,13 @@ impl<H: Host> Engine<H> {
 
     /// Runs queued jobs (promise reactions) until the queue is empty.
     pub fn run_jobs(&mut self) -> Result<(), JsError> {
+        self.vm.in_jobs = true;
+        let r = self.run_all_jobs();
+        self.vm.in_jobs = false;
+        r
+    }
+
+    fn run_all_jobs(&mut self) -> Result<(), JsError> {
         while let Some(job) = self.vm.next_job() {
             if let Err(e) = self.vm.charge() {
                 self.vm.jobs.clear();
