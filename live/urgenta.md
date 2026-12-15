@@ -8,3 +8,4 @@ Format: `- <nr> · nou · opreste|opreste-acum|reporneste · <motiv scurt>`
 
 - 1 · gata · opreste · proba C-200 (cand-691c, testul 2) · 2026-12-14 18:15 · rezultat: oprire sigura dupa 67 s: lucrul s-a incheiat (punctul de control si raportul scrise de el); repornesc (Windows revine)
 - 2 · gata · opreste-acum · proba C-200 nivelul 2 (cand-708a) · 2026-12-15 07:25 · rezultat: oprit de urgenta (C-200, cererea 2): fara punct de control nou (ramane ultimul bun); repornesc (Windows revine)
+- 3 · nou · reporneste · proba C-200 nivelul 3 (cand-708a)
