@@ -25,7 +25,7 @@ Numerele din paranteză sunt pașii din plan. Bancul și candidații merg mereu,
 | 7 | **(5.1, 5.2, 5.3)** Documente .docx cu formatare, tabele, imagini + export PDF; foi .xlsx cu formule; PDF cu adnotări și formulare; .pptx (vedere). Proba: fișierele suitei office. | 4 | de făcut |
 | 8 | **(5.4, 5.5)** Imprimarea prin rețea + butonul „Imprimă” (documente, PDF, navigator); scanarea dacă e cazul. Partea de sistem (USB, coada) = sesiunea OS. | D4 (modelul imprimantei) | așteaptă D4 |
 | 9 | **(N-rețea, N4)** TLS 1.2, HTTP/2, compresie, cache; SVG, canvas, video / audio libere, WebSocket, izolarea filelor, same-origin, CSP, blocarea reclamelor, căutare în pagină, zoom, istoric, imprimarea paginii. | 6 | de făcut |
-| 10 | **(5.6)** E-mailul. | D5 | așteaptă D5 |
+| 10 | **(5.6)** E-mailul — **D5 = ambele** (Adrian 15 dec 18:24): unealtă proprie simplă în OS (IMAP + SMTP cu TLS, citit / scris / atașamente) și webmail prin navigator (după N3b). | D5 ✓ | de făcut după 4.3 |
 | 11 | **(N5, N-poartă)** WebAssembly, baze de date în pagină, criptografie, fire de lucru, apeluri; apoi lista de site-uri a lui Adrian (D2), bara ≥ 90 %. | 9, D2 | de făcut |
 | 12 | Wi-Fi pasul 6, pe placa reală (Intel AX201). | „DA”-ul lui Adrian + firmware-ul descărcat de el | așteaptă |
 | — | La cerere: simulările pentru Kronos; ziua uneltelor pe workstation (5.7), cu centrul. | cererea centrului | — |

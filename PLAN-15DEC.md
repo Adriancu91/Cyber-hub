@@ -28,8 +28,8 @@ Verificarea: rutina „Centrul — tura de control” (din 2 în 2 ore) urmăre�
 | A12 | Navigator | viteza, fusurile orare; N3b după D2 | continuu | `stare/navigator.md` |
 
 ## Ce așteaptă de la Adrian (fără grabă)
-- **D2:** lista de 15–20 de site-uri pentru navigator (deblochează N3b).
-- **D4:** modelul imprimantei · **D5:** e-mailul (unealtă proprie sau prin navigator).
+- **D2 ✓ (15 dec 18:24):** 13 site-uri (DECIZII); N3b deblocat. Netflix: redarea cere DRM licențiat — doar navigarea.
+- **D4:** modelul imprimantei · **D5 ✓:** ambele variante.
 - La vizită: BIOS „pornește după pană de curent” și ordinea de pornire (3.4); priza comandată (opțional).
 
 ## Regulile turei de control (rutina centrului)
