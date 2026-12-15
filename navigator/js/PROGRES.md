@@ -7,7 +7,7 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 2026-12-15 · **48 941 / 48 974 = 99,9 %** · language 23 950 / 23 979 (99,9 %) · built-ins 23 907 / 23 909 (100,0 %, rotunjit) · annexB 1 084 / 1 086 (99,8 %)
 (0 căderi; măsurătoarea întreagă ~10 min pe 2 nuclee)
 (ce lipsește, 33 de teste: decoratorii (propunere, nu e în standard) 22, șirurile cu surogate singure în textul sursă 6, `import source` din `<module source>` 3, `decodeURI` peste bugetul de pași 2)
-Testul de viteză (`cargo run --release --example viteza`, fixat la J4): **≈ 4 900 ms** (mașina din cloud variază ±30 %).
+Testul de viteză (`cargo run --release --example viteza`, fixat la J4): **≈ 1 120 ms** (15 dec, după J5-22; înainte 4 560 ms pe aceeași mașină, în aceeași sesiune; mașina din cloud variază ±30 %).
 
 Rulatorul (15 dec, fără să schimbe măsura): citește și antetele cu sfârșit de rând CR, ține cont de `CanBlockIsFalse`, rulează agenții `$262.agent` pe fire separate; bugetul de pași al testului e același.
 
@@ -56,7 +56,7 @@ Rulatorul (15 dec, fără să schimbe măsura): citește și antetele cu sfârș
 | 2026-12-15 | J5-19 | `Temporal` partea 2: `Instant`, `ZonedDateTime` (UTC și decalaje fixe), `Now`, `Date.prototype.toTemporalInstant` | gata: `Temporal` 4 628 / 4 628, `Date` 610 / 610 |
 | 2026-12-15 | J5-20 | resturile mărunte din J5: `String.prototype.normalize` (NFC / NFD / NFKC / NFKD, tabele Unicode 17 generate) și `localeCompare` pe formele canonice, contextul din `JSON.parse` (`source`), `RegExp` cu `v` + `i`, `with` peste `Proxy`, `Array.length`, modulele `bytes`, textul sursă în `Function.prototype.toString`, evaluarea modulelor cu `await` la nivelul de sus exact în ordinea standardului (16.2.1.5.3), `import()` care pornește evaluarea într-o sarcină de după | gata: din ~60 de resturi mai sunt 11 |
 | 2026-12-15 | J5-21 | memoria `SharedArrayBuffer` împărțită între motoare (agenți), `Atomics.wait` / `notify` / `waitAsync` adevărate, `$262.agent` în rulator (fiecare agent = un motor pe firul lui) | gata: `Atomics` + `SharedArrayBuffer` 493 / 493 |
-| 2026-12-15 | J5-22 | viteza: variabilele globale cu ținere de minte a locului, aritmetica directă pe numere, obiectele mici fără index | în lucru |
+| 2026-12-15 | J5-22 | viteza: variabilele globale cu ținere de minte a locului, aritmetica directă pe numere, obiectele mici fără index, bucla strânsă pentru instrucțiunile simple; două locuri unde compilatorul nu știa de nume (funcții care se cheamă între ele, `eval` în parametri) | gata: testul de viteză 4 560 → 1 120 ms, test262 neschimbat (48 941) |
 
 ## Un rând pe sesiune
 | Data | Lot | Trecute / total | Procent |
@@ -74,4 +74,4 @@ Rulatorul (15 dec, fără să schimbe măsura): citește și antetele cu sfârș
 | 2026-12-14 | J3-1 … J3-6, J4-1, J4-2 (clase, generatoare, `Promise` + `async`, generatoare `async` + `for await`, colecțiile, restul lui `Array`, `JSON`, `BigInt`) — sesiunea 4 | 33 488 / 48 974 | 68,4 % |
 | 2026-12-14 | J4-3, J3-7 (pragul J4 atins), J5-1 … J5-5 (RegExp + `\p{…}`, tablouri dense, Iterator, Atomics, DisposableStack) — sesiunea 5 | 41 344 / 48 974 | 84,4 % |
 | 2026-12-14 | J5-6 … J5-17 (Proxy, URI, modulele, `await using` + AsyncDisposableStack, Array.fromAsync, obiecte mici, base64, import defer, ArrayBuffer imuabil, legacy RegExp, tărâmuri, ShadowRealm) — sesiunea 6, **pragul J5 atins** | 44 137 / 48 974 | 90,1 % |
-| 2026-12-15 | J5-18 … J5-21 (`Temporal` întreg pentru UTC și decalaje fixe, resturile mărunte, agenții și `Atomics.wait`) — sesiunea 7 | 48 941 / 48 974 | 99,9 % |
+| 2026-12-15 | J5-18 … J5-22 (`Temporal` întreg pentru UTC și decalaje fixe, resturile mărunte, agenții și `Atomics.wait`, viteza) — sesiunea 7 | 48 941 / 48 974 | 99,9 % |

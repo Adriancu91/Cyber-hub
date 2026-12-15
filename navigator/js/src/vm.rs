@@ -21,6 +21,45 @@ pub type PrivateName = SymId;
 /// `CallEval` flag: the call is in tail position.
 pub const TAIL_EVAL: u32 = 1 << 30;
 
+/// The global `let` / `const` / `class` bindings: (value, is const). Names are never removed, so the place of one
+/// stays the same.
+#[derive(Default)]
+pub struct GlobalLex {
+    places: BTreeMap<JsStr, u32>,
+    vals: Vec<(Value, bool)>,
+}
+
+impl GlobalLex {
+    pub fn contains_key(&self, k: &JsStr) -> bool {
+        self.places.contains_key(k)
+    }
+    pub fn get(&self, k: &JsStr) -> Option<&(Value, bool)> {
+        self.vals.get(*self.places.get(k)? as usize)
+    }
+    pub fn insert(&mut self, k: JsStr, v: (Value, bool)) {
+        match self.places.get(&k) {
+            Some(i) => self.vals[*i as usize] = v,
+            None => {
+                self.places.insert(k, self.vals.len() as u32);
+                self.vals.push(v);
+            }
+        }
+    }
+    pub fn values(&self) -> impl Iterator<Item = &(Value, bool)> {
+        self.vals.iter()
+    }
+}
+
+/// Where a global name was found the last time, kept for each name constant of a piece of code.
+#[derive(Clone, Copy, Default)]
+pub enum GlobalPlace {
+    #[default]
+    Unknown,
+    /// A property of the global object, while there are this many global lexical bindings (a new one may hide it).
+    Prop(u32, u32),
+    Lex(u32),
+}
+
 /// Where an identifier resolved (the base of a Reference Record).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Binding {
@@ -238,7 +277,7 @@ pub struct RealmState {
     pub intr: Intrinsics,
     pub global: ObjId,
     pub global_env: EnvId,
-    pub global_lex: BTreeMap<JsStr, (Value, bool)>,
+    pub global_lex: GlobalLex,
     pub template_cache: Vec<(usize, ObjId)>,
     pub regexp_statics: Vec<Value>,
 }
@@ -270,7 +309,7 @@ pub struct Vm {
     pub symbol_registry: Vec<(JsStr, SymId)>,
     pub global: ObjId,
     pub global_env: EnvId,
-    pub global_lex: BTreeMap<JsStr, (Value, bool)>,
+    pub global_lex: GlobalLex,
     pub intr: Intrinsics,
     pub wk: WellKnown,
     pub frames: Vec<Frame>,
@@ -365,7 +404,7 @@ impl Vm {
             symbol_registry: Vec::new(),
             global: ObjId(0),
             global_env: EnvId(0),
-            global_lex: BTreeMap::new(),
+            global_lex: GlobalLex::default(),
             intr: Intrinsics::default(),
             wk,
             frames: Vec::new(),
@@ -522,10 +561,10 @@ impl Vm {
     /// A new realm (the last of `realms`); `test262` adds the `$262` object to its global.
     pub fn create_realm_inner(&mut self, test262: bool) -> ObjId {
         if self.realms.is_empty() {
-            self.realms.push(RealmState { intr: Intrinsics::default(), global: self.global, global_env: self.global_env, global_lex: BTreeMap::new(), template_cache: Vec::new(), regexp_statics: Vec::new() });
+            self.realms.push(RealmState { intr: Intrinsics::default(), global: self.global, global_env: self.global_env, global_lex: GlobalLex::default(), template_cache: Vec::new(), regexp_statics: Vec::new() });
         }
         let genv = self.alloc_env(None, 0, NO_SCOPE);
-        self.realms.push(RealmState { intr: Intrinsics::default(), global: self.global, global_env: genv, global_lex: BTreeMap::new(), template_cache: Vec::new(), regexp_statics: Vec::new() });
+        self.realms.push(RealmState { intr: Intrinsics::default(), global: self.global, global_env: genv, global_lex: GlobalLex::default(), template_cache: Vec::new(), regexp_statics: Vec::new() });
         let id = (self.realms.len() - 1) as u32;
         let saved = self.cur_realm;
         let dda = self.htmldda;
@@ -2540,6 +2579,84 @@ impl Vm {
         Ok(false)
     }
 
+    /// The value of global name `n` (a constant of the running code) when its place is known and it is plain data.
+    #[inline]
+    fn global_fast_get(&self, n: u32) -> Option<Value> {
+        let code = &self.frames.last()?.code;
+        match code.globals.get(n as usize)?.get() {
+            GlobalPlace::Unknown => None,
+            GlobalPlace::Lex(i) => match self.global_lex.vals.get(i as usize) {
+                Some((Value::Empty, _)) | None => None,
+                Some((v, _)) => Some(v.clone()),
+            },
+            GlobalPlace::Prop(i, lex) => {
+                if lex as usize != self.global_lex.vals.len() {
+                    return None;
+                }
+                let Some(Value::Str(name)) = code.consts.get(n as usize) else { return None };
+                match &self.obj(self.global).props.at(i as usize, name)?.slot {
+                    Slot::Data(v) => Some(v.clone()),
+                    _ => None,
+                }
+            }
+        }
+    }
+
+    /// Writes global name `n` the same way; false = take the general path.
+    #[inline]
+    fn global_fast_set(&mut self, n: u32, v: &Value) -> bool {
+        let Some(frame) = self.frames.last() else { return false };
+        let code = &frame.code;
+        match code.globals.get(n as usize).map(|c| c.get()) {
+            Some(GlobalPlace::Lex(i)) => match self.global_lex.vals.get_mut(i as usize) {
+                Some((Value::Empty, _)) | Some((_, true)) | None => false,
+                Some((x, _)) => {
+                    *x = v.clone();
+                    true
+                }
+            },
+            Some(GlobalPlace::Prop(i, lex)) if lex as usize == self.global_lex.vals.len() => {
+                let Some(Value::Str(name)) = code.consts.get(n as usize) else { return false };
+                let g = self.global;
+                let Some(Some(obj)) = self.objects.get_mut(g.0 as usize) else { return false };
+                match obj.props.at_mut(i as usize, name) {
+                    Some(Prop { slot: Slot::Data(x), writable: true, .. }) => {
+                        *x = v.clone();
+                        true
+                    }
+                    _ => false,
+                }
+            }
+            _ => false,
+        }
+    }
+
+    /// Looks up global name `n` and remembers its place. Only ordinary global objects keep theirs.
+    fn global_learn(&mut self, n: u32) {
+        let name = self.kname(n);
+        let place = if let Some(i) = self.global_lex.places.get(&name) {
+            GlobalPlace::Lex(*i)
+        } else {
+            let g = self.obj(self.global);
+            match (&g.kind, g.props.find(&PropKey::Str(name))) {
+                (Kind::Ordinary, Some(i)) => GlobalPlace::Prop(i as u32, self.global_lex.vals.len() as u32),
+                _ => GlobalPlace::Unknown,
+            }
+        };
+        if let Some(c) = self.frames.last().and_then(|f| f.code.globals.get(n as usize)) {
+            c.set(place);
+        }
+    }
+
+    /// ResolveBinding for a name that only the global environment can have.
+    fn resolve_global(&mut self, name: &JsStr) -> Res<Binding> {
+        if self.global_lex.contains_key(name) {
+            return Ok(Binding::GlobalLex);
+        }
+        let g = self.global;
+        if self.has_property(g, &PropKey::Str(name.clone()))? { Ok(Binding::Obj(g)) } else { Ok(Binding::Unresolvable) }
+    }
+
     fn assign_name(&mut self, env: EnvId, name: &JsStr, v: Value, strict: bool) -> Res<()> {
         let b = self.resolve_binding(env, name)?;
         self.put_binding(b, name, v, strict)
@@ -2614,6 +2731,221 @@ impl Vm {
     }
 
     /// Executes instructions of the top frame until it returns (Some) or an exception (Err).
+    /// Runs the simple instructions at the top frame's position in a tight loop: the ones that only move values
+    /// between the stack, the environments and plain properties, when nothing unusual is in sight (no getter, no
+    /// conversion, no uninitialized binding). It stops before the first other one, which the general loop runs.
+    fn run_simple(&mut self) {
+        let left = self.limits.max_steps.saturating_sub(self.steps);
+        let Some(Frame { code, pc, stack, env, .. }) = self.frames.last_mut() else { return };
+        let (envs, objects, lex, global) = (&mut self.envs, &mut self.objects, &mut self.global_lex, self.global);
+        let mut n = 0;
+        // The environment `hops` outwards.
+        fn outer(envs: &[Option<Env>], e: EnvId, hops: u32) -> Option<usize> {
+            let mut i = e.0 as usize;
+            for _ in 0..hops {
+                i = envs.get(i)?.as_ref()?.parent?.0 as usize;
+            }
+            Some(i)
+        }
+        fn name_at(code: &Code, i: u32) -> Option<&JsStr> {
+            match code.consts.get(i as usize) {
+                Some(Value::Str(s)) => Some(s),
+                _ => None,
+            }
+        }
+        // Plain truth values; None for objects (one of them may be falsy for the host).
+        fn truth(v: Option<&Value>) -> Option<bool> {
+            match v {
+                None | Some(Value::Obj(_)) => None,
+                Some(v) => Some(v.truthy()),
+            }
+        }
+        while n < left {
+            let Some(op) = code.ops.get(*pc) else { break };
+            match *op {
+                Op::Num(x) => stack.push(Value::Num(x)),
+                Op::Undef => stack.push(Value::Undefined),
+                Op::True => stack.push(Value::Bool(true)),
+                Op::False => stack.push(Value::Bool(false)),
+                Op::Null => stack.push(Value::Null),
+                Op::Const(i) => match code.consts.get(i as usize) {
+                    Some(v) => stack.push(v.clone()),
+                    None => break,
+                },
+                Op::Pop => {
+                    stack.pop();
+                }
+                Op::Dup => match stack.last().cloned() {
+                    Some(v) => stack.push(v),
+                    None => break,
+                },
+                Op::GetLocal { hops, slot, .. } => {
+                    let v = outer(envs, *env, hops).and_then(|e| envs[e].as_ref()).and_then(|e| e.slots.get(slot as usize));
+                    match v {
+                        Some(Value::Empty) | None => break,
+                        Some(v) => stack.push(v.clone()),
+                    }
+                }
+                Op::SetLocal { hops, slot, kind: 0, .. } => {
+                    let x = outer(envs, *env, hops).and_then(|e| envs[e].as_mut()).and_then(|e| e.slots.get_mut(slot as usize));
+                    match (x, stack.last()) {
+                        (Some(Value::Empty), _) | (None, _) | (_, None) => break,
+                        (Some(x), Some(v)) => *x = v.clone(),
+                    }
+                }
+                Op::InitLocal { hops, slot } => {
+                    let x = outer(envs, *env, hops).and_then(|e| envs[e].as_mut()).and_then(|e| e.slots.get_mut(slot as usize));
+                    let Some(x) = x else { break };
+                    let Some(v) = stack.pop() else { break };
+                    *x = v;
+                }
+                Op::GetGlobal { name, .. } | Op::GetNameRef { name, .. } => {
+                    if matches!(op, Op::GetNameRef { .. }) && !is_global_ref(stack.last(), global) {
+                        break;
+                    }
+                    let v = match code.globals.get(name as usize).map(|c| c.get()) {
+                        Some(GlobalPlace::Lex(i)) => match lex.vals.get(i as usize) {
+                            Some((Value::Empty, _)) | None => break,
+                            Some((v, _)) => v.clone(),
+                        },
+                        Some(GlobalPlace::Prop(i, len)) if len as usize == lex.vals.len() => {
+                            let (Some(k), Some(Some(g))) = (name_at(code, name), objects.get(global.0 as usize)) else { break };
+                            match g.props.at(i as usize, k) {
+                                Some(Prop { slot: Slot::Data(v), .. }) => v.clone(),
+                                _ => break,
+                            }
+                        }
+                        _ => break,
+                    };
+                    stack.push(v);
+                }
+                Op::SetGlobal { name, .. } | Op::SetNameRef { name, .. } => {
+                    let by_ref = matches!(op, Op::SetNameRef { .. });
+                    if by_ref && !is_global_ref(stack.len().checked_sub(2).and_then(|i| stack.get(i)), global) {
+                        break;
+                    }
+                    let Some(v) = stack.last() else { break };
+                    match code.globals.get(name as usize).map(|c| c.get()) {
+                        Some(GlobalPlace::Lex(i)) => match lex.vals.get_mut(i as usize) {
+                            Some((Value::Empty, _)) | Some((_, true)) | None => break,
+                            Some((x, _)) => *x = v.clone(),
+                        },
+                        Some(GlobalPlace::Prop(i, len)) if len as usize == lex.vals.len() => {
+                            let (Some(k), Some(Some(g))) = (name_at(code, name), objects.get_mut(global.0 as usize)) else { break };
+                            match g.props.at_mut(i as usize, k) {
+                                Some(Prop { slot: Slot::Data(x), writable: true, .. }) => *x = v.clone(),
+                                _ => break,
+                            }
+                        }
+                        _ => break,
+                    }
+                    if by_ref {
+                        // ref value -> value
+                        let at = stack.len() - 2;
+                        stack.swap_remove(at);
+                    }
+                }
+                Op::ResolveGlobal(name) => match code.globals.get(name as usize).map(|c| c.get()) {
+                    Some(GlobalPlace::Lex(_)) => stack.push(Binding::GlobalLex.to_value()),
+                    Some(GlobalPlace::Prop(i, len)) if len as usize == lex.vals.len() => {
+                        let (Some(k), Some(Some(g))) = (name_at(code, name), objects.get(global.0 as usize)) else { break };
+                        if g.props.at(i as usize, k).is_none() {
+                            break;
+                        }
+                        stack.push(Binding::Obj(global).to_value());
+                    }
+                    _ => break,
+                },
+                Op::Bin(b) => {
+                    let [.., Value::Num(x), Value::Num(y)] = stack.as_slice() else { break };
+                    let Some(r) = number_op(b, *x, *y) else { break };
+                    stack.pop();
+                    if let Some(top) = stack.last_mut() {
+                        *top = r;
+                    }
+                }
+                Op::Inc => match stack.last_mut() {
+                    Some(Value::Num(x)) => *x += 1.0,
+                    _ => break,
+                },
+                Op::Dec => match stack.last_mut() {
+                    Some(Value::Num(x)) => *x -= 1.0,
+                    _ => break,
+                },
+                Op::ToNumeric => {
+                    if !matches!(stack.last(), Some(Value::Num(_))) {
+                        break;
+                    }
+                }
+                Op::GetProp(name) => {
+                    let (Some(Value::Obj(o)), Some(k)) = (stack.last(), name_at(code, name)) else { break };
+                    // An ordinary object's data property, its own or inherited from ordinary objects.
+                    let mut cur = *o;
+                    let v = loop {
+                        let Some(Some(obj)) = objects.get(cur.0 as usize) else { break None };
+                        if !matches!(obj.kind, Kind::Ordinary) {
+                            break None;
+                        }
+                        match obj.props.find_str(k) {
+                            Some(Prop { slot: Slot::Data(v), .. }) => break Some(v.clone()),
+                            Some(_) => break None,
+                            None => match obj.proto {
+                                Some(p) => cur = p,
+                                None => break Some(Value::Undefined),
+                            },
+                        }
+                    };
+                    match (v, stack.last_mut()) {
+                        (Some(v), Some(top)) => *top = v,
+                        _ => break,
+                    }
+                }
+                Op::GetElem => {
+                    let [.., Value::Obj(o), Value::Num(i)] = stack.as_slice() else { break };
+                    let Some(Some(Object { kind: Kind::Array(e), .. })) = objects.get(o.0 as usize) else { break };
+                    let at = *i as usize;
+                    match e.get(at) {
+                        Some(v) if at as f64 == *i && !matches!(v, Value::Empty) => {
+                            let v = v.clone();
+                            stack.pop();
+                            if let Some(top) = stack.last_mut() {
+                                *top = v;
+                            }
+                        }
+                        _ => break,
+                    }
+                }
+                Op::Jump(t) => {
+                    *pc = t as usize;
+                    n += 1;
+                    continue;
+                }
+                Op::JumpIfFalse(t) | Op::JumpIfTrue(t) => {
+                    let Some(b) = truth(stack.last()) else { break };
+                    stack.pop();
+                    if b == matches!(op, Op::JumpIfTrue(_)) {
+                        *pc = t as usize;
+                        n += 1;
+                        continue;
+                    }
+                }
+                Op::JumpIfFalseKeep(t) | Op::JumpIfTrueKeep(t) => {
+                    let Some(b) = truth(stack.last()) else { break };
+                    if b == matches!(op, Op::JumpIfTrueKeep(_)) {
+                        *pc = t as usize;
+                        n += 1;
+                        continue;
+                    }
+                    stack.pop();
+                }
+                _ => break,
+            }
+            *pc += 1;
+            n += 1;
+        }
+        self.steps += n;
+    }
+
     fn step_frame(&mut self, depth: usize) -> Res<Option<Value>> {
         loop {
             self.steps += 1;
@@ -2633,8 +2965,9 @@ impl Vm {
                     self.switch_realm(r);
                 }
             }
+            self.run_simple();
             let Some(frame) = self.frames.get_mut(fi) else { return Ok(Some(Value::Undefined)) };
-            let Some(op) = frame.code.ops.get(frame.pc).cloned() else {
+            let Some(op) = frame.code.ops.get(frame.pc).copied() else {
                 return self.do_return(Value::Undefined, depth);
             };
             frame.pc += 1;
@@ -3135,7 +3468,7 @@ impl Vm {
     fn code(&self) -> Rc<Code> {
         match self.frames.last() {
             Some(f) => f.code.clone(),
-            None => Rc::new(Code { ops: Vec::new(), consts: Vec::new(), funcs: Vec::new(), scopes: Vec::new(), templates: Vec::new(), fn_scope: 0 }),
+            None => Rc::new(Code { ops: Vec::new(), consts: Vec::new(), globals: Vec::new(), funcs: Vec::new(), scopes: Vec::new(), templates: Vec::new(), fn_scope: 0 }),
         }
     }
 
@@ -3349,6 +3682,41 @@ impl Vm {
                     Some(v) => self.push(v),
                     None => return self.throw("ReferenceError", &alloc::format!("{} is not defined", name.to_rust())),
                 }
+            }
+            Op::GetGlobal { name: n, strict } => {
+                if let Some(v) = self.global_fast_get(n) {
+                    self.push(v);
+                    return Ok(());
+                }
+                let name = self.kname(n);
+                let b = self.resolve_global(&name)?;
+                match self.get_binding(b, &name, strict)? {
+                    Some(v) => self.push(v),
+                    None => return self.throw("ReferenceError", &alloc::format!("{} is not defined", name.to_rust())),
+                }
+                self.global_learn(n);
+            }
+            Op::SetGlobal { name: n, strict } => {
+                let v = self.peek(0);
+                if self.global_fast_set(n, &v) {
+                    return Ok(());
+                }
+                let name = self.kname(n);
+                let b = self.resolve_global(&name)?;
+                self.put_binding(b, &name, v, strict)?;
+                self.global_learn(n);
+            }
+            Op::ResolveGlobal(n) => {
+                let b = match self.frames.last().and_then(|f| f.code.globals.get(n as usize)).map(|c| c.get()) {
+                    Some(GlobalPlace::Lex(_)) => Binding::GlobalLex,
+                    _ if self.global_fast_get(n).is_some() => Binding::Obj(self.global),
+                    _ => {
+                        let name = self.kname(n);
+                        self.global_learn(n);
+                        self.resolve_global(&name)?
+                    }
+                };
+                self.push(b.to_value());
             }
             Op::GetNameStrict(n) => {
                 let name = self.kname(n);
@@ -3655,6 +4023,17 @@ impl Vm {
                 }
             }
             Op::Bin(op) => {
+                if let Some(f) = self.frames.last_mut() {
+                    if let [.., Value::Num(a), Value::Num(b)] = f.stack.as_slice() {
+                        if let Some(r) = number_op(op, *a, *b) {
+                            f.stack.pop();
+                            if let Some(top) = f.stack.last_mut() {
+                                *top = r;
+                            }
+                            return Ok(());
+                        }
+                    }
+                }
                 let b = self.pop();
                 let a = self.pop();
                 let r = self.binary(op, a, b)?;
@@ -3666,6 +4045,10 @@ impl Vm {
                 self.push(r);
             }
             Op::Inc | Op::Dec => {
+                if let Some(Value::Num(n)) = self.frames.last_mut().and_then(|f| f.stack.last_mut()) {
+                    *n += if matches!(op, Op::Inc) { 1.0 } else { -1.0 };
+                    return Ok(());
+                }
                 let v = self.pop();
                 let inc = matches!(op, Op::Inc);
                 let r = match v {
@@ -3681,6 +4064,9 @@ impl Vm {
                 self.push(r);
             }
             Op::ToNumeric => {
+                if matches!(self.frames.last().and_then(|f| f.stack.last()), Some(Value::Num(_))) {
+                    return Ok(());
+                }
                 let v = self.pop();
                 let r = self.to_numeric(&v)?;
                 self.push(r);
@@ -4280,6 +4666,12 @@ impl Vm {
             }
             Op::GetNameRef { name: n, strict } => {
                 let b = Binding::from_value(&self.peek(0));
+                if b == Binding::GlobalLex || b == Binding::Obj(self.global) {
+                    if let Some(v) = self.global_fast_get(n) {
+                        self.push(v);
+                        return Ok(());
+                    }
+                }
                 let name = self.kname(n);
                 let v = match self.get_binding(b, &name, strict)? {
                     Some(v) => v,
@@ -4290,6 +4682,11 @@ impl Vm {
             Op::SetNameRef { name, strict } => {
                 let v = self.pop();
                 let r = self.pop();
+                let b = Binding::from_value(&r);
+                if (b == Binding::GlobalLex || b == Binding::Obj(self.global)) && self.global_fast_set(name, &v) {
+                    self.push(v);
+                    return Ok(());
+                }
                 let name = self.kname(name);
                 self.put_binding(Binding::from_value(&r), &name, v.clone(), strict)?;
                 self.push(v);
@@ -5684,4 +6081,45 @@ pub fn string_to_bigint(s: &JsStr) -> Option<crate::bigint::BigInt> {
     }
     let text: String = units.iter().map(|&u| char::from_u32(u as u32).unwrap_or('\u{0}')).collect();
     crate::bigint::BigInt::from_js_string(&text)
+}
+
+/// The operators on two Numbers that need no conversion; None = not one of them.
+#[inline]
+fn number_op(op: crate::ast::BinOp, a: f64, b: f64) -> Option<Value> {
+    use crate::ast::BinOp::*;
+    Some(match op {
+        Add => Value::Num(a + b),
+        Sub => Value::Num(a - b),
+        Mul => Value::Num(a * b),
+        Div => Value::Num(a / b),
+        Mod => {
+            // Whole positive numbers: the integer remainder is exact and much faster.
+            let (x, y) = (a as u64, b as u64);
+            if y != 0 && a < 9007199254740992.0 && b < 9007199254740992.0 && x as f64 == a && y as f64 == b && a.is_sign_positive() {
+                Value::Num((x % y) as f64)
+            } else {
+                Value::Num(a % b)
+            }
+        }
+        Lt => Value::Bool(a < b),
+        Gt => Value::Bool(a > b),
+        Le => Value::Bool(a <= b),
+        Ge => Value::Bool(a >= b),
+        Eq | StrictEq => Value::Bool(a == b),
+        Ne | StrictNe => Value::Bool(a != b),
+        BitAnd => Value::Num((to_int32(a) & to_int32(b)) as f64),
+        BitOr => Value::Num((to_int32(a) | to_int32(b)) as f64),
+        BitXor => Value::Num((to_int32(a) ^ to_int32(b)) as f64),
+        _ => return None,
+    })
+}
+
+/// Is this stack value a reference to a global (`Binding::Obj(global)` or `Binding::GlobalLex`)?
+#[inline]
+fn is_global_ref(v: Option<&Value>, global: ObjId) -> bool {
+    match v {
+        Some(Value::Obj(o)) => *o == global,
+        Some(Value::Bool(true)) => true,
+        _ => false,
+    }
 }
