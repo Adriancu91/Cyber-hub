@@ -30,6 +30,7 @@ mod extras;
 mod base64;
 mod shadow;
 mod strings;
+mod temporal;
 mod typed;
 mod value;
 pub mod vm;

@@ -50,6 +50,8 @@ Testul de viteză (`cargo run --release --example viteza`, fixat la J4): **≈ 4
 | 2026-12-14 | J5-15 | anexa „legacy RegExp”: `RegExp.$1` … `$9`, `input` / `$_`, `lastMatch`, `lastParen`, `leftContext`, `rightContext`, `compile` refuzat pe subclase; închiderea iteratorului la destructurare când un generator e închis la un `yield` din valoarea implicită; `for (await using …)` la nivelul de sus al unui modul | gata
 | 2026-12-14 | J5-16 | tărâmurile (realms, 9.3): `$262.createRealm`, fiecare funcție își ține tărâmul, mașina trece în tărâmul funcției la apel (și înapoi), GetFunctionRealm pentru prototipul implicit al constructorilor, `%Array%` din alt tărâm la ArraySpeciesCreate, erorile claselor din tărâmul lor | gata: 186 / 193 teste cu `createRealm`
 | 2026-12-14 | J5-17 | `ShadowRealm` (`evaluate`, `importValue`, funcțiile împachetate între tărâmuri); `Function.prototype.toString` cu nume doar când sunt IdentifierName | gata: `ShadowRealm` 63 / 64
+| 2026-12-15 | J5-18 | `Temporal` partea 1 (nota centrului din 15 dec): nucleul de calcul (zile ISO, durate exacte pe 128 de biți, rotunjiri), citirea textelor ISO 8601 / RFC 9557, `Temporal.Duration`, `PlainDate`, `PlainTime`, `PlainDateTime`, `PlainYearMonth`, `PlainMonthDay` | în lucru |
+| 2026-12-15 | J5-19 | `Temporal` partea 2: `Instant`, `ZonedDateTime` (UTC și decalaje fixe), `Now`, `Date.prototype.toTemporalInstant` | în lucru |
 
 ## Un rând pe sesiune
 | Data | Lot | Trecute / total | Procent |

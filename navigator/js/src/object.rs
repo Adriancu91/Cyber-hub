@@ -194,6 +194,8 @@ pub enum Kind {
     Generator(Box<crate::vm::GenState>),
     Promise(Box<crate::vm::PromiseState>),
     Date(f64),
+    /// A Temporal object with its internal slots.
+    Temporal(Box<crate::temporal::Slot>),
     RegExp(Box<crate::regexp_builtins::ReData>),
     /// A DisposableStack: disposed or pending, and its internal resource stack (a `DisposeStack` object).
     DisposableStack { disposed: bool, stack: ObjId },

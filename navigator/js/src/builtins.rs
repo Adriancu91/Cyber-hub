@@ -692,6 +692,7 @@ pub fn setup(vm: &mut Vm) {
     crate::mathfn::setup(vm, math);
     setup_binary_data(vm);
     crate::date::setup(vm);
+    crate::temporal::setup(vm);
     crate::regexp_builtins::setup(vm);
     crate::iterhelpers::setup(vm);
     crate::disposable::setup(vm);

@@ -226,6 +226,8 @@ pub struct Intrinsics {
     pub array_values: Option<ObjId>,
     pub array_ctor: Option<ObjId>,
     pub shadow_realm_proto: Option<ObjId>,
+    /// Duration, PlainDate, PlainTime, PlainDateTime, PlainYearMonth, PlainMonthDay, Instant, ZonedDateTime.
+    pub temporal_protos: Vec<Option<ObjId>>,
     pub throw_type_error: Option<ObjId>,
     pub eval: Option<ObjId>,
 }
@@ -489,6 +491,7 @@ impl Vm {
         ];
         v.extend(i.ta_ctors.iter().copied());
         v.extend(i.ta_protos.iter().copied());
+        v.extend(i.temporal_protos.iter().copied());
         for (_, a, b) in &i.errors {
             v.push(Some(*a));
             v.push(Some(*b));
@@ -5485,9 +5488,8 @@ impl Vm {
             vals.push(Value::Obj(*o));
         }
         let i = &self.intr;
-        for o in [i.object_proto, i.function_proto, i.array_proto, i.string_proto, i.number_proto, i.boolean_proto, i.symbol_proto, i.bigint_proto, i.error_proto, i.iterator_proto, i.array_iter_proto, i.array_values, i.throw_type_error, i.eval, i.generator_proto, i.generator_function_proto, i.promise_proto, i.promise_ctor, i.async_function_proto, i.async_generator_proto, i.async_generator_function_proto, i.async_from_sync_proto, i.async_iterator_proto, i.map_proto, i.set_proto, i.weakmap_proto, i.weakset_proto, i.map_iter_proto, i.set_iter_proto, i.weakref_proto, i.finreg_proto].into_iter().flatten() {
-            vals.push(Value::Obj(o));
-        }
+        // Every intrinsic, reachable from the global object or not.
+        vals.extend(Self::intrinsic_list(i).into_iter().flatten().map(Value::Obj));
         for j in &self.jobs {
             j.trace(&mut vals);
         }
