@@ -76,3 +76,33 @@
 - Placa de retea functioneaza, dar doar la 100 Mb/s. La pornire a aparut nota „LAN_INIT_DONE nu a venit”, fara efect vizibil.
 - Nu exista erori. Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
 
+2026-12-15 14:55 tura 6
+**Ce ruleaza:** lista automata, pasul 2 din 2: testul de placa video (lot 6, 20000 de pasi, salvare la fiecare 5000). Calculatorul e pornit de circa 11 minute. Nu sunt lucrari in coada, iar reteaua merge (100 Mb/s).
+
+**Progres:** jurnalul nu arata inca pasi facuti, viteza sau pierderi. Se vad doar citiri repetate ale starii placii, deci nu pot spune cat a avansat testul.
+
+**Placa video:** 66 °C, ruleaza la incarcare maxima (nucleu 100%, memorie 75%), cu ceasuri de 1935 MHz la nucleu si 9501 MHz la memorie. Consuma circa 278 W din limita de 290 W, adica aproape de plafon. Placa raporteaza un motiv de incetinire (cod 0x04), dar nu e de la temperatura.
+
+**Memoria calculatorului:** circa 4,9 GB folositi si circa 123 GB liberi.
+
+**Abateri:** nu apar erori si nici avertismente. Toate sectiunile de stare ale placii s-au citit fara probleme.
+
+2026-12-15 15:05 tura 11
+**Ce ruleaza:** lista automata e la pasul 2 din 2, testul placii video (`test-placa --baza`, 20000 de pasi, punct de salvare la 5000). Raportul se scrie in `/usb/auto/raport-20261215-1443.txt`. Calculatorul e pornit de circa 21 de minute.
+**Placa video:** lucreaza la maxim (stare P0), nucleul e incarcat 99% si memoria 74%. Ceasurile sunt 1935 MHz la nucleu si 9501 MHz la memorie. Temperatura e de circa 66,5 °C.
+**Putere:** placa consuma circa 277 W din limita de 290 W (aproximativ 96%). Motivul de incetinire raportat este 0x4, care nu e termic. Probabil placa e tinuta in limita de putere.
+**Memoria calculatorului:** liber circa 122,8 GiB, folosit circa 4,9 GiB. Reteaua e conectata (100 Mb/s) si nu exista lucrari in coada din `/usb/lucrari`.
+**Abateri:** in jurnal nu apar erori sau avertismente. Toate citirile au reusit, fara sectiuni ocupate. Testul nu s-a terminat inca, iar jurnalul nu arata progresul (pasul curent), viteza sau pierderile.
+
+2026-12-15 15:15 tura 1
+**Acum ruleaza** lista automata, pasul 2 din 2: test pe placa video cu 20000 de pasi (lot 6, punct de salvare la 5000). Calculatorul e pornit de aproximativ 30 de minute.
+
+**Testul 1 s-a terminat bine:** toti cei 17 pasi au trecut, cu 445576 scrieri. Cele 16 simboluri calculate pe placa au fost comparate cu procesorul, iar raportul s-a salvat pe stick.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”.
+- Trimiterea rapoartelor pe GitHub a esuat (cod 1).
+- Un proces (firul 8) a fost oprit fortat (cod -9).
+
+**Cifre:** memoria are 122 GiB liberi si aproape 5 GiB folositi. Placa are 8 GiB de memorie video. Reteaua e conectata la 100 Mb/s. Pentru testul nou nu exista inca date despre viteza, pierderi sau temperatura.
+
