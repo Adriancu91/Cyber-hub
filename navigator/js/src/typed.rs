@@ -758,6 +758,57 @@ pub fn ta_get(vm: &Vm, v: &View, idx: f64) -> Value {
     read_raw(vm, v.buf, idx as usize * v.ty.size() + v.offset, v.ty, true)
 }
 
+/// The bytes of element `i` in a buffer that is this engine's alone and never changes size.
+#[inline]
+fn plain_range(b: &Buf, v: &View, i: f64) -> Option<(usize, usize)> {
+    let at = i as usize;
+    if b.mem.is_some() || b.detached || b.max.is_some() || at as f64 != i || at >= v.len? {
+        return None;
+    }
+    let start = at * v.ty.size() + v.offset;
+    Some((start, start + v.ty.size()))
+}
+
+/// Element `i` of a typed array in the plainest case; None = take the general path.
+#[inline]
+pub fn quick_get(objects: &[Option<Object>], v: &View, i: f64) -> Option<Value> {
+    let Kind::ArrayBuffer(b) = &objects.get(v.buf.0 as usize)?.as_ref()?.kind else { return None };
+    let (from, to) = plain_range(b, v, i)?;
+    let x = match (v.ty, b.data.get(from..to)?) {
+        (Ty::U8 | Ty::U8C, &[a]) => a as f64,
+        (Ty::I8, &[a]) => a as i8 as f64,
+        (Ty::U16, &[a, b]) => u16::from_le_bytes([a, b]) as f64,
+        (Ty::I16, &[a, b]) => i16::from_le_bytes([a, b]) as f64,
+        (Ty::U32, &[a, b, c, d]) => u32::from_le_bytes([a, b, c, d]) as f64,
+        (Ty::I32, &[a, b, c, d]) => i32::from_le_bytes([a, b, c, d]) as f64,
+        (Ty::F32, &[a, b, c, d]) => f32::from_le_bytes([a, b, c, d]) as f64,
+        (Ty::F64, &[a, b, c, d, e, f, g, h]) => f64::from_le_bytes([a, b, c, d, e, f, g, h]),
+        _ => return None,
+    };
+    Some(Value::Num(x))
+}
+
+/// Writes the number `x` to element `i` in the plainest case; false = take the general path.
+#[inline]
+pub fn quick_set(objects: &mut [Option<Object>], v: &View, i: f64, x: f64) -> bool {
+    let Some(Some(Object { kind: Kind::ArrayBuffer(b), .. })) = objects.get_mut(v.buf.0 as usize) else { return false };
+    if b.immutable {
+        return false;
+    }
+    let Some((from, to)) = plain_range(b, v, i) else { return false };
+    let Some(out) = b.data.get_mut(from..to) else { return false };
+    match v.ty {
+        Ty::U8 | Ty::I8 => out.copy_from_slice(&[to_int32(x) as u8]),
+        Ty::U16 | Ty::I16 => out.copy_from_slice(&(to_int32(x) as u16).to_le_bytes()),
+        Ty::U32 | Ty::I32 => out.copy_from_slice(&to_int32(x).to_le_bytes()),
+        Ty::F32 => out.copy_from_slice(&(x as f32).to_le_bytes()),
+        Ty::F64 => out.copy_from_slice(&x.to_le_bytes()),
+        Ty::U8C if x as u8 as f64 == x && (0.0..=255.0).contains(&x) => out.copy_from_slice(&[x as u8]),
+        _ => return false,
+    }
+    true
+}
+
 /// Converts a value for storing in an element of type `ty` (ToBigInt / ToNumber).
 fn to_element(vm: &mut Vm, ty: Ty, v: &Value) -> Res<Value> {
     if ty.is_big() {

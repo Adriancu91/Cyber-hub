@@ -129,7 +129,8 @@ pub enum Op {
     ToNumeric,
     ToPropertyKey,
     TypeOf,
-    NewObject,
+    /// A new object, with room for this many properties.
+    NewObject(u32),
     NewArray,
     /// arr val -> arr
     ArrayPush,
@@ -165,6 +166,15 @@ pub enum Op {
     LocalLocalElem { a: Loc, hops: u8, slot: u16 },
     LocalProp { a: Loc, prop: u32 },
     LocalStep { a: Loc, up: bool },
+    /// The operand on the stack `op k`; global `op k`; a variable set to undefined; `g++` in a statement.
+    NumBin { k: i32, op: BinOp },
+    GlobalNumBin { name: u16, strict: bool, k: i32, op: BinOp },
+    ClearLocal { hops: u32, slot: u32 },
+    GlobalStep { name: u32, up: bool },
+    /// The function and `this` of a call: `x.prop(…)` with x on the stack or in a variable, `global(…)`.
+    Method(u32),
+    LocalMethod { a: Loc, prop: u32 },
+    GlobalCallee { name: u32, strict: bool },
     /// `PopEnv` when nothing can have kept the environment.
     FreeEnv,
     PushWith,
@@ -359,6 +369,8 @@ pub struct Code {
     /// Something may keep an environment of this code after its frame is gone (closures, `arguments`, `eval`,
     /// generators). Otherwise the environments are given back as soon as the frame leaves them.
     pub captures: bool,
+    /// The argument list itself is read after the parameters got their values.
+    pub needs_args: bool,
     /// For each instruction: the place where it last found its property (a guess checked at every use).
     pub hints: Vec<core::cell::Cell<u32>>,
 }
@@ -399,9 +411,15 @@ impl Op {
     /// The instruction a fused one stands in the place of.
     pub fn first(self) -> Op {
         match self {
-            Op::LocalLocalBin { a, .. } | Op::LocalNumBin { a, .. } | Op::LocalLocalElem { a, .. } | Op::LocalProp { a, .. } | Op::LocalStep { a, .. } => {
+            Op::LocalLocalBin { a, .. } | Op::LocalNumBin { a, .. } | Op::LocalLocalElem { a, .. } | Op::LocalProp { a, .. } | Op::LocalMethod { a, .. } | Op::LocalStep { a, .. } => {
                 Op::GetLocal { hops: a.hops as u32, slot: a.slot as u32, name: a.name as u32 }
             }
+            Op::NumBin { k, .. } => Op::Num(k as f64),
+            Op::GlobalNumBin { name, strict, .. } => Op::GetGlobal { name: name as u32, strict },
+            Op::ClearLocal { .. } => Op::Undef,
+            Op::Method(n) => Op::GetPropKeep(n),
+            Op::GlobalCallee { name, strict } => Op::GetGlobal { name, strict },
+            Op::GlobalStep { name, .. } => Op::ResolveGlobal(name),
             other => other,
         }
     }
@@ -948,15 +966,37 @@ fn fuse(ops: &mut [Op]) {
         Some(Op::GetLocal { hops, slot, name }) => Some(Loc { hops: u8::try_from(*hops).ok()?, slot: u16::try_from(*slot).ok()?, name: u16::try_from(*name).ok()? }),
         _ => None,
     };
+    let whole = |x: f64| (x as i32 as f64 == x && !(x == 0.0 && x.is_sign_negative())).then_some(x as i32);
     for i in 0..ops.len() {
-        let Some(a) = local(ops.get(i)) else { continue };
+        let Some(a) = local(ops.get(i)) else {
+            let new = match (ops.get(i), ops.get(i + 1), ops.get(i + 2)) {
+                (Some(Op::Num(x)), Some(Op::Bin(op)), _) => whole(*x).map(|k| Op::NumBin { k, op: *op }),
+                (Some(Op::GetGlobal { name, strict }), Some(Op::Num(x)), Some(Op::Bin(op))) => match (whole(*x), u16::try_from(*name)) {
+                    (Some(k), Ok(name)) => Some(Op::GlobalNumBin { name, strict: *strict, k, op: *op }),
+                    _ => None,
+                },
+                (Some(Op::GetPropKeep(n)), Some(Op::Swap), _) => Some(Op::Method(*n)),
+                (Some(Op::GetGlobal { name, strict }), Some(Op::Undef), _) => Some(Op::GlobalCallee { name: *name, strict: *strict }),
+                (Some(Op::Undef), Some(Op::InitLocal { hops, slot }), _) => Some(Op::ClearLocal { hops: *hops, slot: *slot }),
+                (Some(Op::ResolveGlobal(n)), Some(Op::GetNameRef { name: a, .. }), Some(Op::ToNumeric)) if a == n => match (ops.get(i + 3), ops.get(i + 4), ops.get(i + 5)) {
+                    (Some(o @ (Op::Inc | Op::Dec)), Some(Op::SetNameRef { name: b, .. }), Some(Op::Pop)) if b == n => Some(Op::GlobalStep { name: *n, up: matches!(o, Op::Inc) }),
+                    _ => None,
+                },
+                _ => None,
+            };
+            if let Some(new) = new {
+                ops[i] = new;
+            }
+            continue;
+        };
         let new = match (ops.get(i + 1), ops.get(i + 2)) {
             (Some(Op::GetLocal { hops, slot, .. }), Some(next)) => match (u8::try_from(*hops), u16::try_from(*slot), next) {
                 (Ok(hops), Ok(slot), Op::Bin(op)) => Op::LocalLocalBin { a, hops, slot, op: *op },
                 (Ok(hops), Ok(slot), Op::GetElem) => Op::LocalLocalElem { a, hops, slot },
                 _ => continue,
             },
-            (Some(Op::Num(x)), Some(Op::Bin(op))) if *x as i32 as f64 == *x && !(*x == 0.0 && x.is_sign_negative()) => Op::LocalNumBin { a, k: *x as i32, op: *op },
+            (Some(Op::Num(x)), Some(Op::Bin(op))) if whole(*x).is_some() => Op::LocalNumBin { a, k: *x as i32, op: *op },
+            (Some(Op::GetPropKeep(n)), Some(Op::Swap)) => Op::LocalMethod { a, prop: *n },
             (Some(Op::GetProp(n)), _) => Op::LocalProp { a, prop: *n },
             (Some(Op::ToNumeric), Some(o @ (Op::Inc | Op::Dec))) => match (ops.get(i + 3), ops.get(i + 4)) {
                 (Some(Op::SetLocal { hops, slot, kind: 0, .. }), Some(Op::Pop)) if *hops == a.hops as u32 && *slot == a.slot as u32 => Op::LocalStep { a, up: matches!(o, Op::Inc) },
@@ -1448,7 +1488,8 @@ impl Compiler {
     }
 
     /// Compiles a Script. Top-level declarations become globals.
-    pub fn compile_script(&mut self, prog: &Program) -> CR<Rc<Code>> {
+    /// `value`: the completion value of the script is wanted (it costs an instruction per statement).
+    pub fn compile_script(&mut self, prog: &Program, value: bool) -> CR<Rc<Code>> {
         self.fns.push(FnState::new(prog.strict, false, true));
         self.push_scope(true, false);
         // Global declarations (GlobalDeclarationInstantiation, simplified): vars, functions, lexicals.
@@ -1511,7 +1552,7 @@ impl Compiler {
         self.emit(Op::Undef);
         self.set_hidden(result);
         for s in &prog.body {
-            self.stmt(s, Some(result))?;
+            self.stmt(s, value.then_some(result))?;
         }
         self.get_hidden(result);
         self.emit(Op::Return);
@@ -1611,8 +1652,9 @@ impl Compiler {
         let mut f = self.fns.pop().unwrap_or_else(|| FnState::new(false, false, false));
         let scopes = f.infos.into_iter().map(Rc::new).collect();
         let captures = keeps_env(&f.ops);
+        let needs_args = f.ops.iter().any(|o| matches!(o, Op::GetArg(_) | Op::RestArgs(_) | Op::Arguments | Op::SuperCallDefault | Op::CallEval { .. } | Op::CallEvalSpread { .. }));
         fuse(&mut f.ops);
-        Rc::new(Code { captures, hints: f.ops.iter().map(|_| Default::default()).collect(), ops: f.ops, globals: f.consts.iter().map(|_| Default::default()).collect(), consts: f.consts, funcs: f.funcs, scopes, templates: f.templates, fn_scope: 0 })
+        Rc::new(Code { captures, needs_args, hints: f.ops.iter().map(|_| Default::default()).collect(), ops: f.ops, globals: f.consts.iter().map(|_| Default::default()).collect(), consts: f.consts, funcs: f.funcs, scopes, templates: f.templates, fn_scope: 0 })
     }
 
     /// Creates the template of a nested function and compiles its body.
@@ -1824,10 +1866,9 @@ impl Compiler {
             }
         } else {
             for v in &vars {
+                // (The slots of a new environment are undefined already.)
                 if !pnames.contains(v) && !(v == "arguments" && needs_args) {
-                    let slot = self.bind(v, BKind::Var);
-                    self.emit(Op::Undef);
-                    self.emit(Op::InitLocal { hops: 0, slot });
+                    self.bind(v, BKind::Var);
                 }
             }
         }
@@ -3133,7 +3174,7 @@ impl Compiler {
                 }
                 if let (Some(r), Some(ks)) = (rest, keys_slot) {
                     let kind = self.prep_target(r, init, binding)?;
-                    self.emit(Op::NewObject);
+                    self.emit(Op::NewObject(0));
                     self.get_hidden(src);
                     self.get_hidden(ks);
                     self.emit(Op::CopyDataPropsExcept);
@@ -4183,7 +4224,7 @@ impl Compiler {
     }
 
     fn object(&mut self, props: &[ObjProp]) -> CR<()> {
-        self.emit(Op::NewObject);
+        self.emit(Op::NewObject(props.len().min(64) as u32));
         for p in props {
             match p {
                 ObjProp::Spread(x) => {

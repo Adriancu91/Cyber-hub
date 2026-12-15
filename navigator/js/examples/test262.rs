@@ -54,6 +54,10 @@ fn main() {
     for d in DIRS {
         collect(&root, &root.join("test").join(d), &mut tests);
     }
+    // The folders that do not count (navigator/CLAUDE.md §5) run only when asked for by name.
+    if filters.iter().any(|f| f.starts_with("test/intl402")) {
+        collect(&root, &root.join("test").join("intl402"), &mut tests);
+    }
     tests.sort();
     if !filters.is_empty() {
         tests.retain(|t| filters.iter().any(|f| t.starts_with(f.as_str())));
@@ -160,7 +164,8 @@ fn report(tests: &[String], results: &[Option<(String, String)>], took: Duration
     let mut total = (0usize, 0usize);
     let mut reasons: HashMap<String, usize> = HashMap::new();
     let mut status_count: HashMap<String, usize> = HashMap::new();
-    for d in DIRS {
+    // `intl402` has tests only when asked for by name (see `main`).
+    for d in DIRS.into_iter().chain(["intl402"]) {
         let prefix = format!("test/{d}/");
         let mut passed = 0;
         let mut count = 0;

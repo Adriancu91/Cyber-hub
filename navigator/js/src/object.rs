@@ -304,8 +304,8 @@ pub enum Kind {
     Set(Coll<Value>),
     WeakMap(Coll<(Value, Value)>),
     WeakSet(Coll<Value>),
-    /// Map / Set iterators: (collection, next index, 0 keys / 1 values / 2 entries, Set iterator?).
-    CollIter { obj: Option<ObjId>, next: u32, kind: u8, set: bool },
+    /// Map / Set iterators: (collection, cursor (see `Coll`), 0 keys / 1 values / 2 entries, Set iterator?).
+    CollIter { obj: Option<ObjId>, next: u64, kind: u8, set: bool },
     WeakRef(Value),
     /// FinalizationRegistry: the cleanup callback and the (target, held value, unregister token) cells.
     FinReg { cleanup: Value, cells: Vec<(Value, Value, Value)> },
@@ -340,11 +340,16 @@ pub struct Coll<T> {
     pub list: Vec<Option<T>>,
     pub index: HashIndex,
     pub live: usize,
+    /// The number of each place of `list`, in order, once places have been taken out (until then the number is the
+    /// place itself). A cursor is such a number: it stays good when the list is made shorter.
+    numbers: Option<Vec<u64>>,
+    /// The number of the next entry.
+    next: u64,
 }
 
 impl<T> Default for Coll<T> {
     fn default() -> Self {
-        Coll { list: Vec::new(), index: HashIndex::default(), live: 0 }
+        Coll { list: Vec::new(), index: HashIndex::default(), live: 0, numbers: None, next: 0 }
     }
 }
 
@@ -359,19 +364,51 @@ impl<T> Coll<T> {
         self.index.insert(hash, self.list.len());
         self.list.push(Some(e));
         self.live += 1;
+        if let Some(n) = &mut self.numbers {
+            n.push(self.next);
+        }
+        self.next += 1;
     }
-    pub fn remove(&mut self, hash: u32, i: usize) {
-        if let Some(e) = self.list.get_mut(i) {
-            if e.take().is_some() {
-                self.index.remove(hash, i);
-                self.live -= 1;
+    /// Takes out entry `i`; when most places are empty, the list is made anew without them (`hash_of` gives the
+    /// hashes for the new index).
+    pub fn remove(&mut self, hash: u32, i: usize, hash_of: impl Fn(&T) -> u32) {
+        let Some(e) = self.list.get_mut(i) else { return };
+        if e.take().is_none() {
+            return;
+        }
+        self.index.remove(hash, i);
+        self.live -= 1;
+        if self.list.len() < 64 || self.live * 2 > self.list.len() {
+            return;
+        }
+        let old = core::mem::take(&mut self.list);
+        let numbers = self.numbers.take();
+        let mut kept = Vec::with_capacity(self.live + 1);
+        self.index.clear();
+        for (i, e) in old.into_iter().enumerate() {
+            if let Some(e) = e {
+                self.index.insert(hash_of(&e), self.list.len());
+                self.list.push(Some(e));
+                kept.push(numbers.as_ref().map_or(i as u64, |n| n[i]));
             }
         }
+        self.numbers = Some(kept);
     }
     pub fn clear(&mut self) {
-        self.list.iter_mut().for_each(|e| *e = None);
+        self.list.clear();
         self.index.clear();
         self.live = 0;
+        self.numbers = Some(Vec::new());
+    }
+    /// The first entry whose number is `cursor` or more, with the cursor after it.
+    pub fn next_from(&self, cursor: u64) -> Option<(u64, &T)> {
+        let start = match &self.numbers {
+            Some(n) => n.partition_point(|x| *x < cursor),
+            None => cursor as usize,
+        };
+        let i = (start..self.list.len()).find(|i| self.list[*i].is_some())?;
+        let number = self.numbers.as_ref().map_or(i as u64, |n| n[i]);
+        Some((number + 1, self.list.get(i)?.as_ref()?))
     }
 }
 

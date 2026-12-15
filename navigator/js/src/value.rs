@@ -408,7 +408,12 @@ pub fn string_to_number(s: &[u16]) -> f64 {
 }
 
 /// ToInt32 / ToUint32 helpers (7.1.6, 7.1.7).
+#[inline]
 pub fn to_uint32(n: f64) -> u32 {
+    // Below 2^63 the integer part is exact in an i64, and its low bits are the answer.
+    if n > -9.2e18 && n < 9.2e18 {
+        return n as i64 as u32;
+    }
     if !n.is_finite() || n == 0.0 {
         return 0;
     }
@@ -417,6 +422,7 @@ pub fn to_uint32(n: f64) -> u32 {
     m as u32
 }
 
+#[inline]
 pub fn to_int32(n: f64) -> i32 {
     to_uint32(n) as i32
 }

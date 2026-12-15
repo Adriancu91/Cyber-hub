@@ -7,6 +7,10 @@ impl Host for H {
     fn print(&mut self, t: &str) {
         println!("{t}");
     }
+    /// `TZ=Europe/Bucharest` gives the local time zone.
+    fn time_zone(&mut self) -> Option<String> {
+        std::env::var("TZ").ok()
+    }
     fn load_module(&mut self, specifier: &str, referrer: &str) -> Option<(String, String)> {
         let dir = Path::new(referrer).parent().unwrap_or(Path::new("."));
         let p = dir.join(specifier);

@@ -51,6 +51,8 @@ mod unicode_tables;
 
 use alloc::string::String;
 pub use shared::SharedBlock;
+/// The version of the IANA time zone database inside the engine.
+pub use temporal::TZDATA_VERSION;
 
 /// A value crossing between the engine and the host (host objects, N3b: the DOM).
 #[derive(Clone, Debug, PartialEq)]
@@ -90,6 +92,12 @@ pub trait Host: core::any::Any {
     /// Offset of local time from UTC, in milliseconds, at the given UTC time.
     fn local_tz_offset_ms(&mut self, _utc_ms: f64) -> f64 {
         0.0
+    }
+    /// The IANA name of the local time zone (`Europe/Bucharest`): `Date` and `Temporal.Now` then follow its
+    /// rules, daylight saving time included, and `local_tz_offset_ms` is not used. Asked once; see
+    /// `Engine::time_zone_changed`.
+    fn time_zone(&mut self) -> Option<String> {
+        None
     }
     /// 64 random bits (for `Math.random`).
     fn random_u64(&mut self) -> u64 {
@@ -237,7 +245,7 @@ impl<H: Host> Engine<H> {
     /// The intermediate code of a Script as text (for work on the engine itself).
     pub fn disassemble(&mut self, source: &str) -> Result<String, JsError> {
         let prog = self.parse(source, false)?;
-        let code = compiler::Compiler::new().compile_script(&prog).map_err(|e| JsError::Unsupported(e.0))?;
+        let code = compiler::Compiler::new().compile_script(&prog, false).map_err(|e| JsError::Unsupported(e.0))?;
         let mut out = String::new();
         code.dump("script", &mut out);
         Ok(out)
@@ -248,7 +256,7 @@ impl<H: Host> Engine<H> {
         let prog = self.parse(source, false)?;
         let mut c = compiler::Compiler::new();
         c.referrer = Some(_name.into());
-        let code = c.compile_script(&prog).map_err(|e| JsError::Unsupported(e.0))?;
+        let code = c.compile_script(&prog, false).map_err(|e| JsError::Unsupported(e.0))?;
         self.vm.script_name = _name.into();
         self.vm.run_script(code).map(|_| ())
     }
@@ -261,6 +269,11 @@ impl<H: Host> Engine<H> {
             Ok(()) => Ok(()),
             Err(e) => Err(self.vm.to_js_error(e)),
         }
+    }
+
+    /// The host's time zone is another one now: `Host::time_zone` will be asked again.
+    pub fn time_zone_changed(&mut self) {
+        self.vm.local_zone = None;
     }
 
     /// Are there `Atomics.waitAsync` promises not settled yet? Then `run_jobs` has to be called again later.
