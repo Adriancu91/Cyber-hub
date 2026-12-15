@@ -1,1 +1,1 @@
-liber · terminat 2026-12-15 15:27 · următorul pas: CI pe 1df365b (rularea 721) și prima rulare TUF pe el; wip/tuf-std pasul 3 când îl predă laboratorul; 3.5 când centrul închide 3.1; 1.9 după 1.6
+ocupat · început 2026-12-15 16:36 · sarcina: P6-481 proba 1.5 căzută (memoria programului kronos la --note-kronos, nota centrului 15 dec 16:00) · estimat gata: 18:36
