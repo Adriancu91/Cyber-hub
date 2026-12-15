@@ -1,1 +1,1 @@
-ocupat · început 2026-12-14 17:45 · sarcina: P6-TUF-89 pasul 3 (fs + path cu std::fs), apoi releul 2.3 (§6 OS) · estimat gata: 2026-12-15 06:00
+ocupat · început 2026-12-15 15:30 · sarcina: releul telecomenzii (C-198 2.3 c, §6 OS), modul local · estimat gata: 2026-12-16 12:00
