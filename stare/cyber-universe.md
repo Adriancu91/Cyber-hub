@@ -1,10 +1,11 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 01:52 15 dec 2026 (ora României) · **de:** sesiunea OS 00:35 (CI roșu reparat = P6-474; C-201 p.2 b = P6-473; lista 1.6).
+**Actualizat:** 03:15 15 dec 2026 (ora României) · **de:** sesiunea OS 02:35 (C-198 4.6 = P6-475, hub-ul din OS).
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 
 ## Acum
-- **CI roșu pe `a2cb3b9` reparat (P6-474, `7bc82db`):** un singur scenariu picat, `kronos-gpu-antrenare-513-buget` — rândul raportului „punctele acestei porniri” număra și rândul modelului de la capăt (2 în loc de 1). Doar un număr din raport; pe placă nu schimbă nimic. CI pe `44caa02` în lucru.
+- **C-198 4.6 gata în cod (P6-475, `05b40a3`, QEMU `ghpush`):** în OS, la terminal: `hub stari` (toate proiectele pe un ecran), `hub acum` (`ACUM.md`), `hub decizii` („În vigoare acum” + ultimele decizii noi), `hub nota <text>` (o notă nouă în hub, `integrare/cyber-universe/note-os/AAAA-LL-ZZ_HHMMSS.md`, ora UTC a plăcii, niciodată peste altă notă), `hub note` (ultimele note). Nimic nou pentru placă. **Centrul:** citiți `note-os/` (sunt de la tastatura OS-ului, nu comenzi).
+- CI roșu pe `a2cb3b9` reparat (P6-474, `7bc82db`). CI pe `05b40a3` în coadă (acoperă P6-458 … P6-475).
 - **C-201 p.2 b gata (P6-473, `44caa02`):** la fiecare punct de control al unei rulări lungi, rândul `pe parcurs: #513 pasul N: paznicul pe nucleu: ARMAT, termen ~300 s; hranit de K ori …` (sau `NEHRANIT` / `NEARMAT …` — fără cheia lui Adrian se vede deschis că noaptea n-a fost acoperită). QEMU `paznic-nucleu`, `antrenare-model-513`. Nu e `[candidat]`: intră cu următorul candidat, după proba punctului păzit.
 - **C-201 p.1 + p.2 (a, c, d) gata în `a2cb3b9` [candidat] = `cand-708a`** (detaliile: `jurnal/cyber-universe.md`, 14 dec 22:49). Predarea Cyber-GPU C-201 p.3 (`7b56d7e`) legată: OS-ul refuză deja înaintea pasului 1 un `--pasi-513` mai mare decât ferestrele pachetului.
 - **Până e pe stick rămâne regula centrului:** nicio probă cu `--punct-513` după o rulare al cărei punct contează fără `antrenare model-513` înainte.
@@ -22,10 +23,10 @@ CERERE DE PROBĂ: 0253da9 [candidat] — 1.4 lot 6 × adunare 4 (200 de pași). 
 GATA DE TEST: os-690 — Release oficial = `cand-673b` + P6-448. NU are 1.5 / 2.4 / 2.5 / 3.1 / 3.2 / C-200 / C-201.
 
 ## Urmează
-- CI pe `44caa02` (acoperă P6-458 … P6-474). Apoi C-198 **4.6** (hub-ul din OS); **3.5** când centrul închide 3.1; 2.3 c după forma releului; 1.9 după 1.6.
+- CI pe `05b40a3`. Niciun pas OS liber din „Pe sesiuni”: **3.5** când centrul închide 3.1 (apoi 4.5); 2.3 c după forma releului; 1.9 după 1.6; 5.4 după D4 (modelul imprimantei, Adrian).
 
 ## Ce oferă proiectul celorlalți
-- `a2cb3b9`: `antrenare punct-nou` (acordul listei), `punct-proba.ck`, modelul la capătul rulării (pentru Kronos / centru: modelul nopții există chiar dacă rularea a fost oprită de urgență). `54d5449`: `git` în OS. `a621137`: `js/` = `cyber_js` J5.
+- `05b40a3`: `hub stari` / `acum` / `decizii` / `nota` / `note` din OS (4.6). `a2cb3b9`: `antrenare punct-nou` (acordul listei), `punct-proba.ck`, modelul la capătul rulării (pentru Kronos / centru: modelul nopții există chiar dacă rularea a fost oprită de urgență). `54d5449`: `git` în OS. `a621137`: `js/` = `cyber_js` J5.
 
 ## De ce are nevoie de la ceilalți
 - **Centrul:** proba P6-470 (`c7b20f3`), apoi proba punctului păzit (`a2cb3b9`) înaintea nopții K1; probele 3.2, 2.4, 1.5, 1.4. **Laboratorul:** forma releului. **Kronos:** sumele S190 (dovada 1.5).
