@@ -132,8 +132,8 @@ class Document extends Node {
   get domain() { const m = /^[a-z]+:\/\/([^/:?#]*)/i.exec(D(this).url); return m ? m[1] : ''; }
   set domain(v) { D(this); str(v); fail('SecurityError', 'document.domain cannot be changed'); }
   get referrer() { D(this); return ''; }
-  get cookie() { const s = D(this); return s.view ? cookieText() : ''; }
-  set cookie(v) { const s = D(this); if (s.view) setCookie(str(v)); }
+  get cookie() { const s = cookieDocument(this); return s.view ? cookieText() : ''; }
+  set cookie(v) { const s = cookieDocument(this); if (s.view) setCookie(str(v)); }
   get lastModified() { D(this); const d = new Date(), p = (n) => `${n}`.padStart(2, '0'); return `${p(d.getMonth() + 1)}/${p(d.getDate())}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; }
   get readyState() { return D(this).readyState; }
   get title() {
@@ -469,6 +469,8 @@ function walkSiblings(s, child, sibling) {
 const waitingScripts = X.scripts;
 const JS_TYPES = new Set(['', 'text/javascript', 'application/javascript', 'application/ecmascript', 'application/x-ecmascript', 'application/x-javascript', 'text/ecmascript', 'text/javascript1.0',
   'text/javascript1.1', 'text/javascript1.2', 'text/javascript1.3', 'text/javascript1.4', 'text/javascript1.5', 'text/jscript', 'text/livescript', 'text/x-ecmascript', 'text/x-javascript']);
+/** A document of no site (a sandboxed frame) has no cookies to read. */
+function cookieDocument(x) { const d = D(x); if (d.view && d.sandbox && !d.sandbox.has('allow-same-origin')) fail('SecurityError', 'This document has no cookies'); return d; }
 /** HTML "prepare the script element": may it run? */
 function prepareScript(s) {
   if (s.started || (s.ns !== HTML && s.ns !== SVG)) return false;
@@ -479,7 +481,7 @@ function prepareScript(s) {
   const t = type !== null ? lower(type.trim()) : language ? `text/${lower(language)}` : '';
   if (t !== 'module' && !JS_TYPES.has(t)) return false;
   const doc = docState(s);
-  if (!doc.view) return false;
+  if (!doc.view || !allows(doc, 'allow-scripts')) return false;
   s.started = true;
   if (t !== 'module' && hAttr(s.id, 'nomodule') !== null) return false;
   return true;

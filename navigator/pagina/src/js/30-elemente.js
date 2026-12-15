@@ -1068,7 +1068,7 @@ function resetForm(s) {
 /** HTML 4.10.22.3 "form submission algorithm". `events` = with validation and the submit event (a button, requestSubmit). */
 function submitForm(s, submitter, events) {
   const d = docState(s);
-  if (!connected(s) || !d.view) return;
+  if (!connected(s) || !d.view || !allows(d, 'allow-forms')) return;
   const sub = submitter && submitter !== s.self ? S(submitter) : null;
   const own = (name) => (sub ? hAttr(sub.id, `form${name}`) : null) ?? hAttr(s.id, name);
   if (events) {

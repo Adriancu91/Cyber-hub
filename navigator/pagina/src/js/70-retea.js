@@ -19,9 +19,10 @@ class URL {
     if (arguments.length < 1) few(1, arguments.length);
     const s = blobArg(blob), id = `blob:${originText(S(document))}/${uuid()}`;
     X.blobs.set(id, s);
+    hBlobKeep(id, s.type, s.bytes.slice().buffer);
     return id;
   }
-  static revokeObjectURL(url) { if (arguments.length < 1) few(1, arguments.length); X.blobs.delete(str(url)); }
+  static revokeObjectURL(url) { if (arguments.length < 1) few(1, arguments.length); const u = str(url); if (X.blobs.delete(u)) { if (!X.dropped) { X.dropped = []; addTimer(() => { for (const x of X.dropped) hBlobDrop(x); X.dropped = null; }, 0, false, []); } X.dropped.push(u); } }
   get href() { return S(this).parts[HREF]; }
   set href(v) { const s = S(this), p = hUrlParse(usv(v), null); if (p === null) throw new TypeError(`'${str(v)}' is not a valid address`); s.parts = p; refreshParams(s); }
   get origin() { return S(this).parts[ORIGIN]; }
@@ -117,6 +118,7 @@ idl(URLSearchParams);
 
 /** The bytes of a BufferSource, copied. */
 function bytesOf(v) {
+  if (ArrayBuffer.isView(v) ? v.buffer.detached : v?.detached === true) return new Uint8Array(0);
   if (ArrayBuffer.isView(v)) return new Uint8Array(v.buffer.slice(v.byteOffset, v.byteOffset + v.byteLength));
   const tag = Object.prototype.toString.call(v);
   if (tag === '[object ArrayBuffer]' || tag === '[object SharedArrayBuffer]') { const out = new Uint8Array(v.byteLength); out.set(new Uint8Array(v)); return out; }
@@ -190,7 +192,7 @@ const blobType = (t) => (/^[\x20-\x7e]*$/.test(t) ? lower(t) : '');
 function blobArg(v) { if (branded(v) && S(v).blob) return S(v); throw new TypeError('not a Blob'); }
 function blobParts(parts, endings) {
   if (typeof parts !== 'object' && typeof parts !== 'function' || parts === null || typeof parts[Symbol.iterator] !== 'function') throw new TypeError('The parts are not a sequence');
-  return concat([...parts].map((p) => {
+  return concat(Array.from(parts, (p) => {
     const b = bytesOf(p);
     if (b) return b;
     if (branded(p) && S(p).blob) return S(p).bytes;
@@ -198,6 +200,8 @@ function blobParts(parts, endings) {
     return utf8(endings === 'native' ? t.replace(/\r\n?|\n/g, '\n') : t);
   }));
 }
+/** [Clamp] long long: to the nearest whole number, halves to the even one. */
+const clampLong = (v) => { const x = +v; if (!(Math.abs(x) < 2 ** 52)) return x !== x ? 0 : x; const f = Math.floor(x), d = x - f; return d < 0.5 || (d === 0.5 && f % 2 === 0) ? f : f + 1; };
 class Blob {
   constructor(parts = undefined, options = undefined) {
     const d = dict(options);
@@ -209,11 +213,12 @@ class Blob {
   get size() { return blobArg(this).bytes.length; }
   get type() { return blobArg(this).type; }
   slice(start = 0, end = undefined, type = '') {
-    const s = blobArg(this), n = s.bytes.length, at = (v, d) => { if (v === undefined) return d; const x = Math.trunc(+v) || 0; return x < 0 ? Math.max(n + x, 0) : Math.min(x, n); };
+    const s = blobArg(this), n = s.bytes.length, at = (v, d) => { if (v === undefined) return d; const x = clampLong(v); return x < 0 ? Math.max(n + x, 0) : Math.min(x, n); };
     const a = at(start, 0), b = at(end, n);
     return brand(oCreate(Blob.prototype), { blob: true, bytes: s.bytes.slice(a, Math.max(a, b)), type: blobType(str(type)) });
   }
   stream() { const b = blobArg(this).bytes; return byteStream(() => b); }
+  textStream() { const b = blobArg(this).bytes; return byteStream(() => b).pipeThrough(new win.TextDecoderStream()); }
   async text() { return utf8Text(blobArg(this).bytes).replace(/^\ufeff/, ''); }
   async arrayBuffer() { return blobArg(this).bytes.slice().buffer; }
   async bytes() { return blobArg(this).bytes.slice(); }
@@ -671,7 +676,7 @@ class Request {
       const u = hUrlParse(usv(input), baseUrl(S(document)));
       if (u === null) throw new TypeError(`'${str(input)}' is not a valid address`);
       if (u[USERNAME] !== '' || u[PASSWORD] !== '') throw new TypeError('The address has a user name or a password');
-      s = { method: 'GET', url: u[HREF], mode: 'cors', credentials: 'same-origin', cache: 'default', redirect: 'follow', referrer: 'about:client', referrerPolicy: '', integrity: '', keepalive: false, duplex: 'half', body: null, signal: null };
+      s = { method: 'GET', blob: blobAt(u[HREF]), url: u[HREF], mode: 'cors', credentials: 'same-origin', cache: 'default', redirect: 'follow', referrer: 'about:client', referrerPolicy: '', integrity: '', keepalive: false, duplex: 'half', body: null, signal: null };
     }
     if (d.window !== undefined && d.window !== null) throw new TypeError('window can only be null');
     const changed = Object.keys(d).length > 0;
@@ -802,6 +807,7 @@ const SAFELISTED_RESPONSE = new Set(['cache-control', 'content-language', 'conte
  * The "main fetch" with redirects and CORS. `r`: { method, url, headers, bytes, mode, credentials, redirect, origin, referrer, forcePreflight }.
  * `end` gets { error } or { status, text, headers, bytes, url, redirected, type }. Returns a function that stops it.
  */
+const blobAt = (url) => (url.startsWith('blob:') ? X.blobs.get(url.split('#')[0]) : undefined);
 function doFetch(r, end) {
   let stop = () => {}, stopped = false, hops = 0;
   const fin = (x) => { if (!stopped) { stopped = true; end(x); } };
@@ -822,7 +828,7 @@ function doFetch(r, end) {
       return;
     }
     if (scheme === 'blob:') {
-      const b = X.blobs.get(url.split('#')[0]);
+      const b = r.blob ?? blobAt(url);
       if (!b || method !== 'GET') { later({ error: 'unknown blob address' }); return; }
       const range = headerOf(headers, 'range');
       let data = b.bytes, status = 200;
@@ -941,7 +947,7 @@ function fetch(input, init = undefined) {
   const go = (bytes) => {
     if (signal.aborted) return;
     stop = doFetch({
-      method: s.method, url: s.url, headers: S(s.headers).list, bytes, streamed: !!s.body?.stream, mode: s.mode, credentials: s.credentials, redirect: s.redirect, origin: originText(S(document)), referrer: s.referrer, referrerPolicy: s.referrerPolicy,
+      method: s.method, url: s.url, blob: s.blob, headers: S(s.headers).list, bytes, streamed: !!s.body?.stream, mode: s.mode, credentials: s.credentials, redirect: s.redirect, origin: originText(S(document)), referrer: s.referrer, referrerPolicy: s.referrerPolicy,
     }, (a) => {
       if (a.error !== undefined) { p.reject(networkError(a.error)); return; }
       const wants = s.integrity.trim();
@@ -988,7 +994,7 @@ class XMLHttpRequest extends XMLHttpRequestEventTarget {
     if (u[HOST] !== '') { if (user !== null && user !== undefined) href = hUrlSet(href, USERNAME, usv(user))[HREF]; if (password !== null && password !== undefined) href = hUrlSet(href, PASSWORD, usv(password))[HREF]; }
     if (!async && (s.timeout !== 0 || s.kind !== '')) fail('InvalidAccessError', 'Not for synchronous requests');
     s.stop?.();
-    Object.assign(s, { method: m, url: href, async: !!async, headers: [], answer: null, sending: false, cache: undefined, stop: null, failed: false, sentUpload: false });
+    Object.assign(s, { method: m, url: href, blob: blobAt(href), async: !!async, headers: [], answer: null, sending: false, cache: undefined, stop: null, failed: false, sentUpload: false });
     s.turn++;
     if (s.ready !== 1) { s.ready = 1; fireReady(this); }
   }
@@ -1030,7 +1036,7 @@ class XMLHttpRequest extends XMLHttpRequestEventTarget {
     s.uploading = n > 0;
     if (s.uploading && hasUpload) fire(up, 'loadstart', 0, n, true);
     if (s.ready !== 1 || !s.sending || s.turn !== turn) return;
-    s.stop = doFetch({ method: s.method, url: s.url, headers: s.headers, bytes, mode: 'cors', credentials: s.with ? 'include' : 'same-origin', redirect: 'follow', origin: originText(S(document)), forcePreflight: hasUpload }, (a) => {
+    s.stop = doFetch({ method: s.method, url: s.url, blob: s.blob, headers: s.headers, bytes, mode: 'cors', credentials: s.with ? 'include' : 'same-origin', redirect: 'follow', origin: originText(S(document)), forcePreflight: hasUpload }, (a) => {
       if (s.turn !== turn) return;
       if (a.error !== undefined) { xhrFailed(this, s, 'error'); return; }
       if (s.uploading) { s.uploading = false; if (hasUpload) for (const t of ['progress', 'load', 'loadend']) fire(up, t, n, n, true); }

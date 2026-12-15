@@ -484,7 +484,7 @@ function handlerValue(s, self, name) {
   // The text of an attribute: compiled at the first use.
   try {
     const view = s.k !== undefined ? docState(s).view : self;
-    if (!view) return null;
+    if (!view || !allows(S(S(view).api.document), 'allow-scripts')) return null;
     const params = s.api !== undefined && name === 'error' ? 'event, source, lineno, colno, error' : 'event';
     const isEl = s.k === ELEMENT, scopes = isEl ? 'with (document) with (element) ' : '';
     const make = new (S(view).api.Function)('document', 'element', `${scopes}return function on${name}(${params}) {\n${h.value}\n};`);

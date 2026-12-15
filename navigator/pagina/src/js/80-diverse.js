@@ -107,8 +107,9 @@ class MessagePort extends EventTarget {
   constructor() { illegal(); }
   postMessage(message, options = undefined) {
     if (arguments.length < 1) few(1, arguments.length);
-    const s = S(this), ports = (Array.isArray(options) ? options : dict(options).transfer ?? []).filter((p) => branded(p) && S(p).port);
-    const data = structuredClone(message), to = s.other;
+    const s = S(this);
+    if (Array.isArray(options) && options.includes(this)) fail('DataCloneError', 'A port cannot send itself');
+    const { data, ports } = cloneMessage(message, options), to = s.other;
     if (!to) return;
     to.queue.push({ data, ports });
     portWork(to);

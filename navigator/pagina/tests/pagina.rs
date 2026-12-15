@@ -31,6 +31,23 @@ fn open(html: &str) -> Page<Arbore> {
     p
 }
 
+/// What the frames of a sandbox may and may not do, and the pages made from `blob:` addresses.
+#[test]
+fn sandboxed_frames_and_blob_addresses() {
+    let mut p = open("<script>onmessage = e => console.log(e.data)</script>\
+        <iframe sandbox srcdoc=\"<script>parent.postMessage('a1', '*')</script>\"></iframe>\
+        <iframe sandbox='allow-scripts' srcdoc=\"<script>let r = []; for (const f of [() => parent.document, () => localStorage, () => document.cookie]) try { f(); r.push('?') } catch (e) { r.push(e.name) } parent.postMessage(r.join(), '*')</script>\"></iframe>\
+        <iframe sandbox='allow-scripts allow-same-origin' srcdoc=\"<script>parent.postMessage(typeof parent.document, '*')</script>\"></iframe>\
+        <script>const u = t => URL.createObjectURL(new Blob([t], {type: 'text/html'}));\
+        const s = document.createElement('script'); s.src = u('console.log(\"blob script\")'); document.head.append(s);\
+        const f = document.createElement('iframe'); f.src = u('<p id=x>cadru'); f.onload = () => console.log(f.contentDocument.getElementById('x').textContent); document.body.append(f);\
+        URL.revokeObjectURL(s.src);\
+        const d = document.createElement('script'); d.src = 'data:text/javascript;base64,' + btoa('console.log(\"data script\")'); document.head.append(d);</script>");
+    let mut l = lines(&mut p);
+    l.sort();
+    assert_eq!(l, ["SecurityError,SecurityError,SecurityError", "blob script", "cadru", "data script", "object"]);
+}
+
 /// Runs the timers (the clock jumps) and gives back what was logged.
 fn lines(p: &mut Page<Arbore>) -> Vec<String> {
     for _ in 0..1000 {

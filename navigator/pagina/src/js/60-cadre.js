@@ -6,10 +6,23 @@ const MAX_FRAME_DEPTH = 6;
 /** scheme://host:port of a document; "null:…" = an opaque origin, equal only to itself. */
 function originOf(d) {
   if (d.origin !== undefined) return d.origin;
-  const m = /^(?:https?|wss?|ftp):\/\/[^/?#]*/.exec(d.url);
-  if (m) return m[0];
+  const m = /^(?:blob:)?((?:https?|wss?|ftp):\/\/[^/?#]*)/.exec(d.url);
+  if (m) return m[1];
   if (d.originOf) return originOf(d.originOf);
   return d.url.startsWith('file:') ? 'file://' : `null:${d.id}`;
+}
+/** What the `sandbox` of the frames around a document lets it do (HTML 7.6.2). */
+const allows = (d, what) => !d.sandbox || d.sandbox.has(what);
+/** The tokens for the next document of a frame; null = no sandbox. */
+function sandboxFor(s) {
+  const own = s.local === 'iframe' ? hAttr(s.id, 'sandbox') : null, up = docState(s).sandbox ?? null;
+  if (own === null) return up;
+  const list = lower(own).split(/[\t\n\f\r ]+/);
+  return new Set(up ? list.filter((x) => up.has(x)) : list);
+}
+function putSandbox(d, box) {
+  d.sandbox = box;
+  if (box && !box.has('allow-same-origin')) d.origin = `null:${d.id}`;
 }
 const sameOrigin = (a, b) => originOf(a) === originOf(b);
 const originText = (d) => { const o = originOf(d); return o.startsWith('null:') || o === 'file://' ? 'null' : o; };
@@ -64,6 +77,7 @@ function createFrame(s) {
   let w;
   try { w = makeWindow(s, blankDocument(), 'about:blank', 'text/html', false); } catch (x) { if (x instanceof RangeError) return; throw x; }
   s.frame = w;
+  putSandbox(S(S(w).api.document), sandboxFor(s));
   S(w).initial = true;
   refreshFrames(d);
   navigateFrame(s, true);
@@ -77,7 +91,7 @@ function blankDocument() {
 }
 function makeWindow(s, doc, url, contentType, loading) {
   const d = docState(s), inherits = url.startsWith('about:');
-  return newRealm(gazda, X, { doc, parent: d.view, element: s, url, contentType, loading, base: inherits ? baseUrl(d) : undefined, origin: inherits ? originOf(d) : url.startsWith('data:') ? `null:${doc}` : undefined });
+  return newRealm(gazda, X, { doc, parent: d.view, element: s, url, contentType, loading, base: inherits ? baseUrl(d) : undefined, origin: inherits || url.startsWith('blob:null/') ? originOf(d) : url.startsWith('data:') ? `null:${doc}` : undefined });
 }
 /** window[0], window[1] … */
 function refreshFrames(d) {
@@ -106,7 +120,7 @@ function goFrame(s, url, first) {
   if (url.startsWith('javascript:')) {
     // The script runs in the frame; a text it gives becomes the document.
     const code = decodeURIComponent(url.slice(11)), w = s.frame;
-    if (!sameOrigin(docState(s), S(S(w).api.document))) return;
+    if (!sameOrigin(docState(s), S(S(w).api.document)) || !allows(S(S(w).api.document), 'allow-scripts')) return;
     addTimer(() => { if (S(w).dead) return; const r = S(w).api.evaluate(code); if (typeof r === 'string') queueFrame(s, S(S(w).api.document).url, r, 'text/html'); }, 0, false, []);
     return;
   }
@@ -144,8 +158,9 @@ function openFrame(ok, contentType, url) {
   const doc = hNewDoc(html);
   // The first page takes the window of the empty document, when it comes from the same site.
   const inherits = address.startsWith('about:');
-  const same = inherits || /^[a-z]+:\/\/[^/?#]*/.exec(address)?.[0] === originOf(docState(s));
-  if (S(old).initial && same) {
+  const same = inherits || address.startsWith('blob:null/') || /^(?:blob:)?([a-z]+:\/\/[^/?#]*)/.exec(address)?.[1] === originOf(docState(s));
+  const box = sandboxFor(s), opaque = box !== null && !box.has('allow-same-origin');
+  if (S(old).initial && (opaque ? originOf(S(S(old).api.document)).startsWith('null:') : same)) {
     S(S(old).api.document).view = null;
     S(old).api.open(doc, address, type);
     const d = S(S(old).api.document);
@@ -153,7 +168,9 @@ function openFrame(ok, contentType, url) {
   } else {
     killWindow(old);
     s.frame = makeWindow(s, doc, address, type, true);
+    S(old).next = s.frame;
   }
+  putSandbox(S(S(s.frame).api.document), box);
   S(s.frame).initial = false;
   return doc;
 }
@@ -229,4 +246,17 @@ function structuredClone(value) {
     return c;
   };
   return copy(value, 0);
+}
+/** The copy of a message, with what it transfers: { data, ports }. `options` = a list or { transfer }. */
+function cloneMessage(value, options) {
+  const given = options === undefined || options === null ? undefined : typeof options === 'object' && Symbol.iterator in options ? options : dict(options).transfer;
+  const list = given === undefined ? [] : [...given], ports = [], buffers = [];
+  for (const x of list) {
+    if (branded(x) && S(x).port && !ports.includes(x)) ports.push(x);
+    else if (Object.prototype.toString.call(x) === '[object ArrayBuffer]' && !x.detached && !buffers.includes(x)) buffers.push(x);
+    else fail('DataCloneError', 'A value cannot be transferred');
+  }
+  const data = structuredClone(value);
+  for (const b of buffers) b.transfer();
+  return { data, ports };
 }

@@ -2,6 +2,7 @@
 //! scripts, timers and jobs. A call with a wrong node number answers with a neutral value; it never panics.
 
 use crate::selectors::{self, Ctx, List};
+use crate::local::{Local, LocalData, is_local};
 use crate::serialize;
 use crate::tree::*;
 use crate::encoding;
@@ -45,7 +46,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop,
 );
 
 /// The engine's host: the page, plus the functions the prelude has registered.
@@ -59,6 +60,8 @@ pub struct Bridge<P: Pagina> {
     watch: u8,
     /// The `:target` element of each document.
     targets: BTreeMap<Node, Node>,
+    /// What the `blob:` addresses of the page hold.
+    local: Local,
 }
 
 fn node(args: &[V], i: usize) -> Option<Node> {
@@ -600,7 +603,15 @@ impl<P: Pagina + 'static> Bridge<P> {
                 p.forget(n);
                 V::Undefined
             }
-            Op::loadText => p.load(text(a, 0)).map_or(V::Null, |r| V::String(r.body)),
+            Op::loadText => self.load(text(a, 0)).map_or(V::Null, |r| V::String(r.body)),
+            Op::blobKeep => {
+                self.local.keep(text(a, 0), text(a, 1), bytes(a, 2));
+                V::Undefined
+            }
+            Op::blobDrop => {
+                self.local.drop(text(a, 0));
+                V::Undefined
+            }
         })
     }
 }
@@ -620,7 +631,7 @@ impl<P: Pagina + 'static> Host for Bridge<P> {
     }
     fn load_module(&mut self, specifier: &str, referrer: &str) -> Option<(String, String)> {
         let u = url::resolve(specifier, referrer)?;
-        let r = self.page.load(&u)?;
+        let r = self.load(&u)?;
         Some((u, r.body))
     }
     /// Only the prelude ever sees this object.
@@ -638,6 +649,13 @@ impl<P: Pagina + 'static> Host for Bridge<P> {
     }
 }
 
+impl<P: Pagina> Bridge<P> {
+    /// An external script or the page of a frame.
+    fn load(&mut self, url: &str) -> Option<Resource> {
+        if is_local(url) { self.local.load(url) } else { self.page.load(url) }
+    }
+}
+
 /// A page with its scripts: one JavaScript engine over one [`Pagina`].
 pub struct Page<P: Pagina + 'static> {
     engine: Engine<Bridge<P>>,
@@ -651,7 +669,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new() }, limits);
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), local: Local::default() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
             None => cache.insert(engine.compile_prelude(&prelude())?).clone(),
@@ -725,6 +743,11 @@ impl<P: Pagina + 'static> Page<P> {
         r
     }
 
+    /// What a `blob:` or `data:` address of this page holds: for images, style sheets, downloads.
+    pub fn local(&self, url: &str) -> Option<LocalData> {
+        self.engine.host().local.get(url)
+    }
+
     /// Reads the whole page: the parser stops at every script, which runs before the rest is read. Then the
     /// deferred scripts, `DOMContentLoaded`, the frames and `load`.
     pub fn load(&mut self) {
@@ -796,7 +819,7 @@ impl<P: Pagina + 'static> Page<P> {
         let V::String(url) = self.hook("scriptUrl", core::slice::from_ref(&id)) else { return };
         let external = attr(self.page(), n, "src").is_some();
         let source = if external {
-            let Some(r) = self.page_mut().load(&url) else {
+            let Some(r) = self.engine.host_mut().load(&url) else {
                 self.page_mut().log(&format!("script not found: {url}"));
                 self.hook("scriptEnd", &[id, V::Bool(false), V::Bool(true)]);
                 return;
@@ -839,7 +862,7 @@ impl<P: Pagina + 'static> Page<P> {
         while let V::String(url) = self.hook("nextFrame", &[]) {
             let (ok, r) = match self.hook("frameText", &[]) {
                 V::String(body) => (true, Resource { url: String::new(), content_type: String::new(), body }),
-                _ => match self.page_mut().load(&url) {
+                _ => match self.engine.host_mut().load(&url) {
                     Some(r) => (true, r),
                     None => (false, Resource { url: String::new(), content_type: "text/html".into(), body: String::new() }),
                 },

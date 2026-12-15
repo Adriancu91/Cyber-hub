@@ -26,21 +26,50 @@ function addTimer(f, delay, repeat, args, nested = 0) {
   let ms = +delay;
   if (!(ms > 0)) ms = 0;
   if (nested > 5 && ms < 4) ms = 4;
-  timers.set(id, { id, win, f, ms, repeat, args, at: hNow() + ms, nested });
+  const t = { id, win, f, ms, repeat, args, at: hNow() + ms, nested };
+  timers.set(id, t);
+  planTimer(t.at, t);
   return id;
+}
+// X.plan: a binary heap with the moments of the timers; those of deleted timers are dropped when they reach the top.
+const sooner = (a, b) => a.at < b.at || (a.at === b.at && a.t.id < b.t.id);
+function planTimer(at, t) {
+  const h = X.plan, x = { at, t };
+  let i = h.length;
+  h.push(x);
+  while (i > 0) {
+    const up = (i - 1) >> 1;
+    if (!sooner(x, h[up])) break;
+    h[i] = h[up]; i = up;
+  }
+  h[i] = x;
+}
+function unplanTimer() {
+  const h = X.plan, x = h.pop(), n = h.length;
+  if (n === 0) return;
+  for (let i = 0; ;) {
+    let k = 2 * i + 1;
+    if (k + 1 < n && sooner(h[k + 1], h[k])) k++;
+    if (k >= n || !sooner(h[k], x)) { h[i] = x; return; }
+    h[i] = h[k]; i = k;
+  }
 }
 /** A timer asked for by the page itself. */
 const pageTimer = (id) => { timers.get(id).page = true; return id; };
 const handlerArg = (f) => (typeof f === 'function' ? f : str(f));
 function nextTimer() {
-  let best = null;
-  for (const t of timers.values()) if (best === null || t.at < best.at || (t.at === best.at && t.id < best.id)) best = t;
-  return best;
+  const h = X.plan;
+  while (h.length > 0) {
+    const { at, t } = h[0];
+    if (timers.get(t.id) === t && t.at === at) return t;
+    unplanTimer();
+  }
+  return null;
 }
 function runTimer() {
   const t = nextTimer(), now = hNow();
   if (t === null || t.at > now) return false;
-  if (t.repeat) { t.nested++; t.at = now + Math.max(t.ms, t.nested > 5 ? 4 : 0); } else timers.delete(t.id);
+  if (t.repeat) { t.nested++; t.at = now + Math.max(t.ms, t.nested > 5 ? 4 : 0); planTimer(t.at, t); } else timers.delete(t.id);
   X.nesting = t.nested + 1;
   const w = S(t.win), running = X.running;
   X.running = t.win;
@@ -189,6 +218,11 @@ function goTo(from, target, u, go, method = 'GET', body = null, type = '') {
   let w = from;
   if (t === '_parent' || t === '_top') { do { const f = S(w).frame; if (!f) break; w = docState(f).view; } while (t === '_top'); } else if (t === '_blank') w = null;
   else if (t !== '' && t !== '_self') w = X.windows.find((x) => !S(x).dead && S(x).frame && hAttr(S(x).frame.id, 'name') === target) ?? null;
+  // A sandboxed frame may not open windows or take the page around it somewhere else.
+  const d = S(S(from).api.document);
+  if (d.sandbox && w !== from) {
+    if (w === null) { if (!d.sandbox.has('allow-popups')) return; } else if (!S(w).frame && !d.sandbox.has('allow-top-navigation') && !(X.byUser && d.sandbox.has('allow-top-navigation-by-user-activation'))) return;
+  }
   if (w === null) hNavigate(u, method, body, type, false, true, X.byUser, null); else go(w);
 }
 
@@ -368,17 +402,18 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     open(url = '', target = '_blank') { const u = str(url) === '' ? 'about:blank' : hResolve(usv(url), baseUrl(S(document))); if (u === null) fail('SyntaxError', `'${str(url)}' is not a valid address`); let w = null; goTo(win, str(target), u, (x) => { w = x; if (u !== 'about:blank') S(x).api.navigate(u); }); return w; },
     postMessage(message, target, transfer) {
       if (arguments.length < 1) few(1, arguments.length);
-      const from = X.running, data = structuredClone(message), origin = originText(S(S(from).api.document));
+      if (S(win).dead && S(win).next) return S(win).next.postMessage(message, target, transfer);
+      const from = X.running, { data, ports } = cloneMessage(message, typeof target === 'object' && target !== null ? target : transfer), origin = originText(S(S(from).api.document));
       const to = typeof target === 'object' && target !== null ? target.targetOrigin ?? '/' : target === undefined ? '/' : str(target);
       if (to !== '*' && to !== '/' && hResolve('/', to) === null) fail('SyntaxError', `'${to}' is not an origin`);
       addTimer(() => {
         const here = originText(S(document));
         if (to === '/' ? here !== origin : to !== '*' && (hResolve('/', to) ?? '').replace(/\/$/, '') !== here) return;
-        dispatch(S(win), win, makeEvent(MessageEvent, 'message', { data, origin, source: windowSeenBy(S(document), from) }));
+        dispatch(S(win), win, makeEvent(MessageEvent, 'message', { data, ports, origin, source: windowSeenBy(S(document), from) }));
       }, 0, false, []);
     },
     fetch,
-    structuredClone(v) { if (arguments.length < 1) few(1, arguments.length); return structuredClone(v); },
+    structuredClone(v, options = undefined) { if (arguments.length < 1) few(1, arguments.length); return cloneMessage(v, dict(options)).data; },
     btoa(text) { if (arguments.length < 1) few(1, arguments.length); const t = str(text); for (let i = 0; i < t.length; i++) if (t.charCodeAt(i) > 255) fail('InvalidCharacterError', 'Only Latin-1 text'); return Uint8Array.from(t, (c) => c.charCodeAt(0)).toBase64(); },
     atob(text) {
       if (arguments.length < 1) few(1, arguments.length);
