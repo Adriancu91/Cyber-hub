@@ -6738,10 +6738,10 @@ fn same_value_static(a: &Value, b: &Value) -> bool {
 
 
 /// `checkpoint()`: "perform a microtask checkpoint" in the middle of the host's own script, for example between
-/// two listeners of an event. Does nothing while the queue is already being emptied.
+/// two listeners of an event. Gives back false and does nothing while the queue is already being emptied.
 pub fn checkpoint(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
     if vm.in_jobs {
-        return Ok(Value::Undefined);
+        return Ok(Value::Bool(false));
     }
     vm.in_jobs = true;
     let depth = vm.native_depth;
@@ -6749,7 +6749,7 @@ pub fn checkpoint(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Re
     if depth == 2 {
         vm.native_depth = 0;
     }
-    let mut r = Ok(Value::Undefined);
+    let mut r = Ok(Value::Bool(true));
     while let Some(job) = vm.next_job() {
         if vm.charge().is_err() || (crate::promise::run_job(vm, job).is_err() && vm.fatal.is_some()) {
             r = Err(Value::Empty);

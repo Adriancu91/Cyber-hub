@@ -501,28 +501,29 @@ function pageState(id, state) {
   }
 }
 if (!frame) {
-  hOn('prepare', (id) => { X.version++; return prepareScript(S(wrap(id))); });
-  hOn('parsed', parsed);
-  hOn('scriptStart', (id, module) => { X.version++; const d = docState(S(wrap(id))); d.currentScript = module ? null : wrap(id); d.writePoint = null; X.running = d.view ?? win; X.depth++; });
-  hOn('scriptEnd', (id, ok, external) => { if (X.depth > 0) X.depth--; docState(S(wrap(id))).currentScript = null; X.running = win; if (external) fireOn(wrap(id), ok ? 'load' : 'error'); });
-  hOn('nextScript', () => waitingScripts.shift());
-  hOn('scriptWindow', (id) => docState(S(wrap(id))).view);
-  hOn('scriptUrl', (id) => { const s = S(wrap(id)), src = hAttr(id, 'src'), d = docState(s); return src === null ? d.url : hResolve(src, baseUrl(d)) ?? ''; });
-  hOn('error', (message, value, known, id) => reportException(known ? value : new SyntaxError(message.replace(/^SyntaxError: /, '')), (id === null ? null : docState(S(wrap(id))).view) ?? win));
-  hOn('runTimer', runTimer);
-  hOn('nextTimer', () => { const t = nextTimer(); return t === null ? null : Math.max(0, t.at - hNow()); });
-  hOn('state', pageState);
-  hOn('resized', () => { for (const f of [...X.resized]) f(); });
-  hOn('scrolled', (id) => scrolled(id));
-  hOn('nextFrame', nextFrame);
-  hOn('frameText', () => X.loading.text);
-  hOn('frameOpen', openFrame);
-  hOn('frameLoaded', frameLoaded);
-  hOn('network', networkAnswer);
-  hOn('go', goEntry);
-  hOn('resource', resourceLoaded);
-  hOn('socket', socketEvent);
-  hOn('leave', (now) => {
+  const on = (name, f) => hOn(name, (...a) => { if (X.freshTxs) endFresh(); return f(...a); });
+  on('prepare', (id) => { X.version++; return prepareScript(S(wrap(id))); });
+  on('parsed', parsed);
+  on('scriptStart', (id, module) => { X.version++; const d = docState(S(wrap(id))); d.currentScript = module ? null : wrap(id); d.writePoint = null; X.running = d.view ?? win; X.depth++; });
+  on('scriptEnd', (id, ok, external) => { if (X.depth > 0) X.depth--; docState(S(wrap(id))).currentScript = null; X.running = win; if (external) fireOn(wrap(id), ok ? 'load' : 'error'); });
+  on('nextScript', () => waitingScripts.shift());
+  on('scriptWindow', (id) => docState(S(wrap(id))).view);
+  on('scriptUrl', (id) => { const s = S(wrap(id)), src = hAttr(id, 'src'), d = docState(s); return src === null ? d.url : hResolve(src, baseUrl(d)) ?? ''; });
+  on('error', (message, value, known, id) => reportException(known ? value : new SyntaxError(message.replace(/^SyntaxError: /, '')), (id === null ? null : docState(S(wrap(id))).view) ?? win));
+  on('runTimer', runTimer);
+  on('nextTimer', () => { const t = nextTimer(); return t === null ? null : Math.max(0, t.at - hNow()); });
+  on('state', pageState);
+  on('resized', () => { for (const f of [...X.resized]) f(); });
+  on('scrolled', (id) => scrolled(id));
+  on('nextFrame', nextFrame);
+  on('frameText', () => X.loading.text);
+  on('frameOpen', openFrame);
+  on('frameLoaded', frameLoaded);
+  on('network', networkAnswer);
+  on('go', goEntry);
+  on('resource', resourceLoaded);
+  on('socket', socketEvent);
+  on('leave', (now) => {
     if (now) { dispatch(S(win), win, makeEvent(win.PageTransitionEvent, 'pagehide'), document); dispatch(S(win), win, makeEvent(Event, 'unload'), document); return true; }
     const e = makeEvent(BeforeUnloadEvent, 'beforeunload', { cancelable: true });
     return dispatch(S(win), win, e) && !S(e).answer;

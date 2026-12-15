@@ -370,3 +370,25 @@ fn scrolling_resizing_and_media_queries() {
     p.run_script("d.scrollTo({ top: 30 }); scrollBy(0, 10); scrollTo(0, 60)", "t").unwrap();
     assert_eq!(lines(&mut p), ["box 30", "scroll 60", "end"]);
 }
+
+/// `indexedDB`: what a transaction commits is there in the next visit, with the types of the values; an aborted one leaves nothing.
+#[test]
+fn databases_last_between_visits() {
+    let mut p = open("<script>const r = indexedDB.open('magazin', 3);\
+        r.onupgradeneeded = e => { const s = r.result.createObjectStore('produse', {keyPath: 'id', autoIncrement: true}); s.createIndex('pret', 'pret'); console.log('de la', e.oldVersion); };\
+        r.onsuccess = () => { const t = r.result.transaction('produse', 'readwrite'), s = t.objectStore('produse');\
+          s.add({nume: 'măr', pret: 5, zi: new Date(7), m: new Map([[1, {a: undefined}]]), b: new Uint8Array([1, 2])}); s.add({nume: 'pară', pret: 3});\
+          t.oncomplete = () => { const u = r.result.transaction('produse', 'readwrite'); u.objectStore('produse').delete(2).onsuccess = () => u.abort(); u.onabort = () => console.log('gata'); }; };</script>");
+    assert_eq!(lines(&mut p), ["de la 0", "gata"]);
+    let kept = std::mem::take(&mut p.page_mut().world.databases);
+    assert_eq!(kept.len(), 3);
+    let mut tree = Arbore::new(true);
+    tree.world.url = "https://exemplu.ro/alta.html".into();
+    tree.world.now_ms = Some(now);
+    tree.world.databases = kept;
+    tree.open("<script>const r = indexedDB.open('magazin'); r.onsuccess = () => { const s = r.result.transaction('produse').objectStore('produse');\
+        s.index('pret').getAll().onsuccess = e => { const [x, y] = e.target.result; console.log(r.result.version, x.nume, y.nume, y.zi.getTime(), y.m.get(1).hasOwnProperty('a'), y.b.length); }; }</script>");
+    let mut q = Page::new(tree, Limits::default()).expect("the prelude runs");
+    q.load();
+    assert_eq!(lines(&mut q), ["3 pară măr 7 true 2"]);
+}

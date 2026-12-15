@@ -184,6 +184,7 @@ function killWindow(w) {
   const s = S(w);
   if (s.dead) return;
   s.dead = true;
+  for (const f of s.ending ?? []) f();
   for (const f of childFrames(S(s.api.document))) { killWindow(f.frame); f.frame = null; }
   S(s.api.document).view = null;
   for (const t of [...timers.values()]) if (t.win === w) timers.delete(t.id);
@@ -205,7 +206,8 @@ function framesRemoved(id) {
 }
 // ---- structured clone (HTML 2.7)
 
-function structuredClone(value) {
+/** `stored` = for storage, where nothing can be shared. */
+function structuredClone(value, stored = false) {
   const seen = new Map(), bad = (w) => fail('DataCloneError', `${w} cannot be cloned`);
   const copy = (v, depth) => {
     if (typeof v === 'symbol') bad('A symbol');
@@ -219,7 +221,7 @@ function structuredClone(value) {
       const s = S(v);
       if (s.exception) return keep(new DOMException(s.message, s.name));
       if (s.blob) return keep(brand(oCreate(s.name !== undefined ? File.prototype : Blob.prototype), { ...s }));
-      if (s.port) return keep(v);
+      if (s.port && !stored) return keep(v);
       if (s.w !== undefined && s.h !== undefined) return keep(new DOMRect(s.x, s.y, s.w, s.h));
       bad(tag);
     }
@@ -230,7 +232,8 @@ function structuredClone(value) {
       case '[object Boolean]': case '[object Number]': case '[object String]': case '[object BigInt]': return keep(Object(v.valueOf()));
       case '[object Map]': { const c = keep(new Map()); for (const [k, x] of [...v]) c.set(copy(k, depth + 1), copy(x, depth + 1)); return c; }
       case '[object Set]': { const c = keep(new Set()); for (const x of [...v]) c.add(copy(x, depth + 1)); return c; }
-      case '[object ArrayBuffer]': return keep(v.slice(0));
+      case '[object ArrayBuffer]': if (v.detached) bad('A buffer that was given away'); return keep(v.slice(0));
+      case '[object SharedArrayBuffer]': return bad('Shared memory');
       case '[object DataView]': return keep(new win.DataView(copy(v.buffer, depth + 1), v.byteOffset, v.byteLength));
       case '[object Promise]': case '[object WeakMap]': case '[object WeakSet]': case '[object WeakRef]': case '[object Generator]': return bad(tag);
     }
@@ -242,7 +245,7 @@ function structuredClone(value) {
       return c;
     }
     const c = keep({});
-    for (const k of Object.keys(v)) c[k] = copy(v[k], depth + 1);
+    for (const k of Object.keys(v)) { const x = copy(v[k], depth + 1); if (k in c) oDefine(c, k, { value: x, writable: true, enumerable: true, configurable: true }); else c[k] = x; }
     return c;
   };
   return copy(value, 0);

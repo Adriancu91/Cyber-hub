@@ -33,6 +33,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/75-stiluri.js"),
     include_str!("js/80-diverse.js"),
     include_str!("js/85-intl.js"),
+    include_str!("js/86-baze.js"),
     include_str!("js/95-intrare.js"),
 ];
 
@@ -48,7 +49,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, database, setDatabase, dropDatabase,
 );
 
 /// The engine's host: the page, plus the functions the prelude has registered.
@@ -484,6 +485,22 @@ impl<P: Pagina + 'static> Bridge<P> {
                     _ => None,
                 };
                 p.set_storage(flag(a, 0), text(a, 1), some(2), some(3));
+                V::Undefined
+            }
+            Op::database => match p.database(text(a, 0), text(a, 1)) {
+                Some(l) => V::List(l.into_iter().flat_map(|(k, v)| [V::String(k), V::Bytes(v)]).collect()),
+                None => V::Null,
+            },
+            Op::setDatabase => {
+                let value = match a.get(2) {
+                    Some(V::Bytes(b)) => Some(b.as_slice()),
+                    _ => None,
+                };
+                p.set_database(text(a, 0), text(a, 1), value);
+                V::Undefined
+            }
+            Op::dropDatabase => {
+                p.drop_database(text(a, 0), text(a, 1));
                 V::Undefined
             }
             Op::cookies => V::String(p.cookies(text(a, 0))),

@@ -55,6 +55,8 @@ pub struct World {
     pub history: Vec<HistoryChange>,
     /// What was asked of the sockets: (id, "open …" / "text …" / "close …").
     pub sockets: Vec<(u32, String)>,
+    /// What sites keep with `indexedDB`: (origin, name) → bytes.
+    pub databases: alloc::collections::BTreeMap<(String, String), Vec<u8>>,
     pub exchange: Option<fn(&Request) -> Option<Response>>,
     /// The size of a window in which everything scrolls without limits (our own tests; there is no layout here).
     pub window: Option<(f64, f64)>,
@@ -146,6 +148,19 @@ impl Arbore {
 }
 
 impl Pagina for Arbore {
+    fn database(&mut self, origin: &str, prefix: &str) -> Option<Vec<(String, Vec<u8>)>> {
+        Some(self.world.databases.iter().filter(|(k, _)| k.0 == origin && k.1.starts_with(prefix)).map(|(k, v)| (k.1.clone(), v.clone())).collect())
+    }
+    fn set_database(&mut self, origin: &str, name: &str, value: Option<&[u8]>) {
+        let key = (origin.to_string(), name.to_string());
+        match value {
+            Some(v) => self.world.databases.insert(key, v.to_vec()),
+            None => self.world.databases.remove(&key),
+        };
+    }
+    fn drop_database(&mut self, origin: &str, prefix: &str) {
+        self.world.databases.retain(|k, _| k.0 != origin || !k.1.starts_with(prefix));
+    }
     fn viewport(&self) -> (f64, f64) {
         self.world.window.unwrap_or((1024.0, 768.0))
     }

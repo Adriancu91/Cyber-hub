@@ -42,6 +42,8 @@ Prima cifră e cea de la prima rulare a dosarului; ultima e cea de la sfârșitu
 | 2026-12-15 | B5 | cookie-uri (RFC 6265bis), `localStorage`, `sessionStorage`, istoricul, `location` | cod scris; pragul nemăsurat (server) |
 | 2026-12-15 | B6, partea 1 | observatorii, `matchMedia`, elemente proprii, shadow DOM, `Intl` (română și engleză), `crypto`, foi de stil din scripturi, derulare și redimensionare, `performance` | în lucru |
 
+| 2026-12-16 | B6, partea 2 | `indexedDB` (păstrată de gazdă între vizite), `Worker` și `SharedWorker`, `EventSource`, răspunsuri primite pe bucăți. Țintele, scrise înainte de cod: dosarul WPT `IndexedDB` ≥ 60 %, `workers` ≥ 40 % | în lucru (sesiunea 10) |
+
 Lipsesc, știut: `Worker`, `indexedDB`, `canvas`, `WebAssembly`, `EventSource`, animațiile, `popover`, codificările din Asia de Est, răspunsurile primite pe bucăți (azi vin întregi), `byobRequest` la fluxurile de octeți.
 
 ## Biblioteci adevărate încercate (doar ca probă, nu stau în hub)

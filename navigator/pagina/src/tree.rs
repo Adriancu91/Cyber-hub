@@ -299,6 +299,15 @@ pub trait Pagina {
     }
     /// One change: `value` `None` = the key is removed, `key` `None` = everything is.
     fn set_storage(&mut self, _local: bool, _origin: &str, _key: Option<&str>, _value: Option<&str>) {}
+    /// What a site has kept with `indexedDB`: the entries whose name begins with `prefix`, in any order. `None` =
+    /// this page engine keeps nothing (databases then last as long as the page).
+    fn database(&mut self, _origin: &str, _prefix: &str) -> Option<Vec<(String, Vec<u8>)>> {
+        None
+    }
+    /// One entry changed (`None` = removed). Called when a transaction ends well, for all its changes one after the other.
+    fn set_database(&mut self, _origin: &str, _name: &str, _value: Option<&[u8]>) {}
+    /// Removes all entries whose name begins with `prefix`.
+    fn drop_database(&mut self, _origin: &str, _prefix: &str) {}
     /// Opens a WebSocket connection (`protocols`: "a, b" or ""); what happens comes back through `Page::socket`.
     fn socket_open(&mut self, _id: u32, _url: &str, _protocols: &str, _origin: &str) {}
     fn socket_send(&mut self, _id: u32, _data: &[u8], _binary: bool) {}
