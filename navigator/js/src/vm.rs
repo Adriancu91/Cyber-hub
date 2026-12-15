@@ -1933,6 +1933,10 @@ impl Vm {
             H::Object(id) => Value::Obj(self.host_object(id, false)),
             H::Function(id) => Value::Obj(self.host_object(id, true)),
             H::Shared(m) => Value::Obj(crate::typed::shared_object(self, m)),
+            H::List(items) => {
+                let vals: Vec<Value> = items.into_iter().map(|v| self.from_host_value(v)).collect();
+                Value::Obj(self.new_array(vals))
+            }
             H::JsObject(o) => {
                 if self.objects.get(o as usize).is_some_and(|x| x.is_some()) { Value::Obj(ObjId(o)) } else { Value::Undefined }
             }

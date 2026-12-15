@@ -70,6 +70,8 @@ pub enum HostValue {
     Shared(SharedBlock),
     /// A JavaScript object, by its engine id (keep it alive with `Engine::keep_alive`).
     JsObject(u32),
+    /// A list: the engine makes a new JavaScript array of it (host to engine only).
+    List(alloc::vec::Vec<HostValue>),
 }
 
 /// Everything the engine needs from the outside world goes through this trait.
@@ -269,6 +271,11 @@ impl<H: Host> Engine<H> {
             Ok(()) => Ok(()),
             Err(e) => Err(self.vm.to_js_error(e)),
         }
+    }
+
+    /// A new task begins (a timer, an event, a script of the page): the step budget starts again.
+    pub fn new_task(&mut self) {
+        self.vm.steps = 0;
     }
 
     /// The host's time zone is another one now: `Host::time_zone` will be asked again.
