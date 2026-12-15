@@ -25,6 +25,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/60-cadre.js"),
     include_str!("js/70-retea.js"),
     include_str!("js/90-fereastra.js"),
+    include_str!("js/75-stiluri.js"),
     include_str!("js/80-diverse.js"),
     include_str!("js/85-intl.js"),
     include_str!("js/95-intrare.js"),
@@ -42,7 +43,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image,
 );
 
 /// The engine's host: the page, plus the functions the prelude has registered.
@@ -492,6 +493,15 @@ impl<P: Pagina + 'static> Bridge<P> {
                 p.history_go(num(a, 0) as i32);
                 V::Undefined
             }
+            Op::sheet => {
+                p.set_style_sheet(n, text(a, 1));
+                V::Undefined
+            }
+            Op::sheetText => p.style_sheet(n).map_or(V::Null, V::String),
+            Op::image => {
+                p.load_image(n, text(a, 1));
+                V::Undefined
+            }
             Op::random => {
                 let n = (num(a, 0) as usize).min(65_536);
                 let mut out = Vec::with_capacity(n + 8);
@@ -806,6 +816,13 @@ impl<P: Pagina + 'static> Page<P> {
             Ok(r) => self.hook("network", &[id, V::Number(r.status as f64), V::String(r.status_text), V::String(header_text(&r.headers)), V::Bytes(r.body)]),
             Err(e) => self.hook("network", &[id, V::Number(0.0), V::String(e)]),
         };
+        self.run_waiting(0);
+    }
+
+    /// The image (with its size in pixels) or the style sheet of an element has arrived, or could not be loaded.
+    pub fn resource_loaded(&mut self, el: Node, ok: bool, width: f64, height: f64) {
+        self.engine.new_task();
+        self.hook("resource", &[V::Number(el as f64), V::Bool(ok), V::Number(width), V::Number(height)]);
         self.run_waiting(0);
     }
 

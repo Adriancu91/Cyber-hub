@@ -26,7 +26,7 @@ const {
   quirks: hQuirks, html: hHtml, xml: hXml, validName: hValidName, rects: hRects, style: hStyle, viewport: hViewport, scroll: hScroll,
   setScroll: hSetScroll, rootOf: hRootOf, elements: hElements, loadText: hLoadText, hit: hHit, byTags: hByTags, watch: hWatch, target: hTarget, urlParse: hUrlParse, urlSet: hUrlSet, utf8: hUtf8, decode: hDecode,
   encoding: hEncoding, percentDecode: hPercentDecode, percentBytes: hPercentBytes, hash: hHash, request: hRequest, cancel: hCancel, requestNow: hRequestNow, stored: hStored, store: hStore, cookies: hCookies, setCookie: hSetCookie, navigate: hNavigate,
-  historyChanged: hHistoryChanged, historyGo: hHistoryGo, historyOthers: hHistoryOthers, random: hRandom,
+  historyChanged: hHistoryChanged, historyGo: hHistoryGo, historyOthers: hHistoryOthers, random: hRandom, sheet: hSheet, sheetText: hSheetText, image: hImage,
 } = gazda;
 
 const HTML = 'http://www.w3.org/1999/xhtml', SVG = 'http://www.w3.org/2000/svg', MATHML = 'http://www.w3.org/1998/Math/MathML';

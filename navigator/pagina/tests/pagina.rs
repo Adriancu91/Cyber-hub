@@ -262,3 +262,23 @@ fn romanian_numbers_and_dates() {
         );
     });
 }
+
+#[test]
+fn style_sheets_and_images() {
+    run(|| {
+        let mut p = open(
+            "<style id=s>a { color: red; margin: 0 } @media print { b { color: blue } }</style><img id=i src=/x.png><script>
+            const t = s.sheet; console.log(t.cssRules.length, t.cssRules[0].cssText, t.cssRules[1].cssRules[0].selectorText, document.styleSheets[0] === t);
+            t.insertRule('p > q { top: 1px }', 1); t.cssRules[0].style.color = 'green'; t.deleteRule(2); console.log([...t.cssRules].map((r) => r.cssText).join(' '));
+            for (const r of ['x {', '[ { }', '']) try { t.insertRule(r); console.log('mers', r) } catch (e) { console.log(e.name) }
+            const c = new CSSStyleSheet(); c.replaceSync('i { left: 2px }'); document.adoptedStyleSheets = [c]; console.log(document.adoptedStyleSheets.length);
+            i.onload = () => console.log('load', i.naturalWidth, i.complete); console.log(i.complete); i.decode().then(() => console.log('decode'))</script>",
+        );
+        let n = by_id(&p, "i");
+        p.resource_loaded(n, true, 10.0, 20.0);
+        assert_eq!(
+            lines(&mut p),
+            ["2 a { color: red; margin: 0; } b true", "a { color: green; margin: 0; } p > q { top: 1px; }", "mers x {", "SyntaxError", "SyntaxError", "1", "false", "load 10 true", "decode"]
+        );
+    });
+}

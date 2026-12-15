@@ -187,7 +187,6 @@ class Document extends Node {
   get visibilityState() { return D(this).view ? 'visible' : 'hidden'; }
   get activeElement() { const s = D(this), a = s.active; return a && connected(a) ? a.self : this.body ?? this.documentElement; }
   get scrollingElement() { return this.documentElement; }
-  get styleSheets() { D(this); return brand([], {}); }
   get fullscreenEnabled() { D(this); return false; }
   get fullscreenElement() { D(this); return null; }
   elementFromPoint(x, y) { need(arguments, 2); D(this); return wrap(hHit(+x, +y)[0] ?? null); }

@@ -215,6 +215,16 @@ pub trait Pagina {
     fn rects(&mut self, _el: Node) -> Vec<Rect> {
         Vec::new()
     }
+    /// A script changed the sheet of a `<style>` / `<link>`, or the sheets adopted by a document or a shadow root
+    /// (`owner`): this is its whole text now.
+    fn set_style_sheet(&mut self, _owner: Node, _css: &str) {}
+    /// Text of the sheet loaded for a `<link rel=stylesheet>`.
+    fn style_sheet(&mut self, _link: Node) -> Option<String> {
+        None
+    }
+    /// An `<img>` (maybe not in the page) got the address `url` ("" = only `srcset`). The answer comes through
+    /// `Page::resource_loaded`, like for the images and sheets found by the parser.
+    fn load_image(&mut self, _el: Node, _url: &str) {}
     /// Elements at a point of the viewport, the topmost first.
     fn hit_test(&mut self, _x: f64, _y: f64) -> Vec<Node> {
         Vec::new()

@@ -498,6 +498,7 @@ if (!frame) {
   hOn('frameLoaded', frameLoaded);
   hOn('network', networkAnswer);
   hOn('go', goEntry);
+  hOn('resource', resourceLoaded);
   hOn('leave', (now) => {
     if (now) { dispatch(S(win), win, makeEvent(win.PageTransitionEvent, 'pagehide'), document); dispatch(S(win), win, makeEvent(Event, 'unload'), document); return true; }
     const e = makeEvent(BeforeUnloadEvent, 'beforeunload', { cancelable: true });

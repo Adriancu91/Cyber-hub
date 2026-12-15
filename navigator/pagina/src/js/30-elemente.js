@@ -432,7 +432,6 @@ class ShadowRoot extends DocumentFragment {
   get innerHTML() { return hHtml(N(this).id, false); }
   set innerHTML(v) { const s = N(this); replaceAll(parseFragment(S(s.host), strNullEmpty(v)), s); }
   get activeElement() { return null; }
-  get styleSheets() { return []; }
   getHTML() { return hHtml(N(this).id, false); }
   setHTMLUnsafe(v) { this.innerHTML = v; }
 }
@@ -481,7 +480,7 @@ function checkSlots(root) {
   }
 }
 function childrenChanged(parent, removed) {
-  if (parent.k === ELEMENT && !removed) elementChildrenChanged(parent);
+  if (parent.k === ELEMENT && (!removed || parent.local === 'style')) elementChildrenChanged(parent);
   if (!X.shadowsUsed) return;
   if (parent.shadow) checkSlots(S(parent.shadow));
   const r = rootState(parent);
@@ -520,7 +519,7 @@ function styleMap(s) {
 const styleText = (s) => [...styleMap(s)].map(([k, [v, i]]) => `${k}: ${v}${i ? ' !important' : ''};`).join(' ');
 function writeStyle(s) {
   const t = styleText(s);
-  if (!s.el) { s.text = t; return; }
+  if (!s.el) { s.text = t; s.changed?.(); return; }
   s.el.styleWriting = true;
   try { changeAttr(s.el, null, null, 'style', t); } finally { s.el.styleWriting = false; }
 }
@@ -820,14 +819,12 @@ for (const X of [G.HTMLAnchorElement, G.HTMLAreaElement, G.HTMLLinkElement]) {
   }
   member(X, { get relList() { return tokenList(E(this), 'rel', ['noreferrer', 'noopener', 'opener', 'stylesheet', 'preload', 'icon', 'modulepreload', 'prefetch', 'preconnect', 'dns-prefetch', 'alternate', 'manifest', 'next', 'prerender', 'search']); }, set relList(v) { this.relList.value = v; } });
 }
-member(G.HTMLLinkElement, { get sheet() { E(this); return null; }, get sizes() { return tokenList(E(this), 'sizes'); } });
-member(G.HTMLStyleElement, { get sheet() { E(this); return null; } });
+member(G.HTMLLinkElement, { get sizes() { return tokenList(E(this), 'sizes'); } });
 member(G.HTMLIFrameElement, { get sandbox() { return tokenList(E(this), 'sandbox', ['allow-scripts', 'allow-same-origin', 'allow-forms', 'allow-popups', 'allow-modals', 'allow-downloads', 'allow-top-navigation']); }, get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); }, getSVGDocument() { return contentDocument(E(this)); } });
 member(G.HTMLFrameElement, { get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); } });
 member(G.HTMLImageElement, {
   get width() { const s = E(this), r = hRects(s.id); return r.length ? Math.round(r[2]) : parseInt(hAttr(s.id, 'width'), 10) || 0; }, set width(v) { changeAttr(E(this), null, null, 'width', `${v >>> 0}`); },
   get height() { const s = E(this), r = hRects(s.id); return r.length ? Math.round(r[3]) : parseInt(hAttr(s.id, 'height'), 10) || 0; }, set height(v) { changeAttr(E(this), null, null, 'height', `${v >>> 0}`); },
-  get naturalWidth() { E(this); return 0; }, get naturalHeight() { E(this); return 0; }, get complete() { const s = E(this); return !hAttr(s.id, 'src'); }, get currentSrc() { return this.src; },
 });
 member(G.HTMLTableElement, {
   get rows() { const s = E(this); return cached(s, 'rows', () => collection(() => tableRows(s))); },
@@ -1056,9 +1053,12 @@ function formAttribute(el, local, old, value) {
   if (el.ns !== HTML) return;
   if (local === 'selected' && el.local === 'option' && el.selected === undefined && value !== null) { const p = selectOf(el); if (p && hAttr(p.id, 'multiple') === null) for (const id of optionsOf(p)) if (id !== el.id) S(wrap(id)).selected = false; }
   if ((local === 'src' || local === 'srcdoc') && (el.local === 'iframe' || el.local === 'frame') && el.frame && !el.inserting && !(local === 'src' && hAttr(el.id, 'srcdoc') !== null)) navigateFrame(el, false);
+  if ((local === 'src' || local === 'srcset') && el.local === 'img') imageChanged(el);
+  if ((local === 'href' || local === 'rel') && el.local === 'link') { el.loaded = false; el.sheet = null; }
   if (local === 'src' && el.local === 'script' && value !== null && old === null && connected(el)) runInsertedScript(el);
 }
 function elementChildrenChanged(el) {
+  if (el.local === 'style') el.sheet = null;
   if (el.ns === HTML && el.local === 'script' && !el.started && connected(el)) runInsertedScript(el);
 }
 function resetForm(s) {
