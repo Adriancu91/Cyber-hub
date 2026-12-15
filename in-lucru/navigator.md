@@ -1,1 +1,1 @@
-ocupat · început 2026-12-15 21:18 · sarcina: N3b lotul B0 (crate-ul navigator/pagina, trăsătura Pagina, arborele de probă), apoi B1 (nodurile) · estimat gata: 2026-12-16 00:15
+liber · terminat 2026-12-15 23:58 · următorul pas: N3b, lotul B6 (`indexedDB`, `EventSource`, `Worker`) și schimbările laboratorului la trăsătura `Pagina`

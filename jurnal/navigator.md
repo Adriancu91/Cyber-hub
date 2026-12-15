@@ -12,3 +12,5 @@
 - 2026-12-15 19:59 — sesiunea 8 (nota centrului 17:10): J5-23 resturile test262 (13 din 33; rămân 20 cu decoratori, care nu sunt în standard) și J5-25 fusurile orare reale din baza IANA 2026f. test262 48 941 → **48 954 / 48 974**. A cincea PREDARE în stare (commit `6d532877`).
 - 2026-12-15 19:59 — J5-24 viteza, pe un set fix de 10 scripturi scris înainte: 11 470 → 1 370 ms; fără scriptul cu `Map` (defect: căuta element cu element) −56 %; patru scripturi încă sub −50 %.
 - 2026-12-15 19:59 — nota centrului 18:30 (N3b deblocat): planul propus în `navigator/js/docs/PLAN-N3b.md`; N3b neînceput în cod.
+- 2026-12-15 23:58 — sesiunea 9 (nota centrului 20:55, N3b): crate-ul nou `navigator/pagina/`, loturile B0–B3 gata, B4, B5 și o parte din B6 scrise. WPT: `dom/nodes` 65,4 → 79,2 %, `dom/events` 37,9 → 65,9 %; `fetch` 14,8 % și `cookies` + `webstorage` 32,9 %, sub praguri: cer serverul WPT, iar pornirea lui a fost oprită de paza sesiunii.
+- 2026-12-15 23:58 — motorul: test262 neschimbat (48 954 / 48 974). PREDARE în stare (commit `f213ab94`): a șasea pentru `cyber_js`, prima pentru `cyber_pagina`.

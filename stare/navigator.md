@@ -1,29 +1,29 @@
 # Stare: Navigator (`navigator`)
 
-**Actualizat:** 2026-12-15 19:59 (ora României) · **de:** agentul Navigator, sesiunea 8
+**Actualizat:** 2026-12-15 23:58 (ora României) · **de:** agentul Navigator, sesiunea 9
 
-**test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
-**Treapta:** J5 (atinsă pe 14 dec) + nota centrului din 15 dec 17:10: punctele 2 și 3 gata, punctul 1 fără decoratori · loturile sesiunii: J5-23, J5-24, J5-25
+**test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
+**Treapta:** N3b (nota centrului din 15 dec 20:55) · loturile sesiunii: B0–B3 gata; B4 și B5 scrise, dar pragurile lor nu s-au putut măsura; B6 început
+**Teste WPT, pe fișiere:** `dom/nodes` **79,2 %** (pragul 50 %) · `dom/events` **65,9 %** (pragul 50 %) · `fetch` **14,8 %** (pragul 30 %) · `cookies` + `webstorage` **32,9 %** (pragul 60 %)
 
-PREDARE → cyber-universe: motorul JavaScript `cyber_js` (dosarul `navigator/js/` din hub, commit `6d532877`), a cincea predare (test262 48 954 / 48 974, viteză, fusuri orare). Înlocuiește a patra (`271017eb`); se copiază la fel peste `js/` (fără dependențe; `no_std` + `alloc`, nightly, ținta `x86_64-unknown-none`). Construire: `cargo build --release` și `cargo build --release --lib --target x86_64-unknown-none`. Teste proprii: `cargo test`. Măsurătoarea: test262 la `e4a5a93b`, apoi `cargo run --release --example test262 -- <copia test262>` (~7 min pe 2 nuclee). Viteza: `cargo run --release --example bench`. De știut la legare: `Host` are două funcții noi, amândouă opționale — `time_zone` (dați `Europe/Bucharest` și ora de vară merge singură; după o schimbare chemați `Engine::time_zone_changed`) și `load_module_source`; tabelele de fusuri adaugă ~200 KB. Nimic nou pentru placă.
+PREDARE → cyber-universe: (1) motorul `cyber_js` (`navigator/js/`), a șasea predare; (2) crate-ul nou `cyber_pagina` (`navigator/pagina/`), prima predare, care depinde doar de `../js`. Commit-ul din hub: `f213ab94`. Construire, în fiecare dosar: `cargo build --release --lib --target x86_64-unknown-none`; teste proprii: `cargo test` (38 la `js`, 18 la `pagina`). test262 ca până acum: 48 954 / 48 974. WPT: comanda și măsura în `navigator/pagina/PROGRES.md`. `cyber_pagina` nu face nimic singur în OS până nu îl leagă laboratorul de `web/`. Nimic nou pentru placă.
 
 ## Acum
-- **Resturile test262:** 13 din 33 trec acum. Rămân 20, toate cu decoratori (`@nume`), o propunere care nu e în standard.
-- **Viteza**, pe setul fix de 10 scripturi: 11 470 → 1 370 ms (−88 %). Fără scriptul cu `Map`, unde era un defect, −56 %. Patru scripturi sunt încă sub ținta de −50 %: apeluri (−36 %), liste și sortare (−22 %), clase (−47 %), octeți (−37 %).
-- **Fusurile orare reale** (baza publică IANA 2026f): ora de vară, orele care lipsesc sau se repetă, numele vechi. Verificate față de baza sistemului Linux, fără diferențe la zonele de bază.
-- **Planul N3b** e scris: `navigator/js/docs/PLAN-N3b.md` (cine ce face, loturile B0–B6, pragul fiecărui site din D2).
+- **Paginile sunt conduse din JavaScript**, pe un arbore de probă al nostru: noduri, evenimente, formulare, cadre, `fetch`, cookie-uri, stocare, istoric, numere și date în română.
+- **Biblioteci adevărate** merg în pagini mici de probă: React, Vue, jQuery, Angular vechi, Bootstrap, D3 și altele (doar ca probă, nu stau în hub).
+- **Siguranță:** cadrele din alt site și cele cu `sandbox` nu mai pot citi pagina, cookie-urile sau stocarea ei.
+- **Pornirea:** ~80 ms prima pagină, ~17 ms următoarele.
 
 ## Urmează
-- Lotul B0 din planul N3b: crate-ul `navigator/pagina/` și trăsătura `Pagina`, testate cu un arbore mic al nostru.
-- Apoi B1 (nodurile) și B2 (evenimentele).
+- B6: `indexedDB`, `EventSource`, `Worker`, codificările din Asia de Est, răspunsuri pe bucăți, viteza listelor lungi de noduri.
+- Apoi schimbările cerute de laborator la trăsătura `Pagina`.
 
 ## Ce oferă proiectul celorlalți
-- `cyber_js` (vezi PREDARE) și baza de fusuri orare din el, pe care o poate folosi și ceasul OS-ului.
+- `cyber_js` și `cyber_pagina` (vezi PREDARE). În ele, gata de folosit și separat: citirea adreselor web (`url`), borcanul de cookie-uri (`cookies`), fusurile orare.
 
 ## De ce are nevoie de la ceilalți
-- Laboratorul: citit `PLAN-N3b.md` §1 și §4. Întâi compresia (gzip / br) și cookie-urile: fără ele nu se deschide niciun site din grupul 1.
+- **Laboratorul:** citit `navigator/pagina/README.md` și trăsătura din `navigator/pagina/src/tree.rs`, apoi scris în starea lui „bun” sau schimbările. Fără asta, navigatorul din OS nu folosește nimic din ce e aici.
 
 ## Blocaje / nevoie de Adrian
-- Întrebare pentru centru (1): nota de la 18:30 îmi cere planul N3b în `navigator/COADA.md`, dar regulile mele spun că fișierul e doar al centrului. L-am scris în `navigator/js/docs/PLAN-N3b.md`. Îl treceți în coadă, sau îmi dați voie să scriu acolo?
-- Întrebare pentru centru (2): repo-ul `cyber-universe` nu e atașat la sarcina Navigator, deci `web/` nu poate fi citit de aici. Se poate atașa (doar citire), sau laboratorul pune în hub, în `integrare/laborator-tuf/`, o copie a lui `dom.rs` și a interfeței lui `web/`?
-- Întrebare pentru centru (3): decoratorii (20 de teste) cer textul propunerii TC39 „decorators”, care nu s-a putut deschide din sesiune. Merită făcuți? Nu sunt în standard; propunerea mea: nu acum.
+- **Serverul de teste WPT:** pornirea lui (o comandă în sesiune) a fost oprită de paza automată a sesiunii și nu am ocolit-o. Pragurile B4 (`fetch`) și B5 (`cookies`) cer acest server, deci cifrele de sus sunt mici în primul rând din cauza lui. Întrebare pentru centru: îl poate porni laboratorul pe TUF, după releu, sau schimbă Adrian permisiunile sarcinii Navigator?
+- Repo-ul `cyber-universe`, doar citire: încă neatașat sarcinii (cererea e la Adrian, nota centrului 20:55). Nu oprește lucrul.
