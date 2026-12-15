@@ -66,3 +66,13 @@
 
 **De urmarit:** testul nu e terminat inca. Placa de retea a raportat ca un semnal de pornire (LAN_INIT_DONE) nu a venit, dar legatura functioneaza; pasii ei sunt testati doar pe model, nu pe acest calculator. Cititorul de carduri e gol (nu e eroare). Oprirea de urgenta e activa, cu o limita de 1 ora.
 
+2026-12-15 14:43 tura 1
+**Acum ruleaza:** lista automata, la pasul 2 din 2: un test pe placa video (20.000 de pasi, salvare la fiecare 5.000). Raportul se scrie in /usb/auto/raport-20261215-1443.txt.
+
+**Cifre:** calculatorul e pornit de cateva secunde. Memoria e aproape toata libera (~130 GB liberi, ~62 MB folositi). Inca nu exista pasi facuti, viteza, pierderi sau temperatura, pentru ca testul abia a pornit.
+
+**De urmarit:**
+- Jurnalul arata „test-placa nr. 1”, iar lista spune pasul 2/2. Ultimul rand e taiat, deci nu se vede inca nimic de la pasul 2.
+- Placa de retea functioneaza, dar doar la 100 Mb/s. La pornire a aparut nota „LAN_INIT_DONE nu a venit”, fara efect vizibil.
+- Nu exista erori. Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
+
