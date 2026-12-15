@@ -11,7 +11,7 @@
 - **Cauza:** P6-470 ajută doar blocurile ≤ 4 KiB; codul nostru cerea **457 de blocuri mai mari pe pas**. **Reparat la noi
   (`0fc1265`): 53**, aceiași octeți trimiși la placă (numărat pe gazdă; pe placă NETESTAT). Alocatorul OS (P6-477) rămâne necesar.
 - **C-201 p.3 (`7b56d7e`):** regula K1 pentru 1.6 și 1.7, citită de `c201_k1::judge`. **1.7 cere un pachet de noapte:** cel de pe
-  stick (S181) e de 152 min / 36 446 de pași. Kronos îl are pregătit ca S195 (`propus`) și așteaptă „da”-ul centrului / al lui Adrian.
+  stick (S181) e de 152 min / 36 446 de pași. Nu e făcut încă: Kronos îl face (S195, ~1 h) la „da”-ul centrului / al lui Adrian.
 
 ## Predări deschise
 | Către | Ce | Nota | Commit | Nou pentru placă | Predicția și regula |
