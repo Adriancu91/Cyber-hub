@@ -23,3 +23,10 @@ Adăugate de sesiunea 460 (14 dec 2026), commit `7c0358e`, verdictul R-S1…R-S3
 |---|---|---|
 | `analiza_C-197_cand691c_verdict.md` | `docs/C-197_CAND691C_VERDICT.md` | `1ca286cb55b207bf5cc15fc0b04c50986d5fe6ac81b07cb23e716b2f7a05fdd5` |
 | `nota-OS_C-197_cand691c_verdict.md` | `integration/cyber-universe/C-197_cand691c_verdict.md` | `e055a7d6e6ce8fe830d470e934e7f40297c229b93ebb02900f6bc31418de7531` |
+
+Adăugate de sesiunea 462 (15 dec 2026), commit `0fc1265`, verdictul G1…G3 pe proba `cand-708a` (nota centrului 15 dec 07:05):
+
+| Fișier aici | Originalul în `cyber-gpu` | SHA-256 |
+|---|---|---|
+| `analiza_C-197_cand708a_verdict.md` | `docs/C-197_CAND708A_VERDICT.md` | `3aa88c859ee440a95b6a5639c7bb10fc3b383ec86fcd8e1e3a914966b20a8dea` |
+| `nota-OS_C-197_cand708a_lista_libera.md` | `integration/cyber-universe/C-197_cand708a_lista_libera.md` | `6559368fd7e89abb1bd72a27ab64a981cb526ff028c54766a7cd29514d0fa094` |
