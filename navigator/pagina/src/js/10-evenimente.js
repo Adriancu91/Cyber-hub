@@ -1,3 +1,5 @@
+// (The time origin of the page: before everything else.)
+const startTime = hNow();
 // Events (DOM Standard, section 2), AbortController (section 3), event handler attributes (HTML 8.1.8).
 
 const NONE = 0, CAPTURING_PHASE = 1, AT_TARGET = 2, BUBBLING_PHASE = 3;

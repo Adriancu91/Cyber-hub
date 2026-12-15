@@ -56,6 +56,9 @@ pub struct World {
     /// What was asked of the sockets: (id, "open …" / "text …" / "close …").
     pub sockets: Vec<(u32, String)>,
     pub exchange: Option<fn(&Request) -> Option<Response>>,
+    /// The size of a window in which everything scrolls without limits (our own tests; there is no layout here).
+    pub window: Option<(f64, f64)>,
+    pub scroll: Vec<(Option<Node>, (f64, f64))>,
 }
 
 pub struct Arbore {
@@ -143,6 +146,18 @@ impl Arbore {
 }
 
 impl Pagina for Arbore {
+    fn viewport(&self) -> (f64, f64) {
+        self.world.window.unwrap_or((1024.0, 768.0))
+    }
+    fn scroll(&self, el: Option<Node>) -> (f64, f64) {
+        self.world.scroll.iter().find(|s| s.0 == el).map_or((0.0, 0.0), |s| s.1)
+    }
+    fn set_scroll(&mut self, el: Option<Node>, x: f64, y: f64) {
+        if self.world.window.is_some() {
+            self.world.scroll.retain(|s| s.0 != el);
+            self.world.scroll.push((el, (x.max(0.0), y.max(0.0))));
+        }
+    }
     fn document(&self) -> Node {
         0
     }

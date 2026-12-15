@@ -27,6 +27,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/60-cadre.js"),
     include_str!("js/70-retea.js"),
     include_str!("js/71-fluxuri.js"),
+    include_str!("js/88-ecran.js"),
     include_str!("js/90-fereastra.js"),
     include_str!("js/72-socket.js"),
     include_str!("js/75-stiluri.js"),
@@ -955,6 +956,20 @@ impl<P: Pagina + 'static> Page<P> {
         let r = self.hook("wheel", &[some(target), V::Number(x), V::Number(y), V::Number(dx), V::Number(dy)]);
         self.run_waiting(0);
         r != V::Bool(false)
+    }
+
+    /// The user (not a script) scrolled the page (`None`) or a box in it: the `scroll` events.
+    pub fn scrolled(&mut self, el: Option<Node>) {
+        self.engine.new_task();
+        self.hook("scrolled", &[some(el)]);
+        self.run_waiting(0);
+    }
+
+    /// The window has another size (`Pagina::viewport`): `resize` and the media queries.
+    pub fn resized(&mut self) {
+        self.engine.new_task();
+        self.hook("resized", &[]);
+        self.run_waiting(0);
     }
 
     /// `down` / up of a key; `key` and `code` as in UI Events ("a", "Enter"; "KeyA", "Enter").

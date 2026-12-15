@@ -350,3 +350,23 @@ fn streams_and_transferred_buffers() {
         })()</script>");
     assert_eq!(lines(&mut p), ["UN DOI Ț", "6,gata", "4 2 true", "tee tee", "0 8", "plin"]);
 }
+
+#[test]
+fn scrolling_resizing_and_media_queries() {
+    let mut p = open("<div id=d></div><script>\
+        const m = matchMedia('(max-width: 600px)'); m.addEventListener('change', e => console.log('media', e.matches, m.matches));\
+        onresize = () => console.log('resize', innerWidth); addEventListener('scroll', () => console.log('scroll', scrollY)); document.addEventListener('scrollend', () => console.log('end'));\
+        d.addEventListener('scroll', () => console.log('box', d.scrollTop));\
+        const q = t => matchMedia(t).matches;\
+        console.log(q('screen and (min-width: 1000px)'), q('print'), q('not print'), q('(400px <= width <= 2000px)'), q('(width < 10em)'), q('(min-width: 5px) and (orientation: portrait)'), q('(min-width: 9999px), (hover)'), q('not (hover)'), q('(nimic)'), q('((min-width: 1px) or (grid)) and (color)'));\
+        performance.mark('a'); performance.measure('b', 'a'); console.log(performance.getEntriesByType('measure')[0].name, performance.getEntries().length);\
+        d.ariaLabel = 'x'; d.role = null; console.log(d.outerHTML)</script>");
+    assert_eq!(lines(&mut p), ["true false true true false false true false false true", "b 2", "<div id=\"d\" aria-label=\"x\"></div>"]);
+    p.page_mut().world.window = Some((500.0, 400.0));
+    p.resized();
+    p.page_mut().set_scroll(None, 0.0, 50.0);
+    p.scrolled(None);
+    assert_eq!(lines(&mut p), ["resize 500", "media true true", "scroll 50", "end"]);
+    p.run_script("d.scrollTo({ top: 30 }); scrollBy(0, 10); scrollTo(0, 60)", "t").unwrap();
+    assert_eq!(lines(&mut p), ["box 30", "scroll 60", "end"]);
+}

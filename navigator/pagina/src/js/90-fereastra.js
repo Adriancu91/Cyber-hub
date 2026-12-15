@@ -1,6 +1,5 @@
 // The window: timers, location, navigator, console, the hooks called by bridge.rs.
 
-const startTime = hNow();
 function performanceNow() { return hNow() - startTime; }
 
 class DOMRectReadOnly {
@@ -280,7 +279,9 @@ class Navigator {
   get language() { return 'ro-RO'; } get languages() { return S(this).languages; }
   get onLine() { return true; } get cookieEnabled() { return true; } get hardwareConcurrency() { return 4; } get maxTouchPoints() { return 0; } get webdriver() { return false; }
   get pdfViewerEnabled() { return false; } get doNotTrack() { return null; }
-  javaEnabled() { return false; } sendBeacon() { return false; }
+  get permissions() { return permissions; } get userActivation() { return userActivation; }
+  javaEnabled() { return false; } vibrate() { return false; }
+  sendBeacon(url, data = undefined) { if (arguments.length < 1) few(1, arguments.length); try { fetch(url, { method: 'POST', body: data ?? undefined, keepalive: true, credentials: 'include', mode: 'no-cors' }).catch(() => {}); return true; } catch (x) { if (x instanceof TypeError) throw x; return false; } }
 }
 idl(Navigator);
 
@@ -363,23 +364,7 @@ entries.push({ url: frame ? frame.url : S(document).url, state: null });
 X.windows.push(win);
 if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackBase = frame.base; s.origin = frame.origin; s.contentType = frame.contentType; if (frame.loading) s.readyState = 'loading'; }
 {
-  const media = (q) => { const m = brand(oCreate(EventTarget.prototype), { listeners: null }); Object.assign(m, { media: str(q), matches: matchMedia(str(q)), addListener() {}, removeListener() {}, onchange: null }); return m; };
-  const matchMedia = (q) => {
-    const [w, h] = hViewport();
-    return q.split(',').some((part) => lower(part).split(/\band\b/).every((c) => {
-      c = c.trim();
-      let m;
-      if (c === '' || c === 'all' || c === 'screen' || c === 'only screen') return true;
-      if ((m = /^\((min|max)-(width|height):\s*([\d.]+)(px|em|rem)\)$/.exec(c))) { const v = m[3] * (m[4] === 'px' ? 1 : 16), x = m[2] === 'width' ? w : h; return m[1] === 'min' ? x >= v : x <= v; }
-      if (c === '(orientation: landscape)') return w >= h;
-      if (c === '(orientation: portrait)') return w < h;
-      return c === '(prefers-color-scheme: light)' || c === '(hover: hover)' || c === '(pointer: fine)';
-    }));
-  };
-  const performance = brand(oCreate(EventTarget.prototype), { listeners: null });
-  Object.assign(performance, { now: performanceNow, timeOrigin: startTime, mark() {}, measure() {}, clearMarks() {}, clearMeasures() {}, getEntries: () => [], getEntriesByName: () => [], getEntriesByType: () => [], toJSON: () => ({ timeOrigin: startTime }) });
   const navigator = brand(oCreate(Navigator.prototype), { languages: Object.freeze(['ro-RO', 'ro', 'en']) });
-  const screen = { get width() { return hViewport()[0]; }, get height() { return hViewport()[1]; }, get availWidth() { return hViewport()[0]; }, get availHeight() { return hViewport()[1]; }, colorDepth: 24, pixelDepth: 24, availLeft: 0, availTop: 0 };
   const computed = new Map();
   const bar = { visible: true };
   const functions = {
@@ -395,7 +380,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     reportError(e) { if (arguments.length < 1) few(1, arguments.length); reportException(e); },
     getComputedStyle(el) { if (arguments.length < 1) few(1, arguments.length); const s = E(el); if (!computed.has(s)) computed.set(s, styleObject({ computed: s })); return computed.get(s); },
     getSelection() { return selection; },
-    matchMedia(q) { if (arguments.length < 1) few(1, arguments.length); return media(q); },
+    matchMedia,
     alert(t) { hLog(`[alert] ${t === undefined ? '' : str(t)}`); }, confirm() { return false; }, prompt() { return null; },
     scroll(x, y) { scrollPage(x, y, false); }, scrollTo(x, y) { scrollPage(x, y, false); }, scrollBy(x, y) { scrollPage(x, y, true); },
     focus() {}, blur() {}, close() {}, stop() {}, print() {},
@@ -429,13 +414,13 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     const [a, b] = hScroll(null);
     let [l, t] = typeof x === 'object' && x !== null ? [x.left, x.top] : [x, y];
     l = l === undefined ? (by ? 0 : a) : +l || 0; t = t === undefined ? (by ? 0 : b) : +t || 0;
-    hSetScroll(null, by ? a + l : l, by ? b + t : t);
+    scrollBox(null, by ? a + l : l, by ? b + t : t);
   };
   for (const k in functions) oDefine(win, k, { value: functions[k], writable: true, enumerable: true, configurable: true });
   const fixed = { window: () => win, document: () => document, location: () => location, top: () => { let w = win; while (S(w).frame) w = docState(S(w).frame).view ?? S(w).parent; return windowSeenBy(S(document), w); } };
   for (const k in fixed) oDefine(win, k, { get: fixed[k], set: k === 'location' ? (v) => { location.href = v; } : undefined, enumerable: true, configurable: false });
   const replaceable = {
-    self: () => win, parent: () => (frame ? windowSeenBy(S(document), frame.parent) : win), frames: () => win, length: () => childFrames(S(document)).length, event: () => S(win).event, performance: () => performance, screen: () => screen,
+    self: () => win, parent: () => (frame ? windowSeenBy(S(document), frame.parent) : win), frames: () => win, length: () => childFrames(S(document)).length, event: () => S(win).event, performance: () => performance, screen: () => screen, visualViewport: () => visualViewport, scheduler: () => scheduler,
     innerWidth: () => hViewport()[0], innerHeight: () => hViewport()[1], outerWidth: () => hViewport()[0], outerHeight: () => hViewport()[1], devicePixelRatio: () => 1,
     scrollX: () => hScroll(null)[0], scrollY: () => hScroll(null)[1], pageXOffset: () => hScroll(null)[0], pageYOffset: () => hScroll(null)[1], screenX: () => 0, screenY: () => 0,
     screenLeft: () => 0, screenTop: () => 0, locationbar: () => bar, menubar: () => bar, personalbar: () => bar, scrollbars: () => bar, statusbar: () => bar, toolbar: () => bar, origin: () => location.origin,
@@ -527,6 +512,8 @@ if (!frame) {
   hOn('runTimer', runTimer);
   hOn('nextTimer', () => { const t = nextTimer(); return t === null ? null : Math.max(0, t.at - hNow()); });
   hOn('state', pageState);
+  hOn('resized', () => { for (const f of [...X.resized]) f(); });
+  hOn('scrolled', (id) => scrolled(id));
   hOn('nextFrame', nextFrame);
   hOn('frameText', () => X.loading.text);
   hOn('frameOpen', openFrame);

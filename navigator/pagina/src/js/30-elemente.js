@@ -347,11 +347,7 @@ class Element extends Node {
   }
   getClientRects() { const r = hRects(E(this).id), out = []; for (let i = 0; i < r.length; i += 4) out.push(new DOMRect(r[i], r[i + 1], r[i + 2], r[i + 3])); out.item = (i) => out[i] ?? null; return out; }
   scrollIntoView() { E(this); }
-  get scrollTop() { return hScroll(E(this).id)[1]; }
-  set scrollTop(v) { const s = E(this); hSetScroll(s.id, hScroll(s.id)[0], +v || 0); }
-  get scrollLeft() { return hScroll(E(this).id)[0]; }
-  set scrollLeft(v) { const s = E(this); hSetScroll(s.id, +v || 0, hScroll(s.id)[1]); }
-  scroll() { E(this); } scrollTo() { E(this); } scrollBy() { E(this); }
+  scroll(x, y) { boxTo(E(this), x, y, false); } scrollTo(x, y) { boxTo(E(this), x, y, false); } scrollBy(x, y) { boxTo(E(this), x, y, true); }
   get scrollWidth() { return this.clientWidth; }
   get scrollHeight() { return this.clientHeight; }
   get clientWidth() { const r = hRects(E(this).id); return r.length ? Math.round(r[2]) : 0; }

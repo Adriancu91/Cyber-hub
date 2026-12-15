@@ -227,7 +227,7 @@ function moveFocus(step) {
 }
 
 /** What the page does now comes from the user. */
-const byUser = (f) => (...a) => { X.byUser = true; try { return f(...a); } finally { X.byUser = false; } };
+const byUser = (f) => (...a) => { X.byUser = X.everByUser = true; try { return f(...a); } finally { X.byUser = false; } };
 hOn('mouse', byUser((type, node, x, y, button) => inputMouse(type, wrap(node), x, y, button)));
 hOn('touch', byUser((type, node, x, y, id) => inputTouch(type, wrap(node), x, y, id)));
 hOn('wheel', (node, x, y, dx, dy) => inputWheel(wrap(node), x, y, dx, dy));
