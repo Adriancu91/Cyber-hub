@@ -38,3 +38,15 @@
 
 **Abateri:** nu apar erori sau avertismente. Placa e ușor încetinită, dar nu din cauza căldurii (codul motivului este 4).
 
+2026-12-15 06:58 tura 1
+**Acum:** lista automata e la ultimul pas (5/5), testul pe placa video (`test-placa`, 20000 de pasi cerut). Calculatorul e pornit de ~38 de minute.
+
+**Rezultat:** testul nr. 2 pe placa video s-a terminat cu bine. Toti cei 17 pasi au trecut (445.576 scrieri). Jurnalul a fost salvat pe stick (`gpu-jurnal-538.txt`).
+
+**Cifre:** jurnalul nu arata pasi, viteza, pierderi sau temperatura. Memorie folosita ~4,7 GiB, libera ~123 GiB. Reteaua e conectata (100 Mb/s).
+
+**Abateri:**
+- Trimiterea rapoartelor pe GitHub a esuat (`gh-trimite`, cod 1).
+- Un proces (firul 9) a fost oprit fortat (cod -9).
+- La pasul `i8e-golden` au fost refuzate 11 scrieri in afara zonei permise. Lantul a trecut totusi.
+
