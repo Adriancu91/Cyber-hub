@@ -13,7 +13,7 @@ const runText = win.eval;
 const { checkpoint } = newRealm;
 X ??= {
   wrappers: [], version: 0, liveRanges: [], liveIterators: [], rangePurge: 64, observing: 0, notifyQueued: false, pending: new Set(), signalSlots: [], serial: 0, shadowsUsed: false,
-  customElementsUsed: false, timers: new Map(), timerId: 0, nesting: 0, reporting: false, scripts: [], cookies: new Map(), storage: new Map(), construction: [],
+  customElementsUsed: false, timers: new Map(), timerId: 0, nesting: 0, reporting: false, scripts: [], cookies: new Map(), storage: new Map(), windows: [], construction: [],
   makers: new Map(), mainMaker: null, framed: false, frames: [], running: win, depth: 0, focused: null, blobs: new Map(), requests: new Map(), requestId: 0, loading: null, Brand: null,
 };
 

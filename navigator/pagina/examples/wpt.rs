@@ -87,7 +87,7 @@ fn load(url: &str) -> Option<Resource> {
 fn exchange(r: &Request) -> Option<Response> {
     let reply = |status: u16, text: &str, headers: Vec<(String, String)>, body: Vec<u8>| Some(Response { status, status_text: text.into(), headers, body });
     let h = |k: &str, v: &str| (k.to_string(), v.to_string());
-    if !r.url.split_once("://")?.1.starts_with("web-platform.test") && !r.url.contains("www1.web-platform.test") {
+    if !r.url.split_once("://")?.1.split([':', '/']).next()?.ends_with("web-platform.test") {
         return None;
     }
     let path = r.url.split_once("://")?.1.split_once('/')?.1.split(['?', '#']).next()?;
@@ -103,15 +103,59 @@ fn exchange(r: &Request) -> Option<Response> {
             headers.push(h(k, v.trim()));
         }
     }
-    let body = std::fs::read(&file).ok()?;
+    let mut body = std::fs::read(&file).ok()?;
+    if path.contains(".sub.") {
+        body = substitute(path, String::from_utf8_lossy(&body).into_owned(), &r.url).into_bytes();
+    }
     headers.push(h("Content-Length", &body.len().to_string()));
     reply(200, "OK", headers, if r.method == "HEAD" { Vec::new() } else { body })
+}
+
+/// Files with `.sub.` in their name are templates of the WPT server; these are the values its documents give.
+fn substitute(path: &str, text: String, url: &str) -> String {
+    if !path.contains(".sub.") {
+        return text;
+    }
+    let mut out = String::new();
+    let mut rest = text.as_str();
+    while let Some(i) = rest.find("{{") {
+        let Some(e) = rest[i..].find("}}").map(|e| e + i) else { break };
+        out.push_str(&rest[..i]);
+        let key = rest[i + 2..e].trim();
+        let query = url.split_once('?').map_or("", |q| q.1.split('#').next().unwrap_or(""));
+        let value = match key {
+            "host" | "domains[]" | "hosts[][]" | "location[hostname]" => "web-platform.test".to_string(),
+            "location[host]" => HOST.into(),
+            "location[server]" => format!("http://{HOST}"),
+            "location[scheme]" => "http".into(),
+            "location[port]" | "ports[http][0]" => "8000".into(),
+            "ports[http][1]" => "8001".into(),
+            "ports[https][0]" => "8443".into(),
+            "ports[https][1]" => "8444".into(),
+            "ports[ws][0]" => "8888".into(),
+            "hosts[alt][]" => "not-web-platform.test".into(),
+            _ => {
+                if let Some(n) = key.strip_prefix("domains[").or_else(|| key.strip_prefix("hosts[][")).and_then(|k| k.strip_suffix(']')) {
+                    format!("{n}.web-platform.test")
+                } else if let Some(n) = key.strip_prefix("hosts[alt][").and_then(|k| k.strip_suffix(']')) {
+                    format!("{n}.not-web-platform.test")
+                } else if let Some(n) = key.strip_prefix("GET[").and_then(|k| k.strip_suffix(']')) {
+                    query.split('&').filter_map(|p| p.split_once('=')).find(|p| p.0 == n).map_or(String::new(), |p| p.1.into())
+                } else {
+                    format!("{{{{{key}}}}}")
+                }
+            }
+        };
+        out.push_str(&value);
+        rest = &rest[e + 2..];
+    }
+    out + rest
 }
 
 fn load_text(url: &str) -> Option<String> {
     let rest = url.split_once("://")?.1;
     let (host, path) = rest.split_at(rest.find('/')?);
-    if !host.starts_with("web-platform.test") {
+    if !host.split(':').next()?.ends_with("web-platform.test") {
         return None;
     }
     let path = path.split(['?', '#']).next()?.trim_start_matches('/');
@@ -124,7 +168,7 @@ fn load_text(url: &str) -> Option<String> {
         return Some(VENDOR.into());
     }
     let bytes = std::fs::read(ROOT.get()?.join(path)).ok()?;
-    Some(String::from_utf8_lossy(&bytes).into_owned())
+    Some(substitute(path, String::from_utf8_lossy(&bytes).into_owned(), url))
 }
 
 fn main() {
@@ -248,7 +292,7 @@ fn run(exe: &Path, root: &Path, t: &str) -> Outcome {
 
 fn one(t: &str) {
     let root = ROOT.get().expect("root");
-    let text = String::from_utf8_lossy(&std::fs::read(root.join(t)).unwrap_or_default()).into_owned();
+    let text = substitute(t, String::from_utf8_lossy(&std::fs::read(root.join(t)).unwrap_or_default()).into_owned(), "");
     let scheme = if t.contains(".https.") { "https" } else { "http" };
     let mut xml = [".xhtml", ".xht", ".xml", ".svg"].iter().any(|e| t.ends_with(e));
     let page_text = if t.ends_with(".js") {

@@ -66,7 +66,7 @@ function area(kind) {
     const map = new Map(), old = hStored(kind === 'local', o);
     let size = 0;
     for (let i = 0; i + 1 < old.length; i += 2) { map.set(old[i], old[i + 1]); size += old[i].length + old[i + 1].length; }
-    X.storage.set(key, (a = { map, size, kind, origin: o, users: [] }));
+    X.storage.set(key, (a = { map, size, kind, origin: o }));
   }
   return a;
 }
@@ -76,7 +76,7 @@ function store(s, k, v) {
   if (old === v) return;
   if (v !== null) {
     const size = a.size + v.length + (old === null ? k.length : -old.length);
-    if (size > QUOTA) throw new QuotaExceededError('The storage is full', { quota: QUOTA, requested: size });
+    if (size > QUOTA) throw new QuotaExceededError('The storage is full');
     a.size = size; a.map.set(k, v);
   } else { a.size -= k.length + old.length; a.map.delete(k); }
   hStore(a.kind === 'local', a.origin, k, v);
@@ -84,9 +84,10 @@ function store(s, k, v) {
 }
 function storageEvent(s, key, oldValue, newValue) {
   const url = S(document).url;
-  for (const [w, o] of s.a.users) {
-    if (w === win || S(w).dead) continue;
-    addTimer(() => { if (!S(w).dead) dispatch(S(w), w, S(w).api.event('StorageEvent', 'storage', { key, oldValue, newValue, url, storageArea: o })); }, 0, false, []);
+  X.windows = X.windows.filter((w) => !S(w).dead);
+  for (const w of X.windows) {
+    if (w === win || originOf(S(S(w).api.document)) !== s.a.origin) continue;
+    addTimer(() => { if (!S(w).dead) dispatch(S(w), w, S(w).api.event('StorageEvent', 'storage', { key, oldValue, newValue, url, storageArea: S(w).api.storage(s.a.kind) })); }, 0, false, []);
   }
 }
 class QuotaExceededError extends DOMException {
@@ -123,10 +124,9 @@ const storageHandler = {
   preventExtensions: () => false,
 };
 function newStorage(kind) {
-  const a = area(kind), o = makeList(Storage.prototype, storageHandler, { a });
-  a.users.push([win, o]);
-  return o;
+  return makeList(Storage.prototype, storageHandler, { a: area(kind) });
 }
+const storageOf = (kind) => (kind === 'local' ? (localStore ??= newStorage(kind)) : (sessionStore ??= newStorage(kind)));
 let localStore = null, sessionStore = null;
 const { cookies } = X;
 const cookieText = () => [...cookies].map(([k, v]) => (k ? `${k}=${v}` : v)).join('; ');
@@ -273,9 +273,11 @@ brand(win, {
     evaluate(text) { const r = X.running; X.running = win; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; } },
     event: (name, type, init) => makeEvent(win[name], type, init),
     get document() { return document; },
+    storage: storageOf,
     open(id, url, contentType) { X.makers.set(id, makeWrapper); document = wrap(id); const s = S(document); s.url = url; s.view = win; s.readyState = 'loading'; s.contentType = contentType; return win; },
   },
 });
+X.windows.push(win);
 if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackBase = frame.base; s.origin = frame.origin; s.contentType = frame.contentType; if (frame.loading) s.readyState = 'loading'; }
 {
   const media = (q) => { const m = brand(oCreate(EventTarget.prototype), { listeners: null }); Object.assign(m, { media: str(q), matches: matchMedia(str(q)), addListener() {}, removeListener() {}, onchange: null }); return m; };
@@ -359,7 +361,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   }
   let opener = null, windowName = '', status = '';
   const plain = {
-    history: [() => history], navigator: [() => navigator], clientInformation: [() => navigator], customElements: [() => registry], localStorage: [() => (localStore ??= newStorage('local'))], sessionStorage: [() => (sessionStore ??= newStorage('session'))],
+    history: [() => history], navigator: [() => navigator], clientInformation: [() => navigator], customElements: [() => registry], localStorage: [() => storageOf('local')], sessionStorage: [() => storageOf('session')],
     frameElement: [() => (frame && sameOrigin(S(document), docState(frame.element)) && !S(win).dead ? frame.element.self : null)], closed: [() => false], isSecureContext: [() => /^(https|file):/.test(S(document).url)], opener: [() => opener, (v) => { opener = v; }], name: [() => windowName, (v) => { windowName = str(v); }],
     status: [() => status, (v) => { status = str(v); }], crossOriginIsolated: [() => false],
   };
