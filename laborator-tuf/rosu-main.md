@@ -4,6 +4,18 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-15 14:22 · `c9ccd3a` · picat:  profil prima-pornire  
+- `profil`:
+  - - lipseste textul: 'test: profil: terminal, poza 96x96, panou OK'
+  - - lipseste textul: 'PROFIL: captura desktop'
+  - - lipseste textul: 'profil: fereastra,'
+  - - lipseste textul: 'PROFIL: captura fereastra'
+- `prima-pornire`:
+  - - lipseste textul: 'desktop: fara setari: prima pornire'
+  - - lipseste textul: 'prima-pornire: deschisa (fara setari)'
+  - - lipseste textul: 'prima-pornire: mai tarziu (nimic salvat)'
+  - - lipseste textul: 'prima-pornire: pasul 2 (Fusul orar)'
+
 ## 2026-12-15 00:55 · `695d0d4` · picat:  kronos-gpu-antrenare-513-buget  
 - `kronos-gpu-antrenare-513-buget`:
   - - lipseste textul: 'ceasul retetei fara punctele de control (P6-435 h): punctele acestei porniri 1,'
