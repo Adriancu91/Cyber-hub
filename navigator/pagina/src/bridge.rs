@@ -4,7 +4,9 @@
 use crate::selectors::{self, Ctx, List};
 use crate::serialize;
 use crate::tree::*;
-use crate::url;
+use crate::encoding;
+use crate::sha2;
+use crate::url::{self, Url};
 use alloc::collections::BTreeMap;
 use alloc::format;
 use alloc::rc::Rc;
@@ -21,6 +23,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/40-documente.js"),
     include_str!("js/50-intervale.js"),
     include_str!("js/60-cadre.js"),
+    include_str!("js/70-retea.js"),
     include_str!("js/90-fereastra.js"),
     include_str!("js/95-intrare.js"),
 ];
@@ -37,7 +40,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow,
 );
 
 /// The engine's host: the page, plus the functions the prelude has registered.
@@ -84,6 +87,36 @@ fn some(n: Option<Node>) -> V {
 
 fn s(t: &str) -> V {
     V::String(t.to_string())
+}
+
+fn bytes(args: &[V], i: usize) -> &[u8] {
+    match args.get(i) {
+        Some(V::Bytes(b)) => b,
+        _ => &[],
+    }
+}
+
+/// In the order the prelude expects (`HREF`, `ORIGIN` …).
+fn url_parts(u: &Url) -> V {
+    let search = u.query.as_deref().filter(|q| !q.is_empty()).map_or_else(String::new, |q| format!("?{q}"));
+    let hash = u.fragment.as_deref().filter(|f| !f.is_empty()).map_or_else(String::new, |f| format!("#{f}"));
+    let port = u.port.map_or_else(String::new, |p| p.to_string());
+    let parts = [u.href(), u.origin(), format!("{}:", u.scheme), u.username.clone(), u.password.clone(), u.host_text(), u.host.clone().unwrap_or_default(), port, u.path_text(), search, hash];
+    V::List(parts.into_iter().map(V::String).collect())
+}
+
+/// (method, url, "name: value" lines, body, cookies), starting at argument `i`.
+fn request(a: &[V], id: u32, i: usize) -> Request {
+    let headers = text(a, i + 2).split('\n').filter_map(|l| l.split_once(": ")).map(|(k, v)| (k.to_string(), v.to_string())).collect();
+    let body = match a.get(i + 3) {
+        Some(V::Bytes(b)) => Some(b.clone()),
+        _ => None,
+    };
+    Request { id, method: text(a, i).to_string(), url: text(a, i + 1).to_string(), headers, body, cookies: flag(a, i + 4) }
+}
+
+fn header_text(h: &[(String, String)]) -> String {
+    h.iter().map(|(k, v)| format!("{k}: {}", v.replace(['\n', '\r'], " "))).collect::<Vec<_>>().join("\n")
 }
 
 /// "" = null.
@@ -380,6 +413,47 @@ impl<P: Pagina + 'static> Bridge<P> {
             Op::xml => serialize::xml(p, n, flag(a, 1)).map_or(V::Null, V::String),
             Op::validName => V::Bool(crate::xml::is_name(text(a, 0))),
             Op::rects => V::List(p.rects(n).into_iter().flat_map(|r| [r.x, r.y, r.w, r.h]).map(V::Number).collect()),
+            Op::urlParse => {
+                let base = match a.get(1) {
+                    Some(V::String(b)) => match Url::parse(b, None) {
+                        None => return Ok(V::Null),
+                        b => b,
+                    },
+                    _ => None,
+                };
+                Url::parse(text(a, 0), base.as_ref()).map_or(V::Null, |u| url_parts(&u))
+            }
+            Op::urlSet => {
+                use url::Part::*;
+                let Some(mut u) = Url::parse(text(a, 0), None) else { return Ok(V::Null) };
+                let parts = [Protocol, Username, Password, Host, Hostname, Port, Pathname, Search, Hash];
+                if let Some(p) = (num(a, 1) as usize).checked_sub(2).and_then(|i| parts.get(i)) {
+                    u.set(*p, text(a, 2));
+                }
+                url_parts(&u)
+            }
+            Op::utf8 => V::Bytes(text(a, 0).as_bytes().to_vec()),
+            Op::decode => encoding::decode(text(a, 0), bytes(a, 1), flag(a, 2)).map_or(V::Null, V::String),
+            Op::encoding => encoding::name(text(a, 0)).map_or(V::Null, s),
+            Op::percentDecode => V::String(String::from_utf8_lossy(&url::percent_decode(text(a, 0))).into_owned()),
+            Op::percentBytes => V::Bytes(url::percent_decode(text(a, 0))),
+            Op::hash => V::Bytes(sha2::hash(num(a, 0) as u32, bytes(a, 1))),
+            Op::request => {
+                p.request(request(a, num(a, 0) as u32, 1));
+                V::Undefined
+            }
+            Op::cancel => {
+                p.cancel_request(num(a, 0) as u32);
+                V::Undefined
+            }
+            Op::requestNow => {
+                let mut r = request(a, 0, 0);
+                r.cookies = true;
+                match p.request_now(r) {
+                    Some(r) => V::List(alloc::vec![V::Number(r.status as f64), V::String(r.status_text), V::String(header_text(&r.headers)), V::Bytes(r.body)]),
+                    None => V::Null,
+                }
+            }
             Op::byTags => {
                 let names: Vec<&str> = text(a, 1).split(' ').collect();
                 self.collect(n, |p, x| names.contains(&p.local_name(x)))
@@ -659,6 +733,17 @@ impl<P: Pagina + 'static> Page<P> {
             self.hook("frameLoaded", &[V::Number(doc as f64)]);
             self.run_scripts();
         }
+    }
+
+    /// The answer of an exchange started with `Pagina::request`; `Err` = it failed (why).
+    pub fn response(&mut self, id: u32, answer: Result<Response, String>) {
+        self.engine.new_task();
+        let id = V::Number(id as f64);
+        match answer {
+            Ok(r) => self.hook("network", &[id, V::Number(r.status as f64), V::String(r.status_text), V::String(header_text(&r.headers)), V::Bytes(r.body)]),
+            Err(e) => self.hook("network", &[id, V::Number(0.0), V::String(e)]),
+        };
+        self.run_waiting(0);
     }
 
     // ---- the user: `target` is the element under the pointer (`Pagina::hit_test`)

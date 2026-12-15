@@ -10,7 +10,7 @@
 //! The failed files, with reasons, go to `/tmp/wpt-rezultate/picate.txt`.
 
 use cyber_pagina::arbore::Arbore;
-use cyber_pagina::{Limits, Page, Resource};
+use cyber_pagina::{Limits, Page, Request, Resource, Response};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
@@ -70,15 +70,42 @@ fn now() -> f64 {
     real + AHEAD.load(Ordering::Relaxed) as f64
 }
 
+const TYPES: &[(&str, &str)] = &[
+    (".html", "text/html"), (".htm", "text/html"), (".xhtml", "application/xhtml+xml"), (".xht", "application/xhtml+xml"), (".xml", "application/xml"), (".svg", "image/svg+xml"),
+    (".js", "text/javascript"), (".css", "text/css"), (".txt", "text/plain"), (".png", "image/png"), (".gif", "image/gif"), (".jpg", "image/jpeg"), (".bmp", "image/bmp"), (".json", "application/json"),
+];
+
 fn load(url: &str) -> Option<Resource> {
     let name = url.split(['?', '#']).next()?;
-    let types = [
-        (".html", "text/html"), (".htm", "text/html"), (".xhtml", "application/xhtml+xml"), (".xht", "application/xhtml+xml"), (".xml", "application/xml"), (".svg", "image/svg+xml"),
-        (".js", "text/javascript"), (".css", "text/css"), (".txt", "text/plain"), (".png", "image/png"), (".gif", "image/gif"), (".jpg", "image/jpeg"), (".bmp", "image/bmp"), (".json", "application/json"),
-    ];
     // Like the WPT server: the type comes from the extension. Its Python scripts are not run.
-    let content_type = types.iter().find(|t| name.ends_with(t.0))?.1.to_string();
+    let content_type = TYPES.iter().find(|t| name.ends_with(t.0))?.1.to_string();
     Some(Resource { url: String::new(), content_type, body: load_text(url)? })
+}
+
+/// The files of the WPT copy, as its server gives them: the type from the extension, extra headers from
+/// `<file>.headers`. The server's Python scripts (`.py`) are not run: they answer 404, so their tests fail.
+fn exchange(r: &Request) -> Option<Response> {
+    let reply = |status: u16, text: &str, headers: Vec<(String, String)>, body: Vec<u8>| Some(Response { status, status_text: text.into(), headers, body });
+    let h = |k: &str, v: &str| (k.to_string(), v.to_string());
+    if !r.url.split_once("://")?.1.starts_with("web-platform.test") && !r.url.contains("www1.web-platform.test") {
+        return None;
+    }
+    let path = r.url.split_once("://")?.1.split_once('/')?.1.split(['?', '#']).next()?;
+    let file = ROOT.get()?.join(path);
+    if path.ends_with(".py") || !file.is_file() {
+        return reply(404, "Not Found", vec![h("Content-Type", "text/html")], b"404".to_vec());
+    }
+    let name = r.url.split(['?', '#']).next()?;
+    let mut headers = vec![h("Content-Type", TYPES.iter().find(|t| name.ends_with(t.0)).map_or("application/octet-stream", |t| t.1))];
+    if let Ok(extra) = std::fs::read_to_string(ROOT.get()?.join(format!("{path}.headers"))) {
+        for (k, v) in extra.lines().filter_map(|l| l.split_once(':')) {
+            headers.retain(|x| !x.0.eq_ignore_ascii_case(k));
+            headers.push(h(k, v.trim()));
+        }
+    }
+    let body = std::fs::read(&file).ok()?;
+    headers.push(h("Content-Length", &body.len().to_string()));
+    reply(200, "OK", headers, if r.method == "HEAD" { Vec::new() } else { body })
 }
 
 fn load_text(url: &str) -> Option<String> {
@@ -238,6 +265,7 @@ fn one(t: &str) {
     tree.world.url = format!("{scheme}://{HOST}/{}", t.replace(".any.js", ".any.html").replace(".window.js", ".window.html"));
     tree.world.now_ms = Some(now);
     tree.world.load = Some(load);
+    tree.world.exchange = Some(exchange);
     if xml { tree.open_xml(&page_text) } else { tree.open(&page_text) }
     let limits = Limits { max_steps: 4_000_000_000, max_memory_bytes: 1 << 30, ..Limits::default() };
     let mut page = match Page::new(tree, limits) {
@@ -258,6 +286,13 @@ fn one(t: &str) {
         }
         if start.elapsed() > TIMEOUT {
             return println!("time");
+        }
+        let waiting: Vec<Request> = page.page_mut().world.requests.drain(..).collect();
+        if !waiting.is_empty() {
+            for r in waiting {
+                page.response(r.id, exchange(&r).ok_or_else(|| "no such host".to_string()));
+            }
+            continue;
         }
         match page.next_timer() {
             None => return println!("the page has nothing more to do"),

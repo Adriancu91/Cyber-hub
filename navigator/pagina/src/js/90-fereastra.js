@@ -266,6 +266,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
         dispatch(S(win), win, makeEvent(MessageEvent, 'message', { data, origin, source: windowSeenBy(S(document), from) }));
       }, 0, false, []);
     },
+    fetch,
     structuredClone(v) { need(arguments, 1); return structuredClone(v); },
     btoa(text) { need(arguments, 1); const t = str(text); for (let i = 0; i < t.length; i++) if (t.charCodeAt(i) > 255) fail('InvalidCharacterError', 'Only Latin-1 text'); return Uint8Array.from(t, (c) => c.charCodeAt(0)).toBase64(); },
     atob(text) {
@@ -384,4 +385,5 @@ if (!frame) {
   hOn('frameText', () => X.loading.text);
   hOn('frameOpen', openFrame);
   hOn('frameLoaded', frameLoaded);
+  hOn('network', networkAnswer);
 }

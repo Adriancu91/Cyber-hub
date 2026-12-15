@@ -13,7 +13,7 @@ const runText = win.eval;
 X ??= {
   wrappers: [], version: 0, liveRanges: [], liveIterators: [], rangePurge: 64, observing: 0, notifyQueued: false, pending: new Set(), signalSlots: [], serial: 0, shadowsUsed: false,
   customElementsUsed: false, timers: new Map(), timerId: 0, nesting: 0, reporting: false, scripts: [], cookies: new Map(), local: new Map(), session: new Map(), construction: [],
-  makers: new Map(), mainMaker: null, framed: false, frames: [], running: win, focused: null, loading: null, Brand: null,
+  makers: new Map(), mainMaker: null, framed: false, frames: [], running: win, focused: null, blobs: new Map(), requests: new Map(), requestId: 0, loading: null, Brand: null,
 };
 
 const {
@@ -23,7 +23,8 @@ const {
   contains: hContains, order: hOrder, text: hText, content: hContent, shadow: hShadow, parseFragment: hParseFragment, parseDoc: hParseDoc,
   children: hChildren, childCount: hChildCount, log: hLog, now: hNow, url: hUrl, resolve: hResolve, index: hIndex, on: hOn, isHtml: hIsHtml,
   quirks: hQuirks, html: hHtml, xml: hXml, validName: hValidName, rects: hRects, style: hStyle, viewport: hViewport, scroll: hScroll,
-  setScroll: hSetScroll, rootOf: hRootOf, elements: hElements, loadText: hLoadText, hit: hHit, byTags: hByTags, watch: hWatch, target: hTarget,
+  setScroll: hSetScroll, rootOf: hRootOf, elements: hElements, loadText: hLoadText, hit: hHit, byTags: hByTags, watch: hWatch, target: hTarget, urlParse: hUrlParse, urlSet: hUrlSet, utf8: hUtf8, decode: hDecode,
+  encoding: hEncoding, percentDecode: hPercentDecode, percentBytes: hPercentBytes, hash: hHash, request: hRequest, cancel: hCancel, requestNow: hRequestNow,
 } = gazda;
 
 const HTML = 'http://www.w3.org/1999/xhtml', SVG = 'http://www.w3.org/2000/svg', MATHML = 'http://www.w3.org/1998/Math/MathML';

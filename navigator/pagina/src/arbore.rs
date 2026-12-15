@@ -43,6 +43,10 @@ pub struct World {
     pub now_ms: Option<fn() -> f64>,
     pub load: Option<fn(&str) -> Option<Resource>>,
     pub lines: Vec<String>,
+    /// Exchanges that wait for their answer (the test gives it with `Page::response`).
+    pub requests: Vec<Request>,
+    /// Answers a synchronous request.
+    pub exchange: Option<fn(&Request) -> Option<Response>>,
 }
 
 pub struct Arbore {
@@ -414,6 +418,15 @@ impl Pagina for Arbore {
     }
     fn log(&mut self, text: &str) {
         self.world.lines.push(text.to_string());
+    }
+    fn request(&mut self, r: Request) {
+        self.world.requests.push(r);
+    }
+    fn cancel_request(&mut self, id: u32) {
+        self.world.requests.retain(|r| r.id != id);
+    }
+    fn request_now(&mut self, r: Request) -> Option<Response> {
+        self.world.exchange.and_then(|f| f(&r))
     }
     fn load(&mut self, url: &str) -> Option<Resource> {
         self.world.load.and_then(|f| f(url))

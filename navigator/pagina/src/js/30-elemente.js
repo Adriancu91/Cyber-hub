@@ -805,11 +805,17 @@ member(G.HTMLBaseElement, { get href() { const s = E(this), v = hAttr(s.id, 'hre
 for (const X of [G.HTMLAnchorElement, G.HTMLAreaElement, G.HTMLLinkElement]) {
   if (X !== G.HTMLLinkElement) {
     reflect(X, 'href@');
-    const part = (i) => ({ get() { const m = /^([a-z][a-z0-9+.-]*:)(?:\/\/((?:[^/?#@]*@)?([^/?#:]*)(?::(\d+))?))?([^?#]*)(\?[^#]*)?(#.*)?$/i.exec(this.href); return m ? i(m) : ''; }, enumerable: true, configurable: true });
-    for (const [k, f] of Object.entries({
-      protocol: (m) => m[1], host: (m) => (m[3] ?? '') + (m[4] ? `:${m[4]}` : ''), hostname: (m) => m[3] ?? '', port: (m) => m[4] ?? '', pathname: (m) => m[5], search: (m) => (m[6] === '?' ? '' : m[6] ?? ''),
-      hash: (m) => (m[7] === '#' ? '' : m[7] ?? ''), origin: (m) => (m[2] === undefined ? 'null' : `${m[1]}//${m[3]}${m[4] ? `:${m[4]}` : ''}`),
-    })) oDefine(X.prototype, k, part(f));
+    // "HTMLHyperlinkElementUtils": the same parts and setters as the URL class.
+    const parts = (s) => { const v = hAttr(s.id, 'href'); return v === null ? null : hUrlParse(v, baseUrl(docState(s))); };
+    ['href', 'origin', 'protocol', 'username', 'password', 'host', 'hostname', 'port', 'pathname', 'search', 'hash'].forEach((k, i) => {
+      if (i === 0) return;
+      const d = oGetDesc({
+        get [k]() { const p = parts(E(this)); return p === null ? (i === 2 ? ':' : '') : p[i]; },
+        set [k](v) { const s = E(this), t = str(v), p = parts(s); if (p !== null) changeAttr(s, null, null, 'href', hUrlSet(p[0], i, t)[0]); },
+      }, k);
+      if (i === 1) delete d.set;
+      oDefine(X.prototype, k, { ...d, enumerable: true, configurable: true });
+    });
     member(X, { get text() { return hText(E(this).id); }, set text(v) { setTextContent(E(this), str(v)); }, toString() { return this.href; } });
   }
   member(X, { get relList() { return tokenList(E(this), 'rel', ['noreferrer', 'noopener', 'opener', 'stylesheet', 'preload', 'icon', 'modulepreload', 'prefetch', 'preconnect', 'dns-prefetch', 'alternate', 'manifest', 'next', 'prerender', 'search']); }, set relList(v) { this.relList.value = v; } });

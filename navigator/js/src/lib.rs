@@ -70,8 +70,16 @@ pub enum HostValue {
     Shared(SharedBlock),
     /// A JavaScript object, by its engine id (keep it alive with `Engine::keep_alive`).
     JsObject(u32),
+    /// The bytes of an ArrayBuffer, copied (an ArrayBuffer given to the host arrives like this too).
+    Bytes(alloc::vec::Vec<u8>),
     /// A list: the engine makes a new JavaScript array of it (host to engine only).
     List(alloc::vec::Vec<HostValue>),
+}
+
+/// Unicode normalization form NFKC of a text (used by the host for domain names).
+pub fn nfkc(text: &str) -> String {
+    let units: alloc::vec::Vec<u16> = text.encode_utf16().collect();
+    String::from_utf16_lossy(&normalize::normalize(&units, true, true))
 }
 
 /// Everything the engine needs from the outside world goes through this trait.

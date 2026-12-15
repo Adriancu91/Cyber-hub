@@ -1956,6 +1956,7 @@ impl Vm {
             H::Object(id) => Value::Obj(self.host_object(id, false)),
             H::Function(id) => Value::Obj(self.host_object(id, true)),
             H::Shared(m) => Value::Obj(crate::typed::shared_object(self, m)),
+            H::Bytes(b) => Value::Obj(crate::typed::bytes_object(self, b)),
             H::List(items) => {
                 let vals: Vec<Value> = items.into_iter().map(|v| self.from_host_value(v)).collect();
                 Value::Obj(self.new_array(vals))
@@ -1978,6 +1979,7 @@ impl Vm {
             Value::Obj(o) => match self.obj(*o).kind {
                 Kind::Host(id) => H::Object(id),
                 Kind::ArrayBuffer(ref b) if b.shared() => b.mem.clone().map_or(H::Undefined, H::Shared),
+                Kind::ArrayBuffer(ref b) => H::Bytes(b.data.clone()),
                 _ => H::JsObject(o.0),
             },
         }

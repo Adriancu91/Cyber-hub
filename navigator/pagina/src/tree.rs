@@ -82,6 +82,29 @@ pub struct Resource {
     pub body: String,
 }
 
+/// One HTTP exchange asked for by a script. The bridge applies the rules (same-origin, CORS, redirects): the page
+/// engine sends exactly this and answers with whatever comes back, redirects included.
+#[derive(Clone, PartialEq, Debug, Default)]
+pub struct Request {
+    /// Given back with the answer (`Page::response`).
+    pub id: u32,
+    pub method: String,
+    pub url: String,
+    pub headers: Vec<(String, String)>,
+    pub body: Option<Vec<u8>>,
+    /// Send the site's cookies, and keep the ones that come back.
+    pub cookies: bool,
+}
+
+#[derive(Clone, PartialEq, Debug, Default)]
+pub struct Response {
+    pub status: u16,
+    pub status_text: String,
+    /// After decompression; one entry per header line.
+    pub headers: Vec<(String, String)>,
+    pub body: Vec<u8>,
+}
+
 pub trait Pagina {
     // ---- reading the tree
     /// The document shown in this page.
@@ -198,7 +221,15 @@ pub trait Pagina {
     }
     /// One line of `console.log` and of uncaught errors.
     fn log(&mut self, _text: &str) {}
-    /// An external script or the page of a frame, by absolute address (the asynchronous requests come with B4).
+    /// Starts an exchange; its answer comes later, through `Page::response`.
+    fn request(&mut self, _r: Request) {}
+    /// The script does not want the answer any more.
+    fn cancel_request(&mut self, _id: u32) {}
+    /// The same for a synchronous `XMLHttpRequest`: waits for the answer. `None` = it failed.
+    fn request_now(&mut self, _r: Request) -> Option<Response> {
+        None
+    }
+    /// An external script or the page of a frame, by absolute address, redirects followed.
     fn load(&mut self, _url: &str) -> Option<Resource> {
         None
     }
