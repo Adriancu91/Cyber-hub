@@ -392,3 +392,47 @@ fn databases_last_between_visits() {
     q.load();
     assert_eq!(lines(&mut q), ["3 pară măr 7 true 2"]);
 }
+
+/// Workers: a small world of their own, messages both ways, errors that reach the page, `importScripts`, the end.
+#[test]
+fn workers() {
+    let mut p = open("<script>const make = (t, o) => new Worker(URL.createObjectURL(new Blob([t])), o);\
+        const lib = URL.createObjectURL(new Blob(['const twice = x => 2 * x'], {type: 'text/javascript'}));\
+        const a = make(`importScripts('${lib}'); onmessage = e => { const [n, port] = e.data; port.postMessage([twice(n), typeof window, typeof document, self instanceof DedicatedWorkerGlobalScope]); }`);\
+        const c = new MessageChannel(); c.port1.onmessage = e => { console.log(e.data.join(), e.data instanceof Array); a.terminate(); };\
+        a.postMessage([21, c.port2], [c.port2]);\
+        const b = make('throw new Error(\"rău\")'); b.onerror = e => { console.log('eroare', e.message); e.preventDefault(); };\
+        const d = make('not a script ('); d.onerror = e => console.log('stricat', e.constructor.name);\
+        const m = make('postMessage(typeof import.meta.url); close()', {type: 'module'}); m.onmessage = e => console.log('modul', e.data);</script>");
+    let mut l = lines(&mut p);
+    l.sort();
+    assert_eq!(l, ["42,undefined,undefined,true true", "eroare Uncaught Error: rău", "modul string", "stricat Event"]);
+}
+
+/// Answers that come piece by piece: `fetch` with a reader, `XMLHttpRequest`, `EventSource` and its return after a break.
+#[test]
+fn answers_in_pieces() {
+    let mut p = open("<script>fetch('/a').then(async r => { const t = []; for await (const b of r.body.pipeThrough(new TextDecoderStream())) t.push(b); console.log(r.status, t.join('|')); });\
+        const x = new XMLHttpRequest(); x.open('GET', '/b'); x.onprogress = () => console.log('xhr', x.readyState, x.responseText); x.onload = () => console.log('gata', x.response); x.send();\
+        const s = new EventSource('/c'); s.onmessage = e => console.log('știre', e.data, e.lastEventId); s.addEventListener('alt', e => console.log('alt', e.data)); s.onerror = () => console.log('pauză', s.readyState);</script>");
+    let r: Vec<Request> = p.page_mut().world.requests.drain(..).collect();
+    let header = |v: &str| [("Content-Type".to_string(), v.to_string())];
+    p.response_start(r[0].id, 200, "OK", &header("text/plain"));
+    p.response_data(r[0].id, "a\u{103}".as_bytes()[..2].to_vec());
+    p.response_data(r[0].id, "a\u{103}b".as_bytes()[2..].to_vec());
+    p.response_end(r[0].id, Ok(()));
+    p.response_start(r[1].id, 200, "OK", &header("text/plain"));
+    p.response_data(r[1].id, b"unu".to_vec());
+    p.response_data(r[1].id, b" doi".to_vec());
+    p.response_end(r[1].id, Ok(()));
+    p.response_start(r[2].id, 200, "OK", &header("text/event-stream"));
+    for part in ["id: 7\nda", "ta: x\r", "\ndata: y\n\n:nimic\nretry: 50\nevent: alt\ndata\ndata:z\n\n"] {
+        p.response_data(r[2].id, part.as_bytes().to_vec());
+    }
+    p.response_end(r[2].id, Err("întrerupt".into()));
+    let l = lines(&mut p);
+    assert_eq!(l, ["200 a|ăb", "xhr 3 unu", "xhr 3 unu doi", "gata unu doi", "știre x\ny 7", "alt \nz", "pauză 0"]);
+    let again: Vec<Request> = p.page_mut().world.requests.drain(..).collect();
+    assert_eq!(again.len(), 1);
+    assert!(again[0].headers.contains(&("Last-Event-ID".to_string(), "7".to_string())));
+}

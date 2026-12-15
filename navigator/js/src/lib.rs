@@ -118,6 +118,14 @@ pub trait Host: core::any::Any {
     fn load_module(&mut self, _specifier: &str, _referrer: &str) -> Option<(String, String)> {
         None
     }
+    /// `import.meta.url` of a module; `None` = it has none.
+    fn module_url(&mut self, _module: &str) -> Option<String> {
+        None
+    }
+    /// `import.meta.resolve(specifier)` in the module `referrer`; `None` = the specifier is not valid.
+    fn resolve_module(&mut self, _specifier: &str, _referrer: &str) -> Option<String> {
+        None
+    }
     /// The bytes of the module named `specifier` (`with { type: "bytes" }`), like `load_module`.
     fn load_module_bytes(&mut self, _specifier: &str, _referrer: &str) -> Option<(String, alloc::vec::Vec<u8>)> {
         None

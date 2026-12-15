@@ -1019,13 +1019,38 @@ pub fn import_namespace(vm: &mut Vm, specifier: &str, referrer: &str) -> Res<Obj
     namespace(vm, m)
 }
 
-/// `import.meta` of module `m` (created on first use, with no properties).
+/// `import.meta.resolve(specifier)`; the address of its module is the function's data.
+fn meta_resolve(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let spec = vm.to_string(args.first().unwrap_or(&Value::Undefined))?.to_rust();
+    let base = match vm.current_native.map(|f| &vm.obj(f).kind) {
+        Some(Kind::Native { data: Value::Str(b), .. }) => b.to_rust(),
+        _ => String::new(),
+    };
+    match vm.host.resolve_module(&spec, &base) {
+        Some(u) => Ok(Value::str(&u)),
+        None => vm.type_error("The specifier of the module is not valid"),
+    }
+}
+
+/// `import.meta` of module `m` (created on first use; `url` and `resolve` only when the host knows addresses).
 pub fn import_meta(vm: &mut Vm, m: u32) -> Value {
     let m = m as usize;
     if let Some(o) = vm.modules.get(m).and_then(|x| x.meta) {
         return Value::Obj(o);
     }
     let o = vm.alloc(Object::new(None, Kind::Ordinary));
+    let name = vm.modules.get(m).map(|x| x.rec.name.clone()).unwrap_or_default();
+    if let Some(url) = vm.host.module_url(&name) {
+        let f = vm.make_native("resolve", 1, meta_resolve, false);
+        if let Some(obj) = vm.obj_mut(f) {
+            if let Kind::Native { data, .. } = &mut obj.kind {
+                *data = Value::str(&url);
+            }
+        }
+        for (k, v) in [("url", Value::str(&url)), ("resolve", Value::Obj(f))] {
+            let _ = vm.define_own_property(o, PropKey::from_str(k), crate::object::Desc::data(v, true, true, true));
+        }
+    }
     if let Some(x) = vm.modules.get_mut(m) {
         x.meta = Some(o);
     }

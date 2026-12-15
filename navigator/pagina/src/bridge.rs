@@ -30,6 +30,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/88-ecran.js"),
     include_str!("js/90-fereastra.js"),
     include_str!("js/72-socket.js"),
+    include_str!("js/73-sursa.js"),
     include_str!("js/75-stiluri.js"),
     include_str!("js/80-diverse.js"),
     include_str!("js/85-intl.js"),
@@ -638,6 +639,14 @@ impl<P: Pagina + 'static> Bridge<P> {
     }
 }
 
+/// The address of a module: absolute, or beginning with `/`, `./` or `../` (a bare name needs an import map).
+fn resolve_specifier(specifier: &str, referrer: &str) -> Option<String> {
+    if ["/", "./", "../"].iter().any(|p| specifier.starts_with(p)) {
+        return url::resolve(specifier, referrer);
+    }
+    Url::parse(specifier, None).map(|u| u.href())
+}
+
 impl<P: Pagina + 'static> Host for Bridge<P> {
     fn print(&mut self, text: &str) {
         self.page.log(text);
@@ -652,9 +661,15 @@ impl<P: Pagina + 'static> Host for Bridge<P> {
         self.page.random_u64()
     }
     fn load_module(&mut self, specifier: &str, referrer: &str) -> Option<(String, String)> {
-        let u = url::resolve(specifier, referrer)?;
+        let u = resolve_specifier(specifier, referrer)?;
         let r = self.load(&u)?;
         Some((u, r.body))
+    }
+    fn module_url(&mut self, module: &str) -> Option<String> {
+        Some(module.to_string())
+    }
+    fn resolve_module(&mut self, specifier: &str, referrer: &str) -> Option<String> {
+        resolve_specifier(specifier, referrer)
     }
     /// Only the prelude ever sees this object.
     fn host_get(&mut self, obj: u64, key: &str) -> Option<V> {
@@ -915,6 +930,10 @@ impl<P: Pagina + 'static> Page<P> {
         let name = if r.url.is_empty() { url } else { &r.url };
         self.engine.new_task();
         let e = if module { self.engine.eval_module_in(global, &r.body, name) } else { self.engine.eval_script_in(global, &r.body, name) };
+        if matches!(e, Err(JsError::Syntax(_))) {
+            self.hook("workerBroken", &[]);
+            return;
+        }
         // The error is already reported to the worker.
         let _ = self.finish(e, None);
         self.engine.new_task();
@@ -929,6 +948,28 @@ impl<P: Pagina + 'static> Page<P> {
             Ok(r) => self.hook("network", &[id, V::Number(r.status as f64), V::String(r.status_text), V::String(header_text(&r.headers)), V::Bytes(r.body)]),
             Err(e) => self.hook("network", &[id, V::Number(0.0), V::String(e)]),
         };
+        self.run_waiting(0);
+    }
+
+    /// An answer that comes piece by piece (long downloads, `EventSource`): first this, then `response_data` for every
+    /// piece and `response_end`. Pages see the bytes as they come; `response` does all of it at once.
+    pub fn response_start(&mut self, id: u32, status: u16, status_text: &str, headers: &[(String, String)]) {
+        self.engine.new_task();
+        self.hook("networkStart", &[V::Number(id as f64), V::Number(status as f64), s(status_text), V::String(header_text(headers))]);
+        self.run_waiting(0);
+    }
+
+    /// The next bytes, after decompression.
+    pub fn response_data(&mut self, id: u32, bytes: Vec<u8>) {
+        self.engine.new_task();
+        self.hook("networkData", &[V::Number(id as f64), V::Bytes(bytes)]);
+        self.run_waiting(0);
+    }
+
+    /// The answer is complete (`Ok`), or the connection broke (`Err`, why).
+    pub fn response_end(&mut self, id: u32, how: Result<(), String>) {
+        self.engine.new_task();
+        self.hook("networkEnd", &[V::Number(id as f64), how.map_or_else(V::String, |()| V::Null)]);
         self.run_waiting(0);
     }
 

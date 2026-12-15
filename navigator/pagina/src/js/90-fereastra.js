@@ -522,6 +522,9 @@ if (!frame) {
   on('frameOpen', openFrame);
   on('frameLoaded', frameLoaded);
   on('network', networkAnswer);
+  on('networkStart', networkStart);
+  on('networkData', networkData);
+  on('networkEnd', networkEnd);
   on('go', goEntry);
   on('resource', resourceLoaded);
   on('socket', socketEvent);

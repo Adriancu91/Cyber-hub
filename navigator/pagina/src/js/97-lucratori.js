@@ -4,8 +4,8 @@
 const SCRIPT_TYPES = new Set(['application/ecmascript', 'application/javascript', 'application/x-ecmascript', 'application/x-javascript', 'text/ecmascript', 'text/javascript', 'text/javascript1.0', 'text/javascript1.1', 'text/javascript1.2', 'text/javascript1.3', 'text/javascript1.4', 'text/javascript1.5', 'text/jscript', 'text/livescript', 'text/x-ecmascript', 'text/x-javascript']);
 
 /** The first arguments of `new Worker` / `new SharedWorker`. */
-function workerOptions(url, options) {
-  const d = typeof options === 'string' ? { name: options } : dict(options);
+function workerOptions(url, options, shared = false) {
+  const d = shared && options !== undefined && options !== null && typeof options !== 'object' && typeof options !== 'function' ? { name: options } : dict(options);
   const name = d.name === undefined ? '' : str(d.name), type = d.type === undefined ? 'classic' : oneOf(d.type, ['classic', 'module'], 'type'), credentials = d.credentials === undefined ? 'same-origin' : oneOf(d.credentials, ['omit', 'same-origin', 'include'], 'credentials');
   const u = hUrlParse(usv(url), baseUrl(S(document)));
   if (u === null) fail('SyntaxError', `'${str(url)}' is not a valid address`);
@@ -34,7 +34,7 @@ if (!frame) {
   });
   /** The script arrived: makes the global object; null = there will be no worker. */
   hOn('workerOpen', (ok, contentType, url) => {
-    const j = X.workerJob, good = ok && (j.url.startsWith('file:') || SCRIPT_TYPES.has(contentType));
+    const j = X.workerJob, good = ok && (!/^https?:/.test(j.url) || SCRIPT_TYPES.has(contentType));
     const w = good ? S(j.owner).api.openWorker(j, url) : null;
     if (w === null) { S(j.owner).api.task(() => j.failed()); return null; }
     X.workerStarting = w;
@@ -43,6 +43,8 @@ if (!frame) {
     return w;
   });
   hOn('workerModule', () => X.workerJob.type === 'module');
+  /** The script is not valid: the page gets a plain `error` event and the worker never runs. */
+  hOn('workerBroken', () => { if (X.depth > 0) X.depth--; X.running = win; const w = X.workerStarting, j = X.workerJob; X.workerStarting = null; killWindow(w); S(j.owner).api.task(() => j.failed()); });
   hOn('workerStarted', () => { if (X.depth > 0) X.depth--; X.running = win; const w = X.workerStarting; X.workerStarting = null; if (w && !S(w).dead) X.workerJob.ready(w); });
 }
 S(win).api.task = (f) => addTimer(f, 0, false, []);
@@ -71,7 +73,7 @@ class Worker extends EventTarget {
     Object.assign(s, { worker: true, self, w: null, waiting: [], over: false });
     const job = {
       ...o, kind: 'dedicated', stopped: false,
-      ready(w) { s.w = w; S(w).outside = s; for (const m of s.waiting.splice(0)) deliver(s, w, m); },
+      ready(w) { s.w = w; if (S(w).closing) s.closed = true; S(w).outside = s; for (const m of s.waiting.splice(0)) deliver(s, w, m); },
       failed() { if (!s.over) dispatch(s, self, makeEvent(Event, 'error', { cancelable: true })); },
       /** An error that nobody in the worker has handled. */
       report(message, filename, lineno, colno) {
@@ -106,7 +108,7 @@ idl(Worker);
 class SharedWorker extends EventTarget {
   constructor(scriptURL, options = undefined) {
     if (arguments.length < 1) few(1, arguments.length);
-    const o = workerOptions(scriptURL, options);
+    const o = workerOptions(scriptURL, options, true);
     super();
     const s = S(this), self = this, inside = newPort(), port = newPort();
     S(inside).other = S(port); S(port).other = S(inside);
@@ -162,6 +164,7 @@ if (frame?.worker) {
   if (dedicated) for (const k of ['requestAnimationFrame', 'cancelAnimationFrame']) keep.add(k);
   for (const k of oNames(win)) if (!keep.has(k)) delete win[k];
   oSetProto(win, Scope.prototype);
+  delete XMLHttpRequest.prototype.responseXML;
 
   const url = hUrlParse(frame.url, null), location = brand(oCreate(WorkerLocation.prototype), { parts: url ?? Array(11).fill('') }), navigator = brand(oCreate(WorkerNavigator.prototype), { languages: Object.freeze(['ro-RO', 'ro', 'en']) });
   const { name } = frame;
@@ -183,7 +186,7 @@ if (frame?.worker) {
       if (frame.module) throw new TypeError('A module worker uses import');
       for (const u of list) {
         const r = hLoadScript(u);
-        if (r === null || !(u.startsWith('file:') || SCRIPT_TYPES.has(r[0]))) fail('NetworkError', `'${u}' could not be loaded`);
+        if (r === null || !(!/^https?:/.test(u) || SCRIPT_TYPES.has(r[0]))) fail('NetworkError', `'${u}' could not be loaded`);
         newRealm.script(r[1], win);
       }
     },

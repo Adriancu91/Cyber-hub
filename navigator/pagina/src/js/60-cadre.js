@@ -222,6 +222,7 @@ function structuredClone(value, stored = false, seen = new Map()) {
       if (s.exception) return keep(new DOMException(s.message, s.name));
       if (s.blob) return keep(brand(oCreate(s.name !== undefined ? File.prototype : Blob.prototype), { ...s }));
       
+      if (s.items && tag === '[object FileList]') return keep(makeList(FileList.prototype, fileListHandler, { items: s.items.map((f) => copy(f, depth + 1)) }));
       if (s.w !== undefined && s.h !== undefined) return keep(new DOMRect(s.x, s.y, s.w, s.h));
       bad(tag);
     }
@@ -232,7 +233,7 @@ function structuredClone(value, stored = false, seen = new Map()) {
       case '[object Boolean]': case '[object Number]': case '[object String]': case '[object BigInt]': return keep(Object(v.valueOf()));
       case '[object Map]': { const c = keep(new Map()); for (const [k, x] of [...v]) c.set(copy(k, depth + 1), copy(x, depth + 1)); return c; }
       case '[object Set]': { const c = keep(new Set()); for (const x of [...v]) c.add(copy(x, depth + 1)); return c; }
-      case '[object ArrayBuffer]': if (v.detached) bad('A buffer that was given away'); return keep(v.slice(0));
+      case '[object ArrayBuffer]': if (v.detached) bad('A buffer that was given away'); { if (!v.resizable) return keep(v.slice(0)); const c = keep(new ArrayBuffer(v.byteLength, { maxByteLength: v.maxByteLength })); new Uint8Array(c).set(new Uint8Array(v)); return c; }
       case '[object SharedArrayBuffer]': return bad('Shared memory');
       case '[object DataView]': return keep(new win.DataView(copy(v.buffer, depth + 1), v.byteOffset, v.byteLength));
       case '[object Promise]': case '[object WeakMap]': case '[object WeakSet]': case '[object WeakRef]': case '[object Generator]': return bad(tag);
@@ -240,7 +241,7 @@ function structuredClone(value, stored = false, seen = new Map()) {
     if (ArrayBuffer.isView(v)) return keep(new win[v[Symbol.toStringTag]](copy(v.buffer, depth + 1), v.byteOffset, v.length));
     if (Error.isError(v)) {
       const name = ['EvalError', 'RangeError', 'ReferenceError', 'SyntaxError', 'TypeError', 'URIError'].includes(v.name) ? v.name : 'Error';
-      const c = keep(new win[name](v.message));
+      const m = oGetDesc(v, 'message'), c = keep(m && 'value' in m ? new win[name](str(m.value)) : new win[name]());
       if (Object.hasOwn(v, 'cause')) oDefine(c, 'cause', { value: copy(v.cause, depth + 1), writable: true, configurable: true });
       return c;
     }
