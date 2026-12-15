@@ -1,7 +1,7 @@
 //! Our own tests of the bridge: small pages, what they log, and that nothing a page does can bring the engine down.
 
 use cyber_pagina::arbore::Arbore;
-use cyber_pagina::{Limits, Node, Page, Pagina, Request, Resource, Response};
+use cyber_pagina::{Limits, Node, Page, Pagina, Request, Resource, Response, SocketEvent};
 use std::sync::atomic::{AtomicU64, Ordering};
 
 static CLOCK: AtomicU64 = AtomicU64::new(1_000_000);
@@ -280,5 +280,41 @@ fn style_sheets_and_images() {
             lines(&mut p),
             ["2 a { color: red; margin: 0; } b true", "a { color: green; margin: 0; } p > q { top: 1px; }", "mers x {", "SyntaxError", "SyntaxError", "1", "false", "load 10 true", "decode"]
         );
+    });
+}
+
+#[test]
+fn xpath() {
+    run(|| {
+        let mut p = open(
+            "<ul id=u><li class=a>1<li>2<li class=a>3</ul><p>x <b>y</b></p><script>
+            const s = (e) => document.evaluate(e, document, null, 2).stringValue, n = (e) => document.evaluate(e, document, null, 1).numberValue;
+            console.log(n('count(//li)'), n('sum(//li[@class=\"a\"])'), n('2 * 3 - 8 div 2 mod 3'), s('//li[last()]'), s('//li[2]/following-sibling::*'), s('normalize-space(//p)'));
+            console.log(s('substring(\"12345\", 2, 3)'), s('translate(\"bar\",\"abc\",\"AB\")'), s('string(//LI[position()=1]/@class)'), document.evaluate('//li | //b', document, null, 7).snapshotLength);
+            console.log(document.evaluate('boolean(//i) or not(//q)', document, null, 0).booleanValue, document.evaluate('ancestor::*[@id]', document.querySelector('li'), null, 9).singleNodeValue.id);
+            for (const e of ['//li[', 'x:y', 'foo()']) try { document.evaluate(e, document) } catch (x) { console.log(x.name) }</script>",
+        );
+        assert_eq!(lines(&mut p), ["3 4 5 3 3 x y", "234 BAr a 4", "true u", "SyntaxError", "NamespaceError", "SyntaxError"]);
+    });
+}
+
+#[test]
+fn web_socket() {
+    run(|| {
+        let mut p = open(
+            "<script>const w = new WebSocket('/viu', ['a']); w.binaryType = 'arraybuffer'; try { w.send('x') } catch (e) { console.log(e.name) }
+            w.onopen = () => { console.log('open', w.protocol, w.url); w.send('salut'); w.send(new Uint8Array([65])) };
+            w.onmessage = (e) => { console.log(typeof e.data === 'string' ? e.data : new Uint8Array(e.data)[0], e.origin); if (e.data === 'gata') w.close(1000, 'pa') };
+            w.onclose = (e) => console.log('close', e.code, e.wasClean, w.readyState)</script>",
+        );
+        let id = p.page().world.sockets[0].0;
+        p.socket(id, SocketEvent::Open("a".into()));
+        p.socket(id, SocketEvent::Bytes(vec![7]));
+        p.socket(id, SocketEvent::Text("gata".into()));
+        p.socket(id, SocketEvent::Text("prea tarziu".into()));
+        p.socket(id, SocketEvent::Close { code: 1000, reason: "pa".into(), clean: true });
+        assert_eq!(lines(&mut p), ["InvalidStateError", "open a wss://exemplu.ro/viu", "7 wss://exemplu.ro", "gata wss://exemplu.ro", "close 1000 true 3"]);
+        let asked: Vec<&str> = p.page().world.sockets.iter().map(|x| x.1.as_str()).collect();
+        assert_eq!(asked, ["open wss://exemplu.ro/viu a", "text salut", "bytes A", "close 1000 pa"]);
     });
 }

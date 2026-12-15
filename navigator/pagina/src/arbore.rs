@@ -5,6 +5,7 @@ use crate::html;
 use crate::tree::*;
 use crate::url::Url;
 use crate::xml;
+use alloc::format;
 use alloc::rc::Rc;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
@@ -52,6 +53,8 @@ pub struct World {
     /// Where the page wanted to go, and the changes of its history.
     pub navigations: Vec<Navigation>,
     pub history: Vec<HistoryChange>,
+    /// What was asked of the sockets: (id, "open …" / "text …" / "close …").
+    pub sockets: Vec<(u32, String)>,
     pub exchange: Option<fn(&Request) -> Option<Response>>,
 }
 
@@ -449,6 +452,15 @@ impl Pagina for Arbore {
     }
     fn history_changed(&mut self, c: HistoryChange) {
         self.world.history.push(c);
+    }
+    fn socket_open(&mut self, id: u32, url: &str, protocols: &str, _origin: &str) {
+        self.world.sockets.push((id, format!("open {url} {protocols}")));
+    }
+    fn socket_send(&mut self, id: u32, data: &[u8], binary: bool) {
+        self.world.sockets.push((id, format!("{} {}", if binary { "bytes" } else { "text" }, String::from_utf8_lossy(data))));
+    }
+    fn socket_close(&mut self, id: u32, code: u16, reason: &str) {
+        self.world.sockets.push((id, format!("close {code} {reason}")));
     }
     fn request(&mut self, r: Request) {
         self.world.requests.push(r);

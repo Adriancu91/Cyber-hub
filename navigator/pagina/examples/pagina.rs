@@ -18,8 +18,14 @@ fn main() {
             Some(cyber_pagina::Resource { url: String::new(), content_type: if u.ends_with(".xml") { "application/xml" } else { "text/html" }.into(), body })
         });
         tree.open(&text);
+        let mut cache = None;
         let t = std::time::Instant::now();
-        let mut page = match Page::new(tree, Limits::default()) {
+        if std::env::var("AGAIN").is_ok() {
+            let _ = Page::with_prelude(Arbore::new(true), Limits::default(), &mut cache);
+            eprintln!("first page: {:?}", t.elapsed());
+        }
+        let t = std::time::Instant::now();
+        let mut page = match Page::with_prelude(tree, Limits::default(), &mut cache) {
             Ok(p) => p,
             Err(e) => return println!("prelude: {e:?}"),
         };

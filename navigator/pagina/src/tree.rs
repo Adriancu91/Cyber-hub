@@ -100,6 +100,17 @@ pub struct Navigation {
     pub download: Option<String>,
 }
 
+/// What the page engine tells about a `WebSocket` (`Page::socket`).
+#[derive(Clone, PartialEq, Debug)]
+pub enum SocketEvent {
+    /// Connected; the protocol chosen by the server ("" = none).
+    Open(String),
+    Text(String),
+    Bytes(Vec<u8>),
+    /// `clean` = after a closing handshake. 1006 = the connection broke or was never made.
+    Close { code: u16, reason: String, clean: bool },
+}
+
 /// History entries made inside the document (`pushState`, `#fragment`).
 #[derive(Clone, PartialEq, Debug)]
 pub enum HistoryChange {
@@ -288,6 +299,11 @@ pub trait Pagina {
     }
     /// One change: `value` `None` = the key is removed, `key` `None` = everything is.
     fn set_storage(&mut self, _local: bool, _origin: &str, _key: Option<&str>, _value: Option<&str>) {}
+    /// Opens a WebSocket connection (`protocols`: "a, b" or ""); what happens comes back through `Page::socket`.
+    fn socket_open(&mut self, _id: u32, _url: &str, _protocols: &str, _origin: &str) {}
+    fn socket_send(&mut self, _id: u32, _data: &[u8], _binary: bool) {}
+    /// 1005 = without a code.
+    fn socket_close(&mut self, _id: u32, _code: u16, _reason: &str) {}
     /// An external script or the page of a frame, by absolute address, redirects followed.
     fn load(&mut self, _url: &str) -> Option<Resource> {
         None

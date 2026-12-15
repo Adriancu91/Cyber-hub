@@ -177,6 +177,10 @@ pub enum JsError {
     OutOfMemory,
 }
 
+/// A prelude read and compiled once, for many engines of the same thread (`Engine::compile_prelude`).
+#[derive(Clone)]
+pub struct Prelude(alloc::rc::Rc<compiler::Code>);
+
 /// One engine instance = one realm with its own global object.
 pub struct Engine<H: Host> {
     vm: vm::Vm,
@@ -261,13 +265,16 @@ impl<H: Host> Engine<H> {
         Ok(out)
     }
 
-    /// Keeps `source` (a script whose value is a function) to run at the start of realms: now in the first one, by
+    /// Keeps a prelude (a script whose value is a function) to run at the start of realms: now in the first one, by
     /// `run_prelude`, and in every realm made later by the function given to it as its first argument.
-    pub fn set_prelude(&mut self, source: &str) -> Result<(), JsError> {
+    pub fn set_prelude(&mut self, p: &Prelude) {
+        self.vm.prelude = Some(p.0.clone());
+    }
+
+    /// Reads and compiles a prelude.
+    pub fn compile_prelude(&mut self, source: &str) -> Result<Prelude, JsError> {
         let prog = self.parse(source, false)?;
-        let code = compiler::Compiler::new().compile_script(&prog, true).map_err(|e| JsError::Unsupported(e.0))?;
-        self.vm.prelude = Some(code);
-        Ok(())
+        compiler::Compiler::new().compile_script(&prog, true).map(Prelude).map_err(|e| JsError::Unsupported(e.0))
     }
 
     /// Runs the prelude here: its function is called with `make_realm` and `args`. `make_realm.checkpoint()` empties

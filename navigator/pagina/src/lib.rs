@@ -23,5 +23,5 @@ pub mod url;
 pub mod xml;
 
 pub use bridge::{Bridge, Page};
-pub use cyber_js::{HostValue, JsError, Limits};
-pub use tree::{AttrRef, HistoryChange, Navigation, NewNode, Node, NodeKind, Pagina, ParserStop, Rect, Request, Resource, Response};
+pub use cyber_js::{HostValue, JsError, Limits, Prelude};
+pub use tree::{AttrRef, HistoryChange, Navigation, NewNode, Node, NodeKind, Pagina, ParserStop, Rect, Request, Resource, Response, SocketEvent};

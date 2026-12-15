@@ -12,7 +12,7 @@ use alloc::format;
 use alloc::rc::Rc;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
-use cyber_js::{Engine, Host, HostValue as V, JsError, Limits};
+use cyber_js::{Engine, Host, HostValue as V, JsError, Limits, Prelude};
 
 /// The prelude, in the order it runs. All files share one function scope.
 const PRELUDE: &[&str] = &[
@@ -21,10 +21,12 @@ const PRELUDE: &[&str] = &[
     include_str!("js/20-noduri.js"),
     include_str!("js/30-elemente.js"),
     include_str!("js/40-documente.js"),
+    include_str!("js/45-xpath.js"),
     include_str!("js/50-intervale.js"),
     include_str!("js/60-cadre.js"),
     include_str!("js/70-retea.js"),
     include_str!("js/90-fereastra.js"),
+    include_str!("js/72-socket.js"),
     include_str!("js/75-stiluri.js"),
     include_str!("js/80-diverse.js"),
     include_str!("js/85-intl.js"),
@@ -43,7 +45,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose,
 );
 
 /// The engine's host: the page, plus the functions the prelude has registered.
@@ -493,6 +495,18 @@ impl<P: Pagina + 'static> Bridge<P> {
                 p.history_go(num(a, 0) as i32);
                 V::Undefined
             }
+            Op::socketOpen => {
+                p.socket_open(num(a, 0) as u32, text(a, 1), text(a, 2), text(a, 3));
+                V::Undefined
+            }
+            Op::socketSend => {
+                p.socket_send(num(a, 0) as u32, bytes(a, 1), flag(a, 2));
+                V::Undefined
+            }
+            Op::socketClose => {
+                p.socket_close(num(a, 0) as u32, num(a, 1) as u16, text(a, 2));
+                V::Undefined
+            }
             Op::sheet => {
                 p.set_style_sheet(n, text(a, 1));
                 V::Undefined
@@ -607,8 +621,17 @@ pub struct Page<P: Pagina + 'static> {
 impl<P: Pagina + 'static> Page<P> {
     /// Makes the engine and runs the prelude. An error here is a defect of ours, not of the page.
     pub fn new(page: P, limits: Limits) -> Result<Self, JsError> {
+        Self::with_prelude(page, limits, &mut None)
+    }
+
+    /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
+    pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
         let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new() }, limits);
-        engine.set_prelude(&prelude())?;
+        let compiled = match cache {
+            Some(p) => p.clone(),
+            None => cache.insert(engine.compile_prelude(&prelude())?).clone(),
+        };
+        engine.set_prelude(&compiled);
         engine.run_prelude(&[V::Object(0)])?;
         // Nothing in the page refers to these functions: only we do.
         let hooks: Vec<u32> = engine.host().hooks.values().copied().collect();
@@ -816,6 +839,20 @@ impl<P: Pagina + 'static> Page<P> {
             Ok(r) => self.hook("network", &[id, V::Number(r.status as f64), V::String(r.status_text), V::String(header_text(&r.headers)), V::Bytes(r.body)]),
             Err(e) => self.hook("network", &[id, V::Number(0.0), V::String(e)]),
         };
+        self.run_waiting(0);
+    }
+
+    /// Something happened on a `WebSocket` connection.
+    pub fn socket(&mut self, id: u32, e: SocketEvent) {
+        self.engine.new_task();
+        let id = V::Number(id as f64);
+        let args = match e {
+            SocketEvent::Open(protocol) => alloc::vec![id, s("open"), V::String(protocol)],
+            SocketEvent::Text(t) => alloc::vec![id, s("text"), V::String(t)],
+            SocketEvent::Bytes(b) => alloc::vec![id, s("bytes"), V::Bytes(b)],
+            SocketEvent::Close { code, reason, clean } => alloc::vec![id, s("close"), V::Number(code as f64), V::String(reason), V::Bool(clean)],
+        };
+        self.hook("socket", &args);
         self.run_waiting(0);
     }
 
