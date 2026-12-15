@@ -1,1 +1,1 @@
-liber · terminat 2026-12-14 14:15 · următorul pas: aștept nota centrului la C-199 (Temporal sau N3b); toate treptele J0–J5 au pragul atins
+ocupat · început 2026-12-15 09:18 · sarcina: C-199, Temporal partea 1 (PlainDate / PlainTime / PlainDateTime / Duration) · estimat gata: 12:08
