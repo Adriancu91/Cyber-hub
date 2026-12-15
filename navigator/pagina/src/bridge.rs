@@ -20,6 +20,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/30-elemente.js"),
     include_str!("js/40-documente.js"),
     include_str!("js/50-intervale.js"),
+    include_str!("js/60-cadre.js"),
     include_str!("js/90-fereastra.js"),
     include_str!("js/95-intrare.js"),
 ];
@@ -391,7 +392,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 p.forget(n);
                 V::Undefined
             }
-            Op::loadText => p.load_text(text(a, 0)).map_or(V::Null, V::String),
+            Op::loadText => p.load(text(a, 0)).map_or(V::Null, |r| V::String(r.body)),
         })
     }
 }
@@ -411,8 +412,8 @@ impl<P: Pagina + 'static> Host for Bridge<P> {
     }
     fn load_module(&mut self, specifier: &str, referrer: &str) -> Option<(String, String)> {
         let u = url::resolve(specifier, referrer)?;
-        let t = self.page.load_text(&u)?;
-        Some((u, t))
+        let r = self.page.load(&u)?;
+        Some((u, r.body))
     }
     /// Only the prelude ever sees this object.
     fn host_get(&mut self, obj: u64, key: &str) -> Option<V> {
@@ -438,8 +439,8 @@ impl<P: Pagina + 'static> Page<P> {
     /// Makes the engine and runs the prelude. An error here is a defect of ours, not of the page.
     pub fn new(page: P, limits: Limits) -> Result<Self, JsError> {
         let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new() }, limits);
-        engine.define_host_global("__gazda", 0);
-        engine.eval_script(&prelude(), "cyber:pagina")?;
+        engine.set_prelude(&prelude())?;
+        engine.run_prelude(&[V::Object(0)])?;
         // Nothing in the page refers to these functions: only we do.
         let hooks: Vec<u32> = engine.host().hooks.values().copied().collect();
         for f in hooks {
@@ -483,32 +484,39 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn run_script(&mut self, source: &str, name: &str) -> Result<(), JsError> {
         self.engine.new_task();
         let r = self.engine.eval_script(source, name);
-        self.finish(r)
+        self.finish(r, None)
     }
 
     /// Runs one module script.
     pub fn run_module(&mut self, source: &str, name: &str) -> Result<(), JsError> {
         self.engine.new_task();
         let r = self.engine.eval_module(source, name);
-        self.finish(r)
+        self.finish(r, None)
     }
 
-    fn finish(&mut self, r: Result<(), JsError>) -> Result<(), JsError> {
+    /// `element` = the script element, when there is one (its window gets the error).
+    fn finish(&mut self, r: Result<(), JsError>, element: Option<Node>) -> Result<(), JsError> {
         if let Err(e) = &r {
             let value = self.engine.take_thrown();
             let known = value.is_some();
-            self.hook("error", &[V::String(describe(e)), value.unwrap_or(V::Undefined), V::Bool(known)]);
+            self.hook("error", &[V::String(describe(e)), value.unwrap_or(V::Undefined), V::Bool(known), some(element)]);
         }
         self.jobs();
         r
     }
 
     /// Reads the whole page: the parser stops at every script, which runs before the rest is read. Then the
-    /// deferred scripts, `DOMContentLoaded` and `load`.
+    /// deferred scripts, `DOMContentLoaded`, the frames and `load`.
     pub fn load(&mut self) {
+        let doc = self.page().document();
+        self.load_document(doc, 0);
+    }
+
+    fn load_document(&mut self, doc: Node, depth: u32) {
+        let id = V::Number(doc as f64);
         let mut deferred = Vec::new();
         loop {
-            match self.page_mut().parser_resume() {
+            match self.page_mut().parser_resume(doc) {
                 ParserStop::End => break,
                 ParserStop::Script(n) => {
                     if self.hook("prepare", &[V::Number(n as f64)]) == V::Bool(true) {
@@ -522,14 +530,17 @@ impl<P: Pagina + 'static> Page<P> {
                 }
             }
         }
-        self.hook("state", &[s("interactive")]);
+        self.engine.new_task();
+        self.hook("state", &[id.clone(), s("interactive")]);
         for n in deferred {
             self.run_element(n);
         }
         self.engine.new_task();
-        self.hook("state", &[s("loaded")]);
+        self.hook("state", &[id.clone(), s("loaded")]);
+        self.run_waiting(depth);
         self.engine.new_task();
-        self.hook("state", &[s("complete")]);
+        self.hook("state", &[id, s("complete")]);
+        self.run_waiting(depth);
     }
 
     fn is_module(&self, n: Node) -> bool {
@@ -537,45 +548,70 @@ impl<P: Pagina + 'static> Page<P> {
     }
 
     /// Runs a script element already accepted by the prelude.
-    pub fn run_element(&mut self, n: Node) {
+    fn run_element(&mut self, n: Node) {
         let module = self.is_module(n);
-        let page_url = self.page().url();
-        let (source, name) = match attr(self.page(), n, "src") {
-            Some(src) => {
-                let u = url::resolve(src, &page_url).unwrap_or_default();
-                match self.page_mut().load_text(&u) {
-                    Some(t) => (t, u),
-                    None => {
-                        self.page_mut().log(&format!("script not found: {u}"));
-                        self.hook("scriptEnd", &[V::Number(n as f64), V::Bool(false), V::Bool(true)]);
-                        return;
-                    }
-                }
-            }
-            None => {
-                let mut t = String::new();
-                let mut c = self.page().first_child(n);
-                while let Some(x) = c {
-                    if self.page().kind(x) == Some(NodeKind::Text) || self.page().kind(x) == Some(NodeKind::CData) {
-                        t.push_str(self.page().data(x));
-                    }
-                    c = self.page().next_sibling(x);
-                }
-                (t, page_url)
-            }
-        };
+        let id = V::Number(n as f64);
+        let V::JsObject(window) = self.hook("scriptWindow", core::slice::from_ref(&id)) else { return };
+        let V::String(url) = self.hook("scriptUrl", core::slice::from_ref(&id)) else { return };
         let external = attr(self.page(), n, "src").is_some();
-        self.hook("scriptStart", &[if module { V::Null } else { V::Number(n as f64) }]);
-        let r = if module { self.run_module(&source, &name) } else { self.run_script(&source, &name) };
-        let _ = r;
-        self.hook("scriptEnd", &[V::Number(n as f64), V::Bool(true), V::Bool(external)]);
-        self.run_inserted();
+        let source = if external {
+            let Some(r) = self.page_mut().load(&url) else {
+                self.page_mut().log(&format!("script not found: {url}"));
+                self.hook("scriptEnd", &[id, V::Bool(false), V::Bool(true)]);
+                return;
+            };
+            r.body
+        } else {
+            let mut t = String::new();
+            let mut c = self.page().first_child(n);
+            while let Some(x) = c {
+                if matches!(self.page().kind(x), Some(NodeKind::Text | NodeKind::CData)) {
+                    t.push_str(self.page().data(x));
+                }
+                c = self.page().next_sibling(x);
+            }
+            t
+        };
+        self.hook("scriptStart", &[id.clone(), V::Bool(module)]);
+        self.engine.new_task();
+        let r = if module { self.engine.eval_module_in(window, &source, &url) } else { self.engine.eval_script_in(window, &source, &url) };
+        // The error is already reported to the page.
+        let _ = self.finish(r, Some(n));
+        self.hook("scriptEnd", &[id, V::Bool(true), V::Bool(external)]);
+        self.run_scripts();
     }
 
     /// Scripts that other scripts put into the page.
-    fn run_inserted(&mut self) {
+    fn run_scripts(&mut self) {
         while let V::Number(n) = self.hook("nextScript", &[]) {
             self.run_element(n as Node);
+        }
+    }
+
+    /// After a task: the scripts it put into the page, then the frames that have something to load.
+    fn run_waiting(&mut self, depth: u32) {
+        self.run_scripts();
+        // The prelude limits how deep frames may be; this only keeps the recursion safe.
+        if depth > 8 {
+            return;
+        }
+        while let V::String(url) = self.hook("nextFrame", &[]) {
+            let (ok, r) = match self.hook("frameText", &[]) {
+                V::String(body) => (true, Resource { url: String::new(), content_type: String::new(), body }),
+                _ => match self.page_mut().load(&url) {
+                    Some(r) => (true, r),
+                    None => (false, Resource { url: String::new(), content_type: "text/html".into(), body: String::new() }),
+                },
+            };
+            let V::Number(doc) = self.hook("frameOpen", &[V::Bool(ok), V::String(r.content_type.clone()), V::String(r.url.clone())]) else { continue };
+            let doc = doc as Node;
+            let plain = !self.page().is_html_document(doc) || r.content_type.is_empty() || r.content_type == "text/html";
+            let body = if plain { r.body } else { format!("<pre>{}</pre>", r.body.replace('&', "&amp;").replace('<', "&lt;")) };
+            self.page_mut().open_document(doc, &body);
+            self.load_document(doc, depth + 1);
+            self.engine.new_task();
+            self.hook("frameLoaded", &[V::Number(doc as f64)]);
+            self.run_scripts();
         }
     }
 
@@ -585,14 +621,14 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn mouse(&mut self, kind: &str, target: Option<Node>, x: f64, y: f64, button: u8) {
         self.engine.new_task();
         self.hook("mouse", &[s(kind), some(target), V::Number(x), V::Number(y), V::Number(button as f64)]);
-        self.run_inserted();
+        self.run_waiting(0);
     }
 
     /// `kind` = "start", "move", "end" or "cancel"; `id` = the finger. False = the page does not want scrolling.
     pub fn touch(&mut self, kind: &str, target: Option<Node>, x: f64, y: f64, id: u32) -> bool {
         self.engine.new_task();
         let r = self.hook("touch", &[s(kind), some(target), V::Number(x), V::Number(y), V::Number(id as f64)]);
-        self.run_inserted();
+        self.run_waiting(0);
         r != V::Bool(false)
     }
 
@@ -600,7 +636,7 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn wheel(&mut self, target: Option<Node>, x: f64, y: f64, dx: f64, dy: f64) -> bool {
         self.engine.new_task();
         let r = self.hook("wheel", &[some(target), V::Number(x), V::Number(y), V::Number(dx), V::Number(dy)]);
-        self.run_inserted();
+        self.run_waiting(0);
         r != V::Bool(false)
     }
 
@@ -608,7 +644,7 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn key(&mut self, down: bool, key: &str, code: &str) {
         self.engine.new_task();
         self.hook("key", &[s(if down { "down" } else { "up" }), s(key), s(code)]);
-        self.run_inserted();
+        self.run_waiting(0);
     }
 
     /// For the test runner only: test pages may ask for input through `__intrare`.
@@ -620,7 +656,7 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn run_timer(&mut self) -> bool {
         self.engine.new_task();
         let ran = self.hook("runTimer", &[]) == V::Bool(true);
-        self.run_inserted();
+        self.run_waiting(0);
         ran
     }
 
@@ -635,12 +671,12 @@ impl<P: Pagina + 'static> Page<P> {
 
 /// The whole prelude as one script.
 fn prelude() -> String {
-    let mut t = String::from("(function (gazda) { 'use strict';\n");
+    let mut t = String::from("(function (newRealm, gazda, X, frame) { 'use strict';\n");
     for part in PRELUDE {
         t.push_str(part);
         t.push('\n');
     }
-    t.push_str("})(__gazda); delete globalThis.__gazda; delete globalThis.print;\n");
+    t.push_str("delete win.print; return win; })\n");
     t
 }
 

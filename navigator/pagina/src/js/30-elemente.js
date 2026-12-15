@@ -53,23 +53,23 @@ function findAttr(el, name) {
 /** Sets an attribute and does everything that follows from it. */
 function changeAttr(el, ns, prefix, local, value) {
   const old = hAttrNs(el.id, ns ?? '', local);
-  if (observing) queueRecord('attributes', el, { attribute: local, attributeNs: ns, old });
+  if (X.observing) queueRecord('attributes', el, { attribute: local, attributeNs: ns, old });
   hSetAttr(el.id, ns ?? '', prefix ?? '', local, value);
-  version++;
+  X.version++;
   attributeChanged(el, ns, local, old, value);
 }
 function dropAttr(el, ns, local) {
   const old = hAttrNs(el.id, ns ?? '', local);
   if (old === null) return;
-  if (observing) queueRecord('attributes', el, { attribute: local, attributeNs: ns, old });
+  if (X.observing) queueRecord('attributes', el, { attribute: local, attributeNs: ns, old });
   const a = el.attrNodes?.get(attrKey(ns, local));
   if (a) { const s = S(a); s.value = old; s.doc = wrap(hOwner(el.id)); s.el = null; el.attrNodes.delete(attrKey(ns, local)); }
   hRemoveAttr(el.id, ns ?? '', local);
-  version++;
+  X.version++;
   attributeChanged(el, ns, local, old, null);
 }
 function attributeChanged(el, ns, local, old, value) {
-  if (customElementsUsed && el.custom) reactAttribute(el, ns, local, old, value);
+  if (X.customElementsUsed && el.custom) reactAttribute(el, ns, local, old, value);
   if (ns !== null) return;
   if (local === 'slot' || local === 'name') slotsChanged(el, local);
   if (local.length > 2 && local.startsWith('on')) handlerAttribute(el, local.slice(2), value);
@@ -80,7 +80,8 @@ const isHandlerName = new Set([...GLOBAL_HANDLERS, ...WINDOW_HANDLERS]);
 function handlerAttribute(el, name, value) {
   if (!isHandlerName.has(name)) return;
   if ((el.local === 'body' || el.local === 'frameset') && el.ns === HTML && REFLECTED_ON_WINDOW.has(name)) {
-    if (docState(el).view) setHandler(S(globalThis), globalThis, name, value);
+    const v = docState(el).view;
+    if (v) setHandler(S(v), v, name, value);
     return;
   }
   if (!WINDOW_HANDLERS.includes(name)) setHandler(el, el.self, name, value);
@@ -367,7 +368,7 @@ idl(Element, { unscopables: [...CHILD_NODE, ...PARENT_NODE, 'slot'] });
 const xmlText = (id, outer) => { const t = hXml(id, outer); if (t === null) fail('InvalidStateError', 'The tree is too deep'); return t; };
 function parseFragment(context, text) {
   const f = isHtmlDoc(context) ? hParseFragment(context.id, text) : parseXmlFragment(context, text);
-  version++;
+  X.version++;
   markParsed(f, true);
   return S(wrap(f));
 }
@@ -412,7 +413,6 @@ const byClassName = (s, names) => cached(s, `c${names}`, () => collection(() => 
 
 // ---- shadow roots and slots
 
-let shadowsUsed = false;
 const SHADOW_HOSTS = new Set(['article', 'aside', 'blockquote', 'body', 'div', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'main', 'nav', 'p', 'section', 'span']);
 class ShadowRoot extends DocumentFragment {
   constructor() { illegal(); }
@@ -436,7 +436,7 @@ function attachShadow(s, init) {
   if (s.shadow) fail('NotSupportedError', 'The element already has a shadow root');
   const id = hShadow(s.id);
   if (id === null) fail('NotSupportedError', 'Shadow roots are not available');
-  shadowsUsed = true;
+  X.shadowsUsed = true;
   const r = oCreate(ShadowRoot.prototype);
   adoptWrapper(id, r, { k: FRAGMENT, host: s.self, ...init });
   s.shadow = r;
@@ -444,7 +444,7 @@ function attachShadow(s, init) {
 }
 /** The slot a node is shown in, or null (named assignment). */
 function assignedSlot(s) {
-  if (!shadowsUsed || s.id === undefined || (s.k !== ELEMENT && s.k !== TEXT)) return null;
+  if (!X.shadowsUsed || s.id === undefined || (s.k !== ELEMENT && s.k !== TEXT)) return null;
   const p = hParent(s.id);
   if (p === null || hKind(p) !== ELEMENT) return null;
   const root = S(wrap(p)).shadow;
@@ -462,9 +462,9 @@ function slotNodes(slot) {
   return hChildren(host.id).filter((c) => { const k = hKind(c); return k === ELEMENT || k === TEXT; }).map(wrap).filter((n) => assignedSlot(S(n)) === slot.self);
 }
 function signalSlot(slot) {
-  if (signalSlots.includes(slot)) return;
-  signalSlots.push(slot);
-  if (!notifyQueued) { notifyQueued = true; microtask(notifyObservers); }
+  if (X.signalSlots.includes(slot)) return;
+  X.signalSlots.push(slot);
+  if (!X.notifyQueued) { X.notifyQueued = true; microtask(notifyObservers); }
 }
 /** Looks for slots whose nodes are not the same as before. */
 function checkSlots(root) {
@@ -475,13 +475,13 @@ function checkSlots(root) {
 }
 function childrenChanged(parent) {
   if (parent.k === ELEMENT) elementChildrenChanged(parent);
-  if (!shadowsUsed) return;
+  if (!X.shadowsUsed) return;
   if (parent.shadow) checkSlots(S(parent.shadow));
   const r = rootState(parent);
   if (r.host) checkSlots(r);
 }
 function slotsChanged(el, attr) {
-  if (!shadowsUsed) return;
+  if (!X.shadowsUsed) return;
   if (attr === 'slot') { const p = hParent(el.id), root = p !== null && S(wrap(p)).shadow; if (root) checkSlots(S(root)); } else if (el.local === 'slot') { const r = rootState(el); if (r.host) checkSlots(r); }
 }
 
@@ -622,7 +622,7 @@ class HTMLElement extends Element {
 mixin([HTMLElement], commonElement);
 handlerAccessors(HTMLElement.prototype, GLOBAL_HANDLERS, (o, name) => {
   const s = S(o);
-  return (s.local === 'body' || s.local === 'frameset') && s.ns === HTML && REFLECTED_ON_WINDOW.has(name) && docState(s).view ? globalThis : null;
+  return (s.local === 'body' || s.local === 'frameset') && s.ns === HTML && REFLECTED_ON_WINDOW.has(name) ? docState(s).view : null;
 });
 
 /**
@@ -736,7 +736,7 @@ for (const line of HTML_CLASSES.split('\n')) {
   idl(X, { name });
   for (const tag of tags.split(' ')) if (tag) htmlClasses[tag] = X;
 }
-const { HTMLUnknownElement, HTMLTemplateElement, HTMLSlotElement } = globalThis;
+const { HTMLUnknownElement, HTMLTemplateElement, HTMLSlotElement } = win;
 for (const tag of ['abbr', 'acronym', 'address', 'article', 'aside', 'b', 'basefont', 'bdi', 'bdo', 'big', 'center', 'cite', 'code', 'dd', 'dfn', 'dt', 'em', 'figcaption', 'figure', 'footer', 'header',
   'hgroup', 'i', 'kbd', 'main', 'mark', 'nav', 'nobr', 'noembed', 'noframes', 'noscript', 'plaintext', 'rb', 'rp', 'rt', 'rtc', 'ruby', 's', 'samp', 'search', 'section', 'small', 'strike', 'strong',
   'sub', 'summary', 'sup', 'tt', 'u', 'var', 'wbr']) htmlClasses[tag] = HTMLElement;
@@ -771,7 +771,7 @@ function elementClass(ns, local) {
 // ---- members of single elements
 
 const member = (X, source) => { mixin([X], source); idl(X, { name: X.name }); };
-const G = globalThis;
+const G = win;
 member(HTMLTemplateElement, {
   get content() {
     const s = E(this), c = wrap(hContent(s.id));
@@ -803,7 +803,8 @@ for (const X of [G.HTMLAnchorElement, G.HTMLAreaElement, G.HTMLLinkElement]) {
 }
 member(G.HTMLLinkElement, { get sheet() { E(this); return null; }, get sizes() { return tokenList(E(this), 'sizes'); } });
 member(G.HTMLStyleElement, { get sheet() { E(this); return null; } });
-member(G.HTMLIFrameElement, { get sandbox() { return tokenList(E(this), 'sandbox', ['allow-scripts', 'allow-same-origin', 'allow-forms', 'allow-popups', 'allow-modals', 'allow-downloads', 'allow-top-navigation']); }, get contentDocument() { E(this); return null; }, get contentWindow() { E(this); return null; } });
+member(G.HTMLIFrameElement, { get sandbox() { return tokenList(E(this), 'sandbox', ['allow-scripts', 'allow-same-origin', 'allow-forms', 'allow-popups', 'allow-modals', 'allow-downloads', 'allow-top-navigation']); }, get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); }, getSVGDocument() { return contentDocument(E(this)); } });
+member(G.HTMLFrameElement, { get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); } });
 member(G.HTMLImageElement, {
   get width() { const s = E(this), r = hRects(s.id); return r.length ? Math.round(r[2]) : parseInt(hAttr(s.id, 'width'), 10) || 0; }, set width(v) { changeAttr(E(this), null, null, 'width', `${v >>> 0}`); },
   get height() { const s = E(this), r = hRects(s.id); return r.length ? Math.round(r[3]) : parseInt(hAttr(s.id, 'height'), 10) || 0; }, set height(v) { changeAttr(E(this), null, null, 'height', `${v >>> 0}`); },
@@ -1021,8 +1022,8 @@ member(G.HTMLCanvasElement, {
   get width() { const n = parseInt(hAttr(E(this).id, 'width'), 10); return n >= 0 ? n : 300; }, set width(v) { changeAttr(E(this), null, null, 'width', `${v >>> 0}`); },
   get height() { const n = parseInt(hAttr(E(this).id, 'height'), 10); return n >= 0 ? n : 150; }, set height(v) { changeAttr(E(this), null, null, 'height', `${v >>> 0}`); },
 });
-handlerAccessors(G.HTMLBodyElement.prototype, WINDOW_HANDLERS, (o) => (docState(E(o)).view ? globalThis : null));
-handlerAccessors(G.HTMLFrameSetElement.prototype, WINDOW_HANDLERS, (o) => (docState(E(o)).view ? globalThis : null));
+handlerAccessors(G.HTMLBodyElement.prototype, WINDOW_HANDLERS, (o) => docState(E(o)).view);
+handlerAccessors(G.HTMLFrameSetElement.prototype, WINDOW_HANDLERS, (o) => docState(E(o)).view);
 
 function cloneFormState(from, to) {
   if (from.ns !== HTML) return;
@@ -1032,6 +1033,7 @@ function cloneFormState(from, to) {
 function formAttribute(el, local, old, value) {
   if (el.ns !== HTML) return;
   if (local === 'selected' && el.local === 'option' && el.selected === undefined && value !== null) { const p = selectOf(el); if (p && hAttr(p.id, 'multiple') === null) for (const id of optionsOf(p)) if (id !== el.id) S(wrap(id)).selected = false; }
+  if ((local === 'src' || local === 'srcdoc') && (el.local === 'iframe' || el.local === 'frame') && el.frame && !el.inserting && !(local === 'src' && hAttr(el.id, 'srcdoc') !== null)) navigateFrame(el, false);
   if (local === 'src' && el.local === 'script' && value !== null && old === null && connected(el)) runInsertedScript(el);
 }
 function elementChildrenChanged(el) {
@@ -1044,7 +1046,7 @@ function resetForm(s) {
 function submitForm(s, submitter, events) {
   if (events) {
     if (!connected(s)) return;
-    if (!dispatch(s, s.self, makeEvent(globalThis.SubmitEvent, 'submit', { bubbles: true, cancelable: true, submitter }))) return;
+    if (!dispatch(s, s.self, makeEvent(win.SubmitEvent, 'submit', { bubbles: true, cancelable: true, submitter }))) return;
   }
   // Leaving the page comes with the network lot (B4).
 }
@@ -1104,7 +1106,7 @@ function clickElement(s, from) {
   if (isDisabled(s) || s.clicking) return;
   s.clicking = true;
   try {
-    const e = makeEvent(PointerEvent, 'click', { bubbles: true, cancelable: true, composed: true, view: docState(s).view ? globalThis : null });
+    const e = makeEvent(PointerEvent, 'click', { bubbles: true, cancelable: true, composed: true, view: docState(s).view });
     S(e).trusted = false;
     S(e).labelTarget = s.self;
     dispatch(s, s.self, e);
@@ -1117,6 +1119,7 @@ function focusElement(s, doc = docState(s)) {
   const old = doc.active ?? null;
   if (old === s) return;
   doc.active = s;
+  X.focused = doc;
   const fire = (x, type, bubbles, other) => dispatch(x, x.self, makeEvent(FocusEvent, type, { bubbles, composed: true, relatedTarget: other ? other.self : null }));
   if (old) commitChange(old);
   if (old && connected(old)) { fire(old, 'blur', false, s); fire(old, 'focusout', true, s); }
@@ -1125,8 +1128,7 @@ function focusElement(s, doc = docState(s)) {
 
 // ---- custom elements
 
-let customElementsUsed = false;
-const customNames = new Map(), customClasses = new Map(), customWaiting = new Map(), construction = [];
+const customNames = new Map(), customClasses = new Map(), customWaiting = new Map(), construction = X.construction;
 const RESERVED = new Set(['annotation-xml', 'color-profile', 'font-face', 'font-face-src', 'font-face-uri', 'font-face-format', 'font-face-name', 'missing-glyph']);
 const validCustomName = (n) => /^[a-z][^\t\n\f\r \0/>A-Z]*-[^\t\n\f\r \0/>A-Z]*$/.test(n) && !RESERVED.has(n);
 class CustomElementRegistry {
@@ -1159,7 +1161,7 @@ class CustomElementRegistry {
     const def = { name: n, local, C: constructor, callbacks, observed };
     customNames.set(n, def);
     customClasses.set(constructor, def);
-    customElementsUsed = true;
+    X.customElementsUsed = true;
     if (document) for (const id of hElements(S(document).id)) upgradeIfDefined(id, def);
     const w = customWaiting.get(n);
     if (w) { customWaiting.delete(n); w.resolve(constructor); }
@@ -1177,14 +1179,16 @@ class CustomElementRegistry {
   upgrade(root) { need(arguments, 1); for (const id of inclusiveDescendants(nodeArg(root).id)) upgradeIfDefined(id); }
 }
 idl(CustomElementRegistry);
-const definitionFor = (ns, local, is) => {
-  if (ns !== HTML || !customElementsUsed) return null;
-  const d = customNames.get(is ?? local) ?? customNames.get(local);
+const definitionFor = (doc, ns, local, is) => {
+  if (ns !== HTML || !X.customElementsUsed) return null;
+  const v = S(wrap(doc)).view, names = v && S(v).customNames;
+  if (!names) return null;
+  const d = names.get(is ?? local) ?? names.get(local);
   return d && d.local === local ? d : null;
 };
 /** Element made by `createElement`, the parser's fragments or a clone. */
 function createElementIn(doc, ns, prefix, local, is, sync) {
-  const def = definitionFor(ns, local, is);
+  const def = definitionFor(doc, ns, local, is);
   if (def && sync && def.name === local) {
     try {
       const el = new def.C();
@@ -1227,7 +1231,7 @@ function upgradeIfDefined(id, only) {
   const [ns, , local] = hName(id);
   if (ns !== HTML) return;
   const w = wrappers[id], is = hAttr(id, 'is') ?? (w ? S(w).is ?? null : null);
-  const def = definitionFor(ns, local, is);
+  const def = definitionFor(hOwner(id), ns, local, is);
   if (!def || (only && def !== only)) return;
   const s = S(wrap(id));
   if (!s.custom && !s.failed) upgrade(s, def);

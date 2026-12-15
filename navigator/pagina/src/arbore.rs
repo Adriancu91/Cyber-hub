@@ -41,7 +41,7 @@ struct Item {
 pub struct World {
     pub url: String,
     pub now_ms: Option<fn() -> f64>,
-    pub load: Option<fn(&str) -> Option<String>>,
+    pub load: Option<fn(&str) -> Option<Resource>>,
     pub lines: Vec<String>,
 }
 
@@ -49,10 +49,11 @@ pub struct Arbore {
     items: Vec<Item>,
     empty: Rc<str>,
     html_ns: Rc<str>,
-    parser: Option<html::Parser>,
+    /// Documents being read.
+    parsers: Vec<(Node, html::Parser)>,
     /// An XML page is read at once; its scripts wait here, in document order.
-    xml: Option<String>,
-    scripts: Vec<Node>,
+    xml: Vec<(Node, String)>,
+    scripts: Vec<(Node, Node)>,
     pub world: World,
 }
 
@@ -65,19 +66,19 @@ impl Default for Arbore {
 impl Arbore {
     /// A page with an empty document (node 0).
     pub fn new(html: bool) -> Self {
-        let mut a = Arbore { items: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parser: None, xml: None, scripts: Vec::new(), world: World::default() };
+        let mut a = Arbore { items: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), world: World::default() };
         a.new_document(html);
         a
     }
 
     /// Starts reading `text` as the HTML source of the page; `parser_resume` does the work.
     pub fn open(&mut self, text: &str) {
-        self.parser = Some(html::Parser::new(text, 0, None));
+        self.parsers.push((0, html::Parser::new(text, 0, None)));
     }
 
     /// Starts reading `text` as an XML page (XHTML, SVG).
     pub fn open_xml(&mut self, text: &str) {
-        self.xml = Some(text.to_string());
+        self.xml.push((0, text.to_string()));
     }
 
     pub fn set_quirks(&mut self, doc: Node, quirks: bool) {
@@ -340,27 +341,38 @@ impl Pagina for Arbore {
         }
     }
 
-    fn parser_resume(&mut self) -> ParserStop {
-        if let Some(t) = self.xml.take() {
-            if let Err(e) = xml::parse_into(self, 0, &t) {
+    fn open_document(&mut self, doc: Node, text: &str) {
+        if self.is_html_document(doc) {
+            self.parsers.push((doc, html::Parser::new(text, doc, None)));
+        } else {
+            self.xml.push((doc, text.to_string()));
+        }
+    }
+
+    fn parser_resume(&mut self, doc: Node) -> ParserStop {
+        if let Some(i) = self.xml.iter().position(|x| x.0 == doc) {
+            let (_, t) = self.xml.remove(i);
+            if let Err(e) = xml::parse_into(self, doc, &t) {
                 self.log(&e);
             }
-            let mut n = Some(0);
+            let first = self.scripts.len();
+            let mut n = Some(doc);
             while let Some(x) = n {
                 if self.local_name(x) == "script" && self.kind(x) == Some(NodeKind::Element) {
-                    self.scripts.push(x);
+                    self.scripts.push((doc, x));
                 }
-                n = next_in_tree(self, x, 0);
+                n = next_in_tree(self, x, doc);
             }
-            self.scripts.reverse();
+            self.scripts[first..].reverse();
         }
-        if let Some(s) = self.scripts.pop() {
-            return ParserStop::Script(s);
+        if let Some(i) = self.scripts.iter().rposition(|x| x.0 == doc) {
+            return ParserStop::Script(self.scripts.remove(i).1);
         }
-        let Some(mut p) = self.parser.take() else { return ParserStop::End };
+        let Some(i) = self.parsers.iter().position(|x| x.0 == doc) else { return ParserStop::End };
+        let (_, mut p) = self.parsers.remove(i);
         let stop = p.run(self);
         if stop != ParserStop::End {
-            self.parser = Some(p);
+            self.parsers.push((doc, p));
         }
         stop
     }
@@ -389,7 +401,7 @@ impl Pagina for Arbore {
     fn log(&mut self, text: &str) {
         self.world.lines.push(text.to_string());
     }
-    fn load_text(&mut self, url: &str) -> Option<String> {
+    fn load(&mut self, url: &str) -> Option<Resource> {
         self.world.load.and_then(|f| f(url))
     }
 }

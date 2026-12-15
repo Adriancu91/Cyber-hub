@@ -2,9 +2,8 @@
 
 // ---- wrappers: one JavaScript object per node
 
-const wrappers = [];
-/** Number of changes made to any tree; live lists are computed again when it moves. */
-let version = 0;
+const wrappers = X.wrappers;
+// X.version = number of changes made to any tree; live lists are computed again when it moves.
 
 function adoptWrapper(id, o, state) {
   while (wrappers.length <= id) wrappers.push(undefined);
@@ -18,6 +17,10 @@ function wrap(id) {
   if (id === null) return null;
   const w = wrappers[id];
   if (w !== undefined) return w;
+  // With frames, a node is made in the realm of its document.
+  return X.framed ? (X.makers.get(hOwner(id)) ?? X.mainMaker)(id) : makeWrapper(id);
+}
+function makeWrapper(id) {
   const k = hKind(id);
   const s = { k };
   let proto;
@@ -33,6 +36,13 @@ function wrap(id) {
     default: return null;
   }
   return adoptWrapper(id, oCreate(proto), s);
+}
+X.mainMaker ??= makeWrapper;
+/** A new document that belongs to this realm. */
+function newDoc(html) {
+  const id = hNewDoc(html);
+  if (X.framed) X.makers.set(id, makeWrapper);
+  return id;
 }
 const wrapAll = (ids) => { for (let i = 0; i < ids.length; i++) ids[i] = wrap(ids[i]); return ids; };
 
@@ -104,17 +114,16 @@ function extract(ns, q, isElement) {
 
 // ---- live ranges and node iterators that follow changes
 
-const liveRanges = [], liveIterators = [];
-let rangePurge = 64;
+const { liveRanges, liveIterators } = X;
 function eachLive(list, f) {
   for (let i = 0; i < list.length; i++) { const r = list[i].deref(); if (r) f(r); }
 }
 function trackLive(list, s) {
-  if (list.length > rangePurge) {
+  if (list.length > X.rangePurge) {
     let j = 0;
     for (const r of list) if (r.deref()) list[j++] = r;
     list.length = j;
-    rangePurge = Math.max(64, j * 2);
+    X.rangePurge = Math.max(64, j * 2);
   }
   list.push(new WeakRef(s));
 }
@@ -162,7 +171,7 @@ function checkInsert(parent, node, child, replacing) {
 function adoptInto(node, doc) {
   if (hParent(node.id) !== null) removeNode(node);
   if (hOwner(node.id) !== doc) {
-    const list = customElementsUsed ? inclusiveDescendants(node.id) : null;
+    const list = X.customElementsUsed ? inclusiveDescendants(node.id) : null;
     const old = hOwner(node.id);
     hAdopt(node.id, doc);
     adoptShadows(node.id, doc);
@@ -170,7 +179,7 @@ function adoptInto(node, doc) {
   }
 }
 function adoptShadows(id, doc) {
-  if (!shadowsUsed) return;
+  if (!X.shadowsUsed) return;
   for (const x of inclusiveDescendants(id)) {
     const w = wrappers[x];
     const root = w && S(w).shadow;
@@ -186,7 +195,7 @@ function insertNode(node, parent, before, quiet) {
   if (ids.length === 0) return;
   if (isFragment) {
     for (const id of ids) removeNode(S(wrap(id)), true);
-    if (observing) queueTree(node, [], wrapAll(ids.slice()), null, null);
+    if (X.observing) queueTree(node, [], wrapAll(ids.slice()), null, null);
   }
   if (before !== null && liveRanges.length) {
     const i = hIndex(before), n = ids.length;
@@ -201,23 +210,27 @@ function insertNode(node, parent, before, quiet) {
     if (hOwner(id) !== doc) adoptInto(S(wrap(id)), doc);
     hInsert(parent.id, id, before);
   }
-  version++;
-  if (!quiet && observing) queueTree(parent, wrapAll(ids.slice()), [], wrap(previous), wrap(before));
+  X.version++;
+  if (!quiet && X.observing) queueTree(parent, wrapAll(ids.slice()), [], wrap(previous), wrap(before));
   inserted(ids, parent);
 }
 
 /** What happens after nodes got a new parent: custom elements, scripts. */
 function inserted(ids, parent) {
   childrenChanged(parent);
-  if (!customElementsUsed && !ids.some((id) => hKind(id) === ELEMENT)) return;
+  if (!X.customElementsUsed && !ids.some((id) => hKind(id) === ELEMENT)) return;
   if (!connected(parent)) return;
-  const scripts = [];
+  const scripts = [], frames = [];
   for (const id of ids) {
     if (hKind(id) !== ELEMENT) continue;
-    if (customElementsUsed) reactConnected(id);
-    if (hName(id)[2] === 'script') scripts.push(id);
-    else for (const x of hByTag(id, 'script')) scripts.push(x);
+    if (X.customElementsUsed) reactConnected(id);
+    const name = hName(id)[2];
+    if (name === 'script') { scripts.push(id); continue; }
+    if (name === 'iframe' || name === 'frame') frames.push(id);
+    for (const x of hByTag(id, 'script')) scripts.push(x);
+    for (const tag of ['iframe', 'frame']) for (const x of hByTag(id, tag)) frames.push(x);
   }
+  for (const id of frames) createFrame(S(wrap(id)));
   for (const id of scripts) runInsertedScript(S(wrap(id)));
 }
 
@@ -234,16 +247,17 @@ function removeNode(node, quiet) {
   }
   if (liveIterators.length) eachLive(liveIterators, (it) => iteratorRemoving(it, id));
   const previous = hPrev(id), next = hNext(id);
-  const wasConnected = customElementsUsed && connected(node);
+  const wasConnected = X.customElementsUsed && connected(node);
   hRemove(id);
-  version++;
-  if (observing) {
+  X.version++;
+  if (X.observing) {
     // Transient observers: what is removed is still watched until the next delivery.
     for (let p = S(wrap(parent)); p; p = hParent(p.id) === null ? null : S(wrap(hParent(p.id)))) {
       if (p.observers) for (const r of p.observers) if (r.options.subtree) addRegistered(node, { observer: r.observer, options: r.options, source: r });
     }
     if (!quiet) queueTree(S(wrap(parent)), [], [node.self], wrap(previous), wrap(next));
   }
+  if (X.framed) framesRemoved(id);
   if (wasConnected) reactDisconnected(id);
   childrenChanged(S(wrap(parent)));
 }
@@ -268,7 +282,7 @@ function replaceChild(parent, node, child) {
   if (removed.length) removeNode(child, true);
   const added = node.k === FRAGMENT ? wrapAll(hChildren(node.id)) : [node.self];
   insertNode(node, parent, next, true);
-  if (observing) queueTree(parent, added, removed, wrap(previous === node.id ? hPrev(node.id) : previous), wrap(next));
+  if (X.observing) queueTree(parent, added, removed, wrap(previous === node.id ? hPrev(node.id) : previous), wrap(next));
   return child.self;
 }
 
@@ -277,7 +291,7 @@ function replaceAll(node, parent) {
   const added = node === null ? [] : node.k === FRAGMENT ? wrapAll(hChildren(node.id)) : [node.self];
   for (const id of removed) removeNode(S(wrap(id)), true);
   if (node) insertNode(node, parent, null, true);
-  if (observing && (added.length || removed.length)) queueTree(parent, added, wrapAll(removed), null, null);
+  if (X.observing && (added.length || removed.length)) queueTree(parent, added, wrapAll(removed), null, null);
 }
 const newText = (doc, data) => S(wrap(hCreate(doc, TEXT, data)));
 function setTextContent(s, v) {
@@ -297,9 +311,7 @@ function nodesArg(args, doc) {
 
 // ---- MutationObserver
 
-let observing = 0;
-let notifyQueued = false;
-const pending = new Set();
+const { pending } = X;
 
 class MutationRecord {
   constructor() { illegal(); }
@@ -341,12 +353,12 @@ class MutationObserver {
       return;
     }
     addRegistered(t, { observer: m, options: o, source: null });
-    observing++;
+    X.observing++;
   }
   disconnect() {
     const m = S(this);
     for (const n of m.nodes) {
-      n.observers = n.observers.filter((r) => { if (r.observer === m && !r.source) observing--; return r.observer !== m; });
+      n.observers = n.observers.filter((r) => { if (r.observer === m && !r.source) X.observing--; return r.observer !== m; });
     }
     m.nodes = [];
     m.records = [];
@@ -354,7 +366,7 @@ class MutationObserver {
   takeRecords() { const m = S(this), r = m.records; m.records = []; return r; }
 }
 idl(MutationObserver);
-oDefine(globalThis, 'WebKitMutationObserver', { value: MutationObserver, writable: true, configurable: true });
+oDefine(win, 'WebKitMutationObserver', { value: MutationObserver, writable: true, configurable: true });
 
 function addRegistered(node, r) {
   (node.observers ??= []).push(r);
@@ -389,14 +401,14 @@ function queueRecord(type, target, info) {
     }));
     pending.add(observer);
   }
-  if (!notifyQueued) { notifyQueued = true; microtask(notifyObservers); }
+  if (!X.notifyQueued) { X.notifyQueued = true; microtask(notifyObservers); }
 }
 function notifyObservers() {
-  notifyQueued = false;
+  X.notifyQueued = false;
   const list = [...pending];
   pending.clear();
-  const slots = signalSlots;
-  signalSlots = [];
+  const slots = X.signalSlots;
+  X.signalSlots = [];
   for (const m of list.sort((a, b) => (a.order ?? 0) - (b.order ?? 0))) {
     const records = m.records;
     m.records = [];
@@ -406,7 +418,6 @@ function notifyObservers() {
   }
   for (const s of slots) dispatch(s, s.self, makeEvent(Event, 'slotchange', { bubbles: true }));
 }
-let signalSlots = [];
 const resolved = Promise.resolve(), then = Promise.prototype.then;
 const microtask = (f) => { rApply(then, resolved, [f]); };
 
@@ -428,7 +439,7 @@ idl(RadioNodeList);
 
 /** The nodes of a list; a live one keeps them until the tree changes. */
 function listItems(s) {
-  if (s.compute && s.version !== version) { s.version = version; s.items = wrapAll(s.compute()); }
+  if (s.compute && s.version !== X.version) { s.version = X.version; s.items = wrapAll(s.compute()); }
   return s.items;
 }
 const nodeListHandler = listHandler({ items: listItems });
@@ -623,9 +634,8 @@ idl(Node, {
   },
 });
 
-let serial = 0;
 /** Any consistent order between unrelated trees. */
-const nodeSerial = (s) => (s === null ? -1 : s.id !== undefined ? hRootOf(s.id) : (s.serial ??= 1e9 + serial++));
+const nodeSerial = (s) => (s === null ? -1 : s.id !== undefined ? hRootOf(s.id) : (s.serial ??= 1e9 + X.serial++));
 
 function namespaceElement(s) {
   switch (s.k) {
@@ -659,7 +669,7 @@ function cloneNode(s, doc, deep) {
   if (s.k === ATTRIBUTE) return S(newAttr(doc === null ? attrDoc(s) : wrap(doc), s.ns, s.prefix, s.local, attrValue(s)));
   let copy;
   if (s.k === DOCUMENT) {
-    const html = hIsHtml(s.id), id = hNewDoc(html);
+    const html = hIsHtml(s.id), id = newDoc(html);
     copy = { k: DOCUMENT };
     initDocument(copy, id);
     Object.assign(copy, { contentType: s.contentType, url: s.url, charset: s.charset, mode: s.mode, originOf: s.originOf ?? s });
@@ -676,7 +686,7 @@ function cloneNode(s, doc, deep) {
       const from = hContent(s.id), to = hContent(copy.id);
       if (from !== null && to !== null) for (const c of hChildren(from)) hInsert(to, cloneNode(S(wrap(c)), hOwner(to), true).id, null);
     }
-    version++;
+    X.version++;
   }
   if (s.shadow && S(s.shadow).clonable) {
     const r = S(s.shadow);
@@ -736,7 +746,7 @@ function replaceData(s, offset, count, data) {
   const old = hData(s.id), length = old.length;
   if (offset > length) fail('IndexSizeError', 'The offset is past the end');
   if (offset + count > length) count = length - offset;
-  if (observing) queueRecord('characterData', s, { old });
+  if (X.observing) queueRecord('characterData', s, { old });
   hSetData(s.id, old.slice(0, offset) + data + old.slice(offset + count));
   if (liveRanges.length) {
     const id = s.id, n = data.length;
@@ -922,9 +932,9 @@ function moveBefore(parent, node, child) {
   }
   const newPrevious = before !== null ? hPrev(before) : hLast(parent.id);
   hInsert(parent.id, node.id, before);
-  version++;
-  if (customElementsUsed) reactMoved(node.id);
-  if (observing) {
+  X.version++;
+  if (X.customElementsUsed) reactMoved(node.id);
+  if (X.observing) {
     queueTree(S(wrap(oldParent)), [], [node.self], wrap(previous), wrap(next));
     queueTree(parent, [node.self], [], wrap(newPrevious), wrap(before));
   }

@@ -253,6 +253,51 @@ impl<H: Host> Engine<H> {
         Ok(out)
     }
 
+    /// Keeps `source` (a script whose value is a function) to run at the start of realms: now in the first one, by
+    /// `run_prelude`, and in every realm made later by the function given to it as its first argument.
+    pub fn set_prelude(&mut self, source: &str) -> Result<(), JsError> {
+        let prog = self.parse(source, false)?;
+        let code = compiler::Compiler::new().compile_script(&prog, true).map_err(|e| JsError::Unsupported(e.0))?;
+        self.vm.prelude = Some(code);
+        Ok(())
+    }
+
+    /// Runs the prelude here: its function is called with `make_realm` and `args`. `make_realm(...more)` makes a new
+    /// realm, runs the prelude there as `f(make_realm, ...more)` and returns what that returns.
+    pub fn run_prelude(&mut self, args: &[HostValue]) -> Result<HostValue, JsError> {
+        let maker = value::Value::Obj(self.vm.make_native("", 0, vm::make_realm, false));
+        let mut a = alloc::vec![maker];
+        for v in args {
+            a.push(self.vm.from_host_value(v.clone()));
+        }
+        match self.vm.call_prelude(&a) {
+            Ok(v) => Ok(self.vm.to_host_value(&v)),
+            Err(e) => Err(self.vm.to_js_error(e)),
+        }
+    }
+
+    /// Like `eval_script`, in the realm whose global object is `global` (an engine id).
+    pub fn eval_script_in(&mut self, global: u32, source: &str, name: &str) -> Result<(), JsError> {
+        let saved = self.vm.cur_realm;
+        if let Some(r) = self.vm.realm_of_global(value::ObjId(global)) {
+            self.vm.switch_realm(r);
+        }
+        let r = self.eval_script(source, name);
+        self.vm.switch_realm(saved);
+        r
+    }
+
+    /// Like `eval_module`, in the realm whose global object is `global`.
+    pub fn eval_module_in(&mut self, global: u32, source: &str, name: &str) -> Result<(), JsError> {
+        let saved = self.vm.cur_realm;
+        if let Some(r) = self.vm.realm_of_global(value::ObjId(global)) {
+            self.vm.switch_realm(r);
+        }
+        let r = self.eval_module(source, name);
+        self.vm.switch_realm(saved);
+        r
+    }
+
     /// Runs `source` as a Script in the global scope.
     pub fn eval_script(&mut self, source: &str, _name: &str) -> Result<(), JsError> {
         let prog = self.parse(source, false)?;

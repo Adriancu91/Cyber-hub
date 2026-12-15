@@ -1,4 +1,20 @@
 // The base of the prelude: the page's functions, platform objects (Web IDL), DOMException.
+//
+// The prelude runs once in every realm (the page and each of its frames). `X` is what all of them share: the node
+// wrappers, the private brand, the queues. `frame` says which frame this realm is for (null = the page itself).
+
+const win = globalThis;
+// The page may change its globals later; the prelude keeps the original ones.
+const {
+  Object, Array, Map, Set, Math, JSON, Promise, Reflect, Proxy, Symbol, String, Number, Date, WeakRef, TypeError, SyntaxError, RangeError, Error, Function, Uint8Array, RegExp,
+  ArrayBuffer, parseInt, parseFloat,
+} = win;
+const runText = win.eval;
+X ??= {
+  wrappers: [], version: 0, liveRanges: [], liveIterators: [], rangePurge: 64, observing: 0, notifyQueued: false, pending: new Set(), signalSlots: [], serial: 0, shadowsUsed: false,
+  customElementsUsed: false, timers: new Map(), timerId: 0, nesting: 0, reporting: false, scripts: [], cookies: new Map(), local: new Map(), session: new Map(), construction: [],
+  makers: new Map(), mainMaker: null, framed: false, frames: [], running: win, focused: null, loading: null, Brand: null,
+};
 
 const {
   kind: hKind, parent: hParent, first: hFirst, last: hLast, next: hNext, prev: hPrev, owner: hOwner, name: hName, data: hData, setData: hSetData,
@@ -20,12 +36,12 @@ const { apply: rApply, ownKeys: rOwnKeys, get: rGet, set: rSet, has: rHas, const
 // ---- platform objects: the state lives in a private field, so scripts cannot see or fake it
 
 class Returned { constructor(o) { return o; } }
-class Brand extends Returned {
+const Brand = (X.Brand ??= class Brand extends Returned {
   #state;
   constructor(o, state) { super(o); this.#state = state; }
   static get(o) { return o.#state; }
   static has(o) { return typeof o === 'object' && o !== null && #state in o; }
-}
+});
 const S = Brand.get, branded = Brand.has;
 const brand = (o, state) => { new Brand(o, state); return o; };
 const illegal = () => { throw new TypeError('Illegal constructor'); };
@@ -71,7 +87,7 @@ function idl(C, { constants, expose = true, name = C.name, unscopables } = {}) {
     for (const k of unscopables) u[k] = true;
     oDefine(C.prototype, Symbol.unscopables, { value: u, configurable: true });
   }
-  if (expose) oDefine(globalThis, name, { value: C, writable: true, configurable: true });
+  if (expose) oDefine(win, name, { value: C, writable: true, configurable: true });
   return C;
 }
 
@@ -177,18 +193,18 @@ function makeList(proto, handler, state) {
 
 // ---- errors that nobody caught
 
-let reporting = false;
-function reportException(e) {
-  const w = globalThis;
+/** `w` = the window whose script failed. */
+function reportException(e, w = win) {
+  if (w !== win) { S(w).api.report(e); return; }
   let message = 'Uncaught exception';
   try { message = e instanceof Error || branded(e) ? `Uncaught ${e.name}: ${e.message}` : `Uncaught ${str(e)}`; } catch { /* keep */ }
   let handled = false;
-  if (!reporting) {
-    reporting = true;
+  if (!X.reporting) {
+    X.reporting = true;
     try {
-      const ev = makeEvent(ErrorEvent, 'error', { cancelable: true, message, filename: hUrl(), lineno: 1, colno: 1, error: e });
+      const ev = makeEvent(ErrorEvent, 'error', { cancelable: true, message, filename: S(document).url, lineno: 1, colno: 1, error: e });
       handled = !dispatch(S(w), w, ev);
-    } finally { reporting = false; }
+    } finally { X.reporting = false; }
   }
   if (!handled) hLog(message);
 }

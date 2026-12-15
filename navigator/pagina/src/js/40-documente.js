@@ -23,7 +23,7 @@ const defaultNs = (s) => (hIsHtml(s.id) || s.contentType === 'application/xhtml+
 
 class Document extends Node {
   constructor() {
-    const id = hNewDoc(false), s = { k: DOCUMENT };
+    const id = newDoc(false), s = { k: DOCUMENT };
     initDocument(s, id);
     s.originOf = S(document);
     return adoptWrapper(id, oCreate(new.target.prototype), s);
@@ -204,7 +204,7 @@ idl(Document, { unscopables: PARENT_NODE });
 handlerAccessors(Document.prototype, [...GLOBAL_HANDLERS, 'readystatechange', 'visibilitychange', 'fullscreenchange', 'fullscreenerror']);
 class XMLDocument extends Document { constructor() { illegal(); } }
 idl(XMLDocument);
-oDefine(globalThis, 'HTMLDocument', { value: Document, writable: true, configurable: true });
+oDefine(win, 'HTMLDocument', { value: Document, writable: true, configurable: true });
 
 /** document.write: the text goes after the script that is running (or into an opened document). */
 function writeDocument(s, text) {
@@ -213,7 +213,7 @@ function writeDocument(s, text) {
     s.written = (s.written ?? '') + text;
     replaceAll(null, s);
     hParseDoc(s.id, s.written);
-    version++;
+    X.version++;
     return;
   }
   const at = s.currentScript ? S(s.currentScript) : null;
@@ -238,7 +238,7 @@ class DOMImplementation {
     need(arguments, 2);
     const n = nsArg(ns), q = strNullEmpty(name), dt = nodeOrNull(doctype);
     if (dt && dt.k !== DOCTYPE) throw new TypeError('not a DocumentType');
-    const s = S(wrap(hNewDoc(false)));
+    const s = S(wrap(newDoc(false)));
     s.originOf = S(this).doc;
     let el = null;
     if (q !== '') { const [a, b, c] = extract(n, q, true); el = createElementIn(s.id, a, b, c, null, true); }
@@ -248,7 +248,7 @@ class DOMImplementation {
     return s.self;
   }
   createHTMLDocument(title = undefined) {
-    const s = S(wrap(hNewDoc(true))), make = (n) => hCreate(s.id, ELEMENT, HTML, '', n);
+    const s = S(wrap(newDoc(true))), make = (n) => hCreate(s.id, ELEMENT, HTML, '', n);
     s.originOf = S(this).doc;
     hInsert(s.id, hCreate(s.id, DOCTYPE, 'html', '', ''), null);
     const html = make('html'), head = make('head');
@@ -256,7 +256,7 @@ class DOMImplementation {
     hInsert(html, head, null);
     if (title !== undefined) { const t = make('title'); hInsert(head, t, null); hInsert(t, hCreate(s.id, TEXT, str(title)), null); }
     hInsert(html, make('body'), null);
-    version++;
+    X.version++;
     return s.self;
   }
   hasFeature() { S(this); return true; }
@@ -264,10 +264,10 @@ class DOMImplementation {
 idl(DOMImplementation);
 
 function parseHtmlDocument(text) {
-  const s = S(wrap(hNewDoc(true)));
+  const s = S(wrap(newDoc(true)));
   hParseDoc(s.id, text);
   s.url = S(document).url;
-  version++;
+  X.version++;
   markParsed(s.id, true);
   return s.self;
 }
@@ -279,10 +279,10 @@ class DOMParser {
     const x = str(text), t = str(type);
     if (t === 'text/html') return parseHtmlDocument(x);
     if (!['text/xml', 'application/xml', 'application/xhtml+xml', 'image/svg+xml'].includes(t)) throw new TypeError(`'${t}' is not a supported type`);
-    let s = S(wrap(hNewDoc(false)));
+    let s = S(wrap(newDoc(false)));
     const error = hParseDoc(s.id, x);
     if (error !== null) {
-      s = S(wrap(hNewDoc(false)));
+      s = S(wrap(newDoc(false)));
       const ns = 'http://www.mozilla.org/newlayout/xml/parsererror.xml';
       const el = hCreate(s.id, ELEMENT, ns, '', 'parsererror');
       hInsert(el, hCreate(s.id, TEXT, error), null);
@@ -290,7 +290,7 @@ class DOMParser {
     }
     s.contentType = t;
     s.url = S(document).url;
-    version++;
+    X.version++;
     markParsed(s.id, true);
     return s.self;
   }
@@ -309,7 +309,7 @@ for (const [k, v] of Object.entries({
   FILTER_ACCEPT: 1, FILTER_REJECT: 2, FILTER_SKIP: 3, SHOW_ALL: 0xffffffff, SHOW_ELEMENT: 1, SHOW_ATTRIBUTE: 2, SHOW_TEXT: 4, SHOW_CDATA_SECTION: 8, SHOW_ENTITY_REFERENCE: 16,
   SHOW_ENTITY: 32, SHOW_PROCESSING_INSTRUCTION: 64, SHOW_COMMENT: 128, SHOW_DOCUMENT: 256, SHOW_DOCUMENT_TYPE: 512, SHOW_DOCUMENT_FRAGMENT: 1024, SHOW_NOTATION: 2048,
 })) oDefine(NodeFilter, k, { value: v, enumerable: true });
-oDefine(globalThis, 'NodeFilter', { value: NodeFilter, writable: true, configurable: true });
+oDefine(win, 'NodeFilter', { value: NodeFilter, writable: true, configurable: true });
 
 function filterArg(v) {
   if (v === null || v === undefined) return null;
@@ -462,7 +462,7 @@ function walkSiblings(s, child, sibling) {
 
 // ---- scripts put into the page by other scripts
 
-const waitingScripts = [];
+const waitingScripts = X.scripts;
 const JS_TYPES = new Set(['', 'text/javascript', 'application/javascript', 'application/ecmascript', 'application/x-ecmascript', 'application/x-javascript', 'text/ecmascript', 'text/javascript1.0',
   'text/javascript1.1', 'text/javascript1.2', 'text/javascript1.3', 'text/javascript1.4', 'text/javascript1.5', 'text/jscript', 'text/livescript', 'text/x-ecmascript', 'text/x-javascript']);
 /** HTML "prepare the script element": may it run? */
@@ -485,6 +485,6 @@ function runInsertedScript(s) {
   const module = lower((hAttr(s.id, 'type') ?? '').trim()) === 'module';
   if (module || hAttr(s.id, 'src') !== null) { waitingScripts.push(s.id); return; }
   const doc = docState(s), before = doc.currentScript;
-  doc.currentScript = s.self;
-  try { (0, eval)(childText(s)); } catch (x) { reportException(x); } finally { doc.currentScript = before; }
+  doc.currentScript = rootState(s).host ? null : s.self;
+  try { S(doc.view).api.run(childText(s)); } finally { doc.currentScript = before; }
 }

@@ -20,17 +20,15 @@ idl(DOMRect);
 
 // ---- timers
 
-const timers = new Map();
-let timerId = 0;
+const { timers } = X;
 function addTimer(f, delay, repeat, args, nested = 0) {
-  const id = ++timerId;
+  const id = ++X.timerId;
   let ms = +delay;
   if (!(ms > 0)) ms = 0;
   if (nested > 5 && ms < 4) ms = 4;
-  timers.set(id, { id, f, ms, repeat, args, at: hNow() + ms, nested });
+  timers.set(id, { id, win, f, ms, repeat, args, at: hNow() + ms, nested });
   return id;
 }
-let nesting = 0;
 const handlerArg = (f) => (typeof f === 'function' ? f : str(f));
 function nextTimer() {
   let best = null;
@@ -41,11 +39,13 @@ function runTimer() {
   const t = nextTimer(), now = hNow();
   if (t === null || t.at > now) return false;
   if (t.repeat) { t.nested++; t.at = now + Math.max(t.ms, t.nested > 5 ? 4 : 0); } else timers.delete(t.id);
-  nesting = t.nested + 1;
+  X.nesting = t.nested + 1;
+  const w = S(t.win), running = X.running;
+  X.running = t.win;
   try {
-    if (typeof t.f === 'function') rApply(t.f, globalThis, t.frame ? [performanceNow()] : t.args);
-    else (0, eval)(t.f);
-  } catch (x) { reportException(x); } finally { nesting = 0; }
+    if (typeof t.f === 'function') rApply(t.f, t.win, t.frame ? [w.api.now()] : t.args);
+    else w.api.run(t.f);
+  } catch (x) { reportException(x, t.win); } finally { X.nesting = 0; X.running = running; }
   return true;
 }
 
@@ -66,9 +66,9 @@ const storageHandler = listHandler({
 });
 storageHandler.get = (t, k, r) => (typeof k !== 'string' || k in t ? rGet(t, k, r) : S(t).map.get(k));
 storageHandler.set = (t, k, v, r) => { if (typeof k !== 'string') return rSet(t, k, v); S(t).map.set(k, str(v)); return true; };
-const newStorage = () => makeList(Storage.prototype, storageHandler, { map: new Map() });
-const localStore = newStorage(), sessionStore = newStorage();
-const cookies = new Map();
+const storage = (map) => makeList(Storage.prototype, storageHandler, { map });
+const localStore = storage(X.local), sessionStore = storage(X.session);
+const { cookies } = X;
 const cookieText = () => [...cookies].map(([k, v]) => (k ? `${k}=${v}` : v)).join('; ');
 function setCookie(text) {
   const [pair, ...attrs] = text.split(';'), i = pair.indexOf('=');
@@ -109,7 +109,7 @@ function navigate(v) {
   if (u.split('#')[0] !== old.split('#')[0] || !u.includes('#')) return;
   if (u === old) return;
   doc.url = u;
-  addTimer(() => dispatch(S(globalThis), globalThis, makeEvent(HashChangeEvent, 'hashchange', { oldURL: old, newURL: u })), 0, false, []);
+  addTimer(() => dispatch(S(win), win, makeEvent(HashChangeEvent, 'hashchange', { oldURL: old, newURL: u })), 0, false, []);
 }
 function followLink(a) { if (a.href !== '') navigate(a.href); }
 class History {
@@ -167,11 +167,12 @@ oDefine(console, Symbol.toStringTag, { value: 'console', configurable: true });
 
 // ---- the global object
 
-const document = wrap(0);
-{
+if (frame) X.makers.set(frame.doc, makeWrapper);
+let document = wrap(frame ? frame.doc : 0);
+if (!frame) {
   const s = S(document);
   s.url = hUrl();
-  s.view = globalThis;
+  s.view = win;
   s.readyState = 'loading';
   if (!hIsHtml(0)) { oSetProto(document, XMLDocument.prototype); s.contentType = 'application/xhtml+xml'; }
 }
@@ -195,12 +196,26 @@ idl(Window);
 const NAMED_TAGS = new Set(['embed', 'form', 'frameset', 'img', 'object']);
 function namedOnWindow(k) {
   if (k === '') return undefined;
+  const named = childFrames(S(document)).find((f) => hAttr(f.id, 'name') === k);
+  if (named) return contentWindow(named);
   const d = S(document).id, l = hByAttr(d, 'id', k, true), m = hByAttr(d, 'name', k, true).filter((id) => NAMED_TAGS.has(hName(id)[2]) && !l.includes(id));
   if (l.length + m.length === 0) return undefined;
   return l.length + m.length === 1 ? wrap(l[0] ?? m[0]) : collection(() => [...l, ...m]);
 }
-oSetProto(globalThis, Window.prototype);
-brand(globalThis, { listeners: null });
+oSetProto(win, Window.prototype);
+const customNamesHere = customNames;
+brand(win, {
+  listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, customNames: customNamesHere,
+  api: {
+    report: (e) => reportException(e), Function, now: performanceNow,
+    run(text) { const r = X.running; X.running = win; try { runText(text); } catch (x) { reportException(x); } finally { X.running = r; } },
+    evaluate(text) { const r = X.running; X.running = win; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; } },
+    event: (name, type, init) => makeEvent(win[name], type, init),
+    get document() { return document; },
+    open(id, url, contentType) { X.makers.set(id, makeWrapper); document = wrap(id); const s = S(document); s.url = url; s.view = win; s.readyState = 'loading'; s.contentType = contentType; return win; },
+  },
+});
+if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackBase = frame.base; s.origin = frame.origin; s.contentType = frame.contentType; if (frame.loading) s.readyState = 'loading'; }
 {
   const media = (q) => { const m = brand(oCreate(EventTarget.prototype), { listeners: null }); Object.assign(m, { media: str(q), matches: matchMedia(str(q)), addListener() {}, removeListener() {}, onchange: null }); return m; };
   const matchMedia = (q) => {
@@ -223,8 +238,8 @@ brand(globalThis, { listeners: null });
   const computed = new Map();
   const bar = { visible: true };
   const functions = {
-    setTimeout(f, ms = 0, ...args) { need(arguments, 1); return addTimer(handlerArg(f), ms, false, args, nesting); },
-    setInterval(f, ms = 0, ...args) { need(arguments, 1); return addTimer(handlerArg(f), ms, true, args, nesting); },
+    setTimeout(f, ms = 0, ...args) { need(arguments, 1); return addTimer(handlerArg(f), ms, false, args, X.nesting); },
+    setInterval(f, ms = 0, ...args) { need(arguments, 1); return addTimer(handlerArg(f), ms, true, args, X.nesting); },
     clearTimeout(id = 0) { timers.delete(id | 0); },
     clearInterval(id = 0) { timers.delete(id | 0); },
     requestAnimationFrame(f) { need(arguments, 1); if (typeof f !== 'function') throw new TypeError('not a function'); const id = addTimer(f, 16, false, []); timers.get(id).frame = true; return id; },
@@ -239,7 +254,18 @@ brand(globalThis, { listeners: null });
     alert(t) { hLog(`[alert] ${t === undefined ? '' : str(t)}`); }, confirm() { return false; }, prompt() { return null; },
     scroll(x, y) { scrollPage(x, y, false); }, scrollTo(x, y) { scrollPage(x, y, false); }, scrollBy(x, y) { scrollPage(x, y, true); },
     focus() {}, blur() {}, close() {}, stop() {}, print() {}, open() { return null; },
-    postMessage(message, target) { need(arguments, 1); addTimer(() => dispatch(S(globalThis), globalThis, makeEvent(MessageEvent, 'message', { data: message, origin: location.origin, source: globalThis })), 0, false, []); },
+    postMessage(message, target, transfer) {
+      need(arguments, 1);
+      const from = X.running, data = structuredClone(message), origin = originText(S(S(from).api.document));
+      const to = typeof target === 'object' && target !== null ? target.targetOrigin ?? '/' : target === undefined ? '/' : str(target);
+      if (to !== '*' && to !== '/' && hResolve('/', to) === null) fail('SyntaxError', `'${to}' is not an origin`);
+      addTimer(() => {
+        const here = originText(S(document));
+        if (to === '/' ? here !== origin : to !== '*' && (hResolve('/', to) ?? '').replace(/\/$/, '') !== here) return;
+        dispatch(S(win), win, makeEvent(MessageEvent, 'message', { data, origin, source: windowSeenBy(S(document), from) }));
+      }, 0, false, []);
+    },
+    structuredClone(v) { need(arguments, 1); return structuredClone(v); },
     btoa(text) { need(arguments, 1); const t = str(text); for (let i = 0; i < t.length; i++) if (t.charCodeAt(i) > 255) fail('InvalidCharacterError', 'Only Latin-1 text'); return Uint8Array.from(t, (c) => c.charCodeAt(0)).toBase64(); },
     atob(text) {
       need(arguments, 1);
@@ -257,34 +283,34 @@ brand(globalThis, { listeners: null });
     l = l === undefined ? (by ? 0 : a) : +l || 0; t = t === undefined ? (by ? 0 : b) : +t || 0;
     hSetScroll(null, by ? a + l : l, by ? b + t : t);
   };
-  for (const k in functions) oDefine(globalThis, k, { value: functions[k], writable: true, enumerable: true, configurable: true });
-  const fixed = { window: globalThis, document, location, top: globalThis };
-  for (const k in fixed) oDefine(globalThis, k, { get: () => fixed[k], set: k === 'location' ? (v) => { location.href = v; } : undefined, enumerable: true, configurable: false });
+  for (const k in functions) oDefine(win, k, { value: functions[k], writable: true, enumerable: true, configurable: true });
+  const fixed = { window: () => win, document: () => document, location: () => location, top: () => { let w = win; while (S(w).frame) w = docState(S(w).frame).view ?? S(w).parent; return windowSeenBy(S(document), w); } };
+  for (const k in fixed) oDefine(win, k, { get: fixed[k], set: k === 'location' ? (v) => { location.href = v; } : undefined, enumerable: true, configurable: false });
   const replaceable = {
-    self: () => globalThis, parent: () => globalThis, frames: () => globalThis, length: () => 0, event: () => currentEvent, performance: () => performance, screen: () => screen,
+    self: () => win, parent: () => (frame ? windowSeenBy(S(document), frame.parent) : win), frames: () => win, length: () => childFrames(S(document)).length, event: () => S(win).event, performance: () => performance, screen: () => screen,
     innerWidth: () => hViewport()[0], innerHeight: () => hViewport()[1], outerWidth: () => hViewport()[0], outerHeight: () => hViewport()[1], devicePixelRatio: () => 1,
     scrollX: () => hScroll(null)[0], scrollY: () => hScroll(null)[1], pageXOffset: () => hScroll(null)[0], pageYOffset: () => hScroll(null)[1], screenX: () => 0, screenY: () => 0,
     screenLeft: () => 0, screenTop: () => 0, locationbar: () => bar, menubar: () => bar, personalbar: () => bar, scrollbars: () => bar, statusbar: () => bar, toolbar: () => bar, origin: () => location.origin,
   };
   for (const k in replaceable) {
-    oDefine(globalThis, k, { get: replaceable[k], set(v) { oDefine(globalThis, k, { value: v, writable: true, enumerable: true, configurable: true }); }, enumerable: true, configurable: true });
+    oDefine(win, k, { get: replaceable[k], set(v) { oDefine(win, k, { value: v, writable: true, enumerable: true, configurable: true }); }, enumerable: true, configurable: true });
   }
   let opener = null, windowName = '', status = '';
   const plain = {
     history: [() => history], navigator: [() => navigator], clientInformation: [() => navigator], customElements: [() => registry], localStorage: [() => localStore], sessionStorage: [() => sessionStore],
-    frameElement: [() => null], closed: [() => false], isSecureContext: [() => /^(https|file):/.test(S(document).url)], opener: [() => opener, (v) => { opener = v; }], name: [() => windowName, (v) => { windowName = str(v); }],
+    frameElement: [() => (frame && sameOrigin(S(document), docState(frame.element)) && !S(win).dead ? frame.element.self : null)], closed: [() => false], isSecureContext: [() => /^(https|file):/.test(S(document).url)], opener: [() => opener, (v) => { opener = v; }], name: [() => windowName, (v) => { windowName = str(v); }],
     status: [() => status, (v) => { status = str(v); }], crossOriginIsolated: [() => false],
   };
-  for (const k in plain) oDefine(globalThis, k, { get: plain[k][0], set: plain[k][1], enumerable: true, configurable: true });
+  for (const k in plain) oDefine(win, k, { get: plain[k][0], set: plain[k][1], enumerable: true, configurable: true });
   const registry = brand(oCreate(CustomElementRegistry.prototype), {});
-  oDefine(globalThis, 'console', { value: console, writable: true, configurable: true });
+  oDefine(win, 'console', { value: console, writable: true, configurable: true });
 }
-handlerAccessors(globalThis, [...GLOBAL_HANDLERS, ...WINDOW_HANDLERS]);
+handlerAccessors(win, [...GLOBAL_HANDLERS, ...WINDOW_HANDLERS]);
 
 const constructorFor = (name, X, tag) => {
   const f = { [name](...args) { if (!new.target) throw new TypeError(`${name} needs 'new'`); return X(args); } }[name];
   const ctor = new Proxy(function () {}, { construct: (_, args) => X(args), get: (t, k) => (k === 'name' ? name : k === 'prototype' ? htmlClasses[tag].prototype : rGet(t, k)) });
-  oDefine(globalThis, name, { value: ctor, writable: true, configurable: true });
+  oDefine(win, name, { value: ctor, writable: true, configurable: true });
   return f;
 };
 constructorFor('Image', ([w, h]) => { const e = document.createElement('img'); if (w !== undefined) e.width = w; if (h !== undefined) e.height = h; return e; }, 'img');
@@ -298,30 +324,40 @@ constructorFor('Option', ([text = '', value, defaultSelected = false, selected =
   return e;
 }, 'option');
 
-// ---- hooks
+// ---- hooks (only the page's own realm talks to bridge.rs)
 
 const fireOn = (target, type, init) => dispatch(S(target), target, makeEvent(Event, type, init));
-hOn('prepare', (id) => { version++; return prepareScript(S(wrap(id))); });
-hOn('scriptStart', (id) => { version++; S(document).currentScript = id === null ? null : wrap(id); S(document).writePoint = null; });
-hOn('scriptEnd', (id, ok, external) => { S(document).currentScript = null; if (external) fireOn(wrap(id), ok ? 'load' : 'error'); });
-hOn('nextScript', () => waitingScripts.shift());
-hOn('error', (message, value, known) => reportException(known ? value : new SyntaxError(message.replace(/^SyntaxError: /, ''))));
-hOn('runTimer', runTimer);
-hOn('nextTimer', () => { const t = nextTimer(); return t === null ? null : Math.max(0, t.at - hNow()); });
-hOn('state', (state) => {
-  const d = S(document);
-  version++;
+function pageState(id, state) {
+  const d = S(wrap(id)), w = d.view;
+  X.version++;
   if (state === 'interactive') {
     // Handlers and other attributes written in the page.
     for (const id of hElements(d.id)) { const a = hAttrs(id); for (let i = 0; i < a.length; i += 4) if (a[i] === null && a[i + 2].startsWith('on')) { parsedAttributes(S(wrap(id))); break; } }
+    scanFrames(d);
     d.readyState = 'interactive';
-    fireOn(document, 'readystatechange');
-  } else if (state === 'loaded') fireOn(document, 'DOMContentLoaded', { bubbles: true });
+    fireOn(d.self, 'readystatechange');
+  } else if (state === 'loaded') fireOn(d.self, 'DOMContentLoaded', { bubbles: true });
   else {
     d.readyState = 'complete';
-    fireOn(document, 'readystatechange');
-    const e = makeEvent(Event, 'load');
-    dispatch(S(globalThis), globalThis, e, document);
-    fireOn(globalThis, 'pageshow');
+    fireOn(d.self, 'readystatechange');
+    if (!w || S(w).dead) return;
+    dispatch(S(w), w, makeEvent(Event, 'load'), d.self);
+    if (!S(w).dead) fireOn(w, 'pageshow');
   }
-});
+}
+if (!frame) {
+  hOn('prepare', (id) => { X.version++; const s = S(wrap(id)); scanFrames(docState(s)); return prepareScript(s); });
+  hOn('scriptStart', (id, module) => { X.version++; const d = docState(S(wrap(id))); d.currentScript = module ? null : wrap(id); d.writePoint = null; X.running = d.view ?? win; });
+  hOn('scriptEnd', (id, ok, external) => { docState(S(wrap(id))).currentScript = null; X.running = win; if (external) fireOn(wrap(id), ok ? 'load' : 'error'); });
+  hOn('nextScript', () => waitingScripts.shift());
+  hOn('scriptWindow', (id) => docState(S(wrap(id))).view);
+  hOn('scriptUrl', (id) => { const s = S(wrap(id)), src = hAttr(id, 'src'), d = docState(s); return src === null ? d.url : hResolve(src, baseUrl(d)) ?? ''; });
+  hOn('error', (message, value, known, id) => reportException(known ? value : new SyntaxError(message.replace(/^SyntaxError: /, '')), (id === null ? null : docState(S(wrap(id))).view) ?? win));
+  hOn('runTimer', runTimer);
+  hOn('nextTimer', () => { const t = nextTimer(); return t === null ? null : Math.max(0, t.at - hNow()); });
+  hOn('state', pageState);
+  hOn('nextFrame', nextFrame);
+  hOn('frameText', () => X.loading.text);
+  hOn('frameOpen', openFrame);
+  hOn('frameLoaded', frameLoaded);
+}

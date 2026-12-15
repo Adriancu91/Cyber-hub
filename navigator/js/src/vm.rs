@@ -380,6 +380,8 @@ pub struct Vm {
     pub module_async_count: u64,
     /// Name of the script being run (the referrer of `import()` in scripts).
     pub script_name: alloc::string::String,
+    /// The host's own script for the start of every realm (`Engine::set_prelude`).
+    pub prelude: Option<Rc<Code>>,
     /// The last exception handed to the host (`Engine::take_thrown`).
     pub last_thrown: Option<Value>,
     /// The legacy RegExp static values (input, lastMatch, lastParen, leftContext, rightContext, $1-$9);
@@ -494,6 +496,7 @@ impl Vm {
             module_async_count: 0,
             script_name: alloc::string::String::new(),
             last_thrown: None,
+            prelude: None,
             regexp_statics: Default::default(),
             cur_realm: 0,
             realms: Vec::new(),
@@ -645,6 +648,23 @@ impl Vm {
         self.htmldda = dda;
         self.switch_realm(saved);
         g
+    }
+
+    /// The realm with this global object.
+    pub fn realm_of_global(&self, g: ObjId) -> Option<u32> {
+        if g == self.global {
+            return Some(self.cur_realm);
+        }
+        self.realms.iter().enumerate().find(|(i, r)| *i as u32 != self.cur_realm && r.global == g).map(|(i, _)| i as u32)
+    }
+
+    /// Runs the prelude in the running realm and calls its function with `args`.
+    pub fn call_prelude(&mut self, args: &[Value]) -> Res<Value> {
+        let Some(code) = self.prelude.clone() else { return self.type_error("no prelude") };
+        match self.run_script(code) {
+            Ok(f) => self.call(&f, Value::Undefined, args),
+            Err(_) => Err(self.last_thrown.take().unwrap_or(Value::Undefined)),
+        }
     }
 
     pub fn alloc_env(&mut self, parent: Option<EnvId>, n: u32, scope: Option<Rc<ScopeInfo>>) -> EnvId {
@@ -6375,7 +6395,7 @@ impl Vm {
     /// A call (or `new`) of an ordinary function with plain parameters, whose operands are on the stack: they move
     /// straight to its environment. False = nothing was done, take the general path.
     fn fast_call(&mut self, n: usize, construct: bool) -> Res<bool> {
-        if !self.realms.is_empty() || self.frames.len() as u32 >= self.limits.max_call_depth {
+        if self.frames.len() as u32 >= self.limits.max_call_depth {
             return Ok(false);
         }
         let below = n + 1 + !construct as usize;
@@ -6383,6 +6403,9 @@ impl Vm {
         let Some(at) = f.stack.len().checked_sub(below) else { return Ok(false) };
         let Some(Value::Obj(fo)) = f.stack.get(at) else { return Ok(false) };
         let fo = *fo;
+        if !self.realms.is_empty() && self.fn_realms.get(&fo.0).copied().unwrap_or(0) != self.cur_realm {
+            return Ok(false);
+        }
         let Some(Some(Object { kind: Kind::Function(c), .. })) = self.objects.get(fo.0 as usize) else { return Ok(false) };
         let t = &c.template;
         if !t.simple_params || (c.is_class_ctor && !construct) || (construct && (c.ctor != CtorKind::Base || t.is_arrow)) {
@@ -6701,6 +6724,23 @@ fn same_value_static(a: &Value, b: &Value) -> bool {
     }
 }
 
+
+/// `make_realm(...args)` (see `Engine::run_prelude`).
+pub fn make_realm(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    if vm.realms.len() > 64 {
+        return vm.throw("RangeError", "Too many realms");
+    }
+    let mut a = vec![vm.current_native.map_or(Value::Undefined, Value::Obj)];
+    a.extend_from_slice(args);
+    let g = vm.create_realm_inner(false);
+    let saved = vm.cur_realm;
+    if let Some(r) = vm.realm_of_global(g) {
+        vm.switch_realm(r);
+    }
+    let r = vm.call_prelude(&a);
+    vm.switch_realm(saved);
+    r
+}
 
 /// Calls a host function: its id is the data of the native function object.
 fn host_function_call(vm: &mut Vm, this: Value, args: &[Value], _nt: Option<ObjId>) -> Res<Value> {

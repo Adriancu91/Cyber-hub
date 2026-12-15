@@ -20,4 +20,4 @@ pub mod xml;
 
 pub use bridge::{Bridge, Page};
 pub use cyber_js::{HostValue, JsError, Limits};
-pub use tree::{AttrRef, NewNode, Node, NodeKind, Pagina, ParserStop, Rect};
+pub use tree::{AttrRef, NewNode, Node, NodeKind, Pagina, ParserStop, Rect, Resource};

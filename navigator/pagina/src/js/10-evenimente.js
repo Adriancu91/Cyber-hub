@@ -81,7 +81,7 @@ const CONVERT = {
   any: (v) => v, bool: (v) => !!v, str, double: (v) => { const n = +v; if (!Number.isFinite(n)) throw new TypeError('The value is not finite'); return n; },
   long: (v) => v | 0, ulong: (v) => v >>> 0, ushort: (v) => (v >>> 0) & 0xffff, short: (v) => (v << 16) >> 16,
   target: (v) => { if (v === null || v === undefined) return null; if (!branded(v) || !('listeners' in S(v))) throw new TypeError('not an EventTarget'); return v; },
-  window: (v) => { if (v === null || v === undefined) return null; if (v !== globalThis) throw new TypeError('not a Window'); return v; },
+  window: (v) => { if (v === null || v === undefined) return null; if (!branded(v) || !S(v).api) throw new TypeError('not a Window'); return v; },
   strOrNull, targets: (v) => Array.from(v ?? []),
 };
 function eventClass(name, Parent, members, extra = {}, options = {}) {
@@ -219,7 +219,7 @@ const DeviceOrientationEvent = eventClass('DeviceOrientationEvent', Event, []);
 /** document.createEvent: the old names (DOM 4.5). */
 const EVENT_INTERFACES = {
   beforeunloadevent: BeforeUnloadEvent, compositionevent: CompositionEvent, customevent: CustomEvent, devicemotionevent: DeviceMotionEvent,
-  deviceorientationevent: DeviceOrientationEvent, dragevent: globalThis.DragEvent, event: Event, events: Event, focusevent: FocusEvent,
+  deviceorientationevent: DeviceOrientationEvent, dragevent: win.DragEvent, event: Event, events: Event, focusevent: FocusEvent,
   hashchangeevent: HashChangeEvent, htmlevents: Event, keyboardevent: KeyboardEvent, messageevent: MessageEvent, mouseevent: MouseEvent, mouseevents: MouseEvent,
   storageevent: StorageEvent, svgevents: Event, textevent: TextEvent, uievent: UIEvent, uievents: UIEvent,
 };
@@ -230,11 +230,11 @@ class EventTarget {
   constructor() { brand(this, { listeners: null }); }
   addEventListener(type, callback, options = undefined) {
     need(arguments, 2);
-    addListener(S(this ?? globalThis), this ?? globalThis, str(type), callback, options);
+    addListener(S(this ?? win), this ?? win, str(type), callback, options);
   }
   removeEventListener(type, callback, options = undefined) {
     need(arguments, 2);
-    const s = S(this ?? globalThis), t = str(type), cb = listenerArg(callback);
+    const s = S(this ?? win), t = str(type), cb = listenerArg(callback);
     const capture = typeof options === 'object' && options !== null || typeof options === 'function' ? !!options.capture : !!options;
     const list = s.listeners;
     if (!list) return;
@@ -243,7 +243,7 @@ class EventTarget {
   }
   dispatchEvent(event) {
     need(arguments, 1);
-    const self = this ?? globalThis, s = S(self);
+    const self = this ?? win, s = S(self);
     if (!branded(event) || S(event).phase === undefined) throw new TypeError('not an Event');
     const e = S(event);
     if (e.dispatching || !e.initialized) fail('InvalidStateError', 'The event is already being dispatched');
@@ -274,7 +274,7 @@ function addListener(s, self, type, callback, options) {
   if (cb === null) return;
   if (passive === null) {
     passive = (type === 'touchstart' || type === 'touchmove' || type === 'wheel' || type === 'mousewheel')
-      && (self === globalThis || self === document || self === document.documentElement || self === document.body);
+      && (s.api !== undefined || (s.id !== undefined && s === rootTarget(s, self)));
   }
   const list = (s.listeners ??= []);
   for (const l of list) if (l.type === type && l.callback === cb && l.capture === capture) return;
@@ -282,6 +282,7 @@ function addListener(s, self, type, callback, options) {
   list.push(l);
   if (signal) addAbort(S(signal), () => removeListener(s, l));
 }
+const rootTarget = (s, self) => { const d = docState(s).self; return self === d || self === d.documentElement || self === d.body ? s : null; };
 function removeListener(s, l) {
   l.removed = true;
   const i = s.listeners ? s.listeners.indexOf(l) : -1;
@@ -291,7 +292,7 @@ function removeListener(s, l) {
 /** The parent of a target on the event's way up (DOM "get the parent"). */
 function eventParent(s, e) {
   if (s.k === undefined) return s.eventParent ?? null;
-  if (s.k === DOCUMENT) return e.type === 'load' || !s.view ? null : globalThis;
+  if (s.k === DOCUMENT) return e.type === 'load' ? null : s.view;
   if (s.host) return e.composed || rootState(S(e.path[0].target)) !== s ? s.host : null;
   const slot = assignedSlot(s);
   if (slot) return slot;
@@ -317,7 +318,7 @@ function dispatch(s, target, event, targetOverride) {
   const original = e.relatedTarget;
   if (target !== related || target === (e.relatedTarget ?? null)) {
     e.path = [];
-    const isClick = e.type === 'click' && branded(event) && event instanceof MouseEvent;
+    const isClick = e.type === 'click' && e.clientX !== undefined;
     const push = (t, shadowTarget, rel, slotInClosed) => {
       const st = S(t), closedRoot = !!st.host && st.mode === 'closed';
       const inShadow = st.id !== undefined && !!rootState(st).host;
@@ -339,7 +340,7 @@ function dispatch(s, target, event, targetOverride) {
       if (ps.id !== undefined && assignedSlot(ps)) slottable = parent;
       const rel = retarget(e.relatedTarget ?? original ?? null, parent);
       const root = shadowTarget !== null && branded(shadowTarget) && S(shadowTarget).id !== undefined ? rootState(S(shadowTarget)) : null;
-      if (parent === globalThis || (ps.id !== undefined && root && includesShadow(root, ps))) {
+      if (ps.api !== undefined || (ps.id !== undefined && root && includesShadow(root, ps))) {
         if (isClick && e.bubbles && activation === null && hasActivation(ps)) activation = parent;
         push(parent, null, rel, slotInClosed);
       } else if (parent === rel) {
@@ -402,15 +403,19 @@ function invoke(e, event, i, capture) {
     e.type = t;
   }
 }
-let currentEvent;
+/** The window a target belongs to (undefined = none any more). */
+const windowOf = (s) => (s.k !== undefined ? docState(s).view : s.api !== undefined ? s.self : win);
 function innerInvoke(e, event, list, step, capture) {
   let found = false;
+  const w = windowOf(step.state), ws = w ? S(w) : null;
+  // Scripts of a page that is gone do not run.
+  if (ws !== null && ws.dead) return found;
   for (const l of list) {
     if (l.removed || l.type !== e.type || l.capture !== capture) continue;
     found = true;
     if (l.once) removeListener(step.state, l);
-    const before = currentEvent;
-    if (!step.inShadow) currentEvent = event;
+    const before = ws?.event, running = X.running;
+    if (ws) { X.running = w; ws.event = step.inShadow ? undefined : event; }
     if (l.passive) e.passive = true;
     try {
       if (l.handler) l.handler(event, e);
@@ -420,9 +425,9 @@ function innerInvoke(e, event, list, step, capture) {
         if (typeof f !== 'function') throw new TypeError('handleEvent is not a function');
         rApply(f, l.callback, [event]);
       }
-    } catch (x) { reportException(x); }
+    } catch (x) { reportException(x, w ?? win); }
     e.passive = false;
-    currentEvent = before;
+    if (ws) { ws.event = before; X.running = running; }
     if (e.stopNow) return found;
   }
   return found;
@@ -457,7 +462,7 @@ function setHandler(s, self, name, value) {
     const f = handlerValue(s, self, name);
     if (f === null) return;
     let r;
-    if (type === 'error' && self === globalThis && event instanceof ErrorEvent) {
+    if (type === 'error' && s.api !== undefined && e.filename !== undefined) {
       r = rApply(f, e.current, [e.message, e.filename, e.lineno, e.colno, e.error]);
       if (r === true) e.canceled = e.cancelable;
       return;
@@ -473,20 +478,22 @@ function handlerValue(s, self, name) {
   if (typeof h.value !== 'string') return typeof h.value === 'function' ? h.value : null;
   // The text of an attribute: compiled at the first use.
   try {
-    const params = self === globalThis && name === 'error' ? 'event, source, lineno, colno, error' : 'event';
+    const view = s.k !== undefined ? docState(s).view : self;
+    if (!view) return null;
+    const params = s.api !== undefined && name === 'error' ? 'event, source, lineno, colno, error' : 'event';
     const isEl = s.k === ELEMENT, scopes = isEl ? 'with (document) with (element) ' : '';
-    const make = new Function('document', 'element', `${scopes}return function on${name}(${params}) {\n${h.value}\n};`);
+    const make = new (S(view).api.Function)('document', 'element', `${scopes}return function on${name}(${params}) {\n${h.value}\n};`);
     h.value = make(isEl ? wrap(hOwner(s.id)) : undefined, isEl ? wrap(s.id) : undefined);
     return h.value;
-  } catch (x) { removeListener(s, h.listener); delete s.handlers[name]; reportException(x); return null; }
+  } catch (x) { removeListener(s, h.listener); delete s.handlers[name]; reportException(x, windowOf(s) ?? win); return null; }
 }
 /** Adds `on…` accessors to a prototype. */
 function handlerAccessors(proto, names, forward) {
   for (const name of names) {
     const key = `on${name}`;
     const d = oGetDesc({
-      get [key]() { const self = forward?.(this ?? globalThis, name) ?? this ?? globalThis; return handlerValue(S(self), self, name); },
-      set [key](v) { const self = forward?.(this ?? globalThis, name) ?? this ?? globalThis; setHandler(S(self), self, name, callbackOrNull(v)); },
+      get [key]() { const self = forward?.(this ?? win, name) ?? this ?? win; return handlerValue(S(self), self, name); },
+      set [key](v) { const self = forward?.(this ?? win, name) ?? this ?? win; setHandler(S(self), self, name, callbackOrNull(v)); },
     }, key);
     d.enumerable = true;
     oDefine(proto, key, d);

@@ -13,7 +13,10 @@ fn main() {
         let mut tree = Arbore::new(true);
         tree.world.url = format!("file://{}", std::fs::canonicalize(&file).unwrap().display());
         tree.world.now_ms = Some(now);
-        tree.world.load = Some(|u| std::fs::read_to_string(u.strip_prefix("file://")?).ok());
+        tree.world.load = Some(|u| {
+            let body = std::fs::read_to_string(u.strip_prefix("file://")?).ok()?;
+            Some(cyber_pagina::Resource { url: String::new(), content_type: if u.ends_with(".xml") { "application/xml" } else { "text/html" }.into(), body })
+        });
         tree.open(&text);
         let t = std::time::Instant::now();
         let mut page = match Page::new(tree, Limits::default()) {

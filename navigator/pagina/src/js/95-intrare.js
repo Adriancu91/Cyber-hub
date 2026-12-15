@@ -32,23 +32,26 @@ const TouchEvent = eventClass('TouchEvent', UIEvent, [['touches', 'touches', nul
 for (const k of ['touches', 'targetTouches', 'changedTouches']) {
   oDefine(TouchEvent.prototype, k, { ...oGetDesc({ get [k]() { const s = S(this); return (s[k] ??= CONVERT.touches([])); } }, k), enumerable: true, configurable: true });
 }
-handlerAccessors(globalThis, ['touchstart', 'touchend', 'touchmove', 'touchcancel']);
+handlerAccessors(win, ['touchstart', 'touchend', 'touchmove', 'touchcancel']);
 
 const pointer = { over: null, x: 0, y: 0, down: new Map(), buttons: 0, clicks: 0, clickTime: 0, clickTarget: null, mods: {} };
 const alive = (t) => (t !== null && connected(S(t)) ? t : null);
 /** Something always gets the event: the element under the pointer, or the root. */
-const inputTarget = (t) => t ?? document.documentElement ?? document;
+const inputTarget = (t) => { const n = t ?? document.documentElement ?? document; inputView = windowOf(S(n)) ?? win; return n; };
+let inputView = win;
+/** Events are made in the realm of the window that gets them. */
+const inputEvent = (C, type, init) => (inputView === win ? makeEvent(C, type, init) : S(inputView).api.event(C.name, type, init));
 const ancestors = (t) => { const out = []; for (let n = t; n !== null; n = eventParentNode(n)) out.push(n); return out; };
 function eventParentNode(n) { const s = S(n); if (s.host) return s.host; const slot = assignedSlot(s); return slot ?? wrap(hParent(s.id)); }
 
 function mouseInit(x, y, extra) {
-  return { bubbles: true, cancelable: true, composed: true, view: globalThis, clientX: x, clientY: y, screenX: x, screenY: y, buttons: pointer.buttons, ...pointer.mods, ...extra };
+  return { bubbles: true, cancelable: true, composed: true, view: inputView, clientX: x, clientY: y, screenX: x, screenY: y, buttons: pointer.buttons, ...pointer.mods, ...extra };
 }
 /** A pointer event, then the mouse event that goes with it. Returns false when one of them was canceled. */
 function mousePair(target, type, init, kind = 'mouse') {
-  const s = S(target), p = makeEvent(PointerEvent, `pointer${type}`, { ...init, pointerId: 1, pointerType: kind, isPrimary: true, pressure: pointer.buttons ? 0.5 : 0 });
+  const s = S(target), p = inputEvent(PointerEvent, `pointer${type}`, { ...init, pointerId: 1, pointerType: kind, isPrimary: true, pressure: pointer.buttons ? 0.5 : 0 });
   const a = dispatch(s, target, p);
-  return dispatch(s, target, makeEvent(MouseEvent, `mouse${type}`, init)) && a;
+  return dispatch(s, target, inputEvent(MouseEvent, `mouse${type}`, init)) && a;
 }
 function mouseOver(target, x, y) {
   const old = alive(pointer.over);
@@ -98,13 +101,13 @@ function inputMouse(type, node, x, y, button) {
 function userClick(target, x, y, button, kind = 'mouse') {
   const s = S(target), init = mouseInit(x, y, { button, detail: pointer.clicks, pointerId: 1, pointerType: kind });
   if (button === 0) {
-    const e = makeEvent(PointerEvent, 'click', init);
+    const e = inputEvent(PointerEvent, 'click', init);
     S(e).labelTarget = target;
     if (!isDisabled(s)) dispatch(s, target, e);
-    if (pointer.clicks % 2 === 0) dispatch(s, target, makeEvent(MouseEvent, 'dblclick', init));
+    if (pointer.clicks % 2 === 0) dispatch(s, target, inputEvent(MouseEvent, 'dblclick', init));
   } else {
-    dispatch(s, target, makeEvent(PointerEvent, 'auxclick', init));
-    if (button === 2) dispatch(s, target, makeEvent(PointerEvent, 'contextmenu', init));
+    dispatch(s, target, inputEvent(PointerEvent, 'auxclick', init));
+    if (button === 2) dispatch(s, target, inputEvent(PointerEvent, 'contextmenu', init));
   }
 }
 /** A press moves the focus to the nearest element that can have it. */
@@ -114,12 +117,12 @@ function focusFrom(target) {
     if (s.k === ELEMENT && (focusable(s) || hAttr(s.id, 'tabindex') !== null || hAttr(s.id, 'contenteditable') !== null)) { focusElement(s); return; }
     if (s.k === ELEMENT && s.local === 'label' && s.ns === HTML) return;
   }
-  focusElement(null, S(document));
+  focusElement(null, docState(S(target)));
 }
 
 /** Can a listener on the event's way stop it? (Touch Events, "cancelability": only non-passive ones count.) */
 function stoppable(target, type) {
-  const s = [...ancestors(target), globalThis];
+  const s = [...ancestors(target), inputView];
   return s.some((n) => S(n).listeners?.some((l) => l.type === type && !l.passive));
 }
 const touches = new Map();
@@ -135,13 +138,13 @@ function inputTouch(type, node, x, y, id) {
   const all = [...touches].map(([k, v]) => (v === t ? changed : one(k, v))), name = `touch${type}`, s = S(t.target);
   const cancelable = type !== 'cancel' && stoppable(t.target, name);
   const base = mouseInit(x, y, { pointerId: id + 2, pointerType: 'touch', isPrimary: touches.size <= 1, cancelable: type !== 'cancel' });
-  if (alive(t.target)) dispatch(s, t.target, makeEvent(PointerEvent, { start: 'pointerdown', move: 'pointermove', end: 'pointerup', cancel: 'pointercancel' }[type], base));
-  const e = makeEvent(TouchEvent, name, { bubbles: true, cancelable, composed: true, view: globalThis, ...pointer.mods, touches: all, targetTouches: all.filter((a) => a.target === t.target), changedTouches: [changed] });
+  if (alive(t.target)) dispatch(s, t.target, inputEvent(PointerEvent, { start: 'pointerdown', move: 'pointermove', end: 'pointerup', cancel: 'pointercancel' }[type], base));
+  const e = inputEvent(TouchEvent, name, { bubbles: true, cancelable, composed: true, view: inputView, ...pointer.mods, touches: all, targetTouches: all.filter((a) => a.target === t.target), changedTouches: [changed] });
   if (!dispatch(s, t.target, e)) t.stopped = true;
   if (type === 'end' && !t.moved && !t.stopped && alive(t.target)) {
     // A tap is also a click.
     pointer.clicks = 1;
-    for (const k of ['move', 'down', 'up']) dispatch(s, t.target, makeEvent(MouseEvent, `mouse${k}`, mouseInit(x, y, { detail: k === 'move' ? 0 : 1 }))) && k === 'down' && focusFrom(t.target);
+    for (const k of ['move', 'down', 'up']) dispatch(s, t.target, inputEvent(MouseEvent, `mouse${k}`, mouseInit(x, y, { detail: k === 'move' ? 0 : 1 }))) && k === 'down' && focusFrom(t.target);
     if (alive(t.target)) userClick(t.target, x, y, 0, 'touch');
   }
   return !t.stopped;
@@ -149,7 +152,7 @@ function inputTouch(type, node, x, y, id) {
 /** Returns true when the page engine should scroll. */
 function inputWheel(node, x, y, deltaX, deltaY) {
   const target = inputTarget(node), cancelable = stoppable(target, 'wheel') || stoppable(target, 'mousewheel');
-  return dispatch(S(target), target, makeEvent(globalThis.WheelEvent, 'wheel', mouseInit(x, y, { deltaX, deltaY, cancelable })));
+  return dispatch(S(target), target, inputEvent(win.WheelEvent, 'wheel', mouseInit(x, y, { deltaX, deltaY, cancelable })));
 }
 
 const KEY_CODES = { Backspace: 8, Tab: 9, Enter: 13, Shift: 16, Control: 17, Alt: 18, Escape: 27, ' ': 32, PageUp: 33, PageDown: 34, End: 35, Home: 36, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Delete: 46, Meta: 91 };
@@ -157,8 +160,9 @@ const keyCodeOf = (key) => KEY_CODES[key] ?? (key.length === 1 ? upper(key).char
 const MODIFIER_KEYS = { Shift: 'shiftKey', Control: 'ctrlKey', Alt: 'altKey', Meta: 'metaKey' };
 function inputKey(type, key, code) {
   if (MODIFIER_KEYS[key]) pointer.mods[MODIFIER_KEYS[key]] = type === 'down';
-  const target = () => S(document).active?.self ?? document.body ?? document.documentElement ?? document;
-  const fire = (name, extra = {}) => { const t = target(), n = keyCodeOf(key); return dispatch(S(t), t, makeEvent(KeyboardEvent, name, { bubbles: true, cancelable: true, composed: true, view: globalThis, key, code, keyCode: n, which: n, ...pointer.mods, ...extra })); };
+  const d = X.focused && X.focused.view ? X.focused : S(document), doc = d.self;
+  const target = () => inputTarget(d.active?.self ?? doc.body ?? doc.documentElement ?? doc);
+  const fire = (name, extra = {}) => { const t = target(), n = keyCodeOf(key); return dispatch(S(t), t, inputEvent(KeyboardEvent, name, { bubbles: true, cancelable: true, composed: true, view: inputView, key, code, keyCode: n, which: n, ...pointer.mods, ...extra })); };
   if (type === 'up') {
     const t = target(), go = fire('keyup');
     if (go && key === ' ' && ['button', 'input', 'summary'].includes(S(t).local) && !isEditable(S(t))) clickElement(S(t));
@@ -200,24 +204,24 @@ function keyDefault(s, self, key) {
   } else return;
   const max = parseInt(hAttr(s.id, 'maxlength'), 10);
   if (data !== null && max >= 0 && next.length > max) return;
-  if (!dispatch(s, self, makeEvent(InputEvent, 'beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: kind, data }))) return;
+  if (!dispatch(s, self, inputEvent(InputEvent, 'beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: kind, data }))) return;
   if (s.typedFrom === undefined) s.typedFrom = value;
   s.value = next; s.selection = [at, at];
-  dispatch(s, self, makeEvent(InputEvent, 'input', { bubbles: true, composed: true, inputType: kind, data }));
+  dispatch(s, self, inputEvent(InputEvent, 'input', { bubbles: true, composed: true, inputType: kind, data }));
 }
 /** `change` comes once, when the user leaves the field. */
 function commitChange(s) {
   if (s.typedFrom === undefined) return;
   const from = s.typedFrom;
   s.typedFrom = undefined;
-  if (from !== s.self.value) dispatch(s, s.self, makeEvent(Event, 'change', { bubbles: true }));
+  if (from !== s.self.value) dispatch(s, s.self, inputEvent(Event, 'change', { bubbles: true }));
 }
 function moveFocus(step) {
-  const list = hElements(S(document).id).map((id) => S(wrap(id))).filter((s) => { const t = parseInt(hAttr(s.id, 'tabindex'), 10); return t >= 0 || (Number.isNaN(t) && focusable(s)) ; });
+  const list = hElements((X.focused ?? S(document)).id).map((id) => S(wrap(id))).filter((s) => { const t = parseInt(hAttr(s.id, 'tabindex'), 10); return t >= 0 || (Number.isNaN(t) && focusable(s)) ; });
   const rank = (s) => { const t = parseInt(hAttr(s.id, 'tabindex'), 10); return t > 0 ? t : Infinity; };
   list.sort((a, b) => { const x = rank(a), y = rank(b); return x === y ? 0 : x - y; });
   if (list.length === 0) return;
-  const i = list.indexOf(S(document).active);
+  const i = list.indexOf((X.focused ?? S(document)).active);
   focusElement(list[i < 0 ? (step > 0 ? 0 : list.length - 1) : (i + step + list.length) % list.length]);
 }
 
@@ -226,4 +230,4 @@ hOn('touch', (type, node, x, y, id) => inputTouch(type, wrap(node), x, y, id));
 hOn('wheel', (node, x, y, dx, dy) => inputWheel(wrap(node), x, y, dx, dy));
 hOn('key', inputKey);
 // Only for our test runner: the same input, asked for by a test page.
-hOn('testInput', () => { oDefine(globalThis, '__intrare', { value: { mouse: inputMouse, touch: inputTouch, wheel: inputWheel, key: inputKey } }); });
+hOn('testInput', () => { oDefine(win, '__intrare', { value: { mouse: inputMouse, touch: inputTouch, wheel: inputWheel, key: inputKey } }); });

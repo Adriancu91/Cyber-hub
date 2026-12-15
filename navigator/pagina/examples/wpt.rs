@@ -10,7 +10,7 @@
 //! The failed files, with reasons, go to `/tmp/wpt-rezultate/picate.txt`.
 
 use cyber_pagina::arbore::Arbore;
-use cyber_pagina::{Limits, Page};
+use cyber_pagina::{Limits, Page, Resource};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
@@ -70,7 +70,18 @@ fn now() -> f64 {
     real + AHEAD.load(Ordering::Relaxed) as f64
 }
 
-fn load(url: &str) -> Option<String> {
+fn load(url: &str) -> Option<Resource> {
+    let name = url.split(['?', '#']).next()?;
+    let types = [
+        (".html", "text/html"), (".htm", "text/html"), (".xhtml", "application/xhtml+xml"), (".xht", "application/xhtml+xml"), (".xml", "application/xml"), (".svg", "image/svg+xml"),
+        (".js", "text/javascript"), (".css", "text/css"), (".txt", "text/plain"), (".png", "image/png"), (".gif", "image/gif"), (".jpg", "image/jpeg"), (".bmp", "image/bmp"), (".json", "application/json"),
+    ];
+    // Like the WPT server: the type comes from the extension. Its Python scripts are not run.
+    let content_type = types.iter().find(|t| name.ends_with(t.0))?.1.to_string();
+    Some(Resource { url: String::new(), content_type, body: load_text(url)? })
+}
+
+fn load_text(url: &str) -> Option<String> {
     let rest = url.split_once("://")?.1;
     let (host, path) = rest.split_at(rest.find('/')?);
     if !host.starts_with("web-platform.test") {

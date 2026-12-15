@@ -72,6 +72,16 @@ pub struct Rect {
     pub h: f64,
 }
 
+/// Something loaded from an address.
+#[derive(Clone, PartialEq, Debug)]
+pub struct Resource {
+    /// The final address, after redirects ("" = the one asked for).
+    pub url: String,
+    /// Media type without parameters, in lower case.
+    pub content_type: String,
+    pub body: String,
+}
+
 pub trait Pagina {
     // ---- reading the tree
     /// The document shown in this page.
@@ -133,8 +143,10 @@ pub trait Pagina {
     fn parse_fragment(&mut self, context: Node, html: &str) -> Node;
     /// Parses a whole text into the empty document `doc`; scripts are not run. An error = not well-formed XML.
     fn parse_document(&mut self, doc: Node, text: &str) -> Result<(), String>;
-    /// Goes on reading the page itself until a script has to run.
-    fn parser_resume(&mut self) -> ParserStop {
+    /// Starts reading `text` into the empty document `doc` of a frame; `parser_resume` does the work.
+    fn open_document(&mut self, _doc: Node, _text: &str) {}
+    /// Goes on reading document `doc` (the page or a frame) until a script has to run.
+    fn parser_resume(&mut self, _doc: Node) -> ParserStop {
         ParserStop::End
     }
 
@@ -180,8 +192,8 @@ pub trait Pagina {
     }
     /// One line of `console.log` and of uncaught errors.
     fn log(&mut self, _text: &str) {}
-    /// Text of an external script or style, by absolute address (B3; the asynchronous requests come with B4).
-    fn load_text(&mut self, _url: &str) -> Option<String> {
+    /// An external script or the page of a frame, by absolute address (the asynchronous requests come with B4).
+    fn load(&mut self, _url: &str) -> Option<Resource> {
         None
     }
 }
