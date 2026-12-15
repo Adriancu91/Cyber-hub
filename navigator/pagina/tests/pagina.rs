@@ -236,3 +236,29 @@ fn leaving_and_history() {
         assert!(p.may_leave());
     });
 }
+
+#[test]
+fn romanian_numbers_and_dates() {
+    run(|| {
+        let mut p = open(
+            "<script>const d = new Date(Date.UTC(2026, 11, 5, 19, 7, 9)), z = { timeZone: 'Europe/Bucharest' };
+            console.log((1234567.891).toLocaleString('ro-RO'), (0.1256).toLocaleString('ro-RO', { style: 'percent', maximumFractionDigits: 1 }), (1.005).toLocaleString('en-US', { maximumFractionDigits: 2 }));
+            console.log(new Intl.NumberFormat('ro-RO', { style: 'currency', currency: 'RON' }).format(1999.5), new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(-1999.5));
+            console.log(new Intl.NumberFormat('en', { notation: 'compact' }).format(1234567), Intl.NumberFormat('ro', { minimumFractionDigits: 2 }).format(7));
+            console.log(d.toLocaleString('ro-RO', z)); console.log(d.toLocaleDateString('ro-RO', { ...z, dateStyle: 'full' }));
+            console.log(new Intl.DateTimeFormat('en-US', { ...z, dateStyle: 'medium', timeStyle: 'short' }).format(d));
+            console.log(new Intl.DateTimeFormat('ro', { ...z, month: 'long', day: 'numeric' }).format(d), new Intl.DateTimeFormat('ro', z).formatToParts(d).length);
+            console.log(new Intl.RelativeTimeFormat('ro', { numeric: 'auto' }).format(-1, 'day'), new Intl.RelativeTimeFormat('ro').format(25, 'days'), new Intl.PluralRules('ro').select(20));
+            console.log(['țap', 'zid', 'tare', 'șase', 'sare', 'ăla', 'azi', 'Ana'].sort(new Intl.Collator('ro').compare).join(), 'a10'.localeCompare('a9', 'ro', { numeric: true }));
+            console.log(new Intl.ListFormat('ro').format(['unu', 'doi', 'trei']), [...new Intl.Segmenter().segment('e\\u0301👨‍👩‍👧a')].length);
+            try { new Intl.NumberFormat('ro', { style: 'currency' }) } catch (e) { console.log(e.name) } try { Intl.getCanonicalLocales('x_y') } catch (e) { console.log(e.name) }</script>",
+        );
+        assert_eq!(
+            lines(&mut p),
+            [
+                "1.234.567,891 12,6\u{a0}% 1.01", "1.999,50\u{a0}RON -$1,999.50", "1.2M 7,00", "05.12.2026, 21:07:09", "sâmbătă, 5 decembrie 2026", "Dec 5, 2026, 9:07\u{202f}PM", "5 decembrie 5",
+                "ieri peste 25 de zile other", "Ana,azi,ăla,sare,șase,tare,țap,zid 1", "unu, doi și trei 3", "TypeError", "RangeError"
+            ]
+        );
+    });
+}

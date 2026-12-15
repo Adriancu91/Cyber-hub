@@ -34,6 +34,7 @@ const VENDOR: &str = r#"
   d.in_automation = true;
   d.click = async (el) => { I.mouse('move', el, 1, 1, 0); I.mouse('down', el, 1, 1, 0); I.mouse('up', el, 1, 1, 0); await tick(); };
   d.send_keys = async (el, keys) => { el.focus(); for (const c of keys) { key('down', c); key('up', c); } await tick(); };
+  d.delete_all_cookies = async () => { console.log('@!cookies'); await tick(); };
   d.action_sequence = async (sources) => {
     const n = Math.max(0, ...sources.map((s) => s.actions.length)), state = new Map();
     for (let i = 0; i < n; i++) {
@@ -327,6 +328,7 @@ fn one(t: &str) {
         for l in lines {
             match l.strip_prefix("@@") {
                 Some(r) => return result(r, verbose),
+                None if l == "@!cookies" => page.page_mut().world.cookies.clear(),
                 None => println!("{l}"),
             }
         }

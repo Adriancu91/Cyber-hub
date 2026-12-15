@@ -328,7 +328,7 @@ function formEntries(form, submitter) {
       if (type === 'image') { const p = name ? `${name}.` : ''; out.push([`${p}x`, '0'], [`${p}y`, '0']); continue; }
       if (name === '') continue;
       if (s.local === 'select') { for (const o of selectedIds(s)) if (!hMatches(o, ':disabled')) out.push([usv(name), usv(wrap(o).value)]); continue; }
-      if (type === 'file') { out.push([usv(name), new File([], '', { type: 'application/octet-stream' })]); continue; }
+      if (type === 'file') { const l = s.files ? S(s.files).items : []; if (l.length) for (const f of l) out.push([usv(name), f]); else out.push([usv(name), new File([], '', { type: 'application/octet-stream' })]); continue; }
       if (s.local === 'object' || s.local === 'output' || s.local === 'fieldset') continue;
       if (type === 'hidden' && lower(name) === '_charset_') { out.push([name, 'UTF-8']); continue; }
       out.push([usv(name), usv(el.value).replace(/\r\n?|\n/g, '\r\n')]);

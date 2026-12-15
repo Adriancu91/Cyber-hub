@@ -201,6 +201,8 @@ function structuredClone(value) {
     if (branded(v)) {
       const s = S(v);
       if (s.exception) return keep(new DOMException(s.message, s.name));
+      if (s.blob) return keep(brand(oCreate(s.name !== undefined ? File.prototype : Blob.prototype), { ...s }));
+      if (s.port) return keep(v);
       if (s.w !== undefined && s.h !== undefined) return keep(new DOMRect(s.x, s.y, s.w, s.h));
       bad(tag);
     }

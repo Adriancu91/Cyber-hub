@@ -240,6 +240,7 @@ pub trait Pagina {
     fn now_ms(&mut self) -> f64 {
         0.0
     }
+    /// Used for `crypto.getRandomValues` too: it has to come from a source fit for secrets.
     fn random_u64(&mut self) -> u64 {
         0x9E37_79B9_7F4A_7C15
     }
