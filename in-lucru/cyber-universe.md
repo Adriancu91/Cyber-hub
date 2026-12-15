@@ -1,1 +1,1 @@
-liber · terminat 2026-12-15 18:06 · următorul pas: CI pe 9f9280c (722), prima rulare TUF și candidatul lui; wip/tuf-std pasul 3 când îl predă laboratorul; 2.3 c după forma releului; 1.9 după 1.6
+ocupat · început 2026-12-15 18:36 · sarcina: P6-482 rev-ul Cyber-GPU 5cfb7fa în candidatul pentru 1.6 (C-197 G1) · estimat gata: 20:16
