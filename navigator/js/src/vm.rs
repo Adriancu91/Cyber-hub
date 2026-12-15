@@ -298,6 +298,8 @@ pub struct Vm {
     pub jobs: alloc::collections::VecDeque<crate::promise::Job>,
     /// The module map: every module loaded so far (16.2.1.7 HostLoadImportedModule keeps them once per name).
     pub modules: Vec<crate::module::ModInst>,
+    /// IncrementModuleAsyncEvaluationCount.
+    pub module_async_count: u64,
     /// Name of the script being run (the referrer of `import()` in scripts).
     pub script_name: alloc::string::String,
     /// The legacy RegExp static values (input, lastMatch, lastParen, leftContext, rightContext, $1-$9);
@@ -380,6 +382,7 @@ impl Vm {
             host_objects: BTreeMap::new(),
             jobs: alloc::collections::VecDeque::new(),
             modules: Vec::new(),
+            module_async_count: 0,
             script_name: alloc::string::String::new(),
             regexp_statics: Vec::new(),
             cur_realm: 0,
@@ -1208,8 +1211,9 @@ impl Vm {
         let Some(v) = d.value.clone() else {
             return Ok(self.ordinary_define(o, self.k_length.clone(), d));
         };
+        // ArraySetLength converts twice: ToUint32, then ToNumber.
+        let len32 = to_uint32(self.to_number(&v)?);
         let n = self.to_number(&v)?;
-        let len32 = to_uint32(n);
         if len32 as f64 != n {
             return self.throw("RangeError", "Invalid array length");
         }
@@ -2396,8 +2400,11 @@ impl Vm {
             Binding::Unresolvable => Ok(None),
             Binding::Obj(o) => {
                 let k = PropKey::Str(name.clone());
-                if strict && !self.has_property(o, &k)? {
-                    return self.throw("ReferenceError", &alloc::format!("{} is not defined", name.to_rust()));
+                if !self.has_property(o, &k)? {
+                    if strict {
+                        return self.throw("ReferenceError", &alloc::format!("{} is not defined", name.to_rust()));
+                    }
+                    return Ok(Some(Value::Undefined));
                 }
                 Ok(Some(self.get(o, &k)?))
             }
@@ -2436,7 +2443,7 @@ impl Vm {
             }
             Binding::Obj(o) => {
                 let k = PropKey::Str(name.clone());
-                if strict && !self.has_property(o, &k)? {
+                if !self.has_property(o, &k)? && strict {
                     return self.throw("ReferenceError", &alloc::format!("{} is not defined", name.to_rust()));
                 }
                 self.put(&Value::Obj(o), k, v, strict)

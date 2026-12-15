@@ -31,6 +31,8 @@ mod base64;
 mod shadow;
 mod strings;
 mod temporal;
+mod normalize;
+mod normalize_tables;
 mod typed;
 mod value;
 pub mod vm;

@@ -1806,11 +1806,11 @@ fn array_shift(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Va
             let v = vm.get(o, &from)?;
             vm.put(&Value::Obj(o), key_n(k - 1.0), v, true)?;
         } else {
-            vm.delete(o, &key_n(k - 1.0))?;
+            delete_or_throw(vm, o, &key_n(k - 1.0))?;
         }
         k += 1.0;
     }
-    vm.delete(o, &key_n(len - 1.0))?;
+    delete_or_throw(vm, o, &key_n(len - 1.0))?;
     set_len(vm, o, len - 1.0)?;
     Ok(first)
 }
@@ -1832,7 +1832,7 @@ fn array_unshift(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Re
                 let v = vm.get(o, &from)?;
                 vm.put(&Value::Obj(o), to, v, true)?;
             } else {
-                vm.delete(o, &to)?;
+                delete_or_throw(vm, o, &to)?;
             }
             k -= 1.0;
         }
@@ -1949,14 +1949,14 @@ fn array_splice(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res
                 let v = vm.get(o, &from)?;
                 vm.put(&Value::Obj(o), to, v, true)?;
             } else {
-                vm.delete(o, &to)?;
+                delete_or_throw(vm, o, &to)?;
             }
             k += 1.0;
         }
         let mut k = len;
         while k > len - del + ic {
             vm.charge()?;
-            vm.delete(o, &key_n(k - 1.0))?;
+            delete_or_throw(vm, o, &key_n(k - 1.0))?;
             k -= 1.0;
         }
     } else if ic > del {
@@ -1969,7 +1969,7 @@ fn array_splice(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res
                 let v = vm.get(o, &from)?;
                 vm.put(&Value::Obj(o), to, v, true)?;
             } else {
-                vm.delete(o, &to)?;
+                delete_or_throw(vm, o, &to)?;
             }
             k -= 1.0;
         }
@@ -2225,6 +2225,11 @@ fn array_reduce(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res
     Ok(acc)
 }
 
+/// DeletePropertyOrThrow.
+fn delete_or_throw(vm: &mut Vm, o: ObjId, k: &PropKey) -> Res<()> {
+    if vm.delete(o, k)? { Ok(()) } else { vm.type_error("Cannot delete property") }
+}
+
 fn array_reverse(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let o = vm.to_object(&t)?;
     let len = len_of(vm, o)?;
@@ -2238,14 +2243,14 @@ fn array_reverse(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<
         let he = vm.has_property(o, &hk)?;
         let hv = if he { vm.get(o, &hk)? } else { Value::Undefined };
         if he {
-            vm.put(&Value::Obj(o), lk.clone(), hv, true)?;
-        } else {
-            vm.delete(o, &lk)?;
+            vm.put(&Value::Obj(o), lk, hv, true)?;
+        } else if le {
+            delete_or_throw(vm, o, &lk)?;
         }
         if le {
             vm.put(&Value::Obj(o), hk, lv, true)?;
-        } else {
-            vm.delete(o, &hk)?;
+        } else if he {
+            delete_or_throw(vm, o, &hk)?;
         }
         lo += 1.0;
     }
@@ -2291,7 +2296,7 @@ fn array_sort(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<V
     let mut k = n as f64;
     while k < len {
         vm.charge()?;
-        vm.delete(o, &key_n(k))?;
+        delete_or_throw(vm, o, &key_n(k))?;
         k += 1.0;
     }
     Ok(Value::Obj(o))
@@ -2433,14 +2438,14 @@ fn array_iter_next(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Re
         let piece = units[i..(i + n).min(units.len())].to_vec();
         if let Some(o) = vm.obj_mut(it) {
             if let Kind::ArrayIter { next, .. } = &mut o.kind {
-                *next += n as u32;
+                *next = idx + n as u32;
             }
         }
         return Ok(vm.create_iter_result(Value::Str(JsStr::from_units(piece)), false));
     }
     if let Some(o) = vm.obj_mut(it) {
         if let Kind::ArrayIter { next, .. } = &mut o.kind {
-            *next += 1;
+            *next = idx + 1;
         }
     }
     let v = match kind {
