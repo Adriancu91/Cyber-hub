@@ -1,0 +1,11 @@
+2026-12-15 06:19 tura 1
+**Acum ruleaza:** lista automata, pasul 3 din 5, un test pe placa (2000 de pasi, lot 6). Testul tocmai a pornit, deci inca nu sunt cifre de pasi, viteza sau pierderi.
+
+**Calculatorul:** pornit de doar 19 secunde. Memorie libera aproape toata (~130 GB), folosita ~40 MB. Nu am date despre temperatura.
+
+**Retea si discuri:** internet pe cablu, 100 Mb/s, merge. Discurile si stick-ul sunt vazute si montate. Cititorul de carduri e gol, nu e o problema.
+
+**Abateri mici:** placa de retea a raportat ca un pas de pornire nu s-a confirmat ("LAN_INIT_DONE nu a venit"), dar legatura functioneaza. Ultimul rand din jurnal e taiat la jumatate, asa ca nu se vede lista completa a testelor.
+
+**Siguranta:** oprirea de urgenta e activa, iar testarea are o limita de 1 ora.
+
