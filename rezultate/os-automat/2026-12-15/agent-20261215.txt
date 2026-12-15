@@ -50,3 +50,10 @@
 - Un proces (firul 9) a fost oprit fortat (cod -9).
 - La pasul `i8e-golden` au fost refuzate 11 scrieri in afara zonei permise. Lantul a trecut totusi.
 
+2026-12-15 07:18 tura 1
+- **Ce ruleaza:** calculatorul a pornit acum 5 secunde. Lista automata e la ultimul pas (2 din 2): un test al placii, pornit cu 8000 de pasi. Nu are inca cifre de pasi, viteza sau pierderi.
+- **Memorie:** aproape toata e libera (circa 130 GB), sistemul foloseste doar circa 49 MB. Temperatura nu apare in date.
+- **Internet:** merge prin cablu la 100 Mb/s. Stick-ul si cele doua discuri sunt vazute si montate.
+- **De urmarit:** la pornirea placii de retea, un semnal asteptat nu a venit („LAN_INIT_DONE nu a venit”), desi legatura functioneaza. Pasii de pornire pentru aceasta placa au fost testati doar pe simulare, nu pe calculator real.
+- **Normal:** cititorul de carduri e gol si a fost sarit. Sunetul e oprit pana il pornesti tu. Oprirea de urgenta e activa, cu limita de 1 ora.
+
