@@ -270,6 +270,8 @@ for (const name of ('Atomic AutoComplete BrailleLabel BrailleRoleDescription Bus
     set [prop](v) { const s = E(this); if (v === null || v === undefined) dropAttr(s, null, attr); else changeAttr(s, null, null, attr, str(v)); },
   }, prop);
   oDefine(Element.prototype, prop, { ...d, enumerable: true });
+  // On ElementInternals they are the defaults of a custom element, without attributes.
+  oDefine(ElementInternals.prototype, prop, { ...oGetDesc({ get [prop]() { return S(this).aria[prop] ?? null; }, set [prop](v) { S(this).aria[prop] = strOrNull(v); } }, prop), enumerable: true });
 }
 member(Element, {
   checkVisibility(options = undefined) {

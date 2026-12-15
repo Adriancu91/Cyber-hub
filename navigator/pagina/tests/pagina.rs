@@ -436,3 +436,17 @@ fn answers_in_pieces() {
     assert_eq!(again.len(), 1);
     assert!(again[0].headers.contains(&("Last-Event-ID".to_string(), "7".to_string())));
 }
+
+/// Custom elements: callbacks run when the operation that caused them ends; ElementInternals puts the element in its form.
+#[test]
+fn custom_elements_and_forms() {
+    let mut p = open("<form id=f><fieldset id=s><x-camp name=oras></x-camp></fieldset><input type=checkbox id=b></form><script>const l = [];\
+        customElements.define('x-camp', class extends HTMLElement { static formAssociated = true; static observedAttributes = ['a'];\
+          constructor() { super(); this.i = this.attachInternals(); this.i.setFormValue('Iași'); this.i.states.add('nou'); }\
+          connectedCallback() { l.push('c' + this.childNodes.length); } attributeChangedCallback(n, o, v) { l.push(n + o + v); }\
+          formAssociatedCallback(f) { l.push(f ? f.id : '-'); } formDisabledCallback(d) { l.push(d); } });\
+        const x = document.querySelector('x-camp'); l.push(new FormData(f).get('oras'), x.matches(':state(nou):defined:enabled')); s.disabled = true; l.push([...new FormData(f)].length, x.matches(':disabled'));\
+        x.setAttribute('a', 1); const d = document.createElement('div'); d.innerHTML = '<x-camp a=2><b></b></x-camp>'; l.push('gata'); document.body.append(d); d.remove();\
+        b.click(); l.push(document.querySelector('input:checked') === b); b.focus(); l.push(b.matches(':focus'), f.matches(':focus-within')); console.log(l.join());</script>");
+    assert_eq!(lines(&mut p), ["c0,f,Iași,true,true,0,true,anull1,gata,anull2,c1,true,true,true"]);
+}

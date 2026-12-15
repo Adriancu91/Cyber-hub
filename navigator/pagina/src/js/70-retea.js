@@ -326,6 +326,7 @@ function formEntries(form, submitter) {
     for (const id of formControls(form, true)) {
       const el = wrap(id), s = S(el), type = el.type;
       if (hMatches(id, ':disabled')) continue;
+      if (isFace(s)) { if (!faceDisabled(s)) out.push(...faceEntries(s)); continue; }
       if (hQuery(form.id, 'datalist', true).length && hMatches(id, 'datalist *')) continue;
       if (s.local === 'button' || ['submit', 'reset', 'button', 'image'].includes(type)) { if (el !== submitter) continue; }
       if ((type === 'checkbox' || type === 'radio') && s.local === 'input' && !isChecked(s)) continue;

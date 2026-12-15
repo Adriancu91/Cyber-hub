@@ -21,6 +21,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/10-evenimente.js"),
     include_str!("js/20-noduri.js"),
     include_str!("js/30-elemente.js"),
+    include_str!("js/32-proprii.js"),
     include_str!("js/40-documente.js"),
     include_str!("js/45-xpath.js"),
     include_str!("js/50-intervale.js"),
@@ -36,6 +37,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/85-intl.js"),
     include_str!("js/86-baze.js"),
     include_str!("js/95-intrare.js"),
+    include_str!("js/96-reactii.js"),
     include_str!("js/97-lucratori.js"),
 ];
 
@@ -51,7 +53,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, loadScript, database, setDatabase, dropDatabase,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
 );
 
 /// The engine's host: the page, plus the functions the prelude has registered.
@@ -65,6 +67,8 @@ pub struct Bridge<P: Pagina> {
     watch: u8,
     /// The `:target` element of each document.
     targets: BTreeMap<Node, Node>,
+    /// The element that has the focus.
+    focus: Option<Node>,
     /// What the `blob:` addresses of the page hold.
     local: Local,
 }
@@ -326,12 +330,12 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::query => {
                 let Some(l) = self.selector(text(a, 1)) else { return Ok(V::Null) };
-                let cx = Ctx::new(Some(n), self.target_of(n));
+                let cx = Ctx::new(Some(n), self.target_of(n), self.focus);
                 list(l.select(&self.page, n, &cx, flag(a, 2)))
             }
             Op::matches => {
                 let Some(l) = self.selector(text(a, 1)) else { return Ok(V::Null) };
-                V::Bool(l.matches(&self.page, n, &Ctx::new(node(a, 2).or(Some(n)), self.target_of(n))))
+                V::Bool(l.matches(&self.page, n, &Ctx::new(node(a, 2).or(Some(n)), self.target_of(n), self.focus)))
             }
             Op::byTag => {
                 // (root, qualified name): getElementsByTagName; (root, local, namespace or null for any, true): …NS.
@@ -625,6 +629,27 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Undefined
             }
             Op::loadText => self.load(text(a, 0)).map_or(V::Null, |r| V::String(r.body)),
+            Op::field => {
+                let value = match a.get(1) {
+                    Some(V::String(t)) => Some(t.as_str()),
+                    _ => None,
+                };
+                let checked = match a.get(2) {
+                    Some(V::Bool(b)) => Some(*b),
+                    _ => None,
+                };
+                p.set_field(n, value, checked, flag(a, 3));
+                V::Undefined
+            }
+            Op::focus => {
+                self.focus = node(a, 0);
+                p.focused(self.focus);
+                V::Undefined
+            }
+            Op::marks => {
+                p.set_marks(n, text(a, 1));
+                V::Undefined
+            }
             // (media type, text) of a script that a worker needs at once.
             Op::loadScript => self.load(text(a, 0)).map_or(V::Null, |r| V::List(alloc::vec![V::String(r.content_type), V::String(r.body)])),
             Op::blobKeep => {
@@ -706,7 +731,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), local: Local::default() }, limits);
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), focus: None, local: Local::default() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
             None => cache.insert(engine.compile_prelude(&prelude())?).clone(),

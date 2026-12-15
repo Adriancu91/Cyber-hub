@@ -35,6 +35,8 @@ struct Item {
     system_id: String,
     attrs: Vec<Attr>,
     content: Option<Node>,
+    marks: String,
+    checked: Option<bool>,
     html: bool,
     quirks: bool,
 }
@@ -57,6 +59,8 @@ pub struct World {
     pub sockets: Vec<(u32, String)>,
     /// What sites keep with `indexedDB`: (origin, name) → bytes.
     pub databases: alloc::collections::BTreeMap<(String, String), Vec<u8>>,
+    /// What the fields of the page were told to show.
+    pub fields: Vec<(Node, Option<String>)>,
     pub exchange: Option<fn(&Request) -> Option<Response>>,
     /// The size of a window in which everything scrolls without limits (our own tests; there is no layout here).
     pub window: Option<(f64, f64)>,
@@ -139,6 +143,8 @@ impl Arbore {
             system_id: String::new(),
             attrs: Vec::new(),
             content: None,
+            marks: String::new(),
+            checked: None,
             html: false,
             quirks: false,
         });
@@ -148,6 +154,23 @@ impl Arbore {
 }
 
 impl Pagina for Arbore {
+    fn set_marks(&mut self, el: Node, words: &str) {
+        if let Some(i) = self.at_mut(el) {
+            i.marks = words.to_string();
+        }
+    }
+    fn marks(&self, el: Node) -> &str {
+        self.at(el).map_or("", |i| &i.marks)
+    }
+    fn set_field(&mut self, el: Node, value: Option<&str>, checked: Option<bool>, _indeterminate: bool) {
+        if let Some(i) = self.at_mut(el) {
+            i.checked = checked;
+            self.world.fields.push((el, value.map(String::from)));
+        }
+    }
+    fn field_checked(&self, el: Node) -> Option<bool> {
+        self.at(el).and_then(|i| i.checked)
+    }
     fn database(&mut self, origin: &str, prefix: &str) -> Option<Vec<(String, Vec<u8>)>> {
         Some(self.world.databases.iter().filter(|(k, _)| k.0 == origin && k.1.starts_with(prefix)).map(|(k, v)| (k.1.clone(), v.clone())).collect())
     }

@@ -207,7 +207,7 @@ function keyDefault(s, self, key) {
   if (data !== null && max >= 0 && next.length > max) return;
   if (!dispatch(s, self, inputEvent(InputEvent, 'beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: kind, data }))) return;
   if (s.typedFrom === undefined) s.typedFrom = value;
-  s.value = next; s.typed = true; s.selection = [at, at];
+  s.value = next; s.typed = true; s.selection = [at, at]; showField(s);
   dispatch(s, self, inputEvent(InputEvent, 'input', { bubbles: true, composed: true, inputType: kind, data }));
 }
 /** `change` comes once, when the user leaves the field. */

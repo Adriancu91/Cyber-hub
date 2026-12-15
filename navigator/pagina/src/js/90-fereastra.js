@@ -505,7 +505,7 @@ function pageState(id, state) {
 if (!frame) {
   const on = (name, f) => hOn(name, (...a) => { if (X.freshTxs) endFresh(); return f(...a); });
   on('prepare', (id) => { X.version++; return prepareScript(S(wrap(id))); });
-  on('parsed', parsed);
+  on('parsed', withReactions(parsed));
   on('scriptStart', (id, module) => { X.version++; const d = docState(S(wrap(id))); d.currentScript = module ? null : wrap(id); d.writePoint = null; X.running = d.view ?? win; X.depth++; });
   on('scriptEnd', (id, ok, external) => { if (X.depth > 0) X.depth--; docState(S(wrap(id))).currentScript = null; X.running = win; if (external) fireOn(wrap(id), ok ? 'load' : 'error'); });
   on('nextScript', () => waitingScripts.shift());

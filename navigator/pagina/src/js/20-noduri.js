@@ -173,7 +173,7 @@ function adoptInto(node, doc) {
   if (hParent(node.id) !== null) removeNode(node);
   if (node.templateHost && node.keepHost) return;
   if (hOwner(node.id) !== doc) {
-    const list = X.customElementsUsed ? inclusiveDescendants(node.id) : null;
+    const list = X.customElementsUsed ? shadowInclusive(node.id) : null;
     const old = hOwner(node.id);
     hAdopt(node.id, doc);
     adoptShadows(node.id, doc);

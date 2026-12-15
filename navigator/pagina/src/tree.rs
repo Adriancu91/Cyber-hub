@@ -189,6 +189,22 @@ pub trait Pagina {
     /// Changes the value of the attribute (`ns`, `local`), or adds it at the end.
     fn set_attr(&mut self, el: Node, ns: &str, prefix: &str, local: &str, value: &str);
     fn remove_attr(&mut self, el: Node, ns: &str, local: &str);
+    /// What the pseudo-classes need to know about a custom element, as words: "defined", "enabled", "disabled",
+    /// "valid", "invalid", "state:x" (`:state(x)`, percent-encoded). An element with a `-` in its name and without
+    /// "defined" is not `:defined` yet: many sites hide it until then.
+    fn set_marks(&mut self, _el: Node, _words: &str) {}
+    fn marks(&self, _el: Node) -> &str {
+        ""
+    }
+    /// What a field holds now, when a script or the user has changed it: from here on this is shown, not what the
+    /// attributes say (`None` = the attributes again). `checked` is for check boxes, radio buttons and options.
+    fn set_field(&mut self, _el: Node, _value: Option<&str>, _checked: Option<bool>, _indeterminate: bool) {}
+    /// The last `checked` of `set_field`.
+    fn field_checked(&self, _el: Node) -> Option<bool> {
+        None
+    }
+    /// The element that gets the keys now (`None` = the page itself).
+    fn focused(&mut self, _el: Option<Node>) {}
     /// The content fragment of an HTML `template` element.
     fn template_content(&mut self, _el: Node) -> Option<Node> {
         None
