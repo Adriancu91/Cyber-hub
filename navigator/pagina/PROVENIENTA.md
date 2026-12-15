@@ -16,3 +16,12 @@ Aceleași reguli ca la motor (`navigator/CLAUDE.md` §3): scriem după standarde
 | 2026-12-15 | `src/encoding.rs` (numele codificărilor) | WHATWG Encoding | CC BY 4.0 | lista de nume |
 | 2026-12-15 | `src/sha2.rs` | FIPS 180-4 | domeniu public | algoritmul; constantele se calculează din numere prime |
 | 2026-12-15 | testele | web-platform-tests, commit `77889c94` | BSD 3-clause | doar rulate, nu copiate în hub |
+| 2026-12-15 | `src/js/45-xpath.js` | W3C XPath 1.0; partea `document.evaluate` din WHATWG DOM | W3C; CC BY 4.0 | gramatica și funcțiile |
+| 2026-12-15 | `src/js/71-fluxuri.js`, fluxurile din `70` | WHATWG Streams; fluxurile de text din WHATWG Encoding | CC BY 4.0 | stările și ordinea pașilor |
+| 2026-12-15 | `src/js/72-socket.js` | WHATWG WebSockets | CC BY 4.0 | purtarea obiectului; protocolul e al paginii |
+| 2026-12-15 | `src/js/75-stiluri.js` | W3C CSSOM | W3C | obiectele foilor de stil |
+| 2026-12-15 | `src/js/80-diverse.js` | W3C Intersection Observer, Resize Observer, Web Cryptography (doar `digest` și numere la întâmplare); WHATWG HTML (canale de mesaje, `DataTransfer`) | W3C; CC BY 4.0 | algoritmii |
+| 2026-12-15 | `src/js/85-intl.js` | ECMA-402 pentru forma obiectelor; formele de scriere în română și engleză, din cunoaștere generală (inclusiv a formelor din CLDR; fișierele lui nu au fost deschise) | Ecma | forma; numele de zile și luni scrise de noi |
+| 2026-12-15 | `src/js/88-ecran.js` | W3C Media Queries 4, CSSOM View, User Timing, Performance Timeline, WAI-ARIA (numele proprietăților) | W3C | algoritmii |
+| 2026-12-15 | `src/cookies.rs` | IETF RFC 6265bis; lista de sufixe publice e una scurtă, scrisă de noi (nu Public Suffix List) | IETF | algoritmii |
+| 2026-12-15 | `src/local.rs` | WHATWG Fetch (`data:`), Infra (base64), W3C File API (`blob:`) | CC BY 4.0; W3C | algoritmii |
