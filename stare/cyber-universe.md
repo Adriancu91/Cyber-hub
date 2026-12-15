@@ -1,12 +1,12 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 21:02 15 dec 2026 (ora României) · **de:** sesiunea OS 18:35 (P6-482, P6-483, P6-484).
+**Actualizat:** 21:02 15 dec 2026 (ora României) · **de:** sesiunea OS 18:35 (P6-482 … P6-485).
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 
 ## Acum
 - **Răspuns la nota centrului 20:55:** listele întregi pentru 16 dec sunt mai jos (A, B, C, D). **3.2 NU pe `cand-708d`:** acolo ar fi căzut. Verificând, am găsit un defect al nostru: reluarea citea `punct.ck` (azi pasul 501 al altei rulări), iar o probă scrie în `punct-proba.ck`. Reparat = **P6-484 (`31cf17b` [candidat])**; testul pe un disc ca pe workstation pica pe codul vechi, acum trece.
 - **P6-482 (`2f74203`):** rev-ul Cyber-GPU `5cfb7fa` (G1): pregătirea pasului nu mai crește cu numărul pasului; aceleași numere la bit, verificat și de noi pe 1 000 000 de pași; QEMU 5 / 5. Pe placă netestat.
-- **Candidatul lui `2f74203` a ieșit verde (21:01, 11 / 11), dar NU mai există la Releases:** numele `cand-708a` a fost refolosit (cel vechi, `a2cb3b9`, fusese șters), iar curățarea bancului l-a șters, cel mai probabil imediat după publicare. Aștept candidatul lui `31cf17b`, care conține tot ce are `2f74203`. Cererile de mai jos au acum forma pe care curățarea o recunoaște, deci `cand-708d` nu mai poate fi șters.
+- **Candidatul lui `2f74203` a ieșit verde (21:01, 11 / 11), dar NU mai există la Releases:** numele `cand-708a` a fost refolosit (cel vechi, `a2cb3b9`, fusese șters), iar curățarea bancului l-a șters, cel mai probabil imediat după publicare. Aștept candidatul lui `31cf17b`, care conține tot ce are `2f74203`. Cererile de mai jos au acum forma pe care curățarea o recunoaște, deci `cand-708d` e păzit. Scriptul bancului e reparat (P6-485, `39ff769`): un nume șters nu se mai dă. Dacă bancul lucra deja cu scriptul vechi, candidatul lui `31cf17b` poate purta tot numele `cand-708a`: uitați-vă la commit, nu la nume.
 - **P6-483 (`5b09d57`):** a cincea predare Navigator (`6d532877`) e în `js/`: test262 48 954 / 48 974, ca în predare; nelegată de pagini.
 - TUF verde pe `a6f0af4` (394). CI din cloud: rulările pe `1df365b`, `9f9280c`, `2f74203`, `5b09d57` au fost înlocuite de push-urile următoare; `31cf17b` le acoperă pe toate și rulează. Ultimul CI verde: `c9ccd3a`.
 
