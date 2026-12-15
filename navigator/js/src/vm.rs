@@ -6435,7 +6435,7 @@ impl Vm {
         let mut cur = this;
         let getter = loop {
             let obj = self.obj(cur);
-            if !plain_names(&obj.kind) {
+            if !plain_names(&obj.kind) && !word_on_typed(&obj.kind, k) {
                 return Ok(false);
             }
             match obj.props.find_str(k) {
@@ -6447,8 +6447,17 @@ impl Vm {
                 },
             }
         };
-        if !matches!(&self.obj(getter).kind, Kind::Function(c) if !c.is_class_ctor) {
-            return Ok(false);
+        match &self.obj(getter).kind {
+            Kind::Native { .. } => {
+                let v = self.call(&Value::Obj(getter), Value::Obj(this), &[])?;
+                if !keep {
+                    self.pop();
+                }
+                self.push(v);
+                return Ok(true);
+            }
+            Kind::Function(c) if !c.is_class_ctor => {}
+            _ => return Ok(false),
         }
         if !keep {
             self.pop();
@@ -6793,6 +6802,12 @@ fn plain_names(kind: &Kind) -> bool {
     !matches!(kind, Kind::Proxy { .. } | Kind::Namespace(_) | Kind::Host(_) | Kind::TypedArray(_))
 }
 
+/// A typed array, asked for a name that cannot be a number (`length`; not `Infinity`, `NaN`, `-0`)?
+#[inline]
+fn word_on_typed(kind: &Kind, k: &JsStr) -> bool {
+    matches!(kind, Kind::TypedArray(_)) && matches!(k.units().first(), Some(0x61..=0x7A))
+}
+
 /// Names that begin like a number go the general way (array indices, the numeric keys of typed arrays).
 #[inline]
 fn index_like(k: &JsStr) -> bool {
@@ -6808,7 +6823,7 @@ fn named_get(objects: &[Option<Object>], o: ObjId, k: &JsStr, hint: Option<&core
     let mut cur = o;
     loop {
         let obj = objects.get(cur.0 as usize)?.as_ref()?;
-        if !plain_names(&obj.kind) {
+        if !plain_names(&obj.kind) && !word_on_typed(&obj.kind, k) {
             return None;
         }
         match obj.props.find_hint(k, hint) {
