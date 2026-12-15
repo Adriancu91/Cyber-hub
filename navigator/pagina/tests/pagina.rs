@@ -335,3 +335,18 @@ fn web_socket() {
         assert_eq!(asked, ["open wss://exemplu.ro/viu a", "text salut", "bytes A", "close 1000 pa"]);
     });
 }
+
+#[test]
+fn streams_and_transferred_buffers() {
+    let mut p = open("<script>(async () => {\
+        const up = new TransformStream({ transform(c, k) { k.enqueue(c.toUpperCase()) } });\
+        const src = new ReadableStream({ start(c) { for (const t of ['un', ' doi', ' ț']) c.enqueue(t); c.close() } });\
+        let out = ''; for await (const t of src.pipeThrough(up).pipeThrough(new TextEncoderStream()).pipeThrough(new TextDecoderStream())) out += t; console.log(out);\
+        const seen = []; await new Response('abcdef').body.pipeTo(new WritableStream({ write(c) { seen.push(c.length) }, close() { seen.push('gata') } })); console.log(seen.join());\
+        const r = new Blob(['abcdef']).stream().getReader({ mode: 'byob' }); const a = await r.read(new Uint8Array(4)), b = await r.read(new Uint8Array(4)), c = await r.read(new Uint8Array(4)); console.log(a.value.length, b.value.length, c.done);\
+        const [x, y] = new Response('tee').body.tee(); console.log(await new Response(x).text(), await new Response(y).text());\
+        const buf = new ArrayBuffer(8), copy = structuredClone({ v: new Uint8Array(buf) }, { transfer: [buf] }); console.log(buf.byteLength, copy.v.length);\
+        await new ReadableStream({ pull(c) { c.enqueue(1) } }).pipeTo(new WritableStream({ write() { throw new RangeError('plin') } })).catch(e => console.log(e.message));\
+        })()</script>");
+    assert_eq!(lines(&mut p), ["UN DOI Ț", "6,gata", "4 2 true", "tee tee", "0 8", "plin"]);
+}
