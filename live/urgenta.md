@@ -7,3 +7,4 @@ Format: `- <nr> · nou · opreste|opreste-acum|reporneste · <motiv scurt>`
 
 
 - 1 · gata · opreste · proba C-200 (cand-691c, testul 2) · 2026-12-14 18:15 · rezultat: oprire sigura dupa 67 s: lucrul s-a incheiat (punctul de control si raportul scrise de el); repornesc (Windows revine)
+- 2 · nou · opreste-acum · proba C-200 nivelul 2 (cand-708a)
