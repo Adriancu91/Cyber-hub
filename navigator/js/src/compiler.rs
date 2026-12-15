@@ -353,7 +353,6 @@ pub struct FuncTemplate {
     pub is_generator: bool,
     pub strict: bool,
     pub is_arrow: bool,
-    pub source: JsStr,
     /// The function uses `arguments`.
     pub uses_arguments: bool,
     /// Slot of the `arguments` binding in the function scope.
@@ -1293,6 +1292,7 @@ impl Compiler {
             strict: true,
             start: 0,
             end: 0,
+            text: Rc::default(),
         });
         self.next_module = Some((imports, index));
         let t = self.compile_function(&func, Some(""))?;
@@ -1506,7 +1506,6 @@ impl Compiler {
             is_generator: func.is_generator,
             strict: func.strict,
             is_arrow,
-            source: JsStr::from_str(""),
             uses_arguments,
             arguments_slot,
             simple_params: simple_params(func),
@@ -2860,8 +2859,17 @@ impl Compiler {
     }
 
     /// Evaluates a member-expression assignment target before its value (pushes obj [key]); returns the kind
-    /// for `finish_target`: 0 = not a member (assigned by `pattern_target`), 1 = named, 2 = computed.
-    fn prep_target(&mut self, t: &Pattern, binding: bool) -> CR<u8> {
+    /// for `finish_target`: 0 = not a member (assigned by `pattern_target`), 1 = named, 2 = computed, 3 = private,
+    /// 4 = a name resolved at run time.
+    fn prep_target(&mut self, t: &Pattern, init: bool, binding: bool) -> CR<u8> {
+        // A name found only at run time is resolved before the value is read (it may be a `with` object).
+        if let (false, Some(n)) = (init, target_name(t)) {
+            if self.resolve(n).is_none() {
+                let k = self.name(n);
+                self.emit(Op::ResolveRef(k));
+                return Ok(4);
+            }
+        }
         if binding {
             return Ok(0);
         }
@@ -2909,6 +2917,12 @@ impl Compiler {
                 }
                 Ok(())
             }
+            (4, _) => {
+                let k = self.name(target_name(t).unwrap_or(""));
+                self.emit(Op::SetNameRef { name: k, strict });
+                self.emit(Op::Pop);
+                Ok(())
+            }
             _ => self.pattern_target(t, init, binding),
         }
     }
@@ -2947,7 +2961,7 @@ impl Compiler {
                         self.emit(Op::Pop);
                     }
                     self.set_hidden(kslot);
-                    let kind = self.prep_target(target, binding)?;
+                    let kind = self.prep_target(target, init, binding)?;
                     self.get_hidden(src);
                     self.get_hidden(kslot);
                     self.emit(Op::GetElem);
@@ -2957,7 +2971,7 @@ impl Compiler {
                     self.finish_target(target, kind, init, binding)?;
                 }
                 if let (Some(r), Some(ks)) = (rest, keys_slot) {
-                    let kind = self.prep_target(r, binding)?;
+                    let kind = self.prep_target(r, init, binding)?;
                     self.emit(Op::NewObject);
                     self.get_hidden(src);
                     self.get_hidden(ks);
@@ -2988,7 +3002,7 @@ impl Compiler {
                             self.emit(Op::Pop);
                         }
                         Some((t, d)) => {
-                            let kind = self.prep_target(t, binding)?;
+                            let kind = self.prep_target(t, init, binding)?;
                             self.emit(Op::IterNextOrUndef { it: code });
                             if let Some(d) = d {
                                 self.default_value(d, pattern_name(t))?;
@@ -2998,7 +3012,7 @@ impl Compiler {
                     }
                 }
                 if let Some(r) = rest {
-                    let kind = self.prep_target(r, binding)?;
+                    let kind = self.prep_target(r, init, binding)?;
                     self.emit(Op::IterRest { it: code });
                     self.finish_target(r, kind, init, binding)?;
                 }
@@ -4187,6 +4201,7 @@ impl Compiler {
                     strict: true,
                     start: c.start,
                     end: c.end,
+                    text: c.text.clone(),
                 })
             }
         };
@@ -4474,6 +4489,18 @@ fn is_anonymous_fn(e: &Expr) -> bool {
         Expr::Function(f) => f.name.is_none(),
         Expr::Class(c) => c.name.is_none(),
         _ => false,
+    }
+}
+
+/// The name a destructuring target writes to, if it is one.
+fn target_name(p: &Pattern) -> Option<&str> {
+    match p {
+        Pattern::Ident(n) => Some(n.as_str()),
+        Pattern::Expr(e) => match strip_paren(e) {
+            Expr::Ident(n) => Some(n.as_str()),
+            _ => None,
+        },
+        _ => None,
     }
 }
 

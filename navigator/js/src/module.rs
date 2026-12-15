@@ -14,7 +14,7 @@ use alloc::vec::Vec;
 #[derive(Clone, Debug)]
 pub struct Request {
     pub specifier: String,
-    /// The module type: 0 JavaScript, 1 JSON, 2 text (`with { type: "..." }`).
+    /// The module type: 0 JavaScript, 1 JSON, 2 text, 3 bytes (`with { type: "..." }`).
     pub json: u8,
     /// Requested with `import defer`: linked, but evaluated only on first use of its namespace.
     pub defer: bool,
@@ -72,13 +72,14 @@ fn syntax(msg: &str) -> JsError {
 fn request_of(reqs: &mut Vec<Request>, spec: &Str16, attrs: &[(ModuleName, Str16)], defer: bool) -> Result<usize, JsError> {
     let mut json = 0;
     for (k, v) in attrs {
-        // HostGetSupportedImportAttributes: only `type` is supported, with the values "json" and "text".
+        // HostGetSupportedImportAttributes: only `type` is supported, with the values "json", "text" and "bytes".
         if name_of(k) != "type" {
             return Err(syntax("unsupported import attribute"));
         }
         json = match String::from_utf16_lossy(v).as_str() {
             "json" => 1,
             "text" => 2,
+            "bytes" => 3,
             _ => return Err(syntax("unsupported module type")),
         };
     }
@@ -255,6 +256,8 @@ pub struct ModInst {
     pub rec: ModuleRecord,
     pub prog: Option<Program>,
     pub json_text: Option<String>,
+    /// The contents of a `bytes` module, until it is instantiated.
+    pub bytes: Vec<u8>,
     /// The requested modules are loaded (rec.loaded is complete).
     pub fetched: bool,
     /// The module body: a generator object suspended at its start (InitializeEnvironment done).
@@ -312,6 +315,7 @@ fn new_inst(rec: ModuleRecord, prog: Option<Program>, json_text: Option<String>)
         rec,
         prog,
         json_text,
+        bytes: Vec::new(),
         fetched: false,
         body: Value::Undefined,
         env: None,
@@ -333,7 +337,16 @@ fn new_inst(rec: ModuleRecord, prog: Option<Program>, json_text: Option<String>)
 
 /// Finds or loads module `specifier` (as JSON or not) requested from `referrer`; returns its index.
 fn fetch_one(vm: &mut Vm, specifier: &str, referrer: &str, json: u8) -> Res<usize> {
-    let Some((resolved, source)) = vm.host.load_module(specifier, referrer) else {
+    let mut bytes = Vec::new();
+    let loaded = if json == 3 {
+        vm.host.load_module_bytes(specifier, referrer).map(|(name, data)| {
+            bytes = data;
+            (name, String::new())
+        })
+    } else {
+        vm.host.load_module(specifier, referrer)
+    };
+    let Some((resolved, source)) = loaded else {
         let e = vm.make_error("TypeError", &alloc::format!("Cannot find module '{specifier}'"));
         return Err(e);
     };
@@ -346,6 +359,7 @@ fn fetch_one(vm: &mut Vm, specifier: &str, referrer: &str, json: u8) -> Res<usiz
         }
         let mut i = new_inst(ModuleRecord { name: resolved, json, ..ModuleRecord::default() }, None, Some(source));
         i.fetched = true;
+        i.bytes = bytes;
         i
     } else {
         let prog = match crate::parser::parse_program(&source, true, vm.limits.max_nesting) {
@@ -466,7 +480,10 @@ fn instantiate(vm: &mut Vm, m: usize) -> Res<()> {
         return Ok(());
     }
     if let Some(text) = vm.modules[m].json_text.clone() {
-        let v = if vm.modules[m].rec.json == 2 {
+        let v = if vm.modules[m].rec.json == 3 {
+            let data = core::mem::take(&mut vm.modules[m].bytes);
+            crate::typed::immutable_bytes(vm, &data)?
+        } else if vm.modules[m].rec.json == 2 {
             Value::Str(JsStr::from_str(&text))
         } else {
             crate::json::json_parse(vm, Value::Undefined, &[Value::Str(JsStr::from_str(&text))], None)?
@@ -904,7 +921,7 @@ fn drain_until(vm: &mut Vm, p: ObjId) -> Res<()> {
         if matches!(&vm.obj(p).kind, Kind::Promise(ps) if ps.state != 0) {
             return Ok(());
         }
-        let Some(job) = vm.jobs.pop_front() else { return Ok(()) };
+        let Some(job) = vm.next_job() else { return Ok(()) };
         vm.charge()?;
         if let Err(e) = crate::promise::run_job(vm, job) {
             if vm.fatal.is_some() {
@@ -983,6 +1000,7 @@ pub fn dynamic_import(vm: &mut Vm, referrer: String, spec: Value, opts: Option<V
                         json = match v.as_str() {
                             "json" => 1,
                             "text" => 2,
+                            "bytes" => 3,
                             _ => return vm.type_error("Unsupported module type"),
                         };
                     }

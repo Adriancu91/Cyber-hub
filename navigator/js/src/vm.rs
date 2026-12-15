@@ -298,6 +298,8 @@ pub struct Vm {
     pub jobs: alloc::collections::VecDeque<crate::promise::Job>,
     /// The module map: every module loaded so far (16.2.1.7 HostLoadImportedModule keeps them once per name).
     pub modules: Vec<crate::module::ModInst>,
+    /// Pending Atomics.waitAsync calls.
+    pub waits: Vec<crate::typed::AsyncWait>,
     /// IncrementModuleAsyncEvaluationCount.
     pub module_async_count: u64,
     /// Name of the script being run (the referrer of `import()` in scripts).
@@ -382,6 +384,7 @@ impl Vm {
             host_objects: BTreeMap::new(),
             jobs: alloc::collections::VecDeque::new(),
             modules: Vec::new(),
+            waits: Vec::new(),
             module_async_count: 0,
             script_name: alloc::string::String::new(),
             regexp_statics: Vec::new(),
@@ -1645,6 +1648,12 @@ impl Vm {
         Some(self.from_host_value(hv))
     }
 
+    /// The next job to run, after looking at the asynchronous waits.
+    pub fn next_job(&mut self) -> Option<crate::promise::Job> {
+        crate::typed::poll_waits(self);
+        self.jobs.pop_front()
+    }
+
     /// The JavaScript object standing for host object `id` (the same object every time).
     pub fn host_object(&mut self, id: u64, function: bool) -> ObjId {
         if let Some(o) = self.host_objects.get(&(id, function)) {
@@ -1676,6 +1685,7 @@ impl Vm {
             H::String(s) => Value::str(&s),
             H::Object(id) => Value::Obj(self.host_object(id, false)),
             H::Function(id) => Value::Obj(self.host_object(id, true)),
+            H::Shared(m) => Value::Obj(crate::typed::shared_object(self, m)),
             H::JsObject(o) => {
                 if self.objects.get(o as usize).is_some_and(|x| x.is_some()) { Value::Obj(ObjId(o)) } else { Value::Undefined }
             }
@@ -1693,6 +1703,7 @@ impl Vm {
             Value::BigInt(b) => H::Number(b.to_f64()),
             Value::Obj(o) => match self.obj(*o).kind {
                 Kind::Host(id) => H::Object(id),
+                Kind::ArrayBuffer(ref b) if b.shared() => b.mem.clone().map_or(H::Undefined, H::Shared),
                 _ => H::JsObject(o.0),
             },
         }
@@ -3068,6 +3079,10 @@ impl Vm {
         }
         if frame.is_construct {
             if !matches!(result, Value::Obj(_)) {
+                // The callee's context is gone: errors below belong to the caller's realm.
+                if let Some(r) = self.frames.last().map(|f| f.realm) {
+                    self.switch_realm(r);
+                }
                 // Base: the created object. Derived: `this` from the environment (after super()).
                 let this = match frame.construct_this {
                     Some(t) => t,
@@ -5497,6 +5512,7 @@ impl Vm {
         let i = &self.intr;
         // Every intrinsic, reachable from the global object or not.
         vals.extend(Self::intrinsic_list(i).into_iter().flatten().map(Value::Obj));
+        vals.extend(self.waits.iter().map(|w| Value::Obj(w.promise)));
         for j in &self.jobs {
             j.trace(&mut vals);
         }
