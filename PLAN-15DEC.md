@@ -6,6 +6,7 @@ Verificarea: rutina „Centrul — tura de control” (din 2 în 2 ore) urmăre�
 ## Unde suntem (15 dec 17:00)
 - **Etapa 1 (Kronos în OS):** 1.1 ✓ · 1.2 ✓ (400 000 de pași, 12→13) · 1.3 ✓ (pachetul S181 + validările pe stick) · scurgerea ✓ (14 dec) · punctul păzit ✓ · lista liberă ✓ (`cand-708c`, mediana 0 noduri/pas) · C-200 oprirea de urgență ✓ toate 3 treptele · **1.4** de probat (lot 6 × adunare 4, 200 de pași) · **1.5** a căzut (memoria programului `kronos`; P6-481 la OS) · 1.6 / 1.7 după ele.
 - **Viteza (Cyber-GPU):** martor 70,33 ms/pas = 43 675 simb/s (111,7 %); record oficial 46 016 = 117,6 %; vârf 48 069 = 122,9 % (F7, în validare). Pregătirea pasului crescuse la 12 ms (G1 NU pe `cand-708a`); verdictul pe `cand-708c` îl dă Cyber-GPU.
+- **Tura 15 dec 18:55:** **A1 ✓ în cod** (P6-481, `9f9280c` = `cand-708d`, candidat bun pe TUF; test QEMU cu `.kgr` de 374 MiB; pe placă se probează la A4). **A3 dat:** H1, H2, G2, G3 DA, **G1 NU** (112,1 %, prag 105 %) → 1.7 încă NU; reparația `5cfb7fa` intră în candidatul pentru 1.6 (P6-482, în lucru). A2 (S195) în lucru la Kronos; copierea pe stick / `CYBERDATE` = „da” Adrian.
 - **Etapa 2 (telecomanda):** D1 = A ✓ · 2.4 ecranul în antrenare = în cod, de probat · 2.5 ✓ în cod · releul TUF (2.3 c) = în lucru la laborator (modul local, ~16 dec 12:00) · pagina de telefon (2.6) după releu.
 - **Etapa 3:** 3.2 reluarea după pană = în cod (`72f3a56`), de probat · 3.1 coada din hub = în cod, de închis de centru.
 - **Etapa 4:** 4.1 Git ✓ · 4.6 hub din OS ✓ · 4.3 `std` pașii 1–3 ✓ în cod (laborator).
