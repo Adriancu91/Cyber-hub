@@ -1,1 +1,1 @@
-ocupat · început 2026-12-15 14:36 · sarcina: P6-480 roșu pe bancul TUF pe main c9ccd3a (profil, prima-pornire), verificat înaintea probei cand-708c · estimat gata: 16:26
+liber · terminat 2026-12-15 15:27 · următorul pas: CI pe 1df365b (rularea 721) și prima rulare TUF pe el; wip/tuf-std pasul 3 când îl predă laboratorul; 3.5 când centrul închide 3.1; 1.9 după 1.6
