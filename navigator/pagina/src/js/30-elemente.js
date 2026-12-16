@@ -59,9 +59,9 @@ function attrDone(el, ns, local, old, value) {
   X.version++; X.attrs++;
   if (ns === null && !X.customElementsUsed) {
     const m = knownAttrs.get(local) ?? attrMatters(local);
-    if (m === 0) return;
-    if (m === 2) { if (faces.size) X.facesDirty = true; return; }
-    if (m === 3) { if (X.policed) styleChanged(el, value); if (el.style && !el.styleWriting) el.style.map = null; return; }
+    if (m === 0) { if (!X.animates || el.ns !== SVG) return; }
+    else if (m === 2) { if (faces.size) X.facesDirty = true; return; }
+    else if (m === 3) { if (X.policed) styleChanged(el, value); if (el.style && !el.styleWriting) el.style.map = null; return; }
   }
   attributeChanged(el, ns, local, old, value);
 }
@@ -105,7 +105,7 @@ function attributeChanged(el, ns, local, old, value) {
 }
 const isHandlerName = new Set([...GLOBAL_HANDLERS, ...WINDOW_HANDLERS]);
 function handlerAttribute(el, name, value) {
-  if (!isHandlerName.has(name)) return;
+  if (!isHandlerName.has(name)) { if (el.ns === SVG && TIMED.has(el.local) && ['begin', 'end', 'repeat'].includes(name)) setHandler(el, el.self, name, value); return; }
   if (X.policed && value !== null && inlineStops(docState(el), el, 'script attribute', value)) return;
   if ((el.local === 'body' || el.local === 'frameset') && el.ns === HTML && REFLECTED_ON_WINDOW.has(name)) {
     const v = docState(el).view;
@@ -606,6 +606,7 @@ function checkSlots(root) {
   }
 }
 function childrenChanged(parent, removed) {
+  if (X.animates) smilRemoved();
   if (parent.k === ELEMENT && (!removed || parent.local === 'style')) elementChildrenChanged(parent);
   if (!X.shadowsUsed) return;
   if (parent.shadow) checkSlots(S(parent.shadow));
@@ -684,7 +685,7 @@ function setStyle(s, k, value, p) {
   writeStyle(s);
 }
 const cssLower = (n) => (n.startsWith('--') ? n : lower(n));
-const styleValue = (s, k) => (s.computed ? s.computed.animated?.(s.computed, k).get(k) ?? hStyle(s.computed.id, k) ?? '' : styleMap(s).get(k)?.[0] ?? '');
+const styleValue = (s, k) => (s.computed ? s.computed.animated?.(s.computed, k).get(k) ?? s.computed.smilCss?.get(k) ?? (s.computed.smil?.has(k) ? shapeStyle(s.computed, k) : null) ?? hStyle(s.computed.id, k) ?? (s.computed.ns === SVG ? shapeStyle(s.computed, k) : null) ?? '' : styleMap(s).get(k)?.[0] ?? '');
 idl(CSSStyleDeclaration);
 const styleHandler = {
   get(t, k, r) {

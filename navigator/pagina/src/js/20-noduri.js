@@ -226,7 +226,7 @@ function textsIn(id) {
 const inclusiveDescendants = (id) => { const l = hElements(id); if (hKind(id) === ELEMENT) l.unshift(id); return l; };
 
 /** May nodes of `s` (itself too, with `self`) go away without telling anyone? Then the page does it in one step. */
-const quiet = (s, self) => X.observing === 0 && !X.openUsed && (!X.shadowsUsed || hLight(s.id)) && liveRanges.length === 0 && liveIterators.length === 0 && (!X.customElementsUsed || noCustom(s))
+const quiet = (s, self) => X.observing === 0 && !X.animates && !X.openUsed && (!X.shadowsUsed || hLight(s.id)) && liveRanges.length === 0 && liveIterators.length === 0 && (!X.customElementsUsed || noCustom(s))
   && (!X.framed || ((!self || !['iframe', 'frame', 'object', 'embed'].includes(s.local)) && hByTags(s.id, 'iframe frame object embed').length === 0));
 const noCustom = (s) => faces.size === 0 && customIn(s.id).length === 0;
 /** A style or a script got other children. */
@@ -266,7 +266,7 @@ function inserted(ids, parent) {
   if (!X.customElementsUsed && !X.shadowsUsed && ids.length === 1 && hFirst(ids[0]) === null) {
     // One node alone, the usual case: only a script or a frame has something to do.
     const w = wrappers[ids[0]], l = w ? S(w).local : undefined;
-    if ((!X.policed || l === undefined) && l !== 'meta' && l !== 'script' && l !== 'iframe' && l !== 'frame' && l !== 'details' && l !== 'link' && l !== 'object' && l !== 'embed') return;
+    if ((!X.policed || l === undefined) && l !== 'meta' && l !== 'script' && l !== 'iframe' && l !== 'frame' && l !== 'details' && l !== 'link' && l !== 'object' && l !== 'embed' && l !== 'image' && !TIMED.has(l)) return;
   }
   if (!X.customElementsUsed && !ids.some((id) => hKind(id) === ELEMENT)) return;
   if (!connected(parent)) return;
@@ -275,20 +275,20 @@ function inserted(ids, parent) {
   const todo = [];
   const look = (id) => {
     const name = hName(id)[2];
-    if (name === 'script' || name === 'iframe' || name === 'frame' || name === 'details' || name === 'link' || name === 'object' || name === 'embed') todo.push(id);
+    if (name === 'script' || name === 'iframe' || name === 'frame' || name === 'details' || name === 'link' || name === 'object' || name === 'embed' || name === 'image' || TIMED.has(name)) todo.push(id);
   };
   for (const id of ids) {
     if (hKind(id) !== ELEMENT) continue;
     if (X.shadowsUsed) shadowInclusive(id).forEach(look);
     else if (hFirst(id) === null) look(id);
-    else { look(id); hByTags(id, 'script iframe frame details link object embed').forEach((x) => todo.push(x)); }
+    else { look(id); hByTags(id, 'script iframe frame details link object embed image animate set animateTransform animateMotion').forEach((x) => todo.push(x)); }
   }
   for (const id of todo) {
     const s = S(wrap(id));
     if (s.local === 'script') runInsertedScript(s);
     else if (s.local === 'details') detailsArrived(s, false);
     else if (ALL && (s.local === 'link' || s.local === 'input' || s.local === 'video' || s.local === 'image')) fileArrived(s);
-    else if (s.local === 'object' || s.local === 'embed') { if (isPlug(s)) plugChanged(s); }
+    else if (TIMED.has(s.local)) { if (s.ns === SVG) smilArrived(s); } else if (s.local === 'object' || s.local === 'embed') { if (isPlug(s)) plugChanged(s); }
     else if (connected(s)) createFrame(s);
   }
   if (X.customElementsUsed) for (const id of ids) if (hKind(id) === ELEMENT) reactConnected(id);

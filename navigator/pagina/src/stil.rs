@@ -201,7 +201,7 @@ impl Styles {
         let mut asked = property.to_string();
         let mut above = false;
         while let Some(x) = at.filter(|x| p.kind(*x) == Some(NodeKind::Element)) {
-            let given = if p.namespace(x) == SVG_NS && FROM_ATTRS.contains(&asked.as_str()) { attr(p, x, &asked).map(|v| v.trim().to_string()).filter(|v| !v.is_empty()) } else { None };
+            let given = if p.namespace(x) == SVG_NS && !matches!(p.local_name(x), "animate" | "set" | "animateTransform" | "animateMotion") && FROM_ATTRS.contains(&asked.as_str()) { attr(p, x, &asked).map(|v| v.trim().to_string()).filter(|v| !v.is_empty()) } else { None };
             let mut best: Option<((bool, bool, (u32, u32, u32)), &str)> = given.as_deref().map(|v| ((false, false, (0, 0, 0)), v));
             for r in sheets.iter().flat_map(|s| s.iter()) {
                 if !r.decls.iter().any(|d| d.0 == asked) {

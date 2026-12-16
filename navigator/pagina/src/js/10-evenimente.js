@@ -556,7 +556,7 @@ const GLOBAL_HANDLERS = ('abort auxclick beforeinput beforematch beforetoggle bl
   'lostpointercapture touchstart touchend touchmove touchcancel command').split(' ');
 const WINDOW_HANDLERS = ('afterprint beforeprint beforeunload hashchange languagechange message messageerror offline online pagehide pagereveal pageshow pageswap popstate rejectionhandled storage ' +
   'unhandledrejection unload').split(' ');
-const HANDLER_EVENT = { webkitanimationend: 'webkitAnimationEnd', webkitanimationiteration: 'webkitAnimationIteration', webkitanimationstart: 'webkitAnimationStart', webkittransitionend: 'webkitTransitionEnd' };
+const HANDLER_EVENT = { begin: 'beginEvent', end: 'endEvent', repeat: 'repeatEvent', webkitanimationend: 'webkitAnimationEnd', webkitanimationiteration: 'webkitAnimationIteration', webkitanimationstart: 'webkitAnimationStart', webkittransitionend: 'webkitTransitionEnd' };
 /** Body and frameset share these with the window. */
 const REFLECTED_ON_WINDOW = new Set(['blur', 'error', 'focus', 'load', 'resize', 'scroll', ...WINDOW_HANDLERS]);
 

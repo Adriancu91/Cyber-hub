@@ -45,7 +45,7 @@ function numbersOf(t) {
 const LENGTH_UNITS = ['', '', '%', 'em', 'ex', 'px', 'cm', 'mm', 'in', 'pt', 'pc'], PIXELS = { '': 1, px: 1, cm: 96 / 2.54, mm: 9.6 / 2.54, q: 2.4 / 2.54, in: 96, pt: 4 / 3, pc: 16 };
 const OTHER_UNITS = new Set(['q', 'rem', 'ch', 'cap', 'ic', 'lh', 'rlh', 'vw', 'vh', 'vmin', 'vmax', 'vi', 'vb', 'svw', 'svh', 'lvw', 'lvh', 'dvw', 'dvh', 'rex', 'rch', 'rcap', 'ric']);
 function readLength(t) {
-  const m = oneLength.exec(t);
+  const m = oneLength.exec(t) ?? oneLength.exec(/^[ \t\n\r\f]*calc\(([^()]*)\)[ \t\n\r\f]*$/i.exec(t)?.[1] ?? '');
   if (m === null) return null;
   const u = lower(m[2] ?? '');
   return LENGTH_UNITS.includes(u) || OTHER_UNITS.has(u) ? { n: Math.fround(+m[1]), u } : null;
@@ -785,6 +785,9 @@ const svgHidden = (e) => { for (let x = e; x !== null && x.ns === SVG;) { if (NE
 const NEVER_DRAWN = new Set(['defs', 'symbol', 'clipPath', 'mask', 'marker', 'pattern', 'linearGradient', 'radialGradient', 'filter', 'metadata', 'title', 'desc', 'script', 'style']);
 /** An attribute of an SVG element changed: what has to follow. */
 function svgAttribute(e, ns, local, value) {
+  if (e.clockOf) smilChanged(e, local); else if (TIMED.has(e.local) && connected(e)) smilArrived(e, false);
+  if (TIMED.has(e.local) && ['onbegin', 'onend', 'onrepeat'].includes(local)) setHandler(e, e.self, local.slice(2), value);
+  if (e.smil || e.smilCss || e.motion) { const c = clockAround(e); if (c) smilSample(c, timeNow(c)); }
   if (local === 'href' && e.local === 'image' && ALL && connected(e)) otherPicture(e);
   if (e.local === 'script' && (local === 'href' || local === 'type') && value !== null && connected(e)) runInsertedScript(e);
   if (e.local === 'style' && (local === 'type' || local === 'media') && ns === null) { e.sheet = null; }
@@ -885,13 +888,15 @@ const givenStep = ({ type, values }) => { const o = {}; o.type = type; o.values 
 
 const shapeLength = (e) => hTrace(shapePath(e), 0);
 const svgReflect = {
-  SVGGraphicsElement: (C) => newRealm.mix(C.prototype, svgTests()), SVGAnimationElement: (C) => newRealm.mix(C.prototype, svgTests()),
+  SVGGraphicsElement: (C) => newRealm.mix(C.prototype, svgTests()), SVGAnimationElement: (C) => { newRealm.mix(C.prototype, svgTests()); handlerAccessors(C.prototype, ['begin', 'end', 'repeat']); },
+  SVGSVGElement: (C) => newRealm.mix(C.prototype, clockMembers()),
   SVGStyleElement: (C) => { reflect(C, 'type media title disabled?'); mixin([C], { get sheet() { return sheetOf(E(this)); } }); },
   SVGScriptElement: (C) => reflect(C, 'type async? defer? crossOrigin! referrerPolicy!'),
   SVGImageElement: (C) => reflect(C, 'crossOrigin! referrerPolicy! fetchPriority! decoding!'),
   SVGAElement: (C) => { reflect(C, 'download ping rel hreflang type referrerPolicy!'); hyperlinkParts(C, (s) => svgAttr(s, 'href'), (s, v) => setSimple(s, { kind: 'S', attr: 'href' }, v)); },
 };
 const SVG_MEMBERS = {
+  SVGAnimationElement: () => animationMembers(),
   SVGGraphicsElement: () => ({
     getBBox(options = undefined) {
       const e = E(this), o = dict(options), how = { fill: o.fill === undefined || !!o.fill, stroke: !!o.stroke, markers: !!o.markers, clipped: !!o.clipped }, b = svgBoxOf(e, SAME_MATRIX, how);

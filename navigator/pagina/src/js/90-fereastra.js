@@ -510,10 +510,15 @@ function namedOnWindow(k) {
   const named = childFrames(S(document)).find((f) => holderName(f) === k);
   // (A frame of another site does not show through.)
   if (named) return reaches(S(document), S(S(named.frame).api.document)) ? contentWindow(named) : undefined;
-  const l = hNamed(S(document).id, k).filter((id) => hAttr(id, 'id') === k || NAMED_TAGS.has(hName(id)[2]));
+  // (Scripts that use these names ask for the same ones again and again.)
+  if (namedAt !== X.version || namedIn !== document) { namedAt = X.version; namedIn = document; namedSeen.clear(); }
+  let l = namedSeen.get(k);
+  if (l === undefined) { l = hNamed(S(document).id, k).filter((id) => hAttr(id, 'id') === k || NAMED_TAGS.has(hName(id)[2])); namedSeen.set(k, l); }
   if (l.length === 0) return undefined;
   return l.length === 1 ? wrap(l[0]) : collection(() => l);
 }
+let namedAt = -1, namedIn = null;
+const namedSeen = new Map();
 oSetProto(win, Window.prototype);
 brand(win, {
   listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, tab: frame ? frame.tab ?? null : (X.tab = { tab: 0, frame: win, targetName: '', group: 0, opener: null }), worker: frame?.worker ?? null, parent: frame?.parent ?? null, ending: new Set(), registry: globalRegistry,
@@ -679,6 +684,7 @@ function parsed(ids, end) {
     if (s.local === 'details' && s.ns === HTML) detailsArrived(s, true);
     if ((s.local === 'iframe' || s.local === 'frame') && connected(s)) createFrame(s);
     else if (isPlug(s)) plugChanged(s);
+    else if (s.ns === SVG && TIMED.has(s.local)) smilArrived(s);
     else if (ALL) fileArrived(s, true);
   }
   return X.declared.length > 0;
@@ -746,6 +752,7 @@ function pageState(id, state) {
     fireOn(d.self, 'readystatechange');
     if (!w || S(w).dead) return;
     S(w).api.time('loadEventStart');
+    if (d.timedElements) smilBegins(d); else d.animates = true;
     dispatch(S(w), w, makeEvent(Event, 'load'), d.self);
     if (!S(w).dead) S(w).api.time('loadEventEnd');
     if (!S(w).dead) dispatch(S(w), w, S(w).api.event('PageTransitionEvent', 'pageshow', { bubbles: true, cancelable: true, persisted: false }), d.self);
