@@ -317,7 +317,7 @@ function toFragment(u, replace) {
 }
 /** A link was followed (`a`, `area`). */
 function followLink(a) {
-  const s = S(a), d = docState(s), v = d.view, url = hAttr(s.id, 'href');
+  const s = S(a), d = docState(s), v = d.view, url = s.ns === SVG ? svgAttr(s, 'href') : hAttr(s.id, 'href');
   if (!v || S(v).dead || url === null) return;
   const u = docResolve(url, d), download = hAttr(s.id, 'download');
   if (u === null) return;

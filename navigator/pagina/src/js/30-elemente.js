@@ -94,6 +94,7 @@ function styleChanged(el, value) {
 }
 function attributeChanged(el, ns, local, old, value) {
   if (X.customElementsUsed && el.custom) { reactAttribute(el, ns, local, old, value); if (X.backup.length) settleReactions(); }
+  if (el.ns === SVG && (ns === null || ns === XLINK)) svgAttribute(el, ns, local, value);
   if (ns !== null) return;
   if (faces.size && (local === 'disabled' || local === 'form' || local === 'id')) X.facesDirty = true;
   if (local === 'slot' || local === 'name') slotsChanged(el, local);
@@ -1050,21 +1051,14 @@ for (const tag of ['abbr', 'acronym', 'address', 'article', 'aside', 'b', 'basef
   'sub', 'summary', 'sup', 'tt', 'u', 'var', 'wbr']) htmlClasses[tag] = HTMLElement;
 
 class SVGElement extends Element {
-  get className() { const s = E(this); return (s.svgClass ??= { get baseVal() { return hAttr(s.id, 'class') ?? ''; }, set baseVal(v) { changeAttr(s, null, null, 'class', str(v)); }, get animVal() { return hAttr(s.id, 'class') ?? ''; } }); }
-  get ownerSVGElement() { for (let x = E(this).self.parentElement; x && S(x).ns === SVG; x = x.parentElement) if (S(x).local === 'svg') return x; return null; }
+  get className() { return animatedObject(E(this), CLASS_NAME); }
+  get ownerSVGElement() { return svgAbove(E(this))?.self ?? null; }
+  get viewportElement() { return svgAbove(E(this))?.self ?? null; }
 }
+const CLASS_NAME = { prop: 'className', attr: 'class', kind: 'S' };
 mixin([SVGElement], commonElement);
 handlerAccessors(SVGElement.prototype, GLOBAL_HANDLERS);
 idl(SVGElement);
-class SVGGraphicsElement extends SVGElement {}
-idl(SVGGraphicsElement);
-const svgClasses = oCreate(null);
-for (const [short, tag, Parent] of [['SVG', 'svg', SVGGraphicsElement], ['G', 'g', SVGGraphicsElement], ['Defs', 'defs', SVGGraphicsElement], ['Title', 'title', SVGElement], ['Desc', 'desc', SVGElement],
-  ['Use', 'use', SVGGraphicsElement], ['Script', 'script', SVGElement], ['Style', 'style', SVGElement], ['Path', 'path', SVGGraphicsElement], ['Rect', 'rect', SVGGraphicsElement], ['Circle', 'circle', SVGGraphicsElement],
-  ['Text', 'text', SVGGraphicsElement], ['A', 'a', SVGGraphicsElement], ['Image', 'image', SVGGraphicsElement], ['ForeignObject', 'foreignObject', SVGGraphicsElement], ['Symbol', 'symbol', SVGGraphicsElement]]) {
-  const name = `SVG${short}Element`;
-  svgClasses[tag] = idl({ [name]: class extends Parent {} }[name], { name });
-}
 class MathMLElement extends Element {}
 mixin([MathMLElement], commonElement);
 handlerAccessors(MathMLElement.prototype, GLOBAL_HANDLERS);
@@ -1072,7 +1066,7 @@ idl(MathMLElement);
 
 function elementClass(ns, local) {
   if (ns === HTML) return htmlClasses[local] ?? (validCustomName(local) ? HTMLElement : HTMLUnknownElement);
-  if (ns === SVG) return svgClasses[local] ?? SVGElement;
+  if (ns === SVG) return svgElementClass(local);
   return ns === MATHML ? MathMLElement : Element;
 }
 
@@ -1114,24 +1108,27 @@ member(G.HTMLScriptElement, {
 oDefine(G.HTMLScriptElement, 'supports', { value: function supports(t) { return ['classic', 'module', 'importmap'].includes(str(t)); }, writable: true, enumerable: true, configurable: true });
 const childText = (s) => { let t = ''; for (const c of hChildren(s.id)) if (hKind(c) === TEXT || hKind(c) === CDATA) t += hData(c); return t; };
 member(G.HTMLBaseElement, { get href() { const s = E(this), v = hAttr(s.id, 'href') ?? ''; return hResolve(v, docState(s).url) ?? v; }, set href(v) { changeAttr(E(this), null, null, 'href', str(v)); } });
-for (const X of [G.HTMLAnchorElement, G.HTMLAreaElement, G.HTMLLinkElement]) {
-  if (X !== G.HTMLLinkElement) {
-    reflect(X, 'href@');
-    // "HTMLHyperlinkElementUtils": the same parts and setters as the URL class.
-    const parts = (s) => { const v = hAttr(s.id, 'href'); if (v === null) return null; const d = docState(s); return hUrlParse(v, baseUrl(d), d.charset); };
-    ['href', 'origin', 'protocol', 'username', 'password', 'host', 'hostname', 'port', 'pathname', 'search', 'hash'].forEach((k, i) => {
-      if (i === 0) return;
-      const d = oGetDesc({
-        get [k]() { const p = parts(E(this)); return p === null ? (i === 2 ? ':' : '') : p[i]; },
-        set [k](v) { const s = E(this), t = str(v), p = parts(s); if (p !== null) changeAttr(s, null, null, 'href', hUrlSet(p[0], i, t)[0]); },
-      }, k);
-      if (i === 1) delete d.set;
-      oDefine(X.prototype, k, { ...d, enumerable: true, configurable: true });
-    });
-    member(X, { get text() { return hText(E(this).id); }, set text(v) { setTextContent(E(this), str(v)); }, toString() { return this.href; } });
-  }
-  member(X, { get relList() { return tokenList(E(this), 'rel', ['noreferrer', 'noopener', 'opener', 'stylesheet', 'preload', 'icon', 'modulepreload', 'prefetch', 'preconnect', 'dns-prefetch', 'alternate', 'manifest', 'next', 'prerender', 'search', ...(X === G.HTMLLinkElement ? ['expect'] : [])]); }, set relList(v) { this.relList.value = v; } });
+/** "HyperlinkElementUtils": the same parts and setters as the URL class; `get` / `put` = the attribute with the address. */
+function hyperlinkParts(X, get, put) {
+  const parts = (s) => { const v = get(s); if (v === null) return null; const d = docState(s); return hUrlParse(v, baseUrl(d), d.charset); };
+  ['href', 'origin', 'protocol', 'username', 'password', 'host', 'hostname', 'port', 'pathname', 'search', 'hash'].forEach((k, i) => {
+    if (i === 0) return;
+    const d = oGetDesc({
+      get [k]() { const p = parts(E(this)); return p === null ? (i === 2 ? ':' : '') : p[i]; },
+      set [k](v) { const s = E(this), t = str(v), p = parts(s); if (p !== null) put(s, hUrlSet(p[0], i, t)[0]); },
+    }, k);
+    if (i === 1) delete d.set;
+    oDefine(X.prototype, k, { ...d, enumerable: true, configurable: true });
+  });
+  relListOf(X);
 }
+const relListOf = (X) => member(X, { get relList() { return tokenList(E(this), 'rel', X === G.HTMLLinkElement ? ['stylesheet', 'preload', 'icon', 'modulepreload', 'prefetch', 'preconnect', 'dns-prefetch', 'alternate', 'manifest', 'next', 'expect'] : ['noreferrer', 'noopener', 'opener']); }, set relList(v) { this.relList.value = v; } });
+for (const X of [G.HTMLAnchorElement, G.HTMLAreaElement]) {
+  reflect(X, 'href@');
+  hyperlinkParts(X, (s) => hAttr(s.id, 'href'), (s, v) => changeAttr(s, null, null, 'href', v));
+  member(X, { get text() { return hText(E(this).id); }, set text(v) { setTextContent(E(this), str(v)); }, toString() { return this.href; } });
+}
+relListOf(G.HTMLLinkElement);
 for (const C of [G.HTMLLinkElement, G.HTMLScriptElement, G.HTMLStyleElement]) member(C, { get blocking() { return tokenList(E(this), 'blocking', ['render']); }, set blocking(v) { this.blocking.value = v; } });
 member(G.HTMLLinkElement, { get sizes() { return tokenList(E(this), 'sizes'); }, set sizes(v) { this.sizes.value = v; } });
 member(G.HTMLIFrameElement, { get sandbox() { return tokenList(E(this), 'sandbox', ['allow-scripts', 'allow-same-origin', 'allow-forms', 'allow-popups', 'allow-modals', 'allow-downloads', 'allow-top-navigation', 'allow-top-navigation-by-user-activation']); }, set sandbox(v) { this.sandbox.value = v; }, get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); }, getSVGDocument() { return contentDocument(E(this)); } });
@@ -1382,7 +1379,6 @@ function cloneFormState(from, to) {
 }
 function formAttribute(el, local, old, value) {
   if (local === 'open' && el.local === 'details' && el.ns === HTML && (old === null) !== (value === null)) detailsChanged(el, value !== null);
-  if (el.ns === SVG && el.local === 'script' && (local === 'href' || local === 'type') && value !== null && connected(el)) runInsertedScript(el);
   if (el.ns !== HTML) return;
   if (X.policed && el.local === 'base' && local === 'href' && connected(el)) baseUrl(docState(el));
   if (local === 'popover' || local === 'popovertarget' || local === 'commandfor' || local === 'inert' || local === 'open') windowAttribute(el, local, old, value);
@@ -1391,7 +1387,7 @@ function formAttribute(el, local, old, value) {
   if (local === 'name' && el.frame && !isPlug(el)) el.targetName = undefined;
   if ((local === 'type' || local === (el.local === 'object' ? 'data' : 'src')) && isPlug(el) && connected(el)) plugChanged(el);
   if ((local === 'src' || local === 'srcset') && el.local === 'img') imageChanged(el);
-  if (ALL && ((el.local === 'video' && local === 'poster') || (el.local === 'input' && local === 'src') || (el.local === 'image' && local === 'href')) && connected(el)) otherPicture(el);
+  if (ALL && ((el.local === 'video' && local === 'poster') || (el.local === 'input' && local === 'src')) && connected(el)) otherPicture(el);
   if (el.local === 'link' && ['href', 'rel', 'disabled', 'type', 'as', 'crossorigin', 'media', 'imagesrcset', 'imagesizes'].includes(local)) { if (local === 'href' || local === 'rel') { el.loaded = false; el.sheet = null; } linkChanged(el); }
   if (local === 'blocking' && el.local === 'link' && connected(el) && blocksRender(el)) linkBlocks(el);
   if (el.local === 'canvas' && (local === 'width' || local === 'height') && canvasParts) canvasParts.resetDrawing(el);
@@ -1541,7 +1537,8 @@ function checkField(s) {
 
 const isDisabled = (s) => (isFace(s) ? faceDisabled(s) : s.ns === HTML && ['button', 'input', 'select', 'textarea'].includes(s.local) && hMatches(s.id, ':disabled'));
 function hasActivation(s) {
-  if (s.k !== ELEMENT || s.ns !== HTML) return false;
+  if (s.k !== ELEMENT) return false;
+  if (s.ns !== HTML) return s.ns === SVG && s.local === 'a' && svgAttr(s, 'href') !== null;
   switch (s.local) {
     case 'a': case 'area': return hAttr(s.id, 'href') !== null;
     case 'button': case 'input': case 'summary': return true;
@@ -1605,7 +1602,7 @@ function clickElement(s, from) {
   } finally { s.clicking = false; }
 }
 const FOCUSABLE = new Set(['button', 'input', 'select', 'textarea', 'iframe', 'summary']);
-const focusable = (s) => s.ns === HTML && ((FOCUSABLE.has(s.local) && !isDisabled(s)) || ((s.local === 'a' || s.local === 'area') && hAttr(s.id, 'href') !== null));
+const focusable = (s) => (s.ns === SVG && s.local === 'a' && svgAttr(s, 'href') !== null) || s.ns === HTML && ((FOCUSABLE.has(s.local) && !isDisabled(s)) || ((s.local === 'a' || s.local === 'area') && hAttr(s.id, 'href') !== null));
 /** The first thing inside the shadow tree of `s` that can have the focus (`delegatesFocus`). */
 function focusInside(s) {
   let first = null;
@@ -1617,7 +1614,7 @@ function focusInside(s) {
   }
   return first;
 }
-const canFocus = (s) => focusable(s) || hAttr(s.id, 'tabindex') !== null || hAttr(s.id, 'contenteditable') !== null;
+const canFocus = (s) => (focusable(s) || hAttr(s.id, 'tabindex') !== null || hAttr(s.id, 'contenteditable') !== null) && (s.ns !== SVG || !svgHidden(s));
 function focusElement(s, doc = docState(s)) {
   if (s && s.shadow && S(s.shadow).delegatesFocus) {
     const a = doc.active;
