@@ -24,7 +24,7 @@ const NAMED_EASINGS = { linear: [0, 0, 1, 1], ease: [0.25, 0.1, 0.25, 1], 'ease-
 const NUMBER = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
 /** → { text, at(progress, before) }; a TypeError = it is none. */
 function parseEasing(v) {
-  const t = lower(asciiTrim(v)), bad = () => { throw new TypeError(`'${v}' is not an easing function`); };
+  const t = lower(asciiTrim(v.replace(/\\([0-9a-f]{1,6})\s?/gi, (_, h) => String.fromCodePoint(Math.min(0x10ffff, parseInt(h, 16)))))), bad = () => { throw new TypeError(`'${v}' is not an easing function`); };
   if (t === 'linear') return { text: t, at: (p) => p };
   if (Object.hasOwn(NAMED_EASINGS, t)) return { text: t, at: bezier(...NAMED_EASINGS[t]) };
   if (t === 'step-start') return { text: 'steps(1, start)', at: steps(1, 'start') };
@@ -179,7 +179,7 @@ function mixValues(prop, a, b, k) {
   else if (!prop.startsWith('--') && !/^(?:font-family|content|display|position|z-index|order)$/.test(prop)) {
     let v = between(prop === 'box-shadow' && a === 'none' ? b.replace(/[+-]?[\d.]+(px)?/g, '0$1') : a, b, k);
     if (v !== null) {
-      if (prop === 'opacity') v = short(Math.max(0, Math.min(1, +v)));
+      if (prop === 'opacity') v = short(Math.max(0, Math.min(1, /%$/.test(v) ? parseFloat(v) / 100 : +v)));
       else if (/^(?:width|height|min-|max-|padding|border.*(?:width|radius)|font-size|line-height)/.test(prop)) v = v.replace(/(^|\s)-[\d.]+(px|%|)/g, '$10$2');
       return v;
     }
@@ -197,7 +197,7 @@ function onTop(prop, under, v) {
 let lastTime = 0;
 function frameTime() {
   if (S(win).dead) return null;
-  const now = hNow(), at = X.frameAt !== undefined && now < X.frameAt + 16 && now >= X.frameAt ? X.frameNow : Math.floor(now / 16) * 16;
+  const now = hNow(), at = X.frameAt !== undefined && (X.inFrame || (now >= X.frameNow && now < X.frameNow + 16)) ? X.frameNow : Math.floor(now / 16) * 16;
   return (lastTime = Math.max(lastTime, at - startTime, 0));
 }
 class AnimationTimeline { constructor() { illegal(); } get currentTime() { return timeOf(S(this)); } get duration() { S(this); return null; } }
@@ -253,7 +253,7 @@ class AnimationEffect {
   getTiming() { const t = Eff(this).timing; return { delay: t.delay, direction: t.direction, duration: t.duration, easing: t.easing.text, endDelay: t.endDelay, fill: t.fill, iterationStart: t.iterationStart, iterations: t.iterations }; }
   getComputedTiming() {
     const s = Eff(this), t = s.timing, c = computed(s);
-    return { ...this.getTiming(), duration: durationOf(t), fill: t.fill === 'auto' ? 'none' : t.fill, activeDuration: activeOf(t), endTime: endOf(s), localTime: c.local, progress: c.progress, currentIteration: c.iteration };
+    return { ...this.getTiming(), duration: durationOf(t), fill: t.fill === 'auto' ? 'none' : t.fill, startTime: 0, activeDuration: activeOf(t), endTime: endOf(s), localTime: c.local, progress: c.progress, currentIteration: c.iteration };
   }
   updateTiming(timing = undefined) { const s = Eff(this); s.timing = readTiming(timing, s.timing); if (s.animation) updateFinished(s.animation, false, false); }
 }
@@ -361,9 +361,28 @@ function byProperty(e) {
   });
   return (e.byProperty = out);
 }
+/** A value of a keyframe as a computed one: lengths in px, `inherit` and the like as what they mean for the element. */
+function computedOf(el, prop, v, base) {
+  const word = lower(v);
+  if (word === 'inherit' || (word === 'unset' && /^(?:color|visibility|cursor|direction|font|letter-spacing|line-height|text-align|text-indent|text-transform|white-space|word-spacing)/.test(prop))) { const p = hParent(el.id); return p === null || hKind(p) !== ELEMENT ? '' : styleOf(S(wrap(p)), prop); }
+  if (word === 'revert' || word === 'revert-layer') return base();
+  if (word === 'currentcolor') return styleOf(el, 'color');
+  if (prop === 'font-weight') { if (word === 'normal') return '400'; if (word === 'bold') return '700'; if (word === 'bolder' || word === 'lighter') { const p = hParent(el.id), w = p === null || hKind(p) !== ELEMENT ? 400 : +(styleOf(S(wrap(p)), prop) || 400) || 400; return word === 'bolder' ? (w < 350 ? '400' : w < 550 ? '700' : '900') : w < 550 ? '100' : w < 750 ? '400' : '700'; } }
+  if (prop.startsWith('--') || !/\d(?:r?em|r?ex|r?ch|r?lh|v[wh]|vmin|vmax)\b/i.test(v)) return v;
+  const size = (x) => parseFloat(x === null ? '16' : styleOf(x, 'font-size')) || 16;
+  // (The font size itself is measured with that of the parent.)
+  const own = () => { if (prop !== 'font-size') return size(el); const p = hParent(el.id); return size(p === null || hKind(p) !== ELEMENT ? null : S(wrap(p))); };
+  const root = () => size(S(docState(el).self.documentElement)), [w, h] = hViewport();
+  return v.replace(/([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(r?em|r?ex|r?ch|r?lh|v[wh]|vmin|vmax)\b/gi, (_, n, u) => {
+    const t = lower(u), k = t === 'vw' ? w / 100 : t === 'vh' ? h / 100 : t === 'vmin' ? Math.min(w, h) / 100 : t === 'vmax' ? Math.max(w, h) / 100 : (t[0] === 'r' ? root() : own()) * (t.endsWith('em') ? 1 : t.endsWith('lh') ? 1.2 : 0.5);
+    return `${short(n * k)}px`;
+  });
+}
+const styleOf = (el, prop) => el.animated?.(el, prop).get(prop) ?? hStyle(el.id, prop) ?? '';
+
 /** What an effect makes of the property `prop`, over the value `under()`. */
 function valueAt(e, prop, frames, progress, iteration, under) {
-  const full = (f) => { const how = f[3] ?? e.composite; return f[1] === null ? under() : how === 'replace' ? f[1] : onTop(prop, under(), f[1]); };
+  const full = (f) => { if (f[1] === null) return under(); const how = f[3] ?? e.composite, v = computedOf(e.target, prop, f[1], under); return how === 'replace' ? v : onTop(prop, under(), v); };
   let l = frames;
   if (l[0][0] !== 0) l = [[0, null, parseEasing('linear'), 'replace'], ...l];
   if (l[l.length - 1][0] !== 1) l = [...l, [1, null, parseEasing('linear'), 'replace']];
@@ -375,7 +394,7 @@ function valueAt(e, prop, frames, progress, iteration, under) {
   if (i < 0) i = l.findLastIndex((f) => f[0] === 0);
   const a = l[i], b = l[i + 1], k = a[2].at((progress - a[0]) / (b[0] - a[0]), false);
   let v = mixValues(prop, full(a), full(b), k);
-  if (e.iterationComposite === 'accumulate' && iteration > 0 && iteration < 1e4 && l[l.length - 1][1] !== null) for (let n = 0; n < iteration; n++) v = between(l[l.length - 1][1], v, 0, true) ?? v;
+  if (e.iterationComposite === 'accumulate' && iteration > 0 && iteration < 1e4 && l[l.length - 1][1] !== null) { const last = full(l[l.length - 1]); for (let n = 0; n < iteration; n++) v = prop === 'transform' ? onTop(prop, last, v) : between(last, v, 0, true) ?? v; }
   return v;
 }
 
@@ -389,13 +408,13 @@ const relevant = (a) => { if (a.effect === null || a.replace === 'removed') retu
 const of = (test) => [...live].filter((a) => a.effect?.target && test(a.effect.target) && relevant(a)).sort(order).map((a) => a.self);
 const under = (x, s) => { for (let id = x.id; id !== null; id = hParent(id)) if (id === s.id) return true; return false; };
 
-/** The style that all the animations of an element make together now. */
-function animatedStyle(el) {
+/** The style that all the animations of an element make together now (`only` = of one property). */
+function animatedStyle(el, only = undefined) {
   const out = new Map();
   for (const a of [...live].filter((a) => a.effect?.target === el && a.effect.pseudo === null && a.replace !== 'removed').sort(order)) {
     const e = a.effect, c = computed(e);
     if (c.progress === null) continue;
-    for (const [prop, frames] of byProperty(e)) out.set(prop, valueAt(e, prop, frames, c.progress, c.iteration, () => out.get(prop) ?? hStyle(el.id, prop) ?? ''));
+    for (const [prop, frames] of byProperty(e)) if (only === undefined || only === prop) out.set(prop, valueAt(e, prop, frames, c.progress, c.iteration, () => out.get(prop) ?? hStyle(el.id, prop) ?? ''));
   }
   return out;
 }
@@ -546,11 +565,11 @@ class Animation extends EventTarget {
   constructor(effect = null, timeline = undefined) {
     super();
     const s = S(this);
-    Object.assign(s, { animation: true, self: this, number: ++made, effect: null, timeline: timeline === undefined ? S(document.timeline) : timelineArg(timeline), start: null, hold: null, before: null, rate: 1, pendingRate: null, pending: null, ready: newPromise(), finished: newPromise(), done: false, telling: false, id: '', replace: 'active' });
+    Object.assign(s, { animation: true, self: this, number: ++made, effect: null, timeline: timeline === undefined ? S(document.timeline) : timelineArg(timeline), start: null, hold: null, before: null, rate: 1, pendingRate: null, pending: null, ready: newPromise(), finished: newPromise(), done: false, telling: false, label: '', replace: 'active' });
     s.ready.resolve(this);
     if (effect !== null) setEffect(s, effect);
   }
-  get id() { return An(this).id; } set id(v) { An(this).id = str(v); }
+  get id() { return An(this).label; } set id(v) { An(this).label = str(v); }
   get effect() { return An(this).effect?.self ?? null; }
   set effect(v) { const s = An(this), old = s.effect; setEffect(s, v); if (old && old !== s.effect && old.target) showStyle(old.target); updateFinished(s, false, false); }
   get timeline() { return An(this).timeline?.self ?? null; }
@@ -599,7 +618,7 @@ class Animation extends EventTarget {
   reverse() {
     const s = An(this), old = s.pendingRate;
     if (timeOf(s.timeline) === null) fail('InvalidStateError', 'The animation has no timeline');
-    s.pendingRate = -rateOf(s);
+    s.pendingRate = -rateOf(s) + 0;
     try { play(s, true); } catch (x) { s.pendingRate = old; throw x; }
   }
   persist() { const s = An(this); if (s.replace === 'removed') { s.replace = 'persisted'; live.add(s); changed(s); } else s.replace = 'persisted'; }

@@ -1,6 +1,6 @@
 // The window: timers, location, navigator, console, the hooks called by bridge.rs.
 
-function performanceNow() { return hNow() - startTime; }
+function performanceNow(at = hNow()) { return at - startTime; }
 
 class DOMRectReadOnly {
   constructor(x = 0, y = 0, width = 0, height = 0) { brand(this, { x: +x, y: +y, w: +width, h: +height }); }
@@ -86,7 +86,7 @@ function runTimer() {
   try {
     if (typeof t.f === 'function') {
       // All the frames drawn together have the same time.
-      if (t.frame) { if (X.frameAt !== t.at) { X.frameAt = t.at; X.frameNow = hNow(); } rApply(t.f, outside(t.win), [w.api.now(X.frameNow)]); } else rApply(t.f, outside(t.win), t.args);
+      if (t.frame) { if (X.frameAt !== t.at) { X.frameAt = t.at; X.frameNow = hNow(); } X.inFrame = true; try { rApply(t.f, outside(t.win), [w.api.now(X.frameNow)]); } finally { X.inFrame = false; } } else rApply(t.f, outside(t.win), t.args);
     }
     else w.api.run(t.f, t.from, 1, t.tag);
   } catch (x) { reportException(x, t.page ? homeOf(t.f, t.win) : t.win); } finally { if (t.page) X.depth--; X.nesting = 0; X.running = running; }

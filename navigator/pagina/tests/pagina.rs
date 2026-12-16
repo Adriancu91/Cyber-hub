@@ -1100,3 +1100,19 @@ fn fonts_and_filters() {
         x.filter = 'none'; x.filter = 'blur(1px)'; x.clearRect(0, 0, 9, 9); x.fillStyle = '#000'; x.fillRect(4, 4, 1, 1); const s = at(4, 4)[3]; console.log(s > 20 && s < 60, at(5, 4)[3] > 5, at(0, 0)[3]);</script>");
     assert_eq!(lines(&mut p), ["223,191,159,128 invert(1) opacity(50%)", "32,64,96,255 255,0,0,255", "true true 0"]);
 }
+
+/// `element.animate()`: the style of each moment, the end of the animation and what it tells.
+#[test]
+fn animations_of_scripts() {
+    let mut p = open("<style>#d { width: 10px }</style><div id=d></div><script>\
+        const a = d.animate([{ opacity: 0, transform: 'translateX(0px)' }, { opacity: 1, transform: 'translateX(100px)' }], { duration: 160, easing: 'steps(2)', fill: 'forwards', id: 'x' }), s = getComputedStyle(d);\
+        console.log(a.playState, a.pending, a.id, document.getAnimations().length, a.effect.getKeyframes().map(k => k.computedOffset).join());\
+        a.onfinish = e => console.log('gata', e.currentTime, s.opacity, s.transform); a.finished.then(x => console.log('promis', x === a, a.playState));\
+        const b = d.animate({ width: ['10px', '2em'], color: ['red', 'rgb(0 0 255)'] }, 1000); b.pause(); b.currentTime = 500; console.log(s.width, s.color, b.playState); b.cancel(); console.log(b.playState, document.getAnimations()[0] === a);\
+        b.oncancel = () => console.log('oprit'); try { d.animate({}, { duration: -1 }) } catch (e) { console.log(e.name) } try { d.animate(null, { easing: 'nu' }) } catch (e) { console.log(e.name) }</script>");
+    assert_eq!(lines(&mut p), ["running true x 1 0,1", "21px rgb(128, 0, 128) paused", "idle true", "TypeError", "TypeError", "oprit", "promis true finished", "gata 160 1 translateX(100px)"]);
+    let shown = p.page_mut().world.animated.drain(..).map(|x| x.1).collect::<Vec<_>>();
+    assert_eq!(shown.first().map(String::as_str), Some("opacity: 0; transform: translateX(0px)"));
+    assert!(shown.iter().any(|s| s == "opacity: 0.5; transform: translateX(50px)"));
+    assert_eq!(shown.last().map(String::as_str), Some("opacity: 1; transform: translateX(100px)"));
+}

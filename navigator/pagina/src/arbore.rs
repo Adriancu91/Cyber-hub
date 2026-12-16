@@ -85,6 +85,8 @@ pub struct World {
     pub databases: alloc::collections::BTreeMap<(String, String), Vec<u8>>,
     /// What the fields of the page were told to show.
     pub fields: Vec<(Node, Option<String>)>,
+    /// The styles that animations have given to elements.
+    pub animated: Vec<(Node, String)>,
     /// The headers with which the page came.
     pub headers: Vec<(String, String)>,
     /// The encoding in which it came ("" = UTF-8).
@@ -717,6 +719,11 @@ impl Pagina for Arbore {
     fn picture_of(&mut self, el: Node) -> Option<(u32, u32, Vec<u8>)> {
         let b = self.world.shown.get(&el)?;
         self.world.decode?("", b)
+    }
+    fn set_animated_style(&mut self, el: Node, style: &str) {
+        if self.world.animated.len() < 1000 {
+            self.world.animated.push((el, style.into()));
+        }
     }
     fn loads_fonts(&self) -> bool {
         self.world.letters.is_none()
