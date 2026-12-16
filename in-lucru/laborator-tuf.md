@@ -1,1 +1,1 @@
-ocupat · început 2026-12-16 07:55 · sarcina: releul telecomenzii (C-198 2.3 c, §6 OS), modul local + proba lui · estimat gata: 2026-12-16 13:00
+ocupat · început 2026-12-16 09:05 · sarcina: pagina de telefon 2.6 (în tailnet, ChaCha20-Poly1305 în JavaScript) · estimat gata: 2026-12-17 09:00
