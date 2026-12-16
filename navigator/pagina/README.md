@@ -22,6 +22,7 @@ Pentru cine leagă crate-ul de `web/` (laboratorul, sesiunea OS). `no_std` + `al
 | o foaie de stil cere o poză, un font sau altă foaie (`url(…)`, `@import`) | `may_load` **înainte** de cerere; `false` = nu o aduci |
 | a mai venit o bucată din pagină (ai dat-o analizorului tău) | `more` |
 | omul pleacă, dar vrei să ții pagina vie pentru Înapoi | `freeze` în loc de `leave` (`false` = nu se poate, cheamă `leave`); la întoarcere, `thaw` |
+| desenezi un cadru nou | întâi `may_paint` (`false` = pagina își așteaptă stilurile; mai întreabă la cadrul următor), apoi `painted`; `canvases_changed` și `canvas` dau ce s-a desenat pe `<canvas>` |
 | calculatorul are nevoie de memorie | `free_unused` |
 
 Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
@@ -69,6 +70,13 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **`show_image`** vine acum și pentru posterul unui `<video>`, pentru `<input type=image>` și pentru `<image>` din SVG.
 - **`field_text`** (nou, nu e grabă): ce ai primit ultima dată prin `set_field`; îl folosește doar `:dir()` la câmpurile cu `dir=auto`.
 - **`computed_style`** contează acum și pentru `innerText` (`display`, `visibility`, `white-space`, `text-transform`, `float`, `position`): fără răspuns, legătura merge după numele elementului.
+
+- **`<canvas>`** (nou, sesiunea 16): desenul îl facem noi, în memorie (`src/desen.rs`). Când desenezi pagina, `page.canvases_changed()` spune care `<canvas>` s-au schimbat, iar `page.canvas(nod)` dă lățimea, înălțimea și punctele (roșu, verde, albastru, transparență; culorile sunt deja înmulțite cu transparența). Mărimea lui obișnuită în pagină e cea din atributele `width` și `height` (300 × 150 dacă lipsesc).
+- **`picture_of`, `decode_picture`** (nou): punctele unei poze arătate de un element, respectiv ale unui fișier. Fără ele, `drawImage` cu poze nu desenează nimic (din alt `<canvas>` merge).
+- **`text_shape`** (nou): scrisul de pe `<canvas>`: cât de lat e un rând și conturul literelor, în fontul CSS primit. Fără el, lățimea e ghicită și literele nu se văd.
+- **`loads_fonts`, `add_font`, `drop_font`, `local_font`** (nou): fonturile. Dacă aduci singur fonturile din `@font-face`, lasă `loads_fonts` pe `true`; cu `false`, le aducem noi pe toate și ți le dăm prin `add_font`. Fonturile cerute de scripturi (`new FontFace`, `document.fonts.load`) vin oricum prin `add_font`.
+- **`set_animated_style`** (nou): stilul pe care animațiile din scripturi (`element.animate()`) îl dau unui element în clipa asta; "" = nu mai e niciunul. E mai tare decât foile de stil și decât atributul `style`, dar nu decât `!important`. `computed_style` răspunde fără el. Animațiile și tranzițiile scrise în CSS rămân ale tale.
+- **`may_paint`** (nou): nu desena pagina cât dă `false`: ar clipi fără stiluri. Nu ține mai mult de zece secunde. `painted` dă `performance` cele două momente pe care le citesc multe site-uri.
 
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · măsurătoarea WPT: `PROGRES.md`.
