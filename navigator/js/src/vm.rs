@@ -7815,6 +7815,12 @@ fn index_like(k: &JsStr) -> bool {
     matches!(k.units().first(), None | Some(0x30..=0x39))
 }
 
+#[cold]
+#[inline(never)]
+fn has_tail(objects: &[Option<Object>], o: ObjId) -> bool {
+    matches!(objects.get(o.0 as usize), Some(Some(x)) if x.private.iter().skip(1).any(|(n, _)| *n == TAIL))
+}
+
 /// A data property, own or inherited, when no code has to run to read it; `hint` = the place it was at last time.
 #[inline]
 fn named_get<'a>(objects: &'a [Option<Object>], o: ObjId, k: &JsStr, hint: Option<&core::cell::Cell<u32>>) -> Option<&'a Value> {
@@ -7833,7 +7839,7 @@ fn named_get<'a>(objects: &'a [Option<Object>], o: ObjId, k: &JsStr, hint: Optio
             None => match obj.proto {
                 Some(p) => cur = p,
                 // (An object with a `tail` has more places to look.)
-                None if objects.get(o.0 as usize)?.as_ref()?.private.iter().skip(1).any(|(n, _)| *n == TAIL) => return None,
+                None if has_tail(objects, o) => return None,
                 None => return Some(&Value::Undefined),
             },
         }

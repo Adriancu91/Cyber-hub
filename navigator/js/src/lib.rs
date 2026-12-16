@@ -76,6 +76,12 @@ pub enum HostValue {
     List(alloc::vec::Vec<HostValue>),
 }
 
+/// Mathematics without `std`, for the host.
+pub mod numbers {
+    pub use crate::math::{acos, ceil, cos, exp, floor, pow, sin, sqrt, tan};
+    pub use crate::mathfn::atan2;
+}
+
 /// Unicode normalization form NFKC of a text (used by the host for domain names).
 pub fn nfkc(text: &str) -> String {
     let units: alloc::vec::Vec<u16> = text.encode_utf16().collect();

@@ -349,6 +349,7 @@ function loadImage(s) {
     if (s.image !== im) { go(); return; }
     im.stop = undefined;
     const size = x.error === undefined && !NULL_BODY.has(x.status) ? hShowImage(s.id, x.url, typeOf(x.headers)?.essence ?? '', x.bytes.slice().buffer) : null;
+    im.foreign = x.type === 'opaque' || x.type === 'opaqueredirect';
     resourceLoaded(s.id, size !== null, size?.[0] ?? 0, size?.[1] ?? 0);
     go();
   };

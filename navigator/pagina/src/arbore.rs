@@ -88,6 +88,11 @@ pub struct World {
     pub all: bool,
     /// Answers a synchronous request.
     pub exchange: Option<fn(&Request) -> Option<Response>>,
+    /// Decodes pictures (type, bytes) → width, height, pixels; what the images show is then kept.
+    pub decode: Option<fn(&str, &[u8]) -> Option<(u32, u32, Vec<u8>)>>,
+    pub shown: alloc::collections::BTreeMap<Node, Vec<u8>>,
+    /// Letters for `<canvas>`: what `Pagina::text_shape` is asked.
+    pub letters: Option<fn(&str, &str, f64, f64) -> Option<crate::tree::TextShape>>,
     /// `getComputedStyle` answers, for simple sheets (`stil.rs`).
     pub styled: bool,
     /// The size of a window in which everything scrolls without limits (our own tests; there is no layout here).
@@ -691,8 +696,29 @@ impl Pagina for Arbore {
     fn requests_all(&self) -> bool {
         self.world.all
     }
-    fn show_image(&mut self, _el: Node, _url: &str, _content_type: &str, bytes: &[u8]) -> Option<(f64, f64)> {
+    fn show_image(&mut self, el: Node, _url: &str, content_type: &str, bytes: &[u8]) -> Option<(f64, f64)> {
+        self.world.shown.remove(&el);
+        if let Some(decode) = self.world.decode {
+            if matches!(bytes, [0x89, b'P', ..] | [b'G', b'I', b'F', ..]) {
+                let (w, h, _) = decode(content_type, bytes)?;
+                self.world.shown.insert(el, bytes.to_vec());
+                return Some((w as f64, h as f64));
+            }
+        }
         image_size(bytes)
+    }
+    fn picture_of(&mut self, el: Node) -> Option<(u32, u32, Vec<u8>)> {
+        let b = self.world.shown.get(&el)?;
+        self.world.decode?("", b)
+    }
+    fn decode_picture(&mut self, content_type: &str, bytes: &[u8]) -> Option<(u32, u32, Vec<u8>)> {
+        self.world.decode?(content_type, bytes)
+    }
+    fn text_shape(&mut self, font: &str, text: &str, letter: f64, word: f64) -> crate::tree::TextShape {
+        if let Some(t) = self.world.letters.and_then(|f| f(font, text, letter, word)) {
+            return t;
+        }
+        crate::tree::guess_text(font, text, letter, word)
     }
     fn cookies(&mut self, url: &str) -> String {
         self.cookies_from(url, cookies::From::SameSite)

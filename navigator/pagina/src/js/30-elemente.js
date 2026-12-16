@@ -67,7 +67,7 @@ function attrDone(el, ns, local, old, value) {
 }
 /** Attributes that something else depends on; the others are only kept. */
 const MATTERS = { __proto__: null };
-for (const k of ['slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async', 'open', 'type', 'popover', 'popovertarget', 'commandfor', 'inert', 'nonce', 'blocking', 'media', 'data', 'classid']) MATTERS[k] = 1;
+for (const k of ['slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async', 'open', 'type', 'popover', 'popovertarget', 'commandfor', 'inert', 'nonce', 'blocking', 'media', 'width', 'height', 'data', 'classid']) MATTERS[k] = 1;
 // (Only for form-associated custom elements; only for `style` objects.)
 for (const k of ['disabled', 'form', 'id']) MATTERS[k] = 2;
 MATTERS.style = 3;
@@ -1366,7 +1366,6 @@ member(G.HTMLMeterElement, {
 });
 for (const X of [G.HTMLInputElement, G.HTMLButtonElement]) member(X, { get formAction() { const s = E(this), d = docState(s), v = hAttr(s.id, 'formaction'); return v ? docResolve(v, d) ?? v : d.url; }, set formAction(v) { changeAttr(E(this), null, null, 'formaction', str(v)); } });
 member(G.HTMLCanvasElement, {
-  getContext() { E(this); return null; },
   get width() { return upTo(hAttr(E(this).id, 'width'), 0, 300); }, set width(v) { const n = v >>> 0; changeAttr(E(this), null, null, 'width', `${n > MOST ? 300 : n}`); },
   get height() { return upTo(hAttr(E(this).id, 'height'), 0, 150); }, set height(v) { const n = v >>> 0; changeAttr(E(this), null, null, 'height', `${n > MOST ? 150 : n}`); },
 });
@@ -1395,6 +1394,7 @@ function formAttribute(el, local, old, value) {
   if (ALL && ((el.local === 'video' && local === 'poster') || (el.local === 'input' && local === 'src') || (el.local === 'image' && local === 'href')) && connected(el)) otherPicture(el);
   if (el.local === 'link' && ['href', 'rel', 'disabled', 'type', 'as', 'crossorigin', 'media', 'imagesrcset', 'imagesizes'].includes(local)) { if (local === 'href' || local === 'rel') { el.loaded = false; el.sheet = null; } linkChanged(el); }
   if (local === 'blocking' && el.local === 'link' && connected(el) && blocksRender(el)) linkBlocks(el);
+  if (el.local === 'canvas' && (local === 'width' || local === 'height') && canvasParts) canvasParts.resetDrawing(el);
   if (X.policed && local === 'src' && MEDIA.has(el.local)) mediaArrived(el);
   if (local === 'async' && el.local === 'script') el.forceAsync = false;
   if (local === 'src' && el.local === 'script' && value !== null && old === null && connected(el)) runInsertedScript(el);
