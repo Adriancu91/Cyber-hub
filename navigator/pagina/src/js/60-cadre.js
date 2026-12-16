@@ -281,7 +281,7 @@ function queueFrame(s, url, text, contentType, how = {}) {
   if (!S(s.frame).initial && !how.script) { s.leaving = true; try { askLeave(s.frame); } finally { s.leaving = false; } if (!holderWaits(s)) return; }
   // A newer address takes the place of one that has not come yet.
   if (s.going) { X.frames.delete(s.going.id); s.going.stop?.(); }
-  const f = { id: ++X.frameId, s, url, text, contentType, around: s.tab ? [] : originsAround(s), box: s.tab ? s.box : sandboxFor(s), by: how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), method: how.method ?? 'GET', bytes: how.bytes ?? null, type: how.type, policy: how.policy ?? '', user: how.user ?? false, reload: how.reload ?? false, entry: how.entry ?? (how.reload ? s.entry : null), replace: how.replace ?? false, script: how.script ?? false, form: how.form ?? false, stopped, ready: how.ready, charset: how.charset };
+  const f = { id: ++X.frameId, s, url, text, contentType, around: s.tab ? [] : originsAround(s), box: s.tab ? s.box : sandboxFor(s), by: how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), method: how.method ?? 'GET', bytes: how.bytes ?? null, type: how.type, policy: how.policy ?? '', user: how.user ?? false, reload: how.reload ?? false, entry: how.entry ?? (how.reload ? s.entry : null), replace: how.replace ?? false, script: how.script ?? false, form: how.form ?? false, stopped, ready: how.ready, charset: how.charset, began: hNow() };
   if (s.tab && url.startsWith('about:')) s.from = S(S(caller()).api.document);
   s.going = f;
   X.frames.set(f.id, f);
@@ -302,7 +302,9 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
     stays = !!s.tab && !f.replace && !f.reload && !f.script && mayKeep(s);
     if (stays) {} else if (!f.entry && !f.replace) keepNested(s); else if (f.entry && !f.reload) keepNested(s);
     s.leaving = true;
+    f.unloads = [hNow()];
     try { unloadWindow(s.frame, stays); } finally { s.leaving = false; }
+    f.unloads.push(hNow());
     // (Its last scripts may have taken the frame away.)
     if (!frameWaits(f)) { f.feed?.drop(); return null; }
   }
@@ -336,6 +338,7 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
   }
   const d = S(S(s.frame).api.document), first = S(old).initial && !f.entry;
   d.feed = f.feed;
+  d.maker = inherits ? from : address.startsWith('data:') ? f.by : undefined;
   d.charset = charset ?? f.charset ?? (address.startsWith('about:srcdoc') ? from.charset : 'UTF-8');
   if (f.entry) {
     // Back, Forward or again: the page finds the state it had.
@@ -355,6 +358,11 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
   S(s.frame).initial = false;
   S(s.frame).around = f.around;
   if (answer) linkHeader(d, headerOf(answer.headers, 'link'));
+  const { api } = S(s.frame);
+  api.begins(answer?.times ?? null, f.began, f.reload ? 'reload' : f.entry ? 'back_forward' : 'navigate');
+  // (The page before is spoken of only when it was of the same site.)
+  if (f.unloads && !S(old).initial && sameOrigin(old0, d) && (answer?.times?.open ?? true)) { api.time('unloadEventStart', f.unloads[0]); api.time('unloadEventEnd', f.unloads[1]); }
+  if (d.feed?.over) api.came(d.feed.size); else if (d.feed) { api.came(0, true); d.feed.ended = (size) => { if (d.view && !S(d.view).dead) S(d.view).api.came(size); }; }
   return doc;
 }
 function frameLoaded(doc) {

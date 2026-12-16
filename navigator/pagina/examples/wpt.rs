@@ -478,6 +478,7 @@ fn one(t: &str) {
     let address = format!("{scheme}://{}/{}", if scheme == "https" && server() { "web-platform.test:8443" } else { HOST }, t.replace(".any.js", ".any.html").replace(".window.js", ".window.html"));
     let mut headers = Vec::new();
     let mut encoding = "UTF-8";
+    let began = now();
     let page_text = if server() {
         match fetch_file(&address) {
             Some((_, a)) if a.status == 200 => {
@@ -503,6 +504,7 @@ fn one(t: &str) {
     tree.world.styled = std::env::var_os("NOSTYLE").is_none();
     tree.world.headers = headers;
     tree.world.encoding = encoding.into();
+    tree.world.began = Some(began);
     tree.world.wires = server().then(Vec::new);
     tree.world.load = Some(load);
     // Like over a network: scripts and frames arrive one by one, while the page goes on.

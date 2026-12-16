@@ -82,6 +82,8 @@ pub struct World {
     pub headers: Vec<(String, String)>,
     /// The encoding in which it came ("" = UTF-8).
     pub encoding: String,
+    /// When the way to the page began.
+    pub began: Option<f64>,
     /// Everything comes through `requests` (`Pagina::requests_all`).
     pub all: bool,
     /// Answers a synchronous request.
@@ -676,6 +678,9 @@ impl Pagina for Arbore {
     }
     fn page_headers(&self) -> Vec<(String, String)> {
         self.world.headers.clone()
+    }
+    fn navigation_began(&self) -> Option<f64> {
+        self.world.began
     }
     fn encoding(&self) -> String {
         if self.world.encoding.is_empty() { "UTF-8".into() } else { self.world.encoding.clone() }

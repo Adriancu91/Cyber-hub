@@ -372,6 +372,11 @@ pub trait Pagina {
     fn page_headers(&self) -> Vec<(String, String)> {
         Vec::new()
     }
+    /// When the way to this page began (a click, an address), in the time of `now_ms`: `performance` counts from there.
+    /// `None` = now.
+    fn navigation_began(&self) -> Option<f64> {
+        None
+    }
     /// The encoding in which the page came, by its name in the "Encoding" standard (`encoding::find` says it from the first
     /// bytes): its forms and the queries of its links are written in it.
     fn encoding(&self) -> String {

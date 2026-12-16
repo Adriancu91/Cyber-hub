@@ -1009,23 +1009,25 @@ function takeEarly(r, end) {
       if (x.type === 'opaque') x = { status: 0, text: '', headers: [], bytes: null, url: '', redirected: false, type: 'opaque' };
       else if (x.type === 'cors') x = { ...x, headers: exposed(x.headers, r.credentials === 'include') };
     }
-    end(x);
+    end({ ...x, early: true });
   };
   if (e.x) addTimer(() => give(e.x), 0, false, []); else e.waiting.push(give);
   return () => { wanted = false; };
 }
 function doFetch(r, end) {
   if (r.doc === undefined) r = { ...r, doc: S(document) };
-  if (r.doc?.early?.size && !r.fresh) { const stop = takeEarly(r, end); if (stop !== null) return stop; }
   const begun = hNow();
+  // Do all the sites on the way let the times be seen (`Timing-Allow-Origin`)?
+  let open = true, moved = 0;
   const nav = r.mode === 'navigate', urls = [];
   let policy = r.referrerPolicy || (r.doc ? policyOf(r.doc) : '');
   let stop = () => {}, stopped = false, hops = 0;
   const fin = (x) => {
     if (stopped) return;
     stopped = true;
-    if (!r.silent && r.doc?.view && !r.top && r.dest !== 'report' && /^http/.test(urls[0] ?? '')) {
-      const t = { r, x, url: urls[0], begun, hops, came: hNow() }, w = r.doc.view;
+    x.times = { r, x, url: urls[0] ?? url, begun, moved, hops, came: hNow(), open, size: 0 };
+    if (!x.early && r.doc?.view && !r.top && r.dest !== 'report' && /^http/.test(urls[0] ?? '')) {
+      const t = { r, x, url: urls[0], begun, moved, hops, came: hNow(), open }, w = r.doc.view;
       if (x.feed) x.feed.ended = (size) => { if (!S(w).dead) S(w).api.timing({ ...t, size }); }; else S(w).api.timing({ ...t, size: x.bytes?.length ?? 0 });
     }
     end(x);
@@ -1068,6 +1070,8 @@ function doFetch(r, end) {
     }
     if (scheme === 'about:' && url.split(/[?#]/)[0] === 'about:blank' && hops === 0 && r.allowBlank) { later({ status: 200, text: 'OK', headers: [['Content-Type', 'text/html;charset=utf-8']], bytes: new Uint8Array(0), url, redirected: false, type: 'basic' }); return; }
     if (scheme !== 'http:' && scheme !== 'https:' && scheme !== 'file:') { later({ error: `'${scheme}' cannot be loaded` }); return; }
+    // (Asked for already: what the page lets it bring was looked at again just now.)
+    if (hops === 0 && r.doc?.early?.size && !r.fresh) { const s = takeEarly(r, fin); if (s !== null) { stop = s; return; } }
     if (mixed(r, url)) { later({ error: 'a page brought safely does not use plain http' }); return; }
     const same = nav || (!tainted && (p[ORIGIN] === origin || (scheme === 'file:' && origin === 'null')));
     if (!same && r.mode === 'same-origin') { later({ error: 'another site' }); return; }
@@ -1089,7 +1093,8 @@ function doFetch(r, end) {
     const main = () => {
       stop = exchange({ view: r.doc?.view, method, url: url.replace(/#.*$/s, ''), headers: sent, bytes, cookies: credentials, side: cookieSide({ ...r, method }, urls), cache: r.cache, part: partitionOf(r.doc) }, (a) => {
         if (stopped) return;
-        if (a.error !== undefined) { fin(a); return; }
+        if (a.error !== undefined) { if (!same) open = false; fin(a); return; }
+        if (!same || tainted || (nav && r.doc && p[ORIGIN] !== originOf(r.doc))) { const v = headerOf(a.headers, 'timing-allow-origin'), o = r.doc ? originText(r.doc) : origin; if (v === null || !v.split(',').some((t) => t.trim() === '*' || t.trim() === o)) open = false; }
         const refuse = (x) => { a.feed?.drop(); fin(x); };
         if (cors && !allowed(a.headers)) { refuse({ error: 'the other site does not allow it (CORS)' }); return; }
         if (r.mode === 'no-cors' && !same && !resourceAllowed(a.headers, r.doc ? originOf(r.doc) : origin, url)) { refuse({ error: 'the other site keeps it for itself (Cross-Origin-Resource-Policy)' }); return; }
@@ -1112,6 +1117,7 @@ function doFetch(r, end) {
           if (n[ORIGIN] !== p[ORIGIN]) { headers = headers.filter((h) => lower(h[0]) !== 'authorization'); if (p[ORIGIN] !== origin) origin = 'null'; }
           if (!same) tainted = true;
           policy = headerPolicy(headerOf(a.headers, 'referrer-policy')) || policy;
+          moved = hNow();
           url = next;
           step();
           return;
@@ -1352,17 +1358,19 @@ function xhrFailed(x, s, type) {
 const syncHeaders = (url, method, p) => { const l = [], d = S(document); contextHeaders(l, { mode: 'cors', doc: d, dest: '' }, { p, urls: [url], origin: originText(d), method, cors: false, policy: policyOf(d) }); return l; };
 /** A synchronous request: the page engine waits for the answer (only the same site). */
 function syncFetch(s, bytes) {
-  let url = s.url, method = s.method;
+  let url = s.url, method = s.method, moved = 0;
+  const begun = hNow(), tell = (x, hops) => { if (/^http/.test(s.url)) S(win).api.timing({ r: { by: 'xmlhttprequest', dest: '' }, x, url: s.url, begun, moved, hops, came: hNow(), size: x.bytes?.length ?? 0, open: x.error === undefined }); };
   for (let i = 0; i < 20; i++) {
     let p = hUrlParse(url, null);
     if (p[PROTOCOL] === 'data:' || p[PROTOCOL] === 'blob:') { fail('NetworkError', 'Not for synchronous requests'); }
     if (X.policed && upgrades(S(document)) && p[PROTOCOL] === 'http:') { url = toHttps(p); p = hUrlParse(url, null); }
     if (X.policed && policyStops(S(document), { dest: '' }, p, s.url, i)) { s.ready = 4; fail('NetworkError', 'The policy of the page (CSP) does not allow it'); }
     const a = p[ORIGIN] === originText(S(document)) || p[PROTOCOL] === 'file:' ? hRequestNow(method, url.replace(/#.*$/s, ''), [...s.headers, ['Accept', '*/*'], ...syncHeaders(url, method, p)].map(([k, v]) => `${k}: ${v}`).join('\n'), bytes ? bytes.slice().buffer : null, true, 0, 'default', partitionOf(S(document))) : null;
-    if (a === null) { s.ready = 4; fail('NetworkError', 'The request failed'); }
+    if (a === null) { s.ready = 4; tell({ error: 'no answer' }, i); fail('NetworkError', 'The request failed'); }
     const headers = a[2] === '' ? [] : a[2].split('\n').map((l) => { const k = l.indexOf(':'); return [l.slice(0, k), trimValue(l.slice(k + 1))]; });
     const to = REDIRECTS.has(a[0]) ? headerOf(headers, 'location') : null;
-    if (to !== null) { const n = hUrlParse(to, url); if (n === null) fail('NetworkError'); url = n[HREF]; if (a[0] === 303 || (method === 'POST' && a[0] < 303)) { method = 'GET'; bytes = null; } continue; }
+    if (to !== null) { const n = hUrlParse(to, url); if (n === null) fail('NetworkError'); url = n[HREF]; if (a[0] === 303 || (method === 'POST' && a[0] < 303)) { method = 'GET'; bytes = null; } moved = hNow(); continue; }
+    tell({ status: a[0], headers, type: 'basic', bytes: new Uint8Array(a[3]), url }, i);
     s.answer = { status: a[0], text: a[1], headers, bytes: method === 'HEAD' ? new Uint8Array(0) : new Uint8Array(a[3]), url };
     s.ready = 4;
     fireReady(xhrOf(s));

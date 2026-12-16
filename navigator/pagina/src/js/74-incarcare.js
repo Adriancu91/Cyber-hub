@@ -166,7 +166,7 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el, tag) => {
     const f = X.frames.get(a);
     if (!frameWaits(f)) { give(false); return; }
     // (What an `<object>` has already brought.)
-    if (f.ready) { const x = f.ready; f.answer = { headers: x.headers, referrer: x.referrer, status: x.status }; f.charset = give(true, x); return; }
+    if (f.ready) { const x = f.ready; f.answer = { headers: x.headers, referrer: x.referrer, status: x.status, times: x.times }; f.charset = give(true, x); return; }
     const { s } = f;
     let stop = doFetch({
       inner: true, redirect: 'follow', credentials: 'include',
@@ -179,7 +179,7 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el, tag) => {
       if (x.error === undefined && (x.status === 204 || x.status === 205 || /^\s*attachment\b/i.test(headerOf(x.headers, 'content-disposition') ?? ''))) { X.frames.delete(a); if (s.going === f) s.going = null; feed?.drop(); give(false); return; }
       if (x.error === undefined && !s.tab && !frameAllowed(x, s)) x = { error: 'the page does not let itself be shown in a frame' };
       if (x.error !== undefined) feed?.drop();
-      if (x.error === undefined) f.answer = { headers: x.headers, referrer: x.referrer, status: x.status }; else hLog(`${url}: ${x.error}`);
+      if (x.error === undefined) f.answer = { headers: x.headers, referrer: x.referrer, status: x.status, times: x.times }; else hLog(`${url}: ${x.error}`);
       const up = s.tab ? null : docState(s), of = x.error === undefined ? typeOf(x.headers)?.essence ?? 'text/html' : '';
       const or = !of.startsWith('text/') || XML_TYPE.test(of) ? '' : up && originOfUrl(x.url) === originOf(up) && !up.charset.startsWith('UTF-16') ? up.charset : 'windows-1252';
       if (x.error !== undefined) { give(false); return; }
@@ -188,7 +188,8 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el, tag) => {
         hGotHead(id, x.url, typeOf(x.headers)?.params.get('charset') ?? '', or);
         f.feed = { id, over: false, drop() { feed.drop(); } };
         stop = () => feed.drop();
-        feed.read((b) => hGotBytes(id, b.slice().buffer), () => { f.feed.over = true; hGotEnd(id); });
+        let size = 0;
+        feed.read((b) => { size += b.length; hGotBytes(id, b.slice().buffer); }, () => { f.feed.over = true; f.feed.size = size; f.feed.ended?.(size); hGotEnd(id); });
         return;
       }
       const whole = (bytes, error = null) => { if (error !== null) { hLog(`${url}: ${error}`); f.answer = undefined; give(false); } else f.charset = give(true, { ...x, bytes }, or); };

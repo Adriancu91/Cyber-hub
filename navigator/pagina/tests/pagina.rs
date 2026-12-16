@@ -365,9 +365,9 @@ fn scrolling_resizing_and_media_queries() {
         d.addEventListener('scroll', () => console.log('box', d.scrollTop));\
         const q = t => matchMedia(t).matches;\
         console.log(q('screen and (min-width: 1000px)'), q('print'), q('not print'), q('(400px <= width <= 2000px)'), q('(width < 10em)'), q('(min-width: 5px) and (orientation: portrait)'), q('(min-width: 9999px), (hover)'), q('not (hover)'), q('(nimic)'), q('((min-width: 1px) or (grid)) and (color)'));\
-        performance.mark('a'); performance.measure('b', 'a'); console.log(performance.getEntriesByType('measure')[0].name, performance.getEntries().length);\
+        performance.mark('a'); performance.measure('b', 'a'); console.log(performance.getEntriesByType('measure')[0].name, performance.getEntries().map(e => e.entryType).length);\
         d.ariaLabel = 'x'; d.role = null; console.log(d.outerHTML)</script>");
-    assert_eq!(lines(&mut p), ["true false true true false false true false false true", "b 2", "<div id=\"d\" aria-label=\"x\"></div>"]);
+    assert_eq!(lines(&mut p), ["true false true true false false true false false true", "b 3", "<div id=\"d\" aria-label=\"x\"></div>"]);
     p.page_mut().world.window = Some((500.0, 400.0));
     p.resized();
     p.page_mut().set_scroll(None, 0.0, 50.0);
@@ -963,4 +963,24 @@ fn pages_kept_for_back() {
     p.load();
     lines(&mut p);
     assert!(!p.freeze());
+}
+
+/// What sites ask about the times of the page, the old way and the new one; and `navigator.locks`.
+#[test]
+fn times_and_locks() {
+    let (log, _) = open_net(&[("Server-Timing", "db;dur=5;desc=\"baza\"")], "<script>\
+        const t = performance.timing, n = performance.getEntriesByType('navigation')[0];\
+        new PerformanceObserver(l => console.log(l.getEntries().map(e => e.entryType).join())).observe({ type: 'navigation', buffered: true });\
+        onload = () => setTimeout(() => console.log(t.navigationStart > 0, t.navigationStart <= t.responseEnd, t.domLoading <= t.domInteractive, t.domInteractive <= t.domComplete, t.domComplete <= t.loadEventEnd, performance.navigation.type, n.type, n.name, n.duration === n.loadEventEnd, n.serverTiming[0].description));\
+        try { performance.mark('navigationStart') } catch (e) { console.log(e.name) }\
+        navigator.locks.request('x', async (l) => { console.log(l.name, l.mode); await new Promise(r => setTimeout(r, 50)); console.log('gata'); return 1 }).then(v => console.log('rezultat', v));\
+        navigator.locks.request('x', { ifAvailable: true }, l => console.log('liber', l));\
+        navigator.locks.request('x', { mode: 'shared' }, () => console.log('al doilea'));</script>", |_| None);
+    let mut sorted = log.clone();
+    sorted.sort();
+    let mut want = vec!["SyntaxError", "x exclusive", "liber null", "gata", "rezultat 1", "al doilea", "navigation", "true true true true true 0 navigate https://exemplu.ro/pagina.html true baza"];
+    want.sort();
+    assert_eq!(sorted, want);
+    let at = |x: &str| log.iter().position(|l| l == x).unwrap();
+    assert!(at("x exclusive") < at("liber null") && at("gata") < at("al doilea"), "{log:?}");
 }

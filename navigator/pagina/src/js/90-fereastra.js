@@ -516,13 +516,15 @@ oSetProto(win, Window.prototype);
 brand(win, {
   listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, tab: frame ? frame.tab ?? null : (X.tab = { tab: 0, frame: win, targetName: '', group: 0, opener: null }), worker: frame?.worker ?? null, parent: frame?.parent ?? null, ending: new Set(), registry: globalRegistry,
   api: {
-    state: pageState, report: (e, at) => reportException(e, win, at), Function, now: performanceNow, timing: (t) => addTiming(t),
+    state: pageState, report: (e, at) => reportException(e, win, at), Function, now: performanceNow, timing: (t) => addTiming(t), begins: (t, began, type) => pageBegins(t, began, type), came: (size, waits) => pageCame(size, waits), time: (name, at) => { if (at !== undefined) pageTimes()[name] = Math.max(0, at - startTime); else pageTime(name); },
     /** A script of the page, as text: where it comes from (else this page), its line there. */
     run(text, from = S(document).url, line = 1, tag = 0) { const r = X.running; X.running = win; X.depth++; try { newRealm.script(text, win, from, line, tag); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
     evaluate(text) { const r = X.running; X.running = win; X.compiling = true; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; X.compiling = false; } },
     mayCompile, violation: tellViolation,
     event: (name, type, init) => makeEvent(win[name], type, init),
     get document() { return document; },
+    /** A "secure context": brought safely, like all the pages around it. A page without an address of its own is like the one that made it. */
+    secure() { const d = S(document); if (d.maker?.view && !S(d.maker.view).dead) return S(d.maker.view).api.secure(); if (frame?.worker && d.url.startsWith('data:')) return frame.secure; const u = /^(?:about|data|blob):/.test(d.url) ? (d.fallbackBase?.startsWith('data:') ? originOf(d) : d.fallbackBase ?? originOf(d)) : d.url; if (d.url.startsWith('about:') && frame?.parent && !S(frame.parent).dead) return S(frame.parent).api.secure(); return /^(?:https|file):|^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?:[:/]|$)/.test(u) && (!frame?.parent || frame.worker || S(frame.parent).dead || S(frame.parent).api.secure()); },
     storage: storageOf, navigate, moved: movedTo, toFragment, remember: (state) => { S(history).state = structuredClone(state); },
     open(id, url, contentType) { X.makers.set(id, makeWrapper); document = wrap(id); const s = S(document); s.url = url; s.view = win; s.readyState = 'loading'; s.contentType = contentType; S(history).state = null; return win; },
   },
@@ -620,7 +622,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   let status = '';
   const plain = {
     history: [() => history], navigator: [() => navigator], customElements: [() => registry], localStorage: [() => storageOf('local')], sessionStorage: [() => storageOf('session')],
-    frameElement: [() => (frame?.element && reaches(S(document), docState(frame.element)) && !S(win).dead ? frame.element.self : null)], closed: [() => S(win).api.closed()], isSecureContext: [() => /^(https|file):|^http:\/\/(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(S(document).url)], opener: [() => { const o = S(win).api.opener(); return o === null ? null : windowSeenBy(S(document), o); }, (v) => { if (v === null) { const h = tabHolder(win); if (h) h.opener = null; } else oDefine(win, 'opener', { value: v, writable: true, enumerable: true, configurable: true }); }],
+    frameElement: [() => (frame?.element && reaches(S(document), docState(frame.element)) && !S(win).dead ? frame.element.self : null)], closed: [() => S(win).api.closed()], isSecureContext: [() => S(win).api.secure()], opener: [() => { const o = S(win).api.opener(); return o === null ? null : windowSeenBy(S(document), o); }, (v) => { if (v === null) { const h = tabHolder(win); if (h) h.opener = null; } else oDefine(win, 'opener', { value: v, writable: true, enumerable: true, configurable: true }); }],
     name: [() => (S(win).dead ? '' : holderName(tabHolder(win))), (v) => { const t = str(v); if (!S(win).dead) tabHolder(win).targetName = t; }],
     originAgentCluster: [() => originOf(S(document)).startsWith('null:') || !!S(document).keyed],
     status: [() => status, (v) => { status = str(v); }], crossOriginIsolated: [() => false],
@@ -725,22 +727,30 @@ function pageState(id, state) {
   X.version++;
   if (state === 'interactive') {
     findTarget(d);
+    const time = (name) => { if (w && !S(w).dead) S(w).api.time(name); };
+    time('domInteractive');
     d.readyState = 'interactive';
     fireOn(d.self, 'readystatechange');
   } else if (state === 'loaded') {
+    if (w && !S(w).dead) S(w).api.time('domContentLoadedEventStart');
     fireOn(d.self, 'DOMContentLoaded', { bubbles: true });
+    if (w && !S(w).dead) S(w).api.time('domContentLoadedEventEnd');
     if (w && !S(w).dead) addTimer(() => firstFocus(d), 0, false, []);
   }
   else {
+    if (w && !S(w).dead) S(w).api.time('domComplete');
     d.readyState = 'complete';
     fireOn(d.self, 'readystatechange');
     if (!w || S(w).dead) return;
+    S(w).api.time('loadEventStart');
     dispatch(S(w), w, makeEvent(Event, 'load'), d.self);
+    if (!S(w).dead) S(w).api.time('loadEventEnd');
     if (!S(w).dead) dispatch(S(w), w, S(w).api.event('PageTransitionEvent', 'pageshow', { bubbles: true, cancelable: true, persisted: false }), d.self);
     d.whole = true;
     if (!S(w).dead) planRefresh(d);
   }
 }
+if (!frame) pageBegins(null, hBegan() ?? hNow(), 'navigate');
 if (!frame) {
   const on = (name, f) => hOn(name, (...a) => { if (X.freshTxs) endFresh(); return f(...a); });
   on('prepare', (id, doc) => {
