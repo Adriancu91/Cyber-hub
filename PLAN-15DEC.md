@@ -1,7 +1,7 @@
 # Planul centrului — de la 15 dec 2026 seara (Ț1 → Ț6)
 
 Scris de centru la cererea lui Adrian (15 dec 16:59). Completează `PLAN-OS.md`; ce scrie acolo rămâne valabil.
-Verificarea: rutina „Centrul — tura de control” (din 2 în 2 ore) urmărește rândurile de mai jos și deblochează sesiunile.
+Verificarea: sesiunea centrului din chat, cu treziri din 2 în 2 ore (rutina separată e oprită, Adrian 16 dec 07:44), urmărește rândurile de mai jos și deblochează sesiunile.
 
 ## Unde suntem (15 dec 17:00)
 - **Etapa 1 (Kronos în OS):** 1.1 ✓ · 1.2 ✓ (400 000 de pași, 12→13) · 1.3 ✓ (pachetul S181 + validările pe stick) · scurgerea ✓ (14 dec) · punctul păzit ✓ · lista liberă ✓ (`cand-708c`, mediana 0 noduri/pas) · C-200 oprirea de urgență ✓ toate 3 treptele · **1.4** de probat (lot 6 × adunare 4, 200 de pași) · **1.5** a căzut (memoria programului `kronos`; P6-481 la OS) · 1.6 / 1.7 după ele.
