@@ -52,8 +52,11 @@ pub struct World {
     pub lines: Vec<String>,
     /// Exchanges that wait for their answer (the test gives it with `Page::response`).
     pub requests: Vec<Request>,
-    /// Answers a synchronous request.
+    /// The requests whose answer is not wanted any more.
+    pub cancelled: Vec<u32>,
     pub cookies: cookies::Jar,
+    /// A jar that is not only the page's, in place of `cookies`.
+    pub jar: Option<fn(&mut dyn FnMut(&mut cookies::Jar))>,
     /// Where the page wanted to go, and the changes of its history.
     pub navigations: Vec<Navigation>,
     pub history: Vec<HistoryChange>,
@@ -63,10 +66,20 @@ pub struct World {
     pub databases: alloc::collections::BTreeMap<(String, String), Vec<u8>>,
     /// What the fields of the page were told to show.
     pub fields: Vec<(Node, Option<String>)>,
+    /// Answers a synchronous request.
     pub exchange: Option<fn(&Request) -> Option<Response>>,
     /// The size of a window in which everything scrolls without limits (our own tests; there is no layout here).
     pub window: Option<(f64, f64)>,
     pub scroll: Vec<(Option<Node>, (f64, f64))>,
+}
+
+impl World {
+    fn with_jar(&mut self, f: &mut dyn FnMut(&mut cookies::Jar)) {
+        match self.jar {
+            Some(jar) => jar(f),
+            None => f(&mut self.cookies),
+        }
+    }
 }
 
 pub struct Arbore {
@@ -547,12 +560,16 @@ impl Pagina for Arbore {
     }
     fn cookies(&mut self, url: &str) -> String {
         let now = self.now_ms();
-        Url::parse(url, None).map_or_else(String::new, |u| self.world.cookies.get(&u, false, cookies::From::SameSite, now))
+        let mut out = String::new();
+        if let Some(u) = Url::parse(url, None) {
+            self.world.with_jar(&mut |j| out = j.get(&u, false, cookies::From::SameSite, now));
+        }
+        out
     }
     fn set_cookie(&mut self, url: &str, text: &str) {
         let now = self.now_ms();
         if let Some(u) = Url::parse(url, None) {
-            self.world.cookies.set(&u, text, false, cookies::From::SameSite, now);
+            self.world.with_jar(&mut |j| { j.set(&u, text, false, cookies::From::SameSite, now); });
         }
     }
     fn navigate(&mut self, n: Navigation) {
@@ -575,6 +592,7 @@ impl Pagina for Arbore {
     }
     fn cancel_request(&mut self, id: u32) {
         self.world.requests.retain(|r| r.id != id);
+        self.world.cancelled.push(id);
     }
     fn request_now(&mut self, r: Request) -> Option<Response> {
         self.world.exchange.and_then(|f| f(&r))
