@@ -680,3 +680,20 @@ fn popovers_and_dialogs() {
         assert_eq!(esc(&mut p), ["cancel", "d closed undefined", "000 c", "close da c"]);
     });
 }
+
+/// `location` changes by its parts and cannot be tampered with; an empty address keeps the old one; origins as objects.
+#[test]
+fn location_and_origins() {
+    let mut p = open("<iframe id=f srcdoc=x></iframe><script>\
+        history.pushState(1, '', '?a=1#b'); history.pushState(2, '', ''); console.log(location.href.split('/').pop(), history.state);\
+        location.hash = 'b'; console.log(history.length); location.hash = 'c'; console.log(location.hash, history.length);\
+        for (const x of ['1', ':', '\u{2020}x']) try { location.protocol = x; console.log('?'); } catch (e) { console.log(e.name); }\
+        console.log(Reflect.setPrototypeOf(location, {}), Reflect.defineProperty(location, 'href', { value: 1 }), Object.hasOwn(document, 'location'), `${location}` === location.href);\
+        const o = Origin.from('https://a.exemplu.ro/x'), q = Origin.from('https://exemplu.ro'), z = new Origin(); console.log(o.opaque, o.isSameOrigin(q), o.isSameSite(q), z.opaque, z.isSameOrigin(Origin.from(z)), Origin.from(window).isSameOrigin(q));\
+        console.log(Origin.from('https://a.co.uk').isSameSite(Origin.from('https://b.co.uk')));\
+        f.sandbox = 'allow-scripts'; console.log(f.getAttribute('sandbox'), f.sandbox.length, location.ancestorOrigins.length, f.contentWindow.location.ancestorOrigins[0]);</script>");
+    assert_eq!(
+        lines(&mut p),
+        ["pagina.html?a=1#b 2", "3", "#c 4", "SyntaxError", "SyntaxError", "SyntaxError", "false false true true", "false false true true true true", "false", "allow-scripts 1 0 https://exemplu.ro"]
+    );
+}

@@ -28,7 +28,9 @@ class Document extends Node {
     const id = newDoc(false), s = { k: DOCUMENT };
     initDocument(s, id);
     s.originOf = S(document);
-    return adoptWrapper(id, oCreate(new.target.prototype), s);
+    const o = oCreate(new.target.prototype);
+    oDefine(o, 'location', locationOfDocument);
+    return adoptWrapper(id, o, s);
   }
   get implementation() { const s = D(this); return (s.impl ??= brand(oCreate(DOMImplementation.prototype), { doc: s })); }
   get URL() { return D(this).url; }
@@ -219,6 +221,9 @@ class Document extends Node {
 }
 mixin([Document], parentMixin);
 idl(Document, { unscopables: PARENT_NODE });
+// Every document has it as its own, and it cannot be changed ("LegacyUnforgeable").
+const locationOfDocument = { ...oGetDesc(Document.prototype, 'location'), enumerable: true, configurable: false };
+delete Document.prototype.location;
 handlerAccessors(Document.prototype, [...GLOBAL_HANDLERS, 'readystatechange', 'visibilitychange', 'fullscreenchange', 'fullscreenerror']);
 class XMLDocument extends Document { constructor() { illegal(); } }
 idl(XMLDocument);

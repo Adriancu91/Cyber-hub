@@ -170,48 +170,49 @@ const setCookie = (text) => { hSetCookie(S(document).url, text); };
 const urlParts = () => /^([a-z][a-z0-9+.-]*:)(?:\/\/([^/?#]*))?([^?#]*)(\?[^#]*)?(#.*)?$/i.exec(S(document).url) ?? ['', '', '', '', '', ''];
 /** A part of the address changes and the page goes there. */
 const goPart = (i, v) => { if (!S(win).dead) navigate(hUrlSet(S(document).url, i, v)[HREF]); };
+/** The state of `location`; other objects are refused. */
+const placeOf = (v) => { const s = S(v); if (!s.place) throw new TypeError('Illegal invocation'); return s; };
 class Location {
   constructor() { illegal(); }
-  get href() { S(this); return S(document).url; }
-  set href(v) { S(this); navigate(str(v)); }
-  get origin() { S(this); const m = urlParts(); return m[2] === undefined ? 'null' : `${m[1]}//${m[2]}`; }
-  get protocol() { S(this); return urlParts()[1]; }
+  get href() { placeOf(this); return S(document).url; }
+  set href(v) { placeOf(this); navigate(str(v)); }
+  get origin() { placeOf(this); const m = urlParts(); return m[2] === undefined ? 'null' : `${m[1]}//${m[2]}`; }
+  get protocol() { placeOf(this); return urlParts()[1]; }
   set protocol(v) {
-    S(this);
+    placeOf(this);
     const t = str(v).replace(/[\t\n\r]/g, '');
     if (!/^[a-z][a-z0-9+.-]*(:|$)/i.test(t)) fail('SyntaxError', 'This is not a protocol');
     const u = hUrlSet(S(document).url, PROTOCOL, t);
     // (Between a site and something else there is no way through this door.)
     if (u[PROTOCOL] === `${lower(t).split(':')[0]}:` && /^https?:$/.test(u[PROTOCOL]) && !S(win).dead) navigate(u[HREF]);
   }
-  get host() { S(this); return urlParts()[2] ?? ''; }
-  set host(v) { S(this); goPart(HOST, usv(v)); }
-  get hostname() { S(this); return (urlParts()[2] ?? '').replace(/:\d+$/, ''); }
-  set hostname(v) { S(this); goPart(HOSTNAME, usv(v)); }
-  get port() { S(this); return /:(\d+)$/.exec(urlParts()[2] ?? '')?.[1] ?? ''; }
-  set port(v) { S(this); goPart(PORT, usv(v)); }
-  get pathname() { S(this); return urlParts()[3]; }
-  set pathname(v) { S(this); goPart(PATHNAME, usv(v)); }
-  get search() { S(this); const x = urlParts()[4] ?? ''; return x === '?' ? '' : x; }
-  set search(v) { S(this); goPart(SEARCH, usv(v)); }
-  get hash() { S(this); const x = urlParts()[5] ?? ''; return x === '#' ? '' : x; }
+  get host() { placeOf(this); return urlParts()[2] ?? ''; }
+  set host(v) { placeOf(this); goPart(HOST, usv(v)); }
+  get hostname() { placeOf(this); return (urlParts()[2] ?? '').replace(/:\d+$/, ''); }
+  set hostname(v) { placeOf(this); goPart(HOSTNAME, usv(v)); }
+  get port() { placeOf(this); return /:(\d+)$/.exec(urlParts()[2] ?? '')?.[1] ?? ''; }
+  set port(v) { placeOf(this); goPart(PORT, usv(v)); }
+  get pathname() { placeOf(this); return urlParts()[3]; }
+  set pathname(v) { placeOf(this); goPart(PATHNAME, usv(v)); }
+  get search() { placeOf(this); const x = urlParts()[4] ?? ''; return x === '?' ? '' : x; }
+  set search(v) { placeOf(this); goPart(SEARCH, usv(v)); }
+  get hash() { placeOf(this); const x = urlParts()[5] ?? ''; return x === '#' ? '' : x; }
   set hash(v) {
-    S(this);
+    placeOf(this);
     const t = usv(v);
     // The same fragment again is nothing new.
     if (hUrlSet(S(document).url, HASH, t)[HASH] !== this.hash) navigate(t.startsWith('#') ? t : `#${t}`);
   }
   /** The origins of the pages around this one, the nearest first. */
   get ancestorOrigins() {
-    const t = S(this), out = [];
-    for (let f = S(win).dead ? null : frame?.element; f; f = S(docState(f).view).frame) out.push(originText(docState(f)));
-    if (!t.around || t.around.join() !== out.join()) { t.around = out; t.origins = brand(oCreate(win.DOMStringList.prototype), { items: out }); }
+    const t = placeOf(this), list = S(win).dead ? t.none ??= [] : S(win).around ??= [];
+    if (t.around !== list) { t.around = list; t.origins = makeList(DOMStringList.prototype, stringListHandler, { items: list }); }
     return t.origins;
   }
-  assign(u) { S(this); if (arguments.length < 1) few(1, arguments.length); navigate(str(u)); }
-  replace(u) { S(this); if (arguments.length < 1) few(1, arguments.length); navigate(str(u), true); }
-  reload() { S(this); if (S(win).dead) return; const f = S(win).frame; if (f) goFrame(f, S(document).url, false); else hNavigate(S(document).url.split('#')[0], 'GET', null, '', true, false, X.byUser, null); }
-  toString() { S(this); return S(document).url; }
+  assign(u) { placeOf(this); if (arguments.length < 1) few(1, arguments.length); navigate(str(u)); }
+  replace(u) { placeOf(this); if (arguments.length < 1) few(1, arguments.length); navigate(str(u), true); }
+  reload() { placeOf(this); if (S(win).dead) return; const f = S(win).frame; if (f) goFrame(f, S(document).url, false); else hNavigate(S(document).url.split('#')[0], 'GET', null, '', true, false, X.byUser, null); }
+  toString() { placeOf(this); return S(document).url; }
 }
 idl(Location);
 /** Everything in it is its own and cannot be changed (HTML 7.2.4, "LegacyUnforgeable"); its prototype is fixed. */
@@ -227,7 +228,7 @@ const location = (() => {
   }
   oDefine(own, 'valueOf', { value: Object.prototype.valueOf });
   oDefine(own, Symbol.toPrimitive, { value: undefined });
-  return brand(new Proxy(own, { setPrototypeOf: (t, p) => p === Location.prototype, preventExtensions: () => false }), {});
+  return brand(new Proxy(own, { setPrototypeOf: (t, p) => p === Location.prototype, preventExtensions: () => false }), { place: true });
 })();
 
 // ---- Origin (HTML 7.1.1): an origin as an object. State: `o` = the text of `originOf`, "null:…" for the opaque ones

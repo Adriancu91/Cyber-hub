@@ -78,9 +78,16 @@ function createFrame(s) {
   try { w = makeWindow(s, blankDocument(), 'about:blank', 'text/html', false); } catch (x) { if (x instanceof RangeError) return; throw x; }
   s.frame = w;
   putSandbox(S(S(w).api.document), sandboxFor(s));
+  S(w).around = originsAround(s);
   S(w).initial = true;
   refreshFrames(d);
   navigateFrame(s, true);
+}
+/** The origins of the pages around a frame, the nearest first; `referrerpolicy` can hide them (HTML 7.2.4, `ancestorOrigins`). */
+function originsAround(s) {
+  const d = docState(s), own = originText(d), policy = s.local === 'iframe' ? lower(hAttr(s.id, 'referrerpolicy') ?? '') : '', above = S(d.view).around ?? [];
+  let hide = policy === 'no-referrer' || (policy === 'same-origin' && s.frame && !sameOrigin(d, S(S(s.frame).api.document)));
+  return [hide ? 'null' : own, ...above.map((o) => { hide &&= o === own; return hide ? 'null' : o; })];
 }
 function blankDocument() {
   const id = hNewDoc(true), make = (n) => hCreate(id, ELEMENT, HTML, '', n), html = make('html');
@@ -138,7 +145,7 @@ function queueFrame(s, url, text, contentType) {
   if (text === null && url.startsWith('about:blank')) { text = ''; contentType = 'text/html'; }
   // A newer address takes the place of one that has not come yet.
   if (s.going) X.frames.delete(s.going.id);
-  const f = { id: ++X.frameId, s, url, text, contentType };
+  const f = { id: ++X.frameId, s, url, text, contentType, around: originsAround(s) };
   s.going = f;
   X.frames.set(f.id, f);
   hFrame(f.id, url, text, docState(s).id);
@@ -171,6 +178,7 @@ function openFrame(token, ok, contentType, url) {
   }
   putSandbox(S(S(s.frame).api.document), box);
   S(s.frame).initial = false;
+  S(s.frame).around = f.around;
   return doc;
 }
 function frameLoaded(doc) {

@@ -35,7 +35,9 @@ function makeWrapper(id) {
     case FRAGMENT: proto = DocumentFragment.prototype; break;
     default: return null;
   }
-  return adoptWrapper(id, oCreate(proto), s);
+  const o = oCreate(proto);
+  if (k === DOCUMENT) oDefine(o, 'location', locationOfDocument);
+  return adoptWrapper(id, o, s);
 }
 X.mainMaker ??= makeWrapper;
 function keepWrapper(id, o) {
