@@ -6,6 +6,7 @@
 //! costs nothing. The frame: the locals (the parameters first), then the places of the stack.
 
 use super::module::{Bad, Module, Reader, bad};
+use super::simd::{self, Kind};
 use super::types::*;
 use alloc::collections::BTreeSet;
 use alloc::rc::Rc;
@@ -261,6 +262,18 @@ pub enum Op {
     I64SatF32U,
     I64SatF64S,
     I64SatF64U,
+    /// The vector instruction `x`; what does not fit is in the `Number` before it.
+    Simd,
+    /// The high half of slot `d`: the 64 bits `a` (low) and `b` (high).
+    ConstHigh,
+    /// The same as without V, for both halves of the slots.
+    CopyV,
+    CopyNV,
+    SelectV,
+    GlobalGetV,
+    GlobalSetV,
+    OpenGetV,
+    OpenSetV,
     /// No change (the same bits seen as another type).
     Same,
 }
@@ -282,6 +295,8 @@ pub struct Code {
     pub locals: usize,
     /// How many slots the frame has.
     pub size: usize,
+    /// In a function with vectors every slot has a second half (the high 64 bits), this much further; otherwise 0.
+    pub high: usize,
 }
 
 /// The most slots a frame may have.
@@ -446,6 +461,8 @@ pub struct Maker<'a> {
     /// The last operand, if it is a number just put there (with `def`).
     number: Option<i64>,
     most: usize,
+    /// Does the function at hand use vectors?
+    vectors: bool,
 }
 
 impl<'a> Maker<'a> {
@@ -464,6 +481,7 @@ impl<'a> Maker<'a> {
             def: None,
             number: None,
             most: 0,
+            vectors: false,
         }
     }
 
@@ -480,12 +498,14 @@ impl<'a> Maker<'a> {
         self.def = None;
         self.number = None;
         self.most = 0;
+        self.vectors = ft.params.contains(&VT::V128) || ft.results.contains(&VT::V128);
         for _ in 0..r.count()? {
             let n = r.u32()? as usize;
             let t = r.vt(&|i| self.m.known(i))?;
             if n > 50_000 || self.locals.len() + n > 50_000 {
                 return bad("too many locals");
             }
+            self.vectors |= t == VT::V128;
             for _ in 0..n {
                 if !t.has_default() {
                     self.unset.insert(self.locals.len() as u32);
@@ -508,7 +528,19 @@ impl<'a> Maker<'a> {
         }
         let mut ins = core::mem::take(&mut self.code);
         ins.shrink_to_fit();
-        Ok(Code { ins, params: ft.params.len(), locals: self.locals.len(), size })
+        let mut high = 0;
+        if self.vectors {
+            high = size;
+            for i in &mut ins {
+                i.op = match i.op {
+                    Op::Copy => Op::CopyV,
+                    Op::CopyN => Op::CopyNV,
+                    Op::Select => Op::SelectV,
+                    o => o,
+                };
+            }
+        }
+        Ok(Code { ins, params: ft.params.len(), locals: self.locals.len(), size: size + high, high })
     }
 
     // ------------------------------------------------------------------ the stack
@@ -544,6 +576,7 @@ impl<'a> Maker<'a> {
     }
 
     fn push(&mut self, ty: VT) -> u32 {
+        self.vectors |= ty == VT::V128;
         self.st.push(Opd { ty, local: None });
         self.most = self.most.max(self.st.len());
         self.slot(self.st.len() - 1)
@@ -1149,13 +1182,25 @@ impl<'a> Maker<'a> {
                 let open = self.m.global_open.get(i as usize).copied().unwrap_or(true);
                 if op == 0x23 {
                     let d = self.push(g.ty);
-                    self.emit_def(if open { Op::OpenGet } else { Op::GlobalGet }, d, i, 0);
+                    let o = match (open, g.ty == VT::V128) {
+                        (true, false) => Op::OpenGet,
+                        (false, false) => Op::GlobalGet,
+                        (true, true) => Op::OpenGetV,
+                        (false, true) => Op::GlobalGetV,
+                    };
+                    self.emit_def(o, d, i, 0);
                 } else {
                     if !g.mutable {
                         return bad("immutable global");
                     }
                     let a = self.pop(g.ty)?;
-                    self.emit(if open { Op::OpenSet } else { Op::GlobalSet }, 0, 0, a, i);
+                    let o = match (open, g.ty == VT::V128) {
+                        (true, false) => Op::OpenSet,
+                        (false, false) => Op::GlobalSet,
+                        (true, true) => Op::OpenSetV,
+                        (false, true) => Op::GlobalSetV,
+                    };
+                    self.emit(o, 0, 0, a, i);
                 }
             }
             0x25 => {
@@ -1330,8 +1375,106 @@ impl<'a> Maker<'a> {
             },
             0xfc => self.more(r)?,
             0x08 | 0x0a | 0x1f => return bad("exceptions are not supported yet"),
-            0xfd => return bad("vector instructions are not supported yet"),
+            0xfd => {
+                let x = r.u32()?;
+                match simd::kind(x) {
+                    Some(k) => self.vector(x, k, r)?,
+                    None => return bad("illegal opcode"),
+                }
+            }
             _ => return bad("illegal opcode"),
+        }
+        Ok(())
+    }
+
+    /// The vector instruction `x`.
+    fn vector(&mut self, x: u32, k: Kind, r: &mut Reader) -> Bad<()> {
+        const V: VT = VT::V128;
+        let number = |s: &mut Self, a: u32, b: u32| s.emit(Op::Number, 0, 0, a, b);
+        let lane = |r: &mut Reader, n: u32| -> Bad<u32> {
+            let l = r.u8()? as u32;
+            if l < n { Ok(l) } else { bad("invalid lane index") }
+        };
+        let (out, a, b) = match k {
+            Kind::Two | Kind::Shift => {
+                let b = self.pop(if k == Kind::Two { V } else { VT::I32 })?;
+                (V, self.pop(V)?, b)
+            }
+            Kind::One => (V, self.pop(V)?, 0),
+            Kind::Three => {
+                let c = self.pop(V)?;
+                let b = self.pop(V)?;
+                let a = self.pop(V)?;
+                number(self, c, 0);
+                (V, a, b)
+            }
+            Kind::Test => (VT::I32, self.pop(V)?, 0),
+            Kind::Splat(t) => (V, self.pop(t)?, 0),
+            Kind::Get(t, n) => {
+                let l = lane(r, n as u32)?;
+                (t, self.pop(V)?, l)
+            }
+            Kind::Put(t, n) => {
+                let l = lane(r, n as u32)?;
+                let v = self.pop(t)?;
+                let a = self.pop(V)?;
+                number(self, l, 0);
+                (V, a, v)
+            }
+            Kind::Load(size) => {
+                let (at, mem, offset) = self.place(r, size)?;
+                let a = self.pop(at)?;
+                let (a, off) = self.before(at, mem, a, offset);
+                (V, a, off)
+            }
+            Kind::Store(size) => {
+                let (at, mem, offset) = self.place(r, size)?;
+                let v = self.pop(V)?;
+                let a = self.pop(at)?;
+                let (a, off) = self.before(at, mem, a, offset);
+                self.emit(Op::Simd, x as u16, v, a, off);
+                return Ok(());
+            }
+            Kind::LoadLane(size) | Kind::StoreLane(size) => {
+                let (at, mem, offset) = self.place(r, size)?;
+                let l = lane(r, 16 >> size)?;
+                let v = self.pop(V)?;
+                let a = self.pop(at)?;
+                let (a, off) = self.before(at, mem, a, offset);
+                number(self, l, v);
+                if matches!(k, Kind::StoreLane(_)) {
+                    self.emit(Op::Simd, x as u16, v, a, off);
+                    return Ok(());
+                }
+                (V, a, off)
+            }
+            Kind::Const => {
+                let b = r.take(16)?;
+                let word = |i: usize| u32::from_le_bytes([b[i], b[i + 1], b[i + 2], b[i + 3]]);
+                let d = self.push(V);
+                self.emit(Op::Const, 0, d, word(0), word(4));
+                self.emit(Op::ConstHigh, 0, d, word(8), word(12));
+                return Ok(());
+            }
+            Kind::Shuffle => {
+                let l = r.take(16)?;
+                if l.iter().any(|x| *x >= 32) {
+                    return bad("invalid lane index");
+                }
+                let word = |i: usize| u32::from_le_bytes([l[i], l[i + 1], l[i + 2], l[i + 3]]);
+                let b = self.pop(V)?;
+                let a = self.pop(V)?;
+                // Two numbers before it: the lanes.
+                number(self, word(0), word(4));
+                number(self, word(8), word(12));
+                (V, a, b)
+            }
+        };
+        let d = self.push(out);
+        self.vectors = true;
+        self.emit_def(Op::Simd, d, a, b);
+        if let Some(i) = self.def {
+            self.code[i].x = x as u16;
         }
         Ok(())
     }

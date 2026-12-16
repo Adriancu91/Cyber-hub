@@ -151,7 +151,7 @@ impl<'a> Reader<'a> {
             0x7e => VT::I64,
             0x7d => VT::F32,
             0x7c => VT::F64,
-            0x7b => return bad("vector instructions are not supported yet"),
+            0x7b => VT::V128,
             0x63 => VT::Ref { null: true, heap: self.heap(f)? },
             0x64 => VT::Ref { null: false, heap: self.heap(f)? },
             b => match heap_code(b) {
@@ -264,7 +264,7 @@ impl Out {
 /// One step of a constant expression.
 #[derive(Clone, Copy, Debug)]
 pub enum Step {
-    Put(u64),
+    Put(u128),
     Global(u32),
     Func(u32),
     I31,
@@ -742,22 +742,22 @@ impl Module {
             match s.u8()? {
                 0x0b => break,
                 0x41 => {
-                    out.push(Step::Put(s.i32()? as u32 as u64));
+                    out.push(Step::Put(s.i32()? as u32 as u128));
                     st.push(VT::I32);
                 }
                 0x42 => {
-                    out.push(Step::Put(s.i64()? as u64));
+                    out.push(Step::Put(s.i64()? as u64 as u128));
                     st.push(VT::I64);
                 }
                 0x43 => {
                     let b = s.take(4)?;
-                    out.push(Step::Put(u32::from_le_bytes([b[0], b[1], b[2], b[3]]) as u64));
+                    out.push(Step::Put(u32::from_le_bytes([b[0], b[1], b[2], b[3]]) as u128));
                     st.push(VT::F32);
                 }
                 0x44 => {
                     let mut x = [0; 8];
                     x.copy_from_slice(s.take(8)?);
-                    out.push(Step::Put(u64::from_le_bytes(x)));
+                    out.push(Step::Put(u64::from_le_bytes(x) as u128));
                     st.push(VT::F64);
                 }
                 0x23 => {
@@ -801,7 +801,15 @@ impl Module {
                     }
                     _ => return bad("garbage-collected objects are not supported yet"),
                 },
-                0xfd => return bad("vector instructions are not supported yet"),
+                0xfd => {
+                    if s.u32()? != 12 {
+                        return bad("constant expression required");
+                    }
+                    let mut x = [0; 16];
+                    x.copy_from_slice(s.take(16)?);
+                    out.push(Step::Put(u128::from_le_bytes(x)));
+                    st.push(VT::V128);
+                }
                 op if super::code::is_op(op) => return bad("constant expression required"),
                 _ => return bad("illegal opcode"),
             }

@@ -7,6 +7,7 @@ use super::code::{Code, Ins, Op};
 use super::module::{Items, Module, Step, TableType, GlobalType};
 use super::types::*;
 use super::W;
+use super::simd::{self, Kind as V};
 use crate::math::FloatExt;
 use crate::object::*;
 use crate::value::*;
@@ -84,7 +85,7 @@ pub struct Inst {
     pub tables: Vec<ObjId>,
     pub tags: Vec<ObjId>,
     /// Its globals: by value, or in an object when they are seen from outside.
-    pub globals: Vec<u64>,
+    pub globals: Vec<u128>,
     pub open: Vec<ObjId>,
     pub elems: Vec<Vec<u64>>,
     pub datas: Vec<Rc<[u8]>>,
@@ -105,7 +106,8 @@ pub struct Table {
 }
 
 pub struct Global {
-    pub v: u64,
+    /// 64 bits, or the 128 of a vector.
+    pub v: u128,
     pub ty: GlobalType,
 }
 
@@ -288,7 +290,7 @@ fn quiet64(x: u64) -> u64 {
     x | 0x8_0000_0000_0000
 }
 
-fn nearest(x: f64) -> f64 {
+pub fn nearest(x: f64) -> f64 {
     if !x.is_finite() || x.abs() >= 4_503_599_627_370_496.0 {
         return x;
     }
@@ -299,18 +301,18 @@ fn nearest(x: f64) -> f64 {
 }
 
 /// Rounding without a change of the bits of a NaN (other than to a quiet one).
-fn round64(b: u64, f: fn(f64) -> f64) -> u64 {
+pub fn round64(b: u64, f: fn(f64) -> f64) -> u64 {
     let x = f64::from_bits(b);
     if x.is_nan() { quiet64(b) } else { f(x).copysign(x).to_bits() }
 }
-fn round32(b: u32, f: fn(f64) -> f64) -> u32 {
+pub fn round32(b: u32, f: fn(f64) -> f64) -> u32 {
     let x = f32::from_bits(b);
     if x.is_nan() { quiet32(b) } else { (f(x as f64) as f32).copysign(x).to_bits() }
 }
 
 macro_rules! min_max {
     ($name:ident, $f:ty, $lt:tt, $bits:tt) => {
-        fn $name(a: $f, b: $f) -> $f {
+        pub fn $name(a: $f, b: $f) -> $f {
             if a.is_nan() || b.is_nan() {
                 return a + b;
             }
@@ -357,6 +359,8 @@ struct Frame {
     code: Rc<Code>,
     pc: usize,
     fp: usize,
+    /// Where its own results go.
+    back: usize,
 }
 
 struct Run {
@@ -451,6 +455,9 @@ pub fn invoke(vm: &mut Vm, f: u64, args: &[u64]) -> Res<Vec<u64>> {
 /// Calls the imported function `f` of JavaScript, arguments and results from place `at` of the stack.
 fn call_host(vm: &mut Vm, run: &mut Run, f: Value, t: u32, at: usize, top: usize) -> Res<()> {
     let Some(ft) = vm.wasm.types.func_type(t).cloned() else { return trap(vm, "null function") };
+    if ft.params.iter().chain(&ft.results).any(|t| *t == VT::V128) {
+        return vm.type_error("a vector cannot be given to or taken from JavaScript");
+    }
     run.room(vm, at + ft.results.len())?;
     let back = run.cur.as_ref().map(|c| c.id);
     run.leave(vm);
@@ -528,12 +535,12 @@ fn find(run: &Run, i: u32) -> Found {
 fn run_frames(vm: &mut Vm, run: &mut Run, base: usize, start: u32) -> Res<()> {
     let mut frames: Vec<Frame> = Vec::new();
     let mut breath = BREATH;
-    let (mut fp, mut pc) = (base, 0usize);
+    let (mut fp, mut pc, mut back) = (base, 0usize, base);
     // What to call next: (function of the instance at hand or a reference, place of the arguments).
     let mut code: Rc<Code>;
     let Some(first) = run.cur.as_ref().map(|c| c.id) else { return Ok(()) };
     let mut todo: Option<(Result<u32, u64>, usize)> = Some((Ok(start), base));
-    code = Rc::new(Code { ins: Vec::new(), params: 0, locals: 0, size: 0 });
+    code = Rc::new(Code { ins: Vec::new(), params: 0, locals: 0, size: 0, high: 0 });
     // The instance whose frame comes back when a call ends.
     let mut here = first;
     let mut started = false;
@@ -565,22 +572,38 @@ fn run_frames(vm: &mut Vm, run: &mut Run, base: usize, start: u32) -> Res<()> {
             };
             match found {
                 Found::Code(c) => {
-                    if core::mem::take(&mut tail) {
+                    // In a function with vectors the second halves lie after the slots: the new frame starts after them.
+                    let (caller, n) = (code.high, c.params);
+                    let highs = if caller > 0 && c.high > 0 { run.stack.get(at + caller..at + caller + n).map(|s| s.to_vec()) } else { None };
+                    let tail = core::mem::take(&mut tail);
+                    let new = if caller > 0 && started && !tail { fp + code.size } else { at };
+                    if tail {
                         code = c;
                     } else if started {
                         if vm.wasm.depth >= MOST_FRAMES {
                             return vm.throw("RangeError", "Maximum call stack size exceeded");
                         }
                         vm.wasm.depth += 1;
-                        frames.push(Frame { inst: here, code: core::mem::replace(&mut code, c), pc, fp });
+                        frames.push(Frame { inst: here, code: core::mem::replace(&mut code, c), pc, fp, back });
+                        back = at;
                     } else {
                         code = c;
                         started = true;
                     }
                     here = run.cur.as_ref().map_or(here, |c| c.id);
-                    run.room(vm, at + code.size)?;
-                    run.stack[at + code.params..at + code.locals].fill(0);
-                    fp = at;
+                    run.room(vm, new + code.size)?;
+                    if new != at {
+                        run.stack.copy_within(at..at + n, new);
+                    }
+                    run.stack[new + code.params..new + code.locals].fill(0);
+                    if code.high > 0 {
+                        let h = new + code.high;
+                        run.stack[h..h + code.locals].fill(0);
+                        if let Some(l) = highs {
+                            run.stack[h..h + n].copy_from_slice(&l);
+                        }
+                    }
+                    fp = new;
                     pc = 0;
                 }
                 Found::Host(v, t) => {
@@ -589,12 +612,15 @@ fn run_frames(vm: &mut Vm, run: &mut Run, base: usize, start: u32) -> Res<()> {
                         return Ok(());
                     }
                     if core::mem::take(&mut tail) {
-                        // As if the function had returned: its results are in place.
+                        // As if the function had returned.
+                        let n = vm.wasm.types.func_type(t).map_or(0, |t| t.results.len());
+                        run.stack.copy_within(at..at + n, back);
                         let Some(f) = frames.pop() else { return Ok(()) };
                         vm.wasm.depth -= 1;
                         code = f.code;
                         pc = f.pc;
                         fp = f.fp;
+                        back = f.back;
                         here = f.inst;
                     }
                     if run.cur.as_ref().map(|c| c.id) != Some(here) {
@@ -634,18 +660,27 @@ fn run_frames(vm: &mut Vm, run: &mut Run, base: usize, start: u32) -> Res<()> {
                 let n = vm.wasm.types.func_type(t).map_or(0, |t| t.params.len());
                 let from = fp + at as usize;
                 run.stack.copy_within(from..from + n, fp);
+                if code.high > 0 {
+                    run.stack.copy_within(from + code.high..from + code.high + n, fp + code.high);
+                }
                 vm.charge()?;
                 // The frame of the caller is gone: the new function takes its place.
                 tail = true;
                 todo = Some((f, fp));
             }
             Next::Return(from, n) => {
-                let from = fp + from as usize;
-                if n > 0 && from != fp {
-                    run.stack.copy_within(from..from + n as usize, fp);
+                let (from, n) = (fp + from as usize, n as usize);
+                let to = frames.last().map_or(0, |f| f.code.high);
+                let highs = if code.high > 0 && to > 0 { run.stack.get(from + code.high..from + code.high + n).map(|s| s.to_vec()) } else { None };
+                if n > 0 && from != back {
+                    run.stack.copy_within(from..from + n, back);
+                }
+                if let Some(l) = highs {
+                    run.stack[back + to..back + to + n].copy_from_slice(&l);
                 }
                 let Some(f) = frames.pop() else { return Ok(()) };
                 vm.wasm.depth -= 1;
+                back = f.back;
                 code = f.code;
                 pc = f.pc;
                 fp = f.fp;
@@ -657,8 +692,13 @@ fn run_frames(vm: &mut Vm, run: &mut Run, base: usize, start: u32) -> Res<()> {
             }
             Next::Other(i) => other(vm, run, i, fp)?,
             Next::OnMemory(m) => {
+                let first = pc;
+                // (A vector instruction may have a number before it.)
+                pc += code.ins.get(pc..).map_or(0, |l| l.iter().take_while(|i| i.op == Op::Number).count());
                 let i = code.ins.get(pc).copied();
+                let before = code.ins.get(first..pc).unwrap_or(&[]);
                 pc += 1;
+                let access = |i: &Ins, r: &mut [u64], mem: &mut [u8]| if i.op == Op::Simd { vector(i, before, r, code.high, mem) } else { access(i, r, mem) };
                 let buf = run.cur.as_ref().and_then(|c| c.inst.memories.get(m as usize)).and_then(|o| memory_of(vm, *o)).map(|m| m.buf);
                 let (Some(i), Some(buf)) = (i, buf) else { return trap(vm, "unreachable") };
                 let r = &mut run.stack[fp..fp + code.size];
@@ -723,6 +763,59 @@ fn access(i: &Ins, r: &mut [u64], mem: &mut [u8]) -> bool {
         Op::I64Load32S => v as i32 as i64 as u64,
         _ => v,
     };
+    true
+}
+
+/// One vector instruction; `before` = the two in front of it (their numbers belong to it). False = out of bounds.
+#[inline(never)]
+fn vector(i: &Ins, before: &[Ins], r: &mut [u64], high: usize, mem: &mut [u8]) -> bool {
+    let op = i.x as u32;
+    let number = before.last().map_or((0, 0), |n| (n.a, n.b));
+    let at = |r: &[u64], k: u32| r[k as usize] as u128 | (r[k as usize + high] as u128) << 64;
+    let Some(kind) = simd::kind(op) else { return false };
+    let place = |r: &[u64], n: usize| {
+        let a = (r[i.a as usize] as u32) as usize + i.b as usize;
+        a..a + n
+    };
+    let out = match kind {
+        V::Two => simd::vectors(op, at(r, i.a), at(r, i.b), 0),
+        V::One => simd::vectors(op, at(r, i.a), 0, 0),
+        V::Three => simd::vectors(op, at(r, i.a), at(r, i.b), at(r, number.0)),
+        V::Shift => simd::shift(op, at(r, i.a), r[i.b as usize] as u32),
+        V::Test => {
+            r[i.d as usize] = simd::test(op, at(r, i.a));
+            return true;
+        }
+        V::Get(..) => {
+            r[i.d as usize] = simd::get(op, at(r, i.a), i.b);
+            return true;
+        }
+        V::Splat(_) => simd::splat(op, r[i.a as usize]),
+        V::Put(..) => simd::put(at(r, i.a), r[i.b as usize], simd::put_size(op), number.0),
+        V::Shuffle => {
+            let first = before.first().map_or((0, 0), |n| (n.a, n.b));
+            let lanes = first.0 as u128 | (first.1 as u128) << 32 | (number.0 as u128) << 64 | (number.1 as u128) << 96;
+            simd::shuffle(at(r, i.a), at(r, i.b), lanes)
+        }
+        V::Load(size) | V::LoadLane(size) => {
+            let n = 1usize << size;
+            let Some(s) = mem.get(place(r, n)) else { return false };
+            let mut b = [0u8; 16];
+            b[..n].copy_from_slice(s);
+            let v = u128::from_le_bytes(b);
+            if matches!(kind, V::Load(_)) { simd::loaded(op, v) } else { simd::put(at(r, number.1), v as u64, n, number.0) }
+        }
+        V::Store(size) | V::StoreLane(size) => {
+            let n = 1usize << size;
+            let v = at(r, i.d) >> if matches!(kind, V::Store(_)) { 0 } else { number.0 * 8 * n as u32 };
+            let Some(s) = mem.get_mut(place(r, n)) else { return false };
+            s.copy_from_slice(&v.to_le_bytes()[..n]);
+            return true;
+        }
+        V::Const => return true,
+    };
+    r[i.d as usize] = out as u64;
+    r[i.d as usize + high] = (out >> 64) as u64;
     true
 }
 
@@ -952,15 +1045,47 @@ fn step(vm: &mut Vm, run: &mut Run, code: &Code, pc: &mut usize, fp: usize, brea
                 Op::BrTable => p += (r[i.a as usize] as u32).min(i.b) as usize,
                 Op::CopyN => r.copy_within(i.a as usize..(i.a + i.b) as usize, i.d as usize),
                 Op::Select => r[i.d as usize] = if r[i.x as usize] as u32 != 0 { r[i.a as usize] } else { r[i.b as usize] },
-                Op::GlobalGet => r[i.d as usize] = inst.globals.get(i.a as usize).copied().unwrap_or(0),
-                Op::GlobalSet => if let Some(g) = inst.globals.get_mut(i.b as usize) { *g = r[i.a as usize] },
-                Op::OpenGet => r[i.d as usize] = inst.open.get(i.a as usize).and_then(|o| global_of(vm, *o)).map_or(0, |g| g.v),
+                Op::GlobalGet => r[i.d as usize] = inst.globals.get(i.a as usize).copied().unwrap_or(0) as u64,
+                Op::GlobalSet => if let Some(g) = inst.globals.get_mut(i.b as usize) { *g = r[i.a as usize] as u128 },
+                Op::OpenGet => r[i.d as usize] = inst.open.get(i.a as usize).and_then(|o| global_of(vm, *o)).map_or(0, |g| g.v) as u64,
                 Op::OpenSet => {
                     let o = inst.open.get(i.b as usize).copied();
                     if let Some(g) = o.and_then(|o| global_mut(vm, o)) {
-                        g.v = r[i.a as usize];
+                        g.v = r[i.a as usize] as u128;
                     }
                 }
+                Op::GlobalGetV | Op::OpenGetV => {
+                    let v = match i.op {
+                        Op::GlobalGetV => inst.globals.get(i.a as usize).copied().unwrap_or(0),
+                        _ => inst.open.get(i.a as usize).and_then(|o| global_of(vm, *o)).map_or(0, |g| g.v),
+                    };
+                    r[i.d as usize] = v as u64;
+                    r[i.d as usize + code.high] = (v >> 64) as u64;
+                }
+                Op::GlobalSetV | Op::OpenSetV => {
+                    let v = r[i.a as usize] as u128 | (r[i.a as usize + code.high] as u128) << 64;
+                    let o = inst.open.get(i.b as usize).copied();
+                    match i.op {
+                        Op::GlobalSetV => if let Some(g) = inst.globals.get_mut(i.b as usize) { *g = v },
+                        _ => if let Some(g) = o.and_then(|o| global_mut(vm, o)) { g.v = v },
+                    }
+                }
+                Op::CopyV => {
+                    r[i.d as usize] = r[i.a as usize];
+                    r[i.d as usize + code.high] = r[i.a as usize + code.high];
+                }
+                Op::CopyNV => {
+                    let h = code.high;
+                    r.copy_within(i.a as usize..(i.a + i.b) as usize, i.d as usize);
+                    r.copy_within(i.a as usize + h..(i.a + i.b) as usize + h, i.d as usize + h);
+                }
+                Op::SelectV => {
+                    let from = if r[i.x as usize] as u32 != 0 { i.a } else { i.b } as usize;
+                    r[i.d as usize] = r[from];
+                    r[i.d as usize + code.high] = r[from + code.high];
+                }
+                Op::ConstHigh => r[i.d as usize + code.high] = i.a as u64 | (i.b as u64) << 32,
+                Op::Simd => if !vector(&i, &ins[p.saturating_sub(3)..p - 1], r, code.high, mem) { out!(Next::Trap(OOB)) },
                 Op::Return => out!(Next::Return(i.a, i.b)),
                 Op::Call => {
                     left = left.max(2) - 1;
@@ -1246,8 +1371,8 @@ fn whole_memory(vm: &mut Vm, stack: &mut [u64], i: Ins, fp: usize, mems: &[ObjId
 
 // ---------------------------------------------------------------------- constant expressions and segments
 
-pub fn value_of(vm: &Vm, id: ObjId, e: &[Step]) -> u64 {
-    let mut st: Vec<u64> = Vec::new();
+pub fn value_of(vm: &Vm, id: ObjId, e: &[Step]) -> u128 {
+    let mut st: Vec<u128> = Vec::new();
     let Some(inst) = inst_of(vm, id) else { return 0 };
     for s in e {
         let v = match *s {
@@ -1260,16 +1385,16 @@ pub fn value_of(vm: &Vm, id: ObjId, e: &[Step]) -> u64 {
                     inst.globals.get(i).copied().unwrap_or(0)
                 }
             }
-            Step::Func(i) => own_func(inst, id, i),
-            Step::I31 => i31_ref(st.pop().unwrap_or(0) as u32),
+            Step::Func(i) => own_func(inst, id, i) as u128,
+            Step::I31 => i31_ref(st.pop().unwrap_or(0) as u32) as u128,
             Step::Math(op) => {
-                let (b, a) = (st.pop().unwrap_or(0), st.pop().unwrap_or(0));
+                let (b, a) = (st.pop().unwrap_or(0) as u64, st.pop().unwrap_or(0) as u64);
                 let v = match op {
                     0x6a | 0x7c => a.wrapping_add(b),
                     0x6b | 0x7d => a.wrapping_sub(b),
                     _ => a.wrapping_mul(b),
                 };
-                if op < 0x70 { v as u32 as u64 } else { v }
+                if op < 0x70 { v as u32 as u128 } else { v as u128 }
             }
         };
         st.push(v);
@@ -1288,6 +1413,6 @@ pub fn own_func(inst: &Inst, id: ObjId, i: u32) -> u64 {
 pub fn segment(vm: &Vm, id: ObjId, items: &Items) -> Vec<u64> {
     match items {
         Items::Funcs(l) => inst_of(vm, id).map(|i| l.iter().map(|f| own_func(i, id, *f)).collect()).unwrap_or_default(),
-        Items::Exprs(l) => l.iter().map(|e| value_of(vm, id, e)).collect(),
+        Items::Exprs(l) => l.iter().map(|e| value_of(vm, id, e) as u64).collect(),
     }
 }

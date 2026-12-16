@@ -33,6 +33,7 @@ pub enum VT {
     I64,
     F32,
     F64,
+    V128,
     Ref { null: bool, heap: Heap },
     /// Fits everywhere: what comes off the stack in code that is never reached.
     Bot,
@@ -58,6 +59,7 @@ impl VT {
             VT::I64 => "i64".into(),
             VT::F32 => "f32".into(),
             VT::F64 => "f64".into(),
+            VT::V128 => "v128".into(),
             VT::Bot => "?".into(),
             VT::Ref { null: true, heap: Heap::Func } => "funcref".into(),
             VT::Ref { null: true, heap: Heap::Extern } => "externref".into(),

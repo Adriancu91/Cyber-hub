@@ -116,3 +116,16 @@ fn promises_and_several_results() {
       const g = new WebAssembly.Global({ value: 'i64', mutable: true }, 5n); g.value = -1n; print(g.value, Object.prototype.toString.call(g));";
     assert_eq!(out(code), "-1 [object WebAssembly.Global]\ntrue true\n2,1 function");
 }
+
+#[test]
+fn vectors_go_through_calls() {
+    // `add` takes and gives vectors; `go(n)`: the sum of a vector kept in a local and the one `add` gives, its last lane.
+    let code = "const V = 0x7b, lanes = [1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0];
+      const parts = [part(1, [[0x60, 2, V, V, 1, V], [0x60, 1, I, 1, I]]), part(3, [0, 1]), part(5, [[0, 1]]),
+        part(7, [[...str('add'), 0, 0], [...str('go'), 0, 1]]),
+        part(10, [body([[1, V]], 0x20, 0, 0x20, 1, 0xfd, 0xae, 1),
+          body([[1, V]], 0xfd, 12, ...lanes, 0x21, 1, 0x20, 1, 0x20, 0, 0xfd, 17, 0x20, 1, 0x10, 0, 0xfd, 0xae, 1, 0xfd, 27, 3)])];
+      const x = run({}, ...parts);
+      print(x.go(10), name(() => x.add(1, 2)));";
+    assert_eq!(out(code), "18 TypeError");
+}

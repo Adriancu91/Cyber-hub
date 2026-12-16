@@ -4,6 +4,7 @@
 pub mod code;
 pub mod exec;
 pub mod module;
+pub mod simd;
 pub mod types;
 
 use crate::object::*;
@@ -39,7 +40,7 @@ impl W {
         match self {
             W::Module(_) | W::Instance(None) | W::Tag(_) => {}
             W::Func(r) => add(*r),
-            W::Global(g) if matches!(g.ty.ty, VT::Ref { .. }) => add(g.v),
+            W::Global(g) if matches!(g.ty.ty, VT::Ref { .. }) => add(g.v as u64),
             W::Global(_) => {}
             W::Table(t) => t.items.iter().for_each(|r| add(*r)),
             W::Memory(m) => out.push(Value::Obj(m.buf)),
@@ -47,7 +48,7 @@ impl W {
             W::Instance(Some(i)) => {
                 for (v, t) in i.globals.iter().zip(&i.module.globals) {
                     if matches!(t.ty, VT::Ref { .. }) {
-                        add(*v);
+                        add(*v as u64);
                     }
                 }
                 i.elems.iter().flatten().for_each(|r| add(*r));
@@ -139,6 +140,9 @@ pub fn call_export(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) ->
         }
         Ok(bits)
     })?;
+    if ft.results.contains(&VT::V128) {
+        return vm.type_error("a vector cannot be given to or taken from JavaScript");
+    }
     let out = invoke(vm, f, &bits)?;
     match (&ft.results[..], &out[..]) {
         ([t], [v]) => Ok(to_js(vm, *v, *t)),
@@ -177,6 +181,7 @@ pub fn from_js(vm: &mut Vm, v: &Value, t: VT) -> Res<u64> {
         VT::F32 => (vm.to_number(v)? as f32).to_bits() as u64,
         VT::F64 => vm.to_number(v)?.to_bits(),
         VT::Bot => 0,
+        VT::V128 => return vm.type_error("a vector cannot be given to or taken from JavaScript"),
         VT::Ref { null, heap } => {
             if matches!(v, Value::Null) {
                 return if null { Ok(0) } else { vm.type_error("null is not allowed here") };
@@ -419,7 +424,7 @@ fn instantiate(vm: &mut Vm, m: &Rc<Module>, imports: &Value, proto: Option<ObjId
                             Err(e) if vm.fatal.is_some() => return Err(e),
                             Err(_) => return link(vm, i, "the value does not fit the type of the global"),
                         };
-                        make(vm, GLOBAL, W::Global(Global { v: bits, ty: g }))
+                        make(vm, GLOBAL, W::Global(Global { v: bits as u128, ty: g }))
                     }
                 };
                 x.globals.push(0);
@@ -469,7 +474,7 @@ fn instantiate(vm: &mut Vm, m: &Rc<Module>, imports: &Value, proto: Option<ObjId
         }
     }
     for k in imported_tables..m.tables.len() {
-        let v = m.table_init[k].as_ref().map_or(0, |e| exec::value_of(vm, id, e));
+        let v = m.table_init[k].as_ref().map_or(0, |e| exec::value_of(vm, id, e) as u64);
         let o = new_table_object(vm, m.tables[k], v, None)?;
         if let Some(x) = inst_mut(vm, id) {
             x.tables.push(o);
@@ -482,7 +487,7 @@ fn instantiate(vm: &mut Vm, m: &Rc<Module>, imports: &Value, proto: Option<ObjId
     }
     for (k, e) in m.elems.iter().enumerate() {
         if let Mode::Active(t, at) = &e.mode {
-            let at = exec::value_of(vm, id, at);
+            let at = exec::value_of(vm, id, at) as u64;
             let t = inst_of(vm, id).and_then(|x| x.tables.get(*t as usize)).copied().unwrap_or(ObjId(0));
             let is64 = table_of(vm, t).is_some_and(|t| t.ty.limits.is64);
             let items = inst_mut(vm, id).map(|x| core::mem::take(&mut x.elems[k])).unwrap_or_default();
@@ -497,7 +502,7 @@ fn instantiate(vm: &mut Vm, m: &Rc<Module>, imports: &Value, proto: Option<ObjId
     }
     for (k, d) in m.datas.iter().enumerate() {
         if let Mode::Active(mem, at) = &d.mode {
-            let at = exec::value_of(vm, id, at);
+            let at = exec::value_of(vm, id, at) as u64;
             let mem = inst_of(vm, id).and_then(|x| x.memories.get(*mem as usize)).and_then(|o| memory_of(vm, *o)).map(|m| (m.buf, m.is64));
             let Some((buf, is64)) = mem else { continue };
             let at = if is64 { at } else { at as u32 as u64 };
@@ -795,6 +800,7 @@ fn value_type(vm: &mut Vm, v: &Value) -> Res<VT> {
         "f64" => VT::F64,
         "anyfunc" | "funcref" => FUNCREF,
         "externref" => EXTERNREF,
+        "v128" => VT::V128,
         _ => return vm.type_error("not a WebAssembly value type"),
     })
 }
@@ -809,13 +815,16 @@ fn new_global(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) -> Res<
     let ty = value_type(vm, &t)?;
     let v = arg(args, 1);
     let v = if v.is_undefined() && (args.len() < 2 || !ty.is_ref()) { default_of(ty) } else { from_js(vm, &v, ty)? };
-    Ok(Value::Obj(vm.alloc(Object::new(p, Kind::Wasm(Box::new(W::Global(Global { v, ty: GlobalType { ty, mutable } })))))))
+    Ok(Value::Obj(vm.alloc(Object::new(p, Kind::Wasm(Box::new(W::Global(Global { v: v as u128, ty: GlobalType { ty, mutable } })))))))
 }
 
 fn global_value(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
     if let Value::Obj(o) = t {
         if let Some((v, t)) = global_of(vm, o).map(|g| (g.v, g.ty.ty)) {
-            return Ok(to_js(vm, v, t));
+            if t == VT::V128 {
+                return vm.type_error("a vector cannot be given to or taken from JavaScript");
+            }
+            return Ok(to_js(vm, v as u64, t));
         }
     }
     vm.type_error("Receiver is not a WebAssembly.Global")
@@ -832,7 +841,7 @@ fn set_global_value(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) ->
     }
     let v = from_js(vm, &args[0], ty.ty)?;
     if let Some(g) = exec::global_mut(vm, o) {
-        g.v = v;
+        g.v = v as u128;
     }
     Ok(Value::Undefined)
 }
