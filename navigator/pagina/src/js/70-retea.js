@@ -905,7 +905,7 @@ const networkError = (why) => new TypeError(`The request failed: ${why}`);
 /** One exchange: resolves to { status, text, headers, bytes }, or rejects. Returns a function that stops it. */
 function exchange(r, done) {
   const id = ++X.requestId;
-  X.requests.set(id, { done, feed: null });
+  X.requests.set(id, { done, feed: null, view: r.view });
   hRequest(id, r.method, r.url, r.headers.map(([k, v]) => `${k}: ${v}`).join('\n'), r.bytes ? r.bytes.slice().buffer : null, r.cookies, r.side ?? 0, r.cache ?? 'default', r.part ?? '');
   return () => { if (X.requests.delete(id)) hCancel(id); };
 }
@@ -913,6 +913,7 @@ const headerList = (text) => (text === '' ? [] : text.split('\n').map((l) => { c
 /** Called by bridge.rs when an exchange ends. `status` 0 = it failed, `text` says why. */
 function networkAnswer(id, status, text, headers, bytes) {
   const r = X.requests.get(id);
+  if (r?.view && heldFor(r.view, () => networkAnswer(id, status, text, headers, bytes))) return;
   X.requests.delete(id);
   if (!r) return;
   if (r.feed) { if (status === 0) r.feed.finish(text); return; }
@@ -922,18 +923,21 @@ function networkAnswer(id, status, text, headers, bytes) {
 function networkStart(id, status, text, headers) {
   const r = X.requests.get(id);
   if (!r || r.feed) return;
+  if (r.view && heldFor(r.view, () => networkStart(id, status, text, headers))) return;
   r.feed = newFeed(() => { if (X.requests.delete(id)) hCancel(id); });
   r.done({ status, text, headers: headerList(headers), feed: r.feed });
 }
-function networkData(id, bytes) { X.requests.get(id)?.feed?.add(new Uint8Array(bytes)); }
-function networkEnd(id, error) { const r = X.requests.get(id); X.requests.delete(id); if (r) { if (r.feed) r.feed.finish(error); else r.done({ error: error ?? 'no answer' }); } }
+function networkData(id, bytes) { const r = X.requests.get(id); if (r?.view && heldFor(r.view, () => networkData(id, bytes))) return; X.requests.get(id)?.feed?.add(new Uint8Array(bytes)); }
+function networkEnd(id, error) { const r = X.requests.get(id); if (r?.view && heldFor(r.view, () => networkEnd(id, error))) return; X.requests.delete(id); if (r) { if (r.feed) r.feed.finish(error); else r.done({ error: error ?? 'no answer' }); } }
 /** The bytes of an answer on their way: they wait here until somebody reads them with `read(data, end)`. */
 function newFeed(stop) {
   const waiting = [];
-  let sink = null, over = false, error = null;
+  let sink = null, over = false, error = null, size = 0;
   return {
-    add(b) { if (over) return; if (sink) sink.data(b); else waiting.push(b); },
-    finish(e) { if (over) return; over = true; error = e; if (sink) sink.end(e); },
+    /** Called with the number of bytes when all have come. */
+    ended: undefined,
+    add(b) { if (over) return; size += b.length; if (sink) sink.data(b); else waiting.push(b); },
+    finish(e) { if (over) return; over = true; error = e; this.ended?.(size); if (sink) sink.end(e); },
     read(data, end) { sink = { data, end }; for (const b of waiting.splice(0)) data(b); if (over) end(error); },
     drop() { if (!over) { over = true; waiting.length = 0; sink = null; stop(); } },
   };
@@ -965,12 +969,67 @@ function readData(url) {
   return { mime: parseMime(type), data };
 }
 const blobAt = (url) => (url.startsWith('blob:') ? X.blobs.get(url.split('#')[0]) : undefined);
+/** The headers of another site's answer that scripts may read. */
+function exposed(h, credentials) {
+  const open = (headerOf(h, 'access-control-expose-headers') ?? '').split(',').map((x) => lower(x.trim()));
+  return h.filter((x) => SAFELISTED_RESPONSE.has(lower(x[0])) || open.includes(lower(x[0])) || (open.includes('*') && !credentials));
+}
+// ---- files asked for before their turn (`<link rel=preload>`, the look ahead of the parser): whoever needs them later takes
+// them from `early` of the document: what was asked → { x: the answer, waiting }.
+
+const earlyKey = (r) => `${r.dest ?? ''} ${r.mode} ${r.credentials} ${r.url.replace(/#.*$/s, '')}`;
+/** Asks for a file early, if it is not on its way already. */
+function askEarly(r) {
+  const d = r.doc, k = earlyKey(r), list = (d.early ??= new Map()), old = list.get(k);
+  if (old) return old;
+  const e = { x: null, waiting: [], stop: undefined, integrity: r.integrity ?? '' };
+  list.set(k, e);
+  e.stop = doFetch({ method: 'GET', headers: [], bytes: null, redirect: 'follow', inner: true, fresh: true, ...r }, (a) => {
+    const done = (x) => {
+      // A file that is not the expected one is not given to anybody (a module is brought again).
+      if (r.integrity && !r.module && x.error === undefined && (x.type === 'opaque' || !checkIntegrity(r.integrity, x.bytes ?? new Uint8Array(0)))) x = { error: 'the content is not the expected one (integrity)' };
+      e.x = x;
+      for (const f of e.waiting.splice(0)) f(x);
+    };
+    if (a.feed) gather(a.feed, (bytes, error) => done(error === null ? { ...a, feed: undefined, bytes } : { error })); else done(a);
+  });
+  return e;
+}
+/** The answer of a file asked for early goes to this request; null = there is none for it. */
+function takeEarly(r, end) {
+  if ((r.method ?? 'GET') !== 'GET' || r.bytes || r.headers?.length || r.cache === 'no-store' || r.cache === 'reload' || r.streamed) return null;
+  const k = earlyKey(r), e = r.doc.early.get(k);
+  if (!e) return null;
+  // Each is used once; a picture, as often as the page wants.
+  if (r.dest !== 'image') r.doc.early.delete(k);
+  let wanted = true;
+  const give = (x) => {
+    if (!wanted) return;
+    if (x.error === undefined && !r.inner) {
+      if (x.type === 'opaque') x = { status: 0, text: '', headers: [], bytes: null, url: '', redirected: false, type: 'opaque' };
+      else if (x.type === 'cors') x = { ...x, headers: exposed(x.headers, r.credentials === 'include') };
+    }
+    end(x);
+  };
+  if (e.x) addTimer(() => give(e.x), 0, false, []); else e.waiting.push(give);
+  return () => { wanted = false; };
+}
 function doFetch(r, end) {
   if (r.doc === undefined) r = { ...r, doc: S(document) };
+  if (r.doc?.early?.size && !r.fresh) { const stop = takeEarly(r, end); if (stop !== null) return stop; }
+  const begun = hNow();
   const nav = r.mode === 'navigate', urls = [];
   let policy = r.referrerPolicy || (r.doc ? policyOf(r.doc) : '');
   let stop = () => {}, stopped = false, hops = 0;
-  const fin = (x) => { if (!stopped) { stopped = true; end(x); } };
+  const fin = (x) => {
+    if (stopped) return;
+    stopped = true;
+    if (!r.silent && r.doc?.view && !r.top && r.dest !== 'report' && /^http/.test(urls[0] ?? '')) {
+      const t = { r, x, url: urls[0], begun, hops, came: hNow() }, w = r.doc.view;
+      if (x.feed) x.feed.ended = (size) => { if (!S(w).dead) S(w).api.timing({ ...t, size }); }; else S(w).api.timing({ ...t, size: x.bytes?.length ?? 0 });
+    }
+    end(x);
+  };
   const later = (x) => { addTimer(() => fin(x), 0, false, []); };
   let { method, url, headers, bytes } = r, tainted = false, origin = r.origin;
   const step = () => {
@@ -1028,7 +1087,7 @@ function doFetch(r, end) {
     /** Does the answer let our origin read it? */
     const allowed = (h) => { const o = headerOf(h, 'access-control-allow-origin'); if (o === '*' && !credentials) return true; return o === origin && (!credentials || headerOf(h, 'access-control-allow-credentials') === 'true'); };
     const main = () => {
-      stop = exchange({ method, url: url.replace(/#.*$/s, ''), headers: sent, bytes, cookies: credentials, side: cookieSide({ ...r, method }, urls), cache: r.cache, part: partitionOf(r.doc) }, (a) => {
+      stop = exchange({ view: r.doc?.view, method, url: url.replace(/#.*$/s, ''), headers: sent, bytes, cookies: credentials, side: cookieSide({ ...r, method }, urls), cache: r.cache, part: partitionOf(r.doc) }, (a) => {
         if (stopped) return;
         if (a.error !== undefined) { fin(a); return; }
         const refuse = (x) => { a.feed?.drop(); fin(x); };
@@ -1060,10 +1119,7 @@ function doFetch(r, end) {
         const type = same ? 'basic' : cors ? 'cors' : 'opaque';
         if (type === 'opaque' && !r.inner) { refuse({ status: 0, text: '', headers: [], bytes: null, url: '', redirected: false, type }); return; }
         let h = a.headers.filter((x) => !['set-cookie', 'set-cookie2'].includes(lower(x[0])));
-        if (type === 'cors' && !r.inner) {
-          const open = (headerOf(h, 'access-control-expose-headers') ?? '').split(',').map((x) => lower(x.trim()));
-          h = h.filter((x) => SAFELISTED_RESPONSE.has(lower(x[0])) || open.includes(lower(x[0])) || (open.includes('*') && !credentials));
-        }
+        if (type === 'cors' && !r.inner) h = exposed(h, credentials);
         const empty = method === 'HEAD' || NULL_BODY.has(a.status);
         if (empty) a.feed?.drop();
         fin({ status: a.status, text: a.text, headers: h, bytes: empty || a.feed ? null : a.bytes, feed: empty ? undefined : a.feed, url, redirected: hops > 0, type, referrer: ref, noBody: NULL_BODY.has(a.status) });
@@ -1074,7 +1130,7 @@ function doFetch(r, end) {
     if (unsafe.length) ask.push(['Access-Control-Request-Headers', [...new Set(unsafe)].join(',')]);
     if (ref !== null) ask.push(['Referer', ref]);
     fetchMetadata(ask, { ...r, dest: '' }, urls);
-    stop = exchange({ method: 'OPTIONS', url: url.replace(/#.*$/s, ''), headers: ask, bytes: null, cookies: false }, (a) => {
+    stop = exchange({ view: r.doc?.view, method: 'OPTIONS', url: url.replace(/#.*$/s, ''), headers: ask, bytes: null, cookies: false }, (a) => {
       a.feed?.drop();
       if (stopped) return;
       const words = (n) => (a.error !== undefined ? [] : (headerOf(a.headers, n) ?? '').split(',').map((x) => x.trim()));
@@ -1204,7 +1260,7 @@ class XMLHttpRequest extends XMLHttpRequestEventTarget {
     s.uploading = n > 0;
     if (s.uploading && hasUpload) fire(up, 'loadstart', 0, n, true);
     if (s.ready !== 1 || !s.sending || s.turn !== turn) return;
-    s.stop = doFetch({ method: s.method, url: s.url, blob: s.blob, headers: s.headers, bytes, mode: 'cors', credentials: s.with ? 'include' : 'same-origin', redirect: 'follow', origin: originText(S(document)), forcePreflight: hasUpload }, (a) => {
+    s.stop = doFetch({ by: 'xmlhttprequest', method: s.method, url: s.url, blob: s.blob, headers: s.headers, bytes, mode: 'cors', credentials: s.with ? 'include' : 'same-origin', redirect: 'follow', origin: originText(S(document)), forcePreflight: hasUpload }, (a) => {
       if (s.turn !== turn) return;
       if (a.error !== undefined) { xhrFailed(this, s, 'error'); return; }
       if (s.uploading) { s.uploading = false; if (hasUpload) for (const t of ['progress', 'load', 'loadend']) fire(up, t, n, n, true); }

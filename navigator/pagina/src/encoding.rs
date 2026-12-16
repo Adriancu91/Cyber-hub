@@ -58,6 +58,11 @@ pub fn name(label: &str) -> Option<&'static str> {
     LABELS.iter().find(|(_, l)| l.split(' ').any(|x| x == label)).map(|x| x.0)
 }
 
+/// The same name, as ours.
+pub fn known(name: &str) -> Option<&'static str> {
+    LABELS.iter().find(|l| l.0 == name).map(|l| l.0)
+}
+
 const fn digit(c: u8) -> u32 {
     (if c >= b'a' { c - b'a' + 10 } else { c - b'0' }) as u32
 }
@@ -562,12 +567,12 @@ pub fn encode_html(name: &str, text: &str) -> Vec<u8> {
     out
 }
 
-/// An address whose query is written in the encoding of the page it stands in: only the old encodings change anything, and
+/// An address whose query is written in the encoding of the page it stands in ("" = none): only the old encodings change anything, and
 /// only in addresses of the usual schemes (URL 4.4, "percent-encode after encoding").
 pub fn address<'a>(text: &'a str, base: &str, name: &str) -> alloc::borrow::Cow<'a, str> {
     let end = text.find('#').unwrap_or(text.len());
     let Some(q) = text[..end].find('?') else { return text.into() };
-    if output(name) == "UTF-8" || text[q..end].is_ascii() && name != "ISO-2022-JP" {
+    if name.is_empty() || output(name) == "UTF-8" || text[q..end].is_ascii() && name != "ISO-2022-JP" {
         return text.into();
     }
     let scheme = |t: &str| t.trim_start().split_once(':').map(|s| s.0.to_ascii_lowercase()).filter(|s| !s.is_empty() && s.bytes().all(|c| c.is_ascii_alphanumeric() || b"+-.".contains(&c)));
@@ -738,7 +743,7 @@ pub fn file_text(b: &[u8], charset: &str, html: bool, or: &str) -> (String, &'st
     }
     let (said, skip) = find(b, charset, html);
     let rest = &b[skip..];
-    let n = said.or_else(|| LABELS.iter().find(|l| l.0 == or).map(|l| l.0)).unwrap_or(if html { "windows-1252" } else { "UTF-8" });
+    let n = said.or_else(|| known(or)).unwrap_or(if html { "windows-1252" } else { "UTF-8" });
     (decode(n, rest, false).unwrap_or_default(), n)
 }
 

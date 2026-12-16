@@ -155,7 +155,12 @@ class BroadcastChannel extends EventTarget {
     if (!s.open) fail('InvalidStateError', 'The channel is closed');
     const data = structuredClone(message), origin = originText(S(document));
     X.channels = X.channels.filter((c) => c.open && !S(c.window).dead);
-    for (const c of X.channels) if (c !== s && c.name === s.name && c.origin === s.origin) addTimer(() => { if (c.open && !S(c.window).dead) S(c.window).api.broadcast(c, data, origin); }, 0, false, []);
+    for (const c of X.channels) if (c !== s && c.name === s.name && c.origin === s.origin) addTimer(() => {
+      const give = () => { if (c.open && !S(c.window).dead) S(c.window).api.broadcast(c, data, origin); };
+      // A page that was left does not hear it: it will be read again. Its workers hear it later.
+      if (S(c.window).frozen && (S(c.window).worker ? heldFor(c.window, give) : evict(c.window))) return;
+      give();
+    }, 0, false, []);
   }
   close() { S(this).open = false; }
 }

@@ -30,7 +30,7 @@ function addTimer(f, delay, repeat, args, nested = 0) {
   // Text run later belongs to the script that gave it.
   if (typeof f === 'string') { const from = newRealm.here(); if (from !== '' && !X.muted.has(from)) t.from = from; t.tag = newRealm.tag(); }
   timers.set(id, t);
-  planTimer(t.at, t);
+  if (S(win)?.frozen) { t.left = ms; t.at = Infinity; } else planTimer(t.at, t);
   return id;
 }
 // X.plan: a binary heap with the moments of the timers; those of deleted timers are dropped when they reach the top.
@@ -516,7 +516,7 @@ oSetProto(win, Window.prototype);
 brand(win, {
   listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, tab: frame ? frame.tab ?? null : (X.tab = { tab: 0, frame: win, targetName: '', group: 0, opener: null }), worker: frame?.worker ?? null, parent: frame?.parent ?? null, ending: new Set(), registry: globalRegistry,
   api: {
-    state: pageState, report: (e, at) => reportException(e, win, at), Function, now: performanceNow,
+    state: pageState, report: (e, at) => reportException(e, win, at), Function, now: performanceNow, timing: (t) => addTiming(t),
     /** A script of the page, as text: where it comes from (else this page), its line there. */
     run(text, from = S(document).url, line = 1, tag = 0) { const r = X.running; X.running = win; X.depth++; try { newRealm.script(text, win, from, line, tag); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
     evaluate(text) { const r = X.running; X.running = win; X.compiling = true; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; X.compiling = false; } },
@@ -715,6 +715,8 @@ function planRefresh(d) {
 function stopLoading(w) {
   const h = tabHolder(w), d = S(S(w).api.document);
   if (h.going) { X.frames.delete(h.going.id); h.going.stop?.(); h.going = null; }
+  // What has come of the page is all of it.
+  if (d.feed && !d.feed.over) { d.feed.drop(); hGotEnd(d.feed.id); d.feed = undefined; }
   stopFiles(d);
   for (const f of childFrames(d)) stopLoading(f.frame);
 }
@@ -734,14 +736,20 @@ function pageState(id, state) {
     fireOn(d.self, 'readystatechange');
     if (!w || S(w).dead) return;
     dispatch(S(w), w, makeEvent(Event, 'load'), d.self);
-    if (!S(w).dead) fireOn(w, 'pageshow');
+    if (!S(w).dead) dispatch(S(w), w, S(w).api.event('PageTransitionEvent', 'pageshow', { bubbles: true, cancelable: true, persisted: false }), d.self);
     d.whole = true;
     if (!S(w).dead) planRefresh(d);
   }
 }
 if (!frame) {
   const on = (name, f) => hOn(name, (...a) => { if (X.freshTxs) endFresh(); return f(...a); });
-  on('prepare', (id) => { X.version++; return prepareScript(S(wrap(id)), true) === 'now'; });
+  on('prepare', (id, doc) => {
+    X.version++;
+    const s = S(wrap(id));
+    // (One that was taken to another document before its end was read never runs.)
+    if (docState(s).id !== doc && connected(s)) { s.started = true; return false; }
+    return prepareScript(s, true) === 'now';
+  });
   on('parsed', withReactions(parsed));
   const then = Promise.prototype.then, ran = [];
   // `docId` = the document that the script was prepared for: one that moved to another since then does not run.
@@ -821,6 +829,14 @@ if (!frame) {
   on('networkStart', networkStart);
   on('networkData', networkData);
   on('networkEnd', networkEnd);
+  on('freeze', () => {
+    const t = X.tab;
+    if (S(win).dead || !mayKeep(t)) return false;
+    unloadWindow(win, true);
+    freezeWindow(win);
+    return true;
+  });
+  on('thaw', () => { if (S(win).frozen) comeBack(win); });
   on('go', (d) => moveBy(X.tab, d));
   on('resource', resourceLoaded);
   on('socket', socketEvent);

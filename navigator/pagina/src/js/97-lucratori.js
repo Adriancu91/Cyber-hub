@@ -129,6 +129,7 @@ class Worker extends EventTarget {
     s.receive = (m) => { const { data, ports, failed } = receiveMessage(m); if (!s.over || s.closed) dispatch(s, self, messageEvent(failed ? 'messageerror' : 'message', { data, ports })); };
     s.ending = () => stopWorker(s);
     S(win).ending.add(s.ending);
+    (S(win).workers ??= new Set()).add(s);
     startWorker(job);
   }
   postMessage(message, options = undefined) {
@@ -143,6 +144,7 @@ function stopWorker(s) {
   if (s.over) return;
   s.over = true; s.job.stopped = true;
   S(win).ending.delete(s.ending);
+  S(win).workers?.delete(s);
   const { w } = s;
   s.w = null;
   if (w) killWindow(w);

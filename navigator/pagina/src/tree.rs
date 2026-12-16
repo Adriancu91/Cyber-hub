@@ -62,6 +62,8 @@ pub enum NewNode<'a> {
 pub enum ParserStop {
     /// `</script>` of this element was read: the bridge runs it, then resumes the parser.
     Script(Node),
+    /// All that has come so far is read; the document is not complete (`Pagina::open_part`, `Page::more`).
+    More,
     End,
 }
 
@@ -248,6 +250,19 @@ pub trait Pagina {
     fn parse_document(&mut self, doc: Node, text: &str) -> Result<(), String>;
     /// Starts reading `text` into the empty document `doc` of a frame; `parser_resume` does the work.
     fn open_document(&mut self, _doc: Node, _text: &str) {}
+    /// The same when only the beginning of the text is here: the rest comes with `parser_feed`, and the parser answers
+    /// `ParserStop::More` when it has nothing to read meanwhile. `false` = not supported: the text is then gathered and
+    /// given to `open_document` when it is complete.
+    fn open_part(&mut self, _doc: Node, _text: &str) -> bool {
+        false
+    }
+    /// The next piece of the text of a document opened with `open_part`; `last` = there is no other.
+    fn parser_feed(&mut self, _doc: Node, _text: &str, _last: bool) {}
+    /// What the parser of `doc` has here and has not read yet: while it waits for a script, the bridge looks for files that it
+    /// can ask for early. `None` = not supported.
+    fn parser_rest(&self, _doc: Node) -> Option<String> {
+        None
+    }
     /// Goes on reading document `doc` (the page or a frame) until a script has to run.
     fn parser_resume(&mut self, _doc: Node) -> ParserStop {
         ParserStop::End

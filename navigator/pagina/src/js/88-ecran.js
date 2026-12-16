@@ -190,6 +190,10 @@ function addEntry(o, s) {
   brand(o, s);
   entryList.push(o);
   if (entryList.length > 10000) entryList.shift();
+  return tellObservers(o);
+}
+function tellObservers(o) {
+  const s = S(o);
   for (const w of observers) if (w.types.has(s.type)) { if (w.list.length === 0) addTimer(() => { const list = w.list.splice(0); if (list.length) rApply(w.f, w.self, [entriesOf(list), w.self]); }, 0, false, []); w.list.push(o); }
   return o;
 }
@@ -205,6 +209,36 @@ class PerformanceMark extends PerformanceEntry {
 idl(PerformanceMark);
 class PerformanceMeasure extends PerformanceEntry { constructor() { illegal(); } get detail() { return S(this).detail; } }
 idl(PerformanceMeasure);
+/** A file brought for the page (Resource Timing). `t` = what `doFetch` knows of it. */
+class PerformanceResourceTiming extends PerformanceEntry {
+  constructor() { illegal(); }
+  toJSON() { const s = S(this), o = { name: s.name, entryType: s.type, startTime: s.start, duration: s.time }; for (const k of TIMING_NAMES) o[k] = this[k]; o.serverTiming = []; return o; }
+  get serverTiming() { return S(this).server; }
+}
+const TIMING_NAMES = ['initiatorType', 'deliveryType', 'nextHopProtocol', 'workerStart', 'redirectStart', 'redirectEnd', 'fetchStart', 'domainLookupStart', 'domainLookupEnd', 'connectStart', 'connectEnd', 'secureConnectionStart', 'requestStart', 'finalResponseHeadersStart',
+  'firstInterimResponseStart', 'responseStart', 'responseEnd', 'transferSize', 'encodedBodySize', 'decodedBodySize', 'responseStatus', 'renderBlockingStatus', 'contentType', 'contentEncoding'];
+for (const k of TIMING_NAMES) oDefine(PerformanceResourceTiming.prototype, k, { ...oGetDesc({ get [k]() { return S(this).parts[k] ?? 0; } }, k), enumerable: true, configurable: true });
+idl(PerformanceResourceTiming);
+const INITIATORS = { script: 'script', style: 'link', image: 'img', '': 'fetch', iframe: 'iframe', frame: 'frame', object: 'object', embed: 'embed', json: 'script', text: 'script' };
+let timingRoom = 250, timingsFull = false;
+function addTiming({ r, x, url, begun, hops, came, size }) {
+  const start = begun - startTime, end = performanceNow(), o = originText(S(document)), mine = originOfUrl(url) === originOf(S(document)) && x.type === 'basic';
+  // Another site has to let its times be seen.
+  const open = mine || (x.error === undefined && ['*', o].some((v) => (headerOf(x.headers ?? [], 'timing-allow-origin') ?? '').split(',').some((t) => t.trim() === v))), cors = mine || x.type === 'cors';
+  const first = came - startTime, kind = r.by ?? INITIATORS[r.dest ?? ''] ?? 'other', at = open ? start : 0, moved = open && hops > 0 ? start : 0;
+  const parts = {
+    initiatorType: kind, deliveryType: '', nextHopProtocol: open && x.error === undefined ? 'http/1.1' : '', redirectStart: moved, redirectEnd: moved, fetchStart: start, domainLookupStart: at, domainLookupEnd: at, connectStart: at, connectEnd: at, secureConnectionStart: open && /^https/.test(url) ? start : 0,
+    requestStart: at, finalResponseHeadersStart: open && x.error === undefined ? first : 0, responseStart: open && x.error === undefined ? first : 0, responseEnd: end, transferSize: open && x.error === undefined ? size + 300 : 0, encodedBodySize: cors ? size : 0, decodedBodySize: cors ? size : 0, responseStatus: cors || open ? x.status ?? 0 : 0,
+    renderBlockingStatus: 'non-blocking', contentType: cors ? typeOf(x.headers ?? [])?.essence ?? '' : '', contentEncoding: cors ? headerOf(x.headers ?? [], 'content-encoding') ?? '' : '',
+  };
+  const entry = oCreate(PerformanceResourceTiming.prototype), s = { name: url.replace(/#.*$/s, ''), type: 'resource', start, time: end - start, parts, server: Object.freeze([]) };
+  if (entryList.reduce((n, e) => n + (S(e).type === 'resource'), 0) >= timingRoom) {
+    if (!timingsFull) { timingsFull = true; addTimer(() => { timingsFull = false; fire(performance, 'resourcetimingbufferfull'); }, 0, false, []); }
+    tellObservers(brand(entry, s));
+    return;
+  }
+  addEntry(entry, s);
+}
 const inOrder = (list) => list.slice().sort((a, b) => S(a).start - S(b).start);
 const pickEntries = (list, name, type) => inOrder(list.filter((e) => (name === undefined || S(e).name === str(name)) && (type === undefined || S(e).type === str(type))));
 class Performance extends EventTarget {
@@ -230,8 +264,8 @@ class Performance extends EventTarget {
   }
   clearMarks(name = undefined) { clearEntries('mark', name); }
   clearMeasures(name = undefined) { clearEntries('measure', name); }
-  clearResourceTimings() {}
-  setResourceTimingBufferSize() {}
+  clearResourceTimings() { clearEntries('resource', undefined); }
+  setResourceTimingBufferSize(n) { if (arguments.length < 1) few(1, arguments.length); timingRoom = n >>> 0; }
   getEntries() { return inOrder(entryList); }
   getEntriesByType(type) { if (arguments.length < 1) few(1, arguments.length); return pickEntries(entryList, undefined, type); }
   getEntriesByName(name, type = undefined) { if (arguments.length < 1) few(1, arguments.length); return pickEntries(entryList, name, type); }
@@ -239,6 +273,7 @@ class Performance extends EventTarget {
 }
 const clearEntries = (type, name) => { for (let i = entryList.length - 1; i >= 0; i--) { const s = S(entryList[i]); if (s.type === type && (name === undefined || s.name === str(name))) entryList.splice(i, 1); } };
 idl(Performance);
+handlerAccessors(Performance.prototype, ['resourcetimingbufferfull']);
 const performance = brand(oCreate(Performance.prototype), { listeners: null });
 class PerformanceObserverEntryList {
   constructor() { illegal(); }
@@ -250,7 +285,7 @@ idl(PerformanceObserverEntryList);
 const entriesOf = (list) => brand(oCreate(PerformanceObserverEntryList.prototype), { entries: list });
 class PerformanceObserver {
   constructor(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); brand(this, { f, self: this, list: [], types: new Set() }); }
-  static get supportedEntryTypes() { return Object.freeze(['mark', 'measure']); }
+  static get supportedEntryTypes() { return Object.freeze(['mark', 'measure', 'resource']); }
   observe(options = undefined) {
     const s = S(this), d = dict(options);
     if ((d.entryTypes === undefined) === (d.type === undefined)) throw new TypeError('entryTypes or type is needed');

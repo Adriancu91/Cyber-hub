@@ -63,7 +63,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
 );
 
 /// The parent of a document that is in a tab of its own.
@@ -402,7 +402,7 @@ impl<P: Pagina + 'static> Bridge<P> {
     fn stopped(&mut self, stop: ParserStop) -> V {
         let mut out = alloc::vec![match stop {
             ParserStop::Script(s) => V::Number(s as f64),
-            ParserStop::End => V::Null,
+            ParserStop::End | ParserStop::More => V::Null,
         }];
         out.extend(self.new_nodes().into_iter().map(|n| V::Number(n as f64)));
         V::List(out)
@@ -419,7 +419,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 p.kind(n) == Some(NodeKind::Element)
                     && (matches!(p.local_name(n), "iframe" | "frame")
                         || (policed && (p.local_name(n) == "meta" || under_policy(p, n)))
-                        || (all && matches!(p.local_name(n), "img" | "link" | "object" | "embed"))
+                        || (all && matches!(p.local_name(n), "img" | "link" | "object" | "embed" | "video" | "input" | "image"))
                         || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || a.local == "shadowrootmode" || a.local == "customelementregistry" || (a.local == "open" && p.local_name(n) == "details") || (watch == 1 && a.local == "is"))
                         || (watch == 1 && p.local_name(n).contains('-')))
             });
@@ -970,6 +970,19 @@ impl<P: Pagina + 'static> Bridge<P> {
                 self.news.push_back(News::Got { id: num(a, 0) as u32, file });
                 s(name)
             }
+            // The page of a frame, as it comes: (number, final address, charset, encoding when nobody says it), the bytes, the end
+            Op::gotHead => {
+                self.news.push_back(News::Head { id: num(a, 0) as u32, url: text(a, 1).into(), charset: text(a, 2).into(), or: text(a, 3).into() });
+                V::Undefined
+            }
+            Op::gotBytes => {
+                self.news.push_back(News::Bytes { id: num(a, 0) as u32, bytes: bytes(a, 1).to_vec() });
+                V::Undefined
+            }
+            Op::gotEnd => {
+                self.news.push_back(News::Done(num(a, 0) as u32));
+                V::Undefined
+            }
             Op::due => {
                 self.news.push_back(News::Due(n));
                 V::Undefined
@@ -1510,6 +1523,14 @@ impl<P: Pagina + 'static> Page<P> {
         self.settle();
     }
 
+    /// More of the text of the page itself is here (the page engine has given it to its own parser, opened with only the
+    /// beginning of the text), or its end: the reading goes on.
+    pub fn more(&mut self) {
+        let doc = self.page().document();
+        self.loader_goes_on(doc);
+        self.settle();
+    }
+
     /// The next bytes, after decompression.
     pub fn response_data(&mut self, id: u32, bytes: Vec<u8>) {
         self.engine.new_task();
@@ -1542,6 +1563,23 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn resource_loaded(&mut self, el: Node, ok: bool, width: f64, height: f64) {
         self.engine.new_task();
         self.hook("resource", &[V::Number(el as f64), V::Bool(ok), V::Number(width), V::Number(height)]);
+        self.settle();
+    }
+
+    /// The user leaves the page, but the page engine wants to keep it for Back (instead of `leave`): the page is told, then
+    /// stands still until `thaw`: no timer of it is due, and answers given to it wait. False = it cannot be kept (it talks to
+    /// a server or to another window, or its site does not want it, `no-store`): nothing has happened, call `leave`.
+    pub fn freeze(&mut self) -> bool {
+        self.engine.new_task();
+        let kept = self.hook("freeze", &[]) == V::Bool(true);
+        self.settle();
+        kept
+    }
+
+    /// The user has come back to a page kept with `freeze`: it goes on as it was.
+    pub fn thaw(&mut self) {
+        self.engine.new_task();
+        self.hook("thaw", &[]);
         self.settle();
     }
 

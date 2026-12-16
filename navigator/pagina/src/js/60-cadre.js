@@ -291,18 +291,20 @@ function queueFrame(s, url, text, contentType, how = {}) {
 const frameWaits = (f) => f !== undefined && f.s.going === f && holderWaits(f.s);
 const XML_TYPE = /^(?:text\/xml|application\/xml|.*\+xml)$/;
 /** The text arrived: makes the new document (and window) and returns its number (null = nobody wants it any more). */
-function openFrame(token, ok, contentType, url) {
+function openFrame(token, ok, contentType, url, charset = undefined) {
   const f = X.frames.get(token);
   X.frames.delete(token);
-  if (!frameWaits(f)) { if (f && f.s.going === f) f.s.going = null; return null; }
+  if (!frameWaits(f)) { f?.feed?.drop(); if (f && f.s.going === f) f.s.going = null; return null; }
   if (f.stopped) ok = false;
   const { s, answer } = f, type = ok ? f.contentType ?? contentType : 'text/html', address = f.text === null && url ? url : f.url;
+  let stays = false;
   if (!S(s.frame).initial) {
-    if (!f.entry && !f.replace) keepNested(s); else if (f.entry && !f.reload) keepNested(s);
+    stays = !!s.tab && !f.replace && !f.reload && !f.script && mayKeep(s);
+    if (stays) {} else if (!f.entry && !f.replace) keepNested(s); else if (f.entry && !f.reload) keepNested(s);
     s.leaving = true;
-    try { unloadWindow(s.frame); } finally { s.leaving = false; }
+    try { unloadWindow(s.frame, stays); } finally { s.leaving = false; }
     // (Its last scripts may have taken the frame away.)
-    if (!frameWaits(f)) return null;
+    if (!frameWaits(f)) { f.feed?.drop(); return null; }
   }
   s.going = null;
   const old = s.frame, html = !XML_TYPE.test(type), doc = hNewDoc(html);
@@ -325,7 +327,7 @@ function openFrame(token, ok, contentType, url) {
     putSandbox(S(S(old).api.document), box);
     markSite(old);
   } else {
-    killWindow(old);
+    if (stays) keepPage(s); else killWindow(old);
     const w = makeWindow(s, doc, address, type, true, from);
     putSandbox(S(S(w).api.document), box);
     // (What could not be brought is a page of nobody.)
@@ -333,7 +335,8 @@ function openFrame(token, ok, contentType, url) {
     holdWindow(s, w);
   }
   const d = S(S(s.frame).api.document), first = S(old).initial && !f.entry;
-  d.charset = f.charset ?? (address.startsWith('about:srcdoc') ? from.charset : 'UTF-8');
+  d.feed = f.feed;
+  d.charset = charset ?? f.charset ?? (address.startsWith('about:srcdoc') ? from.charset : 'UTF-8');
   if (f.entry) {
     // Back, Forward or again: the page finds the state it had.
     const e = s.entry = f.entry;
@@ -345,12 +348,13 @@ function openFrame(token, ok, contentType, url) {
   else { d.policy = policyOf(from); d.referrer = referrerText(referrerUrl(f.by), f.policy || policyOf(f.by), hUrlParse(/^https?:/.test(address) ? address : referrerUrl(f.by), null) ?? []) ?? ''; }
   d.cspBox = cspBox;
   if (local) s.entry.policies = policies;
-  if (answer) { d.status = answer.status; d.endpoints = endpointsIn(answer.headers, address); } else d.endpoints = from.endpoints;
+  if (answer) { d.status = answer.status; d.endpoints = endpointsIn(answer.headers, address); d.noStore = /(?:^|,)\s*no-store\s*(?:,|$)/i.test(headerOf(answer.headers, 'cache-control') ?? ''); } else d.endpoints = from.endpoints;
   if (policies.length) setPolicies(d, policies);
   if (inherits && d.origin !== undefined && !d.origin.startsWith('null:')) d.shares = from;
   if (s.tab) hTabShows(s.tab, doc);
   S(s.frame).initial = false;
   S(s.frame).around = f.around;
+  if (answer) linkHeader(d, headerOf(answer.headers, 'link'));
   return doc;
 }
 function frameLoaded(doc) {
@@ -367,15 +371,15 @@ function askLeave(w) {
   if (!s.dead) for (const f of childFrames(S(s.api.document))) askLeave(f.frame);
 }
 /** HTML 7.4.2.3 "unload a document": the last events, first in the frames inside. */
-function unloadWindow(w) {
+function unloadWindow(w, stays = false) {
   const s = S(w);
   if (s.dead || s.unloaded) return;
   s.unloaded = true;
-  for (const f of childFrames(S(s.api.document))) unloadWindow(f.frame);
+  for (const f of childFrames(S(s.api.document))) unloadWindow(f.frame, stays);
   const d = s.api.document, event = (name, type, init, target, ...over) => { if (!s.dead) dispatch(S(target), target, s.api.event(name, type, init), ...over); };
-  event('PageTransitionEvent', 'pagehide', { persisted: false }, w, d);
+  event('PageTransitionEvent', 'pagehide', { bubbles: true, cancelable: true, persisted: stays }, w, d);
   event('Event', 'visibilitychange', { bubbles: true }, d);
-  event('Event', 'unload', {}, w, d);
+  if (!stays) event('Event', 'unload', {}, w, d);
 }
 
 // ---- tabs opened by scripts (`window.open`); without the page engine's help (`Pagina::open_tab`) they are only asked for
@@ -417,6 +421,7 @@ function closeTab(t, now = false) {
     t.gone = true;
     if (t.going) { X.frames.delete(t.going.id); t.going = null; }
     X.tabs = X.tabs.filter((x) => x !== t);
+    for (const doc of [...t.kept?.keys() ?? []]) dropKept(t, doc);
     killWindow(t.frame);
     t.opener = null;
     for (const k of [...X.storage.keys()]) if (k.startsWith(`session${t.tab} `)) X.storage.delete(k);
@@ -442,6 +447,10 @@ function killWindow(w) {
   d.view = null;
   d.oldRegistry = s.registry;
   X.makers.delete(d.id);
+  d.feed?.drop();
+  d.feed = undefined;
+  for (const e of d.early?.values() ?? []) if (!e.x) e.stop?.();
+  d.early = undefined;
   stopFiles(d);
   hStopDoc(d.id, w);
   for (const x of X.scripts) if (docState(x) === d) X.scripts.delete(x);

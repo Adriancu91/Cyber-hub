@@ -246,6 +246,8 @@ const writable = (s) => reading(s) && s.parserScript > 0;
 function openForWriting(s) {
   // The parser of the page, if it still had something to read, stops here.
   hStopDoc(s.id);
+  s.feed?.drop();
+  s.feed = undefined;
   if (s.view && !S(s.view).dead) {
     const h = tabHolder(s.view);
     if (h.going) { X.frames.delete(h.going.id); h.going.stop?.(); h.going = null; }
@@ -617,7 +619,7 @@ function prepareScript(s, parser) {
   if (src === null && X.policed && inlineStops(doc, s, 'script', text)) return false;
   if (src !== null) {
     if (map || src === '') return wrong();
-    const u = hResolve(src, url);
+    const u = hResolve(src, url, doc.charset);
     if (u === null) return wrong();
     url = u;
   } else if (map) {

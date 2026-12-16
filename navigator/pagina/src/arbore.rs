@@ -149,6 +149,11 @@ impl Arbore {
         self.parsers.push((0, html::Parser::new(text.strip_prefix('\u{feff}').unwrap_or(text), 0, None)));
     }
 
+    /// The same with only the beginning of the source; the rest: `parser_feed(0, …)`, then `Page::more`.
+    pub fn open_beginning(&mut self, text: &str) {
+        self.open_part(0, text.strip_prefix('\u{feff}').unwrap_or(text));
+    }
+
     /// Starts reading `text` as an XML page (XHTML, SVG).
     pub fn open_xml(&mut self, text: &str) {
         self.xml.push((0, text.to_string()));
@@ -516,11 +521,31 @@ impl Pagina for Arbore {
     }
 
     fn open_document(&mut self, doc: Node, text: &str) {
+        self.parsers.retain(|x| x.0 != doc);
         if self.is_html_document(doc) {
             self.parsers.push((doc, html::Parser::new(text, doc, None)));
         } else {
             self.xml.push((doc, text.to_string()));
         }
+    }
+
+    fn open_part(&mut self, doc: Node, text: &str) -> bool {
+        if !self.is_html_document(doc) {
+            return false;
+        }
+        self.open_document(doc, "");
+        self.parser_feed(doc, text, false);
+        true
+    }
+
+    fn parser_feed(&mut self, doc: Node, text: &str, last: bool) {
+        if let Some((_, p)) = self.parsers.iter_mut().find(|x| x.0 == doc) {
+            p.feed(text, last);
+        }
+    }
+
+    fn parser_rest(&self, doc: Node) -> Option<String> {
+        Some(self.parsers.iter().find(|x| x.0 == doc)?.1.rest().iter().collect())
     }
 
     fn parser_inserted(&mut self) -> Vec<Node> {

@@ -2,12 +2,17 @@
 
 use cyber_pagina::arbore::Arbore;
 use cyber_pagina::{Limits, Node, Page, Pagina, Request, Resource, Response, SocketEvent};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::cell::Cell;
 
-static CLOCK: AtomicU64 = AtomicU64::new(1_000_000);
+// (Each test has its own clock.)
+thread_local!(static CLOCK: Cell<u64> = const { Cell::new(1_000_000) });
 
 fn now() -> f64 {
-    CLOCK.load(Ordering::Relaxed) as f64
+    CLOCK.get() as f64
+}
+
+fn pass(ms: u64) {
+    CLOCK.set(CLOCK.get() + ms);
 }
 
 fn load(url: &str) -> Option<Resource> {
@@ -53,7 +58,7 @@ fn lines(p: &mut Page<Arbore>) -> Vec<String> {
     for _ in 0..1000 {
         match p.next_timer() {
             Some(ms) => {
-                CLOCK.fetch_add(ms.ceil() as u64, Ordering::Relaxed);
+                pass(ms.ceil() as u64);
                 p.run_timer();
             }
             None => break,
@@ -853,10 +858,109 @@ fn body_handlers_and_old_encodings() {
     tree.world.url = "https://exemplu.ro/pagina.html".into();
     tree.world.encoding = "ISO-8859-2".into();
     tree.open("<a id=a href='?q=ș ț'></a><form id=f action=cauta accept-charset='nu iso-8859-16'><input name=q value='ă ș€'></form><script>\
-        console.log(document.characterSet, a.search); const d = new TextDecoder('shift_jis'); console.log(d.decode(Uint8Array.of(0x93), { stream: true }) + d.decode(Uint8Array.of(0xfa, 0x96, 0x7b)));\
+        console.log(document.characterSet, a.search, new URL('?é', location).search); const d = new TextDecoder('shift_jis'); console.log(d.decode(Uint8Array.of(0x93), { stream: true }) + d.decode(Uint8Array.of(0xfa, 0x96, 0x7b)));\
         console.log(new TextDecoder('iso-2022-jp').decode(Uint8Array.of(27, 36, 66, 70, 124, 27, 40, 66, 65)), new TextDecoder('gbk').encoding); f.submit();</script>");
     let mut p = Page::new(tree, Limits::default()).expect("the prelude runs");
     p.load();
-    assert_eq!(lines(&mut p), ["ISO-8859-2 ?q=%26%23537%3B%20%26%23539%3B", "日本", "日A gbk"]);
+    assert_eq!(lines(&mut p), ["ISO-8859-2 ?q=%26%23537%3B%20%26%23539%3B ?%C3%A9", "日本", "日A gbk"]);
     assert_eq!(p.page().world.navigations[0].url, "https://exemplu.ro/cauta?q=%E3+%BA%A4");
+}
+
+/// A page read as it comes: its scripts run as soon as they are here, whatever cuts the text.
+#[test]
+fn a_page_in_pieces() {
+    let html = "<!doctype html><title>bucăți</title><p id=a>unu &amp; doi</p>\r\n<script>console.log(document.title, a.textContent, document.querySelector('i'), document.readyState)</script><!-- <b> --><i class='x>y'>trei</i><script>console.log(document.querySelector('i').className, document.readyState); onload = () => console.log(document.body.lastChild.data)</script>sfârșit";
+    let whole = {
+        let mut p = open(html);
+        (lines(&mut p), p.page().parser_rest(0))
+    };
+    assert_eq!(whole.0, ["bucăți unu & doi null loading", "x>y loading", "sfârșit"]);
+    let cuts: Vec<usize> = html.char_indices().map(|c| c.0).collect();
+    for size in [1, 2, 7, 40] {
+        let mut tree = Arbore::new(true);
+        tree.world.now_ms = Some(now);
+        tree.open_beginning("");
+        let mut p = Page::new(tree, Limits::default()).expect("the prelude runs");
+        p.load();
+        let mut log = lines(&mut p);
+        for c in cuts.chunks(size) {
+            let end = cuts.get(cuts.iter().position(|x| *x == c[c.len() - 1]).unwrap() + 1).copied().unwrap_or(html.len());
+            p.page_mut().parser_feed(0, &html[c[0]..end], end == html.len());
+            p.more();
+            log.extend(lines(&mut p));
+            if html[..end].ends_with("<!-- ") {
+                assert_eq!(log.len(), 1);
+            }
+        }
+        assert_eq!(log, whole.0, "pieces of {size}");
+    }
+}
+
+/// While the parser waits for a script, what comes after it is asked for; and nothing is asked for twice.
+#[test]
+fn files_asked_for_early() {
+    let html = "<link rel=preload as=script href=devreme.js><link rel=modulepreload href=m.js><script src=a.js></script><base href=dosar/><link rel=stylesheet href=s.css><img src=p.png><img loading=lazy src=lenes.png>\
+        <template><script src=nu.js></script></template><!-- <script src=nu2.js></script> --><script type=text/plain src=nu3.js></script><script src=b.js></script><script src=/devreme.js></script><script type=module src=/m.js></script>\
+        <script>onload = () => console.log(performance.getEntriesByType('resource').map((e) => e.name.split('/').pop() + ' ' + e.initiatorType).sort().join())</script>";
+    let first = std::cell::RefCell::new(Vec::new());
+    let (log, mut asked) = open_net(&[("Link", "</antet.css>; rel=preload; as=style")], html, |r| {
+        let name = r.url.rsplit('/').next().unwrap().to_string();
+        first.borrow_mut().push(name.clone());
+        Some(match name.as_str() {
+            "s.css" | "antet.css" => (vec![("Content-Type", "text/css")], "p { color: red }"),
+            "p.png" | "lenes.png" => (vec![("Content-Type", "image/png")], "x"),
+            "a.js" => (vec![("Content-Type", "text/javascript")], "console.log('a', document.images.length)"),
+            "b.js" => (vec![("Content-Type", "text/javascript")], "console.log('b', document.images.length)"),
+            _ => (vec![("Content-Type", "text/javascript")], "console.log(import.meta ? 1 : 2)"),
+        })
+    });
+    let order = first.into_inner();
+    let before = |a: &str, b: &str| assert!(order.iter().position(|x| x == a).unwrap() < order.iter().position(|x| x == b).unwrap(), "{a} {b}: {order:?}");
+    before("antet.css", "a.js");
+    before("devreme.js", "a.js");
+    asked.sort();
+    assert_eq!(asked, ["GET /a.js", "GET /antet.css", "GET /devreme.js", "GET /dosar/b.js", "GET /dosar/lenes.png", "GET /dosar/p.png", "GET /dosar/s.css", "GET /m.js"]);
+    assert!(order[..7].contains(&"b.js".to_string()) && !order[..7].contains(&"lenes.png".to_string()), "{order:?}");
+    assert_eq!(log[0], "a 0");
+    assert!(log.contains(&"b 2".to_string()), "{log:?}");
+    assert_eq!(log.last().map(String::as_str), Some("a.js script,antet.css link,b.js script,devreme.js link,lenes.png img,m.js link,p.png img,s.css link"));
+}
+
+/// A page kept for Back stands still, with its frames, and goes on as it was; one that talks to somebody is not kept.
+#[test]
+fn pages_kept_for_back() {
+    let mut p = open("<iframe srcdoc=\"<script>setTimeout(() => parent.postMessage('cadru', '*'), 5000)</script>\"></iframe><script>\
+        for (const t of ['pagehide', 'pageshow', 'unload']) addEventListener(t, e => console.log(t, e.persisted));\
+        onmessage = e => console.log(e.data, performance.now() - from > 60000); const from = performance.now(); setTimeout(() => console.log('ceas'), 3000)</script>");
+    // (Only what is due now.)
+    while p.next_timer().is_some_and(|t| t <= 100.0) {
+        pass(p.next_timer().unwrap().ceil() as u64);
+        p.run_timer();
+    }
+    assert!(p.freeze());
+    assert_eq!(p.next_timer(), None);
+    pass(100_000);
+    assert!(!p.run_timer());
+    let mut log: Vec<String> = p.page_mut().world.lines.drain(..).collect();
+    p.thaw();
+    // The rest of the time is what was left of it.
+    assert!(p.next_timer().is_some_and(|t| t > 1000.0 && t <= 3000.0), "{:?}", p.next_timer());
+    log.extend(lines(&mut p));
+    assert_eq!(log, ["pageshow false", "pagehide true", "pageshow true", "ceas", "cadru true"]);
+    assert!(p.freeze());
+    p.thaw();
+    p.run_script("new WebSocket('wss://exemplu.ro/')", "").unwrap();
+    p.page_mut().world.lines.clear();
+    assert!(!p.freeze());
+    assert!(p.page().world.lines.is_empty());
+
+    let mut tree = Arbore::new(true);
+    tree.world.url = "https://exemplu.ro/pagina.html".into();
+    tree.world.now_ms = Some(now);
+    tree.world.headers = vec![("Cache-Control".into(), "private, no-store".into())];
+    tree.open("<p>");
+    let mut p = Page::new(tree, Limits::default()).expect("the prelude runs");
+    p.load();
+    lines(&mut p);
+    assert!(!p.freeze());
 }

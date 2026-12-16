@@ -796,6 +796,7 @@ handlerAccessors(HTMLElement.prototype, GLOBAL_HANDLERS, (o, name) => {
 const ENUMERATED = {
   crossOrigin: [null, 'anonymous', ['anonymous', 'use-credentials']],
   referrerPolicy: ['', '', ['no-referrer', 'no-referrer-when-downgrade', 'same-origin', 'origin', 'strict-origin', 'origin-when-cross-origin', 'strict-origin-when-cross-origin', 'unsafe-url']],
+  as: ['', '', ['audio', 'audioworklet', 'document', 'embed', 'fetch', 'font', 'frame', 'iframe', 'image', 'json', 'manifest', 'object', 'paintworklet', 'report', 'script', 'serviceworker', 'sharedworker', 'style', 'text', 'track', 'video', 'webidentity', 'worker', 'xslt']],
   fetchPriority: ['auto', 'auto', ['high', 'low', 'auto']],
   loading: ['eager', 'eager', ['lazy', 'eager']],
   decoding: ['auto', 'auto', ['sync', 'async', 'auto']],
@@ -839,7 +840,7 @@ Html:html:version
 Head:head:
 Title:title:
 Base:base:target
-Link:link:href@ fetchPriority! crossOrigin! rel as media integrity hreflang type disabled? charset rev target
+Link:link:href@ fetchPriority! crossOrigin! rel as! media integrity hreflang type disabled? charset rev target
 Meta:meta:name httpEquiv=http-equiv content media scheme
 Style:style:media type
 Body:body:text link vLink aLink bgColor background
@@ -1251,7 +1252,8 @@ function formAttribute(el, local, old, value) {
   if (local === 'name' && el.frame && !isPlug(el)) el.targetName = undefined;
   if ((local === 'type' || local === (el.local === 'object' ? 'data' : 'src')) && isPlug(el) && connected(el)) plugChanged(el);
   if ((local === 'src' || local === 'srcset') && el.local === 'img') imageChanged(el);
-  if (el.local === 'link' && ['href', 'rel', 'disabled', 'type', 'as', 'crossorigin', 'media'].includes(local)) { if (local === 'href' || local === 'rel') { el.loaded = false; el.sheet = null; } linkChanged(el); }
+  if (ALL && ((el.local === 'video' && local === 'poster') || (el.local === 'input' && local === 'src') || (el.local === 'image' && local === 'href')) && connected(el)) otherPicture(el);
+  if (el.local === 'link' && ['href', 'rel', 'disabled', 'type', 'as', 'crossorigin', 'media', 'imagesrcset', 'imagesizes'].includes(local)) { if (local === 'href' || local === 'rel') { el.loaded = false; el.sheet = null; } linkChanged(el); }
   if (X.policed && local === 'src' && MEDIA.has(el.local)) mediaArrived(el);
   if (local === 'async' && el.local === 'script') el.forceAsync = false;
   if (local === 'src' && el.local === 'script' && value !== null && old === null && connected(el)) runInsertedScript(el);
