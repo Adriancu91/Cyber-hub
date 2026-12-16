@@ -236,7 +236,7 @@ eventClass('CloseEvent', Event, [['wasClean', 'bool', false], ['code', 'ushort',
 eventClass('AnimationEvent', Event, [['animationName', 'str', ''], ['elapsedTime', 'double', 0], ['pseudoElement', 'str', '']]);
 eventClass('TransitionEvent', Event, [['propertyName', 'str', ''], ['elapsedTime', 'double', 0], ['pseudoElement', 'str', '']]);
 eventClass('FormDataEvent', Event, [['formData', 'any', null]]);
-eventClass('ToggleEvent', Event, [['oldState', 'str', ''], ['newState', 'str', ''], ['source', 'any', null]]);
+eventClass('ToggleEvent', Event, [['oldState', 'str', ''], ['newState', 'str', ''], ['source', 'target', null]]);
 const BeforeUnloadEvent = eventClass('BeforeUnloadEvent', Event, []);
 oDefine(BeforeUnloadEvent.prototype, 'returnValue', {
   get() { return S(this).answer ?? ''; }, set(v) { S(this).answer = str(v); }, enumerable: true, configurable: true,

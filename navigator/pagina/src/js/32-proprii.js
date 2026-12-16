@@ -284,6 +284,7 @@ function markCustom(s) {
   const words = ['defined'];
   if (s.custom.face) { const off = !!s.faceOff; words.push(off ? 'disabled' : 'enabled'); if (!off) words.push(s.flags?.length ? 'invalid' : 'valid'); }
   if (s.states) for (const x of s.states) words.push(`state:${encodeURIComponent(x)}`);
+  words.push(...openWords(s));
   hMarks(s.id, words.join(' '));
 }
 

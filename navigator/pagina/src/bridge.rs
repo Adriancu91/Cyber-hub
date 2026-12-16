@@ -24,6 +24,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/20-noduri.js"),
     include_str!("js/30-elemente.js"),
     include_str!("js/32-proprii.js"),
+    include_str!("js/33-ferestre.js"),
     include_str!("js/40-documente.js"),
     include_str!("js/45-xpath.js"),
     include_str!("js/50-intervale.js"),
@@ -57,7 +58,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer,
 );
 
 /// How many nodes may gather before we ask which of them nobody needs.
@@ -868,6 +869,11 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::isHtml => V::Bool(p.is_html_document(n)),
             Op::quirks => V::Bool(p.is_quirks(n)),
+            Op::topLayer => {
+                let els: Vec<Node> = (1..a.len()).filter_map(|i| node(a, i)).collect();
+                p.set_top_layer(n, &els);
+                V::Undefined
+            }
             Op::marked => {
                 self.marked = (0..a.len()).filter_map(|i| node(a, i)).collect();
                 self.marked.sort_unstable();

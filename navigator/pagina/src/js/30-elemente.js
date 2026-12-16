@@ -67,7 +67,7 @@ function attrDone(el, ns, local, old, value) {
 }
 /** Attributes that something else depends on; the others are only kept. */
 const MATTERS = { __proto__: null };
-for (const k of ['slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async', 'open', 'type']) MATTERS[k] = 1;
+for (const k of ['slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async', 'open', 'type', 'popover', 'popovertarget', 'commandfor', 'inert']) MATTERS[k] = 1;
 // (Only for form-associated custom elements; only for `style` objects.)
 for (const k of ['disabled', 'form', 'id']) MATTERS[k] = 2;
 MATTERS.style = 3;
@@ -806,7 +806,7 @@ function reflect(C, spec) {
   }
   for (const [kind, prop, attr] of list) newRealm.mix(C.prototype, reflectors[kind](prop, attr));
 }
-reflect(HTMLElement, 'htmlCustomElementRegistry=customelementregistry title lang accessKey dir inert? popover draggable? spellcheck? translate? enterKeyHint! inputMode! autocapitalize');
+reflect(HTMLElement, 'htmlCustomElementRegistry=customelementregistry title lang accessKey dir inert? draggable? spellcheck? translate? enterKeyHint! inputMode! autocapitalize');
 idl(HTMLElement);
 
 const htmlClasses = oCreate(null);
@@ -1138,7 +1138,7 @@ member(G.HTMLTextAreaElement, {
   get cols() { const n = parseInt(hAttr(E(this).id, 'cols'), 10); return n > 0 ? n : 20; }, set cols(v) { changeAttr(E(this), null, null, 'cols', `${v >>> 0}`); },
 });
 member(G.HTMLTextAreaElement, selectionMembers);
-member(G.HTMLButtonElement, { get type() { const t = lower(hAttr(E(this).id, 'type') ?? ''); return t === 'reset' || t === 'button' ? t : 'submit'; }, set type(v) { changeAttr(E(this), null, null, 'type', str(v)); } });
+member(G.HTMLButtonElement, { get type() { const s = E(this), t = lower(hAttr(s.id, 'type') ?? ''); return t === 'reset' || t === 'button' || t === 'submit' ? t : hAttr(s.id, 'command') !== null || hAttr(s.id, 'commandfor') !== null ? 'button' : 'submit'; }, set type(v) { changeAttr(E(this), null, null, 'type', str(v)); } });
 const optionsOf = (s) => hByTag(s.id, 'option').filter((id) => { const p = hParent(id); return p === s.id || (hName(p)[2] === 'optgroup' && hParent(p) === s.id); });
 const isSelected = (s) => s.selected ?? hAttr(s.id, 'selected') !== null;
 const selectOf = (s) => { let p = hParent(s.id); if (p !== null && hKind(p) === ELEMENT && hName(p)[2] === 'optgroup') p = hParent(p); return p !== null && hKind(p) === ELEMENT && hName(p)[2] === 'select' ? S(wrap(p)) : null; };
@@ -1200,11 +1200,6 @@ member(G.HTMLFormElement, {
 member(G.HTMLFieldSetElement, { get type() { E(this); return 'fieldset'; }, get elements() { const s = E(this); return cached(s, 'elements', () => collection(() => hElements(s.id).filter((id) => hName(id)[0] === HTML && (LISTED.has(hName(id)[2]) || isFaceId(id))))); } });
 member(G.HTMLOutputElement, { get type() { E(this); return 'output'; }, get value() { return hText(E(this).id); }, set value(v) { setTextContent(E(this), str(v)); }, get htmlFor() { return tokenList(E(this), 'for'); } });
 for (const n of ['Progress', 'Meter']) member(G[`HTML${n}Element`], { get value() { return parseFloat(hAttr(E(this).id, 'value')) || 0; }, set value(v) { changeAttr(E(this), null, null, 'value', `${+v}`); }, get max() { return parseFloat(hAttr(E(this).id, 'max')) || 1; }, set max(v) { changeAttr(E(this), null, null, 'max', `${+v}`); } });
-member(G.HTMLDialogElement, {
-  returnValue: '',
-  show() { this.open = true; }, showModal() { if (hAttr(E(this).id, 'open') !== null) fail('InvalidStateError'); this.open = true; },
-  close(v) { const s = E(this); if (hAttr(s.id, 'open') === null) return; this.open = false; if (v !== undefined) this.returnValue = str(v); addTimer(() => dispatch(s, s.self, makeEvent(Event, 'close')), 0, false, []); },
-});
 member(G.HTMLCanvasElement, {
   getContext() { E(this); return null; },
   get width() { const n = parseInt(hAttr(E(this).id, 'width'), 10); return n >= 0 ? n : 300; }, set width(v) { changeAttr(E(this), null, null, 'width', `${v >>> 0}`); },
@@ -1222,6 +1217,7 @@ function formAttribute(el, local, old, value) {
   if (local === 'open' && el.local === 'details' && el.ns === HTML && (old === null) !== (value === null)) detailsChanged(el, value !== null);
   if (el.ns === SVG && el.local === 'script' && (local === 'href' || local === 'type') && value !== null && connected(el)) runInsertedScript(el);
   if (el.ns !== HTML) return;
+  if (local === 'popover' || local === 'popovertarget' || local === 'commandfor' || local === 'inert' || local === 'open') windowAttribute(el, local, old, value);
   if (local === 'selected' && el.local === 'option' && el.selected === undefined && value !== null) { const p = selectOf(el); if (p && hAttr(p.id, 'multiple') === null) for (const id of optionsOf(p)) if (id !== el.id) S(wrap(id)).selected = false; }
   if ((local === 'src' || local === 'srcdoc') && (el.local === 'iframe' || el.local === 'frame') && el.frame && !el.inserting && !(local === 'src' && hAttr(el.id, 'srcdoc') !== null)) navigateFrame(el, false);
   if ((local === 'src' || local === 'srcset') && el.local === 'img') imageChanged(el);
@@ -1231,12 +1227,7 @@ function formAttribute(el, local, old, value) {
 }
 /** HTML 4.11.1: the `toggle` event comes in a task (one for several changes); opening one closes the others with its name. */
 function detailsChanged(el, open) {
-  const before = el.toggling ? el.toggling.before : open ? 'closed' : 'open';
-  if (el.toggling) timers.delete(el.toggling.timer);
-  el.toggling = { before, timer: addTimer(() => {
-    el.toggling = null;
-    dispatch(el, el.self, makeEvent(win.ToggleEvent, 'toggle', { oldState: before, newState: hAttr(el.id, 'open') !== null ? 'open' : 'closed' }));
-  }, 0, false, []) };
+  queueToggle(el, open ? 'closed' : 'open', open ? 'open' : 'closed', el.togglesFor ?? null);
   const name = hAttr(el.id, 'name');
   if (!open || !name) return;
   for (const id of hByTag(hRootOf(el.id), 'details', HTML, true)) if (id !== el.id && hAttr(id, 'name') === name && hAttr(id, 'open') !== null) dropAttr(S(wrap(id)), null, 'open');
@@ -1391,10 +1382,13 @@ function runActivation(s, self, event) {
         if (!connected(s)) return;
         dispatch(s, self, makeEvent(Event, 'input', { bubbles: true, composed: true }));
         dispatch(s, self, makeEvent(Event, 'change', { bubbles: true }));
-      } else if (t === 'submit' || t === 'image') { const f = formOf(s); if (f) submitForm(S(f), self, true); } else if (t === 'reset') { const f = formOf(s); if (f) resetForm(S(f)); }
+      } else {
+        const f = formOf(s);
+        if (f && (t === 'submit' || t === 'image')) submitForm(S(f), self, true); else if (f && t === 'reset') resetForm(S(f)); else runCommand(s, S(event).target);
+      }
       return;
     }
-    case 'button': { const f = formOf(s); if (f) { if (self.type === 'submit') submitForm(S(f), self, true); else if (self.type === 'reset') resetForm(S(f)); } return; }
+    case 'button': { const f = formOf(s); if (f && self.type === 'submit') submitForm(S(f), self, true); else if (f && self.type === 'reset') resetForm(S(f)); else runCommand(s, S(event).target); return; }
     case 'label': {
       const c = self.control;
       // A click on the control itself, or on something interactive inside the label, is not repeated.
@@ -1402,10 +1396,11 @@ function runActivation(s, self, event) {
       if (c && !(t && (t === c || hContains(S(c).id, S(t).id)))) clickElement(S(c), event);
       return;
     }
-    case 'summary': { const d = self.parentElement; if (d && d.localName === 'details') d.open = !d.open; return; }
+    case 'summary': { const d = self.parentElement; if (d && d.localName === 'details' && firstSummary(d) === self) { S(d).togglesFor = null; d.open = !d.open; } return; }
     case 'a': case 'area': followLink(self);
   }
 }
+const firstSummary = (d) => { for (const c of hChildren(S(d).id)) if (hKind(c) === ELEMENT) { const x = S(wrap(c)); if (x.local === 'summary' && x.ns === HTML) return x.self; } return null; };
 function clickElement(s, from) {
   if (isDisabled(s) || s.clicking) return;
   s.clicking = true;
@@ -1437,7 +1432,9 @@ function focusElement(s, doc = docState(s)) {
     s = focusInside(s);
     if (s === null) return;
   }
-  if (s && (!connected(s) || !canFocus(s))) return;
+  const here = s?.focusHere;
+  if (here) s.focusHere = false;
+  if (s && (!connected(s) || !(here || canFocus(s)) || maybeInert(s))) return;
   const old = doc.active ?? null;
   if (old === s) return;
   doc.active = s;

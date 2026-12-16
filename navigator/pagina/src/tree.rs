@@ -201,7 +201,7 @@ pub trait Pagina {
     fn set_attr(&mut self, el: Node, ns: &str, prefix: &str, local: &str, value: &str);
     fn remove_attr(&mut self, el: Node, ns: &str, local: &str);
     /// What the pseudo-classes need to know about a custom element, as words: "defined", "enabled", "disabled",
-    /// "valid", "invalid", "state:x" (`:state(x)`, percent-encoded). An element with a `-` in its name and without
+    /// "valid", "invalid", "popover-open" and "modal" (any element), "state:x" (`:state(x)`, percent-encoded). An element with a `-` in its name and without
     /// "defined" is not `:defined` yet: many sites hide it until then.
     fn set_marks(&mut self, _el: Node, _words: &str) {}
     fn marks(&self, _el: Node) -> &str {
@@ -285,6 +285,9 @@ pub trait Pagina {
     fn computed_style(&mut self, _el: Node, _property: &str) -> Option<String> {
         None
     }
+    /// The elements of `doc` shown over all the others, the last one on top: open popovers and modal dialogs (those whose
+    /// `marks` have "modal" also get a `::backdrop`, and what is behind them gets no clicks).
+    fn set_top_layer(&mut self, _doc: Node, _els: &[Node]) {}
     /// Scroll position of an element (`None` = the page).
     fn scroll(&self, _el: Option<Node>) -> (f64, f64) {
         (0.0, 0.0)
