@@ -6,6 +6,7 @@ use crate::local::{Local, LocalData, is_local};
 use crate::serialize;
 use crate::tree::*;
 use crate::encoding;
+use crate::cookies::From;
 use crate::importmap::ImportMap;
 use crate::sha2;
 use crate::url::{self, Url};
@@ -35,6 +36,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/90-fereastra.js"),
     include_str!("js/72-socket.js"),
     include_str!("js/73-sursa.js"),
+    include_str!("js/74-incarcare.js"),
     include_str!("js/75-stiluri.js"),
     include_str!("js/80-diverse.js"),
     include_str!("js/85-intl.js"),
@@ -58,7 +60,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, hold, letGo, showImage, referrer,
 );
 
 /// The parent of a document that is in a tab of its own.
@@ -156,7 +158,17 @@ fn request(a: &[V], id: u32, i: usize) -> Request {
         Some(V::Bytes(b)) => Some(b.clone()),
         _ => None,
     };
-    Request { id, method: text(a, i).to_string(), url: text(a, i + 1).to_string(), headers, body, cookies: flag(a, i + 4) }
+    Request { id, method: text(a, i).to_string(), url: text(a, i + 1).to_string(), headers, body, cookies: flag(a, i + 4), from: side(a, i + 5) }
+}
+
+/// Whose cookies may go (`cookieSide` in the prelude).
+fn side(a: &[V], i: usize) -> From {
+    match num(a, i) as u8 {
+        1 => From::OtherSiteLink,
+        2 => From::OtherSite,
+        3 => From::OtherSiteForm,
+        _ => From::SameSite,
+    }
 }
 
 fn header_text(h: &[(String, String)]) -> String {
@@ -378,11 +390,12 @@ impl<P: Pagina + 'static> Bridge<P> {
     /// The nodes put in by the parser since the last time that the prelude wants to hear about.
     pub(crate) fn new_nodes(&mut self) -> Vec<Node> {
         let mut new = self.page.parser_inserted();
-        let (p, watch) = (&self.page, self.watch);
+        let (p, watch, all) = (&self.page, self.watch, self.page.requests_all());
         if watch < 2 {
             new.retain(|&n| {
                 p.kind(n) == Some(NodeKind::Element)
                     && (matches!(p.local_name(n), "iframe" | "frame")
+                        || (all && matches!(p.local_name(n), "img" | "link"))
                         || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || a.local == "shadowrootmode" || a.local == "customelementregistry" || (a.local == "open" && p.local_name(n) == "details") || (watch == 1 && a.local == "is"))
                         || (watch == 1 && p.local_name(n).contains('-')))
             });
@@ -905,6 +918,23 @@ impl<P: Pagina + 'static> Bridge<P> {
                 }
                 url_parts(&u)
             }
+            Op::all => V::Bool(p.requests_all()),
+            Op::referrer => V::String(p.referrer()),
+            // (number, ok, final address, media type, charset, bytes)
+            Op::got => {
+                let file = flag(a, 1).then(|| Resource { url: text(a, 2).into(), content_type: text(a, 3).into(), body: encoding::file_text(bytes(a, 5), text(a, 4), text(a, 3).ends_with("html")) });
+                self.news.push_back(News::Got { id: num(a, 0) as u32, file });
+                V::Undefined
+            }
+            Op::hold => {
+                self.news.push_back(News::Hold(n));
+                V::Undefined
+            }
+            Op::letGo => {
+                self.news.push_back(News::LetGo(n));
+                V::Undefined
+            }
+            Op::showImage => p.show_image(n, text(a, 1), text(a, 2), bytes(a, 3)).map_or(V::Null, |(w, h)| V::List(alloc::vec![V::Number(w), V::Number(h)])),
             Op::openTab => V::Bool(p.open_tab(num(a, 0) as u32, flag(a, 1))),
             Op::tabShows => {
                 if let Some(doc) = node(a, 1) {
@@ -952,9 +982,9 @@ impl<P: Pagina + 'static> Bridge<P> {
                 p.drop_database(text(a, 0), text(a, 1));
                 V::Undefined
             }
-            Op::cookies => V::String(p.cookies(text(a, 0))),
+            Op::cookies => V::String(p.cookies_from(text(a, 0), side(a, 1))),
             Op::setCookie => {
-                p.set_cookie(text(a, 0), text(a, 1));
+                p.set_cookie_from(text(a, 0), text(a, 1), side(a, 2));
                 V::Undefined
             }
             Op::navigate => {
@@ -975,6 +1005,8 @@ impl<P: Pagina + 'static> Bridge<P> {
                     new_window: flag(a, 5),
                     by_user: flag(a, 6),
                     download: string(7),
+                    referrer: text(a, 8).into(),
+                    from: side(a, 9),
                 });
                 V::Undefined
             }
@@ -1027,7 +1059,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Undefined
             }
             Op::socketOpen => {
-                p.socket_open(num(a, 0) as u32, text(a, 1), text(a, 2), text(a, 3));
+                p.socket_open_from(num(a, 0) as u32, text(a, 1), text(a, 2), text(a, 3), side(a, 4));
                 V::Undefined
             }
             Op::socketSend => {
@@ -1326,8 +1358,9 @@ impl<P: Pagina + 'static> Page<P> {
     }
 
     /// Makes a worker and runs its script.
-    pub(crate) fn run_worker(&mut self, url: &str) {
-        let r = self.engine.host_mut().load(url);
+    /// `file` = it is already here (or could not be brought).
+    pub(crate) fn run_worker(&mut self, url: &str, file: Option<Option<Resource>>) {
+        let r = file.unwrap_or_else(|| self.engine.host_mut().load(url));
         let ok = r.is_some();
         let r = r.unwrap_or(Resource { url: String::new(), content_type: String::new(), body: String::new() });
         self.engine.new_task();

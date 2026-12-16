@@ -31,11 +31,14 @@ pub struct Cookie {
 }
 
 /// Where a request or a script comes from, as seen from the cookie's site.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub enum From {
+    #[default]
     SameSite,
     /// A link followed from another site (a safe, top-level navigation).
     OtherSiteLink,
+    /// A form sent by another site, whose answer is the page shown: what comes back may be kept.
+    OtherSiteForm,
     OtherSite,
 }
 
@@ -131,6 +134,8 @@ impl Jar {
                         max_age = Some(if v.starts_with('-') { 0.0 } else { digits.parse::<f64>().unwrap_or(f64::MAX) * 1000.0 });
                     }
                 }
+                // Names are written in ASCII ("xn--"); a dot alone is no name.
+                "domain" if v == "." || !v.is_ascii() => return false,
                 "domain" => domain = Some(v.strip_prefix('.').unwrap_or(v).to_ascii_lowercase()),
                 "path" => path = Some(v.to_string()),
                 "secure" => c.secure = true,
@@ -168,7 +173,7 @@ impl Jar {
         if (c.secure && !trusted) || (c.http_only && !http) || (c.same_site == SameSite::None && !c.secure) {
             return false;
         }
-        if from != From::SameSite && c.same_site != SameSite::None && !(from == From::OtherSiteLink && http) {
+        if from != From::SameSite && c.same_site != SameSite::None && !(matches!(from, From::OtherSiteLink | From::OtherSiteForm) && http) {
             return false;
         }
         // The names that promise something (4.1.3).
@@ -230,7 +235,7 @@ impl Jar {
                     && match from {
                         From::SameSite => true,
                         From::OtherSiteLink => c.same_site != SameSite::Strict,
-                        From::OtherSite => c.same_site == SameSite::None,
+                        From::OtherSite | From::OtherSiteForm => c.same_site == SameSite::None,
                     }
             })
             .collect();

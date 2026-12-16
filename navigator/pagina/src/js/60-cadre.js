@@ -54,9 +54,9 @@ const holderWaits = (s) => !!s.frame && (s.tab ? !s.gone : connected(s));
 function holdWindow(s, w) {
   const state = S(w);
   s.frame = w;
-  s.outer = newRealm.outer(w, narrowWindow(w), s.outer);
-  state.outer = s.outer;
-  state.api.standsFor(s.outer);
+  s.stands = newRealm.outer(w, narrowWindow(w), s.stands);
+  state.outer = s.stands;
+  state.api.standsFor(s.stands);
   markSite(w);
 }
 /** The name by which `target` finds it. */
@@ -160,7 +160,7 @@ function createFrame(s) {
   let w;
   try { w = makeWindow(s, blankDocument(), 'about:blank', 'text/html', false); } catch (x) { if (x instanceof RangeError) return; throw x; }
   putSandbox(S(S(w).api.document), sandboxFor(s));
-  s.outer = s.targetName = undefined;
+  s.stands = s.targetName = undefined;
   holdWindow(s, w);
   S(w).around = originsAround(s);
   S(w).initial = true;
@@ -182,9 +182,9 @@ function blankDocument() {
   hInsert(id, html, null);
   return id;
 }
-function makeWindow(s, doc, url, contentType, loading) {
+function makeWindow(s, doc, url, contentType, loading, from = holderDoc(s)) {
   const d = holderDoc(s), inherits = url.startsWith('about:');
-  return newRealm(gazda, X, { doc, parent: s.tab ? null : d.view, element: s.tab ? null : s, tab: s.tab ? s : null, url, contentType, loading, base: inherits ? baseUrl(d) : undefined, origin: inherits || url.startsWith('blob:null/') ? originOf(d) : url.startsWith('data:') ? `null:${doc}` : undefined });
+  return newRealm(gazda, X, { doc, parent: s.tab ? null : d.view, element: s.tab ? null : s, tab: s.tab ? s : null, url, contentType, loading, base: inherits ? baseUrl(from) : undefined, origin: inherits || url.startsWith('blob:null/') ? originOf(from) : url.startsWith('data:') ? `null:${doc}` : undefined });
 }
 /** window[0], window[1] … */
 function refreshFrames(d) {
@@ -204,7 +204,8 @@ function navigateFrame(s, first) {
   const url = src === null || src === '' ? 'about:blank' : hResolve(src, baseUrl(docState(s))) ?? 'about:blank';
   goFrame(s, url, first);
 }
-function goFrame(s, url, first) {
+/** `how` = { by: the document that sends it there, method, bytes, type, policy, user }. */
+function goFrame(s, url, first, how = {}) {
   if (first && url.split(/[?#]/)[0] === 'about:blank') {
     if (url !== 'about:blank') S(S(s.frame).api.document).url = url;
     if (s.tab) return;
@@ -227,14 +228,14 @@ function goFrame(s, url, first) {
     queueFrame(s, url, text, lower(data[1].split(';')[0]) || 'text/plain');
     return;
   }
-  queueFrame(s, url, null, null);
+  queueFrame(s, url, null, null, how);
 }
 /** `text` = null: the page engine has to load the address. */
-function queueFrame(s, url, text, contentType) {
+function queueFrame(s, url, text, contentType, how = {}) {
   if (text === null && url.startsWith('about:blank')) { text = ''; contentType = 'text/html'; }
   // A newer address takes the place of one that has not come yet.
-  if (s.going) X.frames.delete(s.going.id);
-  const f = { id: ++X.frameId, s, url, text, contentType, around: s.tab ? [] : originsAround(s), box: s.tab ? s.box : sandboxFor(s) };
+  if (s.going) { X.frames.delete(s.going.id); s.going.stop?.(); }
+  const f = { id: ++X.frameId, s, url, text, contentType, around: s.tab ? [] : originsAround(s), box: s.tab ? s.box : sandboxFor(s), by: how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), method: how.method ?? 'GET', bytes: how.bytes ?? null, type: how.type, policy: how.policy ?? '', user: how.user ?? false };
   if (s.tab && url.startsWith('about:')) s.from = S(S(caller()).api.document);
   s.going = f;
   X.frames.set(f.id, f);
@@ -248,29 +249,40 @@ function openFrame(token, ok, contentType, url) {
   const f = X.frames.get(token);
   X.frames.delete(token);
   if (!frameWaits(f)) { if (f && f.s.going === f) f.s.going = null; return null; }
-  const { s } = f, type = f.contentType ?? contentType, address = f.text === null && url ? url : f.url;
+  const { s, answer } = f, type = ok ? f.contentType ?? contentType : 'text/html', address = f.text === null && url ? url : f.url;
+  if (!S(s.frame).initial) {
+    unloadWindow(s.frame);
+    // (Its last scripts may have taken the frame away.)
+    if (!frameWaits(f)) return null;
+  }
   s.going = null;
-  const old = s.frame, html = !XML_TYPE.test(type);
-  const doc = hNewDoc(html);
+  const old = s.frame, html = !XML_TYPE.test(type), doc = hNewDoc(html);
+  // The document that gives its origin to the pages without one.
+  const inherits = address.startsWith('about:'), from = address.startsWith('about:srcdoc') ? holderDoc(s) : f.by;
   // The first page takes the window of the empty document, when it comes from the same site.
-  const inherits = address.startsWith('about:');
-  const same = inherits || address.startsWith('blob:null/') || /^(?:blob:)?([a-z]+:\/\/[^/?#]*)/.exec(address)?.[1] === originOf(holderDoc(s));
+  const same = inherits || address.startsWith('blob:null/') || /^(?:blob:)?([a-z]+:\/\/[^/?#]*)/.exec(address)?.[1] === originOf(S(S(old).api.document));
   // (The sandbox is the one from when the way here began.)
-  const { box } = f, opaque = box !== null && !box.has('allow-same-origin');
-  if (S(old).initial && (opaque ? originOf(S(S(old).api.document)).startsWith('null:') : same)) {
+  let { box } = f;
+  const policies = answer ? policiesIn(headerOf(answer.headers, 'content-security-policy')) : [];
+  for (const p of policies) if (p.sandbox) box = new Set(p.sandbox.filter((x) => box === null || box.has(x)));
+  const opaque = !ok || (box !== null && !box.has('allow-same-origin'));
+  if (S(old).initial && (opaque ? ok && originOf(S(S(old).api.document)).startsWith('null:') : same)) {
     S(S(old).api.document).view = null;
     S(old).api.open(doc, address, type);
-    const d = S(S(old).api.document);
-    if (inherits) { d.fallbackBase = baseUrl(holderDoc(s)); d.origin = originOf(holderDoc(s)); }
-    putSandbox(d, box);
+    if (inherits) { const d = S(S(old).api.document); d.fallbackBase = baseUrl(from); d.origin = originOf(from); }
+    putSandbox(S(S(old).api.document), box);
     markSite(old);
   } else {
-    if (!S(old).initial) unloadWindow(old);
     killWindow(old);
-    const w = makeWindow(s, doc, address, type, true);
+    const w = makeWindow(s, doc, address, type, true, from);
     putSandbox(S(S(w).api.document), box);
+    // (What could not be brought is a page of nobody.)
+    if (!ok) S(S(w).api.document).origin = `null:${doc}`;
     holdWindow(s, w);
   }
+  const d = S(S(s.frame).api.document);
+  if (answer) { d.referrer = answer.referrer ?? ''; d.policy = headerPolicy(headerOf(answer.headers, 'referrer-policy')); d.modified = headerOf(answer.headers, 'last-modified'); }
+  else { d.policy = policyOf(from); d.referrer = referrerText(referrerUrl(f.by), f.policy || policyOf(f.by), hUrlParse(/^https?:/.test(address) ? address : referrerUrl(f.by), null) ?? []) ?? ''; }
   if (s.tab) hTabShows(s.tab, doc);
   S(s.frame).initial = false;
   S(s.frame).around = f.around;
@@ -342,6 +354,7 @@ function killWindow(w) {
   for (const f of [...s.ending]) f();
   X.windows = X.windows.filter((x) => x !== w);
   X.channels = X.channels.filter((c) => c.window !== w);
+  for (const x of [...X.sockets.values()]) if (x.window === w) { X.sockets.delete(x.socket); if (x.ready !== 3) hSocketClose(x.socket, 1001, ''); }
   newRealm.release(w);
   for (const f of childFrames(S(s.api.document))) { killWindow(f.frame); f.frame = null; }
   const d = S(s.api.document);

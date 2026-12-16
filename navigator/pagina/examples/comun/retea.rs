@@ -19,6 +19,9 @@ pub enum Event {
     End(u32, Result<(), String>),
     /// The answer to `Pagina::load_later`.
     Loaded(u32, Option<cyber_pagina::Resource>),
+    Socket(u32, cyber_pagina::SocketEvent),
+    /// The headers with which the server answered a WebSocket handshake (address, headers).
+    SocketHead(String, Vec<(String, String)>),
 }
 
 pub struct Answer {
@@ -149,6 +152,9 @@ fn exchange(s: TcpStream, host: &str, path: &str, r: &Ask, start: &mut dyn FnMut
             let h = l.line()?;
             if h.is_empty() {
                 break;
+            }
+            if h.contains(['\0', '\r']) {
+                return Err("a control character in a header".into());
             }
             if h.starts_with([' ', '\t']) {
                 if let Some(last) = headers.last_mut() {

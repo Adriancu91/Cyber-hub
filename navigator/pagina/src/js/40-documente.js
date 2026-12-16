@@ -141,10 +141,10 @@ class Document extends Node {
   set location(v) { const s = D(this); if (s.view) location.href = v; }
   get domain() { const m = /^[a-z]+:\/\/([^/:?#]*)/i.exec(D(this).url); return m ? m[1] : ''; }
   set domain(v) { D(this); str(v); fail('SecurityError', 'document.domain cannot be changed'); }
-  get referrer() { D(this); return ''; }
+  get referrer() { const s = D(this); return s.referrer ?? (s.id === 0 ? hReferrer() : ''); }
   get cookie() { const s = cookieDocument(this); return s.view ? cookieText() : ''; }
   set cookie(v) { const s = cookieDocument(this); if (s.view) setCookie(str(v)); }
-  get lastModified() { D(this); const d = new Date(), p = (n) => `${n}`.padStart(2, '0'); return `${p(d.getMonth() + 1)}/${p(d.getDate())}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; }
+  get lastModified() { const s = D(this), at = s.modified ? Date.parse(s.modified) : NaN, d = Number.isNaN(at) ? new Date() : new Date(at), p = (n) => `${n}`.padStart(2, '0'); return `${p(d.getMonth() + 1)}/${p(d.getDate())}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; }
   get readyState() { return D(this).readyState; }
   get title() {
     const s = D(this), r = rootElement(s);

@@ -1231,7 +1231,7 @@ function formAttribute(el, local, old, value) {
   if ((local === 'src' || local === 'srcdoc') && (el.local === 'iframe' || el.local === 'frame') && el.frame && !el.inserting && !(local === 'src' && hAttr(el.id, 'srcdoc') !== null)) navigateFrame(el, false);
   if (local === 'name' && el.frame) el.targetName = undefined;
   if ((local === 'src' || local === 'srcset') && el.local === 'img') imageChanged(el);
-  if ((local === 'href' || local === 'rel') && el.local === 'link') { el.loaded = false; el.sheet = null; }
+  if (el.local === 'link' && ['href', 'rel', 'disabled', 'type', 'as', 'crossorigin', 'media'].includes(local)) { if (local === 'href' || local === 'rel') { el.loaded = false; el.sheet = null; } linkChanged(el); }
   if (local === 'async' && el.local === 'script') el.forceAsync = false;
   if (local === 'src' && el.local === 'script' && value !== null && old === null && connected(el)) runInsertedScript(el);
 }
@@ -1281,10 +1281,11 @@ function submitForm(s, submitter, events) {
   if (u === null) return;
   let method = lower(own('method') ?? 'get');
   if (method === 'dialog') { const dialog = s.self.closest('dialog'); if (dialog) dialog.close(sub ? hAttr(sub.id, 'value') ?? undefined : undefined); return; }
+  const how = { by: d, policy: linkPolicy(s), user: X.byUser };
   const target = own('target') ?? '', linked = linkedBy(s, target), text = list.map(([k, v]) => [k, typeof v === 'string' ? v : S(v).name]);
   if (method !== 'post') {
     const to = /^(https?|file|data):/.test(u) ? hUrlSet(u, SEARCH, `?${formText(text)}`)[HREF] : u;
-    goTo(d.view, target, to, (w) => S(w).api.navigate(to), { linked });
+    goTo(d.view, target, to, (w) => S(w).api.navigate(to, false, how), { linked, policy: how.policy });
     return;
   }
   const type = lower(own('enctype') ?? '');
@@ -1293,9 +1294,10 @@ function submitForm(s, submitter, events) {
   else if (type === 'text/plain') { mime = type; bytes = utf8(text.map(([k, v]) => `${k}=${v}\r\n`).join('')); } else { mime = 'application/x-www-form-urlencoded'; bytes = utf8(formText(text)); }
   goTo(d.view, target, u, (w) => {
     const f = tabHolder(w);
-    if (f === X.tab) hNavigate(u, 'POST', bytes.slice().buffer, mime, false, false, X.byUser, null);
+    if (f === X.tab) hNavigate(u, 'POST', bytes.slice().buffer, mime, false, false, X.byUser, null, ...comesFrom(d, how.policy, u, 'POST'));
+    else if (ALL) goFrame(f, u, false, { ...how, method: 'POST', bytes, type: mime });
     else exchange({ method: 'POST', url: u, headers: [['Content-Type', mime], ['Accept', 'text/html,*/*']], bytes, cookies: true }, (a) => { if (a.error === undefined) queueFrame(f, u, utf8Text(a.bytes), (headerOf(a.headers, 'content-type') ?? 'text/html').split(';')[0].trim()); });
-  }, { method: 'POST', body: bytes.slice().buffer, type: mime, linked });
+  }, { method: 'POST', body: bytes.slice().buffer, type: mime, linked, policy: how.policy });
 }
 
 // ---- constraint validation (HTML 4.10.21)

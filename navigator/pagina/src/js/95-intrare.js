@@ -260,5 +260,8 @@ if (!frame) {
   hOn('wheel', (node, x, y, dx, dy) => inputWheel(wrap(node), x, y, dx, dy));
   hOn('key', byUser(inputKey));
   // Only for our test runner: the same input, asked for by a test page.
-  hOn('testInput', () => { oDefine(win, '__intrare', { value: { mouse: inputMouse, touch: inputTouch, wheel: inputWheel, key: inputKey } }); });
+  hOn('testInput', () => { X.testInput = { mouse: inputMouse, touch: inputTouch, wheel: inputWheel, key: inputKey }; oDefine(win, '__intrare', { value: X.testInput }); });
+}
+if (frame && X.testInput) {
+  oDefine(win, '__intrare', { value: X.testInput });
 }

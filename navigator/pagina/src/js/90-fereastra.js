@@ -163,8 +163,8 @@ function newStorage(kind) {
 }
 const storageOf = (kind) => (kind === 'local' ? (localStore ??= newStorage(kind)) : (sessionStore ??= newStorage(kind)));
 let localStore = null, sessionStore = null;
-const cookieText = () => hCookies(S(document).url);
-const setCookie = (text) => { hSetCookie(S(document).url, text); };
+const cookieText = () => hCookies(S(document).url, cookieSideOf(S(document)));
+const setCookie = (text) => { hSetCookie(S(document).url, text, cookieSideOf(S(document))); };
 
 // ---- location, history, navigator, screen
 
@@ -212,7 +212,7 @@ class Location {
   }
   assign(u) { placeOf(this); if (arguments.length < 1) few(1, arguments.length); navigate(str(u)); }
   replace(u) { placeOf(this); if (arguments.length < 1) few(1, arguments.length); navigate(str(u), true); }
-  reload() { placeOf(this); if (S(win).dead) return; const f = tabHolder(win); if (f !== X.tab) goFrame(f, S(document).url, false); else hNavigate(S(document).url.split('#')[0], 'GET', null, '', true, false, X.byUser, null); }
+  reload() { placeOf(this); if (S(win).dead) return; const f = tabHolder(win); if (f !== X.tab) goFrame(f, S(document).url, false, { by: S(document), reload: true }); else hNavigate(S(document).url.split('#')[0], 'GET', null, '', true, false, X.byUser, null); }
   toString() { placeOf(this); return S(document).url; }
 }
 idl(Location);
@@ -273,15 +273,18 @@ class Origin {
 idl(Origin);
 
 /** `location = …`: inside the document when only the fragment changes, else the frame or the page is left. */
-function navigate(v, replace = false) {
+function navigate(v, replace = false, how = undefined) {
   if (S(win).dead) return;
   const doc = S(document), old = doc.url, u = hResolve(usv(v), baseUrl(S(S(caller()).api.document)));
   if (u === null) fail('SyntaxError', `'${v}' is not a valid address`);
   if (u.includes('#') && u.split('#')[0] === old.split('#')[0]) { toFragment(u, replace || u === old); return; }
   if (u.startsWith('javascript:')) { runScriptUrl(u); return; }
-  if (tabHolder(win) !== X.tab) { goFrame(tabHolder(win), u, false); return; }
-  hNavigate(u, 'GET', null, '', replace || doc.readyState !== 'complete', false, X.byUser, null);
+  if (tabHolder(win) !== X.tab) { goFrame(tabHolder(win), u, false, how ?? { by: S(S(caller()).api.document) }); return; }
+  const by = how?.by ?? S(S(caller()).api.document);
+  hNavigate(u, 'GET', null, '', replace || doc.readyState !== 'complete', false, X.byUser, null, ...comesFrom(by, how?.policy, u));
 }
+/** What the page engine has to know about who asks for a page: its referrer and whose cookies may go. */
+function comesFrom(d, policy, u, method = 'GET') { const p = hUrlParse(u, null); return [p ? referrerText(referrerUrl(d), policy || policyOf(d), p) ?? '' : '', cookieSide({ doc: d, top: true, method }, [u])]; }
 function runScriptUrl(u) {
   let code;
   try { code = decodeURIComponent(u.slice(11)); } catch { code = u.slice(11); }
@@ -303,8 +306,10 @@ function followLink(a) {
   const u = hResolve(url, baseUrl(d)), download = hAttr(s.id, 'download');
   if (u === null) return;
   if (download !== null) { hNavigate(u, 'GET', null, '', false, false, X.byUser, download); return; }
-  goTo(v, hAttr(s.id, 'target') ?? '', u, (w) => S(w).api.navigate(u), { linked: linkedBy(s) });
+  goTo(v, hAttr(s.id, 'target') ?? '', u, (w) => S(w).api.navigate(u, false, { by: d, policy: linkPolicy(s), user: X.byUser }), { linked: linkedBy(s), policy: linkPolicy(s) });
 }
+/** The referrer policy a link asks for. */
+function linkPolicy(s) { if (hTokens(lower(hAttr(s.id, 'rel') ?? '')).includes('noreferrer')) return 'no-referrer'; const p = lower(hAttr(s.id, 'referrerpolicy') ?? ''); return REFERRER_POLICIES.has(p) ? p : ''; }
 /** Can the page opened by this link or form reach this one (`rel`, `target=_blank`)? */
 function linkedBy(s, target = hAttr(s.id, 'target') ?? '') {
   const rel = hTokens(lower(hAttr(s.id, 'rel') ?? ''));
@@ -312,7 +317,7 @@ function linkedBy(s, target = hAttr(s.id, 'target') ?? '') {
 }
 /** Finds the window named by `target`, or opens a tab, and lets `go(window, is it new)` work on it. Gives back the
  *  window; null = there is none here (the page engine was asked to open a tab that this page cannot reach). */
-function goTo(from, target, u, go, { method = 'GET', body = null, type = '', linked = true } = {}) {
+function goTo(from, target, u, go, { method = 'GET', body = null, type = '', linked = true, policy = '' } = {}) {
   const t = lower(target), d = S(S(from).api.document);
   let w = null;
   if (t === '' || t === '_self') w = from;
@@ -328,7 +333,7 @@ function goTo(from, target, u, go, { method = 'GET', body = null, type = '', lin
   if (w !== null) { if (!mayMove(from, w)) return null; go(w, false); return w; }
   if (d.sandbox && !d.sandbox.has('allow-popups')) return null;
   w = newTab(from, t === '_blank' ? '' : target, linked);
-  if (w === null) hNavigate(u, method, body, type, false, true, X.byUser, null); else go(w, true);
+  if (w === null) hNavigate(u, method, body, type, false, true, X.byUser, null, ...comesFrom(d, policy, u, method)); else go(w, true);
   return w;
 }
 /** The third argument of `window.open`: { name: value } (HTML 7.2.2.1). */
@@ -353,11 +358,12 @@ function openWindow(url, target, features) {
   const from = S(caller()).dead ? win : caller(), u = url === '' ? null : hResolve(url, baseUrl(S(S(from).api.document)));
   if (url !== '' && u === null) fail('SyntaxError', `'${url}' is not a valid address`);
   const f = windowFeatures(features), referrer = !featureOn(f.noreferrer), linked = referrer && !featureOn(f.noopener);
+  const how = { by: S(S(from).api.document), policy: referrer ? '' : 'no-referrer', user: X.byUser };
   const w = goTo(win, target, u ?? 'about:blank', (x, fresh) => {
-    if (fresh) { if (u !== null && u !== 'about:blank') goFrame(S(x).tab, u, true); return; }
-    if (u !== null) S(x).api.navigate(u);
+    if (fresh) { if (u !== null && u !== 'about:blank') goFrame(S(x).tab, u, true, how); return; }
+    if (u !== null) S(x).api.navigate(u, false, how);
     if (linked && x !== win) tabHolder(x).opener = tabHolder(win);
-  }, { linked });
+  }, { linked, policy: how.policy });
   return w !== null && linked ? windowSeenBy(S(document), w) : null;
 }
 
@@ -576,7 +582,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   // What this window is for scripts (`S(win).outer`).
   let me = win;
   Object.assign(S(win).api, {
-    standsFor: (w) => { me = w; }, post: functions.postMessage, close: functions.close, closed: () => S(win).dead || !!S(win).tab?.closing,
+    media: (q) => matchMedia(q).matches, standsFor: (w) => { me = w; }, post: functions.postMessage, close: functions.close, closed: () => S(win).dead || !!S(win).tab?.closing,
     opener: () => { const o = tabHolder(win)?.opener ?? null; return o === null || o.gone || !o.frame || S(o.frame).dead ? null : o.frame; },
     keepSession: () => { if (!originOf(S(document)).startsWith('null:')) area('session'); },
   });
@@ -646,6 +652,7 @@ function parsed(ids, end) {
     if (X.customElementsUsed && connected(s)) upgradeIfDefined(id);
     if (s.local === 'details' && s.ns === HTML) detailsArrived(s, true);
     if ((s.local === 'iframe' || s.local === 'frame') && connected(s)) createFrame(s);
+    else if (ALL) fileArrived(s);
   }
   return X.declared.length > 0;
 }

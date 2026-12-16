@@ -132,6 +132,7 @@ class MediaQueryListEvent extends Event {
   get matches() { return S(this).matches; }
 }
 idl(MediaQueryListEvent);
+
 function matchMedia(q) {
   if (arguments.length < 1) few(1, arguments.length);
   const s = { listeners: null, media: str(q).trim() }, m = brand(oCreate(MediaQueryList.prototype), s);

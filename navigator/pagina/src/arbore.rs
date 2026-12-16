@@ -41,6 +41,13 @@ struct Item {
     quirks: bool,
 }
 
+/// What a page wants from a WebSocket.
+pub enum Wire {
+    Open { id: u32, url: String, protocols: String, origin: String, from: cookies::From },
+    Send { id: u32, data: Vec<u8>, binary: bool },
+    Close { id: u32, code: u16, reason: String },
+}
+
 /// The outside world of the test page.
 #[derive(Default)]
 pub struct World {
@@ -64,10 +71,14 @@ pub struct World {
     pub tabs: Option<Vec<(u32, Node)>>,
     /// What was asked of the sockets: (id, "open …" / "text …" / "close …").
     pub sockets: Vec<(u32, String)>,
+    /// `Some` = the same for a test that has a real network.
+    pub wires: Option<Vec<Wire>>,
     /// What sites keep with `indexedDB`: (origin, name) → bytes.
     pub databases: alloc::collections::BTreeMap<(String, String), Vec<u8>>,
     /// What the fields of the page were told to show.
     pub fields: Vec<(Node, Option<String>)>,
+    /// Everything comes through `requests` (`Pagina::requests_all`).
+    pub all: bool,
     /// Answers a synchronous request.
     pub exchange: Option<fn(&Request) -> Option<Response>>,
     /// The size of a window in which everything scrolls without limits (our own tests; there is no layout here).
@@ -184,6 +195,40 @@ impl Arbore {
         };
         self.items[at] = item;
         (at as Node, &mut self.items[at])
+    }
+}
+
+/// The size written at the beginning of an image; nothing is drawn here.
+fn image_size(b: &[u8]) -> Option<(f64, f64)> {
+    let be = |i: usize| Some(u16::from_be_bytes([*b.get(i)?, *b.get(i + 1)?]) as f64);
+    let le = |i: usize| Some(u16::from_le_bytes([*b.get(i)?, *b.get(i + 1)?]) as f64);
+    match b {
+        [0x89, b'P', b'N', b'G', ..] => Some((be(16)? * 65536.0 + be(18)?, be(20)? * 65536.0 + be(22)?)),
+        [b'G', b'I', b'F', b'8', ..] => Some((le(6)?, le(8)?)),
+        [b'B', b'M', ..] => Some((le(18)?, le(22)?)),
+        [0xff, 0xd8, ..] => {
+            let mut i = 2;
+            loop {
+                let (mark, kind) = (*b.get(i)?, *b.get(i + 1)?);
+                if mark != 0xff {
+                    return None;
+                }
+                if matches!(kind, 0xc0..=0xcf) && !matches!(kind, 0xc4 | 0xc8 | 0xcc) {
+                    return Some((be(i + 7)?, be(i + 5)?));
+                }
+                i += 2 + be(i + 2)? as usize;
+            }
+        }
+        _ => {
+            let t = core::str::from_utf8(b).ok()?;
+            let svg = &t[t.find("<svg")?..];
+            let tag = &svg[..svg.find('>')?];
+            if !tag.contains("http://www.w3.org/2000/svg") {
+                return None;
+            }
+            let part = |n: &str| tag.split_once(n).and_then(|x| x.1.split(['"', '\'']).nth(1)).and_then(|v| v.trim_end_matches("px").parse::<f64>().ok());
+            Some((part(" width=").unwrap_or(300.0), part(" height=").unwrap_or(150.0)))
+        }
     }
 }
 
@@ -560,18 +605,30 @@ impl Pagina for Arbore {
     fn log(&mut self, text: &str) {
         self.world.lines.push(text.to_string());
     }
+    fn requests_all(&self) -> bool {
+        self.world.all
+    }
+    fn show_image(&mut self, _el: Node, _url: &str, _content_type: &str, bytes: &[u8]) -> Option<(f64, f64)> {
+        image_size(bytes)
+    }
     fn cookies(&mut self, url: &str) -> String {
+        self.cookies_from(url, cookies::From::SameSite)
+    }
+    fn cookies_from(&mut self, url: &str, from: cookies::From) -> String {
         let now = self.now_ms();
         let mut out = String::new();
         if let Some(u) = Url::parse(url, None) {
-            self.world.with_jar(&mut |j| out = j.get(&u, false, cookies::From::SameSite, now));
+            self.world.with_jar(&mut |j| out = j.get(&u, false, from, now));
         }
         out
     }
     fn set_cookie(&mut self, url: &str, text: &str) {
+        self.set_cookie_from(url, text, cookies::From::SameSite)
+    }
+    fn set_cookie_from(&mut self, url: &str, text: &str, from: cookies::From) {
         let now = self.now_ms();
         if let Some(u) = Url::parse(url, None) {
-            self.world.with_jar(&mut |j| { j.set(&u, text, false, cookies::From::SameSite, now); });
+            self.world.with_jar(&mut |j| { j.set(&u, text, false, from, now); });
         }
     }
     fn navigate(&mut self, n: Navigation) {
@@ -602,10 +659,22 @@ impl Pagina for Arbore {
     fn socket_open(&mut self, id: u32, url: &str, protocols: &str, _origin: &str) {
         self.world.sockets.push((id, format!("open {url} {protocols}")));
     }
+    fn socket_open_from(&mut self, id: u32, url: &str, protocols: &str, origin: &str, from: cookies::From) {
+        match &mut self.world.wires {
+            Some(w) => w.push(Wire::Open { id, url: url.into(), protocols: protocols.into(), origin: origin.into(), from }),
+            None => self.socket_open(id, url, protocols, origin),
+        }
+    }
     fn socket_send(&mut self, id: u32, data: &[u8], binary: bool) {
+        if let Some(w) = &mut self.world.wires {
+            return w.push(Wire::Send { id, data: data.to_vec(), binary });
+        }
         self.world.sockets.push((id, format!("{} {}", if binary { "bytes" } else { "text" }, String::from_utf8_lossy(data))));
     }
     fn socket_close(&mut self, id: u32, code: u16, reason: &str) {
+        if let Some(w) = &mut self.world.wires {
+            return w.push(Wire::Close { id, code, reason: reason.into() });
+        }
         self.world.sockets.push((id, format!("close {code} {reason}")));
     }
     fn request(&mut self, r: Request) {

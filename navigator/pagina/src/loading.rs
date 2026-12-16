@@ -42,6 +42,11 @@ pub(crate) enum News {
     End(Node),
     /// `import()`
     Import { id: u32, url: String, kind: u8 },
+    /// A file asked for by the hook `bring` (`Pagina::requests_all`).
+    Got { id: u32, file: Option<Resource> },
+    /// The `load` event of this document waits for one more file / for one less.
+    Hold(Node),
+    LetGo(Node),
 }
 
 /// A module: the window it belongs to, its address, its kind (`cyber_js::Host::import_later`).
@@ -131,6 +136,8 @@ pub(crate) struct Loader {
     graphs: Vec<Graph>,
     readings: Vec<Reading>,
     workers: u32,
+    /// How many files of its elements the `load` event of a document waits for.
+    holds: BTreeMap<Node, u32>,
     pub(crate) worker_globals: BTreeSet<u32>,
     /// The parser is filling a shadow root written in the page (`shadowrootmode`).
     declared: bool,
@@ -204,7 +211,13 @@ impl<P: Pagina + 'static> Page<P> {
         if self.loader.workers > 0 {
             self.loader.workers -= 1;
             if let V::String(url) = self.hook("nextWorker", &[]) {
-                self.run_worker(&url);
+                let mut part = |i: u8| self.hook("workerFile", &[V::Number(i as f64)]);
+                let file = match (part(0), part(1), part(2)) {
+                    (V::String(url), V::String(content_type), V::String(body)) => Some(Some(Resource { url, content_type, body })),
+                    (V::String(_), ..) => Some(None),
+                    _ => None,
+                };
+                self.run_worker(&url, file);
             }
             return true;
         }
@@ -256,6 +269,17 @@ impl<P: Pagina + 'static> Page<P> {
                     self.loader.readings.retain(|r| r.doc != doc);
                     self.loader.readings.push(Reading { doc, parent: None, stage: Stage::Defer, blocked: None, written: true });
                 }
+                News::Got { id, file } => {
+                    if let Some(what) = self.loader.asked.remove(&id) {
+                        self.loader.arrived.push_back((what, file));
+                    }
+                }
+                News::Hold(doc) => *self.loader.holds.entry(doc).or_default() += 1,
+                News::LetGo(doc) => {
+                    if let Some(n) = self.loader.holds.get_mut(&doc) {
+                        *n = n.saturating_sub(1);
+                    }
+                }
                 News::Import { id, url, kind } => {
                     if let Some(window) = self.engine().import_global(id) {
                         // Style sheets are only for windows.
@@ -273,6 +297,7 @@ impl<P: Pagina + 'static> Page<P> {
     fn stop(&mut self, doc: Node, window: Option<u32>) {
         let l = &mut self.loader;
         l.readings.retain(|r| r.doc != doc);
+        l.holds.remove(&doc);
         if let Some(w) = window {
             l.worker_globals.remove(&w);
             l.scripts.retain(|s| s.doc != doc && s.window != w);
@@ -297,6 +322,20 @@ impl<P: Pagina + 'static> Page<P> {
         }
         self.loader.count += 1;
         let id = self.loader.count;
+        if self.page().requests_all() {
+            // The rules of requests are the prelude's: it asks the page engine, follows redirects, and gives the file back.
+            let (kind, a, b, el) = match &what {
+                What::Script(s) => ("script", V::Null, V::Null, self.loader.scripts.iter().find(|x| x.id == *s).map(|x| x.el)),
+                What::Module(key) => {
+                    let el = self.loader.graphs.iter().filter(|g| g.seen.contains(key)).find_map(|g| if let Owner::Script(s) = g.owner { self.loader.scripts.iter().find(|x| x.id == s).map(|x| x.el) } else { None });
+                    ("module", V::JsObject(key.0), V::Number(key.2 as f64), el)
+                }
+                What::Frame(token, _) => ("frame", V::Number(*token as f64), V::Null, None),
+            };
+            self.loader.asked.insert(id, what);
+            self.hook("bring", &[V::Number(id as f64), V::String(kind.into()), V::String(url), a, b, el.map_or(V::Null, |n| V::Number(n as f64))]);
+            return;
+        }
         if self.page_mut().load_later(id, &url) {
             self.loader.asked.insert(id, what);
         } else {
@@ -615,10 +654,11 @@ impl<P: Pagina + 'static> Page<P> {
             Stage::Wait => {
                 let l = &self.loader;
                 let frame = |w: &What| matches!(w, What::Frame(_, p) if *p == doc);
-                if l.telling > 0 || l.scripts.iter().any(|s| s.doc == doc) || l.readings.iter().any(|r| r.parent == Some(doc)) || l.asked.values().any(frame) || l.arrived.iter().any(|a| frame(&a.0)) || l.workers > 0 {
+                if l.telling > 0 || l.scripts.iter().any(|s| s.doc == doc) || l.readings.iter().any(|r| r.parent == Some(doc)) || l.asked.values().any(frame) || l.arrived.iter().any(|a| frame(&a.0)) || l.workers > 0 || l.holds.get(&doc).is_some_and(|n| *n > 0) {
                     return false;
                 }
                 self.loader.readings.retain(|r| r.doc != doc);
+                self.loader.holds.remove(&doc);
                 self.engine().new_task();
                 self.hook("state", &[id.clone(), V::String("complete".into())]);
                 if parent.is_some() {

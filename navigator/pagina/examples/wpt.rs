@@ -16,9 +16,11 @@
 mod inflate;
 #[path = "comun/retea.rs"]
 mod retea;
+#[path = "comun/fire_ws.rs"]
+mod fire_ws;
 
-use cyber_pagina::arbore::Arbore;
-use cyber_pagina::cookies::{self, From as Source, Jar};
+use cyber_pagina::arbore::{Arbore, Wire};
+use cyber_pagina::cookies::{From as Source, Jar};
 use cyber_pagina::url::Url;
 use cyber_pagina::{Limits, Page, Request, Resource, Response};
 use retea::{Ask, Event};
@@ -48,6 +50,8 @@ const VENDOR: &str = r#"
   d.click = async (el) => { I.mouse('move', el, 1, 1, 0); I.mouse('down', el, 1, 1, 0); I.mouse('up', el, 1, 1, 0); await tick(); };
   d.send_keys = async (el, keys) => { el.focus(); for (const c of keys) { key('down', c); key('up', c); } await tick(); };
   d.delete_all_cookies = async () => { console.log('@!cookies'); await tick(); };
+  d.get_all_cookies = async () => { console.log('@!jar'); await tick(); return window.__jar; };
+  d.get_named_cookie = async (name) => (await d.get_all_cookies()).find((c) => c.name === name) ?? null;
   d.action_sequence = async (sources) => {
     const n = Math.max(0, ...sources.map((s) => s.actions.length)), state = new Map();
     for (let i = 0; i < n; i++) {
@@ -102,30 +106,32 @@ fn with_jar(f: &mut dyn FnMut(&mut Jar)) {
     f(JAR.lock().unwrap().get_or_insert_with(Jar::default));
 }
 
-/// Address of the page, to tell same-site requests from the others.
-static PAGE: Mutex<String> = Mutex::new(String::new());
-
-fn source(url: &Url) -> Source {
-    let page = Url::parse(&PAGE.lock().unwrap(), None);
-    let same = page.is_some_and(|p| p.scheme == url.scheme && cookies::site(p.host.as_deref().unwrap_or("")) == cookies::site(url.host.as_deref().unwrap_or("")));
-    if same { Source::SameSite } else { Source::OtherSite }
-}
-
-fn cookie_header(url: &str) -> Option<(String, String)> {
+fn cookie_header(url: &str, from: Source) -> Option<(String, String)> {
     let u = Url::parse(url, None)?;
-    let (from, mut c) = (source(&u), String::new());
+    let mut c = String::new();
     with_jar(&mut |jar| c = jar.get(&u, true, from, now()));
     // The jar keeps text; a header is made of bytes.
     (!c.is_empty()).then(|| ("Cookie".to_string(), c.bytes().map(|b| b as char).collect()))
 }
 
-fn keep_cookies(url: &str, headers: &[(String, String)]) {
+fn keep_cookies(url: &str, headers: &[(String, String)], from: Source) {
     let Some(u) = Url::parse(url, None) else { return };
-    let from = source(&u);
     for (_, v) in headers.iter().filter(|h| h.0.eq_ignore_ascii_case("set-cookie")) {
         let bytes: Vec<u8> = v.chars().map(|c| c as u32 as u8).collect();
         with_jar(&mut |jar| { jar.set(&u, &String::from_utf8_lossy(&bytes), true, from, now()); });
     }
+}
+
+/// A cookie as WebDriver shows it.
+fn jar_entry(c: &cyber_pagina::cookies::Cookie) -> String {
+    use cyber_pagina::cookies::SameSite;
+    let same = match c.same_site {
+        SameSite::Strict => "Strict",
+        SameSite::None => "None",
+        SameSite::Lax | SameSite::Default => "Lax",
+    };
+    let expiry = c.expires.map_or(String::new(), |e| format!(", expiry: {}", (e / 1000.0) as u64));
+    format!("{{ name: {:?}, value: {:?}, domain: {:?}, path: {:?}, secure: {}, httpOnly: {}, sameSite: {same:?}{expiry} }}", c.name, c.value, c.domain, c.path, c.secure, c.http_only)
 }
 
 const LANGUAGE: (&str, &str) = ("Accept-Language", "en-US,en;q=0.5");
@@ -135,9 +141,9 @@ fn fetch_file(url: &str) -> Option<(String, retea::Answer)> {
     let mut url = url.to_string();
     for _ in 0..20 {
         let mut headers = vec![("Accept".to_string(), "*/*".to_string()), (LANGUAGE.0.into(), LANGUAGE.1.into()), ("Accept-Encoding".into(), "gzip, deflate".into())];
-        headers.extend(cookie_header(&url));
+        headers.extend(cookie_header(&url, Source::SameSite));
         let a = retea::whole(&Ask { method: "GET".into(), url: url.clone(), headers, body: None }).ok()?;
-        keep_cookies(&url, &a.headers);
+        keep_cookies(&url, &a.headers, Source::SameSite);
         let next = a.headers.iter().find(|h| h.0.eq_ignore_ascii_case("location")).filter(|_| matches!(a.status, 301 | 302 | 303 | 307 | 308));
         match next {
             Some((_, l)) => {
@@ -188,7 +194,7 @@ fn exchange(r: &Request) -> Option<Response> {
     if server() {
         let a = retea::whole(&ask(r)).ok()?;
         if r.cookies {
-            keep_cookies(&r.url, &a.headers);
+            keep_cookies(&r.url, &a.headers, r.from);
         }
         return Some(Response { status: a.status, status_text: a.text, headers: a.headers, body: a.body });
     }
@@ -232,7 +238,7 @@ fn ask(r: &Request) -> Ask {
     // A part of a compressed file could not be read.
     add("Accept-Encoding", if r.headers.iter().any(|h| h.0.eq_ignore_ascii_case("range")) { "identity" } else { "gzip, deflate" });
     if r.cookies {
-        headers.extend(cookie_header(&r.url));
+        headers.extend(cookie_header(&r.url, r.from));
     }
     Ask { method: r.method.clone(), url: r.url.clone(), headers, body: r.body.clone() }
 }
@@ -439,7 +445,6 @@ fn one(t: &str) {
         text
     };
     let address = format!("{scheme}://{}/{}", if scheme == "https" && server() { "web-platform.test:8443" } else { HOST }, t.replace(".any.js", ".any.html").replace(".window.js", ".window.html"));
-    *PAGE.lock().unwrap() = address.clone();
     let page_text = if server() {
         match fetch_file(&address) {
             Some((_, a)) if a.status == 200 => String::from_utf8_lossy(&a.body).into_owned(),
@@ -453,6 +458,8 @@ fn one(t: &str) {
     tree.world.now_ms = Some(now);
     tree.world.jar = Some(with_jar);
     tree.world.tabs = Some(Vec::new());
+    tree.world.all = server();
+    tree.world.wires = server().then(Vec::new);
     tree.world.load = Some(load);
     // Like over a network: scripts and frames arrive one by one, while the page goes on.
     tree.world.loads = Some(Vec::new());
@@ -469,13 +476,20 @@ fn one(t: &str) {
     let start = Instant::now();
     let (tx, rx) = mpsc::channel::<Event>();
     // Exchanges under way: the connection, the address, with cookies or not.
-    let mut open: HashMap<u32, (Option<TcpStream>, String, bool)> = HashMap::new();
+    let mut open: HashMap<u32, (Option<TcpStream>, String, bool, Source)> = HashMap::new();
     let mut loads_open = 0;
+    let mut lines_open: HashMap<u32, (fire_ws::Line, Source)> = HashMap::new();
+    let mut froms: HashMap<String, Source> = HashMap::new();
     loop {
         let lines: Vec<String> = page.page_mut().world.lines.drain(..).collect();
         for l in lines {
             match l.strip_prefix("@@") {
                 Some(r) => return result(r, verbose),
+                None if l == "@!jar" => {
+                    let mut list = String::new();
+                    with_jar(&mut |j| list = j.all().iter().map(jar_entry).collect::<Vec<_>>().join(","));
+                    let _ = page.run_script(&format!("window.__jar = [{list}];"), "");
+                }
                 None if l == "@!cookies" => with_jar(&mut |j| j.clear()),
                 None => println!("{l}"),
             }
@@ -501,12 +515,38 @@ fn one(t: &str) {
                 let _ = s.shutdown(Shutdown::Both);
             }
         }
+        let wires: Vec<Wire> = page.page_mut().world.wires.as_mut().map(|w| w.drain(..).collect()).unwrap_or_default();
+        for w in wires {
+            match w {
+                Wire::Open { id, url, protocols, origin, from } => {
+                    let mut headers = vec![("Origin".to_string(), origin), ("User-Agent".into(), "Mozilla/5.0 CyberUniverse".into())];
+                    headers.extend(cookie_header(&url, from));
+                    froms.insert(url.clone(), from);
+                    if let Some(l) = fire_ws::open(id, url, protocols, headers, tx.clone()) {
+                        lines_open.insert(id, (l, from));
+                    }
+                }
+                Wire::Send { id, data, binary } => {
+                    if let Some(l) = lines_open.get_mut(&id) {
+                        l.0.send(&data, binary);
+                    }
+                }
+                Wire::Close { id, code, reason } => {
+                    if let Some(l) = lines_open.get_mut(&id) {
+                        l.0.close(code, &reason);
+                    }
+                }
+            }
+        }
         let waiting: Vec<Request> = page.page_mut().world.requests.drain(..).collect();
         if !waiting.is_empty() {
             for r in waiting {
-                if server() {
+                if let Some(f) = from_disk(&r.url).filter(|_| server()) {
+                    let headers = vec![("Content-Type".to_string(), f.content_type), ("Access-Control-Allow-Origin".to_string(), "*".to_string())];
+                    page.response(r.id, Ok(Response { status: 200, status_text: "OK".into(), headers, body: f.body.into_bytes() }));
+                } else if server() {
                     let a = ask(&r);
-                    open.insert(r.id, (None, r.url.clone(), r.cookies));
+                    open.insert(r.id, (None, r.url.clone(), r.cookies, r.from));
                     let s = retea::start(r.id, a, tx.clone());
                     if let Some(o) = open.get_mut(&r.id) {
                         o.0 = s;
@@ -520,12 +560,13 @@ fn one(t: &str) {
         let next = page.next_timer();
         // While something is on its way, time goes by as it does.
         let wait = if next.is_some_and(|ms| ms <= 0.0) { Duration::ZERO } else { Duration::from_secs_f64(next.unwrap_or(1000.0).clamp(0.0, 1000.0) / 1000.0) };
-        let event = if open.is_empty() && loads_open == 0 { rx.try_recv().ok() } else { rx.recv_timeout(wait).ok() };
+        let quiet = open.is_empty() && loads_open == 0 && lines_open.is_empty();
+        let event = if quiet { rx.try_recv().ok() } else { rx.recv_timeout(wait).ok() };
         match event {
             Some(Event::Start(id, status, text, headers)) => {
                 if let Some(o) = open.get(&id) {
                     if o.2 {
-                        keep_cookies(&o.1, &headers);
+                        keep_cookies(&o.1, &headers, o.3);
                     }
                     page.response_start(id, status, &text, &headers);
                 }
@@ -543,6 +584,19 @@ fn one(t: &str) {
                 }
                 continue;
             }
+            Some(Event::SocketHead(url, headers)) => {
+                keep_cookies(&url, &headers, froms.get(&url).copied().unwrap_or_default());
+                continue;
+            }
+            Some(Event::Socket(id, e)) => {
+                if matches!(e, cyber_pagina::SocketEvent::Close { .. }) {
+                    if let Some(l) = lines_open.remove(&id) {
+                        l.0.cut();
+                    }
+                }
+                page.socket(id, e);
+                continue;
+            }
             Some(Event::Loaded(id, r)) => {
                 loads_open -= 1;
                 page.loaded(id, r);
@@ -551,9 +605,9 @@ fn one(t: &str) {
             None => {}
         }
         match next {
-            None if open.is_empty() && loads_open == 0 => return println!("the page has nothing more to do"),
+            None if quiet => return println!("the page has nothing more to do"),
             None => {}
-            Some(ms) if open.is_empty() && loads_open == 0 => {
+            Some(ms) if quiet => {
                 AHEAD.fetch_add(ms.ceil() as u64, Ordering::Relaxed);
                 page.run_timer();
             }
