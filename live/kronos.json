@@ -2,13 +2,13 @@
  "sarcina": "S201",
  "rulare": "S201_R0_t608_s1164",
  "stare": "ANTRENARE",
- "minut": 25.0,
+ "minut": 26.0,
  "minute_total": 608.0,
- "pas": 4609,
- "pierdere": 2.7808,
+ "pas": 4793,
+ "pierdere": 2.7311,
  "ctx": null,
  "memorie_mb": 5988,
- "temperatura_c": 64,
+ "temperatura_c": 65,
  "sfarsit_estimat": "05:09",
- "actualizat": "2026-12-16 19:26:26"
+ "actualizat": "2026-12-16 19:27:28"
 }
