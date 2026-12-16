@@ -994,3 +994,15 @@ fn seen_text_and_reflected_attributes() {
         try { i.maxLength = -5 } catch (e) { console.log(e.name) } t.rows = 0; d.firstChild.outerText = 'u\\nv'; console.log(t.getAttribute('rows'), d.innerHTML, d.translate, d.dataset.toString, document.body.translate);</script>");
     assert_eq!(lines(&mut p), [r#""unu doi\ntrei\n\npatru\n\ncinci\na\tb\nc""#, "post application/x-www-form-urlencoded 12 20 2 20 auto true false", "IndexSizeError", "2 u<br>v false 5 true"]);
 }
+
+/// Workers of a page brought without https, where some things are missing, begin too.
+#[test]
+fn workers_of_plain_http() {
+    let mut tree = Arbore::new(true);
+    tree.world.url = "http://exemplu.ro/".into();
+    tree.world.now_ms = Some(now);
+    tree.open("<script>const w = new Worker(URL.createObjectURL(new Blob(['postMessage([isSecureContext, typeof navigator.locks])']))); w.onmessage = e => console.log(isSecureContext, typeof navigator.locks, e.data.join())</script>");
+    let mut p = Page::new(tree, Limits::default()).expect("the prelude runs");
+    p.load();
+    assert_eq!(lines(&mut p), ["false undefined false,undefined"]);
+}
