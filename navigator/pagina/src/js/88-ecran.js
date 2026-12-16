@@ -301,7 +301,7 @@ idl(PermissionStatus);
 class Permissions { constructor() { illegal(); } async query(d) { const name = str(dict(d).name); return brand(oCreate(PermissionStatus.prototype), { listeners: null, name, state: 'denied' }); } }
 idl(Permissions);
 const permissions = brand(oCreate(Permissions.prototype), {});
-class UserActivation { constructor() { illegal(); } get isActive() { return !!X.byUser; } get hasBeenActive() { return !!X.everByUser || !!X.byUser; } }
+class UserActivation { constructor() { illegal(); } get isActive() { return userActive(); } get hasBeenActive() { return !!X.everByUser || !!X.byUser; } }
 idl(UserActivation);
 const userActivation = brand(oCreate(UserActivation.prototype), {});
 

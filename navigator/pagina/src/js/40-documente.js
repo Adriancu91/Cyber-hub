@@ -139,8 +139,16 @@ class Document extends Node {
   // HTML's part
   get location() { const s = D(this); return s.view ? location : null; }
   set location(v) { const s = D(this); if (s.view) location.href = v; }
-  get domain() { const m = /^[a-z]+:\/\/([^/:?#]*)/i.exec(D(this).url); return m ? m[1] : ''; }
-  set domain(v) { D(this); str(v); fail('SecurityError', 'document.domain cannot be changed'); }
+  get domain() { const d = D(this); return domainHolder(d).domain ?? /^[a-z]+:\/\/(\[[^\]]*\]|[^/:?#]*)/i.exec(originOf(d.view || d.originOf ? d : S(document)))?.[1] ?? ''; }
+  set domain(v) {
+    const d = D(this), t = str(v), host = /^[a-z]+:\/\/(\[[^\]]*\]|[^/:?#]*)/i.exec(originOf(d))?.[1], name = hUrlParse(`http://${t}/`, null)?.[HOSTNAME];
+    if (!d.view || d.sandbox || host === undefined || name === undefined || t === '') fail('SecurityError', 'This document cannot change its domain');
+    // Only to its own name or to a longer part of it that one owner can have.
+    if (name !== host && (!host.endsWith(`.${name}`) || /^[\d.]+$/.test(host) || hSite(`x.${name}`) === `x.${name}`)) fail('SecurityError', `'${t}' is not a part of this site's name`);
+    if (d.keyed) return;
+    domainHolder(d).domain = name;
+    if (X.framed) for (const w of X.windows) if (!S(w).dead) markSite(w);
+  }
   get referrer() { const s = D(this); return s.referrer ?? (s.id === 0 ? hReferrer() : ''); }
   get cookie() { const s = cookieDocument(this); return s.view ? cookieText() : ''; }
   set cookie(v) { const s = cookieDocument(this); if (s.view) setCookie(str(v)); }

@@ -82,6 +82,7 @@ function inputMouse(type, node, x, y, button) {
   if (pointer.over !== target) mouseOver(target, x, y);
   const bit = [1, 4, 2, 8, 16][button] ?? 0;
   if (type === 'down') {
+    userPressed();
     pointer.buttons |= bit;
     const now = hNow();
     if (pointer.clickTarget === target && now - pointer.clickTime < 500) pointer.clicks++; else pointer.clicks = 1;
@@ -129,6 +130,7 @@ function stoppable(target, type) {
 }
 const touches = new Map();
 function inputTouch(type, node, x, y, id) {
+  if (type === 'end') userPressed();
   if (type === 'start') touches.set(id, { target: inputTarget(node), moved: false, stopped: false, x, y });
   const t = touches.get(id);
   if (!t) return false;
@@ -162,6 +164,7 @@ const KEY_CODES = { Backspace: 8, Tab: 9, Enter: 13, Shift: 16, Control: 17, Alt
 const keyCodeOf = (key) => KEY_CODES[key] ?? (key.length === 1 ? upper(key).charCodeAt(0) : 0);
 const MODIFIER_KEYS = { Shift: 'shiftKey', Control: 'ctrlKey', Alt: 'altKey', Meta: 'metaKey' };
 function inputKey(type, key, code) {
+  if (type === 'down' && key !== 'Escape') userPressed();
   if (MODIFIER_KEYS[key]) pointer.mods[MODIFIER_KEYS[key]] = type === 'down';
   const d = X.focused && X.focused.view ? X.focused : S(document), doc = d.self;
   const target = () => inputTarget(d.active?.self ?? doc.body ?? doc.documentElement ?? doc);
@@ -252,6 +255,7 @@ function moveFocus(step) {
   focusElement(list[i < 0 ? (step > 0 ? 0 : list.length - 1) : (i + step + list.length) % list.length]);
 }
 
+const userPressed = () => { X.pressedAt = hNow(); X.everByUser = true; };
 /** What the page does now comes from the user. */
 const byUser = (f) => (...a) => { X.byUser = X.everByUser = true; try { return f(...a); } finally { X.byUser = false; } };
 if (!frame) {

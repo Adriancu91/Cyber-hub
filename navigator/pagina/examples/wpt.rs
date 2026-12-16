@@ -474,9 +474,13 @@ fn one(t: &str) {
         text
     };
     let address = format!("{scheme}://{}/{}", if scheme == "https" && server() { "web-platform.test:8443" } else { HOST }, t.replace(".any.js", ".any.html").replace(".window.js", ".window.html"));
+    let mut headers = Vec::new();
     let page_text = if server() {
         match fetch_file(&address) {
-            Some((_, a)) if a.status == 200 => String::from_utf8_lossy(&a.body).into_owned(),
+            Some((_, a)) if a.status == 200 => {
+                headers = a.headers;
+                String::from_utf8_lossy(&a.body).into_owned()
+            }
             _ => return println!("the server does not give this page"),
         }
     } else {
@@ -488,6 +492,7 @@ fn one(t: &str) {
     tree.world.jar = Some(with_jar);
     tree.world.tabs = Some(Vec::new());
     tree.world.all = server();
+    tree.world.headers = headers;
     tree.world.wires = server().then(Vec::new);
     tree.world.load = Some(load);
     // Like over a network: scripts and frames arrive one by one, while the page goes on.

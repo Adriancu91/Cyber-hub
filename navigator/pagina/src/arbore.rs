@@ -77,6 +77,8 @@ pub struct World {
     pub databases: alloc::collections::BTreeMap<(String, String), Vec<u8>>,
     /// What the fields of the page were told to show.
     pub fields: Vec<(Node, Option<String>)>,
+    /// The headers with which the page came.
+    pub headers: Vec<(String, String)>,
     /// Everything comes through `requests` (`Pagina::requests_all`).
     pub all: bool,
     /// Answers a synchronous request.
@@ -604,6 +606,9 @@ impl Pagina for Arbore {
     }
     fn log(&mut self, text: &str) {
         self.world.lines.push(text.to_string());
+    }
+    fn page_headers(&self) -> Vec<(String, String)> {
+        self.world.headers.clone()
     }
     fn requests_all(&self) -> bool {
         self.world.all

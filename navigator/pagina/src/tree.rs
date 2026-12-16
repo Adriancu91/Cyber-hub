@@ -350,6 +350,10 @@ pub trait Pagina {
     fn referrer(&self) -> String {
         String::new()
     }
+    /// The headers with which the page came: its policies (`Referrer-Policy`, `sandbox` …) count from its first script.
+    fn page_headers(&self) -> Vec<(String, String)> {
+        Vec::new()
+    }
     /// `true` = scripts, modules, frames, workers, images and style sheets come through `request` too, with the bridge's
     /// rules for all of them (redirects, CORS, `SameSite` cookies, referrer, types); `load` and `load_later` are then not
     /// used for `http`, images are shown with `show_image` (not `load_image`) and sheets with `set_style_sheet`.

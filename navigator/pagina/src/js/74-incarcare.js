@@ -293,5 +293,16 @@ const sheetDecode = (b, label) => {
   const n = b[0] === 0xef && b[1] === 0xbb && b[2] === 0xbf ? 'UTF-8' : hEncoding(lower(label ?? m?.[1] ?? '')) ?? 'UTF-8';
   return new TextDecoder(n).decode(b);
 };
+/** The images of nodes just made from text or by copying: they are brought even if they are not in the page. */
+function filesIn(id) { for (const x of [...(hKind(id) === ELEMENT && hName(id)[2] === 'img' ? [id] : []), ...hByTags(id, 'img')]) fileArrived(S(wrap(x))); }
 /** The parser or a script has put an element with a file of its own into the page. */
 function fileArrived(s) { if (s.local === 'link') linkChanged(s); else if (s.local === 'img' && !s.image) imageChanged(s); }
+// The headers of the page itself.
+if (!frame) {
+  const s = S(document);
+  const headers = hHeaders() === '' ? [] : headerList(hHeaders());
+  s.policy = headerPolicy(headerOf(headers, 'referrer-policy')); s.modified = headerOf(headers, 'last-modified'); s.refresh = headerOf(headers, 'refresh');
+  s.keyed = /^\s*\?1\s*(?:;|$)/.test(headerOf(headers, 'origin-agent-cluster') ?? '') && /^https:/.test(s.url);
+  for (const p of policiesIn(headerOf(headers, 'content-security-policy'))) if (p.sandbox) s.cspBox = new Set(p.sandbox.filter((x) => s.cspBox === undefined || s.cspBox.has(x)));
+  if (s.cspBox) putSandbox(s, s.cspBox);
+}

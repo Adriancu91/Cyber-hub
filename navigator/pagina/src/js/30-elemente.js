@@ -407,6 +407,7 @@ function parseFragment(context, text, place = context) {
   const f = isHtmlDoc(context) ? hParseFragment(context.id, text) : parseXmlFragment(context, text);
   X.version++;
   markParsed(f, true);
+  if (ALL) filesIn(f);
   const marks = text.includes('customelementregistry');
   if (X.scopedUsed || marks) parsedRegistries(S(wrap(f)), place, marks);
   return S(wrap(f));
@@ -995,8 +996,8 @@ member(G.HTMLLinkElement, { get sizes() { return tokenList(E(this), 'sizes'); },
 member(G.HTMLIFrameElement, { get sandbox() { return tokenList(E(this), 'sandbox', ['allow-scripts', 'allow-same-origin', 'allow-forms', 'allow-popups', 'allow-modals', 'allow-downloads', 'allow-top-navigation', 'allow-top-navigation-by-user-activation']); }, set sandbox(v) { this.sandbox.value = v; }, get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); }, getSVGDocument() { return contentDocument(E(this)); } });
 member(G.HTMLFrameElement, { get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); } });
 member(G.HTMLImageElement, {
-  get width() { const s = E(this), r = hRects(s.id); return r.length ? Math.round(r[2]) : parseInt(hAttr(s.id, 'width'), 10) || 0; }, set width(v) { changeAttr(E(this), null, null, 'width', `${v >>> 0}`); },
-  get height() { const s = E(this), r = hRects(s.id); return r.length ? Math.round(r[3]) : parseInt(hAttr(s.id, 'height'), 10) || 0; }, set height(v) { changeAttr(E(this), null, null, 'height', `${v >>> 0}`); },
+  get width() { const s = E(this), r = hRects(s.id); return r.length ? Math.round(r[2]) : (parseInt(hAttr(s.id, 'width'), 10) || s.image?.w) ?? 0; }, set width(v) { changeAttr(E(this), null, null, 'width', `${v >>> 0}`); },
+  get height() { const s = E(this), r = hRects(s.id); return r.length ? Math.round(r[3]) : (parseInt(hAttr(s.id, 'height'), 10) || s.image?.h) ?? 0; }, set height(v) { changeAttr(E(this), null, null, 'height', `${v >>> 0}`); },
 });
 member(G.HTMLTableElement, {
   get rows() { const s = E(this); return cached(s, 'rows', () => collection(() => tableRows(s))); },
@@ -1281,7 +1282,7 @@ function submitForm(s, submitter, events) {
   if (u === null) return;
   let method = lower(own('method') ?? 'get');
   if (method === 'dialog') { const dialog = s.self.closest('dialog'); if (dialog) dialog.close(sub ? hAttr(sub.id, 'value') ?? undefined : undefined); return; }
-  const how = { by: d, policy: linkPolicy(s), user: X.byUser };
+  const how = { by: d, policy: linkPolicy(s), user: userActive(), replace: d.whole !== true && !userActive() && (own('target') ?? '') === '' };
   const target = own('target') ?? '', linked = linkedBy(s, target), text = list.map(([k, v]) => [k, typeof v === 'string' ? v : S(v).name]);
   if (method !== 'post') {
     const to = /^(https?|file|data):/.test(u) ? hUrlSet(u, SEARCH, `?${formText(text)}`)[HREF] : u;
@@ -1294,7 +1295,7 @@ function submitForm(s, submitter, events) {
   else if (type === 'text/plain') { mime = type; bytes = utf8(text.map(([k, v]) => `${k}=${v}\r\n`).join('')); } else { mime = 'application/x-www-form-urlencoded'; bytes = utf8(formText(text)); }
   goTo(d.view, target, u, (w) => {
     const f = tabHolder(w);
-    if (f === X.tab) hNavigate(u, 'POST', bytes.slice().buffer, mime, false, false, X.byUser, null, ...comesFrom(d, how.policy, u, 'POST'));
+    if (f === X.tab) hNavigate(u, 'POST', bytes.slice().buffer, mime, false, false, userActive(), null, ...comesFrom(d, how.policy, u, 'POST'));
     else if (ALL) goFrame(f, u, false, { ...how, method: 'POST', bytes, type: mime });
     else exchange({ method: 'POST', url: u, headers: [['Content-Type', mime], ['Accept', 'text/html,*/*']], bytes, cookies: true }, (a) => { if (a.error === undefined) queueFrame(f, u, utf8Text(a.bytes), (headerOf(a.headers, 'content-type') ?? 'text/html').split(';')[0].trim()); });
   }, { method: 'POST', body: bytes.slice().buffer, type: mime, linked, policy: how.policy });

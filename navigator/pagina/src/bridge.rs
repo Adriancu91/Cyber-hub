@@ -31,6 +31,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/45-xpath.js"),
     include_str!("js/50-intervale.js"),
     include_str!("js/60-cadre.js"),
+    include_str!("js/61-istoric.js"),
     include_str!("js/70-retea.js"),
     include_str!("js/71-fluxuri.js"),
     include_str!("js/88-ecran.js"),
@@ -61,7 +62,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, hold, letGo, showImage, referrer,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, hold, letGo, showImage, referrer, headers,
 );
 
 /// The parent of a document that is in a tab of its own.
@@ -297,7 +298,7 @@ impl<P: Pagina + 'static> Bridge<P> {
         let shadows = &self.shadows;
         let starts = |p: &P, x: Node| {
             let name = p.local_name(x);
-            matches!(name, "script" | "iframe" | "frame" | "details") || (custom && name.contains('-')) || shadows.contains_key(&x)
+            matches!(name, "script" | "iframe" | "frame" | "details" | "link") || (custom && name.contains('-')) || shadows.contains_key(&x)
         };
         let mut look = false;
         if kind == Some(NodeKind::Element) && (deep || starts(p, c)) {
@@ -932,6 +933,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::all => V::Bool(p.requests_all()),
             Op::referrer => V::String(p.referrer()),
+            Op::headers => V::String(header_text(&p.page_headers())),
             // (number, ok, final address, media type, charset, bytes)
             Op::got => {
                 let file = flag(a, 1).then(|| Resource { url: text(a, 2).into(), content_type: text(a, 3).into(), body: encoding::file_text(bytes(a, 5), text(a, 4), text(a, 3).ends_with("html")) });

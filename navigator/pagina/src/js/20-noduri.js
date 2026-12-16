@@ -358,7 +358,7 @@ function replaceChild(parent, node, child) {
 function replaceAll(node, parent) {
   if ((node === null || node.k === FRAGMENT) && parent.k !== DOCUMENT && quiet(parent, false) && (node === null || !X.customElementsUsed || customIn(node.id).length === 0)) {
     // (Nothing to run inside: the parser's scripts never do, and there are no frames.)
-    const odd = node !== null && hByTags(node.id, 'script iframe frame').length !== 0;
+    const odd = node !== null && hByTags(node.id, ALL ? 'script iframe frame link' : 'script iframe frame').length !== 0;
     if (!odd && hPour(node === null ? null : node.id, parent.id)) { X.version++; oddParent(parent); return; }
   }
   const removed = hChildren(parent.id);
@@ -783,6 +783,7 @@ function cloneNode(s, doc, deep, fallback = null) {
         if (from !== undefined) cloneFormState(S(from), c);
       }
       X.version++;
+      if (ALL) filesIn(l[0]);
       return S(wrap(l[0]));
     }
   }
@@ -796,7 +797,7 @@ function cloneNode(s, doc, deep, fallback = null) {
     adoptWrapper(id, oCreate(html ? Document.prototype : XMLDocument.prototype), copy);
     if (Object.getPrototypeOf(s.self) === Document.prototype) oSetProto(copy.self, Document.prototype);
     if (s.reg !== undefined) giveRegistry(copy, s.reg);
-  } else copy = cloneSingle(s, d, fallback);
+  } else { copy = cloneSingle(s, d, fallback); if (ALL && copy.local === 'img') fileArrived(copy); }
   // Below an element without a registry on purpose nothing gets one.
   if (s.regKept && s.reg === null) fallback = null;
   if (deep) {
