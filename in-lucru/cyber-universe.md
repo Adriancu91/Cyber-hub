@@ -1,1 +1,1 @@
-ocupat · început 2026-12-16 02:36 · sarcina: CI roșu (726 la publicarea Release-ului, 727 teste-15) · estimat gata: 04:30
+liber · terminat 2026-12-16 02:59 · următorul pas: CI 728 pe 575cf331, Release-ul de noapte → GATA DE TEST; 2.3 c după forma releului
