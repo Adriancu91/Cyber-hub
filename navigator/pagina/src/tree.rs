@@ -436,6 +436,23 @@ pub trait Pagina {
     fn loads_fonts(&self) -> bool {
         true
     }
+    /// Samples to be heard, made by a script (Web Audio): its context, how many a second, and for each channel (left, right)
+    /// numbers between -1 and 1. They come about 50 ms before they are to be heard, piece after piece.
+    fn play_sound(&mut self, _context: u32, _rate: f64, _channels: &[Vec<f32>]) {}
+    /// The context is gone: forget what it has not played yet.
+    fn stop_sound(&mut self, _context: u32) {}
+    /// How many samples a second the sound card takes.
+    fn sound_rate(&self) -> f64 {
+        48000.0
+    }
+    /// May pages be heard before the user has clicked or pressed a key?
+    fn may_sound(&self) -> bool {
+        true
+    }
+    /// The sound in a file (MP3, AAC, Ogg, Opus, FLAC …); WAV is read without asking. `None` = not known.
+    fn decode_sound(&mut self, _file: &[u8]) -> Option<crate::sunet::Sound> {
+        None
+    }
     /// A script has brought a font (`new FontFace(…)`, `document.fonts.load(…)`): its number, its family in small letters, its
     /// descriptors as in `@font-face` (`font-style: normal; font-weight: bold …`), its file (TTF, OTF, WOFF, WOFF2).
     /// `false` = the file is no font. It counts until `drop_font`.

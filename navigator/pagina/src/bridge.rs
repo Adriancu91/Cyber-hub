@@ -9,6 +9,7 @@ use crate::encoding;
 use crate::cache::CacheMode;
 use crate::cookies::From;
 use crate::desen::{self, Drawings, Edge, Paint, Picture};
+use crate::sunet::{self, Audio, Event, Sound, Stop, Wave};
 use crate::webgl;
 use crate::importmap::ImportMap;
 use crate::sha2;
@@ -56,10 +57,12 @@ const PRELUDE: &[&str] = &[
     include_str!("js/87-canvas.js"),
     include_str!("js/87-webgl-nume.js"),
     include_str!("js/87-webgl.js"),
+    include_str!("js/87-sunet.js"),
     include_str!("js/94-nefolosite.js"),
     include_str!("js/95-intrare.js"),
     include_str!("js/96-reactii.js"),
     include_str!("js/97-lucratori.js"),
+    include_str!("js/98-sunet-lucratori.js"),
 ];
 
 macro_rules! ops {
@@ -74,7 +77,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
     place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
 );
 
@@ -110,6 +113,7 @@ pub struct Bridge<P: Pagina> {
     /// What the scripts draw (`<canvas>`), and the canvases that are elements, by their node.
     drawings: Drawings,
     shown: BTreeMap<Node, u32>,
+    sounds: Sounds,
     /// The import maps, by the global object of their window.
     pub(crate) maps: BTreeMap<u32, ImportMap>,
     /// The window the engine asks for now.
@@ -868,6 +872,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::cNew | Op::cDrop | Op::cReset | Op::cEmpty | Op::cSave | Op::cRestore | Op::cMatrix | Op::cPaint | Op::cSet | Op::cDash | Op::cShadow | Op::cFilter | Op::cPath | Op::cFill | Op::cStroke | Op::cClip | Op::cRect | Op::cHit | Op::cDraw | Op::cRead
             | Op::cWrite | Op::cSnap | Op::cPicture | Op::cColor | Op::cPng => draw(&mut self.drawings, op, n, a),
+            Op::sound => self.sound(n, a),
             Op::gl | Op::glNames | Op::glNew | Op::glWork | Op::glExtensions | Op::glPicture => webgl(&mut self.drawings, op, n, a),
             Op::importRule => {
                 let Some(&V::JsObject(window)) = a.first() else { return Ok(V::Undefined) };
@@ -1345,6 +1350,194 @@ fn nums<const N: usize>(a: &[V], i: usize) -> [f64; N] {
     core::array::from_fn(|k| num(a, i + k))
 }
 
+/// The contexts that make sound, and the sounds and waves that scripts hold, by number.
+#[derive(Default)]
+struct Sounds {
+    last: u32,
+    contexts: BTreeMap<u32, Audio>,
+    kept: BTreeMap<u32, Rc<Sound>>,
+    waves: BTreeMap<u32, Rc<Wave>>,
+    /// The simple waves: square, sawtooth, triangle.
+    simple: [Option<Rc<Wave>>; 4],
+}
+
+fn floats(v: &V) -> Vec<f32> {
+    match v {
+        V::Bytes(b) => b.chunks_exact(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])).collect(),
+        _ => Vec::new(),
+    }
+}
+fn float_bytes(c: &[f32]) -> V {
+    V::Bytes(c.iter().flat_map(|x| x.to_le_bytes()).collect())
+}
+
+impl<P: Pagina + 'static> Bridge<P> {
+    /// Web Audio: `n` = the context (0 = none in particular), then what to do (87-sunet.js).
+    #[inline(never)]
+    fn sound(&mut self, n: u32, a: &[V]) -> V {
+        let what = text(a, 1);
+        let z = &mut self.sounds;
+        let u = |i: usize| num(a, i).clamp(0.0, u32::MAX as f64) as u32;
+        let rest = |i: usize| a.get(i..).unwrap_or(&[]);
+        let number = |z: &mut Sounds| {
+            z.last += 1;
+            z.last
+        };
+        match what {
+            "open" => {
+                let id = number(z);
+                z.contexts.insert(id, Audio::new(num(a, 2), u(3) as usize, u(4) as usize));
+                return V::Number(id as f64);
+            }
+            "close" => {
+                z.contexts.remove(&n);
+                self.page.stop_sound(n);
+                return V::Undefined;
+            }
+            "rate" => return V::Number(self.page.sound_rate()),
+            "allowed" => return V::Bool(self.page.may_sound()),
+            "keep" => {
+                let id = number(z);
+                z.kept.insert(id, Rc::new(Sound { rate: num(a, 2), ch: rest(3).iter().map(floats).collect() }));
+                return V::Number(id as f64);
+            }
+            "samples" => return z.kept.get(&u(2)).map_or(V::Null, |s| V::List(s.ch.iter().map(|c| float_bytes(c)).collect())),
+            "forget" => {
+                let _ = (z.kept.remove(&u(2)), z.waves.remove(&u(2)));
+                return V::Undefined;
+            }
+            "newWave" => {
+                let id = number(z);
+                let w = Wave::new(&floats(&a[2]), a.get(3).map(floats).unwrap_or_default().as_slice(), flag(a, 4), false);
+                z.waves.insert(id, Rc::new(w));
+                return V::Number(id as f64);
+            }
+            "decode" => {
+                let b = bytes(a, 2);
+                let s = sunet::wav(b).or_else(|| self.page.decode_sound(b));
+                let Some(s) = s.filter(|s| s.rate > 0.0 && s.ch.first().is_some_and(|c| !c.is_empty() && s.ch.iter().all(|d| d.len() == c.len()))) else { return V::Null };
+                let s = sunet::at_rate(&s, num(a, 3));
+                let z = &mut self.sounds;
+                let id = number(z);
+                let (c, l) = (s.ch.len(), s.ch[0].len());
+                z.kept.insert(id, Rc::new(s));
+                return V::List(alloc::vec![V::Number(id as f64), V::Number(c as f64), V::Number(l as f64)]);
+            }
+            _ => {}
+        }
+        let Sounds { contexts, kept, waves, simple, .. } = z;
+        let Some(c) = contexts.get_mut(&n) else { return V::Null };
+        let (rate, t) = (c.rate, c.time());
+        let pair = |(m, p): (Vec<f32>, Vec<f32>)| V::List(alloc::vec![float_bytes(&m), float_bytes(&p)]);
+        match what {
+            "frame" => return V::Number(c.frame as f64),
+            "node" => {
+                let l: Vec<f64> = (3..a.len()).map(|i| num(a, i)).collect();
+                return V::Number(c.node(text(a, 2), &l) as f64);
+            }
+            "drop" => c.drop(u(2)),
+            "set" => c.set(u(2), text(a, 3), num(a, 4)),
+            "connect" => c.connect(u(2), u(3), u(4), u(5) as usize, flag(a, 6), flag(a, 7)),
+            "param" => c.set_param(u(2), u(3) as usize, u(4) as u8, num(a, 5)),
+            "value" => return c.param_mut(u(2), u(3) as usize).map_or(V::Null, |p| V::Number(p.now)),
+            "clash" => {
+                let d = match a.get(5) {
+                    Some(V::Number(d)) => Some(*d),
+                    _ => None,
+                };
+                return V::Bool(c.param_mut(u(2), u(3) as usize).is_some_and(|p| p.clash(num(a, 4), d)));
+            }
+            "event" => {
+                let (at, v) = (num(a, 5), num(a, 6));
+                let e = match u(4) {
+                    0 => Event::Set(at, v),
+                    1 => Event::Linear(at, v),
+                    2 => Event::Exponential(at, v),
+                    _ => Event::Target(at, v, num(a, 7)),
+                };
+                if let Some(p) = c.param_mut(u(2), u(3) as usize) {
+                    p.add(e, t);
+                }
+            }
+            "curve" => {
+                let l = a.get(6).map(floats).unwrap_or_default();
+                if let Some(p) = c.param_mut(u(2), u(3) as usize) {
+                    p.add(Event::Curve(num(a, 4), num(a, 5), Rc::new(l)), t);
+                }
+            }
+            "cancel" => {
+                if let Some(p) = c.param_mut(u(2), u(3) as usize) {
+                    if flag(a, 5) { p.hold(num(a, 4)) } else { p.cancel(num(a, 4)) }
+                }
+            }
+            "sound" => {
+                let s = node(a, 3).and_then(|k| kept.get(&k)).cloned();
+                c.set_sound(u(2), s, flag(a, 4));
+            }
+            "shape" => c.set_curve(u(2), a.get(3).filter(|v| matches!(v, V::Bytes(_))).map(floats)),
+            "wave of" => {
+                let k = num(a, 3);
+                let w = if k < 0.0 {
+                    let i = ((-k) as usize - 1).min(3);
+                    Some(simple[i].get_or_insert_with(|| Rc::new(sunet::simple_wave(i as u8))).clone())
+                } else {
+                    waves.get(&(k as u32)).cloned()
+                };
+                if let Some(w) = w {
+                    c.set_wave(u(2), w);
+                }
+            }
+            "biquad" => return pair(sunet::biquad_response(u(2) as u8, nums(a, 3), rate, &a.get(7).map(floats).unwrap_or_default())),
+            "iir" => {
+                let l: Vec<f64> = (4..a.len()).map(|i| num(a, i)).collect();
+                let (b, d) = l.split_at((u(3) as usize).min(l.len()));
+                return pair(sunet::response(b, d, rate, &a.get(2).map(floats).unwrap_or_default()));
+            }
+            "reduction" => return V::Number(c.reduction(u(2))),
+            "wave" => return float_bytes(&c.wave_now(u(2))),
+            "spectrum" => return float_bytes(&c.spectrum(u(2))),
+            "render" => {
+                let (kind, id) = match c.render(num(a, 2) as u64) {
+                    Stop::Done => (0, 0),
+                    Stop::Script(id) => (1, id),
+                    Stop::Worklet(id) => (2, id),
+                };
+                let work = core::mem::take(&mut c.work);
+                return V::List([kind as f64, id as f64, work as f64].map(V::Number).into());
+            }
+            "ended" => return list(core::mem::take(&mut c.ended)),
+            "heard" => return V::List(c.heard(u(2)).iter().map(|c| float_bytes(c)).collect()),
+            "answered" => c.answered(u(2), rest(3).iter().map(floats).collect()),
+            "worklet param" => c.worklet_param(u(2), num(a, 3), num(a, 4), num(a, 5), flag(a, 6)),
+            "worklet in" => {
+                let (ins, params) = c.worklet_inputs(u(2));
+                let counts = c.worklet_outputs(u(2), &ins);
+                return V::List(alloc::vec![
+                    V::List(ins.iter().map(|i| V::List(i.iter().map(|c| float_bytes(c)).collect())).collect()),
+                    V::List(params.iter().map(|c| float_bytes(c)).collect()),
+                    V::List(counts.into_iter().map(|k| V::Number(k as f64)).collect()),
+                ]);
+            }
+            "worklet out" => {
+                // (node, how many channels each output has …, the channels …)
+                let counts: Vec<usize> = rest(3).iter().take_while(|v| matches!(v, V::Number(_))).map(|v| if let V::Number(n) = v { *n as usize } else { 0 }).collect();
+                let mut ch = rest(3 + counts.len()).iter().map(floats);
+                let outs = counts.iter().map(|k| ch.by_ref().take(*k).collect()).collect();
+                c.worklet_gives(u(2), outs);
+            }
+            "result" => return V::List(c.result.iter_mut().map(|c| float_bytes(&core::mem::take(c))).collect()),
+            "play" => {
+                let ch: Vec<Vec<f32>> = c.result.iter_mut().map(core::mem::take).collect();
+                if flag(a, 2) && ch.first().is_some_and(|c| !c.is_empty()) {
+                    self.page.play_sound(n, rate, &ch);
+                }
+            }
+            _ => {}
+        }
+        V::Undefined
+    }
+}
+
 /// WebGL: `n` = the canvas.
 #[inline(never)]
 fn webgl(d: &mut Drawings, op: Op, n: u32, a: &[V]) -> V {
@@ -1717,7 +1910,8 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), policed: false }, limits);
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(),
+            sounds: Sounds::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), policed: false }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
             None => cache.insert(engine.compile_prelude(&prelude())?).clone(),
