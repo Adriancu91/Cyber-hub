@@ -1,1 +1,1 @@
-ocupat · început 2026-12-16 20:36 · sarcina: C-201 nota 20:25 — blocajul la eliberarea memoriei după #513 (P6-506) + lista scurtă pentru nota română și K4 · estimat gata: 23:06
+liber · terminat 2026-12-16 22:20 · următorul pas: CI 746 (`cc38aab`), rezultatele E, F, 2.4 și D, jurnalul plăcii de la 1.6; o predare nouă; altfel nimic liber în Coadă
