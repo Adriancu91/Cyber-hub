@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Telecomanda Cyber Universe</title>
+<style>
+  :root { color-scheme: dark; --fond: #10141a; --panou: #1b222c; --text: #e6edf3; --slab: #8b97a5; --accent: #3d8bfd; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--fond); color: var(--text); font: 16px/1.4 system-ui, sans-serif; }
+  header { padding: 8px 12px; background: var(--panou); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  header b { flex: 1; }
+  #stare { font-size: 14px; color: var(--slab); }
+  #stare.bine { color: #4ec98a; } #stare.rau { color: #ff7b72; }
+  main { padding: 8px; }
+  #intrare { max-width: 420px; margin: 24px auto; display: grid; gap: 10px; }
+  input[type=password], input[type=text] { width: 100%; padding: 10px; font-size: 16px; border-radius: 8px;
+    border: 1px solid #39424e; background: #0b0f14; color: var(--text); }
+  button { padding: 10px 12px; font-size: 15px; border-radius: 8px; border: 1px solid #39424e; background: var(--panou);
+    color: var(--text); min-width: 44px; min-height: 44px; }
+  button.principal { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.pericol { border-color: #a5432f; }
+  #ecran { display: none; }
+  #panza { width: 100%; height: auto; display: block; background: #000; touch-action: manipulation;
+    image-rendering: pixelated; border-radius: 4px; }
+  .rand { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .rand input { flex: 1; min-width: 140px; }
+  #mesaje { margin-top: 8px; font-size: 13px; color: var(--slab); max-height: 7.5em; overflow-y: auto;
+    white-space: pre-wrap; }
+  label { font-size: 14px; color: var(--slab); }
+</style>
+</head>
+<body>
+<header>
+  <b>Telecomanda</b>
+  <span id="stare">neconectat</span>
+</header>
+<main>
+  <section id="intrare">
+    <p>Scrie cheia telecomenzii (aceeași ca în <code>telecomanda.cheie</code> de pe stick). Cheia rămâne doar în acest
+      telefon: releul de pe TUF nu o vede și nu o primește.</p>
+    <input id="cheie" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"
+      placeholder="cheia (16–256 caractere)">
+    <label><input id="tine" type="checkbox"> ține minte cheia pe acest telefon</label>
+    <button id="conecteaza" class="principal">Conectează</button>
+  </section>
+  <section id="ecran">
+    <canvas id="panza" width="640" height="400"></canvas>
+    <div class="rand">
+      <button id="b-control">Cere control</button>
+      <button id="b-vedere">Doar vedere</button>
+      <button id="b-verifica">Verifică</button>
+      <button id="b-gata" class="pericol">Închide</button>
+    </div>
+    <div class="rand" id="r-parola" hidden>
+      <input id="parola" type="text" inputmode="numeric" autocomplete="off" placeholder="parola de pe ecranul OS-ului">
+      <button id="b-parola" class="principal">Trimite parola</button>
+    </div>
+    <div class="rand">
+      <input id="text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="text de scris">
+      <button id="b-text">Scrie</button>
+    </div>
+    <div class="rand" id="taste"></div>
+    <div class="rand">
+      <button id="b-antrenare" class="pericol">Oprește antrenarea</button>
+    </div>
+    <div id="mesaje"></div>
+  </section>
+</main>
+<script src="cripto.js"></script>
+<script src="ecran.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

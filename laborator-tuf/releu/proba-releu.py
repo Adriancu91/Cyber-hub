@@ -16,6 +16,7 @@ Checks:
 """
 import asyncio
 import base64
+import hashlib
 import os
 import socket
 import struct
@@ -63,6 +64,10 @@ async def ws_phone(port):
              f"Sec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n").encode())
     await w.drain()
     head = await asyncio.wait_for(r.readuntil(b"\r\n\r\n"), 5)
+    if head.startswith(b"HTTP/1.1 101"):
+        # The accept a browser checks (RFC 6455 section 4.2.2), computed here from the RFC's own definition.
+        want = base64.b64encode(hashlib.sha1(key.encode() + b"258EAFA5-E914-47DA-95CA-C5AB0DC85B11").digest())
+        check("Sec-WebSocket-Accept corect", b"Sec-WebSocket-Accept: " + want + b"\r\n" in head)
     return r, w, head.split(b"\r\n")[0].decode()
 
 
@@ -91,6 +96,11 @@ async def ws_read(r, want):
 
 
 async def run(osp, telp, tcpp, log):
+    # The example of RFC 6455 section 1.3, so the GUID itself is checked.
+    ex = base64.b64encode(hashlib.sha1(b"dGhlIHNhbXBsZSBub25jZQ==258EAFA5-E914-47DA-95CA-C5AB0DC85B11").digest())
+    check("GUID-ul WebSocket (exemplul RFC 6455 1.3)", ex == b"s3pPLMBiTxaQ9kYGzzhZRbK+xOo=")
+    relay_src = open(os.path.join(HERE, "releu.py")).read()
+    check("releul foloseste acelasi GUID", "258EAFA5-E914-47DA-95CA-C5AB0DC85B11" in relay_src)
     # 8. wrong requests
     _, w, st = await os_dial(osp, path="/")
     check("GET / -> 404", st.startswith("HTTP/1.1 404"), st)

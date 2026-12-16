@@ -12,7 +12,8 @@ The OS side follows the OS session's form (hub `integrare/cyber-universe/C-198_2
   One OS place. A second GET /os: the relay pings the first one; it answers within 5 s -> the new one gets 409;
   it does not -> the first one is closed and the new one takes the place.
   No pong within 20 s of a ping -> the OS link is dead and is closed (the OS dials again).
-The phone side: a WebSocket at /telefon (binary frames = the bytes of the session), for the page of step 2.6; and, for
+The phone side: a WebSocket at /telefon (binary frames = the bytes of the session), for the page of step 2.6 (served
+on the same port: /, the scripts and /proba.html, from ./pagina); and, for
 tests and the lab's own client, plain TCP (`--telefon-tcp`). A phone with no OS waiting, or while a session runs, is
 refused.
 
@@ -33,7 +34,7 @@ import os
 import struct
 import time
 
-WS_GUID = b"258EAFA5-E914-47DA-95CA-C5AB0DC11B65"
+WS_GUID = b"258EAFA5-E914-47DA-95CA-C5AB0DC85B11"  # RFC 6455 section 1.3
 MAX_HEAD = 8192
 
 
@@ -78,6 +79,41 @@ def close(writer):
 async def answer(writer, status, text):
     body = (text + "\n").encode()
     writer.write(f"HTTP/1.1 {status}\r\nContent-Length: {len(body)}\r\nConnection: close\r\n\r\n".encode() + body)
+    try:
+        await writer.drain()
+    except ConnectionError:
+        pass
+    close(writer)
+
+
+# The phone page (step 2.6), served only on the phone port (reached in the tailnet, never through Funnel).
+# A fixed list of files: no path from the request ever reaches the file system.
+PAGE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pagina")
+PAGE_FILES = {
+    "/": ("index.html", "text/html; charset=utf-8"),
+    "/index.html": ("index.html", "text/html; charset=utf-8"),
+    "/cripto.js": ("cripto.js", "text/javascript; charset=utf-8"),
+    "/ecran.js": ("ecran.js", "text/javascript; charset=utf-8"),
+    "/pagina.js": ("pagina.js", "text/javascript; charset=utf-8"),
+    "/proba.js": ("proba.js", "text/javascript; charset=utf-8"),
+    "/proba.html": ("proba.html", "text/html; charset=utf-8"),
+}
+
+
+async def serve_page_file(writer, path):
+    name, kind = PAGE_FILES[path]
+    try:
+        with open(os.path.join(PAGE_DIR, name), "rb") as f:
+            body = f.read()
+    except OSError:
+        await answer(writer, "404 Not Found", "nu e aici")
+        return
+    # The key is typed into this page: no caching, no framing by other sites, no scripts from anywhere else.
+    writer.write((f"HTTP/1.1 200 OK\r\nContent-Type: {kind}\r\nContent-Length: {len(body)}\r\n"
+                  "Cache-Control: no-store\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\n"
+                  "Content-Security-Policy: default-src 'self'; connect-src 'self' ws: wss:; img-src 'self' data:; "
+                  "style-src 'self' 'unsafe-inline'; frame-ancestors 'none'\r\n"
+                  "Connection: close\r\n\r\n").encode() + body)
     try:
         await writer.drain()
     except ConnectionError:
@@ -257,6 +293,9 @@ class Relay:
             return
         first, head = got
         parts = first.split(" ")
+        if len(parts) == 3 and parts[0] == "GET" and parts[1].split("?")[0] in PAGE_FILES:
+            await serve_page_file(writer, parts[1].split("?")[0])
+            return
         if len(parts) != 3 or parts[0] != "GET" or parts[1] != "/telefon":
             await answer(writer, "404 Not Found", "nu e aici")
             return
@@ -330,7 +369,10 @@ class Relay:
             for t in pending:
                 t.cancel()
             for t in done:
-                t.exception()
+                if t.exception() is not None:
+                    # Only the kind of error, never data.
+                    self.log(f"sesiunea {n}: {'telefon -> OS' if t is tasks[1] else 'OS -> telefon'}: "
+                             f"{type(t.exception()).__name__}")
         finally:
             phone.finish()
             link.end(f"sesiunea {n} incheiata: {time.monotonic() - t0:.0f} s, "

@@ -41,13 +41,57 @@ Partea OS-ului e exact ca în §2.3 al notei OS.
 ## Proba locală (fără rețea)
 - Comanda: `python3 laborator-tuf/releu/proba-releu.py`.
   - Pornește releul pe 127.0.0.1 cu ceasuri scurte, plus un OS și telefoane simulate.
-- 23 de verificări:
+- 26 de verificări (din 16 dec și `Sec-WebSocket-Accept`, pe care un navigator îl verifică; GUID-ul greșit din prima
+  variantă a fost găsit de pagina reală și reparat):
   - 404 / 426 / 503, `101` + `ASTEPT`, ping / pong în ambele sensuri, 409;
   - octeți neschimbați OS ↔ telefon prin TCP (64 KiB + 200 KiB) și prin WebSocket (cadre mascate, 70 000 de octeți);
   - `pong`-ul de dinainte de `PERECHE` înghițit, al doilea telefon refuzat, locul liber după sesiune;
   - OS tăcut înlocuit, OS tăcut închis după timp;
   - jurnalul fără conținut.
-- **Rezultat 16 dec 2026, pe TUF: OK, de 3 ori la rând.**
+- **Rezultat 16 dec 2026, pe TUF: OK, de 3 ori la rând; după repararea GUID-ului, OK de încă 2 ori.**
+
+## Pagina de telefon (pasul 2.6, laboratorul, 16 dec 2026)
+**Cod scris de la zero.** Nu e copiată nicio bibliotecă JavaScript. Sursele de inspirație sunt doar standardele:
+- FIPS 180-4 (SHA-256);
+- RFC 2104 / RFC 5869 (HMAC, HKDF);
+- RFC 7748 (X25519);
+- RFC 8439 (ChaCha20-Poly1305);
+- RFC 6455 (WebSocket);
+- protocolul OS-ului din `kernel/src/net/telecomanda.rs` și `remote_crypto.rs`.
+
+Fișierele, în `pagina/`:
+- `cripto.js`:
+  - SHA-256, HMAC, HKDF, X25519, ChaCha20, Poly1305 și AEAD;
+  - fără WebCrypto, ca să meargă și pe o adresă `http://` din tailnet.
+- `ecran.js`: protocolul CYBER-ECRAN, adică salutul, cheile, recordurile, mesajele, cadrele CEC1 / CEC2 și hash-ul ecranului.
+- `index.html` + `pagina.js` (pagina pentru Adrian):
+  - **cheia** se scrie o dată. Rămâne doar în telefon; la cerere, „ține minte” o păstrează în telefon;
+  - **ecranul** OS-ului e pe toată lățimea; o **atingere** pe el trimite `atingere x y`;
+  - **tastatura**: un câmp de text, butoane pentru taste (Enter, ⌫, Tab, Esc, săgeți, Home / End, Del, F1) și tastele unei tastaturi fizice;
+  - **butoanele**: Cere control (apoi parola), Doar vedere, Verifică, Închide;
+  - **Oprește antrenarea** se trimite doar după un **cod de confirmare** de 4 cifre, scris de mână.
+- Releul servește pagina pe portul telefonului (doar în tailnet, niciodată prin Funnel):
+  - o listă fixă de fișiere; orice altceva → 404;
+  - fără cache, fără rame, cu CSP (scripturi doar de pe aceeași adresă).
+
+**Probele (16 dec 2026, pe TUF):**
+- `python3 proba-pagina.py`: Firefox headless și un OS de probă. **OK.**
+  - vectorii oficiali, plus cei comuni cu `tools/telecomanda-client.py`;
+  - o sesiune întreagă prin WebSocket-ul releului (cadru CEC2, `atingere`, `text` cu diacritice, `verifica` → copie identică);
+  - cheia greșită refuzată.
+- `./proba-pagina-os.sh`: **OS-ul real** în QEMU. **OK.**
+  - build-ul normal, cu telecomanda pornită de lista automată;
+  - pagina în Firefox se leagă prin releu, primește ecranul 1280×800 și îl verifică: copie identică cu ecranul OS-ului (de 2 ori).
+- Proba de mână în navigatorul aplicației, pe mărime de telefon (375×812), cu OS-ul real:
+  - ecranul se vede; „Verifică” → identic;
+  - „Cere control” → OS-ul cere parola de pe ecranul lui și ascunde ecranul cât parola e afișată;
+  - o atingere fără control → refuzată de OS.
+- Viteza: 256 KiB de recorduri se deschid în ~16 ms în Chromium (~40 ms în Firefox headless).
+  Asta e mult peste ce poate urca TUF (~320 KiB/s).
+
+**Ce nu face încă pagina:**
+- **fișierele** (`primeste` / `trimite`) merg doar cu `tools/telecomanda-client.py`;
+- **butoanele „stare” și „repornește”** din coadă: OS-ul nu are încă comenzi pentru ele în telecomandă (cerere către sesiunea OS).
 
 ## Pornirea pe TUF (următorii pași; nimic din ei nu e făcut încă)
 1. `python3 releu.py`. Implicit: OS pe 127.0.0.1:8470, telefon (WebSocket) pe 127.0.0.1:8471.
@@ -59,4 +103,6 @@ Partea OS-ului e exact ca în §2.3 al notei OS.
 
 ## Fișiere
 - `releu.py` — releul.
-- `proba-releu.py` — proba locală.
+- `proba-releu.py` — proba locală a releului.
+- `pagina/` — pagina de telefon (2.6).
+- `proba-pagina.py`, `proba-pagina-os.sh` — probele paginii (Firefox headless; a doua cu OS-ul real în QEMU).
