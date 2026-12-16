@@ -56,7 +56,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, closest, tokens,
+    place, pour, setText, putAttr, up, active, clone, size, custom, closest, tokens,
 );
 
 /// How many nodes may gather before we ask which of them nobody needs.
@@ -300,6 +300,62 @@ impl<P: Pagina + 'static> Bridge<P> {
         1 + look as u8
     }
 
+    /// See `Op::clone`. Without recursion: a page may be as deep as it likes.
+    fn copy(&mut self, from: Node, doc: Node, special: &mut Vec<Node>) -> Node {
+        let first = self.copy_one(from, doc, special);
+        // (a node whose children are to be copied, its copy, the document of the copies)
+        let mut todo = alloc::vec![(from, first, doc)];
+        while let Some((x, y, doc)) = todo.pop() {
+            let mut c = self.page.first_child(x);
+            while let Some(k) = c {
+                let made = self.copy_one(k, doc, special);
+                self.page.insert(y, made, None);
+                todo.push((k, made, doc));
+                c = self.page.next_sibling(k);
+            }
+            if self.page.local_name(x) == "template" && self.page.kind(x) == Some(NodeKind::Element) {
+                if let (Some(f), Some(t)) = (self.page.template_content(x), self.page.template_content(y)) {
+                    self.hosts.insert(t, y);
+                    let d = self.page.owner_document(t);
+                    todo.push((f, t, d));
+                }
+            }
+        }
+        first
+    }
+
+    fn copy_one(&mut self, x: Node, doc: Node, special: &mut Vec<Node>) -> Node {
+        let p = &mut self.page;
+        let (name, data) = (p.local_name(x).to_string(), p.data(x).to_string());
+        match p.kind(x) {
+            Some(NodeKind::Element) => {
+                let (ns, prefix) = (p.namespace(x).to_string(), p.prefix(x).to_string());
+                let made = p.new_node(doc, NewNode::Element { ns: &ns, prefix: &prefix, local: &name });
+                let mut more = matches!(name.as_str(), "input" | "textarea" | "script");
+                for i in 0..p.attr_count(x) {
+                    let Some(a) = p.attr_at(x, i) else { break };
+                    more |= a.local.starts_with("on");
+                    let (ns, prefix, local, value) = (a.ns.to_string(), a.prefix.to_string(), a.local.to_string(), a.value.to_string());
+                    p.set_attr(made, &ns, &prefix, &local, &value);
+                }
+                if more {
+                    special.extend([x, made]);
+                }
+                made
+            }
+            Some(NodeKind::Text) => p.new_node(doc, NewNode::Text(&data)),
+            Some(NodeKind::CData) => p.new_node(doc, NewNode::CData(&data)),
+            Some(NodeKind::Comment) => p.new_node(doc, NewNode::Comment(&data)),
+            Some(NodeKind::Pi) => p.new_node(doc, NewNode::Pi { target: &name, data: &data }),
+            Some(NodeKind::Doctype) => {
+                let (a, b) = p.doctype_ids(x);
+                let (a, b) = (a.to_string(), b.to_string());
+                p.new_node(doc, NewNode::Doctype { name: &name, public_id: &a, system_id: &b })
+            }
+            _ => p.new_node(doc, NewNode::Fragment),
+        }
+    }
+
     fn empty(&mut self, n: Node) {
         while let Some(c) = self.page.first_child(n) {
             self.page.remove(c);
@@ -416,6 +472,48 @@ impl<P: Pagina + 'static> Bridge<P> {
                 while let Some(y) = p.parent(x) {
                     out.push(y);
                     x = y;
+                }
+                list(out)
+            }
+            // A copy of the node `n` with all that is in it, for the document `a[1]`: its number, then pairs (old, new) of the
+            // elements that also have something outside the tree (fields, scripts, `on…` attributes).
+            Op::clone => {
+                let Some(doc) = node(a, 1) else { return Ok(V::List(Vec::new())) };
+                let mut out = Vec::new();
+                let made = self.copy(n, doc, &mut out);
+                self.loose.push(made);
+                out.insert(0, made);
+                list(out)
+            }
+            // How many nodes are below `n`.
+            Op::size => {
+                let (mut k, mut x) = (0u32, next_in_tree(p, n, n));
+                while let Some(y) = x {
+                    k += 1;
+                    x = next_in_tree(p, y, n);
+                }
+                V::Number(k as f64)
+            }
+            // The elements from `n` down, shadow trees too, that may be custom ones: a `-` in the name, or `is`.
+            Op::custom => {
+                let mut out = Vec::new();
+                let mut todo = alloc::vec![n];
+                while let Some(x) = todo.pop() {
+                    if p.kind(x) == Some(NodeKind::Element) && (p.local_name(x).contains('-') || attr(p, x, "is").is_some()) {
+                        out.push(x);
+                    }
+                    let mut c = p.last_child(x);
+                    while let Some(y) = c {
+                        todo.push(y);
+                        c = p.prev_sibling(y);
+                    }
+                    if let Some(r) = self.shadows.get(&x) {
+                        let mut c = p.last_child(*r);
+                        while let Some(y) = c {
+                            todo.push(y);
+                            c = p.prev_sibling(y);
+                        }
+                    }
                 }
                 list(out)
             }

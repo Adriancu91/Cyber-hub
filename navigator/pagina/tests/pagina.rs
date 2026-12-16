@@ -473,3 +473,35 @@ fn import_maps() {
     let l = lines(&mut p);
     assert_eq!(l[1..], ["vue https://exemplu.ro/l/x.js https://exemplu.ro/pagina.html", "TypeError", "TypeError"]);
 }
+
+/// The quick ways of the usual changes say the same as the long ones (which run when something watches the page).
+#[test]
+fn quick_ways_agree_with_the_long_ones() {
+    run(|| {
+        let script = "function play() { const out = [], d = document.createElement('div'), say = () => out.push(d.innerHTML);\
+            d.append('a', document.createElement('i'), 'b'); say(); d.insertBefore(d.lastChild, d.firstChild); say(); d.firstChild.remove(); say();\
+            d.innerHTML = '<p onclick=\"this.k = 1\">x<input value=v><template><u>t</u></template></p><s></s>'; const p = d.firstChild; p.querySelector('input').value = 'w'; p.className = 'c d'; p.classList.toggle('c'); p.classList.add('e'); p.dataset.oneTwo = 3; p.style.marginTop = '2px'; p.style.color = 'red'; say();\
+            const c = p.cloneNode(true); c.click(); out.push(c.k, c.querySelector('input').value, c.querySelector('template').content.firstChild.textContent, c.outerHTML === p.outerHTML);\
+            d.replaceChildren(c, 'z'); say(); c.textContent = 'q'; say(); d.textContent = ''; say();\
+            try { p.appendChild(p); } catch (e) { out.push(e.name); } try { p.insertBefore(d, c); } catch (e) { out.push(e.name); }\
+            const box = document.createElement('section'), b = box.appendChild(document.createElement('b')); document.body.append(box);\
+            for (const [x, f] of [[document, 0], [box, true], [box, false], [b, false]]) x.addEventListener('go', (e) => out.push([e.eventPhase, e.currentTarget.nodeName, e.target.nodeName, e.composedPath().length].join()), !!f);\
+            b.addEventListener('go', () => b.addEventListener('go', () => out.push('late')), true); b.dispatchEvent(new Event('go', { bubbles: true })); box.remove(); document.removeEventListener; return out.join('|'); }\
+            const one = play(); new MutationObserver(() => {}).observe(document, { childList: true, subtree: true, attributes: true }); document.createRange(); const two = play();\
+            customElements.define('x-y', class extends HTMLElement {}); const three = play(); document.body.attachShadow({ mode: 'open' }); const four = play();\
+            const cut = (t) => t.split('|').filter((x) => !x.startsWith('3,#document')).join('|'); console.log(cut(one) === cut(two), cut(two) === cut(three), cut(three) === cut(four)); console.log(one);";
+        let mut p = open(&format!("<body><script>{script}</script>"));
+        let l = lines(&mut p);
+        assert_eq!(l[0], "true true true", "{l:#?}");
+        assert!(l[1].contains("|1|w|t|true|") && l[1].ends_with("|1,SECTION,B,6|2,B,B,6|late|3,SECTION,B,6|3,#document,B,6") && l[1].contains("HierarchyRequestError"), "{}", l[1]);
+    });
+}
+
+/// A tree that a script doubles again and again meets the step budget, like any endless work.
+#[test]
+fn copies_have_a_price() {
+    run(|| {
+        let mut p = open("<body><script>const d = document.createElement('div'); d.append('x'); for (;;) d.append(d.cloneNode(true));</script><script>console.log('mai departe')</script>");
+        assert!(lines(&mut p).iter().any(|l| l == "mai departe"));
+    });
+}

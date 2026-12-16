@@ -7036,6 +7036,15 @@ pub fn branded(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res
     Ok(Value::Bool(matches!(args.first(), Some(Value::Obj(o)) if matches!(vm.obj(*o).private.first(), Some((BRAND, _))))))
 }
 
+/// `charge(n)`: work that the host did at once for a script counts as `n` steps of it.
+pub fn charge_many(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    if let Some(Value::Num(n)) = args.first() {
+        vm.steps = vm.steps.saturating_add(*n as u64);
+        vm.charge()?;
+    }
+    Ok(Value::Undefined)
+}
+
 /// `waiting(list, path, key)`: the places in `path` (an index of `list`, or an object) whose object has, in the property
 /// `key` of its hidden state, an array that is not empty.
 pub fn waiting(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {

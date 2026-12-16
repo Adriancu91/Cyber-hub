@@ -187,7 +187,7 @@ function adoptInto(node, doc) {
   if (hParent(node.id) !== null) removeNode(node);
   if (node.templateHost && node.keepHost) return;
   if (hOwner(node.id) !== doc) {
-    const list = X.customElementsUsed ? shadowInclusive(node.id) : null;
+    const list = X.customElementsUsed ? customIn(node.id) : null;
     const old = hOwner(node.id);
     // Nodes that no script has seen keep the realm of the document they were made in.
     if (X.framed && X.makers.get(old) !== X.makers.get(doc)) wrapAll(inclusiveDescendants(node.id).concat(textsIn(node.id)));
@@ -213,8 +213,9 @@ function textsIn(id) {
 const inclusiveDescendants = (id) => { const l = hElements(id); if (hKind(id) === ELEMENT) l.unshift(id); return l; };
 
 /** May nodes of `s` (itself too, with `self`) go away without telling anyone? Then the page does it in one step. */
-const quiet = (s, self) => X.observing === 0 && !X.customElementsUsed && !X.shadowsUsed && liveRanges.length === 0 && liveIterators.length === 0
+const quiet = (s, self) => X.observing === 0 && !X.shadowsUsed && liveRanges.length === 0 && liveIterators.length === 0 && (!X.customElementsUsed || noCustom(s))
   && (!X.framed || ((!self || (s.local !== 'iframe' && s.local !== 'frame')) && hByTags(s.id, 'iframe frame').length === 0));
+const noCustom = (s) => faces.size === 0 && customIn(s.id).length === 0;
 /** A style or a script got other children. */
 const oddParent = (s) => { if (s.local === 'style' || s.local === 'script') elementChildrenChanged(s); };
 
@@ -304,7 +305,7 @@ function removeNode(node, silent) {
   if (X.observing) {
     // Transient observers: what is removed is still watched until the next delivery.
     for (let p = S(wrap(parent)); p; p = hParent(p.id) === null ? null : S(wrap(hParent(p.id)))) {
-      if (p.observers) for (const r of p.observers) if (r.options.subtree) { addRegistered(node, { observer: r.observer, options: r.options, source: r }); pending.add(r.observer); queueNotify(); }
+      if (p.observers) for (const r of p.observers) if (r.options.subtree) { addRegistered(node, { observer: r.observer, options: r.options, source: r }); r.observer.following = true; pending.add(r.observer); queueNotify(); }
     }
     if (!silent) queueTree(S(wrap(parent)), [], [node.self], wrap(previous), wrap(next));
   }
@@ -315,8 +316,8 @@ function removeNode(node, silent) {
 
 function preInsert(node, parent, child) {
   if (!X.shadowsUsed && (child === null || liveRanges.length === 0)) {
-    const custom = X.customElementsUsed, free = !custom && !X.framed && X.observing === 0 && liveRanges.length === 0 && liveIterators.length === 0;
-    const done = hPlace(parent.id, node.id, child === null ? null : child.id, free, custom);
+    const custom = X.customElementsUsed, free = !X.framed && X.observing === 0 && liveRanges.length === 0 && liveIterators.length === 0;
+    const done = hPlace(parent.id, node.id, child === null ? null : child.id, free && (!custom || noCustom(node)), custom);
     if (done !== 0) {
       X.version++;
       if (X.observing) queueTree(parent, [node.self], [], wrap(hPrev(node.id)), child === null ? null : child.self);
@@ -348,7 +349,7 @@ function replaceChild(parent, node, child) {
 }
 
 function replaceAll(node, parent) {
-  if ((node === null || node.k === FRAGMENT) && parent.k !== DOCUMENT && quiet(parent, false)) {
+  if ((node === null || node.k === FRAGMENT) && parent.k !== DOCUMENT && quiet(parent, false) && (node === null || !X.customElementsUsed || customIn(node.id).length === 0)) {
     // (Nothing to run inside: the parser's scripts never do, and there are no frames.)
     const odd = node !== null && hByTags(node.id, 'script iframe frame').length !== 0;
     if (!odd && hPour(node === null ? null : node.id, parent.id)) { X.version++; oddParent(parent); return; }
@@ -392,8 +393,9 @@ class MutationRecord {
   constructor() { illegal(); }
   get type() { return S(this).type; }
   get target() { return S(this).target; }
-  get addedNodes() { return S(this).added; }
-  get removedNodes() { return S(this).removed; }
+  // (The lists are made when a script asks for them; the records of one change share them.)
+  get addedNodes() { const l = S(this).lists; return (l.addedList ??= staticList(l.added)); }
+  get removedNodes() { const l = S(this).lists; return (l.removedList ??= staticList(l.removed)); }
   get previousSibling() { return S(this).previous; }
   get nextSibling() { return S(this).next; }
   get attributeName() { return S(this).attribute; }
@@ -406,7 +408,7 @@ class MutationObserver {
   constructor(callback) {
     if (arguments.length < 1) few(1, arguments.length);
     if (typeof callback !== 'function') throw new TypeError('The callback is not a function');
-    brand(this, { callback, nodes: [], records: [], self: this, order: X.serial++ });
+    brand(this, { callback, nodes: new Set(), records: [], self: this, order: X.serial++ });
   }
   observe(target, options) {
     if (arguments.length < 1) few(1, arguments.length);
@@ -435,7 +437,7 @@ class MutationObserver {
     for (const n of m.nodes) {
       n.observers = n.observers.filter((r) => { if (r.observer === m && !r.source) X.observing--; return r.observer !== m; });
     }
-    m.nodes = [];
+    m.nodes = new Set();
     m.records = [];
   }
   takeRecords() { const m = S(this), r = m.records; m.records = []; return r; }
@@ -445,33 +447,36 @@ oDefine(win, 'WebKitMutationObserver', { value: MutationObserver, writable: true
 
 function addRegistered(node, r) {
   (node.observers ??= []).push(r);
-  if (!r.observer.nodes.includes(node)) r.observer.nodes.push(node);
+  r.observer.nodes.add(node);
 }
 function queueTree(target, added, removed, previous, next) {
   if (added.length === 0 && removed.length === 0) return;
   queueRecord('childList', target, { added, removed, previous, next });
 }
 function queueRecord(type, target, info) {
-  const interested = new Map();
-  for (let id = target.id; id !== null; id = hParent(id)) {
+  // Observers that want it, and for each one the old value or null.
+  let interested = null;
+  for (let { id } = target; id !== null; id = hParent(id)) {
     const w = wrappers[id];
-    const list = w && S(w).observers;
-    if (!list) continue;
-    for (const { observer, options: o } of list) {
+    if (w === undefined) continue;
+    const list = S(w).observers;
+    if (list === undefined || list.length === 0) continue;
+    for (let i = 0; i < list.length; i++) {
+      const { observer, options: o } = list[i];
       if (id !== target.id && !o.subtree) continue;
       if (type === 'attributes' && (!o.attributes || (o.attributeFilter && (info.attributeNs !== null || !o.attributeFilter.includes(info.attribute))))) continue;
       if (type === 'characterData' && !o.characterData) continue;
       if (type === 'childList' && !o.childList) continue;
       const wantsOld = (type === 'attributes' && o.attributeOldValue) || (type === 'characterData' && o.characterDataOldValue);
-      if (!interested.has(observer)) interested.set(observer, null);
-      if (wantsOld) interested.set(observer, info.old);
+      interested ??= new Map();
+      if (wantsOld) interested.set(observer, info.old); else if (!interested.has(observer)) interested.set(observer, null);
     }
   }
-  if (interested.size === 0) return;
-  const added = staticList(info.added ?? []), removed = staticList(info.removed ?? []);
+  if (interested === null) return;
+  const lists = { added: info.added ?? [], removed: info.removed ?? [], addedList: undefined, removedList: undefined };
   for (const [observer, old] of interested) {
     observer.records.push(brand(oCreate(MutationRecord.prototype), {
-      type, target: target.self, added, removed, previous: info.previous ?? null, next: info.next ?? null, attribute: info.attribute ?? null,
+      type, target: target.self, lists, previous: info.previous ?? null, next: info.next ?? null, attribute: info.attribute ?? null,
       attributeNs: info.attributeNs ?? null, old,
     }));
     pending.add(observer);
@@ -488,8 +493,14 @@ function notifyObservers() {
   for (const m of list.sort((a, b) => (a.order ?? 0) - (b.order ?? 0))) {
     const records = m.records;
     m.records = [];
-    for (const n of m.nodes) if (n.observers.some((r) => r.source && r.observer === m)) n.observers = n.observers.filter((r) => !(r.source && r.observer === m));
-    m.nodes = m.nodes.filter((n) => n.observers.some((r) => r.observer === m));
+    // What only followed removed nodes until now ends here.
+    if (m.following) {
+      m.following = false;
+      for (const n of m.nodes) {
+        if (n.observers.some((r) => r.source && r.observer === m)) n.observers = n.observers.filter((r) => !(r.source && r.observer === m));
+        if (!n.observers.some((r) => r.observer === m)) m.nodes.delete(n);
+      }
+    }
     if (records.length) try { rApply(m.callback, m.self, [records, m.self]); } catch (x) { reportException(x); }
   }
   for (const s of slots) dispatch(s, s.self, makeEvent(Event, 'slotchange', { bubbles: true }));
@@ -753,6 +764,21 @@ function locateNamespace(s, prefix) {
 /** "Clone a node" into the document `doc` (node number or null for its own). */
 function cloneNode(s, doc, deep) {
   const d = doc ?? (s.k === ATTRIBUTE ? null : hOwner(s.id));
+  if (deep && s.k !== ATTRIBUTE && s.k !== DOCUMENT && !X.shadowsUsed && !X.hiddenIs && (!X.customElementsUsed || customIn(s.id).length === 0)) {
+    // The page copies the whole tree; only a few kinds of elements need more than that.
+    const n = hSize(s.id);
+    charge(n * 20);
+    if (n < 100000) {
+      const l = hClone(s.id, d);
+      for (let i = 1; i < l.length; i += 2) {
+        const c = S(wrap(l[i + 1])), from = wrappers[l[i]];
+        parsedAttributes(c);
+        if (from !== undefined) cloneFormState(S(from), c);
+      }
+      X.version++;
+      return S(wrap(l[0]));
+    }
+  }
   if (s.k === ATTRIBUTE) return S(newAttr(doc === null ? attrDoc(s) : wrap(doc), s.ns, s.prefix, s.local, attrValue(s)));
   let copy;
   if (s.k === DOCUMENT) {
