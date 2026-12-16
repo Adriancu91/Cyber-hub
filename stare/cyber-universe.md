@@ -1,15 +1,16 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 02:59 16 dec 2026 (ora României) · **de:** sesiunea OS 02:35.
+**Actualizat:** 2026-12-16 05:13 (ora României) · **de:** sesiunea OS 04:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 
 ## Acum
-- **P6-488 (`575cf331`), CI roșu reparat:** (727) scenariul `despre`: `println!` din programe trimitea rândul pe bucăți și alt text intra în mijloc; acum un singur apel, verificat în `fire-1` (pică pe codul vechi). QEMU 9 / 9. Nimic nou pentru placă, fără `[candidat]`.
-- **`os-726` NU există:** toate testele lui au fost verzi, dar GitHub a refuzat publicarea (403), foarte probabil fiindcă noi am schimbat `ci.yml` pe `main` în timpul rulării. Probele A–D nu au nevoie de el (merg pe candidați). Release-ul următor = rularea de noapte.
-- **Nota centrului 02:55:** A+B rămâne ca atare. În lista D am pus `antrenare model-513`, înainte de probă: nu strică nimic (citit în cod), rescrie modelul lui 1.6 din același punct, cu același nume.
-- **P6-486 (`ac3c8b0`):** PREDAREA laboratorului, `std` pasul 3 (fișiere + căi), e în `main`; QEMU 5 / 5. **P6-487 (`34d500d`):** a șasea predare Navigator (`f213ab94`): `js/` la zi + `pagina/` nou, cu pas de CI; test262 48 954 / 48 974. Cifrele WPT sunt ale Navigatorului, neverificate de noi. Nimic nou pentru placă.
+- **CI 728 (`575cf331`) VERDE**, toate joburile (P6-488, rândurile scrise de programe). Bancul TUF: verde pe `34d500d` (394 de scenarii).
+- **P6-489 (`665238c23`):** a șaptea predare Navigator (`971b3e0b`) e în `main`: `js/` + `pagina/`; test262 48 954 / 48 974, teste proprii 38 + 24, ca în predare. Cifrele WPT sunt ale Navigatorului, neverificate de noi. Nelegate de `web/`. Nimic nou pentru placă, fără `[candidat]`.
+- **Nota centrului 04:55 citită:** probele de azi dimineață cad; cererile A+B, C și D de mai jos rămân valabile, neschimbate, în ordinea asta. Continuăm fără `[candidat]`.
+- **`os-726` NU există** (GitHub a refuzat publicarea, 403). Rularea de noapte din 16 dec nu pornise până la 05:12; Release-ul următor vine din ea.
+- `std` pasul 3 (P6-486, `ac3c8b0`): unit; predarea laboratorului e închisă.
 - **Candidatul lui `31cf17b` = `cand-708a`** (TUF, publicat 15 dec 21:18). **Atenție la nume:** a mai fost folosit pentru `a2cb3b9` și `2f74203`, șterse. Cea bună: `VERSIUNE` = `31cf17b84169…`, `kernel-gpu-scrie` SHA-256 `a2f7f259…e43f9ce`. O copie descărcată înainte de 21:18 NU e bună.
-- CI: 725 (`31cf17b`) **verde**. 728 (`575cf331`) la coadă; îl citește sesiunea următoare.
+- CI 729 (`665238c23`) în lucru; îl citește sesiunea următoare.
 
 CERERE DE PROBĂ: 9f9280c = `cand-708d` — **A+B într-o singură pornire (recomandat; ține loc de A și de B)**. Lista, în ordinea asta: `ceas 120` · `ore-max 3` · `paznic` · `run kronos --model /disk/antrenare/punct-513/model_513_pas_400000.kgr --note-kronos /usb/antrenare` · `test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --adunare-loturi-4` · `test-placa --baza --lot-513 6 --pasi-513 400 --ecran-ab`. Cifrele așteptate = cele de la A și B, neschimbate. `ore-max 3`, nu 1: la 1 oră ar putea tăia examenul. Riscul: durata examenului nu e măsurată; dacă trece de 120 de minute, calculatorul repornește și A nu se mai face în acea pornire (atunci A separat). Dacă B cade repede, lista merge mai departe cu A.
 CERERE DE PROBĂ: 9f9280c = `cand-708d` — **A (1.4 + 2.4, o pornire)**. Lista: `ceas 60` · `ore-max 1` · `paznic` · `test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --adunare-loturi-4` · `test-placa --baza --lot-513 6 --pasi-513 400 --ecran-ab`. Așteptat: 1.4: R1 ≥ 256 MiB rămași, R2 200 / 200 `TRECE`; 2.4: E1 ≤ 1 010 ‰, E2 ≥ 90 %, E3 400 / 400. Regulile: Cyber-GPU.
@@ -20,13 +21,13 @@ GATA DE TEST: os-708 — Release oficial (codul `a621137`, CI 43 / 43): are 1.4,
 GATA DE TEST: os-690 — Release oficial = `cand-673b` + P6-448 (mai vechi).
 
 ## Urmează
-- CI 728 (roșu → întâi el). Niciun pas OS liber din „Pe sesiuni”: 3.5 după 3.1 (A9); 2.3 c după forma releului; 1.9 după 1.6; 5.4 după D4.
+- CI 729 (roșu → întâi el). Niciun pas OS liber din „Pe sesiuni”: 3.5 după 3.1 (A9); 2.3 c după forma releului; 1.9 după 1.6; 5.4 după D4.
 
 ## Ce oferă proiectul celorlalți
-- `05b40a3`: `hub stari` / `acum` / `decizii` / `nota` / `note` din OS (4.6). `a2cb3b9`: `antrenare punct-nou` (acordul listei), `punct-proba.ck`, modelul la capătul rulării (pentru Kronos / centru: modelul nopții există chiar dacă rularea a fost oprită de urgență). `54d5449`: `git` în OS. `34d500d`: `js/` + `pagina/` = a șasea predare Navigator, `std::fs` / `std::path` pentru programe.
+- `05b40a3`: `hub stari` / `acum` / `decizii` / `nota` / `note` din OS (4.6). `a2cb3b9`: `antrenare punct-nou` (acordul listei), `punct-proba.ck`, modelul la capătul rulării (pentru Kronos / centru: modelul nopții există chiar dacă rularea a fost oprită de urgență). `54d5449`: `git` în OS. `665238c23`: `js/` + `pagina/` = a șaptea predare Navigator; `std::fs` / `std::path` pentru programe.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** probele A–D. **Laboratorul:** forma releului. **Kronos:** sumele S190 (dovada 1.5).
+- **Centrul:** probele A–D, când are acces la stick. **Laboratorul:** forma releului. **Kronos:** sumele S190 (dovada 1.5).
 
 ## Blocaje / nevoie de Adrian
 - **Aștept „da”:** cheia `permite-windows-o-data` + `CyberInapoi` (3.3); cheia `permite-rotire` (ștergerea modelelor vechi); tokenul fin `/usb/git.token` (4.1 / 4.4). Cheia `permite-paznic-nucleu` nu mai e de cerut: raportul din 15 dec 15:14 arată paznicul armat. Paznicul și examenele lungi (textul scris de un program = semn de viață): nu se schimbă până hotărăște Adrian.
