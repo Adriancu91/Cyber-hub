@@ -116,3 +116,32 @@
 
 **Abateri:** nicio eroare sau avertisment. Toate cele 7 citiri ale placii au reusit.
 
+2026-12-16 17:13 tura 36
+**Ce rulează:** lista automată e la testul 3 din 4 (test-placa, 36446 pași, lot 6). Calculatorul e pornit de circa 74 de minute.
+
+**Placa video:** lucrează la 100%, memoria ei la 76%. Temperatura e de circa 67°C. Consumă circa 281 W, aproape de limita de 290 W.
+
+**Abateri:** nu apar erori și nici încetinire din cauza căldurii. Placa raportează totuși un motiv de încetinire (cod 0x4), care nu e termic. În rândurile noi nu apar pasul curent, viteza sau pierderile, deci nu pot spune cât a progresat testul.
+
+**Memorie și rețea:** sunt libere circa 122 GiB, iar programele folosesc circa 5,2 GiB. Rețeaua e conectată la 100 Mb/s.
+
+2026-12-16 17:23 tura 41
+**Ce ruleaza:** lista automata e la testul 3 din 4, un test pe placa video care aduna numere in format q8. Sunt planificati 36.446 pasi, in loturi de 6. Raportul se scrie in /usb/auto/raport-20261216-1558.txt.
+
+**Cifre:** calculatorul e pornit de circa 84 de minute. Memoria folosita e de aproximativ 5,2 GB, iar libera de circa 122 GB (rezerva interna e ocupata doar ~7%). Reteaua merge la 100 Mb/s.
+
+**Lipsesc din jurnal:** pasul la care a ajuns testul, viteza, pierderile si temperatura. Randurile noi arata doar ca placa video primeste comenzi in mod repetat, cam la fiecare 40 ms.
+
+**Abateri:** nu sunt erori sau avertismente, toate randurile sunt informative. Apare des nota „fereastra cu Adrian (P6-42)”. Testul 3/4 nu s-a terminat inca.
+
+2026-12-16 17:34 tura 46
+**Acum ruleaza:** testul automat, pasul 3 din 4 („test-placa”, planificat pentru 36446 de pasi). Raportul se scrie in /usb/auto/raport-20261216-1558.txt. Calculatorul e pornit de aproximativ 1 ora si 35 de minute.
+
+**Cifre:** jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura. Memorie: aproximativ 5,2 GB folositi, aproximativ 122 GB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:**
+- Comanda care arata lucrarile nu a terminat in 10 secunde, deci starea lucrarilor nu se stie.
+- Placa video primeste aceleasi scrieri in bucla. Comenzile catre ea se trimit fara verificare; jurnalul le noteaza ca informatie, nu ca eroare.
+- Programul gh-ia a cerut fisierul cu cheia GitHub (/usb/github.token).
+- Un proces (firul 61) s-a incheiat normal, cu codul 0.
+
