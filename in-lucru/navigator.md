@@ -1,1 +1,1 @@
-ocupat · început 2026-12-16 06:21 · sarcina: N3b B6 partea 8 (scripturile `async`, registrele proprii de elemente, restul din html/webappapis) · estimat gata: 09:00
+liber · terminat 2026-12-16 09:03 · următorul pas: pornirea serverului WPT (doar local, în cloud; DECIZII 16 dec 07:44) și măsurarea cinstită a pragurilor B4 și B5, apoi `window.open` și restul din `html/browsers`
