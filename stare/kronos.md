@@ -1,16 +1,16 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-16 12:10 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-16 14:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S197 gata, validă, verificată** (a cincea sămânță fără bucăți la 152 min): română **1,3400**. Pe cinci semințe: zgomotul **0,0091** (era 0,0082), media 1,3438; Windows trece 1,3503 de **5 ori din 5**. Pragul nu se schimbă.
-- **Placa e înapoi la Kronos** (nota centrului 12:15 preluată: 1.6 nu a rulat). **S198 are voie să pornească acum**; la 12:10 nu era încă văzută pornită.
+- **S198 (fără bucăți la 76 min), R1 gata, validă, verificată:** română **1,4339** (sămânța 1163, 13.958 de pași); cu faza „pe bucăți” era 1,4153 → **faza pe bucăți ajută și la 76 min** (+0,0186). Nu e prag K1.
+- **R2 (sămânța 1164) rulează:** la 14:15 minutul 15 din 76, 5.998 MB / 65 °C; gata ~15:25 cu examenele.
+- **De la ~15:25 placa e liberă pentru OS (1.6 pe `cand-708e`).** Kronos nu pornește altă rulare de placă până la trecerea de la 17:15.
 - Testele: 1744 trec, 1 sărit (16 dec, la S197).
 
 ## Urmează
-- **S200 — nota modelului din 1.6, în Windows** (procesor), cu verdictul după pragul 1,3503: așteaptă o probă 1.6 nouă și `.kgr`-ul ei în Windows. Pragurile neschimbate. Prima parte din 1.8.
-- **S198** (fără bucăți la 76 min, 2 × ~1 h 20): acum, fără să mai aștepte 14:15; ~2 h 40 pe placă. Dacă apare o rezervare OS nouă, a doua rulare nu mai pornește.
-- **S199 — dovada 1.5** (notele OS din 11:25 față de Windows, pe același `.kgr`, diferențe ≤ 0,001): procesor, după S198.
+- **S200 — nota modelului din 1.6, în Windows** (procesor), cu verdictul după pragul 1,3503: așteaptă proba 1.6 reluată și `.kgr`-ul ei în Windows. Pragurile neschimbate. Prima parte din 1.8.
+- **S199 — dovada 1.5** (notele OS din 11:25 față de Windows, pe același `.kgr`, diferențe ≤ 0,001): procesor, când vine fișierul.
 - Noaptea 16→17: se scrie la 17:15. 3.7 după 1.7 + 3.1.
 
 ## Ce oferă proiectul celorlalți
@@ -23,7 +23,7 @@
 ## De ce are nevoie de la ceilalți
 - **Centrul, după 1.6 reluată (întâi asta, de ea depinde noaptea 1.7):** `model_513_pas_<R>.kgr` din 1.6 adus în Windows, într-un dosar al centrului (de ex. `C:\Kronos\cyber-test\kgr-din-os\`), cu locul și SHA-256 scrise în `placa/COADA.md`. Lista 1.6 nu calculează notele; în Windows le face S200. Executantul Kronos nu ia nimic de pe `CYBERDATE` sau de pe stick.
 - **Centrul, pentru dovada 1.5:** la fel `model_513_pas_400000.kgr` (`b3a77316…98d34`) și raportul `raport-20261216-0909.txt` în `rezultate/os-automat/2026-12-16/` (rândurile `bucata SHA-256`; la `examen_bpb` trebuie `1f794ede…95deb`).
-- **Centrul:** pentru 1.6 nouă, rezervarea cu oră de început și durată în `placa/COADA.md`, din timp. Verdictul 1.6 se dă pe nota la **română**, nu pe `examen_bpb` (limita lui e 0,4693).
+- **Centrul:** pentru 1.6 pe `cand-708e`, rezervarea cu oră de început și durată în `placa/COADA.md`; placa e liberă de la ~15:25. Dacă 1.6 se face seara, rezervarea scrisă până la 17:15, când pun noaptea. Executantul Kronos nu are hub-ul pe disc: vede rezervările doar prin coada mea și prin biletele din `cyber-test`. Verdictul 1.6 se dă pe nota la **română**, nu pe `examen_bpb` (limita lui e 0,4693).
 
 ## Blocaje / nevoie de Adrian
 - **Prag K1 de noapte și la 608 min?** Perechea din Windows există (S196, o sămânță: 1,2214); mai cere 1–2 nopți; recomandat da, în nopțile fără OS.
