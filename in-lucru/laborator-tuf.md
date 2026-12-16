@@ -1,1 +1,1 @@
-liber · ultima sarcină: rândul 7 (documentele suitei, 5.1–5.3) pe wip/tuf-office-std (2026-12-16 20:02)
+ocupat · rândul 7 rest: vederea .pptx (diapozitive) pe wip/tuf-diapozitive (2026-12-16 21:30)
