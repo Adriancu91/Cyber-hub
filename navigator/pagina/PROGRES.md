@@ -39,7 +39,7 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 | `encoding` | — | 16,3 % | 17,0 % | **25 / 153 = 16,3 %** | — |
 
 **Pierderi față de începutul sesiunii:** trei teste, găsite prin comparația fișier cu fișier.
-- `encoding/json-document-utf8.html`: defect al nostru (o pagină JSON se citește mereu ca UTF-8, orice ar scrie în antet). Reparat după măsurătoarea mare; rulat singur, trece acum (5 din 5).
+- `encoding/json-document-utf8.html`: defect al nostru (o pagină JSON se citește mereu ca UTF-8, orice ar scrie în antet). Reparat după măsurătoarea mare; dosarul rulat din nou cu reparația: 26 / 153 = 17,0 %, ca la început.
 - `dom/ranges/Range-mutations-replaceData.html` (timp depășit) și `the-script-element/moving-between-documents/after-prepare-createHTMLDocument-success-external-module.html` (un script a rulat prea devreme): rulate singure, de două ori fiecare, trec. Cauza probabilă e mașina încărcată: în timpul rulării mari s-a și construit cod. Cifrele din tabel au rămas cele din rularea mare.
 
 **`dom/ranges` și celelalte, 72,5 → 68,8 %:** nu s-a stricat funcția, ci timpul. `Range-insertNode`, `Range-mutations-dataChange` și `Range-surroundContents` durează 12–16 s și rulate singure, iar limita e 20 s; în rularea mare, cu multe teste deodată, o depășesc. Sunt totuși numărate ca picate. De făcut: mai repede aceste pagini.
@@ -84,6 +84,8 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 | 2026-12-16 | B6, partea 17 (istoricul comun) | Înapoi / Înainte între paginile cadrelor și ale ferestrelor deschise, `document.domain`. Cifra de pornire: `html/browsers` 25,8 % la începutul sesiunii (cu serverul), 40,4 % după părțile 14–15. Ținta, scrisă înainte de cod: cel puțin 50 % | gata: 25,8 → **64,2 %**; din ea, `history` + `origin/api` 54,8 → **80,9 %** |
 
 Lipsesc, știut: `canvas`, `WebAssembly`, `ServiceWorker`, animațiile, obiectele SVG (`SVGAElement.href` și restul), ecranul întreg (`requestFullscreen`), obiectul `navigation`, `<object>` și `<embed>` ca pagini, paginile ținute vii la Înapoi („bfcache”), politica de conținut (CSP) în afară de `sandbox` și `frame-ancestors`, codificările din Asia de Est, `byobRequest` la fluxurile de octeți. Un worker rulează pe rând cu pagina, nu în paralel cu ea.
+
+De curățat: `src/js/90-fereastra.js` are de două ori funcția pentru promisiunile respinse (`on('rejections')`); lucrează doar a doua. De ales forma din standard (anunțul pleacă la sfârșitul sarcinii) și de măsurat `html/webappapis` înainte și după.
 
 Pragul lotului B6 (site-urile din grupul 1) nu e măsurat: cere pagina adevărată, adică legarea de `web/`.
 

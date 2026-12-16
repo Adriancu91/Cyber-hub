@@ -1,1 +1,1 @@
-ocupat · început 2026-12-16 09:21 · sarcina: N3b — serverul WPT (local, în cloud) și măsurarea cinstită a pragurilor B4 și B5, apoi ce pică acolo · estimat gata: 12:10
+liber · terminat 2026-12-16 11:59 · următorul pas: politica de conținut a paginilor (CSP), cu prima cifră și ținta scrise înainte de cod; apoi `<object>` / `<embed>` ca pagini, paginile ținute vii la Înapoi și cele două funcții `rejections` din `90-fereastra.js` (serverul WPT: `navigator/pagina/tools/SERVER_WPT.md`)

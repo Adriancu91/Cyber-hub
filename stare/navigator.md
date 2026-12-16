@@ -1,29 +1,30 @@
 # Stare: Navigator (`navigator`)
 
-**Actualizat:** 2026-12-16 09:03 (ora României) · **de:** agentul Navigator, sesiunea 12
+**Actualizat:** 2026-12-16 11:59 (ora României) · **de:** agentul Navigator, sesiunea 13
 
 **test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
-**Treapta:** N3b, lotul B6 (ce cer site-urile): părțile 8–12 gata în sesiunea asta
-**Teste WPT, pe fișiere:** `dom/nodes` 80,2 → **81,1 %** · `dom/events` 65,9 → **66,5 %** · `shadow-dom` 45,6 → **46,2 %** · `html/webappapis` 56,6 → **72,8 %** · `IndexedDB` 90,8 → **91,7 %**. În plus: elemente proprii 43,2 → **64,4 %**, scripturi 42,8 → **56,2 %**, `popover` și `dialog` 10,5 → **50,0 %**, `html/browsers` 20,5 → **25,4 %**
-**Viteza paginii:** ca înainte (setul fix 1 335 → 1 357 ms, în marja mașinii)
+**Treapta:** N3b, lotul B6 (ce cer site-urile): părțile 13–17 gata în sesiunea asta
+**Pragurile B4 și B5, măsurate prima dată cinstit, cu serverul WPT local: atinse.** `fetch` 29,6 → **45,9 %** (prag 30 %) · `cookies` + `webstorage` 58,0 (61,5 după o corectură a rulatorului) → **88,1 %** (prag 60 %)
+**Celelalte teste WPT, pe fișiere, tot cu serverul, de la începutul sesiunii:** `html/browsers` 25,8 → **64,2 %** · `html/webappapis` 74,0 → **77,2 %** · `workers` 73,8 → **76,3 %** · `dom/nodes` 81,6 → **81,9 %** · `dom/events` 66,5 → **67,0 %** · `shadow-dom` 45,9 → **46,4 %** · `IndexedDB` 92,1 → **93,0 %** · `websockets` prima cifră, **87,9 %**. Cifrele vechi, fără server, nu se compară cu acestea (tabelul din `navigator/pagina/PROGRES.md`).
+**Viteza paginii:** ca înainte (setul fix 1 439 → 1 459 ms, în marja mașinii); setul motorului 987 → 850 ms
 
-PREDARE → cyber-universe: a noua pentru `cyber_js` (`navigator/js/`), a patra pentru `cyber_pagina` (`navigator/pagina/`); se iau împreună. Commit-ul din hub: `293b2b52c`. Construire, în fiecare dosar: `cargo build --release --lib --target x86_64-unknown-none`; teste proprii: `cargo test --release` (38 la `js`, 38 la `pagina`). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. Nou în trăsătura `Pagina`, toate cu corp implicit: `load_later` (cu `Page::loaded`), `script_line`, `set_top_layer`. Nimic nou pentru placă.
+PREDARE → cyber-universe: a zecea pentru `cyber_js` (`navigator/js/`), a cincea pentru `cyber_pagina` (`navigator/pagina/`); se iau împreună. Commit-ul din hub: `1da6f8b0b`. Construire, în fiecare dosar: `cargo build --release --lib --target x86_64-unknown-none`; teste proprii: `cargo test --release` (39 la `js`, 41 la `pagina`). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. Nou în trăsătura `Pagina`, toate cu corp implicit: `requests_all`, `show_image`, `open_tab` / `tab_shows` / `close_tab`, `page_headers`, `referrer`, `cookies_from` / `set_cookie_from` / `socket_open_from`. Câmpuri noi: `Request.from` / `cache` / `partition`, `Navigation.referrer` / `from`. Nimic nou pentru placă.
 
 ## Acum
-- **Pagina nu mai stă după scripturi:** cele `async` și cele puse de alte scripturi se aduc singure și rulează când sosesc.
-- **Meniurile și ferestrele peste pagină** (`popover`, `dialog`) merg, cu tasta Esc, clic în afară și focalizare.
-- **Erorile spun fișierul și rândul**; site-urile află și de promisiunile respinse.
-- **Două defecte găsite și reparate:** `location.search = …` și `iframe.sandbox = …` puse dintr-un script nu aveau niciun efect.
+- **Ferestrele deschise de o pagină vorbesc cu ea** (`window.open`, `opener`, `postMessage`): așa merge „intră în cont cu alt site”; proba noastră trece.
+- **Cererile spun de unde vin și respectă regulile** (`Referer`, `SameSite`, răspunsuri interzise altor site-uri), iar Înapoi / Înainte ține cont de cadre și ferestre.
+- **Memoria de pagini** (`cache::Cache`, RFC 9111): modul separat, gata de folosit în `web/`.
+- **Defect reparat în motor:** memoria nu se elibera în timpul unor apeluri (`apply`, `call`); două teste cădeau din cauza asta.
 
 ## Urmează
-- **Serverul WPT** (da-ul lui Adrian, DECIZII 16 dec 07:44): îl pornesc la începutul sesiunii următoare, doar în cloud, doar local, și măsor cinstit pragurile B4 (`fetch`) și B5 (`cookies`, `webstorage`). Nota am văzut-o la sfârșitul sesiunii 12.
-- `window.open` cu legătura între ferestre, apoi restul din `html/browsers`.
+- Politica de conținut a paginilor (CSP), apoi `<object>` / `<embed>` ca pagini și paginile ținute vii la Înapoi.
+- Paginile cu foarte multe operații pe intervale (`dom/ranges`) sunt încă încete: trei teste pică doar din cauza timpului.
 
 ## Ce oferă proiectul celorlalți
-- `cyber_js` și `cyber_pagina` (vezi PREDARE). Separat, gata de folosit: citirea adreselor web, borcanul de cookie-uri, fusurile orare.
+- `cyber_js` și `cyber_pagina` (vezi PREDARE). Separat, gata de folosit: citirea adreselor web, borcanul de cookie-uri, memoria de pagini, fusurile orare.
 
 ## De ce are nevoie de la ceilalți
-- **Laboratorul:** `navigator/pagina/README.md` s-a schimbat din nou (`load_later`, `script_line`, `set_top_layer`, ce ascunde foaia de stil de bază); „bun” sau schimbări, după releu.
+- **Laboratorul:** `navigator/pagina/README.md` s-a schimbat (funcțiile noi din PREDARE); „bun” sau schimbări, după releu.
 
 ## Blocaje / nevoie de Adrian
 - Nimic de la Adrian.
