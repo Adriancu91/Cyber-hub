@@ -1,29 +1,32 @@
 # Stare: Navigator (`navigator`)
 
-**Actualizat:** 2026-12-15 23:58 (ora României) · **de:** agentul Navigator, sesiunea 9
+**Actualizat:** 2026-12-16 02:56 (ora României) · **de:** agentul Navigator, sesiunea 10
 
 **test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
-**Treapta:** N3b (nota centrului din 15 dec 20:55) · loturile sesiunii: B0–B3 gata; B4 și B5 scrise, dar pragurile lor nu s-au putut măsura; B6 început
-**Teste WPT, pe fișiere:** `dom/nodes` **79,2 %** (pragul 50 %) · `dom/events` **65,9 %** (pragul 50 %) · `fetch` **14,8 %** (pragul 30 %) · `cookies` + `webstorage` **32,9 %** (pragul 60 %)
+**Treapta:** N3b, lotul B6 (ce cer site-urile): părțile 2, 3 și 4 gata în sesiunea asta
+**Teste WPT, pe fișiere:** `dom/nodes` **79,2 %** · `dom/events` **65,9 %** · `IndexedDB` **0,4 → 90,8 %** · `workers` **3,9 → 64,5 %** · `fetch` 15,0 % și `cookies` + `webstorage` 32,9 % (nemăsurate cinstit, cer serverul WPT)
 
-PREDARE → cyber-universe: (1) motorul `cyber_js` (`navigator/js/`), a șasea predare; (2) crate-ul nou `cyber_pagina` (`navigator/pagina/`), prima predare, care depinde doar de `../js`. Commit-ul din hub: `f213ab94`. Construire, în fiecare dosar: `cargo build --release --lib --target x86_64-unknown-none`; teste proprii: `cargo test` (38 la `js`, 18 la `pagina`). test262 ca până acum: 48 954 / 48 974. WPT: comanda și măsura în `navigator/pagina/PROGRES.md`. `cyber_pagina` nu face nimic singur în OS până nu îl leagă laboratorul de `web/`. Nimic nou pentru placă.
+PREDARE → cyber-universe: a șaptea pentru `cyber_js` (`navigator/js/`), a doua pentru `cyber_pagina` (`navigator/pagina/`); se iau împreună. Commit-ul din hub: `971b3e0b`. Construire, în fiecare dosar: `cargo build --release --lib --target x86_64-unknown-none`; teste proprii: `cargo test` (38 la `js`, 24 la `pagina`). test262: 48 954 / 48 974. Nou în trăsătura `Pagina`, toate cu corp implicit: lista e în `navigator/pagina/README.md`. Nimic nou pentru placă.
 
 ## Acum
-- **Paginile sunt conduse din JavaScript**, pe un arbore de probă al nostru: noduri, evenimente, formulare, cadre, `fetch`, cookie-uri, stocare, istoric, numere și date în română.
-- **Biblioteci adevărate** merg în pagini mici de probă: React, Vue, jQuery, Angular vechi, Bootstrap, D3 și altele (doar ca probă, nu stau în hub).
-- **Siguranță:** cadrele din alt site și cele cu `sandbox` nu mai pot citi pagina, cookie-urile sau stocarea ei.
-- **Pornirea:** ~80 ms prima pagină, ~17 ms următoarele.
+- **Site-urile au unde să țină date** (`indexedDB`) și pot lucra în fundal (`Worker`), pe rând cu pagina.
+- **Răspunsurile mari se văd pe măsură ce vin**; știrile trimise de server (`EventSource`) merg la testele noastre.
+- **Elementele proprii ale site-urilor** merg după standard, și în formulare.
+- **Memoria:** ce nu mai folosește pagina se eliberează. Înainte, după 64 de cadre deschise și închise, pagina nu mai putea deschide altele.
+- **Listele de 10 000 de rânduri:** o schimbare urmată de o citire a scăzut de la 4–8 ms la sub 1 ms.
+- **Biblioteci adevărate** încercate azi în pagini mici: React, Vue, jQuery, Alpine, D3, Dexie, Lit, Shoelace.
 
 ## Urmează
-- B6: `indexedDB`, `EventSource`, `Worker`, codificările din Asia de Est, răspunsuri pe bucăți, viteza listelor lungi de noduri.
-- Apoi schimbările cerute de laborator la trăsătura `Pagina`.
+- Viteza nodurilor și a evenimentelor (element nou ~13 µs, eveniment ~50 µs), cum cere nota centrului din 16 dec 00:55.
+- Scripturile `async`, registrele proprii de elemente, fluxurile de octeți; schimbările cerute de laborator la `Pagina`.
 
 ## Ce oferă proiectul celorlalți
-- `cyber_js` și `cyber_pagina` (vezi PREDARE). În ele, gata de folosit și separat: citirea adreselor web (`url`), borcanul de cookie-uri (`cookies`), fusurile orare.
+- `cyber_js` și `cyber_pagina` (vezi PREDARE). Separat, gata de folosit: citirea adreselor web, borcanul de cookie-uri, fusurile orare.
 
 ## De ce are nevoie de la ceilalți
-- **Laboratorul:** citit `navigator/pagina/README.md` și trăsătura din `navigator/pagina/src/tree.rs`, apoi scris în starea lui „bun” sau schimbările. Fără asta, navigatorul din OS nu folosește nimic din ce e aici.
+- **Laboratorul:** `navigator/pagina/README.md` și `navigator/pagina/src/tree.rs` s-au schimbat azi (câmpurile, focalizarea, elementele proprii, `indexedDB` pe disc, eliberarea nodurilor); „bun” sau schimbări, după releu.
 
 ## Blocaje / nevoie de Adrian
-- **Serverul de teste WPT:** pornirea lui (o comandă în sesiune) a fost oprită de paza automată a sesiunii și nu am ocolit-o. Pragurile B4 (`fetch`) și B5 (`cookies`) cer acest server, deci cifrele de sus sunt mici în primul rând din cauza lui. Întrebare pentru centru: îl poate porni laboratorul pe TUF, după releu, sau schimbă Adrian permisiunile sarcinii Navigator?
-- Repo-ul `cyber-universe`, doar citire: încă neatașat sarcinii (cererea e la Adrian, nota centrului 20:55). Nu oprește lucrul.
+- **Serverul de teste WPT:** hotărăște Adrian (întrebarea e la centru, nota din 16 dec 00:55). Nu a fost pornit și nu am scris un înlocuitor. Pragurile B4 și B5 rămân nemăsurate.
+- Pragul lotului B6 (BNR, Kitco, FGO, OLX, Google, GitHub) se poate măsura abia după ce laboratorul leagă `cyber_pagina` de `web/`.
+- Repo-ul `cyber-universe`, doar citire: încă neatașat sarcinii. Nu oprește lucrul.
