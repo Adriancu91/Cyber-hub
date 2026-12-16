@@ -1,6 +1,6 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 2026-12-15 18:14 (ora României) · **de:** sesiunea Cyber-GPU 463 (cloud, fără placă) — verdictul `cand-708c`
+**Actualizat:** 2026-12-16 03:07 (ora României) · **de:** sesiunea Cyber-GPU 464 (cloud, fără placă) — CI-ul pe `5cfb7fa`, cerut de centru
 
 ## Acum
 - **Lanțul implicit** (pe placă, MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Cifra martor** os-630 (lot 6, date
@@ -12,14 +12,15 @@
   s-ar lungi abia după ~2,3 milioane de pași. Centrul poate hotărî altfel, știind asta.
 - **Cauza (foarte probabilă, de confirmat pe placă) e la noi, nu în OS:** o socoteală AdamW refăcută de la capăt la fiecare pas (+~26 ns
   pe pas). **Reparată în `5cfb7fa`**, aceleași numere la bit (pe gazdă); pe placă NETESTAT.
-- **G1 se poate citi chiar pe 1.6**, dacă rulează cu rev-ul `5cfb7fa` (scris înaintea oricărei rulări 1.6). **D1–D3 pentru 1.7: neschimbate.**
+- **CI pe `5cfb7fa`: verde** (stable + nightly). Verificat în codul OS: lista C (1.6, `31cf17b` = `cand-708a`) are acest rev → **G1 se citește
+  pe 1.6**; listele A / B (`9f9280c` = `cand-708d`) au rev-ul vechi `0fc1265`, deci pe ele G1 nu se judecă. **D1–D3 pentru 1.7: neschimbate.**
 - **C-201 p.3 (`7b56d7e`):** regula K1 pentru 1.6 și 1.7, citită de `c201_k1::judge`. **1.7 cere pachetul de noapte** S195 (la Kronos).
 
 ## Predări deschise (copii la octet: `integrare/cyber-gpu/C-197/`, `C-198/`, `C-201/`)
 | Către | Ce | Nota | Commit | Nou pentru placă | Predicția și regula |
 |---|---|---|---|---|---|
 | PREDARE → cyber-universe: | **C-201 p.3** regula K1: liste 1.6 / 1.7 cu `--pasi-513` ≤ pachet, `ore-max` peste buget | `integration/cyber-universe/C-201_P3_K1_regula.md` (copie: `integrare/cyber-gpu/C-201/`) | `7b56d7e` | nimic | 1.6: N1 DA 90 %, N2 80 %, N3 75 %, R-S1 85 %, R-S2 80 %, R-S3 80 %, pași 31 000–34 500 (70 %); sfatul GATA 60 % |
-| PREDARE → cyber-universe: | **rev-ul nou `5cfb7fa`** în candidatul pentru 1.6 (doar `rev` în `kernel/Cargo.toml`) | `integrare/cyber-gpu/C-197/nota-OS_C-197_cand708c_pregatirea.md` | `5cfb7fa` | nimic | G1 ≤ 105 %: DA 82 % pe 1.6, DA 88 % pe 20 000 de pași; pasul întreg neschimbat ± 1 % (90 %) |
+| PREDARE → cyber-universe: | **rev-ul nou `5cfb7fa`** pentru 1.6: **preluat de OS** (P6-482, `31cf17b`); așteaptă proba | `integrare/cyber-gpu/C-197/nota-OS_C-197_cand708c_pregatirea.md` | `5cfb7fa` | nimic | G1 ≤ 105 %: DA 82 % pe 1.6, DA 88 % pe 20 000 de pași; pasul întreg neschimbat ± 1 % (90 %) |
 | PREDARE → cyber-universe: | 1.4: regula memoriei (`… --lot-513 6 --pasi-513 200 --adunare-loturi-4`) | `integration/cyber-universe/C-198_1.4_lot6_adunare4.md` | `d6902b1` | nimic | R1 ≥ 256 MiB rămași (DA 90 %); R2 200 / 200 (80 %); R3 263–279 ms (70 %) |
 | PREDARE → cyber-universe: | 2.4: proba A/B a ecranului (8 × 50 de pași, lot 6) | `integration/cyber-universe/C-198_2.4_ecran_in_antrenare.md` | `5f467b9` | nimic | E1 ≤ 1 010 ‰ (85 %); E2 ≥ 90 % (80 %); E3 400 / 400 (95 %) |
 
@@ -33,8 +34,6 @@
 Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`, Adam bf16, reglorul, GA106. P7: nefăcut.
 
 ## Ce aștept
-- **De la OS:** rev-ul `5cfb7fa` într-un candidat, înainte de 1.6.
-- **De la centru:** 1.6 pe acel candidat → `c201_k1::judge` + G1 = sfatul pentru 1.7 (plus prima citire a puterii la ≥ 2 h). Dacă 1.6
-  pornește pe candidatul vechi, regula ei nu cere G1; atunci pentru 1.7 mai trebuie o probă de 20 000 de pași cu rev-ul nou.
-  Probele 1.4 → `c198_lot::judge` și 2.4 → `c198_ecran::judge`; tag-ul pe `89632df`.
-- **De la Adrian / centru:** ce se face cu F7. **Blocaje:** niciuna. CI: `0fc1265` verde; `5cfb7fa` la coadă (de citit la sesiunea următoare).
+- **De la centru:** probele, apoi verdictele mele, cu regulile scrise: A sau A+B → `c198_lot::judge` (1.4) + `c198_ecran::judge` (2.4);
+  C → `c201_k1::judge` + G1 = sfatul pentru 1.7 (plus prima citire a puterii la ≥ 2 h). Tag-ul `stabil-2026-12-08` pe `89632df`.
+- **F7:** parcat până după mutare (nota centrului, 15 dec 18:55). **Blocaje:** niciuna.
