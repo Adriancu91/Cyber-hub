@@ -1,46 +1,43 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-15 15:15 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-16 10:47 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-15 15:15, acum)
-**Acum ruleaza** lista automata, pasul 2 din 2: test pe placa video cu 20000 de pasi (lot 6, punct de salvare la 5000). Calculatorul e pornit de aproximativ 30 de minute.
+## Rezumatul lui Claude (2026-12-16 10:47, acum)
+**Ce ruleaza:** lista automata e la pasul 3 din 4, testul pe placa (test-placa nr. 1). Cheile au fost puse si testul tocmai a pornit, deci nu e terminat. Nu exista lucrari in /usb/lucrari.
 
-**Testul 1 s-a terminat bine:** toti cei 17 pasi au trecut, cu 445576 scrieri. Cele 16 simboluri calculate pe placa au fost comparate cu procesorul, iar raportul s-a salvat pe stick.
+**Cifre:** calculatorul e pornit de circa 98 de minute. Memoria libera e de 130697 MiB, iar cea folosita de 52300 KiB. Pasii, viteza, pierderile si temperatura nu apar inca, fiindca testul abia a inceput.
 
-**Abateri:**
-- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”.
-- Trimiterea rapoartelor pe GitHub a esuat (cod 1).
-- Un proces (firul 8) a fost oprit fortat (cod -9).
+**Retea:** functioneaza la 100 Mb/s, cu 1520 de pachete trimise si 5556 primite. Adresa a fost reinnoita normal.
 
-**Cifre:** memoria are 122 GiB liberi si aproape 5 GiB folositi. Placa are 8 GiB de memorie video. Reteaua e conectata la 100 Mb/s. Pentru testul nou nu exista inca date despre viteza, pierderi sau temperatura.
+**Abateri:** nu sunt erori sau avertismente. Programul gh-ia a cerut cheia GitHub cam la fiecare 2 minute, iar procesele s-au incheiat toate cu codul 0 (fara probleme). Ultimul rand din jurnal, cel cu pornirea testului, este taiat la mijloc.
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 0 min, fara Claude)
+## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1800.34 s
+pornit de 5879.97 s
 $ mem
-memorie: libera 125904 MiB, folosita 4960552 KiB (heap 25988 / 4757180 KiB)
+memorie: libera 130697 MiB, folosita 52300 KiB (heap 25802 / 28736 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 3360, primite 3920
+  pachete trimise 1520, primite 5556
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1fad000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01fad000, RDBAH 00000000, RDH 00000010, RDT 0000000f, TDH 00000000, TDT 00000000 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01fad000, RDBAH 00000000, RDH 00000014, RDT 00000013, TDH 00000010, TDT 00000010 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261215-1443.txt); ultimul rand pornit: [2/2] test-placa --baza --lot-513 6 --pasi-513 20000 --punct-513 5000
+in lucru (/usb/auto/raport-20261216-0909.txt); ultimul rand pornit: [3/4] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --adunare-loturi-4
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1762.040] INFO  gpu: gpu0: i12-q8-matvec: TRECE
-[1762.050] INFO  gpu: gpu0: i13-strat: TRECE
-[1762.050] INFO  gpu: gpu0: i14-simbol: TRECE
-[1762.050] INFO  gpu: gpu0: bus-master-oprit: TRECE
-[1762.060] INFO  gpu: gpu0: tur-dupa: TRECE
+[5878.920] INFO  drepturi: agent a cerut /usb/github.token
+[5879.500] INFO  drepturi: agent a cerut /usb/claude.cheie
+[5879.510] INFO  drepturi: gh-ia a cerut /usb/github.token
+[5880.150] INFO  proces: firul 59 a iesit cu codul 0
+[5880.210] INFO  auto: test-placa nr. 1: cheile sunt puse; testul pe placa porneste (I9 c135 --tablou-viteza --antrenare-mini --vram --antrenare-513 --placi3 --mm-placi --colsum-impartit --mixt-513 --mixt-513-rapid --lot-prin-ram --doua-locuri --atentie-tc
 ```
