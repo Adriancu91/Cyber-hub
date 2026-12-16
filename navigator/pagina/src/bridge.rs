@@ -58,8 +58,11 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab,
 );
+
+/// The parent of a document that is in a tab of its own.
+pub(crate) const NO_PARENT: Node = Node::MAX;
 
 /// How many nodes may gather before we ask which of them nobody needs.
 const LOOSE: usize = 4000;
@@ -902,6 +905,17 @@ impl<P: Pagina + 'static> Bridge<P> {
                 }
                 url_parts(&u)
             }
+            Op::openTab => V::Bool(p.open_tab(num(a, 0) as u32, flag(a, 1))),
+            Op::tabShows => {
+                if let Some(doc) = node(a, 1) {
+                    p.tab_shows(num(a, 0) as u32, doc);
+                }
+                V::Undefined
+            }
+            Op::closeTab => {
+                p.close_tab(num(a, 0) as u32);
+                V::Undefined
+            }
             Op::site => s(crate::cookies::site(text(a, 0))),
             Op::utf8 => V::Bytes(text(a, 0).as_bytes().to_vec()),
             Op::decode => encoding::decode(text(a, 0), bytes(a, 1), flag(a, 2)).map_or(V::Null, V::String),
@@ -992,7 +1006,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             // (The first argument is not a node here.)
             Op::frame => {
                 let body = matches!(a.get(2), Some(V::String(_))).then(|| text(a, 2).to_string());
-                self.news.push_back(News::Frame { token: num(a, 0) as u32, url: text(a, 1).into(), text: body, parent: node(a, 3).unwrap_or(0) });
+                self.news.push_back(News::Frame { token: num(a, 0) as u32, url: text(a, 1).into(), text: body, parent: node(a, 3).unwrap_or(NO_PARENT) });
                 V::Undefined
             }
             Op::worker => {
@@ -1450,6 +1464,13 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn key(&mut self, down: bool, key: &str, code: &str) {
         self.engine.new_task();
         self.hook("key", &[s(if down { "down" } else { "up" }), s(key), s(code)]);
+        self.settle();
+    }
+
+    /// The user has closed a tab that a script had opened (`Pagina::open_tab`).
+    pub fn tab_closed(&mut self, tab: u32) {
+        self.engine.new_task();
+        self.hook("tabClosed", &[V::Number(tab as f64)]);
         self.settle();
     }
 

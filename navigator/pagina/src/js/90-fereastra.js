@@ -80,7 +80,7 @@ function runTimer() {
   try {
     if (typeof t.f === 'function') {
       // All the frames drawn together have the same time.
-      if (t.frame) { if (X.frameAt !== t.at) { X.frameAt = t.at; X.frameNow = hNow(); } rApply(t.f, t.win, [w.api.now(X.frameNow)]); } else rApply(t.f, t.win, t.args);
+      if (t.frame) { if (X.frameAt !== t.at) { X.frameAt = t.at; X.frameNow = hNow(); } rApply(t.f, outside(t.win), [w.api.now(X.frameNow)]); } else rApply(t.f, outside(t.win), t.args);
     }
     else w.api.run(t.f, t.from);
   } catch (x) { reportException(x, t.page ? homeOf(t.f, t.win) : t.win); } finally { if (t.page) X.depth--; X.nesting = 0; X.running = running; }
@@ -94,13 +94,14 @@ const QUOTA = 5 * 1024 * 1024;
 function area(kind) {
   const d = S(document), o = originOf(d);
   if (o.startsWith('null:')) fail('SecurityError', 'This document has no storage');
-  const key = `${kind} ${o}`;
+  // Each tab has a session of its own; the page engine keeps that of the page.
+  const tab = kind === 'local' ? null : tabOf(win), key = tab ? `session${tab.tab} ${o}` : `local ${o}`;
   let a = X.storage.get(key);
   if (!a) {
-    const map = new Map(), old = hStored(kind === 'local', o);
+    const map = new Map(), old = tab?.tab ? [...(tab.session.get(o) ?? [])].flat() : hStored(kind === 'local', o);
     let size = 0;
     for (let i = 0; i + 1 < old.length; i += 2) { map.set(old[i], old[i + 1]); size += old[i].length + old[i + 1].length; }
-    X.storage.set(key, (a = { map, size, kind, origin: o }));
+    X.storage.set(key, (a = { map, size, kind, origin: o, tab, kept: !tab?.tab }));
   }
   return a;
 }
@@ -113,14 +114,14 @@ function store(s, k, v) {
     if (size > QUOTA) throw new QuotaExceededError('The storage is full');
     a.size = size; a.map.set(k, v);
   } else { a.size -= k.length + old.length; a.map.delete(k); }
-  hStore(a.kind === 'local', a.origin, k, v);
+  if (a.kept) hStore(a.kind === 'local', a.origin, k, v);
   storageEvent(s, k, old, v);
 }
 function storageEvent(s, key, oldValue, newValue) {
   const url = S(document).url;
   X.windows = X.windows.filter((w) => !S(w).dead);
   for (const w of X.windows) {
-    if (w === win || originOf(S(S(w).api.document)) !== s.a.origin) continue;
+    if (w === win || originOf(S(S(w).api.document)) !== s.a.origin || (s.a.tab && tabOf(w) !== s.a.tab)) continue;
     addTimer(() => { if (!S(w).dead) dispatch(S(w), w, S(w).api.event('StorageEvent', 'storage', { key, oldValue, newValue, url, storageArea: S(w).api.storage(s.a.kind) })); }, 0, false, []);
   }
 }
@@ -141,7 +142,7 @@ class Storage {
     const s = S(this), { a } = s;
     if (a.map.size === 0) return;
     a.map.clear(); a.size = 0;
-    hStore(a.kind === 'local', a.origin, null, null);
+    if (a.kept) hStore(a.kind === 'local', a.origin, null, null);
     storageEvent(s, null, null, null);
   }
 }
@@ -211,7 +212,7 @@ class Location {
   }
   assign(u) { placeOf(this); if (arguments.length < 1) few(1, arguments.length); navigate(str(u)); }
   replace(u) { placeOf(this); if (arguments.length < 1) few(1, arguments.length); navigate(str(u), true); }
-  reload() { placeOf(this); if (S(win).dead) return; const f = S(win).frame; if (f) goFrame(f, S(document).url, false); else hNavigate(S(document).url.split('#')[0], 'GET', null, '', true, false, X.byUser, null); }
+  reload() { placeOf(this); if (S(win).dead) return; const f = tabHolder(win); if (f !== X.tab) goFrame(f, S(document).url, false); else hNavigate(S(document).url.split('#')[0], 'GET', null, '', true, false, X.byUser, null); }
   toString() { placeOf(this); return S(document).url; }
 }
 idl(Location);
@@ -274,11 +275,11 @@ idl(Origin);
 /** `location = …`: inside the document when only the fragment changes, else the frame or the page is left. */
 function navigate(v, replace = false) {
   if (S(win).dead) return;
-  const doc = S(document), old = doc.url, u = hResolve(usv(v), baseUrl(S(S(X.running).api.document)));
+  const doc = S(document), old = doc.url, u = hResolve(usv(v), baseUrl(S(S(caller()).api.document)));
   if (u === null) fail('SyntaxError', `'${v}' is not a valid address`);
   if (u.includes('#') && u.split('#')[0] === old.split('#')[0]) { toFragment(u, replace || u === old); return; }
   if (u.startsWith('javascript:')) { runScriptUrl(u); return; }
-  if (S(win).frame) { goFrame(S(win).frame, u, false); return; }
+  if (tabHolder(win) !== X.tab) { goFrame(tabHolder(win), u, false); return; }
   hNavigate(u, 'GET', null, '', replace || doc.readyState !== 'complete', false, X.byUser, null);
 }
 function runScriptUrl(u) {
@@ -302,20 +303,62 @@ function followLink(a) {
   const u = hResolve(url, baseUrl(d)), download = hAttr(s.id, 'download');
   if (u === null) return;
   if (download !== null) { hNavigate(u, 'GET', null, '', false, false, X.byUser, download); return; }
-  goTo(v, hAttr(s.id, 'target') ?? '', u, (w) => S(w).api.navigate(u));
+  goTo(v, hAttr(s.id, 'target') ?? '', u, (w) => S(w).api.navigate(u), { linked: linkedBy(s) });
 }
-/** Finds the window named by `target` and lets `go` work on it, or opens a tab. */
-function goTo(from, target, u, go, method = 'GET', body = null, type = '') {
-  const t = lower(target);
-  let w = from;
-  if (t === '_parent' || t === '_top') { do { const f = S(w).frame; if (!f) break; w = docState(f).view; } while (t === '_top'); } else if (t === '_blank') w = null;
-  else if (t !== '' && t !== '_self') w = X.windows.find((x) => !S(x).dead && S(x).frame && hAttr(S(x).frame.id, 'name') === target) ?? null;
-  // A sandboxed frame may not open windows or take the page around it somewhere else.
-  const d = S(S(from).api.document);
-  if (d.sandbox && w !== from) {
-    if (w === null) { if (!d.sandbox.has('allow-popups')) return; } else if (!S(w).frame && !d.sandbox.has('allow-top-navigation') && !(X.byUser && d.sandbox.has('allow-top-navigation-by-user-activation'))) return;
+/** Can the page opened by this link or form reach this one (`rel`, `target=_blank`)? */
+function linkedBy(s, target = hAttr(s.id, 'target') ?? '') {
+  const rel = hTokens(lower(hAttr(s.id, 'rel') ?? ''));
+  return !rel.includes('noopener') && !rel.includes('noreferrer') && (lower(target) !== '_blank' || rel.includes('opener'));
+}
+/** Finds the window named by `target`, or opens a tab, and lets `go(window, is it new)` work on it. Gives back the
+ *  window; null = there is none here (the page engine was asked to open a tab that this page cannot reach). */
+function goTo(from, target, u, go, { method = 'GET', body = null, type = '', linked = true } = {}) {
+  const t = lower(target), d = S(S(from).api.document);
+  let w = null;
+  if (t === '' || t === '_self') w = from;
+  else if (t === '_parent') w = S(from).frame ? docState(S(from).frame).view : from;
+  else if (t === '_top') w = topOf(from);
+  else if (t !== '_blank') {
+    // First below this window, then in its tab, then in the tabs that can reach it.
+    const { group } = tabOf(from), l = X.windows.filter((x) => !S(x).dead && holderName(tabHolder(x)) === target && tabOf(x).group === group);
+    const under = (x) => { for (let y = x; ; y = docState(S(y).frame).view) { if (y === from) return true; if (!S(y).frame) return false; } };
+    w = l.find(under) ?? l.find((x) => topOf(x) === topOf(from)) ?? l[0] ?? null;
   }
-  if (w === null) hNavigate(u, method, body, type, false, true, X.byUser, null); else go(w);
+  // A sandboxed frame may not open windows or take the page around it somewhere else.
+  if (w !== null) { if (!mayMove(from, w)) return null; go(w, false); return w; }
+  if (d.sandbox && !d.sandbox.has('allow-popups')) return null;
+  w = newTab(from, t === '_blank' ? '' : target, linked);
+  if (w === null) hNavigate(u, method, body, type, false, true, X.byUser, null); else go(w, true);
+  return w;
+}
+/** The third argument of `window.open`: { name: value } (HTML 7.2.2.1). */
+function windowFeatures(text) {
+  const out = {}, sep = /[\t\n\f\r =,]/;
+  for (let i = 0; i < text.length;) {
+    let name = '', value = '';
+    while (i < text.length && sep.test(text[i])) i++;
+    while (i < text.length && !sep.test(text[i])) name += lower(text[i++]);
+    while (i < text.length && text[i] !== '=' && text[i] !== ',' && sep.test(text[i])) i++;
+    if (text[i] === '=') {
+      while (i < text.length && text[i] !== ',' && sep.test(text[i])) i++;
+      while (i < text.length && !sep.test(text[i])) value += lower(text[i++]);
+    }
+    if (name !== '') out[{ screenx: 'left', screeny: 'top', innerwidth: 'width', innerheight: 'height' }[name] ?? name] = value;
+  }
+  return out;
+}
+const featureOn = (v) => v !== undefined && (v === '' || v === 'yes' || v === 'true' || (parseInt(v, 10) || 0) !== 0);
+function openWindow(url, target, features) {
+  if (S(win).dead) return null;
+  const from = S(caller()).dead ? win : caller(), u = url === '' ? null : hResolve(url, baseUrl(S(S(from).api.document)));
+  if (url !== '' && u === null) fail('SyntaxError', `'${url}' is not a valid address`);
+  const f = windowFeatures(features), referrer = !featureOn(f.noreferrer), linked = referrer && !featureOn(f.noopener);
+  const w = goTo(win, target, u ?? 'about:blank', (x, fresh) => {
+    if (fresh) { if (u !== null && u !== 'about:blank') goFrame(S(x).tab, u, true); return; }
+    if (u !== null) S(x).api.navigate(u);
+    if (linked && x !== win) tabHolder(x).opener = tabHolder(win);
+  }, { linked });
+  return w !== null && linked ? windowSeenBy(S(document), w) : null;
 }
 
 // The entries of this document in the tab's history (the others are the page engine's).
@@ -440,7 +483,7 @@ idl(Window);
 const NAMED_TAGS = new Set(['embed', 'form', 'frameset', 'img', 'object']);
 function namedOnWindow(k) {
   if (k === '') return undefined;
-  const named = childFrames(S(document)).find((f) => hAttr(f.id, 'name') === k);
+  const named = childFrames(S(document)).find((f) => holderName(f) === k);
   if (named) return contentWindow(named);
   const l = hNamed(S(document).id, k).filter((id) => hAttr(id, 'id') === k || NAMED_TAGS.has(hName(id)[2]));
   if (l.length === 0) return undefined;
@@ -448,7 +491,7 @@ function namedOnWindow(k) {
 }
 oSetProto(win, Window.prototype);
 brand(win, {
-  listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, worker: frame?.worker ?? null, ending: new Set(), registry: globalRegistry,
+  listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, tab: frame ? frame.tab ?? null : (X.tab = { tab: 0, frame: win, targetName: '', group: 0, opener: null }), worker: frame?.worker ?? null, ending: new Set(), registry: globalRegistry,
   api: {
     state: pageState, report: (e, at) => reportException(e, win, at), Function, now: performanceNow,
     /** A script of the page, as text: where it comes from (else this page), its line there. */
@@ -494,12 +537,11 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     matchMedia,
     alert(t) { hLog(`[alert] ${t === undefined ? '' : str(t)}`); }, confirm() { return false; }, prompt() { return null; },
     scroll(x, y) { scrollPage(x, y, false); }, scrollTo(x, y) { scrollPage(x, y, false); }, scrollBy(x, y) { scrollPage(x, y, true); },
-    focus() {}, blur() {}, close() {}, stop() {}, print() {},
-    open(url = '', target = '_blank') { const u = str(url) === '' ? 'about:blank' : hResolve(usv(url), baseUrl(S(document))); if (u === null) fail('SyntaxError', `'${str(url)}' is not a valid address`); let w = null; goTo(win, str(target), u, (x) => { w = x; if (u !== 'about:blank') S(x).api.navigate(u); }); return w; },
+    focus() {}, blur() {}, close() { const t = S(win).tab; if (t && t.tab) closeTab(t); }, stop() {}, print() {},
+    open(url = '', target = '_blank', features = '') { return openWindow(usv(url), str(target), strNullEmpty(features)); },
     postMessage(message, target, transfer) {
       if (arguments.length < 1) few(1, arguments.length);
-      if (S(win).dead && S(win).next) return S(win).next.postMessage(message, target, transfer);
-      const from = X.running, m = cloneMessage(message, typeof target === 'object' && target !== null ? target : transfer), origin = originText(S(S(from).api.document)), sender = originOf(S(S(from).api.document));
+      const from = caller(), m = cloneMessage(message, typeof target === 'object' && target !== null ? target : transfer), origin = originText(S(S(from).api.document)), sender = originOf(S(S(from).api.document));
       const to = typeof target === 'object' && target !== null ? target.targetOrigin ?? '/' : target === undefined ? '/' : str(target);
       if (to !== '*' && to !== '/' && hResolve('/', to) === null) fail('SyntaxError', `'${to}' is not an origin`);
       addTimer(() => {
@@ -531,10 +573,17 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     scrollBox(null, by ? a + l : l, by ? b + t : t);
   };
   for (const k in functions) oDefine(win, k, { value: functions[k], writable: true, enumerable: true, configurable: true });
-  const fixed = { window: () => win, document: () => document, location: () => location, top: () => { let w = win; while (S(w).frame) w = docState(S(w).frame).view ?? S(w).parent; return windowSeenBy(S(document), w); } };
+  // What this window is for scripts (`S(win).outer`).
+  let me = win;
+  Object.assign(S(win).api, {
+    standsFor: (w) => { me = w; }, post: functions.postMessage, close: functions.close, closed: () => S(win).dead || !!S(win).tab?.closing,
+    opener: () => { const o = tabHolder(win)?.opener ?? null; return o === null || o.gone || !o.frame || S(o.frame).dead ? null : o.frame; },
+    keepSession: () => { if (!originOf(S(document)).startsWith('null:')) area('session'); },
+  });
+  const fixed = { window: () => me, document: () => document, location: () => location, top: () => windowSeenBy(S(document), topOf(win)) };
   for (const k in fixed) oDefine(win, k, { get: fixed[k], set: k === 'location' ? (v) => { location.href = v; } : undefined, enumerable: true, configurable: !!frame?.worker });
   const replaceable = {
-    self: () => win, parent: () => (frame ? windowSeenBy(S(document), frame.parent) : win), frames: () => win, length: () => childFrames(S(document)).length, event: () => S(win).event, performance: () => performance, screen: () => screen, visualViewport: () => visualViewport, scheduler: () => scheduler,
+    self: () => me, parent: () => (frame?.parent ? windowSeenBy(S(document), frame.parent) : me), frames: () => me, length: () => childFrames(S(document)).length, event: () => S(win).event, performance: () => performance, screen: () => screen, visualViewport: () => visualViewport, scheduler: () => scheduler,
     innerWidth: () => hViewport()[0], innerHeight: () => hViewport()[1], outerWidth: () => hViewport()[0], outerHeight: () => hViewport()[1], devicePixelRatio: () => 1,
     scrollX: () => hScroll(null)[0], scrollY: () => hScroll(null)[1], pageXOffset: () => hScroll(null)[0], pageYOffset: () => hScroll(null)[1], screenX: () => 0, screenY: () => 0,
     screenLeft: () => 0, screenTop: () => 0, locationbar: () => bar, menubar: () => bar, personalbar: () => bar, scrollbars: () => bar, statusbar: () => bar, toolbar: () => bar, origin: () => location.origin, clientInformation: () => navigator,
@@ -542,10 +591,11 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   for (const k in replaceable) {
     oDefine(win, k, { get: replaceable[k], set(v) { oDefine(win, k, { value: v, writable: true, enumerable: true, configurable: true }); }, enumerable: true, configurable: true });
   }
-  let opener = null, windowName = '', status = '';
+  let status = '';
   const plain = {
     history: [() => history], navigator: [() => navigator], customElements: [() => registry], localStorage: [() => storageOf('local')], sessionStorage: [() => storageOf('session')],
-    frameElement: [() => (frame && sameOrigin(S(document), docState(frame.element)) && !S(win).dead ? frame.element.self : null)], closed: [() => false], isSecureContext: [() => /^(https|file):|^http:\/\/(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(S(document).url)], opener: [() => opener, (v) => { opener = v; }], name: [() => windowName, (v) => { windowName = str(v); }],
+    frameElement: [() => (frame?.element && sameOrigin(S(document), docState(frame.element)) && !S(win).dead ? frame.element.self : null)], closed: [() => S(win).api.closed()], isSecureContext: [() => /^(https|file):|^http:\/\/(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(S(document).url)], opener: [() => { const o = S(win).api.opener(); return o === null ? null : windowSeenBy(S(document), o); }, (v) => { if (v === null) { const h = tabHolder(win); if (h) h.opener = null; } else oDefine(win, 'opener', { value: v, writable: true, enumerable: true, configurable: true }); }],
+    name: [() => (S(win).dead ? '' : holderName(tabHolder(win))), (v) => { const t = str(v); if (!S(win).dead) tabHolder(win).targetName = t; }],
     status: [() => status, (v) => { status = str(v); }], crossOriginIsolated: [() => false],
   };
   for (const k in plain) oDefine(win, k, { get: plain[k][0], set: plain[k][1], enumerable: true, configurable: true });
@@ -721,6 +771,7 @@ if (!frame) {
   on('scrolled', (id) => scrolled(id));
   on('frameOpen', openFrame);
   on('frameLoaded', frameLoaded);
+  on('tabClosed', (id) => { const t = X.tabs.find((x) => x.tab === id); if (t) closeTab(t, true); });
   on('network', networkAnswer);
   on('unused', dropUnused);
   on('networkStart', networkStart);

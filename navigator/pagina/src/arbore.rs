@@ -60,6 +60,8 @@ pub struct World {
     /// Where the page wanted to go, and the changes of its history.
     pub navigations: Vec<Navigation>,
     pub history: Vec<HistoryChange>,
+    /// `Some` = scripts may open tabs: (number, the document shown).
+    pub tabs: Option<Vec<(u32, Node)>>,
     /// What was asked of the sockets: (id, "open …" / "text …" / "close …").
     pub sockets: Vec<(u32, String)>,
     /// What sites keep with `indexedDB`: (origin, name) → bytes.
@@ -574,6 +576,25 @@ impl Pagina for Arbore {
     }
     fn navigate(&mut self, n: Navigation) {
         self.world.navigations.push(n);
+    }
+    fn open_tab(&mut self, tab: u32, _by_user: bool) -> bool {
+        match &mut self.world.tabs {
+            Some(l) => {
+                l.push((tab, 0));
+                true
+            }
+            None => false,
+        }
+    }
+    fn tab_shows(&mut self, tab: u32, doc: Node) {
+        for t in self.world.tabs.iter_mut().flatten().filter(|t| t.0 == tab) {
+            t.1 = doc;
+        }
+    }
+    fn close_tab(&mut self, tab: u32) {
+        if let Some(l) = &mut self.world.tabs {
+            l.retain(|t| t.0 != tab);
+        }
     }
     fn history_changed(&mut self, c: HistoryChange) {
         self.world.history.push(c);

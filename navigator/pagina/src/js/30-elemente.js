@@ -754,7 +754,16 @@ class HTMLElement extends Element {
   set contentEditable(v) { const s = E(this), t = lower(str(v)); if (t === 'inherit') dropAttr(s, null, 'contenteditable'); else if (t === 'true' || t === 'false' || t === 'plaintext-only') changeAttr(s, null, null, 'contenteditable', t); else fail('SyntaxError', 'Bad value'); }
   get isContentEditable() { for (let x = this; x instanceof Element; x = x.parentElement) { const v = hAttr(S(x).id, 'contenteditable'); if (v !== null) return lower(v) !== 'false'; } return false; }
   click() { clickElement(E(this)); }
-  get offsetParent() { return E(this) && this.parentElement ? wrap(hOwner(S(this).id)).body : null; }
+  get offsetParent() {
+    const s = E(this), doc = docState(s), { body } = doc.self;
+    if (!connected(s) || this === body || this === doc.self.documentElement || hStyle(s.id, "position") === "fixed") return null;
+    for (let x = this.parentElement; x !== null; x = x.parentElement) {
+      if (x === body) return x;
+      const p = hStyle(S(x).id, "position");
+      if ((p !== null && p !== "" && p !== "static") || (S(x).ns === HTML && ["td", "th", "table"].includes(S(x).local))) return x;
+    }
+    return null;
+  }
   get offsetWidth() { const r = hRects(E(this).id); return r.length ? Math.round(r[2]) : 0; }
   get offsetHeight() { const r = hRects(E(this).id); return r.length ? Math.round(r[3]) : 0; }
   get offsetTop() { const r = hRects(E(this).id); return r.length ? Math.round(r[1] + hScroll(null)[1]) : 0; }
@@ -1220,6 +1229,7 @@ function formAttribute(el, local, old, value) {
   if (local === 'popover' || local === 'popovertarget' || local === 'commandfor' || local === 'inert' || local === 'open') windowAttribute(el, local, old, value);
   if (local === 'selected' && el.local === 'option' && el.selected === undefined && value !== null) { const p = selectOf(el); if (p && hAttr(p.id, 'multiple') === null) for (const id of optionsOf(p)) if (id !== el.id) S(wrap(id)).selected = false; }
   if ((local === 'src' || local === 'srcdoc') && (el.local === 'iframe' || el.local === 'frame') && el.frame && !el.inserting && !(local === 'src' && hAttr(el.id, 'srcdoc') !== null)) navigateFrame(el, false);
+  if (local === 'name' && el.frame) el.targetName = undefined;
   if ((local === 'src' || local === 'srcset') && el.local === 'img') imageChanged(el);
   if ((local === 'href' || local === 'rel') && el.local === 'link') { el.loaded = false; el.sheet = null; }
   if (local === 'async' && el.local === 'script') el.forceAsync = false;
@@ -1271,10 +1281,10 @@ function submitForm(s, submitter, events) {
   if (u === null) return;
   let method = lower(own('method') ?? 'get');
   if (method === 'dialog') { const dialog = s.self.closest('dialog'); if (dialog) dialog.close(sub ? hAttr(sub.id, 'value') ?? undefined : undefined); return; }
-  const target = own('target') ?? '', text = list.map(([k, v]) => [k, typeof v === 'string' ? v : S(v).name]);
+  const target = own('target') ?? '', linked = linkedBy(s, target), text = list.map(([k, v]) => [k, typeof v === 'string' ? v : S(v).name]);
   if (method !== 'post') {
     const to = /^(https?|file|data):/.test(u) ? hUrlSet(u, SEARCH, `?${formText(text)}`)[HREF] : u;
-    goTo(d.view, target, to, (w) => S(w).api.navigate(to));
+    goTo(d.view, target, to, (w) => S(w).api.navigate(to), { linked });
     return;
   }
   const type = lower(own('enctype') ?? '');
@@ -1282,10 +1292,10 @@ function submitForm(s, submitter, events) {
   if (type === 'multipart/form-data') [bytes, mime] = multipart(list);
   else if (type === 'text/plain') { mime = type; bytes = utf8(text.map(([k, v]) => `${k}=${v}\r\n`).join('')); } else { mime = 'application/x-www-form-urlencoded'; bytes = utf8(formText(text)); }
   goTo(d.view, target, u, (w) => {
-    const f = S(w).frame;
-    if (!f) hNavigate(u, 'POST', bytes.slice().buffer, mime, false, false, X.byUser, null);
+    const f = tabHolder(w);
+    if (f === X.tab) hNavigate(u, 'POST', bytes.slice().buffer, mime, false, false, X.byUser, null);
     else exchange({ method: 'POST', url: u, headers: [['Content-Type', mime], ['Accept', 'text/html,*/*']], bytes, cookies: true }, (a) => { if (a.error === undefined) queueFrame(f, u, utf8Text(a.bytes), (headerOf(a.headers, 'content-type') ?? 'text/html').split(';')[0].trim()); });
-  }, 'POST', bytes.slice().buffer, mime);
+  }, { method: 'POST', body: bytes.slice().buffer, type: mime, linked });
 }
 
 // ---- constraint validation (HTML 4.10.21)

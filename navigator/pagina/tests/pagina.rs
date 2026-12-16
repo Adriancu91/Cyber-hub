@@ -697,3 +697,38 @@ fn location_and_origins() {
         ["pagina.html?a=1#b 2", "3", "#c 4", "SyntaxError", "SyntaxError", "SyntaxError", "false false true true", "false false true true true true", "false", "allow-scripts 1 0 https://exemplu.ro"]
     );
 }
+
+/// `window.open`: a window that stays the same object while its pages change, seen narrowly from another site.
+#[test]
+fn windows_that_know_each_other() {
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        tree.world.load = Some(|u| {
+            let body = match u {
+                "https://exemplu.ro/copil.html" => "<title>copil</title><script>name += '!'; opener.postMessage([sessionStorage.a, name, window === globalThis, window === top], '*'); sessionStorage.a = 2</script>",
+                "https://alt.ro/copil.html" => "<script>let r; try { opener.document } catch (e) { r = e.name } opener.postMessage(r, '*')</script>",
+                _ => return None,
+            };
+            Some(Resource { url: String::new(), content_type: "text/html".into(), body: body.into() })
+        });
+        tree.world.tabs = Some(Vec::new());
+        tree.open(
+            "<script>const log = []; sessionStorage.a = 1; const w = open('copil.html', 'unu'); let step = 0;\
+             onmessage = (e) => { log.push(JSON.stringify(e.data), e.source === w); step++;\
+               if (step === 1) { log.push(w.document.title, sessionStorage.a, w.opener === window, open('', 'unu!') === w); w.location = 'https://alt.ro/copil.html'; }\
+               if (step === 2) { try { w.document } catch (x) { log.push(x.name) } log.push(w.closed, w.length); w.close(); log.push(w.closed);\
+                 setTimeout(() => console.log(log.join(' ')), 50); } };\
+             console.log(open('copil.html', '_blank', 'noopener'));</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 50_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        let l = lines(&mut p);
+        assert_eq!(l, ["null", "Uncaught TypeError: Cannot read properties of null (reading 'postMessage')", "[\"1\",\"unu!\",true,true] true copil 1 true true \"SecurityError\" true SecurityError false 0 true"]);
+        // The tab without an opener is still there (its script failed: it has nobody to write to).
+        assert_eq!(p.page().world.tabs.as_ref().map(Vec::len), Some(1));
+        let id = p.page().world.tabs.as_ref().unwrap()[0].0;
+        p.tab_closed(id);
+    });
+}

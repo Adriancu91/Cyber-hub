@@ -193,7 +193,7 @@ class Document extends Node {
   get all() { const s = D(this); return cached(s, 'all', () => collection(() => hElements(s.id))); }
   getElementsByName(name) { if (arguments.length < 1) few(1, arguments.length); const s = D(this), n = str(name); return cached(s, `name${n}`, () => liveList(() => hByAttr(s.id, 'name', n, true))); }
   get currentScript() { return D(this).currentScript ?? null; }
-  get defaultView() { return D(this).view; }
+  get defaultView() { return seenAs(D(this).view); }
   hasFocus() { return !!D(this).view; }
   get designMode() { return D(this).design ?? 'off'; }
   set designMode(v) { const t = lower(str(v)); if (t === 'on' || t === 'off') D(this).design = t; }

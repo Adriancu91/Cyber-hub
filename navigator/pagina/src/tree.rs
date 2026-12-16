@@ -329,6 +329,17 @@ pub trait Pagina {
     fn set_cookie(&mut self, _url: &str, _text: &str) {}
     /// Leaves the page (or opens a tab). The page goes on until its place is taken.
     fn navigate(&mut self, _n: Navigation) {}
+    /// A script opened a window that it can go on talking to (`window.open`, a link with `target`): a new tab, number
+    /// `tab`, in which this same `Page` shows a document of its own (`tab_shows`). `false` = not supported, or not
+    /// wanted (a popup that the user did not ask for, see `by_user`): the address then comes through `navigate`, with
+    /// `new_window`, and the two pages cannot reach each other.
+    fn open_tab(&mut self, _tab: u32, _by_user: bool) -> bool {
+        false
+    }
+    /// The tab shows this document from now on; it is read and drawn like the page's own.
+    fn tab_shows(&mut self, _tab: u32, _doc: Node) {}
+    /// A script has closed the tab. (When the user does it: `Page::tab_closed`.)
+    fn close_tab(&mut self, _tab: u32) {}
     /// The address bar and the list of visited places have to follow.
     fn history_changed(&mut self, _c: HistoryChange) {}
     /// `history.go()` past the entries of this document.

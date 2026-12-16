@@ -452,6 +452,7 @@ fn one(t: &str) {
     tree.world.url = address;
     tree.world.now_ms = Some(now);
     tree.world.jar = Some(with_jar);
+    tree.world.tabs = Some(Vec::new());
     tree.world.load = Some(load);
     // Like over a network: scripts and frames arrive one by one, while the page goes on.
     tree.world.loads = Some(Vec::new());

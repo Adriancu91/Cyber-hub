@@ -31,7 +31,43 @@ const frameIds = (d) => (X.framed ? [...hByTag(d.id, 'iframe'), ...hByTag(d.id, 
 /** The frames of a document that have a window (states of their elements). */
 const childFrames = (d) => frameIds(d).map((id) => S(wrap(id))).filter((s) => s.frame);
 
-function contentWindow(s) { return s.frame && !S(s.frame).dead ? windowSeenBy(docState(s), s.frame) : null; }
+// ---- what scripts see of a window (HTML 7.2.3 "WindowProxy"). A frame or a tab gets a new window with every page, but
+// for scripts it is always the same object: `S(window).outer`, made by the engine, which stands for the window of now
+// and shows pages of other sites only its narrow side. The page itself never changes its window, so it needs none.
+
+/** A window as scripts may hold it. */
+const outside = (w) => S(w).outer ?? w;
+/** The same for anything an event can be about. */
+const seenAs = (x) => (X.framed && x !== null && x !== undefined && branded(x) ? S(x).outer ?? x : x);
+/** Tells the engine the site of a window; asked again when its document changes. */
+function markSite(w) {
+  const o = originOf(S(S(w).api.document));
+  let n = X.sites.get(o);
+  if (n === undefined) X.sites.set(o, (n = X.sites.size + 1));
+  newRealm.site(w, n);
+}
+/** What holds a window: the element of a frame, or a tab opened by a script ({ tab: its number, from: the document that
+ *  opened it, opener, name … }). `s.frame` = its window of now. */
+const holderDoc = (s) => (s.tab ? s.from : docState(s));
+const holderWaits = (s) => !!s.frame && (s.tab ? !s.gone : connected(s));
+/** Puts a new window in its holder. */
+function holdWindow(s, w) {
+  const state = S(w);
+  s.frame = w;
+  s.outer = newRealm.outer(w, narrowWindow(w), s.outer);
+  state.outer = s.outer;
+  state.api.standsFor(s.outer);
+  markSite(w);
+}
+/** The name by which `target` finds it. */
+const holderName = (s) => s.targetName ?? (s.tab ? '' : hAttr(s.id, 'name') ?? '');
+const tabHolder = (w) => S(w).frame ?? S(w).tab;
+/** The tab a window is in. */
+const tabOf = (w) => S(topOf(w)).tab;
+/** The window around all the others. */
+function topOf(w) { while (S(w).frame) w = docState(S(w).frame).view ?? S(w).parent; return w; }
+
+function contentWindow(s) { return s.frame && !S(s.frame).dead ? outside(s.frame) : null; }
 function contentDocument(s) {
   if (!s.frame || S(s.frame).dead) return null;
   const d = S(s.frame).api.document;
@@ -41,30 +77,77 @@ function contentDocument(s) {
 /** The window `w` as the scripts of document `d` may see it. */
 function windowSeenBy(d, w) {
   const s = S(w);
-  if (w === d.view || sameOrigin(d, S(s.api.document))) return w;
-  const other = (x) => windowSeenBy(d, x);
+  if (s.outer) return s.outer;
+  return w === d.view || sameOrigin(d, S(s.api.document)) ? w : (s.seen ??= narrowWindow(w));
+}
+/** What pages of other sites see of a window (HTML 7.2.1.3). */
+function narrowWindow(w) {
+  const s = S(w), running = () => S(S(caller()).api.document), other = (x) => windowSeenBy(running(), x);
+  const go = (u, replace) => { if (mayMove(caller(), w)) s.api.navigate(u, replace); };
   const denied = () => fail('SecurityError', 'The frame belongs to another site');
-  const place = new Proxy(oCreate(null), { get(t, k) { return k === 'replace' ? () => {} : denied(); }, set(t, k) { return k === 'href' ? true : denied(); }, ownKeys: denied, getOwnPropertyDescriptor: denied });
+  const place = new Proxy(oCreate(null), {
+    get(t, k) { return k === 'replace' ? (replaceIn ??= { replace(u) { if (arguments.length < 1) few(1, arguments.length); go(str(u), true); } }.replace) : k === 'then' || typeof k === 'symbol' ? undefined : denied(); },
+    set(t, k, v) { if (k !== 'href') denied(); go(str(v), false); return true; },
+    has(t, k) { if (k === 'href' || k === 'replace' || k === 'then') return true; return denied(); },
+    ownKeys: () => ['href', 'replace', 'then', Symbol.toStringTag, Symbol.hasInstance, Symbol.isConcatSpreadable],
+    getOwnPropertyDescriptor(t, k) {
+      if (k === 'then' || OPEN_SYMBOLS.has(k)) return { value: undefined, writable: false, enumerable: false, configurable: true };
+      if (k === 'replace') return { value: this.get(t, k), writable: false, enumerable: false, configurable: true };
+      if (k === 'href') return { get: undefined, set: (setHrefIn ??= oGetDesc({ set href(v) { go(str(v), false); } }, 'href').set), enumerable: false, configurable: true };
+      return denied();
+    },
+    getPrototypeOf: () => null, setPrototypeOf: (t, p) => p === null, isExtensible: () => true, preventExtensions: () => false, defineProperty: denied, deleteProperty: denied,
+  });
+  let replaceIn, setHrefIn, setPlace;
   const known = {
-    postMessage: (...a) => rApply(w.postMessage, w, a), close() {}, focus() {}, blur() {}, closed: () => s.dead, location: () => place, length: () => childFrames(S(s.api.document)).length,
-    window: () => seen, self: () => seen, frames: () => seen, opener: () => null, parent: () => other(s.frame ? docState(s.frame).view ?? w : w),
-    top: () => { let x = w; while (S(x).frame && docState(S(x).frame).view) x = docState(S(x).frame).view; return other(x); },
+    postMessage(message, options = undefined) { if (arguments.length < 1) few(1, arguments.length); return rApply(s.api.post, w, arguments); },
+    close() { s.api.close(); }, focus() {}, blur() {}, closed: () => s.api.closed(), location: () => place, length: () => childFrames(S(s.api.document)).length,
+    window: () => s.outer ?? seen, self: () => s.outer ?? seen, frames: () => s.outer ?? seen, opener: () => { const o = s.api.opener(); return o === null ? null : other(o); }, parent: () => other(s.frame ? docState(s.frame).view ?? w : w),
+    top: () => other(topOf(w)),
   };
-  const METHODS = new Set(['postMessage', 'close', 'focus', 'blur']);
+  const METHODS = new Set(['postMessage', 'close', 'focus', 'blur']), getters = oCreate(null);
   const seen = new Proxy(oCreate(null), {
     get(t, k) {
       if (typeof k === 'string' && Object.hasOwn(known, k)) return METHODS.has(k) ? known[k] : known[k]();
-      if (typeof k === 'string' && /^\d+$/.test(k)) { const f = childFrames(S(s.api.document))[k]; if (f) return other(f.frame); }
-      if (k === 'then' || typeof k === 'symbol') return undefined;
+      const f = frameAt(k);
+      if (f !== undefined) return f;
+      if (k === 'then' || OPEN_SYMBOLS.has(k)) return undefined;
       return denied();
     },
-    set(t, k) { return k === 'location' ? true : denied(); },
-    has(t, k) { if (typeof k === 'string' && Object.hasOwn(known, k)) return true; return denied(); },
+    set(t, k, v) { if (k !== 'location') denied(); go(str(v), false); return true; },
+    has(t, k) { if (k === 'then' || OPEN_SYMBOLS.has(k) || (typeof k === 'string' && Object.hasOwn(known, k)) || frameAt(k) !== undefined) return true; return denied(); },
     getPrototypeOf: () => null, setPrototypeOf: (t, p) => p === null, isExtensible: () => true, preventExtensions: () => false,
-    getOwnPropertyDescriptor(t, k) { if (typeof k === 'symbol' || k === 'then') return undefined; return typeof k === 'string' && Object.hasOwn(known, k) ? { value: this.get(t, k), writable: false, enumerable: false, configurable: true } : denied(); },
-    defineProperty: denied, deleteProperty: denied, ownKeys: () => [...Object.keys(known), 'then', Symbol.toStringTag, Symbol.hasInstance, Symbol.isConcatSpreadable],
+    getOwnPropertyDescriptor(t, k) {
+      if (typeof k === 'string' && Object.hasOwn(known, k)) {
+        if (METHODS.has(k)) return { value: known[k], writable: false, enumerable: false, configurable: true };
+        const get = (getters[k] ??= oGetDesc({ get [k]() { return known[k](); } }, k).get);
+        return { get, set: k === 'location' ? (setPlace ??= oGetDesc({ set location(v) { go(str(v), false); } }, 'location').set) : undefined, enumerable: false, configurable: true };
+      }
+      const f = frameAt(k);
+      if (f !== undefined) return { value: f, writable: false, enumerable: !(/^\d+$/.test(k)) ? false : true, configurable: true };
+      if (k === 'then' || OPEN_SYMBOLS.has(k)) return { value: undefined, writable: false, enumerable: false, configurable: true };
+      return denied();
+    },
+    defineProperty: denied, deleteProperty: denied, ownKeys: () => [...childFrames(S(s.api.document)).map((f, i) => `${i}`), ...Object.keys(known), 'then', Symbol.toStringTag, Symbol.hasInstance, Symbol.isConcatSpreadable],
   });
-  return (s.seen ??= seen);
+  /** A frame of it by number or by name. */
+  const frameAt = (k) => {
+    if (typeof k !== 'string' || k === '') return undefined;
+    const l = childFrames(S(s.api.document)), f = /^\d+$/.test(k) ? l[k] : l.find((x) => holderName(x) === k);
+    return f ? other(f.frame) : undefined;
+  };
+  return seen;
+}
+const OPEN_SYMBOLS = new Set([Symbol.toStringTag, Symbol.hasInstance, Symbol.isConcatSpreadable]);
+/** May the scripts of window `from` send window `to` somewhere else (HTML 7.4.2.1 "allowed by sandboxing to navigate")? */
+function mayMove(from, to) {
+  if (from === to) return true;
+  const d = S(S(from).api.document);
+  if (!d.sandbox) return true;
+  for (let w = to; S(w).frame; ) { w = docState(S(w).frame).view ?? null; if (w === null) return false; if (w === from) return true; }
+  if (S(to).frame) return false;
+  if (topOf(from) === to) return d.sandbox.has('allow-top-navigation') || (X.byUser && d.sandbox.has('allow-top-navigation-by-user-activation'));
+  return S(to).tab?.opener === tabHolder(from) || d.sandbox.has('allow-popups-to-escape-sandbox');
 }
 
 /** Gives an iframe that entered the page its window, with an empty document. */
@@ -73,16 +156,19 @@ function createFrame(s) {
   if (s.frame || s.ns !== HTML || !d.view || S(d.view).dead) return;
   let depth = 0;
   for (let w = d.view; S(w).frame; w = docState(S(w).frame).view) { if (++depth >= MAX_FRAME_DEPTH) return; }
-  if (!X.framed) { X.framed = true; }
+  manyWindows();
   let w;
   try { w = makeWindow(s, blankDocument(), 'about:blank', 'text/html', false); } catch (x) { if (x instanceof RangeError) return; throw x; }
-  s.frame = w;
   putSandbox(S(S(w).api.document), sandboxFor(s));
+  s.outer = s.targetName = undefined;
+  holdWindow(s, w);
   S(w).around = originsAround(s);
   S(w).initial = true;
   refreshFrames(d);
   navigateFrame(s, true);
 }
+/** From now on the page is not alone. */
+function manyWindows() { if (!X.framed) { X.framed = true; markSite(X.windows[0]); } }
 /** The origins of the pages around a frame, the nearest first; `referrerpolicy` can hide them (HTML 7.2.4, `ancestorOrigins`). */
 function originsAround(s) {
   const d = docState(s), own = originText(d), policy = s.local === 'iframe' ? lower(hAttr(s.id, 'referrerpolicy') ?? '') : '', above = S(d.view).around ?? [];
@@ -97,8 +183,8 @@ function blankDocument() {
   return id;
 }
 function makeWindow(s, doc, url, contentType, loading) {
-  const d = docState(s), inherits = url.startsWith('about:');
-  return newRealm(gazda, X, { doc, parent: d.view, element: s, url, contentType, loading, base: inherits ? baseUrl(d) : undefined, origin: inherits || url.startsWith('blob:null/') ? originOf(d) : url.startsWith('data:') ? `null:${doc}` : undefined });
+  const d = holderDoc(s), inherits = url.startsWith('about:');
+  return newRealm(gazda, X, { doc, parent: s.tab ? null : d.view, element: s.tab ? null : s, tab: s.tab ? s : null, url, contentType, loading, base: inherits ? baseUrl(d) : undefined, origin: inherits || url.startsWith('blob:null/') ? originOf(d) : url.startsWith('data:') ? `null:${doc}` : undefined });
 }
 /** window[0], window[1] … */
 function refreshFrames(d) {
@@ -121,18 +207,21 @@ function navigateFrame(s, first) {
 function goFrame(s, url, first) {
   if (first && url.split(/[?#]/)[0] === 'about:blank') {
     if (url !== 'about:blank') S(S(s.frame).api.document).url = url;
+    if (s.tab) return;
     dispatch(s, s.self, makeEvent(Event, 'load'));
     return;
   }
   if (url.startsWith('javascript:')) {
     // The script runs in the frame; a text it gives becomes the document.
     const code = decodeURIComponent(url.slice(11)), w = s.frame;
-    if (!sameOrigin(docState(s), S(S(w).api.document)) || !allows(S(S(w).api.document), 'allow-scripts')) return;
+    if (!sameOrigin(s.tab ? S(S(caller()).api.document) : docState(s), S(S(w).api.document)) || !allows(S(S(w).api.document), 'allow-scripts')) return;
     addTimer(() => { if (S(w).dead) return; const r = S(w).api.evaluate(code); if (typeof r === 'string') queueFrame(s, S(S(w).api.document).url, r, 'text/html'); }, 0, false, []);
     return;
   }
   const data = /^data:([^,]*?)(;base64)?,(.*)$/s.exec(url);
   if (data) {
+    // (Nobody may take a whole tab to such an address.)
+    if (s.tab) return;
     let text = decodeURIComponent(data[3].replace(/#.*$/s, ''));
     if (data[2]) text = win.atob(text);
     queueFrame(s, url, text, lower(data[1].split(';')[0]) || 'text/plain');
@@ -145,13 +234,14 @@ function queueFrame(s, url, text, contentType) {
   if (text === null && url.startsWith('about:blank')) { text = ''; contentType = 'text/html'; }
   // A newer address takes the place of one that has not come yet.
   if (s.going) X.frames.delete(s.going.id);
-  const f = { id: ++X.frameId, s, url, text, contentType, around: originsAround(s), box: sandboxFor(s) };
+  const f = { id: ++X.frameId, s, url, text, contentType, around: s.tab ? [] : originsAround(s), box: s.tab ? s.box : sandboxFor(s) };
+  if (s.tab && url.startsWith('about:')) s.from = S(S(caller()).api.document);
   s.going = f;
   X.frames.set(f.id, f);
-  hFrame(f.id, url, text, docState(s).id);
+  hFrame(f.id, url, text, s.tab ? null : docState(s).id);
 }
 /** bridge.rs asks: is this frame still waiting for what it asked? */
-const frameWaits = (f) => f !== undefined && f.s.going === f && !!f.s.frame && connected(f.s);
+const frameWaits = (f) => f !== undefined && f.s.going === f && holderWaits(f.s);
 const XML_TYPE = /^(?:text\/xml|application\/xml|.*\+xml)$/;
 /** The text arrived: makes the new document (and window) and returns its number (null = nobody wants it any more). */
 function openFrame(token, ok, contentType, url) {
@@ -164,20 +254,24 @@ function openFrame(token, ok, contentType, url) {
   const doc = hNewDoc(html);
   // The first page takes the window of the empty document, when it comes from the same site.
   const inherits = address.startsWith('about:');
-  const same = inherits || address.startsWith('blob:null/') || /^(?:blob:)?([a-z]+:\/\/[^/?#]*)/.exec(address)?.[1] === originOf(docState(s));
+  const same = inherits || address.startsWith('blob:null/') || /^(?:blob:)?([a-z]+:\/\/[^/?#]*)/.exec(address)?.[1] === originOf(holderDoc(s));
   // (The sandbox is the one from when the way here began.)
   const { box } = f, opaque = box !== null && !box.has('allow-same-origin');
   if (S(old).initial && (opaque ? originOf(S(S(old).api.document)).startsWith('null:') : same)) {
     S(S(old).api.document).view = null;
     S(old).api.open(doc, address, type);
     const d = S(S(old).api.document);
-    if (inherits) { d.fallbackBase = baseUrl(docState(s)); d.origin = originOf(docState(s)); }
+    if (inherits) { d.fallbackBase = baseUrl(holderDoc(s)); d.origin = originOf(holderDoc(s)); }
+    putSandbox(d, box);
+    markSite(old);
   } else {
+    if (!S(old).initial) unloadWindow(old);
     killWindow(old);
-    s.frame = makeWindow(s, doc, address, type, true);
-    S(old).next = s.frame;
+    const w = makeWindow(s, doc, address, type, true);
+    putSandbox(S(S(w).api.document), box);
+    holdWindow(s, w);
   }
-  putSandbox(S(S(s.frame).api.document), box);
+  if (s.tab) hTabShows(s.tab, doc);
   S(s.frame).initial = false;
   S(s.frame).around = f.around;
   return doc;
@@ -186,6 +280,58 @@ function frameLoaded(doc) {
   const w = S(wrap(doc)).view, s = w && S(w).frame;
   // (When it is already on its way to another page, the event waits for that one.)
   if (s && s.frame === w && !s.going && connected(s)) dispatch(s, s.self, makeEvent(Event, 'load'));
+}
+
+/** HTML 7.4.2.3 "unload a document": the last events, first in the frames inside. */
+function unloadWindow(w) {
+  const s = S(w);
+  if (s.dead || s.unloaded) return;
+  s.unloaded = true;
+  for (const f of childFrames(S(s.api.document))) unloadWindow(f.frame);
+  const d = s.api.document, event = (name, type, init, target, ...over) => { if (!s.dead) dispatch(S(target), target, s.api.event(name, type, init), ...over); };
+  event('PageTransitionEvent', 'pagehide', { persisted: false }, w, d);
+  event('Event', 'visibilitychange', { bubbles: true }, d);
+  event('Event', 'unload', {}, w, d);
+}
+
+// ---- tabs opened by scripts (`window.open`); without the page engine's help (`Pagina::open_tab`) they are only asked for
+
+/** Opens a tab with an empty page; null = the page engine does not show such tabs here. `linked` = the two can reach each other. */
+function newTab(from, name, linked) {
+  const d = S(S(from).api.document), id = X.tabId + 1;
+  if (!hOpenTab(id, X.byUser)) return null;
+  X.tabId = id;
+  manyWindows();
+  const t = { tab: id, frame: null, going: null, from: d, opener: linked ? tabHolder(from) : null, group: linked ? tabOf(from).group : id, targetName: name, gone: false, closing: false, box: d.sandbox && !d.sandbox.has('allow-popups-to-escape-sandbox') ? d.sandbox : null, session: new Map() };
+  // It begins with a copy of what the session has kept.
+  if (linked) { const mine = `session${tabOf(from).tab} `; S(from).api.keepSession(); for (const [k, a] of X.storage) if (k.startsWith(mine)) t.session.set(k.slice(mine.length), new Map(a.map)); }
+  let w;
+  try { w = makeWindow(t, blankDocument(), 'about:blank', 'text/html', false); } catch (x) { hCloseTab(id); if (x instanceof RangeError) return null; throw x; }
+  const blank = S(S(w).api.document);
+  if (!linked) blank.origin = `null:${blank.id}`;
+  putSandbox(blank, t.box);
+  S(w).initial = true;
+  S(w).around = [];
+  holdWindow(t, w);
+  X.tabs.push(t);
+  hTabShows(id, blank.id);
+  return w;
+}
+/** `window.close()`, or the user has closed it (`now`). */
+function closeTab(t, now = false) {
+  if (t.closing && !now) return;
+  t.closing = true;
+  const end = () => {
+    if (t.gone) return;
+    unloadWindow(t.frame);
+    t.gone = true;
+    if (t.going) { X.frames.delete(t.going.id); t.going = null; }
+    X.tabs = X.tabs.filter((x) => x !== t);
+    killWindow(t.frame);
+    for (const k of [...X.storage.keys()]) if (k.startsWith(`session${t.tab} `)) X.storage.delete(k);
+    if (!now) hCloseTab(t.tab);
+  };
+  if (now) end(); else addTimer(end, 0, false, []);
 }
 
 /** A window whose document is gone: no timers, no listeners. */
