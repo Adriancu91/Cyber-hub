@@ -12,6 +12,10 @@ O scrie centrul de comandă. Regulile de lucru: `REGULI.md` §4–§5 (pornirea 
 - Nimic pe placa workstation-ului. Nicio scriere a driverului nostru sau a Wi-Fi-ului în plăcile laptopului fără „DA”-ul lui Adrian.
 - Starea ta e `stare/laborator-tuf.md` (cel mult 40 de rânduri, rescrisă); ce ai făcut se adaugă în `jurnal/laborator-tuf.md`.
 
+
+## Centrul, 16 dec 07:55 — LUCRUL FĂRĂ OPRIRE (cerut de Adrian)
+Sesiunea laboratorului se oprește între mesajele lui Adrian (15 dec 15:30 → 23:52 → 16 dec 07:46). De acum: **la sfârșitul fiecărui răspuns, programează-ți singur următoarea trezire în aceeași sesiune** (unealta `send_later` / „schedule a message”, peste 1–2 ore), cu mesajul: „Laborator: continuă coada din `laborator-tuf/COADA-UNELTE.md` de unde ai rămas; la final programează-ți iar trezirea.” Lanțul nu se rupe; dacă nu ai unealta, scrie asta în `stare/laborator-tuf.md` la Blocaje.
+
 ## Coada (în ordine) — din `PLAN-OS.md` (C-198, 13 dec 2026)
 Numerele din paranteză sunt pașii din plan. Bancul și candidații merg mereu, înaintea oricărui rând.
 | Nr. | Sarcina | Depinde de | Stare |
