@@ -66,9 +66,6 @@ pub struct Path {
 }
 
 impl Path {
-    pub fn is_empty(&self) -> bool {
-        self.segs.is_empty()
-    }
     fn add(&mut self, s: Seg) {
         if self.segs.len() < MOST_POINTS {
             self.segs.push(s);

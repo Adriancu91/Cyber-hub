@@ -683,7 +683,7 @@ function setStyle(s, k, value, p) {
   writeStyle(s);
 }
 const cssLower = (n) => (n.startsWith('--') ? n : lower(n));
-const styleValue = (s, k) => (s.computed ? hStyle(s.computed.id, k) ?? '' : styleMap(s).get(k)?.[0] ?? '');
+const styleValue = (s, k) => (s.computed ? s.computed.animated?.(s.computed).get(k) ?? hStyle(s.computed.id, k) ?? '' : styleMap(s).get(k)?.[0] ?? '');
 idl(CSSStyleDeclaration);
 const styleHandler = {
   get(t, k, r) {

@@ -337,6 +337,10 @@ pub trait Pagina {
     fn computed_style(&mut self, _el: Node, _property: &str) -> Option<String> {
         None
     }
+    /// The style that the animations of scripts (`element.animate()`) give an element in this moment, as in a `style`
+    /// attribute (`opacity: 0.4; transform: translate(3px, 0px)`); "" = none any more. It is stronger than all the sheets
+    /// and the attribute, but not than `!important`. `computed_style` answers without it.
+    fn set_animated_style(&mut self, _el: Node, _style: &str) {}
     /// The elements of `doc` shown over all the others, the last one on top: open popovers and modal dialogs (those whose
     /// `marks` have "modal" also get a `::backdrop`, and what is behind them gets no clicks).
     fn set_top_layer(&mut self, _doc: Node, _els: &[Node]) {}
