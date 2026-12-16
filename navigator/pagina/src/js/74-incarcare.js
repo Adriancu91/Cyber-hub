@@ -177,7 +177,7 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el) => {
   const give = (ok, x) => {
     if (!ok) { hGot(id, false); return; }
     const m = typeOf(x.headers);
-    hGot(id, true, x.url, m?.essence ?? '', kind === 'module' ? 'only utf-8' : m?.params.get('charset') ?? '', x.bytes.slice().buffer);
+    hGot(id, true, x.url, m?.essence ?? '', kind === 'module' || /^(application|text)\/json$|\+json$/.test(m?.essence ?? '') ? 'only utf-8' : m?.params.get('charset') ?? '', x.bytes.slice().buffer);
   };
   if (kind === 'frame') {
     const f = X.frames.get(a);

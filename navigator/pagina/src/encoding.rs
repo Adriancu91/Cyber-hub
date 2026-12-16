@@ -79,9 +79,9 @@ pub fn decode(name: &str, bytes: &[u8], fatal: bool) -> Option<String> {
 /// The text of a file: a byte order mark wins, then the `charset` of its type, then (in HTML) what its first lines say.
 /// Without any of them: UTF-8 when it is that, else windows-1252, like the old pages.
 pub fn file_text(b: &[u8], charset: &str, html: bool) -> String {
-    // Modules are always UTF-8.
+    // Modules and JSON are always UTF-8 (RFC 8259, 8.1).
     if charset == "only utf-8" {
-        return String::from_utf8_lossy(b).into_owned();
+        return String::from_utf8_lossy(b.strip_prefix(&[0xef, 0xbb, 0xbf]).unwrap_or(b)).into_owned();
     }
     let (mark, rest) = match b {
         [0xef, 0xbb, 0xbf, rest @ ..] => (Some("UTF-8"), rest),
