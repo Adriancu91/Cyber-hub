@@ -1,1 +1,1 @@
-ocupat · început 2026-12-16 18:21 · sarcina: N3b, lotul B6 partea 27 (suma de control din `importmap`, defectele de la timpii paginii, `document.<nume>`), apoi partea 28 · estimat gata: 21:10
+liber · terminat 2026-12-16 20:56 · următorul pas: N3b, lotul B6 partea 32 (obiectele SVG din scripturi, apoi restul lui `shadow-dom` și `fetch`)
