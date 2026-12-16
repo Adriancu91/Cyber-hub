@@ -468,14 +468,16 @@ function dispatch(s, target, event, targetOverride) {
       e.phase = e.path[i].shadowTarget !== null ? AT_TARGET : CAPTURING_PHASE;
       invoke(e, event, i, true);
     }
+    let seen = original;
     for (let i = 0; i < e.path.length; i++) {
       if (e.path[i].shadowTarget !== null) e.phase = AT_TARGET;
       else { if (!e.bubbles) continue; e.phase = BUBBLING_PHASE; }
       invoke(e, event, i, false);
+      seen = e.path[i]?.related ?? null;
     }
     e.phase = NONE; e.current = null; e.path = [];
     e.dispatching = false; e.stop = false; e.stopNow = false;
-    if (original !== undefined) e.relatedTarget = original;
+    if (original !== undefined) e.relatedTarget = seen;
     if (clear) { e.target = null; if (original !== undefined) e.relatedTarget = null; }
     if (activation !== null) {
       if (!e.canceled) runActivation(S(activation), activation, event, undo);

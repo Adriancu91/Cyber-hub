@@ -294,6 +294,8 @@ function inserted(ids, parent) {
   if (X.customElementsUsed) for (const id of ids) if (hKind(id) === ELEMENT) reactConnected(id);
 }
 
+/** What had the focus went away: nothing has it now. */
+function focusGone() { const d = X.focused, a = d?.active; if (a && !connected(a)) { d.active = null; hFocus(null); } }
 /** "Remove" a node (state) from its parent. */
 function removeNode(node, silent) {
   const { id } = node;
@@ -303,6 +305,7 @@ function removeNode(node, silent) {
     X.version++;
     const w = wrappers[p];
     if (w !== undefined) { const s = S(w); if (s.local === 'style') s.sheet = null; }
+    if (X.focused !== null) focusGone();
     return;
   }
   const parent = hParent(id);
@@ -327,6 +330,8 @@ function removeNode(node, silent) {
     }
     if (!silent) queueTree(S(wrap(parent)), [], [node.self], wrap(previous), wrap(next));
   }
+  if (X.shadowsUsed && node.k === ELEMENT && rootState(S(wrap(parent))).host) slotsRemoved(node);
+  if (X.focused !== null) focusGone();
   if (X.framed) framesRemoved(id);
   if (X.openUsed) openRemoved(id, hOwner(parent));
   if (wasConnected) { reactDisconnected(id); if (X.backup.length) settleReactions(); }

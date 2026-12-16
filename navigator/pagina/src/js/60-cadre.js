@@ -339,6 +339,7 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
   const d = S(S(s.frame).api.document), first = S(old).initial && !f.entry;
   d.feed = f.feed;
   d.maker = inherits ? from : address.startsWith('data:') ? f.by : undefined;
+  if (d.maker && d.view) S(d.view).api.onlySecure();
   d.charset = charset ?? f.charset ?? (address.startsWith('about:srcdoc') ? from.charset : 'UTF-8');
   if (f.entry) {
     // Back, Forward or again: the page finds the state it had.
@@ -388,6 +389,7 @@ function unloadWindow(w, stays = false) {
   event('PageTransitionEvent', 'pagehide', { bubbles: true, cancelable: true, persisted: stays }, w, d);
   event('Event', 'visibilitychange', { bubbles: true }, d);
   if (!stays) event('Event', 'unload', {}, w, d);
+  s.api.sendLater?.();
 }
 
 // ---- tabs opened by scripts (`window.open`); without the page engine's help (`Pagina::open_tab`) they are only asked for

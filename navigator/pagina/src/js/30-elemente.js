@@ -328,6 +328,7 @@ class Element extends Node {
     const s = E(this), d = dict(init), mode = str(d.mode), def = registryOf(s)?.names.get(s.is ?? s.local), reg = registryOption(d, docState(s));
     if (def?.noShadow) fail('NotSupportedError', 'The class of this element does not want a shadow root');
     if (mode !== 'open' && mode !== 'closed') throw new TypeError('mode must be "open" or "closed"');
+    if (d.slotAssignment !== undefined && !['manual', 'named'].includes(str(d.slotAssignment))) throw new TypeError('slotAssignment must be "manual" or "named"');
     return attachShadow(s, { mode, delegatesFocus: !!d.delegatesFocus, slotAssignment: d.slotAssignment === undefined ? 'named' : str(d.slotAssignment), clonable: !!d.clonable, serializable: !!d.serializable }, reg);
   }
   get customElementRegistry() { const r = registryOf(E(this)); return r ? registryObject(r) : null; }
@@ -467,6 +468,14 @@ const byClassName = (s, names) => cached(s, `c${names}`, () => collection(() => 
 // ---- shadow roots and slots
 
 const SHADOW_HOSTS = new Set(['article', 'aside', 'blockquote', 'body', 'div', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'main', 'nav', 'p', 'section', 'span']);
+/** The elements at a point, as the tree of `root` sees them: those inside other shadow trees are shown by their hosts. */
+function hitsFrom(root, x, y) {
+  const out = [], [w, h] = hViewport();
+  x = finite(x); y = finite(y);
+  if (x < 0 || y < 0 || x > w || y > h) return out;
+  for (const id of hHit(x, y)) { const n = X.shadowsUsed ? retarget(wrap(id), root.self) : wrap(id); if (n !== null && branded(n) && S(n).k === ELEMENT && !out.includes(n)) out.push(n); }
+  return out;
+}
 class ShadowRoot extends DocumentFragment {
   constructor() { illegal(); }
   get mode() { return S(this).mode; }
@@ -484,6 +493,8 @@ class ShadowRoot extends DocumentFragment {
     const x = retarget(a.self, this);
     return S(x).id !== undefined && rootState(S(x)) === s ? x : null;
   }
+  elementFromPoint(x, y) { if (arguments.length < 2) few(2, arguments.length); return hitsFrom(N(this), x, y)[0] ?? null; }
+  elementsFromPoint(x, y) { if (arguments.length < 2) few(2, arguments.length); return hitsFrom(N(this), x, y); }
   getHTML(options = undefined) { return htmlWithShadows(N(this), options); }
   setHTMLUnsafe(v) { if (arguments.length < 1) few(1, arguments.length); const s = N(this); setUnsafe(S(s.host), s, str(v)); }
 }
@@ -593,6 +604,13 @@ function slotNodes(slot) {
   if (root.slotAssignment === 'manual') return (slot.manual ?? []).filter((n) => hParent(S(n).id) === host.id);
   return hChildren(host.id).filter((c) => { const k = hKind(c); return k === ELEMENT || k === TEXT; }).map(wrap).filter((n) => assignedSlot(S(n)) === slot.self);
 }
+/** "Find flattened slottables": what is shown in the end, when slots are in slots and some have only their own content. */
+function flatSlotNodes(slot, depth = 0) {
+  if (!rootState(slot).host || depth > 500) return [];
+  let l = slotNodes(slot);
+  if (l.length === 0) l = wrapAll(hChildren(slot.id).filter((c) => { const k = hKind(c); return k === ELEMENT || k === TEXT; }));
+  return l.flatMap((n) => { const s = S(n); return s.k === ELEMENT && s.local === 'slot' && s.ns === HTML && rootState(s).host ? flatSlotNodes(s, depth + 1) : [n]; });
+}
 function signalSlot(slot) {
   if (X.signalSlots.includes(slot)) return;
   X.signalSlots.push(slot);
@@ -611,8 +629,13 @@ function childrenChanged(parent, removed) {
   if (!X.shadowsUsed) return;
   if (parent.shadow) checkSlots(S(parent.shadow));
   const r = rootState(parent);
-  if (r.host) checkSlots(r);
+  if (!r.host) return;
+  checkSlots(r);
+  // The content of its own that a slot shows when nobody gives it any.
+  if (parent.local === 'slot' && parent.ns === HTML && slotNodes(parent).length === 0) signalSlot(parent);
 }
+/** Slots that went away with a piece of a shadow tree have lost their nodes. */
+function slotsRemoved(node) { for (const id of [...(node.local === 'slot' ? [node.id] : []), ...hByTag(node.id, 'slot')]) { const s = S(wrap(id)); if ((s.shown ?? '') !== '') { s.shown = ''; signalSlot(s); } } }
 function slotsChanged(el, attr) {
   if (!X.shadowsUsed) return;
   if (attr === 'slot') { const p = hParent(el.id), root = p !== null && S(wrap(p)).shadow; if (root) checkSlots(S(root)); } else if (el.local === 'slot') { const r = rootState(el); if (r.host) checkSlots(r); }
@@ -1096,9 +1119,21 @@ member(HTMLTemplateElement, {
   set shadowRootSlotAssignment(v) { changeAttr(E(this), null, null, 'shadowrootslotassignment', str(v)); },
 });
 member(HTMLSlotElement, {
-  assignedNodes(options) { const s = E(this), l = slotNodes(s); return l.length === 0 && dict(options).flatten ? wrapAll(hChildren(s.id)).filter((n) => S(n).k === ELEMENT || S(n).k === TEXT) : l; },
+  assignedNodes(options) { const s = E(this); return dict(options).flatten ? flatSlotNodes(s) : slotNodes(s); },
   assignedElements(options) { return this.assignedNodes(options).filter((n) => S(n).k === ELEMENT); },
-  assign(...nodes) { const s = E(this); for (const n of s.manual ?? []) S(n).manualSlot = null; s.manual = [...new Set(nodes)]; for (const n of s.manual) S(n).manualSlot = this; const r = rootState(s); if (r.host) checkSlots(r); },
+  assign(...nodes) {
+    const s = E(this), roots = new Set([rootState(s)]), list = [...new Set(nodes)];
+    for (const n of list) if (!branded(n) || (S(n).k !== ELEMENT && S(n).k !== TEXT)) throw new TypeError('Only elements and texts can be assigned');
+    for (const n of s.manual ?? []) S(n).manualSlot = null;
+    for (const n of list) {
+      const other = S(n).manualSlot;
+      // A node is in one slot at a time.
+      if (other && other !== this) { const o = S(other); o.manual = o.manual.filter((x) => x !== n); roots.add(rootState(o)); }
+      S(n).manualSlot = this;
+    }
+    s.manual = list;
+    for (const r of roots) if (r.host) checkSlots(r);
+  },
 });
 member(G.HTMLTitleElement, { get text() { return childText(E(this)); }, set text(v) { setTextContent(E(this), str(v)); } });
 member(G.HTMLScriptElement, {
@@ -1201,7 +1236,7 @@ member(G.HTMLTableColElement, clamped('span', 'span', 1, 1000, 1));
 
 const formOf = (s) => {
   const id = hAttr(s.id, 'form');
-  if (id !== null) { const r = rootState(s), f = firstById(r, id); return f && S(f).local === 'form' ? f : null; }
+  if (id !== null && connected(s)) { const r = rootState(s), f = firstById(r, id); return f && S(f).local === 'form' ? f : null; }
   for (let p = hParent(s.id); p !== null; p = hParent(p)) if (hKind(p) === ELEMENT && hName(p)[0] === HTML && hName(p)[2] === 'form') return wrap(p);
   return null;
 };
@@ -1630,7 +1665,7 @@ function focusElement(s, doc = docState(s)) {
   if (old === s) return;
   doc.active = s;
   const hosts = [];
-  if (s && X.shadowsUsed) for (let r = rootState(s); r.host; r = rootState(S(r.host))) hosts.push(S(r.host).id, !!r.delegatesFocus);
+  if (s && X.shadowsUsed) for (let r = rootState(s); r.host; r = rootState(S(r.host))) hosts.push(S(r.host).id, true);
   hFocus(s ? s.id : null, ...hosts);
   X.focused = doc;
   const fire = (x, type, bubbles, other) => dispatch(x, x.self, makeEvent(FocusEvent, type, { bubbles, composed: true, relatedTarget: other ? other.self : null }));

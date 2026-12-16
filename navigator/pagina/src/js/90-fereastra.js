@@ -532,12 +532,15 @@ brand(win, {
     get document() { return document; },
     /** A "secure context": brought safely, like all the pages around it. A page without an address of its own is like the one that made it. */
     secure() { const d = S(document); if (d.maker?.view && !S(d.maker.view).dead) return S(d.maker.view).api.secure(); if (frame?.worker && d.url.startsWith('data:')) return frame.secure; const u = /^(?:about|data|blob):/.test(d.url) ? (d.fallbackBase?.startsWith('data:') ? originOf(d) : d.fallbackBase ?? originOf(d)) : d.url; if (d.url.startsWith('about:') && frame?.parent && !S(frame.parent).dead) return S(frame.parent).api.secure(); return /^(?:https|file):|^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?:[:/]|$)/.test(u) && (!frame?.parent || frame.worker || S(frame.parent).dead || S(frame.parent).api.secure()); },
-    storage: storageOf, navigate, moved: movedTo, toFragment, remember: (state) => { S(history).state = structuredClone(state); },
-    open(id, url, contentType) { X.makers.set(id, makeWrapper); document = wrap(id); const s = S(document); s.url = url; s.view = win; s.readyState = 'loading'; s.contentType = contentType; S(history).state = null; return win; },
+    storage: storageOf, sendLater: () => sendLater(win), onlySecure: () => onlySecure(), navigate, moved: movedTo, toFragment, remember: (state) => { S(history).state = structuredClone(state); },
+    open(id, url, contentType) { X.makers.set(id, makeWrapper); document = wrap(id); const s = S(document); s.url = url; s.view = win; s.readyState = 'loading'; s.contentType = contentType; S(history).state = null; onlySecure(); return win; },
   },
 });
 if (!frame) { const t = S(win).tab; t.at = 0; t.hist = [(t.entry = newEntry(0, S(document).url, S(document).id))]; } else if (frame.url.startsWith('about:blank')) S(document).whole = true;
+/** What is only for pages brought safely. */
+function onlySecure() { if (frame?.worker) return; if (S(win).api.secure()) oDefine(win, 'fetchLater', { value: fetchLater, writable: true, enumerable: true, configurable: true }); else if (S(document).url.startsWith('about:')) oDefine(win, 'fetchLater', { get: () => (S(win).api.secure() ? fetchLater : undefined), enumerable: true, configurable: true }); else delete win.fetchLater; }
 if (!frame?.worker) X.windows.push(win);
+onlySecure();
 S(win).ending.add(() => { X.resized = X.resized.filter((f) => f !== resized); });
 if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackBase = frame.base; s.origin = frame.origin; s.contentType = frame.contentType; if (frame.loading) s.readyState = 'loading'; }
 {
@@ -864,7 +867,7 @@ if (!frame) {
   on('resource', resourceLoaded);
   on('socket', socketEvent);
   on('leave', (now) => {
-    if (now) { dispatch(S(win), win, makeEvent(win.PageTransitionEvent, 'pagehide'), document); dispatch(S(win), win, makeEvent(Event, 'unload'), document); return true; }
+    if (now) { dispatch(S(win), win, makeEvent(win.PageTransitionEvent, 'pagehide'), document); dispatch(S(win), win, makeEvent(Event, 'unload'), document); sendLater(win); return true; }
     const e = makeEvent(BeforeUnloadEvent, 'beforeunload', { cancelable: true });
     return dispatch(S(win), win, e) && !S(e).answer;
   });
