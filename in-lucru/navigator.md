@@ -1,1 +1,1 @@
-liber · terminat 2026-12-16 09:03 · următorul pas: pornirea serverului WPT (doar local, în cloud; DECIZII 16 dec 07:44) și măsurarea cinstită a pragurilor B4 și B5, apoi `window.open` și restul din `html/browsers`
+ocupat · început 2026-12-16 09:21 · sarcina: N3b — serverul WPT (local, în cloud) și măsurarea cinstită a pragurilor B4 și B5, apoi ce pică acolo · estimat gata: 12:10
