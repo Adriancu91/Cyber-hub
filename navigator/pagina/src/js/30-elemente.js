@@ -982,8 +982,8 @@ for (const X of [G.HTMLAnchorElement, G.HTMLAreaElement, G.HTMLLinkElement]) {
   }
   member(X, { get relList() { return tokenList(E(this), 'rel', ['noreferrer', 'noopener', 'opener', 'stylesheet', 'preload', 'icon', 'modulepreload', 'prefetch', 'preconnect', 'dns-prefetch', 'alternate', 'manifest', 'next', 'prerender', 'search']); }, set relList(v) { this.relList.value = v; } });
 }
-member(G.HTMLLinkElement, { get sizes() { return tokenList(E(this), 'sizes'); } });
-member(G.HTMLIFrameElement, { get sandbox() { return tokenList(E(this), 'sandbox', ['allow-scripts', 'allow-same-origin', 'allow-forms', 'allow-popups', 'allow-modals', 'allow-downloads', 'allow-top-navigation']); }, get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); }, getSVGDocument() { return contentDocument(E(this)); } });
+member(G.HTMLLinkElement, { get sizes() { return tokenList(E(this), 'sizes'); }, set sizes(v) { this.sizes.value = v; } });
+member(G.HTMLIFrameElement, { get sandbox() { return tokenList(E(this), 'sandbox', ['allow-scripts', 'allow-same-origin', 'allow-forms', 'allow-popups', 'allow-modals', 'allow-downloads', 'allow-top-navigation', 'allow-top-navigation-by-user-activation']); }, set sandbox(v) { this.sandbox.value = v; }, get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); }, getSVGDocument() { return contentDocument(E(this)); } });
 member(G.HTMLFrameElement, { get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); } });
 member(G.HTMLImageElement, {
   get width() { const s = E(this), r = hRects(s.id); return r.length ? Math.round(r[2]) : parseInt(hAttr(s.id, 'width'), 10) || 0; }, set width(v) { changeAttr(E(this), null, null, 'width', `${v >>> 0}`); },

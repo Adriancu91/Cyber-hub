@@ -168,25 +168,111 @@ const setCookie = (text) => { hSetCookie(S(document).url, text); };
 // ---- location, history, navigator, screen
 
 const urlParts = () => /^([a-z][a-z0-9+.-]*:)(?:\/\/([^/?#]*))?([^?#]*)(\?[^#]*)?(#.*)?$/i.exec(S(document).url) ?? ['', '', '', '', '', ''];
+/** A part of the address changes and the page goes there. */
+const goPart = (i, v) => { if (!S(win).dead) navigate(hUrlSet(S(document).url, i, v)[HREF]); };
 class Location {
   constructor() { illegal(); }
   get href() { S(this); return S(document).url; }
   set href(v) { S(this); navigate(str(v)); }
-  get origin() { const m = urlParts(); return m[2] === undefined ? 'null' : `${m[1]}//${m[2]}`; }
-  get protocol() { return urlParts()[1]; } get host() { return urlParts()[2] ?? ''; } get hostname() { return (urlParts()[2] ?? '').replace(/:\d+$/, ''); }
-  get port() { return /:(\d+)$/.exec(urlParts()[2] ?? '')?.[1] ?? ''; } get pathname() { return urlParts()[3]; }
-  get search() { const x = urlParts()[4] ?? ''; return x === '?' ? '' : x; }
-  get hash() { const x = urlParts()[5] ?? ''; return x === '#' ? '' : x; }
-  set hash(v) { const t = str(v); navigate(t.startsWith('#') ? t : `#${t}`); }
-  assign(u) { if (arguments.length < 1) few(1, arguments.length); navigate(str(u)); }
-  replace(u) { if (arguments.length < 1) few(1, arguments.length); navigate(str(u), true); }
-  reload() { S(this); const f = S(win).frame; if (f) goFrame(f, S(document).url, false); else hNavigate(S(document).url.split('#')[0], 'GET', null, '', true, false, X.byUser, null); }
-  toString() { return this.href; }
+  get origin() { S(this); const m = urlParts(); return m[2] === undefined ? 'null' : `${m[1]}//${m[2]}`; }
+  get protocol() { S(this); return urlParts()[1]; }
+  set protocol(v) {
+    S(this);
+    const t = str(v).replace(/[\t\n\r]/g, '');
+    if (!/^[a-z][a-z0-9+.-]*(:|$)/i.test(t)) fail('SyntaxError', 'This is not a protocol');
+    const u = hUrlSet(S(document).url, PROTOCOL, t);
+    // (Between a site and something else there is no way through this door.)
+    if (u[PROTOCOL] === `${lower(t).split(':')[0]}:` && /^https?:$/.test(u[PROTOCOL]) && !S(win).dead) navigate(u[HREF]);
+  }
+  get host() { S(this); return urlParts()[2] ?? ''; }
+  set host(v) { S(this); goPart(HOST, usv(v)); }
+  get hostname() { S(this); return (urlParts()[2] ?? '').replace(/:\d+$/, ''); }
+  set hostname(v) { S(this); goPart(HOSTNAME, usv(v)); }
+  get port() { S(this); return /:(\d+)$/.exec(urlParts()[2] ?? '')?.[1] ?? ''; }
+  set port(v) { S(this); goPart(PORT, usv(v)); }
+  get pathname() { S(this); return urlParts()[3]; }
+  set pathname(v) { S(this); goPart(PATHNAME, usv(v)); }
+  get search() { S(this); const x = urlParts()[4] ?? ''; return x === '?' ? '' : x; }
+  set search(v) { S(this); goPart(SEARCH, usv(v)); }
+  get hash() { S(this); const x = urlParts()[5] ?? ''; return x === '#' ? '' : x; }
+  set hash(v) {
+    S(this);
+    const t = usv(v);
+    // The same fragment again is nothing new.
+    if (hUrlSet(S(document).url, HASH, t)[HASH] !== this.hash) navigate(t.startsWith('#') ? t : `#${t}`);
+  }
+  /** The origins of the pages around this one, the nearest first. */
+  get ancestorOrigins() {
+    const t = S(this), out = [];
+    for (let f = S(win).dead ? null : frame?.element; f; f = S(docState(f).view).frame) out.push(originText(docState(f)));
+    if (!t.around || t.around.join() !== out.join()) { t.around = out; t.origins = brand(oCreate(win.DOMStringList.prototype), { items: out }); }
+    return t.origins;
+  }
+  assign(u) { S(this); if (arguments.length < 1) few(1, arguments.length); navigate(str(u)); }
+  replace(u) { S(this); if (arguments.length < 1) few(1, arguments.length); navigate(str(u), true); }
+  reload() { S(this); if (S(win).dead) return; const f = S(win).frame; if (f) goFrame(f, S(document).url, false); else hNavigate(S(document).url.split('#')[0], 'GET', null, '', true, false, X.byUser, null); }
+  toString() { S(this); return S(document).url; }
 }
 idl(Location);
-const location = brand(oCreate(Location.prototype), {});
+/** Everything in it is its own and cannot be changed (HTML 7.2.4, "LegacyUnforgeable"); its prototype is fixed. */
+const location = (() => {
+  const own = oCreate(Location.prototype);
+  for (const k of oNames(Location.prototype)) {
+    if (k === 'constructor') continue;
+    const d = oGetDesc(Location.prototype, k);
+    delete Location.prototype[k];
+    d.configurable = false; d.enumerable = true;
+    if ('value' in d) d.writable = false;
+    oDefine(own, k, d);
+  }
+  oDefine(own, 'valueOf', { value: Object.prototype.valueOf });
+  oDefine(own, Symbol.toPrimitive, { value: undefined });
+  return brand(new Proxy(own, { setPrototypeOf: (t, p) => p === Location.prototype, preventExtensions: () => false }), {});
+})();
+
+// ---- Origin (HTML 7.1.1): an origin as an object. State: `o` = the text of `originOf`, "null:…" for the opaque ones
+
+let opaqueOrigins = 0;
+const newOpaque = () => `null:nou${++opaqueOrigins}`;
+/** The origin of an address, or null when it is not one. */
+function addressOrigin(u) { const p = hUrlParse(u, null); return p === null ? null : /^[a-z]+:\/\//.test(p[ORIGIN]) && !p[ORIGIN].startsWith('file:') ? p[ORIGIN] : newOpaque(); }
+/** The origin that an object of the page stands for, or null. */
+function objectOrigin(v) {
+  const s = S(v);
+  if (v instanceof Origin) return s.o;
+  if (v instanceof URL) return addressOrigin(v.href);
+  if (s.api !== undefined) return sameOrigin(S(document), S(s.api.document)) ? originOf(S(s.api.document)) : null;
+  if (s.k === ELEMENT) {
+    if (s.local !== 'a' && (s.local !== 'area' || s.ns !== HTML)) return null;
+    const u = hAttr(s.id, 'href') ?? (s.ns === SVG ? s.self.getAttributeNS('http://www.w3.org/1999/xlink', 'href') : null), r = u === null ? null : hResolve(u, baseUrl(docState(s)));
+    return r === null ? null : addressOrigin(r);
+  }
+  return s.from ?? null;
+}
+class Origin {
+  constructor() { brand(this, { o: newOpaque() }); }
+  static from(v) {
+    if (arguments.length < 1) few(1, arguments.length);
+    const o = typeof v === 'string' ? addressOrigin(usv(v)) : branded(v) ? objectOrigin(v) : null;
+    if (o === null) throw new TypeError('The value has no origin');
+    return brand(oCreate(Origin.prototype), { o });
+  }
+  get opaque() { return S(this).o.startsWith('null:'); }
+  isSameOrigin(other) { const s = S(this); if (!(other instanceof Origin)) throw new TypeError('not an Origin'); return S(other).o === s.o; }
+  isSameSite(other) {
+    const s = S(this);
+    if (!(other instanceof Origin)) throw new TypeError('not an Origin');
+    const { o } = S(other), part = (x) => /^([a-z]+):\/\/(\[.*\]|[^:]*)/.exec(x);
+    if (o === s.o || o.startsWith('null:') || s.o.startsWith('null:')) return o === s.o;
+    const a = part(o), b = part(s.o);
+    return a[1] === b[1] && hSite(a[2]) === hSite(b[2]);
+  }
+}
+idl(Origin);
+
 /** `location = …`: inside the document when only the fragment changes, else the frame or the page is left. */
 function navigate(v, replace = false) {
+  if (S(win).dead) return;
   const doc = S(document), old = doc.url, u = hResolve(usv(v), baseUrl(S(S(X.running).api.document)));
   if (u === null) fail('SyntaxError', `'${v}' is not a valid address`);
   if (u.includes('#') && u.split('#')[0] === old.split('#')[0]) { toFragment(u, replace || u === old); return; }
@@ -234,17 +320,19 @@ function goTo(from, target, u, go, method = 'GET', body = null, type = '') {
 // The entries of this document in the tab's history (the others are the page engine's).
 const entries = [];
 let entryAt = 0;
+/** The state of `history`; when the page is gone nothing of it can be read. */
+const alone = (h) => { const s = S(h); if (S(win).dead) fail('SecurityError', 'The page is gone'); return s; };
 class History {
   constructor() { illegal(); }
-  get length() { S(this); return entries.length + (frame ? 0 : hHistoryOthers()); }
-  get state() { return S(this).state; }
-  get scrollRestoration() { return S(this).restoration; }
-  set scrollRestoration(v) { const t = str(v); if (t === 'auto' || t === 'manual') S(this).restoration = t; }
+  get length() { alone(this); return entries.length + (frame ? 0 : hHistoryOthers()); }
+  get state() { return alone(this).state; }
+  get scrollRestoration() { return alone(this).restoration; }
+  set scrollRestoration(v) { const t = str(v), s = alone(this); if (t === 'auto' || t === 'manual') s.restoration = t; }
   pushState(state, unused, url = null) { if (arguments.length < 2) few(2, arguments.length); changeEntry(S(this), state, url, false); }
   replaceState(state, unused, url = null) { if (arguments.length < 2) few(2, arguments.length); changeEntry(S(this), state, url, true); }
-  back() { S(this); traverse(-1); }
-  forward() { S(this); traverse(1); }
-  go(d = 0) { S(this); const n = d | 0; if (n === 0) location.reload(); else traverse(n); }
+  back() { alone(this); traverse(-1); }
+  forward() { alone(this); traverse(1); }
+  go(d = 0) { alone(this); const n = d | 0; if (n === 0) location.reload(); else traverse(n); }
 }
 idl(History);
 const history = brand(oCreate(History.prototype), { state: null, restoration: 'auto' });
@@ -252,7 +340,7 @@ function changeEntry(h, state, url, replace) {
   if (S(win).dead) fail('SecurityError', 'The page is gone');
   const doc = S(document), data = structuredClone(state);
   let u = doc.url;
-  if (url !== null && url !== undefined) {
+  if (url !== null && url !== undefined && str(url) !== '') {
     const p = hUrlParse(usv(url), baseUrl(doc)), q = hUrlParse(doc.url, null);
     if (p === null || [PROTOCOL, USERNAME, PASSWORD, HOST].some((i) => p[i] !== q[i]) || (!/^(https?|file):$/.test(p[PROTOCOL]) && p[HREF].split('#')[0] !== q[HREF].split('#')[0]) || (p[PROTOCOL] === 'file:' && p[PATHNAME] !== q[PATHNAME])) fail('SecurityError', 'The address belongs to another site');
     u = p[HREF];
@@ -410,14 +498,16 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     postMessage(message, target, transfer) {
       if (arguments.length < 1) few(1, arguments.length);
       if (S(win).dead && S(win).next) return S(win).next.postMessage(message, target, transfer);
-      const from = X.running, m = cloneMessage(message, typeof target === 'object' && target !== null ? target : transfer), origin = originText(S(S(from).api.document));
+      const from = X.running, m = cloneMessage(message, typeof target === 'object' && target !== null ? target : transfer), origin = originText(S(S(from).api.document)), sender = originOf(S(S(from).api.document));
       const to = typeof target === 'object' && target !== null ? target.targetOrigin ?? '/' : target === undefined ? '/' : str(target);
       if (to !== '*' && to !== '/' && hResolve('/', to) === null) fail('SyntaxError', `'${to}' is not an origin`);
       addTimer(() => {
         const here = originText(S(document));
         if (to === '/' ? here !== origin : to !== '*' && (hResolve('/', to) ?? '').replace(/\/$/, '') !== here) return;
         const { data, ports, failed } = receiveMessage(m);
-        dispatch(S(win), win, messageEvent(failed ? 'messageerror' : 'message', { data, ports, origin, source: windowSeenBy(S(document), from) }));
+        const e = messageEvent(failed ? 'messageerror' : 'message', { data, ports, origin, source: windowSeenBy(S(document), from) });
+        S(e).from = sender;
+        dispatch(S(win), win, e);
       }, 0, false, []);
     },
     fetch,
