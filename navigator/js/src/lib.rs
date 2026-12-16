@@ -317,9 +317,10 @@ impl<H: Host> Engine<H> {
     pub fn run_prelude(&mut self, args: &[HostValue]) -> Result<HostValue, JsError> {
         let maker = value::Value::Obj(self.vm.make_native("", 0, vm::make_realm, false));
         self.vm.tracks_rejections = true;
-        let tools: [(&str, u32, vm::NativeTool); 24] = [
+        let tools: [(&str, u32, vm::NativeTool); 25] = [
             ("checkpoint", 0, vm::checkpoint),
             ("here", 0, vm::here),
+            ("tag", 0, vm::tag),
             ("home", 1, vm::home),
             ("rejections", 0, vm::rejections),
             ("handled", 1, vm::promise_handled),
@@ -405,6 +406,7 @@ impl<H: Host> Engine<H> {
         let prog = self.parse_named(source, false, name, first)?;
         prog.text.called(name);
         prog.text.first_line.set(first);
+        prog.text.tag.set(core::mem::take(&mut self.vm.next_tag));
         let mut c = compiler::Compiler::new();
         c.referrer = Some(name.into());
         let code = c.compile_script(&prog, false).map_err(|e| JsError::Unsupported(e.0))?;
@@ -465,6 +467,17 @@ impl<H: Host> Engine<H> {
     /// The answer to `Host::import_later`: the modules of import `id` are all here, or could not be brought.
     pub fn import_arrived(&mut self, id: u32, ok: bool) -> Result<(), JsError> {
         module::import_arrived(&mut self.vm, id, ok).map_err(|e| self.vm.to_js_error(e))
+    }
+
+    /// A number of the host's for the next script or module it gives (0 = none): what `import()` in that code asks for
+    /// can be told apart by it (`import_tag`).
+    pub fn set_script_tag(&mut self, tag: u32) {
+        self.vm.next_tag = tag;
+    }
+
+    /// The tag of the script that asked for import `id`.
+    pub fn import_tag(&self, id: u32) -> u32 {
+        self.vm.imports.iter().find(|x| x.id == id).map_or(0, |x| x.tag)
     }
 
     /// The global object of the realm where import `id` was asked for.

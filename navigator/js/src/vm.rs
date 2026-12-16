@@ -395,6 +395,10 @@ pub struct Vm {
     pub next_import: u32,
     /// Makes the object of a style sheet module (a function of the host's prelude: text, global object, address).
     pub sheet_maker: Option<ObjId>,
+    /// The tag of the next script or module given by the host.
+    pub next_tag: u32,
+    /// Code made now from text belongs to no script (the handlers written in attributes).
+    pub tagless: bool,
     /// The weak collections and references met by the marking under way.
     weak: Vec<ObjId>,
     /// What a script got out of a `WeakRef`: it stays until the work of now ends ("KeepDuringJob").
@@ -542,6 +546,8 @@ impl Vm {
             imports: Vec::new(),
             next_import: 1,
             sheet_maker: None,
+            next_tag: 0,
+            tagless: false,
             weak: Vec::new(),
             kept: Default::default(),
             waits: Vec::new(),
@@ -1000,6 +1006,14 @@ impl Vm {
             Some(n) => n.clone(),
             None => self.script_name.as_str().into(),
         }
+    }
+
+    /// The tag of the script at work (`Engine::set_script_tag`).
+    pub fn running_tag(&self) -> u32 {
+        if self.tagless {
+            return 0;
+        }
+        self.frames.iter().rev().find(|f| f.code.src.name.get().is_some()).map_or(0, |f| f.code.src.tag.get())
     }
 
     /// `error.stack`: the usual text of browsers ("Name: message", then "    at function (address:line:column)").
@@ -5834,6 +5848,7 @@ impl Vm {
             Err(e) => return self.throw("SyntaxError", &e.msg),
         };
         prog.text.called(&self.running_name());
+        prog.text.tag.set(self.running_tag());
         let global = flags & 2 != 0 && !prog.strict;
         let code = match crate::compiler::Compiler::new().compile_eval(&prog, global, flags & 64 != 0) {
             Ok(c) => c,
@@ -5869,6 +5884,7 @@ impl Vm {
             Err(e) => return self.throw("SyntaxError", &e.msg),
         };
         prog.text.called(&self.running_name());
+        prog.text.tag.set(self.running_tag());
         let global = !prog.strict;
         let code = match crate::compiler::Compiler::new().compile_eval(&prog, global, false) {
             Ok(c) => c,
@@ -5894,6 +5910,7 @@ impl Vm {
             Err(e) => return self.throw("SyntaxError", &e.msg),
         };
         prog.text.called(&self.running_name());
+        prog.text.tag.set(self.running_tag());
         self.run_program(&prog)
     }
 
@@ -7217,6 +7234,9 @@ fn run_text(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Va
     };
     prog.text.called(&name);
     prog.text.first_line.set(line);
+    if let Some(Value::Num(n)) = args.get(3) {
+        prog.text.tag.set(*n as u32);
+    }
     vm.run_program(&prog)
 }
 
@@ -7254,6 +7274,15 @@ pub fn home(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Va
 /// `here()` of the prelude: the address of the script at work.
 pub fn here(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
     Ok(Value::str(&vm.running_name()))
+}
+
+/// `tag()` of the prelude: the tag of the script at work (`Engine::set_script_tag`). `tag(true)`: from now on code made
+/// from text has none; `tag(false)`: as before.
+pub fn tag(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    if let Some(Value::Bool(b)) = args.first() {
+        vm.tagless = *b;
+    }
+    Ok(Value::Num(vm.running_tag() as f64))
 }
 
 /// `where(value)` of the prelude, for what was just thrown: "address line column", or undefined.
@@ -7315,7 +7344,7 @@ pub fn nested_script(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) 
     if let Some(r) = args.get(1).and_then(slot_obj).and_then(|g| vm.realm_of_global(g)) {
         vm.switch_realm(r);
     }
-    let r = run_text(vm, Value::Undefined, &[Value::Str(src), args.get(2).cloned().unwrap_or(Value::str("")), args.get(3).cloned().unwrap_or(Value::Num(1.0))], None);
+    let r = run_text(vm, Value::Undefined, &[Value::Str(src), args.get(2).cloned().unwrap_or(Value::str("")), args.get(3).cloned().unwrap_or(Value::Num(1.0)), args.get(4).cloned().unwrap_or(Value::Undefined)], None);
     vm.switch_realm(saved);
     r
 }

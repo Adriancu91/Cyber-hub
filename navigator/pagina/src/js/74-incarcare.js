@@ -155,7 +155,7 @@ function frameAllowed(a, s) {
 }
 const credentialsOf = (s, cors) => (cors === null ? 'include' : lower(cors) === 'use-credentials' ? 'include' : 'same-origin');
 
-if (!frame) hOn('bring', (id, kind, url, a, b, el) => {
+if (!frame) hOn('bring', (id, kind, url, a, b, el, tag) => {
   const give = (ok, x) => {
     if (!ok) { hGot(id, false); return; }
     const m = typeOf(x.headers);
@@ -186,7 +186,7 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el) => {
   const outer = el === true ? S(a).worker : null;
   if (outer !== null) el = null;
   const s = el === null || el === undefined ? null : S(wrap(el)), cors = s ? hAttr(s.id, 'crossorigin') : null, policy = s ? lower(hAttr(s.id, 'referrerpolicy') ?? '') : '';
-  const r = { url, doc: outer !== null ? S(S(S(a).parent).api.document) : kind === 'module' ? S(S(a).api.document) : docState(s), referrerPolicy: REFERRER_POLICIES.has(policy) ? policy : '', ...(s ? scriptFacts(s) : {}) };
+  const r = { url, doc: outer !== null ? S(S(S(a).parent).api.document) : kind === 'module' ? S(S(a).api.document) : docState(s), referrerPolicy: REFERRER_POLICIES.has(policy) ? policy : '', ...(s ? scriptFacts(s) : X.facts[tag] ?? {}) };
   if (kind === 'module') Object.assign(r, { mode: 'cors', dest: b === 1 ? 'json' : b === 5 ? 'style' : b === 2 ? 'text' : 'script', credentials: cors !== null && lower(cors) === 'use-credentials' ? 'include' : 'same-origin' });
   else Object.assign(r, { mode: cors === null ? 'no-cors' : 'cors', dest: 'script', credentials: credentialsOf(s, cors) });
   if (outer !== null) {
@@ -207,11 +207,14 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el) => {
 /** What the policy wants to know of the element that asks for a file. */
 const scriptFacts = (s) => (X.policed ? { nonce: nonceOf(s), integrity: hAttr(s.id, 'integrity') ?? '', byParser: !!s.byParser } : {});
 /** A script or a module at an address that does not go over the network (`data:`, `blob:`). */
-if (!frame) hOn('mayBring', (kind, url, a, b, el) => {
+if (!frame) hOn('mayBring', (kind, url, a, b, el, tag) => {
   if (!X.policed || kind === 'frame') return true;
   const outer = el === true ? S(a).worker : null, s = el === null || el === undefined || el === true ? null : S(wrap(el)), d = outer !== null ? S(S(S(a).parent).api.document) : kind === 'module' ? S(S(a).api.document) : docState(s);
-  return !policyStops(d, { dest: outer !== null && b === 0 ? (outer === 'shared' ? 'sharedworker' : 'worker') : kind !== 'module' ? 'script' : b === 1 ? 'json' : b === 5 ? 'style' : b === 2 ? 'text' : 'script', ...(s ? scriptFacts(s) : {}) }, hUrlParse(url, null) ?? [], url);
+  return !policyStops(d, { dest: outer !== null && b === 0 ? (outer === 'shared' ? 'sharedworker' : 'worker') : kind !== 'module' ? 'script' : b === 1 ? 'json' : b === 5 ? 'style' : b === 2 ? 'text' : 'script', ...(s ? scriptFacts(s) : X.facts[tag] ?? {}) }, hUrlParse(url, null) ?? [], url);
 });
+/** What `import()` in a script takes from it ("descendant script fetch options"): a number in `X.facts`, 0 = nothing. */
+function scriptTag(s) { const nonce = nonceOf(s); return nonce === '' && !X.policed ? 0 : X.facts.push({ nonce, byParser: !!s.byParser }) - 1; }
+if (!frame) hOn('scriptTag', (id) => scriptTag(S(wrap(id))));
 /** A page that was not shown: its own policy says where to tell it. */
 function lateReports(a, p, name, s) {
   const d = { url: a.url, id: -1, csp: [p], referrer: a.referrer ?? '', status: a.status, view: null, origin: originOfUrl(a.url), fallbackBase: a.url }, above = S(docState(s).view);

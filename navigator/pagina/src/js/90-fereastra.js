@@ -28,7 +28,7 @@ function addTimer(f, delay, repeat, args, nested = 0) {
   if (S(win)?.closing) return id;
   const t = { id, win, f, ms, repeat, args, at: hNow() + ms, nested };
   // Text run later belongs to the script that gave it.
-  if (typeof f === 'string') { const from = newRealm.here(); if (from !== '' && !X.muted.has(from)) t.from = from; }
+  if (typeof f === 'string') { const from = newRealm.here(); if (from !== '' && !X.muted.has(from)) t.from = from; t.tag = newRealm.tag(); }
   timers.set(id, t);
   planTimer(t.at, t);
   return id;
@@ -86,7 +86,7 @@ function runTimer() {
       // All the frames drawn together have the same time.
       if (t.frame) { if (X.frameAt !== t.at) { X.frameAt = t.at; X.frameNow = hNow(); } rApply(t.f, outside(t.win), [w.api.now(X.frameNow)]); } else rApply(t.f, outside(t.win), t.args);
     }
-    else w.api.run(t.f, t.from);
+    else w.api.run(t.f, t.from, 1, t.tag);
   } catch (x) { reportException(x, t.page ? homeOf(t.f, t.win) : t.win); } finally { if (t.page) X.depth--; X.nesting = 0; X.running = running; }
   return true;
 }
@@ -518,7 +518,7 @@ brand(win, {
   api: {
     state: pageState, report: (e, at) => reportException(e, win, at), Function, now: performanceNow,
     /** A script of the page, as text: where it comes from (else this page), its line there. */
-    run(text, from = S(document).url, line = 1) { const r = X.running; X.running = win; X.depth++; try { newRealm.script(text, win, from, line); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
+    run(text, from = S(document).url, line = 1, tag = 0) { const r = X.running; X.running = win; X.depth++; try { newRealm.script(text, win, from, line, tag); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
     evaluate(text) { const r = X.running; X.running = win; X.compiling = true; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; X.compiling = false; } },
     mayCompile, violation: tellViolation,
     event: (name, type, init) => makeEvent(win[name], type, init),

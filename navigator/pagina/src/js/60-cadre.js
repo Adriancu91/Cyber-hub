@@ -257,8 +257,8 @@ function goFrame(s, url, first, how = {}) {
     if (!s.tab && !reaches(docState(s), S(S(s.frame).api.document))) addTimer(() => dispatch(s, s.self, makeEvent(Event, 'load')), 0, false, []);
     return;
   }
-  // A page given as text is read again from the same text.
-  if (how.reload && s.entry?.text !== undefined && s.entry.url === url) { queueFrame(s, url, s.entry.text, s.entry.type, how); return; }
+  // A page given as text is read again from the same text (not one written by a `javascript:` address).
+  if (how.reload && s.entry?.text !== undefined && s.entry.url === url && !s.entry.script) { queueFrame(s, url, s.entry.text, s.entry.type, how); return; }
   if (url.startsWith('data:')) {
     // (Nobody may take a whole tab to such an address.)
     if (s.tab) return;
@@ -339,7 +339,7 @@ function openFrame(token, ok, contentType, url) {
     Object.assign(e, { doc, url: address });
     S(s.frame).api.remember(e.state);
     d.restored = !f.reload;
-  } else record(s, first || f.replace || (address === S(S(old).api.document).url && !f.script && f.method === 'GET' && sameOrigin(f.by, S(S(old).api.document))), address, doc, { text: f.text ?? undefined, type: f.contentType ?? undefined, by: f.by });
+  } else record(s, first || f.replace || (address === S(S(old).api.document).url && !f.script && f.method === 'GET' && sameOrigin(f.by, S(S(old).api.document))), address, doc, { text: f.text ?? undefined, type: f.contentType ?? undefined, by: f.by, script: f.script });
   if (answer) { d.referrer = answer.referrer ?? ''; d.policy = headerPolicy(headerOf(answer.headers, 'referrer-policy')); d.modified = headerOf(answer.headers, 'last-modified'); d.refresh = headerOf(answer.headers, 'refresh'); d.keyed = /^\s*\?1\s*(?:;|$)/.test(headerOf(answer.headers, 'origin-agent-cluster') ?? '') && S(s.frame).api.document.defaultView.isSecureContext; }
   else { d.policy = policyOf(from); d.referrer = referrerText(referrerUrl(f.by), f.policy || policyOf(f.by), hUrlParse(/^https?:/.test(address) ? address : referrerUrl(f.by), null) ?? []) ?? ''; }
   d.cspBox = cspBox;

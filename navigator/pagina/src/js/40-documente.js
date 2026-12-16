@@ -634,5 +634,5 @@ function startScript(s, parser) {
   const doc = docState(s), before = doc.currentScript;
   doc.currentScript = rootState(s).host ? null : s.self;
   if (parser) doc.parserScript = (doc.parserScript ?? 0) + 1;
-  try { S(doc.view).api.run(childText(s)); } finally { doc.currentScript = before; if (parser && doc.parserScript > 0) doc.parserScript--; }
+  try { S(doc.view).api.run(childText(s), undefined, undefined, scriptTag(s)); } finally { doc.currentScript = before; if (parser && doc.parserScript > 0) doc.parserScript--; }
 }
