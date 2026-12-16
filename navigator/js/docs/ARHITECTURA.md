@@ -73,4 +73,5 @@ text sursă (UTF-8 de la gazdă)
   - **Memoria** e chiar conținutul `ArrayBuffer`-ului văzut de scripturi. Cât rulează o instanță, datele ei și memoria sunt luate din obiecte (`Run::enter`) și puse la loc înainte de orice apel în JavaScript (`Run::leave`).
   - **Colectorul** poate lucra cât o funcție importată rulează JavaScript: instanțele la lucru și referințele din stivă sunt rădăcini (`Store::roots`).
   - **Limite:** 20 000 de apeluri unul în altul, 32 MB de stivă, o memorie cât jumătate din `max_memory_bytes`, tabele de cel mult 10 milioane de locuri; tot ce trece de ele e o eroare JavaScript. O ramură din patru se scade din bugetul de pași.
-  - **Lipsesc:** excepțiile (`throw`, `try_table`), obiectele cu curățare automată (`struct`, `array`), memoria împărțită între fire, modulele aduse cu `import`.
+  - **Excepțiile:** o funcție are o listă de locuri păzite (`Handler`); la o aruncare, `unwind` caută în cadrul de acum, apoi în cele dinainte. O oprire („trap”) nu poate fi prinsă de programul compilat, ca în standard.
+  - **Lipsesc:** obiectele cu curățare automată (`struct`, `array`), memoria împărțită între fire, modulele aduse cu `import`.

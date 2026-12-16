@@ -262,6 +262,10 @@ pub enum Op {
     I64SatF32U,
     I64SatF64S,
     I64SatF64U,
+    /// Throws an exception: its tag `b`, its values from slot `a`; the one in slot `a`; the one kept in the hidden slot `a`.
+    Throw,
+    ThrowRef,
+    Rethrow,
     /// The vector instruction `x`; what does not fit is in the `Number` before it.
     Simd,
     /// The high half of slot `d`: the 64 bits `a` (low) and `b` (high).
@@ -288,8 +292,31 @@ pub struct Ins {
     pub b: u32,
 }
 
+/// What happens to an exception thrown by the instructions `from .. to`.
+pub struct Handler {
+    pub from: u32,
+    pub to: u32,
+    pub catches: Vec<Catch>,
+    /// It is passed on to the handlers that begin at this instruction or before (`delegate`); 0 = out of the function.
+    pub pass: Option<u32>,
+}
+
+/// One kind of exception caught: those with a tag, or all.
+#[derive(Clone, Copy)]
+pub struct Catch {
+    pub tag: Option<u32>,
+    /// Where it goes on, and the slot where the values of the exception go, then (with `keep`) the exception itself.
+    pub to: u32,
+    pub slot: u32,
+    pub keep: bool,
+    /// The hidden slot that keeps the exception for `rethrow`.
+    pub hidden: Option<u32>,
+}
+
 pub struct Code {
     pub ins: Vec<Ins>,
+    /// The inner ones first.
+    pub handlers: Vec<Handler>,
     pub params: usize,
     /// The locals with the parameters.
     pub locals: usize,
@@ -418,7 +445,7 @@ fn with_number(op: Op, n: i64) -> Option<(Op, u32)> {
 
 /// Is this byte an instruction at all?
 pub fn is_op(b: u8) -> bool {
-    matches!(b, 0x00..=0x05 | 0x08 | 0x0a..=0x15 | 0x18..=0x1c | 0x1f..=0x26 | 0x28..=0xc4 | 0xd0..=0xd6 | 0xfb..=0xfd)
+    matches!(b, 0x00..=0x15 | 0x18..=0x1c | 0x1f..=0x26 | 0x28..=0xc4 | 0xd0..=0xd6 | 0xfb..=0xfd)
 }
 
 #[derive(Clone, Copy)]
@@ -441,6 +468,11 @@ struct Ctl {
     patches: Vec<usize>,
     skip: Option<usize>,
     inits: usize,
+    /// For `try`: the handler being made (its hidden slot).
+    hidden: u32,
+    catches: Vec<Catch>,
+    /// The end of the part the handler watches, once known.
+    watched: Option<u32>,
 }
 
 pub struct Maker<'a> {
@@ -463,6 +495,9 @@ pub struct Maker<'a> {
     most: usize,
     /// Does the function at hand use vectors?
     vectors: bool,
+    handlers: Vec<Handler>,
+    /// How many hidden slots the function needs.
+    hidden: u32,
 }
 
 impl<'a> Maker<'a> {
@@ -482,6 +517,8 @@ impl<'a> Maker<'a> {
             number: None,
             most: 0,
             vectors: false,
+            handlers: Vec::new(),
+            hidden: 0,
         }
     }
 
@@ -498,6 +535,8 @@ impl<'a> Maker<'a> {
         self.def = None;
         self.number = None;
         self.most = 0;
+        self.hidden = 0;
+        self.handlers.clear();
         self.vectors = ft.params.contains(&VT::V128) || ft.results.contains(&VT::V128);
         for _ in 0..r.count()? {
             let n = r.u32()? as usize;
@@ -514,7 +553,7 @@ impl<'a> Maker<'a> {
             }
         }
         let results = ft.results.len();
-        self.ctl.push(Ctl { op: 0x02, sig: ft.clone(), height: 0, dead: false, live: true, target: 0, patches: Vec::new(), skip: None, inits: 0 });
+        self.ctl.push(Ctl { op: 0x02, sig: ft.clone(), height: 0, dead: false, live: true, target: 0, patches: Vec::new(), skip: None, inits: 0, hidden: 0, catches: Vec::new(), watched: None });
         while !self.ctl.is_empty() {
             let op = r.u8()?;
             self.op(op, &mut r)?;
@@ -522,7 +561,16 @@ impl<'a> Maker<'a> {
         if !r.done() {
             return bad("operators remaining after end of function");
         }
-        let size = (self.locals.len() + self.most).max(results).max(ft.params.len()) + 1;
+        // The hidden slots come last.
+        let first = (self.locals.len() + self.most).max(results).max(ft.params.len()) + 1;
+        let size = first + self.hidden as usize;
+        for i in self.code.iter_mut().filter(|i| i.op == Op::Rethrow) {
+            i.a += first as u32;
+        }
+        let mut handlers = core::mem::take(&mut self.handlers);
+        for c in handlers.iter_mut().flat_map(|h| &mut h.catches) {
+            c.hidden = c.hidden.map(|h| h + first as u32);
+        }
         if size > MOST_SLOTS {
             return bad("function too large");
         }
@@ -540,7 +588,7 @@ impl<'a> Maker<'a> {
                 };
             }
         }
-        Ok(Code { ins, params: ft.params.len(), locals: self.locals.len(), size: size + high, high })
+        Ok(Code { ins, handlers, params: ft.params.len(), locals: self.locals.len(), size: size + high, high })
     }
 
     // ------------------------------------------------------------------ the stack
@@ -675,7 +723,7 @@ impl<'a> Maker<'a> {
     fn begin(&mut self, op: u8, sig: Rc<FuncType>, skip: Option<usize>) {
         let live = self.live();
         let height = self.st.len();
-        self.ctl.push(Ctl { op, sig: sig.clone(), height, dead: false, live, target: self.code.len(), patches: Vec::new(), skip, inits: self.inits.len() });
+        self.ctl.push(Ctl { op, sig: sig.clone(), height, dead: false, live, target: self.code.len(), patches: Vec::new(), skip, inits: self.inits.len(), hidden: 0, catches: Vec::new(), watched: None });
         self.push_all(&sig.params);
         self.settled = self.settled.max(self.st.len());
     }
@@ -793,6 +841,10 @@ impl<'a> Maker<'a> {
             return bad("type mismatch: if without else");
         }
         self.undo_inits(c.inits);
+        if matches!(c.op, 0x06 | 0x07 | 0x19 | 0x1f) && c.live {
+            let to = c.watched.unwrap_or(self.code.len() as u32);
+            self.handlers.push(Handler { from: c.target as u32, to, catches: c.catches, pass: None });
+        }
         for i in c.patches.into_iter().chain(c.skip) {
             self.patch(i);
         }
@@ -953,6 +1005,13 @@ impl<'a> Maker<'a> {
         t.ok_or_else(|| "unknown type".into())
     }
 
+    fn tag(&self, t: u32) -> Bad<Rc<FuncType>> {
+        match self.m.tags.get(t as usize).and_then(|t| self.types.func_type(*t)) {
+            Some(t) => Ok(t.clone()),
+            None => bad("unknown tag"),
+        }
+    }
+
     fn tail(&mut self, ft: &FuncType) -> Bad<()> {
         let want = self.ctl.first().map(|c| c.sig.clone()).unwrap_or_default();
         if ft.results.len() != want.results.len() || !ft.results.iter().zip(&want.results).all(|(a, b)| self.types.sub(*a, *b)) {
@@ -1030,6 +1089,134 @@ impl<'a> Maker<'a> {
                 self.undo_inits(inits);
                 self.push_all(&sig.params);
                 self.settled = self.settled.max(self.st.len());
+            }
+            0x06 => {
+                let sig = self.block_type(r)?;
+                self.settle_from(0);
+                self.pop_all(&sig.params)?;
+                // (So that no two blocks with handlers begin at the same instruction.)
+                self.emit(Op::Same, 0, 0, 0, 0);
+                let hidden = self.hidden;
+                self.hidden += 1;
+                self.begin(op, sig, None);
+                if let Some(c) = self.ctl.last_mut() {
+                    c.hidden = hidden;
+                }
+            }
+            0x07 | 0x19 => {
+                let tag = if op == 0x07 { Some(r.u32()?) } else { None };
+                let (sig, height, from) = match self.ctl.last() {
+                    Some(c) if matches!(c.op, 0x06 | 0x07) => (c.sig.clone(), c.height, c.op),
+                    _ => return bad("catch without try"),
+                };
+                let values = match tag {
+                    Some(t) => self.tag(t)?.params.clone(),
+                    None => Vec::new(),
+                };
+                self.pop_all(&sig.results)?;
+                if self.st.len() != height {
+                    return bad("type mismatch: values remaining on stack at end of block");
+                }
+                let here = self.code.len() as u32;
+                if self.live() {
+                    self.emit(Op::Br, 0, 0, 0, 0);
+                    let i = self.code.len() - 1;
+                    if let Some(c) = self.ctl.last_mut() {
+                        c.patches.push(i);
+                    }
+                }
+                let (slot, to) = (self.slot(height), self.code.len() as u32);
+                let inits = self.ctl.last().map_or(0, |c| c.inits);
+                if let Some(c) = self.ctl.last_mut() {
+                    if from == 0x06 {
+                        c.watched = Some(here);
+                    }
+                    c.op = op;
+                    c.dead = false;
+                    c.catches.push(Catch { tag, to, slot, keep: false, hidden: Some(c.hidden) });
+                }
+                self.undo_inits(inits);
+                self.push_all(&values);
+                self.settled = self.settled.max(self.st.len());
+            }
+            0x18 => {
+                let l = r.u32()?;
+                match self.ctl.last() {
+                    Some(c) if c.op == 0x06 => {}
+                    _ => return bad("delegate without try"),
+                }
+                let Some(at) = (self.ctl.len() - 1).checked_sub(1 + l as usize) else { return bad("unknown label") };
+                let pass = if at == 0 { 0 } else { self.ctl[at].target as u32 };
+                let n = self.handlers.len();
+                self.end()?;
+                if let Some(h) = self.handlers.get_mut(n) {
+                    h.pass = Some(pass);
+                }
+            }
+            0x08 => {
+                let t = r.u32()?;
+                let ft = self.tag(t)?;
+                let a = self.pop_all(&ft.params)?;
+                self.emit(Op::Throw, 0, 0, a, t);
+                self.stop();
+            }
+            0x09 => {
+                let l = r.u32()?;
+                let Some(at) = self.ctl.len().checked_sub(1 + l as usize) else { return bad("unknown label") };
+                if !matches!(self.ctl[at].op, 0x07 | 0x19) {
+                    return bad("rethrow not within a catch");
+                }
+                let h = self.ctl[at].hidden;
+                self.emit(Op::Rethrow, 0, 0, h, 0);
+                self.stop();
+            }
+            0x0a => {
+                let a = self.pop(VT::Ref { null: true, heap: Heap::Exn })?;
+                self.emit(Op::ThrowRef, 0, 0, a, 0);
+                self.stop();
+            }
+            0x1f => {
+                let sig = self.block_type(r)?;
+                self.settle_from(0);
+                self.pop_all(&sig.params)?;
+                let live = self.live();
+                let over = self.code.len();
+                self.emit(Op::Br, 0, 0, 0, 0);
+                let mut catches = Vec::new();
+                let exn = VT::Ref { null: false, heap: Heap::Exn };
+                for _ in 0..r.count()? {
+                    let k = r.u8()?;
+                    let tag = match k {
+                        0 | 1 => Some(r.u32()?),
+                        2 | 3 => None,
+                        _ => return bad("malformed catch clause"),
+                    };
+                    let (at, ts) = self.label(r.u32()?)?;
+                    let mut values = match tag {
+                        Some(t) => self.tag(t)?.params.clone(),
+                        None => Vec::new(),
+                    };
+                    if k & 1 == 1 {
+                        values.push(exn);
+                    }
+                    if values.len() != ts.len() || !values.iter().zip(&ts).all(|(a, b)| self.types.sub(*a, *b)) {
+                        return bad("type mismatch: values of a catch clause");
+                    }
+                    // Where the exception lands: its values in place, the branch to the label.
+                    let slot = self.slot(self.st.len());
+                    self.most = self.most.max(self.st.len() + values.len());
+                    self.vectors |= values.contains(&VT::V128);
+                    catches.push(Catch { tag, to: self.code.len() as u32, slot, keep: k & 1 == 1, hidden: None });
+                    self.go(at, values.len(), slot);
+                }
+                if live {
+                    self.patch(over);
+                }
+                self.emit(Op::Same, 0, 0, 0, 0);
+                self.begin(op, sig, None);
+                if let Some(c) = self.ctl.last_mut() {
+                    c.catches = catches;
+                }
             }
             0x0b => self.end()?,
             0x0c => {
@@ -1374,7 +1561,6 @@ impl<'a> Maker<'a> {
                 _ => return bad("illegal opcode"),
             },
             0xfc => self.more(r)?,
-            0x08 | 0x0a | 0x1f => return bad("exceptions are not supported yet"),
             0xfd => {
                 let x = r.u32()?;
                 match simd::kind(x) {

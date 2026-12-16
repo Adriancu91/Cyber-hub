@@ -129,3 +129,20 @@ fn vectors_go_through_calls() {
       print(x.go(10), name(() => x.add(1, 2)));";
     assert_eq!(out(code), "18 TypeError");
 }
+
+#[test]
+fn exceptions_are_thrown_and_caught() {
+    // The new form (`try_table`), the old one (`try` … `catch_all`, `rethrow`), and what reaches the scripts.
+    let code = "const x = run({ a: { f() { throw new RangeError('js'); } } },
+        part(1, [[0x60, 1, I, 0], [0x60, 0, 1, I], [0x60, 0, 0]]), part(2, [[...str('a'), ...str('f'), 0, 2]]), part(3, [1, 1, 1, 1, 1]), part(13, [[0, 0]]),
+        part(7, [[...str('own'), 0, 1], [...str('all'), 0, 2], [...str('again'), 0, 3], [...str('out'), 0, 4], [...str('deep'), 0, 5], [...str('t'), 4, 0]]),
+        part(10, [body([], 2, I, 0x1f, 0x40, 1, 0, 0, 0, 0x41, 42, 8, 0, 0x0b, 0x41, 1, 0x0b),
+          body([], 6, I, 0x10, 0, 0x41, 1, 0x19, 0x41, 2, 0x0b),
+          body([], 6, 0x40, 0x10, 0, 0x19, 9, 0, 0x0b, 0x41, 5),
+          body([], 0x41, 7, 8, 0),
+          body([], 6, I, 0x10, 4, 7, 0, 0x41, 1, 0x6a, 0x0b)]));
+      const why = (f) => { try { return f(); } catch (e) { return e; } };
+      const e = why(x.out);
+      print(x.own(), x.all(), why(x.again).message, e instanceof WebAssembly.Exception, e.is(x.t), e.getArg(x.t, 0), x.deep());";
+    assert_eq!(out(code), "42 2 js true true 7 8");
+}

@@ -125,6 +125,12 @@ pub struct Store {
 }
 
 impl Store {
+    /// A reference to a value kept here.
+    fn keep(&mut self, v: Value) -> u64 {
+        self.values.push(v);
+        VALUE << TAG | (self.values.len() - 1) as u64
+    }
+
     /// What the functions at work hold: their instances, and every reference on the stack. (The slots do not say which
     /// of them are references: a number that looks like one only keeps an object a little longer.)
     pub fn roots(&self, out: &mut Vec<Value>) {
@@ -378,6 +384,8 @@ enum Next {
     Other(Ins),
     OnMemory(u32),
     Tired,
+    /// An exception: the instruction.
+    Throw(Ins),
     Trap(&'static str),
 }
 
@@ -540,7 +548,7 @@ fn run_frames(vm: &mut Vm, run: &mut Run, base: usize, start: u32) -> Res<()> {
     let mut code: Rc<Code>;
     let Some(first) = run.cur.as_ref().map(|c| c.id) else { return Ok(()) };
     let mut todo: Option<(Result<u32, u64>, usize)> = Some((Ok(start), base));
-    code = Rc::new(Code { ins: Vec::new(), params: 0, locals: 0, size: 0, high: 0 });
+    code = Rc::new(Code { ins: Vec::new(), handlers: Vec::new(), params: 0, locals: 0, size: 0, high: 0 });
     // The instance whose frame comes back when a call ends.
     let mut here = first;
     let mut started = false;
@@ -607,9 +615,25 @@ fn run_frames(vm: &mut Vm, run: &mut Run, base: usize, start: u32) -> Res<()> {
                     pc = 0;
                 }
                 Found::Host(v, t) => {
-                    call_host(vm, run, v, t, at, (fp + code.size).max(at))?;
+                    let r = call_host(vm, run, v, t, at, (fp + code.size).max(at));
                     if !started {
-                        return Ok(());
+                        return r;
+                    }
+                    if let Err(e) = r {
+                        if vm.fatal.is_some() {
+                            return Err(e);
+                        }
+                        if core::mem::take(&mut tail) {
+                            match frames.pop() {
+                                Some(f) => {
+                                    vm.wasm.depth -= 1;
+                                    (here, code, pc, fp, back) = (f.inst, f.code, f.pc, f.fp, f.back);
+                                }
+                                None => return Err(e),
+                            }
+                        }
+                        unwind(vm, run, &mut frames, (&mut here, &mut code, &mut pc, &mut fp, &mut back), e)?;
+                        continue;
                     }
                     if core::mem::take(&mut tail) {
                         // As if the function had returned.
@@ -716,7 +740,103 @@ fn run_frames(vm: &mut Vm, run: &mut Run, base: usize, start: u32) -> Res<()> {
                 breath = BREATH;
                 vm.charge_n(BREATH as u64 / 4)?;
             }
+            Next::Throw(i) => {
+                let e = thrown(vm, run, &code, i, fp)?;
+                unwind(vm, run, &mut frames, (&mut here, &mut code, &mut pc, &mut fp, &mut back), e)?;
+            }
             Next::Trap(m) => return trap(vm, m),
+        }
+    }
+}
+
+/// The value that the instruction `i` throws.
+fn thrown(vm: &mut Vm, run: &Run, code: &Code, i: Ins, fp: usize) -> Res<Value> {
+    let at = fp + i.a as usize;
+    if i.op != Op::Throw {
+        return match run.stack[at] {
+            0 => trap(vm, "null exception reference"),
+            r => Ok(vm.wasm.value(r)),
+        };
+    }
+    let Some(tag) = run.cur.as_ref().and_then(|c| c.inst.tags.get(i.b as usize)).copied() else { return trap(vm, "unknown tag") };
+    let n = super::tag_type(vm, tag).map_or(0, |t| t.params.len());
+    if vm.intr.wasm[super::JSTAG] == Some(tag) {
+        // The tag of JavaScript: the value itself is thrown.
+        return Ok(vm.wasm.value(run.stack[at]));
+    }
+    let values = (0..n).map(|k| run.stack[at + k] as u128 | if code.high > 0 { (run.stack[at + k + code.high] as u128) << 64 } else { 0 }).collect();
+    Ok(Value::Obj(super::new_exception(vm, tag, values)))
+}
+
+type Place<'a> = (&'a mut ObjId, &'a mut Rc<Code>, &'a mut usize, &'a mut usize, &'a mut usize);
+
+/// Looks for what catches the exception `e`, in the frame at hand and in those before it; if nothing does, it goes on
+/// to the caller of the module.
+fn unwind(vm: &mut Vm, run: &mut Run, frames: &mut Vec<Frame>, (here, code, pc, fp, back): Place, e: Value) -> Res<()> {
+    let exception = if let Value::Obj(o) = &e { super::exception_of(vm, *o) } else { None };
+    let tag = exception.as_ref().map(|x| x.0).or(vm.intr.wasm[super::JSTAG]);
+    loop {
+        if run.cur.as_ref().map(|c| c.id) != Some(*here) {
+            run.leave(vm);
+            run.enter(vm, *here);
+        }
+        let at = (*pc as u32).saturating_sub(1);
+        let mut limit = u32::MAX;
+        let mut found = None;
+        for h in &code.handlers {
+            if at < h.from || at >= h.to || h.from > limit || limit == 0 {
+                continue;
+            }
+            if let Some(p) = h.pass {
+                limit = p;
+                continue;
+            }
+            let tags = run.cur.as_ref().map(|c| &c.inst.tags);
+            let fits = |c: &&super::code::Catch| c.tag.is_none_or(|t| tags.and_then(|l| l.get(t as usize)).copied() == tag);
+            if let Some(c) = h.catches.iter().find(fits) {
+                found = Some(*c);
+                break;
+            }
+        }
+        if let Some(c) = found {
+            let mut to = *fp + c.slot as usize;
+            let kept = match &e {
+                // (Not to be taken for a null reference.)
+                Value::Null => vm.wasm.keep(Value::Null),
+                v => to_ref(vm, v),
+            };
+            if c.tag.is_some() {
+                match &exception {
+                    Some((_, values)) => {
+                        for v in values {
+                            run.stack[to] = *v as u64;
+                            if code.high > 0 {
+                                run.stack[to + code.high] = (*v >> 64) as u64;
+                            }
+                            to += 1;
+                        }
+                    }
+                    None => {
+                        run.stack[to] = to_ref(vm, &e);
+                        to += 1;
+                    }
+                }
+            }
+            if c.keep {
+                run.stack[to] = kept;
+            }
+            if let Some(h) = c.hidden {
+                run.stack[*fp + h as usize] = kept;
+            }
+            *pc = c.to as usize;
+            return Ok(());
+        }
+        match frames.pop() {
+            Some(f) => {
+                vm.wasm.depth -= 1;
+                (*here, *code, *pc, *fp, *back) = (f.inst, f.code, f.pc, f.fp, f.back);
+            }
+            None => return Err(e),
         }
     }
 }
@@ -1085,6 +1205,7 @@ fn step(vm: &mut Vm, run: &mut Run, code: &Code, pc: &mut usize, fp: usize, brea
                     r[i.d as usize + code.high] = r[from + code.high];
                 }
                 Op::ConstHigh => r[i.d as usize + code.high] = i.a as u64 | (i.b as u64) << 32,
+                Op::Throw | Op::ThrowRef | Op::Rethrow => out!(Next::Throw(i)),
                 Op::Simd => if !vector(&i, &ins[p.saturating_sub(3)..p - 1], r, code.high, mem) { out!(Next::Trap(OOB)) },
                 Op::Return => out!(Next::Return(i.a, i.b)),
                 Op::Call => {

@@ -294,7 +294,7 @@ pub struct Intrinsics {
     pub temporal_protos: Vec<Option<ObjId>>,
     pub throw_type_error: Option<ObjId>,
     /// The prototypes of the objects of WebAssembly (`wasm`).
-    pub wasm: [Option<ObjId>; 6],
+    pub wasm: [Option<ObjId>; 8],
     pub eval: Option<ObjId>,
 }
 

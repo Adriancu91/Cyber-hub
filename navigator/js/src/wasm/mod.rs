@@ -29,6 +29,8 @@ pub enum W {
     Table(Table),
     Global(Global),
     Tag(u32),
+    /// A thrown exception: its tag and its values.
+    Exception { tag: ObjId, values: Vec<u128> },
     /// The function (`exec::func_ref`) behind a function object.
     Func(u64),
 }
@@ -40,6 +42,11 @@ impl W {
         match self {
             W::Module(_) | W::Instance(None) | W::Tag(_) => {}
             W::Func(r) => add(*r),
+            W::Exception { tag, values } => {
+                // (The types say which values are references; a number that looks like one only keeps an object longer.)
+                values.iter().for_each(|v| add(*v as u64));
+                out.push(Value::Obj(*tag));
+            }
             W::Global(g) if matches!(g.ty.ty, VT::Ref { .. }) => add(g.v as u64),
             W::Global(_) => {}
             W::Table(t) => t.items.iter().for_each(|r| add(*r)),
@@ -72,6 +79,9 @@ const MEMORY: usize = 2;
 const TABLE: usize = 3;
 const GLOBAL: usize = 4;
 const TAG: usize = 5;
+const EXCEPTION: usize = 6;
+/// The tag of the values thrown by JavaScript (`WebAssembly.JSTag`).
+pub const JSTAG: usize = 7;
 
 fn arg(args: &[Value], i: usize) -> Value {
     args.get(i).cloned().unwrap_or(Value::Undefined)
@@ -860,6 +870,108 @@ fn new_tag(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) -> Res<Val
     Ok(Value::Obj(vm.alloc(Object::new(p, Kind::Wasm(Box::new(W::Tag(t)))))))
 }
 
+// ---------------------------------------------------------------------- Exception
+
+pub fn tag_type(vm: &Vm, tag: ObjId) -> Option<Rc<FuncType>> {
+    match w_of(vm, tag) {
+        Some(W::Tag(t)) => vm.wasm.types.func_type(*t).cloned(),
+        _ => None,
+    }
+}
+
+pub fn new_exception(vm: &mut Vm, tag: ObjId, values: Vec<u128>) -> ObjId {
+    make(vm, EXCEPTION, W::Exception { tag, values })
+}
+
+pub fn exception_of(vm: &Vm, o: ObjId) -> Option<(ObjId, Vec<u128>)> {
+    match w_of(vm, o) {
+        Some(W::Exception { tag, values }) => Some((*tag, values.clone())),
+        _ => None,
+    }
+}
+
+fn tag_argument(vm: &mut Vm, v: &Value) -> Res<(ObjId, Rc<FuncType>)> {
+    if let Value::Obj(o) = v {
+        if let Some(t) = tag_type(vm, *o) {
+            return Ok((*o, t));
+        }
+    }
+    vm.type_error("Argument 0 must be a WebAssembly.Tag")
+}
+
+fn construct_exception(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) -> Res<Value> {
+    let p = place(vm, nt, EXCEPTION, "Exception")?;
+    let (tag, t) = tag_argument(vm, &arg(args, 0))?;
+    if vm.intr.wasm[JSTAG] == Some(tag) {
+        return vm.type_error("WebAssembly.Exception(): the tag of JavaScript cannot be used here");
+    }
+    if !matches!(arg(args, 1), Value::Obj(_)) {
+        return vm.type_error("WebAssembly.Exception(): Argument 1 must be iterable");
+    }
+    let l = vm.iterate_to_vec(&arg(args, 1))?;
+    if l.len() != t.params.len() {
+        return vm.type_error("WebAssembly.Exception(): the number of values does not match the tag");
+    }
+    let mut values = Vec::with_capacity(l.len());
+    for (v, t) in l.iter().zip(&t.params) {
+        values.push(from_js(vm, v, *t)? as u128);
+    }
+    let options = arg(args, 2);
+    let stack = if let Value::Obj(o) = options { vm.get(o, &PropKey::from_str("traceStack"))? } else { Value::Undefined };
+    let o = vm.alloc(Object::new(p, Kind::Wasm(Box::new(W::Exception { tag, values }))));
+    if vm.to_boolean(&stack) {
+        // (The text of an error made here; it stays with the object, out of sight.)
+        if let Value::Obj(e) = vm.make_error("Error", "") {
+            let text = vm.stack_text(e)?;
+            if let Some(x) = vm.obj_mut(o) {
+                x.props.insert(PropKey::from_str("stack"), Prop::data(Value::str(&text), false, false, true));
+            }
+        }
+    }
+    Ok(Value::Obj(o))
+}
+
+fn this_exception(vm: &mut Vm, t: &Value) -> Res<(ObjId, Vec<u128>)> {
+    let x = if let Value::Obj(o) = t { exception_of(vm, *o) } else { None };
+    match x {
+        Some(x) => Ok(x),
+        None => vm.type_error("Receiver is not a WebAssembly.Exception"),
+    }
+}
+
+fn exception_is(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let (tag, _) = this_exception(vm, &t)?;
+    let (other, _) = tag_argument(vm, &arg(args, 0))?;
+    Ok(Value::Bool(tag == other))
+}
+
+fn exception_value(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let (tag, values) = this_exception(vm, &t)?;
+    if args.len() < 2 {
+        return vm.type_error("WebAssembly.Exception.getArg(): 2 arguments required");
+    }
+    let (other, ft) = tag_argument(vm, &args[0])?;
+    let n = vm.to_number(&args[1])?;
+    if tag != other {
+        return vm.type_error("WebAssembly.Exception.getArg(): the exception has another tag");
+    }
+    let i = if n >= 0.0 && n < values.len() as f64 { n as usize } else { usize::MAX };
+    match (values.get(i), ft.params.get(i)) {
+        (Some(_), Some(VT::V128)) => vm.type_error("a vector cannot be given to or taken from JavaScript"),
+        (Some(v), Some(t)) => Ok(to_js(vm, *v as u64, *t)),
+        _ => vm.throw("RangeError", "WebAssembly.Exception.getArg(): no such value"),
+    }
+}
+
+fn exception_stack(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    this_exception(vm, &t)?;
+    Ok(Value::Undefined)
+}
+
+fn js_tag(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    Ok(vm.intr.wasm[JSTAG].map_or(Value::Undefined, Value::Obj))
+}
+
 // ---------------------------------------------------------------------- the functions of the namespace
 
 fn validate(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -963,11 +1075,11 @@ pub fn setup(vm: &mut Vm) {
     let tag = PropKey::Sym(vm.wk.to_string_tag);
     put(vm, ns, tag.clone(), Value::str("WebAssembly"), false, false, true);
     methods(vm, ns, &[("compile", 1, compile_later), ("instantiate", 1, instantiate_later), ("validate", 1, validate)]);
-    let classes: [(&str, F); 6] = [("Module", new_module), ("Instance", new_instance), ("Memory", new_memory), ("Table", new_table), ("Global", new_global), ("Tag", new_tag)];
+    let classes: [(&str, F); 7] = [("Module", new_module), ("Instance", new_instance), ("Memory", new_memory), ("Table", new_table), ("Global", new_global), ("Tag", new_tag), ("Exception", construct_exception)];
     for (i, (name, f)) in classes.into_iter().enumerate() {
         let p = vm.new_object(op);
         vm.intr.wasm[i] = Some(p);
-        let c = vm.make_native(name, 1, f, true);
+        let c = vm.make_native(name, if i == EXCEPTION { 2 } else { 1 }, f, true);
         put(vm, c, PropKey::from_str("prototype"), Value::Obj(p), false, false, false);
         put(vm, p, PropKey::from_str("constructor"), Value::Obj(c), true, false, true);
         put(vm, p, tag.clone(), Value::str(&alloc::format!("WebAssembly.{name}")), false, false, true);
@@ -987,8 +1099,15 @@ pub fn setup(vm: &mut Vm) {
                 methods(vm, p, &[("valueOf", 0, global_value)]);
                 attribute(vm, p, "value", global_value, Some(set_global_value));
             }
+            EXCEPTION => {
+                methods(vm, p, &[("getArg", 2, exception_value), ("is", 1, exception_is)]);
+                attribute(vm, p, "stack", exception_stack, None);
+            }
             _ => {}
         }
     }
+    let t = vm.wasm.types.func(FuncType { params: alloc::vec![EXTERNREF], results: Vec::new() });
+    vm.intr.wasm[JSTAG] = Some(make(vm, TAG, W::Tag(t)));
+    attribute(vm, ns, "JSTag", js_tag, None);
     crate::builtins::error_classes(vm, ns, &["CompileError", "LinkError", "RuntimeError"]);
 }
