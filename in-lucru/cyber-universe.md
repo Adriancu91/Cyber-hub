@@ -1,1 +1,1 @@
-liber · terminat 2026-12-16 19:11 · următorul pas: CI 739 (oficială) și 743 (`ebcc8f6`), rezultatele 1.6 și 2.4, Release-ul oficial → GATA DE TEST; o predare nouă; altfel nimic liber în Coadă
+ocupat · început 2026-12-16 20:36 · sarcina: C-201 nota 20:25 — blocajul la eliberarea memoriei după #513 (P6-506) + lista scurtă pentru nota română și K4 · estimat gata: 23:06
