@@ -1293,7 +1293,18 @@ impl Vm {
         if crate::module::is_namespace(self, o) {
             return crate::module::ns_get_own(self, o, k);
         }
-        Ok(self.get_own_property(o, k))
+        let own = self.get_own_property(o, k);
+        if own.is_none() {
+            if let Some(t) = self.tail_of(o) {
+                if let Some(p) = self.obj(o).proto {
+                    if self.has_property(p, k)? {
+                        return Ok(None);
+                    }
+                }
+                return crate::proxy::get_own_property(self, t, k);
+            }
+        }
+        Ok(own)
     }
 
     /// OrdinarySetPrototypeOf (10.1.2.1); a proxy in the new chain ends the cycle check.
@@ -1811,7 +1822,18 @@ impl Vm {
             }
             cur = self.obj(c).proto;
         }
-        Ok(false)
+        match self.tail_of(o) {
+            Some(t) => crate::proxy::has(self, t, k),
+            None => Ok(false),
+        }
+    }
+
+    /// What is asked, after the whole prototype chain of `o`, for a property that is nowhere in it (`tail` of the prelude).
+    fn tail_of(&self, o: ObjId) -> Option<ObjId> {
+        self.obj(o).private.iter().find_map(|(n, slot)| match slot {
+            Slot::Data(Value::Obj(t)) if *n == TAIL && crate::proxy::is_proxy(self, *t) => Some(*t),
+            _ => None,
+        })
     }
 
     pub fn get(&mut self, o: ObjId, k: &PropKey) -> Res<Value> {
@@ -1865,7 +1887,10 @@ impl Vm {
             }
             cur = self.obj(c).proto;
         }
-        Ok(Value::Undefined)
+        match self.tail_of(o) {
+            Some(t) => crate::proxy::get(self, t, k, receiver),
+            None => Ok(Value::Undefined),
+        }
     }
 
     /// GetV: property of any value (primitives use their prototype).
@@ -2079,6 +2104,19 @@ impl Vm {
             keys.retain(|k| k.array_index().is_none_or(|i| i as usize >= s.len()));
             idx.extend(keys);
             keys = idx;
+        }
+        if let Some(t) = self.tail_of(o) {
+            let more = crate::proxy::own_keys(self, t)?;
+            let own = keys.len();
+            for k in more {
+                let hidden = match self.obj(o).proto {
+                    Some(p) => self.has_property(p, &k)?,
+                    None => false,
+                };
+                if !hidden && !keys[..own].contains(&k) {
+                    keys.push(k);
+                }
+            }
         }
         Ok(keys)
     }
@@ -7369,6 +7407,24 @@ pub fn enumerable(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> 
 /// no script can make a private name equal to it.
 const BRAND: PrivateName = SymId(0);
 
+/// The private name of the proxy given with `tail`.
+const TAIL: PrivateName = SymId(u32::MAX);
+
+/// `tail(object, proxy)`: the properties that `object` and its prototypes do not have are asked from `proxy`.
+pub fn tail(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    if let (Some(o), Some(t)) = (args.first().and_then(slot_obj), args.get(1).and_then(slot_obj)) {
+        if let Some(obj) = vm.obj_mut(o) {
+            obj.private.retain(|(n, _)| *n != TAIL);
+            // (Never first: that is the place of the state.)
+            if obj.private.is_empty() {
+                return vm.type_error("The object has no state");
+            }
+            obj.private.push((TAIL, Slot::Data(Value::Obj(t))));
+        }
+    }
+    Ok(Value::Undefined)
+}
+
 /// `brand(object, state)`: gives an object (a proxy too) its hidden state, once.
 pub fn brand(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let (Some(Value::Obj(o)), Some(state)) = (args.first(), args.get(1)) else { return vm.type_error("not an object") };
@@ -7776,6 +7832,8 @@ fn named_get<'a>(objects: &'a [Option<Object>], o: ObjId, k: &JsStr, hint: Optio
             Some(_) => return None,
             None => match obj.proto {
                 Some(p) => cur = p,
+                // (An object with a `tail` has more places to look.)
+                None if objects.get(o.0 as usize)?.as_ref()?.private.iter().skip(1).any(|(n, _)| *n == TAIL) => return None,
                 None => return Some(&Value::Undefined),
             },
         }

@@ -63,7 +63,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
     place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
 );
 
@@ -96,8 +96,10 @@ pub struct Bridge<P: Pagina> {
     pub(crate) shadows: BTreeMap<Node, Node>,
     /// The element that has the focus.
     focus: Rc<selectors::Focused>,
-    /// The import maps of the page and of its frames, in one.
-    modules: ImportMap,
+    /// The import maps, by the global object of their window.
+    pub(crate) maps: BTreeMap<u32, ImportMap>,
+    /// The window the engine asks for now.
+    map_of: u32,
     /// What the `blob:` addresses of the page hold.
     local: Local,
     /// What the prelude has given us to do (`loading.rs`).
@@ -831,12 +833,22 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::List(alloc::vec![list(ids), list(groups)])
             }
             Op::importRule => {
-                let address = match a.get(2) {
+                let Some(&V::JsObject(window)) = a.first() else { return Ok(V::Undefined) };
+                let address = match a.get(3) {
                     Some(V::String(u)) => Some(u.as_str()),
                     _ => None,
                 };
-                self.modules.add(text(a, 0), text(a, 1), address);
+                self.maps.entry(window).or_default().add(text(a, 1), text(a, 2), address);
                 V::Undefined
+            }
+            Op::importHash => {
+                let Some(&V::JsObject(window)) = a.first() else { return Ok(V::Undefined) };
+                self.maps.entry(window).or_default().expect(text(a, 1), text(a, 2));
+                V::Undefined
+            }
+            Op::expectedHash => {
+                let Some(&V::JsObject(window)) = a.first() else { return Ok(V::String(String::new())) };
+                V::String(self.expected(window, text(a, 1)).into())
             }
             Op::like => crate::importmap::like_url(text(a, 0), text(a, 1)).map_or(V::Null, V::String),
             Op::nowLoose => {
@@ -1291,6 +1303,13 @@ impl<P: Pagina + 'static> Bridge<P> {
     }
 }
 
+impl<P: Pagina> Bridge<P> {
+    /// The hash that the import map of a window gives for an address.
+    pub(crate) fn expected(&self, window: u32, url: &str) -> &str {
+        self.maps.get(&window).map_or("", |m| m.expected(url))
+    }
+}
+
 impl<P: Pagina + 'static> Host for Bridge<P> {
     fn print(&mut self, text: &str) {
         self.page.log(text);
@@ -1305,15 +1324,21 @@ impl<P: Pagina + 'static> Host for Bridge<P> {
         self.page.random_u64()
     }
     fn load_module(&mut self, specifier: &str, referrer: &str) -> Option<(String, String)> {
-        let u = self.modules.resolve(specifier, referrer)?;
+        let u = self.resolve_module(specifier, referrer)?;
         let r = self.load(&u)?;
+        if !crate::loading::intact(self.expected(self.map_of, &u), &r.body) {
+            return None;
+        }
         Some((u, r.body))
     }
     fn module_url(&mut self, module: &str) -> Option<String> {
         Some(module.to_string())
     }
     fn resolve_module(&mut self, specifier: &str, referrer: &str) -> Option<String> {
-        self.modules.resolve(specifier, referrer)
+        self.maps.entry(self.map_of).or_default().resolve(specifier, referrer)
+    }
+    fn modules_for(&mut self, global: u32) {
+        self.map_of = global;
     }
     fn import_later(&mut self, id: u32, url: &str, kind: u8) -> bool {
         // (Bytes are only for those who load at once.)
@@ -1358,7 +1383,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), modules: ImportMap::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), policed: false }, limits);
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, local: Local::default(), news: VecDeque::new(), marked: Vec::new(), policed: false }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
             None => cache.insert(engine.compile_prelude(&prelude())?).clone(),
@@ -1669,6 +1694,17 @@ impl<P: Pagina + 'static> Page<P> {
         let ran = self.hook("runTimer", &[]) == V::Bool(true);
         self.settle();
         ran
+    }
+
+    /// May the page be drawn? `false` while it waits for the styles and scripts that its first picture needs (at most ten
+    /// seconds); ask again at the next frame.
+    pub fn may_paint(&mut self) -> bool {
+        self.hook("mayPaint", &[V::Null]) != V::Bool(false)
+    }
+
+    /// The page has been drawn; `content` = with some text or picture in it. Only the first times count (`performance`).
+    pub fn painted(&mut self, content: bool) {
+        self.hook("painted", &[V::Bool(content)]);
     }
 
     /// Milliseconds until the next timer; `None` = no timer is waiting.

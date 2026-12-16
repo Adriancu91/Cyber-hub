@@ -526,6 +526,7 @@ fn one(t: &str) {
     let mut loads_open = 0;
     let mut lines_open: HashMap<u32, (fire_ws::Line, Source)> = HashMap::new();
     let mut froms: HashMap<String, Source> = HashMap::new();
+    let (mut painted, mut paint_at) = (false, None);
     loop {
         let lines: Vec<String> = page.page_mut().world.lines.drain(..).collect();
         for l in lines {
@@ -620,6 +621,14 @@ fn one(t: &str) {
                 }
             }
             continue;
+        }
+        // There is no screen here: the page counts as drawn one frame after it may be.
+        if !painted && page.may_paint() {
+            let at = *paint_at.get_or_insert(now() + 16.0);
+            if now() >= at {
+                painted = true;
+                page.painted(true);
+            }
         }
         let next = page.next_timer();
         // While something is on its way, time goes by as it does.

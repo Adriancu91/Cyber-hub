@@ -1006,3 +1006,38 @@ fn workers_of_plain_http() {
     p.load();
     assert_eq!(lines(&mut p), ["false undefined false,undefined"]);
 }
+
+/// The hash that an import map gives for a file counts for `import` too; each window has a map of its own.
+#[test]
+fn import_map_hashes() {
+    let mut p = open("<script type=importmap>{\"imports\": {\"x\": \"data:text/javascript,export default 'bun'\"}, \"integrity\": {\"https://exemplu.ro/a.js\": \"sha256-AAAA\", \"data:text/javascript,export default 1\": \"sha256-AAAA\"}}</script>\
+        <script type=module src=a.js></script><script type=module>import 'data:text/javascript,export default 1'; console.log('nu')</script>\
+        <script>onmessage = e => console.log(e.data)</script>\
+        <iframe srcdoc=\"<script>import('x').then(() => parent.postMessage('a', '*'), e => parent.postMessage(e.name, '*'))</script>\"></iframe>\
+        <script type=module>for (const u of ['https://exemplu.ro/a.js', 'data:text/javascript,export default 1']) await import(u).catch(e => console.log(e.name)); console.log((await import('x')).default)</script>");
+    let mut l = lines(&mut p);
+    l.retain(|x| !x.contains("not found"));
+    l.sort();
+    assert_eq!(l, ["TypeError", "TypeError", "TypeError", "bun"]);
+}
+
+/// Forms, pictures and frames with a name are properties of the document, but never hide what it always has.
+#[test]
+fn names_on_the_document() {
+    let mut p = open("<form name=f></form><form name=forms></form><img name=p id=q><img id=r><object id=o></object><iframe name=c></iframe><script>\
+        const d = document, l = []; l.push(d.f === d.querySelector('form'), d.forms.length, d.q === d.p, 'r' in d, d.o.localName, d.c === frames[0], 'f' in d, 'g' in d, d.g);\
+        l.push(Object.getOwnPropertyNames(d).join(), Object.keys(d).includes('f'), Object.hasOwn(d, 'f'), Object.hasOwn(d, 'forms'));\
+        const g = d.createElement('form'); g.name = 'f'; d.body.append(g); l.push(d.f.length, d.f === d.f); g.remove(); d.querySelector('form').remove(); l.push(typeof d.f); d.f = 5; l.push(d.f); console.log(l.join(' '))</script>");
+    assert_eq!(lines(&mut p), ["true 2 true false object true true false  location,f,q,p,o,c false true false 2 true undefined 5"]);
+}
+
+/// The first picture waits for the body, for `<link rel=expect>` and for what says `blocking=render`.
+#[test]
+fn drawing_waits() {
+    let mut p = open("<head><link rel=expect href=#b blocking=render><script>requestAnimationFrame(() => console.log(!!document.getElementById('b')))</script></head><p id=a><script>console.log('a')</script><p id=b>b</p>");
+    assert!(p.may_paint());
+    p.painted(true);
+    p.painted(true);
+    p.run_script("console.log(performance.getEntriesByType('paint').map(e => e.name).join())", "").unwrap();
+    assert_eq!(lines(&mut p), ["a", "first-paint,first-contentful-paint", "true"]);
+}
