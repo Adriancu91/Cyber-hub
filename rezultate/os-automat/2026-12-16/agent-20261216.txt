@@ -45,3 +45,12 @@
 - Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
 - Testul abia a inceput, deci nu e terminat.
 
+2026-12-16 11:23 tura 1
+**Acum:** lista automata e la ultimul pas, [4/4] antrenarea „punct-513”. Inca nu apar cifre de antrenare (pasi, viteza, pierdere) si nici temperatura. Calculatorul e pornit de aproximativ 5 minute.
+
+**Testul placii video:** toti cei 17 pasi au trecut (3211 scrieri). Sistemul a blocat 12 scrieri cerute in afara zonei permise (11 la pasul „golden”, 1 la „simbol”), deci protectia a functionat. Raportul a fost salvat pe stick.
+
+**Abateri:** trimiterea rapoartelor pe GitHub a esuat (cod 1). Firul 9 a fost oprit fortat (cod -9).
+
+**Memorie si retea:** sunt folositi aproximativ 1,2 GB si sunt liberi aproximativ 126 GB. Reteaua e conectata la 100 Mb/s.
+
