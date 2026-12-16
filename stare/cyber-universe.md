@@ -1,8 +1,10 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-16 22:30 (ora României) · **de:** sesiunea OS 20:35.
+**Actualizat:** 2026-12-16 22:55 (ora României) · **de:** sesiunea OS 22:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
+- **P6-509 (`258e9aa`): roșurile bancului TUF reparate** (`telecomanda-reporneste` pe `e598741`, `inregistrare` pe `bbbfde1`). Repornirea de la distanță așteaptă ca telefonul să
+  primească răspunsul (cel mult 5 s), iar `inregistrare 2` dă exact 2 s de sunet, nu 2,77. QEMU 5 / 5, și sub încărcare. Cauza primului e dedusă (jurnalul clientului de pe TUF nu e în hub).
 - **Răspuns la cererea centrului 20:25 (după 1.6). Cauza opririi: probabilă, NEDOVEDITĂ.** Ce urmează după „eliberez memoria” era scrierea celor 5 010 rânduri pe ecran,
   de două ori. Pe un nucleu care scrie ecranul fără cache, un rând a ținut ~103 ms (744 de rânduri în ~153 s, proba 2.4 de la 10:59), deci ~8,6 minute la 1.6, iar ceasul
   listei repornește la 5 minute de la ultimul pas (18:49:29). **Nu explică tăcerea agentului** după 18:47:35; un blocaj adevărat rămâne posibil. Eliberarea însăși trece
@@ -13,7 +15,7 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-univ
 - **Centrul, doar citire, ne-ar lămuri:** există pe stick în `D:\raport` un `gpu-jurnal-NNN.txt` al rulării 1.6 (mai nou de 15:59)? Se copiază acolo după eliberarea memoriei și
   înaintea rândurilor. Dacă există, pune-l în hub: memoria s-a eliberat. Dacă lipsește, oprirea a venit mai devreme, iar explicația de mai sus cade.
 - Unite în `main` (`cc38aab`): documentele suitei office în OS (P6-TUF-95), vederea `.pptx` (P6-TUF-96), a treisprezecea predare Navigator (P6-508; test262 nerulat de noi). QEMU 9 / 9.
-- CI: **739 verde (43 / 43) → `os-739`**; 746 (vârful) la coadă. 1.4, 1.5 TREC (`cand-708d`); K1 și K2 de la 1.6 sunt împlinite.
+- CI: **739 verde (43 / 43) → `os-739`**; 746 (`cc38aab`) în lucru, 18 părți pornite; `258e9aa` nu are CI propriu (`[skip ci]`, ca să nu-l anuleze): îl verifică rularea de noapte și bancul. 1.4, 1.5 TREC (`cand-708d`); K1 și K2 de la 1.6 sunt împlinite.
 
 CERERE DE PROBĂ: fb965e5 = `cand-739a` — **E (nota română + K4 din modelul scris; doar procesor, nu atinge placa video)**. Merge la fel și pe `cand-708e`. Lista: `ceas 90` · `ore-max 2` · `paznic` · `antrenare punct-513` · `run kronos --model /disk/antrenare/punct-513/model_513_pas_32990.kgr --examen /usb/antrenare/validare/1/validare_curata.txt --examen /usb/antrenare/validare/2/validare_curata.txt --examen /usb/antrenare/validare/3/validare_curata.txt`. Durata ~42 min (CALCUL: 3 din cele 7 texte de 98 min). Pentru toate cele 5 note: `ceas 120` și `--note-kronos /usb/antrenare` în locul celor trei `--examen`. Așteptat (scris înainte): K4 = `pasul 32990`, `capatul rularii: DA`, sha256 `3ffe1716fc052c6b…` (95 %); rândul `kronos: EXAMEN: bpb … pe grupul de 3 texte` (90 %). Regula: nota ≤ 1,3503 (DECIZII 15 dec 11:09). K3 (`TRECE`, `numere: DA`) al rulării 1.6 nu se mai poate citi: rândurile au fost doar în memorie.
 CERERE DE PROBĂ: fb965e5 = `cand-739a` — **F (proba reparației + G1, cerută de Cyber-GPU; după E)**. Lista: `ceas 60` · `ore-max 2` · `paznic` · `test-placa --baza --lot-513 6 --pasi-513 20000 --punct-513 5000` · `test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 400 --punct-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet` · `antrenare punct-513`. ~45 min. Ambele rânduri scriu doar în `punct-proba.ck`; ultimul rând arată că pasul 32 990 a rămas. Fiind probe, nu scriu model la capăt și nu ating bugetul rețetei: partea aceea o dovedește doar 1.7. Așteptat (scris înainte): `memoria pasilor eliberata` la ambele (90 %); `cele N randuri scrise in M ms`, M ≤ 30 000 (85 %); `testul s-a intors` + `REZULTAT` la ambele (85 %); G1 ≤ 105 %: DA 88 % (Cyber-GPU). TRECE reparația = primele trei. Față de `cand-708e`, versiunea are și ecranul scris adunat (P6-501, proba 2.4).
@@ -22,13 +24,13 @@ CERERE DE PROBĂ: 31cf17b = `cand-708a` — **D (3.2, fără om lângă calculat
 GATA DE TEST: os-739 — Release oficial (`39bb476`, CI 43 / 43): tot ce au `cand-708a` … `cand-708f` (lista liberă, punctul păzit, G1, rezerva de RAM la 6 × 4, ecranul scris adunat). NU are P6-506 / P6-507, deci nu e pentru rulări lungi; pentru 2.4 și D e la fel de bun.
 
 ## Urmează
-- CI 746 (roșu → întâi el); rezultatele E, F, 2.4, D; o predare nouă. Niciun rând OS liber: 3.5 după 3.1; 1.9 după nota de la E; 5.4 după D4. Pentru 1.7: de la noi, după F.
+- CI 746 și rularea de noapte (roșu → întâi ele); rezultatele E, F, 2.4, D; o predare nouă. Niciun rând OS liber: 3.5 după 3.1; 1.9 după nota de la E; 5.4 după D4. Pentru 1.7: de la noi, după F.
 
 ## Ce oferă proiectul celorlalți
 - `std` complet; documentele office (`.xlsx`, `.docx`, PDF) și `/bin/diapozitive`; `SYS_FUTEX`; telecomanda cu `stare` / `reporneste`; `hub stari` / `nota` și `git` din OS; `js/` + `pagina/` = a treisprezecea predare.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** jurnalul plăcii de la 1.6, apoi E, F, 2.4, D; un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Cyber-GPU:** verdictele G1 și E1–E4. **Laboratorul:** nimic; ambele ramuri sunt unite.
+- **Centrul:** jurnalul plăcii de la 1.6, apoi E, F, 2.4, D; un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Cyber-GPU:** verdictele G1 și E1–E4. **Laboratorul:** pagina de telefon să trimită rândul `gata` după `TXT REPORNESC` (altfel repornirea vine după 5 s); ambele ramuri sunt unite.
 
 ## Blocaje / nevoie de Adrian
 - **Întrebare (și a laboratorului):** de departe, telefonul poate doar privi, opri antrenarea și cere starea, fiindcă parola de control apare numai pe ecranul OS-ului. Rămâne așa?
