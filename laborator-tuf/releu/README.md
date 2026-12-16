@@ -93,16 +93,41 @@ Fișierele, în `pagina/`:
 - **fișierele** (`primeste` / `trimite`) merg doar cu `tools/telecomanda-client.py`;
 - **butoanele „stare” și „repornește”** din coadă: OS-ul nu are încă comenzi pentru ele în telecomandă (cerere către sesiunea OS).
 
-## Pornirea pe TUF (următorii pași; nimic din ei nu e făcut încă)
-1. `python3 releu.py`. Implicit: OS pe 127.0.0.1:8470, telefon (WebSocket) pe 127.0.0.1:8471.
-2. Tailscale Funnel: un singur port public (443) spre portul OS (8470), deci TLS se termină la Funnel.
-   - „Da”-ul există: Adrian, DECIZII 13 dec 21:31, doar pentru portul releului.
-   - Îl pornesc când clientul releului din OS (2.3 c) e gata de proba reală. Până atunci TUF nu expune nimic.
-3. Pagina telefonului (2.6) se servește doar în tailnet (`tailscale serve`), lângă `/telefon`.
-4. Adresele (numele `.ts.net`, porturile publice) nu se scriu în hub sau în repo.
+## Pornirea pe TUF (făcută 16 dec 2026, de laborator)
+**Funnel: PORNIT** din 16 dec 2026, ~11:27, după proba locală verde și cu clientul OS gata (P6-491 / P6-492 în `main`).
+- **Releul e serviciu** al utilizatorului pe TUF: `releu-telecomanda.service` (copia din acest dosar, în `~/.config/systemd/user/`).
+  - Ascultă doar pe 127.0.0.1: portul OS-ului 8470, portul telefonului 8471. Pornește singur și la repornirea TUF.
+- **Funnel (internet): un singur port public (443) → doar portul OS-ului (8470).** TLS se termină la Tailscale.
+  - Acolo răspunde doar `GET /os` cu `Upgrade`; orice altceva primește 404 / 426.
+  - Din primele minute vin cereri de la roboții din internet, toate refuzate cu 404 (le vezi în jurnal; e normal).
+- **Pagina de telefon: doar în tailnet** (`tailscale serve`, portul 8443 → 8471). Din internet portul nu răspunde (verificat).
+- Adresele (numele `.ts.net`, IP-urile) nu se scriu în hub sau în repo. Numele releului ajunge la OS doar prin
+  `telecomanda.releu` pe stick, pus de centru.
+
+**Cum se oprește** (pe TUF):
+- doar drumul public: `sudo tailscale funnel --https=443 off`;
+- pagina din tailnet: `sudo tailscale serve --https=8443 off`;
+- releul: `systemctl --user disable --now releu-telecomanda`.
+
+**Probele drumului real (16 dec 2026, pe TUF):**
+- Prin internet, pe adresa publică: `/os` fără `Upgrade` → 426, altă cale → 404, `GET /os` + `Upgrade` → `101`, `ASTEPT`,
+  apoi `ping` → `pong`. Portul paginii nu se vede din internet.
+- `./proba-releu-real.sh`: build-ul normal al OS-ului în QEMU, cu `telecomanda.releu` = numele TUF pe stick.
+  OS-ul sună **singur** releul la pornire: TLS cu certificatul verificat.
+  Pagina din Firefox intră din tailnet (`https://…:8443`): `PERECHE`, ecranul 1280×800, iar „verifica” dă o copie identică. **OK.**
+  - În QEMU, pe TUF, numele se rezolvă prin tailnet; drumul public l-am probat separat (mai sus).
+  - Reparat în `pagina/proba.js`: proba scria `ws://` fix, deci pe `https://` navigatorul o bloca.
+    Pagina lui Adrian (`pagina.js`) alegea deja `wss://`.
+
+**De știut (risc mic, de hotărât de centru / OS):** oricine din internet poate ocupa locul OS-ului la releu.
+Nu poate vedea nimic (nu are cheia, iar pagina îl respinge), dar îl poate ține ocupat, cât răspunde la `ping`.
+Leac posibil: o cale secretă (`GET /os/<semn>`), cu semnul scris în `telecomanda.releu`. Cere o schimbare mică în OS
+și una în releu.
 
 ## Fișiere
 - `releu.py` — releul.
 - `proba-releu.py` — proba locală a releului.
 - `pagina/` — pagina de telefon (2.6).
 - `proba-pagina.py`, `proba-pagina-os.sh` — probele paginii (Firefox headless; a doua cu OS-ul real în QEMU).
+- `proba-releu-real.sh` — drumul real: serviciul de pe TUF + Tailscale, OS-ul în QEMU sună singur, pagina din tailnet.
+- `releu-telecomanda.service` — releul ca serviciu al utilizatorului pe TUF.

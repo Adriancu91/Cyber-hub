@@ -129,7 +129,7 @@
 
   function sesiune(param) {
     return new Promise((resolve) => {
-      const url = "ws://" + location.host + "/telefon";
+      const url = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/telefon";
       const ws = new WebSocket(url);
       ws.binaryType = "arraybuffer";
       let cadre = 0, verificat = null, texte = [], terminat = false;

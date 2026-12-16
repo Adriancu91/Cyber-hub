@@ -287,10 +287,18 @@ def main():
     ap.add_argument("--unelte", default=os.path.expanduser("~/proiecte/cyber-universe/tools"))
     ap.add_argument("--os-real", type=int, default=0, help="portul telecomenzii unui OS real (QEMU), pe 127.0.0.1")
     ap.add_argument("--cheie-fisier", default="", help="cheia OS-ului real")
+    ap.add_argument("--doar-pagina", default="", help="doar sesiunea paginii, la adresa aceasta (releul de pe TUF, in tailnet)")
     a = ap.parse_args()
     if not shutil.which("firefox"):
         print("proba-pagina: lipseste firefox")
         sys.exit(2)
+    if a.doar_pagina:
+        # The relay running on TUF (the service, behind `tailscale serve`): only the page, with the real OS's key.
+        key = open(a.cheie_fisier).read().strip()
+        run_page(a.doar_pagina.rstrip("/") + "/proba.html#inchide&sesiune&cheie=" + key + "&secunde=90",
+                 "sesiune cu OS-ul real prin releul de pe TUF", 120)
+        print("proba-pagina: " + ("OK" if ok_all else "GRESIT"), flush=True)
+        sys.exit(0 if ok_all else 1)
     rc = load("remote_client", os.path.join(a.unelte, "remote-client.py"))
     tc = load("telecomanda_client", os.path.join(a.unelte, "telecomanda-client.py"))
     osp, telp = free_port(), free_port()

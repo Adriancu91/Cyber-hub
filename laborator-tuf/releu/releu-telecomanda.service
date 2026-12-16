@@ -1,0 +1,17 @@
+# The remote-control relay on TUF as a user service (C-198 2.3). Copy to ~/.config/systemd/user/, then:
+#   systemctl --user daemon-reload && systemctl --user enable --now releu-telecomanda
+# Stop: systemctl --user disable --now releu-telecomanda
+# Listens only on 127.0.0.1 (OS port 8470, phone port 8471); Tailscale puts them in front (README, "Pornirea pe TUF").
+[Unit]
+Description=Releul telecomenzii Cyber Universe (laboratorul TUF)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -u %h/proiecte/cyber-hub/laborator-tuf/releu/releu.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target
