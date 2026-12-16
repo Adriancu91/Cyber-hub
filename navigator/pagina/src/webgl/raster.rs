@@ -551,14 +551,44 @@ impl Job<'_> {
                 && plain
                 && every
             {
+                let mut p = c.map(|l| l.map(|x| inside(f32::from_bits(x))));
+                if blend {
+                    let mut to = [[0.0f32; W]; 4];
+                    for i in 0..W {
+                        if on >> i & 1 != 0
+                            && let Some(b) = v.get(first + (i >> 2) * wide + (i & 3))
+                        {
+                            for k in 0..4 {
+                                to[k][i] = b[k] as f32 * (1.0 / 255.0);
+                            }
+                        }
+                    }
+                    p = mix_all(s, &p, &to).map(|l| l.map(inside));
+                }
+                // All sixteen at once: the rounding is done by a number so large that only whole ones stand after it.
+                let mut o = [0u32; W];
                 for i in 0..W {
-                    if on >> i & 1 == 0 {
+                    let b = |x: f32| (x * 255.0 + 8_388_608.0).to_bits() & 255;
+                    o[i] = b(p[0][i]) | b(p[1][i]) << 8 | b(p[2][i]) << 16 | b(p[3][i]) << 24;
+                }
+                for row in 0..4 {
+                    let at = first + row * wide;
+                    let bits = on >> (4 * row) & 15;
+                    if bits == 15
+                        && let Some(to) = v.get_mut(at..at + 4)
+                    {
+                        for k in 0..4 {
+                            to[k] = o[4 * row + k].to_le_bytes();
+                        }
                         continue;
                     }
-                    let Some(to) = v.get_mut(first + (i >> 2) * wide + (i & 3)) else { continue };
-                    let p = [0, 1, 2, 3].map(|k: usize| f32::from_bits(c[k][i]));
-                    let p = if blend { mix(s, p, to.map(|b| b as f32 * (1.0 / 255.0)), true) } else { p };
-                    *to = p.map(|v| (v.max(0.0).min(1.0) * 255.0 + 0.5) as u8);
+                    for k in 0..4 {
+                        if bits >> k & 1 != 0
+                            && let Some(to) = v.get_mut(at + k)
+                        {
+                            *to = o[4 * row + k].to_le_bytes();
+                        }
+                    }
                 }
                 continue;
             }
@@ -601,6 +631,54 @@ fn set(r: &mut [Lane], i: u32, v: Lane) {
     if let Some(x) = r.get_mut(i as usize) {
         *x = v;
     }
+}
+
+/// Between 0 and 1; what is not a number is 0.
+#[inline(always)]
+fn inside(x: f32) -> f32 {
+    let x = if x > 0.0 { x } else { 0.0 };
+    if x < 1.0 { x } else { 1.0 }
+}
+
+/// `mix` for sixteen pixels.
+fn mix_all(s: &State, src: &[[f32; W]; 4], dst: &[[f32; W]; 4]) -> [[f32; W]; 4] {
+    let factor = |f: u32, k: usize| -> [f32; W] {
+        let other = |l: &[f32; W]| l.map(|x| 1.0 - x);
+        match f {
+            0 => [0.0; W],
+            1 => [1.0; W],
+            0x0300 => src[k],
+            0x0301 => other(&src[k]),
+            0x0302 => src[3],
+            0x0303 => other(&src[3]),
+            0x0304 => dst[3],
+            0x0305 => other(&dst[3]),
+            0x0306 => dst[k],
+            0x0307 => other(&dst[k]),
+            0x0308 => core::array::from_fn(|i| if k == 3 { 1.0 } else { src[3][i].min(1.0 - dst[3][i]) }),
+            0x8001 => [s.constant[k]; W],
+            0x8002 => [1.0 - s.constant[k]; W],
+            0x8003 => [s.constant[3]; W],
+            _ => [1.0 - s.constant[3]; W],
+        }
+    };
+    let mut o = [[0.0; W]; 4];
+    for k in 0..4 {
+        let a = (k == 3) as usize;
+        let (x, y) = (factor(s.factors[2 * a], k), factor(s.factors[2 * a + 1], k));
+        let (p, q) = (&src[k], &dst[k]);
+        for i in 0..W {
+            let (u, v) = (p[i] * x[i], q[i] * y[i]);
+            o[k][i] = match s.equations[a] {
+                0x8006 => u + v,
+                0x800A => u - v,
+                0x800B => v - u,
+                0x8007 => p[i].min(q[i]),
+                _ => p[i].max(q[i]),
+            };
+        }
+    }
+    o
 }
 
 fn mix(s: &State, src: [f32; 4], dst: [f32; 4], fixed: bool) -> [f32; 4] {

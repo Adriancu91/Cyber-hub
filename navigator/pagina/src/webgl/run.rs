@@ -124,11 +124,15 @@ const fn f(x: u32) -> f32 {
     f32::from_bits(x)
 }
 
+/// The largest whole number that is not above `x`. (Without branches, so that sixteen can be done together: a float added
+/// to 2^23 loses what comes after its point.)
 #[inline(always)]
 pub fn flo(x: f32) -> f32 {
-    let t = x as i32 as f32;
-    let t = if t > x { t - 1.0 } else { t };
-    if x.abs() < 8_388_608.0 { t } else { x }
+    const BIG: f32 = 8_388_608.0;
+    let a = f32::from_bits(x.to_bits() & 0x7fff_ffff);
+    let r = f32::from_bits(((a + BIG) - BIG).to_bits() | x.to_bits() & 0x8000_0000);
+    let t = r - if r > x { 1.0 } else { 0.0 };
+    if a < BIG { t } else { x }
 }
 
 #[inline(always)]
@@ -170,36 +174,105 @@ fn yes(b: bool) -> u32 {
 
 /// Sine and cosine: the rest of the division by a quarter turn, then their series.
 #[inline(always)]
-fn sine(x: f32, quarter: i32) -> f32 {
-    const Q: f64 = core::f64::consts::FRAC_PI_2;
-    let x = x as f64;
-    let q = x * (1.0 / Q);
-    let k = (if q < 0.0 { q - 0.5 } else { q + 0.5 }) as i32;
-    let r = (x - k as f64 * Q) as f32;
+fn wave(r: f32, k: i32) -> f32 {
     let r2 = r * r;
     let s = r * (1.0 + r2 * (-1.0 / 6.0 + r2 * (1.0 / 120.0 + r2 * (-1.0 / 5040.0 + r2 * (1.0 / 362_880.0)))));
     let c = 1.0 + r2 * (-0.5 + r2 * (1.0 / 24.0 + r2 * (-1.0 / 720.0 + r2 * (1.0 / 40_320.0))));
-    let k = k.wrapping_add(quarter);
     let v = if k & 1 == 0 { s } else { c };
-    if k & 2 == 0 { v } else { -v }
+    f32::from_bits(v.to_bits() ^ ((k as u32 & 2) << 30))
+}
+fn sines(a: &Lane, quarter: i32) -> Lane {
+    use core::f64::consts::FRAC_PI_2 as Q;
+    // A quarter turn in three parts; the first two have so few bits that their products with `k` are exact.
+    const A: f32 = 201.0 / 128.0;
+    const B: f32 = 2029.0 / 4_194_304.0;
+    const C: f32 = (Q - 201.0 / 128.0 - 2029.0 / 4_194_304.0) as f32;
+    let mut near = true;
+    for x in a {
+        near &= f(x & 0x7fff_ffff) < 8000.0;
+    }
+    if near {
+        return map1(a, |x| {
+            const M: f32 = 12_582_912.0;
+            let t = x * core::f32::consts::FRAC_2_PI + M;
+            let k = t - M;
+            wave(((x - k * A) - k * B) - k * C, (t.to_bits() as i32).wrapping_sub(M.to_bits() as i32).wrapping_add(quarter))
+        });
+    }
+    map1(a, |x| {
+        let x = x as f64;
+        let q = x * (1.0 / Q);
+        let k = (if q < 0.0 { q - 0.5 } else { q + 0.5 }) as i32;
+        wave((x - k as f64 * Q) as f32, k.wrapping_add(quarter))
+    })
 }
 
 #[inline(always)]
 pub fn exp2(x: f32) -> f32 {
-    let k = flo(x.clamp(-200.0, 200.0) + 0.5);
-    let t = (x.clamp(-200.0, 200.0) - k) * core::f32::consts::LN_2;
+    const M: f32 = 12_582_912.0;
+    let y = if x < 150.0 { x } else { 150.0 };
+    let y = if y > -160.0 { y } else { -160.0 };
+    let m = y + M;
+    let t = (y - (m - M)) * core::f32::consts::LN_2;
     let p = 1.0 + t * (1.0 + t * (0.5 + t * (1.0 / 6.0 + t * (1.0 / 24.0 + t * (1.0 / 120.0 + t * (1.0 / 720.0 + t * (1.0 / 5040.0)))))));
-    let k = k as i32;
-    let v = p * f32::from_bits(((k.clamp(-126, 127) + 127) as u32) << 23);
-    if x != x {
-        x
-    } else if k > 127 {
-        f32::INFINITY
-    } else if k < -126 {
+    // The power of two in two steps, so that neither is too large or too small.
+    let k = (m.to_bits() as i32).wrapping_sub(M.to_bits() as i32);
+    let h = k >> 1;
+    let v = p * f32::from_bits((h.wrapping_add(127) as u32) << 23) * f32::from_bits((k.wrapping_sub(h).wrapping_add(127) as u32) << 23);
+    if x == x { v } else { x }
+}
+
+/// 1 / √x, near enough: the halved exponent (C. Lomont, "Fast inverse square root", 2003), then Newton's steps.
+#[inline(always)]
+fn one_by_root(x: f32) -> f32 {
+    let y = f32::from_bits(0x5f37_5a86u32.wrapping_sub(x.to_bits() >> 1));
+    let y = y * (1.5 - 0.5 * x * y * y);
+    let y = y * (1.5 - 0.5 * x * y * y);
+    y * (1.5 - 0.5 * x * y * y)
+}
+#[inline(always)]
+pub fn sqrt(x: f32) -> f32 {
+    let y = one_by_root(x);
+    let s = x * y;
+    let s = s + 0.5 * y * (x - s * s);
+    let s = if x < f32::INFINITY { s } else { x };
+    if x >= f32::MIN_POSITIVE {
+        s
+    } else if x >= 0.0 {
         0.0
     } else {
-        v
+        f32::NAN
     }
+}
+#[inline(always)]
+fn inverse_sqrt(x: f32) -> f32 {
+    let y = one_by_root(x);
+    let y = y + 0.5 * y * (1.0 - x * y * y);
+    let y = if x < f32::INFINITY { y } else { 0.0 };
+    if x >= f32::MIN_POSITIVE {
+        y
+    } else if x >= 0.0 {
+        f32::INFINITY
+    } else {
+        f32::NAN
+    }
+}
+
+/// The angle of a point: in an eighth of the turn by its series, then put where it belongs.
+#[inline(always)]
+fn angle(y: f32, x: f32) -> f32 {
+    use core::f32::consts::{FRAC_PI_2, FRAC_PI_4, PI};
+    let (a, b) = (f32::from_bits(x.to_bits() & 0x7fff_ffff), f32::from_bits(y.to_bits() & 0x7fff_ffff));
+    let (low, high) = (if a < b { a } else { b }, if a < b { b } else { a });
+    let z = if high > 0.0 { low / high } else { 0.0 };
+    let far = z > core::f32::consts::SQRT_2 - 1.0;
+    let w = if far { (z - 1.0) / (z + 1.0) } else { z };
+    let q = w * w;
+    let p = w * (1.0 - q * (1.0 / 3.0 - q * (1.0 / 5.0 - q * (1.0 / 7.0 - q * (1.0 / 9.0 - q * (1.0 / 11.0 - q * (1.0 / 13.0 - q * (1.0 / 15.0))))))));
+    let p = if far { p + FRAC_PI_4 } else { p };
+    let p = if a < b { FRAC_PI_2 - p } else { p };
+    let p = if x.to_bits() >> 31 != 0 { PI - p } else { p };
+    f32::from_bits(p.to_bits() | y.to_bits() & 0x8000_0000)
 }
 
 #[inline(always)]
@@ -221,10 +294,6 @@ pub fn log2(x: f32) -> f32 {
     } else {
         f32::NAN
     }
-}
-
-pub fn sqrt(x: f32) -> f32 {
-    numbers::sqrt(x as f64) as f32
 }
 
 pub fn to_half(x: f32) -> u32 {
@@ -266,7 +335,7 @@ pub fn unary(op: Un, a: &Lane) -> Lane {
         FSign => map1(a, |x| (x > 0.0) as i32 as f32 - (x < 0.0) as i32 as f32),
         Floor => map1(a, flo),
         Ceil => map1(a, |x| -flo(-x)),
-        Trunc => map1(a, |x| if x.abs() < 8_388_608.0 { x as i32 as f32 } else { x }),
+        Trunc => map1(a, |x| f32::from_bits(flo(f32::from_bits(x.to_bits() & 0x7fff_ffff)).to_bits() | x.to_bits() & 0x8000_0000)),
         Round => map1(a, |x| if x.abs() < 8_388_608.0 { flo(x + 0.5) } else { x }),
         RoundEven => map1(a, |x| {
             if x.abs() >= 8_388_608.0 {
@@ -277,18 +346,18 @@ pub fn unary(op: Un, a: &Lane) -> Lane {
         }),
         Fract => map1(a, |x| x - flo(x)),
         Sqrt => map1(a, sqrt),
-        InvSqrt => map1(a, |x| 1.0 / sqrt(x)),
+        InvSqrt => map1(a, inverse_sqrt),
         Rcp => map1(a, |x| 1.0 / x),
         Exp => map1(a, |x| exp2(x * core::f32::consts::LOG2_E)),
         Log => map1(a, |x| log2(x) * core::f32::consts::LN_2),
         Exp2 => map1(a, exp2),
         Log2 => map1(a, log2),
-        Sin => map1(a, |x| sine(x, 0)),
-        Cos => map1(a, |x| sine(x, 1)),
-        Tan => map1(a, |x| sine(x, 0) / sine(x, 1)),
+        Sin => sines(a, 0),
+        Cos => sines(a, 1),
+        Tan => map2(&sines(a, 0), &sines(a, 1), |s, c| s / c),
         Asin => wide(|x| numbers::atan2(x, numbers::sqrt(1.0 - x * x))),
         Acos => wide(numbers::acos),
-        Atan => wide(|x| numbers::atan2(x, 1.0)),
+        Atan => map1(a, |x| angle(x, 1.0)),
         Sinh => wide(|x| (numbers::exp(x) - numbers::exp(-x)) / 2.0),
         Cosh => wide(|x| (numbers::exp(x) + numbers::exp(-x)) / 2.0),
         Tanh => wide(|x| if x > 20.0 { 1.0 } else if x < -20.0 { -1.0 } else { let e = numbers::exp(2.0 * x); (e - 1.0) / (e + 1.0) }),
@@ -350,8 +419,11 @@ pub fn binary(op: Bi, a: &Lane, b: &Lane) -> Lane {
         FMin => map2(a, b, |x, y| if y < x { y } else { x }),
         FMax => map2(a, b, |x, y| if x < y { y } else { x }),
         FMod => map2(a, b, |x, y| x - y * flo(x / y)),
-        Pow => map2(a, b, |x, y| if y == 0.0 { 1.0 } else { exp2(y * log2(x)) }),
-        Atan2 => map2(a, b, |y, x| numbers::atan2(y as f64, x as f64) as f32),
+        Pow => map2(a, b, |x, y| {
+            let v = exp2(y * log2(x));
+            if y != 0.0 { v } else { 1.0 }
+        }),
+        Atan2 => map2(a, b, angle),
         FLt => map2i(a, b, |x, y| yes(f(x) < f(y))),
         FLe => map2i(a, b, |x, y| yes(f(x) <= f(y))),
         FEq => map2i(a, b, |x, y| yes(f(x) == f(y))),

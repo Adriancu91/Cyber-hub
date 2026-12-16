@@ -218,7 +218,7 @@ const uniformValue = (l) => {
 };
 const info = (l) => (l === null ? null : newInfo({ name: l[0], type: l[1], size: l[2] }));
 const PRECISIONS = { 0x8DF0: [127, 127, 23], 0x8DF1: [127, 127, 23], 0x8DF2: [127, 127, 23], 0x8DF3: [31, 30, 0], 0x8DF4: [31, 30, 0], 0x8DF5: [31, 30, 0] };
-const drawn = (s, ...a) => { hGl(s.number, OP.draw, ...a); pay(s); };
+const drawn = (s, ...a) => { if (hGl(s.number, OP.draw, ...a) === false && !s.lost) loseContext(s); pay(s); };
 
 const COMMON = {
   getContextAttributes: (s) => (lost(s) ? null : { ...s.attributes }),

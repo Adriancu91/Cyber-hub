@@ -181,6 +181,8 @@ struct Val {
     at: Place,
     /// May be assigned: the level it was declared at, and the number of the variable.
     var: Option<u32>,
+    /// What it was when it was read, when something has changed it since.
+    early: Option<Vec<Reg>>,
 }
 
 struct Function {
@@ -258,6 +260,8 @@ struct C<'a> {
     init: Vec<Ins>,
     /// The instructions before this place write to things that last: nothing may change where they write.
     sealed: usize,
+    /// The variables that are read or written at a place known only when the program runs: first register, how many.
+    far: Vec<(Reg, u32)>,
 }
 
 const PRECISIONS: &[&str] = &["highp", "mediump", "lowp"];
@@ -360,6 +364,7 @@ pub fn compile(src: &str, set: Setting) -> Result<Shader, String> {
         discards: false,
         init: Vec::new(),
         sealed: 0,
+        far: Vec::new(),
         set,
     };
     c.built_in();
@@ -541,6 +546,9 @@ impl C<'_> {
     }
     /// The registers that hold the value.
     fn load(&mut self, v: &Val) -> Res<Vec<Reg>> {
+        if let Some(r) = &v.early {
+            return Ok(r.clone());
+        }
         match &v.at {
             Place::Regs(r) => Ok(r.clone()),
             Place::Far(base, off, sel) => {
@@ -555,7 +563,7 @@ impl C<'_> {
         }
     }
     fn temp(&self, ty: Ty, r: Vec<Reg>) -> Val {
-        Val { ty, at: Place::Regs(r), var: None }
+        Val { ty, at: Place::Regs(r), var: None, early: None }
     }
     /// Puts `src` in the registers `dst`; `sure` = whatever the lanes that are off have there does not matter.
     fn put(&mut self, dst: &[Reg], src: &[Reg], sure: bool) -> Res<()> {
@@ -1014,12 +1022,7 @@ impl C<'_> {
                 };
                 return self.declare(&n, Name::Var { ty: t, regs, level: u32::MAX, write: false, global: None });
             }
-            if global {
-                return self.wrong(format!("'{n}' : the value is not constant"));
-            }
-            let r = self.room(t.size())?;
-            self.put(&(0..t.size()).map(|i| r + i).collect::<Vec<_>>(), &v, true)?;
-            return self.declare(&n, Name::Var { ty: t.clone(), regs: (0..t.size()).map(|i| r + i).collect(), level: self.level, write: false, global: None });
+            return self.wrong(format!("'=' : assigning non-constant to 'const {}'", t.name()));
         }
         let r = match place {
             Some(r) => r,
@@ -1616,7 +1619,7 @@ impl C<'_> {
         let r = self.load(&b)?;
         self.store(&a, &r)?;
         self.depth -= 1;
-        Ok(Val { ty: a.ty.clone(), at: if matches!(a.at, Place::Far(..)) { Place::Regs(r) } else { a.at }, var: None })
+        Ok(Val { ty: a.ty.clone(), at: if matches!(a.at, Place::Far(..)) { Place::Regs(r) } else { a.at }, var: None, early: None })
     }
     fn writable(&self, a: &Val, op: &str) -> Res<()> {
         if a.var.is_none() {
@@ -2005,7 +2008,7 @@ impl C<'_> {
             Place::Regs(r) => Place::Regs(which.iter().filter_map(|i| r.get(*i as usize).copied()).collect()),
             Place::Far(b, o, s) => Place::Far(b, o, which.iter().filter_map(|i| s.get(*i as usize).copied()).collect()),
         };
-        Val { ty, at, var: v.var }
+        Val { ty, at, var: v.var, early: None }
     }
     fn member(&mut self, v: Val, n: &str) -> Res<Val> {
         match v.ty.clone() {
@@ -2075,6 +2078,7 @@ impl C<'_> {
                 if base != r[0] {
                     var = None;
                 }
+                self.far.push((base, r.len() as u32));
                 (base, (0..size).collect())
             }
             Place::Far(b, o, s) => {
@@ -2082,7 +2086,7 @@ impl C<'_> {
                 (b, s.iter().take(size as usize).copied().collect())
             }
         };
-        Ok(Val { ty, at: Place::Far(base, off, sel), var })
+        Ok(Val { ty, at: Place::Far(base, off, sel), var, early: None })
     }
 
     fn primary(&mut self) -> Res<Val> {
@@ -2141,7 +2145,7 @@ impl C<'_> {
                         if let Some(g) = global {
                             self.uses.push(g);
                         }
-                        Ok(Val { ty, at: Place::Regs(regs), var: write.then_some(level) })
+                        Ok(Val { ty, at: Place::Regs(regs), var: write.then_some(level), early: None })
                     }
                     Some(Name::Block(i)) => {
                         self.uses.push(1 << 31 | i);
@@ -2151,7 +2155,7 @@ impl C<'_> {
                             None => b.ty.clone(),
                         };
                         let reg = b.reg;
-                        Ok(Val { at: Place::Regs((0..ty.size()).map(|i| reg + i).collect()), ty, var: None })
+                        Ok(Val { at: Place::Regs((0..ty.size()).map(|i| reg + i).collect()), ty, var: None, early: None })
                     }
                     _ => self.wrong(format!("'{n}' : undeclared identifier")),
                 }
@@ -2173,10 +2177,11 @@ impl C<'_> {
             // (What a later argument changes must not change the earlier ones.)
             if self.wrote(start) {
                 for a in &mut out {
-                    if a.var.is_none()
+                    if a.early.is_none()
                         && let Place::Regs(r) = &a.at
+                        && !a.ty.has_sampler()
                     {
-                        a.at = Place::Regs(self.as_before(r.clone(), start)?);
+                        a.early = Some(self.as_before(r.clone(), start)?);
                     }
                 }
             }
@@ -2969,6 +2974,17 @@ impl C<'_> {
             starts[f] = push(self.functions[f].code.take().unwrap_or_default());
         }
         program.starts = starts;
+        // The registers that others look at: the variables of the whole program, and those read at unknown places.
+        let mut kept = vec![false; program.regs as usize];
+        let own = self.globals.iter().filter(|g| g.kind != Kind::Uniform).map(|g| (g.reg, g.ty.size()));
+        for (r, n) in own.chain(self.far.iter().copied()) {
+            (0..n).filter_map(|i| usize::try_from(place(r) + i).ok()).for_each(|i| {
+                if let Some(k) = kept.get_mut(i) {
+                    *k = true;
+                }
+            });
+        }
+        tidy(&mut program, &kept, consts_at);
         if program.regs > MOST_REGS * 2 || program.code.len() > 2 * MOST_CODE {
             return self.wrong("the program is too large");
         }
@@ -3040,4 +3056,120 @@ fn moved(i: Ins, r: &dyn Fn(Reg) -> Reg, at: u32) -> Ins {
         Ins::Case(c) => Ins::Case(r(c)),
         other => other,
     }
+}
+
+/// Every register that an instruction reads.
+fn all_reads(i: &Ins, tex: &[TexOp], mut f: impl FnMut(Reg)) {
+    match *i {
+        Ins::U(_, _, a) | Ins::Mov(_, a) | Ins::MovOn(_, a) | Ins::If(a, _) | Ins::Test(a, _) | Ins::Case(a) => f(a),
+        Ins::B(_, _, a, b) => [a, b].into_iter().for_each(f),
+        Ins::Mad(_, a, b, c) | Ins::Sel(_, a, b, c) | Ins::Store(a, b, c) => [a, b, c].into_iter().for_each(f),
+        Ins::Load(_, b, o) => [b, o].into_iter().for_each(f),
+        Ins::Tex(t, _, s, a) => {
+            f(s);
+            let Some(op) = tex.get(t as usize) else { return };
+            let n = if op.dim == Dim::D2 { 2 } else { 3 };
+            (0..n).for_each(|k| f(a + k));
+            if op.compare {
+                f(a + 3);
+            }
+            if op.level == Level::Grad {
+                (5..TEX_ARGS).for_each(|k| f(a + k));
+            } else {
+                f(a + 4);
+            }
+        }
+        _ => {}
+    }
+}
+/// The registers that it writes: the first, and how many.
+fn writes(i: &Ins) -> Option<(Reg, u32)> {
+    match *i {
+        Ins::MovOn(d, _) => Some((d, 1)),
+        Ins::Tex(_, d, ..) => Some((d, 4)),
+        _ => made(i).map(|d| (d, 1)),
+    }
+}
+
+/// Takes out of a finished program what nobody needs: copies of things that do not change, and numbers nobody reads.
+fn tidy(p: &mut run::Program, kept: &[bool], consts_at: Reg) {
+    let n = kept.len();
+    let mut count = vec![0u8; n];
+    for i in &p.code {
+        if let Some((d, k)) = writes(i) {
+            (d..d + k).for_each(|r| if let Some(c) = count.get_mut(r as usize) { *c = c.saturating_add(1) });
+        }
+    }
+    // A register written once, as a copy of one that is written once (or never), is that other one.
+    let mut same: Vec<Reg> = (0..n as u32).collect();
+    for i in &p.code {
+        if let Ins::Mov(d, a) = *i
+            && let (Some(1), Some(false), Some(false)) = (count.get(d as usize).copied(), kept.get(d as usize), kept.get(a as usize))
+            && (a >= consts_at || count.get(a as usize) == Some(&1))
+        {
+            same[d as usize] = same[a as usize];
+        }
+    }
+    let to = |r: Reg| {
+        let mut r = r;
+        for _ in 0..8 {
+            let s = same.get(r as usize).copied().unwrap_or(r);
+            if s == r {
+                break;
+            }
+            r = s;
+        }
+        r
+    };
+    for i in &mut p.code {
+        match i {
+            Ins::U(_, _, a) | Ins::Mov(_, a) | Ins::MovOn(_, a) | Ins::If(a, _) | Ins::Test(a, _) | Ins::Case(a) | Ins::Tex(_, _, a, _) => *a = to(*a),
+            Ins::B(_, _, a, b) => (*a, *b) = (to(*a), to(*b)),
+            Ins::Mad(_, a, b, c) | Ins::Sel(_, a, b, c) => (*a, *b, *c) = (to(*a), to(*b), to(*c)),
+            Ins::Load(_, _, o) => *o = to(*o),
+            Ins::Store(_, o, v) => (*o, *v) = (to(*o), to(*v)),
+            _ => {}
+        }
+    }
+    let mut gone = vec![false; p.code.len()];
+    for _ in 0..12 {
+        let mut read = kept.to_vec();
+        for (i, g) in p.code.iter().zip(&gone) {
+            if !g {
+                all_reads(i, &p.tex, |r| if let Some(x) = read.get_mut(r as usize) { *x = true });
+            }
+        }
+        let mut any = false;
+        for (i, g) in p.code.iter().zip(&mut gone) {
+            if !*g
+                && let Some((d, k)) = writes(i)
+                && (d..d + k).all(|r| !read.get(r as usize).copied().unwrap_or(true))
+            {
+                *g = true;
+                any = true;
+            }
+        }
+        if !any {
+            break;
+        }
+    }
+    let mut place = Vec::with_capacity(gone.len() + 1);
+    let mut at = 0;
+    for g in &gone {
+        place.push(at);
+        at += !*g as u32;
+    }
+    place.push(at);
+    let go = |t: u32| place.get(t as usize).copied().unwrap_or(at);
+    let mut k = 0;
+    p.code.retain(|_| {
+        k += 1;
+        !gone[k - 1]
+    });
+    for i in &mut p.code {
+        if let Ins::If(_, t) | Ins::Else(t) | Ins::Test(_, t) | Ins::Back(t) = i {
+            *t = go(*t);
+        }
+    }
+    p.starts.iter_mut().for_each(|s| *s = go(*s));
 }

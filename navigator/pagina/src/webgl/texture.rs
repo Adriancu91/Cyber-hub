@@ -612,6 +612,10 @@ impl Bound<'_> {
     /// One level, with or without a filter; `c` = the place, 0 to 1; `reference` = the depth to compare with.
     fn level(&self, face: usize, level: usize, c: [f32; 3], linear: bool, op: &TexOp, reference: Option<f32>, srgb: &[f32]) -> [f32; 4] {
         let Some(m) = self.image(face, level) else { return BLACK };
+        // Nearly everything that is ever drawn: a flat picture of bytes.
+        if let (Store::Bytes(v), true, None, [0, 0, 0]) = (&m.store, !m.format.srgb && matches!(self.dim, Dim::D2 | Dim::Cube), reference, op.offset) {
+            return quick(v, m.w as i32, m.h as i32, c, linear, if self.dim == Dim::Cube { [0x812F; 2] } else { [self.look.wrap[0], self.look.wrap[1]] });
+        }
         let wraps = if self.dim == Dim::Cube { [0x812F; 3] } else { self.look.wrap };
         let (w, h, d) = (m.w as i32, m.h as i32, m.d as i32);
         // (Not a number, or far away: somewhere near 0.)
@@ -649,6 +653,27 @@ impl Bound<'_> {
         let (p, q) = (flat(wrap(ft as i32, d, wraps[2])), flat(wrap(ft as i32 + 1, d, wraps[2])));
         core::array::from_fn(|i| p[i] + (q[i] - p[i]) * (t - ft))
     }
+}
+
+fn quick(v: &[[u8; 4]], w: i32, h: i32, c: [f32; 3], linear: bool, wraps: [u32; 2]) -> [f32; 4] {
+    let (x, y) = (c[0] * w as f32, c[1] * h as f32);
+    let (x, y) = (if x.abs() < 1.0e9 { x } else { 0.0 }, if y.abs() < 1.0e9 { y } else { 0.0 });
+    let around = |i: i32, n: i32, how: u32| if (i as u32) < n as u32 { i } else { wrap(i, n, how) };
+    const K: f32 = 1.0 / 255.0;
+    if !linear {
+        let i = around(flo(y) as i32, h, wraps[1]) as usize * w as usize + around(flo(x) as i32, w, wraps[0]) as usize;
+        return v.get(i).copied().unwrap_or([0; 4]).map(|b| b as f32 * K);
+    }
+    let (x, y) = (x - 0.5, y - 0.5);
+    let (fx, fy) = (flo(x), flo(y));
+    let (a, b) = (x - fx, y - fy);
+    let (x0, y0) = (fx as i32, fy as i32);
+    let (x1, y1) = (around(x0 + 1, w, wraps[0]) as usize, around(y0 + 1, h, wraps[1]) as usize * w as usize);
+    let (x0, y0) = (around(x0, w, wraps[0]) as usize, around(y0, h, wraps[1]) as usize * w as usize);
+    let g = |i: usize| v.get(i).copied().unwrap_or([0; 4]).map(|b| b as f32);
+    let (p, q, r, s) = (g(y0 + x0), g(y0 + x1), g(y1 + x0), g(y1 + x1));
+    let k = [(1.0 - a) * (1.0 - b) * K, a * (1.0 - b) * K, (1.0 - a) * b * K, a * b * K];
+    core::array::from_fn(|i| p[i] * k[0] + q[i] * k[1] + r[i] * k[2] + s[i] * k[3])
 }
 
 pub fn compare(func: u32, a: f32, b: f32) -> bool {

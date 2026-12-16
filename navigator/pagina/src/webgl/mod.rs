@@ -1182,9 +1182,10 @@ impl Gl {
                     x => get_look(&t.look, x, self.v2).ok_or(BAD_ENUM),
                 };
             }
-            // (mode, first or offset, count, type or 0, instances, first instance)
+            // (mode, first or offset, count, type or 0, instances); false = it took too long
+
             Op::draw => {
-                self.draw(u(0), num(a, 1), num(a, 2), u(3), num(a, 4))?;
+                return Ok(V::Bool(self.draw(u(0), num(a, 1), num(a, 2), u(3), num(a, 4))?));
             }
             Op::drawingSize => return Ok(list([self.back.w, self.back.h])),
             Op::readPixels => return self.read_pixels(a),

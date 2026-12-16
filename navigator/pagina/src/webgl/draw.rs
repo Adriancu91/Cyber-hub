@@ -6,13 +6,13 @@ use super::program::Linked;
 use super::raster::{HEAD, Job, State};
 use super::run::{ALL, Dim, Lane, TooLong, W, from_half};
 use super::texture::{self, Bound, Image, Kind, Units};
-use super::{Attrib, BAD_ENUM, BAD_FRAMEBUFFER, BAD_OPERATION, BAD_VALUE, COMPLETE, Gl, NO_MEMORY, UNITS, attrib_size, packed};
+use super::{Attrib, BAD_ENUM, BAD_FRAMEBUFFER, BAD_OPERATION, BAD_VALUE, COMPLETE, Gl, UNITS, attrib_size, packed};
 use alloc::collections::BTreeMap;
 use alloc::vec;
 use alloc::vec::Vec;
 
 /// The most instructions of one call, for all its corners and pixels (sixteen at a time).
-const BUDGET: u64 = 4_000_000_000;
+const BUDGET: u64 = 600_000_000;
 /// How many corners are worked on together.
 const PART: usize = 3 * 4096;
 
@@ -78,7 +78,7 @@ fn same_kind(base: Base, whole: bool, kind: u32) -> bool {
 }
 
 impl Gl {
-    pub(super) fn draw(&mut self, mode: u32, first: f64, count: f64, kind: u32, instances: f64) -> Result<(), u32> {
+    pub(super) fn draw(&mut self, mode: u32, first: f64, count: f64, kind: u32, instances: f64) -> Result<bool, u32> {
         if mode > 6 {
             return Err(BAD_ENUM);
         }
@@ -191,7 +191,7 @@ impl Gl {
             self.room_for_capture(p, f, mode, count, many)?;
         }
         if count == 0 || many == 0 {
-            return Ok(());
+            return Ok(true);
         }
         // From here on nothing can go wrong but time.
         let Some(mut l) = self.programs.get_mut(&self.program).and_then(|p| p.linked.take()) else { return Err(BAD_OPERATION) };
@@ -222,8 +222,8 @@ impl Gl {
         if let Some(p) = self.programs.get_mut(&self.program) {
             p.linked = Some(l);
         }
-        // (A program that does not end: the cards would lose the context.)
-        if r.is_err() { Err(NO_MEMORY) } else { Ok(()) }
+        // (A program that does not end: the script's side makes the context lost, as the cards do.)
+        Ok(r.is_ok())
     }
 
     /// Two kinds of samplers on one unit, or a texture that is also drawn on: mistakes.
