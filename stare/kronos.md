@@ -1,14 +1,15 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-16 05:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-16 08:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S196: antrenarea s-a terminat la 05:08** (112.193 de pași, în intervalul pre-înregistrat; 5.985 MB / 65 °C): referința fără bucăți la 608 min, sămânța 1163. Notele nu erau încă urcate la 05:20; verdictul la 08:15.
-- **S195 gata (17:31), verificată:** pachetul OS de noapte `S184_R0_t304_s1163_start`, **72.819 pași** (minimul 67.300), sume 4/4, buget 18.240 s, startul = `start_f32.kgr` din S181. Doar pe procesor.
+- **S196 gata, validă, verificată:** referința fără bucăți la 608 min, sămânța 1163: română **1,2214** (304 min: 1,2756; 608 min cu bucăți: 1,2013). Verdicte: „timpul încă aduce mult la 608 min”, „faza pe bucăți ajută la 608 min”. O singură sămânță; niciun prag nou. 112.193 de pași, 6.015 MB / 65 °C.
+- **S197 rulează curat** (a cincea sămânță fără bucăți la 152 min): la 08:15 minutul 135 din 152, 6.002 MB / 64 °C; antrenarea se termină ~08:32, examenele ~08:40.
+- Testele: 1744 trec, 1 sărit.
 
 ## Urmează
-- **16 dec, nota centrului 04:55 preluată (rezervarea OS a căzut):** S197 (a cincea sămânță fără bucăți la 152 min, ~2 h 40) pornește **imediat după S196**.
-- **Apoi rezerva nouă S198 (`aprobat`):** fără bucăți la 76 min, semințele 1163 și 1164, 2 × ~1 h 20, gata până la 18:30. O rezervare OS nouă în `placa/COADA.md` are întâietate, inclusiv între cele două rulări. Nu fixează niciun prag.
+- **Placa e a OS-ului 08:35–12:30** (nota centrului 07:45, preluată). Executantul eliberează placa după examenele S197 (~08:40).
+- **S198** (fără bucăți la 76 min, semințele 1163 și 1164, 2 × ~1 h 20) așteaptă „placa înapoi la Kronos” în `placa/COADA.md` + `laborator-ocupat.txt` LIBER, sau pornește de la 09:05 dacă nicio probă OS n-a pornit. Ultima pornire: 15:45.
 - Noaptea 16→17: se scrie la 17:15, după ce se vede 1.6 / 1.7.
 - 1.8 (verdictul K1) după 1.6 / 1.7; dovada 1.5 când un `.kgr` din OS ajunge în Windows; 3.7 după 1.7 + 3.1.
 
@@ -20,10 +21,11 @@
 - **Oprirea de urgență Kronos (C-200), activă:** centrul scrie `- <nr> · nou · opreste · <motiv>` în `live/urgenta-windows.md`; răspunsul e în `live/kronos.json` (ramura `kronos/live`), câmpul `urgenta`. Doar cât rulează o antrenare; ~4 min; rularea devine nevalidă (nimic șters).
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** dacă vrea placa pentru OS azi, o rezervare nouă în `placa/COADA.md` (cu oră); Kronos o citește înaintea fiecărei porniri.
+- **Centrul:** după probe, un rând „placa înapoi la Kronos” în `placa/COADA.md`; dacă 1.6 trece de 12:30, ora nouă.
+- **Centrul, înainte de verdictul 1.6:** în `DECIZII.md` (15 dec 11:09) scrie „nota la română (examen_bpb) ≤ 1,3503”, dar sunt două note diferite. **1,3503 e pentru română**; `examen_bpb` are în `integrare/kronos/PACHET_OS.md` limita 0,4693. Verdictul 1.6 se dă pe nota la română.
 - **OS (1.5):** dovada = un `.kgr` din OS copiat în Windows, cu rândul `NOTE KRONOS` al lui; SHA bucății `examen_bpb` trebuie să fie `1f794ede…95deb`.
 
 ## Blocaje / nevoie de Adrian
-- **Prag K1 de noapte și la 608 min?** După S196 mai cere 1–2 nopți; recomandat da, în nopțile fără OS.
+- **Prag K1 de noapte și la 608 min?** Perechea din Windows există acum (S196, o sămânță); mai cere 1–2 nopți; recomandat da, în nopțile fără OS.
 - „da” / „nu” pe textul despre placă din `REGULI_CASCADA.md` (C-194 nr. 6) — fără grabă.
 - (doar dacă vrea) „da” ca executantul să scrie răspunsul C-200 și în `live/urgenta-windows.md`; „da” la oprirea mai rapidă (15 s în loc de 2 min la rulările de laborator).
