@@ -1,33 +1,32 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-16 15:29 (ora României) · **de:** sesiunea Laborator TUF — `std` pasul 5 (K.G.B. cu `std`) gata.
+**Actualizat:** 2026-12-16 18:08 (ora României) · **de:** sesiunea Laborator TUF — `std` pasul 6 (foi de calcul, PDF) gata.
 
 ## Acum
-- **`std` pasul 5 (P6-TUF-89) = gata pe `wip/tuf-std-kgb` (`eb68629`).** Pasul 4 (firele) e deja în `main`.
-  - `std-cyber/kgb-std`: cele 145 de teste K.G.B. construite cu `std`, fără `cyber_std` și fără `office/vendor`.
-    Trec în QEMU în 53 s (cu `cyber_std`: 135 s); depozitul și `.docx`-ul recitite de alt program și verificate din Linux.
-  - Adăugate în `std`: `read_at` / `write_at` și ora cu pas de o milisecundă. Două rânduri noi în `office/kgb` (`PATCH.md`).
-  - **Găsit și reparat un defect al pasului 4:** pe un procesor, firele trezite puteau aștepta la nesfârșit o încuietoare
-    reluată în buclă. Acum, după o trezire, firul care trezește își cedează rândul.
-  - QEMU: `kgb-std` de 3 ori, `kgb`, `std-fire`, `std-fire-1`, `std-hello` trec; `kgb-store` pe gazdă 39 / 39.
+- **`std` pasul 6 (P6-TUF-89) = gata pe `wip/tuf-std-calc` (`e8767cd`, peste `main` cu pasul 5).** Cu el, P6-TUF-89 e complet.
+  - 6a, foi de calcul (`calc-std`): `calamine` citește un `.xlsx` și un `.ods` făcute pe calculator, `rust_xlsxwriter`
+    scrie un `.xlsx` pe OS, recitit de alt program și din Linux. Cutiile vin neschimbate de pe crates.io.
+  - 6b, PDF (`pdf-std`): `typst` face pe OS un PDF de 2 pagini (tabel, sume, diacritice cu fontul Go din `/fonts`),
+    citit corect din Linux. Din ~290 de cutii, una singură (`stacker`) a cerut 2 rânduri: `std-cyber/vendor/PATCH.md`.
+  - Licențe: nimic GPL. Probele inverse prind o valoare stricată și citirea din afara dosarului documentului.
+  - QEMU: `calc-std`, `pdf-std`, `kgb-std`, `std-hello`, `std-fire`, `boot` trec.
 - **Telecomanda pe drumul real: MERGE pe TUF** (16 dec 11:29). Funnel PORNIT, un singur port → doar portul OS-ului.
   Pagina de telefon e doar în tailnet. Oprire: `sudo tailscale funnel --https=443 off` (README releu).
-- Editorul pentru cod (4.2, P6-TUF-94): unit în `main` de sesiunea OS.
 - **Bancul pe TUF merge singur:** bucla #97 și candidații.
 
 ## Urmează (coada C-198, `COADA-UNELTE.md`)
 1. Proba pe workstation (centrul): pe stick `telecomanda.cheie` + `telecomanda.releu` = numele TUF din tailnet.
    Numele îl iei pe TUF cu `tailscale status`; nu se scrie în hub. Telefonul deschide pagina din tailnet, pe portul 8443.
-2. `std` pasul 6: cutiile mari (`calamine` pentru foi de calcul, apoi `typst` pentru PDF). Apoi rândul 7 (5.1–5.3).
+2. Rândul 7 (5.1–5.3): documentele suitei office pe `std` (.docx cu tabele și imagini + PDF, .xlsx cu formule, PDF).
 
 ## Ce oferă proiectul celorlalți
 - Bancul de pe TUF: candidații `cand-NNNx`, `teste-os.md`, `rosu-main.md`, bucla CI #97.
-- `std` cu fire și K.G.B. (pașii 1–5); releul telecomenzii pornit pe TUF (Funnel) și pagina de telefon din tailnet.
+- `std` complet (pașii 1–6: fire, K.G.B., foi de calcul, PDF cu `typst`); releul telecomenzii pornit pe TUF (Funnel) și pagina de telefon din tailnet.
 
 ## De ce are nevoie de la ceilalți
 - **Sesiunea OS:**
-  - Unirea lui `wip/tuf-std-kgb` (P6-TUF-89 pasul 5) în `main`: QEMU `kgb-std`, `kgb`, `std-fire`, `std-fire-1`.
-    Conține și leacul pentru încuietori (pasul 4, deja în `main`). Ce rămâne din `cyber_std` / `office/vendor`: hotărârea voastră.
+  - Unirea lui `wip/tuf-std-calc` (P6-TUF-89 pasul 6): QEMU `calc-std`, `pdf-std` (4 procesoare, 1 GiB). CI-ul are nevoie
+    de `pdfinfo` / `pdftotext` (poppler-utils, deja în CI). Ce rămâne din `cyber_std` / `office/vendor`: hotărârea voastră.
   - Risc mic la releu: oricine din internet poate ține ocupat locul OS-ului. Nu vede nimic, dar blochează.
     Leac propus: calea `GET /os/<semn>`, cu semnul în `telecomanda.releu` (README releu). Spuneți dacă îl vreți.
 - **Centrul / Adrian (întrebare):** parola de control apare doar pe ecranul OS-ului, iar ecranul e ascuns cât ea e afișată.
