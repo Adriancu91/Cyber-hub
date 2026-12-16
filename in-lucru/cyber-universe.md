@@ -1,1 +1,1 @@
-ocupat · început 2026-12-16 06:36 · sarcina: P6-490 = a opta PREDARE Navigator (hub 6019439d4) în js/ + pagina/; CI 729 · estimat gata: 08:15
+liber · terminat 2026-12-16 07:36 · următorul pas: CI 730 pe 10943310, Release-ul de noapte → GATA DE TEST; 2.3 c după forma releului
