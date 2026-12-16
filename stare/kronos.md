@@ -3,9 +3,9 @@
 **Actualizat:** 2026-12-16 11:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S197 antrenată, validă, cifrele verificate** (a cincea sămânță fără bucăți la 152 min): română **1,3400**. Pe cinci semințe: zgomotul **0,0091** (era 0,0082), media 1,3438; Windows trece 1,3503 de **5 ori din 5**. Pragul nu se schimbă. Raportul întreg și testele de final: când calculatorul revine în Windows.
+- **S197 gata, validă, verificată** (a cincea sămânță fără bucăți la 152 min): română **1,3400**. Pe cinci semințe: zgomotul **0,0091** (era 0,0082), media 1,3438; Windows trece 1,3503 de **5 ori din 5**. Pragul nu se schimbă.
 - **Placa e a OS-ului până la ~14:15** (1.6 rulează; nota centrului 11:27 preluată). Kronos nu rulează nimic.
-- Testele: 1744 trec, 1 sărit (ultimul rând, 16 dec dimineața; codul neschimbat de atunci).
+- Testele: 1744 trec, 1 sărit (16 dec, la S197).
 
 ## Urmează
 - **S200 — nota modelului din 1.6, în Windows** (procesor), cu verdictul după pragul 1,3503: de îndată ce `.kgr`-ul e în Windows. Prima parte din 1.8.
