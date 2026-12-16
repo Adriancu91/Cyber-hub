@@ -63,7 +63,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits,
 );
 
 /// The parent of a document that is in a tab of its own.
@@ -193,7 +193,7 @@ fn header_text(h: &[(String, String)]) -> String {
 
 /// Does a Content Security Policy have something to say about this element?
 fn under_policy<P: Pagina>(p: &P, x: Node) -> bool {
-    matches!(p.local_name(x), "style" | "base") || (0..p.attr_count(x)).filter_map(|i| p.attr_at(x, i)).any(|a| a.ns.is_empty() && matches!(a.local, "style" | "nonce"))
+    matches!(p.local_name(x), "style" | "base" | "video" | "audio" | "source" | "track") || (0..p.attr_count(x)).filter_map(|i| p.attr_at(x, i)).any(|a| a.ns.is_empty() && (matches!(a.local, "style" | "nonce") || a.local.starts_with("on")))
 }
 
 /// "" = null.
@@ -306,7 +306,7 @@ impl<P: Pagina + 'static> Bridge<P> {
         let (shadows, policed) = (&self.shadows, self.policed);
         let starts = |p: &P, x: Node| {
             let name = p.local_name(x);
-            matches!(name, "script" | "iframe" | "frame" | "details" | "link" | "meta") || (policed && under_policy(p, x)) || (custom && name.contains('-')) || shadows.contains_key(&x)
+            matches!(name, "script" | "iframe" | "frame" | "details" | "link" | "meta" | "object" | "embed") || (policed && under_policy(p, x)) || (custom && name.contains('-')) || shadows.contains_key(&x)
         };
         let mut look = false;
         if kind == Some(NodeKind::Element) && (deep || starts(p, c)) {
@@ -377,7 +377,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 let mut more = matches!(name.as_str(), "input" | "textarea" | "script");
                 for i in 0..p.attr_count(x) {
                     let Some(a) = p.attr_at(x, i) else { break };
-                    more |= a.local.starts_with("on");
+                    more |= a.local.starts_with("on") || (self.policed && matches!(a.local, "style" | "nonce"));
                     let (ns, prefix, local, value) = (a.ns.to_string(), a.prefix.to_string(), a.local.to_string(), a.value.to_string());
                     p.set_attr(made, &ns, &prefix, &local, &value);
                 }
@@ -419,7 +419,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 p.kind(n) == Some(NodeKind::Element)
                     && (matches!(p.local_name(n), "iframe" | "frame")
                         || (policed && (p.local_name(n) == "meta" || under_policy(p, n)))
-                        || (all && matches!(p.local_name(n), "img" | "link"))
+                        || (all && matches!(p.local_name(n), "img" | "link" | "object" | "embed"))
                         || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || a.local == "shadowrootmode" || a.local == "customelementregistry" || (a.local == "open" && p.local_name(n) == "details") || (watch == 1 && a.local == "is"))
                         || (watch == 1 && p.local_name(n).contains('-')))
             });
@@ -959,6 +959,10 @@ impl<P: Pagina + 'static> Bridge<P> {
                 self.news.push_back(News::Hold(n));
                 V::Undefined
             }
+            Op::sheetWaits => {
+                self.news.push_back(News::Sheet(n, flag(a, 1)));
+                V::Undefined
+            }
             Op::letGo => {
                 self.news.push_back(News::LetGo(n));
                 V::Undefined
@@ -1138,6 +1142,36 @@ impl<P: Pagina + 'static> Bridge<P> {
                 self.policed = true;
                 V::Undefined
             }
+            // The elements of a tree (its root too) that a policy has to see: styles, nonces, `on…` attributes.
+            Op::underPolicy => {
+                let V::List(mut l) = self.collect(n, |p, x| p.local_name(x) == "meta" || under_policy(p, x)) else { return Ok(V::Null) };
+                let p = &self.page;
+                if p.kind(n) == Some(NodeKind::Element) && (p.local_name(n) == "meta" || under_policy(p, n)) {
+                    l.insert(0, V::Number(n as f64));
+                }
+                V::List(l)
+            }
+            // The elements with `on…` attributes, also in templates.
+            Op::withHandlers => {
+                let p = &mut self.page;
+                let (mut todo, mut out) = (alloc::vec![n], Vec::new());
+                while let Some(root) = todo.pop() {
+                    let mut x = next_in_tree(p, root, root);
+                    while let Some(y) = x {
+                        if p.kind(y) == Some(NodeKind::Element) {
+                            if (0..p.attr_count(y)).filter_map(|i| p.attr_at(y, i)).any(|a| a.ns.is_empty() && a.local.starts_with("on")) {
+                                out.push(y);
+                            }
+                            if p.local_name(y) == "template" {
+                                todo.extend(p.template_content(y));
+                            }
+                        }
+                        x = next_in_tree(p, y, root);
+                    }
+                }
+                list(out)
+            }
+            Op::scriptLine => V::Number(p.script_line(n) as f64),
             Op::forbidStyle => {
                 p.forbid_style(n, flag(a, 1));
                 V::Undefined
@@ -1403,10 +1437,14 @@ impl<P: Pagina + 'static> Page<P> {
         self.engine.new_task();
         let V::JsObject(global) = self.hook("workerOpen", &[V::Bool(ok), V::String(r.content_type), V::String(r.url.clone())]) else { return };
         self.loader.worker_globals.insert(global);
-        let module = self.hook("workerModule", &[]) == V::Bool(true);
         let name = if r.url.is_empty() { url } else { &r.url };
+        if self.hook("workerModule", &[]) == V::Bool(true) {
+            let name = name.to_string();
+            self.start_worker_graph(global, &name, &r.body);
+            return;
+        }
         self.engine.new_task();
-        let e = if module { self.engine.eval_module_in(global, &r.body, name) } else { self.engine.eval_script_in(global, &r.body, name, 1) };
+        let e = self.engine.eval_script_in(global, &r.body, name, 1);
         if matches!(e, Err(JsError::Syntax(_))) {
             self.hook("workerBroken", &[]);
             return;
@@ -1415,6 +1453,14 @@ impl<P: Pagina + 'static> Page<P> {
         let _ = self.finish(e, None);
         self.engine.new_task();
         self.hook("workerStarted", &[]);
+    }
+
+    /// May the page engine bring this file for the page, when the request does not come from the bridge: a picture
+    /// (`"image"`) or a font (`"font"`) named in a sheet, an imported sheet (`"style"`)? `el` = the element, or the
+    /// document. When the policy of the page (CSP) says no, the page is told.
+    pub fn may_load(&mut self, el: Node, what: &str, url: &str) -> bool {
+        self.engine.new_task();
+        self.hook("mayLoad", &[V::Number(el as f64), s(what), s(url)]) != V::Bool(false)
     }
 
     /// The answer of an exchange started with `Pagina::request`; `Err` = it failed (why).

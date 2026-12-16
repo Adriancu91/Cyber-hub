@@ -67,7 +67,7 @@ function attrDone(el, ns, local, old, value) {
 }
 /** Attributes that something else depends on; the others are only kept. */
 const MATTERS = { __proto__: null };
-for (const k of ['slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async', 'open', 'type', 'popover', 'popovertarget', 'commandfor', 'inert', 'nonce']) MATTERS[k] = 1;
+for (const k of ['slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async', 'open', 'type', 'popover', 'popovertarget', 'commandfor', 'inert', 'nonce', 'data', 'classid']) MATTERS[k] = 1;
 // (Only for form-associated custom elements; only for `style` objects.)
 for (const k of ['disabled', 'form', 'id']) MATTERS[k] = 2;
 MATTERS.style = 3;
@@ -105,7 +105,7 @@ function attributeChanged(el, ns, local, old, value) {
 const isHandlerName = new Set([...GLOBAL_HANDLERS, ...WINDOW_HANDLERS]);
 function handlerAttribute(el, name, value) {
   if (!isHandlerName.has(name)) return;
-  if (X.policed && value !== null && docState(el).view && inlineStops(docState(el), el, 'script attribute', value)) return;
+  if (X.policed && value !== null && inlineStops(docState(el), el, 'script attribute', value)) return;
   if ((el.local === 'body' || el.local === 'frameset') && el.ns === HTML && REFLECTED_ON_WINDOW.has(name)) {
     const v = docState(el).view;
     if (v) setHandler(S(v), v, name, value);
@@ -115,6 +115,8 @@ function handlerAttribute(el, name, value) {
 }
 /** Attributes written by the parser or by a clone: only the handlers matter. */
 function parsedAttributes(el) {
+  // (Once: a policy would be told twice.)
+  if (X.policed) { if (el.handlersRead) return; el.handlersRead = true; }
   const a = hAttrs(el.id);
   for (let i = 0; i < a.length; i += 4) if (a[i] === null && a[i + 2].startsWith('on')) handlerAttribute(el, a[i + 2].slice(2), a[i + 3]);
 }
@@ -363,8 +365,10 @@ class Element extends Node {
   }
   get innerHTML() { const s = E(this); return isHtmlDoc(s) ? htmlText(s.id, false) : xmlText(s.id, false); }
   set innerHTML(v) {
-    const s = E(this), t = strNullEmpty(v), f = parseFragment(s, t);
-    const content = s.ns === HTML && s.local === 'template' ? hContent(s.id) : null;
+    const s = E(this), t = strNullEmpty(v), content = s.ns === HTML && s.local === 'template' ? hContent(s.id) : null;
+    X.policyQuiet = content !== null;
+    let f;
+    try { f = parseFragment(s, t); } finally { X.policyQuiet = false; }
     replaceAll(f, content === null ? s : S(wrap(content)));
   }
   get outerHTML() { const s = E(this); return isHtmlDoc(s) ? htmlText(s.id, true) : xmlText(s.id, true); }
@@ -413,7 +417,7 @@ const xmlText = (id, outer) => { const t = X.scopedUsed ? markedText(id, outer, 
 function parseFragment(context, text, place = context) {
   const f = isHtmlDoc(context) ? hParseFragment(context.id, text) : parseXmlFragment(context, text);
   X.version++;
-  markParsed(f, true);
+  markParsed(f, true, text);
   if (ALL) filesIn(f);
   const marks = text.includes('customelementregistry');
   if (X.scopedUsed || marks) parsedRegistries(S(wrap(f)), place, marks);
@@ -439,7 +443,8 @@ function parseXmlFragment(context, text) {
   return f;
 }
 /** Scripts made by the fragment parser never run. */
-function markParsed(f, dead) {
+function markParsed(f, dead, text = '') {
+  if (/on[a-z]+[\t\n\f\r ]*=/i.test(text)) for (const id of hWithHandlers(f)) parsedAttributes(S(wrap(id)));
   if (dead) for (const id of hByTag(f, 'script', null, true)) S(wrap(id)).started = true;
 }
 function insertAdjacent(s, where, node) {
@@ -1001,6 +1006,8 @@ for (const X of [G.HTMLAnchorElement, G.HTMLAreaElement, G.HTMLLinkElement]) {
 }
 member(G.HTMLLinkElement, { get sizes() { return tokenList(E(this), 'sizes'); }, set sizes(v) { this.sizes.value = v; } });
 member(G.HTMLIFrameElement, { get sandbox() { return tokenList(E(this), 'sandbox', ['allow-scripts', 'allow-same-origin', 'allow-forms', 'allow-popups', 'allow-modals', 'allow-downloads', 'allow-top-navigation', 'allow-top-navigation-by-user-activation']); }, set sandbox(v) { this.sandbox.value = v; }, get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); }, getSVGDocument() { return contentDocument(E(this)); } });
+member(G.HTMLObjectElement, { get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); }, getSVGDocument() { return contentDocument(E(this)); } });
+member(G.HTMLEmbedElement, { getSVGDocument() { return contentDocument(E(this)); } });
 member(G.HTMLFrameElement, { get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); } });
 member(G.HTMLImageElement, {
   get width() { const s = E(this), r = hRects(s.id); return r.length ? Math.round(r[2]) : (parseInt(hAttr(s.id, 'width'), 10) || s.image?.w) ?? 0; }, set width(v) { changeAttr(E(this), null, null, 'width', `${v >>> 0}`); },
@@ -1227,6 +1234,8 @@ handlerAccessors(G.HTMLFrameSetElement.prototype, WINDOW_HANDLERS, (o) => docSta
 
 function cloneFormState(from, to) {
   if (from.nonce) to.nonce = from.nonce;
+  // What was allowed (or not) there stays so here.
+  if (from.styleSeen !== undefined) { to.styleSeen = from.styleSeen; if (from.attrStopped) { to.attrStopped = true; hForbidStyle(to.id, true); } }
   if (from.ns !== HTML) return;
   if (from.local === 'input') { to.checked = from.checked; to.value = from.value; } else if (from.local === 'textarea') to.value = from.value;
   else if (from.local === 'script') to.started = from.started;
@@ -1239,9 +1248,11 @@ function formAttribute(el, local, old, value) {
   if (local === 'popover' || local === 'popovertarget' || local === 'commandfor' || local === 'inert' || local === 'open') windowAttribute(el, local, old, value);
   if (local === 'selected' && el.local === 'option' && el.selected === undefined && value !== null) { const p = selectOf(el); if (p && hAttr(p.id, 'multiple') === null) for (const id of optionsOf(p)) if (id !== el.id) S(wrap(id)).selected = false; }
   if ((local === 'src' || local === 'srcdoc') && (el.local === 'iframe' || el.local === 'frame') && el.frame && !el.inserting && !(local === 'src' && hAttr(el.id, 'srcdoc') !== null)) navigateFrame(el, false);
-  if (local === 'name' && el.frame) el.targetName = undefined;
+  if (local === 'name' && el.frame && !isPlug(el)) el.targetName = undefined;
+  if ((local === 'type' || local === (el.local === 'object' ? 'data' : 'src')) && isPlug(el) && connected(el)) plugChanged(el);
   if ((local === 'src' || local === 'srcset') && el.local === 'img') imageChanged(el);
   if (el.local === 'link' && ['href', 'rel', 'disabled', 'type', 'as', 'crossorigin', 'media'].includes(local)) { if (local === 'href' || local === 'rel') { el.loaded = false; el.sheet = null; } linkChanged(el); }
+  if (X.policed && local === 'src' && MEDIA.has(el.local)) mediaArrived(el);
   if (local === 'async' && el.local === 'script') el.forceAsync = false;
   if (local === 'src' && el.local === 'script' && value !== null && old === null && connected(el)) runInsertedScript(el);
 }
@@ -1289,8 +1300,9 @@ function submitForm(s, submitter, events) {
   const list = formEntries(s, sub ? submitter : null).map(([k, v]) => [k, typeof v === 'string' ? v : v]);
   const action = own('action'), u = action === null || action === '' ? d.url : hResolve(action, baseUrl(d));
   if (u === null) return;
-  let method = lower(own('method') ?? 'get');
+  let method = u.startsWith('javascript:') && lower(own('method') ?? '') !== 'dialog' ? 'get' : lower(own('method') ?? 'get');
   if (method === 'dialog') { const dialog = s.self.closest('dialog'); if (dialog) dialog.close(sub ? hAttr(sub.id, 'value') ?? undefined : undefined); return; }
+  if (X.policed && goingStops(d, u, true)) return;
   const how = { form: true, by: d, policy: linkPolicy(s), user: userActive(), replace: d.whole !== true && !userActive() && (own('target') ?? '') === '' };
   const target = own('target') ?? '', linked = linkedBy(s, target), text = list.map(([k, v]) => [k, typeof v === 'string' ? v : S(v).name]);
   if (method !== 'post') {

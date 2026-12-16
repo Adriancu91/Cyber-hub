@@ -365,7 +365,7 @@ function parseHtmlDocument(text, url = S(document).url) {
   hParseDoc(s.id, text);
   s.url = url;
   X.version++;
-  markParsed(s.id, true);
+  markParsed(s.id, true, text);
   return s.self;
 }
 class DOMParser {
@@ -388,7 +388,7 @@ class DOMParser {
     s.contentType = t;
     s.url = S(document).url;
     X.version++;
-    markParsed(s.id, true);
+    markParsed(s.id, true, x);
     return s.self;
   }
 }
@@ -609,9 +609,9 @@ function prepareScript(s, parser) {
     const on = hAttr(s.id, 'event'), target = hAttr(s.id, 'for');
     if (s.ns === HTML && on !== null && target !== null && (lower(asciiTrim(target)) !== 'window' || !/^onload(?:\(\))?$/.test(lower(asciiTrim(on))))) return false;
   }
-  s.byParser = parser;
   const wrong = () => { addTimer(() => dispatch(s, s.self, makeEvent(Event, 'error')), 0, false, []); return false; };
   let url = baseUrl(doc);
+  s.byParser = parser;
   if (src === null && X.policed && inlineStops(doc, s, 'script', text)) return false;
   if (src !== null) {
     if (map || src === '') return wrong();

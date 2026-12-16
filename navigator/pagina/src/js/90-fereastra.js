@@ -61,6 +61,8 @@ const pageTimer = (id) => { timers.get(id).page = true; return id; };
 const handlerArg = (f) => (typeof f === 'function' ? f : str(f));
 /** May this text be run later (`setTimeout('…')`)? */
 const laterStops = (f) => X.policed && typeof f !== 'function' && compileStops(str(f));
+/** Timers belong to the window they are called on, which may be another one than that of the function. */
+const timerWindow = (o) => { if (!X.framed || o === undefined || o === null || o === win || !branded(o)) return null; const w = X.windows.find((x) => x === o || S(x).outer === o); return w && w !== win && reaches(S(document), S(S(w).api.document)) ? w : null; };
 function nextTimer() {
   const h = X.plan;
   while (h.length > 0) {
@@ -281,13 +283,16 @@ idl(Origin);
 function navigate(v, replace = false, how = undefined) {
   if (S(win).dead || S(win).unloaded) return;
   // (Addresses are read from where the script began, "entry settings"; who asks is the one that calls.)
-  const doc = S(document), old = doc.url, u = hResolve(usv(v), baseUrl(S(S(entryWindow()).api.document)));
+  const doc = S(document), old = doc.url;
+  let u = hResolve(usv(v), baseUrl(S(S(entryWindow()).api.document)));
   if (u === null) fail('SyntaxError', `'${v}' is not a valid address`);
   if (u.includes('#') && u.split('#')[0] === old.split('#')[0]) { toFragment(u, replace || u === old); return; }
   if (tabHolder(win) !== X.tab) { goFrame(tabHolder(win), u, false, { by: S(S(caller()).api.document), ...how, replace: replace || how?.replace }); return; }
   const by = how?.by ?? S(S(caller()).api.document);
-  if (X.policed && goingStops(by, u, !!how?.form)) return;
+  if (X.policed && goingStops(by, u)) return;
   if (u.startsWith('javascript:')) { runScriptUrl(u); return; }
+  // (A page that wants https has it for its own site and for its forms.)
+  if (X.policed && u.startsWith('http:') && upgrades(by)) { const p = hUrlParse(u, null); if (how?.form || p[HOSTNAME] === hUrlParse(by.url, null)?.[HOSTNAME]) u = toHttps(p); }
   hNavigate(u, 'GET', null, '', replace || doc.readyState !== 'complete', false, userActive(), null, ...comesFrom(by, how?.policy, u));
 }
 /** What the page engine has to know about who asks for a page: its referrer and whose cookies may go. */
@@ -303,6 +308,9 @@ function toFragment(u, replace) {
   doc.url = u;
   record(tabHolder(win), replace || !!S(win).initial, u, doc.id);
   findTarget(doc);
+  // (An entry that is new for the document is told, even if only the fragment is new; HTML 7.4.6.2.)
+  dispatch(S(win), win, makeEvent(win.PopStateEvent, 'popstate', { state: null }));
+  if (S(win).dead) return;
   if (u !== old) addTimer(() => dispatch(S(win), win, makeEvent(HashChangeEvent, 'hashchange', { oldURL: old, newURL: u })), 0, false, []);
 }
 /** A link was followed (`a`, `area`). */
@@ -506,7 +514,7 @@ function namedOnWindow(k) {
 }
 oSetProto(win, Window.prototype);
 brand(win, {
-  listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, tab: frame ? frame.tab ?? null : (X.tab = { tab: 0, frame: win, targetName: '', group: 0, opener: null }), worker: frame?.worker ?? null, ending: new Set(), registry: globalRegistry,
+  listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, tab: frame ? frame.tab ?? null : (X.tab = { tab: 0, frame: win, targetName: '', group: 0, opener: null }), worker: frame?.worker ?? null, parent: frame?.parent ?? null, ending: new Set(), registry: globalRegistry,
   api: {
     state: pageState, report: (e, at) => reportException(e, win, at), Function, now: performanceNow,
     /** A script of the page, as text: where it comes from (else this page), its line there. */
@@ -533,8 +541,8 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   const frames = new Map();
   let lastFrame = 0;
   const functions = {
-    setTimeout(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); if (laterStops(f)) return 0; return pageTimer(addTimer(handlerArg(f), ms | 0, false, args, X.nesting)); },
-    setInterval(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); if (laterStops(f)) return 0; return pageTimer(addTimer(handlerArg(f), ms | 0, true, args, X.nesting)); },
+    setTimeout(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); const other = timerWindow(this); if (other) return S(other).api.setTimeout(f, ms, ...args); if (laterStops(f)) return 0; return pageTimer(addTimer(handlerArg(f), ms | 0, false, args, X.nesting)); },
+    setInterval(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); const other = timerWindow(this); if (other) return S(other).api.setInterval(f, ms, ...args); if (laterStops(f)) return 0; return pageTimer(addTimer(handlerArg(f), ms | 0, true, args, X.nesting)); },
     clearTimeout(id = 0) { timers.delete(id | 0); },
     clearInterval(id = 0) { timers.delete(id | 0); },
     requestAnimationFrame(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); 
@@ -594,7 +602,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   // What this window is for scripts (`S(win).outer`).
   let me = win;
   Object.assign(S(win).api, {
-    media: (q) => matchMedia(q).matches, standsFor: (w) => { me = w; }, post: functions.postMessage, close: functions.close, closed: () => S(win).dead || !!S(win).tab?.closing,
+    media: (q) => matchMedia(q).matches, standsFor: (w) => { me = w; }, setTimeout: functions.setTimeout, setInterval: functions.setInterval, post: functions.postMessage, close: functions.close, closed: () => S(win).dead || !!S(win).tab?.closing,
     opener: () => { const o = tabHolder(win)?.opener ?? null; return o === null || o.gone || !o.frame || S(o.frame).dead ? null : o.frame; },
     keepSession: () => { if (!originOf(S(document)).startsWith('null:')) area('session'); },
   });
@@ -666,7 +674,8 @@ function parsed(ids, end) {
     if (X.policed || s.local === 'meta') policedElement(s);
     if (s.local === 'details' && s.ns === HTML) detailsArrived(s, true);
     if ((s.local === 'iframe' || s.local === 'frame') && connected(s)) createFrame(s);
-    else if (ALL) fileArrived(s);
+    else if (isPlug(s)) plugChanged(s);
+    else if (ALL) fileArrived(s, true);
   }
   return X.declared.length > 0;
 }

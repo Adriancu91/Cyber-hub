@@ -15,6 +15,7 @@ class WebSocket extends EventTarget {
     if (typeof protocols === 'object' && protocols !== null && protocols[Symbol.iterator] === undefined) protocols = protocols.protocols ?? [];
     const list = typeof protocols === 'string' ? [protocols] : Array.from(protocols, str);
     if (list.some((p) => !TOKEN.test(p)) || new Set(list.map(lower)).size !== list.length) fail('SyntaxError', 'Bad protocol names');
+    if (X.policed && upgrades(S(document))) href = toHttps(hUrlParse(href, null));
     const s = S(this), id = ++X.requestId;
     Object.assign(s, { socket: id, url: href, ready: 0, protocol: '', binary: 'blob', buffered: 0, self: this, window: win });
     X.sockets.set(id, s);

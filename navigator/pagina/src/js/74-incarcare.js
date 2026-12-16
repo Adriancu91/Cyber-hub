@@ -111,9 +111,7 @@ const ACCEPT = { document: 'text/html,application/xhtml+xml,application/xml;q=0.
 const acceptFor = (r) => ACCEPT[r.mode === 'navigate' ? 'document' : r.dest] ?? '*/*';
 /** A page brought safely does not bring scripts and frames over plain http (Mixed Content). */
 function mixed(r, url) {
-  if (r.top || trustworthy(url) || ['image', 'audio', 'video'].includes(r.dest) || !r.doc) return false;
-  for (let d = r.inside ?? r.doc; d; d = d.view && S(d.view).frame ? docState(S(d.view).frame) : null) if (originOf(d).startsWith('https:')) return true;
-  return false;
+  return !r.top && !trustworthy(url) && !!r.doc && safePage(r.inside ?? r.doc);
 }
 /** `Cross-Origin-Resource-Policy` of an answer that the page could not read: may it be used at all? */
 function resourceAllowed(headers, o, url) {
@@ -166,8 +164,10 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el) => {
   if (kind === 'frame') {
     const f = X.frames.get(a);
     if (!frameWaits(f)) { give(false); return; }
+    // (What an `<object>` has already brought.)
+    if (f.ready) { const x = f.ready; f.answer = { headers: x.headers, referrer: x.referrer, status: x.status }; give(true, x); return; }
     const { s } = f;
-    f.stop = bringFile({
+    const stop = bringFile({
       cache: f.reload ? 'no-cache' : 'default',
       url, mode: 'navigate', dest: s.tab ? 'document' : s.local, method: f.method, headers: f.type ? [['Content-Type', f.type]] : [], bytes: f.bytes, doc: f.by, top: !!s.tab, inside: s.tab ? undefined : docState(s),
       referrerPolicy: f.policy, user: f.user, origin: originText(f.by), form: f.form,
@@ -178,12 +178,22 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el) => {
       if (x.error === undefined) f.answer = { headers: x.headers, referrer: x.referrer, status: x.status }; else hLog(`${url}: ${x.error}`);
       give(x.error === undefined, x);
     });
+    // (Nobody waits for it any more, the `load` event neither.)
+    f.stop = () => { stop(); hGot(id, false); };
     return;
   }
+  // What a module worker imports is asked for by the page that made it.
+  const outer = el === true ? S(a).worker : null;
+  if (outer !== null) el = null;
   const s = el === null || el === undefined ? null : S(wrap(el)), cors = s ? hAttr(s.id, 'crossorigin') : null, policy = s ? lower(hAttr(s.id, 'referrerpolicy') ?? '') : '';
-  const r = { url, doc: kind === 'module' ? S(S(a).api.document) : docState(s), referrerPolicy: REFERRER_POLICIES.has(policy) ? policy : '', ...(s ? scriptFacts(s) : {}) };
+  const r = { url, doc: outer !== null ? S(S(S(a).parent).api.document) : kind === 'module' ? S(S(a).api.document) : docState(s), referrerPolicy: REFERRER_POLICIES.has(policy) ? policy : '', ...(s ? scriptFacts(s) : {}) };
   if (kind === 'module') Object.assign(r, { mode: 'cors', dest: b === 1 ? 'json' : b === 5 ? 'style' : b === 2 ? 'text' : 'script', credentials: cors !== null && lower(cors) === 'use-credentials' ? 'include' : 'same-origin' });
   else Object.assign(r, { mode: cors === null ? 'no-cors' : 'cors', dest: 'script', credentials: credentialsOf(s, cors) });
+  if (outer !== null) {
+    const j = X.modulesOfWorkers?.get(a), d = S(S(a).api.document);
+    if (b === 0) r.dest = outer === 'shared' ? 'sharedworker' : 'worker';
+    Object.assign(r, { credentials: j?.credentials ?? 'same-origin', referrer: d.url, referrerPolicy: d.policy });
+  }
   r.origin = originText(r.doc);
   bringFile(r, (x) => {
     const type = x.error === undefined ? typeOf(x.headers)?.essence ?? '' : '';
@@ -199,14 +209,16 @@ const scriptFacts = (s) => (X.policed ? { nonce: nonceOf(s), integrity: hAttr(s.
 /** A script or a module at an address that does not go over the network (`data:`, `blob:`). */
 if (!frame) hOn('mayBring', (kind, url, a, b, el) => {
   if (!X.policed || kind === 'frame') return true;
-  const s = el === null || el === undefined ? null : S(wrap(el)), d = kind === 'module' ? S(S(a).api.document) : docState(s);
-  return !policyStops(d, { dest: kind !== 'module' ? 'script' : b === 1 ? 'json' : b === 5 ? 'style' : b === 2 ? 'text' : 'script', ...(s ? scriptFacts(s) : {}) }, hUrlParse(url, null) ?? [], url);
+  const outer = el === true ? S(a).worker : null, s = el === null || el === undefined || el === true ? null : S(wrap(el)), d = outer !== null ? S(S(S(a).parent).api.document) : kind === 'module' ? S(S(a).api.document) : docState(s);
+  return !policyStops(d, { dest: outer !== null && b === 0 ? (outer === 'shared' ? 'sharedworker' : 'worker') : kind !== 'module' ? 'script' : b === 1 ? 'json' : b === 5 ? 'style' : b === 2 ? 'text' : 'script', ...(s ? scriptFacts(s) : {}) }, hUrlParse(url, null) ?? [], url);
 });
 /** A page that was not shown: its own policy says where to tell it. */
 function lateReports(a, p, name, s) {
   const d = { url: a.url, id: -1, csp: [p], referrer: a.referrer ?? '', status: a.status, view: null, origin: originOfUrl(a.url), fallbackBase: a.url }, above = S(docState(s).view);
   const v = { 'document-uri': reportUrl(a.url), referrer: d.referrer, 'violated-directive': name, 'effective-directive': name, 'original-policy': p.text, disposition: p.report ? 'report' : 'enforce', 'blocked-uri': reportUrl(originText(docState(s))), 'status-code': a.status, 'script-sample': '' };
-  if (p.dirs['report-to'] === undefined) for (const t of p.dirs['report-uri'] ?? []) { const u = hResolve(t, a.url); if (u !== null) above.api.send(d, u, v); }
+  const group = p.dirs['report-to']?.[0], to = group === undefined ? undefined : endpointsIn(a.headers, a.url).get(group);
+  if (group === undefined) for (const t of p.dirs['report-uri'] ?? []) { const u = hResolve(t, a.url); if (u !== null) above.api.send(d, u, v); }
+  if (to !== undefined) sendReport(d, to, 'application/reports+json', [{ age: 0, type: 'csp-violation', url: v['document-uri'], user_agent: 'Mozilla/5.0 (CyberUniverse; x86_64) CyberWeb/1.0', body: { blockedURL: v['blocked-uri'], columnNumber: null, disposition: v.disposition, documentURL: v['document-uri'], effectiveDirective: name, lineNumber: null, originalPolicy: p.text, referrer: d.referrer, sample: '', sourceFile: null, statusCode: a.status } }], 'cors');
 }
 S(win).api.send = (d, u, v) => sendReport(d, u, 'application/csp-report', { 'csp-report': v }, 'no-cors');
 
@@ -215,7 +227,8 @@ function scriptNow(url) {
   const d = S(document), urls = [], r = { doc: d, dest: 'script', mode: 'no-cors', method: 'GET' };
   let policy = policyOf(d);
   for (let i = 0; i < 20; i++) {
-    const p = hUrlParse(url, null);
+    let p = hUrlParse(url, null);
+    if (p !== null && X.policed && upgrades(d) && p[PROTOCOL] === 'http:') { url = toHttps(p); p = hUrlParse(url, null); }
     if (p === null || !/^https?:$/.test(p[PROTOCOL]) || mixed(r, url) || (X.policed && policyStops(d, r, p, urls[0] ?? url, i))) return null;
     urls.push(url);
     const sent = [['Accept', '*/*']];
@@ -274,23 +287,28 @@ function loadImage(s) {
     go();
   };
   const policy = lower(hAttr(s.id, 'referrerpolicy') ?? '');
-  const stop = bringFile({ url, mode: cors === null ? 'no-cors' : 'cors', dest: 'image', credentials: credentialsOf(s, cors), doc: d, origin: originText(d), referrerPolicy: REFERRER_POLICIES.has(policy) ? policy : '' }, end);
+  const stop = bringFile({ url, imageSet: src !== hAttr(s.id, 'src') || hAttr(s.id, 'srcset') !== null || (hParent(s.id) !== null && hName(hParent(s.id))[2] === 'picture'), mode: cors === null ? 'no-cors' : 'cors', dest: 'image', credentials: credentialsOf(s, cors), doc: d, origin: originText(d), referrerPolicy: REFERRER_POLICIES.has(policy) ? policy : '' }, end);
   im.stop = () => { stop(); go(); };
 }
 const PRELOADS = new Set(['audio', 'document', 'embed', 'fetch', 'font', 'image', 'json', 'object', 'script', 'style', 'text', 'track', 'video', 'worker']);
 /** A `<link>` came into the page or changed: its sheet, or the file it asks for early. */
-function linkChanged(s) {
+function linkChanged(s, byParser = false) {
   if (!ALL || s.ns !== HTML || !connected(s) || !docState(s).view) return;
   s.linkStop?.();
   s.linkStop = undefined;
   const rel = hTokens(lower(hAttr(s.id, 'rel') ?? '')), href = hAttr(s.id, 'href'), d = docState(s), as = lower(hAttr(s.id, 'as') ?? ''), type = hAttr(s.id, 'type');
   const sheet = rel.includes('stylesheet'), early = !sheet && rel.includes('preload'), later = !sheet && !early && rel.includes('prefetch');
+  if (X.policed && rel.includes('icon') && href) { const u = hResolve(href, baseUrl(d)); if (u !== null && policyStops(d, { dest: 'image' }, hUrlParse(u, null), u)) addTimer(() => dispatch(s, s.self, makeEvent(Event, 'error')), 0, false, []); return; }
   if ((!sheet && !early && !later) || href === null || href === '') return;
   if (sheet ? (type !== null && type !== '' && lower(type.trim()) !== 'text/css') || hAttr(s.id, 'disabled') !== null : early && !PRELOADS.has(as)) return;
   const url = hResolve(href, baseUrl(d)), cors = hAttr(s.id, 'crossorigin'), policy = lower(hAttr(s.id, 'referrerpolicy') ?? '');
   const tell = (ok) => { s.linkStop = undefined; if (sheet) resourceLoaded(s.id, ok, 0, 0); else dispatch(s, s.self, makeEvent(Event, ok ? 'load' : 'error')); };
   if (url === null) { addTimer(() => tell(false), 0, false, []); return; }
-  const go = sheet ? holdLoad(s) : () => {};
+  const letGo = sheet ? holdLoad(s) : () => {};
+  // The scripts after a sheet written in the page wait for it: they may ask how things look.
+  const blocks = sheet && byParser && d.readyState === 'loading';
+  if (blocks) hSheetWaits(d.id, true);
+  const go = () => { letGo(); if (blocks) hSheetWaits(d.id, false); };
   const stop = bringFile({
     ...(X.policed ? { nonce: nonceOf(s), integrity: as === 'script' || rel.includes('modulepreload') ? hAttr(s.id, 'integrity') ?? '' : '', early: later } : {}),
     url, mode: cors === null && !(early && as === 'font') ? 'no-cors' : 'cors', dest: sheet ? 'style' : as === 'fetch' ? '' : as, credentials: credentialsOf(s, cors), doc: d, origin: originText(d),
@@ -319,7 +337,7 @@ const sheetDecode = (b, label) => {
 /** The images of nodes just made from text or by copying: they are brought even if they are not in the page. */
 function filesIn(id) { for (const x of [...(hKind(id) === ELEMENT && hName(id)[2] === 'img' ? [id] : []), ...hByTags(id, 'img')]) fileArrived(S(wrap(x))); }
 /** The parser or a script has put an element with a file of its own into the page. */
-function fileArrived(s) { if (s.local === 'link') linkChanged(s); else if (s.local === 'img' && !s.image) imageChanged(s); }
+function fileArrived(s, byParser = false) { if (s.local === 'link') linkChanged(s, byParser); else if (s.local === 'img' && !s.image) imageChanged(s); }
 // The headers of the page itself.
 if (!frame) {
   const s = S(document);

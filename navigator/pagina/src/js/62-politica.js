@@ -21,7 +21,7 @@ function parsePolicies(text, report, self, header = true) {
     let any = false;
     for (const part of one.split(';')) {
       const t = asciiTrim(part);
-      if (t === '' || /[^\0-\x7f]/.test(t)) continue;
+      if (t === '' || /[^\t\n\f\r -~]/.test(t)) continue;
       const [name, ...words] = t.split(/[\t\n\f\r ]+/), n = lower(name);
       if (n in dirs || (!header && (n === 'report-uri' || n === 'frame-ancestors' || n === 'sandbox'))) continue;
       dirs[n] = words;
@@ -56,7 +56,7 @@ function metaPolicy(s) {
   const up = hParent(s.id), text = hAttr(s.id, 'content') ?? '';
   if (up === null || hName(up)[2] !== 'head' || !connected(s) || text === '') return;
   s.policy = true;
-  const own = S(d.view).around === undefined || !d.url.startsWith('about:') ? d.url : originOf(d);
+  const own = d.url.startsWith('about:') ? d.fallbackBase ?? d.url : d.url;
   setPolicies(d, [...(d.csp ?? []), ...parsePolicies(text, false, own, false)]);
 }
 
@@ -92,7 +92,7 @@ function urlFits(list, p, self, hops = 0) {
     if (x === '*') return web || scheme === 'ws:' || scheme === 'wss:' || scheme === mine;
     if (SCHEME_SOURCE.test(x)) return schemeFits(lower(x), scheme);
     if (x[0] === "'") {
-      if (lower(x) !== "'self'" || self.length === 0) return false;
+      if (lower(x) !== "'self'" || self.length === 0 || scheme === 'blob:') return false;
       if (p[ORIGIN] === self[ORIGIN]) return p[ORIGIN] !== 'null';
       return p[HOSTNAME] !== '' && p[HOSTNAME] === self[HOSTNAME] && (p[PORT] === self[PORT]) && (scheme === 'https:' || scheme === 'wss:' || (mine === 'http:' && scheme === 'ws:'));
     }
@@ -103,7 +103,7 @@ function urlFits(list, p, self, hops = 0) {
   });
 }
 const NONCE_SOURCE = /^'nonce-([A-Za-z0-9+/_-]+={0,2})'$/i, HASH_SOURCE = /^'sha(256|384|512)-([A-Za-z0-9+/_-]+={0,2})'$/i;
-const nonceFits = (list, nonce) => !!nonce && list.some((x) => NONCE_SOURCE.exec(x)?.[1] === nonce);
+const nonceFits = (list, nonce) => { const n = asciiTrim(nonce ?? ''); return n !== '' && list.some((x) => NONCE_SOURCE.exec(x)?.[1] === n); };
 const plainBase64 = (t) => t.replace(/-/g, '+').replace(/_/g, '/').replace(/=+$/, '');
 /** The directive of policy `p` that answers for `name`: [its name, its words], or null. */
 function directiveFor(p, name) { for (const k of FALLBACKS[name]) if (p.dirs[k] !== undefined) return [k, p.dirs[k]]; return null; }
@@ -122,14 +122,14 @@ function requestFits(dir, list, name, r, p, self, hops) {
   }
   return urlFits(list, p, self, hops);
 }
-/** "Should request be blocked by Content Security Policy?" Tells about every policy broken. `first` = the address asked for, before redirects. */
-function policyStops(d, r, p, first, hops = 0) {
+/** "Should request be blocked by Content Security Policy?" Tells about every policy broken (`only` = just those that only report, or just the others). `first` = the address asked for, before redirects. */
+function policyStops(d, r, p, first, hops = 0, only = undefined) {
   if (!d || d.csp === undefined) return false;
   const name = DIRECTIVES[r.dest ?? ''];
   if (name === undefined) return false;
   let stop = false;
   for (const x of d.csp) {
-    if (r.early && earlyFits(x, p, hops)) continue;
+    if ((only !== undefined && only !== x.report) || (r.early && earlyFits(x, p, hops))) continue;
     const dir = r.early ? ['default-src', x.dirs['default-src'] ?? []] : directiveFor(x, name);
     if (dir === null || (!r.early && requestFits(dir[0], dir[1], name, r, p, x.self, hops))) continue;
     violated(d, x, r.early ? 'default-src' : name, dir[1], first);
@@ -152,18 +152,21 @@ const nonceOf = (s) => s.nonce ?? hAttr(s.id, 'nonce') ?? '';
 function nonceable(s) {
   if (s.local !== 'script') return true;
   const a = hAttrs(s.id);
-  for (let i = 0; i < a.length; i += 4) if (/<(?:script|style)/i.test(a[i + 2]) || /<(?:script|style)/i.test(a[i + 3])) return false;
+  for (let i = 0; i < a.length; i += 4) if (/<(?:script|style|link)/i.test(a[i + 2]) || /<(?:script|style|link)/i.test(a[i + 3])) return false;
   return true;
 }
+const sumOf = (text, bits) => plainBase64(new Uint8Array(hHash(+bits, utf8(usv(text)).slice().buffer)).toBase64());
 function inlineFits(list, el, type, source, sums) {
   const script = type !== 'style' && type !== 'style attribute', hashes = list.map((x) => HASH_SOURCE.exec(x)).filter(Boolean);
   const all = keyword(list, "'unsafe-inline'") && hashes.length === 0 && !list.some((x) => NONCE_SOURCE.test(x)) && !(script && keyword(list, "'strict-dynamic'"));
-  if (all) return true;
+  if (all || (type === 'script' && el && !el.byParser && keyword(list, "'strict-dynamic'"))) return true;
   if (type === 'script' || type === 'style') { const n = el ? nonceOf(el) : ''; if (n !== '' && nonceable(el) && nonceFits(list, n)) return true; } else if (!keyword(list, "'unsafe-hashes'")) return false;
-  return hashes.some((h) => (sums[h[1]] ??= plainBase64(new Uint8Array(hHash(+h[1], utf8(usv(source)).slice().buffer)).toBase64())) === plainBase64(h[2]));
+  return hashes.some((h) => (sums[h[1]] ??= sumOf(source, h[1])) === plainBase64(h[2]));
 }
 /** "Should element's inline behavior be blocked?" `el` = an element (state) or null. */
 function inlineStops(d, el, type, source) {
+  // A document that nobody sees (DOMParser, the content of a template) obeys the page that made it, without a word.
+  if ((!d.view || X.policyQuiet) && S(document).csp !== undefined) return S(document).csp.some((x) => { const dir = x.report ? null : directiveFor(x, INLINE[type]); return dir !== null && !inlineFits(dir[1], el, type, source, {}); });
   if (d.csp === undefined) return false;
   const sums = {}, name = INLINE[type];
   let stop = false;
@@ -182,7 +185,9 @@ function compileStops(source) {
   let stop = false;
   for (const x of d.csp) {
     const list = x.dirs['script-src'] ?? x.dirs['default-src'];
-    if (list === undefined || keyword(list, "'unsafe-eval'")) continue;
+    if (list === undefined) continue;
+    const hashes = list.map((y) => /^'eval-sha(256|384|512)-([A-Za-z0-9+/_-]+={0,2})'$/i.exec(y)).filter(Boolean);
+    if (hashes.length ? hashes.some((h) => sumOf(source, h[1]) === plainBase64(h[2])) : keyword(list, "'unsafe-eval'")) continue;
     violated(d, x, 'script-src', list, 'eval', null, source);
     if (!x.report) stop = true;
   }
@@ -223,6 +228,30 @@ function baseStops(d, u) {
   return stop;
 }
 
+// ---- from http to https (Upgrade Insecure Requests; Mixed Content, level 2)
+
+/** The document around this one: the page of a frame, or what made a worker. */
+const docAbove = (d) => { const w = d.view; return !w ? null : S(w).frame ? docState(S(w).frame) : S(w).worker ? S(S(S(w).parent).api.document) : null; };
+/** Do the policies of a document, or of the pages around it, want its addresses on https? */
+function upgrades(d) {
+  for (let i = 0; d && i < 50; i++) {
+    if (d.csp?.some((x) => !x.report && x.dirs['upgrade-insecure-requests'] !== undefined)) return true;
+    d = docAbove(d);
+  }
+  return false;
+}
+const toHttps = (p) => hUrlParse(p[HREF].replace(/^http:/, 'https:').replace(/^ws:/, 'wss:'), null)[HREF];
+/** The address that a request of document `d` really goes to. */
+function upgraded(d, r, p) {
+  const url = p[HREF];
+  if (!/^(?:http|ws):$/.test(p[PROTOCOL]) || !d) return url;
+  if (X.policed && upgrades(d)) return toHttps(p);
+  // A page brought safely asks so for its pictures, films and sounds too (those of `srcset` are stopped).
+  return ['image', 'audio', 'video'].includes(r.dest) && !r.imageSet && !trustworthy(url) && !/^(?:\d+\.){3}\d+$|^\[/.test(p[HOSTNAME]) && safePage(r.inside ?? d) ? toHttps(p) : url;
+}
+/** Is the page, or one around it, brought over https? */
+function safePage(d) { for (; d; d = docAbove(d)) if (originOf(d).startsWith('https:') || (originOf(d).startsWith('null:') && d.url.startsWith('https:'))) return true; return false; }
+
 // ---- elements
 
 /** New nodes in the page: nonces are hidden, the styles written in them are looked at. `one` = an element (state). */
@@ -230,13 +259,29 @@ function policedElement(s) {
   const d = docState(s);
   if (s.local === 'meta') { metaPolicy(s); return; }
   if (d.csp === undefined) return;
+  parsedAttributes(s);
   if (s.local === 'base') { baseUrl(d); return; }
   if (s.local === 'style') styleArrived(s);
+  if (MEDIA.has(s.local)) mediaArrived(s);
   if (s.styleSeen !== hAttr(s.id, 'style')) attrStyle(s);
   hideNonce(s);
 }
+const MEDIA = new Set(['video', 'audio', 'source', 'track']);
+/** Films and sounds are the page engine's, but not those that the policy forbids. */
+function mediaArrived(s) {
+  const d = docState(s), src = hAttr(s.id, 'src'), up = s.local === 'source' || s.local === 'track' ? hParent(s.id) : s.id, of = up === null ? '' : hName(up)[2];
+  if (s.ns !== HTML || src === null || src === '' || (of !== 'video' && of !== 'audio') || s.mediaSeen === src || !connected(s) || !d.view) return;
+  s.mediaSeen = src;
+  const u = hResolve(src, baseUrl(d));
+  if (u !== null && policyStops(d, { dest: s.local === 'track' ? 'track' : of }, hUrlParse(u, null), u)) addTimer(() => dispatch(s, s.self, makeEvent(Event, 'error')), 0, false, []);
+}
 function policedNodes(ids) {
-  for (const id of ids) if (hKind(id) === ELEMENT) for (const x of X.shadowsUsed ? shadowInclusive(id) : inclusiveDescendants(id)) if (hKind(x) === ELEMENT) { const n = hName(x)[2]; if (n === 'meta' || n === 'base' || n === 'style' || hAttr(x, 'style') !== null || hAttr(x, 'nonce') !== null) policedElement(S(wrap(x))); }
+  const look = (id) => { for (const x of hUnderPolicy(id)) policedElement(S(wrap(x))); };
+  for (const id of ids) {
+    if (hKind(id) !== ELEMENT) continue;
+    look(id);
+    if (X.shadowsUsed) for (const x of shadowInclusive(id)) { const r = wrappers[x] && S(wrappers[x]).shadow; if (r) look(S(r).id); }
+  }
 }
 /** The nonce stays known, but style sheets and scripts of others cannot read it from the attribute. */
 function hideNonce(s) {
@@ -259,12 +304,15 @@ function styleArrived(s) {
 function attrStyle(s) {
   const d = docState(s), v = hAttr(s.id, 'style');
   s.styleSeen = v;
-  const stop = v !== null && d.csp !== undefined && !!d.view && inlineStops(d, s, 'style attribute', v);
+  const stop = v !== null && inlineStops(d, s, 'style attribute', v);
   if (!!s.attrStopped === stop) return;
   s.attrStopped = stop;
   if (s.style) s.style.map = null;
   if (s.local !== 'style') hForbidStyle(s.id, stop);
 }
+
+/** What the page engine loads by itself for an element: pictures and fonts named in sheets, imported sheets. */
+if (!frame) hOn('mayLoad', (id, what, url) => { const u = hUrlParse(url, null); return !X.policed || u === null || !policyStops(docState(S(wrap(id))), { dest: what }, u, url); });
 
 // ---- telling about it (CSP 5)
 
@@ -275,11 +323,11 @@ function reportUrl(u) {
   const p = hUrlParse(u, null);
   if (p === null) return u;
   if (p[PROTOCOL] !== 'http:' && p[PROTOCOL] !== 'https:' && p[PROTOCOL] !== 'ws:' && p[PROTOCOL] !== 'wss:') return p[PROTOCOL].slice(0, -1);
-  return p[HREF].replace(/#.*$/s, '').replace(/^([a-z]+:\/\/)[^/@]*@/, '$1');
+  return p[HREF].replace(/^ws/, 'http').replace(/#.*$/s, '').replace(/^([a-z]+:\/\/)[^/@]*@/, '$1');
 }
 /** Policy `x` of document `d` was broken. `what` = 'inline', 'eval' or an address. */
 function violated(d, x, name, list, what, el = null, source = '') {
-  const at = newRealm.where(undefined, true), [, line, column, file] = /^(\d+) (\d+) (.*)$/s.exec(at ?? '') ?? [null, 0, 0, ''];
+  const at = newRealm.where(undefined, true) ?? (what === 'inline' && el && el.local === 'script' && el.byParser && name === 'script-src-elem' ? `${hScriptLine(el.id)} 1 ${d.url}` : undefined), [, line, column, file] = /^(\d+) (\d+) (.*)$/s.exec(at ?? '') ?? [null, 0, 0, ''];
   const v = {
     documentURI: reportUrl(d.url), referrer: d.referrer ?? (d.id === 0 ? hReferrer() : ''), blockedURI: what === 'inline' || what === 'eval' ? what : reportUrl(what), violatedDirective: name, effectiveDirective: name, originalPolicy: x.text,
     sourceFile: file === '' ? '' : reportUrl(file), sample: keyword(list, "'report-sample'") ? [...source.slice(0, 80)].slice(0, 40).join('') : '', disposition: x.report ? 'report' : 'enforce', statusCode: d.status ?? (/^https?:/.test(d.url) ? 200 : 0), lineNumber: +line, columnNumber: +column,
@@ -296,16 +344,19 @@ function tellViolation(v, x, el) {
     if (S(win).worker) dispatch(S(win), win, e); else if (el && connected(el) && docState(el) === S(document)) dispatch(el, el.self, e); else dispatch(S(document), document, e);
   }, 0, false, []);
   const group = x.dirs['report-to']?.[0], body = {
-    documentURL: v.documentURI, referrer: v.referrer === '' ? null : v.referrer, blockedURL: v.blockedURI, effectiveDirective: v.effectiveDirective, originalPolicy: v.originalPolicy, sourceFile: v.sourceFile === '' ? null : v.sourceFile, sample: v.sample, disposition: v.disposition, statusCode: v.statusCode,
-    lineNumber: v.sourceFile === '' ? null : v.lineNumber, columnNumber: v.sourceFile === '' ? null : v.columnNumber,
+    blockedURL: v.blockedURI, columnNumber: v.sourceFile === '' ? null : v.columnNumber, disposition: v.disposition, documentURL: v.documentURI, effectiveDirective: v.effectiveDirective, lineNumber: v.sourceFile === '' ? null : v.lineNumber,
+    originalPolicy: v.originalPolicy, referrer: v.referrer, sample: v.sample, sourceFile: v.sourceFile === '' ? null : v.sourceFile, statusCode: v.statusCode,
   };
-  newReport('csp-violation', CSPViolationReportBody, body, group === undefined ? undefined : d.endpoints?.get(group));
+  newReport('csp-violation', body, group === undefined ? undefined : d.endpoints?.get(group));
   if (group !== undefined) return;
   const old = { 'document-uri': v.documentURI, referrer: v.referrer, 'violated-directive': v.violatedDirective, 'effective-directive': v.effectiveDirective, 'original-policy': v.originalPolicy, disposition: v.disposition, 'blocked-uri': v.blockedURI };
   if (v.sourceFile !== '') Object.assign(old, { 'line-number': v.lineNumber, 'column-number': v.columnNumber, 'source-file': v.sourceFile });
   Object.assign(old, { 'status-code': v.statusCode, 'script-sample': v.sample });
+  // (What was told once in all its details is not sent again.)
+  const key = JSON.stringify(old), sent = (d.reportsSent ??= new Set());
+  if (x.dirs['report-uri'] !== undefined) { if (sent.has(key)) return; if (sent.size < 1000) sent.add(key); }
   for (const t of x.dirs['report-uri'] ?? []) {
-    const u = hResolve(t, baseUrl(d));
+    const u = hResolve(t, x.self[HREF] ?? d.url);
     if (u !== null) sendReport(d, u, 'application/csp-report', { 'csp-report': old }, 'no-cors');
   }
 }
@@ -316,13 +367,9 @@ function sendReport(d, url, type, what, mode) {
 
 // ---- Reporting API: what pages hear about themselves
 
-const reportParts = (C, names) => { for (const k of names) oDefine(C.prototype, k, { ...oGetDesc({ get [k]() { return S(this)[k]; } }, k), enumerable: true, configurable: true }); oDefine(C.prototype, 'toJSON', { value: { toJSON() { const o = {}; for (const k of names) { const v = this[k]; o[k] = v !== null && typeof v === 'object' ? v.toJSON() : v; } return o; } }.toJSON, enumerable: true, writable: true, configurable: true }); idl(C); };
-class ReportBody { constructor() { illegal(); } }
-reportParts(ReportBody, []);
+const reportParts = (C, names) => { for (const k of names) oDefine(C.prototype, k, { ...oGetDesc({ get [k]() { return S(this)[k]; } }, k), enumerable: true, configurable: true }); oDefine(C.prototype, 'toJSON', { value: { toJSON() { const o = {}; for (const k of names) { const v = this[k]; o[k] = v; } return o; } }.toJSON, enumerable: true, writable: true, configurable: true }); idl(C); };
 class Report { constructor() { illegal(); } }
 reportParts(Report, ['type', 'url', 'body']);
-class CSPViolationReportBody extends ReportBody {}
-reportParts(CSPViolationReportBody, ['documentURL', 'referrer', 'blockedURL', 'effectiveDirective', 'originalPolicy', 'sourceFile', 'sample', 'disposition', 'statusCode', 'lineNumber', 'columnNumber']);
 const reporting = { observers: [], kept: [], leaving: new Map() };
 class ReportingObserver {
   constructor(callback, options = undefined) {
@@ -349,8 +396,8 @@ function offerReport(s, r) {
   addTimer(() => { const l = s.queue.splice(0); if (l.length) try { rApply(s.callback, s.self, [l, s.self]); } catch (e) { reportException(e); } }, 0, false, []);
 }
 /** "Generate and queue a report"; `to` = where it is sent (undefined = only the observers hear of it). */
-function newReport(type, C, body, to) {
-  const d = S(document), url = reportUrl(d.url), r = brand(oCreate(Report.prototype), { type, url, body: brand(oCreate(C.prototype), body) });
+function newReport(type, body, to) {
+  const d = S(document), url = reportUrl(d.url), r = brand(oCreate(Report.prototype), { type, url, body });
   reporting.kept.push(r);
   if (reporting.kept.length > 100) reporting.kept.shift();
   for (const s of reporting.observers) offerReport(s, r);

@@ -9,7 +9,7 @@ function workerOptions(url, options, shared = false) {
   const name = d.name === undefined ? '' : str(d.name), type = d.type === undefined ? 'classic' : oneOf(d.type, ['classic', 'module'], 'type'), credentials = d.credentials === undefined ? 'same-origin' : oneOf(d.credentials, ['omit', 'same-origin', 'include'], 'credentials');
   const u = hUrlParse(usv(url), baseUrl(S(document)));
   if (u === null) fail('SyntaxError', `'${str(url)}' is not a valid address`);
-  return { name, type, credentials, url: u[HREF] };
+  return { name, type, credentials, url: X.policed && u[PROTOCOL] === 'http:' && upgrades(S(document)) ? toHttps(u) : u[HREF] };
 }
 /** May a worker of this window come from this address? */
 const workerAllowed = (url) => url.startsWith('data:') || originOf({ url }) === originOf(S(document)) || (url.startsWith('file:') && S(document).url.startsWith('file:'));
@@ -58,7 +58,27 @@ if (!frame) {
     X.depth++;
     return w;
   });
-  hOn('workerModule', () => X.workerJob.type === 'module');
+  /** Is it a module? Then it waits for all that it imports (`workerGoes`). */
+  hOn('workerModule', () => {
+    if (X.workerJob.type !== 'module') return false;
+    if (X.depth > 0) X.depth--;
+    X.running = win;
+    (X.modulesOfWorkers ??= new Map()).set(X.workerStarting, X.workerJob);
+    X.workerStarting = null;
+    return true;
+  });
+  /** Everything is here, or something could not be brought or read: then there is no worker. */
+  hOn('workerGoes', (w, ok) => {
+    const j = X.modulesOfWorkers.get(w);
+    X.modulesOfWorkers.delete(w);
+    if (j === undefined || S(w).dead) return false;
+    if (!ok || j.stopped || S(j.owner).dead) { killWindow(w); if (!j.stopped && !S(j.owner).dead) S(j.owner).api.task(() => j.failed()); return false; }
+    X.workerJob = j;
+    X.workerStarting = w;
+    X.running = w;
+    X.depth++;
+    return true;
+  });
   /** The script is not valid: the page gets a plain `error` event and the worker never runs. */
   hOn('workerBroken', () => { if (X.depth > 0) X.depth--; X.running = win; const w = X.workerStarting, j = X.workerJob; X.workerStarting = null; killWindow(w); S(j.owner).api.task(() => j.failed()); });
   hOn('workerStarted', () => { if (X.depth > 0) X.depth--; X.running = win; const w = X.workerStarting; X.workerStarting = null; if (w && !S(w).dead) X.workerJob.ready(w); });
@@ -183,7 +203,7 @@ if (frame?.worker) {
   const keep = new Set([...nativeNames, ...(`AbortController AbortSignal Blob BroadcastChannel ByteLengthQueuingStrategy CloseEvent CompressionStream CountQueuingStrategy Crypto CustomEvent DOMException DOMMatrix DOMMatrixReadOnly DOMPoint DOMPointReadOnly DOMQuad
     DOMRect DOMRectReadOnly DOMStringList DecompressionStream ErrorEvent Event EventSource EventTarget File FileList FileReader FormData Headers IDBCursor IDBCursorWithValue IDBDatabase IDBFactory IDBIndex IDBKeyRange IDBObjectStore IDBOpenDBRequest IDBRecord IDBRequest
     IDBTransaction IDBVersionChangeEvent MessageChannel MessageEvent MessagePort Origin Performance PerformanceEntry PerformanceMark PerformanceMeasure PerformanceObserver PerformanceObserverEntryList PerformanceResourceTiming Permissions PermissionStatus ProgressEvent PromiseRejectionEvent
-    QuotaExceededError SecurityPolicyViolationEvent ReportingObserver Report ReportBody CSPViolationReportBody ReadableByteStreamController ReadableStream ReadableStreamBYOBReader ReadableStreamBYOBRequest ReadableStreamDefaultController ReadableStreamDefaultReader Request Response Scheduler SubtleCrypto TextDecoder TextDecoderStream TextEncoder TextEncoderStream
+    QuotaExceededError SecurityPolicyViolationEvent ReportingObserver Report ReadableByteStreamController ReadableStream ReadableStreamBYOBReader ReadableStreamBYOBRequest ReadableStreamDefaultController ReadableStreamDefaultReader Request Response Scheduler SubtleCrypto TextDecoder TextDecoderStream TextEncoder TextEncoderStream
     TransformStream TransformStreamDefaultController URL URLSearchParams WebSocket WorkerGlobalScope WorkerLocation WorkerNavigator WritableStream WritableStreamDefaultController WritableStreamDefaultWriter XMLHttpRequest XMLHttpRequestEventTarget XMLHttpRequestUpload Worker
     atob btoa clearInterval clearTimeout console crossOriginIsolated crypto fetch indexedDB isSecureContext origin performance queueMicrotask reportError scheduler self setInterval setTimeout structuredClone Intl`).split(/\s+/), Scope.name]);
   if (dedicated) for (const k of ['requestAnimationFrame', 'cancelAnimationFrame']) keep.add(k);

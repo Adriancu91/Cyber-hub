@@ -437,6 +437,11 @@ impl<H: Host> Engine<H> {
         self.within(global, |vm| module::add(vm, url, base, kind, text, shared).map_err(|e| vm.to_js_error(e)))
     }
 
+    /// Is the text of module `at` (or of what it names) wrong? Then it can only give its error.
+    pub fn module_broken(&self, at: usize) -> bool {
+        self.vm.modules.get(at).is_none_or(|m| m.broken)
+    }
+
     /// The modules that module `at` imports: address, kind.
     pub fn module_wants(&mut self, global: u32, at: usize) -> alloc::vec::Vec<(String, u8)> {
         self.within(global, |vm| module::wants(vm, at))
