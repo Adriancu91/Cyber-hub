@@ -4,6 +4,10 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-16 22:30 · `e598741` · picat:  telecomanda-reporneste  
+- `telecomanda-reporneste`:
+  - [telecomanda-reporneste] ESUAT: clientul nu a vazut tot ce trebuia
+
 ## 2026-12-16 20:13 · `bbbfde1` · picat:  inregistrare drepturi-setari  
 - `inregistrare`:
   - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 28s, asteptat succes (33); texte gasite 6 din 15; panica: '[   6.250] ERR   PANIC: test inregistrare: 531072 octeti de sunet pentru 2 s'; liniste pe serial 0s; QEMU a avut 6s de procesor; incarcarea 18.9 pe 16 nuclee
