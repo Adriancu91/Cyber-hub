@@ -22,7 +22,7 @@ function startWorker(job) {
   if (ALL && /^https?:/.test(job.url)) {
     const go = holdLoad(S(document));
     bringFile({ url: job.url, mode: 'same-origin', dest: job.kind === 'shared' ? 'sharedworker' : 'worker', credentials: job.credentials, doc: S(document), origin: originText(S(document)) }, (x) => {
-      job.file = x.error === undefined && x.status >= 200 && x.status <= 299 ? [x.url, parseMime(headerOf(x.headers, 'content-type') ?? '')?.essence ?? 'unknown/unknown', utf8Text(x.bytes)] : [job.url, '', null];
+      job.file = x.error === undefined && x.status >= 200 && x.status <= 299 ? [x.url, typeOf(x.headers)?.essence ?? 'unknown/unknown', utf8Text(x.bytes)] : [job.url, '', null];
       job.policy = x.error === undefined ? headerPolicy(headerOf(x.headers, 'referrer-policy')) : '';
       (X.workers ??= []).push(job);
       hWorker();
@@ -204,6 +204,13 @@ if (frame?.worker) {
       const list = urls.map((u) => { const p = hUrlParse(usv(u), baseUrl(S(document))); if (p === null) fail('SyntaxError', `'${str(u)}' is not a valid address`); return p[HREF]; });
       if (frame.module) throw new TypeError('A module worker uses import');
       for (const u of list) {
+        if (ALL && /^https?:/.test(u)) {
+          const f = scriptNow(u);
+          if (f === null) fail('NetworkError', `'${u}' could not be loaded`);
+          if (originOfUrl(f.url) !== originText(S(document))) X.muted.add(f.url);
+          newRealm.script(f.text, win, f.url);
+          continue;
+        }
         const r = hLoadScript(u);
         if (r === null || !(!/^https?:/.test(u) || SCRIPT_TYPES.has(r[0]))) fail('NetworkError', `'${u}' could not be loaded`);
         newRealm.script(r[1], win, u);

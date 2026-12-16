@@ -124,7 +124,7 @@ function resourceAllowed(headers, o, url) {
   if (v === 'same-site') { const x = siteParts(o), y = siteParts(t); return t === o || (x !== null && y !== null && hSite(x[2]) === hSite(y[2]) && (x[1] === 'https' || y[1] !== 'https')); }
   return true;
 }
-const nosniff = (headers) => { const v = headerOf(headers, 'x-content-type-options'); return v !== null && lower(v.split(',')[0].trim()) === 'nosniff'; };
+const nosniff = (headers) => { const v = headerOf(headers, 'x-content-type-options'); return v !== null && lower(trimValue(v.split(',')[0])) === 'nosniff'; };
 
 // ---- bringing a file
 
@@ -176,7 +176,7 @@ const credentialsOf = (s, cors) => (cors === null ? 'include' : lower(cors) === 
 if (!frame) hOn('bring', (id, kind, url, a, b, el) => {
   const give = (ok, x) => {
     if (!ok) { hGot(id, false); return; }
-    const m = parseMime(headerOf(x.headers, 'content-type') ?? '');
+    const m = typeOf(x.headers);
     hGot(id, true, x.url, m?.essence ?? '', kind === 'module' ? 'only utf-8' : m?.params.get('charset') ?? '', x.bytes.slice().buffer);
   };
   if (kind === 'frame') {
@@ -198,17 +198,39 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el) => {
   }
   const s = el === null || el === undefined ? null : S(wrap(el)), cors = s ? hAttr(s.id, 'crossorigin') : null, policy = s ? lower(hAttr(s.id, 'referrerpolicy') ?? '') : '';
   const r = { url, doc: kind === 'module' ? S(S(a).api.document) : docState(s), referrerPolicy: REFERRER_POLICIES.has(policy) ? policy : '' };
-  if (kind === 'module') Object.assign(r, { mode: 'cors', dest: b === 1 ? 'json' : b === 5 ? 'style' : 'script', credentials: cors !== null && lower(cors) === 'use-credentials' ? 'include' : 'same-origin' });
+  if (kind === 'module') Object.assign(r, { mode: 'cors', dest: b === 1 ? 'json' : b === 5 ? 'style' : b === 2 ? 'text' : 'script', credentials: cors !== null && lower(cors) === 'use-credentials' ? 'include' : 'same-origin' });
   else Object.assign(r, { mode: cors === null ? 'no-cors' : 'cors', dest: 'script', credentials: credentialsOf(s, cors) });
   r.origin = originText(r.doc);
   bringFile(r, (x) => {
-    const type = x.error === undefined ? parseMime(headerOf(x.headers, 'content-type') ?? '')?.essence ?? '' : '';
+    const type = x.error === undefined ? typeOf(x.headers)?.essence ?? '' : '';
     if (x.error === undefined && (x.status < 200 || x.status > 299)) x = { error: `status ${x.status}` };
     if (x.error === undefined && kind !== 'module' && nosniff(x.headers) && !SCRIPT_TYPES.has(type)) x = { error: `not a script (${type})` };
     if (x.error === undefined && kind === 'module' && type === '') x = { error: 'a module without a type' };
     give(x.error === undefined, x);
   });
 });
+
+/** A script that a worker waits for (`importScripts`): { url, text }, or null. */
+function scriptNow(url) {
+  const d = S(document), urls = [], r = { doc: d, dest: 'script', mode: 'no-cors', method: 'GET' };
+  let policy = policyOf(d);
+  for (let i = 0; i < 20; i++) {
+    const p = hUrlParse(url, null);
+    if (p === null || !/^https?:$/.test(p[PROTOCOL]) || mixed(r, url)) return null;
+    urls.push(url);
+    const sent = [['Accept', '*/*']];
+    const ref = contextHeaders(sent, r, { p, urls, origin: originText(d), method: 'GET', cors: false, policy });
+    r.referrer = ref ?? '';
+    const a = hRequestNow('GET', url.replace(/#.*$/s, ''), sent.map(([k, v]) => `${k}: ${v}`).join('\n'), null, true, cookieSide(r, urls), 'default', partitionOf(d));
+    if (a === null) return null;
+    const headers = headerList(a[2]), to = REDIRECTS.has(a[0]) ? placeIn(headers) : null;
+    if (to !== null) { const n = hUrlParse(to, url); if (n === null) return null; url = n[HREF]; policy = headerPolicy(headerOf(headers, 'referrer-policy')) || policy; continue; }
+    const m = typeOf(headers);
+    if (a[0] < 200 || a[0] > 299 || !SCRIPT_TYPES.has(m?.essence) || (p[ORIGIN] !== originText(d) && !resourceAllowed(headers, originOf(d), url))) return null;
+    return { url, text: new TextDecoder(hEncoding(lower(m.params.get('charset') ?? '')) ?? 'UTF-8').decode(new Uint8Array(a[3])) };
+  }
+  return null;
+}
 
 // ---- images and style sheets
 
@@ -247,7 +269,7 @@ function loadImage(s) {
   const end = (x) => {
     if (s.image !== im) { go(); return; }
     im.stop = undefined;
-    const size = x.error === undefined && !NULL_BODY.has(x.status) ? hShowImage(s.id, x.url, parseMime(headerOf(x.headers, 'content-type') ?? '')?.essence ?? '', x.bytes.slice().buffer) : null;
+    const size = x.error === undefined && !NULL_BODY.has(x.status) ? hShowImage(s.id, x.url, typeOf(x.headers)?.essence ?? '', x.bytes.slice().buffer) : null;
     resourceLoaded(s.id, size !== null, size?.[0] ?? 0, size?.[1] ?? 0);
     go();
   };
@@ -275,7 +297,7 @@ function linkChanged(s) {
   }, (x) => {
     let ok = x.error === undefined && x.status >= 200 && x.status <= 299;
     if (ok && sheet) {
-      const m = parseMime(headerOf(x.headers, 'content-type') ?? ''), same = originOfUrl(x.url) === originText(d);
+      const m = typeOf(x.headers), same = originOfUrl(x.url) === originText(d);
       ok = m?.essence === 'text/css' || (!nosniff(x.headers) && same && hQuirks(d.id) && m === null);
       if (ok) {
         s.sheetText = sheetDecode(x.bytes, m?.params.get('charset'));

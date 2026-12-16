@@ -239,13 +239,13 @@ function goFrame(s, url, first, how = {}) {
     if (!s.tab && !reaches(docState(s), S(S(s.frame).api.document))) addTimer(() => dispatch(s, s.self, makeEvent(Event, 'load')), 0, false, []);
     return;
   }
-  const data = /^data:([^,]*?)(;base64)?,(.*)$/s.exec(url);
-  if (data) {
+  if (url.startsWith('data:')) {
     // (Nobody may take a whole tab to such an address.)
     if (s.tab) return;
-    let text = decodeURIComponent(data[3].replace(/#.*$/s, ''));
-    if (data[2]) text = win.atob(text);
-    queueFrame(s, url, text, lower(data[1].split(';')[0]) || 'text/plain', how);
+    const x = readData(url);
+    if (typeof x === 'string') { hLog(`${url.slice(0, 40)}…: ${x}`); return; }
+    const n = hEncoding(lower(x.mime?.params.get('charset') ?? '')) ?? (x.mime ? 'UTF-8' : 'windows-1252');
+    queueFrame(s, url, new TextDecoder(n).decode(new Uint8Array(x.data)), x.mime?.essence ?? 'text/plain', how);
     return;
   }
   queueFrame(s, url, null, null, how);
@@ -426,6 +426,7 @@ function framesRemoved(id) {
     const s = S(wrap(x));
     if (s.frame) {
       const w = s.frame;
+      if (!S(w).initial) unloadWindow(w);
       killWindow(w);
       s.frame = null;
       any = true;
