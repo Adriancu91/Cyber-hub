@@ -1,26 +1,21 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-16 09:51 (ora României) · **de:** sesiunea Laborator TUF — pagina de telefon (2.6) gata și probată cu OS-ul real, local.
+**Actualizat:** 2026-12-16 11:25 (ora României) · **de:** sesiunea Laborator TUF — editorul pentru cod (4.2) gata pe `wip/tuf-editor-cod`; urmează Funnel (P6-491 e în `main`).
 
 ## Acum
-- **Pagina de telefon (C-198 2.6) e gata în modul local:** `laborator-tuf/releu/pagina/`. Cod de la zero, doar standardele.
-  - Criptarea e în JavaScript: SHA-256, HKDF, X25519, ChaCha20-Poly1305. Trec vectorii oficiali și cei comuni cu `tools/telecomanda-client.py`.
-  - Pagina are: ecranul, atingere = `atingere x y`, text și taste, Cere control + parola, Verifică, Închide.
-  - „Oprește antrenarea” cere un cod de confirmare de 4 cifre.
-  - Releul o servește doar pe portul telefonului (tailnet): listă fixă de fișiere, fără cache, cu CSP.
-- **Probele (Firefox headless, 127.0.0.1):**
-  - `proba-pagina.py` (OS de probă): OK.
-  - `proba-pagina-os.sh` (**OS-ul real** în QEMU, prin releu): ecranul 1280×800, copie identică. OK de 2 ori.
-  - De mână, pe mărime de telefon: ecran, Verifică, Cere control merg.
-- **Reparat în releu:** GUID-ul WebSocket era greșit, deci navigatoarele adevărate refuzau legătura.
-  - Proba veche cu Python nu-l verifica. Acum îl verifică: `proba-releu.py` 26 / 26.
-- Releul (2.3, modul local) e neschimbat altfel. Funnel îl pornesc doar la proba reală cu clientul OS (2.3 c).
+- **Editorul pentru cod (4.2) = P6-TUF-94, gata pe `wip/tuf-editor-cod` (`1458ace`), de unit în `main` de sesiunea OS:**
+  - culori și pentru Python (pe lângă Rust și Markdown);
+  - Ctrl+B arborele proiectului, Ctrl+E căutarea în toate fișierele proiectului (Enter deschide la rândul găsit),
+    Ctrl+D schimbările față de fișierul salvat (roșu / verde), scrise de la zero după ideea lui Myers;
+  - terminalul cu file exista deja (P6-TUF-21), deci 4.2 e întreg;
+  - QEMU: `editor-cod` (nou) și `editor2` TREC; diferențele verificate și pe 5000 de cazuri la întâmplare.
+- **Pagina de telefon (2.6)** e gata în modul local și probată cu OS-ul real prin releu (`laborator-tuf/releu/`).
 - **Bancul pe TUF merge singur:** bucla #97 și candidații.
 
 ## Urmează (coada C-198, `COADA-UNELTE.md`)
-1. Editorul pentru cod (4.2): culori pe limbaj, căutare în proiect, arbore, diferențe, terminal cu file.
-2. Funnel + releul ca serviciu + pagina prin `tailscale serve`, când OS-ul are clientul releului (P6-491); apoi proba reală.
-3. `std` pasul 4 (fire) după `SYS_FUTEX` (sesiunea OS); N3a / N3b cu Navigatorul. Wi-Fi pasul 6 doar cu „DA” + firmware.
+1. **Acum:** Funnel (un port, doar releul) + releul ca serviciu + pagina prin `tailscale serve`; clientul OS (P6-491) e în `main`.
+   Apoi proba reală: OS-ul în QEMU pe TUF sună releul prin internet, pagina se leagă din tailnet.
+2. `std` pasul 4 (fire) după `SYS_FUTEX` (sesiunea OS); N3a / N3b cu Navigatorul. Wi-Fi pasul 6 doar cu „DA” + firmware.
 
 ## Ce oferă proiectul celorlalți
 - Bancul de pe TUF: candidații `cand-NNNx`, `teste-os.md`, `rosu-main.md`, bucla CI #97.
@@ -28,6 +23,7 @@
 
 ## De ce are nevoie de la ceilalți
 - **Sesiunea OS:**
+  - Unirea lui `wip/tuf-editor-cod` (P6-TUF-94) în `main`: QEMU `editor-cod` + `editor2`.
   - Lista automată pornește `telecomanda N` înainte ca DHCP să dea adresa, așa că apare „retea fara adresa” și OS-ul repornește.
     În probă am ocolit asta cu un `ping` pus în listă înainte. Pe placă poate apărea la fel.
   - „Stare” și „repornește” (butoanele din 2.6) nu au încă comenzi în telecomandă.
