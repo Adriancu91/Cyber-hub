@@ -1,0 +1,49 @@
+== Cyber Universe: un program a cazut ==
+program: kronos
+cauza: panica: memory allocation of 33554432 bytes (aligned to 4 bytes) failed
+cand: 2026-12-15 15:24 (la 21 s de la pornire)
+versiune: commit c9ccd3a026f3ddef891cf27980bb3cc2b1c6354e
+Doar programul s-a oprit; sistemul merge mai departe.
+
+-- ultimele randuri din jurnalul sistemului --
+[   1.540] INFO  e1000: firmware ME (FWSM): reg 0x5b54 60000040 -> 60000040
+[   1.540] INFO  e1000: semafor PHY luat: reg 0xf00 002c0089 -> 002c00a9
+[   1.540] INFO  e1000: PHY raspunde? (ID1): reg 0x2 00000000 -> 00000154
+[   1.550] INFO  e1000: reset MAC (CTRL.RST): reg 0x0 18180240 -> 00100240
+[   1.550] INFO  e1000: NVM: LAN_INIT_DONE nu a venit: reg 0x8 00000000 -> 40080443
+[   1.550] INFO  e1000: legatura pornita (CTRL.SLU): reg 0x0 00100240 -> 00100240
+[   1.560] INFO  e1000: PHY 015400a6 (adresa 2), bloc DMA de 34 pagini la 0x1fad000 (intre 16 MiB si 4 GB), primul buffer RX 0x1faf000
+[   1.560] INFO  net: placa I219-LM pornita, MAC cc:96:e5:08:b7:b5
+[   1.570] INFO  e1000: I219-LM: pasii PCH sunt testati doar pe model (e1000e/); pe hardware: workstation
+[   1.570] INFO  e1000: legatura da (100 Mb/s)
+[   1.580] INFO  fs: FAT32 (MBR, 30720 MiB) montat la /usb (scriere permisa)
+[   1.600] INFO  versiune: pornit cu commit c9ccd3a026f3ddef891cf27980bb3cc2b1c6354e
+[   1.600] INFO  sunet: placa HDA gasita, oprita pe hardware real (pornire: `sunet porneste`)
+[   1.620] INFO  net: DHCP: adresa 192.168.0.152, masca 255.255.255.0, ruta 192.168.0.1, DNS 192.168.0.1, pentru 7200 s
+[   1.630] INFO  tastatura: aranjament romanesc (din setari, /usb/config/settings.toml)
+[   1.650] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.217
+[   1.680] INFO  acasa: datele tale stau pe /usb (stick)
+[   1.680] INFO  mem: recuperat 223860 KiB din memoria bootloader-ului
+[   1.690] INFO  metrici: pornire 3061.723 ms; memorie nucleu 45672 KiB (imagine 13568 KiB + cadre 32104 KiB, heap 25326 / 25660 KiB); libera 130717 MiB
+[   2.620] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.217
+[   2.840] INFO  drepturi: gh-ia a cerut /usb/github.token
+[   3.350] INFO  net: arp primit: raspuns de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.152
+[   3.480] INFO  mem_map: 383157 KiB la 0x100000000000 (187 pagini de 2 MiB, 46 de 4 KiB)
+[   3.610] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.217
+[   3.680] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.225
+[   3.860] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.152
+[   4.390] INFO  proces: firul 5 a iesit cu codul 0
+[   4.570] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.217
+[   4.640] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.225
+[   4.740] INFO  pe parcurs: oprire de urgenta: activa (hub live/urgenta.md, la ~2 min) · ore-max: -
+[   5.530] INFO  net: arp primit: cerere de la 0.0.0.0 (ac:1c:26:9a:ca:3d) pentru 192.168.0.16
+[   5.530] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.217
+[   5.610] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.225
+[   6.150] INFO  net: arp primit: cerere de la 192.168.0.240 (24:52:6a:30:ac:33) pentru 192.168.0.245
+[   6.530] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.217
+[   7.170] INFO  net: arp primit: cerere de la 192.168.0.240 (24:52:6a:30:ac:33) pentru 192.168.0.245
+[   7.490] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.217
+[   7.530] INFO  net: arp primit: cerere de la 192.168.0.16 (ac:1c:26:9a:ca:3d) pentru 192.168.0.1
+[   8.430] INFO  mem_map: 36864 KiB la 0x100017a00000 (18 pagini de 2 MiB, 0 de 4 KiB)
+[  21.110] ERR   cadere: programul kronos a cazut: panica: memory allocation of 33554432 bytes (aligned to 4 bytes) failed
+-- sfarsit --
