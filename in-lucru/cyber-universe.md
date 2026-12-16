@@ -1,1 +1,1 @@
-ocupat · început 2026-12-16 08:36 · sarcina: P6-491 = C-198 2.3 c (clientul releului în OS) · estimat gata: 11:06
+liber · terminat 2026-12-16 09:22 · următorul pas: CI 732 pe bbdcec6, Release-ul de noapte → GATA DE TEST; apoi SYS_FUTEX; proba 2.3 după Funnel + candidat
