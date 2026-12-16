@@ -442,7 +442,7 @@ function dispatch(s, target, event, targetOverride) {
       if (!shadows || ps.api !== undefined || (ps.id !== undefined && root && includesShadow(root, ps))) {
         if (isClick && e.bubbles && activation === null && hasActivation(ps)) activation = parent;
         push(parent, null, rel, slotInClosed);
-      } else if (parent === rel) {
+      } else if (parent === rel || (e.near !== undefined && parent === retarget(e.near, parent))) {
         parent = null;
       } else {
         shadowTarget = parent;

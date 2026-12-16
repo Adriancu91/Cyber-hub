@@ -827,7 +827,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             // HTML elements with this id or name.
             Op::named => {
                 let k = text(a, 1);
-                self.collect(n, |p, x| (attr(p, x, "id") == Some(k) || attr(p, x, "name") == Some(k)) && p.namespace(x) == HTML_NS)
+                self.collect(n, |p, x| attr(p, x, "id") == Some(k) || (attr(p, x, "name") == Some(k) && p.namespace(x) == HTML_NS))
             }
             Op::children => {
                 let mut out = Vec::new();

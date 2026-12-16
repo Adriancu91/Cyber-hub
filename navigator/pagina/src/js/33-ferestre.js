@@ -282,11 +282,12 @@ function focusInto(s) {
   if (to === s) s.focusHere = true;
   focusElement(to);
   if (dialog && d.active !== to) focusElement(null, d);
+  d.autofocused = true;
 }
 
 /** HTML 6.6.7, the `autofocus` attribute: the first element that wants it gets the focus when the page is read, unless something has it. */
 function firstFocus(d) {
-  if (d.active || d.view === null || S(d.view).dead || /#./.test(d.url)) return;
+  if (d.autofocused || d.active || d.view === null || S(d.view).dead || /#./.test(d.url)) return;
   for (const id of hQuery(d.id, '[autofocus]', false)) { const s = S(wrap(id)); if (canFocus(s) && !hiddenNow(s) && !maybeInert(s)) { focusElement(s); return; } }
 }
 /** Not shown because of a closed dialog or popover, or of `hidden`. */
@@ -371,7 +372,10 @@ function runCommand(s, target) {
     const own = command.startsWith('--'), x = S(t), dialog = x.ns === HTML && x.local === 'dialog';
     if (command === '' || x.ns !== HTML) return true;
     if (!own && !command.endsWith('popover') && !dialog) return true;
-    const go = dispatch(x, t, makeEvent(win.CommandEvent, 'command', { cancelable: true, composed: true, command, source: s.self }));
+    const event = makeEvent(win.CommandEvent, 'command', { cancelable: true, composed: true, command, source: s.self });
+    // Above the shadow tree that holds both the button and its target nobody hears of it.
+    S(event).near = s.self;
+    const go = dispatch(x, t, event);
     if (!go || !connected(x) || own) return true;
     const value = hAttr(s.id, 'value') ?? undefined;
     if (command === 'hide-popover' || (command === 'toggle-popover' && x.pop)) { if (popoverReady(x, true, false)) hidePopover(x, true, true, false, false, s.self); } else if (command === 'show-popover' || command === 'toggle-popover') { if (popoverReady(x, false, false)) showPopover(x, false, s.self); } else if (dialog) {

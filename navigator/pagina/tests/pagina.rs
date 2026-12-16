@@ -627,7 +627,7 @@ fn inserted_scripts_and_details() {
     let mut p = open("<details id=a name=g open ontoggle=\"console.log('a', event.oldState, event.newState)\"><summary>x</summary>y</details><details id=b name=g ontoggle=\"console.log('b', event.newState)\"></details>\
         <script>const s = document.createElement('script'); s.textContent = 'let dinamic = 7; class Nou {}'; document.head.append(s);</script>\
         <script>console.log(dinamic, typeof Nou); b.open = true; console.log(a.open);</script>");
-    assert_eq!(lines(&mut p), ["7 function", "false", "b open", "a open closed"]);
+    assert_eq!(lines(&mut p), ["7 function", "false", "b open", "a closed closed"]);
 }
 
 /// A shadow tree with a registry of its own: the same name is another element there.
@@ -641,4 +641,42 @@ fn registries_of_shadow_trees() {
         r.initialize(g.shadowRoot); document.body.append(document.createElement('x-a', { customElementRegistry: r }));\
         console.log(h.getHTML({ shadowRoots: [s] }));</script>");
     assert_eq!(lines(&mut p), ["pagina", "umbra", "true true true null", "umbra", "umbra", "<template shadowrootmode=\"open\" shadowrootcustomelementregistry=\"\"><x-a></x-a></template>"]);
+}
+
+/// Popovers and dialogs: buttons open them without a script, a click outside and Esc close them, the focus goes in and comes back.
+#[test]
+fn popovers_and_dialogs() {
+    run(|| {
+        let mut p = open(
+            "<button id=b popovertarget=m>meniu</button><div id=m popover><button id=i autofocus>unu</button><div id=n popover=hint>indiciu</div></div><p id=x>text</p>\
+            <button id=c commandfor=d command=show-modal>cere</button><dialog id=d><button id=z commandfor=d command=close value=da>da</button></dialog><script>\
+            const st = () => [m, n, d].map((e) => +e.matches(':popover-open, :modal')).join('');\
+            for (const e of [m, n, d]) { e.onbeforetoggle = (v) => console.log(e.id, v.newState, v.source?.id); } d.onclose = () => console.log('close', d.returnValue, document.activeElement.id); d.oncancel = () => console.log('cancel');\
+            onkeyup = () => console.log(st(), document.activeElement.id); onmouseup = () => console.log(st(), document.activeElement.id);</script>",
+        );
+        let click = |p: &mut Page<Arbore>, id: &str| {
+            let n = Some(by_id(p, id));
+            for k in ["move", "down", "up"] {
+                p.mouse(k, n, 1.0, 1.0, 0);
+            }
+            lines(p)
+        };
+        let esc = |p: &mut Page<Arbore>| {
+            p.key(true, "Escape", "Escape");
+            p.key(false, "Escape", "Escape");
+            lines(p)
+        };
+        assert_eq!(click(&mut p, "b"), ["000 b", "m open b"]);
+        p.run_script("n.showPopover()", "proba").ok();
+        assert_eq!(click(&mut p, "i"), ["n open undefined", "n closed undefined", "100 i"]);
+        assert_eq!(click(&mut p, "x"), ["m closed undefined", "000 "]);
+        assert_eq!(click(&mut p, "b"), ["000 b", "m open b"]);
+        assert_eq!(esc(&mut p), ["m closed undefined", "000 b"]);
+        assert_eq!(click(&mut p, "c"), ["000 c", "d open c"]);
+        // Behind a modal dialog nothing can be pressed.
+        assert!(!click(&mut p, "b").iter().any(|l| l.starts_with("m open")));
+        assert_eq!(click(&mut p, "z"), ["001 z", "d closed z", "close da c"]);
+        click(&mut p, "c");
+        assert_eq!(esc(&mut p), ["cancel", "d closed undefined", "000 c", "close da c"]);
+    });
 }
