@@ -1,5 +1,7 @@
 //! Decompression for the test runner (RFC 1950, 1951, 1952): gzip and deflate answers.
 
+use std::collections::HashMap;
+
 struct Bits<'a> {
     b: &'a [u8],
     at: usize,
@@ -21,34 +23,29 @@ impl Bits<'_> {
     }
 }
 
-/// A canonical Huffman code: how many codes of each length, and the symbols in the order of their codes.
-struct Code {
-    count: [u16; 16],
-    symbols: Vec<u16>,
-}
+/// The codes of an alphabet, made from their lengths as RFC 1951 3.2.2 says: (length, code) → symbol.
+struct Code(HashMap<(u32, u32), u16>);
 
 impl Code {
     fn new(lengths: &[u8]) -> Code {
-        let mut count = [0u16; 16];
-        for l in lengths {
-            count[*l as usize] += 1;
+        let mut codes = HashMap::new();
+        let mut next = 0u32;
+        for l in 1..=15u8 {
+            next <<= 1;
+            for (s, _) in lengths.iter().enumerate().filter(|x| *x.1 == l) {
+                codes.insert((l as u32, next), s as u16);
+                next += 1;
+            }
         }
-        count[0] = 0;
-        let mut symbols: Vec<u16> = (0..lengths.len() as u16).filter(|s| lengths[*s as usize] > 0).collect();
-        symbols.sort_by_key(|s| (lengths[*s as usize], *s));
-        Code { count, symbols }
+        Code(codes)
     }
     fn read(&self, b: &mut Bits) -> Option<u16> {
-        let (mut code, mut first, mut index) = (0i32, 0i32, 0i32);
-        for l in 1..16 {
-            code |= b.bits(1)? as i32;
-            let c = self.count[l] as i32;
-            if code - c < first {
-                return self.symbols.get((index + code - first) as usize).copied();
+        let mut code = 0;
+        for l in 1..=15 {
+            code = code << 1 | b.bits(1)?;
+            if let Some(s) = self.0.get(&(l, code)) {
+                return Some(*s);
             }
-            index += c;
-            first = (first + c) << 1;
-            code <<= 1;
         }
         None
     }

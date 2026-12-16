@@ -204,7 +204,8 @@ class Location {
     placeOf(this);
     const t = usv(v);
     // The same fragment again is nothing new.
-    if (hUrlSet(S(document).url, HASH, t)[HASH] !== this.hash) navigate(t.startsWith('#') ? t : `#${t}`, early());
+    const u = hUrlSet(S(document).url, HASH, t);
+    if (u[HASH] !== this.hash && !S(win).dead && !S(win).unloaded) toFragment(u[HASH] === '' ? `${u[HREF].split('#')[0]}#` : u[HREF], early());
   }
   /** The origins of the pages around this one, the nearest first. */
   get ancestorOrigins() {
@@ -326,7 +327,7 @@ function goTo(from, target, u, go, { method = 'GET', body = null, type = '', lin
   else if (t === '_top') w = topOf(from);
   else if (t !== '_blank') {
     // First below this window, then in its tab, then in the tabs that can reach it.
-    const { group } = tabOf(from), l = X.windows.filter((x) => !S(x).dead && holderName(tabHolder(x)) === target && tabOf(x).group === group);
+    const { group } = tabOf(from), l = X.windows.filter((x) => !S(x).dead && holderName(tabHolder(x)) === target && tabOf(x).group === group && !tabOf(x).closing);
     const under = (x) => { for (let y = x; ; y = docState(S(y).frame).view) { if (y === from) return true; if (!S(y).frame) return false; } };
     w = l.find(under) ?? l.find((x) => topOf(x) === topOf(from)) ?? l[0] ?? null;
   }
@@ -360,8 +361,12 @@ function openWindow(url, target, features) {
   if (url !== '' && u === null) fail('SyntaxError', `'${url}' is not a valid address`);
   const f = windowFeatures(features), referrer = !featureOn(f.noreferrer), linked = referrer && !featureOn(f.noopener);
   const how = { by: S(S(from).api.document), policy: referrer ? '' : 'no-referrer', user: userActive() };
-  const w = goTo(win, target, u ?? 'about:blank', (x, fresh) => {
-    if (fresh) { if (u !== null && u !== 'about:blank') goFrame(S(x).tab, u, true, how); return; }
+  const w = goTo(win, target === '' ? '_blank' : target, u ?? 'about:blank', (x, fresh) => {
+    if (fresh) {
+      // What was asked for its size and place, and whether it is a small window without bars (a "popup").
+      const t = S(x).tab, n = (k) => { const m = /^[+-]?\d+/.exec(f[k] ?? ''); return m ? parseInt(m[0], 10) : 0; }, names = Object.keys(f).filter((k) => k !== 'noopener' && k !== 'noreferrer');
+      t.size = [n('width') > 0 ? Math.max(n('width'), 100) : hViewport()[0], n('height') > 0 ? Math.max(n('height'), 100) : hViewport()[1], Math.max(n('left'), 0), Math.max(n('top'), 0)];
+      t.popup = names.length > 0 && (f.popup !== undefined ? featureOn(f.popup) : true); if (u !== null && u !== 'about:blank') goFrame(S(x).tab, u, true, how); return; }
     if (u !== null) S(x).api.navigate(u, false, how);
     if (linked && x !== win) tabHolder(x).opener = tabHolder(win);
   }, { linked, policy: how.policy });
@@ -399,7 +404,7 @@ function changeEntry(h, state, url, replace) {
   // (Nothing is added to the first empty page of a window.)
   record(s, replace || !!S(win).initial, u, doc.id, { state: data, nested: null });
 }
-function traverse(d) { addTimer(() => { if (S(win).dead) return; const t = tabOf(win); if (!moveBy(t, d) && !t.tab) hHistoryGo(d); }, 0, false, []); }
+function traverse(d) { if (tabHolder(win)?.leaving) return; addTimer(() => { if (S(win).dead) return; const t = tabOf(win); if (!moveBy(t, d) && !t.tab) hHistoryGo(d); }, 0, false, []); }
 /** The history has gone from an entry of this document (`from`) to another one. */
 function movedTo(e, from) {
   const doc = S(document);
@@ -464,6 +469,8 @@ if (!frame) {
   s.readyState = 'loading';
   if (!hIsHtml(0)) { oSetProto(document, XMLDocument.prototype); s.contentType = 'application/xhtml+xml'; }
 }
+class BarProp { constructor() { illegal(); } get visible() { S(this); return S(win).dead ? false : !S(topOf(win)).tab.popup; } }
+idl(BarProp);
 class Window extends EventTarget { constructor() { illegal(); } }
 idl(Window);
 {
@@ -481,11 +488,12 @@ idl(Window);
   });
   oSetProto(Window.prototype, named);
 }
-const NAMED_TAGS = new Set(['embed', 'form', 'frameset', 'img', 'object']);
+const NAMED_TAGS = new Set(['embed', 'form', 'img', 'object']);
 function namedOnWindow(k) {
   if (k === '') return undefined;
   const named = childFrames(S(document)).find((f) => holderName(f) === k);
-  if (named) return contentWindow(named);
+  // (A frame of another site does not show through.)
+  if (named) return reaches(S(document), S(S(named.frame).api.document)) ? contentWindow(named) : undefined;
   const l = hNamed(S(document).id, k).filter((id) => hAttr(id, 'id') === k || NAMED_TAGS.has(hName(id)[2]));
   if (l.length === 0) return undefined;
   return l.length === 1 ? wrap(l[0]) : collection(() => l);
@@ -511,7 +519,9 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
 {
   const navigator = brand(oCreate(Navigator.prototype), { languages: Object.freeze(['ro-RO', 'ro', 'en']), plugins: brand(oCreate(PluginArray.prototype), {}), mimeTypes: brand(oCreate(MimeTypeArray.prototype), {}) });
   const computed = new Map();
-  const bar = { visible: true };
+  const bars = {}, bar = (k) => () => (bars[k] ??= brand(oCreate(BarProp.prototype), { bar: k }));
+  // (A window opened with a size of its own says that, until the page engine shows it otherwise.)
+  const size = (i) => S(win).tab?.size?.[i] ?? hViewport()[i], place = (i) => (S(win).dead ? 0 : S(topOf(win)).tab.size?.[i] ?? 0);
   // Numbers of requestAnimationFrame → timers.
   const frames = new Map();
   let lastFrame = 0;
@@ -585,9 +595,9 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   for (const k in fixed) oDefine(win, k, { get: fixed[k], set: k === 'location' ? (v) => { location.href = v; } : undefined, enumerable: true, configurable: !!frame?.worker });
   const replaceable = {
     self: () => me, parent: () => (frame?.parent ? windowSeenBy(S(document), frame.parent) : me), frames: () => me, length: () => childFrames(S(document)).length, event: () => S(win).event, performance: () => performance, screen: () => screen, visualViewport: () => visualViewport, scheduler: () => scheduler,
-    innerWidth: () => hViewport()[0], innerHeight: () => hViewport()[1], outerWidth: () => hViewport()[0], outerHeight: () => hViewport()[1], devicePixelRatio: () => 1,
-    scrollX: () => hScroll(null)[0], scrollY: () => hScroll(null)[1], pageXOffset: () => hScroll(null)[0], pageYOffset: () => hScroll(null)[1], screenX: () => 0, screenY: () => 0,
-    screenLeft: () => 0, screenTop: () => 0, locationbar: () => bar, menubar: () => bar, personalbar: () => bar, scrollbars: () => bar, statusbar: () => bar, toolbar: () => bar, origin: () => location.origin, clientInformation: () => navigator,
+    innerWidth: () => size(0), innerHeight: () => size(1), outerWidth: () => size(0), outerHeight: () => size(1), devicePixelRatio: () => 1,
+    scrollX: () => hScroll(null)[0], scrollY: () => hScroll(null)[1], pageXOffset: () => hScroll(null)[0], pageYOffset: () => hScroll(null)[1], screenX: () => place(2), screenY: () => place(3),
+    screenLeft: () => place(2), screenTop: () => place(3), locationbar: bar('location'), menubar: bar('menu'), personalbar: bar('personal'), scrollbars: bar('scroll'), statusbar: bar('status'), toolbar: bar('tool'), origin: () => location.origin, clientInformation: () => navigator,
   };
   for (const k in replaceable) {
     oDefine(win, k, { get: replaceable[k], set(v) { oDefine(win, k, { value: v, writable: true, enumerable: true, configurable: true }); }, enumerable: true, configurable: true });
@@ -669,6 +679,8 @@ function findTarget(d) {
 }
 /** `Refresh: 5; url=…`, as a header or a `<meta>`: the page goes there by itself. */
 function planRefresh(d) {
+  if (d.planned) return;
+  d.planned = true;
   const metas = hByTags(d.id, 'meta').map((id) => S(wrap(id))).filter((m) => lower(hAttr(m.id, 'http-equiv') ?? '') === 'refresh').map((m) => hAttr(m.id, 'content') ?? '');
   for (const text of [d.refresh, ...metas]) {
     const m = text ? /^[\t\n\f\r ]*(\d*)(?:\.[\d.]*)?(?:[\t\n\f\r ]*[;,][\t\n\f\r ]*|[\t\n\f\r ]+|$)(.*)$/s.exec(text) : null;
@@ -794,6 +806,7 @@ if (!frame) {
   on('runTimer', runTimer);
   on('nextTimer', () => { const t = nextTimer(); return t === null ? null : Math.max(0, t.at - hNow()); });
   on('state', pageState);
+  on('loadSoon', (id) => { addTimer(() => hDue(id), 0, false, []); });
   on('resized', () => { for (const f of [...X.resized]) f(); });
   on('scrolled', (id) => scrolled(id));
   on('frameOpen', openFrame);

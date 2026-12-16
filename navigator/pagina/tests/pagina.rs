@@ -109,7 +109,7 @@ fn scripts_run_in_order() {
         let a = "a.js https://exemplu.ro/a.js";
         assert_eq!(
             lines(&mut p),
-            ["1 loading", "job", a, "2", "Uncaught TypeError: rau", "prins Uncaught ReferenceError: nu_exista is not defined", a, "dcl", "load complete", "timer"]
+            ["1 loading", "job", a, "2", "Uncaught TypeError: rau", "prins Uncaught ReferenceError: nu_exista is not defined", a, "dcl", "timer", "load complete"]
         );
     });
 }
@@ -146,7 +146,8 @@ fn frames_are_separate() {
         );
         assert_eq!(
             lines(&mut p),
-            ["cadru false null", "SecurityError", "[1,{\"x\":2}] https://exemplu.ro", "\"SecurityError\" https://alt.ro"]
+            // (`load` is a task: the messages sent before it come first.)
+            ["[1,{\"x\":2}] https://exemplu.ro", "\"SecurityError\" https://alt.ro", "cadru false null", "SecurityError"]
         );
     });
 }

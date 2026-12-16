@@ -244,7 +244,16 @@ const writable = (s) => reading(s) && s.parserScript > 0;
 function openForWriting(s) {
   // The parser of the page, if it still had something to read, stops here.
   hStopDoc(s.id);
-  stopFiles(s);
+  if (s.view && !S(s.view).dead) {
+    const h = tabHolder(s.view);
+    if (h.going) { X.frames.delete(h.going.id); h.going.stop?.(); h.going = null; }
+    planRefresh(s);
+  }
+  // Nobody in the old page hears anything any more.
+  const deaf = (x) => { for (const l of x.listeners ?? []) l.removed = true; x.listeners = null; x.handlers = undefined; };
+  for (const id of inclusiveDescendants(s.id)) if (wrappers[id] !== undefined) deaf(S(wrappers[id]));
+  deaf(s);
+  if (s.view && !S(s.view).dead) deaf(S(s.view));
   replaceAll(null, s);
   s.parserScript = 0; s.held = false; s.ending = false;
   s.written = undefined;

@@ -577,7 +577,7 @@ function setHandler(s, self, name, value) {
       return;
     }
     r = rApply(f, seenAs(e.current), [event]);
-    if (type === 'beforeunload') { if (r !== null && r !== undefined) { e.canceled = true; if (!e.answer) e.answer = str(r); } } else if (r === false) setCanceled(e);
+    if (type === 'beforeunload') { if (r !== null && r !== undefined && event instanceof win.BeforeUnloadEvent) { e.canceled = true; if (!e.answer) e.answer = str(r); } } else if (r === false) setCanceled(e);
   } };
   (s.listeners ??= []).push(h.listener);
   X.added++;

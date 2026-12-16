@@ -44,6 +44,8 @@ pub(crate) enum News {
     Import { id: u32, url: String, kind: u8 },
     /// A file asked for by the hook `bring` (`Pagina::requests_all`).
     Got { id: u32, file: Option<Resource> },
+    /// The turn of the `load` event of this document.
+    Due(Node),
     /// The `load` event of this document waits for one more file / for one less.
     Hold(Node),
     LetGo(Node),
@@ -122,6 +124,8 @@ struct Reading {
     blocked: Option<u32>,
     /// It is filled by `document.write`, not by its own parser.
     written: bool,
+    /// Its `load` event is a task in the queue (`Some(false)`) that has come to its turn (`Some(true)`).
+    due: Option<bool>,
 }
 
 #[derive(Default)]
@@ -156,7 +160,7 @@ impl<P: Pagina + 'static> Page<P> {
     /// (`loaded`); with a page engine without `Pagina::load_later`, the page is complete when this returns.
     pub fn load(&mut self) {
         let doc = self.page().document();
-        self.loader.readings.push(Reading { doc, parent: None, stage: Stage::Parse, blocked: None, written: false });
+        self.loader.readings.push(Reading { doc, parent: None, stage: Stage::Parse, blocked: None, written: false, due: None });
         self.settle();
     }
 
@@ -233,7 +237,7 @@ impl<P: Pagina + 'static> Page<P> {
                     if how == How::Block {
                         match self.loader.readings.iter_mut().find(|r| r.doc == doc) {
                             Some(r) => r.blocked = Some(id),
-                            None => self.loader.readings.push(Reading { doc, parent: None, stage: Stage::Parse, blocked: Some(id), written: true }),
+                            None => self.loader.readings.push(Reading { doc, parent: None, stage: Stage::Parse, blocked: Some(id), written: true, due: None }),
                         }
                     }
                     self.loader.scripts.push(Script { id, el, doc, window, how, external, url: url.clone(), integrity: integrity.clone(), body: Body::Coming, stamp: 0 });
@@ -267,11 +271,16 @@ impl<P: Pagina + 'static> Page<P> {
                 News::Stop { doc, window } => self.stop(doc, window),
                 News::End(doc) => {
                     self.loader.readings.retain(|r| r.doc != doc);
-                    self.loader.readings.push(Reading { doc, parent: None, stage: Stage::Defer, blocked: None, written: true });
+                    self.loader.readings.push(Reading { doc, parent: None, stage: Stage::Defer, blocked: None, written: true, due: None });
                 }
                 News::Got { id, file } => {
                     if let Some(what) = self.loader.asked.remove(&id) {
                         self.loader.arrived.push_back((what, file));
+                    }
+                }
+                News::Due(doc) => {
+                    for r in self.loader.readings.iter_mut().filter(|r| r.doc == doc && r.due.is_some()) {
+                        r.due = Some(true);
                     }
                 }
                 News::Hold(doc) => *self.loader.holds.entry(doc).or_default() += 1,
@@ -413,7 +422,7 @@ impl<P: Pagina + 'static> Page<P> {
                 let plain = !self.page().is_html_document(doc) || r.content_type.is_empty() || r.content_type == "text/html";
                 let body = if plain { r.body } else { format!("<pre>{}</pre>", r.body.replace('&', "&amp;").replace('<', "&lt;")) };
                 self.page_mut().open_document(doc, &body);
-                self.loader.readings.push(Reading { doc, parent: Some(parent), stage: Stage::Parse, blocked: None, written: false });
+                self.loader.readings.push(Reading { doc, parent: Some(parent), stage: Stage::Parse, blocked: None, written: false, due: None });
             }
         }
     }
@@ -656,6 +665,16 @@ impl<P: Pagina + 'static> Page<P> {
                 let frame = |w: &What| matches!(w, What::Frame(_, p) if *p == doc);
                 if l.telling > 0 || l.scripts.iter().any(|s| s.doc == doc) || l.readings.iter().any(|r| r.parent == Some(doc)) || l.asked.values().any(frame) || l.arrived.iter().any(|a| frame(&a.0)) || l.workers > 0 || l.holds.get(&doc).is_some_and(|n| *n > 0) {
                     return false;
+                }
+                // What other pages were told before comes first.
+                match self.loader.readings[i].due {
+                    Some(true) => {}
+                    Some(false) => return false,
+                    None => {
+                        self.loader.readings[i].due = Some(false);
+                        self.hook("loadSoon", &[id]);
+                        return true;
+                    }
                 }
                 self.loader.readings.retain(|r| r.doc != doc);
                 self.loader.holds.remove(&doc);

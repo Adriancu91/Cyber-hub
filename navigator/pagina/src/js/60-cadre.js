@@ -138,7 +138,7 @@ function narrowWindow(w) {
   /** A frame of it by number or by name. */
   const frameAt = (k) => {
     if (typeof k !== 'string' || k === '') return undefined;
-    const l = childFrames(S(s.api.document)), f = /^\d+$/.test(k) ? l[k] : l.find((x) => holderName(x) === k);
+    const l = childFrames(S(s.api.document)), f = /^\d+$/.test(k) ? l[k] : l.find((x) => holderName(x) === k && reaches(S(s.api.document), S(S(x.frame).api.document)));
     return f ? other(f.frame) : undefined;
   };
   return seen;
@@ -226,14 +226,19 @@ function goFrame(s, url, first, how = {}) {
   if (url.startsWith('javascript:')) {
     // The script runs in the frame; a text it gives becomes the document.
     const code = decodeURIComponent(url.slice(11)), w = s.frame;
-    if (!sameOrigin(s.tab ? S(S(caller()).api.document) : docState(s), S(S(w).api.document)) || !allows(S(S(w).api.document), 'allow-scripts')) return;
+    if (!reaches(how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), S(S(w).api.document)) || !allows(S(S(w).api.document), 'allow-scripts')) return;
     // (Whatever starts after it takes its place.)
     const turn = s.going ?? (s.going = { script: true });
     addTimer(() => { if (s.going !== turn && turn.script) return; if (turn.script) s.going = null; if (S(w).dead) return; const r = S(w).api.evaluate(code); if (typeof r === 'string') queueFrame(s, S(S(w).api.document).url, r, 'text/html', { ...how, replace: true, script: true }); }, 0, false, []);
     return;
   }
   const shown = S(S(s.frame).api.document).url;
-  if (url.includes('#') && !how.entry && !how.reload && (how.method ?? 'GET') === 'GET' && url.split('#')[0] === shown.split('#')[0] && !url.startsWith('about:srcdoc')) { S(s.frame).api.toFragment(url, how.replace || url === shown); return; }
+  if (url.includes('#') && !how.entry && !how.reload && (how.method ?? 'GET') === 'GET' && url.split('#')[0] === shown.split('#')[0] && !url.startsWith('about:srcdoc')) {
+    S(s.frame).api.toFragment(url, how.replace || url === shown);
+    // (Another site's page is not told apart from one that was loaded again.)
+    if (!s.tab && !reaches(docState(s), S(S(s.frame).api.document))) addTimer(() => dispatch(s, s.self, makeEvent(Event, 'load')), 0, false, []);
+    return;
+  }
   const data = /^data:([^,]*?)(;base64)?,(.*)$/s.exec(url);
   if (data) {
     // (Nobody may take a whole tab to such an address.)
@@ -377,11 +382,13 @@ function closeTab(t, now = false) {
   t.closing = true;
   const end = () => {
     if (t.gone) return;
+    askLeave(t.frame);
     unloadWindow(t.frame);
     t.gone = true;
     if (t.going) { X.frames.delete(t.going.id); t.going = null; }
     X.tabs = X.tabs.filter((x) => x !== t);
     killWindow(t.frame);
+    t.opener = null;
     for (const k of [...X.storage.keys()]) if (k.startsWith(`session${t.tab} `)) X.storage.delete(k);
     if (!now) hCloseTab(t.tab);
   };
