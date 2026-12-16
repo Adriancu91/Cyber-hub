@@ -56,6 +56,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
+    place, pour, setText, putAttr, up, closest, tokens,
 );
 
 /// How many nodes may gather before we ask which of them nobody needs.
@@ -246,6 +247,66 @@ impl<P: Pagina + 'static> Bridge<P> {
         }
     }
 
+    /// Puts `c` into `parent` when that is a plain matter: an element, a text or a comment of the same document, in an
+    /// element or a fragment. 0 = not that simple, nothing was done; 1 = done; 2 = done, and `c` is in a page and may
+    /// hold something that starts there (a script, a frame; with `custom`, also custom elements). Without `moves`, `c`
+    /// must not have a parent.
+    fn place(&mut self, parent: Node, c: Node, before: Option<Node>, moves: bool, custom: bool) -> u8 {
+        let p = &mut self.page;
+        let kind = p.kind(c);
+        if !matches!(p.kind(parent), Some(NodeKind::Element | NodeKind::Fragment)) || !matches!(kind, Some(NodeKind::Element | NodeKind::Text | NodeKind::Comment)) {
+            return 0;
+        }
+        if c == parent || Some(c) == before || before.is_some_and(|b| p.parent(b) != Some(parent)) || p.owner_document(c) != p.owner_document(parent) {
+            return 0;
+        }
+        let deep = p.first_child(c).is_some();
+        let starts = |p: &P, x: Node| {
+            let name = p.local_name(x);
+            matches!(name, "script" | "iframe" | "frame") || (custom && name.contains('-'))
+        };
+        let mut look = false;
+        if kind == Some(NodeKind::Element) && (deep || starts(p, c)) {
+            let mut root = parent;
+            loop {
+                if root == c {
+                    return 0;
+                }
+                let Some(up) = p.parent(root) else { break };
+                root = up;
+            }
+            if p.kind(root) == Some(NodeKind::Document) {
+                look = custom || starts(p, c);
+                let mut x = if look { None } else { next_in_tree(p, c, c) };
+                while let Some(y) = x {
+                    if starts(p, y) {
+                        look = true;
+                        break;
+                    }
+                    x = next_in_tree(p, y, c);
+                }
+            } else if deep && p.kind(root) == Some(NodeKind::Fragment) {
+                // The content of a template, perhaps of one inside `c`.
+                return 0;
+            }
+        }
+        if let Some(old) = p.parent(c) {
+            if !moves || p.local_name(old) == "style" {
+                return 0;
+            }
+            p.remove(c);
+        }
+        p.insert(parent, c, before);
+        1 + look as u8
+    }
+
+    fn empty(&mut self, n: Node) {
+        while let Some(c) = self.page.first_child(n) {
+            self.page.remove(c);
+            self.loose.push(c);
+        }
+    }
+
     fn call(&mut self, op: Op, a: &[V]) -> Result<V, String> {
         // Most functions work on a node given first.
         let n = node(a, 0).unwrap_or(u32::MAX);
@@ -294,10 +355,91 @@ impl<P: Pagina + 'static> Bridge<P> {
                 }
                 V::Undefined
             }
+            // Gives back the old parent.
             Op::remove => {
+                let old = p.parent(n);
                 p.remove(n);
                 self.loose.push(n);
+                some(old)
+            }
+            Op::place => V::Number(node(a, 1).map_or(0, |c| self.place(n, c, node(a, 2), flag(a, 3), flag(a, 4))) as f64),
+            // Takes the children of `a[1]` away and puts there those of the fragment `a[0]` (null = none).
+            Op::pour => {
+                let Some(to) = node(a, 1) else { return Ok(V::Bool(false)) };
+                let from = node(a, 0);
+                if from.is_some_and(|f| p.owner_document(f) != p.owner_document(to)) {
+                    return Ok(V::Bool(false));
+                }
+                self.empty(to);
+                while let Some(c) = from.and_then(|f| self.page.first_child(f)) {
+                    self.page.remove(c);
+                    self.page.insert(to, c, None);
+                }
+                V::Bool(true)
+            }
+            Op::setText => {
+                self.empty(n);
+                let t = text(a, 1);
+                if !t.is_empty() {
+                    let doc = self.page.owner_document(n);
+                    let made = self.page.new_node(doc, NewNode::Text(t));
+                    self.page.insert(n, made, None);
+                }
                 V::Undefined
+            }
+            // setAttribute in the usual case: gives back the old value; false = take the general way.
+            Op::putAttr => {
+                let (q, v) = (text(a, 1), text(a, 2));
+                let bad = |b: u8| matches!(b, 0 | b'\t' | b'\n' | 12 | b'\r' | b' ' | b'/' | b'=' | b'>' | b'A'..=b'Z');
+                if q.is_empty() || q.bytes().any(bad) {
+                    return Ok(V::Bool(false));
+                }
+                let mut old = V::Null;
+                for i in 0..p.attr_count(n) {
+                    let Some(x) = p.attr_at(n, i) else { break };
+                    let plain = x.prefix.is_empty() && x.ns.is_empty();
+                    if plain && x.local == q {
+                        old = s(x.value);
+                        break;
+                    }
+                    if !plain && q.ends_with(x.local) {
+                        return Ok(V::Bool(false));
+                    }
+                }
+                p.set_attr(n, "", "", q, v);
+                old
+            }
+            // The node and its ancestors.
+            Op::up => {
+                let mut out = alloc::vec![n];
+                let mut x = n;
+                while let Some(y) = p.parent(x) {
+                    out.push(y);
+                    x = y;
+                }
+                list(out)
+            }
+            Op::closest => {
+                let Some(l) = self.selector(text(a, 1)) else { return Ok(V::Bool(false)) };
+                let cx = Ctx::new(Some(n), self.target_of(n), self.focus);
+                let mut x = Some(n);
+                while let Some(y) = x.filter(|y| self.page.kind(*y) == Some(NodeKind::Element)) {
+                    if l.matches(&self.page, y, &cx) {
+                        return Ok(some(x));
+                    }
+                    x = self.page.parent(y);
+                }
+                V::Null
+            }
+            // The different words of a text.
+            Op::tokens => {
+                let mut out: Vec<&str> = Vec::new();
+                for t in text(a, 0).split(is_ascii_ws) {
+                    if !t.is_empty() && !out.contains(&t) {
+                        out.push(t);
+                    }
+                }
+                V::List(out.into_iter().map(s).collect())
             }
             Op::adopt => {
                 if let Some(d) = node(a, 1) {
@@ -344,9 +486,12 @@ impl<P: Pagina + 'static> Bridge<P> {
                 }
                 V::List(out)
             }
+            // Gives back the old value.
             Op::setAttr => {
-                p.set_attr(n, text(a, 1), text(a, 2), text(a, 3), text(a, 4));
-                V::Undefined
+                let (ns, local) = (text(a, 1), text(a, 3));
+                let old = (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).find(|x| x.ns == ns && x.local == local).map_or(V::Null, |x| s(x.value));
+                p.set_attr(n, ns, text(a, 2), local, text(a, 4));
+                old
             }
             Op::removeAttr => {
                 p.remove_attr(n, text(a, 1), text(a, 2));

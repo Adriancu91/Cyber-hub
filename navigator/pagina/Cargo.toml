@@ -17,3 +17,7 @@ opt-level = 1
 
 [profile.test.package.cyber_js]
 opt-level = 2
+
+[profile.prof]
+inherits = "release"
+debug = 1

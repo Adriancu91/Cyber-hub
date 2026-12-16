@@ -39,6 +39,14 @@ function makeWrapper(id) {
   return adoptWrapper(id, oCreate(proto), s);
 }
 X.mainMaker ??= makeWrapper;
+/** The wrapper of an element just made: its name is known. */
+function wrapNew(id, ns, prefix, local) {
+  if (X.framed) return wrap(id);
+  const o = oCreate(elementClass(ns, local).prototype);
+  while (wrappers.length <= id) wrappers.push(undefined);
+  wrappers[id] = o;
+  return brand(o, { k: ELEMENT, id, self: o, ns, prefix, local, listeners: null });
+}
 /** A new document that belongs to this realm. */
 function newDoc(html) {
   const id = hNewDoc(html);
@@ -82,7 +90,8 @@ function includesShadow(root, s) {
     s = S(r.host);
   }
 }
-const connected = (s) => s.k !== ATTRIBUTE && shadowRootState(s).k === DOCUMENT;
+const connected = (s) => (X.shadowsUsed || s.k === ATTRIBUTE ? connectedDeep(s) : hKind(hRootOf(s.id)) === DOCUMENT);
+const connectedDeep = (s) => s.k !== ATTRIBUTE && shadowRootState(s).k === DOCUMENT;
 
 // ---- names (DOM 1.4)
 
@@ -176,6 +185,8 @@ function adoptInto(node, doc) {
   if (hOwner(node.id) !== doc) {
     const list = X.customElementsUsed ? shadowInclusive(node.id) : null;
     const old = hOwner(node.id);
+    // Nodes that no script has seen keep the realm of the document they were made in.
+    if (X.framed && X.makers.get(old) !== X.makers.get(doc)) wrapAll(inclusiveDescendants(node.id).concat(textsIn(node.id)));
     hAdopt(node.id, doc);
     adoptShadows(node.id, doc);
     if (list) for (const id of list) reactAdopted(id, old, doc);
@@ -189,10 +200,22 @@ function adoptShadows(id, doc) {
     if (root) { hAdopt(S(root).id, doc); adoptShadows(S(root).id, doc); }
   }
 }
+/** The nodes below `id` that are not elements. */
+function textsIn(id) {
+  const out = [];
+  for (const x of inclusiveDescendants(id)) for (const c of hChildren(x)) if (hKind(c) !== ELEMENT) out.push(c);
+  return out;
+}
 const inclusiveDescendants = (id) => { const l = hElements(id); if (hKind(id) === ELEMENT) l.unshift(id); return l; };
 
+/** May nodes of `s` (itself too, with `self`) go away without telling anyone? Then the page does it in one step. */
+const quiet = (s, self) => X.observing === 0 && !X.customElementsUsed && !X.shadowsUsed && liveRanges.length === 0 && liveIterators.length === 0
+  && (!X.framed || ((!self || (s.local !== 'iframe' && s.local !== 'frame')) && hByTags(s.id, 'iframe frame').length === 0));
+/** A style or a script got other children. */
+const oddParent = (s) => { if (s.local === 'style' || s.local === 'script') elementChildrenChanged(s); };
+
 /** "Insert" `node` (state) into `parent` before `before` (node number or null). */
-function insertNode(node, parent, before, quiet) {
+function insertNode(node, parent, before, silent) {
   const isFragment = node.k === FRAGMENT;
   const ids = isFragment ? hChildren(node.id) : [node.id];
   if (ids.length === 0) return;
@@ -214,7 +237,7 @@ function insertNode(node, parent, before, quiet) {
     hInsert(parent.id, id, before);
   }
   X.version++;
-  if (!quiet && X.observing) queueTree(parent, wrapAll(ids.slice()), [], wrap(previous), wrap(before));
+  if (!silent && X.observing) queueTree(parent, wrapAll(ids.slice()), [], wrap(previous), wrap(before));
   inserted(ids, parent);
   if (X.backup.length) settleReactions();
 }
@@ -250,8 +273,17 @@ function inserted(ids, parent) {
 }
 
 /** "Remove" a node (state) from its parent. */
-function removeNode(node, quiet) {
-  const id = node.id, parent = hParent(id);
+function removeNode(node, silent) {
+  const { id } = node;
+  if (quiet(node, true)) {
+    const p = hRemove(id);
+    if (p === null) return;
+    X.version++;
+    const w = wrappers[p];
+    if (w !== undefined) { const s = S(w); if (s.local === 'style') s.sheet = null; }
+    return;
+  }
+  const parent = hParent(id);
   if (parent === null) return;
   if (liveRanges.length) {
     const i = hIndex(id);
@@ -270,7 +302,7 @@ function removeNode(node, quiet) {
     for (let p = S(wrap(parent)); p; p = hParent(p.id) === null ? null : S(wrap(hParent(p.id)))) {
       if (p.observers) for (const r of p.observers) if (r.options.subtree) { addRegistered(node, { observer: r.observer, options: r.options, source: r }); pending.add(r.observer); queueNotify(); }
     }
-    if (!quiet) queueTree(S(wrap(parent)), [], [node.self], wrap(previous), wrap(next));
+    if (!silent) queueTree(S(wrap(parent)), [], [node.self], wrap(previous), wrap(next));
   }
   if (X.framed) framesRemoved(id);
   if (wasConnected) { reactDisconnected(id); if (X.backup.length) settleReactions(); }
@@ -278,6 +310,16 @@ function removeNode(node, quiet) {
 }
 
 function preInsert(node, parent, child) {
+  if (!X.shadowsUsed && (child === null || liveRanges.length === 0)) {
+    const custom = X.customElementsUsed, free = !custom && !X.framed && X.observing === 0 && liveRanges.length === 0 && liveIterators.length === 0;
+    const done = hPlace(parent.id, node.id, child === null ? null : child.id, free, custom);
+    if (done !== 0) {
+      X.version++;
+      if (X.observing) queueTree(parent, [node.self], [], wrap(hPrev(node.id)), child === null ? null : child.self);
+      if (done === 2 || (custom && (node.is ?? null) !== null)) { inserted([node.id], parent); if (X.backup.length) settleReactions(); } else oddParent(parent);
+      return node.self;
+    }
+  }
   checkInsert(parent, node, child, false);
   let before = child ? child.id : null;
   if (before === node.id) before = hNext(node.id);
@@ -302,19 +344,34 @@ function replaceChild(parent, node, child) {
 }
 
 function replaceAll(node, parent) {
+  if ((node === null || node.k === FRAGMENT) && parent.k !== DOCUMENT && quiet(parent, false)) {
+    // (Nothing to run inside: the parser's scripts never do, and there are no frames.)
+    const odd = node !== null && hByTags(node.id, 'script iframe frame').length !== 0;
+    if (!odd && hPour(node === null ? null : node.id, parent.id)) { X.version++; oddParent(parent); return; }
+  }
   const removed = hChildren(parent.id);
   const added = node === null ? [] : node.k === FRAGMENT ? wrapAll(hChildren(node.id)) : [node.self];
   for (const id of removed) removeNode(S(wrap(id)), true);
   if (node) insertNode(node, parent, null, true);
   if (X.observing && (added.length || removed.length)) queueTree(parent, added, wrapAll(removed), null, null);
 }
-const newText = (doc, data) => S(wrap(hCreate(doc, TEXT, data)));
+function newText(doc, data) {
+  const id = hCreate(doc, TEXT, data);
+  if (X.framed) return S(wrap(id));
+  const o = oCreate(Text.prototype), s = { k: TEXT, id, self: o, listeners: null };
+  while (wrappers.length <= id) wrappers.push(undefined);
+  wrappers[id] = o;
+  brand(o, s);
+  return s;
+}
 function setTextContent(s, v) {
+  if (s.k !== DOCUMENT && quiet(s, false)) { hSetText(s.id, v); X.version++; oddParent(s); return; }
   replaceAll(v === '' ? null : newText(hOwner(s.id), v), s);
 }
 
 /** "Convert nodes into a node": strings become text; several nodes become a fragment. */
 function nodesArg(args, doc) {
+  if (args.length === 1) { const a = args[0]; return branded(a) && S(a).k !== undefined ? S(a) : newText(doc, str(a)); }
   const list = [];
   for (let i = 0; i < args.length; i++) list.push(branded(args[i]) && S(args[i]).k !== undefined ? S(args[i]) : str(args[i]));
   for (let i = 0; i < list.length; i++) if (typeof list[i] === 'string') list[i] = newText(doc, list[i]);
@@ -765,6 +822,12 @@ function equalIds(a, b) {
 
 /** "Replace data"; offsets count UTF-16 units. */
 function replaceData(s, offset, count, data) {
+  if (offset === 0 && count === Infinity && X.observing === 0 && !X.shadowsUsed && liveRanges.length === 0) {
+    hSetData(s.id, data);
+    const p = s.k === TEXT ? hParent(s.id) : null, w = p === null ? undefined : wrappers[p];
+    if (w !== undefined) oddParent(S(w));
+    return;
+  }
   const old = hData(s.id), length = old.length;
   if (offset > length) fail('IndexSizeError', 'The offset is past the end');
   if (offset + count > length) count = length - offset;
@@ -780,7 +843,7 @@ function replaceData(s, offset, count, data) {
   const p = hParent(s.id);
   if (p !== null && (s.k === TEXT || s.k === CDATA)) childrenChanged(S(wrap(p)));
 }
-const setCharData = (s, v) => replaceData(s, 0, hData(s.id).length, v);
+const setCharData = (s, v) => replaceData(s, 0, Infinity, v);
 function C(o) {
   const s = N(o);
   if (s.k !== TEXT && s.k !== CDATA && s.k !== COMMENT && s.k !== PI) throw new TypeError('Illegal invocation');

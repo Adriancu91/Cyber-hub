@@ -72,7 +72,7 @@ const definitionFor = (doc, ns, local, is) => {
 };
 /** A new element (state) that is known not to be ready yet. */
 function plainElement(doc, ns, prefix, local, is) {
-  const s = S(wrap(hCreate(doc, ELEMENT, ns ?? '', prefix ?? '', local)));
+  const s = S(wrapNew(hCreate(doc, ELEMENT, ns ?? '', prefix ?? '', local), ns, prefix, local));
   if (is !== null && is !== undefined) s.is = is;
   return s;
 }

@@ -63,7 +63,7 @@ class Document extends Node {
     return createElementIn(s.id, n, prefix, local, is, true).self;
   }
   createDocumentFragment() { return wrap(hCreate(D(this).id, FRAGMENT)); }
-  createTextNode(data) { if (arguments.length < 1) few(1, arguments.length); return wrap(hCreate(D(this).id, TEXT, str(data))); }
+  createTextNode(data) { if (arguments.length < 1) few(1, arguments.length); return newText(D(this).id, str(data)).self; }
   createCDATASection(data) {
     if (arguments.length < 1) few(1, arguments.length);
     const s = D(this), d = str(data);
