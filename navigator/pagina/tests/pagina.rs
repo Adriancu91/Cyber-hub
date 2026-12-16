@@ -1075,3 +1075,28 @@ fn strange_drawings() {
         for (const d of ['M', 'M1', 'M1 1a1 1 0 112 2', 'M0 0A0 0 0 0 0 1 1z', 'M0,0L1e999,1', 'M0 0' + 'l1 1'.repeat(5000), 'é']) x.fill(new Path2D(d)); console.log('gata')</script>");
     assert_eq!(lines(&mut p), ["gata"]);
 }
+
+/// Fonts asked for by scripts, and those of the sheets as scripts see them; the filters of a canvas.
+#[test]
+fn fonts_and_filters() {
+    let font = "\u{0}\u{1}\u{0}\u{0}".to_string() + &"x".repeat(200);
+    let font: &'static str = Box::leak(font.into_boxed_str());
+    let (log, asked) = open_net(&[], "<style>@font-face { font-family: 'Unu Doi'; src: local('Nu'), url(/unu.ttf); font-weight: bold }</style><script>\
+        const a = new FontFace('Trei', 'url(trei.ttf)', { weight: '300' }), b = new FontFace('Rea', 'nimic'), c = new FontFace('Patru', 'url(lipsa.ttf)');\
+        console.log(document.fonts.size, a.status, a.weight, b.status, [...document.fonts][0].weight, document.fonts.check('12px Trei'));\
+        b.loaded.catch(e => console.log(e.name)); document.fonts.add(a); document.fonts.add(c); console.log(document.fonts.check('12px Trei'), document.fonts.size);\
+        document.fonts.load('bold 12px \"unu doi\"').then(l => console.log('foaie', l.length, l[0].status)); a.load().then(f => console.log(f === a, document.fonts.check('12px Trei'))); c.load().catch(e => console.log(e.name, c.status));\
+        document.fonts.onloadingerror = e => console.log(e.type, e.fontfaces.length); document.fonts.load('12').catch(e => console.log(e.name));</script>", move |r| match r.url.as_str() {
+        "https://exemplu.ro/unu.ttf" | "https://exemplu.ro/trei.ttf" => Some((vec![("Content-Type", "font/ttf")], font)),
+        _ => None,
+    });
+    let mut l = log.clone();
+    l.sort();
+    assert_eq!(l, ["1 unloaded 300 error bold true", "NetworkError error", "SyntaxError", "SyntaxError", "false 3", "foaie 1 loaded", "loadingerror 1", "true true"]);
+    assert_eq!(asked.len(), 3, "{asked:?}");
+
+    let mut p = open("<canvas id=c width=9 height=9></canvas><script>const x = c.getContext('2d'), at = (i, j) => [...x.getImageData(i, j, 1, 1).data]; x.fillStyle = '#204060';\
+        x.filter = 'invert(1) opacity(50%)'; x.fillRect(0, 0, 3, 3); console.log(at(1, 1).join(), x.filter); x.filter = 'blur(2)'; x.filter = 'drop-shadow(3px 3px red)'; x.fillRect(4, 4, 1, 1); console.log(at(4, 4).join(), at(7, 7).join());\
+        x.filter = 'none'; x.filter = 'blur(1px)'; x.clearRect(0, 0, 9, 9); x.fillStyle = '#000'; x.fillRect(4, 4, 1, 1); const s = at(4, 4)[3]; console.log(s > 20 && s < 60, at(5, 4)[3] > 5, at(0, 0)[3]);</script>");
+    assert_eq!(lines(&mut p), ["223,191,159,128 invert(1) opacity(50%)", "32,64,96,255 255,0,0,255", "true true 0"]);
+}

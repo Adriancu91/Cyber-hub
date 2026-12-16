@@ -16,6 +16,8 @@
 mod inflate;
 #[path = "comun/png.rs"]
 mod png;
+#[path = "comun/litere.rs"]
+mod litere;
 #[path = "comun/retea.rs"]
 mod retea;
 #[path = "comun/fire_ws.rs"]
@@ -504,6 +506,7 @@ fn one(t: &str) {
     tree.world.all = server();
     // (`PROGRES.md` says how many tests pass only because of this.)
     tree.world.decode = Some(png::decode);
+    tree.world.letters = Some(cyber_pagina::arbore::Letters { add: litere::add, drop: litere::drop, shape: litere::shape });
     tree.world.styled = std::env::var_os("NOSTYLE").is_none();
     tree.world.headers = headers;
     tree.world.encoding = encoding.into();

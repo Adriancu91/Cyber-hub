@@ -5,7 +5,7 @@
 
 let canvasParts = null;
 const canvasKit = () => (canvasParts ??= makeCanvasKit());
-lazy('DOMPointReadOnly DOMPoint DOMMatrixReadOnly DOMMatrix WebKitCSSMatrix ImageData ImageBitmap createImageBitmap CanvasGradient CanvasPattern Path2D TextMetrics CanvasRenderingContext2D ImageBitmapRenderingContext OffscreenCanvasRenderingContext2D OffscreenCanvas', canvasKit);
+lazy('DOMQuad DOMPointReadOnly DOMPoint DOMMatrixReadOnly DOMMatrix WebKitCSSMatrix ImageData ImageBitmap createImageBitmap CanvasGradient CanvasPattern Path2D TextMetrics CanvasRenderingContext2D ImageBitmapRenderingContext OffscreenCanvasRenderingContext2D OffscreenCanvas', canvasKit);
 // (A picture whose elements are never drawn on still has a file.)
 mixin([G.HTMLCanvasElement], {
   getContext(contextId, options = null) { const s = E(this), k = canvasKit(); if (arguments.length < 1) few(1, arguments.length); return k.contextOf(s, k.Context2D, contextId, options); },
@@ -48,7 +48,7 @@ function whole(v, low = -2147483648, high = 2147483647) { const n = Math.trunc(+
 // ---- DOMPoint, DOMMatrix
 
 class DOMPointReadOnly {
-  constructor(x = 0, y = 0, z = 0, w = 1) { brand(this, { x: +x, y: +y, z: +z, w: +w }); }
+  constructor(x = 0, y = 0, z = 0, w = 1) { brand(this, { point: new.target === DOMPointReadOnly ? 1 : 2, x: +x, y: +y, z: +z, w: +w }); }
   static fromPoint(p) { const d = dict(p); return new this(d.x, d.y, d.z, d.w); }
   get x() { return S(this).x; } get y() { return S(this).y; } get z() { return S(this).z; } get w() { return S(this).w; }
   matrixTransform(m) { const s = S(this); return throughMatrix(matrixFrom(m).m, s); }
@@ -61,6 +61,17 @@ class DOMPoint extends DOMPointReadOnly {
 }
 idl(DOMPoint);
 const throughMatrix = (m, { x, y, z, w }) => new DOMPoint(m[0] * x + m[4] * y + m[8] * z + m[12] * w, m[1] * x + m[5] * y + m[9] * z + m[13] * w, m[2] * x + m[6] * y + m[10] * z + m[14] * w, m[3] * x + m[7] * y + m[11] * z + m[15] * w);
+
+const pointFrom = (v) => { const d = dict(v), n = (x, or) => (x === undefined ? or : +x); return new DOMPoint(n(d.x, 0), n(d.y, 0), n(d.z, 0), n(d.w, 1)); };
+class DOMQuad {
+  constructor(p1 = undefined, p2 = undefined, p3 = undefined, p4 = undefined) { brand(this, { quad: [p1, p2, p3, p4].map(pointFrom) }); }
+  static fromRect(r = undefined) { const d = dict(r), n = (v) => (v === undefined ? 0 : +v), [x, y, w, h] = [n(d.x), n(d.y), n(d.width), n(d.height)]; return new DOMQuad({ x, y }, { x: x + w, y }, { x: x + w, y: y + h }, { x, y: y + h }); }
+  static fromQuad(q = undefined) { const d = dict(q); return new DOMQuad(d.p1, d.p2, d.p3, d.p4); }
+  get p1() { return S(this).quad[0]; } get p2() { return S(this).quad[1]; } get p3() { return S(this).quad[2]; } get p4() { return S(this).quad[3]; }
+  getBounds() { const q = S(this).quad, x = q.map((p) => p.x), y = q.map((p) => p.y), a = Math.min(...x), b = Math.min(...y); return new DOMRect(a, b, Math.max(...x) - a, Math.max(...y) - b); }
+  toJSON() { const { p1, p2, p3, p4 } = this; return { p1, p2, p3, p4 }; }
+}
+idl(DOMQuad);
 
 /** The sixteen numbers stand column after column: m11 m12 m13 m14 m21 … */
 const unitMatrix = () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
@@ -169,7 +180,7 @@ class DOMMatrixReadOnly {
       const l = Array.from(init, Number);
       if (l.length === 6) m = flat(l); else if (l.length === 16) { m = l; is2D = false; } else throw new TypeError('A matrix has 6 or 16 numbers');
     } else if (init !== undefined) { if (frame?.worker) throw new TypeError('A worker does not read CSS'); ({ m, is2D } = matrixFromText(str(init))); }
-    brand(this, { matrix: true, m, is2D });
+    brand(this, { matrix: true, changes: new.target !== DOMMatrixReadOnly, m, is2D });
   }
   static fromMatrix(v) { const { m, is2D } = matrixFrom(v), o = new this(); S(o).m = m.slice(); S(o).is2D = is2D; return o; }
   static fromFloat32Array(a) { if (!(a instanceof Float32Array)) throw new TypeError('not a Float32Array'); return new this(a); }
@@ -439,49 +450,6 @@ for (const k of ['width', 'actualBoundingBoxLeft', 'actualBoundingBoxRight', 'fo
 }
 idl(TextMetrics);
 
-// ---- the fonts
-
-const FONT_WORDS = { style: ['italic', 'oblique'], caps: ['small-caps'], weight: ['bold', 'bolder', 'lighter'], stretch: ['ultra-condensed', 'extra-condensed', 'condensed', 'semi-condensed', 'semi-expanded', 'expanded', 'extra-expanded', 'ultra-expanded'] };
-const FONT_SIZES = { 'xx-small': 9, 'x-small': 10, small: 13, medium: 16, large: 18, 'x-large': 24, 'xx-large': 32, 'xxx-large': 48 };
-const SYSTEM_FONTS = ['caption', 'icon', 'menu', 'message-box', 'small-caption', 'status-bar'];
-/** The CSS shorthand `font`: its parts and the text that scripts read back; null = it is not one. */
-function parseFont(text, own) {
-  const t = asciiTrim(text);
-  if (SYSTEM_FONTS.includes(lower(t))) return { size: 13, family: 'sans-serif', style: '', caps: '', weight: '', stretch: '', text: '13px sans-serif' };
-  const f = { style: '', caps: '', weight: '', stretch: '' };
-  let rest = t, size = null;
-  for (;;) {
-    const m = /^(\S+)(?:\s+|$)/.exec(rest);
-    if (!m) return null;
-    const w = lower(m[1]);
-    if (w === 'normal') { rest = rest.slice(m[0].length); continue; }
-    let kind = null;
-    for (const k in FONT_WORDS) if (FONT_WORDS[k].includes(w)) kind = k;
-    if (kind === null && /^[1-9]\d{0,2}$|^1000$/.test(w)) kind = 'weight';
-    if (kind === null) break;
-    if (f[kind] !== '') return null;
-    f[kind] = kind === 'weight' && w === '400' ? 'normal' : kind === 'weight' && w === '700' ? 'bold' : w;
-    rest = rest.slice(m[0].length);
-  }
-  const m = /^([^\s/]+)(?:\s*\/\s*([^\s]+))?\s+([^]+)$/.exec(rest);
-  if (!m) return null;
-  const word = lower(m[1]), n = /^\+?(\d*\.?\d+(?:e[+-]?\d+)?)(px|pt|pc|in|cm|mm|q|em|rem|ex|ch|vw|vh|%)$/.exec(word);
-  if (Object.hasOwn(FONT_SIZES, word)) size = FONT_SIZES[word]; else if (word === 'larger') size = own * 1.2; else if (word === 'smaller') size = own / 1.2;
-  else if (n) { const [vw, vh] = hViewport(); size = n[1] * { px: 1, pt: 4 / 3, pc: 16, in: 96, cm: 96 / 2.54, mm: 9.6 / 2.54, q: 2.4 / 2.54, em: own, rem: 16, ex: own / 2, ch: own / 2, vw: vw / 100, vh: vh / 100, '%': own / 100 }[n[2]]; }
-  if (size === null) return null;
-  const family = [];
-  for (const x of m[3].match(/(?:"[^"]*"|'[^']*'|[^,"'])+/g) ?? []) {
-    const y = asciiTrim(x), q = /^(["'])([^]*)\1$/.exec(y);
-    if (q) { family.push(/^[a-z_][\w-]*$/i.test(q[2]) ? q[2] : `"${q[2].replace(/"/g, '\\"')}"`); continue; }
-    if (!/^-?[a-z_\u0080-￿][\w\u0080-￿-]*(?:\s+-?[a-z_\u0080-￿][\w\u0080-￿-]*)*$/i.test(y) || /^(?:inherit|initial|unset|revert|default)$/i.test(y)) return null;
-    family.push(y.replace(/\s+/g, ' '));
-  }
-  if (family.length === 0 || /,\s*$/.test(m[3]) || /,\s*,/.test(m[3])) return null;
-  Object.assign(f, { size, family: family.join(', ') });
-  f.text = [f.style, f.caps, f.weight === 'normal' ? '' : f.weight, f.stretch, `${+size.toFixed(4)}px`, f.family].filter(Boolean).join(' ');
-  return f;
-}
-
 // ---- the context
 
 const MODES = ['source-over', 'source-in', 'source-out', 'source-atop', 'destination-over', 'destination-in', 'destination-out', 'destination-atop', 'lighter', 'copy', 'xor', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn',
@@ -616,7 +584,7 @@ const CONTEXT = {
   // shadows
   shadowOffsetX: numberMember('shadowOffsetX', () => true, sendShadow), shadowOffsetY: numberMember('shadowOffsetY', () => true, sendShadow), shadowBlur: numberMember('shadowBlur', (n) => n >= 0, sendShadow),
   get shadowColor() { return C(this).now.shadowColor; }, set shadowColor(v) { const s = C(this), c = colorOf(s, str(v)); if (c) { s.now.shadowColor = c[4]; s.now.shade = c.slice(0, 4); sendShadow(s); } },
-  get filter() { return C(this).now.filter; }, set filter(v) { const s = C(this); if (lower(asciiTrim(str(v))) === 'none') s.now.filter = 'none'; },
+  get filter() { return C(this).now.filter; }, set filter(v) { const s = C(this), t = str(v), l = parseFilter(s, t); if (l !== null) { s.now.filter = l.length === 0 ? 'none' : t; hCFilter(s.number, ...l.flat()); } },
   // rectangles and paths
   clearRect(x, y, w, h) { const s = C(this), n = numbers(arguments, 4); if (n) paid(hCRect(s.number, 0, ...n)); },
   fillRect(x, y, w, h) { const s = C(this), n = numbers(arguments, 4); if (n) { freshPaint(s, false); paid(hCRect(s.number, 1, ...n)); } },
@@ -739,10 +707,57 @@ const CONTEXT_MEMBERS = oCreate(null);
 for (const k of rOwnKeys(CONTEXT)) { const d = oGetDesc(CONTEXT, k); oDefine(CONTEXT_MEMBERS, k, d.value && typeof d.value === 'object' ? { ...d.value, enumerable: true, configurable: true } : d); }
 const contextMixin = (X) => { mixin([X], CONTEXT_MEMBERS); mixin([X], PATHS); };
 
+/** The filter functions of CSS as desen.rs wants them: a list of [0, sigma], [1, twenty numbers], [2, colour, x, y, sigma]; null = not a filter. */
+function parseFilter(s, text) {
+  const t = asciiTrim(text), out = [];
+  if (lower(t) === 'none') return out;
+  const re = /\s*([a-z-]+)\(((?:[^()]|\([^()]*\))*)\)\s*/iy, size = fontOf(s).size;
+  if (t === '') return null;
+  const length = (x) => { const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(px|em|rem|pt|pc|in|cm|mm|q|ex|ch|vw|vh)?$/i.exec(x); return !m || (m[2] === undefined && +m[1] !== 0) ? null : m[2] === undefined ? 0 : pxOf(`${m[1]}${lower(m[2])}`, size); };
+  const gray = (k) => [0.2126 + 0.7874 * k, 0.7152 - 0.7152 * k, 0.0722 - 0.0722 * k, 0, 0, 0.2126 - 0.2126 * k, 0.7152 + 0.2848 * k, 0.0722 - 0.0722 * k, 0, 0, 0.2126 - 0.2126 * k, 0.7152 - 0.7152 * k, 0.0722 + 0.9278 * k, 0, 0, 0, 0, 0, 1, 0];
+  const each = (k, b = 0) => [k, 0, 0, 0, b, 0, k, 0, 0, b, 0, 0, k, 0, b, 0, 0, 0, 1, 0];
+  while (re.lastIndex < t.length) {
+    const m = re.exec(t);
+    if (!m) return null;
+    const name = lower(m[1]), a = asciiTrim(m[2]);
+    if (name === 'blur') { const n = a === '' ? 0 : length(a); if (n === null || n < 0) return null; out.push([0, n]); continue; }
+    if (name === 'drop-shadow') {
+      const parts = a.match(/[^\s()]+(?:\([^()]*\))?/g) ?? [], l = [];
+      let color = null;
+      for (const p of parts) { const n = length(p); if (n !== null) { if (color !== null && l.length > 0 && parts[0] === p) return null; l.push(n); } else if (color === null) { color = colorOf(s, p); if (color === null) return null; } else return null; }
+      if (l.length < 2 || l.length > 3 || l[2] < 0) return null;
+      out.push([2, ...(color ?? currentColor(s)).slice(0, 4), l[0], l[1], l[2] ?? 0]);
+      continue;
+    }
+    if (name === 'hue-rotate') {
+      const x = /^([+-]?(?:\d+\.?\d*|\.\d+))(deg|rad|grad|turn)?$/i.exec(a === '' ? '0' : a);
+      if (!x || (x[2] === undefined && +x[1] !== 0)) return null;
+      const r = x[1] * { deg: Math.PI / 180, rad: 1, grad: Math.PI / 200, turn: 2 * Math.PI }[lower(x[2] ?? 'deg')], c = Math.cos(r), n = Math.sin(r);
+      out.push([1, 0.213 + c * 0.787 - n * 0.213, 0.715 - c * 0.715 - n * 0.715, 0.072 - c * 0.072 + n * 0.928, 0, 0, 0.213 - c * 0.213 + n * 0.143, 0.715 + c * 0.285 + n * 0.14, 0.072 - c * 0.072 - n * 0.283, 0, 0, 0.213 - c * 0.213 - n * 0.787, 0.715 - c * 0.715 + n * 0.715, 0.072 + c * 0.928 + n * 0.072, 0, 0, 0, 0, 0, 1, 0]);
+      continue;
+    }
+    const x = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(%)?$/i.exec(a === '' ? '1' : a);
+    if (!x || +x[1] < 0) return null;
+    const k = x[2] ? x[1] / 100 : +x[1], one = Math.min(1, k);
+    switch (name) {
+      case 'brightness': out.push([1, ...each(k)]); break;
+      case 'contrast': out.push([1, ...each(k, 0.5 - 0.5 * k)]); break;
+      case 'grayscale': out.push([1, ...gray(1 - one)]); break;
+      case 'saturate': out.push([1, 0.213 + 0.787 * k, 0.715 - 0.715 * k, 0.072 - 0.072 * k, 0, 0, 0.213 - 0.213 * k, 0.715 + 0.285 * k, 0.072 - 0.072 * k, 0, 0, 0.213 - 0.213 * k, 0.715 - 0.715 * k, 0.072 + 0.928 * k, 0, 0, 0, 0, 0, 1, 0]); break;
+      case 'invert': out.push([1, ...each(1 - 2 * one, one)]); break;
+      case 'opacity': { const c = each(1); c[18] = one; out.push([1, ...c]); break; }
+      case 'sepia': { const q = 1 - one; out.push([1, 0.393 + 0.607 * q, 0.769 - 0.769 * q, 0.189 - 0.189 * q, 0, 0, 0.349 - 0.349 * q, 0.686 + 0.314 * q, 0.168 - 0.168 * q, 0, 0, 0.272 - 0.272 * q, 0.534 - 0.534 * q, 0.131 + 0.869 * q, 0, 0, 0, 0, 0, 1, 0]); break; }
+      default: return null;
+    }
+  }
+  return out;
+}
+
 const fontOf = (s) => s.now.font ?? { size: 10, text: '10px sans-serif', family: 'sans-serif' };
 const pxOf = (t, size) => { const m = /^(.*?)(px|em|rem|pt|pc|in|cm|mm|q|ex|ch|vw|vh)$/.exec(t); return m[1] * ({ px: 1, em: size, rem: 16, pt: 4 / 3, pc: 16, in: 96, cm: 96 / 2.54, mm: 9.6 / 2.54, q: 2.4 / 2.54, ex: size / 2, ch: size / 2 }[m[2]] ?? hViewport()[m[2] === 'vw' ? 0 : 1] / 100); };
 /** How long a text is in the font of now, and what it looks like: the page engine knows the fonts. */
 function shapeText(s, text) {
+  bringFonts(s.canvas.k === ELEMENT ? docState(s.canvas) : S(document));
   const f = fontOf(s), t = text.replace(/[\t\n\f\r\v]/g, ' ');
   const [number, width, ascent, descent, left, top, right, bottom] = hCText(s.number, f.text, t, pxOf(s.now.letterSpacing, f.size), pxOf(s.now.wordSpacing, f.size));
   return { number, width, ascent, descent, left, top, right, bottom };
@@ -759,11 +774,13 @@ function alignedAt(s, width) {
 }
 /** How far under the point the letters stand. */
 function baselineAt(s, t) {
+  const { size } = fontOf(s), up = size * t.ascent / (t.ascent + t.descent || 1);
   switch (s.now.textBaseline) {
-    case 'top': return t.ascent;
+    case 'top': return up;
     case 'hanging': return t.ascent * 0.8;
-    case 'middle': return (t.ascent - t.descent) / 2;
-    case 'ideographic': case 'bottom': return -t.descent;
+    case 'middle': return up - size / 2;
+    case 'ideographic': return -t.descent;
+    case 'bottom': return up - size;
     default: return 0;
   }
 }
@@ -872,8 +889,9 @@ handlerAccessors(OffscreenCanvas.prototype, ['contextlost', 'contextrestored']);
 function cloneDrawn(s) {
   if (s.imageData) { if (s.data.buffer.detached) fail('DataCloneError', 'The data is gone'); return newImageData(s.w, s.h, s.data.slice(), s.space); }
   if (s.bitmap) { if (s.picture === null) fail('DataCloneError', 'The bitmap is closed'); return brand(oCreate(ImageBitmap.prototype), { ...s }); }
-  if (s.matrix) { const o = new (s.self instanceof DOMMatrix ? DOMMatrix : DOMMatrix)(); S(o).m = s.m.slice(); S(o).is2D = s.is2D; return o; }
-  if (s.z !== undefined && s.w !== undefined) return new DOMPoint(s.x, s.y, s.z, s.w);
+  if (s.matrix) return brand(oCreate((s.changes ? DOMMatrix : DOMMatrixReadOnly).prototype), { ...s, m: s.m.slice() });
+  if (s.quad) return brand(oCreate(DOMQuad.prototype), { quad: s.quad.map((p) => new DOMPoint(p.x, p.y, p.z, p.w)) });
+  if (s.point) return brand(oCreate((s.point === 2 ? DOMPoint : DOMPointReadOnly).prototype), { ...s });
   return null;
 }
 return { contextOf, canvasFile, resetDrawing, cloneDrawn, Context2D: CanvasRenderingContext2D };

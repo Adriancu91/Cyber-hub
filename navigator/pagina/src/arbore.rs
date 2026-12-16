@@ -50,6 +50,13 @@ pub enum Wire {
 }
 
 /// The outside world of the test page.
+/// Fonts of the test runner: what `Pagina::add_font`, `drop_font` and `text_shape` are asked.
+pub struct Letters {
+    pub add: fn(u32, &str, &[u8]) -> bool,
+    pub drop: fn(u32),
+    pub shape: fn(&str, &str, f64, f64) -> Option<crate::tree::TextShape>,
+}
+
 #[derive(Default)]
 pub struct World {
     pub url: String,
@@ -92,7 +99,7 @@ pub struct World {
     pub decode: Option<fn(&str, &[u8]) -> Option<(u32, u32, Vec<u8>)>>,
     pub shown: alloc::collections::BTreeMap<Node, Vec<u8>>,
     /// Letters for `<canvas>`: what `Pagina::text_shape` is asked.
-    pub letters: Option<fn(&str, &str, f64, f64) -> Option<crate::tree::TextShape>>,
+    pub letters: Option<Letters>,
     /// `getComputedStyle` answers, for simple sheets (`stil.rs`).
     pub styled: bool,
     /// The size of a window in which everything scrolls without limits (our own tests; there is no layout here).
@@ -711,11 +718,25 @@ impl Pagina for Arbore {
         let b = self.world.shown.get(&el)?;
         self.world.decode?("", b)
     }
+    fn loads_fonts(&self) -> bool {
+        self.world.letters.is_none()
+    }
+    fn add_font(&mut self, number: u32, family: &str, _descriptors: &str, bytes: &[u8]) -> bool {
+        match &self.world.letters {
+            Some(l) => (l.add)(number, family, bytes),
+            None => bytes.len() > 100,
+        }
+    }
+    fn drop_font(&mut self, number: u32) {
+        if let Some(l) = &self.world.letters {
+            (l.drop)(number);
+        }
+    }
     fn decode_picture(&mut self, content_type: &str, bytes: &[u8]) -> Option<(u32, u32, Vec<u8>)> {
         self.world.decode?(content_type, bytes)
     }
     fn text_shape(&mut self, font: &str, text: &str, letter: f64, word: f64) -> crate::tree::TextShape {
-        if let Some(t) = self.world.letters.and_then(|f| f(font, text, letter, word)) {
+        if let Some(t) = self.world.letters.as_ref().and_then(|f| (f.shape)(font, text, letter, word)) {
             return t;
         }
         crate::tree::guess_text(font, text, letter, word)

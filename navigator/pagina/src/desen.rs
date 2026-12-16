@@ -1315,6 +1315,62 @@ fn with_saturation(c: [f32; 3], s: f32) -> [f32; 3] {
     if x > n { c.map(|v| (v - n) * s / (x - n)) } else { [0.0; 3] }
 }
 
+// ---- filters (Filter Effects Module Level 1, the functions)
+
+pub enum Effect {
+    /// How soft (the sigma of the Gauss curve).
+    Blur(f64),
+    /// Each new part (red, green, blue, alpha) from the four old ones and 1; the colours not multiplied.
+    Colors([f32; 20]),
+    Shadow(Color, Point, f64),
+}
+
+/// A picture of its own, with what is drawn: the colours multiplied by the alpha.
+struct Layer {
+    area: Area,
+    px: Vec<Color>,
+}
+
+impl Layer {
+    fn at(&self, x: i32, y: i32) -> Color {
+        if x < self.area[0] || x >= self.area[2] || y < self.area[1] || y >= self.area[3] {
+            return CLEAR;
+        }
+        self.px[(y - self.area[1]) as usize * (self.area[2] - self.area[0]) as usize + (x - self.area[0]) as usize]
+    }
+    fn part(&self, k: usize) -> Mask {
+        Mask { area: self.area, a: self.px.iter().map(|p| p[k]).collect() }
+    }
+    fn apply(&mut self, e: &Effect) {
+        match e {
+            Effect::Blur(sigma) => {
+                for k in 0..4 {
+                    let mut m = self.part(k);
+                    blur(&mut m, *sigma);
+                    self.px.iter_mut().zip(m.a).for_each(|(p, v)| p[k] = v);
+                }
+            }
+            Effect::Colors(m) => {
+                for p in &mut self.px {
+                    let c = if p[3] > 0.0 { [p[0] / p[3], p[1] / p[3], p[2] / p[3], p[3], 1.0] } else { [0.0, 0.0, 0.0, 0.0, 1.0] };
+                    *p = over_alpha(core::array::from_fn(|r| (0..5).map(|k| m[r * 5 + k] * c[k]).sum::<f32>().clamp(0.0, 1.0)));
+                }
+            }
+            Effect::Shadow(color, by, sigma) => {
+                let mut m = self.part(3);
+                blur(&mut m, *sigma);
+                let under = Layer { area: self.area, px: m.a.iter().map(|a| over_alpha([color[0], color[1], color[2], color[3] * a])).collect() };
+                let (dx, dy) = (floor(by[0] + 0.5) as i32, floor(by[1] + 0.5) as i32);
+                let w = (self.area[2] - self.area[0]) as usize;
+                for (i, p) in self.px.iter_mut().enumerate() {
+                    let (x, y) = (self.area[0] + (i % w) as i32, self.area[1] + (i / w) as i32);
+                    *p = Mode::SourceOver.mix(*p, under.at(x - dx, y - dy));
+                }
+            }
+        }
+    }
+}
+
 // ---- the canvas
 
 #[derive(Clone, Default)]
@@ -1342,13 +1398,14 @@ pub struct State {
     /// Colour, how far, how soft.
     pub shadow: (Color, Point, f64),
     pub smooth: bool,
+    pub filter: Rc<Vec<Effect>>,
     clip: Clip,
 }
 
 impl Default for State {
     fn default() -> State {
         let black = Paint::Color([0.0, 0.0, 0.0, 1.0]);
-        State { m: SAME, fill: black.clone(), stroke: black, alpha: 1.0, mode: Mode::SourceOver, pen: Pen::default(), shadow: (CLEAR, [0.0, 0.0], 0.0), smooth: true, clip: Clip::default() }
+        State { m: SAME, fill: black.clone(), stroke: black, alpha: 1.0, mode: Mode::SourceOver, pen: Pen::default(), shadow: (CLEAR, [0.0, 0.0], 0.0), smooth: true, filter: Rc::default(), clip: Clip::default() }
     }
 }
 
@@ -1580,6 +1637,9 @@ impl Canvas {
     fn paint(&mut self, polygons: &[Vec<Point>], even: bool, paint: &Paint) {
         let (m, smooth, alpha) = (self.now.m, self.now.smooth, self.now.alpha);
         let Some(ready) = Ready::new(paint, &m, smooth) else { return };
+        if !self.now.filter.is_empty() {
+            return self.paint_filtered(polygons, even, &ready, alpha);
+        }
         let (color, [sx, sy], soft) = self.now.shadow;
         if color[3] > 0.0 && (soft > 0.0 || sx != 0.0 || sy != 0.0) {
             // (A wider one than that is all the same colour anyway.)
@@ -1609,6 +1669,60 @@ impl Canvas {
         }
         let m = mask(polygons, even, self.allowed());
         self.compose(&m, &ready, alpha);
+    }
+    fn paint_filtered(&mut self, polygons: &[Vec<Point>], even: bool, paint: &Ready, alpha: f32) {
+        let a = self.allowed();
+        let effects = self.now.filter.clone();
+        let (color, [sx, sy], soft) = self.now.shadow;
+        let shadow = color[3] > 0.0 && (soft > 0.0 || sx != 0.0 || sy != 0.0);
+        // How far something outside of the canvas may still be seen on it.
+        let mut reach = effects.iter().map(|e| match e {
+            Effect::Blur(s) => s * 3.0 + 1.0,
+            Effect::Colors(_) => 0.0,
+            Effect::Shadow(_, p, s) => s * 3.0 + 1.0 + p[0].abs().max(p[1].abs()),
+        }).sum::<f64>();
+        if shadow {
+            reach += soft * 1.5 + 1.0 + sx.abs().max(sy.abs());
+        }
+        let reach = ceil(reach).min(2000.0) as i32;
+        let wide = [a[0] - reach, a[1] - reach, a[2] + reach, a[3] + reach];
+        let m = mask(polygons, even, wide);
+        let area = cut([m.area[0] - reach, m.area[1] - reach, m.area[2] + reach, m.area[3] + reach], wide);
+        let w = (area[2] - area[0]) as usize;
+        let mut l = Layer { area, px: vec![CLEAR; w * (area[3] - area[1]) as usize] };
+        self.work += l.px.len() * 4 * (1 + effects.len());
+        for y in m.area[1]..m.area[3] {
+            for (i, c) in m.row(y).iter().enumerate().filter(|(_, c)| **c > 0.0) {
+                let x = m.area[0] + i as i32;
+                l.px[(y - area[1]) as usize * w + (x - area[0]) as usize] = paint.at(x as f64 + 0.5, y as f64 + 0.5).map(|v| v * c);
+            }
+        }
+        for e in effects.iter() {
+            l.apply(e);
+        }
+        if shadow {
+            let mut under = Layer { area, px: vec![CLEAR; l.px.len()] };
+            for (i, p) in under.px.iter_mut().enumerate() {
+                let (x, y) = (area[0] + (i % w) as i32, area[1] + (i / w) as i32);
+                p[3] = l.at(x - floor(sx + 0.5) as i32, y - floor(sy + 0.5) as i32)[3];
+            }
+            let mut s = under.part(3);
+            blur(&mut s, (soft / 2.0).min(250.0));
+            under.px.iter_mut().zip(s.a).for_each(|(p, k)| *p = over_alpha([color[0], color[1], color[2], color[3] * k]));
+            self.put_layer(&under, alpha);
+        }
+        self.put_layer(&l, alpha);
+    }
+    fn put_layer(&mut self, l: &Layer, alpha: f32) {
+        let (mode, opaque) = (self.now.mode, self.opaque);
+        let area = if mode.everywhere() { self.allowed() } else { cut(l.area, self.allowed()) };
+        self.change(area, |x, y, d| {
+            let mut out = mode.mix(l.at(x, y).map(|v| v * alpha), d);
+            if opaque {
+                out[3] = 1.0;
+            }
+            out
+        });
     }
     fn compose(&mut self, m: &Mask, paint: &Ready, alpha: f32) {
         let mode = self.now.mode;

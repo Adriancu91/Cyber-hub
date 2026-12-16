@@ -728,6 +728,7 @@ function pageState(id, state) {
   const d = S(wrap(id)), w = d.view;
   X.version++;
   if (state === 'interactive') {
+    bringFonts(d);
     findTarget(d);
     const time = (name) => { if (w && !S(w).dead) S(w).api.time(name); };
     time('domInteractive');

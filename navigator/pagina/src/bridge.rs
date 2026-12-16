@@ -37,6 +37,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/70-retea.js"),
     include_str!("js/71-fluxuri.js"),
     include_str!("js/88-ecran.js"),
+    include_str!("js/88-fonturi.js"),
     include_str!("js/89-timpi.js"),
     include_str!("js/90-fereastra.js"),
     include_str!("js/72-socket.js"),
@@ -65,7 +66,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
     place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
 );
 
@@ -837,25 +838,14 @@ impl<P: Pagina + 'static> Bridge<P> {
                 let (ids, groups) = self.look_for_unused(&live);
                 V::List(alloc::vec![list(ids), list(groups)])
             }
-            Op::cNode => p.picture_of(n).and_then(|(w, h, b)| Picture::new(w, h, &b)).map_or(V::Null, |x| V::Number(self.drawings.keep(x) as f64)),
-            Op::cDecode => match p.decode_picture(text(a, 0), bytes(a, 1)).and_then(|(w, h, b)| Picture::new(w, h, &b)) {
-                Some(x) => {
-                    let (w, h) = (x.w as f64, x.h as f64);
-                    V::List(alloc::vec![V::Number(self.drawings.keep(x) as f64), V::Number(w), V::Number(h)])
-                }
-                None => V::Null,
-            },
-            Op::cText => {
-                let t = p.text_shape(text(a, 1), text(a, 2), num(a, 3), num(a, 4));
-                self.text_drawn(t)
-            }
+            Op::cNode | Op::cDecode | Op::loadsFonts | Op::addFont | Op::dropFont | Op::localFont | Op::cText => self.from_engine(op, n, a),
             Op::cShow => {
                 if let Some(el) = node(a, 1) {
                     self.shown.insert(el, n);
                 }
                 V::Undefined
             }
-            Op::cNew | Op::cDrop | Op::cReset | Op::cEmpty | Op::cSave | Op::cRestore | Op::cMatrix | Op::cPaint | Op::cSet | Op::cDash | Op::cShadow | Op::cPath | Op::cFill | Op::cStroke | Op::cClip | Op::cRect | Op::cHit | Op::cDraw | Op::cRead
+            Op::cNew | Op::cDrop | Op::cReset | Op::cEmpty | Op::cSave | Op::cRestore | Op::cMatrix | Op::cPaint | Op::cSet | Op::cDash | Op::cShadow | Op::cFilter | Op::cPath | Op::cFill | Op::cStroke | Op::cClip | Op::cRect | Op::cHit | Op::cDraw | Op::cRead
             | Op::cWrite | Op::cSnap | Op::cPicture | Op::cColor | Op::cPng => draw(&mut self.drawings, op, n, a),
             Op::importRule => {
                 let Some(&V::JsObject(window)) = a.first() else { return Ok(V::Undefined) };
@@ -1334,6 +1324,7 @@ fn nums<const N: usize>(a: &[V], i: usize) -> [f64; N] {
 }
 
 /// The drawing functions: `n` = the canvas, picture or path they work on.
+#[inline(never)]
 fn draw(d: &mut Drawings, op: Op, n: u32, a: &[V]) -> V {
     let side = |i: usize| num(a, i).clamp(0.0, u32::MAX as f64) as u32;
     let int = |i: usize| num(a, i) as i32;
@@ -1396,6 +1387,19 @@ fn draw(d: &mut Drawings, op: Op, n: u32, a: &[V]) -> V {
         Op::cShadow => {
             let v = nums::<7>(a, 1);
             c.now.shadow = ([v[0] as f32, v[1] as f32, v[2] as f32, v[3] as f32], [v[4], v[5]], v[6].min(2000.0));
+        }
+        Op::cFilter => {
+            let (mut i, mut list) = (1, Vec::new());
+            while i < a.len() {
+                let kind = num(a, i) as u8;
+                list.push(match kind {
+                    0 => desen::Effect::Blur(num(a, i + 1).min(250.0)),
+                    1 => desen::Effect::Colors(core::array::from_fn(|k| num(a, i + 1 + k) as f32)),
+                    _ => desen::Effect::Shadow(nums::<4>(a, i + 1).map(|v| v as f32), nums(a, i + 5), num(a, i + 7).min(250.0)),
+                });
+                i += [2, 21, 8][(kind as usize).min(2)];
+            }
+            c.now.filter = alloc::rc::Rc::new(list);
         }
         Op::cFill => c.fill(path(2), flag(a, 1)),
         Op::cStroke => c.stroke(path(1)),
@@ -1477,6 +1481,34 @@ impl Drawings {
 }
 
 impl<P: Pagina> Bridge<P> {
+    /// Pictures and letters from the page engine. (Apart from `call`, which has to stay light.)
+    #[inline(never)]
+    fn from_engine(&mut self, op: Op, n: Node, a: &[V]) -> V {
+        let p = &mut self.page;
+        match op {
+            Op::cNode => p.picture_of(n).and_then(|(w, h, b)| Picture::new(w, h, &b)).map_or(V::Null, |x| V::Number(self.drawings.keep(x) as f64)),
+            Op::cDecode => match p.decode_picture(text(a, 0), bytes(a, 1)).and_then(|(w, h, b)| Picture::new(w, h, &b)) {
+                Some(x) => {
+                    let (w, h) = (x.w as f64, x.h as f64);
+                    V::List(alloc::vec![V::Number(self.drawings.keep(x) as f64), V::Number(w), V::Number(h)])
+                }
+                None => V::Null,
+            },
+            Op::loadsFonts => V::Bool(p.loads_fonts()),
+            Op::addFont => V::Bool(p.add_font(num(a, 0) as u32, text(a, 1), text(a, 2), bytes(a, 3))),
+            Op::dropFont => {
+                p.drop_font(num(a, 0) as u32);
+                V::Undefined
+            }
+            Op::localFont => V::Bool(p.local_font(num(a, 0) as u32, text(a, 1), text(a, 2))),
+            Op::cText => {
+                let t = p.text_shape(text(a, 1), text(a, 2), num(a, 3), num(a, 4));
+                self.text_drawn(t)
+            }
+            _ => V::Null,
+        }
+    }
+
     /// The outline of a text is kept as a path: [its number, width, ascent, descent, left, top, right, bottom].
     fn text_drawn(&mut self, t: crate::tree::TextShape) -> V {
         let mut p = desen::Path::default();

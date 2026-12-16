@@ -423,6 +423,22 @@ pub trait Pagina {
     fn decode_picture(&mut self, _content_type: &str, _bytes: &[u8]) -> Option<(u32, u32, Vec<u8>)> {
         None
     }
+    /// Does the page engine bring the fonts of the sheets (`@font-face`) by itself? `false` = the bridge brings them all and
+    /// gives them with `add_font`.
+    fn loads_fonts(&self) -> bool {
+        true
+    }
+    /// A script has brought a font (`new FontFace(…)`, `document.fonts.load(…)`): its number, its family in small letters, its
+    /// descriptors as in `@font-face` (`font-style: normal; font-weight: bold …`), its file (TTF, OTF, WOFF, WOFF2).
+    /// `false` = the file is no font. It counts until `drop_font`.
+    fn add_font(&mut self, _number: u32, _family: &str, _descriptors: &str, bytes: &[u8]) -> bool {
+        matches!(bytes.get(..4), Some([0, 1, 0, 0] | b"OTTO" | b"true" | b"ttcf" | b"wOFF" | b"wOF2")) && bytes.len() > 100
+    }
+    fn drop_font(&mut self, _number: u32) {}
+    /// The same for a font of the computer (`local("Arial")`), by its full name; `false` = there is none.
+    fn local_font(&mut self, _number: u32, _name: &str, _family: &str) -> bool {
+        false
+    }
     /// A line of text for `<canvas>`, in the CSS font `font` (`italic bold 20px Arial, sans-serif`), with so much more room
     /// after each letter and each space. Without fonts: only a guess of its width.
     fn text_shape(&mut self, font: &str, text: &str, letter: f64, word: f64) -> TextShape {
