@@ -54,3 +54,9 @@
 
 **Memorie si retea:** sunt folositi aproximativ 1,2 GB si sunt liberi aproximativ 126 GB. Reteaua e conectata la 100 Mb/s.
 
+2026-12-16 15:59 tura 1
+**Ruleaza:** lista automata, pasul 3 din 4. Testul pe placa nr. 1 tocmai a pornit, cu 36446 pasi in loturi de 6. Raportul se scrie in `/usb/auto/raport-20261216-1558.txt`.
+**Cifre:** calculatorul e pornit de 20 de secunde. Inca nu exista pasi facuti, viteza, pierderi sau temperatura. Memorie libera 130695 MiB, folosita 54352 KiB.
+**Retea:** placa I219-LM merge la 100 Mb/s si a primit adresa prin DHCP. Discurile (NVMe, SATA, stick USB) sunt montate, iar oprirea de urgenta e activa (maxim 4 ore).
+**De urmarit:** nu sunt erori sau avertismente. Doua lucruri merita stiute: placa de retea a raportat ca un semnal de pornire („LAN_INIT_DONE”) nu a venit, desi legatura functioneaza, iar ultimul rand din jurnal e taiat la jumatate. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
+
