@@ -80,6 +80,8 @@ pub struct World {
     pub fields: Vec<(Node, Option<String>)>,
     /// The headers with which the page came.
     pub headers: Vec<(String, String)>,
+    /// The encoding in which it came ("" = UTF-8).
+    pub encoding: String,
     /// Everything comes through `requests` (`Pagina::requests_all`).
     pub all: bool,
     /// Answers a synchronous request.
@@ -144,7 +146,7 @@ impl Arbore {
 
     /// Starts reading `text` as the HTML source of the page; `parser_resume` does the work.
     pub fn open(&mut self, text: &str) {
-        self.parsers.push((0, html::Parser::new(text, 0, None)));
+        self.parsers.push((0, html::Parser::new(text.strip_prefix('\u{feff}').unwrap_or(text), 0, None)));
     }
 
     /// Starts reading `text` as an XML page (XHTML, SVG).
@@ -533,6 +535,17 @@ impl Pagina for Arbore {
             self.parsed.extend(self.log.take().unwrap_or_default());
             if let Err(e) = r {
                 self.log(&e);
+                // A page that is not XML at all shows the error.
+                let mut c = self.first_child(doc);
+                while let Some(x) = c.filter(|x| self.kind(*x) != Some(NodeKind::Element)) {
+                    c = self.next_sibling(x);
+                }
+                if c.is_none() {
+                    let el = self.new_node(doc, NewNode::Element { ns: HTML_NS, prefix: "", local: "parsererror" });
+                    let t = self.new_node(doc, NewNode::Text(&e));
+                    self.insert(el, t, None);
+                    self.insert(doc, el, None);
+                }
             }
             let first = self.scripts.len();
             let mut n = Some(doc);
@@ -638,6 +651,9 @@ impl Pagina for Arbore {
     }
     fn page_headers(&self) -> Vec<(String, String)> {
         self.world.headers.clone()
+    }
+    fn encoding(&self) -> String {
+        if self.world.encoding.is_empty() { "UTF-8".into() } else { self.world.encoding.clone() }
     }
     fn requests_all(&self) -> bool {
         self.world.all

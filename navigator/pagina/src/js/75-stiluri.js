@@ -223,7 +223,7 @@ function imageChanged(s) {
     return;
   }
   s.image = { done: src === null && set === null, w: 0, h: 0, waiting: [] };
-  const url = src ? hResolve(src, baseUrl(docState(s))) : null;
+  const url = src ? docResolve(src, docState(s)) : null;
   s.image.url = url ?? '';
   if (url !== null || set) { X.imagesLoading.add(s); hImage(s.id, url ?? ''); } else if (src !== null) { s.image.done = true; addTimer(() => dispatch(s, s.self, makeEvent(Event, 'error')), 0, false, []); }
 }

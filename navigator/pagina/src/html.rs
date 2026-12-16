@@ -108,9 +108,6 @@ impl Parser {
                 src.push(c);
             }
         }
-        if src.first() == Some(&'\u{feff}') {
-            src.remove(0);
-        }
         let mode = match &frag {
             // The inside of `<html>`: a head and a body.
             Some((_, (ns, name))) if ns == HTML_NS && name == "html" => Mode::BeforeHead,

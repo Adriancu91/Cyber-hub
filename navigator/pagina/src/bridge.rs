@@ -62,7 +62,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
     place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
 );
 
@@ -910,7 +910,8 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::now => V::Number(p.now_ms()),
             Op::url => V::String(p.url()),
-            Op::resolve => url::resolve(text(a, 0), text(a, 1)).map_or(V::Null, V::String),
+            // (address, base, encoding of the page: only for its query)
+            Op::resolve => url::resolve(&encoding::address(text(a, 0), text(a, 1), text(a, 2)), text(a, 1)).map_or(V::Null, V::String),
             Op::on => {
                 if let Some(V::JsObject(f)) = a.get(1) {
                     self.hooks.insert(text(a, 0).to_string(), *f);
@@ -941,7 +942,9 @@ impl<P: Pagina + 'static> Bridge<P> {
                     },
                     _ => None,
                 };
-                Url::parse(text(a, 0), base.as_ref()).map_or(V::Null, |u| url_parts(&u))
+                // (The third argument, when it is there: the encoding of the page.)
+                let address = encoding::address(text(a, 0), text(a, 1), text(a, 2));
+                Url::parse(&address, base.as_ref()).map_or(V::Null, |u| url_parts(&u))
             }
             Op::urlSet => {
                 use url::Part::*;
@@ -954,12 +957,18 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::all => V::Bool(p.requests_all()),
             Op::referrer => V::String(p.referrer()),
+            Op::pageEncoding => V::String(p.encoding()),
             Op::headers => V::String(header_text(&p.page_headers())),
-            // (number, ok, final address, media type, charset, bytes)
+            // (number, ok, final address, media type, charset, bytes, encoding when nobody says it) → the encoding
             Op::got => {
-                let file = flag(a, 1).then(|| Resource { url: text(a, 2).into(), content_type: text(a, 3).into(), body: encoding::file_text(bytes(a, 5), text(a, 4), text(a, 3).ends_with("html")) });
+                let mut name = "UTF-8";
+                let file = flag(a, 1).then(|| {
+                    let (body, n) = encoding::file_text(bytes(a, 5), text(a, 4), text(a, 3).ends_with("html"), text(a, 6));
+                    name = n;
+                    Resource { url: text(a, 2).into(), content_type: text(a, 3).into(), body }
+                });
                 self.news.push_back(News::Got { id: num(a, 0) as u32, file });
-                V::Undefined
+                s(name)
             }
             Op::due => {
                 self.news.push_back(News::Due(n));
@@ -992,6 +1001,15 @@ impl<P: Pagina + 'static> Bridge<P> {
             Op::site => s(crate::cookies::site(text(a, 0))),
             Op::utf8 => V::Bytes(text(a, 0).as_bytes().to_vec()),
             Op::decode => encoding::decode(text(a, 0), bytes(a, 1), flag(a, 2)).map_or(V::Null, V::String),
+            // (encoding, bytes, fatal, is it the end?, state) → [text, bytes read, state], null = wrong bytes
+            Op::decodePart => {
+                let (mut mode, mut out) = (num(a, 4) as u32, String::new());
+                match encoding::decode_part(text(a, 0), bytes(a, 1), flag(a, 2), flag(a, 3), &mut mode, &mut out) {
+                    Some(n) => V::List(alloc::vec![V::String(out), V::Number(n as f64), V::Number(mode as f64)]),
+                    None => V::Null,
+                }
+            }
+            Op::encodeText => V::Bytes(encoding::encode_html(text(a, 0), text(a, 1))),
             Op::encoding => encoding::name(text(a, 0)).map_or(V::Null, s),
             Op::percentDecode => V::String(String::from_utf8_lossy(&url::percent_decode(text(a, 0))).into_owned()),
             Op::percentBytes => V::Bytes(url::percent_decode(text(a, 0))),

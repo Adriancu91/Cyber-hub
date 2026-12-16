@@ -840,3 +840,23 @@ fn sheets_before_scripts_and_written_frames() {
     let (log, _) = open_net(&[], html, |r| if r.url.ends_with(".css") { Some((vec![("Content-Type", "text/css")], "html { color: red }")) } else { Some((vec![("Content-Type", "text/javascript")], "console.log('b.js')")) });
     assert_eq!(log, ["1 rgb(255, 0, 0)", "b.js", "scris da"]);
 }
+
+/// `<body onload>` sees the page; forms and links of an old page are written in its encoding.
+#[test]
+fn body_handlers_and_old_encodings() {
+    let mut p = open("<body onload=\"(() => console.log(typeof document, this === window, event.type))()\"><iframe srcdoc=\"<body onload='parent.postMessage(document.body.localName, `*`)'>\"></iframe><script>onmessage = e => console.log(e.data)</script>");
+    let mut l = lines(&mut p);
+    l.sort();
+    assert_eq!(l, ["body", "object true load"]);
+
+    let mut tree = Arbore::new(true);
+    tree.world.url = "https://exemplu.ro/pagina.html".into();
+    tree.world.encoding = "ISO-8859-2".into();
+    tree.open("<a id=a href='?q=ș ț'></a><form id=f action=cauta accept-charset='nu iso-8859-16'><input name=q value='ă ș€'></form><script>\
+        console.log(document.characterSet, a.search); const d = new TextDecoder('shift_jis'); console.log(d.decode(Uint8Array.of(0x93), { stream: true }) + d.decode(Uint8Array.of(0xfa, 0x96, 0x7b)));\
+        console.log(new TextDecoder('iso-2022-jp').decode(Uint8Array.of(27, 36, 66, 70, 124, 27, 40, 66, 65)), new TextDecoder('gbk').encoding); f.submit();</script>");
+    let mut p = Page::new(tree, Limits::default()).expect("the prelude runs");
+    p.load();
+    assert_eq!(lines(&mut p), ["ISO-8859-2 ?q=%26%23537%3B%20%26%23539%3B", "日本", "日A gbk"]);
+    assert_eq!(p.page().world.navigations[0].url, "https://exemplu.ro/cauta?q=%E3+%BA%A4");
+}

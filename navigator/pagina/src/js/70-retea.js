@@ -42,9 +42,9 @@ idl(URL);
 oDefine(win, 'webkitURL', { value: URL, writable: true, configurable: true });
 const uuid = () => { const h = () => Math.floor(Math.random() * 65536).toString(16).padStart(4, '0'); return `${h()}${h()}-${h()}-4${h().slice(1)}-a${h().slice(1)}-${h()}${h()}${h()}`; };
 
-const formEncode = (t) => {
+const formEncode = (t, charset = 'UTF-8') => {
   let out = '';
-  const b = new Uint8Array(hUtf8(t));
+  const b = new Uint8Array(charset === 'UTF-8' ? hUtf8(t) : hEncodeText(charset, t));
   for (let i = 0; i < b.length; i++) {
     const c = b[i];
     if (c === 32) out += '+';
@@ -55,7 +55,7 @@ const formEncode = (t) => {
 };
 const formDecode = (t) => (/[%+]/.test(t) ? hPercentDecode(t.replace(/\+/g, ' ')) : t);
 const parseForm = (t) => { const out = []; for (const p of t.split('&')) { if (p === '') continue; const i = p.indexOf('='); out.push(i < 0 ? [formDecode(p), ''] : [formDecode(p.slice(0, i)), formDecode(p.slice(i + 1))]); } return out; };
-const formText = (list) => list.map(([k, v]) => `${formEncode(k)}=${formEncode(v)}`).join('&');
+const formText = (list, charset) => list.map(([k, v]) => `${formEncode(k, charset)}=${formEncode(v, charset)}`).join('&');
 function refreshParams(s) { if (s.params) S(s.params).list = parseForm(s.parts[SEARCH].replace(/^\?/, '')); }
 function writeParams(s) { if (s.url) { const t = formText(s.list); s.url.parts = hUrlSet(s.url.parts[HREF], SEARCH, t); } }
 /** A sequence or record argument as a list of pairs. */
@@ -124,6 +124,10 @@ function bytesOf(v) {
   if (tag === '[object ArrayBuffer]' || tag === '[object SharedArrayBuffer]') { const out = new Uint8Array(v.byteLength); out.set(new Uint8Array(v)); return out; }
   return null;
 }
+/** How many bytes the mark at the beginning has, and its encoding. */
+const bomOf = (b) => (b[0] === 0xef && b[1] === 0xbb && b[2] === 0xbf ? [3, 'UTF-8'] : b[0] === 0xfe && b[1] === 0xff ? [2, 'UTF-16BE'] : b[0] === 0xff && b[1] === 0xfe ? [2, 'UTF-16LE'] : null);
+/** A whole file as text ("decode"): a mark at the beginning wins over the encoding `name`. `last` = false: more may come. */
+const textOf = (b, name, last = true) => { const m = bomOf(b); return hDecodePart(m?.[1] ?? name, (m ? b.slice(m[0]) : b.buffer.byteLength === b.length ? b : b.slice()).buffer, false, last, 0)[0]; };
 const utf8 = (t) => new Uint8Array(hUtf8(t));
 const utf8Text = (b) => hDecode('utf-8', b.buffer.byteLength === b.length ? b.buffer : b.slice().buffer, false) ?? '';
 class TextEncoder {
@@ -144,7 +148,7 @@ class TextDecoder {
   constructor(label = 'utf-8', options = undefined) {
     const d = dict(options), n = hEncoding(lower(str(label).replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/g, '')));
     if (n === null || n === 'replacement') throw new RangeError(`'${str(label)}' is not a known encoding`);
-    brand(this, { encoding: n, fatal: !!d.fatal, ignoreBOM: !!d.ignoreBOM, rest: null, started: false });
+    brand(this, { encoding: n, fatal: !!d.fatal, ignoreBOM: !!d.ignoreBOM, rest: null, mode: 0, started: false });
   }
   get encoding() { return lower(S(this).encoding); }
   get fatal() { return S(this).fatal; }
@@ -154,34 +158,16 @@ class TextDecoder {
     let b = input === undefined ? new Uint8Array(0) : bytesOf(input);
     if (b === null) throw new TypeError('not an ArrayBuffer or a view');
     if (s.rest) { const j = new Uint8Array(s.rest.length + b.length); j.set(s.rest); j.set(b, s.rest.length); b = j; s.rest = null; }
-    if (stream) { const keep = unfinished(s.encoding, b); if (keep) { s.rest = b.slice(b.length - keep); b = b.slice(0, b.length - keep); } }
-    let t = hDecode(s.encoding, b.buffer, s.fatal);
-    if (t === null) { s.rest = null; s.started = false; throw new TypeError('The bytes are not valid'); }
-    if (!s.started && !s.ignoreBOM && t.charCodeAt(0) === 0xfeff) t = t.slice(1);
-    s.started = stream && (s.started || t.length > 0 || b.length > 0);
+    const got = hDecodePart(s.encoding, b.buffer, s.fatal, !stream, s.mode);
+    if (got === null) { s.mode = 0; s.started = false; throw new TypeError('The bytes are not valid'); }
+    let t = got[0];
+    // What begins a character that is not complete waits for the rest.
+    if (got[1] < b.length) s.rest = b.slice(got[1]);
+    s.mode = stream ? got[2] : 0;
+    if (!s.started && !s.ignoreBOM && t.charCodeAt(0) === 0xfeff && s.encoding.startsWith('UTF-')) t = t.slice(1);
+    s.started = stream && (s.started || t.length > 0 || got[1] > 0);
     return t;
   }
-}
-/** How many bytes at the end begin a character that is not complete. */
-function unfinished(encoding, b) {
-  const n = b.length;
-  if (encoding === 'UTF-8') {
-    for (let k = 1; k <= 3 && k <= n; k++) {
-      const c = b[n - k];
-      if ((c & 0xc0) === 0x80) continue;
-      const need = c >= 0xf0 && c < 0xf5 ? 4 : c >= 0xe0 && c < 0xf0 ? 3 : c >= 0xc2 && c < 0xe0 ? 2 : 1;
-      if (need <= k) return 0;
-      // A second byte that can never be right ends the character at once.
-      if (k > 1) { const d = b[n - k + 1]; if ((c === 0xe0 && d < 0xa0) || (c === 0xed && d > 0x9f) || (c === 0xf0 && d < 0x90) || (c === 0xf4 && d > 0x8f)) return 0; }
-      return k;
-    }
-    return 0;
-  }
-  if (encoding.startsWith('UTF-16')) {
-    const odd = n % 2, hi = encoding === 'UTF-16LE' ? b[n - odd - 1] : b[n - odd - 2];
-    return odd + (n - odd >= 2 && hi >= 0xd8 && hi <= 0xdb ? 2 : 0);
-  }
-  return 0;
 }
 idl(TextDecoder);
 
@@ -252,8 +238,7 @@ class FileReader extends EventTarget {
     if (arguments.length < 1) few(1, arguments.length);
     readFile(this, b, (s) => {
       const n = (label !== undefined && hEncoding(lower(str(label)))) || hEncoding(/charset=([^;]+)/i.exec(s.type)?.[1] ?? '') || 'UTF-8';
-      const x = s.bytes, bom = x[0] === 0xef && x[1] === 0xbb && x[2] === 0xbf ? 'UTF-8' : x[0] === 0xfe && x[1] === 0xff ? 'UTF-16BE' : x[0] === 0xff && x[1] === 0xfe ? 'UTF-16LE' : null;
-      return new TextDecoder(bom ?? n).decode(x);
+      return textOf(s.bytes, n);
     });
   }
   readAsDataURL(b) { if (arguments.length < 1) few(1, arguments.length); readFile(this, b, (s) => `data:${s.type || 'application/octet-stream'};base64,${s.bytes.toBase64()}`); }
@@ -318,7 +303,7 @@ class FormData {
 pairIterable(FormData, 'FormData', (s) => s.list);
 idl(FormData);
 /** "Constructing the entry list" of a form. */
-function formEntries(form, submitter) {
+function formEntries(form, submitter, charset = 'UTF-8') {
   const out = [];
   if (form.building) fail('InvalidStateError', 'The form is being read');
   form.building = true;
@@ -336,7 +321,7 @@ function formEntries(form, submitter) {
       if (s.local === 'select') { for (const o of selectedIds(s)) if (!hMatches(o, ':disabled')) out.push([usv(name), usv(wrap(o).value)]); continue; }
       if (type === 'file') { const l = s.files ? S(s.files).items : []; if (l.length) for (const f of l) out.push([usv(name), f]); else out.push([usv(name), new File([], '', { type: 'application/octet-stream' })]); continue; }
       if (s.local === 'object' || s.local === 'output' || s.local === 'fieldset') continue;
-      if (type === 'hidden' && lower(name) === '_charset_') { out.push([name, 'UTF-8']); continue; }
+      if (type === 'hidden' && lower(name) === '_charset_') { out.push([name, charset]); continue; }
       out.push([usv(name), usv(el.value).replace(/\r\n?|\n/g, '\r\n')]);
     }
     const fd = brand(oCreate(FormData.prototype), { form: true, list: out });
@@ -345,12 +330,13 @@ function formEntries(form, submitter) {
   } finally { form.building = false; }
 }
 const multipartName = (t) => t.replace(/\r\n?|\n/g, '\r\n').replace(/\n/g, '%0A').replace(/\r/g, '%0D').replace(/"/g, '%22');
-function multipart(list) {
+function multipart(list, charset = 'UTF-8') {
+  const bytes = charset === 'UTF-8' ? utf8 : (t) => new Uint8Array(hEncodeText(charset, t));
   const mark = `----CyberFormBoundary${uuid().replace(/-/g, '').slice(0, 16)}`, parts = [];
   for (const [k, v] of list) {
     const head = `--${mark}\r\nContent-Disposition: form-data; name="${multipartName(k)}"`;
-    if (typeof v === 'string') parts.push(utf8(`${head}\r\n\r\n${v.replace(/\r\n?|\n/g, '\r\n')}\r\n`));
-    else parts.push(utf8(`${head}; filename="${S(v).name.replace(/\n/g, '%0A').replace(/\r/g, '%0D').replace(/"/g, '%22')}"\r\nContent-Type: ${S(v).type || 'application/octet-stream'}\r\n\r\n`), S(v).bytes, utf8('\r\n'));
+    if (typeof v === 'string') parts.push(bytes(`${head}\r\n\r\n${v.replace(/\r\n?|\n/g, '\r\n')}\r\n`));
+    else parts.push(bytes(`${head}; filename="${S(v).name.replace(/\n/g, '%0A').replace(/\r/g, '%0D').replace(/"/g, '%22')}"\r\nContent-Type: ${S(v).type || 'application/octet-stream'}\r\n\r\n`), S(v).bytes, utf8('\r\n'));
   }
   parts.push(utf8(`--${mark}--\r\n`));
   return [concat(parts), `multipart/form-data; boundary=${mark}`];
@@ -1337,8 +1323,7 @@ function xhrText(s) {
   let n = null;
   const c = s.mime?.params.get('charset') ?? typeOf(s.answer.headers)?.params.get('charset');
   if (c !== undefined) n = hEncoding(lower(c));
-  if (b[0] === 0xef && b[1] === 0xbb && b[2] === 0xbf) n = 'UTF-8'; else if (b[0] === 0xfe && b[1] === 0xff) n = 'UTF-16BE'; else if (b[0] === 0xff && b[1] === 0xfe) n = 'UTF-16LE';
-  s.text = { b, whole: s.ready === 4, t: new TextDecoder(n ?? 'UTF-8').decode(b, { stream: s.ready < 4 }) };
+  s.text = { b, whole: s.ready === 4, t: textOf(b, n ?? 'UTF-8', s.ready === 4) };
   return s.text.t;
 }
 function xhrDocument(s) {

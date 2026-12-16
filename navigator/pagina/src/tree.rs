@@ -357,6 +357,11 @@ pub trait Pagina {
     fn page_headers(&self) -> Vec<(String, String)> {
         Vec::new()
     }
+    /// The encoding in which the page came, by its name in the "Encoding" standard (`encoding::find` says it from the first
+    /// bytes): its forms and the queries of its links are written in it.
+    fn encoding(&self) -> String {
+        "UTF-8".into()
+    }
     /// `true` = scripts, modules, frames, workers, images and style sheets come through `request` too, with the bridge's
     /// rules for all of them (redirects, CORS, `SameSite` cookies, referrer, types); `load` and `load_later` are then not
     /// used for `http`, images are shown with `show_image` (not `load_image`) and sheets with `set_style_sheet`.

@@ -15,6 +15,8 @@ function baseUrl(doc) {
   for (const id of hByTag(doc.id, 'base', HTML, true)) { const h = hAttr(id, 'href'); if (h !== null) { const u = hResolve(h, own); return u === null || /^(?:data|javascript):/.test(u) || (X.policed && baseStops(doc, u)) ? own : u; } }
   return own;
 }
+/** The address `u` as document `d` means it: its query in the encoding of the page. */
+const docResolve = (u, d) => hResolve(u, baseUrl(d), d.charset);
 const firstOf = (id, name) => { for (const c of elementChildren(id)) { const n = hName(c); if (n[0] === HTML && n[2] === name) return c; } return null; };
 const rootElement = (s) => elementChildren(s.id)[0] ?? null;
 const htmlElement = (s) => { const r = rootElement(s); if (r === null) return null; const n = hName(r); return n[0] === HTML && n[2] === 'html' ? r : null; };

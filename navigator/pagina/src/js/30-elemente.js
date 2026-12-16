@@ -808,7 +808,7 @@ const reflectors = {
   '?': (p, a) => ({ get [p]() { return hAttr(E(this).id, a) !== null; }, set [p](v) { if (v) changeAttr(E(this), null, null, a, ''); else dropAttr(E(this), null, a); } }),
   '#': (p, a) => ({ get [p]() { const n = parseInt(hAttr(E(this).id, a), 10); return Number.isNaN(n) ? 0 : n | 0; }, set [p](v) { changeAttr(E(this), null, null, a, `${v | 0}`); } }),
   '+': (p, a) => ({ get [p]() { const n = parseInt(hAttr(E(this).id, a), 10); return Number.isNaN(n) || n < 0 ? 0 : n | 0; }, set [p](v) { changeAttr(E(this), null, null, a, `${v >>> 0}`); } }),
-  '@': (p, a) => ({ get [p]() { const s = E(this), v = hAttr(s.id, a); return v === null ? '' : hResolve(v, baseUrl(docState(s))) ?? v; }, set [p](v) { changeAttr(E(this), null, null, a, str(v)); } }),
+  '@': (p, a) => ({ get [p]() { const s = E(this), v = hAttr(s.id, a); return v === null ? '' : docResolve(v, docState(s)) ?? v; }, set [p](v) { changeAttr(E(this), null, null, a, str(v)); } }),
   // [what it is without the attribute, what it is with an unknown value, known values]; null can be given only where null can come out.
   '!': (p, a) => {
     const [missing, invalid, known] = ENUMERATED[p];
@@ -990,7 +990,7 @@ for (const X of [G.HTMLAnchorElement, G.HTMLAreaElement, G.HTMLLinkElement]) {
   if (X !== G.HTMLLinkElement) {
     reflect(X, 'href@');
     // "HTMLHyperlinkElementUtils": the same parts and setters as the URL class.
-    const parts = (s) => { const v = hAttr(s.id, 'href'); return v === null ? null : hUrlParse(v, baseUrl(docState(s))); };
+    const parts = (s) => { const v = hAttr(s.id, 'href'); if (v === null) return null; const d = docState(s); return hUrlParse(v, baseUrl(d), d.charset); };
     ['href', 'origin', 'protocol', 'username', 'password', 'host', 'hostname', 'port', 'pathname', 'search', 'hash'].forEach((k, i) => {
       if (i === 0) return;
       const d = oGetDesc({
@@ -1212,7 +1212,7 @@ idl(HTMLFormControlsCollection);
 member(G.HTMLFormElement, {
   get elements() { const s = E(this); return cached(s, 'elements', () => collection(() => formControls(s), HTMLFormControlsCollection.prototype)); },
   get length() { return formControls(E(this)).length; },
-  get action() { const s = E(this), v = hAttr(s.id, 'action'); return v ? hResolve(v, baseUrl(docState(s))) ?? v : docState(s).url; }, set action(v) { changeAttr(E(this), null, null, 'action', str(v)); },
+  get action() { const s = E(this), v = hAttr(s.id, 'action'); return v ? docResolve(v, docState(s)) ?? v : docState(s).url; }, set action(v) { changeAttr(E(this), null, null, 'action', str(v)); },
   get method() { const t = lower(hAttr(E(this).id, 'method') ?? ''); return t === 'post' || t === 'dialog' ? t : 'get'; }, set method(v) { changeAttr(E(this), null, null, 'method', str(v)); },
   get enctype() { const t = lower(hAttr(E(this).id, 'enctype') ?? ''); return t === 'multipart/form-data' || t === 'text/plain' ? t : 'application/x-www-form-urlencoded'; }, set enctype(v) { changeAttr(E(this), null, null, 'enctype', str(v)); },
   checkValidity() { return formControls(E(this)).map((id) => checkField(S(wrap(id)))).every((ok) => ok); },
@@ -1280,6 +1280,12 @@ function resetForm(s) {
   if (!dispatch(s, s.self, makeEvent(Event, 'reset', { bubbles: true, cancelable: true }))) return;
   for (const id of formControls(s, true)) { const c = S(wrap(id)); if (isFace(c)) { callReaction(c, 'formResetCallback', []); continue; } c.value = undefined; c.checked = undefined; if (c.local === 'select') for (const o of optionsOf(c)) S(wrap(o)).selected = undefined; showField(c); }
 }
+/** The encoding in which the answers of a form are written. */
+function formCharset(s, d) {
+  const asked = hAttr(s.id, 'accept-charset');
+  const name = asked === null ? d.charset : lower(asked).split(/[\t\n\f\r ]+/).map((x) => hEncoding(x)).find((x) => x !== null) ?? 'UTF-8';
+  return name === 'replacement' || name.startsWith('UTF-16') ? 'UTF-8' : name;
+}
 /** HTML 4.10.22.3 "form submission algorithm". `events` = with validation and the submit event (a button, requestSubmit). */
 function submitForm(s, submitter, events) {
   const d = docState(s);
@@ -1297,8 +1303,8 @@ function submitForm(s, submitter, events) {
     } finally { s.submitting = false; }
   }
   if (!connected(s)) return;
-  const list = formEntries(s, sub ? submitter : null).map(([k, v]) => [k, typeof v === 'string' ? v : v]);
-  const action = own('action'), u = action === null || action === '' ? d.url : hResolve(action, baseUrl(d));
+  const charset = formCharset(s, d), list = formEntries(s, sub ? submitter : null, charset);
+  const action = own('action'), u = action === null || action === '' ? d.url : docResolve(action, d);
   if (u === null) return;
   let method = u.startsWith('javascript:') && lower(own('method') ?? '') !== 'dialog' ? 'get' : lower(own('method') ?? 'get');
   if (method === 'dialog') { const dialog = s.self.closest('dialog'); if (dialog) dialog.close(sub ? hAttr(sub.id, 'value') ?? undefined : undefined); return; }
@@ -1306,14 +1312,14 @@ function submitForm(s, submitter, events) {
   const how = { form: true, by: d, policy: linkPolicy(s), user: userActive(), replace: d.whole !== true && !userActive() && (own('target') ?? '') === '' };
   const target = own('target') ?? '', linked = linkedBy(s, target), text = list.map(([k, v]) => [k, typeof v === 'string' ? v : S(v).name]);
   if (method !== 'post') {
-    const to = /^(https?|file|data):/.test(u) ? hUrlSet(u, SEARCH, `?${formText(text)}`)[HREF] : u;
+    const to = /^(https?|file|data):/.test(u) ? hUrlSet(u, SEARCH, `?${formText(text, charset)}`)[HREF] : u;
     goTo(d.view, target, to, (w) => S(w).api.navigate(to, false, how), { linked, policy: how.policy });
     return;
   }
   const type = lower(own('enctype') ?? '');
   let bytes, mime;
-  if (type === 'multipart/form-data') [bytes, mime] = multipart(list);
-  else if (type === 'text/plain') { mime = type; bytes = utf8(text.map(([k, v]) => `${k}=${v}\r\n`).join('')); } else { mime = 'application/x-www-form-urlencoded'; bytes = utf8(formText(text)); }
+  if (type === 'multipart/form-data') [bytes, mime] = multipart(list, charset);
+  else if (type === 'text/plain') { mime = type; bytes = new Uint8Array(hEncodeText(charset, text.map(([k, v]) => `${k}=${v}\r\n`).join(''))); } else { mime = 'application/x-www-form-urlencoded'; bytes = utf8(formText(text, charset)); }
   goTo(d.view, target, u, (w) => {
     const f = tabHolder(w);
     if (f === X.tab) hNavigate(u, 'POST', bytes.slice().buffer, mime, false, false, userActive(), null, ...comesFrom(d, how.policy, u, 'POST'));

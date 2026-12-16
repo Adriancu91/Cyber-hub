@@ -225,7 +225,7 @@ function navigateFrame(s, first) {
   const srcdoc = s.local === 'iframe' ? hAttr(s.id, 'srcdoc') : null, src = hAttr(s.id, 'src');
   const how = { by: docState(s), replace: first || !loadedWhole(s), user: userActive() };
   if (srcdoc !== null) { queueFrame(s, 'about:srcdoc', srcdoc, 'text/html', how); return; }
-  const url = src === null || src === '' ? 'about:blank' : hResolve(src, baseUrl(docState(s))) ?? 'about:blank';
+  const url = src === null || src === '' ? 'about:blank' : docResolve(src, docState(s)) ?? 'about:blank';
   goFrame(s, url, first, how);
 }
 /** Has the page of a holder ended its loading, events included ("completely loaded")? */
@@ -265,7 +265,7 @@ function goFrame(s, url, first, how = {}) {
     const x = readData(url);
     if (typeof x === 'string') { hLog(`${url.slice(0, 40)}…: ${x}`); return; }
     const n = hEncoding(lower(x.mime?.params.get('charset') ?? '')) ?? (x.mime ? 'UTF-8' : 'windows-1252');
-    queueFrame(s, url, new TextDecoder(n).decode(new Uint8Array(x.data)), x.mime?.essence ?? 'text/plain', how);
+    queueFrame(s, url, textOf(new Uint8Array(x.data), n), x.mime?.essence ?? 'text/plain', { ...how, charset: n });
     return;
   }
   queueFrame(s, url, null, null, how);
@@ -281,7 +281,7 @@ function queueFrame(s, url, text, contentType, how = {}) {
   if (!S(s.frame).initial && !how.script) { s.leaving = true; try { askLeave(s.frame); } finally { s.leaving = false; } if (!holderWaits(s)) return; }
   // A newer address takes the place of one that has not come yet.
   if (s.going) { X.frames.delete(s.going.id); s.going.stop?.(); }
-  const f = { id: ++X.frameId, s, url, text, contentType, around: s.tab ? [] : originsAround(s), box: s.tab ? s.box : sandboxFor(s), by: how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), method: how.method ?? 'GET', bytes: how.bytes ?? null, type: how.type, policy: how.policy ?? '', user: how.user ?? false, reload: how.reload ?? false, entry: how.entry ?? (how.reload ? s.entry : null), replace: how.replace ?? false, script: how.script ?? false, form: how.form ?? false, stopped, ready: how.ready };
+  const f = { id: ++X.frameId, s, url, text, contentType, around: s.tab ? [] : originsAround(s), box: s.tab ? s.box : sandboxFor(s), by: how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), method: how.method ?? 'GET', bytes: how.bytes ?? null, type: how.type, policy: how.policy ?? '', user: how.user ?? false, reload: how.reload ?? false, entry: how.entry ?? (how.reload ? s.entry : null), replace: how.replace ?? false, script: how.script ?? false, form: how.form ?? false, stopped, ready: how.ready, charset: how.charset };
   if (s.tab && url.startsWith('about:')) s.from = S(S(caller()).api.document);
   s.going = f;
   X.frames.set(f.id, f);
@@ -333,6 +333,7 @@ function openFrame(token, ok, contentType, url) {
     holdWindow(s, w);
   }
   const d = S(S(s.frame).api.document), first = S(old).initial && !f.entry;
+  d.charset = f.charset ?? (address.startsWith('about:srcdoc') ? from.charset : 'UTF-8');
   if (f.entry) {
     // Back, Forward or again: the page finds the state it had.
     const e = s.entry = f.entry;
@@ -508,7 +509,7 @@ function updatePlug(s) {
     rest();
     return;
   }
-  const url = hResolve(src, baseUrl(d));
+  const url = docResolve(src, d);
   if (url === null || url.startsWith('javascript:')) { failed(); return; }
   const page = (how) => {
     shown();

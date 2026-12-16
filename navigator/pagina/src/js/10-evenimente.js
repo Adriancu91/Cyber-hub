@@ -600,7 +600,7 @@ function handlerValue(s, self, name) {
     let make;
     X.compiling = true;
     newRealm.tag(true);
-    try { make = new (S(view).api.Function)('document', 'element', 'form', `${scopes}return function on${name}(${params}) {\n${h.value}\n};`); } finally { X.compiling = false; newRealm.tag(false); }
+    try { make = new (S(view).api.Function)(...(isEl ? ['document', 'element', 'form'] : []), `${scopes}return function on${name}(${params}) {\n${h.value}\n};`); } finally { X.compiling = false; newRealm.tag(false); }
     h.value = make(isEl ? wrap(hOwner(s.id)) : undefined, isEl ? wrap(s.id) : undefined, owner ?? undefined);
     return h.value;
   } catch (x) {

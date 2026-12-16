@@ -253,7 +253,7 @@ function objectOrigin(v) {
   if (s.api !== undefined) return sameOrigin(S(document), S(s.api.document)) ? originOf(S(s.api.document)) : null;
   if (s.k === ELEMENT) {
     if (s.local !== 'a' && (s.local !== 'area' || s.ns !== HTML)) return null;
-    const u = hAttr(s.id, 'href') ?? (s.ns === SVG ? s.self.getAttributeNS('http://www.w3.org/1999/xlink', 'href') : null), r = u === null ? null : hResolve(u, baseUrl(docState(s)));
+    const u = hAttr(s.id, 'href') ?? (s.ns === SVG ? s.self.getAttributeNS('http://www.w3.org/1999/xlink', 'href') : null), r = u === null ? null : docResolve(u, docState(s));
     return r === null ? null : addressOrigin(r);
   }
   return s.from ?? null;
@@ -284,7 +284,7 @@ function navigate(v, replace = false, how = undefined) {
   if (S(win).dead || S(win).unloaded) return;
   // (Addresses are read from where the script began, "entry settings"; who asks is the one that calls.)
   const doc = S(document), old = doc.url;
-  let u = hResolve(usv(v), baseUrl(S(S(entryWindow()).api.document)));
+  let u = docResolve(usv(v), S(S(entryWindow()).api.document));
   if (u === null) fail('SyntaxError', `'${v}' is not a valid address`);
   if (u.includes('#') && u.split('#')[0] === old.split('#')[0]) { toFragment(u, replace || u === old); return; }
   if (tabHolder(win) !== X.tab) { goFrame(tabHolder(win), u, false, { by: S(S(caller()).api.document), ...how, replace: replace || how?.replace }); return; }
@@ -317,7 +317,7 @@ function toFragment(u, replace) {
 function followLink(a) {
   const s = S(a), d = docState(s), v = d.view, url = hAttr(s.id, 'href');
   if (!v || S(v).dead || url === null) return;
-  const u = hResolve(url, baseUrl(d)), download = hAttr(s.id, 'download');
+  const u = docResolve(url, d), download = hAttr(s.id, 'download');
   if (u === null) return;
   if (download !== null) { hNavigate(u, 'GET', null, '', false, false, userActive(), download); return; }
   goTo(v, hAttr(s.id, 'target') ?? '', u, (w) => S(w).api.navigate(u, false, { by: d, policy: linkPolicy(s), user: userActive() }), { linked: linkedBy(s), policy: linkPolicy(s) });
@@ -369,7 +369,7 @@ function windowFeatures(text) {
 const featureOn = (v) => v !== undefined && (v === '' || v === 'yes' || v === 'true' || (parseInt(v, 10) || 0) !== 0);
 function openWindow(url, target, features) {
   if (S(win).dead) return null;
-  const from = entryWindow(), u = url === '' ? null : hResolve(url, baseUrl(S(S(from).api.document)));
+  const from = entryWindow(), u = url === '' ? null : docResolve(url, S(S(from).api.document));
   if (url !== '' && u === null) fail('SyntaxError', `'${url}' is not a valid address`);
   const f = windowFeatures(features), referrer = !featureOn(f.noreferrer), linked = referrer && !featureOn(f.noopener);
   const how = { by: S(S(from).api.document), policy: referrer ? '' : 'no-referrer', user: userActive() };
@@ -704,7 +704,7 @@ function planRefresh(d) {
     if (!m || (m[1] === '' && !/^[\t\n\f\r ]*\./.test(text))) continue;
     let to = m[2].replace(/^url[\t\n\f\r ]*=[\t\n\f\r ]*/i, '');
     if (/^['"]/.test(to)) { const q = to[0], end = to.indexOf(q, 1); to = end > 0 ? to.slice(1, end) : to.slice(1); }
-    const u = to === '' ? d.url : hResolve(to, baseUrl(d));
+    const u = to === '' ? d.url : docResolve(to, d);
     if (u === null || u.startsWith('javascript:') || (d.sandbox && !d.sandbox.has('allow-scripts'))) return;
     const w = d.view;
     addTimer(() => { if (!S(w).dead && S(S(w).api.document) === d) S(w).api.navigate(u, true, { by: d, reload: u === d.url }); }, +m[1] * 1000, false, []);

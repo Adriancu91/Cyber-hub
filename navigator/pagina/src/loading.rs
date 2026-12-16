@@ -177,6 +177,7 @@ impl<P: Pagina + 'static> Page<P> {
     /// The answer to `Pagina::load_later`; `None` = it could not be brought.
     pub fn loaded(&mut self, id: u32, answer: Option<Resource>) {
         if let Some(what) = self.loader.asked.remove(&id) {
+            let answer = answer.map(|r| Resource { body: without_bom(r.body), ..r });
             self.loader.arrived.push_back((what, answer));
             self.settle();
         }
