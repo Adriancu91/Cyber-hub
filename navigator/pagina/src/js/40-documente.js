@@ -38,6 +38,7 @@ class Document extends Node {
   get charset() { return D(this).charset; }
   get inputEncoding() { return D(this).charset; }
   get contentType() { return D(this).contentType; }
+  get customElementRegistry() { const r = registryOf(D(this)); return r ? registryObject(r) : null; }
   get doctype() { for (const c of hChildren(D(this).id)) if (hKind(c) === DOCTYPE) return wrap(c); return null; }
   get documentElement() { return wrap(rootElement(D(this))); }
   getElementsByTagName(name) { if (arguments.length < 1) few(1, arguments.length); return byTagName(D(this), str(name)); }
@@ -54,13 +55,17 @@ class Document extends Node {
       if (html) { const l = lower(n); if (tagNames.size < 1000) tagNames.set(n, l); n = l; }
     }
     const is = typeof options === 'object' && options !== null && options.is !== undefined ? str(options.is) : null;
-    return createElementIn(s.id, html ? HTML : defaultNs(s), null, n, is, true).self;
+    const reg = typeof options === 'object' && options !== null ? registryOption(options, s) : undefined;
+    if (is !== null && reg !== undefined) fail('NotSupportedError', '`is` is only for the registry of the window');
+    return createElementIn(s.id, html ? HTML : defaultNs(s), null, n, is, true, reg).self;
   }
   createElementNS(ns, name, options) {
     if (arguments.length < 2) few(2, arguments.length);
     const s = D(this), [n, prefix, local] = extract(nsArg(ns), str(name), true);
     const is = typeof options === 'object' && options !== null && options.is !== undefined ? str(options.is) : null;
-    return createElementIn(s.id, n, prefix, local, is, true).self;
+    const reg = typeof options === 'object' && options !== null ? registryOption(options, s) : undefined;
+    if (is !== null && reg !== undefined) fail('NotSupportedError', '`is` is only for the registry of the window');
+    return createElementIn(s.id, n, prefix, local, is, true, reg).self;
   }
   createDocumentFragment() { return wrap(hCreate(D(this).id, FRAGMENT)); }
   createTextNode(data) { if (arguments.length < 1) few(1, arguments.length); return newText(D(this).id, str(data)).self; }
@@ -84,7 +89,9 @@ class Document extends Node {
     const s = D(this), n = nodeArg(node);
     const deep = typeof options === 'object' && options !== null ? !options.selfOnly : !!options;
     if (n.k === DOCUMENT || n.host) fail('NotSupportedError', 'This node cannot be imported');
-    return cloneNode(n, s.id, deep).self;
+    const reg = registryOption(options, s);
+    if (reg === null) throw new TypeError('not a CustomElementRegistry');
+    return cloneNode(n, s.id, deep, reg ?? registryOf(s)).self;
   }
   adoptNode(node) {
     if (arguments.length < 1) few(1, arguments.length);

@@ -358,9 +358,8 @@ function namedOnWindow(k) {
   return l.length === 1 ? wrap(l[0]) : collection(() => l);
 }
 oSetProto(win, Window.prototype);
-const customNamesHere = customNames;
 brand(win, {
-  listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, worker: frame?.worker ?? null, ending: new Set(), customNames: customNamesHere,
+  listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, worker: frame?.worker ?? null, ending: new Set(), registry: globalRegistry,
   api: {
     state: pageState, report: (e, at) => reportException(e, win, at), Function, now: performanceNow,
     /** A script of the page, as text: where it comes from (else this page), its line there. */
@@ -459,7 +458,8 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     status: [() => status, (v) => { status = str(v); }], crossOriginIsolated: [() => false],
   };
   for (const k in plain) oDefine(win, k, { get: plain[k][0], set: plain[k][1], enumerable: true, configurable: true });
-  const registry = brand(oCreate(CustomElementRegistry.prototype), {});
+  const registry = brand(oCreate(CustomElementRegistry.prototype), globalRegistry);
+  S(win).api.registry = () => registry;
   oDefine(win, 'console', { value: console, writable: true, configurable: true });
 }
 handlerAccessors(win, [...GLOBAL_HANDLERS, ...WINDOW_HANDLERS]);
@@ -488,6 +488,7 @@ const fireOn = (target, type, init) => dispatch(S(target), target, makeEvent(Eve
 function parsed(ids, end) {
   X.version++;
   fillDeclared(end);
+  const before = X.scopedUsed;
   for (const id of ids) {
     const p = hParent(id);
     if (p === null) continue;
@@ -496,6 +497,11 @@ function parsed(ids, end) {
     if (hKind(id) !== ELEMENT) continue;
     const s = S(wrap(id));
     parsedAttributes(s);
+    if (X.scopedUsed || hAttr(id, 'customelementregistry') !== null) {
+      useScoped();
+      // Until now the parser told only about some of the nodes: what is below this one has come with it.
+      if (before) parsedRegistry(s, registryOf(S(wrap(p)))); else parsedSubtree(s, registryOf(S(wrap(p))));
+    }
     if (X.customElementsUsed && connected(s)) upgradeIfDefined(id);
     if ((s.local === 'iframe' || s.local === 'frame') && connected(s)) createFrame(s);
   }

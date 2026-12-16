@@ -12,6 +12,8 @@ pub struct Parser {
     src: Vec<char>,
     pos: usize,
     doc: Node,
+    /// A fragment that goes inside the body: no head, no body of its own.
+    part: bool,
     /// Fragment mode: the fragment under construction and the (namespace, local name) of the context element.
     frag: Option<(Node, (String, String))>,
     stack: Vec<Open>,
@@ -109,8 +111,14 @@ impl Parser {
         if src.first() == Some(&'\u{feff}') {
             src.remove(0);
         }
-        let mode = if frag.is_some() { Mode::InBody } else { Mode::Initial };
-        Parser { src, pos: 0, doc, frag, stack: Vec::new(), mode, head: None, done: false, text: String::new(), last_closed: Closed::default(), script_at: (0, 1), points: Vec::new(), blocked: false, max_depth: 512 }
+        let mode = match &frag {
+            // The inside of `<html>`: a head and a body.
+            Some((_, (ns, name))) if ns == HTML_NS && name == "html" => Mode::BeforeHead,
+            Some(_) => Mode::InBody,
+            None => Mode::Initial,
+        };
+        let part = mode == Mode::InBody;
+        Parser { src, pos: 0, doc, part, frag, stack: Vec::new(), mode, head: None, done: false, text: String::new(), last_closed: Closed::default(), script_at: (0, 1), points: Vec::new(), blocked: false, max_depth: 512 }
     }
 
     /// The line on which the script that it has stopped at begins.
@@ -239,7 +247,7 @@ impl Parser {
     }
 
     fn finish<P: Pagina>(&mut self, p: &mut P) {
-        if self.frag.is_none() {
+        if !self.part {
             self.need(p, Mode::InBody);
         }
     }
@@ -679,7 +687,7 @@ impl Parser {
                 return None;
             }
             "head" => {
-                if self.frag.is_none() && self.mode < Mode::InHead {
+                if !self.part && self.mode < Mode::InHead {
                     self.need(p, Mode::BeforeHead);
                     self.head = Some(self.open(p, "head", &t.attrs));
                     self.mode = Mode::InHead;
@@ -687,7 +695,7 @@ impl Parser {
                 return None;
             }
             "body" | "frameset" => {
-                if self.frag.is_some() {
+                if self.part {
                     return None;
                 }
                 if self.mode < Mode::InBody {

@@ -191,8 +191,10 @@ function adoptInto(node, doc) {
     const old = hOwner(node.id);
     // Nodes that no script has seen keep the realm of the document they were made in.
     if (X.framed && X.makers.get(old) !== X.makers.get(doc)) wrapAll(inclusiveDescendants(node.id).concat(textsIn(node.id)));
+    const g0 = X.scopedUsed ? globalOf(S(wrap(old))) : null;
     hAdopt(node.id, doc);
     adoptShadows(node.id, doc);
+    if (X.scopedUsed) adoptRegistries(node, doc, g0);
     if (list) for (const id of list) reactAdopted(id, old, doc);
   }
 }
@@ -762,9 +764,9 @@ function locateNamespace(s, prefix) {
 }
 
 /** "Clone a node" into the document `doc` (node number or null for its own). */
-function cloneNode(s, doc, deep) {
+function cloneNode(s, doc, deep, fallback = null) {
   const d = doc ?? (s.k === ATTRIBUTE ? null : hOwner(s.id));
-  if (deep && s.k !== ATTRIBUTE && s.k !== DOCUMENT && !X.shadowsUsed && !X.hiddenIs && (!X.customElementsUsed || customIn(s.id).length === 0)) {
+  if (deep && s.k !== ATTRIBUTE && s.k !== DOCUMENT && !X.shadowsUsed && !X.hiddenIs && !X.scopedUsed && (!X.customElementsUsed || customIn(s.id).length === 0)) {
     // The page copies the whole tree; only a few kinds of elements need more than that.
     const n = hSize(s.id);
     charge(n * 20);
@@ -788,30 +790,35 @@ function cloneNode(s, doc, deep) {
     Object.assign(copy, { contentType: s.contentType, url: s.url, fallbackBase: baseUrl(s), charset: s.charset, mode: s.mode, originOf: s.originOf ?? s });
     adoptWrapper(id, oCreate(html ? Document.prototype : XMLDocument.prototype), copy);
     if (Object.getPrototypeOf(s.self) === Document.prototype) oSetProto(copy.self, Document.prototype);
-  } else copy = cloneSingle(s, d);
+    if (s.reg !== undefined) giveRegistry(copy, s.reg);
+  } else copy = cloneSingle(s, d, fallback);
+  // Below an element without a registry on purpose nothing gets one.
+  if (s.regKept && s.reg === null) fallback = null;
   if (deep) {
     const into = s.k === DOCUMENT ? copy.id : d;
     for (const c of hChildren(s.id)) {
-      const x = cloneNode(S(wrap(c)), into, true);
+      const x = cloneNode(S(wrap(c)), into, true, fallback);
       hInsert(copy.id, x.id, null);
     }
     if (s.k === ELEMENT && s.local === 'template' && s.ns === HTML) {
       const from = hContent(s.id), to = hContent(copy.id);
-      if (from !== null && to !== null) for (const c of hChildren(from)) hInsert(to, cloneNode(S(wrap(c)), hOwner(to), true).id, null);
+      if (from !== null && to !== null) for (const c of hChildren(from)) hInsert(to, cloneNode(S(wrap(c)), hOwner(to), true, fallback).id, null);
     }
     X.version++;
   }
   if (s.shadow && S(s.shadow).clonable) {
     const r = S(s.shadow);
-    const nr = attachShadow(copy, { mode: r.mode, clonable: true, serializable: r.serializable, delegatesFocus: r.delegatesFocus, slotAssignment: r.slotAssignment });
-    for (const c of hChildren(r.id)) hInsert(S(nr).id, cloneNode(S(wrap(c)), d, true).id, null);
+    const nr = attachShadow(copy, { mode: r.mode, clonable: true, serializable: r.serializable, delegatesFocus: r.delegatesFocus, slotAssignment: r.slotAssignment }, X.scopedUsed ? cloneRegistry(r, S(wrap(d)), fallback) : undefined, r.regKept);
+    if (r.regKept && r.reg === null) fallback = null;
+    for (const c of hChildren(r.id)) hInsert(S(nr).id, cloneNode(S(wrap(c)), d, true, fallback).id, null);
   }
   return copy;
 }
-function cloneSingle(s, d) {
+function cloneSingle(s, d, fallback) {
   switch (s.k) {
     case ELEMENT: {
-      const e = createElementIn(d, s.ns, s.prefix, s.local, hAttr(s.id, 'is') ?? s.is ?? null, false);
+      const e = createElementIn(d, s.ns, s.prefix, s.local, hAttr(s.id, 'is') ?? s.is ?? null, false, X.scopedUsed ? cloneRegistry(s, S(wrap(d)), fallback) : undefined);
+      if (s.regKept && e.reg === null) e.regKept = true;
       const a = hAttrs(s.id);
       for (let i = 0; i < a.length; i += 4) hSetAttr(e.id, a[i] ?? '', a[i + 1] ?? '', a[i + 2], a[i + 3]);
       if (a.length) parsedAttributes(e);

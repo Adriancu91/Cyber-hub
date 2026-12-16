@@ -191,6 +191,7 @@ function killWindow(w) {
   for (const f of childFrames(S(s.api.document))) { killWindow(f.frame); f.frame = null; }
   const d = S(s.api.document);
   d.view = null;
+  d.oldRegistry = s.registry;
   X.makers.delete(d.id);
   hStopDoc(d.id, w);
   for (const x of X.scripts) if (docState(x) === d) X.scripts.delete(x);

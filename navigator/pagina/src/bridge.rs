@@ -57,7 +57,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked,
 );
 
 /// How many nodes may gather before we ask which of them nobody needs.
@@ -92,6 +92,8 @@ pub struct Bridge<P: Pagina> {
     local: Local,
     /// What the prelude has given us to do (`loading.rs`).
     pub(crate) news: VecDeque<News>,
+    /// Elements written as text with the attribute `customelementregistry`, though they do not have it.
+    marked: Vec<Node>,
 }
 
 fn node(args: &[V], i: usize) -> Option<Node> {
@@ -377,7 +379,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             new.retain(|&n| {
                 p.kind(n) == Some(NodeKind::Element)
                     && (matches!(p.local_name(n), "iframe" | "frame")
-                        || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || a.local == "shadowrootmode" || (watch == 1 && a.local == "is"))
+                        || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || a.local == "shadowrootmode" || a.local == "customelementregistry" || (watch == 1 && a.local == "is"))
                         || (watch == 1 && p.local_name(n).contains('-')))
             });
         }
@@ -547,7 +549,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             // (node, outer, then for each shadow root to be written: its element, the root, the opening tag)
             Op::htmlShadow => {
                 let shadows: Vec<(Node, Node, String)> = (2..a.len()).step_by(3).filter_map(|i| Some((node(a, i)?, node(a, i + 1)?, text(a, i + 2).to_string()))).collect();
-                V::String(serialize::html_with(p, n, flag(a, 1), &shadows))
+                V::String(serialize::html_with(p, n, flag(a, 1), &shadows, &self.marked))
             }
             // How many nodes are below `n`.
             Op::size => {
@@ -866,8 +868,13 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::isHtml => V::Bool(p.is_html_document(n)),
             Op::quirks => V::Bool(p.is_quirks(n)),
-            Op::html => V::String(serialize::html(p, n, flag(a, 1))),
-            Op::xml => serialize::xml(p, n, flag(a, 1)).map_or(V::Null, V::String),
+            Op::marked => {
+                self.marked = (0..a.len()).filter_map(|i| node(a, i)).collect();
+                self.marked.sort_unstable();
+                V::Undefined
+            }
+            Op::html => V::String(serialize::html_with(p, n, flag(a, 1), &[], &self.marked)),
+            Op::xml => serialize::xml(p, n, flag(a, 1), &self.marked).map_or(V::Null, V::String),
             Op::validName => V::Bool(crate::xml::is_name(text(a, 0))),
             Op::rects => V::List(p.rects(n).into_iter().flat_map(|r| [r.x, r.y, r.w, r.h]).map(V::Number).collect()),
             Op::urlParse => {
@@ -1184,7 +1191,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), modules: ImportMap::default(), local: Local::default(), news: VecDeque::new() }, limits);
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), modules: ImportMap::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
             None => cache.insert(engine.compile_prelude(&prelude())?).clone(),

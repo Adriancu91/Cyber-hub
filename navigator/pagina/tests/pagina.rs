@@ -629,3 +629,16 @@ fn inserted_scripts_and_details() {
         <script>console.log(dinamic, typeof Nou); b.open = true; console.log(a.open);</script>");
     assert_eq!(lines(&mut p), ["7 function", "false", "b open", "a open closed"]);
 }
+
+/// A shadow tree with a registry of its own: the same name is another element there.
+#[test]
+fn registries_of_shadow_trees() {
+    let mut p = open("<x-a></x-a><div id=h></div><div id=g><template shadowrootmode=open shadowrootcustomelementregistry><x-a></x-a></template></div><script>\
+        const C = (n) => class extends HTMLElement { connectedCallback() { console.log(n); } }; customElements.define('x-a', C('pagina'));\
+        const r = new CustomElementRegistry(); r.define('x-a', C('umbra'));\
+        const s = h.attachShadow({ mode: 'open', customElementRegistry: r }); s.innerHTML = '<x-a></x-a>';\
+        console.log(s.customElementRegistry === r, s.firstChild.customElementRegistry === r, document.customElementRegistry === customElements, g.shadowRoot.customElementRegistry);\
+        r.initialize(g.shadowRoot); document.body.append(document.createElement('x-a', { customElementRegistry: r }));\
+        console.log(h.getHTML({ shadowRoots: [s] }));</script>");
+    assert_eq!(lines(&mut p), ["pagina", "umbra", "true true true null", "umbra", "umbra", "<template shadowrootmode=\"open\" shadowrootcustomelementregistry=\"\"><x-a></x-a></template>"]);
+}

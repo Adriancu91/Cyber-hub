@@ -315,11 +315,12 @@ class Element extends Node {
   }
   attachShadow(init) {
     if (arguments.length < 1) few(1, arguments.length);
-    const s = E(this), d = dict(init), mode = str(d.mode), def = customNames.get(s.is ?? s.local);
+    const s = E(this), d = dict(init), mode = str(d.mode), def = registryOf(s)?.names.get(s.is ?? s.local), reg = registryOption(d, docState(s));
     if (def?.noShadow) fail('NotSupportedError', 'The class of this element does not want a shadow root');
     if (mode !== 'open' && mode !== 'closed') throw new TypeError('mode must be "open" or "closed"');
-    return attachShadow(s, { mode, delegatesFocus: !!d.delegatesFocus, slotAssignment: d.slotAssignment === undefined ? 'named' : str(d.slotAssignment), clonable: !!d.clonable, serializable: !!d.serializable });
+    return attachShadow(s, { mode, delegatesFocus: !!d.delegatesFocus, slotAssignment: d.slotAssignment === undefined ? 'named' : str(d.slotAssignment), clonable: !!d.clonable, serializable: !!d.serializable }, reg);
   }
+  get customElementRegistry() { const r = registryOf(E(this)); return r ? registryObject(r) : null; }
   get shadowRoot() { const r = E(this).shadow; return r && S(r).mode === 'open' ? r : null; }
   get assignedSlot() { const slot = assignedSlot(E(this)); return slot && rootState(S(slot)).mode === 'open' ? slot : null; }
   closest(selectors) {
@@ -351,21 +352,21 @@ class Element extends Node {
     } else if (w === 'afterbegin' || w === 'beforeend') context = s;
     else fail('SyntaxError', `'${w}' is not a position`);
     if (context === null || (context.ns === HTML && context.local === 'html' && isHtmlDoc(context))) context = S(S(wrap(hOwner(s.id))).self.createElement('body'));
-    insertAdjacent(s, w, parseFragment(context, t));
+    insertAdjacent(s, w, parseFragment(context, t, w === 'afterbegin' || w === 'beforeend' ? s : holderOf(hParent(s.id))));
   }
-  get innerHTML() { const s = E(this); return isHtmlDoc(s) ? hHtml(s.id, false) : xmlText(s.id, false); }
+  get innerHTML() { const s = E(this); return isHtmlDoc(s) ? htmlText(s.id, false) : xmlText(s.id, false); }
   set innerHTML(v) {
     const s = E(this), t = strNullEmpty(v), f = parseFragment(s, t);
     const content = s.ns === HTML && s.local === 'template' ? hContent(s.id) : null;
     replaceAll(f, content === null ? s : S(wrap(content)));
   }
-  get outerHTML() { const s = E(this); return isHtmlDoc(s) ? hHtml(s.id, true) : xmlText(s.id, true); }
+  get outerHTML() { const s = E(this); return isHtmlDoc(s) ? htmlText(s.id, true) : xmlText(s.id, true); }
   set outerHTML(v) {
     const s = E(this), t = strNullEmpty(v), p = hParent(s.id);
     if (p === null) return;
     if (hKind(p) === DOCUMENT) fail('NoModificationAllowedError', 'The root element cannot be replaced like this');
     const context = hKind(p) === ELEMENT ? S(wrap(p)) : S(S(wrap(hOwner(s.id))).self.createElement('body'));
-    replaceChild(S(wrap(p)), parseFragment(context, t), s);
+    replaceChild(S(wrap(p)), parseFragment(context, t, holderOf(p)), s);
   }
   getHTML(options = undefined) { return htmlWithShadows(E(this), options); }
   setHTMLUnsafe(v) { if (arguments.length < 1) few(1, arguments.length); const s = E(this); setUnsafe(s, s.ns === HTML && s.local === 'template' ? S(wrap(hContent(s.id))) : s, str(v)); }
@@ -399,13 +400,19 @@ mixin([CharacterData], {
 mixin([Element], parentMixin);
 idl(Element, { unscopables: [...CHILD_NODE, ...PARENT_NODE, 'slot'] });
 
-const xmlText = (id, outer) => { const t = hXml(id, outer); if (t === null) fail('InvalidStateError', 'The tree is too deep'); return t; };
-function parseFragment(context, text) {
+const htmlText = (id, outer) => (X.scopedUsed ? markedText(id, outer, () => hHtml(id, outer)) : hHtml(id, outer));
+const xmlText = (id, outer) => { const t = X.scopedUsed ? markedText(id, outer, () => hXml(id, outer)) : hXml(id, outer); if (t === null) fail('InvalidStateError', 'The tree is too deep'); return t; };
+/** `place` = where the new nodes will be, when that is not `context` (states): it says which registry they have. */
+function parseFragment(context, text, place = context) {
   const f = isHtmlDoc(context) ? hParseFragment(context.id, text) : parseXmlFragment(context, text);
   X.version++;
   markParsed(f, true);
+  const marks = text.includes('customelementregistry');
+  if (X.scopedUsed || marks) parsedRegistries(S(wrap(f)), place, marks);
   return S(wrap(f));
 }
+/** Whose registry the children of the node `p` (number) take: its own, or that of the document. */
+const holderOf = (p) => { const s = S(wrap(p)); return s.k === ELEMENT || s.host ? s : docState(s); };
 function parseXmlFragment(context, text) {
   const tmp = hNewDoc(false);
   let decl = '';
@@ -454,8 +461,9 @@ class ShadowRoot extends DocumentFragment {
   get slotAssignment() { return S(this).slotAssignment; }
   get clonable() { return S(this).clonable; }
   get serializable() { return S(this).serializable; }
-  get innerHTML() { return hHtml(N(this).id, false); }
-  set innerHTML(v) { const s = N(this); replaceAll(parseFragment(S(s.host), strNullEmpty(v)), s); }
+  get customElementRegistry() { const r = registryOf(S(this)); return r ? registryObject(r) : null; }
+  get innerHTML() { return htmlText(N(this).id, false); }
+  set innerHTML(v) { const s = N(this); replaceAll(parseFragment(S(s.host), strNullEmpty(v), s), s); }
   get activeElement() {
     const s = N(this), a = docState(s).active;
     if (!a || !connected(a)) return null;
@@ -467,7 +475,7 @@ class ShadowRoot extends DocumentFragment {
 }
 handlerAccessors(ShadowRoot.prototype, ['slotchange']);
 idl(ShadowRoot);
-function attachShadow(s, init) {
+function attachShadow(s, init, reg = registryOf(docState(s)), kept = false) {
   if (s.ns !== HTML || !(SHADOW_HOSTS.has(s.local) || validCustomName(s.local))) fail('NotSupportedError', 'This element cannot have a shadow root');
   if (s.shadow) {
     // A root written in the page is given, once, to the script that asks for one of the same kind.
@@ -482,6 +490,7 @@ function attachShadow(s, init) {
   X.shadowsUsed = true;
   const r = oCreate(ShadowRoot.prototype);
   adoptWrapper(id, r, { k: FRAGMENT, host: s.self, ...init });
+  if (reg !== globalOf(docState(s)) || (kept && reg === null)) giveRegistry(S(r), reg, kept && reg === null);
   s.shadow = r;
   return r;
 }
@@ -493,18 +502,25 @@ function moveInto(from, to) {
   if (ids.length === 0) return;
   const doc = hOwner(to.id);
   for (const id of ids) { hRemove(id); if (hOwner(id) !== doc) hAdopt(id, doc); hInsert(to.id, id, null); }
+  if (X.scopedUsed && to.host) for (const id of ids) if (hKind(id) === ELEMENT) parsedSubtree(S(wrap(id)), registryOf(to));
   X.version++;
   inserted(ids, to);
+}
+/** Registries of the elements in `s` (state), read from the page for a place whose registry is `above`. */
+function parsedSubtree(s, above) {
+  if (s.reg === undefined || s.reg === null && !s.regKept) { s.reg = undefined; parsedRegistry(s, above); }
+  const r = registryOf(s);
+  for (const c of hChildren(s.id)) if (hKind(c) === ELEMENT) parsedSubtree(S(wrap(c)), r);
 }
 /** The template `id` becomes the shadow root of its parent; false = it stays a template. */
 function declareShadow(id, filled = false) {
   const p = hParent(id), mode = lower(hAttr(id, 'shadowrootmode') ?? '');
   if ((mode !== 'open' && mode !== 'closed') || p === null || hKind(p) !== ELEMENT) return false;
-  const host = S(wrap(p)), def = X.customElementsUsed ? customNames.get(host.is ?? host.local) : undefined;
+  const host = S(wrap(p)), def = X.customElementsUsed ? registryOf(host)?.names.get(host.is ?? host.local) : undefined;
   if (host.ns !== HTML || host.shadow || def?.noShadow || !(SHADOW_HOSTS.has(host.local) || validCustomName(host.local))) return false;
   const slots = lower(hAttr(id, 'shadowrootslotassignment') ?? 'named');
   const has = (k) => hAttr(id, k) !== null, content = hContent(id);
-  const root = S(attachShadow(host, { mode, delegatesFocus: has('shadowrootdelegatesfocus'), slotAssignment: slots === 'manual' ? slots : 'named', clonable: has('shadowrootclonable'), serializable: has('shadowrootserializable') }));
+  const root = S(attachShadow(host, { mode, delegatesFocus: has('shadowrootdelegatesfocus'), slotAssignment: slots === 'manual' ? slots : 'named', clonable: has('shadowrootclonable'), serializable: has('shadowrootserializable') }, has('shadowrootcustomelementregistry') ? (useScoped(), null) : undefined, true));
   root.declarative = true;
   root.forInternals = true;
   hRemove(id);
@@ -520,10 +536,12 @@ function declareAll(id) {
   }
 }
 function setUnsafe(context, target, text) {
-  const f = parseFragment(context, text);
+  const f = parseFragment(context, text, target.host ? target : context);
   declareAll(f.id);
   replaceAll(f, target);
 }
+/** Does a shadow root have to say that its registry is not that of the document? */
+const otherRegistry = (r) => { const mine = registryOf(r); return mine === null ? registryOf(docState(r)) !== null : mine.scoped; };
 /** getHTML: with the shadow roots asked for. */
 function htmlWithShadows(s, options) {
   const d = dict(options), all = !!d.serializableShadowRoots, given = d.shadowRoots === undefined ? [] : Array.from(d.shadowRoots), list = [];
@@ -534,12 +552,12 @@ function htmlWithShadows(s, options) {
       if (!r) continue;
       const t = S(r);
       if (!(all && t.serializable) && !given.includes(r)) continue;
-      list.push(x, t.id, `<template shadowrootmode="${t.mode}"${t.delegatesFocus ? ' shadowrootdelegatesfocus=""' : ''}${t.serializable ? ' shadowrootserializable=""' : ''}${t.slotAssignment === 'manual' ? ' shadowrootslotassignment="manual"' : ''}${t.clonable ? ' shadowrootclonable=""' : ''}>`);
+      list.push(x, t.id, `<template shadowrootmode="${t.mode}"${t.delegatesFocus ? ' shadowrootdelegatesfocus=""' : ''}${t.serializable ? ' shadowrootserializable=""' : ''}${t.slotAssignment === 'manual' ? ' shadowrootslotassignment="manual"' : ''}${t.clonable ? ' shadowrootclonable=""' : ''}${X.scopedUsed && otherRegistry(t) ? ' shadowrootcustomelementregistry=""' : ''}>`);
       look(t.id);
     }
   };
   if (X.shadowsUsed && (all || given.length)) look(s.id);
-  return hHtmlShadow(s.id, false, ...list);
+  return markedText(s.id, false, () => hHtmlShadow(s.id, false, ...list));
 }
 
 /** The slot a node is shown in, or null (named assignment). */
@@ -704,6 +722,8 @@ datasetHandler.get = (t, k, r) => (typeof k === 'string' && !(k in t) ? hAttr(S(
 class DOMStringMap { constructor() { illegal(); } }
 idl(DOMStringMap);
 
+/** The object of a registry (state). */
+const registryObject = (r) => r.self ?? S(r.win).api.registry();
 /** Members shared by HTML, SVG and MathML elements. */
 const commonElement = {
   get dataset() { const s = E(this); return (s.dataset ??= makeList(DOMStringMap.prototype, datasetHandler, { el: s })); },
@@ -786,7 +806,7 @@ function reflect(C, spec) {
   }
   for (const [kind, prop, attr] of list) newRealm.mix(C.prototype, reflectors[kind](prop, attr));
 }
-reflect(HTMLElement, 'title lang accessKey dir inert? popover draggable? spellcheck? translate? enterKeyHint! inputMode! autocapitalize');
+reflect(HTMLElement, 'htmlCustomElementRegistry=customelementregistry title lang accessKey dir inert? popover draggable? spellcheck? translate? enterKeyHint! inputMode! autocapitalize');
 idl(HTMLElement);
 
 const htmlClasses = oCreate(null);
@@ -851,7 +871,7 @@ Legend:legend:align
 Details:details:name open?
 Dialog:dialog:open?
 Script:script:src@ fetchPriority! type noModule? async? defer? crossOrigin! integrity referrerPolicy! charset event htmlFor=for
-Template:template:
+Template:template:shadowRootCustomElementRegistry
 Slot:slot:name
 Canvas:canvas:
 Menu:menu:compact?
