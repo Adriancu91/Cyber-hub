@@ -1,1 +1,1 @@
-liber · ultima sarcină: rândul 7 întreg (P6-TUF-95 + P6-TUF-96, .pptx pe wip/tuf-diapozitive) (2026-12-16 22:05)
+ocupat · rândul 10: e-mailul (P6-TUF-97, wip/tuf-email) (2026-12-16 23:30)
