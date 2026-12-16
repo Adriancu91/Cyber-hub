@@ -29,3 +29,19 @@
 **Retea:** conectata la 100 Mb/s, 3499 de pachete trimise si 7969 primite.
 **De urmarit:** testul ruleaza de peste 10 secunde si nu a scris inca nimic in jurnal. Nu am pasi, viteza, pierderi sau temperatura. Nu apar erori sau avertismente.
 
+2026-12-16 11:19 tura 1
+**Ce ruleaza:** Lista automata e la pasul 3 din 4, testul pe placa (`test-placa`), care tocmai a pornit. Calculatorul e pornit de abia 20 de secunde.
+
+**Cifre:**
+- Testul are setati 36446 de pasi, dar inca nu exista pasi facuti, viteza sau pierderi.
+- Temperatura nu apare in date.
+- Memorie: aproape toata e libera (~130 GB), sunt folositi doar ~54 MB.
+- Reteaua merge la 100 Mb/s, cu adresa primita.
+
+**Abateri:**
+- Nu exista erori sau avertismente.
+- La placa de retea a lipsit un semnal de pornire (LAN_INIT_DONE), dar legatura functioneaza.
+- Acest model de placa de retea a fost testat pana acum doar pe simulare.
+- Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
+- Testul abia a inceput, deci nu e terminat.
+
