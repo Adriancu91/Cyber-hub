@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-16 11:07 · `af122d2` · picat:  telecomanda  
+- `telecomanda`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 36s; texte gasite 30 din 31; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 12s de procesor; incarcarea 9.0 pe 16 nuclee
+  - - lipseste textul: 'test: telecomanda: am scris 5 randuri pe ecran'
+  - | [  31.690] INFO  proces: firul 20 a iesit cu codul 0
+  - | [  31.700] INFO  test: ELF OK (hello a iesit cu 0, fisierele stricate refuzate, memoria eliberata)
+
 ## 2026-12-15 14:22 · `c9ccd3a` · picat:  profil prima-pornire  
 - `profil`:
   - - lipseste textul: 'test: profil: terminal, poza 96x96, panou OK'
