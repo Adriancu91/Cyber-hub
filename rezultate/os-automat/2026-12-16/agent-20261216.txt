@@ -60,3 +60,32 @@
 **Retea:** placa I219-LM merge la 100 Mb/s si a primit adresa prin DHCP. Discurile (NVMe, SATA, stick USB) sunt montate, iar oprirea de urgenta e activa (maxim 4 ore).
 **De urmarit:** nu sunt erori sau avertismente. Doua lucruri merita stiute: placa de retea a raportat ca un semnal de pornire („LAN_INIT_DONE”) nu a venit, desi legatura functioneaza, iar ultimul rand din jurnal e taiat la jumatate. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
 
+2026-12-16 16:10 tura 6
+**Ce ruleaza:** lista automata e la pasul 3 din 4, un test pe placa video planificat pentru 36.446 de pasi. Calculatorul e pornit de aproximativ 11 minute.
+
+**Cifre:** jurnalul nu arata inca pasul curent, viteza, pierderile sau temperatura. Memorie libera: circa 122 GB, folosita: circa 5,2 GB. Reteaua merge la 100 Mb/s, cu 631 de pachete trimise si 1.042 primite.
+
+**Jurnal:** doar mesaje obisnuite de la placa video, care se repeta cam la fiecare 40 ms. Nu apar erori sau avertismente.
+
+**De urmarit:** testul nu e terminat (pasul 3/4 e in lucru), iar in folderul de lucrari nu e nicio lucrare.
+
+2026-12-16 16:20 tura 11
+**Acum ruleaza:** lista automata, pasul 3 din 4: un test pe placa video, planificat pentru 36446 de pasi.
+
+**Cifre:** calculatorul e pornit de aproximativ 22 de minute. Memoria e libera aproape toata (circa 122 GB liberi, aproximativ 5,2 GB folositi). Reteaua merge (legatura 100 Mb/s).
+
+**Lipsesc din date:** pasul la care a ajuns testul, viteza, pierderile si temperatura.
+
+**Jurnalul:** contine doar mesaje obisnuite de la placa video, repetate la fiecare cateva sutimi de secunda.
+
+**Abateri:** nu apare nicio eroare sau avertisment. Nu exista lucrari in asteptare.
+
+2026-12-16 16:31 tura 16
+**Ruleaza:** lista automata, testul 3 din 4 (test-placa, lot 6, 36446 pasi planificati). Calculatorul e pornit de circa 32 de minute. Nu exista alte lucrari in asteptare.
+
+**Placa video:** incarcata 100%, memoria ei 73%, la viteza maxima (P0), nucleul la 1920 MHz. Temperatura e de circa 67,5 °C. Consuma 282 W din limita de 290 W. Incetineste putin, dar nu din cauza caldurii, ci probabil din cauza limitei de putere.
+
+**Memoria calculatorului:** sunt folositi circa 5,2 GB si liberi circa 122 GB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Testul 3 nu s-a terminat inca. Jurnalul nu arata cati pasi s-au facut, viteza sau pierderile.
+
