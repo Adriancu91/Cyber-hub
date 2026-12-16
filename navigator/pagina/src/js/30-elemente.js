@@ -793,8 +793,12 @@ member(HTMLSlotElement, {
   assign(...nodes) { const s = E(this); for (const n of s.manual ?? []) S(n).manualSlot = null; s.manual = [...new Set(nodes)]; for (const n of s.manual) S(n).manualSlot = this; const r = rootState(s); if (r.host) checkSlots(r); },
 });
 member(G.HTMLTitleElement, { get text() { return childText(E(this)); }, set text(v) { setTextContent(E(this), str(v)); } });
-member(G.HTMLScriptElement, { get text() { return childText(E(this)); }, set text(v) { setTextContent(E(this), str(v)); } });
-oDefine(G.HTMLScriptElement, 'supports', { value: function supports(t) { return str(t) === 'classic' || str(t) === 'module'; }, writable: true, enumerable: true, configurable: true });
+member(G.HTMLScriptElement, {
+  get text() { return childText(E(this)); }, set text(v) { setTextContent(E(this), str(v)); },
+  /** Scripts made by scripts are asynchronous until told otherwise ("force async"). */
+  get async() { const s = E(this); return !!s.forceAsync || hAttr(s.id, 'async') !== null; }, set async(v) { const s = E(this); s.forceAsync = false; if (v) changeAttr(s, null, null, 'async', ''); else dropAttr(s, null, 'async'); },
+});
+oDefine(G.HTMLScriptElement, 'supports', { value: function supports(t) { return ['classic', 'module', 'importmap'].includes(str(t)); }, writable: true, enumerable: true, configurable: true });
 const childText = (s) => { let t = ''; for (const c of hChildren(s.id)) if (hKind(c) === TEXT || hKind(c) === CDATA) t += hData(c); return t; };
 member(G.HTMLBaseElement, { get href() { const s = E(this), v = hAttr(s.id, 'href') ?? ''; return hResolve(v, docState(s).url) ?? v; }, set href(v) { changeAttr(E(this), null, null, 'href', str(v)); } });
 for (const X of [G.HTMLAnchorElement, G.HTMLAreaElement, G.HTMLLinkElement]) {
@@ -1057,6 +1061,7 @@ function formAttribute(el, local, old, value) {
   if ((local === 'src' || local === 'srcdoc') && (el.local === 'iframe' || el.local === 'frame') && el.frame && !el.inserting && !(local === 'src' && hAttr(el.id, 'srcdoc') !== null)) navigateFrame(el, false);
   if ((local === 'src' || local === 'srcset') && el.local === 'img') imageChanged(el);
   if ((local === 'href' || local === 'rel') && el.local === 'link') { el.loaded = false; el.sheet = null; }
+  if (local === 'async' && el.local === 'script') el.forceAsync = false;
   if (local === 'src' && el.local === 'script' && value !== null && old === null && connected(el)) runInsertedScript(el);
 }
 function elementChildrenChanged(el) {

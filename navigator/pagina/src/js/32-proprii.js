@@ -79,7 +79,7 @@ function plainElement(doc, ns, prefix, local, is) {
 /** Element made by `createElement` (`sync`), the parser's fragments or a clone. */
 function createElementIn(doc, ns, prefix, local, is, sync) {
   const def = definitionFor(doc, ns, local, is);
-  if (!def) return plainElement(doc, ns, prefix, local, is);
+  if (!def) { const s = plainElement(doc, ns, prefix, local, is); if (sync && local === 'script' && ns === HTML) s.forceAsync = true; return s; }
   if (!sync) { const s = plainElement(doc, ns, prefix, local, is); enqueueReaction(s, { upgrade: def }); return s; }
   if (def.name !== local) { const s = plainElement(doc, ns, prefix, local, is); upgrade(s, def); return s; }
   try {

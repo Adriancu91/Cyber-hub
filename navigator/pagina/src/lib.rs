@@ -14,6 +14,7 @@ mod bridge;
 pub mod cookies;
 mod encoding;
 mod encoding_tables;
+mod importmap;
 pub mod html;
 mod local;
 pub mod selectors;

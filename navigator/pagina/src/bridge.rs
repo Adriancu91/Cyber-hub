@@ -6,6 +6,7 @@ use crate::local::{Local, LocalData, is_local};
 use crate::serialize;
 use crate::tree::*;
 use crate::encoding;
+use crate::importmap::ImportMap;
 use crate::sha2;
 use crate::url::{self, Url};
 use alloc::collections::BTreeMap;
@@ -54,7 +55,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
 );
 
 /// How many nodes may gather before we ask which of them nobody needs.
@@ -83,6 +84,8 @@ pub struct Bridge<P: Pagina> {
     pub(crate) shadows: BTreeMap<Node, Node>,
     /// The element that has the focus.
     focus: Option<Node>,
+    /// The import maps of the page and of its frames, in one.
+    modules: ImportMap,
     /// What the `blob:` addresses of the page hold.
     local: Local,
 }
@@ -450,6 +453,15 @@ impl<P: Pagina + 'static> Bridge<P> {
                 let (ids, groups) = self.look_for_unused(&live);
                 V::List(alloc::vec![list(ids), list(groups)])
             }
+            Op::importRule => {
+                let address = match a.get(2) {
+                    Some(V::String(u)) => Some(u.as_str()),
+                    _ => None,
+                };
+                self.modules.add(text(a, 0), text(a, 1), address);
+                V::Undefined
+            }
+            Op::like => crate::importmap::like_url(text(a, 0), text(a, 1)).map_or(V::Null, V::String),
             Op::nowLoose => {
                 self.loose.push(n);
                 self.closed += 1;
@@ -716,14 +728,6 @@ impl<P: Pagina + 'static> Bridge<P> {
     }
 }
 
-/// The address of a module: absolute, or beginning with `/`, `./` or `../` (a bare name needs an import map).
-fn resolve_specifier(specifier: &str, referrer: &str) -> Option<String> {
-    if ["/", "./", "../"].iter().any(|p| specifier.starts_with(p)) {
-        return url::resolve(specifier, referrer);
-    }
-    Url::parse(specifier, None).map(|u| u.href())
-}
-
 impl<P: Pagina + 'static> Host for Bridge<P> {
     fn print(&mut self, text: &str) {
         self.page.log(text);
@@ -738,7 +742,7 @@ impl<P: Pagina + 'static> Host for Bridge<P> {
         self.page.random_u64()
     }
     fn load_module(&mut self, specifier: &str, referrer: &str) -> Option<(String, String)> {
-        let u = resolve_specifier(specifier, referrer)?;
+        let u = self.modules.resolve(specifier, referrer)?;
         let r = self.load(&u)?;
         Some((u, r.body))
     }
@@ -746,7 +750,7 @@ impl<P: Pagina + 'static> Host for Bridge<P> {
         Some(module.to_string())
     }
     fn resolve_module(&mut self, specifier: &str, referrer: &str) -> Option<String> {
-        resolve_specifier(specifier, referrer)
+        self.modules.resolve(specifier, referrer)
     }
     /// Only the prelude ever sees this object.
     fn host_get(&mut self, obj: u64, key: &str) -> Option<V> {
@@ -783,7 +787,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: None, local: Local::default() }, limits);
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: None, modules: ImportMap::default(), local: Local::default() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
             None => cache.insert(engine.compile_prelude(&prelude())?).clone(),

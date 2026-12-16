@@ -464,3 +464,12 @@ fn memory_of_unused_nodes_and_frames() {
     p.free_unused();
     assert!(p.page().count() < 200, "{} nodes are still here", p.page().count());
 }
+
+/// Import maps: bare names, whole folders, other rules for some modules; a blocked name.
+#[test]
+fn import_maps() {
+    let mut p = open("<script type=importmap>{\"imports\": {\"vue\": \"data:text/javascript,export default 'vue'\", \"lib/\": \"/l/\", \"rău\": \"fără adresă\"}, \"scopes\": {\"/l/\": {\"vue\": \"data:text/javascript,export default 'alt vue'\"}}}</script>\
+        <script type=module>import v from 'vue'; console.log(v, import.meta.resolve('lib/x.js'), import.meta.url); try { import.meta.resolve('rău') } catch (e) { console.log(e.name) } try { await import('necunoscut') } catch (e) { console.log(e.name) }</script>");
+    let l = lines(&mut p);
+    assert_eq!(l[1..], ["vue https://exemplu.ro/l/x.js https://exemplu.ro/pagina.html", "TypeError", "TypeError"]);
+}
