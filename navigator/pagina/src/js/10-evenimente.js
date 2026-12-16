@@ -11,7 +11,7 @@ const EVENT_STATE = {
   passive: false, initialized: true, dispatching: false, path: [], plain: false, touch: null,
 };
 /** What a class of events adds: its starting state, its members in order, how each one is converted. */
-const eventSpec = { state: EVENT_STATE, keys: [], convert: { bubbles: (v) => !!v, cancelable: (v) => !!v, composed: (v) => !!v }, trustMark: {}, proto: null };
+const eventSpec = { state: EVENT_STATE, keys: [], convert: { __proto__: null, bubbles: (v) => !!v, cancelable: (v) => !!v, composed: (v) => !!v }, trustMark: {}, proto: null };
 /** The whole constructor of every event class; `target` = new.target. */
 function buildEvent(spec, target, type, init) {
   const t = `${type}`;
@@ -113,7 +113,7 @@ const CONVERT = {
   strOrNull, targets: (v) => Array.from(v ?? []),
 };
 function eventClass(name, Parent, members, extra = {}, options = {}) {
-  const from = eventSpecs.get(Parent), spec = { state: { ...from.state }, keys: from.keys.concat(members.map((m) => m[0])), convert: { ...from.convert }, proto: null };
+  const from = eventSpecs.get(Parent), spec = { state: { ...from.state }, keys: from.keys.concat(members.map((m) => m[0])), convert: { __proto__: null, ...from.convert }, proto: null };
   for (const [key, conv, def] of members) { spec.state[key] = def; spec.convert[key] = CONVERT[conv]; }
   const C = { [name]: class extends Parent {
     constructor(type, init = undefined) {
