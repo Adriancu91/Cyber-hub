@@ -1,1 +1,1 @@
-liber · ultima sarcină: std pasul 6 (foi de calcul, PDF cu typst) pe wip/tuf-std-calc (2026-12-16 18:08)
+liber · ultima sarcină: rândul 7 (documentele suitei, 5.1–5.3) pe wip/tuf-office-std (2026-12-16 20:02)

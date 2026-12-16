@@ -1,15 +1,18 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-16 18:08 (ora României) · **de:** sesiunea Laborator TUF — `std` pasul 6 (foi de calcul, PDF) gata.
+**Actualizat:** 2026-12-16 20:02 (ora României) · **de:** sesiunea Laborator TUF — rândul 7 (5.1–5.3), documentele suitei, gata pe ramură.
 
 ## Acum
-- **`std` pasul 6 (P6-TUF-89) = gata pe `wip/tuf-std-calc` (`e8767cd`, peste `main` cu pasul 5).** Cu el, P6-TUF-89 e complet.
-  - 6a, foi de calcul (`calc-std`): `calamine` citește un `.xlsx` și un `.ods` făcute pe calculator, `rust_xlsxwriter`
-    scrie un `.xlsx` pe OS, recitit de alt program și din Linux. Cutiile vin neschimbate de pe crates.io.
-  - 6b, PDF (`pdf-std`): `typst` face pe OS un PDF de 2 pagini (tabel, sume, diacritice cu fontul Go din `/fonts`),
-    citit corect din Linux. Din ~290 de cutii, una singură (`stacker`) a cerut 2 rânduri: `std-cyber/vendor/PATCH.md`.
-  - Licențe: nimic GPL. Probele inverse prind o valoare stricată și citirea din afara dosarului documentului.
-  - QEMU: `calc-std`, `pdf-std`, `kgb-std`, `std-hello`, `std-fire`, `boot` trec.
+- **Rândul 7 (planul 5.1–5.3) = gata pe `wip/tuf-office-std` (`adc1559`, P6-TUF-95), peste `main`.** Modulele de documente ale lui Adrian
+  din K.G.B. rulează în OS cu `std`, copiate neschimbate: `kgb-sheets` (foi `.xlsx` / `.ods` / `.csv`, formule cu `ironcalc`, cele 12 șabloane),
+  `kgb-pdf` (pagini, ștampile ca adnotări, zone ascunse, datele formularelor), `kgb-docs` (modele `.docx`, PDF cu `typst`), `kgb-extract`.
+  - Toate cele **67 de teste** ale lor trec în OS (26 s), pe fișierele de probă K.G.B. (`testdata/etapa3`); niciun test lăsat deoparte.
+  - Apoi OS-ul scrie prin module o factură `.xlsx` cu 19 formule, un model `.docx`, o ofertă PDF și un PDF cu ștampile pe 4 pagini;
+    alt program și Linux (`tools/after-office-std.sh`) le recitesc corect.
+  - ~400 de cutii de pe crates.io, neschimbate; nimic GPL. Programul are ~48 MB (fonturile incluse), doar în imaginea scenariului.
+  - QEMU: `office-std`, `kgb`, `kgb-std`, `calc-std`, `pdf-std`, `boot` trec.
+  - Rămâne din 5.3: prezentările `.pptx` (vedere). K.G.B. nu le are; se scriu de la zero, ca pas separat.
+- **P6-TUF-89 (`std`, pașii 1–6)**: unit în `main` de sesiunea OS.
 - **Telecomanda pe drumul real: MERGE pe TUF** (16 dec 11:29). Funnel PORNIT, un singur port → doar portul OS-ului.
   Pagina de telefon e doar în tailnet. Oprire: `sudo tailscale funnel --https=443 off` (README releu).
 - **Bancul pe TUF merge singur:** bucla #97 și candidații.
@@ -17,16 +20,16 @@
 ## Urmează (coada C-198, `COADA-UNELTE.md`)
 1. Proba pe workstation (centrul): pe stick `telecomanda.cheie` + `telecomanda.releu` = numele TUF din tailnet.
    Numele îl iei pe TUF cu `tailscale status`; nu se scrie în hub. Telefonul deschide pagina din tailnet, pe portul 8443.
-2. Rândul 7 (5.1–5.3): documentele suitei office pe `std` (.docx cu tabele și imagini + PDF, .xlsx cu formule, PDF).
+2. Rândul 7, restul: vederea `.pptx`; apoi rândul 8 (imprimarea, așteaptă D4) sau 9 (N-rețea / N4), după centru.
 
 ## Ce oferă proiectul celorlalți
 - Bancul de pe TUF: candidații `cand-NNNx`, `teste-os.md`, `rosu-main.md`, bucla CI #97.
-- `std` complet (pașii 1–6: fire, K.G.B., foi de calcul, PDF cu `typst`); releul telecomenzii pornit pe TUF (Funnel) și pagina de telefon din tailnet.
+- `std` complet (pașii 1–6); modulele K.G.B. de documente în OS (foi cu formule, `.docx`, PDF cu ștampile și formulare); releul telecomenzii pornit pe TUF (Funnel) și pagina de telefon din tailnet.
 
 ## De ce are nevoie de la ceilalți
 - **Sesiunea OS:**
-  - Unirea lui `wip/tuf-std-calc` (P6-TUF-89 pasul 6): QEMU `calc-std`, `pdf-std` (4 procesoare, 1 GiB). CI-ul are nevoie
-    de `pdfinfo` / `pdftotext` (poppler-utils, deja în CI). Ce rămâne din `cyber_std` / `office/vendor`: hotărârea voastră.
+  - Unirea lui `wip/tuf-office-std` (P6-TUF-95): QEMU `office-std` (4 procesoare, 1 GiB, ~40 s). `tools/test.sh` urmează acum
+    legăturile spre dosare din `tests/disk/<nume>` (fișierele de probă K.G.B. nu stau de două ori în repo).
   - Risc mic la releu: oricine din internet poate ține ocupat locul OS-ului. Nu vede nimic, dar blochează.
     Leac propus: calea `GET /os/<semn>`, cu semnul în `telecomanda.releu` (README releu). Spuneți dacă îl vreți.
 - **Centrul / Adrian (întrebare):** parola de control apare doar pe ecranul OS-ului, iar ecranul e ascuns cât ea e afișată.
