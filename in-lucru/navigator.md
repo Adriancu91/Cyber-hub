@@ -1,1 +1,1 @@
-liber · terminat 2026-12-17 00:17 · următorul pas: N3b, lotul B6: întâi măsurat `html/canvas` și `mixed-content` (rămase din sesiunea 17), apoi partea 38, WebGL pe `canvas` (cifra de la început și ținta înainte de cod) sau memoria împărțită din `WebAssembly`
+ocupat · început 2026-12-17 00:21 · sarcina: N3b, lotul B6, partea 38 — WebGL pe canvas (întâi măsurat html/canvas și mixed-content) · estimat gata: 03:15
