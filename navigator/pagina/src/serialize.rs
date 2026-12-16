@@ -28,6 +28,7 @@ const MARK: &str = " customelementregistry=\"\"";
 
 /// HTML text of the node (`outer`) or of its children. `shadows`: elements whose shadow root is written too, with the root
 /// and the opening tag for it. `marked` (sorted): elements that get the attribute `customelementregistry`.
+#[inline(never)]
 pub fn html_with<P: Pagina>(p: &mut P, n: Node, outer: bool, shadows: &[(Node, Node, String)], marked: &[Node]) -> String {
     enum Work {
         Node(Node),
@@ -132,6 +133,7 @@ fn escape_xml(s: &str, attr: bool, out: &mut String) {
 }
 
 /// XML text of the node (`outer`) or of its children. `None` = nested too deep.
+#[inline(never)]
 pub fn xml<P: Pagina>(p: &mut P, n: Node, outer: bool, marked: &[Node]) -> Option<String> {
     let mut out = String::new();
     let mut scope: Vec<(String, String)> = alloc::vec![("xml".into(), XML_NS.into())];

@@ -183,7 +183,10 @@ function plainElement(doc, ns, prefix, local, is) {
   return s;
 }
 /** Element made by `createElement` (`sync`), the parser's fragments or a clone. */
-function createElementIn(doc, ns, prefix, local, is, sync, reg = registryOf(S(wrap(doc)))) {
+function createElementIn(doc, ns, prefix, local, is, sync, reg) {
+  // (Without a definition and without other registries there is nothing to look for.)
+  if (!X.customElementsUsed) return createWith(null, null, doc, ns, prefix, local, is, sync);
+  if (reg === undefined) reg = registryOf(S(wrap(doc)));
   const def = definitionFor(reg, ns, local, is), s = createWith(def, reg, doc, ns, prefix, local, is, sync);
   if (X.scopedUsed && !(def && sync)) giveRegistry(s, reg);
   return s;
