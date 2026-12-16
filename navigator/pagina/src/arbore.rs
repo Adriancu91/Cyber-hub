@@ -277,6 +277,9 @@ impl Pagina for Arbore {
             self.world.fields.push((el, value.map(String::from)));
         }
     }
+    fn field_text(&self, el: Node) -> Option<&str> {
+        self.world.fields.iter().rev().find(|f| f.0 == el)?.1.as_deref()
+    }
     fn field_checked(&self, el: Node) -> Option<bool> {
         self.at(el).and_then(|i| i.checked)
     }

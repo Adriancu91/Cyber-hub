@@ -640,3 +640,8 @@ function startScript(s, parser) {
   if (parser) doc.parserScript = (doc.parserScript ?? 0) + 1;
   try { S(doc.view).api.run(childText(s), undefined, undefined, scriptTag(s)); } finally { doc.currentScript = before; if (parser && doc.parserScript > 0) doc.parserScript--; }
 }
+
+// The old colours of the page, kept on its `<body>`.
+for (const [prop, attr] of [['fgColor', 'text'], ['bgColor', 'bgcolor'], ['linkColor', 'link'], ['vlinkColor', 'vlink'], ['alinkColor', 'alink']]) {
+  mixin([Document], { get [prop]() { const { body } = D(this).self; return body === null || S(body).local !== 'body' ? '' : hAttr(S(body).id, attr) ?? ''; }, set [prop](v) { const { body } = D(this).self; if (body !== null && S(body).local === 'body') changeAttr(S(body), null, null, attr, strNullEmpty(v)); } });
+}

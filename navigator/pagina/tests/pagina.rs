@@ -984,3 +984,13 @@ fn times_and_locks() {
     let at = |x: &str| log.iter().position(|l| l == x).unwrap();
     assert!(at("x exclusive") < at("liber null") && at("gata") < at("al doilea"), "{log:?}");
 }
+
+/// `innerText` gives what is seen; properties follow the attributes by the rules of the standard; `:dir()`.
+#[test]
+fn seen_text_and_reflected_attributes() {
+    let mut p = open("<div id=a>  unu <b> doi</b><br> trei <p>patru</p><span hidden>nu</span>cinci<script>1</script><table><tr><td>a<td>b<tr><td>c</table></div>\
+        <form id=f method=POST enctype=x><input id=i maxlength=' 12x' size=0 dir=auto value='שלום'><textarea id=t rows=-1></textarea></form><p id=d translate=no data-to-string=5><i>x</i></p><script>\
+        console.log(JSON.stringify(a.innerText)); console.log(f.method, f.enctype, i.maxLength, i.size, t.rows, t.cols, i.dir, i.matches(':dir(rtl)'), d.matches(':dir(rtl)'));\
+        try { i.maxLength = -5 } catch (e) { console.log(e.name) } t.rows = 0; d.firstChild.outerText = 'u\\nv'; console.log(t.getAttribute('rows'), d.innerHTML, d.translate, d.dataset.toString, document.body.translate);</script>");
+    assert_eq!(lines(&mut p), [r#""unu doi\ntrei\n\npatru\n\ncinci\na\tb\nc""#, "post application/x-www-form-urlencoded 12 20 2 20 auto true false", "IndexSizeError", "2 u<br>v false 5 true"]);
+}

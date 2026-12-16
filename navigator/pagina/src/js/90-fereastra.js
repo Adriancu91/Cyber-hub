@@ -183,7 +183,7 @@ class Location {
   constructor() { illegal(); }
   get href() { placeOf(this); return S(document).url; }
   set href(v) { placeOf(this); navigate(str(v), early()); }
-  get origin() { placeOf(this); const m = urlParts(); return m[2] === undefined ? 'null' : `${m[1]}//${m[2]}`; }
+  get origin() { placeOf(this); if (S(document).url.startsWith('blob:')) return originOfUrl(S(document).url); const m = urlParts(); return m[2] === undefined ? 'null' : `${m[1]}//${m[2]}`; }
   get protocol() { placeOf(this); return urlParts()[1]; }
   set protocol(v) {
     placeOf(this);
@@ -614,7 +614,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     self: () => me, parent: () => (frame?.parent ? windowSeenBy(S(document), frame.parent) : me), frames: () => me, length: () => childFrames(S(document)).length, event: () => S(win).event, performance: () => performance, screen: () => screen, visualViewport: () => visualViewport, scheduler: () => scheduler,
     innerWidth: () => size(0), innerHeight: () => size(1), outerWidth: () => size(0), outerHeight: () => size(1), devicePixelRatio: () => 1,
     scrollX: () => hScroll(null)[0], scrollY: () => hScroll(null)[1], pageXOffset: () => hScroll(null)[0], pageYOffset: () => hScroll(null)[1], screenX: () => place(2), screenY: () => place(3),
-    screenLeft: () => place(2), screenTop: () => place(3), locationbar: bar('location'), menubar: bar('menu'), personalbar: bar('personal'), scrollbars: bar('scroll'), statusbar: bar('status'), toolbar: bar('tool'), origin: () => location.origin, clientInformation: () => navigator,
+    screenLeft: () => place(2), screenTop: () => place(3), locationbar: bar('location'), menubar: bar('menu'), personalbar: bar('personal'), scrollbars: bar('scroll'), statusbar: bar('status'), toolbar: bar('tool'), origin: () => originText(S(document)), clientInformation: () => navigator,
   };
   for (const k in replaceable) {
     oDefine(win, k, { get: replaceable[k], set(v) { oDefine(win, k, { value: v, writable: true, enumerable: true, configurable: true }); }, enumerable: true, configurable: true });

@@ -114,7 +114,7 @@ const CONVERT = {
   window: (v) => { if (v === null || v === undefined) return null; if (!branded(v) || !S(v).api) throw new TypeError('not a Window'); return v; },
   element: (v) => { if (v === null || v === undefined) return null; if (!branded(v) || S(v).k !== ELEMENT) throw new TypeError('not an Element'); return v; },
   disposition: (v) => { const t = str(v); if (t !== 'enforce' && t !== 'report') throw new TypeError(`'${t}' is not a disposition`); return t; },
-  strOrNull, targets: (v) => Array.from(v ?? []),
+  strOrNull, usv: (v) => usv(v), targets: (v) => Array.from(v ?? []),
 };
 function eventClass(name, Parent, members, extra = {}, options = {}) {
   const from = eventSpecs.get(Parent), spec = { state: { ...from.state }, keys: from.keys.concat(members.map((m) => m[0])), convert: { __proto__: null, ...from.convert }, proto: null };
@@ -223,11 +223,11 @@ const MessageEvent = eventClass('MessageEvent', Event, [['data', 'any', null], [
   },
 });
 const HashChangeEvent = eventClass('HashChangeEvent', Event, [['oldURL', 'str', ''], ['newURL', 'str', '']]);
-const StorageEvent = eventClass('StorageEvent', Event, [['key', 'strOrNull', null], ['oldValue', 'strOrNull', null], ['newValue', 'strOrNull', null], ['url', 'str', ''], ['storageArea', 'any', null]], {
+const StorageEvent = eventClass('StorageEvent', Event, [['key', 'strOrNull', null], ['oldValue', 'strOrNull', null], ['newValue', 'strOrNull', null], ['url', 'usv', ''], ['storageArea', 'any', null]], {
   initStorageEvent(type, bubbles = false, cancelable = false, key = null, oldValue = null, newValue = null, url = '', storageArea = null) {
     if (arguments.length < 1) few(1, arguments.length);
     const s = S(this);
-    if (initEvent(s, type, bubbles, cancelable)) Object.assign(s, { key: strOrNull(key), oldValue: strOrNull(oldValue), newValue: strOrNull(newValue), url: str(url), storageArea });
+    if (initEvent(s, type, bubbles, cancelable)) Object.assign(s, { key: strOrNull(key), oldValue: strOrNull(oldValue), newValue: strOrNull(newValue), url: usv(url), storageArea });
   },
 });
 eventClass('PopStateEvent', Event, [['state', 'any', null], ['hasUAVisualTransition', 'bool', false]]);

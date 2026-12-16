@@ -224,6 +224,10 @@ pub trait Pagina {
     /// What a field holds now, when a script or the user has changed it: from here on this is shown, not what the
     /// attributes say (`None` = the attributes again). `checked` is for check boxes, radio buttons and options.
     fn set_field(&mut self, _el: Node, _value: Option<&str>, _checked: Option<bool>, _indeterminate: bool) {}
+    /// The last `value` of `set_field` (for `:dir()` of a field with `dir=auto`).
+    fn field_text(&self, _el: Node) -> Option<&str> {
+        None
+    }
     /// The last `checked` of `set_field`.
     fn field_checked(&self, _el: Node) -> Option<bool> {
         None
