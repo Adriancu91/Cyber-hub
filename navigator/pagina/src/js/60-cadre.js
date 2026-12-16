@@ -20,6 +20,8 @@ function sandboxFor(s) {
   const list = lower(own).split(/[\t\n\f\r ]+/);
   return new Set(up ? list.filter((x) => up.has(x)) : list);
 }
+/** The tokens of one more `sandbox` directive. */
+const boxWith = (box, words) => new Set(words.map(lower).filter((x) => box === undefined || box.has(x)));
 function putSandbox(d, box) {
   d.sandbox = box;
   if (box && !box.has('allow-same-origin')) d.origin = `null:${d.id}`;
@@ -175,6 +177,7 @@ function createFrame(s) {
   let w;
   try { w = makeWindow(s, blankDocument(), 'about:blank', 'text/html', false); } catch (x) { if (x instanceof RangeError) return; throw x; }
   putSandbox(S(S(w).api.document), sandboxFor(s));
+  if (d.csp) setPolicies(S(S(w).api.document), copyPolicies(d));
   if (!S(S(w).api.document).origin.startsWith('null:')) S(S(w).api.document).shares = d;
   s.stands = s.targetName = undefined;
   holdWindow(s, w);
@@ -238,6 +241,7 @@ function goFrame(s, url, first, how = {}) {
     const code = decodeURIComponent(url.slice(11)), w = s.frame;
     if (!reaches(how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), S(S(w).api.document)) || !allows(S(S(w).api.document), 'allow-scripts')) return;
     // (Whatever starts after it takes its place.)
+    if (X.policed && goingStops(how.by, url, false, how.by === (s.tab ? null : docState(s)) ? s : null)) return;
     const turn = s.going ?? (s.going = { script: true });
     addTimer(() => { if (s.going !== turn && turn.script) return; if (turn.script) s.going = null; if (S(w).dead) return; const r = S(w).api.evaluate(code); if (typeof r === 'string') queueFrame(s, S(S(w).api.document).url, r, 'text/html', { ...how, replace: true, script: true }); }, 0, false, []);
     return;
@@ -265,10 +269,13 @@ function queueFrame(s, url, text, contentType, how = {}) {
   // Nothing starts from the last events of a page on its way out.
   if (s.leaving) return;
   if (text === null && url.startsWith('about:blank')) { text = ''; contentType = 'text/html'; }
+  // (Addresses that are not brought over the network do not come by `doFetch`.)
+  const stopped = X.policed && !s.tab && /^(?:data|blob):/.test(url) && policyStops(docState(s), { dest: s.local }, hUrlParse(url, null) ?? [], url);
+  if (stopped) text = '';
   if (!S(s.frame).initial && !how.script) { s.leaving = true; try { askLeave(s.frame); } finally { s.leaving = false; } if (!holderWaits(s)) return; }
   // A newer address takes the place of one that has not come yet.
   if (s.going) { X.frames.delete(s.going.id); s.going.stop?.(); }
-  const f = { id: ++X.frameId, s, url, text, contentType, around: s.tab ? [] : originsAround(s), box: s.tab ? s.box : sandboxFor(s), by: how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), method: how.method ?? 'GET', bytes: how.bytes ?? null, type: how.type, policy: how.policy ?? '', user: how.user ?? false, reload: how.reload ?? false, entry: how.entry ?? (how.reload ? s.entry : null), replace: how.replace ?? false, script: how.script ?? false };
+  const f = { id: ++X.frameId, s, url, text, contentType, around: s.tab ? [] : originsAround(s), box: s.tab ? s.box : sandboxFor(s), by: how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), method: how.method ?? 'GET', bytes: how.bytes ?? null, type: how.type, policy: how.policy ?? '', user: how.user ?? false, reload: how.reload ?? false, entry: how.entry ?? (how.reload ? s.entry : null), replace: how.replace ?? false, script: how.script ?? false, form: how.form ?? false, stopped };
   if (s.tab && url.startsWith('about:')) s.from = S(S(caller()).api.document);
   s.going = f;
   X.frames.set(f.id, f);
@@ -282,6 +289,7 @@ function openFrame(token, ok, contentType, url) {
   const f = X.frames.get(token);
   X.frames.delete(token);
   if (!frameWaits(f)) { if (f && f.s.going === f) f.s.going = null; return null; }
+  if (f.stopped) ok = false;
   const { s, answer } = f, type = ok ? f.contentType ?? contentType : 'text/html', address = f.text === null && url ? url : f.url;
   if (!S(s.frame).initial) {
     if (!f.entry && !f.replace) keepNested(s); else if (f.entry && !f.reload) keepNested(s);
@@ -298,9 +306,10 @@ function openFrame(token, ok, contentType, url) {
   const same = inherits || address.startsWith('blob:null/') || /^(?:blob:)?([a-z]+:\/\/[^/?#]*)/.exec(address)?.[1] === originOf(S(S(old).api.document));
   // (The sandbox is the one from when the way here began.)
   let { box } = f;
-  const policies = answer ? policiesIn(headerOf(answer.headers, 'content-security-policy')) : [];
+  const local = /^(?:about|blob|data):/.test(address), old0 = S(S(old).api.document);
+  const policies = answer && !local ? policiesFrom(answer.headers, address) : !ok ? [] : f.entry?.policies ?? copyPolicies(f.script ? old0 : address.startsWith('blob:') ? blobAt(address)?.by ?? from : from) ?? [];
   let cspBox = inherits ? from.cspBox : undefined;
-  for (const p of policies) if (p.sandbox) cspBox = new Set(p.sandbox.filter((x) => cspBox === undefined || cspBox.has(x)));
+  if (!local) for (const p of policies) if (p.dirs.sandbox && !p.report) cspBox = boxWith(cspBox, p.dirs.sandbox);
   if (cspBox) box = new Set([...cspBox].filter((x) => box === null || box.has(x)));
   const opaque = !ok || (box !== null && !box.has('allow-same-origin'));
   if (S(old).initial && (opaque ? ok && originOf(S(S(old).api.document)).startsWith('null:') : same)) {
@@ -328,6 +337,9 @@ function openFrame(token, ok, contentType, url) {
   if (answer) { d.referrer = answer.referrer ?? ''; d.policy = headerPolicy(headerOf(answer.headers, 'referrer-policy')); d.modified = headerOf(answer.headers, 'last-modified'); d.refresh = headerOf(answer.headers, 'refresh'); d.keyed = /^\s*\?1\s*(?:;|$)/.test(headerOf(answer.headers, 'origin-agent-cluster') ?? '') && S(s.frame).api.document.defaultView.isSecureContext; }
   else { d.policy = policyOf(from); d.referrer = referrerText(referrerUrl(f.by), f.policy || policyOf(f.by), hUrlParse(/^https?:/.test(address) ? address : referrerUrl(f.by), null) ?? []) ?? ''; }
   d.cspBox = cspBox;
+  if (local) s.entry.policies = policies;
+  if (answer) { d.status = answer.status; d.endpoints = endpointsIn(answer.headers, address); } else d.endpoints = from.endpoints;
+  if (policies.length) setPolicies(d, policies);
   if (inherits && d.origin !== undefined && !d.origin.startsWith('null:')) d.shares = from;
   if (s.tab) hTabShows(s.tab, doc);
   S(s.frame).initial = false;
@@ -377,6 +389,7 @@ function newTab(from, name, linked) {
   const blank = S(S(w).api.document);
   if (!linked) blank.origin = `null:${blank.id}`; else blank.shares = d;
   putSandbox(blank, t.box);
+  if (d.csp) setPolicies(blank, copyPolicies(d));
   S(w).initial = true;
   S(w).around = [];
   t.at = 0;

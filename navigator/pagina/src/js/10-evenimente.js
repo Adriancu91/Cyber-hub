@@ -112,6 +112,7 @@ const CONVERT = {
   target: (v) => { if (v === null || v === undefined) return null; if (!branded(v) || !('listeners' in S(v))) throw new TypeError('not an EventTarget'); return v; },
   window: (v) => { if (v === null || v === undefined) return null; if (!branded(v) || !S(v).api) throw new TypeError('not a Window'); return v; },
   element: (v) => { if (v === null || v === undefined) return null; if (!branded(v) || S(v).k !== ELEMENT) throw new TypeError('not an Element'); return v; },
+  disposition: (v) => { const t = str(v); if (t !== 'enforce' && t !== 'report') throw new TypeError(`'${t}' is not a disposition`); return t; },
   strOrNull, targets: (v) => Array.from(v ?? []),
 };
 function eventClass(name, Parent, members, extra = {}, options = {}) {
@@ -594,7 +595,9 @@ function handlerValue(s, self, name) {
     if (!view || !allows(S(S(view).api.document), 'allow-scripts')) return null;
     const params = s.api !== undefined && name === 'error' ? 'event, source, lineno, colno, error' : 'event';
     const isEl = s.k === ELEMENT, owner = isEl && s.ns === HTML && WITH_FORM.has(s.local) ? formOf(s) : null, scopes = isEl ? `with (document) ${owner ? 'with (form) ' : ''}with (element) ` : '';
-    const make = new (S(view).api.Function)('document', 'element', 'form', `${scopes}return function on${name}(${params}) {\n${h.value}\n};`);
+    let make;
+    X.compiling = true;
+    try { make = new (S(view).api.Function)('document', 'element', 'form', `${scopes}return function on${name}(${params}) {\n${h.value}\n};`); } finally { X.compiling = false; }
     h.value = make(isEl ? wrap(hOwner(s.id)) : undefined, isEl ? wrap(s.id) : undefined, owner ?? undefined);
     return h.value;
   } catch (x) {

@@ -18,7 +18,7 @@ class URL {
   static createObjectURL(blob) {
     if (arguments.length < 1) few(1, arguments.length);
     const s = blobArg(blob), id = `blob:${originText(S(document))}/${uuid()}`;
-    X.blobs.set(id, s);
+    X.blobs.set(id, X.policed ? { ...s, by: { csp: copyPolicies(S(document)) } } : s);
     hBlobKeep(id, s.type, s.bytes.slice().buffer);
     return id;
   }
@@ -992,6 +992,8 @@ function doFetch(r, end) {
     if (p === null) { later({ error: 'bad address' }); return; }
     urls.push(url);
     const scheme = p[PROTOCOL];
+    if (X.policed && policyStops(nav ? (r.top ? null : r.inside) : r.doc, r, p, urls[0], hops)) { later({ error: 'the policy of the page (CSP)', policy: true }); return; }
+    if (X.policed && r.form && goingStops(r.doc, url, true, null, hops, urls[0])) { later({ error: 'the policy of the page (CSP)', policy: true }); return; }
     if (scheme === 'data:') {
       const x = readData(url);
       if (typeof x === 'string') { later({ error: x }); return; }
@@ -1309,6 +1311,7 @@ function syncFetch(s, bytes) {
   for (let i = 0; i < 20; i++) {
     const p = hUrlParse(url, null);
     if (p[PROTOCOL] === 'data:' || p[PROTOCOL] === 'blob:') { fail('NetworkError', 'Not for synchronous requests'); }
+    if (X.policed && policyStops(S(document), { dest: '' }, p, s.url, i)) { s.ready = 4; fail('NetworkError', 'The policy of the page (CSP) does not allow it'); }
     const a = p[ORIGIN] === originText(S(document)) || p[PROTOCOL] === 'file:' ? hRequestNow(method, url.replace(/#.*$/s, ''), [...s.headers, ['Accept', '*/*'], ...syncHeaders(url, method, p)].map(([k, v]) => `${k}: ${v}`).join('\n'), bytes ? bytes.slice().buffer : null, true, 0, 'default', partitionOf(S(document))) : null;
     if (a === null) { s.ready = 4; fail('NetworkError', 'The request failed'); }
     const headers = a[2] === '' ? [] : a[2].split('\n').map((l) => { const k = l.indexOf(':'); return [l.slice(0, k), trimValue(l.slice(k + 1))]; });

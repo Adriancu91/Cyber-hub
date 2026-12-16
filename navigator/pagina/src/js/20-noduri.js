@@ -257,10 +257,11 @@ function inserted(ids, parent) {
   if (!X.customElementsUsed && !X.shadowsUsed && ids.length === 1 && hFirst(ids[0]) === null) {
     // One node alone, the usual case: only a script or a frame has something to do.
     const w = wrappers[ids[0]], l = w ? S(w).local : undefined;
-    if (l !== 'script' && l !== 'iframe' && l !== 'frame' && l !== 'details' && l !== 'link') return;
+    if ((!X.policed || l === undefined) && l !== 'meta' && l !== 'script' && l !== 'iframe' && l !== 'frame' && l !== 'details' && l !== 'link') return;
   }
   if (!X.customElementsUsed && !ids.some((id) => hKind(id) === ELEMENT)) return;
   if (!connected(parent)) return;
+  if (X.policed) policedNodes(ids); else for (const id of ids) if (hKind(id) === ELEMENT && (hName(id)[2] === 'meta' || (hFirst(id) !== null && hByTag(id, 'meta').length > 0))) { policedNodes(ids); break; }
   // Scripts and frames start in tree order, when every node is already in its place ("post-connection steps").
   const todo = [];
   const look = (id) => {

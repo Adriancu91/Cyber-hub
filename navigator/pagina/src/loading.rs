@@ -325,7 +325,11 @@ impl<P: Pagina + 'static> Page<P> {
     /// Asks for an address; the answer goes through `arrived`, maybe at once.
     fn ask(&mut self, what: What, url: String) {
         if is_local(&url) {
-            let r = self.engine().host_mut().load(&url);
+            let allowed = match self.bring_args(&what) {
+                Some((kind, a, b, el)) => self.hook("mayBring", &[V::String(kind.into()), V::String(url.clone()), a, b, el]) != V::Bool(false),
+                None => true,
+            };
+            let r = if allowed { self.engine().host_mut().load(&url) } else { None };
             self.loader.arrived.push_back((what, r));
             return;
         }
@@ -333,16 +337,9 @@ impl<P: Pagina + 'static> Page<P> {
         let id = self.loader.count;
         if self.page().requests_all() {
             // The rules of requests are the prelude's: it asks the page engine, follows redirects, and gives the file back.
-            let (kind, a, b, el) = match &what {
-                What::Script(s) => ("script", V::Null, V::Null, self.loader.scripts.iter().find(|x| x.id == *s).map(|x| x.el)),
-                What::Module(key) => {
-                    let el = self.loader.graphs.iter().filter(|g| g.seen.contains(key)).find_map(|g| if let Owner::Script(s) = g.owner { self.loader.scripts.iter().find(|x| x.id == s).map(|x| x.el) } else { None });
-                    ("module", V::JsObject(key.0), V::Number(key.2 as f64), el)
-                }
-                What::Frame(token, _) => ("frame", V::Number(*token as f64), V::Null, None),
-            };
+            let Some((kind, a, b, el)) = self.bring_args(&what) else { return };
             self.loader.asked.insert(id, what);
-            self.hook("bring", &[V::Number(id as f64), V::String(kind.into()), V::String(url), a, b, el.map_or(V::Null, |n| V::Number(n as f64))]);
+            self.hook("bring", &[V::Number(id as f64), V::String(kind.into()), V::String(url), a, b, el]);
             return;
         }
         if self.page_mut().load_later(id, &url) {
@@ -351,6 +348,19 @@ impl<P: Pagina + 'static> Page<P> {
             let r = self.page_mut().load(&url);
             self.loader.arrived.push_back((what, r));
         }
+    }
+
+    /// What the prelude has to know about a file: its kind; for modules their window and kind, for frames their number; the
+    /// script element that asks for it. `None` = its script is gone.
+    fn bring_args(&self, what: &What) -> Option<(&'static str, V, V, V)> {
+        let l = &self.loader;
+        let el = |n: Option<Node>| n.map_or(V::Null, |n| V::Number(n as f64));
+        let of = |s: u32| l.scripts.iter().find(|x| x.id == s).map(|x| x.el);
+        Some(match what {
+            What::Script(s) => ("script", V::Null, V::Null, el(Some(of(*s)?))),
+            What::Module(key) => ("module", V::JsObject(key.0), V::Number(key.2 as f64), el(l.graphs.iter().filter(|g| g.seen.contains(key)).find_map(|g| if let Owner::Script(s) = g.owner { of(s) } else { None }))),
+            What::Frame(token, _) => ("frame", V::Number(*token as f64), V::Null, V::Null),
+        })
     }
 
     fn arrive(&mut self, what: What, r: Option<Resource>) {

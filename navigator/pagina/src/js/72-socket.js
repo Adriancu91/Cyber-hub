@@ -19,6 +19,7 @@ class WebSocket extends EventTarget {
     Object.assign(s, { socket: id, url: href, ready: 0, protocol: '', binary: 'blob', buffered: 0, self: this, window: win });
     X.sockets.set(id, s);
     const at = href.replace(/^ws/, 'http');
+    if (X.policed && policyStops(S(document), { dest: '' }, hUrlParse(href, null), href)) { addTimer(() => socketEvent(id, 'close', 1006, '', false), 0, false, []); return; }
     if (mixed({ doc: S(document), dest: '' }, at)) { hLog(`${href}: a page brought safely does not use plain ws`); addTimer(() => socketEvent(id, 'close', 1006, '', false), 0, false, []); return; }
     hSocketOpen(id, href, list.join(', '), originText(S(document)), cookieSide({ doc: S(document), method: 'GET' }, [at]));
   }

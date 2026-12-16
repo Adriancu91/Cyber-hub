@@ -339,6 +339,9 @@ pub struct Vm {
     pub outer: ObjId,
     /// The site of a realm, by its global object: between different ones an `outer` object shows only its narrow side.
     pub sites: BTreeMap<ObjId, u32>,
+    /// By global object: who is asked before a text becomes a program there (`guard` of the prelude). `None` = nobody is
+    /// left to ask (the realm was released): the answer is no.
+    pub guards: BTreeMap<ObjId, Option<ObjId>>,
     pub global_env: EnvId,
     pub global_lex: GlobalLex,
     pub intr: Intrinsics,
@@ -488,6 +491,7 @@ impl Vm {
             global: ObjId(0),
             outer: ObjId(0),
             sites: BTreeMap::new(),
+            guards: BTreeMap::new(),
             global_env: EnvId(0),
             global_lex: GlobalLex::default(),
             intr: Intrinsics::default(),
@@ -5808,6 +5812,7 @@ impl Vm {
             self.push(x);
             return Ok(());
         };
+        self.may_compile(&src)?;
         let ctx = crate::parser::EvalCtx {
             strict: flags & 1 != 0,
             new_target: flags & 4 != 0,
@@ -5837,6 +5842,15 @@ impl Vm {
         }
         self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), argc: 0, handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None, realm: self.cur_realm });
         Ok(())
+    }
+
+    /// HostEnsureCanCompileStrings: the prelude may forbid it in this realm (it throws).
+    pub fn may_compile(&mut self, text: &JsStr) -> Res<()> {
+        match self.guards.get(&self.global).copied() {
+            None => Ok(()),
+            Some(None) => self.throw("EvalError", "The page is gone"),
+            Some(Some(f)) => self.call(&Value::Obj(f), Value::Undefined, &[Value::Str(text.clone())]).map(|_| ()),
+        }
     }
 
     /// Indirect eval and other global code from a string (the Function constructor): runs to completion.
@@ -6846,6 +6860,7 @@ impl Vm {
         vals.extend(self.last_thrown.iter().cloned());
         vals.extend(self.imports.iter().filter(|x| !self.released.contains(&x.realm)).map(|x| x.promise()));
         vals.extend(self.sheet_maker.map(Value::Obj));
+        vals.extend(self.guards.values().flatten().copied().map(Value::Obj));
         vals.extend(self.rejected.iter().map(|x| Value::Obj(x.0)));
         vals.extend(self.handled_late.iter().map(|x| Value::Obj(x.0)));
         for m in self.modules.iter().filter(|m| !self.released.contains(&m.realm)) {
@@ -6952,6 +6967,9 @@ impl Vm {
             if r != 0 && !self.released.contains(&r) {
                 self.released.push(r);
                 self.released_now += 1;
+                if let Some(g) = self.guards.get_mut(&global) {
+                    *g = None;
+                }
             }
         }
     }
@@ -7005,6 +7023,7 @@ impl Vm {
             }
             if let Some(st) = self.realms.get_mut(r as usize) {
                 self.sites.remove(&st.global);
+                self.guards.remove(&st.global);
                 *st = RealmState { intr: Intrinsics::default(), global: ObjId(u32::MAX), outer: ObjId(u32::MAX), global_env: EnvId(u32::MAX), global_lex: GlobalLex::default(), template_cache: Vec::new(), regexp_statics: Default::default() };
                 self.free_realms.push(r);
                 for m in self.modules.iter_mut().filter(|m| m.realm == r) {
@@ -7368,6 +7387,15 @@ pub fn caller(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<
 pub fn set_site(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     if let (Some(g), Some(Value::Num(n))) = (args.first().and_then(slot_obj), args.get(1)) {
         vm.sites.insert(g, *n as u32);
+    }
+    Ok(Value::Undefined)
+}
+
+/// `guard(global, function)` of the prelude: `function(text)` is called before `eval` and `new Function` compile a text
+/// in that realm; what it throws stops them.
+pub fn set_guard(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    if let (Some(g), Some(f)) = (args.first().and_then(slot_obj), args.get(1).and_then(slot_obj)) {
+        vm.guards.insert(g, Some(f));
     }
     Ok(Value::Undefined)
 }

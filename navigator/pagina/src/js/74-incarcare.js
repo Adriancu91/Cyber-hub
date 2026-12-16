@@ -136,36 +136,20 @@ function bringFile(r, done) {
     else done({ ...a, bytes: a.bytes ?? new Uint8Array(0) });
   });
 }
-const CSP_HOST = /^(?:([a-z][a-z0-9+.-]*):\/\/)?(\*|(?:\*\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*)(?::(\d+|\*))?(\/.*)?$/;
-/** Does the source list of a Content-Security-Policy directive allow this origin? */
-function sourceAllows(list, self, o) {
-  const t = /^([a-z]+):\/\/([^:]*)(?::(\d+))?$/.exec(o);
-  return list.some((x) => {
-    if (x === "'self'") return o === self;
-    if (t === null) return false;
-    if (x === '*') return true;
-    if (/^[a-z][a-z0-9+.-]*:$/.test(x)) return x === `${t[1]}:` || (x === 'http:' && t[1] === 'https');
-    const m = CSP_HOST.exec(x);
-    if (!m) return false;
-    const scheme = m[1] ?? siteParts(self)?.[1];
-    if (scheme !== undefined && scheme !== t[1] && !(scheme === 'http' && t[1] === 'https')) return false;
-    if (m[2] !== '*' && (m[2].startsWith('*.') ? !t[2].endsWith(m[2].slice(1)) : m[2] !== t[2])) return false;
-    const usual = { http: '80', https: '443' }[t[1]], port = t[3] ?? usual;
-    return m[3] === '*' || (m[3] ?? usual) === port || (m[3] === '80' && port === '443');
-  });
-}
-/** The directives of the enforced policies: [{ name: [words] }]. */
-const policiesIn = (text) => (text === null ? [] : text.split(',').map((one) => {
-  const out = {};
-  for (const d of one.split(';')) { const [name, ...words] = d.trim().split(/[\t\n\f\r ]+/); if (name !== '' && !(lower(name) in out)) out[lower(name)] = words.map((w) => (w.startsWith("'") ? lower(w) : w.replace(/^[^/]*(?:\/\/[^/]*)?/, lower))); }
-  return out;
-}));
 /** May this answer be shown inside the pages around it (`frame-ancestors`, else `X-Frame-Options`)? */
 function frameAllowed(a, s) {
   const self = originOfUrl(a.url), around = [];
   for (let d = docState(s); d; d = d.view && S(d.view).frame ? docState(S(d.view).frame) : null) around.push(originOf(d));
-  const lists = policiesIn(headerOf(a.headers, 'content-security-policy')).map((p) => p['frame-ancestors']).filter(Boolean);
-  if (lists.length) return lists.every((l) => around.every((o) => sourceAllows(l.filter((x) => x !== "'none'"), self, o)));
+  const here = policiesFrom(a.headers, a.url), ok = (p) => around.every((o) => urlFits(p.dirs['frame-ancestors'], hUrlParse(o, null) ?? [], p.self));
+  let any = false, good = true;
+  for (const p of here) {
+    if (p.dirs['frame-ancestors'] === undefined) continue;
+    if (!p.report) any = true;
+    if (ok(p)) continue;
+    if (!p.report) good = false;
+    lateReports(a, p, 'frame-ancestors', s);
+  }
+  if (any) return good;
   const x = new Set((headerOf(a.headers, 'x-frame-options') ?? '').split(',').map((v) => lower(v.trim())).filter((v) => v !== ''));
   if (x.size > 1 && (x.has('deny') || x.has('sameorigin') || x.has('allowall'))) return false;
   if (x.has('deny')) return false;
@@ -186,18 +170,18 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el) => {
     f.stop = bringFile({
       cache: f.reload ? 'no-cache' : 'default',
       url, mode: 'navigate', dest: s.tab ? 'document' : s.local, method: f.method, headers: f.type ? [['Content-Type', f.type]] : [], bytes: f.bytes, doc: f.by, top: !!s.tab, inside: s.tab ? undefined : docState(s),
-      referrerPolicy: f.policy, user: f.user, origin: originText(f.by),
+      referrerPolicy: f.policy, user: f.user, origin: originText(f.by), form: f.form,
     }, (x) => {
       // (No content, or a file to keep: the old page stays.)
       if (x.error === undefined && (x.status === 204 || x.status === 205 || /^\s*attachment\b/i.test(headerOf(x.headers, 'content-disposition') ?? ''))) { X.frames.delete(a); if (s.going === f) s.going = null; give(false); return; }
       if (x.error === undefined && !s.tab && !frameAllowed(x, s)) x = { error: 'the page does not let itself be shown in a frame' };
-      if (x.error === undefined) f.answer = { headers: x.headers, referrer: x.referrer }; else hLog(`${url}: ${x.error}`);
+      if (x.error === undefined) f.answer = { headers: x.headers, referrer: x.referrer, status: x.status }; else hLog(`${url}: ${x.error}`);
       give(x.error === undefined, x);
     });
     return;
   }
   const s = el === null || el === undefined ? null : S(wrap(el)), cors = s ? hAttr(s.id, 'crossorigin') : null, policy = s ? lower(hAttr(s.id, 'referrerpolicy') ?? '') : '';
-  const r = { url, doc: kind === 'module' ? S(S(a).api.document) : docState(s), referrerPolicy: REFERRER_POLICIES.has(policy) ? policy : '' };
+  const r = { url, doc: kind === 'module' ? S(S(a).api.document) : docState(s), referrerPolicy: REFERRER_POLICIES.has(policy) ? policy : '', ...(s ? scriptFacts(s) : {}) };
   if (kind === 'module') Object.assign(r, { mode: 'cors', dest: b === 1 ? 'json' : b === 5 ? 'style' : b === 2 ? 'text' : 'script', credentials: cors !== null && lower(cors) === 'use-credentials' ? 'include' : 'same-origin' });
   else Object.assign(r, { mode: cors === null ? 'no-cors' : 'cors', dest: 'script', credentials: credentialsOf(s, cors) });
   r.origin = originText(r.doc);
@@ -210,13 +194,29 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el) => {
   });
 });
 
+/** What the policy wants to know of the element that asks for a file. */
+const scriptFacts = (s) => (X.policed ? { nonce: nonceOf(s), integrity: hAttr(s.id, 'integrity') ?? '', byParser: !!s.byParser } : {});
+/** A script or a module at an address that does not go over the network (`data:`, `blob:`). */
+if (!frame) hOn('mayBring', (kind, url, a, b, el) => {
+  if (!X.policed || kind === 'frame') return true;
+  const s = el === null || el === undefined ? null : S(wrap(el)), d = kind === 'module' ? S(S(a).api.document) : docState(s);
+  return !policyStops(d, { dest: kind !== 'module' ? 'script' : b === 1 ? 'json' : b === 5 ? 'style' : b === 2 ? 'text' : 'script', ...(s ? scriptFacts(s) : {}) }, hUrlParse(url, null) ?? [], url);
+});
+/** A page that was not shown: its own policy says where to tell it. */
+function lateReports(a, p, name, s) {
+  const d = { url: a.url, id: -1, csp: [p], referrer: a.referrer ?? '', status: a.status, view: null, origin: originOfUrl(a.url), fallbackBase: a.url }, above = S(docState(s).view);
+  const v = { 'document-uri': reportUrl(a.url), referrer: d.referrer, 'violated-directive': name, 'effective-directive': name, 'original-policy': p.text, disposition: p.report ? 'report' : 'enforce', 'blocked-uri': reportUrl(originText(docState(s))), 'status-code': a.status, 'script-sample': '' };
+  if (p.dirs['report-to'] === undefined) for (const t of p.dirs['report-uri'] ?? []) { const u = hResolve(t, a.url); if (u !== null) above.api.send(d, u, v); }
+}
+S(win).api.send = (d, u, v) => sendReport(d, u, 'application/csp-report', { 'csp-report': v }, 'no-cors');
+
 /** A script that a worker waits for (`importScripts`): { url, text }, or null. */
 function scriptNow(url) {
   const d = S(document), urls = [], r = { doc: d, dest: 'script', mode: 'no-cors', method: 'GET' };
   let policy = policyOf(d);
   for (let i = 0; i < 20; i++) {
     const p = hUrlParse(url, null);
-    if (p === null || !/^https?:$/.test(p[PROTOCOL]) || mixed(r, url)) return null;
+    if (p === null || !/^https?:$/.test(p[PROTOCOL]) || mixed(r, url) || (X.policed && policyStops(d, r, p, urls[0] ?? url, i))) return null;
     urls.push(url);
     const sent = [['Accept', '*/*']];
     const ref = contextHeaders(sent, r, { p, urls, origin: originText(d), method: 'GET', cors: false, policy });
@@ -292,6 +292,7 @@ function linkChanged(s) {
   if (url === null) { addTimer(() => tell(false), 0, false, []); return; }
   const go = sheet ? holdLoad(s) : () => {};
   const stop = bringFile({
+    ...(X.policed ? { nonce: nonceOf(s), integrity: as === 'script' || rel.includes('modulepreload') ? hAttr(s.id, 'integrity') ?? '' : '', early: later } : {}),
     url, mode: cors === null && !(early && as === 'font') ? 'no-cors' : 'cors', dest: sheet ? 'style' : as === 'fetch' ? '' : as, credentials: credentialsOf(s, cors), doc: d, origin: originText(d),
     referrerPolicy: REFERRER_POLICIES.has(policy) ? policy : '', headers: later ? [['Sec-Purpose', 'prefetch']] : [],
   }, (x) => {
@@ -325,6 +326,9 @@ if (!frame) {
   const headers = hHeaders() === '' ? [] : headerList(hHeaders());
   s.policy = headerPolicy(headerOf(headers, 'referrer-policy')); s.modified = headerOf(headers, 'last-modified'); s.refresh = headerOf(headers, 'refresh');
   s.keyed = /^\s*\?1\s*(?:;|$)/.test(headerOf(headers, 'origin-agent-cluster') ?? '') && /^https:/.test(s.url);
-  for (const p of policiesIn(headerOf(headers, 'content-security-policy'))) if (p.sandbox) s.cspBox = new Set(p.sandbox.filter((x) => s.cspBox === undefined || s.cspBox.has(x)));
+  s.endpoints = endpointsIn(headers, s.url);
+  const list = policiesFrom(headers, s.url);
+  for (const p of list) if (p.dirs.sandbox && !p.report) s.cspBox = boxWith(s.cspBox, p.dirs.sandbox);
+  setPolicies(s, list);
   if (s.cspBox) putSandbox(s, s.cspBox);
 }

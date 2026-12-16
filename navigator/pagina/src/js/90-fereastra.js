@@ -59,6 +59,8 @@ function unplanTimer() {
 /** A timer asked for by the page itself. */
 const pageTimer = (id) => { timers.get(id).page = true; return id; };
 const handlerArg = (f) => (typeof f === 'function' ? f : str(f));
+/** May this text be run later (`setTimeout('…')`)? */
+const laterStops = (f) => X.policed && typeof f !== 'function' && compileStops(str(f));
 function nextTimer() {
   const h = X.plan;
   while (h.length > 0) {
@@ -283,8 +285,9 @@ function navigate(v, replace = false, how = undefined) {
   if (u === null) fail('SyntaxError', `'${v}' is not a valid address`);
   if (u.includes('#') && u.split('#')[0] === old.split('#')[0]) { toFragment(u, replace || u === old); return; }
   if (tabHolder(win) !== X.tab) { goFrame(tabHolder(win), u, false, { by: S(S(caller()).api.document), ...how, replace: replace || how?.replace }); return; }
-  if (u.startsWith('javascript:')) { runScriptUrl(u); return; }
   const by = how?.by ?? S(S(caller()).api.document);
+  if (X.policed && goingStops(by, u, !!how?.form)) return;
+  if (u.startsWith('javascript:')) { runScriptUrl(u); return; }
   hNavigate(u, 'GET', null, '', replace || doc.readyState !== 'complete', false, userActive(), null, ...comesFrom(by, how?.policy, u));
 }
 /** What the page engine has to know about who asks for a page: its referrer and whose cookies may go. */
@@ -508,7 +511,8 @@ brand(win, {
     state: pageState, report: (e, at) => reportException(e, win, at), Function, now: performanceNow,
     /** A script of the page, as text: where it comes from (else this page), its line there. */
     run(text, from = S(document).url, line = 1) { const r = X.running; X.running = win; X.depth++; try { newRealm.script(text, win, from, line); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
-    evaluate(text) { const r = X.running; X.running = win; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; } },
+    evaluate(text) { const r = X.running; X.running = win; X.compiling = true; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; X.compiling = false; } },
+    mayCompile, violation: tellViolation,
     event: (name, type, init) => makeEvent(win[name], type, init),
     get document() { return document; },
     storage: storageOf, navigate, moved: movedTo, toFragment, remember: (state) => { S(history).state = structuredClone(state); },
@@ -529,8 +533,8 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   const frames = new Map();
   let lastFrame = 0;
   const functions = {
-    setTimeout(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); return pageTimer(addTimer(handlerArg(f), ms | 0, false, args, X.nesting)); },
-    setInterval(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); return pageTimer(addTimer(handlerArg(f), ms | 0, true, args, X.nesting)); },
+    setTimeout(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); if (laterStops(f)) return 0; return pageTimer(addTimer(handlerArg(f), ms | 0, false, args, X.nesting)); },
+    setInterval(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); if (laterStops(f)) return 0; return pageTimer(addTimer(handlerArg(f), ms | 0, true, args, X.nesting)); },
     clearTimeout(id = 0) { timers.delete(id | 0); },
     clearInterval(id = 0) { timers.delete(id | 0); },
     requestAnimationFrame(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); 
@@ -659,6 +663,7 @@ function parsed(ids, end) {
       if (before) parsedRegistry(s, registryOf(S(wrap(p)))); else parsedSubtree(s, registryOf(S(wrap(p))));
     }
     if (X.customElementsUsed && connected(s)) upgradeIfDefined(id);
+    if (X.policed || s.local === 'meta') policedElement(s);
     if (s.local === 'details' && s.ns === HTML) detailsArrived(s, true);
     if ((s.local === 'iframe' || s.local === 'frame') && connected(s)) createFrame(s);
     else if (ALL) fileArrived(s);

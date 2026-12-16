@@ -32,6 +32,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/50-intervale.js"),
     include_str!("js/60-cadre.js"),
     include_str!("js/61-istoric.js"),
+    include_str!("js/62-politica.js"),
     include_str!("js/70-retea.js"),
     include_str!("js/71-fluxuri.js"),
     include_str!("js/88-ecran.js"),
@@ -62,7 +63,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, hold, letGo, due, showImage, referrer, headers,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle,
 );
 
 /// The parent of a document that is in a tab of its own.
@@ -102,6 +103,8 @@ pub struct Bridge<P: Pagina> {
     pub(crate) news: VecDeque<News>,
     /// Elements written as text with the attribute `customelementregistry`, though they do not have it.
     marked: Vec<Node>,
+    /// A document here has a Content Security Policy: the prelude looks at every style and nonce.
+    policed: bool,
 }
 
 fn node(args: &[V], i: usize) -> Option<Node> {
@@ -186,6 +189,11 @@ fn side(a: &[V], i: usize) -> From {
 
 fn header_text(h: &[(String, String)]) -> String {
     h.iter().map(|(k, v)| format!("{k}: {}", v.replace(['\n', '\r'], " "))).collect::<Vec<_>>().join("\n")
+}
+
+/// Does a Content Security Policy have something to say about this element?
+fn under_policy<P: Pagina>(p: &P, x: Node) -> bool {
+    matches!(p.local_name(x), "style" | "base") || (0..p.attr_count(x)).filter_map(|i| p.attr_at(x, i)).any(|a| a.ns.is_empty() && matches!(a.local, "style" | "nonce"))
 }
 
 /// "" = null.
@@ -295,10 +303,10 @@ impl<P: Pagina + 'static> Bridge<P> {
             return 0;
         }
         let deep = p.first_child(c).is_some();
-        let shadows = &self.shadows;
+        let (shadows, policed) = (&self.shadows, self.policed);
         let starts = |p: &P, x: Node| {
             let name = p.local_name(x);
-            matches!(name, "script" | "iframe" | "frame" | "details" | "link") || (custom && name.contains('-')) || shadows.contains_key(&x)
+            matches!(name, "script" | "iframe" | "frame" | "details" | "link" | "meta") || (policed && under_policy(p, x)) || (custom && name.contains('-')) || shadows.contains_key(&x)
         };
         let mut look = false;
         if kind == Some(NodeKind::Element) && (deep || starts(p, c)) {
@@ -405,9 +413,12 @@ impl<P: Pagina + 'static> Bridge<P> {
         let mut new = self.page.parser_inserted();
         let (p, watch, all) = (&self.page, self.watch, self.page.requests_all());
         if watch < 2 {
+            // What comes after a policy written in the page itself has to be looked at too.
+            let policed = self.policed || new.iter().any(|&n| p.local_name(n) == "meta" && attr(p, n, "http-equiv").is_some_and(|v| v.trim().eq_ignore_ascii_case("content-security-policy")));
             new.retain(|&n| {
                 p.kind(n) == Some(NodeKind::Element)
                     && (matches!(p.local_name(n), "iframe" | "frame")
+                        || (policed && (p.local_name(n) == "meta" || under_policy(p, n)))
                         || (all && matches!(p.local_name(n), "img" | "link"))
                         || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || a.local == "shadowrootmode" || a.local == "customelementregistry" || (a.local == "open" && p.local_name(n) == "details") || (watch == 1 && a.local == "is"))
                         || (watch == 1 && p.local_name(n).contains('-')))
@@ -1123,6 +1134,14 @@ impl<P: Pagina + 'static> Bridge<P> {
                 let names: Vec<&str> = text(a, 1).split(' ').collect();
                 self.collect(n, |p, x| names.contains(&p.local_name(x)))
             }
+            Op::policed => {
+                self.policed = true;
+                V::Undefined
+            }
+            Op::forbidStyle => {
+                p.forbid_style(n, flag(a, 1));
+                V::Undefined
+            }
             Op::watch => {
                 self.watch = num(a, 0) as u8;
                 V::Undefined
@@ -1262,7 +1281,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), modules: ImportMap::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new() }, limits);
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), modules: ImportMap::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), policed: false }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
             None => cache.insert(engine.compile_prelude(&prelude())?).clone(),
