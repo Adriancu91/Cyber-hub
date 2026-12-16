@@ -42,8 +42,8 @@ const seenAs = (x) => (X.framed && x !== null && x !== undefined && branded(x) ?
 /** Tells the engine the site of a window; asked again when its document changes. */
 function markSite(w) {
   const o = originOf(S(S(w).api.document));
-  let n = X.sites.get(o);
-  if (n === undefined) X.sites.set(o, (n = X.sites.size + 1));
+  let n = X.siteNumbers.get(o);
+  if (n === undefined) X.siteNumbers.set(o, (n = X.siteNumbers.size + 1));
   newRealm.site(w, n);
 }
 /** What holds a window: the element of a frame, or a tab opened by a script ({ tab: its number, from: the document that
@@ -235,7 +235,7 @@ function queueFrame(s, url, text, contentType, how = {}) {
   if (text === null && url.startsWith('about:blank')) { text = ''; contentType = 'text/html'; }
   // A newer address takes the place of one that has not come yet.
   if (s.going) { X.frames.delete(s.going.id); s.going.stop?.(); }
-  const f = { id: ++X.frameId, s, url, text, contentType, around: s.tab ? [] : originsAround(s), box: s.tab ? s.box : sandboxFor(s), by: how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), method: how.method ?? 'GET', bytes: how.bytes ?? null, type: how.type, policy: how.policy ?? '', user: how.user ?? false };
+  const f = { id: ++X.frameId, s, url, text, contentType, around: s.tab ? [] : originsAround(s), box: s.tab ? s.box : sandboxFor(s), by: how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), method: how.method ?? 'GET', bytes: how.bytes ?? null, type: how.type, policy: how.policy ?? '', user: how.user ?? false, reload: how.reload ?? false };
   if (s.tab && url.startsWith('about:')) s.from = S(S(caller()).api.document);
   s.going = f;
   X.frames.set(f.id, f);
@@ -346,6 +346,8 @@ function closeTab(t, now = false) {
   if (now) end(); else addTimer(end, 0, false, []);
 }
 
+/** The images and sheets that a document still waits for are not wanted any more. */
+function stopFiles(d) { for (const s of [...X.imagesLoading]) if (docState(s) === d) { X.imagesLoading.delete(s); s.image?.stop?.(); } }
 /** A window whose document is gone: no timers, no listeners. */
 function killWindow(w) {
   const s = S(w);
@@ -361,6 +363,7 @@ function killWindow(w) {
   d.view = null;
   d.oldRegistry = s.registry;
   X.makers.delete(d.id);
+  stopFiles(d);
   hStopDoc(d.id, w);
   for (const x of X.scripts) if (docState(x) === d) X.scripts.delete(x);
   hNowLoose(d.id);

@@ -20,6 +20,7 @@ mod retea;
 mod fire_ws;
 
 use cyber_pagina::arbore::{Arbore, Wire};
+use cyber_pagina::cache::{Cache, Found};
 use cyber_pagina::cookies::{From as Source, Jar};
 use cyber_pagina::url::Url;
 use cyber_pagina::{Limits, Page, Request, Resource, Response};
@@ -101,6 +102,26 @@ fn server() -> bool {
 
 /// The cookies of this run (one process = one test). Never held during an exchange.
 static JAR: Mutex<Option<Jar>> = Mutex::new(None);
+
+/// What this run remembers of the answers.
+static CACHE: Mutex<Option<Cache>> = Mutex::new(None);
+
+fn with_cache<T>(f: impl FnOnce(&mut Cache) -> T) -> T {
+    f(CACHE.lock().unwrap().get_or_insert_with(Cache::default))
+}
+
+/// An exchange under way.
+struct Going {
+    line: Option<TcpStream>,
+    request: Request,
+    /// Nobody waits for it: only the memory is refreshed.
+    silent: bool,
+    asked: Vec<(String, String)>,
+    sent: f64,
+    answer: Response,
+    /// A 304 to a question of ours: the page gets what we had.
+    again: bool,
+}
 
 fn with_jar(f: &mut dyn FnMut(&mut Jar)) {
     f(JAR.lock().unwrap().get_or_insert_with(Jar::default));
@@ -192,11 +213,18 @@ fn load(url: &str) -> Option<Resource> {
 /// `<file>.headers`. The server's Python scripts (`.py`) are not run: they answer 404, so their tests fail.
 fn exchange(r: &Request) -> Option<Response> {
     if server() {
-        let a = retea::whole(&ask(r)).ok()?;
+        let asked = match with_cache(|c| c.look(r, now())) {
+            Found::Here { answer, .. } => return Some(answer),
+            Found::Ask(more) => more,
+            Found::Nothing => return None,
+        };
+        let sent = now();
+        let a = retea::whole(&ask(r, &asked)).ok()?;
         if r.cookies {
             keep_cookies(&r.url, &a.headers, r.from);
         }
-        return Some(Response { status: a.status, status_text: a.text, headers: a.headers, body: a.body });
+        let a = Response { status: a.status, status_text: a.text, headers: a.headers, body: a.body };
+        return Some(with_cache(|c| c.came(r, &asked, &a, sent, now())).unwrap_or(a));
     }
     let reply = |status: u16, text: &str, headers: Vec<(String, String)>, body: Vec<u8>| Some(Response { status, status_text: text.into(), headers, body });
     let h = |k: &str, v: &str| (k.to_string(), v.to_string());
@@ -225,8 +253,9 @@ fn exchange(r: &Request) -> Option<Response> {
 }
 
 /// The request as it goes on the wire: what the page engine adds to the bridge's request.
-fn ask(r: &Request) -> Ask {
+fn ask(r: &Request, asked: &[(String, String)]) -> Ask {
     let mut headers = r.headers.clone();
+    headers.extend(asked.iter().cloned());
     let mut add = |k: &str, v: &str| {
         if !headers.iter().any(|h| h.0.eq_ignore_ascii_case(k)) {
             headers.push((k.into(), v.into()));
@@ -475,8 +504,8 @@ fn one(t: &str) {
     let verbose = std::env::var("V").is_ok();
     let start = Instant::now();
     let (tx, rx) = mpsc::channel::<Event>();
-    // Exchanges under way: the connection, the address, with cookies or not.
-    let mut open: HashMap<u32, (Option<TcpStream>, String, bool, Source)> = HashMap::new();
+    let mut open: HashMap<u32, Going> = HashMap::new();
+    let mut silent = u32::MAX;
     let mut loads_open = 0;
     let mut lines_open: HashMap<u32, (fire_ws::Line, Source)> = HashMap::new();
     let mut froms: HashMap<String, Source> = HashMap::new();
@@ -511,7 +540,10 @@ fn one(t: &str) {
             continue;
         }
         for id in page.page_mut().world.cancelled.drain(..) {
-            if let Some((Some(s), ..)) = open.remove(&id) {
+            // An answer without a body, or a redirect: it comes to its end by itself, and is remembered.
+            if let Some(o) = open.get_mut(&id).filter(|o| matches!(o.answer.status, 204 | 301..=308)) {
+                o.silent = true;
+            } else if let Some(Going { line: Some(s), .. }) = open.remove(&id) {
                 let _ = s.shutdown(Shutdown::Both);
             }
         }
@@ -545,12 +577,27 @@ fn one(t: &str) {
                     let headers = vec![("Content-Type".to_string(), f.content_type), ("Access-Control-Allow-Origin".to_string(), "*".to_string())];
                     page.response(r.id, Ok(Response { status: 200, status_text: "OK".into(), headers, body: f.body.into_bytes() }));
                 } else if server() {
-                    let a = ask(&r);
-                    open.insert(r.id, (None, r.url.clone(), r.cookies, r.from));
-                    let s = retea::start(r.id, a, tx.clone());
-                    if let Some(o) = open.get_mut(&r.id) {
-                        o.0 = s;
+                    let (asked, quietly) = match with_cache(|c| c.look(&r, now())) {
+                        Found::Here { answer, refresh } => {
+                            page.response(r.id, Ok(answer));
+                            match refresh {
+                                Some(more) => (more, true),
+                                None => continue,
+                            }
+                        }
+                        Found::Nothing => {
+                            page.response(r.id, Err("nothing is kept for it".into()));
+                            continue;
+                        }
+                        Found::Ask(more) => (more, false),
+                    };
+                    let mut id = r.id;
+                    if quietly {
+                        silent -= 1;
+                        id = silent;
                     }
+                    let line = retea::start(id, ask(&r, &asked), tx.clone());
+                    open.insert(id, Going { line, request: r, silent: quietly, asked, sent: now(), answer: Response::default(), again: false });
                 } else {
                     page.response(r.id, exchange(&r).ok_or_else(|| "no such host".to_string()));
                 }
@@ -564,23 +611,45 @@ fn one(t: &str) {
         let event = if quiet { rx.try_recv().ok() } else { rx.recv_timeout(wait).ok() };
         match event {
             Some(Event::Start(id, status, text, headers)) => {
-                if let Some(o) = open.get(&id) {
-                    if o.2 {
-                        keep_cookies(&o.1, &headers, o.3);
+                if let Some(o) = open.get_mut(&id) {
+                    if o.request.cookies {
+                        keep_cookies(&o.request.url, &headers, o.request.from);
                     }
-                    page.response_start(id, status, &text, &headers);
+                    o.again = status == 304 && o.asked.iter().any(|h| h.0.starts_with("If-"));
+                    o.answer = Response { status, status_text: text.clone(), headers: headers.clone(), body: Vec::new() };
+                    if status == 204 {
+                        // Nothing more comes: it is remembered before the page asks again.
+                        with_cache(|c| c.came(&o.request, &o.asked, &o.answer, o.sent, now()));
+                    }
+                    if !o.again && !o.silent {
+                        page.response_start(id, status, &text, &headers);
+                    }
                 }
                 continue;
             }
             Some(Event::Data(id, b)) => {
-                if open.contains_key(&id) {
-                    page.response_data(id, b);
+                if let Some(o) = open.get_mut(&id) {
+                    if o.answer.body.len() < 16 << 20 {
+                        o.answer.body.extend(&b);
+                    }
+                    if !o.again && !o.silent {
+                        page.response_data(id, b);
+                    }
                 }
                 continue;
             }
             Some(Event::End(id, how)) => {
-                if open.remove(&id).is_some() {
-                    page.response_end(id, how);
+                if let Some(o) = open.remove(&id) {
+                    let mut old = None;
+                    if how.is_ok() && o.answer.body.len() < 16 << 20 {
+                        old = with_cache(|c| c.came(&o.request, &o.asked, &o.answer, o.sent, now()));
+                    }
+                    match old {
+                        _ if o.silent => {}
+                        _ if !o.again => page.response_end(id, how),
+                        Some(a) => page.response(id, Ok(a)),
+                        None => page.response(id, how.map(|()| o.answer)),
+                    }
                 }
                 continue;
             }

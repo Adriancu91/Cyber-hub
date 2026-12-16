@@ -6,6 +6,7 @@
 //! stores the tree, so every method here is a small, total operation. A node number that does not exist is
 //! answered with `None` / an empty value, never with a panic.
 
+use crate::cache::CacheMode;
 use crate::cookies::From;
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -150,6 +151,10 @@ pub struct Request {
     pub cookies: bool,
     /// Which cookies may go, after their `SameSite` (`cookies::Jar::get`; the same for `set` with those that come back).
     pub from: From,
+    /// How the browser's memory of answers may be used (`cache::Cache`).
+    pub cache: CacheMode,
+    /// The sites for which an answer may be kept: what one page has brought does not show to the pages of another.
+    pub partition: String,
 }
 
 #[derive(Clone, PartialEq, Debug, Default)]

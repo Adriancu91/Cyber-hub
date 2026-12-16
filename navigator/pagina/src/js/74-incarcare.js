@@ -38,6 +38,12 @@ function cookieSide(r, urls) {
   }
   return 0;
 }
+/** Whose answers the browser may remember for a document: the site of the whole page, and that of the frame. */
+function partitionOf(d) {
+  if (!d || !X.framed || !d.view) return d ? siteText(originOf(d)) : '';
+  return `${siteText(originOf(S(S(topOf(d.view)).api.document)))} ${siteText(originOf(d))}`.replace(/^(\S+) \1$/, '$1');
+}
+const siteText = (o) => { const p = siteParts(o); return p === null ? o : `${p[1]}://${hSite(p[2])}`; };
 /** The same for `document.cookie`. */
 const cookieSideOf = (d) => (X.framed ? cookieSide({ doc: d, method: 'GET' }, [d.url]) : 0);
 
@@ -178,6 +184,7 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el) => {
     if (!frameWaits(f)) { give(false); return; }
     const { s } = f;
     f.stop = bringFile({
+      cache: f.reload ? 'no-cache' : 'default',
       url, mode: 'navigate', dest: s.tab ? 'document' : s.local, method: f.method, headers: f.type ? [['Content-Type', f.type]] : [], bytes: f.bytes, doc: f.by, top: !!s.tab, inside: s.tab ? undefined : docState(s),
       referrerPolicy: f.policy, user: f.user, origin: originText(f.by),
     }, (x) => {

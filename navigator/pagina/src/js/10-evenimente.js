@@ -69,7 +69,7 @@ class Event {
       if (level <= max) out.push(path[i].target);
       if (path[i].rootOfClosed) { level--; if (level < max) max = level; }
     }
-    return out;
+    return out.map(seenAs);
   }
   get eventPhase() { return S(this).phase; }
   stopPropagation() { S(this).stop = true; }

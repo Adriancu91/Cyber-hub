@@ -236,6 +236,7 @@ const writable = (s) => reading(s) && s.parserScript > 0;
 function openForWriting(s) {
   // The parser of the page, if it still had something to read, stops here.
   hStopDoc(s.id);
+  stopFiles(s);
   replaceAll(null, s);
   s.parserScript = 0; s.held = false; s.ending = false;
   s.written = undefined;

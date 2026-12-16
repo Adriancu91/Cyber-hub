@@ -262,6 +262,6 @@ if (!frame) {
   // Only for our test runner: the same input, asked for by a test page.
   hOn('testInput', () => { X.testInput = { mouse: inputMouse, touch: inputTouch, wheel: inputWheel, key: inputKey }; oDefine(win, '__intrare', { value: X.testInput }); });
 }
-if (frame && X.testInput) {
+if (frame && !frame.worker && X.testInput) {
   oDefine(win, '__intrare', { value: X.testInput });
 }

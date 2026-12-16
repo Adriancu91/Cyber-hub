@@ -6,6 +6,7 @@ use crate::local::{Local, LocalData, is_local};
 use crate::serialize;
 use crate::tree::*;
 use crate::encoding;
+use crate::cache::CacheMode;
 use crate::cookies::From;
 use crate::importmap::ImportMap;
 use crate::sha2;
@@ -158,7 +159,18 @@ fn request(a: &[V], id: u32, i: usize) -> Request {
         Some(V::Bytes(b)) => Some(b.clone()),
         _ => None,
     };
-    Request { id, method: text(a, i).to_string(), url: text(a, i + 1).to_string(), headers, body, cookies: flag(a, i + 4), from: side(a, i + 5) }
+    Request { id, method: text(a, i).to_string(), url: text(a, i + 1).to_string(), headers, body, cookies: flag(a, i + 4), from: side(a, i + 5), cache: cache_mode(text(a, i + 6)), partition: text(a, i + 7).to_string() }
+}
+
+fn cache_mode(t: &str) -> CacheMode {
+    match t {
+        "no-store" => CacheMode::NoStore,
+        "reload" => CacheMode::Reload,
+        "no-cache" => CacheMode::NoCache,
+        "force-cache" => CacheMode::ForceCache,
+        "only-if-cached" => CacheMode::OnlyIfCached,
+        _ => CacheMode::Default,
+    }
 }
 
 /// Whose cookies may go (`cookieSide` in the prelude).
