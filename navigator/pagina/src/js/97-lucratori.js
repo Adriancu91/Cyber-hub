@@ -192,7 +192,7 @@ if (frame?.worker) {
       for (const u of list) {
         const r = hLoadScript(u);
         if (r === null || !(!/^https?:/.test(u) || SCRIPT_TYPES.has(r[0]))) fail('NetworkError', `'${u}' could not be loaded`);
-        newRealm.script(r[1], win);
+        newRealm.script(r[1], win, u);
       }
     },
   };

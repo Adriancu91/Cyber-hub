@@ -67,7 +67,7 @@ function attrDone(el, ns, local, old, value) {
 }
 /** Attributes that something else depends on; the others are only kept. */
 const MATTERS = { __proto__: null };
-for (const k of ['slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async']) MATTERS[k] = 1;
+for (const k of ['slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async', 'open', 'type']) MATTERS[k] = 1;
 // (Only for form-associated custom elements; only for `style` objects.)
 for (const k of ['disabled', 'form', 'id']) MATTERS[k] = 2;
 MATTERS.style = 3;
@@ -1199,6 +1199,7 @@ function cloneFormState(from, to) {
   else if (from.local === 'script') to.started = from.started;
 }
 function formAttribute(el, local, old, value) {
+  if (local === 'open' && el.local === 'details' && el.ns === HTML && (old === null) !== (value === null)) detailsChanged(el, value !== null);
   if (el.ns === SVG && el.local === 'script' && (local === 'href' || local === 'type') && value !== null && connected(el)) runInsertedScript(el);
   if (el.ns !== HTML) return;
   if (local === 'selected' && el.local === 'option' && el.selected === undefined && value !== null) { const p = selectOf(el); if (p && hAttr(p.id, 'multiple') === null) for (const id of optionsOf(p)) if (id !== el.id) S(wrap(id)).selected = false; }
@@ -1207,6 +1208,18 @@ function formAttribute(el, local, old, value) {
   if ((local === 'href' || local === 'rel') && el.local === 'link') { el.loaded = false; el.sheet = null; }
   if (local === 'async' && el.local === 'script') el.forceAsync = false;
   if (local === 'src' && el.local === 'script' && value !== null && old === null && connected(el)) runInsertedScript(el);
+}
+/** HTML 4.11.1: the `toggle` event comes in a task (one for several changes); opening one closes the others with its name. */
+function detailsChanged(el, open) {
+  const before = el.toggling ? el.toggling.before : open ? 'closed' : 'open';
+  if (el.toggling) timers.delete(el.toggling.timer);
+  el.toggling = { before, timer: addTimer(() => {
+    el.toggling = null;
+    dispatch(el, el.self, makeEvent(win.ToggleEvent, 'toggle', { oldState: before, newState: hAttr(el.id, 'open') !== null ? 'open' : 'closed' }));
+  }, 0, false, []) };
+  const name = hAttr(el.id, 'name');
+  if (!open || !name) return;
+  for (const id of hByTag(hRootOf(el.id), 'details', HTML, true)) if (id !== el.id && hAttr(id, 'name') === name && hAttr(id, 'open') !== null) dropAttr(S(wrap(id)), null, 'open');
 }
 function elementChildrenChanged(el) {
   if (el.local === 'style') el.sheet = null;

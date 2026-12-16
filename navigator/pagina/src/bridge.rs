@@ -57,7 +57,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told,
 );
 
 /// How many nodes may gather before we ask which of them nobody needs.
@@ -990,6 +990,10 @@ impl<P: Pagina + 'static> Bridge<P> {
                 self.news.push_back(News::Stop { doc: n, window });
                 V::Undefined
             }
+            Op::told => {
+                self.news.push_back(News::Told);
+                V::Undefined
+            }
             Op::endDoc => {
                 self.news.push_back(News::End(n));
                 V::Undefined
@@ -1228,6 +1232,10 @@ impl<P: Pagina + 'static> Page<P> {
         if let Err(e) = self.engine.run_jobs() {
             self.page_mut().log(&describe(&e));
         }
+        // It puts a task of its own in the queue, so the next jobs are those of that task.
+        if self.engine.has_rejections() && self.hook("rejections", &[]) == V::Bool(true) {
+            self.loader.telling += 1;
+        }
     }
 
     /// Runs one classic script as a task of the page; an uncaught error goes to `window.onerror`.
@@ -1300,7 +1308,7 @@ impl<P: Pagina + 'static> Page<P> {
         let module = self.hook("workerModule", &[]) == V::Bool(true);
         let name = if r.url.is_empty() { url } else { &r.url };
         self.engine.new_task();
-        let e = if module { self.engine.eval_module_in(global, &r.body, name) } else { self.engine.eval_script_in(global, &r.body, name) };
+        let e = if module { self.engine.eval_module_in(global, &r.body, name) } else { self.engine.eval_script_in(global, &r.body, name, 1) };
         if matches!(e, Err(JsError::Syntax(_))) {
             self.hook("workerBroken", &[]);
             return;
@@ -1463,7 +1471,7 @@ fn prelude() -> String {
         t.push_str(part);
         t.push('\n');
     }
-    t.push_str("delete win.print; return win; })\n");
+    t.push_str("return win; })\n");
     t
 }
 

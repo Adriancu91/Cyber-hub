@@ -248,6 +248,12 @@ pub trait Pagina {
         None
     }
 
+    /// The line of the page (from 1) on which the text of an inline script begins, for the errors it shows. Asked while
+    /// the parser is stopped at it.
+    fn script_line(&self, _script: Node) -> u32 {
+        1
+    }
+
     /// Nodes the parser has put into documents since the last call, in order. Without them, scripts do not see the
     /// parser's changes (MutationObserver), frames and custom elements.
     fn parser_inserted(&mut self) -> Vec<Node>;

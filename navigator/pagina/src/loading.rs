@@ -34,6 +34,8 @@ pub(crate) enum News {
     /// `text` = the page is already known.
     Frame { token: u32, url: String, text: Option<String>, parent: Node },
     Worker,
+    /// Pages were told about their rejected promises (`Loader::telling`).
+    Told,
     /// Nobody reads this document any more (its frame is gone, or a script writes another one in its place).
     Stop { doc: Node, window: Option<u32> },
     /// A written document is complete: its deferred scripts, then its events.
@@ -132,6 +134,8 @@ pub(crate) struct Loader {
     pub(crate) worker_globals: BTreeSet<u32>,
     /// The parser is filling a shadow root written in the page (`shadowrootmode`).
     declared: bool,
+    /// Tasks in the queue that tell pages about rejected promises: the `load` event comes after them.
+    pub(crate) telling: u32,
     /// Some work was left for the next task.
     pub(crate) more: bool,
 }
@@ -227,7 +231,13 @@ impl<P: Pagina + 'static> Page<P> {
                     } else {
                         let at = self.engine().module_add(window, &url, "", 0, &text, false);
                         match at {
-                            Ok(at) => self.start_graph(Owner::Script(id), window, None, Some(at), String::new()),
+                            Ok(at) => {
+                                if how != How::Order {
+                                    let line = self.page().script_line(el);
+                                    self.engine().module_line(at, line);
+                                }
+                                self.start_graph(Owner::Script(id), window, None, Some(at), String::new());
+                            }
                             Err(e) => {
                                 self.page_mut().log(&describe(&e));
                                 self.script_done(id, Body::Gone);
@@ -240,6 +250,7 @@ impl<P: Pagina + 'static> Page<P> {
                     None => self.ask(What::Frame(token, parent), url),
                 },
                 News::Worker => self.loader.workers += 1,
+                News::Told => self.loader.telling = self.loader.telling.saturating_sub(1),
                 News::Stop { doc, window } => self.stop(doc, window),
                 News::End(doc) => {
                     self.loader.readings.retain(|r| r.doc != doc);
@@ -304,7 +315,14 @@ impl<P: Pagina + 'static> Page<P> {
                     self.page_mut().log(&line);
                 }
                 match good {
-                    Some(r) => self.script_done(id, Body::Text(without_bom(r.body))),
+                    Some(r) => {
+                        if !r.url.is_empty() {
+                            if let Some(s) = self.loader.scripts.iter_mut().find(|s| s.id == id) {
+                                s.url = r.url;
+                            }
+                        }
+                        self.script_done(id, Body::Text(without_bom(r.body)))
+                    }
                     None => self.script_done(id, Body::Gone),
                 }
             }
@@ -476,7 +494,7 @@ impl<P: Pagina + 'static> Page<P> {
             return;
         }
         let module = matches!(s.body, Body::Module(_));
-        if self.hook("scriptStart", &[el.clone(), V::Number(s.doc as f64), V::Bool(module), V::Bool(s.external), V::Bool(parser)]) != V::Bool(true) {
+        if self.hook("scriptStart", &[el.clone(), V::Number(s.doc as f64), V::Bool(module), V::Bool(s.external), V::Bool(parser), V::String(s.url.clone())]) != V::Bool(true) {
             return;
         }
         self.engine().new_task();
@@ -502,7 +520,7 @@ impl<P: Pagina + 'static> Page<P> {
                     Ok(())
                 }
             },
-            Body::Text(t) => self.engine().eval_script_in(s.window, &t, &s.url),
+            Body::Text(t) => self.engine().eval_script_in(s.window, &t, &s.url, 1),
             _ => Ok(()),
         };
         // The error is already reported to the page.
@@ -528,7 +546,8 @@ impl<P: Pagina + 'static> Page<P> {
             return;
         }
         self.engine().new_task();
-        let r: Result<(), JsError> = self.engine().eval_script_in(window, &t, &url);
+        let line = self.page().script_line(n);
+        let r: Result<(), JsError> = self.engine().eval_script_in(window, &t, &url, line);
         let _ = self.finish(r, Some(n));
         self.hook("scriptEnd", &[el, V::Bool(false)]);
     }
@@ -596,7 +615,7 @@ impl<P: Pagina + 'static> Page<P> {
             Stage::Wait => {
                 let l = &self.loader;
                 let frame = |w: &What| matches!(w, What::Frame(_, p) if *p == doc);
-                if l.scripts.iter().any(|s| s.doc == doc) || l.readings.iter().any(|r| r.parent == Some(doc)) || l.asked.values().any(frame) || l.arrived.iter().any(|a| frame(&a.0)) || l.workers > 0 {
+                if l.telling > 0 || l.scripts.iter().any(|s| s.doc == doc) || l.readings.iter().any(|r| r.parent == Some(doc)) || l.asked.values().any(frame) || l.arrived.iter().any(|a| frame(&a.0)) || l.workers > 0 {
                     return false;
                 }
                 self.loader.readings.retain(|r| r.doc != doc);

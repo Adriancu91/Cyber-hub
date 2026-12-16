@@ -603,3 +603,29 @@ fn integrity_is_checked() {
     let hash = "<script>crypto.subtle.digest('SHA-256', new TextEncoder().encode(\"console.log('x')\")).then(b => { const s = document.createElement('script'); s.integrity = 'sha256-' + btoa(String.fromCharCode(...new Uint8Array(b))); s.src = 'x.js'; document.head.append(s); })</script>";
     assert_eq!(open_slow(hash, &[("x.js", "console.log('x')")], |_| 0), ["x"]);
 }
+
+/// Uncaught errors say the file and the line, also for scripts inside the page and for code made from text.
+#[test]
+fn errors_know_their_place() {
+    let html = "<!doctype html>\n<script>onerror = (m, f, l, c, e) => { console.log(m, f.split('/').pop(), l, c); return true; }</script>\n<script>\nfunction a() {\n  return nimic;\n}\nsetTimeout(() => a(), 1);\nsetTimeout(() => { throw 5 }, 2);\n</script>\n<script>\n let x = ;</script><script src=e.js></script>\n<script>try { null.q } catch (e) { console.log(e.stack.split('/').pop()) }</script>";
+    let l = open_slow(html, &[("e.js", "\n\nconst o = {};\no.f();")], |_| 0);
+    assert_eq!(l, ["Uncaught SyntaxError: unexpected token pagina.html 11 10", "Uncaught TypeError: f is not a function e.js 4 3", "pagina.html:12:12", "Uncaught ReferenceError: nimic is not defined pagina.html 5 3", "Uncaught 5 pagina.html 8 20"]);
+}
+
+/// `unhandledrejection` and `rejectionhandled`; a page that stops the first one keeps the log clean.
+#[test]
+fn rejected_promises_are_told() {
+    let mut p = open("<script>onunhandledrejection = e => { console.log(e.type, e.reason, e.promise === window.p); if (e.reason === 1) e.preventDefault(); };\
+        onrejectionhandled = e => console.log(e.type, e.promise === p); addEventListener('load', () => console.log('load'));\
+        window.p = Promise.reject(1); Promise.reject(2); Promise.reject(3).catch(() => {}); (async () => { throw new Error('a') })(); setTimeout(() => p.catch(() => {}), 50);</script>");
+    assert_eq!(lines(&mut p), ["unhandledrejection 1 true", "unhandledrejection 2 false", "Uncaught (in promise) 2", "unhandledrejection Error: a false", "Uncaught (in promise) Error: a", "load", "rejectionhandled true"]);
+}
+
+/// A script put into the page by another one shares its `let` and `class` with the rest; `<details>` tells when it opens.
+#[test]
+fn inserted_scripts_and_details() {
+    let mut p = open("<details id=a name=g open ontoggle=\"console.log('a', event.oldState, event.newState)\"><summary>x</summary>y</details><details id=b name=g ontoggle=\"console.log('b', event.newState)\"></details>\
+        <script>const s = document.createElement('script'); s.textContent = 'let dinamic = 7; class Nou {}'; document.head.append(s);</script>\
+        <script>console.log(dinamic, typeof Nou); b.open = true; console.log(a.open);</script>");
+    assert_eq!(lines(&mut p), ["7 function", "false", "b open", "a open closed"]);
+}

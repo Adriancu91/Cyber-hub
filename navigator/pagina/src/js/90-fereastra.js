@@ -27,6 +27,8 @@ function addTimer(f, delay, repeat, args, nested = 0) {
   if (nested > 5 && ms < 4) ms = 4;
   if (S(win)?.closing) return id;
   const t = { id, win, f, ms, repeat, args, at: hNow() + ms, nested };
+  // Text run later belongs to the script that gave it.
+  if (typeof f === 'string') { const from = newRealm.here(); if (from !== '' && !X.muted.has(from)) t.from = from; }
   timers.set(id, t);
   planTimer(t.at, t);
   return id;
@@ -76,9 +78,12 @@ function runTimer() {
   // The browser's own tasks (`page` not set) let the promise jobs run between the listeners they call.
   if (t.page) X.depth++;
   try {
-    if (typeof t.f === 'function') rApply(t.f, t.win, t.frame ? [w.api.now()] : t.args);
-    else w.api.run(t.f);
-  } catch (x) { reportException(x, t.win); } finally { if (t.page) X.depth--; X.nesting = 0; X.running = running; }
+    if (typeof t.f === 'function') {
+      // All the frames drawn together have the same time.
+      if (t.frame) { if (X.frameAt !== t.at) { X.frameAt = t.at; X.frameNow = hNow(); } rApply(t.f, t.win, [w.api.now(X.frameNow)]); } else rApply(t.f, t.win, t.args);
+    }
+    else w.api.run(t.f, t.from);
+  } catch (x) { reportException(x, t.page ? homeOf(t.f, t.win) : t.win); } finally { if (t.page) X.depth--; X.nesting = 0; X.running = running; }
   return true;
 }
 
@@ -271,6 +276,10 @@ function goEntry(d) {
   if (old.split('#')[0] === e.url.split('#')[0] && old !== e.url) dispatch(S(win), win, makeEvent(HashChangeEvent, 'hashchange', { oldURL: old, newURL: e.url }));
   return true;
 }
+// There are no plugins; pages still ask.
+const noPlugins = (C) => { oDefine(C.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true }); idl(C); return C; };
+const PluginArray = noPlugins(class PluginArray { constructor() { illegal(); } get length() { S(this); return 0; } item() { return null; } namedItem() { return null; } refresh() {} });
+const MimeTypeArray = noPlugins(class MimeTypeArray { constructor() { illegal(); } get length() { S(this); return 0; } item() { return null; } namedItem() { return null; } });
 class Navigator {
   constructor() { illegal(); }
   get userAgent() { return 'Mozilla/5.0 (CyberUniverse; x86_64) CyberWeb/1.0'; }
@@ -279,6 +288,7 @@ class Navigator {
   get platform() { return 'CyberUniverse x86_64'; } get vendor() { return ''; } get vendorSub() { return ''; }
   get language() { return 'ro-RO'; } get languages() { return S(this).languages; }
   get onLine() { return true; } get cookieEnabled() { return true; } get hardwareConcurrency() { return 4; } get maxTouchPoints() { return 0; } get webdriver() { return false; }
+  get plugins() { return S(this).plugins; } get mimeTypes() { return S(this).mimeTypes; }
   get pdfViewerEnabled() { return false; } get doNotTrack() { return null; }
   get permissions() { return permissions; } get userActivation() { return userActivation; }
   javaEnabled() { return false; } vibrate() { return false; }
@@ -352,8 +362,9 @@ const customNamesHere = customNames;
 brand(win, {
   listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, worker: frame?.worker ?? null, ending: new Set(), customNames: customNamesHere,
   api: {
-    state: pageState, report: (e) => reportException(e), Function, now: performanceNow,
-    run(text) { const r = X.running; X.running = win; X.depth++; try { runText(text); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
+    state: pageState, report: (e, at) => reportException(e, win, at), Function, now: performanceNow,
+    /** A script of the page, as text: where it comes from (else this page), its line there. */
+    run(text, from = S(document).url, line = 1) { const r = X.running; X.running = win; X.depth++; try { newRealm.script(text, win, from, line); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
     evaluate(text) { const r = X.running; X.running = win; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; } },
     event: (name, type, init) => makeEvent(win[name], type, init),
     get document() { return document; },
@@ -366,20 +377,30 @@ if (!frame?.worker) X.windows.push(win);
 S(win).ending.add(() => { X.resized = X.resized.filter((f) => f !== resized); });
 if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackBase = frame.base; s.origin = frame.origin; s.contentType = frame.contentType; if (frame.loading) s.readyState = 'loading'; }
 {
-  const navigator = brand(oCreate(Navigator.prototype), { languages: Object.freeze(['ro-RO', 'ro', 'en']) });
+  const navigator = brand(oCreate(Navigator.prototype), { languages: Object.freeze(['ro-RO', 'ro', 'en']), plugins: brand(oCreate(PluginArray.prototype), {}), mimeTypes: brand(oCreate(MimeTypeArray.prototype), {}) });
   const computed = new Map();
   const bar = { visible: true };
+  // Numbers of requestAnimationFrame → timers.
+  const frames = new Map();
+  let lastFrame = 0;
   const functions = {
-    setTimeout(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); return pageTimer(addTimer(handlerArg(f), ms, false, args, X.nesting)); },
-    setInterval(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); return pageTimer(addTimer(handlerArg(f), ms, true, args, X.nesting)); },
+    setTimeout(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); return pageTimer(addTimer(handlerArg(f), ms | 0, false, args, X.nesting)); },
+    setInterval(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); return pageTimer(addTimer(handlerArg(f), ms | 0, true, args, X.nesting)); },
     clearTimeout(id = 0) { timers.delete(id | 0); },
     clearInterval(id = 0) { timers.delete(id | 0); },
-    requestAnimationFrame(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); const id = pageTimer(addTimer(f, 16, false, [])); timers.get(id).frame = true; return id; },
-    cancelAnimationFrame(id) { timers.delete(id | 0); },
+    requestAnimationFrame(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); 
+      // The next time the screen is drawn (every 16 ms).
+      const now = hNow(), id = pageTimer(addTimer(f, (Math.floor(now / 16) + 1) * 16 - now, false, [])), t = timers.get(id), n = ++lastFrame;
+      t.at = Math.round(t.at); t.frame = true; planTimer(t.at, t);
+      frames.set(n, id);
+      if (frames.size > 100) for (const [k, v] of frames) if (!timers.has(v)) frames.delete(k);
+      return n;
+    },
+    cancelAnimationFrame(n) { timers.delete(frames.get(n | 0)); frames.delete(n | 0); },
     requestIdleCallback(f) { if (arguments.length < 1) few(1, arguments.length); return pageTimer(addTimer(() => f({ didTimeout: false, timeRemaining: () => 10 }), 1, false, [])); },
     cancelIdleCallback(id) { timers.delete(id | 0); },
-    queueMicrotask(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); microtask(() => { try { f(); } catch (x) { reportException(x); } }); },
-    reportError(e) { if (arguments.length < 1) few(1, arguments.length); reportException(e); },
+    queueMicrotask(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); microtask(() => { try { f(); } catch (x) { reportException(x, homeOf(f)); } }); },
+    reportError(e) { if (arguments.length < 1) few(1, arguments.length); reportException(e, win, newRealm.where(e, true)); },
     getComputedStyle(el) { if (arguments.length < 1) few(1, arguments.length); const s = E(el); if (!computed.has(s)) computed.set(s, styleObject({ computed: s })); return computed.get(s); },
     getSelection() { return selection; },
     matchMedia,
@@ -426,14 +447,14 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     self: () => win, parent: () => (frame ? windowSeenBy(S(document), frame.parent) : win), frames: () => win, length: () => childFrames(S(document)).length, event: () => S(win).event, performance: () => performance, screen: () => screen, visualViewport: () => visualViewport, scheduler: () => scheduler,
     innerWidth: () => hViewport()[0], innerHeight: () => hViewport()[1], outerWidth: () => hViewport()[0], outerHeight: () => hViewport()[1], devicePixelRatio: () => 1,
     scrollX: () => hScroll(null)[0], scrollY: () => hScroll(null)[1], pageXOffset: () => hScroll(null)[0], pageYOffset: () => hScroll(null)[1], screenX: () => 0, screenY: () => 0,
-    screenLeft: () => 0, screenTop: () => 0, locationbar: () => bar, menubar: () => bar, personalbar: () => bar, scrollbars: () => bar, statusbar: () => bar, toolbar: () => bar, origin: () => location.origin,
+    screenLeft: () => 0, screenTop: () => 0, locationbar: () => bar, menubar: () => bar, personalbar: () => bar, scrollbars: () => bar, statusbar: () => bar, toolbar: () => bar, origin: () => location.origin, clientInformation: () => navigator,
   };
   for (const k in replaceable) {
     oDefine(win, k, { get: replaceable[k], set(v) { oDefine(win, k, { value: v, writable: true, enumerable: true, configurable: true }); }, enumerable: true, configurable: true });
   }
   let opener = null, windowName = '', status = '';
   const plain = {
-    history: [() => history], navigator: [() => navigator], clientInformation: [() => navigator], customElements: [() => registry], localStorage: [() => storageOf('local')], sessionStorage: [() => storageOf('session')],
+    history: [() => history], navigator: [() => navigator], customElements: [() => registry], localStorage: [() => storageOf('local')], sessionStorage: [() => storageOf('session')],
     frameElement: [() => (frame && sameOrigin(S(document), docState(frame.element)) && !S(win).dead ? frame.element.self : null)], closed: [() => false], isSecureContext: [() => /^(https|file):|^http:\/\/(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(S(document).url)], opener: [() => opener, (v) => { opener = v; }], name: [() => windowName, (v) => { windowName = str(v); }],
     status: [() => status, (v) => { status = str(v); }], crossOriginIsolated: [() => false],
   };
@@ -518,11 +539,14 @@ if (!frame) {
   const then = Promise.prototype.then, ran = [];
   // `docId` = the document that the script was prepared for: one that moved to another since then does not run.
   on('pageUrl', (id) => S(wrap(id)).url);
-  on('scriptStart', (id, docId, module, external, parser) => {
+  on('scriptStart', (id, docId, module, external, parser, url) => {
     X.version++;
     const s = S(wrap(id)), d = docState(s);
     X.scripts.delete(s);
     if (d.id !== docId || !d.view || S(d.view).dead) return false;
+    if (external && !module) {
+      if (/^https?:/.test(url) && hAttr(id, 'crossorigin') === null && originOf({ url }) !== originOf(d)) X.muted.add(url); else X.muted.delete(url);
+    }
     const r = { d, before: d.currentScript, keeps: module || external, parser };
     d.currentScript = module || rootState(s).host ? null : s.self;
     d.writePoint = null;
@@ -555,6 +579,38 @@ if (!frame) {
   on('scriptWindow', (id) => docState(S(wrap(id))).view);
   on('goOnWriting', (id) => { X.depth++; try { goOnWriting(S(wrap(id))); } finally { X.depth--; } });
   // A module that still waits for something (`await`): a late error is reported like an early one.
+  // Promises rejected while nobody waited for them: the pages are told in a task.
+  on('rejections', () => {
+    const l = newRealm.rejections(), tell = (w, type, promise, reason, cancelable) => dispatch(S(w), w, S(w).api.event('PromiseRejectionEvent', type, { cancelable, promise, reason }));
+    const list = [];
+    for (let i = 0; i < l.length; i += 4) {
+      const p = l[i], reason = l[i + 1], w = l[i + 2], from = l[i + 3];
+      if (!branded(w) || S(w).api === undefined || S(w).dead) continue;
+      if (from === undefined) { if (X.told.delete(p)) list.push(() => tell(w, 'rejectionhandled', p, reason, false)); continue; }
+      if (X.muted.has(from)) continue;
+      list.push(() => {
+        if (newRealm.handled(p) || S(w).dead) return;
+        if (tell(w, 'unhandledrejection', p, reason, true)) hLog(`Uncaught (in promise) ${errorText(reason)}`);
+        if (!newRealm.handled(p)) X.told.add(p);
+      });
+    }
+    if (list.length === 0) return false;
+    addTimer(() => { hTold(); for (const f of list) f(); }, 0, false, []);
+    return true;
+  });
+  // A module that still waits for something (`await`): a late error is reported like an early one.
+  // Promises rejected while nobody waited for them.
+  on('rejections', () => {
+    const l = newRealm.rejections(), tell = (w, type, promise, reason, cancelable) => dispatch(S(w), w, S(w).api.event('PromiseRejectionEvent', type, { cancelable, promise, reason }));
+    for (let i = 0; i < l.length; i += 4) {
+      const p = l[i], reason = l[i + 1], w = l[i + 2], from = l[i + 3];
+      if (S(w).dead || S(w).api === undefined) continue;
+      if (from === undefined) { if (X.told.delete(p)) tell(w, 'rejectionhandled', p, reason, false); continue; }
+      if (newRealm.handled(p) || X.muted.has(from)) continue;
+      if (tell(w, 'unhandledrejection', p, reason, true)) hLog(`Uncaught (in promise) ${errorText(reason)}`);
+      if (!newRealm.handled(p)) X.told.add(p);
+    }
+  });
   on('moduleWaits', (p, w) => { rApply(then, p, [undefined, (e) => { if (!S(w).dead) reportException(e, w); }]); });
   on('error', (message, value, known, id) => reportException(known ? value : new SyntaxError(message.replace(/^SyntaxError: /, '')), (id === null ? null : docState(S(wrap(id))).view) ?? X.workerStarting ?? win));
   on('runTimer', runTimer);

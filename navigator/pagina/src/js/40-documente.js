@@ -208,7 +208,7 @@ class Document extends Node {
   close() { const s = D(this); if (!hIsHtml(s.id)) fail('InvalidStateError', 'Only HTML documents can be closed'); if (s.opened) closeWritten(s); }
   write(...text) { writeDocument(D(this), text.map(str).join('')); }
   writeln(...text) { writeDocument(D(this), `${text.map(str).join('')}\n`); }
-  static parseHTMLUnsafe(html) { if (arguments.length < 1) few(1, arguments.length); const d = parseHtmlDocument(str(html)); declareAll(S(d).id); return d; }
+  static parseHTMLUnsafe(html) { if (arguments.length < 1) few(1, arguments.length); const d = parseHtmlDocument(str(html), 'about:blank'); declareAll(S(d).id); return d; }
 }
 mixin([Document], parentMixin);
 idl(Document, { unscopables: PARENT_NODE });
@@ -330,10 +330,10 @@ class DOMImplementation {
 }
 idl(DOMImplementation);
 
-function parseHtmlDocument(text) {
+function parseHtmlDocument(text, url = S(document).url) {
   const s = S(wrap(newDoc(true)));
   hParseDoc(s.id, text);
-  s.url = S(document).url;
+  s.url = url;
   X.version++;
   markParsed(s.id, true);
   return s.self;

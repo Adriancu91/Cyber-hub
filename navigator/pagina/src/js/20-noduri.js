@@ -501,7 +501,7 @@ function notifyObservers() {
         if (!n.observers.some((r) => r.observer === m)) m.nodes.delete(n);
       }
     }
-    if (records.length) try { rApply(m.callback, m.self, [records, m.self]); } catch (x) { reportException(x); }
+    if (records.length) try { rApply(m.callback, m.self, [records, m.self]); } catch (x) { reportException(x, homeOf(m.callback)); }
   }
   for (const s of slots) dispatch(s, s.self, makeEvent(Event, 'slotchange', { bubbles: true }));
 }

@@ -188,7 +188,7 @@ function runReactions(list) {
       s.reacting = true;
       try {
         if (r.upgrade) upgrade(s, r.upgrade);
-        else { const f = s.custom?.callbacks[r.name]; if (f) { try { rApply(f, s.self, r.args); } catch (x) { reportException(x); } } }
+        else { const f = s.custom?.callbacks[r.name]; if (f) { try { rApply(f, s.self, r.args); } catch (x) { reportException(x, homeOf(f)); } } }
       } finally { s.reacting = before; }
     }
   }

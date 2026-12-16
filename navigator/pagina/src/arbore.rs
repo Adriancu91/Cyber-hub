@@ -85,6 +85,8 @@ pub struct Arbore {
     parsed: Vec<Node>,
     /// An XML page is read at once: the nodes that come after the script it has stopped at.
     later: Vec<Node>,
+    /// Line of the script that a parser has stopped at.
+    line: u32,
     random: u64,
     pub world: World,
 }
@@ -103,7 +105,7 @@ impl Arbore {
 
     /// A page with an empty document (node 0).
     pub fn new(html: bool) -> Self {
-        let mut a = Arbore { items: Vec::new(), free: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), log: None, parsed: Vec::new(), later: Vec::new(), random: 0x9E37_79B9_7F4A_7C15, world: World::default() };
+        let mut a = Arbore { items: Vec::new(), free: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), log: None, parsed: Vec::new(), later: Vec::new(), line: 1, random: 0x9E37_79B9_7F4A_7C15, world: World::default() };
         a.new_document(html);
         a
     }
@@ -479,6 +481,7 @@ impl Pagina for Arbore {
         self.parsed.append(&mut self.later);
         if let Some(i) = self.scripts.iter().rposition(|x| x.0 == doc) {
             let s = self.scripts.remove(i).1;
+            self.line = 1;
             if let Some(k) = self.parsed.iter().position(|n| *n == s) {
                 self.later = self.parsed.split_off(k + 1);
             }
@@ -488,11 +491,16 @@ impl Pagina for Arbore {
         let (_, mut p) = self.parsers.remove(i);
         self.log = Some(Vec::new());
         let stop = p.run(self);
+        self.line = p.script_line();
         self.parsed.extend(self.log.take().unwrap_or_default());
         if stop != ParserStop::End {
             self.parsers.push((doc, p));
         }
         stop
+    }
+
+    fn script_line(&self, _script: Node) -> u32 {
+        self.line
     }
 
     fn parser_write(&mut self, doc: Node, what: Written<'_>) -> Option<ParserStop> {

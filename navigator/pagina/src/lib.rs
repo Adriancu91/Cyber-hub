@@ -14,6 +14,7 @@ mod bridge;
 pub mod cookies;
 mod encoding;
 mod encoding_tables;
+mod entity_table;
 mod importmap;
 pub mod html;
 mod loading;

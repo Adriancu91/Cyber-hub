@@ -277,6 +277,17 @@ impl<H: Host> Engine<H> {
         })
     }
 
+    /// The same; the error is also kept as an object that knows its place (`take_thrown`).
+    fn parse_named(&mut self, source: &str, is_module: bool, name: &str, first_line: u32) -> Result<ast::Program, JsError> {
+        parser::parse_program(source, is_module, self.limits.max_nesting).map_err(|e| {
+            if e.unsupported {
+                return JsError::Unsupported(e.msg);
+            }
+            self.vm.last_thrown = Some(self.vm.syntax_error_at(source, name, first_line, &e.msg, e.pos));
+            JsError::Syntax(alloc::format!("{} (at {})", e.msg, e.pos))
+        })
+    }
+
     /// The intermediate code of a Script as text (for work on the engine itself).
     pub fn disassemble(&mut self, source: &str) -> Result<String, JsError> {
         let prog = self.parse(source, false)?;
@@ -299,14 +310,20 @@ impl<H: Host> Engine<H> {
     }
 
     /// Runs the prelude here: its function is called with `make_realm` and `args`. `make_realm.checkpoint()` empties
-    /// the job queue at once; `make_realm.script(text, global)` runs a Script in the realm of `global`;
+    /// the job queue at once; `make_realm.script(text, global, address, line)` runs a Script in the realm of `global`;
     /// `make_realm.release(global)` says that this realm is not needed any more; the others are tools for the
     /// prelude: see `vm::unused`, `enumerable`, `mix`, `brand`, `state`, `branded`. `make_realm(...more)` makes a new
     /// realm, runs the prelude there as `f(make_realm, ...more)` and returns what that returns.
     pub fn run_prelude(&mut self, args: &[HostValue]) -> Result<HostValue, JsError> {
         let maker = value::Value::Obj(self.vm.make_native("", 0, vm::make_realm, false));
-        let tools: [(&str, u32, vm::NativeTool); 11] = [
+        self.vm.tracks_rejections = true;
+        let tools: [(&str, u32, vm::NativeTool); 16] = [
             ("checkpoint", 0, vm::checkpoint),
+            ("here", 0, vm::here),
+            ("home", 1, vm::home),
+            ("rejections", 0, vm::rejections),
+            ("handled", 1, vm::promise_handled),
+            ("where", 1, vm::where_thrown),
             ("script", 2, vm::nested_script),
             ("release", 1, vm::release),
             ("unused", 3, vm::unused),
@@ -340,15 +357,22 @@ impl<H: Host> Engine<H> {
         }
     }
 
-    /// Like `eval_script`, in the realm whose global object is `global` (an engine id).
-    pub fn eval_script_in(&mut self, global: u32, source: &str, name: &str) -> Result<(), JsError> {
+    /// Like `eval_script_at`, in the realm whose global object is `global` (an engine id).
+    pub fn eval_script_in(&mut self, global: u32, source: &str, name: &str, line: u32) -> Result<(), JsError> {
         let saved = self.vm.cur_realm;
         if let Some(r) = self.vm.realm_of_global(value::ObjId(global)) {
             self.vm.switch_realm(r);
         }
-        let r = self.eval_script(source, name);
+        let r = self.eval_script_at(source, name, line);
         self.vm.switch_realm(saved);
         r
+    }
+
+    /// Says on which line of its file the inline module `at` begins (from 1), for the lines that errors show.
+    pub fn module_line(&mut self, at: usize, line: u32) {
+        if let Some(m) = self.vm.modules.get_mut(at) {
+            m.first_line = line.saturating_sub(1);
+        }
     }
 
     /// Like `eval_module`, in the realm whose global object is `global`.
@@ -363,18 +387,27 @@ impl<H: Host> Engine<H> {
     }
 
     /// Runs `source` as a Script in the global scope.
-    pub fn eval_script(&mut self, source: &str, _name: &str) -> Result<(), JsError> {
-        let prog = self.parse(source, false)?;
+    pub fn eval_script(&mut self, source: &str, name: &str) -> Result<(), JsError> {
+        self.eval_script_at(source, name, 1)
+    }
+
+    /// Like `eval_script`; `line` = where `source` begins in its file, for the lines that errors show.
+    pub fn eval_script_at(&mut self, source: &str, name: &str, line: u32) -> Result<(), JsError> {
+        let first = line.saturating_sub(1);
+        let prog = self.parse_named(source, false, name, first)?;
+        prog.text.called(name);
+        prog.text.first_line.set(first);
         let mut c = compiler::Compiler::new();
-        c.referrer = Some(_name.into());
+        c.referrer = Some(name.into());
         let code = c.compile_script(&prog, false).map_err(|e| JsError::Unsupported(e.0))?;
-        self.vm.script_name = _name.into();
+        self.vm.script_name = name.into();
         self.vm.run_script(code).map(|_| ())
     }
 
     /// Loads, links and evaluates `source` as a Module named `name`.
     pub fn eval_module(&mut self, source: &str, name: &str) -> Result<(), JsError> {
-        let prog = self.parse(source, true)?;
+        let prog = self.parse_named(source, true, name, 0)?;
+        prog.text.called(name);
         self.vm.script_name = name.into();
         match module::run_root(&mut self.vm, name, prog) {
             Ok(()) => Ok(()),
@@ -451,6 +484,11 @@ impl<H: Host> Engine<H> {
     /// Are there `Atomics.waitAsync` promises not settled yet? Then `run_jobs` has to be called again later.
     pub fn has_waits(&self) -> bool {
         !self.vm.waits.is_empty()
+    }
+
+    /// Is there something new for the prelude's `rejections()`?
+    pub fn has_rejections(&self) -> bool {
+        !self.vm.rejected.is_empty() || !self.vm.handled_late.is_empty()
     }
 
     /// Runs queued jobs (promise reactions) until the queue is empty.

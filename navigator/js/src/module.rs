@@ -311,6 +311,8 @@ pub struct ModInst {
     pub broken: bool,
     /// Where it came from, when that is not its name (a redirect): what it imports goes by this address.
     pub base: String,
+    /// Line of its file on which an inline module begins, from 0.
+    pub first_line: u32,
     /// An inline script: no module can import it.
     pub hidden: bool,
 }
@@ -392,6 +394,7 @@ fn new_inst(rec: ModuleRecord, prog: Option<Program>, json_text: Option<String>)
         tla: false,
         broken: false,
         base: String::new(),
+        first_line: 0,
         hidden: false,
     }
 }
@@ -449,7 +452,7 @@ pub fn known(vm: &Vm, name: &str, json: u8) -> Option<usize> {
 fn read(vm: &mut Vm, resolved: String, source: &str, bytes: Vec<u8>, json: u8) -> Res<usize> {
     let mut inst = if json != 0 {
         if json == 1 && !crate::json_check::is_valid_json(source) {
-            return Err(syntax_err(vm, "invalid JSON module"));
+            return Err(vm.syntax_error_at(source, &resolved, 0, "invalid JSON module", 0));
         }
         let mut i = new_inst(ModuleRecord { name: resolved, json, ..ModuleRecord::default() }, None, Some(source.to_string()));
         i.fetched = true;
@@ -459,7 +462,7 @@ fn read(vm: &mut Vm, resolved: String, source: &str, bytes: Vec<u8>, json: u8) -
         let prog = match crate::parser::parse_program(source, true, vm.limits.max_nesting) {
             Ok(p) => p,
             Err(e) if e.unsupported => return vm.fatal(JsError::Unsupported(e.msg)),
-            Err(e) => return Err(syntax_err(vm, &e.msg)),
+            Err(e) => return Err(vm.syntax_error_at(source, &resolved, 0, &e.msg, e.pos)),
         };
         let rec = match record_of(&resolved, &prog) {
             Ok(r) => r,
@@ -630,6 +633,8 @@ fn instantiate(vm: &mut Vm, m: usize) -> Res<()> {
         return Ok(());
     }
     let Some(prog) = vm.modules[m].prog.take() else { return vm.type_error("module has no source") };
+    prog.text.called(&vm.modules[m].address());
+    prog.text.first_line.set(vm.modules[m].first_line);
     let imports: Vec<(String, bool)> = vm.modules[m].rec.imports.iter().map(|i| (i.local.clone(), matches!(i.import, ImportName::Namespace | ImportName::DeferredNamespace))).collect();
     let mut c = crate::compiler::Compiler::new();
     c.referrer = Some(vm.modules[m].address());
