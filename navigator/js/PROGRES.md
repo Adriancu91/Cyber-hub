@@ -5,7 +5,7 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 
 ## Ultima măsurătoare
 2026-12-16 · **48 954 / 48 974 = 100,0 %** · language 23 959 / 23 979 (99,9 %) · built-ins 23 909 / 23 909 (100,0 %) · annexB 1 086 / 1 086 (100,0 %)
-(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurătoarea întreagă ~7 min pe 2 nuclee)
+(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou la sfârșitul sesiunii 12; măsurătoarea întreagă ~5–7 min pe 2 nuclee)
 (ce lipsește, 20 de teste: toate cer decoratorii `@nume`, o propunere care nu e în standard)
 Separat, nenumărat: `test/intl402/Temporal` 204 / 2 066 — cele picate cer `Intl` sau alte calendare; dintre cele care țin doar de fusuri pică unul, unde baza IANA 2026f spune altceva decât testul (`CST6CDT`).
 
@@ -104,3 +104,4 @@ Testul vechi de viteză (`--example viteza`, fixat la J4): 1 342 → ≈ 600–8
 | 2026-12-15 | N3b: legătura cu pagina (`navigator/pagina/`); în motor doar interfața gazdei și viteza — sesiunea 9 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-16 | N3b: B6, părțile 2–4 (`indexedDB`, workeri, elemente proprii, memoria) — sesiunea 10 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-16 | N3b: B6, părțile 5–7 (viteza nodurilor și a evenimentelor, arborii din umbră, `document.write`); în motor: apeluri mai ieftine — sesiunea 11 | 48 954 / 48 974 | 100,0 % |
+| 2026-12-16 | N3b: B6, părțile 8–12 (scripturile care se încarcă singure, erorile cu fișier și rând, registrele de elemente, `popover` / `dialog`, `location` și `Origin`); în motor: harta de module a paginii, locul din sursă în `error.stack`, promisiunile respinse — sesiunea 12 | 48 954 / 48 974 | 100,0 % |
