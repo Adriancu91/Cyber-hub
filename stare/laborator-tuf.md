@@ -6,11 +6,9 @@
 - **Rândul 7 (planul 5.1–5.3) = gata pe `wip/tuf-office-std` (`adc1559`, P6-TUF-95), peste `main`.** Modulele de documente ale lui Adrian
   din K.G.B. rulează în OS cu `std`, copiate neschimbate: `kgb-sheets` (foi `.xlsx` / `.ods` / `.csv`, formule cu `ironcalc`, cele 12 șabloane),
   `kgb-pdf` (pagini, ștampile ca adnotări, zone ascunse, datele formularelor), `kgb-docs` (modele `.docx`, PDF cu `typst`), `kgb-extract`.
-  - Toate cele **67 de teste** ale lor trec în OS (26 s), pe fișierele de probă K.G.B. (`testdata/etapa3`); niciun test lăsat deoparte.
-  - Apoi OS-ul scrie prin module o factură `.xlsx` cu 19 formule, un model `.docx`, o ofertă PDF și un PDF cu ștampile pe 4 pagini;
+  - Toate cele **67 de teste** ale lor trec în OS (26 s), niciunul lăsat deoparte. Apoi OS-ul scrie prin module o factură `.xlsx` cu 19 formule, un model `.docx`, o ofertă PDF și un PDF cu ștampile pe 4 pagini;
     alt program și Linux (`tools/after-office-std.sh`) le recitesc corect.
-  - ~400 de cutii de pe crates.io, neschimbate; nimic GPL. Programul are ~48 MB (fonturile incluse), doar în imaginea scenariului.
-  - QEMU: `office-std`, `kgb`, `kgb-std`, `calc-std`, `pdf-std`, `boot` trec.
+  - ~400 de cutii crates.io neschimbate, nimic GPL; QEMU `office-std`, `kgb`, `kgb-std`, `calc-std`, `pdf-std`, `boot` trec.
 - **Rândul 7, restul (5.3 „.pptx vedere”) = gata pe `wip/tuf-diapozitive` (`c7041be`, P6-TUF-96), peste `main`.** `/bin/diapozitive`,
   scris de la zero după ECMA-376 (`user/src/pptx.rs`, fără `std`): prezentarea pe tot ecranul, aspect + master, text cu stiluri și liste,
   forme, grupuri, poze PNG / JPEG, tabele, culorile temei, notițe, diapozitive ascunse sărite; `info`, `text`, `poza`; `.pptx` din Fișiere.
