@@ -1,1 +1,1 @@
-liber · terminat 2026-12-16 22:20 · următorul pas: CI 746 (`cc38aab`), rezultatele E, F, 2.4 și D, jurnalul plăcii de la 1.6; o predare nouă; altfel nimic liber în Coadă
+ocupat · început 2026-12-16 22:36 · sarcina: P6-509 (roșu pe bancul TUF, `e598741`: telecomanda-reporneste) · estimat gata: 00:06
