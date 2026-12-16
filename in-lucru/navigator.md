@@ -1,1 +1,1 @@
-liber · terminat 2026-12-16 18:09 · următorul pas: N3b, lotul B6 partea 27 (suma de control din `importmap`, cele trei defecte mici de la timpii paginii, `document.<nume>`)
+ocupat · început 2026-12-16 18:21 · sarcina: N3b, lotul B6 partea 27 (suma de control din `importmap`, defectele de la timpii paginii, `document.<nume>`), apoi partea 28 · estimat gata: 21:10
