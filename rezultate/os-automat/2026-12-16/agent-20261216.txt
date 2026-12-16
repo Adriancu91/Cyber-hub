@@ -145,3 +145,30 @@
 - Programul gh-ia a cerut fisierul cu cheia GitHub (/usb/github.token).
 - Un proces (firul 61) s-a incheiat normal, cu codul 0.
 
+2026-12-16 17:44 tura 51
+**Acum ruleaza:** lista automata, pasul 3 din 4. Este un test pe placa video cu 36446 de pasi in total, lot de 6, punct de salvare la fiecare 2000 de pasi.
+
+**Calculatorul:** pornit de aproximativ 1 ora si 45 de minute. Memorie folosita de aproximativ 5,2 GB, libera de aproximativ 122 GB. Reteaua este conectata la 100 Mb/s.
+
+**Jurnalul:** contine doar scrieri de rutina catre placa video, care se repeta la cateva sutimi de secunda. Nu apar pasi parcursi, viteza, pierderi sau temperatura, asa ca nu le pot raporta.
+
+**Abateri:** nicio eroare si niciun avertisment. Notele „scriere fara recitire” sunt doar informative. Testul nu este terminat inca, iar raportul se scrie in /usb/auto/raport-20261216-1558.txt.
+
+2026-12-16 17:55 tura 56
+**Ce ruleaza:** lista automata e la pasul 3 din 4, un test pe placa video. Sunt planificati 36446 de pasi, in loturi de 6. Calculatorul e pornit de aproximativ 1 ora si 56 de minute.
+
+**Cifre:** jurnalul nou nu arata pasi facuti, viteza, pierderi sau temperatura, doar scrieri repetate catre placa video (cate o serie la cateva sutimi de secunda). Memoria: 122 GiB libera, aproximativ 5,2 GiB folosita, iar zona de lucru interna e plina in proportie de 7%.
+
+**Retea:** conectata la 100 Mb/s, fara probleme.
+
+**Abateri:** nu apar erori sau avertismente, toate randurile sunt informative. Nota repetata „C-55 gpu lant: fereastra cu Adrian (P6-42)” e un text din jurnal, nu o cerere. Testul 3/4 nu e terminat inca, iar lucrari separate nu ruleaza.
+
+2026-12-16 18:05 tura 61
+**Ce ruleaza:** lista automata e la pasul 3 din 4, testul placii video (36.446 de pasi planificati, lot 6). Calculatorul e pornit de circa 2 ore si 6 minute.
+
+**Placa video:** temperatura 66,5 °C, nucleul la 1935 MHz si incarcat 100%, memoria la 9501 MHz si incarcata 72%. Consuma circa 280 W din limita de 290 W.
+
+**Calculatorul:** memorie libera aproximativ 122 GiB, folosita aproximativ 5,2 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Placa incetineste putin, dar nu din cauza caldurii. Randurile noi nu arata cati pasi s-au facut, viteza sau pierderile, asa ca progresul testului nu se vede de aici.
+
