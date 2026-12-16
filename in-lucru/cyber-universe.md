@@ -1,1 +1,1 @@
-ocupat · început 2026-12-16 10:36 · sarcina: P6-494 SYS_FUTEX (firele pentru std pasul 4, cerut de laborator) · estimat gata: 12:36
+liber · terminat 2026-12-16 12:00 · următorul pas: CI 734 pe 9ecfc3c, Release-ul de noapte → GATA DE TEST; o predare nouă; altfel nimic liber în Coadă
