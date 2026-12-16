@@ -505,3 +505,29 @@ fn copies_have_a_price() {
         assert!(lines(&mut p).iter().any(|l| l == "mai departe"));
     });
 }
+
+/// `document.write`: pieces of tags, scripts inside, frames, and scripts that come too late to write.
+#[test]
+fn document_write_goes_into_the_parser() {
+    run(|| {
+        let mut p = open("<body><script>document.write('<p id=a>unu <b'); document.write('>doi</b></p><script>document.write(\"<i>trei</i>\"); window.n = document.body.lastChild.localName<\\/script><u>patru</u><sp')</script>an>cinci</span>\
+            <script>console.log(n, [...document.body.children].filter((e) => e.localName !== 'script').map((e) => e.outerHTML).join(''));\
+            const f = document.body.appendChild(document.createElement('iframe')), d = f.contentDocument; d.open(); d.write('<title>T</title><p>x<script>parent.console.log(\"in cadru\", document.title)<\\/script>'); d.write('y'); d.close(); console.log(d.body.textContent.includes('y'), d.readyState);\
+            document.querySelector('span').remove(); addEventListener('load', () => setTimeout(() => console.log(d.readyState, document.querySelector('q') !== null)));</script>\
+            <script type=module>document.write('<q>tarziu</q>')</script>");
+        let l = lines(&mut p);
+        assert_eq!(l, ["i <p id=\"a\">unu <b>doi</b></p><i>trei</i><u>patru</u><span>cinci</span>", "in cadru T", "true interactive", "complete false"], "{l:#?}");
+    });
+}
+
+/// Shadow roots written in the page, also around a script that runs inside one.
+#[test]
+fn shadow_roots_written_in_html() {
+    run(|| {
+        let mut p = open("<body><div id=h><template shadowrootmode=open shadowrootserializable><slot></slot><button>b</button><script>console.log(document.getElementById('h').shadowRoot.querySelector('button').textContent)</script><em>e</em></template>lumina</div>\
+            <script>const h = document.getElementById('h'), r = h.shadowRoot; console.log(h.innerHTML, r.querySelector('em') !== null, r.querySelector('slot').assignedNodes().length);\
+            r.querySelector('button').focus(); console.log(document.activeElement.id, r.activeElement.localName); const c = document.createElement('div'); c.setHTMLUnsafe('<p><template shadowrootmode=closed>z</template></p>'); console.log(c.innerHTML, 'shadowRootMode' in HTMLTemplateElement.prototype, h.getHTML({ serializableShadowRoots: true }).length > 60)</script>");
+        let l = lines(&mut p);
+        assert_eq!(l, ["b", "lumina true 1", "h button", "<p></p> true true"], "{l:#?}");
+    });
+}

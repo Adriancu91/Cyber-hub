@@ -56,7 +56,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, closest, tokens,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens,
 );
 
 /// How many nodes may gather before we ask which of them nobody needs.
@@ -357,6 +357,30 @@ impl<P: Pagina + 'static> Bridge<P> {
         }
     }
 
+    fn stopped(&mut self, stop: ParserStop) -> V {
+        let mut out = alloc::vec![match stop {
+            ParserStop::Script(s) => V::Number(s as f64),
+            ParserStop::End => V::Null,
+        }];
+        out.extend(self.new_nodes().into_iter().map(|n| V::Number(n as f64)));
+        V::List(out)
+    }
+
+    /// The nodes put in by the parser since the last time that the prelude wants to hear about.
+    fn new_nodes(&mut self) -> Vec<Node> {
+        let mut new = self.page.parser_inserted();
+        let (p, watch) = (&self.page, self.watch);
+        if watch < 2 {
+            new.retain(|&n| {
+                p.kind(n) == Some(NodeKind::Element)
+                    && (matches!(p.local_name(n), "iframe" | "frame")
+                        || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || a.local == "shadowrootmode" || (watch == 1 && a.local == "is"))
+                        || (watch == 1 && p.local_name(n).contains('-')))
+            });
+        }
+        new
+    }
+
     fn empty(&mut self, n: Node) {
         while let Some(c) = self.page.first_child(n) {
             self.page.remove(c);
@@ -485,6 +509,24 @@ impl<P: Pagina + 'static> Bridge<P> {
                 self.loose.push(made);
                 out.insert(0, made);
                 list(out)
+            }
+            // (document, text or null = go on, block): null = not supported, else [script or null, new nodes …].
+            Op::write => {
+                let what = match a.get(1) {
+                    Some(V::String(t)) => Written::Text(t),
+                    _ if flag(a, 2) => Written::Block,
+                    _ => Written::Go,
+                };
+                let Some(stop) = p.parser_write(n, what) else { return Ok(V::Null) };
+                self.stopped(stop)
+            }
+            Op::openDoc => {
+                p.open_document(n, "");
+                V::Undefined
+            }
+            Op::closeDoc => {
+                let stop = p.parser_resume(n);
+                self.stopped(stop)
             }
             // Is `n` far from any shadow tree: not in one, and neither it nor one of its ancestors has one?
             Op::light => {
@@ -1224,18 +1266,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// Tells the prelude about the new nodes it has to do something for.
     fn parsed(&mut self) {
-        let host = self.engine.host_mut();
-        let watch = host.watch;
-        let mut new = host.page.parser_inserted();
-        let p = &host.page;
-        if watch < 2 {
-            new.retain(|&n| {
-                p.kind(n) == Some(NodeKind::Element)
-                    && (matches!(p.local_name(n), "iframe" | "frame")
-                        || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || a.local == "shadowrootmode" || (watch == 1 && a.local == "is"))
-                        || (watch == 1 && p.local_name(n).contains('-')))
-            });
-        }
+        let new = self.engine.host_mut().new_nodes();
         if !new.is_empty() || self.declared {
             self.declared = self.hook("parsed", &[list(new)]) == V::Bool(true);
         }
