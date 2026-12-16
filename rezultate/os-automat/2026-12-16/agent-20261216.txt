@@ -172,3 +172,30 @@
 
 **Abateri:** nu apar erori sau avertismente. Placa incetineste putin, dar nu din cauza caldurii. Randurile noi nu arata cati pasi s-au facut, viteza sau pierderile, asa ca progresul testului nu se vede de aici.
 
+2026-12-16 18:16 tura 66
+**Ce ruleaza:** lista automata e la testul 3 din 4 (test-placa, cu 36446 pasi planificati, lot 6). Calculatorul e pornit de aproximativ 2 ore si 17 minute. Nu e nicio lucrare in /usb/lucrari.
+
+**Cifre:** in randurile noi nu apar pasii facuti, viteza, pierderile sau temperatura. Jurnalul arata doar scrieri repetate in registrele placii video, cam la fiecare 40 ms.
+
+**Memorie si retea:** memoria libera e 125467 MiB, iar cea folosita e de circa 5,2 GiB. Din rezerva interna (heap) e ocupat doar circa 7%. Reteaua e legata la 100 Mb/s.
+
+**Abateri:** nu apare nicio eroare si niciun avertisment, toate randurile sunt informative. Testul 3/4 nu e inca terminat.
+
+2026-12-16 18:26 tura 71
+**Ce ruleaza:** lista automata, pasul 3 din 4. Testul pe placa video are 36446 pasi tinta. Jurnalul nu arata inca pasul curent, viteza sau pierderile.
+
+**Placa video:** 67°C, incarcare 100%, memoria placii 76% ocupata, ceas 1920 MHz (memorie 9501 MHz), mod de performanta maxim (P0).
+
+**Putere:** 281 W din limita de 290 W. Placa e incetinita usor, cu codul 0x04. Nu e de la temperatura, probabil de la limita de putere.
+
+**Calculatorul:** pornit de aproximativ 2 ore si 27 de minute, 5,2 GB memorie folosita, 125 GB libera. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare sau avertisment. Apare doar nota obisnuita „scriere fara recitire” la soneria canalului de lucru.
+
+2026-12-16 18:36 tura 76
+**Ce ruleaza:** lista automata e la pasul 3 din 4, testul pe placa video (adunare q8, lot 6, 36446 pasi tinta). Calculatorul e pornit de aproximativ 2 ore si 38 de minute.
+
+**Cifre:** memoria are 125467 MiB libere si aproximativ 5,2 GiB folosite. Reteaua e conectata la 100 Mb/s. Randurile noi nu arata pasii facuti, viteza, pierderile sau temperatura, deci nu le pot raporta.
+
+**Jurnal:** doar mesaje obisnuite (INFO) de la placa video, care repeta aceeasi secventa de scrieri cam la fiecare 0,03-0,04 s. Nu apare nicio eroare sau avertisment. Testul nu s-a terminat inca.
+
