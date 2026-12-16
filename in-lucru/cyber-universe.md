@@ -1,1 +1,1 @@
-ocupat · început 2026-12-16 12:36 · sarcina: rezerva de RAM contiguă pentru lista 1.6 (predarea Cyber-GPU, C-198 §1), apoi framebuffer-ul (§2) · estimat gata: 15:06
+liber · terminat 2026-12-16 13:53 · următorul pas: CI-ul vârfului lui main (39bb476), rezultatele 1.6 și 2.4, Release-ul de noapte → GATA DE TEST; o predare nouă; altfel nimic liber în Coadă
