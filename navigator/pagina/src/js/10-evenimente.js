@@ -111,6 +111,7 @@ const CONVERT = {
   long: (v) => v | 0, ulong: (v) => v >>> 0, ushort: (v) => (v >>> 0) & 0xffff, short: (v) => (v << 16) >> 16,
   target: (v) => { if (v === null || v === undefined) return null; if (!branded(v) || !('listeners' in S(v))) throw new TypeError('not an EventTarget'); return v; },
   window: (v) => { if (v === null || v === undefined) return null; if (!branded(v) || !S(v).api) throw new TypeError('not a Window'); return v; },
+  element: (v) => { if (v === null || v === undefined) return null; if (!branded(v) || S(v).k !== ELEMENT) throw new TypeError('not an Element'); return v; },
   strOrNull, targets: (v) => Array.from(v ?? []),
 };
 function eventClass(name, Parent, members, extra = {}, options = {}) {
@@ -236,7 +237,7 @@ eventClass('CloseEvent', Event, [['wasClean', 'bool', false], ['code', 'ushort',
 eventClass('AnimationEvent', Event, [['animationName', 'str', ''], ['elapsedTime', 'double', 0], ['pseudoElement', 'str', '']]);
 eventClass('TransitionEvent', Event, [['propertyName', 'str', ''], ['elapsedTime', 'double', 0], ['pseudoElement', 'str', '']]);
 eventClass('FormDataEvent', Event, [['formData', 'any', null]]);
-eventClass('ToggleEvent', Event, [['oldState', 'str', ''], ['newState', 'str', ''], ['source', 'target', null]]);
+eventClass('ToggleEvent', Event, [['oldState', 'str', ''], ['newState', 'str', ''], ['source', 'element', null]]);
 const BeforeUnloadEvent = eventClass('BeforeUnloadEvent', Event, []);
 oDefine(BeforeUnloadEvent.prototype, 'returnValue', {
   get() { return S(this).answer ?? ''; }, set(v) { S(this).answer = str(v); }, enumerable: true, configurable: true,
@@ -366,7 +367,9 @@ function dispatchPlain(s, target, event, e, targetOverride) {
   const n = path.length;
   let activation = null, undo = null;
   if (type === 'click' && e.clientX !== undefined && s.id !== undefined) {
-    const at = hActive(s.id);
+    let at = hActive(s.id);
+    // (A label without a control does nothing.)
+    while (at !== null && !hasActivation(S(wrap(at)))) at = hParent(at) === null ? null : hActive(hParent(at));
     if (at !== null && (at === s.id || e.bubbles)) activation = S(wrap(at));
     if (activation !== null) undo = preActivation(activation, activation.self);
   }

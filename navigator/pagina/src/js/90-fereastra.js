@@ -503,6 +503,7 @@ function parsed(ids, end) {
       if (before) parsedRegistry(s, registryOf(S(wrap(p)))); else parsedSubtree(s, registryOf(S(wrap(p))));
     }
     if (X.customElementsUsed && connected(s)) upgradeIfDefined(id);
+    if (s.local === 'details' && s.ns === HTML) detailsArrived(s, true);
     if ((s.local === 'iframe' || s.local === 'frame') && connected(s)) createFrame(s);
   }
   return X.declared.length > 0;
@@ -529,7 +530,10 @@ function pageState(id, state) {
     findTarget(d);
     d.readyState = 'interactive';
     fireOn(d.self, 'readystatechange');
-  } else if (state === 'loaded') fireOn(d.self, 'DOMContentLoaded', { bubbles: true });
+  } else if (state === 'loaded') {
+    fireOn(d.self, 'DOMContentLoaded', { bubbles: true });
+    if (w && !S(w).dead) addTimer(() => firstFocus(d), 0, false, []);
+  }
   else {
     d.readyState = 'complete';
     fireOn(d.self, 'readystatechange');

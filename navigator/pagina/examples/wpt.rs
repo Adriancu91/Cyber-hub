@@ -57,8 +57,8 @@ const VENDOR: &str = r#"
     }
   };
   // No layout: the checks of "is it in view" cannot be made.
-  window.test_driver.click = (el) => d.click(el);
-  window.test_driver.send_keys = (el, keys) => d.send_keys(el, keys);
+  window.test_driver.click = function (el) { return d.click(el); };
+  window.test_driver.send_keys = function (el, keys) { return d.send_keys(el, keys); };
 })();
 "#;
 

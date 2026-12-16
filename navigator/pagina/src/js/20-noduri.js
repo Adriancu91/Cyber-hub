@@ -255,7 +255,7 @@ function inserted(ids, parent) {
   if (!X.customElementsUsed && !X.shadowsUsed && ids.length === 1 && hFirst(ids[0]) === null) {
     // One node alone, the usual case: only a script or a frame has something to do.
     const w = wrappers[ids[0]], l = w ? S(w).local : undefined;
-    if (l !== 'script' && l !== 'iframe' && l !== 'frame') return;
+    if (l !== 'script' && l !== 'iframe' && l !== 'frame' && l !== 'details') return;
   }
   if (!X.customElementsUsed && !ids.some((id) => hKind(id) === ELEMENT)) return;
   if (!connected(parent)) return;
@@ -263,17 +263,18 @@ function inserted(ids, parent) {
   const todo = [];
   const look = (id) => {
     const name = hName(id)[2];
-    if (name === 'script' || name === 'iframe' || name === 'frame') todo.push(id);
+    if (name === 'script' || name === 'iframe' || name === 'frame' || name === 'details') todo.push(id);
   };
   for (const id of ids) {
     if (hKind(id) !== ELEMENT) continue;
     if (X.shadowsUsed) shadowInclusive(id).forEach(look);
     else if (hFirst(id) === null) look(id);
-    else { look(id); hByTags(id, 'script iframe frame').forEach((x) => todo.push(x)); }
+    else { look(id); hByTags(id, 'script iframe frame details').forEach((x) => todo.push(x)); }
   }
   for (const id of todo) {
     const s = S(wrap(id));
     if (s.local === 'script') runInsertedScript(s);
+    else if (s.local === 'details') detailsArrived(s, false);
     else if (connected(s)) createFrame(s);
   }
   if (X.customElementsUsed) for (const id of ids) if (hKind(id) === ELEMENT) reactConnected(id);

@@ -1228,9 +1228,18 @@ function formAttribute(el, local, old, value) {
 /** HTML 4.11.1: the `toggle` event comes in a task (one for several changes); opening one closes the others with its name. */
 function detailsChanged(el, open) {
   queueToggle(el, open ? 'closed' : 'open', open ? 'open' : 'closed', el.togglesFor ?? null);
+  if (open) for (const id of sameDetails(el)) dropAttr(S(wrap(id)), null, 'open');
+}
+/** The other open `<details>` with the name of `el`. */
+function sameDetails(el) {
   const name = hAttr(el.id, 'name');
-  if (!open || !name) return;
-  for (const id of hByTag(hRootOf(el.id), 'details', HTML, true)) if (id !== el.id && hAttr(id, 'name') === name && hAttr(id, 'open') !== null) dropAttr(S(wrap(id)), null, 'open');
+  return name ? Array.from(hByTag(hRootOf(el.id), 'details', HTML, true)).filter((id) => id !== el.id && hAttr(id, 'name') === name && hAttr(id, 'open') !== null) : [];
+}
+/** An open `<details>` came into the tree: it closes if one with its name is open already. */
+function detailsArrived(el, byParser) {
+  if (hAttr(el.id, 'open') === null) return;
+  if (byParser) queueToggle(el, 'closed', 'open', null);
+  if (sameDetails(el).length > 0) dropAttr(el, null, 'open');
 }
 function elementChildrenChanged(el) {
   if (el.local === 'style') el.sheet = null;
@@ -1352,7 +1361,8 @@ function hasActivation(s) {
   if (s.k !== ELEMENT || s.ns !== HTML) return false;
   switch (s.local) {
     case 'a': case 'area': return hAttr(s.id, 'href') !== null;
-    case 'button': case 'input': case 'label': case 'summary': return true;
+    case 'button': case 'input': case 'summary': return true;
+    case 'label': return s.self.control !== null;
     default: return false;
   }
 }

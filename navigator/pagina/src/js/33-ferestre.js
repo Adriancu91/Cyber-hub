@@ -13,6 +13,8 @@ function tellOpen(s) { if (s.custom) markCustom(s); else hMarks(s.id, openWords(
 const openWords = (s) => { const out = []; if (s.pop) out.push('popover-open'); if (s.modal) out.push('modal'); return out; };
 /** The parent in the tree as it is shown: slots and shadow hosts count. */
 const shownParent = (s) => { if (s.host) return S(s.host); const slot = X.shadowsUsed ? assignedSlot(s) : null; if (slot) return S(slot); const p = hParent(s.id); return p === null ? null : S(wrap(p)); };
+/** Is `x` shown inside `s` (slots count)? */
+const shownInside = (s, x) => { for (let n = x; n; n = shownParent(n)) if (n === s) return true; return false; };
 const alive_ = (d) => d.view !== null && d.view !== undefined && !S(d.view).dead;
 
 // ---- attributes that name an element (HTML 2.6.1, "reflecting … element")
@@ -37,9 +39,9 @@ function setElementRef(s, attr, v) {
 
 // ---- the `toggle` event: one for several changes
 
-function queueToggle(s, before, now, source) {
-  if (s.toggling) { before = s.toggling.before; timers.delete(s.toggling.timer); }
-  s.toggling = { before, timer: addTimer(() => { s.toggling = null; dispatch(s, s.self, makeEvent(win.ToggleEvent, 'toggle', { oldState: before, newState: now, source })); }, 0, false, []) };
+function queueToggle(s, before, now, source, own = 'toggling') {
+  if (s[own]) { before = s[own].before; timers.delete(s[own].timer); }
+  s[own] = { before, timer: addTimer(() => { s[own] = null; dispatch(s, s.self, makeEvent(win.ToggleEvent, 'toggle', { oldState: before, newState: now, source })); }, 0, false, []) };
 }
 /** False = the page does not want it. */
 const beforeToggle = (s, before, now, source) => dispatch(s, s.self, makeEvent(win.ToggleEvent, 'beforetoggle', { cancelable: now === 'open', oldState: before, newState: now, source }));
@@ -66,12 +68,17 @@ function showPopover(s, loud, source) {
     if (!beforeToggle(s, 'closed', 'open', source)) return;
     if (!popoverReady(s, false, loud, d)) return;
     const type = popoverType(s);
-    let restore = false;
+    let restore = false, under = null;
     if (type !== 'manual') {
-      const events = !nested, auto = popoverAncestor(s, openPopovers(d, 'auto'), source), hint = popoverAncestor(s, openPopovers(d, 'hint'), source);
+      if (d.popClosing) { if (loud) fail('InvalidStateError', 'Other popovers are closing'); return; }
+      const events = !nested, hints = openPopovers(d, 'hint'), autos = openPopovers(d, 'auto'), hint = popoverAncestor(s, hints, source);
       let into = type;
-      if (type === 'auto') { closePopovers(openPopovers(d, 'hint'), false, events); hidePopoversUntil(auto ?? d, false, events); } else if (hint) hidePopoversUntil(hint, false, events);
-      else { closePopovers(openPopovers(d, 'hint'), false, events); if (auto) { hidePopoversUntil(auto, false, events); into = 'auto'; } }
+      under = popoverAncestor(s, autos, source);
+      // An `auto` opened from inside a hint lives among the hints.
+      if (hint) { closeAbove(hints, hint, false, events); into = 'hint'; under = null; } else {
+        closePopovers(hints, false, events);
+        if (type === 'auto') { if (under) closeAbove(autos, under, false, events); else closePopovers(autos, false, events); }
+      }
       if (popoverType(s) !== type) { if (loud) fail('InvalidStateError', 'The type of the popover has changed'); return; }
       if (!popoverReady(s, false, loud, d)) return;
       restore = openPopovers(d, 'auto').length + openPopovers(d, 'hint').length === 0;
@@ -79,7 +86,7 @@ function showPopover(s, loud, source) {
       s.popList = into;
     }
     const before = d.active ?? null;
-    s.pop = { mode: type, invoker: source ? S(source) : null, focus: null };
+    s.pop = { mode: type, under, focus: null };
     topLayer(s, true);
     tellOpen(s);
     focusInto(s);
@@ -94,11 +101,12 @@ function hidePopover(s, refocus, events, loud = false, anywhere = false, source 
   if (nested) events = false;
   try {
     const own = s.pop, list = own.mode === 'manual' ? null : openPopovers(d, s.popList);
-    if (list) { hidePopoversUntil(s, refocus, events); if (!popoverReady(s, true, loud, null, anywhere)) return; }
+    if (list) { closeInside(s, refocus, events); if (!popoverReady(s, true, loud, null, anywhere)) return; }
     if (events) {
       const last = list !== null && list[list.length - 1] === s;
-      beforeToggle(s, 'open', 'closed', source);
-      if (last && list[list.length - 1] !== s) hidePopoversUntil(s, refocus, false);
+      if (list) d.popClosing = (d.popClosing ?? 0) + 1;
+      try { beforeToggle(s, 'open', 'closed', source); } finally { if (list) d.popClosing--; }
+      if (last && s.pop && list[list.length - 1] !== s) closeInside(s, refocus, false);
       if (!popoverReady(s, true, loud, null, anywhere)) return;
     }
     if (list) { const i = list.indexOf(s); if (i >= 0) list.splice(i, 1); }
@@ -106,38 +114,45 @@ function hidePopover(s, refocus, events, loud = false, anywhere = false, source 
     topLayer(s, false);
     tellOpen(s);
     if (events) queueToggle(s, 'open', 'closed', source);
-    if (own.focus && refocus) { const a = d.active; if (a && includesShadow(s, a)) focusElement(own.focus); }
+    if (own.focus && refocus) { const a = d.active; if (a && shownInside(s, a)) focusElement(own.focus); }
   } finally { if (!nested) s.popBusy = false; }
 }
 function closePopovers(list, refocus, events) { for (let n = list.length; n > 0 && list.length > 0; n--) hidePopover(list[list.length - 1], refocus, events); }
-/** "Hide all popovers until": `end` = a popover that stays open with those below it, or a document (state). */
-function hidePopoversUntil(end, refocus, events) {
+/** Closes what was opened in `list` after `s`. */
+function closeAbove(list, s, refocus, events) {
+  for (let round = 0; round < 100; round++) {
+    const i = list.indexOf(s);
+    if (i < 0 || i === list.length - 1) return;
+    const next = list[i + 1];
+    for (let n = list.length; next.pop && n > 0 && list.length > 0; n--) hidePopover(list[list.length - 1], refocus, events);
+    // Opened again meanwhile by a listener: the next round is without events.
+    events = false;
+  }
+}
+/** Closes the popovers that live inside `s`. The hints are a list of their own; the first one may stand on an `auto`. */
+function closeInside(s, refocus, events) {
+  const d = s.popDoc ?? docState(s), hints = openPopovers(d, 'hint'), autos = openPopovers(d, 'auto');
+  if (hints.includes(s)) { closeAbove(hints, s, refocus, events); return; }
+  const under = hints[0]?.pop?.under;
+  if (under && autos.indexOf(under) >= autos.indexOf(s)) closePopovers(hints, refocus, events);
+  closeAbove(autos, s, refocus, events);
+}
+/** Closes every popover, except `end` (a popover that stays) and those it stands on. `end` may be a document (state): all. */
+function dismissUntil(end, refocus, events) {
   const d = end.k === DOCUMENT ? end : docState(end), hints = openPopovers(d, 'hint'), autos = openPopovers(d, 'auto');
-  if (end.k === DOCUMENT) { closePopovers(hints, refocus, events); closePopovers(autos, refocus, events); return; }
-  const above = (list) => {
-    for (let round = 0; round < 100; round++) {
-      const i = list.indexOf(end);
-      if (i < 0 || i === list.length - 1) return;
-      const next = list[i + 1];
-      for (let n = list.length; next.pop && n > 0 && list.length > 0; n--) hidePopover(list[list.length - 1], refocus, events);
-      // Opened again meanwhile by a listener: the next round is without events.
-      events = false;
-    }
-  };
-  if (hints.includes(end)) { above(hints); return; }
-  closePopovers(hints, refocus, events);
-  above(autos);
+  let auto = end.k === DOCUMENT ? null : end;
+  if (hints.includes(end)) { closeAbove(hints, end, refocus, events); auto = hints[0]?.pop?.under ?? null; } else closePopovers(hints, refocus, events);
+  if (auto) closeAbove(autos, auto, refocus, events); else closePopovers(autos, refocus, events);
 }
 /** The open popover of `list` that `s` is (or will be) inside of, by the tree or by the button that opens it. */
-function popoverAncestor(s, list, source, popover = true) {
+function popoverAncestor(s, list, source) {
   let best = -1;
   const look = (from) => {
     for (let c = from; c; c = shownParent(c)) {
       c = nearestPopover(c);
       if (!c) return;
       const i = list.indexOf(c);
-      // An `auto` popover does not live inside a `hint` one.
-      if (i >= 0 && (!popover || popoverType(s) !== 'auto' || c.pop.mode === 'auto')) { best = Math.max(best, i); return; }
+      if (i >= 0) { best = Math.max(best, i); return; }
     }
   };
   look(shownParent(s));
@@ -169,7 +184,7 @@ function lightDismiss(type, s) {
   if (d.pressedPopover !== undefined) {
     const p = pressedPopover(s), same = p === d.pressedPopover;
     d.pressedPopover = undefined;
-    if (same) hidePopoversUntil(p ?? d, false, true);
+    if (same) dismissUntil(p ?? d, false, true);
   }
   const top = openDialogs(d).at(-1), was = d.pressedDialog;
   d.pressedDialog = undefined;
@@ -193,22 +208,22 @@ function openDialog(s, modal, source) {
   }
   if (!beforeToggle(s, 'closed', 'open', source)) return;
   if (hAttr(s.id, 'open') !== null || (modal && (!connected(s) || s.pop))) return;
-  queueToggle(s, 'closed', 'open', source);
+  queueToggle(s, 'closed', 'open', source, 'dialogToggling');
   s.byMethod = true;
   changeAttr(s, null, null, 'open', '');
   s.byMethod = false;
   (docState(s).dialogs ??= []).push(s);
   if (modal) { s.modal = true; topLayer(s, true); tellOpen(s); }
   s.focusBefore = d.active ?? null;
-  const auto = popoverAncestor(s, openPopovers(d, 'auto'), source, false), hint = popoverAncestor(s, openPopovers(d, 'hint'), source, false);
-  hidePopoversUntil(hint ?? auto ?? d, false, true);
+  const auto = popoverAncestor(s, openPopovers(d, 'auto'), source), hint = popoverAncestor(s, openPopovers(d, 'hint'), source);
+  dismissUntil(hint ?? auto ?? d, false, true);
   focusInto(s);
 }
 function closeDialog(s, result, source) {
   if (hAttr(s.id, 'open') === null) return;
   beforeToggle(s, 'open', 'closed', source);
   if (hAttr(s.id, 'open') === null) return;
-  queueToggle(s, 'open', 'closed', source);
+  queueToggle(s, 'open', 'closed', source, 'dialogToggling');
   s.byMethod = true;
   dropAttr(s, null, 'open');
   s.byMethod = false;
@@ -217,7 +232,8 @@ function closeDialog(s, result, source) {
   if (result !== undefined && result !== null) s.returnValue = result;
   const back = s.focusBefore;
   s.focusBefore = null;
-  if (back) { const a = d.active; if (modal || (a && includesShadow(s, a))) focusElement(back, d); }
+  const a = d.active, inside = a && shownInside(s, a);
+  if (back && connected(back)) { if (modal || inside) focusElement(back, d); } else if (inside) focusElement(null, d);
   addTimer(() => dispatch(s, s.self, makeEvent(Event, 'close')), 0, false, []);
 }
 /** It is not open any more, however that came. */
@@ -228,7 +244,7 @@ function dialogGone(s) {
 }
 /** The Esc key, `requestClose()`, a click outside: the page may say no. */
 function requestClose(s, result, source) {
-  if (hAttr(s.id, 'open') === null || s.asking) return;
+  if (hAttr(s.id, 'open') === null || s.asking || !connected(s) || !alive_(docState(s))) return;
   s.asking = true;
   try { if (dispatch(s, s.self, makeEvent(Event, 'cancel', { cancelable: true })) && hAttr(s.id, 'open') !== null) closeDialog(s, result, source); } finally { s.asking = false; }
 }
@@ -243,6 +259,8 @@ function closeTop(d) {
 /** The focusing steps of popovers and dialogs. */
 function focusInto(s) {
   const d = docState(s), dialog = s.local === 'dialog';
+  if (!connected(s)) return;
+  if (maybeInert(s)) { if (d.active && maybeInert(d.active)) focusElement(null, d); return; }
   let to = null;
   if (hAttr(s.id, 'autofocus') !== null) to = s; else {
     const look = (id, all) => {
@@ -266,15 +284,26 @@ function focusInto(s) {
   if (dialog && d.active !== to) focusElement(null, d);
 }
 
+/** HTML 6.6.7, the `autofocus` attribute: the first element that wants it gets the focus when the page is read, unless something has it. */
+function firstFocus(d) {
+  if (d.active || d.view === null || S(d.view).dead || /#./.test(d.url)) return;
+  for (const id of hQuery(d.id, '[autofocus]', false)) { const s = S(wrap(id)); if (canFocus(s) && !hiddenNow(s) && !maybeInert(s)) { focusElement(s); return; } }
+}
+/** Not shown because of a closed dialog or popover, or of `hidden`. */
+function hiddenNow(s) {
+  for (let x = s; x; x = shownParent(x)) if (x.k === ELEMENT && x.ns === HTML && (hAttr(x.id, 'hidden') !== null || (popoverType(x) !== null && !x.pop) || (x.local === 'dialog' && hAttr(x.id, 'open') === null))) return true;
+  return false;
+}
+
 /** Is it behind a modal dialog, or inside something `inert`? Then it gets no focus and no clicks. */
 function isInert(s) {
   const d = docState(s), modal = d.topLayer?.length ? d.topLayer.findLast((x) => x.modal) : undefined;
   let inside = modal === undefined;
   for (let x = s; x; x = shownParent(x)) {
-    if (x === modal) return false;
     // A popover opened over a modal dialog works.
     if (!inside && x.pop && d.topLayer.indexOf(x) > d.topLayer.indexOf(modal)) inside = true;
     if (x.k === ELEMENT && x.ns === HTML && hAttr(x.id, 'inert') !== null) return true;
+    if (x === modal) return false;
   }
   return !inside;
 }
@@ -304,7 +333,7 @@ function windowAttribute(el, local, old, value) {
 /** The attribute is gone: the popover closes, its events included. */
 function forcedHide(s) {
   const d = docState(s), own = s.pop;
-  if (own.mode !== 'manual') { hidePopoversUntil(s, true, true); const l = openPopovers(d, s.popList), i = l.indexOf(s); if (i >= 0) l.splice(i, 1); }
+  if (own.mode !== 'manual') { closeInside(s, true, true); const l = openPopovers(d, s.popList), i = l.indexOf(s); if (i >= 0) l.splice(i, 1); }
   if (!s.pop) return;
   beforeToggle(s, 'open', 'closed', null);
   if (!s.pop) return;
@@ -312,7 +341,7 @@ function forcedHide(s) {
   topLayer(s, false);
   tellOpen(s);
   queueToggle(s, 'open', 'closed', null);
-  if (own.focus) { const a = d.active; if (a && includesShadow(s, a)) focusElement(own.focus); }
+  if (own.focus) { const a = d.active; if (a && shownInside(s, a)) focusElement(own.focus); }
 }
 
 // ---- buttons that open and close
@@ -365,7 +394,7 @@ const targetAction = (s) => { const v = lower(hAttr(s.id, 'popovertargetaction')
 
 // ---- what scripts see
 
-eventSpecs.get(eventClass('CommandEvent', Event, [['command', 'str', ''], ['source', 'target', null]]));
+eventSpecs.get(eventClass('CommandEvent', Event, [['command', 'str', ''], ['source', 'element', null]]));
 for (const C of [win.CommandEvent, win.ToggleEvent]) {
   oDefine(C.prototype, 'source', { get: oGetDesc({ get source() { const s = S(this); return s.source ? retarget(s.source, s.current ?? s.target ?? null) : null; } }, 'source').get, enumerable: true, configurable: true });
 }
