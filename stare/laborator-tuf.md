@@ -6,18 +6,16 @@
 - **Rândul 7 (planul 5.1–5.3) = gata pe `wip/tuf-office-std` (`adc1559`, P6-TUF-95), peste `main`.** Modulele de documente ale lui Adrian
   din K.G.B. rulează în OS cu `std`, copiate neschimbate: `kgb-sheets` (foi `.xlsx` / `.ods` / `.csv`, formule cu `ironcalc`, cele 12 șabloane),
   `kgb-pdf` (pagini, ștampile ca adnotări, zone ascunse, datele formularelor), `kgb-docs` (modele `.docx`, PDF cu `typst`), `kgb-extract`.
-  - Toate cele **67 de teste** ale lor trec în OS (26 s), niciunul lăsat deoparte. Apoi OS-ul scrie prin module o factură `.xlsx` cu 19 formule, un model `.docx`, o ofertă PDF și un PDF cu ștampile pe 4 pagini;
-    alt program și Linux (`tools/after-office-std.sh`) le recitesc corect.
+  - Toate cele **67 de teste** trec în OS (26 s); factura `.xlsx`, modelul `.docx`, oferta și PDF-ul ștampilat, recitite corect din Linux.
   - ~400 de cutii crates.io neschimbate, nimic GPL; QEMU `office-std`, `kgb`, `kgb-std`, `calc-std`, `pdf-std`, `boot` trec.
 - **Rândul 7, restul (5.3 „.pptx vedere”) = gata pe `wip/tuf-diapozitive` (`c7041be`, P6-TUF-96), peste `main`.** `/bin/diapozitive`,
   scris de la zero după ECMA-376 (`user/src/pptx.rs`, fără `std`): prezentarea pe tot ecranul, aspect + master, text cu stiluri și liste,
   forme, grupuri, poze PNG / JPEG, tabele, culorile temei, notițe, diapozitive ascunse sărite; `info`, `text`, `poza`; `.pptx` din Fișiere.
   - QEMU `diapozitive` (29 de verificări; `after-diapozitive`: 23 de puncte de culoare citite din Linux) + `prezentare`, `cauta`, `boot` trec.
-  - Pe gazdă: 400 de fișiere stricate citite sau refuzate, fără cădere. Neprobat: un `.pptx` real (PowerPoint / LibreOffice) — niciunul pe TUF.
-- **P6-TUF-89 (`std`, pașii 1–6)**: unit în `main` de sesiunea OS.
-- **Telecomanda pe drumul real: MERGE pe TUF** (16 dec 11:29). Funnel PORNIT, un singur port → doar portul OS-ului.
-  Pagina de telefon e doar în tailnet. Oprire: `sudo tailscale funnel --https=443 off` (README releu).
-- **Bancul pe TUF merge singur:** bucla #97 și candidații.
+  - 400 de fișiere stricate: citite sau refuzate, fără cădere. Neprobat: un `.pptx` real (niciunul pe TUF).
+- `std` (P6-TUF-89, pașii 1–6) unit în `main`. Bancul pe TUF merge singur (bucla #97, candidații).
+- **Telecomanda MERGE pe TUF** (16 dec 11:29): Funnel PORNIT, un singur port (al OS-ului); pagina de telefon doar în tailnet.
+  Oprire: `sudo tailscale funnel --https=443 off` (README releu).
 
 ## Urmează (coada C-198, `COADA-UNELTE.md`)
 1. Proba pe workstation (centrul): pe stick `telecomanda.cheie` + `telecomanda.releu` = numele TUF din tailnet.
@@ -26,8 +24,7 @@
    4.3 e gata), partea proprie a OS-ului (IMAP + SMTP cu TLS), dacă centrul nu spune altfel.
 
 ## Ce oferă proiectul celorlalți
-- Bancul de pe TUF: candidații `cand-NNNx`, `teste-os.md`, `rosu-main.md`, bucla CI #97.
-- `std` complet (pașii 1–6); modulele K.G.B. de documente în OS (foi cu formule, `.docx`, PDF cu ștampile și formulare); vederea `.pptx`; releul telecomenzii pornit pe TUF (Funnel) și pagina de telefon din tailnet.
+- Bancul de pe TUF (`cand-NNNx`, `teste-os.md`, `rosu-main.md`, bucla #97); `std` complet (pașii 1–6); modulele K.G.B. de documente în OS (foi cu formule, `.docx`, PDF cu ștampile și formulare); vederea `.pptx`; releul telecomenzii pornit pe TUF (Funnel) și pagina de telefon din tailnet.
 
 ## De ce are nevoie de la ceilalți
 - **Sesiunea OS:**
