@@ -81,6 +81,7 @@ Testul vechi de viteză (`--example viteza`, fixat la J4): 1 342 → ≈ 600–8
 | 2026-12-15 | J5-25 | nota centrului din 15 dec 17:10, punctul 3 (fusurile orare reale): baza IANA 2026f compilată de `tools/gen_tzdata.py` în `src/temporal/tzdata.rs`; `Temporal` cu nume de fusuri (ora de vară, orele care lipsesc sau se repetă, schimbarea următoare / dinainte, numele vechi); `Date` urmează fusul dat de `Host::time_zone` | gata: 0 diferențe față de baza compilată a sistemului, la toate zonele care nu sunt legături |
 | 2026-12-15 | N3b: B0–B5, B6 în parte | legătura cu pagina: crate-ul `navigator/pagina/`; loturile, măsura și cifrele lui stau în `navigator/pagina/PROGRES.md`. În motor: `HostValue::List` și `Bytes`, `Engine::new_task`, preludiul compilat o dată (`compile_prelude`, `run_prelude`), tărâmuri cerute de gazdă, `arguments.length` fără obiectul `arguments`, citirea scripturilor cu ~30 % mai repede (29 → 20 ms la 400 KB) | B0–B3 gata; motorul: test262 neschimbat |
 | 2026-12-16 | N3b: B6, părțile 2–4 | în motor: tărâmuri care se eliberează, căutarea nodurilor nefolosite, starea ascunsă a obiectelor paginii, module pe tărâm, `import.meta.url`; restul în `navigator/pagina/PROGRES.md` | gata; test262 neschimbat; setul de viteză 1 036 ms (1 370 pe 15 dec, altă mașină: nu e o comparație sigură) |
+| 2026-12-16 | N3b: B6, părțile 5–7 | în motor: cadrele apelurilor la locul lor, apeluri native directe, copii de obiecte dintr-o bucată, uneltele `waiting` și `charge`, `panic = "abort"` la `release`; restul în `navigator/pagina/PROGRES.md` | gata; test262 neschimbat; setul de viteză al motorului singur ~1 030 ms, față de ~1 070 înainte (trei rulări alternate: în limita zgomotului) |
 
 ## Un rând pe sesiune
 | Data | Lot | Trecute / total | Procent |
@@ -102,3 +103,4 @@ Testul vechi de viteză (`--example viteza`, fixat la J4): 1 342 → ≈ 600–8
 | 2026-12-15 | J5-23 … J5-25 (surogate singure, `import source`, `accessor`; viteza; fusurile orare reale) — sesiunea 8 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-15 | N3b: legătura cu pagina (`navigator/pagina/`); în motor doar interfața gazdei și viteza — sesiunea 9 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-16 | N3b: B6, părțile 2–4 (`indexedDB`, workeri, elemente proprii, memoria) — sesiunea 10 | 48 954 / 48 974 | 100,0 % |
+| 2026-12-16 | N3b: B6, părțile 5–7 (viteza nodurilor și a evenimentelor, arborii din umbră, `document.write`); în motor: apeluri mai ieftine — sesiunea 11 | 48 954 / 48 974 | 100,0 % |
