@@ -147,15 +147,19 @@ impl Path {
     #[allow(clippy::too_many_arguments)]
     pub fn ellipse(&mut self, m: &Matrix, c: Point, rx: f64, ry: f64, turn: f64, from: f64, to: f64, back: bool) {
         let full = 2.0 * PI;
-        let mut sweep = to - from;
-        if !back && sweep >= full || back && -sweep >= full {
-            sweep = if back { -full } else { full };
+        // How far to go that way: never more than once round; one that has to go the long way to the same place goes round.
+        let way = if back { from - to } else { to - from };
+        let sweep = if way >= full {
+            full
+        } else if way < 0.0 {
+            let rest = -way - floor(-way / full) * full;
+            full - if (0.0..full).contains(&rest) { rest } else { 0.0 }
         } else {
-            sweep -= floor(sweep / full) * full;
-            if back && sweep > 0.0 {
-                sweep -= full;
-            }
-        }
+            way
+        };
+        let sweep = if back { -sweep } else { sweep };
+        let from = from - floor(from / full) * full;
+        let from = if (0.0..=full).contains(&from) { from } else { 0.0 };
         // The unit circle, stretched, turned and moved.
         let (s, k) = (sin(turn), cos(turn));
         let n = times(m, &[k * rx, s * rx, -s * ry, k * ry, c[0], c[1]]);
@@ -405,7 +409,7 @@ impl Path {
                     finish(&mut line);
                     line.points.push(p);
                 }
-                Seg::Line(p) => line.push(p, false),
+                Seg::Line(p) => line.push(p, false, [[0.0; 2]; 2]),
                 Seg::Quad(c, p) => {
                     let bend = length(from[0] - 2.0 * c[0] + p[0], from[1] - 2.0 * c[1] + p[1]);
                     let n = ceil(sqrt(bend * fine / 4.0)).clamp(1.0, 500.0) as usize;
@@ -413,7 +417,8 @@ impl Path {
                         let t = i as f64 / n as f64;
                         let u = 1.0 - t;
                         let q = |k: usize| u * u * from[k] + 2.0 * u * t * c[k] + t * t * p[k];
-                        line.push(if i == n { p } else { [q(0), q(1)] }, i < n);
+                        let way = |t: f64| unit([0, 1].map(|k| (1.0 - t) * (c[k] - from[k]) + t * (p[k] - c[k])));
+                        line.push(if i == n { p } else { [q(0), q(1)] }, i < n, [way((i - 1) as f64 / n as f64), way(t)]);
                     }
                     total += n;
                 }
@@ -425,7 +430,13 @@ impl Path {
                         let t = i as f64 / n as f64;
                         let u = 1.0 - t;
                         let q = |k: usize| u * u * u * from[k] + 3.0 * u * u * t * c[k] + 3.0 * u * t * t * d[k] + t * t * t * p[k];
-                        line.push(if i == n { p } else { [q(0), q(1)] }, i < n);
+                        let way = |t: f64| {
+                            let u = 1.0 - t;
+                            let v = [0, 1].map(|k| u * u * (c[k] - from[k]) + 2.0 * u * t * (d[k] - c[k]) + t * t * (p[k] - d[k]));
+                            // (A handle of no length: the next one shows the way.)
+                            if length(v[0], v[1]) > 1e-12 { unit(v) } else { unit(if t < 0.5 { [d[0] - from[0], d[1] - from[1]] } else { [p[0] - c[0], p[1] - c[1]] }) }
+                        };
+                        line.push(if i == n { p } else { [q(0), q(1)] }, i < n, [way((i - 1) as f64 / n as f64), way(t)]);
                     }
                     total += n;
                 }
@@ -439,7 +450,9 @@ impl Path {
             total += 1;
         }
         finish(&mut line);
-        out.retain(|l| l.points.iter().all(|p| p[0].is_finite() && p[1].is_finite()));
+        // (What is farther than that nobody sees.)
+        out.iter_mut().flat_map(|l| &mut l.points).flatten().for_each(|v| *v = v.clamp(-1e15, 1e15));
+        out.retain(|l| !l.points.iter().flatten().any(|v| v.is_nan()));
         out
     }
     /// The polygons for filling it (the points are pixels already).
@@ -498,17 +511,23 @@ fn svg_number(b: &[u8], i: &mut usize, flag: bool) -> Option<f64> {
 #[derive(Default)]
 struct Line {
     points: Vec<Point>,
-    /// `true` = in the middle of a curve: no corner there.
-    smooth: Vec<bool>,
+    /// For each point: is it in the middle of a curve (no corner there)? And the directions in which the line that ends
+    /// there leaves and arrives, when it is a piece of a curve.
+    smooth: Vec<(bool, [Point; 2])>,
     closed: bool,
 }
 
 impl Line {
-    fn push(&mut self, p: Point, smooth: bool) {
-        self.smooth.resize(self.points.len(), false);
+    fn push(&mut self, p: Point, smooth: bool, ways: [Point; 2]) {
+        self.smooth.resize(self.points.len(), (false, [[0.0; 2]; 2]));
         self.points.push(p);
-        self.smooth.push(smooth);
+        self.smooth.push((smooth, ways));
     }
+}
+
+fn unit(v: Point) -> Point {
+    let l = length(v[0], v[1]);
+    if l > 1e-12 && l.is_finite() { [v[0] / l, v[1] / l] } else { [0.0; 2] }
 }
 
 fn length(x: f64, y: f64) -> f64 {
@@ -573,17 +592,20 @@ fn stroke(path: &Path, pen: &Pen, m: &Matrix) -> Vec<Vec<Point>> {
     let mut lines = path.lines(scale);
     for l in &mut lines {
         // Lines without length do not count.
-        l.smooth.resize(l.points.len(), false);
-        let (mut points, mut smooth): (Vec<Point>, Vec<bool>) = (Vec::with_capacity(l.points.len()), Vec::new());
+        l.smooth.resize(l.points.len(), (false, [[0.0; 2]; 2]));
+        let (mut points, mut smooth): (Vec<Point>, Vec<(bool, [Point; 2])>) = (Vec::with_capacity(l.points.len()), Vec::new());
         for (p, s) in l.points.iter().zip(&l.smooth) {
             if points.last() != Some(p) {
                 points.push(*p);
                 smooth.push(*s);
             }
         }
+        // (The first point of a closed line is where its last line arrives.)
         while l.closed && points.len() > 1 && points.first() == points.last() {
             points.pop();
-            smooth.pop();
+            if let Some(s) = smooth.pop() {
+                smooth[0] = s;
+            }
         }
         (l.points, l.smooth) = (points, smooth);
     }
@@ -592,33 +614,49 @@ fn stroke(path: &Path, pen: &Pen, m: &Matrix) -> Vec<Vec<Point>> {
         lines = dashes(lines, pen);
     }
     let h = pen.width / 2.0;
-    let mut out = Pieces { m: *m, out: Vec::new(), flip: m[0] * m[3] - m[1] * m[2] < 0.0 };
+    let mut out = Pieces { m: *m, out: Vec::new(), flip: m[0] * m[3] - m[1] * m[2] < 0.0, points: 0 };
     // A round end or corner: how many sides it needs.
     let sides = (ceil(PI / acos((1.0 - 0.1 / (h * scale).max(0.2)).clamp(-1.0, 1.0))) as usize).clamp(8, 200);
     let round: Vec<Point> = (0..sides).map(|i| i as f64 * 2.0 * PI / sides as f64).map(|a| [h * cos(a), h * sin(a)]).collect();
     for l in &lines {
         let n = l.points.len();
         let count = if l.closed { n } else { n - 1 };
-        // The direction of each line.
-        let dirs: Vec<Point> = (0..count)
+        // The directions in which each line leaves and arrives.
+        let dirs: Vec<[Point; 2]> = (0..count)
             .map(|i| {
                 let (a, b) = (l.points[i], l.points[(i + 1) % n]);
-                let d = length(b[0] - a[0], b[1] - a[1]);
-                if d > 0.0 { [(b[0] - a[0]) / d, (b[1] - a[1]) / d] } else { [1.0, 0.0] }
+                let straight = unit([b[0] - a[0], b[1] - a[1]]);
+                l.smooth[(i + 1) % n].1.map(|w| if w == [0.0; 2] { straight } else { w })
             })
             .collect();
-        for (i, d) in dirs.iter().enumerate() {
-            let (mut a, mut b) = (l.points[i], l.points[(i + 1) % n]);
-            let o = [-d[1] * h, d[0] * h];
+        for (i, [d, e]) in dirs.iter().enumerate() {
+            let (a, b) = (l.points[i], l.points[(i + 1) % n]);
             if !l.closed && pen.cap == Cap::Square {
+                // Half a square at each end.
+                let mut end = |p: Point, w: Point| {
+                    let (o, q) = ([-w[1] * h, w[0] * h], [p[0] + w[0] * h, p[1] + w[1] * h]);
+                    out.add(&[[p[0] + o[0], p[1] + o[1]], [p[0] - o[0], p[1] - o[1]], [q[0] - o[0], q[1] - o[1]], [q[0] + o[0], q[1] + o[1]]]);
+                };
                 if i == 0 {
-                    a = [a[0] - d[0] * h, a[1] - d[1] * h];
+                    end(a, [-d[0], -d[1]]);
                 }
                 if i + 1 == count {
-                    b = [b[0] + d[0] * h, b[1] + d[1] * h];
+                    end(b, *e);
                 }
             }
-            out.add(&[[a[0] + o[0], a[1] + o[1]], [a[0] - o[0], a[1] - o[1]], [b[0] - o[0], b[1] - o[1]], [b[0] + o[0], b[1] + o[1]]]);
+            let (o, p) = ([-d[1] * h, d[0] * h], [-e[1] * h, e[0] * h]);
+            let (a1, a2, b1, b2) = ([a[0] + o[0], a[1] + o[1]], [a[0] - o[0], a[1] - o[1]], [b[0] - p[0], b[1] - p[1]], [b[0] + p[0], b[1] + p[1]]);
+            // On the inner side of a tight curve the two ends cross.
+            let ahead = |p: Point, q: Point| (q[0] - p[0]) * (d[0] + e[0]) + (q[1] - p[1]) * (d[1] + e[1]) >= 0.0;
+            let turn = d[0] * e[1] - d[1] * e[0];
+            if turn.abs() < 1e-9 || (ahead(a1, b2) && ahead(a2, b1)) {
+                out.add(&[a1, a2, b1, b2]);
+            } else {
+                let k = ((b[0] - a[0]) * e[0] + (b[1] - a[1]) * e[1]) / turn;
+                let x = [a[0] - d[1] * k, a[1] + d[0] * k];
+                out.add(&[a1, x, b2]);
+                out.add(&[a2, b1, x]);
+            }
         }
         let disc = |out: &mut Pieces, p: Point| out.add(&round.iter().map(|r| [p[0] + r[0], p[1] + r[1]]).collect::<Vec<_>>());
         if !l.closed && pen.cap == Cap::Round {
@@ -630,13 +668,15 @@ fn stroke(path: &Path, pen: &Pen, m: &Matrix) -> Vec<Vec<Point>> {
                 continue;
             }
             let p = l.points[i];
-            let (d, e) = (dirs[(i + count - 1) % count], dirs[i]);
+            let (d, e) = (dirs[(i + count - 1) % count][1], dirs[i][0]);
             let (cross, dot) = (d[0] * e[1] - d[1] * e[0], d[0] * e[0] + d[1] * e[1]);
             if cross.abs() < 1e-9 && dot > 0.0 {
                 continue;
             }
-            let smooth = l.smooth[i];
-            if pen.join == Join::Round && !smooth {
+            if l.smooth[i].0 {
+                continue;
+            }
+            if pen.join == Join::Round {
                 disc(&mut out, p);
                 continue;
             }
@@ -646,7 +686,7 @@ fn stroke(path: &Path, pen: &Pen, m: &Matrix) -> Vec<Vec<Point>> {
             let b = [p[0] - s * e[1] * h, p[1] + s * e[0] * h];
             // 1 / sin(half the angle of the corner)
             let half = sqrt(((1.0 + dot) / 2.0).max(0.0));
-            if (pen.join == Join::Miter || smooth) && half > 1e-6 && (1.0 / half <= pen.miter || smooth && half > 0.5) {
+            if pen.join == Join::Miter && half > 1e-6 && 1.0 / half <= pen.miter {
                 let mid = [-s * (d[1] + e[1]), s * (d[0] + e[0])];
                 let k = length(mid[0], mid[1]);
                 let far = h / half;
@@ -663,12 +703,14 @@ struct Pieces {
     m: Matrix,
     out: Vec<Vec<Point>>,
     flip: bool,
+    points: usize,
 }
 
 impl Pieces {
     /// All the pieces go round the same way, so that they add up.
     fn add(&mut self, p: &[Point]) {
-        if self.out.len() > MOST_POINTS / 4 {
+        self.points += p.len();
+        if self.points > MOST_POINTS {
             return;
         }
         let area: f64 = (0..p.len()).map(|i| (p[i], p[(i + 1) % p.len()])).map(|(a, b)| (a[0] - p[0][0]) * (b[1] - p[0][1]) - (b[0] - p[0][0]) * (a[1] - p[0][1])).sum();
@@ -692,7 +734,7 @@ fn dashes(lines: Vec<Line>, pen: &Pen) -> Vec<Line> {
     for mut l in lines {
         if l.closed {
             l.points.push(l.points[0]);
-            l.smooth.push(false);
+            l.smooth.push(l.smooth[0]);
         }
         let whole: f64 = l.points.windows(2).map(|w| length(w[1][0] - w[0][0], w[1][1] - w[0][1])).sum();
         if !sum.is_finite() || whole / sum * list.len() as f64 > 100_000.0 {
@@ -711,30 +753,36 @@ fn dashes(lines: Vec<Line>, pen: &Pen) -> Vec<Line> {
         let mut rest = list[k] - left;
         let on = |k: usize| k % 2 == 0;
         let mut now = Line::default();
+        let none = [[0.0; 2]; 2];
         if on(k) {
-            now.push(l.points[0], false);
+            now.push(l.points[0], false, none);
         }
         for i in 1..l.points.len() {
             let (a, b) = (l.points[i - 1], l.points[i]);
             let long = length(b[0] - a[0], b[1] - a[1]);
+            let [w, z] = l.smooth[i].1;
+            let way = |t: f64| unit([w[0] + (z[0] - w[0]) * t, w[1] + (z[1] - w[1]) * t]);
+            // Where this piece of the line began.
+            let mut begun = 0.0;
             let mut done = 0.0;
             while long - done > rest {
                 done += rest;
                 let p = [a[0] + (b[0] - a[0]) * done / long, a[1] + (b[1] - a[1]) * done / long];
                 if on(k) {
-                    now.push(p, false);
+                    now.push(p, false, [way(begun / long), way(done / long)]);
                     out.push(core::mem::take(&mut now));
                 }
                 k = (k + 1) % list.len();
                 rest = list[k];
                 if on(k) {
                     now = Line::default();
-                    now.push(p, false);
+                    now.push(p, false, none);
+                    begun = done;
                 }
             }
             rest -= long - done;
             if on(k) {
-                now.push(b, l.smooth[i]);
+                now.push(b, l.smooth[i].0, [way(begun / long), z]);
             }
         }
         if now.points.len() > 1 {
@@ -1161,13 +1209,14 @@ pub enum Mode {
     Saturation,
     Color,
     Luminosity,
+    Clear,
 }
 
-const MODES: [Mode; 26] = {
+const MODES: [Mode; 27] = {
     use Mode::*;
     [
         SourceOver, SourceIn, SourceOut, SourceAtop, DestinationOver, DestinationIn, DestinationOut, DestinationAtop, Lighter, Copy, Xor, Multiply, Screen, Overlay, Darken, Lighten, ColorDodge,
-        ColorBurn, HardLight, SoftLight, Difference, Exclusion, Hue, Saturation, Color, Luminosity,
+        ColorBurn, HardLight, SoftLight, Difference, Exclusion, Hue, Saturation, Color, Luminosity, Clear,
     ]
 };
 
@@ -1177,7 +1226,7 @@ impl Mode {
     }
     /// Does it change the picture also where nothing is drawn?
     fn everywhere(self) -> bool {
-        matches!(self, Mode::SourceIn | Mode::SourceOut | Mode::DestinationIn | Mode::DestinationAtop | Mode::Copy)
+        matches!(self, Mode::SourceIn | Mode::SourceOut | Mode::DestinationIn | Mode::DestinationAtop | Mode::Copy | Mode::Clear)
     }
     /// Both colours are multiplied by their alpha; so is the answer.
     fn mix(self, s: Color, d: Color) -> Color {
@@ -1194,6 +1243,7 @@ impl Mode {
             Mode::DestinationAtop => sum(1.0 - da, sa),
             Mode::Lighter => sum(1.0, 1.0),
             Mode::Copy => s,
+            Mode::Clear => CLEAR,
             Mode::Xor => sum(1.0 - da, 1.0 - sa),
             _ => {
                 let un = |c: Color| if c[3] > 0.0 { [c[0] / c[3], c[1] / c[3], c[2] / c[3]] } else { [0.0; 3] };
@@ -1429,7 +1479,8 @@ impl Canvas {
         inside(&stroke(path, &self.now.pen, &m), p, false)
     }
     pub fn in_path(&self, other: Option<&Path>, p: Point, even: bool) -> bool {
-        self.shape(other).holds(p, even)
+        let m = &self.now.m;
+        m[0] * m[3] - m[1] * m[2] != 0.0 && self.shape(other).holds(p, even)
     }
     pub fn rect(&mut self, how: u8, x: f64, y: f64, w: f64, h: f64) {
         let mut p = Path::default();
@@ -1457,6 +1508,7 @@ impl Canvas {
                 if w == 0.0 || h == 0.0 {
                     p.move_to([x, y]);
                     p.line_to([x + w, y + h]);
+                    p.close();
                 } else {
                     p.rect(&SAME, x, y, w, h);
                 }
@@ -1530,7 +1582,8 @@ impl Canvas {
         let Some(ready) = Ready::new(paint, &m, smooth) else { return };
         let (color, [sx, sy], soft) = self.now.shadow;
         if color[3] > 0.0 && (soft > 0.0 || sx != 0.0 || sy != 0.0) {
-            let sigma = soft / 2.0;
+            // (A wider one than that is all the same colour anyway.)
+            let sigma = (soft / 2.0).min(250.0);
             let reach = if soft > 0.0 { ceil(sigma * 3.0) as i32 + 1 } else { 0 };
             let a = self.allowed();
             let moved: Vec<Vec<Point>> = polygons.iter().map(|l| l.iter().map(|p| [p[0] + sx, p[1] + sy]).collect()).collect();
@@ -1548,6 +1601,7 @@ impl Canvas {
                 }
             }
             blur(&mut wide, sigma);
+            self.work += wide.a.len() * 4;
             let shade = Paint::Color(color);
             if let Some(r) = Ready::new(&shade, &SAME, false) {
                 self.compose(&wide, &r, 1.0);

@@ -249,8 +249,7 @@ class ImageData {
   constructor(a, b, c = undefined, d = undefined) {
     if (arguments.length < 2) few(2, arguments.length);
     let data, w, h, options;
-    if (typeof a === 'object' && a !== null) {
-      if (!(a instanceof Uint8ClampedArray) && !(typeof Float16Array === 'function' && a instanceof Float16Array)) throw new TypeError('not an Uint8ClampedArray');
+    if (a instanceof Uint8ClampedArray || a instanceof win.Float16Array) {
       data = a; w = b >>> 0; options = dict(d);
       const n = data.length;
       if (n === 0 || n % 4 !== 0) fail('InvalidStateError', 'The length of the data is not a multiple of 4');
@@ -261,7 +260,7 @@ class ImageData {
       w = a >>> 0; h = b >>> 0; options = dict(c);
       if (w === 0 || h === 0) fail('IndexSizeError', 'The size is zero');
       if (w * h > 1 << 26) throw new RangeError('The picture is too large');
-      data = new Uint8ClampedArray(w * h * 4);
+      data = oneOf(options.pixelFormat, ['rgba-unorm8', 'rgba-float16'], 'rgba-unorm8') === 'rgba-unorm8' ? new Uint8ClampedArray(w * h * 4) : new win.Float16Array(w * h * 4);
     }
     brand(this, imageDataState(w, h, data, options));
   }
@@ -352,7 +351,7 @@ function sourceOf(v) {
   if (s.local === 'img' || s.local === 'image') {
     const im = s.image;
     if (!im || !im.done) return null;
-    if (im.w === 0 && im.h === 0) { if (im.url === '' || im.url === undefined) return null; fail('InvalidStateError', 'The picture is broken'); }
+    if (im.broken) fail('InvalidStateError', 'The picture is broken');
     if (im.w === 0 || im.h === 0) return null;
     if (im.picture === undefined) { const n = hCNode(s.id); im.picture = n === null ? null : keptNumber({ number: n }, n); }
     return im.picture === null ? null : { picture: im.picture, w: im.w, h: im.h, tainted: !!im.foreign };
@@ -486,7 +485,7 @@ function parseFont(text, own) {
 // ---- the context
 
 const MODES = ['source-over', 'source-in', 'source-out', 'source-atop', 'destination-over', 'destination-in', 'destination-out', 'destination-atop', 'lighter', 'copy', 'xor', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn',
-  'hard-light', 'soft-light', 'difference', 'exclusion', 'hue', 'saturation', 'color', 'luminosity'];
+  'hard-light', 'soft-light', 'difference', 'exclusion', 'hue', 'saturation', 'color', 'luminosity', 'clear'];
 const CAPS = ['butt', 'round', 'square'], JOINS = ['miter', 'round', 'bevel'];
 const firstState = () => ({
   m: [1, 0, 0, 1, 0, 0], fill: '#000000', stroke: '#000000', fillSent: 0, strokeSent: 0, globalAlpha: 1, mode: 0, lineWidth: 1, cap: 0, join: 0, miterLimit: 10, dash: [], lineDashOffset: 0, shadowColor: 'rgba(0, 0, 0, 0)', shade: [0, 0, 0, 0], shadowOffsetX: 0, shadowOffsetY: 0, shadowBlur: 0,
@@ -552,7 +551,7 @@ const sendShadow = ({ number, now }) => hCShadow(number, ...now.shade, now.shado
 function setMatrix(s, m) { s.now.m = m; hCMatrix(s.number, ...m); }
 const flatProduct = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
 /** The drawing was work for the processor: the script pays for it. */
-const paid = (work) => { if (work > 4096) charge(work >> 4); };
+const paid = (work) => { if (work > 4096) charge(work >> 5); };
 /** (path or rule, rule) → [number of the path or null, even?] */
 function pathAndRule(a, b, n) {
   let path = null;

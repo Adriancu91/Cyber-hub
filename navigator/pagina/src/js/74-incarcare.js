@@ -499,7 +499,9 @@ function otherPicture(s) {
   const go = holdLoad(s);
   const stop = bringFile({ url, mode: cors === null ? 'no-cors' : 'cors', dest: 'image', credentials: credentialsOf(s, cors), doc: d, origin: originText(d), by: s.local }, (x) => {
     s.pictureStop = undefined;
-    tell(x.error === undefined && !NULL_BODY.has(x.status) && hShowImage(s.id, x.url, typeOf(x.headers)?.essence ?? '', x.bytes.slice().buffer) !== null);
+    const size = x.error === undefined && !NULL_BODY.has(x.status) ? hShowImage(s.id, x.url, typeOf(x.headers)?.essence ?? '', x.bytes.slice().buffer) : null;
+    if (s.local === 'image') s.image = { done: true, broken: size === null, w: size?.[0] ?? 0, h: size?.[1] ?? 0, foreign: x.type === 'opaque', url };
+    tell(size !== null);
     go();
   });
   s.pictureStop = () => { stop(); go(); };

@@ -148,11 +148,17 @@ pub fn parse(text: &str, current: Color) -> Option<(Color, String)> {
         };
     };
     let name = &t[..k];
+    if name == "color-mix" {
+        return mix(t[k + 1..].strip_suffix(')')?, current);
+    }
     let inner = match t[k + 1..].find(')') {
         Some(e) if e + k + 2 == t.len() => &t[k + 1..k + 1 + e],
         Some(_) => return None,
         None => &t[k + 1..],
     };
+    if let Some(rest) = t[k + 1..].trim_start().strip_prefix("from ") {
+        return relative(name, rest.strip_suffix(')')?, current);
+    }
     let mut list = tokens(inner)?;
     let mut space = String::new();
     if name == "color" {
@@ -237,6 +243,102 @@ pub fn parse(text: &str, current: Color) -> Option<(Color, String)> {
         }
         _ => None,
     }
+}
+
+/// Cuts at the commas that are not inside brackets.
+fn commas(t: &str) -> Vec<&str> {
+    let (mut out, mut from, mut deep) = (Vec::new(), 0, 0);
+    for (i, c) in t.char_indices() {
+        match c {
+            '(' => deep += 1,
+            ')' => deep -= 1,
+            ',' if deep == 0 => {
+                out.push(t[from..i].trim());
+                from = i + 1;
+            }
+            _ => {}
+        }
+    }
+    out.push(t[from..].trim());
+    out
+}
+
+/// `color-mix(in srgb, a 30%, b)` (CSS Color 5, 2), in the spaces without angles.
+fn mix(inner: &str, current: Color) -> Option<(Color, String)> {
+    let parts = commas(inner);
+    let [space, a, b] = parts.as_slice() else { return None };
+    let light = match space.strip_prefix("in")?.trim() {
+        "srgb" => false,
+        "srgb-linear" => true,
+        _ => return None,
+    };
+    let one = |t: &str| -> Option<(Color, Option<f64>)> {
+        let share = |w: &str| w.strip_suffix('%')?.parse::<f64>().ok().filter(|v| (0.0..=100.0).contains(v));
+        if let Some((c, p)) = t.rsplit_once(' ').and_then(|(c, p)| Some((c, share(p)?))) {
+            return Some((parse(c, current)?.0, Some(p)));
+        }
+        if let Some((p, c)) = t.split_once(' ').and_then(|(p, c)| Some((share(p)?, c))) {
+            return Some((parse(c, current)?.0, Some(p)));
+        }
+        Some((parse(t, current)?.0, None))
+    };
+    let ((x, p), (y, q)) = (one(a)?, one(b)?);
+    let (p, q) = match (p, q) {
+        (None, None) => (50.0, 50.0),
+        (Some(p), None) => (p, 100.0 - p),
+        (None, Some(q)) => (100.0 - q, q),
+        (Some(p), Some(q)) => (p, q),
+    };
+    if p + q == 0.0 {
+        return None;
+    }
+    let (k, less) = (q / (p + q), ((p + q) / 100.0).min(1.0));
+    let alpha = x[3] as f64 * (1.0 - k) + y[3] as f64 * k;
+    let go = |v: f32| if light { linear(v as f64) } else { v as f64 };
+    let v: [f64; 3] = core::array::from_fn(|i| if alpha > 0.0 { (go(x[i]) * x[3] as f64 * (1.0 - k) + go(y[i]) * y[3] as f64 * k) / alpha } else { 0.0 });
+    let a = (alpha * less) as f32;
+    let name = if light { "srgb-linear" } else { "srgb" };
+    Some((shown(if light { v } else { v.map(linear) }, a), format!("color({name} {} {} {}{})", show(v[0]), show(v[1]), show(v[2]), slash(a))))
+}
+
+/// `rgb(from red g r b / alpha)` (CSS Color 5, 4): the parts of another colour by name, or numbers.
+fn relative(name: &str, inner: &str, current: Color) -> Option<(Color, String)> {
+    if !matches!(name, "rgb" | "rgba") {
+        return None;
+    }
+    let mut deep = 0;
+    let inner = inner.trim_start();
+    let end = inner.find(|c: char| {
+        deep += (c == '(') as i32 - (c == ')') as i32;
+        c == ' ' && deep == 0
+    })?;
+    let from = parse(&inner[..end], current)?.0;
+    let list = tokens(&inner[end..])?.into_iter().map(|t| match &t {
+        Token::Word(w) => match w.as_str() {
+            "r" => Token::Number(from[0] as f64 * 255.0),
+            "g" => Token::Number(from[1] as f64 * 255.0),
+            "b" => Token::Number(from[2] as f64 * 255.0),
+            "alpha" => Token::Number(from[3] as f64),
+            _ => t,
+        },
+        _ => t,
+    });
+    let (p, alpha, commas) = parts(list.collect())?;
+    if commas {
+        return None;
+    }
+    let part = |t: &Token, whole: f64| match t {
+        Token::Number(v) => Some(*v / whole),
+        Token::Percent(v) => Some(v / 100.0),
+        Token::Word(w) if w == "none" => Some(0.0),
+        _ => None,
+    };
+    let v = [part(&p[0], 255.0)?, part(&p[1], 255.0)?, part(&p[2], 255.0)?];
+    let a = match alpha {
+        Some(t) => part(&t, 1.0)?.clamp(0.0, 1.0) as f32,
+        None => from[3],
+    };
+    Some((shown(v.map(linear), a), format!("color(srgb {} {} {}{})", show(v[0]), show(v[1]), show(v[2]), slash(a))))
 }
 
 fn slash(a: f32) -> String {

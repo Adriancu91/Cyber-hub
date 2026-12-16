@@ -1041,3 +1041,37 @@ fn drawing_waits() {
     p.run_script("console.log(performance.getEntriesByType('paint').map(e => e.name).join())", "").unwrap();
     assert_eq!(lines(&mut p), ["a", "first-paint,first-contentful-paint", "true"]);
 }
+
+/// `<canvas>`: what scripts draw, read back, and what the page engine gets to show.
+#[test]
+fn drawing_on_a_canvas() {
+    let mut p = open("<canvas id=c width=20 height=10></canvas><script>\
+        const x = c.getContext('2d'), at = (i, j) => x.getImageData(i, j, 1, 1).data.join(); const l = [];\
+        l.push(c.getContext('2d') === x, c.getContext('webgl'), x.fillStyle, x.font);\
+        x.fillStyle = 'rgb(255 0 0 / 50%)'; l.push(x.fillStyle); x.fillRect(0, 0, 10, 10); l.push(at(5, 5), at(15, 5));\
+        x.fillStyle = 'nu'; x.fillStyle = 'HSL(240, 100%, 50%)'; l.push(x.fillStyle); x.beginPath(); x.arc(15, 5, 4, 0, 7); x.fill(); l.push(at(15, 5), at(11, 1), x.isPointInPath(15, 5), x.isPointInPath(10, 0));\
+        const g = x.createLinearGradient(0, 0, 20, 0); g.addColorStop(0, '#000'); g.addColorStop(1, '#fff'); x.save(); x.fillStyle = g; x.globalCompositeOperation = 'copy'; x.fillRect(0, 0, 20, 10); x.restore(); l.push(at(0, 0), at(19, 9));\
+        x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, 1, 1); l.push(at(1, 1), at(2, 2) !== '0,0,0,0', x.getTransform().a);\
+        x.resetTransform(); x.lineWidth = 2; x.strokeStyle = 'lime'; x.stroke(new Path2D('M0 5h20')); l.push(at(10, 4), at(10, 5)); x.putImageData(new ImageData(new Uint8ClampedArray([1, 2, 3, 255]), 1), 3, 3); l.push(at(3, 3));\
+        const o = new OffscreenCanvas(2, 2), y = o.getContext('2d'); y.fillStyle = '#123456'; y.fillRect(0, 0, 2, 2); x.drawImage(o, 0, 0, 4, 4); l.push(at(3, 3));\
+        l.push(c.toDataURL().slice(0, 22), atob(c.toDataURL().slice(22)).length > 60, x.measureText('ab').width); c.width = 4; l.push(at(0, 0), x.lineWidth); x.fillRect(0, 0, 1, 1); console.log(l.join(' '))</script>");
+    assert_eq!(lines(&mut p), ["true  #000000 10px sans-serif rgba(255, 0, 0, 0.5) 255,0,0,128 0,0,0,0 #0000ff 0,0,255,255 0,0,0,0 true false 6,6,6,255 249,249,249,255 0,0,0,0 true 2 0,255,0,255 0,255,0,255 1,2,3,255 18,52,86,255 data:image/png;base64, true 10 0,0,0,0 1"]);
+    let changed = p.canvases_changed();
+    assert_eq!(changed.len(), 1);
+    assert!(p.canvases_changed().is_empty());
+    let (w, h, px) = p.canvas(changed[0]).expect("it is drawn on");
+    assert_eq!((w, h, px[0], px[1]), (4, 10, [0, 0, 0, 255], [0; 4]));
+}
+
+/// Nothing that a script asks of a canvas can bring the engine down.
+#[test]
+fn strange_drawings() {
+    let mut p = open("<canvas id=c width=50 height=50></canvas><script>\
+        const x = c.getContext('2d'), odd = [NaN, Infinity, -Infinity, 1e308, -1e308, 1e-308, 0, -1, 1e15, 0.1, 49.99, 2 ** 31, -(2 ** 31)]; let n = 0; const r = () => odd[(n = (n * 7 + 3) % 101) % odd.length];\
+        const f = ['moveTo', 'lineTo', 'quadraticCurveTo', 'bezierCurveTo', 'arc', 'arcTo', 'ellipse', 'rect', 'roundRect', 'fillRect', 'strokeRect', 'clearRect', 'scale', 'rotate', 'translate', 'transform', 'setTransform', 'stroke', 'fill', 'clip', 'save', 'restore', 'isPointInPath', 'isPointInStroke', 'setLineDash', 'fillText'];\
+        for (let i = 0; i < 4000; i++) { const k = f[(i * 11) % f.length]; try { if (k === 'setLineDash') x[k]([r(), r(), r()]); else if (k === 'fillText') x[k]('a', r(), r()); else x[k](...['stroke', 'fill', 'clip', 'save', 'restore'].includes(k) ? [] : [r(), r(), r(), r(), r(), r(), r(), r()].slice(0, x[k].length || 2)); } catch (e) {}\
+          if (i % 50 === 0) { x.resetTransform(); x.beginPath(); x.lineWidth = r(); x.shadowBlur = i % 500 ? 0 : r(); x.shadowColor = 'red'; x.shadowOffsetX = r(); x.lineCap = ['round', 'square', 'butt'][i % 3]; x.lineJoin = ['round', 'miter', 'bevel'][i % 3]; x.globalCompositeOperation = ['copy', 'xor', 'hue', 'lighter'][i % 4]; } }\
+        for (const [w, h] of [[0, 0], [1e9, 1e9], [4294967295, 1], [65535, 65535]]) { const o = new OffscreenCanvas(w, h), y = o.getContext('2d'); y.fillRect(0, 0, 10, 10); try { x.drawImage(o, 0, 0) } catch (e) {} try { y.getImageData(0, 0, 2e9, 2e9) } catch (e) {} }\
+        for (const d of ['M', 'M1', 'M1 1a1 1 0 112 2', 'M0 0A0 0 0 0 0 1 1z', 'M0,0L1e999,1', 'M0 0' + 'l1 1'.repeat(5000), 'é']) x.fill(new Path2D(d)); console.log('gata')</script>");
+    assert_eq!(lines(&mut p), ["gata"]);
+}
