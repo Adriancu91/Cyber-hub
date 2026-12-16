@@ -5,7 +5,7 @@
 function topLayer(s, add) {
   const d = docState(s), l = (d.topLayer ??= []), i = l.indexOf(s);
   if (i >= 0) l.splice(i, 1);
-  if (add) l.push(s);
+  if (add) { X.openUsed = true; l.push(s); }
   hTopLayer(d.id, ...l.map((x) => x.id));
 }
 /** What selectors ask about an element that may be open (`:popover-open`, `:modal`). */
@@ -212,6 +212,7 @@ function openDialog(s, modal, source) {
   s.byMethod = true;
   changeAttr(s, null, null, 'open', '');
   s.byMethod = false;
+  X.openUsed = true;
   (docState(s).dialogs ??= []).push(s);
   if (modal) { s.modal = true; topLayer(s, true); tellOpen(s); }
   s.focusBefore = d.active ?? null;

@@ -145,7 +145,7 @@ function queueFrame(s, url, text, contentType) {
   if (text === null && url.startsWith('about:blank')) { text = ''; contentType = 'text/html'; }
   // A newer address takes the place of one that has not come yet.
   if (s.going) X.frames.delete(s.going.id);
-  const f = { id: ++X.frameId, s, url, text, contentType, around: originsAround(s) };
+  const f = { id: ++X.frameId, s, url, text, contentType, around: originsAround(s), box: sandboxFor(s) };
   s.going = f;
   X.frames.set(f.id, f);
   hFrame(f.id, url, text, docState(s).id);
@@ -165,7 +165,8 @@ function openFrame(token, ok, contentType, url) {
   // The first page takes the window of the empty document, when it comes from the same site.
   const inherits = address.startsWith('about:');
   const same = inherits || address.startsWith('blob:null/') || /^(?:blob:)?([a-z]+:\/\/[^/?#]*)/.exec(address)?.[1] === originOf(docState(s));
-  const box = sandboxFor(s), opaque = box !== null && !box.has('allow-same-origin');
+  // (The sandbox is the one from when the way here began.)
+  const { box } = f, opaque = box !== null && !box.has('allow-same-origin');
   if (S(old).initial && (opaque ? originOf(S(S(old).api.document)).startsWith('null:') : same)) {
     S(S(old).api.document).view = null;
     S(old).api.open(doc, address, type);
