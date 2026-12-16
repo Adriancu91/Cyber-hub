@@ -13,7 +13,7 @@ const {
 const runText = win.eval;
 const { checkpoint } = newRealm;
 X ??= {
-  wrappers: [], version: 0, liveRanges: [], liveIterators: [], rangePurge: 64, observing: 0, notifyQueued: false, pending: new Set(), signalSlots: [], serial: 0, shadowsUsed: false,
+  wrappers: [], version: 0, attrs: 0, liveRanges: [], liveIterators: [], rangePurge: 64, observing: 0, notifyQueued: false, pending: new Set(), signalSlots: [], serial: 0, shadowsUsed: false,
   customElementsUsed: false, timers: new Map(), scrolling: new Map(), plan: [], timerId: 0, nesting: 0, reporting: false, scripts: [], byUser: false, storage: new Map(), windows: [], channels: [], sockets: new Map(), construction: [], /* (They wait for their `load` event even if nobody holds them.) */ imagesLoading: new Set(), reflected: new Map(), reactions: [], backup: [], faces: new Set(), facesDirty: false,
   makers: new Map(), mainMaker: null, framed: false, frames: [], running: win, depth: 0, focused: null, blobs: new Map(), requests: new Map(), requestId: 0, loading: null,
 };
@@ -23,7 +23,7 @@ const {
   ids: hIds, create: hCreate, newDoc: hNewDoc, insert: hInsert, remove: hRemove, adopt: hAdopt, attr: hAttr, attrNs: hAttrNs, attrs: hAttrs,
   setAttr: hSetAttr, removeAttr: hRemoveAttr, query: hQuery, matches: hMatches, byTag: hByTag, byClass: hByClass, byAttr: hByAttr,
   contains: hContains, order: hOrder, text: hText, content: hContent, shadow: hShadow, parseFragment: hParseFragment, parseDoc: hParseDoc,
-  children: hChildren, childCount: hChildCount, log: hLog, now: hNow, url: hUrl, resolve: hResolve, index: hIndex, on: hOn, isHtml: hIsHtml,
+  children: hChildren, kids: hKids, firstByAttr: hFirstByAttr, named: hNamed, childCount: hChildCount, log: hLog, now: hNow, url: hUrl, resolve: hResolve, index: hIndex, on: hOn, isHtml: hIsHtml,
   quirks: hQuirks, html: hHtml, xml: hXml, validName: hValidName, rects: hRects, style: hStyle, viewport: hViewport, scroll: hScroll,
   setScroll: hSetScroll, rootOf: hRootOf, elements: hElements, loadText: hLoadText, hit: hHit, byTags: hByTags, watch: hWatch, target: hTarget, urlParse: hUrlParse, urlSet: hUrlSet, utf8: hUtf8, decode: hDecode,
   encoding: hEncoding, percentDecode: hPercentDecode, percentBytes: hPercentBytes, blobKeep: hBlobKeep, blobDrop: hBlobDrop, hash: hHash, request: hRequest, cancel: hCancel, requestNow: hRequestNow, stored: hStored, store: hStore, cookies: hCookies, setCookie: hSetCookie, navigate: hNavigate,
@@ -117,8 +117,8 @@ const fail = (name, message) => { throw new DOMException(message ?? name, name);
 
 // ---- lists that scripts read with list[i]: one proxy handler for all of them
 
-/** `items(state)` = array of values; `named(state, name)` = value or undefined; `names(state)` = supported names. */
-function listHandler({ items, named, names, setNamed, deleteNamed }) {
+/** `items(state)` = array of values (`at`, `size`: one of them, how many, when that is cheaper); `named(state, name)` = value or undefined; `names(state)` = supported names. */
+function listHandler({ items, at = (s, i) => items(s)[i], size = (s) => items(s).length, named, names, setNamed, deleteNamed }) {
   const indexOf = (k) => {
     if (typeof k !== 'string') return -1;
     const c = k.charCodeAt(0);
@@ -130,19 +130,19 @@ function listHandler({ items, named, names, setNamed, deleteNamed }) {
   return {
     get(t, k, r) {
       const i = indexOf(k);
-      if (i >= 0) { const v = items(S(t))[i]; return v === undefined ? rGet(oCreate(t.constructor?.prototype ?? null), k, r) : v; }
+      if (i >= 0) { const v = at(S(t), i); return v === undefined ? rGet(oCreate(t.constructor?.prototype ?? null), k, r) : v; }
       if (k in t) return rGet(t, k, r);
       return lookup(t, k);
     },
     has(t, k) {
       const i = indexOf(k);
-      if (i >= 0) return i < items(S(t)).length;
+      if (i >= 0) return i < size(S(t));
       return k in t || lookup(t, k) !== undefined;
     },
     getOwnPropertyDescriptor(t, k) {
       const i = indexOf(k);
       if (i >= 0) {
-        const v = items(S(t))[i];
+        const v = at(S(t), i);
         return v === undefined ? undefined : { value: v, writable: false, enumerable: true, configurable: true };
       }
       const own = oGetDesc(t, k);
@@ -152,7 +152,7 @@ function listHandler({ items, named, names, setNamed, deleteNamed }) {
     },
     ownKeys(t) {
       const keys = [];
-      const n = items(S(t)).length;
+      const n = size(S(t));
       for (let i = 0; i < n; i++) keys.push(`${i}`);
       if (names) for (const k of names(S(t))) if (!keys.includes(k) && !(k in t)) keys.push(k);
       for (const k of rOwnKeys(t)) if (!keys.includes(k)) keys.push(k);
@@ -174,7 +174,7 @@ function listHandler({ items, named, names, setNamed, deleteNamed }) {
     },
     deleteProperty(t, k) {
       const i = indexOf(k);
-      if (i >= 0) return !(i < items(S(t)).length);
+      if (i >= 0) return !(i < size(S(t)));
       if (!(k in t) && lookup(t, k) !== undefined) { if (!deleteNamed) return false; deleteNamed(S(t), k); return true; }
       return Reflect.deleteProperty(t, k);
     },

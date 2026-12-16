@@ -54,7 +54,7 @@ macro_rules! ops {
 
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
-    removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
+    removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
 );
 
@@ -475,6 +475,34 @@ impl<P: Pagina + 'static> Bridge<P> {
                 Ok(()) => V::Null,
                 Err(e) => V::String(e),
             },
+            // The children that are elements.
+            Op::kids => {
+                let mut out = Vec::new();
+                let mut m = p.first_child(n);
+                while let Some(x) = m {
+                    if p.kind(x) == Some(NodeKind::Element) {
+                        out.push(x);
+                    }
+                    m = p.next_sibling(x);
+                }
+                list(out)
+            }
+            Op::firstByAttr => {
+                let (k, v) = (text(a, 1), text(a, 2));
+                let mut m = next_in_tree(p, n, n);
+                while let Some(x) = m {
+                    if attr(p, x, k) == Some(v) && p.kind(x) == Some(NodeKind::Element) {
+                        break;
+                    }
+                    m = next_in_tree(p, x, n);
+                }
+                some(m)
+            }
+            // HTML elements with this id or name.
+            Op::named => {
+                let k = text(a, 1);
+                self.collect(n, |p, x| (attr(p, x, "id") == Some(k) || attr(p, x, "name") == Some(k)) && p.namespace(x) == HTML_NS)
+            }
             Op::children => {
                 let mut out = Vec::new();
                 let mut m = p.first_child(n);

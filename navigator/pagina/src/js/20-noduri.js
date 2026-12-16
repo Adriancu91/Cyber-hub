@@ -3,7 +3,8 @@
 // ---- wrappers: one JavaScript object per node
 
 const wrappers = X.wrappers;
-// X.version = number of changes made to any tree; live lists are computed again when it moves.
+// X.version = number of changes made to any tree, X.attrs = how many of them were only of attributes; live lists are
+// computed again when the number they depend on moves.
 
 function adoptWrapper(id, o, state) {
   while (wrappers.length <= id) wrappers.push(undefined);
@@ -440,8 +441,8 @@ const microtask = (f) => { rApply(then, resolved, [f]); };
 
 class NodeList {
   constructor() { illegal(); }
-  get length() { return listItems(S(this)).length; }
-  item(i) { if (arguments.length < 1) few(1, arguments.length); return listItems(S(this))[i >>> 0] ?? null; }
+  get length() { return listSize(S(this)); }
+  item(i) { if (arguments.length < 1) few(1, arguments.length); return listAt(S(this), i >>> 0) ?? null; }
 }
 for (const key of ['entries', 'forEach', 'keys', 'values']) oDefine(NodeList.prototype, key, { value: Array.prototype[key], writable: true, enumerable: true, configurable: true });
 idl(NodeList);
@@ -453,18 +454,24 @@ class RadioNodeList extends NodeList {
 idl(RadioNodeList);
 
 /** The nodes of a list; a live one keeps them until the tree changes. */
-function listItems(s) {
-  if (s.compute && s.version !== X.version) { s.version = X.version; s.items = wrapAll(s.compute()); }
-  return s.items;
+/** The node numbers of a live list. `s.tree` = attributes do not matter for it. */
+function listIds(s) {
+  const now = s.tree ? X.version - X.attrs : X.version;
+  if (s.version !== now) { s.version = now; s.ids = s.compute(); s.items = null; }
+  return s.ids;
 }
-const nodeListHandler = listHandler({ items: listItems });
+/** All its nodes; `listAt` and `listSize` make no wrappers for the others. */
+function listItems(s) { if (s.compute) { const ids = listIds(s); s.items ??= wrapAll(ids.slice()); } return s.items; }
+function listAt(s, i) { if (!s.compute) return s.items[i]; const ids = listIds(s); return i < ids.length ? wrap(ids[i]) : undefined; }
+const listSize = (s) => (s.compute ? listIds(s) : s.items).length;
+const nodeListHandler = listHandler({ items: listItems, at: listAt, size: listSize });
 const staticList = (items) => makeList(NodeList.prototype, nodeListHandler, { items });
-const liveList = (compute) => makeList(NodeList.prototype, nodeListHandler, { items: [], compute, version: -1 });
+const liveList = (compute, tree = false) => makeList(NodeList.prototype, nodeListHandler, { items: null, ids: [], compute, version: -1, tree });
 
 class HTMLCollection {
   constructor() { illegal(); }
-  get length() { return listItems(S(this)).length; }
-  item(i) { if (arguments.length < 1) few(1, arguments.length); return listItems(S(this))[i >>> 0] ?? null; }
+  get length() { return listSize(S(this)); }
+  item(i) { if (arguments.length < 1) few(1, arguments.length); return listAt(S(this), i >>> 0) ?? null; }
   namedItem(name) { if (arguments.length < 1) few(1, arguments.length); return namedInCollection(S(this), str(name)) ?? null; }
 }
 idl(HTMLCollection);
@@ -478,7 +485,7 @@ function namedInCollection(s, name) {
   return undefined;
 }
 const collectionHandler = listHandler({
-  items: listItems, named: namedInCollection,
+  items: listItems, at: listAt, size: listSize, named: namedInCollection,
   names(s) {
     const out = [];
     for (const x of listItems(s)) {
@@ -489,8 +496,8 @@ const collectionHandler = listHandler({
     return out;
   },
 });
-const collection = (compute, proto = HTMLCollection.prototype) => makeList(proto, collectionHandler, { items: [], compute, version: -1 });
-const elementChildren = (id) => hChildren(id).filter((c) => hKind(c) === ELEMENT);
+const collection = (compute, proto = HTMLCollection.prototype, tree = false) => makeList(proto, collectionHandler, { items: null, ids: [], compute, version: -1, tree });
+const elementChildren = (id) => hKids(id);
 
 // ---- Node
 
@@ -524,7 +531,7 @@ class Node extends EventTarget {
     return p !== null && hKind(p) === ELEMENT ? wrap(p) : null;
   }
   hasChildNodes() { const s = N(this); return s.k !== ATTRIBUTE && hFirst(s.id) !== null; }
-  get childNodes() { const s = N(this); return (s.childList ??= liveList(() => (s.k === ATTRIBUTE ? [] : hChildren(s.id)))); }
+  get childNodes() { const s = N(this); return (s.childList ??= liveList(() => (s.k === ATTRIBUTE ? [] : hChildren(s.id)), true)); }
   get firstChild() { const s = N(this); return s.k === ATTRIBUTE ? null : wrap(hFirst(s.id)); }
   get lastChild() { const s = N(this); return s.k === ATTRIBUTE ? null : wrap(hLast(s.id)); }
   get previousSibling() { const s = N(this); return s.k === ATTRIBUTE ? null : wrap(hPrev(s.id)); }
@@ -893,7 +900,7 @@ idl(DocumentType, { unscopables: CHILD_NODE });
 /** ParentNode: documents, fragments, elements. */
 const PARENT_NODE = ['prepend', 'append', 'replaceChildren'];
 const parentMixin = {
-  get children() { const s = N(this); return (s.kids ??= collection(() => elementChildren(s.id))); },
+  get children() { const s = N(this); return (s.kids ??= collection(() => elementChildren(s.id), undefined, true)); },
   get firstElementChild() { let c = hFirst(N(this).id); while (c !== null && hKind(c) !== ELEMENT) c = hNext(c); return wrap(c); },
   get lastElementChild() { let c = hLast(N(this).id); while (c !== null && hKind(c) !== ELEMENT) c = hPrev(c); return wrap(c); },
   get childElementCount() { return elementChildren(N(this).id).length; },
@@ -959,6 +966,6 @@ class DocumentFragment extends Node {
   constructor() { return adoptWrapper(hCreate(S(document).id, FRAGMENT), oCreate(new.target.prototype), { k: FRAGMENT }); }
   getElementById(id) { if (arguments.length < 1) few(1, arguments.length); const i = str(id); return i === '' ? null : firstById(N(this), i); }
 }
-const firstById = (s, id) => { const l = hByAttr(s.id, 'id', id, false); return l.length ? wrap(l[0]) : null; };
+const firstById = (s, id) => wrap(hFirstByAttr(s.id, 'id', id));
 mixin([DocumentFragment], parentMixin);
 idl(DocumentFragment, { unscopables: PARENT_NODE });

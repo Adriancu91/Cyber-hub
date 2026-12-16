@@ -343,9 +343,9 @@ function namedOnWindow(k) {
   if (k === '') return undefined;
   const named = childFrames(S(document)).find((f) => hAttr(f.id, 'name') === k);
   if (named) return contentWindow(named);
-  const d = S(document).id, l = hByAttr(d, 'id', k, true), m = hByAttr(d, 'name', k, true).filter((id) => NAMED_TAGS.has(hName(id)[2]) && !l.includes(id));
-  if (l.length + m.length === 0) return undefined;
-  return l.length + m.length === 1 ? wrap(l[0] ?? m[0]) : collection(() => [...l, ...m]);
+  const l = hNamed(S(document).id, k).filter((id) => hAttr(id, 'id') === k || NAMED_TAGS.has(hName(id)[2]));
+  if (l.length === 0) return undefined;
+  return l.length === 1 ? wrap(l[0]) : collection(() => l);
 }
 oSetProto(win, Window.prototype);
 const customNamesHere = customNames;

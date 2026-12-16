@@ -55,7 +55,7 @@ function changeAttr(el, ns, prefix, local, value) {
   const old = hAttrNs(el.id, ns ?? '', local);
   if (X.observing) queueRecord('attributes', el, { attribute: local, attributeNs: ns, old });
   hSetAttr(el.id, ns ?? '', prefix ?? '', local, value);
-  X.version++;
+  X.version++; X.attrs++;
   attributeChanged(el, ns, local, old, value);
 }
 function dropAttr(el, ns, local) {
@@ -65,7 +65,7 @@ function dropAttr(el, ns, local) {
   const a = el.attrNodes?.get(attrKey(ns, local));
   if (a) { const s = S(a); s.value = old; s.doc = wrap(hOwner(el.id)); s.el = null; el.attrNodes.delete(attrKey(ns, local)); }
   hRemoveAttr(el.id, ns ?? '', local);
-  X.version++;
+  X.version++; X.attrs++;
   attributeChanged(el, ns, local, old, null);
 }
 function attributeChanged(el, ns, local, old, value) {
@@ -412,8 +412,8 @@ function insertAdjacent(s, where, node) {
 }
 /** The same arguments give the same live collection. */
 function cached(s, key, make) { return ((s.collections ??= new Map()).get(key)) ?? (s.collections.set(key, make()), s.collections.get(key)); }
-const byTagName = (s, name) => { const html = isHtmlDoc(s); return cached(s, `t${html}${name}`, () => collection(() => hByTag(s.id, name, null, false, html))); };
-const byTagNameNS = (s, ns, local) => cached(s, `n${ns ?? ''} ${local}`, () => collection(() => hByTag(s.id, local, ns === '*' ? null : ns ?? '', true)));
+const byTagName = (s, name) => { const html = isHtmlDoc(s); return cached(s, `t${html}${name}`, () => collection(() => hByTag(s.id, name, null, false, html), undefined, true)); };
+const byTagNameNS = (s, ns, local) => cached(s, `n${ns ?? ''} ${local}`, () => collection(() => hByTag(s.id, local, ns === '*' ? null : ns ?? '', true), undefined, true));
 const byClassName = (s, names) => cached(s, `c${names}`, () => collection(() => hByClass(s.id, names)));
 
 // ---- shadow roots and slots
@@ -988,7 +988,7 @@ function selectedIds(s) {
   return first === undefined ? [] : [first];
 }
 class HTMLOptionsCollection extends HTMLCollection {
-  get length() { return listItems(S(this)).length; }
+  get length() { return listSize(S(this)); }
   set length(v) { const l = listItems(S(this)).slice(), n = v >>> 0; for (let i = l.length - 1; i >= n; i--) l[i].remove(); for (let i = l.length; i < n; i++) S(this).select.appendChild(htmlElementLike(S(this).select, 'option')); }
   add(o, before = null) { S(this).select.add(o, before); }
   remove(i) { const x = listItems(S(this))[i | 0]; if (x) x.remove(); }
