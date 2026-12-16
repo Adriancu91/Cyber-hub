@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-16 09:05 (ora României) · **de:** sesiunea Laborator TUF — releul telecomenzii gata în modul local (§6 OS); `std` pasul 3 unit.
+**Actualizat:** 2026-12-16 07:50 (ora României) · **de:** sesiunea Laborator TUF — releul telecomenzii gata în modul local (§6 OS); `std` pasul 3 unit.
 
 ## Acum
 - **Releul telecomenzii (C-198 2.3, §6 OS) e gata în modul local:** `laborator-tuf/releu/` (`releu.py`, `proba-releu.py`, `README.md`).

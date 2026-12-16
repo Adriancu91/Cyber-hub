@@ -14,4 +14,4 @@ Istoria până la 8 dec 2026: `arhiva/2026-12-08/laborator-tuf/raport.md`.
 - 2026-12-15 15:30 · P6-TUF-89 pasul 3 (std::fs + std::path) gata în cod pe wip/tuf-std (c5161e2, vârf de41c2b cu main 665d8d9); std-hello + fs-seek trec în QEMU; PREDARE după rularea completă. Următorul: releul (§6).
 - 2026-12-15 23:58 · PREDARE std pasul 3: wip/tuf-std de41c2b verde pe TUF (393 de scenarii), fără conflicte cu main 6990321. Următorul: releul (§6), modul local.
 - 2026-12-16 07:55 · releul nu pornise (sesiunea n-a lucrat între cereri; nota centrului 15 dec 18:55 primită). Pornit acum, modul local; „da”-ul pentru Funnel (DECIZII 13 dec 21:31) folosit abia după proba locală verde.
-- 2026-12-16 09:05 · releul telecomenzii (§6 OS) gata în modul local: laborator-tuf/releu/, proba 23/23 de 3 ori; forma §2.3 confirmată pentru 2.3 c (409 doar dacă primul răspunde la ping în 5 s). Funnel abia la proba reală. Următorul: pagina 2.6.
+- 2026-12-16 07:50 · releul telecomenzii (§6 OS) gata în modul local: laborator-tuf/releu/, proba 23/23 de 3 ori; forma §2.3 confirmată pentru 2.3 c (409 doar dacă primul răspunde la ping în 5 s). Funnel abia la proba reală. Următorul: pagina 2.6.
