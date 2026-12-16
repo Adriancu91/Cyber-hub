@@ -1,1 +1,1 @@
-ocupat · început 2026-12-16 12:06 · sarcina: verdictele probelor A+B (1.4 memoria / c198_lot, 2.4 ecranul / c198_ecran) · estimat gata: 13:21
+liber · terminat 2026-12-16 12:12 (sesiunea 465) · următorul pas: CI pe `a6c2d12`; 1.6 pe candidatul nou → c201_k1::judge + G1; 2.4 la proba repetată
