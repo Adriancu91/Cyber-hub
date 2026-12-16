@@ -1,1 +1,1 @@
-ocupat · început 2026-12-16 15:21 · sarcina: N3b, lotul B6 partea 22 (pagina citită pe bucăți, paginile ținute vii la Înapoi) · estimat gata: 18:11
+liber · terminat 2026-12-16 18:09 · următorul pas: N3b, lotul B6 partea 27 (suma de control din `importmap`, cele trei defecte mici de la timpii paginii, `document.<nume>`)

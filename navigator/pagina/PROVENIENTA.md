@@ -38,3 +38,8 @@ Aceleași reguli ca la motor (`navigator/CLAUDE.md` §3): scriem după standarde
 | 2026-12-16 | `src/js/62-politica.js` (politica de conținut, rapoartele, trecerea la https) | W3C Content Security Policy 3, Upgrade Insecure Requests, Mixed Content 2, Reporting API | W3C | algoritmii, din cunoașterea lor; verificați cu testele WPT |
 | 2026-12-16 | `<object>` și `<embed>` (`src/js/60-cadre.js`), foile de stil pe care le așteaptă scripturile (`src/loading.rs`) | WHATWG HTML | CC BY 4.0 | algoritmii, din cunoașterea lor |
 | 2026-12-16 | `src/stil.rs` (stiluri simple, doar pentru arborele de probă) | W3C CSS Cascade 4, Selectors 4 (greutatea unui selector), CSS Color 4 (numele culorilor) | W3C | algoritmii, simplificați; o parte din numele culorilor |
+| 2026-12-16 | `src/html.rs` (`ahead`), „files asked for before their turn” din `70` și `74` | WHATWG HTML („speculative HTML parsing”, `preload`, `modulepreload`, antetul `Link`) | CC BY 4.0 | ce se cere din timp și cine folosește răspunsul |
+| 2026-12-16 | `src/js/61-istoric.js` (paginile ținute vii) | WHATWG HTML (descărcarea și reactivarea documentelor) | CC BY 4.0 | evenimentele și ordinea lor; condițiile sunt ale noastre |
+| 2026-12-16 | `src/js/89-timpi.js` | W3C: Performance Timeline, User Timing 3, Resource Timing, Navigation Timing 2, Server Timing | W3C Document License | numele, ordinea timpilor, ce se ascunde pentru alt site |
+| 2026-12-16 | `navigator.locks` din `80-diverse.js` | W3C Web Locks API | W3C Document License | regulile de așteptare |
+| 2026-12-16 | `innerText`, atributele ca proprietăți (`30-elemente.js`), `:dir()` (`selectors.rs`) | WHATWG HTML | CC BY 4.0 | pașii și valorile implicite |
