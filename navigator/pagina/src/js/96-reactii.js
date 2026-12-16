@@ -1,11 +1,13 @@
 // [CEReactions]: the callbacks of custom elements run when the DOM operation that caused them ends. Every operation that
-// may cause them is wrapped here, once; until a custom element is defined the wrapper only passes the call on.
+// may cause them is wrapped here, at the first definition: most pages never need it.
 
-{
+let reactionsReady = false;
+function installReactions() {
+  if (reactionsReady) return;
+  reactionsReady = true;
   const wrapOne = (f, kind, k) => {
     const w = {
       [k](...a) {
-        if (!X.customElementsUsed && k !== 'define') return rApply(f, this, a);
         const mine = [];
         X.reactions.push(mine);
         try { return rApply(f, this, a); } finally { endReactions(mine); }
@@ -33,7 +35,7 @@
   react(DOMTokenList, ['add', 'remove', 'toggle', 'replace', 'value']);
   react(CSSStyleDeclaration, ['setProperty', 'removeProperty'], true);
   react(Range, ['deleteContents', 'extractContents', 'cloneContents', 'insertNode', 'surroundContents', 'createContextualFragment']);
-  react(CustomElementRegistry, ['define', 'upgrade']);
+  react(CustomElementRegistry, ['upgrade']);
   react(HTMLOptionsCollection, ['add', 'remove', 'length', 'selectedIndex']);
   react(HTMLElement, [], true);
   const METHODS = ['add', 'remove', 'reset', 'createCaption', 'deleteCaption', 'createTHead', 'deleteTHead', 'createTFoot', 'deleteTFoot', 'createTBody', 'insertRow', 'deleteRow', 'insertCell', 'deleteCell', 'show', 'showModal', 'close', 'setCustomValidity', 'click'];

@@ -86,7 +86,8 @@ class Worker extends EventTarget {
     };
     s.job = job;
     s.receive = (m) => { const { data, ports, failed } = receiveMessage(m); if (!s.over || s.closed) dispatch(s, self, messageEvent(failed ? 'messageerror' : 'message', { data, ports })); };
-    (S(win).ending ??= []).push(() => stopWorker(s));
+    s.ending = () => stopWorker(s);
+    S(win).ending.add(s.ending);
     startWorker(job);
   }
   postMessage(message, options = undefined) {
@@ -100,7 +101,10 @@ class Worker extends EventTarget {
 function stopWorker(s) {
   if (s.over) return;
   s.over = true; s.job.stopped = true;
-  if (s.w) killWindow(s.w);
+  S(win).ending.delete(s.ending);
+  const { w } = s;
+  s.w = null;
+  if (w) killWindow(w);
 }
 handlerAccessors(Worker.prototype, ['message', 'messageerror', 'error']);
 idl(Worker);
@@ -127,7 +131,7 @@ class SharedWorker extends EventTarget {
     const connect = (w) => S(w).api.task(() => { if (!S(w).dead) S(w).api.connect(inside); });
     if (x.w) connect(x.w); else x.waiting.push({ connect, failed });
     x.owners.add(win);
-    (S(win).ending ??= []).push(() => { x.owners.delete(win); if (x.owners.size === 0) { all.delete(key); x.job.stopped = true; if (x.w) killWindow(x.w); } });
+    S(win).ending.add(() => { x.owners.delete(win); if (x.owners.size === 0) { all.delete(key); x.job.stopped = true; if (x.w) killWindow(x.w); } });
   }
   get port() { return S(this).port; }
 }
@@ -176,9 +180,9 @@ if (frame?.worker) {
     s.closing = true;
     for (const t of [...timers.values()]) if (t.win === win) timers.delete(t.id);
     if (s.outside) s.outside.closed = true;
-    S(frame.parent).api.task(() => { if (s.outside) s.outside.over = true; killWindow(win); });
+    S(frame.parent).api.task(() => { if (s.outside) { s.outside.over = true; s.outside.w = null; } if (!s.dead) killWindow(win); });
   };
-  (s.ending ??= []).push(() => s.gone?.());
+  s.ending.add(() => s.gone?.());
   const functions = {
     close() { s.close(); },
     importScripts(...urls) {

@@ -350,7 +350,7 @@ function namedOnWindow(k) {
 oSetProto(win, Window.prototype);
 const customNamesHere = customNames;
 brand(win, {
-  listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, worker: frame?.worker ?? null, customNames: customNamesHere,
+  listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, worker: frame?.worker ?? null, ending: new Set(), customNames: customNamesHere,
   api: {
     report: (e) => reportException(e), Function, now: performanceNow,
     run(text) { const r = X.running; X.running = win; X.depth++; try { runText(text); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
@@ -363,6 +363,7 @@ brand(win, {
 });
 entries.push({ url: frame ? frame.url : S(document).url, state: null });
 if (!frame?.worker) X.windows.push(win);
+S(win).ending.add(() => { X.resized = X.resized.filter((f) => f !== resized); });
 if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackBase = frame.base; s.origin = frame.origin; s.contentType = frame.contentType; if (frame.loading) s.readyState = 'loading'; }
 {
   const navigator = brand(oCreate(Navigator.prototype), { languages: Object.freeze(['ro-RO', 'ro', 'en']) });
@@ -522,6 +523,7 @@ if (!frame) {
   on('frameOpen', openFrame);
   on('frameLoaded', frameLoaded);
   on('network', networkAnswer);
+  on('unused', dropUnused);
   on('networkStart', networkStart);
   on('networkData', networkData);
   on('networkEnd', networkEnd);

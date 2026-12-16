@@ -1,6 +1,7 @@
 // Indexed Database API 3.0: databases kept by a site. They live here, shared by all windows and workers of the site;
 // what a transaction commits is given to the page engine (`Pagina::set_database`), which keeps it between visits.
 
+lazy('indexedDB IDBFactory IDBDatabase IDBObjectStore IDBIndex IDBTransaction IDBRequest IDBOpenDBRequest IDBCursor IDBCursorWithValue IDBKeyRange IDBRecord IDBVersionChangeEvent DOMStringList', () => {
 // ---- keys: { t: kind, v: value }; the kinds are in the order of the standard
 
 const NUMBER_KEY = 1, DATE_KEY = 2, STRING_KEY = 3, BINARY_KEY = 4, ARRAY_KEY = 5;
@@ -948,15 +949,16 @@ function openDatabase(db, wanted, r) {
 }
 /** The connections of this window: they end with it, without events. */
 const connections = new Set();
-S(win).ending = [() => {
+S(win).ending.add(() => {
   for (const c of connections) {
     for (const tx of [...c.db.txs]) if (tx.conn === c) { undoTo(tx, 0); tx.list.length = 0; finish(tx); }
     if (c.upgrade) { c.db.upgrading = false; c.db.busy = false; c.db.work.shift(); }
     closeConnection(c);
     nextWork(c.db);
   }
-}];
+});
 {
   const factory = brand(oCreate(IDBFactory.prototype), {});
   oDefine(win, 'indexedDB', { get: () => factory, set: undefined, enumerable: true, configurable: true });
 }
+});

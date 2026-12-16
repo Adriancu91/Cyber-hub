@@ -69,7 +69,7 @@ function dropAttr(el, ns, local) {
   attributeChanged(el, ns, local, old, null);
 }
 function attributeChanged(el, ns, local, old, value) {
-  if (X.customElementsUsed && el.custom) reactAttribute(el, ns, local, old, value);
+  if (X.customElementsUsed && el.custom) { reactAttribute(el, ns, local, old, value); if (X.backup.length) settleReactions(); }
   if (ns !== null) return;
   if (faces.size && (local === 'disabled' || local === 'form' || local === 'id')) X.facesDirty = true;
   if (local === 'slot' || local === 'name') slotsChanged(el, local);
@@ -633,24 +633,22 @@ handlerAccessors(HTMLElement.prototype, GLOBAL_HANDLERS, (o, name) => {
  * Reflected attributes (HTML 2.6.1): "name" text, "name?" yes/no, "name#" whole number, "name+" number ≥ 0, "name@" address,
  * "property=attribute" when they differ.
  */
-function reflect(X, spec) {
-  for (const item of spec.split(' ')) {
-    const m = /^(\w+)(?:=([\w-]+))?([?#+@]?)$/.exec(item);
-    if (!m) continue;
-    const prop = m[1], attr = m[2] ?? lower(m[1]);
-    const write = (o, v) => changeAttr(E(o), null, null, attr, v);
-    const read = (o) => hAttr(E(o).id, attr);
-    const d = {
-      '': { get() { return read(this) ?? ''; }, set(v) { write(this, str(v)); } },
-      '?': { get() { return read(this) !== null; }, set(v) { if (v) write(this, ''); else dropAttr(E(this), null, attr); } },
-      '#': { get() { const n = parseInt(read(this), 10); return Number.isNaN(n) ? 0 : n | 0; }, set(v) { write(this, `${v | 0}`); } },
-      '+': { get() { const n = parseInt(read(this), 10); return Number.isNaN(n) || n < 0 ? 0 : n | 0; }, set(v) { write(this, `${v >>> 0}`); } },
-      '@': { get() { const v = read(this); return v === null ? '' : hResolve(v, baseUrl(docState(S(this)))) ?? v; }, set(v) { write(this, str(v)); } },
-    }[m[3]];
-    oDefine(d.get, 'name', { value: `get ${prop}` });
-    oDefine(d.set, 'name', { value: `set ${prop}` });
-    oDefine(X.prototype, prop, { ...d, enumerable: true, configurable: true });
+const reflectors = {
+  '': (p, a) => ({ get [p]() { return hAttr(E(this).id, a) ?? ''; }, set [p](v) { changeAttr(E(this), null, null, a, str(v)); } }),
+  '?': (p, a) => ({ get [p]() { return hAttr(E(this).id, a) !== null; }, set [p](v) { if (v) changeAttr(E(this), null, null, a, ''); else dropAttr(E(this), null, a); } }),
+  '#': (p, a) => ({ get [p]() { const n = parseInt(hAttr(E(this).id, a), 10); return Number.isNaN(n) ? 0 : n | 0; }, set [p](v) { changeAttr(E(this), null, null, a, `${v | 0}`); } }),
+  '+': (p, a) => ({ get [p]() { const n = parseInt(hAttr(E(this).id, a), 10); return Number.isNaN(n) || n < 0 ? 0 : n | 0; }, set [p](v) { changeAttr(E(this), null, null, a, `${v >>> 0}`); } }),
+  '@': (p, a) => ({ get [p]() { const s = E(this), v = hAttr(s.id, a); return v === null ? '' : hResolve(v, baseUrl(docState(s))) ?? v; }, set [p](v) { changeAttr(E(this), null, null, a, str(v)); } }),
+};
+function reflect(C, spec) {
+  // Read once for all realms.
+  let list = X.reflected.get(spec);
+  if (!list) {
+    list = [];
+    for (const item of spec.split(' ')) { const m = /^(\w+)(?:=([\w-]+))?([?#+@]?)$/.exec(item); if (m) list.push([m[3], m[1], m[2] ?? lower(m[1])]); }
+    X.reflected.set(spec, list);
   }
+  for (const [kind, prop, attr] of list) newRealm.mix(C.prototype, reflectors[kind](prop, attr));
 }
 reflect(HTMLElement, 'title lang accessKey dir inert? popover draggable? spellcheck? translate? enterKeyHint inputMode autocapitalize');
 idl(HTMLElement);

@@ -36,6 +36,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/80-diverse.js"),
     include_str!("js/85-intl.js"),
     include_str!("js/86-baze.js"),
+    include_str!("js/94-nefolosite.js"),
     include_str!("js/95-intrare.js"),
     include_str!("js/96-reactii.js"),
     include_str!("js/97-lucratori.js"),
@@ -53,8 +54,11 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
 );
+
+/// How many nodes may gather before we ask which of them nobody needs.
+const LOOSE: usize = 4000;
 
 /// The engine's host: the page, plus the functions the prelude has registered.
 pub struct Bridge<P: Pagina> {
@@ -66,7 +70,17 @@ pub struct Bridge<P: Pagina> {
     /// possible custom elements, 2 = all.
     watch: u8,
     /// The `:target` element of each document.
-    targets: BTreeMap<Node, Node>,
+    pub(crate) targets: BTreeMap<Node, Node>,
+    /// Nodes that were made or taken out of their parent: perhaps nobody needs them any more (`unused.rs`).
+    pub(crate) loose: Vec<Node>,
+    /// When so many of them have gathered, it is time to look.
+    loose_mark: usize,
+    /// Frames and workers closed since the last look: each of them holds a whole world.
+    closed: usize,
+    pub(crate) loose_groups: Vec<Vec<Node>>,
+    /// Shadow root or content of a template → its element; element → shadow root.
+    pub(crate) hosts: BTreeMap<Node, Node>,
+    pub(crate) shadows: BTreeMap<Node, Node>,
     /// The element that has the focus.
     focus: Option<Node>,
     /// What the `blob:` addresses of the page hold.
@@ -262,9 +276,15 @@ impl<P: Pagina + 'static> Bridge<P> {
                     10 => NewNode::Doctype { name: x, public_id: y, system_id: z },
                     _ => NewNode::Fragment,
                 };
-                V::Number(p.new_node(n, what) as f64)
+                let made = p.new_node(n, what);
+                self.loose.push(made);
+                V::Number(made as f64)
             }
-            Op::newDoc => V::Number(p.new_document(flag(a, 0)) as f64),
+            Op::newDoc => {
+                let made = p.new_document(flag(a, 0));
+                self.loose.push(made);
+                V::Number(made as f64)
+            }
             Op::insert => {
                 if let Some(c) = node(a, 1) {
                     p.insert(n, c, node(a, 2));
@@ -273,6 +293,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::remove => {
                 p.remove(n);
+                self.loose.push(n);
                 V::Undefined
             }
             Op::adopt => {
@@ -404,9 +425,40 @@ impl<P: Pagina + 'static> Bridge<P> {
                 }
                 V::String(out)
             }
-            Op::content => some(p.template_content(n)),
-            Op::shadow => some(p.attach_shadow(n)),
-            Op::parseFragment => V::Number(p.parse_fragment(n, text(a, 1)) as f64),
+            Op::content => {
+                let c = p.template_content(n);
+                if let Some(c) = c {
+                    self.hosts.insert(c, n);
+                }
+                some(c)
+            }
+            Op::shadow => {
+                let root = p.attach_shadow(n);
+                if let Some(r) = root {
+                    self.hosts.insert(r, n);
+                    self.shadows.insert(n, r);
+                }
+                some(root)
+            }
+            Op::parseFragment => {
+                let made = p.parse_fragment(n, text(a, 1));
+                self.loose.push(made);
+                V::Number(made as f64)
+            }
+            Op::looseNodes => {
+                let live: Vec<Node> = (0..a.len()).filter_map(|i| node(a, i)).collect();
+                let (ids, groups) = self.look_for_unused(&live);
+                V::List(alloc::vec![list(ids), list(groups)])
+            }
+            Op::nowLoose => {
+                self.loose.push(n);
+                self.closed += 1;
+                V::Undefined
+            }
+            Op::dropNodes => {
+                let dead: Vec<usize> = (0..a.len()).filter_map(|i| node(a, i)).map(|n| n as usize).collect();
+                V::Number(self.drop_unused(&dead) as f64)
+            }
             Op::parseDoc => match p.parse_document(n, text(a, 1)) {
                 Ok(()) => V::Null,
                 Err(e) => V::String(e),
@@ -731,7 +783,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), focus: None, local: Local::default() }, limits);
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: None, local: Local::default() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
             None => cache.insert(engine.compile_prelude(&prelude())?).clone(),
@@ -942,6 +994,23 @@ impl<P: Pagina + 'static> Page<P> {
         while let V::String(url) = self.hook("nextWorker", &[]) {
             self.run_worker(&url);
         }
+        if depth == 0 && (self.engine.host().loose.len() >= self.engine.host().loose_mark || self.engine.host().closed >= 16) {
+            self.free_unused();
+        }
+    }
+
+    /// Frees the nodes that are in no page and that no script can reach; how many. The bridge does it by itself when
+    /// many have gathered; call it when the machine needs memory.
+    pub fn free_unused(&mut self) -> usize {
+        let n = match self.hook("unused", &[]) {
+            V::Number(n) => n as usize,
+            _ => 0,
+        };
+        let host = self.engine.host_mut();
+        // Those that stay are looked at again only after as many new ones.
+        host.closed = 0;
+        host.loose_mark = LOOSE.max(host.loose.len() * 2);
+        n
     }
 
     /// Makes a worker and runs its script.

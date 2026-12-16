@@ -499,13 +499,10 @@ function handlerValue(s, self, name) {
 /** Adds `on…` accessors to a prototype. */
 function handlerAccessors(proto, names, forward) {
   for (const name of names) {
-    const key = `on${name}`;
-    const d = oGetDesc({
-      get [key]() { const self = forward?.(this ?? win, name) ?? this ?? win; return handlerValue(S(self), self, name); },
-      set [key](v) { const self = forward?.(this ?? win, name) ?? this ?? win; setHandler(S(self), self, name, callbackOrNull(v)); },
-    }, key);
-    d.enumerable = true;
-    oDefine(proto, key, d);
+    newRealm.mix(proto, {
+      get [`on${name}`]() { const self = forward?.(this ?? win, name) ?? this ?? win; return handlerValue(S(self), self, name); },
+      set [`on${name}`](v) { const self = forward?.(this ?? win, name) ?? this ?? win; setHandler(S(self), self, name, callbackOrNull(v)); },
+    });
   }
 }
 

@@ -184,9 +184,15 @@ function killWindow(w) {
   const s = S(w);
   if (s.dead) return;
   s.dead = true;
-  for (const f of s.ending ?? []) f();
+  for (const f of [...s.ending]) f();
+  X.windows = X.windows.filter((x) => x !== w);
+  X.channels = X.channels.filter((c) => c.window !== w);
+  newRealm.release(w);
   for (const f of childFrames(S(s.api.document))) { killWindow(f.frame); f.frame = null; }
-  S(s.api.document).view = null;
+  const d = S(s.api.document);
+  d.view = null;
+  X.makers.delete(d.id);
+  hNowLoose(d.id);
   for (const t of [...timers.values()]) if (t.win === w) timers.delete(t.id);
 }
 function framesRemoved(id) {

@@ -228,9 +228,11 @@ function moveFocus(step) {
 
 /** What the page does now comes from the user. */
 const byUser = (f) => (...a) => { X.byUser = X.everByUser = true; try { return f(...a); } finally { X.byUser = false; } };
-hOn('mouse', byUser((type, node, x, y, button) => inputMouse(type, wrap(node), x, y, button)));
-hOn('touch', byUser((type, node, x, y, id) => inputTouch(type, wrap(node), x, y, id)));
-hOn('wheel', (node, x, y, dx, dy) => inputWheel(wrap(node), x, y, dx, dy));
-hOn('key', byUser(inputKey));
-// Only for our test runner: the same input, asked for by a test page.
-hOn('testInput', () => { oDefine(win, '__intrare', { value: { mouse: inputMouse, touch: inputTouch, wheel: inputWheel, key: inputKey } }); });
+if (!frame) {
+  hOn('mouse', byUser((type, node, x, y, button) => inputMouse(type, wrap(node), x, y, button)));
+  hOn('touch', byUser((type, node, x, y, id) => inputTouch(type, wrap(node), x, y, id)));
+  hOn('wheel', (node, x, y, dx, dy) => inputWheel(wrap(node), x, y, dx, dy));
+  hOn('key', byUser(inputKey));
+  // Only for our test runner: the same input, asked for by a test page.
+  hOn('testInput', () => { oDefine(win, '__intrare', { value: { mouse: inputMouse, touch: inputTouch, wheel: inputWheel, key: inputKey } }); });
+}

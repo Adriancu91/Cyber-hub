@@ -69,6 +69,8 @@ pub struct World {
 
 pub struct Arbore {
     items: Vec<Item>,
+    /// Places of forgotten nodes.
+    free: Vec<Node>,
     empty: Rc<str>,
     html_ns: Rc<str>,
     /// Documents being read.
@@ -90,9 +92,14 @@ impl Default for Arbore {
 }
 
 impl Arbore {
+    /// Nodes in use.
+    pub fn count(&self) -> usize {
+        self.items.len() - self.free.len()
+    }
+
     /// A page with an empty document (node 0).
     pub fn new(html: bool) -> Self {
-        let mut a = Arbore { items: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), log: None, parsed: Vec::new(), random: 0x9E37_79B9_7F4A_7C15, world: World::default() };
+        let mut a = Arbore { items: Vec::new(), free: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), log: None, parsed: Vec::new(), random: 0x9E37_79B9_7F4A_7C15, world: World::default() };
         a.new_document(html);
         a
     }
@@ -126,9 +133,8 @@ impl Arbore {
     }
 
     fn push(&mut self, kind: NodeKind, doc: Node) -> (Node, &mut Item) {
-        let id = self.items.len() as Node;
         let e = self.empty.clone();
-        self.items.push(Item {
+        let item = Item {
             kind,
             doc,
             parent: None,
@@ -147,13 +153,35 @@ impl Arbore {
             checked: None,
             html: false,
             quirks: false,
-        });
-        let last = self.items.len() - 1;
-        (id, &mut self.items[last])
+        };
+        let at = match self.free.pop() {
+            Some(n) if (n as usize) < self.items.len() => n as usize,
+            _ => {
+                self.items.push(item.clone());
+                self.items.len() - 1
+            }
+        };
+        self.items[at] = item;
+        (at as Node, &mut self.items[at])
     }
 }
 
 impl Pagina for Arbore {
+    fn forget(&mut self, n: Node) {
+        let mut todo = alloc::vec![n];
+        while let Some(x) = todo.pop() {
+            let mut c = self.first_child(x);
+            while let Some(y) = c {
+                todo.push(y);
+                c = self.next_sibling(y);
+            }
+            let empty = self.empty.clone();
+            if let Some(i) = self.at_mut(x) {
+                *i = Item { kind: NodeKind::Comment, doc: 0, parent: None, first: None, last: None, prev: None, next: None, ns: empty.clone(), prefix: empty.clone(), local: empty, data: String::new(), system_id: String::new(), attrs: Vec::new(), content: None, marks: String::new(), checked: None, html: false, quirks: false };
+                self.free.push(x);
+            }
+        }
+    }
     fn set_marks(&mut self, el: Node, words: &str) {
         if let Some(i) = self.at_mut(el) {
             i.marks = words.to_string();
@@ -254,8 +282,8 @@ impl Pagina for Arbore {
     }
 
     fn new_document(&mut self, html: bool) -> Node {
-        let id = self.items.len() as Node;
-        let (_, i) = self.push(NodeKind::Document, id);
+        let (id, i) = self.push(NodeKind::Document, 0);
+        i.doc = id;
         i.html = html;
         id
     }

@@ -213,7 +213,8 @@ pub trait Pagina {
     fn attach_shadow(&mut self, _el: Node) -> Option<Node> {
         None
     }
-    /// The bridge will never use this detached subtree again: its memory may be taken back.
+    /// The bridge will never use this detached subtree (or document) again, with the contents of its templates and its
+    /// shadow trees, which come one by one: the memory may be taken back and the numbers given to new nodes.
     fn forget(&mut self, _n: Node) {}
 
     // ---- parsing

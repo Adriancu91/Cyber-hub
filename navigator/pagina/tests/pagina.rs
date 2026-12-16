@@ -450,3 +450,17 @@ fn custom_elements_and_forms() {
         b.click(); l.push(document.querySelector('input:checked') === b); b.focus(); l.push(b.matches(':focus'), f.matches(':focus-within')); console.log(l.join());</script>");
     assert_eq!(lines(&mut p), ["c0,f,Iași,true,true,0,true,anull1,gata,anull2,c1,true,true,true"]);
 }
+
+/// Nodes and frames that nobody needs go away; those that a script still holds stay whole.
+#[test]
+fn memory_of_unused_nodes_and_frames() {
+    let mut p = open("<body><div id=d></div><script>const keep = document.createElement('p'); keep.innerHTML = '<b><i>x</i></b>'; keep.firstChild.firstChild.mine = 7; const deep = keep.querySelector('i');\
+        const r = document.createRange(); { const t = document.createElement('u'); t.innerHTML = 'abc'; r.selectNodeContents(t); }\
+        const tpl = document.createElement('template'); tpl.innerHTML = '<a>1</a>'; const im = tpl.content.firstChild;\
+        let n = 0; function make() { for (let i = 0; i < 500; i++) { d.innerHTML = '<span><em>a</em></span>'; const e = d.firstChild; e.onclick = () => e; } if (++n < 40) setTimeout(make); } make();\
+        let k = 0; function frames() { const f = document.createElement('iframe'); document.body.append(f); f.contentWindow.x = f.contentDocument.createElement('p'); f.remove(); if (++k < 300) setTimeout(frames); else console.log('cadre', k); } frames();\
+        setTimeout(() => { const i = document.createElement('iframe'); document.body.append(i); console.log(typeof i.contentWindow, deep.mine, deep.parentNode.parentNode === keep, r.toString(), im.parentNode === tpl.content, tpl.innerHTML); }, 5000);</script>");
+    assert_eq!(lines(&mut p), ["cadre 300", "object 7 true abc true <a>1</a>"]);
+    p.free_unused();
+    assert!(p.page().count() < 200, "{} nodes are still here", p.page().count());
+}

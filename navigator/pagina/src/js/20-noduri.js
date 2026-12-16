@@ -215,6 +215,7 @@ function insertNode(node, parent, before, quiet) {
   X.version++;
   if (!quiet && X.observing) queueTree(parent, wrapAll(ids.slice()), [], wrap(previous), wrap(before));
   inserted(ids, parent);
+  if (X.backup.length) settleReactions();
 }
 
 /** What happens after nodes got a new parent: custom elements, scripts. */
@@ -271,7 +272,7 @@ function removeNode(node, quiet) {
     if (!quiet) queueTree(S(wrap(parent)), [], [node.self], wrap(previous), wrap(next));
   }
   if (X.framed) framesRemoved(id);
-  if (wasConnected) reactDisconnected(id);
+  if (wasConnected) { reactDisconnected(id); if (X.backup.length) settleReactions(); }
   childrenChanged(S(wrap(parent)), true);
 }
 
@@ -846,7 +847,7 @@ class DocumentType extends Node {
 
 function mixin(classes, source) {
   for (const X of classes) {
-    for (const key of rOwnKeys(source)) oDefine(X.prototype, key, oGetDesc(source, key));
+    newRealm.mix(X.prototype, source);
   }
 }
 const CHILD_NODE = ['before', 'after', 'replaceWith', 'remove'];

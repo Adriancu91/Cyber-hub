@@ -9,40 +9,8 @@ class CustomElementRegistry {
   define(name, constructor, options) {
     if (arguments.length < 2) few(2, arguments.length);
     S(this);
-    const n = str(name);
-    if (typeof constructor !== 'function') throw new TypeError('Not a constructor');
-    const ext = dict(options).extends, from = ext === undefined ? undefined : str(ext);
-    // Asks only whether `new` works: nothing of the class runs.
-    try { new (new Proxy(constructor, { construct: () => ({}) }))(); } catch { throw new TypeError('Not a constructor'); }
-    if (!validCustomName(n)) fail('SyntaxError', `'${n}' is not a valid custom element name`);
-    if (customNames.has(n)) fail('NotSupportedError', 'The name is already used');
-    if (customClasses.has(constructor)) fail('NotSupportedError', 'The class is already used');
-    let local = n;
-    if (from !== undefined) {
-      if (validCustomName(from) || elementClass(HTML, from) === HTMLUnknownElement) fail('NotSupportedError', `'${from}' cannot be extended`);
-      local = from;
-    }
-    if (defining) fail('NotSupportedError', 'Another definition is being made');
-    defining = true;
-    const callbacks = {}, list = (v) => (v === undefined ? [] : Array.from(v, str));
-    let observed = [], off = [], face = false;
-    try {
-      const proto = constructor.prototype;
-      if (typeof proto !== 'object' && typeof proto !== 'function' || proto === null) throw new TypeError('The prototype is not an object');
-      const take = (k) => { const f = proto[k]; if (f !== undefined && typeof f !== 'function') throw new TypeError(`${k} is not a function`); callbacks[k] = f; };
-      ['connectedCallback', 'disconnectedCallback', 'connectedMoveCallback', 'adoptedCallback', 'attributeChangedCallback'].forEach(take);
-      if (callbacks.attributeChangedCallback) observed = list(constructor.observedAttributes);
-      off = list(constructor.disabledFeatures);
-      face = !!constructor.formAssociated;
-      if (face) ['formAssociatedCallback', 'formResetCallback', 'formDisabledCallback', 'formStateRestoreCallback'].forEach(take);
-    } finally { defining = false; }
-    const def = { name: n, local, C: constructor, callbacks, observed, face: face && local === n, noInternals: off.includes('internals'), noShadow: off.includes('shadow') };
-    customNames.set(n, def);
-    customClasses.set(constructor, def);
-    if (!X.customElementsUsed) { X.customElementsUsed = true; if (!X.observing) hWatch(1); }
-    if (document) for (const id of shadowInclusive(S(document).id)) upgradeIfDefined(id, def);
-    const w = customWaiting.get(n);
-    if (w) { customWaiting.delete(n); w.resolve(constructor); }
+    installReactions();
+    inScope(defineElement, name, constructor, options);
   }
   get(name) { if (arguments.length < 1) few(1, arguments.length); S(this); return customNames.get(str(name))?.C; }
   getName(C) { if (arguments.length < 1) few(1, arguments.length); S(this); if (typeof C !== 'function') throw new TypeError('Not a constructor'); return customClasses.get(C)?.name ?? null; }
@@ -55,6 +23,42 @@ class CustomElementRegistry {
     return customWaiting.get(n).promise;
   }
   upgrade(root) { if (arguments.length < 1) few(1, arguments.length); S(this); for (const id of shadowInclusive(nodeArg(root).id)) upgradeIfDefined(id); }
+}
+function defineElement(name, constructor, options) {
+  const n = str(name);
+  if (typeof constructor !== 'function') throw new TypeError('Not a constructor');
+  const ext = dict(options).extends, from = ext === undefined ? undefined : str(ext);
+  // Asks only whether `new` works: nothing of the class runs.
+  try { new (new Proxy(constructor, { construct: () => ({}) }))(); } catch { throw new TypeError('Not a constructor'); }
+  if (!validCustomName(n)) fail('SyntaxError', `'${n}' is not a valid custom element name`);
+  if (customNames.has(n)) fail('NotSupportedError', 'The name is already used');
+  if (customClasses.has(constructor)) fail('NotSupportedError', 'The class is already used');
+  let local = n;
+  if (from !== undefined) {
+    if (validCustomName(from) || elementClass(HTML, from) === HTMLUnknownElement) fail('NotSupportedError', `'${from}' cannot be extended`);
+    local = from;
+  }
+  if (defining) fail('NotSupportedError', 'Another definition is being made');
+  defining = true;
+  const callbacks = {}, list = (v) => (v === undefined ? [] : Array.from(v, str));
+  let observed = [], off = [], face = false;
+  try {
+    const proto = constructor.prototype;
+    if (typeof proto !== 'object' && typeof proto !== 'function' || proto === null) throw new TypeError('The prototype is not an object');
+    const take = (k) => { const f = proto[k]; if (f !== undefined && typeof f !== 'function') throw new TypeError(`${k} is not a function`); callbacks[k] = f; };
+    ['connectedCallback', 'disconnectedCallback', 'connectedMoveCallback', 'adoptedCallback', 'attributeChangedCallback'].forEach(take);
+    if (callbacks.attributeChangedCallback) observed = list(constructor.observedAttributes);
+    off = list(constructor.disabledFeatures);
+    face = !!constructor.formAssociated;
+    if (face) ['formAssociatedCallback', 'formResetCallback', 'formDisabledCallback', 'formStateRestoreCallback'].forEach(take);
+  } finally { defining = false; }
+  const def = { name: n, local, C: constructor, callbacks, observed, face: face && local === n, noInternals: off.includes('internals'), noShadow: off.includes('shadow') };
+  customNames.set(n, def);
+  customClasses.set(constructor, def);
+  if (!X.customElementsUsed) { X.customElementsUsed = true; if (!X.observing) hWatch(1); }
+  if (document) for (const id of shadowInclusive(S(document).id)) upgradeIfDefined(id, def);
+  const w = customWaiting.get(n);
+  if (w) { customWaiting.delete(n); w.resolve(constructor); }
 }
 idl(CustomElementRegistry);
 const definitionFor = (doc, ns, local, is) => {
@@ -169,7 +173,7 @@ function enqueueReaction(s, r) {
   if (top) { top.push(s); return; }
   // No operation of a script is under way: they run as soon as the current script ends.
   X.backup.push(s);
-  if (X.backup.length === 1) microtask(() => { const list = X.backup; X.backup = []; if (X.facesDirty) updateFaces(); runReactions(list); });
+  if (X.backup.length === 1) microtask(settleReactions);
 }
 function callReaction(s, name, args) {
   // While its constructor runs, the element is not a custom one yet.
@@ -190,12 +194,20 @@ function runReactions(list) {
   }
 }
 /** A function whose reactions run when it ends. */
-const withReactions = (f) => (...a) => {
-  if (!X.customElementsUsed) return f(...a);
+const withReactions = (f) => (...a) => (X.customElementsUsed ? inScope(f, ...a) : f(...a));
+function inScope(f, ...a) {
   const mine = [];
   X.reactions.push(mine);
   try { return f(...a); } finally { endReactions(mine); }
-};
+}
+/** After one change of the tree made by a function that is not wrapped (taken by a script before the first definition). */
+function settleReactions() {
+  if (X.reactions.length > 0 || X.backup.length === 0) return;
+  const list = X.backup;
+  X.backup = [];
+  if (X.facesDirty) updateFaces();
+  runReactions(list);
+}
 function endReactions(mine) {
   if (X.facesDirty) updateFaces();
   X.reactions.pop();
@@ -315,6 +327,7 @@ class ElementInternals {
   get labels() { const s = insideOf(this); return (s.labels ??= liveList(() => hByTag(hOwner(s.id), 'label').filter((l) => wrap(l).control === s.self))); }
 }
 idl(ElementInternals);
+let ariaInside = false;
 function attachInternals(s) {
   if (s.is !== undefined && s.is !== null) fail('NotSupportedError', 'Not for customized built-in elements');
   const def = customNames.get(s.local);
@@ -322,5 +335,10 @@ function attachInternals(s) {
   if (def.noInternals) fail('NotSupportedError', 'The class does not want it');
   if (s.internals) fail('NotSupportedError', 'It was already attached');
   if (!s.custom) fail('NotSupportedError', 'The element is not a custom element yet');
+  if (!ariaInside) {
+    // The same names are the defaults of a custom element, without attributes.
+    ariaInside = true;
+    for (const [p] of ARIA) newRealm.mix(ElementInternals.prototype, { get [p]() { return S(this).aria[p] ?? null; }, set [p](v) { S(this).aria[p] = strOrNull(v); } });
+  }
   return (s.internals = brand(oCreate(ElementInternals.prototype), { el: s, aria: {} }));
 }

@@ -8,7 +8,8 @@ class EventSource extends EventTarget {
     super();
     const s = S(this);
     Object.assign(s, { self: this, url: u[HREF], with: !!d.withCredentials, ready: 0, wait: 3000, lastId: '', stop: () => {}, timer: 0 });
-    (S(win).ending ??= []).push(() => closeSource(s));
+    s.ending = () => closeSource(s);
+    S(win).ending.add(s.ending);
     connectSource(s);
   }
   get url() { return S(this).url; }
@@ -19,7 +20,7 @@ class EventSource extends EventTarget {
 handlerAccessors(EventSource.prototype, ['open', 'message', 'error']);
 idl(EventSource, { constants: { CONNECTING: 0, OPEN: 1, CLOSED: 2 } });
 
-function closeSource(s) { if (s.ready === 2) return; s.ready = 2; timers.delete(s.timer); s.stop(); }
+function closeSource(s) { if (s.ready === 2) return; S(win).ending.delete(s.ending); s.ready = 2; timers.delete(s.timer); s.stop(); }
 function connectSource(s) {
   const headers = [['Accept', 'text/event-stream'], ['Cache-Control', 'no-cache']];
   // The id was read as UTF-8 and goes back the same way.

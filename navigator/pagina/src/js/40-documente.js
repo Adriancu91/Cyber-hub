@@ -94,6 +94,7 @@ class Document extends Node {
     if (n.k === ATTRIBUTE) { if (n.el) dropAttr(n.el, n.ns, n.local); n.doc = this; return node; }
     if (n.k === FRAGMENT && n.templateHost) return node;
     adoptInto(n, s.id);
+    if (X.backup.length) settleReactions();
     return node;
   }
   createAttribute(name) {
