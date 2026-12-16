@@ -27,6 +27,7 @@ mod loading;
 mod local;
 pub mod selectors;
 mod serialize;
+pub mod media;
 mod sha2;
 mod stil;
 pub mod sunet;

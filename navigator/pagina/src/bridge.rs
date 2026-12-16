@@ -58,6 +58,8 @@ const PRELUDE: &[&str] = &[
     include_str!("js/87-webgl-nume.js"),
     include_str!("js/87-webgl.js"),
     include_str!("js/87-sunet.js"),
+    include_str!("js/87-media.js"),
+    include_str!("js/87-vtt.js"),
     include_str!("js/94-nefolosite.js"),
     include_str!("js/95-intrare.js"),
     include_str!("js/96-reactii.js"),
@@ -77,7 +79,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
     place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
 );
 
@@ -327,7 +329,7 @@ impl<P: Pagina + 'static> Bridge<P> {
         let (shadows, policed) = (&self.shadows, self.policed);
         let starts = |p: &P, x: Node| {
             let name = p.local_name(x);
-            matches!(name, "script" | "iframe" | "frame" | "details" | "link" | "meta" | "object" | "embed" | "image" | "animate" | "set" | "animateTransform" | "animateMotion") || (policed && under_policy(p, x)) || (custom && name.contains('-')) || shadows.contains_key(&x)
+            matches!(name, "script" | "iframe" | "frame" | "details" | "link" | "meta" | "object" | "embed" | "image" | "video" | "audio" | "source" | "track" | "animate" | "set" | "animateTransform" | "animateMotion") || (policed && under_policy(p, x)) || (custom && name.contains('-')) || shadows.contains_key(&x)
         };
         let mut look = false;
         if kind == Some(NodeKind::Element) && (deep || starts(p, c)) {
@@ -429,6 +431,27 @@ impl<P: Pagina + 'static> Bridge<P> {
         V::List(out)
     }
 
+    /// Films and sounds (`87-media.js`): (what, element, …).
+    fn media(&mut self, a: &[V]) -> V {
+        match text(a, 0) {
+            "can" => V::Number(self.page.can_play(text(a, 1)) as f64),
+            "open" => match (node(a, 1), a.get(3)) {
+                (Some(el), Some(V::Bytes(b))) => match self.page.open_media(el, text(a, 2), b) {
+                    Some(m) => V::List(alloc::vec![V::Number(m.duration), V::Number(m.width as f64), V::Number(m.height as f64), V::Bool(m.audio), V::Bool(m.video)]),
+                    None => V::Null,
+                },
+                _ => V::Null,
+            },
+            what => {
+                if let Some(el) = node(a, 1) {
+                    let now = crate::media::Playing { playing: flag(a, 2), at: num(a, 3), rate: num(a, 4), volume: num(a, 5) };
+                    self.page.media_state(el, (what == "now").then_some(&now));
+                }
+                V::Null
+            }
+        }
+    }
+
     /// The nodes put in by the parser since the last time that the prelude wants to hear about.
     pub(crate) fn new_nodes(&mut self) -> Vec<Node> {
         let mut new = self.page.parser_inserted();
@@ -440,7 +463,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 p.kind(n) == Some(NodeKind::Element)
                     && (matches!(p.local_name(n), "iframe" | "frame" | "animate" | "set" | "animateTransform" | "animateMotion")
                         || (policed && (p.local_name(n) == "meta" || under_policy(p, n)))
-                        || (all && matches!(p.local_name(n), "img" | "link" | "object" | "embed" | "video" | "input" | "image"))
+                        || (all && matches!(p.local_name(n), "img" | "link" | "object" | "embed" | "video" | "audio" | "source" | "track" | "input" | "image"))
                         || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || a.local == "shadowrootmode" || a.local == "customelementregistry" || (a.local == "open" && p.local_name(n) == "details") || (watch == 1 && a.local == "is"))
                         || (watch == 1 && p.local_name(n).contains('-')))
             });
@@ -873,6 +896,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             Op::cNew | Op::cDrop | Op::cReset | Op::cEmpty | Op::cSave | Op::cRestore | Op::cMatrix | Op::cPaint | Op::cSet | Op::cDash | Op::cShadow | Op::cFilter | Op::cPath | Op::cFill | Op::cStroke | Op::cClip | Op::cRect | Op::cHit | Op::cDraw | Op::cRead
             | Op::cWrite | Op::cSnap | Op::cPicture | Op::cColor | Op::cPng => draw(&mut self.drawings, op, n, a),
             Op::sound => self.sound(n, a),
+            Op::media => self.media(a),
             Op::gl | Op::glNames | Op::glNew | Op::glWork | Op::glExtensions | Op::glPicture => webgl(&mut self.drawings, op, n, a),
             Op::importRule => {
                 let Some(&V::JsObject(window)) = a.first() else { return Ok(V::Undefined) };

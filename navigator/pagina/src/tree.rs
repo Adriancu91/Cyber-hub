@@ -453,6 +453,18 @@ pub trait Pagina {
     fn decode_sound(&mut self, _file: &[u8]) -> Option<crate::sunet::Sound> {
         None
     }
+    /// "canPlayType" of films and sounds: 0 = no, 1 = maybe, 2 = probably ([`crate::media::known`] knows the usual types). A page
+    /// engine that plays nothing leaves it at 0: pages then offer something else.
+    fn can_play(&self, _mime: &str) -> u8 {
+        0
+    }
+    /// The file of an `<audio>` or `<video>` has come: can it be played? ([`crate::media::read`] reads its length and its size.)
+    fn open_media(&mut self, _el: Node, _url: &str, _file: &[u8]) -> Option<crate::media::Media> {
+        None
+    }
+    /// A film or a sound was started, stopped, moved, made louder … `None` = its file is not used any more. Between two calls it
+    /// goes on by itself: at `at + rate · (seconds since the call)`.
+    fn media_state(&mut self, _el: Node, _now: Option<&crate::media::Playing>) {}
     /// A script has brought a font (`new FontFace(…)`, `document.fonts.load(…)`): its number, its family in small letters, its
     /// descriptors as in `@font-face` (`font-style: normal; font-weight: bold …`), its file (TTF, OTF, WOFF, WOFF2).
     /// `false` = the file is no font. It counts until `drop_font`.
