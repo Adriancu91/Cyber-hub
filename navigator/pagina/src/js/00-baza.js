@@ -27,7 +27,7 @@ const {
   quirks: hQuirks, html: hHtml, xml: hXml, validName: hValidName, rects: hRects, style: hStyle, viewport: hViewport, scroll: hScroll,
   setScroll: hSetScroll, rootOf: hRootOf, elements: hElements, loadText: hLoadText, hit: hHit, byTags: hByTags, watch: hWatch, target: hTarget, urlParse: hUrlParse, urlSet: hUrlSet, utf8: hUtf8, decode: hDecode,
   encoding: hEncoding, percentDecode: hPercentDecode, percentBytes: hPercentBytes, blobKeep: hBlobKeep, blobDrop: hBlobDrop, hash: hHash, request: hRequest, cancel: hCancel, requestNow: hRequestNow, stored: hStored, store: hStore, cookies: hCookies, setCookie: hSetCookie, navigate: hNavigate,
-  place: hPlace, pour: hPour, setText: hSetText, putAttr: hPutAttr, up: hUp, closest: hClosest, tokens: hTokens,
+  place: hPlace, pour: hPour, setText: hSetText, putAttr: hPutAttr, up: hUp, active: hActive, closest: hClosest, tokens: hTokens,
   historyChanged: hHistoryChanged, historyGo: hHistoryGo, historyOthers: hHistoryOthers, random: hRandom, sheet: hSheet, sheetText: hSheetText, image: hImage, getAttr: hGetAttr, inHtml: hInHtml, leaf: hLeaf,
   socketOpen: hSocketOpen, socketSend: hSocketSend, socketClose: hSocketClose, importRule: hImportRule, like: hLike, looseNodes: hLooseNodes, dropNodes: hDropNodes, nowLoose: hNowLoose, marks: hMarks, field: hField, focus: hFocus, loadScript: hLoadScript, database: hDatabase, setDatabase: hSetDatabase, dropDatabase: hDropDatabase,
 } = gazda;
@@ -42,7 +42,7 @@ const { apply: rApply, ownKeys: rOwnKeys, get: rGet, set: rSet, has: rHas, const
 // ---- platform objects: the engine keeps their state, so scripts cannot see or fake it
 
 /** `brand(object, state)` gives the object its hidden state, `S(object)` reads it (a TypeError = not one of ours). */
-const { brand, state: S, branded } = newRealm;
+const { brand, state: S, branded, waiting } = newRealm;
 const illegal = () => { throw new TypeError('Illegal constructor'); };
 
 // ---- Web IDL conversions

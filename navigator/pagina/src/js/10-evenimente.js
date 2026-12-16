@@ -346,13 +346,6 @@ function stepState(x) {
   const w = wrappers[x];
   return w === undefined ? null : S(w);
 }
-/** Has this target a listener that this event would call? */
-function listens(st, type, capture) {
-  const list = st.listeners;
-  if (list === null || list === undefined) return false;
-  for (let i = 0; i < list.length; i++) { const l = list[i]; if (l.type === type && l.capture === capture) return true; }
-  return false;
-}
 /** "dispatch" while no page has a shadow root: every target sees the same event, and the path is the ancestors. */
 function dispatchPlain(s, target, event, e, targetOverride) {
   e.dispatching = true;
@@ -372,20 +365,13 @@ function dispatchPlain(s, target, event, e, targetOverride) {
   const n = path.length;
   let activation = null, undo = null;
   if (type === 'click' && e.clientX !== undefined && s.id !== undefined) {
-    if (hasActivation(s)) activation = s;
-    else if (e.bubbles) for (let i = 1; i < n && typeof path[i] === 'number'; i++) { const ps = S(wrap(path[i])); if (hasActivation(ps)) { activation = ps; break; } }
+    const at = hActive(s.id);
+    if (at !== null && (at === s.id || e.bubbles)) activation = S(wrap(at));
     if (activation !== null) undo = preActivation(activation, activation.self);
   }
   const legacy = e.trusted ? LEGACY_TYPES[type] : undefined;
   // The steps where something is waiting for this event; looked for again only if a listener was added meanwhile.
-  const busy = [];
-  for (let i = 0; i < n; i++) {
-    const x = path[i], o = typeof x === 'number' ? wrappers[x] : x;
-    if (o === undefined) continue;
-    const list = S(o).listeners;
-    if (!list) continue;
-    for (let j = 0; j < list.length; j++) { const l = list[j]; if (l.type === type || l.type === legacy) { busy.push(i); break; } }
-  }
+  const busy = waiting(wrappers, path, 'listeners');
   if (busy.length !== 0) {
     const before = X.added;
     let i = n;
@@ -405,15 +391,15 @@ function dispatchPlain(s, target, event, e, targetOverride) {
   return !e.canceled;
 }
 function plainStep(e, event, path, i, capture, type, legacy) {
-  const st = stepState(path[i]);
-  if (st === null || !st.listeners) return;
-  const direct = listens(st, type, capture);
-  if (!direct && legacy === undefined) return;
+  const x = path[i], self = typeof x === 'number' ? wrappers[x] : x;
+  if (self === undefined) return;
+  const st = S(self), list = st.listeners;
+  if (!list || list.length === 0) return;
+  if (list.length === 1 && legacy === undefined) { const l = list[0]; if (l.type !== type || l.capture !== capture) return; }
   e.phase = i === 0 ? AT_TARGET : capture ? CAPTURING_PHASE : BUBBLING_PHASE;
-  const x = path[i];
-  e.current = typeof x === 'number' ? wrap(x) : x;
-  const snapshot = st.listeners.slice();
-  if (direct) { if (innerInvoke(e, event, snapshot, st, false, capture)) return; }
+  e.current = self;
+  const snapshot = list.length === 1 ? list : list.slice();
+  if (innerInvoke(e, event, snapshot, st, false, capture)) return;
   if (legacy !== undefined) { e.type = legacy; innerInvoke(e, event, snapshot, st, false, capture); e.type = type; }
 }
 
@@ -523,9 +509,10 @@ function innerInvoke(e, event, list, state, inShadow, capture) {
   const w = windowOf(state), ws = w ? S(w) : null;
   // Scripts of a page that is gone do not run.
   if (ws !== null && ws.dead) return found;
-  for (let i = 0; i < list.length; i++) {
+  const { type } = e;
+  for (let i = 0, n = list.length; i < n; i++) {
     const l = list[i];
-    if (l.removed || l.type !== e.type || l.capture !== capture) continue;
+    if (l.type !== type || l.capture !== capture || l.removed) continue;
     found = true;
     if (l.once) removeListener(state, l);
     const before = ws?.event, running = X.running;

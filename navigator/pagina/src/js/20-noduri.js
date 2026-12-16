@@ -7,8 +7,7 @@ const wrappers = X.wrappers;
 // computed again when the number they depend on moves.
 
 function adoptWrapper(id, o, state) {
-  while (wrappers.length <= id) wrappers.push(undefined);
-  wrappers[id] = o;
+  keepWrapper(id, o);
   state.id = id;
   state.self = o;
   state.listeners = null;
@@ -39,12 +38,17 @@ function makeWrapper(id) {
   return adoptWrapper(id, oCreate(proto), s);
 }
 X.mainMaker ??= makeWrapper;
+function keepWrapper(id, o) {
+  const n = wrappers.length;
+  if (id === n) { wrappers.push(o); return; }
+  for (let i = n; i <= id; i++) wrappers.push(undefined);
+  wrappers[id] = o;
+}
 /** The wrapper of an element just made: its name is known. */
 function wrapNew(id, ns, prefix, local) {
   if (X.framed) return wrap(id);
-  const o = oCreate(elementClass(ns, local).prototype);
-  while (wrappers.length <= id) wrappers.push(undefined);
-  wrappers[id] = o;
+  const o = oCreate((ns === HTML && htmlClasses[local] || elementClass(ns, local)).prototype);
+  keepWrapper(id, o);
   return brand(o, { k: ELEMENT, id, self: o, ns, prefix, local, listeners: null });
 }
 /** A new document that belongs to this realm. */
@@ -359,8 +363,7 @@ function newText(doc, data) {
   const id = hCreate(doc, TEXT, data);
   if (X.framed) return S(wrap(id));
   const o = oCreate(Text.prototype), s = { k: TEXT, id, self: o, listeners: null };
-  while (wrappers.length <= id) wrappers.push(undefined);
-  wrappers[id] = o;
+  keepWrapper(id, o);
   brand(o, s);
   return s;
 }
@@ -582,17 +585,17 @@ class Node extends EventTarget {
     if (s.k === ATTRIBUTE) return this;
     return (d.composed ? shadowRootState(s) : rootState(s)).self;
   }
-  get parentNode() { const s = N(this); return s.k === ATTRIBUTE ? null : wrap(hParent(s.id)); }
+  get parentNode() { const { id } = S(this); return id === undefined ? (N(this), null) : wrap(hParent(id)); }
   get parentElement() {
     const s = N(this), p = s.k === ATTRIBUTE ? null : hParent(s.id);
     return p !== null && hKind(p) === ELEMENT ? wrap(p) : null;
   }
   hasChildNodes() { const s = N(this); return s.k !== ATTRIBUTE && hFirst(s.id) !== null; }
   get childNodes() { const s = N(this); return (s.childList ??= liveList(() => (s.k === ATTRIBUTE ? [] : hChildren(s.id)), true)); }
-  get firstChild() { const s = N(this); return s.k === ATTRIBUTE ? null : wrap(hFirst(s.id)); }
+  get firstChild() { const { id } = S(this); return id === undefined ? (N(this), null) : wrap(hFirst(id)); }
   get lastChild() { const s = N(this); return s.k === ATTRIBUTE ? null : wrap(hLast(s.id)); }
   get previousSibling() { const s = N(this); return s.k === ATTRIBUTE ? null : wrap(hPrev(s.id)); }
-  get nextSibling() { const s = N(this); return s.k === ATTRIBUTE ? null : wrap(hNext(s.id)); }
+  get nextSibling() { const { id } = S(this); return id === undefined ? (N(this), null) : wrap(hNext(id)); }
   get nodeValue() {
     const s = N(this);
     if (s.k === ATTRIBUTE) return attrValue(s);
@@ -694,7 +697,12 @@ class Node extends EventTarget {
     const s = N(this), n = nodeArg(node), c = nodeOrNull(child);
     return preInsert(n, s, c);
   }
-  appendChild(node) { if (arguments.length < 1) few(1, arguments.length); const s = N(this); return preInsert(nodeArg(node), s, null); }
+  appendChild(node) {
+    if (arguments.length < 1) few(1, arguments.length);
+    const s = S(this);
+    if (s.k === undefined) throw new TypeError('Illegal invocation');
+    return preInsert(nodeArg(node), s, null);
+  }
   replaceChild(node, child) { if (arguments.length < 2) few(2, arguments.length); const s = N(this), n = nodeArg(node), c = nodeArg(child); return replaceChild(s, n, c); }
   removeChild(child) {
     if (arguments.length < 1) few(1, arguments.length);

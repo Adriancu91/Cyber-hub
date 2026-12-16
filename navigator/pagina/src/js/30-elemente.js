@@ -57,15 +57,24 @@ function changeAttr(el, ns, prefix, local, value) {
 function attrDone(el, ns, local, old, value) {
   if (X.observing) queueRecord('attributes', el, { attribute: local, attributeNs: ns, old });
   X.version++; X.attrs++;
-  if (X.customElementsUsed || ns !== null || attrMatters(local)) attributeChanged(el, ns, local, old, value);
+  if (ns === null && !X.customElementsUsed) {
+    const m = knownAttrs.get(local) ?? attrMatters(local);
+    if (m === 0) return;
+    if (m === 2) { if (faces.size) X.facesDirty = true; return; }
+    if (m === 3) { if (el.style && !el.styleWriting) el.style.map = null; return; }
+  }
+  attributeChanged(el, ns, local, old, value);
 }
 /** Attributes that something else depends on; the others are only kept. */
 const MATTERS = { __proto__: null };
-for (const k of ['disabled', 'form', 'id', 'slot', 'name', 'style', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async']) MATTERS[k] = true;
+for (const k of ['slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async']) MATTERS[k] = 1;
+// (Only for form-associated custom elements; only for `style` objects.)
+for (const k of ['disabled', 'form', 'id']) MATTERS[k] = 2;
+MATTERS.style = 3;
 const knownAttrs = new Map();
 function attrMatters(local) {
-  let m = knownAttrs.get(local);
-  if (m === undefined) { m = MATTERS[local] === true || local.startsWith('on'); if (knownAttrs.size < 1000) knownAttrs.set(local, m); }
+  const m = MATTERS[local] ?? (local.startsWith('on') ? 1 : 0);
+  if (knownAttrs.size < 1000) knownAttrs.set(local, m);
   return m;
 }
 function dropAttr(el, ns, local) {

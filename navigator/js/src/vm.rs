@@ -7036,6 +7036,31 @@ pub fn branded(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res
     Ok(Value::Bool(matches!(args.first(), Some(Value::Obj(o)) if matches!(vm.obj(*o).private.first(), Some((BRAND, _))))))
 }
 
+/// `waiting(list, path, key)`: the places in `path` (an index of `list`, or an object) whose object has, in the property
+/// `key` of its hidden state, an array that is not empty.
+pub fn waiting(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let array = |o: Option<ObjId>| match o.map(|o| &vm.obj(o).kind) {
+        Some(Kind::Array(v)) => v.as_slice(),
+        _ => &[],
+    };
+    let (list, path) = (array(args.first().and_then(slot_obj)), array(args.get(1).and_then(slot_obj)));
+    let Some(Value::Str(key)) = args.get(2) else { return vm.type_error("not a name") };
+    let mut out = Vec::new();
+    for (i, x) in path.iter().enumerate() {
+        let o = match x {
+            Value::Num(n) => list.get(*n as usize).and_then(slot_obj),
+            x => slot_obj(x),
+        };
+        let Some((BRAND, Slot::Data(Value::Obj(s)))) = o.and_then(|o| vm.obj(o).private.first()) else { continue };
+        if let Some(Prop { slot: Slot::Data(Value::Obj(l)), .. }) = vm.obj(*s).props.find_str(key) {
+            if matches!(&vm.obj(*l).kind, Kind::Array(v) if !v.is_empty()) {
+                out.push(Value::Num(i as f64));
+            }
+        }
+    }
+    Ok(Value::Obj(vm.new_array(out)))
+}
+
 /// `mix(target, source)`: gives `target` all own properties of `source`, as they are.
 pub fn mix(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     if let (Some(to), Some(from)) = (args.first().and_then(slot_obj), args.get(1).and_then(slot_obj)) {

@@ -56,7 +56,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, closest, tokens,
+    place, pour, setText, putAttr, up, active, closest, tokens,
 );
 
 /// How many nodes may gather before we ask which of them nobody needs.
@@ -418,6 +418,22 @@ impl<P: Pagina + 'static> Bridge<P> {
                     x = y;
                 }
                 list(out)
+            }
+            // The nearest element, from this node up, where a click does something by itself.
+            Op::active => {
+                let mut x = Some(n);
+                while let Some(y) = x {
+                    let does = match p.local_name(y) {
+                        "a" | "area" => attr(p, y, "href").is_some(),
+                        "button" | "input" | "label" | "summary" => true,
+                        _ => false,
+                    };
+                    if does && p.kind(y) == Some(NodeKind::Element) && p.namespace(y) == HTML_NS {
+                        break;
+                    }
+                    x = p.parent(y);
+                }
+                some(x)
             }
             Op::closest => {
                 let Some(l) = self.selector(text(a, 1)) else { return Ok(V::Bool(false)) };
