@@ -20,6 +20,7 @@ function startWorker(job) {
   if (job.url.startsWith('blob:')) job.blob = blobAt(job.url) !== undefined;
   job.owner = win;
   (X.workers ??= []).push(job);
+  hWorker();
 }
 if (!frame) {
   /** The address of the next worker's script, or null. */

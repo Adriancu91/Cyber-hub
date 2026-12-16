@@ -348,6 +348,11 @@ pub trait Pagina {
     fn socket_send(&mut self, _id: u32, _data: &[u8], _binary: bool) {}
     /// 1005 = without a code.
     fn socket_close(&mut self, _id: u32, _code: u16, _reason: &str) {}
+    /// The same as `load`, without making the page wait: the answer comes later, through `Page::loaded`. `false` = not
+    /// supported, `load` is then used for everything.
+    fn load_later(&mut self, _id: u32, _url: &str) -> bool {
+        false
+    }
     /// An external script or the page of a frame, by absolute address, redirects followed.
     fn load(&mut self, _url: &str) -> Option<Resource> {
         None

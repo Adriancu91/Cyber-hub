@@ -16,8 +16,8 @@ X ??= {
   /* Declarative shadow roots that the parser is still filling: [template, shadow root]. */ declared: [],
   /* Elements that are custom ones only by a name given to `createElement`: */ hiddenIs: false,
   wrappers: [], /* Listeners added so far: */ added: 0, version: 0, attrs: 0, liveRanges: [], liveIterators: [], rangePurge: 64, observing: 0, notifyQueued: false, pending: new Set(), signalSlots: [], serial: 0, shadowsUsed: false,
-  customElementsUsed: false, timers: new Map(), scrolling: new Map(), plan: [], timerId: 0, nesting: 0, reporting: false, scripts: [], byUser: false, storage: new Map(), windows: [], channels: [], sockets: new Map(), construction: [], /* (They wait for their `load` event even if nobody holds them.) */ imagesLoading: new Set(), reflected: new Map(), reactions: [], backup: [], faces: new Set(), facesDirty: false,
-  makers: new Map(), mainMaker: null, framed: false, frames: [], running: win, depth: 0, focused: null, blobs: new Map(), requests: new Map(), requestId: 0, loading: null,
+  customElementsUsed: false, timers: new Map(), scrolling: new Map(), plan: [], timerId: 0, nesting: 0, reporting: false, byUser: false, storage: new Map(), windows: [], channels: [], sockets: new Map(), construction: [], /* (They wait for their `load` event even if nobody holds them.) */ imagesLoading: new Set(), reflected: new Map(), reactions: [], backup: [], faces: new Set(), facesDirty: false,
+  makers: new Map(), mainMaker: null, framed: false, /* Scripts that wait for their turn (nobody else may hold them): */ scripts: new Set(), /* Frames whose page has not come yet, by number: */ frames: new Map(), frameId: 0, running: win, depth: 0, focused: null, blobs: new Map(), requests: new Map(), requestId: 0,
 };
 
 const {
@@ -31,7 +31,7 @@ const {
   encoding: hEncoding, percentDecode: hPercentDecode, percentBytes: hPercentBytes, blobKeep: hBlobKeep, blobDrop: hBlobDrop, hash: hHash, request: hRequest, cancel: hCancel, requestNow: hRequestNow, stored: hStored, store: hStore, cookies: hCookies, setCookie: hSetCookie, navigate: hNavigate,
   place: hPlace, pour: hPour, setText: hSetText, putAttr: hPutAttr, up: hUp, active: hActive, clone: hClone, size: hSize, light: hLight, htmlShadow: hHtmlShadow, write: hWrite, openDoc: hOpenDoc, closeDoc: hCloseDoc, custom: hCustom, closest: hClosest, tokens: hTokens,
   historyChanged: hHistoryChanged, historyGo: hHistoryGo, historyOthers: hHistoryOthers, random: hRandom, sheet: hSheet, sheetText: hSheetText, image: hImage, getAttr: hGetAttr, inHtml: hInHtml, leaf: hLeaf,
-  socketOpen: hSocketOpen, socketSend: hSocketSend, socketClose: hSocketClose, importRule: hImportRule, like: hLike, looseNodes: hLooseNodes, dropNodes: hDropNodes, nowLoose: hNowLoose, marks: hMarks, field: hField, focus: hFocus, loadScript: hLoadScript, database: hDatabase, setDatabase: hSetDatabase, dropDatabase: hDropDatabase,
+  script: hScript, frame: hFrame, worker: hWorker, stopDoc: hStopDoc, endDoc: hEndDoc, socketOpen: hSocketOpen, socketSend: hSocketSend, socketClose: hSocketClose, importRule: hImportRule, like: hLike, looseNodes: hLooseNodes, dropNodes: hDropNodes, nowLoose: hNowLoose, marks: hMarks, field: hField, focus: hFocus, loadScript: hLoadScript, database: hDatabase, setDatabase: hSetDatabase, dropDatabase: hDropDatabase,
 } = gazda;
 
 const HTML = 'http://www.w3.org/1999/xhtml', SVG = 'http://www.w3.org/2000/svg', MATHML = 'http://www.w3.org/1998/Math/MathML';

@@ -16,6 +16,7 @@ mod encoding;
 mod encoding_tables;
 mod importmap;
 pub mod html;
+mod loading;
 mod local;
 pub mod selectors;
 mod serialize;

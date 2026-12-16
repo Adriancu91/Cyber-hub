@@ -135,6 +135,12 @@ pub trait Host: core::any::Any {
     fn load_module_source(&mut self, _specifier: &str, _referrer: &str) -> Option<(String, String)> {
         None
     }
+    /// `import()` of the module at `url` (`kind`: 0 JavaScript, 1 JSON, 2 text, 3 bytes, 5 style sheet): `true` = the host
+    /// brings it and everything it imports (`Engine::module_add`), then calls `Engine::import_arrived` with `id`.
+    /// `false` = the modules are asked for at once, one by one, through `load_module`.
+    fn import_later(&mut self, _id: u32, _url: &str, _kind: u8) -> bool {
+        false
+    }
     /// Reads property `key` of host object `obj`; `None` = no such property (normal lookup goes on).
     fn host_get(&mut self, _obj: u64, _key: &str) -> Option<HostValue> {
         None
@@ -232,6 +238,13 @@ impl<H: Host> Engine<H> {
     /// Keeps a JavaScript object (given to the host as `HostValue::JsObject`) from being collected.
     pub fn keep_alive(&mut self, obj: u32) {
         self.vm.roots.push(value::Value::Obj(value::ObjId(obj)));
+    }
+
+    /// Undoes one `keep_alive`.
+    pub fn let_go(&mut self, obj: u32) {
+        if let Some(i) = self.vm.roots.iter().rposition(|v| matches!(v, value::Value::Obj(o) if o.0 == obj)) {
+            self.vm.roots.remove(i);
+        }
     }
 
     /// Calls a JavaScript function given to the host (an event listener, for example).
@@ -367,6 +380,56 @@ impl<H: Host> Engine<H> {
             Ok(()) => Ok(()),
             Err(e) => Err(self.vm.to_js_error(e)),
         }
+    }
+
+    /// Runs `f` in the realm whose global object is `global`.
+    fn within<T>(&mut self, global: u32, f: impl FnOnce(&mut vm::Vm) -> T) -> T {
+        let saved = self.vm.cur_realm;
+        if let Some(r) = self.vm.realm_of_global(value::ObjId(global)) {
+            self.vm.switch_realm(r);
+        }
+        let r = f(&mut self.vm);
+        self.vm.switch_realm(saved);
+        r
+    }
+
+    /// For hosts that bring modules by themselves: reads the module with this address in the realm of `global` (once) and
+    /// answers its place, for `module_wants` and `module_run`. Its faults come out when it is run or imported. `shared` =
+    /// other modules may import it. `base` = where it really came from ("" = `url`).
+    pub fn module_add(&mut self, global: u32, url: &str, base: &str, kind: u8, text: &str, shared: bool) -> Result<usize, JsError> {
+        self.within(global, |vm| module::add(vm, url, base, kind, text, shared).map_err(|e| vm.to_js_error(e)))
+    }
+
+    /// The modules that module `at` imports: address, kind.
+    pub fn module_wants(&mut self, global: u32, at: usize) -> alloc::vec::Vec<(String, u8)> {
+        self.within(global, |vm| module::wants(vm, at))
+    }
+
+    /// Runs module `at` (at most once: the second time only its error comes back). The graph has to be here. A promise
+    /// (an engine id) = it still waits for something.
+    pub fn module_run(&mut self, global: u32, at: usize) -> Result<Option<u32>, JsError> {
+        self.within(global, |vm| {
+            if at >= vm.modules.len() {
+                return Ok(None);
+            }
+            module::run(vm, at).map(|p| p.map(|p| p.0)).map_err(|e| vm.to_js_error(e))
+        })
+    }
+
+    /// The answer to `Host::import_later`: the modules of import `id` are all here, or could not be brought.
+    pub fn import_arrived(&mut self, id: u32, ok: bool) -> Result<(), JsError> {
+        module::import_arrived(&mut self.vm, id, ok).map_err(|e| self.vm.to_js_error(e))
+    }
+
+    /// The global object of the realm where import `id` was asked for.
+    pub fn import_global(&self, id: u32) -> Option<u32> {
+        let r = self.vm.imports.iter().find(|x| x.id == id)?.realm;
+        if r == self.vm.cur_realm { Some(self.vm.global.0) } else { self.vm.realms.get(r as usize).map(|s| s.global.0) }
+    }
+
+    /// The function that makes the object of a style sheet module out of its text, the global object of its realm and its address.
+    pub fn set_sheet_maker(&mut self, f: u32) {
+        self.vm.sheet_maker = Some(value::ObjId(f));
     }
 
     /// A new task begins (a timer, an event, a script of the page): the step budget starts again.

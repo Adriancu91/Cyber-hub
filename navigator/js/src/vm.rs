@@ -378,6 +378,11 @@ pub struct Vm {
     pub jobs: alloc::collections::VecDeque<crate::promise::Job>,
     /// The module map: every module loaded so far (16.2.1.7 HostLoadImportedModule keeps them once per name).
     pub modules: Vec<crate::module::ModInst>,
+    /// Dynamic imports that the host has not answered yet.
+    pub imports: Vec<crate::module::Parked>,
+    pub next_import: u32,
+    /// Makes the object of a style sheet module (a function of the host's prelude: text, global object, address).
+    pub sheet_maker: Option<ObjId>,
     /// Pending Atomics.waitAsync calls.
     pub waits: Vec<crate::typed::AsyncWait>,
     /// IncrementModuleAsyncEvaluationCount.
@@ -507,6 +512,9 @@ impl Vm {
             host_objects: BTreeMap::new(),
             jobs: alloc::collections::VecDeque::new(),
             modules: Vec::new(),
+            imports: Vec::new(),
+            next_import: 1,
+            sheet_maker: None,
             waits: Vec::new(),
             module_async_count: 0,
             script_name: alloc::string::String::new(),
@@ -6700,6 +6708,8 @@ impl Vm {
         }
         vals.extend(self.roots.iter().cloned());
         vals.extend(self.last_thrown.iter().cloned());
+        vals.extend(self.imports.iter().filter(|x| !self.released.contains(&x.realm)).map(|x| x.promise()));
+        vals.extend(self.sheet_maker.map(Value::Obj));
         for m in self.modules.iter().filter(|m| !self.released.contains(&m.realm)) {
             m.trace(&mut vals, &mut envs);
         }
@@ -6734,6 +6744,7 @@ impl Vm {
                 for m in self.modules.iter().filter(|m| m.realm == r) {
                     m.trace(&mut vals, &mut envs);
                 }
+                vals.extend(self.imports.iter().filter(|x| x.realm == r).map(|x| x.promise()));
             }
             for g in groups.iter_mut() {
                 if g.iter().any(|o| self.objects.get(o.0 as usize).is_some_and(|x| x.as_ref().is_some_and(|x| x.mark))) {
@@ -6859,6 +6870,7 @@ impl Vm {
                 for m in self.modules.iter_mut().filter(|m| m.realm == r) {
                     m.clear();
                 }
+                self.imports.retain(|x| x.realm != r);
             }
         }
         for (i, slot) in self.objects.iter_mut().enumerate() {

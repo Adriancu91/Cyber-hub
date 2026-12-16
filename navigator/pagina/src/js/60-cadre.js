@@ -135,25 +135,24 @@ function goFrame(s, url, first) {
 }
 /** `text` = null: the page engine has to load the address. */
 function queueFrame(s, url, text, contentType) {
-  const at = X.frames.findIndex((f) => f.s === s);
-  if (at >= 0) X.frames.splice(at, 1);
-  X.frames.push({ s, url, text, contentType });
+  if (text === null && url.startsWith('about:blank')) { text = ''; contentType = 'text/html'; }
+  // A newer address takes the place of one that has not come yet.
+  if (s.going) X.frames.delete(s.going.id);
+  const f = { id: ++X.frameId, s, url, text, contentType };
+  s.going = f;
+  X.frames.set(f.id, f);
+  hFrame(f.id, url, text, docState(s).id);
 }
-/** bridge.rs asks: which frame comes next? Its address, or null. */
-function nextFrame() {
-  for (;;) {
-    const f = X.frames.shift();
-    if (!f) return null;
-    if (!f.s.frame || !connected(f.s)) continue;
-    if (f.url.startsWith('about:blank') && f.text === null) { f.text = ''; f.contentType = 'text/html'; }
-    X.loading = f;
-    return f.url;
-  }
-}
+/** bridge.rs asks: is this frame still waiting for what it asked? */
+const frameWaits = (f) => f !== undefined && f.s.going === f && !!f.s.frame && connected(f.s);
 const XML_TYPE = /^(?:text\/xml|application\/xml|.*\+xml)$/;
-/** The text arrived: makes the new document (and window) and returns its number. */
-function openFrame(ok, contentType, url) {
-  const { s } = X.loading, type = X.loading.contentType ?? contentType, address = X.loading.text === null && url ? url : X.loading.url;
+/** The text arrived: makes the new document (and window) and returns its number (null = nobody wants it any more). */
+function openFrame(token, ok, contentType, url) {
+  const f = X.frames.get(token);
+  X.frames.delete(token);
+  if (!frameWaits(f)) { if (f && f.s.going === f) f.s.going = null; return null; }
+  const { s } = f, type = f.contentType ?? contentType, address = f.text === null && url ? url : f.url;
+  s.going = null;
   const old = s.frame, html = !XML_TYPE.test(type);
   const doc = hNewDoc(html);
   // The first page takes the window of the empty document, when it comes from the same site.
@@ -176,7 +175,8 @@ function openFrame(ok, contentType, url) {
 }
 function frameLoaded(doc) {
   const w = S(wrap(doc)).view, s = w && S(w).frame;
-  if (s && s.frame === w && connected(s)) dispatch(s, s.self, makeEvent(Event, 'load'));
+  // (When it is already on its way to another page, the event waits for that one.)
+  if (s && s.frame === w && !s.going && connected(s)) dispatch(s, s.self, makeEvent(Event, 'load'));
 }
 
 /** A window whose document is gone: no timers, no listeners. */
@@ -192,6 +192,8 @@ function killWindow(w) {
   const d = S(s.api.document);
   d.view = null;
   X.makers.delete(d.id);
+  hStopDoc(d.id, w);
+  for (const x of X.scripts) if (docState(x) === d) X.scripts.delete(x);
   hNowLoose(d.id);
   for (const t of [...timers.values()]) if (t.win === w) timers.delete(t.id);
 }

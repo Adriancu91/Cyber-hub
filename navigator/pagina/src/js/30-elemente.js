@@ -749,26 +749,44 @@ handlerAccessors(HTMLElement.prototype, GLOBAL_HANDLERS, (o, name) => {
 
 /**
  * Reflected attributes (HTML 2.6.1): "name" text, "name?" yes/no, "name#" whole number, "name+" number ≥ 0, "name@" address,
- * "property=attribute" when they differ.
+ * "name!" one of a few words (ENUMERATED), "property=attribute" when they differ.
  */
+const ENUMERATED = {
+  crossOrigin: [null, 'anonymous', ['anonymous', 'use-credentials']],
+  referrerPolicy: ['', '', ['no-referrer', 'no-referrer-when-downgrade', 'same-origin', 'origin', 'strict-origin', 'origin-when-cross-origin', 'strict-origin-when-cross-origin', 'unsafe-url']],
+  fetchPriority: ['auto', 'auto', ['high', 'low', 'auto']],
+  loading: ['eager', 'eager', ['lazy', 'eager']],
+  decoding: ['auto', 'auto', ['sync', 'async', 'auto']],
+  preload: ['metadata', 'metadata', ['none', 'metadata', 'auto']],
+  inputMode: ['', '', ['none', 'text', 'tel', 'url', 'email', 'numeric', 'decimal', 'search']],
+  enterKeyHint: ['', '', ['enter', 'done', 'go', 'next', 'previous', 'search', 'send']],
+};
 const reflectors = {
   '': (p, a) => ({ get [p]() { return hAttr(E(this).id, a) ?? ''; }, set [p](v) { changeAttr(E(this), null, null, a, str(v)); } }),
   '?': (p, a) => ({ get [p]() { return hAttr(E(this).id, a) !== null; }, set [p](v) { if (v) changeAttr(E(this), null, null, a, ''); else dropAttr(E(this), null, a); } }),
   '#': (p, a) => ({ get [p]() { const n = parseInt(hAttr(E(this).id, a), 10); return Number.isNaN(n) ? 0 : n | 0; }, set [p](v) { changeAttr(E(this), null, null, a, `${v | 0}`); } }),
   '+': (p, a) => ({ get [p]() { const n = parseInt(hAttr(E(this).id, a), 10); return Number.isNaN(n) || n < 0 ? 0 : n | 0; }, set [p](v) { changeAttr(E(this), null, null, a, `${v >>> 0}`); } }),
   '@': (p, a) => ({ get [p]() { const s = E(this), v = hAttr(s.id, a); return v === null ? '' : hResolve(v, baseUrl(docState(s))) ?? v; }, set [p](v) { changeAttr(E(this), null, null, a, str(v)); } }),
+  // [what it is without the attribute, what it is with an unknown value, known values]; null can be given only where null can come out.
+  '!': (p, a) => {
+    const [missing, invalid, known] = ENUMERATED[p];
+    return {
+      get [p]() { const v = hAttr(E(this).id, a); if (v === null) return missing; const t = lower(v); return known.includes(t) ? t : invalid; },
+      set [p](v) { if (v === null && missing === null) dropAttr(E(this), null, a); else if (v === null && p === 'referrerPolicy') changeAttr(E(this), null, null, a, ''); else changeAttr(E(this), null, null, a, str(v)); },
+    };
+  },
 };
 function reflect(C, spec) {
   // Read once for all realms.
   let list = X.reflected.get(spec);
   if (!list) {
     list = [];
-    for (const item of spec.split(' ')) { const m = /^(\w+)(?:=([\w-]+))?([?#+@]?)$/.exec(item); if (m) list.push([m[3], m[1], m[2] ?? lower(m[1])]); }
+    for (const item of spec.split(' ')) { const m = /^(\w+)(?:=([\w-]+))?([?#+@!]?)$/.exec(item); if (m) list.push([m[3], m[1], m[2] ?? lower(m[1])]); }
     X.reflected.set(spec, list);
   }
   for (const [kind, prop, attr] of list) newRealm.mix(C.prototype, reflectors[kind](prop, attr));
 }
-reflect(HTMLElement, 'title lang accessKey dir inert? popover draggable? spellcheck? translate? enterKeyHint inputMode autocapitalize');
+reflect(HTMLElement, 'title lang accessKey dir inert? popover draggable? spellcheck? translate? enterKeyHint! inputMode! autocapitalize');
 idl(HTMLElement);
 
 const htmlClasses = oCreate(null);
@@ -779,7 +797,7 @@ Html:html:version
 Head:head:
 Title:title:
 Base:base:target
-Link:link:href@ crossOrigin rel as media integrity hreflang type disabled? charset rev target
+Link:link:href@ fetchPriority! crossOrigin! rel as media integrity hreflang type disabled? charset rev target
 Meta:meta:name httpEquiv=http-equiv content media scheme
 Style:style:media type
 Body:body:text link vLink aLink bgColor background
@@ -793,8 +811,8 @@ UList:ul:compact? type
 LI:li:value# type
 DList:dl:compact?
 Div:div:align
-Anchor:a:target download ping rel hreflang type referrerPolicy coords charset name rev shape
-Area:area:alt coords shape target download ping rel referrerPolicy noHref?
+Anchor:a:target download ping rel hreflang type referrerPolicy! coords charset name rev shape
+Area:area:alt coords shape target download ping rel referrerPolicy! noHref?
 Data:data:value
 Time:time:dateTime
 Span:span:
@@ -802,8 +820,8 @@ BR:br:clear
 Mod:ins del:cite@ dateTime
 Picture:picture:
 Source:source:src@ type srcset sizes media width+ height+
-Image:img:alt src@ srcset sizes crossOrigin useMap isMap? decoding loading fetchPriority referrerPolicy name align hspace+ vspace+ longDesc@ border lowsrc@
-IFrame:iframe:src@ srcdoc name allow allowFullscreen? width height loading referrerPolicy align scrolling frameBorder longDesc@ marginHeight marginWidth
+Image:img:alt src@ srcset sizes crossOrigin! useMap isMap? decoding! loading! fetchPriority! referrerPolicy! name align hspace+ vspace+ longDesc@ border lowsrc@
+IFrame:iframe:src@ srcdoc name allow allowFullscreen? width height loading! referrerPolicy! align scrolling frameBorder longDesc@ marginHeight marginWidth
 Embed:embed:src@ type width height align name
 Object:object:data@ type name useMap width height align archive code declare? hspace+ standby vspace+ codeBase@ codeType border
 Video:video:width+ height+ poster@ playsInline?
@@ -832,7 +850,7 @@ FieldSet:fieldset:disabled? name
 Legend:legend:align
 Details:details:name open?
 Dialog:dialog:open?
-Script:script:src@ type noModule? async? defer? crossOrigin integrity referrerPolicy charset event htmlFor=for
+Script:script:src@ fetchPriority! type noModule? async? defer? crossOrigin! integrity referrerPolicy! charset event htmlFor=for
 Template:template:
 Slot:slot:name
 Canvas:canvas:
@@ -844,7 +862,7 @@ FrameSet:frameset:cols rows
 Marquee:marquee:behavior bgColor direction height hspace+ loop# scrollAmount+ scrollDelay+ trueSpeed? vspace+ width
 Param:param:name value type valueType`;
 class HTMLMediaElement extends HTMLElement {}
-reflect(HTMLMediaElement, 'src@ crossOrigin preload autoplay? loop? controls? defaultMuted=muted?');
+reflect(HTMLMediaElement, 'src@ crossOrigin! preload! autoplay? loop? controls? defaultMuted=muted?');
 idl(HTMLMediaElement);
 for (const line of HTML_CLASSES.split('\n')) {
   if (!line) continue;
@@ -1181,6 +1199,7 @@ function cloneFormState(from, to) {
   else if (from.local === 'script') to.started = from.started;
 }
 function formAttribute(el, local, old, value) {
+  if (el.ns === SVG && el.local === 'script' && (local === 'href' || local === 'type') && value !== null && connected(el)) runInsertedScript(el);
   if (el.ns !== HTML) return;
   if (local === 'selected' && el.local === 'option' && el.selected === undefined && value !== null) { const p = selectOf(el); if (p && hAttr(p.id, 'multiple') === null) for (const id of optionsOf(p)) if (id !== el.id) S(wrap(id)).selected = false; }
   if ((local === 'src' || local === 'srcdoc') && (el.local === 'iframe' || el.local === 'frame') && el.frame && !el.inserting && !(local === 'src' && hAttr(el.id, 'srcdoc') !== null)) navigateFrame(el, false);
@@ -1191,7 +1210,7 @@ function formAttribute(el, local, old, value) {
 }
 function elementChildrenChanged(el) {
   if (el.local === 'style') el.sheet = null;
-  if (el.ns === HTML && el.local === 'script' && !el.started && connected(el)) runInsertedScript(el);
+  if (el.local === 'script' && !el.started && connected(el)) runInsertedScript(el);
 }
 function resetForm(s) {
   if (!dispatch(s, s.self, makeEvent(Event, 'reset', { bubbles: true, cancelable: true }))) return;

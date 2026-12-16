@@ -513,21 +513,55 @@ function pageState(id, state) {
 }
 if (!frame) {
   const on = (name, f) => hOn(name, (...a) => { if (X.freshTxs) endFresh(); return f(...a); });
-  on('prepare', (id) => { X.version++; return prepareScript(S(wrap(id))); });
+  on('prepare', (id) => { X.version++; return prepareScript(S(wrap(id)), true) === 'now'; });
   on('parsed', withReactions(parsed));
-  on('scriptStart', (id, module) => { X.version++; const d = docState(S(wrap(id))); d.currentScript = module ? null : wrap(id); d.writePoint = null; if (d.readyState !== 'loading') d.ignoreWrites = (d.ignoreWrites ?? 0) + 1; X.running = d.view ?? win; X.depth++; });
-  on('scriptEnd', (id, ok, external) => { if (X.depth > 0) X.depth--; const d = docState(S(wrap(id))); d.currentScript = null; if (d.ignoreWrites) d.ignoreWrites--; X.running = win; if (external) fireOn(wrap(id), ok ? 'load' : 'error'); });
-  on('nextScript', () => waitingScripts.shift());
+  const then = Promise.prototype.then, ran = [];
+  // `docId` = the document that the script was prepared for: one that moved to another since then does not run.
+  on('pageUrl', (id) => S(wrap(id)).url);
+  on('scriptStart', (id, docId, module, external, parser) => {
+    X.version++;
+    const s = S(wrap(id)), d = docState(s);
+    X.scripts.delete(s);
+    if (d.id !== docId || !d.view || S(d.view).dead) return false;
+    const r = { d, before: d.currentScript, keeps: module || external, parser };
+    d.currentScript = module || rootState(s).host ? null : s.self;
+    d.writePoint = null;
+    if (r.keeps) d.ignoreWrites = (d.ignoreWrites ?? 0) + 1;
+    if (parser) d.parserScript = (d.parserScript ?? 0) + 1;
+    ran.push(r);
+    X.running = d.view;
+    X.depth++;
+    return true;
+  });
+  on('scriptEnd', (id, external) => {
+    if (X.depth > 0) X.depth--;
+    X.running = win;
+    const { d, before, keeps, parser } = ran.pop();
+    d.currentScript = before ?? null;
+    if (keeps && d.ignoreWrites > 0) d.ignoreWrites--;
+    // (A parser still waits for its script while the event is at work: what that writes goes into the page too.)
+    if (external) fireOn(wrap(id), 'load');
+    if (parser && d.parserScript > 0) d.parserScript--;
+  });
+  on('scriptFailed', (id, docId, parser) => {
+    const s = S(wrap(id)), d = docState(s);
+    X.scripts.delete(s);
+    if (d.id !== docId || !d.view || S(d.view).dead) return;
+    if (parser) { d.parserScript = (d.parserScript ?? 0) + 1; d.writePoint = null; }
+    fireOn(s.self, 'error');
+    if (parser && d.parserScript > 0) d.parserScript--;
+  });
+  on('styleModule', (text, w, url) => S(w).api.sheetOf(text, url));
   on('scriptWindow', (id) => docState(S(wrap(id))).view);
-  on('scriptUrl', (id) => { const s = S(wrap(id)), src = hAttr(id, 'src'), d = docState(s); return src === null ? d.url : hResolve(src, baseUrl(d)) ?? ''; });
+  on('goOnWriting', (id) => { X.depth++; try { goOnWriting(S(wrap(id))); } finally { X.depth--; } });
+  // A module that still waits for something (`await`): a late error is reported like an early one.
+  on('moduleWaits', (p, w) => { rApply(then, p, [undefined, (e) => { if (!S(w).dead) reportException(e, w); }]); });
   on('error', (message, value, known, id) => reportException(known ? value : new SyntaxError(message.replace(/^SyntaxError: /, '')), (id === null ? null : docState(S(wrap(id))).view) ?? X.workerStarting ?? win));
   on('runTimer', runTimer);
   on('nextTimer', () => { const t = nextTimer(); return t === null ? null : Math.max(0, t.at - hNow()); });
   on('state', pageState);
   on('resized', () => { for (const f of [...X.resized]) f(); });
   on('scrolled', (id) => scrolled(id));
-  on('nextFrame', nextFrame);
-  on('frameText', () => X.loading.text);
   on('frameOpen', openFrame);
   on('frameLoaded', frameLoaded);
   on('network', networkAnswer);

@@ -531,3 +531,75 @@ fn shadow_roots_written_in_html() {
         assert_eq!(l, ["b", "lumina true 1", "h button", "<p></p> true true"], "{l:#?}");
     });
 }
+
+/// A page over a network: `answer` gives the order in which what was asked arrives.
+fn open_slow(html: &str, files: &[(&str, &str)], order: impl Fn(&[String]) -> usize) -> Vec<String> {
+    let mut tree = Arbore::new(true);
+    tree.world.url = "https://exemplu.ro/pagina.html".into();
+    tree.world.now_ms = Some(now);
+    tree.world.loads = Some(Vec::new());
+    tree.open(html);
+    let mut p = Page::new(tree, Limits { max_steps: 20_000_000, ..Limits::default() }).expect("the prelude runs");
+    p.load();
+    let mut waiting: Vec<(u32, String)> = Vec::new();
+    loop {
+        waiting.extend(p.page_mut().world.loads.as_mut().expect("slow").drain(..));
+        if waiting.is_empty() {
+            break;
+        }
+        let names: Vec<String> = waiting.iter().map(|w| w.1.trim_start_matches("https://exemplu.ro/").to_string()).collect();
+        let (id, _) = waiting.remove(order(&names));
+        let name = &names[order(&names)];
+        let kind = if name.ends_with(".css") { "text/css" } else if name.ends_with(".html") { "text/html" } else { "text/javascript" };
+        p.loaded(id, files.iter().find(|f| f.0 == name).map(|f| Resource { url: String::new(), content_type: kind.into(), body: f.1.into() }));
+    }
+    lines(&mut p)
+}
+
+/// The parser waits only for the scripts it has to; `async` ones run when they arrive, `defer` ones in order, `load` last.
+#[test]
+fn scripts_arrive_in_their_own_time() {
+    let html = "<script>addEventListener('load', () => console.log('load')); document.addEventListener('DOMContentLoaded', () => console.log('gata'));</script>\
+        <script src=d1.js defer></script><script src=a.js async></script><script src=d2.js defer></script><script src=lipsa.js async onerror=\"console.log('lipsa')\"></script>\
+        <script>for (const n of ['o1.js', 'o2.js']) { const s = document.createElement('script'); s.async = false; s.src = n; document.head.append(s); }</script>\
+        <script src=b.js></script><p id=p>text</p><script>console.log('final')</script>";
+    let files = [("d1.js", "console.log('d1', !!document.getElementById('p'))"), ("d2.js", "console.log('d2')"), ("a.js", "document.write('nu'); console.log('a', !!document.getElementById('p'), document.currentScript.async)"), ("b.js", "console.log('b', !!document.getElementById('p'))"), ("o1.js", "console.log('o1')"), ("o2.js", "console.log('o2')")];
+    // The last one asked arrives first.
+    assert_eq!(open_slow(html, &files, |w| w.len() - 1), ["b false", "final", "o1", "o2", "script not found: https://exemplu.ro/lipsa.js", "lipsa", "a true true", "d1 true", "d2", "gata", "load"]);
+    // In the order they were asked.
+    assert_eq!(open_slow(html, &files, |_| 0), ["a false true", "script not found: https://exemplu.ro/lipsa.js", "lipsa", "o1", "o2", "b false", "final", "d1 true", "d2", "gata", "load"]);
+}
+
+/// Modules come with everything they import, each file once; `import()` does not hold the page.
+#[test]
+fn modules_arrive_together() {
+    let html = "<script type=module src=m1.js></script><script type=module src=m2.js onerror=\"console.log('m2 lipsa')\"></script>\
+        <script>addEventListener('load', () => console.log('load')); import('./tarziu.js').then(m => console.log(m.default), e => console.log(e.name)); import('./nu.js').catch(e => console.log('nu', e.name));</script>\
+        <script type=module>import s from './stil.css' with { type: 'css' }; console.log(s instanceof CSSStyleSheet, s.cssRules[0].cssText)</script><iframe src=cadru.html onload=\"console.log('cadru')\"></iframe>";
+    let files = [("m1.js", "import {c} from './c.js'; import './c.js'; console.log('m1', c)"), ("c.js", "console.log('c'); export const c = 5;"), ("m2.js", "import './nu-exista.js'; console.log('nu')"), ("tarziu.js", "import {c} from './c.js'; export default 'tarziu ' + c;"), ("stil.css", "p { background: url(a.png) }"), ("cadru.html", "<p>x")];
+    let mut l = open_slow(html, &files, |w| w.len() - 1);
+    assert!(l.iter().position(|x| x == "load") > l.iter().position(|x| x == "m1 5") && l.iter().position(|x| x == "load") > l.iter().position(|x| x == "cadru"));
+    l.sort();
+    assert_eq!(l, ["c", "cadru", "load", "m1 5", "m2 lipsa", "module not found: https://exemplu.ro/nu-exista.js", "module not found: https://exemplu.ro/nu.js", "nu TypeError", "tarziu 5", "true p { background: url(\"https://exemplu.ro/a.png\"); }"]);
+}
+
+/// Scripts that keep adding scripts do not hold the browser: the work goes on in later tasks.
+#[test]
+fn endless_scripts_give_way() {
+    let mut p = open("<script>window.n = 0; window.f = () => { n++; const s = document.createElement('script'); s.src = 'data:text/javascript,f()'; document.head.append(s); s.remove(); }; f();</script>");
+    for _ in 0..3 {
+        assert_eq!(p.next_timer(), Some(0.0));
+        p.run_timer();
+    }
+    p.run_script("console.log(n > 100)", "x").unwrap();
+    assert_eq!(p.page_mut().world.lines.last().map(String::as_str), Some("true"));
+}
+
+/// Subresource Integrity: a file with another content does not run.
+#[test]
+fn integrity_is_checked() {
+    let l = open_slow("<script src=x.js integrity='sha256-T8sLfJVBd8VRMpCGxaVDnyHoDPKOTlQlpjMVcwCMe3I= sha384-nimic' onerror=\"console.log('oprit')\"></script>", &[("x.js", "console.log('x')")], |_| 0);
+    assert_eq!(l, ["script not found: https://exemplu.ro/x.js", "oprit"]);
+    let hash = "<script>crypto.subtle.digest('SHA-256', new TextEncoder().encode(\"console.log('x')\")).then(b => { const s = document.createElement('script'); s.integrity = 'sha256-' + btoa(String.fromCharCode(...new Uint8Array(b))); s.src = 'x.js'; document.head.append(s); })</script>";
+    assert_eq!(open_slow(hash, &[("x.js", "console.log('x')")], |_| 0), ["x"]);
+}
