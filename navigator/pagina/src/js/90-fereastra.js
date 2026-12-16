@@ -278,7 +278,8 @@ idl(Origin);
 /** `location = …`: inside the document when only the fragment changes, else the frame or the page is left. */
 function navigate(v, replace = false, how = undefined) {
   if (S(win).dead || S(win).unloaded) return;
-  const doc = S(document), old = doc.url, u = hResolve(usv(v), baseUrl(S(S(caller()).api.document)));
+  // (Addresses are read from where the script began, "entry settings"; who asks is the one that calls.)
+  const doc = S(document), old = doc.url, u = hResolve(usv(v), baseUrl(S(S(entryWindow()).api.document)));
   if (u === null) fail('SyntaxError', `'${v}' is not a valid address`);
   if (u.includes('#') && u.split('#')[0] === old.split('#')[0]) { toFragment(u, replace || u === old); return; }
   if (tabHolder(win) !== X.tab) { goFrame(tabHolder(win), u, false, { by: S(S(caller()).api.document), ...how, replace: replace || how?.replace }); return; }
@@ -357,7 +358,7 @@ function windowFeatures(text) {
 const featureOn = (v) => v !== undefined && (v === '' || v === 'yes' || v === 'true' || (parseInt(v, 10) || 0) !== 0);
 function openWindow(url, target, features) {
   if (S(win).dead) return null;
-  const from = S(caller()).dead ? win : caller(), u = url === '' ? null : hResolve(url, baseUrl(S(S(from).api.document)));
+  const from = entryWindow(), u = url === '' ? null : hResolve(url, baseUrl(S(S(from).api.document)));
   if (url !== '' && u === null) fail('SyntaxError', `'${url}' is not a valid address`);
   const f = windowFeatures(features), referrer = !featureOn(f.noreferrer), linked = referrer && !featureOn(f.noopener);
   const how = { by: S(S(from).api.document), policy: referrer ? '' : 'no-referrer', user: userActive() };
@@ -365,8 +366,10 @@ function openWindow(url, target, features) {
     if (fresh) {
       // What was asked for its size and place, and whether it is a small window without bars (a "popup").
       const t = S(x).tab, n = (k) => { const m = /^[+-]?\d+/.exec(f[k] ?? ''); return m ? parseInt(m[0], 10) : 0; }, names = Object.keys(f).filter((k) => k !== 'noopener' && k !== 'noreferrer');
-      t.size = [n('width') > 0 ? Math.max(n('width'), 100) : hViewport()[0], n('height') > 0 ? Math.max(n('height'), 100) : hViewport()[1], Math.max(n('left'), 0), Math.max(n('top'), 0)];
-      t.popup = names.length > 0 && (f.popup !== undefined ? featureOn(f.popup) : true); if (u !== null && u !== 'about:blank') goFrame(S(x).tab, u, true, how); return; }
+      t.size = [n('width') !== 0 ? Math.max(n('width'), 100) : hViewport()[0], n('height') !== 0 ? Math.max(n('height'), 100) : hViewport()[1], Math.max(n('left'), 0), Math.max(n('top'), 0)];
+      // ("Is a popup requested", HTML 7.2.2.1.)
+      const on = (k, missing) => (f[k] === undefined ? missing : featureOn(f[k]));
+      t.popup = linked && names.length > 0 && (f.popup !== undefined ? featureOn(f.popup) : (!on('location', false) && !on('toolbar', false)) || !on('menubar', false) || !on('resizable', true) || !on('scrollbars', false) || !on('status', false)); if (u !== null && u !== 'about:blank') goFrame(S(x).tab, u, true, how); return; }
     if (u !== null) S(x).api.navigate(u, false, how);
     if (linked && x !== win) tabHolder(x).opener = tabHolder(win);
   }, { linked, policy: how.policy });
@@ -404,7 +407,7 @@ function changeEntry(h, state, url, replace) {
   // (Nothing is added to the first empty page of a window.)
   record(s, replace || !!S(win).initial, u, doc.id, { state: data, nested: null });
 }
-function traverse(d) { if (tabHolder(win)?.leaving) return; addTimer(() => { if (S(win).dead) return; const t = tabOf(win); if (!moveBy(t, d) && !t.tab) hHistoryGo(d); }, 0, false, []); }
+function traverse(d) { if (tabHolder(win)?.leaving) return; addTimer(() => { if (S(win).dead || tabHolder(win).going?.entry) return; const t = tabOf(win); if (!moveBy(t, d) && !t.tab) hHistoryGo(d); }, 0, false, []); }
 /** The history has gone from an entry of this document (`from`) to another one. */
 function movedTo(e, from) {
   const doc = S(document);
@@ -548,7 +551,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     matchMedia,
     alert(t) { hLog(`[alert] ${t === undefined ? '' : str(t)}`); }, confirm() { return false; }, prompt() { return null; },
     scroll(x, y) { scrollPage(x, y, false); }, scrollTo(x, y) { scrollPage(x, y, false); }, scrollBy(x, y) { scrollPage(x, y, true); },
-    focus() {}, blur() {}, close() { const t = S(win).tab; if (t && t.tab) closeTab(t); }, stop() { if (!S(win).dead) stopLoading(win); }, print() {},
+    focus() {}, blur() {}, close() { const t = S(win).tab; if (t && t.tab) closeTab(t); }, stop() { if (!S(win).dead) stopLoading(win); }, print() {}, moveTo() {}, moveBy() {}, resizeTo() {}, resizeBy() {},
     open(url = '', target = '_blank', features = '') { return openWindow(usv(url), str(target), strNullEmpty(features)); },
     postMessage(message, target, transfer) {
       if (arguments.length < 1) few(1, arguments.length);

@@ -7356,8 +7356,11 @@ pub fn outer_object(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -
 }
 
 /// `caller()` of the prelude: the global object of the page's script that led here; undefined when there is none.
-pub fn caller(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
-    let Some(r) = vm.frames.iter().rev().find(|f| f.code.src.name.get().is_some()).map(|f| f.realm) else { return Ok(Value::Undefined) };
+/// `caller(true)`: that of the script with which the work of now began ("entry settings").
+pub fn caller(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let named = |f: &&Frame| f.code.src.name.get().is_some();
+    let found = if args.first().is_some_and(Value::truthy) { vm.frames.iter().find(named) } else { vm.frames.iter().rev().find(named) };
+    let Some(r) = found.map(|f| f.realm) else { return Ok(Value::Undefined) };
     Ok(Value::Obj(if r == vm.cur_realm { vm.global } else { vm.realms.get(r as usize).map_or(vm.global, |x| x.global) }))
 }
 

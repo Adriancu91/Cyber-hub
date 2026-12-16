@@ -88,7 +88,7 @@ function windowSeenBy(d, w) {
 /** What pages of other sites see of a window (HTML 7.2.1.3). */
 function narrowWindow(w) {
   const s = S(w), running = () => S(S(caller()).api.document), other = (x) => windowSeenBy(running(), x);
-  const go = (u, replace) => { if (mayMove(caller(), w)) s.api.navigate(u, replace); };
+  const go = (u, replace) => { if (!mayMove(caller(), w)) fail('SecurityError', 'This frame may not take the page somewhere else'); s.api.navigate(u, replace); };
   const denied = () => fail('SecurityError', 'The frame belongs to another site');
   const place = new Proxy(oCreate(null), {
     get(t, k) { return k === 'replace' ? (replaceIn ??= { replace(u) { if (arguments.length < 1) few(1, arguments.length); go(str(u), true); } }.replace) : k === 'then' || typeof k === 'symbol' ? undefined : denied(); },
@@ -144,10 +144,20 @@ function narrowWindow(w) {
   return seen;
 }
 const OPEN_SYMBOLS = new Set([Symbol.toStringTag, Symbol.hasInstance, Symbol.isConcatSpreadable]);
+/** Was the last press of the user for this window too: in it, in a frame below it, or in a page of its site? */
+function activeIn(w) {
+  const p = X.pressedIn;
+  if (!userActive()) return false;
+  if (!p || p === w || S(p).dead) return true;
+  for (let x = p; S(x).frame; ) { x = docState(S(x).frame).view; if (x === w) return true; if (!x) break; }
+  return topOf(p) === topOf(w) && reaches(S(S(w).api.document), S(S(p).api.document));
+}
 /** May the scripts of window `from` send window `to` somewhere else (HTML 7.4.2.1 "allowed by sandboxing to navigate")? */
 function mayMove(from, to) {
   if (from === to) return true;
   const d = S(S(from).api.document);
+  // A frame of another site does not take the whole page away unless the user pressed something in it.
+  if (S(from).frame && topOf(from) === to && !reaches(d, S(S(to).api.document)) && !activeIn(from)) return false;
   if (!d.sandbox) return true;
   for (let w = to; S(w).frame; ) { w = docState(S(w).frame).view ?? null; if (w === null) return false; if (w === from) return true; }
   if (S(to).frame) return false;
@@ -255,7 +265,7 @@ function queueFrame(s, url, text, contentType, how = {}) {
   // Nothing starts from the last events of a page on its way out.
   if (s.leaving) return;
   if (text === null && url.startsWith('about:blank')) { text = ''; contentType = 'text/html'; }
-  if (!S(s.frame).initial) { s.leaving = true; try { askLeave(s.frame); } finally { s.leaving = false; } if (!holderWaits(s)) return; }
+  if (!S(s.frame).initial && !how.script) { s.leaving = true; try { askLeave(s.frame); } finally { s.leaving = false; } if (!holderWaits(s)) return; }
   // A newer address takes the place of one that has not come yet.
   if (s.going) { X.frames.delete(s.going.id); s.going.stop?.(); }
   const f = { id: ++X.frameId, s, url, text, contentType, around: s.tab ? [] : originsAround(s), box: s.tab ? s.box : sandboxFor(s), by: how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), method: how.method ?? 'GET', bytes: how.bytes ?? null, type: how.type, policy: how.policy ?? '', user: how.user ?? false, reload: how.reload ?? false, entry: how.entry ?? (how.reload ? s.entry : null), replace: how.replace ?? false, script: how.script ?? false };
@@ -314,7 +324,7 @@ function openFrame(token, ok, contentType, url) {
     Object.assign(e, { doc, url: address });
     S(s.frame).api.remember(e.state);
     d.restored = !f.reload;
-  } else record(s, first || f.replace || (address === S(S(old).api.document).url && !f.script && f.method === 'GET'), address, doc, { text: f.text ?? undefined, type: f.contentType ?? undefined, by: f.by });
+  } else record(s, first || f.replace || (address === S(S(old).api.document).url && !f.script && f.method === 'GET' && sameOrigin(f.by, S(S(old).api.document))), address, doc, { text: f.text ?? undefined, type: f.contentType ?? undefined, by: f.by });
   if (answer) { d.referrer = answer.referrer ?? ''; d.policy = headerPolicy(headerOf(answer.headers, 'referrer-policy')); d.modified = headerOf(answer.headers, 'last-modified'); d.refresh = headerOf(answer.headers, 'refresh'); d.keyed = /^\s*\?1\s*(?:;|$)/.test(headerOf(answer.headers, 'origin-agent-cluster') ?? '') && S(s.frame).api.document.defaultView.isSecureContext; }
   else { d.policy = policyOf(from); d.referrer = referrerText(referrerUrl(f.by), f.policy || policyOf(f.by), hUrlParse(/^https?:/.test(address) ? address : referrerUrl(f.by), null) ?? []) ?? ''; }
   d.cspBox = cspBox;

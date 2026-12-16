@@ -51,6 +51,8 @@ const { brand, state: S, branded, waiting, charge } = newRealm;
 const userActive = () => X.byUser || hNow() - X.pressedAt < 5000;
 /** The window of the page's script at work. */
 const caller = () => { const w = newRealm.caller(); return w !== undefined && branded(w) ? w : X.running; };
+/** The window of the script with which the work of now began: addresses are read from it. */
+const entryWindow = () => { const w = newRealm.caller(true); return w !== undefined && branded(w) && !S(w).dead ? w : S(X.running).dead ? win : X.running; };
 const illegal = () => { throw new TypeError('Illegal constructor'); };
 
 // ---- Web IDL conversions
