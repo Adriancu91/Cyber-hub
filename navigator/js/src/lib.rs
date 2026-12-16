@@ -305,6 +305,12 @@ impl<H: Host> Engine<H> {
         ];
         for (name, length, f) in tools {
             let f = self.vm.make_native(name, length, f, false);
+            if name == "state" {
+                // How the machine knows it (`run_simple`).
+                if let Some(object::Object { kind: object::Kind::Native { data, .. }, .. }) = self.vm.obj_mut(f) {
+                    *data = value::Value::Empty;
+                }
+            }
             if let value::Value::Obj(m) = &maker {
                 let _ = self.vm.define_own_property(*m, value::PropKey::from_str(name), object::Desc::data(value::Value::Obj(f), false, false, false));
             }
