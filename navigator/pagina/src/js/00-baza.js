@@ -1,7 +1,7 @@
 // The base of the prelude: the page's functions, platform objects (Web IDL), DOMException.
 //
 // The prelude runs once in every realm (the page and each of its frames). `X` is what all of them share: the node
-// wrappers, the private brand, the queues. `frame` says which frame this realm is for (null = the page itself).
+// wrappers, the queues. `frame` says which frame this realm is for (null = the page itself).
 
 const win = globalThis;
 const nativeNames = frame?.worker ? win.Object.getOwnPropertyNames(win).filter((k) => k !== 'print') : null;
@@ -15,7 +15,7 @@ const { checkpoint } = newRealm;
 X ??= {
   wrappers: [], version: 0, liveRanges: [], liveIterators: [], rangePurge: 64, observing: 0, notifyQueued: false, pending: new Set(), signalSlots: [], serial: 0, shadowsUsed: false,
   customElementsUsed: false, timers: new Map(), scrolling: new Map(), plan: [], timerId: 0, nesting: 0, reporting: false, scripts: [], byUser: false, storage: new Map(), windows: [], channels: [], sockets: new Map(), construction: [], /* (They wait for their `load` event even if nobody holds them.) */ imagesLoading: new Set(), reflected: new Map(), reactions: [], backup: [], faces: new Set(), facesDirty: false,
-  makers: new Map(), mainMaker: null, framed: false, frames: [], running: win, depth: 0, focused: null, blobs: new Map(), requests: new Map(), requestId: 0, loading: null, Brand: null,
+  makers: new Map(), mainMaker: null, framed: false, frames: [], running: win, depth: 0, focused: null, blobs: new Map(), requests: new Map(), requestId: 0, loading: null,
 };
 
 const {
@@ -38,17 +38,10 @@ const ELEMENT = 1, ATTRIBUTE = 2, TEXT = 3, CDATA = 4, PI = 7, COMMENT = 8, DOCU
 const { create: oCreate, defineProperty: oDefine, getOwnPropertyDescriptor: oGetDesc, getOwnPropertyNames: oNames, setPrototypeOf: oSetProto } = Object;
 const { apply: rApply, ownKeys: rOwnKeys, get: rGet, set: rSet, has: rHas, construct: rConstruct } = Reflect;
 
-// ---- platform objects: the state lives in a private field, so scripts cannot see or fake it
+// ---- platform objects: the engine keeps their state, so scripts cannot see or fake it
 
-class Returned { constructor(o) { return o; } }
-const Brand = (X.Brand ??= class Brand extends Returned {
-  #state;
-  constructor(o, state) { super(o); this.#state = state; }
-  static get(o) { return o.#state; }
-  static has(o) { return typeof o === 'object' && o !== null && #state in o; }
-});
-const S = Brand.get, branded = Brand.has;
-const brand = (o, state) => { new Brand(o, state); return o; };
+/** `brand(object, state)` gives the object its hidden state, `S(object)` reads it (a TypeError = not one of ours). */
+const { brand, state: S, branded } = newRealm;
 const illegal = () => { throw new TypeError('Illegal constructor'); };
 
 // ---- Web IDL conversions

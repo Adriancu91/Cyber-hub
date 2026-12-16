@@ -17,6 +17,8 @@ use alloc::vec::Vec;
 pub struct EnvId(pub u32);
 
 pub type PrivateName = SymId;
+/// A function of the engine that the host's prelude may use (`Engine::run_prelude`).
+pub type NativeTool = NativeFn;
 
 /// `CallEval` flag: the call is in tail position.
 pub const TAIL_EVAL: u32 = 1 << 30;
@@ -6911,6 +6913,39 @@ pub fn enumerable(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> 
         }
     }
     Ok(Value::Undefined)
+}
+
+/// The private name under which the host's own script keeps the state of its objects: symbol 0 is a well-known one, so
+/// no script can make a private name equal to it.
+const BRAND: PrivateName = SymId(0);
+
+/// `brand(object, state)`: gives an object (a proxy too) its hidden state, once.
+pub fn brand(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let (Some(Value::Obj(o)), Some(state)) = (args.first(), args.get(1)) else { return vm.type_error("not an object") };
+    let o = *o;
+    if vm.obj(o).private.iter().any(|(n, _)| *n == BRAND) {
+        return vm.type_error("The object already has a state");
+    }
+    if let Some(obj) = vm.obj_mut(o) {
+        // First, where it is found at once.
+        obj.private.insert(0, (BRAND, Slot::Data(state.clone())));
+    }
+    Ok(Value::Obj(o))
+}
+
+/// `state(object)`: the hidden state; a TypeError when there is none.
+pub fn state(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    if let Some(Value::Obj(o)) = args.first() {
+        if let Some((BRAND, Slot::Data(v))) = vm.obj(*o).private.first() {
+            return Ok(v.clone());
+        }
+    }
+    vm.type_error("Illegal invocation")
+}
+
+/// `branded(value)`: is it an object with a hidden state?
+pub fn branded(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    Ok(Value::Bool(matches!(args.first(), Some(Value::Obj(o)) if matches!(vm.obj(*o).private.first(), Some((BRAND, _))))))
 }
 
 /// `mix(target, source)`: gives `target` all own properties of `source`, as they are.
