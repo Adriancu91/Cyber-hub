@@ -683,6 +683,7 @@ fn popovers_and_dialogs() {
 
 /// `location` changes by its parts and cannot be tampered with; an empty address keeps the old one; origins as objects.
 #[test]
+// (A fragment set by a script while the page still loads takes the place of the entry: HTML 7.2.4, "Location-object navigate".)
 fn location_and_origins() {
     let mut p = open("<iframe id=f srcdoc=x></iframe><script>\
         history.pushState(1, '', '?a=1#b'); history.pushState(2, '', ''); console.log(location.href.split('/').pop(), history.state);\
@@ -694,7 +695,7 @@ fn location_and_origins() {
         f.sandbox = 'allow-scripts'; console.log(f.getAttribute('sandbox'), f.sandbox.length, location.ancestorOrigins.length, f.contentWindow.location.ancestorOrigins[0]);</script>");
     assert_eq!(
         lines(&mut p),
-        ["pagina.html?a=1#b 2", "3", "#c 4", "SyntaxError", "SyntaxError", "SyntaxError", "false false true true", "false false true true true true", "false", "allow-scripts 1 0 https://exemplu.ro"]
+        ["pagina.html?a=1#b 2", "3", "#c 3", "SyntaxError", "SyntaxError", "SyntaxError", "false false true true", "false false true true true true", "false", "allow-scripts 1 0 https://exemplu.ro"]
     );
 }
 
