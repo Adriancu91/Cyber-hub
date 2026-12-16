@@ -1,9 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-17 01:45 (ora României) · **de:** sesiunea Laborator TUF — rândul 10, partea proprie întreagă (terminal + fereastră).
+**Actualizat:** 2026-12-17 00:55 (ora României) · **de:** sesiunea Laborator TUF — rândul 10, partea proprie întreagă (terminal + fereastră).
 
 ## Acum
-- **Fereastra e-mailului = gata pe `wip/tuf-email-fereastra` (`d7a1696`, P6-TUF-98), peste `wip/tuf-email`.** `email` fără cuvinte:
+- **Fereastra e-mailului = gata pe `wip/tuf-email-fereastra` (`ec6355e`, P6-TUF-98), peste `wip/tuf-email`.** `email` fără cuvinte:
   lista → scrisoarea → răspuns / scriere (Către, Subiect, atașamente, text), atașamente salvate, `.eml` din Fișiere, ciornele păstrate.
   QEMU `email-fereastra` (25 + `after-email-fereastra`: răspunsul cu `In-Reply-To`, scrisoarea nouă și atașamentul citite de Python), `email`, `boot` trec.
 - **Rândul 10 (5.6, D5 partea proprie) = gata pe `wip/tuf-email` (`034832c`, P6-TUF-97), peste `main`.** `/bin/email`: lista, citirea,
