@@ -4,6 +4,18 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-16 20:13 · `bbbfde1` · picat:  inregistrare drepturi-setari  
+- `inregistrare`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 28s, asteptat succes (33); texte gasite 6 din 15; panica: '[   6.250] ERR   PANIC: test inregistrare: 531072 octeti de sunet pentru 2 s'; liniste pe serial 0s; QEMU a avut 6s de procesor; incarcarea 18.9 pe 16 nuclee
+  - - lipseste textul: 'test: inregistrare:'
+  - - lipseste textul: 'exista deja (nu scriu peste)'
+  - - lipseste textul: 'inregistrare: folosire'
+- `drepturi-setari`:
+  - - MOTIV: timp depasit, oprit dupa 60s; texte gasite 0 din 3; ultimul rand: 'drepturi-modul: drepturile aprobate: refuzat'; liniste pe serial 5s; QEMU a avut 6s de procesor; incarcarea 17.8 pe 16 nuclee
+  - - lipseste textul: 'DREPTURI-SETARI: captura'
+  - - lipseste textul: 'test: drepturi refuz, anunt si retragere OK'
+  - - lipseste textul: 'test: drepturi OK'
+
 ## 2026-12-16 11:07 · `af122d2` · picat:  telecomanda  
 - `telecomanda`:
   - - MOTIV: QEMU a iesit cum trebuia dupa 36s; texte gasite 30 din 31; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 12s de procesor; incarcarea 9.0 pe 16 nuclee
