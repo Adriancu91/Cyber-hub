@@ -182,6 +182,8 @@ function inputKey(type, key, code) {
   if (pointer.mods.ctrlKey || pointer.mods.metaKey || pointer.mods.altKey) return true;
   if (typed) { const c = key === 'Enter' ? 13 : key.codePointAt(0); if (!fire('keypress', { charCode: c, keyCode: c, which: c })) return false; }
   const t = target();
+  // (Behind an open dialog nothing has the focus: the key still closes it.)
+  if (key === 'Escape') { closeTop(d); return true; }
   if (!branded(t) || S(t).k !== ELEMENT) return true;
   keyDefault(S(t), t, key);
   return true;

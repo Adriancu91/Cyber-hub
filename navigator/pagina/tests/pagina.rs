@@ -684,6 +684,10 @@ fn popovers_and_dialogs() {
         assert_eq!(click(&mut p, "z"), ["001 z", "d closed z", "close da c"]);
         click(&mut p, "c");
         assert_eq!(esc(&mut p), ["cancel", "d closed undefined", "000 c", "close da c"]);
+        // The button with the focus goes away while the dialog is open: the key still closes it.
+        click(&mut p, "c");
+        p.run_script("z.remove()", "proba").ok();
+        assert_eq!(esc(&mut p)[..2], ["cancel", "d closed undefined"]);
     });
 }
 
