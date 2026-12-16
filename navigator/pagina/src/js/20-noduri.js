@@ -213,7 +213,7 @@ function textsIn(id) {
 const inclusiveDescendants = (id) => { const l = hElements(id); if (hKind(id) === ELEMENT) l.unshift(id); return l; };
 
 /** May nodes of `s` (itself too, with `self`) go away without telling anyone? Then the page does it in one step. */
-const quiet = (s, self) => X.observing === 0 && !X.shadowsUsed && liveRanges.length === 0 && liveIterators.length === 0 && (!X.customElementsUsed || noCustom(s))
+const quiet = (s, self) => X.observing === 0 && (!X.shadowsUsed || hLight(s.id)) && liveRanges.length === 0 && liveIterators.length === 0 && (!X.customElementsUsed || noCustom(s))
   && (!X.framed || ((!self || (s.local !== 'iframe' && s.local !== 'frame')) && hByTags(s.id, 'iframe frame').length === 0));
 const noCustom = (s) => faces.size === 0 && customIn(s.id).length === 0;
 /** A style or a script got other children. */
@@ -315,7 +315,7 @@ function removeNode(node, silent) {
 }
 
 function preInsert(node, parent, child) {
-  if (!X.shadowsUsed && (child === null || liveRanges.length === 0)) {
+  if ((!X.shadowsUsed || (hLight(parent.id) && (hParent(node.id) === null || hLight(node.id)))) && (child === null || liveRanges.length === 0)) {
     const custom = X.customElementsUsed, free = !X.framed && X.observing === 0 && liveRanges.length === 0 && liveIterators.length === 0;
     const done = hPlace(parent.id, node.id, child === null ? null : child.id, free && (!custom || noCustom(node)), custom);
     if (done !== 0) {

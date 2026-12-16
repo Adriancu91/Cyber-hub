@@ -56,7 +56,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, closest, tokens,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, closest, tokens,
 );
 
 /// How many nodes may gather before we ask which of them nobody needs.
@@ -84,7 +84,7 @@ pub struct Bridge<P: Pagina> {
     pub(crate) hosts: BTreeMap<Node, Node>,
     pub(crate) shadows: BTreeMap<Node, Node>,
     /// The element that has the focus.
-    focus: Option<Node>,
+    focus: Rc<selectors::Focused>,
     /// The import maps of the page and of its frames, in one.
     modules: ImportMap,
     /// What the `blob:` addresses of the page hold.
@@ -249,7 +249,7 @@ impl<P: Pagina + 'static> Bridge<P> {
 
     /// Puts `c` into `parent` when that is a plain matter: an element, a text or a comment of the same document, in an
     /// element or a fragment. 0 = not that simple, nothing was done; 1 = done; 2 = done, and `c` is in a page and may
-    /// hold something that starts there (a script, a frame; with `custom`, also custom elements). Without `moves`, `c`
+    /// hold something that starts there (a script, a frame, a shadow tree; with `custom`, also custom elements). Without `moves`, `c`
     /// must not have a parent.
     fn place(&mut self, parent: Node, c: Node, before: Option<Node>, moves: bool, custom: bool) -> u8 {
         let p = &mut self.page;
@@ -261,9 +261,10 @@ impl<P: Pagina + 'static> Bridge<P> {
             return 0;
         }
         let deep = p.first_child(c).is_some();
+        let shadows = &self.shadows;
         let starts = |p: &P, x: Node| {
             let name = p.local_name(x);
-            matches!(name, "script" | "iframe" | "frame") || (custom && name.contains('-'))
+            matches!(name, "script" | "iframe" | "frame") || (custom && name.contains('-')) || shadows.contains_key(&x)
         };
         let mut look = false;
         if kind == Some(NodeKind::Element) && (deep || starts(p, c)) {
@@ -485,6 +486,24 @@ impl<P: Pagina + 'static> Bridge<P> {
                 out.insert(0, made);
                 list(out)
             }
+            // Is `n` far from any shadow tree: not in one, and neither it nor one of its ancestors has one?
+            Op::light => {
+                let mut x = n;
+                loop {
+                    if self.shadows.contains_key(&x) {
+                        return Ok(V::Bool(false));
+                    }
+                    match p.parent(x) {
+                        Some(y) => x = y,
+                        None => return Ok(V::Bool(!self.hosts.contains_key(&x))),
+                    }
+                }
+            }
+            // (node, outer, then for each shadow root to be written: its element, the root, the opening tag)
+            Op::htmlShadow => {
+                let shadows: Vec<(Node, Node, String)> = (2..a.len()).step_by(3).filter_map(|i| Some((node(a, i)?, node(a, i + 1)?, text(a, i + 2).to_string()))).collect();
+                V::String(serialize::html_with(p, n, flag(a, 1), &shadows))
+            }
             // How many nodes are below `n`.
             Op::size => {
                 let (mut k, mut x) = (0u32, next_in_tree(p, n, n));
@@ -535,7 +554,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::closest => {
                 let Some(l) = self.selector(text(a, 1)) else { return Ok(V::Bool(false)) };
-                let cx = Ctx::new(Some(n), self.target_of(n), self.focus);
+                let cx = Ctx::new(Some(n), self.target_of(n), &self.focus);
                 let mut x = Some(n);
                 while let Some(y) = x.filter(|y| self.page.kind(*y) == Some(NodeKind::Element)) {
                     if l.matches(&self.page, y, &cx) {
@@ -613,12 +632,12 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::query => {
                 let Some(l) = self.selector(text(a, 1)) else { return Ok(V::Null) };
-                let cx = Ctx::new(Some(n), self.target_of(n), self.focus);
+                let cx = Ctx::new(Some(n), self.target_of(n), &self.focus);
                 list(l.select(&self.page, n, &cx, flag(a, 2)))
             }
             Op::matches => {
                 let Some(l) = self.selector(text(a, 1)) else { return Ok(V::Null) };
-                V::Bool(l.matches(&self.page, n, &Ctx::new(node(a, 2).or(Some(n)), self.target_of(n), self.focus)))
+                V::Bool(l.matches(&self.page, n, &Ctx::new(node(a, 2).or(Some(n)), self.target_of(n), &self.focus)))
             }
             Op::byTag => {
                 // (root, qualified name): getElementsByTagName; (root, local, namespace or null for any, true): …NS.
@@ -993,8 +1012,11 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Undefined
             }
             Op::focus => {
-                self.focus = node(a, 0);
-                p.focused(self.focus);
+                // (node or null, then each host: its number, does it delegate)
+                let at = node(a, 0);
+                let hosts = (1..a.len()).step_by(2).filter_map(|i| Some((node(a, i)?, flag(a, i + 1)))).collect();
+                self.focus = Rc::new(selectors::Focused { at, hosts });
+                p.focused(at);
                 V::Undefined
             }
             Op::marks => {
@@ -1064,6 +1086,8 @@ impl<P: Pagina> Bridge<P> {
 /// A page with its scripts: one JavaScript engine over one [`Pagina`].
 pub struct Page<P: Pagina + 'static> {
     engine: Engine<Bridge<P>>,
+    /// The parser is filling a shadow root written in the page (`shadowrootmode`).
+    declared: bool,
 }
 
 impl<P: Pagina + 'static> Page<P> {
@@ -1074,7 +1098,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: None, modules: ImportMap::default(), local: Local::default() }, limits);
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), modules: ImportMap::default(), local: Local::default() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
             None => cache.insert(engine.compile_prelude(&prelude())?).clone(),
@@ -1086,7 +1110,7 @@ impl<P: Pagina + 'static> Page<P> {
         for f in hooks {
             engine.keep_alive(f);
         }
-        Ok(Page { engine })
+        Ok(Page { engine, declared: false })
     }
 
     pub fn page(&self) -> &P {
@@ -1167,7 +1191,12 @@ impl<P: Pagina + 'static> Page<P> {
             let stop = self.page_mut().parser_resume(doc);
             self.parsed();
             match stop {
-                ParserStop::End => break,
+                ParserStop::End => {
+                    if self.declared {
+                        self.declared = self.hook("parsed", &[list(Vec::new()), V::Bool(true)]) == V::Bool(true);
+                    }
+                    break;
+                }
                 ParserStop::Script(n) => {
                     if self.hook("prepare", &[V::Number(n as f64)]) == V::Bool(true) {
                         let module = self.is_module(n);
@@ -1203,12 +1232,12 @@ impl<P: Pagina + 'static> Page<P> {
             new.retain(|&n| {
                 p.kind(n) == Some(NodeKind::Element)
                     && (matches!(p.local_name(n), "iframe" | "frame")
-                        || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || (watch == 1 && a.local == "is"))
+                        || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || a.local == "shadowrootmode" || (watch == 1 && a.local == "is"))
                         || (watch == 1 && p.local_name(n).contains('-')))
             });
         }
-        if !new.is_empty() {
-            self.hook("parsed", &[list(new)]);
+        if !new.is_empty() || self.declared {
+            self.declared = self.hook("parsed", &[list(new)]) == V::Bool(true);
         }
     }
 

@@ -406,7 +406,7 @@ function plainStep(e, event, path, i, capture, type, legacy) {
 /** DOM "dispatch": false when the event was canceled. */
 function dispatch(s, target, event, targetOverride) {
   const e = S(event), shadows = X.shadowsUsed;
-  if (!shadows && s.host === undefined) return dispatchPlain(s, target, event, e, targetOverride);
+  if (s.host === undefined && (!shadows || ((s.id === undefined || hLight(s.id)) && (e.relatedTarget ?? null) === null))) return dispatchPlain(s, target, event, e, targetOverride);
   e.dispatching = true;
   let activation = null, clear = false;
   const related = retarget(e.relatedTarget ?? null, target);

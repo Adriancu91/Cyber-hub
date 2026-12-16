@@ -367,8 +367,8 @@ class Element extends Node {
     const context = hKind(p) === ELEMENT ? S(wrap(p)) : S(S(wrap(hOwner(s.id))).self.createElement('body'));
     replaceChild(S(wrap(p)), parseFragment(context, t), s);
   }
-  getHTML() { const s = E(this); return hHtml(s.id, false); }
-  setHTMLUnsafe(v) { this.innerHTML = v; }
+  getHTML(options = undefined) { return htmlWithShadows(E(this), options); }
+  setHTMLUnsafe(v) { if (arguments.length < 1) few(1, arguments.length); const s = E(this); setUnsafe(s, s.ns === HTML && s.local === 'template' ? S(wrap(hContent(s.id))) : s, str(v)); }
   getBoundingClientRect() {
     const r = hRects(E(this).id);
     if (r.length === 0) return new DOMRect(0, 0, 0, 0);
@@ -456,15 +456,27 @@ class ShadowRoot extends DocumentFragment {
   get serializable() { return S(this).serializable; }
   get innerHTML() { return hHtml(N(this).id, false); }
   set innerHTML(v) { const s = N(this); replaceAll(parseFragment(S(s.host), strNullEmpty(v)), s); }
-  get activeElement() { return null; }
-  getHTML() { return hHtml(N(this).id, false); }
-  setHTMLUnsafe(v) { this.innerHTML = v; }
+  get activeElement() {
+    const s = N(this), a = docState(s).active;
+    if (!a || !connected(a)) return null;
+    const x = retarget(a.self, this);
+    return S(x).id !== undefined && rootState(S(x)) === s ? x : null;
+  }
+  getHTML(options = undefined) { return htmlWithShadows(N(this), options); }
+  setHTMLUnsafe(v) { if (arguments.length < 1) few(1, arguments.length); const s = N(this); setUnsafe(S(s.host), s, str(v)); }
 }
 handlerAccessors(ShadowRoot.prototype, ['slotchange']);
 idl(ShadowRoot);
 function attachShadow(s, init) {
   if (s.ns !== HTML || !(SHADOW_HOSTS.has(s.local) || validCustomName(s.local))) fail('NotSupportedError', 'This element cannot have a shadow root');
-  if (s.shadow) fail('NotSupportedError', 'The element already has a shadow root');
+  if (s.shadow) {
+    // A root written in the page is given, once, to the script that asks for one of the same kind.
+    const r = S(s.shadow);
+    if (!r.declarative || r.mode !== init.mode) fail('NotSupportedError', 'The element already has a shadow root');
+    r.declarative = false;
+    replaceAll(null, r);
+    return s.shadow;
+  }
   const id = hShadow(s.id);
   if (id === null) fail('NotSupportedError', 'Shadow roots are not available');
   X.shadowsUsed = true;
@@ -473,6 +485,63 @@ function attachShadow(s, init) {
   s.shadow = r;
   return r;
 }
+// Shadow roots written in HTML: `<template shadowrootmode="open">`.
+
+/** Moves all children of the node `from` to the end of `to` (state). */
+function moveInto(from, to) {
+  const ids = hChildren(from);
+  if (ids.length === 0) return;
+  const doc = hOwner(to.id);
+  for (const id of ids) { hRemove(id); if (hOwner(id) !== doc) hAdopt(id, doc); hInsert(to.id, id, null); }
+  X.version++;
+  inserted(ids, to);
+}
+/** The template `id` becomes the shadow root of its parent; false = it stays a template. */
+function declareShadow(id, filled = false) {
+  const p = hParent(id), mode = lower(hAttr(id, 'shadowrootmode') ?? '');
+  if ((mode !== 'open' && mode !== 'closed') || p === null || hKind(p) !== ELEMENT) return false;
+  const host = S(wrap(p)), def = X.customElementsUsed ? customNames.get(host.is ?? host.local) : undefined;
+  if (host.ns !== HTML || host.shadow || def?.noShadow || !(SHADOW_HOSTS.has(host.local) || validCustomName(host.local))) return false;
+  const slots = lower(hAttr(id, 'shadowrootslotassignment') ?? 'named');
+  const has = (k) => hAttr(id, k) !== null, content = hContent(id);
+  const root = S(attachShadow(host, { mode, delegatesFocus: has('shadowrootdelegatesfocus'), slotAssignment: slots === 'manual' ? slots : 'named', clonable: has('shadowrootclonable'), serializable: has('shadowrootserializable') }));
+  root.declarative = true;
+  root.forInternals = true;
+  hRemove(id);
+  if (content !== null) { moveInto(content, root); if (!filled) X.declared.push([content, root]); }
+  return true;
+}
+/** All of them in a tree that is complete. */
+function declareAll(id) {
+  for (const t of hByTag(id, 'template', HTML, true)) {
+    if (hAttr(t, 'shadowrootmode') !== null) { const p = hParent(t); if (declareShadow(t, true)) { declareAll(S(S(wrap(p)).shadow).id); continue; } }
+    const c = hContent(t);
+    if (c !== null) declareAll(c);
+  }
+}
+function setUnsafe(context, target, text) {
+  const f = parseFragment(context, text);
+  declareAll(f.id);
+  replaceAll(f, target);
+}
+/** getHTML: with the shadow roots asked for. */
+function htmlWithShadows(s, options) {
+  const d = dict(options), all = !!d.serializableShadowRoots, given = d.shadowRoots === undefined ? [] : Array.from(d.shadowRoots), list = [];
+  for (const r of given) if (!branded(r) || !S(r).host) throw new TypeError('not a ShadowRoot');
+  const look = (id) => {
+    for (const x of inclusiveDescendants(id)) {
+      const w = wrappers[x], r = w && S(w).shadow;
+      if (!r) continue;
+      const t = S(r);
+      if (!(all && t.serializable) && !given.includes(r)) continue;
+      list.push(x, t.id, `<template shadowrootmode="${t.mode}"${t.delegatesFocus ? ' shadowrootdelegatesfocus=""' : ''}${t.serializable ? ' shadowrootserializable=""' : ''}${t.slotAssignment === 'manual' ? ' shadowrootslotassignment="manual"' : ''}${t.clonable ? ' shadowrootclonable=""' : ''}>`);
+      look(t.id);
+    }
+  };
+  if (X.shadowsUsed && (all || given.length)) look(s.id);
+  return hHtmlShadow(s.id, false, ...list);
+}
+
 /** The slot a node is shown in, or null (named assignment). */
 function assignedSlot(s) {
   if (!X.shadowsUsed || s.id === undefined || (s.k !== ELEMENT && s.k !== TEXT)) return null;
@@ -647,7 +716,7 @@ const commonElement = {
   get tabIndex() { const s = E(this), v = parseInt(hAttr(s.id, 'tabindex'), 10); return Number.isNaN(v) ? (focusable(s) ? 0 : -1) : v | 0; },
   set tabIndex(v) { changeAttr(E(this), null, null, 'tabindex', `${v | 0}`); },
   focus() { focusElement(E(this)); },
-  blur() { const s = E(this); if (docState(s).active === s) focusElement(null, docState(s)); },
+  blur() { const s = E(this), a = docState(s).active; if (a && (a === s || (s.shadow && S(s.shadow).delegatesFocus && includesShadow(S(s.shadow), a)))) focusElement(null, docState(s)); },
 };
 
 class HTMLElement extends Element {
@@ -835,6 +904,13 @@ member(HTMLTemplateElement, {
     }
     return c;
   },
+});
+reflect(HTMLTemplateElement, 'shadowRootDelegatesFocus? shadowRootClonable? shadowRootSerializable?');
+member(HTMLTemplateElement, {
+  get shadowRootMode() { const v = lower(hAttr(E(this).id, 'shadowrootmode') ?? ''); return v === 'open' || v === 'closed' ? v : ''; },
+  set shadowRootMode(v) { changeAttr(E(this), null, null, 'shadowrootmode', str(v)); },
+  get shadowRootSlotAssignment() { return lower(hAttr(E(this).id, 'shadowrootslotassignment') ?? '') === 'manual' ? 'manual' : 'named'; },
+  set shadowRootSlotAssignment(v) { changeAttr(E(this), null, null, 'shadowrootslotassignment', str(v)); },
 });
 member(HTMLSlotElement, {
   assignedNodes(options) { const s = E(this), l = slotNodes(s); return l.length === 0 && dict(options).flatten ? wrapAll(hChildren(s.id)).filter((n) => S(n).k === ELEMENT || S(n).k === TEXT) : l; },
@@ -1290,12 +1366,32 @@ function clickElement(s, from) {
 }
 const FOCUSABLE = new Set(['button', 'input', 'select', 'textarea', 'iframe', 'summary']);
 const focusable = (s) => s.ns === HTML && ((FOCUSABLE.has(s.local) && !isDisabled(s)) || ((s.local === 'a' || s.local === 'area') && hAttr(s.id, 'href') !== null));
+/** The first thing inside the shadow tree of `s` that can have the focus (`delegatesFocus`). */
+function focusInside(s) {
+  let first = null;
+  for (const id of hElements(S(s.shadow).id)) {
+    const x = S(wrap(id)), able = x.shadow && S(x.shadow).delegatesFocus ? focusInside(x) : canFocus(x) ? x : null;
+    if (able === null) continue;
+    if (hAttr(id, 'autofocus') !== null) return able;
+    first ??= able;
+  }
+  return first;
+}
+const canFocus = (s) => focusable(s) || hAttr(s.id, 'tabindex') !== null || hAttr(s.id, 'contenteditable') !== null;
 function focusElement(s, doc = docState(s)) {
-  if (s && (!connected(s) || !(focusable(s) || hAttr(s.id, 'tabindex') !== null || hAttr(s.id, 'contenteditable') !== null))) return;
+  if (s && s.shadow && S(s.shadow).delegatesFocus) {
+    const a = doc.active;
+    if (a && includesShadow(S(s.shadow), a)) return;
+    s = focusInside(s);
+    if (s === null) return;
+  }
+  if (s && (!connected(s) || !canFocus(s))) return;
   const old = doc.active ?? null;
   if (old === s) return;
   doc.active = s;
-  hFocus(s ? s.id : null);
+  const hosts = [];
+  if (s && X.shadowsUsed) for (let r = rootState(s); r.host; r = rootState(S(r.host))) hosts.push(S(r.host).id, !!r.delegatesFocus);
+  hFocus(s ? s.id : null, ...hosts);
   X.focused = doc;
   const fire = (x, type, bubbles, other) => dispatch(x, x.self, makeEvent(FocusEvent, type, { bubbles, composed: true, relatedTarget: other ? other.self : null }));
   if (old) commitChange(old);

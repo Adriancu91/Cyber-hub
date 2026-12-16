@@ -191,7 +191,7 @@ class Document extends Node {
   execCommand() { D(this); return false; } queryCommandEnabled() { return false; } queryCommandState() { return false; } queryCommandSupported() { return false; } queryCommandValue() { return ''; }
   get hidden() { return !D(this).view; }
   get visibilityState() { return D(this).view ? 'visible' : 'hidden'; }
-  get activeElement() { const s = D(this), a = s.active; return a && connected(a) ? a.self : this.body ?? this.documentElement; }
+  get activeElement() { const s = D(this), a = s.active; return a && connected(a) ? retarget(a.self, this) : this.body ?? this.documentElement; }
   get scrollingElement() { return this.documentElement; }
   get fullscreenEnabled() { D(this); return false; }
   get fullscreenElement() { D(this); return null; }
@@ -202,7 +202,7 @@ class Document extends Node {
   close() { D(this); }
   write(...text) { writeDocument(D(this), text.map(str).join('')); }
   writeln(...text) { writeDocument(D(this), `${text.map(str).join('')}\n`); }
-  static parseHTMLUnsafe(html) { if (arguments.length < 1) few(1, arguments.length); return parseHtmlDocument(str(html)); }
+  static parseHTMLUnsafe(html) { if (arguments.length < 1) few(1, arguments.length); const d = parseHtmlDocument(str(html)); declareAll(S(d).id); return d; }
 }
 mixin([Document], parentMixin);
 idl(Document, { unscopables: PARENT_NODE });

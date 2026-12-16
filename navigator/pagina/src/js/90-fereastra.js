@@ -464,11 +464,13 @@ constructorFor('Option', ([text = '', value, defaultSelected = false, selected =
 
 const fireOn = (target, type, init) => dispatch(S(target), target, makeEvent(Event, type, init));
 /** Nodes the parser has put into the page since the last time (only those that somebody here waits for). */
-function parsed(ids) {
+function parsed(ids, end) {
   X.version++;
+  fillDeclared(end);
   for (const id of ids) {
     const p = hParent(id);
     if (p === null) continue;
+    if (hKind(id) === ELEMENT && hName(id)[2] === 'template' && hAttr(id, 'shadowrootmode') !== null && declareShadow(id)) continue;
     if (X.observing) queueTree(S(wrap(p)), [wrap(id)], [], wrap(hPrev(id)), wrap(hNext(id)));
     if (hKind(id) !== ELEMENT) continue;
     const s = S(wrap(id));
@@ -476,6 +478,12 @@ function parsed(ids) {
     if (X.customElementsUsed && connected(s)) upgradeIfDefined(id);
     if ((s.local === 'iframe' || s.local === 'frame') && connected(s)) createFrame(s);
   }
+  return X.declared.length > 0;
+}
+/** What the parser has put since the last time into templates that became shadow roots. */
+function fillDeclared(end) {
+  for (const [content, root] of X.declared) moveInto(content, root);
+  if (end) X.declared.length = 0;
 }
 /** The element named by the address's fragment (`:target`). */
 function findTarget(d) {
