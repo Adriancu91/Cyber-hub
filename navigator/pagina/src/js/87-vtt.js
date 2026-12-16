@@ -118,7 +118,7 @@ function vttTimes(line, name, regions) {
     const key = w.slice(0, i), v = w.slice(i + 1), comma = v.indexOf(','), [first, second] = comma < 0 ? [v, null] : [v.slice(0, comma), v.slice(comma + 1)];
     if (key === 'region') s.region = regions.findLast((r) => r.id === v) ?? null;
     else if (key === 'vertical') { if (v === 'rl' || v === 'lr') s.vertical = v; } else if (key === 'line') {
-      const part = first.endsWith('%') ? vttPart(first) : /^-?\d+(?:\.\d+)?$/.test(first) ? parseFloat(first) : null;
+      const part = first.endsWith('%') ? vttPart(first) : /^-?\d+(?:\.\d+)?$/.test(first) ? parseFloat(first) + 0 : null;
       if (part === null || (second !== null && !['start', 'center', 'end'].includes(second))) continue;
       if (second !== null) s.lineAlign = second;
       s.line = part;
@@ -172,5 +172,6 @@ function cueNodes(text) {
     top().node.append(e);
     open.push({ name, node: e });
   }
+  if (text === '') out.append(document.createTextNode(''));
   return out;
 }

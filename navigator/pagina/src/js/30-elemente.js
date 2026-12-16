@@ -1426,7 +1426,7 @@ function formAttribute(el, local, old, value) {
   if (ALL && ((el.local === 'video' && local === 'poster') || (el.local === 'input' && local === 'src')) && connected(el)) otherPicture(el);
   if (el.local === 'link' && ['href', 'rel', 'disabled', 'type', 'as', 'crossorigin', 'media', 'imagesrcset', 'imagesizes'].includes(local)) { if (local === 'href' || local === 'rel') { el.loaded = false; el.sheet = null; } linkChanged(el); }
   if (ALL && MEDIA_NAMES.has(el.local)) {
-    if (isMedia(el)) { if (local === 'src' && value !== null && el.media?.source == null) mediaLoad(el); else if (local === 'muted' && old === null) mediaOf(el, false); } else if (el.local === 'track' && local === 'src') trackSource(el);
+    if (isMedia(el)) { if (local === 'src' && value !== null && el.media?.source == null) mediaLoad(el); } else if (el.local === 'track' && local === 'src') trackSource(el);
   }
   if (local === 'blocking' && el.local === 'link' && connected(el) && blocksRender(el)) linkBlocks(el);
   if (el.local === 'canvas' && (local === 'width' || local === 'height') && canvasParts) canvasParts.resetDrawing(el);

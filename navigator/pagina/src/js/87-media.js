@@ -9,15 +9,17 @@ const MEDIA_PARTS = 'audio video source track', MEDIA_NAMES = new Set(MEDIA_PART
 const mediaNear = (s) => MEDIA_NAMES.has(s.local) || hByTags(s.id, MEDIA_PARTS).length > 0;
 
 /** The player behind an element, made when it is first needed. */
-function mediaOf(s, muted = hAttr(s.id, 'muted') !== null) {
+function mediaOf(s) {
   if (s.media) return s.media;
   X.mediaUsed = true;
   return (s.media = {
     s, network: MEDIA_EMPTY, ready: 0, error: null, url: '', source: null, paused: true, ended: false, seeking: false, autoplaying: true,
-    duration: NaN, w: 0, h: 0, video: false, at: 0, since: 0, start: 0, rate: 1, usual: 1, pitch: true, volume: 1, muted, played: [], from: null,
-    waiting: [], promised: [], gen: 0, pick: 0, seek: 0, tick: null, told: 0, marched: null, tracks: [], list: null, chosen: false, sink: '', stopFetch: null, letGo: null, next: null,
+    duration: NaN, w: 0, h: 0, video: false, at: 0, since: 0, start: 0, rate: 1, usual: 1, pitch: true, volume: 1, hush: null, played: [], from: null,
+    waiting: [], promised: [], gen: 0, pick: 0, seek: 0, tick: null, told: 0, marched: null, tracks: [], list: null, sink: '', stopFetch: null, letGo: null, next: null,
   });
 }
+/** Silent: as a script has said, else as the attribute says. */
+const silent = (m) => m.hush ?? hAttr(m.s.id, 'muted') !== null;
 const V_ = (o) => { const s = E(o); if (!isMedia(s)) throw new TypeError('Illegal invocation'); return mediaOf(s); };
 const tellMedia = (s, type) => dispatch(s, s.self, makeEvent(Event, type));
 /** A task of the element; `load()` forgets those still waiting. */
@@ -48,7 +50,7 @@ function mediaTurn(m, at = mediaAt(m)) {
   m.since = hNow();
   m.runs = moving(m);
   if (m.runs) m.from = at;
-  if (m.ready > 0) hMedia('now', m.s.id, m.runs, at, m.rate, m.muted ? 0 : m.volume);
+  if (m.ready > 0) hMedia('now', m.s.id, m.runs, at, m.rate, silent(m) ? 0 : m.volume);
   mediaPlan(m);
 }
 function addRange(l, a, b) {
@@ -143,19 +145,20 @@ function pickMedia(m) {
   holdMedia(m);
   microtask(() => {
     if (!here()) return;
-    if (!m.chosen) chooseTracks(m);
     const own = m.source !== null ? m.source : hAttr(s.id, 'src');
     const first = own === null ? mediaSources(s)[0] : undefined;
     if (own === null && first === undefined) { m.network = MEDIA_EMPTY; unholdMedia(m); return; }
     m.network = MEDIA_LOADING;
     mediaEvent(m, 'loadstart');
-    const failed = () => mediaTask(m, () => {
+    const failed = () => {
       m.error = mediaError(4, 'The file cannot be brought, or is of no kind that can be played');
       m.network = MEDIA_NOTHING;
-      refusePlay(takePromises(m), 'NotSupportedError', 'No file that can be played');
-      tellMedia(s, 'error');
-      unholdMedia(m);
-    });
+      mediaTask(m, () => {
+        refusePlay(takePromises(m), 'NotSupportedError', 'No file that can be played');
+        tellMedia(s, 'error');
+        unholdMedia(m);
+      });
+    };
     if (m.source !== null) {
       m.url = '';
       if (S(m.source).stream) { streamArrived(m); return; }
@@ -169,7 +172,8 @@ function pickMedia(m) {
     } else trySource(m, S(wrap(first)), here);
   });
 }
-const mediaSources = (s) => elementChildren(s).filter((id) => hName(id)[2] === 'source' && hName(id)[0] === HTML);
+const isSource = (id) => hName(id)[2] === 'source' && S(wrap(id)).ns === HTML;
+const mediaSources = (s) => elementChildren(s.id).filter(isSource);
 /** One `<source>`, then the next. */
 function trySource(m, c, here) {
   const { s } = m, src = hAttr(c.id, 'src'), type = hAttr(c.id, 'type'), media = hAttr(c.id, 'media');
@@ -186,7 +190,7 @@ function trySource(m, c, here) {
 function nextSource(m, c, here) {
   // After this one, wherever it is now; one taken away leaves its place (`m.after`).
   let id = c.gap !== undefined ? c.gap : hNext(c.id);
-  for (; id !== null; id = hNext(id)) if (hKind(id) === ELEMENT && hName(id)[2] === 'source' && hName(id)[0] === HTML) break;
+  for (; id !== null; id = hNext(id)) if (hKind(id) === ELEMENT && isSource(id)) break;
   c.gap = undefined;
   if (id !== null) { m.network = MEDIA_LOADING; trySource(m, S(wrap(id)), here); return; }
   m.network = MEDIA_NOTHING;
@@ -260,8 +264,8 @@ function mediaReady(m) {
 }
 /** A `MediaStream`: it has no end. */
 function streamArrived(m) { mediaTask(m, () => { m.duration = Infinity; tellMedia(m.s, 'durationchange'); m.ready = 1; mediaEvent(m, 'loadedmetadata'); mediaTurn(m, 0); mediaTask(m, () => { m.ready = 2; tellMedia(m.s, 'loadeddata'); unholdMedia(m); mediaReady(m); }); }); }
-const mayPlay = (m) => m.muted || m.volume === 0 || hSound(0, 'allowed') || !!X.everByUser || !!X.byUser;
-function playingNow(m) { const l = takePromises(m); promiseTask(m, () => { if (m.ready > 0) tellMedia(m.s, 'playing'); for (const p of l) p.resolve(); }); }
+const mayPlay = (m) => silent(m) || m.volume === 0 || hSound(0, 'allowed') || !!X.everByUser || !!X.byUser;
+function playingNow(m) { marchOn(m, true); const l = takePromises(m); promiseTask(m, () => { if (m.ready > 0) tellMedia(m.s, 'playing'); for (const p of l) p.resolve(); }); }
 function mediaPause(m) {
   m.autoplaying = false;
   if (m.paused) return;
@@ -279,7 +283,7 @@ function mediaCame(s) {
   if (isMedia(s)) {
     const m = mediaOf(s);
     if (m.network === MEDIA_EMPTY && (hAttr(s.id, 'src') !== null || mediaSources(s).length)) hAttr(s.id, 'src') !== null ? mediaLoad(s) : pickMedia(m);
-    for (const id of elementChildren(s)) if (hName(id)[2] === 'track') trackCame(S(wrap(id)));
+    for (const id of elementChildren(s.id)) if (hName(id)[2] === 'track') trackCame(S(wrap(id)));
     return;
   }
   const up = hParent(s.id), p = up === null ? null : S(wrap(up));
@@ -343,7 +347,7 @@ member(HTMLMediaElement, {
   get defaultPlaybackRate() { return V_(this).usual; }, set defaultPlaybackRate(v) { const m = V_(this), n = goodRate(v); if (n !== m.usual) { m.usual = n; mediaEvent(m, 'ratechange'); } },
   get playbackRate() { return V_(this).rate; }, set playbackRate(v) { const m = V_(this), n = goodRate(v); if (n !== m.rate) { const at = mediaAt(m); m.rate = n; m.since = hNow(); m.at = at; mediaTurn(m, at); mediaEvent(m, 'ratechange'); } },
   get preservesPitch() { return V_(this).pitch; }, set preservesPitch(v) { V_(this).pitch = !!v; },
-  get ended() { const m = V_(this); return m.ended && m.ready > 0; },
+  get ended() { const m = V_(this); return m.ended && m.ready > 0 && hAttr(m.s.id, 'loop') === null; },
   play() {
     let m;
     try { m = V_(this); } catch (e) { return Promise.reject(e); }
@@ -365,7 +369,7 @@ member(HTMLMediaElement, {
   },
   pause() { const m = V_(this); if (m.network === MEDIA_EMPTY) pickMedia(m); mediaPause(m); },
   get volume() { return V_(this).volume; }, set volume(v) { const m = V_(this), n = plainNumber(v); if (n < 0 || n > 1) fail('IndexSizeError', 'The volume is between 0 and 1'); if (n !== m.volume) { m.volume = n; mediaTurn(m); mediaEvent(m, 'volumechange'); } },
-  get muted() { return V_(this).muted; }, set muted(v) { const m = V_(this); if (!!v !== m.muted) { m.muted = !!v; mediaTurn(m); mediaEvent(m, 'volumechange'); } },
+  get muted() { return silent(V_(this)); }, set muted(v) { const m = V_(this), was = silent(m); m.hush = !!v; if (!!v !== was) { mediaTurn(m); mediaEvent(m, 'volumechange'); } },
   get textTracks() { return tracksOf(V_(this)); },
   addTextTrack(kind, label = '', language = '') {
     if (arguments.length < 1) few(1, arguments.length);
@@ -376,7 +380,7 @@ member(HTMLMediaElement, {
     return t;
   },
   get sinkId() { return V_(this).sink; },
-  get controlsList() { const { s } = V_(this); return tokenList(s, 'controlslist', ['nodownload', 'nofullscreen', 'noremoteplayback']); }, set controlsList(v) { V_(this); changeAttr(E(this), null, null, 'controlslist', str(v)); },
+  get controlsList() { const { s } = V_(this); return tokenList(s, 'controlslist', ['nodownload', 'nofullscreen', 'noplaybackrate', 'noremoteplayback']); }, set controlsList(v) { V_(this); changeAttr(E(this), null, null, 'controlslist', str(v)); },
   get disableRemotePlayback() { return hAttr(V_(this).s.id, 'disableremoteplayback') !== null; }, set disableRemotePlayback(v) { V_(this); if (v) changeAttr(E(this), null, null, 'disableremoteplayback', ''); else dropAttr(E(this), null, 'disableremoteplayback'); },
 });
 idl(HTMLMediaElement, { constants: { NETWORK_EMPTY: 0, NETWORK_IDLE: 1, NETWORK_LOADING: 2, NETWORK_NO_SOURCE: 3, HAVE_NOTHING: 0, HAVE_METADATA: 1, HAVE_CURRENT_DATA: 2, HAVE_FUTURE_DATA: 3, HAVE_ENOUGH_DATA: 4 } });
@@ -425,7 +429,7 @@ const cueList = (of, items) => makeList(TextTrackCueList.prototype, cueListHandl
 /** The tracks in their order: those of `<track>` elements as they are in the page, then the others as they came. */
 function mediaTracks(m) {
   const own = m.tracks.filter((t) => t.el), place = new Map();
-  if (own.length > 1) elementChildren(m.s).forEach((id, i) => place.set(id, i));
+  if (own.length > 1) elementChildren(m.s.id).forEach((id, i) => place.set(id, i));
   return [...own.sort((a, b) => place.get(a.el.id) - place.get(b.el.id)), ...m.tracks.filter((t) => !t.el)].map((t) => t.self);
 }
 const trackItems = (s) => mediaTracks(s.m), trackListHandler = listHandler({ items: trackItems });
@@ -472,7 +476,7 @@ function trackCame(s) {
   const m = mediaOf(S(wrap(hParent(s.id)))), t = ownTrack(s);
   if (t.m === m) return;
   putTrack(m, t);
-  microtask(() => { if (t.m === m && !m.chosen) chooseTracks(m); });
+  addTimer(() => { if (t.m === m) chooseTracks(m); }, 0, false, []);
   trackLoad(s);
 }
 /** "Start the track processing model". */
@@ -512,7 +516,8 @@ function trackLoad(s) {
 }
 /** `src` of a `<track>` got another value: what it had brought is forgotten at once. */
 function trackSource(s) {
-  const t = ownTrack(s);
+  const t = ownTrack(s), src = hAttr(s.id, 'src');
+  if (t.loaded === 2 && src && docResolve(src, docState(s)) === t.url) return;
   t.stop?.(); t.stop = null;
   for (const c of t.cues.slice()) dropCue(t, c);
   t.url = undefined; t.loaded = 0; t.pending = false;
@@ -533,11 +538,12 @@ function marchOn(m, jumped) {
     const t = S(self);
     if (t.mode === 'disabled') { for (const c of t.cues) S(c).active = false; continue; }
     for (const c of t.cues) {
-      const s = S(c), here = s.start <= at && s.end > at, missed = !here && !s.active && last !== null && s.start >= last && s.end <= at && s.start < at;
+      const s = S(c), here = s.start <= at && s.end > at, missed = !here && !s.active && last !== null && s.start >= last && s.end <= at && !(s.start === last && s.past === last);
       if (here === s.active && !missed) continue;
       if (here || missed) seen.push({ at: s.start, c, type: 'enter', t });
       if (!here) { seen.push({ at: Math.max(s.start, s.end), c, type: 'exit', t }); if (s.pauses && !jumped) stop = true; }
       s.active = here;
+      s.past = at;
     }
   }
   if (seen.length === 0) return;
