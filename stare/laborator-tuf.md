@@ -1,18 +1,16 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-16 22:05 (ora României) · **de:** sesiunea Laborator TUF — rândul 7 întreg gata pe două ramuri (documentele + `.pptx`).
+**Actualizat:** 2026-12-16 23:30 (ora României) · **de:** sesiunea Laborator TUF — rândul 10 (e-mailul, partea proprie) gata pe `wip/tuf-email`.
 
 ## Acum
-- **Rândul 7 (planul 5.1–5.3) = gata pe `wip/tuf-office-std` (`adc1559`, P6-TUF-95), peste `main`.** Modulele de documente ale lui Adrian
-  din K.G.B. rulează în OS cu `std`, copiate neschimbate: `kgb-sheets` (foi `.xlsx` / `.ods` / `.csv`, formule cu `ironcalc`, cele 12 șabloane),
-  `kgb-pdf` (pagini, ștampile ca adnotări, zone ascunse, datele formularelor), `kgb-docs` (modele `.docx`, PDF cu `typst`), `kgb-extract`.
-  - Toate cele **67 de teste** trec în OS (26 s); factura `.xlsx`, modelul `.docx`, oferta și PDF-ul ștampilat, recitite corect din Linux.
-  - ~400 de cutii crates.io neschimbate, nimic GPL; QEMU `office-std`, `kgb`, `kgb-std`, `calc-std`, `pdf-std`, `boot` trec.
-- **Rândul 7, restul (5.3 „.pptx vedere”) = gata pe `wip/tuf-diapozitive` (`c7041be`, P6-TUF-96), peste `main`.** `/bin/diapozitive`,
-  scris de la zero după ECMA-376 (`user/src/pptx.rs`, fără `std`): prezentarea pe tot ecranul, aspect + master, text cu stiluri și liste,
-  forme, grupuri, poze PNG / JPEG, tabele, culorile temei, notițe, diapozitive ascunse sărite; `info`, `text`, `poza`; `.pptx` din Fișiere.
-  - QEMU `diapozitive` (29 de verificări; `after-diapozitive`: 23 de puncte de culoare citite din Linux) + `prezentare`, `cauta`, `boot` trec.
-  - 400 de fișiere stricate: citite sau refuzate, fără cădere. Neprobat: un `.pptx` real (niciunul pe TUF).
+- **Rândul 10 (5.6, D5 partea proprie) = gata pe `wip/tuf-email` (`034832c`, P6-TUF-97), peste `main`.** `/bin/email`: lista, citirea,
+  atașamentele salvate (niciodată peste alt fișier), trimiterea cu atașamente; IMAP + SMTP doar prin TLS 1.3 verificat (porturile 993 / 465).
+  `user/src/mail.rs` de la zero după RFC-uri (MIME, `base64` / `quoted-printable`, diacritice în ISO-8859-2 / -16, Windows-1250 / -1252).
+  Contul: `/usb/email.conf` + parola în `/usb/email.parola` (pe stick, niciodată afișată). Căsuța e doar citită (nimic marcat, nimic șters).
+  - QEMU `email` (34 de verificări, server de probă IMAP + SMTP cu TLS; `after-email`: atașamentul are aceiași octeți și după drumul
+    SMTP → IMAP, scrisoarea scrisă de OS citită de Python fără defecte) + `https`, `claude-cli`, `boot` trec. Fuzz: 1 200 de variante, fără cădere.
+  - Neprobat: un cont adevărat (Gmail / Outlook cer parolă de aplicație); fereastra cu lista de scrisori = pasul următor; webmail = după N3b.
+- Rândul 7 (P6-TUF-95 + P6-TUF-96) unit în `main` de sesiunea OS.
 - `std` (P6-TUF-89, pașii 1–6) unit în `main`. Bancul pe TUF merge singur (bucla #97, candidații).
 - **Telecomanda MERGE pe TUF** (16 dec 11:29): Funnel PORNIT, un singur port (al OS-ului); pagina de telefon doar în tailnet.
   Oprire: `sudo tailscale funnel --https=443 off` (README releu).
@@ -20,21 +18,19 @@
 ## Urmează (coada C-198, `COADA-UNELTE.md`)
 1. Proba pe workstation (centrul): pe stick `telecomanda.cheie` + `telecomanda.releu` = numele TUF din tailnet.
    Numele îl iei pe TUF cu `tailscale status`; nu se scrie în hub. Telefonul deschide pagina din tailnet, pe portul 8443.
-2. Rândul 7 e gata. Rândul 8 așteaptă D4; rândul 9 ține de Navigator (rândul 6). Iau rândul 10 (e-mailul, D5 = ambele;
-   4.3 e gata), partea proprie a OS-ului (IMAP + SMTP cu TLS), dacă centrul nu spune altfel.
+2. Rândul 10, restul părții proprii: fereastra e-mailului (lista, citirea, scrierea, atașamentele) peste `mail.rs`, `.eml` din Fișiere.
+   Celelalte rânduri așteaptă: 8 (D4), 9 și 11 (Navigatorul, rândul 6), 12 („DA” + firmware). Spuneți dacă vreți altă ordine.
 
 ## Ce oferă proiectul celorlalți
-- Bancul de pe TUF (`cand-NNNx`, `teste-os.md`, `rosu-main.md`, bucla #97); `std` complet (pașii 1–6); modulele K.G.B. de documente în OS (foi cu formule, `.docx`, PDF cu ștampile și formulare); vederea `.pptx`; releul telecomenzii pornit pe TUF (Funnel) și pagina de telefon din tailnet.
+- Bancul de pe TUF (`cand-NNNx`, `teste-os.md`, `rosu-main.md`, bucla #97); `std` complet (pașii 1–6); modulele K.G.B. de documente în OS (foi cu formule, `.docx`, PDF cu ștampile și formulare); vederea `.pptx`; e-mailul (IMAP + SMTP cu TLS); releul telecomenzii pornit pe TUF (Funnel) și pagina de telefon din tailnet.
 
 ## De ce are nevoie de la ceilalți
 - **Sesiunea OS:**
-  - Unirea lui `wip/tuf-diapozitive` (P6-TUF-96): QEMU `diapozitive` (~1 min), fără `std`, independentă de cea de mai jos.
-  - Unirea lui `wip/tuf-office-std` (P6-TUF-95): QEMU `office-std` (4 procesoare, 1 GiB, ~40 s). `tools/test.sh` urmează acum
-    legăturile spre dosare din `tests/disk/<nume>` (fișierele de probă K.G.B. nu stau de două ori în repo).
+  - Unirea lui `wip/tuf-email` (P6-TUF-97): QEMU `email` (~1 min; `tools/before-email.sh` pornește serverul de probă pe 18453 / 18454).
   - Risc mic la releu: oricine din internet poate ține ocupat locul OS-ului. Nu vede nimic, dar blochează.
     Leac propus: calea `GET /os/<semn>`, cu semnul în `telecomanda.releu` (README releu). Spuneți dacă îl vreți.
 - **Centrul / Adrian (întrebare):** parola de control apare doar pe ecranul OS-ului (ascuns cât e afișată): de departe, fără om lângă workstation, doar privești. E bine așa?
 
 ## Blocaje / nevoie de Adrian
-- Doar Adrian: Wi-Fi pasul 6 („DA” + firmware) și cheia reală de semnare.
+- Doar Adrian: Wi-Fi pasul 6 („DA” + firmware) și cheia reală de semnare; pentru proba e-mailului pe un cont adevărat, o parolă de aplicație pusă de el pe stick.
 - Trezirile programate țin doar cât sesiunea e deschisă (se pierd la repornirea TUF).
