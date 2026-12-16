@@ -1456,3 +1456,22 @@ function xhrDocument(s) {
   d.url = s.answer.url; d.contentType = m.essence; d.originOf = S(document);
   return d.self;
 }
+
+// ---- WebAssembly from the network (WebAssembly Web API)
+
+/** The bytes of a Response (or of the promise of one) that holds a module. */
+async function moduleBytes(source) {
+  const r = await source, s = branded(r) ? S(r) : null;
+  if (s === null || s.headers === undefined || s.statusText === undefined) throw new TypeError('The argument is not a Response');
+  if (s.type === 'opaque' || s.type === 'opaqueredirect' || s.type === 'error' || s.status < 200 || s.status > 299) throw new TypeError('The module did not arrive well');
+  if (lower(Response.prototype.__lookupGetter__('headers').call(r).get('content-type') ?? '') !== 'application/wasm') throw new TypeError("The module does not have the type 'application/wasm'");
+  return Response.prototype.arrayBuffer.call(r);
+}
+const { compile: compileWasm, instantiate: instantiateWasm } = WebAssembly;
+Object.assign(WebAssembly, {
+  async compileStreaming(source) { return compileWasm(await moduleBytes(source)); },
+  async instantiateStreaming(source, imports = undefined) {
+    if (imports !== undefined && (imports === null || typeof imports !== 'object' && typeof imports !== 'function')) throw new TypeError('The imports are not an object');
+    return instantiateWasm(await moduleBytes(source), imports);
+  },
+});
