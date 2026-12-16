@@ -132,16 +132,23 @@ function extract(ns, q, isElement) {
 
 const { liveRanges, liveIterators } = X;
 function eachLive(list, f) {
-  for (let i = 0; i < list.length; i++) { const r = list[i].deref(); if (r) f(r); }
+  for (let i = 0; i < list.length; i++) { const r = peek(list[i]); if (r) f(r); }
 }
+/** `f` for the live ranges that begin or end in one of these nodes. */
+function rangesIn(ids, f) { for (const r of among(liveRanges, ids)) f(r); }
 function trackLive(list, s) {
   if (list.length > X.rangePurge) {
+    const before = list.length;
     let j = 0;
-    for (const r of list) if (r.deref()) list[j++] = r;
+    for (const r of list) if (peek(r)) list[j++] = r;
     list.length = j;
-    X.rangePurge = Math.max(64, j * 2);
+    // Every change of the tree goes through them: those that nobody needs any more must not gather.
+    // (If the collector finds them all in use, it is not asked again soon.)
+    X.rangeAsked = j > before / 2 && !X.rangeAsked;
+    if (X.rangeAsked) collectSoon();
+    X.rangePurge = X.rangeAsked ? j + 64 : j > before / 2 ? j * 2 : j + 256;
   }
-  list.push(new WeakRef(s));
+  list.push(weakly(s));
 }
 
 // ---- changing the tree
@@ -234,7 +241,7 @@ function insertNode(node, parent, before, silent) {
   }
   if (before !== null && liveRanges.length) {
     const i = hIndex(before), n = ids.length;
-    eachLive(liveRanges, (r) => {
+    rangesIn([parent.id], (r) => {
       if (r.sc === parent.id && r.so > i) r.so += n;
       if (r.ec === parent.id && r.eo > i) r.eo += n;
     });
@@ -299,8 +306,9 @@ function removeNode(node, silent) {
   const parent = hParent(id);
   if (parent === null) return;
   if (liveRanges.length) {
-    const i = hIndex(id);
-    eachLive(liveRanges, (r) => {
+    const i = hIndex(id), below = hNodesIn(id);
+    below.push(parent);
+    rangesIn(below, (r) => {
       if (hContains(id, r.sc)) { r.sc = parent; r.so = i; } else if (r.sc === parent && r.so > i) r.so--;
       if (hContains(id, r.ec)) { r.ec = parent; r.eo = i; } else if (r.ec === parent && r.eo > i) r.eo--;
     });
@@ -654,7 +662,7 @@ class Node extends EventTarget {
       replaceData(t, length, 0, run.map(hData).join(''));
       for (const n of run) {
         const parent = hParent(n), i = hIndex(n), from = length;
-        eachLive(liveRanges, (r) => {
+        rangesIn([n, parent], (r) => {
           if (r.sc === n) { r.sc = id; r.so += from; } else if (r.sc === parent && r.so === i) { r.sc = id; r.so = from; }
           if (r.ec === n) { r.ec = id; r.eo += from; } else if (r.ec === parent && r.eo === i) { r.ec = id; r.eo = from; }
         });
@@ -884,7 +892,7 @@ function replaceData(s, offset, count, data) {
   hSetData(s.id, old.slice(0, offset) + data + old.slice(offset + count));
   if (liveRanges.length) {
     const id = s.id, n = data.length;
-    eachLive(liveRanges, (r) => {
+    rangesIn([id], (r) => {
       if (r.sc === id && r.so > offset) r.so = r.so <= offset + count ? offset : r.so + n - count;
       if (r.ec === id && r.eo > offset) r.eo = r.eo <= offset + count ? offset : r.eo + n - count;
     });
@@ -942,7 +950,7 @@ function splitText(s, offset) {
   if (parent !== null) {
     insertNode(added, S(wrap(parent)), hNext(s.id));
     const i = hIndex(s.id) + 1;
-    eachLive(liveRanges, (r) => {
+    rangesIn([s.id, parent], (r) => {
       if (r.sc === s.id && r.so > offset) { r.sc = added.id; r.so -= offset; } else if (r.sc === parent && r.so === i) r.so++;
       if (r.ec === s.id && r.eo > offset) { r.ec = added.id; r.eo -= offset; } else if (r.ec === parent && r.eo === i) r.eo++;
     });
@@ -1054,7 +1062,7 @@ function moveBefore(parent, node, child) {
   const oldParent = hParent(node.id);
   if (oldParent === null) fail('HierarchyRequestError');
   const previous = hPrev(node.id), next = hNext(node.id), i = hIndex(node.id);
-  eachLive(liveRanges, (r) => {
+  rangesIn([...hNodesIn(node.id), oldParent], (r) => {
     if (hContains(node.id, r.sc)) { r.sc = oldParent; r.so = i; } else if (r.sc === oldParent && r.so > i) r.so--;
     if (hContains(node.id, r.ec)) { r.ec = oldParent; r.eo = i; } else if (r.ec === oldParent && r.eo > i) r.eo--;
   });
@@ -1062,7 +1070,7 @@ function moveBefore(parent, node, child) {
   hRemove(node.id);
   if (before !== null) {
     const j = hIndex(before);
-    eachLive(liveRanges, (r) => { if (r.sc === parent.id && r.so > j) r.so++; if (r.ec === parent.id && r.eo > j) r.eo++; });
+    rangesIn([parent.id], (r) => { if (r.sc === parent.id && r.so > j) r.so++; if (r.ec === parent.id && r.eo > j) r.eo++; });
   }
   const newPrevious = before !== null ? hPrev(before) : hLast(parent.id);
   hInsert(parent.id, node.id, before);

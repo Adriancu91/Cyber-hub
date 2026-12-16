@@ -395,6 +395,10 @@ pub struct Vm {
     pub next_import: u32,
     /// Makes the object of a style sheet module (a function of the host's prelude: text, global object, address).
     pub sheet_maker: Option<ObjId>,
+    /// The weak collections and references met by the marking under way.
+    weak: Vec<ObjId>,
+    /// What a script got out of a `WeakRef`: it stays until the work of now ends ("KeepDuringJob").
+    pub kept: alloc::collections::BTreeSet<ObjId>,
     /// Pending Atomics.waitAsync calls.
     pub waits: Vec<crate::typed::AsyncWait>,
     /// IncrementModuleAsyncEvaluationCount.
@@ -538,6 +542,8 @@ impl Vm {
             imports: Vec::new(),
             next_import: 1,
             sheet_maker: None,
+            weak: Vec::new(),
+            kept: Default::default(),
             waits: Vec::new(),
             module_async_count: 0,
             tracks_rejections: false,
@@ -2086,6 +2092,7 @@ impl Vm {
     /// The next job to run, after looking at the asynchronous waits.
     pub fn next_job(&mut self) -> Option<crate::promise::Job> {
         crate::typed::poll_waits(self);
+        self.kept.clear();
         self.jobs.pop_front()
     }
 
@@ -6860,6 +6867,8 @@ impl Vm {
         vals.extend(self.last_thrown.iter().cloned());
         vals.extend(self.imports.iter().filter(|x| !self.released.contains(&x.realm)).map(|x| x.promise()));
         vals.extend(self.sheet_maker.map(Value::Obj));
+        vals.extend(self.kept.iter().copied().map(Value::Obj));
+        self.weak.clear();
         vals.extend(self.guards.values().flatten().copied().map(Value::Obj));
         vals.extend(self.rejected.iter().map(|x| Value::Obj(x.0)));
         vals.extend(self.handled_late.iter().map(|x| Value::Obj(x.0)));
@@ -6905,8 +6914,62 @@ impl Vm {
                 }
             }
             if vals.is_empty() && envs.is_empty() {
-                return;
+                // The values of a WeakMap live as long as their keys.
+                for o in &self.weak {
+                    if let Kind::WeakMap(m) = &self.obj(*o).kind {
+                        vals.extend(m.iter().filter(|(k, v)| matches!(v, Value::Obj(x) if !self.marked(*x)) && self.lives(k)).map(|(_, v)| v.clone()));
+                    }
+                }
+                if vals.is_empty() {
+                    return;
+                }
             }
+        }
+    }
+
+    fn marked(&self, o: ObjId) -> bool {
+        self.objects.get(o.0 as usize).is_some_and(|x| x.as_ref().is_some_and(|x| x.mark))
+    }
+
+    /// After the marking: is this value still there for those who hold it weakly?
+    fn lives(&self, v: &Value) -> bool {
+        match v {
+            Value::Obj(o) => self.marked(*o),
+            _ => true,
+        }
+    }
+
+    /// Takes out of the weak collections and references met by the last marking what `gone` says is gone.
+    fn forget_weak(&mut self, gone: &dyn Fn(&Self, &Value) -> bool) {
+        for o in core::mem::take(&mut self.weak) {
+            let dead: Vec<usize> = match &self.obj(o).kind {
+                Kind::WeakRef(v) if gone(self, v) => alloc::vec![0],
+                Kind::WeakMap(m) => m.entries().filter(|(_, (k, _))| gone(self, k)).map(|(i, _)| i).collect(),
+                Kind::WeakSet(s) => s.entries().filter(|(_, k)| gone(self, k)).map(|(i, _)| i).collect(),
+                Kind::FinReg { cells, .. } => cells.iter().enumerate().filter(|(_, c)| gone(self, &c.0)).map(|(i, _)| i).collect(),
+                _ => Vec::new(),
+            };
+            let tokens: Vec<usize> = match &self.obj(o).kind {
+                Kind::FinReg { cells, .. } => cells.iter().enumerate().filter(|(_, c)| gone(self, &c.2)).map(|(i, _)| i).collect(),
+                _ => Vec::new(),
+            };
+            let mut jobs = Vec::new();
+            match self.obj_mut(o).map(|o| &mut o.kind) {
+                Some(Kind::WeakRef(v)) if !dead.is_empty() => *v = Value::Undefined,
+                Some(Kind::FinReg { cells, cleanup }) => {
+                    for i in tokens {
+                        cells[i].2 = Value::Undefined;
+                    }
+                    for i in dead.iter().rev() {
+                        let (_, held, _) = cells.remove(*i);
+                        jobs.push(crate::promise::Job::Cleanup { cleanup: cleanup.clone(), held });
+                    }
+                }
+                Some(Kind::WeakMap(m)) if !dead.is_empty() => m.without(&dead, |(k, _)| crate::collections::hash_key(k)),
+                Some(Kind::WeakSet(s)) if !dead.is_empty() => s.without(&dead, crate::collections::hash_key),
+                _ => {}
+            }
+            self.jobs.extend(jobs.into_iter().rev());
         }
     }
 
@@ -6937,6 +7000,9 @@ impl Vm {
                     let obj = &self.objects[o.0 as usize];
                     if let Some(obj) = obj {
                         trace_object(obj, vals, envs);
+                        if matches!(obj.kind, Kind::WeakMap(_) | Kind::WeakSet(_) | Kind::WeakRef(_) | Kind::FinReg { .. }) {
+                            self.weak.push(o);
+                        }
                     }
                 }
                 continue;
@@ -6994,6 +7060,13 @@ impl Vm {
         }
         let empty: Vec<bool> = ids.iter().map(Vec::is_empty).collect();
         self.mark(&mut ids);
+        // Those of the groups that nobody uses are as good as gone: who holds them weakly must not find them again.
+        let dead: alloc::collections::BTreeSet<u32> = ids.iter().flatten().map(|o| o.0).collect();
+        if dead.is_empty() {
+            self.weak.clear();
+        } else {
+            self.forget_weak(&|_, v| matches!(v, Value::Obj(o) if dead.contains(&o.0)));
+        }
         for o in self.objects.iter_mut().flatten() {
             o.mark = false;
         }
@@ -7015,6 +7088,7 @@ impl Vm {
         self.allocs_since_gc = 0;
         self.released_now = 0;
         self.mark(&mut []);
+        self.forget_weak(&|vm, v| !vm.lives(v));
         // Released realms of which nothing was reached.
         for r in core::mem::take(&mut self.released) {
             if self.realm_alive(r) {
@@ -7388,6 +7462,51 @@ pub fn set_site(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Re
     if let (Some(g), Some(Value::Num(n))) = (args.first().and_then(slot_obj), args.get(1)) {
         vm.sites.insert(g, *n as u32);
     }
+    Ok(Value::Undefined)
+}
+
+/// `peek(weakRef)` of the prelude: what it refers to, without keeping it alive until the end of the work of now.
+pub fn peek(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    Ok(match args.first().and_then(slot_obj).map(|o| &vm.obj(o).kind) {
+        Some(Kind::WeakRef(v)) => v.clone(),
+        _ => Value::Undefined,
+    })
+}
+
+/// `weakly(object)` of the prelude: a `WeakRef` that does not keep it alive until the end of the work of now either.
+pub fn weakly(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let proto = vm.intr.weakref_proto;
+    Ok(Value::Obj(vm.alloc(Object::new(proto, Kind::WeakRef(args.first().cloned().unwrap_or(Value::Undefined))))))
+}
+
+/// `among(list, numbers)` of the prelude, for live ranges: `list` = WeakRefs to plain objects; gives back those whose
+/// `sc` or `ec` is one of the numbers. (Every change of a page's tree asks this, and there may be thousands of them.)
+pub fn among(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let items = |vm: &Vm, i: usize| match args.get(i).and_then(slot_obj).map(|o| &vm.obj(o).kind) {
+        Some(Kind::Array(v)) => v.clone(),
+        _ => Vec::new(),
+    };
+    let mut numbers: Vec<u32> = items(vm, 1).iter().filter_map(|v| if let Value::Num(n) = v { Some(*n as u32) } else { None }).collect();
+    numbers.sort_unstable();
+    let keys = [vm.key("sc"), vm.key("ec")];
+    let mut out = Vec::new();
+    if let Some(Kind::Array(list)) = args.first().and_then(slot_obj).map(|o| &vm.obj(o).kind) {
+        for r in list {
+            let Some(Kind::WeakRef(Value::Obj(o))) = slot_obj(r).map(|r| &vm.obj(r).kind) else { continue };
+            let props = &vm.obj(*o).props;
+            let hit = keys.iter().any(|k| matches!(props.get(k).map(|p| &p.slot), Some(Slot::Data(Value::Num(n))) if numbers.binary_search(&(*n as u32)).is_ok()));
+            if hit {
+                out.push(Value::Obj(*o));
+            }
+        }
+        vm.steps += list.len() as u64 / 16;
+    }
+    Ok(Value::Obj(vm.new_array(out)))
+}
+
+/// `collectSoon()` of the prelude: the collector runs as soon as it can.
+pub fn collect_soon(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    vm.allocs_since_gc = usize::MAX / 2;
     Ok(Value::Undefined)
 }
 

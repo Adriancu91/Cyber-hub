@@ -365,7 +365,7 @@ function parseHtmlDocument(text, url = S(document).url) {
   hParseDoc(s.id, text);
   s.url = url;
   X.version++;
-  markParsed(s.id, true, text);
+  markParsed(s.id, true);
   return s.self;
 }
 class DOMParser {
@@ -388,7 +388,7 @@ class DOMParser {
     s.contentType = t;
     s.url = S(document).url;
     X.version++;
-    markParsed(s.id, true, x);
+    markParsed(s.id, true);
     return s.self;
   }
 }

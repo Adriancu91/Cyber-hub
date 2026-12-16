@@ -317,7 +317,7 @@ impl<H: Host> Engine<H> {
     pub fn run_prelude(&mut self, args: &[HostValue]) -> Result<HostValue, JsError> {
         let maker = value::Value::Obj(self.vm.make_native("", 0, vm::make_realm, false));
         self.vm.tracks_rejections = true;
-        let tools: [(&str, u32, vm::NativeTool); 20] = [
+        let tools: [(&str, u32, vm::NativeTool); 24] = [
             ("checkpoint", 0, vm::checkpoint),
             ("here", 0, vm::here),
             ("home", 1, vm::home),
@@ -329,6 +329,10 @@ impl<H: Host> Engine<H> {
             ("outer", 2, vm::outer_object),
             ("site", 2, vm::set_site),
             ("guard", 2, vm::set_guard),
+            ("peek", 1, vm::peek),
+            ("among", 2, vm::among),
+            ("weakly", 1, vm::weakly),
+            ("collectSoon", 0, vm::collect_soon),
             ("caller", 0, vm::caller),
             ("unused", 3, vm::unused),
             ("enumerable", 1, vm::enumerable),
@@ -477,6 +481,7 @@ impl<H: Host> Engine<H> {
     /// A new task begins (a timer, an event, a script of the page): the step budget starts again.
     pub fn new_task(&mut self) {
         self.vm.steps = 0;
+        self.vm.kept.clear();
     }
 
     /// The value of the last uncaught exception (for `window.onerror`), once.

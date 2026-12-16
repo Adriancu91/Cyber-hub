@@ -312,6 +312,7 @@ function addListener(s, self, type, callback, options) {
   for (let i = 0; i < list.length; i++) { const l = list[i]; if (l.type === type && l.callback === cb && l.capture === capture) return; }
   const l = { type, callback: cb, capture, once, passive, removed: false, handler: null };
   list.push(l);
+  s.onListen?.();
   X.added++;
   if (signal) addAbort(S(signal), () => removeListener(s, l));
 }
@@ -581,6 +582,7 @@ function setHandler(s, self, name, value) {
     if (type === 'beforeunload') { if (r !== null && r !== undefined && event instanceof win.BeforeUnloadEvent) { e.canceled = true; if (!e.answer) e.answer = str(r); } } else if (r === false) setCanceled(e);
   } };
   (s.listeners ??= []).push(h.listener);
+  s.onListen?.();
   X.added++;
 }
 /** The names of their form are seen by the handlers written in these elements. */

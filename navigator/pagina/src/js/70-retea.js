@@ -1350,7 +1350,7 @@ function xhrDocument(s) {
   const error = hParseDoc(d.id, xhrText(s));
   if (error !== null) return null;
   X.version++;
-  markParsed(d.id, true, xhrText(s));
+  markParsed(d.id, true);
   d.url = s.answer.url; d.contentType = m.essence; d.originOf = S(document);
   return d.self;
 }

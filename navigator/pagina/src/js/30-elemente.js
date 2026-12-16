@@ -417,7 +417,7 @@ const xmlText = (id, outer) => { const t = X.scopedUsed ? markedText(id, outer, 
 function parseFragment(context, text, place = context) {
   const f = isHtmlDoc(context) ? hParseFragment(context.id, text) : parseXmlFragment(context, text);
   X.version++;
-  markParsed(f, true, text);
+  markParsed(f, true);
   if (ALL) filesIn(f);
   const marks = text.includes('customelementregistry');
   if (X.scopedUsed || marks) parsedRegistries(S(wrap(f)), place, marks);
@@ -443,8 +443,8 @@ function parseXmlFragment(context, text) {
   return f;
 }
 /** Scripts made by the fragment parser never run. */
-function markParsed(f, dead, text = '') {
-  if (/on[a-z]+[\t\n\f\r ]*=/i.test(text)) for (const id of hWithHandlers(f)) parsedAttributes(S(wrap(id)));
+function markParsed(f, dead) {
+  for (const id of hWithHandlers(f)) parsedAttributes(S(wrap(id)));
   if (dead) for (const id of hByTag(f, 'script', null, true)) S(wrap(id)).started = true;
 }
 function insertAdjacent(s, where, node) {

@@ -785,7 +785,6 @@ if (!frame) {
   on('styleModule', (text, w, url) => S(w).api.sheetOf(text, url));
   on('scriptWindow', (id) => docState(S(wrap(id))).view);
   on('goOnWriting', (id) => { X.depth++; try { goOnWriting(S(wrap(id))); } finally { X.depth--; } });
-  // A module that still waits for something (`await`): a late error is reported like an early one.
   // Promises rejected while nobody waited for them: the pages are told in a task.
   on('rejections', () => {
     const l = newRealm.rejections(), tell = (w, type, promise, reason, cancelable) => dispatch(S(w), w, S(w).api.event('PromiseRejectionEvent', type, { cancelable, promise, reason }));
@@ -806,18 +805,6 @@ if (!frame) {
     return true;
   });
   // A module that still waits for something (`await`): a late error is reported like an early one.
-  // Promises rejected while nobody waited for them.
-  on('rejections', () => {
-    const l = newRealm.rejections(), tell = (w, type, promise, reason, cancelable) => dispatch(S(w), w, S(w).api.event('PromiseRejectionEvent', type, { cancelable, promise, reason }));
-    for (let i = 0; i < l.length; i += 4) {
-      const p = l[i], reason = l[i + 1], w = l[i + 2], from = l[i + 3];
-      if (S(w).dead || S(w).api === undefined) continue;
-      if (from === undefined) { if (X.told.delete(p)) tell(w, 'rejectionhandled', p, reason, false); continue; }
-      if (newRealm.handled(p) || X.muted.has(from)) continue;
-      if (tell(w, 'unhandledrejection', p, reason, true)) hLog(`Uncaught (in promise) ${errorText(reason)}`);
-      if (!newRealm.handled(p)) X.told.add(p);
-    }
-  });
   on('moduleWaits', (p, w) => { rApply(then, p, [undefined, (e) => { if (!S(w).dead) reportException(e, w); }]); });
   on('error', (message, value, known, id) => reportException(known ? value : new SyntaxError(message.replace(/^SyntaxError: /, '')), (id === null ? null : docState(S(wrap(id))).view) ?? X.workerStarting ?? win));
   on('runTimer', runTimer);
