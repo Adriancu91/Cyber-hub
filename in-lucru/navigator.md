@@ -1,1 +1,1 @@
-ocupat · început 2026-12-16 21:21 · sarcina: N3b, lotul B6 partea 32 (obiectele SVG din scripturi), apoi `shadow-dom` · estimat gata: 00:20
+liber · terminat 2026-12-17 00:17 · următorul pas: N3b, lotul B6: întâi măsurat `html/canvas` și `mixed-content` (rămase din sesiunea 17), apoi partea 38, WebGL pe `canvas` (cifra de la început și ținta înainte de cod) sau memoria împărțită din `WebAssembly`

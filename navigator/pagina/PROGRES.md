@@ -10,52 +10,54 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (16 dec 2026, sesiunea 16)
-Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = cifra de la sfârșitul sesiunii 15 (același cod); la rândurile cu țintă și la încă 12 dosare, măsurată din nou azi. Tabelele vechi: în istoricul hub-ului.
+## Ultima măsurătoare (16–17 dec 2026, sesiunea 17)
+Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = cifra de la sfârșitul sesiunii 16 (același cod); la `svg`, `wasm`, `shadow-dom` și `fetch`, măsurată din nou azi. Tabelele vechi: în istoricul hub-ului.
 
 | Dosar WPT | Prag / ținta lotului | Început de sesiune | Acum | Atins? |
 |---|---|---|---|---|
-| `html/canvas/element` | 50 % | 37 / 1 365 = 2,7 % | **1 030 / 1 365 = 75,5 %** | da |
-| `html/canvas/offscreen` | — | nemăsurat ¹ | **978 / 1 079 = 90,6 %** | — |
-| `web-animations` | 40 % | 1 / 144 = 0,7 % | **65 / 144 = 45,1 %** | da |
-| `css/css-font-loading` + `css/geometry` | — ² | 6 / 57 = 10,5 % | **42 / 57 = 73,7 %** | — |
-| `html/dom` | 70 % | 135 / 244 = 55,3 % | **190 / 244 = 77,9 %** | da |
-| `import-maps` | 47 din 49 | 43 / 49 = 87,8 % | **48 / 49 = 98,0 %** | da |
-| `resource-timing` + `navigation-timing` + `user-timing` + `performance-timeline` | cele 3 teste înapoi | 179 / 306 = 58,5 % | **184 / 306 = 60,1 %** | da |
-| `dom/nodes` | 50 % (B1) | 352 / 419 = 84,0 % | **354 / 419 = 84,5 %** | da |
+| `html/canvas/element` | — | 1 030 / 1 365 = 75,5 % | nemăsurat azi | — |
+| `html/canvas/offscreen` | — | 978 / 1 079 = 90,6 % | nemăsurat azi | — |
+| `web-animations` | — | 65 / 144 = 45,1 % | **69 / 144 = 47,9 %** | — |
+| `css/css-font-loading` + `css/geometry` | — | 42 / 57 = 73,7 % | **42 / 57 = 73,7 %** | — |
+| `html/dom` | — | 190 / 244 = 77,9 % | **190 / 244 = 77,9 %** | — |
+| `import-maps` | — | 48 / 49 = 98,0 % | **47 / 49 = 95,9 %** | — |
+| `resource-timing` + `navigation-timing` + `user-timing` + `performance-timeline` | — | 184 / 306 = 60,1 % | **184 / 306 = 60,1 %** | — |
+| `dom/nodes` | 50 % (B1) | 354 / 419 = 84,5 % | **354 / 419 = 84,5 %** | da |
 | `dom/events` | 50 % (B2) | 122 / 182 = 67,0 % | **122 / 182 = 67,0 %** | da |
-| `fetch` | 30 % (B4) | 249 / 521 = 47,8 % | **252 / 521 = 48,4 %** | da |
+| `fetch` | 54 % | 252 / 521 = 48,4 % | **303 / 521 = 58,2 %** | da |
 | `cookies` + `webstorage` | 60 % (B5) | 126 / 143 = 88,1 % | **126 / 143 = 88,1 %** | da |
-| `encoding` | — | 142 / 153 = 92,8 % | **144 / 153 = 94,1 %** | — |
-| `preload` | — | 53 / 73 = 72,6 % | **54 / 73 = 74,0 %** | — |
+| `encoding` | — | 144 / 153 = 94,1 % | **143 / 153 = 93,5 %** | — |
+| `preload` | — | 54 / 73 = 74,0 % | **54 / 73 = 74,0 %** | — |
 | `html/syntax` | — | 172 / 235 = 73,2 % | **172 / 235 = 73,2 %** | — |
-| `html/semantics/scripting-1/the-script-element` | — | 408 / 477 = 85,5 % | **408 / 477 = 85,5 %** | — |
-| `html/browsers` | — | 539 / 784 = 68,8 % | **539 / 784 = 68,8 %** | — |
-| `html/webappapis` | — | 280 / 346 = 80,9 % | **282 / 346 = 81,5 %** | — |
+| `html/semantics/scripting-1/the-script-element` | — | 408 / 477 = 85,5 % | **409 / 477 = 85,7 %** | — |
+| `html/browsers` | — | 539 / 784 = 68,8 % | **543 / 784 = 69,3 %** | — |
+| `html/webappapis` | — | 282 / 346 = 81,5 % | **281 / 346 = 81,2 %** | — |
 | `web-locks` | — | 24 / 30 = 80,0 % | **24 / 30 = 80,0 %** | — |
-| `shadow-dom` | — | 165 / 351 = 47,0 % | **165 / 351 = 47,0 %** | — |
+| `shadow-dom` | 52 % | 165 / 351 = 47,0 % | **183 / 351 = 52,1 %** | da |
 | `IndexedDB` | — | 213 / 229 = 93,0 % | **213 / 229 = 93,0 %** | — |
 | `workers` | — | 220 / 279 = 78,9 % | **220 / 279 = 78,9 %** | — |
 | `custom-elements` | — | 149 / 222 = 67,1 % | **149 / 222 = 67,1 %** | — |
-| `content-security-policy` | — | 701 / 931 = 75,3 % | **700 / 931 = 75,2 %** | — ³ |
+| `content-security-policy` | — | 700 / 931 = 75,2 % | **709 / 931 = 76,2 %** | — |
 | `upgrade-insecure-requests` | — | 159 / 195 = 81,5 % | **159 / 195 = 81,5 %** | — |
-| `mixed-content` | — | 276 / 389 = 71,0 % | **276 / 389 = 71,0 %** | — |
+| `mixed-content` | — | 276 / 389 = 71,0 % | nemăsurat azi | — |
 | `<object>` + `<embed>` | — | 21 / 33 = 63,6 % | **21 / 33 = 63,6 %** | — |
-| `webmessaging` | — | 122 / 140 = 87,1 % | **125 / 140 = 89,3 %** | — |
-| `html/semantics`: `popovers`, `interactive-elements`, `the-button-element` | — | 118 / 218 = 54,1 % ⁴ | **118 / 218 = 54,1 %** | — |
+| `webmessaging` | — | 125 / 140 = 89,3 % | **125 / 140 = 89,3 %** | — |
+| `html/semantics`: `popovers`, `interactive-elements`, `the-button-element` | — | 118 / 218 = 54,1 % | **119 / 218 = 54,6 %** | — |
 | `eventsource` | — | 61 / 66 = 92,4 % | **61 / 66 = 92,4 %** | — |
 | `xhr` | — | 260 / 334 = 77,8 % | **260 / 334 = 77,8 %** | — |
 | `websockets` | — | 191 / 214 = 89,3 % | **191 / 214 = 89,3 %** | — |
 | `dom`: `ranges`, `traversal`, `collections`, `lists`, `abort` | — | 79 / 109 = 72,5 % | **79 / 109 = 72,5 %** | — |
 | `url` | — | 31 / 35 = 88,6 % | **31 / 35 = 88,6 %** | — |
-| `streams` | — | 52 / 87 = 59,8 % | **52 / 87 = 59,8 %** | — |
+| `streams` | — | 52 / 87 = 59,8 % | **53 / 87 = 60,9 %** | — |
 | `FileAPI` | — | 49 / 69 = 71,0 % | **49 / 69 = 71,0 %** | — |
 
-¹ Dosarul a fost măsurat prima dată când desenul era scris. ² Ținta nu a fost scrisă înainte de cod. ³ Testul pierdut (`blob-url-inherits-from-initiator`) iese când bine, când prost, și cu codul de la început: depinde de cât de încărcată e mașina. ⁴ În sesiunea 15 era scris 114 / 220; codul de atunci, măsurat din nou azi, dă 118 / 218. De unde veneau cele două teste în plus nu am aflat.
+Rândurile „nemăsurat azi” (cele două dosare `canvas` și `mixed-content`) nu au mai încăput în timp: rămân de verificat întâi în sesiunea următoare; codul lor nu s-a schimbat azi. Părțile 35–37 (motorul) au intrat după măsurarea câtorva dosare; ele ating doar `WebAssembly`.
 
-**Pierderi față de începutul sesiunii**, căutate fișier cu fișier la dosarele cu țintă, `dom/nodes`, `dom/events`, `cookies` + `webstorage`, `custom-elements`, `web-locks`, `webmessaging`, `eventsource`, `xhr`, `html/syntax`, `preload`, CSP și `popovers`: niciuna, afară de cea de la ³. La celelalte s-a comparat doar totalul: niciunul mai mic.
+**Pierderi față de începutul sesiunii**, căutate fișier cu fișier cu programul de atunci: la `import-maps`, `encoding` și `html/webappapis`, câte un test care stă la limita de timp când mașina e încărcată; rulate singure, trec toate. O pierdere adevărată, făcută azi la partea 34 și prinsă de măsurătoare: tasta Escape nu mai închidea un dialog după ce butonul apăsat dispărea; reparată, cu test propriu.
 
 ### De știut despre cifre
+- **Rulatorul, schimbat pe 16 dec (sesiunea 17):** stilurile simple ale arborelui de probă (`src/stil.rs`) înțeleg acum `font` scris pe scurt și proprietățile desenelor SVG puse ca atribute (`fill`, `stroke-width`, `font-size`…), cu valorile lor de la început; o parte din testele `svg` trec numai datorită lor (câte, nu am măsurat). În navigator le dă `web/`.
+- **Testele `wasm`:** 40 din cele 102 picate cer module aduse cu `import`, 19 obiectele cu curățare automată, 10 memoria împărțită; restul sunt mai ales propuneri.
 - **Rulatorul, schimbat pe 16 dec (sesiunea 16):** pozele PNG și GIF sunt decodate, iar fonturile TrueType au litere adevărate (`examples/comun/png.rs`, `litere.rs`), doar pentru `canvas`; fără ele, testele cu poze și scris nu au ce desena. Arborele de probă nu aduce singur fonturile foilor de stil: le aduce legătura (`loads_fonts`). Pagina se socotește desenată la un cadru după ce are voie (`painted`). Pozele SVG nu se desenează.
 - **Rulatorul, schimbat pe 16 dec (sesiunea 15):** pagina testului se dă în codificarea ei adevărată și cu momentul la care a pornit cererea; arborele de probă știe acum felul de afișare obișnuit al fiecărui element și direcția scrisului (`src/stil.rs`), iar `<plaintext>` e înțeles ca în standard (câteva teste din `html/syntax` treceau înainte din întâmplare).
 - **Rulatorul, schimbat pe 16 dec (sesiunea 14):** rezultatul se ia doar de la pagina testului, nu și de la cadrele sau ferestrele ei, care puteau răspunde în locul ei. Arborele de probă socotește acum stilurile simple (`src/stil.rs`), ca `getComputedStyle` să poată răspunde: multe teste CSP despre stiluri nu se pot verifica altfel. În dosarele unde contează cel mai mult (`style-src`, `nonce-hiding`, `inheritance`, `media-src`), 19 teste din 90 trec numai datorită acestor stiluri simple (75 cu ele, 56 fără); cifra fără ele, pe tot dosarul CSP, nu am măsurat-o. La `dom/ranges` și celelalte, 110 → 109: un test oprit la limita de timp a fost, probabil, numărat de două ori în prima rulare (și trecut, și oprit); fișierele sunt 109.
@@ -143,6 +145,7 @@ Mașina din cloud variază mult de la o zi la alta, deci contează comparația f
 - **Sesiunea 13**, același set, ambele variante construite azi: 1 439 ms la sfârșitul sesiunii 12, 1 459 ms acum (media a trei rulări; +1 %, în marja mașinii). Setul motorului: 987 → 850 ms.
 - **Sesiunea 14**, același set, ambele variante construite azi: 1 566–1 687 ms la sfârșitul sesiunii 13, 1 552–1 569 ms acum: nicio încetinire, deși fiecare încărcare trece acum și prin politica paginii. Setul motorului: 987 / 1 055 → 1 007 / 1 103 ms, în marja mașinii.
 - **Sesiunea 15**, același set, ambele variante construite azi: 1 861–1 911 ms la sfârșitul sesiunii 14, 1 880–1 915 ms acum (+0,5 %, în marja mașinii). La ultimele două uniri sesiunea OS a măsurat +5 % și +3 %: de urmărit.
+- **Sesiunea 17**, același set, ambele variante construite azi: 1 363–1 369 ms la sfârșitul sesiunii 16, 1 389–1 406 ms acum (+2 %). Prima pagină pornește cu ~15 ms mai greu (a intrat codul SVG). `WebAssembly`, pe mașina din cloud: o buclă de 10 milioane de pași în ~145 ms (aceeași buclă în JavaScript, 1 milion, ~105 ms), un apel între funcții ~58 ns, un apel în JavaScript și înapoi ~120 ns.
 - **Sesiunea 16**, același set, ambele variante construite azi: 1 397–1 429 ms la sfârșitul sesiunii 15, 1 399–1 427 ms acum: nicio încetinire. De două ori un lot a încetinit tot setul cu ~17 %, fără legătură cu ce făcea (codul rar folosit stătea în drumul celui des folosit), și a fost îndreptat înainte de predare.
 - **Pe bucăți:** element nou ~13 → ~4–5 µs; eveniment care urcă prin zece niveluri ~140 → ~9 µs; copia unui șablon de 20 de noduri ~130 → ~20 µs. Un nod scos din pagină când cineva o urmărește: ~97 → ~21 µs.
 - **De ținut minte la unire:** construcția de acum se oprește la eroare (`panic = "abort"`), ca ținta OS-ului. Fără asta, pe calculatorul de probă, cifrele ies mai mari cu ~5–10 %, pentru ambele variante.
