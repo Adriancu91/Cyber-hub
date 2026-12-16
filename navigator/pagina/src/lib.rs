@@ -33,6 +33,7 @@ mod traseu;
 pub mod tree;
 mod unused;
 pub mod url;
+mod webgl;
 pub mod xml;
 
 pub use bridge::{Bridge, Page};

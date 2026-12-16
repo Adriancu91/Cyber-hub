@@ -9,10 +9,12 @@ use crate::encoding;
 use crate::cache::CacheMode;
 use crate::cookies::From;
 use crate::desen::{self, Drawings, Edge, Paint, Picture};
+use crate::webgl;
 use crate::importmap::ImportMap;
 use crate::sha2;
 use crate::url::{self, Url};
 use crate::loading::{How, Loader, News};
+use alloc::boxed::Box;
 use alloc::collections::{BTreeMap, VecDeque};
 use alloc::format;
 use alloc::rc::Rc;
@@ -52,6 +54,8 @@ const PRELUDE: &[&str] = &[
     include_str!("js/86-baze.js"),
     include_str!("js/89-animatii.js"),
     include_str!("js/87-canvas.js"),
+    include_str!("js/87-webgl-nume.js"),
+    include_str!("js/87-webgl.js"),
     include_str!("js/94-nefolosite.js"),
     include_str!("js/95-intrare.js"),
     include_str!("js/96-reactii.js"),
@@ -70,7 +74,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
     place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
 );
 
@@ -864,6 +868,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::cNew | Op::cDrop | Op::cReset | Op::cEmpty | Op::cSave | Op::cRestore | Op::cMatrix | Op::cPaint | Op::cSet | Op::cDash | Op::cShadow | Op::cFilter | Op::cPath | Op::cFill | Op::cStroke | Op::cClip | Op::cRect | Op::cHit | Op::cDraw | Op::cRead
             | Op::cWrite | Op::cSnap | Op::cPicture | Op::cColor | Op::cPng => draw(&mut self.drawings, op, n, a),
+            Op::gl | Op::glNames | Op::glNew | Op::glWork | Op::glExtensions | Op::glPicture => webgl(&mut self.drawings, op, n, a),
             Op::importRule => {
                 let Some(&V::JsObject(window)) = a.first() else { return Ok(V::Undefined) };
                 let address = match a.get(3) {
@@ -1340,9 +1345,68 @@ fn nums<const N: usize>(a: &[V], i: usize) -> [f64; N] {
     core::array::from_fn(|k| num(a, i + k))
 }
 
+/// WebGL: `n` = the canvas.
+#[inline(never)]
+fn webgl(d: &mut Drawings, op: Op, n: u32, a: &[V]) -> V {
+    match op {
+        Op::glNames => return V::List(webgl::NAMES.iter().map(|x| s(x)).collect()),
+        Op::glNew => {
+            let Some(c) = d.canvases.get(&n) else { return V::Null };
+            let g = webgl::Gl::new(flag(a, 1), c.picture.w, c.picture.h, core::array::from_fn(|i| flag(a, i + 2)));
+            d.gls.insert(n, Box::new(g));
+            return V::Undefined;
+        }
+        Op::glPicture => {
+            // (canvas, picture or canvas, then as for `gl` with `tex`)
+            let from = node(a, 1).unwrap_or(0);
+            d.refresh(from);
+            let Some(mut g) = d.gls.remove(&n) else { return V::Null };
+            if let Some(p) = d.pictures.get(&from).map(|p| &**p).or_else(|| d.canvases.get(&from).map(|c| &c.picture)) {
+                g.picture(a.get(2..).unwrap_or(&[]), p);
+            }
+            d.gls.insert(n, g);
+            return V::Undefined;
+        }
+        _ => {}
+    }
+    let Some(g) = d.gls.get_mut(&n) else { return V::Null };
+    match op {
+        Op::gl => g.call(num(a, 1) as u32, a.get(2..).unwrap_or(&[])),
+        Op::glWork => V::Number(core::mem::take(&mut g.work) as f64),
+        _ => V::List(g.extensions().iter().map(|x| s(x)).collect()),
+    }
+}
+
+impl Drawings {
+    /// Brings the pixels of a WebGL canvas up to date.
+    fn refresh(&mut self, n: u32) {
+        if let (Some(g), Some(c)) = (self.gls.get_mut(&n), self.canvases.get_mut(&n)) {
+            g.show(&mut c.picture);
+        }
+    }
+}
+
 /// The drawing functions: `n` = the canvas, picture or path they work on.
 #[inline(never)]
 fn draw(d: &mut Drawings, op: Op, n: u32, a: &[V]) -> V {
+    if !d.gls.is_empty() {
+        match op {
+            Op::cDraw => d.refresh(node(a, 1).unwrap_or(0)),
+            Op::cRead | Op::cSnap | Op::cPng => d.refresh(n),
+            Op::cDrop => drop(d.gls.remove(&n)),
+            Op::cReset => {
+                if let Some(g) = d.gls.get_mut(&n) {
+                    g.resize(num(a, 1) as u32, num(a, 2) as u32);
+                }
+            }
+            Op::cEmpty => {
+                if let Some(g) = d.gls.get_mut(&n) {
+                    g.erase();
+                }
+            }
+            _ => {}
+        }
+    }
     let side = |i: usize| num(a, i).clamp(0.0, u32::MAX as f64) as u32;
     let int = |i: usize| num(a, i) as i32;
     match op {
@@ -1971,14 +2035,20 @@ impl<P: Pagina + 'static> Page<P> {
         let b = self.engine().host_mut();
         let Bridge { drawings, shown, page, .. } = b;
         shown.retain(|el, _| page.local_name(*el) == "canvas");
-        shown.iter().filter(|(_, id)| drawings.canvases.get_mut(id).is_some_and(|c| core::mem::take(&mut c.changed))).map(|(el, _)| *el).collect()
+        let Drawings { canvases, gls, .. } = drawings;
+        shown.iter().filter(|(_, id)| canvases.get_mut(id).is_some_and(|c| core::mem::take(&mut c.changed)) || gls.get(id).is_some_and(|g| g.is_fresh())).map(|(el, _)| *el).collect()
     }
 
     /// What is drawn on a canvas now: width, height, and for each pixel red, green, blue, alpha (the colours multiplied by
     /// the alpha). `None` = nothing has been drawn on it.
     pub fn canvas(&mut self, el: Node) -> Option<(u32, u32, &[[u8; 4]])> {
         let b = self.engine().host_mut();
-        let p = &b.drawings.canvases.get(b.shown.get(&el)?)?.picture;
+        let n = *b.shown.get(&el)?;
+        b.drawings.refresh(n);
+        if let Some(g) = b.drawings.gls.get_mut(&n) {
+            g.was_shown();
+        }
+        let p = &b.drawings.canvases.get(&n)?.picture;
         Some((p.w, p.h, &p.px))
     }
 
