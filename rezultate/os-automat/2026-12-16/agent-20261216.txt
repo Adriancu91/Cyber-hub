@@ -7,3 +7,25 @@
 
 **Abateri:** nu sunt erori sau avertismente. Programul gh-ia a cerut cheia GitHub cam la fiecare 2 minute, iar procesele s-au incheiat toate cu codul 0 (fara probleme). Ultimul rand din jurnal, cel cu pornirea testului, este taiat la mijloc.
 
+2026-12-16 10:57 tura 6
+**Acum:** ruleaza ultimul test automat (4 din 4): antrenarea #513 pe placa video RTX 3070 Ti, 400 de pasi, lot 6. S-a terminat prima parte, urmeaza a doua. Calculatorul e pornit de aproximativ 1 h 49 min.
+
+**Viteza:** un pas dureaza in medie 70,7 ms (cam 14 pasi pe secunda). Cel mai mult timp merge pe partea „inapoi” (62%).
+
+**Placa video:** lucreaza la 100%, nucleul la 1920 MHz, memoria la 9501 MHz. Consuma 272 W in medie (maximum 284 W). Temperatura maxima a fost 67°C, adica normala.
+
+**Memoria:** sunt folositi aproximativ 5,2 GB si mai sunt liberi aproximativ 122 GB. Reteaua e conectata (100 Mb/s).
+
+**De retinut:**
+- Placa a raportat un motiv de incetinire (cod 4).
+- Doar 27 din 400 de citiri ale senzorilor au fost proaspete. Valorile au intarziat in medie 252 ms.
+- Pierderea nu apare in aceste randuri.
+- Jurnalul a fost taiat la 8 KiB.
+- Nu apar erori.
+
+2026-12-16 10:59 tura 1
+**Ce ruleaza:** lista automata e la ultimul pas, 4 din 4: testul placii cu lot 6, 400 de pasi si comparatie pe ecran. Raportul se scrie in `/usb/auto/raport-20261216-0909.txt`.
+**Calculatorul:** pornit de aproximativ 1 ora si 50 de minute. Memorie libera aproximativ 122,7 GiB, folosita aproximativ 5 GiB. Nu exista lucrari in coada.
+**Retea:** conectata la 100 Mb/s, 3499 de pachete trimise si 7969 primite.
+**De urmarit:** testul ruleaza de peste 10 secunde si nu a scris inca nimic in jurnal. Nu am pasi, viteza, pierderi sau temperatura. Nu apar erori sau avertismente.
+
