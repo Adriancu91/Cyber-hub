@@ -3,7 +3,7 @@
 
 let soundParts = null;
 const soundKit = () => (soundParts ??= makeSoundKit());
-lazy('BaseAudioContext AudioContext OfflineAudioContext OfflineAudioCompletionEvent AudioBuffer AudioNode AudioParam AudioScheduledSourceNode AnalyserNode AudioBufferSourceNode AudioDestinationNode AudioListener AudioProcessingEvent BiquadFilterNode ChannelMergerNode ChannelSplitterNode ConstantSourceNode ConvolverNode DelayNode DynamicsCompressorNode GainNode IIRFilterNode MediaElementAudioSourceNode OscillatorNode PannerNode PeriodicWave ScriptProcessorNode StereoPannerNode WaveShaperNode AudioSinkInfo AudioPlaybackStats AudioParamMap Worklet AudioWorklet AudioWorkletNode', soundKit);
+lazy('BaseAudioContext AudioContext OfflineAudioContext OfflineAudioCompletionEvent AudioBuffer AudioNode AudioParam AudioScheduledSourceNode AnalyserNode AudioBufferSourceNode AudioDestinationNode AudioListener AudioProcessingEvent BiquadFilterNode ChannelMergerNode ChannelSplitterNode ConstantSourceNode ConvolverNode DelayNode DynamicsCompressorNode GainNode IIRFilterNode MediaElementAudioSourceNode OscillatorNode PannerNode PeriodicWave ScriptProcessorNode StereoPannerNode WaveShaperNode AudioSinkInfo AudioPlaybackStats AudioParamMap Worklet AudioWorklet AudioWorkletNode MediaStream MediaStreamTrack MediaStreamTrackEvent MediaStreamAudioDestinationNode MediaStreamAudioSourceNode MediaStreamTrackAudioSourceNode', soundKit);
 
 function makeSoundKit() {
 const MODES = ['max', 'clamped-max', 'explicit'], SPREADS = ['speakers', 'discrete'];
@@ -74,9 +74,16 @@ function newBuffer(channels, length, rate, ch = null, number = null) {
   if (number !== null) { s.sent = { number }; bufferRegistry.register(s.sent, number); }
   return o;
 }
-/** The number of its sound in sunet.rs. (One that a script has in its hands may have changed since it was sent.) */
+/** The number of its sound in sunet.rs; null = its memory was given away. ("Acquire the content": the arrays that scripts
+ * have in their hands are no longer those of the buffer.) */
 function sendBuffer(s) {
-  if (s.sent === null || s.open) { const number = hSound(0, 'keep', s.rate, ...samples(s).map((c) => (c.byteLength === c.buffer.byteLength ? c.buffer : c.slice().buffer))); s.sent = { number }; bufferRegistry.register(s.sent, number); }
+  if (s.sent === null || s.open) {
+    const ch = samples(s);
+    if (ch.some((c) => c.buffer.detached)) return null;
+    const number = hSound(0, 'keep', s.rate, ...ch.map((c) => (c.byteLength === c.buffer.byteLength ? c.buffer : c.slice().buffer)));
+    s.sent = { number }; bufferRegistry.register(s.sent, number);
+    s.ch = null; s.open = false;
+  }
   return s.sent.number;
 }
 
@@ -85,10 +92,10 @@ function sendBuffer(s) {
 const P = (o) => { const s = S(o); if (!s.audioParam) throw new TypeError('Illegal invocation'); return s; };
 class AudioParam {
   constructor() { illegal(); }
-  get value() { const s = P(this); return Math.min(Math.max(Math.fround(hSound(s.ctx.id, 'value', s.node, s.k) ?? s.def), s.min), s.max); }
-  set value(v) { const s = P(this), n = single(v); if (clash(s, now(s.ctx))) fail('NotSupportedError', 'A curve is being played'); hSound(s.ctx.id, 'param', s.node, s.k, 0, Math.min(Math.max(n, s.min), s.max)); }
+  get value() { const s = P(this); return Math.min(Math.max(Math.fround(hSound(s.ctx.cid, 'value', s.node, s.k) ?? s.def), s.min), s.max); }
+  set value(v) { const s = P(this), n = single(v); if (clash(s, now(s.ctx))) fail('NotSupportedError', 'A curve is being played'); hSound(s.ctx.cid, 'param', s.node, s.k, 0, Math.min(Math.max(n, s.min), s.max)); }
   get automationRate() { return P(this).rate; }
-  set automationRate(v) { const s = P(this), t = str(v); if (t !== 'a-rate' && t !== 'k-rate') return; if (s.fixed && t !== s.rate) fail('InvalidStateError', 'This parameter keeps its rate'); s.rate = t; hSound(s.ctx.id, 'param', s.node, s.k, 1, t === 'k-rate' ? 1 : 0); }
+  set automationRate(v) { const s = P(this), t = str(v); if (t !== 'a-rate' && t !== 'k-rate') return; if (s.fixed && t !== s.rate) fail('InvalidStateError', 'This parameter keeps its rate'); s.rate = t; hSound(s.ctx.cid, 'param', s.node, s.k, 1, t === 'k-rate' ? 1 : 0); }
   get defaultValue() { return P(this).def; } get minValue() { return P(this).min; } get maxValue() { return P(this).max; }
   setValueAtTime(value, startTime) { if (arguments.length < 2) few(2, arguments.length); return event(this, 0, single(value), moment(startTime)); }
   linearRampToValueAtTime(value, endTime) { if (arguments.length < 2) few(2, arguments.length); return event(this, 1, single(value), moment(endTime)); }
@@ -100,20 +107,20 @@ class AudioParam {
     if (l.length < 2) fail('InvalidStateError', 'A curve has at least two values');
     if (d <= 0) throw new RangeError('The duration is not positive');
     if (clash(s, t, d)) fail('NotSupportedError', 'Something else happens during the curve');
-    hSound(s.ctx.id, 'curve', s.node, s.k, t, d, bytesOfList(l));
+    hSound(s.ctx.cid, 'curve', s.node, s.k, t, d, bytesOfList(l));
     return this;
   }
-  cancelScheduledValues(cancelTime) { if (arguments.length < 1) few(1, arguments.length); const s = P(this); hSound(s.ctx.id, 'cancel', s.node, s.k, moment(cancelTime), false); return this; }
-  cancelAndHoldAtTime(cancelTime) { if (arguments.length < 1) few(1, arguments.length); const s = P(this), t = moment(cancelTime); hSound(s.ctx.id, 'cancel', s.node, s.k, Math.max(t, now(s.ctx)), true); return this; }
+  cancelScheduledValues(cancelTime) { if (arguments.length < 1) few(1, arguments.length); const s = P(this); hSound(s.ctx.cid, 'cancel', s.node, s.k, moment(cancelTime), false); return this; }
+  cancelAndHoldAtTime(cancelTime) { if (arguments.length < 1) few(1, arguments.length); const s = P(this), t = moment(cancelTime); hSound(s.ctx.cid, 'cancel', s.node, s.k, Math.max(t, now(s.ctx)), true); return this; }
 }
 idl(AudioParam);
-const now = (c) => hSound(c.id, 'frame') / c.rate;
-const clash = (s, t, d = null) => hSound(s.ctx.id, 'clash', s.node, s.k, t, d);
+const now = (c) => hSound(c.cid, 'frame') / c.rate;
+const clash = (s, t, d = null) => hSound(s.ctx.cid, 'clash', s.node, s.k, t, d);
 function event(o, kind, v, t, k = 0) {
   const s = P(o);
   t = Math.max(t, now(s.ctx));
   if (clash(s, t)) fail('NotSupportedError', 'A curve is played at that time');
-  hSound(s.ctx.id, 'event', s.node, s.k, kind, t, v, k);
+  hSound(s.ctx.cid, 'event', s.node, s.k, kind, t, v, k);
   return o;
 }
 const newParam = (ctx, node, k, def, min, max, slow = false, fixed = false) => brand(oCreate(AudioParam.prototype), { audioParam: true, ctx, node, k, def: Math.fround(def), min: Math.fround(min), max: Math.fround(max), rate: slow ? 'k-rate' : 'a-rate', fixed });
@@ -144,7 +151,7 @@ class AudioNode extends EventTarget {
   }
   disconnect(a = undefined, output = undefined, input = undefined) {
     const s = N_(this), n = arguments.length;
-    const cut = (test) => { const l = s.edges.filter(test); for (const e of l) hSound(s.ctx.id, 'connect', s.n, e.out, e.to.audioParam ? e.to.node : e.to.n, e.at, !!e.to.audioParam, false); s.edges = s.edges.filter((e) => !l.includes(e)); return l.length; };
+    const cut = (test) => { const l = s.edges.filter(test); for (const e of l) hSound(s.ctx.cid, 'connect', s.n, e.out, e.to.audioParam ? e.to.node : e.to.n, e.at, !!e.to.audioParam, false); s.edges = s.edges.filter((e) => !l.includes(e)); return l.length; };
     if (n === 0) { cut(() => true); return; }
     const d = typeof a === 'object' && a !== null && branded(a) ? S(a) : null;
     if (!d) { if (typeof a === 'object') throw new TypeError('not an AudioNode'); const o = count(a); if (o >= s.outs) fail('IndexSizeError', 'There is no such output'); cut((e) => e.out === o); return; }
@@ -158,9 +165,9 @@ class AudioNode extends EventTarget {
   set channelCount(v) {
     const s = N_(this), n = count(v), { only, most } = s.rules;
     if (only !== undefined && n !== only) fail('InvalidStateError', 'The number of channels of this node is fixed');
-    if (n === 0 || n > 32 || n > (most ?? 32)) fail(s.destination ? 'IndexSizeError' : 'NotSupportedError', 'So many channels are not possible');
+    if (n === 0 || n > 32 || n > (most ?? 32)) fail(s.destination && n !== 0 ? 'IndexSizeError' : 'NotSupportedError', 'So many channels are not possible');
     if (s.destination && s.ctx.offline && n !== s.count) fail('InvalidStateError', 'The number of channels of this node is fixed');
-    s.count = n; hSound(s.ctx.id, 'set', s.n, 'count', n);
+    s.count = n; hSound(s.ctx.cid, 'set', s.n, 'count', n);
   }
   get channelCountMode() { return N_(this).mode; }
   set channelCountMode(v) {
@@ -169,14 +176,14 @@ class AudioNode extends EventTarget {
     if (s.rules.explicit && t !== 'explicit') fail('InvalidStateError', 'This node has fixed channels');
     if (s.rules.most === 2 && t === 'max') fail('NotSupportedError', 'This node has at most two channels');
     if (s.destination && s.ctx.offline && t !== s.mode) fail('InvalidStateError', 'The mode of this node is fixed');
-    s.mode = t; hSound(s.ctx.id, 'set', s.n, 'mode', MODES.indexOf(t));
+    s.mode = t; hSound(s.ctx.cid, 'set', s.n, 'mode', MODES.indexOf(t));
   }
   get channelInterpretation() { return N_(this).spread; }
   set channelInterpretation(v) {
     const s = N_(this), t = str(v);
     if (!SPREADS.includes(t)) return;
     if (s.rules.discrete && t !== 'discrete') fail('InvalidStateError', 'This node keeps its channels apart');
-    s.spread = t; hSound(s.ctx.id, 'set', s.n, 'discrete', t === 'discrete' ? 1 : 0);
+    s.spread = t; hSound(s.ctx.cid, 'set', s.n, 'discrete', t === 'discrete' ? 1 : 0);
   }
 }
 idl(AudioNode);
@@ -184,19 +191,19 @@ function edge(s, out, target, to, at, param) {
   if (s.edges.some((e) => e.to === to && e.out === out && e.at === at)) return;
   // (`target` keeps the node after this one alive as long as this one is.)
   s.edges.push({ out, to, at, target });
-  hSound(s.ctx.id, 'connect', s.n, out, param ? to.node : to.n, at, param, true);
+  hSound(s.ctx.cid, 'connect', s.n, out, param ? to.node : to.n, at, param, true);
 }
 /** The state of a new node; the class puts it on its object. `rules`: what its channels may be. */
 function prepare(ctx, kind, numbers, ins, outs, { rules = {}, count = 2, mode = 'max', spread = 'speakers' } = {}) {
-  const n = hSound(ctx.id, 'node', kind, ...numbers);
+  const n = hSound(ctx.cid, 'node', kind, ...numbers);
   const s = { audioNode: true, ctx, n, ins, outs, count, mode, spread, rules, edges: [], params: {}, kind };
-  if (count !== 2) hSound(ctx.id, 'set', n, 'count', count);
-  if (mode !== 'max') hSound(ctx.id, 'set', n, 'mode', MODES.indexOf(mode));
-  if (spread !== 'speakers') hSound(ctx.id, 'set', n, 'discrete', 1);
+  if (count !== 2) hSound(ctx.cid, 'set', n, 'count', count);
+  if (mode !== 'max') hSound(ctx.cid, 'set', n, 'mode', MODES.indexOf(mode));
+  if (spread !== 'speakers') hSound(ctx.cid, 'set', n, 'discrete', 1);
   making = s;
   return s;
 }
-function adopt(o) { const s = S(o); soundRegistry.register(o, [s.ctx.id, s.n]); return s; }
+function adopt(o) { const s = S(o); soundRegistry.register(o, [s.ctx.cid, s.n]); return s; }
 function channelOptions(o, d) {
   if (d.channelCount !== undefined) o.channelCount = d.channelCount;
   if (d.channelCountMode !== undefined) { word(d.channelCountMode, MODES); o.channelCountMode = d.channelCountMode; }
@@ -205,7 +212,7 @@ function channelOptions(o, d) {
 /** Puts getters for the parameters on a class. */
 function paramsOn(X, names) { for (const k of names) oDefine(X.prototype, k, { ...oGetDesc({ get [k]() { return N_(this).params[k]; } }, k), enumerable: true, configurable: true }); }
 const firstValue = (s, name, v) => { if (v !== undefined) s.params[name].value = single(v); };
-const set = (s, what, v) => hSound(s.ctx.id, 'set', s.n, what, v);
+const set = (s, what, v) => hSound(s.ctx.cid, 'set', s.n, what, v);
 
 // ---- the simple nodes
 
@@ -283,7 +290,7 @@ class BiquadFilterNode extends AudioNode {
   getFrequencyResponse(frequencyHz, magResponse, phaseResponse) {
     const s = N_(this);
     threeArrays([frequencyHz, magResponse, phaseResponse], arguments.length);
-    const p = s.params, [m, f] = hSound(s.ctx.id, 'biquad', SHAPES.indexOf(s.type), p.frequency.value, p.detune.value, p.Q.value, p.gain.value, bytesOfList(frequencyHz));
+    const p = s.params, [m, f] = hSound(s.ctx.cid, 'biquad', SHAPES.indexOf(s.type), p.frequency.value, p.detune.value, p.Q.value, p.gain.value, bytesOfList(frequencyHz));
     magResponse.set(floatsOf(m)); phaseResponse.set(floatsOf(f));
   }
 }
@@ -305,7 +312,7 @@ class IIRFilterNode extends AudioNode {
   getFrequencyResponse(frequencyHz, magResponse, phaseResponse) {
     const s = N_(this);
     threeArrays([frequencyHz, magResponse, phaseResponse], arguments.length);
-    const [m, f] = hSound(s.ctx.id, 'iir', bytesOfList(frequencyHz), s.b.length, ...s.b, ...s.a);
+    const [m, f] = hSound(s.ctx.cid, 'iir', bytesOfList(frequencyHz), s.b.length, ...s.b, ...s.a);
     magResponse.set(floatsOf(m)); phaseResponse.set(floatsOf(f));
   }
 }
@@ -332,7 +339,7 @@ class WaveShaperNode extends AudioNode {
       if (v.length < 2) fail('InvalidStateError', 'A curve has at least two values');
       s.curve = v.slice(); s.curveSet = true;
     } else s.curve = null;
-    hSound(s.ctx.id, 'shape', s.n, s.curve === null ? null : s.curve.buffer);
+    hSound(s.ctx.cid, 'shape', s.n, s.curve === null ? null : s.curve.buffer);
   }
   get oversample() { return N_(this).oversample; } set oversample(v) { const s = N_(this), t = str(v), i = ['none', '2x', '4x'].indexOf(t); if (i >= 0) { s.oversample = t; set(s, 'times', [1, 2, 4][i]); } }
 }
@@ -355,11 +362,9 @@ class ConvolverNode extends AudioNode {
     if (b !== null) {
       if (![1, 2, 4].includes(b.channels)) fail('NotSupportedError', 'An echo has 1, 2 or 4 channels');
       if (b.rate !== s.ctx.rate) fail('NotSupportedError', 'The rate of the sound is not that of the context');
-      if (s.bufferSet) fail('InvalidStateError', 'The sound was set already');
-      s.bufferSet = true;
     }
     s.buffer = b === null ? null : { self: v };
-    hSound(s.ctx.id, 'sound', s.n, b === null ? null : sendBuffer(b), s.normalize);
+    hSound(s.ctx.cid, 'sound', s.n, b === null ? null : sendBuffer(b), s.normalize);
   }
   get normalize() { return N_(this).normalize; } set normalize(v) { N_(this).normalize = !!v; }
 }
@@ -375,7 +380,7 @@ class DynamicsCompressorNode extends AudioNode {
     channelOptions(this, d);
     for (const [k] of COMPRESSOR) firstValue(s, k, d[k]);
   }
-  get reduction() { const s = N_(this); return Math.fround(hSound(s.ctx.id, 'reduction', s.n)); }
+  get reduction() { const s = N_(this); return Math.fround(hSound(s.ctx.cid, 'reduction', s.n)); }
 }
 paramsOn(DynamicsCompressorNode, COMPRESSOR.map((x) => x[0])); idl(DynamicsCompressorNode);
 
@@ -403,7 +408,7 @@ class AnalyserNode extends AudioNode {
   getFloatTimeDomainData(array) { if (arguments.length < 1) few(1, arguments.length); give(array, Float32Array, waveNow(N_(this))); }
   getByteTimeDomainData(array) { if (arguments.length < 1) few(1, arguments.length); give(array, Uint8Array, waveNow(N_(this)), (v) => Math.max(0, Math.min(255, Math.floor(128 * (1 + v))))); }
 }
-const spectrum = (s) => floatsOf(hSound(s.ctx.id, 'spectrum', s.n)), waveNow = (s) => floatsOf(hSound(s.ctx.id, 'wave', s.n));
+const spectrum = (s) => floatsOf(hSound(s.ctx.cid, 'spectrum', s.n)), waveNow = (s) => floatsOf(hSound(s.ctx.cid, 'wave', s.n));
 function give(to, Kind, from, f = undefined) { if (!(to instanceof Kind)) throw new TypeError(`not a ${Kind.name}`); const n = Math.min(to.length, from.length); if (f) for (let i = 0; i < n; i++) to[i] = f(from[i]); else to.set(from.subarray(0, n)); }
 idl(AnalyserNode);
 
@@ -503,14 +508,14 @@ class OscillatorNode extends AudioScheduledSourceNode {
     firstValue(s, 'frequency', d.frequency); firstValue(s, 'detune', d.detune);
   }
   get type() { return N_(this).type; }
-  set type(v) { const s = N_(this), t = str(v), i = WAVES.indexOf(t); if (i < 0) return; if (t === 'custom') { if (s.type !== 'custom') fail('InvalidStateError', 'Use setPeriodicWave'); return; } s.type = t; hSound(s.ctx.id, 'wave of', s.n, -1 - i); }
+  set type(v) { const s = N_(this), t = str(v), i = WAVES.indexOf(t); if (i < 0) return; if (t === 'custom') { if (s.type !== 'custom') fail('InvalidStateError', 'Use setPeriodicWave'); return; } s.type = t; hSound(s.ctx.cid, 'wave of', s.n, -1 - i); }
   setPeriodicWave(periodicWave) {
     if (arguments.length < 1) few(1, arguments.length);
     const s = N_(this), w = typeof periodicWave === 'object' && periodicWave !== null && branded(periodicWave) ? S(periodicWave) : null;
     if (!w?.wave) throw new TypeError('not a PeriodicWave');
     if (w.ctx !== s.ctx) fail('InvalidAccessError', 'The wave is of another context');
     s.type = 'custom'; s.periodic = periodicWave;
-    hSound(s.ctx.id, 'wave of', s.n, w.number);
+    hSound(s.ctx.cid, 'wave of', s.n, w.number);
   }
 }
 paramsOn(OscillatorNode, ['frequency', 'detune']); idl(OscillatorNode);
@@ -533,7 +538,7 @@ class AudioBufferSourceNode extends AudioScheduledSourceNode {
     const s = N_(this), b = bufferArg(v);
     if (b !== null) { if (s.bufferSet) fail('InvalidStateError', 'The sound was set already'); s.bufferSet = true; }
     s.buffer = b === null ? null : v;
-    if (s.begun || b === null) hSound(s.ctx.id, 'sound', s.n, b === null ? null : sendBuffer(b), false);
+    if (s.begun || b === null) hSound(s.ctx.cid, 'sound', s.n, b === null ? null : sendBuffer(b), false);
   }
   get loop() { return N_(this).loop; } set loop(v) { const s = N_(this); s.loop = !!v; set(s, 'loop', v ? 1 : 0); }
   get loopStart() { return N_(this).from; } set loopStart(v) { const s = N_(this); s.from = real(v); set(s, 'from', s.from); }
@@ -541,7 +546,7 @@ class AudioBufferSourceNode extends AudioScheduledSourceNode {
   start(when = 0, offset = undefined, duration = undefined) {
     const s = N_(this), t = moment(when), o = offset === undefined ? null : moment(offset, 'offset'), d = duration === undefined ? null : moment(duration, 'duration');
     if (s.begun) fail('InvalidStateError', 'It was started already');
-    if (s.buffer !== null) hSound(s.ctx.id, 'sound', s.n, sendBuffer(S(s.buffer)), false);
+    if (s.buffer !== null) hSound(s.ctx.cid, 'sound', s.n, sendBuffer(S(s.buffer)), false);
     if (o !== null) set(s, 'offset', o);
     if (d !== null) set(s, 'length', d);
     begin(s, t);
@@ -564,6 +569,80 @@ class MediaElementAudioSourceNode extends AudioNode {
   get mediaElement() { return N_(this).element; }
 }
 idl(MediaElementAudioSourceNode);
+
+// ---- MediaStream (Media Capture and Streams): here only as a way for sound to go from one place of the page to another
+
+class MediaStreamTrack extends EventTarget {
+  constructor() { if (makingTrack === null) illegal(); super(); Object.assign(S(this), makingTrack); makingTrack = null; }
+  get kind() { return T_(this).kind; } get id() { return T_(this).uuid; } get label() { return T_(this).label; } get muted() { T_(this); return false; } get readyState() { return T_(this).state; }
+  get enabled() { return T_(this).enabled; } set enabled(v) { T_(this).enabled = !!v; }
+  clone() { const s = T_(this); return newTrack({ ...s.info, state: s.state }); }
+  stop() { T_(this).state = 'ended'; }
+  getSettings() { T_(this); return {}; } getConstraints() { T_(this); return {}; } getCapabilities() { T_(this); return {}; } async applyConstraints() { T_(this); }
+}
+let makingTrack = null;
+const T_ = (o) => { const s = S(o); if (!s.track) throw new TypeError('Illegal invocation'); return s; };
+handlerAccessors(MediaStreamTrack.prototype, ['mute', 'unmute', 'ended']);
+idl(MediaStreamTrack);
+function newTrack(info) { makingTrack = { track: true, kind: 'audio', uuid: win.crypto.randomUUID?.() ?? `${hRandom(8)}`, label: '', enabled: true, state: 'live', ...info, info }; return new MediaStreamTrack(); }
+class MediaStreamTrackEvent extends Event { constructor(type, init) { if (arguments.length < 2) few(2, arguments.length); super(type, init); const d = dict(init); trackArg(d.track); S(this).track = d.track; } get track() { return S(this).track; } }
+idl(MediaStreamTrackEvent);
+const trackArg = (v) => { if (typeof v !== 'object' || v === null || !branded(v) || !S(v).track) throw new TypeError('not a MediaStreamTrack'); return S(v); };
+const M_ = (o) => { const s = typeof o === 'object' && o !== null && branded(o) ? S(o) : null; if (!s?.stream) throw new TypeError('not a MediaStream'); return s; };
+class MediaStream extends EventTarget {
+  constructor(from = undefined) {
+    const l = from === undefined ? [] : typeof from === 'object' && from !== null && branded(from) && S(from).stream ? [...S(from).tracks] : listOf(from, (x) => { trackArg(x); return x; });
+    super();
+    Object.assign(S(this), { stream: true, uuid: win.crypto.randomUUID?.() ?? `${hRandom(8)}`, tracks: new Set(l) });
+  }
+  get id() { return M_(this).uuid; } get active() { return [...M_(this).tracks].some((x) => S(x).state === 'live'); }
+  getAudioTracks() { return this.getTracks().filter((x) => x.kind === 'audio'); } getVideoTracks() { return this.getTracks().filter((x) => x.kind === 'video'); } getTracks() { return [...M_(this).tracks]; }
+  getTrackById(id) { return this.getTracks().find((x) => x.id === str(id)) ?? null; }
+  addTrack(x) { trackArg(x); M_(this).tracks.add(x); } removeTrack(x) { trackArg(x); M_(this).tracks.delete(x); }
+  clone() { return new MediaStream(this.getTracks().map((x) => x.clone())); }
+}
+handlerAccessors(MediaStream.prototype, ['addtrack', 'removetrack']);
+idl(MediaStream);
+const onlineArg = (v) => { const c = contextArg(v); if (c.offline) throw new TypeError('not an AudioContext'); return c; };
+class MediaStreamAudioDestinationNode extends AudioNode {
+  constructor(context, options = undefined) {
+    if (arguments.length < 1) few(1, arguments.length);
+    const c = onlineArg(context), d = dict(options);
+    prepare(c, 'gain', [], 1, 0, { mode: 'explicit' });
+    super(); adopt(this);
+    hSound(c.cid, 'param', S(this).n, 0, 0, 1);
+    channelOptions(this, d);
+    S(this).stream = new MediaStream([newTrack({ label: 'MediaStreamAudioDestinationNode', from: { c, n: S(this).n, node: this } })]);
+  }
+  get stream() { return N_(this).stream; }
+}
+idl(MediaStreamAudioDestinationNode);
+/** (Sound that comes from the same context is heard; one of another context is silence.) */
+function hear(o, c, track) { const s = S(o), { from } = S(track).info; s.track = track; if (from?.c === c) hSound(c.cid, 'connect', from.n, 0, s.n, 0, false, true); }
+class MediaStreamAudioSourceNode extends AudioNode {
+  constructor(context, options) {
+    if (arguments.length < 2) few(2, arguments.length);
+    const c = onlineArg(context), { mediaStream } = dict(options), l = [...M_(mediaStream).tracks].filter((x) => S(x).kind === 'audio').sort((a, b) => (S(a).uuid < S(b).uuid ? -1 : 1));
+    if (l.length === 0) fail('InvalidStateError', 'The stream has no sound');
+    prepare(c, 'gain', [], 0, 1);
+    super(); adopt(this);
+    S(this).mediaStream = mediaStream;
+    hear(this, c, l[0]);
+  }
+  get mediaStream() { return N_(this).mediaStream; }
+}
+idl(MediaStreamAudioSourceNode);
+class MediaStreamTrackAudioSourceNode extends AudioNode {
+  constructor(context, options) {
+    if (arguments.length < 2) few(2, arguments.length);
+    const c = onlineArg(context), { mediaStreamTrack } = dict(options);
+    if (trackArg(mediaStreamTrack).kind !== 'audio') fail('InvalidStateError', 'The track is not a sound');
+    prepare(c, 'gain', [], 0, 1);
+    super(); adopt(this);
+    hear(this, c, mediaStreamTrack);
+  }
+}
+idl(MediaStreamTrackAudioSourceNode);
 
 // ---- ScriptProcessorNode
 
@@ -594,11 +673,11 @@ function newScript(c, size, ins, outs) {
   return o;
 }
 function runScript(c, n) {
-  const o = c.scripts.get(n)?.deref(), input = hSound(c.id, 'heard', n).map(floatsOf);
+  const o = c.scripts.get(n)?.deref(), input = hSound(c.cid, 'heard', n).map(floatsOf);
   if (!o) return;
   const s = S(o), make = (k, ch) => newBuffer(Math.max(1, k), s.size, c.rate, ch), out = make(s.channelsOut, null);
   fireAt(o, AudioProcessingEvent, 'audioprocess', { playbackTime: now(c) + s.size / c.rate, inputBuffer: make(s.channelsIn, s.channelsIn ? input : null), outputBuffer: out });
-  if (s.channelsOut) hSound(c.id, 'answered', n, ...samples(S(out)).map((x) => x.buffer));
+  if (s.channelsOut) hSound(c.cid, 'answered', n, ...samples(S(out)).map((x) => x.buffer));
 }
 
 // ---- the contexts
@@ -645,32 +724,31 @@ idl(AudioDestinationNode);
 function sizeHint(v) { if (v === undefined) return 128; if (v === 'default' || v === 'hardware') return 128; if (typeof v === 'string') throw new TypeError(`'${v}' is not a size`); const n = count(v); return n; }
 function openContext(offline, channels, rate, quantum) {
   const id = hSound(0, 'open', rate, channels, quantum);
-  return { audioContext: true, offline, id, rate, channels, quantum, state: 'suspended', playing: new Map(), scripts: new Map(), worklets: new Map(), suspends: [], lastTime: null };
+  return { audioContext: true, offline, cid: id, rate, channels, quantum, state: 'suspended', playing: new Map(), scripts: new Map(), worklets: new Map(), suspends: [], lastTime: null };
 }
 function furnish(o) {
   const c = S(o);
-  making = { audioNode: true, destination: true, ctx: c, n: 1, ins: 1, outs: c.offline ? 1 : 1, count: c.channels, mode: 'explicit', spread: 'speakers', rules: c.offline ? {} : { most: 2 }, edges: [], params: {} };
-  making.outs = 0;
+  making = { audioNode: true, destination: true, ctx: c, n: 1, ins: 1, outs: 1, count: c.channels, mode: 'explicit', spread: 'speakers', rules: c.offline ? {} : { most: 2 }, edges: [], params: {} };
   c.destination = new AudioDestinationNode();
   const params = {};
   EARS.forEach((k, i) => { params[k] = newParam(c, 0, i, i === 5 ? -1 : i === 7 ? 1 : 0, -TOP, TOP); });
   c.listener = brand(oCreate(AudioListener.prototype), { listener: true, params });
-  contextRegistry.register(o, c.id);
+  contextRegistry.register(o, c.cid);
   return c;
 }
-function setState(c, v) { if (c.state === v) return; c.state = v; later(() => { fireAt(c.self, Event, 'statechange'); }); }
+function setState(c, v) { if (c.state === v) return; c.state = v; later(() => { if (!S(win).dead) fireAt(c.self, Event, 'statechange'); }); }
 /** Renders up to so many frames; scripts that make sound run on the way. `false` = stopped (nothing more to do). */
 function render(c, frames) {
-  const end = hSound(c.id, 'frame') + frames;
+  const end = hSound(c.cid, 'frame') + frames;
   for (;;) {
-    const left = end - hSound(c.id, 'frame');
+    const left = end - hSound(c.cid, 'frame');
     if (left <= 0) break;
-    const [kind, n, work] = hSound(c.id, 'render', left);
+    const [kind, n, work] = hSound(c.cid, 'render', left);
     charge(work);
     if (kind === 1) runScript(c, n); else if (kind === 2) runWorklet(c, n); else break;
     if (c.state === 'closed') break;
   }
-  for (const n of hSound(c.id, 'ended')) {
+  for (const n of hSound(c.cid, 'ended')) {
     const o = c.playing.get(n);
     c.playing.delete(n);
     if (o === undefined) continue;
@@ -704,17 +782,21 @@ class AudioContext extends BaseAudioContext {
     const c = furnish(this);
     c.sink = sink; c.asked = null; c.waits = [];
     liveContexts.add(c);
-    if (hSound(0, 'allowed') || userActive()) { later(() => { if (c.state === 'suspended' && !c.userSuspended) startClock(c); }); } else c.blocked = true;
+    if (hSound(0, 'allowed') || userActive()) { later(() => startClock(c)); } else c.blocked = true;
+    S(win).ending.add(() => { closeContext(c); c.state = 'closed'; });
   }
   get baseLatency() { const s = A_(this); return s.quantum / s.rate; } get outputLatency() { A_(this); return 0; }
   get sinkId() { return A_(this).sink; }
   get playbackStats() { const s = A_(this); return (s.stats ??= brand(oCreate(AudioPlaybackStats.prototype), { ctx: s })); }
   getOutputTimestamp() { const s = A_(this), at = now(s); if (s.startedAt === undefined || at === 0) return { contextTime: 0, performanceTime: 0 }; const t = win.performance.now(); return { contextTime: Math.max(0, Math.min(at, s.base + (hNow() - s.startedAt) / 1000)), performanceTime: t }; }
-  async resume() { const s = A_(this); active(); if (s.state === 'closed') fail('InvalidStateError', 'The context is closed'); s.userSuspended = false; if (s.state === 'running') return; if (s.blocked && !userActive() && !hSound(0, 'allowed')) { await new Promise((r) => { s.waits.push(r); }); return; } await new Promise((r) => later(r)); startClock(s); }
-  async suspend() { const s = A_(this); active(); if (s.state === 'closed') fail('InvalidStateError', 'The context is closed'); s.userSuspended = true; if (s.state === 'suspended') return; await new Promise((r) => later(r)); stopClock(s); setState(s, 'suspended'); }
+  async resume() { const s = A_(this); active(); if (s.state === 'closed') fail('InvalidStateError', 'The context is closed'); if (s.blocked && !userActive() && !hSound(0, 'allowed')) { await new Promise((r) => { s.waits.push(r); }); return; } await new Promise((r) => later(r)); startClock(s); }
+  async suspend() { const s = A_(this); active(); if (s.state === 'closed') fail('InvalidStateError', 'The context is closed'); s.blocked = false; await new Promise((r) => later(r)); if (s.state === 'closed') return; stopClock(s); setState(s, 'suspended'); }
   async close() { const s = A_(this); active(); if (s.state === 'closed' || s.closing) fail('InvalidStateError', 'The context is closed'); s.closing = true; await new Promise((r) => later(r)); closeContext(s); }
   async setSinkId(sinkId) { const s = A_(this); if (arguments.length < 1) few(1, arguments.length); const t = sinkArg(sinkId); if (s.state === 'closed') fail('InvalidStateError', 'The context is closed'); if (t === s.sink || (typeof t === 'object' && typeof s.sink === 'object')) return; if (typeof t === 'string' && t !== '') fail('NotFoundError', 'There is no such device'); await new Promise((r) => later(r)); s.sink = t; later(() => fireAt(s.self, Event, 'sinkchange')); }
   createMediaElementSource(mediaElement) { if (arguments.length < 1) few(1, arguments.length); return new MediaElementAudioSourceNode(this, { mediaElement }); }
+  createMediaStreamSource(mediaStream) { if (arguments.length < 1) few(1, arguments.length); return new MediaStreamAudioSourceNode(this, { mediaStream }); }
+  createMediaStreamTrackSource(mediaStreamTrack) { if (arguments.length < 1) few(1, arguments.length); return new MediaStreamTrackAudioSourceNode(this, { mediaStreamTrack }); }
+  createMediaStreamDestination() { return new MediaStreamAudioDestinationNode(this); }
 }
 const active = () => { if (S(win).dead) fail('InvalidStateError', 'The page is gone'); };
 const sinkArg = (v) => { if (typeof v !== 'object' || v === null) return str(v); const t = word(v.type, ['none']); return brand(oCreate(AudioSinkInfo.prototype), { type: t }); };
@@ -730,10 +812,10 @@ function startClock(c) {
   c.startedAt = hNow(); c.base = now(c);
   const tick = () => {
     if (c.state !== 'running') return;
-    const want = (c.base + (hNow() - c.startedAt) / 1000 + AHEAD) * c.rate, have = hSound(c.id, 'frame');
+    const want = (c.base + (hNow() - c.startedAt) / 1000 + AHEAD) * c.rate, have = hSound(c.cid, 'frame');
     // (After a long stop the sound goes on from where it was, not all at once.)
     if (want - have > c.rate) { c.base = have / c.rate; c.startedAt = hNow(); render(c, c.quantum); } else if (want > have) render(c, want - have);
-    hSound(c.id, 'play', typeof c.sink === 'string');
+    hSound(c.cid, 'play', typeof c.sink === 'string');
     c.timer = addTimer(tick, Math.max(10, 1000 * c.quantum / c.rate), false, []);
   };
   for (const r of c.waits.splice(0)) r();
@@ -743,8 +825,8 @@ function stopClock(c) { if (c.timer !== undefined) timers.delete(c.timer); c.tim
 function closeContext(c) { stopClock(c); liveContexts.delete(c); c.lastTime = now(c); setState(c, 'closed'); c.playing.clear(); }
 
 class OfflineAudioCompletionEvent extends Event {
-  constructor(type, init) { if (arguments.length < 2) few(2, arguments.length); super(type, init); const d = dict(init); if (d.renderedBuffer === undefined || bufferArg(d.renderedBuffer) === null) throw new TypeError('renderedBuffer is needed'); S(this).buffer = d.renderedBuffer; }
-  get renderedBuffer() { return S(this).buffer; }
+  constructor(type, init) { if (arguments.length < 2) few(2, arguments.length); super(type, init); const d = dict(init); if (d.renderedBuffer === undefined || bufferArg(d.renderedBuffer) === null) throw new TypeError('renderedBuffer is needed'); S(this).renderedBuffer = d.renderedBuffer; }
+  get renderedBuffer() { return S(this).renderedBuffer; }
 }
 idl(OfflineAudioCompletionEvent);
 const O_ = (o) => { const s = C_(o); if (!s.offline) throw new TypeError('Illegal invocation'); return s; };
@@ -764,16 +846,20 @@ class OfflineAudioContext extends BaseAudioContext {
     makingContext = openContext(true, n, r, q);
     super();
     const c = furnish(this);
-    c.length = l;
+    Object.assign(c, { length: l, given: 0, parts: [], started: false });
+    S(win).ending.add(() => { c.state = 'closed'; c.parts.length = 0; });
   }
   get length() { return O_(this).length; }
   async startRendering(chunkSize = undefined) {
-    const s = O_(this);
+    const s = O_(this), size = chunkSize === undefined || chunkSize === null ? null : count(chunkSize), whole = (n) => Math.ceil(n / s.quantum) * s.quantum;
     active();
-    if (s.started) fail('InvalidStateError', 'It was started already');
-    if (s.length === null) fail('InvalidStateError', 'The length is not known');
+    if (size === 0) fail('NotSupportedError', 'The part is empty');
+    if (s.state === 'closed' || s.closing || (s.length !== null && s.given >= s.length)) fail('InvalidStateError', 'There is nothing more to render');
+    const end = Math.min(s.given + (size === null ? (s.length === null ? s.quantum : whole(s.length - s.given)) : whole(size)), s.length ?? Infinity), from = s.given;
+    s.given = end;
+    const first = !s.started;
     s.started = true;
-    return new Promise((ok, no) => { s.done = ok; s.failed = no; later(() => { setState(s, 'running'); later(() => goOn(s)); }); });
+    return new Promise((ok, no) => { s.parts.push({ from, end, ok, no }); if (first) later(() => { setState(s, 'running'); later(() => goOn(s)); }); else if (s.parts.length === 1) later(() => goOn(s)); });
   }
   async suspend(suspendTime) {
     const s = O_(this);
@@ -782,30 +868,31 @@ class OfflineAudioContext extends BaseAudioContext {
     active();
     if (t < 0) fail('InvalidStateError', 'The time is negative');
     const f = Math.ceil(t * s.rate / s.quantum - 1e-9) * s.quantum;
-    if (f < hSound(s.id, 'frame') + (s.started && s.state === 'running' ? 1 : 0) || f >= (s.length ?? Infinity) || s.suspends.some((x) => x.f === f)) fail('InvalidStateError', 'It cannot stop then');
+    if (f < hSound(s.cid, 'frame') + (s.started && s.state === 'running' ? 1 : 0) || f >= (s.length ?? Infinity) || s.suspends.some((x) => x.f === f)) fail('InvalidStateError', 'It cannot stop then');
     return new Promise((ok) => { s.suspends.push({ f, ok }); s.suspends.sort((x, y) => x.f - y.f); });
   }
   async resume() { const s = O_(this); active(); if (!s.started || s.state === 'closed') fail('InvalidStateError', 'It is not stopped'); if (s.state === 'running') return; setState(s, 'running'); later(() => goOn(s)); }
-  async close() { const s = O_(this); active(); if (s.state === 'closed') fail('InvalidStateError', 'It is closed'); if (s.started && s.state === 'running') fail('InvalidStateError', 'It is at work'); s.lastTime = now(s); setState(s, 'closed'); }
+  async close() { const s = O_(this); active(); if (s.state === 'closed') fail('InvalidStateError', 'It is closed'); s.closing = true; if (s.parts.length > 0) await new Promise((r) => { s.idle = r; }); s.lastTime = now(s); setState(s, 'closed'); }
 }
 handlerAccessors(OfflineAudioContext.prototype, ['complete']);
 idl(OfflineAudioContext);
-/** Renders a part, then lets the page do other things. */
+/** Renders a part of what was asked for, then lets the page do other things. */
 function goOn(s) {
-  if (s.state !== 'running') return;
-  const at = hSound(s.id, 'frame'), stop = s.suspends[0];
-  if (stop !== undefined && stop.f <= at) { s.suspends.shift(); setState(s, 'suspended'); stop.ok(); return; }
-  if (at < s.length) {
-    const upto = Math.min(stop?.f ?? Infinity, s.length, at + 1024 * s.quantum);
-    try { render(s, upto - at); } catch (e) { s.failed(e); return; }
+  if (s.state !== 'running' || s.parts.length === 0) return;
+  const at = hSound(s.cid, 'frame'), stop = s.suspends[0], part = s.parts[0];
+  if (at < part.end) {
+    if (stop !== undefined && stop.f <= at) { s.suspends.shift(); setState(s, 'suspended'); stop.ok(); return; }
+    const upto = Math.min(stop?.f ?? Infinity, part.end, at + 1024 * s.quantum);
+    try { render(s, upto - at); } catch (e) { s.parts.shift(); part.no(e); return; }
     later(() => goOn(s));
     return;
   }
-  const ch = hSound(s.id, 'result').map((b) => { const f = floatsOf(b); return f.length === s.length ? f : f.slice(0, s.length); }), b = newBuffer(s.channels, s.length, s.rate, ch);
-  s.lastTime = at / s.rate;
-  setState(s, 'closed');
-  s.done(b);
-  later(() => { fireAt(s.self, OfflineAudioCompletionEvent, 'complete', { renderedBuffer: b }); hSound(s.id, 'result'); });
+  const n = part.end - part.from, ch = hSound(s.cid, 'result').map((b) => { const f = floatsOf(b); return f.length === n ? f : f.slice(0, n); }), b = newBuffer(s.channels, n, s.rate, ch), last = s.length !== null && part.end >= s.length;
+  s.parts.shift();
+  if (last) s.lastTime = at / s.rate;
+  part.ok(b);
+  if (last) { setState(s, 'closed'); later(() => { fireAt(s.self, OfflineAudioCompletionEvent, 'complete', { renderedBuffer: b }); }); }
+  if (s.parts.length > 0) later(() => goOn(s)); else s.idle?.();
 }
 
 const worklets = makeWorkletKit({ contextArg, prepare, adopt, channelOptions, newParam, word, count, single, real, listOf, floatsOf, later, fireAt, N_, AudioNode, TOP, now });

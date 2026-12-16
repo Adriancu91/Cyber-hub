@@ -38,7 +38,7 @@ function open(s) {
   return (s.opening ??= new Promise((ok, no) => {
     const url = win.URL.createObjectURL(new win.Blob([''], { type: 'text/javascript' })), c = s.ctx;
     const job = { url, type: 'module', name: '', credentials: 'same-origin', kind: 'dedicated', stopped: false, report: (m) => hLog(m), failed() { no(new DOMException('The worklet cannot be made', 'AbortError')); },
-      ready(w) { s.w = w; S(w).api.becomeWorklet({ id: c.id, rate: c.rate, quantum: c.quantum }); S(win).ending.add(() => killWindow(w)); (S(win).worklets ??= new Set()).add(w); ok(w); } };
+      ready(w) { s.w = w; s.channel ??= new win.MessageChannel(); S(w).api.becomeWorklet({ id: c.cid, rate: c.rate, quantum: c.quantum, m: cloneMessage(s.channel.port2, [s.channel.port2]) }); S(win).ending.add(() => killWindow(w)); (S(win).worklets ??= new Set()).add(w); ok(w); } };
     startWorker(job);
   }));
 }
@@ -56,38 +56,45 @@ class AudioWorkletNode extends AudioNode {
     const s = prepare(c, 'worklet', [ins, ...(channels ?? (ins === 1 && outs === 1 ? [0] : Array(outs).fill(1)))], ins, outs);
     super(); adopt(this);
     const t = S(this), map = new Map();
-    made.descriptors.forEach((p, i) => { const slow = p.automationRate === 'k-rate'; hSound(c.id, 'worklet param', s.n, p.defaultValue, p.minValue, p.maxValue, slow); map.set(p.name, newParam(c, s.n, i, p.defaultValue, p.minValue, p.maxValue, slow)); });
+    made.descriptors.forEach((p, i) => { const slow = p.automationRate === 'k-rate'; hSound(c.cid, 'worklet param', s.n, p.defaultValue, p.minValue, p.maxValue, slow); map.set(p.name, newParam(c, s.n, i, p.defaultValue, p.minValue, p.maxValue, slow)); });
     const values = {};
     for (const k of Object.keys(data)) { values[k] = real(data[k]); if (map.has(k)) map.get(k).value = values[k]; }
     channelOptions(this, d);
     const channel = new win.MessageChannel();
-    const given = { numberOfInputs: ins, numberOfOutputs: outs, parameterData: values, processorOptions: d.processorOptions === undefined ? null : d.processorOptions };
+    const given = { numberOfInputs: ins, numberOfOutputs: outs };
+    if (d.parameterData !== undefined) given.parameterData = values;
+    if (d.processorOptions !== undefined) given.processorOptions = d.processorOptions;
     if (channels) given.outputChannelCount = channels;
     for (const k of ['channelCount', 'channelCountMode', 'channelInterpretation']) if (d[k] !== undefined) given[k] = d[k];
     const m = cloneMessage({ given, port: channel.port2 }, [channel.port2]);
     Object.assign(t, { map: brand(oCreate(AudioParamMap.prototype), { map }), port: channel.port1, w, processor: null, names: [...map.keys()] });
     c.worklets.set(s.n, t); t.self = this;
-    hSound(c.id, 'set', s.n, 'alive', 0);
-    later(() => { if (S(w).dead) return; const r = S(w).api.makeProcessor(made, m); if (r.error !== undefined) broken(t, r.error); else { t.processor = r; hSound(c.id, 'set', s.n, 'alive', 1); } });
+    hSound(c.cid, 'set', s.n, 'alive', 0);
+    later(() => { if (S(w).dead) return; const r = S(w).api.makeProcessor(made, m); if (r.error !== undefined) broken(t, r.error, r.at); else { t.processor = r; hSound(c.cid, 'set', s.n, 'alive', 1); } });
   }
   get parameters() { return N_(this).map; } get port() { return N_(this).port; }
 }
 handlerAccessors(AudioWorkletNode.prototype, ['processorerror']);
 idl(AudioWorkletNode);
-function broken(s, e) {
-  hSound(s.ctx.id, 'set', s.n, 'alive', 0);
+function broken(s, e, at) {
+  hSound(s.ctx.cid, 'set', s.n, 'alive', 0);
+  const [, line, column, file] = /^(\d+) (\d+) (.*)$/s.exec(at ?? '') ?? [null, 0, 0, ''];
   s.processor = null;
   s.ctx.worklets.delete(s.n);
-  later(() => { fireAt(s.self, ErrorEvent, 'processorerror', { message: errorText(e), error: null }); });
+  later(() => { fireAt(s.self, ErrorEvent, 'processorerror', { message: `Uncaught ${errorText(e)}`, lineno: +line, colno: +column, filename: file, error: null }); });
 }
 function runWorklet(c, n) {
-  const s = c.worklets.get(n), [ins, values, counts] = hSound(c.id, 'worklet in', n);
-  if (!s?.processor || S(s.w).dead) { hSound(c.id, 'set', n, 'alive', 0); hSound(c.id, 'worklet out', n); return; }
+  const s = c.worklets.get(n), [ins, values, counts] = hSound(c.cid, 'worklet in', n);
+  if (!s?.processor || S(s.w).dead) { hSound(c.cid, 'set', n, 'alive', 0); hSound(c.cid, 'worklet out', n); return; }
+  // One that has said it is done and hears nothing is not asked again.
+  if (s.more === false && ins.every((i) => i.length === 0)) { hSound(c.cid, 'set', n, 'alive', 0); hSound(c.cid, 'worklet out', n); c.worklets.delete(n); return; }
+  // Promises go on between two blocks, not between two nodes.
+  const f = hSound(c.cid, 'frame');
+  if (c.lastBlock !== f) { c.lastBlock = f; checkpoint(); }
   const r = S(s.w).api.process(s.processor, ins, values, counts, s.names);
-  if (r.error !== undefined) { broken(s, r.error); hSound(c.id, 'worklet out', n); return; }
-  hSound(c.id, 'worklet out', n, ...r.out.map((o) => o.length), ...r.out.flat());
-  // One that says it is done and hears nothing is not asked again.
-  if (!r.more && ins.every((i) => i.length === 0)) { hSound(c.id, 'set', n, 'alive', 0); c.worklets.delete(n); }
+  if (r.error !== undefined) { broken(s, r.error, r.at); hSound(c.cid, 'worklet out', n); return; }
+  hSound(c.cid, 'worklet out', n, ...r.out.map((o) => o.length), ...r.out.flat());
+  s.more = r.more;
 }
 return { newWorklet, runWorklet };
 }
@@ -95,7 +102,8 @@ return { newWorklet, runWorklet };
 // ---- inside
 
 S(win).api.bringModule = (url) => runText(`import(${JSON.stringify(url)})`).then(() => undefined, (error) => ({ own: !(branded(error) || /load|fetch/i.test(`${error?.message}`)) || error instanceof SyntaxError, error }));
-S(win).api.becomeWorklet = ({ id, rate, quantum }) => {
+S(win).api.becomeWorklet = ({ id, rate, quantum, m }) => {
+  const shared = receiveMessage(m).data;
   const processors = new Map();
   let port = null;
   class AudioWorkletProcessor {
@@ -107,7 +115,7 @@ S(win).api.becomeWorklet = ({ id, rate, quantum }) => {
   idl(AudioWorkletGlobalScope);
   for (const k of ['setTimeout', 'setInterval', 'clearTimeout', 'clearInterval', 'fetch', 'XMLHttpRequest', 'postMessage', 'close', 'importScripts', 'location', 'navigator', 'indexedDB', 'performance', 'name', 'WebSocket', 'DedicatedWorkerGlobalScope', 'WorkerGlobalScope', 'requestAnimationFrame', 'cancelAnimationFrame', 'self', 'atob', 'btoa']) delete win[k];
   oSetProto(win, AudioWorkletGlobalScope.prototype);
-  const frame = () => hSound(id, 'frame'), fixed = { currentFrame: frame, currentTime: () => frame() / rate, sampleRate: () => rate, renderQuantumSize: () => quantum };
+  const frame = () => hSound(id, 'frame'), fixed = { currentFrame: frame, currentTime: () => frame() / rate, sampleRate: () => rate, renderQuantumSize: () => quantum, port: () => shared };
   for (const k in fixed) oDefine(win, k, { get: fixed[k], set(v) { oDefine(win, k, { value: v, writable: true, enumerable: true, configurable: true }); }, enumerable: true, configurable: true });
   const registerProcessor = function registerProcessor(name, processorCtor) {
     if (arguments.length < 2) few(2, arguments.length);
@@ -140,7 +148,7 @@ S(win).api.becomeWorklet = ({ id, rate, quantum }) => {
     makeProcessor({ ctor }, m) {
       const { data } = receiveMessage(m);
       port = data.port;
-      try { const o = new ctor(data.given); if (!branded(o) || !S(o).processor) throw new TypeError('not an AudioWorkletProcessor'); return { o }; } catch (error) { return { error: error ?? new TypeError('thrown') }; } finally { port = null; }
+      try { const o = new ctor(data.given); if (!branded(o) || !S(o).processor) throw new TypeError('not an AudioWorkletProcessor'); return { o }; } catch (error) { return { error: error ?? new TypeError('thrown'), at: newRealm.where(error) }; } finally { port = null; }
     },
     process({ o }, ins, values, counts, names) {
       try {
@@ -150,9 +158,8 @@ S(win).api.becomeWorklet = ({ id, rate, quantum }) => {
         const { process } = o;
         if (typeof process !== 'function') throw new TypeError('process is not a function');
         const more = !!rApply(process, o, [inputs, outputs, parameters]);
-        checkpoint();
         return { more, out: outputs.map((c) => c.map((x) => (x.buffer.detached || x.buffer.byteLength !== 4 * quantum ? new Float32Array(quantum).buffer : x.buffer))) };
-      } catch (error) { return { error: error ?? new TypeError('thrown') }; }
+      } catch (error) { return { error: error ?? new TypeError('thrown'), at: newRealm.where(error) }; }
     },
   });
 };

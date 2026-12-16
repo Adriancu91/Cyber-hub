@@ -105,13 +105,15 @@ pub struct Param {
     out: Vec<f32>,
     /// All of `out` is one number.
     even: bool,
+    /// It has had an event.
+    began: bool,
 }
 
 impl Param {
     /// The value at `t`, not looking at what is connected.
     fn at(&self, t: f64) -> f64 {
         let (mut c, mut since) = (self.course.clone(), self.since);
-        for e in &self.events {
+        for (i, e) in self.events.iter().enumerate() {
             match e {
                 Event::Linear(end, v) | Event::Exponential(end, v) => {
                     if t < *end {
@@ -125,8 +127,17 @@ impl Param {
                 Event::Set(s, v) => (c, since) = (Course::Still(*v), *s),
                 Event::Target(s, to, k) => (c, since) = (Course::Toward(c.at(*s), *s, *to, *k), *s),
                 Event::Curve(s, d, l) => {
-                    if t < s + d {
+                    // (It may be held before its end.)
+                    let cut = match self.events.get(i + 1) {
+                        Some(Event::Hold(h)) if *h < s + d => Some(*h),
+                        _ => None,
+                    };
+                    if t < cut.unwrap_or(s + d) {
                         return Course::Along(*s, *d, l.clone()).at(t);
+                    }
+                    if cut.is_some() {
+                        (c, since) = (Course::Along(*s, *d, l.clone()), *s);
+                        continue;
                     }
                     (c, since) = (Course::Still(l.last().copied().unwrap_or(0.0) as f64), s + d);
                 }
@@ -138,9 +149,13 @@ impl Param {
     /// Forgets the events that are over before `t`.
     fn past(&mut self, t: f64) {
         let mut n = 0;
-        for e in &self.events {
+        for (i, e) in self.events.iter().enumerate() {
+            let cut = match (e, self.events.get(i + 1)) {
+                (Event::Curve(s, d, _), Some(Event::Hold(h))) if *h < s + d => Some(*h),
+                _ => None,
+            };
             let over = match e {
-                Event::Curve(s, d, _) => s + d,
+                Event::Curve(s, d, _) => cut.unwrap_or(s + d),
                 _ => e.time(),
             };
             if over > t {
@@ -149,11 +164,13 @@ impl Param {
             match e {
                 Event::Set(s, v) | Event::Linear(s, v) | Event::Exponential(s, v) => (self.course, self.since) = (Course::Still(*v), *s),
                 Event::Target(s, to, k) => (self.course, self.since) = (Course::Toward(self.course.at(*s), *s, *to, *k), *s),
+                Event::Curve(s, d, l) if cut.is_some() => (self.course, self.since) = (Course::Along(*s, *d, l.clone()), *s),
                 Event::Curve(_, _, l) => (self.course, self.since) = (Course::Still(l.last().copied().unwrap_or(0.0) as f64), over),
                 Event::Hold(s) => (self.course, self.since) = (Course::Still(self.course.at(*s)), *s),
             }
             n += 1;
         }
+        self.began |= n > 0;
         self.events.drain(..n);
     }
     /// Adds an event after those of the same time; `now` = the time of the context.
@@ -179,7 +196,7 @@ impl Param {
                     };
                     self.events[i - 1] = Event::Set(s, v);
                 }
-                None => {
+                None if !self.began || !matches!(self.course, Course::Still(_)) => {
                     let v = self.at(now);
                     self.course = Course::Still(v);
                     self.since = now;
@@ -211,17 +228,6 @@ impl Param {
                 Event::Exponential(..) => under_way = Some(Event::Exponential(t, v)),
                 _ => {}
             }
-        }
-        let cut = self.events.iter().rposition(|e| e.time() <= t);
-        if let (None, Some(k)) = (&under_way, cut)
-            && let Event::Curve(s, d, l) = self.events[k].clone()
-            && t < s + d
-        {
-            // The part of the curve that was played.
-            let n = ((l.len() as f64 * 8.0) as usize).clamp(2, 4096);
-            let c = Course::Along(s, d, l);
-            let part = (0..n).map(|i| c.at(s + (t - s) * i as f64 / (n - 1) as f64) as f32).collect();
-            self.events[k] = Event::Curve(s, t - s, Rc::new(part));
         }
         self.events.retain(|e| e.time() <= t);
         match under_way {
@@ -258,15 +264,15 @@ fn ramp(straight: bool, t0: f64, v0: f64, t1: f64, v1: f64, t: f64) -> f64 {
 
 pub struct Fourier {
     n: usize,
-    turn: Vec<(f32, f32)>,
+    turn: Vec<(f64, f64)>,
 }
 
 impl Fourier {
     /// `n` = a power of two.
     pub fn new(n: usize) -> Fourier {
-        Fourier { n, turn: (0..n / 2).map(|i| -2.0 * PI * i as f64 / n as f64).map(|a| (cos(a) as f32, sin(a) as f32)).collect() }
+        Fourier { n, turn: (0..n / 2).map(|i| -2.0 * PI * i as f64 / n as f64).map(|a| (cos(a), sin(a))).collect() }
     }
-    pub fn run(&self, re: &mut [f32], im: &mut [f32], back: bool) {
+    pub fn run(&self, re: &mut [f64], im: &mut [f64], back: bool) {
         let n = self.n;
         if re.len() != n || im.len() != n || n < 2 {
             return;
@@ -300,7 +306,7 @@ impl Fourier {
             len *= 2;
         }
         if back {
-            let k = 1.0 / n as f32;
+            let k = 1.0 / n as f64;
             re.iter_mut().chain(im.iter_mut()).for_each(|v| *v *= k);
         }
     }
@@ -331,22 +337,22 @@ impl Wave {
         let mut scale = 1.0;
         for t in 0..34 {
             let keep = floor(most as f64 * pow(2.0, -(t as f64) / 3.0)) as usize;
-            let (mut a, mut b) = (vec![0.0f32; TURN], vec![0.0f32; TURN]);
+            let (mut a, mut b) = (vec![0.0f64; TURN], vec![0.0f64; TURN]);
             for k in 1..re.len().min(im.len()).min(most).min(keep + 1) {
                 // a cos + b sin, as a sum of two turning numbers.
-                (a[k], b[k]) = (re[k] * 0.5, -im[k] * 0.5);
-                (a[TURN - k], b[TURN - k]) = (re[k] * 0.5, im[k] * 0.5);
+                let (x, y) = (re[k] as f64 * 0.5, im[k] as f64 * 0.5);
+                (a[k], b[k], a[TURN - k], b[TURN - k]) = (x, -y, x, y);
             }
             f.run(&mut a, &mut b, true);
-            let k = TURN as f32;
+            let k = TURN as f64;
             a.iter_mut().for_each(|v| *v *= k);
             if t == 0 && normal {
-                let top = a.iter().fold(0.0f32, |m, v| m.max(v.abs()));
+                let top = a.iter().fold(0.0f64, |m, v| m.max(v.abs()));
                 scale = if top > 0.0 { 1.0 / top } else { 1.0 };
             }
             a.iter_mut().for_each(|v| *v *= scale);
             a.push(a[0]);
-            tables.push(a);
+            tables.push(a.into_iter().map(|v| v as f32).collect());
             if keep <= 1 {
                 break;
             }
@@ -400,12 +406,15 @@ struct Memory {
     y2: f64,
 }
 
+/// A block after the transform.
+type Turned = (Vec<f64>, Vec<f64>);
+
 struct Echo {
     /// For each channel of the answer: its parts, transformed.
-    parts: Vec<Vec<(Vec<f32>, Vec<f32>)>>,
+    parts: Vec<Vec<Turned>>,
     f: Fourier,
     /// For each channel that comes in: the last blocks, transformed, the newest first at `at`.
-    past: Vec<Vec<(Vec<f32>, Vec<f32>)>>,
+    past: Vec<Vec<Turned>>,
     last: Vec<Vec<f32>>,
     at: usize,
     channels: usize,
@@ -419,7 +428,8 @@ enum Kind {
     Constant,
     Oscillator { wave: Rc<Wave>, phase: f64 },
     Buffer { sound: Option<Rc<Sound>>, looped: bool, from: f64, to: f64, place: f64, begun: bool, offset: f64, length: Option<f64>, played: f64 },
-    Delay { line: Vec<Vec<f32>>, at: usize, quiet: usize },
+    /// `wide`: how many channels each frame of the line had.
+    Delay { line: Vec<Vec<f32>>, wide: Vec<u8>, at: usize, quiet: usize },
     Biquad { shape: u8, memory: Vec<Memory>, last: ([f64; 4], [f64; 5]), quiet: bool },
     Filter { b: Vec<f64>, a: Vec<f64>, memory: Vec<(Vec<f64>, Vec<f64>)>, quiet: usize },
     Splitter,
@@ -482,7 +492,7 @@ pub enum Stop {
 }
 
 pub fn param(default: f64, least: f64, most: f64, slow: bool) -> Param {
-    Param { default, least, most, slow, events: Vec::new(), course: Course::Still(default), since: 0.0, from: Vec::new(), now: default, out: Vec::new(), even: true }
+    Param { default, least, most, slow, events: Vec::new(), course: Course::Still(default), since: 0.0, from: Vec::new(), now: default, out: Vec::new(), even: true, began: false }
 }
 const BIG: f64 = 3.402_823_466_385_288_6e38;
 
@@ -523,7 +533,7 @@ impl Audio {
                 1,
                 vec![param(1.0, -BIG, BIG, true), param(0.0, -BIG, BIG, true)],
             ),
-            "delay" => (Kind::Delay { line: Vec::new(), at: 0, quiet: usize::MAX }, 1, 1, vec![param(0.0, 0.0, g(0), false)]),
+            "delay" => (Kind::Delay { line: Vec::new(), wide: Vec::new(), at: 0, quiet: usize::MAX }, 1, 1, vec![param(0.0, 0.0, g(0), false)]),
             "biquad" => (Kind::Biquad { shape: 0, memory: Vec::new(), last: ([f64::NAN; 4], [0.0; 5]), quiet: true }, 1, 1, vec![param(350.0, 0.0, nyquist, false), param(0.0, -cents, cents, false), any(1.0), param(0.0, -BIG, 40.0 * ln(BIG) / core::f64::consts::LN_10, false)]),
             "iir" => {
                 let nb = g(0) as usize;
@@ -982,7 +992,7 @@ impl Audio {
                         if !even {
                             f = at(i);
                         }
-                        out[0].ch[0][i] = if f.abs() >= nyquist && !wave.pure { 0.0 } else { wave.at(*phase, f, rate) };
+                        out[0].ch[0][i] = if f.abs() >= nyquist { 0.0 } else { wave.at(*phase, f, rate) };
                         *phase += f / rate;
                         *phase -= floor(*phase);
                     }
@@ -993,7 +1003,8 @@ impl Audio {
                 }
             }
             Kind::Buffer { sound, looped, from, to, place, begun, offset, length, played } => {
-                if *over || *start == f64::INFINITY || *start >= t0 + q as f64 / rate {
+                let none = sound.as_ref().is_none_or(|s| s.ch.first().is_none_or(|c| c.is_empty()));
+                if *over || *start == f64::INFINITY || (*start >= t0 + q as f64 / rate && !none) {
                     out[0] = Bus::quiet(1, q);
                     if !*over && *start != f64::INFINITY && *stop <= t0 + q as f64 / rate {
                         *over = true;
@@ -1003,11 +1014,9 @@ impl Audio {
                 }
                 let Some(s) = sound.as_ref().filter(|s| s.ch.first().is_some_and(|c| !c.is_empty())) else {
                     out[0] = Bus::quiet(1, q);
-                    // (With no sound it plays silence until it is stopped.)
-                    if *stop <= t0 + q as f64 / rate || sound.is_some() {
-                        *over = true;
-                        self.ended.push(id);
-                    }
+                    // (With no sound it is over at once.)
+                    *over = true;
+                    self.ended.push(id);
                     return true;
                 };
                 let (frames, long) = (s.ch[0].len() as f64, s.ch[0].len() as f64 / s.rate);
@@ -1320,7 +1329,7 @@ impl Audio {
         let (q, rate) = (self.q, self.rate);
         let Some(n) = self.nodes.get_mut(&id) else { return };
         let most = n.params[0].most;
-        let Kind::Delay { line, at, quiet } = &mut n.kind else { return };
+        let Kind::Delay { line, wide, at, quiet } = &mut n.kind else { return };
         let long = ceil(most * rate) as usize + 2 * q + 2;
         if b.silent { *quiet = quiet.saturating_add(q) } else { *quiet = 0 }
         let chans = line.len().max(if b.silent { 1 } else { b.ch.len() });
@@ -1331,8 +1340,10 @@ impl Audio {
             if !old.is_empty() {
                 mix(line, &old, false);
             }
-        } else if !b.silent && b.ch.len() < line.len() && *quiet == 0 && line.len() > 1 {
-            // (It stays wide as long as something wide is still in it: simply, always.)
+        }
+        wide.resize(long, 0);
+        for i in 0..q {
+            wide[(*at + i) % long] = if b.silent { 0 } else { b.ch.len() as u8 };
         }
         let mut m = vec![vec![0.0; q]; line.len()];
         if !b.silent {
@@ -1352,13 +1363,14 @@ impl Audio {
         let Some(n) = self.nodes.get_mut(&id) else { return };
         let p = &n.params[0];
         let most = p.most;
-        let Kind::Delay { line, at, quiet } = &mut n.kind else { return };
+        let Kind::Delay { line, wide, at, quiet } = &mut n.kind else { return };
         let long = ceil(most * rate) as usize + 2 * q + 2;
         if line.is_empty() || *quiet > long + q {
             n.out[0] = Bus::quiet(1, q);
             return;
         }
         n.out[0].fresh(line.len(), q);
+        let mut most = 0;
         for (o, l) in n.out[0].ch.iter_mut().zip(line.iter()) {
             for (i, o) in o.iter_mut().enumerate() {
                 let mut d = p.out[i] as f64 * rate;
@@ -1371,9 +1383,16 @@ impl Audio {
                 let x = *at as f64 + long as f64 - back - d;
                 let k = floor(x);
                 let f = (x - k) as f32;
-                let (a, b) = (l[k as usize % long], l[(k as usize + 1) % long]);
+                let (k0, k1) = (k as usize % long, (k as usize + 1) % long);
+                most = most.max(wide[k0]).max(if f < 1e-6 { 0 } else { wide[k1] });
+                let (a, b) = (l[k0], l[k1]);
                 *o = if f < 1e-6 { a } else { a + (b - a) * f };
             }
+        }
+        if most == 0 {
+            n.out[0] = Bus::quiet(1, q);
+        } else {
+            n.out[0].ch.truncate(most as usize);
         }
     }
 
@@ -1398,11 +1417,11 @@ impl Audio {
                 let x = 2.0 * PI * i as f64 / n as f64;
                 *v *= (0.42 - 0.5 * cos(x) + 0.08 * cos(2.0 * x)) as f32;
             }
-            let mut im = vec![0.0; n];
+            let (mut re, mut im): Turned = (re.iter().map(|v| *v as f64).collect(), vec![0.0; n]);
             Fourier::new(n).run(&mut re, &mut im, false);
             spectrum.resize(n / 2, 0.0);
             for (i, s) in spectrum.iter_mut().enumerate() {
-                let m = sqrt((re[i] as f64) * re[i] as f64 + im[i] as f64 * im[i] as f64) / n as f64;
+                let m = sqrt(re[i] * re[i] + im[i] * im[i]) / n as f64;
                 let v = *smooth * *s as f64 + (1.0 - *smooth) * m;
                 *s = if v.is_finite() { v as f32 } else { 0.0 };
             }
@@ -1729,7 +1748,7 @@ fn make_echo(s: &Sound, normal: bool, q: usize, rate: f64) -> Echo {
         }
     }
     let _ = rate;
-    let parts: Vec<Vec<(Vec<f32>, Vec<f32>)>> = s
+    let parts: Vec<Vec<Turned>> = s
         .ch
         .iter()
         .map(|c| {
@@ -1737,7 +1756,7 @@ fn make_echo(s: &Sound, normal: bool, q: usize, rate: f64) -> Echo {
                 .map(|p| {
                     let (mut re, mut im) = (vec![0.0; size], vec![0.0; size]);
                     for (a, b) in re.iter_mut().zip(p) {
-                        *a = (*b as f64 * scale) as f32;
+                        *a = *b as f64 * scale;
                     }
                     f.run(&mut re, &mut im, false);
                     (re, im)
@@ -1764,17 +1783,18 @@ fn resound(e: &mut Echo, b: &Bus, out: &mut Bus, q: usize) {
     e.at = (e.at + blocks - 1) % blocks;
     for c in 0..chans {
         let x = b.ch.get(c).or(b.ch.first());
-        let (mut re, mut im) = (e.last[c].clone(), vec![0.0; n]);
+        let mut now = e.last[c].clone();
         match x {
-            Some(x) if !b.silent => re.extend_from_slice(x),
-            _ => re.resize(n, 0.0),
+            Some(x) if !b.silent => now.extend_from_slice(x),
+            _ => now.resize(n, 0.0),
         }
-        e.last[c] = re[q..].to_vec();
+        let (mut re, mut im): Turned = (now.iter().map(|v| *v as f64).collect(), vec![0.0; n]);
+        e.last[c] = now[q..].to_vec();
         e.f.run(&mut re, &mut im, false);
         e.past[c][e.at] = (re, im);
     }
     let one = |input: usize, answer: usize| -> Vec<f32> {
-        let (mut re, mut im) = (vec![0.0f32; n], vec![0.0f32; n]);
+        let (mut re, mut im) = (vec![0.0f64; n], vec![0.0f64; n]);
         for (k, (pr, pi)) in e.parts[answer].iter().enumerate() {
             let (xr, xi) = &e.past[input][(e.at + k) % blocks];
             for j in 0..n {
@@ -1783,7 +1803,7 @@ fn resound(e: &mut Echo, b: &Bus, out: &mut Bus, q: usize) {
             }
         }
         e.f.run(&mut re, &mut im, true);
-        re[n - q..].to_vec()
+        re[n - q..].iter().map(|v| *v as f32).collect()
     };
     // Which input goes through which channel of the answer, for each output.
     let ways: &[&[(usize, usize)]] = match (chans, e.channels) {
