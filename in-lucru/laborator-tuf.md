@@ -1,1 +1,1 @@
-liber · ultima sarcină: rândul 10, e-mail: ștergerea și mutarea (P6-TUF-102, wip/tuf-email-mutare) (2026-12-17 07:55)
+ocupat · început 2026-12-17 09:24 · sarcina: rândul 10, e-mail: semnul „necitită” (P6-TUF-103, wip/tuf-email-necitite) · estimat gata: 11:30
