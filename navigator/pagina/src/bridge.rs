@@ -8,6 +8,8 @@ use crate::tree::*;
 use crate::encoding;
 use crate::cache::CacheMode;
 use crate::cookies::From;
+use crate::curat::Rules;
+use crate::html::{self, Parser};
 use crate::desen::{self, Drawings, Edge, Paint, Picture};
 use crate::sunet::{self, Audio, Event, Sound, Stop, Wave};
 use crate::webgl;
@@ -44,6 +46,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/62-politica.js"),
     include_str!("js/63-permisiuni.js"),
     include_str!("js/64-incredere.js"),
+    include_str!("js/65-curat.js"),
     include_str!("js/70-retea.js"),
     include_str!("js/71-fluxuri.js"),
     include_str!("js/88-ecran.js"),
@@ -94,7 +97,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, crypto, pack, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn, hostOf, cleanRules, cleanParse, cleanPage, cleanOpen, cleanMore, cleanDrop,
 );
 
 /// The parent of a document that is in a tab of its own.
@@ -140,6 +143,9 @@ pub struct Bridge<P: Pagina> {
     feeds: (BTreeMap<u32, crate::media::Feed>, u32),
     /// `CompressionStream` and `DecompressionStream` at work, and the last number given.
     packs: (BTreeMap<u32, Pack>, u32),
+    /// The cleaning rules used last (65-curat.js), by number, and the parsers of the HTML that comes in pieces.
+    rules: (VecDeque<(u32, Rc<Rules>)>, u32),
+    streams: (BTreeMap<u32, Parser>, u32),
     /// The import maps, by the global object of their window.
     pub(crate) maps: BTreeMap<u32, ImportMap>,
     /// The window the engine asks for now.
@@ -453,6 +459,71 @@ impl<P: Pagina + 'static> Bridge<P> {
         }];
         out.extend(self.new_nodes().into_iter().map(|n| V::Number(n as f64)));
         V::List(out)
+    }
+
+    /// HTML read by our own parser, cleaned by rules (65-curat.js).
+    #[inline(never)]
+    fn cleaned(&mut self, op: Op, n: Node, a: &[V]) -> V {
+        let rules = |s: &Self, i: usize| s.rules.0.iter().find(|r| r.0 == num(a, i) as u32).map(|r| r.1.clone());
+        match op {
+            // A number: are these rules still here? A text: new ones; their number.
+            Op::cleanRules => {
+                if let Some(V::String(t)) = a.first() {
+                    self.rules.1 += 1;
+                    self.rules.0.push_back((self.rules.1, Rc::new(Rules::read(t.split('\0')))));
+                    if self.rules.0.len() > 64 {
+                        self.rules.0.pop_front();
+                    }
+                    return V::Number(self.rules.1 as f64);
+                }
+                V::Bool(rules(self, 0).is_some())
+            }
+            // (context, text, rules) → a fragment
+            Op::cleanParse => {
+                let doc = self.page.owner_document(n);
+                let root = self.page.new_node(doc, NewNode::Fragment);
+                let mut p = html::fragment(&self.page, text(a, 1), n, root).cleaned(rules(self, 2));
+                while let ParserStop::Script(_) = p.run(&mut self.page) {}
+                self.loose.push(root);
+                V::Number(root as f64)
+            }
+            // (an empty document, text, rules)
+            Op::cleanPage => {
+                let mut p = Parser::new(text(a, 1), n, None).without_scripts().cleaned(rules(self, 2));
+                while let ParserStop::Script(_) = p.run(&mut self.page) {}
+                V::Undefined
+            }
+            // (context, parent, the child before which it goes, rules) → the number of a parser
+            Op::cleanOpen => {
+                let mut p = html::fragment(&self.page, "", n, node(a, 1).unwrap_or(n)).cleaned(rules(self, 3)).living(node(a, 2));
+                p.feed("", false);
+                self.streams.1 += 1;
+                self.streams.0.insert(self.streams.1, p);
+                V::Number(self.streams.1 as f64)
+            }
+            // (number, text, is it all) → [script to run, how many texts grew, (text, what it was)…, new nodes…]
+            Op::cleanMore => {
+                let last = flag(a, 2);
+                let Some(p) = self.streams.0.get_mut(&n) else { return V::Null };
+                p.feed(text(a, 1), last);
+                let stop = p.run(&mut self.page);
+                let (grown, new) = p.changes();
+                if last && !matches!(stop, ParserStop::Script(_)) {
+                    self.streams.0.remove(&n);
+                }
+                let mut out = alloc::vec![match stop {
+                    ParserStop::Script(s) => V::Number(s as f64),
+                    _ => V::Null,
+                }, V::Number(grown.len() as f64)];
+                out.extend(grown.into_iter().flat_map(|(n, t)| [V::Number(n as f64), V::String(t)]));
+                out.extend(new.into_iter().map(|n| V::Number(n as f64)));
+                V::List(out)
+            }
+            _ => {
+                self.streams.0.remove(&n);
+                V::Undefined
+            }
+        }
     }
 
     /// Films and sounds (`87-media.js`): (what, element, …).
@@ -972,6 +1043,8 @@ impl<P: Pagina + 'static> Bridge<P> {
                 }
                 some(root)
             }
+            Op::hostOf => some(self.hosts.get(&n).copied()),
+            Op::cleanRules | Op::cleanParse | Op::cleanPage | Op::cleanOpen | Op::cleanMore | Op::cleanDrop => self.cleaned(op, n, a),
             Op::parseFragment => {
                 let made = p.parse_fragment(n, text(a, 1));
                 self.loose.push(made);
@@ -2125,7 +2198,7 @@ impl<P: Pagina + 'static> Page<P> {
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
         let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(),
-            sounds: Sounds::default(), feeds: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), policed: false }, limits);
+            sounds: Sounds::default(), feeds: Default::default(), rules: Default::default(), streams: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), policed: false }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
             None => cache.insert(engine.compile_prelude(&prelude())?).clone(),

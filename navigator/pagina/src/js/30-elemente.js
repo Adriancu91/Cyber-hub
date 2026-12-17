@@ -386,7 +386,6 @@ class Element extends Node {
     replaceChild(S(wrap(p)), parseFragment(context, t, holderOf(p)), s);
   }
   getHTML(options = undefined) { return htmlWithShadows(E(this), options); }
-  setHTMLUnsafe(v) { if (arguments.length < 1) few(1, arguments.length); const s = E(this); setUnsafe(s, s.ns === HTML && s.local === 'template' ? S(wrap(hContent(s.id))) : s, str(v)); }
   getBoundingClientRect() {
     const r = rectsOf(E(this));
     if (r.length === 0) return new DOMRect(0, 0, 0, 0);
@@ -412,10 +411,16 @@ const htmlText = (id, outer) => (X.scopedUsed ? markedText(id, outer, () => hHtm
 const xmlText = (id, outer) => { const t = X.scopedUsed ? markedText(id, outer, () => hXml(id, outer)) : hXml(id, outer); if (t === null) fail('InvalidStateError', 'The tree is too deep'); return t; };
 /** `place` = where the new nodes will be, when that is not `context` (states): it says which registry they have. */
 function parseFragment(context, text, place = context) {
+  if (givenOptions !== null && isHtmlDoc(context)) { const { c, runScripts } = givenOptions; return cleanFragment(context, place, { c, runScripts, text }, false); }
   if (!X.autoSeen && text.includes('autofocus')) X.autoSeen = true;
   const f = isHtmlDoc(context) ? hParseFragment(context.id, text) : parseXmlFragment(context, text);
   X.version++;
-  markParsed(f, true);
+  return parsedFragment(f, place, text, false);
+}
+/** The end of it, whoever the parser was. */
+function parsedFragment(f, place, text, runScripts) {
+  markParsed(f, !runScripts);
+  if (runScripts) for (const id of hByTag(f, 'script', null, true)) { const x = S(wrap(id)); x.forceAsync = true; if (X.trusting) x.trustedText = childText(x); }
   if (ALL) filesIn(f);
   const marks = text.includes('customelementregistry');
   if (X.scopedUsed || marks) parsedRegistries(S(wrap(f)), place, marks);
@@ -492,7 +497,6 @@ class ShadowRoot extends DocumentFragment {
   elementFromPoint(x, y) { if (arguments.length < 2) few(2, arguments.length); return hitsFrom(N(this), x, y)[0] ?? null; }
   elementsFromPoint(x, y) { if (arguments.length < 2) few(2, arguments.length); return hitsFrom(N(this), x, y); }
   getHTML(options = undefined) { return htmlWithShadows(N(this), options); }
-  setHTMLUnsafe(v) { if (arguments.length < 1) few(1, arguments.length); const s = N(this); setUnsafe(S(s.host), s, str(v)); }
 }
 handlerAccessors(ShadowRoot.prototype, ['slotchange']);
 idl(ShadowRoot);
@@ -555,11 +559,6 @@ function declareAll(id) {
     const c = hContent(t);
     if (c !== null) declareAll(c);
   }
-}
-function setUnsafe(context, target, text) {
-  const f = parseFragment(context, text, target.host ? target : context);
-  declareAll(f.id);
-  replaceAll(f, target);
 }
 /** Does a shadow root have to say that its registry is not that of the document? */
 const otherRegistry = (r) => { const mine = registryOf(r); return mine === null ? registryOf(docState(r)) !== null : mine.scoped; };

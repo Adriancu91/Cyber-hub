@@ -57,8 +57,9 @@ pub struct Parser {
     ghosts: BTreeMap<Node, Ghost>,
     /// The root of a fragment is a place in a living tree: new children go before this node.
     before: Option<Node>,
-    /// The nodes put in the tree, for those who ask (`watch`).
+    /// In a living tree: the nodes put there, and the texts that grew, with what they were.
     log: Option<Vec<Node>>,
+    grown: Vec<(Node, String)>,
 }
 
 /// An element that was read but is not in the tree.
@@ -379,7 +380,7 @@ impl Parser {
         Parser {
             src: src.to_vec(), pos: 0, doc: 0, ctx: None, stack: Vec::new(), active: Vec::new(), mode: Mode::Initial, templates: Vec::new(), head: None, form: None, frameset_ok: true,
             foster: false, scripting: true, done: false, open: false, cr: false, plain: false, raw: None, skip_lf: false, text: String::new(), script: None, script_at: (0, 1),
-            points: Vec::new(), blocked: false, rules: None, ghosts: BTreeMap::new(), before: None, log: None,
+            points: Vec::new(), blocked: false, rules: None, ghosts: BTreeMap::new(), before: None, log: None, grown: Vec::new(),
         }
     }
 
@@ -419,8 +420,9 @@ impl Parser {
         self
     }
 
-    pub fn take_log(&mut self) -> Vec<Node> {
-        self.log.as_mut().map(core::mem::take).unwrap_or_default()
+    /// What has changed in the living tree since the last time: the texts that grew, with what they were, and the new nodes.
+    pub fn changes(&mut self) -> (Vec<(Node, String)>, Vec<Node>) {
+        (core::mem::take(&mut self.grown), self.log.as_mut().map(core::mem::take).unwrap_or_default())
     }
 
     /// The next piece of the text; `last` = there is no other.
@@ -947,8 +949,11 @@ impl Parser {
             None => p.last_child(parent),
         };
         if let Some(prev) = prev.filter(|l| p.kind(*l) == Some(NodeKind::Text)) {
-            let joined = p.data(prev).to_owned() + t;
-            p.set_data(prev, &joined);
+            let old = p.data(prev).to_owned();
+            p.set_data(prev, &(old.clone() + t));
+            if self.log.as_ref().is_some_and(|l| !l.contains(&prev)) && !self.grown.iter().any(|g| g.0 == prev) {
+                self.grown.push((prev, old));
+            }
         } else {
             let doc = p.owner_document(parent);
             let n = p.new_node(doc, NewNode::Text(t));

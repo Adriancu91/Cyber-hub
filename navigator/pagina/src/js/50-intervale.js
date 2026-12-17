@@ -151,7 +151,7 @@ class Range extends AbstractRange {
     const n = e === null ? null : hName(e);
     if (e === null || (n[0] === HTML && n[2] === 'html' && hIsHtml(hOwner(e)))) e = hCreate(hOwner(r.sc), ELEMENT, HTML, '', 'body');
     const f = parseFragment(S(wrap(e)), t);
-    for (const id of hElements(f.id)) if (hName(id)[2] === 'script') { const x = S(wrap(id)); x.started = false; if (X.trusting) x.trustedText = childText(x); }
+    if (givenOptions === null || givenOptions.runScripts) for (const id of hElements(f.id)) if (hName(id)[2] === 'script') { const x = S(wrap(id)); x.started = false; x.forceAsync = true; if (X.trusting) x.trustedText = childText(x); }
     return f.self;
   }
 }
