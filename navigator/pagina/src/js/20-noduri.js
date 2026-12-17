@@ -209,6 +209,7 @@ function adoptInto(node, doc) {
     adoptShadows(node.id, doc);
     if (X.scopedUsed) adoptRegistries(node, doc, g0);
     if (list) for (const id of list) reactAdopted(id, old, doc);
+    if (ALL && node.k !== TEXT) for (const id of [...(node.local === 'img' ? [node.id] : []), ...hByTags(node.id, 'img')]) if (hAttr(id, 'src') !== null || hAttr(id, 'srcset') !== null || inPicture(S(wrap(id))) !== null) { dropImage(S(wrap(id))); S(wrap(id)).image = undefined; imageChanged(S(wrap(id)), true); }
   }
 }
 function adoptShadows(id, doc) {

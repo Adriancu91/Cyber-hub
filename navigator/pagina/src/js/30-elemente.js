@@ -67,7 +67,7 @@ function attrDone(el, ns, local, old, value) {
 }
 /** Attributes that something else depends on; the others are only kept. */
 const MATTERS = { __proto__: null };
-for (const k of ['slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async', 'open', 'type', 'popover', 'popovertarget', 'commandfor', 'inert', 'nonce', 'blocking', 'media', 'width', 'height', 'data', 'classid', 'checked', 'value', 'multiple', 'min', 'max', 'step', 'alpha', 'colorspace', 'size', 'required', 'pattern', 'readonly', 'tabindex', 'contenteditable', 'hidden', 'autofocus', 'poster', 'as', 'crossorigin', 'imagesrcset', 'imagesizes']) MATTERS[k] = 1;
+for (const k of ['loading', 'slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async', 'open', 'type', 'popover', 'popovertarget', 'commandfor', 'inert', 'nonce', 'blocking', 'media', 'width', 'height', 'data', 'classid', 'checked', 'value', 'multiple', 'min', 'max', 'step', 'alpha', 'colorspace', 'size', 'required', 'pattern', 'readonly', 'tabindex', 'contenteditable', 'hidden', 'autofocus', 'poster', 'as', 'crossorigin', 'imagesrcset', 'imagesizes']) MATTERS[k] = 1;
 // (Only for form-associated custom elements; only for `style` objects.)
 for (const k of ['disabled', 'form', 'id']) MATTERS[k] = 2;
 MATTERS.style = 3;
@@ -622,6 +622,7 @@ function checkSlots(root) {
 }
 function childrenChanged(parent, removed) {
   if (X.animates) smilRemoved();
+  if (parent.local === 'picture' && ALL && parent.k === ELEMENT) picturesChanged(parent.id);
   if (parent.k === ELEMENT && (!removed || parent.local === 'style')) elementChildrenChanged(parent);
   if (!X.shadowsUsed) return;
   if (parent.shadow) checkSlots(S(parent.shadow));
@@ -1183,9 +1184,11 @@ member(G.HTMLIFrameElement, { get sandbox() { return tokenList(E(this), 'sandbox
 member(G.HTMLObjectElement, { get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); }, getSVGDocument() { return contentDocument(E(this)); } });
 member(G.HTMLEmbedElement, { getSVGDocument() { return contentDocument(E(this)); } });
 member(G.HTMLFrameElement, { get contentDocument() { return contentDocument(E(this)); }, get contentWindow() { return contentWindow(E(this)); } });
+/** What an attribute says about a side of an image that is not shown; undefined = nothing. */
+const sideSaid = (s, k) => { const n = parseInt(hAttr(s.id, k) ?? '', 10); return n >= 0 ? n : undefined; };
 member(G.HTMLImageElement, {
-  get width() { const s = E(this), r = hRects(s.id); return r.length ? Math.round(r[2]) : (parseInt(hAttr(s.id, 'width'), 10) || s.image?.w) ?? 0; }, set width(v) { const n = v >>> 0; changeAttr(E(this), null, null, 'width', `${n > MOST ? 0 : n}`); },
-  get height() { const s = E(this), r = hRects(s.id); return r.length ? Math.round(r[3]) : (parseInt(hAttr(s.id, 'height'), 10) || s.image?.h) ?? 0; }, set height(v) { const n = v >>> 0; changeAttr(E(this), null, null, 'height', `${n > MOST ? 0 : n}`); },
+  get width() { const s = E(this), r = hRects(s.id); return r.length ? Math.round(r[2]) : sideSaid(s, 'width') ?? natural(s, 'w'); }, set width(v) { const n = v >>> 0; changeAttr(E(this), null, null, 'width', `${n > MOST ? 0 : n}`); },
+  get height() { const s = E(this), r = hRects(s.id); return r.length ? Math.round(r[3]) : sideSaid(s, 'height') ?? natural(s, 'h'); }, set height(v) { const n = v >>> 0; changeAttr(E(this), null, null, 'height', `${n > MOST ? 0 : n}`); },
 });
 member(G.HTMLTableElement, {
   get rows() { const s = E(this); return cached(s, 'rows', () => collection(() => tableRows(s))); },
@@ -1460,7 +1463,7 @@ function formAttribute(el, local, old, value) {
   if ((local === 'src' || local === 'srcdoc') && (el.local === 'iframe' || el.local === 'frame') && el.frame && !el.inserting && !(local === 'src' && hAttr(el.id, 'srcdoc') !== null)) navigateFrame(el, false);
   if (local === 'name' && el.frame && !isPlug(el)) el.targetName = undefined;
   if ((local === 'type' || local === (el.local === 'object' ? 'data' : 'src')) && isPlug(el) && connected(el)) plugChanged(el);
-  if ((local === 'src' || local === 'srcset') && el.local === 'img') imageChanged(el);
+  if (el.local === 'img' || el.local === 'source') imageAttribute(el, local, old, value);
   if (ALL && ((el.local === 'video' && local === 'poster') || (el.local === 'input' && local === 'src')) && connected(el)) otherPicture(el);
   if (el.local === 'link' && ['href', 'rel', 'disabled', 'type', 'as', 'crossorigin', 'media', 'imagesrcset', 'imagesizes'].includes(local)) { if (local === 'href' || local === 'rel') { el.loaded = false; el.sheet = null; } linkChanged(el); }
   if (ALL && MEDIA_NAMES.has(el.local)) {

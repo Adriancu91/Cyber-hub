@@ -469,7 +469,8 @@ function bodyMembers(C, typeOf) {
     s.used = true;
     if (s.body.error) throw s.body.error;
     let bytes;
-    if (stream) bytes = await readAll(stream); else bytes = s.body.bytes;
+    // (The bytes do not go through a promise: a page that has changed `Object.prototype` could see them.)
+    if (stream) await new Promise((ok, no) => readWhole(stream, (b) => { bytes = b; ok(); }, no)); else bytes = s.body.bytes;
     if (s.body.error) throw s.body.error;
     return make(bytes, s);
   };
@@ -1030,7 +1031,7 @@ function gather(feed, then) { const list = []; feed.read((b) => { list.push(b); 
 /** The body of a Response whose bytes are still coming. */
 function feedStream(feed) {
   const o = oCreate(ReadableStream.prototype);
-  const st = newStream(o, { cancel: () => feed.drop(), mark: 0, bytes: true, started: true });
+  const st = newStream(o, { __proto__: null, cancel: () => feed.drop(), mark: 0, bytes: true, started: true });
   feed.read((b) => { if (b.length) byteEnqueue(st.c, b); }, (error) => { if (error !== null) streamError(st, networkError(error)); else endReadable(st); });
   return o;
 }

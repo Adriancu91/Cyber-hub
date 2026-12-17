@@ -63,6 +63,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/73-sursa.js"),
     include_str!("js/74-incarcare.js"),
     include_str!("js/75-stiluri.js"),
+    include_str!("js/76-poze.js"),
     include_str!("js/81-transfer.js"),
     include_str!("js/79-chei.js"),
     include_str!("js/80-diverse.js"),
@@ -103,7 +104,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, crypto, pack, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn, hostOf, cleanRules, cleanParse, cleanPage, cleanOpen, cleanMore, cleanDrop, services, paintable, clearSite, pseudoStyle,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn, hostOf, cleanRules, cleanParse, cleanPage, cleanOpen, cleanMore, cleanDrop, services, paintable, clearSite, pseudoStyle, imageDensity,
 );
 
 /// The parent of a document that is in a tab of its own.
@@ -1339,6 +1340,10 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::letGo => {
                 self.news.push_back(News::LetGo(n));
+                V::Undefined
+            }
+            Op::imageDensity => {
+                p.image_density(n, num(a, 1));
                 V::Undefined
             }
             Op::showImage => p.show_image(n, text(a, 1), text(a, 2), bytes(a, 3)).map_or(V::Null, |(w, h)| V::List(alloc::vec![V::Number(w), V::Number(h)])),

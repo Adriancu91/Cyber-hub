@@ -410,7 +410,7 @@ class ReadableStream {
     if (bytes && size) throw new RangeError('A byte stream has no size()');
     const mark = markOf(given, bytes ? 0 : 1);
     if (bytes && auto === 0) throw new TypeError('autoAllocateChunkSize cannot be 0');
-    newStream(this, { start, pull, cancel, mark, size, bytes, auto: bytes ? auto : undefined });
+    newStream(this, { __proto__: null, start, pull, cancel, mark, size, bytes, auto: bytes ? auto : undefined });
   }
   static from(list) { if (arguments.length < 1) few(1, arguments.length); return streamFrom(list); }
   get locked() { return streamArg(this).reader !== null; }
@@ -611,20 +611,20 @@ function teeBytes(st) {
 
 /** A stream with one chunk: the bytes given by `get`. */
 const byteStream = (get) => bareStream({ pull(c) { const b = get(), s = S(c); if (b.length) byteEnqueue(s, b.slice()); byteClose(s); }, mark: 0, bytes: true, started: true });
-function readAll(stream) {
-  const d = Promise.withResolvers(), list = [];
+const readAll = (stream) => new Promise((ok, no) => readWhole(stream, ok, no));
+function readWhole(stream, then, failed) {
+  const list = [];
   let r;
-  try { r = newReader(streamArg(stream)); } catch (e) { return Promise.reject(e); }
+  try { r = newReader(streamArg(stream)); } catch (e) { failed(e); return; }
   const next = () => readFor(r, {
     chunk(v) {
-      if (Object.prototype.toString.call(v) !== '[object Uint8Array]') { d.reject(new TypeError('The stream gives something else than bytes')); return; }
+      if (Object.prototype.toString.call(v) !== '[object Uint8Array]') { failed(new TypeError('The stream gives something else than bytes')); return; }
       list.push(v);
       react(Promise.resolve(undefined), next);
     },
-    close: () => d.resolve(concat(list)), error: d.reject,
+    close: () => then(concat(list)), error: failed,
   });
   next();
-  return d.promise;
 }
 
 // ---- WritableStream (5). State: { ws, self, state, error, writer, c, writing, closing, closeAsked, aborting, writes, full }
@@ -750,7 +750,7 @@ class WritableStream {
     const d = objectArg(sink), q = optionsArg(strategy), given = { highWaterMark: q.highWaterMark === undefined ? undefined : +q.highWaterMark }, size = sizeOf(q);
     const abort = promiseMethod(d, 'abort'), close = promiseMethod(d, 'close'), start = methodOf(d, 'start'), { type } = d, write = promiseMethod(d, 'write');
     if (type !== undefined) throw new RangeError('Bad type');
-    newWritable(this, { start, write, close, abort, mark: markOf(given, 1), size });
+    newWritable(this, { __proto__: null, start, write, close, abort, mark: markOf(given, 1), size });
   }
   get locked() { return writableArg(this).writer !== null; }
   abort(reason = undefined) { try { const st = writableArg(this); if (st.writer !== null) throw new TypeError('The stream is locked'); return abortWritable(st, reason); } catch (x) { return Promise.reject(x); } }
@@ -906,7 +906,7 @@ function newTransform(o, { start, transform, flush, cancel, inMark = 1, inSize, 
     return d.promise;
   };
   t.writableObject = oCreate(WritableStream.prototype);
-  t.writable = newWritable(t.writableObject, {
+  t.writable = newWritable(t.writableObject, { __proto__: null,
     start: () => begin.promise, mark: inMark, size: inSize,
     write(chunk) {
       if (!t.full) return run(chunk);
@@ -933,7 +933,7 @@ class TransformStream {
     if (readableType !== undefined) throw new RangeError('Bad readableType');
     if (writableType !== undefined) throw new RangeError('Bad writableType');
     const outMark = markOf(b, 0), inMark = markOf(a, 1);
-    newTransform(this, { start, transform, flush, cancel, inMark, inSize: a.size, outMark, outSize: b.size });
+    newTransform(this, { __proto__: null, start, transform, flush, cancel, inMark, inSize: a.size, outMark, outSize: b.size });
   }
   get readable() { return transformArg(this).readableObject; }
   get writable() { return transformArg(this).writableObject; }
@@ -982,7 +982,7 @@ const badPiece = () => new DOMException('A piece could not be copied', 'DataClon
 /** SetUpCrossRealmTransformWritable */
 function sinkTo(o, port) {
   let wait = Promise.withResolvers();
-  const st = newWritable(o, {
+  const st = newWritable(o, { __proto__: null,
     mark: 1, size: undefined,
     write: (chunk) => chain(wait === null ? Promise.resolve(undefined) : wait.promise, () => { wait = Promise.withResolvers(); try { tellOrFail(port, 'chunk', chunk); } catch (e) { shutPort(port); throw e; } }),
     close: () => { tellPort(port, 'close', undefined); shutPort(port); },
@@ -997,7 +997,7 @@ function sinkTo(o, port) {
 }
 /** SetUpCrossRealmTransformReadable */
 function sourceFrom(o, port) {
-  const st = newStream(o, {
+  const st = newStream(o, { __proto__: null,
     mark: 0, size: undefined,
     pull: () => { tellPort(port, 'pull', undefined); },
     cancel: (reason) => { try { tellOrFail(port, 'error', reason); } finally { shutPort(port); } },
@@ -1016,7 +1016,7 @@ function packStream(me, format, open) {
   const f = str(format), id = hPack('new', f, open);
   if (id === null) throw new TypeError(`'${f}' is not a way to compress known here`);
   const pass = (c, [b, good, more]) => { if (b.byteLength) c.enqueue(new Uint8Array(b)); if (!good) throw new TypeError('The compressed data is not good'); return more; };
-  const t = newTransform({}, {
+  const t = newTransform({}, { __proto__: null,
     transform(chunk, c) {
       if (!(ArrayBuffer.isView(chunk) ? Object.prototype.toString.call(chunk.buffer) === '[object ArrayBuffer]' : Object.prototype.toString.call(chunk) === '[object ArrayBuffer]')) throw new TypeError('not an ArrayBuffer or a view of one');
       let b = bytesOf(chunk);
@@ -1040,7 +1040,7 @@ const partOf = { readable: (s) => s.t.readableObject, writable: (s) => s.t.writa
 class TextDecoderStream {
   constructor(label = 'utf-8', options = undefined) {
     const d = new TextDecoder(label, options), give = (c, t) => { if (t !== '') c.enqueue(t); };
-    brand(this, { d, t: newTransform({}, {
+    brand(this, { d, t: newTransform({}, { __proto__: null,
       transform(chunk, c) { if (bytesOf(chunk) === null) throw new TypeError('not bytes'); give(c, d.decode(chunk, { stream: true })); },
       flush(c) { give(c, d.decode()); },
     }) });
@@ -1055,7 +1055,7 @@ idl(TextDecoderStream);
 class TextEncoderStream {
   constructor() {
     let high = '';
-    brand(this, { t: newTransform({}, {
+    brand(this, { t: newTransform({}, { __proto__: null,
       transform(chunk, c) {
         let t = high + str(chunk);
         high = '';

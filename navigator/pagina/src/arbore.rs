@@ -164,6 +164,8 @@ pub struct Arbore {
     /// What the frames show; the sizes of the pictures.
     frames: Vec<(Node, Node)>,
     sizes: BTreeMap<Node, (f64, f64)>,
+    /// `Pagina::image_density`
+    densities: BTreeMap<Node, f64>,
     pub world: World,
 }
 
@@ -181,7 +183,7 @@ impl Arbore {
 
     /// A page with an empty document (node 0).
     pub fn new(html: bool) -> Self {
-        let mut a = Arbore { items: Vec::new(), free: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), log: None, parsed: Vec::new(), later: Vec::new(), line: 1, random: 0x9E37_79B9_7F4A_7C15, styles: Styles::default(), version: 0, layouts: BTreeMap::new(), frames: Vec::new(), sizes: BTreeMap::new(), world: World::default() };
+        let mut a = Arbore { items: Vec::new(), free: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), log: None, parsed: Vec::new(), later: Vec::new(), line: 1, random: 0x9E37_79B9_7F4A_7C15, styles: Styles::default(), version: 0, layouts: BTreeMap::new(), frames: Vec::new(), sizes: BTreeMap::new(), densities: BTreeMap::new(), world: World::default() };
         a.new_document(html);
         a
     }
@@ -1058,8 +1060,13 @@ impl Pagina for Arbore {
                 self.world.shown.insert(el, bytes.to_vec());
             }
         }
-        self.sizes.insert(el, size?);
+        let k = self.densities.get(&el).copied().unwrap_or(1.0);
+        let (w, h) = size?;
+        self.sizes.insert(el, (w / k, h / k));
         size
+    }
+    fn image_density(&mut self, el: Node, density: f64) {
+        if density == 1.0 || density.is_nan() || density <= 0.0 { self.densities.remove(&el) } else { self.densities.insert(el, density) };
     }
     fn picture_of(&mut self, el: Node) -> Option<(u32, u32, Vec<u8>)> {
         let b = self.world.shown.get(&el)?;

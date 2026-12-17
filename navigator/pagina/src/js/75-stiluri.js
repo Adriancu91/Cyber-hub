@@ -399,7 +399,8 @@ idl(CSSStyleSheet);
 const readable = (s) => { if (s.foreign) fail('SecurityError', 'The sheet belongs to another site'); return s; };
 /** Tells the page engine what a sheet is now. */
 function sheetChanged(s) {
-  if (!s || s.rules === null) return;
+  if (!s) return;
+  rulesIn(s);
   if (s.above) { sheetChanged(s.above); return; }
   const text = () => (s.disabled ? '' : s.rules.map((r) => ruleText(r, true)).join('\n'));
   if (s.owner) { s.owner.sheetSent = true; hSheet(s.owner.id, text()); } else for (const root of s.users) adoptedChanged(root);
@@ -457,47 +458,6 @@ for (const X of [win.HTMLStyleElement, win.HTMLLinkElement]) {
   idl(X, { name: X.name });
 }
 
-// ---- images and sheets loaded by the page engine
-
-/** An image got another address: the page engine loads it, also when it is not in the page (`new Image()`). */
-function imageChanged(s) {
-  let src = hAttr(s.id, 'src');
-  const set = hAttr(s.id, 'srcset'), before = s.image;
-  if (ALL) {
-    before?.stop?.();
-    // In a document that nobody looks at (the content of a template) nothing is brought.
-    if (!docState(s).view) return;
-    if (src === null && set === null) src = imageSource(s);
-    if (src === null && set === null && s.image === undefined && hParent(s.id) === null) return;
-    s.image = { done: src === null && set === null, w: 0, h: 0, waiting: before?.waiting ?? [] };
-    if (!s.image.done) loadImage(s);
-    return;
-  }
-  s.image = { done: src === null && set === null, w: 0, h: 0, waiting: [] };
-  const url = src ? docResolve(src, docState(s)) : null;
-  s.image.url = url ?? '';
-  if (url !== null || set) { X.imagesLoading.add(s); hImage(s.id, url ?? ''); } else if (src !== null) { s.image.done = true; addTimer(() => dispatch(s, s.self, makeEvent(Event, 'error')), 0, false, []); }
-}
-/** bridge.rs: the image or the sheet of an element has arrived, or could not be loaded. */
-function resourceLoaded(id, ok, w, h) {
-  const s = S(wrap(id));
-  X.imagesLoading.delete(s);
-  X.brought = (X.brought ?? 0) + 1;
-  if (s.local === 'img' || s.local === 'image') {
-    const im = (s.image ??= { waiting: [], url: s.self.src });
-    Object.assign(im, { done: true, broken: !ok, w: ok ? w : 0, h: ok ? h : 0 });
-    for (const p of (im.waiting ??= []).splice(0)) ok ? p.resolve() : p.reject(new DOMException('The image cannot be decoded', 'EncodingError'));
-  } else if (s.local === 'link') { s.loaded = ok; s.sheet = null; }
-  dispatch(s, s.self, makeEvent(Event, ok ? 'load' : 'error'));
-}
-mixin([win.HTMLImageElement], {
-  get naturalWidth() { return E(this).image?.w ?? 0; },
-  get naturalHeight() { return E(this).image?.h ?? 0; },
-  get complete() { const s = E(this); return s.image ? s.image.done : hAttr(s.id, 'src') === null && hAttr(s.id, 'srcset') === null; },
-  get currentSrc() { return E(this).image?.url ?? this.src; },
-  decode() { const s = E(this), p = Promise.withResolvers(); if (!s.image && hAttr(s.id, 'src') === null) p.reject(new DOMException('No image', 'EncodingError')); else if (s.image?.done) s.image.w ? p.resolve() : p.reject(new DOMException('The image cannot be decoded', 'EncodingError')); else (s.image ??= { done: false, w: 0, h: 0, waiting: [], url: this.src }).waiting.push(p); return p.promise; },
-});
-idl(win.HTMLImageElement, { name: 'HTMLImageElement' });
 /** The object of a style sheet imported as a module (`with { type: 'css' }`). */
 S(win).api.sheetOf = (text, url) => {
   const s = new CSSStyleSheet();
