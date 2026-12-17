@@ -1509,7 +1509,7 @@ function submitForm(s, submitter, events) {
   let method = u.startsWith('javascript:') && lower(own('method') ?? '') !== 'dialog' ? 'get' : lower(own('method') ?? 'get');
   if (method === 'dialog') { const dialog = s.self.closest('dialog'); if (dialog) dialog.close(sub ? hAttr(sub.id, 'value') ?? undefined : undefined); return; }
   if (X.policed && goingStops(d, u, true)) return;
-  const how = { form: true, by: d, policy: linkPolicy(s), user: userActive(), replace: d.whole !== true && !userActive() && (own('target') ?? '') === '' };
+  const how = { form: true, by: d, policy: linkPolicy(s), user: userActive(), source: sub ? submitter : s.self, replace: d.whole !== true && !userActive() && (own('target') ?? '') === '' };
   const target = own('target') ?? '', linked = linkedBy(s, target), text = list.map(([k, v]) => [crlf(k), crlf(typeof v === 'string' ? v : S(v).name)]);
   if (method !== 'post') {
     const to = /^(https?|file|data):/.test(u) ? hUrlSet(u, SEARCH, `?${formText(text, charset)}`)[HREF] : u;
@@ -1518,10 +1518,12 @@ function submitForm(s, submitter, events) {
   }
   const type = lower(own('enctype') ?? '');
   let bytes, mime;
+  how.fields = list;
   if (type === 'multipart/form-data') [bytes, mime] = multipart(list, charset);
   else if (type === 'text/plain') { mime = type; bytes = new Uint8Array(hEncodeText(charset, text.map(([k, v]) => `${k}=${v}\r\n`).join(''))); } else { mime = 'application/x-www-form-urlencoded'; bytes = utf8(formText(text, charset)); }
   goTo(d.view, target, u, (w) => {
     const f = tabHolder(w);
+    if (f === X.tab && S(w).nav && !S(w).nav.goingTo({ type: how.replace ? 'replace' : 'push', url: u, user: how.user && !!X.trustedClick, source: sourceFor(how, S(S(w).api.document)), form: fieldsFor(how) })) return;
     if (f === X.tab) hNavigate(u, 'POST', bytes.slice().buffer, mime, false, false, userActive(), null, ...comesFrom(d, how.policy, u, 'POST'));
     else if (ALL) goFrame(f, u, false, { ...how, method: 'POST', bytes, type: mime });
     else exchange({ method: 'POST', url: u, headers: [['Content-Type', mime], ['Accept', 'text/html,*/*']], bytes, cookies: true }, (a) => { if (a.error === undefined) queueFrame(f, u, utf8Text(a.bytes), (headerOf(a.headers, 'content-type') ?? 'text/html').split(';')[0].trim()); });
@@ -1624,7 +1626,9 @@ function preActivation(s) {
   }
   return null;
 }
-function runActivation(s, self, event) {
+/** `X.trustedClick`: the user has clicked, not a script. */
+function runActivation(s, self, event) { const was = X.trustedClick; X.trustedClick = S(event).trusted === true; try { return activateNow(s, self, event); } finally { X.trustedClick = was; } }
+function activateNow(s, self, event) {
   if (isDisabled(s)) return;
   switch (s.local) {
     case 'input': {
@@ -1729,6 +1733,7 @@ function focusElement(s, doc = docState(s)) {
     if (doc.active !== null || (s && (!connected(s) || !(here || canFocus(s))))) return;
   }
   doc.active = s;
+  X.focusCount = (X.focusCount ?? 0) + 1;
   const hosts = [];
   if (s && X.shadowsUsed) for (let r = rootState(s); r.host; r = rootState(S(r.host))) hosts.push(S(r.host).id, true);
   // The ring around it is for who uses the keys, and for what is written in.

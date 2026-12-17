@@ -124,10 +124,12 @@ function eventClass(name, Parent, members, extra = {}, options = {}) {
   const C = { [name]: class extends Parent {
     constructor(type, init = undefined) {
       if (arguments.length < 1) few(1, arguments.length);
+      if (spec.required !== undefined && !trustedEvent) { if (arguments.length < 2) few(2, arguments.length); const d = dict(init); for (const k of spec.required) if (d[k] === undefined) throw new TypeError(`'${k}' is missing`); }
       return buildEvent(spec, new.target, type, init);
     }
   } }[name];
   spec.proto = C.prototype;
+  spec.required = options.required;
   eventSpecs.set(C, spec);
   for (const [key] of members) {
     oDefine(C.prototype, key, { ...oGetDesc(key === 'view' ? { get view() { return seenAs(S(this).view); } } : { get [key]() { return S(this)[key]; } }, key), enumerable: true, configurable: true });

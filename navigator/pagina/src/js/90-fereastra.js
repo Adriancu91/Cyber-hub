@@ -227,7 +227,7 @@ class Location {
   }
   assign(u) { placeOf(this); if (arguments.length < 1) few(1, arguments.length); navigate(str(u), early()); }
   replace(u) { placeOf(this); if (arguments.length < 1) few(1, arguments.length); navigate(str(u), true); }
-  reload() { placeOf(this); if (S(win).dead) return; const f = tabHolder(win); if (f !== X.tab) goFrame(f, S(document).url, false, { by: S(document), reload: true }); else hNavigate(S(document).url.split('#')[0], 'GET', null, '', true, false, userActive(), null); }
+  reload() { placeOf(this); reloadPage(); }
   toString() { placeOf(this); return S(document).url; }
 }
 idl(Location);
@@ -294,13 +294,14 @@ function navigate(v, replace = false, how = undefined) {
   const doc = S(document), old = doc.url;
   let u = docResolve(usv(v), S(S(entryWindow()).api.document));
   if (u === null) fail('SyntaxError', `'${v}' is not a valid address`);
-  if (u.includes('#') && u.split('#')[0] === old.split('#')[0]) { toFragment(u, replace || u === old); return; }
+  if (u.includes('#') && u.split('#')[0] === old.split('#')[0]) { toFragment(u, (replace || u === old) && !how?.push, how); return; }
   if (tabHolder(win) !== X.tab) { goFrame(tabHolder(win), u, false, { by: S(S(caller()).api.document), ...how, replace: replace || how?.replace }); return; }
   const by = how?.by ?? S(S(caller()).api.document);
   if (X.trusting && u.startsWith('javascript:') && (u = trustedGoing(by, u)) === null) return;
   if (X.policed && goingStops(by, u)) return;
   if (u.startsWith('javascript:')) { runScriptUrl(u); return; }
   // (A page that wants https has it for its own site and for its forms.)
+  if (S(win).nav && !S(win).nav.goingTo({ type: (replace || (u === old && !how?.form)) && !how?.push ? 'replace' : 'push', url: u, user: how?.user && !!X.trustedClick, source: sourceFor(how, doc), form: fieldsFor(how) })) return;
   if (X.policed && u.startsWith('http:') && upgrades(by)) { const p = hUrlParse(u, null); if (how?.form || p[HOSTNAME] === hUrlParse(by.url, null)?.[HOSTNAME]) u = toHttps(p); }
   hNavigate(u, 'GET', null, '', replace || doc.readyState !== 'complete', false, userActive(), null, ...comesFrom(by, how?.policy, u));
 }
@@ -311,11 +312,16 @@ function runScriptUrl(u) {
   try { code = decodeURIComponent(u.slice(11)); } catch { code = u.slice(11); }
   addTimer(() => S(win).api.run(code), 0, false, []);
 }
-function toFragment(u, replace) {
-  const doc = S(document), old = doc.url;
+function toFragment(u, replace, how = undefined) {
+  const doc = S(document), old = doc.url, holder = tabHolder(win), before = holder.entry, { nav } = S(win);
+  if (nav && !nav.goingTo({ type: replace ? 'replace' : 'push', url: u, same: true, state: before.navState, user: how?.user && !!X.trustedClick, source: sourceFor(how, doc) })) return;
+  const from = nav ? nav.objOf(before) : null;
   S(history).state = null;
   doc.url = u;
-  record(tabHolder(win), replace || !!S(win).initial, u, doc.id);
+  before.place = placeNow();
+  const e = record(holder, replace || !!S(win).initial, u, doc.id, { navState: before.navState });
+  if (replace) e.key = before.key;
+  if (nav) { nav.entered(replace ? 'replace' : 'push', from); if (S(win).dead || holder.entry !== e) return; }
   revealFor(doc);
   showTarget(doc);
   // (An entry that is new for the document is told, even if only the fragment is new; HTML 7.4.6.2.)
@@ -329,8 +335,8 @@ function followLink(a) {
   if (!v || S(v).dead || url === null) return;
   const u = docResolve(url, d), download = hAttr(s.id, 'download');
   if (u === null) return;
-  if (download !== null) { hNavigate(u, 'GET', null, '', false, false, userActive(), download); return; }
-  goTo(v, hAttr(s.id, 'target') ?? '', u, (w) => S(w).api.navigate(u, false, { by: d, policy: linkPolicy(s), user: userActive() }), { linked: linkedBy(s), policy: linkPolicy(s) });
+  if (download !== null) { const n = S(v).nav; if (n && !n.goingTo({ type: 'push', url: u, user: !!X.trustedClick, source: s.self, download })) return; hNavigate(u, 'GET', null, '', false, false, userActive(), download); return; }
+  goTo(v, hAttr(s.id, 'target') ?? '', u, (w) => S(w).api.navigate(u, false, { by: d, policy: linkPolicy(s), user: userActive(), source: s.self }), { linked: linkedBy(s), policy: linkPolicy(s) });
 }
 /** The referrer policy a link asks for. */
 function linkPolicy(s) { if (hTokens(lower(hAttr(s.id, 'rel') ?? '')).includes('noreferrer')) return 'no-referrer'; const p = lower(hAttr(s.id, 'referrerpolicy') ?? ''); return REFERRER_POLICIES.has(p) ? p : ''; }
@@ -422,19 +428,28 @@ function changeEntry(h, state, url, replace) {
     if (p === null || [PROTOCOL, USERNAME, PASSWORD, HOST].some((i) => p[i] !== q[i]) || (!/^(https?|file):$/.test(p[PROTOCOL]) && p[HREF].split('#')[0] !== q[HREF].split('#')[0]) || (p[PROTOCOL] === 'file:' && p[PATHNAME] !== q[PATHNAME])) fail('SecurityError', 'The address belongs to another site');
     u = p[HREF];
   }
+  const s = tabHolder(win), { nav } = S(win), old = s.entry;
+  if (nav && !nav.goingTo({ type: replace ? 'replace' : 'push', url: u, same: true, classic: { state: data }, state: replace ? old.navState : undefined })) return;
+  const from = nav ? nav.objOf(old) : null;
   h.state = data;
   doc.url = u;
-  const s = tabHolder(win);
+  old.place = placeNow();
   // (Nothing is added to the first empty page of a window.)
-  record(s, replace || !!S(win).initial, u, doc.id, { state: data, nested: null });
+  replace ||= !!S(win).initial;
+  const e = record(s, replace, u, doc.id, { state: data, nested: null, navState: replace ? old.navState : undefined });
+  if (replace) e.key = old.key;
+  if (nav) nav.entered(replace ? 'replace' : 'push', from);
 }
 function traverse(d) { if (tabHolder(win)?.leaving) return; addTimer(() => { if (S(win).dead || tabHolder(win).going?.entry) return; const t = tabOf(win); if (!moveBy(t, d) && !t.tab) hHistoryGo(d); }, 0, false, []); }
 /** The history has gone from an entry of this document (`from`) to another one. */
-function movedTo(e, from) {
-  const doc = S(document);
+function movedTo(e, from, turn = undefined) {
+  const doc = S(document), { nav } = S(win);
+  from.place = turn?.place ?? placeNow();
   doc.url = e.url;
   const state = S(history).state = structuredClone(e.state);
   findTarget(doc);
+  if (nav) { nav.entered('traverse', nav.objOf(from)); if (S(win).dead) return; }
+  if (!turn || turn.state === 'none') backToPlace(e.place);
   dispatch(S(win), win, makeEvent(win.PopStateEvent, 'popstate', { state }));
   if (!S(win).dead && from.url.split('#')[0] === e.url.split('#')[0] && from.url !== e.url) dispatch(S(win), win, makeEvent(HashChangeEvent, 'hashchange', { oldURL: from.url, newURL: e.url }));
 }
@@ -541,11 +556,11 @@ brand(win, {
     get document() { return document; },
     /** A "secure context": brought safely, like all the pages around it. A page without an address of its own is like the one that made it. */
     secure() { const d = S(document); if (d.maker?.view && !S(d.maker.view).dead) return S(d.maker.view).api.secure(); if (frame?.worker && d.url.startsWith('data:')) return frame.secure; const u = /^(?:about|data|blob):/.test(d.url) ? (d.fallbackBase?.startsWith('data:') ? originOf(d) : d.fallbackBase ?? originOf(d)) : d.url; if (d.url.startsWith('about:') && frame?.parent && !S(frame.parent).dead) return S(frame.parent).api.secure(); return /^(?:https|file):|^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?:[:/]|$)/.test(u) && (!frame?.parent || frame.worker || S(frame.parent).dead || S(frame.parent).api.secure()); },
-    storage: storageOf, sendLater: () => sendLater(win), onlySecure: () => onlySecure(), navigate, moved: movedTo, toFragment, remember: (state) => { S(history).state = structuredClone(state); },
+    storage: storageOf, sendLater: () => sendLater(win), onlySecure: () => onlySecure(), navigate, placeNow: () => placeNow(), moved: movedTo, toFragment, remember: (state) => { S(history).state = structuredClone(state); },
     open(id, url, contentType) { X.makers.set(id, makeWrapper); document = wrap(id); const s = S(document); s.url = url; s.view = win; s.readyState = 'loading'; s.contentType = contentType; S(history).state = null; onlySecure(); return win; },
   },
 });
-if (!frame) { const t = S(win).tab; t.at = 0; t.hist = [(t.entry = newEntry(0, S(document).url, S(document).id))]; } else if (frame.url.startsWith('about:blank')) S(document).whole = true;
+if (!frame) { const t = S(win).tab; t.at = 0; t.hist = [(t.entry = newEntry(0, S(document).url, S(document).id))]; S(document).activation = { from: null, entry: t.entry, type: 'push' }; } else if (frame.url.startsWith('about:blank')) S(document).whole = true;
 /** What is only for pages brought safely. */
 function onlySecure() { if (frame?.worker) return; if (S(win).api.secure()) oDefine(win, 'fetchLater', { value: fetchLater, writable: true, enumerable: true, configurable: true }); else if (S(document).url.startsWith('about:')) oDefine(win, 'fetchLater', { get: () => (S(win).api.secure() ? fetchLater : undefined), enumerable: true, configurable: true }); else delete win.fetchLater; }
 if (!frame?.worker) X.windows.push(win);
@@ -743,6 +758,7 @@ function planRefresh(d) {
 /** `window.stop()` */
 function stopLoading(w) {
   const h = tabHolder(w), d = S(S(w).api.document);
+  S(w).nav?.giveUp();
   if (h.going) { X.frames.delete(h.going.id); h.going.stop?.(); h.going = null; }
   // What has come of the page is all of it.
   if (d.feed && !d.feed.over) { d.feed.drop(); hGotEnd(d.feed.id); d.feed = undefined; }

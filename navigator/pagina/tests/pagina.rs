@@ -1297,3 +1297,51 @@ fn screen_mouse_and_focus() {
     p.run_script("console.log(document.activeElement.localName)", "t").unwrap();
     assert_eq!(lines(&mut p), ["i true", "mișcare b", "lăsat", "ecran b", "true false b", "ecran undefined", "null", "body"]);
 }
+
+/// `crypto.subtle`: what is sealed opens again, only with the right key; keys go out and come back; they are copied with other values.
+#[test]
+fn keys_and_signatures() {
+    let mut p = open("<script>(async () => { const s = crypto.subtle, t = (x) => new TextEncoder().encode(x), back = (b) => new TextDecoder().decode(b);\
+        const k = await s.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']), iv = new Uint8Array(12), c = await s.encrypt({ name: 'AES-GCM', iv }, k, t('salut, lume'));\
+        console.log(c.byteLength, back(await s.decrypt({ name: 'AES-GCM', iv }, structuredClone(k), c)));\
+        new Uint8Array(c)[0] ^= 1; await s.decrypt({ name: 'AES-GCM', iv }, k, c).catch((e) => console.log(e.name)); await s.exportKey('raw', k).catch((e) => console.log(e.name));\
+        const h = await s.importKey('raw', t('cheie'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']), m = await s.sign('HMAC', h, t('abc'));\
+        console.log(new Uint8Array(m).toHex().slice(0, 16), await s.verify('HMAC', h, m, t('abc')), await s.verify('HMAC', h, m, t('abd')));\
+        for (const n of ['P-256', 'P-521']) { const e = await s.generateKey({ name: 'ECDSA', namedCurve: n }, true, ['sign', 'verify']), a = { name: 'ECDSA', hash: 'SHA-256' }, j = await s.exportKey('jwk', e.publicKey), q = await s.importKey('jwk', j, { name: 'ECDSA', namedCurve: n }, true, ['verify']);\
+          console.log(j.kty, j.crv, await s.verify(a, q, await s.sign(a, e.privateKey, t('x')), t('x'))); }\
+        const p = await s.importKey('raw', t('parola'), 'PBKDF2', false, ['deriveBits']); console.log(new Uint8Array(await s.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: t('sare'), iterations: 10 }, p, 128)).toHex());\
+        console.log(new Uint8Array(await s.digest('SHA-1', t('abc'))).toHex()); await s.importKey('pkcs8', t('0'), 'Ed25519', true, ['sign']).catch((e) => console.log(e.name)); })()</script>");
+    later(&mut p);
+    assert_eq!(lines(&mut p), ["27 salut, lume", "OperationError", "InvalidAccessError", "759beff0a135dabf true false", "EC P-256 true", "EC P-521 true", "0bf79272c2841d2f22f99aa18aed572f", "a9993e364706816aba3e25717850c26c9cd0d89d", "DataError"]);
+}
+
+/// Trusted Types: a page that asks for them takes HTML, programs and addresses of programs only from its own functions.
+#[test]
+fn only_trusted_texts() {
+    let mut p = open("<meta http-equiv=Content-Security-Policy content=\"require-trusted-types-for 'script'; trusted-types curat default\"><div id=a></div><script>\
+        document.addEventListener('securitypolicyviolation', (e) => console.log(e.violatedDirective, e.sample));\
+        const t = (n, f) => { try { console.log(n, f()); } catch (e) { console.log(n, e.name); } }, p = trustedTypes.createPolicy('curat', { createHTML: (s) => s.replace('<i>', '<b>'), createScript: (s) => s });\
+        t('text', () => { a.innerHTML = '<i>x'; }); t('bun', () => { a.innerHTML = p.createHTML('<i>x'); return a.innerHTML; }); t('onclick', () => a.setAttribute('onclick', 'x')); t('src', () => { document.createElement('script').src = 'x.js'; });\
+        t('eval', () => eval('1 + 1')); t('eval bun', () => eval(p.createScript('1 + 1'))); t('alt nume', () => trustedTypes.createPolicy('altul', {}));\
+        trustedTypes.createPolicy('default', { createHTML: (s, type, sink) => `[${type} ${sink}]` }); t('implicit', () => { a.innerHTML = 'x'; return a.textContent; });</script>");
+    later(&mut p);
+    let l = lines(&mut p);
+    let own: Vec<&str> = l.iter().map(String::as_str).filter(|x| !x.starts_with("require") && !x.starts_with("trusted-types") && !x.starts_with("CSP")).collect();
+    assert_eq!(own, ["text TypeError", "bun <b>x</b>", "onclick TypeError", "src TypeError", "eval EvalError", "eval bun 2", "alt nume TypeError", "implicit [TrustedHTML Element innerHTML]"]);
+    assert!(l.contains(&"require-trusted-types-for Element innerHTML|<i>x".to_string()), "{l:?}");
+}
+
+/// `navigation`: a script takes over a navigation; its entries, Back, what is given up.
+#[test]
+fn a_page_that_navigates_by_itself() {
+    let mut p = open("<script>onload = () => setTimeout(async () => { const log = (...a) => console.log(...a), n = navigation;\
+        n.onnavigate = (e) => { if (!e.canIntercept || e.info === 'nu') return e.preventDefault(); e.intercept({ handler: async () => { log(e.navigationType, new URL(e.destination.url).pathname, location.pathname); if (e.info === 'rău') throw new Error('rău'); } }); };\
+        n.onnavigatesuccess = () => log('gata'); n.onnavigateerror = (e) => log('eroare', e.message);\
+        const k = n.currentEntry.key; await n.navigate('/a', { state: { x: 1 } }).finished; log(n.entries().length, n.currentEntry.index, n.currentEntry.getState().x, history.length);\
+        await n.navigate('/b', { info: 'nu' }).committed.catch((e) => log(e.name)); log(location.pathname);\
+        history.pushState(null, '', '/c'); await 0; await 0; log(n.currentEntry.url, n.canGoBack); await n.navigate('/d', { info: 'rău' }).finished.catch((e) => log(e.message));\
+        await n.traverseTo(k).finished; log(location.pathname, n.canGoForward, n.currentEntry.key === k); n.traverseTo('x').committed.catch((e) => log(e.name)); }, 0)</script>");
+    later(&mut p);
+    later(&mut p);
+    assert_eq!(lines(&mut p), ["push /a /a", "gata", "2 1 1 2", "eroare AbortError: The navigation was given up", "AbortError", "/a", "push /c /c", "gata", "https://exemplu.ro/c true", "push /d /d", "eroare Error: rău", "rău", "traverse /pagina.html /pagina.html", "gata", "/pagina.html true true", "InvalidStateError"]);
+}

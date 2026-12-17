@@ -256,10 +256,14 @@ function goFrame(s, url, first, how = {}) {
   }
   const shown = S(S(s.frame).api.document).url;
   if (url.includes('#') && !S(S(s.frame).api.document).failed && !how.entry && !how.reload && (how.method ?? 'GET') === 'GET' && url.split('#')[0] === shown.split('#')[0] && !url.startsWith('about:srcdoc')) {
-    S(s.frame).api.toFragment(url, how.replace || url === shown);
+    S(s.frame).api.toFragment(url, (how.replace || url === shown) && !how.push, how);
     // (Another site's page is not told apart from one that was loaded again.)
     if (!s.tab && !reaches(docState(s), S(S(s.frame).api.document))) addTimer(() => dispatch(s, s.self, makeEvent(Event, 'load')), 0, false, []);
     return;
+  }
+  // (The page that is left hears of it first, if who asks is of its own site.)
+  if (!how.told && !how.entry && S(s.frame).nav && !S(s.frame).initial && reaches(how.by ?? S(S(caller()).api.document), S(S(s.frame).api.document))) {
+    if (!S(s.frame).nav.goingTo({ type: how.reload ? 'reload' : (how.replace || (url === shown && !how.form)) && !how.push ? 'replace' : 'push', url, user: how.user && !!X.trustedClick, source: sourceFor(how, S(S(s.frame).api.document)), form: fieldsFor(how) })) return;
   }
   // A page given as text is read again from the same text (not one written by a `javascript:` address).
   if (how.reload && s.entry?.text !== undefined && s.entry.url === url && !s.entry.script) { queueFrame(s, url, s.entry.text, s.entry.type, how); return; }
@@ -309,6 +313,8 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
     f.unloads = [hNow()];
     try { unloadWindow(s.frame, stays); } finally { s.leaving = false; }
     f.unloads.push(hNow());
+    // (Who waits for this navigation goes on waiting: it has not failed.)
+    if (!S(s.frame).dead && S(s.frame).nav) S(s.frame).nav.ongoing = null;
     // (Its last scripts may have taken the frame away.)
     if (!frameWaits(f)) { f.feed?.drop(); return null; }
   }
@@ -344,7 +350,9 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
   const d = S(S(s.frame).api.document), first = S(old).initial && !f.entry;
   d.feed = f.feed;
   d.maker = inherits ? from : address.startsWith('data:') ? f.by : undefined;
+  const oldEntry = S(old).initial ? null : s.entry;
   if (d.maker && d.view) S(d.view).api.onlySecure();
+  if (oldEntry) oldEntry.policy = policyOf(old0);
   d.charset = charset ?? f.charset ?? (address.startsWith('about:srcdoc') ? from.charset : 'UTF-8');
   if (f.entry) {
     // Back, Forward or again: the page finds the state it had.
@@ -356,6 +364,9 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
   if (answer) { d.referrer = answer.referrer ?? ''; d.policy = headerPolicy(headerOf(answer.headers, 'referrer-policy')); d.modified = headerOf(answer.headers, 'last-modified'); d.refresh = headerOf(answer.headers, 'refresh'); d.keyed = /^\s*\?1\s*(?:;|$)/.test(headerOf(answer.headers, 'origin-agent-cluster') ?? '') && S(s.frame).api.document.defaultView.isSecureContext; }
   else { d.policy = policyOf(from); d.referrer = referrerText(referrerUrl(f.by), f.policy || policyOf(f.by), hUrlParse(/^https?:/.test(address) ? address : referrerUrl(f.by), null) ?? []) ?? ''; }
   d.cspBox = cspBox;
+  s.entry.origin = originText(d); s.entry.policy = d.policy;
+  if (oldEntry !== null && s.entry !== oldEntry && s.entry.key === oldEntry.key && oldEntry.origin !== s.entry.origin) s.entry.key = undefined;
+  d.activation = { entry: s.entry, from: oldEntry === s.entry ? (f.reload ? oldEntry : null) : oldEntry, type: f.reload ? 'reload' : f.entry ? 'traverse' : oldEntry !== null && !s.hist.includes(oldEntry) ? 'replace' : 'push' };
   if (local) s.entry.policies = policies;
   if (answer) { d.status = answer.status; d.endpoints = endpointsIn(answer.headers, address); d.noStore = /(?:^|,)\s*no-store\s*(?:,|$)/i.test(headerOf(answer.headers, 'cache-control') ?? ''); } else d.endpoints = from.endpoints;
   if (policies.length) setPolicies(d, policies);
