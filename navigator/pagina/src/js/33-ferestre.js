@@ -5,7 +5,7 @@
 function topLayer(s, add) {
   const d = docState(s), l = (d.topLayer ??= []), i = l.indexOf(s);
   if (i >= 0) l.splice(i, 1);
-  if (add) { X.openUsed = true; l.push(s); }
+  if (add) { X.openUsed = true; l.push(s); } else if (s.unwatch) { s.unwatch(); s.unwatch = null; }
   hTopLayer(d.id, ...l.map((x) => x.id));
 }
 /** What selectors ask about an element that may be open (`:popover-open`, `:modal`). */
@@ -88,6 +88,7 @@ function showPopover(s, loud, source) {
     const before = d.active ?? null;
     s.pop = { mode: type, under, focus: null };
     topLayer(s, true);
+    if (type !== 'manual' && docState(s).view) s.unwatch = S(docState(s).view).api.watchElement(s, false, () => hidePopover(s, true, true), () => !!s.pop);
     tellOpen(s);
     focusInto(s);
     if (restore && s.pop && popoverType(s) !== null) s.pop.focus = before;
@@ -214,7 +215,7 @@ function openDialog(s, modal, source) {
   s.byMethod = false;
   X.openUsed = true;
   (docState(s).dialogs ??= []).push(s);
-  if (modal) { s.modal = true; topLayer(s, true); tellOpen(s); }
+  if (modal) { s.modal = true; topLayer(s, true); tellOpen(s); if (docState(s).view) s.unwatch = S(docState(s).view).api.watchElement(s, true, () => closeDialog(s, undefined, null), () => s.modal && closedBy(s) !== 'none'); }
   s.focusBefore = d.active ?? null;
   const auto = popoverAncestor(s, openPopovers(d, 'auto'), source), hint = popoverAncestor(s, openPopovers(d, 'hint'), source);
   dismissUntil(hint ?? auto ?? d, false, true);
@@ -251,6 +252,7 @@ function requestClose(s, result, source) {
 }
 /** The Esc key closes what was opened last; false = there is nothing to close. */
 function closeTop(d) {
+  if (d.view && S(d.view).closers && S(d.view).api.closeByKey()) return true;
   const all = d.topLayer ?? [], dialogs = openDialogs(d).filter((x) => closedBy(x) !== 'none');
   const top = [...all].reverse().find((x) => (x.pop ? x.pop.mode !== 'manual' : dialogs.includes(x))) ?? dialogs.at(-1);
   if (!top) return false;

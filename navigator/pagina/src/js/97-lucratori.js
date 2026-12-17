@@ -199,7 +199,7 @@ if (frame?.worker) {
   for (const k of ['origin', 'protocol', 'host', 'hostname', 'port', 'pathname', 'search', 'hash']) oDefine(WorkerLocation.prototype, k, { ...oGetDesc({ get [k]() { const u = S(this).parts; return u[k === 'origin' ? ORIGIN : URL_PARTS[k]]; } }, k), enumerable: true });
   idl(WorkerLocation);
   class WorkerNavigator { constructor() { illegal(); } }
-  for (const k of ['appCodeName', 'appName', 'appVersion', 'platform', 'product', 'userAgent', 'language', 'languages', 'onLine', 'hardwareConcurrency', 'permissions', 'locks']) { const x = oGetDesc(Navigator.prototype, k); if (x) oDefine(WorkerNavigator.prototype, k, x); }
+  for (const k of ['appCodeName', 'appName', 'appVersion', 'platform', 'product', 'userAgent', 'language', 'languages', 'onLine', 'hardwareConcurrency', 'permissions', 'locks', 'storage']) { const x = oGetDesc(Navigator.prototype, k); if (x) oDefine(WorkerNavigator.prototype, k, x); }
   idl(WorkerNavigator);
 
   // Only what the standards expose in workers stays on the global object.
@@ -208,7 +208,7 @@ if (frame?.worker) {
     IDBTransaction IDBVersionChangeEvent Lock LockManager MessageChannel MessageEvent MessagePort Origin Performance PerformanceEntry PerformanceMark PerformanceMeasure PerformanceObserver PerformanceObserverEntryList PerformanceResourceTiming PerformanceServerTiming PerformanceResourceTiming Permissions PermissionStatus ProgressEvent PromiseRejectionEvent
     QuotaExceededError SecurityPolicyViolationEvent ReportingObserver Report ReadableByteStreamController ReadableStream ReadableStreamBYOBReader ReadableStreamBYOBRequest ReadableStreamDefaultController ReadableStreamDefaultReader Request Response Scheduler SubtleCrypto TrustedHTML TrustedScript TrustedScriptURL TrustedTypePolicy TrustedTypePolicyFactory trustedTypes TextDecoder TextDecoderStream TextEncoder TextEncoderStream
     TransformStream TransformStreamDefaultController URL URLSearchParams WebSocket WorkerGlobalScope WorkerLocation WorkerNavigator WritableStream WritableStreamDefaultController WritableStreamDefaultWriter XMLHttpRequest XMLHttpRequestEventTarget XMLHttpRequestUpload Worker
-    atob btoa clearInterval clearTimeout console crossOriginIsolated crypto fetch indexedDB isSecureContext origin performance queueMicrotask reportError scheduler self setInterval setTimeout structuredClone Intl`).split(/\s+/), Scope.name]);
+    atob btoa clearInterval clearTimeout console crossOriginIsolated StorageManager TaskController TaskSignal TaskPriorityChangeEvent crypto fetch indexedDB isSecureContext origin performance queueMicrotask reportError scheduler self setInterval setTimeout structuredClone Intl`).split(/\s+/), Scope.name]);
   if (dedicated) for (const k of ['requestAnimationFrame', 'cancelAnimationFrame']) keep.add(k);
   for (const k of oNames(win)) if (!keep.has(k)) delete win[k];
   oSetProto(win, Scope.prototype);

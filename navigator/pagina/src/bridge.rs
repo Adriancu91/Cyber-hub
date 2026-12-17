@@ -12,7 +12,7 @@ use crate::desen::{self, Drawings, Edge, Paint, Picture};
 use crate::sunet::{self, Audio, Event, Sound, Stop, Wave};
 use crate::webgl;
 use crate::importmap::ImportMap;
-use crate::{cripto, sha2};
+use crate::{comprimare, cripto, sha2};
 use crate::url::{self, Url};
 use crate::loading::{How, Loader, News};
 use alloc::boxed::Box;
@@ -69,6 +69,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/87-media.js"),
     include_str!("js/87-vtt.js"),
     include_str!("js/87-sursa-media.js"),
+    include_str!("js/93-marunte.js"),
     include_str!("js/94-nefolosite.js"),
     include_str!("js/94-scris.js"),
     include_str!("js/94-tras.js"),
@@ -90,7 +91,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, crypto, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, crypto, pack, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
     place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
 );
 
@@ -99,6 +100,12 @@ pub(crate) const NO_PARENT: Node = Node::MAX;
 
 /// How many nodes may gather before we ask which of them nobody needs.
 const LOOSE: usize = 4000;
+
+/// One stream that compresses or the other way.
+enum Pack {
+    In(comprimare::Deflate),
+    Out(comprimare::Inflate),
+}
 
 /// The engine's host: the page, plus the functions the prelude has registered.
 pub struct Bridge<P: Pagina> {
@@ -129,6 +136,8 @@ pub struct Bridge<P: Pagina> {
     sounds: Sounds,
     /// The readers of films that come in pieces (87-sursa-media.js), and the last number given.
     feeds: (BTreeMap<u32, crate::media::Feed>, u32),
+    /// `CompressionStream` and `DecompressionStream` at work, and the last number given.
+    packs: (BTreeMap<u32, Pack>, u32),
     /// The import maps, by the global object of their window.
     pub(crate) maps: BTreeMap<u32, ImportMap>,
     /// The window the engine asks for now.
@@ -445,6 +454,37 @@ impl<P: Pagina + 'static> Bridge<P> {
     }
 
     /// Films and sounds (`87-media.js`): (what, element, …).
+    /// ("new", format, open) → a number, or null; ("add", number, bytes), ("end", number) → [bytes, good, more]; ("drop", number).
+    #[inline(never)]
+    fn packed(&mut self, a: &[V]) -> V {
+        let id = num(a, 1) as u32;
+        let end = match text(a, 0) {
+            "new" => {
+                let Some(f) = comprimare::Form::of(text(a, 1)) else { return V::Null };
+                self.packs.1 += 1;
+                self.packs.0.insert(self.packs.1, if flag(a, 2) { Pack::Out(comprimare::Inflate::new(f)) } else { Pack::In(comprimare::Deflate::new(f)) });
+                return V::Number(self.packs.1 as f64);
+            }
+            "drop" => {
+                self.packs.0.remove(&id);
+                return V::Null;
+            }
+            w => w == "end",
+        };
+        let (out, good, more) = match self.packs.0.get_mut(&id) {
+            None => return V::Null,
+            Some(Pack::In(d)) => (if end { d.end() } else { d.add(bytes(a, 2)) }, true, false),
+            Some(Pack::Out(i)) if end => (Vec::new(), i.ended(), false),
+            Some(Pack::Out(i)) => {
+                let (out, good) = i.add(bytes(a, 2));
+                (out, good, i.more)
+            }
+        };
+        if end || !good {
+            self.packs.0.remove(&id);
+        }
+        V::List(alloc::vec![V::Bytes(out), V::Bool(good), V::Bool(more)])
+    }
     #[inline(never)]
     fn media(&mut self, a: &[V]) -> V {
         match text(a, 0) {
@@ -1087,6 +1127,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                     1 => "prompt",
                     _ => "granted",
                 }),
+                "notify" => V::Bool(p.notify(text(a, 1), text(a, 2), text(a, 3), text(a, 4), text(a, 5))),
                 _ => V::Bool(p.catch_mouse(flag(a, 1), flag(a, 2))),
             },
             Op::marked => {
@@ -1192,6 +1233,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             Op::percentDecode => V::String(String::from_utf8_lossy(&url::percent_decode(text(a, 0))).into_owned()),
             Op::percentBytes => V::Bytes(url::percent_decode(text(a, 0))),
             Op::hash => V::Bytes(sha2::hash(num(a, 0) as u32, bytes(a, 1))),
+            Op::pack => return Ok(self.packed(a)),
             Op::crypto => {
                 let (mut n, mut b): (Vec<f64>, Vec<&[u8]>) = (Vec::new(), Vec::new());
                 for v in a.iter().skip(1) {
@@ -2054,7 +2096,7 @@ impl<P: Pagina + 'static> Page<P> {
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
         let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(),
-            sounds: Sounds::default(), feeds: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), policed: false }, limits);
+            sounds: Sounds::default(), feeds: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), policed: false }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
             None => cache.insert(engine.compile_prelude(&prelude())?).clone(),

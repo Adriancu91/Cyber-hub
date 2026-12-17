@@ -492,6 +492,9 @@ impl Pagina for Arbore {
     fn permission(&self, _origin: &str, name: &str) -> u8 {
         self.world.permissions.get(name).copied().unwrap_or(1)
     }
+    fn notify(&mut self, _origin: &str, _title: &str, _body: &str, _icon: &str, _tag: &str) -> bool {
+        true
+    }
     fn can_fullscreen(&self) -> bool {
         true
     }

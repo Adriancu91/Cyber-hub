@@ -426,7 +426,7 @@ function moveFocus(step) {
   focusElement(list[i < 0 ? (step > 0 ? 0 : list.length - 1) : (i + step + list.length) % list.length]);
 }
 
-const userPressed = (w) => { X.pressedAt = hNow(); X.pressedIn = w; X.everByUser = true; };
+const userPressed = (w) => { X.pressedAt = hNow(); X.pressedIn = w; X.everByUser = true; X.presses = (X.presses ?? 0) + 1; for (const x of X.windows) if (S(x).closers && !S(x).dead && topOf(x) === topOf(w)) S(x).api.closersPressed(); };
 /** What the page does now comes from the user. */
 const byUser = (f) => (...a) => { X.byUser = X.everByUser = true; try { return f(...a); } finally { X.byUser = false; } };
 if (!frame) {

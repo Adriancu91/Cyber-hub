@@ -176,7 +176,7 @@ function newStorage(kind) {
 const storageOf = (kind) => (kind === 'local' ? (localStore ??= newStorage(kind)) : (sessionStore ??= newStorage(kind)));
 let localStore = null, sessionStore = null;
 const cookieText = () => hCookies(S(document).url, cookieSideOf(S(document)));
-const setCookie = (text) => { hSetCookie(S(document).url, text, cookieSideOf(S(document))); };
+const setCookie = (text) => { hSetCookie(S(document).url, text, cookieSideOf(S(document))); for (const w of X.windows) if (!S(w).dead) S(w).api.cookiesMoved?.(); };
 
 // ---- location, history, navigator, screen
 
@@ -432,6 +432,7 @@ function changeEntry(h, state, url, replace) {
   if (nav && !nav.goingTo({ type: replace ? 'replace' : 'push', url: u, same: true, classic: { state: data }, state: replace ? old.navState : undefined })) return;
   const from = nav ? nav.objOf(old) : null;
   h.state = data;
+  doc.cookieUrl ??= doc.url;
   doc.url = u;
   old.place = placeNow();
   // (Nothing is added to the first empty page of a window.)

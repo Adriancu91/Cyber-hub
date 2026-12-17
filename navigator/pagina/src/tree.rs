@@ -384,6 +384,11 @@ pub trait Pagina {
     fn permission(&self, _origin: &str, _name: &str) -> u8 {
         0
     }
+    /// A notice for the user (`new Notification`), from a site that he has allowed: (origin, title, text, address of the picture,
+    /// tag: a new notice with the same tag takes the place of the old one). `false` = it cannot be shown.
+    fn notify(&mut self, _origin: &str, _title: &str, _body: &str, _icon: &str, _tag: &str) -> bool {
+        false
+    }
     /// What the clipboard of the system holds: (MIME type, bytes), the best form first. `None` = the host has none of its own
     /// (the pages of this engine then share one between them). Types: `text/plain` (UTF-8), `text/html`, `image/png`,
     /// `image/svg+xml`, `web …` (kept between pages only).
