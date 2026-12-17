@@ -1,0 +1,2064 @@
+== bucla automata: raport Cyber Universe OS ==
+lista: /usb/auto/teste.txt
+nucleu: cyber-universe 0.1.0 (cyber-gpu 5cfb7fa)
+/usb/VERSIUNE: commit 31cf17b84169d7a7179a2df66e94d0740608fed2
+pornit: 2026-12-17 08:43:56 · ceasul de siguranta: 30 min
+dupa o pana: antrenarea #513 cu puncte se reia de la ultimul punct, de cel mult 1 ori (`reia`, C-198 3.2)
+oprire de urgenta: se porneste (astept reteaua si hub-ul) · ore-max: 1 h
+
+== [1/5] paznic ==
+== heap inainte: 25698 / 26684 KiB (limita 8192 MiB) ==
+in lucru: paznic (de la 2026-12-17 08:43:56)
+ceasul de paza (TCO): la portul 0x400 (SMBus 00:1f.4 TCOBASE); oprit; termen 4 x 0,6 s (~4 s pana la repornire)
+SMI (paznic): PMBASE 0x1800 (FADT PM1a_EVT_BLK, temporizatorul PM la +8: se potriveste); SMI_EN 0x80002073: GBL_SMI_EN da, TCO_EN da; GBL_SMI_LOCK da; TCO1_CNT 0x1800: TCO_LOCK da, NMI2SMI_EN nu; TCO_EN pus si BLOCAT: proba si armarea refuzate
+armarea: permisa (cheia e pe stick sau build de test)
+paznicul pe nucleu: nepornit (armarea permisa)
+-- gata in 20 ms
+
+== [2/5] antrenare punct-513 ==
+== heap inainte: 25698 / 26684 KiB (limita 8192 MiB) ==
+in lucru: antrenare punct-513 (de la 2026-12-17 08:43:57)
+pe parcurs 2026-12-17 08:43:58: oprire de urgenta: activa (hub live/urgenta.md, la ~2 min) · ore-max: 1 h
+antrenare punct-513: /disk/antrenare/punct-513/punct.ck: pasul 32990 din 36446; capatul rularii: DA (oprita: buget); pierderea la pas 1.513498; sha256 3ffe1716fc052c6bb0855b32ce0d5a54e6e4c1bfc05652cb0423fb5feaa4e229 (citit in 14190 ms); 1122 MiB intr-un fisier; ceasul rularii 9134 s
+antrenare punct-513: semnatura: vocabular 16384 E 768 capete 12 straturi 12 context 512; pasi 36446; lot 6 x 512; date sintetice; mixt 1; F7 0; rata kronos 6e-4 456 2280 9120; start pachet; adunare 4; loturi diferite in adunare 4; ferestre pachet
+gh-ia: /usb/hub/urgenta.md e deja la fel (980 octeti)
+-- gata in 14220 ms
+
+== [3/5] antrenare model-513 ==
+== heap inainte: 25717 / 30784 KiB (limita 8192 MiB) ==
+in lucru: antrenare model-513 (de la 2026-12-17 08:44:12)
+antrenare model-513: punctul /disk/antrenare/punct-513/punct.ck (dupa pasul 32990; pierderea ultimului pas 1.5135): 98032128 greutati in 148 tensori; modelul: vocabular 16384, E 768, 12 capete, 12 straturi, context 512; tokenizerul din /usb/kronos/kronos_513_q8_0.kgr (214851 octeti)
+antrenare model-513: modelul KGR1 F32 scris: /disk/antrenare/punct-513/model_513_pas_32990.kgr (392352768 octeti, 374 MiB; SHA-256 62431d5431c906acf89d11089dbc8b96cbf8b30ea4080002ca7c7cf0545df891), recitit de pe disc: ACEIASI OCTETI
+antrenare model-513: GATA in 27244 ms. Examenul pe procesor (biti pe octet, ca Kronos): run kronos --model /disk/antrenare/punct-513/model_513_pas_32990.kgr --examen <text>
+-- gata in 27260 ms
+
+== [4/5] test-placa --baza --lot-513 6 --pasi-513 8000 --punct-513 500 ==
+== heap inainte: 25717 / 2328680 KiB (limita 8192 MiB) ==
+auto: agent veghe pornit in fundal (id 9): cifrele in hub la ~2 min, rezumatul lui Claude la ~10 min si la orice abatere
+in lucru (inceput): test-placa --baza --lot-513 6 --pasi-513 8000 --punct-513 500 (de la 2026-12-17 08:44:41; randurile `pe parcurs` de mai jos vin cat ruleaza, restul la sfarsit)
+pe parcurs 2026-12-17 08:45:29: test-placa nr. 1: testul s-a intors (kronos: lant: gpu0: rezultat lant: oprit la i7-booter-gsp (722 scrieri); #513 NU a rulat pe placa (vezi randurile kronos de mai sus); antrenare mini pe placa: niciun rezultat (vezi raportul)); scriu copia raportului (P6-444)
+pe parcurs 2026-12-17 08:45:30: test-placa nr. 1: copia raportului scrisa (/usb/raport/ciclu-auto-20261217-0845.txt); trimit rapoartele in hub (P6-444)
+in lucru: test-placa --i9 c135 --tablou-viteza --antrenare-mini --vram --antrenare-513 --placi3 --mm-placi --colsum-impartit --mixt-513 --mixt-513-rapid --lot-prin-ram --doua-locuri --atentie-tc16 --atentie-v4 --atentie-ds --pas-v5 --pas-v6 --pas-v7 --pas-v8 --pas-v8-garda --pas-atentie-fwd-tc --pas-rezidual-lipit --pas-gelu-lipit --pas-v8r --pas-gelu-inainte-lipit --pas-rezidual-inainte-lipit --pas-coada-pf --pas-v9 --pas-100k --pas-treapta --pas-v9-nt-plin --pas-q8 --pas-q8-v3 --pas-q8-v10 --pas-q8-cap --pas-q8-wq --pas-q8-wqa --pas-q8-cst --pas-q8-pmax --pas-atentie-v5 --lot-513 6 --pasi-513 8000 --punct-513 500 (testul pe placa nr. 1 in aceasta pornire, cel mult 4; gpu recupereaza, apoi lantul; de la 2026-12-17 08:45:30; cheile: fisierul de pe stick + DECIZII.md)
+
+-- discurile vazute de OS (doar citire)
+nvme: disc PC801 NVMe SK hynix 512GB (488386 MiB, 1000215216 sectoare; memorie de scriere da, golita cu Flush)
+ahci portul 1: disc SATA KINGSTON SV300S37A240G (228936 MiB, 468862128 sectoare; FLUSH CACHE EXT da)
+  nvme partitia 1 (GPT, EFI (sistem)): de la sectorul 2048, 499 MiB, FAT, fara cyber.rw
+  nvme partitia 2 (GPT, rezervata Microsoft): de la sectorul 1024000, 16 MiB, format necunoscut
+  nvme partitia 3 (GPT, date de baza (FAT sau NTFS)): de la sectorul 1056768, 486894 MiB, NTFS
+  nvme partitia 4 (GPT, recuperare Windows): de la sectorul 998215680, 975 MiB, NTFS
+  sata partitia 1 (GPT, rezervata Microsoft): de la sectorul 34, 15 MiB, format necunoscut
+  sata partitia 2 (GPT, date de baza (FAT sau NTFS)): de la sectorul 32768, 228920 MiB, FAT, are cyber.rw
+montat la /disk: sata partitia 2 (cyber.rw: jurnalul gpu si modelul Kronos de aici)
+temperatura procesorului: pachetul 44 C, nucleul 0 44 C; TjMax 86 C, pragul de oprire a lucrului lung 76 C
+ceasul de paza (TCO): la portul 0x400 (memorat); oprit; termen 4 x 0,6 s (~4 s pana la repornire)
+SMI (paznic): PMBASE 0x1800 (FADT PM1a_EVT_BLK, temporizatorul PM la +8: se potriveste); SMI_EN 0x80002073: GBL_SMI_EN da, TCO_EN da; GBL_SMI_LOCK da; TCO1_CNT 0x1800: TCO_LOCK da, NMI2SMI_EN nu; TCO_EN pus si BLOCAT: proba si armarea refuzate
+ceasul de paza: neactivat (TCO_EN e pus si blocat de TCO_LOCK (TCO1_CNT bit 12): la primul termen procesorul ar intra in SMI, la firmware, ca la proba din 8 dec; nu armez)
+paznicul pe nucleu: armat pe nucleul APIC 55 (~300 s fara hranire = repornire prin 0xCF9)
+ceasul termic: regula C-197 PORNITA (cheia /usb/hub/permite-0x20-notat): 0x20 doar notat; oprire la 0x20 tinut 300 s la rand, la ceasul nucleului sub 500 la mie din maximul fara 0x20 sau fara temperatura; 0x08 / 0x40 / 0x80 si 85 grade C opresc imediat
+
+-- gpu recupereaza
+gpu0: 65:00.0 GeForce RTX 3070 Ti (BAR0 0xd7000000), cyber-gpu 5cfb7fa
+gpu0: I7: cele 4 fisiere GSP 570.144 de pe stick verificate (SHA-256)
+gpu0: C-103 pregatire: Booter Unload 40192 B la 0x24d3000 (recitit; siguranta SEC2 ucode 3 = versiunea 1); nimic scris in placa
+gpu0: Bus Master pornit (COMMAND 0x0003 -> 0x0007)
+gpu0: C-103: WPR2 nu era ridicat: Booter Unload nu s-a rulat (nimic de coborat, ca driverul NVIDIA)
+gpu0: Bus Master oprit la loc (COMMAND 0x0003, ca inainte)
+gpu0: FWSEC in VBIOS: descriptor v3 la PROM 0x41208, ucode_id 9, 3 semnaturi (masca 0x0007), 59904 octeti
+gpu0: siguranta FWSEC 0x8241e0: versiunea 2 -> semnatura 2 din VBIOS
+gpu0: VRAM 8192 MiB; FRTS 0x1ffe00000..0x1fff00000
+gpu0: WPR2 coborat (pornire rece): bun
+gpu0: criteriul I6-citire: TRECE
+gpu0: C-103: pregatirea I6 trece din nou: `gpu lant` poate rula in aceeasi pornire
+gpu0: jurnalul pe loc: /disk/raport/gpu-jurnal-045.txt (19 randuri, fiecare scris pe loc)
+gpu0: jurnalul pe discul propriu: copiat pe stick pentru trimite: /usb/raport/gpu-jurnal-555.txt (1160 octeti)
+gpu0: configuratie: COMMAND la final 0x0003; 0 scrieri refuzate de garduri
+
+(tabloul de bord al placii: cerut de lista, pornit INAINTE de cererea de viteza maxima, citit inainte / dupa 1 s / la final, cu ceasul termic 80/85/70 grade C)
+
+(dQ, dK, dV ai atentiei pe circuitele f16 in pasul mixt rapid #513, cerut de lista (--atentie-tc16; C-157, PREDARE Cyber-GPU 3c6fa3b / 250c9b8, notele C-157_P2zm pasul 2 si C-157_P2zp): cele 12 lansari attn_back_tile_3 ale pasului mutate pe attn_back_tile_tc16 (train_step::attn_tc_list, pack_mixed_fast_attn; cu --lot-prin-ram pack_mixed_fast_via_ram_attn), SHA-256 verificat, pagina de paza; programul a rulat pe placa in os-457 (--atentie-tc: 5 / 5 = modelul); Cyber-GPU prezice ~2,2-4,0 ms mai putin pe pas la lotul 2 (DEDUS); verdictul ramane oracolul pasului mixt cu tolerantele lui (1e-3 / 2e-3), dar nu se asteapta aceleasi numere bit cu bit: oracolul are atentia in F32)
+(inmultirile aliniate ale pasului mixt rapid #513 intai pe mm_tc_v6, cerut de lista (--pas-v6; C-157, PREDARE Cyber-GPU 1cb1846, nota C-157_P2zzh punctul 3): pack_mixed_fast_attn6 (cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn6), mm_tc_v5 incarcat langa el, SHA-256 verificate; nou pentru placa: programul mm_tc_v6 (proba os-NNN --mm-tc-v6), acum si in pas; de pornit DOAR dupa ce proba mm_tc_v6 a dat aceiasi biti ca mm_tc; Cyber-GPU asteapta alegerile mm_tc_v6 147 / mm_tc_v5 0, oracolul mixt ACELEASI NUMERE, placa x0,885-0,979 fata de pasul cu v5 la lot 2, x0,867-0,976 la lot 6; DEDUS)
+(garda sumei lungi in pasul mixt rapid #513, ceruta de lista (--pas-v8-garda; C-168 p.3, PREDARE Cyber-GPU 9805b5c, nota C-168_P3e): pack_mixed_fast_attn8k cu mm_tc_v8::LONG_K_OS503 (k >= 8 192 inapoi pe mm_tc_v7; la #513 doar dX-ul capului); nou pentru placa: nimic (aceleasi programe, alta alegere pentru o lansare); Cyber-GPU asteapta (scris inainte, DEDUS) la lot 6 alegerile mm_tc_v8n 134 / mm_tc_v7 13, aceleasi numere ca os-503, pasul 132,0-135,8 ms = 22 630-23 280 simboluri/s (os-503: 140,7); peste 136 ms: si v7 e lent pe forma asta in pas)
+(GELU inainte lipit in coada lui fc in pasul mixt rapid #513, cerut de lista (--pas-gelu-inainte-lipit; C-168 p.5 P5c, PREDARE Cyber-GPU 835e36b, nota C-168_P5c): Plan::with_fused_gelu_fwd peste --pas-gelu-lipit, fc scrie si act = GELU(u) pe varianta geluf a programului pe care l-ar alege oricum (pack_mixed_fast_attn12, cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn12), SHA-256 verificate; nou pentru placa: trei programe (mm_tc_v7_geluf, mm_tc_v8_geluf, mm_tc_v8n_geluf), doar pe produse aliniate, nicio scriere in registre; Cyber-GPU asteapta (scris inainte): L5 12 lansari mai putin pe pas (455 -> 443), gelu_tr 12 -> 0, lot 6 12 x mm_tc_v8n_geluf, lot 2 12 x mm_tc_v8_geluf, restul alegerilor neschimbat; L7 oracolul lot 2 ACELEASI NUMERE; L6 castig 0,6-1,1 ms pe pas la lot 6 (DEDUS; sub 0,4 ms = RATAT))
+(pasul intreg pe 8 biti, cerut de lista (--pas-q8; C-169 S4d, PREDARE Cyber-GPU 7a61c9e, nota C-169_S4d_pas-q8): q8_train::plan + finish rescriu pe loc zona P3p, in locul lui v10: cele 4 Linear x 3 produse ale fiecarui strat (144 la #513) pe mm_s8_v9n_nt_rs si cozile lui (_res / _geluf / _gelu), copiile int8 ale greutatilor refacute la inceputul pasului (144 lansari q8_rows / q8_colmax / q8_cols_t), rotunjirile fiecarui produs chiar inaintea lui (264), cele 24 ln_fwd dinaintea lui qkv / fc pe ln_fwd_q8; zona pe 8 biti in VRAM (~181 MiB la lot 6, ~169 MiB la lot 2); aceleasi 8 programe ca os-542 / os-543, nou e doar lipirea lor in pas; verdictul la lot 2 pe datele reale = oracolul Q3 al lui Kronos (S144), nu S141; Cyber-GPU (scris inainte): Q1 pasul 1 la <= 2e-4 de Q3, Q2 pasii 2-10 la <= 2e-3, Q3 de cel putin 10 ori mai aproape de Q3 decat de S141, Q4 norma la <= 1 %, Q5 820 + copiile lotului lansari pe pas, Q6 lot 6 96-103 ms pe pas, Q7 net -5...-12 ms fata de --pas-v10)
+(capul legat pe mm_tc_v10_nt peste pasul pe 8 biti, cerut de lista (--pas-q8-v10; C-169 S4e, PREDARE Cyber-GPU 2ffe510, nota C-169_S4e_pas-q8-v10): q8_train::plan_v10_head; intai v10_step::finish (inainte:logit pe mm_tc_v10_nt, lnf pe ln_fwd_h16, o f16_copy a tabelului simbolurilor dupa copiile lotului), apoi q8_train::finish pe lista lui; +~28,5 MiB la lot 6; nimic nou ca program; Cyber-GPU (scris inainte): W1 aceiasi biti ca --pas-q8, W2 net -0,1...-0,4 ms pe pas, W3 capul 2,2-2,6 ms)
+(capul f16 al caii f16 si peste pasul pe 8 biti, cerut de lista (--pas-q8-cap; C-169 F4q, PREDARE Cyber-GPU f4a9de2, nota C-169_F4q_pas-q8-cap-f16): dupa v10_step::finish, v10_head (cap-dW pe mm_tc_v10_tn, cap-dX pe mm_tc_v10n_nn_t2) + v10_xent16 + v10_xent_o16, apoi q8_train::finish pe lista rezultata; +96 MiB la lot 6; aceleasi pierderi ca martorul, net -2,3...-3,0 ms pe pas prezis)
+(implicit de la P6-316: --pas-q8 vine cu --pas-q8-v10 daca lista nu cere --pas-q8-fara-v10 sau --pas-q8-v1; PREDARE Cyber-GPU cafb234)
+(implicit de la P6-319: --pas-q8 vine cu --pas-q8-cap daca lista nu cere --pas-q8-fara-cap, --pas-q8-fara-v10 sau --pas-q8-v1; PREDARE Cyber-GPU 6d10368)
+(implicit de la P6-320: --pas-q8 vine cu --pas-q8-v3 daca lista nu cere --pas-q8-v1 sau martorul --pas-q8-v2; os-561: -3,39 ms, aceleasi numere; PREDARE Cyber-GPU c65a349, nota C-157_OS561_q8-v3)
+(dS al atentiei pe attn_back_tile0_tc_v5 in locul lui v4, cerut de lista (--pas-atentie-v5; C-173 (2) treapta A1, PREDARE Cyber-GPU c2755d5, nota C-173_A1_attn0-v5): aceeasi sursa fara bucla care scrie zerouri in placile din dreapta diagonalei (~33 MB pe strat la lot 6, necitite de nimeni), aceleasi argumente / bloc / grila / memorie comuna / 56 registre, deci QMD-ul lui v4; proba atentie-513 ramane pe v4; aceleasi numere in SIMULARE; nou pentru placa: attn_back_tile0_tc_v5 18 816 B (SHA-256 3dd861fd...20a7908b), 12 scrieri de 128 de biti in loc de 16; Cyber-GPU asteapta aceleasi 10 pierderi si norme, programul dS 6,39 -> 5,5-6,1 ms, pasul -0,3...-0,9 ms; in profil numele ramane attn_back_tile0_tc_v4)
+(maximele perechilor dX / dW facute de producatorii lor, cerut de lista (--pas-q8-pmax; C-169 §77 / §80, PREDARE Cyber-GPU a0abc4a, nota C-169_S77_q8-pmax): q8_train::finish_pmax dupa -cst / -pp, cei 24 de producatori ai lui dY / X pe mm_s8_v9n_nt_rs_gelu_pm / _geluf_pm (scriu si maximele partiale), perechile pe un tabel nou (q8_wmax cu mai putine blocuri, q8_wscale -> q8_wscale_g), lista QMD neschimbata, aceiasi biti in SIMULARE; nou pentru placa: 3 programe (SHA-256 86473cbe...60f8, 002f6d06...15d8, b51d10ff...20af) + 15,34 MB VRAM; Cyber-GPU (scris inainte): q8_wmax pe perechi 3 621 -> 1 700-1 900 us, producatorii +50...+250 us, pasul -1,3...-1,7 ms, aceleasi 10 pierderi)
+(implicit de la P6-353: --pas-q8-wqa vine cu --pas-q8-pmax daca lista nu cere --pas-q8-fara-pmax, --pas-q8-pmax2, --pas-q8-wsf, --pas-q8-csw sau --pas-q8-pf; os-595: -1,36 ms, aceleasi 10 pierderi; PREDARE Cyber-GPU 4cf8145)
+(a doua trecere a sumelor pe coloane intr-o singura lansare colsum_tab, cerut de lista (--pas-q8-cst; C-173 (1a) pasul 2, PREDARE Cyber-GPU c1aac27, nota C-173_1a2_q8-cst): q8_train::finish_cst, 98 lansari colsum -> 1 colsum_tab chiar inaintea primului gnorm (687 -> 590 lansari, cu --pas-q8-wqa 591 -> 494), aceiasi biti in SIMULARE; nou pentru placa: programul colsum_tab (1 520 B, SHA-256 ae2e021d...81f7c1c0, 24 registre), ~27 MB VRAM, un tabel de 3 KiB scris o data; nicio scriere in registre)
+(dY si X ale fiecarei perechi dX / dW rotunjite pe aceleasi trei programe ca la --pas-q8-wq, cerut de lista (--pas-q8-wqa; C-173 (1a) pasul 1, PREDARE Cyber-GPU 85f11f3, nota C-173_1a_q8-wqa): q8_train::finish_wq_dyx, un tabel de 2 intrari pe pereche, 7 -> 5 lansari pe pereche (48 de perechi la #513, 687 -> 591 lansari), aceiasi biti in SIMULARE; nou pentru placa: niciun program nou, 48 de tabele de 128 B + ~20 MB in VRAM; Cyber-GPU (scris inainte): aceleasi pierderi ca martorul -wq, pasul -1,0...-3,5 ms)
+(copiile int8 ale tuturor greutatilor in 3 lansari in pasul pe 8 biti, cerut de lista (--pas-q8-wq; C-173 1b, PREDARE Cyber-GPU c8a8915, nota C-173_1b_q8-wq): q8_train::finish_wq, q8_wmax + q8_wscale + q8_wq peste un tabel de 3 KiB in locul celor 144 de lansari q8_rows / q8_colmax / q8_cols_t, aceiasi biti in SIMULARE; nou pentru placa: q8_wmax 12 480 B (SHA-256 4a14f38e...182e), q8_wscale 2 960 B (fc120442...01dc), q8_wq 9 616 B (3ae57565...480c), nerulate, + ~8 MB maxime partiale in VRAM; Cyber-GPU (scris inainte): aceleasi pierderi ca martorul, q8:copie-greutati 3,58 -> 2,0-2,8 ms, pasul -0,7...-1,6 ms)
+(q8_cols_t pe q8_cols_t_v3 in pasul pe 8 biti in locul lui v2, cerut de lista (--pas-q8-v3; C-169 S2c, PREDARE Cyber-GPU cc7cbd5, nota C-169_S2c_q8-cols-t-v3): q8_train::finish_cols_t_v3, aceeasi lista de lansari si aceiasi biti ca v2, maximul coloanei luat pe toate cele 256 de fire; nou pentru placa: programul q8_cols_t_v3 (SHA-256 18b73bac...f829, nerulat pe placa); Cyber-GPU (scris inainte): Y7 aceleasi pierderi ca martorul -v2, Y5 q8_cols_t 6,8-8,6 ms in profil (v2 9,86), Y6 pasul -1,0...-3,0 ms fata de martor)
+(qkv pe mm_tc_v9_nt lat dupa umplere + dW dupa regula veche in pasul mixt rapid #513, cerut de lista (--pas-v9-nt-plin; C-168 p.3 P3p, PREDARE Cyber-GPU caa02a9, nota C-168_P3p, inlocuieste P3o): pack_mixed_fast_attn14_tiered_nt_filled (cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn14_tiered_nt_filled), V9TierWide { step: PerLaunch, wide_nt: true, wide_tn: true }: 13 lansari _nt late (ca P3o) + doar dW-ul capului pe mm_tc_v9_tn lat, 36 pe mm_tc_v9n_tn (ca P3n); os-526: _nt lat -0,25 ms, dW lat +0,98 ms; Cyber-GPU (scris inainte): V4 lot 2 oracolul ACELEASI NUMERE, V5 lot 6 -0,1...-0,4 ms fata de P3n --pas-dw-lat)
+(treapta memoriei comune pe lansare in pasul mixt rapid #513, cerut de lista (--pas-treapta; C-168 p.3 P3m, PREDARE Cyber-GPU 5aef559, nota C-168_P3m): pack_mixed_fast_attn14_tiered (cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn14_tiered), V9Tier { step: PerLaunch, wide_nt: true }: 26 (100 KiB) doar in QMD-urile lansarilor v9, 17 (64 KiB) in rest, si mm_tc_v9_nt (128 x 128, deja probat in os-517 / os-521) pe produsele _nt unde regula valurilor castiga (in #513: capul); nou pentru placa: doar alternarea 17 / 26 intre lansari vecine si mm_tc_v9_nt pe forma capului, nicio scriere in registre, niciun program nou; Cyber-GPU asteapta (scris inainte): oracolul lot 2 ACELEASI NUMERE; W7 lot 6 -0,5...-2 ms fata de --pas-100k (30 %; poate iesi mai lent daca schimbarile de treapta costa); W8 capul lat -0,1...-0,3 ms)
+(pasul mixt rapid #513 intreg la treapta de 100 KiB a memoriei comune, cerut de lista (--pas-100k; C-168 p.3 P3k, PREDARE Cyber-GPU d67e181, nota C-168_P3k): pack_mixed_fast_attn14_ga10x (cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn14_ga10x), MIN = TARGET = MAX = 26 in fiecare QMD al pasului, restul ca la 64 KiB; cu --pas-v9 si mm_tc_v9n_nn / mm_tc_v9n_nt unde regula alege mm_tc_v8n (os-521 @100k: qkv 0,897 ms, dX 0,829 ms, mai rapide decat v8n / v8r), mm_tc_v9n_tn cu adresa 0; nou pentru placa: valoarea 26 (deja in proba os-521) pe toate lansarile pasului, nicio scriere in registre, niciun program nou; Cyber-GPU asteapta (scris inainte): oracolul lot 2 ACELEASI NUMERE; Z6 programele fara memorie comuna in +-3 %; Z7 pasul lot 6 -5...-13 ms fata de 64 KiB)
+(--pas-v9 cerut de lista, dar fara efect (P6-276): proba os-517 a dat aceiasi biti pe toate cele sase mm_tc_v9, niciunul mai rapid pe forma lui (qkv v9n_nt 1,135 ms fata de v8r 0,981, dX v9n_nn 0,997 fata de v8n 0,948, dW v9n_tn 1,631 fata de v8n 1,495); toate adresele v9 sunt 0, nimic urcat, pasul e cel fara v9, octet cu octet; nimic nou pentru placa)
+(coada lui _gelu / _res cu citirile pornite inainte in pasul mixt rapid #513, ceruta de lista (--pas-coada-pf; C-168 p.5 P5e, PREDARE Cyber-GPU 8216512, nota C-168_P5e): in locurile mm_tc_v7_gelu / mm_tc_v8_gelu / mm_tc_v8n_gelu programele _gelu_pf si, cu --pas-rezidual-inainte-lipit, in locurile _res programele _res_pf; aceleasi registre, aceleasi lansari si QMD-uri, SHA-256 verificate; nou pentru placa: sapte programe (cele _pf), nicio scriere in registre; Cyber-GPU asteapta (scris inainte): N7 oracolul lot 2 ACELEASI NUMERE; N5 lot 6 inapoi:proj-dX+gelu 9,75 -> 7,6-8,2 ms (sub -0,8 ms = RATAT), lot 2 mm_tc_v8_gelu 3,39 -> 2,85-3,05 ms; N6 cu P5d out+rez / proj+rez inca -0,5...-0,9 ms la lot 6; DEDUS)
+(reziduurile inainte lipite in coada lui out / proj in pasul mixt rapid #513, cerute de lista (--pas-rezidual-inainte-lipit; C-168 p.5 P5d, PREDARE Cyber-GPU 85e2fc7, nota C-168_P5d): Plan::with_fused_res_fwd peste --pas-gelu-lipit, out / proj aduna singure reziduul (C = (produs + bias) + res) pe varianta _res a programului pe care l-ar alege oricum (pack_mixed_fast_attn13, cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn13), SHA-256 verificate; nou pentru placa: patru programe (mm_tc_v7_res, mm_tc_v8_res, mm_tc_v8n_res, mm_tc_v8r_res), doar pe produse aliniate, nicio scriere in registre; Cyber-GPU asteapta (scris inainte): M5 24 lansari mai putin pe pas, vadd inainte 24 -> 0, lot 6 24 x mm_tc_v8n_res, lot 2 24 x mm_tc_v7_res; M7 oracolul lot 2 ACELEASI NUMERE; M6 castig 0,5-1,1 ms pe pas la lot 6, 0,3-0,9 ms la lot 2 (sub 0,3 ms la lot 6 = RATAT))
+(mm_tc_v8r in pasul mixt rapid #513 unde regula valurilor alege mm_tc_v8, cerut de lista (--pas-v8r; C-168 p.3 P3g, PREDARE Cyber-GPU d6e4c7c, nota C-168_P3g): pack_mixed_fast_attn11 (cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn11), SHA-256 verificat (binarul din proba os-505, 120 registre); nou pentru placa: doar folosirea lui mm_tc_v8r in pas, nicio scriere in registre; Cyber-GPU asteapta (scris inainte): lot 2 24 lansari v8 -> v8r (12 cu --pas-gelu-lipit), mm_tc_v8r 5,2-5,4 ms (os-507: mm_tc_v8 5,81 ms), pasul -0,4...-0,7 ms, oracolul lot 2 ACELEASI NUMERE; lot 6 neschimbat (0 v8))
+(GELU' lipit in coada inmultirilor rapide ale pasului mixt rapid #513, cerut de lista (--pas-gelu-lipit; C-168 p.5 P5b, PREDARE Cyber-GPU ea9bfd9, nota C-168_P5b): Plan::with_fused_gelu peste --pas-rezidual-lipit, proj-dX scrie si GELU' (v * GELU'(u)) pe varianta GELU a programului pe care l-ar alege oricum (pack_mixed_fast_attn10, cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn10), SHA-256 verificate; nou pentru placa: trei programe (mm_tc_v7_gelu, mm_tc_v8_gelu, mm_tc_v8n_gelu), doar pe produse aliniate, nicio scriere in registre; Cyber-GPU asteapta (scris inainte): 12 lansari mai putin pe pas (467 -> 455), lot 6 12 x mm_tc_v8n_gelu, lot 2 12 x mm_tc_v8_gelu, restul alegerilor neschimbat, oracolul lot 2 ACELEASI NUMERE, castig 1,0-1,8 ms pe pas la lot 6 (DEDUS; sub 0,5 ms = RATAT))
+(reziduurile inapoi lipite in pasul mixt rapid #513, cerute de lista (--pas-rezidual-lipit; C-168 p.5 P5a, PREDARE Cyber-GPU e127322, nota C-168_P5a): Plan::with_fused_back pe planul pasului rapid, pe fiecare strat ln_back_res (o lansare) in locul lui ln_back + vadd la ln2 si ln1; programul ln_back_res = cel din os-415 (--lipit-placi), SHA-256 verificat; nou pentru placa: doar folosirea lui in pasul rapid; Cyber-GPU asteapta (scris inainte, DEDUS) 24 de lansari mai putin pe pas (491 -> 467; vadd 48 -> 24, ln_back 25 -> 1, ln_back_res 24), alegerile inmultirilor neschimbate, oracolul lot 2 ACELEASI NUMERE, vadd in profil 2,48 -> ~1,24 ms, castig 0,5-1,1 ms pe pas la lot 6 (0,2-0,4 la lot 2); sub 0,3 ms la lot 6 = RATAT)
+(atentia inainte a pasului mixt rapid #513 pe attn_fwd_tc unde forma e aliniata, ceruta de lista (--pas-atentie-fwd-tc; C-168 p.4 pasul 4, PREDARE Cyber-GPU 9428d34, nota C-168_P4b): attn_fwd_tc_list + pack_mixed_fast_attn9 (cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn9), SHA-256 verificat; nou pentru placa: doar folosirea in pas a lui attn_fwd_tc (proba os-504: 5 / 5 TRECE, 0,184 ms); Cyber-GPU asteapta (scris inainte, DEDUS) 12 pe attn_fwd_tc si niciun attn_fwd_tile3, restul alegerilor neschimbat, oracolul lot 2 ACELEASI NUMERE (in tolerante, nu aceiasi biti), atentia inainte 2,6-4,0 ms pe pas la lot 6 (azi 16,1), pasul lot 6 126-130 ms = 23 600-24 400 simboluri/s, cu garda P3e 121-126 ms; daca oracolul lot 2 nu trece, randul lot 6 nu se ruleaza)
+(inmultirile aliniate ale pasului mixt rapid #513 pe mm_tc_v7 / mm_tc_v8 / mm_tc_v8n, alese pe forma de mm_tc_v8::pick (regula valurilor, vitezele masurate in os-500: v8 110 % / v8n 118 % fata de v7), cerut de lista (--pas-v8; C-168 p.3 G7, PREDARE Cyber-GPU c74237a + 0fb2a6f, notele C-168_P3b / P3c): pack_mixed_fast_attn8 (cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn8), mm_tc_v8 si mm_tc_v8n incarcate langa mm_tc_v7, SHA-256 verificate; nou pentru placa: nimic fata de proba --mm-tc-v8 (os-500), acum si in pas; proba os-500 a trecut la biti; asteptat (scris inainte, cu vitezele masurate) alegerile v7 73 / v8 24 / v8n 50 la lot 2 si v7 12 / v8 0 / v8n 135 la lot 6, oracolul mixt ACELEASI NUMERE, pasul lot 6 ~133 ms = ~23 000 simb/s (DEDUS Cyber-GPU; os-496: 147,7 ms))
+(inmultirile aliniate ale pasului mixt rapid #513 intai pe mm_tc_v7, cerut de lista (--pas-v7; C-157, PREDARE Cyber-GPU 3206d58, nota C-157_P2zzr): pack_mixed_fast_attn7 (cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn7), mm_tc_v5 si mm_tc_v6 incarcate langa el, SHA-256 verificate; nou pentru placa: programul mm_tc_v7 (probele os-486 si os-490: aceiasi biti ca mm_tc, v7@64k cel mai bun pe qkv / dX / dW), acum si in pas; Cyber-GPU asteapta (scris inainte) alegerile mm_tc_v7 147 / mm_tc_v6 0 / mm_tc_v5 0, oracolul mixt ACELEASI NUMERE la lot 2; la lot 6 placa 137-162 ms pe pas (os-487: 200,77), ~19 000-22 400 simboluri/s; DEDUS)
+(inmultirile aliniate ale pasului mixt rapid #513 pe mm_tc_v5, cerut de lista (--pas-v5; C-157, PREDARE Cyber-GPU 34961eb, nota C-157_P2zzf): pack_mixed_fast_attn5 (cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn5), SHA-256 verificat; nou pentru placa: nimic fata de proba os-476 (acelasi mm_tc_v5, acum si in pas); Cyber-GPU asteapta la lot 2 alegerile mm_tc_v5 147 / mm_tc_v4 0, oracolul mixt ACELEASI NUMERE ca os-473 si placa ~78-84 ms pe pas in loc de 97,1 (peste ~88 ms castigul probei nu trece in pas; DEDUS); lot 6 doar dupa racire (202-222 ms))
+(dS al atentiei pe circuitele f16 in pasul mixt rapid #513, cerut de lista (--atentie-ds; C-157, PREDARE Cyber-GPU 9b11018, nota C-157_P2zu; programele reparate 5c83a80, nota C-157_P2zx): cele 12 lansari attn_back_tile0_3 ale pasului mutate pe attn_back_tile0_tc_v4 unde forma e aliniata, attn_back_tile0_tc pe rest (train_step::attn0_tc_list + pack_mixed_fast_attn4 cu Attn0Programs; cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn4), SHA-256 verificat, pagina de paza; nou pentru placa: nimic fata de proba atentie-tc0 / atentie-tc0-v4 (aceleasi programe); Cyber-GPU asteapta 12 pe v4 / 0 pe tc si programul dS de x1,2-1,8 mai rapid (DEDUS); verdictul ramane oracolul pasului mixt cu tolerantele lui (oracolul are dS in F32))
+(dQ, dK, dV pe attn_back_tile_tc16_v4 in pasul mixt rapid #513, cerut de lista (--atentie-v4; C-157, PREDARE Cyber-GPU 6e8b29a, nota C-157_P2zv): castigatoarea probei P2zq din os-465 (v4 = tc16 pe 4 / 4 seturi aliniate, 0,52 ms fata de 0,87 ms la atentie-513-b4) aleasa pe fiecare lansare aliniata, tc16 pe rest (train_step::pack_mixed_fast_attn4; cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn4), SHA-256 verificat, pagina de paza; nou pentru placa: nimic fata de os-465 (acelasi program); Cyber-GPU asteapta 12 pe v4 / 0 pe tc16 si pierderile + gradientul identice bit cu bit cu pasul pe tc16 (aceeasi aritmetica); verdictul ramane oracolul pasului mixt)
+(doua locuri de lot pentru pasul #513 prin RAM fixata, cerut de lista (--doua-locuri; C-157, PREDARE Cyber-GPU 1ddf092, nota C-157_P2zg, pasul 2): Plan::with_batch_slots — al doilea loc de lot la capatul arenei, fiecare loc cu zona lui de tranzit, zona lui de lansari si inregistrarile lui; procesorul pregateste pasul N+1 cat placa lucreaza pasul N, iar partile pasului N+1 se trimit pe masura ce se termina partile pasului N (in bufferul de comenzi niciodata mai mult de un pas); nou pentru placa: niciun program, niciun registru, doar doua trimiteri in zbor in loc de una; trece = aceleasi verificari ca --lot-prin-ram; Cyber-GPU prezice pasul intreg ~ placa + < 0,5 ms (DEDUS))
+(lotul si rezultatele pasului mixt rapid #513 prin RAM fixata, cerut de lista (--lot-prin-ram; C-157, PREDARE Cyber-GPU 1ddf092, nota C-157_P2zg, pasul 1): lotul scris in RAM fixata si adus in arena de programul de copiere (5 copieri la inceputul trimiterii), pierderile + norma duse inapoi in RAM (2 copieri la sfarsit), in loc de fereastra VRAM; nou pentru placa: niciun program (copy_b128 din os-397), niciun registru, doar 7 copieri mici in pas, la treapta 64 KiB ca restul; trece = aceleasi verificari ca --mixt-513-rapid; randul nou `in afara placii` (pasul intreg - placa, pe bucati); Cyber-GPU prezice in afara placii -4-5 ms la lot 2 (os-431: 10,95 ms) si -11-15 ms la lot 6 (os-437: 18,5 ms), placa +20-40 us (DEDUS))
+(pasul mixt #513 cu programele mm_tc rapide, cerut de lista (--mixt-513-rapid; C-157 p.2, PREDARE Cyber-GPU a4c9db0, nota C-157_P2zf): aceeasi lista mixta, dar inmultirile pe mm_tc_v4 / mm_tc_pf prin pack_mixed_fast si toate lansarile la treapta memoriei comune 64 KiB (campurile lui --treapta-pas din os-431); Cyber-GPU prezice toate cele 147 de inmultiri pe mm_tc_v4 si ~115-136 ms pe inmultiri (DEDUS); nimic nou pentru placa in afara amestecului)
+(pasul mixt pe #513, cerut de lista (--mixt-513; C-165, PREDARE Cyber-GPU 1617228, nota C-165_pas-mixt-513): toate cele 147 de inmultiri ale modelului din pas pe mm_tc (intrari f16, sume f32 pe nucleele tensoriale; SHA-256 verificat, mapat cu pagina de paza), scara erorii S = 16384 (LOSS_SCALE_513), 1/S scris o data in arena; m, v si greutatile raman f32; aceeasi arena; norma citita = res[0] / S; verdictul fata de oracolul procesorului cu tolerantele pasului mixt (pierderea 1e-3, norma 2e-3); nou pentru placa: mm_tc in pasul #513 (singur doar in proba os-352); DEDUS Cyber-GPU: daca mm_tc atinge ~5 TFLOP/s, inmultirile pasului scad de la ~300 la ~60-120 ms)
+
+(pasul #513 de 8000 de ori in loc de 10, cerut de lista (--pasi-513 8000; C-191 nr. 2, SG-1 b, proba lunga F7 cu regula LL a Cyber-GPU, P6-409): cu --date-reale pasii 1-10 au pozitiile S141 (verificate fata de loturi.i64) si verdictul S141 ca pana acum, pasii 11-8000 continua cu acelasi generator (samanta 1134); un rand pe pas doar la pasii 1-10, la fiecare al 100-lea si la ultimul; dupa pasi seria pierderii si a normei (peste 4 000 de pasi doar fiecare al 10-lea pas, P6-425) si mediile pe ferestre de cate 50; ceasul de siguranta al listei impins dupa fiecare pas (P6-425: o proba de 30 min nu e taiata la 20 min, una blocata reporneste masina in 5 min); seria in randuri de cate 50, media pierderii pe ultimul sfert si pe ferestre de 50, mediana normelor; daca in aceeasi pornire a rulat inainte martorul cu aceleasi pasi, lot si date, randul F7 (--pas-atentie-fa) arata si socoteala regulii LL (informativ; verdictul il scrie Cyber-GPU); nimic nou pentru placa: aceleasi programe, mai multi pasi)
+
+(punctele de control ale antrenarii #513 pe discul propriu, cerute de lista (--punct-513 500; C-191 nr. 7 treapta 3, ~2 h, Adrian 9 dec 19:04, P6-426): la fiecare 500 pasi si dupa ultimul, greutatile si starea AdamW (m, v) aduse VRAM -> RAM cu motorul de copiere, pe bucati, si scrise cu golirea sigura in /disk/antrenare/punct-513/punct.ck (pasul, lotul, datele, pierderile); o pornire a aceluiasi rand care gaseste un punct neterminat al lui continua de la el: greutatile, m si v urcate inapoi in arena, aceiasi pasi cu aceleasi loturi; la pasii de punct pasul urmator nu se trimite inainte; nimic nou pentru placa: aceleasi programe, copii VRAM <-> RAM ca la sfarsit)
+
+(lotul pasului #513 = 6 secvente de 512 in loc de 2, cerut de lista (--lot-513 6; C-158, nota centrului 25 nov 14:40 punctul 2, lotul mare; arena fara plafon fix, DECIZII 25 nov 11:52/11:55): inainte de orice trimitere, arena lotului 6 (aceleasi optiuni ale planului) e verificata fata de cea mai lunga bucata libera de VRAM, cu rezerva de 256 MiB; daca nu incape, pasul ruleaza cu lotul vechi 2 si raportul spune de ce; acelasi drum, aceleasi programe, nimic nou pentru placa in afara de marimea arenei si a grilelor; fara oracol pe placa la alt lot decat 2 (verdictul: pierderea la pasul 1 ~ ln 16384, toate finite, ultima sub prima); asteptat: simb/s mai mare decat la lotul 2 (aceeasi lucrare fixa a pasului impartita pe mai multe simboluri))
+
+(colsum-ul pasului #513 impartit pe randuri, cerut de lista (--colsum-impartit): planul facut cu Plan::new_tiles3(...).with_mm_tile().with_colsum_split() — fiecare colsum devine colsum_part (bucati de randuri in sume partiale) + colsum peste sumele partiale (inca unul la LayerNorm): 385 -> 483 de lansari, tot 2 trimiteri; arena + o zona de lucru de 768 KiB (scrisa si citita doar de placa); programul nou colsum_part (20 registre, bloc 256, fara memorie partajata; SHA-256 verificat; inca neprobat pe placa); nu aceiasi biti ca fara optiune (alta ordine a sumelor), judecat tot fata de oracolul procesorului in pasii 1-9; Cyber-GPU asteapta colsum 24,3 -> ~2,5-5 ms pe pas, pasul cu ~19-22 ms mai scurt)
+
+(inmultirile pasului #513 pe mm_train_tile, cerute de lista (--mm-placi): planul pasului #513 facut cu Plan::new_tiles3(...).with_mm_tile() — aceeasi arena (2 560 MiB), aceleasi 385 de lansari in 2 trimiteri; cele 147 de lansari mm_train folosesc programul nou mm_train_tile (blocuri de 256 fire pe 64 x 64, 8 KiB partajati, 34 registre; SHA-256 verificat; inca neprobat pe placa) cu acelasi cbuf; Cyber-GPU asteapta inmultirile de 3-6 ori mai repede (~718 ms -> ~120-240 ms pe pas) si pierderile = oracolul procesorului in pasii 1-9)
+
+(pasul #513 pe atentia pe placi gen 3, cerut de lista (--placi3): planul pasului #513 facut cu Plan::new_tiles3 — aceeasi arena (2 560 MiB), aceleasi 385 de lansari in 2 trimiteri; doar cele 36 de lansari de atentie (12 inainte, 12 dS, 12 dQKV) folosesc attn_fwd_tile3 / attn_back_tile0_3 / attn_back_tile_3 (trecute pe placa la os-375) in locul lui attn_fwd / attn_back; niciun program nou, niciun registru nou; Cyber-GPU asteapta atentia ~20-40 ms in loc de 371 si pasul ~770-800 ms in loc de 1 123, pierderile = oracolul procesorului in pasii 1-9)
+
+(pasul #513, cerut de lista (--antrenare-513): dupa ce antrenarea mini cu arena in VRAM a trecut, pasul de antrenare al lui Kronos #513 (12 straturi, E 768, 12 capete, vocabular 16 384; lot 2 x 512, AdamW, 10 pasi) facut de lista placii cu arena in VRAM (2 560 MiB, sub limita de 6 GiB): urcata o data in 40 de bucati de 64 MiB cu programul de copiere, pasul (385 de lansari) trimis in 2 parti (255 + 130); nou pentru placa: doar forma mare (arena de GiB, partile), niciun program nou, niciun registru nou; fara oracol pe procesor (prea lent pentru #513): trece = pierderea la pasul 1 ~ ln 16 384 = 9,70 (la 2 %), scade pana la ultimul pas, toate numerele finite; cifra de comparat: simbolurile/s ale placii fata de Windows / PyTorch ~39 300)
+
+(arena in VRAM, ceruta de lista (--vram): acelasi pas F32 al lui `antrenare mini` (cele 13 programe ale pasului de aur), dar arena (~26 MiB: greutati, gradient, m, v) facuta o data in VRAM: urcata o data RAM -> VRAM cu programul de copiere, apoi pe pas doar lotul (~1,3 KiB) sus si pierderile + norma (260 B) jos, iar la sfarsit o copie VRAM -> RAM pentru greutati; nou pentru placa: arena in VRAM si cele doua copii mari, niciun program nou, niciun registru nou; trece = pierderea si norma la fiecare pas si greutatile la sfarsit la cel mult 1e-3 fata de oracol; Cyber-GPU prezice placa 1-5 ms pe pas (os-380: 25,6 ms) si pasul intreg cativa ms (os-380: 286 ms))
+
+(antrenare mini pe placa, ceruta de lista (--antrenare-mini): dupa toate celelalte probe, pasul intreg de antrenare al lui `antrenare mini` (modelul mic pe vocabularul lui Kronos: 16 384 simboluri, 2 straturi, E 64, 1 150 720 greutati; lot 2 x 32; AdamW lr 1e-3, taiere 1,0) facut de lista placii (cele 13 programe ale pasului de aur, os-351), 10 pasi, cate o trimitere pe pas; oracolul Cyber-GPU pe procesor alaturi, pe aceleasi loturi; arena ~26 MiB in RAM fixata; datele: antrenare/date de pe disc sau stick (doar citite), altfel loturi sintetice; nou pentru placa: doar forma mare a pasului (stratul de iesire cu 16 384 simboluri), niciun program nou; trece = aceleasi numere ca oracolul (toleranta 1e-3); in raport: timpul placii pe pas si simbolurile pe secunda la antrenare)
+
+(lista lipita-ln-32 implicit (LayerNorm nou + toate inmultirile pe sferturi, 88 de lansari pe simbol, nimic nou pentru placa; amprenta de referinta 0x6c8501f0); --lipita-ln = implicitul de pana acum, --ln-32 = amandoua comparate, --ln-vechi = LayerNorm vechi, --simplu = lista simpla)
+
+-- run kronos --gpu --n 16 Buna ziua (lantul cu I9 c135, apoi #513 la i14-simbol; DA dat de cheile ciclului)
+kronos: model ales: /usb/kronos/kronos_513_q8_0.kgr (#513, modelul Kronos pentru OS)
+kronos: fara /usb/kronos/kronos_513_q8_0.kgr.sha256: folosesc suma cunoscuta a lui #513
+kronos: SHA-256 66f734b3136206d1be8825b1188b1a90f0c5b00c2e19746547f327f9b95c5859 = suma asteptata
+kronos: modelul cunoscut #513 (kronos_513_q8_0.kgr)
+kronos: reglaj: niciun fisier pentru `Intel-R-Core-TM-i9-10980XE-CPU-3-00GHz` (kronos-calcul --cauta il scrie); valorile implicite
+kronos: /usb/kronos/kronos_513_q8_0.kgr (q8_0, 105 MiB, citit in 16330 ms): 12 straturi, 12 capete, n_emb 768, context 512, vocabular 16384, 98022912 parametri
+kronos: sursa `#513 w2_romana_r1`, tokenizer 214851 octeti; vectori AVX2+FMA, 1 fir, ordine t-j
+kronos: proiectia la generare pe 1 fir (cate capete are modelul)
+kronos: tokenizer Ws: 16127 imbinari, 16384 simboluri (Unicode 15.1.0)
+kronos: textul `Buna ziua` = 3 simboluri [66, 2612, 7464]; decodat inapoi identic
+kronos: --gpu: lantul ferestrei porneste, apoi 16 simboluri pe placa (pot trece cateva minute)
+kronos: --gpu: verificarea dupa placa: fiecare pozitie judecata in nucleu fata de motorul rapid al acestui program (vectori AVX2+FMA, 1 fir, ordine t-j)
+kronos: lant: gpu0: rezultat lant: oprit la i7-booter-gsp (722 scrieri)
+kronos: --gpu: lantul s-a oprit inainte de i14-simbol -> continui pe procesor
+kronos: continuare: ,
+Imi doresc sa ma intorc la mine,
+Sa ma
+kronos: textul generat `,\nImi doresc sa ma intorc la mine,\nSa ma`
+kronos: simboluri generate: [44, 10, 73, 2524, 10766, 1438, 1505, 1428, 1765, 99, 1547, 3644, 44, 10, 15879, 1505]
+kronos: textul dat (3 simboluri) in 40 ms; 16 simboluri noi in 230 ms = 69.5 simboluri/s
+(kronos a iesit cu codul 0)
+
+-- viteza fata de os-313 (fara cerere de viteza; jurnalul /disk/raport/gpu-jurnal-046.txt)
+timpul placii pe simbol (us, kp toate): necitit (randul lipseste din jurnal)
+copierea VRAM (MB/s, kc): necitit (randul lipseste din jurnal)
+ln1 pe simbol (us, legat de ceasuri): necitit (randul lipseste din jurnal)
+
+-- viteza fata de os-322 (dieta driverului necitita (randul lipseste); jurnalul /disk/raport/gpu-jurnal-046.txt)
+driverul pe simbol (us, kt median driver): necitit (randul lipseste din jurnal)
+simbolul fara verificare (us, kt): necitit (randul lipseste din jurnal)
+simboluri/s cu driverul: necitit
+cuvinte VRAM pe simbol (median): ?; citirea logit-urilor ? us, argmax ? us (median)
+logit-urile identice bit cu bit cu os-322? necitit (randul lipseste din jurnal)
+amprenta logit-urilor de acum (pentru testele urmatoare): ?
+amprenta fata de referinta: felul listei necitit (randul kt lista lipseste)
+
+REZULTAT TEST PLACA: kronos: lant: gpu0: rezultat lant: oprit la i7-booter-gsp (722 scrieri); #513 NU a rulat pe placa (vezi randurile kronos de mai sus); antrenare mini pe placa: niciun rezultat (vezi raportul)
+-- gata in 46490 ms
+trimite: trimit rapoartele noi din /usb/raport in hub...
+
+== [5/5] antrenare punct-513 ==
+== heap inainte: 25829 / 2328680 KiB (limita 8192 MiB) ==
+in lucru: antrenare punct-513 (de la 2026-12-17 08:45:37)
+antrenare punct-513: /disk/antrenare/punct-513/punct.ck: pasul 32990 din 36446; capatul rularii: DA (oprita: buget); pierderea la pas 1.513498; sha256 3ffe1716fc052c6bb0855b32ce0d5a54e6e4c1bfc05652cb0423fb5feaa4e229 (citit in 13897 ms); 1122 MiB intr-un fisier; ceasul rularii 9134 s
+antrenare punct-513: semnatura: vocabular 16384 E 768 capete 12 straturi 12 context 512; pasi 36446; lot 6 x 512; date sintetice; mixt 1; F7 0; rata kronos 6e-4 456 2280 9120; start pachet; adunare 4; loturi diferite in adunare 4; ferestre pachet
+-- gata in 13920 ms
+== heap la sfarsitul listei: 25829 / 2328680 KiB (limita 8192 MiB) ==
+auto: agent veghe oprit (id 9); tura finala:
+gh-ia: /usb/hub/urgenta.md e deja la fel (980 octeti)
+agent: 4 simboluri intrare (+3535 cache), 538 iesire = 0.106692 $; azi 1.434152 $ din plafonul de 40.000000 $
+agent: veghe tura 1: 0 abateri noi; cu rezumat; in hub: live/os-agent.md actualizat (os/live); live/os-agent.md actualizat, rezultate/os-automat/2026-12-17/agent-20261217.txt actualizat (main)
+agent: veghe: comenzi: nicio comanda noua
+
+== REZULTAT: 5 rulate, 0 refuzate, 131 s; teste pe placa pornite: 1 ==
+== raport Cyber Universe OS ==
+data (ceasul calculatorului): 2026-12-17 08:46:07
+motiv: bucla automata (dupa lista)
+nucleu: cyber-universe 0.1.0 (cyber-gpu 5cfb7fa)
+/usb/VERSIUNE: commit 31cf17b84169d7a7179a2df66e94d0740608fed2
+erori in jurnal de la pornire: 0
+
+== hw ==
+== raport hardware ==
+calculator: Dell Inc. Precision 5820 Tower X-Series
+  familia Precision; SKU 08B1; placa de baza Dell Inc. 0X75JG A01; SMBIOS 3.2
+procesor: Intel(R) Core(TM) i9-10980XE CPU @ 3.00GHz
+temperatura procesorului: pachetul 45 C, nucleul 0 45 C; TjMax 86 C, pragul de oprire a lucrului lung 76 C
+ceasul de paza (TCO): la portul 0x400 (memorat); oprit; termen 4 x 0,6 s (~4 s pana la repornire)
+ecran: framebuffer la adresa fizica 0xc0000000, 8847360 octeti (9 MiB), 1920x1080, pitch 8192 B, 32 bpp
+memorie: libera 128463 MiB, folosita 2339760 KiB (heap 25788 / 2328680 KiB)
+pornit de 134.05 s
+PCI ([driver] = il folosim, [-] = fara driver):
+  00:00.0 8086:2020 punte gazda [-]
+  00:04.0 8086:2021 alt dispozitiv [-]
+  00:04.1 8086:2021 alt dispozitiv [-]
+  00:04.2 8086:2021 alt dispozitiv [-]
+  00:04.3 8086:2021 alt dispozitiv [-]
+  00:04.4 8086:2021 alt dispozitiv [-]
+  00:04.5 8086:2021 alt dispozitiv [-]
+  00:04.6 8086:2021 alt dispozitiv [-]
+  00:04.7 8086:2021 alt dispozitiv [-]
+  00:05.0 8086:2024 alt dispozitiv [-]
+  00:05.2 8086:2025 alt dispozitiv [-]
+  00:05.4 8086:2026 alt dispozitiv [-]
+  00:08.0 8086:2014 alt dispozitiv [-]
+  00:08.1 8086:2015 alt dispozitiv [-]
+  00:08.2 8086:2016 alt dispozitiv [-]
+  00:14.0 8086:a2af controler USB [xhci]
+  00:14.2 8086:a2b1 alt dispozitiv [-]
+  00:16.0 8086:a2ba alt dispozitiv [-]
+  00:17.0 8086:a282 controler SATA (AHCI) [ahci]
+  00:1c.0 8086:a290 punte PCI [-]
+  00:1c.6 8086:a296 punte PCI [-]
+  00:1f.0 8086:a2d2 punte ISA [-]
+  00:1f.2 8086:a2a1 alt dispozitiv [-]
+  00:1f.3 8086:a2f0 multimedia [-]
+  00:1f.4 8086:a2a3 SMBus [-]
+  00:1f.6 8086:15e3 placa de retea [e1000]
+  02:00.0 104c:8240 punte PCI [-]
+  16:05.0 8086:2034 alt dispozitiv [-]
+  16:05.2 8086:2035 alt dispozitiv [-]
+  16:05.4 8086:2036 alt dispozitiv [-]
+  16:08.0 8086:208d alt dispozitiv [-]
+  16:08.1 8086:208d alt dispozitiv [-]
+  16:08.2 8086:208d alt dispozitiv [-]
+  16:08.3 8086:208d alt dispozitiv [-]
+  16:08.4 8086:208d alt dispozitiv [-]
+  16:08.5 8086:208d alt dispozitiv [-]
+  16:08.6 8086:208d alt dispozitiv [-]
+  16:08.7 8086:208d alt dispozitiv [-]
+  16:09.0 8086:208d alt dispozitiv [-]
+  16:09.1 8086:208d alt dispozitiv [-]
+  16:09.2 8086:208d alt dispozitiv [-]
+  16:09.3 8086:208d alt dispozitiv [-]
+  16:09.4 8086:208d alt dispozitiv [-]
+  16:09.5 8086:208d alt dispozitiv [-]
+  16:09.6 8086:208d alt dispozitiv [-]
+  16:09.7 8086:208d alt dispozitiv [-]
+  16:0a.0 8086:208d alt dispozitiv [-]
+  16:0a.1 8086:208d alt dispozitiv [-]
+  16:0e.0 8086:208e alt dispozitiv [-]
+  16:0e.1 8086:208e alt dispozitiv [-]
+  16:0e.2 8086:208e alt dispozitiv [-]
+  16:0e.3 8086:208e alt dispozitiv [-]
+  16:0e.4 8086:208e alt dispozitiv [-]
+  16:0e.5 8086:208e alt dispozitiv [-]
+  16:0e.6 8086:208e alt dispozitiv [-]
+  16:0e.7 8086:208e alt dispozitiv [-]
+  16:0f.0 8086:208e alt dispozitiv [-]
+  16:0f.1 8086:208e alt dispozitiv [-]
+  16:0f.2 8086:208e alt dispozitiv [-]
+  16:0f.3 8086:208e alt dispozitiv [-]
+  16:0f.4 8086:208e alt dispozitiv [-]
+  16:0f.5 8086:208e alt dispozitiv [-]
+  16:0f.6 8086:208e alt dispozitiv [-]
+  16:0f.7 8086:208e alt dispozitiv [-]
+  16:10.0 8086:208e alt dispozitiv [-]
+  16:10.1 8086:208e alt dispozitiv [-]
+  16:1d.0 8086:2054 alt dispozitiv [-]
+  16:1d.1 8086:2055 alt dispozitiv [-]
+  16:1d.2 8086:2056 alt dispozitiv [-]
+  16:1d.3 8086:2057 alt dispozitiv [-]
+  16:1e.0 8086:2080 alt dispozitiv [-]
+  16:1e.1 8086:2081 alt dispozitiv [-]
+  16:1e.2 8086:2082 alt dispozitiv [-]
+  16:1e.3 8086:2083 alt dispozitiv [-]
+  16:1e.4 8086:2084 alt dispozitiv [-]
+  16:1e.5 8086:2085 alt dispozitiv [-]
+  16:1e.6 8086:2086 alt dispozitiv [-]
+  64:00.0 8086:2030 punte PCI [-]
+  64:05.0 8086:2034 alt dispozitiv [-]
+  64:05.2 8086:2035 alt dispozitiv [-]
+  64:05.4 8086:2036 alt dispozitiv [-]
+  64:08.0 8086:2066 alt dispozitiv [-]
+  64:09.0 8086:2066 alt dispozitiv [-]
+  64:0a.0 8086:2040 alt dispozitiv [-]
+  64:0a.1 8086:2041 alt dispozitiv [-]
+  64:0a.2 8086:2042 alt dispozitiv [-]
+  64:0a.3 8086:2043 alt dispozitiv [-]
+  64:0a.4 8086:2044 alt dispozitiv [-]
+  64:0a.5 8086:2045 alt dispozitiv [-]
+  64:0a.6 8086:2046 alt dispozitiv [-]
+  64:0a.7 8086:2047 alt dispozitiv [-]
+  64:0b.0 8086:2048 alt dispozitiv [-]
+  64:0b.1 8086:2049 alt dispozitiv [-]
+  64:0b.2 8086:204a alt dispozitiv [-]
+  64:0b.3 8086:204b alt dispozitiv [-]
+  64:0c.0 8086:2040 alt dispozitiv [-]
+  64:0c.1 8086:2041 alt dispozitiv [-]
+  64:0c.2 8086:2042 alt dispozitiv [-]
+  64:0c.3 8086:2043 alt dispozitiv [-]
+  64:0c.4 8086:2044 alt dispozitiv [-]
+  64:0c.5 8086:2045 alt dispozitiv [-]
+  64:0c.6 8086:2046 alt dispozitiv [-]
+  64:0c.7 8086:2047 alt dispozitiv [-]
+  64:0d.0 8086:2048 alt dispozitiv [-]
+  64:0d.1 8086:2049 alt dispozitiv [-]
+  64:0d.2 8086:204a alt dispozitiv [-]
+  64:0d.3 8086:204b alt dispozitiv [-]
+  65:00.0 10de:2482 placa video [-]
+  65:00.1 10de:228b multimedia [-]
+  b2:02.0 8086:2032 punte PCI [-]
+  b2:03.0 8086:2033 punte PCI [-]
+  b2:05.0 8086:2034 alt dispozitiv [-]
+  b2:05.2 8086:2035 alt dispozitiv [-]
+  b2:05.4 8086:2036 alt dispozitiv [-]
+  b2:12.0 8086:204c alt dispozitiv [-]
+  b2:12.1 8086:204d alt dispozitiv [-]
+  b2:12.2 8086:204e alt dispozitiv [-]
+  b2:15.0 8086:2018 alt dispozitiv [-]
+  b2:15.1 8086:2088 alt dispozitiv [-]
+  b2:16.0 8086:2018 alt dispozitiv [-]
+  b2:16.1 8086:2088 alt dispozitiv [-]
+  b2:16.4 8086:2018 alt dispozitiv [-]
+  b2:16.5 8086:2088 alt dispozitiv [-]
+  b2:17.0 8086:2018 alt dispozitiv [-]
+  b2:17.1 8086:2088 alt dispozitiv [-]
+  b3:00.0 1c5c:1959 controler NVMe [nvme]
+USB:
+  port 5  17ef:608d  mouse (HID)
+  port 6  413c:2106  tastatura (HID)
+  port 10  0bda:5411  hub
+  port 25  0bda:0328  stocare (Mass Storage)
+  port 26  0bda:0411  hub
+  port 10.1  346d:5678  stocare (Mass Storage)
+/disk: montat (4 intrari)
+/usb: montat (19 intrari)
+retea:
+  I219-LM  MAC cc:96:e5:08:b7:b5
+  pachete trimise 673, primite 588
+  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1fad000
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01fad000, RDBAH 00000000, RDH 0000000c, RDT 0000000b, TDH 00000001, TDT 00000001 (pasii de pornire: log e1000)
+  IPv4 192.168.0.152  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
+
+== lspci ==
+  00:00.0  8086:2020  punte gazda
+  00:04.0  8086:2021  alt dispozitiv
+  00:04.1  8086:2021  alt dispozitiv
+  00:04.2  8086:2021  alt dispozitiv
+  00:04.3  8086:2021  alt dispozitiv
+  00:04.4  8086:2021  alt dispozitiv
+  00:04.5  8086:2021  alt dispozitiv
+  00:04.6  8086:2021  alt dispozitiv
+  00:04.7  8086:2021  alt dispozitiv
+  00:05.0  8086:2024  alt dispozitiv
+  00:05.2  8086:2025  alt dispozitiv
+  00:05.4  8086:2026  alt dispozitiv
+  00:08.0  8086:2014  alt dispozitiv
+  00:08.1  8086:2015  alt dispozitiv
+  00:08.2  8086:2016  alt dispozitiv
+  00:14.0  8086:a2af  controler USB
+  00:14.2  8086:a2b1  alt dispozitiv
+  00:16.0  8086:a2ba  alt dispozitiv
+  00:17.0  8086:a282  controler SATA (AHCI)
+  00:1c.0  8086:a290  punte PCI
+  00:1c.6  8086:a296  punte PCI
+  00:1f.0  8086:a2d2  punte ISA
+  00:1f.2  8086:a2a1  alt dispozitiv
+  00:1f.3  8086:a2f0  multimedia
+  00:1f.4  8086:a2a3  SMBus
+  00:1f.6  8086:15e3  placa de retea
+  02:00.0  104c:8240  punte PCI
+  16:05.0  8086:2034  alt dispozitiv
+  16:05.2  8086:2035  alt dispozitiv
+  16:05.4  8086:2036  alt dispozitiv
+  16:08.0  8086:208d  alt dispozitiv
+  16:08.1  8086:208d  alt dispozitiv
+  16:08.2  8086:208d  alt dispozitiv
+  16:08.3  8086:208d  alt dispozitiv
+  16:08.4  8086:208d  alt dispozitiv
+  16:08.5  8086:208d  alt dispozitiv
+  16:08.6  8086:208d  alt dispozitiv
+  16:08.7  8086:208d  alt dispozitiv
+  16:09.0  8086:208d  alt dispozitiv
+  16:09.1  8086:208d  alt dispozitiv
+  16:09.2  8086:208d  alt dispozitiv
+  16:09.3  8086:208d  alt dispozitiv
+  16:09.4  8086:208d  alt dispozitiv
+  16:09.5  8086:208d  alt dispozitiv
+  16:09.6  8086:208d  alt dispozitiv
+  16:09.7  8086:208d  alt dispozitiv
+  16:0a.0  8086:208d  alt dispozitiv
+  16:0a.1  8086:208d  alt dispozitiv
+  16:0e.0  8086:208e  alt dispozitiv
+  16:0e.1  8086:208e  alt dispozitiv
+  16:0e.2  8086:208e  alt dispozitiv
+  16:0e.3  8086:208e  alt dispozitiv
+  16:0e.4  8086:208e  alt dispozitiv
+  16:0e.5  8086:208e  alt dispozitiv
+  16:0e.6  8086:208e  alt dispozitiv
+  16:0e.7  8086:208e  alt dispozitiv
+  16:0f.0  8086:208e  alt dispozitiv
+  16:0f.1  8086:208e  alt dispozitiv
+  16:0f.2  8086:208e  alt dispozitiv
+  16:0f.3  8086:208e  alt dispozitiv
+  16:0f.4  8086:208e  alt dispozitiv
+  16:0f.5  8086:208e  alt dispozitiv
+  16:0f.6  8086:208e  alt dispozitiv
+  16:0f.7  8086:208e  alt dispozitiv
+  16:10.0  8086:208e  alt dispozitiv
+  16:10.1  8086:208e  alt dispozitiv
+  16:1d.0  8086:2054  alt dispozitiv
+  16:1d.1  8086:2055  alt dispozitiv
+  16:1d.2  8086:2056  alt dispozitiv
+  16:1d.3  8086:2057  alt dispozitiv
+  16:1e.0  8086:2080  alt dispozitiv
+  16:1e.1  8086:2081  alt dispozitiv
+  16:1e.2  8086:2082  alt dispozitiv
+  16:1e.3  8086:2083  alt dispozitiv
+  16:1e.4  8086:2084  alt dispozitiv
+  16:1e.5  8086:2085  alt dispozitiv
+  16:1e.6  8086:2086  alt dispozitiv
+  64:00.0  8086:2030  punte PCI
+  64:05.0  8086:2034  alt dispozitiv
+  64:05.2  8086:2035  alt dispozitiv
+  64:05.4  8086:2036  alt dispozitiv
+  64:08.0  8086:2066  alt dispozitiv
+  64:09.0  8086:2066  alt dispozitiv
+  64:0a.0  8086:2040  alt dispozitiv
+  64:0a.1  8086:2041  alt dispozitiv
+  64:0a.2  8086:2042  alt dispozitiv
+  64:0a.3  8086:2043  alt dispozitiv
+  64:0a.4  8086:2044  alt dispozitiv
+  64:0a.5  8086:2045  alt dispozitiv
+  64:0a.6  8086:2046  alt dispozitiv
+  64:0a.7  8086:2047  alt dispozitiv
+  64:0b.0  8086:2048  alt dispozitiv
+  64:0b.1  8086:2049  alt dispozitiv
+  64:0b.2  8086:204a  alt dispozitiv
+  64:0b.3  8086:204b  alt dispozitiv
+  64:0c.0  8086:2040  alt dispozitiv
+  64:0c.1  8086:2041  alt dispozitiv
+  64:0c.2  8086:2042  alt dispozitiv
+  64:0c.3  8086:2043  alt dispozitiv
+  64:0c.4  8086:2044  alt dispozitiv
+  64:0c.5  8086:2045  alt dispozitiv
+  64:0c.6  8086:2046  alt dispozitiv
+  64:0c.7  8086:2047  alt dispozitiv
+  64:0d.0  8086:2048  alt dispozitiv
+  64:0d.1  8086:2049  alt dispozitiv
+  64:0d.2  8086:204a  alt dispozitiv
+  64:0d.3  8086:204b  alt dispozitiv
+  65:00.0  10de:2482  placa video
+  65:00.1  10de:228b  multimedia
+  b2:02.0  8086:2032  punte PCI
+  b2:03.0  8086:2033  punte PCI
+  b2:05.0  8086:2034  alt dispozitiv
+  b2:05.2  8086:2035  alt dispozitiv
+  b2:05.4  8086:2036  alt dispozitiv
+  b2:12.0  8086:204c  alt dispozitiv
+  b2:12.1  8086:204d  alt dispozitiv
+  b2:12.2  8086:204e  alt dispozitiv
+  b2:15.0  8086:2018  alt dispozitiv
+  b2:15.1  8086:2088  alt dispozitiv
+  b2:16.0  8086:2018  alt dispozitiv
+  b2:16.1  8086:2088  alt dispozitiv
+  b2:16.4  8086:2018  alt dispozitiv
+  b2:16.5  8086:2088  alt dispozitiv
+  b2:17.0  8086:2018  alt dispozitiv
+  b2:17.1  8086:2088  alt dispozitiv
+  b3:00.0  1c5c:1959  controler NVMe
+
+== net ==
+  I219-LM  MAC cc:96:e5:08:b7:b5
+  pachete trimise 673, primite 588
+  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1fad000
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01fad000, RDBAH 00000000, RDH 0000000c, RDT 0000000b, TDH 00000001, TDT 00000001 (pasii de pornire: log e1000)
+  IPv4 192.168.0.152  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
+
+== jurnal net (si registrele placilor de retea) ==
+(niciun rand)
+
+== jurnal usb ==
+[  95.700] INFO  gpu: gpu0: jurnalul pe discul propriu: copiat pe stick pentru trimite: /usb/raport/gpu-jurnal-556.txt (58834 octeti)
+[  96.490] INFO  pe parcurs: test-placa nr. 1: copia raportului scrisa (/usb/raport/ciclu-auto-20261217-0845.txt); trimit rapoartele in hub (P6-444)
+[  96.940] INFO  drepturi: gh-trimite a cerut /usb/github.token
+[ 118.530] INFO  drepturi: agent a cerut /usb/github.token
+[ 119.150] INFO  drepturi: agent a cerut /usb/claude.cheie
+[ 124.600] INFO  drepturi: gh-ia a cerut /usb/github.token
+
+== jurnal pci ==
+(niciun rand)
+
+== jurnal gpu ==
+[  81.880] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001700 <- 0x00001800 => 0x00001800
+[  81.890] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  81.890] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001800 <- 0x00001900 => 0x00001900
+[  81.900] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001800 <- 0x00001900 => 0x00001900
+[  81.900] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  81.910] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001900 <- 0x00001a00 => 0x00001a00
+[  81.910] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001900 <- 0x00001a00 => 0x00001a00
+[  81.920] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  81.920] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001a00 <- 0x00001b00 => 0x00001b00
+[  81.930] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001a00 <- 0x00001b00 => 0x00001b00
+[  81.930] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  81.940] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001b00 <- 0x00001c00 => 0x00001c00
+[  81.940] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001b00 <- 0x00001c00 => 0x00001c00
+[  81.950] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  81.950] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001c00 <- 0x00001d00 => 0x00001d00
+[  81.960] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001c00 <- 0x00001d00 => 0x00001d00
+[  81.960] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  81.970] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001d00 <- 0x00001e00 => 0x00001e00
+[  81.970] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001d00 <- 0x00001e00 => 0x00001e00
+[  81.980] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  81.980] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001e00 <- 0x00001f00 => 0x00001f00
+[  81.990] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001e00 <- 0x00001f00 => 0x00001f00
+[  81.990] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.000] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001f00 <- 0x00002000 => 0x00002000
+[  82.000] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001f00 <- 0x00002000 => 0x00002000
+[  82.010] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.010] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002000 <- 0x00002100 => 0x00002100
+[  82.020] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002000 <- 0x00002100 => 0x00002100
+[  82.030] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.030] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002100 <- 0x00002200 => 0x00002200
+[  82.040] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002100 <- 0x00002200 => 0x00002200
+[  82.040] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.050] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002200 <- 0x00002300 => 0x00002300
+[  82.050] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002200 <- 0x00002300 => 0x00002300
+[  82.060] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.060] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002300 <- 0x00002400 => 0x00002400
+[  82.070] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002300 <- 0x00002400 => 0x00002400
+[  82.070] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.080] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002400 <- 0x00002500 => 0x00002500
+[  82.080] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002400 <- 0x00002500 => 0x00002500
+[  82.090] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.090] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002500 <- 0x00002600 => 0x00002600
+[  82.100] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002500 <- 0x00002600 => 0x00002600
+[  82.100] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.110] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002600 <- 0x00002700 => 0x00002700
+[  82.110] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002600 <- 0x00002700 => 0x00002700
+[  82.120] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.120] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002700 <- 0x00002800 => 0x00002800
+[  82.130] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002700 <- 0x00002800 => 0x00002800
+[  82.130] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.140] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002800 <- 0x00002900 => 0x00002900
+[  82.140] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002800 <- 0x00002900 => 0x00002900
+[  82.150] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.150] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002900 <- 0x00002a00 => 0x00002a00
+[  82.160] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002900 <- 0x00002a00 => 0x00002a00
+[  82.160] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.170] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002a00 <- 0x00002b00 => 0x00002b00
+[  82.170] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002a00 <- 0x00002b00 => 0x00002b00
+[  82.180] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.180] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002b00 <- 0x00002c00 => 0x00002c00
+[  82.190] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002b00 <- 0x00002c00 => 0x00002c00
+[  82.190] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.200] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002c00 <- 0x00002d00 => 0x00002d00
+[  82.200] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002c00 <- 0x00002d00 => 0x00002d00
+[  82.210] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.210] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002d00 <- 0x00002e00 => 0x00002e00
+[  82.220] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002d00 <- 0x00002e00 => 0x00002e00
+[  82.230] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.230] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002e00 <- 0x00002f00 => 0x00002f00
+[  82.240] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002e00 <- 0x00002f00 => 0x00002f00
+[  82.240] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.250] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002f00 <- 0x00003000 => 0x00003000
+[  82.250] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002f00 <- 0x00003000 => 0x00003000
+[  82.260] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.260] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003000 <- 0x00003100 => 0x00003100
+[  82.270] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003000 <- 0x00003100 => 0x00003100
+[  82.270] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.280] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003100 <- 0x00003200 => 0x00003200
+[  82.280] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003100 <- 0x00003200 => 0x00003200
+[  82.290] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.290] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003200 <- 0x00003300 => 0x00003300
+[  82.300] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003200 <- 0x00003300 => 0x00003300
+[  82.300] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.310] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003300 <- 0x00003400 => 0x00003400
+[  82.310] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003300 <- 0x00003400 => 0x00003400
+[  82.320] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.320] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003400 <- 0x00003500 => 0x00003500
+[  82.330] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003400 <- 0x00003500 => 0x00003500
+[  82.330] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.340] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003500 <- 0x00003600 => 0x00003600
+[  82.340] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003500 <- 0x00003600 => 0x00003600
+[  82.350] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.350] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003600 <- 0x00003700 => 0x00003700
+[  82.360] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003600 <- 0x00003700 => 0x00003700
+[  82.360] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.370] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003700 <- 0x00003800 => 0x00003800
+[  82.370] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003700 <- 0x00003800 => 0x00003800
+[  82.380] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.380] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003800 <- 0x00003900 => 0x00003900
+[  82.390] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003800 <- 0x00003900 => 0x00003900
+[  82.390] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.400] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003900 <- 0x00003a00 => 0x00003a00
+[  82.400] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003900 <- 0x00003a00 => 0x00003a00
+[  82.410] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.410] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003a00 <- 0x00003b00 => 0x00003b00
+[  82.420] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003a00 <- 0x00003b00 => 0x00003b00
+[  82.420] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.430] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003b00 <- 0x00003c00 => 0x00003c00
+[  82.430] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003b00 <- 0x00003c00 => 0x00003c00
+[  82.440] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.440] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003c00 <- 0x00003d00 => 0x00003d00
+[  82.450] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003c00 <- 0x00003d00 => 0x00003d00
+[  82.460] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.460] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003d00 <- 0x00003e00 => 0x00003e00
+[  82.460] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003d00 <- 0x00003e00 => 0x00003e00
+[  82.470] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.480] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003e00 <- 0x00003f00 => 0x00003f00
+[  82.480] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003e00 <- 0x00003f00 => 0x00003f00
+[  82.490] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.490] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003f00 <- 0x00004000 => 0x00004000
+[  82.500] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003f00 <- 0x00004000 => 0x00004000
+[  82.500] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.510] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004000 <- 0x00004100 => 0x00004100
+[  82.510] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004000 <- 0x00004100 => 0x00004100
+[  82.520] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.520] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004100 <- 0x00004200 => 0x00004200
+[  82.530] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004100 <- 0x00004200 => 0x00004200
+[  82.530] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.540] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004200 <- 0x00004300 => 0x00004300
+[  82.540] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004200 <- 0x00004300 => 0x00004300
+[  82.550] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.550] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004300 <- 0x00004400 => 0x00004400
+[  82.560] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004300 <- 0x00004400 => 0x00004400
+[  82.560] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.570] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004400 <- 0x00004500 => 0x00004500
+[  82.570] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004400 <- 0x00004500 => 0x00004500
+[  82.580] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.580] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004500 <- 0x00004600 => 0x00004600
+[  82.590] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004500 <- 0x00004600 => 0x00004600
+[  82.590] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.600] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004600 <- 0x00004700 => 0x00004700
+[  82.600] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004600 <- 0x00004700 => 0x00004700
+[  82.610] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.610] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004700 <- 0x00004800 => 0x00004800
+[  82.620] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004700 <- 0x00004800 => 0x00004800
+[  82.620] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.630] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004800 <- 0x00004900 => 0x00004900
+[  82.630] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004800 <- 0x00004900 => 0x00004900
+[  82.640] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.640] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004900 <- 0x00004a00 => 0x00004a00
+[  82.650] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004900 <- 0x00004a00 => 0x00004a00
+[  82.650] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.660] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004a00 <- 0x00004b00 => 0x00004b00
+[  82.660] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004a00 <- 0x00004b00 => 0x00004b00
+[  82.670] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.670] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004b00 <- 0x00004c00 => 0x00004c00
+[  82.680] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004b00 <- 0x00004c00 => 0x00004c00
+[  82.680] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.690] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004c00 <- 0x00004d00 => 0x00004d00
+[  82.690] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004c00 <- 0x00004d00 => 0x00004d00
+[  82.700] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.700] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004d00 <- 0x00004e00 => 0x00004e00
+[  82.710] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004d00 <- 0x00004e00 => 0x00004e00
+[  82.710] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.720] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004e00 <- 0x00004f00 => 0x00004f00
+[  82.730] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004e00 <- 0x00004f00 => 0x00004f00
+[  82.730] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.740] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004f00 <- 0x00005000 => 0x00005000
+[  82.740] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004f00 <- 0x00005000 => 0x00005000
+[  82.750] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.750] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005000 <- 0x00005100 => 0x00005100
+[  82.760] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005000 <- 0x00005100 => 0x00005100
+[  82.760] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.770] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005100 <- 0x00005200 => 0x00005200
+[  82.770] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005100 <- 0x00005200 => 0x00005200
+[  82.780] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.780] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005200 <- 0x00005300 => 0x00005300
+[  82.790] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005200 <- 0x00005300 => 0x00005300
+[  82.790] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.800] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005300 <- 0x00005400 => 0x00005400
+[  82.800] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005300 <- 0x00005400 => 0x00005400
+[  82.810] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.810] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005400 <- 0x00005500 => 0x00005500
+[  82.820] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005400 <- 0x00005500 => 0x00005500
+[  82.820] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.830] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005500 <- 0x00005600 => 0x00005600
+[  82.830] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005500 <- 0x00005600 => 0x00005600
+[  82.840] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.840] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005600 <- 0x00005700 => 0x00005700
+[  82.850] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005600 <- 0x00005700 => 0x00005700
+[  82.850] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.860] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005700 <- 0x00005800 => 0x00005800
+[  82.860] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005700 <- 0x00005800 => 0x00005800
+[  82.870] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.870] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005800 <- 0x00005900 => 0x00005900
+[  82.880] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005800 <- 0x00005900 => 0x00005900
+[  82.880] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.890] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005900 <- 0x00005a00 => 0x00005a00
+[  82.890] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005900 <- 0x00005a00 => 0x00005a00
+[  82.900] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.900] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005a00 <- 0x00005b00 => 0x00005b00
+[  82.910] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005a00 <- 0x00005b00 => 0x00005b00
+[  82.910] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.920] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005b00 <- 0x00005c00 => 0x00005c00
+[  82.920] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005b00 <- 0x00005c00 => 0x00005c00
+[  82.930] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.940] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005c00 <- 0x00005d00 => 0x00005d00
+[  82.940] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005c00 <- 0x00005d00 => 0x00005d00
+[  82.950] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.950] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005d00 <- 0x00005e00 => 0x00005e00
+[  82.960] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005d00 <- 0x00005e00 => 0x00005e00
+[  82.960] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.970] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005e00 <- 0x00005f00 => 0x00005f00
+[  82.970] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005e00 <- 0x00005f00 => 0x00005f00
+[  82.980] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.980] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005f00 <- 0x00006000 => 0x00006000
+[  82.990] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005f00 <- 0x00006000 => 0x00006000
+[  82.990] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.000] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006000 <- 0x00006100 => 0x00006100
+[  83.000] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006000 <- 0x00006100 => 0x00006100
+[  83.010] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.010] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006100 <- 0x00006200 => 0x00006200
+[  83.020] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006100 <- 0x00006200 => 0x00006200
+[  83.020] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.030] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006200 <- 0x00006300 => 0x00006300
+[  83.040] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006200 <- 0x00006300 => 0x00006300
+[  83.040] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.050] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006300 <- 0x00006400 => 0x00006400
+[  83.050] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006300 <- 0x00006400 => 0x00006400
+[  83.060] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.060] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006400 <- 0x00006500 => 0x00006500
+[  83.070] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006400 <- 0x00006500 => 0x00006500
+[  83.070] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.080] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006500 <- 0x00006600 => 0x00006600
+[  83.080] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006500 <- 0x00006600 => 0x00006600
+[  83.090] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.090] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006600 <- 0x00006700 => 0x00006700
+[  83.100] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006600 <- 0x00006700 => 0x00006700
+[  83.100] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.110] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006700 <- 0x00006800 => 0x00006800
+[  83.110] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006700 <- 0x00006800 => 0x00006800
+[  83.120] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.120] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006800 <- 0x00006900 => 0x00006900
+[  83.130] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006800 <- 0x00006900 => 0x00006900
+[  83.130] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.140] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006900 <- 0x00006a00 => 0x00006a00
+[  83.140] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006900 <- 0x00006a00 => 0x00006a00
+[  83.150] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.150] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006a00 <- 0x00006b00 => 0x00006b00
+[  83.160] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006a00 <- 0x00006b00 => 0x00006b00
+[  83.160] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.170] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006b00 <- 0x00006c00 => 0x00006c00
+[  83.170] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006b00 <- 0x00006c00 => 0x00006c00
+[  83.180] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.180] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006c00 <- 0x00006d00 => 0x00006d00
+[  83.190] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006c00 <- 0x00006d00 => 0x00006d00
+[  83.190] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.200] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006d00 <- 0x00006e00 => 0x00006e00
+[  83.200] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006d00 <- 0x00006e00 => 0x00006e00
+[  83.210] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.210] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006e00 <- 0x00006f00 => 0x00006f00
+[  83.220] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006e00 <- 0x00006f00 => 0x00006f00
+[  83.220] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.230] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006f00 <- 0x00007000 => 0x00007000
+[  83.230] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006f00 <- 0x00007000 => 0x00007000
+[  83.240] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.240] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007000 <- 0x00007100 => 0x00007100
+[  83.250] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007000 <- 0x00007100 => 0x00007100
+[  83.260] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.260] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007100 <- 0x00007200 => 0x00007200
+[  83.270] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007100 <- 0x00007200 => 0x00007200
+[  83.270] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.280] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007200 <- 0x00007300 => 0x00007300
+[  83.280] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007200 <- 0x00007300 => 0x00007300
+[  83.290] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.290] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007300 <- 0x00007400 => 0x00007400
+[  83.300] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007300 <- 0x00007400 => 0x00007400
+[  83.300] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.310] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007400 <- 0x00007500 => 0x00007500
+[  83.310] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007400 <- 0x00007500 => 0x00007500
+[  83.320] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.320] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007500 <- 0x00007600 => 0x00007600
+[  83.330] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007500 <- 0x00007600 => 0x00007600
+[  83.330] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.340] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007600 <- 0x00007700 => 0x00007700
+[  83.340] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007600 <- 0x00007700 => 0x00007700
+[  83.350] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.360] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007700 <- 0x00007800 => 0x00007800
+[  83.360] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007700 <- 0x00007800 => 0x00007800
+[  83.370] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.370] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007800 <- 0x00007900 => 0x00007900
+[  83.380] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007800 <- 0x00007900 => 0x00007900
+[  83.380] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.390] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007900 <- 0x00007a00 => 0x00007a00
+[  83.390] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007900 <- 0x00007a00 => 0x00007a00
+[  83.400] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.400] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007a00 <- 0x00007b00 => 0x00007b00
+[  83.410] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007a00 <- 0x00007b00 => 0x00007b00
+[  83.410] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.420] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007b00 <- 0x00007c00 => 0x00007c00
+[  83.420] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007b00 <- 0x00007c00 => 0x00007c00
+[  83.430] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.430] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007c00 <- 0x00007d00 => 0x00007d00
+[  83.440] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007c00 <- 0x00007d00 => 0x00007d00
+[  83.440] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.450] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007d00 <- 0x00007e00 => 0x00007e00
+[  83.450] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007d00 <- 0x00007e00 => 0x00007e00
+[  83.460] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.460] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007e00 <- 0x00007f00 => 0x00007f00
+[  83.470] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007e00 <- 0x00007f00 => 0x00007f00
+[  83.470] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.480] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007f00 <- 0x00008000 => 0x00008000
+[  83.480] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007f00 <- 0x00008000 => 0x00008000
+[  83.490] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.490] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008000 <- 0x00008100 => 0x00008100
+[  83.500] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008000 <- 0x00008100 => 0x00008100
+[  83.500] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.510] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008100 <- 0x00008200 => 0x00008200
+[  83.510] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008100 <- 0x00008200 => 0x00008200
+[  83.520] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.520] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008200 <- 0x00008300 => 0x00008300
+[  83.530] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008200 <- 0x00008300 => 0x00008300
+[  83.530] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.540] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008300 <- 0x00008400 => 0x00008400
+[  83.540] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008300 <- 0x00008400 => 0x00008400
+[  83.550] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.560] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008400 <- 0x00008500 => 0x00008500
+[  83.560] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008400 <- 0x00008500 => 0x00008500
+[  83.560] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.570] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008500 <- 0x00008600 => 0x00008600
+[  83.580] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008500 <- 0x00008600 => 0x00008600
+[  83.580] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.590] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008600 <- 0x00008700 => 0x00008700
+[  83.590] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008600 <- 0x00008700 => 0x00008700
+[  83.600] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.600] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008700 <- 0x00008800 => 0x00008800
+[  83.610] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008700 <- 0x00008800 => 0x00008800
+[  83.610] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.620] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008800 <- 0x00008900 => 0x00008900
+[  83.620] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008800 <- 0x00008900 => 0x00008900
+[  83.630] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.630] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008900 <- 0x00008a00 => 0x00008a00
+[  83.640] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008900 <- 0x00008a00 => 0x00008a00
+[  83.640] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.650] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008a00 <- 0x00008b00 => 0x00008b00
+[  83.650] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008a00 <- 0x00008b00 => 0x00008b00
+[  83.660] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.660] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008b00 <- 0x00008c00 => 0x00008c00
+[  83.670] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008b00 <- 0x00008c00 => 0x00008c00
+[  83.670] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.680] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008c00 <- 0x00008d00 => 0x00008d00
+[  83.680] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008c00 <- 0x00008d00 => 0x00008d00
+[  83.690] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.690] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008d00 <- 0x00008e00 => 0x00008e00
+[  83.700] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008d00 <- 0x00008e00 => 0x00008e00
+[  83.700] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.710] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008e00 <- 0x00008f00 => 0x00008f00
+[  83.710] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008e00 <- 0x00008f00 => 0x00008f00
+[  83.720] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.720] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008f00 <- 0x00009000 => 0x00009000
+[  83.730] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008f00 <- 0x00009000 => 0x00009000
+[  83.730] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.740] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009000 <- 0x00009100 => 0x00009100
+[  83.740] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009000 <- 0x00009100 => 0x00009100
+[  83.750] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.750] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009100 <- 0x00009200 => 0x00009200
+[  83.760] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009100 <- 0x00009200 => 0x00009200
+[  83.760] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.770] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009200 <- 0x00009300 => 0x00009300
+[  83.770] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009200 <- 0x00009300 => 0x00009300
+[  83.780] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.780] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009300 <- 0x00009400 => 0x00009400
+[  83.790] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009300 <- 0x00009400 => 0x00009400
+[  83.790] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.800] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009400 <- 0x00009500 => 0x00009500
+[  83.810] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009400 <- 0x00009500 => 0x00009500
+[  83.810] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.810] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009500 <- 0x00009600 => 0x00009600
+[  83.820] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009500 <- 0x00009600 => 0x00009600
+[  83.830] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.830] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009600 <- 0x00009700 => 0x00009700
+[  83.840] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009600 <- 0x00009700 => 0x00009700
+[  83.840] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.850] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009700 <- 0x00009800 => 0x00009800
+[  83.850] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009700 <- 0x00009800 => 0x00009800
+[  83.860] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.860] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009800 <- 0x00009900 => 0x00009900
+[  83.870] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009800 <- 0x00009900 => 0x00009900
+[  83.870] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.880] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009900 <- 0x00009a00 => 0x00009a00
+[  83.880] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009900 <- 0x00009a00 => 0x00009a00
+[  83.890] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.890] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009a00 <- 0x00009b00 => 0x00009b00
+[  83.900] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009a00 <- 0x00009b00 => 0x00009b00
+[  83.900] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.910] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009b00 <- 0x00009c00 => 0x00009c00
+[  83.910] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009b00 <- 0x00009c00 => 0x00009c00
+[  83.920] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.920] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009c00 <- 0x00009d00 => 0x00009d00
+[  83.930] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009c00 <- 0x00009d00 => 0x00009d00
+[  83.930] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.940] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009d00 <- 0x00009e00 => 0x00009e00
+[  83.940] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009d00 <- 0x00009e00 => 0x00009e00
+[  83.950] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.950] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009e00 <- 0x00009f00 => 0x00009f00
+[  83.960] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009e00 <- 0x00009f00 => 0x00009f00
+[  83.960] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.970] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009f00 <- 0x0000a000 => 0x0000a000
+[  83.970] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009f00 <- 0x0000a000 => 0x0000a000
+[  83.980] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.980] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a000 <- 0x0000a100 => 0x0000a100
+[  83.990] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a000 <- 0x0000a100 => 0x0000a100
+[  83.990] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.000] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a100 <- 0x0000a200 => 0x0000a200
+[  84.000] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a100 <- 0x0000a200 => 0x0000a200
+[  84.010] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.010] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a200 <- 0x0000a300 => 0x0000a300
+[  84.020] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a200 <- 0x0000a300 => 0x0000a300
+[  84.030] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.030] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a300 <- 0x0000a400 => 0x0000a400
+[  84.040] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a300 <- 0x0000a400 => 0x0000a400
+[  84.040] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.050] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a400 <- 0x0000a500 => 0x0000a500
+[  84.050] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a400 <- 0x0000a500 => 0x0000a500
+[  84.060] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.060] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a500 <- 0x0000a600 => 0x0000a600
+[  84.070] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a500 <- 0x0000a600 => 0x0000a600
+[  84.070] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.080] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a600 <- 0x0000a700 => 0x0000a700
+[  84.080] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a600 <- 0x0000a700 => 0x0000a700
+[  84.090] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.090] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a700 <- 0x0000a800 => 0x0000a800
+[  84.100] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a700 <- 0x0000a800 => 0x0000a800
+[  84.100] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.110] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a800 <- 0x0000a900 => 0x0000a900
+[  84.110] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a800 <- 0x0000a900 => 0x0000a900
+[  84.120] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.120] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a900 <- 0x0000aa00 => 0x0000aa00
+[  84.130] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a900 <- 0x0000aa00 => 0x0000aa00
+[  84.130] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.140] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000aa00 <- 0x0000ab00 => 0x0000ab00
+[  84.140] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000aa00 <- 0x0000ab00 => 0x0000ab00
+[  84.150] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.150] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000ab00 <- 0x0000ac00 => 0x0000ac00
+[  84.160] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000ab00 <- 0x0000ac00 => 0x0000ac00
+[  84.160] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.170] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000ac00 <- 0x0000ad00 => 0x0000ad00
+[  84.170] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000ac00 <- 0x0000ad00 => 0x0000ad00
+[  84.180] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.180] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000ad00 <- 0x0000ae00 => 0x0000ae00
+[  84.190] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000ad00 <- 0x0000ae00 => 0x0000ae00
+[  84.190] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.200] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000ae00 <- 0x0000af00 => 0x0000af00
+[  84.200] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000ae00 <- 0x0000af00 => 0x0000af00
+[  84.210] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.210] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000af00 <- 0x0000b000 => 0x0000b000
+[  84.220] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000af00 <- 0x0000b000 => 0x0000b000
+[  84.230] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.230] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b000 <- 0x0000b100 => 0x0000b100
+[  84.240] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b000 <- 0x0000b100 => 0x0000b100
+[  84.240] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.250] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b100 <- 0x0000b200 => 0x0000b200
+[  84.250] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b100 <- 0x0000b200 => 0x0000b200
+[  84.260] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.260] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b200 <- 0x0000b300 => 0x0000b300
+[  84.270] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b200 <- 0x0000b300 => 0x0000b300
+[  84.270] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.280] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b300 <- 0x0000b400 => 0x0000b400
+[  84.280] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b300 <- 0x0000b400 => 0x0000b400
+[  84.290] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.290] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b400 <- 0x0000b500 => 0x0000b500
+[  84.300] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b400 <- 0x0000b500 => 0x0000b500
+[  84.300] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.310] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b500 <- 0x0000b600 => 0x0000b600
+[  84.310] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b500 <- 0x0000b600 => 0x0000b600
+[  84.320] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.320] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b600 <- 0x0000b700 => 0x0000b700
+[  84.330] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b600 <- 0x0000b700 => 0x0000b700
+[  84.330] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.340] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b700 <- 0x0000b800 => 0x0000b800
+[  84.340] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b700 <- 0x0000b800 => 0x0000b800
+[  84.350] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.350] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b800 <- 0x0000b900 => 0x0000b900
+[  84.360] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b800 <- 0x0000b900 => 0x0000b900
+[  84.360] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.370] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b900 <- 0x0000ba00 => 0x0000ba00
+[  84.370] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b900 <- 0x0000ba00 => 0x0000ba00
+[  84.380] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.380] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000ba00 <- 0x0000bb00 => 0x0000bb00
+[  84.390] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000ba00 <- 0x0000bb00 => 0x0000bb00
+[  84.390] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.400] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000bb00 <- 0x0000bc00 => 0x0000bc00
+[  84.400] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000bb00 <- 0x0000bc00 => 0x0000bc00
+[  84.410] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.410] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000bc00 <- 0x0000bd00 => 0x0000bd00
+[  84.420] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000bc00 <- 0x0000bd00 => 0x0000bd00
+[  84.420] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.430] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000bd00 <- 0x0000be00 => 0x0000be00
+[  84.430] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000bd00 <- 0x0000be00 => 0x0000be00
+[  84.440] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.440] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000be00 <- 0x0000bf00 => 0x0000bf00
+[  84.450] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000be00 <- 0x0000bf00 => 0x0000bf00
+[  84.450] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.460] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000bf00 <- 0x0000c000 => 0x0000c000
+[  84.460] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000bf00 <- 0x0000c000 => 0x0000c000
+[  84.470] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.470] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c000 <- 0x0000c100 => 0x0000c100
+[  84.480] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c000 <- 0x0000c100 => 0x0000c100
+[  84.480] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.490] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c100 <- 0x0000c200 => 0x0000c200
+[  84.490] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c100 <- 0x0000c200 => 0x0000c200
+[  84.500] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.500] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c200 <- 0x0000c300 => 0x0000c300
+[  84.510] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c200 <- 0x0000c300 => 0x0000c300
+[  84.510] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.520] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c300 <- 0x0000c400 => 0x0000c400
+[  84.530] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c300 <- 0x0000c400 => 0x0000c400
+[  84.530] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.540] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c400 <- 0x0000c500 => 0x0000c500
+[  84.540] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c400 <- 0x0000c500 => 0x0000c500
+[  84.550] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.550] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c500 <- 0x0000c600 => 0x0000c600
+[  84.560] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c500 <- 0x0000c600 => 0x0000c600
+[  84.560] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.570] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c600 <- 0x0000c700 => 0x0000c700
+[  84.570] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c600 <- 0x0000c700 => 0x0000c700
+[  84.580] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.580] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c700 <- 0x0000c800 => 0x0000c800
+[  84.590] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c700 <- 0x0000c800 => 0x0000c800
+[  84.590] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.600] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c800 <- 0x0000c900 => 0x0000c900
+[  84.600] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c800 <- 0x0000c900 => 0x0000c900
+[  84.610] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.610] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c900 <- 0x0000ca00 => 0x0000ca00
+[  84.620] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c900 <- 0x0000ca00 => 0x0000ca00
+[  84.620] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.630] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000ca00 <- 0x0000cb00 => 0x0000cb00
+[  84.630] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000ca00 <- 0x0000cb00 => 0x0000cb00
+[  84.640] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.640] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000cb00 <- 0x0000cc00 => 0x0000cc00
+[  84.650] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000cb00 <- 0x0000cc00 => 0x0000cc00
+[  84.650] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.660] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000cc00 <- 0x0000cd00 => 0x0000cd00
+[  84.660] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000cc00 <- 0x0000cd00 => 0x0000cd00
+[  84.670] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.670] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000cd00 <- 0x0000ce00 => 0x0000ce00
+[  84.680] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000cd00 <- 0x0000ce00 => 0x0000ce00
+[  84.680] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.690] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000ce00 <- 0x0000cf00 => 0x0000cf00
+[  84.690] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000ce00 <- 0x0000cf00 => 0x0000cf00
+[  84.700] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.710] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000cf00 <- 0x0000d000 => 0x0000d000
+[  84.710] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000cf00 <- 0x0000d000 => 0x0000d000
+[  84.720] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.720] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d000 <- 0x0000d100 => 0x0000d100
+[  84.730] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d000 <- 0x0000d100 => 0x0000d100
+[  84.730] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.740] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d100 <- 0x0000d200 => 0x0000d200
+[  84.740] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d100 <- 0x0000d200 => 0x0000d200
+[  84.750] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.750] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d200 <- 0x0000d300 => 0x0000d300
+[  84.760] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d200 <- 0x0000d300 => 0x0000d300
+[  84.760] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.770] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d300 <- 0x0000d400 => 0x0000d400
+[  84.770] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d300 <- 0x0000d400 => 0x0000d400
+[  84.780] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.780] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d400 <- 0x0000d500 => 0x0000d500
+[  84.790] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d400 <- 0x0000d500 => 0x0000d500
+[  84.790] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.800] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d500 <- 0x0000d600 => 0x0000d600
+[  84.800] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d500 <- 0x0000d600 => 0x0000d600
+[  84.810] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.810] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d600 <- 0x0000d700 => 0x0000d700
+[  84.820] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d600 <- 0x0000d700 => 0x0000d700
+[  84.830] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.830] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d700 <- 0x0000d800 => 0x0000d800
+[  84.840] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d700 <- 0x0000d800 => 0x0000d800
+[  84.840] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.850] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d800 <- 0x0000d900 => 0x0000d900
+[  84.850] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d800 <- 0x0000d900 => 0x0000d900
+[  84.860] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.860] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d900 <- 0x0000da00 => 0x0000da00
+[  84.870] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d900 <- 0x0000da00 => 0x0000da00
+[  84.870] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.880] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000da00 <- 0x0000db00 => 0x0000db00
+[  84.880] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000da00 <- 0x0000db00 => 0x0000db00
+[  84.890] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.890] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000db00 <- 0x0000dc00 => 0x0000dc00
+[  84.900] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000db00 <- 0x0000dc00 => 0x0000dc00
+[  84.900] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.910] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000dc00 <- 0x0000dd00 => 0x0000dd00
+[  84.910] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000dc00 <- 0x0000dd00 => 0x0000dd00
+[  84.920] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.920] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000dd00 <- 0x0000de00 => 0x0000de00
+[  84.930] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000dd00 <- 0x0000de00 => 0x0000de00
+[  84.930] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.940] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000de00 <- 0x0000df00 => 0x0000df00
+[  84.940] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000de00 <- 0x0000df00 => 0x0000df00
+[  84.950] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.950] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000df00 <- 0x0000e000 => 0x0000e000
+[  84.960] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000df00 <- 0x0000e000 => 0x0000e000
+[  84.960] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.970] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000e000 <- 0x0000e100 => 0x0000e100
+[  84.970] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000e000 <- 0x0000e100 => 0x0000e100
+[  84.980] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.980] INFO  gpu: jurnal: bar0 w 0x110110: 0x00024dd0 <- 0x00024eb2 => 0x00024eb2
+[  84.990] INFO  gpu: jurnal: bar0 w 0x110128: 0x00000000 <- 0x00000000 => 0x00000000
+[  84.990] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000e100 <- 0x00000000 => 0x00000000
+[  85.000] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000e100 <- 0x00000000 => 0x00000000
+[  85.000] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000600 => 0x00000600
+[  85.010] INFO  gpu: jurnal: bar0 w 0x110114: 0x00000000 <- 0x00000100 => 0x00000100
+[  85.010] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00000000 <- 0x00000100 => 0x00000100
+[  85.020] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000602 <- 0x00000600 => 0x00000600
+[  85.030] INFO  gpu: jurnal: bar0 w 0x110114: 0x00000100 <- 0x00000200 => 0x00000200
+[  85.030] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00000100 <- 0x00000200 => 0x00000200
+[  85.040] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000602 <- 0x00000600 => 0x00000600
+[  85.040] INFO  gpu: jurnal: bar0 w 0x110114: 0x00000200 <- 0x00000300 => 0x00000300
+[  85.050] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00000200 <- 0x00000300 => 0x00000300
+[  85.050] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000602 <- 0x00000600 => 0x00000600
+[  85.060] INFO  gpu: jurnal: bar0 w 0x110114: 0x00000300 <- 0x00000400 => 0x00000400
+[  85.060] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00000300 <- 0x00000400 => 0x00000400
+[  85.070] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000602 <- 0x00000600 => 0x00000600
+[  85.070] INFO  gpu: jurnal: bar0 w 0x110114: 0x00000400 <- 0x00000500 => 0x00000500
+[  85.080] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00000400 <- 0x00000500 => 0x00000500
+[  85.080] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000602 <- 0x00000600 => 0x00000600
+[  85.090] INFO  gpu: jurnal: bar0 w 0x110114: 0x00000500 <- 0x00000600 => 0x00000600
+[  85.090] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00000500 <- 0x00000600 => 0x00000600
+[  85.100] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000602 <- 0x00000600 => 0x00000600
+[  85.100] INFO  gpu: jurnal: bar0 w 0x110114: 0x00000600 <- 0x00000700 => 0x00000700
+[  85.110] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00000600 <- 0x00000700 => 0x00000700
+[  85.110] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000602 <- 0x00000600 => 0x00000600
+[  85.120] INFO  gpu: jurnal: bar0 w 0x111210: 0x00000000 <- 0x000005a4 => 0x000005a4
+[  85.120] INFO  gpu: jurnal: bar0 w 0x11119c: 0x00007fff <- 0x00000400 => 0x00000400
+[  85.130] INFO  gpu: jurnal: bar0 w 0x111198: 0x00000000 <- 0x00000009 => 0x00000009
+[  85.130] INFO  gpu: jurnal: bar0 w 0x111180: 0x00000000 <- 0x00000001 => 0x00000001
+[  85.140] INFO  gpu: jurnal: bar0 w 0x110104: 0x00000000 <- 0x00000000 => 0x00000000
+[  85.140] INFO  gpu: jurnal: pas I6/I7 ucode HS incarcat prin DMA: ok
+[  85.150] INFO  gpu: jurnal: bar0 w 0x110040: 0x00000000 <- 0x00000000 => 0x00000000
+[  85.150] INFO  gpu: jurnal: bar0 w 0x110044: 0x00000000 <- 0x00000000 => 0x00000000
+[  85.160] INFO  gpu: jurnal: bar0 w 0x110100: 0x00000010 <- 0x00000002 => 0x00000000
+[  85.370] INFO  gpu: jurnal: pas I6 FWSEC-FRTS: ok
+[  85.380] INFO  gpu: jurnal: bar0 r 0x001438 = 0x00000000
+[  85.380] INFO  gpu: jurnal: bar0 r 0x1fa828 = 0x01ffee00
+[  85.390] INFO  gpu: jurnal: bar0 r 0x1fa824 = 0x01ffe000
+[  85.390] INFO  gpu: jurnal: pas i6-fwsec-frts: ok
+[  85.400] INFO  gpu: jurnal: bar0 r 0x001438 = 0x00000000
+[  85.400] INFO  gpu: jurnal: bar0 r 0x1fa828 = 0x01ffee00
+[  85.410] INFO  gpu: jurnal: bar0 r 0x1fa824 = 0x01ffe000
+[  85.410] INFO  gpu: jurnal: pas i6-wpr2-citit: ok
+[  85.470] INFO  gpu: jurnal: pas I4: booter_load-570.144: ok
+[  85.520] INFO  gpu: jurnal: pas I4: booter_unload-570.144: ok
+[  85.570] INFO  gpu: jurnal: pas I4: bootloader-570.144: ok
+[  94.950] INFO  gpu: jurnal: pas I4: gsp-570.144: ok
+[  94.960] INFO  gpu: jurnal: bar0 r 0x824148 = 0x00000001
+[  94.970] INFO  gpu: jurnal: pas i7-booter-gsp: ESEC
+[  94.970] INFO  gpu: jurnal: text motivul esecului = "argument invalid: I7: zona DMA"
+[  94.980] INFO  gpu: jurnal: cfg  w 0x004: 0x00100007 <- 0x00000003 => 0x00100003
+[  94.980] INFO  gpu: jurnal: pas bus-master-oprit: ok
+[  94.990] INFO  gpu: jurnal: nota: tur de citire (C-54): incepe, 0 scrieri permise
+[  94.990] INFO  gpu: jurnal: pas nivel0: configuratie: ok
+[  95.000] INFO  gpu: jurnal: bar0 r 0x000000 = 0xb74000a1
+[  95.000] INFO  gpu: jurnal: bar0 r 0x000a00 = 0x174a1000
+[  95.010] INFO  gpu: jurnal: pas nivel0: BOOT_0/BOOT_42: ok
+[  95.010] INFO  gpu: jurnal: bar0 r 0x118128 = 0x00008b8f
+[  95.020] INFO  gpu: jurnal: bar0 r 0x118234 = 0x000003ff
+[  95.020] INFO  gpu: jurnal: pas I2: GFW_BOOT: ok
+[  95.030] INFO  gpu: jurnal: bar0 r 0x300000 = 0xeb7faa55
+[  95.030] INFO  gpu: jurnal: pas I3: VBIOS prin PROM: ok
+[  95.040] INFO  gpu: jurnal: pas I3: descriptorul FWSEC: ok
+[  95.040] INFO  gpu: jurnal: bar0 r 0x8241e0 = 0x00000003
+[  95.050] INFO  gpu: jurnal: pas I6 pregatire: semnatura FWSEC aleasa (doar citire): ok
+[  95.050] INFO  gpu: jurnal: bar0 r 0x1183a4 = 0x00002000
+[  95.060] INFO  gpu: jurnal: bar0 r 0x1fa828 = 0x01ffee00
+[  95.070] INFO  gpu: jurnal: bar0 r 0x1fa824 = 0x01ffe000
+[  95.070] INFO  gpu: jurnal: nota: I6: WPR2 deja ridicat (FWSEC a rulat dupa pornire): trebuie pornire rece
+[  95.080] INFO  gpu: jurnal: pas I6 pregatire (doar citire): ESEC
+[  95.080] INFO  gpu: jurnal: nota: tur de citire (C-54): gata, 0 scrieri
+[  95.080] INFO  gpu: jurnal: bar0 r 0x001438 = 0x00000000
+[  95.090] INFO  gpu: jurnal: bar0 r 0x1fa828 = 0x01ffee00
+[  95.090] INFO  gpu: jurnal: bar0 r 0x1fa824 = 0x01ffe000
+[  95.100] INFO  gpu: jurnal: pas tur-dupa: ok
+[  95.100] INFO  gpu: jurnal: nota: lant (C-54): oprit; vezi pasul cu ok=false
+[  95.340] INFO  gpu: gpu0: varianta I8 implicita: 1 (rpc-inainte)
+[  95.340] INFO  gpu: gpu0: optiune I9: c135 (C-135, SIMULARE testata; pe placa doar cu Adrian) - direct forma B; N: canal fara notificator de erori; F (doar daca jetonul lui N e refuzat): canal cu id ales de noi + jeton calculat
+[  95.350] INFO  gpu: gpu0: 65:00.0 GeForce RTX 3070 Ti (BAR0 0xd7000000), cyber-gpu 5cfb7fa
+[  95.350] INFO  gpu: gpu0: FWSEC in VBIOS: descriptor v3 la PROM 0x41208, ucode_id 9, 3 semnaturi (masca 0x0007), 59904 octeti
+[  95.360] INFO  gpu: gpu0: siguranta FWSEC 0x8241e0: versiunea 2 -> semnatura 2 din VBIOS
+[  95.360] INFO  gpu: gpu0: VRAM 8192 MiB; FRTS 0x1ffe00000..0x1fff00000
+[  95.370] INFO  gpu: gpu0: WPR2 coborat (pornire rece): bun
+[  95.370] INFO  gpu: gpu0: criteriul I6-citire: TRECE
+[  95.370] INFO  gpu: gpu0: Bus Master pornit (COMMAND 0x0003 -> 0x0007)
+[  95.380] INFO  gpu: gpu0: pasul 2: FWSEC copiat din VBIOS in RAM cu semnatura 2 si comanda FRTS: 0xea00 octeti (234 blocuri de 256 B); nimic scris in placa
+[  95.380] INFO  gpu: gpu0: zona DMA: 0xea00 octeti la adresa fizica 0x24dd000 (sub 4 GiB, recitita)
+[  95.390] INFO  gpu: gpu0: pas I6 FWSEC-FRTS: ok; WPR2 0x1ffe00000..0x1fff00000 (= regiunea FRTS)
+[  95.390] INFO  gpu: gpu0: WPR2 citit dupa I6: LO 0x01ffe000 HI 0x01ffee00 (capat: ultimul bloc de 128 KiB) = 0x1ffe00000..0x1fff00000
+[  95.400] INFO  gpu: gpu0: pas i6-wpr2-citit: WPR2 0x1ffe00000..0x1fff00000 = regiunea FRTS ceruta (capat: ultimul bloc de 128 KiB)
+[  95.400] INFO  gpu: gpu0: I7: cele 4 fisiere GSP 570.144 de pe stick verificate (SHA-256)
+[  95.400] INFO  gpu: gpu0: I7 pregatire: GSP-RM .fwimage 62052 KiB, semnatura 4096 B, bootloader 24576 B, Booter 60416 B (siguranta SEC2 ucode 3 = versiunea 1)
+[  95.410] INFO  gpu: gpu0: I7 zona DMA: nu exista 62 MiB contigui intre 16 MiB si 4 GiB; nimic scris in placa
+[  95.420] INFO  gpu: gpu0: Bus Master oprit la loc (COMMAND 0x0003, ca inainte)
+[  95.420] INFO  gpu: fapt pci.id = 10de:2482
+[  95.420] INFO  gpu: fapt pci.subsistem = 1043:8813
+[  95.430] INFO  gpu: fapt pci.clasa = 030000
+[  95.430] INFO  gpu: fapt pci.command = 0x0003
+[  95.430] INFO  gpu: fapt pci.bus_master = nu
+[  95.440] INFO  gpu: fapt pci.stare = D0
+[  95.440] INFO  gpu: fapt pci.bar0 = 0xd7000000 mem
+[  95.450] INFO  gpu: fapt pci.bar1 = 0xc0000000 mem 64b prefetch
+[  95.450] INFO  gpu: fapt pci.bar3 = 0xd0000000 mem 64b prefetch
+[  95.450] INFO  gpu: fapt pci.bar5 = 0xb000 io
+[  95.460] INFO  gpu: fapt pci.legatura = gen3 x16 (max gen4 x16)
+[  95.460] INFO  gpu: fapt pci.legatura.port = gen3 x16 (max gen3 x16) la 64:00.0 8086:2030
+[  95.470] INFO  gpu: fapt pci.legatura.cauza = SlotSlow: slotul e de generatie mai veche decat placa: niciun slot al acestui calculator nu ajuta; plafon azi 15.75 GB/s, cel mai bun comun 15.75 GB/s
+[  95.470] INFO  gpu: fapt bar0.0x000000 = 0xb74000a1
+[  95.480] INFO  gpu: fapt bar0.0x000a00 = 0x174a1000
+[  95.480] INFO  gpu: fapt chip.nume = GA104
+[  95.490] INFO  gpu: fapt chip.consecvent = da
+[  95.490] INFO  gpu: fapt gfw.progres = 0xff
+[  95.490] INFO  gpu: fapt gfw.runde = 1
+[  95.500] INFO  gpu: fapt bar0.0x118128 = 0x00008b8f
+[  95.500] INFO  gpu: fapt vbios.ifr = nu
+[  95.500] INFO  gpu: fapt vbios.imagini = 4
+[  95.510] INFO  gpu: fapt vbios.imagine0 = 0x00000 tip 0x00 65024 octeti 10de:2482
+[  95.510] INFO  gpu: fapt vbios.imagine1 = 0x0fe00 tip 0x03 83968 octeti 10de:2482
+[  95.520] INFO  gpu: fapt vbios.imagine2 = 0x24600 tip 0xe0 22016 octeti 10de:2200
+[  95.520] INFO  gpu: fapt vbios.imagine3 = 0x29c00 tip 0xe0 386048 octeti 10de:2200
+[  95.520] INFO  gpu: fapt vbios.bit = 0x1b0 17
+[  95.530] INFO  gpu: fapt vbios.bit.jetoane = 0x32v1 0x42v2 0x43v2 0x44v1 0x49v1 0x4dv2 0x4ev0 0x50v2 0x53v2 0x54v1 0x55v1 0x56v1 0x78v1 0x64v1 0x70v2 0x75v1 0x69v2
+[  95.540] INFO  gpu: fapt vbios.versiune = 94.04.65.00.3e
+[  95.540] INFO  gpu: fapt fwsec.pmu = 0x87ecb
+[  95.540] INFO  gpu: fapt fwsec.aplicatii = 0x01 0x00 0x00 0x00 0x00 0x07 0x08 0x00 0x45 0x85 0x49 0x89 0x00 0x00 0x00 0x00
+[  95.550] INFO  gpu: fapt fwsec.descriptor = v3 la 0x41208 antet 0x4ac ucode 0xea00 imem 0xe200 dmem 0x800
+[  95.550] INFO  gpu: fapt fwsec.semnaturi = 3 masca 0x0007 motoare 0x0400 ucode_id 9
+[  95.560] INFO  gpu: fapt i6.siguranta = 0x8241e0 versiunea 2 semnatura 2
+[  95.560] INFO  gpu: fapt i6.vram = 8192 MiB
+[  95.560] INFO  gpu: fapt i6.wpr2 = RIDICAT 0x1ffe00000..0x1ffee0000
+[  95.570] INFO  gpu: fapt i6.pregatire = nu
+[  95.570] INFO  gpu: fapt i6.trece = da (WPR2 = regiunea FRTS ceruta, capat: ultimul bloc de 128 KiB)
+[  95.580] INFO  gpu: fapt i6.wpr2.etapa = FRTS (dupa I6)
+[  95.580] INFO  gpu: fapt bar0.0x000000 = 0xb74000a1
+[  95.580] INFO  gpu: fapt bar0.0x000a00 = 0x174a1000
+[  95.590] INFO  gpu: fapt bar0.0x118128 = 0x00008b8f
+[  95.590] INFO  gpu: fapt bar0.0x118234 = 0x000003ff
+[  95.600] INFO  gpu: fapt bar0.0x8241e0 = 0x00000003
+[  95.600] INFO  gpu: fapt bar0.0x1183a4 = 0x00002000
+[  95.610] INFO  gpu: fapt bar0.0x1fa828 = 0x01ffee00
+[  95.610] INFO  gpu: fapt bar0.0x1fa824 = 0x01ffe000
+[  95.610] INFO  gpu: gpu0: tur de citire (C-54): 47 fapte, 9 citiri jurnalizate
+[  95.620] INFO  gpu: gpu0: lantul pasilor (C-54):
+[  95.620] INFO  gpu: gpu0: pregatire-i6: TRECE
+[  95.630] INFO  gpu: gpu0: bus-master-pornit: TRECE
+[  95.630] INFO  gpu: gpu0: i6-fwsec-frts: TRECE
+[  95.630] INFO  gpu: gpu0: i6-wpr2-citit: TRECE
+[  95.640] INFO  gpu: gpu0: i7-booter-gsp: ESUAT: argument invalid: I7: zona DMA
+[  95.640] INFO  gpu: gpu0: i7-citit: sarit (lantul s-a oprit inainte)
+[  95.650] INFO  gpu: gpu0: i8-gsp-init: sarit (lantul s-a oprit inainte)
+[  95.650] INFO  gpu: gpu0: i8e-golden: sarit (lantul s-a oprit inainte)
+[  95.660] INFO  gpu: gpu0: i9-canal-lucru: sarit (lantul s-a oprit inainte)
+[  95.660] INFO  gpu: gpu0: i10-add64: sarit (lantul s-a oprit inainte)
+[  95.660] INFO  gpu: gpu0: i10-cost-lansare: sarit (lantul s-a oprit inainte)
+[  95.670] INFO  gpu: gpu0: i11-copiere: sarit (lantul s-a oprit inainte)
+[  95.670] INFO  gpu: gpu0: i12-q8-matvec: sarit (lantul s-a oprit inainte)
+[  95.680] INFO  gpu: gpu0: i13-strat: sarit (lantul s-a oprit inainte)
+[  95.680] INFO  gpu: gpu0: i14-simbol: sarit (lantul s-a oprit inainte)
+[  95.690] INFO  gpu: gpu0: bus-master-oprit: TRECE
+[  95.690] INFO  gpu: gpu0: tur-dupa: TRECE
+[  95.690] INFO  gpu: gpu0: lant: oprit la i7-booter-gsp: argument invalid: I7: zona DMA; 722 scrieri; pasii de curatare au rulat
+[  95.700] INFO  gpu: gpu0: jurnalul pe loc: /disk/raport/gpu-jurnal-046.txt (790 randuri, fiecare scris pe loc)
+[  95.700] INFO  gpu: gpu0: jurnalul pe discul propriu: copiat pe stick pentru trimite: /usb/raport/gpu-jurnal-556.txt (58834 octeti)
+[  95.710] INFO  gpu: gpu0: rezultat lant: oprit la i7-booter-gsp (722 scrieri)
+[  95.710] INFO  gpu: kronos --gpu: stiva firului lantului: 11 KiB folositi din 256 KiB
+[  96.030] INFO  pe parcurs: test-placa nr. 1: testul s-a intors (kronos: lant: gpu0: rezultat lant: oprit la i7-booter-gsp (722 scrieri); #513 NU a rulat pe placa (vezi randurile kronos de mai sus); antrenare mini pe p [...]
+
+== erori si avertismente ==
+(niciun rand)
+
+== jurnal complet (783 randuri pastrate in memorie) ==
+[  81.880] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001700 <- 0x00001800 => 0x00001800
+[  81.890] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  81.890] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001800 <- 0x00001900 => 0x00001900
+[  81.900] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001800 <- 0x00001900 => 0x00001900
+[  81.900] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  81.910] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001900 <- 0x00001a00 => 0x00001a00
+[  81.910] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001900 <- 0x00001a00 => 0x00001a00
+[  81.920] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  81.920] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001a00 <- 0x00001b00 => 0x00001b00
+[  81.930] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001a00 <- 0x00001b00 => 0x00001b00
+[  81.930] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  81.940] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001b00 <- 0x00001c00 => 0x00001c00
+[  81.940] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001b00 <- 0x00001c00 => 0x00001c00
+[  81.950] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  81.950] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001c00 <- 0x00001d00 => 0x00001d00
+[  81.960] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001c00 <- 0x00001d00 => 0x00001d00
+[  81.960] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  81.970] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001d00 <- 0x00001e00 => 0x00001e00
+[  81.970] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001d00 <- 0x00001e00 => 0x00001e00
+[  81.980] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  81.980] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001e00 <- 0x00001f00 => 0x00001f00
+[  81.990] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001e00 <- 0x00001f00 => 0x00001f00
+[  81.990] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.000] INFO  gpu: jurnal: bar0 w 0x110114: 0x00001f00 <- 0x00002000 => 0x00002000
+[  82.000] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00001f00 <- 0x00002000 => 0x00002000
+[  82.010] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.010] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002000 <- 0x00002100 => 0x00002100
+[  82.020] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002000 <- 0x00002100 => 0x00002100
+[  82.030] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.030] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002100 <- 0x00002200 => 0x00002200
+[  82.040] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002100 <- 0x00002200 => 0x00002200
+[  82.040] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.050] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002200 <- 0x00002300 => 0x00002300
+[  82.050] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002200 <- 0x00002300 => 0x00002300
+[  82.060] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.060] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002300 <- 0x00002400 => 0x00002400
+[  82.070] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002300 <- 0x00002400 => 0x00002400
+[  82.070] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.080] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002400 <- 0x00002500 => 0x00002500
+[  82.080] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002400 <- 0x00002500 => 0x00002500
+[  82.090] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.090] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002500 <- 0x00002600 => 0x00002600
+[  82.100] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002500 <- 0x00002600 => 0x00002600
+[  82.100] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.110] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002600 <- 0x00002700 => 0x00002700
+[  82.110] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002600 <- 0x00002700 => 0x00002700
+[  82.120] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.120] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002700 <- 0x00002800 => 0x00002800
+[  82.130] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002700 <- 0x00002800 => 0x00002800
+[  82.130] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.140] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002800 <- 0x00002900 => 0x00002900
+[  82.140] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002800 <- 0x00002900 => 0x00002900
+[  82.150] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.150] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002900 <- 0x00002a00 => 0x00002a00
+[  82.160] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002900 <- 0x00002a00 => 0x00002a00
+[  82.160] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.170] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002a00 <- 0x00002b00 => 0x00002b00
+[  82.170] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002a00 <- 0x00002b00 => 0x00002b00
+[  82.180] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.180] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002b00 <- 0x00002c00 => 0x00002c00
+[  82.190] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002b00 <- 0x00002c00 => 0x00002c00
+[  82.190] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.200] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002c00 <- 0x00002d00 => 0x00002d00
+[  82.200] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002c00 <- 0x00002d00 => 0x00002d00
+[  82.210] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.210] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002d00 <- 0x00002e00 => 0x00002e00
+[  82.220] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002d00 <- 0x00002e00 => 0x00002e00
+[  82.230] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.230] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002e00 <- 0x00002f00 => 0x00002f00
+[  82.240] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002e00 <- 0x00002f00 => 0x00002f00
+[  82.240] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.250] INFO  gpu: jurnal: bar0 w 0x110114: 0x00002f00 <- 0x00003000 => 0x00003000
+[  82.250] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00002f00 <- 0x00003000 => 0x00003000
+[  82.260] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.260] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003000 <- 0x00003100 => 0x00003100
+[  82.270] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003000 <- 0x00003100 => 0x00003100
+[  82.270] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.280] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003100 <- 0x00003200 => 0x00003200
+[  82.280] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003100 <- 0x00003200 => 0x00003200
+[  82.290] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.290] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003200 <- 0x00003300 => 0x00003300
+[  82.300] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003200 <- 0x00003300 => 0x00003300
+[  82.300] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.310] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003300 <- 0x00003400 => 0x00003400
+[  82.310] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003300 <- 0x00003400 => 0x00003400
+[  82.320] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.320] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003400 <- 0x00003500 => 0x00003500
+[  82.330] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003400 <- 0x00003500 => 0x00003500
+[  82.330] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.340] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003500 <- 0x00003600 => 0x00003600
+[  82.340] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003500 <- 0x00003600 => 0x00003600
+[  82.350] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.350] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003600 <- 0x00003700 => 0x00003700
+[  82.360] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003600 <- 0x00003700 => 0x00003700
+[  82.360] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.370] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003700 <- 0x00003800 => 0x00003800
+[  82.370] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003700 <- 0x00003800 => 0x00003800
+[  82.380] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.380] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003800 <- 0x00003900 => 0x00003900
+[  82.390] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003800 <- 0x00003900 => 0x00003900
+[  82.390] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.400] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003900 <- 0x00003a00 => 0x00003a00
+[  82.400] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003900 <- 0x00003a00 => 0x00003a00
+[  82.410] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.410] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003a00 <- 0x00003b00 => 0x00003b00
+[  82.420] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003a00 <- 0x00003b00 => 0x00003b00
+[  82.420] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.430] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003b00 <- 0x00003c00 => 0x00003c00
+[  82.430] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003b00 <- 0x00003c00 => 0x00003c00
+[  82.440] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.440] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003c00 <- 0x00003d00 => 0x00003d00
+[  82.450] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003c00 <- 0x00003d00 => 0x00003d00
+[  82.460] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.460] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003d00 <- 0x00003e00 => 0x00003e00
+[  82.460] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003d00 <- 0x00003e00 => 0x00003e00
+[  82.470] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.480] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003e00 <- 0x00003f00 => 0x00003f00
+[  82.480] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003e00 <- 0x00003f00 => 0x00003f00
+[  82.490] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.490] INFO  gpu: jurnal: bar0 w 0x110114: 0x00003f00 <- 0x00004000 => 0x00004000
+[  82.500] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00003f00 <- 0x00004000 => 0x00004000
+[  82.500] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.510] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004000 <- 0x00004100 => 0x00004100
+[  82.510] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004000 <- 0x00004100 => 0x00004100
+[  82.520] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.520] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004100 <- 0x00004200 => 0x00004200
+[  82.530] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004100 <- 0x00004200 => 0x00004200
+[  82.530] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.540] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004200 <- 0x00004300 => 0x00004300
+[  82.540] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004200 <- 0x00004300 => 0x00004300
+[  82.550] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.550] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004300 <- 0x00004400 => 0x00004400
+[  82.560] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004300 <- 0x00004400 => 0x00004400
+[  82.560] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.570] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004400 <- 0x00004500 => 0x00004500
+[  82.570] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004400 <- 0x00004500 => 0x00004500
+[  82.580] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.580] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004500 <- 0x00004600 => 0x00004600
+[  82.590] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004500 <- 0x00004600 => 0x00004600
+[  82.590] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.600] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004600 <- 0x00004700 => 0x00004700
+[  82.600] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004600 <- 0x00004700 => 0x00004700
+[  82.610] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.610] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004700 <- 0x00004800 => 0x00004800
+[  82.620] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004700 <- 0x00004800 => 0x00004800
+[  82.620] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.630] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004800 <- 0x00004900 => 0x00004900
+[  82.630] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004800 <- 0x00004900 => 0x00004900
+[  82.640] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.640] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004900 <- 0x00004a00 => 0x00004a00
+[  82.650] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004900 <- 0x00004a00 => 0x00004a00
+[  82.650] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.660] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004a00 <- 0x00004b00 => 0x00004b00
+[  82.660] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004a00 <- 0x00004b00 => 0x00004b00
+[  82.670] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.670] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004b00 <- 0x00004c00 => 0x00004c00
+[  82.680] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004b00 <- 0x00004c00 => 0x00004c00
+[  82.680] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.690] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004c00 <- 0x00004d00 => 0x00004d00
+[  82.690] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004c00 <- 0x00004d00 => 0x00004d00
+[  82.700] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.700] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004d00 <- 0x00004e00 => 0x00004e00
+[  82.710] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004d00 <- 0x00004e00 => 0x00004e00
+[  82.710] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.720] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004e00 <- 0x00004f00 => 0x00004f00
+[  82.730] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004e00 <- 0x00004f00 => 0x00004f00
+[  82.730] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.740] INFO  gpu: jurnal: bar0 w 0x110114: 0x00004f00 <- 0x00005000 => 0x00005000
+[  82.740] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00004f00 <- 0x00005000 => 0x00005000
+[  82.750] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.750] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005000 <- 0x00005100 => 0x00005100
+[  82.760] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005000 <- 0x00005100 => 0x00005100
+[  82.760] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.770] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005100 <- 0x00005200 => 0x00005200
+[  82.770] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005100 <- 0x00005200 => 0x00005200
+[  82.780] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.780] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005200 <- 0x00005300 => 0x00005300
+[  82.790] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005200 <- 0x00005300 => 0x00005300
+[  82.790] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.800] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005300 <- 0x00005400 => 0x00005400
+[  82.800] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005300 <- 0x00005400 => 0x00005400
+[  82.810] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.810] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005400 <- 0x00005500 => 0x00005500
+[  82.820] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005400 <- 0x00005500 => 0x00005500
+[  82.820] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.830] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005500 <- 0x00005600 => 0x00005600
+[  82.830] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005500 <- 0x00005600 => 0x00005600
+[  82.840] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.840] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005600 <- 0x00005700 => 0x00005700
+[  82.850] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005600 <- 0x00005700 => 0x00005700
+[  82.850] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.860] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005700 <- 0x00005800 => 0x00005800
+[  82.860] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005700 <- 0x00005800 => 0x00005800
+[  82.870] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.870] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005800 <- 0x00005900 => 0x00005900
+[  82.880] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005800 <- 0x00005900 => 0x00005900
+[  82.880] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.890] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005900 <- 0x00005a00 => 0x00005a00
+[  82.890] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005900 <- 0x00005a00 => 0x00005a00
+[  82.900] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.900] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005a00 <- 0x00005b00 => 0x00005b00
+[  82.910] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005a00 <- 0x00005b00 => 0x00005b00
+[  82.910] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.920] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005b00 <- 0x00005c00 => 0x00005c00
+[  82.920] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005b00 <- 0x00005c00 => 0x00005c00
+[  82.930] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.940] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005c00 <- 0x00005d00 => 0x00005d00
+[  82.940] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005c00 <- 0x00005d00 => 0x00005d00
+[  82.950] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.950] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005d00 <- 0x00005e00 => 0x00005e00
+[  82.960] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005d00 <- 0x00005e00 => 0x00005e00
+[  82.960] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.970] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005e00 <- 0x00005f00 => 0x00005f00
+[  82.970] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005e00 <- 0x00005f00 => 0x00005f00
+[  82.980] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  82.980] INFO  gpu: jurnal: bar0 w 0x110114: 0x00005f00 <- 0x00006000 => 0x00006000
+[  82.990] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00005f00 <- 0x00006000 => 0x00006000
+[  82.990] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.000] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006000 <- 0x00006100 => 0x00006100
+[  83.000] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006000 <- 0x00006100 => 0x00006100
+[  83.010] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.010] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006100 <- 0x00006200 => 0x00006200
+[  83.020] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006100 <- 0x00006200 => 0x00006200
+[  83.020] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.030] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006200 <- 0x00006300 => 0x00006300
+[  83.040] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006200 <- 0x00006300 => 0x00006300
+[  83.040] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.050] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006300 <- 0x00006400 => 0x00006400
+[  83.050] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006300 <- 0x00006400 => 0x00006400
+[  83.060] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.060] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006400 <- 0x00006500 => 0x00006500
+[  83.070] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006400 <- 0x00006500 => 0x00006500
+[  83.070] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.080] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006500 <- 0x00006600 => 0x00006600
+[  83.080] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006500 <- 0x00006600 => 0x00006600
+[  83.090] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.090] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006600 <- 0x00006700 => 0x00006700
+[  83.100] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006600 <- 0x00006700 => 0x00006700
+[  83.100] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.110] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006700 <- 0x00006800 => 0x00006800
+[  83.110] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006700 <- 0x00006800 => 0x00006800
+[  83.120] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.120] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006800 <- 0x00006900 => 0x00006900
+[  83.130] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006800 <- 0x00006900 => 0x00006900
+[  83.130] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.140] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006900 <- 0x00006a00 => 0x00006a00
+[  83.140] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006900 <- 0x00006a00 => 0x00006a00
+[  83.150] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.150] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006a00 <- 0x00006b00 => 0x00006b00
+[  83.160] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006a00 <- 0x00006b00 => 0x00006b00
+[  83.160] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.170] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006b00 <- 0x00006c00 => 0x00006c00
+[  83.170] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006b00 <- 0x00006c00 => 0x00006c00
+[  83.180] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.180] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006c00 <- 0x00006d00 => 0x00006d00
+[  83.190] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006c00 <- 0x00006d00 => 0x00006d00
+[  83.190] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.200] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006d00 <- 0x00006e00 => 0x00006e00
+[  83.200] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006d00 <- 0x00006e00 => 0x00006e00
+[  83.210] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.210] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006e00 <- 0x00006f00 => 0x00006f00
+[  83.220] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006e00 <- 0x00006f00 => 0x00006f00
+[  83.220] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.230] INFO  gpu: jurnal: bar0 w 0x110114: 0x00006f00 <- 0x00007000 => 0x00007000
+[  83.230] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00006f00 <- 0x00007000 => 0x00007000
+[  83.240] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.240] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007000 <- 0x00007100 => 0x00007100
+[  83.250] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007000 <- 0x00007100 => 0x00007100
+[  83.260] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.260] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007100 <- 0x00007200 => 0x00007200
+[  83.270] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007100 <- 0x00007200 => 0x00007200
+[  83.270] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.280] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007200 <- 0x00007300 => 0x00007300
+[  83.280] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007200 <- 0x00007300 => 0x00007300
+[  83.290] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.290] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007300 <- 0x00007400 => 0x00007400
+[  83.300] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007300 <- 0x00007400 => 0x00007400
+[  83.300] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.310] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007400 <- 0x00007500 => 0x00007500
+[  83.310] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007400 <- 0x00007500 => 0x00007500
+[  83.320] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.320] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007500 <- 0x00007600 => 0x00007600
+[  83.330] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007500 <- 0x00007600 => 0x00007600
+[  83.330] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.340] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007600 <- 0x00007700 => 0x00007700
+[  83.340] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007600 <- 0x00007700 => 0x00007700
+[  83.350] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.360] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007700 <- 0x00007800 => 0x00007800
+[  83.360] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007700 <- 0x00007800 => 0x00007800
+[  83.370] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.370] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007800 <- 0x00007900 => 0x00007900
+[  83.380] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007800 <- 0x00007900 => 0x00007900
+[  83.380] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.390] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007900 <- 0x00007a00 => 0x00007a00
+[  83.390] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007900 <- 0x00007a00 => 0x00007a00
+[  83.400] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.400] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007a00 <- 0x00007b00 => 0x00007b00
+[  83.410] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007a00 <- 0x00007b00 => 0x00007b00
+[  83.410] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.420] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007b00 <- 0x00007c00 => 0x00007c00
+[  83.420] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007b00 <- 0x00007c00 => 0x00007c00
+[  83.430] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.430] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007c00 <- 0x00007d00 => 0x00007d00
+[  83.440] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007c00 <- 0x00007d00 => 0x00007d00
+[  83.440] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.450] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007d00 <- 0x00007e00 => 0x00007e00
+[  83.450] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007d00 <- 0x00007e00 => 0x00007e00
+[  83.460] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.460] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007e00 <- 0x00007f00 => 0x00007f00
+[  83.470] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007e00 <- 0x00007f00 => 0x00007f00
+[  83.470] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.480] INFO  gpu: jurnal: bar0 w 0x110114: 0x00007f00 <- 0x00008000 => 0x00008000
+[  83.480] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00007f00 <- 0x00008000 => 0x00008000
+[  83.490] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.490] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008000 <- 0x00008100 => 0x00008100
+[  83.500] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008000 <- 0x00008100 => 0x00008100
+[  83.500] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.510] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008100 <- 0x00008200 => 0x00008200
+[  83.510] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008100 <- 0x00008200 => 0x00008200
+[  83.520] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.520] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008200 <- 0x00008300 => 0x00008300
+[  83.530] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008200 <- 0x00008300 => 0x00008300
+[  83.530] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.540] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008300 <- 0x00008400 => 0x00008400
+[  83.540] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008300 <- 0x00008400 => 0x00008400
+[  83.550] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.560] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008400 <- 0x00008500 => 0x00008500
+[  83.560] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008400 <- 0x00008500 => 0x00008500
+[  83.560] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.570] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008500 <- 0x00008600 => 0x00008600
+[  83.580] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008500 <- 0x00008600 => 0x00008600
+[  83.580] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.590] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008600 <- 0x00008700 => 0x00008700
+[  83.590] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008600 <- 0x00008700 => 0x00008700
+[  83.600] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.600] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008700 <- 0x00008800 => 0x00008800
+[  83.610] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008700 <- 0x00008800 => 0x00008800
+[  83.610] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.620] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008800 <- 0x00008900 => 0x00008900
+[  83.620] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008800 <- 0x00008900 => 0x00008900
+[  83.630] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.630] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008900 <- 0x00008a00 => 0x00008a00
+[  83.640] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008900 <- 0x00008a00 => 0x00008a00
+[  83.640] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.650] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008a00 <- 0x00008b00 => 0x00008b00
+[  83.650] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008a00 <- 0x00008b00 => 0x00008b00
+[  83.660] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.660] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008b00 <- 0x00008c00 => 0x00008c00
+[  83.670] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008b00 <- 0x00008c00 => 0x00008c00
+[  83.670] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.680] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008c00 <- 0x00008d00 => 0x00008d00
+[  83.680] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008c00 <- 0x00008d00 => 0x00008d00
+[  83.690] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.690] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008d00 <- 0x00008e00 => 0x00008e00
+[  83.700] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008d00 <- 0x00008e00 => 0x00008e00
+[  83.700] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.710] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008e00 <- 0x00008f00 => 0x00008f00
+[  83.710] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008e00 <- 0x00008f00 => 0x00008f00
+[  83.720] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.720] INFO  gpu: jurnal: bar0 w 0x110114: 0x00008f00 <- 0x00009000 => 0x00009000
+[  83.730] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00008f00 <- 0x00009000 => 0x00009000
+[  83.730] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.740] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009000 <- 0x00009100 => 0x00009100
+[  83.740] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009000 <- 0x00009100 => 0x00009100
+[  83.750] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.750] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009100 <- 0x00009200 => 0x00009200
+[  83.760] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009100 <- 0x00009200 => 0x00009200
+[  83.760] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.770] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009200 <- 0x00009300 => 0x00009300
+[  83.770] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009200 <- 0x00009300 => 0x00009300
+[  83.780] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.780] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009300 <- 0x00009400 => 0x00009400
+[  83.790] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009300 <- 0x00009400 => 0x00009400
+[  83.790] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.800] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009400 <- 0x00009500 => 0x00009500
+[  83.810] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009400 <- 0x00009500 => 0x00009500
+[  83.810] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.810] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009500 <- 0x00009600 => 0x00009600
+[  83.820] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009500 <- 0x00009600 => 0x00009600
+[  83.830] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.830] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009600 <- 0x00009700 => 0x00009700
+[  83.840] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009600 <- 0x00009700 => 0x00009700
+[  83.840] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.850] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009700 <- 0x00009800 => 0x00009800
+[  83.850] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009700 <- 0x00009800 => 0x00009800
+[  83.860] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.860] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009800 <- 0x00009900 => 0x00009900
+[  83.870] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009800 <- 0x00009900 => 0x00009900
+[  83.870] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.880] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009900 <- 0x00009a00 => 0x00009a00
+[  83.880] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009900 <- 0x00009a00 => 0x00009a00
+[  83.890] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.890] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009a00 <- 0x00009b00 => 0x00009b00
+[  83.900] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009a00 <- 0x00009b00 => 0x00009b00
+[  83.900] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.910] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009b00 <- 0x00009c00 => 0x00009c00
+[  83.910] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009b00 <- 0x00009c00 => 0x00009c00
+[  83.920] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.920] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009c00 <- 0x00009d00 => 0x00009d00
+[  83.930] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009c00 <- 0x00009d00 => 0x00009d00
+[  83.930] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.940] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009d00 <- 0x00009e00 => 0x00009e00
+[  83.940] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009d00 <- 0x00009e00 => 0x00009e00
+[  83.950] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.950] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009e00 <- 0x00009f00 => 0x00009f00
+[  83.960] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009e00 <- 0x00009f00 => 0x00009f00
+[  83.960] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.970] INFO  gpu: jurnal: bar0 w 0x110114: 0x00009f00 <- 0x0000a000 => 0x0000a000
+[  83.970] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00009f00 <- 0x0000a000 => 0x0000a000
+[  83.980] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  83.980] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a000 <- 0x0000a100 => 0x0000a100
+[  83.990] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a000 <- 0x0000a100 => 0x0000a100
+[  83.990] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.000] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a100 <- 0x0000a200 => 0x0000a200
+[  84.000] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a100 <- 0x0000a200 => 0x0000a200
+[  84.010] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.010] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a200 <- 0x0000a300 => 0x0000a300
+[  84.020] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a200 <- 0x0000a300 => 0x0000a300
+[  84.030] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.030] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a300 <- 0x0000a400 => 0x0000a400
+[  84.040] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a300 <- 0x0000a400 => 0x0000a400
+[  84.040] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.050] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a400 <- 0x0000a500 => 0x0000a500
+[  84.050] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a400 <- 0x0000a500 => 0x0000a500
+[  84.060] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.060] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a500 <- 0x0000a600 => 0x0000a600
+[  84.070] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a500 <- 0x0000a600 => 0x0000a600
+[  84.070] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.080] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a600 <- 0x0000a700 => 0x0000a700
+[  84.080] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a600 <- 0x0000a700 => 0x0000a700
+[  84.090] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.090] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a700 <- 0x0000a800 => 0x0000a800
+[  84.100] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a700 <- 0x0000a800 => 0x0000a800
+[  84.100] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.110] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a800 <- 0x0000a900 => 0x0000a900
+[  84.110] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a800 <- 0x0000a900 => 0x0000a900
+[  84.120] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.120] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000a900 <- 0x0000aa00 => 0x0000aa00
+[  84.130] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000a900 <- 0x0000aa00 => 0x0000aa00
+[  84.130] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.140] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000aa00 <- 0x0000ab00 => 0x0000ab00
+[  84.140] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000aa00 <- 0x0000ab00 => 0x0000ab00
+[  84.150] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.150] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000ab00 <- 0x0000ac00 => 0x0000ac00
+[  84.160] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000ab00 <- 0x0000ac00 => 0x0000ac00
+[  84.160] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.170] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000ac00 <- 0x0000ad00 => 0x0000ad00
+[  84.170] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000ac00 <- 0x0000ad00 => 0x0000ad00
+[  84.180] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.180] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000ad00 <- 0x0000ae00 => 0x0000ae00
+[  84.190] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000ad00 <- 0x0000ae00 => 0x0000ae00
+[  84.190] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.200] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000ae00 <- 0x0000af00 => 0x0000af00
+[  84.200] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000ae00 <- 0x0000af00 => 0x0000af00
+[  84.210] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.210] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000af00 <- 0x0000b000 => 0x0000b000
+[  84.220] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000af00 <- 0x0000b000 => 0x0000b000
+[  84.230] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.230] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b000 <- 0x0000b100 => 0x0000b100
+[  84.240] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b000 <- 0x0000b100 => 0x0000b100
+[  84.240] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.250] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b100 <- 0x0000b200 => 0x0000b200
+[  84.250] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b100 <- 0x0000b200 => 0x0000b200
+[  84.260] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.260] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b200 <- 0x0000b300 => 0x0000b300
+[  84.270] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b200 <- 0x0000b300 => 0x0000b300
+[  84.270] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.280] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b300 <- 0x0000b400 => 0x0000b400
+[  84.280] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b300 <- 0x0000b400 => 0x0000b400
+[  84.290] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.290] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b400 <- 0x0000b500 => 0x0000b500
+[  84.300] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b400 <- 0x0000b500 => 0x0000b500
+[  84.300] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.310] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b500 <- 0x0000b600 => 0x0000b600
+[  84.310] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b500 <- 0x0000b600 => 0x0000b600
+[  84.320] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.320] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b600 <- 0x0000b700 => 0x0000b700
+[  84.330] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b600 <- 0x0000b700 => 0x0000b700
+[  84.330] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.340] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b700 <- 0x0000b800 => 0x0000b800
+[  84.340] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b700 <- 0x0000b800 => 0x0000b800
+[  84.350] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.350] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b800 <- 0x0000b900 => 0x0000b900
+[  84.360] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b800 <- 0x0000b900 => 0x0000b900
+[  84.360] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.370] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000b900 <- 0x0000ba00 => 0x0000ba00
+[  84.370] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000b900 <- 0x0000ba00 => 0x0000ba00
+[  84.380] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.380] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000ba00 <- 0x0000bb00 => 0x0000bb00
+[  84.390] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000ba00 <- 0x0000bb00 => 0x0000bb00
+[  84.390] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.400] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000bb00 <- 0x0000bc00 => 0x0000bc00
+[  84.400] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000bb00 <- 0x0000bc00 => 0x0000bc00
+[  84.410] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.410] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000bc00 <- 0x0000bd00 => 0x0000bd00
+[  84.420] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000bc00 <- 0x0000bd00 => 0x0000bd00
+[  84.420] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.430] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000bd00 <- 0x0000be00 => 0x0000be00
+[  84.430] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000bd00 <- 0x0000be00 => 0x0000be00
+[  84.440] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.440] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000be00 <- 0x0000bf00 => 0x0000bf00
+[  84.450] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000be00 <- 0x0000bf00 => 0x0000bf00
+[  84.450] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.460] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000bf00 <- 0x0000c000 => 0x0000c000
+[  84.460] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000bf00 <- 0x0000c000 => 0x0000c000
+[  84.470] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.470] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c000 <- 0x0000c100 => 0x0000c100
+[  84.480] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c000 <- 0x0000c100 => 0x0000c100
+[  84.480] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.490] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c100 <- 0x0000c200 => 0x0000c200
+[  84.490] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c100 <- 0x0000c200 => 0x0000c200
+[  84.500] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.500] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c200 <- 0x0000c300 => 0x0000c300
+[  84.510] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c200 <- 0x0000c300 => 0x0000c300
+[  84.510] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.520] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c300 <- 0x0000c400 => 0x0000c400
+[  84.530] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c300 <- 0x0000c400 => 0x0000c400
+[  84.530] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.540] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c400 <- 0x0000c500 => 0x0000c500
+[  84.540] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c400 <- 0x0000c500 => 0x0000c500
+[  84.550] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.550] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c500 <- 0x0000c600 => 0x0000c600
+[  84.560] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c500 <- 0x0000c600 => 0x0000c600
+[  84.560] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.570] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c600 <- 0x0000c700 => 0x0000c700
+[  84.570] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c600 <- 0x0000c700 => 0x0000c700
+[  84.580] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.580] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c700 <- 0x0000c800 => 0x0000c800
+[  84.590] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c700 <- 0x0000c800 => 0x0000c800
+[  84.590] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.600] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c800 <- 0x0000c900 => 0x0000c900
+[  84.600] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c800 <- 0x0000c900 => 0x0000c900
+[  84.610] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.610] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000c900 <- 0x0000ca00 => 0x0000ca00
+[  84.620] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000c900 <- 0x0000ca00 => 0x0000ca00
+[  84.620] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.630] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000ca00 <- 0x0000cb00 => 0x0000cb00
+[  84.630] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000ca00 <- 0x0000cb00 => 0x0000cb00
+[  84.640] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.640] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000cb00 <- 0x0000cc00 => 0x0000cc00
+[  84.650] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000cb00 <- 0x0000cc00 => 0x0000cc00
+[  84.650] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.660] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000cc00 <- 0x0000cd00 => 0x0000cd00
+[  84.660] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000cc00 <- 0x0000cd00 => 0x0000cd00
+[  84.670] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.670] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000cd00 <- 0x0000ce00 => 0x0000ce00
+[  84.680] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000cd00 <- 0x0000ce00 => 0x0000ce00
+[  84.680] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.690] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000ce00 <- 0x0000cf00 => 0x0000cf00
+[  84.690] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000ce00 <- 0x0000cf00 => 0x0000cf00
+[  84.700] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.710] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000cf00 <- 0x0000d000 => 0x0000d000
+[  84.710] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000cf00 <- 0x0000d000 => 0x0000d000
+[  84.720] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.720] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d000 <- 0x0000d100 => 0x0000d100
+[  84.730] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d000 <- 0x0000d100 => 0x0000d100
+[  84.730] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.740] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d100 <- 0x0000d200 => 0x0000d200
+[  84.740] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d100 <- 0x0000d200 => 0x0000d200
+[  84.750] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.750] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d200 <- 0x0000d300 => 0x0000d300
+[  84.760] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d200 <- 0x0000d300 => 0x0000d300
+[  84.760] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.770] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d300 <- 0x0000d400 => 0x0000d400
+[  84.770] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d300 <- 0x0000d400 => 0x0000d400
+[  84.780] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.780] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d400 <- 0x0000d500 => 0x0000d500
+[  84.790] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d400 <- 0x0000d500 => 0x0000d500
+[  84.790] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.800] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d500 <- 0x0000d600 => 0x0000d600
+[  84.800] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d500 <- 0x0000d600 => 0x0000d600
+[  84.810] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.810] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d600 <- 0x0000d700 => 0x0000d700
+[  84.820] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d600 <- 0x0000d700 => 0x0000d700
+[  84.830] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.830] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d700 <- 0x0000d800 => 0x0000d800
+[  84.840] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d700 <- 0x0000d800 => 0x0000d800
+[  84.840] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.850] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d800 <- 0x0000d900 => 0x0000d900
+[  84.850] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d800 <- 0x0000d900 => 0x0000d900
+[  84.860] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.860] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000d900 <- 0x0000da00 => 0x0000da00
+[  84.870] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000d900 <- 0x0000da00 => 0x0000da00
+[  84.870] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.880] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000da00 <- 0x0000db00 => 0x0000db00
+[  84.880] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000da00 <- 0x0000db00 => 0x0000db00
+[  84.890] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.890] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000db00 <- 0x0000dc00 => 0x0000dc00
+[  84.900] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000db00 <- 0x0000dc00 => 0x0000dc00
+[  84.900] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.910] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000dc00 <- 0x0000dd00 => 0x0000dd00
+[  84.910] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000dc00 <- 0x0000dd00 => 0x0000dd00
+[  84.920] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.920] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000dd00 <- 0x0000de00 => 0x0000de00
+[  84.930] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000dd00 <- 0x0000de00 => 0x0000de00
+[  84.930] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.940] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000de00 <- 0x0000df00 => 0x0000df00
+[  84.940] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000de00 <- 0x0000df00 => 0x0000df00
+[  84.950] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.950] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000df00 <- 0x0000e000 => 0x0000e000
+[  84.960] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000df00 <- 0x0000e000 => 0x0000e000
+[  84.960] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.970] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000e000 <- 0x0000e100 => 0x0000e100
+[  84.970] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000e000 <- 0x0000e100 => 0x0000e100
+[  84.980] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000614 => 0x00000614
+[  84.980] INFO  gpu: jurnal: bar0 w 0x110110: 0x00024dd0 <- 0x00024eb2 => 0x00024eb2
+[  84.990] INFO  gpu: jurnal: bar0 w 0x110128: 0x00000000 <- 0x00000000 => 0x00000000
+[  84.990] INFO  gpu: jurnal: bar0 w 0x110114: 0x0000e100 <- 0x00000000 => 0x00000000
+[  85.000] INFO  gpu: jurnal: bar0 w 0x11011c: 0x0000e100 <- 0x00000000 => 0x00000000
+[  85.000] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000616 <- 0x00000600 => 0x00000600
+[  85.010] INFO  gpu: jurnal: bar0 w 0x110114: 0x00000000 <- 0x00000100 => 0x00000100
+[  85.010] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00000000 <- 0x00000100 => 0x00000100
+[  85.020] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000602 <- 0x00000600 => 0x00000600
+[  85.030] INFO  gpu: jurnal: bar0 w 0x110114: 0x00000100 <- 0x00000200 => 0x00000200
+[  85.030] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00000100 <- 0x00000200 => 0x00000200
+[  85.040] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000602 <- 0x00000600 => 0x00000600
+[  85.040] INFO  gpu: jurnal: bar0 w 0x110114: 0x00000200 <- 0x00000300 => 0x00000300
+[  85.050] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00000200 <- 0x00000300 => 0x00000300
+[  85.050] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000602 <- 0x00000600 => 0x00000600
+[  85.060] INFO  gpu: jurnal: bar0 w 0x110114: 0x00000300 <- 0x00000400 => 0x00000400
+[  85.060] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00000300 <- 0x00000400 => 0x00000400
+[  85.070] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000602 <- 0x00000600 => 0x00000600
+[  85.070] INFO  gpu: jurnal: bar0 w 0x110114: 0x00000400 <- 0x00000500 => 0x00000500
+[  85.080] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00000400 <- 0x00000500 => 0x00000500
+[  85.080] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000602 <- 0x00000600 => 0x00000600
+[  85.090] INFO  gpu: jurnal: bar0 w 0x110114: 0x00000500 <- 0x00000600 => 0x00000600
+[  85.090] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00000500 <- 0x00000600 => 0x00000600
+[  85.100] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000602 <- 0x00000600 => 0x00000600
+[  85.100] INFO  gpu: jurnal: bar0 w 0x110114: 0x00000600 <- 0x00000700 => 0x00000700
+[  85.110] INFO  gpu: jurnal: bar0 w 0x11011c: 0x00000600 <- 0x00000700 => 0x00000700
+[  85.110] INFO  gpu: jurnal: bar0 w 0x110118: 0x00000602 <- 0x00000600 => 0x00000600
+[  85.120] INFO  gpu: jurnal: bar0 w 0x111210: 0x00000000 <- 0x000005a4 => 0x000005a4
+[  85.120] INFO  gpu: jurnal: bar0 w 0x11119c: 0x00007fff <- 0x00000400 => 0x00000400
+[  85.130] INFO  gpu: jurnal: bar0 w 0x111198: 0x00000000 <- 0x00000009 => 0x00000009
+[  85.130] INFO  gpu: jurnal: bar0 w 0x111180: 0x00000000 <- 0x00000001 => 0x00000001
+[  85.140] INFO  gpu: jurnal: bar0 w 0x110104: 0x00000000 <- 0x00000000 => 0x00000000
+[  85.140] INFO  gpu: jurnal: pas I6/I7 ucode HS incarcat prin DMA: ok
+[  85.150] INFO  gpu: jurnal: bar0 w 0x110040: 0x00000000 <- 0x00000000 => 0x00000000
+[  85.150] INFO  gpu: jurnal: bar0 w 0x110044: 0x00000000 <- 0x00000000 => 0x00000000
+[  85.160] INFO  gpu: jurnal: bar0 w 0x110100: 0x00000010 <- 0x00000002 => 0x00000000
+[  85.370] INFO  gpu: jurnal: pas I6 FWSEC-FRTS: ok
+[  85.380] INFO  gpu: jurnal: bar0 r 0x001438 = 0x00000000
+[  85.380] INFO  gpu: jurnal: bar0 r 0x1fa828 = 0x01ffee00
+[  85.390] INFO  gpu: jurnal: bar0 r 0x1fa824 = 0x01ffe000
+[  85.390] INFO  gpu: jurnal: pas i6-fwsec-frts: ok
+[  85.400] INFO  gpu: jurnal: bar0 r 0x001438 = 0x00000000
+[  85.400] INFO  gpu: jurnal: bar0 r 0x1fa828 = 0x01ffee00
+[  85.410] INFO  gpu: jurnal: bar0 r 0x1fa824 = 0x01ffe000
+[  85.410] INFO  gpu: jurnal: pas i6-wpr2-citit: ok
+[  85.470] INFO  gpu: jurnal: pas I4: booter_load-570.144: ok
+[  85.520] INFO  gpu: jurnal: pas I4: booter_unload-570.144: ok
+[  85.570] INFO  gpu: jurnal: pas I4: bootloader-570.144: ok
+[  94.950] INFO  gpu: jurnal: pas I4: gsp-570.144: ok
+[  94.960] INFO  gpu: jurnal: bar0 r 0x824148 = 0x00000001
+[  94.970] INFO  gpu: jurnal: pas i7-booter-gsp: ESEC
+[  94.970] INFO  gpu: jurnal: text motivul esecului = "argument invalid: I7: zona DMA"
+[  94.980] INFO  gpu: jurnal: cfg  w 0x004: 0x00100007 <- 0x00000003 => 0x00100003
+[  94.980] INFO  gpu: jurnal: pas bus-master-oprit: ok
+[  94.990] INFO  gpu: jurnal: nota: tur de citire (C-54): incepe, 0 scrieri permise
+[  94.990] INFO  gpu: jurnal: pas nivel0: configuratie: ok
+[  95.000] INFO  gpu: jurnal: bar0 r 0x000000 = 0xb74000a1
+[  95.000] INFO  gpu: jurnal: bar0 r 0x000a00 = 0x174a1000
+[  95.010] INFO  gpu: jurnal: pas nivel0: BOOT_0/BOOT_42: ok
+[  95.010] INFO  gpu: jurnal: bar0 r 0x118128 = 0x00008b8f
+[  95.020] INFO  gpu: jurnal: bar0 r 0x118234 = 0x000003ff
+[  95.020] INFO  gpu: jurnal: pas I2: GFW_BOOT: ok
+[  95.030] INFO  gpu: jurnal: bar0 r 0x300000 = 0xeb7faa55
+[  95.030] INFO  gpu: jurnal: pas I3: VBIOS prin PROM: ok
+[  95.040] INFO  gpu: jurnal: pas I3: descriptorul FWSEC: ok
+[  95.040] INFO  gpu: jurnal: bar0 r 0x8241e0 = 0x00000003
+[  95.050] INFO  gpu: jurnal: pas I6 pregatire: semnatura FWSEC aleasa (doar citire): ok
+[  95.050] INFO  gpu: jurnal: bar0 r 0x1183a4 = 0x00002000
+[  95.060] INFO  gpu: jurnal: bar0 r 0x1fa828 = 0x01ffee00
+[  95.070] INFO  gpu: jurnal: bar0 r 0x1fa824 = 0x01ffe000
+[  95.070] INFO  gpu: jurnal: nota: I6: WPR2 deja ridicat (FWSEC a rulat dupa pornire): trebuie pornire rece
+[  95.080] INFO  gpu: jurnal: pas I6 pregatire (doar citire): ESEC
+[  95.080] INFO  gpu: jurnal: nota: tur de citire (C-54): gata, 0 scrieri
+[  95.080] INFO  gpu: jurnal: bar0 r 0x001438 = 0x00000000
+[  95.090] INFO  gpu: jurnal: bar0 r 0x1fa828 = 0x01ffee00
+[  95.090] INFO  gpu: jurnal: bar0 r 0x1fa824 = 0x01ffe000
+[  95.100] INFO  gpu: jurnal: pas tur-dupa: ok
+[  95.100] INFO  gpu: jurnal: nota: lant (C-54): oprit; vezi pasul cu ok=false
+[  95.340] INFO  gpu: gpu0: varianta I8 implicita: 1 (rpc-inainte)
+[  95.340] INFO  gpu: gpu0: optiune I9: c135 (C-135, SIMULARE testata; pe placa doar cu Adrian) - direct forma B; N: canal fara notificator de erori; F (doar daca jetonul lui N e refuzat): canal cu id ales de noi + jeton calculat
+[  95.350] INFO  gpu: gpu0: 65:00.0 GeForce RTX 3070 Ti (BAR0 0xd7000000), cyber-gpu 5cfb7fa
+[  95.350] INFO  gpu: gpu0: FWSEC in VBIOS: descriptor v3 la PROM 0x41208, ucode_id 9, 3 semnaturi (masca 0x0007), 59904 octeti
+[  95.360] INFO  gpu: gpu0: siguranta FWSEC 0x8241e0: versiunea 2 -> semnatura 2 din VBIOS
+[  95.360] INFO  gpu: gpu0: VRAM 8192 MiB; FRTS 0x1ffe00000..0x1fff00000
+[  95.370] INFO  gpu: gpu0: WPR2 coborat (pornire rece): bun
+[  95.370] INFO  gpu: gpu0: criteriul I6-citire: TRECE
+[  95.370] INFO  gpu: gpu0: Bus Master pornit (COMMAND 0x0003 -> 0x0007)
+[  95.380] INFO  gpu: gpu0: pasul 2: FWSEC copiat din VBIOS in RAM cu semnatura 2 si comanda FRTS: 0xea00 octeti (234 blocuri de 256 B); nimic scris in placa
+[  95.380] INFO  gpu: gpu0: zona DMA: 0xea00 octeti la adresa fizica 0x24dd000 (sub 4 GiB, recitita)
+[  95.390] INFO  gpu: gpu0: pas I6 FWSEC-FRTS: ok; WPR2 0x1ffe00000..0x1fff00000 (= regiunea FRTS)
+[  95.390] INFO  gpu: gpu0: WPR2 citit dupa I6: LO 0x01ffe000 HI 0x01ffee00 (capat: ultimul bloc de 128 KiB) = 0x1ffe00000..0x1fff00000
+[  95.400] INFO  gpu: gpu0: pas i6-wpr2-citit: WPR2 0x1ffe00000..0x1fff00000 = regiunea FRTS ceruta (capat: ultimul bloc de 128 KiB)
+[  95.400] INFO  gpu: gpu0: I7: cele 4 fisiere GSP 570.144 de pe stick verificate (SHA-256)
+[  95.400] INFO  gpu: gpu0: I7 pregatire: GSP-RM .fwimage 62052 KiB, semnatura 4096 B, bootloader 24576 B, Booter 60416 B (siguranta SEC2 ucode 3 = versiunea 1)
+[  95.410] INFO  gpu: gpu0: I7 zona DMA: nu exista 62 MiB contigui intre 16 MiB si 4 GiB; nimic scris in placa
+[  95.420] INFO  gpu: gpu0: Bus Master oprit la loc (COMMAND 0x0003, ca inainte)
+[  95.420] INFO  gpu: fapt pci.id = 10de:2482
+[  95.420] INFO  gpu: fapt pci.subsistem = 1043:8813
+[  95.430] INFO  gpu: fapt pci.clasa = 030000
+[  95.430] INFO  gpu: fapt pci.command = 0x0003
+[  95.430] INFO  gpu: fapt pci.bus_master = nu
+[  95.440] INFO  gpu: fapt pci.stare = D0
+[  95.440] INFO  gpu: fapt pci.bar0 = 0xd7000000 mem
+[  95.450] INFO  gpu: fapt pci.bar1 = 0xc0000000 mem 64b prefetch
+[  95.450] INFO  gpu: fapt pci.bar3 = 0xd0000000 mem 64b prefetch
+[  95.450] INFO  gpu: fapt pci.bar5 = 0xb000 io
+[  95.460] INFO  gpu: fapt pci.legatura = gen3 x16 (max gen4 x16)
+[  95.460] INFO  gpu: fapt pci.legatura.port = gen3 x16 (max gen3 x16) la 64:00.0 8086:2030
+[  95.470] INFO  gpu: fapt pci.legatura.cauza = SlotSlow: slotul e de generatie mai veche decat placa: niciun slot al acestui calculator nu ajuta; plafon azi 15.75 GB/s, cel mai bun comun 15.75 GB/s
+[  95.470] INFO  gpu: fapt bar0.0x000000 = 0xb74000a1
+[  95.480] INFO  gpu: fapt bar0.0x000a00 = 0x174a1000
+[  95.480] INFO  gpu: fapt chip.nume = GA104
+[  95.490] INFO  gpu: fapt chip.consecvent = da
+[  95.490] INFO  gpu: fapt gfw.progres = 0xff
+[  95.490] INFO  gpu: fapt gfw.runde = 1
+[  95.500] INFO  gpu: fapt bar0.0x118128 = 0x00008b8f
+[  95.500] INFO  gpu: fapt vbios.ifr = nu
+[  95.500] INFO  gpu: fapt vbios.imagini = 4
+[  95.510] INFO  gpu: fapt vbios.imagine0 = 0x00000 tip 0x00 65024 octeti 10de:2482
+[  95.510] INFO  gpu: fapt vbios.imagine1 = 0x0fe00 tip 0x03 83968 octeti 10de:2482
+[  95.520] INFO  gpu: fapt vbios.imagine2 = 0x24600 tip 0xe0 22016 octeti 10de:2200
+[  95.520] INFO  gpu: fapt vbios.imagine3 = 0x29c00 tip 0xe0 386048 octeti 10de:2200
+[  95.520] INFO  gpu: fapt vbios.bit = 0x1b0 17
+[  95.530] INFO  gpu: fapt vbios.bit.jetoane = 0x32v1 0x42v2 0x43v2 0x44v1 0x49v1 0x4dv2 0x4ev0 0x50v2 0x53v2 0x54v1 0x55v1 0x56v1 0x78v1 0x64v1 0x70v2 0x75v1 0x69v2
+[  95.540] INFO  gpu: fapt vbios.versiune = 94.04.65.00.3e
+[  95.540] INFO  gpu: fapt fwsec.pmu = 0x87ecb
+[  95.540] INFO  gpu: fapt fwsec.aplicatii = 0x01 0x00 0x00 0x00 0x00 0x07 0x08 0x00 0x45 0x85 0x49 0x89 0x00 0x00 0x00 0x00
+[  95.550] INFO  gpu: fapt fwsec.descriptor = v3 la 0x41208 antet 0x4ac ucode 0xea00 imem 0xe200 dmem 0x800
+[  95.550] INFO  gpu: fapt fwsec.semnaturi = 3 masca 0x0007 motoare 0x0400 ucode_id 9
+[  95.560] INFO  gpu: fapt i6.siguranta = 0x8241e0 versiunea 2 semnatura 2
+[  95.560] INFO  gpu: fapt i6.vram = 8192 MiB
+[  95.560] INFO  gpu: fapt i6.wpr2 = RIDICAT 0x1ffe00000..0x1ffee0000
+[  95.570] INFO  gpu: fapt i6.pregatire = nu
+[  95.570] INFO  gpu: fapt i6.trece = da (WPR2 = regiunea FRTS ceruta, capat: ultimul bloc de 128 KiB)
+[  95.580] INFO  gpu: fapt i6.wpr2.etapa = FRTS (dupa I6)
+[  95.580] INFO  gpu: fapt bar0.0x000000 = 0xb74000a1
+[  95.580] INFO  gpu: fapt bar0.0x000a00 = 0x174a1000
+[  95.590] INFO  gpu: fapt bar0.0x118128 = 0x00008b8f
+[  95.590] INFO  gpu: fapt bar0.0x118234 = 0x000003ff
+[  95.600] INFO  gpu: fapt bar0.0x8241e0 = 0x00000003
+[  95.600] INFO  gpu: fapt bar0.0x1183a4 = 0x00002000
+[  95.610] INFO  gpu: fapt bar0.0x1fa828 = 0x01ffee00
+[  95.610] INFO  gpu: fapt bar0.0x1fa824 = 0x01ffe000
+[  95.610] INFO  gpu: gpu0: tur de citire (C-54): 47 fapte, 9 citiri jurnalizate
+[  95.620] INFO  gpu: gpu0: lantul pasilor (C-54):
+[  95.620] INFO  gpu: gpu0: pregatire-i6: TRECE
+[  95.630] INFO  gpu: gpu0: bus-master-pornit: TRECE
+[  95.630] INFO  gpu: gpu0: i6-fwsec-frts: TRECE
+[  95.630] INFO  gpu: gpu0: i6-wpr2-citit: TRECE
+[  95.640] INFO  gpu: gpu0: i7-booter-gsp: ESUAT: argument invalid: I7: zona DMA
+[  95.640] INFO  gpu: gpu0: i7-citit: sarit (lantul s-a oprit inainte)
+[  95.650] INFO  gpu: gpu0: i8-gsp-init: sarit (lantul s-a oprit inainte)
+[  95.650] INFO  gpu: gpu0: i8e-golden: sarit (lantul s-a oprit inainte)
+[  95.660] INFO  gpu: gpu0: i9-canal-lucru: sarit (lantul s-a oprit inainte)
+[  95.660] INFO  gpu: gpu0: i10-add64: sarit (lantul s-a oprit inainte)
+[  95.660] INFO  gpu: gpu0: i10-cost-lansare: sarit (lantul s-a oprit inainte)
+[  95.670] INFO  gpu: gpu0: i11-copiere: sarit (lantul s-a oprit inainte)
+[  95.670] INFO  gpu: gpu0: i12-q8-matvec: sarit (lantul s-a oprit inainte)
+[  95.680] INFO  gpu: gpu0: i13-strat: sarit (lantul s-a oprit inainte)
+[  95.680] INFO  gpu: gpu0: i14-simbol: sarit (lantul s-a oprit inainte)
+[  95.690] INFO  gpu: gpu0: bus-master-oprit: TRECE
+[  95.690] INFO  gpu: gpu0: tur-dupa: TRECE
+[  95.690] INFO  gpu: gpu0: lant: oprit la i7-booter-gsp: argument invalid: I7: zona DMA; 722 scrieri; pasii de curatare au rulat
+[  95.700] INFO  gpu: gpu0: jurnalul pe loc: /disk/raport/gpu-jurnal-046.txt (790 randuri, fiecare scris pe loc)
+[  95.700] INFO  gpu: gpu0: jurnalul pe discul propriu: copiat pe stick pentru trimite: /usb/raport/gpu-jurnal-556.txt (58834 octeti)
+[  95.710] INFO  gpu: gpu0: rezultat lant: oprit la i7-booter-gsp (722 scrieri)
+[  95.710] INFO  gpu: kronos --gpu: stiva firului lantului: 11 KiB folositi din 256 KiB
+[  96.020] INFO  proces: firul 13 a iesit cu codul 0
+[  96.030] INFO  pe parcurs: test-placa nr. 1: testul s-a intors (kronos: lant: gpu0: rezultat lant: oprit la i7-booter-gsp (722 scrieri); #513 NU a rulat pe placa (vezi randurile kronos de mai sus); antrenare mini pe p [...]
+[  96.490] INFO  pe parcurs: test-placa nr. 1: copia raportului scrisa (/usb/raport/ciclu-auto-20261217-0845.txt); trimit rapoartele in hub (P6-444)
+[  96.940] INFO  drepturi: gh-trimite a cerut /usb/github.token
+[ 103.420] INFO  proces: firul 15 a iesit cu codul 0
+[ 103.420] INFO  trimite: gh-trimite --rapoarte a iesit cu codul 0
+[ 118.300] INFO  proces: firul 9 a iesit cu codul -9
+[ 118.530] INFO  drepturi: agent a cerut /usb/github.token
+[ 119.150] INFO  drepturi: agent a cerut /usb/claude.cheie
+[ 124.600] INFO  drepturi: gh-ia a cerut /usb/github.token
+[ 125.160] INFO  proces: firul 18 a iesit cu codul 0
+[ 133.640] INFO  proces: firul 16 a iesit cu codul 0
+
+== sfarsit ==
+
+REZULTAT: 5 rulate, 0 refuzate, 131 s; teste pe placa pornite: 1
