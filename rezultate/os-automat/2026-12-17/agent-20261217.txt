@@ -37,3 +37,14 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
 
 **In rest:** gh-ia a citit tokenul GitHub la fiecare 2 minute si s-a terminat de fiecare data normal (codul 0). Nu apar erori sau avertismente.
 
+2026-12-17 06:39 tura 1
+**Acum ruleaza:** lista automata, pasul 2 din 4: testul placii, programat la 20.000 de pasi (lot 6, punct de control la 5.000). Calculatorul e pornit de doar 6,5 secunde, deci nu exista inca date despre pasi, viteza sau pierderi.
+
+**Memorie:** aproape toata e libera (~130 GB). Sistemul foloseste ~50 MB.
+
+**Temperatura:** nu apare in date.
+
+**Retea:** merge (100 Mb/s, 75 de pachete trimise si 75 primite). In jurnal scrie ca placa de retea nu a confirmat pornirea completa ("LAN_INIT_DONE nu a venit"), desi functioneaza. Pasii de pornire ai acestei placi sunt testati doar pe model, nu pe calculator real.
+
+**Fara erori sau avertismente.** Cititorul de carduri gol a fost sarit normal. Oprirea de urgenta e activa, cu limita de 2 ore.
+
