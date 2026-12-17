@@ -493,3 +493,32 @@ Nu apar erori sau avertismente noi.
 
 **Abateri:** nu apar erori sau avertismente. Placa e usor franata, dar nu din cauza temperaturii, probabil din cauza limitei de putere. Jurnalul nu arata inca pasul atins, viteza sau pierderile testului.
 
+2026-12-17 22:00 tura 141
+**Ce ruleaza:** lista automata e la testul 5 din 6, un test pe placa video planificat pentru 72.819 pasi (lot 6). Jurnalul nu arata inca pasul atins, viteza sau pierderile.
+
+**Placa video:** 66,8 °C, nucleu ocupat 99% la 1920 MHz, memoria placii ocupata 72% la 9501 MHz, stare de performanta maxima (P0).
+
+**Consum:** 280,6 W din limita de 290 W. Placa e franata usor, dar nu din cauza temperaturii.
+
+**Calculator:** pornit de aproximativ 4 ore si 56 de minute. Memorie folosita 5,2 GB, libera aproximativ 122,5 GB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment in randurile noi. Fisierul cu lucrari e gol, ceea ce e normal.
+
+2026-12-17 22:10 tura 146
+**Ce ruleaza:** lista automata este la pasul 5 din 6, un test pe placa video care are de facut 72.819 pasi, cu loturi de 6. Raportul se scrie in /usb/auto/raport-20261217-1703.txt.
+
+**Cifre:** calculatorul merge de aproximativ 5 ore si 7 minute. Memoria folosita este de circa 5,2 GB, iar libera de circa 122 GB. Reteaua este conectata la 100 Mb/s. In datele primite nu apar viteza, pierderile, temperatura sau cati pasi s-au facut pana acum.
+
+**Abateri:** nu apare nicio eroare si niciun avertisment. Jurnalul arata doar mesaje obisnuite de la placa video, care se repeta regulat la cateva sutimi de secunda.
+
+2026-12-17 22:21 tura 151
+**Ce ruleaza:** lista automata e la pasul 5 din 6, testul placii video (72.819 pasi, lot 6). Calculatorul e pornit de circa 5 ore si 17 minute. Nu sunt lucrari in /usb/lucrari.
+
+**Placa video:** 66,6 °C, nucleu la 1935 MHz, memorie la 9501 MHz, stare P0 (performanta maxima). Nucleul e ocupat 99%, memoria 70%.
+
+**Putere:** 280 W din limita de 290 W. Placa e aproape de plafon. Ultima masca a motivelor de incetinire este 0x4, care nu e termica (cele termice ar fi 0x20/0x40).
+
+**Memoria calculatorului:** aproximativ 5,2 GB folositi, 122,5 GB liberi. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente, doar mesaje obisnuite. Viteza si pierderile testului nu apar in aceste randuri.
+
