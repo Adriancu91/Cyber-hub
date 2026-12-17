@@ -387,6 +387,10 @@ pub trait Pagina {
     fn computed_style(&mut self, _el: Node, _property: &str) -> Option<String> {
         None
     }
+    /// The same for a pseudo-element (`pseudo` = `::before`, `::after`, `::marker`…); `None` = it has none.
+    fn pseudo_style(&mut self, _el: Node, _pseudo: &str, _property: &str) -> Option<String> {
+        None
+    }
     /// The style that the animations of scripts (`element.animate()`) give an element in this moment, as in a `style`
     /// attribute (`opacity: 0.4; transform: translate(3px, 0px)`); "" = none any more. It is stronger than all the sheets
     /// and the attribute, but not than `!important`. `computed_style` answers without it.

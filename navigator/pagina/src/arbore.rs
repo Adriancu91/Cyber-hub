@@ -955,6 +955,15 @@ impl Pagina for Arbore {
             self.styles.forbidden.push(el);
         }
     }
+    fn pseudo_style(&mut self, el: Node, pseudo: &str, property: &str) -> Option<String> {
+        if !self.world.styled {
+            return None;
+        }
+        let mut styles = core::mem::take(&mut self.styles);
+        let v = styles.pseudo(self, el, pseudo, property);
+        self.styles = styles;
+        v
+    }
     fn computed_style(&mut self, el: Node, property: &str) -> Option<String> {
         if !self.world.styled {
             return None;
