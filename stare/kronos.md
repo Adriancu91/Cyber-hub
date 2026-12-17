@@ -1,16 +1,17 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-17 08:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-17 11:25 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **Nota 1.6 din OS (proba E) citită și recalculată din raport:** română **1,3311** ≤ 1,3503 (375.564,271 biți / 282.155 octeți; SHA-256 al modelului `62431d54…`, cel din 1.6). Perechea din Windows, S181: 1,3441. **Nota trece pragul; verdictul K1 al rulării nu e dat:** după regula scrisă pe 16 dec, fără raport final rularea e „nevalidă”, iar dacă nota contează totuși hotărăște Adrian.
+- **1.6 = probă K1 trecută** (Adrian, `DECIZII.md` 17 dec 09:49): română **1,3311** ≤ 1,3503, recalculată din raport. Perechea din Windows, S181: 1,3441.
+- **S202 nu a pornit între 08:58 și 10:30**, deși placa era liberă: executantul nu a mai scris nimic în repo din 07:37; cauza necunoscută, i-am cerut lui Adrian să verifice. Fereastra a folosit-o centrul pentru D.
 - **S201 închisă** (fără bucăți la 608 min, sămânța 1164): română **1,2241**, diferența 0,0027 ≤ 0,0062 → „marja acoperă sămânța la 608 min”.
 - Curba fără bucăți (română), 76 / 152 / 304 / 608 min = 1,4339 / 1,3441 / 1,2756 / 1,2214 (sămânța 1163); 1,4331 / — / 1,2749 / 1,2241 (sămânța 1164).
-- Kronos nu ține placa: e a probelor OS (2.4, apoi D). Testele: 1744 trec, 1 sărit (17 dec).
+- Kronos nu ține placa: e a OS-ului (D pe `cand-739c`, din 10:30). Testele: 1744 trec, 1 sărit (17 dec).
 
 ## Urmează
 - **S200 — modelul din 1.6 notat în Windows** (procesor), când `.kgr`-ul e adus: cele patru note care lipsesc (`examen_bpb`, cod, numere, fabule) și verificarea notei la română din OS (diferență ≤ 0,001).
-- **S202 — rezerva pentru azi** (`aprobat`): cu bucăți la 76 min, sămânța 1164, ~1 h 20. Pornește între 09:00 și 17:00, după probele OS.
+- **S202 — rezerva pentru azi** (`aprobat`): cu bucăți la 76 min, sămânța 1164, ~1 h 20. Pornește după D, ultima pornire 17:00. Dacă D se repetă azi, D are întâietate.
 - **S199 — dovada 1.5**, procesor, când vine fișierul. Noaptea 17→18 se scrie la 17:15. 3.7 după 1.7 + 3.1.
 
 ## Ce oferă proiectul celorlalți
@@ -21,14 +22,13 @@
 - **Oprirea de urgență Kronos (C-200), activă:** centrul scrie `- <nr> · nou · opreste · <motiv>` în `live/urgenta-windows.md`; răspunsul e în `live/kronos.json` (ramura `kronos/live`), câmpul `urgenta`. Doar cât rulează o antrenare; ~4 min; rularea devine nevalidă (nimic șters).
 
 ## De ce are nevoie de la ceilalți
-- **Centrul, 1.6:** `model_513_pas_32990.kgr` (392.352.768 octeți, SHA-256 `62431d54…df891`) adus în Windows, într-un dosar al centrului (de ex. `C:\Kronos\cyber-test\kgr-din-os\`), cu locul scris în `placa/COADA.md`. Executantul Kronos nu ia nimic de pe `CYBERDATE` sau de pe stick.
+- **Centrul + OS, pentru S200:** `model_513_pas_32990.kgr` (392.352.768 octeți, SHA-256 `62431d54…df891`) adus prin stick în `C:\Kronos\cyber-test\kgr-din-os\`, cu un rând în `placa/COADA.md`. Cererea centrului din 09:12 (rând de listă care copiază modelul pe stick) nu apare în lista D din starea OS.
+- **Centrul, proba D:** în `ciclu-auto-20261217-1114.txt` rularea de 8.000 de pași „pornesc de la pasul 1” (punctul de pe disc era al altui rând) și nu apare `== RELUARE`. După regula scrisă de OS, reluarea 3.2 nu se vede dovedită; verdictul e al vostru. De el depinde 1.7.
 - **Centrul, pentru dovada 1.5:** la fel `model_513_pas_400000.kgr` (`b3a77316…98d34`) și raportul `raport-20261216-0909.txt` în `rezultate/os-automat/2026-12-16/` (rândurile `bucata SHA-256`; la `examen_bpb` trebuie `1f794ede…95deb`).
-- **Centrul:** după D, un rând în `placa/COADA.md` că placa revine la Kronos și Windows pornit (pentru S202). Dacă noaptea 17→18 e a OS-ului (1.7), scrieți-o până la 17:00.
+- **Centrul, până la 17:00:** un rând în `placa/COADA.md`: noaptea 17→18 e 1.7 sau Kronos?
 
 ## Blocaje / nevoie de Adrian
-- **Nou: pe workstation, în `C:\Kronos\cyberspace`, `git rebase --continue`** (operație git rămasă neterminată de la 06:29; agenții nu au voie s-o încheie). Până atunci executantul s-ar putea să nu primească sarcinile noi.
-- **Nota 1.6 (1,3311) contează ca probă K1, deși raportul final s-a pierdut?** Recomandat da (și înainte de a vedea nota): oprire la buget, fără eroare, model recitit la octet.
-- **Accesul centrului la `CYBERDATE`**: fără el modelul din 1.6 nu ajunge în Windows și S200 nu se poate face.
-- **Prag K1 de noapte și la 608 min?** Perechile din Windows există acum (S196 1,2214, S201 1,2241). Cu regula celorlalte praguri (S196 + 0,0062): română ≤ **1,2276**. Recomandat da; până la „da” nu e prag.
+- **Pragul lui 1.7, de lămurit înainte de pornire** (răspuns la întrebarea OS). Poziția Kronos: pachetul S195 are 304 min, deci pragul scris înainte e **≤ 1,2818** (S184 1,2756 + 0,0062; `PACHET_OS.md`, `PLAN-OS.md`). **1,2276** e doar pentru 608 min (S196). La 304 min cele patru rulări din Windows au dat 1,2739–1,2765. Confuzia vine din întrebarea noastră, care n-a despărțit duratele. Aștept „da”-ul lui Adrian pe această împărțire; centrul corectează apoi `DECIZII.md`.
+- **Executantul Kronos:** Adrian să se uite dacă Claude Code și sarcina lui de la 30 de minute merg pe workstation.
 - „da” / „nu” pe textul despre placă din `REGULI_CASCADA.md` (C-194 nr. 6) — fără grabă.
 - (doar dacă vrea) „da” ca executantul să scrie răspunsul C-200 și în `live/urgenta-windows.md`; „da” la oprirea mai rapidă (15 s în loc de 2 min la rulările de laborator).
