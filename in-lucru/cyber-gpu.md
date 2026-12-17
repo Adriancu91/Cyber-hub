@@ -1,1 +1,1 @@
-ocupat · început 2026-12-17 09:06 · sarcina: verdictele G1 (proba F, cand-739b) și 2.4 repetată (cand-708f) · estimat gata: 10:36
+liber · terminat 2026-12-17 09:12 (sesiunea 468) · următorul pas: 1.9, loturile pe bucăți prin RAM (SIMULARE); verdictul pe 1.7 când vine
