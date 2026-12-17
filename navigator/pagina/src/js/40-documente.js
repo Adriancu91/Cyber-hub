@@ -249,7 +249,6 @@ class Document extends Node {
   hasFocus() { return !!D(this).view; }
   get designMode() { return D(this).design ?? 'off'; }
   set designMode(v) { const t = lower(str(v)); if (t === 'on' || t === 'off') D(this).design = t; }
-  execCommand() { D(this); return false; } queryCommandEnabled() { return false; } queryCommandState() { return false; } queryCommandSupported() { return false; } queryCommandValue() { return ''; }
   get hidden() { return !D(this).view; }
   get visibilityState() { return D(this).view ? 'visible' : 'hidden'; }
   get activeElement() { const s = D(this), a = s.active; return a && connected(a) ? retarget(a.self, this) : this.body ?? this.documentElement; }

@@ -384,6 +384,14 @@ pub trait Pagina {
     fn permission(&self, _origin: &str, _name: &str) -> u8 {
         0
     }
+    /// What the clipboard of the system holds: (MIME type, bytes), the best form first. `None` = the host has none of its own
+    /// (the pages of this engine then share one between them). Types: `text/plain` (UTF-8), `text/html`, `image/png`,
+    /// `image/svg+xml`, `web …` (kept between pages only).
+    fn clipboard(&self) -> Option<Vec<(String, Vec<u8>)>> {
+        None
+    }
+    /// The user copied, or a page that may wrote something.
+    fn set_clipboard(&mut self, _parts: Vec<(String, Vec<u8>)>) {}
     /// Scroll position of an element (`None` = the page; the document of a frame = that frame's page).
     fn scroll(&self, _el: Option<Node>) -> (f64, f64) {
         (0.0, 0.0)

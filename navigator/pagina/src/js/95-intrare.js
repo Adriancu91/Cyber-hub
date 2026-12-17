@@ -143,6 +143,7 @@ const heardOn = (target, type) => [...ancestors(target), inputView].some((n) => 
 function oldTarget(path, hit) { const t = stillShown(path) ?? hit; if (!X.lock) crossTo(oldMouse, t, (type, n, extra) => sendInput(MouseEvent, `mouse${type}`, n, mouse.x, mouse.y, extra)); return t && connected(S(t)) ? t : null; }
 const BUTTONS = [1, 4, 2, 8, 16];
 function inputMouse(type, node, x, y, button) {
+  if ((X.drag || X.mayDrag) && dragMouse(type, node, x, y, button)) return true;
   const p = mouse, lock = X.lock, dx = x - p.x, dy = y - p.y;
   let hit = node === null && type === 'leave' ? null : inputTarget(lock ? lock.s.self : node);
   if (!lock || type === 'move') { p.x = x; p.y = y; }
@@ -157,6 +158,7 @@ function inputMouse(type, node, x, y, button) {
     if (target) sendPointer(p, 'pointermove', target, move);
     const t = oldTarget(path, hit);
     if (t && !p.quiet) sendInput(MouseEvent, 'mousemove', t, lock ? lock.x : x, lock ? lock.y : y, move);
+    if (p.buttons & 1) pickText('move', t, x, y, 1);
     return true;
   }
   const at = lock ?? p;
@@ -177,12 +179,13 @@ function inputMouse(type, node, x, y, button) {
     p.downs.set(button, ancestors(t));
     // (What a label is for looks pressed with it.)
     hFull('pressed', ...p.downs.get(button).filter((n) => S(n).k === ELEMENT).flatMap((n) => { const c = S(n).local === 'label' && S(n).ns === HTML ? n.control : null; return c ? [S(n).id, S(c).id] : [S(n).id]; }));
-    if (!p.quiet && sendInput(MouseEvent, 'mousedown', t, at.x, at.y, { button, detail: clicked.count }) && button === 0) { focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) pickLine(t, at.y); }
+    if (!p.quiet && sendInput(MouseEvent, 'mousedown', t, at.x, at.y, { button, detail: clicked.count }) && button === 0) { focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) { pickLine(t, at.y); if (!pressForDrag(t, at.x, at.y)) pickText('down', t, at.x, at.y, clicked.count); } }
     return true;
   }
   p.buttons &= ~bit;
   const last = p.buttons === 0, quiet = p.quiet;
   if (last) hFull('pressed');
+  if (button === 0) pickText('up');
   if (target) {
     if (last) lightDismiss('up', S(target));
     sendPointer(p, last ? 'pointerup' : 'pointermove', target, { button });
@@ -306,6 +309,7 @@ function escapeOut(type) {
   return (X.escaped = (full && leaveAllFull(top)) || free);
 }
 function inputKey(type, key, code) {
+  if (key === 'Escape' && X.drag) { endDrag(null, true); return true; }
   if (key === 'Escape' && X.openUsed && escapeOut(type)) return true;
   if (type === 'down' && key !== 'Escape') userPressed((X.focused && X.focused.view) || win);
   if (MODIFIER_KEYS[key]) held[MODIFIER_KEYS[key]] = type === 'down';
@@ -321,11 +325,13 @@ function inputKey(type, key, code) {
   }
   if (!fire('keydown')) return false;
   const typed = key.length === 1 || key === 'Enter';
-  if (held.ctrlKey || held.metaKey || held.altKey) return true;
+  if (held.ctrlKey || held.metaKey) { if (shortcut(d, key)) return true; } 
+  if ((held.ctrlKey || held.metaKey || held.altKey) && !['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) return true;
   if (typed) { const c = key === 'Enter' ? 13 : key.codePointAt(0); if (!fire('keypress', { charCode: c, keyCode: c, which: c })) return false; }
   const t = target();
   // (Behind an open dialog nothing has the focus: the key still closes it.)
   if (key === 'Escape') { closeTop(d); return true; }
+  if (key !== 'Tab' && editKey(d, key)) return true;
   if (!branded(t) || S(t).k !== ELEMENT) return true;
   if (key === ' ' && ['button', 'input', 'summary'].includes(S(t).local) && S(t).ns === HTML && !isEditable(S(t))) { X.spaceOn = S(t); if (!isDisabled(S(t))) { hFull('pressed', ...ancestors(t).filter((x) => S(x).k === ELEMENT).map((x) => S(x).id)); } }
   keyDefault(S(t), t, key);
@@ -356,8 +362,8 @@ function keyDefault(s, self, key) {
   const [a, b] = s.selection ?? [value.length, value.length];
   let next, at, kind, data = null;
   if (key.length === 1 || key === 'Enter') { data = key === 'Enter' ? null : key; kind = key === 'Enter' ? 'insertLineBreak' : 'insertText'; next = value.slice(0, a) + (data ?? '\n') + value.slice(b); at = a + 1; }
-  else if (key === 'Backspace') { if (a === b && a === 0) return; const from = a === b ? a - 1 : a; kind = 'deleteContentBackward'; next = value.slice(0, from) + value.slice(b); at = from; }
-  else if (key === 'Delete') { if (a === b && b === value.length) return; kind = 'deleteContentForward'; next = value.slice(0, a) + value.slice(a === b ? b + 1 : b); at = a; }
+  else if (key === 'Backspace') { if (a === b && a === 0) return; const word = a === b && (held.ctrlKey || held.altKey), from = a !== b ? a : word ? a - (/(?:[^\s]+\s*|\s+)$/.exec(value.slice(0, a))?.[0].length ?? 1) : a - letters(value, a, true); kind = word ? 'deleteWordBackward' : 'deleteContentBackward'; next = value.slice(0, from) + value.slice(b); at = from; }
+  else if (key === 'Delete') { if (a === b && b === value.length) return; const word = a === b && (held.ctrlKey || held.altKey), to = a !== b ? b : word ? b + (/^(?:\s*[^\s]+|\s+)/.exec(value.slice(b))?.[0].length ?? 1) : b + letters(value, b, false); kind = word ? 'deleteWordForward' : 'deleteContentForward'; next = value.slice(0, a) + value.slice(to); at = a; }
   else return;
   const max = number ? -1 : parseInt(hAttr(s.id, 'maxlength'), 10);
   // What cannot be a part of a number is not taken.

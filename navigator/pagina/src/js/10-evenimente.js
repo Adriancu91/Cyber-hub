@@ -240,7 +240,14 @@ const KeyboardEvent = eventClass('KeyboardEvent', UIEvent, [
   },
 }, { constants: { DOM_KEY_LOCATION_STANDARD: 0, DOM_KEY_LOCATION_LEFT: 1, DOM_KEY_LOCATION_RIGHT: 2, DOM_KEY_LOCATION_NUMPAD: 3 } });
 const InputEvent = eventClass('InputEvent', UIEvent, [['data', 'strOrNull', null], ['isComposing', 'bool', false], ['inputType', 'str', ''], ['dataTransfer', 'any', null]],
-  { getTargetRanges() { S(this); return []; } });
+  { getTargetRanges() { const s = S(this); return (s.ranges ?? s.targetRanges ?? []).slice(); } });
+{
+  // (`targetRanges` is only for the constructor: it has no property of its own.)
+  const spec = eventSpecs.get(InputEvent);
+  spec.keys.push('targetRanges');
+  spec.state.ranges = null;
+  spec.convert.targetRanges = (v) => { const l = [...v]; for (const r of l) if (!(r instanceof StaticRange)) throw new TypeError('not a StaticRange'); return l; };
+}
 const CompositionEvent = eventClass('CompositionEvent', UIEvent, [['data', 'str', '']], {
   initCompositionEvent(type, bubbles = false, cancelable = false, view = null, data = '') {
     if (arguments.length < 1) few(1, arguments.length);

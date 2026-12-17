@@ -51,11 +51,23 @@ const VENDOR: &str = r#"
   // (A real driver is another program: nothing happens inside the call.)
   const soon = () => new Promise((r) => setTimeout(r, 0));
   const at = (x, y) => document.elementsFromPoint(x, y)[0] || document.documentElement;
+  // Where an element is, in the coordinates of the page's own window: the middle of what is seen of it (WebDriver, "in-view center point").
+  const spot = (el, dx, dy) => {
+    const b = el.getClientRects?.()[0], v = el.ownerDocument.defaultView;
+    if (!b || !v || (b.width === 0 && b.height === 0)) return { x: dx || 1, y: dy || 1, el };
+    const l = Math.max(0, b.left), r = Math.min(v.innerWidth, b.right), t = Math.max(0, b.top), m = Math.min(v.innerHeight, b.bottom);
+    if (r < l || m < t) return { x: dx || 1, y: dy || 1, el };
+    let x = Math.floor((l + r) / 2) + dx, y = Math.floor((t + m) / 2) + dy;
+    const hit = el.ownerDocument.elementFromPoint(x, y), in_ = x >= b.left && x < b.right && y >= b.top && y < b.bottom;
+    const to = hit && (!in_ || el.contains(hit)) ? hit : el;
+    try { for (let w = v; w !== window && w.frameElement; w = w.parent) { const f = w.frameElement, q = f.getBoundingClientRect(); x += q.left + f.clientLeft; y += q.top + f.clientTop; } } catch { /* a frame of another site */ }
+    return { x, y, el: to };
+  };
   const codes = { '\uE007': 'Enter', '\uE006': 'Enter', '\uE004': 'Tab', '\uE003': 'Backspace', '\uE008': 'Shift', '\uE009': 'Control', '\uE00A': 'Alt', '\uE00C': 'Escape', '\uE012': 'ArrowLeft',
     '\uE013': 'ArrowUp', '\uE014': 'ArrowRight', '\uE015': 'ArrowDown', '\uE017': 'Delete', '\uE00D': ' ', '\uE03D': 'Meta' };
   const key = (type, c) => { const k = codes[c] || c; I.key(type, k, k.length === 1 ? (/[a-z]/i.test(k) ? 'Key' + k.toUpperCase() : k === ' ' ? 'Space' : '') : k); };
   d.in_automation = true;
-  d.click = async (el) => { await soon(); I.mouse('move', el, 1, 1, 0); I.mouse('down', el, 1, 1, 0); I.mouse('up', el, 1, 1, 0); await tick(); };
+  d.click = async (el) => { await soon(); const p = spot(el, 0, 0); I.mouse('move', p.el, p.x, p.y, 0); I.mouse('down', p.el, p.x, p.y, 0); I.mouse('up', p.el, p.x, p.y, 0); await tick(); };
   d.send_keys = async (el, keys) => { await soon(); el.focus(); for (const c of keys) { key('down', c); key('up', c); } await tick(); };
   d.delete_all_cookies = async () => { console.log('@!cookies'); await tick(); };
   d.set_permission = async (p) => { console.log(`@!permission ${p.descriptor.name} ${p.state}`); await tick(); };
@@ -76,7 +88,7 @@ const VENDOR: &str = r#"
         if (p.el && !p.el.isConnected) p.el = p.around.find((x) => x.isConnected) || document.documentElement;
         const touch = s.parameters && s.parameters.pointerType === 'touch';
         if (a.type === 'pointerMove' || a.type === 'scroll') {
-          if (a.origin && typeof a.origin === 'object') { p.el = a.origin; p.x = a.x; p.y = a.y; } else if (a.origin === 'pointer') { p.x += a.x; p.y += a.y; } else { p.x = a.x; p.y = a.y; p.el = at(a.x, a.y); }
+          if (a.origin && typeof a.origin === 'object') Object.assign(p, spot(a.origin, a.x, a.y)); else if (a.origin === 'pointer') { p.x += a.x; p.y += a.y; } else { p.x = a.x; p.y = a.y; p.el = at(a.x, a.y); }
           p.around = []; for (let x = p.el; x; x = x.assignedSlot || x.parentNode || x.host) if (x.nodeType === 1) p.around.push(x);
           if (a.type === 'scroll') I.wheel(p.el, p.x, p.y, a.deltaX, a.deltaY);
           else if (!touch) I.mouse('move', p.el, p.x, p.y, 0);

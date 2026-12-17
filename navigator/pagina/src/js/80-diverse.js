@@ -206,32 +206,6 @@ const CSS = {
 oDefine(CSS, Symbol.toStringTag, { value: 'CSS', configurable: true });
 for (const k of ['px', 'em', 'rem', 'percent', 'vw', 'vh', 'deg', 's', 'ms', 'number']) CSS[k] = (v) => ({ value: +v, unit: k, toString: () => `${+v}${k === 'percent' ? '%' : k === 'number' ? '' : k}` });
 
-// ---- DataTransfer (drag and drop, the clipboard): the object, without anything from the system yet
-
-class DataTransferItemList {
-  constructor() { illegal(); }
-  get length() { return S(this).list.length; }
-  add(data, type = undefined) { const s = S(this); if (branded(data) && S(data).blob) s.list.push({ kind: 'file', type: S(data).type, data }); else { if (arguments.length < 2) few(2, arguments.length); const t = lower(str(type)); if (s.list.some((i) => i.kind === 'string' && i.type === t)) fail('NotSupportedError', 'The type is already there'); s.list.push({ kind: 'string', type: t, data: str(data) }); } return itemOf(s.list[s.list.length - 1]); }
-  remove(i) { S(this).list.splice(i >>> 0, 1); }
-  clear() { S(this).list.length = 0; }
-}
-idl(DataTransferItemList);
-const itemOf = (i) => (i.item ??= { kind: i.kind, type: i.type, getAsFile: () => (i.kind === 'file' ? i.data : null), getAsString(f) { if (i.kind === 'string' && f) addTimer(() => f(i.data), 0, false, []); } });
-const itemListHandler = listHandler({ items: (s) => s.list.map(itemOf) }), fileListHandler = listHandler({ items: (s) => s.items });
-const dataType = (t) => { const x = lower(str(t)); return x === 'text' ? 'text/plain' : x === 'url' ? 'text/uri-list' : x; };
-class DataTransfer {
-  constructor() { const list = []; brand(this, { list, items: makeList(DataTransferItemList.prototype, itemListHandler, { list }), drop: 'none', allowed: 'none' }); }
-  get dropEffect() { return S(this).drop; } set dropEffect(v) { const t = str(v); if (['none', 'copy', 'link', 'move'].includes(t)) S(this).drop = t; }
-  get effectAllowed() { return S(this).allowed; } set effectAllowed(v) { const t = str(v); if (['none', 'copy', 'copyLink', 'copyMove', 'link', 'linkMove', 'move', 'all', 'uninitialized'].includes(t)) S(this).allowed = t; }
-  get items() { return S(this).items; }
-  get types() { const s = S(this); return Object.freeze([...s.list.filter((i) => i.kind === 'string').map((i) => i.type), ...(s.list.some((i) => i.kind === 'file') ? ['Files'] : [])]); }
-  get files() { return makeList(FileList.prototype, fileListHandler, { items: S(this).list.filter((i) => i.kind === 'file').map((i) => i.data) }); }
-  getData(type) { if (arguments.length < 1) few(1, arguments.length); const t = dataType(type); return S(this).list.find((i) => i.kind === 'string' && i.type === t)?.data ?? ''; }
-  setData(type, data) { if (arguments.length < 2) few(2, arguments.length); const s = S(this), t = dataType(type), d = str(data); const i = s.list.findIndex((x) => x.kind === 'string' && x.type === t); if (i >= 0) s.list.splice(i, 1); s.list.push({ kind: 'string', type: t, data: d }); }
-  clearData(type = undefined) { const s = S(this), t = type === undefined ? null : dataType(type); for (let i = s.list.length - 1; i >= 0; i--) if (s.list[i].kind === 'string' && (t === null || s.list[i].type === t)) s.list.splice(i, 1); }
-  setDragImage() { S(this); }
-}
-idl(DataTransfer);
 {
   // A script may give an <input type=file> the files of a DataTransfer.
   const d = oGetDesc({

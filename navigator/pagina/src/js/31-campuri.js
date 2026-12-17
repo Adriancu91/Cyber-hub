@@ -583,6 +583,7 @@ function arrowKey(s, key) {
   }
   if ((type !== 'range' && !(type === 'number' && vertical)) || hAttr(s.id, 'readonly') !== null) return false;
   const old = s.self.value;
+  if (type === 'number' && (!dispatch(s, s.self, inputEvent(InputEvent, 'beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: 'insertReplacementText' })) || !connected(s) || !docState(s).view)) return true;
   if (stepOf(s, numericOf(s)) === null) setFieldValue(s, `${numericOf(s).read(old) + (up ? 1 : -1)}`); else stepField(s, 1, up ? 1 : -1);
   if (s.self.value !== old) tellChange(s);
   return true;

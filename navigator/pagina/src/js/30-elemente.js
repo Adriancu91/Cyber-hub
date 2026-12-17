@@ -1705,5 +1705,6 @@ function focusElement(s, doc = docState(s)) {
   if (X.spaceOn && X.spaceOn === old) { X.spaceOn = undefined; hFull('pressed'); }
   if (old) commitChange(old);
   if (old && connected(old)) { fire(old, 'blur', false, s); fire(old, 'focusout', true, s); }
+  if (s && s.ns === HTML && doc.active === s && hAttr(s.id, 'contenteditable') !== null) caretInside(s, doc);
   if (s && doc.active === s) { fire(s, 'focus', false, old); fire(s, 'focusin', true, old); }
 }

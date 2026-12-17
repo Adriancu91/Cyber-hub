@@ -314,6 +314,7 @@ function toFragment(u, replace) {
   S(history).state = null;
   doc.url = u;
   record(tabHolder(win), replace || !!S(win).initial, u, doc.id);
+  revealFor(doc);
   showTarget(doc);
   // (An entry that is new for the document is told, even if only the fragment is new; HTML 7.4.6.2.)
   dispatch(S(win), win, makeEvent(win.PopStateEvent, 'popstate', { state: null }));
@@ -528,6 +529,7 @@ oSetProto(win, Window.prototype);
 brand(win, {
   listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, tab: frame ? frame.tab ?? null : (X.tab = { tab: 0, frame: win, targetName: '', group: 0, opener: null }), worker: frame?.worker ?? null, parent: frame?.parent ?? null, ending: new Set(), registry: globalRegistry,
   api: {
+    transfer: (...a) => newTransfer(...a),
     state: pageState, report: (e, at) => reportException(e, win, at), Function, now: performanceNow, timing: (t) => addTiming(t), begins: (t, began, type) => pageBegins(t, began, type), came: (size, waits) => pageCame(size, waits), time: (name, at) => { if (at !== undefined) pageTimes()[name] = Math.max(0, at - startTime); else pageTime(name); },
     /** A script of the page, as text: where it comes from (else this page), its line there. */
     run(text, from = S(document).url, line = 1, tag = 0) { const r = X.running; X.running = win; X.depth++; try { newRealm.script(text, win, from, line, tag); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
