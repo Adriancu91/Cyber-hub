@@ -35,7 +35,16 @@ for (const k of ['touches', 'targetTouches', 'changedTouches']) {
 EVENT_INTERFACES.touchevent = TouchEvent;
 handlerAccessors(win, ['touchstart', 'touchend', 'touchmove', 'touchcancel']);
 
-const pointer = { over: null, x: 0, y: 0, down: new Map(), buttons: 0, clicks: 0, clickTime: 0, clickTarget: null, mods: {} };
+// ---- pointers (Pointer Events 3). `X.pointers`: number → { id, kind, primary, x, y, buttons, hold: the element that is to have
+// it ("pending pointer capture"), held: the one that has it now, quiet: the page wants no mouse events for this press, over:
+// what it is over, by document, downs: where each button went down }. The mouse is number 1, fingers come after it.
+
+const newPointer = (id, kind, primary) => ({ id, kind, primary, x: 0, y: 0, buttons: 0, hold: null, held: null, quiet: false, over: new Map(), doc: null, downs: new Map() });
+X.pointers ??= new Map([[1, newPointer(1, 'mouse', true)]]);
+const mouse = X.pointers.get(1);
+/** The mouse for the old events: what it is over is kept apart, because a listener may move things between the two. */
+const oldMouse = { over: new Map() };
+const clicked = { count: 0, time: 0, target: null }, held = { ctrlKey: false, shiftKey: false, altKey: false, metaKey: false };
 const alive = (t) => (t !== null && connected(S(t)) ? t : null);
 /** Something always gets the event: the element under the pointer, or the root. */
 const inputTarget = (t) => { let n = t ?? document.documentElement ?? document; while (S(n).k === ELEMENT && maybeInert(S(n)) && hParent(S(n).id) !== null) n = eventParentNode(n); inputView = windowOf(S(n)) ?? win; return n; };
@@ -44,76 +53,158 @@ let inputView = win;
 const inputEvent = (C, type, init) => (inputView === win ? makeEvent(C, type, init) : S(inputView).api.event(C.name, type, init));
 const ancestors = (t) => { const out = []; for (let n = t; n !== null; n = eventParentNode(n)) out.push(n); return out; };
 function eventParentNode(n) { const s = S(n); if (s.host) return s.host; const slot = assignedSlot(s); return slot ?? wrap(hParent(s.id)); }
+/** The first of these that is still in the page where it was. */
+const stillShown = (path) => path.find((n) => connected(S(n)) && S(n).k === ELEMENT) ?? null;
 
+/** Where the page of the document `d` (a frame) begins in the window. */
+function frameShift(d) {
+  let x = 0, y = 0;
+  for (let f = frameOf(d); f; f = frameOf(docState(f))) { const r = hRects(f.id); x += (r[0] ?? 0) + f.self.clientLeft; y += (r[1] ?? 0) + f.self.clientTop; }
+  return [x, y];
+}
 function mouseInit(x, y, extra) {
-  return { bubbles: true, cancelable: true, composed: true, view: inputView, clientX: x, clientY: y, screenX: x, screenY: y, buttons: pointer.buttons, ...pointer.mods, ...extra };
+  const d = S(S(inputView).api.document);
+  let cx = x, cy = y;
+  if (frameOf(d)) { const [a, b] = frameShift(d); cx -= a; cy -= b; }
+  return { bubbles: true, cancelable: true, composed: true, view: inputView, clientX: cx, clientY: cy, screenX: x, screenY: y, buttons: mouse.buttons, ...held, ...extra };
 }
-/** A pointer event, then the mouse event that goes with it. Returns false when one of them was canceled. */
-function mousePair(target, type, init, kind = 'mouse') {
-  const s = S(target), p = inputEvent(PointerEvent, `pointer${type}`, { ...init, pointerId: 1, pointerType: kind, isPrimary: true, pressure: pointer.buttons ? 0.5 : 0 });
-  if ((type === 'down' || type === 'up') && s.id !== undefined) lightDismiss(type, s);
-  const a = dispatch(s, target, p);
-  return dispatch(s, target, inputEvent(MouseEvent, `mouse${type}`, init)) && a;
+/** Sends one event to `target`, in its window. False = canceled. */
+function sendInput(C, type, target, x, y, extra) { inputView = windowOf(S(target)) ?? win; return dispatch(S(target), target, inputEvent(C, type, mouseInit(x, y, extra))); }
+const sendPointer = (p, type, target, extra) => {
+  const e = { buttons: p.buttons, button: -1, pointerId: p.id, pointerType: p.kind, isPrimary: p.primary, pressure: p.buttons ? 0.5 : 0, ...extra };
+  // A caught mouse stays where it was.
+  const l = p.id === 1 ? X.lock : null;
+  return sendInput(PointerEvent, type, target, l ? l.x : p.x, l ? l.y : p.y, e);
+};
+
+/** The pointer (or the old mouse) is over `target` now (null = over nothing): "out", "leave", "over", "enter", in each document on the
+ *  way. `o` = { over: document → { at, in: the elements entered } }; `send(type, node, extra)`. */
+function crossTo(o, target, send) {
+  const now = new Map(), edge = { bubbles: false, cancelable: false, composed: false };
+  for (let n = target; n !== null; ) { const d = docState(S(n)); now.set(d, n); n = frameOf(d)?.self ?? null; }
+  const step = (d, to) => {
+    const was = o.over.get(d) ?? { at: null, in: [] };
+    if (was.at === to && to !== null) return;
+    const from = was.at !== null && connected(S(was.at)) && docState(S(was.at)) === d ? was.at : null, path = to === null ? [] : ancestors(to).filter((n) => S(n).k === ELEMENT);
+    const left = was.in.filter((n) => !path.includes(n)), came = path.filter((n) => !was.in.includes(n)).reverse();
+    if (to === null) o.over.delete(d); else o.over.set(d, { at: to, in: path });
+    watchPointers();
+    const there = (n) => connected(S(n)) && docState(S(n)) === d && alive_(d);
+    if (from !== null) send('out', from, { relatedTarget: to });
+    for (const n of left) if (there(n)) send('leave', n, { relatedTarget: to, ...edge });
+    if (to === null) return;
+    if (there(to)) send('over', to, { relatedTarget: from });
+    for (const n of came) if (there(n)) send('enter', n, { relatedTarget: from, ...edge });
+  };
+  for (const d of [...o.over.keys()].reverse()) if (!now.has(d)) step(d, null);
+  for (const d of [...now.keys()].reverse()) step(d, now.get(d));
+  watchPointers();
 }
-function mouseOver(target, x, y) {
-  const old = alive(pointer.over);
-  pointer.over = target;
-  if (old === target) return;
-  const from = old ? ancestors(old) : [], to = target ? ancestors(target) : [];
-  const single = { bubbles: false, cancelable: false };
-  if (old) {
-    mousePair(old, 'out', mouseInit(x, y, { relatedTarget: target }));
-    for (const n of from) if (!to.includes(n) && S(n).k === ELEMENT) mousePair(n, 'leave', mouseInit(x, y, { relatedTarget: target, ...single }));
+/** The nodes that pointers know of, for those who take nodes out of the page (`pointedGone`). */
+function watchPointers() {
+  const ids = new Set();
+  for (const o of [...X.pointers.values(), oldMouse]) { for (const v of o.over.values()) if (v.at !== null) ids.add(S(v.at).id); if (o.hold) ids.add(S(o.hold).id); if (o.held) ids.add(S(o.held).id); }
+  X.pointedAt = [...ids];
+}
+/** Nodes have left the page: a pointer is over nothing until it is looked for again (what it had entered around them stays entered). */
+X.pointedGone = () => {
+  for (const o of [...X.pointers.values(), oldMouse]) {
+    for (const [d, v] of o.over) if (v.at !== null && (!connected(S(v.at)) || docState(S(v.at)) !== d)) { v.at = null; v.in = v.in.filter((n) => connected(S(n)) && docState(S(n)) === d); }
+    if (o.hold && !connected(S(o.hold))) o.hold = null;
+    if (o.held && !connected(S(o.held))) addTimer(() => settleCapture(o), 0, false, []);
   }
-  if (target) {
-    mousePair(target, 'over', mouseInit(x, y, { relatedTarget: old }));
-    for (const n of to.reverse()) if (!from.includes(n) && S(n).k === ELEMENT) mousePair(n, 'enter', mouseInit(x, y, { relatedTarget: old, ...single }));
+  watchPointers();
+};
+/** "Process pending pointer capture". `hit` = what is under the pointer (undefined = not known now). */
+function settleCapture(p, hit = undefined) {
+  const cross = (n) => crossTo(p, n, (type, t, extra) => sendPointer(p, `pointer${type}`, t, p.kind === 'mouse' ? extra : { button: 0, ...extra }));
+  if (p.hold && (!connected(S(p.hold)) || X.lock)) p.hold = null;
+  const old = p.held, quiet = { button: p.kind === 'mouse' ? -1 : 0, cancelable: false };
+  if (old !== p.hold) {
+    p.held = null;
+    if (old) { const s = S(old), t = connected(s) ? old : p.doc && alive_(p.doc) ? p.doc.self : null; if (t) sendPointer(p, 'lostpointercapture', t, quiet); }
+    // (What the listeners of the next event ask for counts from the event after it.)
+    const to = p.hold;
+    if (to && connected(S(to))) { if (p.kind === 'mouse') cross(to); p.held = to; sendPointer(p, 'gotpointercapture', to, quiet); }
   }
+  watchPointers();
+  if (hit === undefined) return p.held;
+  const t = p.held ?? hit;
+  cross(t);
+  // (The listeners may have taken it away.)
+  return t === null || connected(S(t)) ? t : null;
 }
+const heardOn = (target, type) => [...ancestors(target), inputView].some((n) => S(n).listeners?.some((l) => l.type === type));
+
+/** The old events go to what is left of where the pointer event went. */
+function oldTarget(path, hit) { const t = stillShown(path) ?? hit; if (!X.lock) crossTo(oldMouse, t, (type, n, extra) => sendInput(MouseEvent, `mouse${type}`, n, mouse.x, mouse.y, extra)); return t && connected(S(t)) ? t : null; }
+const BUTTONS = [1, 4, 2, 8, 16];
 function inputMouse(type, node, x, y, button) {
-  // A caught mouse belongs to one element: it does not move over the page, only its movement is told.
-  const lock = X.lock, target = inputTarget(lock ? lock.s.self : node);
-  if (lock && type !== 'move') ({ x, y } = lock);
+  const p = mouse, lock = X.lock, dx = x - p.x, dy = y - p.y;
+  let hit = node === null && type === 'leave' ? null : inputTarget(lock ? lock.s.self : node);
+  if (!lock || type === 'move') { p.x = x; p.y = y; }
+  if (type === 'leave') { settleCapture(p, null); if (!p.held) crossTo(oldMouse, null, (t, n, extra) => sendInput(MouseEvent, `mouse${t}`, n, x, y, extra)); return true; }
+  const find = () => (lock ? hit : settleCapture(p, hit));
+  let target = find(), path = target === null ? [] : ancestors(target);
+  const bit = BUTTONS[button] ?? 0, move = { movementX: dx, movementY: dy };
+  if (type === 'stay') { oldTarget(path, hit); return true; }
   if (type === 'move') {
-    const init = { movementX: x - pointer.x, movementY: y - pointer.y };
-    pointer.x = x; pointer.y = y;
-    if (lock) { mousePair(target, 'move', mouseInit(lock.x, lock.y, init)); return true; }
-    mouseOver(target, x, y);
-    if (alive(target)) mousePair(target, 'move', mouseInit(x, y, init));
+    // (Only for pages brought safely.)
+    if (target && heardOn(target, 'pointerrawupdate') && S(inputView).api.secure()) { sendPointer(p, 'pointerrawupdate', target, { ...move, cancelable: false }); if (!alive(hit)) hit = stillShown(path); target = find(); path = target === null ? [] : ancestors(target); }
+    if (target) sendPointer(p, 'pointermove', target, move);
+    const t = oldTarget(path, hit);
+    if (t && !p.quiet) sendInput(MouseEvent, 'mousemove', t, lock ? lock.x : x, lock ? lock.y : y, move);
     return true;
   }
-  if (!lock && pointer.over !== target) mouseOver(target, x, y);
-  const bit = [1, 4, 2, 8, 16][button] ?? 0;
+  const at = lock ?? p;
   if (type === 'down') {
     userPressed(inputView);
-    pointer.buttons |= bit;
-    const now = hNow();
-    if (pointer.clickTarget === target && now - pointer.clickTime < 500) pointer.clicks++; else pointer.clicks = 1;
-    pointer.clickTime = now; pointer.clickTarget = target;
-    pointer.down.set(button, target);
-    if (mousePair(target, 'down', mouseInit(x, y, { button, detail: pointer.clicks })) && button === 0) focusFrom(target);
+    const first = p.buttons === 0;
+    p.buttons |= bit;
+    if (target) {
+      p.doc = docState(S(target));
+      if (first) lightDismiss('down', S(target));
+      // Another button while one is down is not another press of the pointer.
+      if (first) p.quiet = !sendPointer(p, 'pointerdown', target, { button }); else sendPointer(p, 'pointermove', target, { button });
+    }
+    const t = oldTarget(path, hit), now = hNow();
+    if (!t) return true;
+    if (clicked.target === t && now - clicked.time < 500) clicked.count++; else clicked.count = 1;
+    clicked.time = now; clicked.target = t;
+    p.downs.set(button, ancestors(t));
+    if (!p.quiet && sendInput(MouseEvent, 'mousedown', t, at.x, at.y, { button, detail: clicked.count }) && button === 0) focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t);
     return true;
   }
-  pointer.buttons &= ~bit;
-  mousePair(target, 'up', mouseInit(x, y, { button, detail: pointer.clicks }));
-  const start = pointer.down.get(button) ?? null;
-  pointer.down.delete(button);
-  if (start === null || !alive(start) || !alive(target)) return true;
-  // A click belongs to the nearest common ancestor of the press and of the release.
-  const path = ancestors(start), common = ancestors(target).find((n) => path.includes(n));
-  if (common) userClick(common, x, y, button);
+  p.buttons &= ~bit;
+  const last = p.buttons === 0, quiet = p.quiet;
+  if (target) {
+    if (last) lightDismiss('up', S(target));
+    sendPointer(p, last ? 'pointerup' : 'pointermove', target, { button });
+  }
+  const t = oldTarget(path, hit), kept = p.held;
+  if (t && !quiet) sendInput(MouseEvent, 'mouseup', t, at.x, at.y, { button, detail: clicked.count });
+  if (last) { p.quiet = false; p.hold = null; if (kept) settleCapture(p); }
+  const start = p.downs.get(button);
+  p.downs.delete(button);
+  if (start === undefined || t === null) { if (last && kept) settleCapture(p, alive(hit)); return true; }
+  // A click belongs to what had the pointer, or to the nearest element around both the press and the release.
+  const end = ancestors(t), common = kept && connected(S(kept)) ? kept : end.find((n) => start.includes(n));
+  if (common && connected(S(common))) userClick(common, at.x, at.y, button, p);
+  if (last && kept) settleCapture(p, alive(hit));
   return true;
 }
-function userClick(target, x, y, button, kind = 'mouse') {
-  const s = S(target), init = mouseInit(x, y, { button, detail: pointer.clicks, pointerId: 1, pointerType: kind });
+function userClick(target, x, y, button, p) {
+  const as = { button, detail: clicked.count, pointerId: p.id, pointerType: p.kind };
+  inputView = windowOf(S(target)) ?? win;
+  const s = S(target);
   if (button === 0) {
-    const e = inputEvent(PointerEvent, 'click', init);
+    const e = inputEvent(PointerEvent, 'click', mouseInit(x, y, as));
     S(e).labelTarget = target;
     if (!isDisabled(s)) dispatch(s, target, e);
-    if (pointer.clicks % 2 === 0) dispatch(s, target, inputEvent(MouseEvent, 'dblclick', init));
+    if (clicked.count % 2 === 0 && connected(s)) sendInput(MouseEvent, 'dblclick', target, x, y, as);
   } else {
-    dispatch(s, target, inputEvent(PointerEvent, 'auxclick', init));
-    if (button === 2) dispatch(s, target, inputEvent(PointerEvent, 'contextmenu', init));
+    sendInput(PointerEvent, 'auxclick', target, x, y, as);
+    if (button === 2) sendInput(PointerEvent, 'contextmenu', target, x, y, { ...as, detail: 0 });
   }
 }
 /** A press moves the focus to the nearest element that can have it. */
@@ -137,26 +228,55 @@ function stoppable(target, type) {
 const touches = new Map();
 function inputTouch(type, node, x, y, id) {
   if (type === 'end') userPressed(inputView);
-  if (type === 'start') touches.set(id, { target: inputTarget(node), moved: false, stopped: false, x, y });
+  if (type === 'start') {
+    const p = newPointer(id + 2, 'touch', touches.size === 0);
+    X.pointers.set(p.id, p);
+    touches.set(id, { p, target: inputTarget(node), hit: null, moved: false, stopped: false, over: false, x, y });
+  }
   const t = touches.get(id);
   if (!t) return false;
-  const one = (k, v) => new Touch({ identifier: k, target: v.target, clientX: v.x, clientY: v.y, pageX: v.x, pageY: v.y, screenX: v.x, screenY: v.y });
+  const { p } = t, one = (k, v) => { const [a, b] = frameShift(docState(S(v.target))); return new Touch({ identifier: k, target: v.target, clientX: v.x - a, clientY: v.y - b, pageX: v.x - a, pageY: v.y - b, screenX: v.x, screenY: v.y }); };
+  const hit = node !== null ? inputTarget(node) : t.hit;
+  t.hit = hit;
   if (type === 'move' && Math.abs(x - t.x) + Math.abs(y - t.y) > 8) t.moved = true;
-  t.x = x; t.y = y;
-  const changed = one(id, t), gone = type === 'end' || type === 'cancel';
+  if (type !== 'cancel' && type !== 'scroll') { t.x = p.x = x; t.y = p.y = y; }
+  const s = S(t.target), gone = type === 'end' || type === 'cancel';
+  // The page is told once that this finger scrolls now: the pointer is over, the touch events go on.
+  const finish = (name, button) => {
+    if (t.over) return;
+    t.over = true;
+    const to = settleCapture(p, alive(p.held ?? hit));
+    p.buttons = 0;
+    if (to) { if (name === 'up' && !t.moved) lightDismiss('up', S(to)); sendPointer(p, `pointer${name}`, to, { button, cancelable: name === 'up' }); }
+    p.hold = null;
+    settleCapture(p, null);
+    X.pointers.delete(p.id);
+  };
+  if (type === 'scroll') { finish('cancel', 0); return true; }
+  if (type === 'start') {
+    p.buttons = 1;
+    const to = settleCapture(p, hit);
+    if (to) { p.doc = docState(S(to)); p.hold = to; lightDismiss('down', S(to)); p.quiet = !sendPointer(p, 'pointerdown', to, { button: 0 }); }
+  } else if (type === 'move') { if (!t.over) { const to = settleCapture(p, alive(hit)); if (to) sendPointer(p, 'pointermove', to, {}); } } else finish(type === 'end' ? 'up' : 'cancel', 0);
+  const changed = one(id, t);
   if (gone) touches.delete(id);
-  const all = [...touches].map(([k, v]) => (v === t ? changed : one(k, v))), name = `touch${type}`, s = S(t.target);
-  const cancelable = type !== 'cancel' && stoppable(t.target, name);
-  const base = mouseInit(x, y, { pointerId: id + 2, pointerType: 'touch', isPrimary: touches.size <= 1, cancelable: type !== 'cancel' });
-  if (type === 'start' || (type === 'end' && !t.moved)) { if (alive(t.target)) lightDismiss(type === 'start' ? 'down' : 'up', s); }
-  if (alive(t.target)) dispatch(s, t.target, inputEvent(PointerEvent, { start: 'pointerdown', move: 'pointermove', end: 'pointerup', cancel: 'pointercancel' }[type], base));
-  const e = inputEvent(TouchEvent, name, { bubbles: true, cancelable, composed: true, view: inputView, ...pointer.mods, touches: all, targetTouches: all.filter((a) => a.target === t.target), changedTouches: [changed] });
+  inputView = windowOf(s) ?? win;
+  const all = [...touches].map(([k, v]) => (v === t ? changed : one(k, v))), name = `touch${type}`;
+  const cancelable = type !== 'cancel' && !(type === 'move' && t.over) && stoppable(t.target, name);
+  const e = inputEvent(TouchEvent, name, { bubbles: true, cancelable, composed: true, view: inputView, ...held, touches: all, targetTouches: all.filter((a) => a.target === t.target), changedTouches: [changed] });
   if (!dispatch(s, t.target, e)) t.stopped = true;
-  if (type === 'end' && !t.moved && !t.stopped && alive(t.target)) {
-    // A tap is also a click.
-    pointer.clicks = 1;
-    for (const k of ['move', 'down', 'up']) dispatch(s, t.target, inputEvent(MouseEvent, `mouse${k}`, mouseInit(x, y, { detail: k === 'move' ? 0 : 1 }))) && k === 'down' && focusFrom(t.target);
-    if (alive(t.target)) userClick(t.target, x, y, 0, 'touch');
+  if (type === 'end' && !t.moved && !t.stopped && hit !== null && alive(hit)) {
+    // A tap is also a click; the mouse is there for a moment.
+    const path = ancestors(hit), [mx, my] = [mouse.x, mouse.y];
+    mouse.x = x; mouse.y = y;
+    clicked.count = 1; clicked.target = null;
+    if (!p.quiet) {
+      const m = oldTarget(path, hit);
+      if (m) { sendInput(MouseEvent, 'mousemove', m, x, y, {}); if (sendInput(MouseEvent, 'mousedown', m, x, y, { detail: 1, buttons: 1 }) && alive(m)) focusFrom(m); if (alive(m)) sendInput(MouseEvent, 'mouseup', m, x, y, { detail: 1 }); }
+    } else focusFrom(hit);
+    const c = stillShown(path);
+    if (c) userClick(c, x, y, 0, p);
+    [mouse.x, mouse.y] = [mx, my];
   }
   return !t.stopped;
 }
@@ -182,10 +302,10 @@ function escapeOut(type) {
 function inputKey(type, key, code) {
   if (key === 'Escape' && X.openUsed && escapeOut(type)) return true;
   if (type === 'down' && key !== 'Escape') userPressed((X.focused && X.focused.view) || win);
-  if (MODIFIER_KEYS[key]) pointer.mods[MODIFIER_KEYS[key]] = type === 'down';
+  if (MODIFIER_KEYS[key]) held[MODIFIER_KEYS[key]] = type === 'down';
   const d = X.focused && X.focused.view ? X.focused : S(document), doc = d.self;
   const target = () => inputTarget(d.active?.self ?? doc.body ?? doc.documentElement ?? doc);
-  const fire = (name, extra = {}) => { const t = target(), n = keyCodeOf(key); return dispatch(S(t), t, inputEvent(KeyboardEvent, name, { bubbles: true, cancelable: true, composed: true, view: inputView, key, code, keyCode: n, which: n, ...pointer.mods, ...extra })); };
+  const fire = (name, extra = {}) => { const t = target(), n = keyCodeOf(key); return dispatch(S(t), t, inputEvent(KeyboardEvent, name, { bubbles: true, cancelable: true, composed: true, view: inputView, key, code, keyCode: n, which: n, ...held, ...extra })); };
   if (type === 'up') {
     const t = target(), go = fire('keyup');
     if (go && key === ' ' && ['button', 'input', 'summary'].includes(S(t).local) && !isEditable(S(t))) clickElement(S(t));
@@ -193,7 +313,7 @@ function inputKey(type, key, code) {
   }
   if (!fire('keydown')) return false;
   const typed = key.length === 1 || key === 'Enter';
-  if (pointer.mods.ctrlKey || pointer.mods.metaKey || pointer.mods.altKey) return true;
+  if (held.ctrlKey || held.metaKey || held.altKey) return true;
   if (typed) { const c = key === 'Enter' ? 13 : key.codePointAt(0); if (!fire('keypress', { charCode: c, keyCode: c, which: c })) return false; }
   const t = target();
   // (Behind an open dialog nothing has the focus: the key still closes it.)
@@ -206,7 +326,7 @@ const TEXT_TYPES = new Set(['text', 'search', 'tel', 'url', 'email', 'password',
 const isEditable = (s) => s.ns === HTML && (s.local === 'textarea' || (s.local === 'input' && TEXT_TYPES.has(inputType(s)))) && !isDisabled(s) && hAttr(s.id, 'readonly') === null;
 function keyDefault(s, self, key) {
   if (key === 'Escape') { closeTop(docState(s)); return; }
-  if (key === 'Tab') { moveFocus(pointer.mods.shiftKey ? -1 : 1); return; }
+  if (key === 'Tab') { moveFocus(held.shiftKey ? -1 : 1); return; }
   if (key === 'Enter' && s.ns === HTML) {
     if (['button', 'a', 'summary'].includes(s.local)) { clickElement(s); return; }
     if (s.local === 'input') {
@@ -282,7 +402,7 @@ if (!frame) {
   hOn('touch', byUser((type, node, x, y, id) => inputTouch(type, wrap(node), x, y, id)));
   hOn('wheel', (node, x, y, dx, dy) => inputWheel(wrap(node), x, y, dx, dy));
   hOn('key', byUser(inputKey));
-  hOn('mouseBy', byUser((dx, dy) => { if (X.lock) inputMouse('move', null, pointer.x + dx, pointer.y + dy, 0); }));
+  hOn('mouseBy', byUser((dx, dy) => { if (X.lock) inputMouse('move', null, mouse.x + dx, mouse.y + dy, 0); }));
   hOn('giveBack', (what) => { if (what === 'mouse') freeMouse(); else { const d = S(document); for (const x of [d, ...X.tabs.filter((t) => t.frame && !S(t.frame).dead).map((t) => S(S(t.frame).api.document))]) if (alive_(x)) leaveAllFull(x); } });
   // Only for our test runner: the same input, asked for by a test page.
   // (What is inside a frame is under the pointer, not the frame.)

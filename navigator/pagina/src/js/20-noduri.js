@@ -226,8 +226,10 @@ function textsIn(id) {
 const inclusiveDescendants = (id) => { const l = hElements(id); if (hKind(id) === ELEMENT) l.unshift(id); return l; };
 
 /** May nodes of `s` (itself too, with `self`) go away without telling anyone? Then the page does it in one step. */
-const quiet = (s, self) => X.observing === 0 && !X.animates && !X.openUsed && (!X.shadowsUsed || hLight(s.id)) && liveRanges.length === 0 && liveIterators.length === 0 && (!X.customElementsUsed || noCustom(s)) && (!X.mediaUsed || !mediaNear(s))
+const quiet = (s, self) => X.observing === 0 && !X.animates && !X.openUsed && !(X.pointedAt.length !== 0 && pointed(s.id)) && (!X.shadowsUsed || hLight(s.id)) && liveRanges.length === 0 && liveIterators.length === 0 && (!X.customElementsUsed || noCustom(s)) && (!X.mediaUsed || !mediaNear(s))
   && (!X.framed || ((!self || !['iframe', 'frame', 'object', 'embed'].includes(s.local)) && hByTags(s.id, 'iframe frame object embed').length === 0));
+/** Is a pointer over something in here? */
+const pointed = (id) => X.pointedAt.some((x) => hContains(id, x));
 const noCustom = (s) => faces.size === 0 && customIn(s.id).length === 0;
 /** A style or a script got other children. */
 const oddParent = (s) => { if (s.local === 'style' || s.local === 'script') elementChildrenChanged(s); };
@@ -336,12 +338,13 @@ function removeNode(node, silent) {
   if (X.framed) framesRemoved(id);
   if (X.mediaUsed) mediaRemoved(id, S(wrap(parent)), next);
   if (X.openUsed) openRemoved(id, hOwner(parent));
+  if (X.pointedAt.length !== 0 && pointed(id)) X.pointedGone();
   if (wasConnected) { reactDisconnected(id); if (X.backup.length) settleReactions(); }
   childrenChanged(S(wrap(parent)), true);
 }
 
 function preInsert(node, parent, child) {
-  if ((!X.shadowsUsed || (hLight(parent.id) && (hParent(node.id) === null || hLight(node.id)))) && (child === null || liveRanges.length === 0) && !(X.openUsed && hParent(node.id) !== null)) {
+  if ((!X.shadowsUsed || (hLight(parent.id) && (hParent(node.id) === null || hLight(node.id)))) && (child === null || liveRanges.length === 0) && !((X.openUsed || (X.pointedAt.length !== 0 && pointed(node.id))) && hParent(node.id) !== null)) {
     const custom = X.customElementsUsed, free = !X.framed && X.observing === 0 && liveRanges.length === 0 && liveIterators.length === 0;
     const done = hPlace(parent.id, node.id, child === null ? null : child.id, free && (!custom || noCustom(node)), custom);
     if (done !== 0) {

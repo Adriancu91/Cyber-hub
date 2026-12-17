@@ -1634,7 +1634,7 @@ function clickElement(s, from) {
   if (isDisabled(s) || s.clicking) return;
   s.clicking = true;
   try {
-    const e = makeEvent(PointerEvent, 'click', { bubbles: true, cancelable: true, composed: true, view: docState(s).view });
+    const e = makeEvent(PointerEvent, 'click', { bubbles: true, cancelable: true, composed: true, view: docState(s).view, pointerId: -1 });
     S(e).trusted = false;
     S(e).labelTarget = s.self;
     dispatch(s, s.self, e);

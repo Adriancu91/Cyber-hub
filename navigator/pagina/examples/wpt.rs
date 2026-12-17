@@ -70,17 +70,22 @@ const VENDOR: &str = r#"
         const a = s.actions[i];
         if (!a || a.type === 'pause') { if (a?.duration > wait) wait = a.duration; continue; }
         if (s.type === 'key') { key(a.type === 'keyDown' ? 'down' : 'up', a.value); continue; }
-        const p = state.get(s.id) || { x: 0, y: 0, el: null, down: false };
+        const p = state.get(s.id) || { x: 0, y: 0, el: null, around: [], down: false };
         state.set(s.id, p);
+        // (What was under it has left the page: what was around it is there now.)
+        if (p.el && !p.el.isConnected) p.el = p.around.find((x) => x.isConnected) || document.documentElement;
         const touch = s.parameters && s.parameters.pointerType === 'touch';
         if (a.type === 'pointerMove' || a.type === 'scroll') {
           if (a.origin && typeof a.origin === 'object') { p.el = a.origin; p.x = a.x; p.y = a.y; } else if (a.origin === 'pointer') { p.x += a.x; p.y += a.y; } else { p.x = a.x; p.y = a.y; p.el = at(a.x, a.y); }
+          p.around = []; for (let x = p.el; x; x = x.assignedSlot || x.parentNode || x.host) if (x.nodeType === 1) p.around.push(x);
           if (a.type === 'scroll') I.wheel(p.el, p.x, p.y, a.deltaX, a.deltaY);
           else if (!touch) I.mouse('move', p.el, p.x, p.y, 0);
           else if (p.down) I.touch('move', p.el, p.x, p.y, 0);
         } else if (a.type === 'pointerDown') { p.down = true; if (touch) I.touch('start', p.el, p.x, p.y, 0); else I.mouse('down', p.el, p.x, p.y, a.button); }
         else if (a.type === 'pointerUp') { p.down = false; if (touch) I.touch('end', p.el, p.x, p.y, 0); else I.mouse('up', p.el, p.x, p.y, a.button); }
       }
+      // A browser looks again at what is under a pointer that stands still.
+      for (const [id, p] of state) if (p.el && !p.el.isConnected && !sources.some((s) => s.id === id && s.parameters?.pointerType === 'touch')) { p.el = p.around.find((x) => x.isConnected) || document.documentElement; I.mouse('stay', p.el, p.x, p.y, 0); }
       if (wait > 16) await new Promise((r) => setTimeout(r, wait)); else await tick();
     }
   };

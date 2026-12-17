@@ -290,7 +290,7 @@ function askLock(s, options) {
     const was = X.lock;
     if (!alive_(d) || !connected(s) || docState(s) !== d) { if (alive_(d)) lockEvent(d, 'pointerlockerror'); p.reject(new DOMException('The element has left the page', 'WrongDocumentError')); return; }
     if ((!was || was.raw !== raw) && !hFull('mouse', true, raw)) { lockEvent(d, 'pointerlockerror'); p.reject(new DOMException('The mouse cannot be caught here', 'NotSupportedError')); return; }
-    X.lock = { s, d, raw, x: was?.x ?? pointer.x, y: was?.y ?? pointer.y };
+    X.lock = { s, d, raw, x: was?.x ?? X.pointers.get(1).x, y: was?.y ?? X.pointers.get(1).y };
     if (!was || was.s !== s || was.raw !== raw) lockEvent(d, 'pointerlockchange');
     p.resolve(undefined);
   });
@@ -314,6 +314,18 @@ member(Element, {
   requestPointerLock(options = undefined) { return promised(() => askLock(E(this), options)); },
 });
 handlerAccessors(Element.prototype, ['fullscreenchange', 'fullscreenerror']);
+member(Element, {
+  setPointerCapture(pointerId) {
+    if (arguments.length < 1) few(1, arguments.length);
+    const s = E(this), p = pointerOf(pointerId | 0);
+    if (!connected(s) || X.lock) fail('InvalidStateError', X.lock ? 'The mouse is caught' : 'The element is not in the page');
+    if (p.buttons === 0 || p.doc !== docState(s)) return;
+    p.hold = this;
+    X.pointedAt = [...X.pointedAt, s.id];
+  },
+  releasePointerCapture(pointerId) { if (arguments.length < 1) few(1, arguments.length); const s = E(this), p = pointerOf(pointerId | 0); if (p.hold === s.self) p.hold = null; },
+  hasPointerCapture(pointerId) { if (arguments.length < 1) few(1, arguments.length); const s = E(this), p = X.pointers.get(pointerId | 0); return !!p && p.hold === s.self; },
+});
 member(Document, {
   get permissionsPolicy() { const d = D(this); return policyObject(d, { d }); },
   get pointerLockElement() { const d = D(this); return X.lock?.d === d ? shownIn(d, X.lock.s) : null; },
