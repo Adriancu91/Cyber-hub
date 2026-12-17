@@ -166,3 +166,14 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
 
 **Abateri:** nicio eroare sau avertisment. Placa raporteaza o incetinire cu codul 0x4, care nu e de la temperatura.
 
+2026-12-17 11:24 tura 1
+**Acum:** lista automata e in lucru, la ultimul rand: [5/5] antrenare punct-513. Jurnalul nu arata inca pasi, viteza, pierderi sau temperatura pentru antrenare.
+
+**Placa video (testul nr. 2):** toti cei 17 pasi au trecut, cu 41918 scrieri. Rapoartele au fost copiate pe stick si trimise in hub fara eroare.
+
+**Abateri:**
+- Sistemul a refuzat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Testul a trecut totusi.
+- Firul 9 s-a oprit cu codul -9, adica a fost oprit fortat.
+
+**Calculatorul:** merge de aproximativ 35 de minute. Memorie folosita: cam 6,6 GB, libera: cam 121 GB. Reteaua e conectata la 100 Mb/s.
+
