@@ -1,0 +1,7 @@
+2026-12-17 05:44 tura 1
+**Acum ruleaza:** pasul 4 din 4 al listei automate. Programul kronos verifica modelul salvat la pasul 32990 pe 3 seturi de validare. Testul e inca in lucru, rezultatul nu a aparut.
+
+**Cifre:** calculatorul e pornit de 21 de secunde. Memoria libera e de circa 130 GB, iar cea folosita de circa 450 MB. Nu ruleaza nicio antrenare, deci nu exista pasi, viteza sau pierderi de raportat. Temperatura nu apare in date.
+
+**Abateri:** nu sunt erori sau avertismente. Reteaua merge doar la 100 Mb/s. Placa de retea a pornit fara un semnal de initializare (LAN_INIT_DONE), dar legatura functioneaza. Cititorul de carduri e gol, iar sistemul spune ca asta nu e o eroare.
+
