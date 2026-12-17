@@ -1,1 +1,1 @@
-liber · terminat 2026-12-17 21:12 · următorul pas: N3b, B6 — întâi dosarele nemăsurate (`svg`, `html/canvas`, `content-security-policy`, `referrer-policy`, `service-workers`, lista în `pagina/PROGRES.md`), apoi `cross-origin-opener-policy` și restul pozelor
+ocupat · început 2026-12-18 00:21 · sarcina: N3b, B6 — dosarele nemăsurate, apoi ferestrele despărțite de alte site-uri (cross-origin-opener-policy) · estimat gata: 03:11
