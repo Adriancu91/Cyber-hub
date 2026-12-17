@@ -464,3 +464,32 @@ Nu apar erori sau avertismente noi.
 
 **Abateri:** nicio eroare si niciun avertisment. Testul 5/6 nu s-a terminat inca.
 
+2026-12-17 21:28 tura 126
+**Acum ruleaza:** testul automat de placa, pasul 5 din 6 (proba „adunare” pe placa video, 72.819 pasi planificati). Raportul se scrie in /usb/auto/raport-20261217-1703.txt.
+
+**Cifre:** calculatorul e pornit de aproximativ 4 ore si 24 de minute. Memoria e in regula: folosita circa 5,2 GB, libera circa 122 GB. Reteaua e conectata la 100 Mb/s. Nu e nicio lucrare pusa la coada.
+
+**In jurnal:** apar doar mesaje normale ale placii video, care se repeta (scrieri in registre si semnalul „sonerie” catre placa). Nu sunt erori si nici avertismente.
+
+**Lipsesc din date:** pasul la care a ajuns testul, viteza, pierderile si temperatura. Testul nu e terminat inca.
+
+2026-12-17 21:39 tura 131
+**Ce ruleaza:** lista automata, testul 5 din 6 pe placa video (antrenament programat la 72.819 pasi, lot 6). Testul e inca in lucru; in aceste randuri nu apar pasul curent, viteza sau pierderile. Calculatorul e pornit de aproximativ 4 ore si 35 de minute.
+
+**Placa video:** temperatura 66 °C, incarcare 100%, memoria placii ocupata 72%. Consuma in medie 279 W, aproape de limita de 290 W. Ceasul nucleului e la 1920 MHz, iar al memoriei la 9501 MHz.
+
+**Memoria calculatorului:** aproximativ 5,2 GiB folosita, 122,5 GiB libera.
+
+**Abateri:** nu exista erori sau avertismente. Placa raporteaza o incetinire cu codul 0x4, care nu e de la caldura, ci probabil de la limita de putere. Restul randurilor sunt operatii obisnuite ale placii. Reteaua e conectata.
+
+2026-12-17 21:49 tura 136
+**Acum ruleaza:** pasul 5 din 6 din lista automata, testul placii video (`test-placa`, 72819 pasi planificati, lot 6). Calculatorul e pornit de circa 4 ore si 46 de minute. Nu exista lucrari in coada.
+
+**Placa video:** 66,8 °C, nucleul la 1920 MHz si incarcat 99%, memoria la 9501 MHz si incarcata 72%. Consuma circa 281 W din limita de 290 W.
+
+**Memoria calculatorului:** circa 5,2 GiB folositi, 122,5 GiB liberi.
+
+**Reteaua:** conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Placa e usor franata, dar nu din cauza temperaturii, probabil din cauza limitei de putere. Jurnalul nu arata inca pasul atins, viteza sau pierderile testului.
+
