@@ -22,7 +22,7 @@
    12 („DA” + firmware). Partea proprie a e-mailului e acum completă pentru folosirea zilnică
    (citit, scris, răspuns / către toți, redirecționare, dosare, căutare, copia trimiselor, vestea celor noi, ștergere / mutare, necitite, mai multe conturi, agenda de adrese, ciorne, semnătură).
    **C-202 (puntea Claude ↔ OS):** planul OS e citit; partea laboratorului (calea `/mcp` + locul `GET /punte` în releu, OAuth la varianta O) începe după răspunsurile din §7.
-   Până atunci, fără altă cerere: steaua pe scrisorile importante (`\\Flagged`, Ctrl+S în fereastră, `email stea <nr>`).
+   Până atunci, fără altă cerere: steaua pe scrisorile importante (`\Flagged`, Ctrl+S în fereastră, `email stea <nr>`).
 
 ## Ce oferă proiectul celorlalți
 - Bancul de pe TUF (`cand-NNNx`, `teste-os.md`, `rosu-main.md`, bucla #97); `std` complet (pașii 1–6); modulele K.G.B. de documente în OS (foi cu formule, `.docx`, PDF cu ștampile și formulare); vederea `.pptx`; e-mailul (IMAP + SMTP cu TLS); releul telecomenzii pornit pe TUF (Funnel) și pagina de telefon din tailnet.
