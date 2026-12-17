@@ -1,1 +1,1 @@
-liber · ultima sarcină: rândul 10, e-mail: vestea scrisorilor noi (P6-TUF-101, wip/tuf-email-noi) (2026-12-17 06:21)
+liber · ultima sarcină: rândul 10, e-mail: ștergerea și mutarea (P6-TUF-102, wip/tuf-email-mutare) (2026-12-17 07:55)
