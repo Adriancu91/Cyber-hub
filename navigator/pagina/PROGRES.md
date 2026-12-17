@@ -51,13 +51,22 @@ Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale mo
 | `html/syntax` | 181 / 235 = 77,0 % | **181 / 235 = 77,0 %** |
 | `html/semantics/scripting-1/the-script-element` | 410 / 477 = 86,0 % | **410 / 477 = 86,0 %** |
 | `fetch` | 312 / 521 = 59,9 % | **313 / 521 = 60,1 %** |
+| `wasm` | 303 / 413 = 73,4 % | **310 / 413 = 75,1 %** |
+| `workers` | 220 / 279 = 78,9 % | **220 / 279 = 78,9 %** |
+| `cookies` | 75 / 89 = 84,3 % | **75 / 89 = 84,3 %** |
+| `webstorage` | 51 / 54 = 94,4 % | **51 / 54 = 94,4 %** |
+| `permissions` | 12 / 13 = 92,3 % | **12 / 13 = 92,3 %** |
+| `pointerlock` | 17 / 19 = 89,5 % | **17 / 19 = 89,5 %** |
+| `input-events` | 11 / 27 = 40,7 % | **11 / 27 = 40,7 %** |
+| `clipboard-apis` | 48 / 59 = 81,4 % | **48 / 59 = 81,4 %** |
+| `html/editing` | 102 / 142 = 71,8 % | **102 / 142 = 71,8 %** |
 
-`html/webappapis` a dat 281 și `fetch` 308 în măsurătoarea mare: mașina făcea și altceva, iar un test din primul și cinci din al doilea au depășit timpul; rulate singure, trec. Testele picate din `fetch` au fost rulate și cu programul de la începutul sesiunii: niciunul nu trecea înainte și pică acum.
+`html/webappapis` a dat 281 și `fetch` 308 în măsurătoarea mare: mașina făcea și altceva, iar un test din primul și cinci din al doilea au depășit timpul; rulate singure, trec (cifra lui `fetch` din tabel e cea cu ele). `wasm` e strâns legat de timp: 311 în sesiunea 17, 303 la începutul sesiunii, 310 acum, deși partea lui din motor nu s-a schimbat. Testele picate din `fetch` au fost rulate și cu programul de la începutul sesiunii: niciunul nu trecea înainte și pică acum.
 
-Dosare fără nicio schimbare azi, măsurate prima dată după sesiunea 18 (la începutul sesiunii): `webgl` 24 / 25, `webaudio` 268 / 306, `webvtt` 73 / 75, `media-source` 68 / 97, `xhr` 261 / 334, `wasm` 303 / 413 (era 311: de verificat dacă e doar timpul), `encoding` 144 / 153, `import-maps` 46 / 49, `eventsource` 61 / 66, `webmessaging` 125 / 140, `url` 31 / 35, `FileAPI` 56 / 69, `web-locks` 24 / 30, `streams` 53 / 87.
+Dosare fără nicio schimbare azi, măsurate prima dată după sesiunea 18 (la începutul sesiunii): `webgl` 24 / 25, `webaudio` 268 / 306, `webvtt` 73 / 75, `media-source` 68 / 97, `xhr` 261 / 334, `encoding` 144 / 153, `import-maps` 46 / 49, `eventsource` 61 / 66, `webmessaging` 125 / 140, `url` 31 / 35, `FileAPI` 56 / 69, `web-locks` 24 / 30, `streams` 53 / 87.
 Văzute prima dată, aproape goale: `service-workers` 2 / 297, `largest-contentful-paint` 0 / 75, `event-timing` 1 / 74, `sanitizer-api` 1 / 49, `domparsing` 29 / 98, `subresource-integrity` 3 / 26, `paint-timing` 12 / 59, `performance-timeline` 28 / 53, `gamepad` 2 / 6. De aici vin loturile următoare.
 
-Lista celor nemăsurate la sfârșit se completează la încheierea sesiunii.
+**Nemăsurate la sfârșit, lipsă de timp** (cifra sesiunii 19, în paranteză): `selection` (78 / 132), `uievents` (46 / 70), `pointerevents` (89 / 188), `permissions-policy` (49 / 119), `css/cssom-view` (125 / 240), `css/cssom` (100 / 276), `intersection-observer` (85 / 164), `resize-observer` (25 / 37), `svg` (583 / 827; linkurile din formule s-au schimbat azi), `web-animations` (69 / 144); din sesiunea 18: filmele (288 / 322), `mixed-content` (333 / 389), `html/canvas`, `upgrade-insecure-requests` (167 / 195). De măsurat întâi sesiunea viitoare, împreună cu cele văzute azi doar la început. `content-security-policy` e măsurat la mijlocul sesiunii, înaintea părților 52–53.
 
 ### De știut despre cifre
 - **Rulatorul, schimbat pe 17 dec (sesiunea 20):** pozele BMP simple sunt decodate (`examples/comun/png.rs`): 122 de teste din `referrer-policy` citeau răspunsul dintr-o astfel de poză, deci câștigul lor vine de aici, nu din legătură. Testele pot spune unde e omul și ce permite (două comenzi WebDriver BiDi, `set_geolocation_override` și `permissions.set_permission`); arborele de probă spune „da” la notificări și la trimiterea către alt program. Numărul de fișiere nu s-a schimbat.

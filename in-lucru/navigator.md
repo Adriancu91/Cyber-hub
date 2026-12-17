@@ -1,1 +1,1 @@
-ocupat · început 2026-12-17 09:21 · sarcina: N3b, lotul B6 partea 48 și mai departe (dosarele WPT nemăsurate, apoi `shadow-dom`, `pointerevents`, `WebAssembly`) · estimat gata: 12:11
+liber · terminat 2026-12-17 12:10 · următorul pas: N3b, B6 partea 54 — întâi dosarele WPT nemăsurate azi (lista în `navigator/pagina/PROGRES.md`), apoi curățarea HTML-ului (`setHTML`, `sanitizer-api`, `domparsing`)
