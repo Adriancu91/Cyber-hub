@@ -319,10 +319,10 @@ if (!frame && hServices()) {
     reg.via = o.via;
     update(reg, o, doc, done, next);
   });
-  V_.update = (reg, doc, done) => queue(reg.scope, (next) => {
+  V_.update = (reg, doc, done, soft = false) => queue(reg.scope, (next) => {
     const newest = reg.installing ?? reg.waiting ?? reg.active;
     if (regs.get(reg.scope) !== reg || !newest) { done(['TypeError', 'The registration is gone']); next(); return; }
-    update(reg, { url: newest.url, type: newest.type, byUser: true }, doc, done, next);
+    update(reg, { url: newest.url, type: newest.type, byUser: !soft }, doc, done, next);
   });
   // What lasts after the page: the active worker of each registration, with its files.
   const keep = (reg) => hSetDatabase(originOfUrl(reg.scope), `w/${reg.scope}`, utf8(JSON.stringify({ scope: reg.scope, via: reg.via, url: reg.active.url, type: reg.active.type, policy: reg.active.policy, scripts: [...reg.active.scripts], handles: reg.active.handles, preload: reg.preload })).buffer);
@@ -344,6 +344,7 @@ if (!frame && hServices()) {
 
 /** The registration whose worker answers for this request; null = none. `r` as in `doFetch`. */
 function serviceFor(r, nav, url) {
+  if (r.doc?.view && S(r.doc.view).worker === 'service') return null;
   if (r.dest === 'serviceworker' || r.dest === 'report' || r.dest === 'object' || r.dest === 'embed' || !/^https?:/.test(url)) return null;
   if (nav || r.dest === 'worker' || r.dest === 'sharedworker') {
     if (nav && r.box && !r.box.has('allow-same-origin')) return null;
@@ -351,9 +352,11 @@ function serviceFor(r, nav, url) {
     return reg?.active ? reg : null;
   }
   const w = r.doc?.view;
-  if (!w || S(w).dead || S(w).worker === 'service') return null;
+  if (!w || S(w).dead) return null;
   return S(w).client?.sw?.reg ?? null;
 }
+/** After a navigation into its scope, a registration looks for a newer script ("soft update"). */
+function softUpdate(reg, doc) { if (reg.soft || reg.gone) return; reg.soft = true; S(X.windows[0]).api.later(() => { reg.soft = false; if (!reg.gone) X.services.update(reg, S(S(X.windows[0]).api.document), () => {}, true); }); }
 /** Asks the worker. `done(null)` = it has nothing to say: the network goes on. */
 function askService(reg, r, { nav, method, url, headers, bytes }, done) {
   const sw = nav || r.dest === 'worker' || r.dest === 'sharedworker' ? reg.active : S(r.doc.view).client.sw;
@@ -366,7 +369,7 @@ function askService(reg, r, { nav, method, url, headers, bytes }, done) {
     const said = r.referrer === undefined || r.referrer === 'about:client' ? (r.doc ? referrerText(referrerUrl(r.doc), r.referrerPolicy || policyOf(r.doc), hUrlParse(url, null)) : null) ?? '' : r.referrer;
     X.services.event(sw, 'fetch', {
       request: { method, url, headers: sent, bytes, mode: r.mode, credentials: r.credentials, cache: r.cache === 'no-cache' && nav ? 'no-cache' : r.cache ?? 'default', redirect: nav ? 'manual' : r.redirect, referrer: said, referrerPolicy: r.referrerPolicy || (r.doc ? policyOf(r.doc) : ''), integrity: '', keepalive: false, dest: r.dest ?? '', reload: !!r.reload },
-      clientId: nav ? '' : c?.id ?? '', resultingClientId: nav || r.dest === 'worker' || r.dest === 'sharedworker' ? (r.next ??= uuid()) : '', origin: originOfUrl(sw.url), end, failed: () => end(null),
+      clientId: nav ? '' : c?.id ?? '', preload: nav && method === 'GET' && reg.preload.enabled ? (give) => doFetch({ ...r, headers: [...headers, ['Service-Worker-Navigation-Preload', reg.preload.headerValue]], redirect: 'manual', inner: true, whole: true, direct: true }, give) : null, resultingClientId: nav || r.dest === 'worker' || r.dest === 'sharedworker' ? (r.next ??= uuid()) : '', origin: originOfUrl(sw.url), end, failed: () => end(null),
     }, () => {});
   };
   if (sw.state === 'activating') sw.waiting.push(ask); else addTimer(ask, 0, false, []);
@@ -587,11 +590,13 @@ if (X.services && (secureHere() || S(document).url.startsWith('about:')) && fram
       if (x.body !== null) x.used = true;
       if (!stream) { a.bytes = x.body === null ? null : x.body.bytes; return a; }
       const reader = stream.getReader(), feed = newFeed(() => { reader.cancel().catch(() => {}); });
-      const next = () => reader.read().then(({ value, done }) => { if (done) { feed.finish(null); return; } if (!(value instanceof Uint8Array)) { feed.finish('a piece of the body is not bytes'); return; } feed.add(value.slice()); next(); }, () => feed.finish('the body broke off'));
+      const next = () => reader.read().then(({ value, done }) => { if (done) { feed.finish(null); return; } if (Object.prototype.toString.call(value) !== '[object Uint8Array]') { feed.finish('a piece of the body is not bytes'); return; } feed.add(value.slice()); next(); }, () => feed.finish('the body broke off'));
       next();
       a.feed = feed;
       return a;
     };
+    /** An answer that may still be on its way. */
+    const answerObjectLive = (a) => brand(oCreate(Response.prototype), { type: a.type, url: a.url, redirected: a.redirected, status: a.status, statusText: a.text, headers: newHeaders('immutable', a.headers), body: a.feed ? { stream: feedStream(a.feed) } : a.bytes === null ? null : { bytes: a.bytes }, used: false, hidden: a.hidden });
     Object.assign(s.api, {
       serviceEvent(type, init, end) {
         if (type === 'message') {
@@ -601,7 +606,7 @@ if (X.services && (secureHere() || S(document).url.startsWith('about:')) && fram
           return;
         }
         if (type !== 'fetch') { run(makeEvent(type === 'install' ? InstallEvent : ExtendableEvent, type, {}), end); return; }
-        const request = requestObject(init.request), handled = Promise.withResolvers(), e = makeEvent(FetchEvent, 'fetch', { cancelable: true, request, preloadResponse: Promise.resolve(undefined), clientId: init.clientId, resultingClientId: init.resultingClientId, handled: handled.promise });
+        const request = requestObject(init.request), handled = Promise.withResolvers(), e = makeEvent(FetchEvent, 'fetch', { cancelable: true, request, preloadResponse: init.preload ? new Promise((go, no) => { init.preload((a) => { if (a.error !== undefined) no(networkError(a.error)); else go(answerObjectLive(a)); }); }) : Promise.resolve(undefined), clientId: init.clientId, resultingClientId: init.resultingClientId, handled: handled.promise });
         handled.promise.catch(() => {});
         run(e, end);
         const x = S(e);

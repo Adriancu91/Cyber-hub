@@ -1167,7 +1167,7 @@ function doFetch(r, end) {
     });
     };
     // A service worker of the site may answer instead of the network.
-    const reg = X.services && !noService ? serviceFor(r, nav, url) : null;
+    const reg = X.services && !noService && !r.direct ? serviceFor(r, nav, url) : null;
     if (nav) service = reg;
     if (reg === null) { rest(); return; }
     if (r.dest === 'worker' || r.dest === 'sharedworker') service = reg;
