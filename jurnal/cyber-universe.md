@@ -289,3 +289,5 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-17 18:05 · unită `wip/tuf-email-conturi` (P6-TUF-105) + P6-528: parolele conturilor noi de e-mail nu erau ascunse de celelalte programe; reparat, cu încă șase defecte. QEMU 15 / 15.
 - 2026-12-17 18:05 · pasul 1.9, partea 3 din 5 (P6-519, `f72ae3c`): faza pe bucăți se oprește la durata din rețetă, doar SIMULARE. A optsprezecea predare Navigator copiată (P6-529). CI 756 verde, CI 758 în lucru.
 - 2026-12-17 18:05 · D2 (3.2) citită: TRECE, aceiași biți ca D după o oprire la pasul 1500. Pragul lui 1.7 (1,2276 sau 1,2818) tot nelămurit, iar rularea e pornită.
+- 2026-12-17 21:40 · e-mailul: agenda de adrese unită (P6-TUF-106) + P6-531 (`fcce77e`): o adresă scrisă întreagă putea fi înlocuită cu alta din agendă; reparat, cu încă șase defecte. QEMU 10 / 10.
+- 2026-12-17 21:40 · a nouăsprezecea predare Navigator copiată (P6-530); test262 rulat și de noi, 48 954 / 48 974. Pasul 1.9, partea 4 din 5 (P6-519, `39e7551`): trecerea de la bucăți la simboluri, doar SIMULARE. CI 758 verde, CI 760 în lucru.
