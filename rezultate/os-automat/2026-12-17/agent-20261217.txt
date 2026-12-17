@@ -378,3 +378,27 @@ Jurnalul testului se scrie in `/disk/raport/gpu-jurnal-054.txt`.
 
 **Abateri:** placa semnaleaza o incetinire cu codul 0x4. Nu e din cauza temperaturii. Jurnalul nu arata inca pasii facuti, viteza sau pierderile testului, deci nu se poate spune cat a avansat. Nu apar erori sau avertismente.
 
+2026-12-17 19:53 tura 81
+**Acum:** lista automata e la testul 5 din 6, un test pe placa video care tinteste 72.819 pasi. Calculatorul merge de circa 2 ore si 50 de minute.
+**Cifre:** jurnalul nu arata inca pasii facuti, viteza, pierderile sau temperatura. Memorie libera 125.461 MiB, folosita circa 5,2 GiB.
+**Jurnal:** doar mesaje obisnuite (INFO) de la placa video, care se repeta la fiecare cateva sutimi de secunda. Nu apar erori sau avertismente.
+**Altele:** reteaua e conectata la 100 Mb/s. In /usb/lucrari nu e nicio lucrare. Testul 5 nu s-a terminat inca, mai urmeaza testul 6.
+
+2026-12-17 20:04 tura 86
+**Ce ruleaza:** lista automata e la testul 5 din 6 (test pe placa video, planificat pentru 72819 pasi, lot 6). Calculatorul e pornit de circa 3 ore. Nu e nicio lucrare in /usb/lucrari.
+
+**Placa video:** e la 66,8 °C, ocupata 99-100%, cu memoria ocupata 71-75%. Ceasul nucleului e 1905 MHz, iar al memoriei 9501 MHz.
+
+**Putere:** placa trage in medie 280,6 W, aproape de limita impusa de 290 W. Placa incetineste putin cu motivul 0x04, care nu e motiv termic.
+
+**Memoria calculatorului:** 5,2 GiB folosita, aproximativ 122,5 GiB libera. Reteaua merge la 100 Mb/s.
+
+**Ce lipseste si abateri:** jurnalul nu arata inca pasul atins, viteza sau pierderile. Nu apare nicio eroare sau avertisment, iar toate citirile de pe placa au reusit.
+
+2026-12-17 20:14 tura 91
+- **Ce ruleaza:** lista automata e la testul 5 din 6, un test pe placa video cu 72.819 pasi in loturi de 6. Pasii facuti, viteza si pierderile nu apar inca in jurnal. In /usb/lucrari nu e nicio lucrare.
+- **Placa video:** lucreaza la maximum (nucleu 100%, memorie 68%, ceas 1920 / 9501 MHz) si are 66,9 °C.
+- **Putere:** consuma 281 W din limita de 290 W. Are un motiv de incetinire activ (cod 0x4), dar nu e din cauza temperaturii.
+- **Calculatorul:** pornit de aproximativ 3 ore si 10 minute. Foloseste circa 5,2 GB de memorie si mai are libera circa 122 GB. Reteaua merge la 100 Mb/s.
+- **Abateri:** nu sunt erori sau avertismente. Jurnalul are doar note obisnuite de functionare.
+
