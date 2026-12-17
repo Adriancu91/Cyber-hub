@@ -126,6 +126,8 @@ function frameDrawn(content) {
   const key = `${X.version} ${X.brought ?? 0}`;
   if (key === largest.key) return;
   largest.key = key;
+  // (Nothing to see after so much looking: whoever waits for it waits no longer.)
+  if (first && largest.spent > 4 * ENOUGH) { paintEntry('first-paint', at); paintEntry('first-contentful-paint', at); return; }
   const now = hNow();
   // (A page engine that does not say where things are knows better by itself.)
   if (hRects(S(root).id).length === 0) { if (first) { paintEntry('first-paint', at); paintEntry('first-contentful-paint', at); } return; }
