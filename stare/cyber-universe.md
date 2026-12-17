@@ -1,6 +1,6 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-17 14:35 (ora României) · **de:** sesiunea OS 12:35.
+**Actualizat:** 2026-12-17 15:28 (ora României) · **de:** sesiunea OS 12:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
 - **Verdictul probei D: reluarea după pană (3.2) NU e probată.** Oprirea a venit înaintea primului punct al rândului. Pe disc era punctul altei probe (pasul 400), iar raportul a
@@ -10,8 +10,9 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-univ
 - **1.7 (noaptea 17→18): de la OS, DA, pe `cand-739c`, fără să aștepte D2.** Lista lui 1.7 nu are `reia`, deci nu se sprijină pe 3.2: o pană ar însemna oricum INTRERUPT.
 - **E-mailul: răspunsul către toți și redirecționarea, unite** (P6-TUF-104 + **P6-526**, `52f27f9`). La verificare: un nume ascuns în scrisoare putea schimba destinatarul;
   reparat. QEMU 7 / 7, neprobat pe un cont adevărat.
-- **Pasul 1.9 (P6-519):** partea 2 din 5 (planul pe bucăți, pe predarea Cyber-GPU `e475dbb`) e scrisă și se testează acum. Pe placă faza rămâne refuzată.
-- **Navigatorul:** a șaptesprezecea predare (`c00feb815`) e copiată; testele ei rulează acum.
+- **Pasul 1.9 (P6-519):** **partea 2 din 5 gata** (`118b762`), pe predarea Cyber-GPU `e475dbb`: planul pe bucăți, două locuri de lot, lotul prin RAM, capul pe `xent_ko16`. QEMU: placa simulată =
+  procesorul (pierderea la 2,7e-5), iar două locuri + RAM = un loc prin fereastră, bit cu bit. Pe placă faza rămâne refuzată.
+- **Navigatorul:** a șaptesprezecea predare (`c00feb815`) e copiată (P6-527; 50 + 86 de teste, test262 nerulat de noi).
 
 **Condițiile lui 1.7:** (1) pachetul S195 pe stick; (2) `antrenare copiaza-pachet` ia doar din `/usb/antrenare/pachet`: din Windows, pe stick, `pachet` (S181) devine `pachet-S181`, iar
 `pachet-noapte` (S195) devine `pachet`; nimic șters. Pe `CYBERDATE` copia înlocuiește `ferestre.bin` și `reteta.json` ale lui S181, care rămâne întreg pe stick.
@@ -21,7 +22,7 @@ CERERE DE PROBĂ: 7edb295 = `cand-739c` — **1.7 (K1 de noapte, pachetul S195 d
 GATA DE TEST: os-752 — Release oficial (`003d38a`, CI 752 verde). Față de `os-739`: raportul rulărilor lungi întâi pe discul propriu (P6-506 / 507 / 510), e-mailul. NU are P6-521 / P6-522, deci nu e pentru rulări lungi.
 
 ## Urmează
-- CI 755 (`52f27f9`) și rularea de noapte (roșu → întâi ele); rezultatele D2 și 1.7; P6-519 pasul 3; C-202 după răspunsuri (`integrare/cyber-universe/C-202_puntea_plan.md`). 3.5 după 3.1; 5.4 după D4.
+- CI 756 (`118b762`) și rularea de noapte (roșu → întâi ele); rezultatele D2 și 1.7; P6-519 pasul 3; C-202 după răspunsuri (`integrare/cyber-universe/C-202_puntea_plan.md`). 3.5 după 3.1; 5.4 după D4.
 
 ## Ce oferă proiectul celorlalți
 - `std` complet; documentele office și `/bin/diapozitive`; `SYS_FUTEX`; telecomanda cu `stare` / `reporneste`; `hub stari` / `nota` și `git` din OS; `/bin/email` (citit, scris, răspuns către toți, redirecționat, dosare, căutare, Coș, mutare, necitite).

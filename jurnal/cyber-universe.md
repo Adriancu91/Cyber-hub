@@ -283,3 +283,6 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-17 09:40 · unită `wip/tuf-email-mutare` (P6-TUF-102: ștergerea în Coș și mutarea) + P6-520: șapte defecte găsite la verificare, reparate; QEMU 6 / 6. Pasul 1.9: partea 1 din 5 (datele fazei pe bucăți). CI 751 verde.
 - 2026-12-17 10:28 · `7edb295` = `cand-739c`, bun pe TUF. C-202 (puntea Claude ↔ OS): planul scris (P6-523), codul așteaptă răspunsurile. Semnalat: pragul 1,2276 pus la 1.7 e pentru 608 min, pachetul S195 are 304.
 - 2026-12-17 10:55 · unită `wip/tuf-email-necitite` (P6-TUF-103: semnul „necitită”) + P6-524 (`29695d5`): șapte defecte găsite la verificare, reparate; QEMU 7 / 7, CI 754 în lucru. Pasul 1.9, partea 2: după predarea Cyber-GPU.
+- 2026-12-17 15:28 · proba D: reluarea după pană (3.2) nu e probată; raportul arăta greșit RELUARE din punctul altui rând. Reparat (P6-525, `9ed5bee`), D2 cerută; 1.7 DA de la OS, pe `cand-739c`.
+- 2026-12-17 15:28 · unită `wip/tuf-email-redirectionare` + P6-526 (un nume ascuns putea schimba destinatarul; QEMU 7 / 7); a șaptesprezecea predare Navigator (P6-527); `os-752` GATA DE TEST.
+- 2026-12-17 15:28 · pasul 1.9, partea 2 din 5 (P6-519, `118b762`): faza pe bucăți în planul #513, doar SIMULARE, aceiași biți pe cele două drumuri. CI 756 în lucru.

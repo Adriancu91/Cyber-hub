@@ -1,1 +1,1 @@
-ocupat · început 2026-12-17 12:36 · sarcina: P6-519 pasul 2 (predarea Cyber-GPU 1.9, loturile pe bucăți), os-752, observația reluării 3.2 · estimat gata: 15:30
+liber · terminat 2026-12-17 15:28 · următorul pas: CI 756 și rularea de noapte; rezultatele D2 și 1.7; P6-519 pasul 3; C-202 după răspunsuri
