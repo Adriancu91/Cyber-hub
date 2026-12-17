@@ -193,3 +193,38 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
 **Abateri:** nicio eroare sau avertisment. Exista doar o nota la placa de retea ("LAN_INIT_DONE nu a venit"), dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
 Jurnalul testului se scrie in `/disk/raport/gpu-jurnal-054.txt`.
 
+2026-12-17 16:39 tura 6
+**Acum ruleaza** lista automata, pasul 3 din 4: testul de placa de baza (lot 6, 8000 de pasi, punct la 500). Calculatorul e pornit de aproximativ 10,6 minute.
+
+**Placa video:**
+- Merge la 100% incarcare, la 60 °C.
+- Ceasul nucleului e 1950 MHz, iar al memoriei 9501 MHz.
+- Memoria placii e ocupata in proportie de 72–77%.
+- Consuma 277 W, iar limita impusa e 290 W.
+
+**Memoria calculatorului:** 5 GB folositi, aproximativ 123 GB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:**
+- Nu apar erori sau avertismente.
+- Placa raporteaza o incetinire cu codul 0x04, care nu e de la temperatura. Puterea e aproape de limita.
+- Pasii facuti, viteza si pierderile nu apar inca in jurnal.
+- Testul nu s-a terminat.
+
+2026-12-17 16:50 tura 11
+- **Ce ruleaza:** lista automata, pasul 3 din 4: testul placii video („test-placa --baza”, lot 6, 8000 de pasi, control la fiecare 500). Raportul se scrie in /usb/auto/raport-20261217-1614.txt.
+- **Pasi, viteza, pierderi, temperatura:** randurile noi nu au asa ceva. Arata doar ca programul trimite comenzi placii video, intr-un ciclu repetat.
+- **Calculatorul:** pornit de circa 21 de minute. Memorie libera circa 122 GB, folosita circa 5 GB.
+- **Reteaua:** conectata la 100 Mb/s (1187 pachete trimise, 1783 primite).
+- **Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Nota „scriere fara recitire” apare la fiecare ciclu si e marcata ca nota, nu ca problema. Testul e inca in lucru.
+
+2026-12-17 16:51 tura 1
+**Acum:** lista automata e la ultimul pas, **[4/4] antrenare punct-513**. In jurnal nu apar inca pasi, viteza, pierderi sau temperatura pentru ea.
+
+**Testul placii video:** toti cei 17 pasi au trecut (150.490 scrieri), iar raportul a fost trimis in hub fara erori.
+
+**Abateri:**
+- Sistemul a refuzat **11 scrieri** cerute in afara zonei permise, toate la pasul i8e-golden. Testul a trecut totusi.
+- Firul 9 a fost **oprit fortat** (cod -9) la 1330 s.
+
+**Memorie:** ~4,8 GiB folositi, ~123 GiB liberi. Calculatorul e pornit de ~22 minute.
+
