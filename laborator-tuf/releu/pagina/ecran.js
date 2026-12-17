@@ -283,7 +283,10 @@ const Ecran = (() => {
     mesaj(b) {
       const tip = String.fromCharCode(...b.subarray(0, 4));
       if (tip === "TXT ") {
-        this.ev.text(new TextDecoder().decode(b.subarray(4)));
+        const t = new TextDecoder().decode(b.subarray(4));
+        this.ev.text(t);
+        // P6-509: the OS waits for `gata` (at most 5 s) before it restarts; answering at once makes it restart now.
+        if (/^REPORNESC/.test(t)) this.rand("gata");
       } else if (tip === "CEC1" || tip === "CEC2") {
         this.ev.cadru(this.copie.apply(b));
       } else if (tip === "HSH ") {

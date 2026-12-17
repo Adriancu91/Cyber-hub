@@ -140,6 +140,9 @@
         const asteptat = param.get("asteapta") || "verificat";
         if (asteptat === "gresit") {
           check("cheia gresita e refuzata", /GRESIT/.test(why), why);
+        } else if (asteptat === "repornire") {
+          // ecran.js answers `gata` itself to TXT REPORNESC; the stand-in OS then closes the link.
+          check("OS-ul spune REPORNESC", texte.some((t) => t.startsWith("REPORNESC")), texte.join(" | "));
         } else {
           check("salutul OS-ului (TXT OK)", texte.some((t) => t.startsWith("OK")), texte.join(" | "));
           check("cel putin un cadru", cadre > 0, String(cadre));
@@ -163,7 +166,7 @@
           cadre++;
           if (cadre === 1) {
             for (const r of (param.get("randuri") || "").split("|").filter(Boolean)) ses.rand(r);
-            ses.rand("verifica");
+            if (param.get("asteapta") !== "repornire") ses.rand("verifica");
           }
         },
         verificat: (bun, n) => {

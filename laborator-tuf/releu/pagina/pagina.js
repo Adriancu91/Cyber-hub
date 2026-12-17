@@ -62,6 +62,8 @@
         if (/^CONTROL OK/.test(t)) stare("conectat, cu control", "bine");
         if (/^VEDERE|^CONTROL OPRIT/.test(t)) stare("conectat (doar vedere)", "bine");
         if (/^CONTROL:/.test(t)) $("r-parola").hidden = false;
+        // ecran.js has already answered `gata`: the OS restarts at once.
+        if (/^REPORNESC/.test(t)) stare("OS-ul repornește; conectează-te din nou peste un minut", "bine");
       },
       cadru: () => {
         if (!desenat) {
@@ -151,6 +153,11 @@
         if ($("text").value) scrie();
         else trimite("tasta Enter");
       }
+    };
+    $("b-stare").onclick = () => trimite("stare");
+    $("b-reporneste").onclick = () => {
+      if (confirma("Repornești calculatorul OS-ului? (doar cu control și placa liberă)")) trimite("reporneste");
+      else mesaj("NU repornesc (codul nu s-a potrivit)");
     };
     $("b-antrenare").onclick = () => {
       if (confirma("Oprești antrenarea de pe placă (ca Esc)?")) trimite("opreste-antrenarea");

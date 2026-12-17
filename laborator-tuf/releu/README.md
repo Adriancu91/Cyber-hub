@@ -70,6 +70,9 @@ Fișierele, în `pagina/`:
   - **tastatura**: un câmp de text, butoane pentru taste (Enter, ⌫, Tab, Esc, săgeți, Home / End, Del, F1) și tastele unei tastaturi fizice;
   - **butoanele**: Cere control (apoi parola), Doar vedere, Verifică, Închide;
   - **Oprește antrenarea** se trimite doar după un **cod de confirmare** de 4 cifre, scris de mână.
+  - (17 dec) **Starea** trimite `stare` (OS-ul răspunde cu un rând: de cât merge, versiunea, temperatura, ce face placa).
+    **Repornește** trimite `reporneste`, tot după un cod de confirmare (OS-ul o face doar cu control și placa liberă).
+    La `TXT REPORNESC` pagina răspunde singură `gata` (în `ecran.js`), deci OS-ul repornește imediat, nu după 5 s (P6-509).
 - Releul servește pagina pe portul telefonului (doar în tailnet, niciodată prin Funnel):
   - o listă fixă de fișiere; orice altceva → 404;
   - fără cache, fără rame, cu CSP (scripturi doar de pe aceeași adresă).
@@ -78,7 +81,8 @@ Fișierele, în `pagina/`:
 - `python3 proba-pagina.py`: Firefox headless și un OS de probă. **OK.**
   - vectorii oficiali, plus cei comuni cu `tools/telecomanda-client.py`;
   - o sesiune întreagă prin WebSocket-ul releului (cadru CEC2, `atingere`, `text` cu diacritice, `verifica` → copie identică);
-  - cheia greșită refuzată.
+  - cheia greșită refuzată;
+  - (17 dec) repornirea: la `TXT REPORNESC` pagina trimite `gata` sub o secundă.
 - `./proba-pagina-os.sh`: **OS-ul real** în QEMU. **OK.**
   - build-ul normal, cu telecomanda pornită de lista automată;
   - pagina în Firefox se leagă prin releu, primește ecranul 1280×800 și îl verifică: copie identică cu ecranul OS-ului (de 2 ori).
@@ -91,7 +95,7 @@ Fișierele, în `pagina/`:
 
 **Ce nu face încă pagina:**
 - **fișierele** (`primeste` / `trimite`) merg doar cu `tools/telecomanda-client.py`;
-- **butoanele „stare” și „repornește”** din coadă: OS-ul nu are încă comenzi pentru ele în telecomandă (cerere către sesiunea OS).
+- repornirea nu e încă probată cu OS-ul real din pagină (cere control, deci parola de pe ecranul OS-ului).
 
 ## Pornirea pe TUF (făcută 16 dec 2026, de laborator)
 **Funnel: PORNIT** din 16 dec 2026, ~11:27, după proba locală verde și cu clientul OS gata (P6-491 / P6-492 în `main`).

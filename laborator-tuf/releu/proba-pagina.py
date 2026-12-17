@@ -133,6 +133,8 @@ class StandIn:
     def __init__(self, rc, tc, key, osp):
         self.rc, self.tc, self.key, self.osp = rc, tc, key.encode(), osp
         self.lines = []
+        self.restart_asked = None
+        self.gata_after = None
         self.result = None
 
     def frame(self):
@@ -227,7 +229,13 @@ class StandIn:
                 self.lines.append(line)
                 if line == "verifica":
                     send_msg(b"HSH " + struct.pack("<IQ", 7, screen.hash()))
+                elif line == "reporneste":
+                    # As the OS (P6-509): TXT REPORNESC, then it waits for the client's `gata` (at most 5 s).
+                    send_msg(b"TXT REPORNESC: calculatorul reporneste acum")
+                    self.restart_asked = time.monotonic()
                 elif line == "gata":
+                    if self.restart_asked is not None:
+                        self.gata_after = time.monotonic() - self.restart_asked
                     await w.drain()
                     w.close()
                     self.result = "gata"
@@ -341,6 +349,18 @@ def main():
         check("OS-ul de proba a primit randurile paginii",
               so.lines[:3] == ["atingere 5 6", "text salut ăîș", "verifica"] and so.result == "gata",
               f"{so.lines} {so.result}")
+        time.sleep(0.3)
+
+        # 2b. Restart (P6-509): the page answers TXT REPORNESC with `gata` at once (the OS would wait up to 5 s).
+        so = StandIn(rc, tc, KEY, osp)
+        t, _ = in_thread(so.run)
+        time.sleep(0.5)
+        run_page(base + "/proba.html#inchide&sesiune&cheie=" + KEY + "&randuri=reporneste&asteapta=repornire",
+                 "repornirea: pagina raspunde gata (OS de proba)")
+        t.join(10)
+        check("pagina a trimis gata imediat dupa REPORNESC",
+              so.lines == ["reporneste", "gata"] and so.gata_after is not None and so.gata_after < 1.0,
+              f"{so.lines} {so.gata_after}")
         time.sleep(0.3)
 
         # 3. A wrong key.
