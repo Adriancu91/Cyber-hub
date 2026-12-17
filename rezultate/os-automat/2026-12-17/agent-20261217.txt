@@ -186,3 +186,10 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
   - placa de retea a raportat la pornire „LAN_INIT_DONE nu a venit”, dar legatura merge;
   - randul din jurnal despre pornirea testului e taiat la jumatate.
 
+2026-12-17 16:29 tura 1
+**Acum ruleaza:** pasul 3 din 4 al listei automate, testul pe placa video (`test-placa`, tinta 8000 de pasi, lot 6). Calculatorul a pornit acum 4 secunde, iar testul abia a inceput, deci nu exista inca pasi facuti, viteza sau pierderi.
+**Memorie:** libera aproximativ 130.700 MiB (cam 128 GB), folosita doar aproximativ 51 MiB. Temperatura nu apare in date.
+**Retea:** placa I219-LM este conectata la 100 Mb/s, are adresa de la DHCP, cu 101 pachete trimise si 87 primite. Discurile (NVMe, SATA Kingston, stick USB) sunt montate fara probleme.
+**Abateri:** nicio eroare sau avertisment. Exista doar o nota la placa de retea ("LAN_INIT_DONE nu a venit"), dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
+Jurnalul testului se scrie in `/disk/raport/gpu-jurnal-054.txt`.
+
