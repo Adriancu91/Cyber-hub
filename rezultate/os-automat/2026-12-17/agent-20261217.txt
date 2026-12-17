@@ -228,3 +228,12 @@ Jurnalul testului se scrie in `/disk/raport/gpu-jurnal-054.txt`.
 
 **Memorie:** ~4,8 GiB folositi, ~123 GiB liberi. Calculatorul e pornit de ~22 minute.
 
+2026-12-17 17:04 tura 1
+**Ruleaza acum:** lista automata, pasul 5 din 6, un test pe placa video (lot 6, 72819 pasi planificati). Testul abia a pornit, la 34 s dupa repornire, asa ca nu exista inca pasi facuti, viteza sau pierderi.
+
+**Memorie:** libera ~130600 MiB, folosita ~147 MiB. Temperatura nu apare in date.
+
+**Retea:** functioneaza (100 Mb/s, adresa primita), iar discurile si stick-ul USB sunt montate cu scriere permisa.
+
+**Abateri:** nu sunt erori sau avertismente. Placa de retea a raportat ca un pas de pornire nu a confirmat (LAN_INIT_DONE), dar legatura merge. Ultimul rand din jurnal e taiat, lipit de altul.
+
