@@ -12,7 +12,7 @@ use crate::desen::{self, Drawings, Edge, Paint, Picture};
 use crate::sunet::{self, Audio, Event, Sound, Stop, Wave};
 use crate::webgl;
 use crate::importmap::ImportMap;
-use crate::sha2;
+use crate::{cripto, sha2};
 use crate::url::{self, Url};
 use crate::loading::{How, Loader, News};
 use alloc::boxed::Box;
@@ -55,6 +55,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/74-incarcare.js"),
     include_str!("js/75-stiluri.js"),
     include_str!("js/81-transfer.js"),
+    include_str!("js/79-chei.js"),
     include_str!("js/80-diverse.js"),
     include_str!("js/85-intl.js"),
     include_str!("js/86-baze.js"),
@@ -87,7 +88,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, crypto, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
     place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
 );
 
@@ -1189,6 +1190,22 @@ impl<P: Pagina + 'static> Bridge<P> {
             Op::percentDecode => V::String(String::from_utf8_lossy(&url::percent_decode(text(a, 0))).into_owned()),
             Op::percentBytes => V::Bytes(url::percent_decode(text(a, 0))),
             Op::hash => V::Bytes(sha2::hash(num(a, 0) as u32, bytes(a, 1))),
+            Op::crypto => {
+                let (mut n, mut b): (Vec<f64>, Vec<&[u8]>) = (Vec::new(), Vec::new());
+                for v in a.iter().skip(1) {
+                    match v {
+                        V::Number(x) => n.push(*x),
+                        V::Bytes(x) => b.push(x),
+                        _ => {}
+                    }
+                }
+                match cripto::work(text(a, 0), &n, &b, &mut || p.random_u64()) {
+                    cripto::Answer::Bytes(x) => V::Bytes(x),
+                    cripto::Answer::Many(x) => V::List(x.into_iter().map(V::Bytes).collect()),
+                    cripto::Answer::Is(x) => V::Bool(x),
+                    cripto::Answer::No => V::Null,
+                }
+            }
             Op::request => {
                 p.request(request(a, num(a, 0) as u32, 1));
                 V::Undefined

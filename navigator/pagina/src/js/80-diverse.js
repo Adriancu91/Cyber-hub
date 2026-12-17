@@ -146,37 +146,22 @@ function endLock(r, next = true) {
 }
 if (win.isSecureContext) member(Navigator, { get locks() { return (S(this).locks ??= brand(oCreate(LockManager.prototype), {})); } });
 
-// ---- crypto: random numbers and digests (keys and encryption are not here)
+// ---- crypto: random numbers (the keys and what they do: 79-chei.js)
 
-class SubtleCrypto {
-  constructor() { illegal(); }
-  async digest(algorithm, data) {
-    if (arguments.length < 2) few(2, arguments.length);
-    S(this);
-    const name = upper(str(typeof algorithm === 'object' && algorithm !== null ? algorithm.name : algorithm)), bits = { 'SHA-256': 256, 'SHA-384': 384, 'SHA-512': 512 }[name], b = bytesOf(data);
-    if (!bits) fail('NotSupportedError', `'${name}' is not available`);
-    if (b === null) throw new TypeError('not an ArrayBuffer or a view');
-    return hHash(bits, b.buffer);
-  }
-}
-for (const k of ['encrypt', 'decrypt', 'sign', 'verify', 'generateKey', 'deriveKey', 'deriveBits', 'importKey', 'exportKey', 'wrapKey', 'unwrapKey']) {
-  oDefine(SubtleCrypto.prototype, k, { value: { async [k]() { fail('NotSupportedError', 'Not available yet'); } }[k], writable: true, configurable: true });
-}
-idl(SubtleCrypto);
 class Crypto {
   constructor() { illegal(); }
-  get subtle() { return S(this).subtle; }
   getRandomValues(view) {
     if (arguments.length < 1) few(1, arguments.length);
     S(this);
     const tag = ArrayBuffer.isView(view) ? view[Symbol.toStringTag] : '';
     if (!/^(Int|Uint|BigInt|BigUint)(8|16|32|64)(Clamped)?Array$/.test(tag)) fail('TypeMismatchError', 'A typed array of whole numbers is expected');
-    if (view.byteLength > 65536) fail('QuotaExceededError', 'Too many bytes at once');
+    if (view.byteLength > 65536) throw new QuotaExceededError('Too many bytes at once', { quota: 65536, requested: view.byteLength });
     new Uint8Array(view.buffer, view.byteOffset, view.byteLength).set(new Uint8Array(hRandom(view.byteLength)));
     return view;
   }
   randomUUID() { S(this); const b = new Uint8Array(hRandom(16)); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128; const h = b.toHex(); return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`; }
 }
+if (win.isSecureContext) member(Crypto, { get subtle() { const s = S(this); return (s.subtle ??= brand(oCreate(win.SubtleCrypto.prototype), {})); } });
 idl(Crypto);
 
 // ---- CSS
@@ -215,7 +200,7 @@ for (const k of ['px', 'em', 'rem', 'percent', 'vw', 'vh', 'deg', 's', 'ms', 'nu
   oDefine(win.HTMLInputElement.prototype, 'files', { ...d, enumerable: true });
 }
 {
-  const crypto = brand(oCreate(Crypto.prototype), { subtle: brand(oCreate(SubtleCrypto.prototype), {}) });
-  oDefine(win, 'crypto', { get: () => crypto, set: undefined, enumerable: true, configurable: true });
+  const crypto = brand(oCreate(Crypto.prototype), {});
+  oDefine(win, 'crypto', { get: { get crypto() { if (this !== win && this !== undefined) throw new TypeError('not a window'); return crypto; } }.__lookupGetter__('crypto'), set: undefined, enumerable: true, configurable: true });
   oDefine(win, 'CSS', { value: CSS, writable: true, configurable: true });
 }
