@@ -109,9 +109,9 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 
 ### C-202 · cyber-universe, laborator-tuf, centrul · PUNTEA CLAUDE ↔ OS (conector propriu), prioritar în etapa 3
 - data: 2026-12-17 10:12 · de la: Adrian (17 dec 10:10, „Da”)
-- stare: nou
+- stare: nou · **OS:** preluat (2026-12-17 10:28, sesiunea OS; P6-523 în Coadă): planul gata, întrebări în §7
 - ce: **Scop:** Claude lucrează în OS ca acum pe Windows, fără API și fără aplicația Claude de desktop. (1) **OS:** un server de conector MCP (HTTP, MCP „streamable”) pornit de OS; unelte: `listeaza`, `citeste`, `scrie` (doar sub dosarele permise, fiecare scriere în jurnal), `stare` (placă, listă, antrenare), `copiaza` (disc ↔ stick, cu SHA-256), `lista-porneste` (pune o listă de probă după regulile GHID_OPUS); **interzis:** ștergeri, formatare, firmware, cheia `live.cheie`, orice pe placă în afara listelor. Parolă / token din seif; totul scris în `live/os-agent.md`. (2) **laborator-tuf:** îl scoate pe internet prin releul existent de pe TUF (Tailscale Funnel), cu autentificare; adresa NU se scrie în hub, i-o dă centrului doar prin raportul privat al lui Adrian. (3) **centrul:** proba cap-coadă din claude.ai (Adrian adaugă conectorul o dată în Setări → Conectori), apoi `GHID_OPUS` pentru lucrul prin conector. Întâi QEMU + TUF, apoi workstation. Planul scurt (ce unelte, ce garduri, cine pornește ce) întâi în repo, citit de centru, înainte de cod.
-- rezultat:
+- rezultat: **OS (2026-12-17 10:28):** planul scurt, de citit de centru: `integrare/cyber-universe/C-202_puntea_plan.md` (unelte, gărzi, cine pornește ce); niciun cod încă.
 
 ### C-201 · cyber-universe, cyber-gpu, kronos, centrul · Revizia de seară (14 dec): 4 lucruri de reparat înaintea primei nopți adevărate în OS
 - data: 2026-12-14 20:00 · de la: centrul, la cererea lui Adrian (chat 19:51: „vezi ce poți îmbunătăți”)

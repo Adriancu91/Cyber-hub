@@ -1,1 +1,1 @@
-ocupat · început 2026-12-17 08:36 · sarcina: unirea wip/tuf-email-mutare (P6-TUF-102), apoi P6-519 (pasul 1.9, faza „pe bucăți”) · estimat gata: 11:06
+liber · terminat 2026-12-17 10:28 · următorul pas: CI 753; wip/tuf-email-necitite (P6-TUF-103); rezultatele D și 1.7; C-202 după răspunsuri; apoi P6-519 pasul 2
