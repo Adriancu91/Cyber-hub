@@ -1,1 +1,1 @@
-ocupat · început 2026-12-17 15:21 · sarcina: N3b, B6 — dosarele nemăsurate, suma de control a fișierelor (`subresource-integrity`), timpii de încărcare, pagina principală prin `service worker` · estimat gata: 18:05
+liber · terminat 2026-12-17 18:17 · următorul pas: N3b, B6 — întâi dosarele nemăsurate (`referrer-policy`, `svg`, `canvas`, `wasm`, filmele, lista în `pagina/PROGRES.md`), apoi `streams` și `html/interaction`
