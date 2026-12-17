@@ -28,3 +28,12 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
 
 **Jurnal:** nu sunt erori sau avertismente. gh-ia a cerut acces la fisierul cu tokenul GitHub (doar informare), iar firul 26 s-a inchis normal (cod 0). In /usb/lucrari nu e nicio lucrare.
 
+2026-12-17 06:24 tura 1
+**Acum:** lista automata e la ultimul pas (4 din 4). Se verifica modelul salvat la pasul 32990 (punct-513) pe cele 3 seturi de validare. Calculatorul e pornit de aproximativ 41 de minute. Oprirea de urgenta e activa, cu limita de 2 ore.
+
+**Cifre:** jurnalul nu arata inca pierderea, viteza sau temperatura. Memorie libera: 130706 MiB. Folosita: aproximativ 42 MiB. Reteaua merge la 100 Mb/s. Nu exista lucrari in /usb/lucrari.
+
+**Abatere:** la 2448 s, firul 9 s-a oprit cu codul -9, adica a fost oprit fortat. Chiar inainte, firul 10 s-a terminat normal. Nu reiese din date daca asta are legatura cu verificarea de la pasul 4, asa ca rezultatul ei trebuie urmarit in /usb/auto/raport-20261217-0543.txt.
+
+**In rest:** gh-ia a citit tokenul GitHub la fiecare 2 minute si s-a terminat de fiecare data normal (codul 0). Nu apar erori sau avertismente.
+
