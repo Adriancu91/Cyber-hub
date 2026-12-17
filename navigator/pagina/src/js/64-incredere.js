@@ -171,7 +171,7 @@ function installTrust() {
   };
   // Places that take HTML: the default policy may give options too (65-curat.js), and the parser reads by them.
   const html = (f, context, v, rest, place, self, runs) => {
-    const s = branded(self) ? S(self) : null, d = docFor(self), xml = s !== null && s.k !== undefined && !isHtmlDoc(s), o = compliantInput(v, undefined, place, d, { scripts: false, runs, xml });
+    const s = branded(self) ? S(self) : null, d = docFor(self), xml = s !== null && (s.k !== undefined ? !isHtmlDoc(s) : s.sc !== undefined && !hIsHtml(hOwner(s.sc))), o = compliantInput(v, undefined, place, d, { scripts: false, runs, xml });
     if (o.trusted && !xml) givenOptions = o;
     try { return rApply(f, self, rest(o.text)); } finally { givenOptions = null; }
   };

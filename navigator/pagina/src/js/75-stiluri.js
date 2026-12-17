@@ -203,7 +203,7 @@ mixin([Document, ShadowRoot], sheetMembers);
 idl(Document); idl(ShadowRoot);
 for (const X of [win.HTMLStyleElement, win.HTMLLinkElement]) {
   mixin([X], {
-    get sheet() { return sheetOf(E(this)); },
+    get sheet() { return E(this).half ? null : sheetOf(E(this)); },
     get disabled() { const s = E(this), x = sheetOf(s); return x ? x.disabled : s.local === 'link' && hAttr(s.id, 'disabled') !== null; },
     set disabled(v) { const s = E(this), x = sheetOf(s); if (s.local === 'link') { if (v) changeAttr(s, null, null, 'disabled', ''); else dropAttr(s, null, 'disabled'); } if (x) x.disabled = v; },
   });

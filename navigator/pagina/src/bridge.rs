@@ -478,14 +478,19 @@ impl<P: Pagina + 'static> Bridge<P> {
                 }
                 V::Bool(rules(self, 0).is_some())
             }
-            // (context, text, rules) → a fragment
+            // (context, text, rules, without scripts) → [a fragment, templates that stay templates, scripts that never run]
             Op::cleanParse => {
                 let doc = self.page.owner_document(n);
                 let root = self.page.new_node(doc, NewNode::Fragment);
                 let mut p = html::fragment(&self.page, text(a, 1), n, root).cleaned(rules(self, 2));
+                if flag(a, 3) {
+                    p = p.without_scripts();
+                }
                 while let ParserStop::Script(_) = p.run(&mut self.page) {}
+                self.loose.extend(p.left_out());
                 self.loose.push(root);
-                V::Number(root as f64)
+                let (plain, dead) = p.special();
+                V::List(alloc::vec![V::Number(root as f64), list(plain), list(dead)])
             }
             // (an empty document, text, rules)
             Op::cleanPage => {
@@ -493,34 +498,41 @@ impl<P: Pagina + 'static> Bridge<P> {
                 while let ParserStop::Script(_) = p.run(&mut self.page) {}
                 V::Undefined
             }
-            // (context, parent, the child before which it goes, rules) → the number of a parser
+            // (context, parent, the child before which it goes, rules, without scripts) → the number of a parser
             Op::cleanOpen => {
                 let mut p = html::fragment(&self.page, "", n, node(a, 1).unwrap_or(n)).cleaned(rules(self, 3)).living(node(a, 2));
+                if flag(a, 4) {
+                    p = p.without_scripts();
+                }
                 p.feed("", false);
                 self.streams.1 += 1;
                 self.streams.0.insert(self.streams.1, p);
                 V::Number(self.streams.1 as f64)
             }
-            // (number, text, is it all) → [script to run, how many texts grew, (text, what it was)…, new nodes…]
+            // (number, text, is it all) → [script to run, is the place gone, the element whose text goes on, templates that stay templates,
+            // scripts that never run, new nodes, (text that grew, what it was)…]
             Op::cleanMore => {
                 let last = flag(a, 2);
                 let Some(p) = self.streams.0.get_mut(&n) else { return V::Null };
                 p.feed(text(a, 1), last);
                 let stop = p.run(&mut self.page);
-                let (grown, new) = p.changes();
+                let (c, (plain, dead)) = (p.changes(), p.special());
                 if last && !matches!(stop, ParserStop::Script(_)) {
-                    self.streams.0.remove(&n);
+                    if let Some(p) = self.streams.0.remove(&n) {
+                        self.loose.extend(p.left_out());
+                    }
                 }
                 let mut out = alloc::vec![match stop {
                     ParserStop::Script(s) => V::Number(s as f64),
                     _ => V::Null,
-                }, V::Number(grown.len() as f64)];
-                out.extend(grown.into_iter().flat_map(|(n, t)| [V::Number(n as f64), V::String(t)]));
-                out.extend(new.into_iter().map(|n| V::Number(n as f64)));
+                }, V::Bool(c.lost), some(c.half), list(plain), list(dead), list(c.new)];
+                out.extend(c.grown.into_iter().flat_map(|(n, t)| [V::Number(n as f64), V::String(t)]));
                 V::List(out)
             }
             _ => {
-                self.streams.0.remove(&n);
+                if let Some(p) = self.streams.0.remove(&n) {
+                    self.loose.extend(p.left_out());
+                }
                 V::Undefined
             }
         }

@@ -413,12 +413,13 @@ function parseHtmlDocument(text, url = S(document).url) {
   return s.self;
 }
 class DOMParser {
-  constructor() { brand(this, {}); }
+  constructor() { brand(this, { doc: S(document) }); }
   parseFromString(text, type) {
     if (arguments.length < 2) few(2, arguments.length);
     S(this);
     const x = str(text), t = str(type);
-    if (t === 'text/html') return parseHtmlDocument(x);
+    const { url } = S(this).doc;
+    if (t === 'text/html') return parseHtmlDocument(x, url);
     if (!['text/xml', 'application/xml', 'application/xhtml+xml', 'image/svg+xml'].includes(t)) throw new TypeError(`'${t}' is not a supported type`);
     let s = S(wrap(newDoc(false)));
     const error = hParseDoc(s.id, x);
@@ -430,7 +431,8 @@ class DOMParser {
       hInsert(s.id, el, null);
     }
     s.contentType = t;
-    s.url = S(document).url;
+    s.url = url;
+    oSetProto(s.self, Document.prototype);
     X.version++;
     markParsed(s.id, true);
     return s.self;
@@ -638,7 +640,7 @@ const asciiTrim = (t) => t.replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/g, '');
 const scriptSource = (s) => (s.ns === HTML ? hAttr(s.id, 'src') : hAttr(s.id, 'href') ?? hAttrNs(s.id, 'http://www.w3.org/1999/xlink', 'href'));
 /** HTML "prepare the script element". The answer: false (it does not run), 'now' (it runs at once), or how it waits for
  *  its turn: 'block' (the parser waits for it), 'defer', 'order', 'async'. Those that wait are given to bridge.rs. */
-function prepareScript(s, parser) {
+function prepareScript(s, parser, stream) {
   if (s.started || (s.ns !== HTML && s.ns !== SVG)) return false;
   if (parser && X.trusting && s.trustedText === undefined) s.trustedText = childText(s);
   const src = scriptSource(s), async = hAttr(s.id, 'async') !== null;
@@ -676,7 +678,7 @@ function prepareScript(s, parser) {
   const how = async || s.forceAsync ? 'async' : !parser ? 'order' : module || hAttr(s.id, 'defer') !== null ? 'defer' : 'block';
   X.scripts.add(s);
   if (blocksRender(s) || (parser && how === 'block')) blockRender(s, doc, parser && how === 'block');
-  hScript(s.id, how, doc.id, doc.view, module, src !== null, url, src === null ? text : '', src === null ? '' : hAttr(s.id, 'integrity') ?? (module ? hExpectedHash(doc.view, url) : ''));
+  hScript(s.id, stream && how === 'block' ? 'async' : how, doc.id, doc.view, module, src !== null, url, src === null ? text : '', src === null ? '' : hAttr(s.id, 'integrity') ?? (module ? hExpectedHash(doc.view, url) : ''));
   return how;
 }
 /** A script put into the page by another one, or changed by it. */

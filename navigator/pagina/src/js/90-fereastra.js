@@ -817,7 +817,7 @@ if (!frame) {
     const s = S(wrap(id)), d = docState(s);
     X.scripts.delete(s);
     unblockRender(s, S(wrap(docId)));
-    if (d.id !== docId || !d.view || S(d.view).dead) return false;
+    if (d.id !== docId || !d.view || S(d.view).dead) { streamGoesOn(s); return false; }
     if (external && !module) {
       if (/^https?:/.test(url) && hAttr(id, 'crossorigin') === null && originOf({ url }) !== originOf(d)) X.muted.add(url); else X.muted.delete(url);
     }
@@ -842,6 +842,7 @@ if (!frame) {
     // (A parser still waits for its script while the event is at work: what that writes goes into the page too.)
     if (external) fireOn(wrap(id), 'load');
     if (parser && d.parserScript > 0) d.parserScript--;
+    streamGoesOn(S(wrap(id)));
   });
   on('scriptFailed', (id, docId, parser) => {
     const s = S(wrap(id)), d = docState(s);
@@ -851,6 +852,7 @@ if (!frame) {
     if (parser) { d.parserScript = (d.parserScript ?? 0) + 1; d.writePoint = null; }
     fireOn(s.self, 'error');
     if (parser && d.parserScript > 0) d.parserScript--;
+    streamGoesOn(s);
   });
   on('styleModule', (text, w, url) => S(w).api.sheetOf(text, url));
   on('scriptWindow', (id) => docState(S(wrap(id))).view);

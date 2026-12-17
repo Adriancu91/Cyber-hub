@@ -84,6 +84,7 @@ function dropAttr(el, ns, local) {
   const a = el.attrNodes?.get(attrKey(ns, local));
   if (a) { const s = S(a); s.value = old; s.doc = wrap(hOwner(el.id)); s.el = null; el.attrNodes.delete(attrKey(ns, local)); }
   hRemoveAttr(el.id, ns ?? '', local);
+  if (ns === null && local === 'is' && el.custom && el.custom.local !== el.custom.name) { el.is = el.custom.name; X.hiddenIs = true; }
   X.version++; X.attrs++;
   attributeChanged(el, ns, local, old, null);
 }
@@ -539,6 +540,7 @@ function parsedSubtree(s, above) {
 }
 /** The template `id` becomes the shadow root of its parent; false = it stays a template. */
 function declareShadow(id, filled = false) {
+  if (wrappers[id] !== undefined && S(wrappers[id]).plain) return false;
   const p = hParent(id), mode = lower(hAttr(id, 'shadowrootmode') ?? '');
   if ((mode !== 'open' && mode !== 'closed') || p === null || hKind(p) !== ELEMENT) return false;
   const host = S(wrap(p)), def = X.customElementsUsed ? registryOf(host)?.names.get(host.is ?? host.local) : undefined;
@@ -1464,6 +1466,7 @@ function detailsArrived(el, byParser) {
   if (sameDetails(el).length > 0) dropAttr(el, null, 'open');
 }
 function elementChildrenChanged(el) {
+  if (el.half) return;
   if (el.local === 'style') { el.sheet = null; if (X.policed) styleArrived(el); }
   if (el.local === 'script' && !el.started && connected(el)) runInsertedScript(el);
 }

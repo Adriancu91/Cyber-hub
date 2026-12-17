@@ -42,6 +42,7 @@ function cleanConfig(d, all) {
   for (const k of ['comments', 'dataAttributes', 'javascriptURLs']) { const v = d[k]; c[k] = v === undefined ? undefined : !!v; }
   for (const [a, b] of [['elements', 'removeElements'], ['processingInstructions', 'removeProcessingInstructions'], ['attributes', 'removeAttributes']]) { if (c[a] && c[b]) bad(); if (!c[a]) c[b] ??= new Map(); }
   c.comments ??= all; c.javascriptURLs ??= all;
+  if (!all && d.processingInstructions === undefined && d.removeProcessingInstructions === undefined) { c.processingInstructions = new Map(); c.removeProcessingInstructions = null; }
   if (c.attributes) c.dataAttributes ??= all; else if (c.dataAttributes !== undefined) bad();
   const meet = (a, b) => a !== null && b !== null && [...a.keys()].some((k) => b.has(k));
   const named = (l) => c.dataAttributes && l !== null && [...l.values()].some(isDataName);
@@ -216,12 +217,13 @@ class TrustedHTMLParserOptions { constructor() { illegal(); } }
 idl(TrustedHTMLParserOptions);
 const isParserOptions = (v) => branded(v) && S(v).parserOptions !== undefined;
 /** What `createParserOptions` of the policy `s` makes of these options; null = it has none. */
-function policyOptions(s, o, more) {
+function policyOptions(s, o, more, must) {
   const f = s.options.createParserOptions;
   if (f === undefined) return null;
   const given = { runScripts: o.runScripts };
   if (o.c !== null) given.sanitizer = brand(oCreate(Sanitizer.prototype), { clean: copyConfig(o.c) });
   const v = rApply(f, undefined, [given, ...more]);
+  if (!must && (v === null || v === undefined)) return undefined;
   if ((typeof v !== 'object' && typeof v !== 'function') || v === null) throw new TypeError(`createParserOptions of the policy '${s.name}' gave no options`);
   const made = cleanOptions(v, false);
   return { ...made, c: made.c && copyConfig(made.c) };
@@ -229,11 +231,11 @@ function policyOptions(s, o, more) {
 oDefine(TrustedTypePolicy.prototype, 'createParserOptions', { value: { createParserOptions(options = {}, ...more) {
   const s = S(this), o = cleanOptions(options, false);
   if (s.options.createParserOptions === undefined) throw new TypeError(`The policy '${s.name}' has no createParserOptions`);
-  return brand(oCreate(TrustedHTMLParserOptions.prototype), { parserOptions: policyOptions(s, o, more) });
+  return brand(oCreate(TrustedHTMLParserOptions.prototype), { parserOptions: policyOptions(s, o, more, true) });
 } }.createParserOptions, writable: true, configurable: true, enumerable: true });
 oDefine(TrustedTypePolicy.prototype.createParserOptions, 'length', { value: 0, configurable: true });
 
-const optionsByDefault = (o, place) => { const p = S(trustedTypes).main; return p ? policyOptions(S(p), o, ['TrustedHTMLParserOptions', place]) : null; };
+const optionsByDefault = (o, place) => { const p = S(trustedTypes).main; return p ? policyOptions(S(p), o, ['TrustedHTMLParserOptions', place], false) : null; };
 /** "Get trusted type compliant input": the text (`html` = undefined: it comes later) and the options that may go to this place. `kind` = what the caller
  *  can say: `scripts` (it has `runScripts`), `runs` (its scripts run if nobody says otherwise), `xml` (the text is XML). */
 function compliantInput(html, options, place, d, { scripts = true, runs = false, xml = false, stream = false } = {}) {
@@ -245,8 +247,8 @@ function compliantInput(html, options, place, d, { scripts = true, runs = false,
   if (!wantsTrust(d)) { o.text = text(); return o; }
   if (!xml) {
     const made = S(d.view ?? win).api.optionsByDefault(o, place);
-    if (made !== null) { if (!scripts && !runs && place === 'Document parseHTMLUnsafe') made.runScripts = false; return { ...made, trusted: true, text: text() }; }
-    if ((stream || !o.empty || (o.runScripts && !runs)) && mismatchStops(d, place, '')) throw new TypeError(`${place}: this page (CSP) takes only TrustedHTMLParserOptions here`);
+    if (made) { if (!scripts && !runs && place === 'Document parseHTMLUnsafe') made.runScripts = false; return { ...made, trusted: true, text: text() }; }
+    if ((stream || made === undefined || !o.empty || (o.runScripts && !runs)) && mismatchStops(d, place, '')) throw new TypeError(`${place}: this page (CSP) takes only TrustedHTMLParserOptions here`);
   }
   o.text = stream ? '' : compliant('TrustedHTML', html, place, d);
   return o;
@@ -254,15 +256,27 @@ function compliantInput(html, options, place, d, { scripts = true, runs = false,
 
 // ---- the places
 
+/** An element in a fragment that goes to `target` becomes a custom one, with the names known there. */
+function upgradeHere(id, target) {
+  const s = S(wrap(id));
+  if (s.ns !== HTML || s.custom || s.failed || scriptless(target)) return;
+  const def = definitionFor(registryOf(s) ?? registryOf(target), s.ns, s.local, hAttr(id, 'is'));
+  if (def) enqueueReaction(s, { upgrade: def });
+}
+
 const isScriptState = (s) => s.k === ELEMENT && s.local === 'script' && (s.ns === HTML || s.ns === SVG);
 const isRootElement = (s) => s.k === ELEMENT && s.ns === HTML && s.local === 'html';
+/** No script runs in the document of `s`: what is in `<noscript>` counts. */
+const scriptless = (s) => docState(s).view === null || docState(s).view === undefined;
 /** Reads HTML by these options for a place in `context` (element); the result is a fragment (state). `target` = where it will be. */
 function cleanFragment(context, target, o, declare = true) {
   if (!X.autoSeen && o.text.includes('autofocus')) X.autoSeen = true;
   charge(o.text.length >> 4);
-  const f = hCleanParse(context.id, o.text, rulesOf(o.c));
+  const [f, plain, dead] = hCleanParse(context.id, o.text, rulesOf(o.c), scriptless(target));
   X.version++;
   const s = parsedFragment(f, target, o.text, o.runScripts);
+  for (const id of plain) S(wrap(id)).plain = true;
+  for (const id of dead) S(wrap(id)).started = true;
   if (declare) declareAll(f);
   return s;
 }
@@ -289,6 +303,8 @@ function placeHtml(s, where, html, options, safe, place) {
   if (at === null || (safe && isScriptState(at[0]))) return;
   const [context, target, before] = at;
   const f = cleanFragment(context, target, o);
+  // (Elements of the page's own kinds are made here, whether the place is in the page or not.)
+  if (X.customElementsUsed) for (const id of customIn(f.id)) upgradeHere(id, target);
   if (where === 'set') replaceAll(f, target);
   else if (where === 'replaceWith') replaceChild(target, f, s);
   else preInsert(f, target, before);
@@ -299,60 +315,104 @@ const capital = (t) => t === '' ? '' : t[0].toUpperCase() + t.slice(1);
 
 /** A stream whose text goes straight into the page. */
 function streamHtml(s, where, options, safe, place) {
-  const d = docState(s), given = safe ? null : compliantInput(undefined, options, place, d, { stream: true });
+  const given = safe ? null : compliantInput(undefined, options, place, docState(s), { stream: true });
   const [context, target, before] = htmlPlace(s, where, true);
   if (isScriptState(context)) fail('NotSupportedError', 'Scripts cannot be written like this');
   const o = given ?? cleanOptions(options, true), rules = rulesOf(o.c);
   if (where === 'set') replaceAll(null, target);
   else if (where === 'replaceWith') removeNode(s);
-  const id = hCleanOpen(context.id, target.id, before === null ? null : before.id, rules);
-  const st = { id, target, before, run: o.runScripts, busy: false };
+  const id = hCleanOpen(context.id, target.id, before === null ? null : before.id, rules, scriptless(target));
+  const st = { id, target, doc: docState(target), run: o.runScripts, busy: false, text: '', ending: false, over: null, half: null, waits: null, later: [], stopped: false };
   const out = oCreate(WritableStream.prototype);
   newWritable(out, {
-    write: (chunk) => { const t = str(chunk); moreHtml(st, t, false); },
-    close: () => { moreHtml(st, '', true); },
-    abort: () => { hCleanDrop(id); },
+    write: (chunk) => { st.text += str(chunk); moreHtml(st); },
+    close: () => { st.ending = true; st.over = deferred(); moreHtml(st); return st.over.promise; },
+    abort: () => { st.stopped = true; if (!st.busy) stopHtml(st); },
     mark: 1, size: undefined,
   });
   return out;
 }
-const lostPlace = (st) => st.before !== null && hParent(st.before.id) !== st.target.id;
-function moreHtml(st, text, last) {
-  const lost = () => { hCleanDrop(st.id); fail('HierarchyRequestError', 'The place where the HTML goes is no longer there'); };
-  if (lostPlace(st)) lost();
-  if (!X.autoSeen && text.includes('autofocus')) X.autoSeen = true;
-  charge(text.length >> 4);
+/** The parser of the stream stops here; what is open ends. */
+function stopHtml(st) {
+  hCleanDrop(st.id);
+  if (st.waits !== null) { X.streamed.delete(st.waits); st.waits.started = true; st.waits = null; }
+  halfOf(st, null);
+  st.later.length = 0;
+}
+/** The element whose text has not ended yet: a script does not run, a style does not count. */
+function halfOf(st, id) {
+  const was = st.half;
+  st.half = id === null ? null : S(wrap(id));
+  if (st.half !== null) st.half.half = true;
+  if (was !== null && was !== st.half) { was.half = false; if (was.local === 'style') elementChildrenChanged(was); }
+}
+/** Reads what has come, until it ends or a script has to come first. */
+function moreHtml(st) {
+  if (st.busy || st.waits !== null || st.stopped) return;
+  st.busy = true;
   const mine = [];
   X.reactions.push(mine);
   try {
-    for (let r = hCleanMore(st.id, text, last); r !== null; r = hCleanMore(st.id, '', last)) {
-      const stop = r[0], n = r[1];
+    for (;;) {
+      const { text, ending } = st;
+      st.text = '';
+      if (!X.autoSeen && text.includes('autofocus')) X.autoSeen = true;
+      charge(text.length >> 4);
+      const r = hCleanMore(st.id, text, ending);
+      if (r === null) break;
+      const [stop, lost, half, plain, dead, ids] = r;
       X.version++;
-      for (let i = 0; i < n; i++) textGrew(r[2 + 2 * i], r[3 + 2 * i]);
-      const ids = r.slice(2 + 2 * n);
-      for (const id of ids) if (hKind(id) === ELEMENT && hName(id)[2] === 'script') { const x = S(wrap(id)); x.streamed = true; if (!st.run) x.started = true; }
-      parsed(ids, last && stop === null);
-      const top = new Set(ids.map((id) => hParent(id)));
-      for (const p of top) if (p !== null) childrenChanged(S(wrap(p)));
-      if (stop === null) break;
-      endReactions(mine); X.reactions.push(mine);
+      halfOf(st, half);
+      for (const id of plain) S(wrap(id)).plain = true;
+      for (const id of dead) S(wrap(id)).started = true;
+      if (!st.run) for (const id of ids) if (hKind(id) === ELEMENT && hName(id)[2] === 'script') S(wrap(id)).started = true;
+      const places = new Set();
+      for (let i = 6; i < r.length; i += 2) { if (X.observing) queueRecord('characterData', S(wrap(r[i])), { old: r[i + 1] }); places.add(hParent(r[i])); }
+      for (const id of ids) places.add(hParent(id));
+      parsed(ids, ending && stop === null);
+      for (const p of places) if (p !== null) childrenChanged(S(wrap(p)));
+      if (lost) { stopHtml(st); st.stopped = true; fail('HierarchyRequestError', 'The place where the HTML goes is no longer there'); }
+      if (stop === null) { if (st.text === '' && st.ending === ending) break; continue; }
       if (st.run) {
         const x = S(wrap(stop));
-        if (X.trusting) x.trustedText = childText(x);
-        // (The parser goes on; a script from a file runs when it comes.)
-        x.forceAsync = true;
-        if (prepareScript(x, true) === 'now') startScript(x, false);
+        // (The callbacks of the elements before it run first.)
+        runReactions(mine); mine.length = 0;
+        if (streamedScript(st, x)) break;
       }
-      if (lostPlace(st)) lost();
     }
-  } finally { endReactions(mine); }
+  } finally {
+    st.busy = false;
+    endReactions(mine);
+    if (st.stopped) stopHtml(st);
+  }
+  if (st.ending && st.waits === null) {
+    st.over?.resolve(undefined);
+    // The scripts that wait for the end (`defer`, modules).
+    for (const x of st.later.splice(0)) addTimer(() => { x.forceAsync = false; prepareAndRun(x); }, 0, false, []);
+  }
 }
-/** The parser wrote more in a text that was there. */
-function textGrew(id, old) {
-  const s = S(wrap(id));
-  if (X.observing) queueRecord('characterData', s, { old });
-  const p = hParent(id);
-  if (p !== null) childrenChanged(S(wrap(p)));
+const prepareAndRun = (x) => { if (prepareScript(x, false) === 'now') startScript(x, false); };
+/** A script of the stream has ended. true = the parser waits for it. */
+function streamedScript(st, x) {
+  if (X.trusting) x.trustedText = childText(x);
+  if (docState(x) !== st.doc) { x.started = true; return false; }
+  if (x.started) return false;
+  const type = lower(hAttr(x.id, 'type') ?? ''), module = type === 'module';
+  if (connected(x) && hAttr(x.id, 'async') === null && (module || (scriptSource(x) !== null && hAttr(x.id, 'defer') !== null))) { st.later.push(x); return false; }
+  const how = prepareScript(x, true, true);
+  if (how === 'now') startScript(x, false);
+  if (how !== 'block') return false;
+  st.waits = x;
+  (X.streamed ??= new Map()).set(x, st);
+  return true;
+}
+/** The script that a stream was waiting for has run, or will not. */
+function streamGoesOn(x) {
+  const st = X.streamed?.get(x);
+  if (st === undefined) return;
+  X.streamed.delete(x);
+  st.waits = null;
+  try { moreHtml(st); } catch (e) { if (st.over) st.over.reject(e); else st.late = e; }
 }
 
 // ---- the functions
