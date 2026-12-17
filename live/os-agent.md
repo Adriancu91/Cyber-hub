@@ -1,45 +1,39 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-17 08:45 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-17 10:34 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-17 08:45, acum)
-**Acum:** lista automata e in lucru, la ultimul pas [5/5], antrenarea pentru punctul 513. Nu exista lucrari in asteptare.
+## Rezumatul lui Claude (2026-12-17 10:34, acum)
+**Ce ruleaza:** lista automata e la pasul 3 din 5, testul pe placa video (8000 de pasi, lot 6, verificare la fiecare 500). A inceput la secunda 19,9. Primele trei etape de pornire a placii au mers bine.
 
-**Placa video:** testul s-a oprit la pasul 5 din 15 (pornirea GSP), cu eroarea „argument invalid: zona DMA”. Ceilalti 10 pasi au fost sariti, deci punctul 513 **nu a rulat pe placa**. Curatarea s-a facut corect.
+**Cifre:** inca nu exista pasi, viteza, pierderi sau temperatura raportate. Memoria are liberi aproximativ 130.645 MiB (circa 128 GB), iar sistemul foloseste doar circa 105 MB. Calculatorul e pornit de 20 de secunde, desi jurnalul merge pana la 28 de secunde.
 
-**Rapoarte:** au fost copiate pe stick si trimise in hub fara erori.
-
-**Abatere:** firul 9 a fost oprit fortat (cod -9) la secunda 118.
-
-**Cifre:** calculatorul e pornit de 2 minute. Memorie libera: 128459 MiB, folosita: aprox. 2,2 GiB. Reteaua merge la 100 Mb/s. Jurnalul nu arata inca pasi, viteza, pierderi sau temperatura pentru antrenare.
+**Abateri:** nu apare nicio eroare sau avertisment. La placa de retea scrie ca un semnal de pornire („LAN_INIT_DONE”) nu a venit, dar internetul merge (100 Mb/s, adresa primita). Randul cu comanda testului e taiat in jurnal. Testul nu e terminat, iar oprirea de urgenta e activa (limita: 1 ora).
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 0 min, fara Claude)
+## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 119.59 s
+pornit de 20.32 s
 $ mem
-memorie: libera 128459 MiB, folosita 2344268 KiB (heap 25828 / 2328680 KiB)
+memorie: libera 130645 MiB, folosita 104992 KiB (heap 89015 / 93892 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 483, primite 440
-  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1fad000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01fad000, RDBAH 00000000, RDH 00000018, RDT 00000017, TDH 00000003, TDT 00000003 (pasii de pornire: log e1000)
+  pachete trimise 84, primite 85
+  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000015, RDT 00000014, TDH 00000014, TDT 00000014 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261217-0843.txt); ultimul rand pornit: [5/5] antrenare punct-513
+in lucru (/usb/auto/raport-20261217-1033.txt); ultimul rand pornit: [3/5] test-placa --baza --lot-513 6 --pasi-513 8000 --punct-513 500
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[  95.630] INFO  gpu: gpu0: bus-master-pornit: TRECE
-[  95.630] INFO  gpu: gpu0: i6-fwsec-frts: TRECE
-[  95.630] INFO  gpu: gpu0: i6-wpr2-citit: TRECE
-[  95.690] INFO  gpu: gpu0: bus-master-oprit: TRECE
-[  95.690] INFO  gpu: gpu0: tur-dupa: TRECE
+[  20.010] INFO  gpu: jurnal: pas I4: booter_load-570.144: ok
+[  20.060] INFO  gpu: jurnal: pas I4: booter_unload-570.144: ok
+[  20.110] INFO  gpu: jurnal: pas I4: bootloader-570.144: ok
 ```
