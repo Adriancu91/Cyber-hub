@@ -1583,9 +1583,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Undefined
             }
             Op::requestNow => {
-                let mut r = request(a, 0, 0);
-                r.cookies = true;
-                match p.request_now(r) {
+                match p.request_now(request(a, 0, 0)) {
                     Some(r) => V::List(alloc::vec![V::Number(r.status as f64), V::String(r.status_text), V::String(header_text(&r.headers)), V::Bytes(r.body)]),
                     None => V::Null,
                 }

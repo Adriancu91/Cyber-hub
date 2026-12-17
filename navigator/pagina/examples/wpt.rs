@@ -625,6 +625,17 @@ fn one(t: &str) {
                 let _ = s.shutdown(Shutdown::Both);
             }
         }
+        // A file to keep (`<a download>`): it is asked for, as the browser around the page would do, and thrown away.
+        let kept: Vec<Request> = if server() { page.page_mut().world.navigations.extract_if(.., |n| n.download.is_some()).filter(|n| n.url.starts_with("http")).map(|n| {
+            silent -= 1;
+            let headers = if n.referrer.is_empty() { Vec::new() } else { vec![("Referer".to_string(), n.referrer)] };
+            Request { id: silent, method: "GET".into(), url: n.url, headers, cookies: true, from: n.from, ..Request::default() }
+        }).collect() } else { Vec::new() };
+        for r in kept {
+            let asked = r.headers.clone();
+            let line = retea::start(r.id, ask(&r, &asked), tx.clone());
+            open.insert(r.id, Going { line, request: r, silent: true, asked, sent: now(), answer: Response::default(), again: false });
+        }
         let wires: Vec<Wire> = page.page_mut().world.wires.as_mut().map(|w| w.drain(..).collect()).unwrap_or_default();
         for w in wires {
             match w {

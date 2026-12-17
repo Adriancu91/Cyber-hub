@@ -1948,3 +1948,23 @@ fn a_form_among_the_rows_of_a_table() {
         assert_eq!(asked, ["GET /cauta?q=argint&m=EUR&b=da"], "what the button sends, once");
     });
 }
+
+/// What another site has allowed is not asked again for a while; `<base target>` counts for links and forms.
+#[test]
+fn asked_once_and_base_target() {
+    run(|| {
+        let (l, asked) = open_net(
+            &[],
+            "<base target=c><iframe name=c></iframe><a id=a href=/unu>1</a><a id=b href=/doi target=_self download>2</a><script>\
+             const ask = (u, h) => fetch(u, { method: 'PUT', headers: h }).then((r) => console.log(r.status), (e) => console.log(e.name));\
+             (async () => { await ask('https://alt.ro/x', { a: 1 }); await ask('https://alt.ro/x', { a: 2 }); await ask('https://alt.ro/x', { b: 1 }); await ask('https://alt.ro/y', { a: 1 }); await ask('https://alt.ro/y', { a: 1 }); a.click(); b.click() })()</script>",
+            |r| {
+                let cors = |age| vec![("Access-Control-Allow-Origin", "*"), ("Access-Control-Allow-Methods", "PUT"), ("Access-Control-Allow-Headers", "a"), ("Access-Control-Max-Age", age)];
+                Some((if r.url.contains("alt.ro/x") { cors("60") } else if r.url.contains("alt.ro/y") { cors("0") } else { vec![("Content-Type", "text/html")] }, ""))
+            },
+        );
+        assert_eq!(l, ["200", "200", "TypeError", "200", "200"]);
+        let x = |m: &str, p: &str| format!("{m} https://alt.ro/{p}");
+        assert_eq!(asked, [x("OPTIONS", "x"), x("PUT", "x"), x("PUT", "x"), x("OPTIONS", "x"), x("OPTIONS", "y"), x("PUT", "y"), x("OPTIONS", "y"), x("PUT", "y"), "GET /unu".into()]);
+    });
+}

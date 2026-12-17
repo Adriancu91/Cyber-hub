@@ -1553,8 +1553,8 @@ function submitForm(s, submitter, events) {
   let method = u.startsWith('javascript:') && lower(own('method') ?? '') !== 'dialog' ? 'get' : lower(own('method') ?? 'get');
   if (method === 'dialog') { const dialog = s.self.closest('dialog'); if (dialog) dialog.close(sub ? hAttr(sub.id, 'value') ?? undefined : undefined); return; }
   if (X.policed && goingStops(d, u, true)) return;
-  const how = { form: true, by: d, policy: linkPolicy(s), user: userActive(), source: sub ? submitter : s.self, replace: d.whole !== true && !userActive() && (own('target') ?? '') === '' };
-  const target = own('target') ?? '', linked = linkedBy(s, target), text = list.map(([k, v]) => [crlf(k), crlf(typeof v === 'string' ? v : S(v).name)]);
+  const how = { form: true, by: d, policy: linkPolicy(s), user: userActive(), source: sub ? submitter : s.self, replace: d.whole !== true && !userActive() && targetOf(s, own('target')) === '' };
+  const target = targetOf(s, own('target')), linked = linkedBy(s, target), text = list.map(([k, v]) => [crlf(k), crlf(typeof v === 'string' ? v : S(v).name)]);
   if (method !== 'post') {
     const to = /^(https?|file|data):/.test(u) ? hUrlSet(u, SEARCH, `?${formText(text, charset)}`)[HREF] : u;
     goTo(d.view, target, to, (w) => planForm(s, w, () => S(w).api.navigate(to, false, how), events), { linked, policy: how.policy });

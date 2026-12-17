@@ -332,16 +332,24 @@ function toFragment(u, replace, how = undefined) {
 /** A link was followed (`a`, `area`). */
 function followLink(a) {
   const s = S(a), d = docState(s), v = d.view, url = s.ns === SVG ? svgAttr(s, 'href') : hAttr(s.id, 'href');
-  if (!v || S(v).dead || url === null) return;
+  if (!v || S(v).dead || url === null || (s.local === 'area' && !connected(s))) return;
   const u = docResolve(url, d), download = hAttr(s.id, 'download');
   if (u === null) return;
-  if (download !== null) { const n = S(v).nav; if (n && !n.goingTo({ type: 'push', url: u, user: !!X.trustedClick, source: s.self, download })) return; hNavigate(u, 'GET', null, '', false, false, userActive(), download); return; }
-  goTo(v, hAttr(s.id, 'target') ?? '', u, (w) => S(w).api.navigate(u, false, { by: d, policy: linkPolicy(s), user: userActive(), source: s.self }), { linked: linkedBy(s), policy: linkPolicy(s) });
+  // (What the link says of its address is what it said when it was followed.)
+  const policy = linkPolicy(s), target = targetOf(s), linked = linkedBy(s, target);
+  if (download !== null) { const n = S(v).nav; if (n && !n.goingTo({ type: 'push', url: u, user: !!X.trustedClick, source: s.self, download })) return; hNavigate(u, 'GET', null, '', false, false, userActive(), download, ...comesFrom(d, policy, u)); return; }
+  goTo(v, target, u, (w) => S(w).api.navigate(u, false, { by: d, policy, user: userActive(), source: s.self }), { linked, policy });
 }
 /** The referrer policy a link asks for. */
 function linkPolicy(s) { if (hTokens(lower(hAttr(s.id, 'rel') ?? '')).includes('noreferrer')) return 'no-referrer'; const p = lower(hAttr(s.id, 'referrerpolicy') ?? ''); return REFERRER_POLICIES.has(p) ? p : ''; }
+/** "Get an element's target": its own (`said`), else that of `<base target>`. */
+function targetOf(s, said = hAttr(s.id, 'target')) {
+  if (said === null) for (const id of hByTag(docState(s).id, 'base')) { said = hName(id)[0] === HTML ? hAttr(id, 'target') : null; if (said !== null) break; }
+  // (A name made of a piece of the page that was not closed in time tells it to nobody.)
+  return said === null ? '' : /[\t\n\r]/.test(said) && said.includes('<') ? '_blank' : said;
+}
 /** Can the page opened by this link or form reach this one (`rel`, `target=_blank`)? */
-function linkedBy(s, target = hAttr(s.id, 'target') ?? '') {
+function linkedBy(s, target = targetOf(s)) {
   const rel = hTokens(lower(hAttr(s.id, 'rel') ?? ''));
   return !rel.includes('noopener') && !rel.includes('noreferrer') && (lower(target) !== '_blank' || rel.includes('opener'));
 }
