@@ -1,7 +1,7 @@
 //! Our own tests of the bridge: small pages, what they log, and that nothing a page does can bring the engine down.
 
 use cyber_pagina::arbore::Arbore;
-use cyber_pagina::{Limits, Node, Page, Pagina, Request, Resource, Response, SocketEvent};
+use cyber_pagina::{Opened, Navigation, Limits, Node, Page, Pagina, Request, Resource, Response, SocketEvent};
 use std::cell::Cell;
 
 // (Each test has its own clock.)
@@ -1521,5 +1521,99 @@ fn a_page_without_the_network() {
         assert_eq!(log, ["a.js", "activated", "/date.txt datele", "/facut din lucrător", "/altele TypeError", "true"]);
         let (log, ..) = visit(kept, "<script>console.log(navigator.serviceWorker.controller); caches.match('/date.txt').then((r) => r.text()).then(console.log);</script>", false);
         assert_eq!(log, ["null", "datele"]);
+    });
+}
+
+/// The page itself brought by the service worker of its site: the second visit begins without the network.
+#[test]
+fn a_site_that_starts_without_the_network() {
+    run(|| {
+        const SW: &str = "const own = { '/vechi': () => Response.redirect('/nou', 302), '/refuz': () => Promise.reject(1), '/strain': () => fetch('https://alt.ro/', { mode: 'no-cors' }), '/retea': null };\
+            oninstall = (e) => { skipWaiting(); e.waitUntil(caches.open('v1').then((c) => c.addAll(['/', '/a.js']))); };\
+            onactivate = (e) => e.waitUntil(clients.claim());\
+            onfetch = (e) => { const p = new URL(e.request.url).pathname, f = own[p]; if (f === null) return; if (f) { e.respondWith(f()); return; }\
+              if (p === '/spune') { e.respondWith((async () => new Response(`<p>${e.request.method} ${e.request.mode} ${e.request.destination} ${e.request.isReloadNavigation} ${e.request.referrer} ${await e.request.text()} ${(await clients.matchAll({ includeUncontrolled: true })).length}</p><script>console.log(document.querySelector('p').textContent, document.referrer)</script>`, { headers: { 'Content-Type': 'text/html', 'Content-Security-Policy': \"img-src 'none'\" } }))()); return; }\
+              e.respondWith(caches.match(e.request).then((r) => r ?? fetch(e.request))); };\
+            onmessage = (e) => e.source.postMessage('înapoi: ' + e.data);";
+        const HOME: &str = "<title>Acasă</title><script src=/a.js></script><script>const s = navigator.serviceWorker; s.onmessage = (e) => console.log(e.data);\
+            console.log(document.title, location.href, s.controller?.state ?? null, document.characterSet); if (s.controller) s.controller.postMessage('salut'); else s.register('/sw.js').then((r) => console.log(r.scope));\
+            onload = () => console.log('load', performance.getEntriesByType('navigation').length);</script>";
+        let visit = |kept, n: Navigation, net: bool| {
+            let mut tree = Arbore::new(true);
+            tree.world.url = n.url.clone();
+            tree.world.now_ms = Some(now);
+            tree.world.all = true;
+            tree.world.services = true;
+            tree.world.databases = kept;
+            let through = Page::has_service(&mut tree, &n.url);
+            let mut p = Page::new(tree, Limits { max_steps: 50_000_000, ..Limits::default() }).expect("the prelude runs");
+            let mut said = Opened::Network;
+            let mut waits = through && p.open_through(&n, false);
+            if !waits {
+                p.page_mut().open(HOME);
+                p.load();
+            }
+            let (mut log, mut asked) = (Vec::new(), Vec::new());
+            for _ in 0..60 {
+                log.extend(lines(&mut p));
+                p.page_mut().world.lines.clear();
+                if waits {
+                    if let Some(o) = p.opened() {
+                        waits = false;
+                        said = o;
+                        if let Opened::Page(r) = &said {
+                            p.page_mut().world.headers = r.headers.clone();
+                            p.page_mut().open(&String::from_utf8_lossy(&r.body));
+                            p.arrived();
+                            p.load();
+                        }
+                    }
+                }
+                let now: Vec<Request> = p.page_mut().world.requests.drain(..).collect();
+                for r in now {
+                    asked.push(r.url.trim_start_matches("https://exemplu.ro").to_string());
+                    if let Some(h) = r.headers.iter().find(|h| h.0 == "Sec-Fetch-Site" && r.url.ends_with("/proaspat")) {
+                        log.push(format!("{} {:?} {:?}", h.1, r.from, r.headers.iter().find(|h| h.0 == "Referer").map(|h| h.1.as_str())));
+                    }
+                    let (kind, body) = match r.url.trim_start_matches("https://exemplu.ro") {
+                        "/sw.js" => ("text/javascript", SW),
+                        "/" => ("text/html; charset=utf-8", HOME),
+                        "/a.js" => ("text/javascript", "console.log('a.js')"),
+                        _ => ("text/plain", "din rețea"),
+                    };
+                    let a = Response { status: 200, status_text: "OK".into(), headers: vec![("Content-Type".into(), kind.into())], body: body.into() };
+                    p.response(r.id, if net { Ok(a) } else { Err("no network".into()) });
+                }
+            }
+            let kind = match said {
+                Opened::Page(_) => "page".to_string(),
+                Opened::Network => if through { "network" } else { "none" }.to_string(),
+                Opened::Redirect(u) => u,
+                Opened::Failed(_) => "failed".to_string(),
+            };
+            (kind, log, asked, std::mem::take(&mut p.page_mut().world.databases))
+        };
+        let to = |path: &str| Navigation { url: format!("https://exemplu.ro{path}"), method: "GET".into(), by_user: true, ..Navigation::default() };
+        let (kind, log, _, kept) = visit(Default::default(), to("/"), true);
+        assert_eq!((kind.as_str(), log), ("none", ["a.js", "Acasă https://exemplu.ro/ null UTF-8", "load 1", "https://exemplu.ro/"].map(String::from).to_vec()));
+        // The cable is out from the beginning.
+        let (kind, log, asked, kept) = visit(kept, to("/#sus"), false);
+        assert_eq!((kind.as_str(), log), ("page", ["a.js", "Acasă https://exemplu.ro/#sus activated UTF-8", "load 1", "înapoi: salut"].map(String::from).to_vec()), "{asked:?}");
+        assert_eq!(asked, ["/sw.js"], "only a newer script is looked for");
+        let (kind, _, _, kept) = visit(kept, to("/vechi"), false);
+        assert_eq!(kind, "https://exemplu.ro/nou");
+        let (kind, _, _, kept) = visit(kept, to("/refuz"), false);
+        assert_eq!(kind, "failed");
+        let (kind, _, _, kept) = visit(kept, to("/strain"), true);
+        assert_eq!(kind, "failed", "what cannot be read of another site is not shown as a page of this one");
+        let (kind, _, _, kept) = visit(kept, to("/retea"), true);
+        assert_eq!(kind, "network");
+        // Sent on by the worker, the request is still of the page that has the link: its cookies, what is said about it.
+        let link = Navigation { from: cyber_pagina::cookies::From::OtherSiteLink, referrer: "https://alt.ro/".into(), ..to("/proaspat") };
+        let (kind, log, _, kept) = visit(kept, link, true);
+        assert_eq!((kind.as_str(), log[0].as_str()), ("page", "cross-site OtherSiteLink Some(\"https://alt.ro/\")"));
+        let form = Navigation { method: "POST".into(), body: Some(b"a=1".to_vec()), content_type: "application/x-www-form-urlencoded".into(), referrer: "https://exemplu.ro/".into(), ..to("/spune") };
+        let (kind, log, _, _) = visit(kept, form, false);
+        assert_eq!((kind.as_str(), log), ("page", vec!["POST navigate document false https://exemplu.ro/ a=1 0 ".to_string()]));
     });
 }

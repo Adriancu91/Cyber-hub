@@ -2198,6 +2198,19 @@ impl<P: Pagina> Bridge<P> {
     }
 }
 
+/// What the service worker of a site did with the page asked from it (`Page::open_through`).
+#[derive(Clone, PartialEq, Debug)]
+pub enum Opened {
+    /// It has nothing to say: bring the page from the network, as always.
+    Network,
+    /// The page is at this address: begin again with it (it may be of another site).
+    Redirect(String),
+    /// This is the page; its address is the one asked for.
+    Page(Response),
+    /// It cannot be shown (why, for the log).
+    Failed(String),
+}
+
 /// A page with its scripts: one JavaScript engine over one [`Pagina`].
 pub struct Page<P: Pagina + 'static> {
     engine: Engine<Bridge<P>>,
@@ -2421,6 +2434,62 @@ impl<P: Pagina + 'static> Page<P> {
         self.engine.new_task();
         self.hook("resource", &[V::Number(el as f64), V::Bool(ok), V::Number(width), V::Number(height)]);
         self.settle();
+    }
+
+    /// Has the site of this address a program of its own that may bring the page (a service worker that listens to `fetch`), kept at
+    /// an earlier visit? Quick: no engine is needed. Then: a `Page` over an empty tree that has this address, and `open_through`.
+    pub fn has_service(page: &mut P, url: &str) -> bool {
+        if !page.service_workers() {
+            return false;
+        }
+        let (Some(u), bare) = (Url::parse(url, None), url.split('#').next().unwrap_or("")) else { return false };
+        let kept = page.database(&u.origin(), "w/").unwrap_or_default();
+        let Some(best) = kept.iter().filter(|(k, _)| k.strip_prefix("w/").is_some_and(|scope| bare.starts_with(scope))).max_by_key(|(k, _)| k.len()) else { return false };
+        // (In its scripts, kept in the same text, every quote has a backslash before it.)
+        !best.1.windows(17).any(|w| w == b",\"handles\":false")
+    }
+
+    /// Asks the service worker for the page itself: `n` = as it came through `Pagina::navigate` (or made by the browser: an address
+    /// that the user has written has only `url` and `method`). `reload` = the user wants it fresh. `false` = there is no worker: bring
+    /// the page from the network. After it, the usual loop goes on (timers, `request`, `response`) until `opened` says something.
+    pub fn open_through(&mut self, n: &Navigation, reload: bool) -> bool {
+        self.engine.new_task();
+        let side = match n.from {
+            From::SameSite => 0.0,
+            From::OtherSiteLink => 1.0,
+            From::OtherSite => 2.0,
+            From::OtherSiteForm => 3.0,
+        };
+        let method = if n.method.is_empty() { "GET" } else { &n.method };
+        let asked = self.hook("openThrough", &[s(method), s(&n.content_type), n.body.clone().map_or(V::Null, V::Bytes), s(&n.referrer), V::Number(side), V::Bool(reload), V::Bool(n.by_user)]) == V::Bool(true);
+        self.settle();
+        asked
+    }
+
+    /// What has become of `open_through`; `None` = not known yet. Then, for `Page` and `Network`: open the text in the same tree (its
+    /// headers, encoding and type too), call `arrived`, then `load`.
+    pub fn opened(&mut self) -> Option<Opened> {
+        let mut part = |i: u8| self.hook("opened", &[V::Number(i as f64)]);
+        let text = |v: V| if let V::String(t) = v { t } else { String::new() };
+        match text(part(0)).as_str() {
+            "network" => Some(Opened::Network),
+            "redirect" => Some(Opened::Redirect(text(part(1)))),
+            "failed" => Some(Opened::Failed(text(part(1)))),
+            "page" => {
+                let status = if let V::Number(n) = part(1) { n as u16 } else { 200 };
+                let status_text = text(part(2));
+                let headers = text(part(3)).lines().filter_map(|l| l.split_once(':')).map(|(k, v)| (k.to_string(), v.trim().to_string())).collect();
+                let body = if let V::Bytes(b) = part(4) { b } else { Vec::new() };
+                Some(Opened::Page(Response { status, status_text, headers, body }))
+            }
+            _ => None,
+        }
+    }
+
+    /// The page asked for with `open_through` is here: the tree has its headers now, and its parser the text.
+    pub fn arrived(&mut self) {
+        self.engine.new_task();
+        self.hook("arrived", &[]);
     }
 
     /// The user leaves the page, but the page engine wants to keep it for Back (instead of `leave`): the page is told, then

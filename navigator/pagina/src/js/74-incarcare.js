@@ -26,6 +26,7 @@ function relation(o, urls) {
 }
 /** Whose cookies go (cookies.rs, `From`): 0 = those of the same site, 1 = a link followed from another site, 3 = a form sent by one, 2 = any other request of another site. */
 function cookieSide(r, urls) {
+  if (r.side !== undefined) return r.side;
   const far = (o) => !o.startsWith('file:') && urls.some((u) => !sameSiteOrigins(o, originOfUrl(u))), d = r.doc;
   if (d === null) return 0;
   if (r.top) return !far(originOf(d)) ? 0 : r.method === 'GET' || r.method === 'HEAD' ? 1 : 3;
@@ -104,7 +105,7 @@ function contextHeaders(sent, r, { p, urls, origin, method, cors, policy }) {
 function fetchMetadata(sent, r, urls) {
   const u = urls[urls.length - 1];
   if (!trustworthy(u)) return;
-  sent.push(['Sec-Fetch-Dest', r.dest || 'empty'], ['Sec-Fetch-Mode', r.mode], ['Sec-Fetch-Site', r.doc ? relation(originOf(r.doc), urls) : 'none']);
+  sent.push(['Sec-Fetch-Dest', r.dest || 'empty'], ['Sec-Fetch-Mode', r.mode], ['Sec-Fetch-Site', r.doc ? relation(originOf(r.doc), urls) : r.side ? 'cross-site' : r.from ? relation(r.from, urls) : 'none']);
   if (r.mode === 'navigate' && r.user) sent.push(['Sec-Fetch-User', '?1']);
 }
 const ACCEPT = { document: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', image: 'image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5', style: 'text/css,*/*;q=0.1' };
@@ -575,8 +576,8 @@ const sheetDecode = (b, label, or = 'UTF-8') => {
 function filesIn(id) { for (const x of [...(hKind(id) === ELEMENT && ['img', 'audio', 'video'].includes(hName(id)[2]) ? [id] : []), ...hByTags(id, 'img audio video')]) fileArrived(S(wrap(x))); }
 /** The parser or a script has put an element with a file of its own into the page. */
 function fileArrived(s, byParser = false) { if (s.local === 'link') linkChanged(s, byParser); else if (s.local === 'img') { if (!s.image) imageChanged(s); } else { if (s.local === 'video' || s.local === 'input' || s.local === 'image') otherPicture(s); if (MEDIA_NAMES.has(s.local)) mediaCame(s); } }
-// The headers of the page itself.
-if (!frame) {
+/** The headers of the page itself. */
+function pageHeaders() {
   const s = S(document);
   const headers = hHeaders() === '' ? [] : headerList(hHeaders());
   s.charset = hPageEncoding();
@@ -586,11 +587,23 @@ if (!frame) {
   s.endpoints = endpointsIn(headers, s.url);
   s.sumRules = sumRulesIn(headers);
   const list = policiesFrom(headers, s.url);
+  s.cspBox = undefined;
   for (const p of list) if (p.dirs.sandbox && !p.report) s.cspBox = boxWith(s.cspBox, p.dirs.sandbox);
   setPolicies(s, list);
   if (s.cspBox) putSandbox(s, s.cspBox);
   givePermissions(null, s, headers);
+  s.links = headerOf(headers, 'link');
+}
+if (!frame) {
+  pageHeaders();
   // (When everything here is ready.)
-  const links = headerOf(headers, 'link');
-  if (links !== null) hOn('begin', () => linkHeader(s, links));
+  hOn('begin', () => { const d = S(document); linkHeader(d, d.links); X.services?.begins(d); });
+  /** The page was asked for through the engine that shows it (`Page::open_through`), and is here now: what is said about it counts from now on. */
+  hOn('arrived', () => {
+    const s = S(document);
+    if (!hIsHtml(0)) { oSetProto(document, XMLDocument.prototype); s.contentType = 'application/xhtml+xml'; s.html = undefined; }
+    pageHeaders();
+    pageBegins(null, startTime, 'navigate');
+    if (S(win).client) S(win).client.reserved = false;
+  });
 }

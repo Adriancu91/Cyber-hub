@@ -418,8 +418,8 @@ pub trait Pagina {
     fn permission(&self, _origin: &str, _name: &str) -> u8 {
         0
     }
-    /// May sites have service workers (`navigator.serviceWorker`)? Their registrations are kept with `set_database`. Until the page
-    /// itself can be brought by one (a page opened by the user always comes from the network), it is better to say no.
+    /// May sites have service workers (`navigator.serviceWorker`)? Their registrations are kept with `set_database`. Say yes only if
+    /// the pages opened by the user are asked from them too (`Page::has_service`, `Page::open_through`).
     fn service_workers(&self) -> bool {
         false
     }
