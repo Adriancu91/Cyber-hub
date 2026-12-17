@@ -105,3 +105,14 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
 **Reteaua** e conectata la 100 Mb/s, cu 1439 de pachete trimise si 1159 primite.
 **Abateri:** testul nu s-a terminat inca. Nu apare nicio eroare. In folderul de lucrari nu e nicio lucrare.
 
+2026-12-17 08:44 tura 1
+**Acum ruleaza:** lista automata, pasul 4 din 5. Testul pe placa (nr. 1) tocmai a pornit, cu lot 6, 8000 de pasi si un punct de salvare la fiecare 500. Raportul se scrie in /usb/auto/raport-20261217-0843.txt.
+
+**Cifre:** inca nu exista pasi, viteza sau pierderi, pentru ca testul abia incepe. Temperatura nu apare in date. Memoria libera e de aproximativ 128 GB, iar cea folosita de aproximativ 2,3 GB. Calculatorul e pornit de 49 de secunde, iar pornirea a durat 3 s.
+
+**Retea si discuri:** reteaua merge (100 Mb/s, adresa primita prin DHCP). Discurile si stick-ul sunt montate normal.
+
+**Abateri:** nu sunt erori sau avertismente. Doar doua observatii:
+- Placa de retea a raportat la pornire ca un pas de initializare („LAN_INIT_DONE”) nu a venit, dar legatura functioneaza.
+- Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
+
