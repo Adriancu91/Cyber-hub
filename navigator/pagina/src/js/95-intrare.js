@@ -71,15 +71,18 @@ function mouseOver(target, x, y) {
   }
 }
 function inputMouse(type, node, x, y, button) {
-  const target = inputTarget(node);
+  // A caught mouse belongs to one element: it does not move over the page, only its movement is told.
+  const lock = X.lock, target = inputTarget(lock ? lock.s.self : node);
+  if (lock && type !== 'move') ({ x, y } = lock);
   if (type === 'move') {
     const init = { movementX: x - pointer.x, movementY: y - pointer.y };
     pointer.x = x; pointer.y = y;
+    if (lock) { mousePair(target, 'move', mouseInit(lock.x, lock.y, init)); return true; }
     mouseOver(target, x, y);
     if (alive(target)) mousePair(target, 'move', mouseInit(x, y, init));
     return true;
   }
-  if (pointer.over !== target) mouseOver(target, x, y);
+  if (!lock && pointer.over !== target) mouseOver(target, x, y);
   const bit = [1, 4, 2, 8, 16][button] ?? 0;
   if (type === 'down') {
     userPressed(inputView);
@@ -159,6 +162,7 @@ function inputTouch(type, node, x, y, id) {
 }
 /** Returns true when the page engine should scroll. */
 function inputWheel(node, x, y, deltaX, deltaY) {
+  if (X.lock) { node = X.lock.s.self; ({ x, y } = X.lock); }
   const target = inputTarget(node), cancelable = stoppable(target, 'wheel') || stoppable(target, 'mousewheel');
   return dispatch(S(target), target, inputEvent(win.WheelEvent, 'wheel', mouseInit(x, y, { deltaX, deltaY, cancelable })));
 }
@@ -166,7 +170,17 @@ function inputWheel(node, x, y, deltaX, deltaY) {
 const KEY_CODES = { Backspace: 8, Tab: 9, Enter: 13, Shift: 16, Control: 17, Alt: 18, Escape: 27, ' ': 32, PageUp: 33, PageDown: 34, End: 35, Home: 36, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Delete: 46, Meta: 91 };
 const keyCodeOf = (key) => KEY_CODES[key] ?? (key.length === 1 ? upper(key).charCodeAt(0) : 0);
 const MODIFIER_KEYS = { Shift: 'shiftKey', Control: 'ctrlKey', Alt: 'altKey', Meta: 'metaKey' };
+/** The Escape key gives the user the screen and the mouse back; true = the page does not hear of it. With `keyboardLock` the page gets it, unless it is held down. */
+function escapeOut(type) {
+  const d = X.focused?.view && !S(X.focused.view).dead ? X.focused : S(document), top = topDocument(d), full = fullElement(top) !== null;
+  if (type === 'up') { X.escapeAt = undefined; const was = X.escaped; X.escaped = false; return !!was; }
+  if (full && escapeKept(top)) { X.escapeAt ??= hNow(); if (hNow() - X.escapeAt < 1500) return false; }
+  X.escapeAt = undefined;
+  const free = freeMouse();
+  return (X.escaped = (full && leaveAllFull(top)) || free);
+}
 function inputKey(type, key, code) {
+  if (key === 'Escape' && X.openUsed && escapeOut(type)) return true;
   if (type === 'down' && key !== 'Escape') userPressed((X.focused && X.focused.view) || win);
   if (MODIFIER_KEYS[key]) pointer.mods[MODIFIER_KEYS[key]] = type === 'down';
   const d = X.focused && X.focused.view ? X.focused : S(document), doc = d.self;
@@ -268,8 +282,12 @@ if (!frame) {
   hOn('touch', byUser((type, node, x, y, id) => inputTouch(type, wrap(node), x, y, id)));
   hOn('wheel', (node, x, y, dx, dy) => inputWheel(wrap(node), x, y, dx, dy));
   hOn('key', byUser(inputKey));
+  hOn('mouseBy', byUser((dx, dy) => { if (X.lock) inputMouse('move', null, pointer.x + dx, pointer.y + dy, 0); }));
+  hOn('giveBack', (what) => { if (what === 'mouse') freeMouse(); else { const d = S(document); for (const x of [d, ...X.tabs.filter((t) => t.frame && !S(t.frame).dead).map((t) => S(S(t.frame).api.document))]) if (alive_(x)) leaveAllFull(x); } });
   // Only for our test runner: the same input, asked for by a test page.
-  hOn('testInput', () => { X.testInput = { mouse: inputMouse, touch: inputTouch, wheel: inputWheel, key: inputKey }; oDefine(win, '__intrare', { value: X.testInput }); });
+  // (What is inside a frame is under the pointer, not the frame.)
+  const under = (f) => (type, node, ...a) => { for (let s; node && branded(node) && (s = S(node)).frame && !s.tab && !s.api && !S(s.frame).dead; ) { const d = S(s.frame).api.document; node = d.body ?? d.documentElement ?? d; } return f(type, node, ...a); };
+  hOn('testInput', () => { X.testInput = { mouse: under(inputMouse), touch: under(inputTouch), wheel: inputWheel, key: inputKey }; oDefine(win, '__intrare', { value: X.testInput }); });
 }
 if (frame && !frame.worker && X.testInput) {
   oDefine(win, '__intrare', { value: X.testInput });

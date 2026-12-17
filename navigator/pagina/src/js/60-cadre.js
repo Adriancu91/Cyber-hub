@@ -181,6 +181,7 @@ function createFrame(s) {
   putSandbox(S(S(w).api.document), sandboxFor(s));
   if (d.csp) setPolicies(S(S(w).api.document), copyPolicies(d));
   if (!S(S(w).api.document).origin.startsWith('null:')) S(S(w).api.document).shares = d;
+  givePermissions(s, S(S(w).api.document), null);
   s.stands = s.targetName = undefined;
   holdWindow(s, w);
   S(w).around = originsAround(s);
@@ -354,6 +355,7 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
   if (local) s.entry.policies = policies;
   if (answer) { d.status = answer.status; d.endpoints = endpointsIn(answer.headers, address); d.noStore = /(?:^|,)\s*no-store\s*(?:,|$)/i.test(headerOf(answer.headers, 'cache-control') ?? ''); } else d.endpoints = from.endpoints;
   if (policies.length) setPolicies(d, policies);
+  givePermissions(s, d, answer && !local ? answer.headers : null);
   if (inherits && d.origin !== undefined && !d.origin.startsWith('null:')) d.shares = from;
   if (s.tab) hTabShows(s.tab, doc);
   S(s.frame).initial = false;
@@ -388,7 +390,7 @@ function unloadWindow(w, stays = false) {
   const d = s.api.document, event = (name, type, init, target, ...over) => { if (!s.dead) dispatch(S(target), target, s.api.event(name, type, init), ...over); };
   event('PageTransitionEvent', 'pagehide', { bubbles: true, cancelable: true, persisted: stays }, w, d);
   event('Event', 'visibilitychange', { bubbles: true }, d);
-  if (!stays) event('Event', 'unload', {}, w, d);
+  if (!stays && permits(S(d), 'unload')) event('Event', 'unload', {}, w, d);
   s.api.sendLater?.();
 }
 
@@ -446,6 +448,7 @@ function stopFiles(d) { for (const s of [...X.imagesLoading]) if (docState(s) ==
 function killWindow(w) {
   const s = S(w);
   if (s.dead) return;
+  if (X.openUsed) { const d = S(s.api.document); if (X.lock?.d === d) { X.lock = null; hFull('mouse', false, false); } if (fullElement(d)) leaveFull(d); }
   s.dead = true;
   for (const f of [...s.ending]) f();
   X.windows = X.windows.filter((x) => x !== w);

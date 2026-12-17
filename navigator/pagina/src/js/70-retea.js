@@ -1314,7 +1314,7 @@ class XMLHttpRequest extends XMLHttpRequestEventTarget {
     }
     const up = s.upload, hasUpload = (S(up).listeners?.length ?? 0) > 0, n = bytes ? bytes.length : 0, turn = s.turn;
     s.failed = false; s.answer = null; s.cache = undefined; s.startedAt = hNow();
-    if (!s.async) { syncFetch(s, bytes); return; }
+    if (!s.async) { if (!S(win).worker && !useFeature(S(document), 'sync-xhr')) fail('NetworkError', 'The page may not wait for answers'); syncFetch(s, bytes); return; }
     s.sending = true;
     fire(this, 'loadstart', 0, 0);
     s.uploading = n > 0;

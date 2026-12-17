@@ -41,6 +41,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/60-cadre.js"),
     include_str!("js/61-istoric.js"),
     include_str!("js/62-politica.js"),
+    include_str!("js/63-permisiuni.js"),
     include_str!("js/70-retea.js"),
     include_str!("js/71-fluxuri.js"),
     include_str!("js/88-ecran.js"),
@@ -82,7 +83,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
 );
 
 /// The parent of a document that is in a tab of its own.
@@ -1061,6 +1062,19 @@ impl<P: Pagina + 'static> Bridge<P> {
                 p.set_top_layer(n, &els);
                 V::Undefined
             }
+            Op::full => match text(a, 0) {
+                "can" => V::Bool(p.can_fullscreen()),
+                "show" => {
+                    p.set_fullscreen(node(a, 1), !flag(a, 2));
+                    V::Undefined
+                }
+                "permission" => s(match p.permission(text(a, 1), text(a, 2)) {
+                    0 => "denied",
+                    1 => "prompt",
+                    _ => "granted",
+                }),
+                _ => V::Bool(p.catch_mouse(flag(a, 1), flag(a, 2))),
+            },
             Op::marked => {
                 self.marked = (0..a.len()).filter_map(|i| node(a, i)).collect();
                 self.marked.sort_unstable();
@@ -2245,6 +2259,34 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn mouse(&mut self, kind: &str, target: Option<Node>, x: f64, y: f64, button: u8) {
         self.engine.new_task();
         self.hook("mouse", &[s(kind), some(target), V::Number(x), V::Number(y), V::Number(button as f64)]);
+        self.settle();
+    }
+
+    /// The mouse has moved by so much while it is caught (`Pagina::catch_mouse`).
+    pub fn mouse_by(&mut self, dx: f64, dy: f64) {
+        self.engine.new_task();
+        self.hook("mouseBy", &[V::Number(dx), V::Number(dy)]);
+        self.settle();
+    }
+
+    /// The answers of `Pagina::permission` are others now.
+    pub fn permissions_changed(&mut self) {
+        self.engine.new_task();
+        self.hook("permissions", &[]);
+        self.settle();
+    }
+
+    /// The browser has taken the mouse back (another window, a message of the system).
+    pub fn mouse_lost(&mut self) {
+        self.engine.new_task();
+        self.hook("giveBack", &[s("mouse")]);
+        self.settle();
+    }
+
+    /// The user left the whole screen by something else than the Escape key (which is given to `key` as always).
+    pub fn leave_fullscreen(&mut self) {
+        self.engine.new_task();
+        self.hook("giveBack", &[s("screen")]);
         self.settle();
     }
 

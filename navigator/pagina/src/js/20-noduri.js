@@ -341,7 +341,7 @@ function removeNode(node, silent) {
 }
 
 function preInsert(node, parent, child) {
-  if ((!X.shadowsUsed || (hLight(parent.id) && (hParent(node.id) === null || hLight(node.id)))) && (child === null || liveRanges.length === 0)) {
+  if ((!X.shadowsUsed || (hLight(parent.id) && (hParent(node.id) === null || hLight(node.id)))) && (child === null || liveRanges.length === 0) && !(X.openUsed && hParent(node.id) !== null)) {
     const custom = X.customElementsUsed, free = !X.framed && X.observing === 0 && liveRanges.length === 0 && liveIterators.length === 0;
     const done = hPlace(parent.id, node.id, child === null ? null : child.id, free && (!custom || noCustom(node)), custom);
     if (done !== 0) {

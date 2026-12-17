@@ -48,22 +48,27 @@ const VENDOR: &str = r#"
 (function () {
   const I = window.__intrare, d = window.test_driver_internal;
   const tick = () => new Promise((r) => setTimeout(r, 16));
+  // (A real driver is another program: nothing happens inside the call.)
+  const soon = () => new Promise((r) => setTimeout(r, 0));
   const at = (x, y) => document.elementsFromPoint(x, y)[0] || document.documentElement;
   const codes = { '\uE007': 'Enter', '\uE006': 'Enter', '\uE004': 'Tab', '\uE003': 'Backspace', '\uE008': 'Shift', '\uE009': 'Control', '\uE00A': 'Alt', '\uE00C': 'Escape', '\uE012': 'ArrowLeft',
     '\uE013': 'ArrowUp', '\uE014': 'ArrowRight', '\uE015': 'ArrowDown', '\uE017': 'Delete', '\uE00D': ' ', '\uE03D': 'Meta' };
   const key = (type, c) => { const k = codes[c] || c; I.key(type, k, k.length === 1 ? (/[a-z]/i.test(k) ? 'Key' + k.toUpperCase() : k === ' ' ? 'Space' : '') : k); };
   d.in_automation = true;
-  d.click = async (el) => { I.mouse('move', el, 1, 1, 0); I.mouse('down', el, 1, 1, 0); I.mouse('up', el, 1, 1, 0); await tick(); };
-  d.send_keys = async (el, keys) => { el.focus(); for (const c of keys) { key('down', c); key('up', c); } await tick(); };
+  d.click = async (el) => { await soon(); I.mouse('move', el, 1, 1, 0); I.mouse('down', el, 1, 1, 0); I.mouse('up', el, 1, 1, 0); await tick(); };
+  d.send_keys = async (el, keys) => { await soon(); el.focus(); for (const c of keys) { key('down', c); key('up', c); } await tick(); };
   d.delete_all_cookies = async () => { console.log('@!cookies'); await tick(); };
+  d.set_permission = async (p) => { console.log(`@!permission ${p.descriptor.name} ${p.state}`); await tick(); };
   d.get_all_cookies = async () => { console.log('@!jar'); await tick(); return window.__jar; };
   d.get_named_cookie = async (name) => (await d.get_all_cookies()).find((c) => c.name === name) ?? null;
   d.action_sequence = async (sources) => {
+    await soon();
     const n = Math.max(0, ...sources.map((s) => s.actions.length)), state = new Map();
     for (let i = 0; i < n; i++) {
+      let wait = 0;
       for (const s of sources) {
         const a = s.actions[i];
-        if (!a || a.type === 'pause') continue;
+        if (!a || a.type === 'pause') { if (a?.duration > wait) wait = a.duration; continue; }
         if (s.type === 'key') { key(a.type === 'keyDown' ? 'down' : 'up', a.value); continue; }
         const p = state.get(s.id) || { x: 0, y: 0, el: null, down: false };
         state.set(s.id, p);
@@ -76,7 +81,7 @@ const VENDOR: &str = r#"
         } else if (a.type === 'pointerDown') { p.down = true; if (touch) I.touch('start', p.el, p.x, p.y, 0); else I.mouse('down', p.el, p.x, p.y, a.button); }
         else if (a.type === 'pointerUp') { p.down = false; if (touch) I.touch('end', p.el, p.x, p.y, 0); else I.mouse('up', p.el, p.x, p.y, a.button); }
       }
-      await tick();
+      if (wait > 16) await new Promise((r) => setTimeout(r, wait)); else await tick();
     }
   };
   // No layout: the checks of "is it in view" cannot be made.
@@ -544,6 +549,13 @@ fn one(t: &str) {
                     let _ = page.run_script(&format!("window.__jar = [{list}];"), "");
                 }
                 None if l == "@!cookies" => with_jar(&mut |j| j.clear()),
+                None if l.starts_with("@!permission ") => {
+                    let mut w = l.split(' ').skip(1);
+                    if let (Some(name), Some(state)) = (w.next(), w.next()) {
+                        page.page_mut().world.permissions.insert(name.into(), ["denied", "prompt", "granted"].iter().position(|x| *x == state).unwrap_or(0) as u8);
+                        page.permissions_changed();
+                    }
+                }
                 None => println!("{l}"),
             }
         }

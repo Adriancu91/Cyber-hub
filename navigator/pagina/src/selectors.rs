@@ -82,7 +82,7 @@ enum Simple {
 /// Pseudo-classes that depend on the user or the screen: known, not matched from scripts yet.
 const QUIET: &[&str] = &[
     "hover", "active", "target-within", "visited", "default", "indeterminate",
-    "in-range", "out-of-range", "user-valid", "user-invalid", "autofill", "fullscreen", "picture-in-picture",
+    "in-range", "out-of-range", "user-valid", "user-invalid", "autofill", "picture-in-picture",
     "playing", "paused", "seeking", "buffering", "stalled", "muted", "volume-locked", "current", "past", "future", "host", "before", "after",
     "first-line", "first-letter", "blank", "local-link", "active-view-transition",
 ];
@@ -518,6 +518,7 @@ impl Parser {
             "focus-within" => Simple::FocusWithin,
             "popover-open" => Simple::Mark("popover-open".into()),
             "modal" => Simple::Mark("modal".into()),
+            "fullscreen" => Simple::Mark("fullscreen".into()),
             "open" => Simple::Open,
             "valid" => Simple::Mark("valid".into()),
             "invalid" => Simple::Mark("invalid".into()),

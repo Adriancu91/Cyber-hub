@@ -254,8 +254,6 @@ class Document extends Node {
   get visibilityState() { return D(this).view ? 'visible' : 'hidden'; }
   get activeElement() { const s = D(this), a = s.active; return a && connected(a) ? retarget(a.self, this) : this.body ?? this.documentElement; }
   get scrollingElement() { return this.documentElement; }
-  get fullscreenEnabled() { D(this); return false; }
-  get fullscreenElement() { D(this); return null; }
   elementFromPoint(x, y) { if (arguments.length < 2) few(2, arguments.length); return hitsFrom(D(this), x, y)[0] ?? null; }
   elementsFromPoint(x, y) { if (arguments.length < 2) few(2, arguments.length); return hitsFrom(D(this), x, y); }
   getSelection() { return D(this).view ? selection : null; }
@@ -276,7 +274,7 @@ idl(Document, { unscopables: PARENT_NODE });
 // Every document has it as its own, and it cannot be changed ("LegacyUnforgeable").
 const locationOfDocument = { ...oGetDesc(Document.prototype, 'location'), enumerable: true, configurable: false };
 delete Document.prototype.location;
-handlerAccessors(Document.prototype, [...GLOBAL_HANDLERS, 'readystatechange', 'visibilitychange', 'fullscreenchange', 'fullscreenerror']);
+handlerAccessors(Document.prototype, [...GLOBAL_HANDLERS, 'readystatechange', 'visibilitychange', 'fullscreenchange', 'fullscreenerror', 'pointerlockchange', 'pointerlockerror']);
 class XMLDocument extends Document { constructor() { illegal(); } }
 idl(XMLDocument);
 oDefine(win, 'HTMLDocument', { value: Document, writable: true, configurable: true });

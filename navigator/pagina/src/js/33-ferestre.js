@@ -10,7 +10,7 @@ function topLayer(s, add) {
 }
 /** What selectors ask about an element that may be open (`:popover-open`, `:modal`). */
 function tellOpen(s) { if (s.custom) markCustom(s); else hMarks(s.id, openWords(s).join(' ')); }
-const openWords = (s) => { const out = []; if (s.pop) out.push('popover-open'); if (s.modal) out.push('modal'); return out; };
+const openWords = (s) => { const out = []; if (s.pop) out.push('popover-open'); if (s.modal) out.push('modal'); if (s.full || s.fullHost) out.push('fullscreen'); return out; };
 /** The parent in the tree as it is shown: slots and shadow hosts count. */
 const shownParent = (s) => { if (s.host) return S(s.host); const slot = X.shadowsUsed ? assignedSlot(s) : null; if (slot) return S(slot); const p = hParent(s.id); return p === null ? null : S(wrap(p)); };
 /** Is `x` shown inside `s` (slots count)? */
@@ -288,7 +288,7 @@ function focusInto(s) {
 
 /** HTML 6.6.7, the `autofocus` attribute: the first element that wants it gets the focus when the page is read, unless something has it. */
 function firstFocus(d) {
-  if (d.autofocused || d.active || d.view === null || S(d.view).dead || /#./.test(d.url)) return;
+  if (d.autofocused || d.active || (X.framed && d.view && !mayFocus(d.view)) || d.view === null || S(d.view).dead || /#./.test(d.url)) return;
   for (const id of hQuery(d.id, '[autofocus]', false)) { const s = S(wrap(id)); if (canFocus(s) && !hiddenNow(s) && !maybeInert(s)) { focusElement(s); return; } }
 }
 /** Not shown because of a closed dialog or popover, or of `hidden`. */
@@ -313,9 +313,10 @@ const maybeInert = (s) => (docState(s).topLayer?.length > 0 || X.inertUsed) && i
 
 /** A popover or a dialog left the page (with everything around it). */
 function openRemoved(id, doc) {
-  const d = S(wrap(doc));
+  const d = S(wrap(doc)), gone = (x) => !connected(x) || docState(x) !== d;
+  if (X.lock && X.lock.d === d && gone(X.lock.s)) freeMouse();
   if (!d.topLayer?.length && !d.dialogs?.length) return;
-  const gone = (x) => !connected(x) || docState(x) !== d;
+  fullRemoved(d, gone);
   for (const x of [...(d.topLayer ?? [])]) if (x.pop && gone(x)) { x.popDoc = d; hidePopover(x, false, false, false, true); x.popDoc = undefined; const i = d.topLayer.indexOf(x); if (i >= 0) d.topLayer.splice(i, 1); }
   for (const x of [...(d.dialogs ?? [])]) if (gone(x)) { d.dialogs = d.dialogs.filter((y) => y !== x); if (x.modal) { x.modal = false; const i = d.topLayer.indexOf(x); if (i >= 0) d.topLayer.splice(i, 1); tellOpen(x); } x.focusBefore = null; }
   hTopLayer(d.id, ...(d.topLayer ?? []).map((x) => x.id));

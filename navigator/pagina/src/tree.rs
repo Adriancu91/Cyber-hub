@@ -233,7 +233,7 @@ pub trait Pagina {
     fn set_attr(&mut self, el: Node, ns: &str, prefix: &str, local: &str, value: &str);
     fn remove_attr(&mut self, el: Node, ns: &str, local: &str);
     /// What the pseudo-classes need to know about a custom element, as words: "defined", "enabled", "disabled",
-    /// "valid", "invalid", "popover-open" and "modal" (any element), "state:x" (`:state(x)`, percent-encoded). An element with a `-` in its name and without
+    /// "valid", "invalid", "popover-open", "modal" and "fullscreen" (any element), "state:x" (`:state(x)`, percent-encoded). An element with a `-` in its name and without
     /// "defined" is not `:defined` yet: many sites hide it until then.
     fn set_marks(&mut self, _el: Node, _words: &str) {}
     fn marks(&self, _el: Node) -> &str {
@@ -348,6 +348,26 @@ pub trait Pagina {
     /// The elements of `doc` shown over all the others, the last one on top: open popovers and modal dialogs (those whose
     /// `marks` have "modal" also get a `::backdrop`, and what is behind them gets no clicks).
     fn set_top_layer(&mut self, _doc: Node, _els: &[Node]) {}
+    /// Can a page have the whole screen (`requestFullscreen`)? `false` = scripts are told that it cannot be had.
+    fn can_fullscreen(&self) -> bool {
+        false
+    }
+    /// This element of the page that is shown now has the whole screen, without the browser's bars: it stands over everything, as
+    /// large as the screen (its `marks` have "fullscreen", for `:fullscreen`; what is behind it is not seen). `None` = back
+    /// to the window. After the size has changed: `Page::resized`. The browser has to say how to get out: the Escape key
+    /// does it, or (`escape` = `false`: the page wants that key for itself) holding it down.
+    fn set_fullscreen(&mut self, _el: Option<Node>, _escape: bool) {}
+    /// A game catches the mouse (`true`): the pointer is hidden and stays where it is, and its movements come through
+    /// `Page::mouse_by`; clicks and the wheel come as always, and what scrolls is the element that has it. `raw` = without the
+    /// acceleration of the system. The answer says if it can be done (`false` when it is let go does not matter).
+    fn catch_mouse(&mut self, _on: bool, _raw: bool) -> bool {
+        false
+    }
+    /// What the user has said about a permission ("geolocation", "notifications", "camera" …) for a site: 0 = no, 1 = he is to be
+    /// asked, 2 = yes. When it changes: `Page::permissions_changed`.
+    fn permission(&self, _origin: &str, _name: &str) -> u8 {
+        0
+    }
     /// Scroll position of an element (`None` = the page).
     fn scroll(&self, _el: Option<Node>) -> (f64, f64) {
         (0.0, 0.0)

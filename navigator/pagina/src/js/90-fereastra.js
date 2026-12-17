@@ -72,6 +72,11 @@ function nextTimer() {
   }
   return null;
 }
+/** Runs `f` when the next frame is drawn, ahead of the callbacks of `requestAnimationFrame`. */
+function beforeFrame(f) {
+  const now = hNow(), at = Math.round((Math.floor(now / 16) + 1) * 16) - 0.5, id = addTimer(() => { X.early = at - 0.25; try { f(); } finally { X.early = undefined; } }, at - now, false, []), t = timers.get(id);
+  if (t) { t.at = at; planTimer(at, t); }
+}
 function runTimer() {
   const t = nextTimer(), now = hNow();
   if (t === null || t.at > now) return false;
@@ -527,7 +532,7 @@ brand(win, {
     /** A script of the page, as text: where it comes from (else this page), its line there. */
     run(text, from = S(document).url, line = 1, tag = 0) { const r = X.running; X.running = win; X.depth++; try { newRealm.script(text, win, from, line, tag); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
     evaluate(text) { const r = X.running; X.running = win; X.compiling = true; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; X.compiling = false; } },
-    mayCompile, violation: tellViolation, painted: paintEntry,
+    mayCompile, violation: tellViolation, painted: paintEntry, reportOf: newReport, later: (f) => addTimer(f, 0, false, []), beforeFrame, permissionsChanged,
     event: (name, type, init) => makeEvent(win[name], type, init),
     get document() { return document; },
     /** A "secure context": brought safely, like all the pages around it. A page without an address of its own is like the one that made it. */
@@ -559,8 +564,9 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     clearInterval(id = 0) { timers.delete(id | 0); },
     requestAnimationFrame(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); 
       // The next time the screen is drawn (every 16 ms).
-      const now = hNow(), id = pageTimer(addTimer(f, (Math.floor(now / 16) + 1) * 16 - now, false, [])), t = timers.get(id), n = ++lastFrame;
-      t.at = Math.round(t.at); t.frame = true; planTimer(t.at, t);
+      // (Asked for by the events that come just before a frame: in that one.)
+      const now = hNow(), id = pageTimer(addTimer(f, X.early === undefined ? (Math.floor(now / 16) + 1) * 16 - now : 0, false, [])), t = timers.get(id), n = ++lastFrame;
+      t.at = X.early ?? Math.round(t.at); t.frame = true; planTimer(t.at, t);
       frames.set(n, id);
       if (frames.size > 100) for (const [k, v] of frames) if (!timers.has(v)) frames.delete(k);
       return n;
@@ -847,6 +853,7 @@ if (!frame) {
   on('loadSoon', (id) => { addTimer(() => hDue(id), 0, false, []); });
   on('resized', () => { for (const f of [...X.resized]) f(); });
   on('scrolled', (id) => scrolled(id));
+  on('permissions', () => { const tell = (w) => { S(w).api.permissionsChanged(); for (const s of S(w).workers ?? []) if (s.w) tell(s.w); }; X.windows.forEach(tell); });
   on('frameOpen', openFrame);
   on('frameLoaded', frameLoaded);
   on('tabClosed', (id) => { const t = X.tabs.find((x) => x.tab === id); if (t) closeTab(t, true); });
@@ -867,7 +874,7 @@ if (!frame) {
   on('resource', resourceLoaded);
   on('socket', socketEvent);
   on('leave', (now) => {
-    if (now) { dispatch(S(win), win, makeEvent(win.PageTransitionEvent, 'pagehide'), document); dispatch(S(win), win, makeEvent(Event, 'unload'), document); sendLater(win); return true; }
+    if (now) { dispatch(S(win), win, makeEvent(win.PageTransitionEvent, 'pagehide'), document); if (permits(S(document), 'unload')) dispatch(S(win), win, makeEvent(Event, 'unload'), document); sendLater(win); return true; }
     const e = makeEvent(BeforeUnloadEvent, 'beforeunload', { cancelable: true });
     return dispatch(S(win), win, e) && !S(e).answer;
   });

@@ -778,7 +778,7 @@ const commonElement = {
   set autofocus(v) { v ? changeAttr(E(this), null, null, 'autofocus', '') : dropAttr(E(this), null, 'autofocus'); },
   get tabIndex() { const s = E(this), v = parseInt(hAttr(s.id, 'tabindex'), 10); return Number.isNaN(v) ? (focusable(s) ? 0 : -1) : v | 0; },
   set tabIndex(v) { changeAttr(E(this), null, null, 'tabindex', `${v | 0}`); },
-  focus() { focusElement(E(this)); },
+  focus() { const s = E(this); if (X.framed && !mayFocus(caller())) return; focusElement(s); },
   blur() { const s = E(this), a = docState(s).active; if (a && (a === s || (s.shadow && S(s.shadow).delegatesFocus && includesShadow(S(s.shadow), a)))) focusElement(null, docState(s)); },
 };
 

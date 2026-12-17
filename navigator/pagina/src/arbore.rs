@@ -65,6 +65,11 @@ pub struct World {
     /// `Some` = scripts and frames are not loaded at once: what was asked waits here (the test answers with `Page::loaded`).
     pub loads: Option<Vec<(u32, String)>>,
     pub lines: Vec<String>,
+    /// The element that has the whole screen; is the mouse caught?
+    pub full: Option<Node>,
+    pub caught: bool,
+    /// What the user has said about the permissions asked for (the others: to be asked).
+    pub permissions: alloc::collections::BTreeMap<String, u8>,
     /// Exchanges that wait for their answer (the test gives it with `Page::response`).
     pub requests: Vec<Request>,
     /// The requests whose answer is not wanted any more.
@@ -314,6 +319,19 @@ impl Pagina for Arbore {
     }
     fn viewport(&self) -> (f64, f64) {
         self.world.window.unwrap_or((1024.0, 768.0))
+    }
+    fn permission(&self, _origin: &str, name: &str) -> u8 {
+        self.world.permissions.get(name).copied().unwrap_or(1)
+    }
+    fn can_fullscreen(&self) -> bool {
+        true
+    }
+    fn set_fullscreen(&mut self, el: Option<Node>, _escape: bool) {
+        self.world.full = el;
+    }
+    fn catch_mouse(&mut self, on: bool, _raw: bool) -> bool {
+        self.world.caught = on;
+        true
     }
     fn scroll(&self, el: Option<Node>) -> (f64, f64) {
         self.world.scroll.iter().find(|s| s.0 == el).map_or((0.0, 0.0), |s| s.1)

@@ -576,6 +576,7 @@ if (!frame) {
   for (const p of list) if (p.dirs.sandbox && !p.report) s.cspBox = boxWith(s.cspBox, p.dirs.sandbox);
   setPolicies(s, list);
   if (s.cspBox) putSandbox(s, s.cspBox);
+  givePermissions(null, s, headers);
   // (When everything here is ready.)
   const links = headerOf(headers, 'link');
   if (links !== null) hOn('begin', () => linkHeader(s, links));
