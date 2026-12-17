@@ -320,3 +320,32 @@ Jurnalul testului se scrie in `/disk/raport/gpu-jurnal-054.txt`.
 
 **Abateri:** nu apar erori sau avertismente, doar mesaje de informare. Testul 5/6 nu s-a terminat inca.
 
+2026-12-17 18:50 tura 51
+**Ce ruleaza:** lista automata e la pasul 5 din 6, testul placii video (72.819 pasi planificati, lot 6). Calculatorul e pornit de aproximativ 1 h 46 min. Nu e nicio lucrare in /usb/lucrari.
+
+**Placa video:** 66 °C, incarcare 100% pe nucleu si 73% pe memorie. Ceasuri: 1920 MHz nucleu, 9501 MHz memorie. Merge in starea de performanta maxima (P0).
+
+**Putere:** 279 W din limita de 290 W. Placa e incetinita (cod 0x04), dar **nu** din cauza caldurii.
+
+**Memorie:** 5,2 GiB folositi, 122,5 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** niciuna. Nu apar erori sau avertismente, doar mesaje obisnuite. Randurile noi nu contin pasi facuti, viteza sau pierderi, deci progresul testului nu se vede inca.
+
+2026-12-17 19:00 tura 56
+**Ruleaza acum:** lista automata, pasul 5 din 6: testul pe placa video, programat la 72.819 pasi, lot 6. Calculatorul e pornit de aproximativ 1 ora si 57 de minute. Nu sunt alte lucrari in coada.
+**Placa video:** 66,7 °C, ocupata 99%, memoria ei 69%, ceas 1920 MHz (memoria 9501 MHz), la performanta maxima (P0).
+**Putere:** 281 W din limita de 290 W. Placa e franata usor pentru ca a ajuns aproape de limita de putere, nu din cauza caldurii.
+**Memoria calculatorului:** folosit aproximativ 5,2 GB, liber aproximativ 122,5 GB. Reteaua merge la 100 Mb/s.
+**Abateri:** nicio eroare si niciun avertisment. Jurnalul nu arata inca la ce pas a ajuns testul, viteza sau pierderile, deci progresul nu se vede deocamdata.
+
+2026-12-17 19:11 tura 61
+**Ce ruleaza:** lista automata e la testul 5 din 6 (`test-placa`, planificat pentru 72.819 pasi, lot 6). Calculatorul e pornit de aproximativ 2 ore si 7 minute. Nu e nicio alta lucrare in asteptare.
+
+**Placa video:** lucreaza la 100% (memoria ei la 76%), in modul de performanta maxima. Ceasurile sunt 1920 MHz la nucleu si 9501 MHz la memorie.
+
+**Temperatura si putere:** placa are aproximativ 67 °C. Consuma in medie 281 W, aproape de limita de 290 W. Incetinirea semnalata (cod 0x04) nu e din cauza caldurii.
+
+**Memoria calculatorului:** aproximativ 5,2 GiB folosita si 122,5 GiB libera. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Randurile noi nu contin pasii parcursi, viteza sau pierderile, deci progresul testului 5 nu se vede inca.
+
