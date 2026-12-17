@@ -555,3 +555,30 @@ Nu apar erori sau avertismente noi.
 
 Cititorul de carduri gol a fost sarit, ceea ce e normal.
 
+2026-12-17 23:19 tura 6
+**Acum ruleaza** lista automata, pasul 3 din 3: examenul modelului 513 (salvat la pasul 66480) pe cele 3 seturi de validare. Examenul nu s-a terminat inca. Rezultatele vor aparea in raportul /usb/auto/raport-20261217-2308.txt.
+
+**Cifre:** calculatorul e pornit de aproximativ 11 minute. Memoria libera e de circa 127 GiB, iar cea folosita de circa 505 MiB. Nu ruleaza nicio antrenare, deci nu am date despre viteza sau pierderi. Nici temperatura nu apare in date.
+
+**Retea:** conectata, la 100 Mb/s.
+
+**Jurnal:** nu sunt erori sau avertismente. Asistentul GitHub (gh-ia) a cerut acces la fisierul cu cheia GitHub, iar firul 16 s-a incheiat normal (cod 0).
+
+2026-12-17 23:30 tura 11
+**Ruleaza acum:** lista automata, ultimul pas (3 din 3). Se verifica modelul de la pasul 66480 pe 3 seturi de validare. Testul **nu s-a terminat inca**. Raportul va fi in `/usb/auto/raport-20261217-2308.txt`.
+
+**Cifre:** calculatorul e pornit de aproximativ 21,5 minute. Memorie folosita: aproximativ 505 MiB, libera: aproximativ 130.242 MiB (heap 26.692 din 31.808 KiB). Viteza, pierderile si temperatura nu apar in datele primite.
+
+**Retea:** conectata la 100 Mb/s. 1134 pachete trimise, 1820 primite.
+
+**Jurnal:** programul gh-ia a cerut tokenul GitHub (`/usb/github.token`), iar firul 21 s-a incheiat normal (cod 0). Nu apar erori sau avertismente. Nu sunt lucrari in asteptare.
+
+2026-12-17 23:40 tura 16
+**Acum ruleaza:** ultimul pas (3 din 3) din lista automata. Programul Kronos verifica modelul salvat la pasul 66.480 pe 3 seturi de validare. Nu exista inca un rezultat, iar pierderea (loss) si viteza nu apar in date.
+
+**Calculatorul:** pornit de aproximativ 32 de minute. Memoria e aproape toata libera (circa 127 GB libere, circa 0,5 GB folosite). Temperatura nu apare in date.
+
+**Reteaua:** conectata la 100 Mb/s, fara probleme (1.600 de pachete trimise, 2.606 primite).
+
+**Jurnal:** asistentul GitHub (gh-ia) a cerut acces la cheia GitHub de pe stick. Apoi un proces s-a inchis normal, cu codul 0, adica fara eroare. Nu sunt erori sau avertismente. Nu exista lucrari in asteptare.
+
