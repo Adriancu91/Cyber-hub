@@ -1211,7 +1211,7 @@ function fetch(input, init = undefined) {
   const go = (bytes) => {
     if (signal.aborted) return;
     stop = doFetch({
-      method: s.method, url: s.url, blob: s.blob, headers: S(s.headers).list, bytes, streamed: !!s.body?.stream, mode: s.mode, credentials: s.credentials, redirect: s.redirect, origin: originText(S(document)), referrer: s.referrer, referrerPolicy: s.referrerPolicy, cache: s.cache, whole: S(win).whole, navigates: s.mode === 'navigate',
+      method: s.method, url: s.url, blob: s.blob, headers: S(s.headers).list, bytes, streamed: !!s.body?.stream, mode: s.mode, credentials: s.credentials, redirect: s.redirect, origin: originText(S(document)), referrer: s.referrer, referrerPolicy: s.referrerPolicy, cache: s.cache, wants: s.integrity, whole: S(win).whole, kept: s.keepalive, navigates: s.mode === 'navigate',
     }, answer);
   };
   const answer = (a) => {

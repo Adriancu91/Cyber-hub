@@ -154,6 +154,8 @@ if (secureHere()) oDefine(win, 'caches', { get: () => caches, set: undefined, en
 /** The client of a window or of a worker: { id, w, sw: the worker that answers for it, url }. */
 const clientOf = (w) => (S(w).client ??= { id: uuid(), w, sw: null, url: S(S(w).api.document).url, waiting: [], told: false });
 const isAlive = (c) => !S(c.w).dead;
+/** "Has focus": the page and the frames around the one with the focus. */
+const hasTheFocus = (d) => { if (!d.view || S(d.view).worker) return false; if (!X.focused) return d.view === X.windows[0]; let at = X.focused; for (let w; (w = at.active?.frame) && !S(w).dead; ) at = S(S(w).api.document); for (let x = at; x && alive_(x); ) { if (x === d) return true; const f = frameOf(x); x = f ? docState(f) : null; } return false; };
 /** A new page (or worker): who answers for it. `from` = the window that made it, for addresses without a site of their own. */
 S(win).api.controlledBy = (sw, from) => {
   const c = clientOf(win);
@@ -183,7 +185,7 @@ if (!frame && hServices()) {
     if (!q) jobs.set(scope, (q = []));
     q.push(f);
     const next = () => { if (q.length === 0) { jobs.delete(scope); return; } let over = false; q[0](() => { if (over) return; over = true; q.shift(); task(next); }); };
-    if (q.length === 1) task(next);
+    if (!q.runs) { q.runs = true; task(next); }
   };
   V_.queue = queue;
   const newWorker = (reg, o) => ({ id: uuid(), url: o.url, type: o.type, state: 'parsed', reg, w: null, scripts: new Map(), csp: undefined, skip: false, busy: 0, waiting: [], starting: null, handles: false, objects: new Set(), ...o });
@@ -211,19 +213,20 @@ if (!frame && hServices()) {
       S(sw.w).api.task(() => S(sw.w).api.serviceEvent(type, init, end));
     });
   };
-  const bring = (reg, sw, doc, url, done) => doFetch({ url, method: 'GET', headers: [['Service-Worker', 'script']], bytes: null, mode: 'same-origin', credentials: 'same-origin', redirect: 'error', inner: true, dest: 'serviceworker', cache: reg.via === 'all' ? 'default' : 'no-cache', doc, origin: originText(doc), referrerPolicy: 'same-origin' }, (a) => {
+  const bring = (via, doc, url, done) => doFetch({ url, method: 'GET', headers: [['Service-Worker', 'script']], bytes: null, mode: 'same-origin', credentials: 'same-origin', redirect: 'error', inner: true, dest: 'serviceworker', cache: via === 'all' ? 'default' : 'no-cache', doc, origin: originText(doc), referrerPolicy: 'same-origin' }, (a) => {
     if (a.feed) gather(a.feed, (bytes, error) => done(error === null ? { ...a, feed: undefined, bytes } : { error })); else done(a);
   });
   /** "Update": brings the script again; a new one is installed. `done(error, reg)` */
   function update(reg, o, doc, done, next) {
     const newest = reg.installing ?? reg.waiting ?? reg.active;
     const no = (kind, message) => { if (!reg.installing && !reg.waiting && !reg.active && regs.get(reg.scope) === reg) forget(reg); done([kind, message]); next(); };
-    bring(reg, null, doc, o.url, (a) => {
-      if (a.error !== undefined) { no(a.policy || a.error === 'a redirect' ? 'SecurityError' : 'TypeError', `The script could not be loaded: ${a.error}`); return; }
+    bring(o.via ?? reg.via, doc, o.url, (a) => {
+      if (a.error !== undefined) { no(a.policy || (a.error === 'a redirect' && !o.again) ? 'SecurityError' : 'TypeError', `The script could not be loaded: ${a.error}`); return; }
       if (a.status < 200 || a.status > 299) { no('TypeError', `The script could not be loaded (${a.status})`); return; }
       if (!SCRIPT_TYPES.has(typeOf(a.headers)?.essence ?? '')) { no('SecurityError', 'The file is not a script'); return; }
       const allowed = headerOf(a.headers, 'service-worker-allowed'), top = hUrlParse(allowed ?? './', o.url);
       if (top === null || top[ORIGIN] !== originOfUrl(o.url) || !hUrlParse(reg.scope, null)[PATHNAME].startsWith(top[PATHNAME])) { no('SecurityError', 'The scope is not under the path of the script'); return; }
+      if (o.via) reg.via = o.via;
       const text = utf8Text(a.bytes), sw = newWorker(reg, { url: o.url, type: o.type });
       sw.scripts.set(o.url, text);
       sw.csp = policiesFrom(a.headers, a.url); sw.policy = headerPolicy(headerOf(a.headers, 'referrer-policy'));
@@ -236,11 +239,11 @@ if (!frame && hServices()) {
       };
       if (newest && newest.url === o.url && newest.type === o.type && newest.scripts.get(o.url) === text) {
         // The files that it has imported may be others.
-        const rest = reg.via === 'none' || reg.via === 'imports' || o.byUser ? [...newest.scripts.keys()].filter((u) => u !== o.url) : [];
+        const rest = [...newest.scripts.keys()].filter((u) => u !== o.url);
         let left = rest.length, changed = false;
         const end = () => { if (changed) go(); else { done(null, reg); next(); } };
         if (left === 0) { end(); return; }
-        for (const u of rest) doFetch({ url: u, method: 'GET', headers: [], bytes: null, mode: 'no-cors', credentials: 'same-origin', redirect: 'follow', inner: true, dest: 'script', cache: 'no-cache', doc, origin: originText(doc) }, (x) => { const put = (bytes) => { if (bytes !== null && utf8Text(bytes) !== newest.scripts.get(u)) changed = true; if (--left === 0) end(); }; if (x.error !== undefined || x.status > 299) put(null); else if (x.feed) gather(x.feed, (b, e) => put(e === null ? b : null)); else put(x.bytes); });
+        for (const u of rest) doFetch({ url: u, method: 'GET', headers: [], bytes: null, mode: 'no-cors', credentials: 'same-origin', redirect: 'follow', inner: true, dest: 'script', cache: reg.via === 'none' ? 'no-cache' : 'default', doc, origin: originText(doc) }, (x) => { const put = (bytes) => { const text = bytes === null ? null : utf8Text(bytes); if (text !== null) sw.scripts.set(u, text); if (text !== null && text !== newest.scripts.get(u)) changed = true; if (--left === 0) end(); }; if (x.error !== undefined || x.status > 299) put(null); else if (x.feed) gather(x.feed, (b, e) => put(e === null ? b : null)); else put(x.bytes); });
         return;
       }
       go();
@@ -252,18 +255,21 @@ if (!frame && hServices()) {
     showReg(reg);
     toObjects(sw, (o) => { o.state = 'installing'; });
     done(null, reg);
-    toObjects(reg, (o) => S(o.w).api.tellService(o.self, 'updatefound'));
-    V_.event(sw, 'install', {}, (good) => {
-      if (reg.installing !== sw) { next(); return; }
-      reg.installing = null;
-      if (!good) { showReg(reg); setState(sw, 'redundant'); if (!reg.waiting && !reg.active && regs.get(reg.scope) === reg) forget(reg); next(); return; }
-      const old = reg.waiting;
-      reg.waiting = sw;
-      showReg(reg);
-      if (old) setState(old, 'redundant');
-      setState(sw, 'installed');
-      next();
-      task(() => V_.tryActivate(reg));
+    // After the promise of `register`, which may be the one that makes the object.
+    task(() => {
+      toObjects(reg, (o) => S(o.w).api.tellService(o.self, 'updatefound'));
+      V_.event(sw, 'install', {}, (good) => {
+        if (reg.installing !== sw) { next(); return; }
+        reg.installing = null;
+        if (!good) { showReg(reg); setState(sw, 'redundant'); if (!reg.waiting && !reg.active && regs.get(reg.scope) === reg) forget(reg); next(); return; }
+        const old = reg.waiting;
+        reg.waiting = sw;
+        showReg(reg);
+        if (old) setState(old, 'redundant');
+        setState(sw, 'installed');
+        next();
+        task(() => V_.tryActivate(reg));
+      });
     });
   }
   V_.tryActivate = (reg) => {
@@ -316,13 +322,12 @@ if (!frame && hServices()) {
       const newest = reg.installing ?? reg.waiting ?? reg.active;
       if (newest && newest.url === o.url && newest.type === o.type && reg.via === o.via) { done(null, reg); next(); return; }
     } else regs.set(o.scope, (reg = newReg(o.scope, o.via)));
-    reg.via = o.via;
     update(reg, o, doc, done, next);
   });
   V_.update = (reg, doc, done, soft = false) => queue(reg.scope, (next) => {
     const newest = reg.installing ?? reg.waiting ?? reg.active;
     if (regs.get(reg.scope) !== reg || !newest) { done(['TypeError', 'The registration is gone']); next(); return; }
-    update(reg, { url: newest.url, type: newest.type, byUser: !soft }, doc, done, next);
+    update(reg, { url: newest.url, type: newest.type, byUser: !soft, again: true }, doc, done, next);
   });
   // What lasts after the page: the active worker of each registration, with its files.
   const keep = (reg) => hSetDatabase(originOfUrl(reg.scope), `w/${reg.scope}`, utf8(JSON.stringify({ scope: reg.scope, via: reg.via, url: reg.active.url, type: reg.active.type, policy: reg.active.policy, scripts: [...reg.active.scripts], handles: reg.active.handles, preload: reg.preload })).buffer);
@@ -366,9 +371,9 @@ function askService(reg, r, { nav, method, url, headers, bytes }, done) {
     if (sw.w && !sw.handles) { end(null); return; }
     const w = r.doc?.view, c = w && !S(w).dead ? clientOf(w) : null, sent = headers.filter((h) => !forbiddenHeader(h[0], h[1]));
     if (headerOf(sent, 'accept') === null) sent.push(['Accept', acceptFor(r)]);
-    const said = r.referrer === undefined || r.referrer === 'about:client' ? (r.doc ? referrerText(referrerUrl(r.doc), r.referrerPolicy || policyOf(r.doc), hUrlParse(url, null)) : null) ?? '' : r.referrer;
+    const said = (r.doc ? referrerText(r.referrer === undefined || r.referrer === 'about:client' ? referrerUrl(r.doc) : r.referrer, r.referrerPolicy || policyOf(r.doc), hUrlParse(url, null)) : null) ?? '';
     X.services.event(sw, 'fetch', {
-      request: { method, url, headers: sent, bytes, mode: r.mode, credentials: r.credentials, cache: r.cache === 'no-cache' && nav ? 'no-cache' : r.cache ?? 'default', redirect: nav ? 'manual' : r.redirect, referrer: said, referrerPolicy: r.referrerPolicy || (r.doc ? policyOf(r.doc) : ''), integrity: '', keepalive: false, dest: r.dest ?? '', reload: !!r.reload },
+      request: { method, url, headers: sent, bytes, mode: r.mode, credentials: r.credentials, cache: r.cache === 'no-cache' && nav ? 'no-cache' : r.cache ?? 'default', redirect: nav ? 'manual' : r.redirect, referrer: said, referrerPolicy: r.referrerPolicy || (r.doc ? policyOf(r.doc) : '') || 'strict-origin-when-cross-origin', integrity: r.wants ?? r.integrity ?? '', keepalive: !!(r.kept ?? r.keepalive), dest: r.dest ?? '', reload: !!r.reload },
       clientId: nav ? '' : c?.id ?? '', preload: nav && method === 'GET' && reg.preload.enabled ? (give) => doFetch({ ...r, headers: [...headers, ['Service-Worker-Navigation-Preload', reg.preload.headerValue]], redirect: 'manual', inner: true, whole: true, direct: true }, give) : null, resultingClientId: nav || r.dest === 'worker' || r.dest === 'sharedworker' ? (r.next ??= uuid()) : '', origin: originOfUrl(sw.url), end, failed: () => end(null),
     }, () => {});
   };
@@ -435,7 +440,7 @@ if (X.services && (secureHere() || S(document).url.startsWith('about:')) && fram
   class ServiceWorkerContainer extends EventTarget {
     constructor() { illegal(); }
     get controller() { S(this); return swObject(clientOf(win).sw); }
-    get ready() { const s = S(this); if (!s.ready) { s.ready = Promise.withResolvers(); S(win).api.serviceReady(); } return s.ready.promise; }
+    get ready() { let s; try { s = S(this); if (!('ready' in s)) illegal(); } catch (e) { return Promise.reject(e); } if (!s.ready) { s.ready = Promise.withResolvers(); S(win).api.serviceReady(); } return s.ready.promise; }
     async register(scriptURL, options = undefined) {
       S(this);
       if (arguments.length < 1) few(1, arguments.length);
@@ -528,7 +533,7 @@ if (X.services && (secureHere() || S(document).url.startsWith('about:')) && fram
     };
     const client = (c) => {
       const window_ = !S(c.w).worker, o = oCreate((window_ ? WindowClient : Client).prototype), d = S(S(c.w).api.document), tab = window_ ? tabHolder(c.w) : null;
-      return brand(o, { client: c, url: c.url, id: c.id, type: window_ ? 'window' : S(c.w).worker === 'shared' ? 'sharedworker' : 'worker', frameType: !window_ ? 'none' : S(c.w).frame ? 'nested' : tab?.opener ? 'auxiliary' : 'top-level', visibilityState: 'visible', focused: X.focused === d || (X.focused === null && c.w === X.windows[0]), around: window_ ? S(c.w).around ?? [] : [] });
+      return brand(o, { client: c, url: c.url, id: c.id, type: window_ ? 'window' : S(c.w).worker === 'shared' ? 'sharedworker' : 'worker', frameType: !window_ ? 'none' : S(c.w).frame ? 'nested' : tab?.opener ? 'auxiliary' : 'top-level', visibilityState: 'visible', focused: hasTheFocus(d), around: window_ ? S(c.w).around ?? [] : [] });
     };
     class Client {
       constructor() { illegal(); }

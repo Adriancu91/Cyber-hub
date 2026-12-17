@@ -239,10 +239,10 @@ if (frame?.worker) {
       const list = urls.map((u) => { const p = hUrlParse(usv(u), baseUrl(S(document))); if (p === null) fail('SyntaxError', `'${str(u)}' is not a valid address`); return p[HREF]; });
       if (frame.module) throw new TypeError('A module worker uses import');
       for (const u of list) {
-        if (mine?.scripts.has(u) && mine.state !== 'parsed' && mine.state !== 'installing') { newRealm.script(mine.scripts.get(u), win, u); continue; }
+        if (mine?.scripts.has(u) && u !== mine.url) { newRealm.script(mine.scripts.get(u), win, u); continue; }
         if (mine && mine.state !== 'parsed' && mine.state !== 'installing') fail('NetworkError', `'${u}' was not imported before the worker was installed`);
         if (ALL && /^https?:/.test(u)) {
-          const f = scriptNow(u);
+          const f = scriptNow(u, mine?.reg.via === 'none' ? 'no-cache' : 'default');
           if (f === null) fail('NetworkError', `'${u}' could not be loaded`);
           if (originOfUrl(f.url) !== originText(S(document))) X.muted.add(f.url);
           mine?.scripts.set(u, f.text);

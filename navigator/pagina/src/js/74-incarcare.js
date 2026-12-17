@@ -274,7 +274,7 @@ if (!frame) hOn('painted', (content) => {
 });
 
 /** What the policy wants to know of the element that asks for a file. */
-const scriptFacts = (s) => (X.policed ? { nonce: nonceOf(s), integrity: hAttr(s.id, 'integrity') ?? '', byParser: !!s.byParser } : {});
+const scriptFacts = (s) => ({ ...(X.services ? { wants: hAttr(s.id, 'integrity') ?? '' } : {}), ...(X.policed ? { nonce: nonceOf(s), integrity: hAttr(s.id, 'integrity') ?? '', byParser: !!s.byParser } : {}) });
 /** A script or a module at an address that does not go over the network (`data:`, `blob:`). */
 if (!frame) hOn('mayBring', (kind, url, a, b, el, tag) => {
   if (!X.policed || kind === 'frame') return true;
@@ -295,7 +295,7 @@ function lateReports(a, p, name, s) {
 S(win).api.send = (d, u, v) => sendReport(d, u, 'application/csp-report', { 'csp-report': v }, 'no-cors');
 
 /** A script that a worker waits for (`importScripts`): { url, text }, or null. */
-function scriptNow(url) {
+function scriptNow(url, cache = 'default') {
   const d = S(document), urls = [], r = { doc: d, dest: 'script', mode: 'no-cors', method: 'GET' };
   let policy = policyOf(d);
   for (let i = 0; i < 20; i++) {
@@ -306,7 +306,7 @@ function scriptNow(url) {
     const sent = [['Accept', '*/*']];
     const ref = contextHeaders(sent, r, { p, urls, origin: originText(d), method: 'GET', cors: false, policy });
     r.referrer = ref ?? '';
-    const a = hRequestNow('GET', url.replace(/#.*$/s, ''), sent.map(([k, v]) => `${k}: ${v}`).join('\n'), null, true, cookieSide(r, urls), 'default', partitionOf(d));
+    const a = hRequestNow('GET', url.replace(/#.*$/s, ''), sent.map(([k, v]) => `${k}: ${v}`).join('\n'), null, true, cookieSide(r, urls), cache, partitionOf(d));
     if (a === null) return null;
     const headers = headerList(a[2]), to = REDIRECTS.has(a[0]) ? placeIn(headers) : null;
     if (to !== null) { const n = hUrlParse(to, url); if (n === null) return null; url = n[HREF]; policy = headerPolicy(headerOf(headers, 'referrer-policy')) || policy; continue; }
@@ -536,7 +536,7 @@ function linkChanged(s, byParser = false) {
   if (sheet && (byParser || blocksRender(s)) && !rel.includes('alternate') && (hAttr(s.id, 'media') === null || asciiTrim(hAttr(s.id, 'media')) === '' || S(d.view).api.media(hAttr(s.id, 'media')))) blockRender(s, d, byParser, byParser);
   const go = () => { letGo(); unblockRender(s, d); if (blocks) hSheetWaits(d.id, false); };
   const stop = bringFile({
-    ...(X.policed ? { nonce: nonceOf(s), integrity: as === 'script' || rel.includes('modulepreload') ? hAttr(s.id, 'integrity') ?? '' : '', early: later } : {}),
+    ...(X.policed ? { nonce: nonceOf(s), integrity: as === 'script' || rel.includes('modulepreload') ? hAttr(s.id, 'integrity') ?? '' : '', early: later } : {}), ...(X.services ? { wants: hAttr(s.id, 'integrity') ?? '' } : {}),
     blocking: isBlocking(s, d), url, mode: cors === null ? 'no-cors' : 'cors', dest: sheet ? 'style' : '', by: 'link', credentials: credentialsOf(s, cors), doc: d, origin: originText(d),
     referrerPolicy: REFERRER_POLICIES.has(policy) ? policy : '', headers: later ? [['Sec-Purpose', 'prefetch'], ...(as === 'document' ? [['Accept', ACCEPT.document]] : [])] : [],
   }, (x) => {
