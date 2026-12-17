@@ -170,7 +170,9 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el, tag) => {
     // (What an `<object>` has already brought.)
     if (f.ready) { const x = f.ready; f.answer = { headers: x.headers, referrer: x.referrer, status: x.status, times: x.times }; f.charset = give(true, x); return; }
     const { s } = f;
+    if (s.tab) f.parting = partingOf(s, f.by);
     let stop = doFetch({
+      hop: s.tab ? (x, u, ref) => partAtAnswer(s, f, x, u, ref) : undefined,
       inner: true, redirect: 'follow', credentials: 'include',
       cache: f.reload ? 'no-cache' : 'default',
       url, mode: 'navigate', dest: s.tab ? 'document' : s.local, method: f.method, headers: f.type ? [['Content-Type', f.type]] : [], bytes: f.bytes, doc: f.by, top: !!s.tab, inside: s.tab ? undefined : docState(s),
@@ -542,6 +544,7 @@ function pageHeaders() {
   s.keyed = /^\s*\?1\s*(?:;|$)/.test(headerOf(headers, 'origin-agent-cluster') ?? '') && /^https:/.test(s.url);
   s.endpoints = endpointsIn(headers, s.url);
   s.sumRules = sumRulesIn(headers);
+  s.coop = openerPolicy(headers, s.url);
   const list = policiesFrom(headers, s.url);
   s.cspBox = undefined;
   for (const p of list) if (p.dirs.sandbox && !p.report) s.cspBox = boxWith(s.cspBox, p.dirs.sandbox);

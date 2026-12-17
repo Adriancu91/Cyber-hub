@@ -872,6 +872,8 @@ function doFetch(r, end) {
         const refuse = (x) => { a.feed?.drop(); fin(x); };
         if (cors && !allowed(a.headers)) { refuse({ error: 'the other site does not allow it (CORS)' }); return; }
         if (r.mode === 'no-cors' && !same && !resourceAllowed(a.headers, r.doc ? originOf(r.doc) : origin, url)) { refuse({ error: 'the other site keeps it for itself (Cross-Origin-Resource-Policy)' }); return; }
+        const halt = r.hop?.(a, url, ref) ?? null;
+        if (halt !== null) { refuse({ error: halt }); return; }
         const to = REDIRECTS.has(a.status) ? placeIn(a.headers) : null;
         if (REDIRECTS.has(a.status) && r.redirect !== 'follow') {
           if (r.redirect === 'error') { refuse({ error: 'a redirect' }); return; }
@@ -936,6 +938,8 @@ function doFetch(r, end) {
       if (a.error !== undefined) { bad(a.error); return; }
       if ((a.type === 'opaque' && r.mode !== 'no-cors') || (a.type === 'opaqueredirect' && !nav && r.redirect !== 'manual') || (a.redirected && (nav || r.redirect !== 'follow'))) { bad('an answer of the service worker that does not fit the request'); return; }
       if (a.type === 'cors' && r.mode === 'same-origin') { bad('an answer of another site'); return; }
+      const halt = r.hop?.(a.type === 'opaqueredirect' ? a.hidden : a, a.url || url, r.doc ? referrerText(referrerUrl(r.doc), policy, p) : '') ?? null;
+      if (halt !== null) { bad(halt); return; }
       const inside = a.type === 'opaqueredirect' ? a.hidden : a, to = inside && REDIRECTS.has(inside.status) ? placeIn(inside.headers) : null;
       if (to !== null && (nav || (r.redirect === 'follow' && a.type !== 'opaqueredirect'))) {
         a.feed?.drop();

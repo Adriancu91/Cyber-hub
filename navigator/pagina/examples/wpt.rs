@@ -38,6 +38,10 @@ use std::sync::{Mutex, OnceLock, mpsc};
 use std::time::{Duration, Instant};
 
 const TIMEOUT: Duration = Duration::from_secs(20);
+/// How long a file may take: always `TIMEOUT` for the measure; `LONG=1` gives it three minutes, only to see what is wrong with it.
+fn limit() -> Duration {
+    if std::env::var_os("LONG").is_some() { TIMEOUT * 9 } else { TIMEOUT }
+}
 const HOST: &str = "web-platform.test:8000";
 /// (Frames and windows of a test may load the harness too: only the page itself reports.)
 const REPORT: &str = "setup({output: false}); add_completion_callback(function (tests, status) { if (self.document && (self !== top || opener)) return; console.log('@@' + JSON.stringify([status.status, status.message || '', \
@@ -464,7 +468,7 @@ fn run(exe: &Path, root: &Path, t: &str) -> Outcome {
     let status = loop {
         match child.try_wait() {
             Ok(Some(s)) => break Some(s),
-            _ if start.elapsed() > TIMEOUT => {
+            _ if start.elapsed() > limit() => {
                 let _ = child.kill();
                 let _ = child.wait();
                 break None;
@@ -597,7 +601,7 @@ fn one(t: &str) {
                 None => println!("{l}"),
             }
         }
-        if start.elapsed() > TIMEOUT {
+        if start.elapsed() > limit() {
             return println!("time");
         }
         let loads = page.page_mut().world.loads.as_mut().map(|l| l.drain(..).collect::<Vec<_>>()).unwrap_or_default();
