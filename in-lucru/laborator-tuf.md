@@ -1,1 +1,1 @@
-liber · ultima sarcină: rândul 10, agenda de adrese a e-mailului (P6-TUF-106, wip/tuf-email-agenda) (2026-12-17 18:30)
+liber · ultima sarcină: rândul 10, ciornele redeschise în e-mail (P6-TUF-107, wip/tuf-email-ciorne) (2026-12-17 20:22)
