@@ -127,3 +127,10 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
 
 **Cifre:** calculatorul e pornit de 2 minute. Memorie libera: 128459 MiB, folosita: aprox. 2,2 GiB. Reteaua merge la 100 Mb/s. Jurnalul nu arata inca pasi, viteza, pierderi sau temperatura pentru antrenare.
 
+2026-12-17 10:34 tura 1
+**Ce ruleaza:** lista automata e la pasul 3 din 5, testul pe placa video (8000 de pasi, lot 6, verificare la fiecare 500). A inceput la secunda 19,9. Primele trei etape de pornire a placii au mers bine.
+
+**Cifre:** inca nu exista pasi, viteza, pierderi sau temperatura raportate. Memoria are liberi aproximativ 130.645 MiB (circa 128 GB), iar sistemul foloseste doar circa 105 MB. Calculatorul e pornit de 20 de secunde, desi jurnalul merge pana la 28 de secunde.
+
+**Abateri:** nu apare nicio eroare sau avertisment. La placa de retea scrie ca un semnal de pornire („LAN_INIT_DONE”) nu a venit, dar internetul merge (100 Mb/s, adresa primita). Randul cu comanda testului e taiat in jurnal. Testul nu e terminat, iar oprirea de urgenta e activa (limita: 1 ora).
+
