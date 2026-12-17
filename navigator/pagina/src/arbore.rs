@@ -446,7 +446,17 @@ fn image_size(b: &[u8]) -> Option<(f64, f64)> {
                 return None;
             }
             let part = |n: &str| tag.split_once(n).and_then(|x| x.1.split(['"', '\'']).nth(1)).and_then(|v| v.trim_end_matches("px").parse::<f64>().ok());
-            Some((part(" width=").unwrap_or(300.0), part(" height=").unwrap_or(150.0)))
+            let shape = tag.split_once(" viewBox=").and_then(|x| x.1.split(['"', '\'']).nth(1)).and_then(|v| {
+                let n: Vec<f64> = v.split([' ', ',']).filter(|x| !x.is_empty()).filter_map(|x| x.parse().ok()).collect();
+                (n.len() == 4 && n[2] > 0.0 && n[3] > 0.0).then(|| n[2] / n[3])
+            });
+            // What is missing comes from the shape, inside 300 × 150 ("default sizing algorithm", CSS Images 3).
+            Some(match (part(" width="), part(" height="), shape) {
+                (Some(w), None, Some(r)) => (w, w / r),
+                (None, Some(h), Some(r)) => (h * r, h),
+                (None, None, Some(r)) => (f64::min(300.0, 150.0 * r), f64::min(150.0, 300.0 / r)),
+                (w, h, _) => (w.unwrap_or(300.0), h.unwrap_or(150.0)),
+            })
         }
     }
 }

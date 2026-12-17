@@ -253,6 +253,8 @@ fn leaving_and_history() {
         p.key(true, "z", "KeyZ");
         click(&mut p, "b");
         click(&mut p, "g");
+        // (A form is sent in a task of its own.)
+        lines(&mut p);
         let n = &p.page().world.navigations;
         assert_eq!((n.len(), n[0].url.as_str(), n[0].new_window, n[0].by_user), (2, "https://exemplu.ro/alt?x=1", true, true));
         assert_eq!((n[1].method.as_str(), n[1].url.as_str(), n[1].body.as_deref()), ("POST", "https://exemplu.ro/trimite", Some(&b"n=a+b&r=z"[..])));
@@ -1925,5 +1927,24 @@ fn what_the_user_really_sees() {
         p.load();
         let l = lines(&mut p);
         assert_eq!(l, ["100 true true", "true,true", "true,false", "true,true", "true,false", "", "true,true", "false,false", "true"], "(a shadow covers too: still not seen)");
+    });
+}
+
+/// Old sites write a form among the rows of a table: the HTML parser takes the fields out of it, but they stay its own and are sent
+/// with it, until the form or the field goes somewhere else.
+#[test]
+fn a_form_among_the_rows_of_a_table() {
+    run(|| {
+        let (l, asked) = open_net(
+            &[],
+            "<table><form id=f action=/cauta target=c><tr><td><input id=q name=q value=aur><td><select name=m><option>RON<option selected>EUR</select><td><input id=x name=x form=alt value=nu><tr><td><button id=b name=b value=da>Caută</button></form></table>\
+             <iframe name=c></iframe><input id=z name=z value=nu><script>console.log(f.contains(q), q.form === f, f.length, f.q === q, x.form, z.form, new URLSearchParams(new FormData(f)).toString());\
+             b.onclick = () => { f.submit(); q.value = 'argint' }; b.click();\
+             const g = document.createElement('div'); g.innerHTML = '<table><form id=h><tr><td><input id=i></table>'; document.body.append(g); const h = g.querySelector('form'); console.log(i.form === h); h.remove(); console.log(i.form, h.length); g.append(h); console.log(i.form);\
+             setTimeout(() => { document.body.append(f.parentNode); console.log(q.form === f); document.body.append(q); console.log(q.form, f.length) }, 500)</script>",
+            |r| r.url.contains("/cauta").then(|| (vec![("Content-Type", "text/html")], "<p>gata")),
+        );
+        assert_eq!(l, ["false true 3 true null null q=aur&m=EUR", "true", "null 0", "null", "true", "null 2"]);
+        assert_eq!(asked, ["GET /cauta?q=argint&m=EUR&b=da"], "what the button sends, once");
     });
 }
