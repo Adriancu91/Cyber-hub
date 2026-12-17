@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-17 22:30 (ora României) · **de:** sesiunea Laborator TUF — semnătura în e-mail.
+**Actualizat:** 2026-12-17 22:00 (ora României) · **de:** sesiunea Laborator TUF — semnătura în e-mail.
 
 ## Acum
 - **E-mailul e unit în `main` până la agenda de adrese** (P6-TUF-106, cu reparațiile OS P6-531).
