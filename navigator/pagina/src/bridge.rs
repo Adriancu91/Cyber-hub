@@ -436,6 +436,7 @@ impl<P: Pagina + 'static> Bridge<P> {
     }
 
     /// Films and sounds (`87-media.js`): (what, element, …).
+    #[inline(never)]
     fn media(&mut self, a: &[V]) -> V {
         match text(a, 0) {
             "can" => V::Number(self.page.can_play(text(a, 1)) as f64),
