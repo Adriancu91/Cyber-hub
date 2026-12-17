@@ -78,3 +78,14 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
 - **Reteaua:** conectata la 100 Mb/s. Nu sunt lucrari in asteptare.
 - **Abateri:** nicio eroare si niciun avertisment.
 
+2026-12-17 07:20 tura 1
+**Acum:** lista automata ruleaza ultimul pas, [4/4] antrenare punct-513. In jurnal nu apar inca pasi, viteza, pierderi sau temperatura. Calculatorul e pornit de aproximativ 41 de minute.
+
+**Testul pe placa video (nr. 2):** s-a terminat cu bine, toti cei 17 pasi au trecut (41.918 scrieri). Rapoartele au fost salvate pe stick si trimise in hub fara eroare.
+
+**Abatere 1:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Testul a trecut totusi.
+
+**Abatere 2:** firul 8 s-a oprit fortat (cod -9), fara alta explicatie in jurnal.
+
+**Memoria:** aproximativ 121 GiB libera si 6,8 GiB folosita. Reteaua e conectata la 100 Mb/s.
+
