@@ -98,3 +98,10 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
 
 **Abateri:** nu apare nicio eroare si niciun avertisment. Placa de retea a semnalat ca un pas de pornire nu s-a confirmat (LAN_INIT_DONE), dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o problema. Ultimul rand din jurnal e taiat, iar testul nu s-a terminat inca.
 
+2026-12-17 08:03 tura 1
+**Acum ruleaza** lista automata, pasul 2 din 2: un test al placii cu 400 de pasi, pornit de aproximativ 4 minute. Raportul se scrie in /usb/auto/raport-20261217-0758.txt.
+**Pasi, viteza, pierderi, temperatura:** inca nu exista cifre. Comanda nu terminase dupa 10 secunde si nu a scris nimic nou in jurnal.
+**Memoria** e aproape toata libera: circa 127 GB liberi si aproximativ 1 GB folosit.
+**Reteaua** e conectata la 100 Mb/s, cu 1439 de pachete trimise si 1159 primite.
+**Abateri:** testul nu s-a terminat inca. Nu apare nicio eroare. In folderul de lucrari nu e nicio lucrare.
+
