@@ -225,7 +225,7 @@ function refreshFrames(d) {
 /** "Process the iframe attributes". */
 function navigateFrame(s, first) {
   const srcdoc = s.local === 'iframe' ? hAttr(s.id, 'srcdoc') : null, src = hAttr(s.id, 'src');
-  const how = { by: docState(s), replace: first || !loadedWhole(s), user: userActive() };
+  const said = lower(hAttr(s.id, 'referrerpolicy') ?? ''), how = { by: docState(s), replace: first || !loadedWhole(s), user: userActive(), policy: REFERRER_POLICIES.has(said) ? said : '' };
   if (srcdoc !== null) { queueFrame(s, 'about:srcdoc', srcdoc, 'text/html', how); return; }
   const url = src === null || src === '' ? 'about:blank' : docResolve(src, docState(s)) ?? 'about:blank';
   goFrame(s, url, first, how);

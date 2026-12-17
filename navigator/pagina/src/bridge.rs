@@ -785,7 +785,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                         "button" | "input" | "label" | "summary" => true,
                         _ => false,
                     };
-                    let link = p.local_name(y) == "a" && p.namespace(y) == SVG_NS;
+                    let link = p.local_name(y) == "a" && (p.namespace(y) == SVG_NS || p.namespace(y) == "http://www.w3.org/1998/Math/MathML" && does);
                     if link || does && p.kind(y) == Some(NodeKind::Element) && p.namespace(y) == HTML_NS {
                         break;
                     }

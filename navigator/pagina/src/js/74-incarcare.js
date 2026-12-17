@@ -282,7 +282,7 @@ if (!frame) hOn('mayBring', (kind, url, a, b, el, tag) => {
   return !policyStops(d, { dest: outer !== null && b === 0 ? (outer === 'shared' ? 'sharedworker' : 'worker') : kind !== 'module' ? 'script' : b === 1 ? 'json' : b === 5 ? 'style' : b === 2 ? 'text' : 'script', ...(s ? scriptFacts(s) : X.facts[tag] ?? {}) }, hUrlParse(url, null) ?? [], url);
 });
 /** What `import()` in a script takes from it ("descendant script fetch options"): a number in `X.facts`, 0 = nothing. */
-function scriptTag(s) { const nonce = nonceOf(s); return nonce === '' && !X.policed ? 0 : X.facts.push({ nonce, byParser: !!s.byParser }) - 1; }
+function scriptTag(s) { const nonce = nonceOf(s), said = lower(hAttr(s.id, 'referrerpolicy') ?? ''), p = REFERRER_POLICIES.has(said) ? { referrerPolicy: said } : null; return nonce === '' && !X.policed && p === null ? 0 : X.facts.push({ nonce, byParser: !!s.byParser, ...p }) - 1; }
 if (!frame) hOn('scriptTag', (id) => scriptTag(S(wrap(id))));
 /** A page that was not shown: its own policy says where to tell it. */
 function lateReports(a, p, name, s) {

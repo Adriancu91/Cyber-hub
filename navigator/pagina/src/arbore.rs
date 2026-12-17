@@ -1031,6 +1031,8 @@ impl Pagina for Arbore {
                 let (w, h, _) = decode(content_type, bytes)?;
                 self.world.shown.insert(el, bytes.to_vec());
                 size = Some((w as f64, h as f64));
+            } else if bytes.starts_with(b"BM") && decode(content_type, bytes).is_some() {
+                self.world.shown.insert(el, bytes.to_vec());
             }
         }
         self.sizes.insert(el, size?);

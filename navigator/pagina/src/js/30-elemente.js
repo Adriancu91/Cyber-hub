@@ -1599,7 +1599,7 @@ function checkField(s) {
 const isDisabled = (s) => (isFace(s) ? faceDisabled(s) : s.ns === HTML && ['button', 'input', 'select', 'textarea'].includes(s.local) && hMatches(s.id, ':disabled'));
 function hasActivation(s) {
   if (s.k !== ELEMENT) return false;
-  if (s.ns !== HTML) return s.ns === SVG && s.local === 'a' && svgAttr(s, 'href') !== null;
+  if (s.ns !== HTML) return s.local === 'a' && (s.ns === SVG ? svgAttr(s, 'href') !== null : s.ns === MATHML && hAttr(s.id, 'href') !== null);
   switch (s.local) {
     case 'a': case 'area': return hAttr(s.id, 'href') !== null;
     case 'button': case 'summary': return true;
@@ -1687,7 +1687,7 @@ const FOCUSABLE = new Set(['button', 'input', 'select', 'textarea', 'iframe', 's
 /** The number in `tabindex`, or null. */
 const tabPlace = (s) => { const t = hAttr(s.id, 'tabindex'), m = t === null ? null : /^[\t\n\f\r ]*([-+]?\d+)/.exec(t); return m && Math.abs(+m[1]) <= 2147483648 ? m[1] | 0 : null; };
 const mainSummary = (s) => { const p = s.self.parentElement; return p !== null && p.localName === 'details' && firstSummary(p) === s.self; };
-const focusable = (s) => (s.ns === SVG && s.local === 'a' && svgAttr(s, 'href') !== null) || s.ns === HTML && ((FOCUSABLE.has(s.local) && !isDisabled(s) && !(s.local === 'input' && inputType(s) === 'hidden') && !(s.local === 'summary' && !mainSummary(s))) || ((s.local === 'a' || s.local === 'area') && hAttr(s.id, 'href') !== null));
+const focusable = (s) => (s.ns === SVG && s.local === 'a' && svgAttr(s, 'href') !== null) || (s.ns === MATHML && s.local === 'a' && hAttr(s.id, 'href') !== null) || s.ns === HTML && ((FOCUSABLE.has(s.local) && !isDisabled(s) && !(s.local === 'input' && inputType(s) === 'hidden') && !(s.local === 'summary' && !mainSummary(s))) || ((s.local === 'a' || s.local === 'area') && hAttr(s.id, 'href') !== null));
 /** The first thing inside the shadow tree of `s` that can have the focus (`delegatesFocus`). */
 function focusInside(s) {
   let first = null;
