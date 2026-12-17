@@ -89,3 +89,12 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
 
 **Memoria:** aproximativ 121 GiB libera si 6,8 GiB folosita. Reteaua e conectata la 100 Mb/s.
 
+2026-12-17 07:59 tura 1
+**Acum:** calculatorul a pornit de doar 7 secunde. Lista automata ruleaza pasul 2 din 2: un test pe placa (lot 6, 400 de pasi). Jurnalul arata doar ca testul a pornit, cu cheile puse.
+
+**Cifre:** inca nu exista pasi, viteza, pierderi sau temperatura, pentru ca testul abia a inceput. Memoria e aproape toata libera: 130.698 MiB liberi, nucleul foloseste circa 50 MiB. Pornirea a durat 3 secunde.
+
+**Restul:** reteaua merge la 100 Mb/s, iar discurile si stick-ul sunt montate. Oprirea de urgenta e activa, cu o limita de 1 ora.
+
+**Abateri:** nu apare nicio eroare si niciun avertisment. Placa de retea a semnalat ca un pas de pornire nu s-a confirmat (LAN_INIT_DONE), dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o problema. Ultimul rand din jurnal e taiat, iar testul nu s-a terminat inca.
+
