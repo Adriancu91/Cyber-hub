@@ -63,6 +63,7 @@ Workstation-ul și TUF sunt în locuri diferite, iar azi ecranul se vede doar di
 Se sprijină pe planul existent `docs/plans/P6-349.md` (C-179), deblocat de proba paznicului pe nucleu din 11 dec.
 | Nr. | Cine | Pasul | Depinde de | Gata când |
 |---|---|---|---|---|
+| 3.0 | OS + laborator + centrul | **puntea Claude ↔ OS** (C-202, Adrian 17 dec 10:10): conector MCP propriu în OS, scos prin releul TUF; Claude din claude.ai (telefon, chat, navigatorul nostru) lucrează direct în OS, fără API | — | centrul citește un fișier și pornește o probă în OS doar prin conector |
 | 3.1 | OS | **coada din hub** (P6-351): OS-ul ia singur versiunea (verificată) și rândurile, rulează, scrie rezultatul în hub, ia următorul; după 2 eșecuri se oprește și anunță | — | scenariu QEMU, apoi o zi pe workstation |
 | 3.2 | OS | rămâne pornit după listă; după pană sau repornire **reia antrenarea** de la ultimul punct; ține spațiul pe disc (rotește punctele și modelele) | 3.1 | pană simulată în QEMU și o dată pe placă |
 | 3.3 | OS | „pleacă în Windows o dată și întoarce-te” (rezerva) | 3.1 | probă pe workstation |
