@@ -48,3 +48,33 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
 
 **Fara erori sau avertismente.** Cititorul de carduri gol a fost sarit normal. Oprirea de urgenta e activa, cu limita de 2 ore.
 
+2026-12-17 06:49 tura 6
+**Ce ruleaza:** lista automata e la pasul 2 din 4, testul placii video (lot 6, 20000 de pasi, salvare la fiecare 5000). Calculatorul e pornit de aproximativ 11 minute. Nu e nicio lucrare in /usb/lucrari.
+
+**Placa video:** lucreaza la maximum (incarcare 100%, memoria placii 72%, starea P0). Temperatura este de aproximativ 65,8 °C, ceasurile sunt la 1935 MHz (nucleu) si 9501 MHz (memorie).
+
+**Putere:** placa consuma 279 W, foarte aproape de limita impusa de 290 W. Este semnalata o incetinire cu codul 4, care nu este de la temperatura.
+
+**Memorie si retea:** calculatorul foloseste aproximativ 4,9 GiB si are libere aproximativ 123 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nu apar erori sau avertismente. In jurnal nu sunt inca cifre de pasi, viteza sau pierderi pentru acest test.
+
+2026-12-17 07:00 tura 11
+**Ce ruleaza:** lista automata e la pasul 2 din 4, testul placii video (lot 6, 20000 de pasi, punct de control la 5000). Calculatorul e pornit de aproximativ 21 de minute. Jurnalul nu arata inca pasul curent, viteza sau pierderile.
+
+**Placa video:** temperatura 66 °C, nucleul la 1935 MHz si incarcat 100%, memoria video la 9501 MHz si incarcata 74%, in starea de performanta maxima (P0).
+
+**Putere:** placa consuma in medie 279 W, aproape de limita impusa de 290 W. Placa e incetinita (cod 0x4), dar nu din cauza temperaturii.
+
+**Memoria calculatorului:** sunt folositi aproximativ 4,9 GB si liberi aproximativ 123 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** fara erori sau avertismente. Toate cele 7 sectiuni de masuri au fost citite, niciuna nu a ramas blocata. Testul nu s-a terminat inca.
+
+2026-12-17 07:10 tura 16
+- **Ce ruleaza:** lista automata, la testul 3 din 4 (test pe placa video, 400 de pasi). Calculatorul e pornit de aproximativ 32 de minute.
+- **Placa video:** inca porneste. Toate etapele de incarcare au trecut cu „ok”, inclusiv ultima (GSP 570.144). Calculul propriu-zis nu a inceput inca.
+- **Cifre:** nu exista inca pasi, viteza sau pierderi in jurnal. Temperatura nu apare.
+- **Memoria:** aproximativ 4,9 GiB folositi si aproximativ 123 GiB liberi.
+- **Reteaua:** conectata la 100 Mb/s. Nu sunt lucrari in asteptare.
+- **Abateri:** nicio eroare si niciun avertisment.
+
