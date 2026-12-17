@@ -154,8 +154,6 @@ if (secureHere()) oDefine(win, 'caches', { get: () => caches, set: undefined, en
 /** The client of a window or of a worker: { id, w, sw: the worker that answers for it, url }. */
 const clientOf = (w) => (S(w).client ??= { id: uuid(), w, sw: null, url: S(S(w).api.document).url, waiting: [], told: false });
 const isAlive = (c) => !S(c.w).dead;
-/** "Has focus": the page and the frames around the one with the focus. */
-const hasTheFocus = (d) => { if (!d.view || S(d.view).worker) return false; if (!X.focused) return d.view === X.windows[0]; let at = X.focused; for (let w; (w = at.active?.frame) && !S(w).dead; ) at = S(S(w).api.document); for (let x = at; x && alive_(x); ) { if (x === d) return true; const f = frameOf(x); x = f ? docState(f) : null; } return false; };
 /** A new page (or worker): who answers for it. `from` = the window that made it, for addresses without a site of their own. */
 S(win).api.controlledBy = (sw, from) => {
   const c = clientOf(win);

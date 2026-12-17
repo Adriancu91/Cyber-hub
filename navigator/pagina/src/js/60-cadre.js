@@ -111,7 +111,7 @@ function narrowWindow(w) {
   let replaceIn, setHrefIn, setPlace;
   const known = {
     postMessage(message, options = undefined) { if (arguments.length < 1) few(1, arguments.length); return rApply(s.api.post, w, arguments); },
-    close() { s.api.close(); }, focus() {}, blur() {}, closed: () => s.api.closed(), location: () => place, length: () => childFrames(S(s.api.document)).length,
+    close() { s.api.close(); }, focus() { focusWindow(w, caller()); }, blur() {}, closed: () => s.api.closed(), location: () => place, length: () => childFrames(S(s.api.document)).length,
     window: () => s.outer ?? seen, self: () => s.outer ?? seen, frames: () => s.outer ?? seen, opener: () => { const o = s.api.opener(); return o === null ? null : other(o); }, parent: () => other(s.frame ? docState(s.frame).view ?? w : w),
     top: () => other(topOf(w)),
   };
@@ -436,6 +436,8 @@ function newTab(from, name, linked) {
   holdWindow(t, w);
   X.tabs.push(t);
   hTabShows(id, blank.id);
+  // (The new one is in front.)
+  addTimer(() => { if (!t.gone) switchTab(t); }, 0, false, []);
   return w;
 }
 /** `window.close()`, or the user has closed it (`now`). */
@@ -451,6 +453,7 @@ function closeTab(t, now = false) {
     X.tabs = X.tabs.filter((x) => x !== t);
     for (const doc of [...t.kept?.keys() ?? []]) dropKept(t, doc);
     killWindow(t.frame);
+    if (X.focusTab === t) tabLeft(t.opener ? tabOfHolder(t.opener) : X.tab);
     t.opener = null;
     for (const k of [...X.storage.keys()]) if (k.startsWith(`session${t.tab} `)) X.storage.delete(k);
     if (!now) hCloseTab(t.tab);

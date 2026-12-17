@@ -1733,3 +1733,41 @@ fn what_the_user_waits_for() {
         assert!(!l.iter().any(|x| x.starts_with("largest")), "{l:?}");
     });
 }
+
+/// The focus goes through frames and windows: who hears of it, where Tab goes, what is inert.
+#[test]
+fn the_focus_and_frames() {
+    run(|| {
+        let mut p = open("<input id=a><iframe id=f srcdoc=\"<button id=x>x</button><input id=y><script>onfocus = () => parent.log('cadru+'); onblur = () => parent.log('cadru-')</script>\"></iframe><input id=b><div inert><input id=c><iframe id=g srcdoc='<input>'></iframe></div><input id=d>\
+            <script>const l = []; function log(x) { l.push(x) } onfocus = () => log('pagina+'); onblur = () => log('pagina-'); for (const i of [a, b]) { i.onfocus = () => log(i.id + '+'); i.onblur = () => log(i.id + '-') }\
+            const now = () => [document.activeElement.id, f.contentDocument.activeElement.id, document.hasFocus(), f.contentDocument.hasFocus()].join(); const tell = () => { console.log(l.splice(0).join(' '), '|', now()) }</script>");
+        assert!(lines(&mut p).is_empty());
+        let mut key = |p: &mut Page<Arbore>, shift: bool| {
+            if shift {
+                p.key(true, "Shift", "ShiftLeft");
+            }
+            p.key(true, "Tab", "Tab");
+            p.key(false, "Tab", "Tab");
+            if shift {
+                p.key(false, "Shift", "ShiftLeft");
+            }
+            p.run_script("tell()", "").unwrap();
+            lines(p).join("")
+        };
+        p.run_script("a.focus(); tell()", "").unwrap();
+        assert_eq!(lines(&mut p), ["a+ | a,,true,false"]);
+        assert_eq!(key(&mut p, false), "a- pagina- cadru+ | f,x,true,true");
+        assert_eq!(key(&mut p, false), " | f,y,true,true");
+        assert_eq!(key(&mut p, false), "cadru- pagina+ b+ | b,,true,false", "out of the frame, after it");
+        assert_eq!(key(&mut p, true), "b- pagina- cadru+ | f,y,true,true");
+        assert_eq!(key(&mut p, false), "cadru- pagina+ b+ | b,,true,false");
+        assert_eq!(key(&mut p, false), "b- | d,,true,false", "what is inert is passed by");
+        p.run_script("c.focus(); console.log(document.activeElement.id); f.contentWindow.focus(); tell(); f.blur(); tell(); console.log(find('nimic'))", "").unwrap();
+        assert_eq!(lines(&mut p), ["d", "pagina- cadru+ | f,,true,true", "cadru- pagina+ | ,,true,false", "false"]);
+        // What the keys write goes to the frame.
+        p.run_script("f.contentDocument.getElementById('y').focus()", "").unwrap();
+        p.key(true, "ă", "");
+        p.run_script("console.log(f.contentDocument.getElementById('y').value); f.remove(); console.log(document.activeElement === document.body, document.hasFocus())", "").unwrap();
+        assert!(lines(&mut p).ends_with(&["ă".to_string(), "true true".to_string()]));
+    });
+}

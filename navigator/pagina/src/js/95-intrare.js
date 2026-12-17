@@ -47,7 +47,7 @@ const oldMouse = { over: new Map() };
 const clicked = { count: 0, time: 0, target: null }, held = { ctrlKey: false, shiftKey: false, altKey: false, metaKey: false };
 const alive = (t) => (t !== null && connected(S(t)) ? t : null);
 /** Something always gets the event: the element under the pointer, or the root. */
-const inputTarget = (t) => { let n = t ?? document.documentElement ?? document; while (S(n).k === ELEMENT && maybeInert(S(n)) && hParent(S(n).id) !== null) n = eventParentNode(n); inputView = windowOf(S(n)) ?? win; return n; };
+const inputTarget = (t) => { let n = t ?? document.documentElement ?? document; n = inertFrame(docState(S(n)))?.self ?? n; while (S(n).k === ELEMENT && maybeInert(S(n)) && hParent(S(n).id) !== null) n = eventParentNode(n); inputView = windowOf(S(n)) ?? win; return n; };
 let inputView = win;
 /** Events are made in the realm of the window that gets them. */
 const inputEvent = (C, type, init) => (inputView === win ? makeEvent(C, type, init) : S(inputView).api.event(C.name, type, init));
@@ -219,6 +219,8 @@ function userClick(target, x, y, button, p) {
 }
 /** A press moves the focus to the nearest element that can have it. */
 function focusFrom(target) {
+  const tab = tabOf(windowOf(S(target)) ?? win);
+  if (tab !== (X.focusTab ?? X.tab)) switchTab(tab);
   for (let n = target; n !== null; n = eventParentNode(n)) {
     const s = S(n);
     // (A host that hands the focus on does it for a press anywhere on it; a slot has no place of its own.)
@@ -227,7 +229,7 @@ function focusFrom(target) {
     if (s.k === ELEMENT && canFocus(s)) { focusElement(s); return; }
     if (s.k === ELEMENT && s.local === 'label' && s.ns === HTML) return;
   }
-  focusElement(null, docState(S(target)));
+  focusElement(null, docState(S(target)), true);
 }
 
 /** Can a listener on the event's way stop it? (Touch Events, "cancelability": only non-passive ones count.) */
@@ -418,12 +420,34 @@ function focusOrder(ids, at) {
 /** Closed popovers and dialogs are not shown. */
 const hidden = (s) => s.ns === HTML && ((popoverType(s) !== null && !s.pop && !(s.local === 'dialog' && hAttr(s.id, 'open') !== null)) || (s.local === 'dialog' && hAttr(s.id, 'open') === null && !s.pop));
 function moveFocus(step) {
-  const doc = X.focused ?? S(document), modal = doc.topLayer?.findLast((x) => x.modal), list = focusOrder(modal ? [modal.id] : hChildren(doc.id), doc.active);
-  if (list.length === 0) return;
-  // What had the focus cannot have it now: on from where it was.
-  if (!doc.active && doc.lastAt && connected(doc.lastAt)) { const k = list.findIndex((x) => hOrder(doc.lastAt.id, x.id) === -1); focusElement(step > 0 ? list[k < 0 ? 0 : k] : list[(k < 0 ? list.length : k || list.length) - 1]); return; }
-  const i = list.indexOf((X.focused ?? S(document)).active);
-  focusElement(list[i < 0 ? (step > 0 ? 0 : list.length - 1) : (i + step + list.length) % list.length]);
+  let d = focusedDoc(), from = d.active, after = !d.active && d.lastAt && connected(d.lastAt) ? d.lastAt : null;
+  // (Through the frames: into the ones on the way, out of one at its end.)
+  for (let hops = 0; hops < 100; hops++) {
+    const modal = d.topLayer?.findLast((x) => x.modal), list = focusOrder(modal ? [modal.id] : hChildren(d.id), from);
+    let i;
+    if (from && !list.includes(from)) after = from;
+    // What had the focus cannot have it now: on from where it was.
+    if (after) { const k = list.findIndex((x) => hOrder(after.id, x.id) === -1); i = step > 0 ? (k < 0 ? list.length : k) : (k < 0 ? list.length : k) - 1; } else { i = from ? list.indexOf(from) : -1; i = i < 0 ? (step > 0 ? 0 : list.length - 1) : i + step; }
+    from = after = null;
+    const to = list[i];
+    if (to === undefined) {
+      const f = frameOf(d);
+      if (f && f.k === ELEMENT) { d = docState(f); from = f; continue; }
+      if (list.length === 0 || hops > 50) return;
+      // At the end of the page: from its other end again.
+      hops = Math.max(hops, 50);
+      const first = step > 0 ? list[0] : list[list.length - 1];
+      if (!(first.frame && !S(first.frame).dead)) { focusElement(first); return; }
+      d = S(S(first.frame).api.document);
+      continue;
+    }
+    if (to.frame && !S(to.frame).dead) {
+      const inner = S(S(to.frame).api.document);
+      if (focusOrder(hChildren(inner.id), null).length > 0) { d = inner; continue; }
+    }
+    focusElement(to);
+    return;
+  }
 }
 
 const userPressed = (w) => { S(w).pressed = true; X.pressedAt = hNow(); X.pressedIn = w; X.everByUser = true; X.presses = (X.presses ?? 0) + 1; for (const x of X.windows) if (S(x).closers && !S(x).dead && topOf(x) === topOf(w)) S(x).api.closersPressed(); };
@@ -441,7 +465,7 @@ if (!frame) {
   // Only for our test runner: the same input, asked for by a test page.
   // (What is inside a frame is under the pointer, not the frame.)
   const under = (f) => (type, node, ...a) => { for (let s; node && branded(node) && (s = S(node)).frame && !s.tab && !s.api && !S(s.frame).dead; ) { const d = S(s.frame).api.document; node = d.body ?? d.documentElement ?? d; } return f(type, node, ...a); };
-  hOn('testInput', () => { X.testInput = { mouse: timed(under(inputMouse)), touch: timed(under(inputTouch)), wheel: inputWheel, key: timed(inputKey) }; oDefine(win, '__intrare', { value: X.testInput }); });
+  hOn('testInput', () => { X.testInput = { mouse: timed(under(inputMouse)), touch: timed(under(inputTouch)), wheel: inputWheel, key: timed((...a) => { const t = tabOf(caller() ?? win); if (t && t !== (X.focusTab ?? X.tab)) switchTab(t); return inputKey(...a); }) }; oDefine(win, '__intrare', { value: X.testInput }); });
 }
 if (frame && !frame.worker && X.testInput) {
   oDefine(win, '__intrare', { value: X.testInput });

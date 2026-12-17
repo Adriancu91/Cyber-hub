@@ -603,7 +603,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     matchMedia,
     alert(t) { if (X.input) X.input.shown ??= hNow(); hLog(`[alert] ${t === undefined ? '' : str(t)}`); }, confirm() { return false; }, prompt() { return null; },
     scroll(...a) { return scrollPage(a, false); }, scrollTo(...a) { return scrollPage(a, false); }, scrollBy(...a) { return scrollPage(a, true); },
-    focus() {}, blur() {}, close() { const t = S(win).tab; if (t && t.tab) closeTab(t); }, stop() { if (!S(win).dead) stopLoading(win); }, print() {}, moveTo() {}, moveBy() {}, resizeTo() {}, resizeBy() {},
+    focus() { focusWindow(win, caller()); }, blur() {}, close() { const t = S(win).tab; if (t && t.tab) closeTab(t); }, stop() { if (!S(win).dead) stopLoading(win); }, print() {}, moveTo() {}, moveBy() {}, resizeTo() {}, resizeBy() {},
     open(url = '', target = '_blank', features = '') { return openWindow(usv(url), str(target), strNullEmpty(features)); },
     postMessage(message, target, transfer) {
       if (arguments.length < 1) few(1, arguments.length);
@@ -619,6 +619,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
         dispatch(S(win), win, e);
       }, 0, false, []);
     },
+    find(string = '', caseSensitive = false, backwards = false, wrap = false, wholeWord = false, searchInFrames = false, showDialog = false) { return S(win).dead ? false : findText(str(string), !!caseSensitive, !!backwards, !!wrap); },
     fetch,
     structuredClone(v, options = undefined) { if (arguments.length < 1) few(1, arguments.length); return receiveMessage(cloneMessage(v, { transfer: dict(options).transfer })).data; },
     btoa(text) { if (arguments.length < 1) few(1, arguments.length); const t = str(text); for (let i = 0; i < t.length; i++) if (t.charCodeAt(i) > 255) fail('InvalidCharacterError', 'Only Latin-1 text'); return Uint8Array.from(t, (c) => c.charCodeAt(0)).toBase64(); },
@@ -637,7 +638,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   // What this window is for scripts (`S(win).outer`).
   let me = win;
   Object.assign(S(win).api, {
-    media: (q) => matchMedia(q).matches, standsFor: (w) => { me = w; }, setTimeout: functions.setTimeout, setInterval: functions.setInterval, post: functions.postMessage, close: functions.close, closed: () => S(win).dead || !!S(win).tab?.closing,
+    media: (q) => matchMedia(q).matches, standsFor: (w) => { me = w; }, focus: functions.focus, setTimeout: functions.setTimeout, setInterval: functions.setInterval, post: functions.postMessage, close: functions.close, closed: () => S(win).dead || !!S(win).tab?.closing,
     opener: () => { const o = tabHolder(win)?.opener ?? null; return o === null || o.gone || !o.frame || S(o.frame).dead ? null : o.frame; },
     keepSession: () => { if (!originOf(S(document)).startsWith('null:')) area('session'); },
   });
