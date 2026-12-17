@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-17 09:14 · `f4e638d` · picat:  raport-lung  
+- `raport-lung`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 14s, asteptat succes (33); texte gasite 8 din 10; panica: '[  11.740] ERR   PANIC: test: raport-lung: consola nu ajunge la celelalte fire (10 randuri de asteptat)'; liniste pe serial 0s; QEMU a avut 14s de procesor; incarcarea 12.6 pe 16 nuclee
+  - - lipseste textul: 'test: raport-lung: consola ajunge la toate firele'
+  - - lipseste textul: 'TEST READY'
+  - | [  11.740] ERR   PANIC: test: raport-lung: consola nu ajunge la celelalte fire (10 randuri de asteptat)
+
 ## 2026-12-16 22:30 · `e598741` · picat:  telecomanda-reporneste  
 - `telecomanda-reporneste`:
   - [telecomanda-reporneste] ESUAT: clientul nu a vazut tot ce trebuia
