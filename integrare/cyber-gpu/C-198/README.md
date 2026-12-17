@@ -21,6 +21,13 @@ Adăugate de sesiunea 465 (16 dec 2026), din commit-ul `a6c2d12`, tot la octet:
 | `nota-OS_C-198_proba_16dec.md` | `integration/cyber-universe/C-198_proba_16dec_ram_si_ecran.md` | `2f8bf29a0e13c6543358e602d5fa14f9d8035834f64f7049938acd594b37c384` |
 | `analiza_C-198_proba_16dec_verdict.md` | `docs/C-198_PROBA_16DEC_VERDICT.md` | `e9d941f19e4a062e600cc6df5055e35f72a64da51d4b029e950fcb1093def07e` |
 
+Adăugate de sesiunea 469 (17 dec 2026), din commit-ul `e475dbb`, tot la octet:
+
+| Fișier aici | Originalul în `cyber-gpu` | SHA-256 |
+|---|---|---|
+| `nota-OS_C-198_1.9_bucati_prin_ram.md` | `integration/cyber-universe/C-198_1.9_bucati_prin_ram.md` | `c73f0b6d1873876a62b771037c340a31544672c4f66d683df4b473cac36a0631` |
+| `analiza_C-198_1.9.md` | `docs/C-198_1.9_BUCATI_PRIN_RAM.md` | `36a3c18dbfa94878555461215447b6edf5f6a81e388e7fc01563d533ea72ecfc` |
+
 Cititorii mecanici (`c198_lot::judge`, `c198_ecran::judge`, `c198_noapte::judge`) rămân în `cyber-gpu`, crate-ul
 `nvidia-ga104`; verdictul îl dă sesiunea Cyber-GPU când raportul e copiat întreg în `rezultate/os-automat/<data>/`.
 Predările vechi (`snapshot/`, 21 nov) nu sunt aduse la zi aici.
