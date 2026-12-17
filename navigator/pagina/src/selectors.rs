@@ -84,7 +84,7 @@ enum Simple {
 /// Pseudo-classes that depend on the user or the screen: known, not matched from scripts yet.
 const QUIET: &[&str] = &[
     "target-within", "visited", "default", "indeterminate",
-    "in-range", "out-of-range", "user-valid", "user-invalid", "autofill", "picture-in-picture",
+    "autofill", "picture-in-picture",
     "playing", "paused", "seeking", "buffering", "stalled", "muted", "volume-locked", "current", "past", "future", "host", "before", "after",
     "first-line", "first-letter", "blank", "local-link", "active-view-transition",
 ];
@@ -524,8 +524,7 @@ impl Parser {
             "modal" => Simple::Mark("modal".into()),
             "fullscreen" => Simple::Mark("fullscreen".into()),
             "open" => Simple::Open,
-            "valid" => Simple::Mark("valid".into()),
-            "invalid" => Simple::Mark("invalid".into()),
+            "valid" | "invalid" | "in-range" | "out-of-range" | "user-valid" | "user-invalid" => Simple::Mark(n.as_str().into()),
             n if QUIET.contains(&n) || n.starts_with("-webkit-autofill") => Simple::Never,
             _ => return Err(()),
         };

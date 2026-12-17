@@ -175,8 +175,9 @@ function inputMouse(type, node, x, y, button) {
     if (clicked.target === t && now - clicked.time < 500) clicked.count++; else clicked.count = 1;
     clicked.time = now; clicked.target = t;
     p.downs.set(button, ancestors(t));
-    hFull('pressed', ...p.downs.get(button).filter((n) => S(n).k === ELEMENT).map((n) => S(n).id));
-    if (!p.quiet && sendInput(MouseEvent, 'mousedown', t, at.x, at.y, { button, detail: clicked.count }) && button === 0) focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t);
+    // (What a label is for looks pressed with it.)
+    hFull('pressed', ...p.downs.get(button).filter((n) => S(n).k === ELEMENT).flatMap((n) => { const c = S(n).local === 'label' && S(n).ns === HTML ? n.control : null; return c ? [S(n).id, S(c).id] : [S(n).id]; }));
+    if (!p.quiet && sendInput(MouseEvent, 'mousedown', t, at.x, at.y, { button, detail: clicked.count }) && button === 0) { focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) pickLine(t, at.y); }
     return true;
   }
   p.buttons &= ~bit;
@@ -313,7 +314,9 @@ function inputKey(type, key, code) {
   const fire = (name, extra = {}) => { const t = target(), n = keyCodeOf(key); return dispatch(S(t), t, inputEvent(KeyboardEvent, name, { bubbles: true, cancelable: true, composed: true, view: inputView, key, code, keyCode: n, which: n, ...held, ...extra })); };
   if (type === 'up') {
     const t = target(), go = fire('keyup');
-    if (go && key === ' ' && ['button', 'input', 'summary'].includes(S(t).local) && !isEditable(S(t))) clickElement(S(t));
+    const pressed = X.spaceOn; X.spaceOn = undefined;
+    if (pressed) hFull('pressed');
+    if (go && key === ' ' && pressed === S(t) && ['button', 'input', 'summary'].includes(S(t).local) && !isEditable(S(t))) clickElement(S(t));
     return go;
   }
   if (!fire('keydown')) return false;
@@ -324,6 +327,7 @@ function inputKey(type, key, code) {
   // (Behind an open dialog nothing has the focus: the key still closes it.)
   if (key === 'Escape') { closeTop(d); return true; }
   if (!branded(t) || S(t).k !== ELEMENT) return true;
+  if (key === ' ' && ['button', 'input', 'summary'].includes(S(t).local) && S(t).ns === HTML && !isEditable(S(t))) { X.spaceOn = S(t); if (!isDisabled(S(t))) { hFull('pressed', ...ancestors(t).filter((x) => S(x).k === ELEMENT).map((x) => S(x).id)); } }
   keyDefault(S(t), t, key);
   return true;
 }
@@ -343,28 +347,40 @@ function keyDefault(s, self, key) {
       return;
     }
   }
+  const arrow = key.startsWith('Arrow');
+  if (arrow && arrowKey(s, key)) return;
+  if ((arrow || key === 'Home' || key === 'End') && s.ns === HTML && (s.local === 'textarea' || (s.local === 'input' && TEXT_TYPES.has(inputType(s)))) && !isDisabled(s)) { moveCaret(s, self, key); return; }
+  if (s.local === 'select' && s.ns === HTML && key.length === 1 && key !== ' ' && !isDisabled(s)) { typeLine(s, key); return; }
   if (!isEditable(s)) return;
-  const value = self.value, [a, b] = s.selection ?? [value.length, value.length];
+  const number = s.local === 'input' && inputType(s) === 'number', value = s.raw ?? self.value;
+  const [a, b] = s.selection ?? [value.length, value.length];
   let next, at, kind, data = null;
   if (key.length === 1 || key === 'Enter') { data = key === 'Enter' ? null : key; kind = key === 'Enter' ? 'insertLineBreak' : 'insertText'; next = value.slice(0, a) + (data ?? '\n') + value.slice(b); at = a + 1; }
   else if (key === 'Backspace') { if (a === b && a === 0) return; const from = a === b ? a - 1 : a; kind = 'deleteContentBackward'; next = value.slice(0, from) + value.slice(b); at = from; }
   else if (key === 'Delete') { if (a === b && b === value.length) return; kind = 'deleteContentForward'; next = value.slice(0, a) + value.slice(a === b ? b + 1 : b); at = a; }
-  else if (key === 'ArrowLeft' || key === 'ArrowRight' || key === 'Home' || key === 'End') {
-    const to = { ArrowLeft: Math.max(0, a - 1), ArrowRight: Math.min(value.length, b + 1), Home: 0, End: value.length }[key];
-    s.selection = [to, to]; return;
-  } else return;
-  const max = parseInt(hAttr(s.id, 'maxlength'), 10);
+  else return;
+  const max = number ? -1 : parseInt(hAttr(s.id, 'maxlength'), 10);
+  // What cannot be a part of a number is not taken.
+  if (number && data !== null && !/^[-+]?\d*\.?\d*(?:[eE][-+]?\d*)?$/.test(next)) return;
   if (data !== null && max >= 0 && next.length > max) return;
   if (!dispatch(s, self, inputEvent(InputEvent, 'beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: kind, data }))) return;
   if (s.typedFrom === undefined) s.typedFrom = value;
-  s.value = next; s.typed = true; s.selection = [at, at]; showField(s);
+  if (s.local === 'input') { s.value = sanitize(s, next); s.raw = s.value === next ? undefined : next; if (number) { if (s.value === '' && /^-?\d+\.$/.test(next)) s.value = next.slice(0, -1); s.badInput = next !== '' && s.value === ''; } } else s.value = next;
+  s.typed = true; s.selection = [at, at]; showField(s);
   dispatch(s, self, inputEvent(InputEvent, 'input', { bubbles: true, composed: true, inputType: kind, data }));
+}
+/** The arrows move the place where the user writes; with Shift they stretch the selection. */
+function moveCaret(s, self, key) {
+  const n = self.value.length, [a, b, dir] = selectionOf(s), back = key === 'ArrowLeft' || key === 'Home' || key === 'ArrowUp', from = dir === 'backward' ? a : b, fixed = dir === 'backward' ? b : a;
+  const to = { ArrowLeft: Math.max(0, from - 1), ArrowRight: Math.min(n, from + 1), Home: 0, End: n, ArrowUp: 0, ArrowDown: n }[key];
+  if (held.shiftKey) setSelection(s, Math.min(fixed, to), Math.max(fixed, to), to < fixed ? 'backward' : 'forward');
+  else if (a !== b && key.length > 7) setSelection(s, back ? a : b, back ? a : b, 'none'); else setSelection(s, to, to, 'none');
 }
 /** `change` comes once, when the user leaves the field. */
 function commitChange(s) {
   if (s.typedFrom === undefined) return;
   const from = s.typedFrom;
-  s.typedFrom = undefined;
+  s.typedFrom = undefined; s.used = true;
   if (from !== s.self.value) dispatch(s, s.self, inputEvent(Event, 'change', { bubbles: true }));
 }
 /** "Sequential focus navigation": what Tab goes through in one scope (a document, a shadow tree, what a slot shows). */
@@ -383,6 +399,7 @@ function focusOrder(ids, at) {
       if (!(t < 0)) items.push([t > 0 ? t : Infinity, [], () => focusOrder(shown.length ? shown : hChildren(id), at)]);
       return;
     }
+    if (s !== at && s.local === 'input' && s.ns === HTML && inputType(s) === 'radio' && !isDisabled(s) && !radioStop(s)) return;
     if (t >= 0 || (Number.isNaN(t) && focusable(s))) items.push([t > 0 ? t : Infinity, [s], null]);
     for (const c of hChildren(id)) look(c);
   };

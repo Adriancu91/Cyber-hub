@@ -274,11 +274,15 @@ eventClass('PopStateEvent', Event, [['state', 'any', null], ['hasUAVisualTransit
 eventClass('PageTransitionEvent', Event, [['persisted', 'bool', false]]);
 eventClass('ProgressEvent', Event, [['lengthComputable', 'bool', false], ['loaded', 'double', 0], ['total', 'double', 0]]);
 eventSpecs.get(eventClass('PromiseRejectionEvent', Event, [['promise', 'any', undefined], ['reason', 'any', undefined]])).needs = 'promise';
-eventClass('SubmitEvent', Event, [['submitter', 'any', null]]);
+eventSpecs.get(eventClass('SubmitEvent', Event, [['submitter', 'any', null]])).convert.submitter = (v) => { if (v !== null && !(v instanceof win.HTMLElement)) throw new TypeError('not an HTMLElement'); return v; };
 eventClass('CloseEvent', Event, [['wasClean', 'bool', false], ['code', 'ushort', 0], ['reason', 'str', '']]);
 eventClass('AnimationEvent', Event, [['animationName', 'str', ''], ['elapsedTime', 'double', 0], ['pseudoElement', 'str', '']]);
 eventClass('TransitionEvent', Event, [['propertyName', 'str', ''], ['elapsedTime', 'double', 0], ['pseudoElement', 'str', '']]);
-eventClass('FormDataEvent', Event, [['formData', 'any', null]]);
+{
+  const spec = eventSpecs.get(eventClass('FormDataEvent', Event, [['formData', 'any', undefined]]));
+  spec.needs = 'formData';
+  spec.convert.formData = (v) => { if (!(v instanceof FormData)) throw new TypeError('not a FormData'); return v; };
+}
 eventClass('ToggleEvent', Event, [['oldState', 'str', ''], ['newState', 'str', ''], ['source', 'element', null]]);
 const BeforeUnloadEvent = eventClass('BeforeUnloadEvent', Event, []);
 oDefine(BeforeUnloadEvent.prototype, 'returnValue', {

@@ -320,7 +320,9 @@ fn joined(a: f64, b: f64) -> f64 {
 impl Work<'_> {
     fn style(&mut self, el: Node, up: &Style) -> Style {
         let mut p = self.t.all_props(el, &self.sheets);
-        let name: Rc<str> = self.t.local_name(el).into();
+        // (A picture that is a button has the shape of a picture.)
+        let picture = self.t.local_name(el) == "input" && self.t.attr_text(el, "type").is_some_and(|t| t.eq_ignore_ascii_case("image"));
+        let name: Rc<str> = if picture { "img" } else { self.t.local_name(el) }.into();
         let one = |p: &Props, k: &str| p.get(k).cloned().filter(|v| v != "inherit" && v != "unset").or_else(|| if p.contains_key(k) { None } else { own(&name, k).map(String::from) });
         let size = one(&p, "font-size").and_then(|v| match v.as_str() {
             "medium" | "initial" => Some(16.0),

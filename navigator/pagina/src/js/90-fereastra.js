@@ -660,7 +660,7 @@ constructorFor('Option', ([text = '', value, defaultSelected = false, selected =
   if (text !== '') e.appendChild(document.createTextNode(text));
   if (value !== undefined) e.setAttribute('value', value);
   if (defaultSelected) e.setAttribute('selected', '');
-  e.selected = selected;
+  S(e).selected = !!selected;
   return e;
 }, 'option');
 
@@ -756,6 +756,7 @@ function pageState(id, state) {
     fireOn(d.self, 'readystatechange');
   } else if (state === 'loaded') {
     if (w && !S(w).dead) S(w).api.time('domContentLoadedEventStart');
+    if (hByTags(d.id, 'input select textarea').length) { X.validTold = true; freshFields(d, ':valid'); }
     fireOn(d.self, 'DOMContentLoaded', { bubbles: true });
     if (w && !S(w).dead) S(w).api.time('domContentLoadedEventEnd');
     if (w && !S(w).dead) addTimer(() => firstFocus(d), 0, false, []);
