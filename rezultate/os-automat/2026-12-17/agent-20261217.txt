@@ -433,3 +433,34 @@ Jurnalul testului se scrie in `/disk/raport/gpu-jurnal-054.txt`.
 
 Nu apar erori sau avertismente noi.
 
+2026-12-17 20:56 tura 111
+**Acum ruleaza:** lista automata, pasul 5 din 6: un test pe placa video, programat pentru 72.819 pasi. Calculatorul e pornit de circa 3 ore si 53 de minute.
+
+**Cifre:** jurnalul nu arata inca pasul curent, viteza, pierderile sau temperatura. Memorie: circa 5,2 GB folositi, circa 122,5 GB liberi.
+
+**Placa video:** primeste de lucru in mod repetat, la cateva sutimi de secunda.
+
+**Retea:** conectata la 100 Mb/s, fara probleme.
+
+**Abateri:** niciuna. Nu sunt erori sau avertismente, doar mesaje obisnuite. Testul 5/6 nu s-a terminat inca, iar pasul 6 urmeaza.
+
+2026-12-17 21:07 tura 116
+**Ce ruleaza:** lista automata, pasul 5 din 6: testul placii video (adunare Q8, lot 6, 72819 pasi tinta). Calculatorul e pornit de circa 4 ore si 3 minute. Nu ruleaza nicio lucrare din /usb/lucrari.
+
+**Placa video:** 66,4 °C, la putere maxima (P0), nucleul la 1920 MHz si memoria la 9501 MHz. Nucleul e incarcat 100, memoria 75. Consuma circa 280 W din limita de 290 W.
+
+**Incetinire:** placa raporteaza un motiv de incetinire (masca 0x4), dar nu e de la temperatura.
+
+**Memoria calculatorului:** 5,2 GiB folositi si circa 122,5 GiB liberi. Reteaua e conectata (100 Mb/s).
+
+**Abateri:** nicio eroare sau avertisment. Jurnalul nu arata inca pasii parcursi, viteza sau pierderile testului, iar testul nu s-a terminat.
+
+2026-12-17 21:17 tura 121
+**Ce ruleaza:** lista automata este la pasul 5 din 6, un test pe placa video care are de facut 72.819 pasi, in loturi de cate 6. Calculatorul e pornit de aproximativ 4 ore si 14 minute. In folderul de lucrari nu e nimic programat.
+
+**Cifre:** memoria folosita e de circa 5,2 GB, iar libera de circa 122 GB. Reteaua merge la 100 Mb/s. Jurnalul nu arata cati pasi s-au facut pana acum si nici viteza, pierderile sau temperatura.
+
+**Jurnal:** placa video primeste la nesfarsit aceleasi comenzi de rutina, fara erori. La 15212 s, asistentul GitHub (gh-ia) a cerut cheia de acces GitHub. Un proces intern (firul 140) s-a terminat normal.
+
+**Abateri:** nicio eroare si niciun avertisment. Testul 5/6 nu s-a terminat inca.
+
