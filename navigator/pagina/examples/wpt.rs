@@ -71,6 +71,10 @@ const VENDOR: &str = r#"
   d.send_keys = async (el, keys) => { await soon(); el.focus(); for (const c of keys) { key('down', c); key('up', c); } await tick(); };
   d.delete_all_cookies = async () => { console.log('@!cookies'); await tick(); };
   d.set_permission = async (p) => { console.log(`@!permission ${p.descriptor.name} ${p.state}`); await tick(); };
+  // (A part of WebDriver BiDi: the place of the user and what he allows.)
+  d.bidi ??= {};
+  d.bidi.permissions = { set_permission: (p) => d.set_permission(p) };
+  d.bidi.emulation = { set_geolocation_override: async (p) => { const c = p.coordinates; console.log('@!place ' + (c ? [c.latitude, c.longitude, c.accuracy ?? 1, c.altitude, c.altitudeAccuracy, c.heading, c.speed].map((x) => x ?? 'NaN').join(' ') : p.error ? 'nu' : '')); await tick(); } };
   d.get_all_cookies = async () => { console.log('@!jar'); await tick(); return window.__jar; };
   d.get_named_cookie = async (name) => (await d.get_all_cookies()).find((c) => c.name === name) ?? null;
   d.action_sequence = async (sources) => {
@@ -576,6 +580,15 @@ fn one(t: &str) {
                         page.page_mut().world.permissions.insert(name.into(), ["denied", "prompt", "granted"].iter().position(|x| *x == state).unwrap_or(0) as u8);
                         page.permissions_changed();
                     }
+                }
+                None if l.starts_with("@!place") => {
+                    let x: Vec<f64> = l.split(' ').skip(1).filter_map(|x| x.parse().ok()).collect();
+                    page.page_mut().world.place = match x[..] {
+                        [latitude, longitude, accuracy, altitude, altitude_accuracy, heading, speed] => cyber_pagina::Whereabouts::At(cyber_pagina::Place { latitude, longitude, accuracy, altitude, altitude_accuracy, heading, speed, time: f64::NAN }),
+                        _ if l.ends_with("nu") => cyber_pagina::Whereabouts::Unknown,
+                        _ => cyber_pagina::Whereabouts::Later,
+                    };
+                    page.place_changed();
                 }
                 None => println!("{l}"),
             }

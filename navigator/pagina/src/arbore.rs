@@ -73,6 +73,8 @@ pub struct World {
     pub caught: bool,
     /// What the user has said about the permissions asked for (the others: to be asked).
     pub permissions: alloc::collections::BTreeMap<String, u8>,
+    /// Where the user is (`navigator.geolocation`).
+    pub place: Whereabouts,
     /// Exchanges that wait for their answer (the test gives it with `Page::response`).
     pub requests: Vec<Request>,
     /// The requests whose answer is not wanted any more.
@@ -493,6 +495,12 @@ impl Pagina for Arbore {
         self.world.permissions.get(name).copied().unwrap_or(1)
     }
     fn notify(&mut self, _origin: &str, _title: &str, _body: &str, _icon: &str, _tag: &str) -> bool {
+        true
+    }
+    fn place(&mut self, _precise: bool) -> Whereabouts {
+        self.world.place
+    }
+    fn share(&mut self, _title: &str, _text: &str, _url: &str, _files: u32) -> bool {
         true
     }
     fn can_fullscreen(&self) -> bool {

@@ -70,6 +70,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/87-vtt.js"),
     include_str!("js/87-sursa-media.js"),
     include_str!("js/93-marunte.js"),
+    include_str!("js/93-omul.js"),
     include_str!("js/94-nefolosite.js"),
     include_str!("js/94-scris.js"),
     include_str!("js/94-tras.js"),
@@ -1127,6 +1128,33 @@ impl<P: Pagina + 'static> Bridge<P> {
                     1 => "prompt",
                     _ => "granted",
                 }),
+                "place" => match p.place(flag(a, 1)) {
+                    Whereabouts::Later => V::Undefined,
+                    Whereabouts::Unknown => V::Null,
+                    Whereabouts::At(x) => V::List([x.latitude, x.longitude, x.accuracy, x.altitude, x.altitude_accuracy, x.heading, x.speed, x.time].into_iter().map(V::Number).collect()),
+                },
+                "awake" => {
+                    p.keep_awake(flag(a, 1));
+                    V::Undefined
+                }
+                "share" => V::Bool(p.share(text(a, 1), text(a, 2), text(a, 3), num(a, 4) as u32)),
+                "highlights" => {
+                    let (mut out, mut i) = (Vec::new(), 2);
+                    while i + 4 < a.len() {
+                        let n = num(a, i + 4) as usize;
+                        let mut h = TextHighlight { name: text(a, i).into(), kind: text(a, i + 1).into(), priority: num(a, i + 2) as i32, ranges: Vec::new() };
+                        i += 5;
+                        for _ in 0..n {
+                            if let (Some(x), Some(y)) = (node(a, i), node(a, i + 2)) {
+                                h.ranges.push((x, num(a, i + 1) as u32, y, num(a, i + 3) as u32));
+                            }
+                            i += 4;
+                        }
+                        out.push(h);
+                    }
+                    p.set_highlights(node(a, 1).unwrap_or(0), &out);
+                    V::Undefined
+                }
                 "notify" => V::Bool(p.notify(text(a, 1), text(a, 2), text(a, 3), text(a, 4), text(a, 5))),
                 _ => V::Bool(p.catch_mouse(flag(a, 1), flag(a, 2))),
             },
@@ -2356,6 +2384,13 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn mouse_by(&mut self, dx: f64, dy: f64) {
         self.engine.new_task();
         self.hook("mouseBy", &[V::Number(dx), V::Number(dy)]);
+        self.settle();
+    }
+
+    /// `Pagina::place` has something (else) to say.
+    pub fn place_changed(&mut self) {
+        self.engine.new_task();
+        self.hook("placeChanged", &[]);
         self.settle();
     }
 

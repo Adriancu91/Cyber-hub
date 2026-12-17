@@ -44,4 +44,4 @@ pub mod xml;
 pub use bridge::{Bridge, Page};
 pub use cyber_js::{HostValue, JsError, Limits, Prelude};
 pub use local::LocalData;
-pub use tree::{AttrRef, HistoryChange, Navigation, NewNode, Node, NodeKind, Pagina, ParserStop, Rect, Request, Resource, Response, SocketEvent, TextShape};
+pub use tree::{AttrRef, HistoryChange, Navigation, NewNode, Node, NodeKind, Pagina, ParserStop, Place, Rect, Request, Resource, Response, SocketEvent, TextHighlight, TextShape, Whereabouts};

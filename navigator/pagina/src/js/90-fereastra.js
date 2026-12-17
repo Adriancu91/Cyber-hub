@@ -594,8 +594,8 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
       return n;
     },
     cancelAnimationFrame(n) { timers.delete(frames.get(n | 0)); frames.delete(n | 0); },
-    requestIdleCallback(f) { if (arguments.length < 1) few(1, arguments.length); return pageTimer(addTimer(() => f({ didTimeout: false, timeRemaining: () => 10 }), 1, false, [])); },
-    cancelIdleCallback(id) { timers.delete(id | 0); },
+    requestIdleCallback(callback, options = undefined) { if (arguments.length < 1) few(1, arguments.length); if (typeof callback !== 'function') throw new TypeError('not a function'); const { timeout } = dict(options); return S(win).dead ? 0 : askIdle(callback, timeout === undefined ? 0 : timeout >>> 0); },
+    cancelIdleCallback(handle) { if (arguments.length < 1) few(1, arguments.length); quiet_.delete(handle >>> 0); },
     queueMicrotask(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); microtask(() => { try { f(); } catch (x) { reportException(x, homeOf(f)); } }); },
     reportError(e) { if (arguments.length < 1) few(1, arguments.length); reportException(e, win, newRealm.where(e, true)); },
     getComputedStyle(el) { if (arguments.length < 1) few(1, arguments.length); const s = E(el); if (!computed.has(s)) computed.set(s, styleObject({ computed: s })); return computed.get(s); },

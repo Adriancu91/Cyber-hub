@@ -186,6 +186,40 @@ pub(crate) fn guess_text(font: &str, text: &str, letter: f64, word: f64) -> Text
     TextShape { width, ascent: size * 0.9, descent: size * 0.25, outline: Vec::new() }
 }
 
+/// Where the user is, as far as the system knows. What is not known is NaN.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Place {
+    /// Degrees (WGS 84).
+    pub latitude: f64,
+    pub longitude: f64,
+    /// Metres.
+    pub accuracy: f64,
+    pub altitude: f64,
+    pub altitude_accuracy: f64,
+    /// Degrees from north, and metres a second.
+    pub heading: f64,
+    pub speed: f64,
+    /// Milliseconds since 1970; NaN = now.
+    pub time: f64,
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub enum Whereabouts {
+    At(Place),
+    Unknown,
+    #[default]
+    Later,
+}
+
+/// A named piece of text with a colour of its own: ranges as (node, offset, node, offset).
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextHighlight {
+    pub name: String,
+    /// "highlight", "spelling-error", "grammar-error".
+    pub kind: String,
+    pub priority: i32,
+    pub ranges: Vec<(Node, u32, Node, u32)>,
+}
+
 pub trait Pagina {
     // ---- reading the tree
     /// The document shown in this page.
@@ -389,6 +423,21 @@ pub trait Pagina {
     fn notify(&mut self, _origin: &str, _title: &str, _body: &str, _icon: &str, _tag: &str) -> bool {
         false
     }
+    /// Where the user is (`navigator.geolocation`; asked only when he has allowed the site). `precise` = with the best
+    /// means. `Later` = not known yet: call `Page::place_changed` when it is, and whenever it changes.
+    fn place(&mut self, _precise: bool) -> Whereabouts {
+        Whereabouts::Unknown
+    }
+    /// The screen has to stay lit (`true`), or may go dark again.
+    fn keep_awake(&mut self, _on: bool) {}
+    /// The page gives something to another program (`navigator.share`): title, text, address, how many files. `false` = the
+    /// user has given it up, or there is nobody to give it to.
+    fn share(&mut self, _title: &str, _text: &str, _url: &str, _files: u32) -> bool {
+        false
+    }
+    /// The pieces of text of a document that are coloured by name (`CSS.highlights`, styled by `::highlight(name)`), all of
+    /// them, each time something has changed; those with a higher priority (then the later ones) lie above.
+    fn set_highlights(&mut self, _doc: Node, _all: &[TextHighlight]) {}
     /// What the clipboard of the system holds: (MIME type, bytes), the best form first. `None` = the host has none of its own
     /// (the pages of this engine then share one between them). Types: `text/plain` (UTF-8), `text/html`, `image/png`,
     /// `image/svg+xml`, `web …` (kept between pages only).

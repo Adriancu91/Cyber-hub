@@ -1345,3 +1345,25 @@ fn a_page_that_navigates_by_itself() {
     later(&mut p);
     assert_eq!(lines(&mut p), ["push /a /a", "gata", "2 1 1 2", "eroare AbortError: The navigation was given up", "AbortError", "/a", "push /c /c", "gata", "https://exemplu.ro/c true", "push /d /d", "eroare Error: rău", "rău", "traverse /pagina.html /pagina.html", "gata", "/pagina.html true true", "InvalidStateError"]);
 }
+
+/// Cookies by name, tasks by priority, compressed streams, Escape for what the page has drawn, the place of the user, coloured text.
+#[test]
+fn small_things_sites_look_for() {
+    let mut p = open("<p id=a>unu doi</p><script>const log = (...a) => console.log(...a); (async () => {\
+        cookieStore.onchange = (e) => log('schimbat', e.changed.map((c) => `${c.name}=${c.value}`) + '', e.deleted.map((c) => c.name) + '');\
+        await cookieStore.set('x', '1'); log((await cookieStore.get('x'))?.value, document.cookie, await cookieStore.get('nu')); await cookieStore.set({ name: 'y', value: 'a;b' }).catch((e) => log(e.name));\
+        const order = []; await Promise.all([['c', 'background'], ['b', 'user-visible'], ['a', 'user-blocking']].map(([n, priority]) => scheduler.postTask(() => order.push(n), { priority }))); log(order + '');\
+        const t = 'ăîșț '.repeat(999); for (const f of ['gzip', 'deflate', 'deflate-raw']) { const z = await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream(f))).blob(); log(z.size < 200, await new Response(z.stream().pipeThrough(new DecompressionStream(f))).text() === t); }\
+        await new Response(new Blob(['nu e gzip']).stream().pipeThrough(new DecompressionStream('gzip'))).text().catch((e) => log(e.name));\
+        const w = new CloseWatcher(); w.onclose = () => log('închis');\
+        navigator.geolocation.getCurrentPosition(() => log('?'), (e) => log('loc', e.code), { timeout: 20 });\
+        const r = new Range(); r.setStart(a.firstChild, 0); r.setEnd(a.firstChild, 3); CSS.highlights.set('cuvânt', new Highlight(r)); log(CSS.highlights.size, [...CSS.highlights.get('cuvânt')][0] + ''); })()</script>");
+    for _ in 0..3 {
+        later(&mut p);
+    }
+    p.key(true, "Escape", "Escape");
+    later(&mut p);
+    let mut l = lines(&mut p);
+    l.retain(|x| !x.starts_with("schimbat"));
+    assert_eq!(l, ["1 x=1 null", "TypeError", "a,b,c", "true true", "true true", "true true", "TypeError", "1 unu", "loc 3", "închis"]);
+}
