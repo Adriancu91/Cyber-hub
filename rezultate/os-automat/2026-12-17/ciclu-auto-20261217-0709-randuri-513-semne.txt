@@ -1,0 +1,8 @@
+2026-12-17 07:09:00: randurile rularii, scrise inainte de eliberarea memoriei (P6-507), pe discul propriu: /disk/raport/ciclu-auto-20261217-0709-randuri-513.txt (3191 randuri, 548037 octeti, 10 ms); urmeaza copia pe stick
+2026-12-17 07:09:01: #513: randurile rularii, scrise inainte de eliberarea memoriei (P6-507), pe discul propriu: /disk/raport/ciclu-auto-20261217-0709-randuri-513.txt (3191 randuri, 548037 octeti, 10 ms); copia pe stick: /usb/raport/ciclu-auto-20261217-0709-randuri-513.txt (570 ms)
+2026-12-17 07:09:01: #513: rezumatul gata (3192 randuri); eliberez memoria pasilor
+2026-12-17 07:09:01: #513: memoria pasilor eliberata; heap 298 / 4645 MiB; opresc lantul placii
+2026-12-17 07:09:07: lantul placii inchis; scriu 3276 randuri in jurnalul nucleului (P6-506)
+2026-12-17 07:09:08: cele 3276 randuri scrise in 960 ms (ecranul mutat de 202 ori); urmeaza raportul programului
+2026-12-17 07:09:09: test-placa nr. 1: testul s-a intors (kronos: lant: gpu0: rezultat lant: toti pasii au trecut (445576 scrieri); kronos: PE PLACA: 16 simboluri, fiecare comparat in nucleu cu procesorul (dupa placa, motorul rapid al OS-ului) (lantul intreg + textul in 1773550 ms); antrenare mini pe placa (arena in VRAM): TRECE (antrenarea cu arena in VRAM = oracolul); antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 cu arena in VRAM: pierderea porneste de la ln V si scade, toate numerele finite); rularea lunga (--pasi-513 20000, P6-431): 20000 / 20000 pasi, toate pierderile si normele numere: DA; pierderea medie pe ferestre de 500: prima 9.7667, ultima 9.7043); scriu copia raportului (P6-444)
+2026-12-17 07:09:14: test-placa nr. 1: copia raportului scrisa (/usb/raport/ciclu-auto-20261217-0709.txt); trimit rapoartele in hub (P6-444)
