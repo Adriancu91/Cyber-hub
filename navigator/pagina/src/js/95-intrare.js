@@ -322,7 +322,7 @@ function inputKey(type, key, code) {
     const t = target(), go = fire('keyup');
     const pressed = X.spaceOn; X.spaceOn = undefined;
     if (pressed) hFull('pressed');
-    if (go && key === ' ' && pressed === S(t) && ['button', 'input', 'summary'].includes(S(t).local) && !isEditable(S(t))) clickElement(S(t));
+    if (go && key === ' ' && pressed === S(t) && ['button', 'input', 'summary'].includes(S(t).local) && !isEditable(S(t))) clickElement(S(t), null);
     return go;
   }
   if (!fire('keydown')) return false;
@@ -345,13 +345,13 @@ function keyDefault(s, self, key) {
   if (key === 'Escape') { closeTop(docState(s)); return; }
   if (key === 'Tab') { moveFocus(held.shiftKey ? -1 : 1); return; }
   if (key === 'Enter' && s.ns === HTML) {
-    if (['button', 'a', 'summary'].includes(s.local)) { clickElement(s); return; }
+    if (['button', 'a', 'summary'].includes(s.local)) { clickElement(s, null); return; }
     if (s.local === 'input') {
       commitChange(s);
       const f = formOf(s);
       if (!f) return;
       const button = formControls(S(f)).map(wrap).find((c) => c.type === 'submit' || c.type === 'image');
-      if (button) clickElement(S(button)); else submitForm(S(f), null, true);
+      if (button) clickElement(S(button), null); else submitForm(S(f), null, true);
       return;
     }
   }
@@ -426,20 +426,22 @@ function moveFocus(step) {
   focusElement(list[i < 0 ? (step > 0 ? 0 : list.length - 1) : (i + step + list.length) % list.length]);
 }
 
-const userPressed = (w) => { X.pressedAt = hNow(); X.pressedIn = w; X.everByUser = true; X.presses = (X.presses ?? 0) + 1; for (const x of X.windows) if (S(x).closers && !S(x).dead && topOf(x) === topOf(w)) S(x).api.closersPressed(); };
+const userPressed = (w) => { S(w).pressed = true; X.pressedAt = hNow(); X.pressedIn = w; X.everByUser = true; X.presses = (X.presses ?? 0) + 1; for (const x of X.windows) if (S(x).closers && !S(x).dead && topOf(x) === topOf(w)) S(x).api.closersPressed(); };
 /** What the page does now comes from the user. */
 const byUser = (f) => (...a) => { X.byUser = X.everByUser = true; try { return f(...a); } finally { X.byUser = false; } };
+/** The page is told of it now: from here on counts how long it needs. */
+const timed = (f) => (...a) => { const was = X.input; X.input = { at: hNow(), shown: undefined }; try { return f(...a); } finally { X.input = was; } };
 if (!frame) {
-  hOn('mouse', byUser((type, node, x, y, button) => inputMouse(type, wrap(node), x, y, button)));
-  hOn('touch', byUser((type, node, x, y, id) => inputTouch(type, wrap(node), x, y, id)));
+  hOn('mouse', byUser(timed((type, node, x, y, button) => inputMouse(type, wrap(node), x, y, button))));
+  hOn('touch', byUser(timed((type, node, x, y, id) => inputTouch(type, wrap(node), x, y, id))));
   hOn('wheel', (node, x, y, dx, dy) => inputWheel(wrap(node), x, y, dx, dy));
-  hOn('key', byUser(inputKey));
+  hOn('key', byUser(timed(inputKey)));
   hOn('mouseBy', byUser((dx, dy) => { if (X.lock) inputMouse('move', null, mouse.x + dx, mouse.y + dy, 0); }));
   hOn('giveBack', (what) => { if (what === 'mouse') freeMouse(); else { const d = S(document); for (const x of [d, ...X.tabs.filter((t) => t.frame && !S(t.frame).dead).map((t) => S(S(t.frame).api.document))]) if (alive_(x)) leaveAllFull(x); } });
   // Only for our test runner: the same input, asked for by a test page.
   // (What is inside a frame is under the pointer, not the frame.)
   const under = (f) => (type, node, ...a) => { for (let s; node && branded(node) && (s = S(node)).frame && !s.tab && !s.api && !S(s.frame).dead; ) { const d = S(s.frame).api.document; node = d.body ?? d.documentElement ?? d; } return f(type, node, ...a); };
-  hOn('testInput', () => { X.testInput = { mouse: under(inputMouse), touch: under(inputTouch), wheel: inputWheel, key: inputKey }; oDefine(win, '__intrare', { value: X.testInput }); });
+  hOn('testInput', () => { X.testInput = { mouse: timed(under(inputMouse)), touch: timed(under(inputTouch)), wheel: inputWheel, key: timed(inputKey) }; oDefine(win, '__intrare', { value: X.testInput }); });
 }
 if (frame && !frame.worker && X.testInput) {
   oDefine(win, '__intrare', { value: X.testInput });

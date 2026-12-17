@@ -53,6 +53,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/88-casete.js"),
     include_str!("js/88-fonturi.js"),
     include_str!("js/89-timpi.js"),
+    include_str!("js/89-masuri.js"),
     include_str!("js/90-fereastra.js"),
     include_str!("js/92-navigare.js"),
     include_str!("js/72-socket.js"),
@@ -99,7 +100,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, crypto, pack, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn, hostOf, cleanRules, cleanParse, cleanPage, cleanOpen, cleanMore, cleanDrop, services,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn, hostOf, cleanRules, cleanParse, cleanPage, cleanOpen, cleanMore, cleanDrop, services, paintable,
 );
 
 /// The parent of a document that is in a tab of its own.
@@ -1524,6 +1525,62 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Undefined
             }
             // The elements of a tree (its root too) that a policy has to see: styles, nonces, `on…` attributes.
+            // What of a document may be something to see: node, what it is, node, … (`false`) 1 = a text with letters, 2 = a picture, 3 = a
+            // film, 4 = a canvas, 5 = a drawing (SVG), 8 = a field; (`true`) by their styles: 6 = a picture, 7 = a colour or a border.
+            Op::paintable => {
+                let styles = flag(a, 1);
+                let p = &mut self.page;
+                let (mut out, mut asked) = (Vec::new(), 0);
+                let mut x = next_in_tree(p, n, n);
+                while let Some(y) = x {
+                    x = next_in_tree(p, y, n);
+                    match p.kind(y) {
+                        Some(NodeKind::Text) if !styles => {
+                            if p.data(y).chars().any(|c| !c.is_whitespace()) {
+                                out.extend([y, 1]);
+                            }
+                        }
+                        Some(NodeKind::Element) => {
+                            let what = match p.local_name(y) {
+                                "input" | "textarea" if !attr(p, y, "type").is_some_and(|t| ["image", "hidden", "checkbox", "radio", "range", "color", "file"].iter().any(|x| t.eq_ignore_ascii_case(x))) => {
+                                    x = next_skipping(p, y, n);
+                                    8
+                                }
+                                "head" | "script" | "style" | "template" | "noscript" | "title" | "textarea" | "select" | "datalist" | "iframe" | "object" => {
+                                    x = next_skipping(p, y, n);
+                                    0
+                                }
+                                "img" | "image" => 2,
+                                "input" if attr(p, y, "type").is_some_and(|t| t.eq_ignore_ascii_case("image")) => 2,
+                                "video" => 3,
+                                "canvas" => 4,
+                                "svg" if p.first_child(y).is_some() => 5,
+                                _ => 0,
+                            };
+                            if !styles {
+                                if what != 0 {
+                                    out.extend([y, what]);
+                                }
+                                continue;
+                            }
+                            asked += 1;
+                            if asked > 2000 {
+                                break;
+                            }
+                            let mut says = |name: &str| p.computed_style(y, name).unwrap_or_default().to_ascii_lowercase();
+                            let picture = |v: &str| v.contains("url(") || v.contains("image-set(");
+                            let back = says("background-image");
+                            if picture(&back) || picture(&says("border-image-source")) || picture(&says("content")) || picture(&says("list-style-image")) {
+                                out.extend([y, 6]);
+                            } else if back.contains("gradient(") || !matches!(says("background-color").replace(' ', "").as_str(), "" | "transparent" | "rgba(0,0,0,0)") || matches!(says("border-top-style").as_str(), "solid" | "dashed" | "dotted" | "double" | "groove" | "ridge" | "inset" | "outset") {
+                                out.extend([y, 7]);
+                            }
+                        }
+                        _ => {}
+                    }
+                }
+                list(out)
+            }
             Op::underPolicy => {
                 let V::List(mut l) = self.collect(n, |p, x| p.local_name(x) == "meta" || under_policy(p, x)) else { return Ok(V::Null) };
                 let p = &self.page;

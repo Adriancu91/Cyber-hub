@@ -552,7 +552,7 @@ brand(win, {
     /** A script of the page, as text: where it comes from (else this page), its line there. */
     run(text, from = S(document).url, line = 1, tag = 0) { const r = X.running; X.running = win; X.depth++; try { newRealm.script(text, win, from, line, tag); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
     evaluate(text) { const r = X.running; X.running = win; X.compiling = true; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; X.compiling = false; } },
-    mayCompile, byDefault, optionsByDefault, installTrust, violation: tellViolation, painted: paintEntry, reportOf: newReport, later: (f) => addTimer(f, 0, false, []), beforeFrame, permissionsChanged, viewSize: () => hViewport(), pageKey: () => pageKey(),
+    mayCompile, byDefault, optionsByDefault, installTrust, violation: tellViolation, painted: frameDrawn, eventDone, moment: (at) => performanceNow(at), reportOf: newReport, later: (f) => addTimer(f, 0, false, []), beforeFrame, permissionsChanged, viewSize: () => hViewport(), pageKey: () => pageKey(),
     event: (name, type, init) => makeEvent(win[name], type, init),
     get document() { return document; },
     /** A "secure context": brought safely, like all the pages around it. A page without an address of its own is like the one that made it. */
@@ -601,7 +601,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     getComputedStyle(el) { if (arguments.length < 1) few(1, arguments.length); const s = E(el); if (!computed.has(s)) computed.set(s, styleObject({ computed: s })); return computed.get(s); },
     getSelection() { return selection; },
     matchMedia,
-    alert(t) { hLog(`[alert] ${t === undefined ? '' : str(t)}`); }, confirm() { return false; }, prompt() { return null; },
+    alert(t) { if (X.input) X.input.shown ??= hNow(); hLog(`[alert] ${t === undefined ? '' : str(t)}`); }, confirm() { return false; }, prompt() { return null; },
     scroll(...a) { return scrollPage(a, false); }, scrollTo(...a) { return scrollPage(a, false); }, scrollBy(...a) { return scrollPage(a, true); },
     focus() {}, blur() {}, close() { const t = S(win).tab; if (t && t.tab) closeTab(t); }, stop() { if (!S(win).dead) stopLoading(win); }, print() {}, moveTo() {}, moveBy() {}, resizeTo() {}, resizeBy() {},
     open(url = '', target = '_blank', features = '') { return openWindow(usv(url), str(target), strNullEmpty(features)); },
@@ -884,7 +884,7 @@ if (!frame) {
   on('state', pageState);
   on('loadSoon', (id) => { addTimer(() => hDue(id), 0, false, []); });
   on('resized', () => { for (const f of [...X.resized]) f(); });
-  on('scrolled', (id) => scrolled(id));
+  on('scrolled', (id) => { X.userScrolled = true; scrolled(id); });
   on('permissions', () => { const tell = (w) => { S(w).api.permissionsChanged(); for (const s of S(w).workers ?? []) if (s.w) tell(s.w); }; X.windows.forEach(tell); });
   on('frameOpen', openFrame);
   on('frameLoaded', frameLoaded);

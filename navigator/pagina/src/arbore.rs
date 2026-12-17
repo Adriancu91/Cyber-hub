@@ -189,6 +189,11 @@ impl Arbore {
         self.parsers.push((0, html::Parser::new(text.strip_prefix('\u{feff}').unwrap_or(text), 0, None)));
     }
 
+    /// How many changes there have been: after one, the page has to be drawn again.
+    pub fn version(&self) -> u64 {
+        self.version
+    }
+
     /// The same with only the beginning of the source; the rest: `parser_feed(0, …)`, then `Page::more`.
     pub fn open_beginning(&mut self, text: &str) {
         self.open_part(0, text.strip_prefix('\u{feff}').unwrap_or(text));

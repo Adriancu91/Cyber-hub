@@ -67,7 +67,7 @@ function attrDone(el, ns, local, old, value) {
 }
 /** Attributes that something else depends on; the others are only kept. */
 const MATTERS = { __proto__: null };
-for (const k of ['slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async', 'open', 'type', 'popover', 'popovertarget', 'commandfor', 'inert', 'nonce', 'blocking', 'media', 'width', 'height', 'data', 'classid', 'checked', 'value', 'multiple', 'min', 'max', 'step', 'alpha', 'colorspace', 'size', 'required', 'pattern', 'readonly', 'tabindex', 'contenteditable', 'hidden', 'autofocus']) MATTERS[k] = 1;
+for (const k of ['slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async', 'open', 'type', 'popover', 'popovertarget', 'commandfor', 'inert', 'nonce', 'blocking', 'media', 'width', 'height', 'data', 'classid', 'checked', 'value', 'multiple', 'min', 'max', 'step', 'alpha', 'colorspace', 'size', 'required', 'pattern', 'readonly', 'tabindex', 'contenteditable', 'hidden', 'autofocus', 'poster', 'as', 'crossorigin', 'imagesrcset', 'imagesizes']) MATTERS[k] = 1;
 // (Only for form-associated custom elements; only for `style` objects.)
 for (const k of ['disabled', 'form', 'id']) MATTERS[k] = 2;
 MATTERS.style = 3;
@@ -1674,13 +1674,15 @@ function interactive(s) {
 }
 const firstSummary = (d) => { for (const c of hChildren(S(d).id)) if (hKind(c) === ELEMENT) { const x = S(wrap(c)); if (x.local === 'summary' && x.ns === HTML) return x.self; } return null; };
 const COPIED = ['clientX', 'clientY', 'screenX', 'screenY', 'ctrlKey', 'shiftKey', 'altKey', 'metaKey', 'button', 'buttons', 'detail', 'pointerId', 'pointerType', 'isPrimary', 'width', 'height', 'pressure'];
+/** `from` = the event that has caused it, `null` = the keyboard; nothing = a script. */
 function clickElement(s, from) {
   if (isDisabled(s) || s.clicking) return;
   s.clicking = true;
   try {
     const o = from ? S(from) : null, e = makeEvent(PointerEvent, 'click', { bubbles: true, cancelable: true, composed: true, view: docState(s).view, pointerId: -1 });
     if (o && o.trusted) for (const k of COPIED) if (o[k] !== undefined) S(e)[k] = o[k];
-    S(e).trusted = !!(o && o.trusted);
+    S(e).trusted = from === null || !!(o && o.trusted);
+    if (o) S(e).passedOn = true;
     S(e).labelTarget = s.self;
     dispatch(s, s.self, e);
   } finally { s.clicking = false; }

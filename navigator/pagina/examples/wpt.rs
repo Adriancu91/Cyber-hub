@@ -563,7 +563,7 @@ fn one(t: &str) {
     let mut loads_open = 0;
     let mut lines_open: HashMap<u32, (fire_ws::Line, Source)> = HashMap::new();
     let mut froms: HashMap<String, Source> = HashMap::new();
-    let (mut painted, mut paint_at) = (false, None);
+    let (mut drawn, mut paint_at) = (None, None);
     loop {
         let lines: Vec<String> = page.page_mut().world.lines.drain(..).collect();
         for l in lines {
@@ -675,18 +675,24 @@ fn one(t: &str) {
             }
             continue;
         }
-        // There is no screen here: the page counts as drawn one frame after it may be.
-        if !painted && page.may_paint() {
-            let at = *paint_at.get_or_insert(now() + 16.0);
+        // There is no screen here: the page counts as drawn with the first frame after it has changed and may be shown.
+        let quiet = open.is_empty() && loads_open == 0 && lines_open.is_empty();
+        if drawn != Some(page.page().version()) && page.may_paint() {
+            // (What the callbacks of a frame change is drawn with it.)
+            let at = *paint_at.get_or_insert_with(|| if now() % 16.0 < 5.0 { now() } else { (now() / 16.0).floor() * 16.0 + 17.0 });
+            let due = |ms: Option<f64>| ms.is_none_or(|ms| now() + ms > at);
+            if quiet && now() < at && due(page.next_timer()) {
+                AHEAD.fetch_add((at - now()).ceil() as u64, Ordering::Relaxed);
+            }
             if now() >= at {
-                painted = true;
                 page.painted(true);
+                (drawn, paint_at) = (Some(page.page().version()), None);
+                continue;
             }
         }
         let next = page.next_timer();
         // While something is on its way, time goes by as it does.
         let wait = if next.is_some_and(|ms| ms <= 0.0) { Duration::ZERO } else { Duration::from_secs_f64(next.unwrap_or(1000.0).clamp(0.0, 1000.0) / 1000.0) };
-        let quiet = open.is_empty() && loads_open == 0 && lines_open.is_empty();
         let event = if quiet { rx.try_recv().ok() } else { rx.recv_timeout(wait).ok() };
         match event {
             Some(Event::Start(id, status, text, headers)) => {

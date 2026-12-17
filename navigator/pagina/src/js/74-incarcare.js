@@ -283,7 +283,7 @@ if (!frame) hOn('mayPaint', (doc) => !renderBlocked(doc === null ? S(document) :
 if (!frame) hOn('painted', (content) => {
   const d = S(document);
   if (!d.view || S(d.view).dead) return;
-  for (const k of content ? ['first-paint', 'first-contentful-paint'] : ['first-paint']) S(d.view).api.painted(k);
+  for (const w of [...X.windows]) if (!S(w).dead && (w === d.view || S(S(w).api.document).readyState !== 'loading' || S(S(w).api.document).self.body !== null)) S(w).api.painted(content);
 });
 
 /** What the policy wants to know of the element that asks for a file. */
@@ -362,6 +362,7 @@ function loadImage(s) {
     if (s.image !== im) { go(); return; }
     im.stop = undefined;
     const size = x.error === undefined && !NULL_BODY.has(x.status) ? hShowImage(s.id, x.url, typeOf(x.headers)?.essence ?? '', x.bytes.slice().buffer) : null;
+    im.at = performanceNow();
     im.foreign = x.type === 'opaque' || x.type === 'opaqueredirect';
     resourceLoaded(s.id, size !== null, size?.[0] ?? 0, size?.[1] ?? 0);
     go();
@@ -513,7 +514,8 @@ function otherPicture(s) {
   const stop = bringFile({ url, mode: cors === null ? 'no-cors' : 'cors', dest: 'image', credentials: credentialsOf(s, cors), doc: d, origin: originText(d), by: s.local }, (x) => {
     s.pictureStop = undefined;
     const size = x.error === undefined && !NULL_BODY.has(x.status) ? hShowImage(s.id, x.url, typeOf(x.headers)?.essence ?? '', x.bytes.slice().buffer) : null;
-    if (s.local === 'image') s.image = { done: true, broken: size === null, w: size?.[0] ?? 0, h: size?.[1] ?? 0, foreign: x.type === 'opaque', url };
+    if (s.local === 'image') s.image = { done: true, broken: size === null, w: size?.[0] ?? 0, h: size?.[1] ?? 0, foreign: x.type === 'opaque', url, at: performanceNow() };
+    if (s.local === 'video') { s.poster = { done: true, broken: size === null, w: size?.[0] ?? 0, h: size?.[1] ?? 0, url, at: performanceNow() }; X.brought = (X.brought ?? 0) + 1; }
     tell(size !== null);
     go();
   });
