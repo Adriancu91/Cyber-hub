@@ -100,3 +100,7 @@ Adus la zi: 8 dec 2026, după ședința C-190. Data din paranteză e decizia de 
 ## 2026-12-17 08:34 — Adrian: „Da la tot”
 - DA pentru proba D (3.2) cu oprirea de urgență `reporneste` folosită de centru în mijlocul probei (C-200), pe `cand-708a`.
 - DA pentru accesul centrului la discul `CYBERDATE` (copierea `model_513_pas_32990.kgr` pentru S200).
+
+## 2026-12-17 09:49 — Adrian: „Da” (la recomandările Kronos)
+- Nota 1.6 din OS (română **1,3311**, proba E) **contează ca probă K1 trecută**, deși raportul final s-a pierdut (oprire la buget, fără eroare, model recitit la octet).
+- **Pragul K1 de noapte (608 min, fără bucăți): română ≤ 1,2276** (S196 1,2214 + 0,0062, aceeași regulă ca celelalte praguri). Se aplică la 1.7.
