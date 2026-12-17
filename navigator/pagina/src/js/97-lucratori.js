@@ -270,5 +270,5 @@ if (frame?.worker) {
     message(m) { const { data, ports, failed } = receiveMessage(m); dispatch(s, win, messageEvent(failed ? 'messageerror' : 'message', { data, ports })); },
     connect(p) { const port = movePort(p); const e = messageEvent('connect', { data: '', ports: [port] }); S(e).source = port; dispatch(s, win, e); },
   });
-  handlerAccessors(win, ['error', 'languagechange', 'offline', 'online', 'rejectionhandled', 'securitypolicyviolation', 'unhandledrejection', ...(dedicated ? ['message', 'messageerror'] : service ? [] : ['connect'])]);
+  handlerAccessors(win, ['error', 'languagechange', 'offline', 'online', 'rejectionhandled', 'securitypolicyviolation', 'unhandledrejection', ...(dedicated ? ['message', 'messageerror'] : service ? ['install', 'activate', 'fetch', 'message', 'messageerror'] : ['connect'])]);
 }

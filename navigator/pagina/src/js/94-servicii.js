@@ -609,6 +609,5 @@ if (X.services && (secureHere() || S(document).url.startsWith('about:')) && fram
         x.answered.then((r) => { const a = toRecord(r); if (a.error !== undefined) handled.reject(networkError(a.error)); else handled.resolve(undefined); init.end(a); }, () => { handled.reject(networkError('the service worker failed')); init.end({ error: 'the service worker failed' }); });
       },
     });
-    handlerAccessors(win, ['install', 'activate', 'fetch', 'message', 'messageerror']);
   }
 }
