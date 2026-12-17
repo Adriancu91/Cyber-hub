@@ -787,6 +787,7 @@ class Request {
     if (d.window !== undefined && d.window !== null) throw new TypeError('window can only be null');
     const changed = Object.keys(d).length > 0;
     if (changed && s.mode === 'navigate') s.mode = 'same-origin';
+    if (changed) s.first = undefined;
     if (from && changed) { s.referrer = 'about:client'; s.referrerPolicy = ''; }
     if (d.referrer !== undefined) { const r = usv(d.referrer); if (r === '') s.referrer = ''; else { const u = hUrlParse(r, baseUrl(S(document))); if (u === null) throw new TypeError('Bad referrer'); s.referrer = u[HREF] === 'about:client' || u[ORIGIN] !== originText(S(document)) ? 'about:client' : u[HREF]; } }
     if (d.referrerPolicy !== undefined) s.referrerPolicy = oneOf(d.referrerPolicy, POLICIES, 'referrerPolicy');
@@ -1101,7 +1102,9 @@ function doFetch(r, end) {
     const unsafe = headers.filter(([k, v]) => much || !safelisted(k, v)).map((h) => lower(h[0])).sort();
     const preflight = cors && (!['GET', 'HEAD', 'POST'].includes(method) || (unsafe.length > 0 && !r.simple) || r.forcePreflight);
     const sent = headers.slice();
-    const ref = contextHeaders(sent, r, { p, urls, origin, method, cors, policy });
+    // A navigation that a service worker sends on is still of the page that has asked for it: its site, its cookies.
+    const by = r.first ? { ...r, ...r.first } : r, trail = r.first ? [...r.first.trail, ...urls] : urls;
+    const ref = contextHeaders(sent, by, { p, urls: trail, origin: r.first && origin !== 'null' ? r.first.origin : origin, method, cors, policy });
     // (After a redirect, what was said before is what can still be said.)
     r = { ...r, referrer: ref ?? '' };
     if (headerOf(sent, 'accept') === null) sent.push(['Accept', acceptFor(r)]);
@@ -1109,7 +1112,7 @@ function doFetch(r, end) {
     /** Does the answer let our origin read it? */
     const allowed = (h) => { const o = headerOf(h, 'access-control-allow-origin'); if (o === '*' && !credentials) return true; return o === origin && (!credentials || headerOf(h, 'access-control-allow-credentials') === 'true'); };
     const main = () => {
-      stop = exchange({ view: r.doc?.view, method, url: url.replace(/#.*$/s, ''), headers: sent, bytes, cookies: credentials, side: cookieSide({ ...r, method }, urls), cache: r.cache, part: partitionOf(r.doc) }, (a) => {
+      stop = exchange({ view: r.doc?.view, method, url: url.replace(/#.*$/s, ''), headers: sent, bytes, cookies: credentials, side: cookieSide({ ...by, method }, trail), cache: r.cache, part: partitionOf(r.doc) }, (a) => {
         if (stopped) return;
         if (a.error !== undefined) { if (!same) open = false; fin(a); return; }
         if (!same || tainted || (nav && r.doc && p[ORIGIN] !== originOf(r.doc))) { const v = headerOf(a.headers, 'timing-allow-origin'), o = r.doc ? originText(r.doc) : origin; if (v === null || !v.split(',').some((t) => t.trim() === '*' || t.trim() === o)) open = false; }
@@ -1171,7 +1174,7 @@ function doFetch(r, end) {
     if (nav) service = reg;
     if (reg === null) { rest(); return; }
     if (r.dest === 'worker' || r.dest === 'sharedworker') service = reg;
-    stop = askService(reg, r, { nav, method, url, headers, bytes }, (a) => {
+    stop = askService(reg, r, { nav, method, url, headers, bytes, origin, urls }, (a) => {
       if (stopped) return;
       if (a === null) { if (!nav) noService = true; rest(); return; }
       const bad = (why) => { a.feed?.drop(); fin({ error: why }); };
@@ -1211,7 +1214,7 @@ function fetch(input, init = undefined) {
   const go = (bytes) => {
     if (signal.aborted) return;
     stop = doFetch({
-      method: s.method, url: s.url, blob: s.blob, headers: S(s.headers).list, bytes, streamed: !!s.body?.stream, mode: s.mode, credentials: s.credentials, redirect: s.redirect, origin: originText(S(document)), referrer: s.referrer, referrerPolicy: s.referrerPolicy, cache: s.cache, wants: s.integrity, whole: S(win).whole, kept: s.keepalive, navigates: s.mode === 'navigate',
+      method: s.method, url: s.url, blob: s.blob, headers: S(s.headers).list, bytes, streamed: !!s.body?.stream, mode: s.mode, credentials: s.credentials, redirect: s.redirect, origin: originText(S(document)), referrer: s.referrer, referrerPolicy: s.referrerPolicy, cache: s.cache, wants: s.integrity, whole: S(win).whole, kept: s.keepalive, first: s.first, navigates: s.mode === 'navigate',
     }, answer);
   };
   const answer = (a) => {

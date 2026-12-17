@@ -179,7 +179,7 @@ if (!frame && hServices()) {
   const toObjects = (x, f) => { for (const o of x.objects) if (!S(o.w).dead) S(o.w).api.task(() => { if (!S(o.w).dead) f(o); }); };
   const showReg = (reg) => { const { installing, waiting, active } = reg; toObjects(reg, (o) => { o.seen = { installing, waiting, active }; }); };
   const setState = (sw, state) => { sw.state = state; if (state === 'redundant') endWorker(sw); toObjects(sw, (o) => { o.state = state; S(o.w).api.tellService(o.self, 'statechange'); }); if (state === 'activated') for (const f of sw.waiting.splice(0)) f(); };
-  const endWorker = (sw) => { const { w } = sw; if (w) task(() => { if (sw.busy === 0 && sw.w && !S(sw.w).dead) killWindow(sw.w); }); };
+  const endWorker = (sw) => { const { w } = sw; if (w) task(() => { if (sw.busy > 0 || !sw.w) return; if (!S(sw.w).dead) killWindow(sw.w); sw.w = null; if (sw.state === 'redundant') sw.scripts = new Map(); }); };
   const queue = (scope, f) => {
     let q = jobs.get(scope);
     if (!q) jobs.set(scope, (q = []));
@@ -364,7 +364,7 @@ function serviceFor(r, nav, url) {
 /** After a navigation into its scope, a registration looks for a newer script ("soft update"). */
 function softUpdate(reg, doc) { if (reg.soft || reg.gone) return; reg.soft = true; S(X.windows[0]).api.later(() => { reg.soft = false; if (!reg.gone) X.services.update(reg, S(S(X.windows[0]).api.document), () => {}, true); }); }
 /** Asks the worker. `done(null)` = it has nothing to say: the network goes on. */
-function askService(reg, r, { nav, method, url, headers, bytes }, done) {
+function askService(reg, r, { nav, method, url, headers, bytes, origin, urls }, done) {
   const first = nav || (!r.forWorker && (r.dest === 'worker' || r.dest === 'sharedworker')), sw = first ? reg.active : S(r.forWorker ?? r.doc.view).client.sw;
   let over = false;
   const end = (a) => { if (over) return; over = true; done(a); };
@@ -373,9 +373,10 @@ function askService(reg, r, { nav, method, url, headers, bytes }, done) {
     const w = r.forWorker ?? r.doc?.view, c = w && !S(w).dead ? clientOf(w) : null, sent = headers.filter((h) => !forbiddenHeader(h[0], h[1]));
     if (headerOf(sent, 'accept') === null) sent.push(['Accept', acceptFor(r)]);
     const said = (r.doc ? referrerText(r.referrer === undefined || r.referrer === 'about:client' ? referrerUrl(r.doc) : r.referrer, r.referrerPolicy || policyOf(r.doc), hUrlParse(url, null)) : null) ?? '';
+    const first = nav ? { doc: r.doc, inside: r.inside, top: r.top, user: r.user, origin, trail: urls.slice(0, -1) } : undefined;
     X.services.event(sw, 'fetch', {
-      request: { method, url, headers: sent, bytes, mode: r.mode, credentials: r.credentials, cache: r.cache === 'no-cache' && nav ? 'no-cache' : r.cache ?? 'default', redirect: nav ? 'manual' : r.redirect, referrer: said, referrerPolicy: r.referrerPolicy || (r.doc ? policyOf(r.doc) : '') || 'strict-origin-when-cross-origin', integrity: r.wants ?? r.integrity ?? '', keepalive: !!(r.kept ?? r.keepalive), dest: r.dest ?? '', reload: !!r.reload },
-      clientId: nav ? '' : c?.id ?? '', preload: nav && method === 'GET' && reg.preload.enabled ? (give) => doFetch({ ...r, headers: [...headers, ['Service-Worker-Navigation-Preload', reg.preload.headerValue]], redirect: 'manual', inner: true, whole: true, direct: true }, give) : null, resultingClientId: first ? (r.next ??= uuid()) : '', origin: originOfUrl(sw.url), end, failed: () => end(null),
+      request: { method, url, headers: sent, bytes, mode: r.mode, credentials: r.credentials, cache: r.cache === 'no-cache' && nav ? 'no-cache' : r.cache ?? 'default', redirect: nav ? 'manual' : r.redirect, referrer: said, referrerPolicy: r.referrerPolicy || (r.doc ? policyOf(r.doc) : '') || 'strict-origin-when-cross-origin', integrity: r.wants ?? r.integrity ?? '', keepalive: !!(r.kept ?? r.keepalive), dest: r.dest ?? '', reload: !!r.reload, first },
+      clientId: nav ? '' : c?.id ?? '', preload: nav && method === 'GET' && reg.preload.enabled ? (give) => doFetch({ ...r, url, first, headers: [...headers, ['Service-Worker-Navigation-Preload', reg.preload.headerValue]], redirect: 'manual', inner: true, whole: true, direct: true }, give) : null, resultingClientId: first ? (r.next ??= uuid()) : '', origin: originOfUrl(sw.url), end, failed: () => end(null),
     }, () => {});
   };
   if (sw.state === 'activating') sw.waiting.push(ask); else addTimer(ask, 0, false, []);
