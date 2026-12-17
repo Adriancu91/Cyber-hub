@@ -295,3 +295,28 @@ Jurnalul testului se scrie in `/disk/raport/gpu-jurnal-054.txt`.
 
 **Memorie si retea:** memoria e folosita 5,2 GiB, libera circa 122,5 GiB. Reteaua merge (100 Mb/s). Nu sunt lucrari in asteptare.
 
+2026-12-17 18:18 tura 36
+- **Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video (programat pentru 72.819 pasi, in loturi de 6). Calculatorul e pornit de aproximativ 1 ora si 15 minute. Nu e nicio alta lucrare in asteptare.
+- **Cifre:** randurile noi nu arata cati pasi s-au facut, viteza, pierderile sau temperatura. Se vad doar scrieri repetate in placa video, la cateva sutimi de secunda una de alta.
+- **Memoria:** libere circa 122 GB, folosite circa 5,2 GB.
+- **Reteaua:** conectata la 100 Mb/s, cu pachete trimise si primite normal.
+- **Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Testul de la pasul 5 nu s-a terminat inca.
+
+2026-12-17 18:29 tura 41
+**Ce ruleaza:** lista automata e la testul 5 din 6, un test pe placa video cu 72.819 pasi planificati (lot 6). Nu exista alte lucrari in asteptare.
+
+**Cifre:** calculatorul e pornit de aproximativ 1 ora si 25 de minute. Memoria are liberi circa 122 GB, iar circa 5 GB sunt folositi. Reteaua e conectata la 100 Mb/s.
+
+**Jurnal:** apar doar mesaje normale de la placa video, aceeasi secventa repetata la cateva sutimi de secunda. Nu se vad erori sau avertismente. Jurnalul nu arata inca pasii parcursi, viteza, pierderile sau temperatura.
+
+**De urmarit:** ultimul rand din jurnal e de acum circa 30 de secunde, deci testul 5 nu s-a terminat inca.
+
+2026-12-17 18:39 tura 46
+**Ce ruleaza:** lista automata, randul 5 din 6. Este un test pe placa video cu 72.819 pasi planificati. Calculatorul e pornit de circa 1 ora si 36 de minute.
+
+**Jurnal:** apar doar scrieri repetate in placa video (aceeasi fereastra C-55 si acelasi semnal de pornire, la fiecare ~20-40 ms). Testul trimite lucru placii, dar nu exista inca rezultate de citit.
+
+**Cifre:** jurnalul nu arata inca pasul curent, viteza, pierderea sau temperatura. Memorie: libera ~125 GB, folosita ~5,2 GB (din care ~0,35 GB din ~4,75 GB rezervati sistemului). Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente, doar mesaje de informare. Testul 5/6 nu s-a terminat inca.
+
