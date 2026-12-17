@@ -1,1 +1,1 @@
-ocupat · început 2026-12-17 06:22 · sarcina: N3b, lotul B6 partea 42 — ecranul întreg și prinderea mouse-ului (`fullscreen`, `pointerlock`), apoi resturi din `shadow-dom` și `WebAssembly` · estimat gata: 09:12
+liber · terminat 2026-12-17 09:03 · următorul pas: N3b, lotul B6 partea 48 — întâi dosarele WPT nemăsurate azi, apoi resturi din `shadow-dom`, `pointerevents`, `WebAssembly`
