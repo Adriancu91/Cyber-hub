@@ -45,6 +45,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/70-retea.js"),
     include_str!("js/71-fluxuri.js"),
     include_str!("js/88-ecran.js"),
+    include_str!("js/88-casete.js"),
     include_str!("js/88-fonturi.js"),
     include_str!("js/89-timpi.js"),
     include_str!("js/90-fereastra.js"),
@@ -83,7 +84,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn,
 );
 
 /// The parent of a document that is in a tab of its own.
@@ -1068,6 +1069,12 @@ impl<P: Pagina + 'static> Bridge<P> {
                     p.set_fullscreen(node(a, 1), !flag(a, 2));
                     V::Undefined
                 }
+                kind @ ("over" | "pressed") => {
+                    let (l, f) = ((1..a.len()).filter_map(|i| node(a, i)).collect(), &self.focus);
+                    let (over, pressed) = if kind == "over" { (l, f.pressed.clone()) } else { (f.over.clone(), l) };
+                    self.focus = Rc::new(selectors::Focused { at: f.at, hosts: f.hosts.clone(), over, pressed });
+                    V::Undefined
+                }
                 "permission" => s(match p.permission(text(a, 1), text(a, 2)) {
                     0 => "denied",
                     1 => "prompt",
@@ -1379,6 +1386,15 @@ impl<P: Pagina + 'static> Bridge<P> {
                 };
                 V::Undefined
             }
+            Op::hitIn => list(p.hit_test_in(n, num(a, 1), num(a, 2))),
+            Op::textRects => V::List(p.text_rects(n, num(a, 1) as usize, num(a, 2) as usize).into_iter().flat_map(|r| [r.x, r.y, r.w, r.h]).map(V::Number).collect()),
+            Op::scrollSize => p.scroll_size(n).map_or(V::Null, |(w, h)| V::List(alloc::vec![V::Number(w), V::Number(h)])),
+            Op::frameShows => {
+                if let Some(doc) = node(a, 1) {
+                    p.frame_shows(n, doc);
+                }
+                V::Undefined
+            }
             Op::hit => list(p.hit_test(num(a, 0), num(a, 1))),
             Op::style => p.computed_style(n, text(a, 1)).map_or(V::Null, V::String),
             Op::viewport => {
@@ -1418,7 +1434,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 // (node or null, then each host: its number, does it delegate)
                 let at = node(a, 0);
                 let hosts = (1..a.len()).step_by(2).filter_map(|i| Some((node(a, i)?, flag(a, i + 1)))).collect();
-                self.focus = Rc::new(selectors::Focused { at, hosts });
+                self.focus = Rc::new(selectors::Focused { at, hosts, over: self.focus.over.clone(), pressed: self.focus.pressed.clone() });
                 p.focused(at);
                 V::Undefined
             }

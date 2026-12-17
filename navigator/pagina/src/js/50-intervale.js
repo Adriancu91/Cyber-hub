@@ -152,8 +152,6 @@ class Range extends AbstractRange {
     for (const id of hElements(f.id)) if (hName(id)[2] === 'script') S(wrap(id)).started = false;
     return f.self;
   }
-  getBoundingClientRect() { R(this); return new DOMRect(0, 0, 0, 0); }
-  getClientRects() { R(this); const l = []; l.item = (i) => l[i] ?? null; return l; }
 }
 idl(Range, { constants: { START_TO_START: 0, START_TO_END: 1, END_TO_END: 2, END_TO_START: 3 } });
 

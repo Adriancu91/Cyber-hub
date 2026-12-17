@@ -314,7 +314,7 @@ function toFragment(u, replace) {
   S(history).state = null;
   doc.url = u;
   record(tabHolder(win), replace || !!S(win).initial, u, doc.id);
-  findTarget(doc);
+  showTarget(doc);
   // (An entry that is new for the document is told, even if only the fragment is new; HTML 7.4.6.2.)
   dispatch(S(win), win, makeEvent(win.PopStateEvent, 'popstate', { state: null }));
   if (S(win).dead) return;
@@ -532,7 +532,7 @@ brand(win, {
     /** A script of the page, as text: where it comes from (else this page), its line there. */
     run(text, from = S(document).url, line = 1, tag = 0) { const r = X.running; X.running = win; X.depth++; try { newRealm.script(text, win, from, line, tag); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
     evaluate(text) { const r = X.running; X.running = win; X.compiling = true; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; X.compiling = false; } },
-    mayCompile, violation: tellViolation, painted: paintEntry, reportOf: newReport, later: (f) => addTimer(f, 0, false, []), beforeFrame, permissionsChanged,
+    mayCompile, violation: tellViolation, painted: paintEntry, reportOf: newReport, later: (f) => addTimer(f, 0, false, []), beforeFrame, permissionsChanged, viewSize: () => hViewport(), pageKey: () => pageKey(),
     event: (name, type, init) => makeEvent(win[name], type, init),
     get document() { return document; },
     /** A "secure context": brought safely, like all the pages around it. A page without an address of its own is like the one that made it. */
@@ -545,6 +545,7 @@ if (!frame) { const t = S(win).tab; t.at = 0; t.hist = [(t.entry = newEntry(0, S
 /** What is only for pages brought safely. */
 function onlySecure() { if (frame?.worker) return; if (S(win).api.secure()) oDefine(win, 'fetchLater', { value: fetchLater, writable: true, enumerable: true, configurable: true }); else if (S(document).url.startsWith('about:')) oDefine(win, 'fetchLater', { get: () => (S(win).api.secure() ? fetchLater : undefined), enumerable: true, configurable: true }); else delete win.fetchLater; }
 if (!frame?.worker) X.windows.push(win);
+if (frame?.element && !frame.worker) watchOwnSize();
 onlySecure();
 S(win).ending.add(() => { X.resized = X.resized.filter((f) => f !== resized); });
 if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackBase = frame.base; s.origin = frame.origin; s.contentType = frame.contentType; if (frame.loading) s.readyState = 'loading'; }
@@ -568,6 +569,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
       const now = hNow(), id = pageTimer(addTimer(f, X.early === undefined ? (Math.floor(now / 16) + 1) * 16 - now : 0, false, [])), t = timers.get(id), n = ++lastFrame;
       t.at = X.early ?? Math.round(t.at); t.frame = true; planTimer(t.at, t);
       frames.set(n, id);
+      lookSoon();
       if (frames.size > 100) for (const [k, v] of frames) if (!timers.has(v)) frames.delete(k);
       return n;
     },
@@ -580,7 +582,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     getSelection() { return selection; },
     matchMedia,
     alert(t) { hLog(`[alert] ${t === undefined ? '' : str(t)}`); }, confirm() { return false; }, prompt() { return null; },
-    scroll(x, y) { scrollPage(x, y, false); }, scrollTo(x, y) { scrollPage(x, y, false); }, scrollBy(x, y) { scrollPage(x, y, true); },
+    scroll(...a) { return scrollPage(a, false); }, scrollTo(...a) { return scrollPage(a, false); }, scrollBy(...a) { return scrollPage(a, true); },
     focus() {}, blur() {}, close() { const t = S(win).tab; if (t && t.tab) closeTab(t); }, stop() { if (!S(win).dead) stopLoading(win); }, print() {}, moveTo() {}, moveBy() {}, resizeTo() {}, resizeBy() {},
     open(url = '', target = '_blank', features = '') { return openWindow(usv(url), str(target), strNullEmpty(features)); },
     postMessage(message, target, transfer) {
@@ -610,12 +612,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
       return out;
     },
   };
-  const scrollPage = (x, y, by) => {
-    const [a, b] = hScroll(null);
-    let [l, t] = typeof x === 'object' && x !== null ? [x.left, x.top] : [x, y];
-    l = l === undefined ? (by ? 0 : a) : +l || 0; t = t === undefined ? (by ? 0 : b) : +t || 0;
-    scrollBox(null, by ? a + l : l, by ? b + t : t);
-  };
+  const scrollPage = (a, by) => promised(() => scrollTo_(pageKey(), scrollArgs(a), by, () => { const r = document.documentElement; return r ? hStyle(S(r).id, 'scroll-behavior') : null; }));
   for (const k in functions) oDefine(win, k, { value: functions[k], writable: true, enumerable: true, configurable: true });
   // What this window is for scripts (`S(win).outer`).
   let me = win;
@@ -629,7 +626,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   const replaceable = {
     self: () => me, parent: () => (frame?.parent ? windowSeenBy(S(document), frame.parent) : me), frames: () => me, length: () => childFrames(S(document)).length, event: () => S(win).event, performance: () => performance, screen: () => screen, visualViewport: () => visualViewport, scheduler: () => scheduler,
     innerWidth: () => size(0), innerHeight: () => size(1), outerWidth: () => size(0), outerHeight: () => size(1), devicePixelRatio: () => 1,
-    scrollX: () => hScroll(null)[0], scrollY: () => hScroll(null)[1], pageXOffset: () => hScroll(null)[0], pageYOffset: () => hScroll(null)[1], screenX: () => place(2), screenY: () => place(3),
+    scrollX: () => hScroll(pageKey())[0], scrollY: () => hScroll(pageKey())[1], pageXOffset: () => hScroll(pageKey())[0], pageYOffset: () => hScroll(pageKey())[1], screenX: () => place(2), screenY: () => place(3),
     screenLeft: () => place(2), screenTop: () => place(3), locationbar: bar('location'), menubar: bar('menu'), personalbar: bar('personal'), scrollbars: bar('scroll'), statusbar: bar('status'), toolbar: bar('tool'), origin: () => originText(S(document)), clientInformation: () => navigator,
   };
   for (const k in replaceable) {
@@ -712,6 +709,14 @@ function findTarget(d) {
     if (!e) try { e = firstById(d, decodeURIComponent(m[1])); } catch { /* not an encoded name */ }
   }
   hTarget(d.id, e ? S(e).id : null);
+  return e;
+}
+/** "Scroll to the fragment": the place that the address names comes into view. */
+function showTarget(d) {
+  const e = findTarget(d), m = /#(.*)$/.exec(d.url);
+  if (!m || !laidOut()) return;
+  if (e) bringIntoView(S(e), { behavior: 'auto', block: 'start', container: 'all', inline: 'nearest' });
+  else if (m[1] === '' || lower(m[1]) === 'top') { const r = d.self.documentElement; scrollTo_(pageKey(), { left: 0, top: 0 }, false, () => (r ? hStyle(S(r).id, 'scroll-behavior') : null)); }
 }
 /** `Refresh: 5; url=…`, as a header or a `<meta>`: the page goes there by itself. */
 function planRefresh(d) {
@@ -744,7 +749,7 @@ function pageState(id, state) {
   X.version++;
   if (state === 'interactive') {
     bringFonts(d);
-    findTarget(d);
+    if (d.restored) findTarget(d); else showTarget(d);
     const time = (name) => { if (w && !S(w).dead) S(w).api.time(name); };
     time('domInteractive');
     d.readyState = 'interactive';

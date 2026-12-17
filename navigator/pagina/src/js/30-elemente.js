@@ -384,21 +384,12 @@ class Element extends Node {
   getHTML(options = undefined) { return htmlWithShadows(E(this), options); }
   setHTMLUnsafe(v) { if (arguments.length < 1) few(1, arguments.length); const s = E(this); setUnsafe(s, s.ns === HTML && s.local === 'template' ? S(wrap(hContent(s.id))) : s, str(v)); }
   getBoundingClientRect() {
-    const r = hRects(E(this).id);
+    const r = rectsOf(E(this));
     if (r.length === 0) return new DOMRect(0, 0, 0, 0);
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (let i = 0; i < r.length; i += 4) { x0 = Math.min(x0, r[i]); y0 = Math.min(y0, r[i + 1]); x1 = Math.max(x1, r[i] + r[i + 2]); y1 = Math.max(y1, r[i + 1] + r[i + 3]); }
     return new DOMRect(x0, y0, x1 - x0, y1 - y0);
   }
-  getClientRects() { const r = hRects(E(this).id), out = []; for (let i = 0; i < r.length; i += 4) out.push(new DOMRect(r[i], r[i + 1], r[i + 2], r[i + 3])); out.item = (i) => out[i] ?? null; return out; }
-  scrollIntoView() { E(this); }
-  scroll(x, y) { boxTo(E(this), x, y, false); } scrollTo(x, y) { boxTo(E(this), x, y, false); } scrollBy(x, y) { boxTo(E(this), x, y, true); }
-  get scrollWidth() { return this.clientWidth; }
-  get scrollHeight() { return this.clientHeight; }
-  get clientWidth() { const r = hRects(E(this).id); return r.length ? Math.round(r[2]) : 0; }
-  get clientHeight() { const r = hRects(E(this).id); return r.length ? Math.round(r[3]) : 0; }
-  get clientTop() { E(this); return 0; }
-  get clientLeft() { E(this); return 0; }
   get nextElementSibling() { let c = hNext(E(this).id); while (c !== null && hKind(c) !== ELEMENT) c = hNext(c); return wrap(c); }
   get previousElementSibling() { let c = hPrev(E(this).id); while (c !== null && hKind(c) !== ELEMENT) c = hPrev(c); return wrap(c); }
   before(...nodes) { childBefore(E(this), nodes); }
@@ -470,10 +461,10 @@ const byClassName = (s, names) => cached(s, `c${names}`, () => collection(() => 
 const SHADOW_HOSTS = new Set(['article', 'aside', 'blockquote', 'body', 'div', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'main', 'nav', 'p', 'section', 'span']);
 /** The elements at a point, as the tree of `root` sees them: those inside other shadow trees are shown by their hosts. */
 function hitsFrom(root, x, y) {
-  const out = [], [w, h] = hViewport();
   x = finite(x); y = finite(y);
+  const out = [], [w, h] = viewOfState(root);
   if (x < 0 || y < 0 || x > w || y > h) return out;
-  for (const id of hHit(x, y)) { const n = X.shadowsUsed ? retarget(wrap(id), root.self) : wrap(id); if (n !== null && branded(n) && S(n).k === ELEMENT && !out.includes(n)) out.push(n); }
+  for (const id of hHitIn(docState(root).id, x, y)) { const n = X.shadowsUsed ? retarget(wrap(id), root.self) : wrap(id); if (n !== null && branded(n) && S(n).k === ELEMENT && !out.includes(n)) out.push(n); }
   return out;
 }
 class ShadowRoot extends DocumentFragment {
@@ -900,20 +891,6 @@ class HTMLElement extends Element {
   set contentEditable(v) { const s = E(this), t = lower(str(v)); if (t === 'inherit') dropAttr(s, null, 'contenteditable'); else if (t === 'true' || t === 'false' || t === 'plaintext-only') changeAttr(s, null, null, 'contenteditable', t); else fail('SyntaxError', 'Bad value'); }
   get isContentEditable() { for (let x = this; x instanceof Element; x = x.parentElement) { const v = hAttr(S(x).id, 'contenteditable'); if (v !== null) return lower(v) !== 'false'; } return false; }
   click() { clickElement(E(this)); }
-  get offsetParent() {
-    const s = E(this), doc = docState(s), { body } = doc.self;
-    if (!connected(s) || this === body || this === doc.self.documentElement || hStyle(s.id, "position") === "fixed") return null;
-    for (let x = this.parentElement; x !== null; x = x.parentElement) {
-      if (x === body) return x;
-      const p = hStyle(S(x).id, "position");
-      if ((p !== null && p !== "" && p !== "static") || (S(x).ns === HTML && ["td", "th", "table"].includes(S(x).local))) return x;
-    }
-    return null;
-  }
-  get offsetWidth() { const r = hRects(E(this).id); return r.length ? Math.round(r[2]) : 0; }
-  get offsetHeight() { const r = hRects(E(this).id); return r.length ? Math.round(r[3]) : 0; }
-  get offsetTop() { const r = hRects(E(this).id); return r.length ? Math.round(r[1] + hScroll(null)[1]) : 0; }
-  get offsetLeft() { const r = hRects(E(this).id); return r.length ? Math.round(r[0] + hScroll(null)[0]) : 0; }
   attachInternals() { return attachInternals(E(this)); }
 }
 mixin([HTMLElement], commonElement);

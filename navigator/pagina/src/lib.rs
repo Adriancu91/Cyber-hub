@@ -20,6 +20,7 @@ pub mod encoding;
 #[allow(long_running_const_eval)]
 mod encoding_cjk;
 mod encoding_tables;
+mod asezare;
 mod entity_table;
 mod importmap;
 pub mod html;

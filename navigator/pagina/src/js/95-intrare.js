@@ -105,6 +105,9 @@ function watchPointers() {
   const ids = new Set();
   for (const o of [...X.pointers.values(), oldMouse]) { for (const v of o.over.values()) if (v.at !== null) ids.add(S(v.at).id); if (o.hold) ids.add(S(o.hold).id); if (o.held) ids.add(S(o.held).id); }
   X.pointedAt = [...ids];
+  // (For `:hover`.)
+  const over = [...mouse.over.values()].flatMap((v) => v.in.map((n) => S(n).id)), key = over.join();
+  if (key !== X.hovered) { X.hovered = key; hFull('over', ...over); }
 }
 /** Nodes have left the page: a pointer is over nothing until it is looked for again (what it had entered around them stays entered). */
 X.pointedGone = () => {
@@ -172,11 +175,13 @@ function inputMouse(type, node, x, y, button) {
     if (clicked.target === t && now - clicked.time < 500) clicked.count++; else clicked.count = 1;
     clicked.time = now; clicked.target = t;
     p.downs.set(button, ancestors(t));
+    hFull('pressed', ...p.downs.get(button).filter((n) => S(n).k === ELEMENT).map((n) => S(n).id));
     if (!p.quiet && sendInput(MouseEvent, 'mousedown', t, at.x, at.y, { button, detail: clicked.count }) && button === 0) focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t);
     return true;
   }
   p.buttons &= ~bit;
   const last = p.buttons === 0, quiet = p.quiet;
+  if (last) hFull('pressed');
   if (target) {
     if (last) lightDismiss('up', S(target));
     sendPointer(p, last ? 'pointerup' : 'pointermove', target, { button });

@@ -67,6 +67,7 @@ function holdWindow(s, w) {
   state.outer = s.stands;
   state.api.standsFor(s.stands);
   markSite(w);
+  if (!s.tab) hFrameShows(s.id, S(state.api.document).id);
 }
 /** The name by which `target` finds it. */
 const holderName = (s) => s.targetName ?? (s.tab ? '' : hAttr(s.id, 'name') ?? '');
@@ -329,6 +330,7 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
     if (inherits) { const d = S(S(old).api.document); d.fallbackBase = baseUrl(from); d.origin = originOf(from); }
     putSandbox(S(S(old).api.document), box);
     markSite(old);
+    if (!s.tab) hFrameShows(s.id, doc);
   } else {
     if (stays) keepPage(s); else killWindow(old);
     const w = makeWindow(s, doc, address, type, true, from);

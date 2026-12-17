@@ -333,6 +333,22 @@ pub trait Pagina {
     fn hit_test(&mut self, _x: f64, _y: f64) -> Vec<Node> {
         Vec::new()
     }
+    /// The same in one document (of a frame), at a point counted from the corner of its own window; only its elements.
+    fn hit_test_in(&mut self, _doc: Node, x: f64, y: f64) -> Vec<Node> {
+        self.hit_test(x, y)
+    }
+    /// The places of the letters `from..to` (UTF-16 units) of a text, a rectangle for each line; with `from` = `to`, where a
+    /// caret would stand there, 0 wide.
+    fn text_rects(&mut self, _text: Node, _from: usize, _to: usize) -> Vec<Rect> {
+        Vec::new()
+    }
+    /// Width and height of everything that can be scrolled to in an element, from its padding edge ("scrolling area"); for a
+    /// document, of its whole page. `None` = no layout.
+    fn scroll_size(&mut self, _n: Node) -> Option<(f64, f64)> {
+        None
+    }
+    /// From now on this `<iframe>` (or `<frame>`, `<object>`, `<embed>`) shows this document.
+    fn frame_shows(&mut self, _frame: Node, _doc: Node) {}
     /// Computed value of a CSS property, as text.
     fn computed_style(&mut self, _el: Node, _property: &str) -> Option<String> {
         None
@@ -368,10 +384,11 @@ pub trait Pagina {
     fn permission(&self, _origin: &str, _name: &str) -> u8 {
         0
     }
-    /// Scroll position of an element (`None` = the page).
+    /// Scroll position of an element (`None` = the page; the document of a frame = that frame's page).
     fn scroll(&self, _el: Option<Node>) -> (f64, f64) {
         (0.0, 0.0)
     }
+    /// The page engine keeps it between the ends of what can be scrolled.
     fn set_scroll(&mut self, _el: Option<Node>, _x: f64, _y: f64) {}
     /// Something a script changed has to be drawn.
     fn redraw(&mut self) {}

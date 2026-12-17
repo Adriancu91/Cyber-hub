@@ -175,7 +175,7 @@ const MouseEvent = eventClass('MouseEvent', UIEvent, [
 ], {
   ...modifierState,
   get x() { return S(this).clientX; }, get y() { return S(this).clientY; },
-  get pageX() { return S(this).clientX + hScroll(null)[0]; }, get pageY() { return S(this).clientY + hScroll(null)[1]; },
+  get pageX() { return S(this).clientX + hScroll(pageKey())[0]; }, get pageY() { return S(this).clientY + hScroll(pageKey())[1]; },
   get offsetX() { return insideTarget(this, 0); }, get offsetY() { return insideTarget(this, 1); }, get layerX() { return this.pageX; }, get layerY() { return this.pageY; },
   initMouseEvent(type, bubbles = false, cancelable = false, view = null, detail = 0, screenX = 0, screenY = 0, clientX = 0, clientY = 0, ctrlKey = false,
     altKey = false, shiftKey = false, metaKey = false, button = 0, relatedTarget = null) {

@@ -10,21 +10,15 @@ function scrollBox(id, x, y) {
   const after = hScroll(id);
   if (after[0] !== before[0] || after[1] !== before[1]) scrolled(id);
 }
-/** scrollTo / scrollBy: (x, y) or { left, top }. */
-function boxTo(s, x, y, by) {
-  const [a, b] = hScroll(s.id);
-  let [l, t] = typeof x === 'object' && x !== null ? [x.left, x.top] : [x, y];
-  l = l === undefined ? (by ? 0 : a) : +l || 0; t = t === undefined ? (by ? 0 : b) : +t || 0;
-  scrollBox(s.id, by ? a + l : l, by ? b + t : t);
-}
 /** "Run the scroll steps": one `scroll` per frame for each box that moved, `scrollend` when it stops. */
 function scrolled(id) {
+  lookSoon();
   const key = id ?? S(document).id, at = X.scrolling.get(key);
   if (at) { at.again = true; return; }
   const s = { again: false };
   X.scrolling.set(key, s);
   const target = () => wrap(key);
-  const tell = (type) => fireOn(target(), type, { bubbles: id === null });
+  const tell = (type) => fireOn(target(), type, { bubbles: hKind(key) === DOCUMENT });
   const step = () => {
     X.version++;
     s.again = false;
@@ -33,13 +27,6 @@ function scrolled(id) {
   };
   addTimer(step, 16, false, []);
 }
-member(Element, {
-  get scrollTop() { return hScroll(E(this).id)[1]; },
-  set scrollTop(v) { const s = E(this); scrollBox(s.id, hScroll(s.id)[0], +v || 0); },
-  get scrollLeft() { return hScroll(E(this).id)[0]; },
-  set scrollLeft(v) { const s = E(this); scrollBox(s.id, +v || 0, hScroll(s.id)[1]); },
-});
-
 // ---- media queries
 
 const mediaLists = [];
@@ -160,7 +147,7 @@ function resized() {
 
 class VisualViewport extends EventTarget {
   constructor() { illegal(); }
-  get offsetLeft() { return 0; } get offsetTop() { return 0; } get pageLeft() { return hScroll(null)[0]; } get pageTop() { return hScroll(null)[1]; }
+  get offsetLeft() { return 0; } get offsetTop() { return 0; } get pageLeft() { return hScroll(pageKey())[0]; } get pageTop() { return hScroll(pageKey())[1]; }
   get width() { return hViewport()[0]; } get height() { return hViewport()[1]; } get scale() { return 1; }
 }
 handlerAccessors(VisualViewport.prototype, ['resize', 'scroll', 'scrollend']);
@@ -168,7 +155,7 @@ idl(VisualViewport);
 const visualViewport = brand(oCreate(VisualViewport.prototype), { listeners: null });
 class Screen {
   constructor() { illegal(); }
-  get width() { S(this); return hViewport()[0]; } get height() { return hViewport()[1]; } get availWidth() { return hViewport()[0]; } get availHeight() { return hViewport()[1]; }
+  get width() { S(this); return hPageView()[0]; } get height() { return hPageView()[1]; } get availWidth() { return hPageView()[0]; } get availHeight() { return hPageView()[1]; }
   get colorDepth() { return 24; } get pixelDepth() { return 24; } get availLeft() { return 0; } get availTop() { return 0; }
 }
 idl(Screen);
@@ -186,6 +173,7 @@ member(Element, {
   checkVisibility(options = undefined) {
     const s = E(this), d = dict(options);
     if (!connected(s) || hRects(s.id).length === 0 && getComputedStyleOf(this).display === 'none') return false;
+    for (let x = shownParent(s); x; x = shownParent(x)) if (x.k === ELEMENT && (hStyle(x.id, 'content-visibility') ?? '') === 'hidden') return false;
     const style = getComputedStyleOf(this);
     if ((d.visibilityProperty || d.checkVisibilityCSS) && style.visibility !== '' && style.visibility !== 'visible') return false;
     return !((d.opacityProperty || d.checkOpacity) && style.opacity === '0');

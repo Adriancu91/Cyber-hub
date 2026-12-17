@@ -518,6 +518,10 @@ fn one(t: &str) {
     tree.world.decode = Some(png::decode);
     tree.world.letters = Some(cyber_pagina::arbore::Letters { add: litere::add, drop: litere::drop, shape: litere::shape });
     tree.world.styled = std::env::var_os("NOSTYLE").is_none();
+    // (The same: `NOLAYOUT=1` measures without it.)
+    // (The window that the WPT programs open.)
+    tree.world.view = Some((800.0, 600.0));
+    tree.world.laid = tree.world.styled && std::env::var_os("NOLAYOUT").is_none();
     tree.world.headers = headers;
     tree.world.encoding = encoding.into();
     tree.world.began = Some(began);
