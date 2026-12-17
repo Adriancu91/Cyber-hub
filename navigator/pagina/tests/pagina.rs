@@ -796,6 +796,7 @@ fn open_net(headers: &[(&str, &str)], html: &str, answer: impl Fn(&Request) -> O
     tree.world.all = true;
     tree.world.styled = true;
     tree.world.headers = headers.iter().map(|h| (h.0.to_string(), h.1.to_string())).collect();
+    tree.world.tabs = Some(Vec::new());
     tree.open(html);
     let mut p = Page::new(tree, Limits { max_steps: 50_000_000, ..Limits::default() }).expect("the prelude runs");
     p.load();
@@ -809,7 +810,8 @@ fn open_net(headers: &[(&str, &str)], html: &str, answer: impl Fn(&Request) -> O
         }
         for r in now {
             asked.push(format!("{} {}", r.method, r.url.trim_start_matches("https://exemplu.ro")));
-            let a = answer(&r).map(|(h, b)| Response { status: 200, status_text: "OK".into(), headers: h.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), body: b.into() });
+            // (A `#status` among the headers of the answer is its status.)
+            let a = answer(&r).map(|(h, b)| Response { status: h.iter().find(|h| h.0 == "#status").map_or(200, |h| h.1.parse().unwrap()), status_text: "OK".into(), headers: h.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), body: b.into() });
             p.response(r.id, a.ok_or_else(|| "no such host".into()));
         }
     }
@@ -1863,5 +1865,65 @@ fn the_collector_between_listeners() {
         p.mouse("down", Some(b), 5.0, 5.0, 0);
         p.mouse("up", Some(b), 5.0, 5.0, 0);
         assert_eq!(lines(&mut p), ["true 1200 0 0 599 true 1200 number object", "al doilea"]);
+    });
+}
+
+/// `Cross-Origin-Opener-Policy`: the page that wants a window of its own gets it, on the way too; a sign-in window of the same
+/// policy for popups stays; what is only tried out is told to the site.
+#[test]
+fn windows_kept_apart() {
+    run(|| {
+        let told = "<script>const c = new BroadcastChannel('x'); c.postMessage([location.pathname, opener !== null, name, location.origin].join(' '))</script>";
+        let go = |own: &[(&str, &str)], script: &str| {
+            let html = format!("<script>const c = new BroadcastChannel('x'); c.onmessage = (e) => {{ console.log(e.data); setTimeout(look, 500) }}; {script}</script>");
+            open_net(own, &html, |r: &Request| {
+                let (coop, body): (&'static str, &'static str) = match r.url.as_str() {
+                    "https://exemplu.ro/singur" => ("same-origin", told),
+                    "https://exemplu.ro/drum" => return Some((vec![("Cross-Origin-Opener-Policy", "same-origin"), ("Location", "/liber"), ("#status", "302")], "")),
+                    "https://exemplu.ro/stricat" => ("same-origin, same-origin", told),
+                    "https://exemplu.ro/liber" | "https://alt.ro/liber" => ("unsafe-none", told),
+                    "https://exemplu.ro/probat" => return Some((vec![("Cross-Origin-Opener-Policy-Report-Only", "same-origin; report-to=\"r\""), ("Reporting-Endpoints", "r=\"/rapoarte\"")], told)),
+                    "https://exemplu.ro/rapoarte" => ("unsafe-none", ""),
+                    _ => return None,
+                };
+                Some((vec![("Cross-Origin-Opener-Policy", coop), ("Content-Type", "text/html")], body))
+            })
+        };
+        let see = "const w = open('URL', 'nume'), look = () => console.log(w.closed, w.length, typeof w.document)";
+        let at = |own: &[(&str, &str)], url: &str| go(own, &see.replace("URL", url)).0;
+        assert_eq!(at(&[], "/liber"), ["/liber true nume https://exemplu.ro", "false 0 object"]);
+        assert_eq!(at(&[], "/stricat"), ["/stricat true nume https://exemplu.ro", "false 0 object"], "a header that cannot be read says nothing");
+        assert_eq!(at(&[], "/singur")[0], "/singur false  https://exemplu.ro");
+        assert!(at(&[], "/singur")[1].starts_with("true 0"));
+        assert_eq!(at(&[], "/drum")[0], "/liber false  https://exemplu.ro", "what was asked for on the way counts");
+        assert_eq!(at(&[("Cross-Origin-Opener-Policy", "same-origin")], "/singur")[0], "/singur true nume https://exemplu.ro");
+        assert_eq!(at(&[("Cross-Origin-Opener-Policy", "same-origin")], "/liber")[0], "/liber false  https://exemplu.ro");
+        assert_eq!(at(&[("Cross-Origin-Opener-Policy", "same-origin-allow-popups")], "/liber")[0], "/liber true nume https://exemplu.ro");
+        let (l, asked) = go(&[], &see.replace("URL", "/probat"));
+        assert_eq!(l, ["/probat true nume https://exemplu.ro", "false 0 object"], "only tried out: nothing changes");
+        assert_eq!(asked.iter().filter(|u| u.ends_with("/rapoarte")).count(), 2, "the navigation, then the use of the window: {asked:?}");
+    });
+}
+
+/// `IntersectionObserver` with `trackVisibility`: what lies over an element, what makes it paler, how often it looks.
+#[test]
+fn what_the_user_really_sees() {
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        tree.world.styled = true;
+        tree.world.laid = true;
+        tree.open(
+            "<!doctype html><style>body { margin: 0 } #t, #o { width: 100px; height: 100px }</style><div id=p><div id=t></div></div><div id=o>x</div><script>\
+             const l = [], at = []; new IntersectionObserver((e) => { for (const x of e) { l.push(x.isIntersecting, x.isVisible); at.push(x.time) } }, { trackVisibility: true, delay: 150 }).observe(t);\
+             const steps = [() => { o.style.marginTop = '-10px' }, () => { o.style.opacity = '0' }, () => { p.style.opacity = '.9' }, () => { p.style.opacity = ''; o.style.cssText = 'margin-top: 20px; box-shadow: 0 -30px 5px red' }, () => { o.style.cssText = 'margin-top: -50px; position: relative; z-index: -1' }, () => { t.style.display = 'none' }];\
+             const next = () => { console.log(l.splice(0).join()); const s = steps.shift(); if (!s) { console.log(at.every((x, i) => i === 0 || x - at[i - 1] >= 150)); return; } s(); setTimeout(next, 600) }; setTimeout(next, 600);\
+             const i = new IntersectionObserver(() => {}, { trackVisibility: true }); console.log(i.delay, i.trackVisibility, 'isVisible' in IntersectionObserverEntry.prototype);</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 50_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        let l = lines(&mut p);
+        assert_eq!(l, ["100 true true", "true,true", "true,false", "true,true", "true,false", "", "true,true", "false,false", "true"], "(a shadow covers too: still not seen)");
     });
 }
