@@ -1,1 +1,1 @@
-liber · terminat 2026-12-17 18:17 · următorul pas: N3b, B6 — întâi dosarele nemăsurate (`referrer-policy`, `svg`, `canvas`, `wasm`, filmele, lista în `pagina/PROGRES.md`), apoi `streams` și `html/interaction`
+ocupat · început 2026-12-17 18:22 · sarcina: N3b, B6 — dosarele WPT nemăsurate, apoi `streams` și `html/interaction` · estimat gata: 21:12
