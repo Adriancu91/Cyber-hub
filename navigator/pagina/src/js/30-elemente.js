@@ -1420,9 +1420,9 @@ function cloneFormState(from, to) {
   if (from.nonce) to.nonce = from.nonce;
   // What was allowed (or not) there stays so here.
   if (from.styleSeen !== undefined) { to.styleSeen = from.styleSeen; if (from.attrStopped) { to.attrStopped = true; hForbidStyle(to.id, true); } }
+  if (from.local === 'script') to.started = from.started;
   if (from.ns !== HTML) return;
   if (from.local === 'input') { to.checked = from.checked; to.dirtyChecked = from.dirtyChecked; to.value = from.value; to.indeterminate = from.indeterminate; if (from.files) to.files = from.files; showField(to); } else if (from.local === 'textarea') { to.value = from.value; showField(to); }
-  else if (from.local === 'script') to.started = from.started;
 }
 function formAttribute(el, local, old, value) {
   if (local === 'open' && el.local === 'details' && el.ns === HTML && (old === null) !== (value === null)) detailsChanged(el, value !== null);

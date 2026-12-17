@@ -267,7 +267,7 @@ function upgradeHere(id, target) {
 const isScriptState = (s) => s.k === ELEMENT && s.local === 'script' && (s.ns === HTML || s.ns === SVG);
 const isRootElement = (s) => s.k === ELEMENT && s.ns === HTML && s.local === 'html';
 /** No script runs in the document of `s`: what is in `<noscript>` counts. */
-const scriptless = (s) => docState(s).view === null || docState(s).view === undefined;
+const scriptless = (s) => { const d = docState(s); return d.view === null || d.view === undefined || !allows(d, 'allow-scripts'); };
 /** Reads HTML by these options for a place in `context` (element); the result is a fragment (state). `target` = where it will be. */
 function cleanFragment(context, target, o, declare = true) {
   if (!X.autoSeen && o.text.includes('autofocus')) X.autoSeen = true;
@@ -325,7 +325,7 @@ function streamHtml(s, where, options, safe, place) {
   const st = { id, target, doc: docState(target), run: o.runScripts, busy: false, text: '', ending: false, over: null, half: null, waits: null, later: [], stopped: false };
   const out = oCreate(WritableStream.prototype);
   newWritable(out, {
-    write: (chunk) => { st.text += str(chunk); moreHtml(st); },
+    write: (chunk) => { let t; try { t = str(chunk); } catch (x) { st.stopped = true; if (!st.busy) stopHtml(st); throw x; } st.text += t; moreHtml(st); if (st.late !== undefined) throw st.late; },
     close: () => { st.ending = true; st.over = deferred(); moreHtml(st); return st.over.promise; },
     abort: () => { st.stopped = true; if (!st.busy) stopHtml(st); },
     mark: 1, size: undefined,
@@ -335,7 +335,7 @@ function streamHtml(s, where, options, safe, place) {
 /** The parser of the stream stops here; what is open ends. */
 function stopHtml(st) {
   hCleanDrop(st.id);
-  if (st.waits !== null) { X.streamed.delete(st.waits); st.waits.started = true; st.waits = null; }
+  if (st.waits !== null) { X.streamed.delete(st.waits); st.waits.cancelled = true; st.waits = null; }
   halfOf(st, null);
   st.later.length = 0;
 }
@@ -370,14 +370,14 @@ function moreHtml(st) {
       for (let i = 6; i < r.length; i += 2) { if (X.observing) queueRecord('characterData', S(wrap(r[i])), { old: r[i + 1] }); places.add(hParent(r[i])); }
       for (const id of ids) places.add(hParent(id));
       parsed(ids, ending && stop === null);
-      for (const p of places) if (p !== null) childrenChanged(S(wrap(p)));
+      for (const p of places) if (p !== null && p !== stop) childrenChanged(S(wrap(p)));
       if (lost) { stopHtml(st); st.stopped = true; fail('HierarchyRequestError', 'The place where the HTML goes is no longer there'); }
       if (stop === null) { if (st.text === '' && st.ending === ending) break; continue; }
       if (st.run) {
         const x = S(wrap(stop));
         // (The callbacks of the elements before it run first.)
         runReactions(mine); mine.length = 0;
-        if (streamedScript(st, x)) break;
+        if (streamedScript(st, x) || st.stopped) break;
       }
     }
   } finally {

@@ -111,6 +111,8 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **`keep_awake(da)`** (nou): ecranul să nu se stingă (filme, rețete, prezentări).
 - **`share(titlu, text, adresă, câte fișiere)`** (nou): pagina dă ceva altui program; `false` = omul a renunțat.
 - **`set_highlights(document, bucăți)`** (nou): bucăți de text colorate după nume, cu `::highlight(nume)` din foaia de stil; vin toate, de fiecare dată când se schimbă ceva, înainte de cadrul următor. Cele cu prioritate mai mare stau deasupra.
+- **HTML curățat și HTML pe bucăți** (nou, sesiunea 21): `setHTML`, `Sanitizer`, `parseHTML`, `appendHTML`, `beforeHTML`, `streamHTML` și celelalte sunt citite de analizorul nostru (`src/html.rs`, `src/curat.rs`), peste trăsătura ta; nimic de scris la tine. Elementele scoase nu ajung niciodată în pagină, nici măcar pentru o clipă. Nodurile puse așa în pagină nu vin prin `parser_inserted`: legătura le știe deja.
+- **Analizorul de HTML** (nou, sesiunea 21): `html::Parser` urmează acum tot standardul și merge peste orice `Pagina`; îl poți folosi și tu. Implementarea lui `parse_fragment` e în `src/arbore.rs` (`html::fragment`). De știut dacă îl păstrezi pe al tău: `<?nume date?>` face acum o instrucțiune (`NewNode::Pi`), nu un comentariu, iar `parse_document` citește fără scripturi (ce e în `<noscript>` contează).
 
 ## Construire și teste
-`cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · măsurătoarea WPT: `PROGRES.md`.
+`cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

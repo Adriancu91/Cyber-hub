@@ -817,7 +817,7 @@ if (!frame) {
     const s = S(wrap(id)), d = docState(s);
     X.scripts.delete(s);
     unblockRender(s, S(wrap(docId)));
-    if (d.id !== docId || !d.view || S(d.view).dead) { streamGoesOn(s); return false; }
+    if (s.cancelled || d.id !== docId || !d.view || S(d.view).dead) { streamGoesOn(s); return false; }
     if (external && !module) {
       if (/^https?:/.test(url) && hAttr(id, 'crossorigin') === null && originOf({ url }) !== originOf(d)) X.muted.add(url); else X.muted.delete(url);
     }

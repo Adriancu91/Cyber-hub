@@ -527,7 +527,7 @@ impl Parser {
             }
             if self.open && !self.whole() {
                 self.some_text();
-                self.flush(p);
+                self.flush_here(p);
                 return ParserStop::More;
             }
             if self.pos >= self.src.len() {
@@ -575,7 +575,7 @@ impl Parser {
                 break;
             }
         }
-        self.flush(p);
+        self.flush_here(p);
         self.src.extend(rest);
         if stop != ParserStop::End {
             self.points.push(self.src.len().saturating_sub(self.pos));
@@ -1387,6 +1387,10 @@ impl Parser {
                 self.put(p, last, (new.node, None));
                 last = new.node;
             }
+            let to = self.place(p, Some(&above));
+            if self.settle(p, to).is_none() && self.lost {
+                return true;
+            }
             take_out(p, last);
             let to = self.place(p, Some(&above));
             for g in open.drain(..) {
@@ -1398,6 +1402,13 @@ impl Parser {
             // What the block holds goes into the new element, which is then all that the block holds. (One that is replaced by
             // its children leaves them where they are.)
             if !matches!(self.ghosts.get(&new.node), Some(Ghost::Open(_))) {
+                for g in self.ghosts.values_mut() {
+                    if let Ghost::Open(Some(to)) = g {
+                        if to.0 == block.node {
+                            *to = (new.node, None);
+                        }
+                    }
+                }
                 let from = if block.is("template") { p.template_content(block.node).unwrap_or(block.node) } else { block.node };
                 while let Some(c) = p.first_child(from) {
                     p.remove(c);
@@ -1460,6 +1471,13 @@ impl Parser {
         }
         let t = Token::Text(core::mem::take(&mut self.text));
         self.token(p, &t);
+    }
+
+    /// The same where more text may follow: what is right inside a table waits, because one letter moves all of it.
+    fn flush_here<P: Pagina>(&mut self, p: &mut P) {
+        if !(self.now(TABLE_PLACES) && matches!(self.mode, Mode::InTable | Mode::InTableBody | Mode::InRow)) {
+            self.flush(p);
+        }
     }
 
     fn token<P: Pagina>(&mut self, p: &mut P, t: &Token) {

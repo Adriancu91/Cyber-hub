@@ -253,6 +253,7 @@ class Document extends Node {
   get visibilityState() { return D(this).view ? 'visible' : 'hidden'; }
   get activeElement() { const s = D(this), a = s.active; return a && connected(a) ? retarget(a.self, this) : this.body ?? this.documentElement; }
   get scrollingElement() { return this.documentElement; }
+  get rootElement() { const e = this.documentElement; return e !== null && S(e).ns === SVG && S(e).local === 'svg' ? e : null; }
   elementFromPoint(x, y) { if (arguments.length < 2) few(2, arguments.length); return hitsFrom(D(this), x, y)[0] ?? null; }
   elementsFromPoint(x, y) { if (arguments.length < 2) few(2, arguments.length); return hitsFrom(D(this), x, y); }
   getSelection() { return D(this).view ? selection : null; }
