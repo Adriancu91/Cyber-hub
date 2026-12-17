@@ -61,6 +61,7 @@ const pageTimer = (id) => { timers.get(id).page = true; return id; };
 const handlerArg = (f) => (typeof f === 'function' ? f : str(f));
 /** May this text be run later (`setTimeout('…')`)? */
 const laterStops = (f) => X.policed && typeof f !== 'function' && compileStops(str(f));
+const laterText = (f, k) => (X.trusting && typeof f !== 'function' ? compliant('TrustedScript', f, `${frame?.worker ? 'WorkerGlobalScope' : 'Window'} ${k}`) : f);
 /** Timers belong to the window they are called on, which may be another one than that of the function. */
 const timerWindow = (o) => { if (!X.framed || o === undefined || o === null || o === win || !branded(o)) return null; const w = X.windows.find((x) => x === o || S(x).outer === o); return w && w !== win && reaches(S(document), S(S(w).api.document)) ? w : null; };
 function nextTimer() {
@@ -296,6 +297,7 @@ function navigate(v, replace = false, how = undefined) {
   if (u.includes('#') && u.split('#')[0] === old.split('#')[0]) { toFragment(u, replace || u === old); return; }
   if (tabHolder(win) !== X.tab) { goFrame(tabHolder(win), u, false, { by: S(S(caller()).api.document), ...how, replace: replace || how?.replace }); return; }
   const by = how?.by ?? S(S(caller()).api.document);
+  if (X.trusting && u.startsWith('javascript:') && (u = trustedGoing(by, u)) === null) return;
   if (X.policed && goingStops(by, u)) return;
   if (u.startsWith('javascript:')) { runScriptUrl(u); return; }
   // (A page that wants https has it for its own site and for its forms.)
@@ -534,7 +536,7 @@ brand(win, {
     /** A script of the page, as text: where it comes from (else this page), its line there. */
     run(text, from = S(document).url, line = 1, tag = 0) { const r = X.running; X.running = win; X.depth++; try { newRealm.script(text, win, from, line, tag); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
     evaluate(text) { const r = X.running; X.running = win; X.compiling = true; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; X.compiling = false; } },
-    mayCompile, violation: tellViolation, painted: paintEntry, reportOf: newReport, later: (f) => addTimer(f, 0, false, []), beforeFrame, permissionsChanged, viewSize: () => hViewport(), pageKey: () => pageKey(),
+    mayCompile, byDefault, installTrust, violation: tellViolation, painted: paintEntry, reportOf: newReport, later: (f) => addTimer(f, 0, false, []), beforeFrame, permissionsChanged, viewSize: () => hViewport(), pageKey: () => pageKey(),
     event: (name, type, init) => makeEvent(win[name], type, init),
     get document() { return document; },
     /** A "secure context": brought safely, like all the pages around it. A page without an address of its own is like the one that made it. */
@@ -561,8 +563,8 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   const frames = new Map();
   let lastFrame = 0;
   const functions = {
-    setTimeout(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); const other = timerWindow(this); if (other) return S(other).api.setTimeout(f, ms, ...args); if (laterStops(f)) return 0; return pageTimer(addTimer(handlerArg(f), ms | 0, false, args, X.nesting)); },
-    setInterval(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); const other = timerWindow(this); if (other) return S(other).api.setInterval(f, ms, ...args); if (laterStops(f)) return 0; return pageTimer(addTimer(handlerArg(f), ms | 0, true, args, X.nesting)); },
+    setTimeout(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); const other = timerWindow(this); if (other) return S(other).api.setTimeout(f, ms, ...args); f = laterText(f, 'setTimeout'); if (laterStops(f)) return 0; return pageTimer(addTimer(handlerArg(f), ms | 0, false, args, X.nesting)); },
+    setInterval(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); const other = timerWindow(this); if (other) return S(other).api.setInterval(f, ms, ...args); f = laterText(f, 'setInterval'); if (laterStops(f)) return 0; return pageTimer(addTimer(handlerArg(f), ms | 0, true, args, X.nesting)); },
     clearTimeout(id = 0) { timers.delete(id | 0); },
     clearInterval(id = 0) { timers.delete(id | 0); },
     requestAnimationFrame(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); 

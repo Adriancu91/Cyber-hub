@@ -243,10 +243,12 @@ function goFrame(s, url, first, how = {}) {
   }
   if (url.startsWith('javascript:')) {
     // The script runs in the frame; a text it gives becomes the document.
-    const code = decodeURIComponent(url.slice(11)), w = s.frame;
+    const w = s.frame;
     if (!reaches(how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), S(S(w).api.document)) || !allows(S(S(w).api.document), 'allow-scripts')) return;
     // (Whatever starts after it takes its place.)
     const inside = S(S(w).api.document);
+    if (X.trusting && (url = trustedGoing(how.by ?? inside, url)) === null) return;
+    const code = decodeURIComponent(url.slice(11));
     if (X.policed && (goingStops(how.by, url, false, how.by === (s.tab ? null : docState(s)) ? s : null) || (inside !== how.by && !S(w).initial && goingStops(inside, url)))) return;
     const turn = s.going ?? (s.going = { script: true });
     addTimer(() => { if (s.going !== turn && turn.script) return; if (turn.script) s.going = null; if (S(w).dead) return; const r = S(w).api.evaluate(code); if (typeof r === 'string') queueFrame(s, S(S(w).api.document).url, r, 'text/html', { ...how, replace: true, script: true }); }, 0, false, []);
