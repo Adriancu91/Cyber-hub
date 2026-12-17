@@ -10,65 +10,42 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (17 dec 2026, sesiunea 20)
-Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = măsurat azi cu programul de la începutul sesiunii sau, la dosarele vechi, cifra sesiunii 19. Țintele loturilor 49–53 sunt pe grupuri de dosare și stau în rândurile lor, mai jos: toate atinse.
+## Ultima măsurătoare (17 dec 2026, sesiunea 21)
+Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = măsurat azi cu programul de la începutul sesiunii sau, unde scrie „(20)”, cifra sesiunii 20.
 
 | Dosar WPT | Început de sesiune | Acum |
 |---|---|---|
-| `WebCryptoAPI` | 4 / 137 = 2,9 % | **80 / 137 = 58,4 %** |
-| `trusted-types` | 11 / 235 = 4,7 % | **206 / 235 = 87,7 %** |
-| `navigation-api` | 2 / 493 = 0,4 % | **420 / 493 = 85,2 %** |
-| `referrer-policy` | 1 214 / 1 482 = 81,9 % | **1 442 / 1 482 = 97,3 %** |
-| `cookiestore` | 0 / 56 = 0,0 % | **36 / 56 = 64,3 %** |
-| `close-watcher` | 3 / 53 = 5,7 % | **47 / 53 = 88,7 %** |
-| `scheduler` | 9 / 39 = 23,1 % | **30 / 39 = 76,9 %** |
-| `storage` | 1 / 26 = 3,8 % | **10 / 26 = 38,5 %** |
-| `notifications` | 0 / 25 = 0,0 % | **8 / 25 = 32,0 %** |
-| `screen-orientation` | 0 / 15 = 0,0 % | **2 / 15 = 13,3 %** |
-| `mediasession` | 0 / 9 = 0,0 % | **7 / 9 = 77,8 %** |
-| `media-capabilities` | 0 / 7 = 0,0 % | **2 / 7 = 28,6 %** |
-| `geolocation` | 4 / 24 = 16,7 % | **20 / 24 = 83,3 %** |
-| `screen-wake-lock` | 3 / 17 = 17,6 % | **14 / 17 = 82,4 %** |
-| `web-share` | 2 / 15 = 13,3 % | **14 / 15 = 93,3 %** |
-| `requestidlecallback` | 15 / 21 = 71,4 % | **19 / 21 = 90,5 %** |
-| `css/css-highlight-api` | 1 / 25 = 4,0 % | **12 / 25 = 48,0 %** |
-| `urlpattern` | 0 / 9 = 0,0 % | **6 / 9 = 66,7 %** |
-| `compression` | 0 / 20 = 0,0 % | **5 / 20 = 25,0 %** |
-| `dom/nodes` | 362 / 419 = 86,4 % | **362 / 419 = 86,4 %** |
-| `dom/events` | 132 / 182 = 72,5 % | **132 / 182 = 72,5 %** |
-| `shadow-dom` | 194 / 351 = 55,3 % | **194 / 351 = 55,3 %** |
-| `html/webappapis` | 282 / 346 = 81,5 % | **282 / 346 = 81,5 %** |
-| `IndexedDB` | 213 / 229 = 93,0 % | **213 / 229 = 93,0 %** |
-| `html/browsers` | 553 / 784 = 70,5 % | **557 / 784 = 71,0 %** |
-| `fullscreen` | 79 / 91 = 86,8 % | **80 / 91 = 87,9 %** |
-| `custom-elements` | 153 / 222 = 68,9 % | **154 / 222 = 69,4 %** |
-| `content-security-policy` | 716 / 931 = 76,9 % | **726 / 931 = 78,0 %** |
-| `html/semantics/forms` | 371 / 533 = 69,6 % | **371 / 533 = 69,6 %** |
-| `html/interaction` | 83 / 206 = 40,3 % | **83 / 206 = 40,3 %** |
-| `html/semantics/interactive-elements` | 62 / 105 = 59,0 % | **62 / 105 = 59,0 %** |
-| `html/semantics/popovers` | 54 / 89 = 60,7 % | **54 / 89 = 60,7 %** |
-| `html/dom` | 197 / 244 = 80,7 % | **197 / 244 = 80,7 %** |
-| `html/syntax` | 181 / 235 = 77,0 % | **181 / 235 = 77,0 %** |
-| `html/semantics/scripting-1/the-script-element` | 410 / 477 = 86,0 % | **410 / 477 = 86,0 %** |
-| `fetch` | 312 / 521 = 59,9 % | **313 / 521 = 60,1 %** |
-| `wasm` | 303 / 413 = 73,4 % | **310 / 413 = 75,1 %** |
-| `workers` | 220 / 279 = 78,9 % | **220 / 279 = 78,9 %** |
-| `cookies` | 75 / 89 = 84,3 % | **75 / 89 = 84,3 %** |
-| `webstorage` | 51 / 54 = 94,4 % | **51 / 54 = 94,4 %** |
-| `permissions` | 12 / 13 = 92,3 % | **12 / 13 = 92,3 %** |
-| `pointerlock` | 17 / 19 = 89,5 % | **17 / 19 = 89,5 %** |
-| `input-events` | 11 / 27 = 40,7 % | **11 / 27 = 40,7 %** |
-| `clipboard-apis` | 48 / 59 = 81,4 % | **48 / 59 = 81,4 %** |
-| `html/editing` | 102 / 142 = 71,8 % | **102 / 142 = 71,8 %** |
+| `service-workers` | 2 / 297 = 0,7 % | **181 / 297 = 60,9 %** |
+| `sanitizer-api` | 2 / 49 = 4,1 % | **45 / 49 = 91,8 %** |
+| `domparsing` | 29 / 98 = 29,6 % | **86 / 98 = 87,8 %** |
+| `html/syntax` | 180 / 235 = 76,6 % | **201 / 235 = 85,5 %** |
+| `content-security-policy` (20) | 726 / 931 = 78,0 % | **747 / 931 = 80,2 %** |
+| `trusted-types` (20) | 206 / 235 = 87,7 % | **212 / 235 = 90,2 %** |
+| `fetch` (20) | 313 / 521 = 60,1 % | **323 / 521 = 62,0 %** |
+| `html/webappapis` (20) | 282 / 346 = 81,5 % | **286 / 346 = 82,7 %** |
+| `dom/nodes` (20) | 362 / 419 = 86,4 % | **362 / 419 = 86,4 %** |
+| `dom/events` (20) | 132 / 182 = 72,5 % | **133 / 182 = 73,1 %** |
+| `shadow-dom` (20) | 194 / 351 = 55,3 % | **195 / 351 = 55,6 %** |
+| `custom-elements` (20) | 154 / 222 = 69,4 % | **155 / 222 = 69,8 %** |
+| `cookies` (20) | 75 / 89 = 84,3 % | **76 / 89 = 85,4 %** |
+| `workers` (20) | 220 / 279 = 78,9 % | **220 / 279 = 78,9 %** |
+| `xhr` (20) | 261 / 334 = 78,1 % | **261 / 334 = 78,1 %** |
+| `html/dom` (20) | 197 / 244 = 80,7 % | **197 / 244 = 80,7 %** |
+| `eventsource` (20) | 61 / 66 = 92,4 % | **61 / 66 = 92,4 %** |
+| `html/browsers` (20) | 557 / 784 = 71,0 % | **560 / 784 = 71,4 %** |
+| `IndexedDB` (20) | 213 / 229 = 93,0 % | **213 / 229 = 93,0 %** |
+| `webstorage` (20) | 51 / 54 = 94,4 % | **51 / 54 = 94,4 %** |
+Mașina făcea și altceva în timpul măsurătorii, iar câteva fișiere au depășit timpul sau au ieșit altfel; rulate singure, trec, și cifrele din tabel le numără: 3 la `dom/nodes` (359 în măsurătoarea mare), 5 la `html/browsers` (555), 3 la `IndexedDB` (210), 1 la `sanitizer-api` (44). Testele picate din `html/browsers` au fost rulate și cu programul de la începutul sesiunii: niciunul nu trecea înainte și pică acum. `content-security-policy`, `trusted-types`, `xhr` și `html/browsers` sunt măsurate în timpul părții 55, înaintea ultimelor schimbări la `service worker`.
 
-`html/webappapis` a dat 281 și `fetch` 308 în măsurătoarea mare: mașina făcea și altceva, iar un test din primul și cinci din al doilea au depășit timpul; rulate singure, trec (cifra lui `fetch` din tabel e cea cu ele). `wasm` e strâns legat de timp: 311 în sesiunea 17, 303 la începutul sesiunii, 310 acum, deși partea lui din motor nu s-a schimbat. Testele picate din `fetch` au fost rulate și cu programul de la începutul sesiunii: niciunul nu trecea înainte și pică acum.
+Măsurate doar la începutul sesiunii, cu programul sesiunii 20: `selection` 78 / 132, `uievents` 46 / 70, `permissions-policy` 45 / 119 (plus 4 care depășesc timpul doar când mașina e ocupată; singure trec, deci 49 ca în sesiunea 19), `intersection-observer` 83 / 164, `resize-observer` 25 / 37, `web-animations` 70 / 144, `css/cssom-view` 125 / 240, `css/cssom` 101 / 276, `pointerevents` 89 / 188, `upgrade-insecure-requests` 167 / 195, `mixed-content` 332 / 389. Nicio scădere față de sesiunile dinainte.
+Încă aproape goale: `largest-contentful-paint` 0 / 75, `event-timing` 1 / 74, `subresource-integrity` 3 / 26, `paint-timing` 11 / 59, `performance-timeline` 28 / 53, `gamepad` 2 / 6. De aici vine lotul următor.
 
-Dosare fără nicio schimbare azi, măsurate prima dată după sesiunea 18 (la începutul sesiunii): `webgl` 24 / 25, `webaudio` 268 / 306, `webvtt` 73 / 75, `media-source` 68 / 97, `xhr` 261 / 334, `encoding` 144 / 153, `import-maps` 46 / 49, `eventsource` 61 / 66, `webmessaging` 125 / 140, `url` 31 / 35, `FileAPI` 56 / 69, `web-locks` 24 / 30, `streams` 53 / 87.
-Văzute prima dată, aproape goale: `service-workers` 2 / 297, `largest-contentful-paint` 0 / 75, `event-timing` 1 / 74, `sanitizer-api` 1 / 49, `domparsing` 29 / 98, `subresource-integrity` 3 / 26, `paint-timing` 12 / 59, `performance-timeline` 28 / 53, `gamepad` 2 / 6. De aici vin loturile următoare.
+**Nemăsurate la sfârșit, lipsă de timp:** `referrer-policy` (1 442 / 1 482 în sesiunea 20; felul în care se pun antetele s-a atins azi, dar numai pentru cererile trimise mai departe de un `service worker`), `navigation-api` (420 / 493), formularele, `html/editing`, `the-script-element` (410 / 477), `css/css-highlight-api`, `svg`, filmele, `canvas`, `wasm`. De măsurat întâi sesiunea viitoare.
 
-**Nemăsurate la sfârșit, lipsă de timp** (cifra sesiunii 19, în paranteză): `selection` (78 / 132), `uievents` (46 / 70), `pointerevents` (89 / 188), `permissions-policy` (49 / 119), `css/cssom-view` (125 / 240), `css/cssom` (100 / 276), `intersection-observer` (85 / 164), `resize-observer` (25 / 37), `svg` (583 / 827; linkurile din formule s-au schimbat azi), `web-animations` (69 / 144); din sesiunea 18: filmele (288 / 322), `mixed-content` (333 / 389), `html/canvas`, `upgrade-insecure-requests` (167 / 195). De măsurat întâi sesiunea viitoare, împreună cu cele văzute azi doar la început. `content-security-policy` e măsurat la mijlocul sesiunii, înaintea părților 52–53.
+Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, pe aceeași mașină: 2 097–2 113 ms înainte, 2 098–2 139 ms acum: nicio încetinire.
 
 ### De știut despre cifre
+- **Rulatorul, schimbat pe 17 dec (sesiunea 21):** când rulează cu serverul, arborele de probă lasă paginile să aibă `service worker` (`world.services`); fără server nu se schimbă nimic.
 - **Rulatorul, schimbat pe 17 dec (sesiunea 20):** pozele BMP simple sunt decodate (`examples/comun/png.rs`): 122 de teste din `referrer-policy` citeau răspunsul dintr-o astfel de poză, deci câștigul lor vine de aici, nu din legătură. Testele pot spune unde e omul și ce permite (două comenzi WebDriver BiDi, `set_geolocation_override` și `permissions.set_permission`); arborele de probă spune „da” la notificări și la trimiterea către alt program. Numărul de fișiere nu s-a schimbat.
 - **Criptarea:** două teste (`pbkdf2`, `successes_RSA-OAEP`) pică doar din cauza timpului: fac sute de chei sau milioane de pași în cele 20 s. Corectitudinea calculelor e verificată separat, cu răspunsurile altei biblioteci (`src/cripto/probe.txt`, în `cargo test`).
 - **Rulatorul, schimbat pe 17 dec (sesiunea 19):** arborele de probă **așază acum simplu pagina** (`src/asezare.rs`: blocuri, rânduri, `flex`, poziții, derulare), într-o fereastră de 800 × 600 (era 1 024 × 768), ca testele cu măsuri și derulare să aibă ce măsura; `NOLAYOUT=1` îl oprește. O parte din câștiguri vin de aici, nu din legătură: în navigator, măsurile le dă `web/`. Mouse-ul din teste apasă în mijlocul adevărat al elementului (înainte la punctul 1, 1), respectă pauzele și lucrează ca un program din afară. `set_permission` merge. Numărul de fișiere nu s-a schimbat.
@@ -150,9 +127,9 @@ Văzute prima dată, aproape goale: `service-workers` 2 / 297, `largest-contentf
 | 2026-12-17 | B6, partea 52 (locul omului, ecranul aprins, trimiterea, evidențierea textului) | `navigator.geolocation` (cu voia omului; locul îl dă gazda), `navigator.wakeLock` (ecranul nu se stinge la un film), `navigator.share`, `requestIdleCallback` întreg (`IdleDeadline`, termenul), `CSS.highlights` (GitHub și editoarele colorează text fără noduri noi). Cifra de la început, cu serverul: `geolocation` 4 / 24, `screen-wake-lock` 3 / 17, `web-share` 2 / 15, `requestidlecallback` 15 / 21, `css/css-highlight-api` 1 / 25, împreună 25 / 102 = 24,5 %. Ținta, scrisă înainte de cod: cel puțin 52 / 102 = 51 % | gata: împreună 25 → **79 / 102 = 77,5 %** (`geolocation` 20, `screen-wake-lock` 14, `web-share` 14, `requestidlecallback` 19, `css/css-highlight-api` 12). Noutăți în trăsătura `Pagina`: `place`, `keep_awake`, `share`, `set_highlights`; în `Page`: `place_changed` |
 | 2026-12-17 | B6, partea 53 (de unde vine omul: `Referer`) | dosarul `referrer-policy`, nemăsurat până azi: ce adresă a paginii de dinainte se spune mai departe la poze, linkuri, scripturi. Două cauze mari ale testelor picate: pozele aduse printr-o redirecționare (122) și linkurile din formule matematice (86). Cifra de la început, cu serverul: 1 214 / 1 482 = 81,9 %. Ținta, scrisă înainte de cod: cel puțin 1 390 / 1 482 = 93,8 % | gata: 1 214 → **1 442 / 1 482 = 97,3 %**. 122 dintre testele câștigate citeau răspunsul dintr-o poză BMP pe care rulatorul nu o știa decoda: câștigul lor e al rulatorului. Două scăpări adevărate, reparate: `referrerpolicy` scris pe un `<iframe>` era ignorat, iar un modul adus cu `import()` nu ținea regula scriptului care l-a cerut; în ambele cazuri se putea spune mai departe mai mult decât voia pagina |
 | 2026-12-17 | B6, partea 54 (HTML-ul curățat: `setHTML`, `Sanitizer`, bucăți de HTML puse oriunde) | site-urile care arată texte scrise de alții (comentarii, mesaje, e-mailuri) au acum în standard o funcție care scoate singură tot ce poate rula: `setHTML`, cu obiectul `Sanitizer`; la noi lipsea cu totul. Tot aici: `appendHTML`, `beforeHTML`, `replaceWithHTML` și celelalte, HTML-ul pus în pagină pe măsură ce vine (`streamHTML`), `createParserOptions` la Trusted Types. Cifra de la început, cu serverul: `sanitizer-api` 2 / 49 = 4,1 %, `domparsing` 29 / 98 = 29,6 %. Ținta, scrisă înainte de cod: `sanitizer-api` cel puțin 37 / 49 = 75 %, `domparsing` cel puțin 64 / 98 = 65 % | gata: `sanitizer-api` 2 → **45 / 49 = 91,8 %** (ținta 37), `domparsing` 29 → **86 / 98 = 87,8 %** (ținta 64). Curățarea se face chiar în timpul citirii, cum cere standardul, deci analizorul de HTML (`src/html.rs`) a fost scris din nou, după tot standardul: etichete greșit închise, tabele stricate, șabloane, `select`-ul nou. Verificat cu testele publice html5lib (3 888 din 3 904; restul cer scripturi sau `selectedcontent`) și cu 3 000 de pagini stricate la întâmplare, citite întregi și literă cu literă. De aici și `html/syntax` 180 → 201 și `html/webappapis` 282 → 286. Programul nou de probă: `examples/html5lib.rs` |
-| 2026-12-17 | B6, partea 55 (`caches` și lucrătorii care țin site-ul: `service worker`) | un site poate păstra singur fișiere (`caches`) și poate avea un program al lui care răspunde în locul rețelei (`navigator.serviceWorker`): pornire fără internet, mesaje între pagini; la noi lipsea tot. Cifra de la început, cu serverul: `service-workers` 2 / 297 = 0,7 %. Ținta, scrisă înainte de cod: cel puțin 104 / 297 = 35 % | în lucru |
+| 2026-12-17 | B6, partea 55 (`caches` și lucrătorii care țin site-ul: `service worker`) | un site poate păstra singur fișiere (`caches`) și poate avea un program al lui care răspunde în locul rețelei (`navigator.serviceWorker`): pornire fără internet, mesaje între pagini; la noi lipsea tot. Cifra de la început, cu serverul: `service-workers` 2 / 297 = 0,7 %. Ținta, scrisă înainte de cod: cel puțin 104 / 297 = 35 % | gata: 2 → **181 / 297 = 60,9 %** (ținta 104). Merg: păstrarea fișierelor (`caches`, și după ce se închide pagina), instalarea, actualizarea și scoaterea lucrătorului, răspunsurile lui pentru cadre, poze, scripturi, `fetch` și workeri, mesajele cu pagina, cererea pornită din timp. O grijă de siguranță: o cerere venită de la alt site și trimisă mai departe de lucrător rămâne a acelui site (cookie-urile `SameSite` nu pleacă cu ea). Proba proprie: un site care merge la a doua vizită cu rețeaua oprită (`tests/pagina.rs`). Lipsesc: pagina principală adusă de lucrător (o deschide gazda), rutele fixe (`addRoutes`, 12 teste, propunere), push |
 
-Lipsesc, știut: la WebGL, netezirea marginilor (`antialias`) și placa video (desenăm cu procesorul); la sunet, sunetul din jurul capului (HRTF) și microfonul; la filme, sursele din workeri, DRM (`MediaKeys`), înregistrarea (`MediaRecorder`), iar decodarea MP4 / WebM / MP3 / Ogg e a gazdei; din `WebAssembly` memoria împărțită între fire, obiectele cu curățare automată și modulele aduse cu `import`, `ServiceWorker` (și ce ține de el: `caches`, notificările push), în criptare Ed448 / X448 și algoritmii propuși (ML-KEM, ML-DSA, SHA-3…), formatul Brotli la `CompressionStream`, atributul `csp` al cadrelor, „worklet”-urile, `WebTransport`, `byobRequest` la fluxurile de octeți. Un worker rulează pe rând cu pagina, nu în paralel cu ea.
+Lipsesc, știut: la WebGL, netezirea marginilor (`antialias`) și placa video (desenăm cu procesorul); la sunet, sunetul din jurul capului (HRTF) și microfonul; la filme, sursele din workeri, DRM (`MediaKeys`), înregistrarea (`MediaRecorder`), iar decodarea MP4 / WebM / MP3 / Ogg e a gazdei; din `WebAssembly` memoria împărțită între fire, obiectele cu curățare automată și modulele aduse cu `import`, din `ServiceWorker` pagina principală adusă de el (deci pornirea fără internet), `addRoutes` și notificările push, în criptare Ed448 / X448 și algoritmii propuși (ML-KEM, ML-DSA, SHA-3…), formatul Brotli la `CompressionStream`, atributul `csp` al cadrelor, „worklet”-urile, `WebTransport`, `byobRequest` la fluxurile de octeți. Un worker rulează pe rând cu pagina, nu în paralel cu ea.
 
 Pragul lotului B6 (site-urile din grupul 1) nu e măsurat: cere pagina adevărată, adică legarea de `web/`.
 
