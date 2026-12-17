@@ -14,8 +14,8 @@ function mediaOf(s) {
   X.mediaUsed = true;
   return (s.media = {
     s, network: MEDIA_EMPTY, ready: 0, error: null, url: '', source: null, paused: true, ended: false, seeking: false, autoplaying: true,
-    duration: NaN, w: 0, h: 0, video: false, at: 0, since: 0, start: 0, rate: 1, usual: 1, pitch: true, volume: 1, hush: null, played: [], from: null,
-    waiting: [], promised: [], gen: 0, pick: 0, seek: 0, tick: null, told: 0, marched: null, tracks: [], list: null, sink: '', stopFetch: null, letGo: null, next: null,
+    duration: NaN, w: 0, h: 0, shows: false, video: null, at: 0, since: 0, start: 0, rate: 1, usual: 1, pitch: true, volume: 1, hush: null, played: [], from: null,
+    waiting: [], promised: [], gen: 0, pick: 0, seek: 0, tick: null, told: 0, marched: null, tracks: [], list: null, sink: '', stopFetch: null, letGo: null, next: null, ms: null, limit: null, awaits: null, given: null, audio: null,
   });
 }
 /** Silent: as a script has said, else as the attribute says. */
@@ -41,7 +41,8 @@ const moving = (m) => !m.paused && !m.ended && !m.seeking && m.ready >= 3 && m.e
 function mediaAt(m) {
   if (m.since === null || !m.runs) return m.at;
   const t = m.at + (hNow() - m.since) / 1000 * m.rate;
-  return m.duration >= 0 ? Math.min(t, m.duration) : t;
+  const end = m.ms ? Math.min(m.limit, m.duration) : m.duration;
+  return end >= 0 ? Math.min(t, end) : t;
 }
 /** Something changed: what has passed is counted, then time goes on or stands. */
 function mediaTurn(m, at = mediaAt(m)) {
@@ -63,18 +64,21 @@ function mediaPlan(m) {
   if (m.tick !== null) { timers.delete(m.tick); m.tick = null; }
   if (!m.runs || m.rate <= 0) return;
   const at = mediaAt(m);
-  let next = Math.min(m.duration - at, 0.25 * m.rate);
+  let next = Math.min((m.ms ? Math.min(m.limit, m.duration) : m.duration) - at, 0.25 * m.rate);
   for (const t of m.tracks) if (t.mode !== 'disabled') for (const c of t.cues) { const { start, end } = S(c); if (start > at) next = Math.min(next, start - at); if (end > at) next = Math.min(next, end - at); }
   m.tick = addTimer(() => { m.tick = null; mediaLook(m); }, Math.max(1, Math.ceil(next / m.rate * 1000)), false, []);
 }
 function mediaLook(m) {
   const at = mediaAt(m);
-  if (at >= m.duration) {
+  if (at >= m.duration && (!m.ms || m.ms.state === 'ended')) {
     if (hAttr(m.s.id, 'loop') !== null && m.rate > 0) { marchOn(m, false); seekTo(m, 0); return; }
     mediaTurn(m, m.duration);
+    if (m.ms) X.sizeNow(m.ms, at);
     mediaEnds(m);
     return;
   }
+  // A film in pieces: what comes next is not here yet.
+  if (m.ms) X.sourceMoved(m.ms);
   marchOn(m, false);
   mediaPlan(m);
 }
@@ -97,7 +101,7 @@ function seekTo(m, to) {
   const at = Math.max(0, Math.min(to, m.duration));
   mediaTurn(m, at);
   mediaEvent(m, 'seeking');
-  mediaTask(m, () => {
+  const land = () => {
     if (m.seek !== n || m.gen !== g) return;
     m.seeking = false;
     m.marched = null;
@@ -106,7 +110,15 @@ function seekTo(m, to) {
     mediaTask(m, () => { tellMedia(m.s, 'timeupdate'); tellMedia(m.s, 'seeked'); });
     if (at >= m.duration && !(hAttr(m.s.id, 'loop') !== null && !m.paused)) mediaTask(m, () => { if (m.seek === n) mediaEnds(m); });
     else if (at >= m.duration) mediaTask(m, () => { if (m.seek === n) seekTo(m, 0); });
-  });
+    if (m.ms) X.sourceMoved(m.ms);
+  };
+  if (m.ms) {
+    // It lands only where something is.
+    m.awaits = () => mediaTask(m, land);
+    const here = X.sourceBuffered(m.ms).some(([a, z]) => at >= a - 0.1 && (at < z || z >= m.duration - 0.001));
+    if (!here && m.ready > 1) { m.ready = 1; if (!m.paused) mediaEvent(m, 'waiting'); }
+    mediaTask(m, () => { if (m.seek === n && m.ms) X.sourceMoved(m.ms); });
+  } else mediaTask(m, land);
 }
 
 // ---- loading (4.8.11.5)
@@ -117,6 +129,8 @@ function holdMedia(m) { m.letGo ??= holdLoad(m.s); }
 function mediaLoad(s) {
   const m = mediaOf(s);
   m.pick++; m.gen++;
+  if (m.ms) X.leaveSource(m);
+  for (const l of [m.audio, m.video]) if (l) for (const t of S(l).list.slice()) dropAv(l, t);
   m.stopFetch?.(); m.stopFetch = null; m.next = null; m.wake = null;
   for (const x of m.promised.slice()) x.run();
   if (m.network === MEDIA_LOADING || m.network === MEDIA_IDLE) mediaEvent(m, 'abort');
@@ -136,6 +150,9 @@ function mediaLoad(s) {
   if (m.rate !== m.usual) { m.rate = m.usual; mediaEvent(m, 'ratechange'); }
   m.error = null;
   m.autoplaying = true;
+  // (Its address may be taken back as soon as it was given.)
+  const src = hAttr(s.id, 'src');
+  m.given = X.sources && src ? X.sources.get((docResolve(src, docState(s)) ?? '').split('#')[0]) ?? null : null;
   pickMedia(m);
 }
 /** "The resource selection algorithm". */
@@ -153,6 +170,7 @@ function pickMedia(m) {
     const failed = () => {
       m.error = mediaError(4, 'The file cannot be brought, or is of no kind that can be played');
       m.network = MEDIA_NOTHING;
+      if (m.ms) X.leaveSource(m);
       mediaTask(m, () => {
         refusePlay(takePromises(m), 'NotSupportedError', 'No file that can be played');
         tellMedia(s, 'error');
@@ -162,12 +180,14 @@ function pickMedia(m) {
     if (m.source !== null) {
       m.url = '';
       if (S(m.source).stream) { streamArrived(m); return; }
+      if (S(m.source).mediaSource) { X.attachSource(m, S(m.source), failed); return; }
       const url = win.URL.createObjectURL(m.source);
       bringMedia(m, url, () => { win.URL.revokeObjectURL(url); failed(); }, here);
     } else if (own !== null) {
       const url = own === '' ? null : docResolve(own, docState(s));
       if (url === null) { if (own !== '') m.url = own; failed(); return; }
       m.url = url;
+      if (m.given) { X.attachSource(m, m.given, failed); return; }
       bringMedia(m, url, failed, here);
     } else trySource(m, S(wrap(first)), here);
   });
@@ -185,6 +205,7 @@ function trySource(m, c, here) {
   const url = src === null || src === '' ? null : docResolve(src, docState(s)), view = docState(s).view;
   if (url === null || (type !== null && asciiTrim(type) !== '' && !playable(type)) || (media !== null && asciiTrim(media) !== '' && view && !S(view).api.media(media))) { failed(); return; }
   m.url = url;
+  if (X.sources?.has(url)) { X.attachSource(m, X.sources.get(url), failed); return; }
   bringMedia(m, url, failed, here);
 }
 function nextSource(m, c, here) {
@@ -218,19 +239,20 @@ function bringMedia(m, url, failed, here) {
     });
     m.stopFetch = () => { if (!ended) stop(); };
   };
-  if (preload === 'none' && hAttr(s.id, 'autoplay') === null && m.paused) {
+  if (preload === 'none' && !url.startsWith('blob:') && hAttr(s.id, 'autoplay') === null && m.paused) {
     mediaTask(m, () => { m.network = MEDIA_IDLE; tellMedia(s, 'suspend'); unholdMedia(m); });
     m.wake = () => { m.wake = null; holdMedia(m); mediaTask(m, () => { m.network = MEDIA_LOADING; go(); }); };
   } else go();
 }
-function mediaArrivedWhole(m, [duration, w, h, , video], url) {
+function mediaArrivedWhole(m, [duration, w, h, audio, video], url) {
   const { s } = m;
   mediaTask(m, () => {
     tellMedia(s, 'progress');
     mediaTask(m, () => {
       m.duration = duration;
       if (s.local === 'video' && video) { m.w = w; m.h = h; }
-      m.video = video;
+      m.shows = video;
+      for (const [what, any] of [['audio', audio], ['video', video]]) if (any) addAv(avList(m, what), newAv(what, { name: `${++avNumber}`, kind: 'main', on: true }));
       tellMedia(s, 'durationchange');
       if (m.w > 0) mediaEvent(m, 'resize');
       m.ready = 1;
@@ -333,9 +355,9 @@ member(HTMLMediaElement, {
   get error() { return V_(this).error; }, get networkState() { return V_(this).network; }, get readyState() { return V_(this).ready; }, get seeking() { return V_(this).seeking; },
   get currentSrc() { return V_(this).url; }, get paused() { return V_(this).paused; }, get duration() { return V_(this).duration; },
   get srcObject() { return V_(this).source; },
-  set srcObject(v) { const m = V_(this); if (v === undefined) v = null; if (v !== null && (typeof v !== 'object' || !branded(v) || !(S(v).stream || v instanceof Blob))) throw new TypeError('not a MediaStream or a Blob'); m.source = v; mediaLoad(m.s); },
-  get buffered() { const m = V_(this); return timeRanges(m.ready > 0 && m.duration > 0 && m.duration < Infinity ? [[0, m.duration]] : []); },
-  get seekable() { const m = V_(this); return timeRanges(m.ready > 0 && m.duration < Infinity ? [[0, m.duration]] : []); },
+  set srcObject(v) { const m = V_(this); if (v === undefined) v = null; if (v !== null && (typeof v !== 'object' || !branded(v) || !(S(v).stream || S(v).mediaSource || v instanceof Blob))) throw new TypeError('not a MediaStream or a Blob'); m.source = v; mediaLoad(m.s); },
+  get buffered() { const m = V_(this); return m.ms ? timeRanges(X.sourceBuffered(m.ms)) : timeRanges(m.ready > 0 && m.duration > 0 && m.duration < Infinity ? [[0, m.duration]] : []); },
+  get seekable() { const m = V_(this); if (m.ms) { const d = m.ms.duration, l = X.sourceBuffered(m.ms), { live } = m.ms; return timeRanges(d !== d ? [] : d < Infinity ? [[0, d]] : live ? [[Math.min(live[0], l[0]?.[0] ?? live[0]), Math.max(live[1], l.at(-1)?.[1] ?? 0)]] : l.length ? [[0, l.at(-1)[1]]] : []); } return timeRanges(m.ready > 0 && m.duration < Infinity ? [[0, m.duration]] : []); },
   get played() { const m = V_(this), l = m.played.map((x) => [...x]); if (m.from !== null) { const now = mediaAt(m); if (now > m.from) addRange(l, m.from, now); } return timeRanges(l); },
   load() { mediaLoad(V_(this).s); },
   canPlayType(type) { if (arguments.length < 1) few(1, arguments.length); V_(this); return ['', 'maybe', 'probably'][playable(str(type))]; },
@@ -386,7 +408,7 @@ member(HTMLMediaElement, {
 idl(HTMLMediaElement, { constants: { NETWORK_EMPTY: 0, NETWORK_IDLE: 1, NETWORK_LOADING: 2, NETWORK_NO_SOURCE: 3, HAVE_NOTHING: 0, HAVE_METADATA: 1, HAVE_CURRENT_DATA: 2, HAVE_FUTURE_DATA: 3, HAVE_ENOUGH_DATA: 4 } });
 member(win.HTMLVideoElement, {
   get videoWidth() { return V_(this).w; }, get videoHeight() { return V_(this).h; },
-  getVideoPlaybackQuality() { const m = V_(this); return brand(oCreate(win.VideoPlaybackQuality.prototype), { time: hNow(), total: Math.round(mediaAt(m) * 25) }); },
+  getVideoPlaybackQuality() { const m = V_(this); return brand(oCreate(win.VideoPlaybackQuality.prototype), { time: win.performance.now(), total: Math.round(mediaAt(m) * 25) }); },
 });
 class VideoPlaybackQuality { constructor() { illegal(); } get creationTime() { return S(this).time; } get droppedVideoFrames() { S(this); return 0; } get totalVideoFrames() { return S(this).total; } get corruptedVideoFrames() { S(this); return 0; } }
 idl(VideoPlaybackQuality);

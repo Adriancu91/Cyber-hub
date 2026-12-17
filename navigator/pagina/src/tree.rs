@@ -465,6 +465,13 @@ pub trait Pagina {
     /// A film or a sound was started, stopped, moved, made louder … `None` = its file is not used any more. Between two calls it
     /// goes on by itself: at `at + rate · (seconds since the call)`.
     fn media_state(&mut self, _el: Node, _now: Option<&crate::media::Playing>) {}
+    /// A film brought in pieces by a script (Media Source Extensions): the bytes of the piece, and how many seconds later than
+    /// they say its frames are. The numbers of the readers of one film (picture, sound) come with `media_feeds`.
+    fn feed_media(&mut self, _feed: u32, _piece: &[u8], _offset: f64) {}
+    /// The frames between these moments are gone.
+    fn unfeed_media(&mut self, _feed: u32, _from: f64, _to: f64) {}
+    /// The element plays what comes through these readers.
+    fn media_feeds(&mut self, _el: Node, _feeds: &[u32]) {}
     /// A script has brought a font (`new FontFace(…)`, `document.fonts.load(…)`): its number, its family in small letters, its
     /// descriptors as in `@font-face` (`font-style: normal; font-weight: bold …`), its file (TTF, OTF, WOFF, WOFF2).
     /// `false` = the file is no font. It counts until `drop_font`.

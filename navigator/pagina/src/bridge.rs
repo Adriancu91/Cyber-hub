@@ -21,6 +21,7 @@ use alloc::format;
 use alloc::rc::Rc;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
+use crate::media::{Piece, Track};
 use cyber_js::{Engine, Host, HostValue as V, JsError, Limits, Prelude};
 
 /// The prelude, in the order it runs. All files share one function scope.
@@ -60,6 +61,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/87-sunet.js"),
     include_str!("js/87-media.js"),
     include_str!("js/87-vtt.js"),
+    include_str!("js/87-sursa-media.js"),
     include_str!("js/94-nefolosite.js"),
     include_str!("js/95-intrare.js"),
     include_str!("js/96-reactii.js"),
@@ -116,6 +118,8 @@ pub struct Bridge<P: Pagina> {
     drawings: Drawings,
     shown: BTreeMap<Node, u32>,
     sounds: Sounds,
+    /// The readers of films that come in pieces (87-sursa-media.js), and the last number given.
+    feeds: (BTreeMap<u32, crate::media::Feed>, u32),
     /// The import maps, by the global object of their window.
     pub(crate) maps: BTreeMap<u32, ImportMap>,
     /// The window the engine asks for now.
@@ -442,6 +446,58 @@ impl<P: Pagina + 'static> Bridge<P> {
                 },
                 _ => V::Null,
             },
+            // A film in pieces: a new reader (its type) → its number, or null.
+            "feed" => match crate::media::Feed::new(text(a, 1)) {
+                Some(f) => {
+                    self.feeds.1 += 1;
+                    self.feeds.0.insert(self.feeds.1, f);
+                    V::Number(self.feeds.1 as f64)
+                }
+                None => V::Null,
+            },
+            // More of it → [was it good, is something half here, what it held …].
+            "piece" => {
+                let (n, Some(V::Bytes(b))) = (num(a, 1) as u32, a.get(2)) else { return V::Null };
+                let Some(f) = self.feeds.0.get_mut(&n) else { return V::Null };
+                let (l, ok) = f.push(b);
+                if ok {
+                    self.page.feed_media(n, b, num(a, 3));
+                }
+                let mut out = alloc::vec![V::Bool(ok), V::Bool(f.inside()), V::Bool(f.counts())];
+                out.extend(l.into_iter().map(|p| match p {
+                    Piece::Init(d, l) => {
+                        let track = |t: Track| V::List(alloc::vec![V::Number(t.id as f64), V::String((t.kind as char).to_string().as_str().into()), V::String(t.codec.as_str().into()), V::String(t.lang.as_str().into()), V::Number(t.width as f64), V::Number(t.height as f64)]);
+                        V::List(alloc::vec![V::Number(d), V::List(l.into_iter().map(track).collect())])
+                    }
+                    Piece::Frames(id, l) => {
+                        let b = l.iter().flat_map(|f| [f.pts, f.dts, f.dur, f.key as u8 as f64]).flat_map(f64::to_le_bytes).collect();
+                        V::List(alloc::vec![V::Number(id as f64), V::Bytes(b)])
+                    }
+                }));
+                V::List(out)
+            }
+            "piece off" => {
+                if let Some(f) = self.feeds.0.get_mut(&(num(a, 1) as u32)) {
+                    f.reset();
+                }
+                V::Null
+            }
+            "feed off" => {
+                self.feeds.0.remove(&(num(a, 1) as u32));
+                self.page.unfeed_media(num(a, 1) as u32, 0.0, f64::INFINITY);
+                V::Null
+            }
+            "feed cut" => {
+                self.page.unfeed_media(num(a, 1) as u32, num(a, 2), num(a, 3));
+                V::Null
+            }
+            "feeds" => {
+                if let Some(el) = node(a, 1) {
+                    let l: Vec<u32> = (2..a.len()).map(|i| num(a, i) as u32).collect();
+                    self.page.media_feeds(el, &l);
+                }
+                V::Null
+            }
             what => {
                 if let Some(el) = node(a, 1) {
                     let now = crate::media::Playing { playing: flag(a, 2), at: num(a, 3), rate: num(a, 4), volume: num(a, 5) };
@@ -1935,7 +1991,7 @@ impl<P: Pagina + 'static> Page<P> {
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
         let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(),
-            sounds: Sounds::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), policed: false }, limits);
+            sounds: Sounds::default(), feeds: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), policed: false }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
             None => cache.insert(engine.compile_prelude(&prelude())?).clone(),
