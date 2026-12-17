@@ -101,5 +101,16 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **Câmpurile** (nou): `set_field` dă textul curățat după tipul câmpului (o dată greșită devine gol); semnele `valid`, `invalid`, `in-range`, `out-of-range`, `user-valid`, `user-invalid` vin prin `set_marks` de la sfârșitul citirii paginii. Cursorul, calendarul și tabla de culori le desenezi tu.
 - **`focused`** vine și cu `None` chiar înainte de `blur`; `:focus-visible` e acum altceva decât `:focus` (chenarul se arată doar la tastatură și în câmpurile de scris).
 
+- **`random_u64`, de acum obligatoriu bun pentru secrete** (sesiunea 20; de citit întâi): din el se fac cheile de criptare ale paginilor (`crypto.subtle`: AES, RSA, curbe). Valoarea implicită e fixă, doar pentru probe: cu ea, orice cheie poate fi ghicită. Dă-i aceeași sursă ca la TLS.
+- **Criptarea din pagini** (nou): calculul e al nostru (`src/cripto/`), scris ca timpul să nu țină de cheie; nimic de făcut la tine. Cheile păstrate de site în `indexedDB` ajung pe disc prin `set_database`, ca restul bazei: cât timp discul nu e criptat, nici ele nu sunt.
+- **Trusted Types** (nou): se aplică singur, din politica paginii (antetele prin `page_headers`).
+- **`navigation`** (nou): Înapoi / Înainte trec întâi pe la pagină (poate opri doar ce a cerut chiar ea). Când pagina e oprită din încărcare de om, cheamă ca până acum; nimic nou de scris. La Înapoi în aceeași pagină, legătura derulează singură la locul vechi (`set_scroll`): nu o derula și tu.
+- **Escape** (nou): închide și ferestrele desenate de pagină (`CloseWatcher`), după aceleași reguli ca dialogurile; dă-i tasta prin `key`.
+- **`notify(site, titlu, text, poză, etichetă)`** (nou): o notificare pe ecran; vine doar dacă `permission(site, "notifications")` dă 2. `false` = nu o poți arăta.
+- **`place(precis)`** (nou): unde e omul, doar cu voia lui (`"geolocation"`). `Later` = încă nu știi; când afli sau când se mută, `page.place_changed()`.
+- **`keep_awake(da)`** (nou): ecranul să nu se stingă (filme, rețete, prezentări).
+- **`share(titlu, text, adresă, câte fișiere)`** (nou): pagina dă ceva altui program; `false` = omul a renunțat.
+- **`set_highlights(document, bucăți)`** (nou): bucăți de text colorate după nume, cu `::highlight(nume)` din foaia de stil; vin toate, de fiecare dată când se schimbă ceva, înainte de cadrul următor. Cele cu prioritate mai mare stau deasupra.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · măsurătoarea WPT: `PROGRES.md`.
