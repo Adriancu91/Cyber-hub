@@ -177,3 +177,12 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
 
 **Calculatorul:** merge de aproximativ 35 de minute. Memorie folosita: cam 6,6 GB, libera: cam 121 GB. Reteaua e conectata la 100 Mb/s.
 
+2026-12-17 16:14 tura 1
+- **Ce ruleaza:** calculatorul e pornit de 20 de secunde. Automatizarea e la pasul 3 din 4: testul pe placa video, cu 8000 de pasi, abia a pornit. Jurnalul lui se scrie in /disk/raport/gpu-jurnal-052.txt.
+- **Cifre:** inca nu exista pasi, viteza, pierderi sau temperatura, pentru ca testul abia incepe.
+- **Memorie:** sunt libere aproximativ 130.700 MiB. Sistemul foloseste doar aproximativ 42 MiB.
+- **Restul:** discurile, stick-ul si internetul merg (100 Mb/s, adresa primita). Oprirea de urgenta e activa, cu limita de 1 ora.
+- **Abateri:** nu apar erori sau avertismente. Doua lucruri de notat:
+  - placa de retea a raportat la pornire „LAN_INIT_DONE nu a venit”, dar legatura merge;
+  - randul din jurnal despre pornirea testului e taiat la jumatate.
+
