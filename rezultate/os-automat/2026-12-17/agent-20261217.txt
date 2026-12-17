@@ -266,3 +266,32 @@ Jurnalul testului se scrie in `/disk/raport/gpu-jurnal-054.txt`.
 
 **Abateri:** nicio eroare sau avertisment. Reteaua e conectata (100 Mb/s).
 
+2026-12-17 17:46 tura 21
+**Ce ruleaza:** lista automata e la testul 5 din 6 (test-placa, 72.819 pasi planificati, lot 6). Calculatorul e pornit de aproximativ 43 de minute. Nu sunt lucrari in /usb/lucrari.
+
+**Placa video:** 67 °C, nucleul la 1920 MHz si memoria la 9501 MHz, in starea de performanta maxima (P0). Incarcarea nucleului este 100, iar a memoriei 73 (valori brute). Placa consuma aproximativ 281 W dintr-o limita de 290 W.
+
+**Memoria calculatorului:** 5,2 GiB folosite, aproximativ 122,5 GiB libere (heap 353 MiB din 4,75 GiB).
+
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza o incetinire cu codul 0x4, care nu este de cauza termica. Jurnalul nu arata inca pasii parcursi, viteza sau pierderile pentru acest test, deci testul nu s-a terminat. Reteaua merge la 100 Mb/s.
+
+2026-12-17 17:57 tura 26
+**Acum ruleaza:** lista automata, testul 5 din 6 (test pe placa video, planificat la 72.819 pasi, lot 6). Testul e inca in lucru, deci neterminat deocamdata.
+
+**Cifre:** calculatorul e pornit de circa 53 de minute. Memorie folosita circa 5,2 GB, libera circa 122 GB. Retea conectata la 100 Mb/s. Nu exista lucrari in asteptare in /usb/lucrari.
+
+**Lipsesc din date:** pasul curent, viteza, pierderile si temperatura. Jurnalul nou arata doar scrieri repetate in registrele placii video.
+
+**Abateri:** nicio eroare sau avertisment, toate randurile sunt informative.
+
+2026-12-17 18:07 tura 31
+**Ce ruleaza:** lista automata, testul 5 din 6 (test pe placa video, 72.819 pasi planificati). Calculatorul e pornit de circa 1 ora si 4 minute.
+
+**Placa video:** 66,8 °C, nucleu la 1920 MHz, memorie la 9501 MHz, incarcare 100% nucleu si 73% memorie. Consuma 281 W din limita de 290 W.
+
+**Abateri:** fara erori sau avertismente. Placa incetineste putin (cod 0x4), dar nu din cauza caldurii; probabil se apropie de limita de putere.
+
+**Lipsesc din jurnal:** pasul curent, viteza si pierderile testului, deci nu se vede cat a avansat.
+
+**Memorie si retea:** memoria e folosita 5,2 GiB, libera circa 122,5 GiB. Reteaua merge (100 Mb/s). Nu sunt lucrari in asteptare.
+
