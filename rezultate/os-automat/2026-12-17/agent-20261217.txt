@@ -402,3 +402,34 @@ Jurnalul testului se scrie in `/disk/raport/gpu-jurnal-054.txt`.
 - **Calculatorul:** pornit de aproximativ 3 ore si 10 minute. Foloseste circa 5,2 GB de memorie si mai are libera circa 122 GB. Reteaua merge la 100 Mb/s.
 - **Abateri:** nu sunt erori sau avertismente. Jurnalul are doar note obisnuite de functionare.
 
+2026-12-17 20:25 tura 96
+**Ce ruleaza:** lista automata e la pasul 5 din 6, testul placii video (`test-placa`, 72.819 pasi planificati, lot 6). Raportul se scrie in `/usb/auto/raport-20261217-1703.txt`. Nu exista alte lucrari pornite.
+
+**Placa video:** lucreaza la 100% pe nucleu si 68% pe memorie, la viteza maxima (ceas 1905 MHz, memorie 9501 MHz). Temperatura e de circa 67 °C. Consuma aproximativ 281 W din limita de 290 W.
+
+**Calculator:** functioneaza de circa 3 ore si 21 de minute. Memoria e aproape libera: 122,5 GiB liberi, aproximativ 5,2 GiB folositi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Placa e usor franata din cauza limitei de putere, nu de caldura. In randurile noi nu apar pasi parcursi, viteza sau pierderi, asa ca progresul testului nu se vede inca.
+
+2026-12-17 20:35 tura 101
+**Acum ruleaza:** automatul, la randul 5 din 6: testul placii video (configurat pentru 72.819 pasi). Raportul se scrie in /usb/auto/raport-20261217-1703.txt. Nu e nicio lucrare in coada. Calculatorul e pornit de aproximativ 3 ore si 32 de minute.
+
+**Placa video:** 66,5 °C, lucreaza la capacitate maxima (incarcare 100%, memorie 69%), ceas 1920 MHz, memorie 9501 MHz. Consuma 280 W dintr-o limita de 290 W.
+
+**Pasi, viteza, pierderi:** randurile noi nu contin aceste cifre, deci nu stiu cat a avansat testul.
+
+**Memoria calculatorului:** ~5,2 GB folositi, 125 GB liberi. Reteaua e conectata (100 Mb/s).
+
+**Abateri:** nicio eroare sau avertisment. Placa raporteaza un motiv de incetinire cu codul 4. Acesta nu e de la temperatura (cele termice sunt alte coduri), iar consumul e aproape de limita de putere. Testul 5/6 e inca in curs.
+
+2026-12-17 20:46 tura 106
+**Acum ruleaza:** lista automata, testul 5 din 6 (test-placa, 72.819 pasi, lot 6). Raportul se scrie in /usb/auto/raport-20261217-1703.txt. Jurnalul nu arata inca pasul curent, viteza sau pierderile.
+
+**Placa video:** 66,5 °C, nucleu la 1905 MHz, memorie la 9501 MHz, incarcare 100% nucleu si 70% memorie. Consuma 280 W din limita de 290 W.
+
+**Abatere:** placa este incetinita usor din cauza limitei de putere, nu din cauza temperaturii.
+
+**Calculatorul:** pornit de aproximativ 3 ore si 42 de minute, memorie folosita 5,2 GB, libera aproximativ 122 GB. Reteaua merge (100 Mb/s).
+
+Nu apar erori sau avertismente noi.
+
