@@ -10,3 +10,4 @@ Format: `- <nr> · nou · opreste|opreste-acum|reporneste · <motiv scurt>`
 - 2 · gata · opreste-acum · proba C-200 nivelul 2 (cand-708a) · 2026-12-15 07:25 · rezultat: oprit de urgenta (C-200, cererea 2): fara punct de control nou (ramane ultimul bun); repornesc (Windows revine)
 - 3 · gata · reporneste · proba C-200 nivelul 3 (cand-708a) · 2026-12-15 14:46 · rezultat: (scris dupa repornire) 3 reporneste incepe 2026-12-15 07:38 proba C-200 nivelul 3 (cand-708a)
 - 4 · gata · reporneste · proba 3.2 (cand-739c, DA Adrian 17 dec 08:34) · 2026-12-17 10:49 · rezultat: (scris dupa repornire) 4 reporneste incepe 2026-12-17 10:38 proba 3.2 (cand-739c, DA Adrian 17 dec 08:34)
+- 5 · nou · reporneste · proba 3.2 (D2, cand-739c, DA Adrian 17 dec 08:34)
