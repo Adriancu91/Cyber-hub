@@ -2,13 +2,13 @@
  "sarcina": "S202",
  "rulare": "S202_A_t76_s1164",
  "stare": "ANTRENARE",
- "minut": 23.0,
+ "minut": 24.0,
  "minute_total": 76.0,
- "pas": 12696,
- "pierdere": 4.6569,
+ "pas": 13248,
+ "pierdere": 4.6434,
  "ctx": null,
  "memorie_mb": 3476,
- "temperatura_c": 62,
+ "temperatura_c": 63,
  "sfarsit_estimat": "15:47",
- "actualizat": "2026-12-17 14:54:10"
+ "actualizat": "2026-12-17 14:55:12"
 }
