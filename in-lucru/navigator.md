@@ -1,1 +1,1 @@
-ocupat · început 2026-12-17 12:21 · sarcina: N3b, B6 partea 54 (dosarele WPT nemăsurate, apoi curățarea HTML-ului: setHTML) · estimat gata: 15:15
+liber · terminat 2026-12-17 15:12 · următorul pas: N3b, B6 — întâi dosarele nemăsurate azi (lista în `navigator/pagina/PROGRES.md`), apoi pagina principală adusă de `service worker` și măsurile de încărcare
