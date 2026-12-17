@@ -296,7 +296,7 @@ const CHECKED_FIELDS = new Set(['input', 'button', 'select', 'textarea', 'output
 const writeValid = (s) => { const words = [...openWords(s), ...validWords(s)].join(' '); if (words !== (s.validWords ?? '')) { s.validWords = words; hMarks(s.id, words); } };
 /** Before a selector that asks about them: the marks of every field in the tree are written again. */
 function freshFields(root, selectors) {
-  if (!/:(?:user-)?(?:in)?valid|-range/.test(selectors)) return;
+  if (!selectors.includes('valid') && !selectors.includes('-range')) return;
   for (const id of hByTags(rootState(root).id, 'form fieldset input button select textarea')) { const s = S(wrap(id)); if (s.ns === HTML) writeValid(s); }
 }
 /** The page engine paints `:invalid` by these marks: from the end of the parsing on they follow every change of a field. */

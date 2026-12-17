@@ -10,49 +10,55 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (17 dec 2026, sesiunea 18)
-Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = cifra de la sfârșitul sesiunii 17; la `webgl`, `webaudio`, filme, `canvas` și `mixed-content`, măsurată azi, cu programul de la începutul sesiunii.
+## Ultima măsurătoare (17 dec 2026, sesiunea 19)
+Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = măsurat azi cu programul de la începutul sesiunii sau, la dosarele vechi, cifra sesiunii 18.
 
 | Dosar WPT | Prag / ținta lotului | Început de sesiune | Acum | Atins? |
 |---|---|---|---|---|
-| `webgl` | 18 din 25 | 0 / 25 | **24 / 25 = 96,0 %** | da |
-| `webaudio` | 50 % | 0 / 306 | **268 / 306 = 87,6 %** | da |
-| `html/semantics/embedded-content/media-elements` | 50 % | 28 / 322 = 8,7 % | **288 / 322 = 89,4 %** | da |
-| `webvtt` | — | 0 / 75 | **73 / 75 = 97,3 %** | — |
-| `media-source` | 50 % | 1 / 97 = 1,0 % | **68 / 97 = 70,1 %** | da |
-| `mixed-content` | — | 288 / 389 = 74,0 % | **333 / 389 = 85,6 %** | — |
-| `html/canvas/element` | — | 1 030 / 1 365 = 75,5 % | **1 031 / 1 365 = 75,5 %** | — |
-| `html/canvas/offscreen` | — | 978 / 1 079 = 90,6 % | **979 / 1 079 = 90,7 %** | — |
-| `dom/nodes` | 50 % (B1) | 354 / 419 = 84,5 % | **354 / 419 = 84,5 %** | da |
-| `dom/events` | 50 % (B2) | 122 / 182 = 67,0 % | **122 / 182 = 67,0 %** | da |
-| `fetch` | 54 % | 303 / 521 = 58,2 % | **312 / 521 = 59,9 %** | da |
-| `cookies` + `webstorage` | 60 % (B5) | 126 / 143 = 88,1 % | **126 / 143 = 88,1 %** | da |
-| `shadow-dom` | 52 % | 183 / 351 = 52,1 % | **183 / 351 = 52,1 %** | da |
-| `html/webappapis` | — | 281 / 346 = 81,2 % | **282 / 346 = 81,5 %** | — |
+| `dom/nodes` | 50 % (B1) | 354 / 419 = 84,5 % | **362 / 419 = 86,4 %** | da |
+| `dom/events` | 50 % (B2) | 122 / 182 = 67,0 % | **132 / 182 = 72,5 %** | da |
+| `shadow-dom` | — | 183 / 351 = 52,1 % | **194 / 351 = 55,3 %** | — |
+| `html/webappapis` | — | 282 / 346 = 81,5 % | **282 / 346 = 81,5 %** | — |
 | `IndexedDB` | — | 213 / 229 = 93,0 % | **213 / 229 = 93,0 %** | — |
-| `content-security-policy` | — | 709 / 931 = 76,2 % | **717 / 931 = 77,0 %** | — |
-| `upgrade-insecure-requests` | — | 159 / 195 = 81,5 % | **167 / 195 = 85,6 %** | — |
-| `html/browsers` | — | 543 / 784 = 69,3 % | **543 / 784 = 69,3 %** | — |
-| `html/semantics/scripting-1/the-script-element` | — | 409 / 477 = 85,7 % | **409 / 477 = 85,7 %** | — |
-| `html/syntax` | — | 172 / 235 = 73,2 % | **172 / 235 = 73,2 %** | — |
-| `html/dom` | — | 190 / 244 = 77,9 % | **190 / 244 = 77,9 %** | — |
+| `fullscreen` | 68 | 5 / 91 = 5,5 % | **79 / 91 = 86,8 %** | da |
+| `pointerlock` | 14 | 1 / 19 = 5,3 % | **17 / 19 = 89,5 %** | da |
+| `permissions-policy` | 48 | 3 / 119 = 2,5 % | **49 / 119 = 41,2 %** | da |
+| `permissions` | — | 2 / 13 = 15,4 % | **12 / 13 = 92,3 %** | — |
+| `pointerevents` | 85 | 35 / 188 = 18,6 % | **89 / 188 = 47,3 %** | da |
+| `uievents` | 42 | 31 / 70 = 44,3 % | **46 / 70 = 65,7 %** | da |
+| `css/cssom-view` | 108 | 65 / 240 = 27,1 % | **125 / 240 = 52,1 %** | da |
+| `intersection-observer` | 82 | 20 / 164 = 12,2 % | **85 / 164 = 51,8 %** | da |
+| `resize-observer` | 22 | 2 / 37 = 5,4 % | **25 / 37 = 67,6 %** | da |
+| `html/semantics/forms` | 293 | 211 / 533 = 39,6 % | **371 / 533 = 69,6 %** | da |
+| `clipboard-apis` | 36 | 9 / 59 = 15,3 % | **48 / 59 = 81,4 %** | da |
+| `input-events` | 8 | 2 / 27 = 7,4 % | **11 / 27 = 40,7 %** | da |
+| `html/editing` | 68 | 43 / 142 = 30,3 % | **102 / 142 = 71,8 %** | da |
+| `html/interaction` | 82 | 62 / 206 = 30,1 % | **83 / 206 = 40,3 %** | da |
+| `selection` | 78 | 53 / 132 = 40,2 % | **78 / 132 = 59,1 %** | da |
+| `html/semantics/popovers` | — | 44 / 89 = 49,4 % | **54 / 89 = 60,7 %** | — |
+| `html/semantics/interactive-elements` | — | 55 / 105 = 52,4 % | **62 / 105 = 59,0 %** | — |
+| `css/cssom` | — | 92 / 276 = 33,3 % | **100 / 276 = 36,2 %** | — |
+| `custom-elements` | — | 149 / 222 = 67,1 % | **153 / 222 = 68,9 %** | — |
+| `html/dom` | — | 190 / 244 = 77,9 % | **197 / 244 = 80,7 %** | — |
+| `html/browsers` | — | 543 / 784 = 69,3 % | **554 / 784 = 70,7 %** | — |
+| `html/syntax` | — | 172 / 235 = 73,2 % | **181 / 235 = 77,0 %** | — |
+| `html/semantics/scripting-1/the-script-element` | — | 409 / 477 = 85,7 % | **410 / 477 = 86,0 %** | — |
+| `fetch` | — | 312 / 521 = 59,9 % | **312 / 521 = 59,9 %** | — |
+| `content-security-policy` | — | 717 / 931 = 77,0 % | **718 / 931 = 77,1 %** | — |
 | `workers` | — | 220 / 279 = 78,9 % | **220 / 279 = 78,9 %** | — |
-| `custom-elements` | — | 149 / 222 = 67,1 % | **149 / 222 = 67,1 %** | — |
-| `wasm` | — | 311 / 413 = 75,3 % | **311 / 413 = 75,3 %** | — |
+| `cookies` | — | 75 / 89 = 84,3 % | **75 / 89 = 84,3 %** | — |
+| `webstorage` | — | 51 / 54 = 94,4 % | **51 / 54 = 94,4 %** | — |
+| `svg` | — | 581 / 827 = 70,3 % | **583 / 827 = 70,5 %** | — |
 | `web-animations` | — | 69 / 144 = 47,9 % | **69 / 144 = 47,9 %** | — |
-| `svg` (tot dosarul; în sesiunea 17 numărat altfel) | — | — | **581 / 827 = 70,3 %** | — |
-| `encoding` | — | 143 / 153 = 93,5 % | **144 / 153 = 94,1 %** | — |
-| `xhr` | — | 260 / 334 = 77,8 % | **260 / 334 = 77,8 %** | — |
-| `preload` | — | 54 / 73 = 74,0 % | **54 / 73 = 74,0 %** | — |
-| `import-maps` | — | 47 / 49 = 95,9 % | **47 / 49 = 95,9 %** | — |
-| `websockets` · `eventsource` · `webmessaging` | — | 191 / 214 · 61 / 66 · 125 / 140 | **neschimbate** | — |
-| `streams` · `url` · `FileAPI` · `web-locks` | — | 53 / 87 · 31 / 35 · 49 / 69 · 24 / 30 | **neschimbate** | — |
 
-Nemăsurate azi, lipsă de timp: `popovers` / `interactive-elements`, `<object>` + `<embed>`, `css/geometry`, `navigation-timing` + `performance-timeline`, `dom/traversal` și vecinele lui.
-Creșterile de la `mixed-content`, `fetch`, politica de conținut și `upgrade-insecure-requests` vin din faptul că filmele și sunetele se aduc acum cu adevărat.
+Nemăsurate la sfârșitul sesiunii, lipsă de timp (în paranteză cifra sesiunii 18): `webgl` (24 / 25), `webaudio` (268 / 306), filmele (288 / 322), `webvtt` (73 / 75), `media-source` (68 / 97), `mixed-content` (333 / 389), `html/canvas` (1 031 / 1 365 și 979 / 1 079), `upgrade-insecure-requests` (167 / 195), `xhr` (260 / 334), `wasm` (311 / 413), `encoding`, `preload`, `import-maps`, `websockets`, `eventsource`, `webmessaging`, `streams`, `url`, `FileAPI`, `web-locks`. De măsurat întâi sesiunea viitoare.
+Dosarul `fetch` a dat întâi 310: două teste au depășit timpul pentru că mașina era ocupată cu altceva; rulate singure, trec.
+În timpul măsurătorii s-au mai schimbat două lucruri: drumul unui clic și al unei căutări (aceeași purtare, mai scurt) și o regulă pierdută azi — un cadru fără voie lua focusul prin `autofocus` —, prinsă de `permissions-policy` și pusă la loc; `permissions-policy`, `html/interaction` și testele proprii, rulate din nou după ea.
 **La filme:** în măsurătoare, arborele de probă spune că poate reda MP4, WebM, MP3 și Ogg, deși nu arată și nu redă nimic: citește doar lungimea și mărimea lor. Cifrele spun deci că **regulile** sunt bune, nu că imaginea se vede; testele care se uită la imagine pică.
 
 ### De știut despre cifre
+- **Rulatorul, schimbat pe 17 dec (sesiunea 19):** arborele de probă **așază acum simplu pagina** (`src/asezare.rs`: blocuri, rânduri, `flex`, poziții, derulare), într-o fereastră de 800 × 600 (era 1 024 × 768), ca testele cu măsuri și derulare să aibă ce măsura; `NOLAYOUT=1` îl oprește. O parte din câștiguri vin de aici, nu din legătură: în navigator, măsurile le dă `web/`. Mouse-ul din teste apasă în mijlocul adevărat al elementului (înainte la punctul 1, 1), respectă pauzele și lucrează ca un program din afară. `set_permission` merge. Numărul de fișiere nu s-a schimbat.
+- Un test (`select-popover-position-with-zoom`, propunere) trecea doar pentru că toate măsurile erau zero; acum pică.
 - **Rulatorul, schimbat pe 16 dec (sesiunea 17):** stilurile simple ale arborelui de probă (`src/stil.rs`) înțeleg acum `font` scris pe scurt și proprietățile desenelor SVG puse ca atribute (`fill`, `stroke-width`, `font-size`…), cu valorile lor de la început; o parte din testele `svg` trec numai datorită lor (câte, nu am măsurat). În navigator le dă `web/`.
 - **Testele `wasm`:** 40 din cele 102 picate cer module aduse cu `import`, 19 obiectele cu curățare automată, 10 memoria împărțită; restul sunt mai ales propuneri.
 - **Rulatorul, schimbat pe 16 dec (sesiunea 16):** pozele PNG și GIF sunt decodate, iar fonturile TrueType au litere adevărate (`examples/comun/png.rs`, `litere.rs`), doar pentru `canvas`; fără ele, testele cu poze și scris nu au ce desena. Arborele de probă nu aduce singur fonturile foilor de stil: le aduce legătura (`loads_fonts`). Pagina se socotește desenată la un cadru după ce are voie (`painted`). Pozele SVG nu se desenează.
@@ -117,9 +123,9 @@ Creșterile de la `mixed-content`, `fetch`, politica de conținut și `upgrade-i
 | 2026-12-17 | B6, partea 39 (sunetul din scripturi, Web Audio) | `AudioContext` și `OfflineAudioContext`: sunetele jocurilor și ale multor site-uri sunt făcute și amestecate de scripturi din bucăți legate între ele (surse, volum, filtre, ecou, panoramare), cu valori care se schimbă în timp; calculul îl face codul nostru, navigatorul primește mostrele gata de redat. Cifra de la început, cu serverul: dosarul `webaudio` **0 / 306**. Ținta, scrisă înainte de cod: cel puțin 50 % (153 din 306), fără decodarea MP3 / AAC / Ogg și fără `MediaStream` | gata: 0 → **87,3 %** (267 din 306). Ce pică: sunetul din jurul capului (HRTF), captura microfonului, memoria împărțită, câteva rotunjiri |
 | 2026-12-17 | B6, partea 40 (`<audio>` și `<video>` pentru scripturi) | elementele de sunet și film aveau doar atributele; `play()`, `pause()`, timpul, volumul, evenimentele, subtitrările (`<track>`, WebVTT, `TextTrack`) lipseau, deci orice site cu film dădea eroare. Toate regulile le facem noi; decodarea imaginii și a sunetului rămâne a gazdei (din fișier citim noi durata și mărimea: MP4, WebM, MP3, Ogg, WAV). Cifra de la început: `html/semantics/embedded-content/media-elements` 28 / 322 = 8,7 %. Ținta, scrisă înainte de cod: 161 / 322 = 50 %, fără nicio scădere în celelalte dosare | gata: 8,7 → **89,4 %** (288 din 322); testele publice ale subtitrărilor (`webvtt`): 0 → **73 din 75** |
 | 2026-12-17 | B6, partea 41 (filmele aduse pe bucăți: Media Source Extensions) | `MediaSource` și `SourceBuffer`: site-urile mari de filme nu dau un fișier, ci bucăți puse una după alta de un script. Citim noi bucățile (MP4 tăiat și WebM): cadrele, momentele lor, ce e adus și ce lipsește; decodarea rămâne a gazdei. Fără workeri. Cifra de la început, cu serverul: dosarul `media-source` 1 / 97 = 1,0 %. Ținta, scrisă înainte de cod: 49 / 97 = 50 % | gata: 1,0 → **70,1 %** (68 din 97). Din cele 29 picate, 8 cer surse în workeri, 7 varianta Safari (`ManagedMediaSource`), 3 o propunere. Pagini de probă cu hls.js, Shaka Player, video.js și Howler: filmul pe bucăți pornește și merge până la capăt |
-| 2026-12-17 | B6, partea 42 (ecranul întreg, prinderea mouse-ului, permisiunile cadrelor) | jocurile și filmele cer ecranul întreg (`requestFullscreen`) și mouse-ul prins (`requestPointerLock`); ambele lipseau și dădeau eroare. Un cadru din alt site (așa stau jocurile pe CrazyGames și clipurile YouTube) are voie doar dacă pagina îi dă voie: atributul `allow`, `allowfullscreen`, antetul `Permissions-Policy` — nici acestea nu existau. Cifrele de la început, cu serverul: `fullscreen` 5 / 91 = 5,5 %, `pointerlock` 1 / 19 = 5,3 %, `permissions-policy` 3 / 119 = 2,5 %. Țintele, scrise înainte de cod: 68 / 91 = 75 %, 14 / 19 = 74 %, 48 / 119 = 40 % (restul cer Bluetooth, USB, plăți, camere, pe care nu le avem) | în lucru |
-| 2026-12-17 | B6, partea 43 (mouse-ul, degetele și stiloul: Pointer Events întregi) | `setPointerCapture` lipsea cu totul: glisoarele, hărțile, jocurile și desenul cu mouse-ul îl cer. Plus regulile evenimentelor (ordinea, `mousemove` oprit de `preventDefault`, `pointercancel` la derulare, evenimentele adunate) și `:hover` / `:active` văzute din scripturi. Cifrele de la început, cu serverul: `pointerevents` 35 / 188 = 18,6 %, `uievents` 31 / 70 = 44,3 %. Țintele, scrise înainte de cod: 85 / 188 = 45 %, 42 / 70 = 60 % | în lucru |
-| 2026-12-17 | B6, partea 44 (măsurile casetelor: derulare, mărimi, ce se vede pe ecran) | `scrollIntoView` nu făcea nimic, `scrollWidth` / `scrollHeight` / `clientTop` / `clientLeft` dădeau cifre greșite, un cadru avea mărimea și derularea ferestrei mari, iar `IntersectionObserver` (încărcarea pozelor și a listelor la derulare) nu ținea seama de casetele derulate dintre ele. Le fac după CSSOM View, Intersection Observer și Resize Observer. Ca să se poată măsura, arborele de probă capătă o așezare simplă în pagină (blocuri, rânduri de text, poziții, derulare) — în navigator o dă `web/`. Cifrele de la început, cu serverul, fără această așezare: `css/cssom-view` 65 / 240 = 27,1 %, `intersection-observer` 20 / 164 = 12,2 %, `resize-observer` 2 / 37 = 5,4 %. Țintele, scrise înainte de cod: 108 / 240 = 45 %, 82 / 164 = 50 %, 22 / 37 = 60 % | în lucru |
+| 2026-12-17 | B6, partea 42 (ecranul întreg, prinderea mouse-ului, permisiunile cadrelor) | jocurile și filmele cer ecranul întreg (`requestFullscreen`) și mouse-ul prins (`requestPointerLock`); ambele lipseau și dădeau eroare. Un cadru din alt site (așa stau jocurile pe CrazyGames și clipurile YouTube) are voie doar dacă pagina îi dă voie: atributul `allow`, `allowfullscreen`, antetul `Permissions-Policy` — nici acestea nu existau. Cifrele de la început, cu serverul: `fullscreen` 5 / 91 = 5,5 %, `pointerlock` 1 / 19 = 5,3 %, `permissions-policy` 3 / 119 = 2,5 %. Țintele, scrise înainte de cod: 68 / 91 = 75 %, 14 / 19 = 74 %, 48 / 119 = 40 % (restul cer Bluetooth, USB, plăți, camere, pe care nu le avem) | gata: `fullscreen` 5 → **79 / 91 = 86,8 %**, `pointerlock` 1 → **17 / 19 = 89,5 %**, `permissions-policy` 3 → **49 / 119 = 41,2 %**, `permissions` 2 → **12 / 13 = 92,3 %** |
+| 2026-12-17 | B6, partea 43 (mouse-ul, degetele și stiloul: Pointer Events întregi) | `setPointerCapture` lipsea cu totul: glisoarele, hărțile, jocurile și desenul cu mouse-ul îl cer. Plus regulile evenimentelor (ordinea, `mousemove` oprit de `preventDefault`, `pointercancel` la derulare, evenimentele adunate) și `:hover` / `:active` văzute din scripturi. Cifrele de la început, cu serverul: `pointerevents` 35 / 188 = 18,6 %, `uievents` 31 / 70 = 44,3 %. Țintele, scrise înainte de cod: 85 / 188 = 45 %, 42 / 70 = 60 % | gata: `pointerevents` 35 → **89 / 188 = 47,3 %**, `uievents` 31 → **46 / 70 = 65,7 %** (la sfârșitul părții 40, sub țintă; restul a venit cu partea 46) |
+| 2026-12-17 | B6, partea 44 (măsurile casetelor: derulare, mărimi, ce se vede pe ecran) | `scrollIntoView` nu făcea nimic, `scrollWidth` / `scrollHeight` / `clientTop` / `clientLeft` dădeau cifre greșite, un cadru avea mărimea și derularea ferestrei mari, iar `IntersectionObserver` (încărcarea pozelor și a listelor la derulare) nu ținea seama de casetele derulate dintre ele. Le fac după CSSOM View, Intersection Observer și Resize Observer. Ca să se poată măsura, arborele de probă capătă o așezare simplă în pagină (blocuri, rânduri de text, poziții, derulare) — în navigator o dă `web/`. Cifrele de la început, cu serverul, fără această așezare: `css/cssom-view` 65 / 240 = 27,1 %, `intersection-observer` 20 / 164 = 12,2 %, `resize-observer` 2 / 37 = 5,4 %. Țintele, scrise înainte de cod: 108 / 240 = 45 %, 82 / 164 = 50 %, 22 / 37 = 60 % | gata: `css/cssom-view` 65 → **125 / 240 = 52,1 %**, `intersection-observer` 20 → **84 / 164 = 51,2 %**, `resize-observer` 2 → **25 / 37 = 67,6 %** |
 | 2026-12-17 | B6, partea 45 (câmpurile formularelor) | un câmp de număr, dată, oră, culoare sau interval nu își verifica și nu își curăța valoarea („abc” într-un câmp de număr rămânea „abc”), iar `stepUp`, `stepDown`, `valueAsDate`, `showPicker` și `pattern` (verificarea după un model, de exemplu un CUI) lipseau. Plus butoanele radio (o singură alegere în grup, săgețile), `label`, resetarea, listele `<select>` obișnuite. Cifra de la început, cu serverul: `html/semantics/forms` 211 / 533 = 39,6 % (101 din cele picate cer `<select>` desenat de pagină, o noutate Chrome, în afara lotului). Ținta, scrisă înainte de cod: 293 / 533 = 55 % | gata: `html/semantics/forms` 211 → **367 / 533 = 68,9 %** (ținta era 293) |
 | 2026-12-17 | B6, partea 46 (scrisul în pagină, copiat / tăiat / lipit, trasul cu mouse-ul) | într-o zonă în care se scrie direct în pagină (`contenteditable`: mesageria, e-mailul, comentariile) tastele nu făceau nimic, `execCommand` întorcea mereu „nu”, nu exista clipboard (`navigator.clipboard`, `ClipboardEvent`, Ctrl+C / X / V), iar trasul unui lucru cu mouse-ul nu dădea niciun `dragstart` / `drop`. De făcut: tastele, Enter și ștergerea în `contenteditable`, cu `beforeinput` / `input`; comenzile de bază ale lui `execCommand`; clipboardul, cu permisiunile lui; Drag and Drop întreg. Cifra de la început: `clipboard-apis` 9 / 59, `input-events` 2 / 27, `html/editing` 43 / 142. Ținta, scrisă înainte de cod: `clipboard-apis` 36, `input-events` 8, `html/editing` 68 | gata: `clipboard-apis` 9 → **48 / 59 = 81,4 %** (ținta 36), `input-events` 2 → **11 / 27 = 40,7 %** (ținta 8; 6 dintre cele picate cer variante, care nu se rulează), `html/editing` 43 → **102 / 142 = 71,8 %** (ținta 68); cu apăsările la locul lor adevărat (vezi „De știut despre cifre”) `uievents` 40 → 46, `pointerevents` 87 → 89 |
 | 2026-12-17 | B6, partea 47 (focusul și selecția textului) | `autofocus` mergea doar la încărcare, fără regulile standardului; `:focus-visible` era același lucru cu `:focus` (un buton apăsat cu mouse-ul primea chenarul de tastatură); un câmp care se dezactiva păstra focusul; `selectionchange` nu venea de la câmpurile de text; lipsea `getComposedRanges`. Cifra de la începutul părții (după partea 46): `html/interaction` 64 / 206, `selection` 68 / 132 (53 la începutul sesiunii). Ținta, scrisă înainte de cod: `html/interaction` 82, `selection` 78 | gata: `html/interaction` 64 → **83 / 206 = 40,3 %** (ținta 82; 114 dintre cele rămase sunt propuneri — `focusgroup`, `focusreset` —, nu standard), `selection` 53 la începutul sesiunii → **78 / 132 = 59,1 %** (ținta 78) |
@@ -152,6 +158,7 @@ Mașina din cloud variază mult de la o zi la alta, deci contează comparația f
 - **Sesiunea 13**, același set, ambele variante construite azi: 1 439 ms la sfârșitul sesiunii 12, 1 459 ms acum (media a trei rulări; +1 %, în marja mașinii). Setul motorului: 987 → 850 ms.
 - **Sesiunea 14**, același set, ambele variante construite azi: 1 566–1 687 ms la sfârșitul sesiunii 13, 1 552–1 569 ms acum: nicio încetinire, deși fiecare încărcare trece acum și prin politica paginii. Setul motorului: 987 / 1 055 → 1 007 / 1 103 ms, în marja mașinii.
 - **Sesiunea 15**, același set, ambele variante construite azi: 1 861–1 911 ms la sfârșitul sesiunii 14, 1 880–1 915 ms acum (+0,5 %, în marja mașinii). La ultimele două uniri sesiunea OS a măsurat +5 % și +3 %: de urmărit.
+- **Sesiunea 19**, același set, ambele variante construite azi și rulate pe rând, cu mașina ocupată: cel mai bun din cinci 1 420 ms la sfârșitul sesiunii 18, 1 484 ms acum (+4 %; la clicuri 156 → 173 ms). Prima formă încetinea clicurile cu 25 %: o căutare făcută la fiecare `closest`; scurtată. De urmărit la unire.
 - **Sesiunea 18**, același set, ambele variante construite azi: 1 411–1 426 ms la sfârșitul sesiunii 17, 1 373–1 415 ms acum: nicio încetinire. Măsurătoarea finală arătase +15 %: o funcție nouă și rar folosită din `bridge.rs` (`media`) fusese topită de compilator în drumul tuturor apelurilor; acum stă separat (`#[inline(never)]`, de pus la orice operație mare și rară). Prima pagină pornește cu ~15–20 ms mai greu (a intrat codul pentru 3D, sunet și filme). WebGL, pe mașina din cloud: umplere simplă ~9 ns pe punct, textură filtrată ~39 ns pe punct.
 - **Sesiunea 17**, același set, ambele variante construite azi: 1 363–1 369 ms la sfârșitul sesiunii 16, 1 389–1 406 ms acum (+2 %). Prima pagină pornește cu ~15 ms mai greu (a intrat codul SVG). `WebAssembly`, pe mașina din cloud: o buclă de 10 milioane de pași în ~145 ms (aceeași buclă în JavaScript, 1 milion, ~105 ms), un apel între funcții ~58 ns, un apel în JavaScript și înapoi ~120 ns.
 - **Sesiunea 16**, același set, ambele variante construite azi: 1 397–1 429 ms la sfârșitul sesiunii 15, 1 399–1 427 ms acum: nicio încetinire. De două ori un lot a încetinit tot setul cu ~17 %, fără legătură cu ce făcea (codul rar folosit stătea în drumul celui des folosit), și a fost îndreptat înainte de predare.

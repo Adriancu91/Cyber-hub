@@ -1046,13 +1046,13 @@ const parentMixin = {
   moveBefore(node, child) { if (arguments.length < 2) few(2, arguments.length); moveBefore(N(this), nodeArg(node), nodeOrNull(child)); },
   querySelector(selectors) {
     if (arguments.length < 1) few(1, arguments.length);
-    const s = N(this), t = str(selectors); freshFields(s, t); const r = hQuery(s.id, t, true);
+    const s = N(this), t = str(selectors); if (t.includes(':')) freshFields(s, t); const r = hQuery(s.id, t, true);
     if (r === null) badSelector(selectors);
     return r.length ? wrap(r[0]) : null;
   },
   querySelectorAll(selectors) {
     if (arguments.length < 1) few(1, arguments.length);
-    const s = N(this), t = str(selectors); freshFields(s, t); const r = hQuery(s.id, t, false);
+    const s = N(this), t = str(selectors); if (t.includes(':')) freshFields(s, t); const r = hQuery(s.id, t, false);
     if (r === null) badSelector(selectors);
     return staticList(wrapAll(r));
   },

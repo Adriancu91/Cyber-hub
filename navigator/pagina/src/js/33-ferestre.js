@@ -313,7 +313,7 @@ function flushAuto(t) {
     if (!connected(s) || !d.view || S(d.view).dead) { t.auto.shift(); continue; }
     if (renderBlocked(d)) { t.autoPlanned = true; S(t.view).api.beforeFrame(() => { t.autoPlanned = false; flushAuto(t); }); return; }
     t.auto.shift();
-    if (topDocument(d) !== t || d.hadTarget || findTarget(d) !== null) continue;
+    if (topDocument(d) !== t || d.hadTarget || findTarget(d) !== null || (X.framed && !mayFocus(d.view))) continue;
     if ((s.shadow && S(s.shadow).delegatesFocus ? focusInside(s) === null : !canFocus(s)) || hiddenNow(s) || maybeInert(s)) continue;
     t.autofocused = true; t.auto = [];
     focusElement(s);

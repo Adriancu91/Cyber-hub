@@ -338,14 +338,14 @@ class Element extends Node {
   get assignedSlot() { const slot = assignedSlot(E(this)); return slot && rootState(S(slot)).mode === 'open' ? slot : null; }
   closest(selectors) {
     if (arguments.length < 1) few(1, arguments.length);
-    const t = str(selectors);
-    freshFields(E(this), t);
-    const id = hClosest(E(this).id, t);
+    const s = E(this), t = str(selectors);
+    if (t.includes(':')) freshFields(s, t);
+    const id = hClosest(s.id, t);
     if (id === false) badSelector(t);
     return wrap(id);
   }
-  matches(selectors) { if (arguments.length < 1) few(1, arguments.length); const t = str(selectors); freshFields(E(this), t); const m = hMatches(E(this).id, t); if (m === null) badSelector(t); return m; }
-  webkitMatchesSelector(selectors) { if (arguments.length < 1) few(1, arguments.length); const t = str(selectors); freshFields(E(this), t); const m = hMatches(E(this).id, t); if (m === null) badSelector(t); return m; }
+  matches(selectors) { if (arguments.length < 1) few(1, arguments.length); const s = E(this), t = str(selectors); if (t.includes(':')) freshFields(s, t); const m = hMatches(s.id, t); if (m === null) badSelector(t); return m; }
+  webkitMatchesSelector(selectors) { if (arguments.length < 1) few(1, arguments.length); const s = E(this), t = str(selectors); if (t.includes(':')) freshFields(s, t); const m = hMatches(s.id, t); if (m === null) badSelector(t); return m; }
   getElementsByTagName(name) { if (arguments.length < 1) few(1, arguments.length); return byTagName(E(this), str(name)); }
   getElementsByTagNameNS(ns, local) { if (arguments.length < 2) few(2, arguments.length); return byTagNameNS(E(this), nsArg(ns), str(local)); }
   getElementsByClassName(names) { if (arguments.length < 1) few(1, arguments.length); return byClassName(E(this), str(names)); }

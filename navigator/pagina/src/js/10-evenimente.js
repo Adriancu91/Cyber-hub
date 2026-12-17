@@ -32,7 +32,7 @@ function buildEvent(spec, target, type, init) {
     for (let i = 0; i < keys.length; i++) { const k = keys[i], v = d[k]; if (v !== undefined) s[k] = convert[k](v); }
   }
   if (spec.needs !== undefined && s[spec.needs] === undefined) throw new TypeError(`The event needs '${spec.needs}'`);
-  if (spec.after !== undefined) spec.after(s, init ?? {});
+  if (spec.after !== undefined && !trustedEvent) spec.after(s, init ?? {});
   const p = target.prototype;
   const e = oCreate((typeof p === 'object' && p !== null) || typeof p === 'function' ? p : spec.proto);
   newRealm.mix(e, eventSpec.trustMark);
