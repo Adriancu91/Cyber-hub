@@ -1,1 +1,1 @@
-ocupat · început 2026-12-17 00:36 · sarcina: P6-510 (rândurile rulării lungi întâi pe discul propriu, nota Cyber-GPU C-201), apoi a paisprezecea PREDARE Navigator · estimat gata: 03:10
+liber · terminat 2026-12-17 02:08 · următorul pas: CI 749 și rularea de noapte; rezultatele E, F (`cand-739b`), 2.4 și D; o predare nouă; altfel nimic liber în Coadă
