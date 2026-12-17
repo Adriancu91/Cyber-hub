@@ -11,151 +11,156 @@ const LINE_STYLES = 'none hidden dotted dashed solid double groove ridge inset o
  * `url`, `image`, `string`, `ident` (any name), `fn` (any function), `any` (whatever is well formed); `+` = not negative,
  * `{1,2}` = how many, `#` = a list with commas.
  */
-const GRAMMAR = new Map();
-const says = (names, grammar) => { for (const n of names.split(' ')) GRAMMAR.set(n, grammar); };
-const size = 'len+ pct+ min-content max-content fit-content stretch -webkit-fill-available -moz-available -webkit-fit-content -moz-fit-content -webkit-min-content -webkit-max-content intrinsic';
-says('width height inline-size block-size', `auto ${size}`);
-says('min-width min-height min-inline-size min-block-size', `auto ${size}`);
-says('max-width max-height max-inline-size max-block-size', `none ${size}`);
-says(`top right bottom left ${FLOWS.map((f) => `inset-${f}`).join(' ')} ${[...BOX_SIDES, ...FLOWS].map((f) => `margin-${f}`).join(' ')}`, 'auto len pct');
-says([...BOX_SIDES, ...FLOWS].map((f) => `padding-${f}`).join(' '), 'len+ pct+');
-says([...BOX_SIDES, ...FLOWS].map((f) => `scroll-margin-${f}`).join(' '), 'len');
-says([...BOX_SIDES, ...FLOWS].map((f) => `scroll-padding-${f}`).join(' '), 'auto len+ pct+');
-says(`${[...BOX_SIDES, ...FLOWS].map((f) => `border-${f}-width`).join(' ')} outline-width column-rule-width row-rule-width -webkit-text-stroke-width`, 'thin medium thick len+');
-says(`${[...BOX_SIDES, ...FLOWS].map((f) => `border-${f}-style`).join(' ')} column-rule-style row-rule-style`, LINE_STYLES);
-says('outline-style', 'auto none dotted dashed solid double groove ridge inset outset');
-says(`color background-color ${[...BOX_SIDES, ...FLOWS].map((f) => `border-${f}-color`).join(' ')} text-decoration-color text-emphasis-color column-rule-color row-rule-color flood-color lighting-color stop-color -webkit-text-fill-color -webkit-text-stroke-color -webkit-tap-highlight-color`, 'color');
-says('outline-color caret-color accent-color', 'auto color');
-says('border-top-left-radius border-top-right-radius border-bottom-right-radius border-bottom-left-radius border-start-start-radius border-start-end-radius border-end-start-radius border-end-end-radius', 'len+ pct+ {1,2}');
-says('corner-top-left-shape corner-top-right-shape corner-bottom-right-shape corner-bottom-left-shape', 'any');
-says('opacity fill-opacity stroke-opacity stop-opacity flood-opacity shape-image-threshold', 'num pct');
-says('z-index', 'auto int');
-says('order', 'int');
-says('orphans widows', 'int+');
-says('tab-size', 'num+ len+');
-says('flex-grow flex-shrink', 'num+');
-says('flex-basis', `auto content ${size}`);
-says('flex-direction', 'row row-reverse column column-reverse');
-says('flex-wrap', 'nowrap wrap wrap-reverse balance {1,2}');
-says('display', 'block inline run-in flow flow-root table flex grid ruby list-item contents none table-row-group table-header-group table-footer-group table-row table-cell table-column-group table-column table-caption ruby-base ruby-text ruby-base-container ruby-text-container inline-block inline-table inline-flex inline-grid math grid-lanes inline-grid-lanes -webkit-box -webkit-inline-box -webkit-flex -webkit-inline-flex {1,3}');
-says('position', 'static relative absolute sticky fixed -webkit-sticky fn');
-says('float', 'none left right inline-start inline-end fn');
-says('clear', 'none left right both inline-start inline-end');
-says('visibility', 'visible hidden collapse');
-says('content-visibility', 'visible auto hidden');
-says('box-sizing', 'content-box border-box');
-says('overflow-x overflow-y overflow-block overflow-inline', 'visible hidden clip scroll auto overlay');
-says('overscroll-behavior-x overscroll-behavior-y overscroll-behavior-block overscroll-behavior-inline', 'contain none auto chain');
-says('font-size', 'xx-small x-small small medium large x-large xx-large xxx-large larger smaller math len+ pct+');
-says('font-weight', 'normal bold bolder lighter num+');
-says('font-style', 'normal italic oblique angle {1,2}');
-says('font-stretch', 'normal ultra-condensed extra-condensed condensed semi-condensed semi-expanded expanded extra-expanded ultra-expanded pct+');
-says('font-kerning', 'auto normal none');
-says('font-optical-sizing', 'auto none');
-says('font-size-adjust', 'none ex-height cap-height ch-width ic-width ic-height from-font num+ {1,2}');
-says('font-variant-caps', 'normal small-caps all-small-caps petite-caps all-petite-caps unicase titling-caps');
-says('font-variant-position', 'normal sub super');
-says('font-variant-emoji', 'normal text emoji unicode');
-says('font-variant-ligatures', 'normal none common-ligatures no-common-ligatures discretionary-ligatures no-discretionary-ligatures historical-ligatures no-historical-ligatures contextual no-contextual {1,4}');
-says('font-variant-numeric', 'normal lining-nums oldstyle-nums proportional-nums tabular-nums diagonal-fractions stacked-fractions ordinal slashed-zero {1,5}');
-says('font-variant-east-asian', 'normal jis78 jis83 jis90 jis04 simplified traditional full-width proportional-width ruby {1,3}');
-says('font-variant-alternates', 'normal historical-forms fn {1,7}');
-says('line-height', 'normal num+ len+ pct+');
-says('letter-spacing word-spacing', 'normal len pct');
-says('text-align', 'start end left right center justify match-parent justify-all -webkit-center -webkit-left -webkit-right -webkit-match-parent');
-says('text-align-last', 'auto start end left right center justify match-parent');
-says('text-transform', 'none capitalize uppercase lowercase full-width full-size-kana math-auto {1,3}');
-says('text-indent', 'len pct hanging each-line {1,3}');
-says('text-decoration-line', 'none underline overline line-through blink spelling-error grammar-error {1,4}');
-says('text-decoration-style', 'solid double dotted dashed wavy');
-says('text-decoration-thickness', 'auto from-font len pct');
-says('text-overflow', 'clip ellipsis string fn {1,2}');
-says('white-space-collapse', 'collapse preserve preserve-breaks preserve-spaces break-spaces discard');
-says('text-wrap-mode', 'wrap nowrap');
-says('text-wrap-style', 'auto balance stable pretty avoid-orphans');
-says('word-break', 'normal break-all keep-all break-word auto-phrase manual');
-says('overflow-wrap', 'normal break-word anywhere');
-says('hyphens', 'none manual auto');
-says('line-break', 'auto loose normal strict anywhere');
-says('direction', 'ltr rtl');
-says('unicode-bidi', 'normal embed isolate bidi-override isolate-override plaintext');
-says('writing-mode', 'horizontal-tb vertical-rl vertical-lr sideways-rl sideways-lr lr lr-tb rl rl-tb tb tb-rl');
-says('text-orientation', 'mixed upright sideways sideways-right');
-says('vertical-align', 'baseline sub super text-top text-bottom middle top bottom -webkit-baseline-middle len pct');
-says('list-style-position', 'inside outside');
-says('list-style-image border-image-source', 'none url image');
-says('table-layout', 'auto fixed');
-says('border-collapse', 'collapse separate');
-says('empty-cells', 'show hide');
-says('caption-side', 'top bottom block-start block-end inline-start inline-end');
-says('column-count', 'auto int+');
-says('column-width', 'auto len+');
-says('column-fill', 'auto balance balance-all');
-says('column-span', 'none all');
-says('row-gap column-gap', 'normal len+ pct+');
-says('resize', 'none both horizontal vertical block inline');
-says('user-select', 'auto text none contain all');
-says('pointer-events', 'auto none visiblepainted visiblefill visiblestroke visible painted fill stroke all bounding-box');
-says('object-fit', 'fill contain cover none scale-down');
-says('mix-blend-mode', 'normal multiply screen overlay darken lighten color-dodge color-burn hard-light soft-light difference exclusion hue saturation color luminosity plus-darker plus-lighter');
-says('isolation', 'auto isolate');
-says('scroll-behavior', 'auto smooth instant');
-says('backface-visibility', 'visible hidden');
-says('transform-style', 'flat preserve-3d');
-says('perspective', 'none len+');
-says('break-before break-after', 'auto avoid avoid-page page left right recto verso avoid-column column avoid-region region always all');
-says('break-inside', 'auto avoid avoid-page avoid-column avoid-region');
-says('background-image', 'none url image #');
-says('background-attachment', 'scroll fixed local #');
-says('background-clip', 'border-box padding-box content-box text border-area #');
-says('background-origin', 'border-box padding-box content-box #');
-says('background-size', 'cover contain auto len+ pct+ {1,2} #');
-says('background-position-x', 'left center right x-start x-end len pct {1,2} #');
-says('background-position-y', 'top center bottom y-start y-end len pct {1,2} #');
-says('background-repeat', 'repeat-x repeat-y repeat space round no-repeat {1,2} #');
-says('background-blend-mode', 'normal multiply screen overlay darken lighten color-dodge color-burn hard-light soft-light difference exclusion hue saturation color luminosity #');
-says('transition-duration animation-duration', 'auto time+ #');
-says('transition-delay animation-delay', 'time #');
-says('transition-property', 'none all ident #');
-says('transition-behavior', 'normal allow-discrete #');
-says('transition-timing-function animation-timing-function', 'ease linear ease-in ease-out ease-in-out step-start step-end fn #');
-says('animation-name', 'none ident string #');
-says('animation-iteration-count', 'infinite num+ #');
-says('animation-direction', 'normal reverse alternate alternate-reverse #');
-says('animation-fill-mode', 'none forwards backwards both #');
-says('animation-play-state', 'running paused #');
-says('animation-composition', 'replace add accumulate #');
-says('transform', 'none fn {1,99}');
-says('filter backdrop-filter', 'none url fn {1,99}');
-says('image-rendering', 'auto smooth high-quality pixelated crisp-edges optimizespeed optimizequality -webkit-optimize-contrast');
-says('appearance', 'none auto base base-select searchfield textarea checkbox radio menulist listbox meter progress-bar button textfield menulist-button');
-// Those whose values are only looked at as a whole.
-says('align-content align-items align-self justify-content justify-items justify-self align-tracks justify-tracks alignment-baseline anchor-name anchor-scope animation-range-start animation-range-end animation-timeline baseline-shift ' +
-  'baseline-source border-image-outset border-image-repeat border-image-slice border-image-width border-spacing box-decoration-break box-shadow buffered-rendering clip clip-path clip-rule color-interpolation ' +
-  'color-interpolation-filters color-rendering color-scheme contain contain-intrinsic-width contain-intrinsic-height contain-intrinsic-block-size contain-intrinsic-inline-size container-name container-type content ' +
-  'counter-increment counter-reset counter-set cursor cx cy d dominant-baseline dynamic-range-limit field-sizing fill fill-rule font-family font-feature-settings font-language-override font-palette font-synthesis-weight ' +
-  'font-synthesis-style font-synthesis-small-caps font-variation-settings forced-color-adjust grid-auto-columns grid-auto-flow grid-auto-rows grid-column-end grid-column-start grid-row-end grid-row-start ' +
-  'grid-template-areas grid-template-columns grid-template-rows hanging-punctuation hyphenate-character hyphenate-limit-chars image-orientation initial-letter interactivity interpolate-size line-clamp list-style-type marker-end ' +
-  'marker-mid marker-start mask-border mask-clip mask-composite mask-image mask-mode mask-origin mask-position mask-repeat mask-size mask-type math-depth math-shift math-style object-position object-view-box ' +
-  'offset-anchor offset-distance offset-path offset-position offset-rotate outline-offset overflow-anchor overflow-clip-margin overlay page paint-order perspective-origin position-anchor position-area ' +
-  'position-try-fallbacks position-try-order position-visibility print-color-adjust quotes r reading-flow reading-order rotate row-rule-break rx ry ruby-align ruby-position scale scroll-initial-target scroll-marker-group scroll-snap-align scroll-snap-stop ' +
-  'scroll-snap-type scroll-target-group scroll-timeline-axis scroll-timeline-name scrollbar-color scrollbar-gutter scrollbar-width shape-margin shape-outside shape-rendering speak stroke stroke-dasharray stroke-dashoffset ' +
-  'stroke-linecap stroke-linejoin stroke-miterlimit stroke-width text-anchor text-autospace text-box-edge text-box-trim text-combine-upright text-decoration-skip-ink text-emphasis-position text-emphasis-style ' +
-  'text-justify text-rendering text-shadow text-size-adjust text-spacing-trim text-underline-offset text-underline-position timeline-scope touch-action transform-box transform-origin translate vector-effect ' +
-  'view-timeline-axis view-timeline-inset view-timeline-name view-transition-class view-transition-name view-transition-group will-change x y zoom -webkit-box-align -webkit-box-decoration-break ' +
-  '-webkit-box-direction -webkit-box-flex -webkit-box-ordinal-group -webkit-box-orient -webkit-box-pack -webkit-box-reflect -webkit-font-smoothing -webkit-line-clamp -webkit-locale -webkit-mask-box-image ' +
-  '-webkit-overflow-scrolling -webkit-rtl-ordering -webkit-text-combine -webkit-text-orientation -webkit-text-security -webkit-touch-callout -webkit-user-drag -webkit-user-modify -webkit-app-region -moz-osx-font-smoothing -moz-appearance app-region', 'any');
+/** (One for all the windows: it is always the same.) */
+const CSS_ = (X.css ??= { grammar: new Map(), shorthands: new Map(), inShort: new Map(), initial: new Map(), seen: new Map(), known: null, computed: null, aliases: null });
+const GRAMMAR = CSS_.grammar, NEW_CSS = GRAMMAR.size === 0;
+function defineGrammar() {
+  const says = (names, grammar) => { for (const n of names.split(' ')) GRAMMAR.set(n, grammar); };
+  const size = 'len+ pct+ min-content max-content fit-content stretch -webkit-fill-available -moz-available -webkit-fit-content -moz-fit-content -webkit-min-content -webkit-max-content intrinsic';
+  says('width height inline-size block-size', `auto ${size}`);
+  says('min-width min-height min-inline-size min-block-size', `auto ${size}`);
+  says('max-width max-height max-inline-size max-block-size', `none ${size}`);
+  says(`top right bottom left ${FLOWS.map((f) => `inset-${f}`).join(' ')} ${[...BOX_SIDES, ...FLOWS].map((f) => `margin-${f}`).join(' ')}`, 'auto len pct');
+  says([...BOX_SIDES, ...FLOWS].map((f) => `padding-${f}`).join(' '), 'len+ pct+');
+  says([...BOX_SIDES, ...FLOWS].map((f) => `scroll-margin-${f}`).join(' '), 'len');
+  says([...BOX_SIDES, ...FLOWS].map((f) => `scroll-padding-${f}`).join(' '), 'auto len+ pct+');
+  says(`${[...BOX_SIDES, ...FLOWS].map((f) => `border-${f}-width`).join(' ')} outline-width column-rule-width row-rule-width -webkit-text-stroke-width`, 'thin medium thick len+');
+  says(`${[...BOX_SIDES, ...FLOWS].map((f) => `border-${f}-style`).join(' ')} column-rule-style row-rule-style`, LINE_STYLES);
+  says('outline-style', 'auto none dotted dashed solid double groove ridge inset outset');
+  says(`color background-color ${[...BOX_SIDES, ...FLOWS].map((f) => `border-${f}-color`).join(' ')} text-decoration-color text-emphasis-color column-rule-color row-rule-color flood-color lighting-color stop-color -webkit-text-fill-color -webkit-text-stroke-color -webkit-tap-highlight-color`, 'color');
+  says('outline-color caret-color accent-color', 'auto color');
+  says('border-top-left-radius border-top-right-radius border-bottom-right-radius border-bottom-left-radius border-start-start-radius border-start-end-radius border-end-start-radius border-end-end-radius', 'len+ pct+ {1,2}');
+  says('corner-top-left-shape corner-top-right-shape corner-bottom-right-shape corner-bottom-left-shape', 'any');
+  says('opacity fill-opacity stroke-opacity stop-opacity flood-opacity shape-image-threshold', 'num pct');
+  says('z-index', 'auto int');
+  says('order', 'int');
+  says('orphans widows', 'int+');
+  says('tab-size', 'num+ len+');
+  says('flex-grow flex-shrink', 'num+');
+  says('flex-basis', `auto content ${size}`);
+  says('flex-direction', 'row row-reverse column column-reverse');
+  says('flex-wrap', 'nowrap wrap wrap-reverse balance {1,2}');
+  says('display', 'block inline run-in flow flow-root table flex grid ruby list-item contents none table-row-group table-header-group table-footer-group table-row table-cell table-column-group table-column table-caption ruby-base ruby-text ruby-base-container ruby-text-container inline-block inline-table inline-flex inline-grid math grid-lanes inline-grid-lanes -webkit-box -webkit-inline-box -webkit-flex -webkit-inline-flex {1,3}');
+  says('position', 'static relative absolute sticky fixed -webkit-sticky fn');
+  says('float', 'none left right inline-start inline-end fn');
+  says('clear', 'none left right both inline-start inline-end');
+  says('visibility', 'visible hidden collapse');
+  says('content-visibility', 'visible auto hidden');
+  says('box-sizing', 'content-box border-box');
+  says('overflow-x overflow-y overflow-block overflow-inline', 'visible hidden clip scroll auto overlay');
+  says('overscroll-behavior-x overscroll-behavior-y overscroll-behavior-block overscroll-behavior-inline', 'contain none auto chain');
+  says('font-size', 'xx-small x-small small medium large x-large xx-large xxx-large larger smaller math len+ pct+');
+  says('font-weight', 'normal bold bolder lighter num+');
+  says('font-style', 'normal italic oblique angle {1,2}');
+  says('font-stretch', 'normal ultra-condensed extra-condensed condensed semi-condensed semi-expanded expanded extra-expanded ultra-expanded pct+');
+  says('font-kerning', 'auto normal none');
+  says('font-optical-sizing', 'auto none');
+  says('font-size-adjust', 'none ex-height cap-height ch-width ic-width ic-height from-font num+ {1,2}');
+  says('font-variant-caps', 'normal small-caps all-small-caps petite-caps all-petite-caps unicase titling-caps');
+  says('font-variant-position', 'normal sub super');
+  says('font-variant-emoji', 'normal text emoji unicode');
+  says('font-variant-ligatures', 'normal none common-ligatures no-common-ligatures discretionary-ligatures no-discretionary-ligatures historical-ligatures no-historical-ligatures contextual no-contextual {1,4}');
+  says('font-variant-numeric', 'normal lining-nums oldstyle-nums proportional-nums tabular-nums diagonal-fractions stacked-fractions ordinal slashed-zero {1,5}');
+  says('font-variant-east-asian', 'normal jis78 jis83 jis90 jis04 simplified traditional full-width proportional-width ruby {1,3}');
+  says('font-variant-alternates', 'normal historical-forms fn {1,7}');
+  says('line-height', 'normal num+ len+ pct+');
+  says('letter-spacing word-spacing', 'normal len pct');
+  says('text-align', 'start end left right center justify match-parent justify-all -webkit-center -webkit-left -webkit-right -webkit-match-parent');
+  says('text-align-last', 'auto start end left right center justify match-parent');
+  says('text-transform', 'none capitalize uppercase lowercase full-width full-size-kana math-auto {1,3}');
+  says('text-indent', 'len pct hanging each-line {1,3}');
+  says('text-decoration-line', 'none underline overline line-through blink spelling-error grammar-error {1,4}');
+  says('text-decoration-style', 'solid double dotted dashed wavy');
+  says('text-decoration-thickness', 'auto from-font len pct');
+  says('text-overflow', 'clip ellipsis string fn {1,2}');
+  says('white-space-collapse', 'collapse preserve preserve-breaks preserve-spaces break-spaces discard');
+  says('text-wrap-mode', 'wrap nowrap');
+  says('text-wrap-style', 'auto balance stable pretty avoid-orphans');
+  says('word-break', 'normal break-all keep-all break-word auto-phrase manual');
+  says('overflow-wrap', 'normal break-word anywhere');
+  says('hyphens', 'none manual auto');
+  says('line-break', 'auto loose normal strict anywhere');
+  says('direction', 'ltr rtl');
+  says('unicode-bidi', 'normal embed isolate bidi-override isolate-override plaintext');
+  says('writing-mode', 'horizontal-tb vertical-rl vertical-lr sideways-rl sideways-lr lr lr-tb rl rl-tb tb tb-rl');
+  says('text-orientation', 'mixed upright sideways sideways-right');
+  says('vertical-align', 'baseline sub super text-top text-bottom middle top bottom -webkit-baseline-middle len pct');
+  says('list-style-position', 'inside outside');
+  says('list-style-image border-image-source', 'none url image');
+  says('table-layout', 'auto fixed');
+  says('border-collapse', 'collapse separate');
+  says('empty-cells', 'show hide');
+  says('caption-side', 'top bottom block-start block-end inline-start inline-end');
+  says('column-count', 'auto int+');
+  says('column-width', 'auto len+');
+  says('column-fill', 'auto balance balance-all');
+  says('column-span', 'none all');
+  says('row-gap column-gap', 'normal len+ pct+');
+  says('resize', 'none both horizontal vertical block inline');
+  says('user-select', 'auto text none contain all');
+  says('pointer-events', 'auto none visiblepainted visiblefill visiblestroke visible painted fill stroke all bounding-box');
+  says('object-fit', 'fill contain cover none scale-down');
+  says('mix-blend-mode', 'normal multiply screen overlay darken lighten color-dodge color-burn hard-light soft-light difference exclusion hue saturation color luminosity plus-darker plus-lighter');
+  says('isolation', 'auto isolate');
+  says('scroll-behavior', 'auto smooth instant');
+  says('backface-visibility', 'visible hidden');
+  says('transform-style', 'flat preserve-3d');
+  says('perspective', 'none len+');
+  says('break-before break-after', 'auto avoid avoid-page page left right recto verso avoid-column column avoid-region region always all');
+  says('break-inside', 'auto avoid avoid-page avoid-column avoid-region');
+  says('background-image', 'none url image #');
+  says('background-attachment', 'scroll fixed local #');
+  says('background-clip', 'border-box padding-box content-box text border-area #');
+  says('background-origin', 'border-box padding-box content-box #');
+  says('background-size', 'cover contain auto len+ pct+ {1,2} #');
+  says('background-position-x', 'left center right x-start x-end len pct {1,2} #');
+  says('background-position-y', 'top center bottom y-start y-end len pct {1,2} #');
+  says('background-repeat', 'repeat-x repeat-y repeat space round no-repeat {1,2} #');
+  says('background-blend-mode', 'normal multiply screen overlay darken lighten color-dodge color-burn hard-light soft-light difference exclusion hue saturation color luminosity #');
+  says('transition-duration animation-duration', 'auto time+ #');
+  says('transition-delay animation-delay', 'time #');
+  says('transition-property', 'none all ident #');
+  says('transition-behavior', 'normal allow-discrete #');
+  says('transition-timing-function animation-timing-function', 'ease linear ease-in ease-out ease-in-out step-start step-end fn #');
+  says('animation-name', 'none ident string #');
+  says('animation-iteration-count', 'infinite num+ #');
+  says('animation-direction', 'normal reverse alternate alternate-reverse #');
+  says('animation-fill-mode', 'none forwards backwards both #');
+  says('animation-play-state', 'running paused #');
+  says('animation-composition', 'replace add accumulate #');
+  says('transform', 'none fn {1,99}');
+  says('filter backdrop-filter', 'none url fn {1,99}');
+  says('image-rendering', 'auto smooth high-quality pixelated crisp-edges optimizespeed optimizequality -webkit-optimize-contrast');
+  says('appearance', 'none auto base base-select searchfield textarea checkbox radio menulist listbox meter progress-bar button textfield menulist-button');
+  // Those whose values are only looked at as a whole.
+  says('align-content align-items align-self justify-content justify-items justify-self align-tracks justify-tracks alignment-baseline anchor-name anchor-scope animation-range-start animation-range-end animation-timeline baseline-shift ' +
+    'baseline-source border-image-outset border-image-repeat border-image-slice border-image-width border-spacing box-decoration-break box-shadow buffered-rendering clip clip-path clip-rule color-interpolation ' +
+    'color-interpolation-filters color-rendering color-scheme contain contain-intrinsic-width contain-intrinsic-height contain-intrinsic-block-size contain-intrinsic-inline-size container-name container-type content ' +
+    'counter-increment counter-reset counter-set cursor cx cy d dominant-baseline dynamic-range-limit field-sizing fill fill-rule font-family font-feature-settings font-language-override font-palette font-synthesis-weight ' +
+    'font-synthesis-style font-synthesis-small-caps font-variation-settings forced-color-adjust grid-auto-columns grid-auto-flow grid-auto-rows grid-column-end grid-column-start grid-row-end grid-row-start ' +
+    'grid-template-areas grid-template-columns grid-template-rows hanging-punctuation hyphenate-character hyphenate-limit-chars image-orientation initial-letter interactivity interpolate-size line-clamp list-style-type marker-end ' +
+    'marker-mid marker-start mask-border mask-clip mask-composite mask-image mask-mode mask-origin mask-position mask-repeat mask-size mask-type math-depth math-shift math-style object-position object-view-box ' +
+    'offset-anchor offset-distance offset-path offset-position offset-rotate outline-offset overflow-anchor overflow-clip-margin overlay page paint-order perspective-origin position-anchor position-area ' +
+    'position-try-fallbacks position-try-order position-visibility print-color-adjust quotes r reading-flow reading-order rotate row-rule-break rx ry ruby-align ruby-position scale scroll-initial-target scroll-marker-group scroll-snap-align scroll-snap-stop ' +
+    'scroll-snap-type scroll-target-group scroll-timeline-axis scroll-timeline-name scrollbar-color scrollbar-gutter scrollbar-width shape-margin shape-outside shape-rendering speak stroke stroke-dasharray stroke-dashoffset ' +
+    'stroke-linecap stroke-linejoin stroke-miterlimit stroke-width text-anchor text-autospace text-box-edge text-box-trim text-combine-upright text-decoration-skip-ink text-emphasis-position text-emphasis-style ' +
+    'text-justify text-rendering text-shadow text-size-adjust text-spacing-trim text-underline-offset text-underline-position timeline-scope touch-action transform-box transform-origin translate vector-effect ' +
+    'view-timeline-axis view-timeline-inset view-timeline-name view-transition-class view-transition-name view-transition-group will-change x y zoom -webkit-box-align -webkit-box-decoration-break ' +
+    '-webkit-box-direction -webkit-box-flex -webkit-box-ordinal-group -webkit-box-orient -webkit-box-pack -webkit-box-reflect -webkit-font-smoothing -webkit-line-clamp -webkit-locale -webkit-mask-box-image ' +
+    '-webkit-overflow-scrolling -webkit-rtl-ordering -webkit-text-combine -webkit-text-orientation -webkit-text-security -webkit-touch-callout -webkit-user-drag -webkit-user-modify -webkit-app-region -moz-osx-font-smoothing -moz-appearance app-region', 'any');
+}
+if (NEW_CSS) defineGrammar();
 /** Descriptors of `@font-face`, `@page`, `@counter-style`, `@property`: known only there. */
 const DESCRIPTORS = new Set('src unicode-range font-display ascent-override descent-override line-gap-override size-adjust font-named-instance size page-orientation marks bleed margin system negative prefix suffix range pad fallback symbols additive-symbols speak-as syntax inherits initial-value base-palette override-colors navigation types result'.split(' '));
 
-const ALIASES = new Map(('word-wrap:overflow-wrap grid-gap:gap grid-row-gap:row-gap grid-column-gap:column-gap font-width:font-stretch -webkit-text-size-adjust:text-size-adjust page-break-before:break-before page-break-after:break-after page-break-inside:break-inside ' +
+const ALIASES = (CSS_.aliases ??= new Map(('word-wrap:overflow-wrap grid-gap:gap grid-row-gap:row-gap grid-column-gap:column-gap font-width:font-stretch -webkit-text-size-adjust:text-size-adjust page-break-before:break-before page-break-after:break-after page-break-inside:break-inside ' +
   '-epub-word-break:word-break -webkit-border-radius:border-radius -moz-user-select:user-select -ms-user-select:user-select -khtml-user-select:user-select -moz-box-sizing:box-sizing -ms-transform:transform -moz-transform:transform -o-transform:transform ' +
   '-webkit-print-color-adjust:print-color-adjust color-adjust:print-color-adjust -webkit-hyphens:hyphens -moz-tab-size:tab-size ' +
   ('align-content align-items align-self animation animation-delay animation-direction animation-duration animation-fill-mode animation-iteration-count animation-name animation-play-state animation-timing-function appearance backface-visibility ' +
   'background-clip background-origin background-size border-bottom-left-radius border-bottom-right-radius border-top-left-radius border-top-right-radius box-shadow box-sizing clip-path column-count column-gap column-rule ' +
   'column-rule-color column-rule-style column-rule-width column-span column-width columns filter backdrop-filter flex flex-basis flex-direction flex-flow flex-grow flex-shrink flex-wrap justify-content mask mask-clip mask-composite mask-image mask-origin mask-position ' +
   'mask-repeat mask-size opacity order perspective perspective-origin shape-image-threshold shape-margin shape-outside text-emphasis text-emphasis-color text-emphasis-position text-emphasis-style transform transform-origin transform-style ' +
-  'transition transition-delay transition-duration transition-property transition-timing-function user-select line-break writing-mode').split(' ').map((n) => `-webkit-${n}:${n}`).join(' ')).split(' ').map((x) => x.split(':')));
+  'transition transition-delay transition-duration transition-property transition-timing-function user-select line-break writing-mode').split(' ').map((n) => `-webkit-${n}:${n}`).join(' ')).split(' ').map((x) => x.split(':'))));
 
 // ---- values
 
@@ -331,18 +336,10 @@ const ZERO_IS_LENGTH = new Set('border-spacing outline-offset text-underline-off
 // ---- shorthands
 
 /** name → { parts: its longhands, read(value parts, text) → values in the same order or null, write(values) → text or '' } */
-const SHORTHANDS = new Map();
+const SHORTHANDS = CSS_.shorthands;
 /** longhand → the shorthands it is a part of, the one with the most parts first. */
-const IN_SHORT = new Map();
-const INITIAL = new Map();
-for (const x of ('background-image:none background-position-x:0% background-position-y:0% background-size:auto background-repeat:repeat background-attachment:scroll background-origin:padding-box background-clip:border-box background-color:transparent ' +
-  'border-image-source:none border-image-slice:100% border-image-width:1 border-image-outset:0 border-image-repeat:stretch outline-width:medium outline-style:none outline-color:auto list-style-position:outside list-style-image:none list-style-type:disc ' +
-  'column-rule-width:medium column-rule-style:none column-rule-color:currentcolor flex-direction:row flex-wrap:nowrap text-decoration-line:none text-decoration-thickness:auto text-decoration-style:solid text-decoration-color:currentcolor ' +
-  'text-emphasis-style:none text-emphasis-color:currentcolor column-width:auto column-count:auto font-style:normal font-variant-ligatures:normal font-variant-caps:normal font-variant-alternates:normal font-variant-numeric:normal ' +
-  'font-variant-east-asian:normal font-variant-position:normal font-variant-emoji:normal font-weight:normal font-stretch:normal line-height:normal font-size-adjust:none font-kerning:auto font-optical-sizing:auto font-feature-settings:normal font-language-override:normal ' +
-  'font-variation-settings:normal transition-property:all transition-duration:0s transition-timing-function:ease transition-delay:0s transition-behavior:normal animation-duration:0s animation-timing-function:ease animation-delay:0s animation-iteration-count:1 ' +
-  'animation-direction:normal animation-fill-mode:none animation-play-state:running animation-name:none animation-timeline:auto -webkit-text-stroke-width:0px -webkit-text-stroke-color:currentcolor').split(' ')) { const i = x.indexOf(':'); INITIAL.set(x.slice(0, i), x.slice(i + 1)); }
-for (const f of [...BOX_SIDES, ...FLOWS]) { INITIAL.set(`border-${f}-width`, 'medium'); INITIAL.set(`border-${f}-style`, 'none'); INITIAL.set(`border-${f}-color`, 'currentcolor'); }
+const IN_SHORT = CSS_.inShort;
+const INITIAL = CSS_.initial;
 function short(name, parts, read, write) { SHORTHANDS.set(name, { parts, read, write, wide: true }); }
 /** One to four values for four sides. */
 function four(name, parts) {
@@ -371,100 +368,6 @@ function readMixed(parts, l, many = 1) {
 function anyOrder(name, parts, many = 1, first = 0) {
   short(name, parts, (l) => (l.length ? readMixed(parts, l, many) : null), (v) => { const l = v.filter((x, i) => x !== INITIAL.get(parts[i])); return l.length ? l.join(' ') : v[first]; });
 }
-const edge = (side) => [`border-${side}-width`, `border-${side}-style`, `border-${side}-color`];
-const IMAGE_PARTS = ['border-image-source', 'border-image-slice', 'border-image-width', 'border-image-outset', 'border-image-repeat'];
-short('border', [...['width', 'style', 'color'].flatMap((w) => BOX_SIDES.map((s) => `border-${s}-${w}`)), ...IMAGE_PARTS],
-  (l) => { const v = l.length ? readMixed(edge('top'), l) : null; return v && [...v.flatMap((x) => [x, x, x, x]), ...IMAGE_PARTS.map((k) => INITIAL.get(k))]; },
-  (v) => (IMAGE_PARTS.every((k, i) => v[12 + i] === INITIAL.get(k)) && [0, 4, 8].every((i) => v.slice(i, i + 4).every((x) => x === v[i])) ? SHORTHANDS.get('border-top').write([v[0], v[4], v[8]]) : ''));
-for (const w of ['width', 'style', 'color']) four(`border-${w}`, BOX_SIDES.map((s) => `border-${s}-${w}`));
-short('border-image', IMAGE_PARTS, (l) => {
-  const i = l.findIndex((p) => /^none$/i.test(p) || ['url', 'image'].includes(cssPart(p)[0])), rest = l.filter((p, j) => j !== i), out = IMAGE_PARTS.map((k) => INITIAL.get(k)), seen = [[], [], []];
-  if (i >= 0) out[0] = longhandValue(IMAGE_PARTS[0], l[i]);
-  let at = 0; const repeat = [];
-  for (const p of rest) { if (p === '/') { if (++at > 2) return null; } else if (/^(?:stretch|repeat|round|space)$/i.test(p)) repeat.push(lower(p)); else if (/^(?:fill|auto)$/i.test(p) || ['num', 'pct', 'len', 'math'].includes(cssPart(p)[0])) seen[at].push(cssPart(p)[1]); else return null; }
-  seen.forEach((x, j) => { if (x.length) out[j + 1] = x.join(' '); });
-  if (repeat.length) out[4] = repeat.join(' ');
-  return l.length ? out : null;
-}, (v) => {
-  const d = IMAGE_PARTS.map((k) => INITIAL.get(k)), out = v[0] === d[0] ? [] : [v[0]];
-  if (v[1] !== d[1] || v[2] !== d[2] || v[3] !== d[3]) out.push(v[1] + (v[2] !== d[2] || v[3] !== d[3] ? ` / ${v[2] === d[2] && v[3] !== d[3] ? '' : `${v[2]} `}${v[3] !== d[3] ? `/ ${v[3]}` : ''}`.trimEnd() : ''));
-  if (v[4] !== d[4]) out.push(v[4]);
-  return out.join(' ') || 'none';
-});
-for (const s of [...BOX_SIDES, ...FLOWS]) anyOrder(`border-${s}`, edge(s));
-for (const a of ['block', 'inline']) {
-  for (const w of ['width', 'style', 'color']) two(`border-${a}-${w}`, `border-${a}-start-${w}`, `border-${a}-end-${w}`);
-  short(`border-${a}`, ['width', 'style', 'color'].flatMap((w) => [`border-${a}-start-${w}`, `border-${a}-end-${w}`]), (l) => { const v = l.length ? readMixed(edge('top'), l) : null; return v && v.flatMap((x) => [x, x]); }, (v) => ([0, 2, 4].every((i) => v[i] === v[i + 1]) ? SHORTHANDS.get('border-top').write([v[0], v[2], v[4]]) : ''));
-  for (const w of ['margin', 'padding', 'scroll-margin', 'scroll-padding', 'inset']) two(`${w}-${a}`, `${w}-${a}-start`, `${w}-${a}-end`);
-}
-for (const w of ['margin', 'padding', 'scroll-margin', 'scroll-padding']) four(w, BOX_SIDES.map((s) => `${w}-${s}`));
-four('inset', BOX_SIDES);
-{
-  const R = ['top-left', 'top-right', 'bottom-right', 'bottom-left'].map((c) => `border-${c}-radius`);
-  const box = (l) => { if (l.length < 1 || l.length > 4) return null; const v = l.map((p) => longhandValue(R[0], p)); return v.some((x) => x === null || WIDE.has(x)) ? null : [v[0], v[1] ?? v[0], v[2] ?? v[0], v[3] ?? v[1] ?? v[0]]; };
-  const tell = (v) => { const n = v[3] !== v[1] ? 4 : v[2] !== v[0] ? 3 : v[1] !== v[0] ? 2 : 1; return v.slice(0, n).join(' '); };
-  short('border-radius', R, (l) => { const i = l.indexOf('/'), a = box(i < 0 ? l : l.slice(0, i)), b = i < 0 ? a : box(l.slice(i + 1)); return a && b && a.map((x, j) => (x === b[j] ? x : `${x} ${b[j]}`)); },
-    (v) => { const p = v.map((x) => cssParts(x)), a = tell(p.map((x) => x[0])), b = tell(p.map((x) => x[1] ?? x[0])); return a === b ? a : `${a} / ${b}`; });
-}
-two('overflow', 'overflow-x', 'overflow-y'); two('overscroll-behavior', 'overscroll-behavior-x', 'overscroll-behavior-y');
-two('gap', 'row-gap', 'column-gap'); two('contain-intrinsic-size', 'contain-intrinsic-width', 'contain-intrinsic-height');
-anyOrder('outline', ['outline-width', 'outline-style', 'outline-color'], 1, 1);
-anyOrder('column-rule', ['column-rule-width', 'column-rule-style', 'column-rule-color']);
-anyOrder('-webkit-text-stroke', ['-webkit-text-stroke-width', '-webkit-text-stroke-color']);
-anyOrder('flex-flow', ['flex-direction', 'flex-wrap']);
-anyOrder('text-decoration', ['text-decoration-line', 'text-decoration-thickness', 'text-decoration-style', 'text-decoration-color'], 4);
-anyOrder('text-emphasis', ['text-emphasis-color', 'text-emphasis-style'], 3, 1);
-anyOrder('columns', ['column-width', 'column-count']);
-short('list-style', ['list-style-position', 'list-style-image', 'list-style-type'], (l) => {
-  let nones = 0, pos = null, image = null, type = null;
-  for (const p of l) {
-    const k = lower(p), c = cssPart(p)[0];
-    if (k === 'none') nones++;
-    else if (pos === null && (k === 'inside' || k === 'outside')) pos = k;
-    else if (image === null && (c === 'url' || c === 'image')) image = cssPart(p)[1];
-    else if (type === null && (c === 'ident' || c === 'string' || c === 'fn') && !WIDE.has(k)) type = cssPart(p)[1]; else return null;
-  }
-  if (l.length === 0 || nones + (image !== null) + (type !== null) > 2) return null;
-  if (nones) { type ??= 'none'; image ??= 'none'; }
-  return [pos ?? 'outside', image ?? 'none', type ?? 'disc'];
-}, ([p, i, t]) => [p === 'outside' ? '' : p, i === 'none' ? '' : i, t === 'disc' ? '' : t].filter(Boolean).join(' ') || 'outside');
-short('flex', ['flex-grow', 'flex-shrink', 'flex-basis'], (l) => {
-  const k = lower(l[0] ?? '');
-  if (l.length === 1 && k === 'none') return ['0', '0', 'auto'];
-  let grow = null, shrink = null, basis = null;
-  for (let i = 0; i < l.length; i++) {
-    const n = cssPart(l[i])[0] === 'num' || (cssPart(l[i])[0] === 'math' && grow === null && !/px|em|%|v[wh]|rem/.test(l[i]));
-    if (n && grow === null) { grow = longhandValue('flex-grow', l[i]); if (grow === null) return null; if (l[i + 1] !== undefined && cssPart(l[i + 1])[0] === 'num') { shrink = longhandValue('flex-shrink', l[++i]); if (shrink === null) return null; } } else if (basis === null && !WIDE.has(lower(l[i]))) { basis = longhandValue('flex-basis', l[i]); if (basis === null) return null; } else return null;
-  }
-  return l.length ? [grow ?? '1', shrink ?? '1', basis ?? (grow === null ? 'auto' : '0px')] : null;
-}, (v) => v.join(' '));
-for (const [n, a, b] of [['place-content', 'align-content', 'justify-content'], ['place-items', 'align-items', 'justify-items'], ['place-self', 'align-self', 'justify-self']]) {
-  // (`first baseline`, `safe center` are one value.)
-  short(n, [a, b], (l) => { const g = []; for (const p of l) { if (p === ',' || p === '/' || WIDE.has(lower(p))) return null; if (g.length && /^(?:first|last|safe|unsafe|legacy)$/i.test(g.at(-1))) g[g.length - 1] += ` ${lower(p)}`; else g.push(lower(p)); } return g.length < 1 || g.length > 2 ? null : [g[0], g[1] ?? (n === 'place-content' && /baseline/.test(g[0]) ? 'start' : g[0])]; }, ([x, y]) => (x === y ? x : `${x} ${y}`));
-}
-{
-  const lines = (name, parts) => short(name, parts, (l) => {
-    const g = [[]];
-    for (const p of l) if (p === '/') g.push([]); else if (p === ',') return null; else g.at(-1).push(cssPart(p)[0] === 'ident' && /^(?:auto|span)$/i.test(p) ? lower(p) : cssPart(p)[1]);
-    if (g.length > parts.length || g.some((x) => x.length === 0)) return null;
-    const v = g.map((x) => x.join(' ')), same = (x) => (/^-?[a-z_\u0080-\uffff][\w\u0080-\uffff-]*$/i.test(x) && x !== 'auto' ? x : 'auto');
-    if (parts.length === 2) return [v[0], v[1] ?? same(v[0])];
-    const b = v[1] ?? same(v[0]), c = v[2] ?? same(v[0]);
-    return [v[0], b, c, v[3] ?? same(b)];
-  }, (v) => { const same = (x) => (/^-?[a-z_\u0080-\uffff][\w\u0080-\uffff-]*$/i.test(x) && x !== 'auto' ? x : 'auto'), l = [...v]; if (l.length === 4 && l[3] === same(l[1])) l.pop(); if (l.length === 3 && l[2] === same(l[0])) l.pop(); if (l.length === 2 && l[1] === same(l[0])) l.pop(); return l.join(' / '); });
-  lines('grid-row', ['grid-row-start', 'grid-row-end']); lines('grid-column', ['grid-column-start', 'grid-column-end']); lines('grid-area', ['grid-row-start', 'grid-column-start', 'grid-row-end', 'grid-column-end']);
-}
-short('container', ['container-name', 'container-type'], (l) => { const i = l.indexOf('/'); if (l.length === 0 || i === 0 || i === l.length - 1) return null; return [(i < 0 ? l : l.slice(0, i)).join(' '), i < 0 ? 'normal' : lower(l.slice(i + 1).join(' '))]; }, ([n, t]) => (t === 'normal' ? n : `${n} / ${t}`));
-short('font-synthesis', ['font-synthesis-weight', 'font-synthesis-style', 'font-synthesis-small-caps'], (l) => { const w = l.map(lower); if (w.length === 1 && w[0] === 'none') return ['none', 'none', 'none']; return w.length && w.every((x, i) => ['weight', 'style', 'small-caps'].includes(x) && w.indexOf(x) === i) ? ['weight', 'style', 'small-caps'].map((x) => (w.includes(x) ? 'auto' : 'none')) : null; }, (v) => ['weight', 'style', 'small-caps'].filter((x, i) => v[i] === 'auto').join(' ') || 'none');
-{
-  const C = new Map([['normal', ['collapse', 'wrap']], ['pre', ['preserve', 'nowrap']], ['pre-wrap', ['preserve', 'wrap']], ['pre-line', ['preserve-breaks', 'wrap']], ['nowrap', ['collapse', 'nowrap']]]), P = ['white-space-collapse', 'text-wrap-mode'];
-  short('white-space', P, (l) => (l.length === 1 && C.get(lower(l[0]))) || (l.length && (() => { const got = [null, null]; for (const p of l) { const i = P.findIndex((k, j) => got[j] === null && longhandValue(k, p) !== null); if (i < 0) return null; got[i] = lower(p); } return [got[0] ?? 'collapse', got[1] ?? 'wrap']; })()) || null,
-    (v) => { for (const [k, c] of C) if (c[0] === v[0] && c[1] === v[1]) return k; return v[0] === 'collapse' ? v[1] : v[1] === 'wrap' ? v[0] : v.join(' '); });
-}
-short('text-wrap', ['text-wrap-mode', 'text-wrap-style'], (l) => { const got = [null, null]; for (const p of l) { const i = ['text-wrap-mode', 'text-wrap-style'].findIndex((k, j) => got[j] === null && longhandValue(k, p) !== null); if (i < 0) return null; got[i] = lower(p); } return l.length ? [got[0] ?? 'wrap', got[1] ?? 'auto'] : null; }, ([m, s]) => (s === 'auto' ? m : m === 'wrap' ? s : `${m} ${s}`));
-
-// -- position, background
-
 const isX = (p) => /^(?:left|right|x-start|x-end)$/i.test(p), isY = (p) => /^(?:top|bottom|y-start|y-end)$/i.test(p), isMiddle = (p) => /^center$/i.test(p);
 const isPlace = (p) => isX(p) || isY(p) || isMiddle(p) || ['len', 'pct', 'math'].includes(cssPart(p)[0]) || cssPart(p)[1] === '0';
 /** One to four parts of a position → [x, y], or null. */
@@ -485,92 +388,6 @@ function readPosition(l) {
 }
 const layersOf = (l) => { const out = [[]]; for (const p of l) if (p === ',') out.push([]); else out.at(-1).push(p); return out.some((x) => x.length === 0) ? null : out; };
 const listOf = (v) => { const out = layersOf(cssParts(v) ?? []); return out === null ? [''] : out.map((x) => x.join(' ')); };
-short('background-position', ['background-position-x', 'background-position-y'], (l) => { const p = layersOf(l)?.map(readPosition); return !p || p.includes(null) ? null : [p.map((x) => x[0]).join(', '), p.map((x) => x[1]).join(', ')]; },
-  ([x, y]) => { const a = listOf(x), b = listOf(y); return a.length !== b.length ? '' : a.map((p, i) => `${p} ${b[i]}`).join(', '); });
-const LAYER = ['background-image', 'background-position-x', 'background-position-y', 'background-size', 'background-repeat', 'background-attachment', 'background-origin', 'background-clip'];
-short('background', [...LAYER, 'background-color'], (l) => {
-  const layers = layersOf(l);
-  if (layers === null) return null;
-  const cols = LAYER.map(() => []);
-  let ink = 'transparent';
-  for (const [n, parts] of layers.entries()) {
-    const v = LAYER.map(() => null);
-    let color = null;
-    for (let i = 0; i < parts.length; i++) {
-      const p = parts[i];
-      if (v[1] === null && isPlace(p)) {
-        let e = i;
-        while (e < parts.length && e < i + 4 && parts[e] !== '/' && isPlace(parts[e])) e++;
-        const at = readPosition(parts.slice(i, e));
-        if (at === null) return null;
-        [v[1], v[2]] = at;
-        i = e - 1;
-        if (parts[e] === '/') { let z = longhandValue(LAYER[3], parts.slice(e + 1, e + 3).join(' ')), used = 2; if (z === null || parts.length < e + 3) { z = longhandValue(LAYER[3], parts[e + 1] ?? ''); used = 1; } if (z === null) return null; v[3] = z; i = e + used; }
-        continue;
-      }
-      if (v[4] === null) { const two_ = parts[i + 1] !== undefined ? longhandValue(LAYER[4], `${p} ${parts[i + 1]}`) : null, one = longhandValue(LAYER[4], p); if (two_ !== null && one !== null) { v[4] = two_; i++; continue; } if (one !== null && !WIDE.has(one)) { v[4] = one; continue; } }
-      const k = [0, 5, 6, 7].find((j) => v[j] === null && !WIDE.has(lower(p)) && longhandValue(LAYER[j], p) !== null);
-      if (k !== undefined) { v[k] = longhandValue(LAYER[k], p); continue; }
-      if (color === null && n === layers.length - 1 && !WIDE.has(lower(p))) { color = longhandValue('background-color', p); if (color !== null) { ink = color; continue; } }
-      return null;
-    }
-    if (v[6] !== null && v[7] === null) v[7] = v[6];
-    LAYER.forEach((name, j) => cols[j].push(v[j] ?? INITIAL.get(name)));
-  }
-  return [...cols.map((c) => c.join(', ')), ink];
-}, (v) => {
-  const cols = v.slice(0, 8).map(listOf), n = cols[0].length;
-  if (cols.some((c) => c.length !== n)) return '';
-  return cols[0].map((_, i) => {
-    const x = cols.map((c) => c[i]), out = [], d = LAYER.map((k) => INITIAL.get(k));
-    if (x[0] !== d[0]) out.push(x[0]);
-    if (x[1] !== d[1] || x[2] !== d[2] || x[3] !== d[3]) out.push(`${x[1]} ${x[2]}`);
-    if (x[3] !== d[3]) out.push(`/ ${x[3]}`);
-    if (x[4] !== d[4]) out.push(x[4]);
-    if (x[5] !== d[5]) out.push(x[5]);
-    if (x[6] !== d[6] || x[7] !== d[7]) { out.push(x[6]); if (x[7] !== x[6]) out.push(x[7]); }
-    if (i === n - 1 && v[8] !== 'transparent') out.push(v[8]);
-    return out.join(' ') || 'none';
-  }).join(', ');
-});
-
-// -- fonts
-
-const VARIANTS = ['ligatures', 'caps', 'alternates', 'numeric', 'east-asian', 'position', 'emoji'].map((k) => `font-variant-${k}`);
-short('font-variant', VARIANTS, (l) => {
-  if (l.length === 1 && /^normal$/i.test(l[0])) return VARIANTS.map(() => 'normal');
-  if (l.length === 1 && /^none$/i.test(l[0])) return VARIANTS.map((k, i) => (i ? 'normal' : 'none'));
-  const got = VARIANTS.map(() => '');
-  for (const p of l) { if (/^(?:normal|none)$/i.test(p) || WIDE.has(lower(p))) return null; const i = VARIANTS.findIndex((k) => longhandValue(k, p) !== null), x = i < 0 ? null : longhandValue(VARIANTS[i], `${got[i]} ${p}`); if (x === null) return null; got[i] = x; }
-  return l.length ? got.map((x) => x || 'normal') : null;
-}, (v) => (v.every((x) => x === 'normal') ? 'normal' : v[0] === 'none' ? (v.slice(1).every((x) => x === 'normal') ? 'none' : '') : v.filter((x) => x !== 'normal').join(' ')));
-const FONT_RESET = ['font-size-adjust', 'font-kerning', 'font-optical-sizing', 'font-feature-settings', 'font-language-override', 'font-variation-settings'];
-const FONT_PARTS = ['font-style', ...VARIANTS, 'font-weight', 'font-stretch', 'font-size', 'line-height', 'font-family', ...FONT_RESET];
-short('font', FONT_PARTS, (l) => {
-  const v = new Map();
-  let i = 0;
-  for (; i < l.length; i++) {
-    const p = l[i], k = lower(p);
-    if (k === 'normal') continue;
-    if (longhandValue('font-size', p) !== null && !WIDE.has(k) && !(cssPart(p)[0] === 'num')) break;
-    if (!v.has('font-style') && longhandValue('font-style', p) !== null && cssPart(p)[0] === 'ident') { let s = k; if (k === 'oblique' && cssPart(l[i + 1] ?? '')[0] === 'angle') s += ` ${cssPart(l[++i])[1]}`; v.set('font-style', s); } else if (!v.has('font-variant-caps') && k === 'small-caps') v.set('font-variant-caps', k);
-    else if (!v.has('font-weight') && longhandValue('font-weight', p) !== null) v.set('font-weight', longhandValue('font-weight', p)); else if (!v.has('font-stretch') && cssPart(p)[0] === 'ident' && longhandValue('font-stretch', p) !== null) v.set('font-stretch', k); else return null;
-  }
-  if (i > 4 || l[i] === undefined) return null;
-  v.set('font-size', longhandValue('font-size', l[i++]));
-  if (l[i] === '/') { const h = longhandValue('line-height', l[i + 1] ?? ''); if (h === null) return null; v.set('line-height', h); i += 2; }
-  const family = fontFamily(l.slice(i));
-  if (family === null) return null;
-  v.set('font-family', family);
-  return FONT_PARTS.map((k) => v.get(k) ?? INITIAL.get(k));
-}, (v) => {
-  const at = (k) => v[FONT_PARTS.indexOf(k)];
-  if (FONT_RESET.some((k) => at(k) !== INITIAL.get(k)) || VARIANTS.some((k) => at(k) !== 'normal' && !(k === 'font-variant-caps' && at(k) === 'small-caps')) || /%/.test(at('font-stretch'))) return '';
-  const out = ['font-style', 'font-variant-caps', 'font-weight', 'font-stretch'].map(at).filter((x) => x !== 'normal');
-  out.push(at('font-size'));
-  if (at('line-height') !== 'normal') out.push('/', at('line-height'));
-  return [...out, at('font-family')].join(' ');
-});
 const GENERIC = new Set('serif sans-serif cursive fantasy monospace system-ui ui-serif ui-sans-serif ui-monospace ui-rounded math emoji fangsong'.split(' '));
 /** The names of fonts: those without quotes become one text each. */
 function fontFamily(l) {
@@ -585,8 +402,6 @@ function fontFamily(l) {
 }
 /** A name in quotes keeps them only when it would mean something else without. */
 const familyText = (t) => (/^-?[a-z_\u0080-\uffff][\w\u0080-\uffff-]*(?: -?[a-z_\u0080-\uffff][\w\u0080-\uffff-]*)*$/i.test(t) && !GENERIC.has(lower(t)) && !WIDE.has(lower(t)) && !/^(?:default|-webkit-body|-webkit-standard|blinkmacsystemfont|-apple-system)$/i.test(t) ? t : cssString(t));
-
-// -- transitions, animations
 
 function layered(name, parts, order, none) {
   short(name, parts, (l) => {
@@ -613,21 +428,214 @@ function layered(name, parts, order, none) {
     }).join(', ');
   });
 }
-layered('transition', ['transition-property', 'transition-duration', 'transition-timing-function', 'transition-delay', 'transition-behavior'], [1, 3, 2, 4, 0], 0);
-layered('animation', ['animation-duration', 'animation-timing-function', 'animation-delay', 'animation-iteration-count', 'animation-direction', 'animation-fill-mode', 'animation-play-state', 'animation-name'], [0, 2, 1, 3, 4, 5, 6, 7]);
+function defineShorthands() {
+  for (const x of ('background-image:none background-position-x:0% background-position-y:0% background-size:auto background-repeat:repeat background-attachment:scroll background-origin:padding-box background-clip:border-box background-color:transparent ' +
+    'border-image-source:none border-image-slice:100% border-image-width:1 border-image-outset:0 border-image-repeat:stretch outline-width:medium outline-style:none outline-color:auto list-style-position:outside list-style-image:none list-style-type:disc ' +
+    'column-rule-width:medium column-rule-style:none column-rule-color:currentcolor flex-direction:row flex-wrap:nowrap text-decoration-line:none text-decoration-thickness:auto text-decoration-style:solid text-decoration-color:currentcolor ' +
+    'text-emphasis-style:none text-emphasis-color:currentcolor column-width:auto column-count:auto font-style:normal font-variant-ligatures:normal font-variant-caps:normal font-variant-alternates:normal font-variant-numeric:normal ' +
+    'font-variant-east-asian:normal font-variant-position:normal font-variant-emoji:normal font-weight:normal font-stretch:normal line-height:normal font-size-adjust:none font-kerning:auto font-optical-sizing:auto font-feature-settings:normal font-language-override:normal ' +
+    'font-variation-settings:normal transition-property:all transition-duration:0s transition-timing-function:ease transition-delay:0s transition-behavior:normal animation-duration:0s animation-timing-function:ease animation-delay:0s animation-iteration-count:1 ' +
+    'animation-direction:normal animation-fill-mode:none animation-play-state:running animation-name:none animation-timeline:auto -webkit-text-stroke-width:0px -webkit-text-stroke-color:currentcolor').split(' ')) { const i = x.indexOf(':'); INITIAL.set(x.slice(0, i), x.slice(i + 1)); }
+  for (const f of [...BOX_SIDES, ...FLOWS]) { INITIAL.set(`border-${f}-width`, 'medium'); INITIAL.set(`border-${f}-style`, 'none'); INITIAL.set(`border-${f}-color`, 'currentcolor'); }
+  const edge = (side) => [`border-${side}-width`, `border-${side}-style`, `border-${side}-color`];
+  const IMAGE_PARTS = ['border-image-source', 'border-image-slice', 'border-image-width', 'border-image-outset', 'border-image-repeat'];
+  short('border', [...['width', 'style', 'color'].flatMap((w) => BOX_SIDES.map((s) => `border-${s}-${w}`)), ...IMAGE_PARTS],
+    (l) => { const v = l.length ? readMixed(edge('top'), l) : null; return v && [...v.flatMap((x) => [x, x, x, x]), ...IMAGE_PARTS.map((k) => INITIAL.get(k))]; },
+    (v) => (IMAGE_PARTS.every((k, i) => v[12 + i] === INITIAL.get(k)) && [0, 4, 8].every((i) => v.slice(i, i + 4).every((x) => x === v[i])) ? SHORTHANDS.get('border-top').write([v[0], v[4], v[8]]) : ''));
+  for (const w of ['width', 'style', 'color']) four(`border-${w}`, BOX_SIDES.map((s) => `border-${s}-${w}`));
+  short('border-image', IMAGE_PARTS, (l) => {
+    const i = l.findIndex((p) => /^none$/i.test(p) || ['url', 'image'].includes(cssPart(p)[0])), rest = l.filter((p, j) => j !== i), out = IMAGE_PARTS.map((k) => INITIAL.get(k)), seen = [[], [], []];
+    if (i >= 0) out[0] = longhandValue(IMAGE_PARTS[0], l[i]);
+    let at = 0; const repeat = [];
+    for (const p of rest) { if (p === '/') { if (++at > 2) return null; } else if (/^(?:stretch|repeat|round|space)$/i.test(p)) repeat.push(lower(p)); else if (/^(?:fill|auto)$/i.test(p) || ['num', 'pct', 'len', 'math'].includes(cssPart(p)[0])) seen[at].push(cssPart(p)[1]); else return null; }
+    seen.forEach((x, j) => { if (x.length) out[j + 1] = x.join(' '); });
+    if (repeat.length) out[4] = repeat.join(' ');
+    return l.length ? out : null;
+  }, (v) => {
+    const d = IMAGE_PARTS.map((k) => INITIAL.get(k)), out = v[0] === d[0] ? [] : [v[0]];
+    if (v[1] !== d[1] || v[2] !== d[2] || v[3] !== d[3]) out.push(v[1] + (v[2] !== d[2] || v[3] !== d[3] ? ` / ${v[2] === d[2] && v[3] !== d[3] ? '' : `${v[2]} `}${v[3] !== d[3] ? `/ ${v[3]}` : ''}`.trimEnd() : ''));
+    if (v[4] !== d[4]) out.push(v[4]);
+    return out.join(' ') || 'none';
+  });
+  for (const s of [...BOX_SIDES, ...FLOWS]) anyOrder(`border-${s}`, edge(s));
+  for (const a of ['block', 'inline']) {
+    for (const w of ['width', 'style', 'color']) two(`border-${a}-${w}`, `border-${a}-start-${w}`, `border-${a}-end-${w}`);
+    short(`border-${a}`, ['width', 'style', 'color'].flatMap((w) => [`border-${a}-start-${w}`, `border-${a}-end-${w}`]), (l) => { const v = l.length ? readMixed(edge('top'), l) : null; return v && v.flatMap((x) => [x, x]); }, (v) => ([0, 2, 4].every((i) => v[i] === v[i + 1]) ? SHORTHANDS.get('border-top').write([v[0], v[2], v[4]]) : ''));
+    for (const w of ['margin', 'padding', 'scroll-margin', 'scroll-padding', 'inset']) two(`${w}-${a}`, `${w}-${a}-start`, `${w}-${a}-end`);
+  }
+  for (const w of ['margin', 'padding', 'scroll-margin', 'scroll-padding']) four(w, BOX_SIDES.map((s) => `${w}-${s}`));
+  four('inset', BOX_SIDES);
+  {
+    const R = ['top-left', 'top-right', 'bottom-right', 'bottom-left'].map((c) => `border-${c}-radius`);
+    const box = (l) => { if (l.length < 1 || l.length > 4) return null; const v = l.map((p) => longhandValue(R[0], p)); return v.some((x) => x === null || WIDE.has(x)) ? null : [v[0], v[1] ?? v[0], v[2] ?? v[0], v[3] ?? v[1] ?? v[0]]; };
+    const tell = (v) => { const n = v[3] !== v[1] ? 4 : v[2] !== v[0] ? 3 : v[1] !== v[0] ? 2 : 1; return v.slice(0, n).join(' '); };
+    short('border-radius', R, (l) => { const i = l.indexOf('/'), a = box(i < 0 ? l : l.slice(0, i)), b = i < 0 ? a : box(l.slice(i + 1)); return a && b && a.map((x, j) => (x === b[j] ? x : `${x} ${b[j]}`)); },
+      (v) => { const p = v.map((x) => cssParts(x)), a = tell(p.map((x) => x[0])), b = tell(p.map((x) => x[1] ?? x[0])); return a === b ? a : `${a} / ${b}`; });
+  }
+  two('overflow', 'overflow-x', 'overflow-y'); two('overscroll-behavior', 'overscroll-behavior-x', 'overscroll-behavior-y');
+  two('gap', 'row-gap', 'column-gap'); two('contain-intrinsic-size', 'contain-intrinsic-width', 'contain-intrinsic-height');
+  anyOrder('outline', ['outline-width', 'outline-style', 'outline-color'], 1, 1);
+  anyOrder('column-rule', ['column-rule-width', 'column-rule-style', 'column-rule-color']);
+  anyOrder('-webkit-text-stroke', ['-webkit-text-stroke-width', '-webkit-text-stroke-color']);
+  anyOrder('flex-flow', ['flex-direction', 'flex-wrap']);
+  anyOrder('text-decoration', ['text-decoration-line', 'text-decoration-thickness', 'text-decoration-style', 'text-decoration-color'], 4);
+  anyOrder('text-emphasis', ['text-emphasis-color', 'text-emphasis-style'], 3, 1);
+  anyOrder('columns', ['column-width', 'column-count']);
+  short('list-style', ['list-style-position', 'list-style-image', 'list-style-type'], (l) => {
+    let nones = 0, pos = null, image = null, type = null;
+    for (const p of l) {
+      const k = lower(p), c = cssPart(p)[0];
+      if (k === 'none') nones++;
+      else if (pos === null && (k === 'inside' || k === 'outside')) pos = k;
+      else if (image === null && (c === 'url' || c === 'image')) image = cssPart(p)[1];
+      else if (type === null && (c === 'ident' || c === 'string' || c === 'fn') && !WIDE.has(k)) type = cssPart(p)[1]; else return null;
+    }
+    if (l.length === 0 || nones + (image !== null) + (type !== null) > 2) return null;
+    if (nones) { type ??= 'none'; image ??= 'none'; }
+    return [pos ?? 'outside', image ?? 'none', type ?? 'disc'];
+  }, ([p, i, t]) => [p === 'outside' ? '' : p, i === 'none' ? '' : i, t === 'disc' ? '' : t].filter(Boolean).join(' ') || 'outside');
+  short('flex', ['flex-grow', 'flex-shrink', 'flex-basis'], (l) => {
+    const k = lower(l[0] ?? '');
+    if (l.length === 1 && k === 'none') return ['0', '0', 'auto'];
+    let grow = null, shrink = null, basis = null;
+    for (let i = 0; i < l.length; i++) {
+      const n = cssPart(l[i])[0] === 'num' || (cssPart(l[i])[0] === 'math' && grow === null && !/px|em|%|v[wh]|rem/.test(l[i]));
+      if (n && grow === null) { grow = longhandValue('flex-grow', l[i]); if (grow === null) return null; if (l[i + 1] !== undefined && cssPart(l[i + 1])[0] === 'num') { shrink = longhandValue('flex-shrink', l[++i]); if (shrink === null) return null; } } else if (basis === null && !WIDE.has(lower(l[i]))) { basis = longhandValue('flex-basis', l[i]); if (basis === null) return null; } else return null;
+    }
+    return l.length ? [grow ?? '1', shrink ?? '1', basis ?? (grow === null ? 'auto' : '0px')] : null;
+  }, (v) => v.join(' '));
+  for (const [n, a, b] of [['place-content', 'align-content', 'justify-content'], ['place-items', 'align-items', 'justify-items'], ['place-self', 'align-self', 'justify-self']]) {
+    // (`first baseline`, `safe center` are one value.)
+    short(n, [a, b], (l) => { const g = []; for (const p of l) { if (p === ',' || p === '/' || WIDE.has(lower(p))) return null; if (g.length && /^(?:first|last|safe|unsafe|legacy)$/i.test(g.at(-1))) g[g.length - 1] += ` ${lower(p)}`; else g.push(lower(p)); } return g.length < 1 || g.length > 2 ? null : [g[0], g[1] ?? (n === 'place-content' && /baseline/.test(g[0]) ? 'start' : g[0])]; }, ([x, y]) => (x === y ? x : `${x} ${y}`));
+  }
+  {
+    const lines = (name, parts) => short(name, parts, (l) => {
+      const g = [[]];
+      for (const p of l) if (p === '/') g.push([]); else if (p === ',') return null; else g.at(-1).push(cssPart(p)[0] === 'ident' && /^(?:auto|span)$/i.test(p) ? lower(p) : cssPart(p)[1]);
+      if (g.length > parts.length || g.some((x) => x.length === 0)) return null;
+      const v = g.map((x) => x.join(' ')), same = (x) => (/^-?[a-z_\u0080-\uffff][\w\u0080-\uffff-]*$/i.test(x) && x !== 'auto' ? x : 'auto');
+      if (parts.length === 2) return [v[0], v[1] ?? same(v[0])];
+      const b = v[1] ?? same(v[0]), c = v[2] ?? same(v[0]);
+      return [v[0], b, c, v[3] ?? same(b)];
+    }, (v) => { const same = (x) => (/^-?[a-z_\u0080-\uffff][\w\u0080-\uffff-]*$/i.test(x) && x !== 'auto' ? x : 'auto'), l = [...v]; if (l.length === 4 && l[3] === same(l[1])) l.pop(); if (l.length === 3 && l[2] === same(l[0])) l.pop(); if (l.length === 2 && l[1] === same(l[0])) l.pop(); return l.join(' / '); });
+    lines('grid-row', ['grid-row-start', 'grid-row-end']); lines('grid-column', ['grid-column-start', 'grid-column-end']); lines('grid-area', ['grid-row-start', 'grid-column-start', 'grid-row-end', 'grid-column-end']);
+  }
+  short('container', ['container-name', 'container-type'], (l) => { const i = l.indexOf('/'); if (l.length === 0 || i === 0 || i === l.length - 1) return null; return [(i < 0 ? l : l.slice(0, i)).join(' '), i < 0 ? 'normal' : lower(l.slice(i + 1).join(' '))]; }, ([n, t]) => (t === 'normal' ? n : `${n} / ${t}`));
+  short('font-synthesis', ['font-synthesis-weight', 'font-synthesis-style', 'font-synthesis-small-caps'], (l) => { const w = l.map(lower); if (w.length === 1 && w[0] === 'none') return ['none', 'none', 'none']; return w.length && w.every((x, i) => ['weight', 'style', 'small-caps'].includes(x) && w.indexOf(x) === i) ? ['weight', 'style', 'small-caps'].map((x) => (w.includes(x) ? 'auto' : 'none')) : null; }, (v) => ['weight', 'style', 'small-caps'].filter((x, i) => v[i] === 'auto').join(' ') || 'none');
+  {
+    const C = new Map([['normal', ['collapse', 'wrap']], ['pre', ['preserve', 'nowrap']], ['pre-wrap', ['preserve', 'wrap']], ['pre-line', ['preserve-breaks', 'wrap']], ['nowrap', ['collapse', 'nowrap']]]), P = ['white-space-collapse', 'text-wrap-mode'];
+    short('white-space', P, (l) => (l.length === 1 && C.get(lower(l[0]))) || (l.length && (() => { const got = [null, null]; for (const p of l) { const i = P.findIndex((k, j) => got[j] === null && longhandValue(k, p) !== null); if (i < 0) return null; got[i] = lower(p); } return [got[0] ?? 'collapse', got[1] ?? 'wrap']; })()) || null,
+      (v) => { for (const [k, c] of C) if (c[0] === v[0] && c[1] === v[1]) return k; return v[0] === 'collapse' ? v[1] : v[1] === 'wrap' ? v[0] : v.join(' '); });
+  }
+  short('text-wrap', ['text-wrap-mode', 'text-wrap-style'], (l) => { const got = [null, null]; for (const p of l) { const i = ['text-wrap-mode', 'text-wrap-style'].findIndex((k, j) => got[j] === null && longhandValue(k, p) !== null); if (i < 0) return null; got[i] = lower(p); } return l.length ? [got[0] ?? 'wrap', got[1] ?? 'auto'] : null; }, ([m, s]) => (s === 'auto' ? m : m === 'wrap' ? s : `${m} ${s}`));
 
-// Shorthands that stay one piece: what they hold is kept as it was written.
-for (const k of 'grid grid-template mask offset scroll-timeline view-timeline position-try animation-range caret corner-shape text-box rule -webkit-mask-box-image line-clamp font-palette'.split(' ')) if (!GRAMMAR.has(k)) GRAMMAR.set(k, 'any');
-for (const [name, s] of SHORTHANDS) for (const k of s.parts) { if (!IN_SHORT.has(k)) IN_SHORT.set(k, []); IN_SHORT.get(k).push(name); }
-for (const l of IN_SHORT.values()) l.sort((a, b) => SHORTHANDS.get(b).parts.length - SHORTHANDS.get(a).parts.length);
+  // -- position, background
+
+  short('background-position', ['background-position-x', 'background-position-y'], (l) => { const p = layersOf(l)?.map(readPosition); return !p || p.includes(null) ? null : [p.map((x) => x[0]).join(', '), p.map((x) => x[1]).join(', ')]; },
+    ([x, y]) => { const a = listOf(x), b = listOf(y); return a.length !== b.length ? '' : a.map((p, i) => `${p} ${b[i]}`).join(', '); });
+  const LAYER = ['background-image', 'background-position-x', 'background-position-y', 'background-size', 'background-repeat', 'background-attachment', 'background-origin', 'background-clip'];
+  short('background', [...LAYER, 'background-color'], (l) => {
+    const layers = layersOf(l);
+    if (layers === null) return null;
+    const cols = LAYER.map(() => []);
+    let ink = 'transparent';
+    for (const [n, parts] of layers.entries()) {
+      const v = LAYER.map(() => null);
+      let color = null;
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        if (v[1] === null && isPlace(p)) {
+          let e = i;
+          while (e < parts.length && e < i + 4 && parts[e] !== '/' && isPlace(parts[e])) e++;
+          const at = readPosition(parts.slice(i, e));
+          if (at === null) return null;
+          [v[1], v[2]] = at;
+          i = e - 1;
+          if (parts[e] === '/') { let z = longhandValue(LAYER[3], parts.slice(e + 1, e + 3).join(' ')), used = 2; if (z === null || parts.length < e + 3) { z = longhandValue(LAYER[3], parts[e + 1] ?? ''); used = 1; } if (z === null) return null; v[3] = z; i = e + used; }
+          continue;
+        }
+        if (v[4] === null) { const two_ = parts[i + 1] !== undefined ? longhandValue(LAYER[4], `${p} ${parts[i + 1]}`) : null, one = longhandValue(LAYER[4], p); if (two_ !== null && one !== null) { v[4] = two_; i++; continue; } if (one !== null && !WIDE.has(one)) { v[4] = one; continue; } }
+        const k = [0, 5, 6, 7].find((j) => v[j] === null && !WIDE.has(lower(p)) && longhandValue(LAYER[j], p) !== null);
+        if (k !== undefined) { v[k] = longhandValue(LAYER[k], p); continue; }
+        if (color === null && n === layers.length - 1 && !WIDE.has(lower(p))) { color = longhandValue('background-color', p); if (color !== null) { ink = color; continue; } }
+        return null;
+      }
+      if (v[6] !== null && v[7] === null) v[7] = v[6];
+      LAYER.forEach((name, j) => cols[j].push(v[j] ?? INITIAL.get(name)));
+    }
+    return [...cols.map((c) => c.join(', ')), ink];
+  }, (v) => {
+    const cols = v.slice(0, 8).map(listOf), n = cols[0].length;
+    if (cols.some((c) => c.length !== n)) return '';
+    return cols[0].map((_, i) => {
+      const x = cols.map((c) => c[i]), out = [], d = LAYER.map((k) => INITIAL.get(k));
+      if (x[0] !== d[0]) out.push(x[0]);
+      if (x[1] !== d[1] || x[2] !== d[2] || x[3] !== d[3]) out.push(`${x[1]} ${x[2]}`);
+      if (x[3] !== d[3]) out.push(`/ ${x[3]}`);
+      if (x[4] !== d[4]) out.push(x[4]);
+      if (x[5] !== d[5]) out.push(x[5]);
+      if (x[6] !== d[6] || x[7] !== d[7]) { out.push(x[6]); if (x[7] !== x[6]) out.push(x[7]); }
+      if (i === n - 1 && v[8] !== 'transparent') out.push(v[8]);
+      return out.join(' ') || 'none';
+    }).join(', ');
+  });
+
+  // -- fonts
+
+  const VARIANTS = ['ligatures', 'caps', 'alternates', 'numeric', 'east-asian', 'position', 'emoji'].map((k) => `font-variant-${k}`);
+  short('font-variant', VARIANTS, (l) => {
+    if (l.length === 1 && /^normal$/i.test(l[0])) return VARIANTS.map(() => 'normal');
+    if (l.length === 1 && /^none$/i.test(l[0])) return VARIANTS.map((k, i) => (i ? 'normal' : 'none'));
+    const got = VARIANTS.map(() => '');
+    for (const p of l) { if (/^(?:normal|none)$/i.test(p) || WIDE.has(lower(p))) return null; const i = VARIANTS.findIndex((k) => longhandValue(k, p) !== null), x = i < 0 ? null : longhandValue(VARIANTS[i], `${got[i]} ${p}`); if (x === null) return null; got[i] = x; }
+    return l.length ? got.map((x) => x || 'normal') : null;
+  }, (v) => (v.every((x) => x === 'normal') ? 'normal' : v[0] === 'none' ? (v.slice(1).every((x) => x === 'normal') ? 'none' : '') : v.filter((x) => x !== 'normal').join(' ')));
+  const FONT_RESET = ['font-size-adjust', 'font-kerning', 'font-optical-sizing', 'font-feature-settings', 'font-language-override', 'font-variation-settings'];
+  const FONT_PARTS = ['font-style', ...VARIANTS, 'font-weight', 'font-stretch', 'font-size', 'line-height', 'font-family', ...FONT_RESET];
+  short('font', FONT_PARTS, (l) => {
+    const v = new Map();
+    let i = 0;
+    for (; i < l.length; i++) {
+      const p = l[i], k = lower(p);
+      if (k === 'normal') continue;
+      if (longhandValue('font-size', p) !== null && !WIDE.has(k) && !(cssPart(p)[0] === 'num')) break;
+      if (!v.has('font-style') && longhandValue('font-style', p) !== null && cssPart(p)[0] === 'ident') { let s = k; if (k === 'oblique' && cssPart(l[i + 1] ?? '')[0] === 'angle') s += ` ${cssPart(l[++i])[1]}`; v.set('font-style', s); } else if (!v.has('font-variant-caps') && k === 'small-caps') v.set('font-variant-caps', k);
+      else if (!v.has('font-weight') && longhandValue('font-weight', p) !== null) v.set('font-weight', longhandValue('font-weight', p)); else if (!v.has('font-stretch') && cssPart(p)[0] === 'ident' && longhandValue('font-stretch', p) !== null) v.set('font-stretch', k); else return null;
+    }
+    if (i > 4 || l[i] === undefined) return null;
+    v.set('font-size', longhandValue('font-size', l[i++]));
+    if (l[i] === '/') { const h = longhandValue('line-height', l[i + 1] ?? ''); if (h === null) return null; v.set('line-height', h); i += 2; }
+    const family = fontFamily(l.slice(i));
+    if (family === null) return null;
+    v.set('font-family', family);
+    return FONT_PARTS.map((k) => v.get(k) ?? INITIAL.get(k));
+  }, (v) => {
+    const at = (k) => v[FONT_PARTS.indexOf(k)];
+    if (FONT_RESET.some((k) => at(k) !== INITIAL.get(k)) || VARIANTS.some((k) => at(k) !== 'normal' && !(k === 'font-variant-caps' && at(k) === 'small-caps')) || /%/.test(at('font-stretch'))) return '';
+    const out = ['font-style', 'font-variant-caps', 'font-weight', 'font-stretch'].map(at).filter((x) => x !== 'normal');
+    out.push(at('font-size'));
+    if (at('line-height') !== 'normal') out.push('/', at('line-height'));
+    return [...out, at('font-family')].join(' ');
+  });
+  // -- transitions, animations
+
+  layered('transition', ['transition-property', 'transition-duration', 'transition-timing-function', 'transition-delay', 'transition-behavior'], [1, 3, 2, 4, 0], 0);
+  layered('animation', ['animation-duration', 'animation-timing-function', 'animation-delay', 'animation-iteration-count', 'animation-direction', 'animation-fill-mode', 'animation-play-state', 'animation-name'], [0, 2, 1, 3, 4, 5, 6, 7]);
+
+  // Shorthands that stay one piece: what they hold is kept as it was written.
+  for (const k of 'grid grid-template mask offset scroll-timeline view-timeline position-try animation-range caret corner-shape text-box rule -webkit-mask-box-image line-clamp font-palette'.split(' ')) if (!GRAMMAR.has(k)) GRAMMAR.set(k, 'any');
+  for (const [name, s] of SHORTHANDS) for (const k of s.parts) { if (!IN_SHORT.has(k)) IN_SHORT.set(k, []); IN_SHORT.get(k).push(name); }
+  for (const l of IN_SHORT.values()) l.sort((a, b) => SHORTHANDS.get(b).parts.length - SHORTHANDS.get(a).parts.length);
+}
+if (NEW_CSS) defineShorthands();
 const WHOLE = new Set('grid grid-template mask offset scroll-timeline view-timeline position-try animation-range caret corner-shape text-box rule'.split(' '));
 /** All properties: what `in` and `CSS.supports` know. */
-const KNOWN_CSS = new Set([...GRAMMAR.keys(), ...SHORTHANDS.keys(), ...ALIASES.keys(), 'all']);
+const KNOWN_CSS = (CSS_.known ??= new Set([...GRAMMAR.keys(), ...SHORTHANDS.keys(), ...ALIASES.keys(), 'all']));
 /** The longhands in the order of `getComputedStyle`. */
-const COMPUTED_NAMES = [...GRAMMAR.keys()].filter((k) => !WHOLE.has(k)).sort((a, b) => ((a[0] === '-') !== (b[0] === '-') ? (a[0] === '-' ? 1 : -1) : a < b ? -1 : 1));
+const COMPUTED_NAMES = (CSS_.computed ??= [...GRAMMAR.keys()].filter((k) => !WHOLE.has(k)).sort((a, b) => ((a[0] === '-') !== (b[0] === '-') ? (a[0] === '-' ? 1 : -1) : a < b ? -1 : 1)));
 
 /** The value of a longhand, or the values of the longhands of a shorthand (a list of pairs); null = refused. Remembered. */
-const seenValues = new Map();
+const seenValues = CSS_.seen;
 function cssTaken(k, v) {
   let seen = seenValues.get(k);
   if (seen === undefined) seenValues.set(k, seen = new Map());

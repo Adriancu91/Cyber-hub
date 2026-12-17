@@ -201,6 +201,12 @@ function watchLazy(s, im, then) {
   const w = docState(s).view, view = S(w).api.lazyWatch(), far = s.self;
   im.unwatch = () => { im.unwatch = undefined; view.drop(far); };
   view.add(far, () => { if (s.image !== im || !im.lazy) { view.drop(far); return; } im.unwatch(); then(); });
+  // A page engine may not say where an image without a size is: it must not wait for ever, unless it is really not shown.
+  addTimer(() => {
+    if (s.image !== im || !im.lazy || !im.unwatch || !connected(s) || hRects(s.id).length > 0) return;
+    for (let id = s.id; id !== null; id = hParent(id)) if (hKind(id) === ELEMENT && hStyle(id, 'display') === 'none') return;
+    im.unwatch(); then();
+  }, 500, false, []);
 }
 S(win).api.lazyWatch = () => {
   const s = S(win);
