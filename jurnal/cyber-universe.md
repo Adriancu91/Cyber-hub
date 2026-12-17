@@ -286,3 +286,6 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-17 15:28 · proba D: reluarea după pană (3.2) nu e probată; raportul arăta greșit RELUARE din punctul altui rând. Reparat (P6-525, `9ed5bee`), D2 cerută; 1.7 DA de la OS, pe `cand-739c`.
 - 2026-12-17 15:28 · unită `wip/tuf-email-redirectionare` + P6-526 (un nume ascuns putea schimba destinatarul; QEMU 7 / 7); a șaptesprezecea predare Navigator (P6-527); `os-752` GATA DE TEST.
 - 2026-12-17 15:28 · pasul 1.9, partea 2 din 5 (P6-519, `118b762`): faza pe bucăți în planul #513, doar SIMULARE, aceiași biți pe cele două drumuri. CI 756 în lucru.
+- 2026-12-17 18:05 · unită `wip/tuf-email-conturi` (P6-TUF-105) + P6-528: parolele conturilor noi de e-mail nu erau ascunse de celelalte programe; reparat, cu încă șase defecte. QEMU 15 / 15.
+- 2026-12-17 18:05 · pasul 1.9, partea 3 din 5 (P6-519, `f72ae3c`): faza pe bucăți se oprește la durata din rețetă, doar SIMULARE. A optsprezecea predare Navigator copiată (P6-529). CI 756 verde, CI 758 în lucru.
+- 2026-12-17 18:05 · D2 (3.2) citită: TRECE, aceiași biți ca D după o oprire la pasul 1500. Pragul lui 1.7 (1,2276 sau 1,2818) tot nelămurit, iar rularea e pornită.

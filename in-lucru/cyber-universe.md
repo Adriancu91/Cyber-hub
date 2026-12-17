@@ -1,1 +1,1 @@
-ocupat · început 2026-12-17 16:36 · sarcina: P6-528 unirea `wip/tuf-email-conturi` (P6-TUF-105), P6-529 a optsprezecea predare Navigator, apoi P6-519 pasul 3 · estimat gata: 18:26
+liber · terminat 2026-12-17 18:05 · următorul pas: CI 758 și rularea de noapte; rezultatul lui 1.7; P6-519 pasul 4; C-202 după răspunsuri
