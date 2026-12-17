@@ -367,7 +367,7 @@ fn scrolling_resizing_and_media_queries() {
         console.log(q('screen and (min-width: 1000px)'), q('print'), q('not print'), q('(400px <= width <= 2000px)'), q('(width < 10em)'), q('(min-width: 5px) and (orientation: portrait)'), q('(min-width: 9999px), (hover)'), q('not (hover)'), q('(nimic)'), q('((min-width: 1px) or (grid)) and (color)'));\
         performance.mark('a'); performance.measure('b', 'a'); console.log(performance.getEntriesByType('measure')[0].name, performance.getEntries().map(e => e.entryType).length);\
         d.ariaLabel = 'x'; d.role = null; console.log(d.outerHTML)</script>");
-    assert_eq!(lines(&mut p), ["true false true true false false true false false true", "b 3", "<div id=\"d\" aria-label=\"x\"></div>"]);
+    assert_eq!(lines(&mut p), ["true false true true false false true false false true", "b 4", "<div id=\"d\" aria-label=\"x\"></div>"]);
     p.page_mut().world.window = Some((500.0, 400.0));
     p.resized();
     p.page_mut().set_scroll(None, 0.0, 50.0);

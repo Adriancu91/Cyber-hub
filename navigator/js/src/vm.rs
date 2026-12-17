@@ -7381,6 +7381,7 @@ pub fn where_thrown(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -
 
 /// `checkpoint()`: "perform a microtask checkpoint" in the middle of the host's own script, for example between
 /// two listeners of an event. Gives back false and does nothing while the queue is already being emptied.
+#[inline(never)]
 pub fn checkpoint(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
     if vm.in_jobs {
         return Ok(Value::Bool(false));
