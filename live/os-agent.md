@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-17 16:16 (ceasul OS-ului) · tura 2 · fara abateri noi
+**Actualizat:** 2026-12-17 16:18 (ceasul OS-ului) · tura 3 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-17 16:14; urmatorul la abatere sau la ~10 min)
 - **Ce ruleaza:** calculatorul e pornit de 20 de secunde. Automatizarea e la pasul 3 din 4: testul pe placa video, cu 8000 de pasi, abia a pornit. Jurnalul lui se scrie in /disk/raport/gpu-jurnal-052.txt.
@@ -17,17 +17,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 159.17 s
+pornit de 282.49 s
 $ mem
-memorie: libera 130077 MiB, folosita 686512 KiB (heap 310454 / 366060 KiB)
+memorie: libera 127115 MiB, folosita 3719996 KiB (heap 2811048 / 3320032 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 297, primite 372
+  pachete trimise 388, primite 550
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000014, RDT 00000013, TDH 00000009, TDT 00000009 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000006, RDT 00000005, TDH 00000004, TDT 00000004 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261217-1614.txt); ultimul rand pornit: [3/4] test-placa --baza --lot-513 6 --pasi-513 8000 --punct-513 500
@@ -35,9 +35,9 @@ in lucru (/usb/auto/raport-20261217-1614.txt); ultimul rand pornit: [3/4] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[ 152.580] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x000020d7 => 0x000020d7
-[ 152.580] INFO  gpu: jurnal: bar0 w 0x001700: 0x000020d7 <- 0x0001fff0 => 0x0001fff0
-[ 152.580] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
-[ 152.580] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x000020dc => 0x000020dc
-[ 152.580] INFO  gpu: jurnal: bar0 w 0x001700: 0x000020dc <- 0x0001fff0 => 0x0001fff0
+[ 252.350] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
+[ 252.350] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
+[ 252.350] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x00001b33 => 0x00001b33
+[ 252.350] INFO  gpu: jurnal: bar0 w 0x001700: 0x00001b33 <- 0x0000101f => 0x0000101f
+[ 252.350] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000101f <- 0x0001fff0 => 0x0001fff0
 ```
