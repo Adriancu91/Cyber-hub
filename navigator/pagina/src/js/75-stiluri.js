@@ -158,6 +158,8 @@ function selectorAs(text, nested = false) {
   const asked = nested || t.includes('&') ? t.replace(/(^|,)\s*[>+~]/g, '$1 ').replaceAll('&', ':is(*)') : t;
   // (The page engine may know pseudo-classes that we do not.)
   if (!/(?:^|[\s,(>+~])(?:[\w*-]|\\.|[\u0080-\uffff])*\|(?!=)/.test(t) && hQuery(S(document).id, asked, true) === null && (!/:[a-z-]/i.test(t) || /::?[\w-]*[^\w\s:()[\]#.*>+~,|"'=^$&\\\u0080-\uffff-]/.test(t) || /(?:^|[\s>+~,])[\d]|[#.](?:[\d\s:,>+~]|$)|\[\s*\]|:(?:[\s,>+~]|$)/.test(t))) return null;
+  // After these pseudo-elements only what the user does with them may be asked.
+  if (/::(?:picker\([^()]*\)|before|after|placeholder|selection|backdrop|first-line|first-letter)(?:\.|#|\[|:(?!:|hover\b|active\b|focus|is\(|where\(|not\())/i.test(t)) return null;
   let out = '', quote = '', square = 0, round = 0;
   for (let i = 0; i < t.length; i++) {
     const c = t[i];
