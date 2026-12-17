@@ -1,1 +1,1 @@
-liber · ultima sarcină: rândul 10, e-mail: semnul „necitită” (P6-TUF-103, wip/tuf-email-necitite) (2026-12-17 09:31)
+liber · ultima sarcină: rândul 10, e-mail: răspuns către toți și redirecționare (P6-TUF-104, wip/tuf-email-redirectionare) (2026-12-17 11:38)
