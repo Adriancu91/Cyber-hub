@@ -10,12 +10,10 @@
     - în fereastră: un punct și scris îngroșat; în terminal: `*` în `email lista`;
     - deschiderea marchează scrisoarea citită pe server (`PEEK` + `UID STORE \Seen`, UID verificat);
     - Ctrl+U / `email citita|necitita <nr>` schimbă semnul.
-  - QEMU `email-necitite` (23, nou), `email`, `email-fereastra`, `email-dosare`, `email-noi`, `email-mutare` trec.
-  - Neprobat: un cont adevărat. Webmailul vine după N3b.
+  - QEMU `email-necitite` (23, nou) și celelalte 5 de e-mail trec. Neprobat: un cont adevărat. Webmailul vine după N3b.
 - **Pagina de telefon** (cererea sesiunii OS): butoanele **Starea** și **Repornește** (cu cod de confirmare); la `TXT REPORNESC`
   pagina trimite singură `gata`, deci OS-ul repornește imediat. `proba-pagina.py` (și verificarea nouă) + `proba-pagina-os.sh` OK; releul o servește deja.
-- Rândul 7 (P6-TUF-95 + P6-TUF-96) unit în `main` de sesiunea OS.
-- `std` (P6-TUF-89, pașii 1–6) unit în `main`. Bancul pe TUF merge singur (bucla #97, candidații).
+- Unite în `main`: rândul 7 (P6-TUF-95, 96), `std` (P6-TUF-89). Bancul pe TUF merge singur (bucla #97, candidații).
 - **Telecomanda MERGE pe TUF** (16 dec 11:29): Funnel PORNIT, un singur port (al OS-ului); pagina de telefon doar în tailnet.
   Oprire: `sudo tailscale funnel --https=443 off` (README releu).
 
