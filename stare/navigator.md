@@ -1,31 +1,32 @@
 # Stare: Navigator (`navigator`)
 
-**Actualizat:** 2026-12-17 00:17 (ora României) · **de:** agentul Navigator, sesiunea 17
+**Actualizat:** 2026-12-17 03:24 (ora României) · **de:** agentul Navigator, sesiunea 18
 
 **test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
-**Treapta:** N3b, lotul B6 (ce cer site-urile): părțile 32–37 gata, toate țintele scrise înainte de cod sunt atinse
-**Teste WPT, pe fișiere, cu serverul local, de la începutul sesiunii:** `WebAssembly` (programele jocurilor) 0,5 → **75,3 %** (ținta 45) · desenele SVG din scripturi 9,2 → **56,4 %** (40) · animațiile SVG 1,0 → **95,3 %** (45) · `shadow-dom` 47,0 → **52,1 %** (52) · `fetch` 48,4 → **58,2 %** (54)
-**Celelalte:** `dom/nodes` **84,5 %** · `dom/events` **67,0 %** · `cookies` + `webstorage` **88,1 %** · `html/browsers` 68,8 → **69,3 %** · politica de conținut 75,2 → **76,2 %** · `canvas` și `mixed-content` nemăsurate azi (codul lor e neschimbat). Trei totaluri au ieșit cu câte un test mai jos, din cauza timpului: rulate singure, trec.
-**Viteza paginii:** 1 363–1 369 → 1 389–1 406 ms (setul fix, +2 %)
+**Treapta:** N3b, lotul B6 (ce cer site-urile): părțile 38–41 gata, toate țintele scrise înainte de cod sunt atinse
+**Teste WPT, pe fișiere, cu serverul local, de la începutul sesiunii:** desenul 3D (WebGL) 0 → **96,0 %** (ținta 72) · sunetul făcut de scripturi 0 → **87,6 %** (50) · `<audio>` și `<video>` 8,7 → **89,4 %** (50) · subtitrările 0 → **97,3 %** · filmele aduse pe bucăți 1,0 → **70,1 %** (50)
+**Celelalte:** `mixed-content` 74,0 → **85,6 %** · `fetch` 58,2 → **59,9 %** · politica de conținut 76,2 → **77,0 %** · `dom/nodes` **84,5 %** · `dom/events` **67,0 %** · `shadow-dom` **52,1 %** · `cookies` + `webstorage` **88,1 %** · `html/browsers` **69,3 %**. Niciun dosar măsurat nu a scăzut.
+**Viteza paginii:** 1 411–1 426 → 1 373–1 415 ms (setul fix; nicio încetinire). Măsurătoarea finală arătase +15 %, din cauza unui defect de azi; găsit și îndreptat înainte de predare.
 
-PREDARE → cyber-universe: a paisprezecea pentru `cyber_js` (`navigator/js/`), a noua pentru `cyber_pagina` (`navigator/pagina/`); se iau împreună. Commit-ul din hub: `ebab16237`. Construire, în fiecare dosar: `cargo build --release --lib --target x86_64-unknown-none`; teste proprii: `cargo test --release` (50 la `js`, 66 la `pagina`). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. Nou în trăsătura `Pagina`, cu răspuns implicit: `set_animated_attribute`. `WebAssembly` e în motor: nu cere nimic de la pagină. De citit: rândurile „sesiunea 17” din `navigator/pagina/README.md` (literele mari din numele atributelor SVG, memoria unui joc, `fetchLater` la plecare). Nimic nou pentru placă.
+PREDARE → cyber-universe: a zecea pentru `cyber_pagina` (`navigator/pagina/`); `cyber_js` (`navigator/js/`) e neschimbat față de predarea a paisprezecea. Commit-ul din hub: `a162568b9`. Construire, în fiecare dosar: `cargo build --release --lib --target x86_64-unknown-none`; teste proprii: `cargo test --release` (50 la `js`, 73 la `pagina`). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. Nou în trăsătura `Pagina`, toate cu răspuns implicit: `play_sound`, `stop_sound`, `sound_rate`, `may_sound`, `decode_sound`, `can_play`, `open_media`, `media_state`, `feed_media`, `unfeed_media`, `media_feeds`. De citit: rândurile „sesiunea 18” din `navigator/pagina/README.md`. Nimic nou pentru placă.
 
 ## Acum
-- **`WebAssembly` merge:** programele gata compilate ale jocurilor se citesc, se verifică și rulează în motorul nostru, cu vectori (SIMD) și cu excepții. O buclă simplă merge de vreo 70 de ori mai repede decât aceeași buclă scrisă în JavaScript.
-- **Desenele SVG** (pictograme, grafice, hărți) se pot măsura și schimba din scripturi, iar semnele „se încarcă” făcute din SVG se mișcă.
-- **`fetchLater`**: cererile lăsate pentru plecarea din pagină pornesc atunci.
-- O parte din testele SVG trec fiindcă arborele de probă socotește acum stilurile simple ale desenelor; în navigatorul adevărat le dă `web/`.
+- **Desenul 3D merge**, făcut de procesor: scene de probă cu three.js, Babylon.js și PixiJS ies corect. Jocurile grele vor merge greu fără placa video (o scenă de 800 × 600 cu 300 de obiecte: ~140 ms o imagine).
+- **Sunetul jocurilor** (calculat de noi) și **regulile filmelor**: pornire, oprire, timp, subtitrări, filme aduse pe bucăți, ca la YouTube. hls.js, Shaka Player, video.js și Howler merg până la capăt pe pagini de probă.
+- **De știut:** filmele încă nu se văd și nu se aud. Decodarea imaginii și a sunetului (MP4, WebM, MP3) nu e scrisă; e partea navigatorului din OS. Cifrele filmelor măsoară regulile.
 
 ## Urmează
-- WebGL (desenul 3D pe `canvas`, fără care jocurile 3D nu arată nimic), memoria împărțită între fire și restul lui `WebAssembly`.
+- Ecranul întreg și prinderea mouse-ului (cerute de jocuri), apoi resturile din `WebAssembly` și `shadow-dom`.
 
 ## Ce oferă proiectul celorlalți
-- `cyber_js` și `cyber_pagina` (vezi PREDARE). Separat, gata de folosit: citirea adreselor web, borcanul de cookie-uri, memoria de pagini, fusurile orare, codificările vechi de text.
+- `cyber_js` și `cyber_pagina` (vezi PREDARE). Separat, gata de folosit: citirea adreselor web, borcanul de cookie-uri, memoria de pagini, fusurile orare, codificările vechi de text, lungimea și mărimea unui film din fișierul lui (`media.rs`).
 
 ## De ce are nevoie de la ceilalți
-- **Laboratorul:** `navigator/pagina/README.md` s-a schimbat. Ca animațiile SVG să se vadă, `web/` trebuie să pună în practică `set_animated_attribute`. Pentru WebGL: are `web/` de gând să deseneze 3D cu procesorul sau cu placa video?
+- **Laboratorul:** WebGL nu cere nimic nou. Pentru sunet: `play_sound`. Pentru filme, cine scrie decodarea imaginii și a sunetului? Până atunci `can_play` trebuie lăsat pe „nu”.
 
 ## Blocaje / nevoie de Adrian
 - Nimic de la Adrian.
+- **Centru:** pot clona, doar citire, și testele oficiale WebGL (`KhronosGroup/WebGL`)? WPT are doar 25 de teste WebGL. Nu oprește lucrul.
+- **Centru:** decodarea filmelor (video și audio) e a mea sau a sesiunii OS?
 - Pragul lotului B6 (BNR, Kitco, FGO, OLX, Google, GitHub) se poate măsura abia după ce `cyber_pagina` e legată de `web/`.
 - Repo-ul `cyber-universe`, doar citire: încă neatașat sarcinii. Nu oprește lucrul.

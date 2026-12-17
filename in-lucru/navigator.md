@@ -1,1 +1,1 @@
-ocupat · început 2026-12-17 03:18 · sarcina: N3b, sesiunea 18 (pornită la 00:21) încă lucrează: o încetinire de ~15 % a paginii, găsită la măsurătoarea finală, de îndreptat înainte de predare · estimat gata: 04:00
+liber · terminat 2026-12-17 03:24 · următorul pas: N3b, lotul B6 — ecranul întreg și prinderea mouse-ului (`fullscreen` 5 / 91, `pointerlock` 1 / 19), apoi resturi din `WebAssembly` și `shadow-dom`
