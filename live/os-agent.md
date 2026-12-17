@@ -1,19 +1,15 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-17 23:17 (ceasul OS-ului) · tura 5 · fara abateri noi
+**Actualizat:** 2026-12-17 23:19 (ceasul OS-ului) · tura 6 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-17 23:09; urmatorul la abatere sau la ~10 min)
-**Ce ruleaza:** lista automata e la pasul 3 din 3. Programul kronos verifica modelul salvat la pasul 66480 (punctul 513) pe 3 seturi de validare. Nu exista inca rezultate sau pierderi in jurnal.
+## Rezumatul lui Claude (2026-12-17 23:19, acum)
+**Acum ruleaza** lista automata, pasul 3 din 3: examenul modelului 513 (salvat la pasul 66480) pe cele 3 seturi de validare. Examenul nu s-a terminat inca. Rezultatele vor aparea in raportul /usb/auto/raport-20261217-2308.txt.
 
-**Starea calculatorului:** pornit de doar 21 de secunde. Memorie libera 130296 MiB, folosita ~451 MiB. Nu am date despre temperatura. Oprirea de urgenta e activa, cu limita de 2 ore.
+**Cifre:** calculatorul e pornit de aproximativ 11 minute. Memoria libera e de circa 127 GiB, iar cea folosita de circa 505 MiB. Nu ruleaza nicio antrenare, deci nu am date despre viteza sau pierderi. Nici temperatura nu apare in date.
 
-**Retea:** functioneaza (100 Mb/s, adresa primita prin DHCP). Discurile si stick-ul USB sunt montate cu scriere permisa. Nu sunt lucrari in coada.
+**Retea:** conectata, la 100 Mb/s.
 
-**Abateri:** nicio eroare si niciun avertisment. Doar doua notite la placa de retea:
-- un pas de pornire („LAN_INIT_DONE nu a venit”);
-- pasii pentru acest tip de placa sunt testati doar pe model, nu pe hardware real.
-
-Cititorul de carduri gol a fost sarit, ceea ce e normal.
+**Jurnal:** nu sunt erori sau avertismente. Asistentul GitHub (gh-ia) a cerut acces la fisierul cu cheia GitHub, iar firul 16 s-a incheiat normal (cod 0).
 
 ## Abateri noi
 - niciuna
@@ -21,7 +17,7 @@ Cititorul de carduri gol a fost sarit, ceea ce e normal.
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 535.44 s
+pornit de 659.39 s
 $ mem
 memorie: libera 130242 MiB, folosita 517068 KiB (heap 26692 / 31808 KiB)
 $ lucrare stare
@@ -29,9 +25,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 583, primite 809
+  pachete trimise 673, primite 957
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000009, RDT 00000008, TDH 00000007, TDT 00000007 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000001d, RDT 0000001c, TDH 00000001, TDT 00000001 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261217-2308.txt); ultimul rand pornit: [3/3] run kronos --model /disk/antrenare/punct-513/model_513_pas_66480.kgr --examen /usb/antrenare/validare/1/validare_curata.txt --examen /usb/antrenare/validare/2/validare_curata.txt --examen /usb/antrenare/validare/3/validare_curata.txt
@@ -39,9 +35,9 @@ in lucru (/usb/auto/raport-20261217-2308.txt); ultimul rand pornit: [3/3] run kr
 
 ## Ultimele randuri importante din jurnal
 ```
-[ 244.160] INFO  proces: firul 13 a iesit cu codul 0
-[ 364.390] INFO  drepturi: gh-ia a cerut /usb/github.token
 [ 364.810] INFO  proces: firul 14 a iesit cu codul 0
 [ 485.040] INFO  drepturi: gh-ia a cerut /usb/github.token
 [ 485.480] INFO  proces: firul 15 a iesit cu codul 0
+[ 605.700] INFO  drepturi: gh-ia a cerut /usb/github.token
+[ 606.150] INFO  proces: firul 16 a iesit cu codul 0
 ```
