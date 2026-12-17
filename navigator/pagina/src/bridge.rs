@@ -1076,7 +1076,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 kind @ ("over" | "pressed") => {
                     let (l, f) = ((1..a.len()).filter_map(|i| node(a, i)).collect(), &self.focus);
                     let (over, pressed) = if kind == "over" { (l, f.pressed.clone()) } else { (f.over.clone(), l) };
-                    self.focus = Rc::new(selectors::Focused { at: f.at, hosts: f.hosts.clone(), over, pressed });
+                    self.focus = Rc::new(selectors::Focused { at: f.at, visible: f.visible, hosts: f.hosts.clone(), over, pressed });
                     V::Undefined
                 }
                 "permission" => s(match p.permission(text(a, 1), text(a, 2)) {
@@ -1444,10 +1444,10 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Undefined
             }
             Op::focus => {
-                // (node or null, then each host: its number, does it delegate)
+                // (node or null, is it shown with a ring, then each host: its number, does it delegate)
                 let at = node(a, 0);
-                let hosts = (1..a.len()).step_by(2).filter_map(|i| Some((node(a, i)?, flag(a, i + 1)))).collect();
-                self.focus = Rc::new(selectors::Focused { at, hosts, over: self.focus.over.clone(), pressed: self.focus.pressed.clone() });
+                let hosts = (2..a.len()).step_by(2).filter_map(|i| Some((node(a, i)?, flag(a, i + 1)))).collect();
+                self.focus = Rc::new(selectors::Focused { at, visible: flag(a, 1), hosts, over: self.focus.over.clone(), pressed: self.focus.pressed.clone() });
                 p.focused(at);
                 V::Undefined
             }

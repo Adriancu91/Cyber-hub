@@ -163,6 +163,7 @@ function inputMouse(type, node, x, y, button) {
   }
   const at = lock ?? p;
   if (type === 'down') {
+    X.byKeys = false;
     userPressed(inputView);
     const first = p.buttons === 0;
     p.buttons |= bit;
@@ -223,7 +224,7 @@ function focusFrom(target) {
     // (A host that hands the focus on does it for a press anywhere on it; a slot has no place of its own.)
     if (s.shadow && S(s.shadow).delegatesFocus) { const a = docState(s).active; if ((a && connected(a) && includesShadow(S(s.shadow), a)) || focusInside(s) !== null) { focusElement(s); return; } continue; }
     if (s.local === 'slot' && s.ns === HTML && /^(?:|contents|inline)$/.test(hStyle(s.id, 'display') ?? '')) continue;
-    if (s.k === ELEMENT && (focusable(s) || hAttr(s.id, 'tabindex') !== null || hAttr(s.id, 'contenteditable') !== null)) { focusElement(s); return; }
+    if (s.k === ELEMENT && canFocus(s)) { focusElement(s); return; }
     if (s.k === ELEMENT && s.local === 'label' && s.ns === HTML) return;
   }
   focusElement(null, docState(S(target)));
@@ -311,6 +312,7 @@ function escapeOut(type) {
 function inputKey(type, key, code) {
   if (key === 'Escape' && X.drag) { endDrag(null, true); return true; }
   if (key === 'Escape' && X.openUsed && escapeOut(type)) return true;
+  if (type === 'down' && !MODIFIER_KEYS[key]) X.byKeys = true;
   if (type === 'down' && key !== 'Escape') userPressed((X.focused && X.focused.view) || win);
   if (MODIFIER_KEYS[key]) held[MODIFIER_KEYS[key]] = type === 'down';
   const d = X.focused && X.focused.view ? X.focused : S(document), doc = d.self;
@@ -372,7 +374,7 @@ function keyDefault(s, self, key) {
   if (!dispatch(s, self, inputEvent(InputEvent, 'beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: kind, data }))) return;
   if (s.typedFrom === undefined) s.typedFrom = value;
   if (s.local === 'input') { s.value = sanitize(s, next); s.raw = s.value === next ? undefined : next; if (number) { if (s.value === '' && /^-?\d+\.$/.test(next)) s.value = next.slice(0, -1); s.badInput = next !== '' && s.value === ''; } } else s.value = next;
-  s.typed = true; s.selection = [at, at]; showField(s);
+  s.typed = true; s.selection = [at, at]; showField(s); fieldMoved(s);
   dispatch(s, self, inputEvent(InputEvent, 'input', { bubbles: true, composed: true, inputType: kind, data }));
 }
 /** The arrows move the place where the user writes; with Shift they stretch the selection. */
@@ -418,6 +420,8 @@ const hidden = (s) => s.ns === HTML && ((popoverType(s) !== null && !s.pop && !(
 function moveFocus(step) {
   const doc = X.focused ?? S(document), modal = doc.topLayer?.findLast((x) => x.modal), list = focusOrder(modal ? [modal.id] : hChildren(doc.id), doc.active);
   if (list.length === 0) return;
+  // What had the focus cannot have it now: on from where it was.
+  if (!doc.active && doc.lastAt && connected(doc.lastAt)) { const k = list.findIndex((x) => hOrder(doc.lastAt.id, x.id) === -1); focusElement(step > 0 ? list[k < 0 ? 0 : k] : list[(k < 0 ? list.length : k || list.length) - 1]); return; }
   const i = list.indexOf((X.focused ?? S(document)).active);
   focusElement(list[i < 0 ? (step > 0 ? 0 : list.length - 1) : (i + step + list.length) % list.length]);
 }

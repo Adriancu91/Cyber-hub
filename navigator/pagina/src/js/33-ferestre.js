@@ -286,10 +286,51 @@ function focusInto(s) {
   d.autofocused = true;
 }
 
-/** HTML 6.6.7, the `autofocus` attribute: the first element that wants it gets the focus when the page is read, unless something has it. */
-function firstFocus(d) {
-  if (d.autofocused || d.active || (X.framed && d.view && !mayFocus(d.view)) || d.view === null || S(d.view).dead || /#./.test(d.url)) return;
-  for (const id of hQuery(d.id, '[autofocus]', false)) { const s = S(wrap(id)); if (canFocus(s) && !hiddenNow(s) && !maybeInert(s)) { focusElement(s); return; } }
+/** HTML 6.6.7, the `autofocus` attribute: those who want it wait in the order in which they came; before the next frame is drawn the first
+ *  that can have the focus gets it, unless something has it already. Once for a page. */
+function firstFocus(d) { autoArrived([d.id]); }
+function autoArrived(ids) {
+  for (const top of ids) {
+    const d = S(wrap(hOwner(top)));
+    if (!d.view || S(d.view).dead) continue;
+    const t = topDocument(d);
+    if (t.autofocused) continue;
+    const list = hKind(top) === ELEMENT && hAttr(top, 'autofocus') !== null ? [top] : [];
+    if (hFirst(top) !== null) list.push(...hQuery(top, '[autofocus]', false));
+    if (list.length === 0 || !autoAllowed(d, t)) continue;
+    t.auto ??= [];
+    for (const id of list) { const s = S(wrap(id)), i = t.auto.indexOf(s); if (s.ns !== HTML || (i >= 0 && hKind(top) !== ELEMENT)) continue; if (i >= 0) t.auto.splice(i, 1); t.auto.push(s); }
+    if (!t.autoPlanned) { t.autoPlanned = true; S(t.view).api.beforeFrame(() => { t.autoPlanned = false; flushAuto(t); }); }
+  }
+}
+/** Only pages of the same site as the one of the tab, all the way up. */
+function autoAllowed(d, t) { for (let x = d; x !== t;) { if (originOf(x) !== originOf(t)) return false; const f = frameOf(x); if (!f) return false; x = docState(f); } return true; }
+function flushAuto(t) {
+  if (t.autofocused || !t.view || S(t.view).dead) return;
+  if (t.active || (X.focused && X.focused !== t && X.focused.active && topDocument(X.focused) === t)) { t.autofocused = true; t.auto = []; return; }
+  while (t.auto.length) {
+    const s = t.auto[0], d = docState(s);
+    if (!connected(s) || !d.view || S(d.view).dead) { t.auto.shift(); continue; }
+    if (renderBlocked(d)) { t.autoPlanned = true; S(t.view).api.beforeFrame(() => { t.autoPlanned = false; flushAuto(t); }); return; }
+    t.auto.shift();
+    if (topDocument(d) !== t || d.hadTarget || findTarget(d) !== null) continue;
+    if ((s.shadow && S(s.shadow).delegatesFocus ? focusInside(s) === null : !canFocus(s)) || hiddenNow(s) || maybeInert(s)) continue;
+    t.autofocused = true; t.auto = [];
+    focusElement(s);
+    return;
+  }
+}
+/** Something that had the focus may have lost the right to it: looked at after the next frame, without `blur` (HTML "focus fixup"). */
+function focusMayGo() {
+  if (X.fixing) return;
+  X.fixing = true;
+  beforeFrame(() => addTimer(() => {
+    X.fixing = false;
+    const d = X.focused, a = d?.active;
+    if (!a || !connected(a) || (a.focusHere !== true && canFocus(a) && !hiddenNow(a))) return;
+    d.active = null; d.lastAt = a;
+    hFocus(null, false);
+  }, 4, false, []));
 }
 /** Not shown because of a closed dialog or popover, or of `hidden`. */
 function hiddenNow(s) {

@@ -588,7 +588,7 @@ function changeField(s, type, text, data, transfer = null) {
   if (!dispatch(s, s.self, inputEvent(InputEvent, 'beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: type, data, dataTransfer: transfer }))) return;
   if (s.typedFrom === undefined) s.typedFrom = old;
   s.value = s.local === 'input' ? sanitize(s, old.slice(0, a) + x + old.slice(b)) : old.slice(0, a) + x + old.slice(b);
-  s.typed = true; s.selection = [a + x.length, a + x.length, 'none']; showField(s);
+  s.typed = true; s.selection = [a + x.length, a + x.length, 'none']; showField(s); fieldMoved(s);
   dispatch(s, s.self, inputEvent(InputEvent, 'input', { bubbles: true, composed: true, inputType: type, data, dataTransfer: transfer }));
 }
 function pasteInto(d, list, type = 'insertFromPaste') {

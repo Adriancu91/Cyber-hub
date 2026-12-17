@@ -716,6 +716,7 @@ function findTarget(d) {
 /** "Scroll to the fragment": the place that the address names comes into view. */
 function showTarget(d) {
   const e = findTarget(d), m = /#(.*)$/.exec(d.url);
+  if (e) d.hadTarget = true;
   if (!m || !laidOut()) return;
   if (e) bringIntoView(S(e), { behavior: 'auto', block: 'start', container: 'all', inline: 'nearest' });
   else if (m[1] === '' || lower(m[1]) === 'top') { const r = d.self.documentElement; scrollTo_(pageKey(), { left: 0, top: 0 }, false, () => (r ? hStyle(S(r).id, 'scroll-behavior') : null)); }
@@ -802,6 +803,8 @@ if (!frame) {
       if (/^https?:/.test(url) && hAttr(id, 'crossorigin') === null && originOf({ url }) !== originOf(d)) X.muted.add(url); else X.muted.delete(url);
     }
     const r = { d, before: d.currentScript, keeps: module || external, parser };
+    // (Those who want the focus are known in the order in which they came, whatever the script does.)
+    if (!X.autoSeen && d.readyState === 'loading' && hQuery(d.id, '[autofocus]', true).length) { X.autoSeen = true; autoArrived([d.id]); }
     d.currentScript = module || rootState(s).host ? null : s.self;
     d.writePoint = null;
     if (r.keeps) d.ignoreWrites = (d.ignoreWrites ?? 0) + 1;

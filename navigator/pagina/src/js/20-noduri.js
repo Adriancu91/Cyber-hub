@@ -268,6 +268,7 @@ function insertNode(node, parent, before, silent) {
 function inserted(ids, parent) {
   childrenChanged(parent);
   if (X.choices) choicesArrived(ids);
+  if (X.autoSeen) autoArrived(ids.filter((id) => hKind(id) === ELEMENT));
   if (ALL && (X.mediaUsed || isMedia(parent))) mediaInserted(ids, parent);
   if (!X.customElementsUsed && !X.shadowsUsed && ids.length === 1 && hFirst(ids[0]) === null) {
     // One node alone, the usual case: only a script or a frame has something to do.
@@ -301,7 +302,7 @@ function inserted(ids, parent) {
 }
 
 /** What had the focus went away: nothing has it now. */
-function focusGone() { const d = X.focused, a = d?.active; if (a && !connected(a)) { d.active = null; hFocus(null); } }
+function focusGone() { const d = X.focused, a = d?.active; if (a && !connected(a)) { d.active = null; hFocus(null, false); } }
 /** "Remove" a node (state) from its parent. */
 function removeNode(node, silent) {
   const { id } = node;
@@ -353,7 +354,7 @@ function preInsert(node, parent, child) {
     if (done !== 0) {
       X.version++;
       if (X.observing) queueTree(parent, [node.self], [], wrap(hPrev(node.id)), child === null ? null : child.self);
-      if (done === 2 || (custom && (node.is ?? null) !== null)) { inserted([node.id], parent); if (X.backup.length) settleReactions(); } else { oddParent(parent); if (X.choices) choicesArrived([node.id]); if (ALL && isMedia(parent)) mediaInserted([node.id], parent); }
+      if (done === 2 || (custom && (node.is ?? null) !== null)) { inserted([node.id], parent); if (X.backup.length) settleReactions(); } else { oddParent(parent); if (X.choices) choicesArrived([node.id]); if (X.autoSeen && node.k === ELEMENT) autoArrived([node.id]); if (ALL && isMedia(parent)) mediaInserted([node.id], parent); }
       return node.self;
     }
   }
@@ -384,7 +385,7 @@ function replaceAll(node, parent) {
   if ((node === null || node.k === FRAGMENT) && parent.k !== DOCUMENT && quiet(parent, false) && (node === null || !X.customElementsUsed || customIn(node.id).length === 0)) {
     // (Nothing to run inside: the parser's scripts never do, and there are no frames.)
     const odd = node !== null && (hByTags(node.id, ALL ? 'script iframe frame link meta object embed audio video source track' : 'script iframe frame meta').length !== 0 || (X.policed && hUnderPolicy(node.id).length !== 0));
-    if (!odd && hPour(node === null ? null : node.id, parent.id)) { X.version++; oddParent(parent); return; }
+    if (!odd && hPour(node === null ? null : node.id, parent.id)) { X.version++; oddParent(parent); if (X.autoSeen && node !== null) autoArrived([parent.id]); return; }
   }
   const removed = hChildren(parent.id);
   const added = node === null ? [] : node.k === FRAGMENT ? wrapAll(hChildren(node.id)) : [node.self];

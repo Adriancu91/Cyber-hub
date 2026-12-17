@@ -150,7 +150,7 @@ const fieldValue = (s) => s.value ?? sanitize(s, hAttr(s.id, 'value') ?? '');
 function setFieldValue(s, t) {
   const old = fieldValue(s), v = sanitize(s, t);
   s.value = v; s.typed = false; s.raw = undefined; s.badInput = false;
-  if (v !== old) s.selection = [v.length, v.length, 'none'];
+  if (v !== old) { s.selection = [v.length, v.length, 'none']; fieldMoved(s); }
   showField(s);
 }
 const notHere = (what) => fail('InvalidStateError', `This field has no ${what}`);
@@ -314,10 +314,17 @@ function tellValid(s) {
 const SELECTABLE = new Set(['text', 'search', 'url', 'tel', 'password']);
 const selects = (s) => s.local === 'textarea' || SELECTABLE.has(inputType(s));
 const selectionOf = (s) => { const n = s.self.value.length, [a, b, d] = s.selection ?? [0, 0, 'none']; return [Math.min(a, n), Math.min(b, n), d ?? 'none']; };
+/** The selection in a field moved: `selectionchange` on the field, once for several changes. */
+function fieldMoved(s) {
+  if (s.moveTold || !connected(s)) return;
+  s.moveTold = true;
+  addTimer(() => { s.moveTold = false; if (connected(s)) dispatch(s, s.self, makeEvent(Event, 'selectionchange', { bubbles: true, composed: true })); }, 0, false, []);
+}
 function setSelection(s, a, b, dir) {
   const n = s.self.value.length, end = Math.min(b, n), start = Math.min(a, end), d = dir === 'forward' || dir === 'backward' ? dir : 'none', old = selectionOf(s);
   s.selection = [start, end, d];
   if (old[0] === start && old[1] === end && old[2] === d) return;
+  fieldMoved(s);
   if (s.selectTold) return;
   s.selectTold = true;
   addTimer(() => { s.selectTold = false; dispatch(s, s.self, makeEvent(Event, 'select', { bubbles: true })); }, 0, false, []);
@@ -370,7 +377,7 @@ member(G.HTMLTextAreaElement, {
   set value(v) {
     const s = E(this), old = this.value;
     s.value = strNullEmpty(v).replace(/\r\n?/g, '\n'); s.typed = false;
-    if (s.value !== old) s.selection = [s.value.length, s.value.length, 'none'];
+    if (s.value !== old) { s.selection = [s.value.length, s.value.length, 'none']; fieldMoved(s); }
     showField(s);
   },
   get value() { const s = E(this); return (s.value ?? childText(s)).replace(/\r\n?/g, '\n'); },

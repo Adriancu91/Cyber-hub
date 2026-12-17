@@ -252,7 +252,16 @@ class Selection {
   setPosition(node, offset = 0) { this.collapse(node, offset); }
   collapseToStart() { const s = S(this); if (!s.range) fail('InvalidStateError', 'Nothing is selected'); this.collapse(s.range.startContainer, s.range.startOffset); }
   collapseToEnd() { const s = S(this); if (!s.range) fail('InvalidStateError', 'Nothing is selected'); this.collapse(s.range.endContainer, s.range.endOffset); }
-  extend(node, offset = 0) { if (arguments.length < 1) few(1, arguments.length); const s = S(this); if (!s.range) fail('InvalidStateError', 'Nothing is selected'); this.setBaseAndExtent(this.anchorNode, this.anchorOffset, node, offset); }
+  extend(node, offset = 0) { if (arguments.length < 1) few(1, arguments.length); const s = S(this), n = nodeArg(node); if (shadowRootState(n).self !== document) return; if (!s.range) fail('InvalidStateError', 'Nothing is selected'); this.setBaseAndExtent(this.anchorNode, this.anchorOffset, node, offset); }
+  /** The ends of the selection, as deep as the shadow trees given allow. */
+  getComposedRanges(options = undefined) {
+    const r = S(this).range, roots = [...(options?.shadowRoots ?? [])];
+    for (const x of roots) if (!branded(x) || !S(x).host) throw new TypeError('not a ShadowRoot');
+    if (!r) return [];
+    const q = R(r), out = (id, i, end) => { for (;;) { const root = S(wrap(hRootOf(id))); if (!root.host || roots.some((x) => includesShadow(root, S(x)) || x === root.self)) return [id, i]; const h = S(root.host).id; id = hParent(h); i = hIndex(h) + (end ? 1 : 0); } };
+    const [a, i] = out(q.sc, q.so, false), [b, j] = out(q.ec, q.eo, true);
+    return [new StaticRange({ startContainer: wrap(a), startOffset: i, endContainer: wrap(b), endOffset: j })];
+  }
   setBaseAndExtent(a, i, b, j) {
     if (arguments.length < 4) few(4, arguments.length);
     const s = S(this), [x, p] = boundary(a, i), [y, q] = boundary(b, j);

@@ -70,6 +70,7 @@ enum Simple {
     PlaceholderShown,
     Defined,
     Focus,
+    FocusVisible,
     FocusWithin,
     Hover,
     Active,
@@ -516,7 +517,8 @@ impl Parser {
             "optional" => Simple::Required(false),
             "placeholder-shown" => Simple::PlaceholderShown,
             "defined" => Simple::Defined,
-            "focus" | "focus-visible" => Simple::Focus,
+            "focus" => Simple::Focus,
+            "focus-visible" => Simple::FocusVisible,
             "focus-within" => Simple::FocusWithin,
             "hover" => Simple::Hover,
             "active" => Simple::Active,
@@ -595,6 +597,8 @@ impl Parser {
 #[derive(Default)]
 pub struct Focused {
     pub at: Option<Node>,
+    /// It came by the keyboard, or it is written in: `:focus-visible`.
+    pub visible: bool,
     /// The elements whose shadow trees it is in, and whether they hand the focus on (`delegatesFocus`): then they are
     /// `:focus` too.
     pub hosts: Vec<(Node, bool)>,
@@ -976,6 +980,7 @@ impl Simple {
             Simple::Hover => cx.focus.over.contains(&el),
             Simple::Active => cx.focus.pressed.contains(&el),
             Simple::Focus => cx.focus.at == Some(el) || cx.focus.hosts.contains(&(el, true)),
+            Simple::FocusVisible => cx.focus.visible && (cx.focus.at == Some(el) || cx.focus.hosts.contains(&(el, true))),
             Simple::FocusWithin => {
                 cx.focus.at.into_iter().chain(cx.focus.hosts.iter().map(|h| h.0)).any(|x| {
                     let mut n = Some(x);

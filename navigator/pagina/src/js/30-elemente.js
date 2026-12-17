@@ -60,14 +60,14 @@ function attrDone(el, ns, local, old, value) {
   if (ns === null && !X.customElementsUsed) {
     const m = knownAttrs.get(local) ?? attrMatters(local);
     if (m === 0) { if (!X.animates || el.ns !== SVG) return; }
-    else if (m === 2) { if (faces.size) X.facesDirty = true; if (local !== 'id' && el.local === 'input' && el.ns === HTML) fieldAttribute(el, local, old, value); return; }
+    else if (m === 2) { if (faces.size) X.facesDirty = true; if (local !== 'id' && el.local === 'input' && el.ns === HTML) fieldAttribute(el, local, old, value); if (local === 'disabled' && X.focused?.active) focusMayGo(); return; }
     else if (m === 3) { if (X.policed) styleChanged(el, value); if (el.style && !el.styleWriting) el.style.map = null; return; }
   }
   attributeChanged(el, ns, local, old, value);
 }
 /** Attributes that something else depends on; the others are only kept. */
 const MATTERS = { __proto__: null };
-for (const k of ['slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async', 'open', 'type', 'popover', 'popovertarget', 'commandfor', 'inert', 'nonce', 'blocking', 'media', 'width', 'height', 'data', 'classid', 'checked', 'value', 'multiple', 'min', 'max', 'step', 'alpha', 'colorspace', 'size', 'required', 'pattern', 'readonly']) MATTERS[k] = 1;
+for (const k of ['slot', 'name', 'selected', 'src', 'srcdoc', 'srcset', 'href', 'rel', 'async', 'open', 'type', 'popover', 'popovertarget', 'commandfor', 'inert', 'nonce', 'blocking', 'media', 'width', 'height', 'data', 'classid', 'checked', 'value', 'multiple', 'min', 'max', 'step', 'alpha', 'colorspace', 'size', 'required', 'pattern', 'readonly', 'tabindex', 'contenteditable', 'hidden', 'autofocus']) MATTERS[k] = 1;
 // (Only for form-associated custom elements; only for `style` objects.)
 for (const k of ['disabled', 'form', 'id']) MATTERS[k] = 2;
 MATTERS.style = 3;
@@ -101,6 +101,8 @@ function attributeChanged(el, ns, local, old, value) {
   if (local.length > 2 && local.startsWith('on')) handlerAttribute(el, local.slice(2), value);
   if (local === 'style') { if (X.policed) styleChanged(el, value); if (el.style && !el.styleWriting) el.style.map = null; }
   if (local === 'nonce') el.nonce = value ?? '';
+  if (X.focused?.active && (local === 'tabindex' || local === 'contenteditable' || local === 'hidden' || local === 'disabled')) focusMayGo();
+  if (local === 'autofocus' && value !== null && el.ns === HTML) { X.autoSeen = true; if (connected(el)) autoArrived([el.id]); }
   formAttribute(el, local, old, value);
 }
 const isHandlerName = new Set([...GLOBAL_HANDLERS, ...WINDOW_HANDLERS]);
@@ -410,6 +412,7 @@ const htmlText = (id, outer) => (X.scopedUsed ? markedText(id, outer, () => hHtm
 const xmlText = (id, outer) => { const t = X.scopedUsed ? markedText(id, outer, () => hXml(id, outer)) : hXml(id, outer); if (t === null) fail('InvalidStateError', 'The tree is too deep'); return t; };
 /** `place` = where the new nodes will be, when that is not `context` (states): it says which registry they have. */
 function parseFragment(context, text, place = context) {
+  if (!X.autoSeen && text.includes('autofocus')) X.autoSeen = true;
   const f = isHtmlDoc(context) ? hParseFragment(context.id, text) : parseXmlFragment(context, text);
   X.version++;
   markParsed(f, true);
@@ -769,9 +772,15 @@ const commonElement = {
   set nonce(v) { E(this).nonce = str(v); },
   get autofocus() { return hAttr(E(this).id, 'autofocus') !== null; },
   set autofocus(v) { v ? changeAttr(E(this), null, null, 'autofocus', '') : dropAttr(E(this), null, 'autofocus'); },
-  get tabIndex() { const s = E(this), v = parseInt(hAttr(s.id, 'tabindex'), 10); return Number.isNaN(v) ? (focusable(s) ? 0 : -1) : v | 0; },
+  get tabIndex() { const s = E(this), v = tabPlace(s); return v ?? (TABBED.has(s.local) || (s.local === 'summary' && s.ns === HTML && mainSummary(s)) ? 0 : -1); },
   set tabIndex(v) { changeAttr(E(this), null, null, 'tabindex', `${v | 0}`); },
-  focus() { const s = E(this); if (X.framed && !mayFocus(caller())) return; focusElement(s); },
+  focus(options = undefined) {
+    const s = E(this), o = options === undefined || options === null ? {} : options, stay = !!o.preventScroll, seen = o.focusVisible;
+    if (X.framed && !mayFocus(caller())) return;
+    X.ring = seen === undefined ? undefined : !!seen;
+    try { focusElement(s); } finally { X.ring = undefined; }
+    if (!stay && docState(s).active === s) s.self.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  },
   blur() { const s = E(this), a = docState(s).active; if (a && (a === s || (s.shadow && S(s.shadow).delegatesFocus && includesShadow(S(s.shadow), a)))) focusElement(null, docState(s)); },
 };
 
@@ -1670,8 +1679,11 @@ function clickElement(s, from) {
     dispatch(s, s.self, e);
   } finally { s.clicking = false; }
 }
-const FOCUSABLE = new Set(['button', 'input', 'select', 'textarea', 'iframe', 'summary']);
-const focusable = (s) => (s.ns === SVG && s.local === 'a' && svgAttr(s, 'href') !== null) || s.ns === HTML && ((FOCUSABLE.has(s.local) && !isDisabled(s)) || ((s.local === 'a' || s.local === 'area') && hAttr(s.id, 'href') !== null));
+const FOCUSABLE = new Set(['button', 'input', 'select', 'textarea', 'iframe', 'summary']), TABBED = new Set(['a', 'area', 'button', 'frame', 'iframe', 'input', 'object', 'select', 'textarea']);
+/** The number in `tabindex`, or null. */
+const tabPlace = (s) => { const t = hAttr(s.id, 'tabindex'), m = t === null ? null : /^[\t\n\f\r ]*([-+]?\d+)/.exec(t); return m && Math.abs(+m[1]) <= 2147483648 ? m[1] | 0 : null; };
+const mainSummary = (s) => { const p = s.self.parentElement; return p !== null && p.localName === 'details' && firstSummary(p) === s.self; };
+const focusable = (s) => (s.ns === SVG && s.local === 'a' && svgAttr(s, 'href') !== null) || s.ns === HTML && ((FOCUSABLE.has(s.local) && !isDisabled(s) && !(s.local === 'input' && inputType(s) === 'hidden') && !(s.local === 'summary' && !mainSummary(s))) || ((s.local === 'a' || s.local === 'area') && hAttr(s.id, 'href') !== null));
 /** The first thing inside the shadow tree of `s` that can have the focus (`delegatesFocus`). */
 function focusInside(s) {
   let first = null;
@@ -1683,7 +1695,7 @@ function focusInside(s) {
   }
   return first;
 }
-const canFocus = (s) => (focusable(s) || hAttr(s.id, 'tabindex') !== null || hAttr(s.id, 'contenteditable') !== null) && (s.ns !== SVG || !svgHidden(s));
+const canFocus = (s) => (focusable(s) || (tabPlace(s) !== null && !isDisabled(s)) || (s.ns === HTML && hAttr(s.id, 'contenteditable') !== null && editWord(s.id) !== 'false' && editWord(s.id) !== null)) && (s.ns !== SVG || !svgHidden(s));
 function focusElement(s, doc = docState(s)) {
   if (s && s.shadow && S(s.shadow).delegatesFocus) {
     const a = doc.active;
@@ -1695,16 +1707,38 @@ function focusElement(s, doc = docState(s)) {
   if (here) s.focusHere = false;
   if (s && (!connected(s) || !(here || canFocus(s)) || maybeInert(s))) return;
   const old = doc.active ?? null;
-  if (old === s) return;
+  const was = s && X.framed && X.focused && X.focused !== doc && X.focused.view && !S(X.focused.view).dead ? X.focused : null;
+  if (old === s && !was) return;
+  const tell = (d, x, type, bubbles, other) => dispatch(x, x.self, makeEvent(FocusEvent, type, { bubbles, composed: true, view: d.view ?? null, relatedTarget: other ? other.self : null }));
+  if (X.spaceOn && X.spaceOn === old) { X.spaceOn = undefined; hFull('pressed'); }
+  const around = new Set();
+  if (s) for (let f = frameOf(doc); f; f = frameOf(docState(f))) around.add(f);
+  if (was) {
+    // From one document to another: what had the focus there loses it, but stays the active element of its document.
+    const a = was.active;
+    if (a) commitChange(a);
+    if (a && connected(a) && !around.has(a)) { tell(was, a, 'blur', false); tell(was, a, 'focusout', true); }
+    if (was.view) dispatch(S(was.view), was.view, S(was.view).api.event('FocusEvent', 'blur', { view: was.view, composed: true }));
+  }
+  if (old && old !== s) {
+    commitChange(old);
+    // While `blur` is told nothing has the focus; a listener may give it to something else.
+    doc.active = null; X.focused = doc;
+    hFocus(null, false);
+    if (connected(old)) { tell(doc, old, 'blur', false, s); tell(doc, old, 'focusout', true, s); }
+    if (doc.active !== null || (s && (!connected(s) || !(here || canFocus(s))))) return;
+  }
   doc.active = s;
   const hosts = [];
   if (s && X.shadowsUsed) for (let r = rootState(s); r.host; r = rootState(S(r.host))) hosts.push(S(r.host).id, true);
-  hFocus(s ? s.id : null, ...hosts);
+  // The ring around it is for who uses the keys, and for what is written in.
+  if (s) X.ringOn = X.ring ?? (isEditable(s) || (hAttr(s.id, 'contenteditable') !== null) || (X.byKeys ?? true));
+  hFocus(s ? s.id : null, s ? X.ringOn : false, ...hosts);
+  doc.lastAt = undefined;
   X.focused = doc;
-  const fire = (x, type, bubbles, other) => dispatch(x, x.self, makeEvent(FocusEvent, type, { bubbles, composed: true, relatedTarget: other ? other.self : null }));
-  if (X.spaceOn && X.spaceOn === old) { X.spaceOn = undefined; hFull('pressed'); }
-  if (old) commitChange(old);
-  if (old && connected(old)) { fire(old, 'blur', false, s); fire(old, 'focusout', true, s); }
+  // The frames around this document have the focus in theirs.
+  for (const f of around) { const p = docState(f), b = p.active; p.active = f; if (b && b !== f && b !== was?.active && connected(b)) tell(p, b, 'blur', false); }
+  if (was && doc.view) dispatch(S(doc.view), doc.view, S(doc.view).api.event('FocusEvent', 'focus', { view: doc.view, composed: true }));
   if (s && s.ns === HTML && doc.active === s && hAttr(s.id, 'contenteditable') !== null) caretInside(s, doc);
-  if (s && doc.active === s) { fire(s, 'focus', false, old); fire(s, 'focusin', true, old); }
+  if (s && doc.active === s) { tell(doc, s, 'focus', false, old === s ? null : old); tell(doc, s, 'focusin', true, old === s ? null : old); }
 }
