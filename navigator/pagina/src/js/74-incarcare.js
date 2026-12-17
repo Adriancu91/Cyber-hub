@@ -172,14 +172,14 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el, tag) => {
       inner: true, redirect: 'follow', credentials: 'include',
       cache: f.reload ? 'no-cache' : 'default',
       url, mode: 'navigate', dest: s.tab ? 'document' : s.local, method: f.method, headers: f.type ? [['Content-Type', f.type]] : [], bytes: f.bytes, doc: f.by, top: !!s.tab, inside: s.tab ? undefined : docState(s),
-      referrerPolicy: f.policy, user: f.user, origin: originText(f.by), form: f.form,
+      referrerPolicy: f.policy, user: f.user, origin: originText(f.by), form: f.form, reload: f.reload, box: f.box,
     }, (x) => {
       // (No content, or a file to keep: the old page stays.)
       const { feed } = x;
       if (notShown(x)) { X.frames.delete(a); if (s.going === f) s.going = null; feed?.drop(); give(false); return; }
       if (x.error === undefined && !s.tab && !frameAllowed(x, s)) x = { error: 'the page does not let itself be shown in a frame' };
       if (x.error !== undefined) feed?.drop();
-      if (x.error === undefined) f.answer = { headers: x.headers, referrer: x.referrer, status: x.status, times: x.times }; else hLog(`${url}: ${x.error}`);
+      if (x.error === undefined) f.answer = { headers: x.headers, referrer: x.referrer, status: x.status, times: x.times, service: x.service, next: x.times.r.next }; else hLog(`${url}: ${x.error}`);
       const up = s.tab ? null : docState(s), of = x.error === undefined ? typeOf(x.headers)?.essence ?? 'text/html' : '';
       const or = !of.startsWith('text/') || XML_TYPE.test(of) ? '' : up && originOfUrl(x.url) === originOf(up) && !up.charset.startsWith('UTF-16') ? up.charset : 'windows-1252';
       if (x.error !== undefined) { give(false); return; }

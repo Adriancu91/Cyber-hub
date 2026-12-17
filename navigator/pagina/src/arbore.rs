@@ -73,6 +73,8 @@ pub struct World {
     pub caught: bool,
     /// What the user has said about the permissions asked for (the others: to be asked).
     pub permissions: alloc::collections::BTreeMap<String, u8>,
+    /// Sites may have service workers.
+    pub services: bool,
     /// Where the user is (`navigator.geolocation`).
     pub place: Whereabouts,
     /// Exchanges that wait for their answer (the test gives it with `Page::response`).
@@ -493,6 +495,9 @@ impl Pagina for Arbore {
     }
     fn permission(&self, _origin: &str, name: &str) -> u8 {
         self.world.permissions.get(name).copied().unwrap_or(1)
+    }
+    fn service_workers(&self) -> bool {
+        self.world.services
     }
     fn notify(&mut self, _origin: &str, _title: &str, _body: &str, _icon: &str, _tag: &str) -> bool {
         true
