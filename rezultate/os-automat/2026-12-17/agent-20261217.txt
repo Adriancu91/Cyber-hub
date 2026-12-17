@@ -134,3 +134,10 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
 
 **Abateri:** nu apare nicio eroare sau avertisment. La placa de retea scrie ca un semnal de pornire („LAN_INIT_DONE”) nu a venit, dar internetul merge (100 Mb/s, adresa primita). Randul cu comanda testului e taiat in jurnal. Testul nu e terminat, iar oprirea de urgenta e activa (limita: 1 ora).
 
+2026-12-17 10:49 tura 1
+**Acum ruleaza** testul automat pe placa video, pasul 3 din 5 (`test-placa --baza`, plan de 8000 de pasi). Placa video a trecut primii pasi de pornire (I4: booter si bootloader ok).
+
+**Cifre:** inca nu exista pasi, viteza, pierderi sau temperatura in jurnal, deci testul abia a pornit. Memoria libera e de circa 130 GB, iar sistemul foloseste doar ~112 MB. Reteaua merge, cu legatura de 100 Mb/s.
+
+**Abateri:** nu apare nicio eroare si niciun avertisment. Placa de retea a raportat ca un semnal de initializare (LAN_INIT_DONE) nu a venit, dar legatura functioneaza normal. Randul de pornire al testului e taiat in jurnal. Cititorul de carduri fara card a fost sarit, ceea ce e normal.
+
