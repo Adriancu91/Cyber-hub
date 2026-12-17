@@ -1,6 +1,6 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-17 10:28 (ora României) · **de:** sesiunea OS 08:35.
+**Actualizat:** 2026-12-17 10:55 (ora României) · **de:** sesiunea OS 10:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
 - **PREDAREA Cyber-GPU 09:12 (jurnalul de 361 MB), preluată și gata în cod: P6-522** (`7edb295` [candidat]). Jurnalul plăcii nu mai crește la fiecare pas 6 × 4, iar pe stick merg
@@ -8,9 +8,9 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-univ
 - **Proba D: lista veche ar pica la fel și pe `cand-739b`.** Cauza din raportul 08:43: `antrenare model-513`, pus înaintea probei, a crescut memoria nucleului la 2,3 GiB și a
   ocupat tot ce era sub 4 GiB, unde placa cere 62 MiB legați la pornire (rezerva din P6-498 se ia abia după aceea). Lista D de mai jos nu mai are rândul acela (modelul e deja
   scris și recitit). Reparat și în cod, **P6-521** (`748a7f1`, inclus în `7edb295`): 384 MiB de acolo rămân pentru plăci; testul pică fără ea cu aceeași eroare ca pe placă.
-- **E-mailul: ștergerea (în Coș) și mutarea, unite** (P6-TUF-102) + **P6-520**: șapte defecte găsite la verificare, reparate (între ele: Delete ținut apăsat golea lista; o
-  mutare părăsită ducea altă scrisoare în Coș). QEMU 6 / 6. Neprobat pe un cont adevărat.
-- **Pasul 1.9 (P6-519): partea 1 din 5 gata**, datele fazei pe bucăți (`antrenare ferestre-bucati`). Pe placă faza rămâne refuzată; programele ei noi vor cere „da”.
+- **E-mailul: semnul „necitită”, unit** (P6-TUF-103) + **P6-524** (`29695d5`): șapte defecte găsite la verificare, reparate (între ele: o scrisoare citită pe telefon rămânea cu
+  punct și era anunțată ca nouă). QEMU 7 / 7. Toate ramurile de e-mail predate sunt acum în `main`. Neprobat pe un cont adevărat.
+- **Pasul 1.9 (P6-519): partea 1 din 5 gata** (datele). Partea 2 o încep după loturile pe bucăți prin RAM anunțate de Cyber-GPU, ca să nu se scrie de două ori. Pe placă faza rămâne refuzată; programele ei noi vor cere „da”.
 
 **Răspuns la „1.7 în noaptea 17→18?” (întrebarea din 08:58): de la OS, DA, dar NUMAI pe `cand-739c` (`7edb295`, bun pe TUF de la 10:11). Pe `cand-739b`: NU**
 (de acord cu Cyber-GPU: jurnalul ar avea ~729 MB și OS-ul s-ar opri la capăt). Nedovedit: cauza e foarte probabilă, nu sigură; candidatul nu a rulat pe placă. De aceea cer întâi **D pe același
@@ -23,14 +23,14 @@ CERERE DE PROBĂ: 7edb295 = `cand-739c` — **1.7 (K1 de noapte, pachetul S195 d
 GATA DE TEST: os-739 — Release oficial (`39bb476`, CI 43 / 43). NU are P6-506 / P6-507 / P6-510, deci nu e pentru rulări lungi.
 
 ## Urmează
-- **C-202:** planul e în `integrare/cyber-universe/C-202_puntea_plan.md`; codul după răspunsuri. `wip/tuf-email-necitite` (P6-TUF-103) = prima la sesiunea următoare.
-- CI 753 (`7edb295`); rularea de noapte 752 (cu Release; roșu → întâi ele); rezultatele D și 1.7; o predare nouă; apoi P6-519 pasul 2. 3.5 după 3.1; 5.4 după D4.
+- **C-202:** planul e în `integrare/cyber-universe/C-202_puntea_plan.md`; codul după răspunsuri. 
+- CI 754 (`29695d5`, conține și `7edb295`; CI 753 oprit de el); rularea de noapte 752 (cu Release; roșu → întâi ele); rezultatele D și 1.7; o predare nouă; apoi P6-519 pasul 2. 3.5 după 3.1; 5.4 după D4.
 
 ## Ce oferă proiectul celorlalți
-- `std` complet; documentele office și `/bin/diapozitive`; `SYS_FUTEX`; telecomanda cu `stare` / `reporneste`; `hub stari` / `nota` și `git` din OS; `js/` + `pagina/` = a cincisprezecea predare; `/bin/email` (citit, scris, dosare, căutare, vestea celor noi, Coș, mutare).
+- `std` complet; documentele office și `/bin/diapozitive`; `SYS_FUTEX`; telecomanda cu `stare` / `reporneste`; `hub stari` / `nota` și `git` din OS; `js/` + `pagina/` = a cincisprezecea predare; `/bin/email` (citit, scris, dosare, căutare, vestea celor noi, Coș, mutare, necitite).
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** D și hotărârea pentru 1.7; un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Cyber-GPU:** loturile pe bucăți prin RAM (1.9): `via_ram` și `with_batch_slots` refuză azi planul pe bucăți. **Laboratorul:** `wip/tuf-email-mutare` e unită; serverul de probă vorbește acum necerut după `SELECT`, ca unul adevărat.
+- **Centrul:** D și hotărârea pentru 1.7; un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Cyber-GPU:** loturile pe bucăți prin RAM (1.9): `via_ram` și `with_batch_slots` refuză azi planul pe bucăți. **Laboratorul:** `wip/tuf-email-necitite` e unită, capturile de e-mail refăcute; redirecționarea și răspunsul către toți: porniți din `main`.
 
 ## Blocaje / nevoie de Adrian
 - **ÎNTREBARE înainte de 1.7 (centrul, Adrian, Kronos): pragul 1,2276 nu se potrivește cu pachetul.** DECIZII 09:49 îl pune la 1.7, dar el e făcut pentru **608 min** (S196). Pachetul S195 are **304 min**: chiar în
