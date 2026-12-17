@@ -237,3 +237,32 @@ Jurnalul testului se scrie in `/disk/raport/gpu-jurnal-054.txt`.
 
 **Abateri:** nu sunt erori sau avertismente. Placa de retea a raportat ca un pas de pornire nu a confirmat (LAN_INIT_DONE), dar legatura merge. Ultimul rand din jurnal e taiat, lipit de altul.
 
+2026-12-17 17:15 tura 6
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video programat pentru 72.819 pasi. Testul nu s-a terminat inca. Calculatorul e pornit de aproximativ 11 minute.
+
+**Cifre:** jurnalul nou nu arata cati pasi s-au facut, viteza, pierderile sau temperatura. Memorie: aproximativ 5,2 GB folositi, aproximativ 122 GB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Jurnal:** contine doar mesaje obisnuite de la placa video, care se repeta de cateva ori pe secunda. Printre ele apare o nota „fereastra cu Adrian (P6-42)”.
+
+**Abateri:** nicio eroare si niciun avertisment. Singurul lucru de urmarit e ca testul 5/6 e inca in lucru.
+
+2026-12-17 17:25 tura 11
+**Ce ruleaza:** lista automata e la testul 5 din 6 (test pe placa video, programat pentru 72.819 pasi). Testul inca nu s-a terminat, iar raportul se scrie in /usb/auto/raport-20261217-1703.txt.
+
+**Cifre:** calculatorul e pornit de aproximativ 22 de minute. Sunt folosiți circa 5,2 GB de memorie si mai sunt liberi circa 122 GB. Jurnalul nu arata pasul curent, viteza, pierderile sau temperatura.
+
+**Jurnal:** placa video repeta aceleasi operatii la cateva sutimi de secunda. Nu apar erori sau avertismente.
+
+**Retea:** conectata la 100 Mb/s. Nu e nicio lucrare in coada.
+
+2026-12-17 17:36 tura 16
+**Ce ruleaza:** lista automata e la testul 5 din 6 (test-placa, 72819 pasi, lot 6). Calculatorul e pornit de circa 32 de minute. Jurnalul nu arata inca pasi facuti, viteza sau pierderi.
+
+**Placa video:** 67 °C, incarcata 100%, memoria ei 73%. Nucleul merge la 1905 MHz, memoria la 9501 MHz.
+
+**Putere:** placa trage 281 W din limita de 290 W. Are un motiv de incetinire activ (cod 0x4), probabil legat de putere, nu de caldura.
+
+**Memoria calculatorului:** folositi circa 5,2 GB, liberi circa 122,5 GB.
+
+**Abateri:** nicio eroare sau avertisment. Reteaua e conectata (100 Mb/s).
+
