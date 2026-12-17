@@ -594,12 +594,12 @@ function pageHeaders() {
   setPolicies(s, list);
   if (s.cspBox) putSandbox(s, s.cspBox);
   givePermissions(null, s, headers);
-  s.links = headerOf(headers, 'link');
+  s.links = headerOf(headers, 'link'); s.clears = headerOf(headers, 'clear-site-data');
 }
 if (!frame) {
   pageHeaders();
   // (When everything here is ready.)
-  hOn('begin', () => { const d = S(document); linkHeader(d, d.links); X.services?.begins(d); });
+  hOn('begin', () => { const d = S(document); linkHeader(d, d.links); clearSite(d.clears, d.url, partitionOf(d)); X.services?.begins(d); });
   /** The page was asked for through the engine that shows it (`Page::open_through`), and is here now: what is said about it counts from now on. */
   hOn('arrived', () => {
     const s = S(document);

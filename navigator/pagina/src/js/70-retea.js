@@ -1117,6 +1117,7 @@ function doFetch(r, end) {
       stop = exchange({ view: r.doc?.view, method, url: url.replace(/#.*$/s, ''), headers: sent, bytes, cookies: credentials, side: cookieSide({ ...by, method }, trail), cache: r.cache, part: partitionOf(r.doc) }, (a) => {
         if (stopped) return;
         if (a.error !== undefined) { if (!same) open = false; fin(a); return; }
+        clearSite(headerOf(a.headers, 'clear-site-data'), url, partitionOf(r.doc));
         if (!same || tainted || (nav && r.doc && p[ORIGIN] !== originOf(r.doc))) { const v = headerOf(a.headers, 'timing-allow-origin'), o = r.doc ? originText(r.doc) : origin; if (v === null || !v.split(',').some((t) => t.trim() === '*' || t.trim() === o)) open = false; }
         const refuse = (x) => { a.feed?.drop(); fin(x); };
         if (cors && !allowed(a.headers)) { refuse({ error: 'the other site does not allow it (CORS)' }); return; }

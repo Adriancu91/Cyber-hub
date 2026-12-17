@@ -246,7 +246,7 @@ class PerformanceObserverEntryList {
 }
 idl(PerformanceObserverEntryList);
 const entriesOf = (list) => brand(oCreate(PerformanceObserverEntryList.prototype), { entries: list });
-const ENTRY_TYPES = Object.freeze(frame?.worker ? ['mark', 'measure', 'resource'] : ['event', 'first-input', 'largest-contentful-paint', 'mark', 'measure', 'navigation', 'paint', 'resource']);
+const ENTRY_TYPES = Object.freeze(frame?.worker ? ['mark', 'measure', 'resource'] : ['event', 'first-input', 'largest-contentful-paint', 'mark', 'measure', 'navigation', 'paint', 'resource', 'visibility-state']);
 class PerformanceObserver {
   constructor(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); brand(this, { f, self: this, list: [], types: new Set(), kind: null, told: false }); }
   static get supportedEntryTypes() { return ENTRY_TYPES; }

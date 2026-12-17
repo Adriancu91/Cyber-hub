@@ -249,8 +249,8 @@ class Document extends Node {
   hasFocus() { return hasTheFocus(D(this)); }
   get designMode() { return D(this).design ?? 'off'; }
   set designMode(v) { const t = lower(str(v)); if (t === 'on' || t === 'off') D(this).design = t; }
-  get hidden() { return !D(this).view; }
-  get visibilityState() { return D(this).view ? 'visible' : 'hidden'; }
+  get hidden() { return visibilityOf(D(this)) === 'hidden'; }
+  get visibilityState() { return visibilityOf(D(this)); }
   get activeElement() { const s = D(this), a = s.active; return a && connected(a) ? retarget(a.self, this) : this.body ?? this.documentElement; }
   get scrollingElement() { return this.documentElement; }
   get rootElement() { const e = this.documentElement; return e !== null && S(e).ns === SVG && S(e).local === 'svg' ? e : null; }

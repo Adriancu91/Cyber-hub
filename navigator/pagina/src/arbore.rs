@@ -75,6 +75,8 @@ pub struct World {
     pub permissions: alloc::collections::BTreeMap<String, u8>,
     /// Sites may have service workers.
     pub services: bool,
+    /// Asked for by `Clear-Site-Data`: address, cookies, for which pages the answers remembered.
+    pub cleared: Vec<(String, bool, Option<String>)>,
     /// Where the user is (`navigator.geolocation`).
     pub place: Whereabouts,
     /// Exchanges that wait for their answer (the test gives it with `Page::response`).
@@ -491,6 +493,9 @@ impl Pagina for Arbore {
             Some(v) => self.world.databases.insert(key, v.to_vec()),
             None => self.world.databases.remove(&key),
         };
+    }
+    fn clear_site(&mut self, url: &str, cookies: bool, cache: Option<&str>) {
+        self.world.cleared.push((url.to_string(), cookies, cache.map(|c| c.to_string())));
     }
     fn drop_database(&mut self, origin: &str, prefix: &str) {
         self.world.databases.retain(|k, _| k.0 != origin || !k.1.starts_with(prefix));

@@ -470,7 +470,20 @@ class Navigator {
   get pdfViewerEnabled() { return false; } get doNotTrack() { return null; }
   get permissions() { return permissions; } get userActivation() { return userActivation; }
   javaEnabled() { return false; } vibrate() { return false; }
-  sendBeacon(url, data = undefined) { if (arguments.length < 1) few(1, arguments.length); try { fetch(url, { method: 'POST', body: data ?? undefined, keepalive: true, credentials: 'include', mode: 'no-cors' }).catch(() => {}); return true; } catch (x) { if (x instanceof TypeError) throw x; return false; } }
+  sendBeacon(url, data = undefined) {
+    S(this);
+    if (arguments.length < 1) few(1, arguments.length);
+    const u = hUrlParse(usv(url), baseUrl(S(document)));
+    if (u === null || !/^https?:$/.test(u[PROTOCOL])) throw new TypeError(`'${str(url)}' is not an address for a beacon`);
+    // What is sent in other ways than a form could do needs the other site's permission (CORS).
+    const q = new Request(u[HREF], { method: 'POST', body: data ?? undefined, keepalive: true, credentials: 'include' }), type = headerOf(S(S(q).headers).list, 'content-type'), size = S(q).body?.bytes?.length ?? 0;
+    if (type === null || safelisted('content-type', type)) S(q).mode = 'no-cors';
+    // (64 KB for all that is on its way.)
+    if (size + (S(win).beacons ?? 0) > 65536) return false;
+    S(win).beacons = (S(win).beacons ?? 0) + size;
+    fetch(q).catch(() => {}).then(() => { S(win).beacons -= size; });
+    return true;
+  }
 }
 idl(Navigator);
 
@@ -587,7 +600,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
       // The next time the screen is drawn (every 16 ms).
       // (Asked for by the events that come just before a frame: in that one.)
       const now = hNow(), id = pageTimer(addTimer(f, X.early === undefined ? (Math.floor(now / 16) + 1) * 16 - now : 0, false, [])), t = timers.get(id), n = ++lastFrame;
-      t.at = X.early ?? Math.round(t.at); t.frame = true; planTimer(t.at, t);
+      t.at = X.early ?? Math.round(t.at); t.frame = true; unseenFrame(t); if (t.at !== Infinity) planTimer(t.at, t);
       frames.set(n, id);
       lookSoon();
       if (frames.size > 100) for (const [k, v] of frames) if (!timers.has(v)) frames.delete(k);

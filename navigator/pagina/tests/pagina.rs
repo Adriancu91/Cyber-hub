@@ -1771,3 +1771,37 @@ fn the_focus_and_frames() {
         assert!(lines(&mut p).ends_with(&["ă".to_string(), "true true".to_string()]));
     });
 }
+
+/// The user leaves his account: the site wants nothing to be left of it here. And a page that nobody sees waits.
+#[test]
+fn a_site_that_is_forgotten() {
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/cont".into();
+        tree.world.now_ms = Some(now);
+        tree.world.all = true;
+        tree.world.databases.insert(("https://alt.ro".into(), "m/x".into()), b"{}".to_vec());
+        tree.open("<script>localStorage.a = 1; sessionStorage.b = 2; caches.open('v').then((c) => c.put('/x', new Response('x'))).then(() => { const r = indexedDB.open('baza'); r.onupgradeneeded = () => r.result.createObjectStore('s'); r.onsuccess = () => console.log('gata'); });\
+            const out = () => fetch('/iesire', { method: 'POST' }).then(async () => { console.log(localStorage.length, sessionStorage.length, (await caches.keys()).length, (await indexedDB.databases()).length); localStorage.a = 3; console.log(localStorage.a); });\
+            document.onvisibilitychange = () => console.log(document.visibilityState, document.hidden);</script>");
+        let mut p = Page::new(tree, Limits::default()).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["gata"]);
+        let mine = |p: &Page<Arbore>| p.page().world.databases.keys().filter(|k| k.0 == "https://exemplu.ro").count();
+        assert!(mine(&p) > 0);
+        p.run_script("out()", "").unwrap();
+        lines(&mut p);
+        let id = p.page_mut().world.requests.remove(0).id;
+        let headers = vec![("Clear-Site-Data".to_string(), "\"cookies\", \"cache\", \"storage\"".to_string())];
+        p.response(id, Ok(Response { status: 200, status_text: "OK".into(), headers, body: Vec::new() }));
+        assert_eq!(lines(&mut p), ["0 0 0 0", "3"]);
+        assert_eq!((mine(&p), p.page().world.databases.len()), (0, 1), "what another site has kept stays");
+        assert_eq!(p.page().world.cleared, [("https://exemplu.ro/iesire".to_string(), true, Some("https://exemplu.ro".to_string()))]);
+        p.visible(0, false);
+        p.run_script("requestAnimationFrame(() => console.log('cadru')); setTimeout(() => console.log('ceas'), 100)", "").unwrap();
+        assert_eq!(lines(&mut p), ["hidden true", "ceas"]);
+        p.visible(0, false);
+        p.visible(0, true);
+        assert_eq!(lines(&mut p), ["visible false", "cadru"]);
+    });
+}

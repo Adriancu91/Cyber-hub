@@ -69,6 +69,8 @@ const VENDOR: &str = r#"
   d.in_automation = true;
   d.click = async (el) => { await soon(); const p = spot(el, 0, 0); I.mouse('move', p.el, p.x, p.y, 0); I.mouse('down', p.el, p.x, p.y, 0); I.mouse('up', p.el, p.x, p.y, 0); await tick(); };
   d.send_keys = async (el, keys) => { await soon(); el.focus(); for (const c of keys) { key('down', c); key('up', c); } await tick(); };
+  d.minimize_window = async () => { console.log('@!visible 0'); await tick(); return { x: 0, y: 0, width: 800, height: 600 }; };
+  d.set_window_rect = async () => { console.log('@!visible 1'); await tick(); };
   d.delete_all_cookies = async () => { console.log('@!cookies'); await tick(); };
   d.set_permission = async (p) => { console.log(`@!permission ${p.descriptor.name} ${p.state}`); await tick(); };
   // (A part of WebDriver BiDi: the place of the user and what he allows.)
@@ -574,6 +576,7 @@ fn one(t: &str) {
                     with_jar(&mut |j| list = j.all().iter().map(jar_entry).collect::<Vec<_>>().join(","));
                     let _ = page.run_script(&format!("window.__jar = [{list}];"), "");
                 }
+                None if l.starts_with("@!visible ") => page.visible(0, l.ends_with('1')),
                 None if l == "@!cookies" => with_jar(&mut |j| j.clear()),
                 None if l.starts_with("@!permission ") => {
                     let mut w = l.split(' ').skip(1);
@@ -639,6 +642,14 @@ fn one(t: &str) {
                         l.0.close(code, &reason);
                     }
                 }
+            }
+        }
+        for (url, cookies, cache) in page.page_mut().world.cleared.drain(..) {
+            if cookies {
+                with_jar(&mut |j| j.clear_site(&url));
+            }
+            if let Some(partition) = cache {
+                with_cache(|c| c.clear_site(&url, &partition));
             }
         }
         let waiting: Vec<Request> = page.page_mut().world.requests.drain(..).collect();

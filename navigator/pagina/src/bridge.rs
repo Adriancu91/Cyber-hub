@@ -82,6 +82,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/94-scris.js"),
     include_str!("js/94-tras.js"),
     include_str!("js/94-servicii.js"),
+    include_str!("js/94-curatare.js"),
     include_str!("js/95-intrare.js"),
     include_str!("js/96-reactii.js"),
     include_str!("js/97-lucratori.js"),
@@ -101,7 +102,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, crypto, pack, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn, hostOf, cleanRules, cleanParse, cleanPage, cleanOpen, cleanMore, cleanDrop, services, paintable,
+    place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn, hostOf, cleanRules, cleanParse, cleanPage, cleanOpen, cleanMore, cleanDrop, services, paintable, clearSite,
 );
 
 /// The parent of a document that is in a tab of its own.
@@ -1526,6 +1527,10 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Undefined
             }
             // The elements of a tree (its root too) that a policy has to see: styles, nonces, `on…` attributes.
+            Op::clearSite => {
+                p.clear_site(text(a, 0), flag(a, 1), flag(a, 2).then(|| text(a, 3)));
+                V::Undefined
+            }
             // What of a document may be something to see: node, what it is, node, … (`false`) 1 = a text with letters, 2 = a picture, 3 = a
             // film, 4 = a canvas, 5 = a drawing (SVG), 8 = a field; (`true`) by their styles: 6 = a picture, 7 = a colour or a border.
             Op::paintable => {
@@ -2672,6 +2677,15 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn tab_closed(&mut self, tab: u32) {
         self.engine.new_task();
         self.hook("tabClosed", &[V::Number(tab as f64)]);
+        self.settle();
+    }
+
+    /// The user sees the page now, or (`false`) he does not: another tab is in front, the window is small or covered. `tab` = 0 for the
+    /// page itself, else the number of the tab that it has opened (`Pagina::open_tab`). Pages stop their films and animations;
+    /// callbacks of `requestAnimationFrame` wait until it is seen again. A new page counts as seen.
+    pub fn visible(&mut self, tab: u32, on: bool) {
+        self.engine.new_task();
+        self.hook("visible", &[V::Number(tab as f64), V::Bool(on)]);
         self.settle();
     }
 
