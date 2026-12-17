@@ -1,6 +1,6 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-17 02:51 (ora României) · **de:** sesiunea OS 02:35.
+**Actualizat:** 2026-12-17 04:56 (ora României) · **de:** sesiunea OS 04:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
 - **Centrul: probele E și F de dimineață se fac pe `cand-739b` (`4712194`), nu pe `cand-739a`.** Predarea prioritară Cyber-GPU (jurnalul gol de la 1.6) e gata:
@@ -8,11 +8,11 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-univ
     blochează, rândurile rămân întregi pe disc și ajung singure pe stick la lista următoare sau înainte de `trimite`. Dovedit în QEMU cu două porniri. Nimic nou trimis la placă.
   - **P6-512** (`eb5eb9d`, NU e în `cand-739b`): un lacăt pe fiecare disc. Până acum o scriere pe stick care nu se mai întorcea oprea orice fir care atingea vreun fișier, deci
     și agentul: se potrivește cu tăcerea de la 1.6 (varianta A a Cyber-GPU), dar cauza de pe placă rămâne nedovedită. Testul pică pe codul vechi și trece pe cel nou.
-- **E-mailul: dosarele și căutarea, unite** (P6-TUF-99) + **P6-514** (`7ede343`): patru defecte găsite la verificare și reparate (lista dosarelor nu derula; nu mai
-  mergea după un dosar care nu se deschide; scrisorile vechi rămâneau sub numele dosarului nou; `dosar = Arhiv&AQM-` din cont nu mai mergea). QEMU 5 / 5. Nimic pentru placă.
-- **E-mailul în OS, unit** (P6-TUF-97 / P6-TUF-98) + **P6-513** (`86e9a1c`): la verificare, parola e-mailului putea fi citită de orice program; acum e ascunsă și nu apare în rapoarte. QEMU 10 / 10.
-- A paisprezecea predare Navigator (`ebab16237`) unită = P6-511, teste proprii 50 + 66; test262 nerulat de noi.
-- CI: **746 (`cc38aab`) verde**; 749 (`86e9a1c`) în lucru; P6-514 e împins cu `[skip ci]`, îl verifică rularea de noapte (la 02:50 încă nepornită) și bancul TUF. 1.4, 1.5 TREC (`cand-708d`); K1 și K2 de la 1.6 sunt împlinite.
+- **E-mailul: copia scrisorilor trimise, unită** (P6-TUF-100) + **P6-516** (`647178e`): două defecte găsite la verificare și reparate (copia nu se făcea dacă serverul
+  spunea ceva înainte să ceară scrisoarea; cu IMAP la Gmail și trimiterea prin alt server nu o făcea nimeni). QEMU 5 / 5. Neprobat pe un cont adevărat. Nimic pentru placă.
+- **A cincisprezecea predare Navigator** (`a162568b9`) unită = P6-515: desenul 3D, sunetul, regulile filmelor; teste proprii 50 + 73; test262 nerulat de noi.
+- CI: **749 (`86e9a1c`) VERDE** și bancul TUF verde pe el (410 scenarii); 750 (`647178e`, cu P6-514 și P6-516) în lucru. Rularea de noapte, cu Release, încă nepornită
+  (GitHub o pornește de obicei cu 9–19 ore întârziere). 1.4, 1.5 TREC (`cand-708d`); K1 și K2 de la 1.6 sunt împlinite.
 
 CERERE DE PROBĂ: 4712194 = `cand-739b` — **E (nota română + K4 din modelul scris; doar procesor, nu atinge placa video)**. Lista: `ceas 90` · `ore-max 2` · `paznic` · `ls /disk/raport` (cererea Cyber-GPU: mărimea jurnalului de pe disc de la 1.6, 16 dec 18:49) · `antrenare punct-513` · `run kronos --model /disk/antrenare/punct-513/model_513_pas_32990.kgr --examen /usb/antrenare/validare/1/validare_curata.txt --examen /usb/antrenare/validare/2/validare_curata.txt --examen /usb/antrenare/validare/3/validare_curata.txt`. Durata ~42 min (CALCUL: 3 din cele 7 texte de 98 min). Pentru toate cele 5 note: `ceas 120` și `--note-kronos /usb/antrenare` în locul celor trei `--examen`. Așteptat (scris înainte): K4 = `pasul 32990`, `capatul rularii: DA`, sha256 `3ffe1716fc052c6b…` (95 %); rândul `kronos: EXAMEN: bpb … pe grupul de 3 texte` (90 %). Regula: nota ≤ 1,3503 (DECIZII 15 dec 11:09). K3 (`TRECE`, `numere: DA`) al rulării 1.6 nu se mai poate citi: rândurile au fost doar în memorie.
 CERERE DE PROBĂ: 4712194 = `cand-739b` — **F (proba reparației + G1, cerută de Cyber-GPU; după E)**. Lista: `ceas 60` · `ore-max 2` · `paznic` · `test-placa --baza --lot-513 6 --pasi-513 20000 --punct-513 5000` · `test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 400 --punct-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet` · `antrenare punct-513`. ~45 min. Ambele rânduri scriu doar în `punct-proba.ck`; ultimul rând arată că pasul 32 990 a rămas. Fiind probe, nu scriu model la capăt și nu ating bugetul rețetei: partea aceea o dovedește doar 1.7. Așteptat (scris înainte): `memoria pasilor eliberata` la ambele (90 %); `cele N randuri scrise in M ms`, M ≤ 30 000 (85 %); `testul s-a intors` + `REZULTAT` la ambele (85 %); G1 ≤ 105 %: DA 88 % (Cyber-GPU). Nou față de `cand-739a`, scris înainte: la ambele `randurile rularii … pe discul propriu: /disk/raport/…` (95 %) și `copia pe stick: /usb/raport/…` (85 %). TRECE P6-510 = rândurile pe disc la ambele, orice ar face stick-ul. TRECE reparația = primele trei (`memoria eliberata`, `randuri scrise`, `REZULTAT`); după Cyber-GPU, asta nu dovedește că blocajul de la 1.6 nu revine. Față de `cand-708e`, versiunea are și ecranul scris adunat (P6-501, proba 2.4).
@@ -21,13 +21,13 @@ CERERE DE PROBĂ: 31cf17b = `cand-708a` — **D (3.2, fără om lângă calculat
 GATA DE TEST: os-739 — Release oficial (`39bb476`, CI 43 / 43): tot ce au `cand-708a` … `cand-708f` (lista liberă, punctul păzit, G1, rezerva de RAM la 6 × 4, ecranul scris adunat). NU are P6-506 / P6-507 / P6-510, deci nu e pentru rulări lungi; pentru 2.4 și D e la fel de bun.
 
 ## Urmează
-- CI 749 și rularea de noapte (roșu → întâi ele); rezultatele E, F, 2.4, D; o predare nouă. Niciun rând OS liber: 3.5 după 3.1; 1.9 după nota de la E; 5.4 după D4. Pentru 1.7: după F, pe un candidat care are și P6-512.
+- CI 750 și rularea de noapte (roșu → întâi ele); rezultatele E, F, 2.4, D; o predare nouă. Niciun rând OS liber: 3.5 după 3.1; 1.9 după nota de la E; 5.4 după D4. Pentru 1.7: după F, pe un candidat care are și P6-512.
 
 ## Ce oferă proiectul celorlalți
-- `std` complet; documentele office (`.xlsx`, `.docx`, PDF) și `/bin/diapozitive`; `SYS_FUTEX`; telecomanda cu `stare` / `reporneste`; `hub stari` / `nota` și `git` din OS; `js/` + `pagina/` = a paisprezecea predare; `/bin/email`.
+- `std` complet; documentele office (`.xlsx`, `.docx`, PDF) și `/bin/diapozitive`; `SYS_FUTEX`; telecomanda cu `stare` / `reporneste`; `hub stari` / `nota` și `git` din OS; `js/` + `pagina/` = a cincisprezecea predare; `/bin/email`.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** E, F (pe `cand-739b`), 2.4, D; un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Cyber-GPU:** verdictele G1 și E1–E4. **Laboratorul:** pagina de telefon cu `gata` după `TXT REPORNESC`: văzută, mulțumesc; `wip/tuf-email-dosare` e unită.
+- **Centrul:** E, F (pe `cand-739b`), 2.4, D; un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Cyber-GPU:** verdictele G1 și E1–E4. **Laboratorul:** `wip/tuf-email-trimise` e unită; vestea unei scrisori noi pe bara de jos e un pas următor bun.
 
 ## Blocaje / nevoie de Adrian
 - **Întrebare (și a laboratorului):** de departe, telefonul poate doar privi, opri antrenarea și cere starea, fiindcă parola de control apare numai pe ecranul OS-ului. Rămâne așa?
