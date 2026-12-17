@@ -67,7 +67,7 @@ const VENDOR: &str = r#"
     try { for (let w = v; w !== window && w.frameElement; w = w.parent) { const f = w.frameElement, q = f.getBoundingClientRect(); x += q.left + f.clientLeft; y += q.top + f.clientTop; } } catch { /* a frame of another site */ }
     return { x, y, el: to };
   };
-  const codes = { '\uE007': 'Enter', '\uE006': 'Enter', '\uE004': 'Tab', '\uE003': 'Backspace', '\uE008': 'Shift', '\uE009': 'Control', '\uE00A': 'Alt', '\uE00C': 'Escape', '\uE012': 'ArrowLeft',
+  const codes = { '\uE007': 'Enter', '\uE006': 'Enter', '\uE004': 'Tab', '\uE003': 'Backspace', '\uE010': 'End', '\uE011': 'Home', '\uE00E': 'PageUp', '\uE00F': 'PageDown', '\uE008': 'Shift', '\uE009': 'Control', '\uE00A': 'Alt', '\uE00C': 'Escape', '\uE012': 'ArrowLeft',
     '\uE013': 'ArrowUp', '\uE014': 'ArrowRight', '\uE015': 'ArrowDown', '\uE017': 'Delete', '\uE00D': ' ', '\uE03D': 'Meta' };
   const key = (type, c) => { const k = codes[c] || c; I.key(type, k, k.length === 1 ? (/[a-z]/i.test(k) ? 'Key' + k.toUpperCase() : k === ' ' ? 'Space' : '') : k); };
   d.in_automation = true;

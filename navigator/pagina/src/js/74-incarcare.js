@@ -463,6 +463,7 @@ function otherPicture(s) {
   const src = s.local === 'video' ? hAttr(s.id, 'poster') : s.local === 'input' ? (inputType(s) === 'image' ? hAttr(s.id, 'src') : null) : s.ns === SVG ? svgAttr(s, 'href') : null, d = docState(s);
   s.pictureStop?.();
   s.pictureStop = undefined;
+  if (s.local === 'input') s.picture = undefined;
   if (!src || !d.view || S(d.view).dead) return;
   const url = docResolve(src, d), cors = hAttr(s.id, 'crossorigin'), tell = (ok) => { if (s.local !== 'video') dispatch(s, s.self, makeEvent(Event, ok ? 'load' : 'error')); };
   if (url === null) { addTimer(() => tell(false), 0, false, []); return; }
@@ -470,6 +471,7 @@ function otherPicture(s) {
   const stop = bringFile({ url, mode: cors === null ? 'no-cors' : 'cors', dest: 'image', credentials: credentialsOf(s, cors), doc: d, origin: originText(d), by: s.local }, (x) => {
     s.pictureStop = undefined;
     const size = x.error === undefined && !NULL_BODY.has(x.status) ? hShowImage(s.id, x.url, typeOf(x.headers)?.essence ?? '', x.bytes.slice().buffer) : null;
+    if (s.local === 'input') s.picture = size === null ? undefined : { w: size[0], h: size[1] };
     if (s.local === 'image') s.image = { done: true, broken: size === null, w: size?.[0] ?? 0, h: size?.[1] ?? 0, foreign: x.type === 'opaque', url, at: performanceNow() };
     if (s.local === 'video') { s.poster = { done: true, broken: size === null, w: size?.[0] ?? 0, h: size?.[1] ?? 0, url, at: performanceNow() }; X.brought = (X.brought ?? 0) + 1; }
     tell(size !== null);

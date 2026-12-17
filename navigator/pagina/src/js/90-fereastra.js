@@ -549,8 +549,9 @@ const NAMED_TAGS = new Set(['embed', 'form', 'img', 'object']);
 function namedOnWindow(k) {
   if (k === '') return undefined;
   const named = childFrames(S(document)).find((f) => holderName(f) === k);
-  // (A frame of another site does not show through.)
-  if (named) return reaches(S(document), S(S(named.frame).api.document)) ? contentWindow(named) : undefined;
+  // (A frame of another site does not show through, unless an element has the name as its `id`.)
+  if (named && (reaches(S(document), S(S(named.frame).api.document)) || hNamed(S(document).id, k).some((id) => hAttr(id, 'id') === k))) return contentWindow(named);
+  if (named) return undefined;
   // (Scripts that use these names ask for the same ones again and again.)
   if (namedAt !== X.version || namedIn !== document) { namedAt = X.version; namedIn = document; namedSeen.clear(); }
   let l = namedSeen.get(k);
