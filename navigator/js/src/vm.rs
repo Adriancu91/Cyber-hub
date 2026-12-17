@@ -7340,9 +7340,9 @@ pub fn promise_handled(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>
 /// `react(promise, fulfilled, rejected)` of the prelude: PerformPromiseThen without a promise for the result. Scripts
 /// that have replaced `then` cannot see it.
 pub fn react(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
-    if let Some(p) = args.first().and_then(|v| promise::is_promise(vm, v)) {
-        let at = |i: usize| promise::Handler::Js(args.get(i).cloned().unwrap_or(Value::Undefined));
-        promise::perform_then(vm, p, at(1), at(2), None);
+    if let Some(p) = args.first().and_then(|v| crate::promise::is_promise(vm, v)) {
+        let at = |i: usize| crate::promise::Handler::Js(args.get(i).cloned().unwrap_or(Value::Undefined));
+        crate::promise::perform_then(vm, p, at(1), at(2), None);
     }
     Ok(Value::Undefined)
 }

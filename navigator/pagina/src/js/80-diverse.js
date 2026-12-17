@@ -34,7 +34,7 @@ function portTask(s) {
   addTimer(() => {
     s.working = false;
     const m = s.queue.shift();
-    if (m) { const { data, ports, failed } = receiveMessage(m); dispatch(s, s.self, messageEvent(failed ? 'messageerror' : 'message', { data, ports })); }
+    if (m && s.inner) { const { data, failed } = receiveMessage(m); s.inner(data, failed); } else if (m) { const { data, ports, failed } = receiveMessage(m); dispatch(s, s.self, messageEvent(failed ? 'messageerror' : 'message', { data, ports })); }
     portTask(s);
   }, 0, false, []);
 }
