@@ -107,3 +107,6 @@ Adus la zi: 8 dec 2026, după ședința C-190. Data din paranteză e decizia de 
 
 ## 2026-12-17 10:10 — Adrian: „Da” la puntea Claude ↔ OS
 - Ideea lui Adrian („navigator = spațiu de lucru pentru Claude”): conector propriu în OS, scos prin releul TUF, adăugat în claude.ai; Claude lucrează direct în OS, fără API. Prioritar în etapa 3 (PLAN-OS 3.0, C-202).
+
+## 2026-12-17 19:09 — Adrian: „Da” — corectura pragului lui 1.7
+- **1.7 (pachetul S195, 304 min) se judecă la română ≤ 1,2818** (PLAN-OS, pragul de 304 min). Intrarea de la 09:49 a scris greșit „se aplică la 1.7”: pragul **≤ 1,2276** e pentru noaptea de **608 min**, nu pentru 1.7.
