@@ -10,50 +10,47 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (16–17 dec 2026, sesiunea 17)
-Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = cifra de la sfârșitul sesiunii 16 (același cod); la `svg`, `wasm`, `shadow-dom` și `fetch`, măsurată din nou azi. Tabelele vechi: în istoricul hub-ului.
+## Ultima măsurătoare (17 dec 2026, sesiunea 18)
+Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = cifra de la sfârșitul sesiunii 17; la `webgl`, `webaudio`, filme, `canvas` și `mixed-content`, măsurată azi, cu programul de la începutul sesiunii.
 
 | Dosar WPT | Prag / ținta lotului | Început de sesiune | Acum | Atins? |
 |---|---|---|---|---|
-| `html/canvas/element` | — | 1 030 / 1 365 = 75,5 % | nemăsurat azi | — |
-| `html/canvas/offscreen` | — | 978 / 1 079 = 90,6 % | nemăsurat azi | — |
-| `web-animations` | — | 65 / 144 = 45,1 % | **69 / 144 = 47,9 %** | — |
-| `css/css-font-loading` + `css/geometry` | — | 42 / 57 = 73,7 % | **42 / 57 = 73,7 %** | — |
-| `html/dom` | — | 190 / 244 = 77,9 % | **190 / 244 = 77,9 %** | — |
-| `import-maps` | — | 48 / 49 = 98,0 % | **47 / 49 = 95,9 %** | — |
-| `resource-timing` + `navigation-timing` + `user-timing` + `performance-timeline` | — | 184 / 306 = 60,1 % | **184 / 306 = 60,1 %** | — |
+| `webgl` | 18 din 25 | 0 / 25 | **24 / 25 = 96,0 %** | da |
+| `webaudio` | 50 % | 0 / 306 | **268 / 306 = 87,6 %** | da |
+| `html/semantics/embedded-content/media-elements` | 50 % | 28 / 322 = 8,7 % | **288 / 322 = 89,4 %** | da |
+| `webvtt` | — | 0 / 75 | **73 / 75 = 97,3 %** | — |
+| `media-source` | 50 % | 1 / 97 = 1,0 % | **68 / 97 = 70,1 %** | da |
+| `mixed-content` | — | 288 / 389 = 74,0 % | **333 / 389 = 85,6 %** | — |
+| `html/canvas/element` | — | 1 030 / 1 365 = 75,5 % | **1 031 / 1 365 = 75,5 %** | — |
+| `html/canvas/offscreen` | — | 978 / 1 079 = 90,6 % | **979 / 1 079 = 90,7 %** | — |
 | `dom/nodes` | 50 % (B1) | 354 / 419 = 84,5 % | **354 / 419 = 84,5 %** | da |
 | `dom/events` | 50 % (B2) | 122 / 182 = 67,0 % | **122 / 182 = 67,0 %** | da |
-| `fetch` | 54 % | 252 / 521 = 48,4 % | **303 / 521 = 58,2 %** | da |
+| `fetch` | 54 % | 303 / 521 = 58,2 % | **312 / 521 = 59,9 %** | da |
 | `cookies` + `webstorage` | 60 % (B5) | 126 / 143 = 88,1 % | **126 / 143 = 88,1 %** | da |
-| `encoding` | — | 144 / 153 = 94,1 % | **143 / 153 = 93,5 %** | — |
-| `preload` | — | 54 / 73 = 74,0 % | **54 / 73 = 74,0 %** | — |
-| `html/syntax` | — | 172 / 235 = 73,2 % | **172 / 235 = 73,2 %** | — |
-| `html/semantics/scripting-1/the-script-element` | — | 408 / 477 = 85,5 % | **409 / 477 = 85,7 %** | — |
-| `html/browsers` | — | 539 / 784 = 68,8 % | **543 / 784 = 69,3 %** | — |
-| `html/webappapis` | — | 282 / 346 = 81,5 % | **281 / 346 = 81,2 %** | — |
-| `web-locks` | — | 24 / 30 = 80,0 % | **24 / 30 = 80,0 %** | — |
-| `shadow-dom` | 52 % | 165 / 351 = 47,0 % | **183 / 351 = 52,1 %** | da |
+| `shadow-dom` | 52 % | 183 / 351 = 52,1 % | **183 / 351 = 52,1 %** | da |
+| `html/webappapis` | — | 281 / 346 = 81,2 % | **282 / 346 = 81,5 %** | — |
 | `IndexedDB` | — | 213 / 229 = 93,0 % | **213 / 229 = 93,0 %** | — |
+| `content-security-policy` | — | 709 / 931 = 76,2 % | **717 / 931 = 77,0 %** | — |
+| `upgrade-insecure-requests` | — | 159 / 195 = 81,5 % | **167 / 195 = 85,6 %** | — |
+| `html/browsers` | — | 543 / 784 = 69,3 % | **543 / 784 = 69,3 %** | — |
+| `html/semantics/scripting-1/the-script-element` | — | 409 / 477 = 85,7 % | **409 / 477 = 85,7 %** | — |
+| `html/syntax` | — | 172 / 235 = 73,2 % | **172 / 235 = 73,2 %** | — |
+| `html/dom` | — | 190 / 244 = 77,9 % | **190 / 244 = 77,9 %** | — |
 | `workers` | — | 220 / 279 = 78,9 % | **220 / 279 = 78,9 %** | — |
 | `custom-elements` | — | 149 / 222 = 67,1 % | **149 / 222 = 67,1 %** | — |
-| `content-security-policy` | — | 700 / 931 = 75,2 % | **709 / 931 = 76,2 %** | — |
-| `upgrade-insecure-requests` | — | 159 / 195 = 81,5 % | **159 / 195 = 81,5 %** | — |
-| `mixed-content` | — | 276 / 389 = 71,0 % | nemăsurat azi | — |
-| `<object>` + `<embed>` | — | 21 / 33 = 63,6 % | **21 / 33 = 63,6 %** | — |
-| `webmessaging` | — | 125 / 140 = 89,3 % | **125 / 140 = 89,3 %** | — |
-| `html/semantics`: `popovers`, `interactive-elements`, `the-button-element` | — | 118 / 218 = 54,1 % | **119 / 218 = 54,6 %** | — |
-| `eventsource` | — | 61 / 66 = 92,4 % | **61 / 66 = 92,4 %** | — |
+| `wasm` | — | 311 / 413 = 75,3 % | **311 / 413 = 75,3 %** | — |
+| `web-animations` | — | 69 / 144 = 47,9 % | **69 / 144 = 47,9 %** | — |
+| `svg` (tot dosarul; în sesiunea 17 numărat altfel) | — | — | **581 / 827 = 70,3 %** | — |
+| `encoding` | — | 143 / 153 = 93,5 % | **144 / 153 = 94,1 %** | — |
 | `xhr` | — | 260 / 334 = 77,8 % | **260 / 334 = 77,8 %** | — |
-| `websockets` | — | 191 / 214 = 89,3 % | **191 / 214 = 89,3 %** | — |
-| `dom`: `ranges`, `traversal`, `collections`, `lists`, `abort` | — | 79 / 109 = 72,5 % | **79 / 109 = 72,5 %** | — |
-| `url` | — | 31 / 35 = 88,6 % | **31 / 35 = 88,6 %** | — |
-| `streams` | — | 52 / 87 = 59,8 % | **53 / 87 = 60,9 %** | — |
-| `FileAPI` | — | 49 / 69 = 71,0 % | **49 / 69 = 71,0 %** | — |
+| `preload` | — | 54 / 73 = 74,0 % | **54 / 73 = 74,0 %** | — |
+| `import-maps` | — | 47 / 49 = 95,9 % | **47 / 49 = 95,9 %** | — |
+| `websockets` · `eventsource` · `webmessaging` | — | 191 / 214 · 61 / 66 · 125 / 140 | **neschimbate** | — |
+| `streams` · `url` · `FileAPI` · `web-locks` | — | 53 / 87 · 31 / 35 · 49 / 69 · 24 / 30 | **neschimbate** | — |
 
-Rândurile „nemăsurat azi” (cele două dosare `canvas` și `mixed-content`) nu au mai încăput în timp: rămân de verificat întâi în sesiunea următoare; codul lor nu s-a schimbat azi. Părțile 35–37 (motorul) au intrat după măsurarea câtorva dosare; ele ating doar `WebAssembly`.
-
-**Pierderi față de începutul sesiunii**, căutate fișier cu fișier cu programul de atunci: la `import-maps`, `encoding` și `html/webappapis`, câte un test care stă la limita de timp când mașina e încărcată; rulate singure, trec toate. O pierdere adevărată, făcută azi la partea 34 și prinsă de măsurătoare: tasta Escape nu mai închidea un dialog după ce butonul apăsat dispărea; reparată, cu test propriu.
+Nemăsurate azi, lipsă de timp: `popovers` / `interactive-elements`, `<object>` + `<embed>`, `css/geometry`, `navigation-timing` + `performance-timeline`, `dom/traversal` și vecinele lui.
+Creșterile de la `mixed-content`, `fetch`, politica de conținut și `upgrade-insecure-requests` vin din faptul că filmele și sunetele se aduc acum cu adevărat.
+**La filme:** în măsurătoare, arborele de probă spune că poate reda MP4, WebM, MP3 și Ogg, deși nu arată și nu redă nimic: citește doar lungimea și mărimea lor. Cifrele spun deci că **regulile** sunt bune, nu că imaginea se vede; testele care se uită la imagine pică.
 
 ### De știut despre cifre
 - **Rulatorul, schimbat pe 16 dec (sesiunea 17):** stilurile simple ale arborelui de probă (`src/stil.rs`) înțeleg acum `font` scris pe scurt și proprietățile desenelor SVG puse ca atribute (`fill`, `stroke-width`, `font-size`…), cu valorile lor de la început; o parte din testele `svg` trec numai datorită lor (câte, nu am măsurat). În navigator le dă `web/`.

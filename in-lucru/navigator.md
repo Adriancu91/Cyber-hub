@@ -1,1 +1,1 @@
-ocupat · început 2026-12-17 00:21 · sarcina: N3b, lotul B6, partea 38 — WebGL pe canvas (întâi măsurat html/canvas și mixed-content) · estimat gata: 03:15
+ocupat · început 2026-12-17 03:18 · sarcina: N3b, sesiunea 18 (pornită la 00:21) încă lucrează: o încetinire de ~15 % a paginii, găsită la măsurătoarea finală, de îndreptat înainte de predare · estimat gata: 04:00
