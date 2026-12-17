@@ -12,8 +12,7 @@
   **Peste ea:** `wip/tuf-email-ciorne` (`8d93d0d`, P6-TUF-107): Ctrl+O = ciornele, Enter le scrie mai departe; după trimitere
   fișierul trece în `ciorne/trimise` (păstrată iar: cea veche în `ciorne/vechi`); `email ciorne`. QEMU `email-ciorne` + celelalte 9 trec.
 - **TUF a repornit (cădere de curent, ~16:18):** bucla CI, panoul, releul și Funnel au pornit singure; trezirea programată s-a pierdut și a fost refăcută.
-- **Pagina de telefon** (cererea sesiunii OS): butoanele **Starea** și **Repornește** (cu cod de confirmare); la `TXT REPORNESC`
-  pagina trimite singură `gata`, deci OS-ul repornește imediat. `proba-pagina.py` (și verificarea nouă) + `proba-pagina-os.sh` OK; releul o servește deja.
+- **Pagina de telefon:** butoanele **Starea** și **Repornește** (cu cod de confirmare), probate; releul o servește.
 - **Telecomanda MERGE pe TUF** (16 dec 11:29): Funnel PORNIT, un singur port (al OS-ului); pagina de telefon doar în tailnet.
   Oprire: `sudo tailscale funnel --https=443 off` (README releu).
 
