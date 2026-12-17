@@ -213,14 +213,14 @@ if (!frame && hServices()) {
       S(sw.w).api.task(() => S(sw.w).api.serviceEvent(type, init, end));
     });
   };
-  const bring = (via, doc, url, done) => doFetch({ url, method: 'GET', headers: [['Service-Worker', 'script']], bytes: null, mode: 'same-origin', credentials: 'same-origin', redirect: 'error', inner: true, dest: 'serviceworker', cache: via === 'all' ? 'default' : 'no-cache', doc, origin: originText(doc), referrerPolicy: 'same-origin' }, (a) => {
+  const bring = (via, type, doc, url, done) => doFetch({ url, method: 'GET', headers: [['Service-Worker', 'script']], bytes: null, mode: 'same-origin', credentials: type === 'module' ? 'omit' : 'same-origin', redirect: 'error', inner: true, dest: 'serviceworker', cache: via === 'all' ? 'default' : 'no-cache', doc, origin: originText(doc), referrerPolicy: 'same-origin' }, (a) => {
     if (a.feed) gather(a.feed, (bytes, error) => done(error === null ? { ...a, feed: undefined, bytes } : { error })); else done(a);
   });
   /** "Update": brings the script again; a new one is installed. `done(error, reg)` */
   function update(reg, o, doc, done, next) {
     const newest = reg.installing ?? reg.waiting ?? reg.active;
     const no = (kind, message) => { if (!reg.installing && !reg.waiting && !reg.active && regs.get(reg.scope) === reg) forget(reg); done([kind, message]); next(); };
-    bring(o.via ?? reg.via, doc, o.url, (a) => {
+    bring(o.via ?? reg.via, o.type, doc, o.url, (a) => {
       if (a.error !== undefined) { no(a.policy || (a.error === 'a redirect' && !o.again) ? 'SecurityError' : 'TypeError', `The script could not be loaded: ${a.error}`); return; }
       if (a.status < 200 || a.status > 299) { no('TypeError', `The script could not be loaded (${a.status})`); return; }
       if (!SCRIPT_TYPES.has(typeOf(a.headers)?.essence ?? '')) { no('SecurityError', 'The file is not a script'); return; }
@@ -243,7 +243,7 @@ if (!frame && hServices()) {
         let left = rest.length, changed = false;
         const end = () => { if (changed) go(); else { done(null, reg); next(); } };
         if (left === 0) { end(); return; }
-        for (const u of rest) doFetch({ url: u, method: 'GET', headers: [], bytes: null, mode: 'no-cors', credentials: 'same-origin', redirect: 'follow', inner: true, dest: 'script', cache: reg.via === 'none' ? 'no-cache' : 'default', doc, origin: originText(doc) }, (x) => { const put = (bytes) => { const text = bytes === null ? null : utf8Text(bytes); if (text !== null) sw.scripts.set(u, text); if (text !== null && text !== newest.scripts.get(u)) changed = true; if (--left === 0) end(); }; if (x.error !== undefined || x.status > 299) put(null); else if (x.feed) gather(x.feed, (b, e) => put(e === null ? b : null)); else put(x.bytes); });
+        for (const u of rest) doFetch({ url: u, method: 'GET', headers: [], bytes: null, mode: o.type === 'module' ? 'cors' : 'no-cors', credentials: o.type === 'module' ? 'omit' : 'same-origin', redirect: 'follow', inner: true, dest: o.type === 'module' ? 'serviceworker' : 'script', cache: reg.via === 'none' ? 'no-cache' : 'default', doc, origin: originText(doc) }, (x) => { const put = (bytes) => { const text = bytes === null ? null : utf8Text(bytes); if (text !== null) sw.scripts.set(u, text); if (text !== null && text !== newest.scripts.get(u)) changed = true; if (--left === 0) end(); }; if (x.error !== undefined || x.status > 299) put(null); else if (x.feed) gather(x.feed, (b, e) => put(e === null ? b : null)); else put(x.bytes); });
         return;
       }
       go();
@@ -351,6 +351,7 @@ if (!frame && hServices()) {
 function serviceFor(r, nav, url) {
   if (r.doc?.view && S(r.doc.view).worker === 'service') return null;
   if (r.dest === 'serviceworker' || r.dest === 'report' || r.dest === 'object' || r.dest === 'embed' || !/^https?:/.test(url)) return null;
+  if (r.forWorker) { const w = r.forWorker; return S(w).dead || S(w).worker === 'service' ? null : S(w).client?.sw?.reg ?? null; }
   if (nav || r.dest === 'worker' || r.dest === 'sharedworker') {
     if (nav && r.box && !r.box.has('allow-same-origin')) return null;
     const reg = X.services.match(url);
@@ -364,17 +365,17 @@ function serviceFor(r, nav, url) {
 function softUpdate(reg, doc) { if (reg.soft || reg.gone) return; reg.soft = true; S(X.windows[0]).api.later(() => { reg.soft = false; if (!reg.gone) X.services.update(reg, S(S(X.windows[0]).api.document), () => {}, true); }); }
 /** Asks the worker. `done(null)` = it has nothing to say: the network goes on. */
 function askService(reg, r, { nav, method, url, headers, bytes }, done) {
-  const sw = nav || r.dest === 'worker' || r.dest === 'sharedworker' ? reg.active : S(r.doc.view).client.sw;
+  const first = nav || (!r.forWorker && (r.dest === 'worker' || r.dest === 'sharedworker')), sw = first ? reg.active : S(r.forWorker ?? r.doc.view).client.sw;
   let over = false;
   const end = (a) => { if (over) return; over = true; done(a); };
   const ask = () => {
     if (sw.w && !sw.handles) { end(null); return; }
-    const w = r.doc?.view, c = w && !S(w).dead ? clientOf(w) : null, sent = headers.filter((h) => !forbiddenHeader(h[0], h[1]));
+    const w = r.forWorker ?? r.doc?.view, c = w && !S(w).dead ? clientOf(w) : null, sent = headers.filter((h) => !forbiddenHeader(h[0], h[1]));
     if (headerOf(sent, 'accept') === null) sent.push(['Accept', acceptFor(r)]);
     const said = (r.doc ? referrerText(r.referrer === undefined || r.referrer === 'about:client' ? referrerUrl(r.doc) : r.referrer, r.referrerPolicy || policyOf(r.doc), hUrlParse(url, null)) : null) ?? '';
     X.services.event(sw, 'fetch', {
       request: { method, url, headers: sent, bytes, mode: r.mode, credentials: r.credentials, cache: r.cache === 'no-cache' && nav ? 'no-cache' : r.cache ?? 'default', redirect: nav ? 'manual' : r.redirect, referrer: said, referrerPolicy: r.referrerPolicy || (r.doc ? policyOf(r.doc) : '') || 'strict-origin-when-cross-origin', integrity: r.wants ?? r.integrity ?? '', keepalive: !!(r.kept ?? r.keepalive), dest: r.dest ?? '', reload: !!r.reload },
-      clientId: nav ? '' : c?.id ?? '', preload: nav && method === 'GET' && reg.preload.enabled ? (give) => doFetch({ ...r, headers: [...headers, ['Service-Worker-Navigation-Preload', reg.preload.headerValue]], redirect: 'manual', inner: true, whole: true, direct: true }, give) : null, resultingClientId: nav || r.dest === 'worker' || r.dest === 'sharedworker' ? (r.next ??= uuid()) : '', origin: originOfUrl(sw.url), end, failed: () => end(null),
+      clientId: nav ? '' : c?.id ?? '', preload: nav && method === 'GET' && reg.preload.enabled ? (give) => doFetch({ ...r, headers: [...headers, ['Service-Worker-Navigation-Preload', reg.preload.headerValue]], redirect: 'manual', inner: true, whole: true, direct: true }, give) : null, resultingClientId: first ? (r.next ??= uuid()) : '', origin: originOfUrl(sw.url), end, failed: () => end(null),
     }, () => {});
   };
   if (sw.state === 'activating') sw.waiting.push(ask); else addTimer(ask, 0, false, []);

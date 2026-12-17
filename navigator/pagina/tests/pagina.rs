@@ -1466,3 +1466,60 @@ fn html_made_to_hurt() {
         assert_eq!(trees[0], trees[1], "{t:?}");
     }
 }
+
+/// `caches` and a service worker: what it keeps is there at the next visit, also when the network is not.
+#[test]
+fn a_page_without_the_network() {
+    run(|| {
+        let visit = |kept, html: &str, net: bool| {
+            let mut tree = Arbore::new(true);
+            tree.world.url = "https://exemplu.ro/pagina.html".into();
+            tree.world.now_ms = Some(now);
+            tree.world.all = true;
+            tree.world.services = true;
+            tree.world.databases = kept;
+            tree.open(html);
+            let mut p = Page::new(tree, Limits { max_steps: 50_000_000, ..Limits::default() }).expect("the prelude runs");
+            p.load();
+            let (mut log, mut asked) = (Vec::new(), Vec::new());
+            for _ in 0..60 {
+                log.extend(lines(&mut p));
+                p.page_mut().world.lines.clear();
+                let now: Vec<Request> = p.page_mut().world.requests.drain(..).collect();
+                for r in now {
+                    asked.push(r.url.trim_start_matches("https://exemplu.ro").to_string());
+                    let (kind, body) = match r.url.trim_start_matches("https://exemplu.ro") {
+                        "/sw.js" => (
+                            "text/javascript",
+                            "oninstall = (e) => { skipWaiting(); e.waitUntil(caches.open('v1').then((c) => c.addAll(['/date.txt', '/a.js']))); };\
+                             onactivate = (e) => e.waitUntil(clients.claim());\
+                             onfetch = (e) => { if (e.request.url.endsWith('/facut')) e.respondWith(new Response('din lucrător', { headers: { x: e.request.method } }));\
+                               else e.respondWith(caches.match(e.request).then((r) => r ?? fetch(e.request))); };\
+                             onmessage = (e) => e.source.postMessage('înapoi: ' + e.data);",
+                        ),
+                        "/date.txt" => ("text/plain", "datele"),
+                        "/a.js" => ("text/javascript", "console.log('a.js')"),
+                        _ => ("text/plain", "din rețea"),
+                    };
+                    let a = Response { status: 200, status_text: "OK".into(), headers: vec![("Content-Type".into(), kind.into())], body: body.into() };
+                    p.response(r.id, if net { Ok(a) } else { Err("no network".into()) });
+                }
+            }
+            (log, asked, std::mem::take(&mut p.page_mut().world.databases))
+        };
+        let first = "<script>const s = navigator.serviceWorker, t = (u) => fetch(u).then((r) => r.text()).then((x) => console.log(u, x), (e) => console.log(u, e.name));\
+            s.onmessage = (e) => console.log(e.data); console.log(s.controller);\
+            s.oncontrollerchange = async () => { console.log(s.controller.state); await t('/facut'); await t('/date.txt'); await t('/altele'); console.log((await caches.keys()).join(), (await (await caches.open('v1')).keys()).length); s.controller.postMessage('salut'); };\
+            s.register('/sw.js').then((r) => console.log(r.scope, r.installing?.state));</script>";
+        let (log, asked, kept) = visit(Default::default(), first, true);
+        assert_eq!(log, ["null", "https://exemplu.ro/ installing", "activating", "/facut din lucrător", "/date.txt datele", "/altele din rețea", "v1 2", "înapoi: salut"], "{asked:?}");
+        assert_eq!(asked, ["/sw.js", "/date.txt", "/a.js", "/altele"]);
+        // The next visit, with the cable out.
+        let second = "<script src=/a.js></script><script>const t = (u) => fetch(u).then((r) => r.text()).then((x) => console.log(u, x), (e) => console.log(u, e.name));\
+            console.log(navigator.serviceWorker.controller.state); t('/date.txt').then(() => t('/facut')).then(() => t('/altele')).then(() => navigator.serviceWorker.ready).then((r) => r.unregister()).then(console.log);</script>";
+        let (log, _, kept) = visit(kept, second, false);
+        assert_eq!(log, ["a.js", "activated", "/date.txt datele", "/facut din lucrător", "/altele TypeError", "true"]);
+        let (log, ..) = visit(kept, "<script>console.log(navigator.serviceWorker.controller); caches.match('/date.txt').then((r) => r.text()).then(console.log);</script>", false);
+        assert_eq!(log, ["null", "datele"]);
+    });
+}

@@ -201,6 +201,7 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el, tag) => {
   }
   // What a module worker imports is asked for by the page that made it.
   const outer = el === true ? S(a).worker : null;
+  let keep = null;
   if (outer !== null) el = null;
   const s = el === null || el === undefined ? null : S(wrap(el)), cors = s ? hAttr(s.id, 'crossorigin') : null, policy = s ? lower(hAttr(s.id, 'referrerpolicy') ?? '') : '';
   const r = { url, doc: outer !== null ? S(S(S(a).parent).api.document) : kind === 'module' ? S(S(a).api.document) : docState(s), referrerPolicy: REFERRER_POLICIES.has(policy) ? policy : '', ...(s ? scriptFacts(s) : X.facts[tag] ?? {}) };
@@ -210,7 +211,16 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el, tag) => {
   if (outer !== null) {
     const j = X.modulesOfWorkers?.get(a), d = S(S(a).api.document);
     if (b === 0) r.dest = outer === 'shared' ? 'sharedworker' : 'worker';
-    Object.assign(r, { credentials: j?.credentials ?? 'same-origin', referrer: d.url, referrerPolicy: d.policy });
+    Object.assign(r, { credentials: j?.credentials ?? 'same-origin', referrer: d.url, referrerPolicy: d.policy, forWorker: a });
+    // A service worker keeps all that it has imported, and starts again from that.
+    const sw = j?.service;
+    if (sw) {
+      if (sw.scripts.has(url) && url !== sw.url) { const bytes = utf8(sw.scripts.get(url)); addTimer(() => give(true, { url, headers: [['Content-Type', 'text/javascript']], bytes }), 0, false, []); return; }
+      r.credentials = 'omit';
+      if (b === 0) r.dest = 'serviceworker';
+      if (sw.reg.via === 'none') r.cache = 'no-cache';
+      keep = (x) => sw.scripts.set(url, utf8Text(x.bytes));
+    }
   }
   r.origin = originText(r.doc);
   bringFile(r, (x) => {
@@ -218,6 +228,7 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el, tag) => {
     if (x.error === undefined && (x.status < 200 || x.status > 299)) x = { error: `status ${x.status}` };
     if (x.error === undefined && kind !== 'module' && nosniff(x.headers) && !SCRIPT_TYPES.has(type)) x = { error: `not a script (${type})` };
     if (x.error === undefined && kind === 'module' && type === '') x = { error: 'a module without a type' };
+    if (keep && x.error === undefined) keep(x);
     give(x.error === undefined, x, kind !== 'module' && s ? hEncoding(lower((hAttr(s.id, 'charset') ?? '').trim())) ?? r.doc.charset : '');
   });
 });
