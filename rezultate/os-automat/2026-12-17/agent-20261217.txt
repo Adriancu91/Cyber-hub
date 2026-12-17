@@ -141,3 +141,28 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
 
 **Abateri:** nu apare nicio eroare si niciun avertisment. Placa de retea a raportat ca un semnal de initializare (LAN_INIT_DONE) nu a venit, dar legatura functioneaza normal. Randul de pornire al testului e taiat in jurnal. Cititorul de carduri fara card a fost sarit, ceea ce e normal.
 
+2026-12-17 10:59 tura 6
+**Ce ruleaza:** lista automata e la pasul 3 din 5, testul placii video (lot 6, 8000 de pasi). Raportul se scrie in /usb/auto/raport-20261217-1033.txt.
+
+**Cifre:** calculatorul e pornit de aproximativ 11 minute. Memoria e ocupata putin: 4,6 GB folositi, aproximativ 123 GB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** jurnalul nu contine erori sau avertismente. Arata doar aceleasi scrieri catre placa video, repetate in bucla. In randurile noi nu apar inca pasul curent, viteza, pierderile sau temperatura, asa ca nu se vede cat a avansat testul.
+
+2026-12-17 11:10 tura 11
+**Ce ruleaza:** lista automata e la pasul 3 din 5, testul placii video (lot 6, 8000 de pasi). Calculatorul e pornit de aproximativ 21 de minute. Nu exista alte lucrari in asteptare.
+
+**Placa video:** nucleul e incarcat 100%, memoria 77%. Temperatura e de 57 °C, iar puterea de 277 W, sub limita de 290 W. Nu incetineste.
+
+**Memoria calculatorului:** sunt folositi aproximativ 4,6 GB, iar liberi raman aproximativ 123 GB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nu sunt erori sau avertismente. Randurile noi nu arata inca pasii parcursi, viteza sau pierderile testului. Testul 3/5 nu s-a terminat inca.
+
+2026-12-17 11:21 tura 16
+**Ce ruleaza:** lista automata e la pasul 4 din 5, testul de placa (400 de pasi programati). In jurnalul nou nu apar inca pasi parcursi, viteza sau pierderi. Nu e nicio lucrare in /usb/lucrari.
+
+**Placa video:** 65 °C, lucreaza la maxim (nucleu 100%, memorie 72%), ceas nucleu 1920 MHz, ceas memorie 9501 MHz. Consuma 281 W din limita de 290 W.
+
+**Calculatorul:** pornit de aproximativ 32 de minute. Memorie folosita aproximativ 6,7 GiB, libera aproximativ 121 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare sau avertisment. Placa raporteaza o incetinire cu codul 0x4, care nu e de la temperatura.
+
