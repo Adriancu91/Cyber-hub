@@ -1,6 +1,14 @@
 {
- "sarcina": "S201",
- "rulare": "S201_R0_t608_s1164",
- "stare": "LIBER",
- "actualizat": "2026-12-17 05:09:52"
+ "sarcina": "S202",
+ "rulare": "S202_A_t76_s1164",
+ "stare": "ANTRENARE",
+ "minut": null,
+ "minute_total": 76.0,
+ "pas": null,
+ "pierdere": null,
+ "ctx": null,
+ "memorie_mb": 600,
+ "temperatura_c": 35,
+ "sfarsit_estimat": null,
+ "actualizat": "2026-12-17 14:30:22"
 }
