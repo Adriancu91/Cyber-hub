@@ -64,3 +64,13 @@ Aceleași reguli ca la motor (`navigator/CLAUDE.md` §3): scriem după standarde
 | 2026-12-17 | `src/js/87-sursa-media.js` | W3C Media Source Extensions 2 și formatele de bucăți (MP4, WebM, MPEG audio) | W3C Document License | algoritmii |
 | 2026-12-17 | `src/media.rs` | ISO 14496-12 (MP4), RFC 9559 (Matroska), RFC 3533 (Ogg), RFC 9639 (FLAC), antetele MP3 și ADTS | specificații publice | formatele |
 | 2026-12-17 | probele cu three.js, Babylon.js, PixiJS, hls.js, Shaka Player, video.js, Howler | pachetele publice npm | MIT; Apache-2.0 | doar rulate, ca pagini de probă; nimic copiat în hub |
+| 2026-12-17 | `src/js/63-permisiuni.js` (ce are voie un cadru, ecranul întreg, mouse-ul prins) | W3C Permissions Policy, Permissions, Pointer Lock 2; WHATWG Fullscreen; RFC 8941 (forma antetului) | W3C; CC BY 4.0; RFC | algoritmii |
+| 2026-12-17 | `src/js/95-intrare.js`, `10-evenimente.js` (mouse, degete, stilou) | W3C Pointer Events 3, UI Events; CSS Selectors 4 (`:hover`, `:active`, `:focus-visible`) | W3C | regulile; formula înclinării stiloului e din standard |
+| 2026-12-17 | `src/js/88-casete.js` (măsuri, derulare, observatori) | W3C CSSOM View 1, Intersection Observer, Resize Observer | W3C | algoritmii |
+| 2026-12-17 | `src/asezare.rs` (așezare simplă, doar în arborele de probă) | CSS 2.2, Flexbox 1 (pe scurt) | W3C | idee; nu intră în navigator |
+| 2026-12-17 | `src/js/31-campuri.js` (câmpurile formularelor) | WHATWG HTML 4.10; CSS Color 4 (trecerea la Display P3) | CC BY 4.0; W3C | algoritmii și matricea de culoare |
+| 2026-12-17 | calendarul din `31-campuri.js` (zile ↔ an, lună, zi) | H. Hinnant, „chrono-Compatible Low-Level Date Algorithms” | articol public | algoritmul |
+| 2026-12-17 | `src/js/81-transfer.js` (DataTransfer, clipboardul) | WHATWG HTML 6.11; W3C Clipboard API and events | CC BY 4.0; W3C | algoritmii |
+| 2026-12-17 | `src/js/94-scris.js` (scrisul în pagină) | W3C Input Events 2, Selection API, CSSOM View (locul cursorului); ciorna „execCommand” | W3C | numele, evenimentele și regulile; pașii de editare sunt ai noștri |
+| 2026-12-17 | `src/js/94-tras.js`; `autofocus`, focusul (`33-ferestre.js`, `30-elemente.js`) | WHATWG HTML 6.1, 6.6, 6.8, 6.11.5 | CC BY 4.0 | algoritmii |
+| 2026-12-17 | probele cu Quill, CodeMirror 5 și 6, ProseMirror, Lexical, Slate, Trix, MediumEditor, SortableJS, flatpickr, Cleave | pachetele publice npm | MIT; BSD | doar rulate, ca pagini de probă; nimic copiat în hub |
