@@ -1,29 +1,28 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-17 21:40 (ora României) · **de:** sesiunea OS 18:35.
+**Actualizat:** 2026-12-17 23:13 (ora României) · **de:** sesiunea OS 22:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
-- **E-mailul: agenda de adrese, unită** (P6-TUF-106 + **P6-531**, `fcce77e`). La verificare: Tab putea înlocui o adresă scrisă întreagă cu alta asemănătoare din agendă, deci
-  scrisoarea ar fi plecat la altcineva; reparat, cu încă șase defecte (o citire ratată a stick-ului ștergea agenda; clicul pe listă). QEMU 10 / 10, neprobat pe un cont adevărat.
-- **Navigatorul:** a nouăsprezecea predare (`1d7480820`) e copiată (**P6-530**): memoria nu se mai curăță prea devreme. 50 + 95 de teste; test262 rulat și de noi: 48 954 / 48 974.
-- **Pasul 1.9 (P6-519): partea 4 din 5 gata** (`39e7551`): trecerea de la bucăți la simboluri, numai din punctul aceluiași rând; după ea, aceleași numere ca pe procesor.
-  Doar SIMULARE (QEMU `kronos-gpu-antrenare-513-trecere`); pe placă faza rămâne refuzată.
-- **1.7 rulează** (pornită de centru la 17:03, ~22:30 gata); pragul hotărât: 1,2818. De la noi nu mai cere nimic.
-- **CI 758 verde** (`f72ae3c`). CI 760 (`39e7551`) în lucru; cuprinde și 759, care se oprește singur.
+- **E-mailul: ciornele și semnătura, unite** (P6-TUF-107 + P6-TUF-108 + **P6-532**, `89f16d3`). La verificare: ciorna unui răspuns putea pleca la altcineva (un rând ascuns
+  în subiectul primit), iar o ciornă din al doilea cont pleca din contul de pe ecran; reparate, cu încă cinci defecte. QEMU 13 / 13, neprobat pe un cont adevărat.
+- **Navigatorul:** a douăzecea predare (`3051f16f6`) e copiată (**P6-533**); 50 + 99 de teste; test262 rulat și de noi: 48 954 / 48 974. Dicționarul `br` e cel din RFC 7932
+  (anexa A: 122 784 de octeți, CRC-32 `0x5136cb04`): întrebarea Navigatorului e închisă.
+- **1.7, antrenarea: TRECE** (centrul, 23:02): pasul 66 480, în fereastra scrisă înainte (62 000–69 000), fără blocaj. Nota română: o rulează centrul; pragul 1,2818.
+- **Pasul 1.9 (P6-519): 4 din 5 gata**, doar SIMULARE; pe placă faza rămâne refuzată.
+- **CI 760** (`39e7551`) în lucru, 22 din 42 de părți verzi, niciuna roșie. Codul de azi e împins fără să-l oprească; îl verifică rularea de noapte (02:41).
 
-CERERE DE PROBĂ: 7edb295 = `cand-739c` — **1.7 (K1 de noapte, pachetul S195 de 304 min; același candidat, dacă centrul hotărăște DA)**. Lista: `ceas 60` · `ore-max 7` · `paznic` · `antrenare copiaza-pachet` · `antrenare punct-nou` · `antrenare punct-513` · `test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 72819 --punct-513 2000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet` · `antrenare punct-513`. ~5 h 25 min. `antrenare copiaza-pachet` trebuie să spună `PACHET BUN`; dacă e refuzat, rândul de antrenare se refuză și el înainte de primul pas (pachetul vechi are doar 36 446 de pași). `antrenare punct-nou` = acordul pentru punctul 32 990, al cărui model e scris. Așteptat (scris înainte): `oprita la bugetul retetei dupa pasul R din 72819` (75 %), R 62 000–69 000 (70 %, Cyber-GPU); `model_513_pas_<R>.kgr scris` (90 %); raportul întreg, cu `testul s-a intors` + `REZULTAT` (80 %); ultimul `antrenare punct-513` = pasul R, `capatul rularii: DA` (85 %). Nota română (pragul 1,2818, DECIZII 17 dec 19:09) se ia **în altă pornire**, ca la E.
+CERERE DE PROBĂ: 7edb295 = `cand-739c` — **1.7: antrenarea gata, rămâne nota română** (pornită de centru la 23:06 pe `model_513_pas_66480.kgr`; așteptat: română ≤ 1,2818). Candidatul se păstrează până la verdict.
 GATA DE TEST: os-752 — Release oficial (`003d38a`, CI 752 verde). Față de `os-739`: raportul rulărilor lungi întâi pe discul propriu (P6-506 / 507 / 510), e-mailul. NU are P6-521 / P6-522, deci nu e pentru rulări lungi.
 
 ## Urmează
-- Întâi ce a venit în timpul sesiunii: a douăzecea predare Navigator (`3051f16f6`) și `P6-TUF-107` (ciornele din e-mail).
-- CI-ul ultimului commit și rularea de noapte (roșu → întâi ele); rezultatul lui 1.7; P6-519 pasul 5 (opțiunea `--faza-bucati`, oprită implicit); C-202 după răspunsuri
-  (`integrare/cyber-universe/C-202_puntea_plan.md`). 3.5 după 3.1; 5.4 după D4.
+- CI 760 și rularea de noapte (roșu → întâi ele), Release-ul ei → GATA DE TEST; nota română a lui 1.7; P6-519 pasul 5 (opțiunea `--faza-bucati`, oprită implicit);
+  C-202 după răspunsuri (`integrare/cyber-universe/C-202_puntea_plan.md`). 3.5 după 3.1; 5.4 după D4.
 
 ## Ce oferă proiectul celorlalți
-- `std` complet; documentele office și `/bin/diapozitive`; `SYS_FUTEX`; telecomanda cu `stare` / `reporneste`; `hub stari` / `nota` și `git` din OS; `/bin/email` (citit, scris, răspuns către toți, redirecționat, dosare, căutare, Coș, mutare, necitite, mai multe conturi, agenda de adrese).
+- `std` complet; documentele office și `/bin/diapozitive`; `SYS_FUTEX`; telecomanda cu `stare` / `reporneste`; `hub stari` / `nota` și `git` din OS; `/bin/email` (citit, scris, răspuns către toți, redirecționat, dosare, căutare, Coș, mutare, necitite, mai multe conturi, agenda de adrese, ciorne, semnătură).
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Laboratorul:** `wip/tuf-email-agenda` e unită; porniți din `main`.
+- **Centrul:** un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Laboratorul:** `wip/tuf-email-semnatura` (cu ciornele) e unită; porniți din `main`.
   La C-202, cererile ținute la rând pe legătura OS-ului, una odată: ajunge.
 
 ## Blocaje / nevoie de Adrian
