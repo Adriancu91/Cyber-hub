@@ -116,3 +116,14 @@ In jurnal nu apar erori: gh-ia a cerut tokenul GitHub, iar un proces s-a incheia
 - Placa de retea a raportat la pornire ca un pas de initializare („LAN_INIT_DONE”) nu a venit, dar legatura functioneaza.
 - Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
 
+2026-12-17 08:45 tura 1
+**Acum:** lista automata e in lucru, la ultimul pas [5/5], antrenarea pentru punctul 513. Nu exista lucrari in asteptare.
+
+**Placa video:** testul s-a oprit la pasul 5 din 15 (pornirea GSP), cu eroarea „argument invalid: zona DMA”. Ceilalti 10 pasi au fost sariti, deci punctul 513 **nu a rulat pe placa**. Curatarea s-a facut corect.
+
+**Rapoarte:** au fost copiate pe stick si trimise in hub fara erori.
+
+**Abatere:** firul 9 a fost oprit fortat (cod -9) la secunda 118.
+
+**Cifre:** calculatorul e pornit de 2 minute. Memorie libera: 128459 MiB, folosita: aprox. 2,2 GiB. Reteaua merge la 100 Mb/s. Jurnalul nu arata inca pasi, viteza, pierderi sau temperatura pentru antrenare.
+
