@@ -1,45 +1,43 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-17 07:20 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-17 07:59 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-17 07:20, acum)
-**Acum:** lista automata ruleaza ultimul pas, [4/4] antrenare punct-513. In jurnal nu apar inca pasi, viteza, pierderi sau temperatura. Calculatorul e pornit de aproximativ 41 de minute.
+## Rezumatul lui Claude (2026-12-17 07:59, acum)
+**Acum:** calculatorul a pornit de doar 7 secunde. Lista automata ruleaza pasul 2 din 2: un test pe placa (lot 6, 400 de pasi). Jurnalul arata doar ca testul a pornit, cu cheile puse.
 
-**Testul pe placa video (nr. 2):** s-a terminat cu bine, toti cei 17 pasi au trecut (41.918 scrieri). Rapoartele au fost salvate pe stick si trimise in hub fara eroare.
+**Cifre:** inca nu exista pasi, viteza, pierderi sau temperatura, pentru ca testul abia a inceput. Memoria e aproape toata libera: 130.698 MiB liberi, nucleul foloseste circa 50 MiB. Pornirea a durat 3 secunde.
 
-**Abatere 1:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Testul a trecut totusi.
+**Restul:** reteaua merge la 100 Mb/s, iar discurile si stick-ul sunt montate. Oprirea de urgenta e activa, cu o limita de 1 ora.
 
-**Abatere 2:** firul 8 s-a oprit fortat (cod -9), fara alta explicatie in jurnal.
-
-**Memoria:** aproximativ 121 GiB libera si 6,8 GiB folosita. Reteaua e conectata la 100 Mb/s.
+**Abateri:** nu apare nicio eroare si niciun avertisment. Placa de retea a semnalat ca un pas de pornire nu s-a confirmat (LAN_INIT_DONE), dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o problema. Ultimul rand din jurnal e taiat, iar testul nu s-a terminat inca.
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 0 min, fara Claude)
+## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 2471.42 s
+pornit de 6.74 s
 $ mem
-memorie: libera 123755 MiB, folosita 7160268 KiB (heap 26381 / 6854484 KiB)
+memorie: libera 130698 MiB, folosita 51268 KiB (heap 26118 / 27708 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 18808, primite 23280
-  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000010, RDT 0000000f, TDH 00000018, TDT 00000018 (pasii de pornire: log e1000)
+  pachete trimise 81, primite 75
+  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x1fad000
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 01fad000, RDBAH 00000000, RDH 0000000b, RDT 0000000a, TDH 00000011, TDT 00000011 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261217-0638.txt); ultimul rand pornit: [4/4] antrenare punct-513
+in lucru (/usb/auto/raport-20261217-0758.txt); ultimul rand pornit: [2/2] test-placa --baza --lot-513 6 --pasi-513 400 --ecran-ab
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[2434.330] INFO  gpu: gpu0: i12-q8-matvec: TRECE
-[2434.330] INFO  gpu: gpu0: i13-strat: TRECE
-[2434.330] INFO  gpu: gpu0: i14-simbol: TRECE
-[2434.350] INFO  gpu: gpu0: bus-master-oprit: TRECE
-[2434.350] INFO  gpu: gpu0: tur-dupa: TRECE
+[   6.550] INFO  proces: firul 7 a iesit cu codul 0
+[   6.620] INFO  pe parcurs: oprire de urgenta: activa (hub live/urgenta.md, la ~2 min) · ore-max: 1 h
+[   6.800] INFO  proces: firul 9 a iesit cu codul 0
+[   6.860] INFO  net: arp primit: cerere de la x.x.x.x (xx:xx:xx:xx:xx:xx) pentru x.x.x.x
+[   6.870] INFO  auto: test-placa nr. 1: cheile sunt puse; testul pe placa porneste (I9 c135 --tablou-viteza --antrenare-mini --vram --antrenare-513 --placi3 --mm-placi --colsum-impartit --mixt-513 --mixt-513-rapid --lot-prin-ram --doua-locuri --atentie-tc
 ```
