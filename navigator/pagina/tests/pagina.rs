@@ -1617,3 +1617,119 @@ fn a_site_that_starts_without_the_network() {
         assert_eq!((kind.as_str(), log), ("page", vec!["POST navigate document false https://exemplu.ro/ a=1 0 ".to_string()]));
     });
 }
+
+/// What the page, the site or the server say about a file is checked before it is used.
+#[test]
+fn files_are_checked() {
+    run(|| {
+        const CSS: &str = "p { color: red }";
+        const JS: &str = "console.log('rulează', document.currentScript.id)";
+        const SUM: &str = "ngewhhP73WDIbgwseeu52VAAJgKdGUsu1IUQQsAm8m4=";
+        const JS_SUM: &str = "o9r8z3HoSD3XQLknVvbU0mwYmTTenjqIsWV+uSWfmqY=";
+        // (The key and the signature of WPT `subresource-integrity/signatures`, RFC 9421 B.1.4.)
+        const KEY: &str = "JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=";
+        let visit = |html: &str, policy: &str| {
+            let mut tree = Arbore::new(true);
+            tree.world.url = "https://exemplu.ro/pagina.html".into();
+            tree.world.now_ms = Some(now);
+            tree.world.all = true;
+            if !policy.is_empty() {
+                tree.world.headers = vec![("Integrity-Policy".into(), policy.into())];
+            }
+            tree.open(html);
+            let mut p = Page::new(tree, Limits::default()).expect("the prelude runs");
+            p.load();
+            let mut log = Vec::new();
+            let mut asked = String::new();
+            for _ in 0..20 {
+                log.extend(lines(&mut p).into_iter().filter(|l| !l.starts_with("http") && !l.starts_with("script not") && !l.starts_with("Integrity")));
+                let now: Vec<Request> = p.page_mut().world.requests.drain(..).collect();
+                for r in now {
+                    let mut headers = Vec::new();
+                    let body = if r.url.ends_with(".css") { CSS } else if r.url.contains("semnat") { "window.hello = `world`;" } else { JS };
+                    headers.push(("Content-Type".to_string(), if r.url.ends_with(".css") { "text/css" } else { "text/javascript" }.to_string()));
+                    headers.push(("Access-Control-Allow-Origin".into(), "*".into()));
+                    match r.url.rsplit('/').next().unwrap_or("") {
+                        "bun.js" => headers.push(("Unencoded-Digest".into(), format!("sha-256=:{JS_SUM}:"))),
+                        "schimbat.js" => headers.push(("Unencoded-Digest".into(), format!("sha-256=:{SUM}:"))),
+                        n @ ("semnat.js" | "semnat-prost.js") => {
+                            headers.push(("Unencoded-Digest".into(), "sha-256=:PZJ+9CdAAIacg7wfUe4t/RkDQJVKM0mCZ2K7qiRhHFc=:".into()));
+                            headers.push(("Signature-Input".into(), format!("s=(\"unencoded-digest\";sf); keyid=\"{KEY}\"; tag=\"ed25519-integrity\"")));
+                            let mark = if n == "semnat.js" { "c7bMDgqzbSrojbHC0ewzJBqcI7i0b/KgVFZFIOCS49mrSyxJj+Fqq0ioPySY4fvnq79rGpphAZ+9rYBW83vTCw==" } else { "d7bMDgqzbSrojbHC0ewzJBqcI7i0b/KgVFZFIOCS49mrSyxJj+Fqq0ioPySY4fvnq79rGpphAZ+9rYBW83vTCw==" };
+                            headers.push(("Signature".into(), format!("s=:{mark}:")));
+                        }
+                        _ => {}
+                    }
+                    if let Some(h) = r.headers.iter().find(|h| h.0 == "Accept-Signature") {
+                        asked = h.1.clone();
+                    }
+                    p.response(r.id, Ok(Response { status: 200, status_text: "OK".into(), headers, body: body.into() }));
+                }
+            }
+            (log, asked)
+        };
+        let tell = "onload=\"console.log(id, 'da')\" onerror=\"console.log(id, 'nu')\"";
+        let sheet = |id: &str, href: &str, sum: &str, more: &str| format!("<link rel=stylesheet id={id} href=\"{href}\" integrity=\"{sum}\" {more} {tell}>");
+        let html = sheet("a", "/x.css", &format!("sha256-{SUM}"), "") + &sheet("b", "/x.css", &format!("sha256-{JS_SUM}"), "") + &sheet("c", "/x.css", "sha256-...", "")
+            + &sheet("d", "https://alt.ro/x.css", &format!("sha256-{SUM}"), "") + &sheet("e", "https://alt.ro/x.css", &format!("sha256-{SUM}"), "crossorigin");
+        let mut log = visit(&html, "").0;
+        log.sort();
+        assert_eq!(log, ["a da", "b nu", "c da", "d nu", "e da"], "a style sheet is checked as a script is; one of another site only if it can be read");
+        let script = |id: &str, src: &str, sum: &str, more: &str| format!("<script id={id} src=\"{src}\" integrity=\"{sum}\" {more} {tell}></script>");
+        let (log, _) = visit(&(script("a", "/bun.js", "", "") + &script("b", "/schimbat.js", "", "") + &script("c", "/semnat-prost.js", "", "")), "");
+        assert_eq!(log, ["rulează a", "a da", "b nu", "c nu"], "a file that is not the one its server announced");
+        let other = "xDnP380zcL4rJ76rXYjeHlfMyPZEOqpJYjsjEppbuXE=";
+        let (log, asked) = visit(&(script("a", "/semnat.js", &format!("ed25519-{other} ed25519-{KEY}"), "") + &script("b", "/semnat.js?2", &format!("ed25519-{other}"), "") + &script("c", "/x.js", &format!("ed25519-{KEY}"), "")), "");
+        assert_eq!(log, ["a da", "b nu", "c nu"]);
+        assert_eq!(asked, format!("sig0=(\"unencoded-digest\";sf);keyid=\"{KEY}\";tag=\"ed25519-integrity\""));
+        let html = script("a", "/x.js", "", "") + &script("b", "/x.js?2", &format!("sha256-{JS_SUM}"), "") + &script("c", "/x.js?3", &format!("sha256-{JS_SUM}"), "crossorigin") + "<script>console.log('din pagină')</script>";
+        let (log, _) = visit(&html, "blocked-destinations=(script)");
+        assert_eq!(log, ["a nu", "b nu", "rulează c", "c da", "din pagină"], "a site that wants all its scripts checked");
+    });
+}
+
+/// When something is seen, how long an answer takes; what the keyboard does is the user's work.
+#[test]
+fn what_the_user_waits_for() {
+    run(|| {
+        let html = "<body style='margin: 0'><div id=gol></div><button id=b style='display: block; width: 100px; height: 30px'>Apasă</button><script>\
+            const tell = (l) => l.getEntries().forEach((e) => console.log(e.entryType, e.name, e.duration, e.interactionId > 0, e.target?.id));\
+            new PerformanceObserver(tell).observe({ type: 'event', durationThreshold: 16 });\
+            new PerformanceObserver(tell).observe({ type: 'first-input', buffered: true });\
+            new PerformanceObserver((l) => l.getEntries().forEach((e) => console.log(e.entryType, e.element.id, e.url))).observe({ type: 'largest-contentful-paint', buffered: true });\
+            b.onclick = (e) => console.log('click', e.isTrusted); console.log(performance.eventCounts.get('click'), performance.interactionCount);</script>";
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(html);
+        let mut p = Page::new(tree, Limits::default()).expect("the prelude runs");
+        p.load();
+        let first = lines(&mut p);
+        assert_eq!(first[0], "0 0");
+        p.painted(true);
+        let l = lines(&mut p);
+        assert!(l.contains(&"largest-contentful-paint b ".to_string()), "{l:?}");
+        let b = by_id(&p, "b");
+        p.mouse("down", Some(b), 5.0, 5.0, 0);
+        p.mouse("up", Some(b), 5.0, 5.0, 0);
+        p.page_mut().world.lines.clear();
+        // (The frame that shows the answer comes late.)
+        pass(200);
+        let l = lines(&mut p);
+        assert!(l.iter().any(|x| x.starts_with("event pointerdown 2") && x.ends_with("true b")), "{l:?}");
+        assert!(l.iter().any(|x| x.starts_with("event click 2") && x.ends_with("true b")), "{l:?}");
+        assert!(l.iter().any(|x| x.starts_with("event mousedown 2") && x.ends_with("false b")), "{l:?}");
+        assert_eq!(l.iter().filter(|x| x.starts_with("first-input pointerdown")).count(), 1, "{l:?}");
+        p.run_script("b.focus(); b.click()", "").unwrap();
+        p.key(true, "Enter", "Enter");
+        p.run_script("console.log(performance.eventCounts.get('click'), performance.interactionCount)", "").unwrap();
+        let l = lines(&mut p);
+        assert_eq!(l[..3], ["click false", "click true", "2 2"], "a click made by a script is not one of the user");
+        // After he has pressed something, what is drawn is no longer what he waited for.
+        p.run_script("gol.innerHTML = '<p>Un text mult mai lung decât ce era pe buton, pe un rând întreg</p>'", "").unwrap();
+        p.painted(true);
+        let l = lines(&mut p);
+        assert!(!l.iter().any(|x| x.starts_with("largest")), "{l:?}");
+    });
+}
