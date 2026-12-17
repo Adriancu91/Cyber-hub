@@ -1,1 +1,1 @@
-liber · terminat 2026-12-17 00:10 (sesiunea 467) · următorul pas: G1 din proba F; 2.4 la proba repetată
+ocupat · început 2026-12-17 09:06 · sarcina: verdictele G1 (proba F, cand-739b) și 2.4 repetată (cand-708f) · estimat gata: 10:36
