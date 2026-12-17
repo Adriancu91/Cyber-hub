@@ -1,1 +1,1 @@
-ocupat · început 2026-12-17 18:22 · sarcina: N3b, B6 — dosarele WPT nemăsurate, apoi `streams` și `html/interaction` · estimat gata: 21:12
+liber · terminat 2026-12-17 21:12 · următorul pas: N3b, B6 — întâi dosarele nemăsurate (`svg`, `html/canvas`, `content-security-policy`, `referrer-policy`, `service-workers`, lista în `pagina/PROGRES.md`), apoi `cross-origin-opener-policy` și restul pozelor
