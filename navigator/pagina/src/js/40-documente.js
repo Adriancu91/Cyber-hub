@@ -666,7 +666,7 @@ function prepareScript(s, parser, stream) {
   const wrong = () => { addTimer(() => dispatch(s, s.self, makeEvent(Event, 'error')), 0, false, []); return false; };
   let url = baseUrl(doc);
   s.byParser = parser;
-  if (src === null && X.policed && inlineStops(doc, s, 'script', text)) return false;
+  if (src === null && ((X.policed && inlineStops(doc, s, 'script', text)) || (hAttr(s.id, 'signature') !== null && inlineUnsigned(s, text)))) return false;
   if (src !== null) {
     if (map || src === '') return wrong();
     const u = hResolve(src, url, doc.charset);
@@ -678,6 +678,8 @@ function prepareScript(s, parser, stream) {
   } else if (!module) return 'now';
   const how = async || s.forceAsync ? 'async' : !parser ? 'order' : module || hAttr(s.id, 'defer') !== null ? 'defer' : 'block';
   X.scripts.add(s);
+  // (What the attribute says later does not count.)
+  if (src !== null) s.wanted = hAttr(s.id, 'integrity') ?? '';
   if (blocksRender(s) || (parser && how === 'block')) blockRender(s, doc, parser && how === 'block');
   hScript(s.id, stream && how === 'block' ? 'async' : how, doc.id, doc.view, module, src !== null, url, src === null ? text : '', src === null ? '' : hAttr(s.id, 'integrity') ?? (module ? hExpectedHash(doc.view, url) : ''));
   return how;

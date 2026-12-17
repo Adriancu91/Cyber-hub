@@ -368,7 +368,7 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
   if (oldEntry !== null && s.entry !== oldEntry && s.entry.key === oldEntry.key && oldEntry.origin !== s.entry.origin) s.entry.key = undefined;
   d.activation = { entry: s.entry, from: oldEntry === s.entry ? (f.reload ? oldEntry : null) : oldEntry, type: f.reload ? 'reload' : f.entry ? 'traverse' : oldEntry !== null && !s.hist.includes(oldEntry) ? 'replace' : 'push' };
   if (local) s.entry.policies = policies;
-  if (answer) { d.status = answer.status; d.endpoints = endpointsIn(answer.headers, address); d.noStore = /(?:^|,)\s*no-store\s*(?:,|$)/i.test(headerOf(answer.headers, 'cache-control') ?? ''); } else d.endpoints = from.endpoints;
+  if (answer) { d.status = answer.status; d.endpoints = endpointsIn(answer.headers, address); d.sumRules = sumRulesIn(answer.headers); d.noStore = /(?:^|,)\s*no-store\s*(?:,|$)/i.test(headerOf(answer.headers, 'cache-control') ?? ''); } else { d.endpoints = from.endpoints; d.sumRules = from.sumRules; }
   if (policies.length) setPolicies(d, policies);
   givePermissions(s, d, answer && !local ? answer.headers : null);
   if (inherits && d.origin !== undefined && !d.origin.startsWith('null:')) d.shares = from;
