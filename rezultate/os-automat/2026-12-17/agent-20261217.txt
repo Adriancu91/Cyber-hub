@@ -522,3 +522,23 @@ Nu apar erori sau avertismente noi.
 
 **Abateri:** nu apar erori sau avertismente, doar mesaje obisnuite. Viteza si pierderile testului nu apar in aceste randuri.
 
+2026-12-17 22:32 tura 156
+**Ce ruleaza:** lista automata e la testul 5 din 6 (proba placii video, cu 72.819 pasi programati). Nu sunt alte lucrari pornite. Calculatorul merge de aproximativ 5 ore si 28 de minute.
+
+**Placa video:** temperatura e de circa 66,7 °C, iar incarcarea e la 100% pe nucleu si 70% pe memorie. Ceasurile sunt 1920 MHz pe nucleu si 9501 MHz pe memorie, la performanta maxima (P0). Consuma circa 281 W, aproape de limita de 290 W.
+
+**Memorie si retea:** sunt folositi circa 5,2 GB si liberi circa 122,5 GB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nu apar erori si nici avertismente. Placa raporteaza un motiv de incetinire (cod 0x04) care nu e de la temperatura, probabil din cauza limitei de putere. In aceste randuri nu apar cifre de viteza sau pierderi pentru test.
+
+2026-12-17 22:41 tura 1
+**Acum:** lista automata ruleaza ultimul rand, [6/6] antrenare punct-513. Calculatorul e pornit de circa 5 ore si 37 de minute. Pentru antrenare nu apar inca pasi, viteza sau pierderi in jurnal.
+
+**Testul placii video (nr. 1):** toti cei 17 pasi au trecut, cu 5.863.417 scrieri. Cele 16 simboluri calculate pe placa au fost comparate cu procesorul. Raportul a fost copiat pe stick si trimis in hub fara erori.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden.
+- Firul 9 s-a oprit fortat (cod -9).
+
+**Memorie:** aproape 123 GiB libera, aproximativ 5 GiB folosita. Temperatura nu apare in datele primite.
+
