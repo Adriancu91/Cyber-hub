@@ -825,15 +825,14 @@ impl Pagina for Arbore {
     fn parse_fragment(&mut self, context: Node, html: &str) -> Node {
         let doc = self.owner_document(context);
         let frag = self.new_node(doc, NewNode::Fragment);
-        let ctx = (self.namespace(context).to_string(), self.local_name(context).to_string());
-        let mut p = html::Parser::new(html, doc, Some((frag, ctx)));
+        let mut p = html::fragment(self, html, context, frag);
         while let ParserStop::Script(_) = p.run(self) {}
         frag
     }
 
     fn parse_document(&mut self, doc: Node, text: &str) -> Result<(), String> {
         if self.is_html_document(doc) {
-            let mut p = html::Parser::new(text, doc, None);
+            let mut p = html::Parser::new(text, doc, None).without_scripts();
             while let ParserStop::Script(_) = p.run(self) {}
             Ok(())
         } else {
