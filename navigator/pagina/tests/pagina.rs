@@ -1805,3 +1805,20 @@ fn a_site_that_is_forgotten() {
         assert_eq!(lines(&mut p), ["visible false", "cadru"]);
     });
 }
+
+/// A job that runs between two listeners: what native code (`flatMap`, `map`, `sort`) is working on there must not be taken away
+/// by the collector. (It was, until 17 Dec 2026.)
+#[test]
+fn the_collector_between_listeners() {
+    run(|| {
+        let mut p = open("<button id=b>b</button><script>\
+            const heap = () => { let a; for (let i = 0; i < 300; i++) a = { i, l: [i, { i }] }; return a.i; };\
+            const work = () => { const r = Array.from({ length: 600 }, (x, i) => i).flatMap((i) => { heap(); return [i, { i }]; }), m = r.map((x) => { heap(); return typeof x; });\
+              console.log(Array.isArray(r), r.length, r[0], r[1]?.i, r[1199]?.i, Array.isArray(m), m.length, m[0], m[1199]); };\
+            addEventListener('click', () => { Promise.resolve().then(work); }); addEventListener('click', () => console.log('al doilea'));</script>");
+        let b = by_id(&p, "b");
+        p.mouse("down", Some(b), 5.0, 5.0, 0);
+        p.mouse("up", Some(b), 5.0, 5.0, 0);
+        assert_eq!(lines(&mut p), ["true 1200 0 0 599 true 1200 number object", "al doilea"]);
+    });
+}

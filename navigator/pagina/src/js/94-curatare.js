@@ -36,7 +36,7 @@ S(win).api.reload = () => reloadPage();
 // ---- is the page seen?
 
 /** Is the tab of this window behind others, or the window small? (`Page::visible`) */
-const outOfSight = (w) => S(w).dead || !!S(w).gone || !!tabOf(w).hidden;
+const outOfSight = (w) => S(w).dead || !!S(w).gone || !!tabOf(w)?.hidden;
 const visibilityOf = (d) => (!d.view || outOfSight(d.view) ? 'hidden' : 'visible');
 class VisibilityStateEntry extends PerformanceEntry { constructor() { illegal(); } }
 if (!frame?.worker) idl(VisibilityStateEntry);
