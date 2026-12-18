@@ -146,3 +146,34 @@ Consuma aproximativ 282 W din limita de 290 W. De aceea isi reduce putin viteza 
 Memoria calculatorului: aproximativ 5,2 GiB folosita si 122,5 GiB libera. Calculatorul este pornit de circa 2 h 38 min, iar reteaua merge.
 Nu apar erori sau avertismente.
 
+2026-12-18 18:27 tura 81
+**Ruleaza acum:** lista automata, pasul 5 din 6. E testul pe placa video ("test-placa"), programat pentru 72.819 pasi. Raportul se scrie in /usb/auto/raport-20261218-1539.txt.
+
+**Calculatorul** e pornit de aproximativ 2 ore si 48 de minute. Memorie libera: circa 125 GB, folosita: circa 5,4 GB. Reteaua e conectata la 100 Mb/s. Nu e nicio lucrare in coada.
+
+**In jurnal** apar doar mesaje informative de la placa video: acelasi ciclu de scrieri se repeta la cateva sutimi de secunda. Nu apare nicio eroare si niciun avertisment.
+
+**Lipsesc din date:** pasul curent, viteza, pierderile si temperatura. Testul nu s-a terminat inca.
+
+2026-12-18 18:37 tura 86
+**Acum ruleaza** testul automat 5 din 6 pe placa video (72.819 pasi planificati, lot 6). Calculatorul e pornit de aproape 3 ore, iar alte lucrari nu sunt in coada.
+
+**Placa video:** lucreaza la 100%, cu memoria incarcata 70%, si e la performanta maxima. Are 66,7 °C, nucleul merge la 1905 MHz, iar memoria la 9501 MHz.
+
+**Putere:** consuma 279 W din limita de 290 W (96%). Placa raporteaza un motiv de incetinire (cod 0x4) care nu tine de temperatura.
+
+**Memoria calculatorului:** sunt folositi aproximativ 5,2 GB si liberi aproximativ 122 GB.
+
+**Abateri:** nu apare nicio eroare sau avertisment. In aceste randuri nu se vad inca pasii facuti, viteza sau pierderile testului. Reteaua merge normal (100 Mb/s).
+
+2026-12-18 18:48 tura 91
+Ruleaza lista automata, la pasul 5 din 6: un test pe placa video care are de facut 72.819 pasi, in loturi de 6. Raportul se scrie in /usb/auto/raport-20261218-1539.txt.
+
+Calculatorul e pornit de aproximativ 3 ore si 9 minute. Memoria e in regula: sunt folositi cam 5,2 GB si mai sunt liberi aproape 122 GB.
+
+Reteaua merge la 100 Mb/s: s-au trimis 9.127 pachete si s-au primit 21.465. Nu e pornita nicio lucrare separata.
+
+Jurnalul arata doar placa video lucrand normal, cu aceleasi operatii repetate. Nu apare nicio eroare sau avertisment.
+
+Datele primite nu contin cati pasi s-au facut, viteza, pierderile sau temperatura.
+
