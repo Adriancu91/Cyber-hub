@@ -1379,6 +1379,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                     V::Undefined
                 }
                 "ratio" => V::Number(p.pixel_ratio()),
+                "touch" => V::Bool(p.has_touch()),
                 "picker" | "ask" | "print" | "letter" | "pip?" | "pip" | "unnotify" | "badge" | "front" | "password" | "privacy" | "askPermission" => ask(p, a),
                 "share" => V::Bool(p.share(text(a, 1), text(a, 2), text(a, 3), num(a, 4) as u32)),
                 "highlights" => {

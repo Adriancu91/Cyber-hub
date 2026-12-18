@@ -32,8 +32,11 @@ const TouchEvent = eventClass('TouchEvent', UIEvent, [['touches', 'touches', nul
 for (const k of ['touches', 'targetTouches', 'changedTouches']) {
   oDefine(TouchEvent.prototype, k, { ...oGetDesc({ get [k]() { const s = S(this); return (s[k] ??= CONVERT.touches([])); } }, k), enumerable: true, configurable: true });
 }
-EVENT_INTERFACES.touchevent = TouchEvent;
-handlerAccessors(win, ['touchstart', 'touchend', 'touchmove', 'touchcancel']);
+if (hasTouch) EVENT_INTERFACES.touchevent = TouchEvent;
+// (Sites take a page for one of a phone when these are there: only with a screen that feels fingers.)
+if (hasTouch) handlerAccessors(win, ['touchstart', 'touchend', 'touchmove', 'touchcancel']);
+else for (const C of [HTMLElement, win.SVGElement, win.MathMLElement, Document]) if (C) for (const k of ['touchstart', 'touchend', 'touchmove', 'touchcancel']) delete C.prototype[`on${k}`];
+if (!hasTouch) for (const k of ['touchstart', 'touchend', 'touchmove', 'touchcancel']) for (let o = win; o && o !== Object.prototype; o = Object.getPrototypeOf(o)) if (Object.hasOwn(o, `on${k}`)) delete o[`on${k}`];
 
 // ---- pointers (Pointer Events 3). `X.pointers`: number → { id, kind, primary, x, y, buttons, hold: the element that is to have
 // it ("pending pointer capture"), held: the one that has it now, quiet: the page wants no mouse events for this press, over:
@@ -185,7 +188,7 @@ function inputMouse(type, node, x, y, button) {
     // (What a label is for looks pressed with it.)
     hFull('pressed', ...p.downs.get(button).filter((n) => S(n).k === ELEMENT).flatMap((n) => { const c = S(n).local === 'label' && S(n).ns === HTML ? n.control : null; return c ? [S(n).id, S(c).id] : [S(n).id]; }));
     const go = p.quiet || sendInput(MouseEvent, 'mousedown', t, at.x, at.y, { button, detail: clicked.count });
-    if (!p.quiet && go && button === 0) { focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) { pickLine(t, at.y); pressList(t); if (!pressForDrag(t, at.x, at.y)) pickText('down', t, at.x, at.y, clicked.count); } }
+    if (!p.quiet && go && button === 0) { const field = isTextField(S(t)) && docState(S(t)).active !== S(t) ? S(t) : null, was = field ? selectionOf(field).join() : ''; focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) { pickLine(t, at.y); pressList(t); if ((field === null || selectionOf(field).join() === was) && !pressForDrag(t, at.x, at.y)) pickText('down', t, at.x, at.y, clicked.count); } }
     return go;
   }
   p.buttons &= ~bit;

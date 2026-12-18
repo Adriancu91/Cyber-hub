@@ -549,6 +549,7 @@ fn one(t: &str) {
     let mut tree = Arbore::new(!xml);
     tree.world.url = address;
     tree.world.now_ms = Some(now);
+    tree.world.touch = true;
     tree.world.jar = Some(with_jar);
     tree.world.tabs = Some(Vec::new());
     tree.world.all = server();

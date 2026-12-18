@@ -250,7 +250,8 @@ fn weigh(text: &str, way: &Way) -> i32 {
                     // written as one sees them, from left to right.
                     let backwards = way.name == "ISO-8859-8";
                     let (end, begin) = (letter(prev) && !letter(next), !letter(prev) && letter(next));
-                    sum += if (if backwards { begin } else { end }) { 3 } else { -6 };
+                    let right = if backwards { begin } else { end };
+                    sum += if right { 3 } else { -6 };
                 }
             }
             Thai => {
@@ -340,7 +341,9 @@ pub fn guess(b: &[u8], host: &str) -> &'static str {
         if n > 0 && (w.tongue == country || w.tongue == "dk" && country == "no" || w.tongue == "de" && matches!(country, "at" | "ch") || w.tongue == "pt" && country == "br" || w.tongue == "eg" && matches!(country, "sa" | "ae" | "iq" | "ma")) {
             n += 2 + n / 8;
         }
-        if (n > 0 || w.name == "windows-1252") && n > most + if w.name != best && best == "windows-1252" { 1 } else { 0 } {
+        // (One letter alone is no language.)
+        let least = if w.tongue == country { 0 } else { 3 };
+        if (n > least || w.name == "windows-1252") && n > most + if w.name != best && best == "windows-1252" { 1 } else { 0 } {
             (best, most) = (w.name, n);
         }
     }

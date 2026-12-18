@@ -583,6 +583,11 @@ pub trait Pagina {
     fn share(&mut self, _title: &str, _text: &str, _url: &str, _files: u32) -> bool {
         false
     }
+    /// Does the screen feel fingers? Asked once, for each page. With `true` sites use what they have made for phones (and some leave the
+    /// mouse aside), so say it only where there is such a screen.
+    fn has_touch(&self) -> bool {
+        false
+    }
     /// How many points of the screen make one `px`, with what the user has enlarged: 1, 1.25, 2 … (`devicePixelRatio`; pages take larger
     /// pictures by it). When it changes: `Page::resized`.
     fn pixel_ratio(&self) -> f64 {

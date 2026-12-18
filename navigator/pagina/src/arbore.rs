@@ -77,6 +77,7 @@ pub struct World {
     /// What the user answers, in order (no more answers = "Cancel"), and what he was asked.
     pub answers: alloc::collections::VecDeque<String>,
     pub asked: Vec<String>,
+    pub touch: bool,
     /// `Pagina::pixel_ratio`; 0 = 1.
     pub ratio: f64,
     /// Sites may have service workers.
@@ -613,6 +614,9 @@ impl Pagina for Arbore {
     }
     fn share(&mut self, _title: &str, _text: &str, _url: &str, _files: u32) -> bool {
         true
+    }
+    fn has_touch(&self) -> bool {
+        self.world.touch
     }
     fn pixel_ratio(&self) -> f64 {
         if self.world.ratio > 0.0 { self.world.ratio } else { 1.0 }

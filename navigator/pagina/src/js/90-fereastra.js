@@ -478,7 +478,7 @@ class Navigator {
   get appName() { return 'Netscape'; } get appCodeName() { return 'Mozilla'; } get product() { return 'Gecko'; } get productSub() { return '20030107'; }
   get platform() { return 'CyberUniverse x86_64'; } get vendor() { return ''; } get vendorSub() { return ''; }
   get language() { return 'ro-RO'; } get languages() { return S(this).languages; }
-  get onLine() { S(this); return !X.offline; } get cookieEnabled() { return true; } get hardwareConcurrency() { return 4; } get maxTouchPoints() { return 0; } get webdriver() { return false; }
+  get onLine() { S(this); return !X.offline; } get cookieEnabled() { return true; } get hardwareConcurrency() { return 4; } get maxTouchPoints() { S(this); return hasTouch ? 5 : 0; } get webdriver() { return false; }
   get plugins() { return S(this).plugins; } get mimeTypes() { return S(this).mimeTypes; }
   get pdfViewerEnabled() { return false; } get doNotTrack() { return null; }
   get permissions() { return permissions; } get userActivation() { return userActivation; }

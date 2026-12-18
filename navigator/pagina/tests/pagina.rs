@@ -2675,3 +2675,41 @@ fn writing_as_editors_do() {
         assert_eq!(said(&mut p, "t"), "😀ă 3 3 none");
     });
 }
+
+/// What libraries go by: `which` of the mouse, and no signs of a phone where the screen does not feel fingers.
+#[test]
+fn signs_that_libraries_go_by() {
+    run(|| {
+        let mut p = styled(
+            "<p id=p>x</p><script>for (const t of ['mousemove', 'mousedown', 'mouseup', 'contextmenu']) p.addEventListener(t, (e) => console.log(t, e.which));\
+             let t = ''; try { document.createEvent('TouchEvent') } catch (e) { t = e.name } console.log('ontouchstart' in window, 'ontouchstart' in document.documentElement, navigator.maxTouchPoints, t, new MouseEvent('mousemove', { button: 2 }).which)</script>",
+        );
+        let n = by_id(&p, "p");
+        p.mouse("move", Some(n), 1.0, 1.0, 0);
+        p.mouse("down", Some(n), 1.0, 1.0, 0);
+        p.mouse("move", Some(n), 2.0, 1.0, 0);
+        p.mouse("up", Some(n), 2.0, 1.0, 0);
+        p.mouse("down", Some(n), 2.0, 1.0, 2);
+        p.mouse("move", Some(n), 3.0, 1.0, 0);
+        p.mouse("up", Some(n), 3.0, 1.0, 2);
+        assert_eq!(lines(&mut p), ["false false 0 NotSupportedError 3", "mousemove 0", "mousedown 1", "mousemove 1", "mouseup 1", "mousedown 3", "mousemove 3", "mouseup 3", "contextmenu 3"]);
+    });
+}
+
+/// A field that selects its text when it gets the focus keeps it so after the press that gave it the focus.
+#[test]
+fn a_field_that_selects_itself() {
+    run(|| {
+        let mut p = laid(&format!("{FIELD}<input id=a value='unu doi' onfocus='this.select()'>"));
+        let a = by_id(&p, "a");
+        let go = |p: &mut Page<Arbore>| {
+            p.mouse("down", Some(a), 20.0, 10.0, 0);
+            p.mouse("up", Some(a), 20.0, 10.0, 0);
+            pass(1000);
+            said(p, "a")
+        };
+        assert_eq!(go(&mut p), "unu doi 0 7 none");
+        // (The next one finds the focus there.)
+        assert_eq!(go(&mut p), "unu doi 2 2 none");
+    });
+}
