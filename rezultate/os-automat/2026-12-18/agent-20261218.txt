@@ -177,3 +177,28 @@ Jurnalul arata doar placa video lucrand normal, cu aceleasi operatii repetate. N
 
 Datele primite nu contin cati pasi s-au facut, viteza, pierderile sau temperatura.
 
+2026-12-18 18:58 tura 96
+**Acum ruleaza:** testul automat 5 din 6 (test-placa, varianta cu adunare pe loturi), configurat pentru 72.819 pasi. Raportul se scrie in /usb/auto/raport-20261218-1539.txt. Nu e nicio lucrare in coada.
+
+**Cifre:** calculatorul e pornit de aproximativ 3 ore si 20 de minute. Memoria e ocupata cam 5,2 GB, iar liberi sunt circa 122 GB. Reteaua merge (100 Mb/s), cu 9.689 pachete trimise si 22.916 primite. Jurnalul nu arata inca pasul curent, viteza, pierderile sau temperatura.
+
+**Abateri:** niciuna. Jurnalul contine doar mesaje obisnuite: placa video primeste comenzi intr-o bucla care se repeta regulat. Nota „scriere fara recitire” e marcata ca normala, iar testul e inca in desfasurare.
+
+2026-12-18 19:09 tura 101
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video (test-placa, tinta 72.819 pasi, loturi de 513). Raportul se scrie in /usb/auto/raport-20261218-1539.txt. Nu e nicio alta lucrare in /usb/lucrari.
+
+**Cifre:** jurnalul nou nu arata cati pasi s-au facut, viteza, pierderile sau temperatura. Contin doar scrieri repetate in registrele placii video, adica testul trimite lucru la placa.
+
+**Sistem:** pornit de aproximativ 3 ore si 30 de minute. Memorie libera: circa 122 GiB. Folosita: circa 5,2 GiB, din care heap-ul ocupa circa 354 MiB din 4,75 GiB. Reteaua e conectata (100 Mb/s): 10.157 pachete trimise si 24.314 primite.
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Nota „soneria canalului (I10): scriere fara recitire” apare la fiecare ciclu si e doar o mentiune. Testul 5/6 nu s-a terminat inca.
+
+2026-12-18 19:19 tura 106
+**Ruleaza acum:** lista automata, pasul 5 din 6, un test pe placa video (72819 pasi programati). Calculatorul e pornit de aproximativ 3 ore si 41 de minute.
+
+**Cifre de la placa video:** 66 °C, nucleu la 1920 MHz, memorie la 9501 MHz, incarcare 100% nucleu si 76% memorie. Consuma 280 W, iar limita e 290 W.
+
+**Memoria calculatorului:** aproximativ 5,2 GB folositi, aproximativ 122 GB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza o incetinire (cod 0x4), dar nu din cauza temperaturii; probabil e legata de apropierea de limita de putere. In aceste randuri nu apar progresul, viteza sau pierderile testului, iar testul e inca neterminat.
+
