@@ -339,3 +339,12 @@ Calculatorul e pornit de aproximativ 32 de minute. Memoria e aproape toata liber
 Reteaua merge: legatura activa la 100 Mb/s, 1572 de pachete trimise si 3827 primite. Nu e nicio lucrare in asteptare.
 In jurnal nu sunt erori. Programul gh-ia a cerut cheia de GitHub (lucru obisnuit), iar un proces s-a incheiat normal (codul 0).
 
+2026-12-18 22:09 tura 1
+**Acum ruleaza** lista automata, pasul 3 din 3: verificarea modelului 513 (salvat la pasul 66474) pe cele 3 seturi de validare. Rezultatul nu a aparut inca in jurnal.
+
+**Cifre:** pornit de circa 41 de minute; memorie libera aproape 128 GiB, folosita doar circa 42 MiB. Reteaua merge (100 Mb/s). Lipsesc din date pasii, viteza, pierderile si temperatura.
+
+**Abatere:** firul 9 s-a oprit cu codul -9, adica a fost oprit fortat, nu s-a terminat normal. Firul 10 s-a incheiat corect chiar inainte.
+
+**Restul e normal:** gh-ia verifica GitHub la fiecare 2 minute si iese fara erori. Nu sunt lucrari in asteptare.
+
