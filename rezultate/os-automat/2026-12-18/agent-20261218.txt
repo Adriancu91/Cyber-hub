@@ -7,3 +7,27 @@
 
 **Abateri:** nicio eroare sau avertisment. La pornirea placii de retea a lipsit un semnal de confirmare (LAN_INIT_DONE), dar legatura functioneaza. Cititorul de carduri e gol, asta nu e o eroare.
 
+2026-12-18 15:49 tura 6
+**Ce ruleaza:** lista automata e la testul 5 din 6 (test pe placa video, planificat la 72.819 pasi). Raportul se scrie in /usb/auto/raport-20261218-1539.txt. Nu e nicio alta lucrare in curs.
+
+**Cifre:** calculatorul e pornit de aproximativ 11 minute. Memorie folosita: aproximativ 5,2 GB, libera aproximativ 122 GB (heap 7% plin). Reteaua merge la 100 Mb/s. Jurnalul nu arata inca pasii parcursi, viteza, pierderile sau temperatura.
+
+**Jurnal:** doar mesaje normale de la placa video, aceleasi scrieri repetate la cateva sutimi de secunda. Nu apar erori sau avertismente. Testul inca ruleaza.
+
+2026-12-18 16:00 tura 11
+**Ce ruleaza:** lista automata e la testul 5 din 6 (test-placa, adunare q8, 72819 pasi planificati). Calculatorul e pornit de aproximativ 21 de minute. Nu exista lucrari in /usb/lucrari.
+
+**Placa video:** temperatura e 67,8 °C, nucleul merge la 1905 MHz, iar memoria la 9501 MHz. Incarcarea e de 99% pe nucleu si 72% pe memorie, in starea de performanta maxima (P0).
+
+**Putere:** placa consuma 281,5 W, aproape de limita de 290 W. Exista o incetinire cu codul 0x4, care nu e termica. Toate sectiunile au fost citite fara blocaje.
+
+**Memoria calculatorului:** sunt folositi 5,2 GiB si liberi aproximativ 122,5 GiB.
+
+**Abateri:** nu apar erori sau avertismente. In aceste randuri nu apar pasul curent, viteza sau pierderile testului. Reteaua e conectata la 100 Mb/s.
+
+2026-12-18 16:10 tura 16
+**Ce ruleaza:** lista automata e la testul 5 din 6 (`test-placa`, lot 6, 72.819 pasi). Raportul se scrie in `/usb/auto/raport-20261218-1539.txt`. Calculatorul e pornit de aproximativ 32 de minute.
+**Placa video:** 67,8 °C, incarcare 99%, nucleu la 1935 MHz, memorie la 9501 MHz, stare P0. Consuma 280,5 W din limita de 290 W.
+**Memorie:** libera aproximativ 122,5 GiB, folosita aproximativ 5,2 GiB (heap aproximativ 353 MiB din 4,75 GiB). Reteaua e conectata la 100 Mb/s.
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza o incetinire (cod 0x4), dar nu din cauza temperaturii. In randurile noi nu apar inca pasul curent, viteza sau pierderile testului.
+
