@@ -325,6 +325,7 @@ function fieldMoved(s) {
   addTimer(() => { s.moveTold = false; if (connected(s)) dispatch(s, s.self, makeEvent(Event, 'selectionchange', { bubbles: true, composed: true })); }, 0, false, []);
 }
 function setSelection(s, a, b, dir) {
+  s.picks = (s.picks ?? 0) + 1;
   const n = s.self.value.length, end = Math.min(b, n), start = Math.min(a, end), d = dir === 'forward' || dir === 'backward' ? dir : 'none', old = selectionOf(s);
   s.selection = [start, end, d];
   s.selection.of = s.self.value;

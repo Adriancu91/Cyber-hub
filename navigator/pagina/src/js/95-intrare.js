@@ -188,7 +188,7 @@ function inputMouse(type, node, x, y, button) {
     // (What a label is for looks pressed with it.)
     hFull('pressed', ...p.downs.get(button).filter((n) => S(n).k === ELEMENT).flatMap((n) => { const c = S(n).local === 'label' && S(n).ns === HTML ? n.control : null; return c ? [S(n).id, S(c).id] : [S(n).id]; }));
     const go = p.quiet || sendInput(MouseEvent, 'mousedown', t, at.x, at.y, { button, detail: clicked.count });
-    if (!p.quiet && go && button === 0) { const field = isTextField(S(t)) && docState(S(t)).active !== S(t) ? S(t) : null, was = field ? selectionOf(field).join() : ''; focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) { pickLine(t, at.y); pressList(t); if ((field === null || selectionOf(field).join() === was) && !pressForDrag(t, at.x, at.y)) pickText('down', t, at.x, at.y, clicked.count); } }
+    if (!p.quiet && go && button === 0) { const field = isTextField(S(t)) && docState(S(t)).active !== S(t) ? S(t) : null, was = field?.picks; focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) { pickLine(t, at.y); pressList(t); if ((field === null || field.picks === was) && !pressForDrag(t, at.x, at.y)) pickText('down', t, at.x, at.y, clicked.count); } }
     return go;
   }
   p.buttons &= ~bit;

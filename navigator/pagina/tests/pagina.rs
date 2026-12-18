@@ -2711,5 +2711,8 @@ fn a_field_that_selects_itself() {
         assert_eq!(go(&mut p), "unu doi 0 7 none");
         // (The next one finds the focus there.)
         assert_eq!(go(&mut p), "unu doi 3 3 none");
+        // (All of it was selected already, and the page asks for the same again.)
+        p.run_script("a.select(); a.blur()", "t").unwrap();
+        assert_eq!(go(&mut p), "unu doi 0 7 none");
     });
 }
