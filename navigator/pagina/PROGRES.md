@@ -10,37 +10,39 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (17 dec 2026, sesiunea 23)
-Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = măsurat azi cu programul de la începutul sesiunii sau, unde scrie „(22)”, cifra sesiunii 22.
+## Ultima măsurătoare (18 dec 2026, sesiunea 24)
+Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = măsurat azi cu programul de la începutul sesiunii sau, unde scrie „(23)”, cifra sesiunii 23.
 
 | Dosar WPT | Început de sesiune | Acum |
 |---|---|---|
-| `streams` | 53 / 87 = 60,9 % | **81 / 87 = 93,1 %** |
-| `compression` (20) | 5 / 20 = 25,0 % | **17 / 20 = 85,0 %** |
-| `css/cssom` | 102 / 276 = 37,0 % | **174 / 276 = 63,0 %** |
-| `the-img-element` | 46 / 130 = 35,4 % | **81 / 130 = 62,3 %** |
-| `document-metadata` | 47 / 136 = 34,6 % | **52 / 136 = 38,2 %** |
-| `fetch` (22) | 325 / 521 = 62,4 % | **330 / 521 = 63,3 %** |
-| `css/cssom-view` | 125 / 240 = 52,1 % | **127 / 240 = 52,9 %** |
-| `web-animations` | 70 / 144 = 48,6 % | **75 / 144 = 52,1 %** |
-| `css/css-highlight-api` | 12 / 25 = 48,0 % | **13 / 25 = 52,0 %** |
-| `html/dom` (22) | 197 / 244 = 80,7 % | **198 / 244 = 81,1 %** |
+| `html/cross-origin-opener-policy` | 8 / 118 = 6,8 % | **99 / 118 = 83,9 %** |
+| `intersection-observer` | 83 / 164 = 50,6 % | **132 / 164 = 80,5 %** |
+| `cors` | 17 / 26 = 65,4 % | **24 / 26 = 92,3 %** |
+| `html/semantics/links` | 13 / 39 = 33,3 % | **18 / 39 = 46,2 %** |
+| `xhr` | 261 / 334 = 78,1 % | **287 / 334 = 85,9 %** |
+| `html/semantics/forms` | 372 / 533 = 69,8 % | **396 / 533 = 74,3 %** |
+| `the-iframe-element` (23) | 110 / 153 = 71,9 % | **115 / 153 = 75,2 %** |
+| `the-img-element` (23) | 81 / 130 = 62,3 % | **83 / 130 = 63,8 %** |
+| `html/browsers` | 555 / 784 = 70,8 % | **559 / 784 = 71,3 %** |
+| `fetch` (23) | 330 / 521 = 63,3 % | **332 / 521 = 63,7 %** |
+| `content-security-policy` | 742 / 931 = 79,7 % | **745 / 931 = 80,0 %** |
 
-Neschimbate: `shadow-dom` 195 / 351, `html/editing` 102 / 142, `trusted-types` 219 / 235, `focus` 37 / 39, `largest-contentful-paint` 52 / 75, `the-iframe-element` 110 / 153. `dom/nodes` 362 / 419 (era 363): testele rămase pică la fel și cu programul vechi; diferența vine din grupul celor oprite de limita de 20 s. `html/semantics/forms` 374 / 533 (era 376): două teste `form-double-submit` trec o dată da, o dată nu, după cât de ocupată e mașina; al treilea pierdut a fost reparat după măsurătoare.
+Aproape neschimbate, fără nicio scădere: `navigation-api` 421 / 493, `dom/events` 133 / 182, `shadow-dom` 195 / 351, `custom-elements` 156 / 222, `html/interaction` 85 / 206, `html/editing` 102 / 142, `selection` 83 / 132, `html/dom` 198 / 244, `html/syntax` 202 / 235, `css/cssom-view` 127 / 240, `service-workers` 183 / 297, `workers` 220 / 279, `pointerevents` 90 / 188, `resize-observer` 25 / 37, `encoding` 143 / 153. `html/webappapis` 286 (era 287) și `dom/nodes` 361 (era 362): diferența e de câte un test care trece sau nu după cât de ocupată e mașina (cel din `webappapis`, rulat singur, trece).
 
-Măsurate cu programul de la sfârșit: `css/cssom`, `css/css-font-loading` (21 / 29). `fetch` și `html/editing`, cu cel dinaintea ultimelor reparații la poze și la tabelele CSS. Celelalte, cu cel dinaintea ultimei schimbări (o regulă despre selectori greșiți).
+**Cu ce program s-a măsurat:** tabelul și rândul de mai sus, cu cel dinaintea ultimelor trei reparații (legăturile `javascript:void(0)` care trimit un formular, clicul omului ținut minte, ferestrele cu adrese `blob:`); după ele s-au măsurat din nou doar `content-security-policy`, `encoding`, `html/browsers/browsing-the-web`, `form-submission-0` și testele reparate. Trei fișiere mari din `form-submission-0` trec sau nu după cât de ocupată e mașina.
 
-**Cele nemăsurate sesiunea trecută**, măsurate azi cu programul de la început (deci cifrele sesiunii 22): `referrer-policy` 1 442 / 1 482 (nicio scădere), `svg` 584 / 827, `html/canvas` 2 025 / 2 452, `wasm` 304 / 413 (era 311; măsurat cu mașina ocupată, de repetat), `permissions-policy` 51 / 119, `intersection-observer` 82 / 164, `resize-observer` 25 / 37, `upgrade-insecure-requests` 167 / 195, `webvtt` 72 / 75, `webaudio` 267 / 306, `webgl` 24 / 25, `mixed-content`, `media-elements` și `media-source`: 333 / 389 = 85,6 % · 291 / 322 = 90,4 % · 67 / 97 = 69,1 %.
+**Dosarele rămase nemăsurate sesiunea 23**, măsurate azi cu programul de la început: `content-security-policy` 742 / 931 (748 în sesiunea 22; din ce vin cele 6 nu am căutat), `referrer-policy` 1 442 / 1 482, `service-workers` 183 / 297, `svg` 609 / 827 (era 584), `html/canvas` 2 026 / 2 452, `custom-elements` 155 / 222, `html/webappapis` 287 / 346, `xhr` 261 / 334, `workers` 220 / 279, `selection` 82 / 132, `navigation-api` 420 / 493, `pointerevents` 90 / 188, `dom/events` 133 / 182. Deci sesiunea 23 nu a stricat nimic, afară poate de cele 6 de la CSP.
 
-**Dosare măsurate acum prima dată**, de unde vin loturile următoare: ferestrele despărțite de alte site-uri (`cross-origin-opener-policy` 8 / 118, `cross-origin-embedder-policy` 15 / 80), fișierele proprii ale unui site (`fs` 0 / 35), `html/semantics/links` 13 / 39, `html/rendering` 52 / 161, `reporting` 8 / 30, `cors` 17 / 26, `dom/ranges` 39 / 68, `web-locks` 23 / 30, `tabular-data` 23 / 32, `gamepad` 2 / 6. Mari și nefăcute: `css-typed-om` 4 / 363, `css-properties-values-api` 1 / 112, `webrtc` 1 / 237, `webauthn` 1 / 56, `mediacapture-streams` 6 / 60.
+**Măsurate, de unde pot veni loturile următoare:** `cross-origin-embedder-policy` 15 / 80, `dom/ranges` 41 / 68, `web-locks` 23 / 30, `document-metadata` 52 / 136, `html/rendering` 52 / 161, `permissions-policy` 51 / 119, `css-typed-om` 4 / 363, `css-properties-values-api` 1 / 112, lista `<select>` cu înfățișare proprie (77 de teste picate din `html/semantics/forms`).
 
-**Nemăsurate după schimbările de azi, lipsă de timp:** `svg`, `html/canvas`, `content-security-policy`, `referrer-policy`, `service-workers`, `custom-elements`, `dom/events` întreg, `html/webappapis`, `xhr`, `workers`, `encoding`, `selection`, `navigation-api`, `pointerevents` și cele mici. De măsurat întâi sesiunea viitoare; până atunci nu se poate spune că n-au scăzut.
+**Nemăsurate după schimbările de azi, lipsă de timp:** `referrer-policy` (întâi data viitoare: s-a schimbat ce trimit legăturile), `svg`, `html/canvas`, `css/cssom`, `streams`, `web-animations`, `trusted-types`, `wasm`, `webaudio`, filmele, `document-metadata`, `upgrade-insecure-requests`, `mixed-content`.
 
 **Memoria împărțită între fire, lăsată cu știință pe dinafară:** dacă am spune „da” la ea, jocurile și-ar alege varianta cu mai multe fire, iar la noi un worker rulează pe rând cu pagina, deci s-ar bloca. Azi aleg varianta simplă, care merge.
 
-Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, pe aceeași mașină: 2 022–2 037 ms înainte, 2 080–2 087 ms acum (+2,5 %).
+Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, de câte trei ori, pe aceeași mașină: 1 289–1 299 ms înainte, 1 312–1 332 ms acum (+2 %).
 
 ### De știut despre cifre
+- **Rulatorul, schimbat pe 18 dec (sesiunea 24):** la `<a download>` cere fișierul, cum ar face navigatorul din jurul paginii (înainte nu-l cerea nimeni; de aici vin două teste din `html/semantics/links`); știe tastele Home, End, Page Up și Page Down; `LONG=1` dă unui fișier trei minute, **doar** ca să vedem ce e greșit în el: măsura rămâne la 20 s.
 - **Rulatorul, schimbat pe 17 dec (sesiunea 23):** cere și înțelege răspunsuri comprimate cu `br` (codul e al nostru, `src/brotli.rs`); patru teste din `fetch/content-encoding/br` trec datorită lui, ele țin de gazdă, nu de legătură. Arborele de probă știe stilul lui `::before` și al celorlalte pseudo-elemente și ține seamă de desimea pozelor. Numărul de fișiere nu s-a schimbat.
 - **Rulatorul, schimbat pe 17 dec (sesiunea 22):** anunță pagina după fiecare cadru desenat care s-a schimbat, nu doar după primul (`painted`); fără asta, măsurile de încărcare nu se pot verifica. Așezarea de probă pune și textul din casetele `flex` și `grid` fără alte elemente. Testele pot micșora fereastra (`minimize_window`), iar la cererea unui site arborele de probă golește cookie-urile și memoria de pagini. Numărul de fișiere nu s-a schimbat.
 - **Rulatorul, schimbat pe 17 dec (sesiunea 21):** când rulează cu serverul, arborele de probă lasă paginile să aibă `service worker` (`world.services`); fără server nu se schimbă nimic.

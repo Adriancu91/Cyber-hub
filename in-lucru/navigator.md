@@ -1,1 +1,1 @@
-ocupat · început 2026-12-18 00:21 · sarcina: N3b, B6 — dosarele nemăsurate, apoi ferestrele despărțite de alte site-uri (cross-origin-opener-policy) · estimat gata: 03:11
+liber · terminat 2026-12-18 03:14 · următorul pas: N3b, B6 — întâi dosarele nemăsurate (`referrer-policy`, `svg`, `html/canvas`, `css/cssom`, lista în `pagina/PROGRES.md`), apoi `cross-origin-embedder-policy` sau `@property`
