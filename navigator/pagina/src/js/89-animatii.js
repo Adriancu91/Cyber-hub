@@ -92,15 +92,55 @@ function steps(n, how) {
 function makeAnimationKit() {
 // ---- values between two others
 
+/** First values that no shorthand needs to know. */
+const FIRST = { opacity: '1', 'font-weight': '400', 'font-size': '16px', 'border-spacing': '0px', visibility: 'visible', 'z-index': 'auto', order: '0', display: 'inline', 'background-color': 'rgba(0, 0, 0, 0)', color: 'rgb(0, 0, 0)', 'vertical-align': 'baseline', 'text-shadow': 'none', 'box-shadow': 'none', filter: 'none', transform: 'none' };
+
 const LENGTHS = { px: 1, in: 96, cm: 96 / 2.54, mm: 9.6 / 2.54, q: 2.4 / 2.54, pt: 4 / 3, pc: 16 };
+/** A length with a part of the box (`calc(50% - 20px)`) → [px, %, plain number]; null = something else. */
+function linearOf(t) {
+  let i = 0;
+  const space = () => { while (t[i] === ' ') i++; };
+  const one = () => {
+    space();
+    const f = /^(?:calc)?\(/i.exec(t.slice(i));
+    if (f) { i += f[0].length; const v = sum(); space(); return t[i++] === ')' ? v : null; }
+    const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(%|[a-z]+)?/i.exec(t.slice(i));
+    if (!m) return null;
+    i += m[0].length;
+    const n = +m[1], u = lower(m[2] ?? '');
+    return u === '' ? [0, 0, n] : u === '%' ? [0, n, 0] : Object.hasOwn(LENGTHS, u) ? [n * LENGTHS[u], 0, 0] : null;
+  };
+  const plain = (v) => v[0] === 0 && v[1] === 0;
+  const product = () => { let v = one(); for (;;) { space(); const o = t[i]; if (v === null || (o !== '*' && o !== '/')) return v; i++; const w = one(); if (w === null) return null; const [a, b] = plain(w) ? [v, w[2]] : [w, v[2]]; if (!plain(w) && (o === '/' || !plain(v))) return null; v = a.map((x) => (o === '*' ? x * b : x / b)); } };
+  const sum = () => { let v = product(); for (;;) { space(); const o = t[i]; if (v === null || (o !== '+' && o !== '-')) return v; i++; const w = product(); if (w === null) return null; v = v.map((x, j) => (o === '+' ? x + w[j] : x - w[j])); } };
+  const v = one();
+  space();
+  return v === null || i < t.length || v.some((x) => x - x !== 0) || (v[2] !== 0 && !plain(v)) ? null : v;
+}
+const linearText = ([px, pct, n]) => (n !== 0 ? short(n) : pct === 0 ? `${short(px)}px` : px === 0 ? `${short(pct)}%` : `calc(${short(pct)}% ${px < 0 ? '-' : '+'} ${short(Math.abs(px))}px)`);
+/** The sums in a value that can be worked out. */
+function worked(v) {
+  let out = '', i = 0;
+  for (;;) {
+    const j = v.slice(i).search(/\bcalc\(/i);
+    if (j < 0) return out + v.slice(i);
+    let d = 0, k = i + j + 4;
+    for (; k < v.length; k++) if (v[k] === '(') d++; else if (v[k] === ')' && --d === 0) break;
+    const c = v.slice(i + j, k + 1), l = linearOf(c);
+    out += v.slice(i, i + j) + (l === null ? c : linearText(l));
+    i = k + 1;
+  }
+}
 /** A value as its numbers and what stands between them: [texts, numbers with units]; colours become rgba. */
 function partsOf(t) {
-  const texts = [], numbers = [], re = /#[0-9a-f]{3,8}\b|(?:rgba?|hsla?|hwb)\([^()]*\)|[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?(%|[a-z]+)?|[a-z-]+\(?|[^]/gi;
+  const texts = [], numbers = [], re = /#[0-9a-f]{3,8}\b|\bcalc\((?:[^()]|\([^()]*\))*\)|(?:rgba?|hsla?|hwb)\([^()]*\)|[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?(%|[a-z]+)?|[a-z-]+\(?|[^]/gi;
   let text = '';
   for (const m of t.matchAll(re)) {
     const x = m[0], first = x.charCodeAt(0);
     const color = first === 35 || /^(?:rgb|hsl|hwb)/i.test(x) || (/^[a-z]+$/i.test(x) && x !== 'none') ? hCColor(x, 0, 0, 0, 1) : null;
-    if (color !== null) { texts.push(text); numbers.push({ color: color.slice(0, 4) }); text = ''; }
+    const sum = x.length > 5 && /^calc\(/i.test(x) ? linearOf(x) : null;
+    if (sum !== null) { texts.push(text); numbers.push({ sum }); text = ''; }
+    else if (color !== null) { texts.push(text); numbers.push({ color: color.slice(0, 4) }); text = ''; }
     else if (/^[+-]?[\d.]/.test(x)) { texts.push(text); let n = parseFloat(x), u = lower(m[1] ?? ''); if (Object.hasOwn(LENGTHS, u)) { n *= LENGTHS[u]; u = 'px'; } numbers.push({ n, u }); text = ''; }
     else text += x;
   }
@@ -121,9 +161,13 @@ function between(a, b, k, add = false) {
       const al = add ? Math.min(1, p.color[3] + q.color[3]) : p.color[3] + (q.color[3] - p.color[3]) * k;
       out += colorText([0, 1, 2].map((j) => (al <= 0 ? 0 : (add ? p.color[j] * p.color[3] + q.color[j] * q.color[3] : p.color[j] * p.color[3] * (1 - k) + q.color[j] * q.color[3] * k) / al)).concat(al));
     } else if (p.color || q.color) return null;
-    else {
+    else if (p.sum || q.sum || (p.u !== q.u && /^(?:px|%)$/.test(p.u) && /^(?:px|%)$/.test(q.u))) {
+      const l = (z) => z.sum ?? (z.u === 'px' ? [z.n, 0, 0] : z.u === '%' ? [0, z.n, 0] : z.u === '' && z.n === 0 ? [0, 0, 0] : null), c = l(p), d = l(q);
+      if (c === null || d === null) return null;
+      out += linearText(c.map((z, j) => (add ? z + d[j] : z + (d[j] - z) * k)));
+    } else {
       let { u } = q, from = p.n, to = q.n;
-      if (p.u !== u) { if (p.n === 0 && p.u === '') from = 0; else if (q.n === 0 && u === '') u = p.u; else if (/^(?:px|%)$/.test(p.u) && /^(?:px|%)$/.test(u)) { const w = add ? 1 : k, v = add ? 1 : 1 - k; out += `calc(${short(p.u === '%' ? from * v : to * w)}% + ${short(p.u === '%' ? to * w : from * v)}px)`; out += y[i + 1]; continue; } else return null; }
+      if (p.u !== u) { if (p.n === 0 && p.u === '') from = 0; else if (q.n === 0 && u === '') u = p.u; else return null; }
       out += short(add ? from + to : from + (to - from) * k) + u;
     }
     out += y[i + 1];
@@ -177,14 +221,68 @@ function jump(prop, a, b, k) {
   if ((prop === 'display' && (a === 'none') !== (b === 'none')) || (prop === 'content-visibility' && (a === 'hidden') !== (b === 'hidden'))) { const off = prop === 'display' ? 'none' : 'hidden'; return k <= 0 ? a : k >= 1 ? b : a === off ? b : a; }
   return k < 0.5 ? a : b;
 }
+const FILTER_FIRST = { brightness: '1', contrast: '1', opacity: '1', saturate: '1', 'hue-rotate': '0deg', blur: '0px', grayscale: '0', invert: '0', sepia: '0' };
+/** The functions of a `filter`, with what is in them: `drop-shadow(rgb(0, 0, 0) 1px 2px)` whole. */
+function filtersOf(t) {
+  const out = [];
+  if (lower(t) === 'none') return out;
+  for (const m of t.matchAll(/([a-z-]+)\(((?:[^()]|\([^()]*\))*)\)/gi)) out.push([lower(m[1]), asciiTrim(m[2]) || (FILTER_FIRST[lower(m[1])] ?? '')]);
+  return out;
+}
+function filterBetween(a, b, k) {
+  const x = filtersOf(a), y = filtersOf(b), out = [];
+  const nothing = (f) => [f[0], f[0] === 'drop-shadow' ? 'rgba(0, 0, 0, 0) 0px 0px 0px' : FILTER_FIRST[f[0]]];
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const p = x[i] ?? nothing(y[i]), q = y[i] ?? nothing(x[i]);
+    if (p[0] !== q[0]) return null;
+    let v;
+    if (p[0] === 'drop-shadow') v = shadowBetween(p[1], q[1], k);
+    else { const [m, n] = [p[1], q[1]].map((z) => (/%$/.test(z) ? short(parseFloat(z) / 100) : z)); v = between(m, n, k); if (v !== null && p[0] !== 'hue-rotate') { const n_ = parseFloat(v); if (n_ < 0) v = v.replace(/^-[\d.e-]+/, '0'); if (/^(?:grayscale|invert|opacity|sepia)$/.test(p[0]) && n_ > 1) v = '1'; } }
+    if (v === null || v === undefined) return null;
+    out.push(`${p[0]}(${v})`);
+  }
+  return out.length === 0 ? 'none' : out.join(' ');
+}
+/** The shadows of a list: { color, l: [x, y, blur, spread], inset }. */
+function shadowsOf(t) {
+  const out = [];
+  if (lower(t) === 'none') return out;
+  for (const one of t.split(/,(?![^()]*\))/)) {
+    const s = { color: null, l: [], inset: false };
+    for (const w of asciiTrim(one).split(/\s+(?![^()]*\))/)) {
+      if (lower(w) === 'inset') s.inset = true;
+      else if (/^[+-]?[\d.]/.test(w) || /^calc/i.test(w)) { const l = linearOf(w); if (l === null || l[1] !== 0) return null; s.l.push(l[0]); }
+      else { const c = hCColor(w, 0, 0, 0, 1); if (c === null) return null; s.color = c.slice(0, 4); }
+    }
+    if (s.l.length < 2) return null;
+    out.push(s);
+  }
+  return out;
+}
+const shadowText = (s, n) => `${colorText(s.color ?? [0, 0, 0, 1])} ${Array.from({ length: n }, (_, i) => `${short(i === 2 ? Math.max(0, s.l[i] ?? 0) : s.l[i] ?? 0)}px`).join(' ')}${s.inset ? ' inset' : ''}`;
+/** `add` = one by one on top of the others. */
+function shadowBetween(a, b, k, n = 3, add = false) {
+  const x = shadowsOf(a), y = shadowsOf(b), out = [];
+  if (x === null || y === null) return null;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const nothing = (s) => ({ color: [0, 0, 0, 0], l: [0, 0, 0, 0], inset: s.inset }), p = x[i] ?? nothing(y[i]), q = y[i] ?? nothing(x[i]);
+    if (p.inset !== q.inset) return null;
+    const c = p.color ?? [0, 0, 0, 1], d = q.color ?? [0, 0, 0, 1], al = add ? Math.min(1, c[3] + d[3]) : Math.max(0, Math.min(1, c[3] + (d[3] - c[3]) * k));
+    out.push(shadowText({ inset: p.inset, l: [0, 1, 2, 3].map((j) => { const u = p.l[j] ?? 0, v = q.l[j] ?? 0; return add ? u + v : u + (v - u) * k; }), color: [0, 1, 2].map((j) => (al <= 0 ? 0 : (add ? c[j] * c[3] + d[j] * d[3] : c[j] * c[3] * (1 - k) + d[j] * d[3] * k) / al)).concat(al) }, n));
+  }
+  return out.length === 0 ? 'none' : out.join(', ');
+}
 const mixValues = (prop, a, b, k) => smooth(prop, a, b, k) ?? jump(prop, a, b, k);
 /** null = there is nothing between them. */
 function smooth(prop, a, b, k) {
   if (a === b) return b;
   if (prop === 'transform') { const v = transformBetween(a, b, k); if (v !== null) return v; }
+  else if (prop === 'filter' || prop === 'backdrop-filter') return filterBetween(a, b, k);
+  else if (prop === 'box-shadow' || prop === 'text-shadow') return shadowBetween(a, b, k, prop === 'box-shadow' ? 4 : 3);
+  else if (prop === 'vertical-align' && (lower(a) === 'baseline' || lower(b) === 'baseline')) return smooth(prop, lower(a) === 'baseline' ? '0px' : a, lower(b) === 'baseline' ? '0px' : b, k);
   else if (prop === 'visibility') { if ((a === 'visible') !== (b === 'visible')) return k <= 0 ? a : k >= 1 ? b : 'visible'; }
   else if (!prop.startsWith('--') && !/^(?:font-family|content|display|position|z-index|order)$/.test(prop)) {
-    let v = between(prop === 'box-shadow' && a === 'none' ? b.replace(/[+-]?[\d.]+(px)?/g, '0$1') : a, b, k);
+    let v = between(a, b, k);
     if (v !== null) {
       if (prop === 'opacity') v = short(Math.max(0, Math.min(1, /%$/.test(v) ? parseFloat(v) / 100 : +v)));
       else if (/^(?:width|height|min-|max-|padding|border.*(?:width|radius)|font-size|line-height)/.test(prop)) v = v.replace(/(^|\s)-[\d.]+(px|%|)/g, '$10$2');
@@ -194,6 +292,8 @@ function smooth(prop, a, b, k) {
   return null;
 }
 function onTop(prop, under, v, how = 'add') {
+  if (/^(?:box|text)-shadow$/.test(prop)) { const n = prop === 'box-shadow' ? 4 : 3, x = how === 'accumulate' ? shadowBetween(under, v, 1, n, true) : null, l = x === null ? [...(shadowsOf(under || 'none') ?? []), ...(shadowsOf(v) ?? [])] : []; return x ?? (l.length === 0 ? 'none' : l.map((s) => shadowText(s, n)).join(', ')); }
+  if (prop === 'vertical-align') { if (lower(under) === 'baseline' || under === '') under = '0px'; if (lower(v) === 'baseline') v = '0px'; }
   if (/^(?:transform|filter|backdrop-filter)$/.test(prop) && how === 'accumulate' && under !== '' && under !== 'none' && v !== 'none') {
     const x = functionsOf(under), y = functionsOf(v);
     if (x.length === y.length && x.every((f, i) => f[0] === y[i][0] && f[1].length === y[i][1].length) && !/matrix/.test(under)) {
@@ -384,20 +484,22 @@ function byProperty(e) {
 function computedOf(el, prop, v, base) {
   if (/\bvar\(/i.test(v)) { v = withVariables(el, v, null); if (v === null) return base(); }
   const word = lower(v);
-  if (word === 'inherit' || (word === 'unset' && /^(?:color|visibility|cursor|direction|font|letter-spacing|line-height|text-align|text-indent|text-transform|white-space|word-spacing)/.test(prop))) { const p = hParent(el.id); return p === null || hKind(p) !== ELEMENT ? '' : styleOf(S(wrap(p)), prop); }
+  if (word === 'inherit' || (word === 'unset' && /^(?:color|visibility|cursor|direction|font|letter-spacing|line-height|text-align|text-indent|text-shadow|text-transform|white-space|word-spacing|list-style|border-spacing|border-collapse|fill|stroke|accent-color|caret-color|quotes)/.test(prop))) { const p = hParent(el.id); return p === null || hKind(p) !== ELEMENT ? '' : styleOf(S(wrap(p)), prop); }
   if (word === 'revert' || word === 'revert-layer') return base();
+  if (word === 'initial' || word === 'unset') { const x = FIRST[prop] ?? INITIAL.get(prop); if (x !== undefined) return x; }
   if (word === 'currentcolor') return styleOf(el, 'color');
   if (/color$|^(?:fill|stroke)$/.test(prop)) { const c = hCColor(v, 0, 0, 0, 1); return c === null ? v : c.at(-1)[0] === '#' ? colorText(c) : c.at(-1); }
   if (prop === 'font-weight') { if (word === 'normal') return '400'; if (word === 'bold') return '700'; if (word === 'bolder' || word === 'lighter') { const p = hParent(el.id), w = p === null || hKind(p) !== ELEMENT ? 400 : +(styleOf(S(wrap(p)), prop) || 400) || 400; return word === 'bolder' ? (w < 350 ? '400' : w < 550 ? '700' : '900') : w < 550 ? '100' : w < 750 ? '400' : '700'; } }
-  if (prop.startsWith('--') || !/\d(?:r?em|r?ex|r?ch|r?lh|v[wh]|vmin|vmax)\b/i.test(v)) return v;
+  if (prop.startsWith('--')) return v;
+  if (!/\d(?:r?em|r?ex|r?ch|r?lh|v[wh]|vmin|vmax)\b/i.test(v)) return /\bcalc\(/i.test(v) ? worked(v) : v;
   const size = (x) => parseFloat(x === null ? '16' : styleOf(x, 'font-size')) || 16;
   // (The font size itself is measured with that of the parent.)
   const own = () => { if (prop !== 'font-size') return size(el); const p = hParent(el.id); return size(p === null || hKind(p) !== ELEMENT ? null : S(wrap(p))); };
   const root = () => size(S(docState(el).self.documentElement)), [w, h] = hViewport();
-  return v.replace(/([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(r?em|r?ex|r?ch|r?lh|v[wh]|vmin|vmax)\b/gi, (_, n, u) => {
+  return worked(v.replace(/([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(r?em|r?ex|r?ch|r?lh|v[wh]|vmin|vmax)\b/gi, (_, n, u) => {
     const t = lower(u), k = t === 'vw' ? w / 100 : t === 'vh' ? h / 100 : t === 'vmin' ? Math.min(w, h) / 100 : t === 'vmax' ? Math.max(w, h) / 100 : (t[0] === 'r' ? root() : own()) * (t.endsWith('em') ? 1 : t.endsWith('lh') ? 1.2 : 0.5);
     return `${short(n * k)}px`;
-  });
+  }));
 }
 const styleOf = (el, prop, pseudo = null) => (pseudo === null ? el.animated?.(el, prop).get(prop) ?? hStyle(el.id, prop) : animatedStyle(el, prop, pseudo).get(prop) ?? hPseudoStyle(el.id, pseudo, prop)) ?? '';
 /** `var(--x, …)` as what it means for the element; null = nothing. */
@@ -439,7 +541,7 @@ let made = 0, ticking = false;
 const order = (a, b) => (a.owner === b.owner && a.owner === undefined ? a.number - b.number : (a.owner ? a.css.rank : 2) - (b.owner ? b.css.rank : 2) || (a.owner ? ownerOrder(a, b) : a.number - b.number));
 const PSEUDO_ORDER = ['', '::marker', '::before'], pseudoRank = (p) => { const i = PSEUDO_ORDER.indexOf(p); return i >= 0 ? i : p === '::after' ? 9 : 5; };
 const ownerOrder = (a, b) => { const x = a.owner, y = b.owner; return (x.el === y.el ? pseudoRank(x.pseudo) - pseudoRank(y.pseudo) || (x.pseudo < y.pseudo ? -1 : x.pseudo > y.pseudo ? 1 : 0) : hOrder(x.el.id, y.el.id) ?? 0) || a.css.place - b.css.place || (a.css.name < b.css.name ? -1 : a.css.name > b.css.name ? 1 : 0); };
-const relevant = (a) => { if (a.effect === null || a.replace === 'removed') return false; const c = computed(a.effect); return c.progress !== null || c.phase === 'active' || (c.phase === 'before' && a.rate > 0) || (c.phase === 'after' && a.rate < 0) || a.pending !== null; };
+const relevant = (a) => { if (a.effect === null || a.replace === 'removed') return false; const c = computed(a.effect); return c.progress !== null || c.phase === 'active' || (c.phase === 'before' && a.rate > 0) || (c.phase === 'after' && a.rate < 0); };
 const of = (test) => [...live].filter((a) => a.effect?.target && test(a.effect.target, a.effect.pseudo) && relevant(a)).sort(order).map((a) => a.self);
 const under = (x, s) => { for (let id = x.id; id !== null; id = hParent(id)) if (id === s.id) return true; return false; };
 
@@ -718,6 +820,6 @@ function makeCss(C, effect, css, owner) {
 }
 /** It belongs to no element any more. */
 function freeCss(a) { a.owner = undefined; a.number = ++made; }
-return { css: (a, b) => { cssEvents = a; cssStopped = b; }, byProperty, colorText, Animation, makeCss, freeCss, play, pause, cancel, stateOf, nowOf, computed, updateFinished, changed, smooth, computedOf, styleOf, parseEasing, live, tickSoon, animatedName, NOT_ANIMATED, activeOf, durationOf, endOf, styleFor: animatedStyle, newFrames: (e, frames) => { e.frames = frames; e.byProperty = undefined; },
+return { FIRST, css: (a, b) => { cssEvents = a; cssStopped = b; }, byProperty, colorText, Animation, makeCss, freeCss, play, pause, cancel, stateOf, nowOf, computed, updateFinished, changed, smooth, computedOf, styleOf, parseEasing, live, tickSoon, animatedName, NOT_ANIMATED, activeOf, durationOf, endOf, styleFor: animatedStyle, newFrames: (e, frames) => { e.frames = frames; e.byProperty = undefined; },
   animate, of, under, timelineOf: () => new DocumentTimeline(), style: animatedStyle, show: showStyle, mix: mixValues, add: onTop };
 }

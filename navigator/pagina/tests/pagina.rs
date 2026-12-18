@@ -1161,7 +1161,7 @@ fn animations_of_scripts() {
         a.onfinish = e => console.log('gata', e.currentTime, s.opacity, s.transform); a.finished.then(x => console.log('promis', x === a, a.playState));\
         const b = d.animate({ width: ['10px', '2em'], color: ['red', 'rgb(0 0 255)'] }, 1000); b.pause(); b.currentTime = 500; console.log(s.width, s.color, b.playState); b.cancel(); console.log(b.playState, document.getAnimations()[0] === a);\
         b.oncancel = () => console.log('oprit'); try { d.animate({}, { duration: -1 }) } catch (e) { console.log(e.name) } try { d.animate(null, { easing: 'nu' }) } catch (e) { console.log(e.name) }</script>");
-    assert_eq!(lines(&mut p), ["running true x 1 0,1", "21px rgb(128, 0, 128) paused", "idle true", "TypeError", "TypeError", "oprit", "promis true finished", "gata 160 1 translateX(100px)"]);
+    assert_eq!(lines(&mut p), ["running true x 1 0,1", "21px rgb(128, 0, 128) paused", "idle true", "TypeError", "TypeError", "oprit", "promis true finished", "gata 160 1 matrix(1, 0, 0, 1, 100, 0)"]);
     let shown = p.page_mut().world.animated.drain(..).map(|x| x.1).collect::<Vec<_>>();
     assert_eq!(shown.first().map(String::as_str), Some("opacity: 0; transform: translateX(0px)"));
     assert!(shown.iter().any(|s| s == "opacity: 0.5; transform: translateX(50px)"));
@@ -1969,5 +1969,49 @@ fn asked_once_and_base_target() {
         assert_eq!(l, ["200", "200", "TypeError", "200", "200"]);
         let x = |m: &str, p: &str| format!("{m} https://alt.ro/{p}");
         assert_eq!(asked, [x("OPTIONS", "x"), x("PUT", "x"), x("PUT", "x"), x("OPTIONS", "x"), x("OPTIONS", "y"), x("PUT", "y"), x("OPTIONS", "y"), x("PUT", "y"), "GET /unu".into()]);
+    });
+}
+
+/// A page whose tree answers questions about styles.
+fn styled(html: &str) -> Page<Arbore> {
+    let mut tree = Arbore::new(true);
+    tree.world.url = "https://exemplu.ro/pagina.html".into();
+    tree.world.now_ms = Some(now);
+    tree.world.styled = true;
+    tree.open(html);
+    let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+    p.load();
+    p
+}
+
+/// Transitions and animations of style sheets: they begin when the style changes, turn back from where they are, tell their events
+/// and are animations that scripts can hold.
+#[test]
+fn transitions_and_animations_of_sheets() {
+    run(|| {
+        let mut p = styled(
+            "<style>.m { --t: .2s; opacity: 1; transition: opacity var(--t) linear } .inchis { opacity: 0 } @keyframes merge { to { left: 100px } } #d { left: 0px } #c.x { animation: merge 50ms 2 }\
+             #n { @starting-style { width: 0px } width: 100px; transition: width 1s linear }</style><div id=m class=m></div><div id=d style='transition: left 1s linear; left: 0px'></div><div id=c></div><script>\
+             const log = (e) => console.log(e.type, e.propertyName ?? e.animationName, e.elapsedTime); for (const t of ['transitionrun', 'transitionend', 'transitioncancel', 'animationstart', 'animationiteration', 'animationend']) document.addEventListener(t, log);\
+             document.addEventListener('transitionend', (e) => { if (e.target.id === 'm') { e.target.remove(); console.log('închis', e.target.isConnected) } });\
+             addEventListener('load', () => { getComputedStyle(m).opacity; m.classList.add('inchis'); const a = m.getAnimations()[0]; console.log(a instanceof CSSTransition, a.transitionProperty, a.effect.getTiming().duration, getComputedStyle(m).opacity);\
+             setTimeout(() => { c.classList.add('x'); console.log(c.getAnimations()[0].animationName) }, 400);\
+             setTimeout(() => { d.style.left = '100px'; const t = d.getAnimations()[0]; t.currentTime = 250; d.style.left = '0px'; const u = d.getAnimations()[0]; console.log(t === u, t.playState, getComputedStyle(d).left, u.effect.getTiming().duration); d.style.display = 'none'; console.log(d.getAnimations().length) }, 600);\
+             setTimeout(() => { const n = document.createElement('div'); n.id = 'n'; document.body.append(n); console.log(getComputedStyle(n).width) }, 800) })</script>",
+        );
+        assert_eq!(
+            lines(&mut p),
+            [
+                "true opacity 200 1", "transitionrun opacity 0", "transitionend opacity 0.2", "închis false", "merge", "animationstart merge 0", "animationiteration merge 0.05", "animationend merge 0.1",
+                "false idle 25px 250", "0", "0px", "transitionrun width 0", "transitionend width 1"
+            ]
+        );
+        // A page engine that runs them itself only tells what happens.
+        let mut p = open("<div id=d></div><script>d.ontransitionend = (e) => console.log(e.propertyName, e.elapsedTime, e.isTrusted, e.bubbles); d.onanimationend = (e) => console.log(e.animationName, e.pseudoElement)</script>");
+        let d = by_id(&p, "d");
+        p.css_motion(d, "transitionend", "height", 0.3, "");
+        p.css_motion(d, "animationend", "a", 1.0, "::before");
+        p.css_motion(d, "altceva", "a", 1.0, "");
+        assert_eq!(lines(&mut p), ["height 0.3 true true", "a ::before"]);
     });
 }

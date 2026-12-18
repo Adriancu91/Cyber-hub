@@ -600,6 +600,7 @@ impl Styles {
             };
             match full.as_deref().or(best.map(|b| b.1)) {
                 Some("initial") => return initial(p, x, property),
+                Some("unset") if !inherits => return initial(p, x, property),
                 Some(v) if v.eq_ignore_ascii_case("inherit") || (inherits && v.eq_ignore_ascii_case("unset")) => {}
                 // (currentcolor)
                 Some(v) if v.eq_ignore_ascii_case("currentcolor") && asked != "color" => {
