@@ -354,3 +354,30 @@ In jurnal nu sunt erori. Programul gh-ia a cerut cheia de GitHub (lucru obisnuit
 - **Restul:** pornirea a durat ~3,1 s. Discurile si stick-ul sunt montate cu scriere permisa. Reteaua merge la 100 Mb/s si are adresa de la DHCP.
 - **Abateri:** nicio eroare sau avertisment. La placa de retea apare nota "LAN_INIT_DONE nu a venit", dar legatura functioneaza. Cititorul de carduri gol a fost sarit, ceea ce e normal. Ultimul rand din jurnal e taiat la jumatate.
 
+2026-12-18 22:54 tura 6
+**Ruleaza acum:** pasul 5 din 6 al listei automate, testul placii video (`test-placa`, 72819 pasi planificati, lot 6). Calculatorul e pornit de aproximativ 11 minute. Nu e nicio lucrare in coada.
+
+**Placa video:** e incarcata la 99% (memoria ei la 72%), in regim maxim (P0). Nucleul merge la 1920 MHz, iar memoria la 9501 MHz.
+
+**Temperatura si consum:** temperatura e de circa 66 °C. Placa trage in medie 282,5 W din limita de 290 W.
+
+**Memoria calculatorului:** sunt folositi circa 5,2 GB, iar liberi raman circa 122 GB.
+
+**Abateri:** placa semnaleaza o incetinire (cod 0x4), dar nu din cauza caldurii. Probabil e din cauza limitei de putere, fiindca merge aproape de ea. Jurnalul nu arata erori sau avertismente. Inca nu au aparut cifre de pasi facuti, viteza sau pierderi pentru acest test.
+
+2026-12-18 23:05 tura 11
+**Ce ruleaza:** lista automata e la testul 5 din 6 (test-placa, adunare q8, lot 6, 72819 pasi, punct la 2000). Nu sunt alte lucrari in coada. Calculatorul e pornit de aproximativ 21,5 minute.
+**Placa video:** 66 °C, merge la turatie maxima (P0, nucleu 1920 MHz, memorie 9501 MHz). Nucleul e incarcat 100%, memoria 74%.
+**Putere:** 281 W din limita de 290 W. Placa e incetinita usor (cod 0x4), dar nu din cauza temperaturii.
+**Memorie:** 5,2 GiB folositi si 122,5 GiB liberi. Reteaua e conectata la 100 Mb/s.
+**Abateri:** nu apar erori sau avertismente. Jurnalul nu arata inca pasul atins, viteza sau pierderile, iar testul 5/6 nu s-a terminat.
+
+2026-12-18 23:16 tura 16
+**Ruleaza** testul automat 5 din 6 (test pe placa video, tinta 72.819 pasi, lot 6). Calculatorul e pornit de circa 32 de minute. Nu exista lucrari in coada.
+
+**Placa video:** 65,8 °C, nucleu la 1920 MHz si incarcat 100%, memorie la 9501 MHz si incarcata 76%. Consuma 280,7 W dintr-o limita de 290 W.
+
+**Memoria calculatorului:** 5,2 GiB folositi, 122,5 GiB liberi. Reteaua e conectata (100 Mb/s).
+
+**Abateri:** placa raporteaza o incetinire (cod 0x4). Nu e din cauza temperaturii; probabil e limita de putere, pentru ca merge aproape de plafon. Nu apar erori sau avertismente. Randurile noi nu arata cati pasi s-au facut, viteza sau pierderile, asa ca progresul testului nu se vede inca.
+
