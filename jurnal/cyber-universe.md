@@ -295,3 +295,5 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-17 23:13 · a douăzecea predare Navigator copiată (P6-533, `01e51e9`); test262 rulat și de noi, 48 954 / 48 974; dicționarul `br` e cel din RFC 7932. Codul e verificat de rularea de noapte.
 - 2026-12-18 03:08 · predarea Cyber-GPU gata (P6-534, `0a74f25`, `[candidat]`): rândurile procesorului unei nopți întregi și într-un fișier mic, ca viteza (R-S2) să poată fi judecată. QEMU 3 / 3.
 - 2026-12-18 03:08 · pasul 1.9, partea 5 din 5 scrisă (`--faza-bucati`), dar neunită: pe `wip/P6-519`, testul lung oprit de două ori de repornirea mașinii; CI 762 cerut pe ramură. CI 760 verde.
+- 2026-12-18 05:49 · pasul 1.9, partea OS gata în SIMULARE (P6-519, `a5f93f4`): testul lung verde în CI 762; o greșeală prinsă tot acolo (`ghpush`), reparată înainte de unire. Pe placă așteaptă „da”.
+- 2026-12-18 05:49 · a douăzeci și una predare Navigator copiată (P6-535, `3ae29c3`); test262 rulat și de noi, 48 954 / 48 974. CI 761 verde, CI 765 în lucru.
