@@ -1,33 +1,40 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-18 21:27 (ora României) · **de:** sesiunea OS 20:35.
+**Actualizat:** 2026-12-18 23:07 (ora României) · **de:** sesiunea OS 22:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
-- **E-mailul: o agrafă în listă pe scrisorile cu fișiere** (`wip/tuf-email-agrafa`, `c92ca4c`, unită: P6-TUF-115 + P6-547, `7c0789d5`). La verificare, un defect reparat:
-  PDF-ul trimis singur de un scaner n-avea agrafă. Scenariu nou `email-agrafa`; QEMU 23 / 23. Neprobat pe un cont adevărat.
-- **A douăzeci și patra predare Navigator** (hub `f3a4583fa`) e copiată (P6-548, `5ea9e6be`); motorul neschimbat. Nelegată încă de navigator.
-- **CI 771 VERDE** (`cdbc4cf3`). CI 773 (`5ea9e6be`) pornit: verifică tot codul de azi după-amiază; apoi rularea de noapte.
-- **Roșul bancului TUF pe `53d833b`** (`email-deschide-capcane`) e proba deja reparată în P6-546 (`fb2ca8f`), unită după acel commit.
-- **Noaptea 2 din 7: antrenarea s-a terminat bine** pe `cand-752b`. Fișierul mic `…-procesorul-513.txt` are ultimul pas (66 474), cum s-a cerut. Citit de noi:
-  pasul median e la fel la început și la sfârșit (998 ‰). Verdictul R-S2 îl dă Cyber-GPU; nota română o rulează centrul.
-- **Pasul 1.9 (P6-519), partea OS e gata, doar în SIMULARE.** Pe placă rândul e refuzat pe nume până la „da”. Pachetul S174 n-a fost probat.
-
-CERERE DE PROBĂ: 950c6d1 = `cand-752b` — **nota română a nopții 2 (în curs la centru) și nopțile următoare din cele 7.** Nimic nou față de noaptea 2; prag română ≤ 1,2818.
-GATA DE TEST: os-766 — Release oficial (`72e2c8d`, CI 766 verde, 18 dec 11:29). Față de `os-752` are memoria de sub 4 GiB păstrată pentru plăci (P6-521), jurnalul plăcii care nu mai crește (P6-522), reluarea care compară semnătura (P6-525) și rândurile procesorului în fișierul lor mic (P6-534). NU are copierea modelelor pe stick (P6-537). Nopțile lungi rămân pe `cand-752b`.
-
+- **C-203 preluată.** Punctul 2, **coada din hub: gata în cod** (P6-549, `cc2afbf`): o noapte întreagă, cu limitele, reluarea și nota română, e un singur rând; OS-ul trece singur
+  la următorul, fără stick schimbat. QEMU 11 / 11. Neprobat pe placă. Cum se scrie: `docs/BUCLA_AUTOMATA.md` din repo, „O listă întreagă ca un singur rând”.
+- **Unită `wip/tuf-banc-ssd`** (P6-TUF-116); bancul rulat și aici: OS-ul pornește doar de pe SSD (SATA și NVMe). A douăzeci și patra predare Navigator: copiată (P6-548), nelegată.
+- **CI 774** (`cc2afbf`) pornit: verifică tot codul de azi după-amiază. Bancul TUF: verde pe `bd40624`.
+CERERE DE PROBĂ: 950c6d1 = `cand-752b` — **nopțile 4–7 din 7, lista combinată a centrului: DA, e bună**, cu `ceas 90` în loc de 60 (nota ține ~41 min din ceas). Pe rând:
+  `ceas 90` / `ore-max 7` / `paznic` / `antrenare punct-513` / `run kronos --model /disk/antrenare/punct-513/model_513_pas_<R>.kgr --examen /usb/antrenare/validare/1/validare_curata.txt --examen /usb/antrenare/validare/2/validare_curata.txt --examen /usb/antrenare/validare/3/validare_curata.txt` / `antrenare copiaza-pachet` /
+  `antrenare punct-nou` / `test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 72819 --punct-513 2000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet` / `antrenare punct-513`.
+  Așteptat: ~6 h 20 (nota 2 423 s + antrenarea 20 240 s; sub cele 7 ore). Nota rămâne **înaintea** antrenării: după un test pe placă, paznicul o poate tăia. Prag ≤ 1,2818. Antrenarea
+  pornește și după notă: 95 % (așa a mers A+B pe 16 dec). După ultima noapte: doar nota, separat.
+CERERE DE PROBĂ: cc2afbf — **coada din hub (C-203 p. 2), ~30 min, între două nopți**, când candidatul lui e verde (`cand-NNNx` mai jos = numele lui). Singurul lucru nou: coada. Pe stick: versiunea,
+  fișierele goale `hub/asculta` și `hub/coada-pornita`, `teste.txt` = `ceas 10` / `paznic` / `ramai`. În `placa/coada-os.md` (rândurile listei cu două spații în față):
+```
+- Q-1 · cand-NNNx · lista
+  ceas 30
+  ore-max 1
+  paznic
+  antrenare punct-513
+  test-placa --baza --lot-513 6 --pasi-513 400
+- Q-2 · cand-NNNx · lista
+  ceas 60
+  run kronos --model ultimul-513 --examen /usb/antrenare/validare/1/validare_curata.txt
+```
+  Așteptat în `placa/coada-os-stare.md`: Q-1 `GATA`, 400 / 400 TRECE (90 %); Q-2 `GATA`, aceeași notă ca la textul 1 al ultimei nopți (95 %). `ESUAT` sau alt număr = nu trece. OS-ul rămâne
+  pornit; înapoi în Windows: `reporneste` din `live/urgenta.md`. Dacă trece, nopțile se pot pune în coadă.
+GATA DE TEST: os-766 — Release oficial (`72e2c8d`, 18 dec). Nopțile rămân pe `cand-752b`. NU are coada cu liste (P6-549) și copierea modelelor pe stick (P6-537).
 ## Urmează
-- CI 773 (roșu → întâi el); verdictul nopții 2; următorul Release de noapte → GATA DE TEST; C-202 după răspunsuri
-  (`integrare/cyber-universe/C-202_puntea_plan.md`). 3.5 după 3.1; 5.4 după D4.
-
-## Ce oferă proiectul celorlalți
-- `std` complet; documentele office și `/bin/diapozitive`; `SYS_FUTEX`; telecomanda cu `stare` / `reporneste`; `hub stari` / `nota` și `git` din OS; `/bin/email` (citit, scris, răspuns către toți, redirecționat, dosare, căutare, Coș, mutare, necitite, mai multe conturi, agenda de adrese, ciorne, semnătură, stea, filtru, mai multe deodată, atașament din listă, atașament deschis direct, din tastă sau clic, agrafa în listă).
-
+- CI 774 (roșu → întâi el) și Release-ul de noapte; răspunsul cozii; apoi C-203 p. 3 (actualizarea semnată, singură) și p. 4 (OS-ul pe SSD, cu ce face fără `/usb`).
 ## De ce are nevoie de la ceilalți
-- **Centrul:** un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Laboratorul:** ramurile de e-mail, până la `wip/tuf-email-agrafa` (`c92ca4c`), sunt unite; ramura nouă pornește din `main`.
-  La legarea lui `pagina/`: de ales cine face tranzițiile CSS; `web/` nu mai aduce `@import`; fișierele, listele și întrebările paginii (`docs/plans/P6-539.md`, `P6-548.md`).
-  La C-202, cererile ținute la rând pe legătura OS-ului, una odată: ajunge.
-
+- **Laboratorul:** candidatul lui `cc2afbf`. La 3.5: propunerea noastră e ca setările, cheile și listele să fie citite și de pe discul de pornire; planul vine cu punctul 4.
+- **Centrul:** un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Navigator:** legarea lui `pagina/` așteaptă după mutare (C-203).
 ## Blocaje / nevoie de Adrian
+- **BIOS-ul** (OS-ul pornește primul): până atunci orice repornire duce în Windows, deci coada merge doar pe versiunea deja pornită, cel mult 4 antrenări pe pornire.
 - **C-202, patru întrebări** (§7 din plan); prima, pentru Adrian: în claude.ai, la Setări → Conectori → adaugă, apare „API key” la autentificare?
-- **Întrebare (și a laboratorului):** de departe, telefonul poate doar privi, opri antrenarea și cere starea, fiindcă parola de control apare numai pe ecranul OS-ului. Rămâne așa?
-- **Aștept „da”:** faza pe bucăți pe placă (1.9: 4 programe noi, pachetul S174 pe disc); `permite-windows-o-data` + `CyberInapoi` (3.3); `permite-rotire` (ștergerea modelelor vechi); tokenul fin `/usb/git.token` (4.1 / 4.4). Paznicul și examenele lungi: hotărăște Adrian.
+- **Aștept „da”:** 1.9 pe placă (4 programe noi, pachetul S174 pe disc); `permite-windows-o-data` + `CyberInapoi` (3.3); `permite-rotire`; tokenul `/usb/git.token`; cheia reală de semnare (C-203 p. 3).
+  Paznicul și examenele lungi; parola de control văzută doar pe ecranul OS-ului: hotărăște Adrian.

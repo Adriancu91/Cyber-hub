@@ -312,3 +312,5 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-18 21:27 · e-mailul: agrafa în lista de scrisori, unită (P6-TUF-115) cu o reparație (P6-547, `7c0789d5`: și la PDF-ul trimis singur de un scaner); QEMU 23 / 23. CI 771 verde.
 - 2026-12-18 21:27 · a douăzeci și patra predare Navigator copiată (P6-548, `5ea9e6be`); teste proprii 50 + 143, motorul neschimbat.
 - 2026-12-18 21:27 · noaptea 2 din 7 citită: fișierul mic al procesorului are ultimul pas (66 474), deci predarea P6-534 și-a făcut treaba pe placă; verdictul e al Cyber-GPU.
+- 2026-12-18 23:07 · C-203 preluată; coada din hub primește o listă întreagă ca un singur rând (P6-549, `cc2afbf`), cu modelul ultimei antrenări găsit singur; QEMU 11 / 11, cerere de probă scurtă.
+- 2026-12-18 23:07 · lista combinată a centrului (nota, apoi antrenarea) confirmată cu `ceas 90`; unită `wip/tuf-banc-ssd` (P6-TUF-116), bancul rulat și aici.
