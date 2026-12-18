@@ -55,3 +55,7 @@ Starea fiecărui număr vechi (#1 – #98) e în `raport.md` și în arhivă. La
 
 ## Centrul, 10 dec 22:15 — P6-TUF-89 (`std` pentru OS) are „da”-ul lui Adrian (DECIZII 10 dec 22:08)
 Se poate lucra acum (după bench-ul de candidați C-193 nr. 3, dacă acela rulează). Predarea către sesiunea OS ca de obicei, prin hub.
+
+## Centrul, 18 dec 06:12 — DISCUL PLIN (Adrian: laboratorul s-a oprit pe 17 dec ~22:00 fiindcă nu mai avea spațiu)
+- La curățenie **păstrează**: candidații din `teste-os.md` care nu sunt încă probați sau sunt ceruți în `stare/cyber-universe.md` (azi: `cand-739c` și candidatul lui `0a74f25`), tot ce e în `docs/RELEASES_PASTRATE.md` al OS-ului, imaginile QEMU de referință ale telecomenzii și seiful. Restul (construcții vechi, `target/` vechi, jurnale de test mai vechi de 3 zile, deja în hub sau pe GitHub) poate pleca.
+- **Ca să nu se mai repete:** o curățenie automată în banc — după fiecare candidat verde, dacă discul trece de 80 %, șterge cele mai vechi construcții care nu sunt pe lista de păstrare; rândul în `stare/laborator-tuf.md` arată spațiul liber („disc: X GiB liberi”). La sub 10 % liber: oprire cu „AM NEVOIE DE TINE”, nu tăcere.
