@@ -12,7 +12,10 @@ function initDocument(s, id) {
 function D(o) { const s = S(o); if (s.k !== DOCUMENT) throw new TypeError('Illegal invocation'); return s; }
 function baseUrl(doc) {
   const own = doc.fallbackBase ?? doc.url;
-  for (const id of hByTag(doc.id, 'base', HTML, true)) { const h = hAttr(id, 'href'); if (h !== null) { const u = hResolve(h, own); return u === null || /^(?:data|javascript):/.test(u) || (X.policed && baseStops(doc, u)) ? own : u; } }
+  // (Asked for at every `a.href`: the whole tree is looked through only when a node has come or gone.)
+  const now = X.version - X.attrs;
+  if (doc.basesAt !== now) { doc.bases = hByTag(doc.id, 'base', HTML, true); doc.basesAt = now; }
+  for (const id of doc.bases) { const h = hAttr(id, 'href'); if (h !== null) { const u = hResolve(h, own); return u === null || /^(?:data|javascript):/.test(u) || (X.policed && baseStops(doc, u)) ? own : u; } }
   return own;
 }
 /** The elements that a document has as properties of its own (HTML 3.1.6): by name, some by `id` too. Like the other

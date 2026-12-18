@@ -1,6 +1,6 @@
 //! Opens an HTML file with its scripts and prints what they log: `cargo run --release --example pagina -- file.html`.
 //! `FONT=file.ttf` gives letters to `<canvas>` (for the usual families). `INTRARE=1`: the boxes have places, and the page may press keys itself
-//! (`__intrare.key('down', 'a', 'KeyA')`), to try editors and menus.
+//! (`__intrare.key('down', 'a', 'KeyA')`), to try editors and menus. `AUDE=1`: at the end, the page as a reader for the blind gets it.
 #[path = "comun/litere.rs"]
 mod litere;
 
@@ -18,7 +18,7 @@ fn main() {
         let mut tree = Arbore::new(true);
         tree.world.url = format!("file://{}", std::fs::canonicalize(&file).unwrap().display());
         tree.world.now_ms = Some(now);
-        tree.world.styled = true;
+        tree.world.styled = std::env::var_os("NUD").is_none();
         let input = std::env::var_os("INTRARE").is_some();
         tree.world.laid = input;
         tree.world.load = Some(|u| {
@@ -60,6 +60,17 @@ fn main() {
             println!("{l}");
         }
         eprintln!("all: {:?}", t.elapsed());
+        if std::env::var_os("AUDE").is_some() {
+            let t = std::time::Instant::now();
+            let l = page.heard(None, true);
+            eprintln!("heard: {} in {:?}", l.len(), t.elapsed());
+            let mut deep = std::collections::HashMap::new();
+            for h in l {
+                let d = h.parent.and_then(|p| deep.get(&p)).map_or(0, |d| d + 1);
+                deep.insert(h.node, d);
+                println!("{}{} {:?} {:?} {:?}", "  ".repeat(d), h.role, h.name, h.description, h.states);
+            }
+        }
     };
     std::thread::Builder::new().stack_size(256 << 20).spawn(run).unwrap().join().unwrap();
 }

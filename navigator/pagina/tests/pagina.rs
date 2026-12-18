@@ -2744,10 +2744,10 @@ fn the_page_read_aloud() {
         let all: Vec<String> = l.iter().map(|h| show(h, &keys)).collect();
         assert_eq!(
             all,
-            ["document „”", "heading „Magazin” level=1", "text „Magazin”", "navigation „Meniu”", "list „”", "listitem „” posinset=1 setsize=2", "link „Acasă”", "text „Acasă”", "listitem „” posinset=2 setsize=2", "link „Coș”", "image „Coș”",
-             "form „Comandă”", "heading „Comandă” level=2", "text „Comandă”", "html-label „”", "text „Nume”", "textbox „Nume” required=true value=Ana", "html-label „”", "checkbox „Cu factură” checked=true", "text „Cu”", "text „factură”",
-             "html-label „”", "text „Parola”", "textbox „Parola” (Cel puțin 8 semne) protected=true", "paragraph „”", "text „Cel puțin 8 semne”", "combobox „Oraș” value=Cluj haspopup=listbox",
-             "option „Iași” posinset=1 setsize=2", "option „Cluj” posinset=2 setsize=2", "button „Trimite” disabled=true", "group „” expanded=false", "html-summary „Mai mult” expanded=false", "text „Mai mult”", "status „”"]
+            ["document „”", "heading „Magazin” level=1", "text „Magazin”", "navigation „Meniu”", "list „”", "listitem „” level=1 posinset=1 setsize=2", "link „Acasă”", "text „Acasă”", "listitem „” level=1 posinset=2 setsize=2", "link „Coș”", "image „Coș”",
+             "form „Comandă”", "heading „Comandă” level=2", "text „Comandă”", "html-label „”", "text „Nume”", "textbox „Nume” required=true value=Ana", "checkbox „Cu factură” checked=true",
+             "html-label „”", "text „Parola”", "textbox „Parola” (Cel puțin 8 semne) protected=true", "paragraph „”", "text „Cel puțin 8 semne”", "combobox „Oraș” expanded=false value=Cluj haspopup=listbox",
+             "option „Iași” posinset=1 setsize=2", "option „Cluj” posinset=2 setsize=2", "button „Trimite” disabled=true", "group „”", "html-summary „Mai mult” expanded=false", "text „Mai mult”", "status „”"]
         );
         // One alone, and what is around it.
         let n = by_id(&p, "n");

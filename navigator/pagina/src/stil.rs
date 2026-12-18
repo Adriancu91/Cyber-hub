@@ -44,6 +44,11 @@ pub(crate) struct Styles {
     pub said: bool,
     pub still: bool,
     lists: BTreeMap<Node, Rc<Vec<Rc<Vec<Rule>>>>>,
+    /// The sheets of each tree, as long as the tree and the windows are what they were (the last field).
+    kept: BTreeMap<Node, Rc<Vec<Rc<Vec<Rule>>>>>,
+    /// Only between `keep` and the question that follows it.
+    pub fresh: bool,
+    kept_for: (u64, (f64, f64), BTreeMap<Node, (f64, f64)>),
     found: BTreeMap<Node, Rc<Vec<Found>>>,
     /// How many `var()` stand in one another now.
     deep: u32,
@@ -392,21 +397,42 @@ impl Styles {
         if let Some(l) = self.lists.get(&root).filter(|_| self.still) {
             return l.clone();
         }
+        if let Some(l) = self.kept.get(&root).filter(|_| self.fresh) {
+            return l.clone();
+        }
         let l = Rc::new(self.read_sheets(p, root));
         if self.still {
             self.lists.insert(root, l.clone());
         }
         l
     }
+    /// The sheets of this tree are read again only if something has changed since the last question.
+    pub fn keep<P: Pagina>(&mut self, p: &P, el: Node, version: u64) {
+        let now = (version, p.viewport());
+        if (self.kept_for.0, self.kept_for.1) != now || self.kept_for.2 != self.views {
+            self.kept.clear();
+            self.found.clear();
+            self.kept_for = (now.0, now.1, self.views.clone());
+        }
+        let mut root = el;
+        while let Some(up) = p.parent(root) {
+            root = up;
+        }
+        if !self.kept.contains_key(&root) {
+            let l = Rc::new(self.read_sheets(p, root));
+            self.kept.insert(root, l);
+        }
+        self.fresh = true;
+    }
     /// The rules that an element matches, with `asked` only those that say something of that property.
     fn found<P: Pagina>(&mut self, p: &P, el: Node, asked: &str, sheets: &[Rc<Vec<Rule>>], cx: &Ctx) -> Rc<Vec<Found>> {
-        if let Some(l) = self.found.get(&el).filter(|_| self.still) {
+        if let Some(l) = self.found.get(&el).filter(|_| self.still || self.fresh) {
             return l.clone();
         }
         let mut l = Vec::new();
         for s in sheets {
             for (i, r) in s.iter().enumerate() {
-                if !r.pseudo.is_empty() || (!self.still && !r.decls.iter().any(|d| d.0 == asked)) {
+                if !r.pseudo.is_empty() || (!self.still && !self.fresh && !r.decls.iter().any(|d| d.0 == asked)) {
                     continue;
                 }
                 if let Some(w) = r.on.weight(p, el, cx) {
@@ -415,7 +441,7 @@ impl Styles {
             }
         }
         let l = Rc::new(l);
-        if self.still {
+        if self.still || self.fresh {
             self.found.insert(el, l.clone());
         }
         l

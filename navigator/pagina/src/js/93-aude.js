@@ -1,6 +1,6 @@
 // What somebody hears who does not see the page (WAI-ARIA 1.3, Core-AAM, AccName 1.2, HTML-AAM, SVG-AAM): for each element its
-// role, its name, its description, its states, and what is inside it. Nothing is kept between two questions, except for who owns whom
-// (`aria-owns`) and the numbers of CSS counters, as long as nothing has changed.
+// role, its name, its description, its states, and what is inside it. Nothing is kept between two questions of the page engine (a style
+// may change without us knowing); inside one, what has been found is remembered (`memo`).
 
 const heard = (() => {
   let made = null;
@@ -31,6 +31,11 @@ const heard = (() => {
     const ANY = 'atomic busy controls current describedby description details dropeffect flowto grabbed keyshortcuts label labelledby live owns relevant roledescription braillelabel brailleroledescription'.split(' ').map((a) => `aria-${a}`);
     const LISTED = words('list');
 
+    let memo;
+    const begin = () => { memo = { roles: new Map(), display: new Map(), visibility: new Map(), owners: null, tags: new Map(), counters: new Map(), placed: null }; };
+    const displayAt = (id) => { let v = memo.display.get(id); if (v === undefined) memo.display.set(id, v = displayOf(id)); return v; };
+    const visibilityAt = (id) => { let v = memo.visibility.get(id); if (v === undefined) memo.visibility.set(id, v = hStyle(id, 'visibility') ?? ''); return v; };
+
     const squeeze = (t) => t.replace(/[\t\n\f\r ]+/g, ' ').replace(/^ | $/g, '');
     const blank = (t) => /^[\t\n\f\r ]*$/.test(t);
     const el = (id) => S(wrap(id));
@@ -52,21 +57,20 @@ const heard = (() => {
       return l.filter((c) => { const k = hKind(c); return k === ELEMENT || k === TEXT || k === CDATA; }).map(el);
     }
     /** What `aria-owns` moves: { of: element → its new parent, by: element → what it takes }. */
-    let owning = { version: -1 };
     function owners() {
-      if (owning.version === X.version) return owning;
-      owning = { version: X.version, of: new Map(), by: new Map() };
+      if (memo.owners !== null) return memo.owners;
+      const owning = (memo.owners = { of: new Map(), by: new Map() });
       for (const w of X.windows) {
         if (S(w).dead) continue;
         const roots = [S(S(w).api.document).id];
         for (let i = 0; i < roots.length; i++) {
-          for (const id of hQuery(roots[i], '[aria-owns]', false)) own(el(id));
+          for (const id of hQuery(roots[i], '[aria-owns]', false)) own(owning, el(id));
           if (X.shadowsUsed) for (const id of hElements(roots[i])) { const r = wrappers[id] === undefined ? null : S(wrappers[id]).shadow; if (r) roots.push(S(r).id); }
         }
       }
       return owning;
     }
-    function own(s) {
+    function own(owning, s) {
       if (gone(s) || quietly(s)) return;
       const l = named(s, 'aria-owns').map(S).filter((x) => x !== s && !owning.of.has(x) && !gone(x) && ![...upFrom(s)].includes(x));
       for (const x of l) owning.of.set(x, s);
@@ -87,12 +91,12 @@ const heard = (() => {
     function unseen(s) {
       if (s.k !== ELEMENT) return false;
       if (s.ns === HTML && (s.local === 'area' || s.local === 'map')) return hAttr(s.id, 'hidden') !== null;
-      const d = displayOf(s.id);
+      const d = displayAt(s.id);
       if (d === 'none' || (d === 'contents' && s.ns === HTML && REPLACED.has(s.local))) return true;
       return (s.ns === HTML && s.local === 'input' && inputType(s) === 'hidden') || (s.ns === SVG && (NEVER.has(s.local)));
     }
     const NEVER = words('clipPath defs desc filter linearGradient marker mask metadata pattern radialGradient script stop style symbol title animate animateMotion animateTransform set');
-    const invisible = (s) => { for (let x = s; x; x = shownParent(x)) if (x.k === ELEMENT) { const v = hStyle(x.id, 'visibility'); return v === 'hidden' || v === 'collapse'; } return false; };
+    const invisible = (s) => { for (let x = s; x; x = shownParent(x)) if (x.k === ELEMENT) { const v = visibilityAt(x.id); return v === 'hidden' || v === 'collapse'; } return false; };
     /** Is it, or something around it, not shown at all? */
     function gone(s) {
       if (!connected(s)) return true;
@@ -202,8 +206,12 @@ const heard = (() => {
     /** Even when it is nothing by itself, it is something that can be moved, opened or begun with. */
     const least = (s) => s.ns === HTML && ['autofocus', 'draggable', 'popover'].some((a) => hAttr(s.id, a) !== null);
     function role(s) {
-      const r = written(s) ?? native(s);
-      return (r === 'generic' || r === 'none') && least(s) && !isHtml(s, 'img') ? 'group' : r;
+      let r = memo.roles.get(s);
+      if (r !== undefined) return r;
+      r = written(s) ?? native(s);
+      if ((r === 'generic' || r === 'none') && least(s) && !isHtml(s, 'img')) r = 'group';
+      memo.roles.set(s, r);
+      return r;
     }
 
     // ---- the name (AccName 1.2, "computation steps"; the letters in brackets are the steps there)
@@ -282,7 +290,16 @@ const heard = (() => {
       }
       return hText(s.id);
     }
-    const labels = (s) => (isFace(s) ? hByTag(rootState(s).id, 'label').map(wrap).filter((x) => x.control === s.self) : [...(s.self.labels ?? [])]).map(S);
+    /** All the labels of a tree by what they are for, looked for once. */
+    function labels(s) {
+      const root = rootState(s);
+      let l = memo.tags.get(root);
+      if (l === undefined) {
+        memo.tags.set(root, l = new Map());
+        for (const id of hByTag(root.id, 'label')) { const x = wrap(id), c = x.control; if (c !== null) { if (l.has(S(c))) l.get(S(c)).push(S(x)); else l.set(S(c), [S(x)]); } }
+      }
+      return l.get(s) ?? [];
+    }
     const firstKid = (s, name) => hChildren(s.id).filter((k) => hKind(k) === ELEMENT).map(el).find((x) => isHtml(x, name) && !unseen(x)) ?? null;
     /** What HTML and SVG have for it: `<label>`, `alt`, `<legend>`, `<title>`… `null` = nothing. */
     function ownWords(s, c, r) {
@@ -333,12 +350,12 @@ const heard = (() => {
       return caption;
     }
     /** Is it written in a line of its own, apart from the words before and after it? */
-    const apart = (s) => { const d = displayOf(s.id); return !/^(?:inline|contents|ruby.*|math)$/.test(d) || /^(?:absolute|fixed)$/.test(hStyle(s.id, 'position') ?? '') || /^(?:left|right)$/.test(hStyle(s.id, 'float') ?? ''); };
+    const apart = (s) => { const d = displayAt(s.id); return !/^(?:inline|contents|ruby.*|math)$/.test(d) || /^(?:absolute|fixed)$/.test(hStyle(s.id, 'position') ?? '') || /^(?:left|right)$/.test(hStyle(s.id, 'float') ?? ''); };
     function contents(s, c) {
       const left = c.inner ? c.left : new Set(named(s, 'aria-actions').map(S)), more = { seen: c.seen, inner: true, all: c.all, label: c.label, left };
       const hidden = !c.all && invisible(s), slim = s.shadow || isSlot(s);
       let t = marker(s) + pseudo(s, '::before');
-      const flex = !slim && /flex|grid/.test(displayOf(s.id));
+      const flex = !slim && /flex|grid/.test(displayAt(s.id));
       for (const x of inside(s)) {
         if (left?.has(x)) continue;
         if (x.k !== ELEMENT) { if (!hidden) t += shownAs(x); continue; }
@@ -389,7 +406,7 @@ const heard = (() => {
     }
     const SIGNS = { disc: '• ', circle: '◦ ', square: '▪ ', 'disclosure-open': '▾ ', 'disclosure-closed': '▸ ' };
     function marker(s) {
-      if (displayOf(s.id) !== 'list-item' || isHtml(s, 'summary')) return '';
+      if (displayAt(s.id) !== 'list-item' || isHtml(s, 'summary')) return '';
       const v = hPseudoStyle(s.id, '::marker', 'content');
       if (v && v !== 'normal') return `${wordsOf(s, v, '::marker')}`;
       const l = hStyle(s.id, 'list-style-type') ?? (/\bnone\b/.test(hStyle(s.id, 'list-style') ?? '') ? 'none' : usualSign(s));
@@ -424,11 +441,10 @@ const heard = (() => {
       }
     }
     /** The numbers of a CSS counter at this place, from outside in (CSS Lists 3, "automatic numbering"). */
-    let counted = { version: -1 };
     function counterAt(s, box, name) {
-      if (counted.version !== X.version || counted.root !== hOwner(s.id)) counted = { version: X.version, root: hOwner(s.id), at: new Map() };
-      let l = counted.at.get(name);
-      if (l === undefined) counted.at.set(name, l = count(docState(s), name));
+      const key = `${hOwner(s.id)} ${name}`;
+      let l = memo.counters.get(key);
+      if (l === undefined) memo.counters.set(key, l = count(docState(s), name));
       return l.get(`${s.id}${box}`) ?? [];
     }
     function count(d, name) {
@@ -446,7 +462,7 @@ const heard = (() => {
         out.set(key, stack.map((x) => x[1]));
       };
       const walk = (s, deep) => {
-        const display = displayOf(s.id);
+        const display = displayAt(s.id);
         if (display === 'none') return;
         let item = null;
         if (lists && s.ns === HTML) {
@@ -479,6 +495,7 @@ const heard = (() => {
       const t = squeeze(hAttr(s.id, 'title') ?? (s.ns === SVG ? [...s.self.children].find((c) => c.localName === 'desc')?.textContent : '') ?? '');
       return t !== name ? t : '';
     }
+    const OPENED = words('application button checkbox columnheader combobox gridcell link listbox menuitem menuitemcheckbox menuitemradio row rowheader switch tab treeitem');
     const LEVELLED = words('heading treeitem row listitem comment');
     function states(s, r) {
       const l = {}, html = s.ns === HTML, put = (k, v) => { if (v !== null && v !== undefined && v !== '') l[k] = String(v); };
@@ -491,11 +508,10 @@ const heard = (() => {
       if (r === 'button') { const v = lower(aria(s, 'aria-pressed') ?? ''); if (v === 'true' || v === 'false' || v === 'mixed') l.pressed = v; }
       if (isHtml(s, 'option')) l.selected = String(s.self.selected);
       else if (/^(?:option|tab|treeitem|gridcell|row|columnheader|rowheader)$/.test(r)) { const v = aria(s, 'aria-selected'); if (v === 'true' || v === 'false') l.selected = v; }
-      if (isHtml(s, 'details')) l.expanded = String(hAttr(s.id, 'open') !== null);
-      else if (html && s.local === 'summary' && mainSummary(s)) l.expanded = String(s.self.parentElement.open);
+      if (html && s.local === 'summary' && mainSummary(s)) l.expanded = String(s.self.parentElement.open);
       else if (html && hAttr(s.id, 'popovertarget') !== null && elementRef(s, 'popovertarget')) l.expanded = String(!!S(elementRef(s, 'popovertarget')).pop);
-      else { const v = aria(s, 'aria-expanded'); if (v === 'true' || v === 'false') l.expanded = v; }
-      let off = isDisabled(s) || (html && /^(?:option|optgroup|fieldset)$/.test(s.local) && hMatches(s.id, ':disabled')) || aria(s, 'aria-disabled') === 'true';
+      else if (OPENED.has(r)) { const v = aria(s, 'aria-expanded'); if (v === 'true' || v === 'false') l.expanded = v; else if (isHtml(s, 'select') && r === 'combobox') l.expanded = 'false'; }
+      let off = isDisabled(s) || (html && /^(?:option|optgroup|fieldset)$/.test(s.local) && hMatches(s.id, ':disabled')) || (isHtml(s, 'option') && selectOf(s) && isDisabled(selectOf(s))) || aria(s, 'aria-disabled') === 'true';
       if (!off && touches(s)) for (const x of around(s)) if (aria(x, 'aria-disabled') === 'true') { off = true; break; }
       if (off) l.disabled = 'true';
       const field = isHtml(s, 'input', 'textarea', 'select');
@@ -503,7 +519,7 @@ const heard = (() => {
       yes('required', 'aria-required', field && s.self.required);
       { const v = aria(s, 'aria-invalid'); if (v !== null && v !== '' && v !== 'false') l.invalid = v === 'grammar' || v === 'spelling' ? v : 'true'; }
       if (html && /^h[1-6]$/.test(s.local) && r === 'heading') l.level = /^[1-9]\d*$/.test(aria(s, 'aria-level') ?? '') ? aria(s, 'aria-level') : s.local[1];
-      else if (LEVELLED.has(r)) { const v = aria(s, 'aria-level'); if (/^[1-9]\d*$/.test(v ?? '')) l.level = v; else if (r === 'heading') l.level = '2'; }
+      else if (LEVELLED.has(r)) { const v = aria(s, 'aria-level'); if (/^[1-9]\d*$/.test(v ?? '')) l.level = v; else if (r === 'heading') l.level = '2'; else if (r === 'listitem' || r === 'treeitem') { let n = 0; const of = r === 'listitem' ? 'list' : 'treeitem'; for (const x of around(s)) if (role(x) === of) n++; l.level = String(of === 'list' ? Math.max(n, 1) : n + 1); } }
       if (/^(?:slider|spinbutton|scrollbar|progressbar|meter|separator)$/.test(r)) {
         const own = isHtml(s, 'input', 'progress', 'meter');
         put('valuenow', own ? (s.local === 'progress' && hAttr(s.id, 'value') === null ? null : s.self.value) : says(s, 'aria-valuenow'));
@@ -540,8 +556,9 @@ const heard = (() => {
         const [p] = holder(s);
         if (p === null) return;
         // (Lists of thousands: what holds them is counted once.)
-        if (placed.version !== X.version || placed.of !== p || placed.r !== r) {
-          placed = { version: X.version, of: p, r, l: new Map() };
+        let placed = memo.placed;
+        if (placed === null || placed.of !== p || placed.r !== r) {
+          placed = memo.placed = { of: p, r, l: new Map() };
           const look = (x) => { for (const y of inside(x)) if (y.k === ELEMENT && !unseen(y) && !silent(y)) { const q = role(y); if (q === r || (r.startsWith('menuitem') && q.startsWith('menuitem'))) placed.l.set(y, placed.l.size + 1); else if (q === 'generic' || q === 'none') look(y); } };
           look(p);
         }
@@ -552,7 +569,6 @@ const heard = (() => {
       const i = group.indexOf(s);
       if (i >= 0) { l.posinset = String(i + 1); l.setsize = String(group.length); }
     }
-    let placed = { version: -1 };
 
     // ---- the tree that is told
 
@@ -562,14 +578,23 @@ const heard = (() => {
       if (r === 'none') return true;
       return !touches(s) && says(s, 'aria-label') === null && !named(s, 'aria-labelledby').length && blank(hAttr(s.id, 'title') ?? '') && says(s, 'aria-roledescription') === null && !named(s, 'aria-describedby').length && says(s, 'aria-description') === null && !/^(?:polite|assertive)$/.test(aria(s, 'aria-live') ?? '');
     }
+    /** A `<label>` that only says the name of a box to tick: it would be heard twice. */
+    function onlyNames(s) {
+      if (!isHtml(s, 'label')) return false;
+      const c = s.self.control;
+      return c !== null && S(c).local === 'input' && /^(?:checkbox|radio)$/.test(inputType(S(c))) && says(S(c), 'aria-label') === null && !named(S(c), 'aria-labelledby').length;
+    }
     /** What is told inside it, next after next. (Text is told too, by its own number.) */
     function children(s) {
       const out = [], lean = WHOLE.has(role(s));
-      const look = (x, dark) => {
+      // (`mute`: the words are those of a box that says them itself.)
+      const look = (x, dark, mute) => {
         for (const y of inside(x)) {
-          if (y.k !== ELEMENT) { if (!dark && !lean && !blank(hData(y.id))) out.push(y); continue; }
+          if (y.k !== ELEMENT) { if (!dark && !lean && !mute && !blank(hData(y.id))) out.push(y); continue; }
           if (unseen(y) || silent(y)) continue;
-          if (passed(y, role(y)) || (lean && !touches(y))) look(y, invisible(y)); else if (invisible(y)) look(y, true); else out.push(y);
+          const still = mute || onlyNames(y), r = role(y);
+          if (still && !(passed(y, r) || r === 'html-label') && (r === 'link' || touches(y))) { out.push(y); continue; }
+          if (still || passed(y, r) || (lean && !touches(y))) look(y, invisible(y), still); else if (invisible(y)) look(y, true, still); else out.push(y);
         }
       };
       if (s.k === DOCUMENT) { const r = s.self.documentElement; return r === null ? [] : [S(r)]; }
@@ -609,6 +634,7 @@ const heard = (() => {
       const out = [];
       if (told === X.version) return out;
       told = X.version;
+      begin();
       const here = new Set();
       for (const w of X.windows) {
         if (S(w).dead) continue;
@@ -632,7 +658,7 @@ const heard = (() => {
       return out;
     }
     return {
-      news,
+      news, begin,
       role: (s) => (connected(s) ? role(s) : ''), name: nameOf, tell, parent, hushed: (s) => hushed(s) || (s.k === ELEMENT && passed(s, role(s))), children,
     };
   }
@@ -649,6 +675,7 @@ function tellAll(from, deep) {
     out.push([t.id, up ?? '', t.role, clean(t.name), clean(t.description), Object.entries(t.states).flat().map(clean).join('\x03'), t.children.join(' ')].join('\x02'));
     if (deep && t.role !== 'text') for (const id of t.children) walk(S(wrap(id)), t.id);
   };
+  h.begin();
   const s = from === null ? S(S(document).self.documentElement) : S(wrap(from));
   if (s.k !== ELEMENT && s.k !== TEXT) return '';
   if (from !== null && h.hushed(s)) return '';
@@ -677,9 +704,11 @@ const blankText = (t) => /^[\t\n\f\r ]*$/.test(t);
 ariaNotifies(Element);
 ariaNotifies(Document);
 /** For our test runner: as WebDriver shows it. */
-function heardForTests(x) {
+function heardForTests(x, deep) {
+  if (deep === true) return tellAll(null, true).split('\x01').map((l) => { const [id, , role, label, description, states] = l.split('\x02'), o = { id: `n${id}`, role, label, description }, k = states.split('\x03'); for (let i = 0; i + 1 < k.length; i += 2) o[k[i]] = k[i + 1]; return o; });
   const s = S(typeof x === 'string' ? wrap(+x.slice(1)) : x), h = heard();
   if (!connected(s)) return { role: '', label: '', children: [] };
+  h.begin();
   const t = h.tell(s), up = h.parent(s);
   return { ...t.states, accessibilityId: `n${t.id}`, parent: up ? `n${up.id}` : null, role: t.role, label: t.name, description: t.description, children: t.children.map((id) => `n${id}`) };
 }

@@ -1095,7 +1095,9 @@ impl Pagina for Arbore {
         }
         self.size_up(el);
         let mut styles = core::mem::take(&mut self.styles);
+        styles.keep(self, el, self.version);
         let v = styles.pseudo(self, el, pseudo, property);
+        styles.fresh = false;
         self.styles = styles;
         v
     }
@@ -1111,7 +1113,9 @@ impl Pagina for Arbore {
             }
         }
         let mut s = core::mem::take(&mut self.styles);
+        s.keep(self, el, self.version);
         let v = s.computed(self, el, property);
+        s.fresh = false;
         self.styles = s;
         v
     }
