@@ -118,3 +118,7 @@ Adus la zi: 8 dec 2026, după ședința C-190. Data din paranteză e decizia de 
 - **Placa:** OS-ul are prioritate. Până se termină cele 7 nopți: **două rulări lungi pe zi** (fiecare = o „noapte” din 7: rularea + nota română), una ziua și una noaptea; Kronos primește golurile (sarcini scurte, notări pe procesor, S200 / S204 / S199). Fereastra de zi a lui Kronos din `RESURSE.md` e suspendată până la noaptea 7.
 - **Sesiunea OS:** ordinea de lucru = mutarea întâi (C-203); e-mailul și uneltele de birou după mutare.
 - **BIOS:** Adrian vine la workstation când poate (pornire după pană de curent + pornire întâi în OS).
+
+## 2026-12-18 22:39 — Adrian: „Da pentru pct 4” + 4 rulări OS în 24 h
+- **DA la 3.5: OS-ul instalat pe SSD-ul Kingston (scrierea pe disc)** când OS-ul o are gata de probă (C-203 p.4).
+- **Ritmul nopților:** câte o rulare lungă OS cât de des se poate — „1 acum, 1 dimineața, 1 după-amiaza, 1 seara”. Fiecare rulare = o „noapte” din 7. Ca să nu pierdem o repornire, **nota română a rulării anterioare se pune la începutul listei următoare** (`antrenare punct-513` + `run kronos --model …pas_<R>.kgr --examen …`, doar procesor, ~41 min), apoi antrenarea.
