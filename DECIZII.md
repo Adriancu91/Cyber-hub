@@ -113,3 +113,8 @@ Adus la zi: 8 dec 2026, după ședința C-190. Data din paranteză e decizia de 
 
 ## 2026-12-18 22:30 — Adrian: „Da” — pachetul de 608 min (S206) pe stick
 - DA la copierea pachetului S206 (608 min, fără bucăți) pe stick, **după ce S200 arată că modelele din OS se notează în Windows** (recomandarea Kronos). Într-un dosar separat; S181 / S195 rămân. Centrul face copierea.
+
+## 2026-12-18 22:35 — Adrian: „Da” — GRĂBIM MUTAREA ÎN OS (C-203)
+- **Placa:** OS-ul are prioritate. Până se termină cele 7 nopți: **două rulări lungi pe zi** (fiecare = o „noapte” din 7: rularea + nota română), una ziua și una noaptea; Kronos primește golurile (sarcini scurte, notări pe procesor, S200 / S204 / S199). Fereastra de zi a lui Kronos din `RESURSE.md` e suspendată până la noaptea 7.
+- **Sesiunea OS:** ordinea de lucru = mutarea întâi (C-203); e-mailul și uneltele de birou după mutare.
+- **BIOS:** Adrian vine la workstation când poate (pornire după pană de curent + pornire întâi în OS).
