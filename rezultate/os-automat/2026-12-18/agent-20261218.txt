@@ -113,3 +113,36 @@
 
 **Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Valoarea 0 de la „sonerie” este normala, fiindca jurnalul o marcheaza ca scriere fara recitire. Testul 5 nu s-a terminat inca, iar testul 6 urmeaza.
 
+2026-12-18 17:55 tura 66
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video (adunare q8, lot 6, 72.819 pasi planificati). Calculatorul e pornit de aproximativ 2 ore si 17 minute.
+
+**Progres:** jurnalul nou nu arata pasi facuti, viteza sau pierderi, doar activitate obisnuita a placii.
+
+**Placa video:**
+- 67 °C
+- nucleu 1920 MHz la 100% incarcare, memorie 9501 MHz la 69%
+- consum 280,6 W din limita de 290 W
+
+Placa e putin franata de limita de putere, nu de caldura.
+
+**Memoria calculatorului:** aproximativ 5,2 GB folosita, aproximativ 122 GB libera. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare sau avertisment. Notele „scriere fara recitire” sunt doar informative.
+
+2026-12-18 18:06 tura 71
+**Ce ruleaza:** lista automata e la pasul 5 din 6, testul placii video (adunare q8, lot 6, 72.819 pasi planificati). Calculatorul e pornit de aproximativ 2 ore si 27 de minute. Nu sunt lucrari in coada.
+
+**Placa video:** 67 °C, nucleu la 1920 MHz si incarcat 100%, memorie la 9501 MHz si incarcata 70%. Consuma 281 W din limita de 290 W.
+
+**Memoria calculatorului:** folosite aproximativ 5,2 GiB, libere aproximativ 122 GiB.
+
+**Abateri:** nu sunt erori si nici avertismente. Placa raporteaza un motiv de incetinire activ (cod 0x4), dar nu este din cauza temperaturii. Jurnalul nu arata inca pasul curent, viteza sau pierderile testului.
+
+2026-12-18 18:16 tura 76
+Ruleaza testul automat al placii video, etapa 5 din 6 (pana la 72819 pasi). Raportul se scrie in /usb/auto/raport-20261218-1539.txt. Testul nu s-a terminat inca.
+In randurile noi nu apar pasul curent, viteza sau pierderile, doar comenzi interne trimise placii.
+Placa video lucreaza la 100%, are 67 °C si ceasuri de 1920 MHz (nucleu) si 9501 MHz (memorie). Incarcarea memoriei este 69.
+Consuma aproximativ 282 W din limita de 290 W. De aceea isi reduce putin viteza din cauza puterii, nu din cauza caldurii.
+Memoria calculatorului: aproximativ 5,2 GiB folosita si 122,5 GiB libera. Calculatorul este pornit de circa 2 h 38 min, iar reteaua merge.
+Nu apar erori sau avertismente.
+
