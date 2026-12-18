@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-19 00:38 · `5ea9e6b` · picat:  antrenare-copiaza-date  
+- `antrenare-copiaza-date`:
+  - - MOTIV: QEMU a iesit cu codul 1 dupa 0s, asteptat succes (33); texte gasite 0 din 16; ultimul rand: 'Is another process using the image [/home/adrian/laborator-ci/lucru/s2/build/copiaza-date.img]?'; liniste pe serial 0s; QEMU a avut 0s de procesor; incarcarea 5.4 pe 16 nuclee
+  - - lipseste textul: 'TASTATURA: astept taste'
+  - - lipseste textul: 'antrenare copiaza-date: sursa /usb/antrenare/stricat: 3 bucati, 2700 simboluri (6338 octeti), amprenta d7e7be972df57856'
+  - - lipseste textul: 'antrenare copiaza-date: bucata_00000.bin: 2000 octeti copiati, SHA-256 bun'
+
 ## 2026-12-18 19:36 · `53d833b` · picat:  email-deschide-capcane  
 - `email-deschide-capcane`:
   - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 33s, asteptat succes (33); texte gasite 13 din 13; panica: '[  31.280] ERR   PANIC: cadre pierdute dupa ELF: 48312 inainte, 50064 dupa'; liniste pe serial 0s; QEMU a avut 4s de procesor; incarcarea 1.0 pe 16 nuclee
