@@ -147,5 +147,8 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **`set_style_sheet(link, "")`** (nou, sesiunea 25): `<link>`-ul nu mai e foaie de stil (i s-a schimbat `rel`, `href` sau `type`): stilurile lui nu mai contează. Cât se aduce o foaie nouă, rămâne cea veche.
 - **Atributul `media`** al unui `<link>` sau `<style>` (schimbat, sesiunea 25): când un script îl schimbă, foaia nu se mai cere din nou; te uiți tu la atribut (`media="print"` schimbat în `all` după încărcare e felul obișnuit în care site-urile își aduc stilurile fără să țină pagina pe loc).
 
+- **Ferestre modale** (nou, sesiunea 25): o apăsare în jurul unei ferestre deschise cu `showModal()` e acum una pe fereastra însăși (pe `::backdrop`), cum vor site-urile care închid la clic în afară (`if (e.target === dialog) dialog.close()`). Dacă `hit_test` dă deja fereastra pentru acel loc, merge la fel; `rects` trebuie să dea dreptunghiul ei, după el se vede dacă apăsarea e în afară.
+- **Tasta Tab** (schimbat, sesiunea 25): un meniu `popover` deschis de un buton vine la rând imediat după buton, oriunde ar fi scris în pagină; după un clic pe un text, Tab merge mai departe de acolo. Nimic de scris.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

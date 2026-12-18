@@ -1765,7 +1765,7 @@ const FOCUSABLE = new Set(['button', 'input', 'select', 'textarea', 'iframe', 's
 /** The number in `tabindex`, or null. */
 const tabPlace = (s) => { const t = hAttr(s.id, 'tabindex'), m = t === null ? null : /^[\t\n\f\r ]*([-+]?\d+)/.exec(t); return m && Math.abs(+m[1]) <= 2147483648 ? m[1] | 0 : null; };
 const mainSummary = (s) => { const p = s.self.parentElement; return p !== null && p.localName === 'details' && firstSummary(p) === s.self; };
-const focusable = (s) => (s.ns === SVG && s.local === 'a' && svgAttr(s, 'href') !== null) || (s.ns === MATHML && s.local === 'a' && hAttr(s.id, 'href') !== null) || s.ns === HTML && ((FOCUSABLE.has(s.local) && !isDisabled(s) && !(s.local === 'input' && inputType(s) === 'hidden') && !(s.local === 'summary' && !mainSummary(s))) || ((s.local === 'a' || s.local === 'area') && hAttr(s.id, 'href') !== null));
+const focusable = (s) => (s.ns === SVG && s.local === 'a' && svgAttr(s, 'href') !== null) || (s.ns === MATHML && s.local === 'a' && hAttr(s.id, 'href') !== null) || s.ns === HTML && ((FOCUSABLE.has(s.local) && !isDisabled(s) && !(s.local === 'input' && inputType(s) === 'hidden') && !(s.local === 'summary' && !mainSummary(s))) || ((s.local === 'a' || s.local === 'area') && hAttr(s.id, 'href') !== null) || (s.local === 'details' && firstSummary(s.self) === null));
 /** The first thing inside the shadow tree of `s` that can have the focus (`delegatesFocus`). */
 function focusInside(s) {
   let first = null;

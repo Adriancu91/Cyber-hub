@@ -2051,3 +2051,30 @@ fn sheets_that_take_in_others() {
         assert_eq!(asked.iter().filter(|a| a.ends_with("a.css")).count(), 1, "{asked:?}");
     });
 }
+
+/// Tab goes from a button into the popover that it has opened, wherever that is written, and back out next to it; Esc and a press
+/// outside close a dialog that allows it; a press around a modal dialog is one on the dialog.
+#[test]
+fn tab_through_what_is_open() {
+    run(|| {
+        let mut p = styled(
+            "<div id=m popover><button id=u>1</button><button id=v>2</button></div><button id=a>a</button><button id=b popovertarget=m>meniu</button><button id=c>c</button><p id=t>text</p><button id=e>e</button>\
+             <dialog id=d closedby=any open><i id=i>x</i></dialog><script>document.addEventListener('focusin', (x) => console.log(x.target.id)); d.oncancel = () => console.log('cancel'); d.onclose = () => console.log('închis');\
+             document.addEventListener('click', (x) => console.log('clic', x.target.id));</script>",
+        );
+        let tab = |p: &mut Page<Arbore>| {
+            p.key(true, "Tab", "Tab");
+            p.key(false, "Tab", "Tab");
+        };
+        let (b, t) = (by_id(&p, "b"), by_id(&p, "t"));
+        p.mouse("down", Some(b), 1.0, 1.0, 0);
+        p.mouse("up", Some(b), 1.0, 1.0, 0);
+        for _ in 0..3 {
+            tab(&mut p);
+        }
+        p.mouse("down", Some(t), 1.0, 1.0, 0);
+        p.mouse("up", Some(t), 1.0, 1.0, 0);
+        tab(&mut p);
+        assert_eq!(lines(&mut p), ["b", "cancel", "clic b", "u", "v", "c", "clic t", "e", "închis"]);
+    });
+}

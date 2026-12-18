@@ -683,7 +683,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                     && (matches!(p.local_name(n), "iframe" | "frame" | "animate" | "set" | "animateTransform" | "animateMotion")
                         || (policed && (p.local_name(n) == "meta" || under_policy(p, n)))
                         || (all && matches!(p.local_name(n), "img" | "link" | "object" | "embed" | "video" | "audio" | "source" | "track" | "input" | "image"))
-                        || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || a.local == "shadowrootmode" || a.local == "customelementregistry" || (a.local == "open" && p.local_name(n) == "details") || (watch == 1 && a.local == "is"))
+                        || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || a.local == "shadowrootmode" || a.local == "customelementregistry" || (a.local == "open" && matches!(p.local_name(n), "details" | "dialog")) || (watch == 1 && a.local == "is"))
                         || (watch == 1 && p.local_name(n).contains('-')))
             });
         }
