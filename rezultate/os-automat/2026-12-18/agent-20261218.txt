@@ -63,3 +63,26 @@
 **Memoria calculatorului:** aproximativ 5,2 GiB folosita, aproximativ 122,5 GiB libera. Reteaua merge la 100 Mb/s.
 **Abateri:** nicio eroare sau avertisment. Placa e usor incetinita (cod 0x4), dar motivul nu e temperatura.
 
+2026-12-18 16:52 tura 36
+**Ce ruleaza:** lista automata e la testul 5 din 6, un test pe placa video planificat la 72.819 pasi. Raportul se scrie in /usb/auto/raport-20261218-1539.txt.
+
+**Cifre:** calculatorul merge de aproximativ 74 de minute. Memoria e in regula: libere ~125 GB, folosite ~5,2 GB. Reteaua e conectata la 100 Mb/s. Jurnalul nu arata pasul atins, viteza, pierderile sau temperatura.
+
+**Abateri:** nu apar erori sau avertismente. Jurnalul arata doar placa video primind aceleasi comenzi la fiecare cateva sutimi de secunda, deci testul pare activ. Testul 5/6 nu s-a terminat inca.
+
+2026-12-18 17:03 tura 41
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video (72.819 pasi planificati, lot 6). Jurnalul nu arata inca pasul curent, viteza sau pierderile. Nu e nicio lucrare in coada.
+**Placa video:** 67,4 °C, incarcare 100% pe nucleu si 75% pe memorie, nucleu la 1.905–1.920 MHz, memorie la 9.501 MHz, stare de performanta maxima (P0).
+**Putere:** 281,6 W din limita de 290 W. Incetinirea are codul 0x4, care nu e de la caldura.
+**Calculator:** pornit de aproximativ 1 h 24 min. Memoria libera e de aproximativ 122,5 GiB, iar cea folosita de aproximativ 5,2 GiB. Reteaua e conectata la 100 Mb/s.
+**Abateri:** nicio eroare si niciun avertisment in randurile noi. Toate cele 7 citiri de pe placa au reusit.
+
+2026-12-18 17:13 tura 46
+**Acum ruleaza:** lista automata, pasul 5 din 6. Este un test pe placa video care ar trebui sa faca 72.819 pasi. Raportul se scrie in /usb/auto/raport-20261218-1539.txt.
+
+**Cifre:** calculatorul e pornit de aproximativ 1 ora si 35 de minute. Memoria folosita e de circa 5,2 GB, iar libera de circa 122 GB. Jurnalul nu arata pasii facuti, viteza, pierderile sau temperatura.
+
+**Jurnal:** placa video primeste aceleasi comenzi care se repeta, toate normale. Nu apare nicio eroare si niciun avertisment. Programul gh-ia a cerut acces la fisierul cu cheia GitHub, iar un proces s-a incheiat fara probleme (cod 0).
+
+**Altele:** reteaua e conectata la 100 Mb/s, iar in /usb/lucrari nu e nicio lucrare.
+
