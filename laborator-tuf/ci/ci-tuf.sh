@@ -45,7 +45,23 @@ EOF
         && { gpush 2>/dev/null || { git pull -q --rebase && gpush; }; }
 }
 
+# The build folders of the copies grow with every new test feature (~110 GB each by 17 dec 2026, the disk filled up).
+# Under CI_MIN_GB free, every copy but the first loses its cargo folders (build/target-*): only what the next build
+# makes again, never sources, results or logs. Adrian's "Da, goleste", 18 dec 2026.
+free_space() {
+    local min="${CI_MIN_GB:-80}" free
+    free=$(df -BG --output=avail "$CI" | tail -1 | tr -dc '0-9')
+    (( free >= min )) && return
+    log "doar ${free} GB liberi (sub ${min}): golesc build/target-* in copiile 2..$SLOTS"
+    local s
+    for s in $(seq 2 "$SLOTS"); do
+        nice -n 19 ionice -c3 rm -rf "$CI/lucru/s$s/build/"target-*
+    done
+    log "dupa golire: $(df -BG --output=avail "$CI" | tail -1 | tr -dc '0-9') GB liberi"
+}
+
 one_pass() {
+    free_space
     [[ -d "$CI/unelte/.git" ]] || git clone -q "$URL" "$CI/unelte" || { log "clone a picat"; return; }
     git -C "$CI/unelte" fetch -q origin '+refs/heads/main:refs/remotes/origin/main' '+refs/heads/wip/*:refs/remotes/origin/wip/*' || { log "fetch a picat"; return; }
     git -C "$CI/unelte" checkout -q --force origin/main

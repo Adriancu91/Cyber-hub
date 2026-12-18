@@ -10,7 +10,7 @@
   - fereastra o pune sub `-- ` la scrisoarea nouă, la răspuns (deasupra citatului) și la redirecționare; se poate șterge;
   - `email trimite` / `redirectioneaza` o adaugă la sfârșit, afară de un text deja semnat; fișier lipsă: terminalul refuză.
   - QEMU `email-semnatura` (30, nou) + celelalte 10 de e-mail trec.
-- **TUF a repornit (cădere de curent, ~16:18):** bucla CI, panoul, releul și Funnel au pornit singure; trezirea programată s-a pierdut și a fost refăcută.
+- **Discul TUF s-a umplut** (17 dec ~23:00, bucla CI oprită peste noapte): golite cu „da”-ul lui Adrian dosarele de compilare din copiile 4–6 (264 GB liberi); bucla le golește acum singură sub 80 GB liberi.
 - **Pagina de telefon:** butoanele **Starea** și **Repornește** (cu cod de confirmare), probate; releul o servește.
 - **Telecomanda MERGE pe TUF** (16 dec 11:29): Funnel PORNIT, un singur port (al OS-ului); pagina de telefon doar în tailnet.
   Oprire: `sudo tailscale funnel --https=443 off` (README releu).
