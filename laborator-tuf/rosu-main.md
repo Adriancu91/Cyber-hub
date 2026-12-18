@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-18 19:36 · `53d833b` · picat:  email-deschide-capcane  
+- `email-deschide-capcane`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 33s, asteptat succes (33); texte gasite 13 din 13; panica: '[  31.280] ERR   PANIC: cadre pierdute dupa ELF: 48312 inainte, 50064 dupa'; liniste pe serial 0s; QEMU a avut 4s de procesor; incarcarea 1.0 pe 16 nuclee
+  - | [  23.620] INFO  proces: firul 19 a iesit cu codul 0
+  - | [  30.270] INFO  proces: firul 24 a iesit cu codul -9
+  - | [  31.270] INFO  proces: firul 23 a iesit cu codul -9
+
 ## 2026-12-17 09:14 · `f4e638d` · picat:  raport-lung  
 - `raport-lung`:
   - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 14s, asteptat succes (33); texte gasite 8 din 10; panica: '[  11.740] ERR   PANIC: test: raport-lung: consola nu ajunge la celelalte fire (10 randuri de asteptat)'; liniste pe serial 0s; QEMU a avut 14s de procesor; incarcarea 12.6 pe 16 nuclee
