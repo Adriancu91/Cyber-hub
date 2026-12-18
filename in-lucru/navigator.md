@@ -1,1 +1,1 @@
-liber · terminat 2026-12-18 09:17 · următorul pas: N3b, B6 — întâi dosarele nemăsurate (`import-maps`, `workers`, `trusted-types`, `svg`, `fetch`, lista în `pagina/PROGRES.md`), apoi `@property` sau `cross-origin-embedder-policy`
+ocupat · început 2026-12-18 12:21 · sarcina: N3b, B6 — dosarele nemăsurate, apoi un lot nou (părțile 72+) · estimat gata: 15:15
