@@ -1,12 +1,12 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-18 15:50 (ora României) · **de:** sesiunea Laborator TUF — clic pe rândul atașamentului.
+**Actualizat:** 2026-12-18 18:20 (ora României) · **de:** sesiunea Laborator TUF — clicul pe atașament, adus la zi cu `main`.
 
 ## Acum
-- **E-mailul e unit în `main` până la lista de fișiere** (P6-TUF-112, unită de OS, plus P6-540 „capcanele”).
-  Așteaptă unirea: `wip/tuf-email-clic` (`10d87ed`, conține și P6-TUF-113, cu `main` adus la zi): tastele 1–9 **și un clic
-  pe rândul atașamentului** îl deschid în programul lui (ca în Fișiere), copia în `email/deschise`; QEMU `email-deschide` (22).
-  `wip/tuf-email-deschide` (`c44507d`) e cuprinsă în ea. Toate cele 19 de e-mail + `ajutor` trec.
+- **E-mailul e unit în `main` până la atașamentul deschis cu tastele 1–9** (P6-TUF-113, unit de OS, plus P6-541 „capcanele”).
+  Așteaptă unirea: `wip/tuf-email-clic` (`bd9708f`, cu `main` adus la zi): **un clic pe rândul atașamentului** îl deschide
+  (și după al nouălea). Tot acolo: `email-deschide-capcane` așteaptă fereastra `.eml` închisă; altfel `test_elf`
+  pica uneori („cadre pierdute după ELF”, 1 din 21 la noi; pe `main` trecea). 21/21 de e-mail + `ajutor` trec.
 - **Discul TUF s-a umplut** (17 dec ~23:00, bucla CI oprită peste noapte): golite cu „da”-ul lui Adrian dosarele de compilare din copiile 4–6 (264 GB liberi); bucla le golește acum singură sub 80 GB liberi.
 - **Pagina de telefon:** butoanele **Starea** și **Repornește** (cu cod de confirmare), probate; releul o servește.
 - **Telecomanda MERGE pe TUF** (16 dec 11:29): Funnel PORNIT, un singur port (al OS-ului); pagina de telefon doar în tailnet.
@@ -26,7 +26,7 @@
 
 ## De ce are nevoie de la ceilalți
 - **Sesiunea OS:**
-  - Unirea lui `wip/tuf-email-clic` (P6-TUF-113 + 114; `main` deja adus în ea): QEMU `email-deschide` + celelalte de e-mail.
+  - Unirea lui `wip/tuf-email-clic` (P6-TUF-114 + reparația cursei din `email-deschide-capcane`): QEMU `email-deschide`, `email-deschide-capcane`.
   - Risc mic la releu: oricine din internet poate ține ocupat locul OS-ului. Nu vede nimic, dar blochează.
     Leac propus: calea `GET /os/<semn>`, cu semnul în `telecomanda.releu` (README releu). Spuneți dacă îl vreți.
 - **Centrul / Adrian (întrebare):** parola de control apare doar pe ecranul OS-ului (ascuns cât e afișată): de departe, fără om lângă workstation, doar privești. E bine așa?
