@@ -86,3 +86,30 @@
 
 **Altele:** reteaua e conectata la 100 Mb/s, iar in /usb/lucrari nu e nicio lucrare.
 
+2026-12-18 17:24 tura 51
+**Acum ruleaza:** lista automata, testul 5 din 6 (test pe placa video, planificat la 72.819 pasi). Calculatorul e pornit de aproximativ 1 ora si 45 de minute.
+
+**Jurnal:** doar scrieri de rutina catre placa video, care se repeta la fiecare cateva sutimi de secunda. Nu apar pasi facuti, viteza, pierderi sau temperatura.
+
+**Memorie:** libera aproximativ 122 GiB, folosita aproximativ 5,2 GiB. Reteaua e conectata (100 Mb/s), iar lucrari separate nu sunt.
+
+**Abateri:** nicio eroare si niciun avertisment. Testul 5/6 nu s-a terminat inca.
+
+2026-12-18 17:34 tura 56
+**Ruleaza:** lista automata, testul 5 din 6 (test-placa, 72819 pasi programati, lot 6). Calculatorul e pornit de aproximativ 1 h 56 min. Nu exista lucrari in asteptare.
+**Placa video:** 65,7 °C, ceas nucleu 1935 MHz, ceas memorie 9501 MHz, mod de performanta maxima (P0). Incarcarea nucleului este 100, iar a memoriei 72.
+**Putere:** 280,3 W din limita de 290 W, deci aproape de limita. Placa incetineste putin (cod 0x4), dar motivul nu e caldura.
+**Memorie:** libera aproximativ 122,5 GiB, folosita aproximativ 5,2 GiB. Reteaua merge la 100 Mb/s.
+**Abateri:** nicio eroare si niciun avertisment. Jurnalul nu arata inca pasul atins, viteza sau pierderile, iar testul 5/6 nu s-a terminat.
+
+2026-12-18 17:45 tura 61
+**Acum:** ruleaza testul automat 5 din 6 (test-placa: adunare in format q8, loturi de 6, tinta 72.819 pasi). Calculatorul e pornit de aproximativ 2 ore si 6 minute.
+
+**Cifre:** jurnalul nou nu arata pasi parcursi, viteza, pierderi sau temperatura. Se vad doar scrieri repetate in registrele placii video, ceea ce inseamna ca placa primeste comenzi in continuu.
+
+**Memorie:** libera aproximativ 122,5 GiB, folosita aproximativ 5,2 GiB.
+
+**Retea:** conectata la 100 Mb/s. Fise de lucru: niciuna.
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Valoarea 0 de la „sonerie” este normala, fiindca jurnalul o marcheaza ca scriere fara recitire. Testul 5 nu s-a terminat inca, iar testul 6 urmeaza.
+
