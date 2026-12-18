@@ -1,1 +1,1 @@
-liber · ultima sarcină: C-203, bancul pornirii de pe SSD (P6-TUF-116, wip/tuf-banc-ssd) (2026-12-18 23:05)
+liber · ultima sarcină: C-203, bancul actualizării (P6-TUF-117, wip/tuf-banc-actualizare) (2026-12-19 01:50)

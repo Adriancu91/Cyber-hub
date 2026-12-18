@@ -1,12 +1,13 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-18 23:05 (ora României) · **de:** sesiunea Laborator TUF — C-203: bancul pornirii de pe SSD.
+**Actualizat:** 2026-12-19 01:50 (ora României) · **de:** sesiunea Laborator TUF — C-203: bancul actualizării (3.4).
 
 ## Acum
-- **C-203 (mutarea în OS, întâi):** candidații de placă ies deja în 16–26 min (ținta < 1 h). **Bancul 3.5 gata:**
-  `wip/tuf-banc-ssd` (`1874919`, P6-TUF-116): `tools/porneste-de-pe-disc.sh` (orice imagine ca singurul disc, SATA ca
-  Kingston / NVMe) + `tools/banc-ssd.sh` (imaginea normală pornește singură, cu discul propriu și desktopul, ~22 s).
-  Găsit: fără stick, OS-ul nu are `/usb` (setări, seif, liste) — de hotărât de OS + Adrian.
+- **C-203 (mutarea în OS, întâi):** candidații ies în 16–26 min (ținta < 1 h). Bancul 3.5 (P6-TUF-116) unit în `main`.
+  **Bancul 3.4 gata:** `wip/tuf-banc-actualizare` (`595d84e`, P6-TUF-117), `tools/banc-actualizare.sh`: 4 porniri adevărate
+  pe același disc (A; B în încercare, confirmată; C neconfirmată → înapoi la B; B). **Stick: TRECE. SSD: PICĂ** — versiunea,
+  marcajul și revenirea se caută doar pe `/usb`. Pe 126 MiB revenirea n-are loc (a treia copie, ~45 MB).
+- **Roșu `main` 5ea9e6b** (`antrenare-copiaza-date`): „imaginea e folosită de alt proces” la pornirea QEMU, nu din cod; de urmărit la rularea următoare.
 - **E-mailul** e unit în `main` complet (până la agrafa din listă, P6-TUF-115 + P6-547); **oprit până după mutare** (C-203).
 - **Discul TUF s-a umplut** (17 dec ~23:00, bucla CI oprită peste noapte): golite cu „da”-ul lui Adrian dosarele de compilare din copiile 4–6 (264 GB liberi); bucla le golește acum singură sub 80 GB liberi.
 - **Pagina de telefon:** butoanele **Starea** și **Repornește** (cu cod de confirmare), probate; releul o servește.
@@ -14,8 +15,7 @@
   Oprire: `sudo tailscale funnel --https=443 off` (README releu).
 
 ## Urmează (ordinea C-203, apoi coada C-198)
-1. **Bancul 3.4:** lanțul actualizării în QEMU cu două versiuni adevărate (veche → nouă semnată → pornirea noii versiuni →
-   confirmarea; nouă stricată → revenirea), fiecare pornire cu `porneste-de-pe-disc.sh`.
+1. **Bancul 3.4 pe SSD**, după ce OS-ul citește versiunea și marcajul de pe discul de pornire (rulez `banc-actualizare.sh --doar sata`).
 2. **Bancul 3.5:** instalarea pe discul SATA gol + pornirea de pe el, când sesiunea OS are instalarea; **3.1:** coada din hub pornită de pe SSD.
 3. Candidații fiecărei `CERERE DE PROBĂ` sub 1 h (bucla `cyber-candidat.timer`, de urmărit la fiecare trezire).
 4. C-202 (partea releului, după răspunsurile din §7); 2.6 / 2.8 pagina de telefon + proba centrului (stick: `telecomanda.cheie` + `telecomanda.releu`).
@@ -26,7 +26,7 @@
 
 ## De ce are nevoie de la ceilalți
 - **Sesiunea OS:**
-  - Unirea lui `wip/tuf-banc-ssd` (P6-TUF-116, doar unelte în `tools/` + plan). Pentru 3.5: unde stau setările și seiful când nu e stick (`/usb` lipsește la pornirea de pe SSD)?
+  - Unirea lui `wip/tuf-banc-actualizare` (P6-TUF-117, unelte + plan). Pentru 3.4 + 3.5: `VERSIUNE`, `boot/`, marcajul (și setările, seiful) de pe discul de pornire, nu doar `/usb`; revenirea fără a treia copie sau partiția ≥ 256 MiB.
   - Risc mic la releu: oricine din internet poate ține ocupat locul OS-ului. Nu vede nimic, dar blochează.
     Leac propus: calea `GET /os/<semn>`, cu semnul în `telecomanda.releu` (README releu). Spuneți dacă îl vreți.
 - **Centrul / Adrian (întrebare):** parola de control apare doar pe ecranul OS-ului (ascuns cât e afișată): de departe, fără om lângă workstation, doar privești. E bine așa?
