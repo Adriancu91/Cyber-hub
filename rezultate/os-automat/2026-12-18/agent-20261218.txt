@@ -285,3 +285,26 @@ Datele primite nu contin cati pasi s-au facut, viteza, pierderile sau temperatur
 
 **Abateri:** nu apar erori sau avertismente. Placa raporteaza un motiv de incetinire cu codul 0x4, care nu e termic. Randurile noi nu contin pasul curent, viteza sau pierderile, asa ca nu pot spune cat a avansat testul.
 
+2026-12-18 21:05 tura 156
+**Ce ruleaza:** lista automata e la pasul 5 din 6, testul placii video (adunare q8, 72.819 pasi planificati, lot 6). Pornit de circa 5 h 26 min, nu sunt alte lucrari in coada.
+**Progres:** jurnalul nou nu arata pasi facuti, viteza sau pierderi, doar comenzi catre placa. Testul e inca in lucru, fara rezultat.
+**Placa video:** 66 °C, incarcare 100%, memoria placii 76%, ceas 1920 MHz (memorie 9501 MHz), regim maxim P0. Consuma circa 279 W din limita de 290 W.
+**Memoria calculatorului:** folosita circa 5,2 GB, libera circa 122 GB.
+**Abateri:** nicio eroare sau avertisment. Placa raporteaza un motiv de incetinire (cod 0x4) care nu e de la temperatura, probabil apropierea de limita de putere. Reteaua merge, dar doar la 100 Mb/s.
+
+2026-12-18 21:15 tura 161
+**Acum:** lista automata e la pasul 5 din 6, un test pe placa video (adunare q8, 72819 pasi). Testul s-a intors: **toti cei 17 pasi au trecut** (5.862.889 scrieri), iar cele 16 simboluri au fost comparate cu procesorul.
+**Abatere:** sistemul a refuzat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Lantul a trecut totusi.
+**Rapoarte:** copia e pe stick (ciclu-auto-20261218-2115.txt) si se trimite acum in hub. Programul de trimitere a cerut acces la cheia GitHub.
+**Calculator:** pornit de aproximativ 5 h 37 min. Memorie folosita: aproximativ 5 GiB; libera: aproximativ 123 GiB. Reteaua merge (100 Mb/s).
+Jurnalul nu da viteza, pierderile sau temperatura.
+
+2026-12-18 21:16 tura 1
+Ruleaza lista automata, ultimul pas (6 din 6): antrenarea „punct-513”. Pentru ea nu au aparut inca cifre (pasi, viteza, pierderi). Temperatura nu apare in date.
+
+Testul placii video s-a terminat bine: toti cei 17 pasi au trecut, cu aproape 5,9 milioane de scrieri. Rapoartele au fost trimise cu succes.
+
+Abateri: sistemul a blocat 11 scrieri cerute in afara zonei permise (la pasul „i8e-golden”), desi testul a trecut. Firul 9 a fost oprit fortat (cod -9), iar motivul nu apare in jurnal.
+
+Calculatorul merge de circa 5 ore si 37 de minute. Memorie: aproximativ 5 GB folositi si 123 GB liberi.
+
