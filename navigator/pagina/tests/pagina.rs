@@ -1901,6 +1901,9 @@ fn windows_kept_apart() {
         assert_eq!(at(&[("Cross-Origin-Opener-Policy", "same-origin")], "/singur")[0], "/singur true nume https://exemplu.ro");
         assert_eq!(at(&[("Cross-Origin-Opener-Policy", "same-origin")], "/liber")[0], "/liber false  https://exemplu.ro");
         assert_eq!(at(&[("Cross-Origin-Opener-Policy", "same-origin-allow-popups")], "/liber")[0], "/liber true nume https://exemplu.ro");
+        // A page with a policy of its own, and a window made of a `blob:` address.
+        let blob = "const w = open(URL.createObjectURL(new Blob(['<p>x'], { type: 'text/html' })), 'nume'); let k = 0; w.onload = () => console.log(w.document.body.textContent, w.opener === window)";
+        assert_eq!(go(&[("Content-Security-Policy", "img-src 'none'"), ("Cross-Origin-Opener-Policy", "same-origin")], blob).0, ["x true"]);
         let (l, asked) = go(&[], &see.replace("URL", "/probat"));
         assert_eq!(l, ["/probat true nume https://exemplu.ro", "false 0 object"], "only tried out: nothing changes");
         assert_eq!(asked.iter().filter(|u| u.ends_with("/rapoarte")).count(), 2, "the navigation, then the use of the window: {asked:?}");

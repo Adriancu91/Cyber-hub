@@ -337,8 +337,8 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
   if (cspBox) box = new Set([...cspBox].filter((x) => box === null || box.has(x)));
   const opaque = !ok || (box !== null && !box.has('allow-same-origin'));
   // (A page without an address of its own has the opener policy of the one that has asked for it.)
-  const giver = address.startsWith('blob:') ? blobAt(address)?.by ?? from : from;
-  if (s.tab && ok && !answer && !f.script) { f.parting ??= partingOf(s, f.by); partAt(s, f, address, opaque ? `null:${doc}` : originOf(giver), box === null ? openerPolicyFrom(giver) : NO_COOP, giver.endpoints, ''); }
+  const maker = address.startsWith('blob:') ? blobAt(address)?.by : undefined, giver = maker?.view ? maker : from;
+  if (s.tab && ok && !answer && !f.script) { f.parting ??= partingOf(s, f.by); partAt(s, f, address, opaque ? `null:${doc}` : originOf(inherits ? from : { url: address, id: doc }), box === null ? openerPolicyFrom(giver) : NO_COOP, giver.endpoints, ''); }
   const coop = ok && f.parting ? f.parting.coop : f.script ? old0.coop : NO_COOP, cut = !!f.parting?.cut;
   if (!cut && S(old).initial && (opaque ? ok && originOf(S(S(old).api.document)).startsWith('null:') : same)) {
     S(S(old).api.document).view = null;
