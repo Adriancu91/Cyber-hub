@@ -1,0 +1,18 @@
+2026-12-19 00:08 tura 41
+**Acum ruleaza** testul automat 5 din 6 (test-placa, 72819 pasi planificati), cu raportul in /usb/auto/raport-20261218-2243.txt. Calculatorul e pornit de aproximativ 1 ora si 25 de minute.
+
+**Cifre:** jurnalul nou nu arata inca pasi facuti, viteza, pierderi sau temperatura. Memoria e in regula: libera aproximativ 122 GiB, folosita aproximativ 5,2 GiB, heap 53% (2,66 din 4,99 GiB). Reteaua e conectata la 100 Mb/s, cu 4254 de pachete trimise si 8681 primite.
+
+**Jurnalul** contine doar mesaje obisnuite de la placa video, care se repeta la aproximativ 20 ms. Nu are erori sau avertismente.
+
+**Abateri:** niciuna. Testul 5/6 inca nu s-a terminat, iar testul 6 urmeaza. Nu exista lucrari in /usb/lucrari.
+
+2026-12-19 00:19 tura 46
+**Ce ruleaza:** lista automata, testul 5 din 6 (test-placa, 72819 pasi planificati). Calculatorul e pornit de aproximativ 1 h 35 min. Nu sunt lucrari in coada.
+
+**Cifre:** viteza, pierderile si temperatura nu apar in date. Memorie: ~122 GiB libera, ~5,2 GiB folosita (heap ~2,5 din 4,8 GiB). Reteaua e conectata la 100 Mb/s.
+
+**Jurnal:** placa video primeste aceleasi comenzi la cateva milisecunde, toate marcate INFO, fara erori sau avertismente. Programul gh-ia a cerut fisierul cu cheia GitHub (/usb/github.token). Un fir de lucru (61) s-a incheiat normal (cod 0).
+
+**Abatere:** ultimul rand din jurnal e de acum ~36 de secunde, iar testul 5/6 nu e inca terminat.
+
