@@ -2,13 +2,13 @@
  "sarcina": "S205",
  "rulare": "S205_A_t152_s1167",
  "stare": "ANTRENARE",
- "minut": 14.0,
+ "minut": 15.0,
  "minute_total": 152.0,
- "pas": 7344,
- "pierdere": 4.8932,
+ "pas": 7870,
+ "pierdere": 4.8499,
  "ctx": null,
  "memorie_mb": 3369,
- "temperatura_c": 59,
+ "temperatura_c": 61,
  "sfarsit_estimat": "10:02",
- "actualizat": "2026-12-18 07:44:50"
+ "actualizat": "2026-12-18 07:45:52"
 }
