@@ -297,3 +297,5 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-18 03:08 · pasul 1.9, partea 5 din 5 scrisă (`--faza-bucati`), dar neunită: pe `wip/P6-519`, testul lung oprit de două ori de repornirea mașinii; CI 762 cerut pe ramură. CI 760 verde.
 - 2026-12-18 05:49 · pasul 1.9, partea OS gata în SIMULARE (P6-519, `a5f93f4`): testul lung verde în CI 762; o greșeală prinsă tot acolo (`ghpush`), reparată înainte de unire. Pe placă așteaptă „da”.
 - 2026-12-18 05:49 · a douăzeci și una predare Navigator copiată (P6-535, `3ae29c3`); test262 rulat și de noi, 48 954 / 48 974. CI 761 verde, CI 765 în lucru.
+- 2026-12-18 08:55 · copia modelelor 1.6 / 1.7 pe stick (C-201, cererea centrului 07:58): `antrenare model-pe-stick` (P6-537, `950c6d1`, `[candidat]`); QEMU 4 / 4 și o copie la mărimea adevărată.
+- 2026-12-18 08:55 · steaua în e-mail unită (P6-TUF-109) cu patru reparații (P6-536); QEMU 14 / 14. CI 765 verde (pasul 1.9 în SIMULARE).

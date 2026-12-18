@@ -1,1 +1,1 @@
-ocupat · început 2026-12-18 08:29 · sarcina: P6-537 (C-201, cererea centrului 18 dec 07:58: modelele 1.6 / 1.7 copiate pe stick dintr-un rând de listă), după P6-536 (steaua în e-mail, gata) · estimat gata: 10:09
+liber · terminat 2026-12-18 08:55 · următorul pas: CI 767 și rularea de noapte 766; unirea lui wip/tuf-email-filtru (P6-TUF-110)
