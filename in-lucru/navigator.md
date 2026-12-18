@@ -1,1 +1,1 @@
-liber · terminat 2026-12-18 03:14 · următorul pas: N3b, B6 — întâi dosarele nemăsurate (`referrer-policy`, `svg`, `html/canvas`, `css/cssom`, lista în `pagina/PROGRES.md`), apoi `cross-origin-embedder-policy` sau `@property`
+ocupat · început 2026-12-18 06:21 · sarcina: N3b, B6 — întâi dosarele nemăsurate (referrer-policy, svg, canvas, cssom), apoi un lot nou (cross-origin-embedder-policy / @property) · estimat gata: 09:15
