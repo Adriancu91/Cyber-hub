@@ -73,6 +73,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/86-baze.js"),
     include_str!("js/89-animatii.js"),
     include_str!("js/89-miscari.js"),
+    include_str!("js/77-tipat.js"),
     include_str!("js/87-canvas.js"),
     include_str!("js/87-webgl-nume.js"),
     include_str!("js/87-webgl.js"),
@@ -1731,6 +1732,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 let when = match num(a, 3) as u8 {
                     1 => Moment::Before,
                     2 => Moment::Starting,
+                    3 => Moment::Said,
                     _ => Moment::Now,
                 };
                 p.motion_style(n, text(a, 1), text(a, 2), when).map_or(V::Null, V::String)

@@ -41,12 +41,14 @@ pub struct Moved {
     /// The longhands whose computed values are not what they were (for a fresh one: not those of `@starting-style`).
     pub changed: Vec<String>,
 }
-/// Whose values: of now, of the last question before this one, or now with the rules of `@starting-style`.
+/// Whose values: of now, of the last question before this one, now with the rules of `@starting-style`…
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Moment {
     Now,
     Before,
     Starting,
+    /// Of now, where `currentcolor` stays a word (for `computedStyleMap()`); the same answer as for `Now` will do.
+    Said,
 }
 
 /// The numbers are the DOM Standard's `nodeType` values.

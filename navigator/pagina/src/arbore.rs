@@ -1139,6 +1139,12 @@ impl Pagina for Arbore {
         let doc = self.owner_document(el);
         match when {
             Moment::Now => self.motion_value(el, pseudo, property, false),
+            Moment::Said => {
+                self.styles.said = true;
+                let v = self.motion_value(el, pseudo, property, false);
+                self.styles.said = false;
+                v
+            }
             Moment::Starting => self.motion_value(el, pseudo, property, true),
             Moment::Before => self.moments.get_mut(&doc)?.2.as_mut()?.motion_value(el, pseudo, property, false),
         }

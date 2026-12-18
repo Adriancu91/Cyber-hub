@@ -189,7 +189,6 @@ const CSS = {
   },
 };
 oDefine(CSS, Symbol.toStringTag, { value: 'CSS', configurable: true });
-for (const k of ['px', 'em', 'rem', 'percent', 'vw', 'vh', 'deg', 's', 'ms', 'number']) CSS[k] = (v) => ({ value: +v, unit: k, toString: () => `${+v}${k === 'percent' ? '%' : k === 'number' ? '' : k}` });
 
 {
   // A script may give an <input type=file> the files of a DataTransfer.

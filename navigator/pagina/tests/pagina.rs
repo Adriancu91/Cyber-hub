@@ -2078,3 +2078,40 @@ fn tab_through_what_is_open() {
         assert_eq!(lines(&mut p), ["b", "cancel", "clic b", "u", "v", "c", "clic t", "e", "închis"]);
     });
 }
+
+/// CSS Typed OM: styles as numbers and objects, and what `el.style` refuses since every property has its grammar.
+#[test]
+fn styles_as_numbers() {
+    run(|| {
+        let mut p = styled(
+            "<style>#a { width: 50%; margin-left: 2em } </style><div id=a style='font-size: 10px'>x</div><script>\
+             const m = a.attributeStyleMap, c = a.computedStyleMap(), no = (f) => { try { f(); return 'da'; } catch (e) { return e.name; } };\
+             m.set('width', CSS.px(10).add(CSS.percent(5))); console.log(a.style.width, m.get('width').constructor.name, CSS.in(1).to('px').value, m.size);\
+             m.delete('width'); console.log(c.get('width') + '', c.get('margin-left') + '', c.get('opacity').value, c.get('display') + '');\
+             m.set('transform', new CSSTransformValue([new CSSTranslate(CSS.px(1), CSS.px(2)), new CSSRotate(CSS.turn(0.5))])); console.log(a.style.transform, m.get('transform')[1].angle + '');\
+             console.log(no(() => m.set('width', CSS.deg(1))), no(() => CSS.px(1).add(CSS.s(1))), no(() => m.get('nu-e')), CSSNumericValue.parse('calc(1px + 2px * 3)') + '');\
+             m.append('transition-duration', CSS.s(1), '200ms'); console.log(a.style.transitionDuration, m.getAll('transition-duration').length, document.styleSheets[0].cssRules[0].styleMap.get('width').unit);\
+             a.style.mixBlendMode = 'color'; a.style.alignItems = 'strâmb'; a.style.width = 'calc(1deg)'; a.style.height = 'calc(100% - 10px)'; console.log(a.style.mixBlendMode, `[${a.style.alignItems}]`, `[${a.style.width}]`, a.style.height)</script>",
+        );
+        assert_eq!(
+            lines(&mut p),
+            ["calc(10px + 5%) CSSMathSum 96 2", "50% 20px 1 block", "translate(1px, 2px) rotate(180deg) 0.5turn", "TypeError TypeError TypeError calc(7px)", "1s, 200ms 2 percent", "color [] [] calc(100% - 10px)"]
+        );
+    });
+}
+
+/// What a worker gets belongs to the worker: buffers, pictures; and a worker made from a text runs in a closed frame too.
+#[test]
+fn messages_belong_to_who_gets_them() {
+    run(|| {
+        let mut p = styled(
+            "<iframe id=f sandbox=allow-scripts srcdoc=\"<script>const w = new Worker(URL.createObjectURL(new Blob(['postMessage(self.origin)']))); w.onmessage = (e) => parent.postMessage('cadru ' + e.data, '*');</script>\"></iframe><script>\
+             onmessage = (e) => console.log(e.data);\
+             const w = new Worker(URL.createObjectURL(new Blob(['onmessage = (e) => { const [b, i] = e.data; postMessage([b instanceof ArrayBuffer, i.data instanceof Uint8ClampedArray, i.width].join()); close(); setInterval(() => postMessage(\"nu\"), 1); }'])));\
+             w.onmessage = (e) => console.log(e.data); w.onerror = () => console.log('eroare'); w.postMessage([new ArrayBuffer(3), new ImageData(2, 2)]);</script>",
+        );
+        let mut l = lines(&mut p);
+        l.sort();
+        assert_eq!(l, ["cadru null", "true,true,2"]);
+    });
+}

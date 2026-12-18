@@ -38,6 +38,8 @@ pub(crate) struct Styles {
     /// `Pagina::set_animated_style`, for each element.
     pub animated: BTreeMap<Node, Vec<Decl>>,
     /// Nothing changes any more here: the rules of each element may be remembered.
+    /// `currentcolor` is said as it is written (`Moment::Said`).
+    pub said: bool,
     pub still: bool,
     lists: BTreeMap<Node, Rc<Vec<Rc<Vec<Rule>>>>>,
     found: BTreeMap<Node, Rc<Vec<Found>>>,
@@ -644,6 +646,7 @@ impl Styles {
                 Some("initial") => return initial(p, x, property),
                 Some("unset") if !inherits => return initial(p, x, property),
                 Some(v) if v.eq_ignore_ascii_case("inherit") || (inherits && v.eq_ignore_ascii_case("unset")) => {}
+                Some(v) if self.said && v.eq_ignore_ascii_case("currentcolor") => return Some("currentcolor".into()),
                 // (currentcolor)
                 Some(v) if v.eq_ignore_ascii_case("currentcolor") && asked != "color" => {
                     asked = "color".into();
@@ -651,6 +654,10 @@ impl Styles {
                 }
                 Some(v) if asked == "font-size" => {
                     let n = |s: &str| s.parse::<f64>().ok();
+                    let v = match v.to_ascii_lowercase().as_str() {
+                        "xx-small" => "9px", "x-small" => "10px", "small" => "13px", "medium" => "16px", "large" => "18px", "x-large" => "24px", "xx-large" => "32px", "xxx-large" => "48px", "larger" => "1.2em", "smaller" => "0.8333em",
+                        _ => v,
+                    };
                     let (k, rest) = match (v.strip_suffix("em").filter(|v| !v.ends_with('r')).and_then(n), v.strip_suffix('%').and_then(n)) {
                         (Some(k), _) => (k, true),
                         (_, Some(k)) => (k / 100.0, true),
@@ -661,6 +668,18 @@ impl Styles {
                     }
                     let up = p.parent(x).filter(|u| p.kind(*u) == Some(NodeKind::Element)).and_then(|u| self.look(p, u, "font-size", false));
                     return Some(format!("{}px", k * up.and_then(|t| n(t.trim_end_matches("px"))).unwrap_or(16.0)));
+                }
+                // (Of the letters of what is above it, or a step up or down from its weight.)
+                Some(v) if asked == "line-height" && v.ends_with('%') => {
+                    let n: f64 = v.trim_end_matches('%').parse().ok()?;
+                    let size: f64 = self.look(p, x, "font-size", false)?.trim_end_matches("px").parse().ok()?;
+                    return Some(format!("{}px", (n * size * 100.0 + 0.5) as i64 as f64 / 10000.0));
+                }
+                Some(v) if asked == "font-weight" && (v == "bolder" || v == "lighter") => {
+                    let up = p.parent(x).filter(|u| p.kind(*u) == Some(NodeKind::Element)).and_then(|u| self.look(p, u, "font-weight", false));
+                    let w: u32 = match up.as_deref() { Some("bold") => 700, Some(t) => t.parse().unwrap_or(400), None => 400 };
+                    let n = if v == "bolder" { if w < 350 { 400 } else if w < 550 { 700 } else { 900.max(w) } } else if w < 550 { 100.min(w) } else if w < 750 { 400 } else { 700 };
+                    return Some(n.to_string());
                 }
                 Some(v) => {
                     let v = if asked.starts_with("--") { None } else { self.in_px(p, x, v) }.unwrap_or_else(|| v.to_string());
