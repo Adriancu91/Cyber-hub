@@ -1,1 +1,1 @@
-ocupat · început 2026-12-18 12:36 · sarcina: P6-540, unirea lui wip/tuf-email-fisiere (P6-TUF-112, atașamentul ales dintr-o listă) · estimat gata: 14:16
+liber · terminat 2026-12-18 13:22 · următorul pas: CI 769 (P6-538, P6-539); rezultatul nopții 2 pe cand-752b; Release-ul de noapte
