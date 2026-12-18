@@ -237,7 +237,6 @@ const loadedWhole = (s) => S(S(s.frame).api.document).whole === true;
 /** `how` = { by: the document that sends it there, method, bytes, type, policy, user, replace: in the
  *  place of the entry of now, entry: one of the history, reload }. */
 function goFrame(s, url, first, how = {}) {
-  if (s.sending) { timers.delete(s.sending); s.sending = undefined; }
   if (first && url.split(/[?#]/)[0] === 'about:blank') {
     if (url !== 'about:blank') S(S(s.frame).api.document).url = s.entry.url = url;
     if (s.tab) return;
@@ -285,6 +284,8 @@ function goFrame(s, url, first, how = {}) {
 function queueFrame(s, url, text, contentType, how = {}) {
   // Nothing starts from the last events of a page on its way out.
   if (s.leaving) return;
+  // (A form that was about to go there does not any more; `#` and `javascript:void(0)` do not come here.)
+  if (s.sending && !how.script) { timers.delete(s.sending); s.sending = undefined; }
   if (text === null && url.startsWith('about:blank')) { text = ''; contentType = 'text/html'; }
   // (Addresses that are not brought over the network do not come by `doFetch`.)
   const stopped = X.policed && !s.tab && !how.ready && /^(?:data|blob):/.test(url) && policyStops(docState(s), { dest: s.local }, hUrlParse(url, null) ?? [], url);

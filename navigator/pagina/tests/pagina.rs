@@ -1937,15 +1937,15 @@ fn a_form_among_the_rows_of_a_table() {
     run(|| {
         let (l, asked) = open_net(
             &[],
-            "<table><form id=f action=/cauta target=c><tr><td><input id=q name=q value=aur><td><select name=m><option>RON<option selected>EUR</select><td><input id=x name=x form=alt value=nu><tr><td><button id=b name=b value=da>Caută</button></form></table>\
+            "<table><form id=f action=/cauta target=c><tr><td><input id=q name=q value=aur><td><select name=m><option>RON<option selected>EUR</select><td><input id=x name=x form=alt value=nu><tr><td><button id=b name=b value=da>Caută</button><a id=k href='javascript:void(0)' target=c onclick='f.submit()'>Trimite</a></form></table>\
              <iframe name=c></iframe><input id=z name=z value=nu><script>console.log(f.contains(q), q.form === f, f.length, f.q === q, x.form, z.form, new URLSearchParams(new FormData(f)).toString());\
              b.onclick = () => { f.submit(); q.value = 'argint' }; b.click();\
              const g = document.createElement('div'); g.innerHTML = '<table><form id=h><tr><td><input id=i></table>'; document.body.append(g); const h = g.querySelector('form'); console.log(i.form === h); h.remove(); console.log(i.form, h.length); g.append(h); console.log(i.form);\
-             setTimeout(() => { document.body.append(f.parentNode); console.log(q.form === f); document.body.append(q); console.log(q.form, f.length) }, 500)</script>",
+             setTimeout(() => { document.body.append(f.parentNode); console.log(q.form === f); document.body.append(q); console.log(q.form, f.length) }, 500); document.querySelector('iframe').onload = (e) => { e.target.onload = null; k.click() }</script>",
             |r| r.url.contains("/cauta").then(|| (vec![("Content-Type", "text/html")], "<p>gata")),
         );
         assert_eq!(l, ["false true 3 true null null q=aur&m=EUR", "true", "null 0", "null", "true", "null 2"]);
-        assert_eq!(asked, ["GET /cauta?q=argint&m=EUR&b=da"], "what the button sends, once");
+        assert_eq!(asked, ["GET /cauta?q=argint&m=EUR&b=da", "GET /cauta?m=EUR"], "what the button sends, once; then the old kind of link that sends a form");
     });
 }
 

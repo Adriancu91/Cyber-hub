@@ -1523,11 +1523,20 @@ function formCharset(s, d) {
 /** HTML 4.10.22.3 "form submission algorithm". `events` = with validation and the submit event (a button, requestSubmit). */
 /** "Plan to navigate": the form is sent in a moment. Only the last thing that a window was asked for counts; and when a
  *  button sends the form, not what its listeners have sent before. */
-function planForm(s, w, go, byButton) {
+function planForm(s, w, go, byButton, url) {
+  // (A script runs later anyway.)
+  if (url.startsWith('javascript:')) { go(); return; }
   const h = tabHolder(w);
   if (byButton) timers.delete(s.sending);
   timers.delete(h.sending);
-  h.sending = s.sending = addTimer(() => { h.sending = s.sending = undefined; if (!S(w).dead) go(); }, 0, false, []);
+  const trusted = X.trustedClick;
+  h.sending = s.sending = addTimer(() => {
+    h.sending = s.sending = undefined;
+    if (S(w).dead) return;
+    const was = X.trustedClick;
+    X.trustedClick = trusted;
+    try { go(); } finally { X.trustedClick = was; }
+  }, 0, false, []);
 }
 function submitForm(s, submitter, events) {
   const d = docState(s);
@@ -1557,7 +1566,7 @@ function submitForm(s, submitter, events) {
   const target = targetOf(s, own('target')), linked = linkedBy(s, target), text = list.map(([k, v]) => [crlf(k), crlf(typeof v === 'string' ? v : S(v).name)]);
   if (method !== 'post') {
     const to = /^(https?|file|data):/.test(u) ? hUrlSet(u, SEARCH, `?${formText(text, charset)}`)[HREF] : u;
-    goTo(d.view, target, to, (w) => planForm(s, w, () => S(w).api.navigate(to, false, how), events), { linked, policy: how.policy });
+    goTo(d.view, target, to, (w) => planForm(s, w, () => S(w).api.navigate(to, false, how), events, to), { linked, policy: how.policy });
     return;
   }
   const type = lower(own('enctype') ?? '');
@@ -1571,7 +1580,7 @@ function submitForm(s, submitter, events) {
     if (f === X.tab) hNavigate(u, 'POST', bytes.slice().buffer, mime, false, false, userActive(), null, ...comesFrom(d, how.policy, u, 'POST'));
     else if (ALL) goFrame(f, u, false, { ...how, method: 'POST', bytes, type: mime });
     else exchange({ method: 'POST', url: u, headers: [['Content-Type', mime], ['Accept', 'text/html,*/*']], bytes, cookies: true }, (a) => { if (a.error === undefined) queueFrame(f, u, utf8Text(a.bytes), (headerOf(a.headers, 'content-type') ?? 'text/html').split(';')[0].trim()); });
-  }, events), { method: 'POST', body: bytes.slice().buffer, type: mime, linked, policy: how.policy });
+  }, events, u), { method: 'POST', body: bytes.slice().buffer, type: mime, linked, policy: how.policy });
 }
 
 // ---- constraint validation (HTML 4.10.21)
