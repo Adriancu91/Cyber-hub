@@ -2,13 +2,13 @@
  "sarcina": "S203",
  "rulare": "S203_A_t304_s1166",
  "stare": "ANTRENARE",
- "minut": 131.0,
+ "minut": 132.01,
  "minute_total": 304.0,
- "pas": 65685,
- "pierdere": 2.185,
+ "pas": 65870,
+ "pierdere": 2.1728,
  "ctx": null,
  "memorie_mb": 6050,
  "temperatura_c": 65,
  "sfarsit_estimat": "05:34",
- "actualizat": "2026-12-18 02:41:29"
+ "actualizat": "2026-12-18 02:42:31"
 }
