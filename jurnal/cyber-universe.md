@@ -306,3 +306,5 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-18 15:32 · atașamentul deschis direct din scrisoare, unit (P6-TUF-113) cu patru reparații (P6-541, `01e5e78`): programele primite nu se deschid de aici; QEMU 21 / 21.
 - 2026-12-18 15:32 · CI-ul avea partea `stick` stricată de la P6-537 (unealta de verificare a listei, nu OS-ul); ar fi oprit Release-ul de noapte. Reparată (P6-542, `cdbc4cf`), CI 771 pe coadă.
 - 2026-12-18 15:32 · a douăzeci și treia predare Navigator copiată (P6-543, `c6f8393`); teste proprii 50 + 113, motorul neschimbat.
+- 2026-12-18 18:05 · e-mailul: clic pe atașament, unit (P6-TUF-114) cu patru reparații (P6-544, `4a802cd`), între care dublul clic pe „Sterge” care ducea în Coș două scrisori; QEMU 22 / 22.
+- 2026-12-18 18:05 · CI 768 și 770 roșii la o probă de calcul oprită de limita de timp; același cod trece în sesiune, deci limita e mărită (P6-545, `d568e8a`).

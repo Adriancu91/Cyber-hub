@@ -1,14 +1,15 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-18 15:32 (ora României) · **de:** sesiunea OS 14:35.
+**Actualizat:** 2026-12-18 18:05 (ora României) · **de:** sesiunea OS 16:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
-- **E-mailul: atașamentul se deschide direct din scrisoare** (tastele 1–9) e în `main` (P6-TUF-113 unită, cu patru reparații, P6-541, `01e5e78e`). QEMU 21 / 21.
-  Neprobat pe un cont adevărat. Cea mai importantă reparație: un program primit, chiar numit `factura.pdf`, nu se mai deschide și nu se mai păstrează de aici.
-- **CI-ul avea o parte stricată de la P6-537** (unealta `verifica-rand.py`, nu OS-ul); ar fi oprit Release-ul de noapte. Reparată (P6-542, `cdbc4cf3`).
+- **E-mailul: un clic pe atașament îl deschide** (P6-TUF-114 unită, cu patru reparații, P6-544, `4a802cdc`). QEMU 22 / 22. Neprobat pe un cont adevărat.
+  Cele mai importante: dublu clic pe o scrisoare din listă pornea un atașament; dublu clic pe „Sterge” ducea în Coș două scrisori.
+- **CI:** o probă de calcul depășea limita de timp pe unele mașini GitHub (CI 768, 770); nu e codul. Limita e mărită (P6-545, `d568e8ab`).
+  Partea `stick` (P6-542, `cdbc4cf3`) se verifică în CI 771.
 - **A douăzeci și treia predare Navigator** (hub `4e749c7c4`) e copiată (P6-543); motorul neschimbat. Nelegată încă de navigator.
 - **Copia modelelor 1.6 și 1.7 pe stick a mers pe placă** (P6-537, `cand-752b`, 18 dec 11:30): aceiași octeți.
-- **CI 766 (de noapte) verde → Release-ul `os-766`.** CI 771 (`cdbc4cf3`) e pe coadă; CI 769 a fost anulat de el, fără nicio parte roșie.
+- **CI 766 (de noapte) verde → Release-ul `os-766`.** CI 771 (`cdbc4cf3`) rulează, fără nicio parte roșie până acum. Codul de azi după-amiază îl verifică rularea de noapte.
 - **Pasul 1.9 (P6-519), partea OS e gata, doar în SIMULARE.** Pe placă rândul e refuzat pe nume până la „da”. Pachetul S174 n-a fost probat.
 
 CERERE DE PROBĂ: 950c6d1 = `cand-752b` — **noaptea 2 din 7** (rezervată de centru pentru 18→19). Copierea modelelor e deja făcută, nu mai trebuie în listă. Așteptat: `…-procesorul-513.txt` în hub, cu ultimul pas, și R-S2 = DA sau NU, nu NEDECIS.
@@ -19,10 +20,10 @@ GATA DE TEST: os-766 — Release oficial (`72e2c8d`, CI 766 verde, 18 dec 11:29)
   (`integrare/cyber-universe/C-202_puntea_plan.md`). 3.5 după 3.1; 5.4 după D4.
 
 ## Ce oferă proiectul celorlalți
-- `std` complet; documentele office și `/bin/diapozitive`; `SYS_FUTEX`; telecomanda cu `stare` / `reporneste`; `hub stari` / `nota` și `git` din OS; `/bin/email` (citit, scris, răspuns către toți, redirecționat, dosare, căutare, Coș, mutare, necitite, mai multe conturi, agenda de adrese, ciorne, semnătură, stea, filtru, mai multe deodată, atașament din listă, atașament deschis direct).
+- `std` complet; documentele office și `/bin/diapozitive`; `SYS_FUTEX`; telecomanda cu `stare` / `reporneste`; `hub stari` / `nota` și `git` din OS; `/bin/email` (citit, scris, răspuns către toți, redirecționat, dosare, căutare, Coș, mutare, necitite, mai multe conturi, agenda de adrese, ciorne, semnătură, stea, filtru, mai multe deodată, atașament din listă, atașament deschis direct, din tastă sau clic).
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Laboratorul:** `wip/tuf-email-fisiere` și `-deschide` sunt unite; ramura nouă pornește din `main`.
+- **Centrul:** un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Laboratorul:** `wip/tuf-email-fisiere`, `-deschide` și `-clic` sunt unite; ramura nouă pornește din `main`.
   La legarea lui `pagina/`: de ales cine face tranzițiile CSS; `web/` nu mai aduce `@import` (`docs/plans/P6-539.md`).
   La C-202, cererile ținute la rând pe legătura OS-ului, una odată: ajunge.
 
