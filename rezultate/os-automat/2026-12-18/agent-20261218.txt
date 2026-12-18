@@ -381,3 +381,30 @@ In jurnal nu sunt erori. Programul gh-ia a cerut cheia de GitHub (lucru obisnuit
 
 **Abateri:** placa raporteaza o incetinire (cod 0x4). Nu e din cauza temperaturii; probabil e limita de putere, pentru ca merge aproape de plafon. Nu apar erori sau avertismente. Randurile noi nu arata cati pasi s-au facut, viteza sau pierderile, asa ca progresul testului nu se vede inca.
 
+2026-12-18 23:26 tura 21
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video (adunare q8, lot 6, tinta 72.819 pasi). Calculatorul e pornit de circa 43 de minute.
+**Progres:** in jurnal nu apar inca pasul curent, viteza sau pierderile, doar scrieri de rutina catre placa.
+**Placa video:** 65,9 °C, incarcare 100%, memoria placii 72%, ceas 1905 MHz (memorie 9501 MHz). Consuma 280 W din limita de 290 W. Are un motiv de incetinire activ (cod 0x4), dar nu e de la temperatura.
+**Memorie:** 5,2 GB folositi, 122,5 GB liberi. Reteaua e conectata (100 Mb/s).
+**Abateri:** nicio eroare si niciun avertisment. Testul 5/6 inca nu s-a terminat.
+
+2026-12-18 23:37 tura 26
+**Ruleaza acum:** pasul 5 din 6 al listei automate, un test pe placa video (72.819 pasi, lot 6). Calculatorul e pornit de circa 53 de minute. In jurnal nu apar inca pasul curent, viteza sau pierderile.
+
+**Placa video:** 65,8 °C, ceasul nucleului la 1920 MHz si al memoriei la 9501 MHz, regim maxim (P0). Nucleul e incarcat 100% si memoria 75%. Consuma in medie 280,8 W din limita de 290 W.
+
+**Memoria calculatorului:** 5,2 GiB folositi, 122,5 GiB liberi.
+
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza un motiv de incetinire (cod 0x4). Nu e de la temperatura, se potriveste cu faptul ca e aproape de limita de putere. Reteaua merge (100 Mb/s), iar in lucru nu e nicio fisa.
+
+2026-12-18 23:47 tura 31
+**Ce ruleaza:** lista automata e la testul 5 din 6 (test pe placa video, 72.819 pasi planificati, lot 6). Calculatorul e pornit de circa 1 ora si 4 minute. Nu exista lucrari in coada.
+
+**Placa video:** 65,8 °C, incarcare nucleu 100, memorie 74 (valori brute), ceasuri de 1920 MHz pe nucleu si 9501 MHz pe memorie, in starea de performanta maxima (P0). Consuma 280 W din limita de 290 W.
+
+**Memorie:** 5,2 GiB folositi, 122,5 GiB liberi.
+
+**Lipsesc din jurnal:** pasul la care a ajuns testul, viteza si pierderile.
+
+**Abateri:** nicio eroare sau avertisment. Placa raporteaza un motiv de incetinire (codul 0x4), care nu e de la temperatura. Reteaua merge (100 Mb/s).
+
