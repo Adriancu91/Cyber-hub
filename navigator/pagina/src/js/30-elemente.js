@@ -915,12 +915,14 @@ const whiteSpace = (id) => {
   return 'normal';
 };
 
+/** One letter or sign; anything else is no access key. */
+const accessKeyOf = (s) => { const t = lower(hAttr(s.id, 'accesskey') ?? '').trim(); return [...t].length === 1 ? t : null; };
 class HTMLElement extends Element {
   constructor() { return constructCustom(new.target); }
   get innerText() { return seenText(E(this)); }
   set innerText(v) { const s = E(this); replaceAll(brokenText(s, strNullEmpty(v)), s); }
   /** Is the text to be translated: what the nearest element with `translate` says. */
-  get accessKeyLabel() { E(this); return ''; }
+  get accessKeyLabel() { const k = accessKeyOf(E(this)); return k === null ? '' : `Alt+${upper(k)}`; }
   get translate() { for (let x = E(this).id; x !== null; x = hParent(x)) { const v = hKind(x) === ELEMENT && hName(x)[0] === HTML ? lower(hAttr(x, 'translate') ?? '-') : '-'; if (v === '' || v === 'yes') return true; if (v === 'no') return false; } return true; }
   set translate(v) { changeAttr(E(this), null, null, 'translate', v ? 'yes' : 'no'); }
   get outerText() { return seenText(E(this)); }

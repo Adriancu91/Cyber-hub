@@ -1261,6 +1261,29 @@ fn writing_in_the_page() {
     );
 }
 
+/// `textInput`, by which the text editors of many sites go; a word written in pieces goes as one; Enter and access keys press buttons.
+#[test]
+fn keys_as_scripts_see_them() {
+    let mut p = open("<textarea id=t></textarea><div id=h contenteditable>un <i>cu</i><b>vant</b></div><input id=b type=button accesskey=g value=x><script>let no = false;\
+        for (const s of [t, h]) { s.addEventListener('textInput', (e) => { console.log(e instanceof TextEvent, JSON.stringify(e.data)); if (no) e.preventDefault(); }); s.addEventListener('input', (e) => console.log(e.inputType, s.value ?? s.innerHTML)); }\
+        b.onclick = (e) => console.log('click', document.activeElement.id, e.offsetX); t.focus();</script>");
+    for k in ["a", "Enter"] {
+        p.key(true, k, "");
+        p.key(false, k, "");
+    }
+    p.run_script("no = true", "t").unwrap();
+    p.key(true, "z", "");
+    p.run_script("no = false; h.focus(); getSelection().setPosition(h.lastChild.firstChild, 4)", "t").unwrap();
+    for (down, k) in [(true, "Control"), (true, "Backspace"), (false, "Backspace"), (false, "Control"), (true, "Alt"), (true, "g"), (false, "g"), (false, "Alt"), (true, "Enter"), (false, "Enter")] {
+        p.key(down, k, "");
+    }
+    p.run_script("try { new TextEvent('x'); } catch (e) { console.log(e.name); } console.log(new KeyboardEvent('keydown', { modifierCapsLock: true }).getModifierState('CapsLock'), b.accessKeyLabel)", "t").unwrap();
+    assert_eq!(
+        lines(&mut p),
+        ["true \"a\"", "insertText a", "true \"\\n\"", "insertLineBreak a\n", "true \"z\"", "deleteWordBackward un&nbsp;", "click b 0", "click b 0", "TypeError", "true Alt+G"]
+    );
+}
+
 /// Copy, cut and paste by key, with the events; what a page may read of the clipboard by itself.
 #[test]
 fn the_clipboard() {
@@ -1789,7 +1812,7 @@ fn the_focus_and_frames() {
             <script>const l = []; function log(x) { l.push(x) } onfocus = () => log('pagina+'); onblur = () => log('pagina-'); for (const i of [a, b]) { i.onfocus = () => log(i.id + '+'); i.onblur = () => log(i.id + '-') }\
             const now = () => [document.activeElement.id, f.contentDocument.activeElement.id, document.hasFocus(), f.contentDocument.hasFocus()].join(); const tell = () => { console.log(l.splice(0).join(' '), '|', now()) }</script>");
         assert!(lines(&mut p).is_empty());
-        let mut key = |p: &mut Page<Arbore>, shift: bool| {
+        let key = |p: &mut Page<Arbore>, shift: bool| {
             if shift {
                 p.key(true, "Shift", "ShiftLeft");
             }
