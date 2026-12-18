@@ -110,3 +110,6 @@ Adus la zi: 8 dec 2026, după ședința C-190. Data din paranteză e decizia de 
 
 ## 2026-12-17 19:09 — Adrian: „Da” — corectura pragului lui 1.7
 - **1.7 (pachetul S195, 304 min) se judecă la română ≤ 1,2818** (PLAN-OS, pragul de 304 min). Intrarea de la 09:49 a scris greșit „se aplică la 1.7”: pragul **≤ 1,2276** e pentru noaptea de **608 min**, nu pentru 1.7.
+
+## 2026-12-18 22:30 — Adrian: „Da” — pachetul de 608 min (S206) pe stick
+- DA la copierea pachetului S206 (608 min, fără bucăți) pe stick, **după ce S200 arată că modelele din OS se notează în Windows** (recomandarea Kronos). Într-un dosar separat; S181 / S195 rămân. Centrul face copierea.
