@@ -309,3 +309,6 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-18 18:05 · e-mailul: clic pe atașament, unit (P6-TUF-114) cu patru reparații (P6-544, `4a802cd`), între care dublul clic pe „Sterge” care ducea în Coș două scrisori; QEMU 22 / 22.
 - 2026-12-18 18:05 · CI 768 și 770 roșii la o probă de calcul oprită de limita de timp; același cod trece în sesiune, deci limita e mărită (P6-545, `d568e8a`).
 - 2026-12-18 18:55 · `wip/tuf-email-clic` (`bd9708f`) unită din nou (P6-546, `fb2ca8f`): o probă pica uneori fiindcă memoria era numărată cât încă se închidea un program; reparat pentru toate scenariile. Doar probe; QEMU 4 / 4 și contraproba.
+- 2026-12-18 21:27 · e-mailul: agrafa în lista de scrisori, unită (P6-TUF-115) cu o reparație (P6-547, `7c0789d5`: și la PDF-ul trimis singur de un scaner); QEMU 23 / 23. CI 771 verde.
+- 2026-12-18 21:27 · a douăzeci și patra predare Navigator copiată (P6-548, `5ea9e6be`); teste proprii 50 + 143, motorul neschimbat.
+- 2026-12-18 21:27 · noaptea 2 din 7 citită: fișierul mic al procesorului are ultimul pas (66 474), deci predarea P6-534 și-a făcut treaba pe placă; verdictul e al Cyber-GPU.

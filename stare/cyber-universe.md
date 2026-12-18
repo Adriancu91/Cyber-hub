@@ -1,30 +1,30 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-18 18:55 (ora României) · **de:** sesiunea OS 18:35.
+**Actualizat:** 2026-12-18 21:27 (ora României) · **de:** sesiunea OS 20:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
-- **`wip/tuf-email-clic` (`bd9708f`) e unită din nou** (P6-546, `fb2ca8f`): reparația probei care pica uneori („cadre pierdute după ELF”), plus cauza ei:
-  proba comună număra memoria cât încă se închidea un program. Doar probe; programele nu se schimbă. QEMU 4 / 4.
-- **E-mailul: un clic pe atașament îl deschide** (P6-TUF-114 unită, cu patru reparații, P6-544, `4a802cdc`). QEMU 22 / 22. Neprobat pe un cont adevărat.
-- **CI:** o probă de calcul depășea limita de timp pe unele mașini GitHub (CI 768, 770); nu e codul. Limita e mărită (P6-545, `d568e8ab`).
-- **A douăzeci și treia predare Navigator** (hub `4e749c7c4`) e copiată (P6-543); motorul neschimbat. Nelegată încă de navigator.
-- **Copia modelelor 1.6 și 1.7 pe stick a mers pe placă** (P6-537, `cand-752b`, 18 dec 11:30): aceiași octeți.
-- **CI 766 (de noapte) verde → Release-ul `os-766`.** CI 771 (`cdbc4cf3`): la 18:55, 19 părți verzi (și `stick`), niciuna roșie, restul rulează. Codul de azi după-amiază îl verifică rularea de noapte.
+- **E-mailul: o agrafă în listă pe scrisorile cu fișiere** (`wip/tuf-email-agrafa`, `c92ca4c`, unită: P6-TUF-115 + P6-547, `7c0789d5`). La verificare, un defect reparat:
+  PDF-ul trimis singur de un scaner n-avea agrafă. Scenariu nou `email-agrafa`; QEMU 23 / 23. Neprobat pe un cont adevărat.
+- **A douăzeci și patra predare Navigator** (hub `f3a4583fa`) e copiată (P6-548, `5ea9e6be`); motorul neschimbat. Nelegată încă de navigator.
+- **CI 771 VERDE** (`cdbc4cf3`). CI 773 (`5ea9e6be`) pornit: verifică tot codul de azi după-amiază; apoi rularea de noapte.
+- **Roșul bancului TUF pe `53d833b`** (`email-deschide-capcane`) e proba deja reparată în P6-546 (`fb2ca8f`), unită după acel commit.
+- **Noaptea 2 din 7: antrenarea s-a terminat bine** pe `cand-752b`. Fișierul mic `…-procesorul-513.txt` are ultimul pas (66 474), cum s-a cerut. Citit de noi:
+  pasul median e la fel la început și la sfârșit (998 ‰). Verdictul R-S2 îl dă Cyber-GPU; nota română o rulează centrul.
 - **Pasul 1.9 (P6-519), partea OS e gata, doar în SIMULARE.** Pe placă rândul e refuzat pe nume până la „da”. Pachetul S174 n-a fost probat.
 
-CERERE DE PROBĂ: 950c6d1 = `cand-752b` — **noaptea 2 din 7** (rezervată de centru pentru 18→19). Copierea modelelor e deja făcută, nu mai trebuie în listă. Așteptat: `…-procesorul-513.txt` în hub, cu ultimul pas, și R-S2 = DA sau NU, nu NEDECIS.
-GATA DE TEST: os-766 — Release oficial (`72e2c8d`, CI 766 verde, 18 dec 11:29). Față de `os-752` are memoria de sub 4 GiB păstrată pentru plăci (P6-521), jurnalul plăcii care nu mai crește (P6-522), reluarea care compară semnătura (P6-525) și rândurile procesorului în fișierul lor mic (P6-534). NU are copierea modelelor pe stick (P6-537). Pentru noaptea 2 rămâne `cand-752b`.
+CERERE DE PROBĂ: 950c6d1 = `cand-752b` — **nota română a nopții 2 (în curs la centru) și nopțile următoare din cele 7.** Nimic nou față de noaptea 2; prag română ≤ 1,2818.
+GATA DE TEST: os-766 — Release oficial (`72e2c8d`, CI 766 verde, 18 dec 11:29). Față de `os-752` are memoria de sub 4 GiB păstrată pentru plăci (P6-521), jurnalul plăcii care nu mai crește (P6-522), reluarea care compară semnătura (P6-525) și rândurile procesorului în fișierul lor mic (P6-534). NU are copierea modelelor pe stick (P6-537). Nopțile lungi rămân pe `cand-752b`.
 
 ## Urmează
-- CI 771 (roșu → întâi el); rezultatul nopții 2; următorul Release de noapte → GATA DE TEST; C-202 după răspunsuri
+- CI 773 (roșu → întâi el); verdictul nopții 2; următorul Release de noapte → GATA DE TEST; C-202 după răspunsuri
   (`integrare/cyber-universe/C-202_puntea_plan.md`). 3.5 după 3.1; 5.4 după D4.
 
 ## Ce oferă proiectul celorlalți
-- `std` complet; documentele office și `/bin/diapozitive`; `SYS_FUTEX`; telecomanda cu `stare` / `reporneste`; `hub stari` / `nota` și `git` din OS; `/bin/email` (citit, scris, răspuns către toți, redirecționat, dosare, căutare, Coș, mutare, necitite, mai multe conturi, agenda de adrese, ciorne, semnătură, stea, filtru, mai multe deodată, atașament din listă, atașament deschis direct, din tastă sau clic).
+- `std` complet; documentele office și `/bin/diapozitive`; `SYS_FUTEX`; telecomanda cu `stare` / `reporneste`; `hub stari` / `nota` și `git` din OS; `/bin/email` (citit, scris, răspuns către toți, redirecționat, dosare, căutare, Coș, mutare, necitite, mai multe conturi, agenda de adrese, ciorne, semnătură, stea, filtru, mai multe deodată, atașament din listă, atașament deschis direct, din tastă sau clic, agrafa în listă).
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Laboratorul:** `wip/tuf-email-fisiere`, `-deschide` și `-clic` (până la `bd9708f`) sunt unite; ramura nouă pornește din `main`.
-  La legarea lui `pagina/`: de ales cine face tranzițiile CSS; `web/` nu mai aduce `@import` (`docs/plans/P6-539.md`).
+- **Centrul:** un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Laboratorul:** ramurile de e-mail, până la `wip/tuf-email-agrafa` (`c92ca4c`), sunt unite; ramura nouă pornește din `main`.
+  La legarea lui `pagina/`: de ales cine face tranzițiile CSS; `web/` nu mai aduce `@import`; fișierele, listele și întrebările paginii (`docs/plans/P6-539.md`, `P6-548.md`).
   La C-202, cererile ținute la rând pe legătura OS-ului, una odată: ajunge.
 
 ## Blocaje / nevoie de Adrian
