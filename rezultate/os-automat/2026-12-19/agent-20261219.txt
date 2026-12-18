@@ -74,3 +74,27 @@ In folderul de lucrari nu e nicio lucrare.
 
 **Abateri:** nicio eroare si niciun avertisment. Toate randurile sunt informative. Testul 5/6 nu e inca terminat.
 
+2026-12-19 01:32 tura 81
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video cu 72.819 pasi. Calculatorul e pornit de aproximativ 2 ore si 49 de minute, iar in lucrari nu e nimic programat.
+**Placa video:** lucreaza la 100%, are 65,9 °C, nucleul merge la 1920 MHz, memoria la 9501 MHz, iar incarcarea memoriei e de 72%.
+**Putere:** placa consuma in medie 279 W, aproape de limita de 290 W. Placa e incetinita usor din cauza acestei limite de putere, nu din cauza caldurii.
+**Memoria calculatorului:** sunt folositi aproximativ 5,2 GB, iar liberi sunt aproximativ 122 GB.
+**Lipsesc:** in randurile noi nu apar numarul de pasi terminati, viteza sau pierderile.
+**Abateri:** nu apare nicio eroare si niciun avertisment. Reteaua merge la 100 Mb/s, iar toate citirile placii video au reusit.
+
+2026-12-19 01:43 tura 86
+**Ce ruleaza:** lista automata e la pasul 5 din 6, testul pe placa video (72.819 pasi planificati, lot 6). Calculatorul e pornit de aproape 3 ore.
+
+**Cifre:** jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura. Memoria e in regula: sunt folositi circa 5,2 GB si raman liberi circa 122 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Randurile noi sunt doar scrieri obisnuite in placa video, care se repeta la cateva sutimi de secunda. Nu exista alte lucrari in asteptare.
+
+2026-12-19 01:53 tura 91
+**Ce ruleaza:** lista automata e la testul 5 din 6 (test pe placa, 72.819 pasi planificati, lot 6). Calculatorul e pornit de aproximativ 3 ore si 9 minute. Nu exista lucrari separate in coada.
+
+**Placa video:** 65,5 °C, incarcata 100%, memoria ei 75%. Consuma aproximativ 280 W din limita de 290 W, la 1920 MHz.
+
+**Memoria calculatorului:** aproximativ 5,2 GB folositi, aproximativ 122 GB liberi. Reteaua e conectata la 100 Mb/s.
+
+**De retinut:** jurnalul nu arata inca pasul curent, viteza sau pierderile, deci progresul testului nu se poate vedea de aici. Placa e franata usor pentru ca e aproape de limita de putere, nu din cauza caldurii. Nu apar erori sau avertismente.
+
