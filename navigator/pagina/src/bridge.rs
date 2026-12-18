@@ -2854,6 +2854,15 @@ impl<P: Pagina + 'static> Page<P> {
         r != V::Bool(false)
     }
 
+    /// Text that does not come key by key: from a board of emojis, from speech, from a way of writing with several keys for one sign. It is
+    /// written where the caret is. False = there is no place to write, or the page did not want it.
+    pub fn write_text(&mut self, text: &str) -> bool {
+        self.engine.new_task();
+        let r = self.hook("text", &[s(text)]);
+        self.settle();
+        r == V::Bool(true)
+    }
+
     /// What is selected now, or where the caret stands, in the document (or frame) that has the keys: for you to paint.
     pub fn selected(&mut self) -> Option<Selected> {
         self.engine.new_task();

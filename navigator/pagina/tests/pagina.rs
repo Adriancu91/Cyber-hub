@@ -2645,3 +2645,33 @@ fn keys_for_music() {
         assert_eq!(lines(&mut p), ["mai departe nexttrack", "12.5"]);
     });
 }
+
+/// Lines made by <br>, letters taken back together, signs of two units and texts that come whole.
+#[test]
+fn writing_as_editors_do() {
+    run(|| {
+        let mut p = laid("<div id=e contenteditable><br></div><textarea id=t></textarea><script>const at = () => { const s = getSelection(); console.log(e.innerHTML.replace(/&nbsp;/g, '_'), s.anchorNode.data ?? s.anchorNode.nodeName, s.anchorOffset) }; e.focus()</script>");
+        let see = |p: &mut Page<Arbore>| {
+            let _ = p.run_script("at()", "");
+            lines(p).pop().unwrap()
+        };
+        press(&mut p, &["a", "b", "c", "+Shift", "Enter", "-Shift", "d", "e", "ArrowUp"]);
+        assert_eq!(see(&mut p), "abc<br>de abc 2");
+        press(&mut p, &["End", "Delete"]);
+        assert_eq!(see(&mut p), "abcde abc 3");
+        press(&mut p, &["End", "😀", "x"]);
+        assert!(see(&mut p).starts_with("abcde😀x "));
+        press(&mut p, &["Backspace", "Backspace"]);
+        assert!(see(&mut p).starts_with("abcde "));
+        press(&mut p, &["f", "g", "+Control", "z", "-Control"]);
+        assert!(see(&mut p).starts_with("abcde "));
+        assert!(p.write_text("bună ziua"));
+        assert!(see(&mut p).starts_with("abcdebună ziua "));
+        let t = by_id(&p, "t");
+        p.mouse("down", Some(t), 2.0, 40.0, 0);
+        p.mouse("up", Some(t), 2.0, 40.0, 0);
+        press(&mut p, &["😀"]);
+        assert!(p.write_text("ă"));
+        assert_eq!(said(&mut p, "t"), "😀ă 3 3 none");
+    });
+}

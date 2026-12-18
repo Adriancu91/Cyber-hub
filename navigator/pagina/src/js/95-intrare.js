@@ -308,6 +308,8 @@ function inputWheel(node, x, y, deltaX, deltaY) {
 }
 
 const KEY_CODES = { Backspace: 8, Tab: 9, Enter: 13, Shift: 16, Control: 17, Alt: 18, Escape: 27, ' ': 32, PageUp: 33, PageDown: 34, End: 35, Home: 36, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Delete: 46, Meta: 91 };
+/** Is the key a sign (also one of two units, as an emoji)? */
+const oneSign = (key) => key.length === 1 || (key.length === 2 && key.codePointAt(0) > 0xffff);
 const keyCodeOf = (key) => KEY_CODES[key] ?? (key.length === 1 ? upper(key).charCodeAt(0) : 0);
 const MODIFIER_KEYS = { Shift: 'shiftKey', Control: 'ctrlKey', Alt: 'altKey', Meta: 'metaKey' };
 /** The Escape key gives the user the screen and the mouse back; true = the page does not hear of it. With `keyboardLock` the page gets it, unless it is held down. */
@@ -337,7 +339,7 @@ function inputKey(type, key, code) {
   }
   const first = d.active;
   if (!fire('keydown')) return false;
-  const typed = key.length === 1 || key === 'Enter';
+  const typed = oneSign(key) || key === 'Enter';
   if (held.ctrlKey || held.metaKey) { if (shortcut(d, key)) return true; } 
   if (held.altKey && !held.ctrlKey && !held.metaKey && key.length === 1) { const s = withAccessKey(d, d.id, lower(key)); if (s !== null) { accessPressed(s); return true; } }
   if ((held.ctrlKey || held.metaKey || held.altKey) && !['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) return true;
@@ -392,7 +394,7 @@ function keyDefault(s, self, key) {
   const number = s.local === 'input' && inputType(s) === 'number', value = s.raw ?? self.value;
   const [a, b] = s.selection ?? [value.length, value.length];
   let next, at, kind, data = null;
-  if (key.length === 1 || key === 'Enter') { data = key === 'Enter' ? null : key; kind = key === 'Enter' ? 'insertLineBreak' : 'insertText'; next = value.slice(0, a) + (data ?? '\n') + value.slice(b); at = a + 1; }
+  if (oneSign(key) || key === 'Enter') { data = key === 'Enter' ? null : key; kind = key === 'Enter' ? 'insertLineBreak' : 'insertText'; next = value.slice(0, a) + (data ?? '\n') + value.slice(b); at = a + (data ?? '\n').length; }
   else if (key === 'Backspace') { if (a === b && a === 0) return; const word = a === b && (held.ctrlKey || held.altKey), from = a !== b ? a : word ? a - (/(?:[^\s]+\s*|\s+)$/.exec(value.slice(0, a))?.[0].length ?? 1) : a - letters(value, a, true); kind = word ? 'deleteWordBackward' : 'deleteContentBackward'; next = value.slice(0, from) + value.slice(b); at = from; }
   else if (key === 'Delete') { if (a === b && b === value.length) return; const word = a === b && (held.ctrlKey || held.altKey), to = a !== b ? b : word ? b + (/^(?:\s*[^\s]+|\s+)/.exec(value.slice(b))?.[0].length ?? 1) : b + letters(value, b, false); kind = word ? 'deleteWordForward' : 'deleteContentForward'; next = value.slice(0, a) + value.slice(to); at = a; }
   else return;

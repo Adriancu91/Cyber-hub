@@ -149,7 +149,7 @@ function keyTaken(key) {
   if (key === 'Tab' && !with_) return true;
   if (writes || (editing(d) !== null && (!s || !connected(s) || includesShadow(editHost(s.id) ?? s, s) && editHost(s.id) !== null))) {
     if (with_) return 'acvxzy'.includes(lower(key)) || (!writes && 'biu'.includes(lower(key))) || MOVES.has(key) || key === 'Backspace' || key === 'Delete';
-    return (key.length === 1 && !held.altKey) || MOVES.has(key) || ['Enter', 'Backspace', 'Delete'].includes(key);
+    return (oneSign(key) && !held.altKey) || MOVES.has(key) || ['Enter', 'Backspace', 'Delete'].includes(key);
   }
   if (with_) return 'ac'.includes(lower(key));
   if (!s || !connected(s) || s.ns !== HTML || isDisabled(s)) return false;
@@ -206,3 +206,14 @@ if (!frame) {
   // (The page that has something to play; the one in front first.)
   hOn('musicKey', byUser((action, n) => { for (const w of [...X.windows]) if (!S(w).dead && S(w).api.musicKey(action, n)) return true; return false; }));
 }
+
+/** Text that comes whole: from a board of emojis, from what was said aloud, from a way of writing with several keys for a sign. */
+function textComes(text) {
+  const d = focusedDoc(), f = fieldOf(d);
+  inputView = d.view;
+  if (f) { changeField(f, 'insertText', text, text); return true; }
+  const e = editing(d);
+  if (!e || text === '') return false;
+  return edited(e, 'insertText', text, (x) => { for (const [i, l] of text.split('\n').entries()) { if (i) if (onlyPlain(x.host)) putLine(x); else putParagraph(x); if (l !== '') putText(x, l); } });
+}
+if (!frame) hOn('text', byUser((t) => textComes(t)));

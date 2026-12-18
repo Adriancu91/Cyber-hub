@@ -529,7 +529,7 @@ fn raw(v: &Value) -> Option<f64> {
 
 impl Query {
     fn holds(&self, view: &View) -> bool {
-        let kind = self.kind.as_deref().is_none_or(|k| k == "all" || (if k == "print" { view.paper } else { k == "screen" && !view.paper }));
+        let kind = self.kind.as_deref().is_none_or(|k| k == "all" || k == if view.paper { "print" } else { "screen" });
         let cond = self.cond.as_ref().map_or(Some(true), |c| c.holds(view));
         match self.modifier {
             "not" => if kind { cond == Some(false) } else { true },

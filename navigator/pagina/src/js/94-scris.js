@@ -76,8 +76,9 @@ function edited(e, inputType, data, change, { transfer = null, quiet = false, ra
   const now = editing(e.d);
   if (!now || now.host !== e.host) return false;
   Object.assign(e, now);
-  remember(e);
+  remember(e, inputType === 'insertText' && data !== ' ' ? inputType : '');
   change(e);
+  if (e.host.undo) e.host.undo.now = e.host.self.innerHTML;
   tell('input', false);
   return true;
 }
@@ -264,7 +265,7 @@ function nextBit(e, back, word) {
 function wordBit(e, back, n, i) {
   const block = blockAround(e.host, n), t = hData(n), list = [[n, back ? t.slice(0, i) : t.slice(i)]];
   let all = list[0][1];
-  const find = () => (back ? /(?:[^\s\u00a0]+[\s\u00a0]*|[\s\u00a0]+)$/ : /^(?:[\s\u00a0]*[^\s\u00a0]+|[\s\u00a0]+)/).exec(all)?.[0].length ?? 1;
+  const find = () => (back ? /(?:[^ \t\n\r\f\u00a0]+[ \t\n\r\f\u00a0]*|[ \t\n\r\f\u00a0]+)$/ : /^(?:[ \t\n\r\f\u00a0]*[^ \t\n\r\f\u00a0]+|[ \t\n\r\f\u00a0]+)/).exec(all)?.[0].length ?? 1;
   // (As long as it reaches the end of what is known, more is looked at.)
   for (let l = n; find() >= all.length; ) {
     l = leafAfter(e.host, l, back);
@@ -395,8 +396,12 @@ function makeList_(e, tag) {
 
 // ---- undo: the content of the host before each change
 
-function remember(e) {
+function remember(e, kind = '') {
   const h = (e.host.undo ??= { back: [], forward: [] }), t = e.host.self.innerHTML;
+  // (Letters written one after another are taken back together.)
+  const now = hNow(), goesOn = kind === 'insertText' && h.kind === kind && now - h.at < 2000 && h.now === t;
+  h.kind = kind; h.at = now;
+  if (goesOn) { h.forward.length = 0; return; }
   if (h.back[h.back.length - 1] !== t) { h.back.push(t); if (h.back.length > 100) h.back.shift(); }
   h.forward.length = 0;
 }
@@ -677,7 +682,7 @@ function editKey(d, key) {
   if (at && connected(at) && !includesShadow(e.host, at) && !includesShadow(at, e.host)) return false;
   inputView = d.view;
   const word = held.ctrlKey || held.altKey, r = e.range, empty = r.sc === r.ec && r.so === r.eo;
-  if (key.length === 1) { edited(e, 'insertText', key, (x) => putText(x, key)); return true; }
+  if (oneSign(key)) { edited(e, 'insertText', key, (x) => putText(x, key)); return true; }
   if (key === 'Enter') { if (held.shiftKey || onlyPlain(e.host)) edited(e, 'insertLineBreak', null, putLine); else edited(e, 'insertParagraph', null, putParagraph); return true; }
   if (key === 'Backspace' || key === 'Delete') {
     const back = key === 'Backspace', bit = empty ? nextBit(e, back, word) : null;
@@ -691,9 +696,29 @@ function editKey(d, key) {
   }
   return false;
 }
+/** The lines that <br> makes in one block: to the end of this one, or (`over`) to the same place in the next. null = the block has only one. */
+function lineStep(e, n, i, back, over) {
+  const block = blockAround(e.host, n), lines = [[]];
+  for (let l = endLeaf(block, false); l !== null && hContains(block, l) && blockAround(e.host, l) === block; l = leafAfter(e.host, l, false)) { if (nameOf(l) === 'br') lines.push([l]); else lines[lines.length - 1].push(l); }
+  // (A <br> at the very end only keeps the line open.)
+  if (lines.length > 1 && lines[lines.length - 1].length === 1) lines.pop();
+  if (lines.length < 2) return null;
+  // Where the caret is: the line, and how many letters into it.
+  const size = (l) => (isText(l) ? hData(l).length : nameOf(l) === 'br' ? 0 : 1), before = (l) => (isText(l) && l === n ? i : comparePoints(isText(l) ? l : hParent(l), isText(l) ? 0 : indexOf_(l), n, i) === -1 ? size(l) : 0);
+  let k = 0;
+  for (let j = 1; j < lines.length; j++) if (comparePoints(hParent(lines[j][0]), indexOf_(lines[j][0]), n, i) === -1) k = j;
+  const at = lines[k].reduce((a, l) => a + before(l), 0), to = over ? k + (back ? -1 : 1) : k;
+  if (to < 0 || to >= lines.length) return null;
+  let want = over ? at : back ? 0 : Infinity;
+  const line = lines[to];
+  for (const l of line) { const w = size(l); if (w === 0) continue; if (want <= w && isText(l)) return [l, want]; if (want < w) return [hParent(l), indexOf_(l)]; want -= w; }
+  const l = line[line.length - 1];
+  return isText(l) ? [l, hData(l).length] : [hParent(l), indexOf_(l) + 1];
+}
 /** Moves one end of a point in the page: { n, i } one step further. */
 function stepPoint(top, n, i, back, unit) {
   const e = { host: top, range: R(newRange(n, i, n, i)) };
+  if (unit === 'lineboundary' || unit === 'line') { const p = lineStep(e, n, i, back, unit === 'line'); if (p !== null) return p; }
   if (unit.endsWith('boundary')) { const b = unit === 'documentboundary' ? top.id : blockAround(top, n), l = endLeaf(b, !back); return l === null ? [b, back ? 0 : hChildCount(b)] : isText(l) ? [l, back ? 0 : hData(l).length] : [hParent(l), indexOf_(l) + (back ? 0 : 1)]; }
   if (unit === 'line' || unit === 'paragraph') { for (let l = leafFrom(top, n, i, back), b = blockAround(top, n); l !== null; l = leafAfter(top, l, back)) if (blockAround(top, l) !== b) return isText(l) ? [l, Math.min(i, hData(l).length)] : [hParent(l), indexOf_(l)]; return [n, i]; }
   const r = nextBit(e, back, unit === 'word');
