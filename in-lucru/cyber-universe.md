@@ -1,1 +1,1 @@
-ocupat · început 2026-12-18 14:36 · sarcina: unirea lui wip/tuf-email-deschide (P6-TUF-113, P6-541) · estimat gata: 16:36
+liber · terminat 2026-12-18 15:32 · următorul pas: CI 771 (P6-538 … P6-542); rezultatul nopții 2 pe cand-752b; Release-ul de noapte

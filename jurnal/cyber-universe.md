@@ -303,3 +303,6 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-18 11:31 · a douăzeci și doua predare Navigator copiată (P6-539, `0632fce`); test262 rulat și de noi, 48 954 / 48 974.
 - 2026-12-18 11:31 · CI 766 verde → Release `os-766` (`72e2c8d`), GATA DE TEST. Copia modelelor 1.6 / 1.7 (P6-537) a trecut pe placă, `cand-752b`.
 - 2026-12-18 13:22 · atașamentul ales dintr-o listă, în e-mail, unit (P6-TUF-112) cu șapte reparații (P6-540, `491f120`), între care parola contului care se putea trimite; QEMU 19 / 19.
+- 2026-12-18 15:32 · atașamentul deschis direct din scrisoare, unit (P6-TUF-113) cu patru reparații (P6-541, `01e5e78`): programele primite nu se deschid de aici; QEMU 21 / 21.
+- 2026-12-18 15:32 · CI-ul avea partea `stick` stricată de la P6-537 (unealta de verificare a listei, nu OS-ul); ar fi oprit Release-ul de noapte. Reparată (P6-542, `cdbc4cf`), CI 771 pe coadă.
+- 2026-12-18 15:32 · a douăzeci și treia predare Navigator copiată (P6-543, `c6f8393`); teste proprii 50 + 113, motorul neschimbat.
