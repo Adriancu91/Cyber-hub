@@ -1,1 +1,1 @@
-liber · terminat 2026-12-18 21:14 · următorul pas: N3b, B6 — dosarele nemăsurate (html/browsers, html/dom, shadow-dom, custom-elements), apoi un lot nou (părțile 86+)
+ocupat · început 2026-12-19 00:21 · sarcina: N3b, B6 — dosarele nemăsurate (html/browsers, html/dom, shadow-dom, custom-elements), apoi loturi noi (părțile 86+: numele și rolul elementelor pentru cititoarele de ecran) · estimat gata: 05:30
