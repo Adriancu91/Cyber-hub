@@ -1,1 +1,1 @@
-liber · terminat 2026-12-18 18:05 · următorul pas: CI 771; rezultatul nopții 2 pe cand-752b; Release-ul de noapte
+ocupat · început 2026-12-18 18:36 · sarcina: P6-546, unirea reparației din wip/tuf-email-clic (bd9708f) · estimat gata: 20:16
