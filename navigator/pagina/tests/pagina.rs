@@ -2716,3 +2716,49 @@ fn a_field_that_selects_itself() {
         assert_eq!(go(&mut p), "unu doi 0 7 none");
     });
 }
+
+/// The page as it is read to somebody who does not see it.
+#[test]
+fn the_page_read_aloud() {
+    run(|| {
+        let mut p = styled(
+            "<body><h1>Magazin</h1><nav aria-label=Meniu><ul><li><a href=/a>Acasă</a><li><a href=/b><img alt=Coș></a></ul></nav>\
+             <div hidden>ascuns</div><div aria-hidden=true>nespus</div>\
+             <form aria-labelledby=t><h2 id=t>Comandă</h2><label>Nume <input id=n required value=Ana></label><label><input type=checkbox id=c checked> Cu <b>factură</b></label>\
+             <label for=r>Parola</label><input id=r type=password value=secret aria-describedby=d><p id=d>Cel puțin 8 semne</p>\
+             <select id=s aria-label=Oraș><option>Iași<option selected>Cluj</select><button disabled>Trimite</button></form>\
+             <details><summary>Mai mult</summary><p>înăuntru</p></details><div id=m role=status></div><div id=e></div>",
+        );
+        let l = p.heard(None, true);
+        let show = |h: &cyber_pagina::Heard, keys: &[&str]| {
+            let mut t = format!("{} „{}”", h.role, h.name);
+            if !h.description.is_empty() {
+                t += &format!(" ({})", h.description);
+            }
+            for (k, v) in h.states.iter().filter(|s| keys.contains(&s.0.as_str())) {
+                t += &format!(" {k}={v}");
+            }
+            t
+        };
+        let keys = ["level", "checked", "value", "required", "protected", "expanded", "disabled", "posinset", "setsize", "haspopup"];
+        let all: Vec<String> = l.iter().map(|h| show(h, &keys)).collect();
+        assert_eq!(
+            all,
+            ["document „”", "heading „Magazin” level=1", "text „Magazin”", "navigation „Meniu”", "list „”", "listitem „” posinset=1 setsize=2", "link „Acasă”", "text „Acasă”", "listitem „” posinset=2 setsize=2", "link „Coș”", "image „Coș”",
+             "form „Comandă”", "heading „Comandă” level=2", "text „Comandă”", "html-label „”", "text „Nume”", "textbox „Nume” required=true value=Ana", "html-label „”", "checkbox „Cu factură” checked=true", "text „Cu”", "text „factură”",
+             "html-label „”", "text „Parola”", "textbox „Parola” (Cel puțin 8 semne) protected=true", "paragraph „”", "text „Cel puțin 8 semne”", "combobox „Oraș” value=Cluj haspopup=listbox",
+             "option „Iași” posinset=1 setsize=2", "option „Cluj” posinset=2 setsize=2", "button „Trimite” disabled=true", "group „” expanded=false", "html-summary „Mai mult” expanded=false", "text „Mai mult”", "status „”"]
+        );
+        // One alone, and what is around it.
+        let n = by_id(&p, "n");
+        let one = p.heard(Some(n), false);
+        assert_eq!((one.len(), one[0].name.as_str()), (1, "Nume"));
+        assert_eq!(p.heard(one[0].parent, false)[0].role, "html-label");
+        // What changes by itself is said once.
+        assert_eq!(p.news(), []);
+        p.run_script("m.textContent = 'Salvat'; e.innerHTML = '<p role=alert>Parola e greșită</p>'; document.ariaNotify('Un mesaj nou', { priority: 'high' })", "t").unwrap();
+        let l = p.news();
+        assert_eq!(l.iter().map(|x| (x.0.as_str(), x.1)).collect::<Vec<_>>(), [("Un mesaj nou", true), ("Salvat", false), ("Parola e greșită", true)]);
+        assert_eq!(p.news(), []);
+    });
+}

@@ -86,6 +86,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/93-marunte.js"),
     include_str!("js/93-omul.js"),
     include_str!("js/93-tipar.js"),
+    include_str!("js/93-aude.js"),
     include_str!("js/94-nefolosite.js"),
     include_str!("js/94-scris.js"),
     include_str!("js/94-tras.js"),
@@ -2450,6 +2451,24 @@ pub enum Opened {
     Failed(String),
 }
 
+/// One thing of the page as it is told to somebody who does not see it (`Page::heard`).
+#[derive(Clone, PartialEq, Debug, Default)]
+pub struct Heard {
+    /// An element, or a text (then `role` is "text").
+    pub node: Node,
+    /// What it is inside of, for the listener; `None` = the page itself.
+    pub parent: Option<Node>,
+    /// The role of WAI-ARIA ("button", "link", "heading", "list"…), or a word like "html-summary", "html-video" for what has none.
+    pub role: String,
+    pub name: String,
+    pub description: String,
+    /// What else is known, by the names of WAI-ARIA without `aria-`: `checked`, `pressed`, `expanded`, `selected` ("true", "false",
+    /// "mixed"), `disabled`, `readonly`, `required`, `invalid`, `level`, `value`, `valuenow`, `valuemin`, `valuemax`, `valuetext`,
+    /// `posinset` and `setsize` ("3 of 7"), `haspopup`, `current`, `live`, `focusable`, `focused`, `protected` (a password), `url`…
+    pub states: Vec<(String, String)>,
+    pub children: Vec<Node>,
+}
+
 /// A page with its scripts: one JavaScript engine over one [`Pagina`].
 pub struct Page<P: Pagina + 'static> {
     engine: Engine<Bridge<P>>,
@@ -2871,6 +2890,41 @@ impl<P: Pagina + 'static> Page<P> {
         let l: Vec<u32> = t.split(' ').filter_map(|x| x.parse().ok()).collect();
         let &[field, a, i, b, j, backward, editable] = &l[..] else { return None };
         Some(Selected { field: field == 1, start: (a as Node, i), end: (b as Node, j), backward: backward == 1, editable: editable == 1 })
+    }
+
+    // ---- what is told to somebody who does not see the page (93-aude.js)
+
+    /// The page as a reader for the blind needs it: what each thing is ("button", "heading"), its name, its states. First the one asked
+    /// for (`None` = the whole page), then, with `deep`, everything inside it, in the order of reading. Empty = it is not there for
+    /// anybody, or it is nothing by itself (a box around other things). It is worked out anew at every call: ask for the whole page
+    /// once, then only for what has the focus or has changed.
+    pub fn heard(&mut self, from: Option<Node>, deep: bool) -> Vec<Heard> {
+        self.engine.new_task();
+        let V::String(t) = self.hook("heard", &[some(from), V::Bool(deep)]) else { return Vec::new() };
+        if t.is_empty() {
+            return Vec::new();
+        }
+        t.split('\u{1}')
+            .filter_map(|line| {
+                let mut p = line.split('\u{2}');
+                let mut next = || p.next().unwrap_or("");
+                let (node, parent) = (next().parse().ok()?, next().parse().ok());
+                let (role, name, description) = (next().into(), next().into(), next().into());
+                let mut l = next().split('\u{3}');
+                let states = core::iter::from_fn(|| Some((l.next().filter(|k| !k.is_empty())?.into(), l.next()?.into()))).collect();
+                let children = next().split(' ').filter_map(|n| n.parse().ok()).collect();
+                Some(Heard { node, parent, role, name, description, states, children })
+            })
+            .collect()
+    }
+
+    /// What the page says by itself since the last time: a message that has come, "saved", an error (`aria-live`, `role=alert`,
+    /// `ariaNotify`). `true` = now, over what is being read; `false` = when there is silence. Ask only while somebody listens
+    /// (before each frame is enough); the first answer is empty or nearly so: from then on the page is followed.
+    pub fn news(&mut self) -> Vec<(String, bool)> {
+        self.engine.new_task();
+        let V::String(t) = self.hook("news", &[]) else { return Vec::new() };
+        t.split('\u{1}').filter(|l| l.len() > 1).map(|l| (l[1..].into(), l.starts_with('!'))).collect()
     }
 
     // ---- what the user gives (95-raspunsuri.js)

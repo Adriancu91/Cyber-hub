@@ -393,7 +393,7 @@ function windowAttribute(el, local, old, value) {
       // (It has to count as a popover while it closes.)
       if (value === null) { el.popBusyType = true; forcedHide(el); } else hidePopover(el, true, true);
     }
-  } else if (local === 'popovertarget' || local === 'commandfor') el.refs?.delete(local);
+  } else if (local === 'popovertarget' || local === 'commandfor' ) el.refs?.delete(local);
   else if (local === 'inert') X.inertUsed = true;
   else if (local === 'open' && !el.byMethod && el.local === 'dialog') { if (value === null) dialogGone(el); else dialogArrived(el); }
 }

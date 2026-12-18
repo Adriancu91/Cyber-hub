@@ -97,6 +97,7 @@ function attributeChanged(el, ns, local, old, value) {
   if (X.customElementsUsed && el.custom) { reactAttribute(el, ns, local, old, value); if (X.backup.length) settleReactions(); }
   if (el.ns === SVG && (ns === null || ns === XLINK)) svgAttribute(el, ns, local, value);
   if (ns !== null) return;
+  if (el.refs && local.startsWith('aria-')) el.refs.delete(local);
   if (faces.size && (local === 'disabled' || local === 'form' || local === 'id')) X.facesDirty = true;
   if (local === 'slot' || local === 'name') slotsChanged(el, local);
   if (local.length > 2 && local.startsWith('on')) handlerAttribute(el, local.slice(2), value);

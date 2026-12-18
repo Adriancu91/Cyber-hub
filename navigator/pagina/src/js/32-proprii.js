@@ -465,6 +465,15 @@ function attachInternals(s) {
     // The same names are the defaults of a custom element, without attributes.
     ariaInside = true;
     for (const [p] of ARIA) newRealm.mix(ElementInternals.prototype, { get [p]() { return S(this).aria[p] ?? null; }, set [p](v) { S(this).aria[p] = strOrNull(v); } });
+    for (const [p, attr, many] of ARIA_LINKS) newRealm.mix(ElementInternals.prototype, {
+      get [p]() { const s = S(this), l = s.refs?.get(attr); return l === undefined ? null : many ? sameList(s, attr, l) : l; },
+      set [p](v) {
+        const s = S(this);
+        if (v === null || v === undefined) { s.refs?.delete(attr); return; }
+        if (!many && (!branded(v) || S(v).k !== ELEMENT)) throw new TypeError('not an Element');
+        (s.refs ??= new Map()).set(attr, many ? elementsGiven(v) : v);
+      },
+    });
   }
   return (s.internals = brand(oCreate(ElementInternals.prototype), { el: s, aria: {} }));
 }

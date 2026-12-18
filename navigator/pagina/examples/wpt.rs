@@ -89,6 +89,10 @@ const VENDOR: &str = r#"
     for (const c of keys) { key('down', c); if ('\uE008\uE009\uE00A\uE03D'.includes(c)) kept.push(c); else key('up', c); }
     for (const c of kept) key('up', c);
     await tick(); };
+  d.get_computed_role = async (el) => I.heard(el).role;
+  d.get_computed_label = async (el) => I.heard(el).label;
+  d.get_accessibility_properties_for_element = async (el) => I.heard(el);
+  d.get_accessibility_properties_for_accessibility_node = async (id) => I.heard(id);
   d.minimize_window = async () => { console.log('@!visible 0'); await tick(); return { x: 0, y: 0, width: 800, height: 600 }; };
   d.set_window_rect = async () => { console.log('@!visible 1'); await tick(); };
   d.delete_all_cookies = async () => { console.log('@!cookies'); await tick(); };
