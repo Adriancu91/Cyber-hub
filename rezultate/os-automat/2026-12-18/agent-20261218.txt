@@ -348,3 +348,9 @@ In jurnal nu sunt erori. Programul gh-ia a cerut cheia de GitHub (lucru obisnuit
 
 **Restul e normal:** gh-ia verifica GitHub la fiecare 2 minute si iese fara erori. Nu sunt lucrari in asteptare.
 
+2026-12-18 22:44 tura 1
+- **Ce ruleaza:** calculatorul a pornit acum 27 de secunde. Lista automata e in lucru, la randul 5 din 6: un test pe placa (`test-placa`), setat pentru 72819 pasi. Jurnalul arata ca testul tocmai porneste ("test-placa nr. 1"), deci inca nu are rezultate.
+- **Cifre:** inca nu exista pasi facuti, viteza, pierderi sau temperatura. Memoria e aproape toata libera: ~130 GB liberi, ~145 MB folositi.
+- **Restul:** pornirea a durat ~3,1 s. Discurile si stick-ul sunt montate cu scriere permisa. Reteaua merge la 100 Mb/s si are adresa de la DHCP.
+- **Abateri:** nicio eroare sau avertisment. La placa de retea apare nota "LAN_INIT_DONE nu a venit", dar legatura functioneaza. Cititorul de carduri gol a fost sarit, ceea ce e normal. Ultimul rand din jurnal e taiat la jumatate.
+
