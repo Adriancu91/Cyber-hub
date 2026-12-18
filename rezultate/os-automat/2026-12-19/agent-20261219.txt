@@ -47,3 +47,30 @@ In folderul de lucrari nu e nicio lucrare.
 
 **Probleme:** nicio eroare sau avertisment in randurile noi.
 
+2026-12-19 01:01 tura 66
+- **Ce ruleaza:** lista automata, pasul 5 din 6. E testul placii video cu 72.819 pasi programati (raport in /usb/auto/raport-20261218-2243.txt). Nu exista alte lucrari. Calculatorul e pornit de aproximativ 2 h 17 min.
+- **Placa video:** 65,8 °C, incarcare 100% pe nucleu si 73% pe memorie. Ceasurile sunt 1935 MHz (nucleu) si 9501 MHz (memorie), la performanta maxima (P0).
+- **Putere:** placa consuma 279,5 W din limita de 290 W. Exista o incetinire semnalata (cod 0x4), dar nu e de la temperatura.
+- **Memorie:** sunt folositi aproximativ 5,2 GiB si mai sunt liberi aproximativ 122,5 GiB. Reteaua e conectata la 100 Mb/s.
+- **Abateri:** nu sunt erori sau avertismente, toate citirile placii au reusit. Jurnalul nu arata inca viteza, pierderile sau cati pasi s-au facut, iar testul nu s-a terminat.
+
+2026-12-19 01:11 tura 71
+**Acum ruleaza:** lista automata, pasul 5 din 6. Este un test pe placa video care are ca tinta 72.819 pasi, in loturi de 6. Raportul se scrie in /usb/auto/raport-20261218-2243.txt.
+
+**Cifre:** jurnalul nou nu arata pasi facuti, viteza, pierderi sau temperatura. Contine doar scrieri de rutina catre placa video, repetate la circa 20 ms.
+
+**Memorie:** sunt folositi circa 5,2 GB, iar circa 122 GB sunt liberi. Calculatorul e pornit de aproximativ 2 ore si 28 de minute.
+
+**Retea:** legatura e activa la 100 Mb/s, cu 7.256 pachete trimise si 13.503 primite.
+
+**Abateri:** nu sunt erori sau avertismente, doar mesaje informative. Nu exista lucrari in coada din /usb/lucrari. Testul 5/6 nu s-a terminat inca.
+
+2026-12-19 01:22 tura 76
+**Acum ruleaza:** lista automata, pasul 5 din 6: un test pe placa video care tinteste 72.819 pasi. Raportul se scrie in /usb/auto/raport-20261218-2243.txt. Nu e nicio lucrare separata in coada.
+
+**Cifre:** calculatorul e pornit de aproximativ 2 ore si 38 de minute. Memorie: aproximativ 5,2 GB folositi si aproximativ 122 GB liberi. Reteaua e conectata la 100 Mb/s, cu 7.730 de pachete trimise si 14.261 primite.
+
+**Ce lipseste:** randurile noi nu arata cati pasi s-au facut, viteza, pierderile sau temperatura. Contin doar comenzi trimise repetat catre placa video, la fiecare cateva sutimi de secunda.
+
+**Abateri:** nicio eroare si niciun avertisment. Toate randurile sunt informative. Testul 5/6 nu e inca terminat.
+
