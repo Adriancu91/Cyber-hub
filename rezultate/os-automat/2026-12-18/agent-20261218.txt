@@ -202,3 +202,28 @@ Datele primite nu contin cati pasi s-au facut, viteza, pierderile sau temperatur
 
 **Abateri:** nicio eroare si niciun avertisment. Placa raporteaza o incetinire (cod 0x4), dar nu din cauza temperaturii; probabil e legata de apropierea de limita de putere. In aceste randuri nu apar progresul, viteza sau pierderile testului, iar testul e inca neterminat.
 
+2026-12-18 19:30 tura 111
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video (adunare q8, lot 6, 72.819 pasi planificati). Calculatorul e pornit de circa 3 ore si 51 de minute. Nu sunt lucrari in coada.
+
+**Cifre:** jurnalul nu arata pasul curent, viteza, pierderile sau temperatura. Memorie: libera aproximativ 125 GB, folosita aproximativ 5,2 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** niciuna. Jurnalul contine doar mesaje obisnuite de la placa video, care se repeta la fel, fara erori sau avertismente. Testul nu e terminat inca.
+
+2026-12-18 19:40 tura 116
+**Acum ruleaza:** lista automata, pasul 5 din 6, un test pe placa video. Este programat pentru 72.819 pasi, cu lot de 6. Raportul se scrie in /usb/auto/raport-20261218-1539.txt.
+
+**Cifre:** calculatorul e pornit de aproximativ 4 ore. Memoria libera e de circa 122 GiB, iar cea folosita de circa 5,2 GiB. Jurnalul nu arata inca pasii facuti, viteza, pierderile sau temperatura.
+
+**Retea:** functioneaza, 100 Mb/s. Nu sunt lucrari separate in coada.
+
+**Abateri:** nu apare nicio eroare si niciun avertisment, doar mesaje obisnuite. Jurnalul repeta acelasi ciclu de scrieri pe placa video la cateva sutimi de secunda. Testul nu s-a terminat.
+
+2026-12-18 19:51 tura 121
+**Ce ruleaza:** lista automata, pasul 5 din 6, un test pe placa video cu adunare q8, lot 6 si tinta de 72.819 pasi. Raportul se scrie in /usb/auto/raport-20261218-1539.txt. Nu e nicio lucrare separata pornita.
+
+**Cifre:** calculatorul merge de aproximativ 4 ore si 12 minute. Memoria e ocupata cam 5,2 GB, iar liberi sunt circa 122 GB. Reteaua merge la 100 Mb/s.
+
+**Lipsesc din jurnal:** pasul la care a ajuns testul, viteza, pierderile si temperatura nu apar in randurile noi.
+
+**Jurnalul:** contine doar mesaje obisnuite de la placa video, care se repeta (se pornesc comenzi de lucru). Nu apar erori sau avertismente.
+
