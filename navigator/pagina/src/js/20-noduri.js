@@ -162,7 +162,7 @@ function trackLive(list, s) {
 function checkInsert(parent, node, child, replacing, all) {
   if (parent.k !== DOCUMENT && parent.k !== FRAGMENT && parent.k !== ELEMENT) fail('HierarchyRequestError', 'This node cannot have children');
   // Host-including inclusive ancestor: a node without children can only be the parent itself.
-  if (node.k === ATTRIBUTE || node === parent || hFirst(node.id) !== null || node.host || node.templateHost) for (let p = parent; ;) {
+  if (node.k === ATTRIBUTE || node === parent || hFirst(node.id) !== null || node.host || node.templateHost || node.local === 'template') for (let p = parent; ;) {
     if (hContains(node.id, p.id)) fail('HierarchyRequestError', 'The new child contains the parent');
     const r = rootState(p), host = r.host ?? r.templateHost;
     if (!host) break;

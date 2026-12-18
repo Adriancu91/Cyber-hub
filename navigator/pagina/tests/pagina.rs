@@ -2015,3 +2015,39 @@ fn transitions_and_animations_of_sheets() {
         assert_eq!(lines(&mut p), ["height 0.3 true true", "a ::before"]);
     });
 }
+
+/// `@import`: the sheets come through the page's own requests, the scripts after them wait, and the page engine gets one whole text.
+#[test]
+fn sheets_that_take_in_others() {
+    run(|| {
+        let (l, asked) = open_net(
+            &[],
+            "<link id=a rel=stylesheet href=css/a.css><style id=s>@import 'lipsa.css'; b { color: red }</style><p id=p>x</p><i id=i>y</i><u id=u>z</u>\
+             <script>const c = (e) => getComputedStyle(e).color; console.log(c(p), c(i), a.sheet.cssRules[0].styleSheet.cssRules.length, document.styleSheets.length); a.onload = () => console.log('încă o dată');\
+             a.media = 'print'; console.log(c(p)); a.media = 'all'; console.log(c(p)); a.rel = 'alt'; console.log(c(p), a.sheet)</script>\
+             <script type=module>import { de } from './m/unu.js'; console.log(de, c(u))</script><link rel=stylesheet href=tarziu.css>",
+            |r| {
+                let css = |t| Some((vec![("Content-Type", "text/css")], t));
+                let js = |t| Some((vec![("Content-Type", "text/javascript"), ("Referrer-Policy", "unsafe-url")], t));
+                let by = r.headers.iter().find(|h| h.0 == "Referer").map_or("", |h| h.1.as_str());
+                match r.url.trim_start_matches("https://exemplu.ro/") {
+                    "css/a.css" => css("@charset \"utf-8\"; @import url(b/b.css) screen; @import 'print.css' print; p { margin: 0 }"),
+                    "css/b/b.css" => {
+                        assert_eq!(by, "https://exemplu.ro/css/a.css");
+                        css("@import '../a.css'; p { color: rgb(1, 2, 3) } i { color: rgb(4, 5, 6); background: url(x.png) }")
+                    }
+                    "css/print.css" => css("i { color: rgb(9, 9, 9) }"),
+                    "tarziu.css" => css("u { color: rgb(7, 8, 9) }"),
+                    "m/unu.js" => js("export * from './doi.js'"),
+                    "m/doi.js" => {
+                        assert_eq!(by, "https://exemplu.ro/m/unu.js");
+                        js("export const de = 'doi'")
+                    }
+                    _ => None,
+                }
+            },
+        );
+        assert_eq!(l, ["rgb(1, 2, 3) rgb(4, 5, 6) 3 2", "rgb(0, 0, 0)", "rgb(1, 2, 3)", "rgb(0, 0, 0) null", "doi rgb(7, 8, 9)"]);
+        assert_eq!(asked.iter().filter(|a| a.ends_with("a.css")).count(), 1, "{asked:?}");
+    });
+}

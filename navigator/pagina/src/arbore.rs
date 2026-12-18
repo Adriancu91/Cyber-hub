@@ -140,7 +140,8 @@ impl World {
 }
 
 pub struct Arbore {
-    items: Vec<Item>,
+    /// (Shared with the pictures of it that `css_motion` keeps.)
+    items: Vec<Rc<Item>>,
     /// Places of forgotten nodes.
     free: Vec<Node>,
     empty: Rc<str>,
@@ -223,12 +224,12 @@ impl Arbore {
     }
 
     fn at(&self, n: Node) -> Option<&Item> {
-        self.items.get(n as usize)
+        self.items.get(n as usize).map(|i| &**i)
     }
 
     fn at_mut(&mut self, n: Node) -> Option<&mut Item> {
         self.version += 1;
-        self.items.get_mut(n as usize)
+        self.items.get_mut(n as usize).map(Rc::make_mut)
     }
 
     fn parent_element(&self, doc: Node) -> Option<Node> {
@@ -310,6 +311,7 @@ impl Arbore {
     fn picture(&self) -> Box<Arbore> {
         let mut a = Arbore::new(true);
         (a.items, a.styles) = (self.items.clone(), self.styles.clone());
+        (a.world.view, a.world.window) = (self.world.view, self.world.window);
         a.world.styled = true;
         a.styles.still = true;
         a.styles.animated.clear();
@@ -341,6 +343,19 @@ impl Arbore {
         }
         self.styles = styles;
         out
+    }
+    /// Does any sheet or attribute of the document speak of transitions or animations?
+    fn stirs(&mut self, doc: Node) -> bool {
+        let moves = |t: &str| t.contains("transition") || t.contains("animation");
+        if self.items.iter().any(|i| i.kind == NodeKind::Element && i.attrs.iter().any(|a| &*a.local == "style" && moves(&a.value))) {
+            return true;
+        }
+        let mut roots = alloc::vec![doc];
+        roots.extend(self.items.iter().filter_map(|i| i.shadow));
+        let mut styles = core::mem::take(&mut self.styles);
+        let found = roots.into_iter().any(|r| styles.any(self, r, &moves));
+        self.styles = styles;
+        found
     }
     fn shadow_of(&self, n: Node) -> Option<Node> {
         self.at(n)?.shadow
@@ -460,12 +475,12 @@ impl Arbore {
         let at = match self.free.pop() {
             Some(n) if (n as usize) < self.items.len() => n as usize,
             _ => {
-                self.items.push(item.clone());
+                self.items.push(Rc::new(item.clone()));
                 self.items.len() - 1
             }
         };
-        self.items[at] = item;
-        (at as Node, &mut self.items[at])
+        self.items[at] = Rc::new(item);
+        (at as Node, Rc::make_mut(&mut self.items[at]))
     }
 }
 
@@ -1067,6 +1082,11 @@ impl Pagina for Arbore {
             self.moments.insert(doc, (self.version, self.picture(), None));
         }
         let (version, mut now, mut before) = self.moments.remove(&doc)?;
+        // (Most pages of the tests have nothing that moves.)
+        if !now.stirs(doc) && !before.as_mut().is_some_and(|b| b.stirs(doc)) {
+            self.moments.insert(doc, (version, now, before));
+            return Some(Motion { changed: true, list: Vec::new() });
+        }
         let mut list = Vec::new();
         let shown = now.shown(doc);
         let mut names = BTreeSet::new();

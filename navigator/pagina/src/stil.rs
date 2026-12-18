@@ -26,6 +26,8 @@ type Found = ((u32, u32, u32), Rc<Vec<Rule>>, usize);
 #[derive(Default, Clone)]
 pub(crate) struct Styles {
     parsed: Vec<(String, Rc<Vec<Rule>>)>,
+    /// The size of the window for which they were read.
+    view: (f64, f64),
     /// Sheets given by the bridge: of a `<link>`, adopted ones (by document or shadow root), or of a `<style>` that a
     /// script has changed (with the text that the element had then).
     pub given: BTreeMap<Node, (String, String)>,
@@ -272,11 +274,40 @@ fn nested(body: &str) -> (String, String) {
     (own, inside)
 }
 
-fn rules(t: &str, out: &mut Vec<Rule>, depth: u32) {
-    rules_in(t, "", false, out, depth);
+/// Does a list of media queries count in a window of this size? (What is not known here does not.)
+pub(crate) fn media(list: &str, view: (f64, f64)) -> bool {
+    let one = |q: &str| {
+        let q = q.trim().to_ascii_lowercase();
+        let (not, q) = q.strip_prefix("not ").map_or((false, q.as_str()), |r| (true, r));
+        let fits = q.strip_prefix("only ").unwrap_or(q).split(" and ").all(|p| {
+            let p = p.trim();
+            let Some(f) = p.strip_prefix('(').and_then(|f| f.strip_suffix(')')) else { return matches!(p, "all" | "screen" | "") };
+            let (name, v) = f.split_once(':').map_or((f.trim(), ""), |(a, b)| (a.trim(), b.trim()));
+            let px = || v.strip_suffix("px").map(|n| (n, 1.0)).or(v.strip_suffix("em").map(|n| (n.trim_end_matches('r'), 16.0))).or(Some((v, 1.0))).and_then(|(n, k)| Some(n.trim().parse::<f64>().ok()? * k));
+            match name {
+                "min-width" => px().is_some_and(|n| view.0 >= n),
+                "max-width" => px().is_some_and(|n| view.0 <= n),
+                "min-height" => px().is_some_and(|n| view.1 >= n),
+                "max-height" => px().is_some_and(|n| view.1 <= n),
+                "width" => px().map_or(v.is_empty(), |n| view.0 == n),
+                "height" => px().map_or(v.is_empty(), |n| view.1 == n),
+                "orientation" => v == if view.0 > view.1 { "landscape" } else { "portrait" },
+                "color" | "min-color" => v != "0" || name == "min-color",
+                "prefers-color-scheme" => v == "light",
+                "prefers-reduced-motion" => v == "no-preference",
+                _ => false,
+            }
+        });
+        fits != not
+    };
+    list.split(',').any(one)
+}
+
+fn rules(t: &str, out: &mut Vec<Rule>, view: (f64, f64)) {
+    rules_in(t, "", false, out, 0, view);
 }
 /// `above` = the selector of the rule around them.
-fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u32) {
+fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u32, view: (f64, f64)) {
     if depth > 8 {
         return;
     }
@@ -287,15 +318,15 @@ fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u3
         let body = cut(inside, '}')[0];
         rest = inside.get(body.len() + 1..).unwrap_or("");
         let start = head == "@starting-style";
-        if start || head.strip_prefix("@media").is_some_and(|m| m.split(',').any(|q| matches!(q.trim(), "" | "all" | "screen"))) {
+        if start || head.starts_with("@layer") || head.strip_prefix("@media").is_some_and(|m| media(m, view)) {
             if above.is_empty() {
-                rules_in(body, "", starting || start, out, depth + 1);
+                rules_in(body, "", starting || start, out, depth + 1, view);
             } else {
                 let mut t = String::from(above);
                 t.push('{');
                 t.push_str(body);
                 t.push('}');
-                rules_in(&t, "", starting || start, out, depth + 1);
+                rules_in(&t, "", starting || start, out, depth + 1, view);
             }
         } else if !head.starts_with('@') {
             let full;
@@ -322,7 +353,7 @@ fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u3
                 out.push(Rule { on, pseudo: String::new(), decls: declarations(body), starting });
             }
             if !more.is_empty() {
-                rules_in(&more, head, starting, out, depth + 1);
+                rules_in(&more, head, starting, out, depth + 1, view);
             }
         }
     }
@@ -342,12 +373,16 @@ const INHERITED: &[&str] = &[
     "color", "visibility", "cursor", "direction", "font-family", "font-size", "font-style", "font-weight", "letter-spacing", "line-height", "list-style-type", "pointer-events", "text-align", "text-indent", "text-transform", "white-space", "word-spacing"];
 
 impl Styles {
-    fn sheet(&mut self, t: &str) -> Rc<Vec<Rule>> {
+    fn sheet(&mut self, t: &str, view: (f64, f64)) -> Rc<Vec<Rule>> {
+        if self.view != view {
+            self.parsed.clear();
+            self.view = view;
+        }
         if let Some(x) = self.parsed.iter().find(|x| x.0 == t) {
             return x.1.clone();
         }
         let mut out = Vec::new();
-        rules(&without_comments(t), &mut out, 0);
+        rules(&without_comments(t), &mut out, view);
         let out = Rc::new(out);
         if self.parsed.len() >= 64 {
             self.parsed.remove(0);
@@ -393,7 +428,8 @@ impl Styles {
         let mut texts = Vec::new();
         let mut n = next_in_tree(p, root, root);
         while let Some(x) = n {
-            if p.kind(x) == Some(NodeKind::Element) && !self.forbidden.contains(&x) {
+            let counts = || !matches!(p.local_name(x), "style" | "link") || (attr(p, x, "media").is_none_or(|m| m.trim().is_empty() || media(&m, p.viewport())) && (p.local_name(x) == "link" || attr(p, x, "type").is_none_or(|t| t.is_empty() || t.eq_ignore_ascii_case("text/css"))));
+            if p.kind(x) == Some(NodeKind::Element) && !self.forbidden.contains(&x) && counts() {
                 let own = if p.local_name(x) == "style" { Some(text_of(p, x)) } else { None };
                 match (self.given.get(&x), own) {
                     (Some((then, t)), Some(now)) => texts.push(if *then == now { t.clone() } else { now }),
@@ -405,7 +441,8 @@ impl Styles {
             n = next_in_tree(p, x, root);
         }
         texts.extend(self.given.get(&root).map(|x| x.1.clone()));
-        texts.iter().map(|t| self.sheet(t)).collect()
+        let view = p.viewport();
+        texts.iter().map(|t| self.sheet(t, view)).collect()
     }
 
     /// Everything that the sheets and the attributes say about an element, without inheritance.
@@ -493,6 +530,11 @@ impl Styles {
         }
         out.push_str(rest);
         Some(out)
+    }
+
+    /// Does some rule of this tree set a property with such a name?
+    pub fn any<P: Pagina>(&mut self, p: &P, root: Node, such: &dyn Fn(&str) -> bool) -> bool {
+        self.sheets(p, root).iter().flat_map(|s| s.iter()).any(|r| r.decls.iter().any(|d| such(&d.0)))
     }
 
     /// Every property that something in this tree says, and whether any of it may move.

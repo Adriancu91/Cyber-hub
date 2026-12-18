@@ -1167,7 +1167,7 @@ member(G.HTMLScriptElement, {
 });
 oDefine(G.HTMLScriptElement, 'supports', { value: function supports(t) { return ['classic', 'module', 'importmap'].includes(str(t)); }, writable: true, enumerable: true, configurable: true });
 const childText = (s) => { let t = ''; for (const c of hChildren(s.id)) if (hKind(c) === TEXT || hKind(c) === CDATA) t += hData(c); return t; };
-member(G.HTMLBaseElement, { get href() { const s = E(this), v = hAttr(s.id, 'href') ?? ''; return hResolve(v, docState(s).url) ?? v; }, set href(v) { changeAttr(E(this), null, null, 'href', str(v)); } });
+member(G.HTMLBaseElement, { get href() { const s = E(this), v = hAttr(s.id, 'href') ?? ''; const d = docState(s); return hResolve(v, d.fallbackBase ?? d.url) ?? v; }, set href(v) { changeAttr(E(this), null, null, 'href', str(v)); } });
 /** "HyperlinkElementUtils": the same parts and setters as the URL class; `get` / `put` = the attribute with the address. */
 function hyperlinkParts(X, get, put) {
   const parts = (s) => { const v = get(s); if (v === null) return null; const d = docState(s); return hUrlParse(v, baseUrl(d), d.charset); };
@@ -1482,15 +1482,27 @@ function formAttribute(el, local, old, value) {
   if ((local === 'type' || local === (el.local === 'object' ? 'data' : 'src')) && isPlug(el) && connected(el)) plugChanged(el);
   if (el.local === 'img' || el.local === 'source') imageAttribute(el, local, old, value);
   if (ALL && ((el.local === 'video' && local === 'poster') || (el.local === 'input' && local === 'src')) && connected(el)) otherPicture(el);
-  if (el.local === 'link' && ['href', 'rel', 'disabled', 'type', 'as', 'crossorigin', 'media', 'imagesrcset', 'imagesizes'].includes(local)) { if (local === 'href' || local === 'rel') { el.loaded = false; el.sheet = null; } linkChanged(el); }
+  if (el.local === 'link' && ['href', 'rel', 'disabled', 'type', 'as', 'crossorigin', 'media', 'imagesrcset', 'imagesizes'].includes(local)) { linkAttribute(el, local, old, value); }
   if (ALL && MEDIA_NAMES.has(el.local)) {
     if (isMedia(el)) { if (local === 'src' && value !== null && el.media?.source == null) mediaLoad(el); } else if (el.local === 'track' && local === 'src') trackSource(el);
   }
+  if (el.local === 'style' && (local === 'type' || local === 'media') && old !== value) { if (local === 'media') { if (el.sheet) S(el.sheet).media = undefined; } else { el.sheet = null; if (connected(el)) styleLoads(el); } }
   if (local === 'blocking' && el.local === 'link' && connected(el) && blocksRender(el)) linkBlocks(el);
   if (el.local === 'canvas' && (local === 'width' || local === 'height') && canvasParts) canvasParts.resetDrawing(el);
   if (!ALL && X.policed && local === 'src' && MEDIA.has(el.local)) mediaArrived(el);
   if (local === 'async' && el.local === 'script') el.forceAsync = false;
-  if (local === 'src' && el.local === 'script' && value !== null && old === null && connected(el)) runInsertedScript(el);
+  if (local === 'src' && el.local === 'script' && value !== null && connected(el)) runInsertedScript(el);
+}
+/** Not every change asks for the file again (HTML 4.6.7.11): with `media` the same sheet counts or not. */
+function linkAttribute(el, local, old, value) {
+  if (old === value) return;
+  if (el.sheetText !== undefined) {
+    if (local === 'media') { if (el.sheet) S(el.sheet).media = undefined; return; }
+    if (['as', 'imagesrcset', 'imagesizes'].includes(local)) return;
+    const is = (v) => hTokens(lower(v ?? '')).includes('stylesheet'), css = (v) => v === null || v === '' || lower(v.trim()) === 'text/css';
+    if (local === 'rel' ? is(old) && is(value) : local === 'type' && css(old) === css(value)) return;
+  }
+  linkChanged(el);
 }
 /** HTML 4.11.1: the `toggle` event comes in a task (one for several changes); opening one closes the others with its name. */
 function detailsChanged(el, open) {

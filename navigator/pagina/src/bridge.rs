@@ -369,7 +369,7 @@ impl<P: Pagina + 'static> Bridge<P> {
         if c == parent || Some(c) == before || before.is_some_and(|b| p.parent(b) != Some(parent)) || p.owner_document(c) != p.owner_document(parent) {
             return 0;
         }
-        let deep = p.first_child(c).is_some();
+        let deep = p.first_child(c).is_some() || p.local_name(c) == "template";
         let (shadows, policed) = (&self.shadows, self.policed);
         let starts = |p: &P, x: Node| {
             let name = p.local_name(x);
