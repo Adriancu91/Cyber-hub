@@ -223,11 +223,12 @@ class File extends Blob {
   }
   get name() { return S(this).name; }
   get lastModified() { return S(this).modified; }
-  get webkitRelativePath() { S(this); return ''; }
+  get webkitRelativePath() { return S(this).path ?? ''; }
 }
 idl(File);
 class FileList { constructor() { illegal(); } get length() { return S(this).items.length; } item(i) { return S(this).items[i >>> 0] ?? null; } }
 idl(FileList);
+oDefine(FileList.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true });
 
 const ProgressEvent = win.ProgressEvent;
 const fire = (o, type, loaded = 0, total = 0, known = false) => dispatch(S(o), o, makeEvent(ProgressEvent, type, { loaded, total, lengthComputable: known }));

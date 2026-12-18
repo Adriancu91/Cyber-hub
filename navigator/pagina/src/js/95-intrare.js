@@ -183,7 +183,7 @@ function inputMouse(type, node, x, y, button) {
     p.downs.set(button, ancestors(t));
     // (What a label is for looks pressed with it.)
     hFull('pressed', ...p.downs.get(button).filter((n) => S(n).k === ELEMENT).flatMap((n) => { const c = S(n).local === 'label' && S(n).ns === HTML ? n.control : null; return c ? [S(n).id, S(c).id] : [S(n).id]; }));
-    if (!p.quiet && sendInput(MouseEvent, 'mousedown', t, at.x, at.y, { button, detail: clicked.count }) && button === 0) { focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) { pickLine(t, at.y); if (!pressForDrag(t, at.x, at.y)) pickText('down', t, at.x, at.y, clicked.count); } }
+    if (!p.quiet && sendInput(MouseEvent, 'mousedown', t, at.x, at.y, { button, detail: clicked.count }) && button === 0) { focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) { pickLine(t, at.y); pressList(t); if (!pressForDrag(t, at.x, at.y)) pickText('down', t, at.x, at.y, clicked.count); } }
     return true;
   }
   p.buttons &= ~bit;
@@ -382,6 +382,7 @@ function keyDefault(s, self, key) {
     }
   }
   const arrow = key.startsWith('Arrow');
+  if (s.local === 'select' && s.ns === HTML && (key === ' ' || key === 'F4' || (held.altKey && arrow))) { pressList(self); return; }
   if (arrow && arrowKey(s, key)) return;
   if ((arrow || key === 'Home' || key === 'End') && s.ns === HTML && (s.local === 'textarea' || (s.local === 'input' && TEXT_TYPES.has(inputType(s)))) && !isDisabled(s)) { moveCaret(s, self, key); return; }
   if (s.local === 'select' && s.ns === HTML && key.length === 1 && key !== ' ' && !isDisabled(s)) { typeLine(s, key); return; }
@@ -497,7 +498,7 @@ if (!frame) {
   // Only for our test runner: the same input, asked for by a test page.
   // (What is inside a frame is under the pointer, not the frame.)
   const under = (f) => (type, node, ...a) => { for (let s; node && branded(node) && (s = S(node)).frame && !s.tab && !s.api && !S(s.frame).dead; ) { const d = S(s.frame).api.document; node = d.body ?? d.documentElement ?? d; } return f(type, node, ...a); };
-  hOn('testInput', () => { X.testInput = { mouse: timed(under(inputMouse)), touch: timed(under(inputTouch)), wheel: inputWheel, key: timed((...a) => { const t = tabOf(caller() ?? win); if (t && t !== (X.focusTab ?? X.tab)) switchTab(t); return inputKey(...a); }) }; oDefine(win, '__intrare', { value: X.testInput }); });
+  hOn('testInput', () => { X.testInput = { mouse: timed(under(inputMouse)), touch: timed(under(inputTouch)), wheel: inputWheel, files: (el, list) => filesChosen(S(el), list), key: timed((...a) => { const t = tabOf(caller() ?? win); if (t && t !== (X.focusTab ?? X.tab)) switchTab(t); return inputKey(...a); }) }; oDefine(win, '__intrare', { value: X.testInput }); });
 }
 if (frame && !frame.worker && X.testInput) {
   oDefine(win, '__intrare', { value: X.testInput });

@@ -635,9 +635,9 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     },
     getSelection() { return selection; },
     matchMedia,
-    alert(t) { if (X.input) X.input.shown ??= hNow(); hLog(`[alert] ${t === undefined ? '' : str(t)}`); }, confirm() { return false; }, prompt() { return null; },
+    alert(...a) { askUser('alert', a.length ? str(a[0]) : ''); }, confirm(message = '') { return askUser('confirm', str(message)) !== null; }, prompt(message = '', defaultValue = '') { return askUser('prompt', str(message), str(defaultValue)); },
     scroll(...a) { return scrollPage(a, false); }, scrollTo(...a) { return scrollPage(a, false); }, scrollBy(...a) { return scrollPage(a, true); },
-    focus() { focusWindow(win, caller()); }, blur() {}, close() { const t = S(win).tab; if (t && t.tab && !S(win).dead) closeTab(t); }, stop() { if (!S(win).dead) stopLoading(win); }, print() {}, moveTo() {}, moveBy() {}, resizeTo() {}, resizeBy() {},
+    focus() { focusWindow(win, caller()); }, blur() {}, close() { const t = S(win).tab; if (t && t.tab && !S(win).dead) closeTab(t); }, stop() { if (!S(win).dead) stopLoading(win); }, print() { printPage(); }, moveTo() {}, moveBy() {}, resizeTo() {}, resizeBy() {},
     open(url = '', target = '_blank', features = '') { return openWindow(usv(url), str(target), strNullEmpty(features)); },
     postMessage(message, target, transfer) {
       if (arguments.length < 1) few(1, arguments.length);
@@ -832,6 +832,7 @@ function pageState(id, state) {
     if (!S(w).dead) S(w).api.time('loadEventEnd');
     if (!S(w).dead) dispatch(S(w), w, S(w).api.event('PageTransitionEvent', 'pageshow', { bubbles: true, cancelable: true, persisted: false }), d.self);
     d.whole = true;
+    if (d.printLater && !S(w).dead) S(w).api.printNow();
     if (!S(w).dead) planRefresh(d);
   }
 }
@@ -944,8 +945,7 @@ if (!frame) {
   on('resource', resourceLoaded);
   on('socket', socketEvent);
   on('leave', (now) => {
-    if (now) { dispatch(S(win), win, makeEvent(win.PageTransitionEvent, 'pagehide'), document); if (permits(S(document), 'unload')) dispatch(S(win), win, makeEvent(Event, 'unload'), document); sendLater(win); return true; }
-    const e = makeEvent(BeforeUnloadEvent, 'beforeunload', { cancelable: true });
-    return dispatch(S(win), win, e) && !S(e).answer;
+    if (now) { unloadWindow(win); return true; }
+    return askLeave(win);
   });
 }

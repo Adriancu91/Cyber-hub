@@ -56,7 +56,7 @@ const takesText = (t, g) => { const s = S(t); return holdsText(g) && (isEditable
 function stepDrag(node, x, y) {
   const g = X.drag;
   g.x = x; g.y = y;
-  if (connected(g.s) && !dragEvent('drag', g.s.self, g, 'hidden')) { endDrag(null, true); return; }
+  if (g.s && connected(g.s) && !dragEvent('drag', g.s.self, g, 'hidden')) { endDrag(null, true); return; }
   if (!X.drag) return;
   const to = node === null ? null : inputTarget(node);
   if (to !== g.target) {
@@ -67,7 +67,7 @@ function stepDrag(node, x, y) {
   }
   if (!X.drag || !to || !connected(S(to))) { g.effect = 'none'; return; }
   if (!dragEvent('dragover', to, g, 'hidden')) g.effect = OPERATIONS[g.allowed].includes(g.drop) ? g.drop : 'none';
-  else g.effect = takesText(to, g) ? (g.text && OPERATIONS[g.allowed].includes('move') && !held.ctrlKey ? 'move' : 'copy') : 'none';
+  else g.effect = g.outside ? (isFileField(S(to)) && !isDisabled(S(to)) ? 'copy' : 'none') : takesText(to, g) ? (g.text && OPERATIONS[g.allowed].includes('move') && !held.ctrlKey ? 'move' : 'copy') : 'none';
 }
 function endDrag(node, stop = false) {
   const g = X.drag;
@@ -76,10 +76,10 @@ function endDrag(node, stop = false) {
   X.drag = null;
   if (t && connected(S(t))) {
     if (stop || g.effect === 'none') { dragEvent('dragleave', t, g, 'hidden'); g.effect = 'none'; } else if (dragEvent('drop', t, g, 'ro')) {
-      if (takesText(t, g)) dropText(t, g); else g.effect = 'none';
+      if (g.outside) { if (isFileField(S(t))) filesChosen(S(t), g.list.flatMap((e) => e.tree ?? [e.data])); else g.effect = 'none'; } else if (takesText(t, g)) dropText(t, g); else g.effect = 'none';
     } else g.effect = OPERATIONS[g.allowed].includes(g.drop) ? g.drop : g.effect;
   } else g.effect = 'none';
-  if (connected(g.s) || g.s.k === ELEMENT) dragEvent('dragend', g.s.self, g, 'hidden');
+  if (g.s && (connected(g.s) || g.s.k === ELEMENT)) dragEvent('dragend', g.s.self, g, 'hidden');
 }
 /** Text let go over a field, or over a part of the page that is written in. */
 function dropText(t, g) {

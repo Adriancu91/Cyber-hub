@@ -67,6 +67,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/75-stiluri.js"),
     include_str!("js/76-poze.js"),
     include_str!("js/81-transfer.js"),
+    include_str!("js/81-intrari.js"),
     include_str!("js/79-chei.js"),
     include_str!("js/80-diverse.js"),
     include_str!("js/85-intl.js"),
@@ -90,6 +91,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/94-servicii.js"),
     include_str!("js/94-curatare.js"),
     include_str!("js/95-intrare.js"),
+    include_str!("js/95-raspunsuri.js"),
     include_str!("js/96-reactii.js"),
     include_str!("js/97-lucratori.js"),
     include_str!("js/98-sunet-lucratori.js"),
@@ -269,6 +271,9 @@ fn opt(t: &str) -> V {
     if t.is_empty() { V::Null } else { s(t) }
 }
 
+fn given(files: Vec<GivenFile>) -> V {
+    V::List(files.into_iter().flat_map(|f| [V::String(f.name), V::String(f.path), V::String(f.content_type), V::Number(f.modified), V::Bytes(f.bytes)]).collect())
+}
 fn list(n: Vec<Node>) -> V {
     V::List(n.into_iter().map(|n| V::Number(n as f64)).collect())
 }
@@ -279,10 +284,41 @@ fn list(n: Vec<Node>) -> V {
 fn media_texts(t: &str) -> V {
     V::List(crate::medii::texts(t).into_iter().map(V::String).collect())
 }
+/// What the user is asked for: the lists of the page engine, questions, paper.
+#[inline(never)]
+fn ask<P: Pagina>(p: &mut P, a: &[V]) -> V {
+    match text(a, 0) {
+        "picker" => {
+            let Some(el) = node(a, 1) else { return V::Bool(false) };
+            let many = flag(a, 3);
+            let what = match text(a, 2) {
+                "file" => Picker::Files { many, folder: flag(a, 4), accept: text(a, 5), camera: text(a, 6) },
+                "select" => Picker::List { many },
+                "color" => Picker::Color,
+                kind => Picker::Moment(kind),
+            };
+            V::Bool(p.open_picker(el, what))
+        }
+        "print" => {
+            if let Some(d) = node(a, 1) {
+                p.print(d);
+            }
+            V::Undefined
+        }
+        _ => {
+            let kind = match text(a, 1) {
+                "alert" => Question::Alert,
+                "confirm" => Question::Confirm,
+                _ => Question::Prompt(text(a, 4)),
+            };
+            p.ask_user(kind, text(a, 2), text(a, 3)).map_or(V::Null, V::String)
+        }
+    }
+}
 #[inline(never)]
 fn media_matches<P: Pagina>(p: &P, a: &[V]) -> V {
     let word = |f: &str| if f == "display-mode" && text(a, 6) == "fullscreen" { Some("fullscreen".into()) } else { p.media_word(f) };
-    V::Bool(crate::medii::matches(text(a, 0), &crate::medii::View { width: num(a, 1), height: num(a, 2), device: (num(a, 3), num(a, 4)), density: num(a, 5), word: &word }))
+    V::Bool(crate::medii::matches(text(a, 0), &crate::medii::View { width: num(a, 1), height: num(a, 2), device: (num(a, 3), num(a, 4)), density: num(a, 5), paper: text(a, 7) == "print", word: &word }))
 }
 impl<P: Pagina + 'static> Bridge<P> {
     fn selector(&mut self, t: &str) -> Option<Rc<List>> {
@@ -1310,6 +1346,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                     p.keep_awake(flag(a, 1));
                     V::Undefined
                 }
+                "picker" | "ask" | "print" => ask(p, a),
                 "share" => V::Bool(p.share(text(a, 1), text(a, 2), text(a, 3), num(a, 4) as u32)),
                 "highlights" => {
                     let (mut out, mut i) = (Vec::new(), 2);
@@ -2774,6 +2811,64 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn key(&mut self, down: bool, key: &str, code: &str) {
         self.engine.new_task();
         self.hook("key", &[s(if down { "down" } else { "up" }), s(key), s(code)]);
+        self.settle();
+    }
+
+    // ---- what the user gives (95-raspunsuri.js)
+
+    /// What came of `Pagina::open_picker` for files: those chosen (a folder: its files, with their `path`), or `None` = he has
+    /// changed his mind. Also without having been asked, for a field of files.
+    pub fn chose_files(&mut self, el: Node, files: Option<Vec<GivenFile>>) {
+        self.engine.new_task();
+        let l = files.map_or(V::Null, given);
+        self.hook("files", &[V::Number(el as f64), l]);
+        self.settle();
+    }
+
+    /// A value chosen in a calendar, on a board of colours …: the text that the field would have ("2026-12-18", "#ff8000").
+    /// `done` = false while he still moves over the colours (the page hears `input` only), true at the end (`change` too).
+    pub fn chose_value(&mut self, el: Node, value: &str, done: bool) {
+        self.engine.new_task();
+        self.hook("value", &[V::Number(el as f64), s(value), V::Bool(done)]);
+        self.settle();
+    }
+
+    /// The `<option>`s chosen in a `<select>`: one, or all that are chosen now when it takes several.
+    pub fn chose_options(&mut self, el: Node, options: &[Node]) {
+        self.engine.new_task();
+        self.hook("lines", &[V::Number(el as f64), list(options.to_vec())]);
+        self.settle();
+    }
+
+    /// Files from another program are held over the page; `types` = their MIME types, as far as known (one for each). True = the
+    /// page would take them: show it with the pointer. `target` as for `mouse`; ask again at every move.
+    pub fn drag_over(&mut self, target: Option<Node>, x: f64, y: f64, types: &[&str]) -> bool {
+        self.engine.new_task();
+        let r = self.hook("dragOver", &[some(target), V::Number(x), V::Number(y), V::List(types.iter().map(|t| s(t)).collect())]);
+        self.settle();
+        r == V::Bool(true)
+    }
+
+    /// They have left the page again, or the user has given it up.
+    pub fn drag_out(&mut self) {
+        self.engine.new_task();
+        self.hook("dragOut", &[]);
+        self.settle();
+    }
+
+    /// They were let go here. False = the page did not want them.
+    pub fn drop_files(&mut self, target: Option<Node>, x: f64, y: f64, files: Vec<GivenFile>) -> bool {
+        self.engine.new_task();
+        let r = self.hook("dropFiles", &[some(target), V::Number(x), V::Number(y), given(files)]);
+        self.settle();
+        r == V::Bool(true)
+    }
+
+    /// The user prints the page himself: `true` before it is laid out for the paper, `false` after. (Around `Pagina::print`, which
+    /// a script asks for, the page hears it by itself.)
+    pub fn on_paper(&mut self, on: bool) {
+        self.engine.new_task();
+        self.hook("paper", &[V::Bool(on)]);
         self.settle();
     }
 

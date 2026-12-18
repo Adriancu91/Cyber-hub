@@ -1,7 +1,7 @@
 //! Our own tests of the bridge: small pages, what they log, and that nothing a page does can bring the engine down.
 
 use cyber_pagina::arbore::Arbore;
-use cyber_pagina::{Opened, Navigation, Limits, Node, Page, Pagina, Request, Resource, Response, SocketEvent};
+use cyber_pagina::{GivenFile, Opened, Navigation, Limits, Node, Page, Pagina, Request, Resource, Response, SocketEvent};
 use std::cell::Cell;
 
 // (Each test has its own clock.)
@@ -2136,5 +2136,205 @@ fn messages_belong_to_who_gets_them() {
         let mut l = lines(&mut p);
         l.sort();
         assert_eq!(l, ["cadru null", "true,true,2"]);
+    });
+}
+
+// ---- what the user gives to a page: files, answers, choices, paper
+
+fn click(p: &mut Page<Arbore>, id: &str) {
+    let n = by_id(p, id);
+    for kind in ["move", "down", "up"] {
+        p.mouse(kind, Some(n), 1.0, 1.0, 0);
+    }
+}
+fn file(name: &str, path: &str, kind: &str, text: &str) -> GivenFile {
+    GivenFile { name: name.into(), path: path.into(), content_type: kind.into(), modified: 1234.0, bytes: text.into() }
+}
+
+#[test]
+fn files_chosen_for_a_field() {
+    run(|| {
+        let mut p = styled(
+            "<form id=f><label id=e>Poza<input type=file id=a name=poza accept='image/*,.pdf' multiple></label></form><script>\
+             for (const t of ['input', 'change', 'cancel']) a.addEventListener(t, (e) => console.log(t, e.isTrusted, e.bubbles, a.files.length, a.value));\
+             a.onchange = async () => { const f = a.files[0]; console.log(f.name, f.type, f.size, f.lastModified, await f.text(), f instanceof File, new FormData(f.form ?? document.forms[0]).getAll('poza').length); };</script>",
+        );
+        let a = by_id(&p, "a");
+        click(&mut p, "e");
+        assert_eq!(p.page().world.asked, [format!("{a} Files {{ many: true, folder: false, accept: \"image/*,.pdf\", camera: \"\" }}")]);
+        p.chose_files(a, Some(vec![file("apus.png", "", "image/png", "abc"), file("b.pdf", "", "application/pdf", "")]));
+        assert_eq!(lines(&mut p), ["input true true 2 C:\\fakepath\\apus.png", "change true true 2 C:\\fakepath\\apus.png", "apus.png image/png 3 1234 abc true 2"]);
+        p.chose_files(a, None);
+        assert_eq!(lines(&mut p), ["cancel true true 2 C:\\fakepath\\apus.png"]);
+    });
+}
+
+#[test]
+fn files_only_when_asked_for() {
+    run(|| {
+        // A script alone cannot open the list; a field that takes one file gets one; a closed field gets none; a folder keeps its paths.
+        let mut p = styled(
+            "<input type=file id=a><input type=file id=b disabled><input type=file id=c webkitdirectory><input type=text id=d><button id=s onclick='a.click(); c.showPicker()'>x</button>\
+             <script>a.click(); try { a.showPicker() } catch (e) { console.log(e.name) }\
+             onchange = (e) => console.log(e.target.id, [...e.target.files].map((f) => f.webkitRelativePath || f.name).join());</script>",
+        );
+        assert_eq!(p.page().world.asked.len(), 0);
+        for id in ["a", "b", "c", "d"] {
+            let n = by_id(&p, id);
+            p.chose_files(n, Some(vec![file("1.jpg", "Poze/1.jpg", "image/jpeg", ""), file("2.jpg", "Poze/vara/2.jpg", "image/jpeg", "")]));
+        }
+        assert_eq!(lines(&mut p), ["NotAllowedError", "a Poze/1.jpg", "c Poze/1.jpg,Poze/vara/2.jpg"]);
+        click(&mut p, "s");
+        assert_eq!(p.page().world.asked.len(), 1, "one press, one list");
+    });
+}
+
+#[test]
+fn files_given_inside_a_frame() {
+    run(|| {
+        let mut p = styled("<iframe id=f srcdoc=\"<input type=file id=x><script>x.onchange = () => parent.console.log(x.files[0] instanceof File, x.files instanceof FileList, x.files[0].name)</script>\"></iframe>");
+        let l = lines(&mut p);
+        assert!(l.is_empty(), "{l:?}");
+        let f = by_id(&p, "f");
+        let _ = p.run_script("f.contentDocument.getElementById('x').dataset.da = 1", "");
+        let n = (1..500).find(|n| cyber_pagina::tree::attr(p.page(), *n, "data-da").is_some()).unwrap();
+        assert_ne!(n, f);
+        p.chose_files(n, Some(vec![file("a.txt", "", "text/plain", "a")]));
+        assert_eq!(lines(&mut p), ["true true a.txt"]);
+    });
+}
+
+#[test]
+fn files_dropped_on_the_page() {
+    run(|| {
+        let mut p = styled(
+            "<div id=z>aici</div><p id=n>nu</p><input type=file id=i><script>\
+             z.ondragenter = (e) => console.log('enter', e.dataTransfer.types.join(), e.dataTransfer.items[0].kind, e.dataTransfer.files.length);\
+             z.ondragover = (e) => e.preventDefault(); z.ondragleave = () => console.log('leave');\
+             z.ondrop = async (e) => { e.preventDefault(); const l = e.dataTransfer.files, w = [...e.dataTransfer.items].map((x) => x.webkitGetAsEntry()); console.log('drop', l.length, l[0].name, w.map((x) => x.name + (x.isDirectory ? '/' : '')).join());\
+               w[1].createReader().readEntries((l) => { console.log(l.map((x) => x.fullPath).sort().join()); l.find((x) => x.isFile).file((f) => console.log(f.name, f.size)); }); };\
+             i.onchange = () => console.log('camp', i.files.length);</script>",
+        );
+        let (z, n, i) = (by_id(&p, "z"), by_id(&p, "n"), by_id(&p, "i"));
+        let files = || vec![file("a.png", "", "image/png", "abc"), file("1.jpg", "Poze/1.jpg", "image/jpeg", "12"), file("2.jpg", "Poze/vara/2.jpg", "image/jpeg", "")];
+        assert!(!p.drag_over(Some(n), 1.0, 1.0, &["image/png"]));
+        assert!(p.drag_over(Some(z), 1.0, 1.0, &["image/png"]));
+        p.drag_out();
+        assert_eq!(lines(&mut p), ["enter Files file 0", "leave"]);
+        assert!(p.drag_over(Some(z), 1.0, 1.0, &["image/png", ""]));
+        assert!(p.drop_files(Some(z), 1.0, 1.0, files()));
+        assert_eq!(lines(&mut p), ["enter Files file 0", "drop 2 a.png a.png,Poze/", "/Poze/1.jpg,/Poze/vara", "1.jpg 2"]);
+        assert!(!p.drop_files(Some(n), 1.0, 1.0, files()));
+        assert!(p.drop_files(Some(i), 1.0, 1.0, files()));
+        assert_eq!(lines(&mut p), ["camp 1"]);
+    });
+}
+
+#[test]
+fn questions_for_the_user() {
+    run(|| {
+        let mut p = styled(
+            "<button id=a onclick=\"alert('Salut\\r\\nlume'); console.log(confirm('Sigur vrei să ștergi?'), confirm('Sigur?'), prompt('Cum te cheamă?', 'Ion'), prompt('Și?'), prompt())\">x</button>",
+        );
+        // (For `alert`, the two `confirm`s, then the three `prompt`s: nothing is left for the last one.)
+        p.page_mut().world.answers.extend(["", "", "", "Ana", ""].map(String::from));
+        click(&mut p, "a");
+        assert_eq!(lines(&mut p), ["[alert] Salut\nlume", "true true Ana  null"]);
+        assert_eq!(p.page().world.asked[1], "Confirm https://exemplu.ro Sigur vrei să ștergi?");
+        assert_eq!(p.page().world.asked[3], "Prompt(\"Ion\") https://exemplu.ro Cum te cheamă?");
+    });
+}
+
+#[test]
+fn questions_that_may_not_be_asked() {
+    run(|| {
+        let mut p = styled(
+            "<iframe sandbox='allow-scripts' srcdoc=\"<script>setTimeout(() => { alert('cadru închis'); parent.postMessage('a ' + confirm('x'), '*') }, 5)</script>\"></iframe><iframe srcdoc=\"<script>setTimeout(() => parent.postMessage('b ' + confirm('x'), '*'), 5)</script>\"></iframe>\
+             <script>onmessage = (e) => console.log(e.data); onbeforeunload = () => { console.log('pleacă', confirm('Rămâi?')); };</script>",
+        );
+        p.page_mut().world.answers.extend(["", "", ""].map(String::from));
+        let mut l = lines(&mut p);
+        l.sort();
+        assert_eq!(l, ["a false", "b true"]);
+        assert!(p.may_leave());
+        assert_eq!(lines(&mut p), ["pleacă false"]);
+        assert_eq!(p.page().world.asked, ["Confirm https://exemplu.ro x"]);
+    });
+}
+
+#[test]
+fn a_line_chosen_from_a_list() {
+    run(|| {
+        let mut p = styled(
+            "<select id=s><option id=o1 value=1>unu<option id=o2 value=2>doi<option id=o3 value=3 disabled>trei</select><select id=m multiple><option id=m1>a<option id=m2>b<option id=m3>c</select>\
+             <select id=n onmousedown='event.preventDefault()'><option>x</select><script>for (const t of ['input', 'change']) addEventListener(t, (e) => console.log(t, e.target.id, [...e.target.selectedOptions].map((o) => o.id).join()))</script>",
+        );
+        let [s, m, o2, o3, m1, m3] = ["s", "m", "o2", "o3", "m1", "m3"].map(|x| by_id(&p, x));
+        for id in ["s", "n", "m"] {
+            click(&mut p, id);
+        }
+        assert_eq!(p.page().world.asked, [format!("{s} List {{ many: false }}")], "only a closed list, and not when the page says no");
+        p.chose_options(s, &[o3]);
+        p.chose_options(s, &[o2]);
+        p.chose_options(s, &[o2]);
+        p.chose_options(m, &[m1, m3]);
+        assert_eq!(lines(&mut p), ["input s o2", "change s o2", "input m m1,m3", "change m m1,m3"]);
+        // With the keys too.
+        p.key(true, " ", "Space");
+        let _ = p.run_script("s.focus()", "");
+        p.key(true, " ", "Space");
+        assert_eq!(p.page().world.asked.len(), 2);
+    });
+}
+
+#[test]
+fn a_day_and_a_colour() {
+    run(|| {
+        let mut p = styled(
+            "<input type=date id=d><input type=color id=c value='#000000'><input type=date id=r readonly><input type=time id=t><script>for (const t of ['input', 'change']) addEventListener(t, (e) => console.log(t, e.target.id, e.target.value))</script>",
+        );
+        let [d, c, r, t] = ["d", "c", "r", "t"].map(|x| by_id(&p, x));
+        for id in ["d", "c", "r", "t"] {
+            click(&mut p, id);
+        }
+        assert_eq!(p.page().world.asked, [format!("{d} Moment(\"date\")"), format!("{c} Color"), format!("{t} Moment(\"time\")")]);
+        p.chose_value(d, "2026-12-18", true);
+        p.chose_value(d, "2026-12-18", true);
+        p.chose_value(d, "nu e o zi", true);
+        p.chose_value(r, "2026-12-18", true);
+        p.chose_value(c, "#ff0000", false);
+        p.chose_value(c, "#00FF00", false);
+        p.chose_value(c, "#00ff00", true);
+        assert_eq!(lines(&mut p), ["input d 2026-12-18", "change d 2026-12-18", "input d ", "change d ", "input c #ff0000", "input c #00ff00", "change c #00ff00"]);
+    });
+}
+
+#[test]
+fn a_page_on_paper() {
+    run(|| {
+        let mut p = styled(
+            "<button id=a onclick='print()'>x</button><iframe id=f srcdoc='<script>onbeforeprint = () => parent.console.log(\"cadru înainte\"); onafterprint = () => parent.console.log(\"cadru după\")</script>'></iframe><script>const q = matchMedia('print'), e = matchMedia('screen');\
+             q.onchange = () => console.log('q', q.matches, e.matches); onbeforeprint = () => console.log('înainte', q.matches); onafterprint = () => console.log('după', q.matches); print();</script>",
+        );
+        let whole = ["înainte false", "cadru înainte", "q true false", "[print]", "q false true", "după false", "cadru după"];
+        // (Asked for while the page was still coming: when it is whole.)
+        assert_eq!(lines(&mut p), whole);
+        click(&mut p, "a");
+        assert_eq!(lines(&mut p), whole);
+        p.on_paper(true);
+        p.on_paper(false);
+        assert_eq!(lines(&mut p).len(), 6);
+    });
+}
+
+/// Every list of the page can be walked with `for … of`, as scripts do without thinking.
+#[test]
+fn lists_can_be_walked() {
+    run(|| {
+        let mut p = styled(
+            "<style>a{b:c}</style><script>const bad = []; for (const k of Object.getOwnPropertyNames(window)) { const C = window[k]; if (typeof C !== 'function' || !C.prototype || k === 'Function' || k === 'String' || k === 'Array') continue;\
+             const d = Object.getOwnPropertyDescriptor(C.prototype, 'length'); if (d && d.get && !(Symbol.iterator in C.prototype)) bad.push(k); } console.log(bad.sort().join());</script>",
+        );
+        assert_eq!(lines(&mut p), ["AudioBuffer,CSSPerspective,CharacterData,History,OfflineAudioContext,Storage,TimeRanges"]);
     });
 }

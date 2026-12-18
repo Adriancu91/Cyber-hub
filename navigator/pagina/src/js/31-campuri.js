@@ -202,6 +202,8 @@ member(G.HTMLInputElement, {
 });
 const dateTime = Date.prototype.getTime;
 member(G.HTMLSelectElement, { showPicker() { openPicker(E(this)); } });
+oDefine(G.HTMLSelectElement.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true });
+oDefine(G.HTMLFormElement.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true });
 const PICKED = new Set(['color', 'date', 'datetime-local', 'month', 'time', 'week', 'file']);
 /** The page engine opens its own list, calendar or color board; a page may ask only after the user did something. */
 function openPicker(s) {
@@ -212,6 +214,7 @@ function openPicker(s) {
   if (!userActive()) fail('NotAllowedError', 'The user did not ask for it');
   if (type === 'select' && !hShown(s)) fail('NotSupportedError', 'The list is not on the page');
   usedUp();
+  showPicker_(s, type);
 }
 const hShown = (s) => connected(s) && hRects(s.id).length !== 0;
 /** `stepUp` (`dir` 1) and `stepDown` (-1), HTML 4.10.5.4. */

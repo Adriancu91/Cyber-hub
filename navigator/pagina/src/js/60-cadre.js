@@ -402,11 +402,16 @@ function frameLoaded(doc) {
 }
 
 /** `beforeunload`, here and in the frames inside. (Nobody is asked: only the page itself can keep the user.) */
+/** Everybody in the page hears that it is to be left; false = somebody wants the user to be asked. */
 function askLeave(w) {
   const s = S(w);
-  if (s.dead) return;
-  dispatch(s, w, s.api.event('BeforeUnloadEvent', 'beforeunload', { cancelable: true }));
-  if (!s.dead) for (const f of childFrames(S(s.api.document))) askLeave(f.frame);
+  if (s.dead) return true;
+  const e = s.api.event('BeforeUnloadEvent', 'beforeunload', { cancelable: true });
+  let free;
+  X.leaves = (X.leaves ?? 0) + 1;
+  try { free = dispatch(s, w, e) && !S(e).answer; } finally { X.leaves--; }
+  if (!s.dead) for (const f of childFrames(S(s.api.document))) if (!askLeave(f.frame)) free = false;
+  return free;
 }
 /** HTML 7.4.2.3 "unload a document": the last events, first in the frames inside. */
 function unloadWindow(w, stays = false) {
@@ -414,7 +419,7 @@ function unloadWindow(w, stays = false) {
   if (s.dead || s.unloaded) return;
   s.unloaded = true;
   for (const f of childFrames(S(s.api.document))) unloadWindow(f.frame, stays);
-  const d = s.api.document, event = (name, type, init, target, ...over) => { if (!s.dead) dispatch(S(target), target, s.api.event(name, type, init), ...over); };
+  const d = s.api.document, event = (name, type, init, target, ...over) => { if (s.dead) return; X.leaves = (X.leaves ?? 0) + 1; try { dispatch(S(target), target, s.api.event(name, type, init), ...over); } finally { X.leaves--; } };
   event('PageTransitionEvent', 'pagehide', { bubbles: true, cancelable: true, persisted: stays }, w, d);
   s.gone = true;
   if (!tabOf(w).hidden) event('Event', 'visibilitychange', { bubbles: true }, d);

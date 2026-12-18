@@ -8,6 +8,7 @@
 
 use crate::cache::CacheMode;
 use crate::cookies::From;
+use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
 
@@ -238,6 +239,39 @@ pub enum Whereabouts {
     Unknown,
     #[default]
     Later,
+}
+
+/// A file that the user gives to the page.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct GivenFile {
+    pub name: String,
+    /// Its way in the folder that was given, with the folder itself ("Poze/vara/mare.jpg"); "" = the file was given alone.
+    pub path: String,
+    /// "" = not known.
+    pub content_type: String,
+    /// Milliseconds since 1970.
+    pub modified: f64,
+    pub bytes: Vec<u8>,
+}
+/// What `Pagina::open_picker` is asked to show.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Picker<'a> {
+    /// The user's files. `accept` = what the page would like (".pdf,image/*", "" = anything): for the filter of the list, the
+    /// user may still choose something else. `camera` = "user" or "environment" when a new picture is wanted ("" = not).
+    Files { many: bool, folder: bool, accept: &'a str, camera: &'a str },
+    /// The lines of a `<select>` (its marks say which are chosen). Its size in the page is that of one line.
+    List { many: bool },
+    /// "date", "month", "week", "time" or "datetime-local".
+    Moment(&'a str),
+    Color,
+}
+/// What a script asks with its own words, while it waits.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Question<'a> {
+    Alert,
+    Confirm,
+    /// With the text that is already written in the field.
+    Prompt(&'a str),
 }
 
 /// A named piece of text with a colour of its own: ranges as (node, offset, node, offset).
@@ -501,6 +535,24 @@ pub trait Pagina {
     fn share(&mut self, _title: &str, _text: &str, _url: &str, _files: u32) -> bool {
         false
     }
+    /// The page wants something that the user chooses from a list of yours (he has pressed the field, or a script did it for him
+    /// after a press). Show it and go on; what came of it: `Page::chose_files`, `chose_options`, `chose_value`. `false` = there is
+    /// no such list here.
+    fn open_picker(&mut self, _el: Node, _what: Picker<'_>) -> bool {
+        false
+    }
+    /// `alert`, `confirm`, `prompt`: show the question above the page, say which site asks (`origin`), and come back with the answer;
+    /// the script waits until then (do not call `Page` meanwhile). `None` = "Cancel", or the window was closed; for the
+    /// others any text means "OK". A page that asks again and again: offer to stop it, and answer `None`.
+    fn ask_user(&mut self, what: Question<'_>, _origin: &str, text: &str) -> Option<String> {
+        if what == Question::Alert {
+            self.log(&format!("[alert] {text}"));
+        }
+        None
+    }
+    /// A script asks for the page on paper (`window.print()`): this document (of the page or of a frame), laid out with the styles for
+    /// `print`. The script waits until you come back.
+    fn print(&mut self, _doc: Node) {}
     /// The pieces of text of a document that are coloured by name (`CSS.highlights`, styled by `::highlight(name)`), all of
     /// them, each time something has changed; those with a higher priority (then the later ones) lie above.
     fn set_highlights(&mut self, _doc: Node, _all: &[TextHighlight]) {}
