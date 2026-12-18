@@ -10,40 +10,43 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (18 dec 2026, sesiunea 25)
-Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = măsurat azi cu programul de la începutul sesiunii sau, unde scrie „(24)”, cifra sesiunii 24.
+## Ultima măsurătoare (18 dec 2026, sesiunea 26)
+Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = măsurat azi cu programul de la începutul sesiunii sau, unde scrie „(25)”, cifra sesiunii 25.
 
 | Dosar WPT | Început de sesiune | Acum |
 |---|---|---|
-| `css/css-transitions` | 24 / 130 = 18,5 % | **90 / 130 = 69,2 %** |
-| `css/css-animations` | 29 / 135 = 21,5 % | **95 / 135 = 70,4 %** |
-| `html/semantics/document-metadata` | 52 / 136 = 38,2 % | **77 / 136 = 56,6 %** |
-| `html/semantics/scripting-1` | 441 / 560 = 78,8 % | **469 / 560 = 83,8 %** |
-| `html/semantics/popovers` | 55 / 89 = 61,8 % | **63 / 89 = 70,8 %** |
-| `html/semantics/interactive-elements` | 66 / 105 = 62,9 % | **72 / 105 = 68,6 %** |
-| `web-animations` | 76 / 144 = 52,8 % (măsurat cu prima parte a lotului 69 pusă) | **80 / 144 = 55,6 %** |
-| `dom/nodes` (24) | 361 / 419 = 86,2 % | **374 / 419 = 89,3 %** |
-| `dom/events` (24) | 133 / 182 = 73,1 % | **139 / 182 = 76,4 %** |
-| `html/semantics/forms` (24) | 396 / 533 = 74,3 % | **399 / 533 = 74,9 %** |
-| `html/browsers` (24) | 559 / 784 = 71,3 % | **561 / 784 = 71,6 %** |
-| `html/dom` (24) | 198 / 244 = 81,1 % | **200 / 244 = 82,0 %** |
-| `content-security-policy` (24) | 745 / 931 = 80,0 % | **748 / 931 = 80,3 %** |
+| `css/css-typed-om` | 4 / 363 = 1,1 % | **324 / 363 = 89,3 %** |
+| `css/mediaqueries` | 5 / 38 = 13,2 % | **28 / 38 = 73,7 %** |
+| `css/css-values` | 34 / 297 = 11,4 % | **94 / 297 = 31,6 %** |
+| `css/css-color` | 12 / 74 = 16,2 % | **34 / 74 = 45,9 %** |
+| `workers` | 220 / 279 = 78,9 % | **235 / 279 = 84,2 %** |
+| `uievents` | 47 / 70 = 67,1 % | **59 / 70 = 84,3 %** |
+| `input-events` | 11 / 27 = 40,7 % | **15 / 27 = 55,6 %** |
+| `svg` | 628 / 827 = 75,9 % | **667 / 827 = 80,7 %** |
+| `css/cssom` (25) | 179 / 276 = 64,9 % | **184 / 276 = 66,7 %** |
+| `css/cssom-view` (25) | 128 / 240 = 53,3 % | **134 / 240 = 55,8 %** |
+| `html/semantics/interactive-elements` (25) | 72 / 105 = 68,6 % | **75 / 105 = 71,4 %** |
+| `web-animations` (25) | 80 / 144 = 55,6 % | **82 / 144 = 56,9 %** |
+| `html/canvas` | nemăsurat întreg până azi | 2 033 / 2 452 = 82,9 % |
 
-Neschimbate: `referrer-policy` 1 443 / 1 482, `html/webappapis` 287 / 346, `html/editing` 102 / 142, `pointerevents` 90 / 188, `selection` 83 / 132, `html/interaction` 86 / 206, `the-iframe-element` 115 / 153, `the-img-element` 83 / 130, `html/semantics/links` 18 / 39, `cors` 24 / 26, `css/cssom` 179 / 276, `css/cssom-view` 128 / 240, `intersection-observer` 133 / 164, `resize-observer` 25 / 37, `subresource-integrity` 26 / 26. `shadow-dom` 194 / 351 (era 195) și `custom-elements` 153 / 222 (era 156): programul de la începutul sesiunii, rulat azi, dă exact aceleași teste picate, deci scăderea vine de la mașină, nu de la schimbările de azi.
+Neschimbate: `css/css-transitions` 90 / 130, `css/css-animations` 95 / 135, `dom/events` 139 / 182, `html/interaction` 86 / 206, `selection` 83 / 132.
 
-**Cu ce program s-a măsurat:** `referrer-policy`, CSP și `scripting-1`, `document-metadata`: cu cel de dinaintea lotului 71; `css/cssom`, `css/cssom-view`, `intersection-observer`, `resize-observer`, `web-animations`: cu cel de după lotul 69; restul, cu cel final (o singură schimbare mică după `dom`, `html/browsers` și celelalte: ferestrele `<dialog open>` scrise în pagină).
+**Mai mici cu 1–4 fișiere, din cauza mașinii, nu a codului:** `dom/nodes` 372 / 419 (era 374), `html/semantics/forms` 398 / 533 (era 399), `html/browsers` 557 / 784 (era 561), `html/semantics/document-metadata` 74 / 136 (era 77). La `html/browsers` (fără subdosarul `origin-keyed-agent-clusters`, pe care nu l-am comparat) și la `document-metadata`, programul de la începutul sesiunii, rulat din nou azi pe aceeași mașină încărcată, dă aceleași teste picate (o singură diferență, un test care trece la a doua rulare). La `dom/nodes` și `forms`, cele în plus sunt, după listă, teste oprite la limita de timp.
 
-**Măsurate azi prima dată, cu programul de la început:** `websockets` 190 / 214, `webmessaging` 126 / 140, `FileAPI` 57 / 69, `eventsource` 61 / 66, `css/selectors` 309 / 479, `dom/ranges` 42 / 68, `html/cross-origin-embedder-policy` 15 / 80.
+**Cu ce program s-a măsurat:** `uievents`, `dom/nodes`, `dom/events`, `forms`, `html/browsers`: cu cel de după lotul 77, fără o ultimă schimbare mică (`getTargetRanges` la scris); `input-events`, `svg`, `css/cssom`, `selection`, `document-metadata`: cu cel final; `workers`: cu cel de după lotul 72; celelalte stiluri, `css/cssom-view`, mișcările și `html/canvas`: cu cel de după lotul 76.
 
-**De unde pot veni loturile următoare:** `cross-origin-embedder-policy` 15 / 80, `css-properties-values-api` (`@property`) 1 / 112, `css-typed-om` 4 / 363, `<template for>` (45 de teste picate din `scripting-1`, propunere), foile de stil ca module prin `<link>` (35 din `document-metadata`, propunere), `permissions-policy` 51 / 119, lista `<select>` cu înfățișare proprie (77), `css/css-view-transitions` (nemăsurat, 183 de fișiere).
+**Măsurate azi prima dată sau din nou, cu programul de la început:** `svg` 628 / 827, `fetch` 329 / 521, `xhr` 287 / 334, `service-workers` 183 / 297, `streams` 81 / 87, `html/syntax` 202 / 235, `navigation-api` 422 / 493, `mixed-content` 333 / 389, `upgrade-insecure-requests` 167 / 195, `wasm` 304 / 413, `webaudio` 268 / 306, `import-maps` 45 / 49, `trusted-types` 219 / 235, `url` 31 / 35, `user-timing` 34 / 36, `performance-timeline` 29 / 53, `domparsing` 87 / 98, `domxpath` 30 / 35, `permissions` 12 / 13.
 
-**Nemăsurate după schimbările de azi, lipsă de timp:** `svg`, `fetch`, `xhr`, `service-workers`, `workers`, `html/canvas`, `streams`, `trusted-types`, `html/syntax`, `navigation-api`, `mixed-content`, `upgrade-insecure-requests`, `import-maps`, `wasm`, `webaudio`, filmele (întâi data viitoare: `import-maps`, `workers` și `trusted-types`, fiindcă s-a schimbat încărcarea modulelor).
+**De unde pot veni loturile următoare:** `css/css-properties-values-api` (`@property`) 2 / 112, `css/css-conditional` 17 / 242, `css/css-cascade` 20 / 95, `css/css-variables` 30 / 65, `css/css-nesting` 10 / 24, `css/css-syntax` 29 / 46 (toate cer întâi ca arborele de probă să știe mai mult; în navigator, partea asta e a lui `web/`), `css/css-view-transitions` 6 / 183, `scroll-animations` 14 / 233, `html/cross-origin-embedder-policy` 15 / 80, `permissions-policy` 49 / 119, `reporting` 8 / 30, `notifications` 8 / 25, `webauthn` 1 / 56 (cheia de acces, fără parolă: cere și ajutorul gazdei).
+
+**Nemăsurate după schimbările de azi, lipsă de timp:** `content-security-policy`, `referrer-policy`, `fetch`, `service-workers`, `html/syntax`, `navigation-api`, `mixed-content`, `upgrade-insecure-requests`, `wasm`, `webaudio`, `the-iframe-element`, `cors`, `websockets`, `intersection-observer`, filmele, `scripting-1`, `popovers`, `html/dom`, `html/webappapis`, `the-img-element`, `pointerevents`, `shadow-dom`, `custom-elements`, `streams`, `xhr`, `trusted-types`, `import-maps` (întâi data viitoare: `content-security-policy`, `scripting-1`, `import-maps`, `trusted-types`).
 
 **Memoria împărțită între fire, lăsată cu știință pe dinafară:** dacă am spune „da” la ea, jocurile și-ar alege varianta cu mai multe fire, iar la noi un worker rulează pe rând cu pagina, deci s-ar bloca. Azi aleg varianta simplă, care merge.
 
-Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, de câte trei ori, pe aceeași mașină ocupată: 1 620–1 871 ms înainte, 1 560–1 622 ms acum: nicio încetinire. Măsurată după lotul 70.
+Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, de câte trei ori, pe aceeași mașină ocupată: 1 494–1 522 ms înainte, 1 489–1 518 ms acum: nicio încetinire. Atenție la măsurat: programul din `examples/` făcut de `cargo test --release` e cu ~17 % mai încet decât cel făcut de `cargo build --release --example viteza` (altă setare la erori), deci viteza se măsoară doar cu al doilea. Pe drum, loturile 74–76 încetiniseră tot setul cu ~16 % (cod rar folosit pus în drumul celui des folosit), îndreptat înainte de predare.
 
 ### De știut despre cifre
+- **Rulatorul, schimbat pe 18 dec (sesiunea 26):** arborele de probă deosebește valoarea scrisă de cea folosită (`Moment::Said`), știe mărimile literelor spuse în cuvinte, grosimile „mai groasă / mai subțire”, unitățile absolute, `text-decoration` pe scurt și culorile făcute din alte culori; o parte din câștigurile de la stiluri (cât, nu am măsurat) vin de aici: în navigator le dă `web/`. La taste, testele țin acum apăsate Shift, Ctrl și Alt până la sfârșitul textului trimis, cu Shift literele ies mari, iar scrisul începe după textul care e deja acolo, cum cere WebDriver: câteva teste din `uievents` și `input-events` trec datorită lor. Numărul de fișiere nu s-a schimbat.
 - **Rulatorul, schimbat pe 18 dec (sesiunea 25):** arborele de probă spune ce stiluri s-au schimbat (`css_motion`), înțelege regulile scrise una în alta, `@starting-style`, `@layer` (fără ordinea lor), `var()`, `em` / `rem`, mărimea ferestrei în `@media` și atributul `media`; valorile date de animații se moștenesc și se văd în așezare. O parte din câștigurile de azi (cât, nu am măsurat) vin de aici: în navigator, stilurile le dă `web/`. Rulatorul cheamă `before_paint` înaintea fiecărui cadru. Numărul de fișiere nu s-a schimbat.
 - **Rulatorul, schimbat pe 18 dec (sesiunea 24):** la `<a download>` cere fișierul, cum ar face navigatorul din jurul paginii (înainte nu-l cerea nimeni; de aici vin două teste din `html/semantics/links`); știe tastele Home, End, Page Up și Page Down; `LONG=1` dă unui fișier trei minute, **doar** ca să vedem ce e greșit în el: măsura rămâne la 20 s.
 - **Rulatorul, schimbat pe 17 dec (sesiunea 23):** cere și înțelege răspunsuri comprimate cu `br` (codul e al nostru, `src/brotli.rs`); patru teste din `fetch/content-encoding/br` trec datorită lui, ele țin de gazdă, nu de legătură. Arborele de probă știe stilul lui `::before` și al celorlalte pseudo-elemente și ține seamă de desimea pozelor. Numărul de fișiere nu s-a schimbat.
