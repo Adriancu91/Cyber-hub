@@ -86,7 +86,7 @@ function showPopover(s, loud, source) {
       s.popList = into;
     }
     const before = d.active ?? null;
-    s.pop = { mode: type, under, focus: null };
+    s.pop = { mode: type, under, focus: null, source: source ?? null };
     topLayer(s, true);
     if (type !== 'manual' && docState(s).view) s.unwatch = S(docState(s).view).api.watchElement(s, false, () => hidePopover(s, true, true), () => !!s.pop);
     tellOpen(s);
@@ -238,6 +238,8 @@ function closeDialog(s, result, source) {
   if (back && connected(back)) { if (modal || inside) focusElement(back, d); } else if (inside) focusElement(null, d);
   addTimer(() => dispatch(s, s.self, makeEvent(Event, 'close')), 0, false, []);
 }
+/** A dialog that is open because of its attribute: it may close by itself too (`closedby`). */
+function dialogArrived(s) { if (s.ns !== HTML || hAttr(s.id, 'open') === null || !connected(s)) return; const l = (docState(s).dialogs ??= []); if (l.includes(s)) return; X.openUsed = true; l.push(s); }
 /** It is not open any more, however that came. */
 function dialogGone(s) {
   const l = docState(s).dialogs, i = l ? l.indexOf(s) : -1;
@@ -383,7 +385,7 @@ function windowAttribute(el, local, old, value) {
     }
   } else if (local === 'popovertarget' || local === 'commandfor') el.refs?.delete(local);
   else if (local === 'inert') X.inertUsed = true;
-  else if (local === 'open' && value === null && !el.byMethod && el.local === 'dialog') dialogGone(el);
+  else if (local === 'open' && !el.byMethod && el.local === 'dialog') { if (value === null) dialogGone(el); else dialogArrived(el); }
 }
 /** The attribute is gone: the popover closes, its events included. */
 function forcedHide(s) {

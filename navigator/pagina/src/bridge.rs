@@ -373,7 +373,7 @@ impl<P: Pagina + 'static> Bridge<P> {
         let (shadows, policed) = (&self.shadows, self.policed);
         let starts = |p: &P, x: Node| {
             let name = p.local_name(x);
-            matches!(name, "script" | "iframe" | "frame" | "details" | "link" | "meta" | "object" | "embed" | "image" | "video" | "audio" | "source" | "track" | "animate" | "set" | "animateTransform" | "animateMotion") || (name == "input" && attr(p, x, "type").is_some_and(|t| t.eq_ignore_ascii_case("image"))) || (policed && under_policy(p, x)) || (custom && name.contains('-')) || shadows.contains_key(&x)
+            matches!(name, "script" | "iframe" | "frame" | "details" | "dialog" | "link" | "meta" | "object" | "embed" | "image" | "video" | "audio" | "source" | "track" | "animate" | "set" | "animateTransform" | "animateMotion") || (name == "input" && attr(p, x, "type").is_some_and(|t| t.eq_ignore_ascii_case("image"))) || (policed && under_policy(p, x)) || (custom && name.contains('-')) || shadows.contains_key(&x)
         };
         let mut look = false;
         if kind == Some(NodeKind::Element) && (deep || starts(p, c)) {

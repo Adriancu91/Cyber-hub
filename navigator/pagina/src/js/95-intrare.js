@@ -395,29 +395,36 @@ function commitChange(s) {
   if (from !== s.self.value) dispatch(s, s.self, inputEvent(Event, 'change', { bubbles: true }));
 }
 /** "Sequential focus navigation": what Tab goes through in one scope (a document, a shadow tree, what a slot shows). */
-function focusOrder(ids, at) {
+function focusOrder(ids, at, top = null) {
   const items = [];
   const look = (id) => {
     if (hKind(id) !== ELEMENT) return;
     if (hAttr(id, 'inert') !== null || hidden(S(wrap(id)))) return;
-    const s = S(wrap(id)), t = parseInt(hAttr(id, 'tabindex'), 10), shadow = s.shadow ? S(s.shadow) : null;
+    const s = S(wrap(id));
+    // An open popover comes right after what has opened it, wherever it is written.
+    const by = s.pop?.source ? S(s.pop.source) : null;
+    if (by !== null && s !== top && connected(by) && docState(by) === docState(s) && !includesShadow(s, by)) return;
+    const opened = X.openUsed ? openedBy(s) : null, below = opened ? () => focusOrder([opened.id], at, opened) : null;
+    const t = parseInt(hAttr(id, 'tabindex'), 10), shadow = s.shadow ? S(s.shadow) : null;
     // Where the focus is now always counts, as the place to go on from.
     if (t < 0 && at) { if (at === s) items.push([Infinity, [s], null]); else if (shadow && includesShadow(shadow, at)) { items.push([Infinity, [at], null]); return; } }
     const slot = s.local === 'slot' && s.ns === HTML && X.shadowsUsed && rootState(s).host;
-    if (shadow) { if (!(t < 0)) items.push([t > 0 ? t : Infinity, (Number.isNaN(t) && !focusable(s)) || shadow.delegatesFocus ? [] : [s], () => focusOrder(hChildren(shadow.id), at)]); return; }
+    if (shadow) { if (!(t < 0)) items.push([t > 0 ? t : Infinity, (Number.isNaN(t) && !focusable(s)) || shadow.delegatesFocus ? [] : [s], () => [...(below?.() ?? []), ...focusOrder(hChildren(shadow.id), at)]]); return; }
     if (slot) {
       const shown = slotNodes(s).map((n) => S(n).id);
       if (!(t < 0)) items.push([t > 0 ? t : Infinity, [], () => focusOrder(shown.length ? shown : hChildren(id), at)]);
       return;
     }
     if (s !== at && s.local === 'input' && s.ns === HTML && inputType(s) === 'radio' && !isDisabled(s) && !radioStop(s)) return;
-    if (t >= 0 || (Number.isNaN(t) && focusable(s))) items.push([t > 0 ? t : Infinity, [s], null]);
+    if (t >= 0 ? !isDisabled(s) : Number.isNaN(t) && canFocus(s)) items.push([t > 0 ? t : Infinity, [s], below]);
     for (const c of hChildren(id)) look(c);
   };
   ids.forEach(look);
   items.sort((a, b) => (a[0] === b[0] ? 0 : a[0] - b[0]));
   return items.flatMap(([, own, inside]) => (inside ? own.concat(inside()) : own));
 }
+/** The open popover that `s` has opened. */
+const openedBy = (s) => docState(s).topLayer?.find((x) => x.pop?.source === s.self && !includesShadow(x, s)) ?? null;
 /** Closed popovers and dialogs are not shown. */
 const hidden = (s) => s.ns === HTML && ((popoverType(s) !== null && !s.pop && !(s.local === 'dialog' && hAttr(s.id, 'open') !== null)) || (s.local === 'dialog' && hAttr(s.id, 'open') === null && !s.pop));
 function moveFocus(step) {

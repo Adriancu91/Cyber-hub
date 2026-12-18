@@ -740,7 +740,7 @@ function parsed(ids, end) {
     }
     if (X.customElementsUsed && connected(s)) upgradeIfDefined(id);
     if (X.policed || s.local === 'meta') policedElement(s);
-    if (s.local === 'details' && s.ns === HTML) detailsArrived(s, true);
+    if (s.local === 'details' && s.ns === HTML) detailsArrived(s, true); else if (s.local === 'dialog') dialogArrived(s);
     if (s.local === 'style') styleLoads(s, true);
     if ((s.local === 'iframe' || s.local === 'frame') && connected(s)) createFrame(s);
     else if (isPlug(s)) plugChanged(s);
