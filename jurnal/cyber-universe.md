@@ -308,3 +308,4 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-18 15:32 · a douăzeci și treia predare Navigator copiată (P6-543, `c6f8393`); teste proprii 50 + 113, motorul neschimbat.
 - 2026-12-18 18:05 · e-mailul: clic pe atașament, unit (P6-TUF-114) cu patru reparații (P6-544, `4a802cd`), între care dublul clic pe „Sterge” care ducea în Coș două scrisori; QEMU 22 / 22.
 - 2026-12-18 18:05 · CI 768 și 770 roșii la o probă de calcul oprită de limita de timp; același cod trece în sesiune, deci limita e mărită (P6-545, `d568e8a`).
+- 2026-12-18 18:55 · `wip/tuf-email-clic` (`bd9708f`) unită din nou (P6-546, `fb2ca8f`): o probă pica uneori fiindcă memoria era numărată cât încă se închidea un program; reparat pentru toate scenariile. Doar probe; QEMU 4 / 4 și contraproba.
