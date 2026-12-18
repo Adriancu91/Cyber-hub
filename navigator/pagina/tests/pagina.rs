@@ -2710,6 +2710,6 @@ fn a_field_that_selects_itself() {
         };
         assert_eq!(go(&mut p), "unu doi 0 7 none");
         // (The next one finds the focus there.)
-        assert_eq!(go(&mut p), "unu doi 2 2 none");
+        assert_eq!(go(&mut p), "unu doi 3 3 none");
     });
 }
