@@ -478,7 +478,7 @@ class Navigator {
   get appName() { return 'Netscape'; } get appCodeName() { return 'Mozilla'; } get product() { return 'Gecko'; } get productSub() { return '20030107'; }
   get platform() { return 'CyberUniverse x86_64'; } get vendor() { return ''; } get vendorSub() { return ''; }
   get language() { return 'ro-RO'; } get languages() { return S(this).languages; }
-  get onLine() { return true; } get cookieEnabled() { return true; } get hardwareConcurrency() { return 4; } get maxTouchPoints() { return 0; } get webdriver() { return false; }
+  get onLine() { S(this); return !X.offline; } get cookieEnabled() { return true; } get hardwareConcurrency() { return 4; } get maxTouchPoints() { return 0; } get webdriver() { return false; }
   get plugins() { return S(this).plugins; } get mimeTypes() { return S(this).mimeTypes; }
   get pdfViewerEnabled() { return false; } get doNotTrack() { return null; }
   get permissions() { return permissions; } get userActivation() { return userActivation; }
@@ -518,10 +518,11 @@ const counts = new Map(), clocks = new Map();
 const print = (...a) => hLog(a.map((x) => inspect(x)).join(' '));
 const console = {
   log: print, info: print, warn: print, error: print, debug: print, trace: print, dir: print, dirxml: print, table: print, group: print, groupCollapsed: print, groupEnd() {}, clear() {},
-  assert(ok, ...a) { if (!ok) print('Assertion failed:', ...a); },
+  assert(ok = false, ...a) { if (!ok) print('Assertion failed:', ...a); },
   count(k = 'default') { const n = (counts.get(str(k)) ?? 0) + 1; counts.set(str(k), n); print(`${str(k)}: ${n}`); }, countReset(k = 'default') { counts.delete(str(k)); },
-  time(k = 'default') { clocks.set(str(k), hNow()); }, timeLog(k = 'default') { print(`${str(k)}: ${hNow() - clocks.get(str(k))} ms`); }, timeEnd(k = 'default') { this.timeLog(k); clocks.delete(str(k)); },
+  time(k = 'default') { clocks.set(str(k), hNow()); }, timeLog(k = 'default') { print(`${str(k)}: ${hNow() - clocks.get(str(k))} ms`); }, timeEnd(k = 'default') { console.timeLog(k); clocks.delete(str(k)); },
 };
+oSetProto(console, {});
 oDefine(console, Symbol.toStringTag, { value: 'console', configurable: true });
 
 // ---- the global object
@@ -641,6 +642,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     open(url = '', target = '_blank', features = '') { return openWindow(usv(url), str(target), strNullEmpty(features)); },
     postMessage(message, target, transfer) {
       if (arguments.length < 1) few(1, arguments.length);
+      if (arguments.length > 2 && transfer !== undefined && (typeof transfer !== 'object' || transfer === null || typeof transfer[Symbol.iterator] !== 'function')) throw new TypeError('The list of transferred values is not a sequence');
       const from = caller(), m = cloneMessage(message, typeof target === 'object' && target !== null ? target : transfer), origin = originText(S(S(from).api.document)), sender = originOf(S(S(from).api.document));
       const to = typeof target === 'object' && target !== null ? target.targetOrigin ?? '/' : target === undefined ? '/' : str(target);
       if (to !== '*' && to !== '/' && hResolve('/', to) === null) fail('SyntaxError', `'${to}' is not an origin`);
@@ -802,6 +804,7 @@ function stopLoading(w) {
   // What has come of the page is all of it.
   if (d.feed && !d.feed.over) { d.feed.drop(); hGotEnd(d.feed.id); d.feed = undefined; }
   stopFiles(d);
+  for (const s of [...S(w).sources ?? []]) s.stopped();
   for (const f of childFrames(d)) stopLoading(f.frame);
 }
 function pageState(id, state) {

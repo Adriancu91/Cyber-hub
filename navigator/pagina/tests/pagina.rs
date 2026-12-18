@@ -1,7 +1,7 @@
 //! Our own tests of the bridge: small pages, what they log, and that nothing a page does can bring the engine down.
 
 use cyber_pagina::arbore::Arbore;
-use cyber_pagina::{GivenFile, Opened, Navigation, Limits, Node, Page, Pagina, Request, Resource, Response, SocketEvent};
+use cyber_pagina::{GivenFile, Opened, Navigation, Limits, Node, Page, Pagina, Request, Resource, Response, Selected, SocketEvent};
 use std::cell::Cell;
 
 // (Each test has its own clock.)
@@ -2336,5 +2336,269 @@ fn lists_can_be_walked() {
              const d = Object.getOwnPropertyDescriptor(C.prototype, 'length'); if (d && d.get && !(Symbol.iterator in C.prototype)) bad.push(k); } console.log(bad.sort().join());</script>",
         );
         assert_eq!(lines(&mut p), ["AudioBuffer,CSSPerspective,CharacterData,History,OfflineAudioContext,Storage,TimeRanges"]);
+    });
+}
+
+// ---- the mouse and the keys of every day. (Here a letter is half as wide as it is high: 8 of 16.)
+
+fn laid(html: &str) -> Page<Arbore> {
+    let mut tree = Arbore::new(true);
+    tree.world.url = "https://exemplu.ro/pagina.html".into();
+    tree.world.now_ms = Some(now);
+    tree.world.styled = true;
+    tree.world.laid = true;
+    tree.open(html);
+    let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+    p.load();
+    p
+}
+fn press(p: &mut Page<Arbore>, keys: &[&str]) {
+    for k in keys {
+        match k.strip_prefix('+') {
+            Some(m) if !m.is_empty() => p.key(true, m, m),
+            _ => match k.strip_prefix('-') {
+                Some(m) if !m.is_empty() => p.key(false, m, m),
+                _ => {
+                    p.key(true, k, "");
+                    p.key(false, k, "")
+                }
+            },
+        };
+    }
+}
+const FIELD: &str = "<style>body{margin:0} input,textarea{display:block;margin:0;border:0;padding:0;font:16px x;line-height:20px;width:400px;height:20px} textarea{height:80px}</style>";
+fn said(p: &mut Page<Arbore>, id: &str) -> String {
+    let _ = p.run_script(&format!("console.log({id}.value.replace(/\\n/g, '|'), {id}.selectionStart, {id}.selectionEnd, {id}.selectionDirection)"), "");
+    lines(p).pop().unwrap_or_default()
+}
+
+#[test]
+fn the_mouse_in_a_field() {
+    run(|| {
+        let mut p = laid(&format!("{FIELD}<input id=a value='unu doi trei'><textarea id=t>abc\ndefgh\nij</textarea>"));
+        let (a, t) = (by_id(&p, "a"), by_id(&p, "t"));
+        let go = |p: &mut Page<Arbore>, n: Node, kind: &str, x: f64, y: f64| p.mouse(kind, Some(n), x, y, 0);
+        go(&mut p, a, "down", 42.0, 10.0);
+        go(&mut p, a, "up", 42.0, 10.0);
+        assert_eq!(said(&mut p, "a"), "unu doi trei 5 5 none");
+        pass(1000);
+        // Dragging selects, also backwards.
+        go(&mut p, a, "down", 57.0, 10.0);
+        go(&mut p, a, "move", 30.0, 10.0);
+        go(&mut p, a, "move", 9.0, 10.0);
+        go(&mut p, a, "up", 9.0, 10.0);
+        assert_eq!(said(&mut p, "a"), "unu doi trei 1 7 backward");
+        assert_eq!(p.selected(), Some(Selected { field: true, start: (a, 1), end: (a, 7), backward: true, editable: true }));
+        pass(1000);
+        // A press beside what is selected puts the caret there, and a second one takes the word.
+        for _ in 0..2 {
+            go(&mut p, a, "down", 80.0, 10.0);
+            go(&mut p, a, "up", 80.0, 10.0);
+        }
+        assert_eq!(said(&mut p, "a"), "unu doi trei 8 12 forward");
+        // The second line of a larger field.
+        go(&mut p, t, "down", 17.0, 50.0);
+        go(&mut p, t, "up", 17.0, 50.0);
+        assert_eq!(said(&mut p, "t"), "abc|defgh|ij 6 6 none");
+        go(&mut p, t, "down", 300.0, 30.0);
+        go(&mut p, t, "up", 300.0, 30.0);
+        assert_eq!(said(&mut p, "t"), "abc|defgh|ij 3 3 none");
+    });
+}
+
+#[test]
+fn keys_by_words_and_lines() {
+    run(|| {
+        let mut p = laid(&format!("{FIELD}<textarea id=t>unu doi\n\ntrei patru\nx</textarea><script>t.focus(); t.setSelectionRange(16, 16)</script>"));
+        let mut step = |keys: &[&str], to: &str| {
+            press(&mut p, keys);
+            assert_eq!(said(&mut p, "t").rsplitn(4, ' ').take(3).collect::<Vec<_>>().into_iter().rev().collect::<Vec<_>>().join(" "), to, "{keys:?}");
+        };
+        step(&["+Control", "ArrowLeft", "-Control"], "14 14 none");
+        step(&["Home"], "9 9 none");
+        step(&["+Shift", "End", "-Shift"], "9 19 forward");
+        // Over an empty line the place in the line is kept.
+        step(&["ArrowRight"], "19 19 none");
+        step(&["ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft"], "14 14 none");
+        step(&["ArrowUp"], "8 8 none");
+        step(&["ArrowUp"], "5 5 none");
+        step(&["ArrowDown", "ArrowDown"], "14 14 none");
+        step(&["ArrowDown"], "21 21 none");
+        step(&["+Control", "Home", "-Control"], "0 0 none");
+        step(&["+Control", "+Shift", "ArrowRight", "-Shift", "-Control"], "0 4 forward");
+    });
+}
+
+#[test]
+fn taking_back_in_a_field() {
+    run(|| {
+        let mut p = laid(&format!("{FIELD}<input id=a value='x'><script>a.focus(); a.setSelectionRange(1, 1); a.oninput = (e) => console.log(e.inputType, a.value)</script>"));
+        press(&mut p, &["a", "b", " ", "c", "Backspace"]);
+        lines(&mut p);
+        for _ in 0..4 {
+            press(&mut p, &["+Control", "z", "-Control"]);
+        }
+        assert_eq!(lines(&mut p), ["historyUndo xab c", "historyUndo xab ", "historyUndo xab", "historyUndo x"]);
+        press(&mut p, &["+Control", "z", "y", "-Control"]);
+        assert_eq!(lines(&mut p), ["historyRedo xab"]);
+        // What a script has written since is not touched.
+        let _ = p.run_script("a.value = 'alt'", "");
+        press(&mut p, &["+Control", "z", "-Control"]);
+        assert_eq!(lines(&mut p), Vec::<String>::new());
+    });
+}
+
+#[test]
+fn links_in_tabs_behind() {
+    run(|| {
+        let mut p = styled(
+            "<a id=a href='/una'><b id=b>una</b></a><a id=c href='/doua' onauxclick='event.preventDefault()' onclick='if (event.ctrlKey) { event.preventDefault(); console.log(\"ctrl\") }'>doua</a><a id=d href='javascript:1'>x</a>",
+        );
+        let mut go = |id: &str, button: u8| {
+            let n = by_id(&p, id);
+            p.mouse("down", Some(n), 1.0, 1.0, button);
+            p.mouse("up", Some(n), 1.0, 1.0, button);
+            lines(&mut p);
+            p.page_mut().world.navigations.drain(..).map(|n| (n.url, n.new_window, n.behind, n.by_user)).collect::<Vec<_>>()
+        };
+        let una = |new, behind| vec![("https://exemplu.ro/una".to_string(), new, behind, true)];
+        assert_eq!(go("b", 1), una(true, true));
+        assert_eq!(go("c", 1), []);
+        assert_eq!(go("d", 1), []);
+        assert_eq!(go("b", 0), una(false, false));
+        p.key(true, "Control", "ControlLeft");
+        let mut go = |id: &str| {
+            let n = by_id(&p, id);
+            p.mouse("down", Some(n), 1.0, 1.0, 0);
+            p.mouse("up", Some(n), 1.0, 1.0, 0);
+            lines(&mut p);
+            p.page_mut().world.navigations.drain(..).map(|n| (n.url, n.new_window, n.behind, n.by_user)).collect::<Vec<_>>()
+        };
+        assert_eq!(go("a"), una(true, true));
+        assert_eq!(go("c"), []);
+    });
+}
+
+#[test]
+fn what_is_left_to_the_browser() {
+    run(|| {
+        let mut p = styled(
+            "<p id=p>text</p><p id=q oncontextmenu='return false'>fără meniu</p><input id=i><button id=b>x</button><select id=s><option>a</select><div id=e contenteditable>scris</div>\
+             <script>addEventListener('keydown', (e) => { if (e.key === 's' && e.ctrlKey) e.preventDefault(); })</script>",
+        );
+        let [t, q, i, b, s, e] = ["p", "q", "i", "b", "s", "e"].map(|x| by_id(&p, x));
+        let mut menu = |n| {
+            p.mouse("down", Some(n), 1.0, 1.0, 2);
+            p.mouse("up", Some(n), 1.0, 1.0, 2)
+        };
+        assert!(menu(t));
+        assert!(!menu(q));
+        let mut keys = |n: Option<Node>, l: &[&str]| {
+            if let Some(n) = n {
+                p.mouse("down", Some(n), 1.0, 1.0, 0);
+                p.mouse("up", Some(n), 1.0, 1.0, 0);
+            }
+            l.iter().filter(|k| if k.starts_with('+') { p.key(true, &k[1..], ""); false } else { true }).copied().collect::<Vec<_>>().iter().map(|k| { let r = p.key(true, k, ""); p.key(false, k, ""); if r { '1' } else { '0' } }).collect::<String>()
+        };
+        assert_eq!(keys(Some(t), &[" ", "ArrowDown", "PageDown", "F5", "a", "Enter"]), "111111");
+        assert_eq!(keys(Some(i), &[" ", "ArrowDown", "PageDown", "F5", "a", "Enter"]), "001100");
+        assert_eq!(keys(Some(b), &[" ", "ArrowDown", "a", "Enter"]), "0110");
+        assert_eq!(keys(Some(s), &["ArrowDown", "a", "PageDown"]), "001");
+        assert_eq!(keys(Some(e), &["a", " ", "PageUp"]), "001");
+        assert_eq!(keys(None, &["+Control", "b", "f", "t"]), "011");
+        assert_eq!(keys(Some(t), &["+Control", "s", "f", "c", "b"]), "0101");
+    });
+}
+
+#[test]
+fn what_is_selected() {
+    run(|| {
+        let mut p = styled("<p id=p>unu <b>doi</b></p><div id=e contenteditable>scris</div><script>getSelection().selectAllChildren(p)</script>");
+        let (n, e) = (by_id(&p, "p"), by_id(&p, "e"));
+        assert_eq!(p.selected(), Some(Selected { field: false, start: (n, 0), end: (n, 2), backward: false, editable: false }));
+        let _ = p.run_script("getSelection().collapse(e.firstChild, 2)", "");
+        let text = p.page().first_child(e).unwrap();
+        assert_eq!(p.selected(), Some(Selected { field: false, start: (text, 2), end: (text, 2), backward: false, editable: true }));
+        let _ = p.run_script("getSelection().collapse(p, 1)", "");
+        assert_eq!(p.selected(), None);
+    });
+}
+
+#[test]
+fn leaving_is_told_to_all() {
+    run(|| {
+        let mut p = styled(
+            "<iframe srcdoc=\"<script>onbeforeunload = (e) => { if (parent.lucru) e.preventDefault(); }; onunload = () => parent.console.log('cadru plecat')</script>\"></iframe>\
+             <script>var lucru = true; document.onvisibilitychange = () => console.log('ascuns'); onpagehide = () => console.log('pagehide'); onunload = () => console.log('unload')</script>",
+        );
+        lines(&mut p);
+        assert!(!p.may_leave(), "what is written in the frame would be lost");
+        let _ = p.run_script("lucru = false", "");
+        assert!(p.may_leave());
+        p.leave();
+        assert_eq!(lines(&mut p), ["cadru plecat", "pagehide", "ascuns", "unload"]);
+    });
+}
+
+#[test]
+fn a_folder_a_camera_and_a_list_asked_for_by_a_script() {
+    run(|| {
+        let mut p = laid("<input type=file id=a webkitdirectory><input type=file id=b accept=image/* capture=environment><select id=s><option>x</select><button id=x onclick='s.showPicker()'>lista</button>");
+        let [a, b, s] = ["a", "b", "s"].map(|x| by_id(&p, x));
+        for id in ["a", "b", "x"] {
+            click(&mut p, id);
+        }
+        assert_eq!(
+            p.page().world.asked,
+            [
+                format!("{a} Files {{ many: false, folder: true, accept: \"\", camera: \"\" }}"),
+                format!("{b} Files {{ many: false, folder: false, accept: \"image/*\", camera: \"environment\" }}"),
+                format!("{s} List {{ many: false }}")
+            ]
+        );
+    });
+}
+
+/// Notices: the user presses one, the page hears it; the same tag takes the place of the old one. The network goes and comes.
+#[test]
+fn notices_and_the_network() {
+    run(|| {
+        let mut p = styled(
+            "<button id=b onclick='Notification.requestPermission().then((r) => console.log(r, Notification.permission))'>x</button><script>\
+             addEventListener('offline', () => console.log('fără rețea', navigator.onLine)); addEventListener('online', () => console.log('rețea', navigator.onLine));\
+             function arata(t, tag) { const n = new Notification(t, { tag, data: { nr: 7 } }); for (const k of ['show', 'click', 'close']) n['on' + k] = () => console.log(t, k, n.data.nr); }</script>",
+        );
+        click(&mut p, "b");
+        assert_eq!(lines(&mut p), ["default default"]);
+        assert_eq!(p.page().world.asked, ["https://exemplu.ro notifications"]);
+        p.page_mut().world.permissions.insert("notifications".into(), 2);
+        p.permissions_changed();
+        let _ = p.run_script("arata('unu', 'a'); arata('doi', 'a'); arata('trei', '')", "");
+        let mut l = lines(&mut p);
+        l.sort();
+        assert_eq!(l, ["doi show 7", "trei show 7", "unu close 7", "unu show 7"]);
+        assert!(p.notice("https://exemplu.ro", "doi", "a", "", false));
+        assert!(p.notice("https://exemplu.ro", "trei", "", "", true));
+        assert!(!p.notice("https://alt.ro", "doi", "a", "", false));
+        assert_eq!(lines(&mut p), ["doi click 7", "trei close 7"]);
+        p.online(false);
+        p.online(false);
+        p.online(true);
+        assert_eq!(lines(&mut p), ["fără rețea false", "rețea true"]);
+    });
+}
+
+/// A canvas given to a worker, which draws on it; what it draws is seen in the page. A picture given away is empty here.
+#[test]
+fn a_canvas_for_a_worker() {
+    run(|| {
+        let mut p = styled(
+            "<canvas id=c width=2 height=2></canvas><script>const w = new Worker(URL.createObjectURL(new Blob(['onmessage = async ({ data: { o, b } }) => { const x = o.getContext(\"2d\"); x.fillStyle = \"#ff0000\"; x.fillRect(0, 0, 2, 2); postMessage([o.width, b.width, o instanceof OffscreenCanvas].join()); }'])));\
+             w.onmessage = (e) => console.log(e.data);\
+             createImageBitmap(new ImageData(3, 3)).then((b) => { const o = c.transferControlToOffscreen(); w.postMessage({ o, b }, [o, b]); console.log(o.width, b.width); try { w.postMessage(o, [o]) } catch (e) { console.log(e.name) } })</script>",
+        );
+        assert_eq!(lines(&mut p), ["0 0", "DataCloneError", "2,3,true"]);
+        let c = by_id(&p, "c");
+        assert_eq!(p.canvas(c).map(|(w, h, d)| (w, h, d[3])), Some((2, 2, [255, 0, 0, 255])));
     });
 }

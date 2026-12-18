@@ -612,6 +612,16 @@ impl Pagina for Arbore {
     fn share(&mut self, _title: &str, _text: &str, _url: &str, _files: u32) -> bool {
         true
     }
+    fn ask_permission(&mut self, origin: &str, name: &str) -> bool {
+        self.world.asked.push(format!("{origin} {name}"));
+        false
+    }
+    fn has_small_window(&self) -> bool {
+        true
+    }
+    fn small_window(&mut self, el: Option<Node>, width: f64, height: f64) -> Option<(f64, f64)> {
+        el.map(|_| (width / 2.0, height / 2.0))
+    }
     fn open_picker(&mut self, el: Node, what: Picker<'_>) -> bool {
         self.world.asked.push(format!("{el} {what:?}"));
         true

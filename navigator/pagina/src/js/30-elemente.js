@@ -1736,7 +1736,7 @@ function activateNow(s, self, event) {
       return;
     }
     case 'summary': { const d = self.parentElement; if (d && d.localName === 'details' && firstSummary(d) === self) { S(d).togglesFor = null; d.open = !d.open; } return; }
-    case 'a': case 'area': followLink(self);
+    case 'a': case 'area': { const e = S(event); if (X.trustedClick && (e.ctrlKey || e.metaKey || e.shiftKey) && hAttr(s.id, 'download') === null) linkBehind(self, !!e.shiftKey); else followLink(self); }
   }
 }
 /** "Interactive content": a click there is for it, not for the label around it. */

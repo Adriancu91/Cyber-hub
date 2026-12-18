@@ -82,6 +82,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/87-media.js"),
     include_str!("js/87-vtt.js"),
     include_str!("js/87-sursa-media.js"),
+    include_str!("js/87-fereastruica.js"),
     include_str!("js/93-marunte.js"),
     include_str!("js/93-omul.js"),
     include_str!("js/93-tipar.js"),
@@ -89,9 +90,11 @@ const PRELUDE: &[&str] = &[
     include_str!("js/94-scris.js"),
     include_str!("js/94-tras.js"),
     include_str!("js/94-servicii.js"),
+    include_str!("js/94-avize.js"),
     include_str!("js/94-curatare.js"),
     include_str!("js/95-intrare.js"),
     include_str!("js/95-raspunsuri.js"),
+    include_str!("js/95-camp.js"),
     include_str!("js/96-reactii.js"),
     include_str!("js/97-lucratori.js"),
     include_str!("js/98-sunet-lucratori.js"),
@@ -299,6 +302,35 @@ fn ask<P: Pagina>(p: &mut P, a: &[V]) -> V {
             };
             V::Bool(p.open_picker(el, what))
         }
+        "pip?" => V::Bool(p.has_small_window()),
+        "pip" => p.small_window(node(a, 1), num(a, 2), num(a, 3)).map_or(V::Null, |(w, h)| V::List(alloc::vec![V::Number(w), V::Number(h)])),
+        "unnotify" => {
+            p.take_notice(text(a, 1), text(a, 2), text(a, 3));
+            V::Undefined
+        }
+        "badge" => {
+            let n = num(a, 2);
+            p.set_badge(text(a, 1), if n < 0.0 { None } else { Some(n as u64) });
+            V::Undefined
+        }
+        "front" => {
+            p.bring_forward(num(a, 1) as u32);
+            V::Undefined
+        }
+        "privacy" => V::Bool(p.keep_private()),
+        "askPermission" => V::Bool(p.ask_permission(text(a, 1), text(a, 2))),
+        "password" => match text(a, 1) {
+            "get" => p.password(text(a, 2), text(a, 3) != "silent").map_or(V::Null, |(id, word, name)| V::List([id, word, name].into_iter().map(V::String).collect())),
+            "keep" => {
+                p.keep_password(text(a, 2), text(a, 3), text(a, 4), text(a, 5));
+                V::Undefined
+            }
+            _ => {
+                p.ask_before_password(text(a, 2));
+                V::Undefined
+            }
+        },
+        "letter" => node(a, 1).and_then(|el| p.field_hit(el, num(a, 2), num(a, 3))).map_or(V::Null, |i| V::Number(i as f64)),
         "print" => {
             if let Some(d) = node(a, 1) {
                 p.print(d);
@@ -1346,7 +1378,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                     p.keep_awake(flag(a, 1));
                     V::Undefined
                 }
-                "picker" | "ask" | "print" => ask(p, a),
+                "picker" | "ask" | "print" | "letter" | "pip?" | "pip" | "unnotify" | "badge" | "front" | "password" | "privacy" | "askPermission" => ask(p, a),
                 "share" => V::Bool(p.share(text(a, 1), text(a, 2), text(a, 3), num(a, 4) as u32)),
                 "highlights" => {
                     let (mut out, mut i) = (Vec::new(), 2);
@@ -1543,6 +1575,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                     replace: flag(a, 4),
                     new_window: flag(a, 5),
                     by_user: flag(a, 6),
+                    behind: flag(a, 10),
                     download: string(7),
                     referrer: text(a, 8).into(),
                     from: side(a, 9),
@@ -2735,11 +2768,14 @@ impl<P: Pagina + 'static> Page<P> {
 
     // ---- the user: `target` is the element under the pointer (`Pagina::hit_test`)
 
-    /// `kind` = "move", "down" or "up"; `button` = 0 left, 1 middle, 2 right.
-    pub fn mouse(&mut self, kind: &str, target: Option<Node>, x: f64, y: f64, button: u8) {
+    /// `kind` = "move", "down" or "up"; `button` = 0 left, 1 middle, 2 right. False = the page does not want the browser to do
+    /// what it would do here: at "up" of the right button its menu, at "down" the choosing of text or the rolling with the
+    /// middle button.
+    pub fn mouse(&mut self, kind: &str, target: Option<Node>, x: f64, y: f64, button: u8) -> bool {
         self.engine.new_task();
-        self.hook("mouse", &[s(kind), some(target), V::Number(x), V::Number(y), V::Number(button as f64)]);
+        let r = self.hook("mouse", &[s(kind), some(target), V::Number(x), V::Number(y), V::Number(button as f64)]);
         self.settle();
+        r != V::Bool(false)
     }
 
     /// The mouse has moved by so much while it is caught (`Pagina::catch_mouse`).
@@ -2808,10 +2844,22 @@ impl<P: Pagina + 'static> Page<P> {
     }
 
     /// `down` / up of a key; `key` and `code` as in UI Events ("a", "Enter"; "KeyA", "Enter").
-    pub fn key(&mut self, down: bool, key: &str, code: &str) {
+    /// False = the page has used it (a letter in a field, a script that stopped it): the browser does not scroll with it, nor take it
+    /// for a shortcut of its own.
+    pub fn key(&mut self, down: bool, key: &str, code: &str) -> bool {
         self.engine.new_task();
-        self.hook("key", &[s(if down { "down" } else { "up" }), s(key), s(code)]);
+        let r = self.hook("key", &[s(if down { "down" } else { "up" }), s(key), s(code)]);
         self.settle();
+        r != V::Bool(false)
+    }
+
+    /// What is selected now, or where the caret stands, in the document (or frame) that has the keys: for you to paint.
+    pub fn selected(&mut self) -> Option<Selected> {
+        self.engine.new_task();
+        let V::String(t) = self.hook("selected", &[]) else { return None };
+        let l: Vec<u32> = t.split(' ').filter_map(|x| x.parse().ok()).collect();
+        let &[field, a, i, b, j, backward, editable] = &l[..] else { return None };
+        Some(Selected { field: field == 1, start: (a as Node, i), end: (b as Node, j), backward: backward == 1, editable: editable == 1 })
     }
 
     // ---- what the user gives (95-raspunsuri.js)
@@ -2862,6 +2910,29 @@ impl<P: Pagina + 'static> Page<P> {
         let r = self.hook("dropFiles", &[some(target), V::Number(x), V::Number(y), given(files)]);
         self.settle();
         r == V::Bool(true)
+    }
+
+    /// The user pressed a notice shown by `Pagina::notify` (the same origin, title and tag), one of its buttons (`action`, "" = the notice
+    /// itself), or closed it (`closed`). False = this page knows nothing of it.
+    pub fn notice(&mut self, origin: &str, title: &str, tag: &str, action: &str, closed: bool) -> bool {
+        self.engine.new_task();
+        let r = self.hook("notice", &[s(origin), s(title), s(tag), s(if closed { "close" } else { "click" }), s(action)]);
+        self.settle();
+        r == V::Bool(true)
+    }
+
+    /// The machine has lost the network (`false`), or has it again: `navigator.onLine`, `online`, `offline`. At the beginning: it has it.
+    pub fn online(&mut self, on: bool) {
+        self.engine.new_task();
+        self.hook("online", &[V::Bool(on)]);
+        self.settle();
+    }
+
+    /// The small window of a film has another size now, or (0, 0) the user has closed it.
+    pub fn small_window(&mut self, width: f64, height: f64) {
+        self.engine.new_task();
+        self.hook("small", &[V::Number(width), V::Number(height)]);
+        self.settle();
     }
 
     /// The user prints the page himself: `true` before it is laid out for the paper, `false` after. (Around `Pagina::print`, which

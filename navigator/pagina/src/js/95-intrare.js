@@ -11,11 +11,11 @@ class Touch {
     const n = (k, def = 0) => (d[k] === undefined ? def : CONVERT.double(d[k]));
     brand(this, {
       identifier: d.identifier | 0, target: t, clientX: n('clientX'), clientY: n('clientY'), screenX: n('screenX'), screenY: n('screenY'), pageX: n('pageX'), pageY: n('pageY'),
-      radiusX: n('radiusX'), radiusY: n('radiusY'), rotationAngle: n('rotationAngle'), force: n('force'),
+      radiusX: n('radiusX'), radiusY: n('radiusY'), rotationAngle: n('rotationAngle'), force: n('force'), altitudeAngle: n('altitudeAngle'), azimuthAngle: n('azimuthAngle'), touchType: d.touchType === undefined ? 'direct' : oneOf(d.touchType, ['direct', 'stylus'], 'touchType'),
     });
   }
 }
-for (const k of ['identifier', 'target', 'clientX', 'clientY', 'screenX', 'screenY', 'pageX', 'pageY', 'radiusX', 'radiusY', 'rotationAngle', 'force']) {
+for (const k of ['identifier', 'target', 'clientX', 'clientY', 'screenX', 'screenY', 'pageX', 'pageY', 'radiusX', 'radiusY', 'rotationAngle', 'force', 'altitudeAngle', 'azimuthAngle', 'touchType']) {
   oDefine(Touch.prototype, k, { ...oGetDesc({ get [k]() { return S(this)[k]; } }, k), enumerable: true, configurable: true });
 }
 idl(Touch);
@@ -28,7 +28,7 @@ idl(TouchList);
 oDefine(TouchList.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true });
 const touchListHandler = listHandler({ items: (s) => s.items });
 CONVERT.touches = (v) => makeList(TouchList.prototype, touchListHandler, { items: Array.from(v ?? []) });
-const TouchEvent = eventClass('TouchEvent', UIEvent, [['touches', 'touches', null], ['targetTouches', 'touches', null], ['changedTouches', 'touches', null], ...MODIFIERS]);
+const TouchEvent = eventClass('TouchEvent', UIEvent, [['touches', 'touches', null], ['targetTouches', 'touches', null], ['changedTouches', 'touches', null], ...MODIFIERS], { getModifierState(keyArg) { if (arguments.length < 1) few(1, 0); const k = { Control: 'ctrlKey', Shift: 'shiftKey', Alt: 'altKey', Meta: 'metaKey' }[str(keyArg)], s = S(this); return k !== undefined && !!s[k]; } });
 for (const k of ['touches', 'targetTouches', 'changedTouches']) {
   oDefine(TouchEvent.prototype, k, { ...oGetDesc({ get [k]() { const s = S(this); return (s[k] ??= CONVERT.touches([])); } }, k), enumerable: true, configurable: true });
 }
@@ -44,7 +44,7 @@ X.pointers ??= new Map([[1, newPointer(1, 'mouse', true)]]);
 const mouse = X.pointers.get(1);
 /** The mouse for the old events: what it is over is kept apart, because a listener may move things between the two. */
 const oldMouse = { over: new Map() };
-const clicked = { count: 0, time: 0, target: null }, held = { ctrlKey: false, shiftKey: false, altKey: false, metaKey: false };
+const clicked = { count: 0, time: 0, target: null, x: 0, y: 0 }, held = { ctrlKey: false, shiftKey: false, altKey: false, metaKey: false };
 const alive = (t) => (t !== null && connected(S(t)) ? t : null);
 /** Something always gets the event: the element under the pointer, or the root. */
 const inputTarget = (t, keys = false) => { let n = t ?? document.documentElement ?? document; n = inertFrame(docState(S(n)))?.self ?? n; while (S(n).k === ELEMENT && maybeInert(S(n)) && hParent(S(n).id) !== null) n = eventParentNode(n); if (!keys) n = overPage(n); inputView = windowOf(S(n)) ?? win; return n; };
@@ -178,13 +178,15 @@ function inputMouse(type, node, x, y, button) {
     }
     const t = oldTarget(path, hit), now = hNow();
     if (!t) return true;
-    if (clicked.target === t && now - clicked.time < 500) clicked.count++; else clicked.count = 1;
+    if (clicked.target === t && now - clicked.time < 500 && Math.abs(x - clicked.x) < 5 && Math.abs(y - clicked.y) < 5) clicked.count++; else clicked.count = 1;
+    clicked.x = x; clicked.y = y;
     clicked.time = now; clicked.target = t;
     p.downs.set(button, ancestors(t));
     // (What a label is for looks pressed with it.)
     hFull('pressed', ...p.downs.get(button).filter((n) => S(n).k === ELEMENT).flatMap((n) => { const c = S(n).local === 'label' && S(n).ns === HTML ? n.control : null; return c ? [S(n).id, S(c).id] : [S(n).id]; }));
-    if (!p.quiet && sendInput(MouseEvent, 'mousedown', t, at.x, at.y, { button, detail: clicked.count }) && button === 0) { focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) { pickLine(t, at.y); pressList(t); if (!pressForDrag(t, at.x, at.y)) pickText('down', t, at.x, at.y, clicked.count); } }
-    return true;
+    const go = p.quiet || sendInput(MouseEvent, 'mousedown', t, at.x, at.y, { button, detail: clicked.count });
+    if (!p.quiet && go && button === 0) { focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) { pickLine(t, at.y); pressList(t); if (!pressForDrag(t, at.x, at.y)) pickText('down', t, at.x, at.y, clicked.count); } }
+    return go;
   }
   p.buttons &= ~bit;
   const last = p.buttons === 0, quiet = p.quiet;
@@ -202,9 +204,9 @@ function inputMouse(type, node, x, y, button) {
   if (start === undefined || t === null) { if (last && kept) settleCapture(p, alive(hit)); return true; }
   // A click belongs to what had the pointer, or to the nearest element around both the press and the release.
   const end = ancestors(t), common = kept && connected(S(kept)) ? kept : end.find((n) => start.includes(n));
-  if (common && connected(S(common))) userClick(common, at.x, at.y, button, p);
+  const go = !common || !connected(S(common)) || userClick(common, at.x, at.y, button, p) !== false;
   if (last && kept) settleCapture(p, alive(hit));
-  return true;
+  return go;
 }
 function userClick(target, x, y, button, p) {
   const as = { button, detail: clicked.count, pointerId: p.id, pointerType: p.kind };
@@ -216,8 +218,8 @@ function userClick(target, x, y, button, p) {
     if (!isDisabled(s)) dispatch(s, target, e);
     if (clicked.count % 2 === 0 && connected(s)) sendInput(MouseEvent, 'dblclick', target, x, y, as);
   } else {
-    sendInput(PointerEvent, 'auxclick', target, x, y, as);
-    if (button === 2) sendInput(PointerEvent, 'contextmenu', target, x, y, { ...as, detail: 0 });
+    if (sendInput(PointerEvent, 'auxclick', target, x, y, as) && button === 1 && connected(s)) middleClick(target);
+    if (button === 2) return sendInput(PointerEvent, 'contextmenu', target, x, y, { ...as, detail: 0 });
   }
 }
 /** A press moves the focus to the nearest element that can have it. */
@@ -384,7 +386,7 @@ function keyDefault(s, self, key) {
   const arrow = key.startsWith('Arrow');
   if (s.local === 'select' && s.ns === HTML && (key === ' ' || key === 'F4' || (held.altKey && arrow))) { pressList(self); return; }
   if (arrow && arrowKey(s, key)) return;
-  if ((arrow || key === 'Home' || key === 'End') && s.ns === HTML && (s.local === 'textarea' || (s.local === 'input' && TEXT_TYPES.has(inputType(s)))) && !isDisabled(s)) { moveCaret(s, self, key); return; }
+  if ((arrow || key === 'Home' || key === 'End') && s.ns === HTML && (s.local === 'textarea' || (s.local === 'input' && TEXT_TYPES.has(inputType(s)))) && !isDisabled(s)) { caretGoes(s, key); return; }
   if (s.local === 'select' && s.ns === HTML && key.length === 1 && key !== ' ' && !isDisabled(s)) { typeLine(s, key); return; }
   if (!isEditable(s)) return;
   const number = s.local === 'input' && inputType(s) === 'number', value = s.raw ?? self.value;
@@ -401,16 +403,10 @@ function keyDefault(s, self, key) {
   if (!dispatch(s, self, inputEvent(InputEvent, 'beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: kind, data }))) return;
   if (kind.startsWith('insert') && !tellText(s, data ?? '\n')) return;
   if (s.typedFrom === undefined) s.typedFrom = value;
+  keepPast(s, kind, data);
   if (s.local === 'input') { s.value = sanitize(s, next); s.raw = s.value === next ? undefined : next; if (number) { if (s.value === '' && /^-?\d+\.$/.test(next)) s.value = next.slice(0, -1); s.badInput = next !== '' && s.value === ''; } } else s.value = next;
-  s.typed = true; s.selection = [at, at]; showField(s); fieldMoved(s);
+  s.typed = true; s.selection = [at, at]; keptPast(s); showField(s); fieldMoved(s);
   dispatch(s, self, inputEvent(InputEvent, 'input', { bubbles: true, composed: true, inputType: kind, data }));
-}
-/** The arrows move the place where the user writes; with Shift they stretch the selection. */
-function moveCaret(s, self, key) {
-  const n = self.value.length, [a, b, dir] = selectionOf(s), back = key === 'ArrowLeft' || key === 'Home' || key === 'ArrowUp', from = dir === 'backward' ? a : b, fixed = dir === 'backward' ? b : a;
-  const to = { ArrowLeft: Math.max(0, from - 1), ArrowRight: Math.min(n, from + 1), Home: 0, End: n, ArrowUp: 0, ArrowDown: n }[key];
-  if (held.shiftKey) setSelection(s, Math.min(fixed, to), Math.max(fixed, to), to < fixed ? 'backward' : 'forward');
-  else if (a !== b && key.length > 7) setSelection(s, back ? a : b, back ? a : b, 'none'); else setSelection(s, to, to, 'none');
 }
 /** `change` comes once, when the user leaves the field. */
 function commitChange(s) {
@@ -492,7 +488,7 @@ if (!frame) {
   hOn('mouse', byUser(timed((type, node, x, y, button) => inputMouse(type, wrap(node), x, y, button))));
   hOn('touch', byUser(timed((type, node, x, y, id) => inputTouch(type, wrap(node), x, y, id))));
   hOn('wheel', (node, x, y, dx, dy) => inputWheel(wrap(node), x, y, dx, dy));
-  hOn('key', byUser(timed(inputKey)));
+  hOn('key', byUser(timed((type, key, code) => { const taken = type === 'down' && keyTaken(key); return inputKey(type, key, code) !== false && !taken; })));
   hOn('mouseBy', byUser((dx, dy) => { if (X.lock) inputMouse('move', null, mouse.x + dx, mouse.y + dy, 0); }));
   hOn('giveBack', (what) => { if (what === 'mouse') freeMouse(); else { const d = S(document); for (const x of [d, ...X.tabs.filter((t) => t.frame && !S(t.frame).dead).map((t) => S(S(t.frame).api.document))]) if (alive_(x)) leaveAllFull(x); } });
   // Only for our test runner: the same input, asked for by a test page.

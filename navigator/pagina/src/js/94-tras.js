@@ -1,14 +1,14 @@
 // Dragging something with the mouse (HTML 6.11.5 "Drag-and-drop processing model"), and the small attributes of editing.
 
 /** X.drag = { source, list, allowed, target, effect, x, y } while something is dragged; `X.mayDrag` = what the press may start. */
-function dragSource(t, d) {
+function dragSource(t, d, x, y) {
   const range = d.view ? S(d.self.getSelection()).range : null;
   if (range && !range.collapsed) {
     const r = R(range), inside = (id) => comparePoints(id, 0, r.ec, r.eo) === -1 && comparePoints(id, nodeLength(id), r.sc, r.so) === 1;
     if (inside(S(t).id)) { const n = isText(r.sc) ? hParent(r.sc) : r.sc; if (hKind(n) === ELEMENT) return { s: S(wrap(n)), text: true }; }
   }
   const f = d.active;
-  if (f && f.self === t && isEditable(f)) { const [a, b] = selectionOf(f); if (a !== b) return { s: f, text: true }; }
+  if (f && f.self === t && isEditable(f) && pressedInside(f, x, y)) return { s: f, text: true };
   for (let x = t; x !== null; x = eventParentNode(x)) {
     const s = S(x);
     // What one writes or chooses in is not dragged, whatever is asked.
@@ -23,7 +23,7 @@ function draggableNow(s) {
   return s.ns === HTML && ((s.local === 'a' && hAttr(s.id, 'href') !== null) || s.local === 'img');
 }
 /** A press that may become a drag. */
-function pressForDrag(t, x, y) { const from = dragSource(t, docState(S(t))); X.mayDrag = from ? { ...from, x, y, t } : null; return from !== null; }
+function pressForDrag(t, x, y) { const from = dragSource(t, docState(S(t)), x, y); X.mayDrag = from ? { ...from, x, y, t } : null; return from !== null; }
 function dragEvent(type, target, g, mode, extra = {}) {
   inputView = windowOf(S(target)) ?? win;
   const dt = S(inputView).api.transfer(mode, g.list, g.allowed), s = S(dt);
@@ -106,7 +106,7 @@ function dragMouse(type, node, x, y, button) {
   if (type === 'up' || type === 'leave') {
     X.mayDrag = null;
     // Only a press on what was selected: the selection goes.
-    if (m.text && type === 'up' && connected(S(m.t)) && !isEditable(m.s)) { pickText('down', m.t, x, y, 1); pickText('up'); }
+    if (m.text && type === 'up' && connected(S(m.t))) { pickText('down', m.t, x, y, 1); pickText('up'); }
     return false;
   }
   if (type !== 'move' || Math.abs(x - m.x) + Math.abs(y - m.y) < 3 || mouse.held || X.lock) return false;

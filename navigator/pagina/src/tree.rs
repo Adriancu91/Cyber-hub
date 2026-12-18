@@ -142,6 +142,8 @@ pub struct Navigation {
     pub new_window: bool,
     /// Started by the user (a click, a key); a new tab without it is a popup.
     pub by_user: bool,
+    /// The user wants to stay where he is: the new tab goes behind this one (Ctrl, or the middle button, on a link).
+    pub behind: bool,
     /// `<a download>`: the suggested file name (maybe empty).
     pub download: Option<String>,
     /// The `Referer` header of the first request ("" = none).
@@ -252,6 +254,19 @@ pub struct GivenFile {
     /// Milliseconds since 1970.
     pub modified: f64,
     pub bytes: Vec<u8>,
+}
+/// What the user has selected (`Page::selected`). Both ends are the same = a caret.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Selected {
+    /// In a text field: both nodes are the field, the places are counted in its text. Else as for a `Range` of the DOM.
+    pub field: bool,
+    /// (node, place: UTF-16 units of a text, or children of an element)
+    pub start: (Node, u32),
+    pub end: (Node, u32),
+    /// It was made from its end to its start: the caret is at `start`.
+    pub backward: bool,
+    /// One can write here: the caret is to be seen.
+    pub editable: bool,
 }
 /// What `Pagina::open_picker` is asked to show.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -523,6 +538,39 @@ pub trait Pagina {
     fn notify(&mut self, _origin: &str, _title: &str, _body: &str, _icon: &str, _tag: &str) -> bool {
         false
     }
+    /// A site takes back a notice that it has shown.
+    fn take_notice(&mut self, _origin: &str, _title: &str, _tag: &str) {}
+    /// A page asks for a permission for which `permission` says "he is to be asked" (1): ask the user. `true` = he is being asked, his
+    /// answer comes with `Page::permissions_changed` (if he will not say, answer 0 for this visit); `false` = nobody asks here.
+    fn ask_permission(&mut self, _origin: &str, _name: &str) -> bool {
+        false
+    }
+    /// A number on the icon of a site; 0 = none, `None` = only a sign that there is something.
+    fn set_badge(&mut self, _origin: &str, _n: Option<u64>) {}
+    /// A tab of this page (0 = the page itself) comes in front: the user has pressed a notice of it.
+    fn bring_forward(&mut self, _tab: u32) {}
+    /// The user does not want his data sold or shared (`navigator.globalPrivacyControl`; the requests then say it too, `Sec-GPC: 1`).
+    fn keep_private(&self) -> bool {
+        false
+    }
+    /// Is there a small window in which a film goes on above everything (Picture-in-Picture)?
+    fn has_small_window(&self) -> bool {
+        false
+    }
+    /// Shows this film there (its size is given), in place of the one before; `None` = closes it. Says how large the window is. The
+    /// user closes it, or makes it larger: `Page::small_window`.
+    fn small_window(&mut self, _el: Option<Node>, _width: f64, _height: f64) -> Option<(f64, f64)> {
+        None
+    }
+    /// A site asks for a name and a password that you keep for it: (name, password, the name to show). `ask` = let the user choose and say yes;
+    /// without it, only if he has said before that he needs not be asked. `None` = nothing (always right).
+    fn password(&mut self, _origin: &str, _ask: bool) -> Option<(String, String, String)> {
+        None
+    }
+    /// A site offers a name and a password to be kept, after the user has come in: ask him first.
+    fn keep_password(&mut self, _origin: &str, _id: &str, _password: &str, _name: &str) {}
+    /// The user has gone out of a site: from now on it gets a password only after he is asked.
+    fn ask_before_password(&mut self, _origin: &str) {}
     /// Where the user is (`navigator.geolocation`; asked only when he has allowed the site). `precise` = with the best
     /// means. `Later` = not known yet: call `Page::place_changed` when it is, and whenever it changes.
     fn place(&mut self, _precise: bool) -> Whereabouts {
@@ -540,6 +588,11 @@ pub trait Pagina {
     /// no such list here.
     fn open_picker(&mut self, _el: Node, _what: Picker<'_>) -> bool {
         false
+    }
+    /// The mouse is over a text field, at this place of the window: before which letter of its text (UTF-16 units) does the caret go?
+    /// `None` = measured by the bridge, from `rects` and `text_shape`: good for one line; lines broken by you only you know.
+    fn field_hit(&mut self, _el: Node, _x: f64, _y: f64) -> Option<usize> {
+        None
     }
     /// `alert`, `confirm`, `prompt`: show the question above the page, say which site asks (`origin`), and come back with the answer;
     /// the script waits until then (do not call `Page` meanwhile). `None` = "Cancel", or the window was closed; for the

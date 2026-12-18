@@ -131,6 +131,7 @@ function eventClass(name, Parent, members, extra = {}, options = {}) {
   } }[name];
   spec.proto = C.prototype;
   spec.required = options.required;
+  if (options.required) oDefine(C, 'length', { value: 2, configurable: true });
   // (No constructor for scripts: only `createEvent` makes them.)
   if (options.closed) { spec.closed = true; oDefine(C, 'length', { value: 0, configurable: true }); }
   // (Read from the dictionary, but with no property of their own.)

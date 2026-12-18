@@ -503,8 +503,9 @@ const fieldOf = (d) => { const a = d.active; return a && connected(a) && isEdita
 function fieldCommand(d, s, name, v) {
   const self = s.self, old = self.value, [a, b] = selectionOf(s);
   const put = (text, type, from = a, to = b, data = text) => {
+    keepPast(s, type, data);
     s.value = s.local === 'input' ? sanitize(s, old.slice(0, from) + text + old.slice(to)) : old.slice(0, from) + text + old.slice(to);
-    s.typed = true; s.selection = [from + text.length, from + text.length, 'none']; showField(s);
+    s.typed = true; s.selection = [from + text.length, from + text.length, 'none']; keptPast(s); showField(s);
     dispatch(s, self, inputEvent(InputEvent, 'input', { bubbles: true, composed: true, inputType: type, data }));
     return true;
   };
@@ -513,6 +514,7 @@ function fieldCommand(d, s, name, v) {
     case 'delete': return a !== b ? put('', 'deleteContentBackward', a, b, null) : a > 0 && put('', 'deleteContentBackward', a - letters(old, a, true), b, null);
     case 'forwarddelete': return a !== b ? put('', 'deleteContentForward', a, b, null) : b < old.length && put('', 'deleteContentForward', a, b + letters(old, b, false), null);
     case 'selectall': setSelection(s, 0, Infinity, 'none'); return true;
+    case 'undo': case 'redo': return travelField(s, name === 'redo');
     default: return null;
   }
 }
@@ -636,8 +638,9 @@ function changeField(s, type, text, data, transfer = null) {
   if (!dispatch(s, s.self, inputEvent(InputEvent, 'beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: type, data, dataTransfer: transfer }))) return;
   if (type === 'insertFromPaste' && x !== '' && !tellText(s, x)) return;
   if (s.typedFrom === undefined) s.typedFrom = old;
+  keepPast(s, type, data);
   s.value = s.local === 'input' ? sanitize(s, old.slice(0, a) + x + old.slice(b)) : old.slice(0, a) + x + old.slice(b);
-  s.typed = true; s.selection = [a + x.length, a + x.length, 'none']; showField(s); fieldMoved(s);
+  s.typed = true; s.selection = [a + x.length, a + x.length, 'none']; keptPast(s); showField(s); fieldMoved(s);
   dispatch(s, s.self, inputEvent(InputEvent, 'input', { bubbles: true, composed: true, inputType: type, data, dataTransfer: transfer }));
 }
 function pasteInto(d, list, type = 'insertFromPaste') {
@@ -662,7 +665,7 @@ function shortcut(d, key) {
     case 'v': clipAction(d, 'paste', held.shiftKey); return true;
     case 'a': inputView = d.view; command(d, 'selectall', ''); return true;
     case 'b': case 'i': case 'u': { const e = editing(d), n = { b: 'bold', i: 'italic', u: 'underline' }[k]; if (e && !onlyPlain(e.host) && !fieldOf(d)) edited(e, EDITS[n].type, null, (x) => EDITS[n].run(x)); return true; }
-    case 'z': case 'y': { const e = editing(d), n = k === 'y' || held.shiftKey ? 'redo' : 'undo'; if (e && !fieldOf(d)) { const past = e.host.undo; e.host.undo = undefined; if (edited(e, EDITS[n].type, null, (x) => { x.host.undo = past; travel(x, n === 'undo' ? 'back' : 'forward', n === 'undo' ? 'forward' : 'back'); }) === false) e.host.undo = past; } return true; }
+    case 'z': case 'y': { const f = fieldOf(d); if (f) { travelField(f, k === 'y' || held.shiftKey); return true; } const e = editing(d), n = k === 'y' || held.shiftKey ? 'redo' : 'undo'; if (e && !fieldOf(d)) { const past = e.host.undo; e.host.undo = undefined; if (edited(e, EDITS[n].type, null, (x) => { x.host.undo = past; travel(x, n === 'undo' ? 'back' : 'forward', n === 'undo' ? 'forward' : 'back'); }) === false) e.host.undo = past; } return true; }
     default: return false;
   }
 }
@@ -737,6 +740,7 @@ member(Document, {
 const picking = { from: null };
 const noPicking = (id) => { for (let n = id; n !== null; n = hParent(n)) if (hKind(n) === ELEMENT) { const v = hStyle(n, 'user-select'); if (v === 'none') return editHost(n) === null; if (v && v !== 'auto') return false; } return false; };
 function pickText(kind, target, x, y, count) {
+  if (pickField(kind, target, x, y, count)) return;
   if (kind === 'down') {
     picking.from = null;
     const s = S(target), d = docState(s);

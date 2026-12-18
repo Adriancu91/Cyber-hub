@@ -148,6 +148,7 @@ function permissionsChanged() {
     const now = permissionState(s.name);
     if (now !== s.state) { s.state = now; addTimer(() => dispatch(s, o, makeEvent(Event, 'change')), 0, false, []); }
   }
+  permissionAnswered();
 }
 idl(Permissions);
 const permissions = brand(oCreate(Permissions.prototype), {});
