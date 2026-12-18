@@ -227,3 +227,30 @@ Datele primite nu contin cati pasi s-au facut, viteza, pierderile sau temperatur
 
 **Jurnalul:** contine doar mesaje obisnuite de la placa video, care se repeta (se pornesc comenzi de lucru). Nu apar erori sau avertismente.
 
+2026-12-18 20:01 tura 126
+**Ce ruleaza:** lista automata e la pasul 5 din 6, testul placii video (72.819 pasi planificati, lot 6). Raportul se scrie in /usb/auto/raport-20261218-1539.txt. Nu exista alte lucrari, iar calculatorul e pornit de aproximativ 4 ore si 23 de minute.
+
+**Placa video:** 66 °C, nucleul la 1920 MHz si incarcat 100%, memoria la 9501 MHz si incarcata 75%. Consuma aproximativ 280 W, aproape de limita de 290 W. E incetinita usor (cod 0x4), dar nu din cauza caldurii.
+
+**Memoria calculatorului:** aproximativ 5,2 GiB folositi si 122,5 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Randurile noi nu arata cati pasi s-au facut, viteza sau pierderile, asa ca progresul testului nu se poate vedea de aici.
+
+2026-12-18 20:12 tura 131
+**Acum ruleaza:** lista automata, pasul 5 din 6: un test pe placa video, programat pentru 72.819 pasi. Raportul se scrie in /usb/auto/raport-20261218-1539.txt.
+
+**Cifre:** calculatorul e pornit de aproximativ 4 ore si 33 de minute. Memoria are 122 GiB liberi si aproximativ 5,2 GiB folositi. Reteaua merge la 100 Mb/s. Pentru pasul curent, viteza, pierderile si temperatura nu apar in datele primite.
+
+**Abateri:** nu apar erori sau avertismente. Jurnalul contine doar scrieri de rutina pe placa video, toate de tip informativ, care se repeta la cateva sutimi de secunda. Testul de la pasul 5 e inca in curs, iar pasul 6 nu a inceput.
+
+2026-12-18 20:23 tura 136
+**Ce ruleaza:** lista automata, pasul 5 din 6, testul placii video (72819 pasi planificati, raport in `/usb/auto/raport-20261218-1539.txt`). Jurnalul nu arata inca pasul curent, viteza sau pierderile.
+
+**Placa video:** 63 °C, incarcata 100%, memoria ei 73%, nucleu la 1935 MHz, memorie la 9501 MHz.
+
+**Putere:** consuma 280,5 W din limita de 290 W. E incetinita usor (cod 0x4), dar nu din cauza temperaturii.
+
+**Calculatorul:** pornit de circa 4 h 44 min. Memorie folosita circa 5,2 GB, libera circa 122,5 GB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Apar doar note obisnuite de jurnal. Nu e nicio lucrare in `/usb/lucrari`.
+
