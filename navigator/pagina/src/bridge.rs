@@ -273,6 +273,17 @@ fn list(n: Vec<Node>) -> V {
     V::List(n.into_iter().map(|n| V::Number(n as f64)).collect())
 }
 
+
+// (Seldom asked: kept out of the way of the operations that every page does all the time.)
+#[inline(never)]
+fn media_texts(t: &str) -> V {
+    V::List(crate::medii::texts(t).into_iter().map(V::String).collect())
+}
+#[inline(never)]
+fn media_matches<P: Pagina>(p: &P, a: &[V]) -> V {
+    let word = |f: &str| if f == "display-mode" && text(a, 6) == "fullscreen" { Some("fullscreen".into()) } else { p.media_word(f) };
+    V::Bool(crate::medii::matches(text(a, 0), &crate::medii::View { width: num(a, 1), height: num(a, 2), device: (num(a, 3), num(a, 4)), density: num(a, 5), word: &word }))
+}
 impl<P: Pagina + 'static> Bridge<P> {
     fn selector(&mut self, t: &str) -> Option<Rc<List>> {
         if let Some((_, l)) = self.selectors.iter().find(|x| x.0 == t) {
@@ -1722,11 +1733,8 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Undefined
             }
             Op::hit => list(p.hit_test(num(a, 0), num(a, 1))),
-            Op::mediaTexts => V::List(crate::medii::texts(text(a, 0)).into_iter().map(V::String).collect()),
-            Op::mediaMatches => {
-                let word = |f: &str| if f == "display-mode" && text(a, 6) == "fullscreen" { Some("fullscreen".into()) } else { p.media_word(f) };
-                V::Bool(crate::medii::matches(text(a, 0), &crate::medii::View { width: num(a, 1), height: num(a, 2), device: (num(a, 3), num(a, 4)), density: num(a, 5), word: &word }))
-            }
+            Op::mediaTexts => media_texts(text(a, 0)),
+            Op::mediaMatches => media_matches(p, a),
             Op::style => p.computed_style(n, text(a, 1)).map_or(V::Null, V::String),
             Op::motion => match p.css_motion(n) {
                 None => V::Null,

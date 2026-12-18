@@ -659,7 +659,7 @@ impl Styles {
             match full.as_deref().or(best.map(|b| b.1)) {
                 Some("initial") => return initial(p, x, property),
                 Some("unset") if !inherits => return initial(p, x, property),
-                Some(v) if v.eq_ignore_ascii_case("inherit") || (inherits && v.eq_ignore_ascii_case("unset")) => {}
+                Some(v) if v.eq_ignore_ascii_case("inherit") || (asked == "color" && v.eq_ignore_ascii_case("currentcolor")) || (inherits && v.eq_ignore_ascii_case("unset")) => {}
                 Some(v) if self.said && v.eq_ignore_ascii_case("currentcolor") => return Some("currentcolor".into()),
                 // (currentcolor)
                 Some(v) if v.eq_ignore_ascii_case("currentcolor") && asked != "color" => {
@@ -697,6 +697,11 @@ impl Styles {
                 }
                 Some(v) => {
                     let v = if asked.starts_with("--") { None } else { self.in_px(p, x, v) }.unwrap_or_else(|| v.to_string());
+                    if property.ends_with("color") && v.len() > 12 && v.to_ascii_lowercase().contains("currentcolor") {
+                        let up = if asked == "color" { p.parent(x).filter(|u| p.kind(*u) == Some(NodeKind::Element)) } else { Some(x) };
+                        let c = up.and_then(|u| self.look(p, u, "color", false)).unwrap_or_else(|| "rgb(0, 0, 0)".into());
+                        return Some(value(property, &v.to_ascii_lowercase().replace("currentcolor", &c)));
+                    }
                     return Some(value(property, &v));
                 }
                 None if inherits => {}

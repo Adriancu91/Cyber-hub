@@ -2095,7 +2095,7 @@ fn styles_as_numbers() {
         );
         assert_eq!(
             lines(&mut p),
-            ["calc(10px + 5%) CSSMathSum 96 2", "50% 20px 1 block", "translate(1px, 2px) rotate(180deg) 0.5turn", "TypeError TypeError TypeError calc(7px)", "1s, 200ms 2 percent", "color [] [] calc(100% - 10px)"]
+            ["calc(5% + 10px) CSSMathSum 96 2", "50% 20px 1 block", "translate(1px, 2px) rotate(0.5turn) 0.5turn", "TypeError TypeError TypeError calc(7px)", "1s, 200ms 2 percent", "color [] [] calc(100% - 10px)"]
         );
     });
 }

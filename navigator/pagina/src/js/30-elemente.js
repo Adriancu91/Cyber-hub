@@ -716,7 +716,7 @@ function pseudoValue(s, k) {
   return l.includes('') ? '' : x.write(l);
 }
 /** (What the page engine leaves as a calculation is worked out here.) */
-function computedValue(el, k) { const v = computedText(el, k); return typeof v === 'string' && v.includes('(') && !k.startsWith('--') && HAS_MATH.test(v) ? mathInside(v, true, SHORTHANDS.has(k) ? '' : k) ?? v : v; }
+function computedValue(el, k) { const v = computedText(el, k); if (k.endsWith('opacity') && typeof v === 'string' && /^[+-]?[\d.]+%?$/.test(v)) return numText(inGrammar(k, grammarOf(k)?.words, readNumber(v))); return typeof v === 'string' && v.includes('(') && !k.startsWith('--') && HAS_MATH.test(v) ? mathInside(v, true, SHORTHANDS.has(k) ? '' : k) ?? v : v; }
 function computedText(el, k) {
   const v = el.animated?.(el, k).get(k) ?? el.smilCss?.get(k) ?? (el.smil?.has(k) ? shapeStyle(el, k) : null) ?? hStyle(el.id, k) ?? (el.ns === SVG ? shapeStyle(el, k) : null);
   if (/^(?:transition|animation)-/.test(k)) return computedMotion(k, v);

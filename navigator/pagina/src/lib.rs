@@ -35,6 +35,7 @@ pub mod medii;
 pub mod comprimare;
 pub mod cripto;
 mod sha2;
+mod socoteli;
 mod stil;
 pub mod sunet;
 mod traseu;

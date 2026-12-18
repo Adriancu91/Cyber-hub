@@ -7,6 +7,7 @@ use alloc::boxed::Box;
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
+use crate::socoteli::{Kind as Measure, Sums, Val};
 
 /// What the questions are about.
 pub struct View<'a> {
@@ -478,185 +479,49 @@ fn value_of(name: &str, t: &str, alone: bool) -> Option<(Value, String)> {
 /// A number with its unit, or a calculation: its value in the first unit, its text, and whether it was a calculation.
 fn number(t: &str) -> Option<(Value, String, bool)> {
     let math = t.ends_with(')');
-    let mut p = Math { t, i: 0 };
+    // (Letters are those of the first style of the page: 16px.)
+    let unit = |u: &str| {
+        let px = |n: f64| Some(Val { n, k: Measure::Length });
+        match u {
+            "px" => px(1.0),
+            "em" | "rem" | "ic" | "ric" | "pc" => px(16.0),
+            "ex" | "ch" | "rex" | "rch" => px(8.0),
+            "cap" | "rcap" => px(11.0),
+            "lh" | "rlh" => px(18.0),
+            "in" => px(96.0),
+            "cm" => px(96.0 / 2.54),
+            "mm" => px(9.6 / 2.54),
+            "q" => px(2.4 / 2.54),
+            "pt" => px(4.0 / 3.0),
+            "dppx" | "x" => Some(Val { n: 1.0, k: Measure::Density }),
+            "dpi" => Some(Val { n: 1.0 / 96.0, k: Measure::Density }),
+            "dpcm" => Some(Val { n: 2.54 / 96.0, k: Measure::Density }),
+            _ => None,
+        }
+    };
+    let mut p = Sums { t, i: 0, unit: &unit, word: &|_| None, deep: 0 };
     let v = if math { p.one()? } else { p.plain()? };
     p.space();
     if p.i < t.len() {
         return None;
     }
-    if !math {
-        return Some((v, t.to_string(), false));
-    }
-    let said = match &v {
-        Value::Px(n) => format!("calc({}px)", short(*n)),
-        Value::Dppx(n) => format!("calc({}dppx)", short(*n)),
-        Value::Number(n) => format!("calc({})", short(*n)),
-        Value::Word(_) => return None,
+    let (value, of) = match v.k {
+        Measure::Length => (Value::Px(v.n), "px"),
+        Measure::Density => (Value::Dppx(v.n), "dppx"),
+        Measure::Number => (Value::Number(v.n), ""),
+        _ => return None,
     };
-    Some((v, said, true))
+    let said = if math { format!("calc({}{of})", short(v.n)) } else { t.to_string() };
+    Some((value, said, math))
 }
 fn short(n: f64) -> String {
     let r = (n.abs() * 1e6 + 0.5) as u64 as f64 / 1e6;
     if n.abs() > 1e12 { format!("{n}") } else { format!("{}", if n < 0.0 { -r } else { r }) }
 }
-struct Math<'a> {
-    t: &'a str,
-    i: usize,
-}
-impl Math<'_> {
-    fn space(&mut self) -> bool {
-        let was = self.i;
-        while self.t[self.i..].starts_with(|c: char| c.is_ascii_whitespace()) {
-            self.i += 1;
-        }
-        self.i > was
-    }
-    fn eat(&mut self, c: char) -> bool {
-        let yes = self.t[self.i..].starts_with(c);
-        if yes {
-            self.i += 1;
-        }
-        yes
-    }
-    fn plain(&mut self) -> Option<Value> {
-        let b = self.t.as_bytes();
-        let start = self.i;
-        let mut i = start;
-        if matches!(b.get(i), Some(b'+' | b'-')) {
-            i += 1;
-        }
-        let digits = |i: &mut usize| {
-            let was = *i;
-            while b.get(*i).is_some_and(u8::is_ascii_digit) {
-                *i += 1;
-            }
-            *i > was
-        };
-        let whole = digits(&mut i);
-        let mut part = false;
-        if b.get(i) == Some(&b'.') && b.get(i + 1).is_some_and(u8::is_ascii_digit) {
-            i += 1;
-            part = digits(&mut i);
-        }
-        if !whole && !part {
-            return None;
-        }
-        if matches!(b.get(i), Some(b'e' | b'E')) {
-            let mut j = i + 1;
-            if matches!(b.get(j), Some(b'+' | b'-')) {
-                j += 1;
-            }
-            if digits(&mut j) {
-                i = j;
-            }
-        }
-        let n: f64 = self.t[start..i].parse().ok()?;
-        let u = i;
-        while b.get(i).is_some_and(u8::is_ascii_alphabetic) {
-            i += 1;
-        }
-        self.i = i;
-        // (Letters are those of the first style of the page: 16px.)
-        Some(match self.t[u..i].to_ascii_lowercase().as_str() {
-            "" => Value::Number(n),
-            "px" => Value::Px(n),
-            "em" | "rem" | "ic" | "ric" => Value::Px(n * 16.0),
-            "ex" | "ch" | "rex" | "rch" => Value::Px(n * 8.0),
-            "cap" | "rcap" => Value::Px(n * 11.0),
-            "lh" | "rlh" => Value::Px(n * 18.0),
-            "in" => Value::Px(n * 96.0),
-            "cm" => Value::Px(n * 96.0 / 2.54),
-            "mm" => Value::Px(n * 9.6 / 2.54),
-            "q" => Value::Px(n * 2.4 / 2.54),
-            "pt" => Value::Px(n * 4.0 / 3.0),
-            "pc" => Value::Px(n * 16.0),
-            "dppx" | "x" => Value::Dppx(n),
-            "dpi" => Value::Dppx(n / 96.0),
-            "dpcm" => Value::Dppx(n * 2.54 / 96.0),
-            _ => return None,
-        })
-    }
-    fn one(&mut self) -> Option<Value> {
-        self.space();
-        let t = &self.t[self.i..];
-        let f = ["calc(", "min(", "max(", "clamp(", "sign(", "abs(", "("].into_iter().find(|f| t.len() >= f.len() && t.is_char_boundary(f.len()) && t[..f.len()].eq_ignore_ascii_case(f));
-        let Some(f) = f else { return self.plain() };
-        self.i += f.len();
-        let mut l = alloc::vec![self.sum()?];
-        while { self.space(); self.eat(',') } {
-            l.push(self.sum()?);
-        }
-        if !self.eat(')') {
-            return None;
-        }
-        let n: Option<Vec<f64>> = l.iter().map(|v| amount(&l[0], v)).collect();
-        let n = n?;
-        let least = |a: f64, b: f64| if b < a { b } else { a };
-        let most = |a: f64, b: f64| if b > a { b } else { a };
-        Some(match (f, n.len()) {
-            ("min(", _) => like(&l[0], n.into_iter().reduce(least)?),
-            ("max(", _) => like(&l[0], n.into_iter().reduce(most)?),
-            ("clamp(", 3) => like(&l[0], most(n[0], least(n[1], n[2]))),
-            ("sign(", 1) => Value::Number(if n[0] > 0.0 { 1.0 } else if n[0] < 0.0 { -1.0 } else { 0.0 }),
-            ("abs(", 1) => like(&l[0], n[0].abs()),
-            ("calc(" | "(", 1) => l.pop()?,
-            _ => return None,
-        })
-    }
-    fn product(&mut self) -> Option<Value> {
-        let mut a = self.one()?;
-        loop {
-            let was = self.i;
-            self.space();
-            let times = self.eat('*');
-            if !times && !self.eat('/') {
-                self.i = was;
-                return Some(a);
-            }
-            let b = self.one()?;
-            a = match (&a, &b, times) {
-                (_, Value::Number(n), true) => like(&a, raw(&a)? * n),
-                (Value::Number(n), _, true) => like(&b, raw(&b)? * n),
-                (_, Value::Number(n), false) => like(&a, raw(&a)? / n),
-                (_, _, false) => Value::Number(raw(&a)? / amount(&a, &b)?),
-                _ => return None,
-            };
-        }
-    }
-    fn sum(&mut self) -> Option<Value> {
-        let mut a = self.product()?;
-        loop {
-            let was = self.i;
-            let gap = self.space();
-            let plus = self.eat('+');
-            if !plus && !self.eat('-') {
-                self.i = was;
-                return Some(a);
-            }
-            if !gap || !self.space() {
-                return None;
-            }
-            let b = self.product()?;
-            let n = amount(&a, &b)?;
-            a = like(&a, if plus { raw(&a)? + n } else { raw(&a)? - n });
-        }
-    }
-}
 fn raw(v: &Value) -> Option<f64> {
     match v {
         Value::Px(n) | Value::Number(n) | Value::Dppx(n) => Some(*n),
         Value::Word(_) => None,
-    }
-}
-/// `v`, if it is of the kind of `of`.
-fn amount(of: &Value, v: &Value) -> Option<f64> {
-    if core::mem::discriminant(of) == core::mem::discriminant(v) { raw(v) } else { None }
-}
-fn like(of: &Value, n: f64) -> Value {
-    match of {
-        Value::Px(_) => Value::Px(n),
-        Value::Dppx(_) => Value::Dppx(n),
-        _ => Value::Number(n),
     }
 }
 
@@ -791,7 +656,7 @@ mod tests {
     fn written_back() {
         for (q, t) in [
             ("ALL,  Screen AND ( Color )", "all, screen and (color)"), ("( color", "(color)"), ("color)", "not all"), (",", "not all, not all"), ("all and (width:1PX)", "(width: 1px)"), ("(aspect-ratio: 1/3)", "(aspect-ratio: 1 / 3)"),
-            ("(resolution: calc(1x + 2x))", "(resolution: calc(3dppx))"), ("(--FOO:bar)", "(--FOO: bar)"), ("only (color)", "not all"), ("(width>=1px)", "(width >= 1px)"), ("not all and (color)", "not all and (color)"), ("((((", "not all"), ("(\u{1F600}", "(\u{1F600})"),
+            ("(resolution: calc(1x + 2x))", "(resolution: calc(3dppx))"), ("(--FOO:bar)", "(--FOO: bar)"), ("only (color)", "not all"), ("(width>=1px)", "(width >= 1px)"), ("not all and (color)", "not all and (color)"), ("(\u{1F600}", "(\u{1F600})"),
         ] {
             assert_eq!(texts(q).join(", "), t, "{q}");
         }

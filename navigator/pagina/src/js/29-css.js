@@ -614,17 +614,37 @@ function cssUrl(t) {
   const m = /^url\(\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([^\s"'()]*))\s*\)$/is.exec(t);
   return m === null ? t : `url(${cssString((m[1] ?? m[2] ?? m[3]).replace(/\\([^0-9a-f\n])/gi, '$1'))})`;
 }
+/** What only the page can work out: sizes of letters and windows, places among siblings, variables. */
+const NEEDS_PAGE = /\d(?:r?(?:em|ex|ch|cap|ic|lh)|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max))\b|sibling-|(?:var|attr|env|if|random)\(/;
 /** A colour as it is read back, or null. */
 function cssColor(t) {
   const l = lower(t);
   if (l === 'currentcolor' || l === 'transparent' || SYSTEM_COLORS.has(l)) return l;
-  if (COLOR_FN.test(l) && HAS_MATH.test(l) && !HAS_VAR.test(l)) { const i = l.indexOf('('), m = mathInside(l.slice(i + 1, l.endsWith(')') ? -1 : undefined), true); if (m === null) return null; if (!HAS_MATH.test(m)) return cssColor(`${l.slice(0, i + 1)}${m})`); }
+  const made = /^(?:color-mix|light-dark|contrast-color|alpha)\(|^[a-z]+\(\s*from\s/.test(l);
+  if (!made && COLOR_FN.test(l) && HAS_MATH.test(l) && !HAS_VAR.test(l)) { const i = l.indexOf('('), m = mathInside(l.slice(i + 1, l.endsWith(')') ? -1 : undefined), true); if (m === null) return null; if (!HAS_MATH.test(m)) return cssColor(`${l.slice(0, i + 1)}${m})`); }
   if (!COLOR_FN.test(l) && l[0] !== '#' && !/^[a-z]+$/.test(l)) return null;
   const c = hCColor(l, 0, 0, 0, 1);
-  if (c === null) return COLOR_FN.test(l) && !/^(?:rgba?|hsla?|hwb)\((?!from\b)/.test(l) ? tidyCss(l) : MATH.test(l.slice(l.indexOf('(') + 1)) || /calc|var|none/.test(l) ? tidyCss(l) : null;
+  if (c === null ? made && NEEDS_PAGE.test(l) : made) return madeColor(l);
+  if (c === null) return NEEDS_PAGE.test(l) || l.startsWith('device-cmyk(') ? tidyCss(l) : null;
   if (/^[a-z]+$/.test(l)) return l;
   const text = c[c.length - 1];
   return text[0] === '#' ? `rgb(${[1, 3, 5].map((i) => parseInt(text.slice(i, i + 2), 16)).join(', ')})` : text;
+}
+/** A colour made from others, as it is written back: what it is made from in its short form. */
+function madeColor(l) {
+  const i = l.indexOf('('), name = l.slice(0, i).replace(/^(rgb|hsl)a$/, '$1'), parts = cssParts(l.slice(i + 1, l.endsWith(')') ? -1 : undefined)) ?? [], own = (t) => cssColor(t) ?? tidyCss(t);
+  const said = (t) => { const [k, x] = cssPart(t); return k === 'num' || k === 'pct' || k === 'angle' ? x : own(t); };
+  if (name === 'color-mix') {
+    const list = layersOf(parts) ?? [], how = list[0]?.[0] === 'in' ? list.shift().slice(1) : [];
+    if (how[1] === 'shorter') how.length = 1;
+    if (how[0] === 'xyz') how[0] = 'xyz-d65';
+    const all = list.map((x) => (x.length < 2 ? [own(x[0]), null] : cssPart(x[0])[0] === 'pct' || /^calc/.test(x[0]) ? [own(x[1]), x[0]] : [own(x[0]), x[1]]));
+    const plain = all.every((x) => x[1] === null || !x[1].includes('(')), sum = all.reduce((a, x) => a + (x[1] === null ? 0 : parseFloat(x[1])), 0), open = all.filter((x) => x[1] === null).length;
+    if (plain && open > 0 && open < all.length) for (const x of all) x[1] ??= `${cssNumber(`${Math.max(0, 100 - sum) / open}`)}%`;
+    if (plain && all.length === 2 && all.every((x) => parseFloat(x[1]) === 50)) for (const x of all) x[1] = null;
+    return `color-mix(${how.length && how.join(' ') !== 'oklab' ? `in ${how.join(' ')}, ` : ''}${all.map(([c, p]) => (p === null ? c : `${c} ${p.includes('(') ? tidyCss(p) : cssPart(p)[1]}`)).join(', ')})`;
+  }
+  return `${name}(${parts.map((t) => (t === ',' || t === '/' ? t : said(t))).join(' ').replace(/ ,/g, ',')})`;
 }
 /** One kind of spaces, after every comma one. */
 function tidyCss(t) {
