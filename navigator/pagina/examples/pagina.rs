@@ -1,6 +1,6 @@
 //! Opens an HTML file with its scripts and prints what they log: `cargo run --release --example pagina -- file.html`.
 //! `FONT=file.ttf` gives letters to `<canvas>` (for the usual families). `INTRARE=1`: the boxes have places, and the page may press keys itself
-//! (`__intrare.key('down', 'a', 'KeyA')`), to try editors and menus. `AUDE=1`: at the end, the page as a reader for the blind gets it.
+//! (`__intrare.key('down', 'a', 'KeyA')`), to try editors and menus. `URL=http://…`: where the page says it is. `AUDE=1`: at the end, the page as a reader for the blind gets it.
 #[path = "comun/litere.rs"]
 mod litere;
 
@@ -16,7 +16,7 @@ fn main() {
         let file = std::env::args().nth(1).expect("an HTML file");
         let text = std::fs::read_to_string(&file).expect("readable");
         let mut tree = Arbore::new(true);
-        tree.world.url = format!("file://{}", std::fs::canonicalize(&file).unwrap().display());
+        tree.world.url = std::env::var("URL").unwrap_or_else(|_| format!("file://{}", std::fs::canonicalize(&file).unwrap().display()));
         tree.world.now_ms = Some(now);
         tree.world.styled = std::env::var_os("NUD").is_none();
         let input = std::env::var_os("INTRARE").is_some();
@@ -49,8 +49,16 @@ fn main() {
             page.enable_test_input();
         }
         page.load();
+        let mut drawn = None;
         while let Some(ms) = page.next_timer() {
-            std::thread::sleep(std::time::Duration::from_secs_f64(ms / 1000.0));
+            // (A frame is drawn after the page has changed, as on a screen of 60 Hz.)
+            let changed = drawn != Some(page.page().version()) && page.may_paint();
+            std::thread::sleep(std::time::Duration::from_secs_f64((if changed { ms.min(16.0) } else { ms }) / 1000.0));
+            if changed {
+                page.before_paint();
+                page.painted(true);
+                drawn = Some(page.page().version());
+            }
             page.run_timer();
             for l in page.page_mut().world.lines.drain(..) {
                 println!("{l}");

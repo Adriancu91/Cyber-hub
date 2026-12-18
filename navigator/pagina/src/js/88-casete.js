@@ -408,6 +408,7 @@ function clipBox(s) {
 }
 /** Turned so that only its edge could be seen. */
 const edgeOn = (s) => /\brotate[xy]\(\s*-?(?:90|270)deg\s*\)/i.test(hStyle(s.id, 'transform') ?? '');
+const skipsInside = (s, c) => (s.local === 'details' && s.ns === HTML && hAttr(s.id, 'open') === null && firstSummary(s.self) !== c.self) || hStyle(s.id, 'content-visibility') === 'hidden';
 /** "Compute the intersection": what is seen of `t` in the root (`root` = element state, document state or null), as [x, y, w, h] from the
  *  corner of the window of the root's page, with how far the page of `t` is from it; null = nothing. */
 function seenPart(t, root, base, inner, start = boxOf(t)) {
@@ -415,9 +416,10 @@ function seenPart(t, root, base, inner, start = boxOf(t)) {
   const own_ = docState(t);
   let r = start, from = t, d = own_, dx = 0, dy = 0, position = hStyle(t.id, 'position');
   for (let depth = 0; depth <= MAX_FRAME_DEPTH; depth++) {
-    for (let n = shownParent(from); n; n = shownParent(n)) {
+    for (let c = from, n = shownParent(from); n; c = n, n = shownParent(n)) {
       if (n.k !== ELEMENT) continue;
-      if (edgeOn(n)) return null;
+      // (What a closed `<details>` keeps is measured, but nobody sees it.)
+      if (edgeOn(n) || skipsInside(n, c)) return null;
       const clip = clipBox(n);
       if (clip !== undefined) { r = cutRect(r, clip); if (!r) return null; }
       if (position === 'fixed') break;

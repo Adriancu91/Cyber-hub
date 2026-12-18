@@ -104,11 +104,12 @@ function keepPast(s, kind, data) {
   const p = (s.past ??= { back: [], on: [], kind: '', at: 0, now: null }), now = hNow(), v = s.raw ?? s.self.value;
   // A script has written something else: what was before is not ours to give back.
   if (p.now !== null && p.now !== v) p.back.length = 0;
-  const word = kind === 'insertText' && data !== ' ' ? 'letters' : '';
-  if (!(word !== '' && p.kind === word && p.now === v && now - p.at < 2000)) { p.back.push([v, selectionOf(s).slice()]); if (p.back.length > 200) p.back.shift(); }
+  // (Letters typed one after the other go back together; what a script puts in by a command goes back by itself.)
+  const [from, to] = selectionOf(s), word = kind === 'insertText' && data !== ' ' && from === to && typeof data === 'string' && data.length === letters(data, 0, false) ? 'letters' : '';
+  if (!(word !== '' && p.kind === word && p.now === v && p.end === from && now - p.at < 2000)) { p.back.push([v, selectionOf(s).slice()]); if (p.back.length > 200) p.back.shift(); }
   p.on.length = 0; p.kind = word; p.at = now;
 }
-const keptPast = (s) => { if (s.past) s.past.now = s.raw ?? s.self.value; };
+const keptPast = (s) => { if (s.past) { s.past.now = s.raw ?? s.self.value; s.past.end = selectionOf(s)[0]; } };
 /** Ctrl+Z, Ctrl+Y in a field. True = something was taken back. */
 function travelField(s, again) {
   const p = s.past, v = s.raw ?? s.self.value;

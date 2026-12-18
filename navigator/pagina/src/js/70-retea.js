@@ -474,6 +474,8 @@ function bodyMembers(C, typeOf) {
     let bytes;
     // (The bytes do not go through a promise: a page that has changed `Object.prototype` could see them.)
     if (stream) await new Promise((ok, no) => readWhole(stream, (b) => { bytes = b; ok(); }, no)); else bytes = s.body.bytes;
+    // ("Fully read": what comes next is a task of its own, after everything that already waits for the answer itself.)
+    if (!S(win).dead) await new Promise((ok) => { addTimer(ok, 0, false, []); });
     if (s.body.error) throw s.body.error;
     return make(bytes, s);
   };

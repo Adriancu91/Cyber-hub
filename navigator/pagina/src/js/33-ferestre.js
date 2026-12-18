@@ -234,6 +234,8 @@ function closeDialog(s, result, source) {
   if (hAttr(s.id, 'open') === null) return;
   beforeToggle(s, 'open', 'closed', source);
   if (hAttr(s.id, 'open') === null) return;
+  // (`close` is of what the user does, which goes before: the others do it like this too.)
+  addTimer(() => dispatch(s, s.self, makeEvent(Event, 'close')), 0, false, []);
   queueToggle(s, 'open', 'closed', source, 'dialogToggling');
   s.byMethod = true;
   dropAttr(s, null, 'open');
@@ -245,7 +247,6 @@ function closeDialog(s, result, source) {
   s.focusBefore = null;
   const a = d.active, inside = a && shownInside(s, a);
   if (back && connected(back)) { if (modal || inside) focusElement(back, d); } else if (inside) focusElement(null, d);
-  addTimer(() => dispatch(s, s.self, makeEvent(Event, 'close')), 0, false, []);
 }
 /** A dialog that is open because of its attribute: it may close by itself too (`closedby`). */
 function dialogArrived(s) { if (s.ns !== HTML || hAttr(s.id, 'open') === null || !connected(s)) return; const l = (docState(s).dialogs ??= []); if (l.includes(s)) return; X.openUsed = true; s.openedAt = ++opened_; l.push(s); }
