@@ -1,13 +1,12 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-18 21:29 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-18 22:00 (ceasul OS-ului) · tura 16 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-18 21:29, acum)
-**Acum ruleaza:** lista automata, pasul 3 din 3. Programul kronos testeaza modelul salvat la pasul 66474 pe 3 seturi de validare. Nu exista inca rezultate (pierdere, viteza).
-**Calculatorul** e pornit de 21 de secunde. Memorie folosita ~451 MiB, libera ~130 GB. Temperatura nu apare in date.
-**Discuri si retea:** stick-ul, discul SATA si discul NVMe sunt vazute. Reteaua merge la 100 Mb/s si a primit adresa.
-**Oprirea de urgenta** e activa, cu limita de 2 ore. Nu e nicio lucrare in /usb/lucrari.
-**Abateri:** nu exista erori sau avertismente. Placa de retea a semnalat ca un pas de pornire nu s-a confirmat ("LAN_INIT_DONE nu a venit"), dar legatura functioneaza. Cititorul de carduri gol a fost sarit; asta e normal.
+## Rezumatul lui Claude (2026-12-18 22:00, acum)
+Ruleaza ultimul pas din lista automata (3 din 3): verificarea modelului de la pasul 66474 pe 3 seturi de validare. Testul inca nu s-a terminat, iar pierderile si viteza nu apar inca.
+Calculatorul e pornit de aproximativ 32 de minute. Memoria e aproape toata libera: ~130 GB libera, ~505 MB folosita. Temperatura nu e raportata.
+Reteaua merge: legatura activa la 100 Mb/s, 1572 de pachete trimise si 3827 primite. Nu e nicio lucrare in asteptare.
+In jurnal nu sunt erori. Programul gh-ia a cerut cheia de GitHub (lucru obisnuit), iar un proces s-a incheiat normal (codul 0).
 
 ## Abateri noi
 - niciuna
@@ -15,17 +14,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 20.86 s
+pornit de 1910.71 s
 $ mem
-memorie: libera 130296 MiB, folosita 462180 KiB (heap 27902 / 31808 KiB)
+memorie: libera 130242 MiB, folosita 517068 KiB (heap 26824 / 31808 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 42, primite 48
+  pachete trimise 1572, primite 3827
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000010, RDT 0000000f, TDH 0000000a, TDT 0000000a (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000013, RDT 00000012, TDH 00000004, TDT 00000004 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261218-2128.txt); ultimul rand pornit: [3/3] run kronos --model /disk/antrenare/punct-513/model_513_pas_66474.kgr --examen /usb/antrenare/validare/1/validare_curata.txt --examen /usb/antrenare/validare/2/validare_curata.txt --examen /usb/antrenare/validare/3/validare_curata.txt
@@ -33,9 +32,9 @@ in lucru (/usb/auto/raport-20261218-2128.txt); ultimul rand pornit: [3/3] run kr
 
 ## Ultimele randuri importante din jurnal
 ```
-[  14.930] INFO  net: arp primit: cerere de la x.x.x.x (xx:xx:xx:xx:xx:xx) pentru x.x.x.x
-[  16.920] INFO  net: arp primit: cerere de la x.x.x.x (xx:xx:xx:xx:xx:xx) pentru x.x.x.x
-[  18.640] INFO  drepturi: agent a cerut /usb/github.token
-[  18.810] INFO  mem_map: 383157 KiB la 0x100000000000 (187 pagini de 2 MiB, 46 de 4 KiB)
-[  20.340] INFO  drepturi: agent a cerut /usb/claude.cheie
+[1573.280] INFO  proces: firul 24 a iesit cu codul 0
+[1693.500] INFO  drepturi: gh-ia a cerut /usb/github.token
+[1693.960] INFO  proces: firul 25 a iesit cu codul 0
+[1814.190] INFO  drepturi: gh-ia a cerut /usb/github.token
+[1814.630] INFO  proces: firul 26 a iesit cu codul 0
 ```
