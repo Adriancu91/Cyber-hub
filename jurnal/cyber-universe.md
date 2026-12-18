@@ -314,3 +314,5 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-18 21:27 · noaptea 2 din 7 citită: fișierul mic al procesorului are ultimul pas (66 474), deci predarea P6-534 și-a făcut treaba pe placă; verdictul e al Cyber-GPU.
 - 2026-12-18 23:07 · C-203 preluată; coada din hub primește o listă întreagă ca un singur rând (P6-549, `cc2afbf`), cu modelul ultimei antrenări găsit singur; QEMU 11 / 11, cerere de probă scurtă.
 - 2026-12-18 23:07 · lista combinată a centrului (nota, apoi antrenarea) confirmată cu `ceas 90`; unită `wip/tuf-banc-ssd` (P6-TUF-116), bancul rulat și aici.
+- 2026-12-19 01:12 · C-203 p. 3: actualizarea din OS, semnată, ca rând al cozii (P6-550, `e5cf37ac`), QEMU 5 / 5; reparate trei cauze pentru care actualizarea n-ar fi mers pe workstation. Așteaptă cheia lui Adrian.
+- 2026-12-19 01:12 · roșul bancului TUF pe `5ea9e6b` citit: două teste pe aceeași imagine de disc, nu codul; scenariul trece în sesiune.
