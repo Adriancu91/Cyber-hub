@@ -1,1 +1,1 @@
-liber · terminat 2026-12-18 05:49 · următorul pas: CI 765 și rularea de noapte; Release-ul de noapte → GATA DE TEST
+ocupat · început 2026-12-18 06:36 · sarcina: unirea lui wip/tuf-email-stea (P6-TUF-109, steaua în e-mail), P6-536 · estimat gata: 08:36
