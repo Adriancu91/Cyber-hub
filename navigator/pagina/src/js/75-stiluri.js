@@ -240,7 +240,7 @@ function makeRule([head, body], sheet, parent, place = '') {
   if (name === 'keyframes') {
     const n = /^(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|(\S+))$/.exec(rest);
     if (n === null || body === null || (n[3] !== undefined && keyframesName(n[3]) !== n[3])) return null;
-    s.name = n[1] ?? n[2] ?? n[3]; s.head = `@keyframes ${keyframesName(s.name)}`; is(CSSKeyframesRule); inside('keyframes');
+    s.name = n[1] ?? n[2] ?? n[3]; if (s.name === '') return null; s.head = `@keyframes ${keyframesName(s.name)}`; is(CSSKeyframesRule); inside('keyframes');
     return s;
   }
   if (name === 'charset' || name === 'invalid') return null;
@@ -403,6 +403,7 @@ const readable = (s) => { if (s.foreign) fail('SecurityError', 'The sheet belong
 function sheetChanged(s) {
   if (!s) return;
   rulesIn(s);
+  s.stamp = (s.stamp ?? 0) + 1;
   if (s.above) { sheetChanged(s.above); return; }
   const text = () => (s.disabled ? '' : s.rules.map((r) => ruleText(r, true)).join('\n'));
   if (s.owner) { s.owner.sheetSent = true; hSheet(s.owner.id, text()); } else for (const root of s.users) adoptedChanged(root);

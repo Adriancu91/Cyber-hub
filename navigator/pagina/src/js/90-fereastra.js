@@ -34,7 +34,7 @@ function addTimer(f, delay, repeat, args, nested = 0) {
   return id;
 }
 // X.plan: a binary heap with the moments of the timers; those of deleted timers are dropped when they reach the top.
-const sooner = (a, b) => a.at < b.at || (a.at === b.at && a.t.id < b.t.id);
+const sooner = (a, b) => a.at < b.at || (a.at === b.at && (a.t.first === b.t.first ? a.t.id < b.t.id : a.t.first === true));
 function planTimer(at, t) {
   const h = X.plan, x = { at, t };
   let i = h.length;

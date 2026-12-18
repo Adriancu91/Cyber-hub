@@ -691,7 +691,9 @@ function setStyle(s, k, value, p) {
   if (s.descriptors && !KNOWN_CSS.has(k) && DESCRIPTORS.has(k)) { const x = anyValue(k, v); if (x !== null) { styleMap(s).set(k, [x, false]); writeStyle(s); } return; }
   if (declare(styleMap(s), k, v, p === 'important')) writeStyle(s);
 }
-const styleValue = (s, k) => (s.computed ? (s.pseudo === null ? computedValue(s.computed, k) : pseudoValue(s, k)) : declaredValue(styleMap(s), k));
+const styleValue = (s, k) => { if (!s.computed) return declaredValue(styleMap(s), k); styleMoves(docState(s.computed)); return s.pseudo === null ? computedValue(s.computed, k) : pseudoValue(s, k); };
+/** Transitions and animations of the style sheets begin when a style is looked at (89-miscari.js). */
+const styleMoves = (d) => { if (!X.motionless && d.view) S(d.view).api.styleMoves?.(); };
 /** A pseudo-element as it is asked for: `::before`, null = that of the element itself, '' = there is no such thing. */
 function pseudoName(t) {
   if (t === null || t === undefined) return null;
@@ -704,6 +706,8 @@ function pseudoName(t) {
 /** The value for a pseudo-element; the page engine says it, or there is none. */
 function pseudoValue(s, k) {
   if (s.pseudo === '') return '';
+  const moved = s.computed.pseudoMoves?.(s.computed, k, s.pseudo).get(k);
+  if (moved !== undefined) return moved;
   const ask = (p) => hPseudoStyle(s.computed.id, s.pseudo, p), v = ask(k);
   if (v !== null) return v;
   const x = SHORTHANDS.get(k);
@@ -713,12 +717,19 @@ function pseudoValue(s, k) {
 }
 function computedValue(el, k) {
   const v = el.animated?.(el, k).get(k) ?? el.smilCss?.get(k) ?? (el.smil?.has(k) ? shapeStyle(el, k) : null) ?? hStyle(el.id, k) ?? (el.ns === SVG ? shapeStyle(el, k) : null);
-  if (v !== null && v !== undefined) return v;
+  if (/^(?:transition|animation)-/.test(k)) return computedMotion(k, v);
+  if (v !== null && v !== undefined) return k === 'transform' && el.animated !== undefined && v !== 'none' ? matrixText(el, v) : v;
   // A shorthand is put together from its longhands.
   const s = SHORTHANDS.get(k);
   if (s === undefined) return '';
-  const l = s.parts.map((p) => hStyle(el.id, p) ?? INITIAL.get(p) ?? '');
+  const l = s.parts.map((p) => (/^(?:transition|animation)$/.test(k) ? computedMotion(p, hStyle(el.id, p)) : el.animated?.(el, p).get(p) ?? hStyle(el.id, p) ?? INITIAL.get(p) ?? ''));
   return l.includes('') ? '' : s.write(l);
+}
+/** What an animation makes of `transform`, as one matrix; percentages are of the box. */
+function matrixText(el, v) {
+  const r = v.includes('%') ? [parseFloat(hStyle(el.id, 'width')) || 0, parseFloat(hStyle(el.id, 'height')) || 0] : null;
+  const px = (t, i) => t.replace(/([+-]?[\d.]+)%/g, (_, n) => `${+n * r[i] / 100}px`), plain = r === null ? v : v.replace(/(translate(?:3d|x|y)?)\(([^()]*(?:\([^()]*\)[^()]*)*)\)/gi, (_, f, a) => `${f}(${a.split(',').map((x, i) => px(x, /y$/i.test(f) ? 1 : Math.min(i, 1))).join(',')})`);
+  try { return `${new win.DOMMatrix(plain.replace(/calc\(([+-]?[\d.]+)px \+ ([+-]?[\d.]+)px\)/g, (_, a, b) => `${+a + +b}px`))}`; } catch { return v; }
 }
 idl(CSSStyleDeclaration);
 oDefine(CSSStyleDeclaration.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true });
