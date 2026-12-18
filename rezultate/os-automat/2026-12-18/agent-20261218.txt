@@ -315,3 +315,27 @@ Calculatorul merge de circa 5 ore si 37 de minute. Memorie: aproximativ 5 GB fol
 **Oprirea de urgenta** e activa, cu limita de 2 ore. Nu e nicio lucrare in /usb/lucrari.
 **Abateri:** nu exista erori sau avertismente. Placa de retea a semnalat ca un pas de pornire nu s-a confirmat ("LAN_INIT_DONE nu a venit"), dar legatura functioneaza. Cititorul de carduri gol a fost sarit; asta e normal.
 
+2026-12-18 21:39 tura 6
+**Acum ruleaza** lista automata, la pasul 3 din 3: verifica modelul 513 (salvat la pasul 66474) pe cele 3 seturi de validare. Rezultatul nu a aparut inca.
+
+**Cifre:** calculatorul e pornit de aproximativ 11 minute. Memoria e aproape toata libera (circa 127 GiB liberi, circa 505 MiB folositi). Nu ruleaza nicio antrenare. Viteza, pierderile si temperatura nu apar in date.
+
+**Retea:** conectat la 100 Mb/s, 640 de pachete trimise si 1187 primite.
+
+**Jurnal:** nicio eroare sau avertisment. Programul gh-ia a cerut acces la tokenul GitHub (doar informare), iar firul 16 s-a inchis normal (cod 0).
+
+2026-12-18 21:50 tura 11
+**Acum ruleaza:** lista automata, pasul 3 din 3. Se testeaza modelul 513 (salvat la pasul 66474) pe cele 3 seturi de validare. Testul nu s-a terminat inca.
+
+**Calculatorul:** pornit de circa 21 de minute. Memorie libera: circa 127 GB, folosita: circa 505 MB. Reteaua merge (100 Mb/s). Nu sunt lucrari in asteptare.
+
+**Jurnal:** programul gh-ia a cerut acces la cheia GitHub de pe stick. Un proces s-a incheiat normal (cod 0). Nu sunt erori sau avertismente.
+
+**Lipsesc:** viteza, pierderile si temperatura nu apar in datele primite.
+
+2026-12-18 22:00 tura 16
+Ruleaza ultimul pas din lista automata (3 din 3): verificarea modelului de la pasul 66474 pe 3 seturi de validare. Testul inca nu s-a terminat, iar pierderile si viteza nu apar inca.
+Calculatorul e pornit de aproximativ 32 de minute. Memoria e aproape toata libera: ~130 GB libera, ~505 MB folosita. Temperatura nu e raportata.
+Reteaua merge: legatura activa la 100 Mb/s, 1572 de pachete trimise si 3827 primite. Nu e nicio lucrare in asteptare.
+In jurnal nu sunt erori. Programul gh-ia a cerut cheia de GitHub (lucru obisnuit), iar un proces s-a incheiat normal (codul 0).
+
