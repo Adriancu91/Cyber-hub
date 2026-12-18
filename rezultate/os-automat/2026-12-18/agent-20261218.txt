@@ -1,0 +1,9 @@
+2026-12-18 15:39 tura 1
+**Acum ruleaza:** lista automata, pasul 5 din 6: testul pe placa (antrenare cu 72.819 pasi). Testul abia a pornit, deci nu exista inca cifre de pasi, viteza sau pierderi. Temperatura nu apare in date.
+
+**Calculatorul:** pornit de 29 de secunde. Memoria e aproape toata libera: ~130.600 MiB liberi, ~145 MiB folositi.
+
+**Retea:** conectata la 100 Mb/s, adresa primita. Oprirea de urgenta e activa, cu limita de 7 ore.
+
+**Abateri:** nicio eroare sau avertisment. La pornirea placii de retea a lipsit un semnal de confirmare (LAN_INIT_DONE), dar legatura functioneaza. Cititorul de carduri e gol, asta nu e o eroare.
+
