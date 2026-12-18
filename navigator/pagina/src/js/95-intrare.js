@@ -385,7 +385,7 @@ function keyDefault(s, self, key) {
   }
   const arrow = key.startsWith('Arrow');
   if (s.local === 'select' && s.ns === HTML && (key === ' ' || key === 'F4' || (held.altKey && arrow))) { pressList(self); return; }
-  if (arrow && arrowKey(s, key)) return;
+  if ((arrow || SLIDES.has(key)) && arrowKey(s, key)) return;
   if ((arrow || key === 'Home' || key === 'End') && s.ns === HTML && (s.local === 'textarea' || (s.local === 'input' && TEXT_TYPES.has(inputType(s)))) && !isDisabled(s)) { caretGoes(s, key); return; }
   if (s.local === 'select' && s.ns === HTML && key.length === 1 && key !== ' ' && !isDisabled(s)) { typeLine(s, key); return; }
   if (!isEditable(s)) return;

@@ -31,7 +31,7 @@ function scrolled(id) {
 
 const mediaLists = [];
 /** (How it is read and answered: medii.rs.) */
-const matchesMedia = (text) => { const [w, h] = hViewport(); return hMediaMatches(text, w, h, screen.width, screen.height, 1, S(win).dead || fullElement(topDocument(S(document))) === null ? 'browser' : 'fullscreen', X.onPaper ? 'print' : 'screen'); };
+const matchesMedia = (text) => { const [w, h] = hViewport(); return hMediaMatches(text, w, h, screen.width, screen.height, hFull('ratio'), S(win).dead || fullElement(topDocument(S(document))) === null ? 'browser' : 'fullscreen', X.onPaper ? 'print' : 'screen'); };
 class MediaQueryList extends EventTarget {
   constructor() { illegal(); }
   get media() { return S(this).media; }

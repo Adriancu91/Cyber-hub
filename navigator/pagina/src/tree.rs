@@ -583,6 +583,11 @@ pub trait Pagina {
     fn share(&mut self, _title: &str, _text: &str, _url: &str, _files: u32) -> bool {
         false
     }
+    /// How many points of the screen make one `px`, with what the user has enlarged: 1, 1.25, 2 … (`devicePixelRatio`; pages take larger
+    /// pictures by it). When it changes: `Page::resized`.
+    fn pixel_ratio(&self) -> f64 {
+        1.0
+    }
     /// The page wants something that the user chooses from a list of yours (he has pressed the field, or a script did it for him
     /// after a press). Show it and go on; what came of it: `Page::chose_files`, `chose_options`, `chose_value`. `false` = there is
     /// no such list here.

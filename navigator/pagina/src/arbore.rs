@@ -77,6 +77,8 @@ pub struct World {
     /// What the user answers, in order (no more answers = "Cancel"), and what he was asked.
     pub answers: alloc::collections::VecDeque<String>,
     pub asked: Vec<String>,
+    /// `Pagina::pixel_ratio`; 0 = 1.
+    pub ratio: f64,
     /// Sites may have service workers.
     pub services: bool,
     /// Asked for by `Clear-Site-Data`: address, cookies, for which pages the answers remembered.
@@ -611,6 +613,9 @@ impl Pagina for Arbore {
     }
     fn share(&mut self, _title: &str, _text: &str, _url: &str, _files: u32) -> bool {
         true
+    }
+    fn pixel_ratio(&self) -> f64 {
+        if self.world.ratio > 0.0 { self.world.ratio } else { 1.0 }
     }
     fn ask_permission(&mut self, origin: &str, name: &str) -> bool {
         self.world.asked.push(format!("{origin} {name}"));

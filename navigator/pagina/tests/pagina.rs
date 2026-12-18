@@ -2602,3 +2602,46 @@ fn a_canvas_for_a_worker() {
         assert_eq!(p.canvas(c).map(|(w, h, d)| (w, h, d[3])), Some((2, 2, [255, 0, 0, 255])));
     });
 }
+
+#[test]
+fn sliders() {
+    run(|| {
+        let mut p = laid("<style>body{margin:0} input{display:block;margin:0;border:0;padding:0;width:216px;height:20px}</style><input type=range id=a min=0 max=1000 step=10><input type=range id=b disabled><script>for (const t of ['input', 'change']) addEventListener(t, (e) => console.log(t, e.target.value))</script>");
+        let (a, b) = (by_id(&p, "a"), by_id(&p, "b"));
+        p.mouse("down", Some(a), 108.0, 5.0, 0);
+        p.mouse("move", Some(a), 158.0, 5.0, 0);
+        p.mouse("move", Some(a), 900.0, 5.0, 0);
+        p.mouse("up", Some(a), 900.0, 5.0, 0);
+        p.mouse("down", Some(b), 10.0, 25.0, 0);
+        p.mouse("up", Some(b), 10.0, 25.0, 0);
+        assert_eq!(lines(&mut p), ["input 750", "input 1000", "change 1000"]);
+        let _ = p.run_script("a.focus()", "");
+        press(&mut p, &["PageDown", "Home", "ArrowUp"]);
+        assert_eq!(lines(&mut p), ["input 900", "change 900", "input 0", "change 0", "input 10", "change 10"]);
+    });
+}
+
+#[test]
+fn a_page_made_larger() {
+    run(|| {
+        let mut p = styled("<script>const q = matchMedia('(min-resolution: 1.5dppx)'); q.onchange = () => console.log(q.matches, devicePixelRatio); console.log(q.matches, devicePixelRatio)</script>");
+        p.page_mut().world.ratio = 2.0;
+        p.resized();
+        assert_eq!(lines(&mut p), ["false 1", "true 2"]);
+    });
+}
+
+#[test]
+fn keys_for_music() {
+    run(|| {
+        let mut p = styled(
+            "<p id=p></p><script>navigator.mediaSession.setActionHandler('nexttrack', (d) => console.log('mai departe', d.action)); navigator.mediaSession.setActionHandler('seekto', (d) => console.log(d.seekTime))</script>",
+        );
+        assert!(p.music_key("nexttrack", 0.0));
+        assert!(p.music_key("seekto", 12.5));
+        assert!(!p.music_key("play", 0.0));
+        let n = by_id(&p, "p");
+        p.film(n, "play", 0.0);
+        assert_eq!(lines(&mut p), ["mai departe nexttrack", "12.5"]);
+    });
+}

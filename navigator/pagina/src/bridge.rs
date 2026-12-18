@@ -1378,6 +1378,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                     p.keep_awake(flag(a, 1));
                     V::Undefined
                 }
+                "ratio" => V::Number(p.pixel_ratio()),
                 "picker" | "ask" | "print" | "letter" | "pip?" | "pip" | "unnotify" | "badge" | "front" | "password" | "privacy" | "askPermission" => ask(p, a),
                 "share" => V::Bool(p.share(text(a, 1), text(a, 2), text(a, 3), num(a, 4) as u32)),
                 "highlights" => {
@@ -2917,6 +2918,23 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn notice(&mut self, origin: &str, title: &str, tag: &str, action: &str, closed: bool) -> bool {
         self.engine.new_task();
         let r = self.hook("notice", &[s(origin), s(title), s(tag), s(if closed { "close" } else { "click" }), s(action)]);
+        self.settle();
+        r == V::Bool(true)
+    }
+
+    /// The user presses a button of the controls that you draw for a film or a sound (`controls`): "play", "pause", "seek" (to `n` seconds),
+    /// "volume" (0 … 1), "mute" (1 = silent), "rate". Whether it goes on, its time and loudness: `Pagina::media_state`.
+    pub fn film(&mut self, el: Node, what: &str, n: f64) {
+        self.engine.new_task();
+        self.hook("film", &[V::Number(el as f64), s(what), V::Number(n)]);
+        self.settle();
+    }
+
+    /// A key of the keyboard for music, or a button of the system: "play", "pause", "stop", "nexttrack", "previoustrack", "seekforward",
+    /// "seekbackward" (by `n` seconds, 0 = the usual), "seekto". False = nothing here plays.
+    pub fn music_key(&mut self, action: &str, n: f64) -> bool {
+        self.engine.new_task();
+        let r = self.hook("musicKey", &[s(action), V::Number(n)]);
         self.settle();
         r == V::Bool(true)
     }

@@ -593,6 +593,13 @@ function arrowKey(s, key) {
   }
   if (s.local !== 'input') return false;
   const type = inputType(s);
+  if (SLIDES.has(key)) {
+    if (type !== 'range') return false;
+    const k = numericOf(s), low = lowest(s, k), high = Math.max(low, highest(s, k)), old = s.self.value, at = k.read(old), n = key === 'Home' ? low : key === 'End' ? high : at + (key === 'PageUp' ? 1 : -1) * (high - low) / 10;
+    setFieldValue(s, k.write(Math.min(high, Math.max(low, n))));
+    if (s.self.value !== old) tellChange(s);
+    return true;
+  }
   if (type === 'radio') {
     const g = radioGroup(s).filter((o) => !isDisabled(o)), i = g.indexOf(s), o = g[(i + (key === 'ArrowUp' || key === 'ArrowLeft' ? -1 : 1) + g.length) % g.length];
     if (o && o !== s) { focusElement(o); o.self.scrollIntoView({ block: 'nearest', inline: 'nearest' }); clickElement(o, null); }

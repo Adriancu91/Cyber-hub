@@ -35,7 +35,13 @@ function wordAround(t, i) {
 const pickSpan = (s, fixed, to) => setSelection(s, Math.min(fixed, to), Math.max(fixed, to), to < fixed ? 'backward' : fixed === to ? 'none' : 'forward');
 /** The mouse over a field (`pickText`). True = it was for it. */
 function pickField(kind, target, x, y, count) {
-  if (kind === 'up') { const was = picking.field !== undefined; picking.field = undefined; return was; }
+  if (kind === 'up') {
+    const was = picking.field !== undefined, slid = picking.slide;
+    picking.field = undefined; picking.slide = undefined;
+    if (slid !== undefined) valueChosen(slid, fieldValue(slid), true);
+    return was || slid !== undefined;
+  }
+  if (kind === 'move' && picking.slide !== undefined) { if (connected(picking.slide)) valueChosen(picking.slide, slideTo(picking.slide, x, y), false); return true; }
   if (kind === 'move') {
     const f = picking.field;
     if (f === undefined) return false;
@@ -44,6 +50,7 @@ function pickField(kind, target, x, y, count) {
   }
   picking.field = undefined;
   const s = S(target);
+  if (s.k === ELEMENT && s.ns === HTML && s.local === 'input' && inputType(s) === 'range' && !isDisabled(s)) { picking.slide = s; valueChosen(s, slideTo(s, x, y), false); return true; }
   if (!isTextField(s)) return false;
   const i = letterAt(s, x, y), t = fieldText(s);
   if (count === 2) { const [a, b] = wordAround(t, i); setSelection(s, a, b, 'forward'); return true; }
@@ -56,6 +63,15 @@ function pickField(kind, target, x, y, count) {
 }
 /** Is this place in what is selected in the field (so that a press may drag it)? */
 const pressedInside = (s, x, y) => { const [a, b] = selectionOf(s); if (a === b) return false; const i = letterAt(s, x, y); return i >= a && i <= b; };
+
+// ---- what slides (`<input type=range>`)
+
+/** The value at this place of the window. The button that is held is as wide as the box is high, at most 16 (as ours are drawn). */
+function slideTo(s, x, y) {
+  const d = docState(s), [dx, dy] = frameOf(d) ? frameShift(d) : [0, 0], [bx, by, w, h] = innerBox(s, 'padding'), k = numericOf(s), low = lowest(s, k), high = Math.max(low, highest(s, k));
+  const upright = h > w, long = upright ? h : w, thumb = Math.min(16, upright ? w : h), at = upright ? by + h - (y - dy) : hStyle(s.id, 'direction') === 'rtl' ? bx + w - (x - dx) : x - dx - bx;
+  return k.write(low + Math.min(1, Math.max(0, (at - thumb / 2) / Math.max(1, long - thumb))) * (high - low));
+}
 
 // ---- the keys that move
 
@@ -125,6 +141,7 @@ function middleClick(target) {
 
 // ---- what the page engine wants to know
 
+const SLIDES = new Set(['Home', 'End', 'PageUp', 'PageDown']);
 const MOVES = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End']);
 /** Does the page do something with this key by itself (so that the browser does not scroll, nor search …)? */
 function keyTaken(key) {
@@ -139,7 +156,7 @@ function keyTaken(key) {
   if (key === 'Enter') return hasActivation(s) || s.local === 'input';
   if (key === ' ') return ['button', 'summary', 'select', 'input'].includes(s.local);
   if (s.local === 'select') return key.length === 1 || key === 'ArrowUp' || key === 'ArrowDown';
-  return s.local === 'input' && key.startsWith('Arrow') && ['radio', 'range', 'number'].includes(inputType(s));
+  return s.local === 'input' && ((key.startsWith('Arrow') && ['radio', 'range', 'number'].includes(inputType(s))) || (inputType(s) === 'range' && SLIDES.has(key)));
 }
 /** What is selected: [in a field?, node, place, node, place, from its end?, written in?]; null = nothing. */
 function selectedNow() {
@@ -151,3 +168,41 @@ function selectedNow() {
   return r.sc === r.ec && r.so === r.eo && !host ? null : [false, r.sc, r.so, r.ec, r.eo, !!sel.backward, host];
 }
 if (!frame) hOn('selected', () => selectedNow()?.map(Number).join(' ') ?? '');
+
+// ---- the buttons of a film, and those of the keyboard for music
+
+/** What the user does with the controls that the page engine draws, or with the keys for music. */
+function filmDoes(s, what, n) {
+  if (!isMedia(s)) return false;
+  const { self } = s;
+  switch (what) {
+    case 'play': self.play().catch(() => {}); return true;
+    case 'pause': self.pause(); return true;
+    case 'seek': if (Number.isFinite(n)) self.currentTime = n; return true;
+    case 'volume': self.volume = Math.min(1, Math.max(0, n)); if (n > 0 && self.muted) self.muted = false; return true;
+    case 'mute': self.muted = n > 0; return true;
+    case 'rate': if (n >= 0.0625 && n <= 16) self.playbackRate = n; return true;
+    default: return false;
+  }
+}
+S(win).api.musicKey = (action, n) => {
+  const h = S(win.navigator.mediaSession).handlers.get(action);
+  if (h !== undefined) { try { h({ action, ...(action === 'seekto' ? { seekTime: n, fastSeek: false } : action.startsWith('seek') ? { seekOffset: n || 10 } : {}) }); } catch (x) { reportException(x, homeOf(h)); } return true; }
+  const all = hByTags(S(document).id, MEDIA_PARTS).map((id) => S(wrap(id))).filter((s) => isMedia(s) && s.media && s.media.ready > 0), on = all.find((s) => !s.media.paused) ?? (X.lastFilm && connected(X.lastFilm) && all.includes(X.lastFilm) ? X.lastFilm : all[0]);
+  if (on === undefined) return false;
+  if (!on.media.paused) X.lastFilm = on;
+  const at = on.self.currentTime;
+  switch (action) {
+    case 'play': case 'pause': return filmDoes(on, action, 0);
+    case 'stop': return filmDoes(on, 'pause', 0);
+    case 'seekforward': return filmDoes(on, 'seek', at + (n || 10));
+    case 'seekbackward': return filmDoes(on, 'seek', Math.max(0, at - (n || 10)));
+    case 'seekto': return filmDoes(on, 'seek', n);
+    default: return false;
+  }
+};
+if (!frame) {
+  hOn('film', byUser((node, what, n) => filmDoes(S(wrap(node)), what, n)));
+  // (The page that has something to play; the one in front first.)
+  hOn('musicKey', byUser((action, n) => { for (const w of [...X.windows]) if (!S(w).dead && S(w).api.musicKey(action, n)) return true; return false; }));
+}
