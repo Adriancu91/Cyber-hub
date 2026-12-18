@@ -468,6 +468,12 @@ pub trait Pagina {
     fn catch_mouse(&mut self, _on: bool, _raw: bool) -> bool {
         false
     }
+    /// What the user (or the system) prefers, for `matchMedia`: `prefers-color-scheme` → `dark`, `prefers-reduced-motion` → `reduce`,
+    /// `prefers-contrast`, `pointer`, `hover`… (the words are those of Media Queries). `None` = the usual answer. When something
+    /// changes: `Page::resized`. The same for your own sheets: `medii::matches`.
+    fn media_word(&self, _feature: &str) -> Option<String> {
+        None
+    }
     /// What the user has said about a permission ("geolocation", "notifications", "camera" …) for a site: 0 = no, 1 = he is to be
     /// asked, 2 = yes. When it changes: `Page::permissions_changed`.
     fn permission(&self, _origin: &str, _name: &str) -> u8 {

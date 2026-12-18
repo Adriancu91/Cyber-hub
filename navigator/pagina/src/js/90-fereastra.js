@@ -616,6 +616,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
       const now = hNow(), id = pageTimer(addTimer(f, X.early === undefined ? (Math.floor(now / 16) + 1) * 16 - now : 0, false, [])), t = timers.get(id), n = ++lastFrame;
       t.at = X.early ?? Math.round(t.at); t.frame = true; unseenFrame(t); if (t.at !== Infinity) planTimer(t.at, t);
       frames.set(n, id);
+      if (X.sized?.size) sizesSoon();
       lookSoon();
       if (frames.size > 100) for (const [k, v] of frames) if (!timers.has(v)) frames.delete(k);
       return n;

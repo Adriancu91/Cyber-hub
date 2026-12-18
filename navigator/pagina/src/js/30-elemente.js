@@ -715,14 +715,16 @@ function pseudoValue(s, k) {
   const l = x.parts.map((p) => ask(p) ?? '');
   return l.includes('') ? '' : x.write(l);
 }
-function computedValue(el, k) {
+/** (What the page engine leaves as a calculation is worked out here.) */
+function computedValue(el, k) { const v = computedText(el, k); return typeof v === 'string' && v.includes('(') && !k.startsWith('--') && HAS_MATH.test(v) ? mathInside(v, true, SHORTHANDS.has(k) ? '' : k) ?? v : v; }
+function computedText(el, k) {
   const v = el.animated?.(el, k).get(k) ?? el.smilCss?.get(k) ?? (el.smil?.has(k) ? shapeStyle(el, k) : null) ?? hStyle(el.id, k) ?? (el.ns === SVG ? shapeStyle(el, k) : null);
   if (/^(?:transition|animation)-/.test(k)) return computedMotion(k, v);
   if (v !== null && v !== undefined) return k === 'transform' && el.animated !== undefined && v !== 'none' ? matrixText(el, v) : v;
   // A shorthand is put together from its longhands.
   const s = SHORTHANDS.get(k);
   if (s === undefined) return '';
-  const l = s.parts.map((p) => (/^(?:transition|animation)$/.test(k) ? computedMotion(p, hStyle(el.id, p)) : el.animated?.(el, p).get(p) ?? hStyle(el.id, p) ?? INITIAL.get(p) ?? ''));
+  const l = s.parts.map((p) => (/^(?:transition|animation)$/.test(k) ? computedMotion(p, hStyle(el.id, p)) : el.animated?.(el, p).get(p) ?? hStyle(el.id, p) ?? INITIAL.get(p) ?? '')).map((x, i) => (x.includes('(') && HAS_MATH.test(x) ? mathInside(x, true, s.parts[i]) ?? x : x));
   return l.includes('') ? '' : s.write(l);
 }
 /** What an animation makes of `transform`, as one matrix; percentages are of the box. */

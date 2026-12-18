@@ -169,7 +169,7 @@ class CSSNumericValue extends CSSStyleValue {
   static parse(cssText) {
     if (arguments.length < 1) few(1, arguments.length);
     const l = cssParts(usv(cssText)), n = l === null || l.length !== 1 ? null : readNumber(l[0]);
-    if (n === null || n === undefined) fail('SyntaxError', `'${str(cssText)}' is not a number`);
+    if (n === null || n === undefined || hasCall(n)) fail('SyntaxError', `'${str(cssText)}' is not a number`);
     return numObj(n);
   }
 }
@@ -219,6 +219,8 @@ const FACES = { unit: CSSUnitValue, sum: CSSMathSum, product: CSSMathProduct, mi
 /** The object of a node, always the same. */
 const numObj = (n) => n.self ?? faced(oCreate(FACES[n.num].prototype), n);
 
+/** Functions as `sin()` have no object of their own. */
+const hasCall = (n) => n.num === 'fn' || (n.l?.some(hasCall) ?? false);
 const negated = (n) => (n.num === 'negate' ? n.l[0] : n.num === 'unit' ? unitNode(-n.v, n.u) : { num: 'negate', l: [n] });
 function inverted(n) {
   if (n.num === 'invert') return n.l[0];
@@ -383,7 +385,7 @@ function readTransform(t) {
     const m = /^([a-z0-9]+)\((.*)\)$/is.exec(p);
     if (m === null) return null;
     const f = lower(m[1]), args = (layersOf(cssParts(m[2]) ?? []) ?? []).map((x) => (x.length === 1 ? x[0] : ''));
-    const l = f === 'perspective' && lower(args[0] ?? '') === 'none' ? [keyword('none')] : args.map((x) => { const n = readNumber(x); return n ? numObj(n) : null; });
+    const l = f === 'perspective' && lower(args[0] ?? '') === 'none' ? [keyword('none')] : args.map((x) => { const n = readNumber(x); return n && !hasCall(n) ? numObj(n) : null; });
     if (l.length === 0 || l.includes(null)) return null;
     const zero = () => px(0), none = () => numObj(unitNode(0, 'deg'));
     // (A bare 0 is a length, or an angle.)
@@ -422,7 +424,7 @@ class CSSColorValue extends CSSStyleValue {
     if (l === 'currentcolor' || SYSTEM_COLORS.has(l)) return keyword(l);
     const m = /^(hsl|hwb|lab|lch|oklab|oklch)a?\((?!\s*from\b)(.*)\)$/is.exec(t);
     if (m !== null) {
-      const p = (cssParts(m[2]) ?? []).filter((x) => x !== ',' && x !== '/').map((x) => (lower(x) === 'none' ? keyword('none') : readNumber(x))), C = INKS[lower(m[1])];
+      const p = (cssParts(m[2]) ?? []).filter((x) => x !== ',' && x !== '/').map((x) => (lower(x) === 'none' ? keyword('none') : readNumber(x))).map((x) => (x && x.num !== undefined && hasCall(x) ? null : x)), C = INKS[lower(m[1])];
       const part = (x, i) => { if (x === undefined) return 1; if (x === null) wrong(); if (x.num === undefined) return x; if (x.num !== 'unit' || x.u !== 'number') return numObj(x); const kind = i < 3 ? C.kinds[i] : PERCENT; return kind === ANGLE || (i === 0 && C === INKS.hwb) ? numObj(unitNode(x.v, 'deg')) : kind === PERCENT ? x.v * (i < 3 && !C.unit ? 0.01 : 1) : x.v; };
       if (p.length === 3 || p.length === 4) return new C.C(...p.map(part));
     }
@@ -489,8 +491,8 @@ function reify(k, t, computed) {
   if (type === 'url' || type === 'image') return IMAGES.has(k) ? valueOf(CSSImageValue, { text, property: k }) : plainValue(k, t);
   if (type === 'fn' || type === 'colorfn' || type === 'string') return plainValue(k, t);
   let n = readNumber(parts[0]);
-  if (n === null || n === undefined) return plainValue(k, t);
-  if (computed) { n = inRange(k, w, foldNode(n)); if (k === 'letter-spacing' && n.v === 0 && n.u === 'px') return keyword('normal'); }
+  if (n === null || n === undefined || (!computed && hasCall(n))) return plainValue(k, t);
+  if (computed) { n = inGrammar(k, w, foldNode(n)); if (k === 'letter-spacing' && n.v === 0 && n.u === 'px') return keyword('normal'); if (hasCall(n)) return plainValue(k, t); }
   return numObj(n);
 }
 /** Computed values of more than one part. */
@@ -499,19 +501,6 @@ const SEVERAL = /^border-image-(?:outset|slice|width|repeat)$|-radius$|^(?:colum
 const UNTYPED = /^(?:counter-\w+ (?!none$)|grid-(?:row|column)-(?:start|end) \d|offset-rotate reverse|scroll-snap-align |transition-property (?!none$|all$)|vertical-align |marker )/;
 const WORD_NUMBERS = { 'width thin': '1px', 'width medium': '3px', 'width thick': '5px', 'font-weight normal': '400', 'font-weight bold': '700', 'word-spacing normal': '0px' };
 const computedTransform = (t) => t.replace(/[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?(?:cm|mm|q|in|pt|pc|rad|grad|turn)\b/gi, (x) => numText(foldNode(readNumber(x))));
-/** A computed number as its property takes it. */
-function inRange(k, w, n) {
-  if (n.num !== 'unit' || !w) return n;
-  if (n.u === 'percent' && /opacity$|^shape-image-threshold$/.test(k)) n = unitNode(n.v / 100, 'number');
-  const word = numberWords(n), least = word.every((x) => !w.has(x)) && word.some((x) => w.has(`${x}+`));
-  if (least && n.v < 0) n = unitNode(0, n.u);
-  if (n.u === 'number' && /^stroke-(?:dash|width)/.test(k)) n = unitNode(n.v, 'px');
-  if (n.u === 'number') {
-    if (/opacity$|^shape-image-threshold$/.test(k)) n = unitNode(Math.min(1, Math.max(0, n.v)), 'number');
-    if (!w.has('num') && !w.has('num+') && (w.has('int') || w.has('int+'))) n = unitNode(Math.max(w.has('int') ? -Infinity : 1, Math.floor(n.v + 0.5)), 'number');
-  }
-  return n;
-}
 const isLayered = (k) => (grammarOf(k)?.list === true && !/^(?:anchor-|timeline-scope|will-change|transition-property)/.test(k)) || LAYERED.has(k);
 const LAYERED = new Set('box-shadow font-family mask-image mask-mode mask-position mask-size mask-repeat mask-origin mask-clip mask-composite animation-timeline'.split(' '));
 function reifyAll(k, t, computed = false) {
