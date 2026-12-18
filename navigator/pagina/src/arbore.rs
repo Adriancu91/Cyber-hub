@@ -319,6 +319,7 @@ impl Arbore {
         (a.items, a.styles) = (self.items.clone(), self.styles.clone());
         (a.world.view, a.world.window) = (self.world.view, self.world.window);
         a.world.styled = true;
+        a.styles.anew();
         a.styles.still = true;
         a.styles.animated.clear();
         Box::new(a)

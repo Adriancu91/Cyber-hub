@@ -406,6 +406,13 @@ impl Styles {
         }
         l
     }
+    /// Forgets what was remembered of another moment.
+    pub fn anew(&mut self) {
+        self.lists.clear();
+        self.kept.clear();
+        self.found.clear();
+        self.fresh = false;
+    }
     /// The sheets of this tree are read again only if something has changed since the last question.
     pub fn keep<P: Pagina>(&mut self, p: &P, el: Node, version: u64) {
         let now = (version, p.viewport());
