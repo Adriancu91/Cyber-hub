@@ -6,7 +6,7 @@
 - **E-mailul e unit în `main` până la atașamentul deschis cu tastele 1–9** (P6-TUF-113, unit de OS, plus P6-541 „capcanele”).
   Așteaptă unirea: `wip/tuf-email-clic` (`bd9708f`, cu `main` adus la zi): **un clic pe rândul atașamentului** îl deschide
   (și după al nouălea). Tot acolo: `email-deschide-capcane` așteaptă fereastra `.eml` închisă; altfel `test_elf`
-  pica uneori („cadre pierdute după ELF”, 1 din 21 la noi; pe `main` trecea). 21/21 de e-mail + `ajutor` trec.
+  pica uneori („cadre pierdute după ELF”, 1 din 21 la noi; pe `main` trecea). Toate cele 20 de e-mail + `ajutor` trec (21/21).
 - **Discul TUF s-a umplut** (17 dec ~23:00, bucla CI oprită peste noapte): golite cu „da”-ul lui Adrian dosarele de compilare din copiile 4–6 (264 GB liberi); bucla le golește acum singură sub 80 GB liberi.
 - **Pagina de telefon:** butoanele **Starea** și **Repornește** (cu cod de confirmare), probate; releul o servește.
 - **Telecomanda MERGE pe TUF** (16 dec 11:29): Funnel PORNIT, un singur port (al OS-ului); pagina de telefon doar în tailnet.
