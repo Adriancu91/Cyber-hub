@@ -57,7 +57,8 @@ function unplanTimer() {
   }
 }
 /** A timer asked for by the page itself. */
-const pageTimer = (id) => { timers.get(id).page = true; return id; };
+/** (A worker that is closing starts no timer.) */
+const pageTimer = (id) => { const t = timers.get(id); if (t) t.page = true; return id; };
 const handlerArg = (f) => (typeof f === 'function' ? f : str(f));
 /** May this text be run later (`setTimeout('…')`)? */
 const laterStops = (f) => X.policed && typeof f !== 'function' && compileStops(str(f));
