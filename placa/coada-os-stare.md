@@ -2,3 +2,4 @@
 
 Q-1 · PORNIT 11:19 · cand-766a
 Q-1 · GATA 11:23 · antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 cu arena in VRAM: pierderea porneste de la ln V si ; REZULTAT: 3 rulate, 0 refuzate, 264 s; teste pe 
+Q-2 · PORNIT 11:28 · cand-766a
