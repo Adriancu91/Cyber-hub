@@ -1,15 +1,15 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 2026-12-19 00:09 (ora României) · **de:** sesiunea Cyber-GPU 472 (cloud, fără placă) — verdictul nopții 2 din 7
+**Actualizat:** 2026-12-19 06:09 (ora României) · **de:** sesiunea Cyber-GPU 473 (cloud, fără placă) — verdictul nopții 3 din 7
 
 ## Acum
 - **Lanțul implicit** (pe placă, MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Cifra martor** os-630 (lot 6, date
   reale): **70,334 ms pe pas = 43 675 simb/s**. Recordul: doar `placa/record.json`.
-- **Noaptea 2 din 7 (`cand-752b`, 18 dec, MĂSURAT), regula din 15 dec neschimbată: toate răspunsurile sunt DA.** N1 (cel mult 68 °C), N2, N3 (66 474 de pași,
-  oprită la buget), R-S1 (heap +1 MiB), **R-S2 (viteza): 273 736 → 273 095 µs = 997 ‰** (pragul 1 100), R-S3 (282 W după 2 h).
-- **Nopți cu verdict: 2 din 7, amândouă bune.** Registrul și predicțiile pentru nopțile 3–7: `integrare/cyber-gpu/C-198/analiza_C-198_3.8_noptile.md`.
-- Predarea P6-534 (fișierul mic cu rândurile procesorului) e **închisă**: merge pe placă, cele 675 de rânduri sunt toate acolo.
-- CI: verde pe `1260b76`; pe `1796529` pornit, fără rezultat la scrierea stării (~3 ore). Testele atinse au trecut în sesiune.
+- **Noaptea 3 din 7 (`cand-752b`, 18→19 dec, MĂSURAT), regula din 15 dec neschimbată: toate răspunsurile sunt DA.** N1 (cel mult 66 °C), N2, N3 (66 544 de pași,
+  oprită la buget), R-S1 (heap +1 MiB), **R-S2 (viteza): 273 429 → 273 023 µs = 998 ‰** (pragul 1 100), R-S3 (279 W după 2 h).
+- **Nopți cu verdict: 3 din 7, toate bune.** Toate predicțiile scrise pentru noaptea 3 s-au împlinit. Registrul și predicțiile pentru nopțile 4–7:
+  `integrare/cyber-gpu/C-198/analiza_C-198_3.8_noptile.md`. Nota română a nopții 3 o judecă centrul.
+- CI: verde pe `1796529`; pe `06b1f1c` (doar un test nou și documente) pornit, fără rezultat la scrierea stării. Testele atinse au trecut în sesiune.
 
 ## Predări deschise (copii la octet: `integrare/cyber-gpu/C-198/`, `C-201/`)
 | Către | Ce | Nota | Commit | Nou pentru placă | Predicția și regula |
@@ -25,6 +25,6 @@
 Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`, Adam bf16, reglorul, GA106. P7: nefăcut. F7: după mutare.
 
 ## Ce urmează și ce aștept
-- **Noaptea 3** (pornită 18 dec 22:43, gata ~04:30): verdictul în aceeași zi (C-203). Îmi trebuie în hub raportul listei (`raport-….txt`), copiat de centru, și
-  fișierul `…-procesorul-513.txt`, trimis singur de OS. La fel pentru nopțile 4–7; verdictul meu nu ține pe loc rularea următoare.
+- **Noaptea 4** (pornită 19 dec 04:48, gata ~11:10): verdictul în aceeași zi (C-203). Îmi trebuie în hub raportul listei (`raport-….txt`), copiat de centru, și
+  fișierul `…-procesorul-513.txt`, trimis singur de OS. La fel pentru nopțile 5–7; verdictul meu nu ține pe loc rularea următoare.
 - **De la centru:** tag-ul `stabil-2026-12-08` pe `89632df`. **De la OS:** predarea de mai sus. Altă sarcină liberă nu am. **Blocaje:** niciuna la mine.
