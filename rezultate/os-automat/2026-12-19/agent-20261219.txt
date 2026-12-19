@@ -699,3 +699,32 @@ Nu au aparut randuri noi in jurnal, deci nu am date despre pierderi, viteza sau 
 
 **Lucrari** in folderul de lucrari: niciuna.
 
+2026-12-19 12:59 tura 32
+**Ce ruleaza:** lista automata e la pasul 6 din 7, antrenarea „513” (lot de 6 secvente pe pas, 72.819 pasi planificati). Calculatorul e pornit de aproximativ 45 de minute.
+
+**Testul mic (antrenare-mini) a trecut:** 10 pasi terminati pe placa, aproximativ 3,6 ms pe pas pe placa si aproximativ 4,2 ms pe pas intreg. Viteza este de aproximativ 17.700 simboluri pe secunda. Diferentele fata de calculul de control sunt foarte mici (pierdere 0,0000001, greutati 0,0000088).
+
+**De urmarit:** verdictul pentru antrenarea 513 e deocamdata 0. Testul fie nu a trecut, fie nu s-a terminat inca. Nu apare inca nicio valoare de pierdere sau de pasi pentru el.
+
+**Memorie si retea:** sunt folositi aproximativ 767 MiB, iar aproximativ 127 GiB sunt liberi. Reteaua functioneaza la 100 Mb/s. Nu am primit date despre temperatura.
+
+**Alte evenimente:** programul „gh-ia” a cerut fisierul cu cheia GitHub de pe stick. Un fir de lucru s-a incheiat normal (cod 0). Nu apar erori sau avertismente.
+
+2026-12-19 13:09 tura 37
+**Ce ruleaza:** lista automata e la testul 6 din 7, un test pe placa video cu 72819 pasi in total. Raportul se scrie in `/usb/auto/raport-20261219-1214.txt`. Nu ruleaza nicio lucrare separata.
+
+**Calculatorul:** e pornit de circa 56 de minute. Foloseste aproximativ 5,2 GB de memorie si mai are libera cam 122 GB. Reteaua merge (100 Mb/s), fara probleme vizibile.
+
+**Jurnalul:** randurile noi sunt doar scrieri repetate in registrele placii video, toate de tip informativ. Nu apare nicio eroare si niciun avertisment.
+
+**Ce lipseste:** in aceste randuri nu apar pasul curent, viteza, pierderile sau temperatura, deci nu se poate spune cat a avansat testul 6.
+
+2026-12-19 13:20 tura 42
+**Acum ruleaza:** lista automata, la pasul 6 din 7: un test pe placa video programat pentru 72.819 pasi, cu lot de 6. Calculatorul e pornit de aproximativ 66 de minute. In folderul de lucrari nu e nicio lucrare.
+
+**Memorie:** sunt folositi aproximativ 5,2 GB, iar liberi raman aproximativ 122 GB. Reteaua merge, conectata la 100 Mb/s.
+
+**Jurnalul nou:** sunt doar scrieri obisnuite catre placa video, care se repeta la cateva sutimi de secunda. Nu apare nicio eroare si niciun avertisment. Nota "scriere fara recitire" e doar informativa.
+
+**Lipsesc din aceste randuri:** viteza, pierderile, temperatura si pasul la care a ajuns testul. Testul 6 nu s-a terminat inca.
+
