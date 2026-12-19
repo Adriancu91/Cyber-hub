@@ -872,3 +872,36 @@ Nu apar erori sau avertismente, iar testul e inca in desfasurare.
 
 **Lipsesc:** datele nu arata inca pasii parcursi, viteza, pierderile sau temperatura testului. Reteaua merge normal, la 100 Mb/s.
 
+2026-12-19 16:10 tura 122
+**Acum:** lista automata e la pasul 6 din 7, testul placii video (`test-placa`, planificat la 72.819 pasi). Calculatorul e pornit de circa 3 ore si 56 de minute.
+
+**Placa video:** lucreaza la 100%, memoria ei e folosita 70%, la viteza maxima (P0). Consuma in medie circa 278 W din limita de 290 W.
+
+**Incetinire:** placa e franata putin de limita de putere, nu de temperatura. Temperatura nu apare in aceste randuri.
+
+**Memoria calculatorului:** sunt folositi circa 5,2 GB si liberi circa 122 GB. Reteaua merge la 100 Mb/s.
+
+**Lipsesc din aceste randuri:** pasul curent, viteza si pierderile testului.
+
+**Abateri:** nicio eroare si niciun avertisment in jurnal. Testul inca ruleaza.
+
+2026-12-19 16:20 tura 127
+**Ce ruleaza:** lista automata este la testul 6 din 7 (test pe placa video, planificat la 72.819 pasi). Calculatorul e pornit de circa 4 ore si 7 minute. Nu e nicio lucrare separata pornita.
+
+**Cifre:** pasii facuti, viteza, pierderile si temperatura nu apar in datele de acum. Memoria e aproape toata libera (circa 122 GB liberi, circa 5,2 GB folositi).
+
+**Retea:** conectata la 100 Mb/s, pachetele circula normal.
+
+**Jurnal:** placa video primeste aceleasi comenzi in bucla, fara nicio eroare sau avertisment. Testul 6/7 nu s-a terminat inca, iar raportul se scrie in /usb/auto/raport-20261219-1214.txt.
+
+2026-12-19 16:31 tura 132
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, 72819 pasi planificati). Jurnalul nu arata la ce pas a ajuns, viteza sau pierderile. Nu e nicio lucrare separata pornita.
+
+**Placa video:** 67 °C, incarcata 100% (memoria ei 72%), nucleul la 1905 MHz, memoria la 9501 MHz. Consuma 281 W din limita de 290 W.
+
+**Abatere:** placa raporteaza o incetinire cu codul 0x4. Nu e de la temperatura, probabil e legata de consum, care e aproape de limita.
+
+**Calculatorul:** pornit de aproximativ 4 ore si 17 minute. Are libera 122,5 GiB de memorie si foloseste 5,2 GiB. Reteaua merge la 100 Mb/s.
+
+Nu apar erori sau avertismente in jurnal.
+
