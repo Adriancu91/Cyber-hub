@@ -593,6 +593,7 @@ fn one(t: &str) {
     tree.world.touch = true;
     tree.world.passkeys = true;
     tree.world.accounts = true;
+    tree.world.voices = vec![cyber_pagina::Voice { uri: "proba".into(), name: "Proba".into(), lang: "en-US".into() }];
     tree.world.jar = Some(with_jar);
     tree.world.tabs = Some(Vec::new());
     tree.world.all = server();
@@ -627,6 +628,7 @@ fn one(t: &str) {
     let mut open: HashMap<u32, Going> = HashMap::new();
     let mut silent = u32::MAX;
     let mut loads_open = 0;
+    let mut reading: Vec<(u32, f64)> = Vec::new();
     let mut lines_open: HashMap<u32, (fire_ws::Line, Source)> = HashMap::new();
     let mut froms: HashMap<String, Source> = HashMap::new();
     let (mut drawn, mut paint_at) = (None, None);
@@ -732,6 +734,15 @@ fn one(t: &str) {
             if let Some(partition) = cache {
                 with_cache(|c| c.clear_site(&url, &partition));
             }
+        }
+        // (A voice that reads short texts in no time.)
+        for (id, text) in std::mem::take(&mut page.page_mut().world.said).into_iter().filter(|s| s.0 != 0) {
+            page.said(id, "start", 0, 0);
+            reading.push((id, now() + if text.len() > 20 { 500.0 } else { 0.0 }));
+        }
+        let at = now();
+        for (id, _) in reading.extract_if(.., |r| r.1 <= at).collect::<Vec<_>>() {
+            page.said(id, "end", 0, 0);
         }
         let waiting: Vec<Request> = page.page_mut().world.requests.drain(..).collect();
         if !waiting.is_empty() {

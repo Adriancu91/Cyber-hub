@@ -97,6 +97,8 @@ const PRELUDE: &[&str] = &[
     include_str!("js/94-conturi.js"),
     include_str!("js/94-curatare.js"),
     include_str!("js/94-toate.js"),
+    include_str!("js/94-priviri.js"),
+    include_str!("js/94-voce.js"),
     include_str!("js/95-intrare.js"),
     include_str!("js/95-raspunsuri.js"),
     include_str!("js/95-camp.js"),
@@ -338,6 +340,12 @@ fn ask<P: Pagina>(p: &mut P, a: &[V]) -> V {
                 V::Undefined
             }
         },
+        "voices" => V::String(p.voices().iter().map(|v| format!("{}\t{}\t{}", v.uri, v.name, v.lang).replace('\n', " ")).collect::<Vec<_>>().join("\n").into()),
+        "say" => V::Bool(p.say(num(a, 1) as u32, &Saying { text: text(a, 2), lang: text(a, 3), voice: text(a, 4), rate: num(a, 5), pitch: num(a, 6), volume: num(a, 7) })),
+        "hush" => {
+            p.hush(text(a, 1));
+            V::Undefined
+        }
         "focusLeaves" => V::Bool(p.focus_leaves(a.get(1) == Some(&V::Bool(true)))),
         "letter" => node(a, 1).and_then(|el| p.field_hit(el, num(a, 2), num(a, 3))).map_or(V::Null, |i| V::Number(i as f64)),
         "print" => {
@@ -1398,7 +1406,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 }
                 "ratio" => V::Number(p.pixel_ratio()),
                 "touch" => V::Bool(p.has_touch()),
-                "picker" | "ask" | "print" | "letter" | "focusLeaves" | "pip?" | "pip" | "unnotify" | "badge" | "front" | "password" | "privacy" | "askPermission" => ask(p, a),
+                "picker" | "ask" | "print" | "letter" | "voices" | "say" | "hush" | "focusLeaves" | "pip?" | "pip" | "unnotify" | "badge" | "front" | "password" | "privacy" | "askPermission" => ask(p, a),
                 "accounts" => V::Bool(p.accounts()),
                 "askAccount" => {
                     let account = |i: usize| Account { name: text(a, i), email: text(a, i + 1), picture: text(a, i + 2), provider: text(a, i + 3), privacy: text(a, i + 4), terms: text(a, i + 5) };
@@ -3118,6 +3126,21 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn window_has_keys(&mut self, on: bool) {
         self.engine.new_task();
         self.hook("windowHas", &[V::Bool(on)]);
+        self.settle();
+    }
+
+    /// How the reading aloud of a text goes (`Pagina::say`, with its number): `what` = "start", "boundary" (a word begins at `index`,
+    /// `length` long, in UTF-16 units), "end", or "error".
+    pub fn said(&mut self, id: u32, what: &str, index: u32, length: u32) {
+        self.engine.new_task();
+        self.hook("said", &[V::Number(id as f64), s(what), V::Number(index as f64), V::Number(length as f64)]);
+        self.settle();
+    }
+
+    /// `Pagina::voices` gives others now.
+    pub fn voices_changed(&mut self) {
+        self.engine.new_task();
+        self.hook("voicesChanged", &[]);
         self.settle();
     }
 

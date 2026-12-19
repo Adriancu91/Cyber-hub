@@ -321,8 +321,18 @@ const BeforeUnloadEvent = eventClass('BeforeUnloadEvent', Event, []);
 oDefine(BeforeUnloadEvent.prototype, 'returnValue', {
   get() { return S(this).answer ?? ''; }, set(v) { S(this).answer = str(v); }, enumerable: true, configurable: true,
 });
-const DeviceMotionEvent = eventClass('DeviceMotionEvent', Event, []);
-const DeviceOrientationEvent = eventClass('DeviceOrientationEvent', Event, []);
+// (How the machine is held: nothing here can feel it, so the events never come by themselves.)
+const threeOf = (kind, keys) => {
+  const C = { [kind]: class { constructor() { illegal(); } } }[kind];
+  for (const k of keys) oDefine(C.prototype, k, { ...oGetDesc({ get [k]() { return S(this)[k]; } }, k), enumerable: true, configurable: true });
+  idl(C);
+  return (v) => { if (v === null || v === undefined) return null; if (typeof v !== 'object') throw new TypeError('not an object'); const s = {}; for (const k of keys) s[k] = v[k] === undefined || v[k] === null ? null : CONVERT.double(v[k]); return brand(oCreate(C.prototype), s); };
+};
+CONVERT.acceleration = threeOf('DeviceMotionEventAcceleration', ['x', 'y', 'z']);
+CONVERT.rotation = threeOf('DeviceMotionEventRotationRate', ['alpha', 'beta', 'gamma']);
+CONVERT.doubleOrNull = (v) => (v === null ? null : CONVERT.double(v));
+const DeviceMotionEvent = eventClass('DeviceMotionEvent', Event, [['acceleration', 'acceleration', null], ['accelerationIncludingGravity', 'acceleration', null], ['rotationRate', 'rotation', null], ['interval', 'double', 0]]);
+const DeviceOrientationEvent = eventClass('DeviceOrientationEvent', Event, [['alpha', 'doubleOrNull', null], ['beta', 'doubleOrNull', null], ['gamma', 'doubleOrNull', null], ['absolute', 'bool', false]]);
 
 /** document.createEvent: the old names (DOM 4.5). */
 const EVENT_INTERFACES = {
@@ -666,7 +676,8 @@ function setHandler(s, self, name, value) {
   }
   if (h) { h.value = value; return; }
   h = map[name] = { value, listener: null };
-  const type = HANDLER_EVENT[name] ?? name;
+  // (`onend` of a drawing is its `endEvent`; of a voice it is simply `end`.)
+  const type = s.k === undefined && (name === 'begin' || name === 'end' || name === 'repeat') ? name : HANDLER_EVENT[name] ?? name;
   h.listener = { type, name, callback: {}, capture: false, once: false, passive: false, removed: false, handler: (event, e) => {
     const f = handlerValue(s, self, name);
     if (typeof f !== 'function') return;

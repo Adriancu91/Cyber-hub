@@ -457,7 +457,6 @@ class ElementInternals {
   get labels() { const s = insideOf(this); return (s.labels ??= liveList(() => hByTag(hOwner(s.id), 'label').filter((l) => wrap(l).control === s.self))); }
 }
 idl(ElementInternals);
-let ariaInside = false;
 function attachInternals(s) {
   if (s.is !== undefined && s.is !== null) fail('NotSupportedError', 'Not for customized built-in elements');
   const def = registryOf(s)?.names.get(s.local);
@@ -465,9 +464,10 @@ function attachInternals(s) {
   if (def.noInternals) fail('NotSupportedError', 'The class does not want it');
   if (s.internals) fail('NotSupportedError', 'It was already attached');
   if (!s.custom) fail('NotSupportedError', 'The element is not a custom element yet');
-  if (!ariaInside) {
-    // The same names are the defaults of a custom element, without attributes.
-    ariaInside = true;
+  return (s.internals = brand(oCreate(ElementInternals.prototype), { el: s, aria: {} }));
+}
+/** The same names as of the attributes are the defaults of a custom element, without attributes. */
+function ariaInside() {
     for (const [p] of ARIA) newRealm.mix(ElementInternals.prototype, { get [p]() { return S(this).aria[p] ?? null; }, set [p](v) { S(this).aria[p] = strOrNull(v); } });
     for (const [p, attr, many] of ARIA_LINKS) newRealm.mix(ElementInternals.prototype, {
       get [p]() { const s = S(this), l = s.refs?.get(attr); return l === undefined ? null : many ? sameList(s, attr, l) : l; },
@@ -478,6 +478,4 @@ function attachInternals(s) {
         (s.refs ??= new Map()).set(attr, many ? elementsGiven(v) : v);
       },
     });
-  }
-  return (s.internals = brand(oCreate(ElementInternals.prototype), { el: s, aria: {} }));
 }

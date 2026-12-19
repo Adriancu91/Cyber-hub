@@ -477,6 +477,9 @@ function movedTo(e, from, turn = undefined) {
 const noPlugins = (C) => { oDefine(C.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true }); idl(C); return C; };
 const PluginArray = noPlugins(class PluginArray { constructor() { illegal(); } get length() { S(this); return 0; } item() { return null; } namedItem() { return null; } refresh() {} });
 const MimeTypeArray = noPlugins(class MimeTypeArray { constructor() { illegal(); } get length() { S(this); return 0; } item() { return null; } namedItem() { return null; } });
+class Plugin { constructor() { illegal(); } get name() { return S(this).name; } get description() { return S(this).description; } get filename() { return S(this).filename; } get length() { return S(this).types.length; } item(index) { if (arguments.length < 1) few(1, arguments.length); return S(this).types[index >>> 0] ?? null; } namedItem(name) { if (arguments.length < 1) few(1, arguments.length); return S(this).types.find((t) => t.type === str(name)) ?? null; } }
+class MimeType { constructor() { illegal(); } get type() { return S(this).type; } get description() { return S(this).description; } get suffixes() { return S(this).suffixes; } get enabledPlugin() { return S(this).plugin; } }
+oDefine(Plugin.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true }); idl(Plugin); idl(MimeType);
 const SAFE_SCHEMES = new Set('bitcoin cabal dat did dweb ethereum ftp ftps geo hyper im ipfs ipns irc ircs magnet mailto matrix mms news nntp openpgp4fpr sftp sip sms smsto ssb ssh tel urn webcal wtai xmpp'.split(' '));
 /** "Normalize protocol handler parameters": the pages of a site may open links of this kind (`mailto:` in a mail site). */
 function handlerFor(scheme, url) {
@@ -543,7 +546,7 @@ const console = {
   log: print, info: print, warn: print, error: print, debug: print, trace: print, dir: print, dirxml: print, table: print, group: print, groupCollapsed: print, groupEnd() {}, clear() {},
   assert(ok = false, ...a) { if (!ok) print('Assertion failed:', ...a); },
   count(k = 'default') { const n = (counts.get(str(k)) ?? 0) + 1; counts.set(str(k), n); print(`${str(k)}: ${n}`); }, countReset(k = 'default') { counts.delete(str(k)); },
-  time(k = 'default') { clocks.set(str(k), hNow()); }, timeLog(k = 'default') { print(`${str(k)}: ${hNow() - clocks.get(str(k))} ms`); }, timeEnd(k = 'default') { console.timeLog(k); clocks.delete(str(k)); },
+  time(k = 'default') { clocks.set(str(k), hNow()); }, timeStamp() {}, timeLog(k = 'default') { print(`${str(k)}: ${hNow() - clocks.get(str(k))} ms`); }, timeEnd(k = 'default') { console.timeLog(k); clocks.delete(str(k)); },
 };
 oSetProto(console, {});
 oDefine(console, Symbol.toStringTag, { value: 'console', configurable: true });
@@ -853,6 +856,7 @@ function pageState(id, state) {
     fireOn(d.self, 'DOMContentLoaded', { bubbles: true });
     if (w && !S(w).dead) S(w).api.time('domContentLoadedEventEnd');
     if (w && !S(w).dead) addTimer(() => firstFocus(d), 0, false, []);
+    if (w && !S(w).dead && (S(w).listeners?.some((l) => l.type === 'pagereveal'))) beforeFrame(() => S(w).api.revealed());
   }
   else {
     if (w && !S(w).dead) S(w).api.time('domComplete');

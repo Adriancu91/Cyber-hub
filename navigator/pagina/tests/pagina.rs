@@ -1334,7 +1334,7 @@ fn dragging() {
     p.mouse("down", Some(a), 5.0, 5.0, 0);
     p.mouse("move", Some(b), 5.0, 50.0, 0);
     p.key(true, "Escape", "");
-    assert_eq!(lines(&mut p), ["dragstart a none", "pointercancel a ", "dragenter b move", "dragover b move", "true", "dragleave b none", "dragend a none"]);
+    assert_eq!(lines(&mut p), ["dragstart a none", "pointercancel b ", "dragenter b move", "dragover b move", "true", "dragleave b none", "dragend a none"]);
 }
 
 /// Several frames go by.
@@ -3069,5 +3069,156 @@ fn many_documents_with_all() {
     run(|| {
         let mut p = open("<script>let bad = 0; for (let i = 0; i < 300; i++) { const d = new DOMParser().parseFromString('<p id=a>x', 'text/html'); if (d.all || typeof d.all !== 'undefined' || d.all.a.textContent !== 'x') bad++; if (!{} || typeof [] !== 'object') bad++; } console.log(bad);</script>");
         assert_eq!(lines(&mut p), ["0"]);
+    });
+}
+
+fn press_at(p: &mut Page<Arbore>, keys: &[(&str, &str)]) {
+    for (key, code) in keys {
+        p.key(true, key, code);
+        p.key(false, key, code);
+    }
+}
+
+/// What a user does, found by comparing every event with Chromium (`tools/gesturi/`, session 32).
+#[test]
+fn gestures_as_everywhere() {
+    run(|| {
+        let mut p = open(r#"<form id=f><input id=a><input id=b value="doi"></form><form id=g><input id=c></form><label id=l for=b>nume</label><input id=s type=password value=secret>
+            <button id=o disabled><i id=i>x</i></button><select id=m multiple><option>1<option>2<option>3</select><input id=n type=number value=1><input id=r readonly value=link><script>
+            for (const x of document.forms) x.onsubmit = () => { console.log('trimis', x.id); return false; };
+            s.oncopy = () => console.log('copiat'); o.onclick = o.onmousedown = () => console.log('apasat'); i.onclick = () => console.log('copilul');
+            b.onselect = () => console.log('ales', b.selectionStart, b.selectionEnd); n.onbeforeinput = (e) => console.log(e.inputType, e.data);
+            m.onchange = () => console.log([...m.selectedOptions].map((x) => x.text).join('+')); a.focus();</script>"#);
+        // Two fields and no button: Enter sends nothing; one field: it does. Tab selects what is there.
+        press_at(&mut p, &[("Enter", "Enter"), ("Tab", "Tab")]);
+        let (c, l, s, i, m, n, r) = (by_id(&p, "c"), by_id(&p, "l"), by_id(&p, "s"), by_id(&p, "i"), by_id(&p, "m"), by_id(&p, "n"), by_id(&p, "r"));
+        let click = |p: &mut Page<Arbore>, el| for what in ["move", "down", "up"] {
+            p.mouse(what, Some(el), 5.0, 5.0, 0);
+        };
+        click(&mut p, c);
+        press_at(&mut p, &[("Enter", "Enter")]);
+        assert_eq!(lines(&mut p), ["trimis g", "ales 0 3"]);
+        // A press on the name of a field gives it the keys.
+        click(&mut p, l);
+        press_at(&mut p, &[("End", "End"), ("x", "KeyX")]);
+        p.page_mut().world.lines.clear();
+        // What is hidden is not copied; nothing happens on a disabled button, but what is in it hears.
+        click(&mut p, s);
+        p.key(true, "Control", "ControlLeft");
+        press_at(&mut p, &[("a", "KeyA"), ("c", "KeyC")]);
+        p.key(false, "Control", "ControlLeft");
+        click(&mut p, i);
+        assert_eq!(lines(&mut p), ["copilul"]);
+        // Lines of a list, with Shift; the arrows of a number say what they will write.
+        click(&mut p, m);
+        press_at(&mut p, &[("Home", "Home"), ("ArrowDown", "ArrowDown")]);
+        p.key(true, "Shift", "ShiftLeft");
+        press_at(&mut p, &[("ArrowDown", "ArrowDown")]);
+        p.key(false, "Shift", "ShiftLeft");
+        click(&mut p, n);
+        press_at(&mut p, &[("ArrowUp", "ArrowUp")]);
+        assert_eq!(lines(&mut p).iter().filter(|l| !l.is_empty()).map(String::as_str).collect::<Vec<_>>(), ["1", "2", "2+3", "insertText 2"]);
+        // Ctrl+A in a field that is only read.
+        click(&mut p, r);
+        p.key(true, "Control", "ControlLeft");
+        press_at(&mut p, &[("a", "KeyA")]);
+        p.key(false, "Control", "ControlLeft");
+        assert!(matches!(p.selected(), Some(Selected { field: true, start: (_, 0), end: (_, 4), .. })));
+    });
+}
+
+/// Keys: which of two, held down, the keys without letters; deleting at the beginning of a field.
+#[test]
+fn keys_say_everything() {
+    run(|| {
+        let mut p = open("<input id=a value='unu doi'><script>a.focus(); addEventListener('keydown', (e) => console.log(e.key, e.keyCode, e.location, e.repeat)); addEventListener('input', () => console.log(a.value));</script>");
+        for (key, code) in [("F5", "F5"), ("Shift", "ShiftRight"), ("1", "Numpad1"), ("CapsLock", "CapsLock"), ("Insert", "Insert")] {
+            p.key(true, key, code);
+            p.key(false, key, code);
+        }
+        p.key(true, "x", "KeyX");
+        p.key(true, "x", "KeyX");
+        p.key(false, "x", "KeyX");
+        assert_eq!(lines(&mut p), ["F5 116 0 false", "Shift 16 2 false", "1 97 3 false", "1unu doi", "CapsLock 20 0 false", "Insert 45 0 false", "x 88 0 false", "1xunu doi", "x 88 0 true", "1xxunu doi"]);
+        press_at(&mut p, &[("Home", "Home")]);
+        p.key(true, "Control", "ControlLeft");
+        press_at(&mut p, &[("Backspace", "Backspace")]);
+        p.key(false, "Control", "ControlLeft");
+        press_at(&mut p, &[("y", "KeyY")]);
+        assert_eq!(lines(&mut p).last().unwrap(), "y1xxunu doi");
+    });
+}
+
+/// The focus of the window itself, and Tab that goes out of the page and comes back.
+#[test]
+fn focus_of_the_window() {
+    run(|| {
+        let mut p = open("<input id=a><input id=b><script>for (const t of ['focus', 'blur']) { addEventListener(t, (e) => console.log(t, e.target === window ? 'fereastra' : e.target.id, document.hasFocus()), true); } a.focus();</script>");
+        p.window_has_keys(false);
+        p.window_has_keys(true);
+        assert_eq!(lines(&mut p), ["focus a true", "blur a false", "blur fereastra false", "focus fereastra true", "focus a true"]);
+        p.page_mut().world.lines.clear();
+        p.page_mut().world.edge = true;
+        press_at(&mut p, &[("Tab", "Tab"), ("Tab", "Tab")]);
+        p.focus_comes(true);
+        let l = lines(&mut p);
+        assert_eq!(l, ["blur a true", "focus b true", "blur b true", "blur fereastra false", "focus fereastra true", "focus b true"]);
+    });
+}
+
+/// Dates and hours written with the keys, in the order of the user's language.
+#[test]
+fn dates_are_written() {
+    run(|| {
+        let mut p = open("<input id=a type=date><input id=t type=time value=23:59><script>onchange = (e) => console.log(e.target.value || '-', e.target.validity.badInput); a.focus();</script>");
+        let (a, t) = (by_id(&p, "a"), by_id(&p, "t"));
+        assert_eq!(p.date_shown(a), Some(("zz.ll.aaaa".into(), 0, 2)));
+        for d in "1412".chars() {
+            let d = d.to_string();
+            press_at(&mut p, &[(&d, &format!("Digit{d}"))]);
+        }
+        assert_eq!(p.date_shown(a), Some(("14.12.aaaa".into(), 6, 10)));
+        for d in "2026".chars() {
+            let d = d.to_string();
+            press_at(&mut p, &[(&d, &format!("Digit{d}"))]);
+        }
+        press_at(&mut p, &[("ArrowLeft", "ArrowLeft"), ("ArrowUp", "ArrowUp"), ("Backspace", "Backspace")]);
+        assert_eq!(lines(&mut p), ["0002-12-14 false", "0020-12-14 false", "0202-12-14 false", "2026-12-14 false", "2026-01-14 false", "- true"]);
+        // Through the year and the little calendar, to the next field.
+        press_at(&mut p, &[("Tab", "Tab"), ("Tab", "Tab"), ("Tab", "Tab"), ("ArrowUp", "ArrowUp")]);
+        assert_eq!(lines(&mut p), ["00:59 false"]);
+        assert_eq!(p.date_shown(t), Some(("00:59".into(), 0, 2)));
+    });
+}
+
+/// `startViewTransition` changes the page and keeps its promises in order; a text is read aloud by the voices of the page engine.
+#[test]
+fn transitions_and_voices() {
+    run(|| {
+        let mut p = open("<p id=x>1</p><button id=b>citește</button><script>
+            const l = (n) => (v) => console.log(n, v?.name ?? ''), t = document.startViewTransition(async () => { x.textContent = '2'; });
+            console.log(x.textContent, document.activeViewTransition === t);
+            t.updateCallbackDone.then(l('schimbat')); t.ready.then(l('gata')); t.finished.then(() => {
+              console.log(x.textContent, document.activeViewTransition);
+              const a = document.startViewTransition(() => {}), b = document.startViewTransition({ update() {}, types: ['in'] });
+              a.ready.catch(l('oprit')); b.ready.then(() => console.log([...b.types].join()));
+            });
+            b.onclick = () => { const u = new SpeechSynthesisUtterance('Bună ziua'); u.lang = 'ro'; for (const k of ['start', 'end', 'error']) u['on' + k] = (e) => console.log(k, e.error ?? ''); speechSynthesis.speak(u); };
+        </script>");
+        assert_eq!(lines(&mut p), ["1 true", "schimbat ", "gata ", "2 null", "oprit AbortError", "in"].map(String::from));
+        let b = by_id(&p, "b");
+        p.mouse("down", Some(b), 5.0, 5.0, 0);
+        p.mouse("up", Some(b), 5.0, 5.0, 0);
+        p.page_mut().world.lines.clear();
+        assert!(p.page().world.said.is_empty());
+        assert_eq!(lines(&mut p), ["error synthesis-unavailable"]);
+        p.page_mut().world.voices = vec![cyber_pagina::Voice { uri: "ana".into(), name: "Ana".into(), lang: "ro-RO".into() }];
+        p.mouse("down", Some(b), 5.0, 5.0, 0);
+        p.mouse("up", Some(b), 5.0, 5.0, 0);
+        let (id, text) = p.page_mut().world.said.pop().unwrap();
+        assert_eq!(text, "Bună ziua");
+        p.said(id, "start", 0, 0);
+        p.said(id, "end", 0, 0);
+        assert_eq!(lines(&mut p), ["start ", "end "]);
     });
 }

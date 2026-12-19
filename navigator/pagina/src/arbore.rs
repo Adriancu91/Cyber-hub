@@ -69,6 +69,9 @@ pub struct World {
     /// `Some` = scripts and frames are not loaded at once: what was asked waits here (the test answers with `Page::loaded`).
     pub loads: Option<Vec<(u32, String)>>,
     pub lines: Vec<String>,
+    /// The voices that there are, and what was asked to be read (number, text; 0 = "cancel", "pause" …).
+    pub voices: Vec<crate::Voice>,
+    pub said: Vec<(u32, String)>,
     /// Is there something around the page where Tab can go?
     pub edge: bool,
     /// The element that has the whole screen; is the mouse caught?
@@ -679,6 +682,16 @@ impl Pagina for Arbore {
     }
     fn small_window(&mut self, el: Option<Node>, width: f64, height: f64) -> Option<(f64, f64)> {
         el.map(|_| (width / 2.0, height / 2.0))
+    }
+    fn voices(&self) -> Vec<crate::Voice> {
+        self.world.voices.clone()
+    }
+    fn say(&mut self, id: u32, what: &crate::Saying<'_>) -> bool {
+        self.world.said.push((id, String::from(what.text)));
+        true
+    }
+    fn hush(&mut self, what: &str) {
+        self.world.said.push((0, String::from(what)));
     }
     fn focus_leaves(&mut self, _back: bool) -> bool {
         self.world.edge

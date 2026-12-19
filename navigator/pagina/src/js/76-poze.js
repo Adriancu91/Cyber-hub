@@ -278,8 +278,10 @@ mixin([win.HTMLImageElement], {
   get naturalHeight() { return natural(E(this), 'h'); },
   get complete() { const s = E(this), src = hAttr(s.id, 'src'); return hAttr(s.id, 'srcset') === null && (src === '' || (src === null && inPicture(s) === null)) ? true : s.image ? s.image.done : src === null && hAttr(s.id, 'srcset') === null; },
   get currentSrc() { return E(this).image?.url ?? (ALL ? '' : this.src); },
-  decode() {
-    const s = E(this), p = Promise.withResolvers(), no = () => p.reject(notDecoded()), then = s.image;
+  decode() { return imageDecoded(E(this)); },
+});
+function imageDecoded(s) {
+    const p = Promise.withResolvers(), no = () => p.reject(notDecoded()), then = s.image;
     // (What the script has changed until now counts.)
     microtask(() => {
       const im = s.image, d = docState(s);
@@ -287,6 +289,5 @@ mixin([win.HTMLImageElement], {
       else if (im === undefined) { if (ALL || hAttr(s.id, 'src') === null) no(); else (s.image = { done: false, w: 0, h: 0, waiting: [], url: s.self.src }).waiting.push(p); } else if (im.done) { if (im.broken || !im.w) no(); else p.resolve(); } else im.waiting.push(p);
     });
     return p.promise;
-  },
-});
+}
 idl(win.HTMLImageElement, { name: 'HTMLImageElement' });

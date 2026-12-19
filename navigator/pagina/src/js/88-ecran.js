@@ -62,6 +62,7 @@ function matchMedia(q) {
 function resized() {
   if (S(win).dead) return;
   X.version++;
+  S(win).api.viewResized?.();
   fireOn(win, 'resize');
   mediaChanged();
   fireOn(visualViewport, 'resize');
@@ -140,6 +141,7 @@ for (const [prop, attr, many] of ARIA_LINKS) {
     },
   } : { get [prop]() { return elementRef(E(this), attr); }, set [prop](v) { setElementRef(E(this), attr, v); } });
 }
+ariaInside();
 member(Element, {
   checkVisibility(options = undefined) {
     const s = E(this), d = dict(options);

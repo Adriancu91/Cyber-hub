@@ -322,7 +322,7 @@ const selectionOf = (s) => { const v = s.self.value, n = v.length; if (s.value =
 function fieldMoved(s) {
   if (s.moveTold || !connected(s) || !isTextField(s)) return;
   s.moveTold = true;
-  addTimer(() => { s.moveTold = false; if (connected(s)) dispatch(s, s.self, makeEvent(Event, 'selectionchange', { bubbles: true })); if (connected(s) && rootState(s).host) selectionMoved(); }, 0, false, []);
+  addTimer(() => { s.moveTold = false; if (connected(s)) dispatch(s, s.self, makeEvent(Event, 'selectionchange', { bubbles: true })); if (connected(s) && rootState(s).host) { const d = docState(s); dispatch(d, d.self, makeEvent(Event, 'selectionchange', {})); } }, 0, false, []);
 }
 /** `quiet` = the user has moved only the place where he writes: nothing is selected, so there is no `select`. */
 function setSelection(s, a, b, dir, quiet = false) {

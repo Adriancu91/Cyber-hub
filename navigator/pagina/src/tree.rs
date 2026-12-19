@@ -98,6 +98,29 @@ pub enum ParserStop {
     End,
 }
 
+/// A voice that reads aloud (`Pagina::voices`).
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Voice {
+    /// Its name for programs.
+    pub uri: String,
+    /// Its name for people.
+    pub name: String,
+    /// "ro-RO".
+    pub lang: String,
+}
+
+/// What is to be read (`Pagina::say`). `rate` (0.1 … 10) and `pitch` (0 … 2): 1 = as usual; `volume`: 0 … 1.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct Saying<'a> {
+    pub text: &'a str,
+    pub lang: &'a str,
+    /// The `uri` of the voice.
+    pub voice: &'a str,
+    pub rate: f64,
+    pub pitch: f64,
+    pub volume: f64,
+}
+
 /// An account in `AccountWindow::Choose`.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct Account<'a> {
@@ -696,6 +719,17 @@ pub trait Pagina {
     fn open_picker(&mut self, _el: Node, _what: Picker<'_>) -> bool {
         false
     }
+    /// The voices that can read a text aloud, the usual one first. None = pages hear that it cannot be done.
+    fn voices(&self) -> Vec<Voice> {
+        Vec::new()
+    }
+    /// A page asks for a text to be read aloud (the user has pressed something in it before). One at a time; how it goes:
+    /// `Page::said(id, …)`. `false` = it cannot be done.
+    fn say(&mut self, _id: u32, _what: &Saying<'_>) -> bool {
+        false
+    }
+    /// What is being read: "cancel" (stop; no `said` any more), "pause", "resume".
+    fn hush(&mut self, _what: &str) {}
     /// Tab (or, `back`, Shift+Tab) has passed the last thing of the page. `true` = the focus goes to what the browser has around the
     /// page, as the line of addresses (its way back: `Page::focus_comes`); `false` = it goes on from the other end of the page.
     fn focus_leaves(&mut self, _back: bool) -> bool {

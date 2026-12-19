@@ -436,6 +436,8 @@ function unloadWindow(w, stays = false) {
 function unloadSteps(w, s, stays) {
   for (const f of childFrames(S(s.api.document))) unloadWindow(f.frame, stays);
   const d = s.api.document, event = (name, type, init, target, ...over) => { if (s.dead) return; X.leaves = (X.leaves ?? 0) + 1; try { dispatch(S(target), target, s.api.event(name, type, init), ...over); } finally { X.leaves--; } };
+  // (Told only to who listens: it was drawn for the last time.)
+  if (s.listeners?.some((l) => l.type === 'pageswap')) event('PageSwapEvent', 'pageswap', {}, w);
   event('PageTransitionEvent', 'pagehide', { bubbles: true, cancelable: true, persisted: stays }, w, d);
   s.gone = true;
   if (!tabOf(w).hidden) event('Event', 'visibilitychange', { bubbles: true }, d);
