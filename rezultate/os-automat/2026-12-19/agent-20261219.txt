@@ -1035,3 +1035,30 @@ Nicio eroare sau avertisment. Testul e încă neterminat.
 **De stiut:** programul gh-ia a cerut acces la cheia GitHub de pe stick. Firul 42 s-a incheiat normal (cod 0).
   abatere: [1924.150] WARN  tcp: x.x.x.x:443 nu mai raspunde, renunt
 
+2026-12-19 20:07 tura 21
+**Ce ruleaza:** lista automata e la pasul 3 din 7. Verifica modelul „ultimul-513” pe 3 seturi de validare.
+
+**Cifre:** calculatorul e pornit de vreo 38 de minute. Memorie libera: circa 130.000 MiB (aprox. 127 GB). Memorie folosita: circa 526 MiB. Reteaua merge (100 Mb/s).
+
+**Lipsesc din date:** pasii, viteza, pierderile si temperatura.
+
+**Abateri:** nicio eroare sau avertisment. Nu au aparut randuri noi in jurnal, deci inca nu exista rezultate de la verificare. Nu sunt lucrari in asteptare.
+
+2026-12-19 20:13 tura 26
+**Acum ruleaza** lista automata, la testul 6 din 7 (test pe placa video, 72.819 pasi planificati). Calculatorul e pornit de aproximativ 44 de minute.
+
+**Cifre:** memoria libera este 130.057 MiB, iar cea folosita circa 690 MiB (heap 306.134 din 383.980 KiB, ~80%). Reteaua e conectata la 100 Mb/s. Nu exista lucrari in asteptare.
+
+**Jurnal:** placa video primeste aceleasi comenzi repetat, cam la fiecare 9 secunde, toate fara erori. Asistentul gh-ia a cerut acces la cheia GitHub, iar firul 52 s-a incheiat normal (cod 0).
+
+**Abateri:** nu apar erori sau avertismente. Datele nu contin viteza, pierderi sau temperatura, asa ca nu le pot raporta. Testul 6/7 nu s-a terminat inca.
+
+2026-12-19 20:24 tura 31
+**Acum ruleaza** pasul 6 din 7 al listei automate: un test pe placa video (test-placa), tinta 72.819 pasi. Raportul se scrie in /usb/auto/raport-20261219-1929.txt.
+
+**Cifre:** calculatorul e pornit de circa 55 de minute. Memoria e mult libera (aprox. 122 GiB liberi, 5,2 GiB folositi). Reteaua merge (100 Mb/s). Nu sunt alte lucrari in asteptare.
+
+**Jurnalul** arata doar scrieri repetate catre placa video, la fiecare circa 20 ms, toate de tip informativ. Nu apar erori sau avertismente.
+
+**Lipsesc din randurile noi:** pasul curent, viteza, pierderile si temperatura. Nu se poate spune inca cat a avansat testul.
+
