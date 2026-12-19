@@ -1,1 +1,1 @@
-liber · terminat 2026-12-19 09:11 · următorul pas: N3b, B6 — întâi dosarele nemăsurate (formularele, custom-elements, shadow-dom, permissions-policy), apoi proba „în cadru” pe IndexedDB și restul, apoi fedcm / storage-access-api (părțile 95+)
+ocupat · început 2026-12-19 12:21 · sarcina: N3b, B6 — dosarele nemăsurate (formulare, custom-elements, shadow-dom, permissions-policy), proba „în cadru”, apoi „Continuă cu Google” (fedcm, storage-access-api) · estimat gata: 15:20
