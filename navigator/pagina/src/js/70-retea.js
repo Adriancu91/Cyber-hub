@@ -136,6 +136,8 @@ const bomOf = (b) => (b[0] === 0xef && b[1] === 0xbb && b[2] === 0xbf ? [3, 'UTF
 /** A whole file as text ("decode"): a mark at the beginning wins over the encoding `name`. `last` = false: more may come. */
 const textOf = (b, name, last = true) => { const m = bomOf(b); return hDecodePart(m?.[1] ?? name, (m ? b.slice(m[0]) : b.buffer.byteLength === b.length ? b : b.slice()).buffer, false, last, 0)[0]; };
 const utf8 = (t) => new Uint8Array(hUtf8(t));
+/** A copy of bytes for the page: an `ArrayBuffer` of its own window, whoever has brought them. */
+const ownBuffer = (b) => { const u = new Uint8Array(b.length); u.set(b); return u.buffer; };
 const utf8Text = (b) => hDecode('utf-8', b.buffer.byteLength === b.length ? b.buffer : b.slice().buffer, false) ?? '';
 class TextEncoder {
   constructor() { brand(this, {}); }
@@ -238,7 +240,7 @@ class FileReader extends EventTarget {
   get readyState() { return S(this).ready; }
   get result() { return S(this).result; }
   get error() { return S(this).error; }
-  readAsArrayBuffer(b) { if (arguments.length < 1) few(1, arguments.length); readFile(this, b, (s) => s.bytes.slice().buffer); }
+  readAsArrayBuffer(b) { if (arguments.length < 1) few(1, arguments.length); readFile(this, b, (s) => ownBuffer(s.bytes)); }
   readAsText(b, label = undefined) {
     if (arguments.length < 1) few(1, arguments.length);
     readFile(this, b, (s) => {
@@ -1229,7 +1231,7 @@ class XMLHttpRequest extends XMLHttpRequestEventTarget {
     if (s.cache !== undefined) return s.cache;
     const b = s.answer.bytes;
     switch (s.kind) {
-      case 'arraybuffer': s.cache = b.slice().buffer; break;
+      case 'arraybuffer': s.cache = ownBuffer(b); break;
       case 'blob': s.cache = brand(oCreate(Blob.prototype), { blob: true, bytes: b, type: mimeText(xhrMime(s)) }); break;
       case 'document': s.cache = xhrDocument(s); break;
       default: try { s.cache = s.answer.bytes.length === 0 && s.answer.noBody ? null : JSON.parse(utf8Text(b).replace(/^\ufeff/, '')); } catch { s.cache = null; }

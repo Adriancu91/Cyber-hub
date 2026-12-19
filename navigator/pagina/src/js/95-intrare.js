@@ -380,6 +380,8 @@ function keyDefault(s, self, key) {
   if (key === 'Enter' && s.ns === HTML) {
     if (['button', 'a', 'summary'].includes(s.local) || (s.local === 'input' && PRESSED_TYPES.has(inputType(s)))) { clickElement(s, null); return; }
     if (s.local === 'input') {
+      // (What stands in for a new line here is the sending; the page hears of it first.)
+      if (isEditable(s)) dispatch(s, self, inputEvent(InputEvent, 'beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: 'insertLineBreak', data: null }));
       commitChange(s);
       const f = formOf(s);
       if (!f) return;

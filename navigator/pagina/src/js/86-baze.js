@@ -48,7 +48,7 @@ function fromKey(k) {
   if (k === undefined || k === null) return undefined;
   switch (k.t) {
     case DATE_KEY: return new Date(k.v);
-    case BINARY_KEY: return k.v.slice().buffer;
+    case BINARY_KEY: return ownBuffer(k.v);
     case ARRAY_KEY: return k.v.map(fromKey);
     default: return k.v;
   }

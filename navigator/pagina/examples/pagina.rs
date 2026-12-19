@@ -61,11 +61,11 @@ fn main() {
             let changed = drawn != Some(page.page().version()) && page.may_paint();
             std::thread::sleep(std::time::Duration::from_secs_f64((if changed { ms.min(16.0) } else { ms }) / 1000.0));
             if changed {
-                let q = std::time::Instant::now(); page.before_paint(); if q.elapsed().as_millis() > 30 { eprintln!("before_paint {:?}", q.elapsed()); }
-                let q = std::time::Instant::now(); page.painted(true); if q.elapsed().as_millis() > 30 { eprintln!("painted {:?}", q.elapsed()); }
+                page.before_paint();
+                page.painted(true);
                 drawn = Some(page.page().version());
             }
-            let q = std::time::Instant::now(); page.run_timer(); if q.elapsed().as_millis() > 30 { eprintln!("timer {:?}", q.elapsed()); }
+            page.run_timer();
             for r in std::mem::take(&mut page.page_mut().world.requests) {
                 page.response(r.id, Err("nothing is brought here".into()));
             }

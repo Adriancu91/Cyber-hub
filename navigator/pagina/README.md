@@ -191,5 +191,13 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **În cadre**, tot ce dă navigatorul paginii (evenimente, erori, octeți) e acum făcut din clasele paginii din cadru. Pentru asta s-a schimbat puțin și `cyber_js` (`src/vm.rs`), deci **se iau amândouă dosarele**.
 - Uneltele noastre: `CADRU=1 SERVER=1 cargo run --release --example wpt -- …` pune testul într-un cadru.
 
+### Sesiunea 30 (19 dec 2026)
+- **Cadrele altor site-uri își țin lucrurile despărțit** (schimbat, **de văzut la unire**): `storage` / `set_storage` / `database` / `set_database` / `drop_database` primesc, pentru un cadru al altui site, numele `https://site-ul-lui^https://site-ul-paginii` în loc de adresa simplă. Pentru tine e doar un nume sub care ții ceva; dacă îl foloseai ca adresă sau ca nume de fișier, nu mai merge așa. Ce ținea un cadru până acum sub numele simplu rămâne al paginii lui; cadrul începe de la zero.
+- **`cookies::From` are o variantă nouă, `Nobody`** (**obligatoriu de tratat la unire**, dacă ai un `match` pe ea): cererea nu primește și nu poate pune niciun cookie. Apare numai dacă `third_party_cookies()` spune `false`; implicit e `true`, ca până acum.
+- **`document.requestStorageAccess`**: întrebarea vine prin `ask_permission` cu numele `"storage-access"`, ca celelalte permisiuni.
+- **Intrarea cu un cont ținut în altă parte** („Continuă cu Google” făcut de navigator, FedCM; nou, **oprit din fabrică**): `accounts()` pornește, `ask_account(AccountWindow)` spune ce fereastră să arăți (alegerea contului, „intră întâi la furnizor”, „ai intrat ca …”, eroarea, niciuna), `Page::account_answer` aduce răspunsul omului. Când `site` e doar un cadru, `around` spune în ce pagină: se arată amândouă. Ce ține (unde e omul intrat, ce cont a dat cărui site) vine prin `set_storage` sub numele `fedcm:`. Cât timp `accounts()` e `false`, butoanele lui Google merg prin fereastra lor, ca azi. Pornirea cere „da”-ul lui Adrian (`REGULI.md` §7: conturi).
+- **`Math` din `cyber_js` dă acum rezultatul exact rotunjit** (`js/src/exact.rs`): se iau amândouă dosarele.
+- Uneltele noastre: `URL=https://… cargo run --release --example pagina -- pagina.html` nu mai cere nimic din afară și arată și pozele scrise în pagină.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

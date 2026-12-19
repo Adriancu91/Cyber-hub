@@ -306,7 +306,7 @@ eventClass('PopStateEvent', Event, [['state', 'any', null], ['hasUAVisualTransit
 eventClass('PageTransitionEvent', Event, [['persisted', 'bool', false]]);
 eventClass('ProgressEvent', Event, [['lengthComputable', 'bool', false], ['loaded', 'double', 0], ['total', 'double', 0]]);
 eventSpecs.get(eventClass('PromiseRejectionEvent', Event, [['promise', 'any', undefined], ['reason', 'any', undefined]])).needs = 'promise';
-eventSpecs.get(eventClass('SubmitEvent', Event, [['submitter', 'any', null]])).convert.submitter = (v) => { if (v !== null && !(v instanceof win.HTMLElement)) throw new TypeError('not an HTMLElement'); return v; };
+eventSpecs.get(eventClass('SubmitEvent', Event, [['submitter', 'any', null]])).convert.submitter = (v) => { if (v !== null && !(branded(v) && S(v).k === ELEMENT && S(v).ns === HTML)) throw new TypeError('not an HTMLElement'); return v; };
 eventClass('CloseEvent', Event, [['wasClean', 'bool', false], ['code', 'ushort', 0], ['reason', 'str', '']]);
 eventClass('AnimationEvent', Event, [['animationName', 'str', ''], ['elapsedTime', 'double', 0], ['pseudoElement', 'str', ''], ['animation', 'any', null]]);
 eventClass('TransitionEvent', Event, [['propertyName', 'str', ''], ['elapsedTime', 'double', 0], ['pseudoElement', 'str', ''], ['animation', 'any', null]]);

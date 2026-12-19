@@ -63,7 +63,7 @@ const tellText = (s, text) => dispatch(s, s.self, inputEvent(TextEvent, 'textInp
 /** Runs `change` between `beforeinput` and `input`; false = the page did not want it. */
 function edited(e, inputType, data, change, { transfer = null, quiet = false, range = e.range, cancelable = true, written = data } = {}) {
   const tell = (type, can) => {
-    const ev = inputEvent(InputEvent, type, { bubbles: true, cancelable: can, composed: true, inputType, data, dataTransfer: transfer, view: inputView });
+    const ev = inputEvent(InputEvent, type, { bubbles: true, cancelable: can, composed: true, inputType, data, dataTransfer: transfer });
     if (can && range) S(ev).ranges = [frozenRange(inputType.startsWith('delete') ? range : inLetters(range))];
     const ok = dispatch(e.host, e.host.self, ev);
     S(ev).ranges = null;

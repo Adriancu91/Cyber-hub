@@ -44,7 +44,7 @@ text sursă (UTF-8 de la gazdă)
 ## Ce s-a refolosit din `cyber-universe`
 - `web/examples/wpt.rs`: modelul rulatorului (fire de lucru, contor comun, lista picatelor). Rulatorul nostru e scris din nou, cu procese separate.
 - `web/rust-toolchain.toml`: același lanț de unelte.
-- **Copiat:** `user/src/mate.rs` (commit `f2f6806`) → `src/math.rs`: funcțiile matematice fără bibliotecă (pentru `Math` și `**`).
+- **Copiat:** `user/src/mate.rs` (commit `f2f6806`) → `src/math.rs`: funcțiile matematice fără bibliotecă. Din 19 dec 2026, `Math` și `**` folosesc `src/exact.rs` (rezultatul exact rotunjit, cu numere pe două bucăți și tabele făcute de `tools/gen_exact.py`); `math.rs` rămâne pentru rotunjiri, radical și pentru sunet și desen, unde ajunge precizia lui.
 - Citit ca model: `web/tools/` (generarea tabelelor) → `tools/gen_unicode.py`, scris din nou pentru Unicode 17.
 - De folosit mai târziu: `json/` (numere ↔ text) pentru `JSON`.
 

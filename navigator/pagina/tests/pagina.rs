@@ -3014,3 +3014,21 @@ fn entering_with_an_account_kept_elsewhere() {
         assert_eq!((log[1].as_str(), asked.len()), ("NetworkError", 3));
     });
 }
+
+/// Enter in a field of a form that stands in a frame (many sites put their sign-in there) sends the form, and the page in the frame gets bytes of its own.
+#[test]
+fn enter_in_a_frame() {
+    run(|| {
+        let inside = "<form onsubmit='return false'><input id=a><button id=b>Intra</button></form><script>onsubmit = (e) => parent.say('trimis', e.submitter.id, e instanceof SubmitEvent);\
+            a.focus(); new Blob(['x']).arrayBuffer().then((x) => parent.say('octeti', x instanceof ArrayBuffer));\
+            const r = new XMLHttpRequest(); r.open('GET', URL.createObjectURL(new Blob(['x']))); r.responseType = 'arraybuffer'; r.onload = () => parent.say('xhr', r.response instanceof ArrayBuffer); r.send();</script>";
+        let mut p = open(&format!("<script>say = (...x) => console.log(x.join(' '))</script><iframe srcdoc=\"{}\"></iframe>", inside.replace('"', "&quot;")));
+        let mut l = lines(&mut p);
+        p.page_mut().world.lines.clear();
+        p.key(true, "Enter", "Enter");
+        p.key(false, "Enter", "Enter");
+        l.extend(lines(&mut p));
+        l.sort();
+        assert_eq!(l, ["octeti true", "trimis b true", "xhr true"]);
+    });
+}
