@@ -88,3 +88,14 @@
 
 **Abateri:** nu apar erori sau avertismente. Nu e nicio lucrare in coada separata.
 
+2026-12-20 01:48 tura 1
+**Acum:** lista automata e la ultimul pas, **[7/7] antrenare punct-513**. In jurnal nu apar inca pasi, viteza sau pierderi pentru antrenare. Calculatorul merge de **6 ore si 19 minute**.
+
+**Testul placii video nr. 1 s-a terminat:** au trecut toti cei 17 pasi, cu 5.860.249 scrieri. Raportul a fost copiat pe stick si trimis in hub fara eroare.
+
+**Abateri:**
+- Sistemul a **blocat 11 scrieri** cerute in afara zonei permise, toate la pasul „i8e-golden”. Protectia a functionat, dar e de notat.
+- **Firul 24 s-a oprit fortat (cod -9).** Din jurnal nu reiese ce era.
+
+**Cifre:** memoria are **125.637 MiB libera** si **~5 GiB folositi**. Reteaua e conectata la 100 Mb/s. Nu am primit date de temperatura.
+
