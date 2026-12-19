@@ -552,3 +552,36 @@ Datele nu contin viteza, pierderea sau temperatura.
 
 **Abateri:** in jurnal nu apar erori sau avertismente, doar operatii obisnuite ale placii video. Randurile noi nu arata insa pasul curent, viteza sau pierderile testului, asa ca progresul lui nu se vede de aici.
 
+2026-12-19 10:47 tura 171
+**Ruleaza:** lista automata, pasul 6 din 7 (test-placa, pornit cu 72819 pasi). Nu sunt lucrari in coada. Calculatorul e pornit de aproximativ 6 ore.
+
+**Placa video:** 66,7 °C, ceas 1920 MHz (memorie 9501 MHz), incarcare 100% nucleu si 75% memorie. Consuma aproximativ 281 W din limita de 290 W.
+
+**Memorie:** libera aproximativ 122,5 GiB, folosita aproximativ 5,2 GiB.
+
+**Retea:** functioneaza, 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Placa e incetinita cu codul 0x4, care nu e motiv termic. Testul 6/7 nu e inca terminat. Randurile noi nu contin pasii facuti, viteza sau pierderile.
+
+2026-12-19 10:58 tura 176
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video (72.819 pasi, lot 6). Nu exista lucrari in coada. Calculatorul e pornit de aproximativ 6 ore si 9 minute.
+
+**Placa video:** 66,9 °C, ruleaza la 100% incarcare (memoria placii la 69%). Ceasul nucleului e 1920 MHz, iar al memoriei 9501 MHz. Consuma 280,6 W din limita de 290 W.
+
+**Memorie:** 5,2 GB folositi, 122,5 GB liberi.
+
+**Retea:** conectata la 100 Mb/s.
+
+**Abateri:** nu apare nicio eroare sau avertisment. Placa se incetineste usor (cod 0x4), dar nu din cauza caldurii. Probabil se apropie de limita de putere. Jurnalul nu arata inca progresul pasilor si nici pierderile testului, deci nu pot spune cat a avansat.
+
+2026-12-19 11:07 tura 1
+**Acum:** lista automata e la ultimul pas, **7/7, antrenarea „punct-513”**. Jurnalul nu arata inca pasi, viteza, pierderi sau temperatura pentru ea. Calculatorul merge de aproximativ **6 ore si 18 minute**.
+
+**Test placa video nr. 1:** s-a terminat cu bine. Toti cei 17 pasi au trecut, cu 5.862.713 scrieri, iar cele 16 simboluri calculate pe placa au fost verificate cu procesorul. Rapoartele au fost trimise cu succes in hub.
+
+**Memorie:** aproximativ 5 GB folositi, 125.654 MiB liberi. Reteaua merge la 100 Mb/s.
+
+**De retinut:**
+- Sistemul a blocat **11 scrieri** ale placii video in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi.
+- Procesul **nr. 9 s-a oprit fortat (cod -9)** chiar acum. Jurnalul nu spune ce era.
+
