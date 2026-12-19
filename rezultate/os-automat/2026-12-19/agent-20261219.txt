@@ -672,3 +672,30 @@ Datele nu contin viteza, pierderea sau temperatura.
 - **Alte evenimente:** un proces (firul 23) s-a incheiat normal. Nu exista lucrari in coada.
   abatere: [1224.130] WARN  tcp: x.x.x.x:443 nu mai raspunde, renunt
 
+2026-12-19 12:40 tura 17
+**Acum ruleaza** lista automata, pasul 3 din 7: se testeaza modelul de la pasul 66.472 pe 3 seturi de validare. Nu exista lucrari de antrenare in curs.
+
+**Cifre:** calculatorul e pornit de aproximativ 26 de minute. Memoria folosita este de circa 505 MiB, iar cea libera de circa 130.242 MiB. Pierderile si temperatura nu apar in datele primite.
+
+**Retea:** conectata la 100 Mb/s. S-au trimis 2.069 de pachete si s-au primit 4.041.
+
+**Jurnal:** programul gh-ia a cerut acces la cheia GitHub (`/usb/github.token`). Firul 26 s-a terminat normal, cu codul 0. Nu apar erori sau avertismente.
+
+2026-12-19 12:45 tura 22
+Ruleaza lista automata, pasul 3 din 7: verifica modelul 513 (salvat la pasul 66472) pe 3 seturi de validare.
+Calculatorul e pornit de aproximativ 32 de minute; nu sunt alte lucrari in asteptare.
+Memorie: 505 MiB folositi, aproximativ 127 GiB liberi (rezerva interna: 26826 din 31808 KiB).
+Reteaua merge la 100 Mb/s: 2444 pachete trimise, 5529 primite.
+Nu au aparut randuri noi in jurnal, deci nu am date despre pierderi, viteza sau temperatura si nici despre cat a avansat verificarea. Nu se vede nicio eroare.
+
+2026-12-19 12:51 tura 27
+**Acum ruleaza:** lista automata, pasul 3 din 7. Se verifica modelul salvat la pasul 66472 (punctul 513) pe 3 seturi de validare. Raportul se scrie in `raport-20261219-1214.txt`.
+
+**Cifre:** calculatorul e pornit de vreo 37 de minute. Memorie libera multa (circa 127 GB), folosita circa 505 MB; zona de lucru interna e plina in proportie de 84%. Viteza, pierderile si temperatura nu apar in datele primite.
+
+**Retea:** conectata la 100 Mb/s, functioneaza normal.
+
+**Jurnal:** fara erori sau avertismente. Programul gh-ia a cerut acces la cheia GitHub, iar un proces (firul 31) s-a incheiat cu succes (cod 0).
+
+**Lucrari** in folderul de lucrari: niciuna.
+
