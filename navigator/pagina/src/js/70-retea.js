@@ -689,9 +689,9 @@ function exchange(r, done) {
   return () => { if (X.requests.delete(id)) hCancel(id); };
 }
 const headerList = (text) => (text === '' ? [] : text.split('\n').map((l) => { const i = l.indexOf(':'); return [l.slice(0, i), trimValue(l.slice(i + 1))]; }));
-/** "Abort a document": what its scripts wait for does not come any more. */
+/** "Abort a document": what its scripts wait for does not come any more. (They hear of it in a task.) */
 function stopRequests(w) {
-  for (const [id, r] of [...X.requests]) if (r.view === w && X.requests.delete(id)) { hCancel(id); if (r.feed) r.feed.finish('stopped'); else r.done({ error: 'stopped', stopped: true }); }
+  for (const [id, r] of [...X.requests]) if (r.view === w && X.requests.delete(id)) { hCancel(id); addTimer(() => { if (r.feed) r.feed.finish('stopped'); else r.done({ error: 'stopped', stopped: true }); }, 0, false, []); }
 }
 /** Called by bridge.rs when an exchange ends. `status` 0 = it failed, `text` says why. */
 function networkAnswer(id, status, text, headers, bytes) {

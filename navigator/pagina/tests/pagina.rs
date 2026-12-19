@@ -2835,7 +2835,7 @@ fn written_into_a_frame() {
                 })
             },
         );
-        assert_eq!(l, ["BackCompat about:blank", "https://exemplu.ro/pagina.html", "0", "doi 0", "1,0,2,3,4 <u>x</u><b>dupa</b>", "oprit", "0 CSS1Compat", "true <p>nou</p>"]);
+        assert_eq!(l, ["BackCompat about:blank", "https://exemplu.ro/pagina.html", "0", "doi 0", "1,0,2,3,4 <u>x</u><b>dupa</b>", "0 CSS1Compat", "oprit", "true <p>nou</p>"]);
     });
 }
 

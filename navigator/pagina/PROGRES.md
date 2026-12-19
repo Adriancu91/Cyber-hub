@@ -10,48 +10,44 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (19 dec 2026, sesiunea 28)
-Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = măsurat azi cu programul de la începutul sesiunii.
+## Ultima măsurătoare (19 dec 2026, sesiunea 29)
+Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = măsurat azi cu programul de la începutul sesiunii (la `html/browsers`, `html/dom`, `dom/nodes`, `dom/events`, `fetch`, `xhr`: cifra sesiunii 28).
 
 | Dosar WPT | Început de sesiune | Acum |
 |---|---|---|
-| partea 86, opt dosare împreună | 0 / 106 = 0 % | **97 / 106 = 91,5 %** |
-| – `accname` | 0 / 22 | 21 / 22 |
-| – `wai-aria` | 0 / 35 | 32 / 35 |
-| – `html-aam` | 0 / 37 | 34 / 37 |
-| – `svg-aam` | 0 / 7 | 5 / 7 |
-| – `core-aam`, `dpub-aam`, `graphics-aria`, `css/css-display/accessibility` | 0 / 5 | 5 / 5 |
-| `html/browsers` | 557 / 784 = 71,0 % | **608 / 784 = 77,6 %** |
-| – `origin/origin-keyed-agent-clusters` | 14 / 75 = 18,7 % | **69 / 75 = 92,0 %** |
-| `html/dom` | 201 / 244 = 82,4 % | **204 / 244 = 83,6 %** |
-| `custom-elements` | 156 / 222 = 70,3 % | 161 / 222 = 72,5 % (vezi mai jos) |
-| `shadow-dom` | 196 / 351 = 55,8 % | 196 / 351 = 55,8 % (vezi mai jos) |
-| `fetch` (sesiunea 27) | 330 / 521 = 63,3 % | 330 / 521 = 63,3 % |
-| `xhr` (sesiunea 27) | 287 / 334 = 85,9 % | 288 / 334 = 86,2 % |
-| `dom/nodes` (sesiunea 27) | 371 / 419 = 88,5 % | 373 / 419 = 89,0 % |
-| `html/semantics/forms` (sesiunea 27) | 400 / 533 = 75,0 % | 397 / 533 = 74,5 % (vezi mai jos) |
+| `webauthn` (chei de acces, cu un aparat de probă) | 3 / 56 = 5,4 % | **53 / 56 = 94,6 %** |
+| `html/cross-origin-embedder-policy` | 15 / 80 = 18,8 % | **68 / 80 = 85,0 %** |
+| `reporting` | 8 / 30 = 26,7 % | **25 / 30 = 83,3 %** |
+| `html/webappapis` | 286 / 346 = 82,7 % | **323 / 346 = 93,4 %** |
+| `html/browsers` | 608 / 784 = 77,6 % | **616 / 784 = 78,6 %** |
+| `fetch` | 330 / 521 = 63,3 % | 334 / 521 = 64,1 % |
+| `dom/nodes` | 373 / 419 = 89,0 % | 375 / 419 = 89,5 % |
+| `service-workers` | 185 / 297 = 62,3 % | 186 / 297 = 62,6 % |
+| `xhr` | 288 / 334 = 86,2 % | 289 / 334 = 86,5 % |
+| `workers` | 235 / 279 = 84,2 % | 235 / 279 = 84,2 % |
+| `html/dom` | 204 / 244 = 83,6 % | 204 / 244 = 83,6 % |
+| `dom/events` | 139 / 182 = 76,4 % | 139 / 182 = 76,4 % |
+| `credential-management` | 12 / 16 = 75,0 % | 12 / 16 = 75,0 % |
+| `content-security-policy` | nemăsurat întreg | 745 / 931 = 80,0 % |
 
-La fel ca în sesiunile dinainte: `dom/events` 139 / 182, `html/semantics/interactive-elements` 76 / 105, `webmessaging` 134 / 140, `editing` 45 / 197, `intersection-observer` 132 / 164, `streams` 81 / 87 (ultimele patru cu programul final).
+Dosarele rămase nemăsurate din sesiunea 28 (`html/webappapis`, `service-workers`, `workers`, `input-events`) au fost măsurate întâi, cu programul de la început: nicio scădere.
 
-**Trei cifre de citit cu grijă.** Mașina din cloud s-a încetinit în timpul sesiunii, iar câteva fișiere care cer 5–10 secunde nu mai încap în cele 20:
-- `custom-elements` și `shadow-dom`: 161 și 196 sunt măsurate la mijlocul sesiunii, după partea 86; la sfârșit au ieșit 158 și 194. Cele cinci fișiere pierdute au depășit timpul; patru dintre ele, rulate singure, trec și cu programul final (al cincilea, `property-reflection-idl-setters`, nu a fost rulat singur).
-- `html/semantics/forms`: cele 136 de fișiere picate, rulate din nou cu programul de la începutul sesiunii, pică toate și acolo; deci scăderea de 3 nu vine din codul de azi.
+**Căutarea scăderilor:** fișierele picate azi la `html/dom`, `html/browsers`, `html/webappapis`, `dom/nodes`, `dom/events`, `workers`, `content-security-policy` și `xhr`, rulate din nou cu programul de la începutul sesiunii, pică toate și acolo, afară de unul care pică și trece la întâmplare cu amândouă (`subsumption_algorithm-none`) și unul de la `xhr`, reparat.
 
-**Altă măsură decât WPT:** rolul, numele și stările elementelor pe 85 de piese GOV.UK și NHS, față de Chromium: 58 → **66 din 85** (partea 87); biblioteci ale lui GitHub, Google și din jurul lui React, scene cu clicuri și taste: 17 → **29 din 30** (partea 88); `Intl` în română și engleză, un tabel de 5 110 întrebări: 66,7 → **99,9 %** (partea 89).
+**Cu ce program s-a măsurat:** cu cel de după partea 94. După aceea s-au mai schimbat două lucruri mici: `credentials.get` cu mai multe feluri deodată (`webauthn` și `credential-management` măsurate din nou) și clipa în care află o pagină oprită că i s-a oprit cererea (`xhr` și `dynamic-markup-insertion` măsurate din nou).
 
-**Cu ce program s-a măsurat:** `html/dom`, `html/browsers`, cele opt dosare ale părții 86, `forms`, `interactive-elements`, `fetch`, `xhr`: cu cel de după partea 90, fără ultima ei schimbare (fila deschisă fără drum înapoi hotărăște singură); `origin-keyed-agent-clusters`: cu ea (68 măsurate tot dosarul, plus un fișier trecut după aceea, măsurat doar cu `popups`); `dom/nodes`, `dom/events`: după partea 89. Ce s-a schimbat la urmă în `src/bridge.rs` (datele limbilor într-o funcție a lor) e numai pentru viteză.
+**Dosare văzute prima dată, cu programul de după partea 92, ca hartă pentru loturile următoare:** `websockets` 191 / 214, `user-timing` 34 / 36, `mixed-content` 333 / 389, `upgrade-insecure-requests` 167 / 195, `url` 31 / 35, `domxpath` 30 / 35, `secure-contexts` 11 / 13, `navigation-timing` 48 / 62, `web-locks` 23 / 30, `beacon` 12 / 16, `referrer-policy/generic` 30 / 43, `hr-time` 10 / 17, `performance-timeline` 29 / 53, `resource-timing` 84 / 155; aproape goale: `fedcm` 1 / 82 (intrarea cu contul Google), `storage-access-api` 3 / 42, `payment-request` 2 / 32, `push-api` 1 / 11, `speech-api` 1 / 18, `scroll-to-text-fragment` 4 / 26, `long-animation-frame` 0 / 55, `longtask-timing` 0 / 22, `document-policy` 0 / 10, `ua-client-hints` 0 / 2; `speculation-rules` 3 / 214 și `loading` 5 / 53 cer pagini aduse dinainte sau HTTP/2.
 
-**Măsurate azi numai cu programul de la început:** `permissions-policy` 56 / 119, `html/cross-origin-embedder-policy` 15 / 80, `reporting` 8 / 30.
+**De unde pot veni loturile următoare:** proba „în cadru” (`CADRU=1`) pe dosarele neîncercate (`IndexedDB`, `custom-elements`, `xhr`, `streams`, `html/semantics/forms`); `fedcm` și `storage-access-api` (intrarea cu alt cont, butoanele „Continuă cu Google”); `resource-timing`; `permissions-policy` 57 / 119; din `html/browsers`: evenimentele `pageswap` / `pagereveal` și mersul între documente; apoi cele care cer întâi ca arborele de probă să știe mai mult (`css/…`).
 
-**De unde pot veni loturile următoare:** `permissions-policy` 56 / 119, `html/cross-origin-embedder-policy` 15 / 80, `reporting` 8 / 30; din `html/browsers`: evenimentele `pageswap` / `pagereveal` (18 fișiere picate), mersul între documente (17), `window.open` și închiderea ei (9); ordinea de citire din CSS (`reading-flow`, 75 de fișiere în `shadow-dom`, din care vreo 50 cer o așezare „grid-lanes” pe care arborele de probă nu o are); apoi cele care cer întâi ca arborele de probă să știe mai mult: `css/css-properties-values-api` (`@property`) 2 / 112, `css/css-conditional` 17 / 242, `css/css-cascade` 20 / 95, `css/css-variables` 30 / 65, `css/css-nesting` 10 / 24.
+**Nemăsurate după schimbările de azi, lipsă de timp:** `html/semantics/forms`, `custom-elements`, `shadow-dom`, `html/syntax`, `FileAPI`, `trusted-types`, `scripting-1`, `svg`, `html/canvas`, `streams`, `IndexedDB`, `permissions-policy`, stilurile (`css/…`). Data viitoare întâi: `html/semantics/forms`, `custom-elements`, `shadow-dom`, `permissions-policy` (le ating schimbările de azi: evenimentele din cadre, paginile goale în „quirks mode”).
 
-**Nemăsurate după schimbările de azi, lipsă de timp:** `html/webappapis`, `html/syntax`, `FileAPI`, `input-events`, `uievents`, `selection`, `workers`, `service-workers`, `content-security-policy`, `trusted-types`, `scripting-1`, `svg`, `html/canvas`, stilurile (`css/…`). Data viitoare întâi: `html/webappapis`, `service-workers`, `workers`, `input-events` (le ating schimbările de azi: corpul răspunsurilor, Ctrl+Z).
+**Memoria împărțită între fire, lăsată cu știință pe dinafară:** dacă am spune „da” la ea, jocurile și-ar alege varianta cu mai multe fire, iar la noi un worker rulează pe rând cu pagina, deci s-ar bloca. Azi aleg varianta simplă, care merge. De aceea `crossOriginIsolated` rămâne „nu” și când pagina îndeplinește condițiile.
 
-**Memoria împărțită între fire, lăsată cu știință pe dinafară:** dacă am spune „da” la ea, jocurile și-ar alege varianta cu mai multe fire, iar la noi un worker rulează pe rând cu pagina, deci s-ar bloca. Azi aleg varianta simplă, care merge.
-
-Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, cel mai bun din trei: 1 686 ms înainte, 1 719 ms acum (+2 %, în marja mașinii: aceeași variantă dă între 1 686 și 1 771). Arborele auzit (`heard`) al unei pagini de 7 800 de lucruri: ~1,2 s, fără stiluri; se cere o dată, apoi numai bucăți.
+Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, cel mai bun din trei: 1 448 ms înainte, 1 462 ms acum (+1 %, în marja mașinii).
 
 ### De știut despre cifre
+- **Rulatorul, schimbat pe 19 dec (sesiunea 29):** are un „aparat de chei” de probă, cum cere WebDriver (`add_virtual_authenticator`), și face rapoarte de probă (`generate_test_report`); arborele de probă spune „da” când un site vrea să deschidă el un fel de legături. Fără ele, testele din `webauthn`, cele mai multe din `reporting` și cinci din `html/webappapis` nu pot trece, orice ar ști legătura. În navigator, cheile de acces sunt oprite până le pornește `web/`. Numărul de fișiere nu s-a schimbat.
 - **Rulatorul, schimbat pe 19 dec (sesiunea 28):** răspunde la întrebările WebDriver despre rolul și numele unui element (`get_computed_role`, `get_computed_label`, `get_accessibility_properties_…`): fără ele, testele de accesibilitate nu puteau trece, orice ar fi știut legătura. Arborele de probă nu mai citește foile de stil la fiecare întrebare, doar după o schimbare (e mai repede; răspunsurile sunt aceleași). Numărul de fișiere nu s-a schimbat.
 - **Rulatorul, schimbat pe 18 dec (sesiunea 27):** testele pot da fișiere unui câmp (`send_keys` pe `<input type=file>`, cum cere WebDriver); arborele de probă spune că are ecran care simte degetele și fereastră mică pentru filme: testele din `touch-events` și `picture-in-picture` au nevoie de o gazdă care știe asta, iar în navigator o spune `web/`. Pagina testului fără codificare scrisă trece prin `encoding::file_text`, care o ghicește: de aici vin cele 75 din `encoding-detection`, deci în navigator cifra cere ca `web/` să folosească aceeași funcție. Numărul de fișiere nu s-a schimbat.
 - **Rulatorul, schimbat pe 18 dec (sesiunea 26):** arborele de probă deosebește valoarea scrisă de cea folosită (`Moment::Said`), știe mărimile literelor spuse în cuvinte, grosimile „mai groasă / mai subțire”, unitățile absolute, `text-decoration` pe scurt și culorile făcute din alte culori; o parte din câștigurile de la stiluri (cât, nu am măsurat) vin de aici: în navigator le dă `web/`. La taste, testele țin acum apăsate Shift, Ctrl și Alt până la sfârșitul textului trimis, cu Shift literele ies mari, iar scrisul începe după textul care e deja acolo, cum cere WebDriver: câteva teste din `uievents` și `input-events` trec datorită lor. Numărul de fișiere nu s-a schimbat.
