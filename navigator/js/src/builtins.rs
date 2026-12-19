@@ -3328,7 +3328,7 @@ pub fn setup_test262(vm: &mut Vm) {
     method(vm, o, "gc", 0, t262_gc);
     method(vm, o, "createRealm", 0, t262_create_realm);
     let dda = vm.make_native("", 0, t262_htmldda_call, false);
-    vm.htmldda = Some(dda);
+    vm.htmldda.push(dda);
     value_prop(vm, o, "IsHTMLDDA", Value::Obj(dda), true, false, true);
     method(vm, o, "detachArrayBuffer", 1, t262_detach);
     let ams = abstract_module_source(vm);

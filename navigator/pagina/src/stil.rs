@@ -900,7 +900,7 @@ fn value(property: &str, v: &str) -> String {
     if v == "0" && (property.starts_with("margin") || property.starts_with("padding") || matches!(property, "width" | "height" | "top" | "left")) {
         return "0px".into();
     }
-    if let Some(u) = v.strip_prefix("url(").and_then(|u| u.strip_suffix(')')) {
+    if let Some(u) = v.strip_prefix("url(").and_then(|u| u.strip_suffix(')')).filter(|_| cut(v, ' ').len() == 1) {
         return format!("url(\"{}\")", u.trim_matches(['"', '\'']));
     }
     if property.starts_with("--") || matches!(property, "font-family" | "animation-name" | "transition-property") || v.contains(['"', '\'', '(']) { v.to_string() } else { v.to_ascii_lowercase() }

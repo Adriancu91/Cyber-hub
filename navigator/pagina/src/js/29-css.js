@@ -172,6 +172,7 @@ function defineGrammar() {
   says('dominant-baseline', 'auto text-bottom alphabetic ideographic middle central mathematical hanging text-top use-script no-change reset-size text-after-edge text-before-edge');
   says('field-sizing', 'fixed content');
   says('fill stroke', 'none context-fill context-stroke color url {1,2}');
+  says('path-length', 'none len+');
   says('font-language-override', 'normal string');
   says('font-palette', 'normal light dark ident fn');
   says('font-synthesis-weight font-synthesis-style font-synthesis-small-caps', 'auto none oblique-only');
@@ -229,7 +230,7 @@ function defineGrammar() {
   says('speak', 'auto never always normal none');
   says('stroke-dashoffset', 'len pct num');
   says('stroke-linecap', 'butt round square');
-  says('stroke-linejoin', 'miter miter-clip round bevel arcs fallback {1,2}');
+  says('stroke-linejoin', 'miter miter-clip round bevel arcs');
   says('stroke-miterlimit', 'num+');
   says('stroke-width', 'len+ pct+ num+');
   says('text-anchor', 'start middle end');
@@ -247,7 +248,7 @@ function defineGrammar() {
   says('text-underline-position', 'auto from-font under left right {1,2}');
   says('touch-action', 'auto none pan-x pan-y pan-left pan-right pan-up pan-down pinch-zoom double-tap-zoom manipulation {1,4}');
   says('transform-box', 'content-box border-box fill-box stroke-box view-box');
-  says('vector-effect', 'none non-scaling-stroke non-scaling-size non-rotation fixed-position viewport screen {1,4}');
+  says('vector-effect', 'none non-scaling-stroke non-scaling-size non-rotation fixed-position {1,4}');
   says('zoom', 'normal reset document auto num+ pct+');
   says('column-height', 'auto len+');
   says('stroke-dasharray', 'none len+ pct+ num+ {1,99} #');
@@ -276,7 +277,7 @@ const ALIASES = (CSS_.aliases ??= new Map(('word-wrap:overflow-wrap grid-gap:gap
 
 // ---- values
 
-const CSS_NUMBER = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i;
+const CSS_NUMBER = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?/i;
 const LENGTHS = new Set('px cm mm q in pc pt em ex ch cap ic lh rem rex rch rcap ric rlh vw vh vi vb vmin vmax svw svh svi svb svmin svmax lvw lvh lvi lvb lvmin lvmax dvw dvh dvi dvb dvmin dvmax cqw cqh cqi cqb cqmin cqmax'.split(' '));
 const MATH = /^-?(?:calc|min|max|clamp|round|mod|rem|abs|sign|sin|cos|tan|asin|acos|atan|atan2|pow|sqrt|hypot|log|exp|env|anchor|anchor-size|fit-content|calc-size|progress|sibling-index|sibling-count|if|attr|random|-webkit-calc|-moz-calc)\(/i;
 const COLOR_FN = /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|contrast-color|device-cmyk|alpha)\(/i;
@@ -784,9 +785,18 @@ function longhandValue(k, v) {
     if (out.at(-1).length > g.most) return null;
   }
   if (out.some((x) => x.length < g.least || WIDE.has(x[0]))) return null;
-  if (g.most > 1) for (const x of out) if (x.length > 1 && ((x.includes('none') && !/^(?:scroll-snap-align|contain-intrinsic-)/.test(k)) || x.includes('normal') || x.includes('auto') && !AUTO_IN_LIST.test(k))) return null;
+  if (g.most > 1) for (const x of out) if (x.length > 1 && ((x.includes('none') && !/^(?:scroll-snap-align|contain-intrinsic-|fill$|stroke$)/.test(k)) || x.includes('normal') || x.includes('auto') && !AUTO_IN_LIST.test(k))) return null;
   if (k === 'background-repeat' || k === 'mask-repeat') for (const x of out) { const i = ['repeat no-repeat', 'no-repeat repeat'].indexOf(x.join(' ')); if (i >= 0) x.splice(0, 2, i ? 'repeat-y' : 'repeat-x'); else if (x.length > 1 && /-[xy]/.test(x.join())) return null; }
+  if (k === 'fill' || k === 'stroke') { const x = out[0]; if (x.length === 2 && (!x[0].startsWith('url(') || x[1].startsWith('url(') || x[1].startsWith('context-'))) return null; }
+  if (k === 'paint-order') {
+    // (What comes last by itself is not said.)
+    const x = out[0], all = ['fill', 'stroke', 'markers'];
+    if (new Set(x).size < x.length) return null;
+    if (x[0] !== 'normal') { const full = [...x, ...all.filter((w) => !x.includes(w))]; return full[1] === all.find((w) => w !== full[0]) ? full[0] : `${full[0]} ${full[1]}`; }
+  }
+  if (SHARE.test(k) && /^[^(]*%$/.test(out[0][0])) return cssNumber(`${+(parseFloat(out[0][0]) / 100).toPrecision(12)}`);
   if (MOVING.test(k)) { const l = movingParts(k, out.map((x) => x[0])); return l === null ? null : l.join(', '); }
+  if (k === 'd' && /^path\(\s*["']/i.test(out[0][0])) { const s = pathSteps(unquoted(out[0][0].slice(5, -1).trim())); return s.length === 0 ? null : `path("${pathText(s)}")`; }
   if (k === 'translate') for (const x of out) for (const i of [2, 1]) if (x.length === i + 1 && x[i] === '0px') x.pop();
   if (k === 'rotate' && out[0].length === 1 && /^[-\d.]+$/.test(out[0][0])) return null;
   if (k === 'stroke-dasharray') return out.flat().join(', ');
@@ -810,6 +820,7 @@ function placeValue(k, l, v) {
   const p = cssParts(v), x = p === null || p.length === 3 ? null : readPosition(p);
   return x === null ? null : x.join(' ');
 }
+const SHARE = /opacity$|^shape-image-threshold$/;
 const AUTO_IN_LIST = /^(?:background-size|mask-size|border-image-width|contain-intrinsic-|grid-auto-|offset-rotate|hyphenate-limit-chars|text-decoration-inset)/;
 const MOVING = /^(?:transition-property|animation-name|(?:transition|animation)-timing-function)$/;
 /** The lists of transitions and animations: what their grammar does not say; null = wrong. */
@@ -1014,6 +1025,7 @@ function defineShorthands() {
   anyOrder('text-decoration', ['text-decoration-line', 'text-decoration-thickness', 'text-decoration-style', 'text-decoration-color'], 4);
   anyOrder('text-emphasis', ['text-emphasis-color', 'text-emphasis-style'], 3, 1);
   anyOrder('columns', ['column-width', 'column-count']);
+  short('marker', ['marker-start', 'marker-mid', 'marker-end'], (l) => { const x = l.length === 1 ? longhandValue('marker-start', l[0]) : null; return x === null ? null : [x, x, x]; }, ([a, b, c]) => (a === b && b === c ? a : ''));
   short('list-style', ['list-style-position', 'list-style-image', 'list-style-type'], (l) => {
     let nones = 0, pos = null, image = null, type = null;
     for (const p of l) {
@@ -1178,7 +1190,7 @@ function cssTaken(k, v) {
   const c = v.charCodeAt(0);
   if ((c >= 48 && c <= 57) || c === 45) {
     const g = grammarOf(k), m = g === null || g.any || k === 'rotate' ? null : PLAIN_NUMBER.exec(v);
-    if (m !== null && g.quick(m[1], c === 45)) { if (seen.size < 1000) seen.set(v, v); return v; }
+    if (m !== null && g.quick(m[1], c === 45) && (m[1] !== '%' || !SHARE.test(k))) { if (seen.size < 1000) seen.set(v, v); return v; }
   } else if (v.length > 12 && v.charCodeAt(v.length - 1) === 41 && GRAMMAR.get(k) === 'none fn {1,99}' && PLAIN_FUNCTIONS.test(v) && !(v.includes('0') && /[( ]0[,)]/.test(v))) return v;
   const out = readCssValue(k, v);
   if (seen.size >= 1000) seen.clear();

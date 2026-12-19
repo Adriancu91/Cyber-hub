@@ -96,6 +96,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/94-acces.js"),
     include_str!("js/94-conturi.js"),
     include_str!("js/94-curatare.js"),
+    include_str!("js/94-toate.js"),
     include_str!("js/95-intrare.js"),
     include_str!("js/95-raspunsuri.js"),
     include_str!("js/95-camp.js"),

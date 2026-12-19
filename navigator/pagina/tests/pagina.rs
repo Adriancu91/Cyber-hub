@@ -1202,7 +1202,7 @@ fn svg_animations() {
     assert_eq!(
         lines(&mut p),
         [
-            "0.5 50 10  22.5 12.5", "1.5 100 10  67.5 37.5", "2.5 100 10 rgb(255, 0, 0) 22.5 62.5", "5 100 10  45 0", "0 0 10  0 0", "2 1 true true", "beginEvent 0", "gata",
+            "0.5 50 10 rgb(0, 0, 0) 22.5 12.5", "1.5 100 10 rgb(0, 0, 0) 67.5 37.5", "2.5 100 10 rgb(255, 0, 0) 22.5 62.5", "5 100 10 rgb(0, 0, 0) 45 0", "0 0 10 rgb(0, 0, 0) 0 0", "2 1 true true", "beginEvent 0", "gata",
             "beginEvent 0"
         ]
     );
@@ -3030,5 +3030,44 @@ fn enter_in_a_frame() {
         l.extend(lines(&mut p));
         l.sort();
         assert_eq!(l, ["octeti true", "trimis b true", "xhr true"]);
+    });
+}
+
+/// Small things that every big browser has; pages count on them without asking (found with real libraries, session 31).
+#[test]
+fn what_every_browser_has() {
+    run(|| {
+        let mut p = open(r#"<map id=m><area></map><svg id=s><g id=g></g></svg><div id=x style="width:10px"></div><script>
+            const t = (f) => { try { console.log(String(f())); } catch (e) { console.log(e.name); } };
+            t(() => fetch.toString()); t(() => /native code/.test(HTMLElement) && /native code/.test(document.createElement));
+            t(() => { const c = getComputedStyle(x); return [c.perspective, c.translate, c.zIndex, c.maxWidth, c.borderTopWidth, c.willChange]; });
+            t(() => { x.style.aspectRatio = '16/9'; x.style.opacity = '50%'; x.style.paintOrder = 'fill stroke'; return x.style.cssText; });
+            t(() => { x.style.aspectRatio = 'mare'; let n = 0; for (const k in x.style) if (k === 'color' || k === 'webkitTransform') n++; return [x.style.aspectRatio, n]; });
+            t(() => document.all ? 'vechi' : [typeof document.all, document.all == null, document.all.length > 5, document.all('x') === x, document.all.x === x, Object(document.all) === document.all]);
+            t(() => { const o = {}; Error.captureStackTrace(o); return typeof o.stack; }); t(() => Error.captureStackTrace(1));
+            t(() => { x.part.add('a', 'b'); return x.getAttribute('part') + m.areas.length; });
+            t(() => [g.nearestViewportElement === s, s.zoomAndPan, navigator.getGamepads().length, String(external), new WheelEvent('wheel', { deltaY: 100 }).wheelDelta]);
+            t(() => { CSS.registerProperty({ name: '--a', syntax: '<length>', inherits: false, initialValue: '3px' }); const c = getComputedStyle(x), l = [c.getPropertyValue('--a')]; x.style.setProperty('--a', '2em'); l.push(c.getPropertyValue('--a')); x.style.setProperty('--a', 'red'); l.push(c.getPropertyValue('--a')); return l; });
+            t(() => CSS.registerProperty({ name: '--a', syntax: '*', inherits: true })); t(() => CSS.registerProperty({ name: '--b', syntax: '<mare>', inherits: true, initialValue: '1' }));
+            navigator.mediaDevices.getUserMedia({ audio: true }).catch((e) => { console.log(e.name); return navigator.requestMediaKeySystemAccess('com.x', [{}]); }).catch((e) => console.log(e.name));
+            addEventListener('keydown', (e) => console.log(e.key, e.keyCode));
+        </script>"#);
+        let l = lines(&mut p);
+        assert_eq!(l, ["function fetch() { [native code] }", "true", "none,none,auto,none,0px,auto", "width: 10px; aspect-ratio: 16 / 9; opacity: 0.5; paint-order: fill;", "16 / 9,2",
+            "undefined,true,true,true,true,true", "string", "TypeError", "a b1", "true,2,4,[object External],100", "3px,32px,3px", "InvalidModificationError", "SyntaxError", "NotFoundError", "NotSupportedError"]);
+        p.page_mut().world.lines.clear();
+        for (key, code) in [("(", ""), ("{", ""), ("(", "Digit9"), ("a", "KeyA"), ("ș", "Semicolon"), ("5", "Numpad5"), ("ArrowDown", "ArrowDown")] {
+            p.key(true, key, code);
+        }
+        assert_eq!(lines(&mut p), ["( 57", "{ 219", "( 57", "a 65", "ș 186", "5 101", "ArrowDown 40"]);
+    });
+}
+
+/// `document.all` of a page that is gone does not stay behind, and the new one is as hidden as the first.
+#[test]
+fn many_documents_with_all() {
+    run(|| {
+        let mut p = open("<script>let bad = 0; for (let i = 0; i < 300; i++) { const d = new DOMParser().parseFromString('<p id=a>x', 'text/html'); if (d.all || typeof d.all !== 'undefined' || d.all.a.textContent !== 'x') bad++; if (!{} || typeof [] !== 'object') bad++; } console.log(bad);</script>");
+        assert_eq!(lines(&mut p), ["0"]);
     });
 }

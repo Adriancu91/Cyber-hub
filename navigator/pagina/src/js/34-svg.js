@@ -838,6 +838,16 @@ function pathSteps(d) {
     if (command === 'M') command = 'L'; else if (command === 'm') command = 'l';
   }
 }
+/** The same steps, each from the corner of the page (SVG 2, 9.3.2: the computed value of `d`). */
+function absolutePath(steps) {
+  let x = 0, y = 0, bx = 0, by = 0;
+  return steps.map(({ type, values }) => {
+    const T = type.toUpperCase(), far = type !== T, v = far ? values.map((n, i) => (T === 'H' ? n + x : T === 'V' ? n + y : T === 'A' ? (i === 5 ? n + x : i === 6 ? n + y : n) : n + (i % 2 ? y : x))) : values;
+    if (T === 'Z') { x = bx; y = by; } else if (T === 'H') x = v[0]; else if (T === 'V') y = v[0]; else { x = v.at(-2); y = v.at(-1); }
+    if (T === 'M') { bx = x; by = y; }
+    return { type: T, values: v };
+  });
+}
 const pathText = (steps) => steps.map(({ type, values }) => [type, ...values.map(floatText)].join(' ')).join(' ');
 /** The same with M, L, C and Z only, from the corner of the page. */
 function plainSteps(steps) {
@@ -923,7 +933,7 @@ const SVG_MEMBERS = {
     getPointAtLength(distance) { if (arguments.length < 1) few(1, arguments.length); const e = E(this), n = float(distance), p = hTrace(shapePath(e), 1, n); if (p === null) fail('InvalidStateError', 'The path is empty'); return newPoint(p[0], p[1]); },
   }),
   SVGPathElement: () => ({
-    getPathData(settings = undefined) { const e = E(this), o = dict(settings), steps = pathSteps(e.smil?.get('d') ?? hAttr(e.id, 'd') ?? ''); return (o.normalize ? plainSteps(steps) : steps).map(givenStep); },
+    getPathData(settings = undefined) { const e = E(this), o = dict(settings), steps = pathSteps(hAttr(e.id, 'd') ?? ''); return (o.normalize ? plainSteps(steps) : steps).map(givenStep); },
     setPathData(pathData) {
       if (arguments.length < 1) few(1, arguments.length);
       const e = E(this), good = [];
@@ -939,7 +949,7 @@ const SVG_MEMBERS = {
     },
     getPathSegmentAtLength(distance) {
       if (arguments.length < 1) few(1, arguments.length);
-      const e = E(this), n = float(distance), steps = pathSteps(shapePath(e));
+      const e = E(this), n = float(distance), steps = pathSteps(e.smil?.has('d') ? hAttr(e.id, 'd') ?? '' : shapePath(e));
       if (steps.length === 0) return null;
       let low = 0, high = steps.length - 1;
       const want = Math.max(0, Math.min(n, shapeLength(e)));

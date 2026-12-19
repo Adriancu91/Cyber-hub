@@ -247,7 +247,6 @@ class Document extends Node {
   get scripts() { const s = D(this); return cached(s, 'scripts', () => collection(() => hByTag(s.id, 'script', HTML, true))); }
   get anchors() { const s = D(this); return cached(s, 'anchors', () => collection(() => hByTag(s.id, 'a', HTML, true).filter((id) => hAttr(id, 'name') !== null))); }
   get applets() { const s = D(this); return cached(s, 'applets', () => collection(() => [])); }
-  get all() { const s = D(this); return cached(s, 'all', () => collection(() => hElements(s.id))); }
   getElementsByName(name) { if (arguments.length < 1) few(1, arguments.length); const s = D(this), n = str(name); return cached(s, `name${n}`, () => liveList(() => hByAttr(s.id, 'name', n, true))); }
   get currentScript() { return D(this).currentScript ?? null; }
   get defaultView() { return seenAs(D(this).view); }

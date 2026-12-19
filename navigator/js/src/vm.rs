@@ -385,9 +385,9 @@ pub struct Vm {
     names: core::cell::RefCell<Vec<Option<((usize, usize), PropKey)>>>,
     /// Operand stacks and argument lists of finished frames, to be used again.
     spare: Vec<Vec<Value>>,
-    /// Annex B.3.6: the test262 host's object with an [[IsHTMLDDA]] slot (falsy, typeof "undefined",
-    /// loosely equal to null / undefined).
-    pub htmldda: Option<ObjId>,
+    /// Annex B.3.6: the objects with an [[IsHTMLDDA]] slot (falsy, typeof "undefined", == null): `document.all` of every
+    /// page, and the one of the test262 host.
+    pub htmldda: Vec<ObjId>,
     /// Host objects and host functions already given to JavaScript: (host id, is function) -> object.
     pub host_objects: BTreeMap<(u64, bool), ObjId>,
     /// The job queue (promise reactions, thenable resolution), run by the host with `Engine::run_jobs`.
@@ -544,7 +544,7 @@ impl Vm {
             local_zone: None,
             regexps: Vec::new(),
             spare: Vec::new(),
-            htmldda: None,
+            htmldda: Vec::new(),
             host_objects: BTreeMap::new(),
             jobs: alloc::collections::VecDeque::new(),
             modules: Vec::new(),
@@ -727,7 +727,6 @@ impl Vm {
         };
         self.last_realm = id;
         let saved = self.cur_realm;
-        let dda = self.htmldda;
         self.switch_realm(id);
         crate::builtins::setup(self);
         if test262 {
@@ -735,7 +734,6 @@ impl Vm {
         }
         let g = self.global;
         self.outer = g;
-        self.htmldda = dda;
         self.switch_realm(saved);
         g
     }
@@ -1219,17 +1217,22 @@ impl Vm {
         crate::proxy::is_array(self, v)
     }
 
+    #[inline]
+    pub fn undetectable(&self, o: ObjId) -> bool {
+        !self.htmldda.is_empty() && self.htmldda.contains(&o)
+    }
+
     /// ToBoolean, with the [[IsHTMLDDA]] object being falsy (B.3.6.1).
     pub fn to_boolean(&self, v: &Value) -> bool {
         match v {
-            Value::Obj(o) if Some(*o) == self.htmldda => false,
+            Value::Obj(o) if self.undetectable(*o) => false,
             _ => v.truthy(),
         }
     }
 
     pub fn type_of(&self, v: &Value) -> &'static str {
         match v {
-            Value::Obj(o) if Some(*o) == self.htmldda => "undefined",
+            Value::Obj(o) if self.undetectable(*o) => "undefined",
             Value::Undefined | Value::Empty => "undefined",
             Value::Null => "object",
             Value::Bool(_) => "boolean",
@@ -2583,7 +2586,7 @@ impl Vm {
     pub fn loose_equals(&mut self, a: &Value, b: &Value) -> Res<bool> {
         Ok(match (a, b) {
             (Value::Undefined | Value::Null, Value::Undefined | Value::Null) => true,
-            (Value::Undefined | Value::Null, Value::Obj(o)) | (Value::Obj(o), Value::Undefined | Value::Null) if Some(*o) == self.htmldda => true,
+            (Value::Undefined | Value::Null, Value::Obj(o)) | (Value::Obj(o), Value::Undefined | Value::Null) if self.undetectable(*o) => true,
             (Value::Num(_), Value::Str(s)) => self.strict_equals(a, &Value::Num(string_to_number(s.units()))),
             (Value::Str(s), Value::Num(_)) => self.strict_equals(&Value::Num(string_to_number(s.units())), b),
             (Value::BigInt(x), Value::Str(s)) | (Value::Str(s), Value::BigInt(x)) => {
@@ -6942,9 +6945,6 @@ impl Vm {
         let mut envs: Vec<EnvId> = Vec::new();
         vals.push(Value::Obj(self.global));
         vals.push(Value::Obj(self.outer));
-        if let Some(d) = self.htmldda {
-            vals.push(Value::Obj(d));
-        }
         envs.push(self.global_env);
         for (v, _) in self.global_lex.values() {
             vals.push(v.clone());
@@ -7179,6 +7179,8 @@ impl Vm {
         self.released_now = 0;
         self.mark(&mut []);
         self.forget_weak(&|vm, v| !vm.lives(v));
+        let objects = &self.objects;
+        self.htmldda.retain(|o| objects.get(o.0 as usize).is_some_and(|x| x.as_ref().is_some_and(|x| x.mark)));
         // Released realms of which nothing was reached.
         for r in core::mem::take(&mut self.released) {
             if self.realm_alive(r) {
@@ -7509,6 +7511,14 @@ pub fn state(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<V
 /// `branded(value)`: is it an object with a hidden state?
 pub fn branded(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     Ok(Value::Bool(matches!(args.first(), Some(Value::Obj(o)) if matches!(vm.obj(*o).private.first(), Some((BRAND, _))))))
+}
+
+/// `undetectable(object)`: gives it the [[IsHTMLDDA]] slot.
+pub fn make_undetectable(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    if let Some(Value::Obj(o)) = args.first() {
+        vm.htmldda.push(*o);
+    }
+    Ok(Value::Undefined)
 }
 
 /// `charge(n)`: work that the host did at once for a script counts as `n` steps of it.

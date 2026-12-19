@@ -23,7 +23,7 @@ const NAMED_EASINGS = { linear: [0, 0, 1, 1], ease: [0.25, 0.1, 0.25, 1], 'ease-
 const NUMBER = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
 /** → { text, at(progress, before) }; a TypeError = it is none. */
 function parseEasing(v) {
-  const t = lower(asciiTrim(v.replace(/\\([0-9a-f]{1,6})\s?/gi, (_, h) => String.fromCodePoint(Math.min(0x10ffff, parseInt(h, 16)))))), bad = () => { throw new TypeError(`'${v}' is not an easing function`); };
+  const t = lower(asciiTrim(v.replace(/\/\*.*?\*\//gs, " ").replace(/\\([0-9a-f]{1,6})\s?/gi, (_, h) => String.fromCodePoint(Math.min(0x10ffff, parseInt(h, 16)))))), bad = () => { throw new TypeError(`'${v}' is not an easing function`); };
   if (t === 'linear') return { text: t, at: (p) => p };
   if (Object.hasOwn(NAMED_EASINGS, t)) return { text: t, at: bezier(...NAMED_EASINGS[t]) };
   if (t === 'step-start') return { text: 'steps(1, start)', at: steps(1, 'start') };
@@ -272,11 +272,45 @@ function shadowBetween(a, b, k, n = 3, add = false) {
   }
   return out.length === 0 ? 'none' : out.join(', ');
 }
-const mixValues = (prop, a, b, k) => smooth(prop, a, b, k) ?? jump(prop, a, b, k);
+const mixValues = (prop, a, b, k) => { const v = smooth(prop, a, b, k); return v === null || v === undefined ? jump(prop, a, b, k) : k < 0 || k > 1 ? notLess(prop, v) : v; };
+/** A custom property that a script has described moves like a property of its kind. */
+const LIKE = { length: 'left', percentage: 'left', 'length-percentage': 'left', color: 'color', integer: 'z-index', 'transform-function': 'transform', 'transform-list': 'transform' };
+const described = (prop) => S(document).described?.get(prop)?.kinds ?? null;
+function ownBetween(prop, a, b, k, how = undefined) {
+  const kinds = described(prop);
+  if (kinds === null) return null;
+  for (const t of kinds) {
+    if (t.kind === undefined || t.kind === 'image' || t.kind === 'url' || t.kind === 'custom-ident' || t.kind === 'string' || (ofKind([t], a) === null) || (ofKind([t], b) === null)) continue;
+    const like = LIKE[t.kind], one = (x, y) => (how !== undefined ? (like ? onTop(like, x, y, how) : between(x, y, 0, true)) : like ? (x === y ? x : smooth(like, x, y, k)) : between(x, y, k));
+    if (t.many === '' || t.kind === 'transform-list') return one(a, b);
+    const cutAt = t.many === '#' ? ',' : ' ', [x, y] = [a, b].map((v) => cssList(v, cutAt));
+    if (x.length !== y.length) return null;
+    const out = x.map((v, i) => one(v, y[i]));
+    return out.includes(null) ? null : out.join(t.many === '#' ? ', ' : ' ');
+  }
+  return null;
+}
+/** Cuts at `c` outside of brackets. */
+function cssList(v, c) {
+  const out = [];
+  let d = 0, from = 0;
+  for (let i = 0; i < v.length; i++) { if (v[i] === '(') d++; else if (v[i] === ')') d--; else if (v[i] === c && d === 0) { out.push(v.slice(from, i)); from = i + 1; } }
+  out.push(v.slice(from));
+  return out.map((x) => x.trim()).filter((x) => x !== '');
+}
+/** Two paths with the same commands; a flag of an arc is one when there is something of it. */
+function pathBetween(a, b, k) {
+  if (!a.startsWith('path(') || !b.startsWith('path(')) return null;
+  const [x, y] = [a, b].map((t) => absolutePath(pathSteps(unquoted(t.slice(5, -1).trim()))));
+  if (x.length !== y.length || x.length === 0 || x.some((s, i) => s.type !== y[i].type)) return null;
+  return `path("${pathText(x.map((s, i) => ({ type: s.type, values: s.values.map((v, j) => { const n = v + (y[i].values[j] - v) * k; return s.type === 'A' && (j === 3 || j === 4) ? (n > 0 ? 1 : 0) : n; }) })))}")`;
+}
 /** null = there is nothing between them. */
 function smooth(prop, a, b, k) {
   if (a === b) return b;
   if (prop === 'transform') { const v = transformBetween(a, b, k); if (v !== null) return v; }
+  else if (prop === 'd') return pathBetween(a, b, k);
+  else if (prop.startsWith('--')) return ownBetween(prop, a, b, k);
   else if (prop === 'filter' || prop === 'backdrop-filter') return filterBetween(a, b, k);
   else if (prop === 'box-shadow' || prop === 'text-shadow') return shadowBetween(a, b, k, prop === 'box-shadow' ? 4 : 3);
   else if (prop === 'vertical-align' && (lower(a) === 'baseline' || lower(b) === 'baseline')) return smooth(prop, lower(a) === 'baseline' ? '0px' : a, lower(b) === 'baseline' ? '0px' : b, k);
@@ -292,6 +326,7 @@ function smooth(prop, a, b, k) {
   return null;
 }
 function onTop(prop, under, v, how = 'add') {
+  if (prop.startsWith('--')) return under === '' ? v : ownBetween(prop, under, v, 0, how) ?? v;
   if (/^(?:box|text)-shadow$/.test(prop)) { const n = prop === 'box-shadow' ? 4 : 3, x = how === 'accumulate' ? shadowBetween(under, v, 1, n, true) : null, l = x === null ? [...(shadowsOf(under || 'none') ?? []), ...(shadowsOf(v) ?? [])] : []; return x ?? (l.length === 0 ? 'none' : l.map((s) => shadowText(s, n)).join(', ')); }
   if (prop === 'vertical-align') { if (lower(under) === 'baseline' || under === '') under = '0px'; if (lower(v) === 'baseline') v = '0px'; }
   if (/^(?:transform|filter|backdrop-filter)$/.test(prop) && how === 'accumulate' && under !== '' && under !== 'none' && v !== 'none') {
@@ -312,7 +347,11 @@ function onTop(prop, under, v, how = 'add') {
 let lastTime = 0;
 function frameTime() {
   if (S(win).dead) return null;
-  const now = hNow(), at = X.frameAt !== undefined && (X.inFrame || (now >= X.frameNow && now < X.frameNow + 16)) ? X.frameNow : Math.floor(now / 16) * 16;
+  const now = hNow();
+  // (While one script works, however long, it is the same time.)
+  if (X.frameTurn === (X.turn ?? 0) && now - X.frameRead < 200 && X.frameOf === win) return lastTime;
+  X.frameTurn = X.turn ?? 0; X.frameRead = now; X.frameOf = win;
+  const at = X.frameAt !== undefined && (X.inFrame || (now >= X.frameNow && now < X.frameNow + 16)) ? X.frameNow : Math.floor(now / 16) * 16;
   return (lastTime = Math.max(lastTime, at - startTime, 0));
 }
 class AnimationTimeline { constructor() { illegal(); } get currentTime() { return timeOf(S(this)); } get duration() { S(this); return null; } }
@@ -459,10 +498,14 @@ class KeyframeEffect extends AnimationEffect {
     const s = Eff(this);
     if (s.cssFrames) return s.cssFrames();
     const { frames } = s, at = placed(frames);
-    return frames.map((f, i) => { const o = { offset: f.offset, computedOffset: at[i], easing: f.ease.text, composite: f.composite }; for (const [k, v] of f.values) oDefine(o, k, { value: v, writable: true, enumerable: true, configurable: true }); return o; });
+    return frames.map((f, i) => { const o = { offset: f.offset, computedOffset: at[i], easing: f.ease.text, composite: f.composite }; for (const [k, v] of f.values) oDefine(o, k, { value: keptText(k, v), writable: true, enumerable: true, configurable: true }); return o; });
   }
   setKeyframes(keyframes) { const s = S(this); if (arguments.length < 1) few(1, arguments.length); s.frames = readKeyframes(keyframes); s.byProperty = undefined; s.cssFrames = undefined; s.first = undefined; if (s.animation?.css) s.animation.css.own.add('keyframes'); if (s.animation) changed(s.animation); }
 }
+/** A value as it is read back. */
+const keptText = (k, v) => { if (typeof v !== 'string' || /\bvar\(/i.test(v)) return v; const x = cssTaken(k === 'cssFloat' ? 'float' : cssName(k), v); return typeof x === 'string' ? x : v; };
+/** A time given as a number or as a value with a unit (CSS Typed OM), in milliseconds. */
+const timeGiven = (v) => { const n = branded(v) ? S(v).num : undefined; if (n === undefined) return finite(v); if (n !== 'unit' || !['number', 'ms', 's'].includes(S(v).u)) throw new TypeError('not a time'); return S(v).u === 's' ? S(v).v * 1000 : S(v).v; };
 const pseudoName = (v) => { if (v === null) return null; const t = str(v); if (/^:(?:before|after|first-line|first-letter)$/.test(t)) return `:${t}`; if (!/^::[a-z-]+(?:\([^()]*\))?$/i.test(t)) fail('SyntaxError', `'${t}' is not a pseudo-element`); return t; };
 idl(KeyframeEffect);
 
@@ -480,6 +523,9 @@ function byProperty(e) {
   });
   return (e.byProperty = out);
 }
+const SIZE_WORDS = { 'xx-small': 9, 'x-small': 10, small: 13, medium: 16, large: 18, 'x-large': 24, 'xx-large': 32, 'xxx-large': 48, larger: 1.2, smaller: 1 / 1.2 };
+/** Of a length that cannot be negative. */
+const notLess = (prop, v) => { if (!v.startsWith('-')) return v; const w = grammarOf(prop)?.words; return w?.has('len+') && !w.has('len') && /^-[\d.]+(?:e[+-]?\d+)?px$/i.test(v) ? '0px' : v; };
 /** A value of a keyframe as a computed one: lengths in px, `inherit` and the like as what they mean for the element. */
 function computedOf(el, prop, v, base) {
   if (/\bvar\(/i.test(v)) { v = withVariables(el, v, null); if (v === null) return base(); }
@@ -487,10 +533,11 @@ function computedOf(el, prop, v, base) {
   if (word === 'inherit' || (word === 'unset' && /^(?:color|visibility|cursor|direction|font|letter-spacing|line-height|text-align|text-indent|text-shadow|text-transform|white-space|word-spacing|list-style|border-spacing|border-collapse|fill|stroke|accent-color|caret-color|quotes)/.test(prop))) { const p = hParent(el.id); return p === null || hKind(p) !== ELEMENT ? '' : styleOf(S(wrap(p)), prop); }
   if (word === 'revert' || word === 'revert-layer') return base();
   if (word === 'initial' || word === 'unset') { const x = FIRST[prop] ?? INITIAL.get(prop); if (x !== undefined) return x; }
-  if (word === 'currentcolor') return styleOf(el, 'color');
+  if (word === 'currentcolor') { if (prop !== 'color') return styleOf(el, 'color'); const p = hParent(el.id); return p === null || hKind(p) !== ELEMENT ? 'rgb(0, 0, 0)' : styleOf(S(wrap(p)), 'color'); }
+  if (prop === 'font-size' && Object.hasOwn(SIZE_WORDS, word)) { const p = hParent(el.id), k = SIZE_WORDS[word]; return k > 2 ? `${k}px` : `${short(k * (p === null || hKind(p) !== ELEMENT ? 16 : parseFloat(styleOf(S(wrap(p)), 'font-size')) || 16))}px`; }
   if (/color$|^(?:fill|stroke)$/.test(prop)) { const c = hCColor(v, 0, 0, 0, 1); return c === null ? v : c.at(-1)[0] === '#' ? colorText(c) : c.at(-1); }
   if (prop === 'font-weight') { if (word === 'normal') return '400'; if (word === 'bold') return '700'; if (word === 'bolder' || word === 'lighter') { const p = hParent(el.id), w = p === null || hKind(p) !== ELEMENT ? 400 : +(styleOf(S(wrap(p)), prop) || 400) || 400; return word === 'bolder' ? (w < 350 ? '400' : w < 550 ? '700' : '900') : w < 550 ? '100' : w < 750 ? '400' : '700'; } }
-  if (prop.startsWith('--')) return v;
+  if (prop.startsWith('--')) return described(prop) === null ? v : computedOwn(el, prop, v);
   if (!/\d(?:r?em|r?ex|r?ch|r?lh|v[wh]|vmin|vmax)\b/i.test(v)) return /\bcalc\(/i.test(v) ? worked(v) : v;
   const size = (x) => parseFloat(x === null ? '16' : styleOf(x, 'font-size')) || 16;
   // (The font size itself is measured with that of the parent.)
@@ -514,7 +561,7 @@ function withVariables(el, v, pseudo, deep = 0) {
 
 /** What an effect makes of the property `prop`, over the value `under()`. */
 function valueAt(e, prop, frames, progress, iteration, under) {
-  const full = (f) => { if (f[1] === null) return under(); const how = f[3] ?? e.composite, v = computedOf(e.target, prop, f[1], under); return how === 'replace' ? v : onTop(prop, under(), v, how); };
+  const full = (f) => { if (f[1] === null) return under(); const how = f[3] ?? e.composite, v = notLess(prop, computedOf(e.target, prop, f[1], under)); return how === 'replace' ? v : onTop(prop, under(), v, how); };
   let l = frames;
   if (l[0][0] !== 0) l = [[0, null, e.first ?? parseEasing('linear'), 'replace'], ...l];
   if (l[l.length - 1][0] !== 1) l = [...l, [1, null, parseEasing('linear'), 'replace']];
@@ -551,7 +598,7 @@ function animatedStyle(el, only = undefined, pseudo = null) {
   for (const a of [...live].filter((a) => a.effect?.target === el && a.effect.pseudo === pseudo && a.replace !== 'removed').sort(order)) {
     const e = a.effect, c = computed(e);
     if (c.progress === null) continue;
-    for (const [prop, frames] of byProperty(e)) if (only === undefined || only === prop) out.set(prop, valueAt(e, prop, frames, c.progress, c.iteration, () => out.get(prop) ?? (pseudo === null ? hStyle(el.id, prop) : hPseudoStyle(el.id, pseudo, prop)) ?? ''));
+    for (const [prop, frames] of byProperty(e)) if (only === undefined || only === prop) out.set(prop, valueAt(e, prop, frames, c.progress, c.iteration, () => out.get(prop) ?? (pseudo === null ? (prop.startsWith('--') ? computedOwn(el, prop, hStyle(el.id, prop)) : hStyle(el.id, prop) ?? startValue(el, prop)) : hPseudoStyle(el.id, pseudo, prop)) ?? ''));
   }
   return out;
 }
@@ -620,7 +667,7 @@ function tellFinish(a) {
   a.finished.resolve(a.self);
   tellEvent(a, 'finish', nowOf(a), a.timeline === null || a.start === null ? -Infinity : a.start + (a.rate === 0 ? 0 : endOf(a.effect) / a.rate));
 }
-function tellEvent(a, type, time, at) { events.push({ a, type, time, at }); tickSoon(); }
+function tellEvent(a, type, time, at) { events.push({ a, type, time, at, told: timeOf(a.timeline) }); tickSoon(); }
 function play(a, rewind) {
   if (a.css && !a.owner && stateOf(a) === 'idle') a.number = ++made;
   const stopped = a.pending === 'pause', t = nowOf(a), end = endOf(a.effect), rate = rateOf(a);
@@ -691,7 +738,7 @@ function tick() {
   for (const el of shown) showStyle(el);
   checkpoint();
   const list = events.splice(0).sort((x, y) => (x.at === y.at ? order(x.a, y.a) : x.at - y.at));
-  for (const { a, type, time, css } of list) { if (css) { css(type, time); checkpoint(); continue; } const e = makeEvent(AnimationPlaybackEvent, type); Object.assign(S(e), { currentTime: time, timelineTime: timeOf(a.timeline) }); dispatch(a, a.self, e); checkpoint(); }
+  for (const { a, type, time, css, told } of list) { if (css) { css(type, time); checkpoint(); continue; } const e = makeEvent(AnimationPlaybackEvent, type); Object.assign(S(e), { currentTime: time, timelineTime: told }); dispatch(a, a.self, e); checkpoint(); }
   tickSoon();
 }
 /** "Remove replaced animations": a finished one that others, finished too, cover whole is dropped. */
@@ -722,7 +769,7 @@ class Animation extends EventTarget {
   set timeline(v) { const s = An(this), t = timelineArg(v); if (t === s.timeline) return; const now = nowOf(s); if (s.css && now !== null && s.effect) s.css.active = Math.max(0, Math.min(now - s.effect.timing.delay, activeOf(s.effect.timing))); s.timeline = t; if (s.start !== null && t !== null) s.hold = null;  updateFinished(s, false, false); }
   get startTime() { return An(this).start; }
   set startTime(v) {
-    const s = An(this), t = v === null ? null : finite(v), now = timeOf(s.timeline), was = (applyLater(s), nowOf(s));
+    const s = An(this), t = v === null ? null : timeGiven(v), now = timeOf(s.timeline), was = (applyLater(s), nowOf(s));
     if (now === null && t !== null) s.hold = null;
     byScript(s, false, () => {
       applyRate(s);
@@ -732,7 +779,7 @@ class Animation extends EventTarget {
       updateFinished(s, true, false);
     });
   }
-  get currentTime() { return nowOf(An(this)); } set currentTime(v) { setNow(An(this), v === null ? null : finite(v)); }
+  get currentTime() { return nowOf(An(this)); } set currentTime(v) { setNow(An(this), v === null ? null : timeGiven(v)); }
   get playbackRate() { return An(this).rate; }
   set playbackRate(v) { const s = An(this), r = finite(v); s.pendingRate = null; const t = nowOf(s); s.rate = r; if (t !== null) setNow(s, t); }
   get playState() { return stateOf(An(this)); }

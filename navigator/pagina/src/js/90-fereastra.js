@@ -88,6 +88,7 @@ function runTimer() {
   if (t.frame && renderBlocked(S(S(t.win).api.document))) { t.at = now + 16; planTimer(t.at, t); return true; }
   if (t.repeat) { t.nested++; t.at = now + Math.max(t.ms, t.nested > 5 ? 4 : 0); planTimer(t.at, t); } else timers.delete(t.id);
   X.nesting = t.nested + 1;
+  X.turn = (X.turn ?? 0) + 1;
   const w = S(t.win), running = X.running;
   X.running = t.win;
   // The browser's own tasks (`page` not set) let the promise jobs run between the listeners they call.

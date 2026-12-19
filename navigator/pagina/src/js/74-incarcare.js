@@ -251,6 +251,8 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el, tag, by) => {
   }
   // (An `import()` later in a worker.)
   else if (kind === 'module' && S(a).credentials !== undefined) r.credentials = S(a).credentials;
+  // (What a worklet imports is asked for by the page that made it, under its policy.)
+  if (kind === 'module' && S(a).worklet) Object.assign(r, { doc: S(S(S(a).parent).api.document), dest: r.dest === 'script' ? 'audioworklet' : r.dest });
   r.origin = originText(r.doc);
   bringFile(r, (x) => {
     const type = x.error === undefined ? typeOf(x.headers)?.essence ?? '' : '';

@@ -509,7 +509,7 @@ fn serialize(vm: &mut Vm, st: &mut S, key: JsStr, holder: ObjId, out: &mut Vec<u
         }
         Value::Obj(o) if !vm.is_callable(&value) => {
             let o = *o;
-            if vm.htmldda == Some(o) {
+            if vm.undetectable(o) {
                 return Ok(false);
             }
             if st.stack.contains(&o) {

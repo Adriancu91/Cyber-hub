@@ -49,7 +49,7 @@ const commas = (t) => { const out = []; let d = 0, from = 0; for (let i = 0; i <
 const firstOf = (p) => K.FIRST[p] ?? INITIAL.get(p) ?? (/^(?:margin|padding|min-|scroll-)/.test(p) ? '0px' : /^(?:top|right|bottom|left|width|height)$/.test(p) ? 'auto' : /^max-|shadow$/.test(p) ? 'none' : '');
 const NOW = 0, BEFORE = 1, STARTING = 2;
 const ask = (r, p, when = NOW) => hMotionStyle(r.el.id, r.pseudo, p, when) ?? firstOf(p);
-const valued = (r, p, when = NOW) => { const v = ask(r, p, when); return p.startsWith('--') ? asciiTrim(v) : K.computedOf(r.el, p, v, () => v); };
+const valued = (r, p, when = NOW) => { const v = ask(r, p, when); return p.startsWith('--') ? asciiTrim(computedOwn(r.el, p, v) ?? '') : K.computedOf(r.el, p, v, () => v); };
 /** A time in milliseconds. */
 const timeOfText = (t) => { const v = mathOf(t); return v === null || v[1] !== 's' ? 0 : +(v[0] * 1000).toFixed(6); };
 const easingOf = (t) => { try { return parseEasing(t); } catch { return parseEasing('ease'); } };
@@ -80,7 +80,7 @@ function transitionsOf(r) {
   };
 }
 /** Can it go from one value to the other? */
-const goes = (prop, a, b, m) => a !== b && K.animatedName(camel(prop)) !== null && (m.discrete ? true : !prop.startsWith('--') && K.smooth(prop, a, b, 0.5) !== null && !(SIZED_.test(prop) && (!/\d/.test(a) || !/\d/.test(b))));
+const goes = (prop, a, b, m) => a !== b && K.animatedName(camel(prop)) !== null && (m.discrete ? true : (!prop.startsWith('--') || S(document).described?.has(prop)) && K.smooth(prop, a, b, 0.5) !== null && !(SIZED_.test(prop) && (!/\d/.test(a) || !/\d/.test(b))));
 const SIZED_ = /^(?:width|height|top|right|bottom|left|min-|max-|margin|padding)/;
 const LINEAR = parseEasing('linear');
 const frameOf = (offset, values) => ({ offset, easing: 'linear', ease: LINEAR, composite: 'auto', values });

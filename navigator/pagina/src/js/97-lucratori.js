@@ -17,8 +17,9 @@ const workerAllowed = (url) => url.startsWith('data:') || ((url.startsWith('blob
 
 /** Asks bridge.rs for the script of a worker. `job` = { url, type, name, kind, ready(window), failed() }. */
 function startWorker(job) {
-  if (!workerAllowed(job.url)) { addTimer(() => job.failed(), 0, false, []); return; }
-  if (X.policed && !/^https?:/.test(job.url) && policyStops(S(document), { dest: job.kind === 'shared' ? 'sharedworker' : 'worker' }, hUrlParse(job.url, null) ?? [], job.url)) { addTimer(() => job.failed(), 0, false, []); return; }
+  // (The empty one of a worklet is ours, not the page's: no policy speaks of it.)
+  if (!job.ours && !workerAllowed(job.url)) { addTimer(() => job.failed(), 0, false, []); return; }
+  if (!job.ours && X.policed && !/^https?:/.test(job.url) && policyStops(S(document), { dest: job.kind === 'shared' ? 'sharedworker' : 'worker' }, hUrlParse(job.url, null) ?? [], job.url)) { addTimer(() => job.failed(), 0, false, []); return; }
   if (job.url.startsWith('blob:')) job.blob = blobHere(job.url) !== undefined;
   job.owner = win;
   if (ALL && /^https?:/.test(job.url)) {

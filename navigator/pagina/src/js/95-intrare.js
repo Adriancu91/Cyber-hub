@@ -307,7 +307,9 @@ function inputTouch(type, node, x, y, id) {
 function inputWheel(node, x, y, deltaX, deltaY) {
   if (X.lock) { node = X.lock.s.self; ({ x, y } = X.lock); }
   const target = inputTarget(node), cancelable = stoppable(target, 'wheel') || stoppable(target, 'mousewheel');
-  return dispatch(S(target), target, inputEvent(win.WheelEvent, 'wheel', mouseInit(x, y, { deltaX, deltaY, cancelable })));
+  const e = inputEvent(win.WheelEvent, 'wheel', mouseInit(x, y, { deltaX, deltaY, cancelable }));
+  S(e).notch = true;
+  return dispatch(S(target), target, e);
 }
 
 const KEY_CODES = { Backspace: 8, Tab: 9, Enter: 13, Shift: 16, Control: 17, Alt: 18, Escape: 27, ' ': 32, PageUp: 33, PageDown: 34, End: 35, Home: 36, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Delete: 46, Meta: 91 };
