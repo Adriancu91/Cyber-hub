@@ -1,1 +1,1 @@
-liber · terminat 2026-12-19 15:21 · următorul pas: N3b, B6 — întâi dosarele nemăsurate (content-security-policy, html/canvas, svg, web-animations), apoi alte scene cu biblioteci adevărate și permissions-policy/reporting (părțile 100+)
+ocupat · început 2026-12-19 18:21 · sarcina: N3b, B6 părțile 100+ (content-security-policy, html/canvas, svg, web-animations, shadow-dom măsurate și reparate; apoi permissions-policy / reporting) · estimat gata: 21:21
