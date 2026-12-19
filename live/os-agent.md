@@ -1,40 +1,41 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-19 18:07 (ceasul OS-ului) · tura 177 · fara abateri noi
+**Actualizat:** 2026-12-19 18:32 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-19 18:07, acum)
-**Acum ruleaza:** lista automata, testul 6 din 7 (`test-placa`, pe placa video), cu 72.819 pasi planificati. Calculatorul e pornit de aproximativ 5 ore si 53 de minute.
-**Cifre:** jurnalul nu arata pasul curent, viteza, pierderile sau temperatura. Se vad doar comenzile trimise repetat catre placa video, la cateva sutimi de secunda distanta.
-**Memorie:** aproximativ 5,2 GiB folosita, aproximativ 122,5 GiB libera. Reteaua e conectata (100 Mb/s).
-**Abateri:** nu apar erori sau avertismente, doar mesaje informative. Testul 6/7 inca nu s-a terminat (raport: `/usb/auto/raport-20261219-1214.txt`). In `/usb/lucrari` nu e nicio lucrare.
+## Rezumatul lui Claude (2026-12-19 18:32, acum)
+- **Acum:** lista automata e la ultimul pas, [7/7] antrenare punct-513. Calculatorul e pornit de aproximativ 6 ore si 18 minute.
+- **Testul placii video (C-54):** toti cei 17 pasi au trecut, cu 5.861.481 scrieri, iar cele 16 simboluri au fost verificate cu procesorul. Rapoartele au fost trimise in hub cu succes.
+- **Memorie:** 125.656 MiB libera si circa 5 GiB folosita. Reteaua e legata la 100 Mb/s.
+- **Abateri:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Firul 11 a fost oprit fortat (cod -9).
+- **Lipsesc din date:** pasii, viteza si pierderile antrenarii, plus temperatura.
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 2 min, fara Claude)
+## Cifrele brute (la fiecare 0 min, fara Claude)
 ```
 $ uptime
-pornit de 21176.09 s
+pornit de 22682.10 s
 $ mem
-memorie: libera 125462 MiB, folosita 5412352 KiB (heap 362853 / 4984560 KiB)
+memorie: libera 125656 MiB, folosita 5212952 KiB (heap 27446 / 4984560 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 19181, primite 40947
+  pachete trimise 24117, primite 47143
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000013, RDT 00000012, TDH 0000000d, TDT 0000000d (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000007, RDT 00000006, TDH 00000015, TDT 00000015 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261219-1214.txt); ultimul rand pornit: [6/7] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 72819 --punct-513 2000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet
+in lucru (/usb/auto/raport-20261219-1214.txt); ultimul rand pornit: [7/7] antrenare punct-513
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[21176.570] INFO  gpu: jurnal: bar0 w 0xb830b0: 0x00000001 <- 0x80000001 => 0x80000001
-[21176.570] INFO  gpu: jurnal: nota: soneria canalului de lucru (I10): scriere fara recitire
-[21176.570] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
-[21176.570] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
-[21176.570] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x00015e29 => 0x00015e29
+[22642.190] INFO  gpu: gpu0: i12-q8-matvec: TRECE
+[22642.200] INFO  gpu: gpu0: i13-strat: TRECE
+[22642.200] INFO  gpu: gpu0: i14-simbol: TRECE
+[22642.200] INFO  gpu: gpu0: bus-master-oprit: TRECE
+[22642.210] INFO  gpu: gpu0: tur-dupa: TRECE
 ```
