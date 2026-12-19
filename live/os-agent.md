@@ -1,13 +1,13 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-19 19:38 (ceasul OS-ului) · tura 5 · fara abateri noi
+**Actualizat:** 2026-12-19 19:40 (ceasul OS-ului) · tura 6 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-19 19:29; urmatorul la abatere sau la ~10 min)
-**Acum:** calculatorul e pornit de 34 de secunde. Nu ruleaza nicio lucrare de antrenare. Lista automata arata pasul 3 din 7: examenul de validare al modelului kronos „ultimul-513” pe 3 seturi. Separat a pornit ciclul de test Q-3 pe cand-766a.
-**Cifre:** nu exista pasi, viteza sau pierderi, pentru ca nu e nicio antrenare. Memorie libera ~130 GB, folosita ~472 MB (heap 44 din 51 MB). Temperatura nu apare in date.
-**Nepotrivire:** jurnalul spune la 5,5 s ca lista automata s-a terminat, dar starea o arata inca in lucru la pasul 3/7. Nu e clar daca examenul kronos ruleaza sau a ramas neterminat.
-**Avertisment:** verificarea de sanatate a dat 8 bune si 1 atentie. Exista un raport de cadere vechi pentru kronos, din 15.12.2026, 15:24. De la pornirea asta nu a cazut nimic.
-**Retea:** merge, dar doar la 100 Mb/s. La pornire placa nu a confirmat initializarea (LAN_INIT_DONE).
+## Rezumatul lui Claude (2026-12-19 19:40, acum)
+**Acum ruleaza** lista automata, pasul 3 din 7: modelul „ultimul-513” este verificat pe 3 seturi de validare. Nu exista lucrari pornite separat.
+**Calculatorul** e pornit de aproximativ 11 minute. Memoria e aproape toata libera (aprox. 127 GiB), iar folosita e doar aprox. 526 MiB.
+**Reteaua** merge normal: legatura e activa la 100 Mb/s, cu 994 pachete trimise si 1865 primite.
+**Jurnalul** nu are erori sau avertismente. Programul gh-ia a cerut acces la cheia GitHub, iar un fir s-a inchis normal (cod 0).
+**Lipsesc din date:** pasi, viteza, pierderi si temperatura, deci nu le pot raporta.
 
 ## Abateri noi
 - niciuna
@@ -15,7 +15,7 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 549.75 s
+pornit de 674.33 s
 $ mem
 memorie: libera 130221 MiB, folosita 538348 KiB (heap 43248 / 51092 KiB)
 $ lucrare stare
@@ -23,9 +23,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 903, primite 1552
+  pachete trimise 994, primite 1865
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000010, RDT 0000000f, TDH 00000007, TDT 00000007 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000009, RDT 00000008, TDH 00000002, TDT 00000002 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261219-1929.txt); ultimul rand pornit: [3/7] run kronos --model ultimul-513 --examen /usb/antrenare/validare/1/validare_curata.txt --examen /usb/antrenare/validare/2/validare_curata.txt --examen /usb/antrenare/validare/3/validare_curata.txt
