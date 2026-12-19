@@ -246,3 +246,25 @@ Nu apar erori sau avertismente, doar mesaje obisnuite (INFO).
 
 **Abateri:** placa de retea a raportat la pornire „LAN_INIT_DONE nu a venit”, dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit (nu e o eroare). Nu sunt erori.
 
+2026-12-19 04:59 tura 6
+**Acum:** lista automata e la pasul 3 din 7. Verifica modelul Kronos (punctul 513, pasul de antrenare 66544) pe cele 3 seturi de validare.
+**Cifre:** calculatorul merge de aproximativ 11 minute. Memorie libera: circa 127 GiB, folosita: circa 505 MiB. Pierderile, viteza si temperatura nu apar inca in date.
+**Retea:** conectata, 100 Mb/s (626 pachete trimise, 867 primite). Nu e nicio lucrare in coada.
+**Jurnal:** gh-ia a cerut acces la cheia GitHub, iar firul 16 s-a inchis normal (cod 0). Nu apar erori sau avertismente.
+
+2026-12-19 05:10 tura 11
+Acum ruleaza lista automata, pasul 3 din 7: evaluarea modelului de la pasul 66544 (punct 513) pe 3 seturi de validare. Raportul se scrie in /usb/auto/raport-20261219-0449.txt.
+Calculatorul e pornit de aproximativ 21 de minute. Memorie: 130242 MiB libera, aproximativ 505 MiB folosita, heap 26822 din 31808 KiB.
+Nu am primit date despre viteza, pierderi sau temperatura. Nu exista lucrari in /usb/lucrari.
+Reteaua e conectata la 100 Mb/s.
+In jurnal: gh-ia a cerut acces la /usb/github.token, apoi firul 21 s-a incheiat normal (cod 0). Nu apar erori sau avertismente.
+
+2026-12-19 05:20 tura 16
+**Acum ruleaza** lista automata, pasul 3 din 7: se verifica modelul salvat la pasul 66544 (punct-513) pe cele 3 seturi de validare. Rezultatul nu a aparut inca.
+
+**Calculatorul** e pornit de aproximativ 32 de minute. Memoria e aproape toata libera (aproximativ 130 GB), iar heap-ul e folosit 84%. Reteaua merge la 100 Mb/s. Nu sunt lucrari in coada.
+
+**Jurnal:** gh-ia a cerut acces la tokenul GitHub. Firul 26 s-a terminat normal (cod 0). Nu sunt erori sau avertismente.
+
+Datele nu contin viteza, pierderea sau temperatura.
+
