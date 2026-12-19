@@ -1,1 +1,1 @@
-liber · terminat 2026-12-19 01:12 · următorul pas: CI 774 și rularea de noapte; răspunsul cozii din hub; C-203 p. 4 (OS-ul pe SSD)
+ocupat · început 2026-12-19 02:36 · sarcina: P6-551, C-203 punctul 4 (OS-ul pe SSD: versiunea, marcajul și revenirea de pe discul de pornire) + unirea bancului P6-TUF-117 · estimat gata: 05:15
