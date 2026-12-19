@@ -728,3 +728,34 @@ Nu au aparut randuri noi in jurnal, deci nu am date despre pierderi, viteza sau 
 
 **Lipsesc din aceste randuri:** viteza, pierderile, temperatura si pasul la care a ajuns testul. Testul 6 nu s-a terminat inca.
 
+2026-12-19 13:30 tura 47
+Ruleaza lista automata, pasul 6 din 7: testul placii video, programat pentru 72.819 pasi in loturi de 6. Calculatorul e pornit de aproximativ 1 ora si 17 minute.
+
+Jurnalul nu arata inca pasul curent, viteza sau pierderile, doar activitatea placii.
+
+Placa video: 61 °C, nucleul la 1935 MHz si incarcat 99%, memoria la 9501 MHz si incarcata 72%. Consuma 279 W din limita de 290 W.
+
+Placa incetineste putin (cod 4), dar nu din cauza temperaturii, ci probabil pentru ca e aproape de limita de putere.
+
+Memoria calculatorului: aproximativ 5,2 GB folositi, aproximativ 122 GB liberi. Reteaua e conectata (100 Mb/s).
+
+Nu apar erori sau avertismente, iar testul e inca in desfasurare.
+
+2026-12-19 13:41 tura 52
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video planificat pentru 72.819 pasi. Calculatorul e pornit de circa 87 de minute. Raportul se scrie in /usb/auto/raport-20261219-1214.txt.
+
+**Cifre:** memoria e ok, cu circa 122 GiB libere si circa 5,2 GiB folosite. Reteaua e conectata la 100 Mb/s, cu 5.592 pachete trimise si 12.578 primite. In datele primite nu apar pasul curent, viteza, pierderile sau temperatura.
+
+**Jurnal:** doar mesaje informative. Placa video primeste aceleasi comenzi la cateva sutimi de secunda. Nota repetata „scriere fara recitire” e marcata informativ, nu ca eroare. Nu apare nicio eroare sau avertisment. Testul 6/7 nu s-a terminat inca.
+
+2026-12-19 13:52 tura 57
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test al placii video pe 72819 pasi, cu loturi de 6. Raportul se scrie in /usb/auto/raport-20261219-1214.txt. In randurile noi nu apar pasul curent, viteza sau pierderile.
+
+**Placa video:** 66,8 °C, incarcata 100%, memoria ei 69%. Ceasurile sunt 1920 MHz (nucleu) si 9501 MHz (memorie), la performanta maxima (P0).
+
+**Putere:** 280,5 W din limita de 290 W. Placa e franata usor de limita de putere (motiv 0x4), nu de temperatura.
+
+**Calculator:** pornit de aproximativ 1 h 38 min. Foloseste 5,2 GiB de memorie si mai are libere 122,5 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** fara erori sau avertismente. Toate valorile placii s-au citit corect.
+
