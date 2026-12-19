@@ -1,1 +1,1 @@
-ocupat · început 2026-12-19 00:21 · sarcina: N3b, B6 — dosarele nemăsurate (html/browsers, html/dom, shadow-dom, custom-elements), apoi loturi noi (părțile 86+: numele și rolul elementelor pentru cititoarele de ecran) · estimat gata: 05:30
+liber · terminat 2026-12-19 03:51 · următorul pas: N3b, B6 — dosarele nemăsurate (html/webappapis, service-workers, workers, input-events), apoi un lot nou (părțile 91+)
