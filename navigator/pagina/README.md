@@ -199,5 +199,14 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **`Math` din `cyber_js` dă acum rezultatul exact rotunjit** (`js/src/exact.rs`): se iau amândouă dosarele.
 - Uneltele noastre: `URL=https://… cargo run --release --example pagina -- pagina.html` nu mai cere nimic din afară și arată și pozele scrise în pagină.
 
+### Sesiunea 31 (19 dec 2026)
+- **`Pagina::pointed`** (nou, opțional): spune ce înseamnă acum `:hover`, `:active`, `:focus`, `:focus-visible`, `:focus-within` (aceeași stare pe care o folosesc selectorii legăturii). Dacă foile tale de stil știu deja de mouse și de taste, nu ai nimic de scris.
+- **Proprietățile CSS pe care nu le cunoști** (`computed_style` întoarce `None`) nu mai ies goale în `getComputedStyle`: legătura dă ce scrie pe element sau valoarea de la început din standard (`src/js/29-inceput.js`). Continuă să întorci `None` la ce nu știi, nu un text gol.
+- **`getComputedStyle` pentru un nume propriu** (`--x`) descris de pagină cu `CSS.registerProperty` e verificat și socotit de legătură. `var(--x)` din foile de stil rămâne al tău: dacă vrei și valoarea de la început, o dai tu.
+- **Codurile tastelor** (`keyCode`) se iau acum după tastă, nu după semn: la `key(…)` dă și `code` (`"Digit9"`), când îl știi.
+- **Camera și microfonul**: `navigator.mediaDevices` există și spune cinstit că nu e niciun aparat; `getGamepads()` la fel. Filmele protejate (EME): „nu se poate”.
+- **`cyber_js` s-a schimbat** (`date.rs`, `vm.rs`, `lib.rs`, `builtins.rs`, `collections.rs`, `json.rs`, `lexer.rs`): **se iau amândouă dosarele**. Funcțiile unui preludiu se arată scripturilor ca funcții ale navigatorului (`[native code]`).
+- Uneltele noastre: `tools/scene/` (32 de scene cu biblioteci adevărate, față de Chromium) și `RASPUNSURI=<dosar>` la `examples/pagina`.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

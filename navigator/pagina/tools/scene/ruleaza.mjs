@@ -1,7 +1,7 @@
 // The scenes with real libraries, here and in Chromium. From a folder of its own, outside the hub, with the packages installed there
-// (`pachete.txt`: npm i --ignore-scripts --legacy-peer-deps …):
-//   SCENE=<this folder> PAGINA=<target>/release/examples/pagina node ruleaza.mjs [names]        (Playwright found with NODE_PATH)
-// Only what the scenes write is compared; nothing from the packages stays in the hub. `V=1` shows the differences, `REF=1` asks Chromium again.
+// (npm i --ignore-scripts --legacy-peer-deps $(cat pachete.txt); then rm -rf node_modules/jstree/node_modules):
+//   PAGINA=<target>/release/examples/pagina PLAYWRIGHT=<its folder> node <here>/ruleaza.mjs [names]
+// Only what the scenes write is compared; nothing from the packages stays in the hub. What each wrote: rezultate/<name>.chromium and .noi; `REF=1` asks Chromium again.
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';

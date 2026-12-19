@@ -78,6 +78,11 @@ const START_VALUES = new Map([
   ['0px', 'border-spacing'], ['serif', 'font-family'],
   ['0px', 'min-width min-height min-inline-size min-block-size'],
   ['3px', 'outline-width column-rule-width row-rule-width'],
+  ['superellipse(1)', 'corner-top-left-shape corner-top-right-shape corner-bottom-right-shape corner-bottom-left-shape corner-shape'], ['0px', 'word-spacing'], ['normal', 'unicode-bidi justify-items speak color-scheme text-box'],
+  ['auto', 'column-width alignment-baseline buffered-rendering color-rendering page -webkit-font-smoothing -webkit-locale -webkit-mask-box-image-width -webkit-user-drag caret'], ['0%', 'background-position-x background-position-y'],
+  ['slice', '-webkit-box-decoration-break'], ['auto 0deg', 'offset-rotate'], ['none', 'overlay position-area -webkit-box-reflect -webkit-mask-box-image -webkit-mask-box-image-source -webkit-text-combine -webkit-text-security -webkit-app-region app-region grid grid-template offset scroll-timeline view-timeline position-try hanging-punctuation line-clamp mask-border'],
+  ['anchor-visible', 'position-visibility'], ['over', 'ruby-position text-emphasis-position'], ['no-autospace', 'text-autospace'], ['stretch', '-webkit-box-align -webkit-mask-box-image-repeat'], ['normal', '-webkit-box-direction align-tracks justify-tracks'], ['0', '-webkit-box-flex -webkit-mask-box-image-outset'], ['1', '-webkit-box-ordinal-group'],
+  ['horizontal', '-webkit-box-orient'], ['start', '-webkit-box-pack'], ['0 fill', '-webkit-mask-box-image-slice'], ['logical', '-webkit-rtl-ordering'], ['read-only', '-webkit-user-modify'], ['mixed', '-webkit-text-orientation'],
 ].flatMap(([v, l]) => l.split(' ').map((k) => [k, v])));
 /** The value of a property that the page engine knows nothing of; '' = neither do we. */
 function startValue(el, k) {

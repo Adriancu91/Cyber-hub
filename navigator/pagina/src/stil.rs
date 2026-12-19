@@ -755,7 +755,7 @@ impl Styles {
                     };
                     let n: f64 = v[start..end].parse().ok()?;
                     out.push_str(&v[from..start]);
-                    out.push_str(&format!("{}{to}", (n * k * 1e6 + 0.5) as i64 as f64 / 1e6));
+                    out.push_str(&format!("{}{to}", six(n * k)));
                     from = i;
                     continue;
                 }
@@ -768,7 +768,7 @@ impl Styles {
             let n: f64 = v[start..end].parse().ok()?;
             out.push_str(&v[from..start]);
             let px = n * size * f64::abs(k);
-            out.push_str(&format!("{}px", (px * 10000.0 + 0.5) as i64 as f64 / 10000.0));
+            out.push_str(&format!("{}px", six(px)));
             from = i;
         }
         if from == 0 {
@@ -877,6 +877,20 @@ impl Styles {
         }
         initial(p, el, property)
     }
+}
+
+/// Six figures, as numbers are written back; whole numbers stay whole.
+fn six(n: f64) -> f64 {
+    if n == (n as i64) as f64 || n - n != 0.0 {
+        return n;
+    }
+    let (mut k, mut a) = (1.0, n.abs());
+    while a < 100_000.0 && k < 1e12 {
+        a *= 10.0;
+        k *= 10.0;
+    }
+    let r = (a + 0.5) as i64 as f64 / k;
+    if n < 0.0 { -r } else { r }
 }
 
 fn text_of<P: Pagina>(p: &P, el: Node) -> String {
