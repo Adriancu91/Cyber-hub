@@ -321,3 +321,5 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-19 05:11 · C-203 p. 4, pasul 3: pe disc, când versiunea nouă nu pornește deloc, pornește singură cea dinainte (P6-553, `719f66f`); și actualizarea tăiată la jumătate se întoarce. QEMU 6 / 6, zece porniri la rând pe SATA și NVMe. Cererea de probă pentru Kingston mutată pe acest commit.
 - 2026-12-19 05:11 · P6-TUF-118 (bancul discului Kingston) unit în `main`, cu trei cazuri noi.
 - 2026-12-19 08:55 · C-203 p. 5, partea OS: o antrenare Kronos se cere ca un rând al cozii, cu pachetul ales după nume; modelul scris de OS are cheile cerute de Kronos (P6-554, `87ee832`). QEMU 7 / 7; CI 777 verde.
+- 2026-12-19 12:51 · C-203 p. 4: `instaleaza-os scrie` pune pe SSD și tokenul GitHub și permisiunile din `hub/` („da” Adrian 11:07; P6-555, `db50562`), QEMU 5 / 5, discul pornește singur cu ele; cererea de probă pentru Kingston mutată pe acest commit.
+- 2026-12-19 12:51 · Proba cozii din hub a trecut pe placă (`cand-766a`); răspuns centrului: nopțile 6–7 prin coadă, rândurile Q-3 … Q-5 în stare. `os-778` anunțat GATA DE TEST (CI 778 verde); CI 779 verde.

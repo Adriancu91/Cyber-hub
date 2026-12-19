@@ -1,1 +1,1 @@
-ocupat · început 2026-12-19 12:36 · sarcina: P6-555 (cheile și pe SSD, DA Adrian 19 dec 11:07); os-778; răspunsul pentru nopțile 6–7 prin coadă · estimat gata: 14:50
+liber · terminat 2026-12-19 12:51 · următorul pas: CI pe db50562 (P6-555); nopțile 6–7 din coadă (Q-3 … Q-5); C-203 p. 6 (C-202), după răspunsurile din §7
