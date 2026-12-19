@@ -200,3 +200,31 @@ oDefine(CSS, 'registerProperty', { value: function registerProperty(definition) 
   if (start !== undefined && kinds !== null) { const v = /\bvar\(|\d(?:r?em|r?ex|r?ch|r?lh|cq\w+)\b/i.test(start) ? null : ofKind(kinds, start); if (v === null) fail('SyntaxError', `'${start}' is not of this kind`); start = v; }
   own.set(name, { kinds, start, inherits: !!d.inherits });
 }, writable: true, enumerable: true, configurable: true });
+
+// ---- how many arguments a function says it needs (Web IDL 3.7.7): those that can be left out do not count
+
+for (const line of `Node getRootNode 0;Document createElement 1 createElementNS 2;MutationObserver observe 1;HTMLSlotElement assignedElements 0 assignedNodes 0;HTMLSelectElement remove 0;FormData append 2 set 2
+ElementInternals setValidity 1;DOMPointReadOnly matrixTransform 0;CustomElementRegistry define 2;CanvasRenderingContext2D drawImage 3;OffscreenCanvasRenderingContext2D drawImage 3;AbortController abort 0;Navigator vibrate 1
+PluginArray item 1 namedItem 1;MimeTypeArray item 1 namedItem 1`.split(/[;\n]/)) {
+  const [C, ...l] = line.split(' '), o = oGetDesc(win, C)?.value?.prototype; // (those made only when they are asked for stay so)
+  for (let i = 0; i < l.length; i += 2) { const f = o && oGetDesc(o, l[i])?.value; if (typeof f === 'function') oDefine(f, 'length', { value: +l[i + 1], configurable: true }); }
+}
+for (const [k, n] of [['moveBy', 2], ['moveTo', 2], ['resizeBy', 2], ['resizeTo', 2], ['postMessage', 1]]) if (typeof win[k] === 'function' && oGetDesc(win, k)?.value) oDefine(win[k], 'length', { value: n, configurable: true });
+member(G.HTMLFormElement, { get relList() { return tokenList(E(this), 'rel', ['noreferrer', 'noopener', 'opener']); } });
+
+// ---- the parts of a table, given whole (HTML 4.9.1)
+
+const partSetter = (p, C, tag, put) => {
+  const { get } = oGetDesc(G.HTMLTableElement.prototype, p);
+  oDefine(G.HTMLTableElement.prototype, p, { get, set(v) {
+    const s = E(this), w = v === undefined ? null : v;
+    if (w !== null && !(branded(w) && C.prototype.isPrototypeOf(w))) throw new TypeError(`not a ${C.name}`);
+    if (w !== null && S(w).local !== tag) fail('HierarchyRequestError', `It is not a ${tag}`);
+    const old = get.call(this);
+    if (old !== null) this.removeChild(old);
+    if (w !== null) this.insertBefore(w, put(s));
+  }, enumerable: true, configurable: true });
+};
+partSetter('caption', G.HTMLTableCaptionElement, 'caption', (s) => wrap(hChildren(s.id)[0] ?? null));
+partSetter('tHead', G.HTMLTableSectionElement, 'thead', (s) => wrap(hKids(s.id).find((id) => { const k = S(wrap(id)); return k.ns !== HTML || (k.local !== 'caption' && k.local !== 'colgroup'); }) ?? null));
+partSetter('tFoot', G.HTMLTableSectionElement, 'tfoot', () => null);
