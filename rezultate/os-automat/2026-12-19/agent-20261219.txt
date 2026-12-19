@@ -326,3 +326,34 @@ Datele nu contin viteza, pierderea sau temperatura.
 
 **Abateri:** nicio eroare si niciun avertisment. Testul de la pasul 6 nu s-a terminat inca. Jurnalul noteaza ca scrierea catre canalul de lucru al placii video nu e verificata prin recitire. E doar informativ.
 
+2026-12-19 06:34 tura 51
+**Acum ruleaza** lista automata, pasul 6 din 7: un test pe placa video (configurat pentru 72.819 pasi, loturi de 6). Calculatorul e pornit de aproximativ 1 ora si 45 de minute.
+
+**Cifre:** memoria folosita e de circa 5,2 GB, iar libera de circa 122 GB. Viteza, pierderile si temperatura nu apar in datele primite.
+
+**Jurnalul** contine doar mesaje obisnuite (INFO) de la placa video, care se repeta la fiecare cateva sutimi de secunda. Nu apar erori sau avertismente.
+
+**Reteaua** e conectata la 100 Mb/s. Nu e nicio lucrare manuala in asteptare.
+
+**De urmarit:** testul 6/7 nu s-a terminat inca, iar raportul se scrie in /usb/auto/raport-20261219-0449.txt.
+
+2026-12-19 06:44 tura 56
+**Acum ruleaza:** lista automata, pasul 6 din 7, testul pe placa video (tinta 72819 pasi). Raportul se scrie in `/usb/auto/raport-20261219-0449.txt`. Nu exista alte lucrari pornite.
+
+**Cifre:** jurnalul nu arata cati pasi sunt gata, viteza, pierderile sau temperatura. Calculatorul e pornit de circa 1 ora si 56 de minute. Memoria folosita e de circa 5,2 GB, iar cea libera de circa 122 GB.
+
+**Placa video:** repeta acelasi ciclu de comenzi la fiecare 20-30 de milisecunde, deci lucreaza normal.
+
+**Retea:** conectata la 100 Mb/s, fara probleme.
+
+**Abateri:** nu sunt erori sau avertismente. Testul din pasul 6 nu s-a terminat inca.
+
+2026-12-19 06:55 tura 61
+**Acum:** lista automata e la pasul 6 din 7, un test pe placa video (GPU) planificat la 72.819 pasi. Calculatorul e pornit de aproximativ 2 ore si 6 minute.
+
+**Cifre:** memoria libera e de circa 125 GB, iar cea folosita de circa 5,2 GB. Jurnalul nu arata inca pasul curent, viteza, pierderile sau temperatura.
+
+**Jurnal:** placa video primeste comenzi intr-un ciclu care se repeta. Toate mesajele sunt informative, fara erori sau avertismente.
+
+**Altele:** reteaua e conectata la 100 Mb/s. Nu exista lucrari in asteptare.
+
