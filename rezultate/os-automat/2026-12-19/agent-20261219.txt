@@ -1093,3 +1093,34 @@ Nicio eroare sau avertisment. Testul e încă neterminat.
 
 **Abateri:** nimic grav. Testul 6/7 inca ruleaza.
 
+2026-12-19 21:07 tura 51
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video care are de facut 72.819 pasi. Calculatorul e pornit de aproximativ 1 ora si 38 de minute.
+
+**Cifre:** jurnalul nu arata inca pasul atins, viteza, pierderile sau temperatura. Memoria e in regula: aproximativ 122 GiB liberi si 5,2 GiB folositi.
+
+**Retea:** conectata la 100 Mb/s.
+
+**Jurnal:** placa video primeste aceleasi comenzi la cateva sutimi de secunda, ca de obicei. Nu apar erori sau avertismente. Nu ruleaza nicio alta lucrare.
+
+2026-12-19 21:18 tura 56
+**Ruleaza:** lista automata, pasul 6 din 7, un test pe placa video (72.819 pasi, lot 6, raport la fiecare 2000 de pasi). Calculatorul e pornit de aproximativ 1 h 49 min. Jurnalul nu arata cati pasi s-au facut, viteza sau pierderile.
+
+**Placa video:** 66,8 °C, nucleul la 1920 MHz, memoria la 9501 MHz. E incarcata la 100% (memoria la 75%) si ruleaza la performanta maxima (P0).
+
+**Putere:** 281,8 W din limita de 290 W. Exista o incetinire cu codul 0x4, care nu e de la temperatura. Probabil vine de la limita de putere.
+
+**Memorie:** folositi 5,2 GiB, liberi aproximativ 122,5 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Toate citirile placii au reusit. Nu e nicio lucrare in coada.
+
+2026-12-19 21:28 tura 61
+**Ce ruleaza:** lista automata e la pasul 6 din 7, testul placii video (tinta 72.819 pasi). Calculatorul e pornit de circa 2 ore.
+
+**Placa video:** incarcata 100%, memoria ei 73%, 66,8 °C, nucleu 1920 MHz, memorie 9501 MHz, stare de performanta maxima (P0).
+
+**Putere:** 281,7 W din limita de 290 W. Placa raporteaza o incetinire (cod 0x4), dar nu din cauza caldurii.
+
+**Memoria calculatorului:** 5,2 GB folositi, aproape 122,5 GB liberi. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Randurile noi nu arata pasii facuti, viteza sau pierderile, deci progresul testului nu se vede inca.
+
