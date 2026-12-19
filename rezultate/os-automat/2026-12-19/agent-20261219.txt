@@ -620,3 +620,23 @@ Datele nu contin viteza, pierderea sau temperatura.
 - Un proces (firul 24) a fost oprit fortat (cod -9).
 - Jurnalul arata „lista terminata” la 280 s, dar starea arata acum o lista noua in lucru.
 
+2026-12-19 11:39 tura 6
+**Acum ruleaza:** lista automata (raport `raport-20261219-1128`), singurul pas [1/1]: examenul de validare pe modelul `ultimul-513` (fisierul `validare_curata.txt`). Nu sunt alte lucrari in coada.
+**Cifre:** calculatorul e pornit de aproximativ 20 de minute. Memoria are 126 GiB liberi, 1,46 GiB folositi si heap 42 / 838 MiB. Pasii, viteza, pierderile si temperatura nu apar in datele primite.
+**Retea:** conectata la 100 Mb/s, 3406 pachete trimise si 3765 primite.
+**Jurnal:** programul `gh-ia` a cerut acces la tokenul GitHub, iar firul 56 s-a incheiat normal (cod 0). Nu apar erori sau avertismente.
+
+2026-12-19 11:45 tura 1
+**Acum:** lista automata ruleaza verificarea modelului „ultimul-513” pe examenul de validare. Calculatorul e pornit de circa 26 de minute, iar reteaua merge la 100 Mb/s.
+
+**Memoria:** liber aproximativ 127 GiB, folosit aproximativ 1 GiB.
+
+**Cifre:** jurnalul nu arata pasi, viteza, pierdere sau temperatura.
+
+**Testul Q-1 a trecut:** antrenarea #513 pe placa, cu 3 rulate, 0 refuzate, in 264 s. Mesajul despre pierdere e taiat in jurnal, deci valoarea nu se vede.
+
+**Abateri:**
+- Testul Q-2 a pornit pe „cand-766a”, dar nu are inca rezultat.
+- Doua procese au fost oprite fortat (cod -9): firul 24 si firul 48, acesta din urma chiar acum.
+- Jurnalul spune la 280 s ca lista s-a terminat, dar starea curenta o arata tot in lucru.
+
