@@ -31,7 +31,7 @@ Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale mo
 | `dom/nodes` (sesiunea 27) | 371 / 419 = 88,5 % | 373 / 419 = 89,0 % |
 | `html/semantics/forms` (sesiunea 27) | 400 / 533 = 75,0 % | 397 / 533 = 74,5 % (vezi mai jos) |
 
-La fel: `dom/events` 139 / 182, `html/semantics/interactive-elements` 76 / 105.
+La fel ca în sesiunile dinainte: `dom/events` 139 / 182, `html/semantics/interactive-elements` 76 / 105, `webmessaging` 134 / 140, `editing` 45 / 197, `intersection-observer` 132 / 164, `streams` 81 / 87 (ultimele patru cu programul final).
 
 **Trei cifre de citit cu grijă.** Mașina din cloud s-a încetinit în timpul sesiunii, iar câteva fișiere care cer 5–10 secunde nu mai încap în cele 20:
 - `custom-elements` și `shadow-dom`: 161 și 196 sunt măsurate la mijlocul sesiunii, după partea 86; la sfârșit au ieșit 158 și 194. Cele cinci fișiere pierdute au depășit timpul; patru dintre ele, rulate singure, trec și cu programul final (al cincilea, `property-reflection-idl-setters`, nu a fost rulat singur).
@@ -45,7 +45,7 @@ La fel: `dom/events` 139 / 182, `html/semantics/interactive-elements` 76 / 105.
 
 **De unde pot veni loturile următoare:** `permissions-policy` 56 / 119, `html/cross-origin-embedder-policy` 15 / 80, `reporting` 8 / 30; din `html/browsers`: evenimentele `pageswap` / `pagereveal` (18 fișiere picate), mersul între documente (17), `window.open` și închiderea ei (9); ordinea de citire din CSS (`reading-flow`, 75 de fișiere în `shadow-dom`, din care vreo 50 cer o așezare „grid-lanes” pe care arborele de probă nu o are); apoi cele care cer întâi ca arborele de probă să știe mai mult: `css/css-properties-values-api` (`@property`) 2 / 112, `css/css-conditional` 17 / 242, `css/css-cascade` 20 / 95, `css/css-variables` 30 / 65, `css/css-nesting` 10 / 24.
 
-**Nemăsurate după schimbările de azi, lipsă de timp:** `html/webappapis`, `html/syntax`, `FileAPI`, `webmessaging`, `intersection-observer`, `editing`, `input-events`, `uievents`, `selection`, `streams`, `workers`, `service-workers`, `content-security-policy`, `trusted-types`, `scripting-1`, `svg`, `html/canvas`, stilurile (`css/…`). Data viitoare întâi: `webmessaging`, `html/webappapis`, `intersection-observer`, `editing`, `service-workers` (le ating schimbările de azi: mesajele între ferestre, corpul răspunsurilor, Ctrl+Z).
+**Nemăsurate după schimbările de azi, lipsă de timp:** `html/webappapis`, `html/syntax`, `FileAPI`, `input-events`, `uievents`, `selection`, `workers`, `service-workers`, `content-security-policy`, `trusted-types`, `scripting-1`, `svg`, `html/canvas`, stilurile (`css/…`). Data viitoare întâi: `html/webappapis`, `service-workers`, `workers`, `input-events` (le ating schimbările de azi: corpul răspunsurilor, Ctrl+Z).
 
 **Memoria împărțită între fire, lăsată cu știință pe dinafară:** dacă am spune „da” la ea, jocurile și-ar alege varianta cu mai multe fire, iar la noi un worker rulează pe rând cu pagina, deci s-ar bloca. Azi aleg varianta simplă, care merge.
 
