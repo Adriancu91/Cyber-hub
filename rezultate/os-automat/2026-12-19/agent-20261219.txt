@@ -820,3 +820,28 @@ Nu apar erori sau avertismente, iar testul e inca in desfasurare.
 
 **Abateri:** nicio eroare si niciun avertisment.
 
+2026-12-19 15:06 tura 92
+**Acum ruleaza:** testul 6 din 7 al listei automate (test-placa, 72.819 pasi planificati). Calculatorul e pornit de circa 2 h 52 min. Nu sunt alte lucrari in coada.
+**Placa video:** 67 °C, nucleu la 1905 MHz si incarcat 100%, memorie la 9501 MHz si incarcata 72%, stare de performanta maxima (P0).
+**Putere:** 281 W din limita de 290 W, aproape de prag. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e din cauza temperaturii.
+**Memoria calculatorului:** aproximativ 5,2 GiB folositi si 122,5 GiB liberi. Reteaua e conectata la 100 Mb/s.
+**Abateri:** nicio eroare si niciun avertisment. Jurnalul nu arata inca pasul curent, viteza sau pierderile testului. Notele repetate ("scriere fara recitire", "fereastra cu Adrian P6-42") sunt doar informative.
+
+2026-12-19 15:17 tura 97
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, 72.819 pasi planificati, lot de 6). Calculatorul e pornit de circa 3 ore. Nu e nicio lucrare in coada.
+
+**Placa video:** 67 °C, ceas 1920 MHz (memorie 9501 MHz), incarcare 100% pe nucleu si 70% pe memorie. Consuma circa 281 W dintr-o limita de 290 W.
+
+**Memorie:** folositi circa 5,2 GiB, liberi circa 122,5 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza o incetinire, dar nu din cauza temperaturii (cod 0x4); consumul e aproape de limita. Jurnalul nu arata inca pasii parcursi, viteza sau pierderile testului.
+
+2026-12-19 15:27 tura 102
+**Acum ruleaza:** lista automata, testul 6 din 7 (test pe placa video, tinta 72.819 pasi, lot 6). Raportul se scrie in `/usb/auto/raport-20261219-1214.txt`. Nu ruleaza nicio alta lucrare.
+
+**Cifre:** calculatorul e pornit de circa 3 ore si 13 minute. Memoria folosita e de aproximativ 5,2 GiB, iar cea libera de aproximativ 122,5 GiB. Reteaua e conectata la 100 Mb/s (10.974 pachete trimise, 22.491 primite).
+
+**Lipsesc:** jurnalul nou nu arata pasul atins, viteza, pierderile sau temperatura, deci nu stim inca cat a avansat testul.
+
+**Abateri:** nu apare nicio eroare sau avertisment. Jurnalul contine doar mesaje obisnuite despre placa video, care se repeta in bucla. Testul 6 nu e terminat, iar testul 7 urmeaza.
+
