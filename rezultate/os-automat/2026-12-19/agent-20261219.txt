@@ -954,3 +954,25 @@ Nicio eroare sau avertisment. Testul e încă neterminat.
 
 **Abateri:** nu sunt erori sau avertismente. Placa raporteaza un motiv de incetinire (codul 0x4), dar nu este din cauza temperaturii.
 
+2026-12-19 17:46 tura 167
+**Ce ruleaza:** lista automata, la pasul 6 din 7: un test pe placa video cu 72.819 pasi, loturi de 6. Raportul se scrie in `/usb/auto/raport-20261219-1214.txt`. Nu e pornita nicio alta lucrare.
+
+**Calculatorul:** pornit de aproximativ 5 ore si 32 de minute. Memoria libera e de circa 122 GiB, iar cea folosita de circa 5,2 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Jurnalul:** contine doar mesaje obisnuite de la placa video, care se repeta. Nu are erori si nici avertismente. Apare de mai multe ori nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+
+**Lipsesc din aceste randuri:** pasul curent, viteza, pierderile si temperatura. Testul 6/7 inca nu s-a terminat.
+
+2026-12-19 17:56 tura 172
+**Acum:** lista automata e la pasul 6 din 7, testul placii (adunare q8, lot 6, 72819 pasi planificati). Calculatorul e pornit de circa 5 h 42 min. Nu ruleaza nicio lucrare separata.
+**Placa video:** 66,6 °C, incarcare 100%, memoria placii 70%, nucleu la 1920 MHz, memorie la 9501 MHz, stare P0. Consuma circa 280 W din limita de 290 W.
+**Incetinire:** placa raporteaza un motiv de incetinire (cod 0x4), dar nu e termic. Toate citirile placii au reusit.
+**Memorie:** 5,2 GiB folosite, circa 122,5 GiB libere. Reteaua merge la 100 Mb/s.
+**Abateri:** nicio eroare si niciun avertisment. Jurnalul nou arata doar viteza si pierderile, iar pasul curent si progresul lipsesc. Testul inca nu s-a terminat.
+
+2026-12-19 18:07 tura 177
+**Acum ruleaza:** lista automata, testul 6 din 7 (`test-placa`, pe placa video), cu 72.819 pasi planificati. Calculatorul e pornit de aproximativ 5 ore si 53 de minute.
+**Cifre:** jurnalul nu arata pasul curent, viteza, pierderile sau temperatura. Se vad doar comenzile trimise repetat catre placa video, la cateva sutimi de secunda distanta.
+**Memorie:** aproximativ 5,2 GiB folosita, aproximativ 122,5 GiB libera. Reteaua e conectata (100 Mb/s).
+**Abateri:** nu apar erori sau avertismente, doar mesaje informative. Testul 6/7 inca nu s-a terminat (raport: `/usb/auto/raport-20261219-1214.txt`). In `/usb/lucrari` nu e nicio lucrare.
+
