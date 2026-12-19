@@ -2316,7 +2316,7 @@ impl Vm {
                 self.native_depth += 1;
                 let saved = self.current_native.replace(fo);
                 let realm = self.cur_realm;
-                let fr = self.fn_realm(fo);
+                let fr = if homeless(nf) { realm } else { self.fn_realm(fo) };
                 self.switch_realm(fr);
                 let r = nf(self, this, args, None);
                 self.switch_realm(realm);
@@ -6801,7 +6801,7 @@ impl Vm {
         let fo = *fo;
         let Some(Some(Object { kind: Kind::Native { f: nf, .. }, .. })) = self.objects.get(fo.0 as usize) else { return Ok(false) };
         let nf = *nf;
-        if self.native_depth > 400 || self.frames.len() as u32 >= self.limits.max_call_depth || (!self.realms.is_empty() && self.fn_realms.get(fo.0 as usize).copied().unwrap_or(0) as u32 != self.cur_realm) {
+        if self.native_depth > 400 || self.frames.len() as u32 >= self.limits.max_call_depth || (!self.realms.is_empty() && self.fn_realms.get(fo.0 as usize).copied().unwrap_or(0) as u32 != self.cur_realm && !homeless(nf)) {
             return Ok(false);
         }
         let mut args = self.spare.pop().unwrap_or_default();
@@ -7423,6 +7423,13 @@ fn sees_through(f: NativeFn) -> bool {
     let is = |g: NativeFn| core::ptr::fn_addr_eq(f, g);
     is(crate::builtins::fn_call) || is(crate::builtins::fn_apply) || is(crate::builtins::reflect_apply) || is(checkpoint) || is(nested_script)
         || is(crate::wasm::call_export)
+}
+
+/// Tools of the host's own script that all realms share, and the functions of the host: they run in the realm that calls them, so
+/// their errors, lists and buffers are of that realm.
+fn homeless(f: NativeFn) -> bool {
+    let is = |g: NativeFn| core::ptr::fn_addr_eq(f, g);
+    is(state) || is(branded) || is(brand) || is(tail) || is(host_function_call)
 }
 
 /// `script(text, global)`: runs a Script in the realm of that global object (`importScripts`).

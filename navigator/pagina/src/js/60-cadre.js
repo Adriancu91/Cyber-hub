@@ -255,8 +255,9 @@ function goFrame(s, url, first, how = {}) {
     if (X.trusting && (url = trustedGoing(how.by ?? inside, url)) === null) return;
     const code = decodeURIComponent(url.slice(11));
     if (X.policed && (goingStops(how.by, url, false, how.by === (s.tab ? null : docState(s)) ? s : null) || (inside !== how.by && !S(w).initial && goingStops(inside, url)))) return;
-    const turn = s.going ?? (s.going = { script: true });
-    addTimer(() => { if (s.going !== turn && turn.script) return; if (turn.script) s.going = null; if (S(w).dead) return; const r = S(w).api.evaluate(code); if (typeof r === 'string') queueFrame(s, S(S(w).api.document).url, r, 'text/html', { ...how, replace: true, script: true }); }, 0, false, []);
+    const turn = s.going ?? (s.going = { script: true, left: 0 });
+    if (turn.script) turn.left++;
+    addTimer(() => { if (s.going !== turn && turn.script) return; if (turn.script && --turn.left === 0) s.going = null; if (S(w).dead) return; const r = S(w).api.evaluate(code); if (typeof r === 'string') queueFrame(s, S(S(w).api.document).url, r, 'text/html', { ...how, replace: true, script: true }); }, 0, false, []);
     return;
   }
   const shown = S(S(s.frame).api.document).url;

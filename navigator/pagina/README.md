@@ -182,5 +182,14 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **Corpul unui răspuns** (`text()`, `json()`) vine acum într-o sarcină a lui: dacă rulezi câte o sarcină pe cadru, rulează-le pe toate cele scadente (`run_timer` până dă `false` sau `next_timer` e mai mare ca 0).
 - Uneltele noastre: `AUDE=1 cargo run --release --example pagina -- pagina.html` scrie arborele auzit.
 
+### Sesiunea 29 (19 dec 2026)
+- **`Written` are două variante noi** (schimbat, **de văzut la unire**): `Turn` (scriptul așteptat începe să ruleze) și `Rest` (a rulat; mergi până la capăt). Dacă `parser_write` al tău dă totul mai departe lui `html::Parser::write`, nu ai nimic de făcut; dacă are propriul `match`, adaugă-le.
+- **Paginile goale ale ferestrelor noi** sunt acum în „quirks mode”, ca în standard: vine prin `set_quirks`.
+- **Antete noi citite din `page_headers`**: `Cross-Origin-Embedder-Policy` (și varianta `-Report-Only`). `Reporting-Endpoints` merge acum și pentru rapoartele lui. Nimic nou de scris.
+- **Legături de alt fel** (nou, opțional): `handles(da, fel, adresă, site)` când un site vrea să deschidă el legăturile `mailto:` (Gmail). Întrebi omul și ții minte; răspunsul implicit e „nu”. Pentru legăturile apăsate în fila principală, adresa paginii care le deschide o pune legătura singură cât ține pagina; după repornire, o dai tu.
+- **Chei de acces** („passkey”, nou, **oprit din fabrică**): patru funcții, `passkeys`, `kept_passkeys`, `keep_passkey`, `ask_passkey`. Cât timp `passkeys()` e `false`, pagina nu vede nimic și folosește parola. Textul din `keep_passkey` are în el cheia secretă a omului: se ține criptat. `Chosen::verified` = `true` numai dacă omul tocmai și-a dat parola sau codul. Pornirea pentru Adrian cere „da”-ul lui (`REGULI.md` §7: chei, conturi).
+- **În cadre**, tot ce dă navigatorul paginii (evenimente, erori, octeți) e acum făcut din clasele paginii din cadru. Pentru asta s-a schimbat puțin și `cyber_js` (`src/vm.rs`), deci **se iau amândouă dosarele**.
+- Uneltele noastre: `CADRU=1 SERVER=1 cargo run --release --example wpt -- …` pune testul într-un cadru.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

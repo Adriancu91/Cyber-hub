@@ -2901,3 +2901,22 @@ fn entering_with_an_access_key() {
         assert_eq!(lines(&mut p)[0], "key cont.exemplu.ro: ");
     });
 }
+
+/// What the browser gives to a page in a frame is made of that page's own classes: libraries ask `instanceof` before they trust it.
+#[test]
+fn a_frame_gets_things_of_its_own() {
+    run(|| {
+        let inside = "<b id=b>x</b><script>const t = (f) => { try { f() } catch (e) { return e instanceof TypeError || e instanceof DOMException } };\
+             b.onclick = (e) => console.log('click', e instanceof MouseEvent, e.constructor === PointerEvent); b.click();\
+             console.log('erori', t(() => Object.getOwnPropertyDescriptor(Element.prototype, 'id').get.call({})), t(() => new URL('x')), t(() => document.querySelector('[')));\
+             const s = document.createElement('script'); s.src = '/nu.js'; s.onerror = (e) => console.log('script', e instanceof Event); document.body.append(s);\
+             crypto.subtle.digest('SHA-256', new Uint8Array(1)).then((x) => console.log('suma', x instanceof ArrayBuffer, typeof window.crypto.randomUUID()));\
+             onload = (e) => console.log('load', e instanceof Event)</script>";
+        let html = format!("<iframe src=/cadru></iframe><script>{}</script>", "addEventListener('load', () => document.querySelector('iframe').contentDocument.querySelector('b').click())");
+        let inside: &'static str = Box::leak(inside.to_string().into_boxed_str());
+        let (l, _) = open_net(&[], &html, |r| r.url.ends_with("/cadru").then(|| (vec![("Content-Type", "text/html")], inside)));
+        let mut l: Vec<_> = l.into_iter().filter(|x| !x.contains("nu.js")).collect();
+        l.sort();
+        assert_eq!(l, ["click true true", "click true true", "erori true true true", "load true", "script true", "suma true string"]);
+    });
+}
