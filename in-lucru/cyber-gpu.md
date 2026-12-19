@@ -1,1 +1,1 @@
-liber · terminat 2026-12-19 00:09 (sesiunea 472) · următorul pas: CI pe `1796529`; verdictul pe noaptea 3 din 7 (gata ~04:30)
+ocupat · început 2026-12-19 06:06 · sarcina: C-198 3.8, verdictul pe noaptea 3 din 7 · estimat gata: 07:36
