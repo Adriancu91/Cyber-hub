@@ -123,3 +123,32 @@ In folderul de lucrari nu e nicio lucrare.
 
 **Abateri:** nicio eroare sau avertisment. Apar doar note obisnuite despre scrierile catre placa.
 
+2026-12-19 02:35 tura 111
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video (72.819 pasi planificati, lot 6). Calculatorul e pornit de aproximativ 3 ore si 51 de minute. Nu exista alte lucrari in asteptare.
+
+**Placa video:** temperatura e de aproximativ 65,5 °C. Lucreaza la 100% pe nucleu si 69% pe memorie, la 1920 MHz (memoria la 9501 MHz), in starea de performanta maxima.
+
+**Putere:** placa consuma 278,6 W din limita de 290 W, deci e aproape de plafon. Exista o incetinire marcata cu codul 0x04, care nu e de la temperatura.
+
+**Memorie:** 5,2 GiB folositi si aproximativ 122,5 GiB liberi.
+
+**Probleme:** nu apar erori sau avertismente. Jurnalul nu arata inca pasii parcursi, viteza sau pierderile, iar testul 5/6 nu s-a terminat.
+
+2026-12-19 02:46 tura 116
+**Ce ruleaza:** lista automata e la pasul 5 din 6, testul placii video cu 72.819 pasi, lot 6. Testul nu s-a terminat inca. Nu exista lucrari in asteptare.
+
+**Cifre:** calculatorul e pornit de aproximativ 4 ore. Memoria folosita e de circa 5,2 GB, iar libera de circa 122 GB. Memoria interna a sistemului e folosita in proportie de circa 7%. Jurnalul nu arata inca viteza, pierderile sau temperatura.
+
+**Jurnal:** placa video repeta aceleasi scrieri la cateva sutimi de secunda, adica merge normal. Apare des nota „fereastra cu Adrian (P6-42)”, dar e doar o nota.
+
+**Abateri:** nu sunt erori si nici avertismente. Reteaua e conectata la 100 Mb/s.
+
+2026-12-19 02:56 tura 121
+**Acum ruleaza:** lista automata, pasul 5 din 6, un test al placii video (72819 pasi programati). Calculatorul e pornit de aproximativ 4 ore si 12 minute. Nu e nicio alta lucrare in asteptare.
+
+**Placa video:** lucreaza la maximum (P0). Nucleul e ocupat 100%, memoria 76%. Consuma in medie 279 W, iar limita e 290 W. Placa e franata usor (cod 0x4), dar nu din cauza temperaturii.
+
+**Memorie si retea:** sunt folositi aproximativ 5,2 GB, iar liberi aproximativ 122 GB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** in jurnal nu apare nicio eroare si niciun avertisment. Lipsesc temperatura, viteza, pierderile si pasul curent al testului, asa ca nu se vede inca cat a avansat.
+
