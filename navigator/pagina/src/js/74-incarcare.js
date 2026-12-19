@@ -26,11 +26,19 @@ function relation(o, urls) {
 }
 /** Whose cookies go (cookies.rs, `From`): 0 = those of the same site, 1 = a link followed from another site, 3 = a form sent by one, 2 = any other request of another site. */
 function cookieSide(r, urls) {
+  const side = cookieSide_(r, urls);
+  // A browser that keeps cookies from the frames and files of other sites (4 = none go): only who has asked for them (Storage Access API) gets those of its own origin.
+  if (side !== 2 || hFull('thirdparty') !== false) return side;
+  if (r.doc?.view && S(r.doc.view).given) return 2;
+  const bare = (o) => (r.socket ? o?.replace(/:\d*$/, '') : o), to = originOfUrl(urls[urls.length - 1]), was = r.mode === 'navigate' ? r.keeps : r.doc?.hasAccess && urls.every((u) => sameSiteOrigins(originOf(r.doc), originOfUrl(u))) ? originOf(r.doc) : undefined;
+  return bare(was) === bare(to) ? 2 : 4;
+}
+function cookieSide_(r, urls) {
   if (r.side !== undefined) return r.side;
   const far = (o) => !o.startsWith('file:') && urls.some((u) => !sameSiteOrigins(o, originOfUrl(u))), d = r.doc;
   if (d === null) return 0;
   if (r.top) return !far(originOf(d)) ? 0 : r.method === 'GET' || r.method === 'HEAD' ? 1 : 3;
-  if (far(originOf(d))) return 2;
+  if (far(originOf(d)) || (d.view && S(d.view).worker && (S(d.view).farSite || S(d.view).given))) return 2;
   // All the pages around count too.
   for (let w = (r.inside ?? d).view; w; ) {
     if (far(originOf(S(S(w).api.document)))) return 2;
@@ -38,6 +46,11 @@ function cookieSide(r, urls) {
     w = f ? docState(f).view : null;
   }
   return 0;
+}
+/** A frame that has asked for its cookies keeps them when it, or a frame of its site, goes to another page of the same origin; that origin. */
+function keptAccess(s, by) {
+  const was = s.tab || !s.frame || S(s.frame).dead ? null : S(S(s.frame).api.document);
+  return was?.hasAccess && sameSiteOrigins(originOf(was), originOf(by)) ? originOf(was) : undefined;
 }
 /** Whose answers the browser may remember for a document: the site of the whole page, and that of the frame. */
 function partitionOf(d) {
@@ -181,7 +194,7 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el, tag, by) => {
       hop: s.tab ? (x, u, ref) => partAtAnswer(s, f, x, u, ref) : undefined,
       inner: true, redirect: 'follow', credentials: 'include',
       cache: f.reload ? 'no-cache' : 'default',
-      url, mode: 'navigate', dest: s.tab ? 'document' : s.local, method: f.method, headers: f.type ? [['Content-Type', f.type]] : [], bytes: f.bytes, doc: f.by, top: !!s.tab, inside: s.tab ? undefined : docState(s),
+      url, mode: 'navigate', dest: s.tab ? 'document' : s.local, method: f.method, headers: f.type ? [['Content-Type', f.type]] : [], bytes: f.bytes, doc: f.by, top: !!s.tab, inside: s.tab ? undefined : docState(s), keeps: f.keeps = keptAccess(s, f.by),
       referrerPolicy: f.policy, user: f.user, origin: originText(f.by), form: f.form, reload: f.reload, box: f.box,
     }, (x) => {
       // (No content, or a file to keep: the old page stays.)

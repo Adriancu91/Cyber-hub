@@ -99,6 +99,7 @@ const VENDOR: &str = r#"
   d.set_permission = async (p) => { console.log(`@!permission ${p.descriptor.name} ${p.state}`); await tick(); };
   // (A part of WebDriver BiDi: the place of the user and what he allows.)
   d.bidi ??= {};
+  d.set_storage_access = async (origin, embedding, state) => { console.log(`@!cookiesapart ${state === true || state === 'blocked' ? 1 : 0}`); await tick(); };
   d.bidi.permissions = { set_permission: (p) => d.set_permission(p) };
   d.bidi.emulation = { set_geolocation_override: async (p) => { const c = p.coordinates; console.log('@!place ' + (c ? [c.latitude, c.longitude, c.accuracy ?? 1, c.altitude, c.altitudeAccuracy, c.heading, c.speed].map((x) => x ?? 'NaN').join(' ') : p.error ? 'nu' : '')); await tick(); } };
   d.get_all_cookies = async () => { console.log('@!jar'); await tick(); return window.__jar; };
@@ -631,6 +632,7 @@ fn one(t: &str) {
                     let hex: String = bytes.iter().map(|b| format!("{b:02x}")).collect();
                     let _ = page.run_script(&format!("window.__read = Uint8Array.fromHex('{hex}').toBase64();"), "");
                 }
+                None if l.starts_with("@!cookiesapart ") => page.page_mut().world.apart = l.ends_with('1'),
                 None if l == "@!cookies" => with_jar(&mut |j| j.clear()),
                 None if l.starts_with("@!permission ") => {
                     let mut w = l.split(' ').skip(1);

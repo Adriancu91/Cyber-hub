@@ -389,6 +389,7 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
   if (answer) { d.status = answer.status; d.endpoints = endpointsIn(answer.headers, address); d.sumRules = sumRulesIn(answer.headers); d.noStore = /(?:^|,)\s*no-store\s*(?:,|$)/i.test(headerOf(answer.headers, 'cache-control') ?? ''); } else { d.endpoints = from.endpoints; d.sumRules = from.sumRules; }
   if (policies.length) setPolicies(d, policies);
   givePermissions(s, d, answer && !local ? answer.headers : null);
+  if (f.keeps !== undefined && f.keeps === originOf(d)) d.hasAccess = true;
   if (inherits && d.origin !== undefined && !d.origin.startsWith('null:')) d.shares = from;
   if (s.tab) hTabShows(s.tab, doc);
   S(s.frame).initial = false;

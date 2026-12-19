@@ -48,7 +48,15 @@ class MessageChannel {
 idl(MessageChannel);
 S(win).api.broadcast = (c, value, origin) => { const { data, failed } = receiveMessage({ data: value, ports: [] }); dispatch(c, c.self, messageEvent(failed ? 'messageerror' : 'message', { data, origin })); };
 /** The site of the tab: what a site keeps inside the pages of another one is apart from what it keeps at home. */
-const partHere = () => { let w = win; while (S(w).worker && S(w).parent) w = S(w).parent; return (S(win).part ??= siteText(originOf(S(S(topOf(w)).api.document)))); };
+const partHere = () => {
+  const s = S(win);
+  if (s.part !== undefined) return s.part;
+  let w = win;
+  while (S(w).worker && S(w).parent) w = S(w).parent;
+  const part = siteText(originOf(S(S(topOf(w)).api.document)));
+  // (A frame of the page's own site, but with another site between them, is apart too.)
+  return (s.part = farSite() !== '' && siteText(originOf(S(document))) === part ? `^${part}` : part);
+};
 class BroadcastChannel extends EventTarget {
   constructor(name) { if (arguments.length < 1) few(1, arguments.length); super(); const s = S(this); Object.assign(s, { name: str(name), self: this, open: true, window: win, origin: originOf(S(document)), part: partHere() }); X.channels.push(s); }
   get name() { return S(this).name; }
@@ -71,6 +79,22 @@ class BroadcastChannel extends EventTarget {
 handlerAccessors(BroadcastChannel.prototype, ['message', 'messageerror']);
 idl(BroadcastChannel);
 
+/** The site of the whole page, when this window is in a frame (or works for one) that has another site somewhere around it; '' = it has not. */
+function farSite() {
+  const s = S(win);
+  if (s.farSite !== undefined) return s.farSite;
+  if (!X.framed || s.worker === 'service') return '';
+  let w = win;
+  while (S(w).worker && S(w).parent) w = S(w).parent;
+  const own = originOf(S(S(w).api.document));
+  let out = '';
+  for (let x = w; S(x).frame; ) { x = docState(S(x).frame).view; if (!x) return ''; if (!sameSiteOrigins(own, originOf(S(S(x).api.document)))) { out = siteText(originOf(S(S(topOf(w)).api.document))); break; } }
+  return (s.farSite = out);
+}
+/** Under which name the things kept by a site are found here: its origin; in a frame of a page of another site, one for each such page ("storage key"). */
+const storeKey = (o = originOf(S(document))) => { const f = farSite(); return f === '' ? o : `${o}^${f}`; };
+S(win).api.storeKey = storeKey;
+
 // ---- navigator.locks (W3C Web Locks): one page of a site at a time does something. X.locks: site → { held, queue }
 
 class Lock { constructor() { illegal(); } get name() { return S(this).name; } get mode() { return S(this).mode; } }
@@ -84,7 +108,7 @@ class LockManager {
     if (typeof f !== 'function') throw new TypeError('not a function');
     if (mode !== 'exclusive' && mode !== 'shared') throw new TypeError(`'${mode}' is not a mode`);
     if (signal !== undefined && !(branded(signal) && S(signal).algorithms)) throw new TypeError('not an AbortSignal');
-    const all = locksHere();
+    const all = locksHere(S(this).key);
     if (n.startsWith('-')) fail('NotSupportedError', 'Names that begin with "-" are kept for the browser');
     if (steal && now) fail('NotSupportedError', 'steal and ifAvailable together');
     if (steal && mode !== 'exclusive') fail('NotSupportedError', 'Only an exclusive lock can be stolen');
@@ -106,15 +130,15 @@ class LockManager {
   }
   async query() {
     S(this);
-    const all = locksHere(), seen = (l) => l.map(({ name, mode, client }) => ({ name, mode, clientId: client }));
+    const all = locksHere(S(this).key), seen = (l) => l.map(({ name, mode, client }) => ({ name, mode, clientId: client }));
     await new Promise((ok) => addTimer(ok, 0, false, []));
     return { held: seen(all.held), pending: seen(all.queue) };
   }
 }
 idl(LockManager, { expose: win.isSecureContext });
-function locksHere() {
+function locksHere(key) {
   if (S(win).dead) fail('InvalidStateError', 'The page is gone');
-  const o = originOf(S(document));
+  const o = key ?? storeKey();
   if (o.startsWith('null:')) fail('SecurityError', 'This page has no locks');
   X.locks ??= new Map();
   if (!X.locks.has(o)) X.locks.set(o, { held: [], queue: [] });

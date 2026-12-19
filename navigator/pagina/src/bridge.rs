@@ -97,6 +97,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/95-intrare.js"),
     include_str!("js/95-raspunsuri.js"),
     include_str!("js/95-camp.js"),
+    include_str!("js/96-acces.js"),
     include_str!("js/96-reactii.js"),
     include_str!("js/97-lucratori.js"),
     include_str!("js/98-sunet-lucratori.js"),
@@ -258,6 +259,7 @@ fn side(a: &[V], i: usize) -> From {
         1 => From::OtherSiteLink,
         2 => From::OtherSite,
         3 => From::OtherSiteForm,
+        4 => From::Nobody,
         _ => From::SameSite,
     }
 }
@@ -1392,6 +1394,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 "touch" => V::Bool(p.has_touch()),
                 "picker" | "ask" | "print" | "letter" | "pip?" | "pip" | "unnotify" | "badge" | "front" | "password" | "privacy" | "askPermission" => ask(p, a),
                 "passkeys" => V::Bool(p.passkeys()),
+                "thirdparty" => V::Bool(p.third_party_cookies()),
                 "passkeyList" => V::List(p.kept_passkeys().into_iter().map(V::String).collect()),
                 "passkeyKeep" => {
                     let what = match a.get(2) {
@@ -2741,6 +2744,7 @@ impl<P: Pagina + 'static> Page<P> {
             From::OtherSiteLink => 1.0,
             From::OtherSite => 2.0,
             From::OtherSiteForm => 3.0,
+            From::Nobody => 4.0,
         };
         let method = if n.method.is_empty() { "GET" } else { &n.method };
         let asked = self.hook("openThrough", &[s(method), s(&n.content_type), n.body.clone().map_or(V::Null, V::Bytes), s(&n.referrer), V::Number(side), V::Bool(reload), V::Bool(n.by_user)]) == V::Bool(true);

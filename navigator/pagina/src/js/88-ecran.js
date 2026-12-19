@@ -156,6 +156,8 @@ const getComputedStyleOf = (el) => win.getComputedStyle(el);
 const PERMISSIONS = new Set(('accelerometer ambient-light-sensor background-fetch background-sync bluetooth camera clipboard-read clipboard-write display-capture fullscreen geolocation gyroscope keyboard-lock magnetometer microphone midi nfc notifications ' +
   'persistent-storage pointer-lock push screen-wake-lock speaker-selection storage-access window-management xr-spatial-tracking').split(' '));
 const permissionState = (name) => { const d = S(document); return !S(win).worker && name in FEATURES && !permits(d, name) ? 'denied' : hFull('permission', originText(d), name); };
+/** What a page is told: that the user has said no to its cookies stays hidden. */
+const permissionSaid = (name) => { const v = permissionState(name); return v === 'denied' && name === 'storage-access' ? 'prompt' : v; };
 class PermissionStatus extends EventTarget { constructor() { illegal(); } get state() { return S(this).state; } get name() { return S(this).name; } }
 handlerAccessors(PermissionStatus.prototype, ['change']);
 idl(PermissionStatus);
@@ -172,7 +174,7 @@ class Permissions {
     // (Read again as the kind of its name.)
     word();
     if (name === 'midi') void permissionDesc.sysex; else if (name === 'push') void permissionDesc.userVisibleOnly; else if (name === 'camera') void permissionDesc.panTiltZoom; else if (name === 'fullscreen') void permissionDesc.allowWithoutGesture;
-    const s = { listeners: null, name, state: permissionState(name) }, o = brand(oCreate(PermissionStatus.prototype), s);
+    const s = { listeners: null, name, state: permissionSaid(name) }, o = brand(oCreate(PermissionStatus.prototype), s);
     permissionsSeen.push(new WeakRef(o));
     if (permissionsSeen.length > 200) permissionsSeen.splice(0, permissionsSeen.length, ...permissionsSeen.filter((r) => r.deref()));
     // Who listens has to hear, even if nobody holds it.
@@ -185,7 +187,7 @@ function permissionsChanged() {
   for (const r of permissionsSeen) {
     const o = r.deref(), s = o && S(o);
     if (!s) continue;
-    const now = permissionState(s.name);
+    const now = permissionSaid(s.name);
     if (now !== s.state) { s.state = now; addTimer(() => dispatch(s, o, makeEvent(Event, 'change')), 0, false, []); }
   }
   permissionAnswered();

@@ -575,6 +575,11 @@ pub trait Pagina {
     fn small_window(&mut self, _el: Option<Node>, _width: f64, _height: f64) -> Option<(f64, f64)> {
         None
     }
+    /// Do the frames and files of other sites get their cookies? With `false` a frame has to ask (`document.requestStorageAccess`, the
+    /// permission "storage-access"): the requests that get none say `From::Nobody`.
+    fn third_party_cookies(&self) -> bool {
+        true
+    }
     /// Can the user enter sites with access keys ("passkeys") kept by you? With `false` pages do not see any of it, and use passwords.
     /// Say `true` only when the four functions after this one are in place.
     fn passkeys(&self) -> bool {
@@ -829,7 +834,8 @@ pub trait Pagina {
     fn history_others(&self) -> u32 {
         0
     }
-    /// What a site (`origin`) has kept: `localStorage` (`local`) or this tab's `sessionStorage`.
+    /// What a site (`origin`) has kept: `localStorage` (`local`) or this tab's `sessionStorage`. Here and at the databases `origin` is only a
+    /// name to keep things under: for a frame in a page of another site it is "https://its.site^https://site.of.the.page".
     fn storage(&mut self, _local: bool, _origin: &str) -> Vec<(String, String)> {
         Vec::new()
     }

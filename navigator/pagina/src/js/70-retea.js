@@ -752,7 +752,12 @@ function readData(url) {
   return { mime: parseMime(type), data };
 }
 /** The same, only if it was made under this site (`partHere`). */
-const blobHere = (url) => (url.startsWith('blob:') && (X.blobParts?.get(url.split('#')[0]) === partHere() || S(document).url.split('#')[0] === url.split('#')[0]) ? blobAt(url) : undefined);
+const blobHere = (url) => {
+  if (!url.startsWith('blob:')) return undefined;
+  const u = url.split('#')[0], part = X.blobParts?.get(u);
+  // (`ownBlobs`: a frame that has been given those of its site, by `requestStorageAccess`.)
+  return (part === partHere() && workerAllowed(url)) || S(document).url.split('#')[0] === u || (part !== undefined && S(win).ownBlobs && part === ownSite() && workerAllowed(url)) ? blobAt(url) : undefined;
+};
 const blobAt = (url) => (url.startsWith('blob:') ? X.blobs.get(url.split('#')[0]) : undefined);
 /** The headers of another site's answer that scripts may read. */
 function exposed(h, credentials) {

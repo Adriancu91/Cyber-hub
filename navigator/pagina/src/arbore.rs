@@ -80,6 +80,8 @@ pub struct World {
     pub touch: bool,
     /// The access keys (`Pagina::passkeys`): are there any, those kept (id, text), what the user answers.
     pub passkeys: bool,
+    /// `Pagina::third_party_cookies` says no.
+    pub apart: bool,
     pub keys: Vec<(String, String)>,
     pub chosen: Option<Chosen>,
     /// `Pagina::pixel_ratio`; 0 = 1.
@@ -619,6 +621,9 @@ impl Pagina for Arbore {
     }
     fn share(&mut self, _title: &str, _text: &str, _url: &str, _files: u32) -> bool {
         true
+    }
+    fn third_party_cookies(&self) -> bool {
+        !self.world.apart
     }
     fn passkeys(&self) -> bool {
         self.world.passkeys

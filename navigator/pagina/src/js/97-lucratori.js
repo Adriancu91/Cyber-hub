@@ -99,6 +99,11 @@ S(win).api.openWorker = (j, url) => {
   const d = S(S(w).api.document);
   d.policy = j.policy;
   S(w).credentials = j.credentials;
+  S(w).farSite = j.own || j.kind === 'service' ? '' : farSite();
+  if (j.own) { S(w).part = ownSite(); S(w).given = true; }
+  if (j.kind === 'dedicated' && S(win).ownBlobs) S(w).ownBlobs = true;
+  // (Cookies given back to a frame go for its worker too, if it was made after; not for a shared one.)
+  if (j.kind === 'dedicated' && S(document).hasAccess) d.hasAccess = true;
   if (/^https?:/.test(j.url)) d.endpoints = j.endpoints;
   else { const by = j.url.startsWith('blob:') ? blobAt(j.url)?.by ?? S(document) : S(document); d.endpoints = S(document).endpoints; j.csp = copyPolicies(by); j.coep = by.coep; }
   setPolicies(d, j.csp); d.coep = j.coep;
@@ -159,6 +164,7 @@ function stopWorker(s) {
 handlerAccessors(Worker.prototype, ['message', 'messageerror', 'error']);
 idl(Worker);
 
+const ownSite = () => siteText(originOf(S(document)));
 class SharedWorker extends EventTarget {
   constructor(scriptURL, options = undefined) {
     if (arguments.length < 1) few(1, arguments.length);
@@ -168,13 +174,13 @@ class SharedWorker extends EventTarget {
     S(inside).other = S(port); S(port).other = S(inside);
     Object.assign(s, { port, self });
     const failed = () => dispatch(s, self, makeEvent(Event, 'error', { cancelable: true }));
-    if (!workerAllowed(o.url)) { addTimer(failed, 0, false, []); return; }
-    const key = `${partitionOf(S(document))} ${originOf(S(document))} ${o.url} ${o.name}`, all = (X.shared ??= new Map());
+    if (!workerAllowed(o.url) || (S(win).asOwn && o.url.startsWith('blob:') && X.blobParts?.get(o.url.split('#')[0]) !== ownSite())) { addTimer(failed, 0, false, []); return; }
+    const own = S(win).asOwn, key = `${own ? ownSite() : partitionOf(S(document))} ${own ? originOf(S(document)) : storeKey()} ${o.url} ${o.name}`, all = (X.shared ??= new Map());
     let x = all.get(key);
     if (x && (x.type !== o.type || x.asked !== o.asked || x.lasting !== o.lasting)) { addTimer(failed, 0, false, []); return; }
     if (!x) {
       all.set(key, (x = { ...o, w: null, owners: new Set(), waiting: [] }));
-      const job = { ...o, kind: 'shared', stopped: false, report: (message) => hLog(message), failed() { all.delete(key); for (const c of x.waiting.splice(0)) c.failed(); }, ready(w) { x.w = w; S(w).gone = () => all.delete(key); for (const c of x.waiting.splice(0)) c.connect(w); } };
+      const job = { ...o, kind: 'shared', own, stopped: false, report: (message) => hLog(message), failed() { all.delete(key); for (const c of x.waiting.splice(0)) c.failed(); }, ready(w) { x.w = w; S(w).gone = () => all.delete(key); for (const c of x.waiting.splice(0)) c.connect(w); } };
       x.job = job;
       startWorker(job);
     }

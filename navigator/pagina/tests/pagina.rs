@@ -2920,3 +2920,37 @@ fn a_frame_gets_things_of_its_own() {
         assert_eq!(l, ["click true true", "click true true", "erori true true true", "load true", "script true", "suma true string"]);
     });
 }
+
+/// A frame of another site keeps its things apart for each page around it, has no cookies in a browser that refuses them, and may ask
+/// for what is its own (`document.requestStorageAccess`).
+#[test]
+fn what_frames_of_other_sites_keep() {
+    fn files(url: &str) -> Option<Resource> {
+        let body = "<script>const say = (...x) => parent.postMessage(x.join(), '*'); addEventListener('message', async (e) => { if (e.data !== 'cere') return;\
+              localStorage.setItem('a', 1);\
+              const before = document.cookie + '|' + await document.hasStorageAccess();\
+              const h = await document.requestStorageAccess({ all: true }).catch((e) => say(before, e.name));\
+              if (!h) return;\
+              h.localStorage.setItem('b', 2);\
+              say(before, document.cookie, await document.hasStorageAccess(), localStorage.length, localStorage.a, h.localStorage.length, h.localStorage.b, h.localStorage.a); });</script>";
+        (url == "https://alt.ro/cadru").then(|| Resource { url: String::new(), content_type: "text/html".into(), body: body.into() })
+    }
+    run(|| {
+        let try_it = |apart: bool, answer: u8| {
+            let mut tree = Arbore::new(true);
+            tree.world.url = "https://exemplu.ro/".into();
+            tree.world.now_ms = Some(now);
+            tree.world.load = Some(files);
+            tree.world.apart = apart;
+            tree.world.permissions.insert("storage-access".into(), answer);
+            tree.set_cookie("https://alt.ro/", "cont=ana; Secure; SameSite=None");
+            tree.open("<iframe src=https://alt.ro/cadru></iframe><script>onmessage = (e) => console.log(e.data); onload = () => frames[0].postMessage('cere', '*')</script>");
+            let mut p = Page::new(tree, Limits { max_steps: 50_000_000, ..Limits::default() }).expect("the prelude runs");
+            p.load();
+            lines(&mut p).join(" ")
+        };
+        assert_eq!(try_it(true, 2), "|false,cont=ana,true,1,1,1,2,");
+        assert_eq!(try_it(true, 0), "|false,NotAllowedError");
+        assert_eq!(try_it(false, 2), "cont=ana|true,cont=ana,true,1,1,1,2,");
+    });
+}

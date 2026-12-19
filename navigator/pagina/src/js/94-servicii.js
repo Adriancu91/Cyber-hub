@@ -26,8 +26,9 @@ const requestObject = (r, signal = newSignal()) => brand(oCreate(Request.prototy
 // ---- caches: site → name → { name, list of { request, answer } }
 
 /** The caches of this site; what was kept before is read now. */
-function cachesHere() {
-  const origin = ownOrigin();
+function cachesHere(key = undefined) {
+  // (With a service worker, which is of the whole site, its caches.)
+  const own = ownOrigin(), origin = own === null ? null : key ?? (S(win).client?.sw ? own : storeKey());
   if (origin === null || !allows(S(document), 'allow-same-origin')) fail('SecurityError', 'This document has no caches');
   const all = (X.caches ??= new Map());
   let a = all.get(origin);
@@ -133,16 +134,16 @@ class CacheStorage {
   async match(request, options = undefined) {
     S(this);
     if (arguments.length < 1) few(1, arguments.length);
-    const q = cacheQuestion(request), o = cacheOptions(options, true), a = cachesHere();
+    const q = cacheQuestion(request), o = cacheOptions(options, true), a = cachesHere(S(this).key);
     await turn();
     for (const c of o.cacheName === undefined ? a.list.values() : [a.list.get(o.cacheName)]) { const e = c?.list.find((x) => cacheFits(x, q, o)); if (e) return fromCache(e); }
     return undefined;
   }
-  async has(cacheName) { S(this); if (arguments.length < 1) few(1, arguments.length); const n = str(cacheName), a = cachesHere(); await turn(); return a.list.has(n); }
+  async has(cacheName) { S(this); if (arguments.length < 1) few(1, arguments.length); const n = str(cacheName), a = cachesHere(S(this).key); await turn(); return a.list.has(n); }
   async open(cacheName) {
     S(this);
     if (arguments.length < 1) few(1, arguments.length);
-    const n = str(cacheName), a = cachesHere();
+    const n = str(cacheName), a = cachesHere(S(this).key);
     // (What it will fetch may be meant for the cache: the bytes of other sites are kept too.)
     S(win).whole = true;
     await turn();
@@ -150,8 +151,8 @@ class CacheStorage {
     if (!c) { a.list.set(n, (c = { id: a.next++, name: n, list: [], next: 1, at: a, gone: false })); keepCache(c, 0, utf8(`.${n}`)); }
     return brand(oCreate(Cache.prototype), { cache_: c });
   }
-  async delete(cacheName) { S(this); if (arguments.length < 1) few(1, arguments.length); const n = str(cacheName), a = cachesHere(); await turn(); const c = a.list.get(n); if (!c) return false; a.list.delete(n); c.gone = true; hDropDatabase(a.origin, `c/${c.id}/`); return true; }
-  async keys() { S(this); const a = cachesHere(); await turn(); return [...a.list.keys()]; }
+  async delete(cacheName) { S(this); if (arguments.length < 1) few(1, arguments.length); const n = str(cacheName), a = cachesHere(S(this).key); await turn(); const c = a.list.get(n); if (!c) return false; a.list.delete(n); c.gone = true; hDropDatabase(a.origin, `c/${c.id}/`); return true; }
+  async keys() { S(this); const a = cachesHere(S(this).key); await turn(); return [...a.list.keys()]; }
 }
 idl(CacheStorage, { expose: secureHere() });
 const caches = brand(oCreate(CacheStorage.prototype), {});

@@ -106,8 +106,7 @@ function runTimer() {
 
 const QUOTA = 5 * 1024 * 1024;
 /** The map of this document's site: { map, size }. */
-function area(kind) {
-  const d = S(document), o = originOf(d);
+function area(kind, o = storeKey()) {
   if (o.startsWith('null:')) fail('SecurityError', 'This document has no storage');
   // Each tab has a session of its own; the page engine keeps that of the page.
   const tab = kind === 'local' ? null : tabOf(win), key = tab ? `session${tab.tab} ${o}` : `local ${o}`;
@@ -136,8 +135,8 @@ function storageEvent(s, key, oldValue, newValue) {
   const url = S(document).url;
   X.windows = X.windows.filter((w) => !S(w).dead);
   for (const w of X.windows) {
-    if (w === win || originOf(S(S(w).api.document)) !== s.a.origin || (s.a.tab && tabOf(w) !== s.a.tab)) continue;
-    addTimer(() => { if (!S(w).dead) dispatch(S(w), w, S(w).api.event('StorageEvent', 'storage', { key, oldValue, newValue, url, storageArea: S(w).api.storage(s.a.kind) })); }, 0, false, []);
+    if (w === win || (S(w).api.storeKey() !== s.a.origin && !S(w).api.holds?.(s.a)) || (s.a.tab && tabOf(w) !== s.a.tab)) continue;
+    addTimer(() => { if (!S(w).dead) dispatch(S(w), w, S(w).api.event('StorageEvent', 'storage', { key, oldValue, newValue, url, storageArea: S(w).api.storage(s.a.kind, s.a) })); }, 0, false, []);
   }
 }
 class QuotaExceededError extends DOMException {
@@ -173,8 +172,11 @@ const storageHandler = {
   ownKeys(t) { return [...[...S(t).a.map.keys()].filter((k) => !(k in t)), ...rOwnKeys(t)]; },
   preventExtensions: () => false,
 };
-function newStorage(kind) {
-  return makeList(Storage.prototype, storageHandler, { a: area(kind) });
+function newStorage(kind, key = undefined) {
+  const a = area(kind, key), o = makeList(Storage.prototype, storageHandler, { a });
+  // (What was given by `requestStorageAccess` hears of the changes too.)
+  if (key !== undefined) { (S(win).given ??= new Map()).set(a, o); S(win).api.holds = (x) => S(win).given.has(x); S(win).api.storage = (k, x) => S(win).given.get(x) ?? storageOf(k); }
+  return o;
 }
 const storageOf = (kind) => (kind === 'local' ? (localStore ??= newStorage(kind)) : (sessionStore ??= newStorage(kind)));
 let localStore = null, sessionStore = null;
