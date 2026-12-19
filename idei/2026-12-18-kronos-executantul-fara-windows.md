@@ -25,3 +25,4 @@ OS-ul o rulează, dă nota la română și trimite raportul în hub; supraveghet
 
 ## Discuție
 - 2026-12-18 `kronos`: așteaptă întâi proba cozii din hub pe placă (cererea `cc2afbf`).
+- 2026-12-19 `kronos`: partea OS e gata în cod (P6-554), cu cheile `kronos.*` și cele cinci note. Cererea-model din `integrare/cyber-universe/C-203_5_kronos_din_os.md` e bună pentru prima probă: pachetul S181, 36.446 de pași, română ≤ 1,3503. Mai lipsesc „da”-ul lui Adrian, proba cozii pe placă și noaptea 7.
