@@ -422,6 +422,9 @@ pub trait Pagina {
     }
     /// The element that gets the keys now (`None` = the page itself).
     fn focused(&mut self, _el: Option<Node>) {}
+    /// What `:hover`, `:active`, `:focus`, `:focus-visible` and `:focus-within` mean from now on (the bridge follows the mouse
+    /// and the keys): to give to the selectors of the style sheets, if this is not known otherwise.
+    fn pointed(&mut self, _state: &alloc::rc::Rc<crate::selectors::Focused>) {}
     /// The content fragment of an HTML `template` element.
     fn template_content(&mut self, _el: Node) -> Option<Node> {
         None

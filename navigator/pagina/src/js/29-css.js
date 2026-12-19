@@ -34,6 +34,7 @@ function defineGrammar() {
   says('opacity fill-opacity stroke-opacity stop-opacity flood-opacity shape-image-threshold', 'num pct');
   says('z-index', 'auto int');
   says('order', 'int');
+  says('aspect-ratio', 'any');
   says('orphans widows', 'int+');
   says('tab-size', 'num+ len+');
   says('flex-grow flex-shrink', 'num+');
@@ -258,7 +259,7 @@ function defineGrammar() {
     'initial-target scroll-marker-group scroll-target-group scroll-timeline-axis scroll-timeline-name scrollbar-color text-box-edge text-shadow transform-origin view-timeline-axis view- ' +
     'timeline-inset view-timeline-name view-transition-class view-transition-name view-transition-group -webkit-box-align -webkit-box-direction -webkit-box-flex -webkit-box-ordinal-group ' +
     '-webkit-box-orient -webkit-box-pack -webkit-box-reflect -webkit-font-smoothing -webkit-locale -webkit-mask-box-image -webkit-mask-box-image-outset -webkit-mask-box-image-repeat -webkit-mask-box-image-slice -webkit-mask-box-image-source -webkit-mask-box-image-width -webkit-overflow-scrolling -webkit-rtl-ordering -webkit-text-combine -webkit-text- ' +
-    'orientation -webkit-text-security -webkit-touch-callout -webkit-user-drag -webkit-user-modify -webkit-app-region -moz-osx-font-smoothing -moz-appearance app-region', 'any');
+    'orientation -webkit-text-security -webkit-user-drag -webkit-user-modify -webkit-app-region -moz-osx-font-smoothing -moz-appearance app-region', 'any');
 }
 if (NEW_CSS) defineGrammar();
 /** Descriptors of `@font-face`, `@page`, `@counter-style`, `@property`: known only there. */
@@ -793,7 +794,15 @@ function longhandValue(k, v) {
   return out.map((x) => x.join(' ')).join(', ');
 }
 /** "16" is the ratio 16 / 1. */
-const ratioText = (t) => (t === null ? null : t.replace(/^(auto )?(\d[\d.]*)( auto)?$/, '$1$2 / 1$3'));
+/** (`auto || <ratio>`) */
+const RATIO = /^(?:(auto)(?:\s+(?=[\d.+])|$))?(?:\+?(\d*\.?\d+)(?:\s*\/\s*\+?(\d*\.?\d+))?(?:\s+(auto))?)?$/i;
+const ratioText = (t) => {
+  if (t === null || t.includes('(') || WIDE.has(lower(t))) return t;
+  const m = RATIO.exec(t.trim());
+  if (m === null || t.trim() === '' || (m[1] !== undefined && m[4] !== undefined)) return null;
+  const r = m[2] === undefined ? '' : `${+m[2]} / ${+(m[3] ?? 1)}`;
+  return m[1] !== undefined || m[4] !== undefined ? `auto${r && ` ${r}`}` : r;
+};
 /** One position: always two values, the horizontal one first. */
 const POSITIONED = new Set(['object-position', 'offset-anchor', 'offset-position', 'perspective-origin']);
 function placeValue(k, l, v) {

@@ -313,7 +313,13 @@ function inputWheel(node, x, y, deltaX, deltaY) {
 const KEY_CODES = { Backspace: 8, Tab: 9, Enter: 13, Shift: 16, Control: 17, Alt: 18, Escape: 27, ' ': 32, PageUp: 33, PageDown: 34, End: 35, Home: 36, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Delete: 46, Meta: 91 };
 /** Is the key a sign (also one of two units, as an emoji)? */
 const oneSign = (key) => key.length === 1 || (key.length === 2 && key.codePointAt(0) > 0xffff);
-const keyCodeOf = (key) => KEY_CODES[key] ?? (key.length === 1 ? upper(key).charCodeAt(0) : 0);
+/** Of the signs: by the place of the key, or by the key that has the sign on a US keyboard (UI Events, "optionally fixed virtual key codes"). Their own character codes
+ * are those of other keys: `(` is 40, the arrow down. */
+const SIGN_CODES = { Semicolon: 186, Equal: 187, Comma: 188, Minus: 189, Period: 190, Slash: 191, Backquote: 192, BracketLeft: 219, Backslash: 220, BracketRight: 221, Quote: 222, IntlBackslash: 226,
+  ')': 48, '!': 49, '@': 50, '#': 51, $: 52, '%': 53, '^': 54, '&': 55, '*': 56, '(': 57, ';': 186, ':': 186, '=': 187, '+': 187, ',': 188, '<': 188, '-': 189, _: 189, '.': 190, '>': 190, '/': 191, '?': 191, '`': 192, '~': 192,
+  '[': 219, '{': 219, '\\': 220, '|': 220, ']': 221, '}': 221, "'": 222, '"': 222,
+  NumpadMultiply: 106, NumpadAdd: 107, NumpadSubtract: 109, NumpadDecimal: 110, NumpadDivide: 111 };
+const keyCodeOf = (key, code = '') => KEY_CODES[key] ?? (key.length !== 1 ? 0 : /^Numpad\d$/.test(code) ? 96 + +code[6] : /^[a-z0-9]$/i.test(key) ? upper(key).charCodeAt(0) : SIGN_CODES[code] ?? (/^Digit\d$/.test(code) ? 48 + +code[5] : SIGN_CODES[key] ?? 0));
 const MODIFIER_KEYS = { Shift: 'shiftKey', Control: 'ctrlKey', Alt: 'altKey', Meta: 'metaKey' };
 /** The Escape key gives the user the screen and the mouse back; true = the page does not hear of it. With `keyboardLock` the page gets it, unless it is held down. */
 function escapeOut(type) {
@@ -332,7 +338,7 @@ function inputKey(type, key, code) {
   if (MODIFIER_KEYS[key]) held[MODIFIER_KEYS[key]] = type === 'down';
   const d = X.focused && X.focused.view ? X.focused : S(document), doc = d.self;
   const target = () => inputTarget(d.active?.self ?? doc.body ?? doc.documentElement ?? doc, true);
-  const fire = (name, extra = {}) => { const t = target(), n = keyCodeOf(key); return dispatch(S(t), t, inputEvent(KeyboardEvent, name, { bubbles: true, cancelable: true, composed: true, view: inputView, key, code, keyCode: n, which: n, ...held, ...extra })); };
+  const fire = (name, extra = {}) => { const t = target(), n = keyCodeOf(key, code); return dispatch(S(t), t, inputEvent(KeyboardEvent, name, { bubbles: true, cancelable: true, composed: true, view: inputView, key, code, keyCode: n, which: n, ...held, ...extra })); };
   if (type === 'up') {
     const t = target(), go = fire('keyup');
     const pressed = X.spaceOn; X.spaceOn = undefined;

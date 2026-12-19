@@ -724,8 +724,9 @@ function computedText(el, k) {
   if (v !== null && v !== undefined) return k === 'transform' && el.animated !== undefined && v !== 'none' ? matrixText(el, v) : v;
   // A shorthand is put together from its longhands.
   const s = SHORTHANDS.get(k);
-  if (s === undefined) return '';
-  const l = s.parts.map((p) => (/^(?:transition|animation)$/.test(k) ? computedMotion(p, hStyle(el.id, p)) : el.animated?.(el, p).get(p) ?? hStyle(el.id, p) ?? INITIAL.get(p) ?? '')).map((x, i) => (x.includes('(') && HAS_MATH.test(x) ? mathInside(x, true, s.parts[i]) ?? x : x));
+  if (s === undefined) return startValue(el, k);
+  const l = s.parts.map((p) => (/^(?:transition|animation)$/.test(k) ? computedMotion(p, hStyle(el.id, p)) : el.animated?.(el, p).get(p) ?? hStyle(el.id, p) ?? (startValue(el, p) || INITIAL.get(p)) ?? '')).map((x, i) => (x.includes('(') && HAS_MATH.test(x) ? mathInside(x, true, s.parts[i]) ?? x : x));
+  if (k === 'text-decoration') { const i = s.parts.indexOf('text-decoration-color'); if (i >= 0 && l[i] === hStyle(el.id, 'color')) l[i] = 'currentcolor'; }
   return l.includes('') ? '' : s.write(l);
 }
 /** What an animation makes of `transform`, as one matrix; percentages are of the box. */
@@ -749,7 +750,7 @@ const styleHandler = {
     return true;
   },
   has(t, k) { return k in t || (typeof k === 'string' && (/^\d+$/.test(k) ? +k < styleNames(S(t)).length : (cssKeys.get(k) ?? cssKey(k)) !== '')); },
-  ownKeys(t) { return [...styleNames(S(t)).map((_, i) => `${i}`), ...rOwnKeys(t)]; },
+  ownKeys(t) { X.styleNames?.(); return [...styleNames(S(t)).map((_, i) => `${i}`), ...rOwnKeys(t)]; },
   getOwnPropertyDescriptor(t, k) { const n = typeof k === 'string' && /^\d+$/.test(k) ? styleNames(S(t))[k] : undefined; return n === undefined ? oGetDesc(t, k) : { value: n, writable: false, enumerable: true, configurable: true }; },
 };
 const cssKeys = new Map();

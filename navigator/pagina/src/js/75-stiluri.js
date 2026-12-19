@@ -47,6 +47,18 @@ idl(CSSGroupingRule);
 /** The `style` of a rule. */
 class CSSStyleProperties extends CSSStyleDeclaration { constructor() { illegal(); } }
 idl(CSSStyleProperties);
+/** A script goes over the names of all properties (`for (const k in el.style)`): the standard has them as attributes of the class. Made when the first one asks. */
+X.styleNames = () => {
+  X.styleNames = null;
+  const all = {};
+  for (const n of KNOWN_CSS) {
+    const camel = n.replace(/^-(?=webkit-)/, '').replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+    for (const k of n.startsWith('--') || n.startsWith('-moz') || n.startsWith('-epub') || n.startsWith('-ms') || n.startsWith('-o-') || n.startsWith('-khtml') ? [] : n.startsWith('-webkit-') ? [n, camel, `W${camel.slice(1)}`] : [n, camel])
+      all[k] ??= { get() { return styleValue(S(this), n); }, set(v) { setStyle(S(this), n, strNullEmpty(v), ''); }, enumerable: true, configurable: true };
+  }
+  for (const k of Object.keys(all)) if (Object.hasOwn(CSSStyleDeclaration.prototype, k)) delete all[k];
+  Object.defineProperties(CSSStyleDeclaration.prototype, all);
+};
 class CSSFontFaceDescriptors extends CSSStyleDeclaration { constructor() { illegal(); } }
 idl(CSSFontFaceDescriptors);
 class CSSPageDescriptors extends CSSStyleDeclaration { constructor() { illegal(); } }

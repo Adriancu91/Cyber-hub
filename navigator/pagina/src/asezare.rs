@@ -4,7 +4,6 @@
 //! around them. The browser's real layout is that of the page engine.
 
 use crate::arbore::Arbore;
-use crate::stil::Sheets;
 use crate::tree::*;
 use alloc::collections::BTreeMap;
 use alloc::rc::Rc;
@@ -106,7 +105,6 @@ enum Item {
 
 struct Work<'a> {
     t: &'a mut Arbore,
-    sheets: Rc<Sheets>,
     root: Node,
     out: Vec<(Node, Place)>,
     runs: Vec<Run>,
@@ -119,14 +117,13 @@ struct Work<'a> {
 const SPACES: &[char] = &[' ', '\t', '\n', '\r', '\x0c'];
 
 pub fn lay_out(t: &mut Arbore, doc: Node, view: (f64, f64)) -> Layout {
-    let sheets = t.all_sheets(doc);
     let mut c = t.first_child(doc);
     while let Some(x) = c.filter(|x| t.kind(*x) != Some(NodeKind::Element)) {
         c = t.next_sibling(x);
     }
     let mut l = Layout { view, extent: view, ..Layout::default() };
     let Some(html) = c else { return l };
-    let mut w = Work { t, sheets, root: html, out: Vec::new(), runs: Vec::new(), waiting: alloc::vec![Vec::new()], view, count: 0, depth: 0 };
+    let mut w = Work { t, root: html, out: Vec::new(), runs: Vec::new(), waiting: alloc::vec![Vec::new()], view, count: 0, depth: 0 };
     let first = Style { p: Rc::default(), name: "".into(), size: 16.0, line: None, ahem: false, space: 0, align: 0, seen: true, touched: true, rtl: false };
     let style = w.style(html, &first);
     if style.display() == "none" {
@@ -319,7 +316,7 @@ fn joined(a: f64, b: f64) -> f64 {
 
 impl Work<'_> {
     fn style(&mut self, el: Node, up: &Style) -> Style {
-        let mut p = self.t.all_props(el, &self.sheets);
+        let mut p = self.t.all_props(el);
         // (A picture that is a button has the shape of a picture.)
         let picture = self.t.local_name(el) == "input" && self.t.attr_text(el, "type").is_some_and(|t| t.eq_ignore_ascii_case("image"));
         let name: Rc<str> = if picture { "img" } else { self.t.local_name(el) }.into();
@@ -629,8 +626,7 @@ impl Work<'_> {
         (w, h, m[0], m[2])
     }
     fn root_scrolls(&mut self) -> bool {
-        let sheets = self.sheets.clone();
-        let p = self.t.all_props(self.root, &sheets);
+        let p = self.t.all_props(self.root);
         ["overflow-x", "overflow-y"].iter().any(|k| p.get(*k).is_some_and(|v| v != "visible"))
     }
 
@@ -778,7 +774,8 @@ impl Work<'_> {
             margin = 0.0;
         }
         y += self.lines(line, s, (at.0, y), wide, around);
-        if !matches!(s.display(), "block" | "list-item") || s.scroller() || el == self.root {
+        // (The usual `::after { clear: both }` too.)
+        if floats.2 > 0.0 && (!matches!(s.display(), "block" | "list-item") || s.scroller() || el == self.root || self.t.clears_after(el)) {
             y = y.max(at.1 + floats.2);
         }
         let h = y - at.1;

@@ -1499,7 +1499,7 @@ fn fn_to_string(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<V
     if let Value::Obj(o) = &t {
         if let Kind::Function(c) = &vm.obj(*o).kind {
             let f = &c.template.ast;
-            if f.start < f.end {
+            if f.start < f.end && !f.text.native.get() {
                 return Ok(Value::Str(JsStr::from_units(f.text.units(f.start, f.end))));
             }
         }
@@ -2357,6 +2357,10 @@ fn array_sort(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<V
     }
     let o = vm.to_object(&t)?;
     let len = len_of(vm, o)?;
+    // (Nothing to put in order: the others do not touch it either, and core-js takes a sort that does for a broken one.)
+    if len < 2.0 {
+        return Ok(Value::Obj(o));
+    }
     let mut items = Vec::new();
     let mut k = 0.0;
     while k < len {

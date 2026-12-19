@@ -317,7 +317,9 @@ impl<H: Host> Engine<H> {
     /// Reads and compiles a prelude.
     pub fn compile_prelude(&mut self, source: &str) -> Result<Prelude, JsError> {
         let prog = self.parse(source, false)?;
-        compiler::Compiler::new().compile_script(&prog, true).map(Prelude).map_err(|e| JsError::Unsupported(e.0))
+        let code = compiler::Compiler::new().compile_script(&prog, true).map_err(|e| JsError::Unsupported(e.0))?;
+        code.src.native.set(true);
+        Ok(Prelude(code))
     }
 
     /// Runs the prelude here: its function is called with `make_realm` and `args`. `make_realm.checkpoint()` empties

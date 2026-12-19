@@ -9,19 +9,36 @@ use alloc::format;
 use alloc::rc::Rc;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
-use core::cell::RefCell;
 
 pub(crate) type Decl = (String, String, bool);
 struct Rule {
     on: List,
+    place: Place,
     /// `::before` …
     pseudo: String,
     decls: Vec<Decl>,
     /// Of `@starting-style`.
     starting: bool,
 }
+/// What a selector speaks of, when it crosses the edge of a shadow tree (CSS Scoping 3.2, CSS Shadow Parts 3).
+enum Place {
+    Here,
+    /// `:host(…)`: `on` is for the element that has the tree.
+    Host,
+    /// `:host(…) x`: the list is for the host.
+    Under(List),
+    /// `slot::slotted(…)`: the list is for the slot.
+    Slotted(List),
+    /// `x::part(…)`: the list is for the host.
+    Part(List, Vec<String>),
+}
 /// A rule that an element matches: how strongly, in which sheet, which one.
-type Found = ((u32, u32, u32), Rc<Vec<Rule>>, usize);
+type Found = ((u32, (u32, u32, u32)), Rc<Vec<Rule>>, usize);
+/// A rule of a tree around wins over one from inside, and the other way round with `!important` (CSS Cascade 5, 6.1).
+fn strength(at: (u32, (u32, u32, u32)), important: bool) -> (u32, u32, u32) {
+    let (layer, w) = at;
+    ((if important { 2 - layer } else { layer }) * 100_000 + w.0, w.1, w.2)
+}
 /// (the sheet, its rules), the last ones used.
 #[derive(Default, Clone)]
 pub(crate) struct Styles {
@@ -42,6 +59,12 @@ pub(crate) struct Styles {
     pub views: BTreeMap<Node, (f64, f64)>,
     /// `currentcolor` is said as it is written (`Moment::Said`).
     pub said: bool,
+    /// What `:hover`, `:focus` and `:active` mean now, and whether any rule asks.
+    pub pointed: Rc<crate::selectors::Focused>,
+    pub lively: bool,
+    /// Who has a shadow tree: element → its root, and back.
+    pub hosts: BTreeMap<Node, Node>,
+    pub roots: BTreeMap<Node, Node>,
     pub still: bool,
     lists: BTreeMap<Node, Rc<Vec<Rc<Vec<Rule>>>>>,
     /// The sheets of each tree, as long as the tree and the windows are what they were (the last field).
@@ -55,10 +78,6 @@ pub(crate) struct Styles {
     /// How many `var()` stand in one another now.
     deep: u32,
 }
-
-/// The sheets of each tree, while nothing changes.
-#[derive(Default)]
-pub(crate) struct Sheets(RefCell<BTreeMap<Node, Rc<Vec<Rc<Vec<Rule>>>>>>);
 
 /// Cuts at `at` outside quotes, brackets and comments; with `blocks`, `{…}` counts as a bracket.
 fn cut(t: &str, at: char) -> Vec<&str> {
@@ -272,9 +291,18 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                 add("font-weight", weight);
             }
             "background" => {
-                let image = v.split_ascii_whitespace().find(|w| w.starts_with("url("));
-                add("background-image", image.unwrap_or("none"));
-                add("background-color", v.split_ascii_whitespace().find(|w| color(w).is_some()).unwrap_or("transparent"));
+                let layers = cut(v, ',');
+                let (mut images, mut repeats) = (Vec::new(), Vec::new());
+                for l in &layers {
+                    let w: Vec<&str> = cut(l.trim(), ' ').into_iter().filter(|w| !w.is_empty()).collect();
+                    images.push(w.iter().copied().find(|w| w.starts_with("url(") || (w.ends_with(')') && (w.contains("gradient(") || w.contains("image-set(")))).unwrap_or("none"));
+                    repeats.push(w.iter().copied().find(|w| w.starts_with("repeat") || *w == "no-repeat").unwrap_or("repeat"));
+                    if core::ptr::eq(l, layers.last().unwrap_or(l)) {
+                        add("background-color", w.iter().copied().find(|w| !w.starts_with("url(") && color(w).is_some()).unwrap_or("transparent"));
+                    }
+                }
+                add("background-image", &images.join(", "));
+                add("background-repeat", &repeats.join(", "));
             }
             _ => {}
         }
@@ -341,25 +369,63 @@ fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u3
             };
             let (body, more) = if body.contains('{') { nested(body) } else { (body.to_string(), String::new()) };
             let body = body.as_str();
-            if head.contains(':') {
-                for one in cut(head, ',') {
-                    let one = one.trim();
-                    let old = [":before", ":after"].iter().find(|x| one.ends_with(**x)).map(|x| one.len() - x.len());
-                    let Some(at) = one.rfind("::").or(old) else { continue };
-                    let base = if at == 0 || one[..at].ends_with([' ', '>', '+', '~']) { format!("{}*", &one[..at]) } else { one[..at].to_string() };
-                    if let Ok(on) = selectors::parse(&base) {
-                        out.push(Rule { on, pseudo: format!("::{}", one[at..].trim_start_matches(':')), decls: declarations(body), starting });
+            let mut plain = Vec::new();
+            for one in cut(head, ',') {
+                let one = one.trim();
+                if let Some((one, r)) = across(one) {
+                    out.extend(r.map(|(on, place, pseudo)| Rule { on, place, pseudo, decls: declarations(body), starting }));
+                    if one {
+                        continue;
                     }
                 }
+                let old = [":before", ":after"].iter().find(|x| one.ends_with(**x)).map(|x| one.len() - x.len());
+                if let Some(at) = one.rfind("::").or(old) {
+                    let base = if at == 0 || one[..at].ends_with([' ', '>', '+', '~']) { format!("{}*", &one[..at]) } else { one[..at].to_string() };
+                    if let Ok(on) = selectors::parse(&base) {
+                        out.push(Rule { on, place: Place::Here, pseudo: format!("::{}", one[at..].trim_start_matches(':')), decls: declarations(body), starting });
+                    }
+                }
+                plain.push(one);
             }
-            if let Ok(on) = selectors::parse(head) {
-                out.push(Rule { on, pseudo: String::new(), decls: declarations(body), starting });
+            if let Ok(on) = selectors::parse(&plain.join(",")) {
+                out.push(Rule { on, place: Place::Here, pseudo: String::new(), decls: declarations(body), starting });
             }
             if !more.is_empty() {
                 rules_in(&more, head, starting, out, depth + 1, view);
             }
         }
     }
+}
+
+/// `:host…`, `…::slotted(…)`, `…::part(…)`: (it is one of them, what the rule is about, unless it is wrong).
+fn across(one: &str) -> Option<(bool, Option<(List, Place, String)>)> {
+    let any = |t: &str| selectors::parse(if t.trim().is_empty() { "*" } else { t.trim() }).ok();
+    // What stands in the brackets that begin here, and what is after them.
+    let inside = |t: &str| t.strip_prefix('(').map(|t| { let a = cut(t, ')')[0]; (a.to_string(), t.get(a.len() + 1..).unwrap_or("").to_string()) });
+    if let Some(rest) = one.strip_prefix(":host") {
+        let around = rest.starts_with("-context");
+        let (arg, rest) = inside(rest.strip_prefix("-context").unwrap_or(rest)).unwrap_or((String::new(), rest.to_string()));
+        let of = if around { format!(":is({arg}, :is({arg}) *)") } else if arg.trim().is_empty() { ":not(.-x-)".into() } else { format!(":is({arg}):not(.-x-)") };
+        let end = cut(&rest, ' ')[0].find(['>', '+', '~']).unwrap_or(cut(&rest, ' ')[0].len());
+        let (own, below) = (&rest[..end], rest[end..].trim().trim_start_matches('>').trim());
+        let (own, pseudo) = own.split_once("::").map_or((own, String::new()), |(a, b)| (a, format!("::{b}")));
+        let host = any(&format!("{of}{own}"));
+        if below.is_empty() {
+            return Some((true, host.map(|h| (h, Place::Host, pseudo))));
+        }
+        let (below, pseudo) = below.split_once("::").map_or((below, String::new()), |(a, b)| (a, format!("::{b}")));
+        return Some((true, host.zip(any(below)).map(|(h, on)| (on, Place::Under(h), pseudo))));
+    }
+    for (word, part) in [("::slotted", false), ("::part", true)] {
+        if let Some((of, rest)) = one.split_once(word)
+            && let Some((arg, rest)) = inside(rest)
+        {
+            let of = any(if of.ends_with([' ', '>']) { "*" } else { of })?;
+            let (more, pseudo) = rest.split_once("::").map_or((rest.as_str(), String::new()), |(a, b)| (a, format!("::{b}")));
+            return Some((true, if part { any(more).map(|on| (on, Place::Part(of, arg.split_ascii_whitespace().map(String::from).collect()), pseudo)) } else { any(&arg).map(|on| (on, Place::Slotted(of), pseudo)) }));
+        }
+    }
+    None
 }
 
 /// Attributes of SVG elements that count as rules of no weight (SVG 2, 6.6).
@@ -386,6 +452,7 @@ impl Styles {
         }
         let mut out = Vec::new();
         rules(&without_comments(t), &mut out, view);
+        self.lively |= [":hover", ":focus", ":active"].iter().any(|w| t.contains(w));
         let out = Rc::new(out);
         if self.parsed.len() >= 64 {
             self.parsed.remove(0);
@@ -405,6 +472,87 @@ impl Styles {
         let l = Rc::new(self.read_sheets(p, root));
         if self.still {
             self.lists.insert(root, l.clone());
+        } else if self.fresh {
+            self.kept.insert(root, l.clone());
+        }
+        l
+    }
+    /// The slot in which a child of a host is shown.
+    fn slot<P: Pagina>(&self, p: &P, x: Node) -> Option<Node> {
+        let root = *self.hosts.get(&p.parent(x)?)?;
+        let name = attr(p, x, "slot").unwrap_or("");
+        let mut n = next_in_tree(p, root, root);
+        while let Some(s) = n {
+            if p.kind(s) == Some(NodeKind::Element) && p.local_name(s) == "slot" && attr(p, s, "name").unwrap_or("") == name {
+                return Some(s);
+            }
+            n = next_in_tree(p, s, root);
+        }
+        None
+    }
+    /// What an element takes its inherited values from: the slot that shows it, or the host of the tree, or its parent.
+    fn up<P: Pagina>(&self, p: &P, x: Node) -> Option<Node> {
+        let u = p.parent(x)?;
+        if p.kind(u) == Some(NodeKind::Element) {
+            return if self.hosts.contains_key(&u) { self.slot(p, x).or(Some(u)) } else { Some(u) };
+        }
+        self.roots.get(&u).copied()
+    }
+    /// The rules that speak of `el`, from its own tree, from the one that it has, from the one in which it is shown and from
+    /// those around (for its parts): (where they are, how strongly, the sheet, which rule).
+    fn matching<P: Pagina>(&mut self, p: &P, el: Node, wanted: &dyn Fn(&Rule) -> bool) -> Vec<Found> {
+        let cx = Ctx::new(None, None, &self.pointed);
+        let top = |mut n: Node| {
+            while let Some(up) = p.parent(n) {
+                n = up;
+            }
+            n
+        };
+        let root = top(el);
+        let host = self.roots.get(&root).copied();
+        let mut l = Vec::new();
+        let fits = |on: &List, n: Node| on.weight(p, n, &cx);
+        let plus = |a: (u32, u32, u32), b: (u32, u32, u32)| (a.0 + b.0, a.1 + b.1, a.2 + b.2);
+        // (The inner trees first: at the same strength the later one wins.)
+        if let Some(inner) = self.hosts.get(&el).copied() {
+            for s in self.sheets(p, inner).iter() {
+                for (i, r) in s.iter().enumerate().filter(|r| matches!(r.1.place, Place::Host) && wanted(r.1)) {
+                    if let Some(w) = fits(&r.on, el) {
+                        l.push(((0, w), s.clone(), i));
+                    }
+                }
+            }
+        }
+        if !self.hosts.is_empty() && let Some(slot) = self.slot(p, el) {
+            for s in self.sheets(p, top(slot)).iter() {
+                for (i, r) in s.iter().enumerate().filter(|r| wanted(r.1)) {
+                    if let Place::Slotted(of) = &r.place && let (Some(a), Some(b)) = (fits(of, slot), fits(&r.on, el)) {
+                        l.push(((0, plus(a, b)), s.clone(), i));
+                    }
+                }
+            }
+        }
+        for s in self.sheets(p, root).iter() {
+            for (i, r) in s.iter().enumerate().filter(|r| wanted(r.1)) {
+                let w = match &r.place {
+                    Place::Here => fits(&r.on, el),
+                    Place::Under(of) => host.and_then(|h| fits(of, h)).and_then(|a| fits(&r.on, el).map(|b| plus(a, b))),
+                    _ => None,
+                };
+                if let Some(w) = w {
+                    l.push(((1, w), s.clone(), i));
+                }
+            }
+        }
+        if let Some(h) = host.filter(|_| attr(p, el, "part").is_some()) {
+            let mine: Vec<&str> = attr(p, el, "part").unwrap_or("").split_ascii_whitespace().collect();
+            for s in self.sheets(p, top(h)).iter() {
+                for (i, r) in s.iter().enumerate().filter(|r| wanted(r.1)) {
+                    if let Place::Part(of, names) = &r.place && names.iter().all(|n| mine.contains(&n.as_str())) && fits(&r.on, el).is_some() && let Some(w) = fits(of, h) {
+                        l.push(((2, plus(w, (0, 0, 1))), s.clone(), i));
+                    }
+                }
+            }
         }
         l
     }
@@ -436,23 +584,13 @@ impl Styles {
         self.fresh = true;
     }
     /// The rules that an element matches, with `asked` only those that say something of that property.
-    fn found<P: Pagina>(&mut self, p: &P, el: Node, asked: &str, sheets: &[Rc<Vec<Rule>>], cx: &Ctx) -> Rc<Vec<Found>> {
+    fn found<P: Pagina>(&mut self, p: &P, el: Node, asked: &str) -> Rc<Vec<Found>> {
         if let Some(l) = self.found.get(&el).filter(|_| self.still || self.fresh) {
             return l.clone();
         }
-        let mut l = Vec::new();
-        for s in sheets {
-            for (i, r) in s.iter().enumerate() {
-                if !r.pseudo.is_empty() || (!self.still && !self.fresh && !r.decls.iter().any(|d| d.0 == asked)) {
-                    continue;
-                }
-                if let Some(w) = r.on.weight(p, el, cx) {
-                    l.push((w, s.clone(), i));
-                }
-            }
-        }
-        let l = Rc::new(l);
-        if self.still || self.fresh {
+        let every = self.still || self.fresh;
+        let l = Rc::new(self.matching(p, el, &|r: &Rule| r.pseudo.is_empty() && (every || r.decls.iter().any(|d| d.0 == asked))));
+        if every {
             self.found.insert(el, l.clone());
         }
         l
@@ -480,23 +618,12 @@ impl Styles {
     }
 
     /// Everything that the sheets and the attributes say about an element, without inheritance.
-    pub fn props<P: Pagina>(&mut self, p: &P, el: Node, sheets: &Sheets) -> BTreeMap<String, String> {
-        let mut root = el;
-        while let Some(up) = p.parent(root) {
-            root = up;
-        }
-        let known = sheets.0.borrow().get(&root).cloned();
-        let list = known.unwrap_or_else(|| {
-            let l = self.sheets(p, root);
-            sheets.0.borrow_mut().insert(root, l.clone());
-            l
-        });
-        let cx = Ctx::new(None, None, &Rc::default());
+    pub fn props<P: Pagina>(&mut self, p: &P, el: Node) -> BTreeMap<String, String> {
+        let found = self.matching(p, el, &|r: &Rule| r.pseudo.is_empty() && !r.starting);
         let mut best: BTreeMap<&str, ((bool, bool, (u32, u32, u32)), &str)> = BTreeMap::new();
-        for r in list.iter().flat_map(|s| s.iter()).filter(|r| r.pseudo.is_empty() && !r.starting) {
-            let Some(weight) = r.on.weight(p, el, &cx) else { continue };
+        for (at, r) in found.iter().map(|f| (f.0, &f.1[f.2])) {
             for d in &r.decls {
-                let w = (d.2, false, weight);
+                let w = (d.2, false, strength(at, d.2));
                 if best.get(d.0.as_str()).is_none_or(|b| w >= b.0) {
                     best.insert(&d.0, (w, &d.1));
                 }
@@ -521,19 +648,15 @@ impl Styles {
 
     /// The style of a pseudo-element, `None` = no rule makes it.
     pub fn pseudo<P: Pagina>(&mut self, p: &P, el: Node, pseudo: &str, property: &str) -> Option<String> {
-        let mut root = el;
-        while let Some(up) = p.parent(root) {
-            root = up;
-        }
-        let sheets = self.sheets(p, root);
-        let cx = Ctx::new(None, None, &Rc::default());
+        let starting = self.starting == Some(el);
+        let found = self.matching(p, el, &|r: &Rule| r.pseudo == pseudo && (!r.starting || starting));
         let (mut best, mut any): (Option<((bool, (u32, u32, u32)), &str)>, bool) = (None, false);
-        for r in sheets.iter().flat_map(|s| s.iter()).filter(|r| r.pseudo == pseudo && (!r.starting || self.starting == Some(el))) {
-            let Some(weight) = r.on.weight(p, el, &cx) else { continue };
+        for (at, r) in found.iter().map(|f| (f.0, &f.1[f.2])) {
             any = true;
             for d in r.decls.iter().filter(|d| d.0 == property) {
-                if best.is_none_or(|b| (d.2, weight) >= b.0) {
-                    best = Some(((d.2, weight), &d.1));
+                let w = (d.2, strength(at, d.2));
+                if best.is_none_or(|b| w >= b.0) {
+                    best = Some((w, &d.1));
                 }
             }
         }
@@ -638,7 +761,7 @@ impl Styles {
                 }
             };
             let mut of = el;
-            while let Some(up) = p.parent(of).filter(|u| k < 0.0 && p.kind(*u) == Some(NodeKind::Element)) {
+            while let Some(up) = self.up(p, of).filter(|_| k < 0.0) {
                 of = up;
             }
             let size: f64 = self.look(p, of, "font-size", false)?.trim_end_matches("px").parse().ok()?;
@@ -660,12 +783,6 @@ impl Styles {
         self.look(p, el, property, true)
     }
     fn look<P: Pagina>(&mut self, p: &P, el: Node, property: &str, base: bool) -> Option<String> {
-        let mut root = el;
-        while let Some(up) = p.parent(root) {
-            root = up;
-        }
-        let sheets = self.sheets(p, root);
-        let cx = Ctx::new(None, None, &Rc::default());
         let mut at = Some(el);
         let mut asked = property.to_string();
         let mut above = false;
@@ -677,13 +794,13 @@ impl Styles {
                     return Some(value(property, &d.1));
                 }
             }
-            let found = self.found(p, x, &asked, &sheets, &cx);
-            for (weight, r) in found.iter().map(|f| (f.0, &f.1[f.2])) {
+            let found = self.found(p, x, &asked);
+            for (from, r) in found.iter().map(|f| (f.0, &f.1[f.2])) {
                 if r.starting && self.starting != Some(x) {
                     continue;
                 }
                 for d in r.decls.iter().filter(|d| d.0 == asked) {
-                    let w = (d.2, false, weight);
+                    let w = (d.2, false, strength(from, d.2));
                     if best.as_ref().is_none_or(|b| w >= b.0) {
                         best = Some((w, &d.1));
                     }
@@ -726,7 +843,7 @@ impl Styles {
                     if !rest {
                         return Some(if let Some(k) = v.strip_suffix("rem").and_then(n) { format!("{}px", k * 16.0) } else if let Some(k) = n(v) { format!("{k}px") } else { value(property, v) });
                     }
-                    let up = p.parent(x).filter(|u| p.kind(*u) == Some(NodeKind::Element)).and_then(|u| self.look(p, u, "font-size", false));
+                    let up = self.up(p, x).and_then(|u| self.look(p, u, "font-size", false));
                     return Some(format!("{}px", k * up.and_then(|t| n(t.trim_end_matches("px"))).unwrap_or(16.0)));
                 }
                 // (Of the letters of what is above it, or a step up or down from its weight.)
@@ -735,8 +852,9 @@ impl Styles {
                     let size: f64 = self.look(p, x, "font-size", false)?.trim_end_matches("px").parse().ok()?;
                     return Some(format!("{}px", (n * size * 100.0 + 0.5) as i64 as f64 / 10000.0));
                 }
+               Some(v) if asked == "font-weight" && v == "bold" => return Some("700".into()),
                 Some(v) if asked == "font-weight" && (v == "bolder" || v == "lighter") => {
-                    let up = p.parent(x).filter(|u| p.kind(*u) == Some(NodeKind::Element)).and_then(|u| self.look(p, u, "font-weight", false));
+                    let up = self.up(p, x).and_then(|u| self.look(p, u, "font-weight", false));
                     let w: u32 = match up.as_deref() { Some("bold") => 700, Some(t) => t.parse().unwrap_or(400), None => 400 };
                     let n = if v == "bolder" { if w < 350 { 400 } else if w < 550 { 700 } else { 900.max(w) } } else if w < 550 { 100.min(w) } else if w < 750 { 400 } else { 700 };
                     return Some(n.to_string());
@@ -744,7 +862,7 @@ impl Styles {
                 Some(v) => {
                     let v = if asked.starts_with("--") { None } else { self.in_px(p, x, v) }.unwrap_or_else(|| v.to_string());
                     if property.ends_with("color") && v.len() > 12 && v.to_ascii_lowercase().contains("currentcolor") {
-                        let up = if asked == "color" { p.parent(x).filter(|u| p.kind(*u) == Some(NodeKind::Element)) } else { Some(x) };
+                        let up = if asked == "color" { self.up(p, x) } else { Some(x) };
                         let c = up.and_then(|u| self.look(p, u, "color", false)).unwrap_or_else(|| "rgb(0, 0, 0)".into());
                         return Some(value(property, &v.to_ascii_lowercase().replace("currentcolor", &c)));
                     }
@@ -754,7 +872,7 @@ impl Styles {
                 None if above => return initial(p, x, property),
                 None => return initial(p, el, property),
             }
-            at = p.parent(x);
+            at = self.up(p, x);
             above = true;
         }
         initial(p, el, property)

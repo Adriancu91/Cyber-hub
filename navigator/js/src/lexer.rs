@@ -59,6 +59,8 @@ pub struct Source {
     /// What the host wants to find again about the script it came from (`Engine::set_script_tag`); code made from text
     /// has that of the code that made it.
     pub tag: Cell<u32>,
+    /// The functions in it are the browser's own (a prelude): a script that asks for their text gets what it gets for native ones.
+    pub native: Cell<bool>,
     /// Where each line begins; made when the first error asks.
     lines: OnceCell<Vec<u32>>,
 }

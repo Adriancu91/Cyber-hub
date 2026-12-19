@@ -618,8 +618,9 @@ pub fn set_difference(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) 
     let Value::Obj(ro) = result else { return Ok(result) };
     with_roots(vm, &[r.obj.clone(), result.clone()], |vm| {
         if size(vm, o) as f64 <= r.size {
+            // (Over the copy: `has` may change the set itself.)
             let mut i = 0;
-            while let Some((next, e, _)) = next_entry(vm, o, i) {
+            while let Some((next, e, _)) = next_entry(vm, ro, i) {
                 i = next;
                 if rec_has(vm, &r, &e)? {
                     if let Some(j) = find(vm, ro, &e) {

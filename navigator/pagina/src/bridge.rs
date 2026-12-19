@@ -32,6 +32,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/10-evenimente.js"),
     include_str!("js/20-noduri.js"),
     include_str!("js/29-css.js"),
+    include_str!("js/29-inceput.js"),
     include_str!("js/30-elemente.js"),
     include_str!("js/31-campuri.js"),
     include_str!("js/32-proprii.js"),
@@ -1375,6 +1376,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                     let (l, f) = ((1..a.len()).filter_map(|i| node(a, i)).collect(), &self.focus);
                     let (over, pressed) = if kind == "over" { (l, f.pressed.clone()) } else { (f.over.clone(), l) };
                     self.focus = Rc::new(selectors::Focused { at: f.at, visible: f.visible, hosts: f.hosts.clone(), over, pressed });
+                    p.pointed(&self.focus);
                     V::Undefined
                 }
                 "permission" => s(match p.permission(text(a, 1), text(a, 2)) {
@@ -1907,6 +1909,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 let at = node(a, 0);
                 let hosts = (2..a.len()).step_by(2).filter_map(|i| Some((node(a, i)?, flag(a, i + 1)))).collect();
                 self.focus = Rc::new(selectors::Focused { at, visible: flag(a, 1), hosts, over: self.focus.over.clone(), pressed: self.focus.pressed.clone() });
+                p.pointed(&self.focus);
                 p.focused(at);
                 V::Undefined
             }

@@ -3,7 +3,7 @@
 use crate::cookies;
 use crate::html;
 use crate::asezare::{self, Layout};
-use crate::stil::{Sheets, Styles};
+use crate::stil::Styles;
 use crate::tree::*;
 use crate::url::Url;
 use crate::xml;
@@ -257,13 +257,18 @@ impl Arbore {
 
     // ---- what `asezare.rs` asks
 
-    pub(crate) fn all_sheets(&mut self, _doc: Node) -> Rc<Sheets> {
-        Rc::default()
+    /// Is there an `::after` that goes below the floats?
+    pub(crate) fn clears_after(&mut self, el: Node) -> bool {
+        let mut s = core::mem::take(&mut self.styles);
+        let ask = |s: &mut Styles, k: &str| s.pseudo(self, el, "::after", k);
+        let found = ask(&mut s, "clear").is_some_and(|v| v != "none") && ask(&mut s, "content").is_some_and(|v| v != "none" && v != "normal");
+        self.styles = s;
+        found
     }
-    pub(crate) fn all_props(&mut self, el: Node, sheets: &Sheets) -> BTreeMap<String, String> {
+    pub(crate) fn all_props(&mut self, el: Node) -> BTreeMap<String, String> {
         let mut s = core::mem::take(&mut self.styles);
         s.keep(self, el, self.version);
-        let p = s.props(self, el, sheets);
+        let p = s.props(self, el);
         s.fresh = false;
         self.styles = s;
         p
@@ -454,9 +459,8 @@ impl Arbore {
             return None;
         }
         let doc = self.owner_document(el);
-        let sheets = Sheets::default();
         if property.starts_with("overflow") {
-            let p = self.all_props(el, &sheets);
+            let p = self.all_props(el);
             return Some(p.get(property).cloned().unwrap_or_else(|| "visible".into()));
         }
         let l = self.layout(doc)?;
@@ -473,7 +477,7 @@ impl Arbore {
         if p.inline || !matches!(property, "width" | "height") {
             return None;
         }
-        let whole = self.all_props(el, &sheets).get("box-sizing").is_some_and(|v| v == "border-box");
+        let whole = self.all_props(el).get("box-sizing").is_some_and(|v| v == "border-box");
         let edge = |a: usize, b: usize| if whole { 0.0 } else { p.border[a] + p.border[b] + p.padding[a] + p.padding[b] };
         Some(px(if property == "width" { r.w - edge(1, 3) } else { r.h - edge(0, 2) }))
     }
@@ -569,6 +573,9 @@ impl Pagina for Arbore {
             let empty = self.empty.clone();
             if let Some(i) = self.at_mut(x) {
                 *i = Item { kind: NodeKind::Comment, doc: 0, parent: None, first: None, last: None, prev: None, next: None, ns: empty.clone(), prefix: empty.clone(), local: empty, data: String::new(), system_id: String::new(), attrs: Vec::new(), content: None, shadow: None, marks: String::new(), checked: None, html: false, quirks: false };
+                if let Some(r) = self.styles.hosts.remove(&x) {
+                    self.styles.roots.remove(&r);
+                }
                 self.free.push(x);
             }
         }
@@ -1001,6 +1008,8 @@ impl Pagina for Arbore {
         let doc = self.owner_document(el);
         let n = self.push(NodeKind::Fragment, doc).0;
         self.at_mut(el)?.shadow = Some(n);
+        self.styles.hosts.insert(el, n);
+        self.styles.roots.insert(n, el);
         Some(n)
     }
 
@@ -1127,6 +1136,12 @@ impl Pagina for Arbore {
         self.styles.forbidden.retain(|x| *x != el);
         if forbidden {
             self.styles.forbidden.push(el);
+        }
+    }
+    fn pointed(&mut self, state: &Rc<crate::selectors::Focused>) {
+        self.styles.pointed = state.clone();
+        if self.styles.lively {
+            self.version += 1;
         }
     }
     fn pseudo_style(&mut self, el: Node, pseudo: &str, property: &str) -> Option<String> {

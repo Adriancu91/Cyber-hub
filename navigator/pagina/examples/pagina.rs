@@ -1,6 +1,6 @@
 //! Opens an HTML file with its scripts and prints what they log: `cargo run --release --example pagina -- file.html`.
 //! `FONT=file.ttf` gives letters to `<canvas>` (for the usual families). `INTRARE=1`: the boxes have places, and the page may press keys itself
-//! (`__intrare.key('down', 'a', 'KeyA')`), to try editors and menus. `URL=http://…`: where the page says it is (it brings nothing from there: all it needs is in the file, pictures too). `AUDE=1`: at the end, the page as a reader for the blind gets it.
+//! (`__intrare.key('down', 'a', 'KeyA')`), to try editors and menus. `URL=http://…`: where the page says it is (it brings nothing from there: all it needs is in the file, pictures too; `RASPUNSURI=folder`: what it asks for with `fetch` comes from there). `AUDE=1`: at the end, the page as a reader for the blind gets it.
 #[path = "comun/inflate.rs"]
 mod inflate;
 #[path = "comun/litere.rs"]
@@ -9,10 +9,21 @@ mod litere;
 mod png;
 
 use cyber_pagina::arbore::Arbore;
-use cyber_pagina::{Limits, Page};
+use cyber_pagina::{Limits, Page, Response};
 
 fn now() -> f64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_secs_f64() * 1000.0)
+}
+
+/// `RASPUNSURI=<folder>`: what the page asks its own site for is a file from there.
+fn answer(url: &str) -> Result<Response, String> {
+    let folder = std::env::var("RASPUNSURI").map_err(|_| "nothing is brought here")?;
+    let path = url.splitn(4, '/').nth(3).unwrap_or("").split(['?', '#']).next().unwrap_or("");
+    let kind = match path.rsplit('.').next() { Some("json") => "application/json", Some("html") => "text/html", _ => "text/plain" };
+    Ok(match std::fs::read(format!("{folder}/{path}")) {
+        Ok(body) if !path.contains("..") => Response { status: 200, status_text: "OK".into(), headers: vec![("Content-Type".into(), kind.into())], body },
+        _ => Response { status: 404, status_text: "Not Found".into(), headers: Vec::new(), body: b"nu e".to_vec() },
+    })
 }
 
 fn main() {
@@ -67,7 +78,7 @@ fn main() {
             }
             page.run_timer();
             for r in std::mem::take(&mut page.page_mut().world.requests) {
-                page.response(r.id, Err("nothing is brought here".into()));
+                page.response(r.id, answer(&r.url));
             }
             for l in page.page_mut().world.lines.drain(..) {
                 println!("{l}");
