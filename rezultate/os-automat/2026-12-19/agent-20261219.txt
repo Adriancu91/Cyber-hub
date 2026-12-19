@@ -295,3 +295,34 @@ Datele nu contin viteza, pierderea sau temperatura.
 **Jurnalul** are doar mesaje normale: placa video primeste repetat aceleasi comenzi, plus nota repetata „C-55 gpu lant: fereastra cu Adrian (P6-42)”. Nu apar erori sau avertismente.
 **Lipsesc din date:** pasul la care a ajuns testul, viteza, pierderile si temperatura. Testul nu s-a terminat inca.
 
+2026-12-19 06:02 tura 36
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test-placa, 72819 pasi planificati). Jurnalul nou nu arata inca pasi facuti, viteza sau pierderi. Nu e nicio alta lucrare pornita.
+
+**Placa video:** lucreaza la maxim (nucleu 99%, memorie 70%), la 1920 MHz nucleu si 9501 MHz memorie, temperatura aproximativ 65 °C.
+
+**Putere:** consuma in medie aproximativ 281 W din limita de 290 W. Placa isi reduce putin viteza din cauza limitei de putere (cod 0x04), nu din cauza caldurii.
+
+**Calculator:** pornit de aproximativ 1 h 14 min. Memoria folosita e de aproximativ 5,2 GiB, iar cea libera de aproximativ 122 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Singurul lucru neterminat este testul 6/7, care inca ruleaza.
+
+2026-12-19 06:13 tura 41
+**Acum ruleaza** testul automat 6 din 7 (test-placa pe placa video, setat la 72819 pasi). Raportul se scrie in /usb/auto/raport-20261219-0449.txt. Calculatorul e pornit de circa 1 h 24 min.
+
+**Placa video:** 65 °C, nucleu la 1920 MHz si incarcat 100%, memorie la 9501 MHz si incarcata 71%, performanta maxima (P0). Consuma 280 W din limita de 290 W.
+
+**Abatere:** placa raporteaza o incetinire cu codul 0x4. Nu e de la temperatura, iar consumul e aproape de limita.
+
+**Calculatorul:** foloseste circa 5,2 GB de memorie si mai are libera circa 122 GB. Reteaua merge la 100 Mb/s.
+
+**Fara erori** in jurnal. Randurile noi nu arata inca numarul de pasi facuti, viteza sau pierderi.
+
+2026-12-19 06:23 tura 46
+**Acum ruleaza:** lista automata, pasul 6 din 7: testul pe placa video (lot 6, 72.819 pasi planificati). Calculatorul e pornit de aproximativ 1 ora si 35 de minute.
+
+**Progres:** jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura. Apar doar scrieri repetate in registrele placii video, cam la fiecare 20-40 ms.
+
+**Memorie:** libera aproximativ 122 GiB, folosita aproximativ 5,2 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Testul de la pasul 6 nu s-a terminat inca. Jurnalul noteaza ca scrierea catre canalul de lucru al placii video nu e verificata prin recitire. E doar informativ.
+
