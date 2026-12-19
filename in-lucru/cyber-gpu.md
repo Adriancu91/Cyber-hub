@@ -1,1 +1,1 @@
-ocupat · început 2026-12-19 12:06 · sarcina: C-198 3.8, verdictul nopții 4 din 7 · estimat gata: 12:56
+liber · terminat 2026-12-19 12:09 (sesiunea 474) · următorul pas: CI pe `58ff1f0`; verdictul pe noaptea 5 din 7 (o pornește centrul)
