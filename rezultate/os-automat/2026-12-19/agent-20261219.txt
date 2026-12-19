@@ -179,3 +179,28 @@ Placa e incetinita usor (cod 0x4), dar nu din cauza temperaturii. Toate citirile
 Calculatorul e pornit de aproximativ 4 h 44 min. Memorie folosita: 5,2 GB; libera: 122,5 GB. Reteaua e conectata la 100 Mb/s.
 Nu apar erori sau avertismente.
 
+2026-12-19 03:38 tura 141
+**Ruleaza:** lista automata, pasul 5 din 6: testul placii (lot 6, 72.819 pasi planificati). Nu exista alte lucrari in coada. Calculatorul e pornit de aproximativ 4 h 54 min.
+
+**Cifre:** jurnalul nu arata pasul curent, viteza sau pierderile, deci progresul testului nu se vede. Placa video ruleaza la 65,6 °C, cu nucleul incarcat 100% la 1920 MHz si memoria video 69% la 9501 MHz. Consuma 279,6 W din limita de 290 W.
+
+**Memorie:** 122,5 GiB libera, 5,2 GiB folosita.
+
+**Abateri:** nu apar erori sau avertismente. Placa este incetinita cu codul 0x4, nu din cauza temperaturii, ci cel mai probabil pentru ca e aproape de limita de putere. Testul 5/6 nu s-a terminat inca. Reteaua functioneaza (100 Mb/s).
+
+2026-12-19 03:49 tura 146
+**Acum ruleaza:** lista automata, testul 5 din 6 (`test-placa`, planificat la 72.819 pasi). Nu exista lucrari separate in coada.
+
+**Cifre:** calculatorul e pornit de aproximativ 5 ore si 5 minute. Memoria are 122,5 GiB liberi si 5,2 GiB folositi. Reteaua e conectata la 100 Mb/s.
+
+**Ce lipseste din jurnal:** in randurile noi nu apar pasii facuti, viteza, pierderile sau temperatura. Se vad doar scrieri repetate catre placa video, cu nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+
+**Abateri:** nu apar erori sau avertismente. Singura observatie e nota repetata „soneria canalului de lucru: scriere fara recitire”, marcata ca informatie, nu ca eroare. Testul 5 nu s-a terminat inca.
+
+2026-12-19 03:59 tura 151
+Ruleaza lista automata, la testul 5 din 6 (test pe placa video, tinta 72819 pasi, raport in /usb/auto/raport-20261218-2243.txt).
+In randurile noi nu apar pasi facuti, viteza, pierderi sau temperatura. Sunt doar scrieri repetate in registrele placii video, la cateva sutimi de secunda.
+Memorie: libera aproximativ 125 GB, folosita aproximativ 5,2 GB. Calculatorul e pornit de aproximativ 5 ore si 15 minute.
+Reteaua e conectata (100 Mb/s). Nicio lucrare in /usb/lucrari.
+Nu apar erori sau avertismente, doar mesaje obisnuite (INFO).
+
