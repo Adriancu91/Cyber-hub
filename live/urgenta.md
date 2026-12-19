@@ -11,3 +11,4 @@ Format: `- <nr> · nou · opreste|opreste-acum|reporneste · <motiv scurt>`
 - 3 · gata · reporneste · proba C-200 nivelul 3 (cand-708a) · 2026-12-15 14:46 · rezultat: (scris dupa repornire) 3 reporneste incepe 2026-12-15 07:38 proba C-200 nivelul 3 (cand-708a)
 - 4 · gata · reporneste · proba 3.2 (cand-739c, DA Adrian 17 dec 08:34) · 2026-12-17 10:49 · rezultat: (scris dupa repornire) 4 reporneste incepe 2026-12-17 10:38 proba 3.2 (cand-739c, DA Adrian 17 dec 08:34)
 - 5 · gata · reporneste · proba 3.2 (D2, cand-739c, DA Adrian 17 dec 08:34) · 2026-12-17 16:28 · rezultat: (scris dupa repornire) 5 reporneste incepe 2026-12-17 16:22 proba 3.2 (D2, cand-739c, DA Adrian 17 dec 08:34)
+- 6 · nou · reporneste · proba cozii terminată (cand-766a, Q-1/Q-2 GATA, DA Adrian 19 dec 05:21)
