@@ -1,1 +1,1 @@
-ocupat · început 2026-12-19 12:21 · sarcina: N3b, B6 — dosarele nemăsurate (formulare, custom-elements, shadow-dom, permissions-policy), proba „în cadru”, apoi „Continuă cu Google” (fedcm, storage-access-api) · estimat gata: 15:20
+liber · terminat 2026-12-19 15:21 · următorul pas: N3b, B6 — întâi dosarele nemăsurate (content-security-policy, html/canvas, svg, web-animations), apoi alte scene cu biblioteci adevărate și permissions-policy/reporting (părțile 100+)
