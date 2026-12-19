@@ -2814,3 +2814,43 @@ fn only_what_has_asked_to_come_in() {
         assert_eq!(l, ["in cadru nu", "require-corp", "true,false,false,true"]);
     });
 }
+
+/// Advertisements are written into empty frames, with scripts that come from outside and write on their own; `document.open` gives the
+/// frame the address of the page that writes; a page that is made of text stops what was on its way.
+#[test]
+fn written_into_a_frame() {
+    run(|| {
+        let (l, _) = open_net(
+            &[],
+            "<iframe id=f></iframe><script>var order = [], d = f.contentDocument; console.log(d.compatMode, d.URL);\
+             d.write('<script src=/reclama.js></scr' + 'ipt><b>dupa</b>'); d.close(); order.push(1); console.log(d.URL);\
+             onload = () => { console.log(order.join(), d.body.innerHTML); const x = new f.contentWindow.XMLHttpRequest(); x.open('GET', '/nimic'); x.onabort = () => console.log('oprit'); x.send();\
+               f.contentWindow.location.href = '/alta'; d.open(); console.log(d.childNodes.length, d.compatMode); d.write('<p>nou'); d.close(); setTimeout(() => console.log(f.contentDocument === d, d.body.innerHTML), 50) }</script>\
+             <script>document.write('<script>order.push(0); document.write(\"<script src=/doi.js></scr\" + \"ipt><i></i>\"); console.log(document.querySelectorAll(\"i\").length)</scr' + 'ipt><i></i>')</script>",
+            |r| {
+                Some(match r.url.as_str() {
+                    "https://exemplu.ro/reclama.js" => (vec![], "parent.order.push(2); document.write('<scr' + 'ipt>parent.order.push(3)</scr' + 'ipt><u>x</u>'); parent.order.push(4)"),
+                    "https://exemplu.ro/doi.js" => (vec![], "console.log('doi', document.querySelectorAll('i').length)"),
+                    _ => return None,
+                })
+            },
+        );
+        assert_eq!(l, ["BackCompat about:blank", "https://exemplu.ro/pagina.html", "0", "doi 0", "1,0,2,3,4 <u>x</u><b>dupa</b>", "oprit", "0 CSS1Compat", "true <p>nou</p>"]);
+    });
+}
+
+/// What is written in an `on…` attribute sees the names of the page, not ours; `registerProtocolHandler` sends links to a page.
+#[test]
+fn names_in_handlers_and_links_of_other_kinds() {
+    run(|| {
+        let (l, asked) = open_net(
+            &[],
+            "<iframe name=c></iframe><script>var element = 'al paginii', form = 1</script><b id=b onclick='console.log(element, form, id, title === \"\")'></b><a id=a href='mailto:ana@exemplu.ro?subject=a b' target=c>scrie</a>\
+             <script>b.click(); const no = (...x) => { try { navigator.registerProtocolHandler(...x) } catch (e) { console.log(e.name) } }; no('http', '/%s'); no('mailto', '/x'); no('mailto', 'https://alt.ro/%s'); no('web+', '/%s');\
+             a.onclick = () => navigator.registerProtocolHandler('mailto', '/scrie?la=%s')</script>",
+            |r| r.url.contains("/scrie").then(|| (vec![("Content-Type", "text/html")], "da")),
+        );
+        assert_eq!(l, ["al paginii 1 b true", "SecurityError", "SyntaxError", "SecurityError", "SecurityError"]);
+        assert!(asked.is_empty());
+    });
+}

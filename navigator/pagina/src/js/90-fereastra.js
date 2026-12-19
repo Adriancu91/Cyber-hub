@@ -59,6 +59,8 @@ function unplanTimer() {
 /** A timer asked for by the page itself. */
 /** (A worker that is closing starts no timer.) */
 const pageTimer = (id) => { const t = timers.get(id); if (t) t.page = true; return id; };
+/** (Nothing runs in a window that is gone.) */
+const aliveTimer = (id) => { if (S(win).dead) timers.delete(id); return id; };
 const handlerArg = (f) => (typeof f === 'function' ? f : str(f));
 /** May this text be run later (`setTimeout('…')`)? */
 const laterStops = (f) => X.policed && typeof f !== 'function' && compileStops(str(f));
@@ -295,6 +297,7 @@ function navigate(v, replace = false, how = undefined) {
   const doc = S(document), old = doc.url;
   let u = docResolve(usv(v), S(S(entryWindow()).api.document));
   if (u === null) fail('SyntaxError', `'${v}' is not a valid address`);
+  if (X.handlers) u = handledBy(u);
   if (u.includes('#') && u.split('#')[0] === old.split('#')[0]) { toFragment(u, (replace || u === old) && !how?.push, how); return; }
   if (tabHolder(win) !== X.tab) { goFrame(tabHolder(win), u, false, { by: S(S(caller()).api.document), ...how, replace: replace || how?.replace }); return; }
   const by = how?.by ?? S(S(caller()).api.document);
@@ -471,6 +474,23 @@ function movedTo(e, from, turn = undefined) {
 const noPlugins = (C) => { oDefine(C.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true }); idl(C); return C; };
 const PluginArray = noPlugins(class PluginArray { constructor() { illegal(); } get length() { S(this); return 0; } item() { return null; } namedItem() { return null; } refresh() {} });
 const MimeTypeArray = noPlugins(class MimeTypeArray { constructor() { illegal(); } get length() { S(this); return 0; } item() { return null; } namedItem() { return null; } });
+const SAFE_SCHEMES = new Set('bitcoin cabal dat did dweb ethereum ftp ftps geo hyper im ipfs ipns irc ircs magnet mailto matrix mms news nntp openpgp4fpr sftp sip sms smsto ssb ssh tel urn webcal wtai xmpp'.split(' '));
+/** "Normalize protocol handler parameters": the pages of a site may open links of this kind (`mailto:` in a mail site). */
+function handlerFor(scheme, url) {
+  const k = lower(str(scheme)), u = usv(url);
+  if (!SAFE_SCHEMES.has(k) && !/^web\+[a-z]+$/.test(k)) fail('SecurityError', `Links of the kind '${k}' are not given to sites`);
+  if (!u.includes('%s')) fail('SyntaxError', "'%s' is missing: the place of the link in the address");
+  const p = docResolve(u, S(document));
+  if (p === null) fail('SyntaxError', `'${u}' is not a valid address`);
+  const q = hUrlParse(p, null);
+  if (!/^https?:$/.test(q[PROTOCOL]) || q[ORIGIN] !== originOf(S(document))) fail('SecurityError', 'The address belongs to another site');
+  return [k, p];
+}
+/** The page that opens this link, if a site does. */
+function handledBy(u) {
+  const t = X.handlers?.get(u.slice(0, u.indexOf(':')));
+  return t === undefined ? u : hResolve(t.replace('%s', encodeURIComponent(u)), null) ?? u;
+}
 class Navigator {
   constructor() { illegal(); }
   get userAgent() { return 'Mozilla/5.0 (CyberUniverse; x86_64) CyberWeb/1.0'; }
@@ -582,7 +602,7 @@ brand(win, {
     evaluate(text) { const r = X.running; X.running = win; X.compiling = true; try { return runText(text); } catch (x) { reportException(x); } finally { X.running = r; X.compiling = false; } },
     mayCompile, byDefault, optionsByDefault, installTrust, violation: tellViolation, painted: frameDrawn, eventDone, moment: (at) => performanceNow(at), reportOf: newReport, later: (f) => addTimer(f, 0, false, []), beforeFrame, permissionsChanged, viewSize: () => hViewport(), pageKey: () => pageKey(),
     event: (name, type, init) => makeEvent(win[name], type, init),
-    get document() { return document; },
+    get document() { return document; }, openWindow: (url, target, features) => openWindow(usv(url), str(target), strNullEmpty(features)),
     /** A "secure context": brought safely, like all the pages around it. A page without an address of its own is like the one that made it. */
     secure() { const d = S(document); if (d.maker?.view && !S(d.maker.view).dead) return S(d.maker.view).api.secure(); if (frame?.worker && d.url.startsWith('data:')) return frame.secure; const u = /^(?:about|data|blob):/.test(d.url) ? (d.fallbackBase?.startsWith('data:') ? originOf(d) : d.fallbackBase ?? originOf(d)) : d.url; if (d.url.startsWith('about:') && frame?.parent && !S(frame.parent).dead) return S(frame.parent).api.secure(); return /^(?:https|file):|^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?:[:/]|$)/.test(u) && (!frame?.parent || frame.worker || S(frame.parent).dead || S(frame.parent).api.secure()); },
     named: (k) => oGetDesc(win, k) === undefined && namedOnWindow(k) !== undefined, storage: storageOf, sendLater: () => { reportsLeave(); sendLater(win); }, onlySecure: () => onlySecure(), navigate, placeNow: () => placeNow(), moved: movedTo, toFragment, remember: (state) => { S(history).state = structuredClone(state); },
@@ -607,8 +627,8 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   const frames = new Map();
   let lastFrame = 0;
   const functions = {
-    setTimeout(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); const other = timerWindow(this); if (other) return S(other).api.setTimeout(f, ms, ...args); f = laterText(f, 'setTimeout'); if (laterStops(f)) return 0; return pageTimer(addTimer(handlerArg(f), ms | 0, false, args, X.nesting)); },
-    setInterval(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); const other = timerWindow(this); if (other) return S(other).api.setInterval(f, ms, ...args); f = laterText(f, 'setInterval'); if (laterStops(f)) return 0; return pageTimer(addTimer(handlerArg(f), ms | 0, true, args, X.nesting)); },
+    setTimeout(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); const other = timerWindow(this); if (other) return S(other).api.setTimeout(f, ms, ...args); f = laterText(f, 'setTimeout'); if (laterStops(f)) return 0; return aliveTimer(pageTimer(addTimer(handlerArg(f), ms | 0, false, args, X.nesting))); },
+    setInterval(f, ms = 0, ...args) { if (arguments.length < 1) few(1, arguments.length); const other = timerWindow(this); if (other) return S(other).api.setInterval(f, ms, ...args); f = laterText(f, 'setInterval'); if (laterStops(f)) return 0; return aliveTimer(pageTimer(addTimer(handlerArg(f), ms | 0, true, args, X.nesting))); },
     clearTimeout(id = 0) { timers.delete(id | 0); },
     clearInterval(id = 0) { timers.delete(id | 0); },
     requestAnimationFrame(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); 
@@ -628,7 +648,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     requestIdleCallback(callback, options = undefined) { if (arguments.length < 1) few(1, arguments.length); if (typeof callback !== 'function') throw new TypeError('not a function'); const { timeout } = dict(options); return S(win).dead ? 0 : askIdle(callback, timeout === undefined ? 0 : timeout >>> 0); },
     cancelIdleCallback(handle) { if (arguments.length < 1) few(1, arguments.length); quiet_.delete(handle >>> 0); },
     queueMicrotask(f) { if (arguments.length < 1) few(1, arguments.length); if (typeof f !== 'function') throw new TypeError('not a function'); microtask(() => { try { f(); } catch (x) { reportException(x, homeOf(f)); } }); },
-    reportError(e) { if (arguments.length < 1) few(1, arguments.length); reportException(e, win, newRealm.where(e, true)); },
+    reportError(e) { if (arguments.length < 1) few(1, arguments.length); const other = timerWindow(this); if (other) { S(other).api.sameHere.reportError(e); return; } reportException(e, win, newRealm.where(e, true)); },
     getComputedStyle(el, pseudo = undefined) {
       if (arguments.length < 1) few(1, arguments.length);
       const s = E(el), p = pseudoName(pseudo);
@@ -659,7 +679,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     },
     find(string = '', caseSensitive = false, backwards = false, wrap = false, wholeWord = false, searchInFrames = false, showDialog = false) { return S(win).dead ? false : findText(str(string), !!caseSensitive, !!backwards, !!wrap); },
     fetch,
-    structuredClone(v, options = undefined) { if (arguments.length < 1) few(1, arguments.length); return receiveMessage(cloneMessage(v, { transfer: dict(options).transfer })).data; },
+    structuredClone(v, options = undefined) { if (arguments.length < 1) few(1, arguments.length); const other = timerWindow(this); if (other) return S(other).api.sameHere.structuredClone(v, options); return receiveMessage(cloneMessage(v, { transfer: dict(options).transfer })).data; },
     btoa(text) { if (arguments.length < 1) few(1, arguments.length); const t = str(text); for (let i = 0; i < t.length; i++) if (t.charCodeAt(i) > 255) fail('InvalidCharacterError', 'Only Latin-1 text'); return Uint8Array.from(t, (c) => c.charCodeAt(0)).toBase64(); },
     atob(text) {
       if (arguments.length < 1) few(1, arguments.length);
@@ -671,6 +691,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
       return out;
     },
   };
+  S(win).api.sameHere = functions;
   const scrollPage = (a, by) => promised(() => scrollTo_(pageKey(), scrollArgs(a), by, () => { const r = document.documentElement; return r ? hStyle(S(r).id, 'scroll-behavior') : null; }));
   for (const k in functions) oDefine(win, k, { value: functions[k], writable: true, enumerable: true, configurable: true });
   // What this window is for scripts (`S(win).outer`).
@@ -744,7 +765,7 @@ function parsed(ids, end) {
       // Until now the parser told only about some of the nodes: what is below this one has come with it.
       if (before) parsedRegistry(s, registryOf(S(wrap(p)))); else parsedSubtree(s, registryOf(S(wrap(p))));
     }
-    if (X.customElementsUsed && connected(s)) upgradeIfDefined(id);
+    if (X.customElementsUsed && connected(s)) { X.parserMakes = true; try { upgradeIfDefined(id); } finally { X.parserMakes = false; } }
     if (X.policed || s.local === 'meta') policedElement(s);
     if (s.local === 'details' && s.ns === HTML) detailsArrived(s, true); else if (s.local === 'dialog') dialogArrived(s);
     if (s.local === 'style') styleLoads(s, true);
@@ -795,7 +816,8 @@ function planText(d, text) {
     const u = to === '' ? d.url : docResolve(to, d);
     if (u === null || u.startsWith('javascript:') || (d.sandbox && !d.sandbox.has('allow-scripts'))) return true;
     const w = d.view;
-    addTimer(() => { if (!S(w).dead && S(S(w).api.document) === d) S(w).api.navigate(u, true, { by: d, reload: u === d.url }); }, +m[1] * 1000, false, []);
+    const t = addTimer(() => { d.movesNow = undefined; if (!S(w).dead && S(S(w).api.document) === d) S(w).api.navigate(u, true, { by: d, reload: u === d.url }); }, +m[1] * 1000, false, []);
+    if (+m[1] === 0) d.movesNow = t;
     return true;
 }
 /** `window.stop()` */
@@ -805,6 +827,9 @@ function stopLoading(w) {
   if (h.going) { X.frames.delete(h.going.id); h.going.stop?.(); h.going = null; }
   // What has come of the page is all of it.
   if (d.feed && !d.feed.over) { d.feed.drop(); hGotEnd(d.feed.id); d.feed = undefined; }
+  // (Its own scripts had stopped the parser: nothing more is written into it.)
+  if (reading(d)) d.cutShort = true;
+  stopRequests(w);
   stopFiles(d);
   for (const s of [...S(w).sources ?? []]) s.stopped();
   for (const f of childFrames(d)) stopLoading(f.frame);
@@ -838,6 +863,7 @@ function pageState(id, state) {
     if (!S(w).dead) S(w).api.time('loadEventEnd');
     if (!S(w).dead) dispatch(S(w), w, S(w).api.event('PageTransitionEvent', 'pageshow', { bubbles: true, cancelable: true, persisted: false }), d.self);
     d.whole = true;
+    if (d.keepsAbove) addTimer(d.keepsAbove, 0, false, []);
     if (d.printLater && !S(w).dead) S(w).api.printNow();
     if (!S(w).dead) planRefresh(d);
   }
@@ -872,7 +898,7 @@ if (!frame) {
     d.currentScript = module || rootState(s).host ? null : s.self;
     d.writePoint = null;
     if (r.keeps) d.ignoreWrites = (d.ignoreWrites ?? 0) + 1;
-    if (parser) d.parserScript = (d.parserScript ?? 0) + 1;
+    if (parser) { d.parserScript = (d.parserScript ?? 0) + 1; if (external) hWrite(d.id, null, 2); }
     ran.push(r);
     X.running = d.view;
     X.depth++;

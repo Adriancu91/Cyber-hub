@@ -255,9 +255,9 @@ function upgradeIfDefined(id, only) {
   const reg = w && X.scopedUsed ? registryOf(S(w)) : registryOf(S(wrap(hOwner(id)))), def = definitionFor(reg, ns, local, is);
   if (!def || (only && def !== only)) return;
   const s = S(wrap(id));
-  if (!s.custom && !s.failed) enqueueReaction(s, { upgrade: def });
+  if (!s.custom && !s.failed) enqueueReaction(s, { upgrade: def, parser: X.parserMakes });
 }
-function upgrade(s, def) {
+function upgrade(s, def, parser = false) {
   if (s.custom || s.failed) return;
   s.custom = def;
   const a = hAttrs(s.id), waiting = [];
@@ -271,7 +271,11 @@ function upgrade(s, def) {
   activeRegistry.set(def.C, registryOf(s));
   try {
     if (def.noShadow && s.shadow) fail('NotSupportedError', 'The element has a shadow root');
-    const r = new def.C();
+    // (While the parser makes it, nothing may be written into the page.)
+    const d = parser ? docState(s) : null;
+    if (d) d.makes = (d.makes ?? 0) + 1;
+    let r;
+    try { r = new def.C(); } finally { if (d) d.makes--; }
     if (r !== s.self) throw new TypeError('The constructor returned another object');
   } catch (x) { s.custom = null; s.failed = true; s.reactions = []; reportException(x, homeOf(def.C)); return; } finally { construction.pop(); s.constructing = false; if (before === undefined) activeRegistry.delete(def.C); else activeRegistry.set(def.C, before); }
   markCustom(s);
@@ -310,7 +314,7 @@ function runReactions(list) {
       const r = s.reactions.shift(), before = s.reacting;
       s.reacting = true;
       try {
-        if (r.upgrade) upgrade(s, r.upgrade);
+        if (r.upgrade) upgrade(s, r.upgrade, r.parser);
         else { const f = s.custom?.callbacks[r.name]; if (f) { try { rApply(f, s.self, r.args); } catch (x) { reportException(x, homeOf(f)); } } }
       } finally { s.reacting = before; }
     }

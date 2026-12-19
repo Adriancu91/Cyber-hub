@@ -616,6 +616,9 @@ impl Pagina for Arbore {
     fn share(&mut self, _title: &str, _text: &str, _url: &str, _files: u32) -> bool {
         true
     }
+    fn handles(&mut self, on: bool, _scheme: &str, _url: &str, _origin: &str) -> bool {
+        on
+    }
     fn has_touch(&self) -> bool {
         self.world.touch
     }

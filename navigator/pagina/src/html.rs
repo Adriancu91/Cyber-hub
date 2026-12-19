@@ -560,11 +560,25 @@ impl Parser {
             }
             Written::Go => {
                 self.points.pop();
+                // (The script that has just run has written one that has to be brought.)
+                if self.blocked {
+                    return ParserStop::End;
+                }
             }
             Written::Block => {
                 self.points.pop();
                 self.blocked = true;
                 return ParserStop::End;
+            }
+            Written::Turn => {
+                self.points.clear();
+                self.blocked = false;
+                return ParserStop::End;
+            }
+            Written::Rest => {
+                self.points.clear();
+                self.points.push(0);
+                self.blocked = false;
             }
         }
         let Some(after) = self.points.last().copied() else { return ParserStop::End };

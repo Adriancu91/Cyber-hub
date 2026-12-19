@@ -689,6 +689,10 @@ function exchange(r, done) {
   return () => { if (X.requests.delete(id)) hCancel(id); };
 }
 const headerList = (text) => (text === '' ? [] : text.split('\n').map((l) => { const i = l.indexOf(':'); return [l.slice(0, i), trimValue(l.slice(i + 1))]; }));
+/** "Abort a document": what its scripts wait for does not come any more. */
+function stopRequests(w) {
+  for (const [id, r] of [...X.requests]) if (r.view === w && X.requests.delete(id)) { hCancel(id); if (r.feed) r.feed.finish('stopped'); else r.done({ error: 'stopped', stopped: true }); }
+}
 /** Called by bridge.rs when an exchange ends. `status` 0 = it failed, `text` says why. */
 function networkAnswer(id, status, text, headers, bytes) {
   const r = X.requests.get(id);
@@ -1003,7 +1007,7 @@ function doFetch(r, end) {
       if (a.type === 'opaque' && r.inner) { if (!a.hidden) { bad('nothing inside the answer'); return; } fin({ ...a.hidden, redirected: false, type: 'opaque', url: a.hidden.url, byService: true }); return; }
       const empty = method === 'HEAD' || NULL_BODY.has(a.status);
       if (empty) a.feed?.drop();
-      fin({ status: a.status, text: a.text, headers: a.headers, bytes: a.type === 'opaque' || empty || a.feed ? null : a.bytes ?? new Uint8Array(0), feed: empty ? undefined : a.feed, url: a.url || url, redirected: a.redirected, type: a.type === 'default' ? 'default' : a.type, hidden: a.hidden, referrer: r.doc ? referrerText(referrerUrl(r.doc), policy, p) : '', noBody: NULL_BODY.has(a.status), byService: true });
+      fin({ status: a.status, text: a.text, headers: a.headers, bytes: a.type === 'opaque' || empty || a.feed ? null : a.bytes ?? new Uint8Array(0), feed: empty ? undefined : a.feed, /* (A page has the address that was asked for.) */ url: nav ? url : a.url || url, redirected: a.redirected, type: a.type === 'default' ? 'default' : a.type, hidden: a.hidden, referrer: r.doc ? referrerText(referrerUrl(r.doc), policy, p) : '', noBody: NULL_BODY.has(a.status), byService: true });
     });
   };
   step();
@@ -1028,7 +1032,7 @@ function fetch(input, init = undefined) {
     }, answer);
   };
   const answer = (a) => {
-      if (a.error !== undefined) { p.reject(networkError(a.error)); return; }
+      if (a.error !== undefined) { p.reject(a.stopped ? new DOMException('The page was stopped', 'AbortError') : networkError(a.error)); return; }
       const wants = s.integrity.trim();
       if (a.checked === wants) ; else if (a.feed && wants !== '') { gather(a.feed, (bytes, error) => (error === null ? answer({ ...a, feed: undefined, bytes }) : p.reject(networkError(error)))); return; }
       if (a.checked !== wants && wants !== '' && !fitsWants(wants, a)) { p.reject(networkError('the content is not the expected one (integrity)')); return; }
@@ -1159,7 +1163,7 @@ class XMLHttpRequest extends XMLHttpRequestEventTarget {
     if (s.ready !== 1 || !s.sending || s.turn !== turn) return;
     s.stop = doFetch({ by: 'xmlhttprequest', method: s.method, url: s.url, blob: s.blob, headers: s.headers, bytes, mode: 'cors', credentials: s.with ? 'include' : 'same-origin', redirect: 'follow', origin: originText(S(document)), forcePreflight: hasUpload }, (a) => {
       if (s.turn !== turn) return;
-      if (a.error !== undefined) { xhrFailed(this, s, 'error'); return; }
+      if (a.error !== undefined) { xhrFailed(this, s, a.stopped ? 'abort' : 'error'); return; }
       if (s.uploading) { s.uploading = false; if (hasUpload) for (const t of ['progress', 'load', 'loadend']) fire(up, t, n, n, true); }
       if (s.turn !== turn) return;
       const len = headerOf(a.headers, 'content-length'), total = len !== null && headerOf(a.headers, 'content-encoding') === null ? +len || 0 : 0;
@@ -1175,7 +1179,7 @@ class XMLHttpRequest extends XMLHttpRequestEventTarget {
       };
       const end = (error) => {
         if (!here()) return;
-        if (error !== null) { xhrFailed(this, s, 'error'); return; }
+        if (error !== null) { xhrFailed(this, s, error === 'stopped' ? 'abort' : 'error'); return; }
         if (loaded === 0) fire(this, 'progress', 0, total, total > 0);
         if (!here()) return;
         s.ready = 4; s.sending = false; clearXhrTimer(s);
@@ -1312,8 +1316,8 @@ function xhrText(s) {
 }
 function xhrDocument(s) {
   const m = xhrMime(s);
-  if (s.answer.bytes.length === 0) return null;
   const html = m.essence === 'text/html';
+  if (s.answer.bytes.length === 0 && !html) return null;
   if (html ? s.kind === '' : !XML_TYPE.test(m.essence)) return null;
   const d = S(wrap(newDoc(html)));
   const error = hParseDoc(d.id, xhrText(s));

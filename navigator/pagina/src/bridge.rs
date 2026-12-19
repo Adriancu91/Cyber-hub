@@ -840,6 +840,10 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::newDoc => {
                 let made = p.new_document(flag(a, 0));
+                // (The empty page of a new window is as in old times.)
+                if flag(a, 1) {
+                    p.set_quirks(made, true);
+                }
                 self.loose.push(made);
                 V::Number(made as f64)
             }
@@ -943,11 +947,13 @@ impl<P: Pagina + 'static> Bridge<P> {
                 out.insert(0, made);
                 list(out)
             }
-            // (document, text or null = go on, block): null = not supported, else [script or null, new nodes …].
+            // (document, text or null = go on, 1 = block, 2 = turn, 3 = rest): null = not supported, else [script or null, new nodes …].
             Op::write => {
                 let what = match a.get(1) {
                     Some(V::String(t)) => Written::Text(t),
-                    _ if flag(a, 2) => Written::Block,
+                    _ if num(a, 2) == 1.0 => Written::Block,
+                    _ if num(a, 2) == 2.0 => Written::Turn,
+                    _ if num(a, 2) == 3.0 => Written::Rest,
                     _ => Written::Go,
                 };
                 let Some(stop) = p.parser_write(n, what) else { return Ok(V::Null) };
@@ -955,6 +961,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::openDoc => {
                 p.open_document(n, "");
+                p.set_quirks(n, false);
                 V::Undefined
             }
             Op::closeDoc => {
@@ -1383,6 +1390,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 "ratio" => V::Number(p.pixel_ratio()),
                 "touch" => V::Bool(p.has_touch()),
                 "picker" | "ask" | "print" | "letter" | "pip?" | "pip" | "unnotify" | "badge" | "front" | "password" | "privacy" | "askPermission" => ask(p, a),
+                "handles" => V::Bool(p.handles(flag(a, 1), text(a, 2), text(a, 3), text(a, 4))),
                 "share" => V::Bool(p.share(text(a, 1), text(a, 2), text(a, 3), num(a, 4) as u32)),
                 "highlights" => {
                     let (mut out, mut i) = (Vec::new(), 2);

@@ -108,6 +108,10 @@ if (secureOnly && !frame?.worker) {
     const u = docResolve(o.url, S(document));
     return u !== null && /^https?:/.test(u) ? u : null;
   };
+  if (win.isSecureContext) member(Navigator, {
+    registerProtocolHandler(scheme, url) { const s = S(this); if (arguments.length < 2) few(2, arguments.length); const [k, u] = handlerFor(scheme, url); if (s !== undefined && userActive() && hFull('handles', true, k, u, originText(S(document))) === true) (X.handlers ??= new Map()).set(k, u); },
+    unregisterProtocolHandler(scheme, url) { S(this); if (arguments.length < 2) few(2, arguments.length); const [k, u] = handlerFor(scheme, url); hFull('handles', false, k, u, originText(S(document))); if (X.handlers?.get(k) === u) X.handlers.delete(k); },
+  });
   let sharing = false;
   member(Navigator, {
     canShare(data = undefined) { S(this); const o = shareArg(data); return livesNow() && permits(S(document), 'web-share') && shareGood(o) !== null; },

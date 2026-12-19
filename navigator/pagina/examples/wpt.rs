@@ -103,6 +103,8 @@ const VENDOR: &str = r#"
   d.bidi.emulation = { set_geolocation_override: async (p) => { const c = p.coordinates; console.log('@!place ' + (c ? [c.latitude, c.longitude, c.accuracy ?? 1, c.altitude, c.altitudeAccuracy, c.heading, c.speed].map((x) => x ?? 'NaN').join(' ') : p.error ? 'nu' : '')); await tick(); } };
   d.get_all_cookies = async () => { console.log('@!jar'); await tick(); return window.__jar; };
   d.get_named_cookie = async (name) => (await d.get_all_cookies()).find((c) => c.name === name) ?? null;
+  // (The tree of the runner says yes to every site.)
+  d.set_rph_registration_mode = async () => {};
   d.generate_test_report = async (message, w) => { I.report(w || window, message); };
   d.action_sequence = async (sources) => {
     await soon();

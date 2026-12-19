@@ -264,9 +264,8 @@ class Document extends Node {
   getSelection() { return D(this).view ? selection : null; }
   open(...a) {
     const s = D(this);
-    if (a.length > 2) return s.view ? s.view.open(...a) : fail('InvalidAccessError');
-    if (!hIsHtml(s.id)) fail('InvalidStateError', 'Only HTML documents can be opened');
-    if (!writable(s) && !s.ignoreWrites) openForWriting(s);
+    if (a.length > 2) return s.view ? S(s.view).api.openWindow(...a) : fail('InvalidAccessError');
+    if (mayOpen(s)) openForWriting(s);
     return this;
   }
   close() { const s = D(this); if (!hIsHtml(s.id)) fail('InvalidStateError', 'Only HTML documents can be closed'); if (s.opened) closeWritten(s); }
@@ -287,24 +286,42 @@ oDefine(win, 'HTMLDocument', { value: Document, writable: true, configurable: tr
 const reading = (s) => s.view !== null && s.readyState === 'loading' && !s.opened;
 /** A script that the parser waits for is at work: what it writes goes into the page, right after it. */
 const writable = (s) => reading(s) && s.parserScript > 0;
+/** The first of the "document open steps"; false = nothing happens. */
+function mayOpen(s) {
+  if (!hIsHtml(s.id)) fail('InvalidStateError', 'Only HTML documents can be opened');
+  if (s.makes) fail('InvalidStateError', 'The parser is making an element');
+  const from = S(S(entryWindow()).api.document);
+  if (!sameOrigin(s, from)) fail('SecurityError', 'The document belongs to another site');
+  return !writable(s) && !s.ignoreWrites && !s.leaves && !s.cutShort;
+}
 function openForWriting(s) {
+  s.keepsAbove?.();
+  const from = S(S(entryWindow()).api.document);
   // The parser of the page, if it still had something to read, stops here.
   hStopDoc(s.id);
   s.feed?.drop();
   s.feed = undefined;
   if (s.view && !S(s.view).dead) {
-    const h = tabHolder(s.view);
-    if (h.going) { X.frames.delete(h.going.id); h.going.stop?.(); h.going = null; }
+    const h = tabHolder(s.view), soon = s.movesNow && !S(s.view).dead;
+    // (On its way to another page: it does not go there any more, and what it was still bringing is not wanted.)
+    if (h.going || soon) { stopLoading(s.view); if (soon) { timers.delete(s.movesNow); s.movesNow = undefined; } }
     planRefresh(s);
     // (What is written now may have a `<meta http-equiv=refresh>` of its own.)
     s.planned = false; s.refresh = undefined;
   }
   // Nobody in the old page hears anything any more.
   const deaf = (x) => { for (const l of x.listeners ?? []) l.removed = true; x.listeners = null; x.handlers = undefined; };
-  for (const id of inclusiveDescendants(s.id)) if (wrappers[id] !== undefined) deaf(S(wrappers[id]));
+  const allDeaf = (top) => { for (const id of inclusiveDescendants(top)) if (wrappers[id] !== undefined) { const x = S(wrappers[id]); deaf(x); if (x.shadow) { deaf(S(x.shadow)); allDeaf(S(x.shadow).id); } } };
+  allDeaf(s.id);
   deaf(s);
   if (s.view && !S(s.view).dead) deaf(S(s.view));
   replaceAll(null, s);
+  // It has the address of the page that writes it now.
+  if (s.view && !S(s.view).dead && S(S(s.view).api.document) === s) {
+    const url = from === s ? s.url : from.url.replace(/#.*$/s, ''), w = S(s.view);
+    if (url !== s.url) { const h = tabHolder(s.view), e = h.entry; s.cookieUrl ??= s.url; s.origin ??= originOf(s); s.url = url; s.fallbackBase = undefined; record(h, true, url, s.id, { state: e?.state ?? null, nested: null }); }
+    w.initial = false;
+  }
   s.parserScript = 0; s.held = false; s.ending = false;
   s.written = undefined;
   s.opened = s.begun = true;
@@ -312,6 +329,9 @@ function openForWriting(s) {
   hOpenDoc(s.id);
 }
 function closeWritten(s) {
+  // (The page around is not whole before what was written into its frame is.)
+  const f = s.view && !S(s.view).dead ? S(s.view).frame : null;
+  if (f && !s.keepsAbove) { const go = holdLoad(f), { ending } = S(s.view); const end = () => { s.keepsAbove = undefined; ending.delete(end); go(); }; s.keepsAbove = end; ending.add(end); }
   // A written script has not come yet: the rest of the text waits for it.
   if (s.held) { s.ending = true; return; }
   s.ending = true;
@@ -327,10 +347,10 @@ function closeWritten(s) {
 function goOnWriting(s) {
   s.held = false;
   if (!s.opened) return;
-  if (!s.ending) readWritten(s, hWrite(s.id, null, false)); else closeWritten(s);
+  if (!s.ending) readWritten(s, hWrite(s.id, null, 3)); else closeWritten(s);
 }
 /** Goes on as long as the parser stops at scripts. `r` = its answer (`hWrite`); false = it cannot do this. */
-function readWritten(s, r, next = () => hWrite(s.id, null, false)) {
+function readWritten(s, r, next = () => hWrite(s.id, null, 0)) {
   if (r === null) return false;
   for (;;) {
     const stop = r.shift();
@@ -340,7 +360,7 @@ function readWritten(s, r, next = () => hWrite(s.id, null, false)) {
     const x = S(wrap(stop));
     const how = prepareScript(x, true);
     // It runs when the script that writes is over; the parser waits for it.
-    if (how === 'block') { if (s.opened) s.held = true; hWrite(s.id, null, true); return true; }
+    if (how === 'block') { if (s.opened) s.held = true; hWrite(s.id, null, 1); return true; }
     if (how === 'now') startScript(x, true);
     r = next();
     if (r === null) return true;
@@ -351,18 +371,21 @@ function readWritten(s, r, next = () => hWrite(s.id, null, false)) {
 function writeDocument(s, text) {
   if (!hIsHtml(s.id)) fail('InvalidStateError', 'Only HTML documents can be written');
   charge(text.length >> 4);
+  if (s.makes) fail('InvalidStateError', 'The parser is making an element');
+  if (s.cutShort) return;
   if (!writable(s)) {
     // Scripts that the parser does not wait for (`async`, `defer`, modules) may not wipe it.
-    if (s.ignoreWrites) return;
-    if (!s.opened) openForWriting(s);
-    if (readWritten(s, hWrite(s.id, text, false))) return;
+    // (Those that the parser of a page opened here waits for, may write.)
+    if ((s.ignoreWrites && !(s.opened && s.parserScript > 0)) || s.leaves) return;
+    if (!s.opened) { if (!mayOpen(s)) return; openForWriting(s); }
+    if (readWritten(s, hWrite(s.id, text, 0))) return;
     s.written = (s.written ?? '') + text;
     replaceAll(null, s);
     hParseDoc(s.id, s.written);
     X.version++;
     return;
   }
-  if (readWritten(s, hWrite(s.id, text, false))) return;
+  if (readWritten(s, hWrite(s.id, text, 0))) return;
   const at = s.currentScript ? S(s.currentScript) : null;
   if (!at || hParent(at.id) === null) return;
   const parent = S(wrap(hParent(at.id)));
@@ -673,7 +696,7 @@ function prepareScript(s, parser, stream) {
   s.byParser = parser;
   if (src === null && ((X.policed && inlineStops(doc, s, 'script', text)) || (hAttr(s.id, 'signature') !== null && inlineUnsigned(s, text)))) return false;
   if (src !== null) {
-    if (map || src === '') return wrong();
+    if (map || asciiTrim(src) === '') return wrong();
     const u = hResolve(src, url, doc.charset);
     if (u === null) return wrong();
     url = u;

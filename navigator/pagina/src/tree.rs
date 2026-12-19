@@ -107,6 +107,10 @@ pub enum Written<'a> {
     Go,
     /// That script has to wait for the running one to end: read nothing more until `parser_resume`.
     Block,
+    /// Now that script begins to run: what it writes goes in right after it.
+    Turn,
+    /// (A document opened by `document.open`.) It has run: go on with all that was written.
+    Rest,
 }
 
 /// A rectangle in CSS pixels, relative to the viewport.
@@ -581,6 +585,12 @@ pub trait Pagina {
     /// The page gives something to another program (`navigator.share`): title, text, address, how many files. `false` = the
     /// user has given it up, or there is nobody to give it to.
     fn share(&mut self, _title: &str, _text: &str, _url: &str, _files: u32) -> bool {
+        false
+    }
+    /// A site wants to open all the links of a kind (`navigator.registerProtocolHandler`: `mailto:` for a mail site): `scheme`, the
+    /// address of its page, with `%s` where the link goes, and who asks. Ask the user, and keep it for later; `true` = from now on
+    /// the pages here do so. `on` = `false`: it wants them no more.
+    fn handles(&mut self, _on: bool, _scheme: &str, _url: &str, _origin: &str) -> bool {
         false
     }
     /// Does the screen feel fingers? Asked once, for each page. With `true` sites use what they have made for phones (and some leave the

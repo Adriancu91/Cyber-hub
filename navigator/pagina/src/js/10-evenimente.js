@@ -116,7 +116,7 @@ const CONVERT = {
   window: (v) => { if (v === null || v === undefined) return null; if (!branded(v) || !S(v).api) throw new TypeError('not a Window'); return v; },
   element: (v) => { if (v === null || v === undefined) return null; if (!branded(v) || S(v).k !== ELEMENT) throw new TypeError('not an Element'); return v; },
   disposition: (v) => { const t = str(v); if (t !== 'enforce' && t !== 'report') throw new TypeError(`'${t}' is not a disposition`); return t; },
-  strOrNull, usv: (v) => usv(v), targets: (v) => Array.from(v ?? []),
+  strOrNull, usv: (v) => usv(v), targets: (v) => Array.from(v ?? []), ports: (v) => { if (v === null) throw new TypeError('not a list'); return Object.freeze(Array.from(v)); },
 };
 function eventClass(name, Parent, members, extra = {}, options = {}) {
   const from = eventSpecs.get(Parent), spec = { state: { ...from.state }, keys: from.keys.concat(members.map((m) => m[0])), convert: { __proto__: null, ...from.convert }, proto: null };
@@ -287,11 +287,11 @@ const TextEvent = eventClass('TextEvent', UIEvent, [['data', 'str', '']], {
     if (initEvent(s, type, bubbles, cancelable)) { s.view = v; s.data = d; }
   },
 }, { closed: true });
-const MessageEvent = eventClass('MessageEvent', Event, [['data', 'any', null], ['origin', 'str', ''], ['lastEventId', 'str', ''], ['source', 'any', null], ['ports', 'targets', []]], {
+const MessageEvent = eventClass('MessageEvent', Event, [['data', 'any', null], ['origin', 'str', ''], ['lastEventId', 'str', ''], ['source', 'any', null], ['ports', 'ports', Object.freeze([])]], {
   initMessageEvent(type, bubbles = false, cancelable = false, data = null, origin = '', lastEventId = '', source = null, ports = []) {
     if (arguments.length < 1) few(1, arguments.length);
     const s = S(this);
-    if (initEvent(s, type, bubbles, cancelable)) Object.assign(s, { data, origin: str(origin), lastEventId: str(lastEventId), source, ports: Array.from(ports) });
+    if (initEvent(s, type, bubbles, cancelable)) Object.assign(s, { data, origin: str(origin), lastEventId: str(lastEventId), source, ports: Object.freeze(Array.from(ports)) });
   },
 });
 const HashChangeEvent = eventClass('HashChangeEvent', Event, [['oldURL', 'str', ''], ['newURL', 'str', '']]);
@@ -636,7 +636,7 @@ const GLOBAL_HANDLERS = ('abort auxclick beforeinput beforematch beforetoggle bl
   'webkitanimationend webkitanimationiteration webkitanimationstart webkittransitionend wheel animationstart animationiteration animationend animationcancel transitionrun ' +
   'transitionstart transitionend transitioncancel pointerover pointerenter pointerdown pointermove pointerup pointercancel pointerout pointerleave gotpointercapture ' +
   'lostpointercapture touchstart touchend touchmove touchcancel command').split(' ');
-const WINDOW_HANDLERS = ('afterprint beforeprint beforeunload hashchange languagechange message messageerror offline online pagehide pagereveal pageshow pageswap popstate rejectionhandled storage ' +
+const WINDOW_HANDLERS = ('afterprint beforeprint beforeunload hashchange languagechange message messageerror move offline online pagehide pagereveal pageshow pageswap popstate rejectionhandled storage ' +
   'unhandledrejection unload').split(' ');
 const HANDLER_EVENT = { begin: 'beginEvent', end: 'endEvent', repeat: 'repeatEvent', webkitanimationend: 'webkitAnimationEnd', webkitanimationiteration: 'webkitAnimationIteration', webkitanimationstart: 'webkitAnimationStart', webkittransitionend: 'webkitTransitionEnd' };
 /** Body and frameset share these with the window. */
@@ -679,11 +679,13 @@ function handlerValue(s, self, name) {
     const view = s.k !== undefined ? docState(s).view : self;
     if (!view || !allows(S(S(view).api.document), 'allow-scripts')) return null;
     const params = s.api !== undefined && name === 'error' ? 'event, source, lineno, colno, error' : 'event';
-    const isEl = s.k === ELEMENT, owner = isEl && s.ns === HTML && WITH_FORM.has(s.local) ? formOf(s) : null, scopes = isEl ? `with (document) ${owner ? 'with (form) ' : ''}with (element) ` : '';
+    const isEl = s.k === ELEMENT, owner = isEl && s.ns === HTML && (WITH_FORM.has(s.local) || s.custom?.face) ? formOf(s) : null,
+      // (Names that no page uses: what is written in the handler would see them.)
+      [doc, own, form] = ['\u10d0d', '\u10d0e', '\u10d0f'], scopes = isEl ? `with (${doc}) ${owner ? `with (${form}) ` : ''}with (${own}) ` : '';
     let make;
     X.compiling = true;
     newRealm.tag(true);
-    try { make = new (S(view).api.Function)(...(isEl ? ['document', 'element', 'form'] : []), `${scopes}return function on${name}(${params}) {\n${h.value}\n};`); } finally { X.compiling = false; newRealm.tag(false); }
+    try { make = new (S(view).api.Function)(...(isEl ? [doc, own, form] : []), `${scopes}return function on${name}(${params}) {\n${h.value}\n};`); } finally { X.compiling = false; newRealm.tag(false); }
     h.value = make(isEl ? wrap(hOwner(s.id)) : undefined, isEl ? wrap(s.id) : undefined, owner ?? undefined);
     return h.value;
   } catch (x) {

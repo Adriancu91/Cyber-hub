@@ -205,7 +205,7 @@ function originsAround(s) {
   return [hide ? 'null' : own, ...above.map((o) => { hide &&= o === own; return hide ? 'null' : o; })];
 }
 function blankDocument() {
-  const id = hNewDoc(true), make = (n) => hCreate(id, ELEMENT, HTML, '', n), html = make('html');
+  const id = hNewDoc(true, true), make = (n) => hCreate(id, ELEMENT, HTML, '', n), html = make('html');
   hInsert(html, make('head'), null);
   hInsert(html, make('body'), null);
   hInsert(id, html, null);
@@ -239,6 +239,7 @@ const loadedWhole = (s) => S(S(s.frame).api.document).whole === true;
 /** `how` = { by: the document that sends it there, method, bytes, type, policy, user, replace: in the
  *  place of the entry of now, entry: one of the history, reload }. */
 function goFrame(s, url, first, how = {}) {
+  if (X.handlers) url = handledBy(url);
   if (first && url.split(/[?#]/)[0] === 'about:blank') {
     if (url !== 'about:blank') S(S(s.frame).api.document).url = s.entry.url = url;
     if (s.tab) return;
@@ -413,9 +414,12 @@ function askLeave(w) {
   if (s.dead) return true;
   const e = s.api.event('BeforeUnloadEvent', 'beforeunload', { cancelable: true });
   let free;
-  X.leaves = (X.leaves ?? 0) + 1;
-  try { free = dispatch(s, w, e) && !S(e).answer; } finally { X.leaves--; }
-  if (!s.dead) for (const f of childFrames(S(s.api.document))) if (!askLeave(f.frame)) free = false;
+  const d = S(s.api.document);
+  X.leaves = (X.leaves ?? 0) + 1; d.leaves = (d.leaves ?? 0) + 1;
+  try {
+    try { free = dispatch(s, w, e) && !S(e).answer; } finally { X.leaves--; }
+    if (!s.dead) for (const f of childFrames(S(s.api.document))) if (!askLeave(f.frame)) free = false;
+  } finally { d.leaves--; }
   return free;
 }
 /** HTML 7.4.2.3 "unload a document": the last events, first in the frames inside. */
@@ -423,6 +427,11 @@ function unloadWindow(w, stays = false) {
   const s = S(w);
   if (s.dead || s.unloaded) return;
   s.unloaded = true;
+  const leaving = S(s.api.document);
+  leaving.leaves = (leaving.leaves ?? 0) + 1;
+  try { unloadSteps(w, s, stays); } finally { leaving.leaves--; }
+}
+function unloadSteps(w, s, stays) {
   for (const f of childFrames(S(s.api.document))) unloadWindow(f.frame, stays);
   const d = s.api.document, event = (name, type, init, target, ...over) => { if (s.dead) return; X.leaves = (X.leaves ?? 0) + 1; try { dispatch(S(target), target, s.api.event(name, type, init), ...over); } finally { X.leaves--; } };
   event('PageTransitionEvent', 'pagehide', { bubbles: true, cancelable: true, persisted: stays }, w, d);
