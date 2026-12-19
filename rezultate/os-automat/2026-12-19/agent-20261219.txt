@@ -473,3 +473,30 @@ Datele nu contin viteza, pierderea sau temperatura.
 
 **Calculatorul:** porneste de 4 ore si 13 minute. Are libera 122,5 GiB de memorie si foloseste 5,2 GiB. Reteaua merge la 100 Mb/s. Nu apar erori sau avertismente.
 
+2026-12-19 09:12 tura 126
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video (lot 6, 72.819 pasi planificati). Raportul se scrie in /usb/auto/raport-20261219-0449.txt. Nu e nicio alta lucrare pornita.
+
+**Cifre:** calculatorul merge de circa 4 ore si 23 de minute. Memoria folosita e de circa 5,2 GB, iar libera de circa 122 GB. Reteaua e conectata (100 Mb/s).
+
+**Lipsesc din date:** pasul curent, viteza, pierderile si temperatura nu apar in randurile noi.
+
+**Abateri:** nicio eroare si niciun avertisment. Jurnalul arata doar scrieri repetate, normale, catre placa video.
+
+2026-12-19 09:23 tura 131
+**Acum ruleaza:** lista automata, testul 6 din 7 (test pe placa video, plan de 72.819 pasi). In jurnal nu apar inca pasul curent, viteza, pierderile sau temperatura.
+
+**Calculatorul:** pornit de aproximativ 4 ore si 34 de minute. Memorie: folosit aproximativ 5,2 GB, liber aproximativ 122 GB. Reteaua merge (100 Mb/s).
+
+**Jurnal:** placa video primeste comenzi in acelasi ciclu care se repeta. Nu apar erori sau avertismente.
+
+**De retinut:** programul gh-ia a cerut acces la cheia GitHub de pe stick. Un proces (firul 151) s-a incheiat normal, fara eroare. Testul 6 nu e inca terminat, iar testul 7 urmeaza.
+
+2026-12-19 09:33 tura 136
+**Acum ruleaza** testul automat 6 din 7 (test-placa, 72.819 pasi planificati). Calculatorul e pornit de aproximativ 4 ore si 44 de minute. Nicio lucrare nu e in coada.
+
+**Placa video:** e incarcata 100% (memoria ei 72%) si lucreaza la performanta maxima, cu nucleul la 1935 MHz si memoria la 9501 MHz. Temperatura e de aproximativ 60°C, iar puterea de 279 W, aproape de limita de 290 W.
+
+**Memoria calculatorului:** sunt folositi aproximativ 5,2 GB si raman liberi aproximativ 122 GB. Reteaua merge normal, la 100 Mb/s.
+
+**Abateri:** nu apare nicio eroare sau avertisment. Placa raporteaza o usoara incetinire (codul 0x4), dar nu din cauza caldurii. Randurile noi din jurnal nu contin progresul testului (pasi facuti, viteza, pierderi), asa ca nu se vede cat a avansat.
+
