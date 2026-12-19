@@ -34,19 +34,38 @@ echo "[candidat-ceas $(date '+%m-%d %H:%M')] main $short: setul placii"
 CYBER_NET=1 CYBER_CANDIDAT_DIR="$HOME/cyber-candidat" CYBER_CANDIDAT_URL="$URL" nice -n 5 \
     "$T/tools/candidat.sh" --commit "$sha" --publica --locuri 4 > "$CI/candidat-ultima.txt" 2>&1
 rc=$?
-# The safety set passed but the upload failed (GitHub HTTP 408 on ~400 MB, 13 Dec): publish the same files again,
-# up to 3 times, a minute apart. The files and their SHA256SUMS stay where candidat.sh left them.
+# The safety set passed but the upload failed (GitHub HTTP 408 on the big images, 13 Dec and 19 Dec): `gh release create`
+# leaves a draft with the files it managed to send. Each missing file goes into that draft (3 tries each, `--clobber`),
+# then the draft becomes the prerelease; with no draft left, the whole release is created again (up to 3 times).
+# The files and their SHA256SUMS stay where candidat.sh left them.
 lg="$HOME/cyber-candidat/candidat.log"
+REPO=Adriancu91/cyber-universe
 bad=$(sed -n 's/.*publicarea \(cand-[0-9a-z]*\) a picat.*/\1/p' "$lg" | tail -1)
 rel=$(grep "CANDIDAT BUN: $short" "$lg" | tail -1 | sed -n 's/.*fisierele in \(.*\)$/\1/p')
+notes="Candidat de placa, NU Release: setul de siguranta al placii a trecut pe TUF ($(grep -c '\] TRECE ' "$lg") scenarii). CI-ul complet urmeaza; os-NNN il inlocuieste. (Publicare reluata dupa o incarcare picata.)"
 if (( rc != 0 )) && [[ -n $bad && -d $rel ]] && grep -q "$sha" "$rel/CANDIDAT" && (cd "$rel" && sha256sum -c --quiet SHA256SUMS); then
-    for i in 1 2 3; do
-        sleep 60
-        gh release create "$bad" --repo Adriancu91/cyber-universe --target "$sha" --prerelease \
-            --title "$bad (candidat de placa)" \
-            --notes "Candidat de placa, NU Release: setul de siguranta al placii a trecut pe TUF ($(grep -c '\] TRECE ' "$lg") scenarii). CI-ul complet urmeaza; os-NNN il inlocuieste. (Publicare reluata dupa o incarcare picata.)" \
-            "$rel"/* >> "$lg" 2>&1 && { echo "[candidat $(date +%T)] publicat $bad (reluat, incercarea $i)" >> "$lg"; rc=0; break; }
-    done
+    draft=$(gh api "repos/$REPO/releases" --jq ".[] | select(.draft and .tag_name == \"$bad\") | .id" 2> /dev/null | head -1)
+    if [[ -n $draft ]]; then
+        have=$(gh api "repos/$REPO/releases/$draft" --jq '.assets[] | select(.state == "uploaded") | "\(.name) \(.size)"' 2> /dev/null)
+        ok=1
+        for f in "$rel"/*; do
+            grep -qxF "$(basename "$f") $(stat -c %s "$f")" <<< "$have" && continue
+            sent=0
+            for i in 1 2 3; do
+                sleep 20
+                gh release upload "$bad" "$f" --repo "$REPO" --clobber >> "$lg" 2>&1 && { sent=1; break; }
+            done
+            (( sent )) || { ok=0; break; }
+        done
+        (( ok )) && gh release edit "$bad" --repo "$REPO" --draft=false --prerelease --title "$bad (candidat de placa)" --notes "$notes" >> "$lg" 2>&1 \
+            && { echo "[candidat $(date +%T)] publicat $bad (reluat in ciorna ramasa)" >> "$lg"; rc=0; }
+    else
+        for i in 1 2 3; do
+            sleep 60
+            gh release create "$bad" --repo "$REPO" --target "$sha" --prerelease --title "$bad (candidat de placa)" --notes "$notes" \
+                "$rel"/* >> "$lg" 2>&1 && { echo "[candidat $(date +%T)] publicat $bad (reluat, incercarea $i)" >> "$lg"; rc=0; break; }
+        done
+    fi
 fi
 echo "$sha $rc" >> "$CI/candidati.txt"
 dur=$(( $(date +%s) - t0 )); d="$((dur / 60)) min"
