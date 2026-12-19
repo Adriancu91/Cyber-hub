@@ -320,3 +320,4 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-19 03:25 · C-203 p. 4, pasul 2: `instaleaza-os scrie` pune OS-ul pe partiția de date a SSD-ului, fără nimic șters (P6-552, `37cf897`); discul instalat pornește singur în QEMU; cerere de probă cu Adrian de față și o întrebare despre chei.
 - 2026-12-19 05:11 · C-203 p. 4, pasul 3: pe disc, când versiunea nouă nu pornește deloc, pornește singură cea dinainte (P6-553, `719f66f`); și actualizarea tăiată la jumătate se întoarce. QEMU 6 / 6, zece porniri la rând pe SATA și NVMe. Cererea de probă pentru Kingston mutată pe acest commit.
 - 2026-12-19 05:11 · P6-TUF-118 (bancul discului Kingston) unit în `main`, cu trei cazuri noi.
+- 2026-12-19 08:55 · C-203 p. 5, partea OS: o antrenare Kronos se cere ca un rând al cozii, cu pachetul ales după nume; modelul scris de OS are cheile cerute de Kronos (P6-554, `87ee832`). QEMU 7 / 7; CI 777 verde.

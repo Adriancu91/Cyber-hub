@@ -1,10 +1,10 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-19 05:11 (ora României) · **de:** sesiunea OS 04:35.
+**Actualizat:** 2026-12-19 08:55 (ora României) · **de:** sesiunea OS 06:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
-- **C-203 punctul 4 (OS-ul pe SSD) e gata în cod, toți cei trei pași.** Nou (P6-553, `719f66f`): pe disc stau două versiuni; dacă cea nouă nu pornește deloc, pornește singură cea dinainte. O actualizare tăiată de o pană de curent se întoarce și ea la versiunea veche. Probat în QEMU cu zece porniri la rând, pe SATA și NVMe, cu o versiune stricată dinadins.
-- **Ce rămâne cu mâna:** un nucleu care îngheață înainte să citească discul cere o apăsare pe butonul calculatorului; apoi pornește cel vechi. Bancul discului Kingston (P6-TUF-118) e unit, cu trei cazuri în plus. CI pe `719f66f` (rularea 777) în așteptare la scrierea stării; ultimul CI verde: 774. Rularea de noapte nu pornise.
+- **C-203 punctul 5 (Kronos pornit din OS): partea OS e gata în cod** (P6-554, `87ee832`). O antrenare Kronos se cere ca un rând al cozii din hub: OS-ul ia de pe stick pachetul cerut după nume, antrenează, scrie modelul, dă cele cinci note. Dacă pachetul cerut lipsește, refuză; nu antrenează altceva. QEMU 7 / 7, nimic nou pentru placă. Cum se scrie o cerere, cu predicția: `integrare/cyber-universe/C-203_5_kronos_din_os.md`. Punctele 1–5 din C-203 sunt gata în cod. **Kronos:** de la `87ee832`, modelul scris de OS are cheile `kronos.*` ale startului. Modelele nopților de pe `cand-752b` rămân fără ele.
+- **CI 777 verde** (`719f66f`: OS-ul pe SSD, cu două versiuni pe disc). CI 779 (`87ee832`) și rularea de noapte 778 (viitorul `os-778`): în așteptare la scrierea stării.
 - **Pe `os-766` și `cand-766a` nu cereți în coadă altă versiune decât cea de pe stick** (actualizarea de acolo e cea veche, nereparată).
 CERERE DE PROBĂ: 950c6d1 = `cand-752b` — **nopțile 4–7 din 7, lista combinată a centrului: DA, e bună**, cu `ceas 90` în loc de 60 (nota ține ~41 min din ceas). Pe rând:
   `ceas 90` / `ore-max 7` / `paznic` / `antrenare punct-513` / `run kronos --model /disk/antrenare/punct-513/model_513_pas_<R>.kgr --examen /usb/antrenare/validare/1/validare_curata.txt --examen /usb/antrenare/validare/2/validare_curata.txt --examen /usb/antrenare/validare/3/validare_curata.txt` / `antrenare copiaza-pachet` /
@@ -24,14 +24,14 @@ CERERE DE PROBĂ: cc2afbf = `cand-766a` (verde) — **coada din hub (C-203 p. 2)
   run kronos --model ultimul-513 --examen /usb/antrenare/validare/1/validare_curata.txt
 ```
   Așteptat în `placa/coada-os-stare.md`: Q-1 `GATA`, 400 / 400 TRECE (90 %); Q-2 `GATA`, aceeași notă ca la textul 1 al ultimei nopți (95 %). `ESUAT` sau alt număr = nu trece. OS-ul rămâne pornit; înapoi în Windows: `reporneste` din `live/urgenta.md`. Dacă trece, nopțile se pot pune în coadă.
-CERERE DE PROBĂ: 719f66f (candidatul lui, când e verde; **înlocuiește cererea pe `37cf897`**, al cărui disc n-ar ști să pornească singur versiunea veche) — **OS-ul pe Kingston (C-203 p. 4), ~10 min, doar cu Adrian de față, nu între nopți.** Singurul lucru cerut: instalarea. Pe stick: `hub/permite-disc`;
+CERERE DE PROBĂ: 719f66f = `cand-766c` (verde; **înlocuiește cererea pe `37cf897`**) — **OS-ul pe Kingston (C-203 p. 4), ~10 min, doar cu Adrian de față, nu între nopți.** Singurul lucru cerut: instalarea. Pe stick: `hub/permite-disc`;
   `teste.txt` = `ceas 10` / `instaleaza-os` / `instaleaza-os scrie`. Așteptat: `instaleaza-os: GATA: … e pe discul propriu`, datele neatinse (90 %). Apoi, din meniul de pornire al BIOS-ului, Kingston, cu stick-ul lăsat: `fs: /usb: OS-ul e pornit de pe discul propriu` (60 %: BIOS-ul poate să nu arate o partiție de tip „date”). Fără chei pe disc OS-ul **nu ascultă hub-ul**: înapoi se iese de la tastatură.
 GATA DE TEST: os-766 — Release oficial (`72e2c8d`, 18 dec). Nopțile rămân pe `cand-752b`. NU are coada cu liste (P6-549) și copierea modelelor pe stick (P6-537).
 ## Urmează
-- CI-ul și rularea de noapte (roșu → întâi ele); răspunsul cozii; apoi C-203 p. 5: Kronos pornit din OS (3.7).
+- CI 779 și rularea de noapte 778 (roșu → întâi ele; verde → `os-778`); răspunsul cozii; apoi C-203 p. 6 (C-202), după răspunsurile din §7.
 ## De ce are nevoie de la ceilalți
 - **Laboratorul:** `banc-actualizare.sh --kingston` ține acum ~4 minute pe disc (zece porniri). Rămân: două versiuni adevărate și nucleul `gpu-scrie`, instalat cu `instaleaza-os` și pornit singur. Partiția de pornire: cel puțin 256 MiB (pe Kingston sunt ~223 GiB).
-- **Centrul:** un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Navigator:** legarea lui `pagina/` așteaptă după mutare (C-203).
+- **Centrul + Kronos (p. 5):** după proba cozii și noaptea 7, prima cerere scrisă de Kronos (2 h, `S181`); pachetul copiat pe stick în `antrenare/pachete/<nume>/`. Și un cuvânt despre semnul de pe releu (`GET /os/<semn>`). **Navigator:** legarea lui `pagina/` așteaptă după mutare (C-203).
 ## Blocaje / nevoie de Adrian
 - **Întrebare nouă (C-203 p. 4):** pe SSD punem și cheile (tokenul GitHub, dosarul `hub/` cu permisiunile), ca OS-ul să meargă fără stick? Sau rămân doar pe stick, pe care îl poți scoate? Până răspunzi, rămân doar pe stick.
 - **BIOS-ul** (OS-ul pornește primul): până atunci orice repornire duce în Windows, deci coada merge doar pe versiunea deja pornită, cel mult 4 antrenări pe pornire.
