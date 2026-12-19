@@ -99,3 +99,15 @@
 
 **Cifre:** memoria are **125.637 MiB libera** si **~5 GiB folositi**. Reteaua e conectata la 100 Mb/s. Nu am primit date de temperatura.
 
+2026-12-20 01:54 tura 1
+**Acum:** calculatorul e pornit de circa 6 ore si 25 de minute. Lista automata a terminat toate cele 7 sarcini, cu 0 refuzate, in circa 6 ore si 20 de minute. OS-ul a ramas pornit. Coada a trecut la urmatoarea lista (Q-4, pe cand-766a).
+
+**Antrenarea #513 pe placa video:** a trecut testul. Testul complet al placii a trecut toti pasii (5.860.249 scrieri), iar rapoartele au fost trimise cu succes.
+
+**Abateri:**
+- Sistemul de protectie a blocat 11 scrieri in afara zonei permise, toate la pasul i8e-golden.
+- Un proces (firul 24) a fost oprit fortat, cu codul -9.
+- Ecranul de stare inca arata lista „in lucru” la pasul 3/7, desi jurnalul spune ca s-a terminat.
+
+**Cifre:** memoria are 125.228 MiB libera si circa 5,4 GiB folosita. Reteaua merge la 100 Mb/s. Nu am primit cifre noi despre pasi, viteza, pierderi sau temperatura.
+
