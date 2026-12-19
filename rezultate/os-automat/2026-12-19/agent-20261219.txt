@@ -976,3 +976,26 @@ Nicio eroare sau avertisment. Testul e încă neterminat.
 **Memorie:** aproximativ 5,2 GiB folosita, aproximativ 122,5 GiB libera. Reteaua e conectata (100 Mb/s).
 **Abateri:** nu apar erori sau avertismente, doar mesaje informative. Testul 6/7 inca nu s-a terminat (raport: `/usb/auto/raport-20261219-1214.txt`). In `/usb/lucrari` nu e nicio lucrare.
 
+2026-12-19 18:17 tura 182
+**Ce ruleaza:** lista automata este la pasul 6 din 7, un test pe placa video programat pentru 72.819 pasi, in loturi de 6. Lucrari separate nu sunt pornite.
+
+**Cifre:** calculatorul merge de aproximativ 6 ore. Memoria are 122,5 GiB libere si 5,2 GiB folositi, iar zona interna e ocupata cam pe jumatate (2,5 din 4,75 GiB). Reteaua e conectata la 100 Mb/s.
+
+**Jurnal:** apar doar scrieri repetate in placa video, o data la circa 20 ms. Nu se vad pasi facuti, viteza, pierderi sau temperatura, deci nu putem spune cat a avansat testul.
+
+**Abateri:** nu sunt erori sau avertismente. Testul inca nu s-a terminat (pasul 6/7 in lucru).
+
+2026-12-19 18:28 tura 187
+**Ce ruleaza:** lista automata e la testul 6 din 7, un test de placa grafica planificat pentru 72.819 pasi. Nicio lucrare separata nu e pornita. Calculatorul merge de aproximativ 6 ore si 14 minute.
+
+**Cifre:** memoria folosita e de circa 5,2 GB, iar libera de circa 122 GB. Reteaua e conectata la 100 Mb/s, cu 20.342 pachete trimise si 43.694 primite. Jurnalul nu arata cati pasi s-au facut, viteza, pierderile sau temperatura.
+
+**Abateri:** nu apar erori sau avertismente. Placa grafica repeta acelasi ciclu de scrieri, cu nota informativa „scriere fara recitire” la canalul de lucru. Testul 6 si testul 7 nu s-au terminat inca.
+
+2026-12-19 18:32 tura 1
+- **Acum:** lista automata e la ultimul pas, [7/7] antrenare punct-513. Calculatorul e pornit de aproximativ 6 ore si 18 minute.
+- **Testul placii video (C-54):** toti cei 17 pasi au trecut, cu 5.861.481 scrieri, iar cele 16 simboluri au fost verificate cu procesorul. Rapoartele au fost trimise in hub cu succes.
+- **Memorie:** 125.656 MiB libera si circa 5 GiB folosita. Reteaua e legata la 100 Mb/s.
+- **Abateri:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Firul 11 a fost oprit fortat (cod -9).
+- **Lipsesc din date:** pasii, viteza si pierderile antrenarii, plus temperatura.
+
