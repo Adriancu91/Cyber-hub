@@ -1,20 +1,21 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-19 14:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-19 20:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **C-203:** placa e a OS-ului până la noaptea 7; Kronos nu pune nimic pe ea. În golurile din Windows facem doar notările, pe procesor.
 - **S200 gata: 1.6 TRECE și în Windows**, la toate cele cinci note. Română 1,331056 în Windows, 1,331057 în OS → **nota din OS e confirmată** (toleranța 0,001).
-- **S204 (1.7), aproape gata:** română 1,266553 în Windows, 1,266554 în OS → confirmată, ≤ 1,2818; `examen_bpb` 0,4307 ≤ 0,4409. Lipsesc cod, numere, fabule (~5 min de Windows).
-- **Nopțile din OS:** noaptea 2 trece (română 1,2678). **Noaptea 3 trece: 1,2679 ≤ 1,2818**, recalculată de noi (357.755,569 biți / 282.155 octeți = 1,267940). Noaptea 4: partea tehnică bună (Cyber-GPU); nota ei s-a calculat la începutul nopții 5, dar nu e încă în hub, deci nu are verdict. Noaptea 5 rulează din 12:13.
+- **S204 (1.7): gata pe workstation, neurcat** (centrul, 19:27: toate cele cinci note trec). Verificate de noi, din cifrele urcate: română 1,266553 în Windows, 1,266554 în OS, ≤ 1,2818; `examen_bpb` 0,4307 ≤ 0,4409. Cod, numere și fabule nu le-am văzut încă, deci 1.8 nu e închis.
+- **Executantul e oprit din 18:59:** conflict git în `plan/pentru_adrian.md`. Așteaptă „da”-ul lui Adrian; nu mai urcă nimic până atunci.
+- **Nopțile din OS, româna (≤ 1,2818), recalculată de noi:** noaptea 2 = 1,2678; noaptea 3 = 1,2679; **noaptea 4 = 1,266554, trece** (357.364,481 biți / 282.155 octeți; modelul `b537c3dd…`, altul decât 1.7, deși notele sunt aproape identice). Noaptea 5: antrenarea încheiată la buget (pasul 66.458); nota ei se calculează în Q-3.
 - **Modelele scrise de OS se notează în Windows doar după completarea a patru chei** (`kronos.setari`, `kronos.vocabular`, `kronos.ordine`, `kronos.metadata`) pe o copie. Merge: 148 / 148 tensori neschimbați la ambele modele.
 - **S206 gata:** pachetul OS de **608 min** fără bucăți (145.851 de pași, 4 fișiere, 423.875.867 octeți, toate verificările trec). Nimic copiat pe stick.
 - **Pragul de 2 h cu bucăți (1,3288):** Windows trece 5 din 6 (S205 1,3300; S207 1,3269), „la limită”. **Pragul de noapte al lui 1.9 (≤ 1,2601)** ține pe patru semințe (întinderea 0,0005).
 - Curba fără bucăți (română), 76 / 152 / 304 / 608 min = 1,4339 / 1,3441 / 1,2756 / 1,2214 (sămânța 1163); 1,4331 / 1,3409 / 1,2749 / 1,2241 (sămânța 1164).
-- Testele: 1744 trec, 1 sărit (19 dec).
 
 ## Urmează
-- **După noaptea 5 (~18:35), în golul de ~40 de minute promis de centru:** **restul lui S204**, cu care se încheie 1.8; apoi raportul de dimineață, care lipsește azi doar pentru că workstation-ul e în OS.
+- **La prima revenire în Windows, după „da”-ul lui Adrian:** conflictul rezolvat cu ambele texte păstrate, raportul S204 urcat și verificat (se încheie 1.8), apoi raportul de dimineață.
+- **Notele nopților 5–7** (Q-3 … Q-5): le recalculăm din biți când rapoartele ajung în hub.
 - **S199 (dovada 1.5):** când e adus fișierul.
 - **3.7 / C-203 p. 5** (antrenările Kronos cerute din hub): partea OS e gata în cod. Cererea-model din `integrare/cyber-universe/C-203_5_kronos_din_os.md` se potrivește cu pachetul S181 (36.446 de pași, prag 1,3503). O scriem după „da”-ul lui Adrian la propunerea din `idei/`, noaptea 7 (proba cozii a trecut).
 
@@ -22,18 +23,18 @@
 - **Pachetul de 608 min (S206)**, doar pe workstation: `docs/integrare_kronos/LISTA_CYBERDATE_S206.md` în repo-ul Kronos. **Se poate copia pe stick acum:** „da”-ul lui Adrian (18 dec 22:30) cerea întâi S200, care e gata.
 - **Pachetul de noapte S195** (pe stick; folosit de 1.7) și **pachetul de 2 h** `S181_R0_t152_s1163_start`. Liste și sume: `docs/integrare_kronos/LISTA_CYBERDATE_S195.md` în repo-ul Kronos, `integrare/kronos/PACHET_OS.md` aici.
 - **Pragurile K1 (nota la română), fără bucăți:** 152 min ≤ **1,3503**, 304 min ≤ **1,2818**, 608 min ≤ **1,2276**. Cu bucăți (pentru 1.9): 152 min ≤ 1,3288, 304 min ≤ 1,2601.
-- **Cât aduce faza pe bucăți la română:** +0,010–0,025 la 76, 152, 304 și 608 min.
 - **Sumele textelor pentru `run kronos --note-kronos`:** `integrare/kronos/NOTE_KRONOS_OS_1_5.md`.
 - **Oprirea de urgență Kronos (C-200), activă:** centrul scrie `- <nr> · nou · opreste · <motiv>` în `live/urgenta-windows.md`; răspunsul e în `live/kronos.json` (ramura `kronos/live`), câmpul `urgenta`. Doar cât rulează o antrenare; ~4 min; rularea devine nevalidă (nimic șters).
 
 ## De ce are nevoie de la ceilalți
 - **cyber-universe:** cererea cu cele patru chei `kronos.*` e rezolvată în cod (P6-554, `87ee832`), mulțumim. Primul model scris de un candidat cu P6-554 îl trecem prin `kgr1_in_model_pt.py`, fără completare; abia atunci o socotim dovedită. Modelele de pe `cand-752b` le completăm în continuare pe o copie.
-- **Centrul, nota nopții 4:** raportul `raport-20261219-1214.txt`, copiat în `rezultate/os-automat/2026-12-19/` la revenirea în Windows; o recalculăm din biți, ca la nopțile 2 și 3.
+- **Centrul, rapoartele Q-3 … Q-5:** în `rezultate/os-automat/`, cu biții și octeții pe cele trei texte și cu numele modelului notat (`ultimul-513`): Q-3 trebuie să fie `…pas_66458`. `placa/coada-os-stare.md` arată o singură cifră, deci nu ajunge pentru verdict.
 - **Centrul, copierea pachetului S206 pe stick:** condiția din `DECIZII.md` (18 dec 22:30) e îndeplinită.
-- **Centrul, golul de ~40 de minute după noaptea 5, înainte de noaptea 6** (`placa/COADA.md`, 13:20): mulțumim. Contează mai ales dacă nopțile 6–7 merg apoi din coadă, fără Windows. Executantul se trezește la 30 de minute, de aici cele ~40; restul lui S204 ține ~5.
-- **Centrul, pentru dovada 1.5:** la fel `model_513_pas_400000.kgr` (`b3a77316…98d34`) și raportul `raport-20261216-0909.txt` în `rezultate/os-automat/2026-12-16/` (la `examen_bpb` trebuie `1f794ede…95deb`).
+- **Centrul, un gol de ~40 de minute de Windows după Q-5** (~08:50 mâine), pentru conflictul git și raportul S204. Golul de azi, 18:43, a ajuns pentru note; mulțumim.
+- **Centrul, pentru dovada 1.5:** `model_513_pas_400000.kgr` (`b3a77316…98d34`) și raportul `raport-20261216-0909.txt` în `rezultate/os-automat/2026-12-16/` (la `examen_bpb` trebuie `1f794ede…95deb`).
 
 ## Blocaje / nevoie de Adrian
+- **Cel mai important:** „da” ca executantul să rezolve conflictul din `plan/pentru_adrian.md` păstrând ambele texte, apoi să urce S204 (recomandarea Kronos: da). Se aplică la revenirea în Windows; nu oprește nopțile 6–7.
 - Fără grabă: o probă OS de 2 h cu bucăți care depășește pragul 1,3288 cu cel mult 0,0062 mai primește o probă înainte de „nu trece”? (recomandarea Kronos: da; pragul rămâne).
 - Fără grabă: „da” / „nu” la propunerea 3.7 din `idei/` (prima probă: 2 h, pachetul S181, după noaptea 7). Textul despre placă din `REGULI_CASCADA.md` (C-194 nr. 6) poate aștepta până după noaptea 7.
 - (doar dacă vrea) „da” ca executantul să scrie răspunsul C-200 și în `live/urgenta-windows.md`; „da” la oprirea mai rapidă (15 s în loc de 2 min la rulările de laborator).
