@@ -525,3 +525,30 @@ Datele nu contin viteza, pierderea sau temperatura.
 
 **Abateri:** nu apar erori sau avertismente. Testul 6/7 inca nu s-a terminat.
 
+2026-12-19 10:15 tura 156
+- **Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video cu 72.819 pasi planificati, loturi de 6. Raportul se scrie in /usb/auto/raport-20261219-0449.txt.
+- **Calculatorul:** merge de aproximativ 5 ore si 27 de minute. Memorie folosita aproximativ 5,2 GB, libera aproximativ 122 GB.
+- **Reteaua:** legatura e activa la 100 Mb/s (16.279 pachete trimise, 36.237 primite).
+- **Jurnal:** placa video primeste aceleasi comenzi, care se repeta normal. Apare des nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”, doar ca informatie. Nu apar erori sau avertismente.
+- **Lipsesc:** datele nu arata viteza, pierderile sau temperatura, iar pasii facuti pana acum nu se vad, deci nu stim cat a progresat testul.
+
+2026-12-19 10:26 tura 161
+**Ruleaza:** lista automata, pasul 6 din 7: testul placii video cu 72819 pasi in loturi de 6. Jurnalul nu arata inca pasi facuti, viteza sau pierderi. Calculatorul e pornit de circa 5 h 37 min.
+
+**Placa video:** 66,8 °C, nucleu la 1920 MHz si incarcat 100%, memorie la 9501 MHz si incarcata 74%. Consuma 280,7 W din limita de 290 W (circa 97%), deci e aproape de plafon.
+
+**Incetinire:** placa raporteaza un motiv de incetinire cu codul 0x4. Nu e de la temperatura, probabil e de la limita de putere.
+
+**Memoria calculatorului:** sunt folositi circa 5,2 GiB si mai sunt liberi circa 122,5 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare sau avertisment. Toate citirile placii au reusit. Notele „scriere fara recitire” apar mereu si arata ca normale.
+
+2026-12-19 10:36 tura 166
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, 72.819 pasi planificati). Calculatorul e pornit de circa 5 ore si 48 de minute. Nu exista alte lucrari in asteptare.
+
+**Placa video:** are 66,9 °C, ceasul nucleului e la 1920 MHz, iar al memoriei la 9501 MHz. Nucleul e incarcat 100%, memoria 74%. Consuma circa 280 W din limita de 290 W, deci aproape de plafon. Motivul de incetinire raportat (0x4) nu e de temperatura.
+
+**Memorie si retea:** sunt folositi circa 5,2 GB si sunt liberi circa 122,5 GB. Reteaua merge (100 Mb/s).
+
+**Abateri:** in jurnal nu apar erori sau avertismente, doar operatii obisnuite ale placii video. Randurile noi nu arata insa pasul curent, viteza sau pierderile testului, asa ca progresul lui nu se vede de aici.
+
