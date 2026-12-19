@@ -380,3 +380,30 @@ Datele nu contin viteza, pierderea sau temperatura.
 **Memorie:** 5,2 GiB folositi, aproximativ 122,5 GiB liberi. Zona interna e ocupata cam 7% (353 MiB din 4,8 GiB).
 **Sistem:** pornit de aproximativ 2 h 38 min. Reteaua e conectata la 100 Mb/s (19005 pachete primite, 7768 trimise).
 
+2026-12-19 07:37 tura 81
+**Ce ruleaza:** lista automata e la pasul 6 din 7, testul placii video (`test-placa`, programat pentru 72.819 pasi). In aceste randuri nu apar pasii facuti, viteza sau pierderile. Calculatorul merge de aproximativ 2 ore si 48 de minute. Nu sunt alte lucrari in asteptare.
+
+**Placa video:** temperatura e de aproximativ 65,7 °C. Nucleul lucreaza la 1.920 MHz si e incarcat 100%, iar memoria placii merge la 9.501 MHz si e incarcata 75%. Placa trage aproximativ 280,6 W, aproape de limita de 290 W.
+
+**Memoria calculatorului:** sunt folositi aproximativ 5,2 GB si raman liberi aproximativ 122,5 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente, toate randurile sunt informative. Placa raporteaza o incetinire cu codul 0x4, care nu e de la temperatura. Cel mai probabil vine de la limita de putere, pentru ca placa lucreaza aproape de ea. Jurnalul repeta nota „fereastra cu Adrian (P6-42)”.
+
+2026-12-19 07:47 tura 86
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video programat pentru 72.819 pasi. Jurnalul nu arata inca pasi facuti, viteza sau pierderi. Nu e nicio lucrare in /usb/lucrari. Calculatorul e pornit de aproape 3 ore.
+
+**Placa video:** lucreaza la 100% si e la 66 °C. Ceasul nucleului e 1920 MHz, iar al memoriei 9501 MHz. Consuma 281 W din limita de 290 W.
+
+**Memoria calculatorului:** sunt folositi aproximativ 5,2 GB si sunt liberi aproximativ 122 GB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza un motiv de incetinire (cod 0x4) care nu e de temperatura; probabil vine de la apropierea de limita de putere. In jurnal se repeta doua note informative: „scriere fara recitire” si „fereastra cu Adrian (P6-42)”.
+
+2026-12-19 07:58 tura 91
+**Ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video cu 72819 pasi planificati (lot 6). Calculatorul e pornit de aproximativ 3 ore si 9 minute. Nu e nicio lucrare in coada, iar reteaua merge la 100 Mb/s.
+
+**Placa video:** 66 °C, nucleul la 1920 MHz si memoria la 9501 MHz, in starea de performanta maxima (P0). Nucleul e incarcat 100%, memoria 72%. Consuma in medie aproximativ 282 W, aproape de limita de 290 W. Are un motiv de incetinire (cod 0x04), dar nu de la temperatura, probabil de la limita de putere.
+
+**Memoria calculatorului:** sunt folositi aproximativ 5,2 GB si raman liberi aproximativ 122 GB.
+
+**Abateri:** nu sunt erori sau avertismente. In randurile noi nu apar progresul pasilor, viteza sau pierderile testului. Jurnalul repeta doar note tehnice despre canalul de lucru si nota „C-55 … fereastra cu Adrian (P6-42)”.
+
