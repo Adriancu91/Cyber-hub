@@ -4,6 +4,7 @@ Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârfu
 
 | Când | Ramura | Commit | Rezultat | Ce a picat | Durata |
 |---|---|---|---|---|---|
+| 19.12 03:09 | `main` | `cfd4430` | **roșu** (436 trecute) | https-real  | 2 h 33 min |
 | 19.12 05:12 | `main` [candidat] | `719f66f` | **candidat picat** (11 trecute) | HTTP 408: Upload body timed out due to inactivity (https://uploads.github.com/repos/Adriancu91/cyber-universe/releases/4 | 26 min |
 | 19.12 03:23 | `main` [candidat] | `37cf897` | **candidat bun** `cand-766b` (12 scenarii) | — | 19 min |
 | 19.12 00:38 | `main` | `f9f0a1f` | **verde** (437 scenarii) | — | 2 h 31 min |

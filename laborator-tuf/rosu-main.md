@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-19 05:42 · `cfd4430` · picat:  https-real  
+- `https-real`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 17s; texte gasite 2 din 7; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 5s de procesor; incarcarea 8.4 pe 16 nuclee
+  - - lipseste textul: 'fetch: TLS 1.3 cu example.com (certificat verificat)'
+  - - lipseste textul: 'Example Domain'
+  - - lipseste textul: 'test: fetch https://example.com/ a iesit cu codul 0'
+
 ## 2026-12-19 00:38 · `5ea9e6b` · picat:  antrenare-copiaza-date  
 - `antrenare-copiaza-date`:
   - - MOTIV: QEMU a iesit cu codul 1 dupa 0s, asteptat succes (33); texte gasite 0 din 16; ultimul rand: 'Is another process using the image [/home/adrian/laborator-ci/lucru/s2/build/copiaza-date.img]?'; liniste pe serial 0s; QEMU a avut 0s de procesor; incarcarea 5.4 pe 16 nuclee
