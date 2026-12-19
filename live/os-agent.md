@@ -1,41 +1,43 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-19 20:01 (ceasul OS-ului) · tura 16 · ABATERE
+**Actualizat:** 2026-12-19 20:24 (ceasul OS-ului) · tura 31 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-19 20:01, acum)
-**Acum ruleaza** lista automata, pasul 3 din 7: modelul „ultimul-513” este testat pe 3 seturi de validare. Raportul se scrie in /usb/auto/raport-20261219-1929.txt. Nu e nicio lucrare separata in curs.
+## Rezumatul lui Claude (2026-12-19 20:24, acum)
+**Acum ruleaza** pasul 6 din 7 al listei automate: un test pe placa video (test-placa), tinta 72.819 pasi. Raportul se scrie in /usb/auto/raport-20261219-1929.txt.
 
-**Cifre:** calculatorul e pornit de aproximativ 32 de minute. Sunt libere ~127 GB de memorie si folosite ~526 MB. Starea nu arata pasi, viteza, pierderi sau temperatura.
+**Cifre:** calculatorul e pornit de circa 55 de minute. Memoria e mult libera (aprox. 122 GiB liberi, 5,2 GiB folositi). Reteaua merge (100 Mb/s). Nu sunt alte lucrari in asteptare.
 
-**Retea:** legatura merge la 100 Mb/s. S-au trimis 1937 de pachete si s-au primit 3876.
+**Jurnalul** arata doar scrieri repetate catre placa video, la fiecare circa 20 ms, toate de tip informativ. Nu apar erori sau avertismente.
 
-**Abatere:** un server extern (port 443) n-a mai raspuns, iar conexiunea a fost abandonata (avertisment).
-
-**De stiut:** programul gh-ia a cerut acces la cheia GitHub de pe stick. Firul 42 s-a incheiat normal (cod 0).
+**Lipsesc din randurile noi:** pasul curent, viteza, pierderile si temperatura. Nu se poate spune inca cat a avansat testul.
 
 ## Abateri noi
-- `[1924.150] WARN  tcp: x.x.x.x:443 nu mai raspunde, renunt`
+- niciuna
 
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1941.89 s
+pornit de 3316.44 s
 $ mem
-memorie: libera 130221 MiB, folosita 538348 KiB (heap 43253 / 51092 KiB)
+memorie: libera 125443 MiB, folosita 5431836 KiB (heap 378076 / 5002048 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 1937, primite 3876
+  pachete trimise 3473, primite 6018
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000004, RDT 00000003, TDH 00000011, TDT 00000011 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000002, RDT 00000001, TDH 00000011, TDT 00000011 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261219-1929.txt); ultimul rand pornit: [3/7] run kronos --model ultimul-513 --examen /usb/antrenare/validare/1/validare_curata.txt --examen /usb/antrenare/validare/2/validare_curata.txt --examen /usb/antrenare/validare/3/validare_curata.txt
+in lucru (/usb/auto/raport-20261219-1929.txt); ultimul rand pornit: [6/7] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 72819 --punct-513 2000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1924.150] WARN  tcp: x.x.x.x:443 nu mai raspunde, renunt
+[3316.780] INFO  gpu: jurnal: bar0 w 0xb830b0: 0x00000001 <- 0x80000001 => 0x80000001
+[3316.780] INFO  gpu: jurnal: nota: soneria canalului de lucru (I10): scriere fara recitire
+[3316.780] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
+[3316.780] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
+[3316.780] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x00015e29 => 0x00015e29
 ```
