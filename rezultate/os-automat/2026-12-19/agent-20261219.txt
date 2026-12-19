@@ -204,3 +204,36 @@ Memorie: libera aproximativ 125 GB, folosita aproximativ 5,2 GB. Calculatorul e 
 Reteaua e conectata (100 Mb/s). Nicio lucrare in /usb/lucrari.
 Nu apar erori sau avertismente, doar mesaje obisnuite (INFO).
 
+2026-12-19 04:10 tura 156
+**Acum ruleaza** lista automata, la pasul 5 din 6: testul pe placa video (lot 6, 72.819 pasi planificati). Calculatorul e pornit de aproximativ 5 ore si 26 de minute.
+
+**Cifre:** jurnalul nou nu arata pasul atins, viteza, pierderile sau temperatura. Memorie libera: aproximativ 122 GB, folosita: aproximativ 5,2 GB. Reteaua merge (100 Mb/s).
+
+**Jurnalul** contine doar scrieri repetate in registrele placii video, intr-un ciclu regulat (cam la 0,04 s). Nu apar erori sau avertismente, doar mesaje informative.
+
+**De urmarit:** testul 5/6 nu e inca terminat. Nu exista lucrari separate in coada.
+
+2026-12-19 04:20 tura 161
+**Ce ruleaza:** lista automata e la randul 5 din 6, un test al placii video. Fisa de lucrari e goala, iar calculatorul e pornit de circa 5 ore si 36 minute.
+
+**Placa video:** pornirea a trecut (pasii I6–I13), iar calculele simple si un strat de model dau aceleasi rezultate ca procesorul. Copierea merge cu circa 11 000–13 000 MB/s. Placa e la 36 °C, 1785 MHz si 72 W din 290 W.
+
+**Memoria:** 125 459 MiB libera, circa 5,2 GiB folosita. Jurnalul nu are inca pasi de antrenare sau pierderi (testul e setat la 72 819 pasi).
+
+**Problema:** pasul I14 (modelul mic de control) da rezultate gresite. Placa alege simbolul 5933, procesorul 10337, si 16 364 de valori ies din toleranta. Diagnosticul spune „DATE VECHI”: in stratul 1 placa a lucrat pe valori ramase de dinainte.
+
+**Alte abateri:**
+- La I12, 782 de randuri difera de referinta, desi sunt in marja („de analizat”).
+- La I9 c135 apare „reusita: N”.
+- Cererea de viteza maxima n-a avut efect, placa era deja la maximum.
+- Jurnalul s-a taiat la 8 KiB.
+
+2026-12-19 04:21 tura 1
+**Acum:** ruleaza lista automata, ultimul pas pornit e [6/6] antrenare punct-513. Din jurnal lipsesc pasii, viteza, pierderile si temperatura acestei antrenari. Calculatorul e pornit de aproximativ 5 h 37 min.
+
+**Test placa video:** toti cei 17 pasi au trecut (5.869.049 scrieri). Cele 16 simboluri calculate pe placa au fost comparate cu procesorul. Raportul e pe stick si a fost trimis in hub fara erori.
+
+**De urmarit:** la pasul i8e-golden, sistemul a refuzat 11 scrieri cerute in afara zonei permise. Testul a trecut totusi. Firul 9 s-a oprit fortat (cod -9) la 20229 s.
+
+**Memorie:** ~123 GiB libera, ~5 GB folosita. Retea conectata la 100 Mb/s.
+
