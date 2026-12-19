@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-19 11:04 (ceasul OS-ului) · tura 179 · fara abateri noi
+**Actualizat:** 2026-12-19 11:06 (ceasul OS-ului) · tura 180 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-19 10:58; urmatorul la abatere sau la ~10 min)
 **Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video (72.819 pasi, lot 6). Nu exista lucrari in coada. Calculatorul e pornit de aproximativ 6 ore si 9 minute.
@@ -19,27 +19,27 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 22520.97 s
+pornit de 22644.93 s
 $ mem
-memorie: libera 125459 MiB, folosita 5414664 KiB (heap 362733 / 4986868 KiB)
+memorie: libera 125654 MiB, folosita 5215264 KiB (heap 31609 / 4986868 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 18638, primite 39984
+  pachete trimise 22257, primite 43091
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000010, RDT 0000000f, TDH 0000000e, TDT 0000000e (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000013, RDT 00000012, TDH 00000011, TDT 00000011 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261219-0449.txt); ultimul rand pornit: [6/7] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 72819 --punct-513 2000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet
+in lucru (/usb/auto/raport-20261219-0449.txt); ultimul rand pornit: [7/7] antrenare punct-513
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[22521.430] INFO  gpu: jurnal: valoare kd motivele incetinirii (masca; 0x20/0x40 = termic) = 0x00000004
-[22521.430] INFO  gpu: jurnal: valoare kd puterea medie a placii (mW) = 0x00044833
-[22521.430] INFO  gpu: jurnal: valoare kd limita de putere impusa (mW) = 0x00046cd0
-[22521.430] INFO  gpu: jurnal: valoare kd sectiuni citite (biti: 0 ceasuri, 1 motive, 2 incarcare, 3 stare, 4 temperatura, 5 putere medie, 6 limita) = 0x0000007f
-[22521.430] INFO  gpu: jurnal: valoare kd sectiuni ocupate dupa 10 incercari (aceiasi biti) = 0x00000000
+[22611.880] INFO  gpu: gpu0: i12-q8-matvec: TRECE
+[22611.890] INFO  gpu: gpu0: i13-strat: TRECE
+[22611.890] INFO  gpu: gpu0: i14-simbol: TRECE
+[22611.900] INFO  gpu: gpu0: bus-master-oprit: TRECE
+[22611.900] INFO  gpu: gpu0: tur-dupa: TRECE
 ```
