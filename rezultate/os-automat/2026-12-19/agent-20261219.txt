@@ -407,3 +407,36 @@ Datele nu contin viteza, pierderea sau temperatura.
 
 **Abateri:** nu sunt erori sau avertismente. In randurile noi nu apar progresul pasilor, viteza sau pierderile testului. Jurnalul repeta doar note tehnice despre canalul de lucru si nota „C-55 … fereastra cu Adrian (P6-42)”.
 
+2026-12-19 08:09 tura 96
+**Ce ruleaza:** lista automata e la testul 6 din 7, un test al placii video planificat pentru 72.819 pasi. In jurnal nu apar inca pasii facuti, viteza, pierderile sau temperatura.
+
+**Memorie:** libera aproximativ 122 GiB, folosita aproximativ 5,2 GiB. Din rezerva interna s-a folosit circa 7% (362 MiB din 4,9 GiB).
+
+**Calculatorul** e pornit de circa 3 ore si 20 de minute. Reteaua merge la 100 Mb/s. Din folderul de lucrari nu ruleaza nimic.
+
+**Jurnal:** doar mesaje normale de la placa video, care se repeta: scrieri in registrii ei si semnale catre canalul de lucru. Nu apare nicio eroare si niciun avertisment.
+
+2026-12-19 08:19 tura 101
+**Acum ruleaza:** lista automata, la pasul 6 din 7, un test al placii video (adunare q8, lot 6, 72819 pasi planificati). Calculatorul e pornit de aproximativ 3 ore si 30 de minute. Nu sunt alte lucrari in /usb/lucrari.
+
+**Placa video:** temperatura 66 °C, nucleul incarcat 100% la 1935 MHz, memoria 70% la 9501 MHz, in modul de performanta maxima (P0). Consuma 281 W, aproape de limita de 290 W.
+
+**Incetinire:** placa raporteaza un motiv de incetinire (cod 0x4), dar nu e de la caldura.
+
+**Memoria calculatorului:** sunt folositi aproximativ 5,2 GB si liberi aproximativ 122,5 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. In jurnal nu sunt cifre despre pasii facuti, viteza sau pierderi, deci nu se vede cat a avansat testul.
+
+2026-12-19 08:30 tura 106
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video cu 72.819 pasi. Calculatorul e pornit de aproximativ 3 ore si 41 de minute.
+
+**Placa video:** merge la turatie maxima (starea P0), cu nucleul incarcat 100% si memoria 70%. Consuma aproximativ 282 W, aproape de limita de 290 W.
+
+**Abatere:** placa raporteaza un motiv de incetinire (cod 0x4). Nu e din cauza caldurii, foarte probabil e limita de putere.
+
+**Memoria calculatorului:** aproximativ 5,2 GiB folositi, aproximativ 122 GiB liberi.
+
+**Lipsesc din date:** jurnalul nu arata temperatura, viteza testului sau pierderile.
+
+**Erori:** nu apar erori si nici avertismente. Reteaua e conectata (100 Mb/s).
+
