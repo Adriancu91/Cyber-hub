@@ -597,3 +597,14 @@ Datele nu contin viteza, pierderea sau temperatura.
 - In jurnal scrie „lista terminata” la secunda 5, dar starea arata lista tot in lucru, la pasul 3/3. Iar randul de pornire al testului e taiat in jurnal.
   abatere: [   7.660] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)
 
+2026-12-19 11:23 tura 1
+**Acum:** lista automata e la ultimul pas (3 din 3), testul pe placa video, pornit de aproximativ 4 minute si jumatate. Memoria e ok: folositi aproximativ 1 GiB, liberi aproximativ 127 GiB.
+
+**Testul pe placa nr. 1 s-a terminat bine:** toti cei 17 pasi au trecut, cu 13584 scrieri. Au fost generate 16 simboluri pe placa, fiecare verificat cu procesorul.
+
+**Abatere 1:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Blocarea a functionat, dar cererile au existat.
+
+**Abatere 2:** firul 24 a fost oprit fortat (codul -9). Celelalte fire s-au incheiat normal.
+
+**Rapoarte:** au fost salvate pe stick si trimise cu succes. Reteaua merge la 100 Mb/s. Jurnalul nu da pasi, viteza, pierderi sau temperatura.
+
