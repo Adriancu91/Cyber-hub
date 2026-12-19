@@ -1192,3 +1192,32 @@ Nicio eroare sau avertisment. Testul e încă neterminat.
 
 **Memoria calculatorului:** se folosesc cam 5,2 GB si sunt libere aproximativ 122 GB. Reteaua merge (100 Mb/s).
 
+2026-12-19 22:43 tura 96
+**Ce ruleaza:** lista automata e la pasul 6 din 7, testul pe placa video (adunare q8, tinta 72.819 pasi, lot 6). Raportul se scrie in /usb/auto/raport-20261219-1929.txt. Nu e nicio alta lucrare pornita. Calculatorul merge de aproximativ 3 ore si 15 minute.
+
+**Placa video:** temperatura e de circa 66,5 °C. Nucleul e incarcat la 99%, la 1920 MHz, iar memoria la 70%, la 9501 MHz. Placa e in starea de performanta maxima (P0) si consuma circa 281 W, aproape de limita de 290 W.
+
+**Memoria calculatorului:** sunt ocupati circa 5,2 GB si mai sunt liberi circa 122 GB.
+
+**Abateri:** nu apar erori si nici avertismente. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e din cauza caldurii. Jurnalul nu arata inca pasii facuti, viteza sau pierderile pentru acest test.
+
+2026-12-19 22:54 tura 101
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, 72.819 pasi planificati). Calculatorul e pornit de circa 3 ore si 25 de minute.
+
+**Placa video:** lucreaza la maximum (nucleu 100%, memorie 75%), la 1920 MHz nucleul si 9501 MHz memoria. Temperatura e de circa 66,6 °C.
+
+**Putere:** placa trage circa 281 W, aproape de limita de 290 W. Apare o incetinire cu codul 0x04, care nu e din cauza temperaturii.
+
+**Memoria calculatorului:** folosit circa 5,2 GB, liber circa 122 GB.
+
+**Abateri:** nicio eroare si niciun avertisment. Jurnalul nu arata cati pasi s-au facut, viteza sau pierderile, iar testul 6/7 nu s-a terminat inca.
+
+2026-12-19 23:05 tura 106
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video (lot 6, 72.819 pasi planificati). Calculatorul e pornit de circa 3 ore si 36 de minute.
+
+**Cifre:** jurnalul nou nu arata cati pasi s-au facut, viteza, pierderile sau temperatura, deci nu le pot raporta. Memoria e ok: libera aproximativ 122 GB, folosita aproximativ 5,2 GB.
+
+**Jurnal:** apar doar scrieri repetate in registrele placii video, la cateva sutimi de secunda. Nu e nicio eroare sau avertisment, doar mesaje de informare.
+
+**Altele:** reteaua e conectata la 100 Mb/s. Ultimul rand din jurnal e de acum vreo 24 de secunde. Testul 6/7 nu e inca terminat, iar in /usb/lucrari nu e nicio lucrare.
+
