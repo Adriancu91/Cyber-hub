@@ -1,8 +1,12 @@
 //! Opens an HTML file with its scripts and prints what they log: `cargo run --release --example pagina -- file.html`.
 //! `FONT=file.ttf` gives letters to `<canvas>` (for the usual families). `INTRARE=1`: the boxes have places, and the page may press keys itself
-//! (`__intrare.key('down', 'a', 'KeyA')`), to try editors and menus. `URL=http://…`: where the page says it is. `AUDE=1`: at the end, the page as a reader for the blind gets it.
+//! (`__intrare.key('down', 'a', 'KeyA')`), to try editors and menus. `URL=http://…`: where the page says it is (it brings nothing from there: all it needs is in the file, pictures too). `AUDE=1`: at the end, the page as a reader for the blind gets it.
+#[path = "comun/inflate.rs"]
+mod inflate;
 #[path = "comun/litere.rs"]
 mod litere;
+#[path = "comun/png.rs"]
+mod png;
 
 use cyber_pagina::arbore::Arbore;
 use cyber_pagina::{Limits, Page};
@@ -21,6 +25,8 @@ fn main() {
         tree.world.styled = std::env::var_os("NUD").is_none();
         let input = std::env::var_os("INTRARE").is_some();
         tree.world.laid = input;
+        tree.world.all = std::env::var_os("URL").is_some();
+        tree.world.decode = Some(png::decode);
         tree.world.load = Some(|u| {
             let body = std::fs::read_to_string(u.strip_prefix("file://")?).ok()?;
             Some(cyber_pagina::Resource { url: String::new(), content_type: if u.ends_with(".xml") { "application/xml" } else { "text/html" }.into(), body })
@@ -55,11 +61,14 @@ fn main() {
             let changed = drawn != Some(page.page().version()) && page.may_paint();
             std::thread::sleep(std::time::Duration::from_secs_f64((if changed { ms.min(16.0) } else { ms }) / 1000.0));
             if changed {
-                page.before_paint();
-                page.painted(true);
+                let q = std::time::Instant::now(); page.before_paint(); if q.elapsed().as_millis() > 30 { eprintln!("before_paint {:?}", q.elapsed()); }
+                let q = std::time::Instant::now(); page.painted(true); if q.elapsed().as_millis() > 30 { eprintln!("painted {:?}", q.elapsed()); }
                 drawn = Some(page.page().version());
             }
-            page.run_timer();
+            let q = std::time::Instant::now(); page.run_timer(); if q.elapsed().as_millis() > 30 { eprintln!("timer {:?}", q.elapsed()); }
+            for r in std::mem::take(&mut page.page_mut().world.requests) {
+                page.response(r.id, Err("nothing is brought here".into()));
+            }
             for l in page.page_mut().world.lines.drain(..) {
                 println!("{l}");
             }

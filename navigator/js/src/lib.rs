@@ -20,6 +20,8 @@ pub mod compiler;
 mod hashindex;
 mod json;
 mod json_check;
+mod exact;
+mod exact_tables;
 mod math;
 mod mathfn;
 mod object;

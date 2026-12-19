@@ -661,6 +661,41 @@ function tidyCss(t) {
   return out.trim();
 }
 /** What one part is, written as it is read back: [type, text]. */
+/** What a `0` without a unit means in a function: "px", "deg", or (undefined) itself. */
+const ZERO_IN = new Map([...'translate translatex translatey translatez translate3d perspective blur drop-shadow inset rect xywh circle ellipse polygon minmax fit-content repeat linear-gradient radial-gradient repeating-linear-gradient repeating-radial-gradient'.split(' ').map((f) => [f, 'px']),
+  ...'rotate rotatex rotatey rotatez rotate3d skew skewx skewy hue-rotate conic-gradient repeating-conic-gradient'.split(' ').map((f) => [f, 'deg'])]);
+/** A function with its zeros written as lengths or angles ("translate(0, 0)" → "translate(0px, 0px)"). */
+function zerosIn(name, t) {
+  if (!/[( ]0[), ]/.test(t) && name !== 'drop-shadow') return t;
+  const unit = ZERO_IN.get(name), parts = unit === undefined || !t.endsWith(')') ? null : cssParts(t.slice(name.length + 1, -1));
+  if (parts === null) return t;
+  if (name === 'drop-shadow') { const x = shadowText(parts, 3, false); return x === null ? t : `${name}(${x})`; }
+  let out = '', commas = 0, place = false;
+  for (const p of parts) {
+    if (p === ',') { out += ','; commas++; place = false; continue; }
+    if (p === '/') { out += ' /'; continue; }
+    // (`at 0 0` is a place, also among angles; the numbers of `repeat` and of an axis are numbers.)
+    if (/^at$/i.test(p)) place = true;
+    const own = (name === 'repeat' && commas === 0) || (name === 'rotate3d' && commas < 3) || p !== '0';
+    out += (out === '' ? '' : ' ') + (own ? (p.endsWith(')') && p[0] !== '"' && !MATH.test(p) ? cssPart(p)[1] : p) : `0${place ? 'px' : unit}`);
+  }
+  return `${t.slice(0, name.length)}(${out})`;
+}
+/** One shadow or a list of them, the color first and `inset` last; null = not shadows. */
+function shadowText(parts, most, inset) {
+  const out = [];
+  for (const l of layersOf(parts) ?? [[]]) {
+    let color = '', inside = '';
+    const sizes = [];
+    for (const p of l) {
+      const [type, text] = cssPart(p), c = type === 'ident' || type === 'colorfn' || p[0] === '#' ? cssColor(p) : null;
+      if (c !== null) { if (color !== '' || (sizes.length > 0 && sizes.end)) return null; color = c; if (sizes.length) sizes.end = true; } else if (inset && type === 'ident' && lower(text) === 'inset') { if (inside !== '') return null; inside = 'inset'; if (sizes.length) sizes.end = true; } else if (type === 'len' || type === 'math' || text === '0') { if (sizes.end) return null; sizes.push(text === '0' ? '0px' : text); } else return null;
+    }
+    if (sizes.length < 2 || sizes.length > most || /^-/.test(sizes[2] ?? '')) return null;
+    out.push([color, ...sizes, inside].filter((x) => x !== '').join(' '));
+  }
+  return out.join(', ');
+}
 function cssPart(t) {
   const c = t[0];
   if (c === '"' || c === "'") return ['string', c === '"' ? t : cssString(unquoted(t))];
@@ -678,7 +713,7 @@ function cssPart(t) {
   if (/^url\(/i.test(t)) return ['url', cssUrl(t)];
   if (t.endsWith(')')) {
     if (MATH.test(t)) { const x = mathText(t); return x === null ? ['wrong', t] : ['math', x]; }
-    const l = lower(t.slice(0, t.indexOf('('))), text = tidyCss(`${l}${t.slice(l.length)}`);
+    const l = lower(t.slice(0, t.indexOf('('))), text = zerosIn(l, tidyCss(`${l}${t.slice(l.length)}`));
     return [IMAGE_FN.test(t) ? 'image' : COLOR_FN.test(t) ? 'colorfn' : 'fn', text];
   }
   return [/^-?-?[a-z_\u0080-\uffff\\][\w\u0080-\uffff\\-]*$/i.test(t) || /\\/.test(t) ? 'ident' : 'other', t];
@@ -734,7 +769,8 @@ function longhandValue(k, v) {
   if (WIDE.has(l)) return l;
   const g = grammarOf(k);
   if (POSITIONED.has(k)) return placeValue(k, l, v);
-  if (g === null || g.any) return anyValue(k, v);
+  if (k === 'box-shadow' || k === 'text-shadow') { const s = l === 'none' ? null : cssParts(v); return s === null ? (l === 'none' ? l : null) : /\b(?:var|env)\(/.test(l) ? anyValue(k, v) : shadowText(s, k === 'box-shadow' ? 4 : 3, k === 'box-shadow'); }
+  if (g === null || g.any) return k === 'aspect-ratio' ? ratioText(anyValue(k, v)) : anyValue(k, v);
   const parts = cssParts(v);
   if (parts === null || parts.length === 0) return null;
   const out = [[]];
@@ -750,9 +786,14 @@ function longhandValue(k, v) {
   if (g.most > 1) for (const x of out) if (x.length > 1 && ((x.includes('none') && !/^(?:scroll-snap-align|contain-intrinsic-)/.test(k)) || x.includes('normal') || x.includes('auto') && !AUTO_IN_LIST.test(k))) return null;
   if (k === 'background-repeat' || k === 'mask-repeat') for (const x of out) { const i = ['repeat no-repeat', 'no-repeat repeat'].indexOf(x.join(' ')); if (i >= 0) x.splice(0, 2, i ? 'repeat-y' : 'repeat-x'); else if (x.length > 1 && /-[xy]/.test(x.join())) return null; }
   if (MOVING.test(k)) { const l = movingParts(k, out.map((x) => x[0])); return l === null ? null : l.join(', '); }
+  if (k === 'translate') for (const x of out) for (const i of [2, 1]) if (x.length === i + 1 && x[i] === '0px') x.pop();
+  if (k === 'rotate' && out[0].length === 1 && /^[-\d.]+$/.test(out[0][0])) return null;
+  if (k === 'stroke-dasharray') return out.flat().join(', ');
   if (g.most === 2) for (const x of out) if (x[0] === x[1] && /radius$|^(?:background|mask)-(?:size|repeat)$/.test(k)) x.pop();
   return out.map((x) => x.join(' ')).join(', ');
 }
+/** "16" is the ratio 16 / 1. */
+const ratioText = (t) => (t === null ? null : t.replace(/^(auto )?(\d[\d.]*)( auto)?$/, '$1$2 / 1$3'));
 /** One position: always two values, the horizontal one first. */
 const POSITIONED = new Set(['object-position', 'offset-anchor', 'offset-position', 'perspective-origin']);
 function placeValue(k, l, v) {
@@ -814,7 +855,7 @@ function anyValue(k, v) {
   }
   return out;
 }
-const ZERO_IS_LENGTH = new Set('border-spacing outline-offset text-underline-offset perspective-origin transform-origin object-position mask-position box-shadow text-shadow'.split(' '));
+const ZERO_IS_LENGTH = new Set('border-spacing outline-offset text-underline-offset perspective-origin transform-origin object-position mask-position grid-template-columns grid-template-rows'.split(' '));
 
 // ---- shorthands
 
@@ -1127,9 +1168,9 @@ function cssTaken(k, v) {
   // The most common ones, quickly: `12px`, `0.5`, `50%`, and simple functions with numbers.
   const c = v.charCodeAt(0);
   if ((c >= 48 && c <= 57) || c === 45) {
-    const g = grammarOf(k), m = g === null || g.any ? null : PLAIN_NUMBER.exec(v);
+    const g = grammarOf(k), m = g === null || g.any || k === 'rotate' ? null : PLAIN_NUMBER.exec(v);
     if (m !== null && g.quick(m[1], c === 45)) { if (seen.size < 1000) seen.set(v, v); return v; }
-  } else if (v.length > 12 && v.charCodeAt(v.length - 1) === 41 && GRAMMAR.get(k) === 'none fn {1,99}' && PLAIN_FUNCTIONS.test(v)) return v;
+  } else if (v.length > 12 && v.charCodeAt(v.length - 1) === 41 && GRAMMAR.get(k) === 'none fn {1,99}' && PLAIN_FUNCTIONS.test(v) && !(v.includes('0') && /[( ]0[,)]/.test(v))) return v;
   const out = readCssValue(k, v);
   if (seen.size >= 1000) seen.clear();
   if (v.length < 500) seen.set(v, out);

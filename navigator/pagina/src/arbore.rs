@@ -262,7 +262,9 @@ impl Arbore {
     }
     pub(crate) fn all_props(&mut self, el: Node, sheets: &Sheets) -> BTreeMap<String, String> {
         let mut s = core::mem::take(&mut self.styles);
+        s.keep(self, el, self.version);
         let p = s.props(self, el, sheets);
+        s.fresh = false;
         self.styles = s;
         p
     }

@@ -50,6 +50,8 @@ pub(crate) struct Styles {
     pub fresh: bool,
     kept_for: (u64, (f64, f64), BTreeMap<Node, (f64, f64)>),
     found: BTreeMap<Node, Rc<Vec<Found>>>,
+    /// What the custom properties of elements mean, as long as `found` holds.
+    meant: BTreeMap<(Node, String), String>,
     /// How many `var()` stand in one another now.
     deep: u32,
 }
@@ -411,6 +413,7 @@ impl Styles {
         self.lists.clear();
         self.kept.clear();
         self.found.clear();
+        self.meant.clear();
         self.fresh = false;
     }
     /// The sheets of this tree are read again only if something has changed since the last question.
@@ -419,6 +422,7 @@ impl Styles {
         if (self.kept_for.0, self.kept_for.1) != now || self.kept_for.2 != self.views {
             self.kept.clear();
             self.found.clear();
+        self.meant.clear();
             self.kept_for = (now.0, now.1, self.views.clone());
         }
         let mut root = el;
@@ -553,7 +557,16 @@ impl Styles {
             let parts = cut(inside, ',');
             let name = parts[0].trim();
             self.deep += 1;
-            let x = self.look(p, el, name, false).or_else(|| parts.get(1).and_then(|_| self.with_variables(p, el, inside[parts[0].len() + 1..].trim())));
+            let kept = (self.still || self.fresh) && self.animated.is_empty();
+            let known = if kept { self.meant.get(&(el, name.to_string())).cloned() } else { None };
+            let x = known.or_else(|| {
+                let x = self.look(p, el, name, false);
+                if let Some(x) = x.as_ref().filter(|_| kept) {
+                    self.meant.insert((el, name.to_string()), x.clone());
+                }
+                x
+            });
+            let x = x.or_else(|| parts.get(1).and_then(|_| self.with_variables(p, el, inside[parts[0].len() + 1..].trim())));
             self.deep -= 1;
             out.push_str(&x?);
             rest = rest[i + 4..].get(inside.len() + 1..).unwrap_or("");
