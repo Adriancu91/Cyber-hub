@@ -268,3 +268,30 @@ In jurnal: gh-ia a cerut acces la /usb/github.token, apoi firul 21 s-a incheiat 
 
 Datele nu contin viteza, pierderea sau temperatura.
 
+2026-12-19 05:31 tura 21
+**Ce ruleaza:** lista automata e la pasul 6 din 7, testul placii video (adunare q8, 72819 pasi planificati). Calculatorul e pornit de aproximativ 42 de minute.
+
+**Jurnal:** apar doar scrieri de rutina in memoria placii video, care avanseaza normal (de la 18ea la 18ec). Nu exista erori sau avertismente.
+
+**Lipsesc din date:** pasul curent, viteza, pierderile si temperatura nu apar in randurile noi.
+
+**Memorie:** sunt libere aproximativ 130 GB. Sunt folositi aproximativ 517 MB, iar zona de lucru e plina cam 58% (136315 din 236428 KiB).
+
+**Retea:** conectata la 100 Mb/s, fara probleme. Nu e nicio lucrare in /usb/lucrari.
+
+2026-12-19 05:41 tura 26
+**Ce ruleaza:** lista automata e la testul 6 din 7, un test de placa grafica planificat pentru 72.819 pasi. Calculatorul e pornit de aproximativ 53 de minute.
+
+**Cifre:** jurnalul nou nu arata inca pasi facuti, viteza, pierderi sau temperatura, ci doar scrieri repetate in registrele placii grafice. Memoria e in regula: sunt folosiți aproximativ 5,2 GB, iar liberi raman aproximativ 122 GB.
+
+**Retea:** conectata la 100 Mb/s. Pachete trimise: 2.656, primite: 5.305.
+
+**Abateri:** nu apar erori sau avertismente, doar mesaje informative care se repeta in ciclu. Nota „soneria canalului de lucru: scriere fara recitire” apare constant, tot ca informatie. In folderul de lucrari nu e nicio lucrare, iar testul 6 nu s-a terminat inca.
+
+2026-12-19 05:52 tura 31
+**Acum ruleaza** lista automata, pasul 6 din 7: un test pe placa video (setat pentru 72.819 pasi, loturi de 6). Raportul se scrie in /usb/auto/raport-20261219-0449.txt.
+**Calculatorul** e pornit de aproximativ 63 de minute. Memorie: aproape 125.500 MiB libera, aproximativ 5,2 GiB folosita.
+**Reteaua** e conectata la 100 Mb/s: 3.134 pachete trimise, 6.186 primite. Nu e nicio alta lucrare in asteptare.
+**Jurnalul** are doar mesaje normale: placa video primeste repetat aceleasi comenzi, plus nota repetata „C-55 gpu lant: fereastra cu Adrian (P6-42)”. Nu apar erori sau avertismente.
+**Lipsesc din date:** pasul la care a ajuns testul, viteza, pierderile si temperatura. Testul nu s-a terminat inca.
+
