@@ -696,6 +696,11 @@ pub trait Pagina {
     fn open_picker(&mut self, _el: Node, _what: Picker<'_>) -> bool {
         false
     }
+    /// Tab (or, `back`, Shift+Tab) has passed the last thing of the page. `true` = the focus goes to what the browser has around the
+    /// page, as the line of addresses (its way back: `Page::focus_comes`); `false` = it goes on from the other end of the page.
+    fn focus_leaves(&mut self, _back: bool) -> bool {
+        false
+    }
     /// The mouse is over a text field, at this place of the window: before which letter of its text (UTF-16 units) does the caret go?
     /// `None` = measured by the bridge, from `rects` and `text_shape`: good for one line; lines broken by you only you know.
     fn field_hit(&mut self, _el: Node, _x: f64, _y: f64) -> Option<usize> {

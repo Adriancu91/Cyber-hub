@@ -41,10 +41,10 @@ function setElementRef(s, attr, v) {
 
 function queueToggle(s, before, now, source, own = 'toggling') {
   if (s[own]) { before = s[own].before; timers.delete(s[own].timer); }
-  s[own] = { before, timer: addTimer(() => { s[own] = null; dispatch(s, s.self, makeEvent(win.ToggleEvent, 'toggle', { oldState: before, newState: now, source })); }, 0, false, []) };
+  s[own] = { before, timer: addTimer(() => { s[own] = null; dispatch(s, s.self, makeEvent(win.ToggleEvent, 'toggle', { composed: !!source, oldState: before, newState: now, source })); }, 0, false, []) };
 }
 /** False = the page does not want it. */
-const beforeToggle = (s, before, now, source) => dispatch(s, s.self, makeEvent(win.ToggleEvent, 'beforetoggle', { cancelable: now === 'open', oldState: before, newState: now, source }));
+const beforeToggle = (s, before, now, source) => dispatch(s, s.self, makeEvent(win.ToggleEvent, 'beforetoggle', { cancelable: now === 'open', composed: !!source, oldState: before, newState: now, source }));
 
 // ---- popovers. `s.pop` = { mode, invoker, focus } while it is shown
 

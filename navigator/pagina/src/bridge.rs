@@ -100,6 +100,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/95-intrare.js"),
     include_str!("js/95-raspunsuri.js"),
     include_str!("js/95-camp.js"),
+    include_str!("js/95-data.js"),
     include_str!("js/96-acces.js"),
     include_str!("js/96-reactii.js"),
     include_str!("js/97-lucratori.js"),
@@ -337,6 +338,7 @@ fn ask<P: Pagina>(p: &mut P, a: &[V]) -> V {
                 V::Undefined
             }
         },
+        "focusLeaves" => V::Bool(p.focus_leaves(a.get(1) == Some(&V::Bool(true)))),
         "letter" => node(a, 1).and_then(|el| p.field_hit(el, num(a, 2), num(a, 3))).map_or(V::Null, |i| V::Number(i as f64)),
         "print" => {
             if let Some(d) = node(a, 1) {
@@ -1396,7 +1398,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 }
                 "ratio" => V::Number(p.pixel_ratio()),
                 "touch" => V::Bool(p.has_touch()),
-                "picker" | "ask" | "print" | "letter" | "pip?" | "pip" | "unnotify" | "badge" | "front" | "password" | "privacy" | "askPermission" => ask(p, a),
+                "picker" | "ask" | "print" | "letter" | "focusLeaves" | "pip?" | "pip" | "unnotify" | "badge" | "front" | "password" | "privacy" | "askPermission" => ask(p, a),
                 "accounts" => V::Bool(p.accounts()),
                 "askAccount" => {
                     let account = |i: usize| Account { name: text(a, i), email: text(a, i + 1), picture: text(a, i + 2), provider: text(a, i + 3), privacy: text(a, i + 4), terms: text(a, i + 5) };
@@ -2951,6 +2953,16 @@ impl<P: Pagina + 'static> Page<P> {
         Some(Selected { field: field == 1, start: (a as Node, i), end: (b as Node, j), backward: backward == 1, editable: editable == 1 })
     }
 
+    /// What a field of a date or an hour (`<input type=date>`, `time`, `datetime-local`, `month`, `week`) shows, in the user's
+    /// language, also while only a part of it is written ("14.ll.aaaa"), and the place in this text (UTF-16 units, from, to) of the part
+    /// in which the keys write, to be painted as selected (0, 0 = none). `None` = it is not such a field.
+    pub fn date_shown(&mut self, el: Node) -> Option<(String, usize, usize)> {
+        let V::String(t) = self.hook("whenShown", &[V::Number(f64::from(el))]) else { return None };
+        let mut l = t.rsplitn(3, '\n');
+        let (b, a) = (l.next()?.parse().ok()?, l.next()?.parse().ok()?);
+        Some((l.next()?.into(), a, b))
+    }
+
     // ---- what is told to somebody who does not see the page (93-aude.js)
 
     /// The page as a reader for the blind needs it: what each thing is ("button", "heading"), its name, its states. First the one asked
@@ -3097,6 +3109,23 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn visible(&mut self, tab: u32, on: bool) {
         self.engine.new_task();
         self.hook("visible", &[V::Number(tab as f64), V::Bool(on)]);
+        self.settle();
+    }
+
+    /// The window of the browser has the keys now, or (`false`) it does not: the user is in another program, or in the line of
+    /// addresses. The page hears `blur` / `focus`, `document.hasFocus()` follows, and no key counts as held. A new page counts as
+    /// having them; a key or a press of the mouse given to it brings them back.
+    pub fn window_has_keys(&mut self, on: bool) {
+        self.engine.new_task();
+        self.hook("windowHas", &[V::Bool(on)]);
+        self.settle();
+    }
+
+    /// The Tab key has come into the page from what is around it (after `Pagina::focus_leaves` said `true`): the focus goes to its
+    /// first element, or with `back` (Shift+Tab) to its last one.
+    pub fn focus_comes(&mut self, back: bool) {
+        self.engine.new_task();
+        self.hook("comeIn", &[V::Bool(back)]);
         self.settle();
     }
 

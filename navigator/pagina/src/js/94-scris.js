@@ -79,7 +79,8 @@ function edited(e, inputType, data, change, { transfer = null, quiet = false, ra
   remember(e, inputType === 'insertText' && data !== ' ' ? inputType : '');
   change(e);
   if (e.host.undo) e.host.undo.now = e.host.self.innerHTML;
-  tell('input', false);
+  // (Ctrl+B with nothing selected says only how the next letters will look.)
+  if (!(inputType.startsWith('format') && e.range.sc === e.range.ec && e.range.so === e.range.eo)) tell('input', false);
   return true;
 }
 
@@ -499,7 +500,7 @@ function putHtml(e, html) {
     const at = blockAround(e.host, e.range.sc), up = hParent(at);
     for (const c of list) placeBefore(up, c, at);
     if (!hasContent_(at)) takeAway(at);
-  } else { for (const c of hChildren(here)) if (nameOf(c) === 'br' && empty && hChildCount(here) === 1) { takeAway(c); caretTo(e, here, 0); } insertIntoRange(e.range, f); }
+  } else { for (const c of hChildren(here)) if (nameOf(c) === 'br' && !hasContent_(here) && hChildCount(here) === 1) { takeAway(c); caretTo(e, here, 0); } insertIntoRange(e.range, f); }
   const last = list[list.length - 1];
   if (isText(last)) caretTo(e, last, hData(last).length); else { const l = endLeaf(last, true); if (isBlock(last) && l !== null && isText(l)) caretTo(e, l, hData(l).length); else caretTo(e, hParent(last), indexOf_(last) + 1); }
 }
@@ -612,7 +613,10 @@ function clipTarget(d) {
 /** `copy`, `cut` or `paste`, with its event. Returns whether something was done. */
 function clipAction(d, kind, plainOnly = false) {
   inputView = d.view;
-  const t = clipTarget(d), dt = S(d.view).api.transfer(kind === 'paste' ? 'ro' : 'rw', kind === 'paste' ? transferOfClip().filter((i) => !plainOnly || i.type === 'text/plain') : []), s = S(dt);
+  const t = clipTarget(d);
+  // What is hidden does not leave the field.
+  if (kind !== 'paste' && t.local === 'input' && t.ns === HTML && inputType(t) === 'password') return false;
+  const dt = S(d.view).api.transfer(kind === 'paste' ? 'ro' : 'rw', kind === 'paste' ? transferOfClip().filter((i) => !plainOnly || i.type === 'text/plain') : []), s = S(dt);
   const go = dispatch(t, t.self, inputEvent(win.ClipboardEvent, kind, { bubbles: true, cancelable: true, composed: true, clipboardData: dt }));
   const list = clipOfTransfer(s);
   if (kind === 'paste') { if (go) pasteInto(d, s.list.slice()); s.mode = 'off'; return true; }
@@ -668,7 +672,15 @@ function shortcut(d, key) {
   switch (k) {
     case 'c': case 'x': clipAction(d, k === 'c' ? 'copy' : 'cut'); return true;
     case 'v': clipAction(d, 'paste', held.shiftKey); return true;
-    case 'a': inputView = d.view; command(d, 'selectall', ''); return true;
+    case 'a': {
+      inputView = d.view;
+      // (Also in a field that is only read, as an address to be copied.)
+      const f = d.active && connected(d.active) && isTextField(d.active) ? d.active : null, to = f ?? editing(d)?.host ?? S(d.self.body ?? d.self.documentElement ?? d.self);
+      if (f !== null && f.self.value === '') return true;
+      if (!dispatch(to, to.self, makeEvent(Event, 'selectstart', { bubbles: true, cancelable: true }))) return true;
+      if (f !== null) setSelection(f, 0, Infinity, 'none'); else command(d, 'selectall', '');
+      return true;
+    }
     case 'b': case 'i': case 'u': { const e = editing(d), n = { b: 'bold', i: 'italic', u: 'underline' }[k]; if (e && !onlyPlain(e.host) && !fieldOf(d)) edited(e, EDITS[n].type, null, (x) => EDITS[n].run(x)); return true; }
     case 'z': case 'y': { const f = fieldOf(d); if (f) { travelField(f, k === 'y' || held.shiftKey); return true; } const e = editing(d), n = k === 'y' || held.shiftKey ? 'redo' : 'undo'; if (e && !fieldOf(d)) { const past = e.host.undo; e.host.undo = undefined; if (edited(e, EDITS[n].type, null, (x) => { x.host.undo = past; travel(x, n === 'undo' ? 'back' : 'forward', n === 'undo' ? 'forward' : 'back'); }) === false) e.host.undo = past; } return true; }
     default: return false;
@@ -769,17 +781,19 @@ function pickText(kind, target, x, y, count) {
   if (kind === 'down') {
     picking.from = null;
     const s = S(target), d = docState(s);
-    if (!d.view || ['input', 'textarea', 'select', 'button'].includes(s.local) || noPicking(s.id)) return;
+    if (!d.view || ['input', 'textarea', 'select', 'button'].includes(s.local) || target.closest?.('button') || noPicking(s.id)) return;
     const [dx, dy] = frameOf(d) ? frameShift(d) : [0, 0], c = caretAt(d, x - dx, y - dy), sel = d.self.getSelection(), host = editHost(s.id);
+    if (c === null && !dispatch(s, target, makeEvent(Event, 'selectstart', { bubbles: true, cancelable: true }))) return;
     if (c === null) { if (host && editHost(R(S(sel).range ?? newRange(d.id, 0, d.id, 0)).sc) !== host) sel.collapse(host.self, 0); else if (!host && S(sel).range) sel.removeAllRanges(); return; }
-    if (!dispatch(S(wrap(c[0])), wrap(c[0]), makeEvent(Event, 'selectstart', { bubbles: true, cancelable: true }))) return;
+    if (!dispatch(s, target, makeEvent(Event, 'selectstart', { bubbles: true, cancelable: true }))) return;
     const t = hData(c[0]);
     if (held.shiftKey && S(sel).range) sel.extend(wrap(c[0]), c[1]);
     else if (count === 2) { let a = c[1], b = c[1]; const part = (k) => /[\p{L}\p{N}_]/u.test(t[k] ?? ''); while (a > 0 && part(a - 1)) a--; while (part(b)) b++; sel.setBaseAndExtent(wrap(c[0]), a, wrap(c[0]), b); } else if (count === 3) { const b = wrap(blockAround(S(d.self.body ?? d.self.documentElement), c[0])); sel.selectAllChildren(b); } else sel.collapse(wrap(c[0]), c[1]);
     picking.from = { d, node: sel.anchorNode, offset: sel.anchorOffset, dx, dy };
   } else if (kind === 'move') {
     const f = picking.from;
-    if (!f || !connected(S(f.node))) return;
+    // (What has caught the pointer, as a slider of the page, does not select text with it.)
+    if (!f || !connected(S(f.node)) || mouse.held) return;
     const c = caretAt(f.d, x - f.dx, y - f.dy);
     if (c) f.d.self.getSelection().setBaseAndExtent(f.node, Math.min(f.offset, nodeLength(S(f.node).id)), wrap(c[0]), c[1]);
   } else picking.from = null;

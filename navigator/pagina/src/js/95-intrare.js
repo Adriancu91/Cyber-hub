@@ -160,6 +160,9 @@ function inputMouse(type, node, x, y, button) {
   if (type === 'move') {
     // (Only for pages brought safely.)
     if (target && heardOn(target, 'pointerrawupdate') && S(inputView).api.secure()) { sendPointer(p, 'pointerrawupdate', target, { ...move, cancelable: false }); if (!alive(hit)) hit = stillShown(path); target = find(); path = target === null ? [] : ancestors(target); }
+    // (First all that the mouse has left and entered, then the move: the order of the other browsers.)
+    oldTarget(path, hit);
+    if (target && !connected(S(target))) target = stillShown(path);
     if (target) sendPointer(p, 'pointermove', target, move);
     // (What `mouseover` has taken out of the page leaves the move to what was around it.)
     const t = oldTarget(path, hit) ?? (path.length ? stillShown(path) : null);
@@ -170,6 +173,7 @@ function inputMouse(type, node, x, y, button) {
   const at = lock ?? p;
   if (type === 'down') {
     X.byKeys = false;
+    if (X.away) windowHas(true);
     userPressed(inputView);
     const first = p.buttons === 0;
     p.buttons |= bit;
@@ -187,8 +191,9 @@ function inputMouse(type, node, x, y, button) {
     p.downs.set(button, ancestors(t));
     // (What a label is for looks pressed with it.)
     hFull('pressed', ...p.downs.get(button).filter((n) => S(n).k === ELEMENT).flatMap((n) => { const c = S(n).local === 'label' && S(n).ns === HTML ? n.control : null; return c ? [S(n).id, S(c).id] : [S(n).id]; }));
-    const go = p.quiet || sendInput(MouseEvent, 'mousedown', t, at.x, at.y, { button, detail: clicked.count });
-    if (!p.quiet && go && button === 0) { const field = isTextField(S(t)) && docState(S(t)).active !== S(t) ? S(t) : null, was = field?.picks; focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) { pickLine(t, at.y); pressList(t); if ((field === null || field.picks === was) && !pressForDrag(t, at.x, at.y)) pickText('down', t, at.x, at.y, clicked.count); } }
+    const go = p.quiet || sendPress('mousedown', t, at.x, at.y, { button, detail: clicked.count });
+    if (!p.quiet && go && button !== 0) { focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (button === 2 && connected(S(t))) caretFor(t, at.x, at.y); }
+    if (!p.quiet && go && button === 0) { const field = isTextField(S(t)) && docState(S(t)).active !== S(t) ? S(t) : null, was = field?.picks; focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) { pickLine(t, at.y); pressList(t); if ((field === null || field.picks === was) && !(pressForDrag(t, at.x, at.y) && (clicked.count < 2 || !X.mayDrag.text || (X.mayDrag = null)))) pickText('down', t, at.x, at.y, clicked.count); } }
     return go;
   }
   p.buttons &= ~bit;
@@ -200,16 +205,34 @@ function inputMouse(type, node, x, y, button) {
     sendPointer(p, last ? 'pointerup' : 'pointermove', target, { button });
   }
   const t = oldTarget(path, hit), kept = p.held;
-  if (t && !quiet) sendInput(MouseEvent, 'mouseup', t, at.x, at.y, { button, detail: clicked.count });
+  if (t && !quiet) sendPress('mouseup', t, at.x, at.y, { button, detail: clicked.count });
   if (last) { p.quiet = false; p.hold = null; if (kept) settleCapture(p); }
   const start = p.downs.get(button);
   p.downs.delete(button);
-  if (start === undefined || t === null) { if (last && kept) settleCapture(p, alive(hit)); return true; }
+  // (What was pressed has left the page: nobody was clicked.)
+  if (start === undefined || t === null || !connected(S(start[0]))) { if (last && kept) settleCapture(p, alive(hit)); return true; }
   // A click belongs to what had the pointer, or to the nearest element around both the press and the release.
   const end = ancestors(t), common = kept && connected(S(kept)) ? kept : end.find((n) => start.includes(n));
   const go = !common || !connected(S(common)) || userClick(common, at.x, at.y, button, p) !== false;
-  if (last && kept) settleCapture(p, alive(hit));
+  if (last && kept) { settleCapture(p, alive(hit)); oldTarget([], alive(hit)); }
   return go;
+}
+/** The disabled control (if any) around what is pressed: the old events of a press and the click do not get to it ("event propagation on disabled form controls"). */
+function offAround(target) { for (let n = target; n !== null; n = eventParentNode(n)) { const s = S(n); if (s.k === ELEMENT && isDisabled(s) && s.local !== 'fieldset') return s; } return null; }
+function sendPress(type, target, x, y, extra) {
+  const off = offAround(target);
+  if (off !== null && off.self === target) return true;
+  inputView = windowOf(S(target)) ?? win;
+  const e = inputEvent(MouseEvent, type, mouseInit(x, y, extra));
+  if (off !== null) S(e).upto = off.id;
+  return dispatch(S(target), target, e);
+}
+/** The right button puts the place in the text under the mouse too, unless it is in what is selected already. */
+function caretFor(t, x, y) {
+  const s = S(t);
+  if (isTextField(s)) { if (!pressedInside(s, x, y)) { const i = letterAt(s, x, y), [a, b] = selectionOf(s); if (i !== a || i !== b) pickSpan(s, i, i); } return; }
+  if (dragSource(t, docState(s), x, y)?.text) return;
+  pickText('down', t, x, y, 1); pickText('up');
 }
 function userClick(target, x, y, button, p) {
   const as = { button, detail: clicked.count, pointerId: p.id, pointerType: p.kind };
@@ -218,8 +241,10 @@ function userClick(target, x, y, button, p) {
   if (button === 0) {
     const e = inputEvent(PointerEvent, 'click', mouseInit(x, y, as));
     S(e).labelTarget = target;
-    if (!isDisabled(s)) dispatch(s, target, e);
-    if (clicked.count % 2 === 0 && connected(s)) sendInput(MouseEvent, 'dblclick', target, x, y, as);
+    const off = offAround(target);
+    if (off !== null) S(e).upto = off.id;
+    if (off === null || off !== s) dispatch(s, target, e);
+    if (clicked.count % 2 === 0 && connected(s)) sendPress('dblclick', target, x, y, as);
   } else {
     if (sendInput(PointerEvent, 'auxclick', target, x, y, as) && button === 1 && connected(s)) middleClick(target);
     if (button === 2) return sendInput(PointerEvent, 'contextmenu', target, x, y, { ...as, detail: 0 });
@@ -312,7 +337,8 @@ function inputWheel(node, x, y, deltaX, deltaY) {
   return dispatch(S(target), target, e);
 }
 
-const KEY_CODES = { Backspace: 8, Tab: 9, Enter: 13, Shift: 16, Control: 17, Alt: 18, Escape: 27, ' ': 32, PageUp: 33, PageDown: 34, End: 35, Home: 36, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Delete: 46, Meta: 91 };
+const KEY_CODES = { Backspace: 8, Tab: 9, Clear: 12, Enter: 13, Shift: 16, Control: 17, Alt: 18, Pause: 19, CapsLock: 20, Escape: 27, PrintScreen: 44, Insert: 45, ContextMenu: 93, NumLock: 144, ScrollLock: 145, AltGraph: 225, AudioVolumeMute: 173, AudioVolumeDown: 174, AudioVolumeUp: 175,
+  MediaTrackNext: 176, MediaTrackPrevious: 177, MediaStop: 178, MediaPlayPause: 179, ' ': 32, PageUp: 33, PageDown: 34, End: 35, Home: 36, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Delete: 46, Meta: 91 };
 /** Is the key a sign (also one of two units, as an emoji)? */
 const oneSign = (key) => key.length === 1 || (key.length === 2 && key.codePointAt(0) > 0xffff);
 /** Of the signs: by the place of the key, or by the key that has the sign on a US keyboard (UI Events, "optionally fixed virtual key codes"). Their own character codes
@@ -321,7 +347,12 @@ const SIGN_CODES = { Semicolon: 186, Equal: 187, Comma: 188, Minus: 189, Period:
   ')': 48, '!': 49, '@': 50, '#': 51, $: 52, '%': 53, '^': 54, '&': 55, '*': 56, '(': 57, ';': 186, ':': 186, '=': 187, '+': 187, ',': 188, '<': 188, '-': 189, _: 189, '.': 190, '>': 190, '/': 191, '?': 191, '`': 192, '~': 192,
   '[': 219, '{': 219, '\\': 220, '|': 220, ']': 221, '}': 221, "'": 222, '"': 222,
   NumpadMultiply: 106, NumpadAdd: 107, NumpadSubtract: 109, NumpadDecimal: 110, NumpadDivide: 111 };
-const keyCodeOf = (key, code = '') => KEY_CODES[key] ?? (key.length !== 1 ? 0 : /^Numpad\d$/.test(code) ? 96 + +code[6] : /^[a-z0-9]$/i.test(key) ? upper(key).charCodeAt(0) : SIGN_CODES[code] ?? (/^Digit\d$/.test(code) ? 48 + +code[5] : SIGN_CODES[key] ?? 0));
+for (let i = 1; i <= 24; i++) KEY_CODES[`F${i}`] = 111 + i;
+const keyCodeOf = (key, code = '') => (code === 'MetaRight' ? 92 : KEY_CODES[key]) ?? (key.length !== 1 ? 0 : /^Numpad\d$/.test(code) ? 96 + +code[6] : /^[a-z0-9]$/i.test(key) ? upper(key).charCodeAt(0) : SIGN_CODES[code] ?? (/^Digit\d$/.test(code) ? 48 + +code[5] : SIGN_CODES[key] ?? 0));
+/** Which of two keys with the same name (`location`): left, right, or the small board of numbers. */
+const placeOfKey = (code = '') => (/^Numpad/.test(code) ? 3 : /^(?:Shift|Control|Alt|Meta|OS)Left$/.test(code) ? 1 : /^(?:Shift|Control|Alt|Meta|OS)Right$/.test(code) ? 2 : 0);
+/** The keys that are down: key → when it was last said. (A key that has been silent longer was let go elsewhere.) */
+X.keysDown ??= new Map();
 const MODIFIER_KEYS = { Shift: 'shiftKey', Control: 'ctrlKey', Alt: 'altKey', Meta: 'metaKey' };
 /** The Escape key gives the user the screen and the mouse back; true = the page does not hear of it. With `keyboardLock` the page gets it, unless it is held down. */
 function escapeOut(type) {
@@ -333,14 +364,18 @@ function escapeOut(type) {
   return (X.escaped = (full && leaveAllFull(top)) || free);
 }
 function inputKey(type, key, code) {
+  // (Who sends keys has the focus.)
+  if (X.away && type === 'down') windowHas(true);
   if (key === 'Escape' && X.drag) { endDrag(null, true); return true; }
   if (key === 'Escape' && X.openUsed && escapeOut(type)) return true;
   if (type === 'down' && !MODIFIER_KEYS[key]) X.byKeys = true;
   if (type === 'down' && key !== 'Escape') userPressed((X.focused && X.focused.view) || win);
   if (MODIFIER_KEYS[key]) held[MODIFIER_KEYS[key]] = type === 'down';
+  const which = code || lower(key), before = X.keysDown.get(which), repeat = type === 'down' && before !== undefined && hNow() - before < 1200, location = placeOfKey(code);
+  if (type === 'down') X.keysDown.set(which, hNow()); else X.keysDown.delete(which);
   const d = X.focused && X.focused.view ? X.focused : S(document), doc = d.self;
   const target = () => inputTarget(d.active?.self ?? doc.body ?? doc.documentElement ?? doc, true);
-  const fire = (name, extra = {}) => { const t = target(), n = keyCodeOf(key, code); return dispatch(S(t), t, inputEvent(KeyboardEvent, name, { bubbles: true, cancelable: true, composed: true, view: inputView, key, code, keyCode: n, which: n, ...held, ...extra })); };
+  const fire = (name, extra = {}) => { const t = target(), n = keyCodeOf(key, code); return dispatch(S(t), t, inputEvent(KeyboardEvent, name, { bubbles: true, cancelable: true, composed: true, view: inputView, key, code, location, repeat, keyCode: n, which: n, ...held, ...extra })); };
   if (type === 'up') {
     const t = target(), go = fire('keyup');
     const pressed = X.spaceOn; X.spaceOn = undefined;
@@ -353,11 +388,13 @@ function inputKey(type, key, code) {
   const typed = oneSign(key) || key === 'Enter';
   if (held.ctrlKey || held.metaKey) { if (shortcut(d, key)) return true; } 
   if (held.altKey && !held.ctrlKey && !held.metaKey && key.length === 1) { const s = withAccessKey(d, d.id, lower(key)); if (s !== null) { accessPressed(s); return true; } }
-  if ((held.ctrlKey || held.metaKey || held.altKey) && !['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) return true;
+  if ((held.ctrlKey || held.metaKey || held.altKey) && !['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key) && !(held.altKey && key === 'ArrowDown' && d.active && (d.active.local === 'select' || isWhen(d.active)))) return true;
+  // (Enter follows a link at once: no letter is told.)
+  if (key === 'Enter' && d.active && d.active === first && d.active.local === 'a' && hasActivation(d.active) && !held.shiftKey && !held.altKey) { clickElement(d.active, null); return true; }
   if (typed) { const c = key === 'Enter' ? 13 : key.codePointAt(0); if (!fire('keypress', { charCode: c, keyCode: c, which: c })) return false; }
   const t = target();
   // (Behind an open dialog nothing has the focus: the key still closes it.)
-  if (key === 'Escape') { closeTop(d); return true; }
+  if (key === 'Escape') { if (d.active && d.active.local === 'input' && isEditable(d.active) && inputType(d.active) === 'search' && d.active.self.value !== '') emptySearch(d.active); else closeTop(d); return true; }
   if (key !== 'Tab' && editKey(d, key)) return true;
   if (!branded(t) || S(t).k !== ELEMENT) return true;
   // (The page has moved the focus meanwhile: what has it now was not pressed.)
@@ -381,20 +418,32 @@ function accessPressed(s) {
 const TEXT_TYPES = new Set(['text', 'search', 'tel', 'url', 'email', 'password', 'number']);
 const PRESSED_TYPES = new Set(['button', 'submit', 'reset', 'image', 'file', 'color']);
 const isEditable = (s) => s.ns === HTML && (s.local === 'textarea' || (s.local === 'input' && TEXT_TYPES.has(inputType(s)))) && !isDisabled(s) && hAttr(s.id, 'readonly') === null;
+/** Escape in a field of search takes out what is written there. */
+function emptySearch(s) {
+  keepPast(s, 'deleteContentBackward', null);
+  if (s.typedFrom === undefined) s.typedFrom = s.self.value;
+  s.value = ''; s.raw = undefined; s.typed = true; s.selection = [0, 0]; keptPast(s); showField(s);
+  dispatch(s, s.self, inputEvent(Event, 'input', { bubbles: true, composed: true }));
+  dispatch(s, s.self, inputEvent(Event, 'search', { bubbles: true }));
+}
+/** The fields where Enter sends the form only if there is no other one (HTML, "blocks implicit submission"). */
+const ALONE = new Set(['text', 'search', 'tel', 'url', 'email', 'password', 'date', 'month', 'week', 'time', 'datetime-local', 'number']);
 function keyDefault(s, self, key) {
   if (key === 'Escape') { closeTop(docState(s)); return; }
   // (What the mouse still holds is not `:active` any more.)
-  if (key === 'Tab') { hFull('pressed'); moveFocus(held.shiftKey ? -1 : 1); return; }
+  if (key === 'Tab') { hFull('pressed'); if (!whenTab(s, held.shiftKey ? -1 : 1)) moveFocus(held.shiftKey ? -1 : 1); return; }
+  if (whenKey(s, key)) return;
   if (key === 'Enter' && s.ns === HTML) {
     if (['button', 'a', 'summary'].includes(s.local) || (s.local === 'input' && PRESSED_TYPES.has(inputType(s)))) { clickElement(s, null); return; }
     if (s.local === 'input') {
       // (What stands in for a new line here is the sending; the page hears of it first.)
       if (isEditable(s)) dispatch(s, self, inputEvent(InputEvent, 'beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: 'insertLineBreak', data: null }));
       commitChange(s);
+      if (inputType(s) === 'search') dispatch(s, self, inputEvent(Event, 'search', { bubbles: true }));
       const f = formOf(s);
       if (!f) return;
       const button = formControls(S(f)).map(wrap).find((c) => c.type === 'submit' || c.type === 'image');
-      if (button) clickElement(S(button), null); else submitForm(S(f), null, true);
+      if (button) clickElement(S(button), null); else if (formControls(S(f)).filter((id) => { const c = S(wrap(id)); return c.local === 'input' && ALONE.has(inputType(c)); }).length < 2) submitForm(S(f), null, true);
       return;
     }
   }
@@ -405,22 +454,22 @@ function keyDefault(s, self, key) {
   if (s.local === 'select' && s.ns === HTML && key.length === 1 && key !== ' ' && !isDisabled(s)) { typeLine(s, key); return; }
   if (!isEditable(s)) return;
   const number = s.local === 'input' && inputType(s) === 'number', value = s.raw ?? self.value;
-  const [a, b] = s.selection ?? [value.length, value.length];
+  const [a, b] = s.raw !== undefined || number ? s.selection ?? [value.length, value.length] : selectionOf(s);
   let next, at, kind, data = null;
   if (oneSign(key) || key === 'Enter') { data = key === 'Enter' ? null : key; kind = key === 'Enter' ? 'insertLineBreak' : 'insertText'; next = value.slice(0, a) + (data ?? '\n') + value.slice(b); at = a + (data ?? '\n').length; }
-  else if (key === 'Backspace') { if (a === b && a === 0) return; const word = a === b && (held.ctrlKey || held.altKey), from = a !== b ? a : word ? a - (/(?:[^\s]+\s*|\s+)$/.exec(value.slice(0, a))?.[0].length ?? 1) : a - letters(value, a, true); kind = word ? 'deleteWordBackward' : 'deleteContentBackward'; next = value.slice(0, from) + value.slice(b); at = from; }
-  else if (key === 'Delete') { if (a === b && b === value.length) return; const word = a === b && (held.ctrlKey || held.altKey), to = a !== b ? b : word ? b + (/^(?:\s*[^\s]+|\s+)/.exec(value.slice(b))?.[0].length ?? 1) : b + letters(value, b, false); kind = word ? 'deleteWordForward' : 'deleteContentForward'; next = value.slice(0, a) + value.slice(to); at = a; }
+  else if (key === 'Backspace') { const word = a === b && (held.ctrlKey || held.altKey), from = a !== b ? a : a === 0 ? 0 : word ? a - (/(?:[^\s]+\s*|\s+)$/.exec(value.slice(0, a))?.[0].length ?? 1) : a - letters(value, a, true); kind = word ? 'deleteWordBackward' : 'deleteContentBackward'; next = value.slice(0, from) + value.slice(b); at = from; }
+  else if (key === 'Delete') { const word = a === b && (held.ctrlKey || held.altKey), to = a !== b ? b : b === value.length ? b : word ? b + (/^(?:\s*[^\s]+|\s+)/.exec(value.slice(b))?.[0].length ?? 1) : b + letters(value, b, false); kind = word ? 'deleteWordForward' : 'deleteContentForward'; next = value.slice(0, a) + value.slice(to); at = a; }
   else return;
   const max = number ? -1 : parseInt(hAttr(s.id, 'maxlength'), 10);
-  // What cannot be a part of a number is not taken.
-  if (number && data !== null && !/^[-+]?\d*\.?\d*(?:[eE][-+]?\d*)?$/.test(next)) return;
-  if (data !== null && max >= 0 && next.length > max) return;
   if (!dispatch(s, self, inputEvent(InputEvent, 'beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: kind, data }))) return;
   if (kind.startsWith('insert') && !tellText(s, data ?? '\n')) return;
+  // What cannot be a part of a number is not taken, nor what is too long; nothing to take out: nothing happens.
+  if (number && data !== null && !/^[-+]?\d*\.?\d*(?:[eE][-+]?\d*)?$/.test(next)) return;
+  if ((data !== null && max >= 0 && next.length > max && next.length > value.length) || next === value && a === b) return;
   if (s.typedFrom === undefined) s.typedFrom = value;
   keepPast(s, kind, data);
   if (s.local === 'input') { s.value = sanitize(s, next); s.raw = s.value === next ? undefined : next; if (number) { if (s.value === '' && /^-?\d+\.$/.test(next)) s.value = next.slice(0, -1); s.badInput = next !== '' && s.value === ''; } } else s.value = next;
-  s.typed = true; s.selection = [at, at]; keptPast(s); showField(s); fieldMoved(s);
+  s.typed = true; s.selection = [at, at]; keptPast(s); showField(s); if (a !== at || b !== at) fieldMoved(s);
   dispatch(s, self, inputEvent(InputEvent, 'input', { bubbles: true, composed: true, inputType: kind, data }));
 }
 /** `change` comes once, when the user leaves the field. */
@@ -463,7 +512,8 @@ function focusOrder(ids, at, top = null) {
 const openedBy = (s) => docState(s).topLayer?.find((x) => x.pop?.source === s.self && !includesShadow(x, s)) ?? null;
 /** Closed popovers and dialogs are not shown. */
 const hidden = (s) => s.ns === HTML && ((popoverType(s) !== null && !s.pop && !(s.local === 'dialog' && hAttr(s.id, 'open') !== null)) || (s.local === 'dialog' && hAttr(s.id, 'open') === null && !s.pop));
-function moveFocus(step) {
+/** `fresh` = the focus has just come into the page: it does not go out at once. */
+function moveFocus(step, fresh = false) {
   let d = focusedDoc(), from = d.active, after = !d.active && d.lastAt && connected(d.lastAt) ? d.lastAt : null;
   // (Through the frames: into the ones on the way, out of one at its end.)
   for (let hops = 0; hops < 100; hops++) {
@@ -477,6 +527,8 @@ function moveFocus(step) {
     if (to === undefined) {
       const f = frameOf(d);
       if (f && f.k === ELEMENT) { d = docState(f); from = f; continue; }
+      // (Out of the page, to what the browser has around it; if it has nothing, from the other end again.)
+      if (!fresh && hFull('focusLeaves', step < 0) === true) { if (d.active) focusElement(null, d); X.focusTab ??= null; windowHas(false); return; }
       if (list.length === 0 || hops > 50) return;
       // At the end of the page: from its other end again.
       hops = Math.max(hops, 50);
@@ -490,6 +542,9 @@ function moveFocus(step) {
       if (focusOrder(hChildren(inner.id), null).length > 0) { d = inner; continue; }
     }
     focusElement(to);
+    if (isWhen(to) && docState(to).active === to) whenEntered(to, step < 0);
+    // (Tab into a field of one line: all that is there is selected.)
+    if (to.local === 'input' && isTextField(to) && docState(to).active === to && to.self.value !== '') { if (selects(to)) setSelection(to, 0, Infinity, 'none', true); else to.selection = [0, (to.raw ?? to.self.value).length]; }
     return;
   }
 }
@@ -501,6 +556,8 @@ const byUser = (f) => (...a) => { X.byUser = X.everByUser = true; try { return f
 const timed = (f) => (...a) => { const was = X.input; X.input = { at: hNow(), shown: undefined }; try { return f(...a); } finally { X.input = was; } };
 if (!frame) {
   hOn('mouse', byUser(timed((type, node, x, y, button) => inputMouse(type, wrap(node), x, y, button))));
+  hOn('windowHas', (on) => windowHas(on));
+  hOn('comeIn', byUser((back) => comeIn(back)));
   hOn('touch', byUser(timed((type, node, x, y, id) => inputTouch(type, wrap(node), x, y, id))));
   hOn('wheel', (node, x, y, dx, dy) => inputWheel(wrap(node), x, y, dx, dy));
   hOn('key', byUser(timed((type, key, code) => { const taken = type === 'down' && keyTaken(key); return inputKey(type, key, code) !== false && !taken; })));

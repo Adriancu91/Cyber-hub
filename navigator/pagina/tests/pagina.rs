@@ -1329,7 +1329,7 @@ fn dragging() {
     p.mouse("up", Some(b), 5.0, 50.0, 0);
     assert_eq!(
         lines(&mut p),
-        ["dragstart a none", "pointercancel a ", "dragenter b move", "dragover b move", "true", "dragover b move", "true", "drop b move", "ceva", "dragend a move"]
+        ["dragstart a none", "pointercancel b ", "dragenter b move", "dragover b move", "true", "dragover b move", "true", "drop b move", "ceva", "dragend a move"]
     );
     p.mouse("down", Some(a), 5.0, 5.0, 0);
     p.mouse("move", Some(b), 5.0, 50.0, 0);

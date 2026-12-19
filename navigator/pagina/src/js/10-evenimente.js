@@ -163,7 +163,8 @@ const UIEvent = eventClass('UIEvent', Event, [['view', 'window', null], ['detail
 oDefine(UIEvent.prototype, 'which', { ...oGetDesc({ get which() {
   const s = S(this);
   if (s.which || s.button === undefined) return s.which;
-  return s.trusted && !PRESSES.has(s.type) ? (s.buttons & 1 ? 1 : s.buttons & 4 ? 2 : s.buttons & 2 ? 3 : 0) : s.button + 1;
+  // (A pointer says the button that has changed, -1 = none.)
+  return s.trusted && !PRESSES.has(s.type) && s.pointerId === undefined ? (s.buttons & 1 ? 1 : s.buttons & 4 ? 2 : s.buttons & 2 ? 3 : 0) : s.button + 1;
 } }, 'which'), enumerable: true, configurable: true });
 const PRESSES = new Set(['mousedown', 'mouseup', 'click', 'dblclick', 'auxclick', 'contextmenu', 'pointerdown', 'pointerup']);
 const MODIFIERS = [['ctrlKey', 'bool', false], ['shiftKey', 'bool', false], ['altKey', 'bool', false], ['metaKey', 'bool', false]];
@@ -404,6 +405,7 @@ function removeListener(s, l) {
 function eventParent(s, e) {
   if (s.k === undefined) return s.eventParent ?? null;
   if (s.k === DOCUMENT) return e.type === 'load' ? null : s.view;
+  if (e.upto !== undefined && s.id !== undefined && hParent(s.id) === e.upto) return null;
   if (s.host) return e.composed || rootState(S(e.path[0].target)) !== s ? s.host : null;
   const slot = assignedSlot(s);
   if (slot) return slot;
@@ -435,6 +437,8 @@ function dispatchPlain(s, target, event, e, targetOverride) {
   let path, doc = null;
   if (s.id !== undefined) {
     path = hUp(s.id);
+    // (A press on a disabled control: it goes no further than what is inside the control.)
+    if (e.upto !== undefined && e.upto !== null) path.length = Math.max(1, path.indexOf(e.upto));
     const last = stepState(path[path.length - 1]);
     if (last !== null && last.k === DOCUMENT) { doc = last; if (type !== 'load' && last.view) path.push(last.view); }
   } else {

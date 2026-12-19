@@ -69,6 +69,8 @@ pub struct World {
     /// `Some` = scripts and frames are not loaded at once: what was asked waits here (the test answers with `Page::loaded`).
     pub loads: Option<Vec<(u32, String)>>,
     pub lines: Vec<String>,
+    /// Is there something around the page where Tab can go?
+    pub edge: bool,
     /// The element that has the whole screen; is the mouse caught?
     pub full: Option<Node>,
     pub caught: bool,
@@ -677,6 +679,9 @@ impl Pagina for Arbore {
     }
     fn small_window(&mut self, el: Option<Node>, width: f64, height: f64) -> Option<(f64, f64)> {
         el.map(|_| (width / 2.0, height / 2.0))
+    }
+    fn focus_leaves(&mut self, _back: bool) -> bool {
+        self.world.edge
     }
     fn open_picker(&mut self, el: Node, what: Picker<'_>) -> bool {
         self.world.asked.push(format!("{el} {what:?}"));

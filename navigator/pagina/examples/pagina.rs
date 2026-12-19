@@ -36,6 +36,7 @@ fn main() {
         tree.world.styled = std::env::var_os("NUD").is_none();
         let input = std::env::var_os("INTRARE").is_some();
         tree.world.laid = input;
+        tree.world.edge = input;
         tree.world.all = std::env::var_os("URL").is_some();
         tree.world.decode = Some(png::decode);
         tree.world.load = Some(|u| {

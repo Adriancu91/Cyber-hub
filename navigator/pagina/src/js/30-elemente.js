@@ -1546,7 +1546,7 @@ function elementChildrenChanged(el) {
 }
 function resetForm(s) {
   if (!dispatch(s, s.self, makeEvent(Event, 'reset', { bubbles: true, cancelable: true }))) return;
-  for (const id of formControls(s, true)) { const c = S(wrap(id)); if (isFace(c)) { callReaction(c, 'formResetCallback', []); continue; } c.value = undefined; c.raw = undefined; c.checked = undefined; c.dirtyChecked = false; c.typed = false; c.badInput = false; c.used = false; if (c.files && c.local === 'input') c.files = undefined; if (c.local === 'output') { const t = c.defaultText; c.defaultText = undefined; if (t !== undefined) setTextContent(c, t); continue; } if (c.local === 'select') { c.noneSelected = undefined; for (const id of optionsOf(c)) { const o = S(wrap(id)); o.selected = undefined; o.dirtySelected = false; } } showField(c); }
+  for (const id of formControls(s, true)) { const c = S(wrap(id)); if (isFace(c)) { callReaction(c, 'formResetCallback', []); continue; } if (c.value !== undefined && c.value !== (hAttr(c.id, 'value') ?? '')) fieldMoved(c); c.value = undefined; c.raw = undefined; c.checked = undefined; c.dirtyChecked = false; c.typed = false; c.badInput = false; c.used = false; if (c.files && c.local === 'input') c.files = undefined; if (c.local === 'output') { const t = c.defaultText; c.defaultText = undefined; if (t !== undefined) setTextContent(c, t); continue; } if (c.local === 'select') { c.noneSelected = undefined; for (const id of optionsOf(c)) { const o = S(wrap(id)); o.selected = undefined; o.dirtySelected = false; } } showField(c); }
 }
 /** Tells the page about every wrong field; the first one gets the focus. */
 function reportForm(f) {
@@ -1592,7 +1592,7 @@ function submitForm(s, submitter, events) {
     s.submitting = true;
     try {
       if (hAttr(s.id, 'novalidate') === null && !(sub && hAttr(sub.id, 'formnovalidate') !== null) && !reportForm(s)) return;
-      if (!dispatch(s, s.self, makeEvent(win.SubmitEvent, 'submit', { bubbles: true, cancelable: true, composed: true, submitter: sub ? submitter : null }))) return;
+      if (!dispatch(s, s.self, makeEvent(win.SubmitEvent, 'submit', { bubbles: true, cancelable: true, composed: sub !== null, submitter: sub ? submitter : null }))) return;
     } finally { s.submitting = false; }
   }
   if (!connected(s) || !d.view || S(d.view).dead) return;
@@ -1746,6 +1746,8 @@ function activateNow(s, self, event) {
       const t = S(event).labelTarget ?? null;
       if (!c || (t && (t === c || hContains(S(c).id, S(t).id)))) return;
       for (let x = t; x && x !== self; x = x.parentElement) if (interactive(S(x))) return;
+      // (The mouse or a finger: what it names gets the focus too, as if it had been pressed itself.)
+      if (S(event).trusted && S(event).pointerId > 0 && canFocus(S(c))) { X.byKeys = false; focusElement(S(c)); }
       clickElement(S(c), event);
       return;
     }

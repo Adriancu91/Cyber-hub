@@ -11,7 +11,7 @@ const focusedDoc = () => innerFocus(frontDoc());
 if (!frame) oDefine(X, 'focused', { get: focusedDoc, configurable: true });
 /** `document.hasFocus()`. */
 function hasTheFocus(d) {
-  if (!d.view || S(d.view).worker) return false;
+  if (!d.view || S(d.view).worker || X.away) return false;
   for (let x = focusedDoc(); x && alive_(x); ) { if (x === d) return true; const f = frameOf(x); x = f ? docState(f) : null; }
   return false;
 }
@@ -44,7 +44,7 @@ function focusElement(s, doc = docState(s), always = false) {
   if (s === null && !always && from !== doc && !(doc.active?.frame && !S(doc.active.frame).dead)) { doc.active = null; return; }
   // A frame: the page in it has the focus, and goes on where it was.
   const inside = s?.frame && !S(s.frame).dead ? innerFocus(S(S(s.frame).api.document)) : null;
-  if (inside !== null) { if (from !== inside && focusGoes(from, inside, inside.active ?? null, () => true) && doc.active === s) { tellFocus(doc, s, 'focus', false); tellFocus(doc, s, 'focusin', true); } return; }
+  if (inside !== null) { if (from !== inside && focusGoes(from, inside, inside.active ?? null, () => true) && doc.active === s) { s.toldFocus = true; tellFocus(doc, s, 'focus', false); tellFocus(doc, s, 'focusin', true); } return; }
   if (from !== doc) { focusGoes(from, doc, s, able); return; }
   const old = doc.active ?? null;
   if (old === s) return;
@@ -55,14 +55,15 @@ function focusElement(s, doc = docState(s), always = false) {
     // While `blur` is told nothing has the focus; a listener may give it to something else.
     doc.active = null;
     hFocus(null, false);
-    if (connected(old)) { tellFocus(doc, old, 'blur', false, s); tellFocus(doc, old, 'focusout', true, s); }
+    if (connected(old)) { tellFocus(doc, old, 'blur', false, s); tellFocus(doc, old, 'focusout', true, X.focusCount === turn ? s : null); }
     if (X.focusCount !== turn || doc.active !== null || (s && !able())) return;
   }
   doc.active = s;
   doc.lastAt = undefined;
   showFocus(s);
   if (s && s.ns === HTML && doc.active === s && hAttr(s.id, 'contenteditable') !== null) caretInside(s, doc);
-  if (s && doc.active === s) { tellFocus(doc, s, 'focus', false, old); tellFocus(doc, s, 'focusin', true, old); }
+  if (s && isWhen(s)) whenEntered(s, false);
+  if (s && doc.active === s) { tellFocus(doc, s, 'focus', false, old); tellFocus(doc, s, 'focusin', true, old); if (doc.active === s && isTextField(s)) fieldMoved(s); }
 }
 /** From one document of a tab to another one: `to` gets it, and in it `next` (null = the document itself). */
 function focusGoes(from, to, next, able) {
@@ -81,7 +82,8 @@ function focusGoes(from, to, next, able) {
   for (const f of around) docState(f).active = f;
   to.active = null;
   tellWindow(from, 'blur');
-  for (const f of left) if (connected(f) && docState(f).active !== f) { tellFocus(docState(f), f, 'blur', false); tellFocus(docState(f), f, 'focusout', true); }
+  // (A frame where the user has pressed was not told that it has the focus.)
+  for (const f of left) if (f.toldFocus && connected(f) && docState(f).active !== f) { f.toldFocus = false; tellFocus(docState(f), f, 'blur', false); tellFocus(docState(f), f, 'focusout', true); }
   if (X.focusCount !== turn || !alive_(to)) return false;
   const s = next !== null && connected(next) && able() ? next : null;
   to.active = s; to.lastAt = undefined;
@@ -113,6 +115,28 @@ function switchTab(t) {
   if (a && connected(a)) { tellFocus(from, a, 'blur', false); tellFocus(from, a, 'focusout', true); }
   tellWindow(from, 'blur');
   if (X.focusTab === t) tabFront();
+}
+/** The window of the browser has the keys, or (`false`) something else has them: another program, the line of addresses. What had the focus in the page keeps its place. */
+function windowHas(on) {
+  if (on === !X.away) return;
+  if (on) { X.away = false; tabFront(); return; }
+  const from = focusedDoc(), a = from.active;
+  X.keysDown.clear();
+  for (const k of ['ctrlKey', 'shiftKey', 'altKey', 'metaKey']) held[k] = false;
+  if (a && connected(a)) commitChange(a);
+  X.away = true;
+  hFocus(null, false);
+  if (a && connected(a)) { tellFocus(from, a, 'blur', false); tellFocus(from, a, 'focusout', true); }
+  tellWindow(from, 'blur');
+}
+/** Tab has come back into the page from what is around it: to the first (or, `back`, the last) thing that can have the focus. */
+function comeIn(back) {
+  const d = frontDoc();
+  X.away = false;
+  for (let x = focusedDoc(); x !== d; ) { x.active = null; const f = frameOf(x); if (!f) break; x = docState(f); }
+  d.active = null; d.lastAt = undefined;
+  tellWindow(d, 'focus');
+  if (focusedDoc() === d && !d.active) moveFocus(back ? -1 : 1, true);
 }
 /** The tab in front was closed: `t` is there now. */
 function tabLeft(t) { X.focusTab = t && !t.gone ? t : null; X.focusCount++; tabFront(); }

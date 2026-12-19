@@ -84,6 +84,7 @@ const VENDOR: &str = r#"
     const fresh = el.ownerDocument.activeElement !== el; el.focus();
     // (WebDriver: what is written goes after what is there.)
     if (fresh && el.isContentEditable) el.ownerDocument.getSelection().selectAllChildren(el), el.ownerDocument.getSelection().collapseToEnd();
+    if (fresh && /^(input|textarea)$/.test(el.localName)) { try { if (el.selectionStart !== null) el.setSelectionRange(el.value.length, el.value.length); } catch { /* not a field of text */ } }
     // (WebDriver: a key like Shift stays down until the end of the text.)
     const kept = [];
     for (const c of keys) { key('down', c); if ('\uE008\uE009\uE00A\uE03D'.includes(c)) kept.push(c); else key('up', c); }

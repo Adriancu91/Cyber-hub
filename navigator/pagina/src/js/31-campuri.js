@@ -320,18 +320,19 @@ const selects = (s) => s.local === 'textarea' || SELECTABLE.has(inputType(s));
 const selectionOf = (s) => { const v = s.self.value, n = v.length; if (s.value === undefined && s.selection && s.local === 'textarea') { if (s.selection.of === undefined) s.selection.of = v; else if (s.selection.of !== v) s.selection = [0, 0, 'none']; } const [a, b, d] = s.selection ?? [0, 0, 'none']; return [Math.min(a, n), Math.min(b, n), d ?? 'none']; };
 /** The selection in a field moved: `selectionchange` on the field, once for several changes. */
 function fieldMoved(s) {
-  if (s.moveTold || !connected(s)) return;
+  if (s.moveTold || !connected(s) || !isTextField(s)) return;
   s.moveTold = true;
-  addTimer(() => { s.moveTold = false; if (connected(s)) dispatch(s, s.self, makeEvent(Event, 'selectionchange', { bubbles: true, composed: true })); }, 0, false, []);
+  addTimer(() => { s.moveTold = false; if (connected(s)) dispatch(s, s.self, makeEvent(Event, 'selectionchange', { bubbles: true })); if (connected(s) && rootState(s).host) selectionMoved(); }, 0, false, []);
 }
-function setSelection(s, a, b, dir) {
+/** `quiet` = the user has moved only the place where he writes: nothing is selected, so there is no `select`. */
+function setSelection(s, a, b, dir, quiet = false) {
   s.picks = (s.picks ?? 0) + 1;
   const n = s.self.value.length, end = Math.min(b, n), start = Math.min(a, end), d = dir === 'forward' || dir === 'backward' ? dir : 'none', old = selectionOf(s);
   s.selection = [start, end, d];
   s.selection.of = s.self.value;
   if (old[0] === start && old[1] === end && old[2] === d) return;
   fieldMoved(s);
-  if (s.selectTold) return;
+  if (s.selectTold || (quiet && start === end)) return;
   s.selectTold = true;
   addTimer(() => { s.selectTold = false; dispatch(s, s.self, makeEvent(Event, 'select', { bubbles: true })); }, 0, false, []);
 }
@@ -564,6 +565,8 @@ function chooseOption(s, id, flip) {
   if (!flip) for (const x of all) S(wrap(x)).selected = false;
   o.selected = on; o.dirtySelected = true; s.noneSelected = undefined; X.choices = true;
   showField(s);
+  if (!flip || s.lineFrom === undefined) s.lineFrom = id;
+  s.lineEnd = id;
   if (selectedIds(s).join() !== was) tellChange(s);
 }
 /** A letter goes to the next option that starts with it. */
@@ -583,13 +586,20 @@ function arrowKey(s, key) {
   const up = key === 'ArrowUp' || key === 'ArrowRight', vertical = key === 'ArrowUp' || key === 'ArrowDown';
   if (s.ns !== HTML || isDisabled(s)) return false;
   if (s.local === 'select') {
-    if (!vertical || hAttr(s.id, 'multiple') !== null) return false;
-    const all = optionsOf(s);
-    let i = s.self.selectedIndex;
-    do i += up ? -1 : 1; while (all[i] !== undefined && optionOff(all[i]));
-    if (all[i] === undefined) return true;
-    s.self.selectedIndex = i;
-    tellChange(s);
+    const many = hAttr(s.id, 'multiple') !== null;
+    if (!vertical && (many || displaySize(s) > 1) && !SLIDES.has(key)) return false;
+    const all = optionsOf(s), good = all.map((id, i) => i).filter((i) => !optionOff(all[i])), was = selectedIds(s).join(), end = s.lineEnd !== undefined && all.includes(s.lineEnd) ? all.indexOf(s.lineEnd) : s.self.selectedIndex;
+    if (good.length === 0) return true;
+    const next = key === 'Home' ? good[0] : key === 'End' ? good[good.length - 1] : key === 'PageUp' ? good.findLast((i) => i <= end - 10) ?? good[0] : key === 'PageDown' ? good.find((i) => i >= end + 10) ?? good[good.length - 1]
+      : (up || key === 'ArrowLeft') && key !== 'ArrowRight' ? good.findLast((i) => i < end) : good.find((i) => i > end);
+    if (next === undefined) return true;
+    if (!many) { s.self.selectedIndex = next; s.lineFrom = s.lineEnd = undefined; if (selectedIds(s).join() !== was) tellChange(s); return true; }
+    // With Shift all the lines from where the choosing has begun; with Ctrl only the place moves.
+    if (held.ctrlKey) { s.lineEnd = all[next]; return true; }
+    const from = held.shiftKey ? Math.max(0, all.indexOf(s.lineFrom ?? all[Math.max(0, end)])) : next;
+    for (const [i, id] of all.entries()) { const o = S(wrap(id)); if (!optionOff(id)) { o.selected = i >= Math.min(from, next) && i <= Math.max(from, next); o.dirtySelected = true; } }
+    s.lineFrom = all[from]; s.lineEnd = all[next]; X.choices = true; showField(s);
+    if (selectedIds(s).join() !== was) tellChange(s);
     return true;
   }
   if (s.local !== 'input') return false;
@@ -608,8 +618,18 @@ function arrowKey(s, key) {
   }
   if ((type !== 'range' && !(type === 'number' && vertical)) || hAttr(s.id, 'readonly') !== null) return false;
   const old = s.self.value;
-  if (type === 'number' && (!dispatch(s, s.self, inputEvent(InputEvent, 'beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: 'insertReplacementText' })) || !connected(s) || !docState(s).view)) return true;
-  if (stepOf(s, numericOf(s)) === null) setFieldValue(s, `${numericOf(s).read(old) + (up ? 1 : -1)}`); else stepField(s, 1, up ? 1 : -1);
+  if (type === 'number' && old !== '') { const k = numericOf(s), n = k.read(old), end = up ? highest(s, k) : lowest(s, k); if (end !== null && end !== undefined && (up ? n >= end : n <= end)) return true; }
+  const go = () => { if (stepOf(s, numericOf(s)) === null) setFieldValue(s, `${numericOf(s).read(old) + (up ? 1 : -1)}`); else stepField(s, 1, up ? 1 : -1); };
+  if (type === 'number') {
+    // (The page hears first what it will be, as if it had been typed: many pages let through only digits.)
+    const was = [s.value, s.raw, s.typed, s.badInput, s.selection];
+    go();
+    const next = s.self.value;
+    [s.value, s.raw, s.typed, s.badInput, s.selection] = was;
+    showField(s);
+    if (next === old || !dispatch(s, s.self, inputEvent(InputEvent, 'beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: 'insertText', data: next })) || !connected(s) || !docState(s).view || s.self.value !== old) return true;
+  }
+  go();
   if (s.self.value !== old) tellChange(s);
   return true;
 }
