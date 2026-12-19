@@ -4,8 +4,7 @@
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
 - **C-203 punctul 4 (OS-ul pe SSD) e gata în cod, toți cei trei pași.** Nou (P6-553, `719f66f`): pe disc stau două versiuni; dacă cea nouă nu pornește deloc, pornește singură cea dinainte. O actualizare tăiată de o pană de curent se întoarce și ea la versiunea veche. Probat în QEMU cu zece porniri la rând, pe SATA și NVMe, cu o versiune stricată dinadins.
-- **Ce rămâne cu mâna:** un nucleu care îngheață înainte să citească discul cere o apăsare pe butonul calculatorului; apoi pornește cel vechi.
-- **Bancul discului Kingston** (P6-TUF-118) unit, cu trei cazuri în plus. CI pe `719f66f` (rularea 777) în așteptare la scrierea stării; ultimul CI verde: 774. Rularea de noapte nu pornise.
+- **Ce rămâne cu mâna:** un nucleu care îngheață înainte să citească discul cere o apăsare pe butonul calculatorului; apoi pornește cel vechi. Bancul discului Kingston (P6-TUF-118) e unit, cu trei cazuri în plus. CI pe `719f66f` (rularea 777) în așteptare la scrierea stării; ultimul CI verde: 774. Rularea de noapte nu pornise.
 - **Pe `os-766` și `cand-766a` nu cereți în coadă altă versiune decât cea de pe stick** (actualizarea de acolo e cea veche, nereparată).
 CERERE DE PROBĂ: 950c6d1 = `cand-752b` — **nopțile 4–7 din 7, lista combinată a centrului: DA, e bună**, cu `ceas 90` în loc de 60 (nota ține ~41 min din ceas). Pe rând:
   `ceas 90` / `ore-max 7` / `paznic` / `antrenare punct-513` / `run kronos --model /disk/antrenare/punct-513/model_513_pas_<R>.kgr --examen /usb/antrenare/validare/1/validare_curata.txt --examen /usb/antrenare/validare/2/validare_curata.txt --examen /usb/antrenare/validare/3/validare_curata.txt` / `antrenare copiaza-pachet` /
