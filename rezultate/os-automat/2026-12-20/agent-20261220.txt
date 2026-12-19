@@ -5,3 +5,28 @@
 **Jurnalul** contine doar mesaje informative: placa video primeste aceleasi comenzi in bucla, la cateva sutimi de secunda. Nu apare nicio eroare sau avertisment.
 **Abatere:** testul 6/7 nu s-a terminat inca. Raportul se scrie in /usb/auto/raport-20261219-1929.txt.
 
+2026-12-20 00:19 tura 141
+**Acum ruleaza** lista automata, pasul 6 din 7: un test pe placa video (GPU), planificat la 72.819 pasi, cu loturi de 6. Calculatorul e pornit de aproximativ 4 ore si 50 de minute. Nu exista alte lucrari in asteptare.
+
+**Cifre:** jurnalul nu arata inca pasii facuti, viteza sau pierderile, iar temperatura nu apare nicaieri. Memoria e aproape toata libera: aproximativ 122 GiB liberi, 5,2 GiB folositi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente, doar mesaje obisnuite. Jurnalul repeta aceleasi scrieri catre placa video. Apare des o nota tehnica despre o „fereastra cu Adrian (P6-42)”, care e doar o eticheta din jurnal. Testul nu s-a terminat inca.
+
+2026-12-20 00:30 tura 146
+**Acum ruleaza** lista automata, pasul 6 din 7: un test pe placa video (72819 pasi, lot 6). In jurnal nu apar inca pasul curent, viteza sau pierderile. Nicio lucrare in coada.
+
+**Placa video:** 67 °C, incarcare 100, memorie 72, ceas 1920 MHz (memorie 9501 MHz), in starea de performanta maxima (P0). Consuma 281 W din limita de 290 W.
+
+**Abateri:** placa e incetinita usor (motiv 0x4), dar nu din cauza temperaturii. Nu apar erori sau avertismente, doar notite obisnuite.
+
+**Calculatorul** e pornit de circa 5 ore. Memorie folosita circa 5,2 GB, libera circa 122 GB. Reteaua merge (100 Mb/s).
+
+2026-12-20 00:40 tura 151
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, 72.819 pasi planificati), inca in desfasurare. Calculatorul merge de aproximativ 5 ore si 11 minute. Nu sunt alte lucrari in asteptare.
+
+**Placa video:** lucreaza la maxim (nucleu 100%, memorie 70%), cu nucleul la 1920 MHz si memoria la 9501 MHz. Temperatura e de aproximativ 66,8 °C. Consuma cam 281 W, aproape de limita de 290 W.
+
+**Memoria:** sunt libere aproximativ 122 GB, iar sistemul foloseste cam 5,2 GB.
+
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu este de la temperatura. In randurile noi nu apar inca pasul curent, viteza sau pierderile testului. Reteaua e conectata (100 Mb/s).
+
