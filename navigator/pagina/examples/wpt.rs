@@ -161,6 +161,13 @@ const TYPES: &[(&str, &str)] = &[
     (".js", "text/javascript"), (".mjs", "text/javascript"), (".css", "text/css"), (".txt", "text/plain"), (".png", "image/png"), (".gif", "image/gif"), (".jpg", "image/jpeg"), (".bmp", "image/bmp"), (".json", "application/json"),
 ];
 
+/// `CADRU=1` (with the server): the test is shown in a frame of a page of the same site. Not the measure: only to see what works alone and
+/// does not in a frame, where sites put their sign-in and their payments.
+fn framed() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("CADRU").is_some())
+}
+
 /// Everything comes from the WPT server.
 fn server() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
@@ -390,7 +397,7 @@ fn load_text(url: &str) -> Option<String> {
     // The WPT server gives this file under another name.
     let path = if path == "resources/WebIDLParser.js" { "resources/webidl2/lib/webidl2.js" } else { path };
     if path == "resources/testharnessreport.js" {
-        return Some(REPORT.into());
+        return Some(if framed() { REPORT.replace("(self !== top || opener)", "(self === top || self.frameElement?.id !== '__cadru')").into() } else { REPORT.into() });
     }
     if path == "resources/testdriver-vendor.js" {
         return Some(VENDOR.into());
@@ -560,6 +567,12 @@ fn one(t: &str) {
     } else {
         page_text
     };
+    let (mut xml, mut page_text, mut headers, mut encoding, mut address) = (xml, page_text, headers, encoding, address);
+    if framed() {
+        page_text = format!("<!doctype html><title></title><body style='margin:0'><iframe id=__cadru src='{address}' style='border:0;width:800px;height:600px'></iframe>");
+        (xml, headers, encoding) = (false, Vec::new(), "UTF-8");
+        address = format!("{scheme}://{}/common/blank.html", if scheme == "https" { "web-platform.test:8443" } else { HOST });
+    }
     let mut tree = Arbore::new(!xml);
     tree.world.url = address;
     tree.world.now_ms = Some(now);
