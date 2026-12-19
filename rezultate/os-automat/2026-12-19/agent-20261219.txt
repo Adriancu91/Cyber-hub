@@ -1159,3 +1159,36 @@ Nicio eroare sau avertisment. Testul e încă neterminat.
 
 **Abateri:** nu apar erori sau avertismente. Jurnalul nu arata inca pasii facuti, viteza sau pierderile, iar testul 6/7 nu s-a terminat.
 
+2026-12-19 22:11 tura 81
+**Ruleaza:** lista automata, pasul 6 din 7: testul placii video (72819 pasi, lot 6), pornit de aproximativ 2 h 42 min. Jurnalul nou nu arata pasul curent, viteza sau pierderile.
+
+**Placa video:** 66,6 °C, incarcare 99%, memoria placii la 70%. Ceasuri: nucleu 1920 MHz, memorie 9501 MHz, in regim maxim (P0).
+
+**Putere:** 281 W din limita de 290 W. Placa raporteaza o incetinire cu codul 0x4, care nu e de la caldura; probabil vine de la apropierea de limita de putere.
+
+**Memoria calculatorului:** 5,2 GiB folositi, 122,5 GiB liberi.
+
+**Abateri:** nicio eroare sau avertisment. Reteaua e conectata (100 Mb/s), iar in /usb/lucrari nu e nicio lucrare.
+
+2026-12-19 22:22 tura 86
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video: 72.819 pasi, lot 6. Nicio lucrare separata. Calculatorul e pornit de aproximativ 2 ore si 53 de minute.
+
+**Placa video:** 66,7 °C, incarcare 100%, memoria placii folosita 71%. Ceasurile sunt 1920 MHz (nucleu) si 9501 MHz (memorie), la performanta maxima (P0). Consuma 280,6 W din limita de 290 W.
+
+**Incetinire:** placa raporteaza un motiv de incetinire (cod 0x4), dar nu din cauza temperaturii. Toate valorile s-au citit fara blocaje.
+
+**Memorie si retea:** memoria calculatorului e folosita aproximativ 5,2 GB, cu peste 122 GB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare sau avertisment. Jurnalul nu arata inca viteza si pierderile testului. Apar doar note repetate: „soneria canalului de lucru: scriere fara recitire” si „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+
+2026-12-19 22:33 tura 91
+**Ce ruleaza:** lista automata e la testul 6 din 7, un test de placa video cu 72819 pasi planificati. Calculatorul e pornit de aproximativ 3 ore si 4 minute.
+
+**Placa video:** lucreaza la 100%, cu temperatura de 67 °C. Consuma 281 W din limita de 290 W. Ceasurile sunt la 1905 MHz (nucleul) si 9501 MHz (memoria).
+
+**Abateri:** placa raporteaza o incetinire, dar nu din cauza caldurii. Consumul e aproape de limita de putere. Nu apar erori sau avertismente.
+
+**Lipsesc din jurnal:** pasii facuti, viteza si pierderile testului, asa ca nu se vede inca cat a avansat.
+
+**Memoria calculatorului:** se folosesc cam 5,2 GB si sunt libere aproximativ 122 GB. Reteaua merge (100 Mb/s).
+
