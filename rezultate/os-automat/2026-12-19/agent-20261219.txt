@@ -792,3 +792,31 @@ Nu apar erori sau avertismente, iar testul e inca in desfasurare.
 
 **Abateri:** nu exista erori sau avertismente. Jurnalul nu arata pasul curent, viteza sau pierderile pentru testul in lucru.
 
+2026-12-19 14:34 tura 77
+**Ruleaza acum** testul automat 6 din 7 pe placa video (test-placa, configurat pentru 72.819 pasi). Jurnalul nu arata inca pasii facuti, viteza sau pierderile.
+
+**Placa video:** 67 °C, incarcare 100%, nucleu la 1920 MHz, memorie video la 9501 MHz, la performanta maxima.
+
+**Putere:** placa consuma 282 W din limita de 290 W. Exista un motiv de incetinire activ, dar nu e de la temperatura; probabil e limita de putere.
+
+**Calculatorul:** pornit de aproximativ 2 ore si 20 de minute. Foloseste 5,2 GB de memorie si mai are liberi circa 122 GB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nu sunt erori sau avertismente. Toate valorile placii s-au citit fara probleme. Testul 7 din 7 inca nu a pornit.
+
+2026-12-19 14:45 tura 82
+- **Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video care are de facut 72.819 pasi. Jurnalul nu arata la ce pas a ajuns.
+- **Calculatorul:** pornit de aproximativ 2 ore si 31 de minute. Memoria e ocupata cam 5,2 GB, iar libere sunt circa 122 GB.
+- **Reteaua:** functioneaza la 100 Mb/s.
+- **Lipsesc din date:** viteza, pierderile si temperatura.
+- **Jurnalul:** contine doar scrieri repetate in registrele placii video si notite despre fereastra de lucru cu tine (P6-42). Nu apar erori sau avertismente.
+- **Abateri:** niciuna. Testul este inca in desfasurare.
+
+2026-12-19 14:55 tura 87
+**Acum ruleaza:** pasul 6 din 7 al listei automate, testul pe placa video (lot 6, 72819 pasi planificati). Jurnalul nou nu arata inca pasi facuti, viteza sau pierderi.
+
+**Placa video:** 67 °C, lucreaza la maximum (nucleu 100%, memorie 69%, ceas 1920 MHz). Consuma 282 W din limita de 290 W. E usor franata de limita de putere, nu de caldura.
+
+**Calculatorul:** pornit de aproximativ 2 ore si 41 de minute. Memorie folosita circa 5,2 GB, libera circa 122 GB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment.
+
