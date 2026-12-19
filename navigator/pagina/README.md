@@ -177,6 +177,9 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **Cititorul de ecran** (nou): `Page::heard(element, adânc)` dă pagina așa cum trebuie spusă unui om care nu vede: rolul (`button`, `heading`, `link`…), numele, descrierea, stările (`checked`, `expanded`, `level`, `posinset` / `setsize` = „3 din 7”, `value`, `disabled`…), părintele și copiii. `heard(None, true)` = toată pagina, în ordinea citirii; `heard(Some(nod), false)` = un singur lucru (la schimbarea focusului). Se socotește din nou la fiecare apel: nu-l chema la fiecare cadru. Din `computed_style` folosește `display`, `visibility`, `content-visibility`, `list-style-type`, `text-transform`, iar din `pseudo_style` `content`, `display` și numărătorile CSS.
 - **Ce spune pagina singură** (nou): `Page::news()` dă mesajele noi („salvat”, o eroare, un mesaj pe chat), cu `true` dacă trebuie spuse pe loc. Îl chemi înaintea fiecărui cadru, dar numai cât ascultă cineva: primul apel pornește urmărirea.
 - Aceleași nume și roluri folosesc și la altceva: uneltele care apasă „butonul Trimite” după nume, căutarea în pagină după titluri.
+- **Numere, bani și date în limba paginii** (schimbat): `Intl` citește `src/cldr.txt` (478 KB, în fișierul construit), numai când o pagină cere limba. Româna, engleza, germana, franceza, spaniola, italiana, maghiara; celelalte ies în română.
+- **`Origin-Agent-Cluster`**: vine prin `page_headers`, ca restul antetelor; nimic nou de scris.
+- **Corpul unui răspuns** (`text()`, `json()`) vine acum într-o sarcină a lui: dacă rulezi câte o sarcină pe cadru, rulează-le pe toate cele scadente (`run_timer` până dă `false` sau `next_timer` e mai mare ca 0).
 - Uneltele noastre: `AUDE=1 cargo run --release --example pagina -- pagina.html` scrie arborele auzit.
 
 ## Construire și teste

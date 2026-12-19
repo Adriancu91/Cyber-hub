@@ -372,8 +372,8 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
     S(s.frame).api.remember(e.state);
     d.restored = !f.reload;
   } else record(s, first || f.replace || (address === S(S(old).api.document).url && !f.script && f.method === 'GET' && sameOrigin(f.by, S(S(old).api.document))), address, doc, { text: f.text ?? undefined, type: f.contentType ?? undefined, by: f.by, script: f.script });
-  if (answer) { d.referrer = answer.referrer ?? ''; d.policy = headerPolicy(headerOf(answer.headers, 'referrer-policy')); d.modified = headerOf(answer.headers, 'last-modified'); d.refresh = headerOf(answer.headers, 'refresh'); d.keyed = ownCluster(d, headerOf(answer.headers, 'origin-agent-cluster'), win.isSecureContext && /^(?:https:|http:\/\/(?:localhost|127\.|\[::1\]))/.test(address)); }
-  else { d.keyed = ownCluster(d, null, false); d.policy = policyOf(from); d.referrer = referrerText(referrerUrl(f.by), f.policy || policyOf(f.by), hUrlParse(/^https?:/.test(address) ? address : referrerUrl(f.by), null) ?? []) ?? ''; }
+  if (answer) { d.referrer = answer.referrer ?? ''; d.policy = headerPolicy(headerOf(answer.headers, 'referrer-policy')); d.modified = headerOf(answer.headers, 'last-modified'); d.refresh = headerOf(answer.headers, 'refresh'); d.keyed = ownCluster(d, s.frame, headerOf(answer.headers, 'origin-agent-cluster'), win.isSecureContext && /^(?:https:|http:\/\/(?:localhost|127\.|\[::1\]))/.test(address)); }
+  else { d.keyed = ownCluster(d, s.frame, null, false); d.policy = policyOf(from); d.referrer = referrerText(referrerUrl(f.by), f.policy || policyOf(f.by), hUrlParse(/^https?:/.test(address) ? address : referrerUrl(f.by), null) ?? []) ?? ''; }
   d.cspBox = cspBox;
   s.entry.origin = originText(d); s.entry.policy = d.policy;
   if (oldEntry !== null && s.entry !== oldEntry && s.entry.key === oldEntry.key && oldEntry.origin !== s.entry.origin) s.entry.key = undefined;

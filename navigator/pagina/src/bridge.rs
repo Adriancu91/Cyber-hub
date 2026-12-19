@@ -1355,7 +1355,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::full => match text(a, 0) {
                 "can" => V::Bool(p.can_fullscreen()),
-                "cldr" => include_str!("cldr.txt").lines().find_map(|l| l.strip_prefix(text(a, 1))?.strip_prefix('\t')).map_or(V::Null, s),
+                "cldr" => cldr(text(a, 1)),
                 "show" => {
                     p.set_fullscreen(node(a, 1), !flag(a, 2));
                     V::Undefined
@@ -3112,6 +3112,12 @@ impl<P: Pagina + 'static> Page<P> {
             _ => None,
         }
     }
+}
+
+/// What is known of a language, for `Intl` (85-intl.js). Apart, or it would slow down every call that passes by it.
+#[inline(never)]
+fn cldr(language: &str) -> V {
+    include_str!("cldr.txt").lines().find_map(|l| l.strip_prefix(language)?.strip_prefix('\t')).map_or(V::Null, s)
 }
 
 /// The whole prelude as one script.

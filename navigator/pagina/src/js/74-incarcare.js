@@ -559,10 +559,11 @@ function filesIn(id) { for (const x of [...(hKind(id) === ELEMENT && ['img', 'au
 /** The parser or a script has put an element with a file of its own into the page. */
 function fileArrived(s, byParser = false) { if (s.local === 'link') linkChanged(s, byParser); else if (s.local === 'img') { if (!s.image) imageChanged(s); } else { if (s.local === 'video' || s.local === 'input' || s.local === 'image') otherPicture(s); if (MEDIA_NAMES.has(s.local)) mediaCame(s); } }
 /** `Origin-Agent-Cluster: ?1`: this origin wants to be apart from the others of its site (`document.domain` does nothing). The first page of an
- *  origin decides for all of them, as long as the tab lives. */
-function ownCluster(d, header, secure) {
-  const origin = originText(d), asked = secure && /^\s*\?1\s*(?:;|$)/.test(header ?? ''), known = (X.clusters ??= new Map());
-  if (origin === 'null') return false;
+ *  origin decides for all of them, as long as the tab lives (with those it has opened). */
+function ownCluster(d, w, header, secure) {
+  // (A tab opened without a way back to this one decides for itself.)
+  const origin = `${(w && S(w) && tabOf(w)?.group) ?? 0} ${originText(d)}`, asked = secure && /^\s*\?1\s*(?:;|$)/.test(header ?? ''), known = (X.clusters ??= new Map());
+  if (origin.endsWith(' null')) return false;
   if (!known.has(origin)) known.set(origin, asked);
   return known.get(origin);
 }
@@ -573,7 +574,7 @@ function pageHeaders() {
   s.charset = hPageEncoding();
   s.noStore = /(?:^|,)\s*no-store\s*(?:,|$)/i.test(headerOf(headers, 'cache-control') ?? '');
   s.policy = headerPolicy(headerOf(headers, 'referrer-policy')); s.modified = headerOf(headers, 'last-modified'); s.refresh = headerOf(headers, 'refresh');
-  s.keyed = ownCluster(s, headerOf(headers, 'origin-agent-cluster'), win.isSecureContext);
+  s.keyed = ownCluster(s, win, headerOf(headers, 'origin-agent-cluster'), win.isSecureContext);
   s.endpoints = endpointsIn(headers, s.url);
   s.sumRules = sumRulesIn(headers);
   s.coop = openerPolicy(headers, s.url);
