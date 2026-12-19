@@ -224,8 +224,8 @@ if (!frame?.worker && S(win).api.secure()) {
         S(this);
         const d = start(options);
         return ends(d.signal, (async () => {
-          if (d.publicKey !== undefined && passkeyKit?.get) return passkeyKit.get(d);
           const mine = !!d.password || d.federated !== undefined, others = OTHERS.filter((k) => d[k] !== undefined).length;
+          if (others === 1 && !mine && d.publicKey !== undefined && passkeyKit?.get) return passkeyKit.get(d);
           if (others > 0 || !mine) fail('NotSupportedError', 'Nothing of this kind is kept here');
           own();
           const silent = d.mediation === 'silent';

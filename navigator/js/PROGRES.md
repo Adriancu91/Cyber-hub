@@ -4,8 +4,8 @@ Măsura: `navigator/CLAUDE.md` §5 — test262 `e4a5a93b`, `test/language` + `te
 Comanda: `cargo run --release --example test262 -- <copia test262>` (din `navigator/js/`).
 
 ## Ultima măsurătoare
-2026-12-18 · **48 954 / 48 974 = 100,0 %** · language 23 959 / 23 979 (99,9 %) · built-ins 23 909 / 23 909 (100,0 %) · annexB 1 086 / 1 086 (100,0 %)
-(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou în sesiunea 28; motorul nu s-a schimbat de la sesiunea 25; măsurătoarea întreagă ~5–7 min pe 2 nuclee)
+2026-12-19 · **48 954 / 48 974 = 100,0 %** · language 23 959 / 23 979 (99,9 %) · built-ins 23 909 / 23 909 (100,0 %) · annexB 1 086 / 1 086 (100,0 %)
+(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou în sesiunea 29, după o schimbare mică în motor: cine e „acasă” când cheamă uneltele legăturii; măsurătoarea întreagă ~5–7 min pe 2 nuclee)
 (ce lipsește, 20 de teste: toate cer decoratorii `@nume`, o propunere care nu e în standard)
 Separat, nenumărat: `test/intl402/Temporal` 204 / 2 066 — cele picate cer `Intl` sau alte calendare; dintre cele care țin doar de fusuri pică unul, unde baza IANA 2026f spune altceva decât testul (`CST6CDT`).
 
@@ -120,3 +120,4 @@ Testul vechi de viteză (`--example viteza`, fixat la J4): 1 342 → ≈ 600–8
 | 2026-12-18 | N3b: B6, părțile 72–77 (workerii, stilurile ca numere, întrebările despre ecran, calculele și culorile din CSS, tastele și scrisul); motorul neschimbat — sesiunea 26 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-18 | N3b: B6, părțile 78–85 (ce dă omul paginii: fișiere, răspunsuri, alegeri, tipărire; mouse-ul și tastele în câmpuri; avize, fereastra mică a filmelor; ghicitul codificării; editoare și piese de site-uri adevărate); motorul neschimbat — sesiunea 27 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-19 | N3b: B6, părțile 86–90 (ce aude un om care nu vede; piese și biblioteci adevărate față de Chromium; `Intl` peste datele CLDR; cadrele cu `Origin-Agent-Cluster`); motorul neschimbat — sesiunea 28 | 48 954 / 48 974 | 100,0 % |
+| 2026-12-19 | N3b: B6, părțile 91–94 (`Cross-Origin-Embedder-Policy` și rapoartele, `document.write` / `document.open`, chei de acces, paginile din cadre); în motor: uneltele legăturii și funcțiile gazdei rulează în tărâmul care le cheamă, deci erorile, listele și octeții lor sunt ai acelui tărâm — sesiunea 29 | 48 954 / 48 974 | 100,0 % |
