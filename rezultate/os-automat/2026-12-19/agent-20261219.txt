@@ -440,3 +440,36 @@ Datele nu contin viteza, pierderea sau temperatura.
 
 **Erori:** nu apar erori si nici avertismente. Reteaua e conectata (100 Mb/s).
 
+2026-12-19 08:40 tura 111
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, planificat pentru 72.819 pasi). Raportul se scrie in /usb/auto/raport-20261219-0449.txt. Nu exista alte lucrari pornite.
+
+**Calculatorul:** merge de circa 3 ore si 52 de minute. Memorie libera: aproximativ 122 GiB. Folosita: aproximativ 5,2 GiB.
+
+**Reteaua:** conectata la 100 Mb/s. S-au trimis 11.527 de pachete si s-au primit 26.995.
+
+**Jurnalul:** contine doar mesaje obisnuite de la placa video, aceleasi scrieri repetate cam la fiecare 20 ms. Nu apar erori sau avertismente.
+
+**Lipsesc din date:** pasul la care a ajuns testul, viteza, pierderile si temperatura. Nu pot spune cat mai are pana termina.
+
+2026-12-19 08:51 tura 116
+**Ruleaza:** lista automata, pasul 6 din 7: testul placii video, programat pentru 72.819 pasi. Randurile noi nu arata cati pasi s-au facut, viteza sau pierderile. Nu e nicio lucrare in coada.
+
+**Placa video:** 66 °C, lucreaza la 100%, memoria ei e ocupata 73%. Ceasul nucleului e 1935 MHz, al memoriei 9501 MHz.
+
+**Putere:** placa consuma 281 W din limita de 290 W. Din acest motiv e franata putin (limita de putere, nu de temperatura).
+
+**Calculator:** pornit de aproximativ 4 ore. Memorie folosita 5,2 GB, libera 122,5 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment in randurile noi.
+
+2026-12-19 09:01 tura 121
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test-placa, 72.819 pasi, lot 6). Raportul se scrie in /usb/auto/raport-20261219-0449.txt. Nu e nicio lucrare separata in /usb/lucrari.
+
+**Placa video:** 66 °C, nucleul la 1920 MHz si incarcat 100%, memoria la 9501 MHz si incarcata 72%. Consuma 281 W din limita de 290 W.
+
+**Abatere:** placa raporteaza o incetinire cu codul 0x04, care nu e de la temperatura. Probabil vine de la puterea aproape de limita.
+
+**Pasi, viteza, pierderi:** jurnalul nou nu are inca aceste cifre pentru testul curent.
+
+**Calculatorul:** porneste de 4 ore si 13 minute. Are libera 122,5 GiB de memorie si foloseste 5,2 GiB. Reteaua merge la 100 Mb/s. Nu apar erori sau avertismente.
+
