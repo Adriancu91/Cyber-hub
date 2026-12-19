@@ -558,6 +558,14 @@ const sheetDecode = (b, label, or = 'UTF-8') => {
 function filesIn(id) { for (const x of [...(hKind(id) === ELEMENT && ['img', 'audio', 'video'].includes(hName(id)[2]) ? [id] : []), ...hByTags(id, 'img audio video')]) fileArrived(S(wrap(x))); }
 /** The parser or a script has put an element with a file of its own into the page. */
 function fileArrived(s, byParser = false) { if (s.local === 'link') linkChanged(s, byParser); else if (s.local === 'img') { if (!s.image) imageChanged(s); } else { if (s.local === 'video' || s.local === 'input' || s.local === 'image') otherPicture(s); if (MEDIA_NAMES.has(s.local)) mediaCame(s); } }
+/** `Origin-Agent-Cluster: ?1`: this origin wants to be apart from the others of its site (`document.domain` does nothing). The first page of an
+ *  origin decides for all of them, as long as the tab lives. */
+function ownCluster(d, header, secure) {
+  const origin = originText(d), asked = secure && /^\s*\?1\s*(?:;|$)/.test(header ?? ''), known = (X.clusters ??= new Map());
+  if (origin === 'null') return false;
+  if (!known.has(origin)) known.set(origin, asked);
+  return known.get(origin);
+}
 /** The headers of the page itself. */
 function pageHeaders() {
   const s = S(document);
@@ -565,7 +573,7 @@ function pageHeaders() {
   s.charset = hPageEncoding();
   s.noStore = /(?:^|,)\s*no-store\s*(?:,|$)/i.test(headerOf(headers, 'cache-control') ?? '');
   s.policy = headerPolicy(headerOf(headers, 'referrer-policy')); s.modified = headerOf(headers, 'last-modified'); s.refresh = headerOf(headers, 'refresh');
-  s.keyed = /^\s*\?1\s*(?:;|$)/.test(headerOf(headers, 'origin-agent-cluster') ?? '') && /^https:/.test(s.url);
+  s.keyed = ownCluster(s, headerOf(headers, 'origin-agent-cluster'), win.isSecureContext);
   s.endpoints = endpointsIn(headers, s.url);
   s.sumRules = sumRulesIn(headers);
   s.coop = openerPolicy(headers, s.url);

@@ -643,13 +643,13 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     postMessage(message, target, transfer) {
       if (arguments.length < 1) few(1, arguments.length);
       if (arguments.length > 2 && transfer !== undefined && (typeof transfer !== 'object' || transfer === null || typeof transfer[Symbol.iterator] !== 'function')) throw new TypeError('The list of transferred values is not a sequence');
-      const from = caller(), m = cloneMessage(message, typeof target === 'object' && target !== null ? target : transfer), origin = originText(S(S(from).api.document)), sender = originOf(S(S(from).api.document));
+      const from = caller(), cluster = clusterOf(S(S(from).api.document)), m = cloneMessage(message, typeof target === 'object' && target !== null ? target : transfer), origin = originText(S(S(from).api.document)), sender = originOf(S(S(from).api.document));
       const to = typeof target === 'object' && target !== null ? target.targetOrigin ?? '/' : target === undefined ? '/' : str(target);
       if (to !== '*' && to !== '/' && hResolve('/', to) === null) fail('SyntaxError', `'${to}' is not an origin`);
       addTimer(() => {
         const here = originText(S(document));
         if (to === '/' ? here !== origin : to !== '*' && (hResolve('/', to) ?? '').replace(/\/$/, '') !== here) return;
-        const { data, ports, failed } = receiveMessage(m);
+        const { data, ports, failed } = receiveMessage(m, cluster !== clusterOf(S(document)));
         const e = messageEvent(failed ? 'messageerror' : 'message', { data, ports, origin, source: windowSeenBy(S(document), from) });
         S(e).from = sender;
         dispatch(S(win), win, e);

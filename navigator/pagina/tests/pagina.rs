@@ -2766,3 +2766,17 @@ fn the_page_read_aloud() {
         assert_eq!(p.news(), []);
     });
 }
+
+/// What the body of an answer says comes in a task of its own; a frame with `Origin-Agent-Cluster` opens; three commands are three steps back.
+#[test]
+fn answers_frames_and_steps_back() {
+    run(|| {
+        let mut p = open(
+            "<textarea id=t>abc</textarea><details><summary>s</summary><p id=q>x</p></details><script>\
+             (async () => { const r = new Response('a'); const l = []; const a = r.text().then(() => l.push('text')); for (let i = 0; i < 20; i++) await 0; l.push('alte'); await a; console.log(l.join());\
+             t.focus(); for (const x of ['1', '2', '**3**']) { t.setSelectionRange(0, 0); document.execCommand('insertText', false, x); } document.execCommand('undo'); console.log(t.value); document.execCommand('undo'); console.log(t.value);\
+             const a1 = document.createElement('a'); a1.href = 'x'; const u = a1.href; const b = document.createElement('base'); b.href = 'https://alt.ro/y/'; document.head.append(b); console.log(a1.href); b.remove(); console.log(a1.href === u) })()</script>",
+        );
+        assert_eq!(lines(&mut p), ["alte,text", "21abc", "1abc", "https://alt.ro/y/x", "true"]);
+    });
+}

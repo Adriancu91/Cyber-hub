@@ -372,8 +372,8 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
     S(s.frame).api.remember(e.state);
     d.restored = !f.reload;
   } else record(s, first || f.replace || (address === S(S(old).api.document).url && !f.script && f.method === 'GET' && sameOrigin(f.by, S(S(old).api.document))), address, doc, { text: f.text ?? undefined, type: f.contentType ?? undefined, by: f.by, script: f.script });
-  if (answer) { d.referrer = answer.referrer ?? ''; d.policy = headerPolicy(headerOf(answer.headers, 'referrer-policy')); d.modified = headerOf(answer.headers, 'last-modified'); d.refresh = headerOf(answer.headers, 'refresh'); d.keyed = /^\s*\?1\s*(?:;|$)/.test(headerOf(answer.headers, 'origin-agent-cluster') ?? '') && S(s.frame).api.document.defaultView.isSecureContext; }
-  else { d.policy = policyOf(from); d.referrer = referrerText(referrerUrl(f.by), f.policy || policyOf(f.by), hUrlParse(/^https?:/.test(address) ? address : referrerUrl(f.by), null) ?? []) ?? ''; }
+  if (answer) { d.referrer = answer.referrer ?? ''; d.policy = headerPolicy(headerOf(answer.headers, 'referrer-policy')); d.modified = headerOf(answer.headers, 'last-modified'); d.refresh = headerOf(answer.headers, 'refresh'); d.keyed = ownCluster(d, headerOf(answer.headers, 'origin-agent-cluster'), win.isSecureContext && /^(?:https:|http:\/\/(?:localhost|127\.|\[::1\]))/.test(address)); }
+  else { d.keyed = ownCluster(d, null, false); d.policy = policyOf(from); d.referrer = referrerText(referrerUrl(f.by), f.policy || policyOf(f.by), hUrlParse(/^https?:/.test(address) ? address : referrerUrl(f.by), null) ?? []) ?? ''; }
   d.cspBox = cspBox;
   s.entry.origin = originText(d); s.entry.policy = d.policy;
   if (oldEntry !== null && s.entry !== oldEntry && s.entry.key === oldEntry.key && oldEntry.origin !== s.entry.origin) s.entry.key = undefined;
@@ -632,7 +632,7 @@ function structuredClone(value, stored = false, seen = new Map()) {
       case '[object Set]': { const c = keep(new Set()); for (const x of [...v]) c.add(copy(x, depth + 1)); return c; }
       case '[object ArrayBuffer]': if (v.detached) bad('A buffer that was given away'); { const c = keep(v.resizable ? new ArrayBuffer(v.byteLength, { maxByteLength: v.maxByteLength }) : new ArrayBuffer(v.byteLength)); new Uint8Array(c).set(new Uint8Array(v)); return c; } // (`slice` would make it in the window it comes from.)
       case '[object SharedArrayBuffer]': return bad('Shared memory');
-      case '[object WebAssembly.Module]': { const c = stored ? null : newRealm.wasm(v); return c === null ? bad('A module of WebAssembly') : keep(c); }
+      case '[object WebAssembly.Module]': { const c = stored || farApart ? null : newRealm.wasm(v); return c === null ? bad('A module of WebAssembly') : keep(c); }
       case '[object DataView]': return keep(new win.DataView(copy(v.buffer, depth + 1), v.byteOffset, v.byteLength));
       case '[object Promise]': case '[object WeakMap]': case '[object WeakSet]': case '[object WeakRef]': case '[object Generator]': return bad(tag);
     }
@@ -679,10 +679,14 @@ function sendPort(p) {
 }
 /** The message as the scripts of this window (or worker) get it. */
 let landing = false;
-function receiveMessage({ data, ports, streams = [], drawn = [] }) {
+/** Pages that may never touch one another (another site, or an origin that wants to be apart) do not share modules of WebAssembly. */
+const clusterOf = (d) => { const o = originOf(d), t = originText(d); return t === 'null' ? o : d.keyed ? `${t} apart` : siteText(t); };
+let farApart = false;
+function receiveMessage({ data, ports, streams = [], drawn = [] }, foreign = false) {
+  farApart = foreign;
   const mine = ports.map(landPort), flows = streams.map((s) => [s.from, landStream(s)]).concat(drawn.map((d) => [d.from, canvasKit().land(d.state)]));
   landing = true;
-  try { return { data: structuredClone(data, false, new Map([...ports.map((c, i) => [c.from, mine[i]]), ...flows])), ports: mine }; } catch { return { data: null, ports: [], failed: true }; } finally { landing = false; }
+  try { return { data: structuredClone(data, false, new Map([...ports.map((c, i) => [c.from, mine[i]]), ...flows])), ports: mine }; } catch { return { data: null, ports: [], failed: true }; } finally { landing = farApart = false; }
 }
 /** A port of this window in the place of one that was sent. */
 function landPort(carrier) {
