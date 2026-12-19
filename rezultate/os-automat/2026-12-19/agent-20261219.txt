@@ -927,3 +927,30 @@ Nicio eroare sau avertisment. Testul e încă neterminat.
 - **Memorie:** aproximativ 122 GB libera si 5,2 GB folosita. Reteaua merge la 100 Mb/s.
 - **Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Jurnalul repeta nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
 
+2026-12-19 17:14 tura 152
+**Ce ruleaza:** lista automata e la testul 6 din 7, un test pe placa video planificat pentru 72.819 pasi. Raportul se scrie in /usb/auto/raport-20261219-1214.txt. Nu exista alte lucrari pornite.
+
+**Cifre:** calculatorul e pornit de aproximativ 5 ore. Memoria folosita e de circa 5,2 GB, iar libera de circa 122 GB. Reteaua e conectata la 100 Mb/s (16.567 pachete trimise, 33.715 primite).
+
+**Jurnal:** placa video primeste aceleasi comenzi de lucru, care se repeta la cateva sutimi de secunda. Toate randurile sunt informative, fara erori sau avertismente.
+
+**Lipsesc:** jurnalul nu arata cati pasi s-au facut, viteza, pierderile sau temperatura, deci progresul testului nu se poate confirma. Testul nu e terminat.
+
+2026-12-19 17:24 tura 157
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, programat pentru 72.819 pasi). Calculatorul e pornit de circa 5 ore si 10 minute. Nu e nicio alta lucrare in asteptare.
+
+**Placa video:** 67 °C, incarcata 100%, memoria ei folosita 72%. Consuma circa 280 W din limita de 290 W, la 1.920 MHz.
+
+**Memoria calculatorului:** 5,2 GB folositi, circa 122,5 GB liberi. Reteaua merge (100 Mb/s).
+
+**Abateri:** nu apar erori sau avertismente. Placa e usor franata (cod 0x4), dar nu din cauza caldurii, probabil pentru ca e aproape de limita de putere. Randurile noi nu arata pasul curent, viteza sau pierderile.
+
+2026-12-19 17:35 tura 162
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, cu 72.819 pasi planificati). In jurnal nu apar inca pasul curent, viteza sau pierderile, deci nu se vede cat a avansat.
+
+**Placa video:** lucreaza la 100%, memoria ei e folosita 73%, iar temperatura e 67 °C. Consuma 281 W din limita de 290 W.
+
+**Calculatorul:** merge de aproximativ 5 ore si 21 de minute. Foloseste circa 5,2 GB de memorie si mai are libera circa 122 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Placa raporteaza un motiv de incetinire (codul 0x4), dar nu este din cauza temperaturii.
+
