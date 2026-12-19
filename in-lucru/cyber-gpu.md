@@ -1,1 +1,1 @@
-liber · terminat 2026-12-19 12:09 (sesiunea 474) · următorul pas: CI pe `58ff1f0`; verdictul pe noaptea 5 din 7 (o pornește centrul)
+ocupat · început 2026-12-19 21:06 · sarcina: verdictul nopții 5 din 7 (cand-752b, sesiunea 475) · estimat gata: 22:21
