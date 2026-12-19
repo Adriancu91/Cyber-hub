@@ -5,3 +5,4 @@ Q-1 · GATA 11:23 · antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 
 Q-2 · PORNIT 11:28 · cand-766a
 Q-2 · GATA 11:45 · EXAMEN: bpb 1.0762 (mai mic = mai bine); REZULTAT: 1 rulate, 0 refuzate, 984 s; teste pe placa pornite: 1
 Q-3 · PORNIT 19:29 · cand-766a
+Q-3 · GATA 01:48 · antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 cu arena in VRAM: pierderea porneste de la ln V si ; REZULTAT: 7 rulate, 0 refuzate, 22765 s; teste p
