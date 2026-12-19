@@ -1355,6 +1355,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::full => match text(a, 0) {
                 "can" => V::Bool(p.can_fullscreen()),
+                "cldr" => include_str!("cldr.txt").lines().find_map(|l| l.strip_prefix(text(a, 1))?.strip_prefix('\t')).map_or(V::Null, s),
                 "show" => {
                     p.set_fullscreen(node(a, 1), !flag(a, 2));
                     V::Undefined

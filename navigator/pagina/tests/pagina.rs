@@ -276,13 +276,17 @@ fn romanian_numbers_and_dates() {
             console.log(new Intl.RelativeTimeFormat('ro', { numeric: 'auto' }).format(-1, 'day'), new Intl.RelativeTimeFormat('ro').format(25, 'days'), new Intl.PluralRules('ro').select(20));
             console.log(['țap', 'zid', 'tare', 'șase', 'sare', 'ăla', 'azi', 'Ana'].sort(new Intl.Collator('ro').compare).join(), 'a10'.localeCompare('a9', 'ro', { numeric: true }));
             console.log(new Intl.ListFormat('ro').format(['unu', 'doi', 'trei']), [...new Intl.Segmenter().segment('e\\u0301👨‍👩‍👧a')].length);
+            // (A plain space before PM, as in the other browsers.)
+            console.log(new Intl.DurationFormat('ro', { style: 'long' }).format({ hours: 1, minutes: 30 }), new Intl.DurationFormat('ro', { style: 'digital' }).format({ hours: 1, minutes: 5, seconds: 9 }), new Intl.DateTimeFormat('ro', { ...z, day: 'numeric', month: 'long', year: 'numeric' }).formatRange(d, +d + 2 * 864e5));
+            console.log(new Intl.NumberFormat('ro', { style: 'unit', unit: 'kilometer-per-hour', unitDisplay: 'long' }).format(25), new Intl.DisplayNames('ro', { type: 'region' }).of('TR'), new Intl.NumberFormat('de', { style: 'currency', currency: 'EUR' }).format(1234.5));
             try { new Intl.NumberFormat('ro', { style: 'currency' }) } catch (e) { console.log(e.name) } try { Intl.getCanonicalLocales('x_y') } catch (e) { console.log(e.name) }</script>",
         );
         assert_eq!(
             lines(&mut p),
             [
-                "1.234.567,891 12,6\u{a0}% 1.01", "1.999,50\u{a0}RON -$1,999.50", "1.2M 7,00", "05.12.2026, 21:07:09", "sâmbătă, 5 decembrie 2026", "Dec 5, 2026, 9:07\u{202f}PM", "5 decembrie 5",
-                "ieri peste 25 de zile other", "Ana,azi,ăla,sare,șase,tare,țap,zid 1", "unu, doi și trei 3", "TypeError", "RangeError"
+                "1.234.567,891 12,6\u{a0}% 1.01", "1.999,50\u{a0}RON -$1,999.50", "1.2M 7,00", "05.12.2026, 21:07:09", "sâmbătă, 5 decembrie 2026", "Dec 5, 2026, 9:07 PM", "5 decembrie 5",
+                "ieri peste 25 de zile other", "Ana,azi,ăla,sare,șase,tare,țap,zid 1", "unu, doi și trei 3",
+                "1 oră și 30 de minute 1:05:09 5–7 decembrie 2026", "25 de kilometri pe oră Turcia 1.234,50\u{a0}€", "TypeError", "RangeError"
             ]
         );
     });
