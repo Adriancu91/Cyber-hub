@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-19 12:16 (ceasul OS-ului) · tura 2 · fara abateri noi
+**Actualizat:** 2026-12-19 12:18 (ceasul OS-ului) · tura 3 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-19 12:14; urmatorul la abatere sau la ~10 min)
 **Ce ruleaza:** lista automata e la pasul 3 din 7. Programul kronos verifica modelul salvat la pasul 66472 (punctul 513) pe 3 seturi de validare. Nu exista inca rezultate, deci nu avem viteza sau pierderi.
@@ -17,17 +17,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 161.05 s
+pornit de 284.89 s
 $ mem
-memorie: libera 130242 MiB, folosita 517068 KiB (heap 26822 / 31808 KiB)
+memorie: libera 130242 MiB, folosita 517068 KiB (heap 26823 / 31808 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 396, primite 599
+  pachete trimise 484, primite 880
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000017, RDT 00000016, TDH 0000000c, TDT 0000000c (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000010, RDT 0000000f, TDH 00000004, TDT 00000004 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261219-1214.txt); ultimul rand pornit: [3/7] run kronos --model /disk/antrenare/punct-513/model_513_pas_66472.kgr --examen /usb/antrenare/validare/1/validare_curata.txt --examen /usb/antrenare/validare/2/validare_curata.txt --examen /usb/antrenare/validare/3/validare_curata.txt
@@ -35,9 +35,9 @@ in lucru (/usb/auto/raport-20261219-1214.txt); ultimul rand pornit: [3/7] run kr
 
 ## Ultimele randuri importante din jurnal
 ```
-[  20.630] INFO  drepturi: agent a cerut /usb/claude.cheie
-[  20.800] INFO  mem_map: 383157 KiB la 0x100000000000 (187 pagini de 2 MiB, 46 de 4 KiB)
 [  26.170] INFO  mem_map: 54883 KiB la 0x100017a00000 (26 pagini de 2 MiB, 409 de 4 KiB)
 [ 127.460] INFO  drepturi: gh-ia a cerut /usb/github.token
 [ 128.140] INFO  proces: firul 14 a iesit cu codul 0
+[ 248.410] INFO  drepturi: gh-ia a cerut /usb/github.token
+[ 248.850] INFO  proces: firul 15 a iesit cu codul 0
 ```
