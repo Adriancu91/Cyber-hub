@@ -905,3 +905,25 @@ Nu apar erori sau avertismente, iar testul e inca in desfasurare.
 
 Nu apar erori sau avertismente in jurnal.
 
+2026-12-19 16:42 tura 137
+Calculatorul merge de aproximativ 4 ore și 28 de minute. Lista automată e în lucru, la pasul 6 din 7: testul plăcii video, cu ținta de 72.819 pași și loturi de 6.
+În jurnal apar doar scrieri obișnuite către placa video, repetate în buclă. Nu se văd încă pași făcuți, viteză sau pierderi, iar temperatura nu e raportată.
+Memorie: liberă circa 122 GiB, folosită circa 5,2 GiB.
+Rețeaua e conectată (100 Mb/s), iar în dosarul de lucrări nu e nicio lucrare.
+Nicio eroare sau avertisment. Testul e încă neterminat.
+
+2026-12-19 16:52 tura 142
+**Acum ruleaza:** lista automata, la testul 6 din 7 (test pe placa video, tinta 72819 pasi, loturi de 6). Raportul se scrie in /usb/auto/raport-20261219-1214.txt. Nu e nicio alta lucrare pornita.
+
+**Cifre:** calculatorul e pornit de circa 4 ore si 38 de minute. Memoria folosita e de aproximativ 5,2 GB, iar libera de circa 122 GB. Reteaua e conectata la 100 Mb/s.
+
+**Lipsesc din date:** pasul la care a ajuns testul, viteza, pierderile si temperatura. Le vom vedea abia in raport.
+
+**Abateri:** niciuna. In jurnal sunt doar mesaje obisnuite de la placa video, care se repeta in bucla la cateva sutimi de secunda. Nu apare nicio eroare si niciun avertisment.
+
+2026-12-19 17:03 tura 147
+- **Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video cu 72.819 pasi planificati. Calculatorul e pornit de aproximativ 4 ore si 49 de minute. Nu exista nicio lucrare in folderul de lucrari.
+- **Cifre:** jurnalul nu arata inca pasul atins, viteza, pierderile sau temperatura. Se vad doar scrieri repetate in placa video, ca test de lucru.
+- **Memorie:** aproximativ 122 GB libera si 5,2 GB folosita. Reteaua merge la 100 Mb/s.
+- **Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Jurnalul repeta nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+
