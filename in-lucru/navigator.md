@@ -1,1 +1,1 @@
-ocupat · început 2026-12-19 06:21 · sarcina: N3b, B6 — dosarele nemăsurate (html/webappapis, service-workers, workers, input-events), apoi părțile 91+ · estimat gata: 09:11
+liber · terminat 2026-12-19 09:11 · următorul pas: N3b, B6 — întâi dosarele nemăsurate (formularele, custom-elements, shadow-dom, permissions-policy), apoi proba „în cadru” pe IndexedDB și restul, apoi fedcm / storage-access-api (părțile 95+)
