@@ -4,6 +4,7 @@ Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârfu
 
 | Când | Ramura | Commit | Rezultat | Ce a picat | Durata |
 |---|---|---|---|---|---|
+| 19.12 22:21 | `wip/tuf-email-agrafa` | `c92ca4c` | **verde** (436 scenarii) | — | 2 h 24 min |
 | 19.12 19:56 | `wip/tuf-banc-ssd` | `1874919` | **verde** (437 scenarii) | — | 2 h 24 min |
 | 19.12 17:30 | `wip/tuf-banc-actualizare` | `595d84e` | **verde** (437 scenarii) | — | 2 h 26 min |
 | 19.12 15:00 | `main` | `1c36672` | **verde** (440 scenarii) | — | 2 h 29 min |
