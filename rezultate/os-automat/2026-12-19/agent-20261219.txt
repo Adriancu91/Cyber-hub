@@ -999,3 +999,11 @@ Nicio eroare sau avertisment. Testul e încă neterminat.
 - **Abateri:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Firul 11 a fost oprit fortat (cod -9).
 - **Lipsesc din date:** pasii, viteza si pierderile antrenarii, plus temperatura.
 
+2026-12-19 19:29 tura 1 ABATERE
+**Acum:** calculatorul e pornit de 34 de secunde. Nu ruleaza nicio lucrare de antrenare. Lista automata arata pasul 3 din 7: examenul de validare al modelului kronos „ultimul-513” pe 3 seturi. Separat a pornit ciclul de test Q-3 pe cand-766a.
+**Cifre:** nu exista pasi, viteza sau pierderi, pentru ca nu e nicio antrenare. Memorie libera ~130 GB, folosita ~472 MB (heap 44 din 51 MB). Temperatura nu apare in date.
+**Nepotrivire:** jurnalul spune la 5,5 s ca lista automata s-a terminat, dar starea o arata inca in lucru la pasul 3/7. Nu e clar daca examenul kronos ruleaza sau a ramas neterminat.
+**Avertisment:** verificarea de sanatate a dat 8 bune si 1 atentie. Exista un raport de cadere vechi pentru kronos, din 15.12.2026, 15:24. De la pornirea asta nu a cazut nimic.
+**Retea:** merge, dar doar la 100 Mb/s. La pornire placa nu a confirmat initializarea (LAN_INIT_DONE).
+  abatere: [   7.650] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)
+
