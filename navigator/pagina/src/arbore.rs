@@ -80,6 +80,9 @@ pub struct World {
     pub touch: bool,
     /// The access keys (`Pagina::passkeys`): are there any, those kept (id, text), what the user answers.
     pub passkeys: bool,
+    /// `Pagina::accounts`, and the windows that were shown, as text.
+    pub accounts: bool,
+    pub account_windows: Vec<String>,
     /// `Pagina::third_party_cookies` says no.
     pub apart: bool,
     pub keys: Vec<(String, String)>,
@@ -624,6 +627,12 @@ impl Pagina for Arbore {
     }
     fn third_party_cookies(&self) -> bool {
         !self.world.apart
+    }
+    fn accounts(&self) -> bool {
+        self.world.accounts
+    }
+    fn ask_account(&mut self, what: AccountWindow<'_>) {
+        self.world.account_windows.push(format!("{what:?}"));
     }
     fn passkeys(&self) -> bool {
         self.world.passkeys

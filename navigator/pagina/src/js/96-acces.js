@@ -18,6 +18,8 @@ if (!frame?.worker) {
     // (Around it there may be another site, or not: a page in itself needs no question.)
     if (sameSiteOrigins(originOf(d), originOf(topDocument(d)))) { d.hasAccess = true; return; }
     let state = hFull('permission', originText(d), 'storage-access');
+    // (Who has been let in as a provider of accounts does not ask again.)
+    if (state === 'prompt' && permits(d, 'identity-credentials-get') && S(win).api.accountTie?.(originText(topDocument(d)), originText(d))) { d.hasAccess = true; return; }
     if (state === 'prompt') {
       if (!userActive()) fail('NotAllowedError', 'Only after the user has pressed something');
       state = await askPermission('storage-access');

@@ -28,7 +28,7 @@ function relation(o, urls) {
 function cookieSide(r, urls) {
   const side = cookieSide_(r, urls);
   // A browser that keeps cookies from the frames and files of other sites (4 = none go): only who has asked for them (Storage Access API) gets those of its own origin.
-  if (side !== 2 || hFull('thirdparty') !== false) return side;
+  if (side !== 2 || r.own || hFull('thirdparty') !== false) return side;
   if (r.doc?.view && S(r.doc.view).given) return 2;
   const bare = (o) => (r.socket ? o?.replace(/:\d*$/, '') : o), to = originOfUrl(urls[urls.length - 1]), was = r.mode === 'navigate' ? r.keeps : r.doc?.hasAccess && urls.every((u) => sameSiteOrigins(originOf(r.doc), originOfUrl(u))) ? originOf(r.doc) : undefined;
   return bare(was) === bare(to) ? 2 : 4;
@@ -593,6 +593,7 @@ function pageHeaders() {
   s.policy = headerPolicy(headerOf(headers, 'referrer-policy')); s.modified = headerOf(headers, 'last-modified'); s.refresh = headerOf(headers, 'refresh');
   s.keyed = ownCluster(s, win, headerOf(headers, 'origin-agent-cluster'), win.isSecureContext);
   s.endpoints = endpointsIn(headers, s.url);
+  heardLogin(headers, s.url, null);
   s.sumRules = sumRulesIn(headers);
   s.coop = openerPolicy(headers, s.url); s.coep = embedderPolicy(headers, s.url);
   const list = policiesFrom(headers, s.url);

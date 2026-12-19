@@ -50,6 +50,8 @@ pub fn connect(url: &str) -> Result<(TcpStream, String, String), String> {
     if !ours(name) {
         return Err("no such host".into());
     }
+    // (The FedCM tests reach the list at the root of a site through a proxy of their own, `support/proxy.sub.pac`.)
+    let port = if port == 443 && path.starts_with("/.well-known/web-identity") { 8443 } else { port };
     if port < 8000 || port > 9999 {
         return Err("connection refused".into());
     }

@@ -2954,3 +2954,63 @@ fn what_frames_of_other_sites_keep() {
         assert_eq!(try_it(false, 2), "cont=ana|true,cont=ana,true,1,1,1,2,");
     });
 }
+
+/// "Continue with …" through the browser's own window: the provider does not learn for whom he is asked until the user has chosen, the
+/// page learns nothing until then either; a page engine that does not want it has pages without it.
+#[test]
+fn entering_with_an_account_kept_elsewhere() {
+    run(|| {
+        let open = |on: bool, answer: cyber_pagina::AccountAnswer| {
+            let mut tree = Arbore::new(true);
+            tree.world.url = "https://exemplu.ro/".into();
+            tree.world.now_ms = Some(now);
+            tree.world.accounts = on;
+            tree.world.all = true;
+            tree.open("<script>console.log(typeof IdentityCredential, typeof navigator.login);\
+                navigator.credentials.get({ identity: { context: 'continue', providers: [{ configURL: 'https://conturi.alt.ro/date.json', clientId: '77', nonce: 'x' }] } })\
+                  .then((c) => console.log(c.type, c.token, c.isAutoSelected, c.configURL), (e) => console.log(e.name))</script>");
+            let mut p = Page::new(tree, Limits { max_steps: 50_000_000, ..Limits::default() }).expect("the prelude runs");
+            p.load();
+            let (mut log, mut asked) = (Vec::new(), Vec::new());
+            for _ in 0..20 {
+                log.extend(lines(&mut p));
+                p.page_mut().world.lines.clear();
+                let now: Vec<Request> = p.page_mut().world.requests.drain(..).collect();
+                if now.is_empty() {
+                    if p.page().world.account_windows.len() != 1 {
+                        break;
+                    }
+                    assert!(p.account_answer(answer) == ());
+                    continue;
+                }
+                for r in now {
+                    let has = |k: &str| r.headers.iter().find(|h| h.0.eq_ignore_ascii_case(k)).map_or("-", |h| h.1.as_str()).to_string();
+                    asked.push(format!("{} {} cookies:{} Origin:{} Referer:{} {} {}", r.method, r.url, r.cookies, has("origin"), has("referer"), has("sec-fetch-site"), r.body.as_deref().map_or(String::new(), |b| String::from_utf8_lossy(b).into())));
+                    let body = match r.url.as_str() {
+                        "https://alt.ro/.well-known/web-identity" => r#"{"provider_urls":["https://conturi.alt.ro/date.json"]}"#,
+                        "https://conturi.alt.ro/date.json" => r#"{"accounts_endpoint":"/conturi","id_assertion_endpoint":"/dovada","login_url":"/intra","branding":{"name":"Alt"}}"#,
+                        "https://conturi.alt.ro/conturi" => r#"{"accounts":[{"id":"5","name":"Ana","email":"ana@alt.ro"}]}"#,
+                        _ => r#"{"token":"dovada-ei"}"#,
+                    };
+                    let headers = [("Content-Type", "application/json"), ("Access-Control-Allow-Origin", "https://exemplu.ro"), ("Access-Control-Allow-Credentials", "true")];
+                    p.response(r.id, Ok(Response { status: 200, status_text: "OK".into(), headers: headers.iter().map(|h| (h.0.into(), h.1.into())).collect(), body: body.into() }));
+                }
+            }
+            (log, asked, p.page().world.account_windows.clone())
+        };
+        use cyber_pagina::AccountAnswer::{No, This};
+        assert_eq!(open(false, No).0, ["undefined undefined", "NotSupportedError"]);
+        let (log, asked, windows) = open(true, This(0));
+        assert_eq!(log, ["function object", "identity dovada-ei false https://conturi.alt.ro/date.json"]);
+        assert_eq!(asked, [
+            "GET https://alt.ro/.well-known/web-identity cookies:false Origin:- Referer:- cross-site ",
+            "GET https://conturi.alt.ro/date.json cookies:false Origin:- Referer:- cross-site ",
+            "GET https://conturi.alt.ro/conturi cookies:true Origin:- Referer:- cross-site ",
+            "POST https://conturi.alt.ro/dovada cookies:true Origin:https://exemplu.ro Referer:- cross-site client_id=77&nonce=x&account_id=5&disclosure_text_shown=true&is_auto_selected=false&mode=passive&fields=name%2Cemail%2Cpicture&disclosure_shown_for=name%2Cemail%2Cpicture",
+        ]);
+        assert_eq!(windows.len(), 2);
+        assert!(windows[0].starts_with("Choose { site: \"exemplu.ro\", around: \"\", context: \"continue\", accounts: [Account { name: \"Ana\", email: \"ana@alt.ro\"") && windows[1] == "None", "{windows:?}");
+        let (log, asked, _) = open(true, No);
+        assert_eq!((log[1].as_str(), asked.len()), ("NetworkError", 3));
+    });
+}

@@ -98,6 +98,50 @@ pub enum ParserStop {
     End,
 }
 
+/// An account in `AccountWindow::Choose`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Account<'a> {
+    pub name: &'a str,
+    /// The address, the phone or the user name.
+    pub email: &'a str,
+    /// Where its picture is (to be asked for without cookies), or nothing.
+    pub picture: &'a str,
+    /// Who keeps it.
+    pub provider: &'a str,
+    /// The pages of the site about private data and its terms, shown to who enters there for the first time; may be empty.
+    pub privacy: &'a str,
+    pub terms: &'a str,
+}
+
+/// What `Pagina::ask_account` has to show. `site` = who wants to know the user; `around` = the site of the whole page, when `site` is only
+/// a frame in it (else empty): both are to be shown.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum AccountWindow<'a> {
+    /// Nothing (any more).
+    None,
+    /// `context`: "signin", "signup", "use" or "continue".
+    Choose { site: &'a str, around: &'a str, context: &'a str, accounts: Vec<Account<'a>> },
+    /// He has to log in at the provider first.
+    LogIn { site: &'a str, around: &'a str, provider: &'a str },
+    /// He enters with the account of last time, without a question; "no" is still possible.
+    Again { site: &'a str, around: &'a str, account: Account<'a> },
+    /// The provider has refused: a word for programs (such as "access_denied") and a page that says more; both may be empty.
+    Failed { site: &'a str, provider: &'a str, why: &'a str, more: &'a str },
+}
+
+/// What the user does in that window.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum AccountAnswer {
+    /// He has closed it, or said no.
+    No,
+    /// This account of `Choose`.
+    This(usize),
+    /// He wants to log in; from `Choose`: with another account, at the provider of this one.
+    LogIn(usize),
+    /// He wants to read more about the error.
+    More,
+}
+
 /// The answer to `Pagina::ask_passkey`.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct Chosen {
@@ -580,6 +624,14 @@ pub trait Pagina {
     fn third_party_cookies(&self) -> bool {
         true
     }
+    /// Can the user enter sites with an account he has elsewhere ("Continue with Google") through your own window? With `false` pages do not
+    /// see any of it, and use the windows of the provider. What it keeps (who is logged in where, which account was given to which page)
+    /// comes to `set_storage` under the name "fedcm:".
+    fn accounts(&self) -> bool {
+        false
+    }
+    /// Shows that window, another one, or none; the answer comes through `Page::account_answer`.
+    fn ask_account(&mut self, _what: AccountWindow<'_>) {}
     /// Can the user enter sites with access keys ("passkeys") kept by you? With `false` pages do not see any of it, and use passwords.
     /// Say `true` only when the four functions after this one are in place.
     fn passkeys(&self) -> bool {

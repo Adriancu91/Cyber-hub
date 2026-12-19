@@ -911,7 +911,7 @@ function doFetch(r, end) {
     if (mixed(r, url)) { later({ error: 'a page brought safely does not use plain http' }); return; }
     const same = nav || (!tainted && (p[ORIGIN] === origin || (scheme === 'file:' && origin === 'null')));
     if (!same && r.mode === 'same-origin') { later({ error: 'another site' }); return; }
-    if (!same && r.mode === 'no-cors' && r.redirect !== 'follow') { later({ error: 'redirect mode' }); return; }
+    if (!same && r.mode === 'no-cors' && r.redirect !== 'follow' && !r.own) { later({ error: 'redirect mode' }); return; }
     const cors = !same && r.mode === 'cors', credentials = (r.credentials === 'include' || (r.credentials === 'same-origin' && same)) && (r.mode !== 'no-cors' || cookiesGo(r.doc, same));
     if (!same && (p[USERNAME] !== '' || p[PASSWORD] !== '') && hops > 0) { later({ error: 'a redirect with a user name' }); return; }
     const unsafe = unsafeNames(headers);
@@ -931,11 +931,12 @@ function doFetch(r, end) {
         if (stopped) return;
         if (a.error !== undefined) { if (!same) open = false; fin(a); return; }
         clearSite(headerOf(a.headers, 'clear-site-data'), url, partitionOf(r.doc));
+        heardLogin(a.headers, url, r);
         if (!same || tainted || (nav && r.doc && p[ORIGIN] !== originOf(r.doc))) { const v = headerOf(a.headers, 'timing-allow-origin'), o = r.doc ? originText(r.doc) : origin; if (v === null || !v.split(',').some((t) => t.trim() === '*' || t.trim() === o)) open = false; }
         const refuse = (x) => { a.feed?.drop(); fin(x); };
         // (What it has allowed before is forgotten too.)
         if (cors && !allowed(a.headers)) { X.allowedBefore?.delete(asKey(origin, url, credentials, partitionOf(r.doc))); refuse({ error: 'the other site does not allow it (CORS)' }); return; }
-        if (r.mode === 'no-cors' && !same && !mayUse(r.doc, r.doc ? originOf(r.doc) : origin, a.headers, url, { first: urls[0], dest: r.dest, cred: credentials })) { refuse({ error: 'the other site keeps it for itself (Cross-Origin-Resource-Policy)' }); return; }
+        if (r.mode === 'no-cors' && !same && !r.own && !mayUse(r.doc, r.doc ? originOf(r.doc) : origin, a.headers, url, { first: urls[0], dest: r.dest, cred: credentials })) { refuse({ error: 'the other site keeps it for itself (Cross-Origin-Resource-Policy)' }); return; }
         if (nav && !r.top && r.inside?.coep && p[ORIGIN] !== originOf(r.inside) && !mayUse(r.inside, originOf(r.inside), a.headers, url, { first: urls[0], dest: r.dest, nav })) { refuse({ error: 'the page around wants to be asked first (Cross-Origin-Embedder-Policy)' }); return; }
         const halt = r.hop?.(a, url, ref) ?? null;
         if (halt !== null) { refuse({ error: halt }); return; }

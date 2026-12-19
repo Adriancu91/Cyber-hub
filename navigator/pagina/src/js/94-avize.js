@@ -223,6 +223,7 @@ if (!frame?.worker && S(win).api.secure()) {
       return promised(() => {
         S(this);
         const d = start(options);
+        if (d.identity !== undefined && passkeyKit?.identity && !d.password && ['federated', ...OTHERS].every((k) => k === 'identity' || d[k] === undefined)) return passkeyKit.identity(d);
         return ends(d.signal, (async () => {
           const mine = !!d.password || d.federated !== undefined, others = OTHERS.filter((k) => d[k] !== undefined).length;
           if (others === 1 && !mine && d.publicKey !== undefined && passkeyKit?.get) return passkeyKit.get(d);
@@ -244,7 +245,7 @@ if (!frame?.worker && S(win).api.secure()) {
         here();
         own();
         const s = CR(credential);
-        if (s.kind === 'public-key') fail('NotSupportedError', 'Access keys are not given to be kept');
+        if (s.kind === 'public-key' || s.kind === 'identity') fail('NotSupportedError', 'Access keys are not given to be kept');
         return (async () => { await turn(); if (s.kind === 'password') hFull('password', 'keep', originText(S(document)), s.id, s.password, s.name); })();
       });
     }
@@ -264,7 +265,7 @@ if (!frame?.worker && S(win).api.secure()) {
         })());
       });
     }
-    preventSilentAccess() { return promised(() => { S(this); here(); hFull('password', 'ask', originText(S(document)), '', '', ''); return turn(); }); }
+    preventSilentAccess() { return promised(() => { S(this); here(); hFull('password', 'ask', originText(S(document)), '', '', ''); passkeyKit?.quiet?.(); return turn(); }); }
   }
   idl(CredentialsContainer);
   const credentials = brand(oCreate(CredentialsContainer.prototype), {});

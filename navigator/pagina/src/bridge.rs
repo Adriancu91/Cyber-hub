@@ -93,6 +93,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/94-servicii.js"),
     include_str!("js/94-avize.js"),
     include_str!("js/94-acces.js"),
+    include_str!("js/94-conturi.js"),
     include_str!("js/94-curatare.js"),
     include_str!("js/95-intrare.js"),
     include_str!("js/95-raspunsuri.js"),
@@ -1393,6 +1394,19 @@ impl<P: Pagina + 'static> Bridge<P> {
                 "ratio" => V::Number(p.pixel_ratio()),
                 "touch" => V::Bool(p.has_touch()),
                 "picker" | "ask" | "print" | "letter" | "pip?" | "pip" | "unnotify" | "badge" | "front" | "password" | "privacy" | "askPermission" => ask(p, a),
+                "accounts" => V::Bool(p.accounts()),
+                "askAccount" => {
+                    let account = |i: usize| Account { name: text(a, i), email: text(a, i + 1), picture: text(a, i + 2), provider: text(a, i + 3), privacy: text(a, i + 4), terms: text(a, i + 5) };
+                    let (site, around, context) = (text(a, 2), text(a, 3), text(a, 4));
+                    p.ask_account(match text(a, 1) {
+                        "choose" => AccountWindow::Choose { site, around, context, accounts: (5..a.len()).step_by(6).map(account).collect() },
+                        "enter" => AccountWindow::LogIn { site, around, provider: text(a, 5) },
+                        "again" => AccountWindow::Again { site, around, account: account(5) },
+                        "failed" => AccountWindow::Failed { site, provider: text(a, 5), why: text(a, 6), more: text(a, 7) },
+                        _ => AccountWindow::None,
+                    });
+                    V::Undefined
+                }
                 "passkeys" => V::Bool(p.passkeys()),
                 "thirdparty" => V::Bool(p.third_party_cookies()),
                 "passkeyList" => V::List(p.kept_passkeys().into_iter().map(V::String).collect()),
@@ -2838,6 +2852,19 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn place_changed(&mut self) {
         self.engine.new_task();
         self.hook("placeChanged", &[]);
+        self.settle();
+    }
+
+    /// The user has answered in the window of `Pagina::ask_account`.
+    pub fn account_answer(&mut self, answer: AccountAnswer) {
+        let (what, i) = match answer {
+            AccountAnswer::No => ("cancel", 0),
+            AccountAnswer::This(i) => ("account", i),
+            AccountAnswer::LogIn(i) => ("enter", i),
+            AccountAnswer::More => ("more", 0),
+        };
+        self.engine.new_task();
+        self.hook("account", &[s(what), V::Number(i as f64)]);
         self.settle();
     }
 

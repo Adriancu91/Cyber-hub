@@ -100,6 +100,14 @@ const VENDOR: &str = r#"
   // (A part of WebDriver BiDi: the place of the user and what he allows.)
   d.bidi ??= {};
   d.set_storage_access = async (origin, embedding, state) => { console.log(`@!cookiesapart ${state === true || state === 'blocked' ? 1 : 0}`); await tick(); };
+  d.get_fedcm_dialog_type = async () => I.account('kind');
+  d.get_fedcm_dialog_title = async () => I.account('title');
+  d.get_fedcm_account_list = async () => I.account('list');
+  d.select_fedcm_account = async (i) => { I.account('account', i); };
+  d.cancel_fedcm_dialog = async () => { I.account('cancel'); };
+  d.click_fedcm_dialog_button = async (b) => { I.account(b === 'ConfirmIdpLoginContinue' ? 'enter' : b === 'ErrorMoreDetails' ? 'more' : 'cancel', 0); };
+  d.set_fedcm_delay_enabled = async (on) => { I.account('delay', on); };
+  d.reset_fedcm_cooldown = async () => { I.account('rest'); };
   d.bidi.permissions = { set_permission: (p) => d.set_permission(p) };
   d.bidi.emulation = { set_geolocation_override: async (p) => { const c = p.coordinates; console.log('@!place ' + (c ? [c.latitude, c.longitude, c.accuracy ?? 1, c.altitude, c.altitudeAccuracy, c.heading, c.speed].map((x) => x ?? 'NaN').join(' ') : p.error ? 'nu' : '')); await tick(); } };
   d.get_all_cookies = async () => { console.log('@!jar'); await tick(); return window.__jar; };
@@ -177,6 +185,8 @@ fn server() -> bool {
 
 /// The cookies of this run (one process = one test). Never held during an exchange.
 static JAR: Mutex<Option<Jar>> = Mutex::new(None);
+
+static ALONE: Mutex<()> = Mutex::new(());
 
 /// What this run remembers of the answers.
 static CACHE: Mutex<Option<Cache>> = Mutex::new(None);
@@ -435,6 +445,8 @@ fn main() {
         for _ in 0..workers {
             s.spawn(|| {
                 while let Some(t) = tests.get(next.fetch_add(1, Ordering::SeqCst)) {
+                    // (The FedCM tests tell the server what it has to say to the next one who asks: one at a time.)
+                    let _alone = t.starts_with("fedcm/").then(|| ALONE.lock());
                     let o = run(&exe, &root, t);
                     results.lock().unwrap().push((t.clone(), o));
                 }
@@ -579,6 +591,7 @@ fn one(t: &str) {
     tree.world.now_ms = Some(now);
     tree.world.touch = true;
     tree.world.passkeys = true;
+    tree.world.accounts = true;
     tree.world.jar = Some(with_jar);
     tree.world.tabs = Some(Vec::new());
     tree.world.all = server();
