@@ -20,7 +20,7 @@ class URL {
     if (typeof blob === 'object' && blob !== null && branded(blob) && S(blob).mediaSource) { const id = `blob:${originText(S(document))}/${uuid()}`; (X.sources ??= new Map()).set(id, S(blob)); return id; }
     const s = blobArg(blob), id = `blob:${originText(S(document))}/${uuid()}`;
     const site = originOf(S(document)), plain = originText(S(document)) !== 'null';
-    X.blobs.set(id, X.policed ? { ...s, site, by: { csp: copyPolicies(S(document)) } } : plain ? s : { ...s, site });
+    X.blobs.set(id, X.policed || S(document).coep ? { ...s, site, by: policyBox(S(document)) } : plain ? s : { ...s, site });
     (X.blobParts ??= new Map()).set(id, partHere());
     hBlobKeep(id, s.type, s.bytes.slice().buffer);
     // (An address dies with the page or the worker that made it.)
@@ -903,7 +903,7 @@ function doFetch(r, end) {
     const same = nav || (!tainted && (p[ORIGIN] === origin || (scheme === 'file:' && origin === 'null')));
     if (!same && r.mode === 'same-origin') { later({ error: 'another site' }); return; }
     if (!same && r.mode === 'no-cors' && r.redirect !== 'follow') { later({ error: 'redirect mode' }); return; }
-    const cors = !same && r.mode === 'cors', credentials = r.credentials === 'include' || (r.credentials === 'same-origin' && same);
+    const cors = !same && r.mode === 'cors', credentials = (r.credentials === 'include' || (r.credentials === 'same-origin' && same)) && (r.mode !== 'no-cors' || cookiesGo(r.doc, same));
     if (!same && (p[USERNAME] !== '' || p[PASSWORD] !== '') && hops > 0) { later({ error: 'a redirect with a user name' }); return; }
     const unsafe = unsafeNames(headers);
     const preflight = cors && (!['GET', 'HEAD', 'POST'].includes(method) || (unsafe.length > 0 && !r.simple) || r.forcePreflight);
@@ -926,7 +926,8 @@ function doFetch(r, end) {
         const refuse = (x) => { a.feed?.drop(); fin(x); };
         // (What it has allowed before is forgotten too.)
         if (cors && !allowed(a.headers)) { X.allowedBefore?.delete(asKey(origin, url, credentials, partitionOf(r.doc))); refuse({ error: 'the other site does not allow it (CORS)' }); return; }
-        if (r.mode === 'no-cors' && !same && !resourceAllowed(a.headers, r.doc ? originOf(r.doc) : origin, url)) { refuse({ error: 'the other site keeps it for itself (Cross-Origin-Resource-Policy)' }); return; }
+        if (r.mode === 'no-cors' && !same && !mayUse(r.doc, r.doc ? originOf(r.doc) : origin, a.headers, url, { first: urls[0], dest: r.dest, cred: credentials })) { refuse({ error: 'the other site keeps it for itself (Cross-Origin-Resource-Policy)' }); return; }
+        if (nav && !r.top && r.inside?.coep && p[ORIGIN] !== originOf(r.inside) && !mayUse(r.inside, originOf(r.inside), a.headers, url, { first: urls[0], dest: r.dest, nav })) { refuse({ error: 'the page around wants to be asked first (Cross-Origin-Embedder-Policy)' }); return; }
         const halt = r.hop?.(a, url, ref) ?? null;
         if (halt !== null) { refuse({ error: halt }); return; }
         const to = REDIRECTS.has(a.status) ? placeIn(a.headers) : null;
@@ -954,7 +955,7 @@ function doFetch(r, end) {
           return;
         }
         const type = same ? 'basic' : cors ? 'cors' : 'opaque', given = (a) => {
-        if (type === 'opaque' && !r.inner) { if (r.whole) { fin({ status: 0, text: '', headers: [], bytes: null, url: '', redirected: false, type, hidden: { status: a.status, text: a.text, headers: a.headers, bytes: a.bytes, feed: a.feed, url } }); return; } refuse({ status: 0, text: '', headers: [], bytes: null, url: '', redirected: false, type }); return; }
+        if (type === 'opaque' && !r.inner) { if (r.whole) { fin({ status: 0, text: '', headers: [], bytes: null, url: '', redirected: false, type, hidden: { status: a.status, text: a.text, headers: a.headers, bytes: a.bytes, feed: a.feed, url, first: urls[0], cred: credentials } }); return; } refuse({ status: 0, text: '', headers: [], bytes: null, url: '', redirected: false, type }); return; }
         let h = a.headers.filter((x) => !['set-cookie', 'set-cookie2'].includes(lower(x[0])));
         if (type === 'cors' && !r.inner) h = exposed(h, credentials);
         const empty = method === 'HEAD' || NULL_BODY.has(a.status);
@@ -987,6 +988,7 @@ function doFetch(r, end) {
       if (a.error !== undefined) { bad(a.error); return; }
       if ((a.type === 'opaque' && r.mode !== 'no-cors') || (a.type === 'opaqueredirect' && !nav && r.redirect !== 'manual') || (a.redirected && (nav || r.redirect !== 'follow'))) { bad('an answer of the service worker that does not fit the request'); return; }
       if (a.type === 'cors' && r.mode === 'same-origin') { bad('an answer of another site'); return; }
+      if (a.type === 'opaque' && a.hidden?.headers && !mayUse(r.doc, r.doc ? originOf(r.doc) : origin, a.hidden.headers, a.hidden.url, { first: a.hidden.first, dest: r.dest, cred: a.hidden.cred ?? true })) { bad('the other site keeps it for itself (Cross-Origin-Resource-Policy)'); return; }
       const halt = r.hop?.(a.type === 'opaqueredirect' ? a.hidden : a, a.url || url, r.doc ? referrerText(referrerUrl(r.doc), policy, p) : '') ?? null;
       if (halt !== null) { bad(halt); return; }
       const inside = a.type === 'opaqueredirect' ? a.hidden : a, to = inside && REDIRECTS.has(inside.status) ? placeIn(inside.headers) : null;

@@ -183,6 +183,8 @@ function createFrame(s) {
   try { w = makeWindow(s, blankDocument(), 'about:blank', 'text/html', false); } catch (x) { if (x instanceof RangeError) return; throw x; }
   putSandbox(S(S(w).api.document), sandboxFor(s));
   if (d.csp) setPolicies(S(S(w).api.document), copyPolicies(d));
+  S(S(w).api.document).coep = d.coep;
+  if (d.coep) S(S(w).api.document).endpoints = d.endpoints;
   if (!S(S(w).api.document).origin.startsWith('null:')) S(S(w).api.document).shares = d;
   givePermissions(s, S(S(w).api.document), null);
   s.stands = s.targetName = undefined;
@@ -288,7 +290,8 @@ function queueFrame(s, url, text, contentType, how = {}) {
   if (s.sending && !how.script) { timers.delete(s.sending); s.sending = undefined; }
   if (text === null && url.startsWith('about:blank')) { text = ''; contentType = 'text/html'; }
   // (Addresses that are not brought over the network do not come by `doFetch`.)
-  const stopped = X.policed && !s.tab && !how.ready && /^(?:data|blob):/.test(url) && policyStops(docState(s), { dest: s.local }, hUrlParse(url, null) ?? [], url);
+  const stopped = !s.tab && !how.ready && ((X.policed && /^(?:data|blob):/.test(url) && policyStops(docState(s), { dest: s.local }, hUrlParse(url, null) ?? [], url))
+    || (docState(s).coep !== undefined && !how.script && /^(?:data:|blob:|about:blank)/.test(url) && !embedsWell(docState(s), url.startsWith('blob:') ? blobAt(url)?.by?.coep : (how.by ?? docState(s)).coep, url, 'navigation')));
   if (stopped) text = '';
   if (!S(s.frame).initial && !how.script) { s.leaving = true; try { askLeave(s.frame); } finally { s.leaving = false; } if (!holderWaits(s)) return; }
   // A newer address takes the place of one that has not come yet.
@@ -332,6 +335,7 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
   let { box } = f;
   const local = /^(?:about|blob|data):/.test(address), old0 = S(S(old).api.document);
   const policies = answer && !local ? policiesFrom(answer.headers, address) : !ok ? [] : f.entry?.policies ?? copyPolicies(f.script ? old0 : address.startsWith('blob:') ? blobAt(address)?.by ?? from : from) ?? [];
+  const coep = answer && !local ? embedderPolicy(answer.headers, address) : !ok ? undefined : f.entry && 'coep' in f.entry ? f.entry.coep : (f.script ? old0 : address.startsWith('blob:') ? blobAt(address)?.by ?? (blobAt(address) ? {} : from) : from).coep;
   let cspBox = inherits ? from.cspBox : undefined;
   if (!local) for (const p of policies) if (p.dirs.sandbox && !p.report) cspBox = boxWith(cspBox, p.dirs.sandbox);
   if (cspBox) box = new Set([...cspBox].filter((x) => box === null || box.has(x)));
@@ -378,7 +382,8 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
   s.entry.origin = originText(d); s.entry.policy = d.policy;
   if (oldEntry !== null && s.entry !== oldEntry && s.entry.key === oldEntry.key && oldEntry.origin !== s.entry.origin) s.entry.key = undefined;
   d.activation = { entry: s.entry, from: oldEntry === s.entry ? (f.reload ? oldEntry : null) : oldEntry, type: f.reload ? 'reload' : f.entry ? 'traverse' : oldEntry !== null && !s.hist.includes(oldEntry) ? 'replace' : 'push' };
-  if (local) s.entry.policies = policies;
+  if (local) { s.entry.policies = policies; s.entry.coep = coep; }
+  d.coep = coep && (local || S(s.frame).api.secure()) ? coep : undefined;
   if (answer) { d.status = answer.status; d.endpoints = endpointsIn(answer.headers, address); d.sumRules = sumRulesIn(answer.headers); d.noStore = /(?:^|,)\s*no-store\s*(?:,|$)/i.test(headerOf(answer.headers, 'cache-control') ?? ''); } else { d.endpoints = from.endpoints; d.sumRules = from.sumRules; }
   if (policies.length) setPolicies(d, policies);
   givePermissions(s, d, answer && !local ? answer.headers : null);
@@ -397,8 +402,8 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
 }
 function frameLoaded(doc) {
   const w = S(wrap(doc)).view, s = w && S(w).frame;
-  // (When it is already on its way to another page, the event waits for that one.)
-  if (s && s.frame === w && !s.going && connected(s)) dispatch(s, s.self, makeEvent(Event, 'load'));
+  // (When it was already on its way to another page before it was whole, the event waits for that one.)
+  if (s && s.frame === w && (!s.going || s.going.began >= S(wrap(doc)).ends) && connected(s)) dispatch(s, s.self, makeEvent(Event, 'load'));
 }
 
 /** `beforeunload`, here and in the frames inside. (Nobody is asked: only the page itself can keep the user.) */
@@ -447,6 +452,7 @@ function newTab(from, name, linked) {
   putSandbox(blank, t.box);
   if (d.csp) setPolicies(blank, copyPolicies(d));
   blank.coop = linked ? openerPolicyFrom(d) : NO_COOP;
+  if (linked) blank.coep = d.coep;
   blank.endpoints = d.endpoints;
   S(w).initial = true;
   S(w).around = [];

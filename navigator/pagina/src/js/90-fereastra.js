@@ -585,7 +585,7 @@ brand(win, {
     get document() { return document; },
     /** A "secure context": brought safely, like all the pages around it. A page without an address of its own is like the one that made it. */
     secure() { const d = S(document); if (d.maker?.view && !S(d.maker.view).dead) return S(d.maker.view).api.secure(); if (frame?.worker && d.url.startsWith('data:')) return frame.secure; const u = /^(?:about|data|blob):/.test(d.url) ? (d.fallbackBase?.startsWith('data:') ? originOf(d) : d.fallbackBase ?? originOf(d)) : d.url; if (d.url.startsWith('about:') && frame?.parent && !S(frame.parent).dead) return S(frame.parent).api.secure(); return /^(?:https|file):|^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?:[:/]|$)/.test(u) && (!frame?.parent || frame.worker || S(frame.parent).dead || S(frame.parent).api.secure()); },
-    named: (k) => oGetDesc(win, k) === undefined && namedOnWindow(k) !== undefined, storage: storageOf, sendLater: () => sendLater(win), onlySecure: () => onlySecure(), navigate, placeNow: () => placeNow(), moved: movedTo, toFragment, remember: (state) => { S(history).state = structuredClone(state); },
+    named: (k) => oGetDesc(win, k) === undefined && namedOnWindow(k) !== undefined, storage: storageOf, sendLater: () => { reportsLeave(); sendLater(win); }, onlySecure: () => onlySecure(), navigate, placeNow: () => placeNow(), moved: movedTo, toFragment, remember: (state) => { S(history).state = structuredClone(state); },
     open(id, url, contentType) { X.makers.set(id, makeWrapper); document = wrap(id); const s = S(document); s.url = url; s.view = win; s.readyState = 'loading'; s.contentType = contentType; S(history).state = null; onlySecure(); return win; },
   },
 });
@@ -622,6 +622,8 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
       if (frames.size > 100) for (const [k, v] of frames) if (!timers.has(v)) frames.delete(k);
       return n;
     },
+    webkitRequestAnimationFrame(callback) { if (arguments.length < 1) few(1, arguments.length); const n = functions.requestAnimationFrame(callback); deprecated('PrefixedRequestAnimationFrame', "'webkitRequestAnimationFrame' is vendor-specific. Please use the standard 'requestAnimationFrame' instead."); return n; },
+    webkitCancelAnimationFrame(n) { if (arguments.length < 1) few(1, arguments.length); functions.cancelAnimationFrame(n); },
     cancelAnimationFrame(n) { timers.delete(frames.get(n | 0)); frames.delete(n | 0); },
     requestIdleCallback(callback, options = undefined) { if (arguments.length < 1) few(1, arguments.length); if (typeof callback !== 'function') throw new TypeError('not a function'); const { timeout } = dict(options); return S(win).dead ? 0 : askIdle(callback, timeout === undefined ? 0 : timeout >>> 0); },
     cancelIdleCallback(handle) { if (arguments.length < 1) few(1, arguments.length); quiet_.delete(handle >>> 0); },
@@ -695,7 +697,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     frameElement: [() => (frame?.element && reaches(S(document), docState(frame.element)) && !S(win).dead ? frame.element.self : null)], closed: [() => S(win).api.closed()], isSecureContext: [() => S(win).api.secure()], opener: [() => { const o = S(win).api.opener(); return o === null ? null : windowSeenBy(S(document), o); }, (v) => { if (v === null) { const h = tabHolder(win); if (h) h.opener = null; } else oDefine(win, 'opener', { value: v, writable: true, enumerable: true, configurable: true }); }],
     name: [() => (S(win).dead ? '' : holderName(tabHolder(win))), (v) => { const t = str(v); if (!S(win).dead) tabHolder(win).targetName = t; }],
     originAgentCluster: [() => originOf(S(document)).startsWith('null:') || !!S(document).keyed],
-    status: [() => status, (v) => { status = str(v); }], crossOriginIsolated: [() => false],
+    status: [() => status, (v) => { status = str(v); }], crossOriginIsolated: [() => false], crossOriginEmbedderPolicy: [() => S(document).coep?.v ?? 'unsafe-none'],
   };
   for (const k in plain) oDefine(win, k, { get: plain[k][0], set: plain[k][1], enumerable: true, configurable: true });
   const registry = brand(oCreate(CustomElementRegistry.prototype), globalRegistry);
@@ -829,6 +831,7 @@ function pageState(id, state) {
     d.readyState = 'complete';
     fireOn(d.self, 'readystatechange');
     if (!w || S(w).dead) return;
+    d.ends = hNow();
     S(w).api.time('loadEventStart');
     if (d.timedElements) smilBegins(d); else d.animates = true;
     dispatch(S(w), w, makeEvent(Event, 'load'), d.self);

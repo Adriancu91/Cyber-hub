@@ -2780,3 +2780,37 @@ fn answers_frames_and_steps_back() {
         assert_eq!(lines(&mut p), ["alte,text", "21abc", "1abc", "https://alt.ro/y/x", "true"]);
     });
 }
+
+/// `Cross-Origin-Embedder-Policy`: nothing of other sites comes in unasked; the page hears of it, the site too.
+#[test]
+fn only_what_has_asked_to_come_in() {
+    run(|| {
+        let at = |own: &[(&str, &str)], html: &str| {
+            open_net(own, html, |r: &Request| {
+                Some(match r.url.as_str() {
+                    "https://alt.ro/liber" => (vec![("Cross-Origin-Resource-Policy", "cross-origin")], "da"),
+                    "https://alt.ro/tacut" | "https://alt.ro/cadru" | "https://exemplu.ro/cadru" => (vec![("Content-Type", "text/html")], "<p>da"),
+                    "https://exemplu.ro/bun" => (vec![("Content-Type", "text/html"), ("Cross-Origin-Embedder-Policy", "require-corp")], "<script>fetch('https://alt.ro/tacut', { mode: 'no-cors' }).catch(() => top.postMessage('in cadru nu', '*'))</script>"),
+                    "https://exemplu.ro/rapoarte" => (vec![], ""),
+                    _ => return None,
+                })
+            })
+        };
+        let ask = "<script>new ReportingObserver((l) => { for (const r of l) console.log(JSON.stringify(r.body), structuredClone(r).type) }).observe(); const g = (u, o) => fetch(u, { mode: 'no-cors', ...o }).then((r) => r.type, (e) => e.name);\
+                   (async () => { console.log(crossOriginEmbedderPolicy, await g('https://alt.ro/liber'), await g('https://alt.ro/tacut'), await g('/rapoarte')) })()</script>";
+        assert_eq!(at(&[], ask).0, ["unsafe-none opaque opaque basic"]);
+        let (l, asked) = at(&[("Cross-Origin-Embedder-Policy", "require-corp; report-to=\"r\""), ("Reporting-Endpoints", "r=\"/rapoarte\"")], ask);
+        assert_eq!(l, ["{\"blockedURL\":\"https://alt.ro/tacut\",\"destination\":\"\",\"disposition\":\"enforce\",\"type\":\"corp\"} coep", "require-corp opaque TypeError basic"]);
+        assert!(asked.iter().any(|u| u == "POST /rapoarte"), "{asked:?}");
+        assert_eq!(at(&[("Cross-Origin-Embedder-Policy-Report-Only", "require-corp")], ask).0[1], "unsafe-none opaque opaque basic", "only tried out");
+        // `credentialless`: it comes, but without cookies.
+        assert_eq!(at(&[("Cross-Origin-Embedder-Policy", "credentialless")], ask).0[0], "credentialless opaque opaque basic");
+        // Frames: those that are as careful as the page; one made from a text is like the page that made it.
+        let frames = "<iframe src=/bun></iframe><iframe src=/cadru></iframe><iframe src=https://alt.ro/cadru></iframe><iframe srcdoc='<script>console.log(crossOriginEmbedderPolicy)</script>'></iframe>\
+                      <script>onmessage = (e) => console.log(e.data); onload = () => console.log([...document.querySelectorAll('iframe')].map((f) => f.contentDocument !== null).join())</script>";
+        let mut l = at(&[("Cross-Origin-Embedder-Policy", "require-corp")], frames).0;
+        l.retain(|x| !x.contains(": the page "));
+        l.sort();
+        assert_eq!(l, ["in cadru nu", "require-corp", "true,false,false,true"]);
+    });
+}

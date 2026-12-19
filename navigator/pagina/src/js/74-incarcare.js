@@ -118,7 +118,9 @@ function mixed(r, url) {
 /** `Cross-Origin-Resource-Policy` of an answer that the page could not read: may it be used at all? */
 function resourceAllowed(headers, o, url) {
   const v = headerOf(headers, 'cross-origin-resource-policy');
-  if (v === null) return true;
+  return v === null || resourceFits(v, o, url);
+}
+function resourceFits(v, o, url) {
   const t = originOfUrl(url);
   if (v === 'same-origin') return t === o;
   if (v === 'same-site') { const x = siteParts(o), y = siteParts(t); return t === o || (x !== null && y !== null && hSite(x[2]) === hSite(y[2]) && (x[1] === 'https' || y[1] !== 'https')); }
@@ -137,7 +139,7 @@ function bringFile(r, done) {
     else done({ ...a, bytes: a.bytes ?? new Uint8Array(0) });
   });
 }
-/** May this answer be shown inside the pages around it (`frame-ancestors`, else `X-Frame-Options`)? */
+/** May this answer be shown inside the pages around it (`frame-ancestors`, what the page around wants, `X-Frame-Options`)? */
 function frameAllowed(a, s) {
   const self = originOfUrl(a.url), around = [];
   for (let d = docState(s); d; d = d.view && S(d.view).frame ? docState(S(d.view).frame) : null) around.push(originOf(d));
@@ -150,7 +152,9 @@ function frameAllowed(a, s) {
     if (!p.report) good = false;
     lateReports(a, p, 'frame-ancestors', s);
   }
-  if (any) return good;
+  if (any && !good) return false;
+  if (!embedsWell(docState(s), embedderPolicy(a.headers, a.url), a.times?.url ?? a.url, 'navigation')) return false;
+  if (any) return true;
   const x = new Set((headerOf(a.headers, 'x-frame-options') ?? '').split(',').map((v) => lower(v.trim())).filter((v) => v !== ''));
   if (x.size > 1 && (x.has('deny') || x.has('sameorigin') || x.has('allowall'))) return false;
   if (x.has('deny')) return false;
@@ -330,12 +334,12 @@ function scriptNow(url, cache = 'default') {
     const sent = [['Accept', '*/*']];
     const ref = contextHeaders(sent, r, { p, urls, origin: originText(d), method: 'GET', cors: false, policy });
     r.referrer = ref ?? '';
-    const a = hRequestNow('GET', url.replace(/#.*$/s, ''), sent.map(([k, v]) => `${k}: ${v}`).join('\n'), null, true, cookieSide(r, urls), cache, partitionOf(d));
+    const a = hRequestNow('GET', url.replace(/#.*$/s, ''), sent.map(([k, v]) => `${k}: ${v}`).join('\n'), null, cookiesGo(d, p[ORIGIN] === originText(d)), cookieSide(r, urls), cache, partitionOf(d));
     if (a === null) return null;
     const headers = headerList(a[2]), to = REDIRECTS.has(a[0]) ? placeIn(headers) : null;
     if (to !== null) { const n = hUrlParse(to, url); if (n === null) return null; url = n[HREF]; policy = headerPolicy(headerOf(headers, 'referrer-policy')) || policy; continue; }
     const m = typeOf(headers);
-    if (a[0] < 200 || a[0] > 299 || !SCRIPT_TYPES.has(m?.essence) || (p[ORIGIN] !== originText(d) && !resourceAllowed(headers, originOf(d), url))) return null;
+    if (a[0] < 200 || a[0] > 299 || !SCRIPT_TYPES.has(m?.essence) || (p[ORIGIN] !== originText(d) && !mayUse(d, originOf(d), headers, url, { first: urls[0], dest: 'script' }))) return null;
     return { url, text: textOf(new Uint8Array(a[3]), hEncoding(lower(m.params.get('charset') ?? '')) ?? 'UTF-8') };
   }
   return null;
@@ -577,7 +581,7 @@ function pageHeaders() {
   s.keyed = ownCluster(s, win, headerOf(headers, 'origin-agent-cluster'), win.isSecureContext);
   s.endpoints = endpointsIn(headers, s.url);
   s.sumRules = sumRulesIn(headers);
-  s.coop = openerPolicy(headers, s.url);
+  s.coop = openerPolicy(headers, s.url); s.coep = embedderPolicy(headers, s.url);
   const list = policiesFrom(headers, s.url);
   s.cspBox = undefined;
   for (const p of list) if (p.dirs.sandbox && !p.report) s.cspBox = boxWith(s.cspBox, p.dirs.sandbox);

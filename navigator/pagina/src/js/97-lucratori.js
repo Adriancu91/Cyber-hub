@@ -28,7 +28,9 @@ function startWorker(job) {
       job.next = x.times?.r.next;
       job.file = x.error === undefined && x.status >= 200 && x.status <= 299 ? [x.url, typeOf(x.headers)?.essence ?? 'unknown/unknown', utf8Text(x.bytes)] : [job.url, '', null];
       job.policy = x.error === undefined ? headerPolicy(headerOf(x.headers, 'referrer-policy')) : '';
-      if (x.error === undefined) { job.csp = policiesFrom(x.headers, x.url); job.endpoints = endpointsIn(x.headers, x.url); }
+      if (x.error === undefined) { job.csp = policiesFrom(x.headers, x.url); job.endpoints = endpointsIn(x.headers, x.url); job.coep = win.isSecureContext ? embedderPolicy(x.headers, x.url) : undefined; }
+      // (A worker of this page alone has to be as careful as the page.)
+      if (job.file[2] !== null && job.kind === 'dedicated' && !embedsWell(S(document), job.coep, x.times?.url ?? x.url, 'worker initialization')) job.file = [job.url, '', null];
       (X.workers ??= []).push(job);
       hWorker();
       go();
@@ -98,8 +100,8 @@ S(win).api.openWorker = (j, url) => {
   d.policy = j.policy;
   S(w).credentials = j.credentials;
   if (/^https?:/.test(j.url)) d.endpoints = j.endpoints;
-  else { d.endpoints = S(document).endpoints; j.csp = copyPolicies(j.url.startsWith('blob:') ? blobAt(j.url)?.by ?? S(document) : S(document)); }
-  setPolicies(d, j.csp);
+  else { const by = j.url.startsWith('blob:') ? blobAt(j.url)?.by ?? S(document) : S(document); d.endpoints = S(document).endpoints; j.csp = copyPolicies(by); j.coep = by.coep; }
+  setPolicies(d, j.csp); d.coep = j.coep;
   if (X.services && j.kind !== 'service') { (X.workerWindows ??= new Set()).add(w); S(w).ending.add(() => X.workerWindows.delete(w)); S(w).api.controlledBy(j.service_, address.startsWith('blob:') ? win : null); if (j.next) S(w).client.id = j.next; }
   return w;
 };
@@ -210,9 +212,9 @@ if (frame?.worker) {
   const keep = new Set([...nativeNames, ...(`AbortController AbortSignal Blob BroadcastChannel ByteLengthQueuingStrategy CloseEvent CompressionStream CountQueuingStrategy Crypto CryptoKey CustomEvent DOMException DOMMatrix DOMMatrixReadOnly DOMPoint DOMPointReadOnly DOMQuad
     DOMRect DOMRectReadOnly CanvasGradient CanvasPattern ImageBitmap ImageBitmapRenderingContext ImageData OffscreenCanvas OffscreenCanvasRenderingContext2D Path2D TextMetrics createImageBitmap DOMStringList DecompressionStream ErrorEvent Event EventSource EventTarget File FileList FileReader FormData Headers IDBCursor IDBCursorWithValue IDBDatabase IDBFactory IDBIndex IDBKeyRange IDBObjectStore IDBOpenDBRequest IDBRecord IDBRequest
     IDBTransaction IDBVersionChangeEvent Lock LockManager MessageChannel MessageEvent MessagePort Origin Performance PerformanceEntry PerformanceMark PerformanceMeasure PerformanceObserver PerformanceObserverEntryList PerformanceResourceTiming PerformanceServerTiming PerformanceResourceTiming Permissions PermissionStatus ProgressEvent PromiseRejectionEvent
-    Cache CacheStorage caches ServiceWorker ServiceWorkerRegistration ServiceWorkerContainer NavigationPreloadManager QuotaExceededError SecurityPolicyViolationEvent ReportingObserver Report ReadableByteStreamController ReadableStream ReadableStreamBYOBReader ReadableStreamBYOBRequest ReadableStreamDefaultController ReadableStreamDefaultReader Request Response Scheduler SubtleCrypto TrustedHTML TrustedScript TrustedScriptURL TrustedTypePolicy TrustedTypePolicyFactory trustedTypes TextDecoder TextDecoderStream TextEncoder TextEncoderStream
+    Cache CacheStorage caches ServiceWorker ServiceWorkerRegistration ServiceWorkerContainer NavigationPreloadManager QuotaExceededError SecurityPolicyViolationEvent ReportingObserver ReadableByteStreamController ReadableStream ReadableStreamBYOBReader ReadableStreamBYOBRequest ReadableStreamDefaultController ReadableStreamDefaultReader Request Response Scheduler SubtleCrypto TrustedHTML TrustedScript TrustedScriptURL TrustedTypePolicy TrustedTypePolicyFactory trustedTypes TextDecoder TextDecoderStream TextEncoder TextEncoderStream
     TransformStream TransformStreamDefaultController URL URLPattern URLSearchParams WebSocket WorkerGlobalScope WorkerLocation WorkerNavigator WritableStream WritableStreamDefaultController WritableStreamDefaultWriter XMLHttpRequest XMLHttpRequestEventTarget XMLHttpRequestUpload Worker
-    atob btoa clearInterval clearTimeout console crossOriginIsolated StorageManager Notification TaskController TaskSignal TaskPriorityChangeEvent crypto fetch indexedDB isSecureContext origin performance queueMicrotask reportError scheduler self setInterval setTimeout structuredClone Intl`).split(/\s+/), Scope.name]);
+    atob btoa clearInterval clearTimeout console crossOriginIsolated crossOriginEmbedderPolicy StorageManager Notification TaskController TaskSignal TaskPriorityChangeEvent crypto fetch indexedDB isSecureContext origin performance queueMicrotask reportError scheduler self setInterval setTimeout structuredClone Intl`).split(/\s+/), Scope.name]);
   if (service) { for (const k of ['ExtendableEvent', 'InstallEvent', 'FetchEvent', 'ExtendableMessageEvent', 'Client', 'WindowClient', 'Clients', 'clients', 'registration', 'serviceWorker', 'skipWaiting', 'cookieStore', 'CookieStore', 'CookieChangeEvent', 'NotificationEvent']) keep.add(k); for (const k of ['XMLHttpRequest', 'XMLHttpRequestEventTarget', 'XMLHttpRequestUpload', 'Worker']) keep.delete(k); s.whole = true; }
   if (dedicated) for (const k of ['requestAnimationFrame', 'cancelAnimationFrame']) keep.add(k);
   for (const k of oNames(win)) if (!keep.has(k)) delete win[k];
