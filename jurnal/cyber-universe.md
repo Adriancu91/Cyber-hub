@@ -318,3 +318,5 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-19 01:12 · roșul bancului TUF pe `5ea9e6b` citit: două teste pe aceeași imagine de disc, nu codul; scenariul trece în sesiune.
 - 2026-12-19 03:25 · C-203 p. 4, pasul 1: pornit de pe SSD, OS-ul își găsește versiunea, actualizarea, revenirea, setările și listele (P6-551, `4e4f07b`), QEMU 15 / 15; bancul actualizării (P6-TUF-117) unit, trece pe stick, SATA, NVMe.
 - 2026-12-19 03:25 · C-203 p. 4, pasul 2: `instaleaza-os scrie` pune OS-ul pe partiția de date a SSD-ului, fără nimic șters (P6-552, `37cf897`); discul instalat pornește singur în QEMU; cerere de probă cu Adrian de față și o întrebare despre chei.
+- 2026-12-19 05:11 · C-203 p. 4, pasul 3: pe disc, când versiunea nouă nu pornește deloc, pornește singură cea dinainte (P6-553, `719f66f`); și actualizarea tăiată la jumătate se întoarce. QEMU 6 / 6, zece porniri la rând pe SATA și NVMe. Cererea de probă pentru Kingston mutată pe acest commit.
+- 2026-12-19 05:11 · P6-TUF-118 (bancul discului Kingston) unit în `main`, cu trei cazuri noi.
