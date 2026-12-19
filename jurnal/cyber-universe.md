@@ -316,3 +316,5 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-18 23:07 · lista combinată a centrului (nota, apoi antrenarea) confirmată cu `ceas 90`; unită `wip/tuf-banc-ssd` (P6-TUF-116), bancul rulat și aici.
 - 2026-12-19 01:12 · C-203 p. 3: actualizarea din OS, semnată, ca rând al cozii (P6-550, `e5cf37ac`), QEMU 5 / 5; reparate trei cauze pentru care actualizarea n-ar fi mers pe workstation. Așteaptă cheia lui Adrian.
 - 2026-12-19 01:12 · roșul bancului TUF pe `5ea9e6b` citit: două teste pe aceeași imagine de disc, nu codul; scenariul trece în sesiune.
+- 2026-12-19 03:25 · C-203 p. 4, pasul 1: pornit de pe SSD, OS-ul își găsește versiunea, actualizarea, revenirea, setările și listele (P6-551, `4e4f07b`), QEMU 15 / 15; bancul actualizării (P6-TUF-117) unit, trece pe stick, SATA, NVMe.
+- 2026-12-19 03:25 · C-203 p. 4, pasul 2: `instaleaza-os scrie` pune OS-ul pe partiția de date a SSD-ului, fără nimic șters (P6-552, `37cf897`); discul instalat pornește singur în QEMU; cerere de probă cu Adrian de față și o întrebare despre chei.
