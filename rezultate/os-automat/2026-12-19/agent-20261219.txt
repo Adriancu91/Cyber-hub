@@ -608,3 +608,15 @@ Datele nu contin viteza, pierderea sau temperatura.
 
 **Rapoarte:** au fost salvate pe stick si trimise cu succes. Reteaua merge la 100 Mb/s. Jurnalul nu da pasi, viteza, pierderi sau temperatura.
 
+2026-12-19 11:28 tura 1
+**Acum:** calculatorul e pornit de aproximativ 10 minute. Ruleaza verificarea modelului „ultimul-513” pe textul de validare. Nu exista alte lucrari, iar rapoartele au fost trimise cu succes.
+
+**Placa grafica:** testul a trecut complet (13.584 scrieri). Antrenarea #513 cu datele tinute pe placa a trecut si ea: 3 teste rulate, 0 refuzate, 264 s.
+
+**Cifre:** memorie libera ~126 GiB, folosita ~1,4 GiB. Reteaua merge (100 Mb/s). Pasii, viteza, pierderea si temperatura nu apar in datele primite.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri ale testului care incercau sa iasa din zona permisa (la pasul i8e-golden).
+- Un proces (firul 24) a fost oprit fortat (cod -9).
+- Jurnalul arata „lista terminata” la 280 s, dar starea arata acum o lista noua in lucru.
+
