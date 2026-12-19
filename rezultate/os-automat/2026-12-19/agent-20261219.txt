@@ -649,3 +649,18 @@ Datele nu contin viteza, pierderea sau temperatura.
 
 **Abateri:** nicio eroare si niciun avertisment. Placa de retea a raportat la pornire „LAN_INIT_DONE nu a venit”, dar a pornit normal. Cititorul de carduri e gol, ceea ce nu e o problema.
 
+2026-12-19 12:25 tura 6
+**Acum:** lista automata e la pasul 3 din 7. Testeaza modelul salvat la pasul 66472 pe cele 3 seturi de validare. Rezultatul merge in `/usb/auto/raport-20261219-1214.txt`.
+**Calculatorul:** pornit de aproximativ 11 minute. Foloseste circa 505 MiB de memorie si mai are libera circa 127 GiB. Zona de lucru interna e ocupata cam 84% (26823 din 31808 KiB).
+**Reteaua:** conectata la 100 Mb/s, cu 745 de pachete trimise si 1697 primite.
+**Jurnal:** programul gh-ia a cerut cheia GitHub (`/usb/github.token`), apoi o sarcina s-a incheiat normal (cod 0). Nu apar erori sau avertismente.
+**Lipsesc din date:** viteza, pierderile si temperatura nu sunt raportate. Nu exista lucrari in `/usb/lucrari`.
+
+2026-12-19 12:31 tura 9 ABATERE
+**Acum ruleaza:** lista automata, pasul 3 din 7. Se verifica modelul salvat la pasul 66472 pe 3 seturi de validare. Rezultatele inca nu au aparut.
+
+**Cifre:** calculatorul e pornit de vreo 17 minute. Memorie libera 130242 MiB, folosita ~505 MiB (heap 26823 / 31808 KiB). Pierderile si viteza nu apar in date pentru ca nu ruleaza nicio antrenare. Lucrari in /usb/lucrari: niciuna. Reteaua merge la 100 Mb/s.
+
+**Abateri:** un avertisment la 1022 s: o conexiune catre un server (port 443) n-a mai raspuns si s-a renuntat la ea. Mai devreme, gh-ia a cerut fisierul cu cheia GitHub, iar firul 21 s-a inchis normal (cod 0). Temperatura nu apare in date.
+  abatere: [1022.630] WARN  tcp: x.x.x.x:443 nu mai raspunde, renunt
+
