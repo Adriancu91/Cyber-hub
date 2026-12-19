@@ -1062,3 +1062,34 @@ Nicio eroare sau avertisment. Testul e încă neterminat.
 
 **Lipsesc din randurile noi:** pasul curent, viteza, pierderile si temperatura. Nu se poate spune inca cat a avansat testul.
 
+2026-12-19 20:34 tura 36
+**Ce ruleaza:** lista automata e la pasul **6 din 7**, testul pe placa video (`test-placa`, 72819 pasi, lot 6). Raportul se scrie in `/usb/auto/raport-20261219-1929.txt`. Calculatorul e pornit de circa **1 ora si 6 minute**.
+
+**Placa video:** **66,8 °C**, incarcare **100%** pe nucleu si **76** pe memorie (valoare bruta). Nucleul merge la 1920–1935 MHz, memoria la 9501 MHz, starea de performanta e P0 (maxima).
+
+**Putere:** consum mediu **281,5 W** din limita de **290 W**, deci aproape de plafon. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e termic.
+
+**Memoria calculatorului:** folosit ~5,2 GiB, liber ~122,5 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment in jurnal, toate citirile placii au reusit. In randurile noi nu apar cifre de viteza sau pierderi pentru test.
+
+2026-12-19 20:45 tura 41
+**Ce ruleaza:** lista automata e la testul 6 din 7, un test pe placa video cu 72.819 pasi in loturi de 6. Raportul se scrie in /usb/auto/raport-20261219-1929.txt. Nu e nicio alta lucrare pornita.
+
+**Cifre:** calculatorul merge de circa 1 ora si 17 minute. Memoria e folosita putin, cam 5,2 GB, si sunt liberi circa 122 GB. Reteaua merge la 100 Mb/s.
+
+**Ce lipseste:** jurnalul nu arata cati pasi s-au facut, viteza, pierderile sau temperatura.
+
+**Jurnal:** placa video primeste in bucla aceleasi comenzi. Apare des nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”. Mai apare „soneria canalului de lucru: scriere fara recitire”, care e doar o nota, nu o eroare. Programul gh-ia a cerut acces la cheia GitHub de pe stick. Firul 68 s-a incheiat normal, cu codul 0.
+
+**Abateri:** nicio eroare si niciun avertisment. Testul 6 inca ruleaza.
+
+2026-12-19 20:56 tura 46
+**Ruleaza acum:** lista automata, testul 6 din 7 (test-placa, 72.819 pasi planificati). Calculatorul e pornit de circa 1 h 27 min.
+
+**Cifre:** jurnalul nu arata inca pasul curent, viteza, pierderile sau temperatura. Memorie libera ~122 GiB, folosita ~5,2 GiB (heap ~53% plin). Reteaua merge la 100 Mb/s.
+
+**Jurnal:** placa video primeste aceleasi comenzi in bucla, la fiecare ~20 ms. Toate sunt mesaje informative, fara erori sau avertismente. Programul gh-ia a cerut tokenul GitHub (/usb/github.token). Firul 73 s-a incheiat normal (cod 0).
+
+**Abateri:** nimic grav. Testul 6/7 inca ruleaza.
+
