@@ -1007,3 +1007,31 @@ Nicio eroare sau avertisment. Testul e încă neterminat.
 **Retea:** merge, dar doar la 100 Mb/s. La pornire placa nu a confirmat initializarea (LAN_INIT_DONE).
   abatere: [   7.650] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)
 
+2026-12-19 19:40 tura 6
+**Acum ruleaza** lista automata, pasul 3 din 7: modelul „ultimul-513” este verificat pe 3 seturi de validare. Nu exista lucrari pornite separat.
+**Calculatorul** e pornit de aproximativ 11 minute. Memoria e aproape toata libera (aprox. 127 GiB), iar folosita e doar aprox. 526 MiB.
+**Reteaua** merge normal: legatura e activa la 100 Mb/s, cu 994 pachete trimise si 1865 primite.
+**Jurnalul** nu are erori sau avertismente. Programul gh-ia a cerut acces la cheia GitHub, iar un fir s-a inchis normal (cod 0).
+**Lipsesc din date:** pasi, viteza, pierderi si temperatura, deci nu le pot raporta.
+
+2026-12-19 19:50 tura 11
+**Acum ruleaza:** lista automata, la pasul 3 din 7. Se verifica modelul „ultimul-513” pe 3 seturi de validare. Raportul se scrie in /usb/auto/raport-20261219-1929.txt.
+
+**Cifre:** calculatorul e pornit de aproximativ 22 de minute. Memoria e aproape toata libera: 130.221 MiB liberi, aproximativ 526 MiB folositi. Heap-ul (memoria interna a sistemului) e plin in proportie de 85% (43.249 din 51.092 KiB). Pasii, viteza, pierderile si temperatura nu apar in datele primite.
+
+**Retea:** legatura merge, la 100 Mb/s (1.450 pachete trimise, 3.110 primite).
+
+**Abateri:** niciuna. Nu sunt erori sau avertismente. In jurnal apare doar ca „gh-ia” a cerut acces la fisierul cu cheia GitHub si ca un proces s-a incheiat normal. Nu exista alte lucrari in asteptare.
+
+2026-12-19 20:01 tura 16 ABATERE
+**Acum ruleaza** lista automata, pasul 3 din 7: modelul „ultimul-513” este testat pe 3 seturi de validare. Raportul se scrie in /usb/auto/raport-20261219-1929.txt. Nu e nicio lucrare separata in curs.
+
+**Cifre:** calculatorul e pornit de aproximativ 32 de minute. Sunt libere ~127 GB de memorie si folosite ~526 MB. Starea nu arata pasi, viteza, pierderi sau temperatura.
+
+**Retea:** legatura merge la 100 Mb/s. S-au trimis 1937 de pachete si s-au primit 3876.
+
+**Abatere:** un server extern (port 443) n-a mai raspuns, iar conexiunea a fost abandonata (avertisment).
+
+**De stiut:** programul gh-ia a cerut acces la cheia GitHub de pe stick. Firul 42 s-a incheiat normal (cod 0).
+  abatere: [1924.150] WARN  tcp: x.x.x.x:443 nu mai raspunde, renunt
+
