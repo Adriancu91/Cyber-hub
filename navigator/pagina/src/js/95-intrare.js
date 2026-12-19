@@ -499,7 +499,7 @@ if (!frame) {
   // Only for our test runner: the same input, asked for by a test page.
   // (What is inside a frame is under the pointer, not the frame.)
   const under = (f) => (type, node, ...a) => { for (let s; node && branded(node) && (s = S(node)).frame && !s.tab && !s.api && !S(s.frame).dead; ) { const d = S(s.frame).api.document; node = d.body ?? d.documentElement ?? d; } return f(type, node, ...a); };
-  hOn('testInput', () => { X.testInput = { mouse: timed(under(inputMouse)), touch: timed(under(inputTouch)), wheel: inputWheel, files: (el, list) => filesChosen(S(el), list), heard: (x, deep) => heardForTests(x, deep), report: (w, message) => { const d = S(S(w).api.document); S(w).api.reportOf('test', { message }, d.endpoints?.get('default')); }, idOf: (x) => `n${S(x).id}`, key: timed((...a) => { const t = tabOf(caller() ?? win); if (t && t !== (X.focusTab ?? X.tab)) switchTab(t); return inputKey(...a); }) }; oDefine(win, '__intrare', { value: X.testInput }); });
+  hOn('testInput', () => { X.testInput = { mouse: timed(under(inputMouse)), touch: timed(under(inputTouch)), wheel: inputWheel, files: (el, list) => filesChosen(S(el), list), get keys() { return X.testKeys; }, heard: (x, deep) => heardForTests(x, deep), report: (w, message) => { const d = S(S(w).api.document); S(w).api.reportOf('test', { message }, d.endpoints?.get('default')); }, idOf: (x) => `n${S(x).id}`, key: timed((...a) => { const t = tabOf(caller() ?? win); if (t && t !== (X.focusTab ?? X.tab)) switchTab(t); return inputKey(...a); }) }; oDefine(win, '__intrare', { value: X.testInput }); });
 }
 if (frame && !frame.worker && X.testInput) {
   oDefine(win, '__intrare', { value: X.testInput });

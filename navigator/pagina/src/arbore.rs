@@ -78,6 +78,10 @@ pub struct World {
     pub answers: alloc::collections::VecDeque<String>,
     pub asked: Vec<String>,
     pub touch: bool,
+    /// The access keys (`Pagina::passkeys`): are there any, those kept (id, text), what the user answers.
+    pub passkeys: bool,
+    pub keys: Vec<(String, String)>,
+    pub chosen: Option<Chosen>,
     /// `Pagina::pixel_ratio`; 0 = 1.
     pub ratio: f64,
     /// Sites may have service workers.
@@ -615,6 +619,22 @@ impl Pagina for Arbore {
     }
     fn share(&mut self, _title: &str, _text: &str, _url: &str, _files: u32) -> bool {
         true
+    }
+    fn passkeys(&self) -> bool {
+        self.world.passkeys
+    }
+    fn kept_passkeys(&mut self) -> Vec<String> {
+        self.world.keys.iter().map(|k| k.1.clone()).collect()
+    }
+    fn keep_passkey(&mut self, id: &str, key: Option<&str>) {
+        self.world.keys.retain(|k| k.0 != id);
+        if let Some(t) = key {
+            self.world.keys.push((id.to_string(), t.to_string()));
+        }
+    }
+    fn ask_passkey(&mut self, make: bool, site: &str, names: &[(&str, &str)]) -> Option<Chosen> {
+        self.world.lines.push(alloc::format!("{} {site}: {}", if make { "new key" } else { "key" }, names.iter().map(|n| alloc::format!("{} ({})", n.0, n.1)).collect::<Vec<_>>().join(", ")));
+        self.world.chosen
     }
     fn handles(&mut self, on: bool, _scheme: &str, _url: &str, _origin: &str) -> bool {
         on

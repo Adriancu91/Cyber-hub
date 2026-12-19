@@ -105,6 +105,13 @@ const VENDOR: &str = r#"
   d.get_named_cookie = async (name) => (await d.get_all_cookies()).find((c) => c.name === name) ?? null;
   // (The tree of the runner says yes to every site.)
   d.set_rph_registration_mode = async () => {};
+  d.add_virtual_authenticator = async (o) => I.keys.add(o);
+  d.remove_virtual_authenticator = async (id) => I.keys.remove(id);
+  d.add_credential = async (id, c) => I.keys.put(id, c);
+  d.get_credentials = async (id) => I.keys.list(id);
+  d.remove_credential = async (id, key) => I.keys.drop(id, key);
+  d.remove_all_credentials = async (id) => I.keys.clear(id);
+  d.set_user_verified = async (id, uv) => I.keys.verified(id, uv);
   d.generate_test_report = async (message, w) => { I.report(w || window, message); };
   d.action_sequence = async (sources) => {
     await soon();
@@ -557,6 +564,7 @@ fn one(t: &str) {
     tree.world.url = address;
     tree.world.now_ms = Some(now);
     tree.world.touch = true;
+    tree.world.passkeys = true;
     tree.world.jar = Some(with_jar);
     tree.world.tabs = Some(Vec::new());
     tree.world.all = server();

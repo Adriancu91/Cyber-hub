@@ -98,6 +98,15 @@ pub enum ParserStop {
     End,
 }
 
+/// The answer to `Pagina::ask_passkey`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Chosen {
+    /// Which of the accounts shown (0 for a new key).
+    pub which: usize,
+    /// Has the user shown that it is him (his password or PIN, given now)? Sites count on it: only the truth.
+    pub verified: bool,
+}
+
 /// `document.write` (`Pagina::parser_write`).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Written<'a> {
@@ -564,6 +573,24 @@ pub trait Pagina {
     /// Shows this film there (its size is given), in place of the one before; `None` = closes it. Says how large the window is. The
     /// user closes it, or makes it larger: `Page::small_window`.
     fn small_window(&mut self, _el: Option<Node>, _width: f64, _height: f64) -> Option<(f64, f64)> {
+        None
+    }
+    /// Can the user enter sites with access keys ("passkeys") kept by you? With `false` pages do not see any of it, and use passwords.
+    /// Say `true` only when the four functions after this one are in place.
+    fn passkeys(&self) -> bool {
+        false
+    }
+    /// All the access keys that you keep, as you got them in `keep_passkey`.
+    fn kept_passkeys(&mut self) -> Vec<String> {
+        Vec::new()
+    }
+    /// Keep this access key (a new one, or instead of the one with the same `id`); `None` = forget it. The text has the private key in
+    /// it: whoever reads it can enter the user's account, so keep it encrypted, and show it to nobody.
+    fn keep_passkey(&mut self, _id: &str, _key: Option<&str>) {}
+    /// A site (its name is given) wants a new access key for an account (`make`), or one of those that the user has for it: show the site and
+    /// the accounts (name, name to show), let the user choose, and come back; the page waits. Never say yes for him. `None` = he does not want.
+    /// No accounts and not `make` = he has no key for this site: tell him, and come back when he has closed it (the site must not learn it by the time).
+    fn ask_passkey(&mut self, _make: bool, _site: &str, _names: &[(&str, &str)]) -> Option<Chosen> {
         None
     }
     /// A site asks for a name and a password that you keep for it: (name, password, the name to show). `ask` = let the user choose and say yes;

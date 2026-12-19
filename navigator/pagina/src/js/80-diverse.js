@@ -203,6 +203,6 @@ oDefine(CSS, Symbol.toStringTag, { value: 'CSS', configurable: true });
 }
 {
   const crypto = brand(oCreate(Crypto.prototype), {});
-  oDefine(win, 'crypto', { get: { get crypto() { if (this !== win && this !== undefined) throw new TypeError('not a window'); return crypto; } }.__lookupGetter__('crypto'), set: undefined, enumerable: true, configurable: true });
+  oDefine(win, 'crypto', { get: { get crypto() { if (this !== win && this !== undefined && this !== S(win).outer) throw new TypeError('not a window'); return crypto; } }.__lookupGetter__('crypto'), set: undefined, enumerable: true, configurable: true });
   oDefine(win, 'CSS', { value: CSS, writable: true, configurable: true });
 }

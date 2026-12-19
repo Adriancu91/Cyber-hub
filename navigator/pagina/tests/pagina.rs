@@ -2854,3 +2854,50 @@ fn names_in_handlers_and_links_of_other_kinds() {
         assert!(asked.is_empty());
     });
 }
+
+/// An access key ("passkey") from its making to its use: what the site gets can be checked with the public key; the private one stays
+/// with the page engine. Without its word, pages do not see any of this. And `window.crypto` is there in frames too.
+#[test]
+fn entering_with_an_access_key() {
+    run(|| {
+        let open = |on: bool, chosen: Option<cyber_pagina::Chosen>, keys: Vec<(String, String)>, html: &str| {
+            let mut tree = Arbore::new(true);
+            tree.world.url = "https://cont.exemplu.ro/intra".into();
+            tree.world.now_ms = Some(now);
+            tree.world.passkeys = on;
+            tree.world.chosen = chosen;
+            tree.world.keys = keys;
+            tree.open(html);
+            let mut p = Page::new(tree, Limits { max_steps: 50_000_000, ..Limits::default() }).expect("the prelude runs");
+            p.load();
+            p
+        };
+        let mut p = open(false, None, Vec::new(), "<iframe srcdoc='<script>console.log(typeof window.crypto.subtle)</script>'></iframe><script>console.log(typeof PublicKeyCredential)</script>");
+        assert_eq!(lines(&mut p), ["undefined", "object"]);
+        let yes = Some(cyber_pagina::Chosen { which: 0, verified: true });
+        let make = "<script>const u8 = (b) => new Uint8Array(b), no = (e) => console.log(e.name), make = (rp, n) => navigator.credentials.create({ publicKey: { challenge: u8([1, 2]), rp: { name: 'Exemplu', ...rp }, user: { id: u8([7, n]), name: 'ana' + n, displayName: 'Ana' }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }], authenticatorSelection: { residentKey: 'required' } } });\
+            (async () => { const c = await make({ id: 'exemplu.ro' }, 1).catch(no); if (!c) return; console.log(c.type, c.authenticatorAttachment, u8(c.rawId).length, new TextDecoder().decode(c.response.clientDataJSON));\
+              await make({ id: 'alt.ro' }, 2).catch(no); await make({ id: 'ro' }, 2).catch(no);\
+              const a = await navigator.credentials.get({ publicKey: { challenge: u8([9]), rpId: 'exemplu.ro', userVerification: 'required' } }), r = a.response, d = u8(r.signature), num = (i) => { const n = d[i + 1], b = d.slice(i + 2, i + 2 + n), o = u8(32); const t = b.slice(Math.max(0, n - 32)); o.set(t, 32 - t.length); return [o, i + 2 + n]; }, [x, i] = num(2), [y] = num(i);\
+              const key = await crypto.subtle.importKey('spki', c.response.getPublicKey(), { name: 'ECDSA', namedCurve: 'P-256' }, true, ['verify']), hash = u8(await crypto.subtle.digest('SHA-256', r.clientDataJSON));\
+              console.log(a.id === c.id, u8(r.userHandle).join(), u8(r.authenticatorData)[32], await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, u8([...x, ...y]), u8([...u8(r.authenticatorData), ...hash]))) })()</script>";
+        let mut p = open(true, yes, Vec::new(), make);
+        let l = lines(&mut p);
+        assert_eq!(l, [
+            "new key exemplu.ro: ana1 (Ana)",
+            "public-key platform 32 {\"type\":\"webauthn.create\",\"challenge\":\"AQI\",\"origin\":\"https://cont.exemplu.ro\",\"crossOrigin\":false}",
+            "SecurityError",
+            "SecurityError",
+            "key exemplu.ro: ana1 (Ana)",
+            "true 7,1 5 true",
+        ]);
+        let keys = p.page_mut().world.keys.clone();
+        assert_eq!(keys.len(), 1);
+        // The user says no; another site has nothing here, and he is told so.
+        let mut p = open(true, None, keys.clone(), make);
+        assert_eq!(lines(&mut p), ["new key exemplu.ro: ana1 (Ana)", "NotAllowedError"]);
+        let mut p = open(true, yes, keys, "<script>navigator.credentials.get({ publicKey: { challenge: new Uint8Array(1) } }).catch((e) => console.log(e.name))</script>");
+        p.page_mut().world.lines.retain(|l| !l.is_empty());
+        assert_eq!(lines(&mut p)[0], "key cont.exemplu.ro: ");
+    });
+}

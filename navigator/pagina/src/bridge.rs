@@ -92,6 +92,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/94-tras.js"),
     include_str!("js/94-servicii.js"),
     include_str!("js/94-avize.js"),
+    include_str!("js/94-acces.js"),
     include_str!("js/94-curatare.js"),
     include_str!("js/95-intrare.js"),
     include_str!("js/95-raspunsuri.js"),
@@ -1390,6 +1391,20 @@ impl<P: Pagina + 'static> Bridge<P> {
                 "ratio" => V::Number(p.pixel_ratio()),
                 "touch" => V::Bool(p.has_touch()),
                 "picker" | "ask" | "print" | "letter" | "pip?" | "pip" | "unnotify" | "badge" | "front" | "password" | "privacy" | "askPermission" => ask(p, a),
+                "passkeys" => V::Bool(p.passkeys()),
+                "passkeyList" => V::List(p.kept_passkeys().into_iter().map(V::String).collect()),
+                "passkeyKeep" => {
+                    let what = match a.get(2) {
+                        Some(V::String(t)) => Some(t.as_str()),
+                        _ => None,
+                    };
+                    p.keep_passkey(text(a, 1), what);
+                    V::Undefined
+                }
+                "passkeyAsk" => {
+                    let names: Vec<(&str, &str)> = (3..a.len()).step_by(2).map(|i| (text(a, i), text(a, i + 1))).collect();
+                    p.ask_passkey(flag(a, 1), text(a, 2), &names).map_or(V::Null, |x| V::List(alloc::vec![V::Number(x.which as f64), V::Bool(x.verified)]))
+                }
                 "handles" => V::Bool(p.handles(flag(a, 1), text(a, 2), text(a, 3), text(a, 4))),
                 "share" => V::Bool(p.share(text(a, 1), text(a, 2), text(a, 3), num(a, 4) as u32)),
                 "highlights" => {
