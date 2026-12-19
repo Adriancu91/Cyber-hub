@@ -4,6 +4,7 @@ Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârfu
 
 | Când | Ramura | Commit | Rezultat | Ce a picat | Durata |
 |---|---|---|---|---|---|
+| 19.12 09:00 | `main` [candidat] | `87ee832` | **candidat picat** (11 trecute) | Try authenticating with:  gh auth login | 15 min |
 | 19.12 03:09 | `main` | `cfd4430` | **roșu** (436 trecute) | https-real  | 2 h 33 min |
 | 19.12 05:12 | `main` [candidat] | `719f66f` | **candidat bun** `cand-766c` (11 scenarii; încărcarea picată cu HTTP 408, reluată de mână 06:40) | — | 26 min |
 | 19.12 03:23 | `main` [candidat] | `37cf897` | **candidat bun** `cand-766b` (12 scenarii) | — | 19 min |
