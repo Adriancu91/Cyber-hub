@@ -500,3 +500,28 @@ Datele nu contin viteza, pierderea sau temperatura.
 
 **Abateri:** nu apare nicio eroare sau avertisment. Placa raporteaza o usoara incetinire (codul 0x4), dar nu din cauza caldurii. Randurile noi din jurnal nu contin progresul testului (pasi facuti, viteza, pierderi), asa ca nu se vede cat a avansat.
 
+2026-12-19 09:44 tura 141
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test-placa, adunare q8, 72.819 pasi planificati, lot 6). Raportul se scrie in /usb/lucrari/raport-20261219-0449.txt. Nu exista alte lucrari in coada. Calculatorul e pornit de aproximativ 4 h 55 min.
+
+**Placa video:** 65,7 °C, nucleul la 1935 MHz si memoria la 9501 MHz, in starea de performanta maxima (P0). Nucleul e incarcat 100%, memoria 72%. Consuma 279,8 W din limita de 290 W.
+
+**Memorie si retea:** sunt libere aproximativ 122,5 GiB, iar sistemul foloseste 5,2 GiB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza un motiv de incetinire cu codul 0x04, care nu este termic, iar puterea e aproape de limita. In randurile noi nu apar pasii facuti, viteza sau pierderile testului. Testul 6/7 inca nu s-a terminat.
+
+2026-12-19 09:54 tura 146
+- **Acum ruleaza:** lista automata, pasul 6 din 7, testul placii video (`test-placa`), setat la 72.819 pasi, lot 6. Calculatorul e pornit de aproximativ 5 ore si 5 minute.
+- **Placa video:** lucreaza la 100% incarcare, cu memoria ei incarcata la 73. Merge la viteza maxima (stare P0), cu nucleul la 1920 MHz si memoria la 9501 MHz.
+- **Temperatura si consumul:** placa are aproximativ 66 °C. Consuma in medie aproximativ 281 W, aproape de limita de 290 W. Exista un motiv de incetinire (cod 0x4), dar nu e din cauza caldurii.
+- **Memoria calculatorului:** sunt folositi aproximativ 5,2 GB si mai sunt liberi aproximativ 122 GB. Reteaua e conectata la 100 Mb/s.
+- **Abateri:** in jurnal nu apar erori sau avertismente, doar note de rutina. Jurnalul nu arata pasul curent, viteza sau pierderile, deci nu pot spune cat a avansat testul.
+
+2026-12-19 10:05 tura 151
+**Acum ruleaza:** lista automata, pasul 6 din 7, un test pe placa video cu 72.819 pasi planificati. Raportul se scrie in /usb/auto/raport-20261219-0449.txt. Alte lucrari nu sunt pornite.
+
+**Cifre:** calculatorul e pornit de circa 5 ore si 16 minute. Memoria libera e de circa 122 GiB, iar cea folosita de circa 5,2 GiB. Reteaua merge la 100 Mb/s (15.658 pachete trimise, 35.202 primite).
+
+**Din jurnal:** apar doar scrieri de rutina catre placa video, repetate cam la fiecare 40 ms. Jurnalul nu arata pasul curent, viteza, pierderile sau temperatura.
+
+**Abateri:** nu apar erori sau avertismente. Testul 6/7 inca nu s-a terminat.
+
