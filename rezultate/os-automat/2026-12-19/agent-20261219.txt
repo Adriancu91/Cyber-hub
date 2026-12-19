@@ -1221,3 +1221,30 @@ Nicio eroare sau avertisment. Testul e încă neterminat.
 
 **Altele:** reteaua e conectata la 100 Mb/s. Ultimul rand din jurnal e de acum vreo 24 de secunde. Testul 6/7 nu e inca terminat, iar in /usb/lucrari nu e nicio lucrare.
 
+2026-12-19 23:15 tura 111
+- **Ce ruleaza:** lista automata e la testul **6 din 7** (test pe placa video, planificat la **72.819 pasi**). Nu are inca rezultat. Raportul se scrie in `/usb/auto/raport-20261219-1929.txt`. Nu exista alte lucrari pornite.
+- **Calculatorul:** merge de **3 ore si 47 de minute**. Are **~122 GB** memorie libera si **~5,2 GB** folosita.
+- **Reteaua:** e conectata la 100 Mb/s (12.600 pachete trimise, 23.294 primite).
+- **Jurnalul nou:** contine doar scrieri de rutina in placa video, care se repeta la fiecare cateva sutimi de secunda. Nu apare nicio eroare si niciun avertisment.
+- **Lipsesc:** pasul curent, viteza, pierderile si temperatura nu apar in datele primite, asa ca nu le pot raporta acum.
+
+2026-12-19 23:26 tura 116
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video (72.819 pasi, lot 6). Calculatorul e pornit de circa 3 ore si 57 de minute. In randurile noi nu apar pasul curent, viteza sau pierderile.
+
+**Placa video:** 66 °C si lucreaza la maximum (nucleu 100%, memorie 70%, ceas 1920 MHz). Consuma circa 281 W din limita de 290 W.
+
+**Memoria:** 5,2 GiB folositi, circa 122 GiB liberi. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare sau avertisment. Placa raporteaza un motiv de incetinire (cod 0x04), dar nu e de la temperatura. Probabil e de la limita de putere, fiind aproape de ea.
+
+2026-12-19 23:37 tura 121
+**Ce ruleaza:** lista automata, pasul 6 din 7: un test pe placa video (72.819 pasi, lot 6). Raportul se scrie in /usb/auto/raport-20261219-1929.txt. Nu exista lucrari in /usb/lucrari.
+
+**Placa video:** lucreaza la maximum (P0), cu nucleul incarcat 100% si memoria 70%. Temperatura este de circa 66,8 °C. Ceasul nucleului e 1920 MHz, iar al memoriei 9501 MHz.
+
+**Putere:** placa consuma in medie circa 281,6 W, din limita de 290 W. Exista un motiv de incetinire (cod 0x04), dar nu e de la caldura.
+
+**Calculator:** pornit de aproximativ 4 ore si 8 minute. Foloseste circa 5,2 GB de memorie si mai are libera circa 122,5 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** in randurile noi nu apar erori sau avertismente, doar note obisnuite. Aceste randuri nu contin date despre pierderi sau viteza.
+
