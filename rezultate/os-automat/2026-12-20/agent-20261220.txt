@@ -508,3 +508,32 @@ Abateri: nicio eroare si niciun avertisment. Jurnalul nu arata inca pasii facuti
 - Ultimul rand din jurnal (pornirea testului) e taiat la mijloc.
   abatere: [   9.010] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)
 
+2026-12-20 10:15 tura 6
+**Ce ruleaza:** lista automata, pasul 4 din 5: un test pe placa video (`test-placa`), cu 36.446 pasi programati. Raportul se scrie in `/usb/auto/raport-20261220-1004.txt`. Nu sunt alte lucrari in asteptare.
+
+**Cifre:** jurnalul nou nu arata inca pasul curent, viteza, pierderile sau temperatura. Contine doar scrieri repetate in placa video, cam la fiecare 20-40 ms, deci testul pare sa lucreze.
+
+**Memorie:** ocupati aproximativ 5,2 GB, liberi aproximativ 122 GB (din care zona de lucru a sistemului: ~350 MB din ~4,8 GB). Calculatorul e pornit de aproximativ 11,5 minute, iar reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Testul 4/5 inca nu s-a terminat.
+
+2026-12-20 10:25 tura 11
+**Ruleaza acum:** lista automata, pasul 4 din 5, un test pe placa video de 36.446 de pasi. Raportul se scrie in /usb/auto/raport-20261220-1004.txt. In /usb/lucrari nu e nicio lucrare.
+
+**Cifre:** jurnalul nou arata doar scrieri catre placa video, repetate cam la fiecare 0,02-0,04 secunde. Nu apar pasi facuti, viteza, pierderi sau temperatura, asa ca nu se vede cat a avansat testul.
+
+**Memorie:** folosit cam 5,2 GB, liber cam 122 GB. Calculatorul e pornit de aproximativ 22 de minute.
+
+**Retea:** conectata la 100 Mb/s, pachetele circula normal.
+
+**Abateri:** nu apare nicio eroare si niciun avertisment, doar mesaje obisnuite. Testul e inca in lucru, nu s-a terminat.
+
+2026-12-20 10:36 tura 16
+**Acum ruleaza:** lista automata, randul 4 din 5. Este un test pe placa video (GPU), cu 36.446 pasi in loturi de 6 si un punct de control la fiecare 2.000 de pasi.
+
+**Cifre:** calculatorul e pornit de circa 32 de minute. Memoria are liber circa 122 GiB, iar folosit circa 5,2 GiB. Nu apar date despre pasul curent, viteza, pierderi sau temperatura.
+
+**Jurnal:** sunt doar mesaje obisnuite (INFO) de la GPU, care se repeta in bucla, plus nota „C-55 fereastra cu Adrian (P6-42)”. Nu apar erori sau avertismente.
+
+**Altele:** reteaua e conectata (100 Mb/s) si nu sunt lucrari in asteptare. Testul nu s-a terminat inca.
+
