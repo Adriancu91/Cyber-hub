@@ -497,3 +497,14 @@ Abateri: nicio eroare si niciun avertisment. Jurnalul nu arata inca pasii facuti
 
 **In rest:** verificarea GitHub (gh-ia) ruleaza la circa 2 minute si se termina de fiecare data fara eroare. Ciclul de test Q-5 a listat coada pe cand-766a.
 
+2026-12-20 10:04 tura 1 ABATERE
+**Acum:** testul pe placa (nr. 1, pasul 4 din 5 al listei automate) a pornit la 32,9 s. Inca nu exista cifre de pasi, viteza sau pierderi; sunt planificati 36446 de pasi.
+
+**Sistem:** pornit de 33 s. Memoria e aproape toata libera: 130597 MiB liberi, aproximativ 151 MiB folositi. Reteaua merge la 100 Mb/s. Nu ruleaza nicio alta lucrare. Temperatura nu apare inca.
+
+**Abateri:**
+- Verificarea de sanatate are 1 avertisment: exista un raport vechi de cadere de la kronos (15.12.2026, 15:24). De la pornire nu a cazut nimic.
+- La 6,8 s jurnalul spunea „lista terminata”, dar acum lista apare din nou „in lucru”. Pare o nepotrivire intre cele doua.
+- Ultimul rand din jurnal (pornirea testului) e taiat la mijloc.
+  abatere: [   9.010] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)
+
