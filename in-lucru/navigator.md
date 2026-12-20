@@ -1,1 +1,1 @@
-liber · terminat 2026-12-20 03:13 · următorul pas: N3b, B6 — întâi scăderea `fetch/http-cache/split-cache.html`, dosarele nemăsurate (shadow-dom, IndexedDB, streams, workers), apoi părțile 108+ (`<select>` cu înfățișare proprie, pointerevents)
+ocupat · început 2026-12-20 06:21 · sarcina: N3b, B6 — scăderea split-cache.html, dosarele nemăsurate (shadow-dom, IndexedDB, streams, workers), apoi părțile 108+ · estimat gata: 09:06
