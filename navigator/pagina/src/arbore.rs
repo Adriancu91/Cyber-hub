@@ -1190,7 +1190,8 @@ impl Pagina for Arbore {
             return None;
         }
         self.size_up(el);
-        let own = self.styles.animated.get(&el).is_some_and(|l| l.iter().any(|d| d.0 == property));
+        // (What an animation says as it is; but a size that is no length is worked out.)
+        let own = self.styles.animated.get(&el).is_some_and(|l| l.iter().any(|d| d.0 == property && (!matches!(property, "width" | "height") || (d.1.ends_with("px") && !d.1.contains('(')))));
         if self.world.laid && !own {
             if let Some(v) = self.used(el, property) {
                 return Some(v);

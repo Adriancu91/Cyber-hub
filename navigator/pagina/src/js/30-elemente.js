@@ -750,18 +750,25 @@ function pseudoValue(s, k) {
 function computedValue(el, k) {
   let v = computedText(el, k);
   if (typeof v === 'string' && v !== '') {
-    if (/^stroke-(?:dash|width)/.test(k) && /\d(?![\w.%])/.test(v) && !v.includes('(')) v = v.replace(/(^|[\s,])([+-]?[\d.]+)(?=$|[\s,])/g, '$1$2px');
+    if (k === 'line-height' && /^[\d.]+$/.test(v)) v = `${+(+v * (parseFloat(styleAsNow(el, 'font-size')) || 16)).toPrecision(6)}px`;
+    else if (/^stroke-(?:dash|width)/.test(k) && /\d(?![\w.%])/.test(v) && !v.includes('(')) v = v.replace(/(^|[\s,])([+-]?[\d.]+)(?=$|[\s,])/g, '$1$2px');
     else if (k === 'paint-order' && v !== 'normal') v = longhandValue(k, v) ?? 'normal';
     else if (k === 'd' && v.startsWith('path(')) { const s = absolutePath(pathSteps(unquoted(v.slice(5, -1).trim()))); v = s.length === 0 ? 'none' : `path("${pathText(s)}")`; }
     // (An address as it was written: the page engine may leave it so.)
     else if (v.includes('url(') && !k.startsWith('--')) v = v.replace(/url\("([^"\\]*)"\)/g, (all, u) => { if (u === '' || u[0] === '#' || /^[a-z][a-z\d+.-]*:/i.test(u)) return all; const full = hResolve(u, baseUrl(docState(el))); return full ? `url("${full}")` : all; });
   }
  if (k.endsWith('opacity') && typeof v === 'string' && /^[+-]?[\d.]+%?$/.test(v)) return numText(inGrammar(k, grammarOf(k)?.words, readNumber(v))); return typeof v === 'string' && v.includes('(') && !k.startsWith('--') && HAS_MATH.test(v) ? mathInside(v, true, SHORTHANDS.has(k) ? '' : k) ?? v : v; }
+const styleAsNow = (el, k) => el.animated?.(el, k).get(k) ?? hStyle(el.id, k) ?? '';
+const SIZED_NOW = new Set(['width', 'height', 'line-height']);
 /** (94-toate.js) */
 let computedOwn = (el, k, said) => said;
 function computedText(el, k) {
   if (k.startsWith('--')) return computedOwn(el, k, el.animated?.(el, k).get(k) ?? hStyle(el.id, k) ?? (el.style ? styleMap(el.style).get(k)?.[0] : undefined)) ?? '';
-  const v = el.animated?.(el, k).get(k) ?? el.smilCss?.get(k) ?? (el.smil?.has(k) ? shapeStyle(el, k) : null) ?? hStyle(el.id, k) ?? (el.ns === SVG ? shapeStyle(el, k) : null);
+  let moved = el.animated?.(el, k).get(k);
+  // (What a script reads of a size is how large it is, of a line how high.)
+  if (moved !== undefined && moved.includes('%') && /^(?:margin|padding)-/.test(k)) { const p = hParent(el.id), w = p === null ? NaN : parseFloat(hStyle(p, 'width') ?? ''); if (w - w === 0) { const t = moved.replace(/([+-]?[\d.]+)%/g, (_, n) => `${+n * w / 100}px`); moved = t.includes('(') ? mathInside(t, true, k) ?? moved : t; } }
+  else if (moved !== undefined && SIZED_NOW.has(k) && !/^[\d.]+px$/.test(moved)) { const now = hStyle(el.id, k); if (/^-?[\d.]+px$/.test(now ?? '')) moved = now; }
+  const v = moved ?? el.smilCss?.get(k) ?? (el.smil?.has(k) ? shapeStyle(el, k) : null) ?? hStyle(el.id, k) ?? (el.ns === SVG ? shapeStyle(el, k) : null);
   if (/^(?:transition|animation)-/.test(k)) return computedMotion(k, v);
   if (el.ns === SVG && (k === 'width' || k === 'height') && DRAWN_SIZE.has(el.local) && v !== null && v !== undefined && !/^[\d.]+px$/.test(v) && rendered(el) && !svgHidden(el)) return drawnSize(el, k, v);
   if (el.ns === SVG && k === 'transform' && (v === null || v === undefined || v === 'none')) { const t = hAttr(el.id, TRANSFORM_ATTR[el.local] ?? 'transform'), l = t === null || (el.style && styleMap(el.style).has('transform')) ? null : transformsOf(t); if (l !== null && l.length > 0) return `matrix(${l.reduce((a, r) => mulMatrix(a, r.m), SAME_MATRIX).map((n) => `${+n.toPrecision(6) + 0}`).join(', ')})`; }
@@ -783,10 +790,12 @@ function drawnSize(e, k, v) {
   return px.includes('(') ? mathInside(px, true, k) ?? v : px;
 }
 /** What an animation makes of `transform`, as one matrix; percentages are of the box. */
-function matrixText(el, v) {
+function matrixText(el, v) { v = flatTransform(el, v); try { return `${new win.DOMMatrix(v)}`; } catch { return v; } }
+/** The same transform with every percentage worked out. */
+function flatTransform(el, v) {
   const r = v.includes('%') ? [parseFloat(hStyle(el.id, 'width')) || 0, parseFloat(hStyle(el.id, 'height')) || 0] : null;
   const px = (t, i) => t.replace(/([+-]?[\d.]+)%/g, (_, n) => `${+n * r[i] / 100}px`), plain = r === null ? v : v.replace(/(translate(?:3d|x|y)?)\(([^()]*(?:\([^()]*\)[^()]*)*)\)/gi, (_, f, a) => `${f}(${a.split(',').map((x, i) => px(x, /y$/i.test(f) ? 1 : Math.min(i, 1))).join(',')})`);
-  try { return `${new win.DOMMatrix(plain.replace(/calc\(([+-]?[\d.]+)px \+ ([+-]?[\d.]+)px\)/g, (_, a, b) => `${+a + +b}px`))}`; } catch { return v; }
+  return plain.replace(/calc\(([+-]?[\d.]+)px \+ ([+-]?[\d.]+)px\)/g, (_, a, b) => `${+a + +b}px`);
 }
 idl(CSSStyleDeclaration);
 oDefine(CSSStyleDeclaration.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true });
