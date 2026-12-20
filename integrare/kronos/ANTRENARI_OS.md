@@ -9,7 +9,7 @@ Scrie doar supraveghetorul Kronos. Centrul copiază cererea în `placa/coada-os.
 
 **Condiții înainte de pornire**
 1. Pre-înregistrarea `docs/preinregistrari/2026-12-20_os_fara_bucati_t152_s1163.md` e pe GitHub, în repo-ul Kronos. O scrie executantul; azi e oprit de conflictul git, deci are nevoie întâi de „da”-ul lui Adrian pentru el.
-2. Un candidat verde care conține `87ee832` (P6-554). `cand-766a` și `os-778` nu îl au. (20 dec 05:20) `os-781` îl are, dar CI 781 e roșu la teste-11, deci nu e bun de pornire. Cel mai bine: versiunea verde de după reparație (`5ab06b2`, CI 785), care are și `e0221df` (a doua probă nu scrie peste primul model).
+2. Un candidat verde care conține `87ee832` (P6-554). `cand-766a` și `os-778` nu îl au. (20 dec 05:20) `os-781` îl are, dar CI 781 e roșu la teste-11, deci nu e bun de pornire. (20 dec 08:25) Versiunea aleasă de sesiunea OS: `os-786` (`5ab06b2`, CI 786, în lucru), care are și `e0221df` (a doua probă nu scrie peste primul model). Se pornește doar dacă iese verde.
 3. Pachetul `S181_R0_t152_s1163_start` (4 fișiere, din `C:\Kronos\cyberspace\lucru\pachet_os\`) pus pe stick de centru, în `antrenare\pachete\S181_R0_t152_s1163_start\`, cu un `SHA256SUMS`:
 ```
 4df1d0d9da5ec10d51bcb3d563f45426e7fa1101b50e9ae22e1db37ec4252a60  FORMAT.md
