@@ -9,3 +9,4 @@ Q-3 · GATA 01:48 · antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 
 Q-4 · PORNIT 01:54 · cand-766a
 Q-4 · GATA 08:13 · antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 cu arena in VRAM: pierderea porneste de la ln V si ; REZULTAT: 7 rulate, 0 refuzate, 22748 s; teste p
 Q-5 · PORNIT 08:18 · cand-766a
+Q-5 · GATA 09:00 · EXAMEN: bpb 1.2683 pe grupul de 3 texte (suma bitilor 357866.857 / suma octetilor 282155, ca bpb_romana_curat ; REZULTAT: 2 rulate, 0 refuzate, 2527 s; teste pe
