@@ -428,3 +428,36 @@ Nu apar erori sau avertismente, toate randurile sunt informative.
 
 **Abateri:** nu apar erori sau avertismente. Jurnalul nu arata inca pasi, viteza sau pierderi pentru testul curent, deci testul 6/7 e neterminat.
 
+2026-12-20 07:52 tura 171
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, 72.819 pasi planificati, lot 6). Jurnalul nu arata inca pasi facuti, viteza sau pierderi. Nu e nicio lucrare in /usb/lucrari.
+
+**Placa video:** lucreaza la 100% (memoria ei la 72%), la 67 °C, cu nucleul la 1.920 MHz si memoria la 9.501 MHz, la performanta maxima (P0).
+
+**Putere:** consuma aproximativ 281 W, aproape de limita de 290 W. Placa raporteaza o incetinire cu codul 0x4, dar nu din cauza caldurii.
+
+**Calculatorul:** merge de circa 12,4 ore. Foloseste circa 5,2 GB de memorie si mai are libera circa 122 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Toate valorile placii s-au citit fara blocaje. Jurnalul noteaza doar ca semnalul catre canalul de lucru e trimis fara verificare ulterioara, o nota de informare.
+
+2026-12-20 08:02 tura 176
+Ruleaza lista automata, pasul 6 din 7: un test al placii video (lot 6, 72.819 pasi planificati). Nu ruleaza nicio alta lucrare. Calculatorul e pornit de aproximativ 12 ore si 33 de minute.
+
+Placa video: 67 °C, ceas nucleu 1905 MHz, memorie 9501 MHz, stare P0. Nucleul e incarcat 100%, memoria 72%.
+
+Puterea medie e de 280,8 W, aproape de limita de 290 W. Placa e incetinita (cod 0x04), dar nu din cauza temperaturii. Toate valorile s-au citit fara probleme.
+
+Memorie: folositi aproximativ 5,2 GiB, liberi aproximativ 122,5 GiB. Reteaua e conectata la 100 Mb/s.
+
+Abateri: nicio eroare si niciun avertisment. Jurnalul nu arata inca pasii facuti, viteza sau pierderile pentru acest test. Notele repetate „fereastra cu Adrian (P6-42)” sunt doar insemnari tehnice.
+
+2026-12-20 08:13 tura 1
+**Acum:** lista automata e in lucru, la ultimul pas [7/7], antrenarea „punct-513”. In aceste randuri de jurnal nu apar inca pasi, viteza sau pierderi pentru ea. Nu apare nici temperatura.
+
+**Test placa video nr. 2:** toti cei 17 pasi au trecut (5.864.297 scrieri). Rapoartele au fost trimise cu succes in hub.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Blocarea e o protectie, testul a trecut oricum.
+- Procesul 235 a fost oprit fortat (cod -9).
+
+**Calculator:** pornit de aproximativ 12 ore si 44 de minute. Memorie folosita: circa 5 GiB, libera: circa 123 GiB. Reteaua merge la 100 Mb/s.
+
