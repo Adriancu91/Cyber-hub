@@ -368,3 +368,32 @@ Placa e incetinita usor (cod 0x4), dar nu din cauza temperaturii.
 Memoria calculatorului: ~5,2 GiB folositi, ~122,5 GiB liberi. Reteaua e conectata la 100 Mb/s.
 Nu apar erori sau avertismente, toate randurile sunt informative.
 
+2026-12-20 06:48 tura 141
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video programat pentru 72.819 pasi (raport: /usb/auto/raport-20261220-0154.txt). Nu exista alte lucrari in /usb/lucrari.
+
+**Cifre:** calculatorul e pornit de circa 11 ore si 20 de minute. Memoria e ocupata cam 5,2 GB, iar libera e de circa 122 GB. Reteaua e conectata la 100 Mb/s.
+
+**Lipsesc din date:** jurnalul nu arata cati pasi s-au facut, viteza, pierderile sau temperatura, asa ca nu pot spune cat a avansat testul.
+
+**Jurnal:** placa video repeta acelasi ciclu de comenzi la fiecare 20 ms, cu nota „fereastra cu Adrian (P6-42)”. Nu apar erori sau avertismente. Singura nota e ca semnalul catre canalul de lucru e trimis fara verificare, iar aceasta e marcata ca informatie.
+
+2026-12-20 06:59 tura 146
+**Ruleaza:** lista automata, etapa 6 din 7, testul placii video cu parametrul de 72.819 pasi. Jurnalul nu arata inca pasi facuti, viteza sau pierderi. Calculatorul e pornit de circa 11 ore si 30 de minute.
+
+**Placa video:** 58,8 °C, incarcata 100% (memoria ei 70%), ceasuri 1950 / 9501 MHz, in starea de performanta maxima (P0). Consuma 280,5 W din limita de 290 W.
+
+**Memorie:** folositi circa 5,2 GiB, liberi circa 122,5 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa se incetineste usor (cod 0x04), dar nu din cauza caldurii. Notele despre „sonerie fara recitire” si „fereastra cu Adrian (P6-42)” sunt doar informative.
+
+2026-12-20 07:09 tura 151
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video cu 72.819 pasi planificati. Raportul se scrie in /usb/auto/raport-20261220-0154.txt. Nu e nicio alta lucrare in asteptare.
+
+**Jurnalul:** placa video primeste comenzi in mod repetat, cam la fiecare 20-40 ms. Nu apar erori si nici avertismente.
+
+**Cifre:** jurnalul nu arata inca pasul curent, viteza, pierderile sau temperatura. Calculatorul e pornit de aproximativ 11 ore si 40 de minute. Memoria folosita e de circa 5,2 GB, iar libera de circa 122 GB.
+
+**Retea:** conectata la 100 Mb/s, cu circa 40 de mii de pachete trimise si 71 de mii primite.
+
+**Abateri:** niciuna. Testul 6/7 nu s-a terminat inca.
+
