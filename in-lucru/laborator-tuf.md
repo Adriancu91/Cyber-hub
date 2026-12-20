@@ -1,1 +1,1 @@
-liber · ultima sarcină: C-202, puntea în releu (P6-TUF-119, releu/punte.py) (2026-12-20 23:10)
+liber · ultima sarcină: C-202, proba împreună a punții (P6-TUF-120, releu/proba-impreuna.py, 28 / 28) (2026-12-21 02:10)

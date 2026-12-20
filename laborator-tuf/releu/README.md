@@ -148,12 +148,14 @@ Scrisă de la zero, după specificațiile publice: RFC 6749, 7591, 7636, 8414, 8
   Corpul are cel mult 1 MiB (`413`). Fără OS legat: `503`.
 - **Jurnalul:** ora, numele uneltei (antetul `Mcp-Name`), starea, octeții. Niciodată corpul, cheia sau un token.
 - Proba (`python3 laborator-tuf/releu/proba-punte.py`, 20 dec): **48 / 48**. Releul vechi (`proba-releu.py`) și pagina (`proba-pagina.py`) trec la fel.
-- **Urmează:** proba împreună cu OS-ul adevărat în QEMU (o cheie de probă), apoi releul de pe TUF pornit cu puntea și conectorul legat
+- Proba împreună (`python3 laborator-tuf/releu/proba-impreuna.py`, 21 dec): **28 / 28** cu OS-ul adevărat în QEMU (`punte-tine`, `7be2071`).
+- **Urmează:** releul de pe TUF pornit cu puntea și conectorul legat
   din claude.ai de Adrian — doar unelte de citire la început.
 
 ## Fișiere
 - `releu.py` — releul.
 - `punte.py`, `proba-punte.py` — puntea Claude ↔ OS (C-202) și proba ei.
+- `proba-impreuna.py` — proba împreună: releul + TLS de probă + OS-ul adevărat în QEMU (`punte-tine`) + claude.ai de probă (`--repo`, după `tools/build.sh`).
 - `proba-releu.py` — proba locală a releului.
 - `pagina/` — pagina de telefon (2.6).
 - `proba-pagina.py`, `proba-pagina-os.sh` — probele paginii (Firefox headless; a doua cu OS-ul real în QEMU).

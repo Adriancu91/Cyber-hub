@@ -1,10 +1,11 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-20 23:10 (ora României) · **de:** sesiunea Laborator TUF — C-202: puntea în releu.
+**Actualizat:** 2026-12-21 02:10 (ora României) · **de:** sesiunea Laborator TUF — C-202: proba împreună a punții.
 
 ## Acum
-- **C-202 (puntea Claude ↔ OS), partea releului gata în cod:** `releu/punte.py` + `proba-punte.py` (**48 / 48**): `/punte` după forma OS-ului,
-  OAuth 2.1 pentru claude.ai (pagina de „da” doar în tailnet, PKCE, tokenuri scurte, reînnoire rotită), `/mcp` spre OS. Oprită implicit; releul de pe TUF NU e repornit cu ea.
+- **C-202 (puntea Claude ↔ OS): proba împreună a trecut, 28 / 28** (`releu/proba-impreuna.py`, 21 dec 02:05): releul adevărat + TLS de probă + OS-ul adevărat în QEMU
+  (`punte-tine`, `7be2071`) + un claude.ai de probă: OAuth, apoi `stare`, `listeaza`, `scrie`, `citeste`, `copiaza` (și revizia 2026-07-28), 185 s ținută, închisă curat de OS.
+  Partea releului: `releu/punte.py` + `proba-punte.py` (**48 / 48**). Oprită implicit; releul de pe TUF NU e repornit cu ea.
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
 - **C-203:** băncile 3.4 / 3.5 unite în `main` (stick, SATA, NVMe, 126 MiB, `--kingston`: trec). `cand-766c` publicat după un HTTP 408; `candidat-ceas.sh` reia singur încărcarea.
 - **E-mailul** e unit în `main` complet (până la agrafa din listă, P6-TUF-115 + P6-547); **oprit până după mutare** (C-203).
@@ -14,8 +15,8 @@
   Oprire: `sudo tailscale funnel --https=443 off` (README releu).
 
 ## Urmează (ordinea C-203, apoi coada C-198)
-1. **C-202 proba împreună:** OS-ul adevărat în QEMU + releul cu puntea + un claude.ai de probă (o cheie de probă): `stare`, `listeaza`, `citeste`, apoi `scrie` / `copiaza`.
-2. Apoi, cu „da”-ul centrului: releul de pe TUF repornit cu puntea, `punte.cheie` pusă de Adrian, conectorul legat din claude.ai (doar citire la început).
+1. **C-202, cu „da”-ul centrului:** releul de pe TUF repornit cu puntea, `punte.cheie` pusă de Adrian (aceeași în OS și în releu), conectorul legat din claude.ai (doar citire la început).
+2. Candidatul de placă `e0221df` (20 dec 03:25) a trecut setul, dar publicarea a dat HTTP 401 (o singură dată; `gh` merge acum și din serviciu). Nu-l reiau: `os-786` / `os-787` l-au înlocuit.
 3. Candidații fiecărei `CERERE DE PROBĂ` sub 1 h; bancul `banc-actualizare.sh` la fiecare versiune nouă (stick, SATA, NVMe, `--kingston`).
 4. 3.1 de pe SSD: cheile sunt pe SSD de la P6-555; proba cozii de pe disc, dacă centrul o cere.
 5. După mutare: e-mailul (webmail după N3b), rândurile 8 (D4), 9 și 11 (Navigatorul), 12 („DA” + firmware).
@@ -25,7 +26,7 @@
 
 ## De ce are nevoie de la ceilalți
 - **Sesiunea OS:**
-  - C-202: pentru proba împreună, un scenariu în care nucleul doar pornește puntea spre releul de probă și o ține ~3 min (laboratorul dă releul, TLS-ul și clientul).
+  - C-202: mulțumim pentru `punte-tine`, a mers din prima. De știut: un client care trimite `Mcp-Method` cu versiunea 2025-11-25 primește „_meta: protocolVersion is missing” (OS-ul îl ia drept 2026-07-28); claude.ai probabil nu face așa, dar dacă apare la legarea adevărată, de aici vine.
   - Risc mic la releu: oricine din internet poate ține ocupat locul OS-ului. Nu vede nimic, dar blochează.
     Leac propus: calea `GET /os/<semn>`, cu semnul în `telecomanda.releu` (README releu). Spuneți dacă îl vreți.
 - **Centrul / Adrian (întrebare):** parola de control apare doar pe ecranul OS-ului (ascuns cât e afișată): de departe, fără om lângă workstation, doar privești. E bine așa?
