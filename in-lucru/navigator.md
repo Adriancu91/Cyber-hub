@@ -1,1 +1,1 @@
-liber · terminat 2026-12-20 21:16 · următorul pas: N3b, B6 — întâi dosarele nemăsurate (dom/nodes, html/browsers, shadow-dom, html/dom, html/editing), apoi restul lui scroll-animations și css/css-pseudo
+ocupat · început 2026-12-21 00:25 · sarcina: N3b, B6 părțile 119+ (întâi dosarele nemăsurate: dom/nodes, html/browsers, shadow-dom, html/dom, html/editing; apoi css/css-pseudo și scroll-animations) · estimat gata: 03:05
