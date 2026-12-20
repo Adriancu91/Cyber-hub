@@ -330,9 +330,9 @@ function ruleText(s, whole = false) {
 const sameRules = (s) => s.count === undefined || s.count === s.rules.length;
 function insertRule(s, text, index, sheet, parent) {
   const l = cutRules(text), r = l[0], kind = parent === null ? '' : s.type === 1 || s.self instanceof CSSStyleRule || hasStyleAbove(s) ? 'style' : s.type === 6 ? 'page' : 'group';
-  const bad = () => fail('SyntaxError', `'${text}' is not a rule`), rules = rulesIn(s);
+  const bad = () => fail('SyntaxError', `Failed to parse the rule '${text}'.`), rules = rulesIn(s);
   if (kind === 'style' && l.length && l.every((p) => p[1] === null && !p[0].startsWith('@'))) {
-    if (index > rules.length) fail('IndexSizeError', 'The place is past the end');
+    if (index > rules.length) fail('IndexSizeError', `The index provided (${index}) is larger than the maximum index (${rules.length}).`);
     const t = { rules: [], sheet, self: parent };
     nestedRules(t, l, (x) => ({ el: null, text: x, map: null, C: CSSStyleProperties }));
     if (t.rules.length === 0) bad();
@@ -344,7 +344,7 @@ function insertRule(s, text, index, sheet, parent) {
   if (isImport && sheet?.made) fail('SyntaxError', '@import is not allowed here');
   const x = makeRule(r, sheet, parent, isImport || isName ? '' : kind);
   if (x === null) bad();
-  if (index > rules.length) fail('IndexSizeError', 'The place is past the end');
+  if (index > rules.length) fail('IndexSizeError', `The index provided (${index}) is larger than the maximum index (${rules.length}).`);
   if ((isImport || isName) && parent) fail('HierarchyRequestError', `${isImport ? '@import' : '@namespace'} is not allowed here`);
   if (parent === null) {
     const early = (y) => y.type === 3 || y.self instanceof CSSLayerStatementRule, rank = (y) => (y.type === 3 ? 1 : y.type === 10 ? 2 : y.self instanceof CSSLayerStatementRule ? 0 : 3), now = rank(x);
@@ -358,7 +358,7 @@ function insertRule(s, text, index, sheet, parent) {
 const hasStyleAbove = (s) => { for (let p = s.parent; p; p = S(p).parent) if (S(p).type === 1) return true; return false; };
 function deleteRule(s, index, sheet) {
   const rules = rulesIn(s);
-  if (index >= rules.length) fail('IndexSizeError', 'No such rule');
+  if (index >= rules.length) fail('IndexSizeError', rules.length === 0 ? 'Style sheet is empty (length 0).' : `The index provided (${index}) is larger than the maximum index (${rules.length - 1}).`);
   if (rules[index].type === 10 && rules.some((y) => y.type !== 3 && y.type !== 10)) fail('InvalidStateError', 'There are other rules');
   const [r] = rules.splice(index, 1), leave = (x) => { x.sheet = null; x.rules.forEach(leave); };
   leave(r); r.parent = null;

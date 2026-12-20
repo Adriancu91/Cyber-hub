@@ -981,13 +981,127 @@ impl Vm {
         if out.is_empty() { None } else { Some(out.into()) }
     }
 
-    /// The name written in the source where the running call is (for messages).
+    /// What is called, as it is written in the source (for messages): `a.b.c`, `a[0]`, `f(...).g`.
     fn callee_name(&self) -> Option<String> {
         let f = self.frames.last()?;
         f.code.src.name.get()?;
         let at = f.code.place(f.pc.saturating_sub(1)) as usize;
-        let name: String = f.code.src.chars.get(at..)?.iter().take_while(|c| c.is_alphanumeric() || matches!(c, '_' | '$')).take(60).collect();
-        (!name.is_empty()).then_some(name)
+        written(&f.code.src.chars, at)
+    }
+
+    /// What is made by the running `new`.
+    fn made_name(&self) -> Option<String> {
+        let f = self.frames.last()?;
+        f.code.src.name.get()?;
+        let at = f.code.place(f.pc.saturating_sub(1)) as usize;
+        let mut l = f.code.src.chars.get(at..)?.iter().copied().take(300).peekable();
+        if f.code.src.chars.get(at..at + 3)? == ['n', 'e', 'w'] {
+            l.nth(2);
+        }
+        let name: String = l.skip_while(|c| c.is_whitespace()).take_while(|c| c.is_alphanumeric() || matches!(c, '_' | '$' | '.' | '#')).collect();
+        (!name.is_empty() && !name.starts_with('.')).then_some(name)
+    }
+
+    /// A value in a message, without running any code of the page: `5`, `x`, `#<Map>`, `[object Array]`.
+    pub fn shown(&self, v: &Value) -> String {
+        match v {
+            Value::Undefined | Value::Empty => "undefined".into(),
+            Value::Null => "null".into(),
+            Value::Bool(b) => (if *b { "true" } else { "false" }).into(),
+            Value::Num(n) => number_to_string(*n),
+            Value::Str(s) => s.to_rust(),
+            Value::BigInt(_) => "bigint".into(),
+            Value::Sym(_) => "Symbol()".into(),
+            Value::Obj(o) => match &self.obj(*o).kind {
+                Kind::Array(..) => "[object Array]".into(),
+                Kind::Function(c) => alloc::format!("function {}", c.template.name.to_rust()),
+                _ => alloc::format!("#<{}>", self.maker_name(*o)),
+            },
+        }
+    }
+
+    /// The name of the class that has made an object, as far as it can be read without running code.
+    pub fn maker_name(&self, o: ObjId) -> String {
+        let (ctor, name) = (PropKey::from_str("constructor"), PropKey::from_str("name"));
+        let data = |o: ObjId, k: &PropKey| self.obj(o).props.get(k).and_then(|p| if let Slot::Data(v) = &p.slot { Some(v.clone()) } else { None });
+        let mut at = Some(o);
+        for _ in 0..50 {
+            let Some(x) = at else { break };
+            if let Some(Value::Obj(c)) = data(x, &ctor) {
+                return match (&self.obj(c).kind, data(c, &name)) {
+                    (_, Some(Value::Str(s))) if s.len() > 0 => s.to_rust(),
+                    (Kind::Function(c), _) if c.template.name.len() > 0 => c.template.name.to_rust(),
+                    _ => "Object".into(),
+                };
+            }
+            at = self.obj(x).proto;
+        }
+        "Object".into()
+    }
+
+    /// Like `shown`, with the kind of value before it: `number 5`, `string "x"`.
+    pub fn shown_with_kind(&self, v: &Value) -> String {
+        match v {
+            Value::Undefined | Value::Empty => "undefined".into(),
+            Value::Str(s) => alloc::format!("string \"{}\"", s.to_rust()),
+            Value::Obj(_) => self.shown(v),
+            _ => alloc::format!("{} {}", self.type_of(v), self.shown(v)),
+        }
+    }
+
+    pub fn not_a_function<T>(&mut self, v: &Value) -> Res<T> {
+        let m = alloc::format!("{} is not a function", self.shown_with_kind(v));
+        self.type_error(&m)
+    }
+
+    fn key_text(&self, k: &PropKey) -> String {
+        match k {
+            PropKey::Str(s) => s.to_rust(),
+            PropKey::Sym(s) => alloc::format!("Symbol({})", self.symbols.get(s.0 as usize).and_then(|x| x.description.as_ref()).map(|d| d.to_rust()).unwrap_or_default()),
+        }
+    }
+
+    /// `undefined[k]`, `null[k] = …`.
+    fn no_base<T>(&mut self, base: &Value, k: &Value, write: bool) -> Res<T> {
+        let what = if matches!(base, Value::Null) { "null" } else { "undefined" };
+        let key = match k {
+            Value::Obj(_) => self.shown(k),
+            _ => self.to_property_key(k).map(|k| self.key_text(&k)).unwrap_or_default(),
+        };
+        let m = if write { alloc::format!("Cannot set properties of {what} (setting '{key}')") } else { alloc::format!("Cannot read properties of {what} (reading '{key}')") };
+        self.type_error(&m)
+    }
+
+    /// Why a property could not be written.
+    fn not_written<T>(&mut self, base: &Value, k: &PropKey) -> Res<T> {
+        let key = self.key_text(k);
+        let mut at = if let Value::Obj(o) = base { Some(*o) } else { None };
+        let (first, mut found) = (at, None);
+        for _ in 0..1000 {
+            let Some(x) = at else { break };
+            if let Some(p) = self.obj(x).props.get(k) {
+                found = Some(matches!(p.slot, Slot::Accessor { .. }));
+                break;
+            }
+            // (The elements of a list are not among its properties.)
+            if Some(x) == first && matches!(self.obj(x).kind, Kind::Array(..)) && matches!(self.get_own_prop(x, k), Ok(Some(_))) {
+                found = Some(false);
+                break;
+            }
+            at = self.obj(x).proto;
+        }
+        let what = match base {
+            Value::Obj(o) if matches!(self.obj(*o).kind, Kind::Array(..)) => "[object Array]".into(),
+            Value::Obj(_) => self.shown(base),
+            _ => alloc::format!("{} '{}'", self.type_of(base), self.shown(base)),
+        };
+        let m = match found {
+            Some(true) => alloc::format!("Cannot set property {key} of {what} which has only a getter"),
+            Some(false) => alloc::format!("Cannot assign to read only property '{key}' of object '{what}'"),
+            None if first.is_some() => alloc::format!("Cannot add property {key}, object is not extensible"),
+            None => alloc::format!("Cannot create property '{key}' on {what}"),
+        };
+        self.type_error(&m)
     }
 
     /// A SyntaxError in the text `source` of the file `name`.
@@ -1796,8 +1910,10 @@ impl Vm {
     }
 
     pub fn define_or_throw(&mut self, o: ObjId, k: PropKey, d: Desc) -> Res<()> {
-        if !self.define_own_property(o, k, d)? {
-            return self.type_error("Cannot define property");
+        if !self.define_own_property(o, k.clone(), d)? {
+            let name = self.key_text(&k);
+            let m = if self.obj(o).props.get(&k).is_some() || matches!(self.get_own_prop(o, &k), Ok(Some(_))) { alloc::format!("Cannot redefine property: {name}") } else { alloc::format!("Cannot define property {name}, object is not extensible") };
+            return self.type_error(&m);
         }
         Ok(())
     }
@@ -1924,10 +2040,11 @@ impl Vm {
                 }
             }
             Value::Undefined | Value::Null | Value::Empty => {
-                let key = match k {
-                    PropKey::Str(s) => s.to_rust(),
-                    PropKey::Sym(_) => "symbol".into(),
-                };
+                if matches!(k, PropKey::Sym(s) if *s == self.wk.iterator) {
+                    let m = alloc::format!("{} is not iterable (cannot read property Symbol(Symbol.iterator))", self.shown(v));
+                    return self.type_error(&m);
+                }
+                let key = self.key_text(k);
                 let what = if matches!(v, Value::Null) { "null" } else { "undefined" };
                 self.type_error(&alloc::format!("Cannot read properties of {what} (reading '{key}')"))
             }
@@ -2019,20 +2136,14 @@ impl Vm {
     pub fn put(&mut self, base: &Value, k: PropKey, v: Value, strict: bool) -> Res<()> {
         let ok = match base {
             Value::Obj(o) => self.set(*o, k.clone(), v, base.clone())?,
-            Value::Undefined | Value::Null | Value::Empty => {
-                return self.type_error("Cannot set properties of undefined or null");
-            }
+            Value::Undefined | Value::Null | Value::Empty => return self.no_base(base, &k.to_value(), true),
             _ => {
                 let proto = self.to_object(base)?;
                 self.set(proto, k.clone(), v, base.clone())?
             }
         };
         if !ok && strict {
-            let name = match &k {
-                PropKey::Str(s) => s.to_rust(),
-                PropKey::Sym(_) => "symbol".into(),
-            };
-            return self.type_error(&alloc::format!("Cannot assign to read only property '{name}'"));
+            return self.not_written(base, &k);
         }
         Ok(())
     }
@@ -2286,14 +2397,19 @@ impl Vm {
         let saved = self.cur_realm;
         let r = self.fn_realm(f);
         self.switch_realm(r);
-        let e = self.make_error("TypeError", "Class constructor cannot be invoked without 'new'");
+        let name = match &self.obj(f).kind {
+            Kind::Function(c) => c.template.name.to_rust(),
+            _ => String::new(),
+        };
+        let m = alloc::format!("Class constructor {name} cannot be invoked without 'new'");
+        let e = self.make_error("TypeError", &m);
         self.switch_realm(saved);
         e
     }
 
     /// Call(F, thisValue, args).
     pub fn call(&mut self, f: &Value, this: Value, args: &[Value]) -> Res<Value> {
-        let Value::Obj(fo) = f else { return self.type_error("not a function") };
+        let Value::Obj(fo) = f else { return self.not_a_function(f) };
         let fo = *fo;
         enum K {
             Closure,
@@ -2642,7 +2758,11 @@ impl Vm {
             Ge => Value::Bool(self.less_than(&a, &b, true)? == Some(false)),
             InstanceOf => Value::Bool(self.instance_of(&a, &b)?),
             In => {
-                let Value::Obj(o) = b else { return self.type_error("Cannot use 'in' operator to search for a key in a non-object") };
+                let Value::Obj(o) = b else {
+                    let k = self.to_property_key(&a)?;
+                    let m = alloc::format!("Cannot use 'in' operator to search for '{}' in {}", self.key_text(&k), self.shown(&b));
+                    return self.type_error(&m);
+                };
                 let k = self.to_property_key(&a)?;
                 Value::Bool(self.has_property(o, &k)?)
             }
@@ -2825,7 +2945,11 @@ impl Vm {
     pub fn get_iterator(&mut self, v: &Value) -> Res<(Value, Value)> {
         let m = self.get_v(v, &PropKey::Sym(self.wk.iterator))?;
         if !self.is_callable(&m) {
-            return self.type_error("object is not iterable");
+            let m = match v {
+                Value::Obj(_) => "object is not iterable (cannot read property Symbol(Symbol.iterator))".into(),
+                _ => alloc::format!("{} is not iterable (cannot read property Symbol(Symbol.iterator))", self.shown_with_kind(v)),
+            };
+            return self.type_error(&m);
         }
         let it = self.call(&m, v.clone(), &[])?;
         if !matches!(it, Value::Obj(_)) {
@@ -4681,7 +4805,7 @@ impl Vm {
                     }
                 }
                 if o.is_nullish() {
-                    return self.type_error("Cannot read properties of undefined or null");
+                    return self.no_base(&o.clone(), &kv, false);
                 }
                 let k = self.to_property_key(&kv)?;
                 let v = self.get_v(&o, &k)?;
@@ -4691,7 +4815,7 @@ impl Vm {
                 let kv = self.pop();
                 let o = self.peek(0);
                 if o.is_nullish() {
-                    return self.type_error("Cannot read properties of undefined or null");
+                    return self.no_base(&o.clone(), &kv, false);
                 }
                 if let (Value::Obj(oo), Value::Num(n)) = (&o, &kv) {
                     if let Some(v) = self.fast_get_elem(*oo, *n) {
@@ -4716,7 +4840,7 @@ impl Vm {
                     }
                 }
                 if o.is_nullish() {
-                    return self.type_error("Cannot set properties of undefined or null");
+                    return self.no_base(&o, &kv, true);
                 }
                 let k = self.to_property_key(&kv)?;
                 self.put(&o, k, v.clone(), strict)?;
@@ -4728,7 +4852,8 @@ impl Vm {
                 let k = PropKey::Str(self.kname(name));
                 let r = self.delete(oo, &k)?;
                 if !r && strict {
-                    return self.type_error("Cannot delete property");
+                    let m = alloc::format!("Cannot delete property '{}' of {}", self.key_text(&k), self.shown(&o));
+                    return self.type_error(&m);
                 }
                 self.push(Value::Bool(r));
             }
@@ -4739,7 +4864,8 @@ impl Vm {
                 let k = self.to_property_key(&kv)?;
                 let r = self.delete(oo, &k)?;
                 if !r && strict {
-                    return self.type_error("Cannot delete property");
+                    let m = alloc::format!("Cannot delete property '{}' of {}", self.key_text(&k), self.shown(&o));
+                    return self.type_error(&m);
                 }
                 self.push(Value::Bool(r));
             }
@@ -5108,7 +5234,7 @@ impl Vm {
             Op::This { hops } => {
                 let v = self.get_slot(hops, 0);
                 if matches!(v, Value::Empty) {
-                    return self.throw("ReferenceError", "Must call super constructor in derived class before accessing 'this'");
+                    return self.throw("ReferenceError", "Must call super constructor in derived class before accessing 'this' or returning from derived constructor");
                 }
                 self.push(v);
             }
@@ -5294,7 +5420,17 @@ impl Vm {
             }
             Op::RequireObjectCoercible => {
                 if self.peek(0).is_nullish() {
-                    return self.type_error("Cannot destructure undefined or null");
+                    let what = if matches!(self.peek(0), Value::Null) { "null" } else { "undefined" };
+                    // (The first name that is taken out of it.)
+                    let name = self.frames.last().and_then(|f| {
+                        let ops = f.code.ops.get(f.pc..(f.pc + 4).min(f.code.ops.len()))?;
+                        ops.iter().find_map(|o| if let Op::Const(c) = o { f.code.consts.get(*c as usize).cloned() } else { None })
+                    });
+                    let m = match name {
+                        Some(Value::Str(n)) => alloc::format!("Cannot destructure property '{}' of '{what}' as it is {what}.", n.to_rust()),
+                        _ => alloc::format!("Cannot destructure '{what}' as it is {what}."),
+                    };
+                    return self.type_error(&m);
                 }
             }
             Op::RegExpLit(b, f) => {
@@ -5470,7 +5606,7 @@ impl Vm {
                     (None, _) => Value::Undefined,
                 };
                 if slot == 0 && matches!(v, Value::Empty) {
-                    return self.throw("ReferenceError", "Must call super constructor in derived class before accessing 'this'");
+                    return self.throw("ReferenceError", "Must call super constructor in derived class before accessing 'this' or returning from derived constructor");
                 }
                 self.push(v);
             }
@@ -6217,7 +6353,8 @@ impl Vm {
             Some(Value::Null) => (None, self.intr.function_proto),
             Some(h) => {
                 if !self.is_constructor(&h) {
-                    return self.type_error("Class extends value is not a constructor or null");
+                    let m = alloc::format!("Class extends value {} is not a constructor or null", self.shown(&h));
+                    return self.type_error(&m);
                 }
                 let Value::Obj(ho) = h else { return self.type_error("Class extends value is not a constructor or null") };
                 let pp = self.get(ho, &self.keys.prototype.clone())?;
@@ -6907,7 +7044,7 @@ impl Vm {
             }
         }
         if !self.is_callable(&callee) {
-            let name = self.callee_name().unwrap_or_else(|| self.type_of(&callee).into());
+            let name = self.callee_name().unwrap_or_else(|| self.shown_with_kind(&callee));
             return self.type_error(&alloc::format!("{name} is not a function"));
         }
         let r = self.call(&callee, this, &args)?;
@@ -6918,7 +7055,8 @@ impl Vm {
 
     fn new_value(&mut self, callee: Value, args: Vec<Value>) -> Res<()> {
         if !self.is_constructor(&callee) {
-            return self.type_error("not a constructor");
+            let name = self.made_name().unwrap_or_else(|| self.shown_with_kind(&callee));
+            return self.type_error(&alloc::format!("{name} is not a constructor"));
         }
         if let Value::Obj(fo) = &callee {
             if let Kind::Function(_) = &self.obj(*fo).kind {
@@ -7370,6 +7508,97 @@ pub fn tag(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Val
     Ok(Value::Num(vm.running_tag() as f64))
 }
 
+/// The expression that ends with the name at `at` in a source: `a.b.c`, `a[0]`, `f(...).g` (what is called by a running call).
+fn written(src: &[char], at: usize) -> Option<String> {
+    let word = |c: char| c.is_alphanumeric() || matches!(c, '_' | '$' | '#');
+    let name: String = src.get(at..)?.iter().take_while(|c| word(**c)).take(100).collect();
+    if name.is_empty() {
+        return None;
+    }
+    let mut parts = Vec::from([name.clone()]);
+    let mut i = at;
+    let back = |mut i: usize| {
+        while i > 0 && src[i - 1].is_whitespace() {
+            i -= 1;
+        }
+        i
+    };
+    i = back(i);
+    if i > 0 && src[i - 1] == '[' {
+        // `a[0]`, `a[i]`: the rest of what is between the brackets.
+        let inner: String = src[at..].iter().take_while(|c| **c != ']').take(40).collect();
+        parts = Vec::from([alloc::format!("[{}]", inner.trim())]);
+        i = back(i - 1);
+    } else if i > 0 && src[i - 1] == '.' && !(i > 1 && src[i - 2] == '.') {
+        parts.insert(0, ".".into());
+        i -= 1;
+        if i > 0 && src[i - 1] == '?' {
+            i -= 1;
+            parts[0] = "?.".into();
+        }
+    } else {
+        return Some(name);
+    }
+    // What is before it, backwards.
+    for _ in 0..40 {
+        i = back(i);
+        let c = *src.get(i.checked_sub(1)?)?;
+        if c == ')' || c == ']' {
+            let open = if c == ')' { '(' } else { '[' };
+            let (mut depth, mut j) = (0, i);
+            loop {
+                j = j.checked_sub(1)?;
+                if i - j > 2000 {
+                    return Some(name);
+                }
+                if src[j] == c {
+                    depth += 1;
+                } else if src[j] == open {
+                    depth -= 1;
+                    if depth == 0 {
+                        break;
+                    }
+                }
+            }
+            let inner: String = src[j + 1..i - 1].iter().collect();
+            let k = back(j);
+            let called = k > 0 && (word(src[k - 1]) || matches!(src[k - 1], ')' | ']'));
+            if !called {
+                // (A group or a list made here has no name.)
+                parts.insert(0, "(intermediate value)".into());
+                break;
+            }
+            parts.insert(0, if c == ')' { "(...)".into() } else if inner.len() < 40 { alloc::format!("[{inner}]") } else { "[...]".into() });
+            i = j;
+            continue;
+        }
+        if !word(c) {
+            parts.insert(0, "(intermediate value)".into());
+            break;
+        }
+        let end = i;
+        while i > 0 && word(src[i - 1]) {
+            i -= 1;
+        }
+        let w: String = src[i..end].iter().collect();
+        parts.insert(0, w);
+        i = back(i);
+        if i > 0 && src[i - 1] == '.' && !(i > 1 && src[i - 2] == '.') {
+            i -= 1;
+            if i > 0 && src[i - 1] == '?' {
+                i -= 1;
+                parts.insert(0, "?.".into());
+            } else {
+                parts.insert(0, ".".into());
+            }
+            continue;
+        }
+        break;
+    }
+    let out: String = parts.concat();
+    Some(if out.chars().count() > 200 { name } else { out })
+}
+
 /// `where(value)` of the prelude, for what was just thrown: "address line column", or undefined.
 pub fn where_thrown(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let trace = match args.first() {
@@ -7619,6 +7848,25 @@ pub fn caller(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<
     let found = if args.first().is_some_and(Value::truthy) { vm.frames.iter().find(named) } else { vm.frames.iter().rev().find(named) };
     let Some(r) = found.map(|f| f.realm) else { return Ok(Value::Undefined) };
     Ok(Value::Obj(if r == vm.cur_realm { vm.global } else { vm.realms.get(r as usize).map_or(vm.global, |x| x.global) }))
+}
+
+/// `entered()` of the prelude: which of its functions the page has called, as [function, this, with `new`?]; undefined = none (a task of the browser).
+pub fn entered(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let mut found = None;
+    let mut page = false;
+    for f in vm.frames.iter().rev() {
+        if f.code.src.name.get().is_some() {
+            page = true;
+            break;
+        }
+        if let Some(func) = f.func {
+            found = Some((func, f.fn_env, f.is_construct));
+        }
+    }
+    let (true, Some((func, env, made))) = (page, found) else { return Ok(Value::Undefined) };
+    let this = vm.env(env).and_then(|e| e.slots.first().cloned()).unwrap_or(Value::Undefined);
+    let this = if matches!(this, Value::Empty) { Value::Undefined } else { this };
+    Ok(Value::Obj(vm.new_array(alloc::vec![Value::Obj(func), this, Value::Bool(made)])))
 }
 
 /// `site(global, number)` of the prelude: realms with different numbers see only the narrow side of each other.

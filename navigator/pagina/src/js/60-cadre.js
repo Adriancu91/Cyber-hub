@@ -622,10 +622,10 @@ function updatePlug(s) {
 
 /** `stored` = for storage, where nothing can be shared. */
 function structuredClone(value, stored = false, seen = new Map()) {
-  const bad = (w) => fail('DataCloneError', `${w} cannot be cloned`);
+  const bad = (w) => fail('DataCloneError', `${w} could not be cloned.`);
   const copy = (v, depth) => {
-    if (typeof v === 'symbol') bad('A symbol');
-    if (typeof v === 'function') bad('A function');
+    if (typeof v === 'symbol') bad(String(v));
+    if (typeof v === 'function') bad(Function.prototype.toString.call(v));
     if (typeof v !== 'object' || v === null) return v;
     if (seen.has(v)) return seen.get(v);
     if (depth > 500) bad('A very deep object');
@@ -640,7 +640,7 @@ function structuredClone(value, stored = false, seen = new Map()) {
       if (s.cryptoKey) return keep(brand(oCreate(win.CryptoKey.prototype), { ...s, shown: undefined, listed: undefined }));
       if (s.items && tag === '[object FileList]') return keep(makeList(FileList.prototype, fileListHandler, { items: s.items.map((f) => copy(f, depth + 1)) }));
       if (s.w !== undefined && s.h !== undefined) return keep(new DOMRect(s.x, s.y, s.w, s.h));
-      bad(tag);
+      bad(`${tag.slice(8, -1)} object`);
     }
     switch (tag) {
       case '[object Array]': { const c = keep(new Array(v.length)); for (const k of Object.keys(v)) c[k] = copy(v[k], depth + 1); return c; }

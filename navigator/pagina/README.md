@@ -208,5 +208,16 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **`cyber_js` s-a schimbat** (`date.rs`, `vm.rs`, `lib.rs`, `builtins.rs`, `collections.rs`, `json.rs`, `lexer.rs`): **se iau amândouă dosarele**. Funcțiile unui preludiu se arată scripturilor ca funcții ale navigatorului (`[native code]`).
 - Uneltele noastre: `tools/scene/` (32 de scene cu biblioteci adevărate, față de Chromium) și `RASPUNSURI=<dosar>` la `examples/pagina`.
 
+### Sesiunea 32 (20 dec 2026)
+- **Fereastra și tastele** (nou, **merită scris**): `Page::window_has_keys(false)` când omul trece în alt program sau în bara de adrese, `true` când se întoarce. Pagina primește `blur` / `focus`, iar `document.hasFocus()` spune adevărul (jocurile se pun pe pauză, conversațiile știu că nu te uiți). O tastă sau o apăsare dată paginii le aduce singură înapoi.
+- **Tab iese din pagină** (nou, opțional): `Pagina::focus_leaves(înapoi)` e chemată după ultimul lucru din pagină; dacă dai `true`, duci tu omul la bara de adrese, iar când Tab se întoarce chemi `Page::focus_comes(înapoi)`. Implicit `false`: se ia de la capăt, ca până acum.
+- **Câmpurile de dată și oră se scriu cu tastele** (nou, **merită scris**): `Page::date_shown(element)` dă textul de desenat („14.12.aaaa”) și bucata în care se scrie, de arătat ca selectată. Fără el, omul scrie, dar nu vede decât valoarea întreagă.
+- **Ține o tastă apăsată**: trimite `key(true, …)` de câte ori vine de la tastatură, fără `key(false, …)` între ele; legătura pune singură `repeat`. `code` hotărăște acum și `location` (Shift stânga sau dreapta, tastatura mică).
+- **Ce e sub mouse s-a schimbat fără ca el să se miște** (o fereastră deschisă, derulare): `mouse("stay", …)`, ca până acum; `tools/gesturi/` arată ce se așteaptă.
+- **Voci** (nou, opțional): `Pagina::voices`, `say`, `hush`; cum merge: `Page::said(număr, "start" | "boundary" | "end" | "error", …)`, `Page::voices_changed`.
+- **Textele erorilor** sunt acum cele din celelalte navigatoare. Dacă în gazdă căutai „The request failed” sau „Cannot find module”, acum scrie „Failed to fetch”, „Failed to resolve module specifier”. De ce a căzut o cerere nu mai ajunge la pagină.
+- **`cyber_js` s-a schimbat** (`vm.rs`, `json.rs`, `parser.rs`, `module.rs`, `builtins.rs`, `lib.rs` și altele, doar texte de erori și unealta `entered()`): **se iau amândouă dosarele**.
+- Uneltele noastre: `tools/gesturi/` (92 de gesturi față de Chromium), `tools/scene/erori.mjs`, `tools/scene/nume-mdn.mjs`.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

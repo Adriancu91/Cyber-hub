@@ -986,21 +986,37 @@ fn object_set_prototype_of(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<Ob
     let proto = match arg(args, 1) {
         Value::Obj(p) => Some(p),
         Value::Null => None,
-        _ => return vm.type_error("Object prototype may only be an Object or null"),
+        v => return bad_proto(vm, &v),
     };
     if let Value::Obj(oo) = o {
         if !vm.set_proto(oo, proto)? {
-            return vm.type_error("Object.setPrototypeOf failed");
+            let cycle = proto.is_some_and(|mut p| {
+                for _ in 0..10_000 {
+                    if p == oo {
+                        return true;
+                    }
+                    let Some(q) = vm.obj(p).proto else { return false };
+                    p = q;
+                }
+                false
+            });
+            let m = if cycle { String::from("Cyclic __proto__ value") } else { alloc::format!("{} is not extensible", vm.shown(&o)) };
+            return vm.type_error(&m);
         }
     }
     Ok(o)
+}
+
+fn bad_proto<T>(vm: &mut Vm, v: &Value) -> Res<T> {
+    let m = alloc::format!("Object prototype may only be an Object or null: {}", vm.shown(v));
+    vm.type_error(&m)
 }
 
 fn object_create(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let proto = match arg(args, 0) {
         Value::Obj(p) => Some(p),
         Value::Null => None,
-        _ => return vm.type_error("Object prototype may only be an Object or null"),
+        v => return bad_proto(vm, &v),
     };
     let o = vm.new_object(proto);
     let props = arg(args, 1);
@@ -2184,7 +2200,7 @@ fn array_iterate(vm: &mut Vm, t: Value, args: &[Value], mode: u8) -> Res<Value> 
     let len = len_of(vm, o)?;
     let f = arg(args, 0);
     if !vm.is_callable(&f) {
-        return vm.type_error("callback is not a function");
+        return vm.not_a_function(&f);
     }
     let this = arg(args, 1);
     let out = if mode == 1 {
@@ -2277,7 +2293,7 @@ fn array_reduce(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res
     let len = len_of(vm, o)?;
     let f = arg(args, 0);
     if !vm.is_callable(&f) {
-        return vm.type_error("callback is not a function");
+        return vm.not_a_function(&f);
     }
     let mut k = 0.0;
     let mut acc = if args.len() > 1 {
@@ -2353,7 +2369,8 @@ fn array_fill(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<V
 fn array_sort(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let f = arg(args, 0);
     if !f.is_undefined() && !vm.is_callable(&f) {
-        return vm.type_error("The comparison function must be either a function or undefined");
+        let m = alloc::format!("The comparison function must be either a function or undefined: {}", vm.shown(&f));
+        return vm.type_error(&m);
     }
     let o = vm.to_object(&t)?;
     let len = len_of(vm, o)?;
@@ -2764,7 +2781,8 @@ fn string_repeat(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Re
     let s = coerce_string(vm, &t)?;
     let n = vm.to_integer_or_infinity(&arg(args, 0))?;
     if n < 0.0 || n.is_infinite() {
-        return vm.throw("RangeError", "Invalid count value");
+        let m = alloc::format!("Invalid count value: {}", vm.shown(&arg(args, 0)));
+        return vm.throw("RangeError", &m);
     }
     if s.len() as f64 * n > (1u64 << 28) as f64 {
         return vm.throw("RangeError", "Invalid string length");
@@ -2840,7 +2858,7 @@ fn bigint_to_string(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) ->
     let x = this_bigint(vm, &t)?;
     let r = if arg(args, 0).is_undefined() { 10.0 } else { vm.to_integer_or_infinity(&arg(args, 0))? };
     if !(2.0..=36.0).contains(&r) {
-        return vm.throw("RangeError", "toString() radix must be between 2 and 36");
+        return vm.throw("RangeError", "toString() radix argument must be between 2 and 36");
     }
     vm.charge_n((x.mag.len() * x.mag.len() / 64) as u64)?;
     Ok(Value::str(&x.to_string_radix(r as u32)))
@@ -2859,7 +2877,7 @@ fn number_to_string_m(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) 
     let x = this_number(vm, &t)?;
     let r = if arg(args, 0).is_undefined() { 10.0 } else { vm.to_integer_or_infinity(&arg(args, 0))? };
     if !(2.0..=36.0).contains(&r) {
-        return vm.throw("RangeError", "toString() radix must be between 2 and 36");
+        return vm.throw("RangeError", "toString() radix argument must be between 2 and 36");
     }
     if r == 10.0 || !x.is_finite() {
         return Ok(Value::str(&number_to_string(x)));
@@ -3144,7 +3162,7 @@ fn reflect_set_prototype_of(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<O
     let proto = match arg(args, 1) {
         Value::Obj(p) => Some(p),
         Value::Null => None,
-        _ => return vm.type_error("Object prototype may only be an Object or null"),
+        v => return bad_proto(vm, &v),
     };
     Ok(Value::Bool(vm.set_proto(o, proto)?))
 }
@@ -3467,7 +3485,7 @@ fn array_reduce_right(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) 
     let len = len_of(vm, o)?;
     let f = arg(args, 0);
     if !vm.is_callable(&f) {
-        return vm.type_error("callback is not a function");
+        return vm.not_a_function(&f);
     }
     let mut k = len - 1.0;
     let mut acc = if args.len() > 1 {
@@ -3659,7 +3677,8 @@ fn array_to_reversed(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> 
 fn array_to_sorted(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let f = arg(args, 0);
     if !f.is_undefined() && !vm.is_callable(&f) {
-        return vm.type_error("The comparison function must be either a function or undefined");
+        let m = alloc::format!("The comparison function must be either a function or undefined: {}", vm.shown(&f));
+        return vm.type_error(&m);
     }
     let o = vm.to_object(&t)?;
     let len = len_of(vm, o)?;
@@ -3734,7 +3753,10 @@ pub(crate) fn to_bigint(vm: &mut Vm, v: &Value) -> Res<crate::bigint::BigInt> {
         Value::Bool(b) => Ok(crate::bigint::BigInt::from_i64(*b as i64)),
         Value::Str(s) => match crate::vm::string_to_bigint(s) {
             Some(b) => Ok(b),
-            None => vm.throw("SyntaxError", "Cannot convert string to a BigInt"),
+            None => {
+                let m = alloc::format!("Cannot convert {} to a BigInt", s.to_rust());
+                vm.throw("SyntaxError", &m)
+            }
         },
         Value::Undefined | Value::Null => vm.type_error("Cannot convert undefined or null to a BigInt"),
         Value::Num(_) => vm.type_error("Cannot convert a Number to a BigInt"),
@@ -3749,7 +3771,8 @@ fn bigint_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) -
     let p = vm.to_primitive(&arg(args, 0), "number")?;
     if let Value::Num(n) = p {
         if !n.is_finite() || n.trunc() != n {
-            return vm.throw("RangeError", "The number cannot be converted to a BigInt because it is not an integer");
+            let m = alloc::format!("The number {} cannot be converted to a BigInt because it is not an integer", number_to_string(n));
+            return vm.throw("RangeError", &m);
         }
         return match crate::bigint::BigInt::from_f64_int(n) {
             Some(b) => Ok(Value::BigInt(alloc::rc::Rc::new(b))),

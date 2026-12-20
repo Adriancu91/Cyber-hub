@@ -7,10 +7,14 @@ const win = globalThis;
 const nativeNames = frame?.worker ? win.Object.getOwnPropertyNames(win).filter((k) => k !== 'print') : null;
 // The page may change its globals later; the prelude keeps the original ones.
 const {
-  Object, Array, Map, Set, Math, JSON, Promise, Reflect, Proxy, Symbol, String, Number, Date, WeakRef, TypeError, SyntaxError, RangeError, EvalError, Error, Function, Uint8Array, RegExp,
+  Object, Array, Map, Set, Math, JSON, Promise, Reflect, Proxy, Symbol, String, Number, Date, WeakRef, TypeError: PlainTypeError, SyntaxError, RangeError: PlainRangeError, EvalError, Error, Function, Uint8Array, RegExp,
   ArrayBuffer, BigInt, parseInt, parseFloat,
 } = win;
 const runText = win.eval;
+// (The errors made here say where the page has asked: `toldText`. They are the plain ones of the engine.)
+function TypeError(message) { return new PlainTypeError(toldText(message)); }
+function RangeError(message) { return new PlainRangeError(toldText(message)); }
+TypeError.prototype = PlainTypeError.prototype; RangeError.prototype = PlainRangeError.prototype;
 // (The engine's own.)
 delete win.print;
 const { tail, checkpoint, among, peek, weakly, collectSoon } = newRealm;
@@ -68,7 +72,7 @@ const strOrNull = (v) => (v === null || v === undefined ? null : `${v}`);
 const nsArg = (v) => { const s = strOrNull(v); return s === '' ? null : s; };
 /** [LegacyNullToEmptyString] */
 const strNullEmpty = (v) => (v === null ? '' : `${v}`);
-const few = (n, got) => { throw new TypeError(`${n} argument${n > 1 ? 's' : ''} required, but only ${got} present`); };
+const few = (n, got) => { throw new TypeError(`${n} argument${n > 1 ? 's' : ''} required, but only ${got} present.`); };
 const dict = (v) => {
   if (v === undefined || v === null) return {};
   if (typeof v !== 'object' && typeof v !== 'function') throw new TypeError('The options are not an object');
@@ -130,7 +134,51 @@ idl(DOMException, {
     NETWORK_ERR: 19, ABORT_ERR: 20, URL_MISMATCH_ERR: 21, QUOTA_EXCEEDED_ERR: 22, TIMEOUT_ERR: 23, INVALID_NODE_TYPE_ERR: 24, DATA_CLONE_ERR: 25,
   },
 });
-const fail = (name, message) => { throw new DOMException(message ?? name, name); };
+const fail = (name, message) => { throw new DOMException(toldText(message ?? name), name); };
+/** Which of our functions the page has called: "Failed to execute 'append' on 'FormData': " (the texts of errors begin so in the other browsers, and some libraries read them). */
+function askedOf() {
+  const e = newRealm.entered();
+  if (e === undefined) return '';
+  const [f, self, made] = e, name = oGetDesc(f, 'name')?.value;
+  if (typeof name !== 'string' || name === '') return '';
+  if (made) return PLAIN_MADE.test(name) ? '' : `Failed to construct '${name}': `;
+  const read = name.startsWith('get '), written = name.startsWith('set '), key = read || written ? name.slice(4) : name;
+  let on;
+  if ((self === undefined || self === win) && oGetDesc(win, key) !== undefined) on = 'Window';
+  else if (typeof self === 'function') on = oGetDesc(self, 'name')?.value;
+  else if (branded(self)) {
+    for (let p = self; p !== null && on === undefined; p = Object.getPrototypeOf(p)) {
+      const d = oGetDesc(p, key);
+      if (d !== undefined && (d.value === f || d.get === f || d.set === f)) on = oGetDesc(p, Symbol.toStringTag)?.value;
+    }
+    // (The members that several classes have in common.)
+    if (on === undefined) on = oGetDesc(Object.getPrototypeOf(self) ?? {}, Symbol.toStringTag)?.value;
+  }
+  if (typeof on !== 'string' || on === '' || PLAIN_MADE.test(on)) return '';
+  return read ? `Failed to read the '${key}' property from '${on}': ` : written ? `Failed to set the '${key}' property on '${on}': ` : `Failed to execute '${key}' on '${on}': `;
+}
+const WHOLE_TEXT = /^(?:Failed to (?:fetch|execute|construct|set|resolve)|Illegal invocation|Class constructor|signal|The operation)/, PLAIN_MADE = /Format$|^(?:Collator|Locale|PluralRules|Segmenter|DisplayNames)$/;
+/** Some of our texts and how the other browsers say the same. */
+const USUAL_TEXTS = {
+  __proto__: null, 'not a function': "parameter 1 is not of type 'Function'.", 'The argument is not a Node': "parameter 1 is not of type 'Node'.", 'not an Event': "parameter 1 is not of type 'Event'.", 'The listener is not an object': "parameter 2 is not of type 'Object'.",
+  'Not a child of this node': 'The node to be removed is not a child of this node.', 'The new child contains the parent': 'The new child element contains the parent.', 'A document has only one element, after the doctype': 'Only one element on document allowed.', 'A document has only one element': 'Only one element on document allowed.',
+  'Empty token': 'The token provided must not be empty.', 'The element has no parent': 'The element has no parent.', 'A document cannot be adopted': "The node provided is of type '#document', which may not be adopted.", 'This node cannot be imported': 'The node provided is a document, which may not be imported.',
+  'This element cannot have a shadow root': 'This element does not support attachShadow', 'The element already has a shadow root': 'Shadow root cannot be created on a host which already hosts a shadow tree.', 'Nothing to observe': "The options object must set at least one of 'attributes', 'characterData', or 'childList' to true.",
+  'threshold is between 0 and 1': 'Threshold values must be numbers between 0 and 1', 'A margin has to be in px or %': 'rootMargin must be specified in absolute length units or percent.', 'Not base64': 'The string to be decoded is not correctly encoded.', 'Only Latin-1 text': 'The string to be encoded contains characters outside of the Latin1 range.',
+  'The request is not open': "The object's state must be OPENED.", 'The answer is not text': "The value is only accessible if the object's 'responseType' is '' or 'text' (was 'json').", 'Bad header name': 'Invalid name', 'The value has characters over U+00FF': 'String contains non ISO-8859-1 code point.', 'A GET request cannot have a body': 'Request with GET/HEAD method cannot have body.',
+  'This status has no body': 'Response with null body status cannot have body', 'The parts are not a sequence': 'The provided value cannot be converted to a sequence.', 'not a form': "parameter 1 is not of type 'HTMLFormElement'.", 'not a picture': "The provided value is not of type '(CSSImageValue or HTMLCanvasElement or HTMLImageElement or HTMLVideoElement or ImageBitmap or OffscreenCanvas or SVGImageElement or VideoFrame)'.",
+  'The file name cannot be set': 'This input element accepts a filename, which may only be programmatically set to the empty string.', 'This field has no steps': 'This form element is not steppable.', 'The dialog is not in the page': 'The element is not in a Document.', 'The dialog is already open': 'The dialog is already open as a non-modal dialog, and therefore cannot be opened as a modal dialog.',
+  'The element is not a popover': 'Not supported on elements that are not popovers.', 'The user did not ask for it': 'HTMLInputElement::showPicker() requires user activation.', 'duration has a value that it cannot have': 'duration must be non-negative or auto', 'The version cannot be 0': 'The version provided must not be 0.', 'The channel is closed': 'Channel is closed',
+  'The body was already read': 'body stream already read', 'The user did not allow it': 'Read permission denied.', 'The reader is busy': 'The object is already busy reading Blobs.', 'The stream is locked': 'ReadableStreamDefaultReader constructor can only accept readable streams that are not yet locked to a reader',
+};
+function toldText(message) {
+  if (message === undefined) return '';
+  const t = `${message}`;
+  if (WHOLE_TEXT.test(t)) return t;
+  const said = USUAL_TEXTS[t] ?? t.replace(/^not an? ([A-Z]\w+)$/, "parameter 1 is not of type '$1'.");
+  const by = askedOf();
+  return by + (t === 'The reference node is not a child of this node' ? (by.includes("'replaceChild'") ? 'The node to be replaced is not a child of this node.' : 'The node before which the new node is to be inserted is not a child of this node.') : said);
+}
 
 // ---- lists that scripts read with list[i]: one proxy handler for all of them
 

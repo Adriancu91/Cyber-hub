@@ -330,7 +330,7 @@ impl<H: Host> Engine<H> {
     pub fn run_prelude(&mut self, args: &[HostValue]) -> Result<HostValue, JsError> {
         let maker = value::Value::Obj(self.vm.make_native("", 0, vm::make_realm, false));
         self.vm.tracks_rejections = true;
-        let tools: [(&str, u32, vm::NativeTool); 30] = [
+        let tools: [(&str, u32, vm::NativeTool); 31] = [
             ("checkpoint", 0, vm::checkpoint),
             ("here", 0, vm::here),
             ("tag", 0, vm::tag),
@@ -350,6 +350,7 @@ impl<H: Host> Engine<H> {
             ("weakly", 1, vm::weakly),
             ("collectSoon", 0, vm::collect_soon),
             ("caller", 0, vm::caller),
+            ("entered", 0, vm::entered),
             ("unused", 3, vm::unused),
             ("enumerable", 1, vm::enumerable),
             ("mix", 2, vm::mix),

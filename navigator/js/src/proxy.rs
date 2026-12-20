@@ -531,8 +531,8 @@ pub fn is_array(vm: &mut Vm, v: &Value) -> Res<bool> {
 
 /// ProxyCreate (10.5.14).
 fn proxy_create(vm: &mut Vm, target: &Value, handler: &Value) -> Res<ObjId> {
-    let Value::Obj(t) = target else { return vm.type_error("Cannot create proxy with a non-object as target") };
-    let Value::Obj(h) = handler else { return vm.type_error("Cannot create proxy with a non-object as handler") };
+    let Value::Obj(t) = target else { return vm.type_error("Cannot create proxy with a non-object as target or handler") };
+    let Value::Obj(h) = handler else { return vm.type_error("Cannot create proxy with a non-object as target or handler") };
     let call = vm.is_callable(target);
     let ctor = vm.is_constructor(target);
     Ok(vm.alloc(Object::new(None, Kind::Proxy { target: Some(*t), handler: Some(*h), call, ctor, away: None })))

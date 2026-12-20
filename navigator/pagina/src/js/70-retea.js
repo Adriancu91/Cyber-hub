@@ -10,7 +10,7 @@ class URL {
   constructor(url, base = undefined) {
     if (arguments.length < 1) few(1, arguments.length);
     const p = hUrlParse(usv(url), base === undefined ? null : usv(base));
-    if (p === null) throw new TypeError(`'${str(url)}' is not a valid address`);
+    if (p === null) throw new TypeError(base !== undefined && hUrlParse(usv(base), null) === null ? 'Invalid base URL' : 'Invalid URL');
     brand(this, { parts: p, params: null });
   }
   static parse(url, base = undefined) { if (arguments.length < 1) few(1, arguments.length); const p = hUrlParse(usv(url), base === undefined ? null : usv(base)); return p === null ? null : brand(oCreate(URL.prototype), { parts: p, params: null }); }
@@ -560,7 +560,7 @@ const mimeText = (m) => m.essence + [...m.params].map(([k, v]) => `;${k}=${TOKEN
 // ---- Request, Response
 
 const METHODS = new Set(['DELETE', 'GET', 'HEAD', 'OPTIONS', 'POST', 'PUT']);
-const methodName = (m) => { const t = byteString(m); if (!TOKEN.test(t)) throw new TypeError(`'${t}' is not a method`); const u = upper(t); if (['CONNECT', 'TRACE', 'TRACK'].includes(u)) throw new TypeError(`'${t}' is not allowed`); return METHODS.has(u) ? u : t; };
+const methodName = (m) => { const t = byteString(m); if (!TOKEN.test(t)) throw new TypeError(`'${t}' is not a valid HTTP method.`); const u = upper(t); if (['CONNECT', 'TRACE', 'TRACK'].includes(u)) throw new TypeError(`'${t}' is not allowed`); return METHODS.has(u) ? u : t; };
 const oneOf = (v, list, what) => { const t = str(v); if (!list.includes(t)) throw new TypeError(`'${t}' is not a valid ${what}`); return t; };
 const POLICIES = ['', 'no-referrer', 'no-referrer-when-downgrade', 'same-origin', 'origin', 'strict-origin', 'origin-when-cross-origin', 'strict-origin-when-cross-origin', 'unsafe-url'];
 class Request {
@@ -570,7 +570,7 @@ class Request {
     let s, from = null;
     if (branded(input) && S(input).method !== undefined && S(input).headers) { from = S(input); s = { ...from, headers: null, body: from.body, bodyStream: undefined, used: false, dest: '', reload: false, inWorker: undefined }; } else {
       const u = hUrlParse(usv(input), baseUrl(S(document)));
-      if (u === null) throw new TypeError(`'${str(input)}' is not a valid address`);
+      if (u === null) throw new TypeError(`Failed to parse URL from ${str(input)}`);
       if (u[USERNAME] !== '' || u[PASSWORD] !== '') throw new TypeError('The address has a user name or a password');
       s = { method: 'GET', blob: blobHere(u[HREF]) ?? null, url: u[HREF], mode: 'cors', credentials: 'same-origin', cache: 'default', redirect: 'follow', referrer: 'about:client', referrerPolicy: '', integrity: '', keepalive: false, duplex: 'half', body: null, signal: null };
     }
@@ -668,7 +668,7 @@ class Response {
 function fillResponse(s, b, init) {
   const d = dict(init), status = d.status === undefined ? 200 : d.status & 0xffff;
   const text = d.statusText === undefined ? '' : byteString(d.statusText);
-  if (status < 200 || status > 599) throw new RangeError('The status is not between 200 and 599');
+  if (status < 200 || status > 599) throw new RangeError(`The status provided (${status}) is outside the range [200, 599].`);
   if (!/^[\t\x20-\x7e\x80-\xff]*$/.test(text)) throw new TypeError('Bad status text');
   s.status = status; s.statusText = text;
   if (d.headers !== undefined) fillHeaders(S(s.headers), d.headers);
@@ -682,7 +682,9 @@ idl(Response);
 
 // ---- fetching: the rules are here, the page engine makes one exchange at a time (it does not follow redirects)
 
-const networkError = (why) => new TypeError(`The request failed: ${why}`);
+/** (Libraries go by this text when they try again; why it failed is for who looks for a mistake.) */
+const networkError = (why) => { const e = new PlainTypeError('Failed to fetch'); failures.set(e, why); return e; };
+const failures = new WeakMap();
 /** One exchange: resolves to { status, text, headers, bytes }, or rejects. Returns a function that stops it. */
 function exchange(r, done) {
   const id = ++X.requestId;
@@ -1119,7 +1121,7 @@ class XMLHttpRequest extends XMLHttpRequestEventTarget {
     if (arguments.length < 2) few(2, arguments.length);
     const s = S(this);
     let m = byteString(method);
-    if (!TOKEN.test(m)) fail('SyntaxError', `'${m}' is not a method`);
+    if (!TOKEN.test(m)) fail('SyntaxError', `'${m}' is not a valid HTTP method.`);
     try { m = methodName(m); } catch { fail('SecurityError', `'${m}' is not allowed`); }
     const u = hUrlParse(usv(url), baseUrl(S(document)));
     if (u === null) fail('SyntaxError', `'${str(url)}' is not a valid address`);

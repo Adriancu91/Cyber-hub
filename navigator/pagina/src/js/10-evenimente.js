@@ -747,7 +747,7 @@ class AbortSignal extends EventTarget {
     const n = +ms;
     if (!Number.isFinite(n) || n < 0 || n > Number.MAX_SAFE_INTEGER) throw new TypeError('bad time');
     const x = newSignal();
-    addTimer(() => signalAbort(S(x), x, new DOMException('The operation timed out', 'TimeoutError')), n, false, []);
+    addTimer(() => signalAbort(S(x), x, new DOMException('signal timed out', 'TimeoutError')), n, false, []);
     return x;
   }
   static any(signals) {
@@ -775,7 +775,7 @@ function dropAbort(s, f) { const i = s.algorithms.indexOf(f); if (i >= 0) s.algo
 function signalAbort(s, self, reason, quiet) {
   if (s.aborted) return;
   s.aborted = true;
-  s.reason = reason === undefined ? new DOMException('The operation was aborted', 'AbortError') : reason;
+  s.reason = reason === undefined ? new DOMException('signal is aborted without reason', 'AbortError') : reason;
   const all = [self];
   for (const d of s.dependents) { const ds = S(d); if (!ds.aborted) { ds.aborted = true; ds.reason = s.reason; all.push(d); } }
   if (quiet) return;

@@ -21,7 +21,7 @@ class CustomElementRegistry {
   whenDefined(name) {
     if (arguments.length < 1) few(1, arguments.length);
     const r = registryIn(this), n = str(name);
-    if (!validCustomName(n)) return Promise.reject(new DOMException('Bad name', 'SyntaxError'));
+    if (!validCustomName(n)) return Promise.reject(new DOMException(`Failed to execute 'whenDefined' on 'CustomElementRegistry': "${n}" is not a valid custom element name`, 'SyntaxError'));
     if (r.names.has(n)) return Promise.resolve(r.names.get(n).C);
     if (!r.waiting.has(n)) r.waiting.set(n, Promise.withResolvers());
     return r.waiting.get(n).promise;
@@ -136,8 +136,8 @@ function defineElement(r, name, constructor, options) {
   const ext = dict(options).extends, from = ext === undefined ? undefined : str(ext);
   // Asks only whether `new` works: nothing of the class runs.
   try { new (new Proxy(constructor, { construct: () => ({}) }))(); } catch { throw new TypeError('Not a constructor'); }
-  if (!validCustomName(n)) fail('SyntaxError', `'${n}' is not a valid custom element name`);
-  if (r.names.has(n)) fail('NotSupportedError', 'The name is already used');
+  if (!validCustomName(n)) fail('SyntaxError', `"${n}" is not a valid custom element name`);
+  if (r.names.has(n)) fail('NotSupportedError', `the name "${n}" has already been used with this registry`);
   if (r.classes.has(constructor)) fail('NotSupportedError', 'The class is already used');
   let local = n;
   if (from !== undefined) {

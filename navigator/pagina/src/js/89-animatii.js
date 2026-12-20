@@ -23,7 +23,7 @@ const NAMED_EASINGS = { linear: [0, 0, 1, 1], ease: [0.25, 0.1, 0.25, 1], 'ease-
 const NUMBER = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
 /** → { text, at(progress, before) }; a TypeError = it is none. */
 function parseEasing(v) {
-  const t = lower(asciiTrim(v.replace(/\/\*.*?\*\//gs, " ").replace(/\\([0-9a-f]{1,6})\s?/gi, (_, h) => String.fromCodePoint(Math.min(0x10ffff, parseInt(h, 16)))))), bad = () => { throw new TypeError(`'${v}' is not an easing function`); };
+  const t = lower(asciiTrim(v.replace(/\/\*.*?\*\//gs, " ").replace(/\\([0-9a-f]{1,6})\s?/gi, (_, h) => String.fromCodePoint(Math.min(0x10ffff, parseInt(h, 16)))))), bad = () => { throw new TypeError(`'${v}' is not a valid value for easing`); };
   if (t === 'linear') return { text: t, at: (p) => p };
   if (Object.hasOwn(NAMED_EASINGS, t)) return { text: t, at: bezier(...NAMED_EASINGS[t]) };
   if (t === 'step-start') return { text: 'steps(1, start)', at: steps(1, 'start') };

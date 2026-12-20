@@ -99,7 +99,7 @@ const imageSource = (s) => imageChoice(s)?.[0] ?? null;
 
 /** Images that may have to change with the size of the window. */
 X.adaptive ??= new Set();
-const notDecoded = () => new DOMException('The image cannot be decoded', 'EncodingError');
+const notDecoded = () => new DOMException('The source image cannot be decoded.', 'EncodingError');
 const imageKey = (s, url) => { const cors = hAttr(s.id, 'crossorigin'); return `${cors === null ? '' : lower(cors) === 'use-credentials' ? 'c' : 'a'} ${cors === null ? '' : originText(docState(s))} ${url}`; };
 /** The images a document has brought ("list of available images"): they come again at once. */
 function rememberImage(d, key, x) {

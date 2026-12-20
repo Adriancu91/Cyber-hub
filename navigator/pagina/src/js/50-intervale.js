@@ -44,7 +44,7 @@ function boundary(node, offset) {
   const n = nodeArg(node), i = offset >>> 0;
   if (n.k === DOCTYPE) fail('InvalidNodeTypeError', 'A doctype cannot hold a range');
   if (n.k === ATTRIBUTE) fail('NotSupportedError', 'Ranges inside attributes are not supported');
-  if (i > nodeLength(n.id)) fail('IndexSizeError', 'The offset is past the end');
+  if (i > nodeLength(n.id)) fail('IndexSizeError', [ELEMENT, DOCUMENT, FRAGMENT].includes(hKind(n.id)) ? `There is no child at offset ${i}.` : `The offset ${i} is larger than the node's length (${nodeLength(n.id)}).`);
   return [n.id, i];
 }
 function setStart(r, n, i) {
@@ -237,7 +237,7 @@ class Selection {
   get isCollapsed() { const r = S(this).range; return !r || r.collapsed; }
   get type() { const r = S(this).range; return !r ? 'None' : r.collapsed ? 'Caret' : 'Range'; }
   get direction() { const s = S(this); return !s.range || s.range.collapsed ? 'none' : s.backward ? 'backward' : 'forward'; }
-  getRangeAt(i) { if (arguments.length < 1) few(1, arguments.length); const r = S(this).range; if ((i >>> 0) !== 0 || !r) fail('IndexSizeError', 'No such range'); return r; }
+  getRangeAt(i) { if (arguments.length < 1) few(1, arguments.length); const r = S(this).range; if ((i >>> 0) !== 0 || !r) fail('IndexSizeError', `${i >>> 0} is not a valid index.`); return r; }
   addRange(r) { if (arguments.length < 1) few(1, arguments.length); R(r); const s = S(this); if (!s.range && rootState(S(r.startContainer)).self === document) { s.range = r; s.backward = false; } }
   removeRange(r) { if (arguments.length < 1) few(1, arguments.length); R(r); const s = S(this); if (s.range !== r) fail('NotFoundError', 'Not the selected range'); s.range = null; }
   removeAllRanges() { S(this).range = null; }

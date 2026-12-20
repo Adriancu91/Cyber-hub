@@ -664,7 +664,7 @@ fn integrity_is_checked() {
 fn errors_know_their_place() {
     let html = "<!doctype html>\n<script>onerror = (m, f, l, c, e) => { console.log(m, f.split('/').pop(), l, c); return true; }</script>\n<script>\nfunction a() {\n  return nimic;\n}\nsetTimeout(() => a(), 1);\nsetTimeout(() => { throw 5 }, 2);\n</script>\n<script>\n let x = ;</script><script src=e.js></script>\n<script>try { null.q } catch (e) { console.log(e.stack.split('/').pop()) }</script>";
     let l = open_slow(html, &[("e.js", "\n\nconst o = {};\no.f();")], |_| 0);
-    assert_eq!(l, ["Uncaught SyntaxError: unexpected token pagina.html 11 10", "Uncaught TypeError: f is not a function e.js 4 3", "pagina.html:12:12", "Uncaught ReferenceError: nimic is not defined pagina.html 5 3", "Uncaught 5 pagina.html 8 20"]);
+    assert_eq!(l, ["Uncaught SyntaxError: Unexpected token ';' pagina.html 11 10", "Uncaught TypeError: o.f is not a function e.js 4 3", "pagina.html:12:12", "Uncaught ReferenceError: nimic is not defined pagina.html 5 3", "Uncaught 5 pagina.html 8 20"]);
 }
 
 /// `unhandledrejection` and `rejectionhandled`; a page that stops the first one keeps the log clean.
@@ -3220,5 +3220,32 @@ fn transitions_and_voices() {
         p.said(id, "start", 0, 0);
         p.said(id, "end", 0, 0);
         assert_eq!(lines(&mut p), ["start ", "end "]);
+    });
+}
+
+/// What errors say: libraries decide by these texts whether to try again, or to load the page anew (`tools/scene/liste/erori.html`, session 32).
+#[test]
+fn errors_say_the_usual() {
+    run(|| {
+        let mut p = open("<p id=p></p><script>
+            const t = (f) => { try { f(); } catch (e) { console.log(`${e.name}: ${e.message}`); } };
+            t(() => p.removeChild(document.body)); t(() => p.append2()); t(() => new URL('x')); t(() => document.querySelector('[')); t(() => p.classList.add('a b')); t(() => p.setAttribute('a'));
+            t(() => JSON.parse('<html>')); t(() => undefined.x); t(() => { const { a } = null; });
+            fetch('http://altul.ro:1/x').catch((e) => console.log(e.message)); import('https://exemplu.ro/nu.js').catch((e) => console.log(e.message)); import('react').catch((e) => console.log(e.message));
+            const c = new AbortController(); c.abort(); console.log(c.signal.reason.message);
+        </script>");
+        let waiting: Vec<u32> = p.page_mut().world.requests.drain(..).map(|r| r.id).collect();
+        for id in waiting {
+            p.response(id, Err("nothing there".into()));
+        }
+        let mut l = lines(&mut p);
+        let later = l.split_off(10);
+        assert_eq!(l, ["NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.", "TypeError: p.append2 is not a function", "TypeError: Failed to construct 'URL': Invalid URL",
+            "SyntaxError: Failed to execute 'querySelector' on 'Document': '[' is not a valid selector.", "InvalidCharacterError: Failed to execute 'add' on 'DOMTokenList': The token provided ('a b') contains HTML space characters, which are not valid in tokens.",
+            "TypeError: Failed to execute 'setAttribute' on 'Element': 2 arguments required, but only 1 present.", "SyntaxError: Unexpected token '<', \"<html>\" is not valid JSON", "TypeError: Cannot read properties of undefined (reading 'x')",
+            "TypeError: Cannot destructure property 'a' of 'null' as it is null.", "signal is aborted without reason"]);
+        for text in ["Failed to fetch", "Failed to fetch dynamically imported module: https://exemplu.ro/nu.js", "Failed to resolve module specifier 'react'"] {
+            assert!(later.iter().any(|x| x == text), "{text}: {later:?}");
+        }
     });
 }

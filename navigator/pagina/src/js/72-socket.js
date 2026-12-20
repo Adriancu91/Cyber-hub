@@ -10,8 +10,8 @@ class WebSocket extends EventTarget {
     if (u === null) fail('SyntaxError', `'${str(url)}' is not a valid address`);
     let href = u[HREF];
     if (u[PROTOCOL] === 'http:' || u[PROTOCOL] === 'https:') href = href.replace(/^http/, 'ws');
-    if (!/^wss?:/.test(href)) fail('SyntaxError', 'The address has to begin with ws: or wss:');
-    if (u[HASH] !== '' || href.endsWith('#')) fail('SyntaxError', 'The address cannot have a fragment');
+    if (!/^wss?:/.test(href)) fail('SyntaxError', `The URL's scheme must be either 'http', 'https', 'ws', or 'wss'. '${href.split(':')[0]}' is not allowed.`);
+    if (u[HASH] !== '' || href.endsWith('#')) fail('SyntaxError', `The URL contains a fragment identifier ('${href.slice(href.indexOf('#') + 1)}'). Fragment identifiers are not allowed in WebSocket URLs.`);
     if (typeof protocols === 'object' && protocols !== null && protocols[Symbol.iterator] === undefined) protocols = protocols.protocols ?? [];
     const list = typeof protocols === 'string' ? [protocols] : Array.from(protocols, str);
     if (list.some((p) => !TOKEN.test(p)) || new Set(list.map(lower)).size !== list.length) fail('SyntaxError', 'Bad protocol names');

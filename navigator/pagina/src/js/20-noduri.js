@@ -910,7 +910,7 @@ function replaceData(s, offset, count, data) {
     return;
   }
   const old = hData(s.id), length = old.length;
-  if (offset > length) fail('IndexSizeError', 'The offset is past the end');
+  if (offset > length) fail('IndexSizeError', `The offset ${offset} is larger than the node's length (${length}).`);
   if (offset + count > length) count = length - offset;
   if (X.observing) queueRecord('characterData', s, { old });
   hSetData(s.id, old.slice(0, offset) + data + old.slice(offset + count));
@@ -1065,7 +1065,7 @@ const parentMixin = {
     return staticList(wrapAll(r));
   },
 };
-const badSelector = (t) => fail('SyntaxError', `'${str(t)}' is not a valid selector`);
+const badSelector = (t) => fail('SyntaxError', str(t).trim() === '' ? 'The provided selector is empty.' : `'${str(t)}' is not a valid selector.`);
 
 /** "Move": changes the place of a node without removing it (state is kept). */
 function moveBefore(parent, node, child) {

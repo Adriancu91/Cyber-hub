@@ -190,7 +190,7 @@ function setAttrNode(el, attr) {
 const tokens = (t) => hTokens(t);
 const goodTokens = new Set();
 const checkToken = (t) => { if (goodTokens.has(t)) return; badToken(t); if (goodTokens.size < 1000) goodTokens.add(t); };
-const badToken = (t) => { if (t === '') fail('SyntaxError', 'Empty token'); if (/[\t\n\f\r ]/.test(t)) fail('InvalidCharacterError', 'A token cannot contain spaces'); };
+const badToken = (t) => { if (t === '') fail('SyntaxError', 'Empty token'); if (/[\t\n\f\r ]/.test(t)) fail('InvalidCharacterError', `The token provided ('${t}') contains HTML space characters, which are not valid in tokens.`); };
 const tokenSet = (s) => {
   const v = hAttr(s.el.id, s.attr) ?? '';
   if (s.text !== v) { s.text = v; s.items = tokens(v); }
@@ -287,7 +287,7 @@ class Element extends Node {
     let n = str(name);
     const v = str(value), old = hPutAttr(s.id, n, v);
     if (old !== false) { attrDone(s, null, n, old, v); return; }
-    if (!validAttrName(n)) fail('InvalidCharacterError', `'${n}' is not a valid attribute name`);
+    if (!validAttrName(n)) fail('InvalidCharacterError', `'${n}' is not a valid attribute name.`);
     const a = findAttr(s, n);
     if (a) return changeAttr(s, a[0], a[1], a[2], v);
     if (s.ns === HTML && isHtmlDoc(s)) n = lower(n);
@@ -303,7 +303,7 @@ class Element extends Node {
   toggleAttribute(name, force = undefined) {
     if (arguments.length < 1) few(1, arguments.length);
     const s = E(this), n = str(name);
-    if (!validAttrName(n)) fail('InvalidCharacterError', `'${n}' is not a valid attribute name`);
+    if (!validAttrName(n)) fail('InvalidCharacterError', `'${n}' is not a valid attribute name.`);
     const a = findAttr(s, n);
     if (a) { if (force === undefined || !force) { dropAttr(s, a[0], a[2]); return false; } return true; }
     if (force === undefined || force) { changeAttr(s, null, null, s.ns === HTML && isHtmlDoc(s) ? lower(n) : n, ''); return true; }
@@ -331,7 +331,7 @@ class Element extends Node {
     if (arguments.length < 1) few(1, arguments.length);
     const s = E(this), d = dict(init), mode = str(d.mode), def = registryOf(s)?.names.get(s.is ?? s.local), reg = registryOption(d, docState(s));
     if (def?.noShadow) fail('NotSupportedError', 'The class of this element does not want a shadow root');
-    if (mode !== 'open' && mode !== 'closed') throw new TypeError('mode must be "open" or "closed"');
+    if (mode !== 'open' && mode !== 'closed') throw new TypeError(`Failed to read the 'mode' property from 'ShadowRootInit': The provided value '${str(mode)}' is not a valid enum value of type ShadowRootMode.`);
     if (d.slotAssignment !== undefined && !['manual', 'named'].includes(str(d.slotAssignment))) throw new TypeError('slotAssignment must be "manual" or "named"');
     return attachShadow(s, { mode, delegatesFocus: !!d.delegatesFocus, slotAssignment: d.slotAssignment === undefined ? 'named' : str(d.slotAssignment), clonable: !!d.clonable, serializable: !!d.serializable }, reg);
   }
@@ -367,7 +367,7 @@ class Element extends Node {
       if (p === null || hKind(p) === DOCUMENT) fail('NoModificationAllowedError', 'The element has no parent');
       context = hKind(p) === ELEMENT ? S(wrap(p)) : null;
     } else if (w === 'afterbegin' || w === 'beforeend') context = s;
-    else fail('SyntaxError', `'${w}' is not a position`);
+    else fail('SyntaxError', `The value provided ('${w}') is not one of 'beforeBegin', 'afterBegin', 'beforeEnd', or 'afterEnd'.`);
     if (context === null || (context.ns === HTML && context.local === 'html' && isHtmlDoc(context))) context = S(S(wrap(hOwner(s.id))).self.createElement('body'));
     insertAdjacent(s, w, parseFragment(context, t, w === 'afterbegin' || w === 'beforeend' ? s : holderOf(hParent(s.id))));
   }
@@ -459,7 +459,7 @@ function insertAdjacent(s, where, node) {
     case 'afterbegin': { const f = hFirst(id); return preInsert(node, s, f === null ? null : S(wrap(f))); }
     case 'beforeend': return preInsert(node, s, null);
     case 'afterend': { if (p === null) return null; const n = hNext(id); return preInsert(node, S(wrap(p)), n === null ? null : S(wrap(n))); }
-    default: return fail('SyntaxError', `'${where}' is not a position`);
+    default: return fail('SyntaxError', `The value provided ('${where}') is not one of 'beforeBegin', 'afterBegin', 'beforeEnd', or 'afterEnd'.`);
   }
 }
 /** The same arguments give the same live collection. */

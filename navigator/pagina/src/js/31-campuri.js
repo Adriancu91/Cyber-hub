@@ -153,7 +153,7 @@ function setFieldValue(s, t) {
   if (v !== old) { s.selection = [v.length, v.length, 'none']; fieldMoved(s); }
   showField(s);
 }
-const notHere = (what) => fail('InvalidStateError', `This field has no ${what}`);
+const notHere = (what) => fail('InvalidStateError', what === 'selection' ? "This kind of field does not support selection." : `This field has no ${what}`);
 member(G.HTMLInputElement, {
   get value() {
     const s = E(this), type = inputType(s);

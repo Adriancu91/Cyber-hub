@@ -203,7 +203,7 @@ function momentOf(v) {
   if (typeof v === 'number') { if (v < 0) throw new TypeError('A negative time'); return finite(v); }
   const n = str(v), m = entryList.findLast((e) => S(e).type === 'mark' && S(e).name === n);
   if (m) return S(m).start;
-  if (!isTimingName(n)) fail('SyntaxError', `There is no mark '${n}'`);
+  if (!isTimingName(n)) fail('SyntaxError', `The mark '${n}' does not exist.`);
   if (n === 'navigationStart') return 0;
   const t = performance.timing[n];
   if (t === 0) fail('InvalidAccessError', `'${n}' has not been yet`);

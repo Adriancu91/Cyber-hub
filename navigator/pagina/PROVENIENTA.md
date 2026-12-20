@@ -130,3 +130,7 @@ Aceleași reguli ca la motor (`navigator/CLAUDE.md` §3): scriem după standarde
 | 2026-12-19 | `src/js/34-svg.js` (`absolutePath`), `89-animatii.js` (`pathBetween`, proprietăți proprii) | SVG 2 9.3.2, Web Animations 1 | W3C | regulile |
 | 2026-12-19 | liste de nume, valori și 5 875 de declarații CSS din foile pachetelor npm | comportamentul văzut al lui Chromium la aceleași întrebări | — | nimic copiat: doar comparat rezultatul |
 | 2026-12-19 | `tools/scene/` | 32 de scene scrise de noi, cu bibliotecile din `pachete.txt`, de pe npm | fiecare cu licența ei (MIT, BSD, Apache-2.0, MPL-2.0; Highcharts și Handsontable: doar încercate) | nimic: doar rulate, în afara hub-ului |
+| 2026-12-20 | `src/js/95-intrare.js`, `95-data.js`, `33-focus.js` (gesturile, datele scrise, focusul ferestrei) | WHATWG HTML (4.10.21.2 trimiterea implicită, 6.6), W3C UI Events, Pointer Events, Input Events, Selection API; comportamentul văzut al lui Chromium la aceleași gesturi | W3C, CC BY 4.0 | regulile; codul e scris de noi |
+| 2026-12-20 | `src/js/94-priviri.js`, `94-voce.js` | CSS View Transitions 1 și 2, Web Speech API, Device Orientation and Motion | W3C | regulile |
+| 2026-12-20 | lista numelor din `tools/scene/nume-mdn.mjs` | `@mdn/browser-compat-data` 8.1.14, de pe npm | CC0 | nimic în hub: doar citit, ca să știm ce lipsește |
+| 2026-12-20 | textele erorilor (`src/js/00-baza.js` și celelalte, `js/src/`) | comportamentul văzut al lui Chromium la aceleași greșeli (`tools/scene/liste/erori.html`) | — | textele scurte după care se iau bibliotecile; niciun cod |

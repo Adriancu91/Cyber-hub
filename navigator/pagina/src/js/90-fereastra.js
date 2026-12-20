@@ -444,7 +444,7 @@ function changeEntry(h, state, url, replace) {
   let u = doc.url;
   if (url !== null && url !== undefined && str(url) !== '') {
     const p = hUrlParse(usv(url), baseUrl(doc)), q = hUrlParse(doc.url, null);
-    if (p === null || [PROTOCOL, USERNAME, PASSWORD, HOST].some((i) => p[i] !== q[i]) || (!/^(https?|file):$/.test(p[PROTOCOL]) && p[HREF].split('#')[0] !== q[HREF].split('#')[0]) || (p[PROTOCOL] === 'file:' && p[PATHNAME] !== q[PATHNAME])) fail('SecurityError', 'The address belongs to another site');
+    if (p === null || [PROTOCOL, USERNAME, PASSWORD, HOST].some((i) => p[i] !== q[i]) || (!/^(https?|file):$/.test(p[PROTOCOL]) && p[HREF].split('#')[0] !== q[HREF].split('#')[0]) || (p[PROTOCOL] === 'file:' && p[PATHNAME] !== q[PATHNAME])) fail('SecurityError', `A history state object with URL '${str(url)}' cannot be created in a document with origin '${originText(doc)}' and URL '${doc.url}'.`);
     u = p[HREF];
   }
   const s = tabHolder(win), { nav } = S(win), old = s.entry;
@@ -657,6 +657,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     reportError(e) { if (arguments.length < 1) few(1, arguments.length); const other = timerWindow(this); if (other) { S(other).api.sameHere.reportError(e); return; } reportException(e, win, newRealm.where(e, true)); },
     getComputedStyle(el, pseudo = undefined) {
       if (arguments.length < 1) few(1, arguments.length);
+      if (!branded(el) || S(el).k !== ELEMENT) throw new TypeError('not an Element');
       const s = E(el), p = pseudoName(pseudo);
       if (p !== null) return styleObject({ computed: s, pseudo: p });
       if (!computed.has(s)) computed.set(s, styleObject({ computed: s, pseudo: null }));
@@ -673,7 +674,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
       if (arguments.length > 2 && transfer !== undefined && (typeof transfer !== 'object' || transfer === null || typeof transfer[Symbol.iterator] !== 'function')) throw new TypeError('The list of transferred values is not a sequence');
       const from = caller(), cluster = clusterOf(S(S(from).api.document)), m = cloneMessage(message, typeof target === 'object' && target !== null ? target : transfer), origin = originText(S(S(from).api.document)), sender = originOf(S(S(from).api.document));
       const to = typeof target === 'object' && target !== null ? target.targetOrigin ?? '/' : target === undefined ? '/' : str(target);
-      if (to !== '*' && to !== '/' && hResolve('/', to) === null) fail('SyntaxError', `'${to}' is not an origin`);
+      if (to !== '*' && to !== '/' && hResolve('/', to) === null) fail('SyntaxError', `Invalid target origin '${to}' in a call to 'postMessage'.`);
       addTimer(() => {
         const here = originText(S(document));
         if (to === '/' ? here !== origin : to !== '*' && (hResolve('/', to) ?? '').replace(/\/$/, '') !== here) return;

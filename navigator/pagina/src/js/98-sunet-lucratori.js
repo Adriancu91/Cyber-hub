@@ -109,7 +109,7 @@ S(win).api.bringModule = (url, credentials) => {
   let p;
   try { p = runText(`import(${JSON.stringify(url)})`); } finally { X.compiling = was; }
   return p.then(() => undefined, (error) => {
-    const linked = error instanceof SyntaxError || /^Cannot find module|is not the name of a module/.test(`${error?.message}`), missing = !linked && (branded(error) || /load|fetch/i.test(`${error?.message}`));
+    const linked = error instanceof SyntaxError || /^Failed to resolve module specifier/.test(`${error?.message}`), missing = !linked && (branded(error) || /load|fetch/i.test(`${error?.message}`));
     if (!missing && !linked) { hLog(`error: ${error}`); return undefined; }
     return { own: !missing, error, name: error?.name };
   });

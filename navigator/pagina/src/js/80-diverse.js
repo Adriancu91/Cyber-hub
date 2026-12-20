@@ -106,7 +106,7 @@ class LockManager {
     S(this);
     const n = str(name), d = callback === undefined ? {} : dict(options), f = callback ?? options, mode = d.mode === undefined ? 'exclusive' : str(d.mode), steal = !!d.steal, now = !!d.ifAvailable, { signal } = d;
     if (typeof f !== 'function') throw new TypeError('not a function');
-    if (mode !== 'exclusive' && mode !== 'shared') throw new TypeError(`'${mode}' is not a mode`);
+    if (mode !== 'exclusive' && mode !== 'shared') throw new TypeError(`Failed to read the 'mode' property from 'LockOptions': The provided value '${mode}' is not a valid enum value of type LockMode.`);
     if (signal !== undefined && !(branded(signal) && S(signal).algorithms)) throw new TypeError('not an AbortSignal');
     const all = locksHere(S(this).key);
     if (n.startsWith('-')) fail('NotSupportedError', 'Names that begin with "-" are kept for the browser');
@@ -182,8 +182,8 @@ class Crypto {
     if (arguments.length < 1) few(1, arguments.length);
     S(this);
     const tag = ArrayBuffer.isView(view) ? view[Symbol.toStringTag] : '';
-    if (!/^(Int|Uint|BigInt|BigUint)(8|16|32|64)(Clamped)?Array$/.test(tag)) fail('TypeMismatchError', 'A typed array of whole numbers is expected');
-    if (view.byteLength > 65536) throw new QuotaExceededError('Too many bytes at once', { quota: 65536, requested: view.byteLength });
+    if (!/^(Int|Uint|BigInt|BigUint)(8|16|32|64)(Clamped)?Array$/.test(tag)) { if (!ArrayBuffer.isView(view)) throw new TypeError('not an ArrayBufferView'); fail('TypeMismatchError', `The provided ArrayBufferView is of type '${oGetDesc(Object.getPrototypeOf(view).constructor, 'name')?.value}', which is not an integer array type.`); };
+    if (view.byteLength > 65536) throw new QuotaExceededError(`Failed to execute 'getRandomValues' on 'Crypto': The ArrayBufferView's byte length (${view.byteLength}) exceeds the number of bytes of entropy available via this API (65536).`, { quota: 65536, requested: view.byteLength });
     new Uint8Array(view.buffer, view.byteOffset, view.byteLength).set(new Uint8Array(hRandom(view.byteLength)));
     return view;
   }

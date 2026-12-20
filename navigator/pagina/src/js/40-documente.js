@@ -100,7 +100,7 @@ class Document extends Node {
     let n = str(name);
     const html = (s.html ??= hIsHtml(s.id)), known = html ? tagNames.get(n) : undefined;
     if (known !== undefined) n = known; else {
-      if (!validElementName(n)) fail('InvalidCharacterError', `'${n}' is not a valid element name`);
+      if (!validElementName(n)) fail('InvalidCharacterError', `The tag name provided ('${n}') is not a valid name.`);
       if (html) { const l = lower(n); if (tagNames.size < 1000) tagNames.set(n, l); n = l; }
     }
     const is = typeof options === 'object' && options !== null && options.is !== undefined ? str(options.is) : null;
@@ -448,7 +448,7 @@ class DOMParser {
     const x = str(text), t = str(type);
     const { url } = S(this).doc;
     if (t === 'text/html') return parseHtmlDocument(x, url);
-    if (!['text/xml', 'application/xml', 'application/xhtml+xml', 'image/svg+xml'].includes(t)) throw new TypeError(`'${t}' is not a supported type`);
+    if (!['text/xml', 'application/xml', 'application/xhtml+xml', 'image/svg+xml'].includes(t)) throw new TypeError(`The provided value '${t}' is not a valid enum value of type SupportedType.`);
     let s = S(wrap(newDoc(false)));
     const error = hParseDoc(s.id, x);
     if (error !== null) {
