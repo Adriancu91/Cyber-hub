@@ -277,3 +277,34 @@ Nu apar erori sau avertismente in jurnal.
 
 **Abateri:** nu apar erori sau avertismente. Reteaua functioneaza (100 Mb/s), iar in dosarul de lucrari nu e nicio lucrare.
 
+2026-12-20 05:13 tura 96
+**Ce rulează:** lista automată e la testul 6 din 7 („test-placa”), programat pentru 72.819 pași. Jurnalul nou nu arată încă pasul curent, viteza sau pierderile. Calculatorul e pornit de aproximativ 9 ore și 45 de minute.
+
+**Placa video:** 67 °C, ceasul nucleului 1905 MHz, ceasul memoriei 9501 MHz, la performanță maximă (P0). Nucleul e încărcat la 100, iar memoria la 75 (valori brute). Consumă în medie 281 W din limita de 290 W.
+
+**Memoria:** 122,5 GiB libere și 5,2 GiB folosite. Din rezerva internă de 4,8 GiB sunt ocupați 370 MiB.
+
+**Abateri:** nu apar erori sau avertismente. Placa raportează un motiv de încetinire (cod 0x4), dar nu e de la temperatură. Mesajul repetat „scriere fără recitire” e o notă obișnuită, nu o eroare. Rețeaua e conectată la 100 Mb/s.
+
+2026-12-20 05:24 tura 101
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video cu 72819 pasi tinta. Calculatorul merge de aproximativ 9 ore si 55 de minute.
+
+**Placa video:** ruleaza la 100% incarcare, cu memoria la 72%. Are 67 °C, nucleul la 1920 MHz si memoria la 9501 MHz.
+
+**Putere:** consuma 281 W din limita de 290 W.
+
+**Memoria calculatorului:** sunt folositi aproximativ 5,2 GB si mai sunt liberi aproximativ 122 GB.
+
+**Ce lipseste:** jurnalul nu arata pasii facuti, viteza sau pierderile. Nu pot spune cat a avansat testul.
+
+**Abateri:** nu sunt erori sau avertismente. Placa incetineste putin (cod 0x04), dar nu din cauza caldurii. Reteaua e conectata la 100 Mb/s.
+
+2026-12-20 05:35 tura 106
+**Ce ruleaza:** lista automata e la pasul 6 din 7, testul placii video: 72.819 pasi planificati, lot de 6, salvare la fiecare 2000 de pasi. Raportul se scrie in `/usb/auto/raport-20261220-0154.txt`.
+
+**Cifre:** jurnalul nou nu arata pasul curent, viteza, pierderile sau temperatura. Contine doar scrieri repetate in registrii placii video si apeluri catre canalul de lucru, ceea ce arata ca testul lucreaza.
+
+**Calculator:** pornit de aproximativ 10 ore si 5 minute. Memoria e ocupata cam 5,2 GB, libera cam 122 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Nu exista lucrari in `/usb/lucrari`.
+
