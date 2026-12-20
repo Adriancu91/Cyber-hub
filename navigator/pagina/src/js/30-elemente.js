@@ -751,6 +751,7 @@ function computedValue(el, k) {
   let v = computedText(el, k);
   if (typeof v === 'string' && v !== '') {
     if (/^stroke-(?:dash|width)/.test(k) && /\d(?![\w.%])/.test(v) && !v.includes('(')) v = v.replace(/(^|[\s,])([+-]?[\d.]+)(?=$|[\s,])/g, '$1$2px');
+    else if (k === 'paint-order' && v !== 'normal') v = longhandValue(k, v) ?? 'normal';
     else if (k === 'd' && v.startsWith('path(')) { const s = absolutePath(pathSteps(unquoted(v.slice(5, -1).trim()))); v = s.length === 0 ? 'none' : `path("${pathText(s)}")`; }
     // (An address as it was written: the page engine may leave it so.)
     else if (v.includes('url(') && !k.startsWith('--')) v = v.replace(/url\("([^"\\]*)"\)/g, (all, u) => { if (u === '' || u[0] === '#' || /^[a-z][a-z\d+.-]*:/i.test(u)) return all; const full = hResolve(u, baseUrl(docState(el))); return full ? `url("${full}")` : all; });
@@ -762,8 +763,9 @@ function computedText(el, k) {
   if (k.startsWith('--')) return computedOwn(el, k, el.animated?.(el, k).get(k) ?? hStyle(el.id, k) ?? (el.style ? styleMap(el.style).get(k)?.[0] : undefined)) ?? '';
   const v = el.animated?.(el, k).get(k) ?? el.smilCss?.get(k) ?? (el.smil?.has(k) ? shapeStyle(el, k) : null) ?? hStyle(el.id, k) ?? (el.ns === SVG ? shapeStyle(el, k) : null);
   if (/^(?:transition|animation)-/.test(k)) return computedMotion(k, v);
-  if (el.ns === SVG && (k === 'width' || k === 'height') && DRAWN_SIZE.has(el.local) && v !== null && v !== undefined && !/^[\d.]+px$/.test(v) && rendered(el)) return drawnSize(el, k, v);
-  if (el.ns === SVG && k === 'transform' && (v === null || v === undefined || v === 'none')) { const t = hAttr(el.id, TRANSFORM_ATTR[el.local] ?? 'transform'), l = t === null || (el.style && styleMap(el.style).has('transform')) ? null : transformsOf(t); if (l !== null && l.length > 0) return `matrix(${l.reduce((a, r) => mulMatrix(a, r.m), SAME_MATRIX).map((n) => numText(n)).join(', ')})`; }
+  if (el.ns === SVG && (k === 'width' || k === 'height') && DRAWN_SIZE.has(el.local) && v !== null && v !== undefined && !/^[\d.]+px$/.test(v) && rendered(el) && !svgHidden(el)) return drawnSize(el, k, v);
+  if (el.ns === SVG && k === 'transform' && (v === null || v === undefined || v === 'none')) { const t = hAttr(el.id, TRANSFORM_ATTR[el.local] ?? 'transform'), l = t === null || (el.style && styleMap(el.style).has('transform')) ? null : transformsOf(t); if (l !== null && l.length > 0) return `matrix(${l.reduce((a, r) => mulMatrix(a, r.m), SAME_MATRIX).map((n) => `${+n.toPrecision(6) + 0}`).join(', ')})`; }
+  if (el.ns === SVG && (k === 'width' || k === 'height') && (v === null || v === undefined || (el.local === 'svg' && svgAbove(el) !== null && !(el.style && styleMap(el.style).has(k)))) && !DRAWN_SIZE.has(el.local)) return 'auto';
   if (v !== null && v !== undefined) return k === 'transform' && el.animated !== undefined && v !== 'none' ? matrixText(el, v) : v;
   // A shorthand is put together from its longhands.
   const s = SHORTHANDS.get(k);

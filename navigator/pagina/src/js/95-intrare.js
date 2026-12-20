@@ -546,7 +546,7 @@ function focusOrder(ids, at, top = null) {
   const items = [];
   const look = (id) => {
     if (hKind(id) !== ELEMENT) return;
-    if (hAttr(id, 'inert') !== null || hidden(S(wrap(id)))) return;
+    if (hAttr(id, 'inert') !== null || hidden(S(wrap(id))) || (hName(id)[0] === SVG && (NEVER_DRAWN.has(hName(id)[2]) || hStyle(id, 'display') === 'none'))) return;
     const s = S(wrap(id));
     // An open popover comes right after what has opened it, wherever it is written.
     const by = s.pop?.source ? S(s.pop.source) : null;

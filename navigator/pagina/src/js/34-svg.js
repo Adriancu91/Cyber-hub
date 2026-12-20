@@ -231,7 +231,7 @@ const inPixels = ({ n, u }, e, mode) => n * unitInPixels(u, e, mode);
 const SVG_WORDS = {
   units: 'userSpaceOnUse objectBoundingBox', spread: 'pad reflect repeat', adjust: 'spacing spacingAndGlyphs', method: 'align stretch', spacing: 'auto exact', side: 'left right', marker: 'userSpaceOnUse strokeWidth',
   orient: 'auto angle auto-start-reverse', blend: 'normal multiply screen darken lighten overlay color-dodge color-burn hard-light soft-light difference exclusion hue saturation color luminosity',
-  colors: 'matrix saturate hueRotate luminanceToAlpha', composite: 'over in out atop xor arithmetic', edge: 'duplicate wrap none', channel: 'R G B A', morph: 'erode dilate', turbulence: 'fractalNoise turbulence', stitch: 'stitch noStitch',
+  colors: 'matrix saturate hueRotate luminanceToAlpha', composite: 'over in out atop xor arithmetic lighter', edge: 'duplicate wrap none', channel: 'R G B A', morph: 'erode dilate', turbulence: 'fractalNoise turbulence', stitch: 'stitch noStitch',
   transfer: 'identity table discrete linear gamma',
 };
 for (const k in SVG_WORDS) SVG_WORDS[k] = SVG_WORDS[k].split(' ');
@@ -286,7 +286,7 @@ FEFuncR>ComponentTransferFunction:feFuncR::
 FEFuncG>ComponentTransferFunction:feFuncG::
 FEFuncB>ComponentTransferFunction:feFuncB::
 FEFuncA>ComponentTransferFunction:feFuncA::
-FEComposite>:feComposite:in1=S@in in2=S operator=Ecomposite/1 k1=N k2=N k3=N k4=N ${SVG_FILTER}:SVG_FECOMPOSITE_OPERATOR_ UNKNOWN OVER IN OUT ATOP XOR ARITHMETIC
+FEComposite>:feComposite:in1=S@in in2=S operator=Ecomposite/1 k1=N k2=N k3=N k4=N ${SVG_FILTER}:SVG_FECOMPOSITE_OPERATOR_ UNKNOWN OVER IN OUT ATOP XOR ARITHMETIC LIGHTER
 FEConvolveMatrix>:feConvolveMatrix:in1=S@in orderX=I0/3@order orderY=I1/3@order kernelMatrix=*n divisor=N/1 bias=N targetX=I targetY=I edgeMode=Eedge/1 kernelUnitLengthX=N0@kernelUnitLength kernelUnitLengthY=N1@kernelUnitLength preserveAlpha=B ${SVG_FILTER}:SVG_EDGEMODE_ UNKNOWN DUPLICATE WRAP NONE
 FEDiffuseLighting>:feDiffuseLighting:in1=S@in surfaceScale=N/1 diffuseConstant=N/1 kernelUnitLengthX=N0@kernelUnitLength kernelUnitLengthY=N1@kernelUnitLength ${SVG_FILTER}:
 FEDistantLight>:feDistantLight:azimuth=N elevation=N:
@@ -674,10 +674,10 @@ function svgBoxOf(e, m = SAME_MATRIX, how = FILL_BOX, depth = 0) {
 }
 const boxUnion = (a, b) => (a === null ? b : b === null ? a : [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
 /** One side of an `<image>`: `width: auto` in a style sheet lets the file say it. */
-function imageSide(e, p) { const own = e.style ? styleMap(e.style).get(p)?.[0] : undefined; if (own && lower(own) === 'auto') return null; const l = saidLength(e, p); return l === null ? null : inPixels(l, e, specOf(e, p).mode); }
+function imageSide(e, p) { const own = hAttr(e.id, 'style') !== null || e.style ? styleMap(S(e.self.style)).get(p)?.[0] : undefined; if (own && lower(own) === 'auto') return null; const l = saidLength(e, p); return l === null ? null : inPixels(l, e, specOf(e, p).mode); }
 /** How an `<image>` is when its size is not said: as its file. */
 function imageSize(e) {
-  const given = ['width', 'height'].map((p) => (e.style === undefined && hAttr(e.id, p) === null && hStyle(e.id, p) === null ? null : imageSide(e, p))), own = e.image ? [e.image.w, e.image.h] : [0, 0];
+  const given = ['width', 'height'].map((p) => imageSide(e, p)), own = e.image ? [e.image.w, e.image.h] : [0, 0];
   if (given[0] === null && given[1] === null) return own;
   if (given[0] === null) return [own[1] > 0 ? own[0] * given[1] / own[1] : 0, given[1]];
   return [given[0], given[1] ?? (own[0] > 0 ? own[1] * given[0] / own[0] : 0)];
@@ -753,9 +753,24 @@ function transformOf(e) {
   const t = e.smil?.get('transform') ?? hAttr(e.id, 'transform');
   const own = e.style ? styleMap(e.style).get('transform')?.[0] : undefined, css = own ?? (t === null ? hStyle(e.id, 'transform') : null);
   let m = SAME_MATRIX;
-  if (css && css !== 'none') { try { const x = new win.DOMMatrix(css); m = [x.a, x.b, x.c, x.d, x.e, x.f]; } catch { m = SAME_MATRIX; } }
+  const moved = e.animated?.(e, 'transform').get('transform');
+  if (moved && moved !== 'none') { try { const x = new win.DOMMatrix(matrixText(e, moved)); m = aroundOrigin(e, [x.a, x.b, x.c, x.d, x.e, x.f]); } catch { m = SAME_MATRIX; } }
+  else if (css && css !== 'none') { try { const x = new win.DOMMatrix(css); m = aroundOrigin(e, [x.a, x.b, x.c, x.d, x.e, x.f]); } catch { m = SAME_MATRIX; } }
   else if (t !== null) m = (transformsOf(t) ?? []).reduce((a, r) => mulMatrix(a, r.m), m);
+  const scale = hStyle(e.id, 'scale'), turn = hStyle(e.id, 'rotate'), go = hStyle(e.id, 'translate');
+  if (scale && scale !== 'none') { const s = scale.split(/\s+/).map((v) => parseFloat(v) / (v.endsWith('%') ? 100 : 1)); m = mulMatrix(aroundOrigin(e, [s[0], 0, 0, s[1] ?? s[0], 0, 0]), m); }
+  if (turn && turn !== 'none') { const k = sixOf(`rotate(${turn})`); if (k !== null) m = mulMatrix(aroundOrigin(e, k), m); }
+  if (go && go !== 'none') { const p = go.split(/\s+/).map(parseFloat); if (p.every(Number.isFinite)) m = mulMatrix([1, 0, 0, 1, p[0], p[1] ?? 0], m); }
   return e.motion ? mulMatrix(e.motion, m) : m;
+}
+/** `transform-origin`: for a shape the corner of the drawing, unless it is said otherwise (its own middle, with `transform-box: fill-box`). */
+function aroundOrigin(e, m) {
+  const o = hStyle(e.id, 'transform-origin'), box = hStyle(e.id, 'transform-box'), own = box === 'fill-box' || box === 'content-box' || box === 'stroke-box' || box === 'border-box';
+  if (!o || (!own && (/%|[a-z]{4}/.test(o) || /^0(?:px)? 0(?:px)?(?: 0(?:px)?)?$/.test(o)))) return m;
+  const b = own ? svgBoxOf(e, SAME_MATRIX, FILL_BOX, 1) : [0, 0, 0, 0];
+  if (b === null) return m;
+  const at = o.split(/\s+/).slice(0, 2).map((v, i) => { const size = b[i + 2] - b[i]; return b[i] + (v === 'center' ? size / 2 : v === 'right' || v === 'bottom' ? size : v === 'left' || v === 'top' ? 0 : v.endsWith('%') ? parseFloat(v) / 100 * size : parseFloat(v)); });
+  return at.length === 2 && at.every(Number.isFinite) ? mulMatrix(mulMatrix([1, 0, 0, 1, ...at], m), [1, 0, 0, 1, -at[0], -at[1]]) : m;
 }
 /** SVG 2, 8.2: the matrix from the units of the `viewBox` to those outside. */
 function viewBoxMatrix(e, [w, h]) {
@@ -1010,12 +1025,43 @@ const svgPoints = () => ({ get points() { const e = E(this); return (e.svgPoints
 const svgTests = () => ({ get requiredExtensions() { const e = E(this); return (e.svgNeeds ??= listObject(holder(e, TESTS[0], false))); }, get systemLanguage() { const e = E(this); return (e.svgLanguages ??= listObject(holder(e, TESTS[1], false))); } });
 const svgDeviation = () => ({ setStdDeviation(x, y) { if (arguments.length < 2) few(2, arguments.length); const e = E(this); changeAttr(e, null, null, 'stdDeviation', `${floatText(float(x))}, ${floatText(float(y))}`); } });
 
-/** Does the box of a shape (in the units of `svg`) meet the rectangle, or lie in it? */
-function boxTouches(e, [x, y, w, h], inside, svg) {
+/** Does what a shape draws (in the units of `svg`) meet the rectangle, or lie in it? Of a group: each shape in it. */
+function boxTouches(e, rect, inside, svg) {
   if (!DRAWN.has(e.local) || !rendered(e)) return false;
-  const up = flipMatrix(ctmOf(svg, true)), m = up === null ? SAME_MATRIX : mulMatrix(up, ctmOf(e, true)), b = svgBoxOf(e, m);
+  if (e.local === 'g' || e.local === 'a' || e.local === 'svg' || e.local === 'switch') { const all = hChildren(e.id).filter((id) => hKind(id) === ELEMENT && DRAWN.has(hName(id)[2])).map((id) => S(wrap(id))).filter((x) => !svgDisplay(x)); return all.length > 0 && all.every((x) => boxTouches(x, rect, inside, svg)); }
+  const [x, y, w, h] = rect, up = flipMatrix(ctmOf(svg, true)), m = up === null ? SAME_MATRIX : mulMatrix(up, ctmOf(e, true)), b = svgBoxOf(e, m, { ...FILL_BOX, clipped: true });
   if (b === null || b[0] === b[2] && b[1] === b[3]) return false;
-  return inside ? b[0] >= x && b[1] >= y && b[2] <= x + w && b[3] <= y + h : b[0] < x + w && b[2] > x && b[1] < y + h && b[3] > y;
+  if (inside) return b[0] >= x && b[1] >= y && b[2] <= x + w && b[3] <= y + h;
+  return b[0] < x + w && b[2] > x && b[1] < y + h && b[3] > y && (!SHAPED.has(e.local) || shapeMeets(e, m, rect));
+}
+/** The lines of the path are cut short (curves in 16 pieces): does one of them, or what they go around, meet the rectangle? */
+function shapeMeets(e, m, [x, y, w, h]) {
+  const [fill, line] = [paintOf(e, 'fill', 'black') !== 'none', paintOf(e, 'stroke', 'none') !== 'none'], d = shapePath(e), more = line ? widthOfStroke(e) / 2 * Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])) : 0;
+  if (!fill && !line) return false;
+  const back = flipMatrix(m);
+  if (fill && back !== null && fillHas(d, throughFlat(back, x + w / 2, y + h / 2), paintOf(e, 'fill-rule', 'nonzero'))) return true;
+  const cuts = ([ax, ay], [bx, by]) => {
+    let t0 = 0, t1 = 1;
+    for (const [p, q] of [[ax - bx, ax - (x - more)], [bx - ax, x + w + more - ax], [ay - by, ay - (y - more)], [by - ay, y + h + more - ay]]) {
+      if (p === 0) { if (q < 0) return false; continue; }
+      const t = q / p;
+      if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+    }
+    return t0 <= t1;
+  };
+  let at = [0, 0], begin = at;
+  for (const { type, values: v } of plainSteps(pathSteps(d))) {
+    const from = at;
+    if (type === 'M') { at = begin = throughFlat(m, ...v); continue; }
+    if (type === 'C') {
+      const [a, b, c] = [0, 2, 4].map((i) => throughFlat(m, v[i], v[i + 1]));
+      for (let i = 1; i <= 16; i++) { const t = i / 16, u = 1 - t, p = [0, 1].map((k) => u * u * u * from[k] + 3 * u * u * t * a[k] + 3 * u * t * t * b[k] + t * t * t * c[k]); if (cuts(at, p)) return true; at = p; }
+      continue;
+    }
+    at = type === 'Z' ? begin : throughFlat(m, ...v);
+    if (cuts(from, at)) return true;
+  }
+  return false;
 }
 const SHAPES = new Set(['path', 'line', 'polyline', 'polygon', 'rect', 'image', 'circle', 'ellipse', 'text', 'use']);
 function shapesIn(svg, rect, reference, inside) {

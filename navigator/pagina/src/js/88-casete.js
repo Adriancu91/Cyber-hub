@@ -21,7 +21,7 @@ const insetsOf = (s, what, tail = '') => SIDES.map((x) => pxOfStyle(s, `${what}-
 function rectsOf(s) {
   styleMoves(docState(s));
   const r = hRects(s.id);
-  if (r.length !== 0 || s.ns !== SVG || !connected(s)) return r;
+  if (r.length !== 0 || s.ns !== SVG || !connected(s) || svgHidden(s)) return r;
   let b = null, m = null;
   try { b = s.self.getBBox?.(); m = s.self.getScreenCTM?.(); } catch { /* (it is not drawn) */ }
   if (!b || !m) return r;

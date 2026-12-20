@@ -321,7 +321,7 @@ function autoArrived(ids) {
     if (hFirst(top) !== null) list.push(...hQuery(top, '[autofocus]', false));
     if (list.length === 0 || !autoAllowed(d, t)) continue;
     t.auto ??= [];
-    for (const id of list) { const s = S(wrap(id)), i = t.auto.indexOf(s); if (s.ns !== HTML || (i >= 0 && hKind(top) !== ELEMENT)) continue; if (i >= 0) t.auto.splice(i, 1); t.auto.push(s); }
+    for (const id of list) { const s = S(wrap(id)), i = t.auto.indexOf(s); if ((s.ns !== HTML && s.ns !== SVG && s.ns !== MATHML) || (s.ns === SVG && svgHidden(s)) || (i >= 0 && hKind(top) !== ELEMENT)) continue; if (i >= 0) t.auto.splice(i, 1); t.auto.push(s); }
     if (!t.autoPlanned) { t.autoPlanned = true; S(t.view).api.beforeFrame(() => { t.autoPlanned = false; flushAuto(t); }); }
   }
 }
