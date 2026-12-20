@@ -568,12 +568,13 @@ const notLess = (prop, v) => { if (!v.startsWith('-')) return v; const w = gramm
 function computedOf(el, prop, v, base) {
   if (/\bvar\(/i.test(v)) { v = withVariables(el, v, null); if (v === null) return base(); }
   const word = lower(v);
-  if (word === 'inherit' || (word === 'unset' && /^(?:color|visibility|cursor|direction|font|letter-spacing|line-height|text-align|text-indent|text-shadow|text-transform|white-space|word-spacing|list-style|border-spacing|border-collapse|fill|stroke|accent-color|caret-color|quotes)/.test(prop))) { const p = hParent(el.id); const x = p === null || hKind(p) !== ELEMENT ? '' : styleOf(S(wrap(p)), prop); return /(?:opacity|threshold)$/.test(prop) && NUMBER.test(x) ? short(Math.max(0, Math.min(1, +x))) : x; }
+  if (word === 'inherit' || (word === 'unset' && /^(?:color|visibility|cursor|direction|font|letter-spacing|line-height|text-align|text-indent|text-shadow|text-transform|white-space|word-spacing|list-style|border-spacing|border-collapse|fill|stroke|accent-color|caret-color|quotes)/.test(prop))) { const p = hParent(el.id); const x = p === null || hKind(p) !== ELEMENT ? '' : styleOf(S(wrap(p)), prop); if (prop === 'offset-rotate' && /\d\S*\s+(?:auto|reverse)$/.test(x)) { const l = x.split(/\s+/); return `${l[1]} ${l[0]}`; } return /(?:opacity|threshold)$/.test(prop) && NUMBER.test(x) ? short(Math.max(0, Math.min(1, +x))) : x; }
   if (word === 'revert' || word === 'revert-layer') return base();
   if (word === 'initial' || word === 'unset') { const x = FIRST[prop] ?? INITIAL.get(prop); if (x !== undefined) return x; }
   if (word === 'currentcolor') { if (prop !== 'color') return styleOf(el, 'color'); const p = hParent(el.id); return p === null || hKind(p) !== ELEMENT ? 'rgb(0, 0, 0)' : styleOf(S(wrap(p)), 'color'); }
   if (prop === 'font-size' && Object.hasOwn(SIZE_WORDS, word)) { const p = hParent(el.id), k = SIZE_WORDS[word]; return k > 2 ? `${k}px` : `${short(k * (p === null || hKind(p) !== ELEMENT ? 16 : parseFloat(styleOf(S(wrap(p)), 'font-size')) || 16))}px`; }
   if (/color$|^(?:fill|stroke)$/.test(prop)) { const c = hCColor(v, 0, 0, 0, 1); return c === null ? v : c.at(-1)[0] === '#' ? colorText(c) : c.at(-1); }
+  if (prop === 'offset-rotate' && /\d\S*\s+(?:auto|reverse)$/.test(word)) { const p = word.split(/\s+/); return `${p[1]} ${p[0]}`; }
   if (prop === 'font-weight') { if (word === 'normal') return '400'; if (word === 'bold') return '700'; if (word === 'bolder' || word === 'lighter') { const p = hParent(el.id), w = p === null || hKind(p) !== ELEMENT ? 400 : +(styleOf(S(wrap(p)), prop) || 400) || 400; return word === 'bolder' ? (w < 350 ? '400' : w < 550 ? '700' : '900') : w < 550 ? '100' : w < 750 ? '400' : '700'; } }
   if (prop.startsWith('--')) return described(prop) === null ? v : computedOwn(el, prop, v);
   if (!/\d(?:r?em|r?ex|r?ch|r?lh|v[wh]|vmin|vmax)\b/i.test(v)) return /\bcalc\(/i.test(v) ? worked(v) : v;
@@ -610,7 +611,9 @@ function valueAt(e, prop, frames, progress, iteration, under) {
   i = l.findLastIndex((f) => f[0] <= progress && f[0] < 1);
   if (i < 0) i = l.findLastIndex((f) => f[0] === 0);
   const a = l[i], b = l[i + 1], k = a[2].at((progress - a[0]) / (b[0] - a[0]), false);
-  const from = full(a), to = full(b);
+  const from = full(a), to = full(b), how = a[3] ?? e.composite;
+  // (Colours on top of another one: the sum is not cut at white before they are mixed.)
+  if (how !== 'replace' && how === (b[3] ?? e.composite) && a[1] !== null && b[1] !== null && /color$|^(?:fill|stroke)$/.test(prop)) { const x = mixValues(prop, computedOf(e.target, prop, a[1], under), computedOf(e.target, prop, b[1], under), k); return onTop(prop, under(), x, how); }
   mixing = prop === 'transform' ? e.target : null;
   let v;
   try { v = mixValues(prop, from, to, k); } finally { mixing = null; }
@@ -775,7 +778,8 @@ function tick() {
     if (a.pending !== null && now !== null && !(a.effect?.target && !docState(a.effect.target).view)) becomeReady(a, now); else updateFinished(a, false, false);
     if (a.css) cssEvents(a, events);
     if (a.effect?.target) { if (a.effect.pseudo === null) shown.add(a.effect.target); else showStyle(a.effect.target, a.effect.pseudo); }
-    if (a.pending === null && (stateOf(a) === 'idle' || (a.effect !== null && !relevant(a)) || a.effect === null)) { live.delete(a); }
+    // (One that goes backwards through its delay does nothing, but it has still to come to its end.)
+    if (a.pending === null && (stateOf(a) === 'idle' || a.effect === null || (!relevant(a) && stateOf(a) !== 'running'))) { live.delete(a); }
   }
   replaceOld();
   for (const el of shown) showStyle(el);
@@ -809,7 +813,7 @@ class Animation extends EventTarget {
   get effect() { return An(this).effect?.self ?? null; }
   set effect(v) { const s = An(this), old = s.effect; setEffect(s, v); if (old && old !== s.effect && old.target) showStyle(old.target, old.pseudo); updateFinished(s, false, false); }
   get timeline() { return An(this).timeline?.self ?? null; }
-  set timeline(v) { const s = An(this), t = timelineArg(v); if (t === s.timeline) return; const now = nowOf(s); if (s.css && now !== null && s.effect) s.css.active = Math.max(0, Math.min(now - s.effect.timing.delay, activeOf(s.effect.timing))); s.timeline = t; if (s.start !== null && t !== null) s.hold = null;  updateFinished(s, false, false); }
+  set timeline(v) { const s = An(this), t = timelineArg(v); if (t === s.timeline) return; const now = nowOf(s); if (s.css && now !== null && s.effect) s.css.active = Math.max(0, Math.min(now - s.effect.timing.delay, activeOf(s.effect.timing))); s.timeline = t; if (s.start !== null) s.hold = null; updateFinished(s, false, false); }
   get startTime() { return An(this).start; }
   set startTime(v) {
     const s = An(this), t = v === null ? null : timeGiven(v), now = timeOf(s.timeline), was = (applyLater(s), nowOf(s));
@@ -851,7 +855,7 @@ class Animation extends EventTarget {
     if (arguments.length < 1) few(1, arguments.length);
     s.pendingRate = r;
     if (s.pending !== null) return;
-    if (state === 'idle' || state === 'paused') { applyRate(s); return; }
+    if (state === 'idle' || state === 'paused' || nowOf(s) === null) { applyRate(s); return; }
     if (state === 'finished') { const now = timeOf(s.timeline), t = s.start === null || now === null ? null : (now - s.start) * s.rate; s.start = r === 0 ? now : t === null ? null : now - t / r; applyRate(s); updateFinished(s, false, false); return; }
     play(s, false);
   }
