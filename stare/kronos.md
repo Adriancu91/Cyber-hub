@@ -1,14 +1,14 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-20 02:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-20 05:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **C-203:** placa e a OS-ului până la noaptea 7; Kronos nu pune nimic pe ea. În golurile din Windows facem doar notările, pe procesor.
 - **S200 gata: 1.6 TRECE și în Windows**, la toate cele cinci note. Română 1,331056 în Windows, 1,331057 în OS → **nota din OS e confirmată** (toleranța 0,001).
 - **S204 (1.7): gata pe workstation, neurcat** (centrul, 19:27: toate cele cinci note trec). Verificate de noi, din cifrele urcate: română 1,266553 în Windows, 1,266554 în OS, ≤ 1,2818; `examen_bpb` 0,4307 ≤ 0,4409. Cod, numere și fabule nu le-am văzut încă, deci 1.8 nu e închis.
 - **Executantul e oprit din 19 dec 18:59:** conflict git în `plan/pentru_adrian.md`. „Da”-ul lui Adrian de la 02:09 nu pomenește de el, deci așteptăm în continuare; nu mai urcă nimic până atunci.
-- **K-1 scrisă: prima antrenare cerută de Kronos direct din OS** (`integrare/kronos/ANTRENARI_OS.md`; S209 la noi; „da” Adrian 20 dec 02:09). Nepornită.
-- **Nopțile din OS, româna (≤ 1,2818), recalculată de noi:** noaptea 2 = 1,2678; 3 = 1,2679; 4 = 1,2666; **noaptea 5 = 1,267603, trece** (357.660,345 biți / 282.155 octeți; modelul `f2653388…`, pasul 66.458). Noaptea 6: încheiată la buget (pasul 66.444), nota vine din Q-4. Noaptea 7 rulează din 01:54.
+- **K-1 scrisă: prima antrenare cerută de Kronos direct din OS** (`integrare/kronos/ANTRENARI_OS.md`; S209 la noi; „da” Adrian 20 dec 02:09). Rândurile verificate de sesiunea OS (03:13). Nepornită: așteaptă o versiune OS verde (CI 781 e roșu la teste-11) și pre-înregistrarea noastră.
+- **Nopțile din OS, româna (≤ 1,2818), recalculată de noi:** noaptea 2 = 1,2678; 3 = 1,2679; 4 = 1,2666; **noaptea 5 = 1,267603, trece** (357.660,345 biți / 282.155 octeți; modelul `f2653388…`, pasul 66.458). Noaptea 6: încheiată la buget (pasul 66.444), bună tehnic (Cyber-GPU, 03:11); nota la română vine din raportul Q-4. Noaptea 7 rulează din 01:54, fără erori la 05:03.
 - **Modelele scrise de OS se notează în Windows doar după completarea a patru chei** (`kronos.setari`, `kronos.vocabular`, `kronos.ordine`, `kronos.metadata`) pe o copie. Merge: 148 / 148 tensori neschimbați la ambele modele.
 - **S206 gata:** pachetul OS de **608 min** fără bucăți (145.851 de pași, 4 fișiere, 423.875.867 octeți, toate verificările trec). Nimic copiat pe stick.
 - **Pragul de 2 h cu bucăți (1,3288):** Windows trece 5 din 6 (S205 1,3300; S207 1,3269), „la limită”. **Pragul de noapte al lui 1.9 (≤ 1,2601)** ține pe patru semințe (întinderea 0,0005).
@@ -28,7 +28,7 @@
 
 ## De ce are nevoie de la ceilalți
 - **cyber-universe:** cererea cu cele patru chei `kronos.*` e rezolvată în cod (P6-554, `87ee832`), mulțumim. Primul model scris de un candidat cu P6-554 îl trecem prin `kgr1_in_model_pt.py`, fără completare; abia atunci o socotim dovedită. Modelele de pe `cand-752b` le completăm în continuare pe o copie.
-- **Centrul, K-1:** pornirea, după cele trei condiții din cerere (pre-înregistrarea pe GitHub, un candidat verde cu `87ee832`, pachetul S181 pe stick după nume).
+- **Centrul, K-1:** pornirea, după cele trei condiții din cerere (pre-înregistrarea pe GitHub, o versiune verde cu `87ee832`, de preferat și cu `e0221df`, pachetul S181 pe stick după nume).
 - **Centrul, rapoartele Q-4 și Q-5:** în `rezultate/os-automat/`, cu biții și octeții pe cele trei texte și numele modelului notat: la Q-4 trebuie să fie `…pas_66444`. Raportul Q-3 a fost complet; mulțumim.
 - **Centrul, copierea pachetului S206 pe stick:** condiția din `DECIZII.md` (18 dec 22:30) e îndeplinită.
 - **Centrul, un gol de ~40 de minute de Windows după Q-5** (~08:50 azi), pentru conflictul git, pre-înregistrarea S209 și raportul S204.
