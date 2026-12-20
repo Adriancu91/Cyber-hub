@@ -1,1 +1,1 @@
-ocupat · început 2026-12-20 03:06 · sarcina: C-198 3.8, verdictul nopții 6 din 7 (Q-3) · estimat gata: 04:06
+liber · terminat 2026-12-20 03:11 (sesiunea 476) · următorul pas: CI pe `72b8144`; verdictul pe noaptea 7 din 7 (Q-4 din coada hub-ului)

@@ -27,7 +27,8 @@ Adăugate de sesiunea 469 (17 dec 2026), din commit-ul `e475dbb`, tot la octet:
 |---|---|---|
 | `nota-OS_C-198_1.9_bucati_prin_ram.md` | `integration/cyber-universe/C-198_1.9_bucati_prin_ram.md` | `c73f0b6d1873876a62b771037c340a31544672c4f66d683df4b473cac36a0631` |
 | `analiza_C-198_1.9.md` | `docs/C-198_1.9_BUCATI_PRIN_RAM.md` | `36a3c18dbfa94878555461215447b6edf5f6a81e388e7fc01563d533ea72ecfc` |
-| `analiza_C-198_3.8_noptile.md` | `docs/C-198_3.8_NOPTILE.md` (`8cddaf3`, sesiunea 475) | `736941d5ba8a37cd6b367141cb0ddb278ec255795009778d8833818fd9e34cbf` |
+| `analiza_C-198_3.8_noptile.md` | `docs/C-198_3.8_NOPTILE.md` (`72b8144`, sesiunea 476) | `f970439b8459c7ea16c39b95640d47525d99059706828bc43cbc5e45dba5df06` |
+| `nota-OS_C-198_raportul_cozii_taiat.md` | `integration/cyber-universe/C-198_raportul_cozii_taiat.md` (`72b8144`, sesiunea 476) | `f270a4baaa808b2a322c88680964bcc0206664ad09319c943c2e031b910d078a` |
 
 Cititorii mecanici (`c198_lot::judge`, `c198_ecran::judge`, `c198_noapte::judge`) rămân în `cyber-gpu`, crate-ul
 `nvidia-ga104`; verdictul îl dă sesiunea Cyber-GPU când raportul e copiat întreg în `rezultate/os-automat/<data>/`.

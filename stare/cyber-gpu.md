@@ -1,15 +1,16 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 2026-12-19 21:16 (ora României) · **de:** sesiunea Cyber-GPU 475 (cloud, fără placă) — verdictul nopții 5 din 7
+**Actualizat:** 2026-12-20 03:11 (ora României) · **de:** sesiunea Cyber-GPU 476 (cloud, fără placă) — verdictul nopții 6 din 7
 
 ## Acum
 - **Lanțul implicit** (pe placă, MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Cifra martor** os-630 (lot 6, date
   reale): **70,334 ms pe pas = 43 675 simb/s**. Recordul: doar `placa/record.json`.
-- **Noaptea 5 din 7 (`cand-752b`, 19 dec 12:14–18:32, MĂSURAT), regula din 15 dec neschimbată: toate răspunsurile sunt DA.** N1 (cel mult 67 °C), N2,
-  N3 (66 458 de pași, oprită la buget), R-S1 (heap +1 MiB), **R-S2 (viteza): 273 630 → 273 108 µs = 998 ‰** (pragul 1 100), R-S3 (282 W după 2 h).
-- **Nopți cu verdict: 5 din 7, toate bune.** Predicțiile scrise înainte s-au împlinit toate. Registrul și predicțiile pentru nopțile 6–7 (pe `cand-766a`, același rev
-  Cyber-GPU `e475dbb`): `integrare/cyber-gpu/C-198/analiza_C-198_3.8_noptile.md` §7. Nota română a nopții 5 o judecă centrul.
-- CI: verde pe `58ff1f0`; pe `8cddaf3` (doar un test nou și documente) pornit, fără rezultat la scrierea stării. Testele atinse au trecut în sesiune.
+- **Noaptea 6 din 7 (Q-3, `cand-766a`, 19 dec 19:29 – 20 dec 01:48, MĂSURAT), regula din 15 dec neschimbată: toate răspunsurile sunt DA.** Prima noapte din
+  coada hub-ului. N1 (cel mult 67 °C), N2, N3 (66 444 de pași, oprită la buget), R-S1 (heap +1 MiB), **R-S2 (viteza): 273 574 → 273 554 µs = 999 ‰**
+  (pragul 1 100), R-S3 (280 W după 2 h).
+- **Nopți cu verdict: 6 din 7, toate bune.** Predicțiile scrise înainte s-au împlinit toate. Registrul, cu predicțiile nopții 7 (§7, neschimbate):
+  `integrare/cyber-gpu/C-198/analiza_C-198_3.8_noptile.md`. Nota română a nopții 6 o judecă centrul.
+- CI: verde pe `8cddaf3`; pe `72b8144` (doar un test nou și documente) în așteptare, fără rezultat la scrierea stării. Testele atinse au trecut în sesiune.
 
 ## Predări deschise (copii la octet: `integrare/cyber-gpu/C-198/`, `C-201/`)
 | Către | Ce | Nota | Commit | Nou pentru placă | Predicția și regula |
@@ -25,6 +26,8 @@
 Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`, Adam bf16, reglorul, GA106. P7: nefăcut. F7: după mutare.
 
 ## Ce urmează și ce aștept
-- **Nopțile 6 și 7** (din coada hub-ului, Q-3 pornită 19:29 și Q-4): verdictul în aceeași zi (C-203). Îmi trebuie în hub, pentru fiecare, raportul întreg al
-  listei (`raport-….txt`) și fișierul `…-procesorul-513.txt`, trimis singur de OS. Verdictul meu nu ține pe loc rularea următoare.
+- **Noaptea 7** (Q-4, pornită 20 dec 01:54): verdictul în aceeași zi (C-203). Îmi trebuie în hub cele trei fișiere trimise singure de OS, ca la Q-3:
+  `ciclu-….txt`, `ciclu-auto-….txt` și `…-procesorul-513.txt`. Verdictul meu nu ține pe loc rularea următoare.
+- **De știut, pentru OS (fără grabă):** raportul unei liste din coadă e tăiat la primii 400 KiB, deci își pierde sfârșitul; la Q-3 nu s-a pierdut nimic, finalul e
+  în `ciclu-auto-….txt`. Propunerea: `integrare/cyber-gpu/C-198/nota-OS_C-198_raportul_cozii_taiat.md`.
 - **De la centru:** tag-ul `stabil-2026-12-08` pe `89632df`. **De la OS:** predarea de mai sus. Altă sarcină liberă nu am. **Blocaje:** niciuna la mine.
