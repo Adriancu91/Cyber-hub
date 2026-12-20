@@ -329,3 +329,4 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-20 05:40 · P6-558 (`5ab06b2`): raportul unei liste lungi din coadă își păstrează sfârșitul (observația Cyber-GPU). Release la cerere pornit pentru K-1: CI 786 → `os-786`; pornirea lui a oprit reluarea lui 781, deci `os-781` nu mai apare.
 - 2026-12-20 09:46 · `os-786` publicat (CI 786 verde) și verificat: GATA DE TEST pentru K-1; pre-înregistrarea Kronos e pe GitHub, noaptea 7 a trecut. Pornirea e la centru.
 - 2026-12-20 09:46 · C-202, primul pas (P6-559, `3fc7ea3`): uneltele și gărzile punții, 11 / 11, nelegate de nimic. Protocolul neînceput: specificația n-a putut fi deschisă fără aprobarea cuiva de față.
+- 2026-12-20 10:12 · C-202 pasul a gata (P6-559, `c52747f`), cu Adrian de față: și protocolul MCP, ambele versiuni, 18 / 18. K-1 rulează pe `os-786` (Q-6 pornit 10:04).
