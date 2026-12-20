@@ -1,1 +1,1 @@
-liber · terminat 2026-12-20 09:03 · următorul pas: N3b, B6 — întâi dosarele nemăsurate (content-security-policy, css/selectors, streams, workers), apoi părțile 112+ (pointerevents, innerText și selecția pe pagini mari față de Chromium)
+ocupat · început 2026-12-20 12:21 · sarcina: N3b, B6 — dosarele nemăsurate (content-security-policy, css/selectors, streams, workers), apoi părțile 112+ · estimat gata: 15:15
