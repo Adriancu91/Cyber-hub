@@ -488,3 +488,12 @@ Abateri: nicio eroare si niciun avertisment. Jurnalul nu arata inca pasii facuti
 **Retea:** conectata la 100 Mb/s. Au fost trimise 49.411 pachete si primite 83.708.
 **Jurnal:** programul „gh-ia” a cerut acces la tokenul GitHub, iar un proces s-a incheiat normal. Nu apar erori sau avertismente.
 
+2026-12-20 09:00 tura 1
+**Acum:** lista automata e la pasul 2 din 2. Ruleaza examenul modelului „ultimul-513” pe cele 3 seturi de validare. Nu exista lucrari in /usb/lucrari. Calculatorul e pornit de circa 13 ore si 31 de minute.
+
+**Cifre:** memorie folosita circa 5,0 GiB, libera circa 122,7 GiB. Reteaua e conectata la 100 Mb/s, iar adresa de la DHCP a fost reinnoita pentru 2 ore. Pasii, viteza, pierderile si temperatura nu apar in datele primite.
+
+**Abatere:** la secunda 48666, firul 446 a fost oprit fortat (cod -9). Firul 447 s-a incheiat normal chiar inainte. Jurnalul nu spune care era treaba lui 446 si nici de ce a fost oprit.
+
+**In rest:** verificarea GitHub (gh-ia) ruleaza la circa 2 minute si se termina de fiecare data fara eroare. Ciclul de test Q-5 a listat coada pe cand-766a.
+
