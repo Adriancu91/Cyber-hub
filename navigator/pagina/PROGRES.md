@@ -10,7 +10,40 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-(cifrele se scriu la sfârșitul sesiunii)
+## Ultima măsurătoare (20 dec 2026, sesiunea 32)
+Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = măsurat azi cu programul de la începutul sesiunii; „acum” = cu programul final, dacă nu scrie altfel.
+
+| Ce | Început de sesiune | Acum |
+|---|---|---|
+| gesturile omului, față de Chromium (`tools/gesturi/`) | 2 / 80 la prima rulare | **64 / 80** (rânduri la fel: 3 083–3 084 din 3 146) |
+| date și ore scrise cu tastele (`LISTA=date.js`) | 0 / 12 | **12 / 12** |
+| textele erorilor, față de Chromium (`tools/scene/erori.mjs`) | 55 / 308 la prima rulare | **278 / 308 = 90,3 %** |
+| numele pe care le au toate cele trei navigatoare mari (`tools/scene/nume-mdn.mjs`) | 4 626 / 5 336 = 86,7 % | **4 781 / 5 336 = 89,6 %** |
+| `css/css-view-transitions` | 6 / 183 = 3,3 % | **53 / 183 = 29,0 %** (program final) |
+| `speech-api` | 1 / 18 = 5,6 % | **9 / 18 = 50,0 %** (program final) |
+| `html/semantics/forms` | 396 / 533 = 74,3 % | **399 / 533 = 74,9 %** |
+| `html/browsers` | 612 / 784 = 78,1 % | **619 / 784 = 79,0 %** |
+| `html/semantics/disabled-elements` | 3 / 6 | **5 / 6** |
+| `html/webappapis` | 323 / 346 = 93,4 % | 323 / 346 = 93,4 % |
+| `fetch` | 332 / 521 = 63,7 % | **336 / 521 = 64,5 %** (câștigate 5, pierdut `split-cache`, necercetat) |
+| `uievents` | 59 / 70 = 84,3 % | 59 / 70 = 84,3 % |
+| `pointerevents` | 93 / 188 = 49,5 % | 93 / 188 = 49,5 % |
+| `selection`, `html/interaction`, `dom/events`, `input-events` | 86 / 132, 86 / 206, 140 / 182, 16 / 27 | la fel |
+| `html/editing` | 103 / 142 = 72,5 % | 101 / 142 = 71,1 % (vezi mai jos) |
+| `html/semantics/popovers` | 63 / 89 = 70,8 % | 62 / 89 = 69,7 % (vezi mai jos) |
+| `dom/nodes`, `custom-elements`, `html/dom`, `webstorage`, `url`, `xhr` (nemăsurate azi la început) | 373, 163, 205, 54, —, 287 (sesiunile 30, 31 și 24) | 373 / 419, 163 / 222, 205 / 244, 54 / 54, 31 / 35, 289 / 334 |
+
+**Căutarea scăderilor.** `html/editing`: două teste cer ca o apăsare pe un câmp oprit să ajungă totuși la ce e în jurul lui, iar `event-propagate-disabled` și Chromium cer pe dos; am ales-o pe a doua (pierdute 2, câștigat 1). Al treilea, `autocapitalize.html`, și cel de la `popovers` (`popover-focus-inert-invoker.html`) au picat în măsurătoarea pe dosar și au trecut de patru ori la rând, rulate singure: țin de cât de ocupată e mașina. La `html/browsers` s-au câștigat 9 și s-au pierdut două (`cross-document-traversal-cross-document-nav.html`, `embedded-svg-document-fragment…`), care trec rulate singure. **O scădere adevărată: `fetch/http-cache/split-cache.html`** pică și singur (trece cu programul de la început): de reparat întâi data viitoare.
+
+**Scenele cu biblioteci adevărate:** 28 din 32 în rularea finală, cu mașina ocupată; a 29-a (18-zidarie) a trecut de două ori la rând, rulată singură. Rămân FullCalendar și Element Plus, ca în sesiunea 31, și 13-gsap, care azi iese altfel decât în Chromium și cu programul de la începutul sesiunii, deci nu din schimbările de azi (din ce, nu am căutat).
+
+**Nemăsurate cu programul final:** `svg`, `content-security-policy`, `web-animations`, `shadow-dom`, `html/canvas`, restul din `css/*`, `webaudio` întreg, `workers`, `streams`, `IndexedDB`, `trusted-types`, `service-workers`. Data viitoare întâi: `shadow-dom`, `IndexedDB`, `streams`, `workers` (textele erorilor s-au schimbat peste tot).
+
+**De unde pot veni loturile următoare:** `<select>` cu înfățișare proprie și `<selectedcontent>` (~80 de teste picate din `html/semantics/forms`; e în standard și în Chromium); `pointerevents` (95 picate); `document.startViewTransition` pe un element și poarta spre gazdă pentru pozele trecerii; `innerText` și selecția pe pagini mari, față de Chromium; `ScrollTimeline` (îl caută bibliotecile de animații); `resource-timing` 84 / 155, `long-animation-frame` 0 / 55.
+
+**Memoria împărțită între fire, lăsată cu știință pe dinafară:** dacă am spune „da” la ea, jocurile și-ar alege varianta cu mai multe fire, iar la noi un worker rulează pe rând cu pagina, deci s-ar bloca. Azi aleg varianta simplă, care merge. De aceea `crossOriginIsolated` rămâne „nu” și când pagina îndeplinește condițiile.
+
+Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, de câte trei ori: 1 784–1 827 ms înainte, 1 787–1 836 ms acum: în marja mașinii. Textele erorilor încetiniseră întâi tot setul cu 19 %, pentru că stăteau în drumul codului des folosit; mutate deoparte (`#[cold]`, `#[inline(never)]`) înainte de predare. Motorul: 1 029 → 1 002 ms. Prima pagină pornește cu ~30 ms mai greu (din ~450).
 
 ### De știut despre cifre
 - **Rulatorul, schimbat pe 20 dec (sesiunea 32):** când un test scrie într-un câmp în care nu era nimeni, locul de scris e la sfârșitul textului, cum cere WebDriver (înainte era tot acolo, dar dintr-o greșeală a legăturii, care acum îl ține la început, ca celelalte navigatoare); are o voce de probă pentru `speech-api`. Numărul de fișiere nu s-a schimbat.
