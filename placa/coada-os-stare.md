@@ -12,3 +12,4 @@ Q-5 · PORNIT 08:18 · cand-766a
 Q-5 · GATA 09:00 · EXAMEN: bpb 1.2683 pe grupul de 3 texte (suma bitilor 357866.857 / suma octetilor 282155, ca bpb_romana_curat ; REZULTAT: 2 rulate, 0 refuzate, 2527 s; teste pe
 Q-6 · PORNIT 10:04 · os-786
 Q-6 · GATA 12:56 · antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 cu arena in VRAM: pierderea porneste de la ln V si ; REZULTAT: 5 rulate, 0 refuzate, 10297 s; teste p
+Q-7 · PORNIT 13:01 · os-786
