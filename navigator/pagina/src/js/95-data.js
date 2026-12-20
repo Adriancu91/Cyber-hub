@@ -41,7 +41,7 @@ const ends = (w, kind) => (w.half && kind === 'hour' ? [1, 12] : PART_ENDS[kind]
 /** The parts have changed: the value follows, with its events. */
 function whenWritten(s, w) {
   const was = fieldValue(s), v = whenValue(w, s);
-  s.value = v; s.raw = undefined; s.typed = true; s.used = true; s.badInput = v === '' && w.parts.some((p) => p.n !== null);
+  s.value = v; s.raw = undefined; s.typed = true; if (v !== '' || was !== '') s.used = true; s.badInput = v === '' && w.parts.some((p) => p.n !== null);
   w.of = v;
   showField(s);
   if (v !== was) { inputView = docState(s).view ?? win; tellChange(s); }

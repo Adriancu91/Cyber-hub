@@ -417,6 +417,7 @@ function parseFragment(context, text, place = context) {
   if (!X.autoSeen && text.includes('autofocus')) X.autoSeen = true;
   const f = isHtmlDoc(context) ? hParseFragment(context.id, text) : parseXmlFragment(context, text);
   X.version++;
+  if (text.includes('<input') || text.includes('<select') || text.includes('<textarea')) for (const id of hByTags(f, 'form fieldset input button select textarea')) { const s = S(wrap(id)); if (s.ns === HTML) fieldMade(s); }
   return parsedFragment(f, place, text, false);
 }
 /** The end of it, whoever the parser was. */
@@ -471,12 +472,35 @@ const byClassName = (s, names) => cached(s, `c${names}`, () => collection(() => 
 // ---- shadow roots and slots
 
 const SHADOW_HOSTS = new Set(['article', 'aside', 'blockquote', 'body', 'div', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'main', 'nav', 'p', 'section', 'span']);
+/** A picture with a map (`usemap`): the part of the map at this place of the window of its document (HTML 4.8.14.2), else the picture. */
+function areaAt(id, x, y) {
+  const n = hName(id);
+  if (n[2] !== 'img' || n[0] !== HTML) return id;
+  const use = hAttr(id, 'usemap'), name = use === null || !use.includes('#') ? '' : use.slice(use.indexOf('#') + 1);
+  if (name === '') return id;
+  const map = hByTag(rootState(S(wrap(id))).id, 'map', HTML, true).find((m) => hAttr(m, 'name') === name || hAttr(m, 'id') === name), box = hRects(id);
+  if (map === undefined || box.length === 0) return id;
+  const side = (k) => (parseFloat(hStyle(id, `border-${k}-width`)) || 0) + (parseFloat(hStyle(id, `padding-${k}`)) || 0), px = x - box[0] - side('left'), py = y - box[1] - side('top');
+  for (const a of hByTag(map, 'area', HTML, true)) {
+    const c = (hAttr(a, 'coords') ?? '').split(/[\t\n\f\r ,;]+/).filter((t) => t !== '').map((t) => parseFloat(t) || 0), shape = lower(hAttr(a, 'shape') ?? '');
+    if (shape === 'default') return a;
+    if (shape === 'circle' || shape === 'circ') { if (c.length >= 3 && c[2] > 0 && (px - c[0]) ** 2 + (py - c[1]) ** 2 <= c[2] ** 2) return a; continue; }
+    if (shape === 'poly' || shape === 'polygon') {
+      let inside = false;
+      for (let i = 0, j = (c.length >> 1) - 1; c.length >= 6 && i < c.length >> 1; j = i++) { const [x1, y1, x2, y2] = [c[2 * i], c[2 * i + 1], c[2 * j], c[2 * j + 1]]; if (y1 > py !== y2 > py && px < (x2 - x1) * (py - y1) / (y2 - y1) + x1) inside = !inside; }
+      if (inside) return a;
+      continue;
+    }
+    if (c.length >= 4 && px >= Math.min(c[0], c[2]) && px < Math.max(c[0], c[2]) && py >= Math.min(c[1], c[3]) && py < Math.max(c[1], c[3])) return a;
+  }
+  return id;
+}
 /** The elements at a point, as the tree of `root` sees them: those inside other shadow trees are shown by their hosts. */
 function hitsFrom(root, x, y) {
   x = finite(x); y = finite(y);
   const out = [], [w, h] = viewOfState(root);
   if (x < 0 || y < 0 || x > w || y > h) return out;
-  for (const id of hHitIn(docState(root).id, x, y)) { const n = X.shadowsUsed ? retarget(wrap(id), root.self) : wrap(id); if (n !== null && branded(n) && S(n).k === ELEMENT && !out.includes(n) && !maybeInert(S(n))) out.push(n); }
+  for (const id of hHitIn(docState(root).id, x, y)) { const w = wrap(areaAt(id, x, y)), n = X.shadowsUsed ? retarget(w, root.self) : w; if (n !== null && branded(n) && S(n).k === ELEMENT && !out.includes(n) && !maybeInert(S(n))) out.push(n); }
   return out;
 }
 class ShadowRoot extends DocumentFragment {
@@ -597,6 +621,10 @@ function assignedSlot(s) {
   for (const id of hByTag(S(root).id, 'slot')) if ((hAttr(id, 'name') ?? '') === name) return wrap(id);
   return null;
 }
+/** `:has-slotted`: something of the page is shown in this slot. */
+function tellSlot(s) { const now = flatSlotted(s).length > 0; if (now !== !!s.slots) { s.slots = now; tellOpen(s); } }
+/** What is shown in a slot, without what stands in it for when nothing is. */
+const flatSlotted = (s) => slotNodes(s).flatMap((n) => (S(n).local === 'slot' && S(n).ns === HTML && rootState(S(n)).host ? flatSlotNodes(S(n)) : [n]));
 function slotNodes(slot) {
   const root = rootState(slot);
   if (!root.host) return [];
@@ -620,7 +648,7 @@ function signalSlot(slot) {
 function checkSlots(root) {
   for (const id of hByTag(root.id, 'slot')) {
     const slot = S(wrap(id)), now = slotNodes(slot).map((n) => S(n).id).join();
-    if ((slot.shown ?? '') !== now) { slot.shown = now; signalSlot(slot); }
+    if ((slot.shown ?? '') !== now) { slot.shown = now; tellSlot(slot); signalSlot(slot); }
   }
 }
 function childrenChanged(parent, removed) {
@@ -939,6 +967,10 @@ class HTMLElement extends Element {
   set innerText(v) { const s = E(this); replaceAll(brokenText(s, strNullEmpty(v)), s); }
   /** Is the text to be translated: what the nearest element with `translate` says. */
   get accessKeyLabel() { const k = accessKeyOf(E(this)); return k === null ? '' : `Alt+${upper(k)}`; }
+  get headingOffset() { const v = /^[\t\n\f\r ]*\+?(\d+)/.exec(hAttr(E(this).id, 'headingoffset') ?? ''); return v === null ? 0 : Math.min(8, +v[1]); }
+  set headingOffset(v) { changeAttr(E(this), null, null, 'headingoffset', `${v >>> 0 > 2147483647 ? 0 : v >>> 0}`); }
+  get headingReset() { return hAttr(E(this).id, 'headingreset') !== null; }
+  set headingReset(v) { const s = E(this); if (v) changeAttr(s, null, null, 'headingreset', ''); else dropAttr(s, null, 'headingreset'); }
   get translate() { for (let x = E(this).id; x !== null; x = hParent(x)) { const v = hKind(x) === ELEMENT && hName(x)[0] === HTML ? lower(hAttr(x, 'translate') ?? '-') : '-'; if (v === '' || v === 'yes') return true; if (v === 'no') return false; } return true; }
   set translate(v) { changeAttr(E(this), null, null, 'translate', v ? 'yes' : 'no'); }
   get outerText() { return seenText(E(this)); }
@@ -1723,8 +1755,9 @@ function preActivation(s) {
   if (t === 'checkbox') {
     const checked = s.checked, now = isChecked(s), ind = s.indeterminate;
     s.flipped = true; s.dirtyChecked = true; s.checked = !now; s.indeterminate = false;
+    if (ind) tellOpen(s);
     showField(s);
-    return () => { s.checked = checked; s.indeterminate = ind; showField(s); };
+    return () => { s.checked = checked; s.indeterminate = ind; if (ind) tellOpen(s); showField(s); };
   }
   if (t === 'radio') {
     const old = radioGroup(s).map((o) => [o, o.checked]);
@@ -1743,6 +1776,8 @@ function activateNow(s, self, event) {
       const t = inputType(s);
       if (t === 'checkbox' || t === 'radio') {
         if (!connected(s) || s.flipped === false) return;
+        // (The user has answered: `:user-valid`.)
+        if (X.trustedClick) { s.used = true; if (X.validTold) tellValid(s); }
         dispatch(s, self, makeEvent(Event, 'input', { bubbles: true, composed: true }));
         dispatch(s, self, makeEvent(Event, 'change', { bubbles: true }));
       } else {

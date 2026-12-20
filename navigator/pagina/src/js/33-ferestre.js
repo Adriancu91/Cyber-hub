@@ -12,7 +12,9 @@ function topLayer(s, add) {
 }
 /** What selectors ask about an element that may be open (`:popover-open`, `:modal`). */
 function tellOpen(s) { if (s.custom) markCustom(s); else { s.validWords = [...openWords(s), ...(X.validTold ? validWords(s) : [])].join(' '); hMarks(s.id, s.validWords); } }
-const openWords = (s) => { const out = []; if (s.pop) out.push(s.listing ? 'open' : 'popover-open'); if (s.modal) out.push('modal'); if (s.full || s.fullHost) out.push('fullscreen'); if (s.pip) out.push('picture-in-picture'); return out; };
+const openWords = (s) => { const out = []; if (s.pop) out.push(s.listing ? 'open' : 'popover-open'); else if (X.picking && X.picking === s) out.push('open'); if (s.modal || s.full) out.push('modal'); if (s.full || s.fullHost) out.push('fullscreen'); if (s.pip) out.push('picture-in-picture'); if (s.indeterminate) out.push('indeterminate'); if (s.slots) out.push('has-slotted');
+  if (isMedia(s)) { const m = s.media; out.push(m && !m.paused ? 'playing' : 'paused'); if (m?.seeking) out.push('seeking'); if (m ? silent(m) : hAttr(s.id, 'muted') !== null) out.push('muted'); }
+  return out; };
 /** The parent in the tree as it is shown: slots and shadow hosts count. */
 const shownParent = (s) => { if (s.host) return S(s.host); const slot = X.shadowsUsed ? assignedSlot(s) : null; if (slot) return S(slot); const p = hParent(s.id); return p === null ? null : S(wrap(p)); };
 /** Is `x` shown inside `s` (slots count)? */

@@ -617,7 +617,7 @@ brand(win, {
 });
 if (!frame) { const t = S(win).tab; t.at = 0; t.hist = [(t.entry = newEntry(0, S(document).url, S(document).id))]; S(document).activation = { from: null, entry: t.entry, type: 'push' }; } else if (frame.url.startsWith('about:blank')) S(document).whole = true;
 /** What is only for pages brought safely. */
-function onlySecure() { if (frame?.worker) return; if (S(win).api.secure()) oDefine(win, 'fetchLater', { value: fetchLater, writable: true, enumerable: true, configurable: true }); else if (S(document).url.startsWith('about:')) oDefine(win, 'fetchLater', { get: () => (S(win).api.secure() ? fetchLater : undefined), enumerable: true, configurable: true }); else delete win.fetchLater; }
+function onlySecure() { if (frame?.worker) return; if (S(win).api.secure()) for (const o of [win, HTMLElement.prototype, win.SVGElement?.prototype, win.MathMLElement?.prototype, Document.prototype]) { if (o) handlerAccessors(o, ['pointerrawupdate']); } else delete PointerEvent.prototype.getCoalescedEvents; if (S(win).api.secure()) oDefine(win, 'fetchLater', { value: fetchLater, writable: true, enumerable: true, configurable: true }); else if (S(document).url.startsWith('about:')) oDefine(win, 'fetchLater', { get: () => (S(win).api.secure() ? fetchLater : undefined), enumerable: true, configurable: true }); else delete win.fetchLater; }
 if (!frame?.worker) X.windows.push(win);
 if (frame?.element && !frame.worker) watchOwnSize();
 onlySecure();
@@ -658,7 +658,9 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     getComputedStyle(el, pseudo = undefined) {
       if (arguments.length < 1) few(1, arguments.length);
       if (!branded(el) || S(el).k !== ELEMENT) throw new TypeError('not an Element');
-      const s = E(el), p = pseudoName(pseudo);
+      const s = E(el), p = pseudoName(pseudo), d = docState(s);
+      // (While the page is read, the marks of its fields and films are not written yet.)
+      if (d.readyState === 'loading' && X.markedAt !== X.version) { X.markedAt = X.version; if (hByTags(d.id, 'input select textarea video audio').length) { X.validTold = true; freshFields(d, ':valid :playing'); } }
       if (p !== null) return styleObject({ computed: s, pseudo: p });
       if (!computed.has(s)) computed.set(s, styleObject({ computed: s, pseudo: null }));
       return computed.get(s);

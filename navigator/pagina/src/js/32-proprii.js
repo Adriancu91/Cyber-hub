@@ -180,6 +180,7 @@ const definitionFor = (r, ns, local, is) => {
 function plainElement(doc, ns, prefix, local, is) {
   const s = S(wrapNew(hCreate(doc, ELEMENT, ns ?? '', prefix ?? '', local), ns, prefix, local));
   if (is !== null && is !== undefined) { s.is = is; X.hiddenIs = true; }
+  if ((local === 'input' || local === 'select' || local === 'textarea') && s.ns === HTML) fieldMade(s);
   return s;
 }
 /** Element made by `createElement` (`sync`), the parser's fragments or a clone. */

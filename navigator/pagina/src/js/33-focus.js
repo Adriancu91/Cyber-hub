@@ -22,7 +22,7 @@ function showFocus(s) {
   const hosts = [];
   if (s && X.shadowsUsed) for (let r = rootState(s); r.host; r = rootState(S(r.host))) hosts.push(S(r.host).id, true);
   // The ring around it is for who uses the keys, and for what is written in.
-  if (s) X.ringOn = X.ring ?? (isEditable(s) || (hAttr(s.id, 'contenteditable') !== null) || (X.byKeys ?? true));
+  if (s) X.ringOn = X.ring ?? (isEditable(s) || isWhen(s) || (hAttr(s.id, 'contenteditable') !== null) || (X.byKeys ?? true));
   hFocus(s ? s.id : null, s ? X.ringOn : false, ...hosts);
 }
 /** The focus goes to `s`, or (null) to the document `doc` itself: away from what had it there. `always` = even if it was not there at all (a click). */
@@ -39,6 +39,7 @@ function focusElement(s, doc = docState(s), always = false) {
   if (here) s.focusHere = false;
   const able = () => connected(s) && (here || canFocus(s));
   if (s && (!able() || maybeInert(s))) return;
+  if (X.picking && X.picking !== s) pickerGone();
   if (!doc.view) return;
   const from = innerFocus(topDocument(doc));
   if (s === null && !always && from !== doc && !(doc.active?.frame && !S(doc.active.frame).dead)) { doc.active = null; return; }

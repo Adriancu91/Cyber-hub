@@ -3328,3 +3328,42 @@ fn errors_say_the_usual() {
         }
     });
 }
+
+/// Selectors: what is wrong is said to be wrong, what is right is written back as the standard writes it; a host seen from inside its tree; what lies over the page.
+#[test]
+fn selectors_are_whole() {
+    run(|| {
+        let mut p = open("<style id=s></style><main id=m><dialog id=d><button id=b>x</button></dialog><video id=v></video><h2 id=h>t</h2><div id=c class='card-mare' lang=ro-RO></div></main><script>
+            const back = (t) => { try { s.sheet.insertRule(t + '{}'); const r = s.sheet.cssRules[0].selectorText; s.sheet.deleteRule(0); return r; } catch (e) { return e.name; } };
+            console.log(['DIV>.a~#b', '*|*:not( *|* )', '[a=b  I]', ':nth-child( -1N + 3 of .x,.y )', ':is(.a, 12,)', 'a:BEFORE', '::slotted(b):hover', ':state()', '::part(a b):focus', '|a [|b]', ':host(:is(.a .b))', ':not(.a, :nu)', ':heading(1, +2)', '.foo-*'].map(back).join(' | '));
+            console.log(['a::before', ':is(12)', ':nth-child(n-+1)', '::-webkit-nu', ':has(:has(a))', ':-moz-x'].map((t) => CSS.supports(`selector(${t})`)).join());
+            console.log(m.matches(':has(:heading(2)):not(:has(h3))'), v.matches(':paused:not(:playing)'), c.matches('.card-*:lang(ro)'), c.matches(':lang(en)'));
+            c.attachShadow({ mode: 'open' }).innerHTML = '<b id=i>y</b>';
+            const i = c.shadowRoot.getElementById('i'); const q = (t) => c.shadowRoot.querySelector(t) === i; console.log(q(':host > b'), q(':host(.card-mare) b'), q(':host(.alt) b'), q(':not(div) > b'), q(':host:has(#i) > b'));
+            d.showModal(); b.focus(); console.log(d.matches(':focus-within'), m.matches(':focus-within'));
+            m.append(b); console.log(document.activeElement === document.body);
+        </script>");
+        let l = lines(&mut p);
+        assert_eq!(l, ["DIV > .a ~ #b | :not(*) | [a=\"b\" i] | :nth-child(-n+3 of .x, .y) | :is(.a, 12, ) | a::before | SyntaxError | SyntaxError | ::part(a b):focus | |a [b] | :host(:is(.a .b)) | SyntaxError | :heading(1, 2) | .foo-*",
+            "true,false,false,false,false,false", "true true true false", "true true false false true", "true false", "true"]);
+    });
+}
+
+/// The mouse over a picture with a map, over a page that changes; what hears `:active`; Tab after the focused element is gone; a pen.
+#[test]
+fn pointers_know_where_they_are() {
+    run(|| {
+        let mut p = open("<button id=a>1</button><button id=b>2</button><button id=c>3</button><input id=r type=range><script>
+            b.onpointerdown = (e) => console.log(b.matches(':active'), e.pointerType, e.pressure, e.tiltX);
+            b.onclick = () => { b.remove(); console.log(document.activeElement === document.body); };
+            c.onfocus = () => console.log('c', c.matches(':focus-visible'));
+        </script>");
+        let b = by_id(&p, "b");
+        p.pen(Some((0.75, 30.0, 0.0)));
+        p.mouse("down", Some(b), 5.0, 5.0, 0);
+        p.mouse("up", Some(b), 5.0, 5.0, 0);
+        p.pen(None);
+        p.key(true, "Tab", "Tab");
+        assert_eq!(lines(&mut p), ["true pen 0.75 30", "true", "c true"]);
+    });
+}

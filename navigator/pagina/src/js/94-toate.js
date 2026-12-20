@@ -15,8 +15,8 @@ const turned = (e, k) => { const s = S(e), v = s[k] ?? 0; return s.notch ? Math.
 member(win.WheelEvent, { get wheelDelta() { return turned(this, 'deltaY') || turned(this, 'deltaX'); }, get wheelDeltaX() { return turned(this, 'deltaX'); }, get wheelDeltaY() { return turned(this, 'deltaY'); } });
 const comes = new Set(['mouseover', 'mouseenter', 'pointerover', 'pointerenter', 'dragenter']), goes = new Set(['mouseout', 'mouseleave', 'pointerout', 'pointerleave', 'dragleave']);
 member(win.MouseEvent, {
-  get fromElement() { const r = this.relatedTarget, t = this.target; return comes.has(this.type) || !goes.has(this.type) ? r : t; },
-  get toElement() { const r = this.relatedTarget, t = this.target; return comes.has(this.type) || !goes.has(this.type) ? t : r; },
+  get fromElement() { const r = this.relatedTarget, t = this.target; return this.type.startsWith('pointer') ? null : comes.has(this.type) || !goes.has(this.type) ? r : t; },
+  get toElement() { const r = this.relatedTarget, t = this.target; return this.type.startsWith('pointer') ? null : comes.has(this.type) || !goes.has(this.type) ? t : r; },
 });
 
 // ---- documents and windows (HTML 16.3 and 7.2.2)

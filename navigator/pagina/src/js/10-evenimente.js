@@ -217,7 +217,7 @@ const PointerEvent = eventClass('PointerEvent', MouseEvent, [
     // (The page engine gives every movement by itself: each event is made of one.)
     if (!s.trusted || (s.type !== 'pointermove' && s.type !== 'pointerrawupdate')) return [];
     const one = makeEvent(PointerEvent, s.type, { ...s, bubbles: false, cancelable: false, coalescedEvents: undefined, predictedEvents: undefined, view: s.view, relatedTarget: null });
-    S(one).target = s.target;
+    S(one).target = s.target; S(one).coalescedEvents = [];
     return (s.coalescedEvents = [one]).slice();
   },
   getPredictedEvents() { const s = S(this); return s.predictedEvents?.slice() ?? []; },

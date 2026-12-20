@@ -452,6 +452,10 @@ pub trait Pagina {
     fn template_content(&mut self, _el: Node) -> Option<Node> {
         None
     }
+    /// The element whose shadow tree begins at `root`: the language and the direction of the text come from there.
+    fn host_of(&self, _root: Node) -> Option<Node> {
+        None
+    }
     /// Makes a shadow root for `el` (a Fragment that layout shows in place of the element's children).
     fn attach_shadow(&mut self, _el: Node) -> Option<Node> {
         None

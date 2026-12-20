@@ -70,7 +70,7 @@ const pressedInside = (s, x, y) => { const [a, b] = selectionOf(s); if (a === b)
 /** The value at this place of the window. The button that is held is as wide as the box is high, at most 16 (as ours are drawn). */
 function slideTo(s, x, y) {
   const d = docState(s), [dx, dy] = frameOf(d) ? frameShift(d) : [0, 0], [bx, by, w, h] = innerBox(s, 'padding'), k = numericOf(s), low = lowest(s, k), high = Math.max(low, highest(s, k));
-  const upright = h > w, long = upright ? h : w, thumb = Math.min(16, upright ? w : h), at = upright ? by + h - (y - dy) : hStyle(s.id, 'direction') === 'rtl' ? bx + w - (x - dx) : x - dx - bx;
+  const turned = /^(?:vertical|sideways)/.test(hStyle(s.id, 'writing-mode') ?? ''), upright = turned || h > w, long = upright ? h : w, thumb = Math.min(16, upright ? w : h), at = turned && hStyle(s.id, 'direction') !== 'rtl' ? y - dy - by : upright ? by + h - (y - dy) : hStyle(s.id, 'direction') === 'rtl' ? bx + w - (x - dx) : x - dx - bx;
   return k.write(low + Math.min(1, Math.max(0, (at - thumb / 2) / Math.max(1, long - thumb))) * (high - low));
 }
 

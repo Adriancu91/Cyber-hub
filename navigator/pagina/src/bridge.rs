@@ -387,6 +387,18 @@ impl<P: Pagina + 'static> Bridge<P> {
         Some(l)
     }
 
+    /// From inside which tree the selectors look: `:host`.
+    fn seen_from(&self, n: Node, t: &str) -> Option<(Node, Node)> {
+        if self.shadows.is_empty() || !t.contains(":host") {
+            return None;
+        }
+        let mut root = n;
+        while let Some(u) = self.page.parent(root) {
+            root = u;
+        }
+        self.hosts.get(&root).filter(|h| self.shadows.get(h) == Some(&root)).map(|h| (root, *h))
+    }
+
     fn target_of(&self, n: Node) -> Option<Node> {
         self.targets.get(&self.page.owner_document(n)).copied()
     }
@@ -1061,7 +1073,8 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::closest => {
                 let Some(l) = self.selector(text(a, 1)) else { return Ok(V::Bool(false)) };
-                let cx = Ctx::new(Some(n), self.target_of(n), &self.focus);
+                let mut cx = Ctx::new(Some(n), self.target_of(n), &self.focus);
+                cx.host = self.seen_from(n, text(a, 1));
                 let mut x = Some(n);
                 while let Some(y) = x.filter(|y| self.page.kind(*y) == Some(NodeKind::Element)) {
                     if l.matches(&self.page, y, &cx) {
@@ -1139,12 +1152,15 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::query => {
                 let Some(l) = self.selector(text(a, 1)) else { return Ok(V::Null) };
-                let cx = Ctx::new(Some(n), self.target_of(n), &self.focus);
+                let mut cx = Ctx::new(Some(n), self.target_of(n), &self.focus);
+                cx.host = self.seen_from(n, text(a, 1));
                 list(l.select(&self.page, n, &cx, flag(a, 2)))
             }
             Op::matches => {
                 let Some(l) = self.selector(text(a, 1)) else { return Ok(V::Null) };
-                V::Bool(l.matches(&self.page, n, &Ctx::new(node(a, 2).or(Some(n)), self.target_of(n), &self.focus)))
+                let mut cx = Ctx::new(node(a, 2).or(Some(n)), self.target_of(n), &self.focus);
+                cx.host = self.seen_from(n, text(a, 1));
+                V::Bool(l.matches(&self.page, n, &cx))
             }
             Op::byTag => {
                 // (root, qualified name): getElementsByTagName; (root, local, namespace or null for any, true): …NS.
@@ -1382,11 +1398,16 @@ impl<P: Pagina + 'static> Bridge<P> {
             Op::topLayer => {
                 let els: Vec<Node> = (1..a.len()).filter_map(|i| node(a, i)).collect();
                 p.set_top_layer(n, &els);
+                let mut top: Vec<Node> = self.focus.top.iter().copied().filter(|x| p.owner_document(*x) != n).collect();
+                top.extend(&els);
+                self.focus = Rc::new(selectors::Focused { top, ..(*self.focus).clone() });
+                p.pointed(&self.focus);
                 V::Undefined
             }
             Op::full => match text(a, 0) {
                 "can" => V::Bool(p.can_fullscreen()),
                 "cldr" => cldr(text(a, 1)),
+                "selector" => selector_text(a),
                 "show" => {
                     p.set_fullscreen(node(a, 1), !flag(a, 2));
                     V::Undefined
@@ -1394,7 +1415,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 kind @ ("over" | "pressed") => {
                     let (l, f) = ((1..a.len()).filter_map(|i| node(a, i)).collect(), &self.focus);
                     let (over, pressed) = if kind == "over" { (l, f.pressed.clone()) } else { (f.over.clone(), l) };
-                    self.focus = Rc::new(selectors::Focused { at: f.at, visible: f.visible, hosts: f.hosts.clone(), over, pressed });
+                    self.focus = Rc::new(selectors::Focused { over, pressed, ..(**f).clone() });
                     p.pointed(&self.focus);
                     V::Undefined
                 }
@@ -1847,6 +1868,8 @@ impl<P: Pagina + 'static> Bridge<P> {
                     Some(t) => self.targets.insert(n, t),
                     None => self.targets.remove(&n),
                 };
+                self.focus = Rc::new(selectors::Focused { targets: self.targets.values().copied().collect(), ..(*self.focus).clone() });
+                p.pointed(&self.focus);
                 V::Undefined
             }
             Op::clip => p.clipboard().map_or(V::Null, |l| V::List(l.into_iter().flat_map(|(t, b)| [V::String(t), V::Bytes(b)]).collect())),
@@ -1927,7 +1950,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 // (node or null, is it shown with a ring, then each host: its number, does it delegate)
                 let at = node(a, 0);
                 let hosts = (2..a.len()).step_by(2).filter_map(|i| Some((node(a, i)?, flag(a, i + 1)))).collect();
-                self.focus = Rc::new(selectors::Focused { at, visible: flag(a, 1), hosts, over: self.focus.over.clone(), pressed: self.focus.pressed.clone() });
+                self.focus = Rc::new(selectors::Focused { at, visible: flag(a, 1), hosts, ..(*self.focus).clone() });
                 p.pointed(&self.focus);
                 p.focused(at);
                 V::Undefined
@@ -2853,6 +2876,13 @@ impl<P: Pagina + 'static> Page<P> {
 
     // ---- the user: `target` is the element under the pointer (`Pagina::hit_test`)
 
+    /// The next events of the mouse come from a pen on a drawing board: how hard it is pressed (0–1), how it leans (degrees,
+    /// -90…90; to the right, towards the user). `None` = the mouse again. Pages that draw ask for both (`pointerType`, `pressure`).
+    pub fn pen(&mut self, pen: Option<(f64, f64, f64)>) {
+        let (pressure, x, y) = pen.unwrap_or_default();
+        self.hook("pen", &[V::Bool(pen.is_some()), V::Number(pressure), V::Number(x), V::Number(y)]);
+    }
+
     /// `kind` = "move", "down" or "up"; `button` = 0 left, 1 middle, 2 right. False = the page does not want the browser to do
     /// what it would do here: at "up" of the right button its menu, at "down" the choosing of text or the rolling with the
     /// middle button.
@@ -3056,6 +3086,14 @@ impl<P: Pagina + 'static> Page<P> {
         self.settle();
     }
 
+    /// The list, the calendar or the board opened by `Pagina::open_picker` is closed without a choice (`:open` is over). The page
+    /// finds out by itself when something is chosen, when the user presses elsewhere or when the field loses the focus.
+    pub fn picker_closed(&mut self) {
+        self.engine.new_task();
+        self.hook("unpicked", &[]);
+        self.settle();
+    }
+
     /// Files from another program are held over the page; `types` = their MIME types, as far as known (one for each). True = the
     /// page would take them: show it with the pointer. `target` as for `mouse`; ask again at every move.
     pub fn drag_over(&mut self, target: Option<Node>, x: f64, y: f64, types: &[&str]) -> bool {
@@ -3248,6 +3286,16 @@ impl<P: Pagina + 'static> Page<P> {
     }
 }
 
+/// A selector as it is written back, or null when it is wrong: (its text, is it in another rule, is nothing forgiven, then the
+/// names of the sheet and their addresses).
+#[inline(never)]
+fn selector_text(a: &[V]) -> V {
+    let mut spaces = selectors::Namespaces::default();
+    for i in (4..a.len()).step_by(2) {
+        if text(a, i).is_empty() { spaces.default = Some(text(a, i + 1).into()) } else { spaces.named.push((text(a, i).into(), text(a, i + 1).into())) }
+    }
+    selectors::read(text(a, 1), &spaces, flag(a, 2), flag(a, 3)).map_or(V::Null, |l| V::String(l.text().into()))
+}
 /// What is known of a language, for `Intl` (85-intl.js). Apart, or it would slow down every call that passes by it.
 #[inline(never)]
 fn cldr(language: &str) -> V {

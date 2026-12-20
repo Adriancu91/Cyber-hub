@@ -312,9 +312,16 @@ function inserted(ids, parent) {
 /** Something left the page: the transitions and animations in it stop. */
 const motionGone = () => { for (const w of X.windows) S(w).api.motionGone?.(); };
 /** What had the focus went away: nothing has it now. */
-function focusGone() { const d = focusedDoc(), a = d.active; if (a && !connected(a)) { d.active = null; hFocus(null, false); } }
+function focusGone() { const d = focusedDoc(), a = d.active; if (a && !connected(a)) { d.active = null; hFocus(null, false); if (X.lostAt?.[0] === d) d.lastAt = X.lostAt[1]; } X.lostAt = undefined; }
+/** What has the focus is about to be put elsewhere in the page: it leaves the page for a moment, so it loses the focus. */
+function focusMoved(node) { const d = focusedDoc(), a = d.active; if (a && includesShadow(node, a)) { d.active = null; hFocus(null, false); } }
 /** "Remove" a node (state) from its parent. */
 function removeNode(node, silent) {
+  // (When the keys are used again, they go on from where the one that had the focus was.)
+  if (X.focusCount && node.k === ELEMENT) {
+    const d = focusedDoc(), a = d.active;
+    if (a && a.k === ELEMENT && includesShadow(node, a)) { const p = hPrev(node.id); X.lostAt = [d, S(wrap(p === null ? hParent(node.id) : hNodesIn(p).at(-1) ?? p))]; }
+  }
   const { id } = node;
   if (quiet(node, true)) {
     const p = hRemove(id);
@@ -360,6 +367,7 @@ function removeNode(node, silent) {
 }
 
 function preInsert(node, parent, child) {
+  if (X.focusCount && node.k === ELEMENT && hParent(node.id) !== null) focusMoved(node);
   if ((!X.shadowsUsed || (hLight(parent.id) && (hParent(node.id) === null || hLight(node.id)))) && (child === null || liveRanges.length === 0) && !((X.openUsed || (X.pointedAt.length !== 0 && pointed(node.id)) || (X.moving.size !== 0 && movesIn(node.id))) && hParent(node.id) !== null) && !(X.mirrors && (nearList(parent) || nearList(node)))) {
     const custom = X.customElementsUsed, free = !X.framed && X.observing === 0 && liveRanges.length === 0 && liveIterators.length === 0;
     const done = hPlace(parent.id, node.id, child === null ? null : child.id, free && (!custom || noCustom(node)), custom);
@@ -819,6 +827,7 @@ function cloneNode(s, doc, deep, fallback = null) {
         const c = S(wrap(l[i + 1])), from = wrappers[l[i]];
         parsedAttributes(c);
         if (from !== undefined) cloneFormState(S(from), c);
+        if (CHECKED_FIELDS.has(c.local) && c.ns === HTML) fieldMade(c);
       }
       X.version++;
       if (ALL) filesIn(l[0]);

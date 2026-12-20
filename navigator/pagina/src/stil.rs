@@ -2,7 +2,7 @@
 //! in the page and `style` attributes, by importance, specificity and order, with inheritance. No layout, few
 //! shorthands, `@media` only for `screen` and `all`. The browser's real styles are those of the page engine.
 
-use crate::selectors::{self, Ctx, List};
+use crate::selectors::{self, Complex, Ctx, Namespaces, Simple};
 use crate::tree::*;
 use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
@@ -12,25 +12,24 @@ use alloc::vec::Vec;
 
 pub(crate) type Decl = (String, String, bool);
 struct Rule {
-    on: List,
+    on: Complex,
+    weight: (u32, u32, u32),
     place: Place,
     /// `::before` …
     pseudo: String,
-    decls: Vec<Decl>,
+    decls: Rc<Vec<Decl>>,
     /// Of `@starting-style`.
     starting: bool,
 }
 /// What a selector speaks of, when it crosses the edge of a shadow tree (CSS Scoping 3.2, CSS Shadow Parts 3).
+#[derive(PartialEq)]
 enum Place {
+    /// The elements of the tree, and its host (`:host`).
     Here,
-    /// `:host(…)`: `on` is for the element that has the tree.
-    Host,
-    /// `:host(…) x`: the list is for the host.
-    Under(List),
-    /// `slot::slotted(…)`: the list is for the slot.
-    Slotted(List),
-    /// `x::part(…)`: the list is for the host.
-    Part(List, Vec<String>),
+    /// `slot::slotted(…)`: `on` is for the slot.
+    Slotted,
+    /// `x::part(…)`: `on` is for the host.
+    Part,
 }
 /// A rule that an element matches: how strongly, in which sheet, which one.
 type Found = ((u32, (u32, u32, u32)), Rc<Vec<Rule>>, usize);
@@ -111,6 +110,11 @@ fn without_comments(t: &str) -> String {
     while let Some(i) = rest.find("/*") {
         out.push_str(&rest[..i]);
         rest = rest[i + 2..].split_once("*/").map_or("", |x| x.1);
+        // (It keeps apart what stands on its two sides.)
+        let word = |c: char| c.is_alphanumeric() || c == '-' || c == '_';
+        if out.ends_with(word) && rest.starts_with(word) {
+            out.push_str("/**/");
+        }
     }
     out + rest
 }
@@ -203,6 +207,20 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                         None => add(side, at(i)),
                     }
                 }
+            }
+            "outline" => {
+                let (mut width, mut style, mut ink) = ("medium", "none", "currentcolor");
+                for w in cut(v, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()) {
+                    match w.to_ascii_lowercase().as_str() {
+                        "none" | "auto" | "dotted" | "dashed" | "solid" | "double" | "groove" | "ridge" | "inset" | "outset" => style = w,
+                        "thin" | "medium" | "thick" => width = w,
+                        _ if w.starts_with(|c: char| c.is_ascii_digit() || c == '.') || w.starts_with("calc(") => width = w,
+                        _ => ink = w,
+                    }
+                }
+                add("outline-width", width);
+                add("outline-style", style);
+                add("outline-color", ink);
             }
             "text-decoration" => {
                 let (mut line, mut style, mut ink, mut thick) = (String::new(), "solid", "currentcolor", "auto");
@@ -335,29 +353,32 @@ pub(crate) fn media(list: &str, view: (f64, f64)) -> bool {
 }
 
 fn rules(t: &str, out: &mut Vec<Rule>, view: (f64, f64)) {
-    rules_in(t, "", false, out, 0, view);
+    rules_in(t, "", false, out, 0, view, &mut Namespaces::default());
 }
 /// `above` = the selector of the rule around them.
-fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u32, view: (f64, f64)) {
+fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u32, view: (f64, f64), spaces: &mut Namespaces) {
     if depth > 8 {
         return;
     }
     let mut rest = t;
     while let Some(open) = cut(rest, '{').first().map(|h| h.len()).filter(|n| *n < rest.len()) {
         let head = rest[..open].rsplit(';').next().unwrap_or("").trim();
+        if depth == 0 && rest[..open].contains("@namespace") {
+            cut(&rest[..open], ';').into_iter().for_each(|t| namespace(t.trim(), spaces));
+        }
         let inside = &rest[open + 1..];
         let body = cut(inside, '}')[0];
         rest = inside.get(body.len() + 1..).unwrap_or("");
         let start = head == "@starting-style";
         if start || head.starts_with("@layer") || head.strip_prefix("@media").is_some_and(|m| media(m, view)) {
             if above.is_empty() {
-                rules_in(body, "", starting || start, out, depth + 1, view);
+                rules_in(body, "", starting || start, out, depth + 1, view, spaces);
             } else {
                 let mut t = String::from(above);
                 t.push('{');
                 t.push_str(body);
                 t.push('}');
-                rules_in(&t, "", starting || start, out, depth + 1, view);
+                rules_in(&t, "", starting || start, out, depth + 1, view, spaces);
             }
         } else if !head.starts_with('@') {
             let full;
@@ -368,64 +389,37 @@ fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u3
                 &full
             };
             let (body, more) = if body.contains('{') { nested(body) } else { (body.to_string(), String::new()) };
-            let body = body.as_str();
-            let mut plain = Vec::new();
-            for one in cut(head, ',') {
-                let one = one.trim();
-                if let Some((one, r)) = across(one) {
-                    out.extend(r.map(|(on, place, pseudo)| Rule { on, place, pseudo, decls: declarations(body), starting }));
-                    if one {
+            if let Ok(l) = selectors::read(head, spaces, false, false) {
+                let decls = Rc::new(declarations(&body));
+                for on in l.each() {
+                    let place = match on.tail().first() {
+                        Some(t) if t.slotted.is_some() => Place::Slotted,
+                        Some(t) if t.parts.is_some() => Place::Part,
+                        _ => Place::Here,
+                    };
+                    let own = &on.tail()[(place != Place::Here) as usize..];
+                    // (Nobody points at a pseudo-element here.)
+                    if own.iter().any(|t| !t.after.is_empty()) {
                         continue;
                     }
+                    let pseudo = own.iter().map(|t| t.text.as_str()).collect();
+                    out.push(Rule { weight: on.weight(), on, place, pseudo, decls: decls.clone(), starting });
                 }
-                let old = [":before", ":after"].iter().find(|x| one.ends_with(**x)).map(|x| one.len() - x.len());
-                if let Some(at) = one.rfind("::").or(old) {
-                    let base = if at == 0 || one[..at].ends_with([' ', '>', '+', '~']) { format!("{}*", &one[..at]) } else { one[..at].to_string() };
-                    if let Ok(on) = selectors::parse(&base) {
-                        out.push(Rule { on, place: Place::Here, pseudo: format!("::{}", one[at..].trim_start_matches(':')), decls: declarations(body), starting });
-                    }
-                }
-                plain.push(one);
-            }
-            if let Ok(on) = selectors::parse(&plain.join(",")) {
-                out.push(Rule { on, place: Place::Here, pseudo: String::new(), decls: declarations(body), starting });
             }
             if !more.is_empty() {
-                rules_in(&more, head, starting, out, depth + 1, view);
+                rules_in(&more, head, starting, out, depth + 1, view, spaces);
             }
         }
     }
 }
 
-/// `:host…`, `…::slotted(…)`, `…::part(…)`: (it is one of them, what the rule is about, unless it is wrong).
-fn across(one: &str) -> Option<(bool, Option<(List, Place, String)>)> {
-    let any = |t: &str| selectors::parse(if t.trim().is_empty() { "*" } else { t.trim() }).ok();
-    // What stands in the brackets that begin here, and what is after them.
-    let inside = |t: &str| t.strip_prefix('(').map(|t| { let a = cut(t, ')')[0]; (a.to_string(), t.get(a.len() + 1..).unwrap_or("").to_string()) });
-    if let Some(rest) = one.strip_prefix(":host") {
-        let around = rest.starts_with("-context");
-        let (arg, rest) = inside(rest.strip_prefix("-context").unwrap_or(rest)).unwrap_or((String::new(), rest.to_string()));
-        let of = if around { format!(":is({arg}, :is({arg}) *)") } else if arg.trim().is_empty() { ":not(.-x-)".into() } else { format!(":is({arg}):not(.-x-)") };
-        let end = cut(&rest, ' ')[0].find(['>', '+', '~']).unwrap_or(cut(&rest, ' ')[0].len());
-        let (own, below) = (&rest[..end], rest[end..].trim().trim_start_matches('>').trim());
-        let (own, pseudo) = own.split_once("::").map_or((own, String::new()), |(a, b)| (a, format!("::{b}")));
-        let host = any(&format!("{of}{own}"));
-        if below.is_empty() {
-            return Some((true, host.map(|h| (h, Place::Host, pseudo))));
-        }
-        let (below, pseudo) = below.split_once("::").map_or((below, String::new()), |(a, b)| (a, format!("::{b}")));
-        return Some((true, host.zip(any(below)).map(|(h, on)| (on, Place::Under(h), pseudo))));
-    }
-    for (word, part) in [("::slotted", false), ("::part", true)] {
-        if let Some((of, rest)) = one.split_once(word)
-            && let Some((arg, rest)) = inside(rest)
-        {
-            let of = any(if of.ends_with([' ', '>']) { "*" } else { of })?;
-            let (more, pseudo) = rest.split_once("::").map_or((rest.as_str(), String::new()), |(a, b)| (a, format!("::{b}")));
-            return Some((true, if part { any(more).map(|on| (on, Place::Part(of, arg.split_ascii_whitespace().map(String::from).collect()), pseudo)) } else { any(&arg).map(|on| (on, Place::Slotted(of), pseudo)) }));
-        }
-    }
-    None
+/// `@namespace svg url(…)`
+fn namespace(t: &str, spaces: &mut Namespaces) {
+    let Some(rest) = t.strip_prefix("@namespace").map(str::trim) else { return };
+    let at = rest.find("url(").or_else(|| rest.find(['"', '\''])).unwrap_or(rest.len());
+    let (name, uri) = (rest[..at].trim(), rest[at..].trim());
+    let uri = uri.strip_prefix("url(").and_then(|u| u.strip_suffix(')')).unwrap_or(uri).trim().trim_matches(['"', '\'']).to_string();
+    if name.is_empty() { spaces.default = Some(uri) } else { spaces.named.push((name.replace('\\', ""), uri)) }
 }
 
 /// Attributes of SVG elements that count as rules of no weight (SVG 2, 6.6).
@@ -452,7 +446,7 @@ impl Styles {
         }
         let mut out = Vec::new();
         rules(&without_comments(t), &mut out, view);
-        self.lively |= [":hover", ":focus", ":active"].iter().any(|w| t.contains(w));
+        self.lively |= [":hover", ":focus", ":active", ":target"].iter().any(|w| t.contains(w));
         let out = Rc::new(out);
         if self.parsed.len() >= 64 {
             self.parsed.remove(0);
@@ -501,7 +495,12 @@ impl Styles {
     /// The rules that speak of `el`, from its own tree, from the one that it has, from the one in which it is shown and from
     /// those around (for its parts): (where they are, how strongly, the sheet, which rule).
     fn matching<P: Pagina>(&mut self, p: &P, el: Node, wanted: &dyn Fn(&Rule) -> bool) -> Vec<Found> {
-        let cx = Ctx::new(None, None, &self.pointed);
+        let pointed = self.pointed.clone();
+        let seen = |host: Option<(Node, Node)>| {
+            let mut cx = Ctx::new(None, None, &pointed);
+            cx.host = host;
+            cx
+        };
         let top = |mut n: Node| {
             while let Some(up) = p.parent(n) {
                 n = up;
@@ -511,45 +510,45 @@ impl Styles {
         let root = top(el);
         let host = self.roots.get(&root).copied();
         let mut l = Vec::new();
-        let fits = |on: &List, n: Node| on.weight(p, n, &cx);
-        let plus = |a: (u32, u32, u32), b: (u32, u32, u32)| (a.0 + b.0, a.1 + b.1, a.2 + b.2);
         // (The inner trees first: at the same strength the later one wins.)
         if let Some(inner) = self.hosts.get(&el).copied() {
+            let cx = seen(Some((inner, el)));
             for s in self.sheets(p, inner).iter() {
-                for (i, r) in s.iter().enumerate().filter(|r| matches!(r.1.place, Place::Host) && wanted(r.1)) {
-                    if let Some(w) = fits(&r.on, el) {
-                        l.push(((0, w), s.clone(), i));
+                for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Here && wanted(r.1)) {
+                    if r.on.matches(p, el, &cx) {
+                        l.push(((0, r.weight), s.clone(), i));
                     }
                 }
             }
         }
         if !self.hosts.is_empty() && let Some(slot) = self.slot(p, el) {
-            for s in self.sheets(p, top(slot)).iter() {
-                for (i, r) in s.iter().enumerate().filter(|r| wanted(r.1)) {
-                    if let Place::Slotted(of) = &r.place && let (Some(a), Some(b)) = (fits(of, slot), fits(&r.on, el)) {
-                        l.push(((0, plus(a, b)), s.clone(), i));
+            let home = top(slot);
+            let (cx, out) = (seen(self.roots.get(&home).map(|h| (home, *h))), seen(None));
+            for s in self.sheets(p, home).iter() {
+                for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Slotted && wanted(r.1)) {
+                    if r.on.matches(p, slot, &cx) && r.on.tail().first().and_then(|t| t.slotted.as_ref()).is_some_and(|a| a.matches(p, el, &out)) {
+                        l.push(((0, r.weight), s.clone(), i));
                     }
                 }
             }
         }
+        let cx = seen(host.map(|h| (root, h)));
         for s in self.sheets(p, root).iter() {
-            for (i, r) in s.iter().enumerate().filter(|r| wanted(r.1)) {
-                let w = match &r.place {
-                    Place::Here => fits(&r.on, el),
-                    Place::Under(of) => host.and_then(|h| fits(of, h)).and_then(|a| fits(&r.on, el).map(|b| plus(a, b))),
-                    _ => None,
-                };
-                if let Some(w) = w {
-                    l.push(((1, w), s.clone(), i));
+            for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Here && wanted(r.1)) {
+                if r.on.matches(p, el, &cx) {
+                    l.push(((1, r.weight), s.clone(), i));
                 }
             }
         }
         if let Some(h) = host.filter(|_| attr(p, el, "part").is_some()) {
             let mine: Vec<&str> = attr(p, el, "part").unwrap_or("").split_ascii_whitespace().collect();
-            for s in self.sheets(p, top(h)).iter() {
-                for (i, r) in s.iter().enumerate().filter(|r| wanted(r.1)) {
-                    if let Place::Part(of, names) = &r.place && names.iter().all(|n| mine.contains(&n.as_str())) && fits(&r.on, el).is_some() && let Some(w) = fits(of, h) {
-                        l.push(((2, plus(w, (0, 0, 1))), s.clone(), i));
+            let home = top(h);
+            let cx = seen(self.roots.get(&home).map(|h| (home, *h)));
+            for s in self.sheets(p, home).iter() {
+                for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Part && wanted(r.1)) {
+                    let fits = r.on.tail().first().is_some_and(|t| t.parts.iter().flatten().all(|n| mine.contains(&n.as_str())) && t.after.iter().all(|s: &Simple| s.matches(p, el, &cx)));
+                    if fits && r.on.matches(p, h, &cx) {
+                        l.push(((2, r.weight), s.clone(), i));
                     }
                 }
             }
@@ -622,7 +621,7 @@ impl Styles {
         let found = self.matching(p, el, &|r: &Rule| r.pseudo.is_empty() && !r.starting);
         let mut best: BTreeMap<&str, ((bool, bool, (u32, u32, u32)), &str)> = BTreeMap::new();
         for (at, r) in found.iter().map(|f| (f.0, &f.1[f.2])) {
-            for d in &r.decls {
+            for d in r.decls.iter() {
                 let w = (d.2, false, strength(at, d.2));
                 if best.get(d.0.as_str()).is_none_or(|b| w >= b.0) {
                     best.insert(&d.0, (w, &d.1));
@@ -780,6 +779,10 @@ impl Styles {
 
     /// What an element has because of its own animations is left out, what those above it have is not.
     pub fn computed<P: Pagina>(&mut self, p: &P, el: Node, property: &str) -> Option<String> {
+        // The ring around what has the focus (HTML 15.3, "focus").
+        if property == "outline-style" && self.pointed.visible && self.pointed.at == Some(el) && !self.found(p, el, property).iter().any(|f| f.1[f.2].decls.iter().any(|d| d.0 == property)) && !attr(p, el, "style").is_some_and(|t| t.contains("outline")) {
+            return Some("auto".into());
+        }
         self.look(p, el, property, true)
     }
     fn look<P: Pagina>(&mut self, p: &P, el: Node, property: &str, base: bool) -> Option<String> {

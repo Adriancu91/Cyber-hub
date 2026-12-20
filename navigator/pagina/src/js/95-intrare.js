@@ -57,6 +57,7 @@ let inputView = win;
 /** Events are made in the realm of the window that gets them. */
 const inputEvent = (C, type, init) => (inputView === win ? makeEvent(C, type, init) : S(inputView).api.event(C.name, type, init));
 const ancestors = (t) => { const out = []; for (let n = t; n !== null; n = eventParentNode(n)) out.push(n); return out; };
+const tellPressed = (t) => hFull('pressed', ...ancestors(t).filter((n) => S(n).k === ELEMENT).flatMap((n) => { const c = S(n).local === 'label' && S(n).ns === HTML ? n.control : null; return c ? [S(n).id, S(c).id] : [S(n).id]; }));
 function eventParentNode(n) { const s = S(n); if (s.host) return s.host; const slot = assignedSlot(s); return slot ?? wrap(hParent(s.id)); }
 /** The first of these that is still in the page where it was. */
 const stillShown = (path) => path.find((n) => connected(S(n)) && S(n).k === ELEMENT) ?? null;
@@ -76,7 +77,7 @@ function mouseInit(x, y, extra) {
 /** Sends one event to `target`, in its window. False = canceled. */
 function sendInput(C, type, target, x, y, extra) { inputView = windowOf(S(target)) ?? win; return dispatch(S(target), target, inputEvent(C, type, mouseInit(x, y, extra))); }
 const sendPointer = (p, type, target, extra) => {
-  const e = { buttons: p.buttons, button: -1, pointerId: p.id, pointerType: p.kind, isPrimary: p.primary, pressure: p.buttons ? 0.5 : 0, ...extra };
+  const e = { buttons: p.buttons, button: -1, pointerId: p.id, pointerType: p.kind, isPrimary: p.primary, pressure: p.buttons ? 0.5 : 0, ...p.pen, ...extra };
   // A caught mouse stays where it was.
   const l = p.id === 1 ? X.lock : null;
   return sendInput(PointerEvent, type, target, l ? l.x : p.x, l ? l.y : p.y, e);
@@ -125,15 +126,15 @@ X.pointedGone = () => {
 };
 /** "Process pending pointer capture". `hit` = what is under the pointer (undefined = not known now). */
 function settleCapture(p, hit = undefined) {
-  const cross = (n) => crossTo(p, n, (type, t, extra) => sendPointer(p, `pointer${type}`, t, p.kind === 'mouse' ? extra : { button: 0, ...extra }));
+  const cross = (n) => crossTo(p, n, (type, t, extra) => sendPointer(p, `pointer${type}`, t, p.kind !== 'touch' ? extra : { button: 0, ...extra }));
   if (p.hold && (!connected(S(p.hold)) || X.lock)) p.hold = null;
-  const old = p.held, quiet = { button: p.kind === 'mouse' ? -1 : 0, cancelable: false };
+  const old = p.held, quiet = { button: p.kind !== 'touch' ? -1 : 0, cancelable: false };
   if (old !== p.hold) {
     p.held = null;
-    if (old) { const s = S(old), t = connected(s) ? old : p.doc && alive_(p.doc) ? p.doc.self : null; if (t) sendPointer(p, 'lostpointercapture', t, quiet); }
     // (What the listeners of the next event ask for counts from the event after it.)
     const to = p.hold;
-    if (to && connected(S(to))) { if (p.kind === 'mouse') cross(to); p.held = to; sendPointer(p, 'gotpointercapture', to, quiet); }
+    if (old) { const s = S(old), t = connected(s) ? old : p.doc && alive_(p.doc) ? p.doc.self : null; if (t) sendPointer(p, 'lostpointercapture', t, quiet); }
+    if (to && connected(S(to))) { cross(to); p.held = to; sendPointer(p, 'gotpointercapture', to, quiet); if (!connected(S(to))) { p.hold = null; return settleCapture(p, hit); } } else if (to && p.hold === to) p.hold = null;
   }
   watchPointers();
   if (hit === undefined) return p.held;
@@ -142,12 +143,21 @@ function settleCapture(p, hit = undefined) {
   // (The listeners may have taken it away.)
   return t === null || connected(S(t)) ? t : null;
 }
+/** "pointerrawupdate", before each "pointermove": only for who listens, and only in pages brought safely. */
+const rawUpdate = (p, target, more) => { const heard = heardOn(target, 'pointerrawupdate') && S(inputView).api.secure(); if (heard) sendPointer(p, 'pointerrawupdate', target, { ...more, cancelable: false }); return heard; };
 const heardOn = (target, type) => [...ancestors(target), inputView].some((n) => S(n).listeners?.some((l) => l.type === type));
 
 /** The old events go to what is left of where the pointer event went. */
 function oldTarget(path, hit) { const t = stillShown(path) ?? hit; if (!X.lock) crossTo(oldMouse, t, (type, n, extra) => sendInput(MouseEvent, `mouse${type}`, n, mouse.x, mouse.y, extra)); return t && connected(S(t)) ? t : null; }
 const BUTTONS = [1, 4, 2, 8, 16];
+/** What the page engine says is under the pointer; of a picture with a map, the part of the map. */
+function underPointer(node, x, y) {
+  if (node === null || S(node).local !== 'img') return node;
+  const d = docState(S(node)), [a, b] = frameOf(d) ? frameShift(d) : [0, 0];
+  return wrap(areaAt(S(node).id, x - a, y - b));
+}
 function inputMouse(type, node, x, y, button) {
+  node = underPointer(node, x, y);
   if ((X.drag || X.mayDrag) && dragMouse(type, node, x, y, button)) return true;
   const p = mouse, lock = X.lock, dx = x - p.x, dy = y - p.y;
   let hit = node === null && type === 'leave' ? null : inputTarget(lock ? lock.s.self : node);
@@ -159,7 +169,7 @@ function inputMouse(type, node, x, y, button) {
   if (type === 'stay') { oldTarget(path, hit); return true; }
   if (type === 'move') {
     // (Only for pages brought safely.)
-    if (target && heardOn(target, 'pointerrawupdate') && S(inputView).api.secure()) { sendPointer(p, 'pointerrawupdate', target, { ...move, cancelable: false }); if (!alive(hit)) hit = stillShown(path); target = find(); path = target === null ? [] : ancestors(target); }
+    if (target && rawUpdate(p, target, move)) { if (!alive(hit)) hit = stillShown(path); target = find(); path = target === null ? [] : ancestors(target); }
     // (First all that the mouse has left and entered, then the move: the order of the other browsers.)
     oldTarget(path, hit);
     if (target && !connected(S(target))) target = stillShown(path);
@@ -172,7 +182,7 @@ function inputMouse(type, node, x, y, button) {
   }
   const at = lock ?? p;
   if (type === 'down') {
-    X.byKeys = false;
+    pickerGone();
     if (X.away) windowHas(true);
     userPressed(inputView);
     const first = p.buttons === 0;
@@ -180,8 +190,10 @@ function inputMouse(type, node, x, y, button) {
     if (target) {
       p.doc = docState(S(target));
       if (first) lightDismiss('down', S(target), p);
+      // (`:active` is true for those who hear of the press. What a label is for looks pressed with it.)
+      if (first) tellPressed(target);
       // Another button while one is down is not another press of the pointer.
-      if (first) p.quiet = !sendPointer(p, 'pointerdown', target, { button }); else sendPointer(p, 'pointermove', target, { button });
+      if (first) p.quiet = !sendPointer(p, 'pointerdown', target, { button }); else { rawUpdate(p, target, { button }); sendPointer(p, 'pointermove', target, { button }); }
     }
     const t = oldTarget(path, hit), now = hNow();
     if (!t) return true;
@@ -189,8 +201,7 @@ function inputMouse(type, node, x, y, button) {
     clicked.x = x; clicked.y = y;
     clicked.time = now; clicked.target = t;
     p.downs.set(button, ancestors(t));
-    // (What a label is for looks pressed with it.)
-    hFull('pressed', ...p.downs.get(button).filter((n) => S(n).k === ELEMENT).flatMap((n) => { const c = S(n).local === 'label' && S(n).ns === HTML ? n.control : null; return c ? [S(n).id, S(c).id] : [S(n).id]; }));
+    tellPressed(t);
     const go = p.quiet || sendPress('mousedown', t, at.x, at.y, { button, detail: clicked.count });
     if (!p.quiet && go && button !== 0) { focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (button === 2 && connected(S(t))) caretFor(t, at.x, at.y); }
     if (!p.quiet && go && button === 0) { const field = isTextField(S(t)) && docState(S(t)).active !== S(t) ? S(t) : null, was = field?.picks; focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) { pickLine(t, at.y); pressList(t, true); if ((field === null || field.picks === was) && !(pressForDrag(t, at.x, at.y) && (clicked.count < 2 || !X.mayDrag.text || (X.mayDrag = null)))) pickText('down', t, at.x, at.y, clicked.count); } }
@@ -202,6 +213,7 @@ function inputMouse(type, node, x, y, button) {
   if (button === 0) pickText('up');
   if (target) {
     if (last) lightDismiss('up', S(target), p);
+    if (!last) rawUpdate(p, target, { button });
     sendPointer(p, last ? 'pointerup' : 'pointermove', target, { button });
   }
   const t = oldTarget(path, hit), kept = p.held;
@@ -250,8 +262,31 @@ function userClick(target, x, y, button, p) {
     if (button === 2) return sendInput(PointerEvent, 'contextmenu', target, x, y, { ...as, detail: 0 });
   }
 }
+/** What moves the pointer now is a pen on a drawing board (`null` = the mouse again): how hard it is pressed (0–1), how it leans (degrees). */
+function usePen(pen) { mouse.kind = pen === null ? 'mouse' : 'pen'; mouse.pen = pen === null || !(pen[0] >= 0) ? undefined : { pressure: mouse.buttons || pen[0] > 0 ? Math.min(1, pen[0]) : 0, tiltX: pen[1] | 0, tiltY: pen[2] | 0 }; }
+/** What is seen at this place of the window, through frames and shadow trees. */
+function deepHit(x, y) {
+  let d = frontDoc(), n = null;
+  for (let i = 0; i < 50; i++) {
+    const id = hHitIn(d.id, x, y).find((e) => hKind(e) === ELEMENT && !maybeInert(S(wrap(e))));
+    if (id === undefined) return n ?? d.self.documentElement;
+    n = wrap(areaAt(id, x, y));
+    const s = S(n);
+    if (!s.frame || S(s.frame).dead) return n;
+    const r = hRects(s.id);
+    x -= (r[0] ?? 0) + s.self.clientLeft; y -= (r[1] ?? 0) + s.self.clientTop;
+    d = S(S(s.frame).api.document);
+  }
+  return n;
+}
 /** A press moves the focus to the nearest element that can have it. */
+/** A press gives the focus to what is there; without a ring, and what scripts focus afterwards has none either. */
 function focusFrom(target) {
+  X.byKeys = false;
+  focusThere(target);
+  if (!X.focused?.active) X.byKeys = true;
+}
+function focusThere(target) {
   const tab = tabOf(windowOf(S(target)) ?? win);
   if (tab !== (X.focusTab ?? X.tab)) switchTab(tab);
   for (let n = target; n !== null; n = eventParentNode(n)) {
@@ -275,6 +310,7 @@ function stoppable(target, type) {
 }
 const touches = new Map();
 function inputTouch(type, node, x, y, id) {
+  node = underPointer(node, x, y);
   if (type === 'end') userPressed(inputView);
   if (type === 'start') {
     const p = newPointer(id + 2, 'touch', touches.size === 0);
@@ -283,10 +319,12 @@ function inputTouch(type, node, x, y, id) {
   }
   const t = touches.get(id);
   if (!t) return false;
-  const { p } = t, one = (k, v) => { const [a, b] = frameShift(docState(S(v.target))); return new Touch({ identifier: k, target: v.target, clientX: v.x - a, clientY: v.y - b, pageX: v.x - a, pageY: v.y - b, screenX: v.x, screenY: v.y }); };
+  // (A finger that a script has given to somebody else clicks on him.)
+  const { p } = t, caught = p.hold && p.hold !== t.first ? p.hold : null, one = (k, v) => { const [a, b] = frameShift(docState(S(v.target))); return new Touch({ identifier: k, target: v.target, clientX: v.x - a, clientY: v.y - b, pageX: v.x - a, pageY: v.y - b, screenX: v.x, screenY: v.y }); };
   const hit = node !== null ? inputTarget(node) : t.hit;
   t.hit = hit;
   if (type === 'move' && Math.abs(x - t.x) + Math.abs(y - t.y) > 8) t.moved = true;
+  const run = { movementX: x - t.x, movementY: y - t.y };
   if (type !== 'cancel' && type !== 'scroll') { t.x = p.x = x; t.y = p.y = y; }
   const s = S(t.target), gone = type === 'end' || type === 'cancel';
   // The page is told once that this finger scrolls now: the pointer is over, the touch events go on.
@@ -300,12 +338,12 @@ function inputTouch(type, node, x, y, id) {
     settleCapture(p, null);
     X.pointers.delete(p.id);
   };
-  if (type === 'scroll') { finish('cancel', 0); return true; }
+  if (type === 'scroll') { finish('cancel', 0); if (t.slide) { const z = t.slide; t.slide = null; valueChosen(z, fieldValue(z), true); } return true; }
   if (type === 'start') {
     p.buttons = 1;
     const to = settleCapture(p, hit);
-    if (to) { p.doc = docState(S(to)); p.hold = to; lightDismiss('down', S(to), p); p.quiet = !sendPointer(p, 'pointerdown', to, { button: 0 }); }
-  } else if (type === 'move') { if (!t.over) { const to = settleCapture(p, alive(hit)); if (to) sendPointer(p, 'pointermove', to, {}); } } else finish(type === 'end' ? 'up' : 'cancel', 0);
+    if (to) { p.doc = docState(S(to)); p.hold = t.first = to; lightDismiss('down', S(to), p); p.quiet = !sendPointer(p, 'pointerdown', to, { button: 0 }); }
+  } else if (type === 'move') { if (!t.over) { const to = settleCapture(p, alive(hit)); if (to) { rawUpdate(p, to, run); if (connected(S(to))) sendPointer(p, 'pointermove', to, run); } } } else finish(type === 'end' ? 'up' : 'cancel', 0);
   const changed = one(id, t);
   if (gone) touches.delete(id);
   inputView = windowOf(s) ?? win;
@@ -313,6 +351,9 @@ function inputTouch(type, node, x, y, id) {
   const cancelable = type !== 'cancel' && !(type === 'move' && t.over) && stoppable(t.target, name);
   const e = inputEvent(TouchEvent, name, { bubbles: true, cancelable, composed: true, view: inputView, ...held, touches: all, targetTouches: all.filter((a) => a.target === t.target), changedTouches: [changed] });
   if (!dispatch(s, t.target, e)) t.stopped = true;
+  // (A finger moves what slides, like the mouse.)
+  if (type === 'start' && !t.stopped && s.k === ELEMENT && s.ns === HTML && s.local === 'input' && inputType(s) === 'range' && !isDisabled(s) && connected(s)) t.slide = s;
+  if (t.slide && type !== 'cancel') { if (connected(t.slide)) valueChosen(t.slide, slideTo(t.slide, x, y), type === 'end'); }
   if (type === 'end' && !t.moved && !t.stopped && hit !== null && alive(hit)) {
     // A tap is also a click; the mouse is there for a moment.
     const path = ancestors(hit), [mx, my] = [mouse.x, mouse.y];
@@ -320,13 +361,13 @@ function inputTouch(type, node, x, y, id) {
     clicked.count = 1; clicked.target = null;
     if (!p.quiet) {
       const m = oldTarget(path, hit);
-      if (m) { sendInput(MouseEvent, 'mousemove', m, x, y, {}); if (sendInput(MouseEvent, 'mousedown', m, x, y, { detail: 1, buttons: 1 }) && alive(m)) { focusFrom(m); pressList(m, true); } if (alive(m) && sendInput(MouseEvent, 'mouseup', m, x, y, { detail: 1 }) && X.openUsed && alive(m)) releasedOn(m); }
+      if (m) { sendInput(MouseEvent, 'mousemove', m, x, y, {}); if (sendInput(MouseEvent, 'mousedown', m, x, y, { detail: 1, buttons: 1 }) && alive(m)) { focusFrom(m); pressList(m, true); } const up = alive(m) ?? oldTarget(path, hit); if (up && sendInput(MouseEvent, 'mouseup', up, x, y, { detail: 1 }) && X.openUsed && alive(up)) releasedOn(up); }
     } else focusFrom(hit);
-    const c = stillShown(path);
+    const c = caught && connected(S(caught)) ? caught : stillShown(path);
     if (c) userClick(c, x, y, 0, p);
     [mouse.x, mouse.y] = [mx, my];
   }
-  return !t.stopped;
+  return !t.stopped && !t.slide;
 }
 /** Returns true when the page engine should scroll. */
 function inputWheel(node, x, y, deltaX, deltaY) {
@@ -368,7 +409,13 @@ function inputKey(type, key, code) {
   if (X.away && type === 'down') windowHas(true);
   if (key === 'Escape' && X.drag) { endDrag(null, true); return true; }
   if (key === 'Escape' && X.openUsed && escapeOut(type)) return true;
-  if (type === 'down' && !MODIFIER_KEYS[key]) X.byKeys = true;
+  if (type === 'down' && !MODIFIER_KEYS[key]) {
+    pickerGone();
+    X.byKeys = true;
+    // (Who was pressed with the mouse shows its ring when the keys are used.)
+    const a = X.ringOn === false && X.focused?.view ? X.focused.active : null;
+    if (a && !a.frame) showFocus(a);
+  }
   if (type === 'down' && key !== 'Escape') userPressed((X.focused && X.focused.view) || win);
   if (MODIFIER_KEYS[key]) held[MODIFIER_KEYS[key]] = type === 'down';
   const which = code || lower(key), before = X.keysDown.get(which), repeat = type === 'down' && before !== undefined && hNow() - before < 1200, location = placeOfKey(code);
@@ -475,9 +522,11 @@ function keyDefault(s, self, key) {
 }
 /** `change` comes once, when the user leaves the field. */
 function commitChange(s) {
+  if (s.badInput && s.typed && isWhen(s)) s.used = true;
   if (s.typedFrom === undefined) return;
   const from = s.typedFrom;
   s.typedFrom = undefined; s.used = true;
+  if (X.validTold) tellValid(s);
   if (from !== s.self.value) dispatch(s, s.self, inputEvent(Event, 'change', { bubbles: true }));
 }
 /** "Sequential focus navigation": what Tab goes through in one scope (a document, a shadow tree, what a slot shows). */
@@ -556,6 +605,7 @@ const byUser = (f) => (...a) => { X.byUser = X.everByUser = true; try { return f
 /** The page is told of it now: from here on counts how long it needs. */
 const timed = (f) => (...a) => { const was = X.input; X.input = { at: hNow(), shown: undefined }; try { return f(...a); } finally { X.input = was; } };
 if (!frame) {
+  hOn('pen', (on, pressure, x, y) => usePen(on ? [pressure, x, y] : null));
   hOn('mouse', byUser(timed((type, node, x, y, button) => inputMouse(type, wrap(node), x, y, button))));
   hOn('windowHas', (on) => windowHas(on));
   hOn('comeIn', byUser((back) => comeIn(back)));
@@ -576,7 +626,7 @@ if (!frame) {
     if (what === 'title') return { title: `${{ signin: 'Sign in to', signup: 'Sign up to', use: 'Use', continue: 'Continue to' }[r.context]} ${page}` };
     if (what === 'list') return r.list.map((a) => ({ accountId: a.id, name: a.name, email: a.email, idpConfigUrl: a.p.said }));
     return S(r.w).api.accountSaid(what, i);
-  }, mouse: timed(under(inputMouse)), touch: timed(under(inputTouch)), wheel: inputWheel, files: (el, list) => filesChosen(S(el), list), get keys() { return X.testKeys; }, heard: (x, deep) => heardForTests(x, deep), report: (w, message) => { const d = S(S(w).api.document); S(w).api.reportOf('test', { message }, d.endpoints?.get('default')); }, idOf: (x) => `n${S(x).id}`, key: timed((...a) => { const t = tabOf(caller() ?? win); if (t && t !== (X.focusTab ?? X.tab)) switchTab(t); return inputKey(...a); }) }; oDefine(win, '__intrare', { value: X.testInput }); });
+  }, mouse: timed(under(inputMouse)), touch: timed(under(inputTouch)), at: deepHit, pen: usePen, inside: (el, n) => { for (let x = n; x !== null; ) { if (x === el) return true; x = eventParentNode(x) ?? frameOf(docState(S(x)))?.self ?? null; } return S(el).local === 'img' && S(n).local === 'area'; }, wheel: inputWheel, files: (el, list) => filesChosen(S(el), list), get keys() { return X.testKeys; }, heard: (x, deep) => heardForTests(x, deep), report: (w, message) => { const d = S(S(w).api.document); S(w).api.reportOf('test', { message }, d.endpoints?.get('default')); }, idOf: (x) => `n${S(x).id}`, key: timed((...a) => { const t = tabOf(caller() ?? win); if (t && t !== (X.focusTab ?? X.tab)) switchTab(t); return inputKey(...a); }) }; oDefine(win, '__intrare', { value: X.testInput }); });
 }
 if (frame && !frame.worker && X.testInput) {
   oDefine(win, '__intrare', { value: X.testInput });

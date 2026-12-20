@@ -195,7 +195,7 @@ member(G.HTMLInputElement, {
   },
   stepUp(n = 1) { stepField(E(this), n | 0, 1); },
   stepDown(n = 1) { stepField(E(this), n | 0, -1); },
-  get indeterminate() { return !!E(this).indeterminate; }, set indeterminate(v) { const s = E(this); s.indeterminate = !!v; showField(s); },
+  get indeterminate() { return !!E(this).indeterminate; }, set indeterminate(v) { const s = E(this); s.indeterminate = !!v; showField(s); if (inputType(s) === 'checkbox') tellOpen(s); },
   get colorSpace() { return lower(hAttr(E(this).id, 'colorspace') ?? '') === 'display-p3' ? 'display-p3' : 'limited-srgb'; }, set colorSpace(v) { changeAttr(E(this), null, null, 'colorspace', str(v)); },
   get alpha() { return hAttr(E(this).id, 'alpha') !== null; }, set alpha(v) { const s = E(this); if (v) changeAttr(s, null, null, 'alpha', ''); else dropAttr(s, null, 'alpha'); },
   showPicker() { openPicker(E(this)); },
@@ -250,7 +250,7 @@ function typeChanged(s, old) {
 function fieldAttribute(s, local, old, value) {
   if (s.local === 'input') {
     switch (local) {
-      case 'type': typeChanged(s, old); break;
+      case 'type': typeChanged(s, old); if (X.focusCount && X.ringOn === false && docState(s).active === s && connected(s)) showFocus(s); break;
       case 'multiple': case 'min': case 'max': case 'step': case 'alpha': case 'colorspace': if (s.value !== undefined) { s.value = sanitize(s, s.value); showField(s); } break;
       case 'checked': if (!s.dirtyChecked) { s.checked = undefined; if (value !== null && inputType(s) === 'radio') onlyRadio(s); } break;
       case 'name': case 'form': if (inputType(s) === 'radio' && marked(s)) onlyRadio(s); break;
@@ -297,8 +297,12 @@ function validWords(s) {
 }
 const CHECKED_FIELDS = new Set(['input', 'button', 'select', 'textarea', 'output', 'object']);
 const writeValid = (s) => { const words = [...openWords(s), ...validWords(s)].join(' '); if (words !== (s.validWords ?? '')) { s.validWords = words; hMarks(s.id, words); } };
+/** A field made by a script: the page engine hears of it from now on. */
+function fieldMade(s) { X.validTold = true; writeValid(s); }
 /** Before a selector that asks about them: the marks of every field in the tree are written again. */
 function freshFields(root, selectors) {
+  if (/:(?:playing|paused|seeking|muted)/.test(selectors)) for (const id of hByTags(rootState(root).id, 'video audio')) { const s = S(wrap(id)); if (s.ns === HTML) tellOpen(s); }
+  if (selectors.includes('has-slotted')) for (const id of hByTags(rootState(root).id, 'slot')) { const s = S(wrap(id)); if (s.ns === HTML) tellSlot(s); }
   if (!selectors.includes('valid') && !selectors.includes('-range')) return;
   for (const id of hByTags(rootState(root).id, 'form fieldset input button select textarea')) { const s = S(wrap(id)); if (s.ns === HTML) writeValid(s); }
 }

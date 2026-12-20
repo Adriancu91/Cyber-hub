@@ -181,6 +181,8 @@ pub struct Arbore {
     line: u32,
     random: u64,
     styles: Styles,
+    /// The root of each shadow tree → its element (also while `styles` is at work).
+    homes: BTreeMap<Node, Node>,
     /// Counts the changes; the layouts made, with the count they are good for.
     version: u64,
     layouts: BTreeMap<Node, (u64, Rc<Layout>)>,
@@ -208,7 +210,7 @@ impl Arbore {
 
     /// A page with an empty document (node 0).
     pub fn new(html: bool) -> Self {
-        let mut a = Arbore { items: Vec::new(), free: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), log: None, parsed: Vec::new(), fields: Vec::new(), later: Vec::new(), line: 1, random: 0x9E37_79B9_7F4A_7C15, styles: Styles::default(), version: 0, layouts: BTreeMap::new(), moments: BTreeMap::new(), frames: Vec::new(), sizes: BTreeMap::new(), densities: BTreeMap::new(), world: World::default() };
+        let mut a = Arbore { items: Vec::new(), free: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), log: None, parsed: Vec::new(), fields: Vec::new(), later: Vec::new(), line: 1, random: 0x9E37_79B9_7F4A_7C15, styles: Styles::default(), homes: BTreeMap::new(), version: 0, layouts: BTreeMap::new(), moments: BTreeMap::new(), frames: Vec::new(), sizes: BTreeMap::new(), densities: BTreeMap::new(), world: World::default() };
         a.new_document(html);
         a
     }
@@ -584,6 +586,7 @@ impl Pagina for Arbore {
                 *i = Item { kind: NodeKind::Comment, doc: 0, parent: None, first: None, last: None, prev: None, next: None, ns: empty.clone(), prefix: empty.clone(), local: empty, data: String::new(), system_id: String::new(), attrs: Vec::new(), content: None, shadow: None, marks: String::new(), checked: None, html: false, quirks: false };
                 if let Some(r) = self.styles.hosts.remove(&x) {
                     self.styles.roots.remove(&r);
+                    self.homes.remove(&r);
                 }
                 self.free.push(x);
             }
@@ -1032,6 +1035,7 @@ impl Pagina for Arbore {
         self.at_mut(el)?.shadow = Some(n);
         self.styles.hosts.insert(el, n);
         self.styles.roots.insert(n, el);
+        self.homes.insert(n, el);
         Some(n)
     }
 
@@ -1159,6 +1163,9 @@ impl Pagina for Arbore {
         if forbidden {
             self.styles.forbidden.push(el);
         }
+    }
+    fn host_of(&self, root: Node) -> Option<Node> {
+        self.homes.get(&root).copied()
     }
     fn pointed(&mut self, state: &Rc<crate::selectors::Focused>) {
         self.styles.pointed = state.clone();

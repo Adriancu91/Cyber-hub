@@ -1404,7 +1404,7 @@ function supportsText(t) {
     if (e < 0 || (f === null && t[i] !== '(')) return null;
     const inside = t.slice(i + (f ? f[0].length : 1), e);
     i = e + 1; space();
-    if (f !== null) { const n = lower(f[1]); return n === 'selector' ? hQuery(S(document).id, inside.trim(), true) !== null && !/^[>+~]/.test(inside.trim()) : n === 'font-tech' || n === 'font-format' ? /^\s*(?:woff2?|truetype|opentype|features-opentype|variations|color-colrv0)\s*$/i.test(inside) : false; }
+    if (f !== null) { const n = lower(f[1]); return n === 'selector' ? hFull('selector', inside, false, true) !== null : n === 'font-tech' || n === 'font-format' ? /^\s*(?:woff2?|truetype|opentype|features-opentype|variations|color-colrv0)\s*$/i.test(inside) : false; }
     const m = /^\s*(-?-?[\w-]+)\s*:(.*)$/s.exec(inside);
     if (m !== null) return supportsValue(m[1], m[2].replace(/!\s*important\s*$/i, ''));
     const deep = supportsText(inside);
