@@ -1,0 +1,41 @@
+== ciclu de test din hub: raport Cyber Universe OS ==
+comanda: Q-8 (ciclu-test os-786)
+nucleu: cyber-universe 0.1.0 (cyber-gpu e475dbb)
+ora: 2026-12-21 01:57:41
+== ciclu-test os-786 ==
+-- actualizeaza --versiune os-786 (codul 0)
+actualizeaza: intreb GitHub de versiunea os-786 (Adriancu91/cyber-universe, cu token)
+actualizeaza: atentie: OS-ul nu are inca cheia de semnare (/etc/cheie-actualizari.pub); verific doar sumele SHA-256
+actualizeaza: fel: mica (versiunea 786) - P6-558: raportul unei liste din coada hub-ului isi pastreaza sfarsitul (rezumatul, verdictul) cand trece de 400 KiB, cu 
+actualizeaza: ce s-a schimbat: P6-558: raportul unei liste din coada hub-ului isi pastreaza sfarsitul (rezumatul, verdictul) cand trece de 400 KiB, cu un rand despre ce lipseste din mijloc (…; P6-557: nicio captura cu seiful deschis, nici daca fereastra lui apare cat porneste aplicatia; proba aplicatii nu mai trece din noroc (CI 781 rosu la teste-11); P6-556: acelasi rand rulat de doua ori nu mai pierde primul model - la acelasi pas cu alte greutati al doilea primeste -2, ultimul-513 il ia pe cel nou; rotire…; P6-555: cheile merg si pe SSD - instaleaza-os scrie duce pe disc tokenul GitHub si, din hub/, permisiunile, cheile, comutatoarele si jurnalele de numere (unite…; P6-554: Kronos pornit din OS, partea OS - modelul are cheile kronos.* ale startului, pachetul ales dupa nume, alt start = alta rulare, cele cinci note in stare…
+actualizeaza: versiunea ceruta: os-786 (commit 5ab06b267f305964fef62303799ed8e104d7c789)
+actualizeaza: stick-ul are deja aceasta versiune, nimic de facut
+
+stick-ul are deja os-786: testul porneste acum
+CICLU GATA (os-786): REZULTAT: 1 rulate, 0 refuzate, 1104 s; teste pe placa pornite: 0
+-- raportul listei: /usb/auto/raport-20261221-0139-2.txt
+== bucla automata: raport Cyber Universe OS ==
+lista: /usb/auto/teste.txt
+nucleu: cyber-universe 0.1.0 (cyber-gpu e475dbb)
+/usb/VERSIUNE: commit 5ab06b267f305964fef62303799ed8e104d7c789
+pornit: 2026-12-21 01:39:14 · ceasul de siguranta: 30 min
+dupa lista: OS-ul ramane pornit, fara repornire (`ramai`, C-198 3.2)
+oprire de urgenta: activa (hub live/urgenta.md, la ~2 min) · ore-max: -
+
+== [1/1] antrenare model-pe-stick 33085 ==
+== heap inainte: 42690 / 45452 KiB (limita 8192 MiB) ==
+in lucru: antrenare model-pe-stick 33085 (de la 2026-12-21 01:39:15)
+antrenare model-pe-stick: /usb/kgr-din-os/model_513_pas_33085.kgr: COPIAT SI RECITIT de pe stick, ACEIASI OCTETI (392361792 octeti; SHA-256 36bbcecd54e38630905d3b5ec1185cb9919dc67703efbfb9b28ae58bcd026933; 1102 s)
+antrenare model-pe-stick: GATA: 1 modele bune in /usb/kgr-din-os, 0 nereusite
+gh-ia: live/urgenta.md din Adriancu91/Cyber-hub -> /usb/hub/urgenta.md (2240 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (2240 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (2240 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (2240 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (2240 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (2240 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (2240 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (2240 octeti)
+-- gata in 1104030 ms
+== heap la sfarsitul listei: 42692 / 48532 KiB (limita 8192 MiB) ==
+
+== REZULTAT: 1 rulate, 0 refuzate, 1104 s; teste pe placa pornite: 0 ==
