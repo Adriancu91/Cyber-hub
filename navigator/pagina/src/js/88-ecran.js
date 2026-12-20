@@ -13,6 +13,7 @@ function scrollBox(id, x, y) {
 /** "Run the scroll steps": one `scroll` per frame for each box that moved, `scrollend` when it stops. */
 function scrolled(id) {
   lookSoon();
+  if (X.animationKits !== undefined) for (const k of X.animationKits) k.scrolled();
   const key = id ?? S(document).id, at = X.scrolling.get(key);
   if (at) { at.again = true; return; }
   const s = { again: false };
