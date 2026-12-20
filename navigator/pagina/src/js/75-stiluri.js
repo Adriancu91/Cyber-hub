@@ -170,7 +170,7 @@ const ruleList = (s) => (s.listSelf ??= makeList(CSSRuleList.prototype, ruleList
 /** A selector as it is written back, or null when it is wrong. `sheet` = whose namespaces count. */
 function selectorAs(text, nested = false, sheet = null) {
   const names = (sheet?.building ?? sheet?.rules ?? []).filter((r) => r?.type === 10).flatMap((r) => [r.prefix, r.uri]);
-  return hFull('selector', text, nested, false, ...names);
+  return hFull('selector', text, nested, false, hIsHtml(S(document).id), ...names);
 }
 /** The address and the rest of `@import` / `@namespace`: [address, rest] or null. */
 function urlHead(t) {

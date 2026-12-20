@@ -3286,12 +3286,12 @@ impl<P: Pagina + 'static> Page<P> {
     }
 }
 
-/// A selector as it is written back, or null when it is wrong: (its text, is it in another rule, is nothing forgiven, then the
-/// names of the sheet and their addresses).
+/// A selector as it is written back, or null when it is wrong: (its text, is it in another rule, is nothing forgiven, is the
+/// page in HTML, then the names of the sheet and their addresses).
 #[inline(never)]
 fn selector_text(a: &[V]) -> V {
-    let mut spaces = selectors::Namespaces::default();
-    for i in (4..a.len()).step_by(2) {
+    let mut spaces = selectors::Namespaces { small: flag(a, 4), ..Default::default() };
+    for i in (5..a.len()).step_by(2) {
         if text(a, i).is_empty() { spaces.default = Some(text(a, i + 1).into()) } else { spaces.named.push((text(a, i).into(), text(a, i + 1).into())) }
     }
     selectors::read(text(a, 1), &spaces, flag(a, 2), flag(a, 3)).map_or(V::Null, |l| V::String(l.text().into()))

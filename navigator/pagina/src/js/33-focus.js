@@ -166,6 +166,84 @@ function shownText(r) {
     },
   });
 }
+/** What is selected, as text: in no standard, so as the other browsers do it (seen on pages of ours, `tools/scene/liste/text.html`). Unlike
+ *  `innerText`, a line ends where a block ends, and one more after a paragraph; what floats is no line of its own. */
+function chosenText(r) {
+  let top = r.sc;
+  while (top !== null && (hKind(top) !== ELEMENT || !(top === r.ec || hContains(top, r.ec)))) top = hParent(top);
+  if (top === null) { const e = S(wrap(hKind(r.sc) === DOCUMENT ? r.sc : hOwner(r.sc))).self.documentElement; if (e === null) return null; top = S(e).id; }
+  for (let x = top; x !== null && hKind(x) === ELEMENT; x = hParent(x)) {
+    if (displayOf(x) === 'none') return null;
+    const up = hParent(x);
+    if (up !== null && hName(up)[0] === HTML && (hName(up)[2] === 'select' || (hName(up)[2] === 'details' && hAttr(up, 'open') === null && hName(x)[2] !== 'summary'))) return '';
+  }
+  // (From the beginning of the block: whether a space is seen depends on what stands before it.)
+  while (/^(?:inline|contents|ruby)/.test(displayOf(top)) && hParent(top) !== null && hKind(hParent(top)) === ELEMENT) top = hParent(top);
+  // `inText`: it begins in a text that is seen, not only between two blocks.
+  let out = '', last = '', any = false, inText = false, gap = null, fresh = true, kept = 0, endSeen = false;
+  const put = (c) => { out += c; last = c[c.length - 1]; any = true; };
+  const letter = (c, inside) => { if (inside) { put(c); kept = out.length; } };
+  const breaks = () => { gap = null; fresh = true; };
+  const flush = () => { if (gap !== null) letter(' ', gap); gap = null; };
+  /** Before something that has a line of its own: nothing is needed at the beginning of a line. */
+  const mark = (c) => { if (last !== '\n' && (any || inText)) put(c); };
+  const begun = (id) => { const p = hParent(id), i = hIndex(id); return comparePoints(p, i, r.sc, r.so) !== -1 && comparePoints(p, i, r.ec, r.eo) === -1; };
+  const text = (id, at) => {
+    const raw = hData(id), end = raw.length, after = comparePoints(id, end, r.sc, r.so), before = comparePoints(id, 0, r.ec, r.eo);
+    const from = id === r.sc ? r.so : after === 1 ? 0 : end, to = id === r.ec ? r.eo : before === -1 ? end : 0;
+    if (id === r.ec) endSeen = true;
+    const up = at.change === 'uppercase' ? raw.toUpperCase() : at.change === 'lowercase' ? raw.toLowerCase() : at.change === 'capitalize' ? raw.replace(/(^|[^\p{L}\p{N}'’])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()) : raw, t = up.length === end ? up : raw;
+    const shown = at.seen && at.pick && from < to, all = /^(?:pre|pre-wrap|break-spaces)$/.test(at.ws), lines = all || at.ws === 'pre-line';
+    const there = at.seen && (id === r.sc || (after === 1 && before === -1)) && (all ? end > 0 : /[^ \t\n\r\f]/.test(raw));
+    if (id === r.sc) inText = there || !fresh;
+    if (all) { if (end) { flush(); if (shown) letter(t.slice(from, to), true); fresh = t[end - 1] === '\n'; } return; }
+    for (const m of t.matchAll(/[ \t\n\r\f]+|[^ \t\n\r\f]+/g)) {
+      const i = m.index, z = i + m[0].length;
+      if (!/[ \t\n\r\f]/.test(m[0][0])) { flush(); fresh = false; if (shown) { const a = Math.max(i, from), b = Math.min(z, to); if (a < b) letter(t.slice(a, b), true); } continue; }
+      if (lines && m[0].includes('\n')) { gap = null; fresh = true; for (let k = i; k < z; k++) if (t[k] === '\n') letter('\n', shown && k >= from && k < to); continue; }
+      // (A space is seen only between two things of the same line: when the next one comes.)
+      if (!fresh && gap === null) gap = shown && i >= from && i < to;
+    }
+  };
+  const walk = (id) => {
+    for (const c of hChildren(id)) {
+      // (A space at the end is seen only if something comes after it.)
+      if (gap === null && comparePoints(hParent(c), hIndex(c), r.ec, r.eo) !== -1) return;
+      const kind = hKind(c);
+      if (kind === TEXT || kind === CDATA) text(c, at.at(-1)); else if (kind === ELEMENT) element(c);
+    }
+  };
+  const at = [], enter = (id) => at.push({ ws: whiteSpace(id), change: hStyle(id, 'text-transform') ?? '', seen: !/^(?:hidden|collapse)$/.test(hStyle(id, 'visibility') ?? ''), pick: hStyle(id, 'user-select') !== 'none' && !maybeInert(S(wrap(id))) });
+  const element = (id) => {
+    const display = displayOf(id), [ns, , n] = hName(id), html = ns === HTML;
+    if (display === 'none' && hContains(id, r.sc)) inText = !fresh;
+    if (display === 'none' || (html && (n === 'noscript' || (hParent(id) !== null && n !== 'summary' && hName(hParent(id))[2] === 'details' && hAttr(hParent(id), 'open') === null)))) return;
+    if (html && n === 'br') { gap = null; if (begun(id) && at.at(-1).seen) { kept = out.length; put('\n'); } fresh = true; return; }
+    if (display === 'contents') { enter(id); walk(id); at.pop(); return; }
+    const out_ = /^(?:absolute|fixed)$/.test(hStyle(id, 'position') ?? '') || /^(?:left|right)$/.test(hStyle(id, 'float') ?? ''), inRow = /^(?:inline-)?(?:flex|grid)$/.test(displayOf(hParent(id)));
+    const cell = display === 'table-cell', row = display === 'table-row', small = /^inline-/.test(display) && !inRow, hole = html && (REPLACED.has(n) || n === 'select');
+    const block = !out_ && !cell && (row || (inRow && display !== 'none') || /^(?:block|flex|grid|table|list-item|flow-root|table-caption)$/.test(display) || (ns === SVG && n === 'text'));
+    const was = out_ ? [gap, fresh] : null;
+    if (small || (hole && !block)) flush();
+    if (block || cell || small || out_) breaks();
+    if (begun(id)) { if (cell) { if (cellBefore(id)) mark('\t'); } else if (block) mark('\n'); }
+    if (hole) { if (begun(id)) { last = ''; any = true; } } else { enter(id); walk(id); at.pop(); }
+    const left = id !== r.ec && !hContains(id, r.ec) && comparePoints(hParent(id), hIndex(id), r.ec, r.eo) === -1 && comparePoints(hParent(id), hIndex(id) + 1, r.sc, r.so) === 1;
+    if (block && left && any && hFirst(id) !== null) { if (last !== '\n') put('\n'); if (html && n === 'p' && wide(id)) put('\n'); }
+    if (block || cell) breaks(); else if (small || hole) { gap = null; fresh = false; }
+    if (was !== null) [gap, fresh] = was;
+  };
+  /** Is the place under a paragraph big enough to look like an empty line? */
+  const wide = (id) => { const v = hStyle(id, 'margin-bottom'); return v === null || v === '' || parseFloat(v) * 2 >= (parseFloat(hStyle(id, 'font-size')) || 16); };
+  const cellBefore = (id) => {
+    for (let x = hPrev(id); x !== null; x = hPrev(x)) if (hKind(x) === ELEMENT && displayOf(x) === 'table-cell') return true;
+    for (let up = hParent(id); up !== null && /^table-/.test(displayOf(up)); up = hParent(up)) for (let x = hPrev(up); x !== null; x = hPrev(x)) if (hKind(x) === ELEMENT && /^table-(?:row|header-group|footer-group)/.test(displayOf(x))) return true;
+    return false;
+  };
+  enter(top); walk(top);
+  // (An end that is no place in a seen text is after the last letter before it.)
+  return endSeen ? out : out.slice(0, kept);
+}
 /** `window.find`: the next place with this text, which is selected. In every other browser, though in no standard. */
 let foundAt = null;
 function findText(text, matchCase, back, around) {

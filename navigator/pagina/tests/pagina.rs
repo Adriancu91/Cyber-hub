@@ -3344,7 +3344,7 @@ fn selectors_are_whole() {
             m.append(b); console.log(document.activeElement === document.body);
         </script>");
         let l = lines(&mut p);
-        assert_eq!(l, ["DIV > .a ~ #b | :not(*) | [a=\"b\" i] | :nth-child(-n+3 of .x, .y) | :is(.a, 12, ) | a::before | SyntaxError | SyntaxError | ::part(a b):focus | |a [b] | :host(:is(.a .b)) | SyntaxError | :heading(1, 2) | .foo-*",
+        assert_eq!(l, ["div > .a ~ #b | :not(*) | [a=\"b\" i] | :nth-child(-n+3 of .x, .y) | :is(.a, 12, ) | a::before | SyntaxError | SyntaxError | ::part(a b):focus | |a [b] | :host(:is(.a .b)) | SyntaxError | :heading(1, 2) | .foo-*",
             "true,false,false,false,false,false", "true true true false", "true true false false true", "true false", "true"]);
     });
 }
@@ -3365,5 +3365,18 @@ fn pointers_know_where_they_are() {
         p.pen(None);
         p.key(true, "Tab", "Tab");
         assert_eq!(lines(&mut p), ["true pen 0.75 30", "true", "c true"]);
+    });
+}
+
+/// Words one by one, as the other browsers count them; what is selected, as text; rows of boxes are lines of their own.
+#[test]
+fn words_and_what_is_chosen() {
+    run(|| {
+        let mut p = open("<p id=p>foo.bar 5,09 don't 12:20, (x)</p><ul id=u><li>unu <li><p>doi</p><li>trei</ul><table id=t><tr><td>a<td>b<tr><td>c</table><script>
+            const s = getSelection(), t = p.firstChild, stops = (dir, from) => { s.collapse(t, from); const l = []; for (let i = 0; i < 20; i++) { const a = s.focusOffset; s.modify('move', dir, 'word'); if (s.focusNode !== t || s.focusOffset === a) break; l.push(s.focusOffset); } return l.join(); };
+            console.log(stops('forward', 0)); console.log(stops('backward', t.length));
+            s.selectAllChildren(u); console.log(JSON.stringify(s.toString())); s.selectAllChildren(document.getElementById('t')); console.log(JSON.stringify(s.toString()));
+        </script>");
+        assert_eq!(lines(&mut p), ["3,4,7,12,18,21,22,24,25,27,28,29", "28,27,26,24,22,21,19,13,8,4,3,0", "\"unu\\ndoi\\n\\ntrei\"", "\"a\\tb\\nc\""]);
     });
 }

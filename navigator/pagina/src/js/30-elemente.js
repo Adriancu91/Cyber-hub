@@ -887,7 +887,13 @@ function seenText(s, only = null) {
   // Without a place on the screen: all its text.
   if (only === null) {
     if (!connected(s)) return hText(s.id);
-    for (let x = s.id; x !== null && hKind(x) === ELEMENT; x = hParent(x)) if (displayOf(x) === 'none') return hText(s.id);
+    for (let x = s.id; x !== null && hKind(x) === ELEMENT; x = hParent(x)) {
+      if (displayOf(x) === 'none') return hText(s.id);
+      // (In a closed `<details>` everything but its title is there, and not shown.)
+      const up = hParent(x);
+      if (up !== null && hName(up)[2] === 'details' && hName(up)[0] === HTML && hAttr(up, 'open') === null && elementChildren(up).find((c) => hName(c)[2] === 'summary') !== x) return '';
+    }
+    if (s.local === 'details' && s.ns === HTML && hAttr(s.id, 'open') === null) { const first = elementChildren(s.id).find((c) => hName(c)[2] === 'summary'); return first === undefined ? '' : seenText(S(wrap(first))); }
   }
   // Pieces of text, and numbers: that many line ends are needed there.
   const out = [];

@@ -23,7 +23,7 @@ S(win).api.tellMotion = (s, kind, name, elapsed, pseudo, animation = null) => {
 if (!frame) {
   hOn('cssMotion', (el, kind, name, elapsed, pseudo) => { const s = S(wrap(el)), w = docState(s).view; if (w && !S(w).dead && /^(?:transition(?:run|start|end|cancel)|animation(?:start|iteration|end|cancel))$/.test(kind)) S(w).api.tellMotion(s, kind, name, elapsed, pseudo); });
   // Just before a frame is drawn.
-  hOn('settle', () => { if (!X.motionless) for (const w of [...X.windows]) if (!S(w).dead) S(w).api.styleMoves?.(); });
+  hOn('settle', () => { if (X.focusCount) focusUnshown(); if (!X.motionless) for (const w of [...X.windows]) if (!S(w).dead) S(w).api.styleMoves?.(); });
 }
 
 function makeMotionKit() {

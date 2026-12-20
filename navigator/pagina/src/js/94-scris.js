@@ -91,6 +91,9 @@ const BLOCK_NAMES = new Set(('address article aside blockquote body center dd de
 const isBlock = (id) => hKind(id) === ELEMENT && hName(id)[0] === HTML && BLOCK_NAMES.has(hName(id)[2]);
 const CELLS = new Set(['td', 'th', 'caption']);
 const blockAround = (host, id) => { for (let n = id; n !== null; n = hParent(n)) if (n === host.id || isBlock(n)) return n; return host.id; };
+/** The same by how it is shown: what is put in a row or in a table of boxes is a block too, whatever its name. */
+const shownBlock = (host, id) => { for (let n = id; n !== null; n = hParent(n)) { if (n === host.id) return n; if (hKind(n) !== ELEMENT) continue; const up = hParent(n); if (/^(?:block|flex|grid|table|list-item|flow-root|table-c)/.test(displayOf(n)) || (up !== null && hKind(up) === ELEMENT && /^(?:inline-)?(?:flex|grid)$/.test(displayOf(up)))) return n; } return host.id; };
+const around = (e, id) => (e.seen ? shownBlock : blockAround)(e.host, id);
 const nameOf = (id) => (hKind(id) === ELEMENT ? hName(id)[2] : '');
 const indexOf_ = (id) => { let i = 0; for (let n = hPrev(id); n !== null; n = hPrev(n)) i++; return i; };
 const newTag = (e, name) => S(htmlElementLike(e.host.self, name));
@@ -250,7 +253,7 @@ function nextBit(e, back, word) {
   }
   const l = leafFrom(e.host, n, i, back);
   if (l === null) return null;
-  const here = blockAround(e.host, n), there = blockAround(e.host, l);
+  const here = around(e, n), there = around(e, l);
   if (here !== there) {
     const end = isText(l) ? [l, back ? hData(l).length : 0] : [hParent(l), indexOf_(l) + (back ? 1 : 0)];
     return back ? newRange(end[0], end[1], n, i) : newRange(n, i, end[0], end[1]);
@@ -262,15 +265,21 @@ function nextBit(e, back, word) {
   if (!back && nameOf(l) === 'br' && leafAfterInBlock(e, l) === null) { const next = leafAfter(e.host, l, false); if (next === null) return null; return newRange(n, i, isText(next) ? next : hParent(next), isText(next) ? 0 : indexOf_(next)); }
   return newRange(p, at, p, at + 1);
 }
+const WORDS = (() => {
+  const one = String.raw`(?:(?:[\p{L}\p{N}\p{M}_]|(?<=\p{L})['\u2019](?=\p{L})|(?<=\p{N})[.,](?=\p{N}))+|(?:(?!(?<=\p{L})['\u2019](?=\p{L})|(?<=\p{N})[.,](?=\p{N}))[^\p{L}\p{N}\p{M}_\s])+)`, r = (t) => new RegExp(t, 'u');
+  return { on: r(String.raw`^\s*${one}|^\s+`), back: r(String.raw`${one}\s*$|\s+$`), pre: r(String.raw`^[^\S\n]*(?:\n|${one})|^[^\S\n]+`), preBack: r(String.raw`(?<=\n|^)[^\S\n]+$|${one}[^\S\n]*$|\n$|\s+$`) };
+})();
 /** The word before (or after) a place in a text, also when it is written in several pieces (`wo<b>rld</b>`). */
 function wordBit(e, back, n, i) {
-  const block = blockAround(e.host, n), t = hData(n), list = [[n, back ? t.slice(0, i) : t.slice(i)]];
+  const block = around(e, n), t = hData(n), list = [[n, back ? t.slice(0, i) : t.slice(i)]];
   let all = list[0][1];
-  const find = () => (back ? /(?:[^ \t\n\r\f\u00a0]+[ \t\n\r\f\u00a0]*|[ \t\n\r\f\u00a0]+)$/ : /^(?:[ \t\n\r\f\u00a0]*[^ \t\n\r\f\u00a0]+|[ \t\n\r\f\u00a0]+)/).exec(all)?.[0].length ?? 1;
+  // (Letters and digits are a word, also with `'` between letters and `.` or `,` between digits; what stands between words, one after another, is a step of its own.)
+  const pre = /^(?:pre|break)/.test(whiteSpace(hParent(n))), rule = pre ? (back ? WORDS.preBack : WORDS.pre) : back ? WORDS.back : WORDS.on;
+  const find = () => rule.exec(all)?.[0].length ?? 1;
   // (As long as it reaches the end of what is known, more is looked at.)
   for (let l = n; find() >= all.length; ) {
     l = leafAfter(e.host, l, back);
-    if (l === null || !isText(l) || blockAround(e.host, l) !== block) break;
+    if (l === null || !isText(l) || around(e, l) !== block) break;
     list.push([l, hData(l)]); all = back ? hData(l) + all : all + hData(l);
   }
   let k = find(), at = [n, i];
@@ -729,7 +738,7 @@ function lineStep(e, n, i, back, over) {
 }
 /** Moves one end of a point in the page: { n, i } one step further. */
 function stepPoint(top, n, i, back, unit) {
-  const e = { host: top, range: R(newRange(n, i, n, i)) };
+  const e = { host: top, range: R(newRange(n, i, n, i)), seen: true };
   if (unit === 'lineboundary' || unit === 'line') { const p = lineStep(e, n, i, back, unit === 'line'); if (p !== null) return p; }
   if (unit.endsWith('boundary')) { const b = unit === 'documentboundary' ? top.id : blockAround(top, n), l = endLeaf(b, !back); return l === null ? [b, back ? 0 : hChildCount(b)] : isText(l) ? [l, back ? 0 : hData(l).length] : [hParent(l), indexOf_(l) + (back ? 0 : 1)]; }
   if (unit === 'line' || unit === 'paragraph') { for (let l = leafFrom(top, n, i, back), b = blockAround(top, n); l !== null; l = leafAfter(top, l, back)) if (blockAround(top, l) !== b) return isText(l) ? [l, Math.min(i, hData(l).length)] : [hParent(l), indexOf_(l)]; return [n, i]; }

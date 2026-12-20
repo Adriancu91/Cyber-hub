@@ -354,6 +354,13 @@ function focusMayGo() {
     hFocus(null, false);
   }, 4, false, []));
 }
+/** Before the page is drawn: what a style has taken off the screen does not keep the keys (HTML, "focus fixup"). */
+function focusUnshown() {
+  const d = X.focused, a = d?.active;
+  if (!a || a.k !== ELEMENT || X.shownAt === X.version || !connected(a) || a.focusHere === true) return;
+  X.shownAt = X.version;
+  for (let x = a.id; x !== null && hKind(x) === ELEMENT; x = hParent(x)) if (hStyle(x, 'display') === 'none' && !(x === a.id && a.local === 'area')) { d.active = null; d.lastAt = a; hFocus(null, false); return; }
+}
 /** Not shown because of a closed dialog or popover, or of `hidden`. */
 function hiddenNow(s) {
   for (let x = s; x; x = shownParent(x)) if (x.k === ELEMENT && x.ns === HTML && (hAttr(x.id, 'hidden') !== null || (popoverType(x) !== null && !x.pop) || (x.local === 'dialog' && hAttr(x.id, 'open') === null))) return true;

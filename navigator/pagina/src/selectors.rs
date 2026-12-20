@@ -52,6 +52,8 @@ pub(crate) enum Ns {
 pub struct Namespaces {
     pub default: Option<String>,
     pub named: Vec<(String, String)>,
+    /// Of a page in HTML: names of elements and attributes are written back in small letters.
+    pub small: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -119,7 +121,7 @@ pub(crate) enum Simple {
 
 /// Pseudo-classes that are known and never true here: they depend on what this engine does not have.
 const QUIET: &[&str] = &[
-    "target-within", "visited", "autofill", "-webkit-autofill", "-webkit-drag", "buffering", "stalled", "current", "past", "future", "local-link", "active-view-transition", "xr-overlay",
+    "visited", "autofill", "-webkit-autofill", "-webkit-drag", "buffering", "stalled", "current", "past", "future", "window-inactive", "active-view-transition", "xr-overlay",
     "target-current", "target-before", "target-after", "interest-source", "interest-target",
 ];
 /// After a scrollbar's parts.
@@ -189,7 +191,8 @@ pub fn read(text: &str, spaces: &Namespaces, nested: bool, strict: bool) -> Resu
     let s = text.replace("\r\n", "\n").chars().map(|c| if c == '\0' { '\u{fffd}' } else { c }).collect();
     let mut p = Parser { s, i: 0, depth: 0, in_has: false, single: false, ends: true, after: After::Element, strict, spaces };
     let l = p.list(if nested { Lead::Nested } else { Lead::No }, false, false)?;
-    if p.i < p.s.len() { Err(()) } else { Ok(l) }
+    // (`CSS.supports` asks about one selector, whole.)
+    if p.i < p.s.len() || (strict && l.0.len() != 1) { Err(()) } else { Ok(l) }
 }
 
 /// May a selector begin with a combinator?
@@ -571,6 +574,9 @@ impl Parser<'_> {
         if text.is_empty() { Err(()) } else { Ok((out, tail, text, typed)) }
     }
 
+    fn name_text(&self, name: &str) -> String {
+        if self.spaces.small { ident_text(&name.to_ascii_lowercase()) } else { ident_text(name) }
+    }
     fn space(&self, name: &str) -> Res<Ns> {
         self.spaces.named.iter().rev().find(|x| x.0 == name).map(|x| if x.1.is_empty() { Ns::None } else { Ns::Uri(x.1.clone()) }).ok_or(())
     }
@@ -595,7 +601,7 @@ impl Parser<'_> {
         } else if self.ident_ahead() {
             let n = self.name();
             if !bar(self) {
-                let t = ident_text(&n);
+                let t = self.name_text(&n);
                 return Ok(Some((Simple::Type(plain(self), n), t)));
             }
             self.i += 1;
@@ -607,7 +613,7 @@ impl Parser<'_> {
             return Ok(Some((Simple::Universal(ns), format!("{text}*"))));
         }
         let n = self.ident()?;
-        let t = format!("{text}{}", ident_text(&n));
+        let t = format!("{text}{}", self.name_text(&n));
         Ok(Some((Simple::Type(ns, n), t)))
     }
 
@@ -635,9 +641,9 @@ impl Parser<'_> {
             text.push_str(&format!("{}|", ident_text(&name)));
             name = self.ident()?;
         }
-        text.push_str(&ident_text(&name));
+        text.push_str(&self.name_text(&name));
         self.ws();
-        if self.eat(']') || self.i >= self.s.len() {
+        if self.eat(']') || (self.i >= self.s.len() && !self.strict) {
             return Ok((Simple::Attr { ns, name, op: AttrOp::Exists, value: String::new(), case: None }, text + "]"));
         }
         let op = match self.peek(0) {
@@ -671,7 +677,7 @@ impl Parser<'_> {
             text.push_str(if case == Some(true) { " s" } else { " i" });
             self.ws();
         }
-        if self.eat(']') || self.i >= self.s.len() { Ok((Simple::Attr { ns, name, op, value, case }, text + "]")) } else { Err(()) }
+        if self.eat(']') || (self.i >= self.s.len() && !self.strict) { Ok((Simple::Attr { ns, name, op, value, case }, text + "]")) } else { Err(()) }
     }
 
     /// After `::` (or the `:` of one of the four old ones).
@@ -777,7 +783,7 @@ impl Parser<'_> {
             After::Slotted => false,
             After::Scrollbar => BY_USER.contains(&n) || OF_SCROLLBARS.contains(&n),
             After::Transition => BY_USER.contains(&n) || n == "only-child",
-            After::Made => BY_USER.contains(&n) || matches!(n, "target-current" | "target-before" | "target-after" | "current" | "enabled" | "disabled"),
+            After::Made => BY_USER.contains(&n) || matches!(n, "target-current" | "target-before" | "target-after" | "current" | "enabled" | "disabled" | "window-inactive"),
         };
         if !fine || (logical && self.after == After::Slotted) {
             return Err(());
@@ -1306,11 +1312,16 @@ fn disabled<P: Pagina + ?Sized>(p: &P, el: Node) -> Option<bool> {
     }
     let name = p.local_name(el);
     if name == "option" {
+        let mut grouped = false;
         let mut up = parent_el(p, el);
         while let Some(x) = up {
             let n = p.local_name(x);
-            if n == "optgroup" && attr(p, x, "disabled").is_some() {
-                return Some(true);
+            // (Only the group in which it stands counts, not one around that.)
+            if n == "optgroup" {
+                if !grouped && attr(p, x, "disabled").is_some() {
+                    return Some(true);
+                }
+                grouped = true;
             }
             if n == "select" {
                 return disabled(p, x);
@@ -1501,7 +1512,7 @@ impl Simple {
                         && attr(p, el, "type").is_some_and(|t| {
                             matches!(t.to_ascii_lowercase().as_str(), "button" | "checkbox" | "color" | "file" | "hidden" | "image" | "radio" | "range" | "reset" | "submit")
                         }));
-                (editable || field) == *want
+                p.namespace(el) == HTML_NS && (editable || field) == *want
             }
             Simple::Required(want) => {
                 p.namespace(el) == HTML_NS && matches!(p.local_name(el), "input" | "select" | "textarea") && attr(p, el, "required").is_some() == *want

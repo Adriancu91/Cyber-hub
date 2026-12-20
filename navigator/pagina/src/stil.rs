@@ -971,6 +971,17 @@ pub(crate) fn initial<P: Pagina>(p: &P, el: Node, property: &str) -> Option<Stri
             "pointer-events" => "auto",
             "stop-color" | "flood-color" => "rgb(0, 0, 0)",
             "lighting-color" => "rgb(255, 255, 255)",
+            // (HTML 15.3: the places around paragraphs, titles and lists.)
+            "margin-top" | "margin-bottom" if p.namespace(el) == HTML_NS => match name {
+                "p" | "dl" | "ul" | "ol" | "menu" | "blockquote" | "figure" | "pre" | "h4" => "16px",
+                "h1" => "21.44px",
+                "h2" => "19.92px",
+                "h3" => "18.72px",
+                "h5" => "22.1776px",
+                "h6" => "24.9776px",
+                "body" => "8px",
+                _ => "0px",
+            },
             _ if property.starts_with("margin-") || property.starts_with("padding-") => "0px",
             _ => return None,
         }
