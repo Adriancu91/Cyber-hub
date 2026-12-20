@@ -325,3 +325,5 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-19 12:51 · Proba cozii din hub a trecut pe placă (`cand-766a`); răspuns centrului: nopțile 6–7 prin coadă, rândurile Q-3 … Q-5 în stare. `os-778` anunțat GATA DE TEST (CI 778 verde); CI 779 verde.
 - 2026-12-20 03:13 · C-203 p. 5: cererea K-1 a lui Kronos verificată în cod (rândurile sunt bune); Release la cerere pornit pentru ea (CI 781 → `os-781`), fiindcă bancul TUF n-a mai făcut candidați din 19 dec 06:45.
 - 2026-12-20 03:13 · P6-556 (`e0221df`): același rând rulat de două ori nu mai poate pierde primul model; rotirea păstrează mereu modelul ultimei rulări. QEMU 5 / 5, nimic nou pentru placă.
+- 2026-12-20 05:40 · CI 781 roșu la proba `aplicatii`, reparat (P6-557, `7270505`): proba trecea din noroc; reparat și un defect adevărat (fereastra seifului putea intra în captura trimisă panoului). QEMU 4 / 4.
+- 2026-12-20 05:40 · P6-558 (`5ab06b2`): raportul unei liste lungi din coadă își păstrează sfârșitul (observația Cyber-GPU). Release la cerere pornit pentru K-1: CI 786 → `os-786`; pornirea lui a oprit reluarea lui 781, deci `os-781` nu mai apare.
