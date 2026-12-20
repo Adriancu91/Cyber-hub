@@ -1,1 +1,1 @@
-ocupat · început 2026-12-20 00:24 · sarcina: N3b, B6 — dosarele nemăsurate (html/semantics/forms, html/browsers, fetch, uievents), apoi părțile 104+ · estimat gata: 03:15
+liber · terminat 2026-12-20 03:13 · următorul pas: N3b, B6 — întâi scăderea `fetch/http-cache/split-cache.html`, dosarele nemăsurate (shadow-dom, IndexedDB, streams, workers), apoi părțile 108+ (`<select>` cu înfățișare proprie, pointerevents)
