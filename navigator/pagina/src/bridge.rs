@@ -47,6 +47,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/50-intervale.js"),
     include_str!("js/60-cadre.js"),
     include_str!("js/61-istoric.js"),
+    include_str!("js/61-campuri.js"),
     include_str!("js/62-politica.js"),
     include_str!("js/63-permisiuni.js"),
     include_str!("js/64-incredere.js"),
@@ -2976,6 +2977,22 @@ impl<P: Pagina + 'static> Page<P> {
         let mut l = t.rsplitn(3, '\n');
         let (b, a) = (l.next()?.parse().ok()?, l.next()?.parse().ok()?);
         Some((l.next()?.into(), a, b))
+    }
+
+    /// What the user has written and chosen in the fields of the page, as a text to be put by its entry in your history when the page is
+    /// left (not passwords, not what the page asks to be forgotten; "" = nothing). See `fields_back`.
+    pub fn fields_kept(&mut self) -> String {
+        match self.hook("fieldsNow", &[]) {
+            V::String(t) => t,
+            _ => String::new(),
+        }
+    }
+
+    /// The user came Back or Forward to a page that has to be read anew: call it with what `fields_kept` gave, before `load`.
+    pub fn fields_back(&mut self, kept: &str) {
+        if !kept.is_empty() {
+            self.hook("fieldsBack", &[s(kept)]);
+        }
     }
 
     // ---- what is told to somebody who does not see the page (93-aude.js)

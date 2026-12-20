@@ -5,7 +5,7 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 
 ## Ultima măsurătoare
 2026-12-20 · **48 954 / 48 974 = 100,0 %** · language 23 959 / 23 979 (99,9 %) · built-ins 23 909 / 23 909 (100,0 %) · annexB 1 086 / 1 086 (100,0 %)
-(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou în sesiunea 32, după ce textele erorilor au fost schimbate; măsurătoarea întreagă ~5–7 min pe 2 nuclee)
+(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou în sesiunea 33, după reparația de la curățarea memoriei; măsurătoarea întreagă ~5–7 min pe 2 nuclee)
 (ce lipsește, 20 de teste: toate cer decoratorii `@nume`, o propunere care nu e în standard)
 Separat, nenumărat: `test/intl402/Temporal` 204 / 2 066 — cele picate cer `Intl` sau alte calendare; dintre cele care țin doar de fusuri pică unul, unde baza IANA 2026f spune altceva decât testul (`CST6CDT`).
 
@@ -124,3 +124,4 @@ Testul vechi de viteză (`--example viteza`, fixat la J4): 1 342 → ≈ 600–8
 | 2026-12-19 | N3b: B6, părțile 95–99 (cadrele altor site-uri despărțite și `requestStorageAccess`, intrarea cu un cont din altă parte, hărți / PDF / tabele / jocuri față de Chromium); în motor: funcțiile `Math` și `**` scrise din nou, cu ultima cifră corectă (`src/exact.rs`) — sesiunea 30 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-19 | N3b: B6, părțile 100–103 (aplicații întregi față de Chromium, nume și valori care lipseau, stilurile din foile adevărate); în motor: datele scrise altfel decât în standard (`src/date.rs`), funcțiile preludiului arătate ca ale navigatorului, mai multe obiecte `document.all`, `sort` și `Set.difference` cum le verifică core-js — sesiunea 31 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-20 | N3b: B6, părțile 104–107 (gesturile omului față de Chromium, datele scrise cu tastele, numele pe care le au toate navigatoarele, textele erorilor); în motor: erorile spun ce nu merge și unde (`o.a.b is not a function`, locul greșelii din JSON, drumul cercului), plus unealta `entered()` a preludiului — sesiunea 32 | 48 954 / 48 974 | 100,0 % |
+| 2026-12-20 | N3b: B6, părțile 108–111 (listele `<select>` desenate de pagină, `<selectedcontent>`, câmpurile care se întorc la Înapoi); în motor: un tărâm făcut chiar când se curăța memoria își pierdea argumentele (defect vechi, pe care test262 nu îl prinde), iar curățarea așteaptă acum și pornirea legăturii; căutat cu o copie care curăță la fiecare 89 de pași: test262 întreg trece la fel — sesiunea 33 | 48 954 / 48 974 | 100,0 % |

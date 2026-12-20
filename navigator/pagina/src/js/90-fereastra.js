@@ -848,6 +848,7 @@ function pageState(id, state) {
   X.version++;
   if (state === 'interactive') {
     bringFonts(d);
+    if (d.restored || d.fieldsBack) bringFields(d);
     if (d.restored) findTarget(d); else showTarget(d);
     const time = (name) => { if (w && !S(w).dead) S(w).api.time(name); };
     time('domInteractive');
@@ -960,6 +961,8 @@ if (!frame) {
   // A module that still waits for something (`await`): a late error is reported like an early one.
   on('moduleWaits', (p, w) => { rApply(then, p, [undefined, (e) => { if (!S(w).dead) reportException(e, w); }]); });
   on('error', (message, value, known, id) => reportException(known ? value : new SyntaxError(message.replace(/^SyntaxError: /, '')), (id === null ? null : docState(S(wrap(id))).view) ?? X.workerStarting ?? win));
+  on('fieldsNow', () => { const l = fieldsNow(S(document)); return l.length && !S(document).noStore ? JSON.stringify(l) : ''; });
+  on('fieldsBack', (t) => { try { S(document).fieldsBack = JSON.parse(t); } catch { /* not ours */ } });
   on('runTimer', runTimer);
   on('nextTimer', () => { const t = nextTimer(); return t === null ? null : Math.max(0, t.at - hNow()); });
   on('state', pageState);

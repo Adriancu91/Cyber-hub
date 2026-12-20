@@ -434,6 +434,7 @@ function unloadWindow(w, stays = false) {
   try { unloadSteps(w, s, stays); } finally { leaving.leaves--; }
 }
 function unloadSteps(w, s, stays) {
+  if (!stays && !s.worker) keepFields(w);
   for (const f of childFrames(S(s.api.document))) unloadWindow(f.frame, stays);
   const d = s.api.document, event = (name, type, init, target, ...over) => { if (s.dead) return; X.leaves = (X.leaves ?? 0) + 1; try { dispatch(S(target), target, s.api.event(name, type, init), ...over); } finally { X.leaves--; } };
   // (Told only to who listens: it was drawn for the last time.)

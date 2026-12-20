@@ -134,3 +134,5 @@ Aceleași reguli ca la motor (`navigator/CLAUDE.md` §3): scriem după standarde
 | 2026-12-20 | `src/js/94-priviri.js`, `94-voce.js` | CSS View Transitions 1 și 2, Web Speech API, Device Orientation and Motion | W3C | regulile |
 | 2026-12-20 | lista numelor din `tools/scene/nume-mdn.mjs` | `@mdn/browser-compat-data` 8.1.14, de pe npm | CC0 | nimic în hub: doar citit, ca să știm ce lipsește |
 | 2026-12-20 | textele erorilor (`src/js/00-baza.js` și celelalte, `js/src/`) | comportamentul văzut al lui Chromium la aceleași greșeli (`tools/scene/liste/erori.html`) | — | textele scurte după care se iau bibliotecile; niciun cod |
+| 2026-12-20 | `src/js/31-oglinda.js` (`<selectedcontent>`), `95-lista.js` (listele cu `appearance: base-select`), regulile lui `:disabled` la rânduri | WHATWG HTML 4.10.7, 4.10.10, 4.10.16, 15.5.16 (textul `source` din depozitul `whatwg/html`, citit în sesiune); tastele, din testele WPT | CC BY 4.0 | algoritmii; codul e scris de noi |
+| 2026-12-20 | `src/js/61-campuri.js` (câmpurile care se întorc cu pagina) | WHATWG HTML 7.4.6.2 („restore persisted state”); ce se ține și ce nu, după obiceiul știut al navigatoarelor | CC BY 4.0 | ideea |

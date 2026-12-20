@@ -19,6 +19,7 @@ fn load(url: &str) -> Option<Resource> {
     let body = match url {
         "https://exemplu.ro/a.js" => "console.log('a.js', document.currentScript.src)",
         "https://exemplu.ro/cadru.html" => "<p id=p>cadru<script>parent.postMessage([1, {x: 2}], '*')</script>",
+        "https://exemplu.ro/campuri.html" => "<input name=a><input name=n autocomplete=off><textarea name=b></textarea><input type=password name=p><input type=checkbox name=c checked><select name=s><option>1<option>2</select>",
         "https://alt.ro/cadru.html" => "<script>try { parent.document } catch (e) { parent.postMessage(e.name, '*') }</script>",
         _ => return None,
     };
@@ -1935,6 +1936,28 @@ fn windows_kept_apart() {
         assert_eq!(l, ["/probat true nume https://exemplu.ro", "false 0 object"], "only tried out: nothing changes");
         assert_eq!(asked.iter().filter(|u| u.ends_with("/rapoarte")).count(), 2, "the navigation, then the use of the window: {asked:?}");
     });
+}
+
+/// What was written in a form is there again when the user comes Back to a page that had to be read anew; a password is not.
+#[test]
+fn fields_come_back_with_the_page() {
+    let mut p = open("<iframe id=f src=campuri.html></iframe><script>let k = 0; const all = () => [...f.contentDocument.querySelectorAll('input, textarea, select')]; f.onload = () => { k++;\
+        if (k === 1) { const [a, n, b, p, c, s] = all(); a.value = 'unu'; n.value = 'nu'; b.value = 'doi\\nrânduri'; p.value = 'secret'; c.checked = false; s.value = '2'; f.contentWindow.location = 'cadru.html'; }\
+        else if (k === 2) setTimeout(() => history.back()); else console.log(JSON.stringify(all().map((x) => x.type === 'checkbox' ? x.checked : x.value))); }</script>");
+    assert_eq!(lines(&mut p), ["[\"unu\",\"\",\"doi\\nrânduri\",\"\",false,\"2\"]"]);
+    // The same for the page itself, kept by the host.
+    let html = "<input id=a><input id=p type=password><input id=c type=checkbox><script>addEventListener('DOMContentLoaded', () => console.log(a.value, p.value, c.checked))</script>";
+    let mut p = open(html);
+    p.run_script("a.value = 'trei'; p.value = 'secret'; c.checked = true", "t.js").unwrap();
+    let kept = p.fields_kept();
+    assert!(!kept.contains("secret"));
+    let mut tree = Arbore::new(true);
+    tree.world.now_ms = Some(now);
+    tree.open(html);
+    let mut p = Page::new(tree, Limits::default()).expect("the prelude runs");
+    p.fields_back(&kept);
+    p.load();
+    assert_eq!(lines(&mut p), ["trei  true"]);
 }
 
 /// `<selectedcontent>`: the button of a list shows what the chosen option holds.
