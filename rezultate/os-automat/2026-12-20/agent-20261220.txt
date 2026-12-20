@@ -537,3 +537,27 @@ Abateri: nicio eroare si niciun avertisment. Jurnalul nu arata inca pasii facuti
 
 **Altele:** reteaua e conectata (100 Mb/s) si nu sunt lucrari in asteptare. Testul nu s-a terminat inca.
 
+2026-12-20 10:47 tura 21
+**Ce ruleaza:** lista automata e la testul 4 din 5 (test pe placa video, 36446 pasi planificati, salvare la fiecare 2000). Calculatorul e pornit de aproximativ 43 de minute.
+
+**Cifre:** in jurnalul nou nu apar inca pasi facuti, viteza, pierderi sau temperatura. Jurnalul arata doar scrieri repetate in registrele placii video.
+
+**Memorie:** libera aproximativ 122 GiB, folosita aproximativ 5,2 GiB. Din rezerva interna sunt ocupati aproximativ 349 MiB din 4,8 GiB.
+
+**Retea:** conectata la 100 Mb/s, 2654 de pachete trimise si 4604 primite.
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Atentie insa: testul 4/5 e inca neterminat si nu raporteaza progres in aceste randuri. Nu exista nicio lucrare in /usb/lucrari.
+
+2026-12-20 10:57 tura 26
+**Acum ruleaza** lista automata, pasul 4 din 5: un test pe placa video, programat pentru 36.446 de pasi, cu loturi de 6 (raport in /usb/auto/raport-20261220-1004.txt).
+**Calculatorul** e pornit de circa 54 de minute. Memoria e aproape toata libera: circa 122 GiB liberi, circa 5,2 GiB folositi. Reteaua e conectata la 100 Mb/s.
+**Jurnalul** arata doar scrieri repetate in registrele placii video, toate de tip informativ, fara erori si fara avertismente.
+**Lipsesc din jurnal** cifrele de progres: pasul curent, viteza, pierderile si temperatura nu apar inca in randurile noi.
+In folderul de lucrari nu exista nicio lucrare.
+
+2026-12-20 11:08 tura 31
+Ruleaza lista automata, rularea 4 din 5: un test pe placa video care are ca tinta 36446 de pasi, in loturi de cate 6. Calculatorul e pornit de aproximativ 64 de minute.
+Jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura. Contine doar scrieri repetate in registrele placii video, la fiecare cateva sutimi de secunda, deci testul pare sa trimita lucru in bucla.
+Memoria e in regula: 125451 MiB libere si circa 5,2 GiB folosite. Reteaua e conectata la 100 Mb/s.
+Nu apar erori sau avertismente, testul fiind inca in desfasurare. Jurnalul repeta nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+
