@@ -185,3 +185,28 @@
 
 **Abateri:** nicio eroare. Placa raporteaza un motiv de incetinire (cod 0x4) care nu tine de temperatura.
 
+2026-12-20 03:39 tura 51
+**Acum ruleaza:** lista automata, testul 6 din 7 (test-placa pe placa video, setat pentru 72.819 pasi). Raportul se scrie in /usb/auto/raport-20261220-0154.txt. Calculatorul e pornit de aproximativ 8 ore si 10 minute.
+
+**Placa video:** 67 °C, nucleu la 1905 MHz, memorie la 9501 MHz, la putere maxima (P0). Incarcarea e 100 la nucleu si 70 la memorie.
+
+**Putere:** placa consuma in medie aproximativ 282 W, iar limita e 290 W, deci e aproape de limita. Placa raporteaza o incetinire (cod 0x4), dar aceasta nu e din cauza temperaturii.
+
+**Memoria calculatorului:** aproximativ 5,2 GB folositi si 125.443 MiB liberi. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. In randurile noi nu exista cifre despre pasii facuti, viteza sau pierderi.
+
+2026-12-20 03:49 tura 56
+**Ruleaza acum:** lista automata, la testul 6 din 7 (test pe placa video, 72.819 pasi planificati, lot de 6); raportul se scrie in /usb/auto/raport-20261220-0154.txt.
+**Calculatorul** e pornit de aproximativ 8 ore si 20 de minute. Memorie: 125.443 MiB libera, aproximativ 5,2 GiB folosita.
+**Reteaua** e conectata la 100 Mb/s (30.382 pachete trimise, 55.331 primite). Nu e nicio lucrare in /usb/lucrari.
+**Jurnalul** contine doar scrieri de rutina ale placii video, care se repeta la cateva sutimi de secunda. Nu apar erori sau avertismente.
+**Lipsesc din date** pasul curent, viteza, pierderile si temperatura, asa ca nu pot spune cat a avansat testul.
+
+2026-12-20 04:00 tura 61
+- **Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video cu **72819 pasi** programati (lot 6). Raportul se scrie in /usb/auto/raport-20261220-0154.txt.
+- **Cifre:** jurnalul nou nu arata pasi facuti, viteza, pierderi sau temperatura. Contin doar scrieri repetate in placa video, deci progresul testului nu se vede de aici.
+- **Memorie:** folosita circa 5,2 GB, libera circa 122 GB. Rezerva interna e plina pe jumatate (2,6 din 4,8 GB).
+- **Calculator:** pornit de aproximativ 8 ore si jumatate. Reteaua e conectata la 100 Mb/s. Nu e nicio lucrare in asteptare.
+- **Abateri:** nicio eroare sau avertisment. Ultimul rand din jurnal e cu circa 30 de secunde mai vechi decat ora curenta.
+
