@@ -2,13 +2,13 @@
  "sarcina": "S210",
  "rulare": "S210_A_t304_s1167",
  "stare": "ANTRENARE",
- "minut": 282.0,
+ "minut": 283.0,
  "minute_total": 304.0,
- "pas": 92839,
- "pierdere": 1.7807,
+ "pas": 93023,
+ "pierdere": 1.7713,
  "ctx": null,
  "memorie_mb": 6088,
  "temperatura_c": 65,
  "sfarsit_estimat": "00:04",
- "actualizat": "2026-12-20 23:42:14"
+ "actualizat": "2026-12-20 23:43:16"
 }
