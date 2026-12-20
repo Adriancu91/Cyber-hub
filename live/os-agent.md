@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-20 13:39 (ceasul OS-ului) · tura 19 · fara abateri noi
+**Actualizat:** 2026-12-20 13:41 (ceasul OS-ului) · tura 20 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-20 13:33; urmatorul la abatere sau la ~10 min)
 **Acum ruleaza:** lista automata, cu un singur pas: antrenarea Kronos cu modelul „ultimul-513”. Raportul se scrie in /usb/auto/raport-20261220-1301.txt.
@@ -15,7 +15,7 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 12921.99 s
+pornit de 13045.90 s
 $ mem
 memorie: libera 125183 MiB, folosita 5698152 KiB (heap 43119 / 4993476 KiB)
 $ lucrare stare
@@ -23,9 +23,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 15666, primite 25739
+  pachete trimise 15754, primite 25877
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x202d000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 0202d000, RDBAH 00000000, RDH 0000000b, RDT 0000000a, TDH 00000012, TDT 00000012 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 0202d000, RDBAH 00000000, RDH 00000015, RDT 00000014, TDH 0000000a, TDT 0000000a (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261220-1301.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
@@ -33,9 +33,9 @@ in lucru (/usb/auto/raport-20261220-1301.txt); ultimul rand pornit: [1/1] run kr
 
 ## Ultimele randuri importante din jurnal
 ```
-[12571.740] INFO  proces: firul 151 a iesit cu codul 0
-[12692.050] INFO  drepturi: gh-ia a cerut /usb/github.token
 [12692.450] INFO  proces: firul 152 a iesit cu codul 0
 [12812.760] INFO  drepturi: gh-ia a cerut /usb/github.token
 [12813.140] INFO  proces: firul 153 a iesit cu codul 0
+[12933.460] INFO  drepturi: gh-ia a cerut /usb/github.token
+[12933.870] INFO  proces: firul 154 a iesit cu codul 0
 ```
