@@ -1,18 +1,13 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-20 01:54 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-20 02:25 (ceasul OS-ului) · tura 16 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-20 01:54, acum)
-**Acum:** calculatorul e pornit de circa 6 ore si 25 de minute. Lista automata a terminat toate cele 7 sarcini, cu 0 refuzate, in circa 6 ore si 20 de minute. OS-ul a ramas pornit. Coada a trecut la urmatoarea lista (Q-4, pe cand-766a).
-
-**Antrenarea #513 pe placa video:** a trecut testul. Testul complet al placii a trecut toti pasii (5.860.249 scrieri), iar rapoartele au fost trimise cu succes.
-
-**Abateri:**
-- Sistemul de protectie a blocat 11 scrieri in afara zonei permise, toate la pasul i8e-golden.
-- Un proces (firul 24) a fost oprit fortat, cu codul -9.
-- Ecranul de stare inca arata lista „in lucru” la pasul 3/7, desi jurnalul spune ca s-a terminat.
-
-**Cifre:** memoria are 125.228 MiB libera si circa 5,4 GiB folosita. Reteaua merge la 100 Mb/s. Nu am primit cifre noi despre pasi, viteza, pierderi sau temperatura.
+## Rezumatul lui Claude (2026-12-20 02:25, acum)
+- **Ce ruleaza:** lista automata e la pasul 3 din 7. Examineaza modelul „ultimul-513” pe 3 seturi de validare. Examenul nu s-a terminat inca, rezultatele nu au aparut.
+- **Antrenare:** nicio lucrare pornita, deci nu exista date despre pasi, viteza sau pierderi.
+- **Calculatorul:** merge de aproape 7 ore. Memorie folosita: aproximativ 5,4 GB, libera: aproximativ 122 GB. Temperatura nu apare in date.
+- **Retea:** conectata la 100 Mb/s, fara probleme.
+- **Jurnal:** programul „gh-ia” a cerut acces la cheia de GitHub (mesaj informativ), iar un proces s-a incheiat normal. Nicio eroare si niciun avertisment.
 
 ## Abateri noi
 - niciuna
@@ -20,17 +15,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 23114.71 s
+pornit de 24995.81 s
 $ mem
-memorie: libera 125228 MiB, folosita 5651844 KiB (heap 45007 / 5002048 KiB)
+memorie: libera 125174 MiB, folosita 5706732 KiB (heap 43943 / 5002048 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 24778, primite 44893
+  pachete trimise 26274, primite 47388
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000001d, RDT 0000001c, TDH 0000000a, TDT 0000000a (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000001c, RDT 0000001b, TDH 00000002, TDT 00000002 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261220-0154.txt); ultimul rand pornit: [3/7] run kronos --model ultimul-513 --examen /usb/antrenare/validare/1/validare_curata.txt --examen /usb/antrenare/validare/2/validare_curata.txt --examen /usb/antrenare/validare/3/validare_curata.txt
@@ -38,9 +33,5 @@ in lucru (/usb/auto/raport-20261220-0154.txt); ultimul rand pornit: [3/7] run kr
 
 ## Ultimele randuri importante din jurnal
 ```
-[22718.690] INFO  gpu: gpu0: i13-strat: TRECE
-[22718.690] INFO  gpu: gpu0: i14-simbol: TRECE
-[22718.690] INFO  gpu: gpu0: bus-master-oprit: TRECE
-[22718.690] INFO  gpu: gpu0: tur-dupa: TRECE
 [22788.720] INFO  ciclu-test Q-3: capatul in starea cozii: da (GATA antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 cu arena in VRAM: pierderea porneste de la ln V si ; REZULTAT: 7 rulate, 0 refuzate, 22765 s; teste p)
 ```
