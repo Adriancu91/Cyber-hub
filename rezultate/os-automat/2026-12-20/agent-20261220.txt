@@ -561,3 +561,33 @@ Jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura. Contine do
 Memoria e in regula: 125451 MiB libere si circa 5,2 GiB folosite. Reteaua e conectata la 100 Mb/s.
 Nu apar erori sau avertismente, testul fiind inca in desfasurare. Jurnalul repeta nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
 
+2026-12-20 11:18 tura 36
+**Acum ruleaza** lista automata, pasul 4 din 5: un test pe placa video programat pentru 36.446 de pasi. Raportul se scrie in /usb/auto/raport-20261220-1004.txt.
+
+**Cifre:** calculatorul e pornit de circa 75 de minute. Memoria folosita e de aproximativ 5,2 GB, cu circa 122 GB liberi, iar zona de lucru e plina pe jumatate (2,7 din 5 GB). Jurnalul nu arata inca pasii facuti, viteza, pierderile sau temperatura.
+
+**Placa video** repeta acelasi ciclu de scrieri la cateva zeci de milisecunde. Jurnalul noteaza ca semnalul catre canalul de lucru se trimite fara verificare, iar o valoare scrisa intr-un registru se citeste inapoi ca 0. Pentru moment sunt doar note, nu erori.
+
+**Altele:** reteaua e conectata la 100 Mb/s. Programul gh-ia a cerut acces la cheia GitHub (/usb/github.token), iar un fir de lucru s-a incheiat normal (cod 0). Nu sunt lucrari puse in coada.
+
+2026-12-20 11:29 tura 41
+**Acum ruleaza** lista automata, pasul 4 din 5: un test pe placa video (tinta 36446 pasi, lot 6). Calculatorul e pornit de aproximativ 85 de minute.
+
+**Placa video** e incarcata la 100% (memoria ei la 75%), la circa 61 °C. Consuma circa 278 W, aproape de limita de 290 W. Ceasul nucleului e 1935 MHz, al memoriei 9501 MHz.
+
+**Memoria calculatorului:** circa 5,2 GiB folositi, circa 122,5 GiB liberi.
+
+**Abateri:**
+- Nu am vazut erori sau avertismente.
+- Placa raporteaza un motiv de incetinire (cod 0x04), dar nu e de la temperatura.
+- Randurile noi nu arata cati pasi s-au facut, viteza sau pierderile, asa ca progresul testului nu se vede inca.
+- Reteaua e conectata, iar in /usb/lucrari nu e nicio lucrare.
+
+2026-12-20 11:39 tura 46
+**Ruleaza:** lista automata, pasul 4 din 5: testul placii video (36446 pasi planificati, lot 6). Calculatorul e pornit de aproximativ 1 h 36 min.
+**Progres:** in randurile noi nu apar pasul curent, viteza sau pierderile. Se vad doar scrieri obisnuite catre placa video.
+**Placa video:** 66 °C, incarcata 100% (memoria ei 72%), nucleu la 1920 MHz, memorie la 9501 MHz, stare P0. Consuma 280 W din limita de 290 W.
+**Incetinire:** placa e franata putin (cod 0x4), dar nu din cauza temperaturii.
+**Memoria calculatorului:** 5,2 GB folositi, 122,5 GB liberi. Reteaua merge la 100 Mb/s.
+**Abateri:** nicio eroare si niciun avertisment. Toate citirile de la placa au reusit.
+
