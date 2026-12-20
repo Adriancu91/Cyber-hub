@@ -104,7 +104,7 @@ function attributeChanged(el, ns, local, old, value) {
   if (local === 'style') { if (X.policed) styleChanged(el, value); if (el.style && !el.styleWriting) el.style.map = null; }
   if (local === 'nonce') el.nonce = value ?? '';
   if (X.focusCount && (local === 'tabindex' || local === 'contenteditable' || local === 'hidden' || local === 'disabled' || local === 'inert')) focusMayGo();
-  if (local === 'autofocus' && value !== null && el.ns === HTML) { X.autoSeen = true; if (connected(el)) autoArrived([el.id]); }
+  if (local === 'autofocus' && value !== null && (el.ns === HTML || el.ns === SVG)) { X.autoSeen = true; if (connected(el)) autoArrived([el.id]); }
   formAttribute(el, local, old, value);
 }
 const isHandlerName = new Set([...GLOBAL_HANDLERS, ...WINDOW_HANDLERS]);
@@ -1851,7 +1851,7 @@ const FOCUSABLE = new Set(['button', 'input', 'select', 'textarea', 'iframe', 's
 /** The number in `tabindex`, or null. */
 const tabPlace = (s) => { const t = hAttr(s.id, 'tabindex'), m = t === null ? null : /^[\t\n\f\r ]*([-+]?\d+)/.exec(t); return m && Math.abs(+m[1]) <= 2147483648 ? m[1] | 0 : null; };
 const mainSummary = (s) => { const p = s.self.parentElement; return p !== null && p.localName === 'details' && firstSummary(p) === s.self; };
-const focusable = (s) => (s.ns === SVG && s.local === 'a' && svgAttr(s, 'href') !== null) || (s.ns === SVG && s.local === 'svg' && hKind(hParent(s.id) ?? s.id) === DOCUMENT) || (s.ns === MATHML && s.local === 'a' && hAttr(s.id, 'href') !== null) || s.ns === HTML && ((FOCUSABLE.has(s.local) && !isDisabled(s) && !(s.local === 'input' && inputType(s) === 'hidden') && !(s.local === 'summary' && !mainSummary(s))) || ((s.local === 'a' || s.local === 'area') && hAttr(s.id, 'href') !== null) || (s.local === 'details' && firstSummary(s.self) === null));
+const focusable = (s) => (s.ns === SVG && s.local === 'a' && svgAttr(s, 'href') !== null) || (s.ns === SVG && s.local === 'svg' && hKind(hParent(s.id) ?? s.id) === DOCUMENT) || (s.ns === MATHML && s.local === 'a' && hAttr(s.id, 'href') !== null) || s.ns === HTML && ((FOCUSABLE.has(s.local) && !isDisabled(s) && !(s.local === 'input' && inputType(s) === 'hidden') && !(s.local === 'summary' && !mainSummary(s))) || ((s.local === 'a' || s.local === 'area') && hAttr(s.id, 'href') !== null) || ((s.local === 'video' || s.local === 'audio') && hAttr(s.id, 'controls') !== null) || (s.local === 'details' && firstSummary(s.self) === null));
 /** The first thing inside the shadow tree of `s` that can have the focus (`delegatesFocus`). */
 function focusInside(s) {
   let first = null;

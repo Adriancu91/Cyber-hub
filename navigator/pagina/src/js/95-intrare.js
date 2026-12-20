@@ -507,6 +507,7 @@ function keyDefault(s, self, key) {
       return;
     }
   }
+  if (groupKey(s, key)) return;
   const arrow = key.startsWith('Arrow');
   if (s.local === 'select' && s.ns === HTML && (key === ' ' || key === 'F4' || (held.altKey && arrow))) { pressList(self); return; }
   if ((arrow || SLIDES.has(key)) && arrowKey(s, key)) return;
@@ -564,7 +565,7 @@ function focusOrder(ids, at, top = null) {
     }
     if (s !== at && s.local === 'input' && s.ns === HTML && inputType(s) === 'radio' && !isDisabled(s) && !radioStop(s)) return;
     if (t >= 0 ? !isDisabled(s) : Number.isNaN(t) && canFocus(s) && !(s.ns === SVG && s.local === 'svg')) items.push([t > 0 ? t : Infinity, [s], below]);
-    for (const c of hChildren(id)) look(c);
+    for (const c of readingOrder(id, hChildren(id))) look(c);
   };
   ids.forEach(look);
   items.sort((a, b) => (a[0] === b[0] ? 0 : a[0] - b[0]));
@@ -581,9 +582,11 @@ function moveFocus(step, fresh = false) {
   for (let hops = 0; hops < 100; hops++) {
     const modal = d.topLayer?.findLast((x) => x.modal), list = focusOrder(modal ? [modal.id] : hChildren(d.id), from);
     let i;
+    const stops = groupedStops(list, from);
     if (from && !list.includes(from)) after = from;
     // What had the focus cannot have it now: on from where it was.
     if (after) { const k = list.findIndex((x) => hOrder(after.id, x.id) === -1); i = step > 0 ? (k < 0 ? list.length : k) : (k < 0 ? list.length : k) - 1; } else { i = from ? list.indexOf(from) : -1; i = i < 0 ? (step > 0 ? 0 : list.length - 1) : i + step; }
+    if (stops !== null) while (list[i] !== undefined && !stops(list[i])) i += step;
     from = after = null;
     const to = list[i];
     if (to === undefined) {
@@ -594,7 +597,7 @@ function moveFocus(step, fresh = false) {
       if (list.length === 0 || hops > 50) return;
       // At the end of the page: from its other end again.
       hops = Math.max(hops, 50);
-      const first = step > 0 ? list[0] : list[list.length - 1];
+      const first = stops === null ? (step > 0 ? list[0] : list[list.length - 1]) : (step > 0 ? list.find(stops) : list.findLast(stops)) ?? list[0];
       if (!(first.frame && !S(first.frame).dead)) { focusElement(first); return; }
       d = S(S(first.frame).api.document);
       continue;

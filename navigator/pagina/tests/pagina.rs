@@ -3441,3 +3441,17 @@ fn every_function_has_its_name() {
     };
     std::thread::Builder::new().stack_size(512 << 20).spawn(run).unwrap().join().unwrap();
 }
+
+/// `focusgroup`: the arrows go through the group, Tab sees it as one stop and comes back where it was.
+#[test]
+fn groups_of_buttons() {
+    run(|| {
+        let mut p = open("<button id=a>a</button><div focusgroup='toolbar wrap'><button id=b>b</button><button id=c>c</button><span focusgroup=none><button id=n>n</button></span><button id=d>d</button></div>
+            <table focusgroup='grid rowflow'><tr><td id=t1 tabindex=0><td id=t2 tabindex=0><tr><td id=t3 tabindex=0><td id=t4 tabindex=0></table><script>
+            for (const x of document.querySelectorAll('[id]')) x.onfocus = () => console.log(x.id); a.focus();</script>");
+        press_at(&mut p, &[("Tab", "Tab"), ("ArrowRight", "ArrowRight"), ("ArrowRight", "ArrowRight"), ("ArrowRight", "ArrowRight"), ("ArrowLeft", "ArrowLeft"), ("ArrowLeft", "ArrowLeft"), ("Tab", "Tab"), ("Tab", "Tab"), ("Tab", "Tab")]);
+        assert_eq!(lines(&mut p).join(" "), "a b c d b d c n d t1");
+        press_at(&mut p, &[("ArrowRight", "ArrowRight"), ("ArrowRight", "ArrowRight"), ("ArrowDown", "ArrowDown"), ("ArrowUp", "ArrowUp")]);
+        assert_eq!(lines(&mut p).join(" "), "t2 t3 t1");
+    });
+}

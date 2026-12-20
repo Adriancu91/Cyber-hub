@@ -61,6 +61,7 @@ function focusElement(s, doc = docState(s), always = false) {
   }
   doc.active = s;
   doc.lastAt = undefined;
+  if (s) groupFocused(s);
   showFocus(s);
   if (s && s.ns === HTML && doc.active === s && hAttr(s.id, 'contenteditable') !== null) caretInside(s, doc);
   if (s && isWhen(s)) whenEntered(s, false);
@@ -88,6 +89,7 @@ function focusGoes(from, to, next, able) {
   if (X.focusCount !== turn || !alive_(to)) return false;
   const s = next !== null && connected(next) && able() ? next : null;
   to.active = s; to.lastAt = undefined;
+  if (s) groupFocused(s);
   showFocus(s);
   tellWindow(to, 'focus');
   if (s && s.ns === HTML && to.active === s && hAttr(s.id, 'contenteditable') !== null) caretInside(s, to);

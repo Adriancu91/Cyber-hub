@@ -208,7 +208,7 @@ const heard = (() => {
     function role(s) {
       let r = memo.roles.get(s);
       if (r !== undefined) return r;
-      r = written(s) ?? native(s);
+      r = written(s) ?? groupRole(s, native(s), role);
       if ((r === 'generic' || r === 'none') && least(s) && !isHtml(s, 'img')) r = 'group';
       memo.roles.set(s, r);
       return r;
