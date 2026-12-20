@@ -742,3 +742,10 @@ Nu apar erori sau avertismente in jurnal.
 **Lipsesc din date:** pasii, viteza, pierderile si temperatura nu apar in starea primita.
 **Jurnal:** gh-ia a cerut acces la fisierul cu tokenul GitHub, iar firul 182 s-a incheiat normal (cod 0). Nu apar erori sau avertismente.
 
+2026-12-20 14:44 tura 1
+**Acum:** lista automata ruleaza antrenarea „kronos” pe modelul ultimul-513, cu notele din /usb/antrenare. Nu exista lucrari in /usb/lucrari.
+**Calculatorul:** e pornit de circa 4 ore si 40 de minute. Memoria folosita e de vreo 5 GiB si sunt libere circa 123 GiB. Reteaua merge la 100 Mb/s (18.977 pachete trimise, 31.683 primite), iar adresa de la DHCP s-a reinnoit normal.
+**Cifre lipsa:** datele primite nu contin pasi, viteza, pierderi sau temperatura.
+**Abatere:** chiar la final, firul 132 a fost oprit fortat (cod -9), imediat dupa ce firul 133 s-a incheiat normal. Nu reiese ce era firul 132, deci merita verificat daca antrenarea inca merge.
+**Restul:** „gh-ia” a cerut cheia GitHub cam la fiecare 2 minute, iar firele lui s-au incheiat fara eroare (firele 159–186).
+
