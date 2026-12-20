@@ -161,3 +161,27 @@
 
 **Restul:** reteaua functioneaza (100 Mb/s). Nu exista erori sau avertismente.
 
+2026-12-20 03:07 tura 36
+- **Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video care are de facut 72.819 pasi. Raportul se scrie in /usb/auto/raport-20261220-0154.txt. Nu e nicio alta lucrare in asteptare.
+- **Calculatorul:** merge de aproximativ 7 ore si 38 de minute. Foloseste cam 5,2 GB de memorie si mai are libera aproximativ 122 GB. Reteaua e conectata la 100 Mb/s.
+- **Jurnalul nou** contine doar mesaje de rutina de la placa video, acelasi ciclu repetat la fiecare cateva sutimi de secunda. Nu apar erori sau avertismente.
+- **Lipsesc cifrele:** randurile noi nu arata cati pasi s-au facut, viteza, pierderile sau temperatura, asa ca nu se vede cat a avansat testul.
+
+2026-12-20 03:18 tura 41
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test-placa, 72.819 pasi planificati, lot 6). Calculatorul merge de ~7 h 49 min. Nicio lucrare separata in coada.
+
+**Placa video:** 67 °C, 100% ocupata la calcul, 68% la memorie, ceasuri 1905 / 9501 MHz, regim maxim (P0). Consuma ~281 W din limita de 290 W.
+
+**Memorie:** ~122,5 GiB libere, ~5,2 GiB folosite.
+
+**Abateri:** nicio eroare sau avertisment. Placa e usor franata (cod 0x4), dar **nu** de la temperatura. Jurnalul nou nu arata inca pasul curent, viteza sau pierderile testului.
+
+2026-12-20 03:28 tura 46
+**Ce ruleaza:** lista automata e la testul 6 din 7, un test al placii video de 72.819 pasi. Jurnalul nu arata inca pasul la care a ajuns, viteza sau pierderile.
+
+**Placa video:** lucreaza la maximum (nucleul 100%, memoria 75%), la 67°C, cu ceasul nucleului la 1905 MHz si al memoriei la 9501 MHz. Consuma 281 W din limita de 290 W.
+
+**Calculatorul:** merge de aproape 8 ore. Foloseste 5,2 GB de memorie si mai are libere aproximativ 122 GB. Reteaua e conectata.
+
+**Abateri:** nicio eroare. Placa raporteaza un motiv de incetinire (cod 0x4) care nu tine de temperatura.
+
