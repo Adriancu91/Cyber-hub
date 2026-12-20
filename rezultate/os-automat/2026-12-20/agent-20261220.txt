@@ -720,3 +720,25 @@ Nu apar erori sau avertismente in jurnal.
 **Retea:** conectata la 100 Mb/s (placa poate merge si la 1 Gb/s), cu 16.789 pachete trimise si 27.553 primite. Adresa de retea a fost reinnoita pentru 2 ore.
 **Jurnal:** programul „gh-ia” a cerut acces la cheia GitHub, iar firul 166 s-a incheiat normal (cod 0). Nu apar erori sau avertismente.
 
+2026-12-20 14:15 tura 36
+- **Ce ruleaza:** lista automata executa singurul pas, `kronos` cu modelul `ultimul-513` pe datele din `/usb/antrenare`. Raportul se scrie in `/usb/auto/raport-20261220-1301.txt`. Nu sunt alte lucrari in asteptare.
+- **Lipsesc din date:** pasii, viteza, pierderile si temperatura nu apar, deci nu pot spune cat a avansat antrenarea.
+- **Calculatorul:** merge de aproximativ 4 ore si 11 minute. Memorie folosita: circa 5,4 GB. Memorie libera: circa 122 GB.
+- **Reteaua:** functioneaza la 100 Mb/s (17.444 pachete trimise, 28.771 primite).
+- **Jurnalul:** programul `gh-ia` a cerut acces la cheia GitHub, iar un proces (firul 171) s-a incheiat normal. Nu apar erori sau avertismente.
+
+2026-12-20 14:25 tura 41
+**Ce ruleaza:** lista automata e in lucru. Ultima comanda pornita este antrenarea Kronos cu modelul „ultimul-513” (pasul 1 din 1), iar raportul se scrie in /usb/auto/raport-20261220-1301.txt. Nu exista alte lucrari programate.
+
+**Cifre:** calculatorul e pornit de aproximativ 4 ore si 22 de minute. Memoria e folosita in jur de 5,4 GiB, iar libere sunt circa 122 GiB. Starea nu arata pasii, viteza, pierderile sau temperatura antrenarii.
+
+**Retea:** conexiunea e activa, la 100 Mb/s, cu 17.904 pachete trimise si 30.086 primite.
+
+**Jurnal:** gh-ia a cerut acces la tokenul GitHub, iar firul 176 s-a incheiat cu codul 0, adica fara eroare. Nu apar erori sau avertismente.
+
+2026-12-20 14:36 tura 46
+**Ce ruleaza:** lista automata e in lucru, cu antrenarea Kronos pe modelul „ultimul-513” (raport in /usb/auto/raport-20261220-1301.txt). Nu exista alte lucrari in /usb/lucrari.
+**Cifre:** calculatorul e pornit de circa 4 ore si 32 de minute. Memorie folosita: aproximativ 5,4 GiB, libera: aproximativ 122 GiB. Reteaua e conectata la 100 Mb/s (18.386 pachete trimise, 30.900 primite).
+**Lipsesc din date:** pasii, viteza, pierderile si temperatura nu apar in starea primita.
+**Jurnal:** gh-ia a cerut acces la fisierul cu tokenul GitHub, iar firul 182 s-a incheiat normal (cod 0). Nu apar erori sau avertismente.
+
