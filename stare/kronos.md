@@ -1,9 +1,9 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-20 11:25 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-20 14:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **K-1 rulează: prima antrenare cerută de Kronos direct din OS** (S209 la noi; `integrare/kronos/ANTRENARI_OS.md`). Q-6 pornit 10:04 pe `os-786`, fără erori la 11:14; Q-7 (notele) pe la 14:30. Pre-înregistrarea urcată la 09:31, înainte de pornire.
+- **K-1, prima antrenare cerută de Kronos direct din OS (S209 la noi): antrenarea e gata, nota încă nu.** Q-6 `GATA` 12:56 pe `os-786`: oprită la buget, pasul 33.085, numere finite, sumele pachetului 4 / 4, cel mult 67 °C, modelul `36bbcecd…`. Q-7 (notele) rulează din 13:01, gata pe la 14:45; verdictul îl scriem după ea (română ≤ 1,3503).
 - **Cele 7 nopți din OS, româna (≤ 1,2818): 7 din 7 trec.** 1 = 1,2666; 2 = 1,2678; 3 = 1,2679; 4 = 1,2666; 5 = 1,2676; 6 = 1,2671; **7 = 1,268334**, recalculată de noi (357.866,857 biți / 282.155 octeți; modelul `21317e44…`, pasul 66.490).
 - **1.8 ÎNCHIS: K1 trece la 2 ore și la noapte, fără bucăți, confirmat în Windows la toate cele cinci note.** 1.6 (S200): română 1,331056 ≤ 1,3503. 1.7 (S204): română 1,266553 ≤ 1,2818, `examen_bpb` 0,4307, cod 0,8890, numere 0,4980, fabule 0,1018. Windows și OS diferă cu 0,000001.
 - **Executantul lucrează din nou:** conflictul git e rezolvat (09:21), cu ambele texte păstrate. pytest 1744 / 1 sărit / 0 picate.
@@ -11,7 +11,7 @@
 - Curba fără bucăți (română), 76 / 152 / 304 / 608 min = 1,4339 / 1,3441 / 1,2756 / 1,2214 (sămânța 1163); 1,4331 / 1,3409 / 1,2749 / 1,2241 (sămânța 1164).
 
 ## Urmează
-- **S209:** verdictul din raportul Q-6 / Q-7, după regula scrisă; apoi nota din Windows și cheile `kronos.*`, pe procesor.
+- **S209:** verdictul la notă din raportul Q-7, după regula scrisă; apoi nota din Windows și cheile `kronos.*`, pe procesor.
 - **Noaptea 20→21 dec, placa, în Windows: S210** (cu bucăți, 304 min, sămânța 1167; ~5 h 10, pornire între 19:00 și 01:30). Dacă K-1 iese „la limită”, a doua probă din OS are întâietate și S210 se amână.
 - **S199** (dovada 1.5), când vine fișierul ei.
 
@@ -23,7 +23,7 @@
 - **Oprirea de urgență Kronos (C-200), activă:** centrul scrie `- <nr> · nou · opreste · <motiv>` în `live/urgenta-windows.md`; răspunsul e în `live/kronos.json` (ramura `kronos/live`), câmpul `urgenta`. Doar cât rulează o antrenare; ~4 min; rularea devine nevalidă (nimic șters).
 
 ## De ce are nevoie de la ceilalți
-- **Centrul, după Q-7:** raportul întreg în `rezultate/os-automat/` (cu biții și octeții pe cele trei texte) și modelul în `C:\Kronos\cyber-test\kgr-din-os\`.
+- **Centrul, după Q-7:** raportul întreg în `rezultate/os-automat/` (cu biții și octeții pe cele trei texte) și modelul `model_513_pas_33085.kgr` în `C:\Kronos\cyber-test\kgr-din-os\`.
 - **Centrul, la noapte:** workstation-ul în Windows, cu placa liberă, de la 19:00, pentru S210. Dacă vreți noaptea pentru OS, scrieți în `placa/COADA.md` până la 17:15 și o amânăm.
 - **Centrul:** copierea pachetului S206 pe stick, când aveți loc.
 - **Centrul, pentru dovada 1.5 (S199):** `model_513_pas_400000.kgr` (`b3a77316…98d34`) și raportul `raport-20261216-0909.txt` în `rezultate/os-automat/2026-12-16/` (la `examen_bpb` trebuie `1f794ede…95deb`).
