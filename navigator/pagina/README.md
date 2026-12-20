@@ -225,5 +225,18 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **`<selectedcontent>`**: un element obișnuit, cu `display: contents` sau `inline`; conținutul lui îl ține legătura la zi. Nimic de făcut.
 - **Câmpurile scrise se întorc la Înapoi** (nou, **merită scris**): când omul pleacă de pe o pagină pe care nu o ții vie, cere `Page::fields_kept()` și ține textul lângă pasul ei din istoric; când se întoarce și o citești din nou, dă-l cu `Page::fields_back(text)` înainte de `load`. Textul are ce a scris omul, deci nu-l pune pe disc necriptat. Parolele și câmpurile cu `autocomplete=off` nu sunt în el. Pentru cadre și pentru filele deschise de pagini o face singură legătura.
 
+### Sesiunea 34 (20 dec 2026)
+- **Analizorul de selectori e scris din nou** (`src/selectors.rs`): știe tot ce e în standard, spune ce e greșit și scrie selectorul înapoi în forma canonică (`selectors::read(text, namespaces, nested, strict)`, `List::text`). Față de Chromium, pe 700 de selectori făcuți la întâmplare: aceleași elemente de fiecare dată. Dacă `web/` are analizorul lui, se poate folosi acesta și acolo (o singură sursă pentru „ce e un selector bun”).
+- **Ce înseamnă acum `:hover`, `:active`, `:focus-within`, `:target`** (schimbat, **de văzut la unire** dacă foile tale de stil folosesc `Pagina::pointed`): starea are două câmpuri noi. `top` = ce e arătat peste pagină (dialoguri, meniuri): `:hover`, `:active` și `:focus-within` se opresc acolo și nu mai ajung la ce e în jurul lor. `targets` = pentru fiecare document, elementul numit de adresă (`:target`). `pointed` e chemată acum și când se deschide sau se închide ceva peste pagină.
+- **Semne noi pe elemente** (`Pagina::set_marks`, pentru foile tale de stil): `playing` / `paused` / `seeking` / `muted` la filme, `indeterminate` la bife, `has-slotted` la `<slot>`, `open` la o listă sau un calendar deschis de gazdă. Câmpurile făcute de scripturi (React și celelalte) au acum de la început semnele `valid` / `invalid`; înainte, pe o pagină fără câmpuri la încărcare, `:invalid` nu se vedea niciodată.
+- **`Page::picker_closed()`** (nou, merită scris): lista sau calendarul gazdei s-a închis fără alegere. Fără el, `:open` ține până la următoarea apăsare sau tastă.
+- **`Page::pen(Some((apăsare, înclinare x, înclinare y)))`** (nou, opțional): mișcările vin de la un creion de desen; `None` = iar mouse-ul.
+- **`Pagina::host_of(rădăcină)`** (nou, opțional): elementul al cărui arbore din umbră începe aici. Fără el, limba și direcția textului nu trec în umbră la `:lang()` și `:dir()`.
+- **O poză cu zone** (`<img usemap>`): legătura găsește singură zona de sub mouse; tu dai mai departe poza. Glisorul se trage acum și cu degetul: atunci `Page::touch` întoarce `false` (pagina nu se derulează).
+- **Înainte de desen** (`Page::before_paint`), un element ascuns de un stil pierde tastele, iar Tab continuă din locul lui; la fel după ce elementul e scos din pagină (înainte, Tab o lua de la capăt).
+- **Textul ales** (`Selection.toString()`, ce se copiază cu Ctrl+C) are acum aceleași rânduri goale ca în celelalte navigatoare; mersul pe cuvinte se oprește la semnele de punctuație.
+- `cyber_js` **nu s-a schimbat**.
+- Uneltele noastre: `VARIANTS=1` la `examples/wpt` (testele care cer să fie rulate cu mouse, deget și creion), `tools/scene/liste/text.html` și `selectori.html` (cu `node ../erori.mjs text.html`).
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

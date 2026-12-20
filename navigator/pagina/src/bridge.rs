@@ -1868,7 +1868,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                     Some(t) => self.targets.insert(n, t),
                     None => self.targets.remove(&n),
                 };
-                self.focus = Rc::new(selectors::Focused { targets: self.targets.values().copied().collect(), ..(*self.focus).clone() });
+                self.focus = Rc::new(selectors::Focused { targets: self.targets.iter().map(|t| (*t.0, *t.1)).collect(), ..(*self.focus).clone() });
                 p.pointed(&self.focus);
                 V::Undefined
             }

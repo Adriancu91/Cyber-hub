@@ -29,8 +29,19 @@ oDefine(TouchList.prototype, Symbol.iterator, { value: Array.prototype.values, w
 const touchListHandler = listHandler({ items: (s) => s.items });
 CONVERT.touches = (v) => makeList(TouchList.prototype, touchListHandler, { items: Array.from(v ?? []) });
 const TouchEvent = eventClass('TouchEvent', UIEvent, [['touches', 'touches', null], ['targetTouches', 'touches', null], ['changedTouches', 'touches', null], ...MODIFIERS], { getModifierState(keyArg) { if (arguments.length < 1) few(1, 0); const k = { Control: 'ctrlKey', Shift: 'shiftKey', Alt: 'altKey', Meta: 'metaKey' }[str(keyArg)], s = S(this); return k !== undefined && !!s[k]; } });
+/** Who hears outside a shadow tree sees that its host was touched, not what is in it (DOM, "touch target list"). */
+function touchesFor(s, list, k, at) {
+  if (!X.shadowsUsed || !s.trusted) return list;
+  const items = S(list).items, seen = items.map((t) => { const n = S(t).target; return branded(n) && S(n).id !== undefined ? retarget(n, at) : n; });
+  if (seen.every((n, i) => n === S(items[i]).target)) return list;
+  const kept = (s.outside ??= []).find((o) => o.k === k && o.seen.every((n, i) => n === seen[i]) && o.seen.length === seen.length);
+  if (kept) return kept.list;
+  const made = CONVERT.touches(items.map((t, i) => brand(oCreate(Touch.prototype), { ...S(t), target: seen[i] })));
+  s.outside.push({ k, seen, list: made });
+  return made;
+}
 for (const k of ['touches', 'targetTouches', 'changedTouches']) {
-  oDefine(TouchEvent.prototype, k, { ...oGetDesc({ get [k]() { const s = S(this); return (s[k] ??= CONVERT.touches([])); } }, k), enumerable: true, configurable: true });
+  oDefine(TouchEvent.prototype, k, { ...oGetDesc({ get [k]() { const s = S(this); return touchesFor(s, (s[k] ??= CONVERT.touches([])), k, this.currentTarget); } }, k), enumerable: true, configurable: true });
 }
 if (hasTouch) EVENT_INTERFACES.touchevent = TouchEvent;
 // (Sites take a page for one of a phone when these are there: only with a screen that feels fingers.)

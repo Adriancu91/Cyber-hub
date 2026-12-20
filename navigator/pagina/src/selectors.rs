@@ -1023,8 +1023,8 @@ pub struct Focused {
     pub pressed: Vec<Node>,
     /// What is shown over the page (dialogs, popovers): what the user does in it does not touch what is around it.
     pub top: Vec<Node>,
-    /// The element that the address of each document names: `:target`.
-    pub targets: Vec<Node>,
+    /// For each document, the element that its address names: `:target` (as long as it is in that document).
+    pub targets: Vec<(Node, Node)>,
 }
 
 impl Focused {
@@ -1483,7 +1483,7 @@ impl Simple {
                 ranges.iter().any(|r| in_range(lang, r))
             }
             Simple::Dir(rtl) => right_to_left(p, el) == *rtl,
-            Simple::Target => cx.target == Some(el) || cx.focus.targets.contains(&el),
+            Simple::Target => cx.target == Some(el) || cx.focus.targets.iter().any(|t| t.1 == el && p.owner_document(el) == t.0),
             Simple::Link => match p.namespace(el) {
                 HTML_NS => matches!(p.local_name(el), "a" | "area") && attr(p, el, "href").is_some(),
                 SVG_NS => p.local_name(el) == "a" && (0..p.attr_count(el)).filter_map(|i| p.attr_at(el, i)).any(|a| a.local == "href" && (a.ns.is_empty() || a.ns == "http://www.w3.org/1999/xlink")),
