@@ -1,1 +1,1 @@
-ocupat · început 2026-12-20 02:36 · sarcina: C-203 p. 5 — cererea K-1 a lui Kronos verificată în cod și versiunea pentru ea · estimat gata: 04:16
+liber · terminat 2026-12-20 03:13 · următorul pas: CI 781 (`os-781` = GATA DE TEST la verde) și CI 782 (P6-556); nopțile 6–7; K-1; C-202 după răspunsurile din §7
