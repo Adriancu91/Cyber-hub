@@ -308,3 +308,36 @@ Nu apar erori sau avertismente in jurnal.
 
 **Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Nu exista lucrari in `/usb/lucrari`.
 
+2026-12-20 05:45 tura 111
+**Acum ruleaza:** lista automata, testul 6 din 7 (test-placa, 72819 pasi planificati). Calculatorul e pornit de aproximativ 10 ore si 16 minute.
+
+**Placa video:**
+- Lucreaza la 99% (memoria ei la 69%), la 67 °C.
+- Consuma 281 W din limita de 290 W.
+- E usor franata din cauza limitei de putere, nu din cauza caldurii.
+
+**Memoria calculatorului:** folosit cam 5,2 GB, liber cam 122 GB.
+
+**Abateri:** nu apar erori sau avertismente. Randurile noi nu arata pasul la care a ajuns testul, viteza sau pierderile, asa ca progresul nu se vede inca.
+
+2026-12-20 05:56 tura 116
+- **Ce ruleaza:** lista automata e la testul 6 din 7, un test al placii video cu 72819 pasi in loturi de 6. Raportul se scrie in /usb/auto/raport-20261220-0154.txt. Nu sunt alte lucrari pornite. Calculatorul merge de circa 10 ore si 27 de minute.
+- **Placa video:** are 67 °C, lucreaza la 100% si la viteza maxima (P0). Nucleul merge la 1920 MHz, iar memoria placii la 9501 MHz, ocupata 76%.
+- **Puterea placii:** consuma circa 282 W din limita de 290 W. Placa e incetinita putin (cod 0x4), dar nu din cauza temperaturii.
+- **Memoria calculatorului:** sunt ocupati circa 5,2 GB si raman liberi circa 122 GB. Reteaua e conectata la 100 Mb/s.
+- **Lipsesc:** in randurile noi nu apar progresul pasilor, viteza sau pierderile.
+- **Abateri:** nu am gasit erori sau avertismente, toate randurile sunt informative.
+
+2026-12-20 06:06 tura 121
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa, tinta 72819 pasi, lot 6). Calculatorul e pornit de aproximativ 10 ore si 37 de minute. Nu exista lucrari in /usb/lucrari.
+
+**Pasi, viteza, pierderi:** randurile noi nu arata cati pasi s-au facut, viteza sau pierderile, deci progresul testului nu se vede de aici.
+
+**Placa video:** 67 °C, incarcata 100% (memoria ei 69%), ceas 1920 MHz (memoria 9501 MHz), la performanta maxima (P0).
+
+**Putere:** consuma in medie aproximativ 281 W, aproape de limita de 290 W. Exista o incetinire activa (cod 0x4), dar nu din cauza temperaturii.
+
+**Memoria calculatorului:** aproximativ 5,2 GB folositi, aproximativ 122 GB liberi. Reteaua e conectata (100 Mb/s).
+
+**Abateri:** nu apar erori sau avertismente. Toate valorile placii s-au citit fara blocaje. Testul 6/7 inca nu s-a terminat.
+
