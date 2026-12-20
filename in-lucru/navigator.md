@@ -1,1 +1,1 @@
-ocupat · început 2026-12-20 18:21 · sarcina: N3b, B6 părțile 115+ (dosarele nemăsurate web-animations și svg; focusul și Tab; css/css-pseudo) · estimat gata: 21:10
+liber · terminat 2026-12-20 21:16 · următorul pas: N3b, B6 — întâi dosarele nemăsurate (dom/nodes, html/browsers, shadow-dom, html/dom, html/editing), apoi restul lui scroll-animations și css/css-pseudo

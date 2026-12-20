@@ -10,7 +10,30 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (20 dec 2026, sesiunea 34)
+## Ultima măsurătoare (20 dec 2026, sesiunea 35)
+Cu serverul WPT, doar local, în cloud. 0 căderi ale motorului. „Început” = programul de la începutul sesiunii; „acum” = programul de la sfârșit sau, unde scrie „p.”, cel de pe parcursul sesiunii.
+
+| Ce | Început de sesiune | Acum |
+|---|---|---|
+| `svg` | 709 / 827 = 85,7 % | **757 / 827 = 91,5 %** |
+| `html/interaction` | 86 / 206 = 41,7 % | **189 / 206 = 91,7 %** (p.) |
+| `web-animations` | 94 / 144 = 65,3 % | **114 / 144 = 79,2 %** |
+| `scroll-animations` (măsurat prima dată) | 14 / 233 = 6,0 % | **67 / 233 = 28,8 %** |
+| `html/semantics/forms` | 442 / 533 (sesiunea 34) | 445 / 533 = 83,5 % |
+| `css/css-transitions`, `css/css-animations` | 90 / 130, 96 / 135 | 91, 97 |
+| `css/cssom` | 193 / 276 (sesiunea 34) | 195 / 276 = 70,7 % |
+| `css/selectors`, `dom/events`, `uievents`, `pointerevents` cu variante | 468 / 479, 140 / 182, 62 / 70, 122 / 188 (sesiunea 34) | la fel |
+| `html/semantics/interactive-elements`, `html/semantics/popovers`, `css/css-display`, `wai-aria`, `shadow-dom/focus` | 77 / 105, 67 / 89, 25 / 42, 32 / 35, 31 / 38 | la fel (p.) |
+
+**Nemăsurate cu programul final (nu a mai fost timp; data viitoare întâi):** `dom/nodes`, `html/browsers`, `shadow-dom` întreg, `html/dom`, `html/editing`, `custom-elements`, `css/css-pseudo`, `css/css-view-transitions`, `selection`, `the-img-element`, `fetch`, politica de conținut.
+
+**Arborele de probă, schimbat azi (sesiunea 35):** știe mai multe atribute de desen SVG, literele de probă „Ahem” ca pătrate și fără fișier, `overflow: hidden` din fabrică la desene, unitățile `cap`, `ic`, `rlh`, iar mărimea unui element cu o animație în procente e cea folosită. O parte din câștigul de la `svg` (patru–cinci fișiere) vine de aici; în navigator le dă `web/`. Rulatorul și numărul de fișiere nu s-au schimbat.
+
+Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, de câte trei ori, cea mai bună: 2 418 ms înainte, 2 401 ms acum (mașina de azi e mai înceată; nicio încetinire). Motorul nu s-a schimbat.
+
+**De unde pot veni loturile următoare:** restul lui `scroll-animations` (cum se scriu înapoi proprietățile, cadrele numite, `sticky`); `css/css-pseudo` (51 picate; Chromium are deja `CSSPseudoElement`); textul SVG pe verticală și de la dreapta la stânga; formele SVG din alt fișier.
+
+## Măsurătoarea dinainte (20 dec 2026, sesiunea 34)
 Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = programul de la începutul sesiunii, măsurat azi; „acum” = programul de la sfârșit sau, unde scrie „p.”, cel de pe parcursul sesiunii (după el s-au schimbat lucruri care nu ating dosarul).
 
 | Ce | Început de sesiune | Acum |
