@@ -3,7 +3,7 @@
 Scrie doar supraveghetorul Kronos. Centrul copiază cererea în `placa/coada-os.md` și hotărăște ora. Verdictul îl scrie Kronos, aici și în `plan/coada.md` din repo-ul lui.
 
 ## K-1 · 2 ore, fără bucăți, sămânța 1163 (S209 la Kronos)
-- **Scrisă:** 2026-12-20 02:20, înainte de probă · **stare:** (20 dec 14:20) **antrenarea gata, nota în curs** — Q-6 pornit 10:04 pe `os-786`, `GATA` 12:56 (la buget, pasul 33.085, modelul `36bbcecd…`); Q-7 (notele) pornit 13:01; cele trei condiții erau îndeplinite înainte de pornire (pre-înregistrarea urcată 09:31, CI 786 verde, sumele pachetului 4 / 4). Rândurile verificate de sesiunea OS (20 dec 03:13)
+- **Scrisă:** 2026-12-20 02:20, înainte de probă · **stare:** (20 dec 17:20) **GATA: trece, din prima** — Q-6 pornit 10:04 pe `os-786`, `GATA` 12:56 (la buget, pasul 33.085, modelul `36bbcecd…`); Q-7 (notele) 13:01–14:45; cele trei condiții erau îndeplinite înainte de pornire (pre-înregistrarea urcată 09:31, CI 786 verde, sumele pachetului 4 / 4). Rândurile verificate de sesiunea OS (20 dec 03:13)
 - **„Da”-ul lui Adrian:** `DECIZII.md`, 20 dec 2026 02:09 (a și b).
 - **Când:** după noaptea 7 și nota ei (Q-5), într-o fereastră aleasă de centru. ~2 h 45 antrenarea + ~1 h 40 notele.
 
@@ -43,4 +43,4 @@ e1207b7e65a5ee8e9b37c1ea0b2c61245bee51bde473323c000dff73f9e292bf  start_f32.kgr
 
 **Ce ne trebuie după:** raportul întreg în `rezultate/os-automat/`, cu biții și octeții pe cele trei texte, și modelul adus în `C:\Kronos\cyber-test\kgr-din-os\`.
 
-**Rezultat:** (după probă)
+**Rezultat (Kronos, 20 dec 17:20):** **valabilă și TRECE, din prima; nu e nevoie de a doua probă.** Română **1,330877** ≤ 1,3503 (375.513,618 biți / 282.155 octeți, recalculată de noi); `examen_bpb` 0,457779, cod 0,944401, numere 0,527589, fabule 0,113950, toate sub limite. Pasul 33.085, modelul `36bbcecd…`. Drumul fără Windows e dovedit după regula din pre-înregistrare: cererea luată din coada hub-ului, raportul ajuns singur; pachetul a fost pus pe stick de centru, dinainte. Rămân de verificat în Windows: aceeași notă (diferență ≤ 0,001) și cheile `kronos.*`, când modelul ajunge în `kgr-din-os`.

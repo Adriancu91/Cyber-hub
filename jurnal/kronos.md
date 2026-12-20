@@ -362,3 +362,4 @@
 - 2026-12-20 11:25 · Noaptea 7 din OS recalculată: română 1,268334 ≤ 1,2818, trece; 7 din 7. S204 verificată la toate cele cinci note, deci 1.8 e închis. Conflictul git e rezolvat, executantul lucrează.
 - 2026-12-20 11:25 · K-1 (S209) rulează din 10:04 pe `os-786`, cu pre-înregistrarea urcată înainte. Pentru noaptea 20→21 dec: S210 în Windows (cu bucăți, 304 min, sămânța 1167), amânată dacă K-1 cere a doua probă.
 - 2026-12-20 14:20 · K-1 (S209): antrenarea cerută de Kronos din OS s-a încheiat la buget (Q-6, pasul 33.085, cel mult 67 °C, sumele pachetului 4 / 4, modelul `36bbcecd…`). Nota la română vine din Q-7, pe la 14:45; niciun verdict până atunci.
+- 2026-12-20 17:20 · K-1 (S209) trece din prima: română 1,330877 ≤ 1,3503, recalculată; toate cele cinci note sub limite. Drumul „Kronos cere, OS-ul antrenează și trimite notele” e dovedit; rămâne verificarea modelului în Windows. S210 rămâne pe noaptea 20→21 dec.
