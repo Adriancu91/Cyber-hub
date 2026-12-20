@@ -1,1 +1,1 @@
-ocupat · început 2026-12-20 09:30 · sarcina: os-786 e VERDE și verificat (GATA DE TEST, bun pentru K-1; cererea întreagă în stare la final); acum C-202 pasul a (P6-559, fără rețea) · estimat gata: 11:45
+liber · terminat 2026-12-20 09:46 · următorul pas: K-1 pe `os-786` (pornirea: centrul); C-202: protocolul, după citirea specificației MCP; pasul `punte` în CI când nu lucrează o rulare programată

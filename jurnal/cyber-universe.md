@@ -327,3 +327,5 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-20 03:13 · P6-556 (`e0221df`): același rând rulat de două ori nu mai poate pierde primul model; rotirea păstrează mereu modelul ultimei rulări. QEMU 5 / 5, nimic nou pentru placă.
 - 2026-12-20 05:40 · CI 781 roșu la proba `aplicatii`, reparat (P6-557, `7270505`): proba trecea din noroc; reparat și un defect adevărat (fereastra seifului putea intra în captura trimisă panoului). QEMU 4 / 4.
 - 2026-12-20 05:40 · P6-558 (`5ab06b2`): raportul unei liste lungi din coadă își păstrează sfârșitul (observația Cyber-GPU). Release la cerere pornit pentru K-1: CI 786 → `os-786`; pornirea lui a oprit reluarea lui 781, deci `os-781` nu mai apare.
+- 2026-12-20 09:46 · `os-786` publicat (CI 786 verde) și verificat: GATA DE TEST pentru K-1; pre-înregistrarea Kronos e pe GitHub, noaptea 7 a trecut. Pornirea e la centru.
+- 2026-12-20 09:46 · C-202, primul pas (P6-559, `3fc7ea3`): uneltele și gărzile punții, 11 / 11, nelegate de nimic. Protocolul neînceput: specificația n-a putut fi deschisă fără aprobarea cuiva de față.
