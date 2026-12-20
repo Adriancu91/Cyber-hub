@@ -12,3 +12,4 @@ Format: `- <nr> · nou · opreste|opreste-acum|reporneste · <motiv scurt>`
 - 4 · gata · reporneste · proba 3.2 (cand-739c, DA Adrian 17 dec 08:34) · 2026-12-17 10:49 · rezultat: (scris dupa repornire) 4 reporneste incepe 2026-12-17 10:38 proba 3.2 (cand-739c, DA Adrian 17 dec 08:34)
 - 5 · gata · reporneste · proba 3.2 (D2, cand-739c, DA Adrian 17 dec 08:34) · 2026-12-17 16:28 · rezultat: (scris dupa repornire) 5 reporneste incepe 2026-12-17 16:22 proba 3.2 (D2, cand-739c, DA Adrian 17 dec 08:34)
 - 6 · gata · reporneste · proba cozii terminată (cand-766a, Q-1/Q-2 GATA, DA Adrian 19 dec 05:21) · 2026-12-19 12:14 · rezultat: (scris dupa repornire) 6 reporneste incepe 2026-12-19 12:01 proba cozii terminată (cand-766a, Q-1/Q-2 GATA, DA Adrian 19 dec 05:21)
+- 7 · nou · reporneste · cele 7 nopți gata (Q-5 GATA 09:00), placa înapoi la Kronos în Windows (C-203)
