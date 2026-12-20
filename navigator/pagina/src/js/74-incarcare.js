@@ -486,17 +486,20 @@ function preloadLink(s, d) {
   const e = askEarly(r), done = (x) => { if (s.asked === k) tell(earlyFine(r, x)); };
   if (e.x) addTimer(() => done(e.x), 0, false, []); else e.waiting.push(done);
 }
+/** The address of an `<image>` has changed: it is brought when the script is done with it, even for one that is not in the page. */
+function pictureSoon(s) { if (s.pictureWaits) return; s.pictureWaits = true; microtask(() => { if (!s.pictureWaits) return; s.pictureWaits = false; otherPicture(s); }); }
 /** A picture that is not an `<img>`: the poster of a film, a button, one in an SVG. */
 function otherPicture(s) {
   const src = s.local === 'video' ? hAttr(s.id, 'poster') : s.local === 'input' ? (inputType(s) === 'image' ? hAttr(s.id, 'src') : null) : s.ns === SVG ? svgAttr(s, 'href') : null, d = docState(s);
+  s.pictureWaits = false;
   s.pictureStop?.();
   s.pictureStop = undefined;
   if (s.local === 'input') s.picture = undefined;
   if (!src || !d.view || S(d.view).dead) return;
-  const url = docResolve(src, d), cors = hAttr(s.id, 'crossorigin'), tell = (ok) => { if (s.local !== 'video') dispatch(s, s.self, makeEvent(Event, ok ? 'load' : 'error')); };
+  const url = docResolve(src, d), cors = hAttr(s.id, 'crossorigin'), policy = s.ns === SVG ? lower(hAttr(s.id, 'referrerpolicy') ?? '') : '', tell = (ok) => { if (s.local !== 'video') dispatch(s, s.self, makeEvent(Event, ok ? 'load' : 'error')); };
   if (url === null) { addTimer(() => tell(false), 0, false, []); return; }
   const go = holdLoad(s);
-  const stop = bringFile({ url, mode: cors === null ? 'no-cors' : 'cors', dest: 'image', credentials: credentialsOf(s, cors), doc: d, origin: originText(d), by: s.local }, (x) => {
+  const stop = bringFile({ url, mode: cors === null ? 'no-cors' : 'cors', dest: 'image', credentials: credentialsOf(s, cors), doc: d, origin: originText(d), by: s.local, ...(REFERRER_POLICIES.has(policy) ? { referrerPolicy: policy } : {}) }, (x) => {
     s.pictureStop = undefined;
     const size = x.error === undefined && !NULL_BODY.has(x.status) ? hShowImage(s.id, x.url, typeOf(x.headers)?.essence ?? '', x.bytes.slice().buffer) : null;
     if (s.local === 'input') s.picture = size === null ? undefined : { w: size[0], h: size[1] };
@@ -576,7 +579,7 @@ const sheetDecode = (b, label, or = 'UTF-8') => {
 /** The images of nodes just made from text or by copying: they are brought even if they are not in the page. */
 function filesIn(id) { for (const x of [...(hKind(id) === ELEMENT && ['img', 'audio', 'video'].includes(hName(id)[2]) ? [id] : []), ...hByTags(id, 'img audio video')]) fileArrived(S(wrap(x))); }
 /** The parser or a script has put an element with a file of its own into the page. */
-function fileArrived(s, byParser = false) { if (s.local === 'link') linkChanged(s, byParser); else if (s.local === 'img') { if (!s.image) imageChanged(s); } else { if (s.local === 'video' || s.local === 'input' || s.local === 'image') otherPicture(s); if (MEDIA_NAMES.has(s.local)) mediaCame(s); } }
+function fileArrived(s, byParser = false) { if (s.local === 'link') linkChanged(s, byParser); else if (s.local === 'img') { if (!s.image) imageChanged(s); } else { if (s.local === 'video' || s.local === 'input' || (s.local === 'image' && !s.pictureWaits && !s.pictureStop && !s.image)) otherPicture(s); if (MEDIA_NAMES.has(s.local)) mediaCame(s); } }
 /** `Origin-Agent-Cluster: ?1`: this origin wants to be apart from the others of its site (`document.domain` does nothing). The first page of an
  *  origin decides for all of them, as long as the tab lives (with those it has opened). */
 function ownCluster(d, w, header, secure) {

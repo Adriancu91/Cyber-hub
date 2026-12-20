@@ -161,10 +161,11 @@ const heardOn = (target, type) => [...ancestors(target), inputView].some((n) => 
 /** The old events go to what is left of where the pointer event went. */
 function oldTarget(path, hit) { const t = stillShown(path) ?? hit; if (!X.lock) crossTo(oldMouse, t, (type, n, extra) => sendInput(MouseEvent, `mouse${type}`, n, mouse.x, mouse.y, extra)); return t && connected(S(t)) ? t : null; }
 const BUTTONS = [1, 4, 2, 8, 16];
-/** What the page engine says is under the pointer; of a picture with a map, the part of the map. */
+/** What the page engine says is under the pointer; of a picture with a map, the part of the map; of a drawing, the shape. */
 function underPointer(node, x, y) {
-  if (node === null || S(node).local !== 'img') return node;
+  if (node === null || (S(node).local !== 'img' && S(node).ns !== SVG)) return node;
   const d = docState(S(node)), [a, b] = frameOf(d) ? frameShift(d) : [0, 0];
+  if (S(node).ns === SVG) { const top = outerSvg(S(node).id); return top === null ? node : wrap(drawnHits([top], x - a, y - b)[0]); }
   return wrap(areaAt(S(node).id, x - a, y - b));
 }
 function inputMouse(type, node, x, y, button) {
@@ -279,7 +280,7 @@ function usePen(pen) { mouse.kind = pen === null ? 'mouse' : 'pen'; mouse.pen = 
 function deepHit(x, y) {
   let d = frontDoc(), n = null;
   for (let i = 0; i < 50; i++) {
-    const id = hHitIn(d.id, x, y).find((e) => hKind(e) === ELEMENT && !maybeInert(S(wrap(e))));
+    const id = drawnHits(hHitIn(d.id, x, y), x, y).find((e) => hKind(e) === ELEMENT && !maybeInert(S(wrap(e))));
     if (id === undefined) return n ?? d.self.documentElement;
     n = wrap(areaAt(id, x, y));
     const s = S(n);
@@ -562,7 +563,7 @@ function focusOrder(ids, at, top = null) {
       return;
     }
     if (s !== at && s.local === 'input' && s.ns === HTML && inputType(s) === 'radio' && !isDisabled(s) && !radioStop(s)) return;
-    if (t >= 0 ? !isDisabled(s) : Number.isNaN(t) && canFocus(s)) items.push([t > 0 ? t : Infinity, [s], below]);
+    if (t >= 0 ? !isDisabled(s) : Number.isNaN(t) && canFocus(s) && !(s.ns === SVG && s.local === 'svg')) items.push([t > 0 ? t : Infinity, [s], below]);
     for (const c of hChildren(id)) look(c);
   };
   ids.forEach(look);

@@ -40,6 +40,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/34-svg.js"),
     include_str!("js/35-svg-text.js"),
     include_str!("js/36-smil.js"),
+    include_str!("js/37-svg-atins.js"),
     include_str!("js/33-ferestre.js"),
     include_str!("js/33-focus.js"),
     include_str!("js/40-documente.js"),

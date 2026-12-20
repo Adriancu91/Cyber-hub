@@ -260,20 +260,29 @@ member(Document, { get scrollingElement() { const d = D(this); if (!hQuirks(d.id
 
 // ---- rectangles of a range
 
+/** (The letters of an SVG text are where the drawing puts them.) */
+function lettersRects(id, from, to) {
+  const l = hTextRects(id, from, to), up = hParent(id);
+  if (l.length > 0 || up === null || hKind(up) !== ELEMENT || hName(up)[0] !== SVG || !IN_TEXT.has(hName(up)[2])) return l;
+  const e = S(wrap(up)), m = ctmOf(e, true);
+  let b = null;
+  for (const c of lettersOf(e)) if (c.node === id && c.at >= from && (c.at < to || from === to) && !c.gone && !c.low) { b = boxUnion(b, boxAround(cellOf(c, m))); if (from === to) return [b[0], b[1], 0, b[3] - b[1]]; }
+  return b === null ? l : [b[0], b[1], b[2] - b[0], b[3] - b[1]];
+}
 /** The rectangles of what a range holds: whole elements by their boxes, texts by their letters. */
 function rangeRects(r) {
   const out = [], take = (l) => { for (let i = 0; i < l.length; i += 4) out.push([l[i], l[i + 1], l[i + 2], l[i + 3]]); };
   if (!hContains(hOwner(r.sc), r.sc)) return out;
-  if (r.sc === r.ec && isText(r.sc)) { take(hTextRects(r.sc, r.so, r.eo)); return out; }
+  if (r.sc === r.ec && isText(r.sc)) { take(lettersRects(r.sc, r.so, r.eo)); return out; }
   if (r.sc === r.ec && r.so === r.eo) return out;
   const root = commonAncestor(r), over = new Set();
   for (let n = r.sc; n !== null; n = nextNode(n, root)) {
     const text = isText(n);
-    if (n === r.sc && text) take(hTextRects(n, r.so, hData(n).length));
-    else if (n === r.ec && text) take(hTextRects(n, 0, r.eo));
+    if (n === r.sc && text) take(lettersRects(n, r.so, hData(n).length));
+    else if (n === r.ec && text) take(lettersRects(n, 0, r.eo));
     else if (contained(r, n)) {
       const p = hParent(n);
-      if (text) { if (!over.has(p)) take(hTextRects(n, 0, hData(n).length)); } else if (hKind(n) === ELEMENT && !over.has(p)) take(hRects(n));
+      if (text) { if (!over.has(p)) take(lettersRects(n, 0, hData(n).length)); } else if (hKind(n) === ELEMENT && !over.has(p)) take(hName(n)[0] === SVG ? rectsOf(S(wrap(n))) : hRects(n));
       if (!text && (over.has(p) || hKind(n) === ELEMENT)) over.add(n);
     }
     if (n === r.ec && (n !== root || text)) break;

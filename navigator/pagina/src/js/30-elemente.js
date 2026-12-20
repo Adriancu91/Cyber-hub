@@ -500,7 +500,7 @@ function hitsFrom(root, x, y) {
   x = finite(x); y = finite(y);
   const out = [], [w, h] = viewOfState(root);
   if (x < 0 || y < 0 || x > w || y > h) return out;
-  for (const id of hHitIn(docState(root).id, x, y)) { const w = wrap(areaAt(id, x, y)), n = X.shadowsUsed ? retarget(w, root.self) : w; if (n !== null && branded(n) && S(n).k === ELEMENT && !out.includes(n) && !maybeInert(S(n))) out.push(n); }
+  for (const id of drawnHits(hHitIn(docState(root).id, x, y), x, y)) { const w = wrap(areaAt(id, x, y)), n = X.shadowsUsed ? retarget(w, root.self) : w; if (n !== null && branded(n) && S(n).k === ELEMENT && !out.includes(n) && !maybeInert(S(n))) out.push(n); }
   return out;
 }
 class ShadowRoot extends DocumentFragment {
@@ -762,6 +762,8 @@ function computedText(el, k) {
   if (k.startsWith('--')) return computedOwn(el, k, el.animated?.(el, k).get(k) ?? hStyle(el.id, k) ?? (el.style ? styleMap(el.style).get(k)?.[0] : undefined)) ?? '';
   const v = el.animated?.(el, k).get(k) ?? el.smilCss?.get(k) ?? (el.smil?.has(k) ? shapeStyle(el, k) : null) ?? hStyle(el.id, k) ?? (el.ns === SVG ? shapeStyle(el, k) : null);
   if (/^(?:transition|animation)-/.test(k)) return computedMotion(k, v);
+  if (el.ns === SVG && (k === 'width' || k === 'height') && DRAWN_SIZE.has(el.local) && v !== null && v !== undefined && !/^[\d.]+px$/.test(v) && rendered(el)) return drawnSize(el, k, v);
+  if (el.ns === SVG && k === 'transform' && (v === null || v === undefined || v === 'none')) { const t = hAttr(el.id, TRANSFORM_ATTR[el.local] ?? 'transform'), l = t === null || (el.style && styleMap(el.style).has('transform')) ? null : transformsOf(t); if (l !== null && l.length > 0) return `matrix(${l.reduce((a, r) => mulMatrix(a, r.m), SAME_MATRIX).map((n) => numText(n)).join(', ')})`; }
   if (v !== null && v !== undefined) return k === 'transform' && el.animated !== undefined && v !== 'none' ? matrixText(el, v) : v;
   // A shorthand is put together from its longhands.
   const s = SHORTHANDS.get(k);
@@ -770,6 +772,13 @@ function computedText(el, k) {
   const l = s.parts.map((p) => (/^(?:transition|animation)$/.test(k) ? computedMotion(p, hStyle(el.id, p)) : el.animated?.(el, p).get(p) ?? hStyle(el.id, p) ?? (startValue(el, p) || INITIAL.get(p)) ?? '')).map((x, i) => (x.includes('(') && HAS_MATH.test(x) ? mathInside(x, true, s.parts[i]) ?? x : x));
   if (k === 'text-decoration') { const i = s.parts.indexOf('text-decoration-color'); if (i >= 0 && l[i] === hStyle(el.id, 'color')) l[i] = 'currentcolor'; }
   return l.includes('') ? '' : s.write(l);
+}
+const DRAWN_SIZE = new Set(['rect', 'image', 'foreignObject']), TRANSFORM_ATTR = { pattern: 'patternTransform', linearGradient: 'gradientTransform', radialGradient: 'gradientTransform' };
+/** The side of a shape as it is drawn ("resolved value"): `auto` and percentages are worked out. */
+function drawnSize(e, k, v) {
+  if (v === 'auto') return `${floatText(Math.fround(e.local === 'image' ? imageSize(e)[k === 'width' ? 0 : 1] : 0))}px`;
+  const px = v.replace(/([+-]?[\d.]+)%/g, (_, n) => `${+n * viewportOf(e)[k === 'width' ? 0 : 1] / 100}px`);
+  return px.includes('(') ? mathInside(px, true, k) ?? v : px;
 }
 /** What an animation makes of `transform`, as one matrix; percentages are of the box. */
 function matrixText(el, v) {
@@ -1840,7 +1849,7 @@ const FOCUSABLE = new Set(['button', 'input', 'select', 'textarea', 'iframe', 's
 /** The number in `tabindex`, or null. */
 const tabPlace = (s) => { const t = hAttr(s.id, 'tabindex'), m = t === null ? null : /^[\t\n\f\r ]*([-+]?\d+)/.exec(t); return m && Math.abs(+m[1]) <= 2147483648 ? m[1] | 0 : null; };
 const mainSummary = (s) => { const p = s.self.parentElement; return p !== null && p.localName === 'details' && firstSummary(p) === s.self; };
-const focusable = (s) => (s.ns === SVG && s.local === 'a' && svgAttr(s, 'href') !== null) || (s.ns === MATHML && s.local === 'a' && hAttr(s.id, 'href') !== null) || s.ns === HTML && ((FOCUSABLE.has(s.local) && !isDisabled(s) && !(s.local === 'input' && inputType(s) === 'hidden') && !(s.local === 'summary' && !mainSummary(s))) || ((s.local === 'a' || s.local === 'area') && hAttr(s.id, 'href') !== null) || (s.local === 'details' && firstSummary(s.self) === null));
+const focusable = (s) => (s.ns === SVG && s.local === 'a' && svgAttr(s, 'href') !== null) || (s.ns === SVG && s.local === 'svg' && hKind(hParent(s.id) ?? s.id) === DOCUMENT) || (s.ns === MATHML && s.local === 'a' && hAttr(s.id, 'href') !== null) || s.ns === HTML && ((FOCUSABLE.has(s.local) && !isDisabled(s) && !(s.local === 'input' && inputType(s) === 'hidden') && !(s.local === 'summary' && !mainSummary(s))) || ((s.local === 'a' || s.local === 'area') && hAttr(s.id, 'href') !== null) || (s.local === 'details' && firstSummary(s.self) === null));
 /** The first thing inside the shadow tree of `s` that can have the focus (`delegatesFocus`). */
 function focusInside(s) {
   let first = null;

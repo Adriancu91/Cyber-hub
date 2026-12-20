@@ -42,6 +42,8 @@ function numbersOf(t) {
 
 // ---- the values: how each kind is read, written and kept. `raw` is a plain value, never changed in place.
 
+/** `var()` in an attribute: the attribute is kept as it is written, its number is 0. */
+const HOLDS_VAR = /\bvar\(/i;
 const LENGTH_UNITS = ['', '', '%', 'em', 'ex', 'px', 'cm', 'mm', 'in', 'pt', 'pc'], PIXELS = { '': 1, px: 1, cm: 96 / 2.54, mm: 9.6 / 2.54, q: 2.4 / 2.54, in: 96, pt: 4 / 3, pc: 16 };
 const OTHER_UNITS = new Set(['q', 'rem', 'ch', 'cap', 'ic', 'lh', 'rlh', 'vw', 'vh', 'vmin', 'vmax', 'vi', 'vb', 'svw', 'svh', 'lvw', 'lvh', 'dvw', 'dvh', 'rex', 'rch', 'rcap', 'ric']);
 function readLength(t) {
@@ -50,7 +52,7 @@ function readLength(t) {
   const u = lower(m[2] ?? '');
   return LENGTH_UNITS.includes(u) || OTHER_UNITS.has(u) ? { n: Math.fround(+m[1]), u } : null;
 }
-const lengthText = ({ n, u }) => floatText(n) + (u === 'q' ? 'Q' : u);
+const lengthText = ({ n, u, t }) => (u === 'var' ? t : floatText(n) + (u === 'q' ? 'Q' : u));
 const lengthType = (u) => (u === '' ? 1 : Math.max(0, LENGTH_UNITS.indexOf(u)));
 const ANGLES = { '': 1, deg: 1, rad: 180 / Math.PI, grad: 0.9, turn: 360 }, ANGLE_UNITS = ['', '', 'deg', 'rad', 'grad'];
 function angleOf(t) { const m = oneLength.exec(t); if (m === null) return null; const u = lower(m[2] ?? ''); return Object.hasOwn(ANGLES, u) ? { n: Math.fround(+m[1]), u } : null; }
@@ -129,7 +131,7 @@ function refresh(h) {
   const { spec } = h;
   let raws;
   if (spec.list) raws = t === null ? [] : (spec.item === 'length' ? lengthsOf(t) : h.a === 'systemLanguage' ? t.split(',').map(asciiTrim) : h.kind.read(t)) ?? [];
-  else { let r = t === null ? null : h.kind.read(h.a === 'orient' && /^[ \t\n\r\f]*auto/.test(t) ? '0' : t); if (r !== null && spec.positive && r.n < 0) r = null; raws = [r ?? spec.initial]; }
+  else { let r = t === null ? null : h.kind.read(h.a === 'orient' && /^[ \t\n\r\f]*auto/.test(t) ? '0' : t); if (r !== null && spec.positive && r.n < 0) r = null; if (r === null && t !== null && spec.item === 'length' && HOLDS_VAR.test(t)) r = { n: 0, u: 'var', t }; raws = [r ?? spec.initial]; }
   h.raws = raws;
   for (let i = 0; i < h.objs.length; i++) { const o = h.objs[i]; if (o !== undefined) { if (i < raws.length) o.raw = raws[i]; else o.h = null; } }
   if (h.objs.length > raws.length) h.objs.length = raws.length;
@@ -180,6 +182,15 @@ function attrRaw(e, prop) {
   return h.spec.list ? refresh(h) : refresh(h)[0];
 }
 const lengthAt = (e, prop) => inPixels(attrRaw(e, prop), e, specOf(e, prop).mode);
+/** A length of the shape itself, which the style sheets may say too (SVG 2, 7); null = nobody says it. */
+function saidLength(e, prop) {
+  const css = SHAPE_STYLE_OF.has(e.local) && !(e.local === 'svg' || e.local === 'use') ? hStyle(e.id, prop) : null, l = css && css !== 'auto' ? readLength(css) : null;
+  if (l !== null && !(l.n < 0 && SIZE_OF_SHAPE.has(prop))) return l;
+  const t = e.smil?.get(prop) ?? hAttr(e.id, prop), r = t === null ? null : readLength(t);
+  return r === null || (r.n < 0 && SIZE_OF_SHAPE.has(prop)) ? null : r;
+}
+const SIZE_OF_SHAPE = new Set(['r', 'rx', 'ry', 'width', 'height']);
+const placedAt = (e, prop) => { const l = saidLength(e, prop); return l === null ? 0 : inPixels(l, e, specOf(e, prop).mode); };
 function viewBoxOf(e) { const t = e.smil?.get('viewBox') ?? hAttr(e.id, 'viewBox'); return t === null ? null : SVG_KINDS.rect.read(t); }
 /** How large the viewport is that an `<svg>` makes. */
 function svgSize(e) {
@@ -197,6 +208,7 @@ const fontOf = (id) => { const v = (p, or) => { const x = hStyle(id, p); return 
 /** A letter of the font of an element, measured: [width, height above the line]. */
 function letterOf(id, t) { const r = hCText(0, fontOf(id), t, 0, 0); if (!r) return [0, 0]; hCDrop(r[0]); return [r[1], -r[5]]; }
 function unitInPixels(u, e, mode) {
+  if (u === 'var') return 1;
   if (Object.hasOwn(PIXELS, u)) return PIXELS[u];
   if (u === '%') { if (e === null) return 1; const [w, h] = viewportOf(e); return (mode === 'w' ? w : mode === 'h' ? h : Math.sqrt((w * w + h * h) / 2)) / 100; }
   if (/^[sld]?v/.test(u)) { const [w, h] = hViewport(), k = u.replace(/^[sld](?=v)/, ''); return (k === 'vw' || k === 'vi' ? w : k === 'vh' || k === 'vb' ? h : k === 'vmin' ? Math.min(w, h) : Math.max(w, h)) / 100; }
@@ -208,7 +220,7 @@ function unitInPixels(u, e, mode) {
     case 'ch': return letterOf(id, '0')[0] || size / 2;
     case 'cap': return letterOf(id, 'H')[1] || size * 0.7;
     case 'ic': return letterOf(id, '\u6c34')[0] || size;
-    case 'lh': { const l = hStyle(id, 'line-height'), n = parseFloat(l ?? ''); return n - n !== 0 ? size * 1.2 : /px$/.test(l) ? n : n * size; }
+    case 'lh': { const l = hStyle(id, 'line-height'), n = parseFloat(l ?? ''); if (n - n === 0) return /px$/.test(l) ? n : n * size; const r = hCText(0, fontOf(id), 'x', 0, 0); if (!r) return size * 1.2; hCDrop(r[0]); return r[2] + r[3]; }
     default: return size;
   }
 }
@@ -446,7 +458,7 @@ function svgTypes() {
     constructor() { illegal(); }
     get unitType() { return lengthType(value(this, 'length').raw.u); }
     get value() { const s = value(this, 'length'); return asFloat(inPixels(s.raw, s.e, s.mode)); }
-    set value(v) { const s = value(this, 'length'), n = float(v), { u } = s.raw; canChange(s); const k = unitInPixels(u, s.e, s.mode); if (k === 0) { changeValue(s, { n, u: '' }); return; } changeValue(s, { n: asFloat(n / k), u }); }
+    set value(v) { const s = value(this, 'length'), n = float(v), { u } = s.raw; canChange(s); const k = u === 'var' ? 0 : unitInPixels(u, s.e, s.mode); if (k === 0) { changeValue(s, { n, u: '' }); return; } changeValue(s, { n: asFloat(n / k), u }); }
     get valueInSpecifiedUnits() { return value(this, 'length').raw.n; }
     set valueInSpecifiedUnits(v) { const s = value(this, 'length'), n = float(v); changeValue(s, { n, u: s.raw.u }); }
     get valueAsString() { return lengthText(value(this, 'length').raw); }
@@ -609,7 +621,7 @@ function flatMatrix(v) {
 const n4 = (n) => `${+n}`;
 /** The path that a shape draws, in its own units; '' = nothing. */
 function shapePath(e) {
-  const L = (p) => lengthAt(e, p), given = (p) => { const t = e.smil?.get(p) ?? hAttr(e.id, p); const r = t === null ? null : readLength(t); return r !== null && r.n >= 0; };
+  const L = (p) => (e.local === 'line' ? lengthAt : placedAt)(e, p), given = (p) => saidLength(e, p) !== null;
   switch (e.local) {
     case 'path': return e.smil?.get('d') ?? cssPath(e) ?? hAttr(e.id, 'd') ?? '';
     case 'line': return `M${n4(L('x1'))} ${n4(L('y1'))}L${n4(L('x2'))} ${n4(L('y2'))}`;
@@ -630,7 +642,7 @@ function shapePath(e) {
   }
 }
 const cssPath = (e) => /^path\((?:[a-z]+\s*,\s*)?(["'])(.*)\1\)$/s.exec(hStyle(e.id, 'd') ?? '')?.[2] ?? null;
-const svgDisplay = (e) => (hAttr(e.id, 'display') ?? '').trim() === 'none' || hStyle(e.id, 'display') === 'none';
+const svgDisplay = (e) => (hAttr(e.id, 'display') ?? '').trim() === 'none' || hStyle(e.id, 'display') === 'none' || ((hAttr(e.id, 'systemLanguage') ?? hAttr(e.id, 'requiredExtensions')) !== null && !testPasses(e));
 /** The box of an element in its own units, seen through `m`: [left, top, right, bottom]; null = there is none. `how` = what of it
  * counts (SVGBoundingBoxOptions). */
 const FILL_BOX = { fill: true, stroke: false, markers: false, clipped: false };
@@ -646,7 +658,7 @@ function svgBoxOf(e, m = SAME_MATRIX, how = FILL_BOX, depth = 0) {
       if (how.markers) b = markersBox(e, m, how, depth, b);
       break;
     }
-    case 'image': case 'foreignObject': { if (!how.fill) break; const x = lengthAt(e, 'x'), y = lengthAt(e, 'y'), [w, h] = e.local === 'image' ? imageSize(e) : [lengthAt(e, 'width'), lengthAt(e, 'height')]; if (w > 0 && h > 0) b = hTrace(`M${n4(x)} ${n4(y)}h${n4(w)}v${n4(h)}h${n4(-w)}Z`, 2, ...m); break; }
+    case 'image': case 'foreignObject': { if (!how.fill) break; const x = placedAt(e, 'x'), y = placedAt(e, 'y'), [w, h] = e.local === 'image' ? imageSize(e) : [placedAt(e, 'width'), placedAt(e, 'height')]; if (w > 0 && h > 0) b = hTrace(`M${n4(x)} ${n4(y)}h${n4(w)}v${n4(h)}h${n4(-w)}Z`, 2, ...m); break; }
     case 'text': case 'tspan': case 'textPath': b = textBox(e, m); if (b !== null && how.stroke && paintOf(e, 'stroke', 'none') !== 'none') { const w = widthOfStroke(e) / 2; b = [b[0] - w, b[1] - w, b[2] + w, b[3] + w]; } break;
     case 'use': {
       const t = useTarget(e);
@@ -661,9 +673,11 @@ function svgBoxOf(e, m = SAME_MATRIX, how = FILL_BOX, depth = 0) {
   return b;
 }
 const boxUnion = (a, b) => (a === null ? b : b === null ? a : [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
+/** One side of an `<image>`: `width: auto` in a style sheet lets the file say it. */
+function imageSide(e, p) { const own = e.style ? styleMap(e.style).get(p)?.[0] : undefined; if (own && lower(own) === 'auto') return null; const l = saidLength(e, p); return l === null ? null : inPixels(l, e, specOf(e, p).mode); }
 /** How an `<image>` is when its size is not said: as its file. */
 function imageSize(e) {
-  const given = ['width', 'height'].map((p) => (hAttr(e.id, p) !== null && readLength(hAttr(e.id, p))?.n >= 0 ? lengthAt(e, p) : null)), own = e.image ? [e.image.w, e.image.h] : [0, 0];
+  const given = ['width', 'height'].map((p) => (e.style === undefined && hAttr(e.id, p) === null && hStyle(e.id, p) === null ? null : imageSide(e, p))), own = e.image ? [e.image.w, e.image.h] : [0, 0];
   if (given[0] === null && given[1] === null) return own;
   if (given[0] === null) return [own[1] > 0 ? own[0] * given[1] / own[1] : 0, given[1]];
   return [given[0], given[1] ?? (own[0] > 0 ? own[1] * given[0] / own[0] : 0)];
@@ -675,7 +689,8 @@ function boxInside(e, m, how, depth) {
     const [ns, , local] = hName(id) ?? [];
     if (ns !== SVG || !DRAWN.has(local)) continue;
     const c = S(wrap(id));
-    if (svgDisplay(c)) continue;
+    if (svgDisplay(c) && !(e.local === 'switch' && !testPasses(c))) { if (e.local === 'switch') break; continue; }
+    if (e.local === 'switch' && !testPasses(c)) continue;
     let n = mulMatrix(m, transformOf(c));
     if (local === 'svg') { const s = svgSize(c); if (!(s[0] > 0 && s[1] > 0)) continue; n = mulMatrix(mulMatrix(n, [1, 0, 0, 1, lengthAt(c, 'x'), lengthAt(c, 'y')]), viewBoxMatrix(c, s)); }
     b = boxUnion(b, svgBoxOf(c, n, how, depth + 1));
@@ -774,11 +789,33 @@ function ctmOf(e, screen) {
     if (x.local === 'svg' && !screen) { m = mulMatrix(viewBoxMatrix(x, svgSize(x)), m); return m; }
   }
 }
-/** Where the outermost `<svg>` is in the window. */
+/** Where the inside of the outermost `<svg>` is in the window: its box is bent by its own transform and by those around it. */
 function outerPlace(e) {
   const r = hRects(e.id), px = (p) => parseFloat(hStyle(e.id, p) ?? '') || 0;
   if (r.length === 0) return SAME_MATRIX;
-  return [1, 0, 0, 1, r[0] + px('padding-left') + px('border-left-width'), r[1] + px('padding-top') + px('border-top-width')];
+  const left = px('padding-left') + px('border-left-width'), top = px('padding-top') + px('border-top-width'), bent = bentBy(e);
+  if (bent === null) return [1, 0, 0, 1, r[0] + left, r[1] + top];
+  // The rectangle that we are told is around the bent box: its corner says where the box is.
+  const [w, h] = svgSize(e), W = w + left + px('padding-right') + px('border-right-width'), H = h + top + px('padding-bottom') + px('border-bottom-width');
+  const corners = [[0, 0], [W, 0], [0, H], [W, H]].map((p) => throughFlat(bent, ...p)), x = Math.min(...corners.map((p) => p[0])), y = Math.min(...corners.map((p) => p[1]));
+  const m = mulMatrix(bent, [1, 0, 0, 1, left, top]);
+  return [m[0], m[1], m[2], m[3], m[4] + r[0] - x, m[5] + r[1] - y];
+}
+/** The turns and sizes (without the moves) of everything around an outermost `<svg>`, and its own; null = there are none. */
+function bentBy(e) {
+  let all = null;
+  for (let x = e; x !== null && x.k === ELEMENT; x = shownParent(x)) {
+    const t = hStyle(x.id, 'transform'), scale = hStyle(x.id, 'scale'), turn = hStyle(x.id, 'rotate');
+    if ((!t || t === 'none') && (!scale || scale === 'none') && (!turn || turn === 'none') && !(x === e && hAttr(e.id, 'transform') !== null)) continue;
+    const m = x === e && (!t || t === 'none') ? transformOf(e) : (t && t !== 'none' ? sixOf(t) : SAME_MATRIX);
+    if (m === null) continue;
+    let own = [m[0], m[1], m[2], m[3], 0, 0];
+    if (scale && scale !== 'none') { const s = scale.split(/\s+/).map((v) => parseFloat(v) / (v.endsWith('%') ? 100 : 1)); own = mulMatrix([s[0], 0, 0, s[1] ?? s[0], 0, 0], own); }
+    if (turn && turn !== 'none') { const k = sixOf(`rotate(${turn})`); if (k !== null) own = mulMatrix(k, own); }
+    if (own.every((v, i) => Math.abs(v - SAME_MATRIX[i]) < 1e-12)) continue;
+    all = all === null ? own : mulMatrix(own, all);
+  }
+  return all;
 }
 /** Is an SVG element somewhere where nothing is drawn? */
 const svgHidden = (e) => { for (let x = e; x !== null && x.ns === SVG;) { if (NEVER_DRAWN.has(x.local) || svgDisplay(x)) return true; const up = hParent(x.id); x = up === null || hKind(up) !== ELEMENT ? null : S(wrap(up)); } return false; };
@@ -788,7 +825,7 @@ function svgAttribute(e, ns, local, value) {
   if (e.clockOf) smilChanged(e, local); else if (TIMED.has(e.local) && connected(e)) smilArrived(e, false);
   if (TIMED.has(e.local) && ['onbegin', 'onend', 'onrepeat'].includes(local)) setHandler(e, e.self, local.slice(2), value);
   if (e.smil || e.smilCss || e.motion) { const c = clockAround(e); if (c) smilSample(c, timeNow(c)); }
-  if (local === 'href' && e.local === 'image' && ALL && connected(e)) otherPicture(e);
+  if (e.local === 'image' && ALL && (local === 'href' || (local === 'crossorigin' && svgAttr(e, 'href') !== null))) pictureSoon(e);
   if (e.local === 'script' && (local === 'href' || local === 'type') && value !== null && connected(e)) runInsertedScript(e);
   if (e.local === 'style' && (local === 'type' || local === 'media') && ns === null) { e.sheet = null; }
 }
@@ -917,18 +954,7 @@ const SVG_MEMBERS = {
   }),
   SVGGeometryElement: () => ({
     isPointInFill(point = undefined) { const e = E(this), [x, y] = pointArg(point); return hTrace(shapePath(e), 3, x, y, paintOf(e, 'fill-rule', 'nonzero') === 'evenodd'); },
-    isPointInStroke(point = undefined) {
-      const e = E(this);
-      let p = pointArg(point), d = shapePath(e);
-      const pen = strokeOf(e);
-      if (!(pen[0] > 0)) return false;
-      if (paintOf(e, 'vector-effect', 'none') === 'non-scaling-stroke' && rendered(e)) {
-        // The stroke is as wide as on the screen.
-        const m = ctmOf(e, true), far = ({ type, values: v }) => ({ type, values: v.flatMap((_, i) => (i % 2 ? [] : throughFlat(m, v[i], v[i + 1]))) });
-        p = throughFlat(m, ...p); d = pathText(plainSteps(pathSteps(d)).map(far));
-      }
-      return hTrace(d, 4, ...pen, ...p);
-    },
+    isPointInStroke(point = undefined) { const e = E(this), p = pointArg(point); return strokeHas(e, shapePath(e), p, paintOf(e, 'vector-effect', 'none') === 'non-scaling-stroke' && rendered(e) ? ctmOf(e, true) : null); },
     getTotalLength() { const e = E(this), d = shapePath(e); if (d === '' && e.local !== 'path' && !rendered(e)) fail('InvalidStateError', 'The shape is not drawn'); return Math.fround(hTrace(d, 0)); },
     getPointAtLength(distance) { if (arguments.length < 1) few(1, arguments.length); const e = E(this), n = float(distance), p = hTrace(shapePath(e), 1, n); if (p === null) fail('InvalidStateError', 'The path is empty'); return newPoint(p[0], p[1]); },
   }),

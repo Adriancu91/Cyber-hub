@@ -295,8 +295,10 @@ pub struct TextShape {
 /// The width that a line of text might have, when there are no fonts.
 pub(crate) fn guess_text(font: &str, text: &str, letter: f64, word: f64) -> TextShape {
     let size: f64 = font.split_ascii_whitespace().find_map(|w| w.strip_suffix("px")?.parse().ok()).unwrap_or(10.0);
-    let width = text.chars().map(|c| size * 0.5 + letter + if c == ' ' { word } else { 0.0 }).sum();
-    TextShape { width, ascent: size * 0.9, descent: size * 0.25, outline: Vec::new() }
+    // (The test font "Ahem" is a square.)
+    let (wide, up, down) = if font.to_ascii_lowercase().contains("ahem") { (1.0, 0.8, 0.2) } else { (0.5, 0.9, 0.25) };
+    let width = text.chars().map(|c| size * wide + letter + if c == ' ' { word } else { 0.0 }).sum();
+    TextShape { width, ascent: size * up, descent: size * down, outline: Vec::new() }
 }
 
 /// Where the user is, as far as the system knows. What is not known is NaN.
