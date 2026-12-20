@@ -1,12 +1,15 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-20 11:16 (ceasul OS-ului) · tura 35 · fara abateri noi
+**Actualizat:** 2026-12-20 11:18 (ceasul OS-ului) · tura 36 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-20 11:08; urmatorul la abatere sau la ~10 min)
-Ruleaza lista automata, rularea 4 din 5: un test pe placa video care are ca tinta 36446 de pasi, in loturi de cate 6. Calculatorul e pornit de aproximativ 64 de minute.
-Jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura. Contine doar scrieri repetate in registrele placii video, la fiecare cateva sutimi de secunda, deci testul pare sa trimita lucru in bucla.
-Memoria e in regula: 125451 MiB libere si circa 5,2 GiB folosite. Reteaua e conectata la 100 Mb/s.
-Nu apar erori sau avertismente, testul fiind inca in desfasurare. Jurnalul repeta nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+## Rezumatul lui Claude (2026-12-20 11:18, acum)
+**Acum ruleaza** lista automata, pasul 4 din 5: un test pe placa video programat pentru 36.446 de pasi. Raportul se scrie in /usb/auto/raport-20261220-1004.txt.
+
+**Cifre:** calculatorul e pornit de circa 75 de minute. Memoria folosita e de aproximativ 5,2 GB, cu circa 122 GB liberi, iar zona de lucru e plina pe jumatate (2,7 din 5 GB). Jurnalul nu arata inca pasii facuti, viteza, pierderile sau temperatura.
+
+**Placa video** repeta acelasi ciclu de scrieri la cateva zeci de milisecunde. Jurnalul noteaza ca semnalul catre canalul de lucru se trimite fara verificare, iar o valoare scrisa intr-un registru se citeste inapoi ca 0. Pentru moment sunt doar note, nu erori.
+
+**Altele:** reteaua e conectata la 100 Mb/s. Programul gh-ia a cerut acces la cheia GitHub (/usb/github.token), iar un fir de lucru s-a incheiat normal (cod 0). Nu sunt lucrari puse in coada.
 
 ## Abateri noi
 - niciuna
@@ -14,17 +17,17 @@ Nu apar erori sau avertismente, testul fiind inca in desfasurare. Jurnalul repet
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 4367.57 s
+pornit de 4491.38 s
 $ mem
-memorie: libera 125451 MiB, folosita 5423248 KiB (heap 357201 / 4993476 KiB)
+memorie: libera 125451 MiB, folosita 5423248 KiB (heap 2657215 / 4993476 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 4156, primite 9023
+  pachete trimise 4246, primite 9303
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x202d000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 0202d000, RDBAH 00000000, RDH 0000001f, RDT 0000001e, TDH 0000001c, TDT 0000001c (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 0202d000, RDBAH 00000000, RDH 00000017, RDT 00000016, TDH 00000016, TDT 00000016 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261220-1004.txt); ultimul rand pornit: [4/5] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 36446 --punct-513 2000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet
@@ -32,9 +35,9 @@ in lucru (/usb/auto/raport-20261220-1004.txt); ultimul rand pornit: [4/5] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[4367.870] INFO  gpu: jurnal: valoare kd motivele incetinirii (masca; 0x20/0x40 = termic) = 0x00000004
-[4367.870] INFO  gpu: jurnal: valoare kd puterea medie a placii (mW) = 0x00044bdd
-[4367.870] INFO  gpu: jurnal: valoare kd limita de putere impusa (mW) = 0x00046cd0
-[4367.870] INFO  gpu: jurnal: valoare kd sectiuni citite (biti: 0 ceasuri, 1 motive, 2 incarcare, 3 stare, 4 temperatura, 5 putere medie, 6 limita) = 0x0000007f
-[4367.870] INFO  gpu: jurnal: valoare kd sectiuni ocupate dupa 10 incercari (aceiasi biti) = 0x00000000
+[4470.890] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x00001b33 => 0x00001b33
+[4470.890] INFO  gpu: jurnal: bar0 w 0x001700: 0x00001b33 <- 0x0000101f => 0x0000101f
+[4470.890] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000101f <- 0x0001fff0 => 0x0001fff0
+[4477.290] INFO  drepturi: gh-ia a cerut /usb/github.token
+[4477.710] INFO  proces: firul 68 a iesit cu codul 0
 ```
