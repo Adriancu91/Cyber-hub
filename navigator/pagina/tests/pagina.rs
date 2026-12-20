@@ -1937,6 +1937,62 @@ fn windows_kept_apart() {
     });
 }
 
+/// `<selectedcontent>`: the button of a list shows what the chosen option holds.
+#[test]
+fn what_the_button_of_a_list_shows() {
+    let mut p = open("<form id=f><select id=s><button><selectedcontent></selectedcontent></button><option value=ro><b>RO</b> lei<script>console.log('o dată')</script></option><option value=eu><b>EU</b> euro</option></select></form>\
+        <script>const c = document.querySelector('selectedcontent'), out = [], see = () => out.push(c.innerHTML); see(); s.value = 'eu'; see(); s.options[1].querySelector('b').textContent = 'X'; see(); f.reset(); see();\
+        const o = document.createElement('option'); o.selected = true; o.innerHTML = '<i>nou</i>'; s.append(o); see(); o.remove(); see(); queueMicrotask(() => { see(); s.multiple = true; see(); console.log(out.join(' | ')); console.log(s.length, c.constructor.name) });</script>");
+    assert_eq!(lines(&mut p), ["o dată", "<b>RO</b> lei | <b>EU</b> euro | <b>EU</b> euro | <b>RO</b> lei | <i>nou</i> | <i>nou</i> | <b>RO</b> lei | <option value=\"ro\"><b>RO</b> lei</option><option value=\"eu\"><b>X</b> euro</option>", "2 HTMLSelectedContentElement"]);
+}
+
+/// A list drawn by the page (`appearance: base-select`): the mouse and the keys.
+#[test]
+fn a_list_drawn_by_the_page() {
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        tree.world.styled = true;
+        tree.world.laid = true;
+        tree.open(
+            "<!doctype html><style>select, ::picker(select) { appearance: base-select }</style><select id=s><option>unu<option id=b>doi<option disabled>trei<option id=d>patru</select><p>\
+             <script>const say = (w) => console.log(w, s.matches(':open'), s.value, document.activeElement.value ?? '-'); s.oninput = () => say('input'); s.onchange = () => say('change')</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 50_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        let (s, b) = (by_id(&p, "s"), by_id(&p, "b"));
+        let press = |p: &mut Page<Arbore>, n: Node| {
+            let at = p.page_mut().rects(n)[0];
+            for k in ["move", "down", "up"] {
+                p.mouse(k, Some(n), at.x + 2.0, at.y + 2.0, 0);
+            }
+        };
+        let key = |p: &mut Page<Arbore>, k: &str| {
+            p.key(true, k, k);
+            p.key(false, k, k);
+        };
+        press(&mut p, s);
+        p.run_script("say('deschis')", "t.js").unwrap();
+        press(&mut p, b);
+        p.run_script("say('ales')", "t.js").unwrap();
+        for k in ["ArrowDown", "ArrowDown"] {
+            key(&mut p, k);
+        }
+        p.run_script("say('sageti')", "t.js").unwrap();
+        key(&mut p, "Escape");
+        p.run_script("say('escape')", "t.js").unwrap();
+        for k in ["Enter", "End", "Enter"] {
+            key(&mut p, k);
+        }
+        p.run_script("say('enter')", "t.js").unwrap();
+        assert_eq!(
+            lines(&mut p),
+            ["deschis true unu unu", "input false doi doi", "change false doi doi", "ales false doi doi", "sageti true doi patru", "escape false doi doi", "input false patru patru", "change false patru patru", "enter false patru patru"]
+        );
+    });
+}
+
 /// `IntersectionObserver` with `trackVisibility`: what lies over an element, what makes it paler, how often it looks.
 #[test]
 fn what_the_user_really_sees() {

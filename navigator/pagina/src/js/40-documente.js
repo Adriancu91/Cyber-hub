@@ -692,7 +692,7 @@ function prepareScript(s, parser, stream) {
   }
   const wrong = () => { addTimer(() => dispatch(s, s.self, makeEvent(Event, 'error')), 0, false, []); return false; };
   let url = baseUrl(doc);
-  s.byParser = parser;
+  s.byParser = parser || !!s.parserPut;
   if (src === null && ((X.policed && inlineStops(doc, s, 'script', text)) || (hAttr(s.id, 'signature') !== null && inlineUnsigned(s, text)))) return false;
   if (src !== null) {
     if (map || asciiTrim(src) === '') return wrong();

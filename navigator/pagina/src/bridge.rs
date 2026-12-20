@@ -35,6 +35,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/29-inceput.js"),
     include_str!("js/30-elemente.js"),
     include_str!("js/31-campuri.js"),
+    include_str!("js/31-oglinda.js"),
     include_str!("js/32-proprii.js"),
     include_str!("js/34-svg.js"),
     include_str!("js/35-svg-text.js"),
@@ -100,6 +101,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/94-priviri.js"),
     include_str!("js/94-voce.js"),
     include_str!("js/95-intrare.js"),
+    include_str!("js/95-lista.js"),
     include_str!("js/95-raspunsuri.js"),
     include_str!("js/95-camp.js"),
     include_str!("js/95-data.js"),
@@ -148,6 +150,8 @@ pub struct Bridge<P: Pagina> {
     /// Which nodes made by the parser the prelude wants to hear about: 0 = frames and `on…` attributes, 1 = also
     /// possible custom elements, 2 = all.
     watch: u8,
+    /// The parser has made a `<selectedcontent>`: the prelude wants to hear about options too.
+    mirrors: bool,
     /// The `:target` element of each document.
     pub(crate) targets: BTreeMap<Node, Node>,
     /// Nodes that were made or taken out of their parent: perhaps nobody needs them any more (`unused.rs`).
@@ -470,7 +474,7 @@ impl<P: Pagina + 'static> Bridge<P> {
         let (shadows, policed) = (&self.shadows, self.policed);
         let starts = |p: &P, x: Node| {
             let name = p.local_name(x);
-            matches!(name, "script" | "iframe" | "frame" | "details" | "dialog" | "link" | "meta" | "object" | "embed" | "image" | "video" | "audio" | "source" | "track" | "animate" | "set" | "animateTransform" | "animateMotion") || (name == "input" && attr(p, x, "type").is_some_and(|t| t.eq_ignore_ascii_case("image"))) || (policed && under_policy(p, x)) || (custom && name.contains('-')) || shadows.contains_key(&x)
+            matches!(name, "selectedcontent" | "script" | "iframe" | "frame" | "details" | "dialog" | "link" | "meta" | "object" | "embed" | "image" | "video" | "audio" | "source" | "track" | "animate" | "set" | "animateTransform" | "animateMotion") || (name == "input" && attr(p, x, "type").is_some_and(|t| t.eq_ignore_ascii_case("image"))) || (policed && under_policy(p, x)) || (custom && name.contains('-')) || shadows.contains_key(&x)
         };
         let mut look = false;
         if kind == Some(NodeKind::Element) && (deep || starts(p, c)) {
@@ -772,12 +776,15 @@ impl<P: Pagina + 'static> Bridge<P> {
     pub(crate) fn new_nodes(&mut self) -> Vec<Node> {
         let mut new = self.page.parser_inserted();
         let (p, watch, all) = (&self.page, self.watch, self.page.requests_all());
+        self.mirrors = self.mirrors || new.iter().any(|&n| p.local_name(n) == "selectedcontent");
+        let mirrors = self.mirrors;
         if watch < 2 {
             // What comes after a policy written in the page itself has to be looked at too.
             let policed = self.policed || new.iter().any(|&n| p.local_name(n) == "meta" && attr(p, n, "http-equiv").is_some_and(|v| v.trim().eq_ignore_ascii_case("content-security-policy")));
             new.retain(|&n| {
                 p.kind(n) == Some(NodeKind::Element)
                     && (matches!(p.local_name(n), "iframe" | "frame" | "animate" | "set" | "animateTransform" | "animateMotion")
+                        || (mirrors && matches!(p.local_name(n), "option" | "selectedcontent"))
                         || (policed && (p.local_name(n) == "meta" || under_policy(p, n)))
                         || (all && matches!(p.local_name(n), "img" | "link" | "object" | "embed" | "video" | "audio" | "source" | "track" | "input" | "image"))
                         || (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).any(|a| a.local.starts_with("on") || a.local == "shadowrootmode" || a.local == "customelementregistry" || (a.local == "open" && matches!(p.local_name(n), "details" | "dialog")) || (watch == 1 && a.local == "is"))
@@ -2538,7 +2545,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(),
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(),
             sounds: Sounds::default(), feeds: Default::default(), rules: Default::default(), streams: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), apart: BTreeMap::new(), policed: false }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),

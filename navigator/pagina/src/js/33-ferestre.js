@@ -3,6 +3,8 @@
 
 /** The top layer of the document of `s`: elements shown over everything else, the last one on top. The page engine is told. */
 function topLayer(s, add) {
+  // (The page engine knows an open list by `:open`.)
+  if (s.listing) { if (add) X.openUsed = true; else if (s.unwatch) { s.unwatch(); s.unwatch = null; } return; }
   const d = docState(s), l = (d.topLayer ??= []), i = l.indexOf(s);
   if (i >= 0) l.splice(i, 1);
   if (add) { X.openUsed = true; l.push(s); } else if (s.unwatch) { s.unwatch(); s.unwatch = null; }
@@ -10,7 +12,7 @@ function topLayer(s, add) {
 }
 /** What selectors ask about an element that may be open (`:popover-open`, `:modal`). */
 function tellOpen(s) { if (s.custom) markCustom(s); else { s.validWords = [...openWords(s), ...(X.validTold ? validWords(s) : [])].join(' '); hMarks(s.id, s.validWords); } }
-const openWords = (s) => { const out = []; if (s.pop) out.push('popover-open'); if (s.modal) out.push('modal'); if (s.full || s.fullHost) out.push('fullscreen'); if (s.pip) out.push('picture-in-picture'); return out; };
+const openWords = (s) => { const out = []; if (s.pop) out.push(s.listing ? 'open' : 'popover-open'); if (s.modal) out.push('modal'); if (s.full || s.fullHost) out.push('fullscreen'); if (s.pip) out.push('picture-in-picture'); return out; };
 /** The parent in the tree as it is shown: slots and shadow hosts count. */
 const shownParent = (s) => { if (s.host) return S(s.host); const slot = X.shadowsUsed ? assignedSlot(s) : null; if (slot) return S(slot); const p = hParent(s.id); return p === null ? null : S(wrap(p)); };
 /** Is `x` shown inside `s` (slots count)? */
@@ -44,11 +46,11 @@ function queueToggle(s, before, now, source, own = 'toggling') {
   s[own] = { before, timer: addTimer(() => { s[own] = null; dispatch(s, s.self, makeEvent(win.ToggleEvent, 'toggle', { composed: !!source, oldState: before, newState: now, source })); }, 0, false, []) };
 }
 /** False = the page does not want it. */
-const beforeToggle = (s, before, now, source) => dispatch(s, s.self, makeEvent(win.ToggleEvent, 'beforetoggle', { cancelable: now === 'open', composed: !!source, oldState: before, newState: now, source }));
+const beforeToggle = (s, before, now, source) => s.listing || dispatch(s, s.self, makeEvent(win.ToggleEvent, 'beforetoggle', { cancelable: now === 'open', composed: !!source, oldState: before, newState: now, source }));
 
 // ---- popovers. `s.pop` = { mode, invoker, focus } while it is shown
 
-const popoverType = (s) => { const v = s.ns === HTML ? hAttr(s.id, 'popover') : null; if (v === null) return null; const t = lower(v); return t === '' || t === 'auto' ? 'auto' : t === 'hint' ? 'hint' : 'manual'; };
+const popoverType = (s) => { if (s.listing) return 'auto'; const v = s.ns === HTML ? hAttr(s.id, 'popover') : null; if (v === null) return null; const t = lower(v); return t === '' || t === 'auto' ? 'auto' : t === 'hint' ? 'hint' : 'manual'; };
 /** The popovers that close by themselves, in the order in which they were opened. */
 const openPopovers = (d, mode) => (mode === 'hint' ? d.hintPopovers ??= [] : d.autoPopovers ??= []);
 /** "Check popover validity". */
@@ -91,6 +93,7 @@ function showPopover(s, loud, source) {
     topLayer(s, true);
     if (type !== 'manual' && docState(s).view) s.unwatch = S(docState(s).view).api.watchElement(s, false, () => hidePopover(s, true, true), () => !!s.pop);
     tellOpen(s);
+    if (s.listing) { focusLine(s); if (s.pop) s.pop.focus = s; return; }
     focusInto(s);
     if (restore && s.pop && popoverType(s) !== null) s.pop.focus = before;
     queueToggle(s, 'closed', 'open', source);
@@ -114,8 +117,10 @@ function hidePopover(s, refocus, events, loud = false, anywhere = false, source 
     if (list) { const i = list.indexOf(s); if (i >= 0) list.splice(i, 1); }
     s.pop = null;
     topLayer(s, false);
+    const list_ = s.listing;
+    s.listing = false;
     tellOpen(s);
-    if (events) queueToggle(s, 'open', 'closed', source);
+    if (events && !list_) queueToggle(s, 'open', 'closed', source);
     if (own.focus && refocus) { const a = d.active; if (a && shownInside(s, a)) focusElement(own.focus); }
   } finally { if (!nested) s.popBusy = false; }
 }
@@ -380,6 +385,7 @@ function inertFrame(d) { let out = null; for (let f = X.framed ? frameOf(d) : nu
 function openRemoved(id, doc) {
   const d = S(wrap(doc)), gone = (x) => !connected(x) || docState(x) !== d;
   if (X.lock && X.lock.d === d && gone(X.lock.s)) freeMouse();
+  for (const x of [...(d.autoPopovers ?? []), ...(d.hintPopovers ?? [])]) if (x.listing && gone(x)) { x.popDoc = d; hidePopover(x, false, false, false, true); x.popDoc = undefined; }
   if (!d.topLayer?.length && !d.dialogs?.length) return;
   fullRemoved(d, gone);
   for (const x of [...(d.topLayer ?? [])]) if (x.pop && gone(x)) { x.popDoc = d; hidePopover(x, false, false, false, true); x.popDoc = undefined; const i = d.topLayer.indexOf(x); if (i >= 0) d.topLayer.splice(i, 1); }

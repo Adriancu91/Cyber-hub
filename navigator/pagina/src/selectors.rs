@@ -91,7 +91,7 @@ const QUIET: &[&str] = &[
 ];
 const PSEUDO_ELEMENTS: &[&str] = &[
     "before", "after", "first-line", "first-letter", "selection", "placeholder", "marker", "backdrop", "cue", "file-selector-button", "target-text",
-    "spelling-error", "grammar-error", "details-content", "view-transition", "highlight", "part", "slotted",
+    "spelling-error", "grammar-error", "details-content", "view-transition", "highlight", "part", "slotted", "picker", "picker-icon", "checkmark",
 ];
 /// HTML attributes whose values are compared without case (HTML, "Case-sensitivity of selectors").
 const CASELESS: &[&str] = &[
@@ -336,6 +336,9 @@ impl Parser {
                 Some('[') if !pseudo_element => out.push(self.attribute()?),
                 Some(':') => {
                     let (s, pe) = self.pseudo()?;
+                    if pseudo_element && matches!(&s, Simple::Mark(w) if *w == "popover-open") {
+                        return Err(());
+                    }
                     pseudo_element |= pe;
                     out.push(s);
                 }
@@ -765,12 +768,14 @@ fn marked<P: Pagina + ?Sized>(p: &P, el: Node, word: &str) -> bool {
     p.marks(el).split(' ').any(|w| w == word)
 }
 
+/// Where the way from an option up to its list or group ends.
+const NOT_AROUND: &[&str] = &["select", "hr", "datalist", "option", "selectedcontent"];
 /// Is this option the one its `select` shows?
 fn option_on<P: Pagina + ?Sized>(p: &P, el: Node) -> bool {
     let on = |o: Node| p.field_checked(o).unwrap_or_else(|| attr(p, o, "selected").is_some());
     let mut select = parent_el(p, el);
-    if select.is_some_and(|x| p.local_name(x) == "optgroup") {
-        select = select.and_then(|x| parent_el(p, x));
+    while let Some(x) = select.filter(|&x| !NOT_AROUND.contains(&p.local_name(x))) {
+        select = parent_el(p, x);
     }
     let Some(select) = select.filter(|&x| p.local_name(x) == "select" && attr(p, x, "multiple").is_none()) else { return on(el) };
     let (mut last, mut first, mut known, mut n) = (None, None, false, next_in_tree(p, select, select));
@@ -801,7 +806,18 @@ fn disabled<P: Pagina + ?Sized>(p: &P, el: Node) -> Option<bool> {
     }
     let name = p.local_name(el);
     if name == "option" {
-        return Some(parent_el(p, el).is_some_and(|x| p.local_name(x) == "optgroup" && attr(p, x, "disabled").is_some()));
+        let mut up = parent_el(p, el);
+        while let Some(x) = up {
+            let n = p.local_name(x);
+            if n == "optgroup" {
+                return Some(attr(p, x, "disabled").is_some());
+            }
+            if NOT_AROUND.contains(&n) {
+                break;
+            }
+            up = parent_el(p, x);
+        }
+        return Some(false);
     }
     if name == "optgroup" {
         return Some(false);
@@ -978,7 +994,7 @@ impl Simple {
             Simple::PlaceholderShown => {
                 matches!(p.local_name(el), "input" | "textarea") && attr(p, el, "placeholder").is_some() && attr(p, el, "value").is_none_or(str::is_empty)
             }
-            Simple::Open => p.namespace(el) == HTML_NS && matches!(p.local_name(el), "details" | "dialog") && attr(p, el, "open").is_some(),
+            Simple::Open => p.namespace(el) == HTML_NS && (matches!(p.local_name(el), "details" | "dialog") && attr(p, el, "open").is_some() || p.local_name(el) == "select" && marked(p, el, "open")),
             Simple::Defined => !(p.namespace(el) == HTML_NS && (p.local_name(el).contains('-') || attr(p, el, "is").is_some())) || marked(p, el, "defined"),
             Simple::Hover => cx.focus.over.contains(&el),
             Simple::Active => cx.focus.pressed.contains(&el),

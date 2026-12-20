@@ -776,12 +776,14 @@ function parsed(ids, end) {
     if (X.policed || s.local === 'meta') policedElement(s);
     if (s.local === 'details' && s.ns === HTML) detailsArrived(s, true); else if (s.local === 'dialog') dialogArrived(s);
     if (s.local === 'style') styleLoads(s, true);
+    if ((s.local === 'option' || s.local === MIRROR) && s.ns === HTML) { X.linesDue.add(s); if (s.local === MIRROR) X.mirrors = true; continue; }
     if ((s.local === 'iframe' || s.local === 'frame') && connected(s)) createFrame(s);
     else if (isPlug(s)) plugChanged(s);
     else if (s.ns === SVG && TIMED.has(s.local)) smilArrived(s);
     else if (ALL) fileArrived(s, true);
   }
-  return X.declared.length > 0;
+  if (X.linesDue.size) linesParsed(!!end);
+  return X.declared.length > 0 || X.linesDue.size > 0;
 }
 /** What the parser has put since the last time into templates that became shadow roots. */
 function fillDeclared(end) {

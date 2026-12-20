@@ -369,7 +369,14 @@ impl Work<'_> {
 
     /// The children as they are shown: shadow trees and slots count.
     fn children(&self, el: Node) -> Vec<Node> {
-        self.t.shown_children(el)
+        let mut l = self.t.shown_children(el);
+        // (The button of a list is not among its lines.)
+        if self.t.local_name(el) == "select" {
+            if let Some(i) = l.iter().position(|&x| self.t.kind(x) == Some(NodeKind::Element)).filter(|&i| self.t.local_name(l[i]) == "button") {
+                l.remove(i);
+            }
+        }
+        l
     }
 
     /// Sizes of what is not made of children: width and height of the content.
@@ -597,6 +604,11 @@ impl Work<'_> {
         if let Some((_, q)) = self.out.get_mut(first) {
             q.rects[0].h = h;
             q.extent = ((w - b[1] - b[3]).max(0.0), (h - b[0] - b[2]).max(high_in + p[0] + p[2]));
+        }
+        if &*s.name == "select" && self.t.is_open(el) {
+            // The list that the page draws (`::picker(select)`), under its button, over everything.
+            let over = Around { up: None, fixed: around.fixed, order: alloc::vec![(i32::MAX, self.count)] };
+            self.inside(el, s, (x, y + h), w.max(120.0), None, &over, (false, false));
         }
         if positioned {
             let mine = self.waiting.pop().unwrap_or_default();

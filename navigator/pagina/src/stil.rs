@@ -932,6 +932,7 @@ pub(crate) fn initial<P: Pagina>(p: &P, el: Node, property: &str) -> Option<Stri
             "visibility" => "visible",
             "position" => "static",
             "opacity" => "1",
+            "appearance" => if matches!(name, "button" | "input" | "select" | "textarea" | "meter" | "progress") { "auto" } else { "none" },
             "z-index" => "auto",
             "font-size" => "16px",
             "display" if attr(p, el, "hidden").is_some() => "none",

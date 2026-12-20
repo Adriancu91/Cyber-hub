@@ -59,13 +59,15 @@ function dropFromOutside(node, x, y, make) {
 
 /** true = it is shown. What the user does with it: `chosen`, `filesChosen`. */
 function showPicker_(s, type) {
+  if (type === 'select' && isBaseList(s)) { openList(s); return true; }
   const at = (k) => hAttr(s.id, k);
   if (type === 'file') return hFull('picker', s.id, type, at('multiple') !== null, at('webkitdirectory') !== null, at('accept') ?? '', at('capture') ?? '');
   return hFull('picker', s.id, type, at('multiple') !== null, false, '', '');
 }
 /** A press on a closed list opens it. */
-function pressList(t) {
-  const s = S(t);
+function pressList(t, mouse = false) {
+  const of = mouse ? listButton(t) : null, s = of?.listing || (of && isBaseList(of)) ? of : S(t);
+  if (s.listing) { if (s === of) closeList(s, true); return; }
   if (s.k === ELEMENT && s.ns === HTML && s.local === 'select' && !isDisabled(s) && displaySize(s) < 2) showPicker_(s, 'select');
 }
 /** The user has chosen this value (text) in a calendar, on a colour board …; `done` = he has finished. */
@@ -88,6 +90,7 @@ function linesChosen(s, ids) {
   for (const id of all) { if (optionOff(id)) continue; const o = S(wrap(id)); o.selected = good.includes(id); o.dirtySelected = true; }
   X.choices = true;
   showField(s);
+  showChosen(s);
   if (selectedIds(s).join() !== was) tellChange(s);
 }
 

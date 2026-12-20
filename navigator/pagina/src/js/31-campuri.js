@@ -567,6 +567,7 @@ function chooseOption(s, id, flip) {
   showField(s);
   if (!flip || s.lineFrom === undefined) s.lineFrom = id;
   s.lineEnd = id;
+  showChosen(s);
   if (selectedIds(s).join() !== was) tellChange(s);
 }
 /** A letter goes to the next option that starts with it. */
@@ -598,7 +599,7 @@ function arrowKey(s, key) {
     if (held.ctrlKey) { s.lineEnd = all[next]; return true; }
     const from = held.shiftKey ? Math.max(0, all.indexOf(s.lineFrom ?? all[Math.max(0, end)])) : next;
     for (const [i, id] of all.entries()) { const o = S(wrap(id)); if (!optionOff(id)) { o.selected = i >= Math.min(from, next) && i <= Math.max(from, next); o.dirtySelected = true; } }
-    s.lineFrom = all[from]; s.lineEnd = all[next]; X.choices = true; showField(s);
+    s.lineFrom = all[from]; s.lineEnd = all[next]; X.choices = true; showField(s); showChosen(s);
     if (selectedIds(s).join() !== was) tellChange(s);
     return true;
   }

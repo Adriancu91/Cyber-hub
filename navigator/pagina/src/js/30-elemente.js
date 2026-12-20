@@ -528,6 +528,8 @@ function moveInto(from, to) {
   const ids = hChildren(from);
   if (ids.length === 0) return;
   const doc = hOwner(to.id);
+  // (The parser has made them: `'strict-dynamic'` does not trust them.)
+  for (const id of hByTag(from, 'script')) S(wrap(id)).parserPut = true;
   for (const id of ids) { hRemove(id); if (hOwner(id) !== doc) hAdopt(id, doc); hInsert(to.id, id, null); }
   if (X.scopedUsed && to.host) for (const id of ids) if (hKind(id) === ELEMENT) parsedSubtree(S(wrap(id)), registryOf(to));
   X.version++;
@@ -1079,6 +1081,7 @@ Button:button:formEnctype! formMethod! disabled? formNoValidate? formTarget name
 Select:select:size+0 autocomplete disabled? multiple? name required?
 DataList:datalist:
 OptGroup:optgroup:disabled? label
+SelectedContent:selectedcontent:
 Option:option:disabled? defaultSelected=selected?
 TextArea:textarea:maxLength^ minLength^ rows*2 cols*20 autocomplete dirName disabled? name placeholder readOnly? required? wrap
 Output:output:name
@@ -1361,7 +1364,7 @@ member(G.HTMLTextAreaElement, {
   get textLength() { return this.value.length; },
 });
 member(G.HTMLButtonElement, { get type() { const s = E(this), t = lower(hAttr(s.id, 'type') ?? ''); return t === 'reset' || t === 'button' || t === 'submit' ? t : hAttr(s.id, 'command') !== null || hAttr(s.id, 'commandfor') !== null || hMatches(s.id, 'select > button') ? 'button' : 'submit'; }, set type(v) { changeAttr(E(this), null, null, 'type', str(v)); } });
-const NOT_BELOW = new Set(['select', 'hr', 'option', 'datalist']);
+const NOT_BELOW = new Set(['select', 'hr', 'option', 'datalist', 'selectedcontent']);
 /** "List of options": not those inside another option, list or line, nor in a group of a group. */
 const optionsOf = (s) => hByTag(s.id, 'option').filter((id) => {
   let groups = 0;
@@ -1384,7 +1387,11 @@ function selectOf(s) {
 }
 /** How many lines of a list are seen at once. */
 const displaySize = (s) => { const n = wholeNumber(hAttr(s.id, 'size')); return n !== null && n > 0 ? n : hAttr(s.id, 'multiple') !== null ? 4 : 1; };
-const optionOff = (id) => { if (hAttr(id, 'disabled') !== null) return true; const p = hParent(id); return hName(p)[2] === 'optgroup' && hAttr(p, 'disabled') !== null; };
+const optionOff = (id) => {
+  if (hAttr(id, 'disabled') !== null) return true;
+  for (let p = hParent(id); p !== null && hKind(p) === ELEMENT; p = hParent(p)) { const n = hName(p)[2]; if (n === 'optgroup') return hAttr(p, 'disabled') !== null; if (NOT_BELOW.has(n)) return false; }
+  return false;
+};
 function selectedIds(s) {
   const all = optionsOf(s), on = all.filter((id) => isSelected(S(wrap(id))));
   if (hAttr(s.id, 'multiple') !== null) return on;
@@ -1421,7 +1428,7 @@ member(G.HTMLSelectElement, {
   },
   remove(i) { const s = E(this); if (arguments.length === 0) removeNode(s); else this.options.remove(i); },
   get selectedIndex() { const s = E(this), x = selectedIds(s)[0]; return x === undefined ? -1 : optionsOf(s).indexOf(x); },
-  set selectedIndex(v) { const s = E(this), all = optionsOf(s); const i = v | 0; X.choices = true; for (const id of all) S(wrap(id)).selected = false; if (all[i] !== undefined) { const o = S(wrap(all[i])); o.selected = o.dirtySelected = true; } s.noneSelected = all[i] === undefined ? all.join() : undefined; showField(s); },
+  set selectedIndex(v) { const s = E(this), all = optionsOf(s); const i = v | 0; X.choices = true; for (const id of all) S(wrap(id)).selected = false; if (all[i] !== undefined) { const o = S(wrap(all[i])); o.selected = o.dirtySelected = true; } s.noneSelected = all[i] === undefined ? all.join() : undefined; showField(s); showChosen(s); },
   get value() { const x = selectedIds(E(this))[0]; return x === undefined ? '' : wrap(x).value; },
   set value(v) { const t = str(v), all = optionsOf(E(this)); this.selectedIndex = all.findIndex((id) => wrap(id).value === t); },
 });
@@ -1430,7 +1437,7 @@ member(G.HTMLOptionElement, {
   get value() { return hAttr(E(this).id, 'value') ?? this.text; }, set value(v) { changeAttr(E(this), null, null, 'value', str(v)); },
   get label() { return hAttr(E(this).id, 'label') ?? this.text; }, set label(v) { changeAttr(E(this), null, null, 'label', str(v)); },
   get selected() { const s = E(this), p = selectOf(s); return p && hAttr(p.id, 'multiple') === null ? selectedIds(p).includes(s.id) : isSelected(s); },
-  set selected(v) { const s = E(this), p = selectOf(s); if (v && p && hAttr(p.id, 'multiple') === null) for (const id of optionsOf(p)) S(wrap(id)).selected = false; s.selected = !!v; s.dirtySelected = true; X.choices = true; if (p) p.noneSelected = undefined; showField(p ?? s); },
+  set selected(v) { const s = E(this), p = selectOf(s); if (v && p && hAttr(p.id, 'multiple') === null) for (const id of optionsOf(p)) S(wrap(id)).selected = false; s.selected = !!v; s.dirtySelected = true; X.choices = true; if (p) p.noneSelected = undefined; showField(p ?? s); chosenAgain(p); },
   get index() { const s = E(this), p = selectOf(s); return p ? optionsOf(p).indexOf(s.id) : 0; },
   get form() { const p = selectOf(E(this)); return p ? formOf(p) : null; },
 });
@@ -1496,6 +1503,10 @@ function formAttribute(el, local, old, value) {
   if (local === 'selected' && el.local === 'option' && !el.dirtySelected) { el.selected = value !== null; X.choices = true; if (value !== null) onlyOption(el); const p = selectOf(el); if (p) { p.noneSelected = undefined; showField(p); } }
   if (el.local === 'select' && local === 'multiple' && value === null) { const on = optionsOf(el).filter((id) => isSelected(S(wrap(id)))); for (const id of on.slice(1)) S(wrap(id)).selected = false; }
   if (el.local === 'select' && (local === 'multiple' || local === 'size')) { el.noneSelected = undefined; if (el.picked) S(el.picked).version = -1; }
+  if ((local === 'selected' || local === 'disabled') && el.local === 'option' && X.mirrors && (old === null) !== (value === null)) chosenAgain(selectOf(el));
+  if (el.listing) listChanged(el);
+  if (local === 'disabled' && el.local === 'optgroup' && X.mirrors) chosenAgain(lineList(el.id));
+  if (el.local === 'select' && X.mirrors) { if (local === 'size') chosenAgain(el); else if (local === 'multiple' && (old === null) !== (value === null)) { if (value === null) showChosen(el); else showAllLines(el); } }
   if ((local === 'src' || local === 'srcdoc') && (el.local === 'iframe' || el.local === 'frame') && el.frame && !el.inserting && !(local === 'src' && hAttr(el.id, 'srcdoc') !== null)) navigateFrame(el, false);
   if (local === 'name' && el.frame && !isPlug(el)) el.targetName = undefined;
   if ((local === 'type' || local === (el.local === 'object' ? 'data' : 'src')) && isPlug(el) && connected(el)) plugChanged(el);
@@ -1546,7 +1557,7 @@ function elementChildrenChanged(el) {
 }
 function resetForm(s) {
   if (!dispatch(s, s.self, makeEvent(Event, 'reset', { bubbles: true, cancelable: true }))) return;
-  for (const id of formControls(s, true)) { const c = S(wrap(id)); if (isFace(c)) { callReaction(c, 'formResetCallback', []); continue; } if (c.value !== undefined && c.value !== (hAttr(c.id, 'value') ?? '')) fieldMoved(c); c.value = undefined; c.raw = undefined; c.checked = undefined; c.dirtyChecked = false; c.typed = false; c.badInput = false; c.used = false; if (c.files && c.local === 'input') c.files = undefined; if (c.local === 'output') { const t = c.defaultText; c.defaultText = undefined; if (t !== undefined) setTextContent(c, t); continue; } if (c.local === 'select') { c.noneSelected = undefined; for (const id of optionsOf(c)) { const o = S(wrap(id)); o.selected = undefined; o.dirtySelected = false; } } showField(c); }
+  for (const id of formControls(s, true)) { const c = S(wrap(id)); if (isFace(c)) { callReaction(c, 'formResetCallback', []); continue; } if (c.value !== undefined && c.value !== (hAttr(c.id, 'value') ?? '')) fieldMoved(c); c.value = undefined; c.raw = undefined; c.checked = undefined; c.dirtyChecked = false; c.typed = false; c.badInput = false; c.used = false; if (c.files && c.local === 'input') c.files = undefined; if (c.local === 'output') { const t = c.defaultText; c.defaultText = undefined; if (t !== undefined) setTextContent(c, t); continue; } if (c.local === 'select') { c.noneSelected = undefined; for (const id of optionsOf(c)) { const o = S(wrap(id)); o.selected = undefined; o.dirtySelected = false; } } showField(c); if (c.local === 'select') showChosen(c); }
 }
 /** Tells the page about every wrong field; the first one gets the focus. */
 function reportForm(f) {
@@ -1641,7 +1652,9 @@ function nothingChosen(s) {
   if (on.length === 0) return true;
   if (hAttr(s.id, 'multiple') !== null || (wholeNumber(hAttr(s.id, 'size')) ?? 1) > 1) return false;
   const first = optionsOf(s)[0];
-  return on[0] === first && hParent(first) === s.id && wrap(first).value === '';
+  if (on[0] !== first || wrap(first).value !== '') return false;
+  for (let p = hParent(first); p !== s.id; p = hParent(p)) if (hName(p)[2] === 'optgroup') return false;
+  return true;
 }
 const willValidate = (s) => {
   if (isFace(s)) return !faceDisabled(s) && hAttr(s.id, 'readonly') === null && !hMatches(s.id, 'datalist *');
@@ -1798,4 +1811,4 @@ function focusInside(s) {
   }
   return first;
 }
-const canFocus = (s) => (focusable(s) || (tabPlace(s) !== null && !isDisabled(s)) || (s.ns === HTML && hAttr(s.id, 'contenteditable') !== null && editWord(s.id) !== 'false' && editWord(s.id) !== null)) && (s.ns !== SVG || !svgHidden(s));
+const canFocus = (s) => (focusable(s) || (s.local === 'option' && openListOf(s) !== null && !optionOff(s.id)) || (tabPlace(s) !== null && !isDisabled(s)) || (s.ns === HTML && hAttr(s.id, 'contenteditable') !== null && editWord(s.id) !== 'false' && editWord(s.id) !== null)) && (s.ns !== SVG || !svgHidden(s)) && !(s.local === 'button' && isListButton(s));

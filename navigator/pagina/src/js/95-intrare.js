@@ -193,7 +193,7 @@ function inputMouse(type, node, x, y, button) {
     hFull('pressed', ...p.downs.get(button).filter((n) => S(n).k === ELEMENT).flatMap((n) => { const c = S(n).local === 'label' && S(n).ns === HTML ? n.control : null; return c ? [S(n).id, S(c).id] : [S(n).id]; }));
     const go = p.quiet || sendPress('mousedown', t, at.x, at.y, { button, detail: clicked.count });
     if (!p.quiet && go && button !== 0) { focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (button === 2 && connected(S(t))) caretFor(t, at.x, at.y); }
-    if (!p.quiet && go && button === 0) { const field = isTextField(S(t)) && docState(S(t)).active !== S(t) ? S(t) : null, was = field?.picks; focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) { pickLine(t, at.y); pressList(t); if ((field === null || field.picks === was) && !(pressForDrag(t, at.x, at.y) && (clicked.count < 2 || !X.mayDrag.text || (X.mayDrag = null)))) pickText('down', t, at.x, at.y, clicked.count); } }
+    if (!p.quiet && go && button === 0) { const field = isTextField(S(t)) && docState(S(t)).active !== S(t) ? S(t) : null, was = field?.picks; focusFrom(connected(S(t)) ? t : stillShown(p.downs.get(button)) ?? t); if (connected(S(t))) { pickLine(t, at.y); pressList(t, true); if ((field === null || field.picks === was) && !(pressForDrag(t, at.x, at.y) && (clicked.count < 2 || !X.mayDrag.text || (X.mayDrag = null)))) pickText('down', t, at.x, at.y, clicked.count); } }
     return go;
   }
   p.buttons &= ~bit;
@@ -205,7 +205,7 @@ function inputMouse(type, node, x, y, button) {
     sendPointer(p, last ? 'pointerup' : 'pointermove', target, { button });
   }
   const t = oldTarget(path, hit), kept = p.held;
-  if (t && !quiet) sendPress('mouseup', t, at.x, at.y, { button, detail: clicked.count });
+  if (t && !quiet && sendPress('mouseup', t, at.x, at.y, { button, detail: clicked.count }) && button === 0 && X.openUsed && connected(S(t))) releasedOn(t);
   if (last) { p.quiet = false; p.hold = null; if (kept) settleCapture(p); }
   const start = p.downs.get(button);
   p.downs.delete(button);
@@ -320,7 +320,7 @@ function inputTouch(type, node, x, y, id) {
     clicked.count = 1; clicked.target = null;
     if (!p.quiet) {
       const m = oldTarget(path, hit);
-      if (m) { sendInput(MouseEvent, 'mousemove', m, x, y, {}); if (sendInput(MouseEvent, 'mousedown', m, x, y, { detail: 1, buttons: 1 }) && alive(m)) focusFrom(m); if (alive(m)) sendInput(MouseEvent, 'mouseup', m, x, y, { detail: 1 }); }
+      if (m) { sendInput(MouseEvent, 'mousemove', m, x, y, {}); if (sendInput(MouseEvent, 'mousedown', m, x, y, { detail: 1, buttons: 1 }) && alive(m)) { focusFrom(m); pressList(m, true); } if (alive(m) && sendInput(MouseEvent, 'mouseup', m, x, y, { detail: 1 }) && X.openUsed && alive(m)) releasedOn(m); }
     } else focusFrom(hit);
     const c = stillShown(path);
     if (c) userClick(c, x, y, 0, p);
@@ -430,6 +430,7 @@ function emptySearch(s) {
 const ALONE = new Set(['text', 'search', 'tel', 'url', 'email', 'password', 'date', 'month', 'week', 'time', 'datetime-local', 'number']);
 function keyDefault(s, self, key) {
   if (key === 'Escape') { closeTop(docState(s)); return; }
+  if (listKey(s, key)) return;
   // (What the mouse still holds is not `:active` any more.)
   if (key === 'Tab') { hFull('pressed'); if (!whenTab(s, held.shiftKey ? -1 : 1)) moveFocus(held.shiftKey ? -1 : 1); return; }
   if (whenKey(s, key)) return;

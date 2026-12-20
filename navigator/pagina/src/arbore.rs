@@ -307,6 +307,10 @@ impl Arbore {
         self.sizes.get(&el).copied()
     }
     /// The children as they are shown: the shadow tree in place of them, what stands in a slot.
+    /// A list drawn by the page itself, open now.
+    pub(crate) fn is_open(&self, el: Node) -> bool {
+        self.marks(el).split(' ').any(|x| x == "open")
+    }
     pub(crate) fn shown_children(&self, el: Node) -> Vec<Node> {
         let list = |n: Node| {
             let (mut out, mut c) = (Vec::new(), self.first_child(n));
