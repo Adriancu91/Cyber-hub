@@ -34,6 +34,8 @@ import os
 import struct
 import time
 
+import punte
+
 WS_GUID = b"258EAFA5-E914-47DA-95CA-C5AB0DC85B11"  # RFC 6455 section 1.3
 MAX_HEAD = 8192
 
@@ -247,6 +249,15 @@ class Relay:
         self.log = Log(args.jurnal)
         self.os_link = None
         self.sessions = 0
+        self.bridge = None
+        if args.punte_cheie:  # C-202 (P6-TUF-119): the Claude <-> OS bridge, off unless asked for
+            if not (args.punte_public and args.punte_acord):
+                raise SystemExit("punte: --punte-cheie cere si --punte-public si --punte-acord")
+            oauth = punte.OAuth(args.punte_public, args.punte_acord,
+                                args.punte_intoarcere or ["https://claude.ai/api/mcp/auth_callback"],
+                                args.punte_stare, self.log)
+            self.bridge = punte.Bridge(punte.load_key(args.punte_cheie), oauth, self.log, args.ping, args.fara_pong,
+                                       args.preluare)
 
     # ---- OS side ----------------------------------------------------------------------------------------------
 
@@ -257,6 +268,9 @@ class Relay:
             return
         first, head = got
         parts = first.split(" ")
+        if self.bridge and len(parts) == 3 and parts[1].split("?")[0] in punte.Bridge.PUBLIC:
+            await self.bridge.on_public(reader, writer, parts[0], parts[1].split("?")[0], head)
+            return
         if len(parts) != 3 or parts[0] != "GET" or parts[1] != "/os":
             self.log(f"os: cerere refuzata ({parts[0] if parts else '?'}): 404")
             await answer(writer, "404 Not Found", "nu e aici")
@@ -293,6 +307,9 @@ class Relay:
             return
         first, head = got
         parts = first.split(" ")
+        if self.bridge and len(parts) == 3 and parts[1].split("?")[0] == "/authorize":
+            await self.bridge.on_consent(reader, writer, parts[0], parts[1], head)
+            return
         if len(parts) == 3 and parts[0] == "GET" and parts[1].split("?")[0] in PAGE_FILES:
             await serve_page_file(writer, parts[1].split("?")[0])
             return
@@ -390,6 +407,12 @@ async def main():
     ap.add_argument("--fara-pong", type=float, default=20.0)
     ap.add_argument("--preluare", type=float, default=5.0, help="cat asteapta pong-ul primului OS la un al doilea")
     ap.add_argument("--jurnal", default=os.path.expanduser("~/releu/jurnal.txt"))
+    # C-202 (P6-TUF-119): the bridge. The addresses are given here, at run time, never written in the hub.
+    ap.add_argument("--punte-cheie", help="fisierul punte.cheie (aceeasi cheie ca in OS); fara el, puntea e oprita")
+    ap.add_argument("--punte-public", help="adresa publica (Funnel), de ex. https://NUME; /mcp e conectorul")
+    ap.add_argument("--punte-acord", help="adresa paginii de acord in tailnet, de ex. https://NUME:PORT/authorize")
+    ap.add_argument("--punte-intoarcere", action="append", help="adresa de intoarcere permisa (implicit a claude.ai)")
+    ap.add_argument("--punte-stare", default=os.path.expanduser("~/releu/punte-oauth.json"))
     args = ap.parse_args()
     relay = Relay(args)
     servers = [await asyncio.start_server(relay.on_os, args.os_host, args.os_port),
@@ -397,7 +420,8 @@ async def main():
     if args.telefon_tcp:
         servers.append(await asyncio.start_server(relay.on_phone_tcp, args.telefon_host, args.telefon_tcp))
     relay.log(f"releu pornit: OS pe portul {args.os_port}, telefon (WebSocket) pe {args.telefon_port}"
-              + (f", TCP pe {args.telefon_tcp}" if args.telefon_tcp else ""))
+              + (f", TCP pe {args.telefon_tcp}" if args.telefon_tcp else "")
+              + (", puntea Claude pornita (/punte, /mcp)" if relay.bridge else ""))
     await asyncio.gather(*(s.serve_forever() for s in servers))
 
 

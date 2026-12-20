@@ -128,8 +128,32 @@ Nu poate vedea nimic (nu are cheia, iar pagina îl respinge), dar îl poate țin
 Leac posibil: o cale secretă (`GET /os/<semn>`), cu semnul scris în `telecomanda.releu`. Cere o schimbare mică în OS
 și una în releu.
 
+## Puntea Claude ↔ OS (C-202, P6-TUF-119, 20 dec 2026)
+Scrisă de la zero, după specificațiile publice: RFC 6749, 7591, 7636, 8414, 8707, 9728, pagina de autorizare MCP
+(2025-11-25) și pagina Claude despre autentificarea conectorilor (citită 20 dec). Codul: `punte.py`; proba: `proba-punte.py`.
+**Oprită implicit:** pornește doar cu `--punte-cheie`, `--punte-public` și `--punte-acord`, date la pornire. Adresele nu se scriu în hub.
+- **Legătura cu OS-ul** (`GET /punte`, forma din `integrare/cyber-universe/C-202_legatura_releu.md`):
+  - locul se dă doar după dovada cheii; o legătură fără dovadă se închide după 15 s și nu dă afară OS-ul legat;
+  - un al doilea OS primește `409` cât primul răspunde (sau lucrează la o cerere); unul mort e înlocuit;
+  - `RELEU` se trimite abia după ce locul e al noului OS;
+  - o cerere odată; o cerere lungă nu e tăiată de ping; o cerere căzută la mijloc primește `502` și nu se retrimite.
+- **Cine intră: OAuth 2.1** (claude.ai are doar câmpul „Server URL”):
+  - `POST /mcp` fără token → `401` cu `WWW-Authenticate: Bearer resource_metadata=…/.well-known/oauth-protected-resource/mcp`;
+  - metadatele resursei și ale serverului (`/.well-known/oauth-protected-resource[/mcp]`, `/.well-known/oauth-authorization-server`);
+  - `/register`: doar clienți publici și doar adresa de întoarcere `https://claude.ai/api/mcp/auth_callback` (altele, cu `--punte-intoarcere`);
+  - **pagina de „da” (`/authorize`) e doar pe portul telefonului, în tailnet**: din internet nimeni nu poate spune „da”;
+  - PKCE S256 obligatoriu; codul ține 60 s și merge o singură dată; tokenul de acces ține 1 h, cel de reînnoire 30 de zile și se schimbă la fiecare folosire;
+  - tokenul e legat de adresa `/mcp` (RFC 8707); în fișierul de stare (`~/releu/punte-oauth.json`, drepturi 600) stau doar amprentele SHA-256.
+- **Spre OS trec** doar `Content-Type`, `Accept`, `Origin`, `MCP-Protocol-Version`, `Mcp-Method`, `Mcp-Name`. Nu trec `Authorization` și `Cookie`.
+  Corpul are cel mult 1 MiB (`413`). Fără OS legat: `503`.
+- **Jurnalul:** ora, numele uneltei (antetul `Mcp-Name`), starea, octeții. Niciodată corpul, cheia sau un token.
+- Proba (`python3 laborator-tuf/releu/proba-punte.py`, 20 dec): **48 / 48**. Releul vechi (`proba-releu.py`) și pagina (`proba-pagina.py`) trec la fel.
+- **Urmează:** proba împreună cu OS-ul adevărat în QEMU (o cheie de probă), apoi releul de pe TUF pornit cu puntea și conectorul legat
+  din claude.ai de Adrian — doar unelte de citire la început.
+
 ## Fișiere
 - `releu.py` — releul.
+- `punte.py`, `proba-punte.py` — puntea Claude ↔ OS (C-202) și proba ei.
 - `proba-releu.py` — proba locală a releului.
 - `pagina/` — pagina de telefon (2.6).
 - `proba-pagina.py`, `proba-pagina-os.sh` — probele paginii (Firefox headless; a doua cu OS-ul real în QEMU).
