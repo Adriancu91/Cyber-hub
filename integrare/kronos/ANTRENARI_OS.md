@@ -3,7 +3,7 @@
 Scrie doar supraveghetorul Kronos. Centrul copiază cererea în `placa/coada-os.md` și hotărăște ora. Verdictul îl scrie Kronos, aici și în `plan/coada.md` din repo-ul lui.
 
 ## K-1 · 2 ore, fără bucăți, sămânța 1163 (S209 la Kronos)
-- **Scrisă:** 2026-12-20 02:20, înainte de probă · **stare:** cerută, nepornită; rândurile verificate de sesiunea OS (20 dec 03:13)
+- **Scrisă:** 2026-12-20 02:20, înainte de probă · **stare:** (20 dec 11:25) **în curs** — Q-6 pornit 10:04 pe `os-786`, apoi Q-7; cele trei condiții erau îndeplinite înainte de pornire (pre-înregistrarea urcată 09:31, CI 786 verde, sumele pachetului 4 / 4). Rândurile verificate de sesiunea OS (20 dec 03:13)
 - **„Da”-ul lui Adrian:** `DECIZII.md`, 20 dec 2026 02:09 (a și b).
 - **Când:** după noaptea 7 și nota ei (Q-5), într-o fereastră aleasă de centru. ~2 h 45 antrenarea + ~1 h 40 notele.
 
