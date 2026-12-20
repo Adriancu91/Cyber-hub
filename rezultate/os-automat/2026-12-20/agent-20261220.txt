@@ -242,3 +242,38 @@
 
 **Abateri:** nu apar erori sau avertismente. Testul 6/7 e inca in lucru. Toate citirile placii au reusit fara blocari.
 
+2026-12-20 04:42 tura 81
+**Ruleaza:** lista automata, pasul 6 din 7, un test pe placa video (72.819 pasi, lot 6). Jurnalul nu arata inca pasi facuti, viteza sau pierderi. Nu e nicio lucrare in /usb/lucrari. Calculatorul e pornit de aproximativ 9 h 13 min.
+
+**Placa video:** 67 °C, incarcare 100% (memoria placii 72%), nucleu la 1920 MHz, memorie la 9501 MHz, in starea de performanta maxima (P0).
+
+**Consum:** aproximativ 281 W din limita de 290 W. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e de la temperatura.
+
+**Memorie:** aproximativ 5,2 GB folositi, aproximativ 122 GB liberi.
+
+**Retea:** conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Toate valorile placii au fost citite fara probleme. Testul de la pasul 6 nu s-a terminat inca.
+
+2026-12-20 04:52 tura 86
+**Ce ruleaza:** lista automata e la pasul 6 din 7, testul placii video (adunare q8, lot 6, 72.819 pasi planificati). Nu e nicio alta lucrare activa. Calculatorul e pornit de aproximativ 9 ore si 24 de minute.
+
+**Placa video:** temperatura e de circa 67 °C, iar nucleul merge la 1905-1920 MHz si memoria la 9501 MHz. Nucleul e incarcat 100%, memoria placii 75%. Consumul e de circa 281 W, foarte aproape de limita de 290 W.
+
+**Abateri:** placa raporteaza o incetinire (cod 0x4), dar nu din cauza caldurii. Jurnalul nu arata inca cati pasi s-au facut, viteza sau pierderile.
+
+**Calculator:** sunt libere circa 122 GiB de memorie si sunt folositi circa 5,2 GiB. Reteaua e conectata la 100 Mb/s.
+
+Nu apar erori sau avertismente in jurnal.
+
+2026-12-20 05:03 tura 91
+**Acum ruleaza:** lista automata, testul 6 din 7 (test pe placa video, tinta 72.819 pasi, lot 6). Calculatorul e pornit de aproximativ 9 ore si 34 de minute.
+
+**Placa video:** temperatura e de aproximativ 67 °C, nucleul e incarcat 99% la 1920 MHz, iar memoria placii 70% la 9501 MHz. Puterea e de aproximativ 282 W din limita de 290 W, deci aproape de plafon. Placa incetineste putin din cauza limitei de putere, nu din cauza caldurii.
+
+**Memoria calculatorului:** sunt folositi aproximativ 5,2 GB, iar liberi aproximativ 122 GB.
+
+**Pasi, viteza si pierderi:** jurnalul nu arata inca aceste cifre pentru testul curent.
+
+**Abateri:** nu apar erori sau avertismente. Reteaua functioneaza (100 Mb/s), iar in dosarul de lucrari nu e nicio lucrare.
+
