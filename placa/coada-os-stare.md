@@ -15,3 +15,4 @@ Q-6 · GATA 12:56 · antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 
 Q-7 · PORNIT 13:01 · os-786
 Q-7 · GATA 14:45 · NOTE KRONOS: romana 1.330877; examen_bpb 0.457779; cod 0.944401; numere 0.527589; fabule 0.113950 (biti pe oct; REZULTAT: 1 rulate, 0 refuzate, 6219 s; teste pe
 Q-8 · PORNIT 01:39 · os-786
+Q-8 · GATA 01:57 · REZULTAT: 1 rulate, 0 refuzate, 1104 s; teste pe placa pornite: 0
