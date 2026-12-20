@@ -666,3 +666,13 @@ Nu apar erori sau avertismente in jurnal.
 
 **Cifre:** memoria are aproximativ 122 GiB libere si 5 GiB folositi. Reteaua e conectata la 100 Mb/s. Jurnalul nu arata pasi, viteza, pierderi sau temperatura pentru antrenare.
 
+2026-12-20 13:01 tura 1
+- **Acum:** calculatorul e pornit de aproape 3 ore (2 h 57 min). Lista automata s-a terminat, dar sistemul a ramas pornit. Se citeste urmatoarea lista de teste (Q-7), iar agentul tocmai a pornit.
+- **Antrenarea #513 pe placa video a trecut:** 5 pasi rulati, 0 refuzati, in 10297 s (cam 2 h 52 min). Valoarea pierderii (cat greseste modelul) a fost taiata din jurnal, iar viteza nu apare.
+- **Testul placii video:** toti pasii au trecut, cu 2.921.228 scrieri. Rapoartele au fost trimise pe GitHub fara erori.
+- **Abateri:**
+  - Placa a incercat 11 scrieri in afara zonei permise, la pasul i8e-golden. Sistemul le-a blocat.
+  - Un proces (firul 26) a fost oprit fortat (cod -9).
+  - Comanda de stare inca arata lista „in lucru”, desi jurnalul spune ca s-a terminat.
+- **Memorie:** sunt folositi aproximativ 5,4 GB, iar liberi sunt circa 122 GB. Temperatura nu apare in date. Reteaua merge (legatura la 100 Mb/s).
+
