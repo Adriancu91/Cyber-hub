@@ -749,7 +749,11 @@ impl Vm {
     /// Runs the prelude in the running realm and calls its function with `args`.
     pub fn call_prelude(&mut self, args: &[Value]) -> Res<Value> {
         let Some(code) = self.prelude.clone() else { return self.type_error("no prelude") };
-        match self.run_script(code) {
+        // (The collector has to wait: only we hold what the arguments are.)
+        self.native_depth += 1;
+        let made = self.run_script(code);
+        self.native_depth -= 1;
+        match made {
             Ok(f) => self.call(&f, Value::Undefined, args),
             Err(_) => Err(self.last_thrown.take().unwrap_or(Value::Undefined)),
         }
