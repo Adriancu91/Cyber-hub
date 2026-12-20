@@ -622,3 +622,27 @@ Nu apar erori sau avertismente, testul fiind inca in desfasurare. Jurnalul repet
 
 Nu apar erori sau avertismente in jurnal.
 
+2026-12-20 12:22 tura 66
+**Ce ruleaza:** lista automata e la pasul 4 din 5, un test pe placa video care are de facut 36.446 de pasi (raport: /usb/auto/raport-20261220-1004.txt). Calculatorul e pornit de aproximativ 2 ore si 18 minute.
+
+**Cifre:** jurnalul nu arata inca pasii facuti, viteza, pierderile sau temperatura. Se vad doar operatii obisnuite de comunicare cu placa video, care se repeta.
+
+**Memorie:** libera aproximativ 122 GB, folosita aproximativ 5,2 GB. Zona de lucru interna e folosita la aproximativ 7% (349 MB din 4,8 GB).
+
+**Retea:** conectata la 100 Mb/s, fara probleme.
+
+**Abateri:** nicio eroare sau avertisment. Testul nu s-a terminat inca, iar dupa el mai urmeaza pasul 5.
+
+2026-12-20 12:32 tura 71
+**Ce ruleaza:** lista automata e la pasul 4 din 5, un test al placii video (tinta 36.446 pasi). Jurnalul nu arata inca pasul atins, viteza sau pierderile.
+**Placa video:** 67,3 °C, nucleu la 1920 MHz, memorie la 9501 MHz, incarcare nucleu 100, memorie 74, la performanta maxima (P0).
+**Putere:** 281 W din limita de 290 W. Placa e incetinita usor, dar nu din cauza temperaturii.
+**Calculator:** pornit de aproximativ 2 h 29 min. Memorie libera aproximativ 122,5 GiB, folosita aproximativ 5,2 GiB. Reteaua e conectata la 100 Mb/s.
+**Abateri:** fara erori sau avertismente. Testul e inca in lucru.
+
+2026-12-20 12:43 tura 76
+**Ruleaza:** lista automata, pasul 4 din 5: testul placii cu 36446 de pasi tinta, lot 6. Calculatorul e pornit de aproximativ 2 h 39 min. Nu exista alte lucrari in coada.
+**Placa video:** 67 °C, incarcare 99% (memoria placii 72%), ceas 1920 MHz (memorie 9501 MHz), mod de performanta maxima P0. Consuma aproximativ 281 W, aproape de limita de 290 W.
+**Memoria calculatorului:** folosit aproximativ 5,2 GB, liber aproximativ 122,5 GB. Reteaua merge la 100 Mb/s.
+**Abateri:** fara erori sau avertismente. Placa raporteaza un motiv de incetinire activ (codul 0x4), dar nu e din cauza temperaturii. Randurile noi din jurnal nu arata pasii facuti, viteza sau pierderile, deci progresul testului nu se vede inca.
+
