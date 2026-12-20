@@ -13,3 +13,4 @@ Q-5 · GATA 09:00 · EXAMEN: bpb 1.2683 pe grupul de 3 texte (suma bitilor 35786
 Q-6 · PORNIT 10:04 · os-786
 Q-6 · GATA 12:56 · antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 cu arena in VRAM: pierderea porneste de la ln V si ; REZULTAT: 5 rulate, 0 refuzate, 10297 s; teste p
 Q-7 · PORNIT 13:01 · os-786
+Q-7 · GATA 14:45 · NOTE KRONOS: romana 1.330877; examen_bpb 0.457779; cod 0.944401; numere 0.527589; fabule 0.113950 (biti pe oct; REZULTAT: 1 rulate, 0 refuzate, 6219 s; teste pe
