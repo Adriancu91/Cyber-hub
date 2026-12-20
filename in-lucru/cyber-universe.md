@@ -1,1 +1,1 @@
-ocupat · început 2026-12-20 22:36 · sarcina: C-202 scenariul QEMU pentru proba împreună a punții (cererea laboratorului) · estimat gata: 00:30
+liber · terminat 2026-12-20 22:57 · următorul pas: proba punții pe TUF (laboratorul, `punte-tine`); rezultatul lui K-1; CI-ul lui `7be2071`
