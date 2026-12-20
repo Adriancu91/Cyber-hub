@@ -1,0 +1,109 @@
+== ciclu de test din hub: raport Cyber Universe OS ==
+comanda: Q-7 (ciclu-test os-786)
+nucleu: cyber-universe 0.1.0 (cyber-gpu e475dbb)
+ora: 2026-12-20 14:45:04
+== ciclu-test os-786 ==
+-- actualizeaza --versiune os-786 (codul 0)
+actualizeaza: intreb GitHub de versiunea os-786 (Adriancu91/cyber-universe, cu token)
+actualizeaza: atentie: OS-ul nu are inca cheia de semnare (/etc/cheie-actualizari.pub); verific doar sumele SHA-256
+actualizeaza: fel: mica (versiunea 786) - P6-558: raportul unei liste din coada hub-ului isi pastreaza sfarsitul (rezumatul, verdictul) cand trece de 400 KiB, cu 
+actualizeaza: ce s-a schimbat: P6-558: raportul unei liste din coada hub-ului isi pastreaza sfarsitul (rezumatul, verdictul) cand trece de 400 KiB, cu un rand despre ce lipseste din mijloc (…; P6-557: nicio captura cu seiful deschis, nici daca fereastra lui apare cat porneste aplicatia; proba aplicatii nu mai trece din noroc (CI 781 rosu la teste-11); P6-556: acelasi rand rulat de doua ori nu mai pierde primul model - la acelasi pas cu alte greutati al doilea primeste -2, ultimul-513 il ia pe cel nou; rotire…; P6-555: cheile merg si pe SSD - instaleaza-os scrie duce pe disc tokenul GitHub si, din hub/, permisiunile, cheile, comutatoarele si jurnalele de numere (unite…; P6-554: Kronos pornit din OS, partea OS - modelul are cheile kronos.* ale startului, pachetul ales dupa nume, alt start = alta rulare, cele cinci note in stare…
+actualizeaza: versiunea ceruta: os-786 (commit 5ab06b267f305964fef62303799ed8e104d7c789)
+actualizeaza: stick-ul are deja aceasta versiune, nimic de facut
+
+stick-ul are deja os-786: testul porneste acum
+CICLU GATA (os-786): NOTE KRONOS: romana 1.330877; examen_bpb 0.457779; cod 0.944401; numere 0.527589; fabule 0.113950 (biti pe oct; REZULTAT: 1 rulate, 0 refuzate, 6219 s; teste pe placa pornite: 1
+-- raportul listei: /usb/auto/raport-20261220-1301.txt
+== bucla automata: raport Cyber Universe OS ==
+lista: /usb/auto/teste.txt
+nucleu: cyber-universe 0.1.0 (cyber-gpu e475dbb)
+/usb/VERSIUNE: commit 5ab06b267f305964fef62303799ed8e104d7c789
+pornit: 2026-12-20 13:01:18 · ceasul de siguranta: 120 min
+dupa lista: OS-ul ramane pornit, fara repornire (`ramai`, C-198 3.2)
+oprire de urgenta: activa (hub live/urgenta.md, la ~2 min) · ore-max: -
+
+== [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare ==
+== heap inainte: 43049 / 4993476 KiB (limita 8192 MiB) ==
+auto: agent veghe pornit in fundal (id 132): cifrele in hub la ~2 min, rezumatul lui Claude la ~10 min si la orice abatere
+in lucru: run kronos --model ultimul-513 --note-kronos /usb/antrenare (de la 2026-12-20 13:01:19)
+ultimul-513 = run kronos --model /disk/antrenare/punct-513/model_513_pas_33085.kgr --note-kronos /usb/antrenare
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+kronos: SHA-256 36bbcecd54e38630905d3b5ec1185cb9919dc67703efbfb9b28ae58bcd026933 (nicio suma asteptata: --suma sau /disk/antrenare/punct-513/model_513_pas_33085.kgr.sha256)
+kronos: model antrenat in OS: #513 pe placa, 33085 pasi (vocabular 16384 E 768 capete 12 straturi 12 context 512; pasi 36446; lot 6 x 512; date sintetice; mixt 1; F7 0; rata kronos 6e-4 456 2280 9120; start pachet; adunare 4; loturi diferite in adunare 4; ferestre pachet; startul e1207b7e65a5ee8e); P6-432 (suma lui nu e o suma publicata de Kronos)
+kronos: reglaj: niciun fisier pentru `Intel-R-Core-TM-i9-10980XE-CPU-3-00GHz` (kronos-calcul --cauta il scrie); valorile implicite
+kronos: /disk/antrenare/punct-513/model_513_pas_33085.kgr (f32, 374 MiB, citit in 2530 ms): 12 straturi, 12 capete, n_emb 768, context 512, vocabular 16384, 98022912 parametri
+kronos: sursa `antrenat in OS: #513 pe placa, 33085 pasi (vocabular 16384 E 768 capete 12 straturi 12 context 512; pasi 36446; lot 6 x 512; date sintetice; mixt 1; F7 0; rata kronos 6e-4 456 2280 9120; start pachet; adunare 4; loturi diferite in adunare 4; ferestre pachet; startul e1207b7e65a5ee8e); P6-432`, tokenizer 214851 octeti; vectori AVX2+FMA, 1 fir, ordine t-j
+kronos: proiectia la generare pe 1 fir (cate capete are modelul)
+kronos: tokenizer Ws: 16127 imbinari, 16384 simboluri (Unicode 15.1.0)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+kronos: examen /usb/antrenare/validare/1/validare_curata.txt: 99694 caractere (100000 cerute), 103501 octeti, 32515 simboluri, 64 ferestre de cel mult 512; biti 118810.417; bpb 1.1479; bucati corecte 49.71% (16164 din 32514); octeti ghiciti 43.51%; 969810 ms; fisierul: 4856684 octeti, SHA-256 24916dc66a4ecbe738b05fd04060c4f31f73eab80c623d734f56f7cb8bb71054; bucata SHA-256 21b6681e7df86b4ea7bf61ef034081d73b76a2fcf0080793f0740c4195420179
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+kronos: examen /usb/antrenare/validare/2/validare_curata.txt: 96532 caractere (100000 cerute), 98395 octeti, 28668 simboluri, 56 ferestre de cel mult 512; biti 140880.681; bpb 1.4318; bucati corecte 37.41% (10724 din 28667); octeti ghiciti 30.68%; 854630 ms; fisierul: 25494517 octeti, SHA-256 9c5e4d2f6a15a3f7239d1277045d338fa07481bae6ad0b90292e6d559e953dcf; bucata SHA-256 1264ab18da51a014a86f2f54a7724eb29d96588a9e28564c8cc880d454502d33
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+kronos: examen /usb/antrenare/validare/3/validare_curata.txt: 74448 caractere (100000 cerute), 80259 octeti, 23118 simboluri, 46 ferestre de cel mult 512; biti 115822.519; bpb 1.4431; bucati corecte 34.38% (7948 din 23117); octeti ghiciti 26.21%; 689080 ms; fisierul: 400624 octeti, SHA-256 9eaef8570113f456b9a97470155bb2bc6a1a388967d237f3e30930c8927bc78f; bucata SHA-256 9922ef8ea92486d677142ffa3e8191f1ca46eb80bf048b738442510d91504fdd
+kronos: EXAMEN: bpb 1.3309 pe grupul de 3 texte (suma bitilor 375513.618 / suma octetilor 282155, ca bpb_romana_curat la Kronos; mai mic = mai bine)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+kronos: examen /usb/antrenare/examen_bpb/validare.txt: 100000 caractere (100000 cerute), 100064 octeti, 24805 simboluri, 49 ferestre de cel mult 512; biti 45807.171; bpb 0.4578; bucati corecte 65.95% (16359 din 24804); octeti ghiciti 61.17%; 739310 ms; fisierul: 2013211 octeti, SHA-256 fb1af2a208d120425a104d1fa76881b85ab906a633d93e9f24ce45c07693d491; bucata SHA-256 1f794ededc5b2e3186c9ea51dd632b27c9f867e69cb0c2d5df6c941bce595deb
+kronos: EXAMEN examen_bpb: bpb 0.4578 (primele 100000 caractere, netaiate, ca module/examen_bpb.py; mai mic = mai bine)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+kronos: examen /usb/antrenare/martori/cod/validare.txt: 94171 caractere (100000 cerute), 94174 octeti, 32249 simboluri, 63 ferestre de cel mult 512; biti 88938.020; bpb 0.9444; bucati corecte 61.94% (19973 din 32248); octeti ghiciti 54.90%; 958830 ms; fisierul: 6867734 octeti, SHA-256 760fa5c2b2f874b7fc0bc9bd2824724cdaec925fa9faf50797592559abb54ced; bucata SHA-256 69131593fb3d03f265aecf3bee71c23bf9ebbdd7f47b57c8ba1a0cbbbddcde53
+kronos: EXAMEN martor cod: bpb 0.9444 (bucata taiata ca inceput_de_text, ca unelte/martori_date.py; mai mic = mai bine)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+kronos: examen /usb/antrenare/martori/numere/validare.txt: 99053 caractere (100000 cerute), 101051 octeti, 43277 simboluri, 85 ferestre de cel mult 512; biti 53313.347; bpb 0.5276; bucati corecte 80.95% (35033 din 43276); octeti ghiciti 78.50%; 1286310 ms; fisierul: 101051 octeti, SHA-256 b9c6fb6d382bd536b1a22091d0e3cf0c332966402518eae36a6a4dd475351198; bucata SHA-256 b9c6fb6d382bd536b1a22091d0e3cf0c332966402518eae36a6a4dd475351198
+kronos: EXAMEN martor numere: bpb 0.5276 (bucata taiata ca inceput_de_text, ca unelte/martori_date.py; mai mic = mai bine)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (1968 octeti)
+kronos: examen /usb/antrenare/martori/fabule/validare.txt: 98510 caractere (100000 cerute), 107999 octeti, 22802 simboluri, 45 ferestre de cel mult 512; biti 12306.456; bpb 0.1139; bucati corecte 88.05% (20077 din 22801); octeti ghiciti 86.83%; 676680 ms; fisierul: 35902424 octeti, SHA-256 83368816c8bfdd2c13126a884c990976d4d87a59c79bdb7d37b846f415250d06; bucata SHA-256 3411f898cb8e072d5e006cfc5c62de03cb112a18cb1c675a981fbd5ce0d25905
+kronos: EXAMEN martor fabule: bpb 0.1139 (bucata taiata ca inceput_de_text, ca unelte/martori_date.py; mai mic = mai bine)
+kronos: NOTE KRONOS: romana 1.330877; examen_bpb 0.457779; cod 0.944401; numere 0.527589; fabule 0.113950 (biti pe octet, mai mic = mai bine)
+-- gata in 6196750 ms
+== heap la sfarsitul listei: 43108 / 4993476 KiB (limita 8192 MiB) ==
+auto: agent veghe oprit (id 132); tura finala:
+agent: 4 simboluri intrare (+2630 cache), 712 iesire = 0.102773 $; azi 9.590870 $ din plafonul de 40.000000 $
+agent: veghe tura 1: 0 abateri noi; cu rezumat; in hub: live/os-agent.md actualizat (os/live); live/os-agent.md actualizat, rezultate/os-automat/2026-12-20/agent-20261220.txt actualizat (main)
+agent: veghe: comenzi: nicio comanda noua
+
+== REZULTAT: 1 rulate, 0 refuzate, 6219 s; teste pe placa pornite: 1 ==
