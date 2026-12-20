@@ -1,1 +1,1 @@
-liber · terminat 2026-12-20 09:46 · următorul pas: K-1 pe `os-786` (pornirea: centrul); C-202: protocolul, după citirea specificației MCP; pasul `punte` în CI când nu lucrează o rulare programată
+ocupat · început 2026-12-20 10:08 · sarcina: C-202 protocolul MCP, fără rețea (P6-559 pasul 4; Adrian de față) · estimat gata: 11:00
