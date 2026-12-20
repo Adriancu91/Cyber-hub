@@ -134,3 +134,30 @@
 - **Retea:** conectata la 100 Mb/s, fara probleme.
 - **Jurnal:** programul „gh-ia” a cerut acces la cheia de GitHub (mesaj informativ), iar un proces s-a incheiat normal. Nicio eroare si niciun avertisment.
 
+2026-12-20 02:36 tura 21
+**Ce ruleaza:** lista automata e la pasul 6 din 7. Testul pe placa nr. 2 tocmai a pornit (cheile sunt puse), deci **nu e inca terminat**. Nu exista lucrari in /usb/lucrari.
+
+**Cifre:** calculatorul merge de circa 7 ore si 7 minute. Memorie libera: circa 122 GiB, folosita circa 5,1 GiB. Reteaua e conectata la 100 Mb/s. Testul are setati 72.819 pasi, dar in jurnal nu apar inca pasi facuti, viteza, pierderi sau temperatura.
+
+**Abateri:** nu sunt erori sau avertismente. Un rand din jurnal e taiat la jumatate, iar urmatorul rand e lipit de el. Programul gh-ia a cerut de doua ori cheia GitHub, ceea ce e trecut in jurnal ca informatie obisnuita.
+
+2026-12-20 02:46 tura 26
+**Ce ruleaza:** lista automata este la pasul 6 din 7, un test pe placa video programat pentru 72.819 pasi. Raportul se scrie in /usb/auto/raport-20261220-0154.txt. In /usb/lucrari nu e nicio lucrare. Calculatorul e pornit de aproximativ 7 ore si 17 minute.
+
+**Placa video:** lucreaza la incarcare maxima (nucleu 100%, memorie 72%), la 67 °C. Ceasurile sunt 1920 MHz pe nucleu si 9501 MHz pe memorie. Consuma in medie aproximativ 282 W, aproape de limita de 290 W.
+
+**Memoria calculatorului:** sunt libere aproximativ 122 GB si folositi aproximativ 5,2 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza o incetinire cu codul 0x4, care nu e de la temperatura. Aceste randuri din jurnal nu arata pasul curent, viteza sau pierderile testului.
+
+2026-12-20 02:57 tura 31
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video cu 72.819 pasi planificati (lot 6). In jurnal nu apar inca pasi facuti, viteza sau pierderi. Calculatorul merge de aproximativ 7 ore si 28 de minute.
+
+**Placa video:** 67 °C, lucreaza la 100% (memoria ei la 72%), pe treapta maxima de performanta. Ceasurile sunt 1920 MHz (nucleu) si 9501 MHz (memorie). Consuma aproximativ 281 W din limita de 290 W.
+
+**Abateri:** placa e frânata usor (cod 0x4). Nu e din cauza temperaturii, probabil din cauza limitei de putere, de care e aproape. Jurnalul mai are o nota care apare des: „fereastra cu Adrian (P6-42)”.
+
+**Memoria calculatorului:** sunt libere aproximativ 122 GB, iar folositi sunt aproximativ 5,2 GB.
+
+**Restul:** reteaua functioneaza (100 Mb/s). Nu exista erori sau avertismente.
+
