@@ -741,7 +741,7 @@ function valueAt(e, prop, frames, progress, iteration, under) {
 const live = new Set(), events = [];
 /** Of 89-miscari.js. */
 let cssEvents, cssStopped;
-let ticking = false, scrolledNow = false;
+let ticking = false, scrolledNow = false, again = false;
 /** (One count for all the windows.) */
 const nextNumber = () => (X.animationsMade = (X.animationsMade ?? 0) + 1);
 /** "Composite order": transitions, then animations of style sheets, then the others. */
@@ -776,7 +776,7 @@ function showStyle(el, pseudo = null) {
   el.animatedText = text;
   hAnimated(el.id, text);
 }
-function changed(a) { live.add(a); if (a.css) a.css.due = true; if (a.effect?.target) showStyle(a.effect.target, a.effect.pseudo); tickSoon(); }
+function changed(a) { live.add(a); again = true; if (a.css) a.css.due = true; if (a.effect?.target) showStyle(a.effect.target, a.effect.pseudo); tickSoon(); }
 function nowOf(a) {
   if (a.hold !== null) return a.hold;
   const t = timeOf(a.timeline);
@@ -899,6 +899,8 @@ function tickSoon() {
 function tick() {
   ticking = true;
   try { tickNow(); } finally { ticking = false; }
+  // (What the listeners have changed is looked at once more, even if nothing runs.)
+  if (again && [...live].some((a) => !a.timeline?.scroll && stateOf(a) === 'finished')) scrolledNow = true;
   tickSoon();
 }
 function tickNow() {
@@ -914,6 +916,7 @@ function tickNow() {
     if (a.pending === null && (stateOf(a) === 'idle' || a.effect === null || a.timeline?.scroll ? stateOf(a) === 'idle' : !relevant(a) && stateOf(a) !== 'running')) { live.delete(a); }
   }
   replaceOld();
+  again = false;
   for (const el of shown) showStyle(el);
   checkpoint();
   const list = events.splice(0).sort((x, y) => (x.at === y.at ? order(x.a, y.a) : x.at - y.at));

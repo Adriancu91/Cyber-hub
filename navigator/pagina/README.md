@@ -238,5 +238,16 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - `cyber_js` **nu s-a schimbat**.
 - Uneltele noastre: `VARIANTS=1` la `examples/wpt` (testele care cer să fie rulate cu mouse, deget și creion), `tools/scene/liste/text.html` și `selectori.html` (cu `node ../erori.mjs text.html`).
 
+### Sesiunea 35 (20 dec 2026)
+- **O greșeală veche, importantă, reparată:** `matrixTransform(getScreenCTM().inverse())` la SVG (felul obișnuit în care hărțile și graficele află unde e mouse-ul) dădea eroare: o funcție a legăturii purta același nume cu alta. Acum e o probă care caută numele date de două ori.
+- **Ce e sub mouse într-un desen SVG** o află legătura singură (`src/js/37-svg-atins.js`): forma, linia ei, literele, `clip-path`, `pointer-events`, formele rotite. Ție îți ajunge să spui, ca până acum, că la locul acela e `<svg>`-ul (sau forma, dacă o știi). `Pagina::hit_test_in` și `Page::mouse` nu s-au schimbat. Pentru numele din `computed_style` ale unui desen e bine ca `overflow` să fie `hidden` din fabrică pentru un `<svg>` din pagină.
+- **Transformările din jurul unui `<svg>`** (`transform`, `scale`, `rotate` pe el sau pe ce e în jur): legătura le citește cu `computed_style` și se așteaptă ca `rects` să fie dreptunghiul din jurul cutiei **după** transformare, cum cere `getBoundingClientRect`.
+- **`focusgroup`** (nou în toate navigatoarele, încă provizoriu): săgețile umblă prin bare de unelte, file, meniuri și tabele; Tab vede tot grupul ca pe o singură oprire. Nimic de făcut la gazdă. Tab ține acum seamă și de `reading-flow` / `reading-order`, dacă le spui prin `computed_style`.
+- **Filmele cu butoane** (`<video controls>`, `<audio controls>`) pot avea focusul, ca în celelalte navigatoare.
+- **Animații care merg cu derularea** (nou): `ScrollTimeline`, `ViewTimeline` și, din foile de stil, `animation-timeline`, `animation-range`, `scroll-timeline`, `view-timeline`, `timeline-scope`. **De văzut la unire:** legătura le întreabă prin `Pagina::motion_style` și `computed_style`; dacă foile tale nu țin aceste proprietăți, animațiile merg ca până acum, cu timpul. Când omul derulează, cheamă `Page::scrolled`, ca și acum: de acolo știe legătura să miște. Cât timp nimeni nu derulează, nu rulează nimic.
+- **O animație care nu dă o mărime în px** (`width: auto`, procente): `getComputedStyle` ia mărimea folosită de la tine (`computed_style`), cu animația în ea.
+- `cyber_js` **nu s-a schimbat**.
+- Uneltele noastre: `tools/scene/liste/desene.html` (60 de desene făcute la întâmplare: ce e sub mouse, cutii, matrice; `INTRARE=1 … pagina`, față de Chromium).
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.
