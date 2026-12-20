@@ -466,7 +466,11 @@ impl Arbore {
     }
     /// Sizes as they came out ("used values").
     fn used(&mut self, el: Node, property: &str) -> Option<String> {
-        if !matches!(property, "width" | "height") && !property.starts_with("border-") && !property.starts_with("padding-") && !matches!(property, "overflow-x" | "overflow-y" | "overflow") {
+        if !matches!(property, "width" | "height" | "margin-top" | "margin-right" | "margin-bottom" | "margin-left") && !property.starts_with("border-") && !property.starts_with("padding-") && !matches!(property, "overflow-x" | "overflow-y" | "overflow") {
+            return None;
+        }
+        // (`auto` margins: what they came to.)
+        if property.starts_with("margin-") && self.all_props(el).get(property).is_none_or(|v| v != "auto") {
             return None;
         }
         let doc = self.owner_document(el);
@@ -485,12 +489,16 @@ impl Arbore {
         if let Some(i) = ["top", "right", "bottom", "left"].iter().position(|s| property.strip_prefix("padding-") == Some(s)) {
             return Some(px(p.padding[i]));
         }
+        if let Some(i) = ["top", "right", "bottom", "left"].iter().position(|s| property.strip_prefix("margin-") == Some(s)) {
+            return if p.inline { None } else { Some(px(p.margin[i])) };
+        }
         if p.inline || !matches!(property, "width" | "height") {
             return None;
         }
         let whole = self.all_props(el).get("box-sizing").is_some_and(|v| v == "border-box");
         let edge = |a: usize, b: usize| if whole { 0.0 } else { p.border[a] + p.border[b] + p.padding[a] + p.padding[b] };
-        Some(px(if property == "width" { r.w - edge(1, 3) } else { r.h - edge(0, 2) }))
+        let (w, h) = p.unbent.unwrap_or((r.w, r.h));
+        Some(px(if property == "width" { w - edge(1, 3) } else { h - edge(0, 2) }))
     }
 
     fn push(&mut self, kind: NodeKind, doc: Node) -> (Node, &mut Item) {

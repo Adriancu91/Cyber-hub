@@ -457,10 +457,32 @@ function scrollNow(t) {
   return { s, down, back, at: Math.abs(down ? self.scrollTop : self.scrollLeft), most, seen: down ? self.clientHeight : self.clientWidth };
 }
 /** For a ViewTimeline: at which places of the scrolling each part of the way through begins and ends. */
+/** The box of the subject where the layout put it: the moves of `translate` / `transform: translate()` of it and of the boxes
+ * between it and the scroller do not count for a view timeline. */
+function unmovedBox(e, scroller) {
+  const b = boxOf(e);
+  let dx = 0, dy = 0;
+  for (let x = e; x !== null && x !== scroller && (x.k === ELEMENT || x.host); x = shownParent(x)) {
+    if (x.k !== ELEMENT || x.ns !== HTML) continue;
+    const r = rectsOf(x), w = r[2] ?? 0, h = r[3] ?? 0, len = (v, of) => (v.endsWith('%') ? (parseFloat(v) * of) / 100 : parseFloat(v) || 0);
+    const tr = hStyle(x.id, 'translate');
+    if (tr && tr !== 'none') { const [u, v = '0px'] = tr.trim().split(/\s+/); dx += len(u, w); dy += len(v, h); }
+    const t = hStyle(x.id, 'transform');
+    if (t && t !== 'none') {
+      for (const [, f, inner] of t.matchAll(/([a-zA-Z0-9]+)\(([^()]*)\)/g)) {
+        const v = inner.split(',').map((q) => q.trim()), k = lower(f);
+        if (k === 'translate' || k === 'translate3d') { dx += len(v[0], w); dy += len(v[1] ?? '0px', h); }
+        else if (k === 'translatex') dx += len(v[0], w);
+        else if (k === 'translatey') dy += len(v[0], h);
+      }
+    }
+  }
+  return [b[0] - dx, b[1] - dy, b[2], b[3]];
+}
 function partsSeen(t) {
   const g = scrollNow(t);
   if (g === null || !t.subject) return null;
-  const b = boxOf(t.subject), root = isRoot(g.s), a = root ? [0, 0] : innerBox(g.s, 'border');
+  const b = unmovedBox(t.subject, g.s), root = isRoot(g.s), a = root ? [0, 0] : innerBox(g.s, 'border');
   if (hRects(t.subject.id).length === 0 && b[2] === 0 && b[3] === 0) return null;
   const i = g.down ? 1 : 0, size = b[i + 2], from = g.back ? a[i] + g.seen - (b[i] + size) : b[i] - a[i], at = from + g.at;
   const [x, y] = t.inset, first = x === null ? 0 : x(g.seen), last = y === null ? 0 : y(g.seen), seen = g.seen;

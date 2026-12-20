@@ -30,10 +30,18 @@ function rectsOf(s) {
   const x0 = Math.min(...x), y0 = Math.min(...y);
   return [x0, y0, Math.max(...x) - x0, Math.max(...y) - y0];
 }
+/** [w, h] of the border box as laid out, before any `transform` around it bends it (`offsetWidth`, `clientWidth`). */
+function unbentSize(s, b = boxOf(s)) {
+  if (b[2] === 0 && b[3] === 0) return [0, 0];
+  if (s.ns !== HTML || inLine(s) || bentBy(s) === null) return [b[2], b[3]];
+  const p = geoPlaceOf(s);
+  return p?.bent ? p.size : [b[2], b[3]];
+}
 const boxOf = (s) => { const r = connected(s) ? rectsOf(s) : []; if (r.length === 0) return [0, 0, 0, 0]; let [x, y, w, h] = r; for (let i = 4; i < r.length; i += 4) { const a = Math.min(x, r[i]), b = Math.min(y, r[i + 1]); w = Math.max(x + w, r[i] + r[i + 2]) - a; h = Math.max(y + h, r[i + 1] + r[i + 3]) - b; x = a; y = b; } return [x, y, w, h]; };
 /** [x, y, w, h] without the borders (`what` = 'border') or without paddings too ('padding'). */
 function innerBox(s, what) {
-  let [x, y, w, h] = boxOf(s);
+  const box = boxOf(s);
+  let [x, y] = box, [w, h] = unbentSize(s, box);
   for (const [k, tail] of [['border', '-width'], ['padding', '']]) {
     const [t, r, b, l] = insetsOf(s, k, tail);
     x += l; y += t; w = Math.max(0, w - l - r); h = Math.max(0, h - t - b);
@@ -237,8 +245,8 @@ member(HTMLElement, {
   get offsetParent() { return offsetParentOf(E(this))?.self ?? null; },
   get offsetTop() { return offsetOf(E(this), 1); },
   get offsetLeft() { return offsetOf(E(this), 0); },
-  get offsetWidth() { return Math.round(boxOf(E(this))[2]); },
-  get offsetHeight() { return Math.round(boxOf(E(this))[3]); },
+  get offsetWidth() { return Math.round(unbentSize(E(this))[0]); },
+  get offsetHeight() { return Math.round(unbentSize(E(this))[1]); },
   scrollParent() {
     const s = E(this), d = docState(s), root = rootState(s);
     if (!connected(s) || hRects(s.id).length === 0 || s === rootState_(d) || (s === bodyState(d) && hQuirks(d.id))) return null;

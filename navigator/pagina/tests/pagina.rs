@@ -3483,3 +3483,37 @@ fn animations_along_the_scroll() {
         panic!("something still runs");
     });
 }
+
+/// The corners of a turned box (`getBoxQuads`), points carried from one box to another, pseudo-elements as objects.
+#[test]
+fn corners_of_boxes() {
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "http://exemplu.ro/".into();
+        tree.world.now_ms = Some(now);
+        tree.world.styled = true;
+        tree.world.laid = true;
+        tree.open("<style>body { margin: 0 } #a { position: absolute; left: 10px; top: 20px; width: 100px; height: 50px; transform: rotate(90deg) } #b { position: absolute; left: 200px; top: 0; width: 40px; height: 40px; border: 5px solid; margin: 3px }</style>
+            <div id=a></div><div id=b></div><script>
+            const r = (v) => Math.round(v * 1000) / 1000, q = (x) => [x.p1, x.p2, x.p3, x.p4].map((p) => `${r(p.x)},${r(p.y)}`).join(' ');
+            console.log(a.offsetWidth, a.getBoundingClientRect().width, q(a.getBoxQuads()[0]));
+            console.log(q(b.getBoxQuads({ box: 'margin' })[0]), q(b.getBoxQuads({ box: 'content', relativeTo: b })[0]));
+            const p = b.convertPointFromNode({ x: 0, y: 0 }, a), back = a.convertPointFromNode(p, b);
+            console.log(r(p.x), r(p.y), r(back.x), r(back.y));
+            const before = b.pseudo('::BEFORE');
+            console.log(before === b.pseudo('::before'), before.type, before.parent === b, before.pseudo('::marker').selectorText, b.pseudo('::first-line'), before.getBoxQuads().length);
+            const vt = document.documentElement.pseudo('::view-transition-new(x)');
+            console.log(vt.parent.parent.selectorText, vt.parent.parent.parent.type, 'pseudoTarget' in new MouseEvent('click'));
+            try { b.convertPointFromNode({ x: 0, y: 0 }, document.createElement('div')); } catch (e) { console.log(e.name); }</script>");
+        let mut p = Page::new(tree, Limits { max_steps: 20_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), [
+            "100 50 85,-5 85,95 35,95 35,-5",
+            "200,0 256,0 256,56 200,56 5,5 45,5 45,45 5,45",
+            "-118 -8 0 0",
+            "true ::before true ::marker null 0",
+            "::view-transition-group(x) ::view-transition true",
+            "NotFoundError",
+        ]);
+    });
+}

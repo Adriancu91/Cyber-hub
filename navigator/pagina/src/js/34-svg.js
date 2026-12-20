@@ -819,10 +819,12 @@ function outerPlace(e) {
 /** The turns and sizes (without the moves) of everything around an outermost `<svg>`, and its own; null = there are none. */
 function bentBy(e) {
   let all = null;
-  for (let x = e; x !== null && x.k === ELEMENT; x = shownParent(x)) {
+  for (let x = e; x !== null && (x.k === ELEMENT || x.host); x = shownParent(x)) {
+    if (x.k !== ELEMENT) continue;
     const t = hStyle(x.id, 'transform'), scale = hStyle(x.id, 'scale'), turn = hStyle(x.id, 'rotate');
-    if ((!t || t === 'none') && (!scale || scale === 'none') && (!turn || turn === 'none') && !(x === e && hAttr(e.id, 'transform') !== null)) continue;
-    const m = x === e && (!t || t === 'none') ? transformOf(e) : (t && t !== 'none' ? sixOf(t) : SAME_MATRIX);
+    const svgSelf = x === e && e.ns === SVG;
+    if ((!t || t === 'none') && (!scale || scale === 'none') && (!turn || turn === 'none') && !(svgSelf && hAttr(e.id, 'transform') !== null)) continue;
+    const m = svgSelf && (!t || t === 'none') ? transformOf(e) : (t && t !== 'none' ? sixOf(t) : SAME_MATRIX);
     if (m === null) continue;
     let own = [m[0], m[1], m[2], m[3], 0, 0];
     if (scale && scale !== 'none') { const s = scale.split(/\s+/).map((v) => parseFloat(v) / (v.endsWith('%') ? 100 : 1)); own = mulMatrix([s[0], 0, 0, s[1] ?? s[0], 0, 0], own); }

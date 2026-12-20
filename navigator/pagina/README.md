@@ -249,5 +249,11 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - `cyber_js` **nu s-a schimbat**.
 - Uneltele noastre: `tools/scene/liste/desene.html` (60 de desene făcute la întâmplare: ce e sub mouse, cutii, matrice; `INTRARE=1 … pagina`, față de Chromium).
 
+### Sesiunea 36 (21 dec 2026)
+- **Colțurile adevărate ale unei cutii** (`src/js/88-colturi.js`): `getBoxQuads()`, `convertPointFromNode()`, `convertRectFromNode()`, `convertQuadFromNode()` pe elemente, texte, documente și pseudo-elemente. Legătura află colțurile din ce îi dai deja: `rects` (dreptunghiul din jurul cutiei **după** `transform`, cum cere `getBoundingClientRect`) și, prin `computed_style`, `transform`, `rotate`, `scale`, `width`, `height`, `box-sizing`, marginile, chenarele, umpluturile. **De văzut la unire:** `width` / `height` din `computed_style` trebuie să fie mărimea folosită **înainte** de `transform` (cum o dă `getComputedStyle`), iar marginile `auto` mărimea la care au ajuns (CSSOM: „resolved value” = „used value” la `margin-*`). Din aceleași numere, `offsetWidth` / `clientWidth` nu mai cresc când cutia e rotită.
+- **Pseudo-elementele ca obiecte:** `element.pseudo("::before")`, `CSSPseudoElement` (cu arborele pseudo-elementelor unei treceri între pagini, `::view-transition-group(nume)` …) și `event.pseudoTarget` (deocamdată mereu `null`). **Nou în trăsătura `Pagina`:** `pseudo_rects(el, "::before")`, cu răspuns gol din fabrică. Dacă îl dai (casetele lui `::before`, `::after`, `::marker`, `::backdrop`, `::scroll-button(left)` …, ca la `rects`), `getBoxQuads()` merge și pentru ele; altfel întoarce o listă goală, ca pentru un pseudo-element care nu face nicio casetă.
+- Arborele nostru de probă așază acum și rotirile, măririle și înclinările (`transform`, `translate`, `rotate`, `scale`, `transform-origin`); înainte, doar mutările. În navigator, asta o face `web/`.
+- `cyber_js` **nu s-a schimbat**.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

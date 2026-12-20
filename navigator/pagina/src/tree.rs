@@ -537,6 +537,11 @@ pub trait Pagina {
     /// An `<img>` (maybe not in the page) got the address `url` ("" = only `srcset`). The answer comes through
     /// `Page::resource_loaded`, like for the images and sheets found by the parser.
     fn load_image(&mut self, _el: Node, _url: &str) {}
+    /// The boxes of a pseudo-element of an element (`::before`, `::after`, `::marker`, `::backdrop`, `::scroll-button(left)` …),
+    /// like `rects`, in the window of its document. Empty = it makes no box (or the page engine does not say).
+    fn pseudo_rects(&mut self, _el: Node, _pseudo: &str) -> Vec<Rect> {
+        Vec::new()
+    }
     /// Elements at a point of the viewport, the topmost first.
     fn hit_test(&mut self, _x: f64, _y: f64) -> Vec<Node> {
         Vec::new()
