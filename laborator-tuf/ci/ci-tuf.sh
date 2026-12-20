@@ -65,24 +65,13 @@ one_pass() {
     [[ -d "$CI/unelte/.git" ]] || git clone -q "$URL" "$CI/unelte" || { log "clone a picat"; return; }
     git -C "$CI/unelte" fetch -q origin '+refs/heads/main:refs/remotes/origin/main' '+refs/heads/wip/*:refs/remotes/origin/wip/*' || { log "fetch a picat"; return; }
     git -C "$CI/unelte" checkout -q --force origin/main
-    # The branches: first the ones in ci/prioritate.txt (a branch waiting for a handover, set by the command centre,
-    # REGULI.md §4, 9 dec 2026), then main, then wip/* newest first.
+    # The branch: ci/alege-ramura.sh (prioritate.txt, main, then wip/* newest first; merged / old wip/* skipped).
     local pick="" branch=""
-    while read -r ref sha; do
-        [[ -z $sha ]] && continue
-        grep -q "^$sha" "$CI/testate.txt" && continue
-        pick=$sha; branch=${ref#refs/remotes/origin/}; break
-    done < <(
-        grep -v '^[[:space:]]*#' "$HUB/laborator-tuf/ci/prioritate.txt" 2>/dev/null | sed 's/[[:space:]]//g' | grep . | while read -r b; do
-            git -C "$CI/unelte" for-each-ref --format='%(refname) %(objectname)' "refs/remotes/origin/$b"
-        done
-        git -C "$CI/unelte" for-each-ref --format='%(refname) %(objectname)' refs/remotes/origin/main
-        git -C "$CI/unelte" for-each-ref --sort=-committerdate --format='%(refname) %(objectname)' 'refs/remotes/origin/wip/'
-    )
+    read -r pick branch < <("$HUB/laborator-tuf/ci/alege-ramura.sh" "$CI")
     [[ -z $pick ]] && return 1
     local short=${pick:0:7} when; when=$(date '+%d.%m %H:%M')
     # Documents only since the last commit tested on this branch: noted, not run (the first one of a branch always runs).
-    local base; base=$(awk -v b="$branch" '$3 == b && $2 != "doar-documente" {s = $1} END {print s}' "$CI/testate.txt")
+    local base; base=$(awk -v b="$branch" '$3 == b && $2 ~ /^[0-9]+$/ {s = $1} END {print s}' "$CI/testate.txt")
     if [[ -n $base ]] && git -C "$CI/unelte" cat-file -e "$base^{commit}" 2>/dev/null \
         && ! git -C "$CI/unelte" diff --name-only "$base" "$pick" | grep -vqE '^(docs/|tests/screens/)|\.md$'; then
         echo "$pick doar-documente $branch" >> "$CI/testate.txt"
@@ -111,6 +100,12 @@ one_pass() {
     return 0
 }
 
+# Note (20 Dec 2026): the branch choice moved to ci/alege-ramura.sh. A running copy of this loop reads the lines below
+# from the file at a fixed byte offset (bash), so this block keeps the tail where it was; trim it only with the loop stopped.
+#......................................................................................................................
+#......................................................................................................................
+#......................................................................................................................
+#.......................................................................................................
 if [[ "${1:-}" == "--o-data" ]]; then one_pass; exit 0; fi
 # One pass, then the script starts again from its file (a newer ci-tuf.sh from the hub takes effect at once).
 one_pass || sleep 600
