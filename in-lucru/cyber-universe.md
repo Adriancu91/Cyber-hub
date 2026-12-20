@@ -1,1 +1,1 @@
-ocupat · început 2026-12-20 09:29 · sarcina: os-786 verde: verificat și anunțat (GATA DE TEST), cererea K-1 · estimat gata: 10:05
+ocupat · început 2026-12-20 09:30 · sarcina: os-786 e VERDE și verificat (GATA DE TEST, bun pentru K-1; cererea întreagă în stare la final); acum C-202 pasul a (P6-559, fără rețea) · estimat gata: 11:45
