@@ -1,6 +1,14 @@
 {
- "sarcina": "S207",
- "rulare": "S207_A_t152_s1168",
- "stare": "LIBER",
- "actualizat": "2026-12-18 13:55:12"
+ "sarcina": "S210",
+ "rulare": "S210_A_t304_s1167",
+ "stare": "ANTRENARE",
+ "minut": null,
+ "minute_total": 304.0,
+ "pas": null,
+ "pierdere": null,
+ "ctx": null,
+ "memorie_mb": 523,
+ "temperatura_c": 35,
+ "sfarsit_estimat": null,
+ "actualizat": "2026-12-20 18:59:24"
 }
