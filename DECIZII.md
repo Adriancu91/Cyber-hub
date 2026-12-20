@@ -128,3 +128,5 @@ Adus la zi: 8 dec 2026, după ședința C-190. Data din paranteză e decizia de 
 - 2026-12-19 11:07 — Adrian (întrebarea OS C-203 p.4 / P6-552): **DA, cheile (tokenul GitHub, dosarul `hub/` cu permisiunile) se pun și pe SSD-ul Kingston**, nu doar pe stick — ca OS-ul să meargă și dacă se strică stick-ul. Stick-ul rămâne și el cu cheile.
 
 - 2026-12-20 02:09 — Adrian: **DA la ambele întrebări ale lui Kronos**: (a) prima antrenare de 2 ore cerută de Kronos direct din OS (C-203 p.5 / 3.6), după noaptea 7; (b) când o antrenare din OS depășește pragul de 2 h cu cel mult 0,0062 (marja de zgomot), se face automat a doua probă în loc de PICĂ.
+
+- 2026-12-20 09:32 — Adrian: **DA la C-202 întrebarea (3)** — laptopul TUF poate fi releul punții (vede ce trece prin ea).
