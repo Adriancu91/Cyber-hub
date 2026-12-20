@@ -468,3 +468,23 @@ Abateri: nicio eroare si niciun avertisment. Jurnalul nu arata inca pasii facuti
 - **Abatere:** un proces (firul 235) a fost oprit fortat, cu codul -9. Toate celelalte s-au incheiat normal, iar rapoartele au fost trimise in hub fara erori.
 - **Memorie si retea:** sunt folositi circa 5,4 GiB, iar liberi circa 122 GiB. Reteaua e conectata la 100 Mb/s.
 
+2026-12-20 08:29 tura 6
+**Ce ruleaza:** lista automata e la pasul final (2 din 2). Modelul „ultimul-513” este verificat pe 3 seturi de validare. Raportul se scrie in /usb/auto/raport-20261220-0818.txt.
+
+**Cifre:** calculatorul e pornit de circa 13 ore. Memoria are liberi aproximativ 122 GB si folositi aproximativ 5,4 GB. Reteaua e conectata la 100 Mb/s. Nu exista lucrari in /usb/lucrari. Datele nu arata pasi, viteza, pierderi sau temperatura.
+
+**Abateri:** nu apar erori sau avertismente. In jurnal, gh-ia a cerut acces la tokenul GitHub, iar firul 453 s-a incheiat normal (cod 0). Verificarea modelului nu s-a terminat inca.
+
+2026-12-20 08:40 tura 11
+- **Ce ruleaza:** lista automata e la ultimul pas (2 din 2). Modelul „ultimul-513” e verificat pe 3 seturi de validare. Calculatorul e pornit de circa 13 ore si 10 minute.
+- **Cifre:** starea nu arata pasi, viteza, pierderi sau temperatura. Memoria folosita e de circa 5,4 GB, iar libera de circa 122 GB.
+- **Abateri:** nicio eroare sau avertisment. Programul gh-ia a cerut acces la cheia GitHub (`/usb/github.token`), iar o sarcina (firul 458) s-a incheiat normal.
+- **Altele:** nicio lucrare in asteptare. Reteaua merge la 100 Mb/s.
+
+2026-12-20 08:50 tura 16
+**Acum ruleaza:** lista automata e la pasul 2 din 2. Modelul „ultimul-513” este testat pe 3 seturi de validare. Testul nu s-a terminat inca.
+**Calculator:** pornit de aproximativ 13 ore si 21 de minute. Memoria este folosita cam 5,4 GB si libera cam 122 GB.
+**Cifre lipsa:** nu am date despre pasi, viteza, pierderi sau temperatura.
+**Retea:** conectata la 100 Mb/s. Au fost trimise 49.411 pachete si primite 83.708.
+**Jurnal:** programul „gh-ia” a cerut acces la tokenul GitHub, iar un proces s-a incheiat normal. Nu apar erori sau avertismente.
+
