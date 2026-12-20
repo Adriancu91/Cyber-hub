@@ -429,17 +429,18 @@ function insetsIn(v) {
 const isRoot = (s) => s === S(docState(s).self.documentElement ?? s) || s.self === docState(s).self.scrollingElement;
 /** The box whose scrolling is the time. */
 function sourceOf(t) {
-  if (t.subject === undefined) return t.source;
-  if (t.subject === null || !connected(t.subject)) return null;
-  let position = hStyle(t.subject.id, 'position');
-  for (let x = shownParent(t.subject); x !== null && x.k === ELEMENT; x = shownParent(x)) {
+  if (t.subject === undefined && t.near === undefined) return t.source;
+  const from = t.near ?? t.subject;
+  if (from === null || !connected(from)) return null;
+  let position = hStyle(from.id, 'position');
+  for (let x = shownParent(from); x !== null && x.k === ELEMENT; x = shownParent(x)) {
     const p = hStyle(x.id, 'position');
     if (position === 'fixed') break;
     if (position === 'absolute' && (p ?? 'static') === 'static') continue;
     if (!isRoot(x) && scrollsInside(x)) return x;
     position = p;
   }
-  const { scrollingElement } = docState(t.subject).self;
+  const { scrollingElement } = docState(from).self;
   return scrollingElement === null ? null : S(scrollingElement);
 }
 /** Along which way: [is it down, does it go the other way round]. */
@@ -747,7 +748,7 @@ const nextNumber = () => (X.animationsMade = (X.animationsMade ?? 0) + 1);
 const order = (a, b) => (a.owner === b.owner && a.owner === undefined ? a.number - b.number : (a.owner ? a.css.rank : 2) - (b.owner ? b.css.rank : 2) || (a.owner ? ownerOrder(a, b) : a.number - b.number));
 const PSEUDO_ORDER = ['', '::marker', '::before'], pseudoRank = (p) => { const i = PSEUDO_ORDER.indexOf(p); return i >= 0 ? i : p === '::after' ? 9 : 5; };
 const ownerOrder = (a, b) => { const x = a.owner, y = b.owner; return (x.el === y.el ? pseudoRank(x.pseudo) - pseudoRank(y.pseudo) || (x.pseudo < y.pseudo ? -1 : x.pseudo > y.pseudo ? 1 : 0) : hOrder(x.el.id, y.el.id) ?? 0) || a.css.place - b.css.place || (a.css.name < b.css.name ? -1 : a.css.name > b.css.name ? 1 : 0); };
-const relevant = (a) => { if (a.effect === null || a.replace === 'removed') return false; const c = computed(a.effect); return c.progress !== null || c.phase === 'active' || (c.phase === 'before' && a.rate > 0) || (c.phase === 'after' && a.rate < 0); };
+const relevant = (a) => { if (a.effect === null || a.replace === 'removed') return false; if (a.timeline?.scroll && stateOf(a) !== 'idle') return true; const c = computed(a.effect); return c.progress !== null || c.phase === 'active' || (c.phase === 'before' && a.rate > 0) || (c.phase === 'after' && a.rate < 0); };
 const of = (test, states = false) => { const l = [...live].filter((a) => a.effect?.target && test(a.effect.target, a.effect.pseudo) && relevant(a)).sort(order); return states ? l : l.map((a) => a.self); };
 const under = (x, s) => { for (let id = x.id; id !== null; id = hParent(id)) if (id === s.id) return true; return false; };
 
@@ -896,7 +897,13 @@ function tickSoon() {
   t.at = Math.round(t.at); t.frame = true; t.first = true; planTimer(t.at, t);
 }
 function tick() {
-  ticking = false; scrolledNow = false;
+  ticking = true;
+  try { tickNow(); } finally { ticking = false; }
+  tickSoon();
+}
+function tickNow() {
+  // (Until its end nobody asks for the next one: along a scrolled box there may be none.)
+  scrolledNow = false;
   const shown = new Set();
   for (const a of [...live].sort(order)) {
     const now = timeOf(a.timeline);
@@ -911,7 +918,6 @@ function tick() {
   checkpoint();
   const list = events.splice(0).sort((x, y) => (x.at === y.at ? order(x.a, y.a) : x.at - y.at));
   for (const { a, type, time, css, told } of list) { if (css) { css(type, time); checkpoint(); continue; } const e = makeEvent(AnimationPlaybackEvent, type); Object.assign(S(e), { currentTime: time, timelineTime: told }); dispatch(a, a.self, e); checkpoint(); }
-  tickSoon();
 }
 /** "Remove replaced animations": a finished one that others, finished too, cover whole is dropped. */
 function replaceOld() {
@@ -938,7 +944,7 @@ class Animation extends EventTarget {
   get effect() { return An(this).effect?.self ?? null; }
   set effect(v) { const s = An(this), old = s.effect; setEffect(s, v); if (old && old !== s.effect && old.target) showStyle(old.target, old.pseudo); updateFinished(s, false, false); }
   get timeline() { return An(this).timeline?.self ?? null; }
-  set timeline(v) { const s = An(this), t = timelineArg(v); if (t === s.timeline) return; if (t?.scroll || s.timeline?.scroll) { otherTimeline(s, t); return; } const now = nowOf(s); if (s.css && now !== null && s.effect) s.css.active = Math.max(0, Math.min(now - s.effect.timing.delay, activeOf(s.effect.timing))); s.timeline = t; if (s.start !== null) s.hold = null; updateFinished(s, false, false); }
+  set timeline(v) { const s = An(this), t = timelineArg(v); if (t === s.timeline) return; if (s.css) s.css.own.add('timeline'); if (t?.scroll || s.timeline?.scroll) { otherTimeline(s, t); return; } const now = nowOf(s); if (s.css && now !== null && s.effect) s.css.active = Math.max(0, Math.min(now - s.effect.timing.delay, activeOf(s.effect.timing))); s.timeline = t; if (s.start !== null) s.hold = null; updateFinished(s, false, false); }
   get startTime() { const s = An(this); return told(s.timeline, s.start); }
   set startTime(v) {
     const s = An(this), t = v === null ? null : timeGiven(v, s.timeline), now = timeOf(s.timeline), was = (applyLater(s), nowOf(s));
@@ -1086,6 +1092,14 @@ function makeCss(C, effect, css, owner) {
 }
 /** It belongs to no element any more. */
 function freeCss(a) { a.owner = undefined; a.number = nextNumber(); }
-return { home: win, scrolled: () => { if ([...live].some((a) => a.timeline?.scroll)) { scrolledNow = true; tickSoon(); } }, order, FIRST, css: (a, b) => { cssEvents = a; cssStopped = b; }, byProperty, colorText, Animation, makeCss, freeCss, play, pause, cancel, stateOf, nowOf, computed, updateFinished, changed, smooth, computedOf, styleOf, parseEasing, live, tickSoon, animatedName, NOT_ANIMATED, activeOf, durationOf, endOf, styleFor: animatedStyle, newFrames: (e, frames) => { e.frames = frames; e.byProperty = e.logical = undefined; },
+/** A timeline that a style sheet asks for: along the box `source`, the nearest one around `near`, or of the way of `subject` through what is seen. */
+function cssScroll({ source, near, subject, axis, inset }) {
+  const o = subject === undefined ? new ScrollTimeline({ axis, source: source?.self ?? null }) : new ViewTimeline({ subject: subject.self, axis, inset }), s = S(o);
+  if (near !== undefined) s.near = near;
+  return s;
+}
+/** One of a style sheet, along a scrolled box: it is seen at once. */
+const begin = (a) => { const now = a.timeline?.scroll ? timeOf(a.timeline) : null; if (a.pending !== null && now !== null) becomeReady(a, now); };
+return { home: win, begin, clockOf, cssScroll, rangeIn, otherTimeline, otherRange, scrolled: () => { if ([...live].some((a) => a.timeline?.scroll)) { scrolledNow = true; tickSoon(); } }, order, FIRST, css: (a, b) => { cssEvents = a; cssStopped = b; }, byProperty, colorText, Animation, makeCss, freeCss, play, pause, cancel, stateOf, nowOf, computed, updateFinished, changed, smooth, computedOf, styleOf, parseEasing, live, tickSoon, animatedName, NOT_ANIMATED, activeOf, durationOf, endOf, styleFor: animatedStyle, newFrames: (e, frames) => { e.frames = frames; e.byProperty = e.logical = undefined; },
   animate, of, under, timelineOf: (d) => { const t = new DocumentTimeline(); if (!d.view) S(t).still = true; return t; }, style: animatedStyle, show: showStyle, mix: mixValues, add: onTop };
 }

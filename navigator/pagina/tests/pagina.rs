@@ -3455,3 +3455,31 @@ fn groups_of_buttons() {
         assert_eq!(lines(&mut p).join(" "), "t2 t3 t1");
     });
 }
+
+/// An animation that follows the scrolling of a box: from a style sheet and from a script; nothing runs while nobody scrolls.
+#[test]
+fn animations_along_the_scroll() {
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "http://exemplu.ro/".into();
+        tree.world.now_ms = Some(now);
+        tree.world.styled = true;
+        tree.world.laid = true;
+        tree.open("<style>@keyframes k { from { z-index: 0 } to { z-index: 100 } } #s { overflow: auto; width: 100px; height: 100px } #s > div { height: 50px } #t { animation: k linear both; animation-timeline: view() } #u { animation: k linear both; animation-timeline: scroll() }</style>
+            <div id=s><div></div><div id=u></div><div id=t></div><div id=v></div><div></div><div></div><div></div><div></div></div><script>
+            const z = (e) => getComputedStyle(e).zIndex, a = v.animate({ zIndex: [0, 10] }, { timeline: new ScrollTimeline({ source: s }), fill: 'both' });
+            const say = () => console.log(s.scrollTop, z(t), z(u), z(v), String(a.currentTime)); say();
+            (async () => { for (const y of [75, 300]) { s.scrollTop = y; await new Promise((r) => setTimeout(r, 50)); say(); } console.log(CSS.supports('animation-timeline: scroll()'), a.playState, new ViewTimeline({ subject: t }).startOffset.toString()); })();</script>");
+        let mut p = Page::new(tree, Limits { max_steps: 20_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["0 0 0 auto null", "75 50 25 3 25%", "300 100 100 10 100%", "true finished 0px"]);
+        for _ in 0..50 {
+            if p.next_timer().is_none() {
+                return;
+            }
+            pass(20);
+            p.run_timer();
+        }
+        panic!("something still runs");
+    });
+}
