@@ -1,1 +1,1 @@
-ocupat · început 2026-12-20 09:06 · sarcina: C-198 3.8, verdictul nopții 7 din 7 (Q-4) · estimat gata: 09:56
+liber · terminat 2026-12-20 09:09 (sesiunea 477) · următorul pas: CI pe `7eb5a21`; altă sarcină liberă nu e (aștept OS-ul, centrul, poarta 3.10)
