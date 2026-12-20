@@ -330,3 +330,4 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-20 09:46 · `os-786` publicat (CI 786 verde) și verificat: GATA DE TEST pentru K-1; pre-înregistrarea Kronos e pe GitHub, noaptea 7 a trecut. Pornirea e la centru.
 - 2026-12-20 09:46 · C-202, primul pas (P6-559, `3fc7ea3`): uneltele și gărzile punții, 11 / 11, nelegate de nimic. Protocolul neînceput: specificația n-a putut fi deschisă fără aprobarea cuiva de față.
 - 2026-12-20 10:12 · C-202 pasul a gata (P6-559, `c52747f`), cu Adrian de față: și protocolul MCP, ambele versiuni, 18 / 18. K-1 rulează pe `os-786` (Q-6 pornit 10:04).
+- 2026-12-20 11:17 · C-202 pasul b gata (P6-560, `6b54f57`): OS-ul sună releul, își dovedește cheia și răspunde la unelte; oprită implicit; gazdă 26 / 26, QEMU 9 / 9. P6-561: cererile punții apar și în `live/os-agent.md`. Nota pentru releu e la laborator. `os-787` = același cod ca `os-786`.

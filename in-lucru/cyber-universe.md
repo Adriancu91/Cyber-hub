@@ -1,1 +1,1 @@
-ocupat · început 2026-12-20 10:36 · sarcina: C-202 pasul b (legătura OS → releu, oprită implicit, QEMU) · estimat gata: 13:06
+liber · terminat 2026-12-20 11:17 · următorul pas: rezultatul lui K-1; proba punții pe TUF când releul e gata; CI-ul lui `1afddb7`
