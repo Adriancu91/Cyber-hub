@@ -472,7 +472,7 @@ impl Arbore {
         let doc = self.owner_document(el);
         if property.starts_with("overflow") {
             let p = self.all_props(el);
-            return Some(p.get(property).cloned().unwrap_or_else(|| "visible".into()));
+            return Some(p.get(property).cloned().unwrap_or_else(|| crate::stil::initial(self, el, property).unwrap_or_else(|| "visible".into())));
         }
         let l = self.layout(doc)?;
         let p = l.places.get(&el)?;

@@ -664,7 +664,7 @@ function svgBoxOf(e, m = SAME_MATRIX, how = FILL_BOX, depth = 0) {
       const t = useTarget(e);
       if (t === null) break;
       const at = mulMatrix(m, [1, 0, 0, 1, lengthAt(e, 'x'), lengthAt(e, 'y')]), size = (p, i) => (hAttr(e.id, p) === null ? viewportOf(e)[i] : lengthAt(e, p));
-      b = t.local === 'symbol' || t.local === 'svg' ? boxInside(t, mulMatrix(at, viewBoxMatrix(t, [size('width', 0), size('height', 1)])), how, depth + 1) : svgBoxOf(t, mulMatrix(at, transformOf(t)), how, depth + 1);
+      b = throughUse(e, t, () => t.local === 'symbol' || t.local === 'svg' ? boxInside(t, mulMatrix(at, viewBoxMatrix(t, [size('width', 0), size('height', 1)])), how, depth + 1) : svgBoxOf(t, mulMatrix(at, transformOf(t)), how, depth + 1));
       break;
     }
     default: if (depth === 0 && !DRAWN.has(e.local)) return null; b = boxInside(e, m, how, depth);
@@ -769,7 +769,7 @@ function aroundOrigin(e, m) {
   if (!o || (!own && (/%|[a-z]{4}/.test(o) || /^0(?:px)? 0(?:px)?(?: 0(?:px)?)?$/.test(o)))) return m;
   const b = own ? svgBoxOf(e, SAME_MATRIX, FILL_BOX, 1) : [0, 0, 0, 0];
   if (b === null) return m;
-  const at = o.split(/\s+/).slice(0, 2).map((v, i) => { const size = b[i + 2] - b[i]; return b[i] + (v === 'center' ? size / 2 : v === 'right' || v === 'bottom' ? size : v === 'left' || v === 'top' ? 0 : v.endsWith('%') ? parseFloat(v) / 100 * size : parseFloat(v)); });
+  const at = [...o.split(/\s+/), 'center'].slice(0, 2).map((v, i) => { const size = b[i + 2] - b[i]; return b[i] + (v === 'center' ? size / 2 : v === 'right' || v === 'bottom' ? size : v === 'left' || v === 'top' ? 0 : v.endsWith('%') ? parseFloat(v) / 100 * size : parseFloat(v)); });
   return at.length === 2 && at.every(Number.isFinite) ? mulMatrix(mulMatrix([1, 0, 0, 1, ...at], m), [1, 0, 0, 1, -at[0], -at[1]]) : m;
 }
 /** SVG 2, 8.2: the matrix from the units of the `viewBox` to those outside. */
@@ -837,6 +837,7 @@ const svgHidden = (e) => { for (let x = e; x !== null && x.ns === SVG;) { if (NE
 const NEVER_DRAWN = new Set(['defs', 'symbol', 'clipPath', 'mask', 'marker', 'pattern', 'linearGradient', 'radialGradient', 'filter', 'metadata', 'title', 'desc', 'script', 'style']);
 /** An attribute of an SVG element changed: what has to follow. */
 function svgAttribute(e, ns, local, value) {
+  X.drawnAt = (X.drawnAt ?? 0) + 1;
   if (e.clockOf) smilChanged(e, local); else if (TIMED.has(e.local) && connected(e)) smilArrived(e, false);
   if (TIMED.has(e.local) && ['onbegin', 'onend', 'onrepeat'].includes(local)) setHandler(e, e.self, local.slice(2), value);
   if (e.smil || e.smilCss || e.motion) { const c = clockAround(e); if (c) smilSample(c, timeNow(c)); }
@@ -849,9 +850,23 @@ function rendered(e) {
   for (let x = e; x !== null && x.k === ELEMENT;) { if (svgDisplay(x)) return false; const up = hParent(x.id); x = up === null ? null : S(wrap(up)); }
   return true;
 }
+/** Which `<use>` (and which ones around it) draws the shapes that are looked at now. */
+let drawnBy = null;
+function throughUse(use, what, f) { const was = drawnBy; drawnBy = { use, what, around: was }; try { return f(); } finally { drawnBy = was; } }
+function saysItself(e, name) {
+  const own = e.style || hAttr(e.id, 'style') !== null ? styleMap(S(e.self.style)).get(name)?.[0] : undefined;
+  if (own !== undefined) return lower(own) !== 'inherit';
+  const t = hAttr(e.id, name);
+  if (t !== null) return lower(asciiTrim(t)) !== 'inherit';
+  const up = hParent(e.id);
+  return up !== null && hKind(up) === ELEMENT && (hStyle(e.id, name) ?? '') !== (hStyle(up, name) ?? '');
+}
 /** A property of the drawing: the style sheets first, then the attribute, then what is above. */
 function paintOf(e, name, or) {
+  let by = drawnBy;
   for (let x = e; x !== null && x.k === ELEMENT && x.ns === SVG;) {
+    // (Drawn by a `<use>`: what it does not say itself comes from there, not from where it is written.)
+    if (by !== null && !saysItself(x, name)) { if (x === by.what) { x = by.use; by = by.around; } else { const up = hParent(x.id); x = up === null ? null : S(wrap(up)); } continue; }
     const v = hStyle(x.id, name) || hAttr(x.id, name);
     if (v && v !== 'inherit') return lower(asciiTrim(v));
     const up = hParent(x.id);

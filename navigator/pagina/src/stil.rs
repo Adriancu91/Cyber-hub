@@ -933,6 +933,8 @@ pub(crate) fn initial<P: Pagina>(p: &P, el: Node, property: &str) -> Option<Stri
             "background-image" | "transform" | "float" => "none",
             "direction" => if selectors::right_to_left(p, el) { "rtl" } else { "ltr" },
             "visibility" => "visible",
+            // (A drawing is cut at its edges.)
+            "overflow" | "overflow-x" | "overflow-y" if p.namespace(el) == SVG_NS && matches!(name, "svg" | "symbol" | "image" | "marker" | "pattern" | "foreignObject") && p.parent(el).is_some_and(|u| p.parent(u).is_some()) => "hidden",
             "position" => "static",
             "opacity" => "1",
             "appearance" => if matches!(name, "button" | "input" | "select" | "textarea" | "meter" | "progress") { "auto" } else { "none" },

@@ -3380,3 +3380,64 @@ fn words_and_what_is_chosen() {
         assert_eq!(lines(&mut p), ["3,4,7,12,18,21,22,24,25,27,28,29", "28,27,26,24,22,21,19,13,8,4,3,0", "\"unu\\ndoi\\n\\ntrei\"", "\"a\\tb\\nc\""]);
     });
 }
+
+/// What is under the mouse in a drawing: the shape, its line, what cuts it, what is turned; and where the mouse is in the units of the drawing.
+#[test]
+fn shapes_under_the_mouse() {
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "http://exemplu.ro/".into();
+        tree.world.now_ms = Some(now);
+        tree.world.styled = true;
+        tree.world.laid = true;
+        tree.open("<style>body { margin: 0 } svg { display: block } .css { r: 10px }</style><svg id=s width=200 height=200 viewBox='0 0 100 100'><defs><clipPath id=k><rect width=5 height=100></rect></clipPath><g id=two><rect x=80 y=80 width=10 height=10></rect></g></defs>
+            <rect id=line x=10 y=10 width=20 height=20 fill=none stroke=red stroke-width=4></rect><g transform='rotate(90)'><rect id=turned x=10 y=-60 width=10 height=20></rect></g>
+            <circle id=round class=css cx=80 cy=20 r=1></circle><rect id=cut x=0 y=70 width=40 height=10 clip-path='url(#k)'></rect><use id=u href='#two'></use><rect id=off x=50 y=50 width=10 height=10 pointer-events=none></rect></svg>
+            <script>const at = (x, y) => document.elementFromPoint(x, y).id;
+            console.log(at(20, 40), at(40, 40), at(100, 30), at(160, 25), at(145, 25), at(5, 150), at(40, 150), at(170, 170), at(110, 110));
+            const p = s.createSVGPoint(); p.x = 50; p.y = 30; const q = p.matrixTransform(s.getScreenCTM().inverse()); console.log(q.x, q.y, s.createSVGMatrix().translate(3, 4).multiply(s.createSVGMatrix().scale(2)).e);
+            s.onmousemove = (e) => console.log(e.target.id); line.setAttribute('x', 12);</script>");
+        let mut p = Page::new(tree, Limits { max_steps: 20_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        let s = by_id(&p, "s");
+        p.mouse("move", Some(s), 24.0, 40.0, 0);
+        p.mouse("move", Some(s), 100.0, 30.0, 0);
+        assert_eq!(lines(&mut p), ["line s turned round s cut s u s", "25 15 3", "line", "turned"]);
+    });
+}
+
+/// No name is given twice to a function of the prelude: the second would silently take the place of the first.
+#[test]
+fn every_function_has_its_name() {
+    let list = include_str!("../src/bridge.rs");
+    let list = &list[list.find("const PRELUDE").unwrap()..];
+    let mut text = String::from("function all() {");
+    for f in list[..list.find("];").unwrap()].split("include_str!(\"").skip(1) {
+        text.push_str(&std::fs::read_to_string(format!("src/{}", &f[..f.find('"').unwrap()])).unwrap());
+        text.push('\n');
+    }
+    text.push('}');
+    let run = move || {
+        use cyber_js::ast::Stmt;
+        fn look(body: &[Stmt], twice: &mut Vec<String>) {
+            let mut seen = std::collections::HashSet::new();
+            for s in body {
+                match s {
+                    Stmt::Function(f) => {
+                        if !seen.insert(f.name.clone()) {
+                            twice.extend(f.name.clone());
+                        }
+                        look(&f.body, twice);
+                    }
+                    Stmt::Block(b) => look(b, twice),
+                    _ => {}
+                }
+            }
+        }
+        let Ok(program) = cyber_js::parser::parse_program(text.as_str(), false, 100_000) else { panic!("the prelude is not read") };
+        let mut twice = Vec::new();
+        look(&program.body, &mut twice);
+        assert!(twice.is_empty(), "{twice:?}");
+    };
+    std::thread::Builder::new().stack_size(512 << 20).spawn(run).unwrap().join().unwrap();
+}

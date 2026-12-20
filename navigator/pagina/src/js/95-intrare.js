@@ -165,7 +165,7 @@ const BUTTONS = [1, 4, 2, 8, 16];
 function underPointer(node, x, y) {
   if (node === null || (S(node).local !== 'img' && S(node).ns !== SVG)) return node;
   const d = docState(S(node)), [a, b] = frameOf(d) ? frameShift(d) : [0, 0];
-  if (S(node).ns === SVG) { const top = outerSvg(S(node).id); return top === null ? node : wrap(drawnHits([top], x - a, y - b)[0]); }
+  if (S(node).ns === SVG) { const top = outerSvg(S(node).id); return top === null ? node : wrap(asTheMouseMoves(() => drawnHits([top], x - a, y - b)[0])); }
   return wrap(areaAt(S(node).id, x - a, y - b));
 }
 function inputMouse(type, node, x, y, button) {
