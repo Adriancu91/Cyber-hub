@@ -109,11 +109,11 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 
 ### C-205 · cyber-universe, kronos, laborator-tuf, cyber-gpu · DRUMUL DUPĂ MUTARE: Kronos crește în OS
 - data: 2026-12-21 22:40 · de la: Adrian (21 dec 22:36, prin centrul de comandă)
-- stare: nou
+- stare: nou · **cyber-gpu:** preluat (2026-12-22 00:15, sesiunea Cyber-GPU 478; `cyber-gpu/docs/COADA.md` nr. 13): p. 2 partea noastră gata; p. 3 / p. 5 așteaptă o limită de învățare semnalată
 - ce: **1. Terminăm toți pașii C-203** (în ordinea ei), inclusiv: **modelul de conversație Kronos (`kronos/` de pe stick) și textele de examen + pachetele pe Kingston** (DA Adrian 22:36); 1.9 pe Kingston după verdict; **cheia de semnare pe TUF** (o face Adrian; Laboratorul TUF îi dă pașii exacți, scurți, când e la TUF). **2. Antrenăm Kronos direct în OS** (nu în Windows) și îl facem **mai inteligent în conversație română**; dacă ajută, **creștem parametrii** (Kronos propune mărimea, cu nota și timpul estimate). **3. Când învățarea se oprește sau merge prea încet:** lucrăm la rețete și viteze (motor, GPU, OS). **4. După româna de conversație bună**, ordinea: **context mai lung → raționament → planificare → cod** (fiecare cu examenul lui, scris dinainte). **5. La fiecare limită de învățare:** finisăm OS, GPU, motor, rețete. Regulile rămân: pe Kingston doar versiuni trecute pe stick; fără schimbări nerugate de Adrian; dovezi pentru fiecare pas.
 - kronos: planul pentru pasul 2 (date de conversație, mărimea modelului, examenul conversației) în `stare/kronos.md`, după verdictul 1.9. · **kronos:** stare: preluat (2026-12-21 23:20, supraveghetor) — S215 în `plan/coada.md` (inventarul de pe workstation, doar procesor); planul îl scriem după verdictul 1.9 (05:15) și S215; S212 (rezerva din Windows) parcată.
 - laborator-tuf (2026-12-21 23:52): preluat. Pașii scurți pentru cheia de semnare pe TUF în `laborator-tuf/cheia-semnare-pasi.md` (verificat: unealta pornește, `gh` logat, cheia și secretul nu există încă). După „gata” de la Adrian, laboratorul pune doar cheia publică pe o ramură `wip/tuf-*`.
-- rezultat:
+- rezultat: · **Cyber-GPU (2026-12-22 00:15):** p. 2 — cu codul de azi doar 12 straturi × E 768 încape pe placă (~670 MiB liberi); 16 straturi: lipsesc ~1,1 GiB; cu zonele lanțului pe rând (cod nou OS) la limită, plus 3 × 8: 20 de straturi (`integrare/cyber-gpu/C-205/`, CALCUL).
 
 ### C-203 · cyber-universe, laborator-tuf, cyber-gpu, kronos · GRĂBIM MUTAREA ÎN OS — ordinea
 - data: 2026-12-18 22:36 · de la: Adrian (18 dec 22:35, „Da aranjează ordinea cea mai bună pt mutarea în os”)
