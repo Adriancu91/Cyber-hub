@@ -1,1 +1,1 @@
-ocupat · început 2026-12-21 14:37 · sarcina: anunțul lui os-795 și alegerea sigură a stick-ului la pornire (nota centrului 21 dec 13:46) · estimat gata: 15:45
+liber · terminat 2026-12-21 14:40 · următorul pas: Q-13 și Q-14 (1.9 pasul 2 și nota); P6-570 așteaptă proba scriptului din Windows

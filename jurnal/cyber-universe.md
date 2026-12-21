@@ -337,3 +337,5 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-21 09:09 · „Kronos (conversație)” spune de ce nu pornește (P6-566, observația lui Adrian); semnul secret al releului (P6-567, „da” centrul). QEMU 4 / 4, `f3a7057`, CI în lucru.
 - 2026-12-21 11:40 · Proba 1.9 (Q-9, Q-10) a pornit de pe Kingston (`os-786`), nu de pe stick: starea cozii spune acum cine a citit rândul (P6-569). Candidatul `e54a1f3` picat din pregătirea unui test, reparat în `35355c1`.
 - 2026-12-21 11:40 · Meniul Start pe 7 categorii, cu iconițe (P6-568, observația lui Adrian de la 08:30); QEMU 8 / 8, `35355c1` [candidat], CI în așteptare.
+- 2026-12-21 14:45 · 1.9 pasul 1 trece pe placă (Q-12, `cand-795a`: 93,6 ms pe pas, 68 °C), firmware-ul e pe Kingston; pasul 2 rulează. `os-795` anunțat (CI 795 verde), nu cere probă.
+- 2026-12-21 14:45 · P6-570, nota centrului de la 13:46: scriptul din Windows alege pornirea după partiția stick-ului. Pe `wip/P6-570`, neprobat (proba în PowerShell oprită de modul automat); propunerea e în `integrare/`.
