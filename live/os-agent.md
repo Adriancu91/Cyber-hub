@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-22 01:18 (ceasul OS-ului) · tura 4 · fara abateri noi
+**Actualizat:** 2026-12-22 01:20 (ceasul OS-ului) · tura 5 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-22 01:11; urmatorul la abatere sau la ~10 min)
 **Acum:** testul automat s-a terminat, iar calculatorul ramane pornit de circa 5 ore si 47 de minute. Incepe un nou ciclu de teste (Q-16, pe cand-795a). Ecranul de stare inca arata lista automata „in lucru” (kronos ultimul-513), desi jurnalul spune ca s-a terminat.
@@ -19,7 +19,7 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 21236.42 s
+pornit de 21359.11 s
 $ mem
 memorie: libera 123106 MiB, folosita 7823672 KiB (heap 44470 / 7113364 KiB)
 $ lucrare stare
@@ -27,9 +27,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 23315, primite 43404
+  pachete trimise 23405, primite 43551
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000000c, RDT 0000000b, TDH 00000013, TDT 00000013 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000001f, RDT 0000001e, TDH 0000000d, TDT 0000000d (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261222-0111.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
