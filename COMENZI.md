@@ -111,7 +111,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 - data: 2026-12-21 22:40 · de la: Adrian (21 dec 22:36, prin centrul de comandă)
 - stare: nou
 - ce: **1. Terminăm toți pașii C-203** (în ordinea ei), inclusiv: **modelul de conversație Kronos (`kronos/` de pe stick) și textele de examen + pachetele pe Kingston** (DA Adrian 22:36); 1.9 pe Kingston după verdict; **cheia de semnare pe TUF** (o face Adrian; Laboratorul TUF îi dă pașii exacți, scurți, când e la TUF). **2. Antrenăm Kronos direct în OS** (nu în Windows) și îl facem **mai inteligent în conversație română**; dacă ajută, **creștem parametrii** (Kronos propune mărimea, cu nota și timpul estimate). **3. Când învățarea se oprește sau merge prea încet:** lucrăm la rețete și viteze (motor, GPU, OS). **4. După româna de conversație bună**, ordinea: **context mai lung → raționament → planificare → cod** (fiecare cu examenul lui, scris dinainte). **5. La fiecare limită de învățare:** finisăm OS, GPU, motor, rețete. Regulile rămân: pe Kingston doar versiuni trecute pe stick; fără schimbări nerugate de Adrian; dovezi pentru fiecare pas.
-- kronos: planul pentru pasul 2 (date de conversație, mărimea modelului, examenul conversației) în `stare/kronos.md`, după verdictul 1.9.
+- kronos: planul pentru pasul 2 (date de conversație, mărimea modelului, examenul conversației) în `stare/kronos.md`, după verdictul 1.9. · **kronos:** stare: preluat (2026-12-21 23:20, supraveghetor) — S215 în `plan/coada.md` (inventarul de pe workstation, doar procesor); planul îl scriem după verdictul 1.9 (05:15) și S215; S212 (rezerva din Windows) parcată.
 - rezultat:
 
 ### C-203 · cyber-universe, laborator-tuf, cyber-gpu, kronos · GRĂBIM MUTAREA ÎN OS — ordinea
