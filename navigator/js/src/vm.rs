@@ -121,6 +121,8 @@ pub struct Keys {
     pub input: PropKey,
     pub groups: PropKey,
     pub last_index: PropKey,
+    /// The names in a property descriptor.
+    pub desc: [PropKey; 6],
 }
 
 /// A class element kept on the class constructor ([[Fields]], [[PrivateMethods]], static elements).
@@ -301,7 +303,7 @@ pub struct Intrinsics {
 /// The per-realm part of the VM (9.3 Realms) for realms not running now; the running realm's state lives in
 /// the `Vm` fields themselves (`intr`, `global`, …) and is swapped in and out by `switch_realm`.
 pub struct RealmState {
-    pub intr: Intrinsics,
+    pub intr: alloc::boxed::Box<Intrinsics>,
     pub global: ObjId,
     pub outer: ObjId,
     pub global_env: EnvId,
@@ -346,7 +348,7 @@ pub struct Vm {
     pub guards: BTreeMap<ObjId, Option<ObjId>>,
     pub global_env: EnvId,
     pub global_lex: GlobalLex,
-    pub intr: Intrinsics,
+    pub intr: alloc::boxed::Box<Intrinsics>,
     pub wk: WellKnown,
     pub frames: Vec<Frame>,
     pub host: Box<dyn Host>,
@@ -380,7 +382,7 @@ pub struct Vm {
     /// The host's time zone, once asked for: None inside = it has no name the engine knows.
     pub local_zone: Option<Option<crate::temporal::Tz>>,
     /// Compiled regular expressions used lately.
-    pub regexps: Vec<crate::regexp_builtins::ReData>,
+    pub regexps: Vec<Option<crate::regexp_builtins::ReData>>,
     /// See `key`.
     names: core::cell::RefCell<Vec<Option<((usize, usize), PropKey)>>>,
     /// Operand stacks and argument lists of finished frames, to be used again.
@@ -514,7 +516,7 @@ impl Vm {
             guards: BTreeMap::new(),
             global_env: EnvId(0),
             global_lex: GlobalLex::default(),
-            intr: Intrinsics::default(),
+            intr: Default::default(),
             wk,
             frames: Vec::new(),
             host,
@@ -545,6 +547,7 @@ impl Vm {
                 input: PropKey::from_str("input"),
                 groups: PropKey::from_str("groups"),
                 last_index: PropKey::from_str("lastIndex"),
+                desc: ["enumerable", "configurable", "value", "writable", "get", "set"].map(PropKey::from_str),
             },
             chars: (0..256).map(|u| JsStr::from_units(vec![u])).collect(),
             names: Default::default(),
@@ -723,10 +726,10 @@ impl Vm {
     /// A new realm (the last of `realms`); `test262` adds the `$262` object to its global.
     pub fn create_realm_inner(&mut self, test262: bool) -> ObjId {
         if self.realms.is_empty() {
-            self.realms.push(RealmState { intr: Intrinsics::default(), global: self.global, outer: self.outer, global_env: self.global_env, global_lex: GlobalLex::default(), template_cache: Vec::new(), regexp_statics: Default::default() });
+            self.realms.push(RealmState { intr: Default::default(), global: self.global, outer: self.outer, global_env: self.global_env, global_lex: GlobalLex::default(), template_cache: Vec::new(), regexp_statics: Default::default() });
         }
         let genv = self.alloc_env(None, 0, NO_SCOPE);
-        let st = RealmState { intr: Intrinsics::default(), global: self.global, outer: self.outer, global_env: genv, global_lex: GlobalLex::default(), template_cache: Vec::new(), regexp_statics: Default::default() };
+        let st = RealmState { intr: Default::default(), global: self.global, outer: self.outer, global_env: genv, global_lex: GlobalLex::default(), template_cache: Vec::new(), regexp_statics: Default::default() };
         let id = match self.free_realms.pop() {
             Some(k) => {
                 self.realms[k as usize] = st;
@@ -2569,30 +2572,30 @@ impl Vm {
         let o = self.alloc(Object::new(p, Kind::Function(Box::new(Closure { template: t.clone(), env, home: None, ctor, fields: Vec::new(), is_class_ctor: false, field_key: Value::Undefined }))));
         if let Some(obj) = self.obj_mut(o) {
             obj.props.reserve(2 + 2 * sloppy as usize + (ctor == CtorKind::Base || t.is_generator) as usize);
-            obj.props.insert(kl, Prop::data(Value::Num(t.length as f64), false, false, true));
-            obj.props.insert(kn, Prop::data(Value::Str(t.name.clone()), false, false, true));
+            obj.props.insert_new(kl, Prop::data(Value::Num(t.length as f64), false, false, true));
+            obj.props.insert_new(kn, Prop::data(Value::Str(t.name.clone()), false, false, true));
             // Sloppy plain functions: own `arguments` / `caller` set to null (an extension 17.1 allows), so
             // reading them never reaches the throwing accessors of %Function.prototype%.
             if sloppy {
-                obj.props.insert(ka, Prop::data(Value::Null, false, false, false));
-                obj.props.insert(kc, Prop::data(Value::Undefined, false, false, false));
+                obj.props.insert_new(ka, Prop::data(Value::Null, false, false, false));
+                obj.props.insert_new(kc, Prop::data(Value::Undefined, false, false, false));
             }
         }
         if t.is_generator {
             let gp = if t.is_async { self.intr.async_generator_proto } else { self.intr.generator_proto };
             let proto = self.new_object(gp);
             if let Some(obj) = self.obj_mut(o) {
-                obj.props.insert(kp.clone(), Prop::data(Value::Obj(proto), true, false, false));
+                obj.props.insert_new(kp.clone(), Prop::data(Value::Obj(proto), true, false, false));
             }
         }
         if ctor == CtorKind::Base {
             let proto = self.plain_object();
             let kctor = self.keys.constructor.clone();
             if let Some(po) = self.obj_mut(proto) {
-                po.props.insert(kctor, Prop::data(Value::Obj(o), true, false, true));
+                po.props.insert_new(kctor, Prop::data(Value::Obj(o), true, false, true));
             }
             if let Some(obj) = self.obj_mut(o) {
-                obj.props.insert(kp.clone(), Prop::data(Value::Obj(proto), true, false, false));
+                obj.props.insert_new(kp.clone(), Prop::data(Value::Obj(proto), true, false, false));
             }
         }
         o
@@ -3206,8 +3209,8 @@ impl Vm {
         let o = self.plain_object();
         let (kv, kd) = (self.keys.value.clone(), self.keys.done.clone());
         if let Some(obj) = self.obj_mut(o) {
-            obj.props.insert(kv, Prop::data(v, true, true, true));
-            obj.props.insert(kd, Prop::data(Value::Bool(done), true, true, true));
+            obj.props.insert_new(kv, Prop::data(v, true, true, true));
+            obj.props.insert_new(kd, Prop::data(Value::Bool(done), true, true, true));
         }
         Value::Obj(o)
     }
@@ -7600,7 +7603,7 @@ impl Vm {
             if let Some(st) = self.realms.get_mut(r as usize) {
                 self.sites.remove(&st.global);
                 self.guards.remove(&st.global);
-                *st = RealmState { intr: Intrinsics::default(), global: ObjId(u32::MAX), outer: ObjId(u32::MAX), global_env: EnvId(u32::MAX), global_lex: GlobalLex::default(), template_cache: Vec::new(), regexp_statics: Default::default() };
+                *st = RealmState { intr: Default::default(), global: ObjId(u32::MAX), outer: ObjId(u32::MAX), global_env: EnvId(u32::MAX), global_lex: GlobalLex::default(), template_cache: Vec::new(), regexp_statics: Default::default() };
                 self.free_realms.push(r);
                 for m in self.modules.iter_mut().filter(|m| m.realm == r) {
                     m.clear();

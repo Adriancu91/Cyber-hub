@@ -1027,9 +1027,45 @@ fn object_create(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> R
 }
 
 /// ToPropertyDescriptor (6.2.6.5).
+/// The same for an object as scripts write it on the spot, `{ value: x, writable: true }`: only plain values of its own, and nothing with
+/// these names in `Object.prototype`. `None` = it has to be asked name by name.
+fn plain_desc(vm: &Vm, o: ObjId) -> Option<Desc> {
+    let (obj, top) = (vm.obj(o), vm.intr.object_proto?);
+    if !matches!(obj.kind, Kind::Ordinary) || obj.proto != Some(top) || obj.props.places() > 6 {
+        return None;
+    }
+    let base = &vm.obj(top).props;
+    if vm.keys.desc.iter().any(|k| base.find(k).is_some()) {
+        return None;
+    }
+    let mut d = Desc::default();
+    for (k, p) in obj.props.pairs() {
+        let at = vm.keys.desc.iter().position(|x| x == k)?;
+        let Slot::Data(v) = &p.slot else { return None };
+        match at {
+            0 => d.enumerable = Some(vm.to_boolean(v)),
+            1 => d.configurable = Some(vm.to_boolean(v)),
+            2 => d.value = Some(v.clone()),
+            3 => d.writable = Some(vm.to_boolean(v)),
+            4 | 5 => {
+                if !v.is_undefined() && !vm.is_callable(v) {
+                    return None;
+                }
+                let f = Some(v.as_obj());
+                if at == 4 { d.get = f } else { d.set = f }
+            }
+            _ => return None,
+        }
+    }
+    (!(d.is_accessor() && d.is_data())).then_some(d)
+}
+
 pub fn to_desc(vm: &mut Vm, v: &Value) -> Res<Desc> {
     let Value::Obj(o) = v else { return vm.type_error("Property description must be an object") };
     let o = *o;
+    if let Some(d) = plain_desc(vm, o) {
+        return Ok(d);
+    }
     let mut d = Desc::default();
     let has = |vm: &mut Vm, n: &str| vm.has_property(o, &PropKey::from_str(n));
     if has(vm, "enumerable")? {
@@ -2494,7 +2530,8 @@ fn array_iter_next(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Re
 pub fn iter_direct(vm: &mut Vm, it: &Value, next: &Value) -> Option<Res<Option<Value>>> {
     let (Value::Obj(io), Value::Obj(no)) = (it, next) else { return None };
     let Kind::Native { f, .. } = vm.obj(*no).kind else { return None };
-    if !vm.realms.is_empty() {
+    // (One of another window makes its errors there.)
+    if !vm.realms.is_empty() && vm.fn_realm(*no) != vm.cur_realm {
         return None;
     }
     let is = |g: NativeFn| core::ptr::fn_addr_eq(f, g);

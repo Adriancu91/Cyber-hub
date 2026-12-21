@@ -77,18 +77,22 @@ fn pattern_units(p: &JsStr, unicode: bool) -> Vec<u32> {
 
 /// Parses and compiles; a SyntaxError (or an unsupported feature) as the error.
 fn build(vm: &mut Vm, p: &JsStr, f: &JsStr) -> Res<ReData> {
-    if let Some(i) = vm.regexps.iter().position(|d| d.source == *p && d.flags == *f) {
-        let d = vm.regexps.remove(i);
-        vm.regexps.push(d.clone());
-        return Ok(ReData { realm: vm.cur_realm, ..d });
+    // Each expression has its place in a table: the one that comes to the same place later takes it.
+    let at = (p.hash() ^ f.hash().rotate_left(9)) as usize & (KEPT - 1);
+    if let Some(Some(d)) = vm.regexps.get(at) {
+        if d.source == *p && d.flags == *f {
+            return Ok(ReData { realm: vm.cur_realm, ..d.clone() });
+        }
     }
     let d = build_new(vm, p, f)?;
-    if vm.regexps.len() >= 64 {
-        vm.regexps.remove(0);
+    if vm.regexps.is_empty() {
+        vm.regexps.resize_with(KEPT, || None);
     }
-    vm.regexps.push(d.clone());
+    vm.regexps[at] = Some(d.clone());
     Ok(d)
 }
+/// How many compiled expressions are kept (a power of two).
+const KEPT: usize = 1024;
 
 fn build_new(vm: &mut Vm, p: &JsStr, f: &JsStr) -> Res<ReData> {
     let fs = f.to_rust();

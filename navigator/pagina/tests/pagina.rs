@@ -3726,3 +3726,51 @@ fn lists_read_in_a_loop() {
         assert_eq!(lines(&mut p), ["2:abundefined 2:abundefined", "3:abcundefined 2:abundefined", "2:bcundefined 2:abundefined", "1:aundefined", "0"]);
     });
 }
+
+/// A custom element that is defined before the parser comes to it: its class runs first, then its attributes come, then it goes into the
+/// page, then what is inside it. One whose class fails is an unknown element; what the class returns takes the place of the element.
+#[test]
+fn custom_elements_made_by_the_parser() {
+    run(|| {
+        let mut p = open(
+            r#"<script>class A extends HTMLElement { static observedAttributes = ['x']; constructor() { super(); console.log('made', this.attributes.length, this.parentNode, document.querySelectorAll('b').length) }
+            attributeChangedCallback(n, a, b) { console.log(n, a, b, this.isConnected) } connectedCallback() { console.log('in', this.childNodes.length, this.getAttribute('y')) } }
+            customElements.define('a-a', A); customElements.define('a-b', class extends HTMLElement { constructor() { super(); this.append('x') } });
+            customElements.define('a-p', class extends HTMLParagraphElement { connectedCallback() { console.log('p', this.childNodes.length) } }, { extends: 'p' });</script>
+            <b></b><a-a x=1 y=2>text<i>i</i></a-a><b></b><a-b>z</a-b><p is=a-p>q</p>
+            <script>const e = document.querySelector('a-a'), f = document.querySelector('a-b'); console.log(e.textContent, e.nextSibling.localName, f instanceof HTMLUnknownElement, f.textContent);
+            document.write('<a-a>w</a-a>'); console.log(document.body.lastChild.textContent)</script>"#,
+        );
+        assert_eq!(lines(&mut p), ["made 0 null 1", "x null 1 false", "in 0 2", "Uncaught NotSupportedError: The new element is not empty", "p 0", "texti b true z", "made 0 null 2", "in 0 null", "w"]);
+    });
+}
+
+/// `history.back()` twice goes two steps back; what the page does meanwhile does not change where it goes; the place in the page and
+/// `scrollRestoration` belong to each entry; too many changes are not done.
+#[test]
+fn history_steps_one_after_another() {
+    run(|| {
+        let mut p = open(
+            r##"<script>onload = () => setTimeout(async () => { const wait = () => new Promise((r) => addEventListener('popstate', r, { once: true }));
+            for (const h of ['#1', '#2', '#3']) history.pushState(h, '', h); history.scrollRestoration = 'manual';
+            history.back(); history.back(); await wait(); console.log(location.hash, history.scrollRestoration); await wait(); console.log(location.hash);
+            history.forward(); location.hash = '#nou'; await new Promise((r) => setTimeout(r, 5)); console.log(location.hash, history.length);
+            let n = 0; for (let i = 0; i < 300; i++) { history.replaceState(i, ''); if (history.state === i) n++ } console.log(n < 201) }, 0)</script>"##,
+        );
+        assert_eq!(lines(&mut p), ["#2 auto", "#1", "#nou 3", "the page goes somewhere too often: what is more than 200 times in 10 seconds is not done", "true"]);
+    });
+}
+
+/// `<a name>` is a place to go to; `window.stop()` ends the reading of the page, without `load`.
+#[test]
+fn places_and_stops() {
+    run(|| {
+        let mut p = open("<a name='loc'>x</a><script>location.hash = '#loc'; console.log(document.querySelector(':target').name)</script>");
+        assert_eq!(lines(&mut p), ["loc"]);
+        let mut p = open(
+            "<script>onload = () => console.log('load'); document.onreadystatechange = () => console.log(document.readyState); addEventListener('DOMContentLoaded', () => console.log('dcl'))</script>\
+            <script>stop(); setTimeout(() => console.log(document.querySelector('u')), 5)</script><u>x</u>",
+        );
+        assert_eq!(lines(&mut p), ["interactive", "complete", "null"]);
+    });
+}

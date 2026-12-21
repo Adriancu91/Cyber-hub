@@ -91,6 +91,8 @@ pub(crate) struct Scope {
     names: Vec<(String, DeclKind)>,
     var_through: Vec<String>,
     is_function: bool,
+    /// To find a name fast in the two lists.
+    known: [crate::hashindex::Names; 2],
 }
 
 /// What the code currently being parsed may contain (one per function, arrows inherit most of it).
@@ -452,7 +454,8 @@ impl Parser {
                 while i > 0 {
                     i -= 1;
                     let sc = &mut self.scopes[i];
-                    for (m, k) in &sc.names {
+                    let there = sc.known[0].has(sc.names.len(), |i| &sc.names[i].0, name);
+                    for (m, k) in sc.names.iter().filter(|_| there) {
                         if m != name {
                             continue;
                         }
@@ -466,7 +469,7 @@ impl Parser {
                             _ => {}
                         }
                     }
-                    if !sc.var_through.iter().any(|m| m == name) {
+                    if !sc.known[1].has(sc.var_through.len(), |i| &sc.var_through[i], name) {
                         sc.var_through.push(name.to_string());
                     }
                     if sc.is_function {
@@ -480,7 +483,8 @@ impl Parser {
             }
             _ => {
                 let sc = &mut self.scopes[n - 1];
-                for (m, k) in &sc.names {
+                let there = sc.known[0].has(sc.names.len(), |i| &sc.names[i].0, name);
+                for (m, k) in sc.names.iter().filter(|_| there) {
                     if m != name {
                         continue;
                     }
@@ -495,7 +499,7 @@ impl Parser {
                     }
                 }
                 if kind != DeclKind::Param && kind != DeclKind::CatchSimple && kind != DeclKind::CatchPattern {
-                    if sc.var_through.iter().any(|m| m == name) {
+                    if sc.known[1].has(sc.var_through.len(), |i| &sc.var_through[i], name) {
                         return Err(ParseError { msg: alloc::format!("Identifier '{name}' has already been declared"), pos, unsupported: false });
                     }
                 }

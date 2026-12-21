@@ -16,6 +16,9 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - **Partea 130, istoria și navigările care se suprapun** (Înapoi apăsat în timp ce se încarcă altceva), pozele și filmele deschise singure, restul din `html/browsers`. Ținta: cel puțin 675 / 784.
 - **Partea 131, dosarele nemăsurate** (`fetch`, `workers`, `svg`, `html/semantics/forms`): nicio scădere față de început, plus ce se poate repara; ținta: împreună cel puțin 15 fișiere în plus.
 
+- **Partea 132, cadrele leneșe** (`<iframe loading=lazy>`: filmele și hărțile puse în pagini se aduc abia când ajung aproape de ecran) și restul dosarului `the-iframe-element`. Început: 117 / 153. Ținta, scrisă la jumătatea lucrului: cel puțin 138 / 153.
+- **Partea 133, pornirea unei pagini și a unui cadru** (neurmărită de câteva sesiuni: a crescut odată cu legătura). Început, pe mașina de azi: prima pagină ~520 ms, fiecare cadru ~43 ms. Ținta, scrisă înainte de cod: cadrul cu cel puțin 25 % mai repede, prima pagină cu cel puțin 20 %.
+
 ## Măsurătoarea dinainte (21 dec 2026, sesiunea 38)
 Loturile și țintele, scrise înainte de cod:
 - **Partea 125, scriptul oprit și evenimentele:** un script care rulează prea mult e oprit fără să strice restul paginii (teste proprii noi, verzi); evenimentele cu cel puțin 5 % sub începutul sesiunii, totalul nu mai mare. **Atinsă:** evenimentele −28 %, totalul −10 %.

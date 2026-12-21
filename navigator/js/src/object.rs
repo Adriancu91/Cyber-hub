@@ -122,6 +122,10 @@ impl PropMap {
         }
         Some(i)
     }
+    /// The properties with their keys, in the order of their making.
+    pub fn pairs(&self) -> impl Iterator<Item = &(PropKey, Prop)> {
+        self.entries.iter().flatten()
+    }
     /// How many places there are (the place of the next new property).
     pub fn places(&self) -> usize {
         self.entries.len()
