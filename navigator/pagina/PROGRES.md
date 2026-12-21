@@ -10,14 +10,58 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Sesiunea 39 (21 dec 2026), în lucru
-Început (programul sesiunii 38, rulat azi): `html/browsers` 653 / 784, `custom-elements` 171 / 222, `html/semantics/forms` 443 / 533, `workers` 235 / 279, `fetch` 353 / 521, `svg` 756 / 827.
-- **Partea 129, elementele proprii făcute de analizor** (întâi clasa lor, apoi atributele, apoi pagina, apoi ce e în ele) și formularele cu ele. Ținta: `custom-elements` cel puțin 185 / 222. (Ținta e scrisă după primele încercări: la jumătatea lucrului, programul de probă dădea 187.)
-- **Partea 130, istoria și navigările care se suprapun** (Înapoi apăsat în timp ce se încarcă altceva), pozele și filmele deschise singure, restul din `html/browsers`. Ținta: cel puțin 675 / 784.
-- **Partea 131, dosarele nemăsurate** (`fetch`, `workers`, `svg`, `html/semantics/forms`): nicio scădere față de început, plus ce se poate repara; ținta: împreună cel puțin 15 fișiere în plus.
+## Ultima măsurătoare (21 dec 2026, sesiunea 39)
+Loturile și țintele:
+- **Partea 129, elementele proprii făcute de analizor** (întâi clasa lor, apoi atributele, apoi pagina, apoi ce e în ele) și formularele cu ele: `custom-elements` cel puțin 185 / 222. (Ținta a fost scrisă după primele încercări: la jumătatea lucrului, programul de probă dădea deja 187. Nu e o predicție curată.) **Atinsă: 192.**
+- **Partea 130, istoria și navigările care se suprapun** (Înapoi apăsat în timp ce se încarcă altceva), pozele și filmele deschise singure, restul din `html/browsers`: cel puțin 675 / 784, scrisă când programul de probă câștigase deja vreo opt fișiere. **Atinsă: 688.**
+- **Partea 131, dosarele nemăsurate** (`fetch`, `workers`, `svg`, `html/semantics/forms`): nicio scădere, și împreună cel puțin 15 fișiere în plus. **Neatinsă la plus: +7.** Timpul a mers la părțile 132 și 133.
+- **Partea 132, cadrele leneșe** (`<iframe loading=lazy>`: filmele și hărțile puse în pagini se aduc abia când ajung aproape de ecran) și restul dosarului `the-iframe-element`: cel puțin 138 / 153, scrisă la jumătatea lucrului. **Atinsă: 145.**
+- **Partea 133, pornirea unei pagini și a unui cadru** (neurmărită de câteva sesiuni: crescuse odată cu legătura): cadrul cu cel puțin 25 % mai repede, prima pagină cu cel puțin 20 %; ținta scrisă înainte de cod. **Atinsă: vezi viteza.**
 
-- **Partea 132, cadrele leneșe** (`<iframe loading=lazy>`: filmele și hărțile puse în pagini se aduc abia când ajung aproape de ecran) și restul dosarului `the-iframe-element`. Început: 117 / 153. Ținta, scrisă la jumătatea lucrului: cel puțin 138 / 153.
-- **Partea 133, pornirea unei pagini și a unui cadru** (neurmărită de câteva sesiuni: a crescut odată cu legătura). Început, pe mașina de azi: prima pagină ~520 ms, fiecare cadru ~43 ms. Ținta, scrisă înainte de cod: cadrul cu cel puțin 25 % mai repede, prima pagină cu cel puțin 20 %.
+Cu serverul WPT, doar local, în cloud. 0 căderi ale motorului. „Început” = programul sesiunii 38, rulat azi (unde scrie „s. 38”, cifra de atunci); „acum” = programul de la sfârșit, fără două reparații de câte un rând făcute după măsurătoare (mai jos).
+
+| Ce | Început de sesiune | Acum |
+|---|---|---|
+| `html/browsers` | 653 / 784 = 83,3 % | **688 / 784 = 87,8 %** |
+| `custom-elements` | 171 / 222 = 77,0 % | **192 / 222 = 86,5 %** |
+| `the-iframe-element` | 117 / 153 = 76,5 % | **145 / 153 = 94,8 %** |
+| `fetch` | 353 / 521 = 67,8 % | **357 / 521 = 68,5 %** |
+| `html/semantics/forms` | 443 / 533 = 83,1 % | **445 / 533 = 83,5 %** (446 cu reparația) |
+| `workers` | 235 / 279 = 84,2 % | la fel |
+| `svg` | 756 / 827 = 91,4 % | **757 / 827 = 91,5 %** |
+| `navigation-api` | 422 / 493 = 85,6 % | 423 / 493 = 85,8 % (425 cu reparația) |
+| `html/semantics/scripting-1` | 516 / 560 (s. 38) | **519 / 560 = 92,7 %** |
+| `dom/nodes` | 391 / 419 (s. 38) | la fel |
+| `dom/events`, `html/dom` | 140 / 182, 209 / 244 (s. 38) | la fel |
+| `shadow-dom`, `html/webappapis` | 209 / 351, 322 / 346 (s. 38) | 212 / 351, 323 / 346 |
+| `html/interaction`, `html/editing` | 189 / 206 (s. 35), 123 / 142 (s. 37) | 190 / 206, 123 / 142 |
+
+**Căutarea scăderilor.** Fișierele picate acum au fost puse lângă cele picate cu programul de la început, la primele opt dosare din tabel. Trei pierdute, toate din codul de azi, reparate după măsurătoare și rulate din nou singure: `jsurl-navigation-then-form-submit.html` (un cadru cu adresă `javascript:` anunța `load` înainte să-i vină formularul) și două din `navigation-api` (`sandboxing-navigate-parent.html`, `sandboxing-navigate-sibling.html`). În niciun alt dosar din cele opt nu s-a pierdut nimic.
+
+**De citit cu grijă:** la `html/browsers` ziua a început la 653, nu la cele 650 scrise în sesiunea 38, cu același program: diferența de trei fișiere vine, după toate semnele, din cât de ocupată e mașina.
+
+**Viteza pornirii** (mașina liberă, varianta veche și cea nouă pe rând, de câte trei ori, cea mai bună):
+
+| Ce | Început | Acum |
+|---|---|---|
+| prima pagină (cu pregătirea legăturii) | 494 ms | **351 ms (−29 %)** |
+| a doua pagină și următoarele | 28,8 ms | 26,2 ms (−9 %) |
+| 30 de cadre goale | 1 253 ms | **903 ms (−28 %)** |
+| 30 de cadre cu text, unul după altul | 1 430 ms | **1 100 ms (−23 %)** |
+
+Numărat în instrucțiuni (nu depinde de cât de ocupată e mașina): pregătirea legăturii 2,19 → 1,30 miliarde (−40 %), un cadru 154 → 109 milioane (−29 %). Setul fix (`examples/viteza.rs`), fără pornire: 1 884 ms înainte, 1 840 ms acum, adică la fel (mașina de azi e mai înceată și sare cu ±10 %).
+
+De unde vine: fiecare expresie regulată sorta din nou un tabel de 1 500 de rânduri, iar o pagină cu multe expresii le pregătea mereu de la capăt; compilatorul căuta numele la rând. Câștigă și scripturile mari ale site-urilor, nu numai legătura.
+
+**Greșeli vechi găsite și reparate:** legăturile spre `<a name="…">` nu duceau nicăieri; un cadru cu o poză arăta octeții ei ca text; după primul cadru din pagină, toate buclele `for…of` mergeau pe drumul lung; `history.go()` luat dintr-un alt cadru reîncărca pagina greșită; numele ferestrei (`window.name`) ajungea la următorul site; după `window.stop()` veneau tot `DOMContentLoaded` și `load`; locul derulării se întorcea înainte de `popstate` și nu se întorcea la reîncărcarea unui cadru; `history.scrollRestoration` era al paginii, nu al fiecărei intrări; o intrare din istorie reîncărcată își pierdea vecinele cu altă ancoră; un formular nu vedea că un câmp propriu e greșit (`:invalid`); o etichetă nu dădea focusul câmpului din umbra unui element propriu; un cadru închis în `sandbox` putea închide fereastra de deasupra.
+
+**Schimbare de purtare, cu știință:** mai mult de 200 de schimbări de adresă în 10 secunde nu se mai fac; un cadru nu mai arată pagina în care se află; `loading=lazy` la cadre cere ca gazda să spună unde sunt cutiile.
+
+**Teste care nu pot trece, din câte vedem:** `same-document-traversal-cross-document-nav.html` cere întâi `#1`, apoi, fără nicio navigare, `#2`; `history_go_undefined.html` cere altă ordine decât cea pe care o fac chiar paginile lui; `window-name-after-cross-origin-main-frame-navigation.sub.html` cere invers decât `clear-window-name.https.html`; în `location-replace-cross-site.html`, un cadru al altui site trimite toată pagina în altă parte fără nicio apăsare a omului: la noi e oprit cu știință. Vreo 6 fișiere din `html/browsers` cer să fie rulate cu variante (`VARIANTS=1`): cu ele trec 8 din cele 11 fișiere cu variante; măsura de sus a rămas fără variante, ca până acum.
+
+**Nemăsurate cu programul final:** `html/syntax`, `domparsing`, `selection`, `streams`, `content-security-policy`, `web-animations`, `scroll-animations`, `css/*`, `IndexedDB`, `webmessaging`, `storage-access-api`.
+
+**De unde pot veni loturile următoare:** pornirea paginii mai departe (o pagină nouă costă tot ~26 ms, un cadru ~30 ms: funcțiile legăturii se fac toate, deși o pagină folosește puține); testele mari de formulare (`multipart-formdata`, `text-plain`, `urlencoded2`), care nu încap în timp tocmai din cauza cadrelor; `document.domain`; elementele proprii în paginile XML; `focusreset`.
 
 ## Măsurătoarea dinainte (21 dec 2026, sesiunea 38)
 Loturile și țintele, scrise înainte de cod:
@@ -318,6 +362,11 @@ Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, de
 | 2026-12-21 | B6, partea 119 (unde e o cutie, cu colțurile ei: `getBoxQuads`, `convertPointFromNode`, `convertRectFromNode`, `convertQuadFromNode`) | hărțile, editoarele de desen și bibliotecile de trage-și-lasă cer colțurile adevărate ale unei cutii (și când e rotită) sau mută un punct dintr-un element în altul. Lipsesc cu totul. Dosarul `css/cssom-view`, fișierele `cssom-geometryutils-*` și `cssom-getBoxQuads-*`: 15 fișiere, **0 / 15** azi. Ținta, scrisă înainte de cod: cel puțin **6 / 15**, fără scăderi la `css/cssom-view` (rotirile nu le poate așeza arborele nostru de probă, deci o parte nu se poate măsura aici) | gata, ținta depășită: 0 → **10 / 15**; `css/cssom-view` 140 → **151 / 240**, nimic pierdut. Pe drum, greșeli vechi reparate: `offsetWidth` / `clientWidth` creșteau când cutia era rotită; o cutie dintr-un arbore din umbră nu vedea rotirea gazdei; rotirea și mărirea unui element HTML se socoteau de două ori. Rămase: cadrele altor site-uri (`SecurityError` pe drumul A–B–A), coloanele (`multicol`), marginile `auto` în `flex`, MathML |
 | 2026-12-21 | B6, partea 120 (pseudo-elementele ca obiecte: `element.pseudo("::before")`, `CSSPseudoElement`, `event.pseudoTarget`) | un site află pe ce bucată desenată din stil (`::before`, `::after`, `::marker`, `::backdrop`) a apăsat omul. Dosarul `css/css-pseudo`, măsurat azi cu programul de la început: **13 / 64 = 20,3 %**; 20 de fișiere pică doar pentru că `pseudo()` lipsește. Ținta, scrisă înainte de cod: cel puțin **20 / 64**, fără scăderi la `dom/events` și `css/cssom-view` | ținta **neatinsă**: 13 → **17 / 64** (plus `uievents/ui_event_pseudo_target.html`). Obiectele merg (aceleași la fiecare cerere, cu arborele unei treceri între pagini), dar 11 fișiere cer casetele pseudo-elementelor și apăsarea pe ele, pe care le știe doar gazda: trăsătura `Pagina` are acum `pseudo_rects` (răspuns gol din fabrică), arborele de probă nu le așază. Selectorii nu i-am atins (cei 12 neprimiți de teste, ca `::before::after`, îi las cum i-am potrivit cu Chromium în sesiunea 34) |
 | 2026-12-21 | B6, partea 121 (`offsetTop` / `offsetLeft` și `img.x` / `img.y` fără mutările din `transform`) | standardul cere locul din așezare, fără `transform`; legătura îl lua din dreptunghiul de după `transform`, deci o pagină care mișcă o cutie cu `translate` (meniuri care alunecă, carusele) își vedea elementele mutate de două ori. Ținta, scrisă înainte de cod: `css/cssom-view/HTMLImageElement-x-and-y-ignore-transforms.html` trece, fără scăderi la `css/cssom-view` | gata, ținta atinsă: fișierul trece; `css/cssom-view` **151 / 240**, nimic pierdut. Tot aici, `ViewTimeline` nu mai ține seamă de `translate` între subiect și cutia care derulează |
+| 2026-12-21 | B6, partea 129 (elementele proprii făcute chiar de analizor) | bibliotecile de componente se bazează pe ordinea din standard: întâi clasa, apoi atributele, apoi pagina, apoi conținutul; la noi se însuflețeau după ce li se citea conținutul | gata: `custom-elements` 171 → 192 din 222 |
+| 2026-12-21 | B6, partea 130 (istoria și navigările care se suprapun) | Înapoi apăsat de două ori, Înapoi în timp ce se încarcă altceva, locul derulării ținut minte, `window.stop()`, `<a name>`, poze și filme deschise singure într-un cadru | gata: `html/browsers` 653 → 688 din 784 |
+| 2026-12-21 | B6, partea 131 (dosarele nemăsurate) | `fetch`, `workers`, `svg`, formularele | gata: nicio scădere, +7 fișiere (ținta de +15 neatinsă) |
+| 2026-12-21 | B6, partea 132 (cadrele leneșe) | `<iframe loading=lazy>` se aduce abia aproape de ecran; `sandbox` și adresele `javascript:` ale cadrelor | gata: `the-iframe-element` 117 → 145 din 153 |
+| 2026-12-21 | B6, partea 133 (pornirea unei pagini și a unui cadru) | prima pagină ajunsese la jumătate de secundă, fiecare cadru la 43 ms | gata: prima pagină −29 %, cadrul gol −28 % |
 
 Lipsesc, știut: la WebGL, netezirea marginilor (`antialias`) și placa video (desenăm cu procesorul); la sunet, sunetul din jurul capului (HRTF) și microfonul; la filme, sursele din workeri, DRM (`MediaKeys`), înregistrarea (`MediaRecorder`), iar decodarea MP4 / WebM / MP3 / Ogg e a gazdei; din `WebAssembly` memoria împărțită între fire, obiectele cu curățare automată și modulele aduse cu `import`, din `ServiceWorker` pagina principală adusă de el (deci pornirea fără internet), `addRoutes` și notificările push, în criptare Ed448 / X448 și algoritmii propuși (ML-KEM, ML-DSA, SHA-3…), atributul `csp` al cadrelor, „worklet”-urile, `WebTransport`. Un worker rulează pe rând cu pagina, nu în paralel cu ea.
 
