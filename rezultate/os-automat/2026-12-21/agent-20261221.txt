@@ -77,3 +77,31 @@
 **Calculator:** pornit de aproximativ 1 h 34 min. Memorie libera circa 120,5 GiB, folosita circa 7,2 GiB. Reteaua e conectata la 100 Mb/s.
 **Abateri:** nicio eroare si niciun avertisment. Jurnalul contine doar note informative (scrieri fara recitire la soneria canalului de lucru, „C-55 … fereastra cu Adrian (P6-42)”).
 
+2026-12-21 15:34 tura 36
+**Acum ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video (testul nr. 3 al acestei porniri, abia inceput). Calculatorul e pornit de aproximativ 1 ora si 45 de minute.
+
+**Testul nr. 2 s-a terminat bine:** toti cei 17 pasi pe placa video au trecut (3.383.115 scrieri). Rapoartele au fost salvate pe stick si trimise pe GitHub fara eroare.
+
+**De retinut:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Protectia a functionat, dar e o abatere de urmarit.
+
+**Memoria:** folositi circa 7,1 GiB, liberi circa 120 GiB. Reteaua merge (100 Mb/s).
+
+**Lipsesc din date:** pasi de antrenare, viteza, pierderi si temperatura nu apar inca.
+
+2026-12-21 15:45 tura 41
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video cu tinta de 65.663 pasi (lot 6). Raportul se scrie in /usb/auto/raport-20261221-1420.txt. Nu e nicio lucrare separata pornita.
+**Calculatorul:** pornit de circa 1 ora si 56 de minute. Memorie folosita circa 7,2 GiB, libera circa 120 GiB. Reteaua e conectata la 100 Mb/s.
+**Jurnalul:** contine doar scrieri de rutina in placa video, repetate la cateva sutimi de secunda. Nu apar erori sau avertismente.
+**Lipsesc din date:** pasul la care a ajuns testul, viteza, pierderile si temperatura, deci nu le pot raporta.
+
+2026-12-21 15:57 tura 46
+**Ce ruleaza:** lista automata e la pasul 5 din 6, testul placii video (adunare q8, 65.663 pasi planificati). Calculatorul e pornit de circa 2 ore si 8 minute. Jurnalul nu arata inca pasul curent, viteza sau pierderile.
+
+**Placa video:** 67,8 °C, incarcata 100% (memoria ei 75%). Ceasuri: 1920 MHz nucleul, 9501 MHz memoria, la performanta maxima (P0).
+
+**Putere:** consuma 281 W din limita de 290 W. Apare un motiv de incetinire (cod 0x4), dar nu e din cauza temperaturii. Toate sectiunile s-au citit fara blocaje.
+
+**Memorie:** 7,2 GiB folositi, 120,5 GiB liberi. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare sau avertisment; jurnalul are doar mesaje informative. Singura problema: testul e neterminat, mai are pasul 6.
+
