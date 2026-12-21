@@ -148,7 +148,7 @@ Scrisă de la zero, după specificațiile publice: RFC 6749, 7591, 7636, 8414, 8
   Corpul are cel mult 1 MiB (`413`). Fără OS legat: `503`.
 - **Jurnalul:** ora, numele uneltei (antetul `Mcp-Name`), starea, octeții. Niciodată corpul, cheia sau un token.
 - Proba (`python3 laborator-tuf/releu/proba-punte.py`, 20 dec): **48 / 48**. Releul vechi (`proba-releu.py`) și pagina (`proba-pagina.py`) trec la fel.
-- Proba împreună (`python3 laborator-tuf/releu/proba-impreuna.py [--mcp-method]`, 21 dec): **28 / 28** cu OS-ul adevărat în QEMU (`punte-tine`, `8cab6ee`; pe `7be2071`: 27 / 27, fără `--mcp-method`).
+- Proba împreună (`python3 laborator-tuf/releu/proba-impreuna.py [--mcp-method] [--cu-semn]`, 21 dec): **28 / 28** cu OS-ul adevărat în QEMU (`punte-tine`, `8cab6ee`; pe `7be2071`: 27 / 27, fără `--mcp-method`; pe `f3a70576` cu `--cu-semn`: 28 / 28).
 - **Urmează:** releul de pe TUF pornit cu puntea și conectorul legat
   din claude.ai de Adrian — doar unelte de citire la început.
 

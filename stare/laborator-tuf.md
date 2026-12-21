@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-21 10:30 (ora României) · **de:** sesiunea Laborator TUF — C-202: releul de pe TUF repornit cu puntea și semnul.
+**Actualizat:** 2026-12-21 11:00 (ora României) · **de:** sesiunea Laborator TUF — C-202: proba împreună pe `f3a70576`, cu semn.
 
 ## Acum
 - **C-202 (puntea Claude ↔ OS): proba împreună a trecut** (`releu/proba-impreuna.py`): 21 dec 02:05 pe `7be2071` **27 / 27** (nu 28, cum am scris întâi), 04:05 pe `8cab6ee` **28 / 28** (plus clientul 2025-11-25 cu `Mcp-Method`, reparat de P6-563): releul adevărat + TLS de probă + OS-ul adevărat în QEMU
@@ -18,6 +18,7 @@
 1. **C-202: releul de pe TUF PORNIT cu puntea și semnul** (21 dec 10:26, „da” Adrian în sesiune): prin adresa publică `/mcp` fără token → 401 cu metadatele,
    `/os` fără semn → 404, `/authorize` doar în tailnet. Pentru OS, gata pe TUF în `~/releu/pentru-os/`: `punte.cheie` și `telecomanda.releu` (`<nume>/<semn>`).
    Adrian le copiază în rădăcina discului de pornire **când OS-ul are P6-567** (`f3a70576` sau mai nou; `cand-787a` nu are semnul), apoi `punte porneste` și conectorul din claude.ai.
+   Proba împreună pe `f3a70576` cu `telecomanda.releu` = `<nume>:<port>/<semn>` (forma de pe TUF): **28 / 28** (21 dec 10:58).
 2. Candidatul `02b8f7a` (1.9): `cand-787a` publicat (11 / 11). `e0221df` (20 dec) nepublicat (HTTP 401), înlocuit de `os-786`.
 3. Candidații fiecărei `CERERE DE PROBĂ` sub 1 h; bancul `banc-actualizare.sh` la fiecare versiune nouă (stick, SATA, NVMe, `--kingston`).
 4. 3.1 de pe SSD: cheile sunt pe SSD de la P6-555; proba cozii de pe disc, dacă centrul o cere.

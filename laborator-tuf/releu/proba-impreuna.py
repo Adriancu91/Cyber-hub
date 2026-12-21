@@ -149,6 +149,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=os.path.expanduser("~/proiecte/cyber-universe"))
     ap.add_argument("--secunde", type=int, default=180)
+    ap.add_argument("--cu-semn", action="store_true", help="telecomanda.releu cu un semn (<nume>:<port>/<semn>), ca pe TUF (P6-567)")
     ap.add_argument("--mcp-method", action="store_true", help="si un client 2025-11-25 care trimite Mcp-Method (OS-ul de la 8cab6ee, P6-563)")
     a = ap.parse_args()
     repo = os.path.abspath(a.repo)
@@ -182,7 +183,7 @@ def main():
         check(st == 503, f"inainte de OS: 503 ({st})")
 
         os.makedirs(os.path.dirname(LOCK), exist_ok=True)
-        env = {**os.environ, "PUNTE_RELEU": f"test.cyber.local:{front} 10.0.2.2", "PUNTE_CHEIE": keyfile, "PUNTE_SECUNDE": str(a.secunde)}
+        env = {**os.environ, "PUNTE_RELEU": f"test.cyber.local:{front}{'/' + secrets.token_urlsafe(24) if a.cu_semn else ''} 10.0.2.2", "PUNTE_CHEIE": keyfile, "PUNTE_SECUNDE": str(a.secunde)}
         out = open(os.path.join(work, "test.out"), "w")
         print(f"proba-impreuna: pornesc OS-ul in QEMU (punte-tine, {a.secunde} s)", flush=True)
         qemu = subprocess.Popen(["flock", LOCK, os.path.join(repo, "tools", "test.sh"), "punte-tine"], cwd=repo, env=env,
