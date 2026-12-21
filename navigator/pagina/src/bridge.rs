@@ -1751,6 +1751,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                     download: string(7),
                     referrer: text(a, 8).into(),
                     from: side(a, 9),
+                    headers: text(a, 11).lines().filter_map(|l| l.split_once(": ")).map(|(k, v)| (k.into(), v.into())).collect(),
                 });
                 V::Undefined
             }

@@ -414,6 +414,10 @@ impl Work<'_> {
                     _ => (w.unwrap_or(300.0), h.unwrap_or(150.0)),
                 }
             }
+            "video" if self.t.picture_size(el).is_some() => {
+                let (w, h) = self.t.picture_size(el).unwrap_or((300.0, 150.0));
+                (n("width").unwrap_or(w), n("height").unwrap_or(h))
+            }
             "iframe" | "canvas" | "video" | "embed" => (n("width").unwrap_or(300.0), n("height").unwrap_or(150.0)),
             "object" if self.t.attr_text(el, "data").is_some() => (n("width").unwrap_or(300.0), n("height").unwrap_or(150.0)),
             "audio" => (300.0, 54.0),

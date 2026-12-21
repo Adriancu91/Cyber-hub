@@ -260,7 +260,7 @@ const LANGUAGE: (&str, &str) = ("Accept-Language", "en-US,en;q=0.5");
 fn fetch_file(url: &str) -> Option<(String, retea::Answer)> {
     let mut url = url.to_string();
     for _ in 0..20 {
-        let mut headers = vec![("Accept".to_string(), "*/*".to_string()), (LANGUAGE.0.into(), LANGUAGE.1.into()), ("Accept-Encoding".into(), "gzip, deflate, br".into())];
+        let mut headers = vec![("Accept".to_string(), "*/*".to_string()), (LANGUAGE.0.into(), LANGUAGE.1.into()), ("Accept-Encoding".into(), "gzip, deflate, br, zstd".into())];
         headers.extend(cookie_header(&url, Source::SameSite));
         let a = retea::whole(&Ask { method: "GET".into(), url: url.clone(), headers, body: None }).ok()?;
         keep_cookies(&url, &a.headers, Source::SameSite);
@@ -364,7 +364,7 @@ fn ask(r: &Request, asked: &[(String, String)]) -> Ask {
     add(LANGUAGE.0, LANGUAGE.1);
     add("User-Agent", "Mozilla/5.0 CyberUniverse");
     // A part of a compressed file could not be read.
-    add("Accept-Encoding", if r.headers.iter().any(|h| h.0.eq_ignore_ascii_case("range")) { "identity" } else { "gzip, deflate, br" });
+    add("Accept-Encoding", if r.headers.iter().any(|h| h.0.eq_ignore_ascii_case("range")) { "identity" } else { "gzip, deflate, br, zstd" });
     if r.cookies {
         headers.extend(cookie_header(&r.url, r.from));
     }
@@ -754,7 +754,10 @@ fn one(t: &str) {
         // A file to keep (`<a download>`): it is asked for, as the browser around the page would do, and thrown away.
         let kept: Vec<Request> = if server() { page.page_mut().world.navigations.extract_if(.., |n| n.download.is_some()).filter(|n| n.url.starts_with("http")).map(|n| {
             silent -= 1;
-            let headers = if n.referrer.is_empty() { Vec::new() } else { vec![("Referer".to_string(), n.referrer)] };
+            let mut headers = n.headers;
+            if !n.referrer.is_empty() {
+                headers.push(("Referer".to_string(), n.referrer));
+            }
             Request { id: silent, method: "GET".into(), url: n.url, headers, cookies: true, from: n.from, ..Request::default() }
         }).collect() } else { Vec::new() };
         for r in kept {

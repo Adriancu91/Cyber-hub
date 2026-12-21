@@ -267,7 +267,7 @@ function insertNode(node, parent, before, silent) {
   if (X.backup.length) settleReactions();
 }
 
-const AT_WORK = 'script iframe frame details dialog link style object embed image input selectedcontent animate set animateTransform animateMotion';
+const AT_WORK = 'script iframe frame details dialog link style object embed image input video selectedcontent animate set animateTransform animateMotion';
 /** What happens after nodes got a new parent: custom elements, scripts. */
 function inserted(ids, parent) {
   childrenChanged(parent);
@@ -277,7 +277,7 @@ function inserted(ids, parent) {
   if (!X.customElementsUsed && !X.shadowsUsed && !X.mirrors && ids.length === 1 && hFirst(ids[0]) === null) {
     // One node alone, the usual case: only a script or a frame has something to do.
     const w = wrappers[ids[0]], l = w ? S(w).local : undefined;
-    if ((!X.policed || l === undefined) && l !== 'meta' && l !== 'script' && l !== 'iframe' && l !== 'frame' && l !== 'details' && l !== 'dialog' && l !== 'link' && l !== 'object' && l !== 'embed' && l !== 'image' && l !== MIRROR && !(l === 'input' && inputType(S(w)) === 'image') && !TIMED.has(l)) return;
+    if ((!X.policed || l === undefined) && l !== 'meta' && l !== 'script' && l !== 'iframe' && l !== 'frame' && l !== 'details' && l !== 'dialog' && l !== 'link' && l !== 'object' && l !== 'embed' && l !== 'image' && l !== 'video' && l !== MIRROR && !(l === 'input' && inputType(S(w)) === 'image') && !TIMED.has(l)) return;
   }
   if (!X.customElementsUsed && !ids.some((id) => hKind(id) === ELEMENT)) return;
   if (!connected(parent)) return;
@@ -286,13 +286,13 @@ function inserted(ids, parent) {
   const todo = [];
   const look = (id) => {
     const name = hName(id)[2];
-    if (name === 'script' || name === 'iframe' || name === 'frame' || name === 'details' || name === 'dialog' || name === 'link' || name === 'object' || name === 'embed' || name === 'image' || name === 'style' || name === MIRROR || (X.mirrors && name === 'option') || TIMED.has(name) || (ALL && name === 'input' && lower(hAttr(id, 'type') ?? '') === 'image')) todo.push(id);
+    if (name === 'script' || name === 'iframe' || name === 'frame' || name === 'details' || name === 'dialog' || name === 'link' || name === 'object' || name === 'embed' || name === 'image' || (ALL && name === 'video' && hAttr(id, 'poster') !== null) || name === 'style' || name === MIRROR || (X.mirrors && name === 'option') || TIMED.has(name) || (ALL && name === 'input' && lower(hAttr(id, 'type') ?? '') === 'image')) todo.push(id);
   };
   for (const id of ids) {
     if (hKind(id) !== ELEMENT) continue;
     if (X.shadowsUsed) shadowInclusive(id).forEach(look);
     else if (hFirst(id) === null) look(id);
-    else { look(id); hByTags(id, X.mirrors ? AT_WORK + ' option' : AT_WORK).forEach((x) => { if (hName(x)[2] === 'input') look(x); else todo.push(x); }); }
+    else { look(id); hByTags(id, X.mirrors ? AT_WORK + ' option' : AT_WORK).forEach((x) => { if (hName(x)[2] === 'input' || hName(x)[2] === 'video') look(x); else todo.push(x); }); }
   }
   if (X.mirrors || todo.some((id) => hName(id)[2] === MIRROR)) { X.mirrors = true; mirrorsCame(ids, parent); }
   for (const id of todo) {

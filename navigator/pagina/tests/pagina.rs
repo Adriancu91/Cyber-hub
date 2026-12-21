@@ -3620,3 +3620,29 @@ fn chosen_around_corners() {
         ]);
     });
 }
+
+/// What is asked for: the poster of a film made by a script; not an address that has swallowed a piece of the page, nor one with a name and
+/// a password; whose cookies go is said.
+#[test]
+fn what_is_asked_for() {
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/".into();
+        tree.world.now_ms = Some(now);
+        tree.world.all = true;
+        tree.open("<body><script>
+            const v = document.createElement('video'); v.setAttribute('poster', '/afis.png'); document.body.append(v);
+            for (const u of ['/a.png?x=\\n<b', '/b.png?<', 'https://ana:parola@alt.ro/c.png', 'https://alt.ro/d.png']) { const i = new Image(); i.onerror = () => console.log('nu', u.slice(1, 6)); i.src = u; }
+            fetch('/e\\n?<').catch(() => console.log('nu e'));
+            const r = new Response('x', { headers: [['Content-Type', 'text/html'], ['Content-Type', 'text/plain']] }); r.blob().then((b) => console.log(b.type));
+        </script>");
+        let mut p = Page::new(tree, Limits { max_steps: 20_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        let mut l = lines(&mut p);
+        l.sort();
+        assert_eq!(l, ["nu a.png", "nu e", "nu ttps:", "text/plain"]);
+        let mut asked: Vec<String> = p.page().world.requests.iter().map(|r| format!("{} {}", r.url, r.headers.iter().find(|h| h.0 == "Sec-Fetch-Storage-Access").map_or("-", |h| &h.1))).collect();
+        asked.sort();
+        assert_eq!(asked, ["https://alt.ro/d.png active", "https://exemplu.ro/afis.png -", "https://exemplu.ro/b.png?%3C -"]);
+    });
+}

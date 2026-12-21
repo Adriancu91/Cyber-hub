@@ -559,7 +559,7 @@ function sizesSoon() { if (X.sizesAsked) return; X.sizesAsked = true; beforeFram
 /** A frame with another size: its window hears of it, if it listens. */
 function watchOwnSize() {
   let last = null;
-  const size = { seen() { const now = hViewport(); if (last !== null && (now[0] !== last[0] || now[1] !== last[1])) { last = now; resized(); } last = now; } };
+  const size = { seen() { const now = hViewport(); if (last !== null && (now[0] !== last[0] || now[1] !== last[1])) { last = now; resized(); if (ALL) imagesResized(); } last = now; } };
   const begin = () => { if (last !== null) return; last = hViewport(); watchLayout(size); (X.sized ??= new Set()).add(size); S(win).ending.add(() => X.sized.delete(size)); };
   S(win).watchSize = begin;
   S(visualViewport).onListen = () => { if (last === null) begin(); };

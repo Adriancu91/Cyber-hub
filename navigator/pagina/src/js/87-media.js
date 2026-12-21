@@ -231,7 +231,7 @@ function bringMedia(m, url, failed, here) {
   const go = () => {
     const doc = d.view ? d : S(document);
     let ended = false;
-    const stop = bringFile({ url, mode: cors === null ? 'no-cors' : 'cors', dest: s.local, credentials: credentialsOf(s, cors), doc, origin: originText(doc), by: s.local }, (x) => {
+    const stop = bringFile({ url, mode: cors === null ? 'no-cors' : 'cors', dest: s.local, dangling: dangles((m.candidate && m.source === null && hAttr(s.id, 'src') === null ? hAttr(m.candidate.id, 'src') : hAttr(s.id, 'src')) ?? ''), credentials: credentialsOf(s, cors), doc, origin: originText(doc), by: s.local }, (x) => {
       ended = true;
       if (!here()) return;
       m.stopFetch = null;

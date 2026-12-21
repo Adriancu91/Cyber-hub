@@ -128,7 +128,7 @@ function imageChanged(s, again = false) {
   // Without any address nothing is shown any more.
   const bare = src === null && set === null && inPicture(s) === null;
   const im = (s.image = { done: false, broken: false, w: 0, h: 0, url: bare ? '' : before?.url ?? '', density: 1, waiting: [], old: bare ? undefined : before && before.done && !before.broken ? before : before?.old });
-  if (set !== null || inPicture(s) !== null) X.adaptive.add(s); else X.adaptive.delete(s);
+  if (set !== null || inPicture(s) !== null) { X.adaptive.add(s); S(d.view).watchSize?.(); } else X.adaptive.delete(s);
   // What is known is there at once.
   if (src && set === null && inPicture(s) === null && !again) {
     const url = docResolve(src, d), known = url === null ? undefined : d.images_?.get(imageKey(s, url));
@@ -193,7 +193,7 @@ function bringImage(s, im, url, text, go) {
     resourceLoaded(s.id, size !== null, size?.[0] ?? 0, size?.[1] ?? 0);
     go();
   };
-  const stop = bringFile({ url, imageSet: text !== hAttr(s.id, 'src') || hAttr(s.id, 'srcset') !== null || inPicture(s) !== null, mode: cors === null ? 'no-cors' : 'cors', dest: 'image', credentials: credentialsOf(s, cors), doc: d, origin: originText(d), referrerPolicy: REFERRER_POLICIES.has(policy) ? policy : '', by: 'img' }, end);
+  const stop = bringFile({ url, dangling: dangles(text), imageSet: text !== hAttr(s.id, 'src') || hAttr(s.id, 'srcset') !== null || inPicture(s) !== null, mode: cors === null ? 'no-cors' : 'cors', dest: 'image', credentials: credentialsOf(s, cors), doc: d, origin: originText(d), referrerPolicy: REFERRER_POLICIES.has(policy) ? policy : '', by: 'img' }, end);
   im.stop = () => { stop(); go(); };
 }
 /** Waits until the image is near what is seen. */

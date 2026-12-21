@@ -346,9 +346,11 @@ function followLink(a) {
   if (u === null) return;
   // (What the link says of its address is what it said when it was followed.)
   const policy = linkPolicy(s), target = targetOf(s), linked = linkedBy(s, target);
-  if (download !== null) { const n = S(v).nav; if (n && !n.goingTo({ type: 'push', url: u, user: !!X.trustedClick, source: s.self, download })) return; hNavigate(u, 'GET', null, '', false, false, userActive(), download, ...comesFrom(d, policy, u)); return; }
+  if (download !== null) { const n = S(v).nav; if (n && !n.goingTo({ type: 'push', url: u, user: !!X.trustedClick, source: s.self, download })) return; hNavigate(u, 'GET', null, '', false, false, userActive(), download, ...comesFrom(d, policy, u), false, fetchFacts(d, u)); return; }
   goTo(v, target, u, (w) => S(w).api.navigate(u, false, { by: d, policy, user: userActive(), source: s.self }), { linked, policy });
 }
+/** The headers that tell a server who asks for a file to keep. */
+const fetchFacts = (d, u) => { const l = []; fetchMetadata(l, { doc: d, mode: 'no-cors', dest: '' }, [u]); return l.map(([k, v]) => `${k}: ${v}`).join('\n'); };
 /** The referrer policy a link asks for. */
 function linkPolicy(s) { if (hTokens(lower(hAttr(s.id, 'rel') ?? '')).includes('noreferrer')) return 'no-referrer'; const p = lower(hAttr(s.id, 'referrerpolicy') ?? ''); return REFERRER_POLICIES.has(p) ? p : ''; }
 /** "Get an element's target": its own (`said`), else that of `<base target>`. */

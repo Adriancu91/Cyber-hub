@@ -29,7 +29,7 @@ function cookieSide(r, urls) {
   const side = cookieSide_(r, urls);
   // A browser that keeps cookies from the frames and files of other sites (4 = none go): only who has asked for them (Storage Access API) gets those of its own origin.
   if (side !== 2 || r.own || hFull('thirdparty') !== false) return side;
-  if (r.doc?.view && S(r.doc.view).given) return 2;
+  if (r.activated || (r.doc?.view && S(r.doc.view).given)) return 2;
   const bare = (o) => (r.socket ? o?.replace(/:\d*$/, '') : o), to = originOfUrl(urls[urls.length - 1]), was = r.mode === 'navigate' ? r.keeps : r.doc?.hasAccess && urls.every((u) => sameSiteOrigins(originOf(r.doc), originOfUrl(u))) ? originOf(r.doc) : undefined;
   return bare(was) === bare(to) ? 2 : 4;
 }
@@ -102,7 +102,7 @@ function referrerText(from, policy, p) {
 const trustworthy = (u) => /^(?:https|wss|file|data|blob):|^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\]|[^/:]*\.localhost)(?:[:/]|$)/.test(u);
 
 /** The headers that say where a request comes from. `o` = the origin it has now ('null' after some redirects). */
-function contextHeaders(sent, r, { p, urls, origin, method, cors, policy }) {
+function contextHeaders(sent, r, { p, urls, origin, method, cors, policy, cred = false }) {
   const same = p[ORIGIN] === origin;
   if (cors) sent.push(['Origin', origin]);
   else if (method !== 'GET' && method !== 'HEAD') {
@@ -113,7 +113,16 @@ function contextHeaders(sent, r, { p, urls, origin, method, cors, policy }) {
   const ref = referrerText(r.referrer === undefined || r.referrer === 'about:client' ? (r.doc ? referrerUrl(r.doc) : '') : r.referrer, policy, p);
   if (ref !== null) sent.push(['Referer', ref]);
   fetchMetadata(sent, r, urls);
+  // Do the cookies of the other site go with it? `inactive` = the user has allowed it, but nobody has asked (Storage Access Headers).
+  const access = cred && trustworthy(p[HREF]) ? accessOf(r, method, urls) : null;
+  if (access !== null) { sent.push(['Sec-Fetch-Storage-Access', access]); if (access === 'inactive' && headerOf(sent, 'origin') === null) sent.push(['Origin', origin]); }
   return ref;
+}
+function accessOf(r, method, urls) {
+  if (r.top || !r.doc || relation(originOf(r.doc), urls) !== 'cross-site') return null;
+  if (cookieSide({ ...r, method }, urls) !== 4) return 'active';
+  const u = originOfUrl(urls[urls.length - 1]);
+  return hFull('permission', `${u}`, 'storage-access') === 'granted' ? 'inactive' : 'none';
 }
 function fetchMetadata(sent, r, urls) {
   const u = urls[urls.length - 1];

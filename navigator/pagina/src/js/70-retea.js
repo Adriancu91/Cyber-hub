@@ -377,7 +377,7 @@ function parseMultipart(bytes, mark) {
 const TOKEN = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
 const trimValue = (v) => v.replace(/^[\t\n\r ]+|[\t\n\r ]+$/g, '');
 const byteString = (v) => { const s = `${v}`; if (/[^\x00-\xff]/.test(s)) throw new TypeError('The value has characters over U+00FF'); return s; };
-const FORBIDDEN = new Set(['accept-charset', 'accept-encoding', 'access-control-request-headers', 'access-control-request-method', 'access-control-request-private-network', 'connection', 'content-length',
+const FORBIDDEN = new Set(['accept-charset', 'accept-encoding', 'available-dictionary', 'dictionary-id', 'access-control-request-headers', 'access-control-request-method', 'access-control-request-private-network', 'connection', 'content-length',
   'cookie', 'cookie2', 'date', 'dnt', 'expect', 'host', 'keep-alive', 'origin', 'referer', 'set-cookie', 'te', 'trailer', 'transfer-encoding', 'upgrade', 'via']);
 const forbiddenHeader = (k, v) => { const n = lower(k); return FORBIDDEN.has(n) || n.startsWith('proxy-') || n.startsWith('sec-') || (['x-http-method', 'x-http-method-override', 'x-method-override'].includes(n) && v.split(',').some((m) => ['CONNECT', 'TRACE', 'TRACK'].includes(upper(m.trim())))); };
 /** "CORS-safelisted request-header" */
@@ -469,6 +469,7 @@ function bodyMembers(C, typeOf) {
     const s = S(o), from = new Error();
     if (s.headers === undefined) throw new TypeError('Illegal invocation');
     const stream = s.bodyStream ?? s.body?.stream;
+    if (s.body?.error && !(stream && S(stream).reader)) throw s.body.error;
     if (bodyUsed(s) || (stream && S(stream).reader)) throw new TypeError('The body was already read');
     if (s.body === null) return make(new Uint8Array(0), s);
     s.used = true;
@@ -490,7 +491,7 @@ function bodyMembers(C, typeOf) {
     },
     get bodyUsed() { const s = S(this); return s.body !== null && bodyUsed(s); },
     arrayBuffer() { return consume(this, (b) => b.slice().buffer, 'arrayBuffer'); },
-    blob() { return consume(this, (b, s) => brand(oCreate(Blob.prototype), { blob: true, bytes: b.slice(), type: blobMime(typeOf(s)) }), 'blob'); },
+    blob() { return consume(this, (b, s) => brand(oCreate(Blob.prototype), { blob: true, bytes: b.slice(), type: bodyMime(s) }), 'blob'); },
     bytes() { return consume(this, (b) => b.slice(), 'bytes'); },
     json() { return consume(this, (b) => JSON.parse(utf8Text(b).replace(/^\ufeff/, '')), 'json'); },
     text() { return consume(this, (b) => utf8Text(b).replace(/^\ufeff/, ''), 'text'); },
@@ -503,15 +504,18 @@ function bodyMembers(C, typeOf) {
     },
     formData() {
       return consume(this, (b, s) => {
-        const t = typeOf(s) ?? '', essence = lower(t.split(';')[0].trim());
+        const t = extractType(S(s.headers).list), essence = t?.essence;
         let list = null;
-        if (essence === 'multipart/form-data') { const m = /boundary=(?:"([^"]*)"|([^;\s]*))/i.exec(t); if (m) list = parseMultipart(b, m[1] ?? m[2]); } else if (essence === 'application/x-www-form-urlencoded') list = parseForm(utf8Text(b));
+        if (essence === 'multipart/form-data') { const m = t.params.get('boundary'); if (m !== undefined) list = parseMultipart(b, m); } else if (essence === 'application/x-www-form-urlencoded') list = parseForm(utf8Text(b));
         if (!list) throw new TypeError('The body is not a form');
         return brand(oCreate(FormData.prototype), { form: true, list });
       }, 'formData');
     },
   });
 }
+/** `typeOf`, where that name means something else. */
+const extractType = (headers) => typeOf(headers);
+const bodyMime = (s) => { const m = extractType(S(s.headers).list); return m === null ? '' : mimeText(m); };
 /** A media type as `Blob.type` shows it. */
 function blobMime(t) {
   if (t === null) return '';
@@ -563,6 +567,8 @@ const METHODS = new Set(['DELETE', 'GET', 'HEAD', 'OPTIONS', 'POST', 'PUT']);
 const methodName = (m) => { const t = byteString(m); if (!TOKEN.test(t)) throw new TypeError(`'${t}' is not a valid HTTP method.`); const u = upper(t); if (['CONNECT', 'TRACE', 'TRACK'].includes(u)) throw new TypeError(`'${t}' is not allowed`); return METHODS.has(u) ? u : t; };
 const oneOf = (v, list, what) => { const t = str(v); if (!list.includes(t)) throw new TypeError(`'${t}' is not a valid ${what}`); return t; };
 const POLICIES = ['', 'no-referrer', 'no-referrer-when-downgrade', 'same-origin', 'origin', 'strict-origin', 'origin-when-cross-origin', 'strict-origin-when-cross-origin', 'unsafe-url'];
+/** An address with a new line and a `<` in it has swallowed a piece of the page: somebody wants to carry it away ("dangling markup"). */
+const dangles = (t) => { const x = t.replace(/^[\0-\x20]+|[\0-\x20]+$/g, ''); return x.includes('<') && /[\t\n\r]/.test(x); };
 class Request {
   constructor(input, init = undefined) {
     if (arguments.length < 1) few(1, arguments.length);
@@ -572,7 +578,7 @@ class Request {
       const u = hUrlParse(usv(input), baseUrl(S(document)));
       if (u === null) throw new TypeError(`Failed to parse URL from ${str(input)}`);
       if (u[USERNAME] !== '' || u[PASSWORD] !== '') throw new TypeError('The address has a user name or a password');
-      s = { method: 'GET', blob: blobHere(u[HREF]) ?? null, url: u[HREF], mode: 'cors', credentials: 'same-origin', cache: 'default', redirect: 'follow', referrer: 'about:client', referrerPolicy: '', integrity: '', keepalive: false, duplex: 'half', body: null, signal: null };
+      s = { method: 'GET', dangling: dangles(str(input)), blob: blobHere(u[HREF]) ?? null, url: u[HREF], mode: 'cors', credentials: 'same-origin', cache: 'default', redirect: 'follow', referrer: 'about:client', referrerPolicy: '', integrity: '', keepalive: false, duplex: 'half', body: null, signal: null };
     }
     if (d.window !== undefined && d.window !== null) throw new TypeError('window can only be null');
     const changed = Object.keys(d).length > 0;
@@ -897,7 +903,7 @@ function doFetch(r, end) {
       let data = b.bytes, status = 200;
       const extra = [];
       if (range !== null) {
-        const m = /^bytes=[\t ]*(\d*)[\t ]*-[\t ]*(\d*)$/.exec(range.replace(/^[\t ]+|[\t ]+$/g, ''));
+        const m = /^bytes[\t ]*=[\t ]*(\d*)[\t ]*-[\t ]*(\d*)$/.exec(range.replace(/^[\t ]+|[\t ]+$/g, ''));
         if (!m || (m[1] === '' && m[2] === '')) { later({ error: 'bad range' }); return; }
         const n = data.length, from = m[1] === '' ? Math.max(0, n - m[2]) : +m[1], to = m[1] === '' || m[2] === '' ? n - 1 : Math.min(+m[2], n - 1);
         if (from >= n || to < from) { later({ error: 'bad range' }); return; }
@@ -909,6 +915,12 @@ function doFetch(r, end) {
     }
     if (scheme === 'about:' && url.split(/[?#]/)[0] === 'about:blank' && hops === 0 && r.allowBlank) { later({ status: 200, text: 'OK', headers: [['Content-Type', 'text/html;charset=utf-8']], bytes: new Uint8Array(0), url, redirected: false, type: 'basic' }); return; }
     if (scheme !== 'http:' && scheme !== 'https:' && scheme !== 'file:') { later({ error: `'${scheme}' cannot be loaded` }); return; }
+    if (hops === 0 && r.dangling && scheme !== 'file:') { later({ error: 'the address has a piece of the page in it' }); return; }
+    // A name and a password in the address of a part of the page: only those of the page itself.
+    if (hops === 0 && (p[USERNAME] !== '' || p[PASSWORD] !== '') && r.doc && (nav ? !r.top : r.inner) && r.dest !== 'report') {
+      const own = hUrlParse(r.doc.url, null) ?? [];
+      if (own[ORIGIN] !== p[ORIGIN] || own[USERNAME] !== p[USERNAME] || own[PASSWORD] !== p[PASSWORD]) { later({ error: 'the address has a user name or a password' }); return; }
+    }
     // (Asked for already: what the page lets it bring was looked at again just now.)
     if (hops === 0 && r.doc?.early?.size && !r.fresh) { const s = takeEarly(r, fin); if (s !== null) { stop = s; return; } }
     const rest = () => {
@@ -920,10 +932,12 @@ function doFetch(r, end) {
     if (!same && (p[USERNAME] !== '' || p[PASSWORD] !== '') && hops > 0) { later({ error: 'a redirect with a user name' }); return; }
     const unsafe = unsafeNames(headers);
     const preflight = cors && (!['GET', 'HEAD', 'POST'].includes(method) || (unsafe.length > 0 && !r.simple) || r.forcePreflight);
-    const sent = headers.slice();
+    // (The same name written in two ways is one header.)
+    const sent = [];
+    for (const [k, v] of headers) { const old = sent.find((x) => lower(x[0]) === lower(k)); if (old) old[1] += `, ${v}`; else sent.push([k, v]); }
     // A navigation that a service worker sends on is still of the page that has asked for it: its site, its cookies.
     const by = r.first ? { ...r, ...r.first } : r, trail = r.first ? [...r.first.trail, ...urls] : urls;
-    const ref = contextHeaders(sent, by, { p, urls: trail, origin: r.first && origin !== 'null' ? r.first.origin : origin, method, cors, policy });
+    const ref = contextHeaders(sent, by, { p, urls: trail, origin: r.first && origin !== 'null' ? r.first.origin : origin, method, cors, policy, cred: r.credentials === 'include' && credentials });
     // (After a redirect, what was said before is what can still be said.)
     r = { ...r, referrer: ref ?? '' };
     if (headerOf(sent, 'accept') === null) sent.push(['Accept', acceptFor(r)]);
@@ -934,6 +948,11 @@ function doFetch(r, end) {
       stop = exchange({ view: r.doc?.view, method, url: url.replace(/#.*$/s, ''), headers: sent, bytes, cookies: credentials, side: cookieSide({ ...by, method }, trail), cache: r.cache, part: partitionOf(r.doc) }, (a) => {
         if (stopped) return;
         if (a.error !== undefined) { if (!same) open = false; fin(a); return; }
+        // The other site asks for its cookies, that it may have: once more, with them.
+        if (!r.activated && headerOf(sent, 'sec-fetch-storage-access') === 'inactive') {
+          const m = /^\s*retry\s*;\s*allowed-origin\s*=\s*(?:"([^"]*)"|([^\s;]+))/.exec(headerOf(a.headers, 'activate-storage-access') ?? ''), who = m && (m[1] ?? m[2]);
+          if (m && (who === '*' || who === headerOf(sent, 'origin'))) { a.feed?.drop(); r = { ...r, activated: true }; urls.pop(); step(); return; }
+        }
         clearSite(headerOf(a.headers, 'clear-site-data'), url, partitionOf(r.doc));
         heardLogin(a.headers, url, r);
         if (!same || tainted || (nav && r.doc && p[ORIGIN] !== originOf(r.doc))) { const v = headerOf(a.headers, 'timing-allow-origin'), o = r.doc ? originText(r.doc) : origin; if (v === null || !v.split(',').some((t) => t.trim() === '*' || t.trim() === o)) open = false; }
@@ -1038,7 +1057,7 @@ function fetch(input, init = undefined) {
   const go = (bytes) => {
     if (signal.aborted) return;
     stop = doFetch({
-      method: s.method, url: s.url, blob: s.blob, headers: S(s.headers).list, bytes, streamed: !!s.body?.stream, mode: s.mode, credentials: s.credentials, redirect: s.redirect, origin: originText(S(document)), referrer: s.referrer, referrerPolicy: s.referrerPolicy, cache: s.cache, wants: s.integrity.trim(), whole: S(win).whole, kept: s.keepalive, first: s.first, navigates: s.mode === 'navigate',
+      method: s.method, url: s.url, dangling: s.dangling, blob: s.blob, headers: S(s.headers).list, bytes, streamed: !!s.body?.stream, mode: s.mode, credentials: s.credentials, redirect: s.redirect, origin: originText(S(document)), referrer: s.referrer, referrerPolicy: s.referrerPolicy, cache: s.cache, wants: s.integrity.trim(), whole: S(win).whole, kept: s.keepalive, first: s.first, navigates: s.mode === 'navigate',
     }, answer);
   };
   const answer = (a) => {

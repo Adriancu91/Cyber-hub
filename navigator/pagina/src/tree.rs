@@ -230,6 +230,8 @@ pub struct Navigation {
     pub referrer: String,
     /// Whose cookies go with it (`Request::from`).
     pub from: From,
+    /// More headers of that request: only for a file to keep (`download`), which the page engine brings by itself.
+    pub headers: Vec<(String, String)>,
 }
 
 /// What the page engine tells about a `WebSocket` (`Page::socket`).
