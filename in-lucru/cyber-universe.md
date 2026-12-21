@@ -1,1 +1,1 @@
-liber · terminat 2026-12-21 02:51 · următorul pas: CI-ul lui `8cab6ee` și Release-ul cu puntea; „da”-ul centrului pentru releu (C-202)
+ocupat · început 2026-12-21 08:36 · sarcina: 1.9 pe placă (cererea de probă, „da” Adrian 08:31) + firmware-ul plăcii pe Kingston („da” 08:10) · estimat gata: 11:06
