@@ -112,8 +112,8 @@ class Claude:
     revision (opened by `initialize`, only MCP-Protocol-Version after it) or 2026-07-28 (every request names its version in
     `_meta` and in the headers, with Mcp-Method and, for a tool, Mcp-Name)."""
 
-    def __init__(self, pub, token, version=VERSION):
-        self.pub, self.token, self.n, self.version = pub, token, 0, version
+    def __init__(self, pub, token, version=VERSION, method_header=False):
+        self.pub, self.token, self.n, self.version, self.method_header = pub, token, 0, version, method_header
 
     def call(self, method, params=None, note=False):
         self.n += 1
@@ -123,6 +123,8 @@ class Claude:
         h = {"Authorization": "Bearer " + self.token, "Accept": "application/json, text/event-stream"}
         if method != "initialize":
             h["MCP-Protocol-Version"] = self.version
+        if self.method_header and self.version != MODERN:
+            h["Mcp-Method"] = method  # a 2025-11-25 client that also sends the newer header (P6-563)
         if self.version == MODERN:
             params = {**(params or {}), "_meta": {"io.modelcontextprotocol/protocolVersion": MODERN, "io.modelcontextprotocol/clientCapabilities": {}}}
             h["Mcp-Method"] = method
@@ -147,6 +149,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=os.path.expanduser("~/proiecte/cyber-universe"))
     ap.add_argument("--secunde", type=int, default=180)
+    ap.add_argument("--mcp-method", action="store_true", help="si un client 2025-11-25 care trimite Mcp-Method (OS-ul de la 8cab6ee, P6-563)")
     a = ap.parse_args()
     repo = os.path.abspath(a.repo)
     if not os.path.exists(os.path.join(repo, "build", "cyber-universe.iso")):
@@ -220,6 +223,11 @@ def main():
         ok, text = new.tool("citeste", cale="/disk/punte/impreuna-copie.txt")
         check(ok and "scris prin releu" in text, f"2026-07-28 citeste: {text!r}")
         time.sleep(2)
+        if a.mcp_method:
+            mixed = Claude(pub, token, VERSION, method_header=True)
+            ok, text = mixed.tool("citeste", cale="/disk/punte/impreuna.txt")
+            check(ok and "scris prin releu" in text, f"2025-11-25 cu antetul Mcp-Method (P6-563): {text[:70]!r}")
+            time.sleep(2)
         st, h, _ = http(pub, "POST", "/mcp", {"jsonrpc": "2.0", "id": 99, "method": "tools/list"}, {"Authorization": "Bearer alt-token"})
         check(st == 401, "prin releu cu alt token: 401")
         # Hold the link, a read every 8 s, until the OS ends its time and closes.

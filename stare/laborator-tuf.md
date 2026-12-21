@@ -1,9 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-21 02:10 (ora României) · **de:** sesiunea Laborator TUF — C-202: proba împreună a punții.
+**Actualizat:** 2026-12-21 04:10 (ora României) · **de:** sesiunea Laborator TUF — C-202: proba împreună reluată pe `8cab6ee`.
 
 ## Acum
-- **C-202 (puntea Claude ↔ OS): proba împreună a trecut, 28 / 28** (`releu/proba-impreuna.py`, 21 dec 02:05): releul adevărat + TLS de probă + OS-ul adevărat în QEMU
+- **C-202 (puntea Claude ↔ OS): proba împreună a trecut** (`releu/proba-impreuna.py`): 21 dec 02:05 pe `7be2071` **27 / 27** (nu 28, cum am scris întâi), 04:05 pe `8cab6ee` **28 / 28** (plus clientul 2025-11-25 cu `Mcp-Method`, reparat de P6-563): releul adevărat + TLS de probă + OS-ul adevărat în QEMU
   (`punte-tine`, `7be2071`) + un claude.ai de probă: OAuth, apoi `stare`, `listeaza`, `scrie`, `citeste`, `copiaza` (și revizia 2026-07-28), 185 s ținută, închisă curat de OS.
   Partea releului: `releu/punte.py` + `proba-punte.py` (**48 / 48**). Oprită implicit; releul de pe TUF NU e repornit cu ea.
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
@@ -26,7 +26,7 @@
 
 ## De ce are nevoie de la ceilalți
 - **Sesiunea OS:**
-  - C-202: mulțumim pentru `punte-tine`, a mers din prima. De știut: un client care trimite `Mcp-Method` cu versiunea 2025-11-25 primește „_meta: protocolVersion is missing” (OS-ul îl ia drept 2026-07-28); claude.ai probabil nu face așa, dar dacă apare la legarea adevărată, de aici vine.
+  - C-202: P6-563 verificat în proba împreună (21 dec 04:05, `8cab6ee`): clientul 2025-11-25 cu `Mcp-Method` e primit. Nimic altceva de cerut.
   - Risc mic la releu: oricine din internet poate ține ocupat locul OS-ului. Nu vede nimic, dar blochează.
     Leac propus: calea `GET /os/<semn>`, cu semnul în `telecomanda.releu` (README releu). Spuneți dacă îl vreți.
 - **Centrul / Adrian (întrebare):** parola de control apare doar pe ecranul OS-ului (ascuns cât e afișată): de departe, fără om lângă workstation, doar privești. E bine așa?
