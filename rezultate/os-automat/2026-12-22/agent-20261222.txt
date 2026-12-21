@@ -18,3 +18,30 @@
 
 **Abateri:** nicio eroare si niciun avertisment. Placa raporteaza un motiv de incetinire (cod 0x04), dar nu e cel de temperatura. Randurile noi nu contin cifre despre pasii parcursi, viteza sau pierderi, deci progresul testului nu se vede inca.
 
+2026-12-22 00:30 tura 141
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test al placii video planificat pentru 124.810 pasi. Jurnalul nou nu arata inca progresul, viteza sau pierderile. Nu e nicio lucrare in /usb/lucrari. Calculatorul merge de aproximativ 5 ore si 6 minute.
+
+**Placa video:** e incarcata 100% (memoria ei 72%) si are aproximativ 66 °C. Merge la turatie maxima (P0), cu nucleul la 1920 MHz si memoria la 9501 MHz. Consuma aproximativ 280 W, aproape de limita de 290 W. E incetinita usor din cauza limitei de putere, nu de la caldura.
+
+**Calculatorul:** foloseste aproximativ 7,2 GiB de memorie si mai are liberi aproximativ 120 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente.
+
+2026-12-22 00:41 tura 146
+- **Ce ruleaza:** lista automata e la testul 5 din 6, `test-placa`, planificat la 124.810 pasi (lot 6, punct de control la 4.000). Raportul se scrie in `/usb/auto/raport-20261221-1924.txt`. Nu e nicio lucrare manuala in coada.
+- **Calculatorul:** pornit de aproximativ 5 ore si 17 minute. Memoria e in regula: folosite cam 7,2 GiB, libere cam 120 GiB.
+- **Reteaua:** legatura e activa la 100 Mb/s, cu 18.392 pachete trimise si 37.416 primite.
+- **Jurnalul:** placa video primeste comenzi de lucru la cateva zeci de milisecunde, deci testul merge. Toate randurile sunt informative, fara erori sau avertismente.
+- **Ce lipseste:** randurile noi nu arata pasul curent, viteza, pierderile sau temperatura, asa ca nu le pot raporta acum. Testul 5/6 nu s-a terminat inca.
+
+2026-12-22 00:52 tura 151
+**Ce rulează:** lista automată, testul 5 din 6 (test pe placă, 124.810 pași țintă). Nu există alte lucrări pornite. Calculatorul e pornit de aproximativ 5 ore și 28 de minute.
+
+**Placa video:** lucrează la maximum (nucleu 100%, memorie 76%), la 66°C, nucleu 1920 MHz, memorie 9501 MHz.
+
+**Putere:** consumă 280 W din limita de 290 W. Este încetinită ușor de limita de putere, nu de căldură.
+
+**Memorie și rețea:** sunt folosiți aproximativ 7,2 GB, iar 120 GB sunt liberi. Rețeaua e conectată (100 Mb/s).
+
+**Abateri:** nicio eroare sau avertisment. Jurnalul nu arată încă viteza sau pierderile testului.
+
