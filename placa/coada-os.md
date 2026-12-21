@@ -1,8 +1,9 @@
 # Coada OS-ului (C-203 p. 2) — scrisă doar de centru
 
-Q-1…Q-7: GATA (Q-6/Q-7 = K-1, 20 dec).
-Anterior: Q-1…Q-5: GATA (proba cozii 19 dec; nopțile 6–7 și nota nopții 7, 19–20 dec).
+Q-1…Q-8: GATA (proba cozii, nopțile 6–7, K-1, modelul K-1 pe stick; 19–21 dec).
 
-- Q-8 · os-786 · lista
+- Q-9 · cand-787a · lista
   ceas 30
-  antrenare model-pe-stick 33085
+  instaleaza-os firmware
+  antrenare copiaza-pachet S171_A_t152_s1163_start
+  test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 400 --punct-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
