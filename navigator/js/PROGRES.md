@@ -5,7 +5,7 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 
 ## Ultima măsurătoare
 2026-12-21 · **48 954 / 48 974 = 100,0 %** · language 23 959 / 23 979 (99,9 %) · built-ins 23 909 / 23 909 (100,0 %) · annexB 1 086 / 1 086 (100,0 %)
-(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou în sesiunea 36, cu motorul neschimbat din sesiunea 33; măsurătoarea întreagă 382 s pe 2 nuclee)
+(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou în sesiunea 37; măsurătoarea întreagă 630 s, cu WPT rulat alături)
 (ce lipsește, 20 de teste: toate cer decoratorii `@nume`, o propunere care nu e în standard)
 Separat, nenumărat: `test/intl402/Temporal` 204 / 2 066 — cele picate cer `Intl` sau alte calendare; dintre cele care țin doar de fusuri pică unul, unde baza IANA 2026f spune altceva decât testul (`CST6CDT`).
 
@@ -128,3 +128,4 @@ Testul vechi de viteză (`--example viteza`, fixat la J4): 1 342 → ≈ 600–8
 | 2026-12-20 | N3b: B6, părțile 112–114 (selectorii scriși din nou; mouse-ul, degetul și creionul; textul ales și cuvintele, față de Chromium); motorul neschimbat — sesiunea 34 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-20 | N3b: B6, părțile 115–118 (ce e sub mouse într-un desen SVG; `focusgroup`; animațiile din scripturi; animațiile care merg cu derularea); motorul neschimbat — sesiunea 35 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-21 | N3b: B6, părțile 119–121 (colțurile cutiilor: `getBoxQuads` și `convert*FromNode`; pseudo-elementele ca obiecte; `offsetTop` fără `transform`); motorul neschimbat — sesiunea 36 | 48 954 / 48 974 | 100,0 % |
+| 2026-12-21 | N3b: B6, părțile 122–124 (cadrele și sarcinile lungi; textul ales și copiat; cererile de rețea, `zstd`); în motor: unealta `place` a preludiului (unde e scrisă o funcție), `has_jobs`, `run_first_job` — sesiunea 37 | 48 954 / 48 974 | 100,0 % |

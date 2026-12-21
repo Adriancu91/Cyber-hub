@@ -10,15 +10,43 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Lotul în lucru (21 dec 2026, sesiunea 37) — scris înainte de cod
-- **B6, partea 122 — cadrele lungi și sarcinile lungi:** `long-animation-frame` și `longtask` (`PerformanceLongAnimationFrameTiming`, `PerformanceScriptTiming`, `PerformanceLongTaskTiming`): cu ele site-urile mari (și uneltele lor de măsurat) află ce script a ținut pagina pe loc, cât și de unde. La început: `long-animation-frame` 0 / 55, `longtask-timing` 0 / 22. **Ținta:** cel puțin 30 / 55 și 15 / 22; pagina fără încetinire (`examples/viteza.rs`, sub +3 %).
-  *Făcut:* `long-animation-frame` 40 / 55, `longtask-timing` 20 / 22 (măsurate cu programul de pe parcurs).
-- **B6, partea 123 — textul ales (`selection`), 85 / 132 la început:** ce se copiază (fără bucățile cu `user-select: none`, cum sunt numerele de rând din codul de pe GitHub), mersul cu săgețile pe lângă bucăți needitabile (numele de oameni din editoare), alegerea prin umbre, evenimentele `selectionchange` ale câmpurilor. **Ținta:** cel puțin 100 / 132, fără nimic pierdut în `html/editing` și `shadow-dom`.
-  *Făcut:* 104 / 132, nimic pierdut; pe pagina noastră comparată cu Chromium, 1 254 din 1 383 (era 1 252).
-- **B6, partea 124 — cererile de rețea (`fetch`), 336 / 521 la început:** antetul `Sec-Fetch-Storage-Access` (serverele află dacă un cadru din alt site își are cookie-urile), adresele cu bucăți de pagină furate în ele (oprite), afișul filmelor, legăturile din antetul `Link`. **Ținta:** cel puțin 352 / 521, nimic pierdut.
-- **Apoi:** dosarele nemăsurate cu programul final (`fetch`, `content-security-policy`, `selection`, `html/semantics` …) și ce pică acolo mai des.
+## Ultima măsurătoare (21 dec 2026, sesiunea 37)
+Loturile și țintele, scrise înainte de cod: partea 122, `long-animation-frame` cel puțin 30 / 55 și `longtask-timing` 15 / 22; partea 123, `selection` cel puțin 100 / 132; partea 124, `fetch` cel puțin 352 / 521. **Toate atinse**, afară de viteză: partea 122 cerea sub +3 %, iar totalul a ieșit cu 4–5 % mai mare (mai jos).
 
-## Ultima măsurătoare (21 dec 2026, sesiunea 36)
+Cu serverul WPT, doar local, în cloud. 0 căderi ale motorului. „Început” = programul de la începutul sesiunii, rulat azi; „acum” = programul de la sfârșit, fără o ultimă reparație: o poză din `srcset` arătată la altă mărime nu se mai cere din nou (doar `76-poze.js`; după ea s-au rulat din nou `the-img-element`, testele proprii și cele două fișiere din `fetch` pe care le atinge).
+
+| Ce | Început de sesiune | Acum |
+|---|---|---|
+| `long-animation-frame` | 0 / 55 | **41 / 55 = 74,5 %** |
+| `longtask-timing` | 0 / 22 | **20 / 22 = 90,9 %** |
+| `selection` | 85 / 132 = 64,4 % | **105 / 132 = 79,5 %** |
+| `fetch` | 338 / 521 = 64,9 % | **356 / 521 = 68,3 %** |
+| `html/editing` | 121 / 142 = 85,2 % | **123 / 142 = 86,6 %** |
+| `performance-timeline` | 29 / 53 | **30 / 53** |
+| `the-img-element`, `xhr`, `storage-access-api` | 85 / 130, 289 / 334, — | **87 / 130**, **290 / 334**, 38 / 42 |
+| `html/semantics/forms`, `html/semantics/scripting-1`, `media-elements` | 442 / 533, 470 / 560, 293 / 322 | la fel |
+| `css/css-view-transitions`, `streams`, `workers`, `user-timing` | 56 / 183, 81 / 87, 235 / 279, 34 / 36 | la fel |
+| `shadow-dom`, `event-timing`, `uievents`, `scheduler`, `resize-observer` | 210 / 351, 68 / 74, 63 / 70, 32 / 39, 25 / 37 | la fel ca număr |
+| `content-security-policy` | 766 / 931 = 82,3 % | 764 / 931: teste care pică și trec pe rând (mai jos) |
+| `intersection-observer` | 135 / 164 | 133 / 164: la fel |
+
+**Căutarea scăderilor.** Fișierele picate acum au fost puse lângă cele picate cu programul de la început, iar cele pierdute au fost rulate din nou, singure, cu amândouă programele. Unul singur era pierdut din cauza codului, `avoid-reload-on-resize.html` (o poză din cadru se cerea din nou), și e reparat. Restul nu țin de schimbările de azi: patru din `content-security-policy/embedded-enforcement`, `event-click-visibilitychange.html` și `timestamp.html` pică și trec pe rând și la programul vechi; `gethtml.html` a depășit timpul fiindcă mergea și test262 în același timp; `scroll-margin-percent.html` trece rulat singur.
+
+**`fetch` a fost măsurat de două ori:** prima dată, cu test262 pornit alături, 348 / 521 (șapte–opt teste mari au depășit timpul); cifra din tabel e a doua, cu mașina mai liberă, pentru ambele programe, unul după altul.
+
+**Ce nu e al nostru întreg:** două fișiere din `fetch` (afișul filmelor) vin și din arborele de probă, care dă acum unui film mărimea afișului; două (`download`) și cele cu `zstd` cer ca gazda să folosească ce s-a adăugat (`Navigation.headers`, `zstd::Unzstd`). În probe, mouse-ul și tastele cerute de o pagină de test se socotesc acum ca o sarcină a lor, cum sunt în navigator. Vreo 14 fișiere din `fetch/metadata` au rămas picate cu știință: antetul `Sec-Fetch-Storage-Access` pleacă, dar testele cer `none`, adică un navigator care nu lasă cookie-urile altor site-uri; al nostru le lasă din fabrică și spune `active`.
+
+**Greșeli vechi găsite și reparate:** după primul `ResizeObserver` sau `IntersectionObserver`, promisiunile rulau în mijlocul scriptului următor; afișul (`poster`) al unui film făcut de un script nu se aducea; pozele din cadre nu se alegeau din nou când cadrul își schimba mărimea; o parte editabilă pusă într-o bucată needitabilă nu se putea scrie; `input.select()` nu dădea focusul, deci multe butoane „Copiază” nu copiau; același antet scris cu litere mari și mici pleca de două ori.
+
+Pagina noastră cu text, față de Chromium (`tools/scene/liste/text.html`): 1 254 din 1 383 la fel (1 252 ieri). Decodorul `zstd`: 355 de fișiere făcute cu alt program, aceiași octeți; 14 200 de fișiere stricate, nicio cădere.
+
+Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, cu mașina liberă: cea mai bună din cinci, 1 713 ms înainte și 1 805 ms acum (+5 %); cea mai bună din alte șase, 1 542 și 1 608 ms (+4 %). Pe scripturi, luând cea mai bună din șase la fiecare: evenimentele +6 % (212 → 225 ms, prețul măsurării fiecărui script pornit), tabelul −12 %, restul între −3 % și +2 %. De scurtat data viitoare drumul evenimentelor. test262 măsurat întreg, cu motorul schimbat puțin: 48 954 / 48 974.
+
+**Nemăsurate cu programul final:** `dom/nodes`, `dom/events`, `html/dom`, `html/browsers`, `custom-elements`, `svg`, `css/cssom-view`, `pointerevents`, `html/interaction`, `input-events`, `clipboard-apis`, `web-animations`, `scroll-animations`.
+
+**De unde pot veni loturile următoare:** un script oprit pentru că rulează prea mult lasă pagina să creadă că un script e încă la lucru (`X.depth` rămâne mai mare ca zero): de reparat întâi; `compression-dictionary` (vreo 27 de fișiere din `fetch`: `dcb` și `dcz`, acum că avem Brotli și Zstandard); textul de la dreapta la stânga în `selection`; formularele rămase deschise la sfârșitul paginii (`dangling-markup`).
+
+## Măsurătoarea dinainte (21 dec 2026, sesiunea 36)
 Cu serverul WPT, doar local, în cloud. 0 căderi ale motorului. „Început” = programul de la începutul sesiunii (o copie a lui, construită separat, rulată azi); „acum” = programul de la sfârșit sau, unde scrie „p.”, cel de după părțile 119–120 (partea 121 schimbă doar `offsetTop` / `offsetLeft` / `img.x` / `img.y` pentru cutiile cu `transform`).
 
 | Ce | Început de sesiune | Acum |

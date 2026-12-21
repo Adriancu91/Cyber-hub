@@ -256,5 +256,15 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - Arborele nostru de probă așază acum și rotirile, măririle și înclinările (`transform`, `translate`, `rotate`, `scale`, `transform-origin`); înainte, doar mutările. În navigator, asta o face `web/`.
 - `cyber_js` **nu s-a schimbat**.
 
+### Sesiunea 37 (21 dec 2026)
+- **Ce ține pagina pe loc** (`src/js/91-lungi.js`): `long-animation-frame` și `longtask`. Legătura măsoară singură fiecare script pe care îl pornește; de la tine îi ajung cele știute: ceasul (`now_ms`), `run_timer`, `painted` după fiecare desen. **Nou, opțional:** `Page::frame_took(stil_ms, așezare_ms)` chiar înainte de `painted`: cât au ținut stilurile și așezarea cadrului; altfel sunt 0 sau doar ce a cerut legătura. Ce cere un script în timpul lui (`rects`, `computed_style`, `text_rects`) se măsoară singur.
+- **Reparație de luat repede:** după primul `ResizeObserver` sau `IntersectionObserver` dintr-o pagină (adică aproape peste tot), promisiunile rulau în mijlocul scriptului următor care trimitea un eveniment, nu la sfârșitul lui. Vechi, din primele sesiuni.
+- **`zstd`** (`zstd::Unzstd`, nou): desface pe bucăți răspunsurile cu `Content-Encoding: zstd`, la fel ca `brotli::Unbrotli` (`add`, `more`, `ended`). Abia după ce îl folosești poți cere `Accept-Encoding: gzip, deflate, br, zstd`. Fereastra e de cel mult 8 MB, ca în celelalte navigatoare.
+- **Ce se copiază:** `copy` și `getSelection().toString()` lasă deoparte ce are `user-select: none` (numerele de rând de lângă cod); un buton „Copiază” merge și când ia el focusul după `input.select()`. Dacă faci tu copierea din meniul navigatorului, cheamă drumul paginii (Ctrl+C), nu textul așezat.
+- **`Navigation.headers`** (nou): antetele de pus la cererea unui fișier de păstrat (`download`), pe lângă `Referer`. În rest e gol.
+- **`Sec-Fetch-Storage-Access`** pleacă singur la cererile către alte site-uri: `active` cât timp `third_party_cookies()` dă voie, altfel `none` sau `inactive`.
+- **Oprite acum de legătură** (nu mai ajung la `request`): adresele care au înghițit o bucată de pagină (rând nou și `<`), numele și parola puse în adresa unei poze sau a unui cadru.
+- `cyber_js` **s-a schimbat** puțin: `Engine::has_jobs`, `Engine::run_first_job` și unealta `place` a preludiului (unde e scrisă o funcție). Se iau împreună.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

@@ -189,6 +189,8 @@ function bringImage(s, im, url, text, go) {
     if (s.image !== im) { go(); return; }
     im.stop = undefined; im.url = url; im.old = undefined;
     const size = showImage(s, im, x);
+    // (One that follows the size of the window is shown again without being asked for again.)
+    im.file = size !== null && x.bytes.byteLength < 1 << 22 && X.adaptive.has(s) ? x : undefined;
     if (size !== null && x.bytes.byteLength < 1 << 22 && !/\bno-store\b/i.test(headerOf(x.headers, 'cache-control') ?? '')) rememberImage(d, key, { ...x, w: size[0], h: size[1] });
     resourceLoaded(s.id, size !== null, size?.[0] ?? 0, size?.[1] ?? 0);
     go();
@@ -245,6 +247,9 @@ function imagesResized() {
     if (d.view !== win || im.stop !== undefined || im.lazy) continue;
     const c = imageChoice(s), url = c && docResolve(c[0], d);
     if (!c || url === null || (url === (im.next ?? im.url) && c[1] === im.density)) continue;
+    // (The same file, shown at another size: it is here already.)
+    const here = url === im.url && url === (im.next ?? url) && im.done && !im.broken ? im.file ?? d.images_?.get(imageKey(s, url)) : undefined;
+    if (here !== undefined) { im.density = c[1]; showImage(s, im, here); X.brought = (X.brought ?? 0) + 1; continue; }
     const next = { done: im.done, broken: im.broken, w: im.w, h: im.h, url: im.url, density: im.density, waiting: [], next: url };
     const cors = hAttr(s.id, 'crossorigin'), policy = lower(hAttr(s.id, 'referrerpolicy') ?? '');
     im.next = url;
@@ -253,7 +258,7 @@ function imagesResized() {
       im.turning = undefined;
       const size = showImage(s, next, x);
       if (size === null) return;
-      Object.assign(im, { done: true, broken: false, w: size[0], h: size[1], url, density: c[1] });
+      Object.assign(im, { done: true, broken: false, w: size[0], h: size[1], url, density: c[1], file: x.bytes.byteLength < 1 << 22 ? x : undefined });
       dispatch(s, s.self, makeEvent(Event, 'load'));
     });
     im.turning?.(); im.turning = stop;
