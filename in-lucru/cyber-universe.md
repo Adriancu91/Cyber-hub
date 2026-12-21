@@ -1,1 +1,1 @@
-ocupat · început 2026-12-21 08:36 · sarcina: 1.9 pe placă (cererea de probă, „da” Adrian 08:31) + firmware-ul plăcii pe Kingston („da” 08:10) · estimat gata: 11:06
+liber · terminat 2026-12-21 09:09 · următorul pas: CI-ul lui `f3a7057`, rezultatul pasului 1 din proba 1.9, apoi meniul Start pe categorii (P6-568)
