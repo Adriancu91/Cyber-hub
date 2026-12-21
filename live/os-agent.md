@@ -1,17 +1,17 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-22 01:20 (ceasul OS-ului) · tura 5 · fara abateri noi
+**Actualizat:** 2026-12-22 01:22 (ceasul OS-ului) · tura 6 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-22 01:11; urmatorul la abatere sau la ~10 min)
-**Acum:** testul automat s-a terminat, iar calculatorul ramane pornit de circa 5 ore si 47 de minute. Incepe un nou ciclu de teste (Q-16, pe cand-795a). Ecranul de stare inca arata lista automata „in lucru” (kronos ultimul-513), desi jurnalul spune ca s-a terminat.
+## Rezumatul lui Claude (2026-12-22 01:22, acum)
+**Ce ruleaza acum:** lista automata executa antrenarea Kronos cu modelul „ultimul-513” (pasul 1 din 1). Raportul se scrie in /usb/auto/raport-20261222-0111.txt.
 
-**Antrenarea #513 pe placa video:** a TRECUT (6 rulate, 0 refuzate, 20510 s). Valorile pentru pierderi, viteza si temperatura nu apar in date.
+**Cifre:** calculatorul e pornit de aproximativ 5 ore si 58 de minute. Memoria are 123.106 MiB libere si aproximativ 7,5 GiB folositi. Pasii, viteza, pierderile si temperatura nu apar in datele primite.
 
-**Testul placii video:** toti pasii au trecut (3.511.277 scrieri). Sistemul a blocat 11 scrieri in afara zonei permise, toate la pasul i8e-golden.
+**Retea:** conectata la 100 Mb/s, cu 23.499 de pachete trimise si 43.701 primite.
 
-**Memorie si retea:** 123.160 MiB libera, aproximativ 7,4 GiB folosita. Reteaua e conectata la 100 Mb/s. Rapoartele au fost trimise cu succes in hub.
+**Jurnal:** programul gh-ia a cerut acces la fisierul cu cheia GitHub (mesaj informativ). Un proces intern s-a incheiat normal, cu codul 0.
 
-**Abatere:** firul 26 a fost oprit fortat (cod -9).
+**Abateri:** fara erori sau avertismente.
 
 ## Abateri noi
 - niciuna
@@ -19,7 +19,7 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 21359.11 s
+pornit de 21481.91 s
 $ mem
 memorie: libera 123106 MiB, folosita 7823672 KiB (heap 44470 / 7113364 KiB)
 $ lucrare stare
@@ -27,9 +27,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 23405, primite 43551
+  pachete trimise 23499, primite 43701
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000001f, RDT 0000001e, TDH 0000000d, TDT 0000000d (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000015, RDT 00000014, TDH 0000000b, TDT 0000000b (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261222-0111.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
