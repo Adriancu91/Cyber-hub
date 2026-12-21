@@ -1,1 +1,1 @@
-ocupat · început 2026-12-22 00:22 · sarcina: N3b, B6 — pornirea paginilor (funcțiile legăturii la cerere), formularele mari · estimat gata: 03:05
+liber · terminat 2026-12-22 02:06 · următorul pas: N3b, B6 — clasele elementelor HTML la pornire (o treime din muncă), apoi CSP Embedded Enforcement (`<iframe csp>`), apoi selecția de la dreapta la stânga
