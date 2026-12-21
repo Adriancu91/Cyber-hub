@@ -265,3 +265,12 @@ Nu am primit cifre despre pasi, viteza, pierderi sau temperatura. Nu apare nicio
 
 **In rest:** „gh-ia” a cerut cheia GitHub cam la fiecare 2 minute, iar fiecare fir s-a incheiat normal (216–243).
 
+2026-12-21 19:25 tura 1 ABATERE
+- **Ce ruleaza:** calculatorul e pornit de aproape 2 minute. Lista automata e la pasul 3 din 6, un test pe placa. La 113,9 s jurnalul arata ca testul tocmai porneste. Randul din jurnal e taiat la mijloc.
+- **Cifre:** nu exista inca pasi, viteza sau pierderi, pentru ca testul abia a inceput. Temperatura nu apare in datele primite.
+- **Memorie:** libera aproximativ 130.557 MiB, folosita doar aproximativ 190 MiB.
+- **Retea:** functioneaza (100 Mb/s, 418 pachete trimise, 405 primite).
+- **Abatere:** verificarea de sanatate a dat 8 bune si 1 atentie. Nu au fost caderi de la pornire, dar pe stick exista un raport de cadere mai vechi, „kronos”, din 15.12.2026 ora 15:24.
+- **De lamurit:** la secunda 5,7 jurnalul spunea ca lista automata s-a terminat, dar starea actuala o arata in lucru, la pasul 3 din 6.
+  abatere: [   8.140] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)
+
