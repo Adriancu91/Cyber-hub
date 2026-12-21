@@ -15,3 +15,4 @@ Format: `- <nr> · nou · opreste|opreste-acum|reporneste · <motiv scurt>`
 - 7 · gata · reporneste · cele 7 nopți gata (Q-5 GATA 09:00), placa înapoi la Kronos în Windows (C-203) · 2026-12-20 10:04 · rezultat: (scris dupa repornire) 7 reporneste incepe 2026-12-20 09:08 cele 7 nopți gata (Q-5 GATA 09:00), placa înapoi la Kronos în Windows (C-203)
 - 8 · gata · reporneste · K-1 gata (Q-7 GATA 14:45), placa înapoi la Kronos în Windows (C-203 p.5) · 2026-12-21 01:39 · rezultat: (scris dupa repornire) 8 reporneste incepe 2026-12-20 14:46 K-1 gata (Q-7 GATA 14:45), placa înapoi la Kronos în Windows (C-203 p.5)
 - 9 · gata · reporneste · Q-8 gata, modelul K-1 pe stick (C-203) · 2026-12-21 08:13 · rezultat: (scris dupa repornire) 9 reporneste incepe 2026-12-21 02:00 Q-8 gata, modelul K-1 pe stick (C-203)
+- 10 · nou · reporneste · 1.9 pasul 3 cere pornire nouă (3 din 4 teste folosite); după repornire centrul pornește din nou de pe stick
