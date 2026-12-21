@@ -56,3 +56,4 @@ Istoria până la 8 dec 2026: `arhiva/2026-12-08/laborator-tuf/raport.md`.
 - 2026-12-21 10:30 — C-202: releul de pe TUF repornit cu puntea și semnul („da” Adrian, 10:26); drumul public probat (401 + metadatele, `/os` fără semn 404, acordul doar în tailnet). Fișierele pentru OS în `~/releu/pentru-os/` (pe TUF, 600), de pus după un OS cu P6-567.
 - 2026-12-21 11:00 — C-202: proba împreună pe `f3a70576` (P6-567) cu semnul în `telecomanda.releu`, forma de pe TUF: **28 / 28**.
 - 2026-12-21 12:10 — C-202: `cand-795a` (`35355c1`) conține puntea și semnul (P6-567); Adrian poate lega conectorul cu el.
+- 2026-12-21 23:52 · C-205 preluat: pașii pentru cheia de semnare (`laborator-tuf/cheia-semnare-pasi.md`); verificat pe TUF că unealta pornește și că cheia nu există încă. Releul: niciun OS legat; cererile 404 sunt străini de pe internet.

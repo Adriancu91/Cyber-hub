@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-21 12:10 (ora României) · **de:** sesiunea Laborator TUF — C-202: `cand-795a` are puntea și semnul.
+**Actualizat:** 2026-12-21 23:52 (ora României) · **de:** sesiunea Laborator TUF — C-205: pașii pentru cheia de semnare, gata pentru Adrian.
 
 ## Acum
 - **C-202 (puntea Claude ↔ OS): proba împreună a trecut** (`releu/proba-impreuna.py`): 21 dec 02:05 pe `7be2071` **27 / 27** (nu 28, cum am scris întâi), 04:05 pe `8cab6ee` **28 / 28** (plus clientul 2025-11-25 cu `Mcp-Method`, reparat de P6-563): releul adevărat + TLS de probă + OS-ul adevărat în QEMU
@@ -36,5 +36,5 @@
 - **Centrul / Adrian (întrebare):** parola de control apare doar pe ecranul OS-ului (ascuns cât e afișată): de departe, fără om lângă workstation, doar privești. E bine așa?
 
 ## Blocaje / nevoie de Adrian
-- Doar Adrian: Wi-Fi pasul 6 („DA” + firmware) și cheia reală de semnare; pentru proba e-mailului pe un cont adevărat, o parolă de aplicație pusă de el pe stick.
+- Doar Adrian: Wi-Fi pasul 6 („DA” + firmware) și cheia reală de semnare (pașii: `laborator-tuf/cheia-semnare-pasi.md`, C-205); pentru proba e-mailului pe un cont adevărat, o parolă de aplicație pusă de el pe stick.
 - Trezirile programate țin doar cât sesiunea e deschisă (se pierd la repornirea TUF).
