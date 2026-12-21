@@ -256,3 +256,12 @@ Nu am primit cifre despre pasi, viteza, pierderi sau temperatura. Nu apare nicio
 
 **Abateri:** nu sunt erori sau avertismente, iar in /usb/lucrari nu e nicio lucrare.
 
+2026-12-21 19:03 tura 1
+**Acum:** lista automata ruleaza antrenarea Kronos cu modelul „ultimul-513” (raport: /usb/auto/raport-20261221-1721.txt). Nu sunt lucrari puse in coada. Calculatorul e pornit de aproximativ 5 ore si 14 minute.
+
+**Cifre:** memoria are aproximativ 120 GiB liberi si 7 GiB folositi. Reteaua e conectata la 100 Mb/s, iar adresa de retea s-a reinnoit normal. Jurnalul nu arata pasi, viteza, pierderi sau temperatura pentru antrenare.
+
+**Abatere:** firul 190 s-a oprit fortat (cod -9) la 18854 s. Jurnalul nu spune ce proces era acesta.
+
+**In rest:** „gh-ia” a cerut cheia GitHub cam la fiecare 2 minute, iar fiecare fir s-a incheiat normal (216–243).
+
