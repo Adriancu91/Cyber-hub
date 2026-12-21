@@ -335,3 +335,5 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-21 02:51 · C-202: puntea primește și un client cu versiunea 2025-11-25 care trimite `Mcp-Method` (P6-563, `8cab6ee`, observația laboratorului de la proba împreună). Gazdă 27 / 27, QEMU 2 / 2; CI 794 în lucru. K-1 a trecut pe `os-786`.
 - 2026-12-21 09:09 · 1.9 gata de probă pe placă (P6-564, `02b8f7a` [candidat], „da” 08:31), cu un defect reparat înainte: `punct-nou` din listă ar fi oprit faza a doua. `instaleaza-os firmware` (P6-565, „da” 08:10). QEMU 6 / 6.
 - 2026-12-21 09:09 · „Kronos (conversație)” spune de ce nu pornește (P6-566, observația lui Adrian); semnul secret al releului (P6-567, „da” centrul). QEMU 4 / 4, `f3a7057`, CI în lucru.
+- 2026-12-21 11:40 · Proba 1.9 (Q-9, Q-10) a pornit de pe Kingston (`os-786`), nu de pe stick: starea cozii spune acum cine a citit rândul (P6-569). Candidatul `e54a1f3` picat din pregătirea unui test, reparat în `35355c1`.
+- 2026-12-21 11:40 · Meniul Start pe 7 categorii, cu iconițe (P6-568, observația lui Adrian de la 08:30); QEMU 8 / 8, `35355c1` [candidat], CI în așteptare.
