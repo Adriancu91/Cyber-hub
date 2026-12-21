@@ -3583,3 +3583,40 @@ setTimeout(() => {
         ]);
     });
 }
+
+/// What is selected: without what cannot be selected, over pieces that cannot be written in, across shadow trees, in a field that has lost
+/// the focus.
+#[test]
+fn chosen_around_corners() {
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "http://exemplu.ro/".into();
+        tree.world.now_ms = Some(now);
+        tree.world.styled = true;
+        tree.world.laid = true;
+        tree.open("<body><div id=c><span style='user-select: none'>1 <b>x</b></span>cod</div><div id=h contenteditable>ab<span contenteditable=false>Ana</span>cd  <i> ef</i></div><div contenteditable id=o><div contenteditable=false><div id=n contenteditable>in</div></div></div><input id=f value='un text'><button id=b>b</button><div id=g></div><p id=p>dupa</p><script>
+            const s = getSelection(), at = () => `${s.focusNode.data ?? s.focusNode.id} ${s.focusOffset}`, step = (d, n) => { const l = []; while (n--) { s.modify('move', d, 'character'); l.push(at()); } return l.join(', '); };
+            s.selectAllChildren(c); console.log(`${s}`);
+            s.collapse(h.firstChild, 2); console.log(document.activeElement.id, step('forward', 3), '|', step('backward', 2));
+            s.collapse(h.childNodes[2], 2); console.log(step('forward', 2), '|', step('backward', 2));
+            s.collapse(n.firstChild, 1); console.log(document.activeElement.id);
+            f.select(); console.log(document.activeElement.id, `${s}`); b.focus(); console.log(document.activeElement.id, `${s}`); s.removeAllRanges(); console.log(`${s}` === '');
+            const r = g.attachShadow({ mode: 'open' }); r.innerHTML = '<p>umbra</p>'; const t = r.firstChild.firstChild;
+            s.setBaseAndExtent(p.firstChild, 2, t, 1); let q = s.getComposedRanges({ shadowRoots: [r] })[0];
+            console.log(s.isCollapsed, s.direction, q.startContainer === t, q.startOffset, q.endContainer === p.firstChild, q.endOffset);
+            g.remove(); q = s.getComposedRanges({ shadowRoots: [r] })[0]; console.log(q.startContainer === document.body, s.rangeCount);</script>");
+        let mut p = Page::new(tree, Limits { max_steps: 20_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), [
+            "cod",
+            "h cd   0, cd   1, cd   2 | cd   1, cd   0",
+            "cd   3,  ef 2 |  ef 1, cd   2",
+            "n",
+            "f un text",
+            "b un text",
+            "true",
+            "true backward true 1 true 2",
+            "true 1",
+        ]);
+    });
+}

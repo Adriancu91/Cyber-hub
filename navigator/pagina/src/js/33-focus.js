@@ -61,6 +61,7 @@ function focusElement(s, doc = docState(s), always = false) {
   }
   doc.active = s;
   doc.lastAt = undefined;
+  if (s && isTextField(s)) S(doc.self.getSelection()).field = s;
   if (s) groupFocused(s);
   showFocus(s);
   if (s && s.ns === HTML && doc.active === s && hAttr(s.id, 'contenteditable') !== null) caretInside(s, doc);
@@ -153,7 +154,7 @@ function tabFront() {
 // ---- text as the user sees it: what is selected, `window.find`
 
 /** May this text be selected or found? */
-const pickable = (id) => { const p = hParent(id); return p === null || hKind(p) !== ELEMENT || (!maybeInert(S(wrap(p))) && hStyle(p, 'user-select') !== 'none'); };
+const pickable = (id) => { const p = hParent(id); return p === null || hKind(p) !== ELEMENT || (!maybeInert(S(wrap(p))) && !noPicking(p)); };
 /** The text between two places, as it is shown. */
 function shownText(r) {
   let top = r.sc;
@@ -215,11 +216,11 @@ function chosenText(r) {
       if (kind === TEXT || kind === CDATA) text(c, at.at(-1)); else if (kind === ELEMENT) element(c);
     }
   };
-  const at = [], enter = (id) => at.push({ ws: whiteSpace(id), change: hStyle(id, 'text-transform') ?? '', seen: !/^(?:hidden|collapse)$/.test(hStyle(id, 'visibility') ?? ''), pick: hStyle(id, 'user-select') !== 'none' && !maybeInert(S(wrap(id))) });
+  const at = [], enter = (id) => at.push({ ws: whiteSpace(id), change: hStyle(id, 'text-transform') ?? '', seen: !/^(?:hidden|collapse)$/.test(hStyle(id, 'visibility') ?? ''), pick: !noPicking(id) && !maybeInert(S(wrap(id))) });
   const element = (id) => {
     const display = displayOf(id), [ns, , n] = hName(id), html = ns === HTML;
     if (display === 'none' && hContains(id, r.sc)) inText = !fresh;
-    if (display === 'none' || (html && (n === 'noscript' || (hParent(id) !== null && n !== 'summary' && hName(hParent(id))[2] === 'details' && hAttr(hParent(id), 'open') === null)))) return;
+    if (display === 'none' || hStyle(id, 'content-visibility') === 'hidden' || (html && (n === 'noscript' || (hParent(id) !== null && n !== 'summary' && hName(hParent(id))[2] === 'details' && hAttr(hParent(id), 'open') === null)))) return;
     if (html && n === 'br') { gap = null; if (begun(id) && at.at(-1).seen) { kept = out.length; put('\n'); } fresh = true; return; }
     if (display === 'contents') { enter(id); walk(id); at.pop(); return; }
     const out_ = /^(?:absolute|fixed)$/.test(hStyle(id, 'position') ?? '') || /^(?:left|right)$/.test(hStyle(id, 'float') ?? ''), inRow = /^(?:inline-)?(?:flex|grid)$/.test(displayOf(hParent(id)));

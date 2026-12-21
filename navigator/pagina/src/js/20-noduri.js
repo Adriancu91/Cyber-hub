@@ -229,7 +229,7 @@ function textsIn(id) {
 const inclusiveDescendants = (id) => { const l = hElements(id); if (hKind(id) === ELEMENT) l.unshift(id); return l; };
 
 /** May nodes of `s` (itself too, with `self`) go away without telling anyone? Then the page does it in one step. */
-const quiet = (s, self) => X.observing === 0 && !X.animates && !X.openUsed && !(X.pointedAt.length !== 0 && pointed(s.id)) && !(X.moving.size !== 0 && movesIn(s.id)) && (!X.shadowsUsed || hLight(s.id)) && liveRanges.length === 0 && liveIterators.length === 0 && (!X.customElementsUsed || noCustom(s)) && (!X.mediaUsed || !mediaNear(s)) && !(X.mirrors && nearList(s))
+const quiet = (s, self) => X.observing === 0 && X.deepPicks.size === 0 && !X.animates && !X.openUsed && !(X.pointedAt.length !== 0 && pointed(s.id)) && !(X.moving.size !== 0 && movesIn(s.id)) && (!X.shadowsUsed || hLight(s.id)) && liveRanges.length === 0 && liveIterators.length === 0 && (!X.customElementsUsed || noCustom(s)) && (!X.mediaUsed || !mediaNear(s)) && !(X.mirrors && nearList(s))
   && (!X.framed || ((!self || !['iframe', 'frame', 'object', 'embed'].includes(s.local)) && hByTags(s.id, 'iframe frame object embed').length === 0));
 /** Does something in here have a transition or an animation of a style sheet? */
 const movesIn = (id) => [...X.moving].some((r) => r.el.id === id || hContains(id, r.el.id));
@@ -334,6 +334,7 @@ function removeNode(node, silent) {
   }
   const parent = hParent(id);
   if (parent === null) return;
+  for (const f of X.deepPicks) f(node, parent, hIndex(id));
   if (liveRanges.length) {
     const i = hIndex(id), below = hNodesIn(id);
     below.push(parent);

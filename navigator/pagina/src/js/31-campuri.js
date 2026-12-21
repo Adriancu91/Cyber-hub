@@ -355,7 +355,7 @@ const textSelection = {
     if (!selects(s)) notHere('selection');
     setSelection(s, a, b, d);
   },
-  select() { const s = E(this); if (selects(s) || (s.local === 'input' && TEXT_TYPES.has(inputType(s)))) setSelection(s, 0, Infinity, 'none'); },
+  select() { const s = E(this); if (selects(s) || (s.local === 'input' && TEXT_TYPES.has(inputType(s)))) { setSelection(s, 0, Infinity, 'none'); if (docState(s).active !== s && (!X.framed || mayFocus(caller()))) focusElement(s); } },
   setRangeText(text, from = undefined, to = undefined, mode = 'preserve') {
     const s = E(this), n = arguments.length;
     if (n < 1) few(1, n);
