@@ -892,11 +892,18 @@ function stopLoading(w) {
   // What has come of the page is all of it.
   if (d.feed && !d.feed.over) { d.feed.drop(); hGotEnd(d.feed.id); d.feed = undefined; }
   // (Its own scripts had stopped the parser: nothing more is written into it.)
+  const left = !S(w).initial && !d.opened && d.readyState !== 'complete';
   if (reading(d)) d.cutShort = true;
   stopRequests(w);
   stopFiles(d);
   for (const s of [...S(w).sources ?? []]) s.stopped();
   for (const f of childFrames(d)) stopLoading(f.frame);
+  // "Abort a document": what was not read is thrown away, and the page is ready as it is, without `load`.
+  if (!left || S(w).dead) return;
+  hStopDoc(d.id);
+  for (const state of d.readyState === 'loading' ? ['interactive', 'complete'] : ['complete']) { d.readyState = state; fireOn(d.self, 'readystatechange'); if (S(w).dead) return; }
+  d.ends = hNow();
+  d.whole = true;
 }
 function pageState(id, state) {
   const d = S(wrap(id)), w = d.view;
