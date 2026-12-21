@@ -1,1 +1,1 @@
-ocupat · început 2026-12-21 12:21 · sarcina: N3b, B6 părțile 125–127 — evenimentele mai repezi, scriptul oprit care nu mai încurcă pagina, dosarele nemăsurate (dom/nodes, html/browsers, html/dom) · estimat gata: 15:10
+liber · terminat 2026-12-21 15:08 · următorul pas: N3b, B6 — istoria și navigările care se suprapun (html/browsers), elementele proprii făcute de analizor (custom-elements/parser), apoi dosarele nemăsurate (fetch, workers, svg, html/semantics/forms)
