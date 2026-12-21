@@ -128,7 +128,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, crypto, pack, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, pseudoAttrs, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, crypto, pack, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
     mediaTexts, mediaMatches, motion, motionStyle, animatedPseudo, place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn, hostOf, cleanRules, cleanParse, cleanPage, cleanOpen, cleanMore, cleanDrop, services, paintable, clearSite, pseudoStyle, pseudoRects, imageDensity, formOf, work,
 );
 
@@ -1580,6 +1580,8 @@ impl<P: Pagina + 'static> Bridge<P> {
             Op::html => V::String(serialize::html_with(p, n, flag(a, 1), &[], &self.marked)),
             Op::xml => serialize::xml(p, n, flag(a, 1), &self.marked).map_or(V::Null, V::String),
             Op::validName => V::Bool(crate::xml::is_name(text(a, 0))),
+            // The attributes written in a processing instruction: [name, value, …].
+            Op::pseudoAttrs => V::List(html::pseudo_attributes(text(a, 0)).unwrap_or_default().into_iter().flat_map(|(k, v)| [V::String(k), V::String(v)]).collect()),
             Op::rects => V::List(self.timed(LAYOUT, |p| p.rects(n)).into_iter().flat_map(|r| [r.x, r.y, r.w, r.h]).map(V::Number).collect()),
             Op::urlParse => {
                 let base = match a.get(1) {
@@ -2691,18 +2693,36 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// Calls a function registered by the prelude, then the promise jobs.
     pub(crate) fn hook(&mut self, name: &str, args: &[V]) -> V {
+        let v = self.hook_alone(name, args);
+        self.jobs();
+        v
+    }
+
+    /// The same without the promise jobs: more of the same work follows.
+    pub(crate) fn hook_alone(&mut self, name: &str, args: &[V]) -> V {
         let Some(f) = self.engine.host().hooks.get(name).copied() else { return V::Undefined };
         let r = self.engine.call_js(f, args);
         let v = match r {
             Ok(v) => v,
             Err(e) => {
-                self.engine.new_task();
+                self.stopped(&e);
                 self.page_mut().log(&format!("[{name}] {}", describe(&e)));
                 V::Undefined
             }
         };
-        self.jobs();
         v
+    }
+
+    /// After a stop that nobody could catch the prelude did not see the end of what it was doing: it is told.
+    fn stopped(&mut self, e: &JsError) {
+        self.engine.new_task();
+        if matches!(e, JsError::Thrown { .. } | JsError::Syntax(_)) {
+            return;
+        }
+        if let Some(f) = self.engine.host().hooks.get("stopped").copied() {
+            let _ = self.engine.call_js(f, &[]);
+            self.engine.new_task();
+        }
     }
 
     pub(crate) fn jobs(&mut self) {
@@ -2715,6 +2735,7 @@ impl<P: Pagina + 'static> Page<P> {
             (h.work.since, h.work.spent) = (Some(from), [0.0; 3]);
         }
         if let Err(e) = self.engine.run_jobs() {
+            self.stopped(&e);
             self.page_mut().log(&describe(&e));
         }
         if alone {
@@ -2763,16 +2784,29 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn run_script(&mut self, source: &str, name: &str) -> Result<(), JsError> {
         self.engine.new_task();
         self.work(0.0);
-        let r = self.engine.eval_script(source, name);
+        let r = self.by_host(|e| e.eval_script(source, name));
         let r = self.finish(r, None);
         self.settle();
+        r
+    }
+
+    /// While a script of the host runs, the page's promise jobs wait, as they do for the scripts of the page.
+    fn by_host(&mut self, f: impl FnOnce(&mut Engine<Bridge<P>>) -> Result<(), JsError>) -> Result<(), JsError> {
+        let hook = self.engine.host().hooks.get("byHost").copied();
+        if let Some(h) = hook {
+            let _ = self.engine.call_js(h, &[V::Bool(true)]);
+        }
+        let r = f(&mut self.engine);
+        if let Some(h) = hook {
+            let _ = self.engine.call_js(h, &[V::Bool(false)]);
+        }
         r
     }
 
     /// Runs one module script.
     pub fn run_module(&mut self, source: &str, name: &str) -> Result<(), JsError> {
         self.engine.new_task();
-        let r = self.engine.eval_module(source, name);
+        let r = self.by_host(|e| e.eval_module(source, name));
         let r = self.finish(r, None);
         self.settle();
         r
@@ -2782,6 +2816,9 @@ impl<P: Pagina + 'static> Page<P> {
     pub(crate) fn finish(&mut self, r: Result<(), JsError>, element: Option<Node>) -> Result<(), JsError> {
         if let Err(e) = &r {
             let value = self.engine.take_thrown();
+            if value.is_none() {
+                self.stopped(e);
+            }
             self.report(e, value, element);
         }
         self.jobs();

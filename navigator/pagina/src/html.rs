@@ -70,6 +70,26 @@ pub struct Parser {
     unfinished: Vec<Node>,
     /// Fields that were put outside of the form they belong to (a form among the rows of a table): (field, form).
     fields: Vec<(Node, Node)>,
+    /// `<template for>` open now: what is in them goes to a place marked before.
+    patches: Vec<Patch>,
+    /// What the page has to do now for one of them (`next_patch`); true = it has ended.
+    due: Option<(Patch, bool)>,
+    /// The marks `<?start?>` and `<?marker?>` of the tree with this top, by name; `None` = scripts may have moved them.
+    marks: Option<(Node, BTreeMap<String, Vec<Node>>)>,
+    /// Nodes taken out of the tree here: nobody needs them.
+    gone: Vec<Node>,
+}
+
+/// `<template for="name">`: its content replaces what is between `<?start name="name"?>` and its `<?end?>` (or the end of the parent), or
+/// goes where `<?marker name="name"?>` is.
+#[derive(Clone, Copy)]
+struct Patch {
+    /// The template: read, never in the tree.
+    node: Node,
+    parent: Node,
+    start: Option<Node>,
+    /// The `<?end?>` or the `<?marker?>`: the content goes before it, as long as it stays in the same parent.
+    end: Option<Node>,
 }
 
 /// An element that has only text, read in part.
@@ -419,6 +439,7 @@ impl Parser {
             src: src.to_vec(), pos: 0, doc: 0, ctx: None, stack: Vec::new(), active: Vec::new(), mode: Mode::Initial, templates: Vec::new(), head: None, form: None, frameset_ok: true,
             foster: false, scripting: true, done: false, open: false, cr: false, plain: false, raw: None, skip_lf: false, text: String::new(), script: None, script_at: (0, 1),
             points: Vec::new(), blocked: false, rules: None, ghosts: BTreeMap::new(), before: None, log: None, grown: Vec::new(), half: None, lost: false, plain_templates: Vec::new(), unfinished: Vec::new(), fields: Vec::new(),
+            patches: Vec::new(), due: None, marks: None, gone: Vec::new(),
         }
     }
 
@@ -474,7 +495,7 @@ impl Parser {
 
     /// The elements that did not come into the tree: nobody needs them after the parser.
     pub fn left_out(&self) -> Vec<Node> {
-        self.ghosts.keys().copied().collect()
+        self.ghosts.keys().chain(&self.gone).copied().collect()
     }
 
     /// The next piece of the text; `last` = there is no other.
@@ -517,7 +538,14 @@ impl Parser {
     pub fn run<P: Pagina>(&mut self, p: &mut P) -> ParserStop {
         self.points.clear();
         self.blocked = false;
-        while !self.done {
+        self.look_again(p);
+        loop {
+            if let Some(n) = self.next_patch(p) {
+                return ParserStop::Script(n);
+            }
+            if self.done {
+                break;
+            }
             if self.half.is_some() {
                 if !self.more_text(p) {
                     return ParserStop::More;
@@ -536,7 +564,7 @@ impl Parser {
                 self.flush(p);
                 self.token(p, &Token::Eof);
                 self.done = true;
-                break;
+                continue;
             }
             if let Some(script) = self.step(p) {
                 return ParserStop::Script(script);
@@ -585,8 +613,13 @@ impl Parser {
         // What follows the insertion point is put aside.
         let rest = self.src.split_off(self.src.len().saturating_sub(after).max(self.pos).min(self.src.len()));
         let mut stop = ParserStop::End;
-        while self.whole() {
-            if let Some(s) = self.step(p) {
+        self.look_again(p);
+        loop {
+            let next = self.next_patch(p);
+            if next.is_none() && !self.whole() {
+                break;
+            }
+            if let Some(s) = next.or_else(|| self.step(p)) {
                 stop = ParserStop::Script(s);
                 break;
             }
@@ -970,8 +1003,119 @@ impl Parser {
         }
     }
 
+    /// `<template for>` (`o`, not in the tree yet) in `scope`: the marks that it speaks of. `None` = there are none, it is a template like others.
+    fn patch_for<P: Pagina>(&mut self, p: &P, o: &Open, at: Place) -> Option<Patch> {
+        if self.ghosts.contains_key(&o.node) || attr(p, o.node, "shadowrootmode").is_some_and(|m| m.eq_ignore_ascii_case("open") || m.eq_ignore_ascii_case("closed")) {
+            return None;
+        }
+        let name = attr(p, o.node, "for").filter(|n| !n.is_empty())?.to_string();
+        // (What is in the body may speak of the head too; a fragment only of itself.)
+        let mut scope = at.0;
+        if p.local_name(scope) == "body" && p.namespace(scope) == HTML_NS && !(self.ctx.is_some() && self.stack.first().is_some_and(|r| r.node == scope)) {
+            scope = p.parent(scope).unwrap_or(scope);
+        }
+        let mut top = scope;
+        while let Some(up) = p.parent(top) {
+            top = up;
+        }
+        if self.marks.as_ref().is_none_or(|m| m.0 != top) {
+            let mut all: BTreeMap<String, Vec<Node>> = BTreeMap::new();
+            let mut n = Some(top);
+            while let Some(x) = n {
+                if let Some(name) = mark_name(p, x) {
+                    all.entry(name).or_default().push(x);
+                }
+                n = next_in_tree(p, x, top);
+            }
+            self.marks = Some((top, all));
+        }
+        let mut first: Option<Node> = None;
+        for &x in self.marks.as_ref()?.1.get(&name)? {
+            let mut up = p.parent(x);
+            while up.is_some_and(|u| u != scope) {
+                up = p.parent(up?);
+            }
+            if up.is_some() && first.is_none_or(|f| comes_before(p, x, f)) {
+                first = Some(x);
+            }
+        }
+        let start = first?;
+        let parent = p.parent(start)?;
+        // (Among drawings and formulas the same text would mean something else when it is read again.)
+        let foreign = if self.ctx.is_some() && self.stack.first().is_some_and(|r| r.node == parent) { self.ctx.as_ref().is_some_and(|c| c.ns != HTML_NS) } else { p.kind(parent) == Some(NodeKind::Element) && p.namespace(parent) != HTML_NS };
+        if foreign {
+            return None;
+        }
+        if p.local_name(start) == "marker" {
+            return Some(Patch { node: o.node, parent, start: None, end: Some(start) });
+        }
+        let (mut end, mut depth) = (p.next_sibling(start), 0);
+        while let Some(x) = end {
+            if p.kind(x) == Some(NodeKind::Pi) {
+                match p.local_name(x) {
+                    "start" => depth += 1,
+                    "end" if depth == 0 => break,
+                    "end" => depth -= 1,
+                    _ => {}
+                }
+            }
+            end = p.next_sibling(x);
+        }
+        Some(Patch { node: o.node, parent, start: Some(start), end })
+    }
+
+    /// What the page has to do for a `<template for>` before anything else is read: take out what was between its marks, then, when it has
+    /// ended, the marks. The parser stops at the template as it does at a script, with the marks in its attributes. A page that does nothing
+    /// about it (nobody can see that tree yet) leaves the attribute `patch` there, and the parser does the work.
+    fn next_patch<P: Pagina>(&mut self, p: &mut P) -> Option<Node> {
+        if let Some((patch, ended)) = self.due.take() {
+            if attr(p, patch.node, "patch").is_some_and(|v| v != "done") {
+                let mut out = Vec::new();
+                if ended {
+                    out.extend(patch.start.into_iter().chain(patch.end));
+                } else {
+                    let mut n = patch.start.and_then(|s| p.next_sibling(s));
+                    while let Some(x) = n.filter(|x| Some(*x) != patch.end) {
+                        out.push(x);
+                        n = p.next_sibling(x);
+                    }
+                }
+                for n in out {
+                    take_out(p, n);
+                    self.gone.push(n);
+                }
+            }
+            if ended {
+                self.gone.push(patch.node);
+            }
+        }
+        let last = *self.patches.last()?;
+        if self.stack.iter().any(|o| o.node == last.node) {
+            return None;
+        }
+        self.patches.pop();
+        self.ask_patch(p, last, true);
+        Some(last.node)
+    }
+
+    /// Scripts may have run since the last piece (when a page has done its part and none has, it says so): the marks are looked for again.
+    fn look_again<P: Pagina>(&mut self, p: &P) {
+        if !self.due.is_some_and(|d| attr(p, d.0.node, "patch") == Some("done")) {
+            self.marks = None;
+        }
+    }
+
+    fn ask_patch<P: Pagina>(&mut self, p: &mut P, patch: Patch, ended: bool) {
+        let id = |n: Option<Node>| n.map(|n| n.to_string()).unwrap_or_default();
+        p.set_attr(patch.node, "", "", "patch", &format!("{} {} {} {}", if ended { "end" } else { "start" }, patch.parent, id(patch.start.or(Some(0))), id(patch.end)));
+        self.due = Some((patch, ended));
+    }
+
     /// Inside a template: its content. Outside the tree: where what is inside goes. `None` = nowhere.
     fn settle<P: Pagina>(&mut self, p: &mut P, mut at: Place) -> Option<Place> {
+        if let Some(t) = self.patches.iter().find(|t| t.node == at.0) {
+            return Some((t.parent, t.end.filter(|e| p.parent(*e) == Some(t.parent))));
+        }
         for _ in 0..=self.ghosts.len() {
             match self.ghosts.get(&at.0) {
                 Some(Ghost::Open(to)) => {
@@ -1135,6 +1279,15 @@ impl Parser {
             _ => return,
         };
         self.put(p, n, at);
+        if let Some(name) = self.marks.as_ref().and_then(|_| mark_name(p, n)) {
+            let mut top = n;
+            while let Some(up) = p.parent(top) {
+                top = up;
+            }
+            if let Some(m) = self.marks.as_mut().filter(|m| m.0 == top) {
+                m.1.entry(name).or_default().push(n);
+            }
+        }
     }
 
     /// "Create an element for the token"
@@ -1176,6 +1329,17 @@ impl Parser {
         let doc = self.settle(p, at).map_or(self.doc, |a| p.owner_document(a.0));
         let o = self.make(p, ns, name, attrs, doc);
         let n = o.node;
+        if ns == HTML_NS && name == "template" && attr(p, n, "for").is_some() {
+            if let Some(patch) = self.settle(p, at).and_then(|at| self.patch_for(p, &o, at)) {
+                self.patches.push(patch);
+                self.stack.push(o);
+                if patch.start.is_some_and(|s| p.next_sibling(s) != patch.end) {
+                    self.ask_patch(p, patch, false);
+                    self.script = Some(n);
+                }
+                return n;
+            }
+        }
         if ns == HTML_NS && name == "template" && self.ctx.is_some() && (self.stack.len() == 1 || self.current().is_some_and(|o| self.ghosts.contains_key(&o.node))) && attr(p, n, "shadowrootmode").is_some() {
             self.plain_templates.push(n);
         }
@@ -2645,6 +2809,90 @@ pub fn fragment<P: Pagina>(p: &P, text: &str, context: Node, root: Node) -> Pars
     }
     let made = Parser::new(text, p.owner_document(context), Some((root, ctx))).in_form(form);
     if holds { made.in_html_point() } else { made }
+}
+
+/// The name of a `<?start?>` or `<?marker?>`.
+fn mark_name<P: Pagina>(p: &P, n: Node) -> Option<String> {
+    if p.kind(n) != Some(NodeKind::Pi) || !matches!(p.local_name(n), "start" | "marker") {
+        return None;
+    }
+    pseudo_attributes(p.data(n))?.into_iter().find(|a| a.0 == "name").map(|a| a.1)
+}
+/// Is `a` before `b` in the tree? (Neither holds the other.)
+fn comes_before<P: Pagina>(p: &P, a: Node, b: Node) -> bool {
+    let line = |mut n: Node| {
+        let mut l = alloc::vec![n];
+        while let Some(up) = p.parent(n) {
+            l.push(up);
+            n = up;
+        }
+        l.reverse();
+        l
+    };
+    let (x, y) = (line(a), line(b));
+    let Some(i) = x.iter().zip(&y).position(|(m, n)| m != n) else { return x.len() < y.len() };
+    let mut n = p.next_sibling(x[i]);
+    while let Some(m) = n {
+        if m == y[i] {
+            return true;
+        }
+        n = p.next_sibling(m);
+    }
+    false
+}
+/// The attributes written in a processing instruction (DOM, "update attributes from data"; "Associating Style Sheets with XML documents",
+/// PseudoAtts): `None` = it does not follow the grammar, so it has none.
+pub fn pseudo_attributes(data: &str) -> Option<Vec<(String, String)>> {
+    let ws = |c: char| matches!(c, ' ' | '\t' | '\r' | '\n');
+    let mut out: Vec<(String, String)> = Vec::new();
+    let mut rest = data.trim_start_matches(ws);
+    while !rest.is_empty() {
+        let end = rest.find(|c| ws(c) || c == '=')?;
+        let name = &rest[..end];
+        if !crate::xml::is_name(name) || out.iter().any(|a| a.0 == name) {
+            return None;
+        }
+        rest = rest[end..].trim_start_matches(ws).strip_prefix('=')?.trim_start_matches(ws);
+        let quote = rest.chars().next().filter(|c| matches!(c, '"' | '\''))?;
+        let (raw, after) = rest[1..].split_once(quote)?;
+        let mut value = String::new();
+        let mut left = raw;
+        while let Some(c) = left.chars().next() {
+            left = &left[c.len_utf8()..];
+            value.push(match c {
+                '<' => return None,
+                '&' => {
+                    let (name, more) = left.split_once(';')?;
+                    left = more;
+                    match name.strip_prefix('#') {
+                        Some(n) => {
+                            let (digits, base) = n.strip_prefix('x').map_or((n, 10), |h| (h, 16));
+                            if digits.is_empty() || !digits.chars().all(|c| c.is_digit(base)) {
+                                return None;
+                            }
+                            char::from_u32(u32::from_str_radix(digits, base).ok()?).filter(|c| crate::xml::is_char(*c))?
+                        }
+                        None => match name {
+                            "amp" => '&',
+                            "lt" => '<',
+                            "gt" => '>',
+                            "quot" => '"',
+                            "apos" => '\'',
+                            _ => return None,
+                        },
+                    }
+                }
+                c if crate::xml::is_char(c) => c,
+                _ => return None,
+            });
+        }
+        out.push((name.to_string(), value));
+        rest = after.trim_start_matches(ws);
+        if !rest.is_empty() && rest.len() == after.len() {
+            return None;
+        }
+    }
+    Some(out)
 }
 
 fn take_out<P: Pagina>(p: &mut P, n: Node) {

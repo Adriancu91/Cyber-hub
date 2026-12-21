@@ -426,6 +426,9 @@ pub struct Vm {
     pub in_jobs: bool,
     /// The last exception handed to the host (`Engine::take_thrown`).
     pub last_thrown: Option<Value>,
+    /// The script of the page used up its steps and is being stopped with this error, which no `catch` or `finally` of a page sees
+    /// (`out_of_steps`). Until the next task.
+    pub stopping: Option<ObjId>,
     /// The legacy RegExp static values (input, lastMatch, lastParen, leftContext, rightContext, $1-$9);
     /// `Empty` = invalidated by a match of a subclass instance.
     pub regexp_statics: crate::regexp_builtins::Statics,
@@ -563,6 +566,7 @@ impl Vm {
             last_throw: None,
             script_name: alloc::string::String::new(),
             last_thrown: None,
+            stopping: None,
             in_jobs: false,
             prelude: None,
             regexp_statics: Default::default(),
@@ -900,7 +904,7 @@ impl Vm {
     pub fn charge(&mut self) -> Res<()> {
         self.steps += 1;
         if self.steps > self.limits.max_steps {
-            return self.fatal(JsError::StepBudget);
+            return self.out_of_steps();
         }
         if self.fatal.is_some() {
             return Err(Value::Empty);
@@ -1287,6 +1291,22 @@ impl Vm {
             self.fatal = Some(e);
         }
         Err(Value::Empty)
+    }
+
+    /// The step budget is used up. In a page (there is a prelude) the script is stopped by an error that its own handlers never
+    /// see, while those of the prelude do: the browser's side of the call ends in order, with a tenth of the budget more. The
+    /// second time in one task, and without a prelude, everything stops.
+    #[cold]
+    pub fn out_of_steps<T>(&mut self) -> Res<T> {
+        if self.prelude.is_none() || self.stopping.is_some() || self.fatal.is_some() {
+            return self.fatal(JsError::StepBudget);
+        }
+        self.steps = self.limits.max_steps - self.limits.max_steps / 10;
+        let e = self.make_error("Error", "the script ran for too long");
+        if let Value::Obj(o) = e {
+            self.stopping = Some(o);
+        }
+        Err(e)
     }
 
     // ------------------------------------------------------------------ type conversion (7.1)
@@ -2743,6 +2763,10 @@ impl Vm {
         if let Some(f) = self.fatal.take() {
             return f;
         }
+        if matches!(e, Value::Obj(o) if Some(o) == self.stopping) {
+            self.last_thrown = Some(e);
+            return JsError::StepBudget;
+        }
         let (name, message) = match &e {
             Value::Obj(o) => {
                 let o = *o;
@@ -3374,8 +3398,13 @@ impl Vm {
                     }
                     // Unwind to the nearest handler at or above `depth`.
                     let mut handled = false;
+                    let stopped = self.stopping.is_some() && matches!(exc, Value::Obj(o) if Some(o) == self.stopping);
                     while self.frames.len() > depth {
                         let Some(f) = self.frames.last_mut() else { break };
+                        // (A script that is being stopped has no say in it; the prelude has.)
+                        if stopped && f.code.src.name.get().is_some() {
+                            f.handlers.clear();
+                        }
                         if let Some(h) = f.handlers.pop() {
                             f.stack.truncate(h.stack);
                             f.stack.push(exc.clone());
@@ -3909,7 +3938,7 @@ impl Vm {
         loop {
             self.steps += 1;
             if self.steps > self.limits.max_steps {
-                return self.fatal(JsError::StepBudget);
+                return self.out_of_steps();
             }
             if self.fatal.is_some() {
                 return Err(Value::Empty);
@@ -7169,6 +7198,7 @@ impl Vm {
         }
         vals.extend(self.roots.iter().cloned());
         vals.extend(self.last_thrown.iter().cloned());
+        vals.extend(self.stopping.map(Value::Obj));
         self.wasm.roots(&mut vals);
         vals.extend(self.imports.iter().filter(|x| !self.released.contains(&x.realm)).map(|x| x.promise()));
         vals.extend(self.sheet_maker.map(Value::Obj));

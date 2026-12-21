@@ -711,13 +711,13 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   let me = win;
   Object.assign(S(win).api, {
     media: (q) => matchMedia(q).matches, standsFor: (w) => { me = w; }, focus: functions.focus, setTimeout: functions.setTimeout, setInterval: functions.setInterval, post: functions.postMessage, close: functions.close, closed: () => S(win).dead || !!S(win).tab?.closing,
-    opener: () => { const o = tabHolder(win)?.opener ?? null; return o === null || o.gone || !o.frame || S(o.frame).dead ? null : o.frame; },
+    opener: () => { const o = S(win).dead ? null : tabHolder(win)?.opener ?? null; return o === null || o.gone || !o.frame || S(o.frame).dead ? null : o.frame; },
     keepSession: () => { if (!originOf(S(document)).startsWith('null:')) area('session'); },
   });
-  const fixed = { window: () => me, document: () => document, location: () => location, top: () => windowSeenBy(S(document), topOf(win)) };
+  const fixed = { window: () => me, document: () => document, location: () => location, top: () => (frame?.parent && S(win).dead ? null : windowSeenBy(S(document), topOf(win))) };
   for (const k in fixed) oDefine(win, k, { get: fixed[k], set: k === 'location' ? (v) => { location.href = v; } : undefined, enumerable: true, configurable: !!frame?.worker });
   const replaceable = {
-    self: () => me, parent: () => (frame?.parent ? windowSeenBy(S(document), frame.parent) : me), frames: () => me, length: () => childFrames(S(document)).length, event: () => S(win).event, performance: () => performance, screen: () => screen, visualViewport: () => visualViewport, scheduler: () => scheduler,
+    self: () => me, parent: () => (frame?.parent && S(win).dead ? null : frame?.parent ? windowSeenBy(S(document), frame.parent) : me), frames: () => me, length: () => childFrames(S(document)).length, event: () => S(win).event, performance: () => performance, screen: () => screen, visualViewport: () => visualViewport, scheduler: () => scheduler,
     innerWidth: () => size(0), innerHeight: () => size(1), outerWidth: () => size(0), outerHeight: () => size(1), devicePixelRatio: () => hFull('ratio'),
     scrollX: () => hScroll(pageKey())[0], scrollY: () => hScroll(pageKey())[1], pageXOffset: () => hScroll(pageKey())[0], pageYOffset: () => hScroll(pageKey())[1], screenX: () => place(2), screenY: () => place(3),
     screenLeft: () => place(2), screenTop: () => place(3), locationbar: bar('location'), menubar: bar('menu'), personalbar: bar('personal'), scrollbars: bar('scroll'), statusbar: bar('status'), toolbar: bar('tool'), origin: () => originText(S(document)), clientInformation: () => navigator,
@@ -891,6 +891,7 @@ if (!frame) {
   on('prepare', (id, doc) => {
     X.version++;
     const s = S(wrap(id));
+    if (contentPatch(s)) return false;
     lookAtExpected(S(wrap(doc)));
     // (One that was taken to another document before its end was read never runs.)
     if (docState(s).id !== doc && connected(s)) { s.started = true; return false; }
@@ -967,7 +968,18 @@ if (!frame) {
   });
   // A module that still waits for something (`await`): a late error is reported like an early one.
   on('moduleWaits', (p, w) => { rApply(then, p, [undefined, (e) => { if (!S(w).dead) reportException(e, w); }]); });
-  on('error', (message, value, known, id) => reportException(known ? value : new SyntaxError(message.replace(/^SyntaxError: /, '')), (id === null ? null : docState(S(wrap(id))).view) ?? X.workerStarting ?? win));
+  on('error', (message, value, known, id) => reportException(known ? value : message.startsWith('SyntaxError: ') ? new SyntaxError(message.slice(13)) : new Error(message), (id === null ? null : docState(S(wrap(id))).view) ?? X.workerStarting ?? win));
+  /** A script that the browser's window runs (`Page::run_script`) begins or is over: its promise jobs wait for its end. */
+  on('byHost', (starts) => { if (starts) X.depth++; else if (X.depth > 0) X.depth--; });
+  /** Everything was stopped in the middle (no memory, or a second time too long): nobody is at work any more. */
+  on('stopped', () => {
+    X.depth = 0; X.running = win; X.nesting = 0; X.leaves = 0; X.early = undefined; X.input = null;
+    X.reporting = X.compiling = X.inFrame = X.copying = X.parserMakes = X.policyQuiet = X.byUser = X.trustedClick = false;
+    X.reactions.length = 0;
+    for (const w of X.windows) S(w).event = undefined;
+    S(win).event = undefined;
+    newRealm.tag(false);
+  });
   on('fieldsNow', () => { const l = fieldsNow(S(document)); return l.length && !S(document).noStore ? JSON.stringify(l) : ''; });
   on('fieldsBack', (t) => { try { S(document).fieldsBack = JSON.parse(t); } catch { /* not ours */ } });
   on('runTimer', runTimer);

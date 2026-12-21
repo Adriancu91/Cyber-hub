@@ -179,6 +179,8 @@ struct Reading {
 
 #[derive(Default)]
 pub(crate) struct Loader {
+    /// The parser has stopped at a `<template for>`.
+    patching: bool,
     /// What was asked of the page engine, by number.
     asked: BTreeMap<u32, What>,
     arrived: VecDeque<(What, Option<Resource>)>,
@@ -918,6 +920,8 @@ impl<P: Pagina + 'static> Page<P> {
                     return false;
                 }
                 let stop = self.page_mut().parser_resume(doc);
+                // `<template for>`: only the page's own work comes between two pieces, its jobs wait.
+                self.loader.patching = matches!(stop, ParserStop::Script(n) if self.page().local_name(n) == "template");
                 self.parsed();
                 match stop {
                     ParserStop::More => {
@@ -932,6 +936,10 @@ impl<P: Pagina + 'static> Page<P> {
                         self.stage(doc, Stage::Defer);
                         self.engine().new_task();
                         self.hook("state", &[id, V::String("interactive".into())]);
+                    }
+                    ParserStop::Script(n) if core::mem::take(&mut self.loader.patching) => {
+                        self.engine().new_task();
+                        self.hook_alone("prepare", &[V::Number(n as f64), id]);
                     }
                     ParserStop::Script(n) => {
                         self.engine().new_task();
@@ -1028,7 +1036,8 @@ impl<P: Pagina + 'static> Page<P> {
         let new = self.engine().host_mut().new_nodes();
         if !new.is_empty() || self.loader.declared {
             let new = new.into_iter().map(|n| V::Number(n as f64)).collect();
-            self.loader.declared = self.hook("parsed", &[V::List(new)]) == V::Bool(true);
+            let new = [V::List(new)];
+            self.loader.declared = V::Bool(true) == if self.loader.patching { self.hook_alone("parsed", &new) } else { self.hook("parsed", &new) };
         }
     }
 }

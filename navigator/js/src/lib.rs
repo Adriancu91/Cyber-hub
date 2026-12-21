@@ -519,6 +519,7 @@ impl<H: Host> Engine<H> {
     /// A new task begins (a timer, an event, a script of the page): the step budget starts again.
     pub fn new_task(&mut self) {
         self.vm.steps = 0;
+        self.vm.stopping = None;
         self.vm.kept.clear();
     }
 

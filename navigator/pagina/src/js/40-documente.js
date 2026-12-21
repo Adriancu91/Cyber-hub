@@ -267,7 +267,7 @@ class Document extends Node {
     if (mayOpen(s)) openForWriting(s);
     return this;
   }
-  close() { const s = D(this); if (!hIsHtml(s.id)) fail('InvalidStateError', 'Only HTML documents can be closed'); if (s.opened) closeWritten(s); }
+  close() { const s = D(this); if (!hIsHtml(s.id)) fail('InvalidStateError', 'Only HTML documents can be closed'); if (s.makes) fail('InvalidStateError', 'The parser is making an element'); if (s.opened) closeWritten(s); }
   write(...text) { writeDocument(D(this), text.map(str).join('')); }
   writeln(...text) { writeDocument(D(this), `${text.map(str).join('')}\n`); }
 }
@@ -348,6 +348,19 @@ function goOnWriting(s) {
   if (!s.opened) return;
   if (!s.ending) readWritten(s, hWrite(s.id, null, 3)); else closeWritten(s);
 }
+/** `<template for>` (html.rs, `next_patch`): the parser has stopped at it so that the page takes out what was between the marks, or, at its
+ *  end, the marks. false = it is not one of those. */
+const contentPatch = withReactions((t) => {
+  if (t.local !== 'template') return false;
+  const [what, parent, start, end] = (hAttr(t.id, 'patch') ?? '').split(' '), last = end === '' ? null : +end, out = [];
+  if (what === 'end') { if (start !== '0') out.push(+start); if (last !== null) out.push(last); } else for (let n = hNext(+start); n !== null && n !== last; n = hNext(n)) out.push(n);
+  const home = S(wrap(+parent)), docs = new Set([docState(home), docState(t)]);
+  for (const d of docs) d.makes = (d.makes ?? 0) + 1;
+  try { for (const n of out) { const p = hParent(n); if (p !== null && (what === 'end' || p === home.id)) removeNode(S(wrap(n))); } } finally { for (const d of docs) d.makes--; }
+  // (No script has seen the change: the parser still knows where the other marks are.)
+  if (X.observing === 0 && !out.some((n) => hKind(n) === ELEMENT && ((X.framed && (/^(?:i?frame|object|embed)$/.test(hName(n)[2]) || hByTags(n, 'iframe frame object embed').length > 0)) || (X.customElementsUsed && customIn(n).length > 0)))) hSetAttr(t.id, '', '', 'patch', 'done'); else hRemoveAttr(t.id, '', 'patch');
+  return true;
+});
 /** Goes on as long as the parser stops at scripts. `r` = its answer (`hWrite`); false = it cannot do this. */
 function readWritten(s, r, next = () => hWrite(s.id, null, 0)) {
   if (r === null) return false;
@@ -357,6 +370,7 @@ function readWritten(s, r, next = () => hWrite(s.id, null, 0)) {
     parsed(r, stop === null);
     if (stop === null) return true;
     const x = S(wrap(stop));
+    if (contentPatch(x)) { r = next(); if (r === null) return true; continue; }
     const how = prepareScript(x, true);
     // It runs when the script that writes is over; the parser waits for it.
     if (how === 'block') { if (s.opened) s.held = true; hWrite(s.id, null, 1); return true; }

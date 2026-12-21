@@ -1001,7 +1001,34 @@ class CDATASection extends Text { constructor() { illegal(); } }
 class ProcessingInstruction extends CharacterData {
   get target() { return hName(N(this).id)[2]; }
   get sheet() { N(this); return null; }
+  hasAttributes() { return instructionAttrs(PIs(this)).size > 0; }
+  getAttributeNames() { return [...instructionAttrs(PIs(this)).keys()]; }
+  getAttribute(name) { const s = PIs(this); if (arguments.length < 1) few(1, arguments.length); return instructionAttrs(s).get(str(name)) ?? null; }
+  setAttribute(name, value) {
+    const s = PIs(this);
+    if (arguments.length < 2) few(2, arguments.length);
+    const n = instructionName(name), v = str(value);
+    if (/[^\t\n\r\x20-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/u.test(v)) fail('InvalidCharacterError', 'The value has characters that XML does not allow');
+    writeInstruction(s, instructionAttrs(s).set(n, v));
+  }
+  removeAttribute(name) { const s = PIs(this); if (arguments.length < 1) few(1, arguments.length); const m = instructionAttrs(s); if (m.delete(str(name))) writeInstruction(s, m); }
+  toggleAttribute(name, force = undefined) {
+    const s = PIs(this);
+    if (arguments.length < 1) few(1, arguments.length);
+    const n = instructionName(name), m = instructionAttrs(s);
+    if (m.has(n)) { if (force !== undefined && force) return true; m.delete(n); writeInstruction(s, m); return false; }
+    if (force !== undefined && !force) return false;
+    writeInstruction(s, m.set(n, ''));
+    return true;
+  }
+  hasAttribute(name) { const s = PIs(this); if (arguments.length < 1) few(1, arguments.length); return instructionAttrs(s).has(str(name)); }
 }
+/** The attributes of a processing instruction are written in its data: read there each time, written back when a script changes one. */
+function PIs(o) { const s = N(o); if (s.k !== PI) throw new TypeError('Illegal invocation'); return s; }
+function instructionAttrs(s) { const l = hPseudoAttrs(hData(s.id)), m = new Map(); for (let i = 0; i < l.length; i += 2) m.set(l[i], l[i + 1]); return m; }
+function instructionName(name) { const n = str(name); if (!hValidName(n) || !n.isWellFormed()) fail('InvalidCharacterError', `'${n}' is not a valid attribute name`); return n; }
+const PI_ESCAPES = { '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' };
+const writeInstruction = (s, m) => setCharData(s, [...m].map(([n, v]) => `${n}="${v.replace(/[&"<>]/g, (c) => PI_ESCAPES[c])}"`).join(' '));
 
 class DocumentType extends Node {
   get name() { return hName(N(this).id)[2]; }

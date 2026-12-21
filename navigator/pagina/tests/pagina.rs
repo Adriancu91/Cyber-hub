@@ -3646,3 +3646,39 @@ fn what_is_asked_for() {
         assert_eq!(asked, ["https://alt.ro/d.png active", "https://exemplu.ro/afis.png -", "https://exemplu.ro/b.png?%3C -"]);
     });
 }
+
+/// A script that runs for too long is stopped, and nothing else: its own `catch` and `finally` do not keep it alive, the other
+/// listeners hear the event, promise jobs still wait for the end of the script that made them.
+#[test]
+fn a_script_that_never_ends() {
+    run(|| {
+        let mut p = open(
+            "<p id=p></p><script>addEventListener('error', (e) => console.log('eroare', e.message));\
+            p.addEventListener('x', () => { try { for (;;); } catch { console.log('nu') } finally { console.log('nici asta') } });\
+            p.addEventListener('x', () => console.log('al doilea'));\
+            p.dispatchEvent(new Event('x')); Promise.resolve().then(() => console.log('promisiune')); console.log('mai departe', event);</script>\
+            <script>Promise.resolve().then(() => console.log('p2')); p.dispatchEvent(new Event('y')); p.addEventListener('y', () => 0); p.dispatchEvent(new Event('y')); console.log('s2')</script>\
+            <script>setTimeout(() => { for (;;); }); setTimeout(() => { Promise.resolve().then(() => console.log('p3')); p.dispatchEvent(new Event('y')); console.log('t3') }, 5);\
+            async function f() { for (;;); } setTimeout(() => { f().then(0, (e) => console.log('respinsa', e.message)); console.log('t4') }, 9);</script>",
+        );
+        assert_eq!(lines(&mut p), ["eroare Uncaught Error: the script ran for too long", "Uncaught Error: the script ran for too long", "al doilea", "mai departe undefined", "promisiune", "s2", "p2",
+            "eroare Uncaught Error: the script ran for too long", "Uncaught Error: the script ran for too long", "t3", "p3", "t4", "respinsa the script ran for too long"]);
+        // The second time in one task everything stops; the next task finds the page as it was.
+        let mut p = open(
+            "<p id=p></p><script>p.addEventListener('x', () => { for (;;); }); p.addEventListener('x', () => { for (;;); }); p.addEventListener('x', () => console.log('nu'));\
+            p.addEventListener('y', () => 0); setTimeout(() => { Promise.resolve().then(() => console.log('p')); p.dispatchEvent(new Event('y')); console.log('t', event) }); p.dispatchEvent(new Event('x'));</script>",
+        );
+        let l = lines(&mut p);
+        assert_eq!(l[l.len() - 2..], ["t undefined", "p"], "{l:?}");
+    });
+}
+
+/// A script of the browser's window is a script like the others: the promise jobs wait for its end.
+#[test]
+fn a_script_of_the_window_is_one() {
+    run(|| {
+        let mut p = open("<p id=p></p>");
+        p.run_script("p.addEventListener('x', () => console.log('x')); Promise.resolve().then(() => console.log('p')); p.dispatchEvent(new Event('x')); console.log('s')", "").unwrap();
+        assert_eq!(lines(&mut p), ["x", "s", "p"]);
+    });
+}
