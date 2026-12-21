@@ -1,0 +1,796 @@
+== bucla automata: raport Cyber Universe OS ==
+lista: /usb/auto/teste.txt
+nucleu: cyber-universe 0.1.0 (cyber-gpu e475dbb)
+/usb/VERSIUNE: commit 5ab06b267f305964fef62303799ed8e104d7c789
+pornit: 2026-12-21 08:13:57 · ceasul de siguranta: 10 min
+oprire de urgenta: se porneste (astept reteaua si hub-ul) · ore-max: -
+
+== [1/2] instaleaza-os ==
+== heap inainte: 26385 / 27196 KiB (limita 8192 MiB) ==
+in lucru: instaleaza-os (de la 2026-12-21 08:13:57)
+instaleaza-os: commit 5ab06b267f305964fef62303799ed8e104d7c789 de pe stick pe discul propriu (/disk): 8 fisiere, 63 MiB; liberi 219499 MiB; pe disc acum: niciun OS
+instaleaza-os: datele de pe disc nu se ating: nicio partitie schimbata, niciun fisier al altcuiva sters
+instaleaza-os: cheile care merg si pe disc: github.token, hub/facute.txt, hub/permite-test-placa, hub/asculta, hub/agent-placa.txt, hub/urgenta.txt, hub/live.cheie, hub/permite-live-placa, hub/permite-paznic, hub/permite-paznic-nucleu, hub/permite-0x20-notat, hub/coada-pornita
+instaleaza-os: nimic scris; pentru instalare: `instaleaza-os scrie`, cu fisierul /usb/hub/permite-disc pe stick
+-- gata in 380 ms
+
+== [2/2] instaleaza-os scrie ==
+== heap inainte: 26383 / 27196 KiB (limita 8192 MiB) ==
+in lucru: instaleaza-os scrie (de la 2026-12-21 08:13:58)
+pe parcurs 2026-12-21 08:14:01: oprire de urgenta: activa (hub live/urgenta.md, la ~2 min) · ore-max: -
+instaleaza-os: commit 5ab06b267f305964fef62303799ed8e104d7c789 de pe stick pe discul propriu (/disk): 8 fisiere, 63 MiB; liberi 219499 MiB; pe disc acum: niciun OS
+instaleaza-os: datele de pe disc nu se ating: nicio partitie schimbata, niciun fisier al altcuiva sters
+instaleaza-os: cheile care merg si pe disc: github.token, hub/facute.txt, hub/permite-test-placa, hub/asculta, hub/agent-placa.txt, hub/urgenta.txt, hub/live.cheie, hub/permite-live-placa, hub/permite-paznic, hub/permite-paznic-nucleu, hub/permite-0x20-notat, hub/coada-pornita
+instaleaza-os: 20 fisiere copiate si recitite, aceleasi sume SHA-256
+instaleaza-os: pe disc: implicit "Cyber Universe OS" (1 din 1: Cyber Universe OS); mod: fara garda; ultima confirmare: (niciuna)
+instaleaza-os: raman doar pe stick: agent/, firmware/, kgr-din-os/, KRONOS/, telecomanda.cheie, CITESTE-MA-TEST.txt, CITESTE.txt, auto/, claude.cheie.txt, claude.cheie
+instaleaza-os: cheile sunt acum si pe disc: scoaterea stick-ului nu mai opreste ce permit ele
+instaleaza-os: permite-disc folosit: redenumit /usb/hub/permite-disc-folosit-20261221-0814 (pentru alta formatare trebuie o cheie noua)
+instaleaza-os: GATA: commit 5ab06b267f305964fef62303799ed8e104d7c789 e pe discul propriu; calculatorul porneste de pe el cand BIOS-ul il alege (stick-ul ramane de salvare)
+gh-ia: /usb/hub/urgenta.md e deja la fel (2307 octeti)
+gh-trimite: actualizat live/urgenta.md in Adriancu91/Cyber-hub (commit a770b73)
+-- gata in 13610 ms
+== heap la sfarsitul listei: 26361 / 31300 KiB (limita 8192 MiB) ==
+
+== REZULTAT: 2 rulate, 0 refuzate, 15 s; teste pe placa pornite: 0 ==
+== raport Cyber Universe OS ==
+data (ceasul calculatorului): 2026-12-21 08:14:13
+motiv: bucla automata (dupa lista)
+nucleu: cyber-universe 0.1.0 (cyber-gpu e475dbb)
+/usb/VERSIUNE: commit 5ab06b267f305964fef62303799ed8e104d7c789
+/disk/VERSIUNE: commit 5ab06b267f305964fef62303799ed8e104d7c789
+erori in jurnal de la pornire: 0
+
+== hw ==
+== raport hardware ==
+calculator: Dell Inc. Precision 5820 Tower X-Series
+  familia Precision; SKU 08B1; placa de baza Dell Inc. 0X75JG A01; SMBIOS 3.2
+procesor: Intel(R) Core(TM) i9-10980XE CPU @ 3.00GHz
+temperatura procesorului: pachetul 41 C, nucleul 0 41 C; TjMax 86 C, pragul de oprire a lucrului lung 76 C
+ceasul de paza (TCO): la portul 0x400 (SMBus 00:1f.4 TCOBASE); oprit; termen 4 x 0,6 s (~4 s pana la repornire)
+ecran: framebuffer la adresa fizica 0xc0000000, 8847360 octeti (9 MiB), 1920x1080, pitch 8192 B, 32 bpp
+ecran: tipul memoriei la 0xc0000000 (P6-500, doar citire): pagina de 2 MiB / 1 GiB, PWT 1 PCD 0 PAT 1 = indicele 5; MTRR UC; nucleul 0: PAT 0x0000010500070406, PAT[5] = WC -> scrie WC; registrul PAT la fel pe toate
+memorie: libera 130710 MiB, folosita 37756 KiB (heap 26363 / 31300 KiB)
+pornit de 19.22 s
+PCI ([driver] = il folosim, [-] = fara driver):
+  00:00.0 8086:2020 punte gazda [-]
+  00:04.0 8086:2021 alt dispozitiv [-]
+  00:04.1 8086:2021 alt dispozitiv [-]
+  00:04.2 8086:2021 alt dispozitiv [-]
+  00:04.3 8086:2021 alt dispozitiv [-]
+  00:04.4 8086:2021 alt dispozitiv [-]
+  00:04.5 8086:2021 alt dispozitiv [-]
+  00:04.6 8086:2021 alt dispozitiv [-]
+  00:04.7 8086:2021 alt dispozitiv [-]
+  00:05.0 8086:2024 alt dispozitiv [-]
+  00:05.2 8086:2025 alt dispozitiv [-]
+  00:05.4 8086:2026 alt dispozitiv [-]
+  00:08.0 8086:2014 alt dispozitiv [-]
+  00:08.1 8086:2015 alt dispozitiv [-]
+  00:08.2 8086:2016 alt dispozitiv [-]
+  00:14.0 8086:a2af controler USB [xhci]
+  00:14.2 8086:a2b1 alt dispozitiv [-]
+  00:16.0 8086:a2ba alt dispozitiv [-]
+  00:17.0 8086:a282 controler SATA (AHCI) [ahci]
+  00:1c.0 8086:a290 punte PCI [-]
+  00:1c.6 8086:a296 punte PCI [-]
+  00:1f.0 8086:a2d2 punte ISA [-]
+  00:1f.2 8086:a2a1 alt dispozitiv [-]
+  00:1f.3 8086:a2f0 multimedia [-]
+  00:1f.4 8086:a2a3 SMBus [-]
+  00:1f.6 8086:15e3 placa de retea [e1000]
+  02:00.0 104c:8240 punte PCI [-]
+  16:05.0 8086:2034 alt dispozitiv [-]
+  16:05.2 8086:2035 alt dispozitiv [-]
+  16:05.4 8086:2036 alt dispozitiv [-]
+  16:08.0 8086:208d alt dispozitiv [-]
+  16:08.1 8086:208d alt dispozitiv [-]
+  16:08.2 8086:208d alt dispozitiv [-]
+  16:08.3 8086:208d alt dispozitiv [-]
+  16:08.4 8086:208d alt dispozitiv [-]
+  16:08.5 8086:208d alt dispozitiv [-]
+  16:08.6 8086:208d alt dispozitiv [-]
+  16:08.7 8086:208d alt dispozitiv [-]
+  16:09.0 8086:208d alt dispozitiv [-]
+  16:09.1 8086:208d alt dispozitiv [-]
+  16:09.2 8086:208d alt dispozitiv [-]
+  16:09.3 8086:208d alt dispozitiv [-]
+  16:09.4 8086:208d alt dispozitiv [-]
+  16:09.5 8086:208d alt dispozitiv [-]
+  16:09.6 8086:208d alt dispozitiv [-]
+  16:09.7 8086:208d alt dispozitiv [-]
+  16:0a.0 8086:208d alt dispozitiv [-]
+  16:0a.1 8086:208d alt dispozitiv [-]
+  16:0e.0 8086:208e alt dispozitiv [-]
+  16:0e.1 8086:208e alt dispozitiv [-]
+  16:0e.2 8086:208e alt dispozitiv [-]
+  16:0e.3 8086:208e alt dispozitiv [-]
+  16:0e.4 8086:208e alt dispozitiv [-]
+  16:0e.5 8086:208e alt dispozitiv [-]
+  16:0e.6 8086:208e alt dispozitiv [-]
+  16:0e.7 8086:208e alt dispozitiv [-]
+  16:0f.0 8086:208e alt dispozitiv [-]
+  16:0f.1 8086:208e alt dispozitiv [-]
+  16:0f.2 8086:208e alt dispozitiv [-]
+  16:0f.3 8086:208e alt dispozitiv [-]
+  16:0f.4 8086:208e alt dispozitiv [-]
+  16:0f.5 8086:208e alt dispozitiv [-]
+  16:0f.6 8086:208e alt dispozitiv [-]
+  16:0f.7 8086:208e alt dispozitiv [-]
+  16:10.0 8086:208e alt dispozitiv [-]
+  16:10.1 8086:208e alt dispozitiv [-]
+  16:1d.0 8086:2054 alt dispozitiv [-]
+  16:1d.1 8086:2055 alt dispozitiv [-]
+  16:1d.2 8086:2056 alt dispozitiv [-]
+  16:1d.3 8086:2057 alt dispozitiv [-]
+  16:1e.0 8086:2080 alt dispozitiv [-]
+  16:1e.1 8086:2081 alt dispozitiv [-]
+  16:1e.2 8086:2082 alt dispozitiv [-]
+  16:1e.3 8086:2083 alt dispozitiv [-]
+  16:1e.4 8086:2084 alt dispozitiv [-]
+  16:1e.5 8086:2085 alt dispozitiv [-]
+  16:1e.6 8086:2086 alt dispozitiv [-]
+  64:00.0 8086:2030 punte PCI [-]
+  64:05.0 8086:2034 alt dispozitiv [-]
+  64:05.2 8086:2035 alt dispozitiv [-]
+  64:05.4 8086:2036 alt dispozitiv [-]
+  64:08.0 8086:2066 alt dispozitiv [-]
+  64:09.0 8086:2066 alt dispozitiv [-]
+  64:0a.0 8086:2040 alt dispozitiv [-]
+  64:0a.1 8086:2041 alt dispozitiv [-]
+  64:0a.2 8086:2042 alt dispozitiv [-]
+  64:0a.3 8086:2043 alt dispozitiv [-]
+  64:0a.4 8086:2044 alt dispozitiv [-]
+  64:0a.5 8086:2045 alt dispozitiv [-]
+  64:0a.6 8086:2046 alt dispozitiv [-]
+  64:0a.7 8086:2047 alt dispozitiv [-]
+  64:0b.0 8086:2048 alt dispozitiv [-]
+  64:0b.1 8086:2049 alt dispozitiv [-]
+  64:0b.2 8086:204a alt dispozitiv [-]
+  64:0b.3 8086:204b alt dispozitiv [-]
+  64:0c.0 8086:2040 alt dispozitiv [-]
+  64:0c.1 8086:2041 alt dispozitiv [-]
+  64:0c.2 8086:2042 alt dispozitiv [-]
+  64:0c.3 8086:2043 alt dispozitiv [-]
+  64:0c.4 8086:2044 alt dispozitiv [-]
+  64:0c.5 8086:2045 alt dispozitiv [-]
+  64:0c.6 8086:2046 alt dispozitiv [-]
+  64:0c.7 8086:2047 alt dispozitiv [-]
+  64:0d.0 8086:2048 alt dispozitiv [-]
+  64:0d.1 8086:2049 alt dispozitiv [-]
+  64:0d.2 8086:204a alt dispozitiv [-]
+  64:0d.3 8086:204b alt dispozitiv [-]
+  65:00.0 10de:2482 placa video [-]
+  65:00.1 10de:228b multimedia [-]
+  b2:02.0 8086:2032 punte PCI [-]
+  b2:03.0 8086:2033 punte PCI [-]
+  b2:05.0 8086:2034 alt dispozitiv [-]
+  b2:05.2 8086:2035 alt dispozitiv [-]
+  b2:05.4 8086:2036 alt dispozitiv [-]
+  b2:12.0 8086:204c alt dispozitiv [-]
+  b2:12.1 8086:204d alt dispozitiv [-]
+  b2:12.2 8086:204e alt dispozitiv [-]
+  b2:15.0 8086:2018 alt dispozitiv [-]
+  b2:15.1 8086:2088 alt dispozitiv [-]
+  b2:16.0 8086:2018 alt dispozitiv [-]
+  b2:16.1 8086:2088 alt dispozitiv [-]
+  b2:16.4 8086:2018 alt dispozitiv [-]
+  b2:16.5 8086:2088 alt dispozitiv [-]
+  b2:17.0 8086:2018 alt dispozitiv [-]
+  b2:17.1 8086:2088 alt dispozitiv [-]
+  b3:00.0 1c5c:1959 controler NVMe [nvme]
+USB:
+  port 5  17ef:608d  mouse (HID)
+  port 6  413c:2106  tastatura (HID)
+  port 10  0bda:5411  hub
+  port 25  0bda:0328  stocare (Mass Storage)
+  port 26  0bda:0411  hub
+  port 10.1  346d:5678  stocare (Mass Storage)
+/disk: montat (10 intrari)
+/usb: montat (20 intrari)
+retea:
+  I219-LM  MAC cc:96:e5:08:b7:b5
+  pachete trimise 83, primite 74
+  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x202d000
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 0202d000, RDBAH 00000000, RDH 0000000a, RDT 00000009, TDH 00000013, TDT 00000013 (pasii de pornire: log e1000)
+  IPv4 192.168.0.152  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
+
+== lspci ==
+  00:00.0  8086:2020  punte gazda
+  00:04.0  8086:2021  alt dispozitiv
+  00:04.1  8086:2021  alt dispozitiv
+  00:04.2  8086:2021  alt dispozitiv
+  00:04.3  8086:2021  alt dispozitiv
+  00:04.4  8086:2021  alt dispozitiv
+  00:04.5  8086:2021  alt dispozitiv
+  00:04.6  8086:2021  alt dispozitiv
+  00:04.7  8086:2021  alt dispozitiv
+  00:05.0  8086:2024  alt dispozitiv
+  00:05.2  8086:2025  alt dispozitiv
+  00:05.4  8086:2026  alt dispozitiv
+  00:08.0  8086:2014  alt dispozitiv
+  00:08.1  8086:2015  alt dispozitiv
+  00:08.2  8086:2016  alt dispozitiv
+  00:14.0  8086:a2af  controler USB
+  00:14.2  8086:a2b1  alt dispozitiv
+  00:16.0  8086:a2ba  alt dispozitiv
+  00:17.0  8086:a282  controler SATA (AHCI)
+  00:1c.0  8086:a290  punte PCI
+  00:1c.6  8086:a296  punte PCI
+  00:1f.0  8086:a2d2  punte ISA
+  00:1f.2  8086:a2a1  alt dispozitiv
+  00:1f.3  8086:a2f0  multimedia
+  00:1f.4  8086:a2a3  SMBus
+  00:1f.6  8086:15e3  placa de retea
+  02:00.0  104c:8240  punte PCI
+  16:05.0  8086:2034  alt dispozitiv
+  16:05.2  8086:2035  alt dispozitiv
+  16:05.4  8086:2036  alt dispozitiv
+  16:08.0  8086:208d  alt dispozitiv
+  16:08.1  8086:208d  alt dispozitiv
+  16:08.2  8086:208d  alt dispozitiv
+  16:08.3  8086:208d  alt dispozitiv
+  16:08.4  8086:208d  alt dispozitiv
+  16:08.5  8086:208d  alt dispozitiv
+  16:08.6  8086:208d  alt dispozitiv
+  16:08.7  8086:208d  alt dispozitiv
+  16:09.0  8086:208d  alt dispozitiv
+  16:09.1  8086:208d  alt dispozitiv
+  16:09.2  8086:208d  alt dispozitiv
+  16:09.3  8086:208d  alt dispozitiv
+  16:09.4  8086:208d  alt dispozitiv
+  16:09.5  8086:208d  alt dispozitiv
+  16:09.6  8086:208d  alt dispozitiv
+  16:09.7  8086:208d  alt dispozitiv
+  16:0a.0  8086:208d  alt dispozitiv
+  16:0a.1  8086:208d  alt dispozitiv
+  16:0e.0  8086:208e  alt dispozitiv
+  16:0e.1  8086:208e  alt dispozitiv
+  16:0e.2  8086:208e  alt dispozitiv
+  16:0e.3  8086:208e  alt dispozitiv
+  16:0e.4  8086:208e  alt dispozitiv
+  16:0e.5  8086:208e  alt dispozitiv
+  16:0e.6  8086:208e  alt dispozitiv
+  16:0e.7  8086:208e  alt dispozitiv
+  16:0f.0  8086:208e  alt dispozitiv
+  16:0f.1  8086:208e  alt dispozitiv
+  16:0f.2  8086:208e  alt dispozitiv
+  16:0f.3  8086:208e  alt dispozitiv
+  16:0f.4  8086:208e  alt dispozitiv
+  16:0f.5  8086:208e  alt dispozitiv
+  16:0f.6  8086:208e  alt dispozitiv
+  16:0f.7  8086:208e  alt dispozitiv
+  16:10.0  8086:208e  alt dispozitiv
+  16:10.1  8086:208e  alt dispozitiv
+  16:1d.0  8086:2054  alt dispozitiv
+  16:1d.1  8086:2055  alt dispozitiv
+  16:1d.2  8086:2056  alt dispozitiv
+  16:1d.3  8086:2057  alt dispozitiv
+  16:1e.0  8086:2080  alt dispozitiv
+  16:1e.1  8086:2081  alt dispozitiv
+  16:1e.2  8086:2082  alt dispozitiv
+  16:1e.3  8086:2083  alt dispozitiv
+  16:1e.4  8086:2084  alt dispozitiv
+  16:1e.5  8086:2085  alt dispozitiv
+  16:1e.6  8086:2086  alt dispozitiv
+  64:00.0  8086:2030  punte PCI
+  64:05.0  8086:2034  alt dispozitiv
+  64:05.2  8086:2035  alt dispozitiv
+  64:05.4  8086:2036  alt dispozitiv
+  64:08.0  8086:2066  alt dispozitiv
+  64:09.0  8086:2066  alt dispozitiv
+  64:0a.0  8086:2040  alt dispozitiv
+  64:0a.1  8086:2041  alt dispozitiv
+  64:0a.2  8086:2042  alt dispozitiv
+  64:0a.3  8086:2043  alt dispozitiv
+  64:0a.4  8086:2044  alt dispozitiv
+  64:0a.5  8086:2045  alt dispozitiv
+  64:0a.6  8086:2046  alt dispozitiv
+  64:0a.7  8086:2047  alt dispozitiv
+  64:0b.0  8086:2048  alt dispozitiv
+  64:0b.1  8086:2049  alt dispozitiv
+  64:0b.2  8086:204a  alt dispozitiv
+  64:0b.3  8086:204b  alt dispozitiv
+  64:0c.0  8086:2040  alt dispozitiv
+  64:0c.1  8086:2041  alt dispozitiv
+  64:0c.2  8086:2042  alt dispozitiv
+  64:0c.3  8086:2043  alt dispozitiv
+  64:0c.4  8086:2044  alt dispozitiv
+  64:0c.5  8086:2045  alt dispozitiv
+  64:0c.6  8086:2046  alt dispozitiv
+  64:0c.7  8086:2047  alt dispozitiv
+  64:0d.0  8086:2048  alt dispozitiv
+  64:0d.1  8086:2049  alt dispozitiv
+  64:0d.2  8086:204a  alt dispozitiv
+  64:0d.3  8086:204b  alt dispozitiv
+  65:00.0  10de:2482  placa video
+  65:00.1  10de:228b  multimedia
+  b2:02.0  8086:2032  punte PCI
+  b2:03.0  8086:2033  punte PCI
+  b2:05.0  8086:2034  alt dispozitiv
+  b2:05.2  8086:2035  alt dispozitiv
+  b2:05.4  8086:2036  alt dispozitiv
+  b2:12.0  8086:204c  alt dispozitiv
+  b2:12.1  8086:204d  alt dispozitiv
+  b2:12.2  8086:204e  alt dispozitiv
+  b2:15.0  8086:2018  alt dispozitiv
+  b2:15.1  8086:2088  alt dispozitiv
+  b2:16.0  8086:2018  alt dispozitiv
+  b2:16.1  8086:2088  alt dispozitiv
+  b2:16.4  8086:2018  alt dispozitiv
+  b2:16.5  8086:2088  alt dispozitiv
+  b2:17.0  8086:2018  alt dispozitiv
+  b2:17.1  8086:2088  alt dispozitiv
+  b3:00.0  1c5c:1959  controler NVMe
+
+== net ==
+  I219-LM  MAC cc:96:e5:08:b7:b5
+  pachete trimise 83, primite 74
+  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x202d000
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 0202d000, RDBAH 00000000, RDH 0000000a, RDT 00000009, TDH 00000013, TDT 00000013 (pasii de pornire: log e1000)
+  IPv4 192.168.0.152  masca 255.255.255.0  ruta 192.168.0.1  DNS 192.168.0.1
+
+== jurnal net (si registrele placilor de retea) ==
+[   1.420] INFO  e1000: I219-LM (8086:15e3) la 00:1f.6, familia Pch, registre la 0x92f00000
+[   1.590] INFO  e1000: firmware ME (FWSM): reg 0x5b54 60000040 -> 60000040
+[   1.590] INFO  e1000: semafor PHY luat: reg 0xf00 002c0089 -> 002c00a9
+[   1.600] INFO  e1000: PHY raspunde? (ID1): reg 0x2 00000000 -> 00000154
+[   1.600] INFO  e1000: reset MAC (CTRL.RST): reg 0x0 18180240 -> 00100240
+[   1.610] INFO  e1000: NVM: LAN_INIT_DONE nu a venit: reg 0x8 00000000 -> 40080443
+[   1.610] INFO  e1000: legatura pornita (CTRL.SLU): reg 0x0 00100240 -> 00100240
+[   1.610] INFO  e1000: PHY 015400a6 (adresa 2), bloc DMA de 34 pagini la 0x202d000 (intre 16 MiB si 4 GB), primul buffer RX 0x202f000
+[   1.620] INFO  net: placa I219-LM pornita, MAC cc:96:e5:08:b7:b5
+[   1.620] INFO  e1000: I219-LM: pasii PCH sunt testati doar pe model (e1000e/); pe hardware: workstation
+[   1.630] INFO  e1000: legatura da (100 Mb/s)
+[   1.640] INFO  net: arp primit: cerere de la 192.168.0.240 (24:52:6a:30:ac:33) pentru 192.168.0.245
+[   1.660] INFO  sunet: placa HDA gasita, oprita pe hardware real (pornire: `sunet porneste`)
+[   1.680] INFO  net: DHCP: adresa 192.168.0.152, masca 255.255.255.0, ruta 192.168.0.1, DNS 192.168.0.1, pentru 7200 s
+[   1.800] INFO  net: arp primit: cerere de la 0.0.0.0 (ac:1c:26:9a:ca:3d) pentru 192.168.0.16
+[   2.670] INFO  net: arp primit: cerere de la 192.168.0.240 (24:52:6a:30:ac:33) pentru 192.168.0.245
+[   3.300] INFO  net: arp primit: raspuns de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.152
+[   3.810] INFO  net: arp primit: cerere de la 192.168.0.16 (ac:1c:26:9a:ca:3d) pentru 192.168.0.1
+[   5.400] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.152
+[  10.840] INFO  net: arp primit: cerere de la 0.0.0.0 (ac:1c:26:9a:ca:3d) pentru 192.168.0.16
+[  12.830] INFO  net: arp primit: cerere de la 192.168.0.16 (ac:1c:26:9a:ca:3d) pentru 192.168.0.1
+[  14.170] INFO  net: arp primit: cerere de la 192.168.0.238 (46:bd:2d:9a:32:0f) pentru 192.168.0.1
+[  16.630] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.152
+
+== jurnal usb ==
+[   0.100] INFO  pci: 00:14.0 8086:a2af clasa 0c:03:30 controler USB
+[   0.630] INFO  boot: pornit de pe disc (hard disk, SSD sau stick USB)
+[   0.750] INFO  usb: port 5: slot 1, viteza 2, pachet maxim EP0 8, configuratia 1 (34 octeti), endpoint-uri 81/3/8/b0
+[   0.760] INFO  usb: port 5: 17ef:608d mouse (HID) (clasa 03:01:02, viteza 2)
+[   0.820] INFO  usb: port 6: slot 2, viteza 2, pachet maxim EP0 8, configuratia 1 (34 octeti), endpoint-uri 81/3/8/b0
+[   0.820] INFO  usb: port 6: 413c:2106 tastatura (HID) (clasa 03:01:01, viteza 2)
+[   0.890] INFO  usb: port 10: slot 3, viteza 3, pachet maxim EP0 64, configuratia 1 (41 octeti), endpoint-uri 81/3/1/b0
+[   0.900] INFO  usb: port 10: 0bda:5411 hub (clasa 09:00:02, viteza 3)
+[   0.910] INFO  usb: port 25: slot 4, viteza 4, pachet maxim EP0 512, configuratia 1 (44 octeti), endpoint-uri 01/2/1024/b15 82/2/1024/b15
+[   0.910] INFO  usb: port 25: 0bda:0328 stocare (Mass Storage) (clasa 08:06:50, viteza 4)
+[   0.920] INFO  usb: port 26: slot 5, viteza 4, pachet maxim EP0 512, configuratia 1 (31 octeti), endpoint-uri 81/3/2/b0
+[   0.930] INFO  usb: port 26: 0bda:0411 hub (clasa 09:00:03, viteza 4)
+[   0.930] INFO  usb: port 10: Configure Endpoint ok (1 endpoint-uri)
+[   0.940] INFO  usb: hub 10: 0bda:5411, viteza 3, 2 porturi, alimentare 20 ms
+[   1.090] INFO  usb: hub 10 port 1: dispozitiv conectat, viteza 3 (stare 0503)
+[   1.090] INFO  usb: port 10.1: slot 6, viteza 3, pachet maxim EP0 64, configuratia 1 (32 octeti), endpoint-uri 01/2/512/b0 82/2/512/b0
+[   1.090] INFO  usb: port 10.1: 346d:5678 stocare (Mass Storage) (clasa 08:06:50, viteza 3)
+[   1.100] INFO  usb: port 26: Configure Endpoint ok (1 endpoint-uri)
+[   1.110] INFO  usb: hub 26: 0bda:0411, viteza 4, 2 porturi, alimentare 20 ms
+[   1.230] INFO  usb: controler XHCI pornit, 26 porturi, 6 dispozitive (00:14.0)
+[   1.230] INFO  usb: port 5: Configure Endpoint ok (1 endpoint-uri)
+[   1.240] INFO  usb: mouse (HID) de pe portul 5 pornit(a)
+[   1.240] INFO  usb: port 6: Configure Endpoint ok (1 endpoint-uri)
+[   1.240] INFO  usb: tastatura (HID) de pe portul 6 pornit(a)
+[   1.250] INFO  usb: port 25: SET_CONFIGURATION 1 ok
+[   1.250] INFO  usb: port 25: Configure Endpoint ok (2 endpoint-uri)
+[   1.340] INFO  usb: port 25: Generic- SD/MMC CRW fara mediu (sense 2/3a, de ex. cititor de carduri gol): sar peste
+[   1.340] INFO  usb: portul 25: cititor fara card, sarit (nu e o eroare)
+[   1.340] INFO  usb: port 10: SET_CONFIGURATION 1 ok
+[   1.350] INFO  usb: port 10.1: Configure Endpoint ok (2 endpoint-uri)
+[   1.350] INFO  usb: stocare VendorCo ProductCode (60000 MiB)
+[   1.640] INFO  fs: FAT32 (MBR, 30720 MiB) montat la /usb (scriere permisa)
+[   1.690] INFO  tastatura: aranjament romanesc (din setari, /usb/config/settings.toml)
+[   1.740] INFO  acasa: datele tale stau pe /usb (stick)
+[   3.150] INFO  drepturi: gh-ia a cerut /usb/github.token
+[   4.370] INFO  drepturi: gh-ia a cerut /usb/github.token
+[   6.070] INFO  drepturi: gh-trimite a cerut /usb/github.token
+
+== jurnal pci ==
+[   -.---] INFO  acpi: 29 tabele (XSDT): FACP BOOT FIDT UEFI MCFG HPET APIC MIGT MSCT PCAT PCCT RASF SLIT SRAT SVOS WDDT OEM4 OEM1 OEM2 SSDT NITR SSDT MSDM LPIT SSDT DBGP DBG2 BGRT TPM2
+[   -.---] INFO  acpi: temporizator PM la portul 0x1808 (24 biti)
+[   -.---] INFO  acpi: FADT rev 6, RESET_REG io 0xb2 <- 0x73 (declarat suportat, 8 biti)
+[   -.---] INFO  acpi: MADT: 36 procesoare, APIC local la 0xfee00000, 5 I/O APIC (primul la 0xfec00000, GSI 0), 2 redirectari IRQ
+[   0.020] INFO  pci: radacina in plus: magistrala 16 (50 dispozitive, cu puntile ei)
+[   0.030] INFO  pci: radacina in plus: magistrala 64 (32 dispozitive, cu puntile ei)
+[   0.030] INFO  pci: radacina in plus: magistrala b2 (17 dispozitive, cu puntile ei)
+[   0.040] INFO  pci: 00:00.0 8086:2020 clasa 06:00:00 punte gazda
+[   0.040] INFO  pci: 00:04.0 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.040] INFO  pci: 00:04.1 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.050] INFO  pci: 00:04.2 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.050] INFO  pci: 00:04.3 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.060] INFO  pci: 00:04.4 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.060] INFO  pci: 00:04.5 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.060] INFO  pci: 00:04.6 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.070] INFO  pci: 00:04.7 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.070] INFO  pci: 00:05.0 8086:2024 clasa 08:80:00 alt dispozitiv
+[   0.080] INFO  pci: 00:05.2 8086:2025 clasa 08:80:00 alt dispozitiv
+[   0.080] INFO  pci: 00:05.4 8086:2026 clasa 08:00:20 alt dispozitiv
+[   0.090] INFO  pci: 00:08.0 8086:2014 clasa 08:80:00 alt dispozitiv
+[   0.090] INFO  pci: 00:08.1 8086:2015 clasa 11:01:00 alt dispozitiv
+[   0.090] INFO  pci: 00:08.2 8086:2016 clasa 08:80:00 alt dispozitiv
+[   0.100] INFO  pci: 00:14.0 8086:a2af clasa 0c:03:30 controler USB
+[   0.100] INFO  pci: 00:14.2 8086:a2b1 clasa 11:80:00 alt dispozitiv
+[   0.110] INFO  pci: 00:16.0 8086:a2ba clasa 07:80:00 alt dispozitiv
+[   0.110] INFO  pci: 00:17.0 8086:a282 clasa 01:06:01 controler SATA (AHCI)
+[   0.110] INFO  pci: 00:1c.0 8086:a290 clasa 06:04:00 punte PCI
+[   0.120] INFO  pci: 00:1c.6 8086:a296 clasa 06:04:00 punte PCI
+[   0.120] INFO  pci: 00:1f.0 8086:a2d2 clasa 06:01:00 punte ISA
+[   0.130] INFO  pci: 00:1f.2 8086:a2a1 clasa 05:80:00 alt dispozitiv
+[   0.130] INFO  pci: 00:1f.3 8086:a2f0 clasa 04:03:00 multimedia
+[   0.140] INFO  pci: 00:1f.4 8086:a2a3 clasa 0c:05:00 SMBus
+[   0.140] INFO  pci: 00:1f.6 8086:15e3 clasa 02:00:00 placa de retea
+[   0.140] INFO  pci: 02:00.0 104c:8240 clasa 06:04:00 punte PCI
+[   0.150] INFO  pci: 16:05.0 8086:2034 clasa 08:80:00 alt dispozitiv
+[   0.150] INFO  pci: 16:05.2 8086:2035 clasa 08:80:00 alt dispozitiv
+[   0.160] INFO  pci: 16:05.4 8086:2036 clasa 08:00:20 alt dispozitiv
+[   0.160] INFO  pci: 16:08.0 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.170] INFO  pci: 16:08.1 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.170] INFO  pci: 16:08.2 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.170] INFO  pci: 16:08.3 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.180] INFO  pci: 16:08.4 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.180] INFO  pci: 16:08.5 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.190] INFO  pci: 16:08.6 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.190] INFO  pci: 16:08.7 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.200] INFO  pci: 16:09.0 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.200] INFO  pci: 16:09.1 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.200] INFO  pci: 16:09.2 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.210] INFO  pci: 16:09.3 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.210] INFO  pci: 16:09.4 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.220] INFO  pci: 16:09.5 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.220] INFO  pci: 16:09.6 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.230] INFO  pci: 16:09.7 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.230] INFO  pci: 16:0a.0 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.240] INFO  pci: 16:0a.1 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.240] INFO  pci: 16:0e.0 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.250] INFO  pci: 16:0e.1 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.250] INFO  pci: 16:0e.2 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.260] INFO  pci: 16:0e.3 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.260] INFO  pci: 16:0e.4 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.270] INFO  pci: 16:0e.5 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.270] INFO  pci: 16:0e.6 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.280] INFO  pci: 16:0e.7 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.280] INFO  pci: 16:0f.0 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.290] INFO  pci: 16:0f.1 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.290] INFO  pci: 16:0f.2 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.290] INFO  pci: 16:0f.3 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.300] INFO  pci: 16:0f.4 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.300] INFO  pci: 16:0f.5 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.310] INFO  pci: 16:0f.6 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.310] INFO  pci: 16:0f.7 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.320] INFO  pci: 16:10.0 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.320] INFO  pci: 16:10.1 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.330] INFO  pci: 16:1d.0 8086:2054 clasa 08:80:00 alt dispozitiv
+[   0.330] INFO  pci: 16:1d.1 8086:2055 clasa 08:80:00 alt dispozitiv
+[   0.340] INFO  pci: 16:1d.2 8086:2056 clasa 08:80:00 alt dispozitiv
+[   0.340] INFO  pci: 16:1d.3 8086:2057 clasa 08:80:00 alt dispozitiv
+[   0.350] INFO  pci: 16:1e.0 8086:2080 clasa 08:80:00 alt dispozitiv
+[   0.350] INFO  pci: 16:1e.1 8086:2081 clasa 08:80:00 alt dispozitiv
+[   0.360] INFO  pci: 16:1e.2 8086:2082 clasa 08:80:00 alt dispozitiv
+[   0.360] INFO  pci: 16:1e.3 8086:2083 clasa 08:80:00 alt dispozitiv
+[   0.370] INFO  pci: 16:1e.4 8086:2084 clasa 08:80:00 alt dispozitiv
+[   0.370] INFO  pci: 16:1e.5 8086:2085 clasa 08:80:00 alt dispozitiv
+[   0.380] INFO  pci: 16:1e.6 8086:2086 clasa 08:80:00 alt dispozitiv
+[   0.380] INFO  pci: 64:00.0 8086:2030 clasa 06:04:00 punte PCI
+[   0.390] INFO  pci: 64:05.0 8086:2034 clasa 08:80:00 alt dispozitiv
+[   0.390] INFO  pci: 64:05.2 8086:2035 clasa 08:80:00 alt dispozitiv
+[   0.400] INFO  pci: 64:05.4 8086:2036 clasa 08:00:20 alt dispozitiv
+[   0.400] INFO  pci: 64:08.0 8086:2066 clasa 08:80:00 alt dispozitiv
+[   0.410] INFO  pci: 64:09.0 8086:2066 clasa 08:80:00 alt dispozitiv
+[   0.410] INFO  pci: 64:0a.0 8086:2040 clasa 08:80:00 alt dispozitiv
+[   0.420] INFO  pci: 64:0a.1 8086:2041 clasa 08:80:00 alt dispozitiv
+[   0.420] INFO  pci: 64:0a.2 8086:2042 clasa 08:80:00 alt dispozitiv
+[   0.430] INFO  pci: 64:0a.3 8086:2043 clasa 08:80:00 alt dispozitiv
+[   0.430] INFO  pci: 64:0a.4 8086:2044 clasa 08:80:00 alt dispozitiv
+[   0.440] INFO  pci: 64:0a.5 8086:2045 clasa 08:80:00 alt dispozitiv
+[   0.440] INFO  pci: 64:0a.6 8086:2046 clasa 08:80:00 alt dispozitiv
+[   0.450] INFO  pci: 64:0a.7 8086:2047 clasa 08:80:00 alt dispozitiv
+[   0.450] INFO  pci: 64:0b.0 8086:2048 clasa 08:80:00 alt dispozitiv
+[   0.450] INFO  pci: 64:0b.1 8086:2049 clasa 08:80:00 alt dispozitiv
+[   0.460] INFO  pci: 64:0b.2 8086:204a clasa 08:80:00 alt dispozitiv
+[   0.460] INFO  pci: 64:0b.3 8086:204b clasa 08:80:00 alt dispozitiv
+[   0.470] INFO  pci: 64:0c.0 8086:2040 clasa 08:80:00 alt dispozitiv
+[   0.470] INFO  pci: 64:0c.1 8086:2041 clasa 08:80:00 alt dispozitiv
+[   0.480] INFO  pci: 64:0c.2 8086:2042 clasa 08:80:00 alt dispozitiv
+[   0.480] INFO  pci: 64:0c.3 8086:2043 clasa 08:80:00 alt dispozitiv
+[   0.490] INFO  pci: 64:0c.4 8086:2044 clasa 08:80:00 alt dispozitiv
+[   0.490] INFO  pci: 64:0c.5 8086:2045 clasa 08:80:00 alt dispozitiv
+[   0.500] INFO  pci: 64:0c.6 8086:2046 clasa 08:80:00 alt dispozitiv
+[   0.500] INFO  pci: 64:0c.7 8086:2047 clasa 08:80:00 alt dispozitiv
+[   0.510] INFO  pci: 64:0d.0 8086:2048 clasa 08:80:00 alt dispozitiv
+[   0.510] INFO  pci: 64:0d.1 8086:2049 clasa 08:80:00 alt dispozitiv
+[   0.520] INFO  pci: 64:0d.2 8086:204a clasa 08:80:00 alt dispozitiv
+[   0.520] INFO  pci: 64:0d.3 8086:204b clasa 08:80:00 alt dispozitiv
+[   0.530] INFO  pci: 65:00.0 10de:2482 clasa 03:00:00 placa video
+[   0.530] INFO  pci: 65:00.1 10de:228b clasa 04:03:00 multimedia
+[   0.540] INFO  pci: b2:02.0 8086:2032 clasa 06:04:00 punte PCI
+[   0.540] INFO  pci: b2:03.0 8086:2033 clasa 06:04:00 punte PCI
+[   0.550] INFO  pci: b2:05.0 8086:2034 clasa 08:80:00 alt dispozitiv
+[   0.550] INFO  pci: b2:05.2 8086:2035 clasa 08:80:00 alt dispozitiv
+[   0.560] INFO  pci: b2:05.4 8086:2036 clasa 08:00:20 alt dispozitiv
+[   0.560] INFO  pci: b2:12.0 8086:204c clasa 11:01:00 alt dispozitiv
+[   0.560] INFO  pci: b2:12.1 8086:204d clasa 11:01:00 alt dispozitiv
+[   0.570] INFO  pci: b2:12.2 8086:204e clasa 08:80:00 alt dispozitiv
+[   0.570] INFO  pci: b2:15.0 8086:2018 clasa 08:80:00 alt dispozitiv
+[   0.580] INFO  pci: b2:15.1 8086:2088 clasa 11:01:00 alt dispozitiv
+[   0.580] INFO  pci: b2:16.0 8086:2018 clasa 08:80:00 alt dispozitiv
+[   0.590] INFO  pci: b2:16.1 8086:2088 clasa 11:01:00 alt dispozitiv
+[   0.590] INFO  pci: b2:16.4 8086:2018 clasa 08:80:00 alt dispozitiv
+[   0.600] INFO  pci: b2:16.5 8086:2088 clasa 11:01:00 alt dispozitiv
+[   0.600] INFO  pci: b2:17.0 8086:2018 clasa 08:80:00 alt dispozitiv
+[   0.610] INFO  pci: b2:17.1 8086:2088 clasa 11:01:00 alt dispozitiv
+[   0.610] INFO  pci: b3:00.0 1c5c:1959 clasa 01:08:02 controler NVMe
+[   0.620] INFO  pci: 126 dispozitive pe 4 radacini (ECAM la 0x60000000, magistralele 00-ff, cautare 19 ms)
+
+== jurnal gpu ==
+(niciun rand)
+
+== erori si avertismente ==
+(niciun rand)
+
+== jurnal complet (253 randuri pastrate in memorie) ==
+[   -.---] INFO  jurnal: pornit (nucleu 0.1.0)
+[   -.---] INFO  fpu: XSAVE: x87, SSE, AVX; zona per fir 832 octeti; AVX2 da
+[   -.---] INFO  cpu: GDT si IDT incarcate (CS=0x08, TR=0x28)
+[   -.---] INFO  mem: 0x000000000000-0x00000003f000      252 KiB utilizabila
+[   -.---] INFO  mem: 0x00000003f000-0x000000040000        4 KiB rezervata
+[   -.---] INFO  mem: 0x000000040000-0x0000000a0000      384 KiB utilizabila
+[   -.---] INFO  mem: 0x0000000a0000-0x000000100000      384 KiB rezervata
+[   -.---] INFO  mem: 0x000000100000-0x000036a28000   894112 KiB utilizabila
+[   -.---] INFO  mem: 0x000036a28000-0x000036b28000     1024 KiB bootloader (recuperabila)
+[   -.---] INFO  mem: 0x000036b28000-0x00003a170000    55584 KiB utilizabila
+[   -.---] INFO  mem: 0x00003a170000-0x00003a1a2000      200 KiB bootloader (recuperabila)
+[   -.---] INFO  mem: 0x00003a1a2000-0x00003bf9b000    30692 KiB nucleu si module
+[   -.---] INFO  mem: 0x00003bf9b000-0x00003f1d8000    51444 KiB bootloader (recuperabila)
+[   -.---] INFO  mem: 0x00003f1d8000-0x0000431c4000    65456 KiB utilizabila
+[   -.---] INFO  mem: 0x0000431c4000-0x00004c10f000   146732 KiB bootloader (recuperabila)
+[   -.---] INFO  mem: 0x00004c10f000-0x00004c51f000     4160 KiB rezervata
+[   -.---] INFO  mem: 0x00004c51f000-0x00004c6a8000     1572 KiB ACPI (recuperabila)
+[   -.---] INFO  mem: 0x00004c6a8000-0x00004d7ce000    17560 KiB ACPI NVS
+[   -.---] INFO  mem: 0x00004d7ce000-0x00004e427000    12644 KiB rezervata
+[   -.---] INFO  mem: 0x00004e427000-0x00004e6e7000     2816 KiB rezervata
+[   -.---] INFO  mem: 0x00004e6e7000-0x000050000000    25700 KiB bootloader (recuperabila)
+[   -.---] INFO  mem: 0x000050000000-0x000057c00000   126976 KiB rezervata
+[   -.---] INFO  mem: 0x000057c00000-0x000060000000   135168 KiB rezervata
+[   -.---] INFO  mem: 0x000060000000-0x000070000000   262144 KiB rezervata
+[   -.---] INFO  mem: 0x0000c0000000-0x0000c0870000     8640 KiB ecran
+[   -.---] INFO  mem: 0x0000fd000000-0x0000fe011000    16452 KiB rezervata
+[   -.---] INFO  mem: 0x0000fec00000-0x0000fec01000        4 KiB rezervata
+[   -.---] INFO  mem: 0x0000fed00000-0x0000fed01000        4 KiB rezervata
+[   -.---] INFO  mem: 0x0000fee00000-0x0000fee01000        4 KiB rezervata
+[   -.---] INFO  mem: 0x0000ff000000-0x000100000000    16384 KiB rezervata
+[   -.---] INFO  mem: 0x000100000000-0x0020a0000000 132644864 KiB utilizabila
+[   -.---] INFO  mem: usable: 130527 MiB in 28 regiuni, adresa maxima 0x20a0000000, HHDM la 0xffff800000000000
+[   -.---] INFO  mem: 384 MiB sub 4 GiB pastrati pentru placi (DMA): 0x1ea28000-0x36a28000
+[   -.---] INFO  mem: alocator de cadre gata: 33414117 cadre libere (130523 MiB), harta de 4176 KiB la 0x100000
+[   -.---] INFO  mem: tabele de pagini proprii active (19 tabele copiate de la Limine)
+[   -.---] INFO  mem: heap gata la 0xffff900000000000, 1024 KiB initial
+[   -.---] INFO  smp: pagina pentru trambulina la 0x1000
+[   -.---] INFO  ecran: copie in memorie a ecranului pornita (derularea nu mai citeste memoria placii video)
+[   -.---] INFO  sched: planificator gata (round-robin, felie 10 ms, stiva 16 KiB)
+[   -.---] INFO  acpi: 29 tabele (XSDT): FACP BOOT FIDT UEFI MCFG HPET APIC MIGT MSCT PCAT PCCT RASF SLIT SRAT SVOS WDDT OEM4 OEM1 OEM2 SSDT NITR SSDT MSDM LPIT SSDT DBGP DBG2 BGRT TPM2
+[   -.---] INFO  smbios: SMBIOS 3.2 Dell Inc. Precision 5820 Tower X-Series
+[   -.---] INFO  acpi: temporizator PM la portul 0x1808 (24 biti)
+[   -.---] INFO  acpi: FADT rev 6, RESET_REG io 0xb2 <- 0x73 (declarat suportat, 8 biti)
+[   -.---] INFO  acpi: MADT: 36 procesoare, APIC local la 0xfee00000, 5 I/O APIC (primul la 0xfec00000, GSI 0), 2 redirectari IRQ
+[   -.---] INFO  apic: mod xAPIC (registre prin memorie) (IA32_APIC_BASE 0xfee00900); pasul urmator: rutele I/O APIC, apoi calibrarea ceasului
+[   -.---] INFO  apic: calibrez ceasul (PIT, apoi ACPI PM, apoi CPUID)
+[   -.---] INFO  apic: ceasul de referinta: PIT (8254); TSC 3002081 kHz (cea mai scurta din 3 x 50 ms; in 10 ms 3108584 kHz)
+[   -.---] INFO  apic: temporizator 100 Hz pornit (15010 impulsuri APIC pe perioada), 24 linii I/O APIC
+[   0.010] INFO  tastatura: PS/2 gata (aranjament US)
+[   0.010] INFO  mouse: niciun mouse PS/2
+[   0.020] INFO  pci: radacina in plus: magistrala 16 (50 dispozitive, cu puntile ei)
+[   0.030] INFO  pci: radacina in plus: magistrala 64 (32 dispozitive, cu puntile ei)
+[   0.030] INFO  pci: radacina in plus: magistrala b2 (17 dispozitive, cu puntile ei)
+[   0.040] INFO  pci: 00:00.0 8086:2020 clasa 06:00:00 punte gazda
+[   0.040] INFO  pci: 00:04.0 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.040] INFO  pci: 00:04.1 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.050] INFO  pci: 00:04.2 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.050] INFO  pci: 00:04.3 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.060] INFO  pci: 00:04.4 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.060] INFO  pci: 00:04.5 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.060] INFO  pci: 00:04.6 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.070] INFO  pci: 00:04.7 8086:2021 clasa 08:80:00 alt dispozitiv
+[   0.070] INFO  pci: 00:05.0 8086:2024 clasa 08:80:00 alt dispozitiv
+[   0.080] INFO  pci: 00:05.2 8086:2025 clasa 08:80:00 alt dispozitiv
+[   0.080] INFO  pci: 00:05.4 8086:2026 clasa 08:00:20 alt dispozitiv
+[   0.090] INFO  pci: 00:08.0 8086:2014 clasa 08:80:00 alt dispozitiv
+[   0.090] INFO  pci: 00:08.1 8086:2015 clasa 11:01:00 alt dispozitiv
+[   0.090] INFO  pci: 00:08.2 8086:2016 clasa 08:80:00 alt dispozitiv
+[   0.100] INFO  pci: 00:14.0 8086:a2af clasa 0c:03:30 controler USB
+[   0.100] INFO  pci: 00:14.2 8086:a2b1 clasa 11:80:00 alt dispozitiv
+[   0.110] INFO  pci: 00:16.0 8086:a2ba clasa 07:80:00 alt dispozitiv
+[   0.110] INFO  pci: 00:17.0 8086:a282 clasa 01:06:01 controler SATA (AHCI)
+[   0.110] INFO  pci: 00:1c.0 8086:a290 clasa 06:04:00 punte PCI
+[   0.120] INFO  pci: 00:1c.6 8086:a296 clasa 06:04:00 punte PCI
+[   0.120] INFO  pci: 00:1f.0 8086:a2d2 clasa 06:01:00 punte ISA
+[   0.130] INFO  pci: 00:1f.2 8086:a2a1 clasa 05:80:00 alt dispozitiv
+[   0.130] INFO  pci: 00:1f.3 8086:a2f0 clasa 04:03:00 multimedia
+[   0.140] INFO  pci: 00:1f.4 8086:a2a3 clasa 0c:05:00 SMBus
+[   0.140] INFO  pci: 00:1f.6 8086:15e3 clasa 02:00:00 placa de retea
+[   0.140] INFO  pci: 02:00.0 104c:8240 clasa 06:04:00 punte PCI
+[   0.150] INFO  pci: 16:05.0 8086:2034 clasa 08:80:00 alt dispozitiv
+[   0.150] INFO  pci: 16:05.2 8086:2035 clasa 08:80:00 alt dispozitiv
+[   0.160] INFO  pci: 16:05.4 8086:2036 clasa 08:00:20 alt dispozitiv
+[   0.160] INFO  pci: 16:08.0 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.170] INFO  pci: 16:08.1 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.170] INFO  pci: 16:08.2 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.170] INFO  pci: 16:08.3 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.180] INFO  pci: 16:08.4 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.180] INFO  pci: 16:08.5 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.190] INFO  pci: 16:08.6 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.190] INFO  pci: 16:08.7 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.200] INFO  pci: 16:09.0 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.200] INFO  pci: 16:09.1 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.200] INFO  pci: 16:09.2 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.210] INFO  pci: 16:09.3 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.210] INFO  pci: 16:09.4 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.220] INFO  pci: 16:09.5 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.220] INFO  pci: 16:09.6 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.230] INFO  pci: 16:09.7 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.230] INFO  pci: 16:0a.0 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.240] INFO  pci: 16:0a.1 8086:208d clasa 08:80:00 alt dispozitiv
+[   0.240] INFO  pci: 16:0e.0 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.250] INFO  pci: 16:0e.1 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.250] INFO  pci: 16:0e.2 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.260] INFO  pci: 16:0e.3 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.260] INFO  pci: 16:0e.4 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.270] INFO  pci: 16:0e.5 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.270] INFO  pci: 16:0e.6 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.280] INFO  pci: 16:0e.7 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.280] INFO  pci: 16:0f.0 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.290] INFO  pci: 16:0f.1 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.290] INFO  pci: 16:0f.2 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.290] INFO  pci: 16:0f.3 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.300] INFO  pci: 16:0f.4 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.300] INFO  pci: 16:0f.5 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.310] INFO  pci: 16:0f.6 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.310] INFO  pci: 16:0f.7 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.320] INFO  pci: 16:10.0 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.320] INFO  pci: 16:10.1 8086:208e clasa 08:80:00 alt dispozitiv
+[   0.330] INFO  pci: 16:1d.0 8086:2054 clasa 08:80:00 alt dispozitiv
+[   0.330] INFO  pci: 16:1d.1 8086:2055 clasa 08:80:00 alt dispozitiv
+[   0.340] INFO  pci: 16:1d.2 8086:2056 clasa 08:80:00 alt dispozitiv
+[   0.340] INFO  pci: 16:1d.3 8086:2057 clasa 08:80:00 alt dispozitiv
+[   0.350] INFO  pci: 16:1e.0 8086:2080 clasa 08:80:00 alt dispozitiv
+[   0.350] INFO  pci: 16:1e.1 8086:2081 clasa 08:80:00 alt dispozitiv
+[   0.360] INFO  pci: 16:1e.2 8086:2082 clasa 08:80:00 alt dispozitiv
+[   0.360] INFO  pci: 16:1e.3 8086:2083 clasa 08:80:00 alt dispozitiv
+[   0.370] INFO  pci: 16:1e.4 8086:2084 clasa 08:80:00 alt dispozitiv
+[   0.370] INFO  pci: 16:1e.5 8086:2085 clasa 08:80:00 alt dispozitiv
+[   0.380] INFO  pci: 16:1e.6 8086:2086 clasa 08:80:00 alt dispozitiv
+[   0.380] INFO  pci: 64:00.0 8086:2030 clasa 06:04:00 punte PCI
+[   0.390] INFO  pci: 64:05.0 8086:2034 clasa 08:80:00 alt dispozitiv
+[   0.390] INFO  pci: 64:05.2 8086:2035 clasa 08:80:00 alt dispozitiv
+[   0.400] INFO  pci: 64:05.4 8086:2036 clasa 08:00:20 alt dispozitiv
+[   0.400] INFO  pci: 64:08.0 8086:2066 clasa 08:80:00 alt dispozitiv
+[   0.410] INFO  pci: 64:09.0 8086:2066 clasa 08:80:00 alt dispozitiv
+[   0.410] INFO  pci: 64:0a.0 8086:2040 clasa 08:80:00 alt dispozitiv
+[   0.420] INFO  pci: 64:0a.1 8086:2041 clasa 08:80:00 alt dispozitiv
+[   0.420] INFO  pci: 64:0a.2 8086:2042 clasa 08:80:00 alt dispozitiv
+[   0.430] INFO  pci: 64:0a.3 8086:2043 clasa 08:80:00 alt dispozitiv
+[   0.430] INFO  pci: 64:0a.4 8086:2044 clasa 08:80:00 alt dispozitiv
+[   0.440] INFO  pci: 64:0a.5 8086:2045 clasa 08:80:00 alt dispozitiv
+[   0.440] INFO  pci: 64:0a.6 8086:2046 clasa 08:80:00 alt dispozitiv
+[   0.450] INFO  pci: 64:0a.7 8086:2047 clasa 08:80:00 alt dispozitiv
+[   0.450] INFO  pci: 64:0b.0 8086:2048 clasa 08:80:00 alt dispozitiv
+[   0.450] INFO  pci: 64:0b.1 8086:2049 clasa 08:80:00 alt dispozitiv
+[   0.460] INFO  pci: 64:0b.2 8086:204a clasa 08:80:00 alt dispozitiv
+[   0.460] INFO  pci: 64:0b.3 8086:204b clasa 08:80:00 alt dispozitiv
+[   0.470] INFO  pci: 64:0c.0 8086:2040 clasa 08:80:00 alt dispozitiv
+[   0.470] INFO  pci: 64:0c.1 8086:2041 clasa 08:80:00 alt dispozitiv
+[   0.480] INFO  pci: 64:0c.2 8086:2042 clasa 08:80:00 alt dispozitiv
+[   0.480] INFO  pci: 64:0c.3 8086:2043 clasa 08:80:00 alt dispozitiv
+[   0.490] INFO  pci: 64:0c.4 8086:2044 clasa 08:80:00 alt dispozitiv
+[   0.490] INFO  pci: 64:0c.5 8086:2045 clasa 08:80:00 alt dispozitiv
+[   0.500] INFO  pci: 64:0c.6 8086:2046 clasa 08:80:00 alt dispozitiv
+[   0.500] INFO  pci: 64:0c.7 8086:2047 clasa 08:80:00 alt dispozitiv
+[   0.510] INFO  pci: 64:0d.0 8086:2048 clasa 08:80:00 alt dispozitiv
+[   0.510] INFO  pci: 64:0d.1 8086:2049 clasa 08:80:00 alt dispozitiv
+[   0.520] INFO  pci: 64:0d.2 8086:204a clasa 08:80:00 alt dispozitiv
+[   0.520] INFO  pci: 64:0d.3 8086:204b clasa 08:80:00 alt dispozitiv
+[   0.530] INFO  pci: 65:00.0 10de:2482 clasa 03:00:00 placa video
+[   0.530] INFO  pci: 65:00.1 10de:228b clasa 04:03:00 multimedia
+[   0.540] INFO  pci: b2:02.0 8086:2032 clasa 06:04:00 punte PCI
+[   0.540] INFO  pci: b2:03.0 8086:2033 clasa 06:04:00 punte PCI
+[   0.550] INFO  pci: b2:05.0 8086:2034 clasa 08:80:00 alt dispozitiv
+[   0.550] INFO  pci: b2:05.2 8086:2035 clasa 08:80:00 alt dispozitiv
+[   0.560] INFO  pci: b2:05.4 8086:2036 clasa 08:00:20 alt dispozitiv
+[   0.560] INFO  pci: b2:12.0 8086:204c clasa 11:01:00 alt dispozitiv
+[   0.560] INFO  pci: b2:12.1 8086:204d clasa 11:01:00 alt dispozitiv
+[   0.570] INFO  pci: b2:12.2 8086:204e clasa 08:80:00 alt dispozitiv
+[   0.570] INFO  pci: b2:15.0 8086:2018 clasa 08:80:00 alt dispozitiv
+[   0.580] INFO  pci: b2:15.1 8086:2088 clasa 11:01:00 alt dispozitiv
+[   0.580] INFO  pci: b2:16.0 8086:2018 clasa 08:80:00 alt dispozitiv
+[   0.590] INFO  pci: b2:16.1 8086:2088 clasa 11:01:00 alt dispozitiv
+[   0.590] INFO  pci: b2:16.4 8086:2018 clasa 08:80:00 alt dispozitiv
+[   0.600] INFO  pci: b2:16.5 8086:2088 clasa 11:01:00 alt dispozitiv
+[   0.600] INFO  pci: b2:17.0 8086:2018 clasa 08:80:00 alt dispozitiv
+[   0.610] INFO  pci: b2:17.1 8086:2088 clasa 11:01:00 alt dispozitiv
+[   0.610] INFO  pci: b3:00.0 1c5c:1959 clasa 01:08:02 controler NVMe
+[   0.620] INFO  pci: 126 dispozitive pe 4 radacini (ECAM la 0x60000000, magistralele 00-ff, cautare 19 ms)
+[   0.620] INFO  rtc: 2026-12-21 08:13:54
+[   0.630] INFO  boot: pornit de pe disc (hard disk, SSD sau stick USB)
+[   0.630] INFO  boot: 1 fisiere de la Limine
+[   0.640] INFO  fs: radacina din initrd: 323 intrari, 16632 KiB
+[   0.750] INFO  usb: port 5: slot 1, viteza 2, pachet maxim EP0 8, configuratia 1 (34 octeti), endpoint-uri 81/3/8/b0
+[   0.760] INFO  usb: port 5: 17ef:608d mouse (HID) (clasa 03:01:02, viteza 2)
+[   0.820] INFO  usb: port 6: slot 2, viteza 2, pachet maxim EP0 8, configuratia 1 (34 octeti), endpoint-uri 81/3/8/b0
+[   0.820] INFO  usb: port 6: 413c:2106 tastatura (HID) (clasa 03:01:01, viteza 2)
+[   0.890] INFO  usb: port 10: slot 3, viteza 3, pachet maxim EP0 64, configuratia 1 (41 octeti), endpoint-uri 81/3/1/b0
+[   0.900] INFO  usb: port 10: 0bda:5411 hub (clasa 09:00:02, viteza 3)
+[   0.910] INFO  usb: port 25: slot 4, viteza 4, pachet maxim EP0 512, configuratia 1 (44 octeti), endpoint-uri 01/2/1024/b15 82/2/1024/b15
+[   0.910] INFO  usb: port 25: 0bda:0328 stocare (Mass Storage) (clasa 08:06:50, viteza 4)
+[   0.920] INFO  usb: port 26: slot 5, viteza 4, pachet maxim EP0 512, configuratia 1 (31 octeti), endpoint-uri 81/3/2/b0
+[   0.930] INFO  usb: port 26: 0bda:0411 hub (clasa 09:00:03, viteza 4)
+[   0.930] INFO  usb: port 10: Configure Endpoint ok (1 endpoint-uri)
+[   0.940] INFO  usb: hub 10: 0bda:5411, viteza 3, 2 porturi, alimentare 20 ms
+[   1.090] INFO  usb: hub 10 port 1: dispozitiv conectat, viteza 3 (stare 0503)
+[   1.090] INFO  usb: port 10.1: slot 6, viteza 3, pachet maxim EP0 64, configuratia 1 (32 octeti), endpoint-uri 01/2/512/b0 82/2/512/b0
+[   1.090] INFO  usb: port 10.1: 346d:5678 stocare (Mass Storage) (clasa 08:06:50, viteza 3)
+[   1.100] INFO  usb: port 26: Configure Endpoint ok (1 endpoint-uri)
+[   1.110] INFO  usb: hub 26: 0bda:0411, viteza 4, 2 porturi, alimentare 20 ms
+[   1.230] INFO  usb: controler XHCI pornit, 26 porturi, 6 dispozitive (00:14.0)
+[   1.230] INFO  usb: port 5: Configure Endpoint ok (1 endpoint-uri)
+[   1.240] INFO  usb: mouse (HID) de pe portul 5 pornit(a)
+[   1.240] INFO  usb: port 6: Configure Endpoint ok (1 endpoint-uri)
+[   1.240] INFO  usb: tastatura (HID) de pe portul 6 pornit(a)
+[   1.250] INFO  usb: port 25: SET_CONFIGURATION 1 ok
+[   1.250] INFO  usb: port 25: Configure Endpoint ok (2 endpoint-uri)
+[   1.340] INFO  usb: port 25: Generic- SD/MMC CRW fara mediu (sense 2/3a, de ex. cititor de carduri gol): sar peste
+[   1.340] INFO  usb: portul 25: cititor fara card, sarit (nu e o eroare)
+[   1.340] INFO  usb: port 10: SET_CONFIGURATION 1 ok
+[   1.350] INFO  usb: port 10.1: Configure Endpoint ok (2 endpoint-uri)
+[   1.350] INFO  usb: stocare VendorCo ProductCode (60000 MiB)
+[   1.360] INFO  nvme: disc PC801 NVMe SK hynix 512GB (488386 MiB)
+[   1.400] INFO  ahci: disc SATA pe portul 1: KINGSTON SV300S37A240G (228936 MiB)
+[   1.410] INFO  fs: /disk: partitia 2 (GPT) de pe sata are cyber.rw: discul propriu, scriere permisa
+[   1.410] INFO  fs: FAT32 (GPT, 228920 MiB) montat la /disk (scriere permisa)
+[   1.420] INFO  e1000: I219-LM (8086:15e3) la 00:1f.6, familia Pch, registre la 0x92f00000
+[   1.590] INFO  e1000: firmware ME (FWSM): reg 0x5b54 60000040 -> 60000040
+[   1.590] INFO  e1000: semafor PHY luat: reg 0xf00 002c0089 -> 002c00a9
+[   1.600] INFO  e1000: PHY raspunde? (ID1): reg 0x2 00000000 -> 00000154
+[   1.600] INFO  e1000: reset MAC (CTRL.RST): reg 0x0 18180240 -> 00100240
+[   1.610] INFO  e1000: NVM: LAN_INIT_DONE nu a venit: reg 0x8 00000000 -> 40080443
+[   1.610] INFO  e1000: legatura pornita (CTRL.SLU): reg 0x0 00100240 -> 00100240
+[   1.610] INFO  e1000: PHY 015400a6 (adresa 2), bloc DMA de 34 pagini la 0x202d000 (intre 16 MiB si 4 GB), primul buffer RX 0x202f000
+[   1.620] INFO  net: placa I219-LM pornita, MAC cc:96:e5:08:b7:b5
+[   1.620] INFO  e1000: I219-LM: pasii PCH sunt testati doar pe model (e1000e/); pe hardware: workstation
+[   1.630] INFO  e1000: legatura da (100 Mb/s)
+[   1.640] INFO  net: arp primit: cerere de la 192.168.0.240 (24:52:6a:30:ac:33) pentru 192.168.0.245
+[   1.640] INFO  fs: FAT32 (MBR, 30720 MiB) montat la /usb (scriere permisa)
+[   1.660] INFO  versiune: pornit cu commit 5ab06b267f305964fef62303799ed8e104d7c789
+[   1.660] INFO  sunet: placa HDA gasita, oprita pe hardware real (pornire: `sunet porneste`)
+[   1.680] INFO  net: DHCP: adresa 192.168.0.152, masca 255.255.255.0, ruta 192.168.0.1, DNS 192.168.0.1, pentru 7200 s
+[   1.690] INFO  tastatura: aranjament romanesc (din setari, /usb/config/settings.toml)
+[   1.740] INFO  acasa: datele tale stau pe /usb (stick)
+[   1.740] INFO  mem: recuperat 225100 KiB din memoria bootloader-ului
+[   1.750] INFO  metrici: pornire 3072.116 ms; memorie nucleu 46436 KiB (imagine 13820 KiB + cadre 32616 KiB, heap 25970 / 26172 KiB); libera 130715 MiB
+[   1.800] INFO  net: arp primit: cerere de la 0.0.0.0 (ac:1c:26:9a:ca:3d) pentru 192.168.0.16
+[   2.670] INFO  net: arp primit: cerere de la 192.168.0.240 (24:52:6a:30:ac:33) pentru 192.168.0.245
+[   3.150] INFO  drepturi: gh-ia a cerut /usb/github.token
+[   3.300] INFO  net: arp primit: raspuns de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.152
+[   3.810] INFO  net: arp primit: cerere de la 192.168.0.16 (ac:1c:26:9a:ca:3d) pentru 192.168.0.1
+[   3.860] INFO  proces: firul 6 a iesit cu codul 0
+[   4.370] INFO  drepturi: gh-ia a cerut /usb/github.token
+[   5.400] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.152
+[   5.540] INFO  proces: firul 9 a iesit cu codul 0
+[   6.070] INFO  drepturi: gh-trimite a cerut /usb/github.token
+[   7.830] INFO  proces: firul 10 a iesit cu codul 0
+[   7.840] INFO  pe parcurs: oprire de urgenta: activa (hub live/urgenta.md, la ~2 min) · ore-max: -
+[  10.840] INFO  net: arp primit: cerere de la 0.0.0.0 (ac:1c:26:9a:ca:3d) pentru 192.168.0.16
+[  12.830] INFO  net: arp primit: cerere de la 192.168.0.16 (ac:1c:26:9a:ca:3d) pentru 192.168.0.1
+[  14.170] INFO  net: arp primit: cerere de la 192.168.0.238 (46:bd:2d:9a:32:0f) pentru 192.168.0.1
+[  16.630] INFO  net: arp primit: cerere de la 192.168.0.1 (10:27:f5:74:fe:93) pentru 192.168.0.152
+
+== sfarsit ==
+
+REZULTAT: 2 rulate, 0 refuzate, 15 s; teste pe placa pornite: 0
