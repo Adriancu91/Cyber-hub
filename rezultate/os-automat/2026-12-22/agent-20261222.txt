@@ -45,3 +45,19 @@
 
 **Abateri:** nicio eroare sau avertisment. Jurnalul nu arată încă viteza sau pierderile testului.
 
+2026-12-22 01:03 tura 156
+**Acum ruleaza:** testul automat 5 din 6 (test-placa, 124.810 pasi planificati), pornit de aproximativ 5 ore si 39 de minute. Jurnalul nou nu arata pasii facuti, viteza sau pierderile.
+
+**Placa video:** 65,9 °C, la putere maxima de lucru (P0). Nucleul merge la 1920 MHz si este incarcat 100%. Memoria merge la 9501 MHz si este incarcata 76%. Placa consuma 280 W din limita de 290 W.
+
+**Calculator:** memoria este aproape libera (circa 7,2 GiB folositi, aproximativ 120 GiB liberi). Reteaua functioneaza (100 Mb/s), iar in /usb/lucrari nu este nicio lucrare.
+
+**Abateri:** nu sunt erori. Placa semnaleaza un motiv de incetinire (cod 0x4), dar nu din cauza temperaturii.
+
+2026-12-22 01:05 tura 1
+Lista automata e in lucru: ultimul pornit e pasul 6 din 6, antrenarea „punct-513”. Jurnalul nu arata inca pasi, viteza, pierderi sau temperatura pentru ea.
+Testul pe placa video nr. 2 s-a terminat bine: toti cei 17 pasi au trecut (3.511.277 scrieri), iar rapoartele au fost trimise in hub fara eroare.
+Abatere: sistemul a blocat 11 scrieri ale placii video in afara zonei permise (la pasul „i8e-golden”). Au fost refuzate, deci nu au produs efect.
+Abatere: firul 26 a fost oprit fortat (cod -9), fara alt mesaj de eroare.
+Calculatorul merge de circa 5 ore si 42 de minute. Memorie folosita: aproximativ 7 GiB, libera: aproximativ 120 GiB. Reteaua e conectata la 100 Mb/s.
+
