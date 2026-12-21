@@ -159,3 +159,12 @@
 
 **Abateri:** nu sunt erori sau avertismente. Placa e usor incetinita (cod 0x4), dar nu din cauza caldurii. Pare sa fie din cauza limitei de putere. Jurnalul nou nu arata pasul curent, viteza sau pierderile, iar testul 5/6 nu s-a terminat inca.
 
+2026-12-21 17:15 tura 1
+**Acum:** lista automata ruleaza ultimul pas, [6/6] antrenare punct-513. Raportul se scrie in /usb/auto/raport-20261221-1420.txt. Calculatorul e pornit de circa 3 ore si 26 de minute.
+
+**Placa video:** testul nr. 3 s-a terminat bine. Toti cei 17 pasi au trecut, cu 1.744.795 scrieri. Sistemul a blocat 11 scrieri care ieseau din zona permisa, toate la pasul i8e-golden. Rapoartele au fost trimise in hub fara eroare.
+
+**Cifre:** memorie folosita circa 7 GiB, libera circa 123.595 MiB (aproximativ 120 GiB). Reteaua merge la 100 Mb/s. Pentru antrenare nu apar inca pasi, viteza, pierderi sau temperatura.
+
+**Abatere:** firul 78 s-a oprit fortat (cod -9). Jurnalul nu spune ce proces era.
+
