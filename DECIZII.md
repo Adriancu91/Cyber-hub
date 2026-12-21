@@ -132,3 +132,5 @@ Adus la zi: 8 dec 2026, după ședința C-190. Data din paranteză e decizia de 
 - 2026-12-20 09:32 — Adrian: **DA la C-202 întrebarea (3)** — laptopul TUF poate fi releul punții (vede ce trece prin ea).
 
 - 2026-12-21 08:10 — Adrian: **DA, firmware-ul plăcii NVIDIA se pune și pe SSD-ul Kingston**, ca OS-ul pornit fără stick să poată folosi placa.
+
+- 2026-12-21 08:31 — Adrian: **DA la 1.9** — antrenarea cu faza „pe bucăți” în OS pe placă (4 programe noi, pachetul S174 pe disc), cum o cere sesiunea OS.
