@@ -105,4 +105,4 @@ handlerAccessors(MediaRecorder.prototype, ['start', 'stop', 'dataavailable', 'pa
 class FragmentDirective { constructor() { illegal(); } }
 idl(FragmentDirective);
 member(Document, { get fragmentDirective() { const d = D(this); return (d.directive ??= brand(oCreate(FragmentDirective.prototype), {})); } });
-member(win.SVGImageElement, { decode() { return imageDecoded(E(this)); } });
+svgLater('SVGImageElement', (C) => member(C, { decode() { return imageDecoded(E(this)); } }));

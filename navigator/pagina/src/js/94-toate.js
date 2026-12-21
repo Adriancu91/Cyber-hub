@@ -93,13 +93,13 @@ reflect(G.HTMLLinkElement, 'imageSrcset=imagesrcset imageSizes=imagesizes');
 member(G.HTMLMapElement, { get areas() { const s = E(this); return (s.areas ??= this.getElementsByTagName('area')); } });
 if (G.HTMLMarqueeElement) member(G.HTMLMarqueeElement, { start() { E(this); }, stop() { E(this); } });
 member(Selection, { get baseNode() { return this.anchorNode; }, get baseOffset() { return this.anchorOffset; }, get extentNode() { return this.focusNode; }, get extentOffset() { return this.focusOffset; } });
-if (win.SVGGraphicsElement) {
+{
   const viewportOf = (s, last) => { let found = null; for (let id = hParent(s.id); id !== null && hKind(id) === ELEMENT; id = hParent(id)) { const u = S(wrap(id)); if (u.ns !== SVG || u.local === 'foreignObject') break; if (u.local === 'svg' || (!last && u.local === 'symbol')) { found = u.self; if (!last) break; } } return found; };
-  member(win.SVGGraphicsElement, { get nearestViewportElement() { return viewportOf(E(this), false); }, get farthestViewportElement() { return viewportOf(E(this), true); } });
-  for (const C of [win.SVGSVGElement, win.SVGViewElement]) if (C) {
+  svgLater('SVGGraphicsElement', (G) => member(G, { get nearestViewportElement() { return viewportOf(E(this), false); }, get farthestViewportElement() { return viewportOf(E(this), true); } }));
+  for (const name of ['SVGSVGElement', 'SVGViewElement']) svgLater(name, (C) => {
     ['UNKNOWN', 'DISABLE', 'MAGNIFY'].forEach((n, i) => { for (const o of [C, C.prototype]) oDefine(o, `SVG_ZOOMANDPAN_${n}`, { value: i, writable: false, enumerable: true, configurable: false }); });
     member(C, { get zoomAndPan() { const v = hAttr(E(this).id, 'zoomAndPan'); return v === 'disable' ? 1 : 2; }, set zoomAndPan(v) { const n = v & 0xffff; if (n !== 1 && n !== 2) throw new TypeError('not a value of zoomAndPan'); changeAttr(E(this), null, null, 'zoomAndPan', n === 1 ? 'disable' : 'magnify'); } });
-  }
+  });
 }
 
 // ---- games: no gamepad is ever there, but they ask at every frame (Gamepad)

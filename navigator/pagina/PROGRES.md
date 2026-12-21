@@ -10,7 +10,32 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (21 dec 2026, sesiunea 39)
+## Ultima măsurătoare (22 dec 2026, sesiunea 40)
+Loturile și țintele (scrise înainte de cod, rândurile lor în „Loturile”):
+- **Partea 134, politica de conținut (CSP), resturile:** `content-security-policy` cel puțin 774 / 931. **Atinsă: 779.**
+- **Partea 135, `WebSocketStream`:** `websockets/stream/tentative` cel puțin 6 / 9. **Atinsă: 7.**
+- **Partea 136, pornirea unei pagini noi:** cel mult 169 de milioane de instrucțiuni pe pagină (azi 188). **Atinsă: 152 (−19 %).**
+
+Cu serverul WPT, doar local, în cloud. 0 căderi ale motorului. „Început” = programul sesiunii 39, rulat azi.
+
+| Ce | Început de sesiune | Acum |
+|---|---|---|
+| `content-security-policy` | 764 / 931 = 82,1 % | **779 / 931 = 83,7 %** |
+| `websockets` | 191 / 214 = 89,3 % | **198 / 214 = 92,5 %** |
+| `trusted-types` | 218 / 235 = 92,8 % | 219 / 235 = 93,2 % |
+| `html/semantics/forms/form-submission-0` | 37 / 39 | **38 / 39** (un formular trimis din nou în timp ce i se citesc câmpurile nu mai aruncă eroare) |
+| `reporting`, `svg`, `dom/nodes` | 25 / 30, 757 / 827, 390 / 419 | la fel |
+| `css/cssom` | 195 / 276 | 194 / 276 (un fișier care sare între trecut și picat și cu programul de la început) |
+| `html/semantics/forms` | — | 446 / 533 (cu programul de la mijlocul sesiunii) |
+| `selection`, `dom/ranges`, `eventsource` (doar măsurate) | 105 / 132, 46 / 68, 66 / 66 | — |
+
+**Căutarea scăderilor.** La `content-security-policy`, `websockets`, `css/cssom`, `dom/nodes`: fișierele picate acum puse lângă cele de la început. Nimic pierdut din codul de azi; două fișiere din `embedded-enforcement` și unul din `css/cssom` sar între trecut și picat și cu programul vechi (trec doar când cadrul întârzie).
+
+**Viteza pornirii** (`examples/pornire.rs`, nou: o pagină nouă, cu preludiul deja pregătit): 188 → 152 de milioane de instrucțiuni (numărate cu `valgrind --tool=callgrind --toggle-collect=*next_page*`), 20,3 → 16,6 ms pe mașina liberă.
+
+**De unde pot veni loturile următoare:** `CSP Embedded Enforcement` (20 de fișiere; doar Chromium); clasele HTML (o treime din pornirea de acum: aproape toate sunt atinse la pornire de alte bucăți ale legăturii); `selection` (textul de la dreapta la stânga, mutarea pe cuvinte coreene); `<input type=checkbox switch>`.
+
+## Măsurătoarea dinainte (21 dec 2026, sesiunea 39)
 Loturile și țintele:
 - **Partea 129, elementele proprii făcute de analizor** (întâi clasa lor, apoi atributele, apoi pagina, apoi ce e în ele) și formularele cu ele: `custom-elements` cel puțin 185 / 222. (Ținta a fost scrisă după primele încercări: la jumătatea lucrului, programul de probă dădea deja 187. Nu e o predicție curată.) **Atinsă: 192.**
 - **Partea 130, istoria și navigările care se suprapun** (Înapoi apăsat în timp ce se încarcă altceva), pozele și filmele deschise singure, restul din `html/browsers`: cel puțin 675 / 784, scrisă când programul de probă câștigase deja vreo opt fișiere. **Atinsă: 688.**
@@ -367,8 +392,9 @@ Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, de
 | 2026-12-21 | B6, partea 131 (dosarele nemăsurate) | `fetch`, `workers`, `svg`, formularele | gata: nicio scădere, +7 fișiere (ținta de +15 neatinsă) |
 | 2026-12-21 | B6, partea 132 (cadrele leneșe) | `<iframe loading=lazy>` se aduce abia aproape de ecran; `sandbox` și adresele `javascript:` ale cadrelor | gata: `the-iframe-element` 117 → 145 din 153 |
 | 2026-12-21 | B6, partea 133 (pornirea unei pagini și a unui cadru) | prima pagină ajunsese la jumătate de secundă, fiecare cadru la 43 ms | gata: prima pagină −29 %, cadrul gol −28 % |
-| 2026-12-22 | B6, partea 134 (politica de conținut, „CSP”: resturile) | măsurată azi cu programul de la început, cu serverul: `content-security-policy` **764 / 931 = 82,1 %**. Când o pagină încalcă politica, raportul trebuie să spună ce script a făcut-o (fișierul, rândul, coloana), și pentru codul făcut din text (`eval`, cu `//# sourceURL=`, cum îl pun uneltele site-urilor); la noi lipsea de tot sau era greșit. Ținta, scrisă înainte de cod: cel puțin **774 / 931**, fără scăderi în `content-security-policy`, `trusted-types` și `reporting` | în lucru |
-| 2026-12-22 | B6, partea 135 (`WebSocketStream`: legătura vie cu serverul, citită ca flux) | chaturile, jocurile și bursele (Kitco) țin o legătură deschisă cu serverul; forma nouă, cu fluxuri (`WebSocketStream`, în Chromium), nu știe să-l înece pe cel care citește încet. Lipsește cu totul: `websockets` măsurat azi **191 / 214 = 89,3 %**, `websockets/stream/tentative` **0 / 9**. Ținta, scrisă înainte de cod: cel puțin **6 / 9**, fără scăderi în `websockets` | în lucru |
+| 2026-12-22 | B6, partea 134 (politica de conținut, „CSP”: resturile) | măsurată azi cu programul de la început, cu serverul: `content-security-policy` **764 / 931 = 82,1 %**. Când o pagină încalcă politica, raportul trebuie să spună ce script a făcut-o (fișierul, rândul, coloana), și pentru codul făcut din text (`eval`, cu `//# sourceURL=`, cum îl pun uneltele site-urilor); la noi lipsea de tot sau era greșit. Ținta, scrisă înainte de cod: cel puțin **774 / 931**, fără scăderi în `content-security-policy`, `trusted-types` și `reporting` | gata, ținta depășită: 764 → **779 / 931 = 83,7 %**, nimic pierdut; `trusted-types` 218 → 219 / 235, `reporting` la fel (25 / 30). Greșeli adevărate, reparate: **un script cu nonce furat** (o etichetă `<script>` rămasă deschisă care „înghite” atributele alteia, sau cu un atribut scris de două ori) era crezut și rula; raportul unei poze oprite nu spunea scriptul vinovat; un worklet de sunet pornit dintr-o adresă `data:` trecea de politică; o pagină oprită dintr-un cadru al altui site se raporta cu `/` la coadă. Rămase: `CSP Embedded Enforcement` (`<iframe csp>`, 20 de fișiere, doar în Chromium), worklet-urile de desen și așezare (`CSS.paintWorklet`), propunerile cu sume pentru adrese |
+| 2026-12-22 | B6, partea 135 (`WebSocketStream`: legătura vie cu serverul, citită ca flux) | chaturile, jocurile și bursele (Kitco) țin o legătură deschisă cu serverul; forma nouă, cu fluxuri (`WebSocketStream`, în Chromium), nu știe să-l înece pe cel care citește încet. Lipsește cu totul: `websockets` măsurat azi **191 / 214 = 89,3 %**, `websockets/stream/tentative` **0 / 9**. Ținta, scrisă înainte de cod: cel puțin **6 / 9**, fără scăderi în `websockets` | gata, ținta depășită: **7 / 9**; `websockets` 191 → **198 / 214 = 92,5 %**, nimic pierdut. Rămase: frâna la primire (cere ca gazda să nu mai citească din rețea cât pagina nu citește) și memoria WebAssembly împărțită între fire |
+| 2026-12-22 | B6, partea 136 (pornirea unei pagini noi: ce nu se folosește nu se mai pregătește dinainte) | fiecare pagină nouă și fiecare cadru pregătesc din nou toate tabelele legăturii, și cele pe care pagina nu le atinge (SVG, ordinea proprietăților CSS). Măsurat azi cu programul nou `examples/pornire.rs`, numărat în instrucțiuni (nu depinde de mașină): **188 de milioane** pe pagină nouă (~19 ms). Ținta, scrisă înainte de cod: cel mult **169 de milioane** (−10 %), fără scăderi la `svg`, `css/cssom` și `dom/nodes` | gata, ținta depășită: 188 → **152 de milioane** de instrucțiuni pe pagină nouă (**−19 %**); cronometrat pe mașina liberă, varianta veche și cea nouă pe rând: 20,3 → **16,6 ms** (cea mai bună din 20). De unde: clasele SVG nu se mai citesc din tabel până nu apare primul element SVG, iar ordinea proprietăților CSS (o sortare a 500 de nume) se face abia la primul `getComputedStyle` care le înșiră. Încercat și lăsat: clasele HTML făcute la cerere (doar −1,5 %, pentru că aproape toate sunt atinse oricum la pornire). `svg` 757 / 827, `dom/nodes` 390 / 419 și `css/cssom` neschimbate (programul de la început dă la fel; `HTMLLinkElement-load-event-002.html` sare între trecut și picat cu amândouă) |
 
 Lipsesc, știut: la WebGL, netezirea marginilor (`antialias`) și placa video (desenăm cu procesorul); la sunet, sunetul din jurul capului (HRTF) și microfonul; la filme, sursele din workeri, DRM (`MediaKeys`), înregistrarea (`MediaRecorder`), iar decodarea MP4 / WebM / MP3 / Ogg e a gazdei; din `WebAssembly` memoria împărțită între fire, obiectele cu curățare automată și modulele aduse cu `import`, din `ServiceWorker` pagina principală adusă de el (deci pornirea fără internet), `addRoutes` și notificările push, în criptare Ed448 / X448 și algoritmii propuși (ML-KEM, ML-DSA, SHA-3…), atributul `csp` al cadrelor, „worklet”-urile, `WebTransport`. Un worker rulează pe rând cu pagina, nu în paralel cu ea.
 

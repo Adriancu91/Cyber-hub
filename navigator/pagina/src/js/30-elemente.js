@@ -720,7 +720,7 @@ class CSSStyleDeclaration {
 }
 const styleNames = (s) => (s.computed ? computedNames(s) : [...styleMap(s).keys()]);
 /** The names of a computed style: our longhands, then the properties that the page made up. */
-const computedNames = (s) => (s.pseudo !== '' && connected(s.computed) ? COMPUTED_NAMES : []);
+const computedNames = (s) => (s.pseudo !== '' && connected(s.computed) ? computedNamesList() : []);
 function setStyle(s, k, value, p) {
   if (s.computed) fail('NoModificationAllowedError');
   let v = value.trim();

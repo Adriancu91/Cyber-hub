@@ -288,5 +288,12 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **Mai repede:** prima pagină cu ~28 %, un cadru nou cu ~27 %; expresiile regulate se pregătesc o singură dată.
 - `cyber_js` **s-a schimbat**: se iau amândouă dosarele.
 
+### Sesiunea 40 (22 dec 2026)
+- **Două funcții noi în `Pagina`, amândouă cu variantă goală din fabrică:** `script_column(script)` (coloana la care începe textul unui script din pagină, ca `script_line`; analizorul nostru: `html::Parser::script_column`) și `parser_doubled()` (scripturile făcute de analizor dintr-o etichetă cu un atribut scris de două ori: nonce-ul lor nu mai e crezut; analizorul nostru: `html::Parser::doubled`, adunate de `Arbore` ca `parser_fields`). Fără ele merge ca înainte, doar mai puțin sigur la nonce.
+- **Politica de conținut (CSP):** rapoartele spun scriptul vinovat (fișier, rând, coloană), și pentru o poză oprită după ce scriptul s-a terminat; un worklet pornit dintr-o adresă `data:` e judecat după politica paginii.
+- **`WebSocketStream` și `WebSocketError`** (`src/js/72-socket.js`), peste aceeași legătură ca `WebSocket`; se fac abia când o pagină le cere.
+- **Pornirea unei pagini noi** cu ~19 % mai puțină muncă: clasele SVG și ordinea proprietăților CSS se pregătesc abia la nevoie. Măsura: `cargo run --release --example pornire`.
+- `cyber_js` **s-a schimbat** (`//# sourceURL=` în codul făcut din text): se iau amândouă dosarele.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

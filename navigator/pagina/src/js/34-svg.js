@@ -385,7 +385,9 @@ function setSimple(e, spec, v) {
 
 const svgProto = oCreate(null);
 let svgTypesMade = false;
-const svgBuilt = oCreate(null);
+const svgBuilt = oCreate(null), svgAfter = oCreate(null);
+/** Runs `fn(C)` once the class named `name` is made: at once if it is, otherwise when a script first needs it. */
+function svgLater(name, fn) { const C = svgBuilt[name]; if (C !== undefined) fn(C); else (svgAfter[name] ??= []).push(fn); }
 /** The class of an SVG element by its name; with `name` = `SVGElement`, the base of all. */
 function svgClass(name) {
   if (name === 'SVGElement') return SVGElement;
@@ -399,10 +401,13 @@ function svgClass(name) {
   svgReflect[name]?.(C);
   const constants = {};
   if (plan.constants !== '') for (const group of plan.constants.split(',')) { const [prefix, ...words] = group.split(' '); words.forEach((w, i) => { constants[prefix + w] = i; }); }
-  return idl(C, { name, constants: plan.constants === '' ? undefined : constants });
+  idl(C, { name, constants: plan.constants === '' ? undefined : constants });
+  for (const fn of svgAfter[name] ?? []) fn(C);
+  return C;
 }
 const svgElementClass = (local) => { const name = svgPlan().tags[local]; return name === undefined ? SVGElement : svgClass(name); };
-for (const name of svgPlan().classes.keys()) lazy(name, () => svgClass(name));
+// (Only the names: the plan itself is read when the first SVG element or class is asked for.)
+for (const line of SVG_CLASSES.split('\n')) { const end = line.indexOf('>'); if (end > 0) { const name = `SVG${line.slice(0, end)}Element`; lazy(name, () => svgClass(name)); } }
 lazy('SVGNumber SVGLength SVGAngle SVGRect SVGPoint SVGMatrix SVGTransform SVGPreserveAspectRatio SVGNumberList SVGLengthList SVGPointList SVGTransformList SVGStringList SVGUnitTypes SVGAnimatedBoolean SVGAnimatedEnumeration SVGAnimatedInteger SVGAnimatedNumber SVGAnimatedString SVGAnimatedLength SVGAnimatedAngle SVGAnimatedRect SVGAnimatedPreserveAspectRatio SVGAnimatedNumberList SVGAnimatedLengthList SVGAnimatedTransformList', () => svgTypes());
 
 const svgHolders = (s) => refresh(s.holder);

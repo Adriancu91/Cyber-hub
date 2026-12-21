@@ -1211,7 +1211,8 @@ const WHOLE = new Set('grid grid-template mask offset scroll-timeline view-timel
 /** All properties: what `in` and `CSS.supports` know. */
 const KNOWN_CSS = (CSS_.known ??= new Set([...GRAMMAR.keys(), ...SHORTHANDS.keys(), ...ALIASES.keys(), 'all']));
 /** The longhands in the order of `getComputedStyle`. */
-const COMPUTED_NAMES = (CSS_.computed ??= [...GRAMMAR.keys()].filter((k) => !WHOLE.has(k)).sort((a, b) => ((a[0] === '-') !== (b[0] === '-') ? (a[0] === '-' ? 1 : -1) : a < b ? -1 : 1)));
+/** (Made when first asked for: most pages never list a computed style.) */
+const computedNamesList = () => (CSS_.computed ??= [...GRAMMAR.keys()].filter((k) => !WHOLE.has(k)).sort((a, b) => ((a[0] === '-') !== (b[0] === '-') ? (a[0] === '-' ? 1 : -1) : a < b ? -1 : 1)));
 
 /** The value of a longhand, or the values of the longhands of a shorthand (a list of pairs); null = refused. Remembered. */
 const seenValues = CSS_.seen;
