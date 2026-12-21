@@ -1,1 +1,1 @@
-liber · terminat 2026-12-21 09:18 · următorul pas: N3b, B6 — evenimentele mai repezi (+6 % azi), scriptul oprit care lasă `X.depth` peste zero, apoi dosarele nemăsurate (dom/nodes, html/browsers, html/dom)
+ocupat · început 2026-12-21 12:21 · sarcina: N3b, B6 părțile 125–127 — evenimentele mai repezi, scriptul oprit care nu mai încurcă pagina, dosarele nemăsurate (dom/nodes, html/browsers, html/dom) · estimat gata: 15:10
