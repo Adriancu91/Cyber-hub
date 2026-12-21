@@ -1,1 +1,1 @@
-liber · terminat 2026-12-21 21:07 · următorul pas: N3b, B6 — pornirea paginilor (funcțiile legăturii făcute abia când sunt cerute), formularele mari (multipart-formdata), apoi dosarele nemăsurate (selection, streams, content-security-policy, css)
+ocupat · început 2026-12-22 00:22 · sarcina: N3b, B6 — pornirea paginilor (funcțiile legăturii la cerere), formularele mari · estimat gata: 03:05
