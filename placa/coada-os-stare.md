@@ -20,3 +20,4 @@ Q-9 · ESUAT 09:33 · rand gresit: in lista: `instaleaza-os firmware`: nici rand
 Q-10 · PORNIT 09:59 · cand-787a
 Q-10 · ESUAT 13:49 · CICLU ESUAT: lista nu a ajuns la capat (vezi rapoartele din auto/ de pe stick)
 Q-11 · PORNIT 13:54 · cand-795a; citit de OS-ul 35355c191fa6c61b6098 pornit de pe stick
+Q-11 · GATA 13:54 · REZULTAT: 1 rulate, 0 refuzate, 0 s; teste pe placa pornite: 0
