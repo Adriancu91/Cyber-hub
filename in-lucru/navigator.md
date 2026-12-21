@@ -1,1 +1,1 @@
-ocupat · început 2026-12-21 00:25 · sarcina: N3b, B6 părțile 119+ (întâi dosarele nemăsurate: dom/nodes, html/browsers, shadow-dom, html/dom, html/editing; apoi css/css-pseudo și scroll-animations) · estimat gata: 03:05
+liber · terminat 2026-12-21 02:10 · următorul pas: N3b, B6 — long-animation-frame (0 / 55), apoi dosarele nemăsurate (fetch, content-security-policy, selection, html/semantics)
