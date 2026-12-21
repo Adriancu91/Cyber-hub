@@ -379,6 +379,7 @@ function preInsert(node, parent, child) {
     if (done !== 0) {
       X.version++;
       if (X.observing) queueTree(parent, [node.self], [], wrap(hPrev(node.id)), child === null ? null : child.self);
+      if (custom && node.k === ELEMENT) aboutForms(node.id);
       if (done === 2 || (custom && (node.is ?? null) !== null)) { inserted([node.id], parent); if (X.backup.length) settleReactions(); } else { oddParent(parent); if (X.choices || parent.local === 'select' || parent.local === 'optgroup') choicesArrived([node.id]); if (X.autoSeen && node.k === ELEMENT) autoArrived([node.id]); if (ALL && isMedia(parent)) mediaInserted([node.id], parent); }
       return node.self;
     }

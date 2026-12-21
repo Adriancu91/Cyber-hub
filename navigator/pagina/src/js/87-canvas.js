@@ -5,7 +5,10 @@
 
 let canvasParts = null;
 const canvasKit = () => (canvasParts ??= makeCanvasKit());
-lazy('DOMQuad DOMPointReadOnly DOMPoint DOMMatrixReadOnly DOMMatrix WebKitCSSMatrix ImageData ImageBitmap createImageBitmap CanvasGradient CanvasPattern Path2D TextMetrics CanvasRenderingContext2D ImageBitmapRenderingContext OffscreenCanvasRenderingContext2D OffscreenCanvas', canvasKit);
+/** Always there, as scripts look for it; the rest comes with the first name of the canvas. */
+let bitmapFrom = null;
+oDefine(win, 'createImageBitmap', { value: function createImageBitmap(image, a = undefined, b = undefined, w = undefined, h = undefined, options = undefined) { void win.ImageBitmap; return rApply(bitmapFrom, this, arguments); }, writable: true, enumerable: true, configurable: true });
+lazy('DOMQuad DOMPointReadOnly DOMPoint DOMMatrixReadOnly DOMMatrix WebKitCSSMatrix ImageData ImageBitmap CanvasGradient CanvasPattern Path2D TextMetrics CanvasRenderingContext2D ImageBitmapRenderingContext OffscreenCanvasRenderingContext2D OffscreenCanvas', canvasKit);
 // (A picture whose elements are never drawn on still has a file.)
 mixin([G.HTMLCanvasElement], {
   getContext(contextId, options = null) { const s = E(this), k = canvasKit(); if (arguments.length < 1) few(1, arguments.length); return k.contextOf(s, k.Context2D, contextId, options); },
@@ -330,7 +333,7 @@ async function makeBitmap(source, rect, options) {
   hCDrop(c);
   return newBitmap(n, tw, th, p.tainted);
 }
-oDefine(win, 'createImageBitmap', { value: function createImageBitmap(image, a = undefined, b = undefined, w = undefined, h = undefined, options = undefined) {
+bitmapFrom = function (image, a = undefined, b = undefined, w = undefined, h = undefined, options = undefined) {
   if (arguments.length < 1) return Promise.reject(new TypeError('1 argument required'));
   try {
     if (arguments.length === 3 || arguments.length === 4) throw new TypeError('A rectangle has four numbers');
@@ -338,7 +341,7 @@ oDefine(win, 'createImageBitmap', { value: function createImageBitmap(image, a =
     if (!isSource(image) && !(branded(image) && (S(image).blob || S(image).imageData))) throw new TypeError('The argument is not a picture');
     return makeBitmap(image, rect, rect ? options : a);
   } catch (x) { return Promise.reject(x); }
-}, writable: true, enumerable: true, configurable: true });
+};
 
 // ---- what can be drawn
 

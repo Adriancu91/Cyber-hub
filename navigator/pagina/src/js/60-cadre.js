@@ -195,6 +195,8 @@ function createFrame(s) {
   holdWindow(s, w);
   S(w).around = originsAround(s);
   S(w).initial = true;
+  // (The empty page has come from the one that made it.)
+  if (/^https?:/.test(referrerUrl(d))) S(S(w).api.document).referrer = referrerText(referrerUrl(d), policyOf(d), hUrlParse(referrerUrl(d), null) ?? []) ?? '';
   refreshFrames(d);
   if (isPlug(s)) { s.hist = [(s.entry = newEntry(tabHolder(d.view).entry?.step ?? tabOf(d.view).at, 'about:blank', S(S(w).api.document).id))]; return; }
   const old = startHistory(s);
