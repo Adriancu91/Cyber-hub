@@ -203,7 +203,7 @@ function askIdle(f, timeout) {
     if (!due && next && next.at <= now && timers.get(next.t.id) === next.t) { addTimer(go, 1, false, []); return; }
     quiet_.delete(id);
     const end = due ? now : now + Math.min(50, next ? Math.max(0, next.at - now) : 50);
-    rApply(f, win, [brand(oCreate(IdleDeadline.prototype), { late: due, end })]);
+    callPage(f, win, [brand(oCreate(IdleDeadline.prototype), { late: due, end })], 'IdleRequestCallback');
   };
   addTimer(go, 1, false, []);
   return id;

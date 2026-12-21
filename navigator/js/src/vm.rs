@@ -6115,6 +6115,7 @@ impl Vm {
         };
         prog.text.called(&self.running_name());
         prog.text.tag.set(self.running_tag());
+        prog.text.evaluated.set(true);
         let global = flags & 2 != 0 && !prog.strict;
         let code = match crate::compiler::Compiler::new().compile_eval(&prog, global, flags & 64 != 0) {
             Ok(c) => c,
@@ -6173,6 +6174,7 @@ impl Vm {
         };
         prog.text.called(&self.running_name());
         prog.text.tag.set(self.running_tag());
+        prog.text.evaluated.set(true);
         let global = !prog.strict;
         let code = match crate::compiler::Compiler::new().compile_eval(&prog, global, false) {
             Ok(c) => c,
@@ -6199,6 +6201,7 @@ impl Vm {
         };
         prog.text.called(&self.running_name());
         prog.text.tag.set(self.running_tag());
+        prog.text.evaluated.set(true);
         self.run_program(&prog)
     }
 
@@ -7571,6 +7574,55 @@ pub fn home(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Va
 /// `here()` of the prelude: the address of the script at work.
 pub fn here(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
     Ok(Value::str(&vm.running_name()))
+}
+
+/// `place(function)` of the prelude: where a function of the page is written (a bound one: what it calls), as [its name, address, place in the
+/// text in UTF-16 units, line, column, made from text by a script?, the name that the text gives itself with `//# sourceURL=`];
+/// undefined = it is not of the page. `place(error)`: where that was made. `place()`: where the script at work is now.
+pub fn place(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let (name, src, pos) = match args.first() {
+        // (An error: where it was made.)
+        Some(Value::Obj(e)) if matches!(vm.obj(*e).kind, Kind::Error(_)) => match &vm.obj(*e).kind {
+            Kind::Error(Some(t)) if !t.is_empty() => (t[0].name.clone(), t[0].src.clone(), t[0].pos),
+            _ => return Ok(Value::Undefined),
+        },
+        Some(Value::Obj(f)) => {
+            let mut cur = *f;
+            let mut left = 10_000;
+            loop {
+                match &vm.obj(cur).kind {
+                    Kind::Bound { target, .. } if left > 0 => cur = *target,
+                    Kind::Function(c) => break (c.template.name.clone(), c.template.ast.text.clone(), c.template.ast.start as u32),
+                    _ => return Ok(Value::Undefined),
+                }
+                left -= 1;
+            }
+        }
+        _ => match vm.trace_here(1).as_ref().and_then(|t| t.first()) {
+            Some(p) => (p.name.clone(), p.src.clone(), p.pos),
+            None => return Ok(Value::Undefined),
+        },
+    };
+    let Some(address) = src.name.get().cloned() else { return Ok(Value::Undefined) };
+    let (line, col) = src.line_col(pos);
+    let units: usize = src.chars.iter().take(pos as usize).map(|c| c.len_utf16()).sum();
+    // (The last such line counts.)
+    let mut own = String::new();
+    let mark: Vec<char> = "sourceURL=".chars().collect();
+    let mut i = src.chars.len();
+    let mut lines = 0;
+    while i > 0 && lines < 20 {
+        i -= 1;
+        if src.chars[i] == '\n' {
+            lines += 1;
+        }
+        if src.chars[i] == 's' && src.chars[i..].starts_with(&mark) && i >= 4 && matches!(src.chars[i - 4..i], ['/', '/', '#' | '@', ' ' | '\t']) {
+            own = src.chars[i + mark.len()..].iter().take_while(|c| !c.is_whitespace()).take(2000).collect();
+            break;
+        }
+    }
+    let list = alloc::vec![Value::Str(name), Value::str(&address), Value::Num(units as f64), Value::Num(line as f64), Value::Num(col as f64), Value::Bool(src.evaluated.get()), Value::str(&own)];
+    Ok(Value::Obj(vm.new_array(list)))
 }
 
 /// `tag()` of the prelude: the tag of the script at work (`Engine::set_script_tag`). `tag(true)`: from now on code made

@@ -233,7 +233,9 @@ impl<P: Pagina + 'static> Page<P> {
     pub(crate) fn settle(&mut self) {
         let mut left = PIECES;
         self.loader.more = false;
+        self.task_ends();
         while self.step() {
+            self.task_ends();
             left -= 1;
             if left == 0 {
                 self.loader.more = true;
@@ -376,12 +378,12 @@ impl<P: Pagina + 'static> Page<P> {
                     if let Some(window) = self.engine().import_global(id) {
                         // Style sheets are only for windows.
                         if kind == 5 && self.loader.worker_globals.contains(&window) {
-                            self.import_done(id, false);
+                            self.import_done(id, false, None);
                             continue;
                         }
                         // A service worker has only what it has imported at its beginning.
                         if self.loader.worker_globals.contains(&window) && self.hook("importStops", &[V::JsObject(window)]) == V::Bool(true) {
-                            self.import_done(id, false);
+                            self.import_done(id, false, None);
                             continue;
                         }
                         let by = self.engine().import_referrer(id).to_string();
@@ -716,7 +718,10 @@ impl<P: Pagina + 'static> Page<P> {
         match (g.owner, g.at) {
             (Owner::Script(id), Some(at)) if ok => self.script_done(id, Body::Module(at)),
             (Owner::Script(id), _) => self.script_done(id, Body::Gone),
-            (Owner::Import(id), _) => self.import_done(id, ok),
+            (Owner::Import(id), _) => {
+                let url = g.root.map(|k| k.1);
+                self.import_done(id, ok, url);
+            }
             (Owner::Worker(w), at) => {
                 // One wrong module anywhere and the worker does not begin.
                 let all: Vec<usize> = g.seen.iter().filter_map(|k| if let Some(Known::Here(m)) = self.loader.known.get(k) { Some(*m) } else { None }).collect();
@@ -726,10 +731,23 @@ impl<P: Pagina + 'static> Page<P> {
         }
     }
 
-    fn import_done(&mut self, id: u32, ok: bool) {
+    fn import_done(&mut self, id: u32, ok: bool, url: Option<String>) {
         self.engine().new_task();
+        let (window, from) = (self.engine().import_global(id), self.work(0.0));
         if let Err(e) = self.engine().import_arrived(id, ok) {
             self.page_mut().log(&describe(&e));
+        }
+        // (Nothing else waits before it: a task begins here.)
+        if let Err(e) = self.engine().run_first_job() {
+            self.page_mut().log(&describe(&e));
+        }
+        match (window, from, url) {
+            (Some(w), V::Number(at), Some(url)) if at != 0.0 => {
+                self.hook("moduleRan", &[V::Number(at), V::String(url), V::JsObject(w)]);
+            }
+            _ => {
+                self.work(1.0);
+            }
         }
         self.jobs();
     }
@@ -1006,6 +1024,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// Tells the prelude about the new nodes it has to do something for.
     fn parsed(&mut self) {
+        self.engine().host_mut().work.changed = true;
         let new = self.engine().host_mut().new_nodes();
         if !new.is_empty() || self.loader.declared {
             let new = new.into_iter().map(|n| V::Number(n as f64)).collect();

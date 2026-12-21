@@ -632,6 +632,8 @@ if (!frame) {
   // Only for our test runner: the same input, asked for by a test page.
   // (What is inside a frame is under the pointer, not the frame.)
   const under = (f) => (type, node, ...a) => { for (let s; node && branded(node) && (s = S(node)).frame && !s.tab && !s.api && !S(s.frame).dead; ) { const d = S(s.frame).api.document; node = d.body ?? d.documentElement ?? d; } return f(type, node, ...a); };
+  // (It counts as a task of its own, not as a part of the script that asks for it.)
+  const asTask = (f) => (...a) => { const { depth } = X; X.depth = 0; hWork(5); try { return f(...a); } finally { X.depth = depth; hWork(6); } };
   hOn('testInput', () => { X.testInput = { account: (what, i) => {
     const r = X.account, kind = { choose: 'AccountChooser', enter: 'ConfirmIdpLogin', failed: 'Error', again: 'AutoReauthn' }[r?.shown ?? ''];
     if (what === 'delay' || what === 'rest') { if (what === 'delay') X.accountDelay = i; else for (const k of [...X.accountBook?.keys() ?? []]) if (k.startsWith('rest ')) X.accountBook.delete(k); return; }
@@ -641,7 +643,7 @@ if (!frame) {
     if (what === 'title') return { title: `${{ signin: 'Sign in to', signup: 'Sign up to', use: 'Use', continue: 'Continue to' }[r.context]} ${page}` };
     if (what === 'list') return r.list.map((a) => ({ accountId: a.id, name: a.name, email: a.email, idpConfigUrl: a.p.said }));
     return S(r.w).api.accountSaid(what, i);
-  }, mouse: timed(under(inputMouse)), touch: timed(under(inputTouch)), at: deepHit, pen: usePen, inside: (el, n) => { for (let x = n; x !== null; ) { if (x === el) return true; x = eventParentNode(x) ?? frameOf(docState(S(x)))?.self ?? null; } return S(el).local === 'img' && S(n).local === 'area'; }, wheel: inputWheel, files: (el, list) => filesChosen(S(el), list), get keys() { return X.testKeys; }, heard: (x, deep) => heardForTests(x, deep), report: (w, message) => { const d = S(S(w).api.document); S(w).api.reportOf('test', { message }, d.endpoints?.get('default')); }, idOf: (x) => `n${S(x).id}`, key: timed((...a) => { const t = tabOf(caller() ?? win); if (t && t !== (X.focusTab ?? X.tab)) switchTab(t); return inputKey(...a); }) }; oDefine(win, '__intrare', { value: X.testInput }); });
+  }, mouse: asTask(timed(under(inputMouse))), touch: asTask(timed(under(inputTouch))), at: deepHit, pen: usePen, inside: (el, n) => { for (let x = n; x !== null; ) { if (x === el) return true; x = eventParentNode(x) ?? frameOf(docState(S(x)))?.self ?? null; } return S(el).local === 'img' && S(n).local === 'area'; }, wheel: inputWheel, files: (el, list) => filesChosen(S(el), list), get keys() { return X.testKeys; }, heard: (x, deep) => heardForTests(x, deep), report: (w, message) => { const d = S(S(w).api.document); S(w).api.reportOf('test', { message }, d.endpoints?.get('default')); }, idOf: (x) => `n${S(x).id}`, key: asTask(timed((...a) => { const t = tabOf(caller() ?? win); if (t && t !== (X.focusTab ?? X.tab)) switchTab(t); return inputKey(...a); })) }; oDefine(win, '__intrare', { value: X.testInput }); });
 }
 if (frame && !frame.worker && X.testInput) {
   oDefine(win, '__intrare', { value: X.testInput });

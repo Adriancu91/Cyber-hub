@@ -92,14 +92,16 @@ function runTimer() {
   const w = S(t.win), running = X.running;
   X.running = t.win;
   // The browser's own tasks (`page` not set) let the promise jobs run between the listeners they call.
+  const at = t.page && X.depth === 0 ? hWork(0) : 0;
   if (t.page) X.depth++;
   try {
     if (typeof t.f === 'function') {
       // All the frames drawn together have the same time.
-      if (t.frame) { if (X.frameAt !== t.at) { X.frameAt = t.at; X.frameNow = hNow(); } X.inFrame = true; try { rApply(t.f, outside(t.win), [w.api.now(X.frameNow)]); } finally { X.inFrame = false; } } else rApply(t.f, outside(t.win), t.args);
+      if (t.frame) { if (X.frameAt !== t.at) { X.frameAt = t.at; X.frameNow = hWork(3); X.slow.look = 0; X.slow.asked = t.count; } else if (t.count < X.slow.asked) X.slow.asked = t.count; X.inFrame = true; try { rApply(t.f, outside(t.win), [w.api.now(X.frameNow)]); } finally { X.inFrame = false; } } else rApply(t.f, outside(t.win), t.args);
     }
     else w.api.run(t.f, t.from, 1, t.tag);
-  } catch (x) { reportException(x, t.page ? homeOf(t.f, t.win) : t.win); } finally { if (t.page) X.depth--; X.nesting = 0; X.running = running; }
+  } catch (x) { reportException(x, t.page ? homeOf(t.f, t.win) : t.win); } finally { X.nesting = 0; X.running = running; }
+  if (t.page) { cleanUp(); if (at !== 0) left(at, 'user-callback', t.frame ? 'FrameRequestCallback' : t.repeat ? 'TimerHandler:setInterval' : 'TimerHandler:setTimeout', typeof t.f === 'function' ? t.f : undefined, t.win); }
   return true;
 }
 
@@ -641,7 +643,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
       // The next time the screen is drawn (every 16 ms).
       // (Asked for by the events that come just before a frame: in that one.)
       const now = hNow(), id = pageTimer(addTimer(f, X.early === undefined ? (Math.floor(now / 16) + 1) * 16 - now : 0, false, [])), t = timers.get(id), n = ++lastFrame;
-      t.at = X.early ?? Math.round(t.at); t.frame = true; unseenFrame(t); if (t.at !== Infinity) planTimer(t.at, t);
+      t.at = X.early ?? Math.round(t.at); t.frame = true; t.count = X.slow.count; unseenFrame(t); if (t.at !== Infinity) planTimer(t.at, t);
       frames.set(n, id);
       if (X.sized?.size) sizesSoon();
       lookSoon();
@@ -903,9 +905,9 @@ if (!frame) {
     unblockRender(s, S(wrap(docId)));
     if (s.cancelled || d.id !== docId || !d.view || S(d.view).dead) { streamGoesOn(s); return false; }
     if (external && !module) {
-      if (/^https?:/.test(url) && hAttr(id, 'crossorigin') === null && originOf({ url }) !== originOf(d)) X.muted.add(url); else X.muted.delete(url);
+      if (/^https?:/.test(url) && hAttr(id, 'crossorigin') === null && originOf({ url }) !== originOf(d)) { X.muted.add(url); const said = hResolve(hAttr(id, 'src') ?? '', baseUrl(d)); if (said && said !== url) (X.scriptUrls ??= new Map()).set(url, said); } else X.muted.delete(url);
     }
-    const r = { d, before: d.currentScript, keeps: module || external, parser };
+    const r = { d, before: d.currentScript, keeps: module || external, parser, module, url: external ? url : d.url, at: X.depth === 0 ? hWork(0) : 0 };
     // (Those who want the focus are known in the order in which they came, whatever the script does.)
     if (!X.autoSeen && d.readyState === 'loading' && hQuery(d.id, '[autofocus]', true).length) { X.autoSeen = true; autoArrived([d.id]); }
     d.currentScript = module || rootState(s).host ? null : s.self;
@@ -920,7 +922,8 @@ if (!frame) {
   on('scriptEnd', (id, external) => {
     if (X.depth > 0) X.depth--;
     X.running = win;
-    const { d, before, keeps, parser } = ran.pop();
+    const { d, before, keeps, parser, module, url, at } = ran.pop();
+    if (at !== 0) left(at, module ? 'module-script' : 'classic-script', shortAddress(url), url, d.view ?? win);
     d.currentScript = before ?? null;
     if (keeps && d.ignoreWrites > 0) d.ignoreWrites--;
     // (A parser still waits for its script while the event is at work: what that writes goes into the page too.)

@@ -314,6 +314,7 @@ if (!frame) hOn('painted', (content) => {
   const d = S(document);
   if (!d.view || S(d.view).dead) return;
   for (const w of [...X.windows]) if (!S(w).dead && (w === d.view || S(S(w).api.document).readyState !== 'loading' || S(S(w).api.document).self.body !== null)) S(w).api.painted(content);
+  X.slow.shown();
 });
 
 /** What the policy wants to know of the element that asks for a file. */

@@ -634,6 +634,8 @@ function innerInvoke(e, event, list, state, inShadow, capture) {
     const before = ws?.event, running = X.running;
     if (ws) { X.running = w; ws.event = inShadow ? undefined : event; }
     if (l.passive) e.passive = true;
+    const at = X.depth === 0 ? hWork(0) : 0;
+    if (at !== 0 && X.input !== null && e.view !== undefined) sawInput(e);
     X.depth++;
     try {
       if (l.handler) l.handler(event, e);
@@ -645,6 +647,7 @@ function innerInvoke(e, event, list, state, inShadow, capture) {
       }
     } catch (x) { X.listenerThrew = true; reportException(x, homeOf(l.handler ? state.handlers?.[l.name]?.value : l.callback, w ?? win)); }
     cleanUp();
+    if (at !== 0) left(at, 'event-listener', e.current, l.handler ? state.handlers?.[l.name]?.value : typeof l.callback === 'function' ? l.callback : l.callback.handleEvent, w ?? win, e.type);
     e.passive = false;
     if (ws) { ws.event = before; X.running = running; }
     if (e.stopNow) return found;

@@ -465,8 +465,8 @@ function extractBody(v) {
 const bodyUsed = (s) => { const stream = s.bodyStream ?? s.body?.stream; return s.used || (stream ? S(stream).disturbed : false); };
 function bodyMembers(C, typeOf) {
   /** Reads the whole body once. */
-  const consume = async (o, make) => {
-    const s = S(o);
+  const consume = async (o, make, name) => {
+    const s = S(o), from = new Error();
     if (s.headers === undefined) throw new TypeError('Illegal invocation');
     const stream = s.bodyStream ?? s.body?.stream;
     if (bodyUsed(s) || (stream && S(stream).reader)) throw new TypeError('The body was already read');
@@ -477,7 +477,7 @@ function bodyMembers(C, typeOf) {
     // (The bytes do not go through a promise: a page that has changed `Object.prototype` could see them.)
     if (stream) await new Promise((ok, no) => readWhole(stream, (b) => { bytes = b; ok(); }, no)); else bytes = s.body.bytes;
     // ("Fully read": what comes next is a task of its own, after everything that already waits for the answer itself.)
-    if (!S(win).dead) await new Promise((ok) => { addTimer(ok, 0, false, []); });
+    if (!S(win).dead) await new Promise((ok) => { addTimer(() => { settling(`${C.name}.${name}`, true, from); ok(); }, 0, false, []); });
     if (s.body.error) throw s.body.error;
     return make(bytes, s);
   };
@@ -489,11 +489,11 @@ function bodyMembers(C, typeOf) {
       return s.bodyStream;
     },
     get bodyUsed() { const s = S(this); return s.body !== null && bodyUsed(s); },
-    arrayBuffer() { return consume(this, (b) => b.slice().buffer); },
-    blob() { return consume(this, (b, s) => brand(oCreate(Blob.prototype), { blob: true, bytes: b.slice(), type: blobMime(typeOf(s)) })); },
-    bytes() { return consume(this, (b) => b.slice()); },
-    json() { return consume(this, (b) => JSON.parse(utf8Text(b).replace(/^\ufeff/, ''))); },
-    text() { return consume(this, (b) => utf8Text(b).replace(/^\ufeff/, '')); },
+    arrayBuffer() { return consume(this, (b) => b.slice().buffer, 'arrayBuffer'); },
+    blob() { return consume(this, (b, s) => brand(oCreate(Blob.prototype), { blob: true, bytes: b.slice(), type: blobMime(typeOf(s)) }), 'blob'); },
+    bytes() { return consume(this, (b) => b.slice(), 'bytes'); },
+    json() { return consume(this, (b) => JSON.parse(utf8Text(b).replace(/^\ufeff/, '')), 'json'); },
+    text() { return consume(this, (b) => utf8Text(b).replace(/^\ufeff/, ''), 'text'); },
     /** The text, as it comes. */
     textStream() {
       const s = S(this), b = this.body;
@@ -508,7 +508,7 @@ function bodyMembers(C, typeOf) {
         if (essence === 'multipart/form-data') { const m = /boundary=(?:"([^"]*)"|([^;\s]*))/i.exec(t); if (m) list = parseMultipart(b, m[1] ?? m[2]); } else if (essence === 'application/x-www-form-urlencoded') list = parseForm(utf8Text(b));
         if (!list) throw new TypeError('The body is not a form');
         return brand(oCreate(FormData.prototype), { form: true, list });
-      });
+      }, 'formData');
     },
   });
 }
@@ -1024,7 +1024,7 @@ function doFetch(r, end) {
   return () => { stopped = true; stop(); };
 }
 function fetch(input, init = undefined) {
-  const p = Promise.withResolvers();
+  const p = Promise.withResolvers(), from = new Error();
   let r;
   try { if (arguments.length < 1) few(1, arguments.length); r = new Request(input, init); } catch (x) { p.reject(x); return p.promise; }
   const s = S(r), signal = S(s.signal);
@@ -1042,11 +1042,12 @@ function fetch(input, init = undefined) {
     }, answer);
   };
   const answer = (a) => {
-      if (a.error !== undefined) { p.reject(a.stopped ? new DOMException('The page was stopped', 'AbortError') : networkError(a.error)); return; }
+      if (a.error !== undefined) { settling('Window.fetch', false, from); p.reject(a.stopped ? new DOMException('The page was stopped', 'AbortError') : networkError(a.error)); return; }
       const wants = s.integrity.trim();
       if (a.checked === wants) ; else if (a.feed && wants !== '') { gather(a.feed, (bytes, error) => (error === null ? answer({ ...a, feed: undefined, bytes }) : p.reject(networkError(error)))); return; }
       if (a.checked !== wants && wants !== '' && !fitsWants(wants, a)) { p.reject(networkError('the content is not the expected one (integrity)')); return; }
       response = { hidden: a.hidden, type: a.type, url: a.url, redirected: a.redirected, status: a.status, statusText: a.text, headers: newHeaders('immutable', a.headers), body: a.feed ? { stream: feedStream(a.feed) } : a.bytes === null ? null : { bytes: a.bytes }, used: false };
+      settling('Window.fetch', true, from);
       p.resolve(brand(oCreate(Response.prototype), response));
   };
   if (s.body?.stream || s.bodyStream) readAll(s.bodyStream ?? s.body.stream).then(go, (e) => p.reject(e)); else go(s.body ? s.body.bytes : null);

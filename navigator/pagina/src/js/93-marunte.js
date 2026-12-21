@@ -191,7 +191,7 @@ function nextTask() {
         if (signal?.aborted) return Promise.reject(signal.reason);
         const p = Promise.withResolvers(), own = priority === undefined && signal !== undefined && S(signal).followers ? S(signal) : null;
         let over = false;
-        const t = { signal: own, priority: priority ?? 'user-visible', abort: signal, more: false, run() { if (over) return; over = true; try { p.resolve(callback()); } catch (x) { p.reject(x); } } };
+        const t = { signal: own, priority: priority ?? 'user-visible', abort: signal, more: false, run() { if (over) return; over = true; const at = X.depth === 0 ? hWork(0) : 0; X.depth++; try { p.resolve(callback()); } catch (x) { p.reject(x); } cleanUp(); if (at !== 0) left(at, 'user-callback', 'SchedulerPostTaskCallback', callback, win); } };
         if (signal !== undefined) addAbort(S(signal), () => { if (over) { p.reject(signal.reason); return; } over = true; tasks.list = tasks.list.filter((x) => x !== t); p.reject(signal.reason); });
         if (delay > 0) addTimer(() => { if (!over) queueTask(t); }, delay, false, []); else queueTask(t);
         return p.promise;

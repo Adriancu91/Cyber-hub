@@ -63,6 +63,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/89-timpi.js"),
     include_str!("js/89-masuri.js"),
     include_str!("js/90-fereastra.js"),
+    include_str!("js/91-lungi.js"),
     include_str!("js/92-navigare.js"),
     include_str!("js/72-socket.js"),
     include_str!("js/73-integritate.js"),
@@ -128,7 +129,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, crypto, pack, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    mediaTexts, mediaMatches, motion, motionStyle, animatedPseudo, place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn, hostOf, cleanRules, cleanParse, cleanPage, cleanOpen, cleanMore, cleanDrop, services, paintable, clearSite, pseudoStyle, pseudoRects, imageDensity, formOf,
+    mediaTexts, mediaMatches, motion, motionStyle, animatedPseudo, place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn, hostOf, cleanRules, cleanParse, cleanPage, cleanOpen, cleanMore, cleanDrop, services, paintable, clearSite, pseudoStyle, pseudoRects, imageDensity, formOf, work,
 );
 
 /// The parent of a document that is in a tab of its own.
@@ -195,7 +196,31 @@ pub struct Bridge<P: Pagina> {
     apart: BTreeMap<Node, Node>,
     /// A document here has a Content Security Policy: the prelude looks at every style and nonce.
     policed: bool,
+    pub(crate) work: Work,
 }
+
+/// How long the page keeps the user waiting (91-lungi.js): the task of now, and what has been spent on styles, on layout and on standing still.
+#[derive(Default)]
+pub(crate) struct Work {
+    /// When the first script of this task began; `None` = none has.
+    task: Option<f64>,
+    /// A script called by the browser is at work: when it began.
+    since: Option<f64>,
+    held: Option<f64>,
+    /// One of them took long: the prelude wants to hear when the task ends.
+    long: bool,
+    /// Something of the page has changed since the last frame.
+    pub changed: bool,
+    /// Milliseconds since the script began: styles, layout, waiting.
+    spent: [f64; 3],
+    /// Outside of scripts, since the last frame began: styles, layout.
+    drawing: [f64; 3],
+}
+
+/// What a call of the page engine is counted as (`Work::spent`).
+const STYLE: usize = 0;
+const LAYOUT: usize = 1;
+const PAUSE: usize = 2;
 
 fn node(args: &[V], i: usize) -> Option<Node> {
     match args.get(i) {
@@ -840,6 +865,54 @@ impl<P: Pagina + 'static> Bridge<P> {
         }
     }
 
+    /// Counts the time of a call of the page engine.
+    fn timed<R>(&mut self, what: usize, f: impl FnOnce(&mut P) -> R) -> R {
+        let from = self.page.now_ms();
+        let r = f(&mut self.page);
+        let took = self.page.now_ms() - from;
+        let w = &mut self.work;
+        (if w.since.is_some() { &mut w.spent } else { &mut w.drawing })[what] += took;
+        r
+    }
+    /// The page engine says how long its own work for the frame has taken.
+    pub(crate) fn frame_took(&mut self, style: f64, layout: f64) {
+        self.work.drawing[STYLE] += style;
+        self.work.drawing[LAYOUT] += layout;
+    }
+    /// `work(0)`: a script called by the browser begins; `work(1)`: it has ended; both give the time. `work(2)`: it was long: [when the task
+    /// began, styles, layout, waiting]. `work(3)`: a frame begins: the time. `work(4)`: a frame has been drawn: [styles, layout].
+    fn at_work(&mut self, what: f64) -> V {
+        // (Inside of another one, or of the promise jobs: it is part of that.)
+        if what == 0.0 && self.work.since.is_some() {
+            return V::Number(0.0);
+        }
+        let now = self.page.now_ms();
+        let w = &mut self.work;
+        match what as u8 {
+            0 => {
+                w.task.get_or_insert(now);
+                w.since = Some(now);
+                w.spent = [0.0; 3];
+            }
+            1 => w.since = None,
+            2 => {
+                w.long = true;
+                let [a, b, c] = w.spent;
+                return V::List([w.task.unwrap_or(now), a, b, c].into_iter().map(V::Number).collect());
+            }
+            3 => w.drawing = [0.0; 3],
+            // (Only for the input that test pages ask for.)
+            5 => w.held = w.since.take(),
+            6 => w.since = w.held.take(),
+            _ => {
+                w.changed = false;
+                let [a, b, _] = core::mem::take(&mut w.drawing);
+                return V::List(alloc::vec![V::Number(a), V::Number(b)]);
+            }
+        }
+        V::Number(now)
+    }
+
     fn call(&mut self, op: Op, a: &[V]) -> Result<V, String> {
         // Most functions work on a node given first.
         let n = node(a, 0).unwrap_or(u32::MAX);
@@ -855,6 +928,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             Op::name => V::List(alloc::vec![opt(p.namespace(n)), opt(p.prefix(n)), s(p.local_name(n))]),
             Op::data => s(p.data(n)),
             Op::setData => {
+                self.work.changed = true;
                 p.set_data(n, text(a, 1));
                 V::Undefined
             }
@@ -887,6 +961,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Number(made as f64)
             }
             Op::insert => {
+                self.work.changed = true;
                 if let Some(c) = node(a, 1) {
                     if p.parent(c).is_some() {
                         self.part(c);
@@ -897,6 +972,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             // Gives back the old parent.
             Op::remove => {
+                self.work.changed = true;
                 let old = p.parent(n);
                 self.part(n);
                 self.page.remove(n);
@@ -922,6 +998,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             Op::place => V::Number(node(a, 1).map_or(0, |c| self.place(n, c, node(a, 2), flag(a, 3), flag(a, 4))) as f64),
             // Takes the children of `a[1]` away and puts there those of the fragment `a[0]` (null = none).
             Op::pour => {
+                self.work.changed = true;
                 let Some(to) = node(a, 1) else { return Ok(V::Bool(false)) };
                 let from = node(a, 0);
                 if from.is_some_and(|f| p.owner_document(f) != p.owner_document(to)) {
@@ -935,6 +1012,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Bool(true)
             }
             Op::setText => {
+                self.work.changed = true;
                 self.empty(n);
                 let t = text(a, 1);
                 if !t.is_empty() {
@@ -946,6 +1024,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             // setAttribute in the usual case: gives back the old value; false = take the general way.
             Op::putAttr => {
+                self.work.changed = true;
                 let (q, v) = (text(a, 1), text(a, 2));
                 let bad = |b: u8| matches!(b, 0 | b'\t' | b'\n' | 12 | b'\r' | b' ' | b'/' | b'=' | b'>' | b'A'..=b'Z');
                 if q.is_empty() || q.bytes().any(bad) {
@@ -1144,12 +1223,14 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             // Gives back the old value.
             Op::setAttr => {
+                self.work.changed = true;
                 let (ns, local) = (text(a, 1), text(a, 3));
                 let old = (0..p.attr_count(n)).filter_map(|i| p.attr_at(n, i)).find(|x| x.ns == ns && x.local == local).map_or(V::Null, |x| s(x.value));
                 p.set_attr(n, ns, text(a, 2), local, text(a, 4));
                 old
             }
             Op::removeAttr => {
+                self.work.changed = true;
                 p.remove_attr(n, text(a, 1), text(a, 2));
                 V::Undefined
             }
@@ -1387,6 +1468,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Undefined
             }
             Op::now => V::Number(p.now_ms()),
+            Op::work => self.at_work(num(a, 0)),
             Op::url => V::String(p.url()),
             // (address, base, encoding of the page: only for its query)
             Op::resolve => url::resolve(&encoding::address(text(a, 0), text(a, 1), text(a, 2)), text(a, 1)).map_or(V::Null, V::String),
@@ -1399,6 +1481,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             Op::isHtml => V::Bool(p.is_html_document(n)),
             Op::quirks => V::Bool(p.is_quirks(n)),
             Op::topLayer => {
+                self.work.changed = true;
                 let els: Vec<Node> = (1..a.len()).filter_map(|i| node(a, i)).collect();
                 p.set_top_layer(n, &els);
                 let mut top: Vec<Node> = self.focus.top.iter().copied().filter(|x| p.owner_document(*x) != n).collect();
@@ -1438,7 +1521,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 }
                 "ratio" => V::Number(p.pixel_ratio()),
                 "touch" => V::Bool(p.has_touch()),
-                "picker" | "ask" | "print" | "letter" | "voices" | "say" | "hush" | "focusLeaves" | "pip?" | "pip" | "unnotify" | "badge" | "front" | "password" | "privacy" | "askPermission" => ask(p, a),
+                "picker" | "ask" | "print" | "letter" | "voices" | "say" | "hush" | "focusLeaves" | "pip?" | "pip" | "unnotify" | "badge" | "front" | "password" | "privacy" | "askPermission" => self.timed(PAUSE, |p| ask(p, a)),
                 "accounts" => V::Bool(p.accounts()),
                 "askAccount" => {
                     let account = |i: usize| Account { name: text(a, i), email: text(a, i + 1), picture: text(a, i + 2), provider: text(a, i + 3), privacy: text(a, i + 4), terms: text(a, i + 5) };
@@ -1497,7 +1580,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             Op::html => V::String(serialize::html_with(p, n, flag(a, 1), &[], &self.marked)),
             Op::xml => serialize::xml(p, n, flag(a, 1), &self.marked).map_or(V::Null, V::String),
             Op::validName => V::Bool(crate::xml::is_name(text(a, 0))),
-            Op::rects => V::List(p.rects(n).into_iter().flat_map(|r| [r.x, r.y, r.w, r.h]).map(V::Number).collect()),
+            Op::rects => V::List(self.timed(LAYOUT, |p| p.rects(n)).into_iter().flat_map(|r| [r.x, r.y, r.w, r.h]).map(V::Number).collect()),
             Op::urlParse => {
                 let base = match a.get(1) {
                     Some(V::String(b)) => match Url::parse(b, None) {
@@ -1755,7 +1838,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Undefined
             }
             Op::requestNow => {
-                match p.request_now(request(a, 0, 0)) {
+                match self.timed(PAUSE, |p| p.request_now(request(a, 0, 0))) {
                     Some(r) => V::List(alloc::vec![V::Number(r.status as f64), V::String(r.status_text), V::String(header_text(&r.headers)), V::Bytes(r.body)]),
                     None => V::Null,
                 }
@@ -1885,8 +1968,8 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::Undefined
             }
             Op::hitIn => list(p.hit_test_in(n, num(a, 1), num(a, 2))),
-            Op::textRects => V::List(p.text_rects(n, num(a, 1) as usize, num(a, 2) as usize).into_iter().flat_map(|r| [r.x, r.y, r.w, r.h]).map(V::Number).collect()),
-            Op::scrollSize => p.scroll_size(n).map_or(V::Null, |(w, h)| V::List(alloc::vec![V::Number(w), V::Number(h)])),
+            Op::textRects => V::List(self.timed(LAYOUT, |p| p.text_rects(n, num(a, 1) as usize, num(a, 2) as usize)).into_iter().flat_map(|r| [r.x, r.y, r.w, r.h]).map(V::Number).collect()),
+            Op::scrollSize => self.timed(LAYOUT, |p| p.scroll_size(n)).map_or(V::Null, |(w, h)| V::List(alloc::vec![V::Number(w), V::Number(h)])),
             Op::frameShows => {
                 if let Some(doc) = node(a, 1) {
                     p.frame_shows(n, doc);
@@ -1896,7 +1979,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             Op::hit => list(p.hit_test(num(a, 0), num(a, 1))),
             Op::mediaTexts => media_texts(text(a, 0)),
             Op::mediaMatches => media_matches(p, a),
-            Op::style => p.computed_style(n, text(a, 1)).map_or(V::Null, V::String),
+            Op::style => self.timed(STYLE, |p| p.computed_style(n, text(a, 1))).map_or(V::Null, V::String),
             Op::motion => match p.css_motion(n) {
                 None => V::Null,
                 Some(m) if !m.changed => V::Bool(false),
@@ -1915,7 +1998,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 p.set_animated_pseudo(n, text(a, 1), text(a, 2));
                 V::Undefined
             }
-            Op::pseudoStyle => p.pseudo_style(n, text(a, 1), text(a, 2)).map_or(V::Null, V::String),
+            Op::pseudoStyle => self.timed(STYLE, |p| p.pseudo_style(n, text(a, 1), text(a, 2))).map_or(V::Null, V::String),
             Op::pseudoRects => V::List(p.pseudo_rects(n, text(a, 1)).into_iter().flat_map(|r| [r.x, r.y, r.w, r.h]).map(V::Number).collect()),
             Op::viewport => {
                 let (w, h) = p.viewport();
@@ -1926,10 +2009,12 @@ impl<P: Pagina + 'static> Bridge<P> {
                 V::List(alloc::vec![V::Number(x), V::Number(y)])
             }
             Op::setScroll => {
+                self.work.changed = true;
                 p.set_scroll(node(a, 0), num(a, 1), num(a, 2));
                 V::Undefined
             }
             Op::redraw => {
+                self.work.changed = true;
                 p.redraw();
                 V::Undefined
             }
@@ -1939,6 +2024,7 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::loadText => self.load(text(a, 0)).map_or(V::Null, |r| V::String(r.body)),
             Op::field => {
+                self.work.changed = true;
                 let value = match a.get(1) {
                     Some(V::String(t)) => Some(t.as_str()),
                     _ => None,
@@ -2574,7 +2660,7 @@ impl<P: Pagina + 'static> Page<P> {
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
         let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(),
-            sounds: Sounds::default(), feeds: Default::default(), rules: Default::default(), streams: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), apart: BTreeMap::new(), policed: false }, limits);
+            sounds: Sounds::default(), feeds: Default::default(), rules: Default::default(), streams: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), apart: BTreeMap::new(), policed: false, work: Work::default() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
             None => cache.insert(engine.compile_prelude(&prelude())?).clone(),
@@ -2619,8 +2705,26 @@ impl<P: Pagina + 'static> Page<P> {
     }
 
     pub(crate) fn jobs(&mut self) {
+        // (Jobs that belong to a script are part of it.)
+        let alone = self.engine.host().work.since.is_none() && self.engine.has_jobs();
+        let mut from = 0.0;
+        if alone {
+            let h = self.engine.host_mut();
+            from = h.page.now_ms();
+            (h.work.since, h.work.spent) = (Some(from), [0.0; 3]);
+        }
         if let Err(e) = self.engine.run_jobs() {
             self.page_mut().log(&describe(&e));
+        }
+        if alone {
+            let took = self.page_mut().now_ms() - from;
+            let w = &mut self.engine.host_mut().work;
+            w.since = None;
+            if took >= 5.0 {
+                w.task.get_or_insert(from);
+                let [a, b, c] = w.spent;
+                self.hook("jobsRan", &[V::Number(from), V::Number(a), V::Number(b), V::Number(c)]);
+            }
         }
         // It puts a task of its own in the queue, so the next jobs are those of that task.
         if self.engine.has_rejections() && self.hook("rejections", &[]) == V::Bool(true) {
@@ -2628,9 +2732,36 @@ impl<P: Pagina + 'static> Page<P> {
         }
     }
 
+    /// `Bridge::at_work`.
+    pub(crate) fn work(&mut self, what: f64) -> V {
+        self.engine.host_mut().at_work(what)
+    }
+
+    /// The task of now is over (a task of the page, or one piece of its loading).
+    pub(crate) fn task_ends(&mut self) {
+        let w = &mut self.engine.host_mut().work;
+        let task = w.task.take();
+        w.since = None;
+        if !core::mem::take(&mut w.long) {
+            return;
+        }
+        let (Some(task), changed) = (task, w.changed) else { return };
+        let now = self.page_mut().now_ms();
+        self.engine.new_task();
+        self.hook("taskEnds", &[V::Number(task), V::Number(now), V::Bool(changed)]);
+        self.engine.host_mut().work.task = None;
+    }
+
+    /// For a page engine that measures itself: how long (in milliseconds) the styles and the layout of the frame that it is about to tell
+    /// (`painted`) have taken. Sites see it in `long-animation-frame`.
+    pub fn frame_took(&mut self, style: f64, layout: f64) {
+        self.engine.host_mut().frame_took(style, layout);
+    }
+
     /// Runs one classic script as a task of the page; an uncaught error goes to `window.onerror`.
     pub fn run_script(&mut self, source: &str, name: &str) -> Result<(), JsError> {
         self.engine.new_task();
+        self.work(0.0);
         let r = self.engine.eval_script(source, name);
         let r = self.finish(r, None);
         self.settle();

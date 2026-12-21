@@ -54,6 +54,7 @@ if (!frame) hOn('visible', (tab, on) => {
   const t = [X.tab, ...X.tabs].find((x) => x.tab === tab);
   if (!t || !t.frame || S(t.frame).dead || !!t.hidden === !on) return;
   t.hidden = !on;
+  if (!on) X.slow.hidden();
   const mine = X.windows.filter((w) => !S(w).dead && tabOf(w) === t), all = new Set(mine), next = (Math.floor(hNow() / 16) + 1) * 16;
   for (const x of timers.values()) if (x.frame && all.has(x.win)) { x.at = on ? next : Infinity; if (on) planTimer(next, x); }
   for (const w of mine) if (!S(w).dead) S(w).api.sightChanged();

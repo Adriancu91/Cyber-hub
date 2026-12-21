@@ -330,10 +330,11 @@ impl<H: Host> Engine<H> {
     pub fn run_prelude(&mut self, args: &[HostValue]) -> Result<HostValue, JsError> {
         let maker = value::Value::Obj(self.vm.make_native("", 0, vm::make_realm, false));
         self.vm.tracks_rejections = true;
-        let tools: [(&str, u32, vm::NativeTool); 31] = [
+        let tools: [(&str, u32, vm::NativeTool); 32] = [
             ("checkpoint", 0, vm::checkpoint),
             ("here", 0, vm::here),
             ("tag", 0, vm::tag),
+            ("place", 0, vm::place),
             ("home", 1, vm::home),
             ("rejections", 0, vm::rejections),
             ("handled", 1, vm::promise_handled),
@@ -542,16 +543,30 @@ impl<H: Host> Engine<H> {
         !self.vm.rejected.is_empty() || !self.vm.handled_late.is_empty()
     }
 
+    /// Do promise jobs wait?
+    pub fn has_jobs(&self) -> bool {
+        !self.vm.jobs.is_empty()
+    }
+
     /// Runs queued jobs (promise reactions) until the queue is empty.
     pub fn run_jobs(&mut self) -> Result<(), JsError> {
         self.vm.in_jobs = true;
-        let r = self.run_all_jobs();
+        let r = self.take_jobs(usize::MAX);
         self.vm.in_jobs = false;
         r
     }
 
-    fn run_all_jobs(&mut self) -> Result<(), JsError> {
-        while let Some(job) = self.vm.next_job() {
+    /// Runs only the first of them: right after `import_arrived`, the module itself.
+    pub fn run_first_job(&mut self) -> Result<(), JsError> {
+        self.vm.in_jobs = true;
+        let r = self.take_jobs(1);
+        self.vm.in_jobs = false;
+        r
+    }
+
+    fn take_jobs(&mut self, most: usize) -> Result<(), JsError> {
+        for _ in 0..most {
+            let Some(job) = self.vm.next_job() else { break };
             if let Err(e) = self.vm.charge() {
                 self.vm.jobs.clear();
                 return Err(self.vm.to_js_error(e));

@@ -61,6 +61,8 @@ pub struct Source {
     pub tag: Cell<u32>,
     /// The functions in it are the browser's own (a prelude): a script that asks for their text gets what it gets for native ones.
     pub native: Cell<bool>,
+    /// Made from a text by a script (`eval`, `new Function`): it has the address of that script, but its places are its own.
+    pub evaluated: Cell<bool>,
     /// Where each line begins; made when the first error asks.
     lines: OnceCell<Vec<u32>>,
 }

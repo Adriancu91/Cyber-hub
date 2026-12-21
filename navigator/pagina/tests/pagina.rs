@@ -3522,3 +3522,64 @@ fn corners_of_boxes() {
         ]);
     });
 }
+
+/// A clock that goes on by itself, a little at every look: loops that wait for a moment end.
+fn ticking() -> f64 {
+    pass_a_little();
+    now()
+}
+fn pass_a_little() {
+    TICKS.with(|t| {
+        t.set(t.get() + 1);
+        if t.get() % 10 == 0 {
+            pass(1);
+        }
+    });
+}
+thread_local!(static TICKS: std::cell::Cell<u32> = const { std::cell::Cell::new(0) });
+
+/// What took long (`long-animation-frame`, `longtask`): which script, called by whom, written where. And after a `ResizeObserver` the
+/// promise jobs still wait for the end of the script.
+#[test]
+fn what_takes_long() {
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "http://exemplu.ro/".into();
+        tree.world.now_ms = Some(ticking);
+        tree.world.styled = true;
+        tree.world.laid = true;
+        tree.open("<body><p id=a style='width: 10px'>x</p><script>
+const busy = (ms) => { const to = performance.now() + ms; while (performance.now() < to); };
+let seen = 0;
+new PerformanceObserver((l) => { for (const e of l.getEntries()) {
+  if (e.entryType === 'longtask') { console.log('task', e.name, e.attribution[0].containerType, e.duration >= 80); continue; }
+  console.log('frame', e.duration >= 80, e.renderStart > 0, e.blockingDuration > 25, e.scripts.map((s) => [s.invokerType, s.invoker, s.sourceFunctionName, s.sourceLine, s.windowAttribution, s.window === window].join(' ')).join());
+} }).observe({ entryTypes: ['longtask', 'long-animation-frame'] });
+setTimeout(function heavy() { busy(90); }, 200);
+setTimeout(() => requestAnimationFrame(function drawn() { a.style.width = '20px'; busy(90); }), 1000);
+setTimeout(() => {
+  new ResizeObserver((l, o) => { o.disconnect(); setTimeout(() => {
+    const out = [];
+    a.onclick = () => { Promise.resolve().then(() => out.push('job')); a.dispatchEvent(new Event('x')); out.push('after'); };
+    a.click(); out.push('end'); setTimeout(() => console.log(out.join()));
+  }, 50); }).observe(a);
+}, 2000);
+</script>");
+        let mut p = Page::new(tree, Limits { max_steps: 200_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        p.painted(true);
+        for _ in 0..3000 {
+            pass(4);
+            p.run_timer();
+        }
+        let mut l = lines(&mut p);
+        l.sort();
+        assert_eq!(l, [
+            "after,end,job",
+            "frame true false true user-callback TimerHandler:setTimeout heavy 8 self true",
+            "frame true true true user-callback FrameRequestCallback drawn 9 self true",
+            "task self window true",
+            "task self window true",
+        ]);
+    });
+}

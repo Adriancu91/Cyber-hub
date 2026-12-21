@@ -315,21 +315,26 @@ member(Range, {
 // ---- the observers: looked at after the callbacks of `requestAnimationFrame`, when the page is drawn
 
 const layoutWatchers = new Set();
-let layoutTimer = 0;
+let layoutTimer = 0, lookDue = 0;
 /** The next look comes with the frame that is drawn next. */
-function lookSoon() {
+function lookSoon(when) {
   if (layoutWatchers.size === 0 || S(win).dead) return;
-  const now = hNow(), at = Math.round((Math.floor(now / 16) + 1) * 16) + 0.5, old = timers.get(layoutTimer);
+  const now = hNow(), at = when ?? Math.round((Math.floor(now / 16) + 1) * 16) + 0.5, old = timers.get(layoutTimer);
   if (old && old.at <= at) return;
   timers.delete(layoutTimer);
   const id = addTimer(lookAtLayout, at - now, false, []), t = timers.get(id);
   layoutTimer = id;
+  lookDue = at;
   if (t) { t.at = at; planTimer(at, t); }
 }
 function watchLayout(s) { layoutWatchers.add(s); lookSoon(); }
 let lookedAt = -1;
 function lookAtLayout() {
   layoutTimer = 0;
+  const began = hNow();
+  // (Late: the callbacks of the frame, late too, go first.)
+  if (began - lookDue > 4) for (const t of timers.values()) if (t.frame && t.at <= began && t.at > lookDue && !S(t.win).dead) { lookSoon(t.at + 0.5); return; }
+  if (X.slow.look === 0) X.slow.look = began;
   let changed = X.version !== lookedAt;
   // The sizes first: what their listeners change is looked at again, always deeper in the page.
   let depth = -1, left = false;
@@ -343,8 +348,7 @@ function lookAtLayout() {
       if (entries.length === 0) continue;
       changed = true;
       next = Math.min(next, least);
-      try { rApply(s.callback, s.self, [entries, s.self]); } catch (x) { reportException(x, homeOf(s.callback)); }
-      cleanUp();
+      callPage(s.callback, s.self, [entries, s.self], 'ResizeObserverCallback');
     }
     if (next === Infinity) break;
     depth = next;
@@ -353,12 +357,12 @@ function lookAtLayout() {
   const told = [...layoutWatchers].filter((s) => s.look).filter((s) => { s.look(); return s.queue.length > 0 && !s.told && (s.told = true); });
   if (told.length) {
     changed = true;
-    addTimer(() => { for (const s of told) { s.told = false; const q = s.queue.splice(0); if (q.length) { try { rApply(s.callback, s.self, [q, s.self]); } catch (x) { reportException(x, homeOf(s.callback)); } cleanUp(); } } }, 0, false, []);
+    addTimer(() => { for (const s of told) { s.told = false; const q = s.queue.splice(0); if (q.length) callPage(s.callback, s.self, [q, s.self], 'IntersectionObserverCallback'); } }, 0, false, []);
   }
   for (const s of [...layoutWatchers]) s.seen?.();
   lookedAt = X.version;
   // Nothing moves by itself: after a quiet look the next one can wait longer.
-  if (layoutWatchers.size && !layoutTimer) { if (changed) lookSoon(); else { let wait = 100; for (const s of layoutWatchers) if (s.due < wait) wait = Math.max(1, Math.ceil(s.due + 0.01)); layoutTimer = addTimer(lookAtLayout, wait, false, []); } }
+  if (layoutWatchers.size && !layoutTimer) { if (changed) lookSoon(); else { let wait = 100; for (const s of layoutWatchers) if (s.due < wait) wait = Math.max(1, Math.ceil(s.due + 0.01)); layoutTimer = addTimer(lookAtLayout, wait, false, []); lookDue = hNow() + wait; } }
 }
 const observerArg = (f) => { if (typeof f !== 'function') throw new TypeError('The callback is not a function'); return f; };
 const elementArg = (v) => { if (branded(v) && S(v).k === ELEMENT) return S(v); throw new TypeError('not an Element'); };
