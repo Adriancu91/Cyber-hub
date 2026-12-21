@@ -134,3 +134,4 @@ Adus la zi: 8 dec 2026, după ședința C-190. Data din paranteză e decizia de 
 - 2026-12-21 08:10 — Adrian: **DA, firmware-ul plăcii NVIDIA se pune și pe SSD-ul Kingston**, ca OS-ul pornit fără stick să poată folosi placa.
 
 - 2026-12-21 08:31 — Adrian: **DA la 1.9** — antrenarea cu faza „pe bucăți” în OS pe placă (4 programe noi, pachetul S174 pe disc), cum o cere sesiunea OS.
+- 2026-12-21 11:56 · Adrian · DA: centrul schimbă `paznic-test.ps1` pe workstation ca să pornească doar de pe stick (varianta 1 din `integrare/cyber-universe/C-203_pornirea_de_pe_stick.md`).
