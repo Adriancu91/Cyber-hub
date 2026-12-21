@@ -65,7 +65,8 @@ class BroadcastChannel extends EventTarget {
     const s = S(this);
     if (!s.open) fail('InvalidStateError', 'The channel is closed');
     const data = structuredClone(message), origin = originText(S(document));
-    if (S(win).dead) return;
+    // (A worker that has closed itself says nothing more.)
+    if (S(win).dead || S(win).closing) return;
     X.channels = X.channels.filter((c) => c.open && !S(c.window).dead);
     for (const c of X.channels) if (c !== s && c.name === s.name && c.origin === s.origin && c.part === s.part) S(c.window).api.task(() => {
       const give = () => { if (c.open && !S(c.window).dead) S(c.window).api.broadcast(c, data, origin); };

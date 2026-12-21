@@ -10,13 +10,58 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Loturile sesiunii 38 (21 dec 2026), scrise înainte de cod
-- **Partea 125 — scriptul oprit și evenimentele.** Un script care rulează prea mult e oprit fără să strice restul: `catch` și `finally` ale paginii nu-l pot ține în viață, dar legătura își termină treaba (evenimentul merge la ceilalți ascultători, `X.depth` se întoarce la zero, promisiunile celorlalți rulează). Un script pornit de gazdă (`Page::run_script`) se socotește script, deci promisiunile nu mai rulează în mijlocul lui. Ținte: teste proprii noi, toate verzi; setul fix de viteză: evenimentele cu cel puțin 5 % sub începutul sesiunii, totalul nu mai mare.
-- **Partea 126 — `<template for>`** (conținut care vine mai târziu în pagină și se așază singur la locul lui, fără JavaScript; e în standardul HTML): `html/semantics/scripting-1/the-template-element/template-for` de la 7 / 60 la cel puțin 45 / 60.
-- **Partea 127 — nodurile:** `dom/nodes` (azi, la început: 374 / 419) cel puțin 386 / 419: atributele din instrucțiuni (`<?nume a="b"?>`), listele de noduri mai repezi, mutările cu `moveBefore`. `html/dom` (la început 206 / 244): cel puțin 209.
-- **Partea 128 — ferestrele:** `html/browsers` (la început 618 / 784): cel puțin 640. Întâi obiectul `window` (numerele cadrelor, prototipul care nu se schimbă), paginile făcute dintr-o poză sau dintr-un text simplu, `pageswap`, `document.open` la plecare, `name` / `opener` / `parent` după ce un cadru a dispărut.
+## Ultima măsurătoare (21 dec 2026, sesiunea 38)
+Loturile și țintele, scrise înainte de cod:
+- **Partea 125, scriptul oprit și evenimentele:** un script care rulează prea mult e oprit fără să strice restul paginii (teste proprii noi, verzi); evenimentele cu cel puțin 5 % sub începutul sesiunii, totalul nu mai mare. **Atinsă:** evenimentele −28 %, totalul −10 %.
+- **Partea 126, `<template for>`** (conținut care vine mai târziu în pagină și se așază singur la locul lui, fără JavaScript): `the-template-element/template-for` de la 7 / 60 la cel puțin 45 / 60. **Atinsă: 51 / 60.**
+- **Partea 127, nodurile:** `dom/nodes` cel puțin 386 / 419, `html/dom` cel puțin 209 / 244. **Atinsă: 391 / 419 și 209 / 244.**
+- **Partea 128, ferestrele:** `html/browsers` cel puțin 640 / 784. **Atinsă: 650 / 784.**
 
-## Ultima măsurătoare (21 dec 2026, sesiunea 37)
+Cu serverul WPT, doar local, în cloud. 0 căderi ale motorului. „Început” = programul de la începutul sesiunii, rulat azi (unde scrie „s. 37” sau „s. 36”, cifra de atunci); „acum” = programul de la sfârșit sau, unde scrie „p.”, cel de pe parcursul sesiunii.
+
+| Ce | Început de sesiune | Acum |
+|---|---|---|
+| `the-template-element/template-for` | 7 / 60 = 11,7 % | **51 / 60 = 85,0 %** |
+| `html/browsers` | 618 / 784 = 78,8 % | **650 / 784 = 82,9 %** |
+| `dom/nodes` | 374 / 419 = 89,3 % | **391 / 419 = 93,3 %** |
+| `html/dom` | 206 / 244 = 84,4 % | **209 / 244 = 85,7 %** |
+| `html/semantics/scripting-1` întreg | 470 / 560 = 83,9 % (s. 37) | **516 / 560 = 92,1 %** (p.) |
+| `custom-elements` | 167 / 222 (s. 36) | **168 / 222** |
+| `domparsing` | 86 / 98 (17 dec) | 87 / 98 (p.) |
+| `html/webappapis` | — | 322 / 346 = 93,1 % |
+| `dom/events`, `webmessaging`, `webstorage` | 140 / 182, 134 / 140, 54 / 54 (sesiunile dinainte) | 140 / 182, 134 / 140, 54 / 54 |
+| `shadow-dom`, `sanitizer-api` | 210 / 351, 45 / 49 (sesiunile dinainte) | 209, 44 (p.): cele 5 din `sanitizer-api` pică azi și cu programul de la început, iar fișierul în plus din `shadow-dom` a depășit timpul și trece rulat singur |
+
+„—” = nu l-am măsurat azi cu programul de la început.
+
+**Căutarea scăderilor.** Fișierele picate acum au fost puse lângă cele picate cu programul de la început (cele din dosarele măsurate doar o dată au fost rulate din nou cu el). Două pierderi adevărate, reparate: un `<legend>` nou nu mai schimba starea unui câmp propriu (`form-disabled-legend.html`), iar un worker închis mai putea trimite un mesaj (`broadcastchannel/workers.html`). Restul trec rulate singure, cu amândouă programele: `window-open-popup-behavior.html` și `window-open-windowfeatures-values.html` (8–9 s fiecare; depășesc timpul când merg și altele alături; în cifra de sus sunt numărate ca picate), `ElementInternals-target-element-is-held-strongly.html`, `document-write/module-dynamic-import.html`.
+
+**Nemăsurate cu programul final:** `html/syntax`, `shadow-dom`, `domparsing`, `sanitizer-api`, `the-iframe-element` (rulate cu o oră înainte de sfârșit), `fetch`, `workers`, `svg`, `html/semantics/forms`, `html/editing`, `selection`, `streams`, `content-security-policy`, `web-animations`.
+
+**Paginile standardului n-au putut fi deschise din sesiune** (cererea de acces a rămas fără răspuns): `<template for>` e scris după testele WPT, care îl dau ca parte din standardul HTML. Dacă textul spune altceva într-un colț pe care testele nu-l ating, nu știm încă.
+
+**Teste care nu pot trece, din câte vedem:** `template-for-multiple-cases.html` cere într-un loc un cuvânt care nu e nicăieri în pagina lui; `template-for-only-html-001.html` cere un fișier care lipsește de lângă el; cinci cer ca un cadru gol scos din pagină să audă `pagehide`, iar un alt test, din `dom/nodes`, cere exact invers (am rămas la acesta); cele șase `NodeList-static-length-*` fac vreo 130 de milioane de pași și cer un motor care traduce codul în instrucțiuni de procesor.
+
+**Viteza paginii** (`examples/viteza.rs`), varianta veche și cea nouă pe rând, cu mașina liberă, cea mai bună din patru: 1 593 ms înainte, **1 434 ms acum (−10 %)**.
+
+| Script | Început | Acum |
+|---|---|---|
+| 01 elemente noi | 222 | 217 |
+| 02 evenimente | 254 | **183 (−28 %)** |
+| 03 clicuri | 183 | 157 |
+| 04 atribute, clase, stil | 376 | 372 |
+| 05 mers prin arbore | 130 | 101 |
+| 06 bucăți de HTML | 82 | 68 |
+| 07 tabel de 1 000 de rânduri | 255 | 250 |
+| 08 așteptări și observatori | 91 | 85 |
+
+De unde vine: buclele simple ale motorului se opreau la aproape fiecare a treia instrucțiune (începutul unui bloc, `typeof`, o condiție pe un obiect), iar fiecare eveniment întreba de fereastră la fiecare treaptă. O listă de noduri citită într-o buclă (`lista[i]`, `lista.length`): 2 270 → 170 ns pe pas. Ce credeam ieri că încetinește evenimentele (măsurarea scripturilor) nu era cauza.
+
+**Greșeli vechi găsite și reparate:** `<body onload="…">` scris după ce pagina a început fără el nu pornea niciodată; după un script oprit, promisiunile rămâneau pe loc; promisiunile unui script dat de gazdă rulau în mijlocul lui; mesajele (`BroadcastChannel`) și schimbările din `localStorage` trimise de o pagină pe cale să se închidă se pierdeau; un element propriu făcut cu `innerHTML` într-o bucată care nu e încă în pagină rămânea neînsuflețit până la punerea în pagină; un câmp propriu nu afla că un `<legend>` nou l-a scos din starea de dinainte.
+
+**De unde pot veni loturile următoare:** istoria și navigările care se suprapun (`html/browsers`); paginile care își spun același nume (`document.domain`); focusul care trebuie să plece dintr-o parte devenită `inert`; elementele proprii făcute chiar de analizor (`custom-elements/parser`); `<template src>`, dacă ajunge în standard.
+
+## Măsurătoarea dinainte (21 dec 2026, sesiunea 37)
 Loturile și țintele, scrise înainte de cod: partea 122, `long-animation-frame` cel puțin 30 / 55 și `longtask-timing` 15 / 22; partea 123, `selection` cel puțin 100 / 132; partea 124, `fetch` cel puțin 352 / 521. **Toate atinse**, afară de viteză: partea 122 cerea sub +3 %, iar totalul a ieșit cu 4–5 % mai mare (mai jos).
 
 Cu serverul WPT, doar local, în cloud. 0 căderi ale motorului. „Început” = programul de la începutul sesiunii, rulat azi; „acum” = programul de la sfârșit, fără o ultimă reparație: o poză din `srcset` arătată la altă mărime nu se mai cere din nou (doar `76-poze.js`; după ea s-au rulat din nou `the-img-element`, testele proprii și cele două fișiere din `fetch` pe care le atinge).

@@ -1221,7 +1221,7 @@ member(HTMLTemplateElement, {
     return c;
   },
 });
-reflect(HTMLTemplateElement, 'shadowRootDelegatesFocus? shadowRootClonable? shadowRootSerializable?');
+reflect(HTMLTemplateElement, 'shadowRootDelegatesFocus? shadowRootClonable? shadowRootSerializable? htmlFor=for');
 member(HTMLTemplateElement, {
   get shadowRootMode() { const v = lower(hAttr(E(this).id, 'shadowrootmode') ?? ''); return v === 'open' || v === 'closed' ? v : ''; },
   set shadowRootMode(v) { changeAttr(E(this), null, null, 'shadowrootmode', str(v)); },
