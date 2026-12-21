@@ -55,3 +55,4 @@ Istoria până la 8 dec 2026: `arhiva/2026-12-08/laborator-tuf/raport.md`.
 - 2026-12-21 09:45 — C-202 / P6-567: semnul secret în releu (`--semn`, `proba-releu.py` 34 / 34, `proba-punte.py` 48 / 48); cheia, semnul și adresele pe TUF în `~/releu/` (600); serviciul cu puntea scris, nerepornit (aștept „da”-ul lui Adrian). Candidatul `02b8f7a` 11 / 11, `cand-787a` în urcare.
 - 2026-12-21 10:30 — C-202: releul de pe TUF repornit cu puntea și semnul („da” Adrian, 10:26); drumul public probat (401 + metadatele, `/os` fără semn 404, acordul doar în tailnet). Fișierele pentru OS în `~/releu/pentru-os/` (pe TUF, 600), de pus după un OS cu P6-567.
 - 2026-12-21 11:00 — C-202: proba împreună pe `f3a70576` (P6-567) cu semnul în `telecomanda.releu`, forma de pe TUF: **28 / 28**.
+- 2026-12-21 12:10 — C-202: `cand-795a` (`35355c1`) conține puntea și semnul (P6-567); Adrian poate lega conectorul cu el.
