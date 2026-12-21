@@ -1,1 +1,1 @@
-ocupat · început 2026-12-21 06:21 · sarcina: N3b, B6 partea 122 — long-animation-frame (0 / 55), apoi dosarele nemăsurate · estimat gata: 09:10
+liber · terminat 2026-12-21 09:18 · următorul pas: N3b, B6 — evenimentele mai repezi (+6 % azi), scriptul oprit care lasă `X.depth` peste zero, apoi dosarele nemăsurate (dom/nodes, html/browsers, html/dom)

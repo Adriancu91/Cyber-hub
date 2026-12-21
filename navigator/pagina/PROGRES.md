@@ -23,7 +23,7 @@ Cu serverul WPT, doar local, în cloud. 0 căderi ale motorului. „Început” 
 | `fetch` | 338 / 521 = 64,9 % | **356 / 521 = 68,3 %** |
 | `html/editing` | 121 / 142 = 85,2 % | **123 / 142 = 86,6 %** |
 | `performance-timeline` | 29 / 53 | **30 / 53** |
-| `the-img-element`, `xhr`, `storage-access-api` | 85 / 130, 289 / 334, — | **87 / 130**, **290 / 334**, 38 / 42 |
+| `the-img-element`, `xhr`, `storage-access-api` | 85 / 130, 289 / 334, 38 / 42 | **87 / 130**, **290 / 334**, **39 / 42** |
 | `html/semantics/forms`, `html/semantics/scripting-1`, `media-elements` | 442 / 533, 470 / 560, 293 / 322 | la fel |
 | `css/css-view-transitions`, `streams`, `workers`, `user-timing` | 56 / 183, 81 / 87, 235 / 279, 34 / 36 | la fel |
 | `shadow-dom`, `event-timing`, `uievents`, `scheduler`, `resize-observer` | 210 / 351, 68 / 74, 63 / 70, 32 / 39, 25 / 37 | la fel ca număr |
