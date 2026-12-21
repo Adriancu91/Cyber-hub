@@ -232,13 +232,17 @@ function offsetParentOf(s) {
 }
 function offsetOf(s, i) {
   styleMoves(docState(s));
-  const r = hRects(s.id), d = docState(s);
+  const d = docState(s), r = hRects(s.id).slice(0, 4);
   if (r.length === 0 || s === bodyState(d)) return 0;
+  // (Where the layout put it: a `transform` does not move it here.)
+  const laid = laidAt(s);
+  if (laid !== null) { r[0] = laid[0]; r[1] = laid[1]; }
   const p = offsetParentOf(s), page = () => hScroll(alive_(d) ? S(d.view).api.pageKey() : null)[i];
   if (p === null) return Math.round(hStyle(s.id, 'position') === 'fixed' ? r[i] : r[i] + page());
   // (From a `body` that stands where it should, it is counted from the page.)
   if (p === bodyState(d) && ['', 'static'].includes(hStyle(p.id, 'position') ?? '')) return Math.round(r[i] + page());
-  const q = hRects(p.id);
+  const q = hRects(p.id).slice(0, 4), laidUp = q.length === 0 ? null : laidAt(p);
+  if (laidUp !== null) { q[0] = laidUp[0]; q[1] = laidUp[1]; }
   return Math.round(r[i] - (q[i] ?? 0) - (inLine(p) ? 0 : pxOfStyle(p, i === 0 ? 'border-left-width' : 'border-top-width')) + (scrollsInside(p) ? hScroll(p.id)[i] : 0));
 }
 member(HTMLElement, {
@@ -263,7 +267,7 @@ member(HTMLElement, {
     return position === 'fixed' ? null : d.self.scrollingElement;
   },
 });
-member(G.HTMLImageElement, { get x() { const s = E(this); return Math.round((hRects(s.id)[0] ?? 0) + hScroll(pageKey())[0]); }, get y() { const s = E(this); return Math.round((hRects(s.id)[1] ?? 0) + hScroll(pageKey())[1]); } });
+member(G.HTMLImageElement, { get x() { const s = E(this); return Math.round((laidAt(s)?.[0] ?? hRects(s.id)[0] ?? 0) + hScroll(pageKey())[0]); }, get y() { const s = E(this); return Math.round((laidAt(s)?.[1] ?? hRects(s.id)[1] ?? 0) + hScroll(pageKey())[1]); } });
 member(Document, { get scrollingElement() { const d = D(this); if (!hQuirks(d.id)) return this.documentElement; const b = bodyState(d), root = rootState_(d); return b === null || (laidOut() && scrollable(b) && root !== null && scrollable(root)) ? null : b.self; } });
 
 // ---- rectangles of a range

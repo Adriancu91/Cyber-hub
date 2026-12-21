@@ -10,7 +10,32 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (20 dec 2026, sesiunea 35)
+## Ultima măsurătoare (21 dec 2026, sesiunea 36)
+Cu serverul WPT, doar local, în cloud. 0 căderi ale motorului. „Început” = programul de la începutul sesiunii (o copie a lui, construită separat, rulată azi); „acum” = programul de la sfârșit sau, unde scrie „p.”, cel de după părțile 119–120 (partea 121 schimbă doar `offsetTop` / `offsetLeft` / `img.x` / `img.y` pentru cutiile cu `transform`).
+
+| Ce | Început de sesiune | Acum |
+|---|---|---|
+| `css/cssom-view` | 140 / 240 = 58,3 % | **151 / 240 = 62,9 %** |
+| din el, `cssom-geometryutils-*` și `cssom-getBoxQuads-*` | 0 / 15 | **10 / 15** |
+| `css/css-pseudo` | 13 / 64 = 20,3 % | **17 / 64 = 26,6 %** |
+| `css/css-transforms` | 31 / 112 = 27,7 % | **33 / 112 = 29,5 %** |
+| `uievents`, `svg` | 62 / 70, 757 / 827 (sesiunea 35) | **63 / 70**, **758 / 827** |
+| `scroll-animations`, `web-animations` | 67 / 233, 114 / 144 | la fel |
+| `intersection-observer`, `css/cssom` | 135 / 164, 195 / 276 (sesiunea 35) | 134, 194: câte un fișier care pică și trece pe rând și la programul de la început (`target-in-different-window.html`, `HTMLLinkElement-load-event-002.html`) |
+| `dom/nodes`, `html/dom`, `dom/events` (nemăsurate cu programul final de ieri) | 375 / 419, 206 / 244, 140 / 182 | la fel (p.) |
+| `shadow-dom`, `custom-elements`, `html/editing`, `html/browsers` (la fel) | 198 / 351, 164 / 222, 121 / 142, 617 / 784 (sesiunea 34) | **210 / 351**, **167 / 222**, **122 / 142**, **620 / 784** (p.; o parte a câștigului e din sesiunea 35) |
+
+**Căutarea scăderilor.** Pentru fiecare dosar de mai sus, fișierele picate acum au fost puse lângă cele picate la programul de la început. Singurul pierdut adevărat, `scroll-animations/view-timelines/intermediate-transform.html`, venea din arborele de probă, care acum mută și cu `translate`: legătura lua locul unei cutii pentru derulare din dreptunghiul de după `transform`; reparat (`unmovedBox`), trece. Cele două de mai sus trec rulate singure.
+
+**Arborele de probă, schimbat azi:** așază rotirile, măririle, înclinările și `transform-origin` (înainte doar mutările) și spune dreptunghiul din jurul cutiei rotite; `width` / `height` sunt cele dinainte de rotire; marginile `auto` se spun cu mărimea la care au ajuns. Câștigurile de la `css/css-transforms` și o parte de la `cssom-geometryutils-*` vin de aici; în navigator le dă `web/`. Rulatorul și numărul de fișiere nu s-au schimbat.
+
+Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, de câte trei ori, cea mai bună: 1 497 ms înainte, 1 495 ms acum. Motorul nu s-a schimbat; test262 măsurat întreg: 48 954 / 48 974.
+
+**Nemăsurate cu programul final:** `fetch`, `content-security-policy`, `selection`, `the-img-element`, `css/css-view-transitions`, `streams`, `workers`, `html/semantics`.
+
+**De unde pot veni loturile următoare:** `long-animation-frame` (0 / 55: lipsește cu totul, îl folosesc site-urile mari ca să-și măsoare încetinelile); casetele pseudo-elementelor de la gazdă (`Pagina::pseudo_rects`), apoi `event.pseudoTarget` la apăsare; restul lui `scroll-animations`.
+
+## Măsurătoarea dinainte (20 dec 2026, sesiunea 35)
 Cu serverul WPT, doar local, în cloud. 0 căderi ale motorului. „Început” = programul de la începutul sesiunii; „acum” = programul de la sfârșit sau, unde scrie „p.”, cel de pe parcursul sesiunii.
 
 | Ce | Început de sesiune | Acum |
@@ -33,42 +58,8 @@ Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, de
 
 **De unde pot veni loturile următoare:** restul lui `scroll-animations` (cum se scriu înapoi proprietățile, cadrele numite, `sticky`); `css/css-pseudo` (51 picate; Chromium are deja `CSSPseudoElement`); textul SVG pe verticală și de la dreapta la stânga; formele SVG din alt fișier.
 
-## Măsurătoarea dinainte (20 dec 2026, sesiunea 34)
-Cu serverul WPT, doar local, în cloud (`tools/SERVER_WPT.md`). 0 căderi ale motorului. „Început” = programul de la începutul sesiunii, măsurat azi; „acum” = programul de la sfârșit sau, unde scrie „p.”, cel de pe parcursul sesiunii (după el s-au schimbat lucruri care nu ating dosarul).
-
-| Ce | Început de sesiune | Acum |
-|---|---|---|
-| `css/selectors` | 345 / 479 = 72,0 % | **468 / 479 = 97,7 %** |
-| `pointerevents`, cu variante | 100 / 188 = 53,2 % | **122 / 188 = 64,9 %** |
-| `html/editing` | 101 / 142 = 71,1 % | **121 / 142 = 85,2 %** (p.) |
-| `css/css-shadow` | 44 / 95 | **55 / 95 = 57,9 %** |
-| `css/cssom` | 188 / 276 = 68,1 % | **193 / 276 = 69,9 %** |
-| `css/css-syntax`, `css/css-nesting`, `css/css-pseudo`, `css/css-view-transitions`, `css/css-conditional` | 30 / 46, 10 / 24, 12 / 64, 53 / 183, 22 / 242 | **34**, **12**, **13**, **56**, **24** (p.) |
-| `html/semantics/popovers` | 63 / 89 = 70,8 % | **67 / 89 = 75,3 %** (p.) |
-| `uievents`, `touch-events` | 59 / 70, 8 / 14 | **62 / 70**, **10 / 14** (p.) |
-| `html/semantics/forms` | 443 / 533 = 83,1 % | 442 / 533; cel pierdut trece rulat singur |
-| `html/browsers` | 622 / 784 (sesiunea 33) | 617 / 784 = 78,7 %; vezi mai jos |
-| `fetch` | 338 / 521 (sesiunea 33) | 338 / 521 = 64,9 % |
-| `dom/nodes` | 373 / 419 = 89,0 % | 375 / 419 = 89,5 % |
-| `shadow-dom` | 198 / 351 = 56,4 % | 198 / 351 = 56,4 % + 1 reparat după măsurătoare |
-| `custom-elements`, `html/dom`, `dom/events`, `html/semantics/interactive-elements` | 164 / 222, 205 / 244, 140 / 182, 76 / 105 | 164, 206, 140, 77 (p.) |
-| `content-security-policy` | 763 / 931 = 82,0 % | 763 / 931 = 82,0 % |
-| `streams`, `workers` | 81 / 87 = 93,1 %, 235 / 279 = 84,2 % | nemăsurate cu programul final |
-| `selection` | 86 / 132 = 65,2 % | 85 / 132 (p.; vezi mai jos) |
-
-**Căutarea scăderilor.** Dosarele nemăsurate de ieri (`content-security-policy`, `streams`, `workers`) sunt unde erau. Pierdut cu știință: un singur fișier, `selection/modify-line-flex-row.tentative.html` (cere două rânduri goale unde Chromium pune unul; am întrebat Chromium și am făcut ca el). `html/browsers`: cele 167 de fișiere picate au fost rulate și cu programul de la început; două treceau acolo: unul era o greșeală de azi (`:target` la un element mutat în alt document), reparată, celălalt trece rulat singur. Alte trei au picat în măsurătoarea pe dosar și trec rulate singure (`multipart-formdata.window.js`, `gethtml.html`, `Document-createElement-namespace.html`): țin de cât de ocupată e mașina.
-
-**Motorul care își curăță memoria la fiecare câțiva pași** (sesiunea 33; o copie de probă, nu stă în hub: curăță la fiecare N pași, nu dă niciodată același loc de două ori și se oprește la orice folosire a ceva șters): test262 întreg, curățat la fiecare 89 de pași: 48 954 / 48 974, niciun obiect șters prea devreme; testele proprii ale paginii, la fiecare 397 și 1 013 pași: trec toate, afară de cel care măsoară memoria (aici memoria crește, prin felul probei). Ce a găsit: cele două greșeli reparate la partea 108.
-
-**Nemăsurate cu programul final:** `streams`, `workers` (măsurate la început de sesiune), `svg`, `web-animations`, `html/canvas`, `webaudio`, `trusted-types`, `service-workers`, `IndexedDB`. Data viitoare întâi: `web-animations` și `svg`.
-
-**De unde pot veni loturile următoare:** `css/css-pseudo` (51 picate) și `css/css-shadow/part`; `html/interaction` (120 picate: focusul, Tab, `inert`); derularea cu degetul și două degete deodată, împreună cu `web/`; `selection` (47 picate); ce a rămas la listele desenate de pagină; `ScrollTimeline`; `resource-timing` 84 / 155, `long-animation-frame` 0 / 55.
-
-**Memoria împărțită între fire, lăsată cu știință pe dinafară:** dacă am spune „da” la ea, jocurile și-ar alege varianta cu mai multe fire, iar la noi un worker rulează pe rând cu pagina, deci s-ar bloca. Azi aleg varianta simplă, care merge. De aceea `crossOriginIsolated` rămâne „nu” și când pagina îndeplinește condițiile.
-
-Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, de câte șapte ori, cea mai bună: 1 511 ms înainte, 1 525 ms acum (+1 %, în marja mașinii). Motorul nu s-a schimbat.
-
 ### De știut despre cifre
+- **Arborele de probă, schimbat pe 21 dec (sesiunea 36):** casetele rotite, mărite și înclinate (`transform`, `translate`, `rotate`, `scale`, `transform-origin`) se așază; `width` / `height` din stil sunt cele dinainte de rotire; marginile `auto` se spun cu mărimea folosită. Rulatorul și numărul de fișiere nu s-au schimbat.
 - **Rulatorul și arborele de probă, schimbate pe 20 dec (sesiunea 34):** rulatorul se uită din nou ce e sub mouse la fiecare apăsare și după fiecare desen (cum cere `README.md` de la gazdă), intră în cadre și în umbre, ține minte unde a rămas mouse-ul între două șiruri de gesturi, deosebește degetele între ele și creionul de mouse; `VARIANTS=1` (nou, oprit din fabrică) rulează un fișier cu fiecare variantă cerută de el. Arborele de probă știe proprietatea `outline`, spațiile de nume din foile de stil, `:host` în selectori compuși și marginile din fabrică ale paragrafelor și titlurilor; de aici vin cele 33 de fișiere `focus-visible*`. Câștigul de la `html/editing` (+20, aproape tot la trasul cu mouse-ul între cadre) vine din rulator: legătura știa deja, mouse-ul de probă nu intra în cadre. În navigator, pe acestea le dă `web/`. Numărul de fișiere nu s-a schimbat.
 - **Arborele de probă, schimbat pe 20 dec (sesiunea 33):** spune că știe `::picker(select)` și așază rândurile unei liste deschise sub butonul ei; `appearance` are valoarea de la început din standard. Fără asta, testele listelor desenate de pagină nu puteau porni. În navigator, listele rămân ale gazdei până le desenează `web/`. Rulatorul și numărul de fișiere nu s-au schimbat.
 - **Rulatorul, schimbat pe 20 dec (sesiunea 32):** când un test scrie într-un câmp în care nu era nimeni, locul de scris e la sfârșitul textului, cum cere WebDriver (înainte era tot acolo, dar dintr-o greșeală a legăturii, care acum îl ține la început, ca celelalte navigatoare); are o voce de probă pentru `speech-api`. Numărul de fișiere nu s-a schimbat.
@@ -228,9 +219,9 @@ Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, de
 | 2026-12-20 | B6, partea 116 (focusul și tastele: `html/interaction`) | **86 / 206 = 41,7 %**. Cele mai multe picate (104) sunt despre `focusgroup`: un atribut nou cu care un site spune „umblă cu săgețile prin butoanele astea” (bare de unelte, file, meniuri, tabele). Ținta, scrisă înainte de cod: cel puțin **165 / 206** (80 %), fără scăderi la `html/semantics/interactive-elements` și `html/semantics/popovers` | gata, ținta depășită: 86 → **189 / 206 (91,7 %)**. `focusgroup` e încă provizoriu (Chromium 158, cel de aici, nu îl are), deci câștigul pentru om vine când îl vor folosi site-urile. Tot aici: Tab sare peste ce e ascuns într-un desen, ține seamă de `reading-flow`, `<video controls>` poate avea focusul. Rămase: `focusreset` (propunere), alegerea locului de unde pleacă Tab după o mutare |
 | 2026-12-20 | B6, partea 117 (animațiile din scripturi: `web-animations`) | **94 / 144 = 65,3 %**. Ținta, scrisă înainte de cod: cel puțin **112 / 144** (78 %), fără scăderi la `css/css-transitions` | gata, ținta depășită: 94 → **114 / 144 (79,2 %)**. Greșeli adevărate, reparate: o animație întoarsă din drum în timpul întârzierii nu se mai termina niciodată (promisiunea `finished` aștepta la nesfârșit); `commitStyles()` după sfârșit nu scria nimic; `opacity: inherit` / `var()` în cadre erau aruncate; adresele din `url(…)` se amestecau ca numere; `margin-inline-start` și celelalte laturi logice nu se potriveau cu cele obișnuite; `getAnimations()` nu vedea animațiile făcute din altă fereastră. Rămase: declanșatoarele (`EventTrigger`, propunere), `flow-start` în loc de `flex-start` (cerut de teste, Chromium nu îl face) |
 | 2026-12-20 | B6, partea 118 (animațiile care merg cu derularea: `ScrollTimeline`, `ViewTimeline`) | pe multe site-uri noi bucățile paginii se mișcă pe măsură ce omul derulează. Dosarul `scroll-animations`, măsurat prima dată: **14 / 233 = 6,0 %**: clasele lipsesc cu totul. Partea aceasta: doar ce fac scripturile (`new ScrollTimeline`, `new ViewTimeline`, timpii în procente), nu și `animation-timeline` din foile de stil. Ținta, scrisă înainte de cod: cel puțin **40 / 233**, fără scăderi la `web-animations` | gata, ținta depășită: 14 → **67 / 233 (28,8 %)**. Au intrat și cele din foile de stil (`animation-timeline`, `animation-range`, `view-timeline`, `timeline-scope`): înainte, `CSS.supports` spunea deja „da”, dar animația mergea cu timpul, nu cu derularea. Cât nu derulează nimeni, nu rulează nimic. Rămase: scrierea canonică a acestor proprietăți, cadrele cu locuri numite (`entry 0%`), elementele lipite (`sticky`), declanșatoarele |
-| 2026-12-21 | B6, partea 119 (unde e o cutie, cu colțurile ei: `getBoxQuads`, `convertPointFromNode`, `convertRectFromNode`, `convertQuadFromNode`) | hărțile, editoarele de desen și bibliotecile de trage-și-lasă cer colțurile adevărate ale unei cutii (și când e rotită) sau mută un punct dintr-un element în altul. Lipsesc cu totul. Dosarul `css/cssom-view`, fișierele `cssom-geometryutils-*` și `cssom-getBoxQuads-*`: 15 fișiere, **0 / 15** azi. Ținta, scrisă înainte de cod: cel puțin **6 / 15**, fără scăderi la `css/cssom-view` (rotirile nu le poate așeza arborele nostru de probă, deci o parte nu se poate măsura aici) | în lucru |
-| 2026-12-21 | B6, partea 120 (pseudo-elementele ca obiecte: `element.pseudo("::before")`, `CSSPseudoElement`, `event.pseudoTarget`) | un site află pe ce bucată desenată din stil (`::before`, `::after`, `::marker`, `::backdrop`) a apăsat omul. Dosarul `css/css-pseudo`, măsurat azi cu programul de la început: **13 / 64 = 20,3 %**; 20 de fișiere pică doar pentru că `pseudo()` lipsește. Ținta, scrisă înainte de cod: cel puțin **20 / 64**, fără scăderi la `dom/events` și `css/cssom-view` | în lucru |
-| 2026-12-21 | B6, partea 121 (`offsetTop` / `offsetLeft` și `img.x` / `img.y` fără mutările din `transform`) | standardul cere locul din așezare, fără `transform`; legătura îl lua din dreptunghiul de după `transform`, deci o pagină care mișcă o cutie cu `translate` (meniuri care alunecă, carusele) își vedea elementele mutate de două ori. Ținta, scrisă înainte de cod: `css/cssom-view/HTMLImageElement-x-and-y-ignore-transforms.html` trece, fără scăderi la `css/cssom-view` | în lucru |
+| 2026-12-21 | B6, partea 119 (unde e o cutie, cu colțurile ei: `getBoxQuads`, `convertPointFromNode`, `convertRectFromNode`, `convertQuadFromNode`) | hărțile, editoarele de desen și bibliotecile de trage-și-lasă cer colțurile adevărate ale unei cutii (și când e rotită) sau mută un punct dintr-un element în altul. Lipsesc cu totul. Dosarul `css/cssom-view`, fișierele `cssom-geometryutils-*` și `cssom-getBoxQuads-*`: 15 fișiere, **0 / 15** azi. Ținta, scrisă înainte de cod: cel puțin **6 / 15**, fără scăderi la `css/cssom-view` (rotirile nu le poate așeza arborele nostru de probă, deci o parte nu se poate măsura aici) | gata, ținta depășită: 0 → **10 / 15**; `css/cssom-view` 140 → **151 / 240**, nimic pierdut. Pe drum, greșeli vechi reparate: `offsetWidth` / `clientWidth` creșteau când cutia era rotită; o cutie dintr-un arbore din umbră nu vedea rotirea gazdei; rotirea și mărirea unui element HTML se socoteau de două ori. Rămase: cadrele altor site-uri (`SecurityError` pe drumul A–B–A), coloanele (`multicol`), marginile `auto` în `flex`, MathML |
+| 2026-12-21 | B6, partea 120 (pseudo-elementele ca obiecte: `element.pseudo("::before")`, `CSSPseudoElement`, `event.pseudoTarget`) | un site află pe ce bucată desenată din stil (`::before`, `::after`, `::marker`, `::backdrop`) a apăsat omul. Dosarul `css/css-pseudo`, măsurat azi cu programul de la început: **13 / 64 = 20,3 %**; 20 de fișiere pică doar pentru că `pseudo()` lipsește. Ținta, scrisă înainte de cod: cel puțin **20 / 64**, fără scăderi la `dom/events` și `css/cssom-view` | ținta **neatinsă**: 13 → **17 / 64** (plus `uievents/ui_event_pseudo_target.html`). Obiectele merg (aceleași la fiecare cerere, cu arborele unei treceri între pagini), dar 11 fișiere cer casetele pseudo-elementelor și apăsarea pe ele, pe care le știe doar gazda: trăsătura `Pagina` are acum `pseudo_rects` (răspuns gol din fabrică), arborele de probă nu le așază. Selectorii nu i-am atins (cei 12 neprimiți de teste, ca `::before::after`, îi las cum i-am potrivit cu Chromium în sesiunea 34) |
+| 2026-12-21 | B6, partea 121 (`offsetTop` / `offsetLeft` și `img.x` / `img.y` fără mutările din `transform`) | standardul cere locul din așezare, fără `transform`; legătura îl lua din dreptunghiul de după `transform`, deci o pagină care mișcă o cutie cu `translate` (meniuri care alunecă, carusele) își vedea elementele mutate de două ori. Ținta, scrisă înainte de cod: `css/cssom-view/HTMLImageElement-x-and-y-ignore-transforms.html` trece, fără scăderi la `css/cssom-view` | gata, ținta atinsă: fișierul trece; `css/cssom-view` **151 / 240**, nimic pierdut. Tot aici, `ViewTimeline` nu mai ține seamă de `translate` între subiect și cutia care derulează |
 
 Lipsesc, știut: la WebGL, netezirea marginilor (`antialias`) și placa video (desenăm cu procesorul); la sunet, sunetul din jurul capului (HRTF) și microfonul; la filme, sursele din workeri, DRM (`MediaKeys`), înregistrarea (`MediaRecorder`), iar decodarea MP4 / WebM / MP3 / Ogg e a gazdei; din `WebAssembly` memoria împărțită între fire, obiectele cu curățare automată și modulele aduse cu `import`, din `ServiceWorker` pagina principală adusă de el (deci pornirea fără internet), `addRoutes` și notificările push, în criptare Ed448 / X448 și algoritmii propuși (ML-KEM, ML-DSA, SHA-3…), atributul `csp` al cadrelor, „worklet”-urile, `WebTransport`. Un worker rulează pe rând cu pagina, nu în paralel cu ea.
 

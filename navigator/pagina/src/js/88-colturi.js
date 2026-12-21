@@ -245,3 +245,55 @@ function pseudoPlace(s) {
 }
 // `event.pseudoTarget`: the pseudo-element that was hit, when the page engine says so; else null.
 oDefine(UIEvent.prototype, 'pseudoTarget', { ...oGetDesc({ get pseudoTarget() { return S(this).pseudoTarget ?? null; } }, 'pseudoTarget'), enumerable: true, configurable: true });
+
+// ---- where the layout put a box, without the moves of any `transform` (`offsetTop`, `offsetLeft`, `img.x`, `img.y`)
+
+const noBend = (v) => !v || v === 'none';
+const hasBend = (s) => !noBend(hStyle(s.id, 'transform')) || !noBend(hStyle(s.id, 'translate')) || !noBend(hStyle(s.id, 'rotate')) || !noBend(hStyle(s.id, 'scale'));
+const bendLength = (v, of) => (v.endsWith('%') ? (parseFloat(v) * of) / 100 : parseFloat(v) || 0);
+/** The flat matrix of the own `translate`, `rotate`, `scale` and `transform` of a box w × h, around its origin, from its corner. */
+function ownBend(s, w, h) {
+  const t = hStyle(s.id, 'transform'), tr = hStyle(s.id, 'translate'), sc = hStyle(s.id, 'scale'), ro = hStyle(s.id, 'rotate');
+  let m = SAME_MATRIX;
+  if (!noBend(tr)) { const [u, v = '0px'] = tr.trim().split(/\s+/); m = mulMatrix(m, [1, 0, 0, 1, bendLength(u, w), bendLength(v, h)]); }
+  if (!noBend(ro)) { const k = sixOf(`rotate(${ro})`); if (k !== null) m = mulMatrix(m, k); }
+  if (!noBend(sc)) { const q = sc.trim().split(/\s+/).map((v) => parseFloat(v) / (v.endsWith('%') ? 100 : 1)); m = mulMatrix(m, [q[0], 0, 0, q[1] ?? q[0], 0, 0]); }
+  if (!noBend(t)) {
+    for (const [, f, inner] of t.matchAll(/([a-zA-Z0-9]+)\(([^()]*)\)/g)) {
+      const k = lower(f), v = inner.split(',').map((x) => x.trim());
+      if (k === 'translate' || k === 'translate3d') m = mulMatrix(m, [1, 0, 0, 1, bendLength(v[0], w), bendLength(v[1] ?? '0px', h)]);
+      else if (k === 'translatex') m = mulMatrix(m, [1, 0, 0, 1, bendLength(v[0], w), 0]);
+      else if (k === 'translatey') m = mulMatrix(m, [1, 0, 0, 1, 0, bendLength(v[0], h)]);
+      else if (k === 'matrix' && v.length === 6) m = mulMatrix(m, v.map(Number));
+      else { const n = sixOf(`${f}(${inner})`); if (n !== null) m = mulMatrix(m, n); }
+    }
+  }
+  const o = (hStyle(s.id, 'transform-origin') ?? '').trim().split(/\s+/), ox = o[0] ? bendLength(o[0], w) : w / 2, oy = o[1] ? bendLength(o[1], h) : h / 2;
+  return mulMatrix(mulMatrix([1, 0, 0, 1, ox, oy], m), [1, 0, 0, 1, -ox, -oy]);
+}
+/** [x, y] of the border corner of a box in the top window, as if no `transform` moved it or the boxes around it; null = no box. */
+function layoutOrigin(s, depth = 0) {
+  const p = geoPlaceOf(s);
+  if (p === null || depth > 64) return null;
+  let around = null;
+  for (let x = shownParent(s); x !== null && (x.k === ELEMENT || x.host); x = shownParent(x)) if (x.k === ELEMENT && x.ns === HTML && hasBend(x)) { around = x; break; }
+  const own = s.ns === HTML && hasBend(s) ? ownBend(s, ...p.size) : null, at = [p.m[4], p.m[5]];
+  if (around === null && own === null) return at;
+  let local = at, base = [0, 0];
+  if (around !== null) {
+    const pa = geoPlaceOf(around), back = pa === null ? null : invertFlat(pa.m), b = back === null ? null : layoutOrigin(around, depth + 1);
+    if (b !== null) { local = throughFlat(back, ...at); base = b; }
+  }
+  return [base[0] + local[0] - (own?.[4] ?? 0), base[1] + local[1] - (own?.[5] ?? 0)];
+}
+/** The same in the window of its own document; null = no box or nothing moves it (then its rectangle says it). */
+function laidAt(s) {
+  if (!connected(s) || s.k !== ELEMENT) return null;
+  let moved = s.ns === HTML && hasBend(s);
+  for (let x = shownParent(s); !moved && x !== null && (x.k === ELEMENT || x.host); x = shownParent(x)) if (x.k === ELEMENT && x.ns === HTML && hasBend(x)) moved = true;
+  if (!moved) return null;
+  const o = layoutOrigin(s);
+  if (o === null) return null;
+  const [lx, ly] = liftOf(docState(s));
+  return [o[0] - lx, o[1] - ly];
+}

@@ -3504,7 +3504,11 @@ fn corners_of_boxes() {
             console.log(before === b.pseudo('::before'), before.type, before.parent === b, before.pseudo('::marker').selectorText, b.pseudo('::first-line'), before.getBoxQuads().length);
             const vt = document.documentElement.pseudo('::view-transition-new(x)');
             console.log(vt.parent.parent.selectorText, vt.parent.parent.parent.type, 'pseudoTarget' in new MouseEvent('click'));
-            try { b.convertPointFromNode({ x: 0, y: 0 }, document.createElement('div')); } catch (e) { console.log(e.name); }</script>");
+            try { b.convertPointFromNode({ x: 0, y: 0 }, document.createElement('div')); } catch (e) { console.log(e.name); }
+            const c = document.createElement('div'), d = c.appendChild(document.createElement('div'));
+            c.style.cssText = 'position: absolute; top: 100px; left: 7px'; d.style.cssText = 'margin-top: 9px; height: 5px'; document.body.append(c);
+            const was = [d.offsetTop, d.offsetLeft, c.offsetTop]; c.style.transform = 'translate(40px, 30px) rotate(10deg)'; d.style.translate = '3px 4px';
+            console.log(was.join(), [d.offsetTop, d.offsetLeft, c.offsetTop].join(), Math.round(d.getBoundingClientRect().top) !== was[0] + 100);</script>");
         let mut p = Page::new(tree, Limits { max_steps: 20_000_000, ..Limits::default() }).expect("the prelude runs");
         p.load();
         assert_eq!(lines(&mut p), [
@@ -3514,6 +3518,7 @@ fn corners_of_boxes() {
             "true ::before true ::marker null 0",
             "::view-transition-group(x) ::view-transition true",
             "NotFoundError",
+            "9,0,100 9,0,100 true",
         ]);
     });
 }
