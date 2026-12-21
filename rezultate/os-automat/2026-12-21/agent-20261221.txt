@@ -17,3 +17,12 @@
 - Procesul nr. 47 a fost oprit fortat (cod -9).
 - Lista automata apare inca „in lucru”, deci nu s-a terminat oficial.
 
+2026-12-21 14:20 tura 1
+**Acum:** ruleaza o lista automata noua, la pasul 3 din 6: testul pe placa video cu antrenarea #513 (lot 6, 65663 pasi planificati). Jurnalul nu arata inca viteza, pierderea sau temperatura pentru acest test.
+
+**Inainte:** primul test pe placa a trecut toti pasii (41115 scrieri; 11 scrieri refuzate la pasul i8e-golden). Antrenarea #513 a trecut: 3 rulari, 0 refuzate, in 604 s. Rapoartele au fost trimise in hub fara erori.
+
+**Memorie:** aproximativ 5 GiB folositi, aproximativ 122 GiB liberi. Calculatorul e pornit de aproximativ 31 de minute. Reteaua merge la 100 Mb/s.
+
+**Abatere:** firul 47 a fost oprit fortat (cod -9) la 1235 s. Nu apare nicio eroare sau avertisment in rest.
+
