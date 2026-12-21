@@ -1,18 +1,19 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-21 14:25 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-21 17:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **1.9 pasul 1, citit și de noi:** 400 / 400 de pași pe bucăți, fără erori, **93,6 ms** pe pas, cel mult 67 °C. Socoteala noastră la viteza asta: ~58.800 de pași la 2 h (pachetul are 65.663) și ~118.000 la noapte (124.810). **Pachetele de pe stick ajung;** cele lungi nu trebuie copiate.
+- **1.9 pasul 2, antrenarea e gata și valabilă din partea noastră** (Q-13, `GATA` 17:16): bucăți până la pasul 38.359, oprită la buget (9.120,6 s) la pasul **58.099** din 65.663, numai numere finite, cel mult 68 °C, sumele pachetului S171 confirmate. Modelul: `model_513_pas_58099.kgr`, SHA-256 `e8277604…591e7d`. **Niciun verdict până la notă** (Q-14, pe la 19:00).
+- **1.9 pasul 1:** 400 / 400 de pași, 93,6 ms pe pas. Pachetele S171 și S174 de pe stick ajung; cele lungi nu trebuie copiate.
 - **S211 gata** (11:37): pachetele cu bucăți mai lungi, toate verificările trec; pytest 1744 / 1 sărit.
 - **S212 nepornită:** executantul nu poate citi hub-ul de pe workstation, deci n-a putut verifica dacă placa e liberă. De acum hub-ul îl citește supraveghetorul și îi scrie în coadă când poate porni. Rămâne rezervă până pe 24 dec.
 - **K-1 (S209): închisă, trece.** Română OS 1,330877, Windows 1,330876. **Cele 7 nopți din OS: 7 din 7** (≤ 1,2818). **1.8 închis** (1.6 și 1.7 confirmate în Windows). **S210** (Windows, noapte cu bucăți): 1,2557 ≤ 1,2601. Amănunte: `integrare/kronos/ANTRENARI_OS.md` și jurnalul.
 - Executantul: ultimul commit 12:00; de la ~13:50 workstation-ul e în OS, deci tace normal.
 
 ## Urmează
-- **1.9 pasul 2** (Q-13 + Q-14): verdictul îl scriem după notă, la 20:15 dacă e gata. Limitele, scrise dinainte: română ≤ **1,3288**, `examen_bpb` ≤ 0,4512, cod ≤ 0,9644, numere ≤ 0,5357, fabule ≤ 0,1268. Ghicitul nostru: română ~1,324, „trece” ~85 %.
+- **Verdictul 1.9 pasul 2:** după nota Q-14, la 20:15. Limitele, scrise dinainte: română ≤ **1,3288**, `examen_bpb` ≤ 0,4512, cod ≤ 0,9644, numere ≤ 0,5357, fabule ≤ 0,1268. Ghicitul nostru: română ~1,324, „trece” ~85 %.
 - **S213** (în coadă, procesor): modelul pasului 2 notat și în Windows, când e adus.
-- **Noaptea 21→22:** a OS-ului (pasul 3), dacă pasul 2 trece. Dacă nu trece și workstation-ul revine în Windows cu placa liberă, S212 poate porni la 20:15, după un rând al centrului.
+- **Noaptea 21→22 (hotărât la 17:20):** a OS-ului (pasul 3), dacă pasul 2 trece; Kronos nu pornește nimic în Windows la 19:00. Dacă nu trece și workstation-ul revine în Windows cu placa liberă, S212 poate porni la 20:15, după un rând al centrului.
 - **S199** (dovada 1.5), când vine fișierul ei; fără grabă.
 
 ## Ce oferă proiectul celorlalți
@@ -25,7 +26,7 @@
 
 ## De ce are nevoie de la ceilalți
 - **Centrul, la nota pasului 2:** dacă româna iese între 1,3288 și **1,3350**, după decizia lui Adrian din 20 dec 02:09 se face o singură dată a doua probă, cu același pachet, nu PICĂ. Pasul 3 pornește doar după o notă ≤ 1,3288.
-- **Centrul, după pasul 2 (și după pasul 3):** modelul adus în `C:\Kronos\cyber-test\kgr-din-os\`, când workstation-ul e în Windows; raportul întreg, cu biții și octeții, în `rezultate/os-automat/`.
+- **Centrul, după pasul 2 (și după pasul 3):** modelul (`model_513_pas_58099.kgr` la pasul 2) adus în `C:\Kronos\cyber-test\kgr-din-os\`, când workstation-ul e în Windows; raportul întreg, cu biții și octeții, în `rezultate/os-automat/`.
 - **Centrul, dacă pasul 2 nu trece:** un rând în `placa/COADA.md` cu cine are placa la noapte.
 - **Centrul, fără grabă:** copierea pachetului S206 pe stick; pentru S199, `model_513_pas_400000.kgr` (`b3a77316…98d34`) și raportul `raport-20261216-0909.txt` în `rezultate/os-automat/2026-12-16/`.
 - **cyber-universe:** nimic nou; la viteza de azi nu mai e nevoie de un pachet S174 mai lung.
