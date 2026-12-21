@@ -1146,6 +1146,7 @@ impl Pagina for Arbore {
         let (_, mut p) = self.parsers.remove(i);
         self.log = Some(Vec::new());
         let stop = p.run(self);
+        self.parsed.append(&mut p.merged());
         self.line = p.script_line();
         self.fields.append(&mut p.fields());
         self.parsed.extend(self.log.take().unwrap_or_default());
@@ -1305,6 +1306,7 @@ impl Pagina for Arbore {
         let (_, mut p) = self.parsers.remove(i);
         self.log = Some(Vec::new());
         let stop = p.write(self, what);
+        self.parsed.append(&mut p.merged());
         self.fields.append(&mut p.fields());
         self.parsed.extend(self.log.take().unwrap_or_default());
         self.parsers.push((doc, p));

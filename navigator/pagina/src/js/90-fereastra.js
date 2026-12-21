@@ -139,7 +139,7 @@ function storageEvent(s, key, oldValue, newValue) {
   X.windows = X.windows.filter((w) => !S(w).dead);
   for (const w of X.windows) {
     if (w === win || (S(w).api.storeKey() !== s.a.origin && !S(w).api.holds?.(s.a)) || (s.a.tab && tabOf(w) !== s.a.tab)) continue;
-    addTimer(() => { if (!S(w).dead) dispatch(S(w), w, S(w).api.event('StorageEvent', 'storage', { key, oldValue, newValue, url, storageArea: S(w).api.storage(s.a.kind, s.a) })); }, 0, false, []);
+    S(w).api.task(() => { if (!S(w).dead) dispatch(S(w), w, S(w).api.event('StorageEvent', 'storage', { key, oldValue, newValue, url, storageArea: S(w).api.storage(s.a.kind, s.a) })); });
   }
 }
 class QuotaExceededError extends DOMException {
@@ -254,6 +254,7 @@ const location = (() => {
   oDefine(own, Symbol.toPrimitive, { value: undefined });
   return brand(new Proxy(own, { setPrototypeOf: (t, p) => p === Location.prototype, preventExtensions: () => false }), { place: true });
 })();
+newRealm.fix(location, 1);
 
 // ---- Origin (HTML 7.1.1): an origin as an object. State: `o` = the text of `originOf`, "null:…" for the opaque ones
 
@@ -405,7 +406,8 @@ function windowFeatures(text) {
 }
 const featureOn = (v) => v !== undefined && (v === '' || v === 'yes' || v === 'true' || (parseInt(v, 10) || 0) !== 0);
 function openWindow(url, target, features) {
-  if (S(win).dead) return null;
+  // (Nor from the last events of a page.)
+  if (S(win).dead || X.leaves) return null;
   const from = entryWindow(), u = url === '' ? null : docResolve(url, S(S(from).api.document));
   if (url !== '' && u === null) fail('SyntaxError', `'${url}' is not a valid address`);
   const f = windowFeatures(features), referrer = !featureOn(f.noreferrer), linked = referrer && !featureOn(f.noopener);
@@ -572,7 +574,7 @@ class Window extends EventTarget { constructor() { illegal(); } }
 idl(Window);
 {
   // The named properties object stands between Window.prototype and EventTarget.prototype (HTML 7.2.2.3).
-  const named = new Proxy(oCreate(EventTarget.prototype), {
+  const properties = oCreate(EventTarget.prototype), named = new Proxy(properties, {
     get(t, k, r) { if (typeof k === 'string' && !(k in t)) { const v = namedOnWindow(k); if (v !== undefined) return v; } return rGet(t, k, r); },
     has(t, k) { return k in t || (typeof k === 'string' && namedOnWindow(k) !== undefined); },
     getOwnPropertyDescriptor(t, k) {
@@ -583,7 +585,9 @@ idl(Window);
     },
     defineProperty() { return false; }, deleteProperty() { return false; }, preventExtensions() { return false; },
   });
+  oDefine(properties, Symbol.toStringTag, { value: 'WindowProperties', configurable: true });
   oSetProto(Window.prototype, named);
+  newRealm.fix(properties, 1); newRealm.fix(Window.prototype, 1);
 }
 const NAMED_TAGS = new Set(['embed', 'form', 'img', 'object']);
 function namedOnWindow(k) {
@@ -594,18 +598,20 @@ function namedOnWindow(k) {
   if (named) return undefined;
   // (Scripts that use these names ask for the same ones again and again.)
   if (namedAt !== X.version || namedIn !== document) { namedAt = X.version; namedIn = document; namedSeen.clear(); }
+  const named_ = () => hNamed(S(document).id, k).filter((id) => hAttr(id, 'id') === k || NAMED_TAGS.has(hName(id)[2]));
   let l = namedSeen.get(k);
-  if (l === undefined) { l = hNamed(S(document).id, k).filter((id) => hAttr(id, 'id') === k || NAMED_TAGS.has(hName(id)[2])); namedSeen.set(k, l); }
+  if (l === undefined) { l = named_(); namedSeen.set(k, l); }
   if (l.length === 0) return undefined;
-  return l.length === 1 ? wrap(l[0]) : collection(() => l);
+  return l.length === 1 ? wrap(l[0]) : collection(named_);
 }
 let namedAt = -1, namedIn = null;
 const namedSeen = new Map();
 oSetProto(win, Window.prototype);
+if (!frame?.worker) newRealm.fix(win, 2);
 brand(win, {
   listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, tab: frame ? frame.tab ?? null : (X.tab = { tab: 0, frame: win, targetName: '', group: 0, opener: null }), worker: frame?.worker ?? null, parent: frame?.parent ?? null, ending: new Set(), registry: globalRegistry,
   api: {
-    transfer: (...a) => newTransfer(...a),
+    transfer: (...a) => newTransfer(...a), newDoc, newAttr, leavesFor: (n) => { void win.navigation; return S(win).nav?.leavesFor(n) ?? null; },
     state: pageState, report: (e, at) => reportException(e, win, at), Function, now: performanceNow, timing: (t) => addTiming(t), begins: (t, began, type) => pageBegins(t, began, type), came: (size, waits) => pageCame(size, waits), time: (name, at) => { if (at !== undefined) pageTimes()[name] = Math.max(0, at - startTime); else pageTime(name); },
     /** A script of the page, as text: where it comes from (else this page), its line there. */
     run(text, from = S(document).url, line = 1, tag = 0) { const r = X.running; X.running = win; X.depth++; try { newRealm.script(text, win, from, line, tag); } catch (x) { reportException(x); } finally { X.running = r; } cleanUp(); },
@@ -769,6 +775,8 @@ function parsed(ids, end) {
     const p = hParent(id);
     if (p === null) continue;
     if (hKind(id) === ELEMENT && hName(id)[2] === 'template' && hAttr(id, 'shadowrootmode') !== null && declareShadow(id)) continue;
+    // `<body onload="…">` after the page has begun without it: the element is not new, its handlers are.
+    if (hKind(id) === ELEMENT && (hName(id)[2] === 'body' || hName(id)[2] === 'html')) { const s = S(wrap(id)); if (s.told) { s.handlersRead = false; parsedAttributes(s); continue; } s.told = true; }
     if (X.observing) queueTree(S(wrap(p)), [wrap(id)], [], wrap(hPrev(id)), wrap(hNext(id)));
     if (hKind(id) !== ELEMENT) continue;
     const s = S(wrap(id));

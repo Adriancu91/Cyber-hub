@@ -328,6 +328,12 @@ pub fn has(vm: &mut Vm, p: ObjId, k: &PropKey) -> Res<bool> {
 }
 
 pub fn get(vm: &mut Vm, p: ObjId, k: &PropKey, receiver: Value) -> Res<Value> {
+    if let PropKey::Str(s) = k {
+        let v = if *k == vm.k_length { vm.quick_list_length(p) } else { s.array_index().and_then(|i| vm.quick_list_item(p, i as f64)) };
+        if let Some(v) = v {
+            return Ok(v);
+        }
+    }
     enter(vm)?;
     let r = (|| {
         let (t, h) = parts(vm, p)?;

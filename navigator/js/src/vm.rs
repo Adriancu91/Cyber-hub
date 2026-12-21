@@ -429,6 +429,11 @@ pub struct Vm {
     /// The script of the page used up its steps and is being stopped with this error, which no `catch` or `finally` of a page sees
     /// (`out_of_steps`). Until the next task.
     pub stopping: Option<ObjId>,
+    /// For the lists of the prelude: the object that counts the changes, the array of the nodes by number (`lists`).
+    pub lists: Option<(ObjId, ObjId)>,
+    list_names: [JsStr; 8],
+    /// What `typeof` gives, made once.
+    type_names: [JsStr; 8],
     /// The legacy RegExp static values (input, lastMatch, lastParen, leftContext, rightContext, $1-$9);
     /// `Empty` = invalidated by a match of a subclass instance.
     pub regexp_statics: crate::regexp_builtins::Statics,
@@ -567,6 +572,9 @@ impl Vm {
             script_name: alloc::string::String::new(),
             last_thrown: None,
             stopping: None,
+            lists: None,
+            type_names: ["undefined", "object", "boolean", "number", "string", "symbol", "bigint", "function"].map(JsStr::from_str),
+            list_names: ["items", "ids", "compute", "version", "tree", "attrs", "type", "capture"].map(JsStr::from_str),
             in_jobs: false,
             prelude: None,
             regexp_statics: Default::default(),
@@ -1512,6 +1520,9 @@ impl Vm {
         if Some(o) == self.intr.object_proto {
             return Ok(self.obj(o).proto == p); // %Object.prototype% is an immutable prototype exotic object
         }
+        if self.obj(o).fixed != 0 && !self.prelude_works() {
+            return Ok(self.obj(o).proto == p);
+        }
         Ok(self.set_prototype_of(o, p))
     }
 
@@ -1527,6 +1538,9 @@ impl Vm {
     pub fn prevent_ext(&mut self, o: ObjId) -> Res<bool> {
         if crate::proxy::is_proxy(self, o) {
             return crate::proxy::prevent_extensions(self, o);
+        }
+        if self.obj(o).fixed != 0 {
+            return Ok(false);
         }
         Ok(self.prevent_extensions(o))
     }
@@ -1551,6 +1565,11 @@ impl Vm {
             }
         }
         Ok(own)
+    }
+
+    /// Is the innermost function at work one of the host's prelude, not of a page?
+    fn prelude_works(&self) -> bool {
+        self.frames.last().is_none_or(|f| f.code.src.name.get().is_none())
     }
 
     /// OrdinarySetPrototypeOf (10.1.2.1); a proxy in the new chain ends the cycle check.
@@ -1637,6 +1656,9 @@ impl Vm {
         }
         if crate::module::is_namespace(self, o) {
             return crate::module::ns_define(self, o, k, d);
+        }
+        if self.obj(o).fixed == 2 && k.array_index().is_some() && !self.prelude_works() {
+            return Ok(false);
         }
         if let Some(v) = crate::typed::view_of(self, o) {
             if let Some(i) = crate::typed::canonical_numeric(&k) {
@@ -1764,6 +1786,72 @@ impl Vm {
                 }
             }
             Kind::TypedArray(v) => Some(crate::typed::ta_get(self, v, if n == 0.0 { 0.0 } else { n })),
+            Kind::Proxy { .. } => self.quick_list_item(o, n),
+            _ => None,
+        }
+    }
+
+    /// The lists of the host's prelude (`vm::lists`): the array behind one of them, when it is up to date, and whether it has the numbers of
+    /// the nodes instead of the nodes. Asking the proxy's traps for each `list[i]` of a loop costs ten times more.
+    fn list_behind(&self, p: ObjId) -> Option<(ObjId, bool)> {
+        let (clock, _) = self.lists?;
+        let o = self.obj(p);
+        let Kind::Proxy { target: Some(_), handler: Some(h), away: None, .. } = &o.kind else { return None };
+        if self.obj(*h).fixed != 3 {
+            return None;
+        }
+        let Some((BRAND, Slot::Data(Value::Obj(s)))) = o.private.first() else { return None };
+        let state = &self.obj(*s).props;
+        let [items, ids, compute, version, tree, attrs, ..] = &self.list_names;
+        let read = |props: &crate::object::PropMap, k: &JsStr| match props.find_str(k) {
+            Some(Prop { slot: Slot::Data(v), .. }) => Some(v.clone()),
+            _ => None,
+        };
+        if matches!(read(state, compute), None | Some(Value::Undefined)) {
+            let Some(Value::Obj(a)) = read(state, items) else { return None };
+            return Some((a, false));
+        }
+        let now = &self.obj(clock).props;
+        let Some(Value::Num(mut at)) = read(now, version) else { return None };
+        if matches!(read(state, tree), Some(Value::Bool(true))) {
+            let Some(Value::Num(n)) = read(now, attrs) else { return None };
+            at -= n;
+        }
+        match (read(state, version), read(state, ids)) {
+            (Some(Value::Num(seen)), Some(Value::Obj(a))) if seen == at => Some((a, true)),
+            _ => None,
+        }
+    }
+
+    /// `list[n]`; `None` = the traps have to say.
+    pub fn quick_list_item(&self, p: ObjId, n: f64) -> Option<Value> {
+        let (a, ids) = self.list_behind(p)?;
+        let entry = |a: ObjId, n: f64| match &self.obj(a).kind {
+            Kind::Array(e) if n >= 0.0 && n.fract() == 0.0 => e.get(n as usize).filter(|v| matches!(v, Value::Obj(_) | Value::Num(_))).cloned(),
+            _ => None,
+        };
+        match entry(a, n)? {
+            Value::Num(id) if ids => entry(self.lists?.1, id).filter(|v| matches!(v, Value::Obj(_))),
+            v @ Value::Obj(_) if !ids => Some(v),
+            _ => None,
+        }
+    }
+
+    /// `list.length`, as long as no script has put another one in front of it.
+    pub fn quick_list_length(&self, p: ObjId) -> Option<Value> {
+        let (a, _) = self.list_behind(p)?;
+        let Kind::Proxy { target: Some(t), .. } = &self.obj(p).kind else { return None };
+        let PropKey::Str(k) = &self.k_length else { return None };
+        let t = self.obj(*t);
+        if t.props.find_str(k).is_some() {
+            return None;
+        }
+        match self.obj(t.proto?).props.find_str(k) {
+            Some(Prop { slot: Slot::Accessor { get: Some(g), .. }, .. }) if self.obj(*g).fixed == 4 => {}
+            _ => return None,
+        }
+        match &self.obj(a).kind {
+            Kind::Array(e) => Some(Value::Num(e.len() as f64)),
             _ => None,
         }
     }
@@ -2269,6 +2357,9 @@ impl Vm {
         }
         if crate::module::is_namespace(self, o) {
             return crate::module::ns_delete(self, o, k);
+        }
+        if self.obj(o).fixed == 2 && k.array_index().is_some() && !self.prelude_works() {
+            return Ok(self.get_own_property(o, k).is_none());
         }
         if let Some(i) = k.array_index() {
             if let Some(Object { kind: Kind::Array(e), .. }) = self.obj_mut(o) {
@@ -3465,6 +3556,7 @@ impl Vm {
         let Some(Frame { code, pc, stack, env, .. }) = self.frames.last_mut() else { return };
         let (string_proto, k_length, chars) = (self.intr.string_proto, &self.k_length, &self.chars);
         let (envs, objects, lex, global) = (&mut self.envs, &mut self.objects, &mut self.global_lex, self.global);
+        let (free_envs, allocs, odd, type_names) = (&mut self.free_envs, &mut self.allocs_since_gc, &self.htmldda, &self.type_names);
         let mut n = 0;
         // The environment `hops` outwards.
         fn outer(envs: &[Option<Env>], e: EnvId, hops: u32) -> Option<usize> {
@@ -3505,10 +3597,12 @@ impl Vm {
             }
         }
         // Plain truth values; None for objects (one of them may be falsy for the host).
-        fn truth(v: Option<&Value>) -> Option<bool> {
-            match v {
-                None | Some(Value::Obj(_)) => None,
-                Some(v) => Some(v.truthy()),
+        // (`document.all` is false.)
+        #[inline(always)]
+        fn truth(v: Option<&Value>, odd: &[ObjId]) -> Option<bool> {
+            match v? {
+                Value::Obj(o) => Some(odd.is_empty() || !odd.contains(o)),
+                v => Some(v.truthy()),
             }
         }
         while n < left {
@@ -3516,6 +3610,7 @@ impl Vm {
             match *op {
                 Op::Num(x) => stack.push(Value::Num(x)),
                 Op::Undef => stack.push(Value::Undefined),
+                Op::Empty => stack.push(Value::Empty),
                 Op::True => stack.push(Value::Bool(true)),
                 Op::False => stack.push(Value::Bool(false)),
                 Op::Null => stack.push(Value::Null),
@@ -3767,7 +3862,7 @@ impl Vm {
                 }
                 Op::Nop => {}
                 Op::Unary(crate::ast::UnaryOp::Not) => {
-                    let Some(b) = truth(stack.last()) else { break };
+                    let Some(b) = truth(stack.last(), odd) else { break };
                     if let Some(top) = stack.last_mut() {
                         *top = Value::Bool(!b);
                     }
@@ -3898,7 +3993,7 @@ impl Vm {
                     continue;
                 }
                 Op::JumpIfFalse(t) | Op::JumpIfTrue(t) => {
-                    let Some(b) = truth(stack.last()) else { break };
+                    let Some(b) = truth(stack.last(), odd) else { break };
                     stack.pop();
                     if b == matches!(op, Op::JumpIfTrue(_)) {
                         *pc = t as usize;
@@ -3907,13 +4002,83 @@ impl Vm {
                     }
                 }
                 Op::JumpIfFalseKeep(t) | Op::JumpIfTrueKeep(t) => {
-                    let Some(b) = truth(stack.last()) else { break };
+                    let Some(b) = truth(stack.last(), odd) else { break };
                     if b == matches!(op, Op::JumpIfTrueKeep(_)) {
                         *pc = t as usize;
                         n += 1;
                         continue;
                     }
                     stack.pop();
+                }
+                Op::JumpIfNullishUndef(t) => {
+                    let Some(top) = stack.last_mut() else { break };
+                    if top.is_nullish() {
+                        *top = Value::Undefined;
+                        *pc = t as usize;
+                        n += 1;
+                        continue;
+                    }
+                }
+                Op::JumpIfNotNullishKeep(t) => {
+                    let Some(top) = stack.last() else { break };
+                    if !top.is_nullish() {
+                        *pc = t as usize;
+                        n += 1;
+                        continue;
+                    }
+                    stack.pop();
+                }
+                Op::RequireObjectCoercible => {
+                    if stack.last().is_none_or(|v| v.is_nullish()) {
+                        break;
+                    }
+                }
+                Op::TypeOf => {
+                    let Some(top) = stack.last_mut() else { break };
+                    let i = match top {
+                        Value::Undefined | Value::Empty => 0,
+                        Value::Null => 1,
+                        Value::Bool(_) => 2,
+                        Value::Num(_) => 3,
+                        Value::Str(_) => 4,
+                        Value::Sym(_) => 5,
+                        Value::BigInt(_) => 6,
+                        Value::Obj(o) if odd.contains(o) => 0,
+                        Value::Obj(o) => match objects.get(o.0 as usize) {
+                            Some(Some(x)) => if x.is_callable() { 7 } else { 1 },
+                            _ => break,
+                        },
+                    };
+                    *top = Value::Str(type_names[i].clone());
+                }
+                // A block with its own names, when an environment given back before can be used again.
+                Op::PushEnv(i) => {
+                    let Some(&at) = free_envs.last() else { break };
+                    let Some(Some(e)) = envs.get_mut(at as usize) else { break };
+                    let scope = code.scopes.get(i as usize).cloned();
+                    e.slots.resize(scope.as_ref().map_or(0, |s| s.nslots) as usize, Value::Undefined);
+                    e.parent = Some(*env);
+                    e.scope = scope;
+                    e.free = false;
+                    free_envs.pop();
+                    *allocs += 1;
+                    *env = EnvId(at);
+                }
+                Op::FreeEnv => {
+                    let Some(Some(e)) = envs.get_mut(env.0 as usize) else { break };
+                    if e.free || e.parent.is_none() {
+                        break;
+                    }
+                    e.slots.clear();
+                    e.scope = None;
+                    e.with_obj = None;
+                    e.extra.clear();
+                    e.free = true;
+                    free_envs.push(env.0);
+                    *allocs = allocs.saturating_sub(1);
+                    if let Some(p) = e.parent.take() {
+                        *env = p;
+                    }
                 }
                 // `state(x)` of the host's prelude, by far its most frequent call.
                 Op::Call(1) => {
@@ -7917,8 +8082,8 @@ pub fn charge_many(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) ->
     Ok(Value::Undefined)
 }
 
-/// `waiting(list, path, key)`: the places in `path` (an index of `list`, or an object) whose object has, in the property
-/// `key` of its hidden state, an array that is not empty.
+/// `waiting(list, path, key, type, other)`: the places in `path` (an index of `list`, or an object) whose object has, in the property `key` of
+/// its hidden state, listeners { type, capture } of this type or of the `other` one: 4 × place + 1 (some that capture) + 2 (some that do not).
 pub fn waiting(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     let array = |o: Option<ObjId>| match o.map(|o| &vm.obj(o).kind) {
         Some(Kind::Array(v)) => v.as_slice(),
@@ -7926,6 +8091,8 @@ pub fn waiting(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res
     };
     let (list, path) = (array(args.first().and_then(slot_obj)), array(args.get(1).and_then(slot_obj)));
     let Some(Value::Str(key)) = args.get(2) else { return vm.type_error("not a name") };
+    let (Some(Value::Str(kind)), other) = (args.get(3), args.get(4)) else { return vm.type_error("not a type") };
+    let (k_type, k_capture) = (&vm.list_names[6], &vm.list_names[7]);
     let mut out = Vec::new();
     for (i, x) in path.iter().enumerate() {
         let o = match x {
@@ -7934,8 +8101,20 @@ pub fn waiting(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res
         };
         let Some((BRAND, Slot::Data(Value::Obj(s)))) = o.and_then(|o| vm.obj(o).private.first()) else { continue };
         if let Some(Prop { slot: Slot::Data(Value::Obj(l)), .. }) = vm.obj(*s).props.find_str(key) {
-            if matches!(&vm.obj(*l).kind, Kind::Array(v) if !v.is_empty()) {
-                out.push(Value::Num(i as f64));
+            let Kind::Array(v) = &vm.obj(*l).kind else { continue };
+            let mut found = 0;
+            for l in v.iter().filter_map(slot_obj) {
+                let props = &vm.obj(l).props;
+                let fits = match props.find_str(k_type) {
+                    Some(Prop { slot: Slot::Data(Value::Str(t)), .. }) => t == kind || matches!(other, Some(Value::Str(o)) if t == o),
+                    _ => false,
+                };
+                if fits {
+                    found |= if matches!(props.find_str(k_capture), Some(Prop { slot: Slot::Data(Value::Bool(true)), .. })) { 1 } else { 2 };
+                }
+            }
+            if found != 0 {
+                out.push(Value::Num((i * 4 + found) as f64));
             }
         }
     }
@@ -8025,6 +8204,33 @@ pub fn entered(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<V
     let this = vm.env(env).and_then(|e| e.slots.first().cloned()).unwrap_or(Value::Undefined);
     let this = if matches!(this, Value::Empty) { Value::Undefined } else { this };
     Ok(Value::Obj(vm.new_array(alloc::vec![Value::Obj(func), this, Value::Bool(made)])))
+}
+
+/// `fix(object, how)` of the prelude: see `Object::fixed`.
+pub fn fix(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    if let (Some(Value::Obj(o)), Some(Value::Num(n))) = (args.first(), args.get(1)) {
+        if let Some(x) = vm.obj_mut(*o) {
+            x.fixed = *n as u8;
+        }
+    }
+    Ok(Value::Undefined)
+}
+
+/// `lists(handler, clock, nodes)` of the prelude: proxies with this handler are lists whose state is { items } or { ids, compute, version, tree },
+/// up to date when `version` is that of `clock`. `lists(function)`: this is the getter of their `length`.
+pub fn lists(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    if let [Value::Obj(h), rest @ ..] = args {
+        let how = if let [Value::Obj(clock), Value::Obj(nodes), ..] = rest {
+            vm.lists = Some((*clock, *nodes));
+            3
+        } else {
+            4
+        };
+        if let Some(x) = vm.obj_mut(*h) {
+            x.fixed = how;
+        }
+    }
+    Ok(Value::Undefined)
 }
 
 /// `site(global, number)` of the prelude: realms with different numbers see only the narrow side of each other.

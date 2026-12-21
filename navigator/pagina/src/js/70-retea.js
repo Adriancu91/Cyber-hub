@@ -993,7 +993,7 @@ function doFetch(r, end) {
         if (type === 'cors' && !r.inner) h = exposed(h, credentials);
         const empty = method === 'HEAD' || NULL_BODY.has(a.status);
         if (empty) a.feed?.drop();
-        fin({ status: a.status, text: a.text, headers: h, bytes: empty || a.feed ? null : a.bytes, feed: empty ? undefined : a.feed, url, redirected: hops > 0, type, referrer: ref, noBody: NULL_BODY.has(a.status), checked: r.wants, signers: a.signers });
+        fin({ status: a.status, text: a.text, headers: h, bytes: empty || a.feed ? null : a.bytes, feed: empty ? undefined : a.feed, url, redirected: hops > 0, crossed: hops > 0 && urls.some((x) => originOfUrl(x) !== originOfUrl(urls[0])), type, referrer: ref, noBody: NULL_BODY.has(a.status), checked: r.wants, signers: a.signers });
         };
         if (nav) given(a); else checkAnswer(a, r, url, method, type, (a) => { if (!stopped) given(a); else a.feed?.drop(); }, (error) => { if (!stopped) refuse({ error }); });
       });

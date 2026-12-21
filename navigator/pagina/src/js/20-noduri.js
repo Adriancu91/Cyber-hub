@@ -349,10 +349,7 @@ function removeNode(node, silent) {
   hRemove(id);
   X.version++;
   if (X.observing) {
-    // Transient observers: what is removed is still watched until the next delivery.
-    for (let p = S(wrap(parent)); p; p = hParent(p.id) === null ? null : S(wrap(hParent(p.id)))) {
-      if (p.observers) for (const r of p.observers) if (r.options.subtree) { addRegistered(node, { observer: r.observer, options: r.options, source: r }); r.observer.following = true; pending.add(r.observer); queueNotify(); }
-    }
+    stillWatched(node, parent);
     if (!silent) queueTree(S(wrap(parent)), [], [node.self], wrap(previous), wrap(next));
   }
   if (X.shadowsUsed && node.k === ELEMENT && rootState(S(wrap(parent))).host) slotsRemoved(node);
@@ -365,6 +362,13 @@ function removeNode(node, silent) {
   if (X.pointedAt.length !== 0 && pointed(id)) X.pointedGone();
   if (wasConnected) { reactDisconnected(id); if (X.backup.length) settleReactions(); }
   childrenChanged(S(wrap(parent)), true);
+}
+
+/** Transient observers: what was removed from `parent` (number) is still watched until the next delivery. */
+function stillWatched(node, parent) {
+  for (let p = S(wrap(parent)); p; p = hParent(p.id) === null ? null : S(wrap(hParent(p.id)))) {
+    if (p.observers) for (const r of p.observers) if (r.options.subtree) { addRegistered(node, { observer: r.observer, options: r.options, source: r.source ?? r }); r.observer.following = true; pending.add(r.observer); queueNotify(); }
+  }
 }
 
 function preInsert(node, parent, child) {
@@ -590,6 +594,7 @@ function listItems(s) { if (s.compute) { const ids = listIds(s); s.items ??= wra
 function listAt(s, i) { if (!s.compute) return s.items[i]; const ids = listIds(s); return i < ids.length ? wrap(ids[i]) : undefined; }
 const listSize = (s) => (s.compute ? listIds(s) : s.items).length;
 const nodeListHandler = listHandler({ items: listItems, at: listAt, size: listSize });
+newRealm.lists(nodeListHandler, X, wrappers); newRealm.lists(oGetDesc(NodeList.prototype, 'length').get);
 const staticList = (items) => makeList(NodeList.prototype, nodeListHandler, { items });
 const liveList = (compute, tree = false) => makeList(NodeList.prototype, nodeListHandler, { items: null, ids: [], compute, version: -1, tree });
 
@@ -621,6 +626,7 @@ const collectionHandler = listHandler({
     return out;
   },
 });
+newRealm.lists(collectionHandler, X, wrappers); newRealm.lists(oGetDesc(HTMLCollection.prototype, 'length').get);
 const collection = (compute, proto = HTMLCollection.prototype, tree = false) => makeList(proto, collectionHandler, { items: null, ids: [], compute, version: -1, tree });
 const elementChildren = (id) => hKids(id);
 
@@ -841,7 +847,7 @@ function cloneNode(s, doc, deep, fallback = null) {
     const html = hIsHtml(s.id), id = newDoc(html);
     copy = { k: DOCUMENT };
     initDocument(copy, id);
-    Object.assign(copy, { contentType: s.contentType, url: s.url, fallbackBase: baseUrl(s), charset: s.charset, mode: s.mode, originOf: s.originOf ?? s });
+    Object.assign(copy, { contentType: s.contentType, url: s.url, fallbackBase: s.fallbackBase, copiedBase: baseUrl(s), charset: s.charset, mode: s.mode, originOf: s.originOf ?? s });
     adoptWrapper(id, oCreate(html ? Document.prototype : XMLDocument.prototype), copy);
     if (Object.getPrototypeOf(s.self) === Document.prototype) oSetProto(copy.self, Document.prototype);
     if (s.reg !== undefined) giveRegistry(copy, s.reg);
@@ -1134,6 +1140,8 @@ function moveBefore(parent, node, child) {
   });
   eachLive(liveIterators, (it) => iteratorRemoving(it, node.id));
   const moved = X.mirrors ? linesMoving(node, oldParent, parent.id) : null;
+  // The line that a list shows stays chosen wherever it goes.
+  if (node.k === ELEMENT) for (const id of [node.id, ...hByTag(node.id, 'option')]) if (hName(id)[2] === 'option') { const o = S(wrap(id)), l = selectOf(o); if (l && selectedIds(l).includes(id)) o.selected = true; }
   hRemove(node.id);
   if (before !== null) {
     const j = hIndex(before);
@@ -1144,7 +1152,13 @@ function moveBefore(parent, node, child) {
   X.version++;
   moved?.();
   if (X.customElementsUsed) reactMoved(node.id);
+  if (oldParent !== parent.id) childrenChanged(S(wrap(oldParent)), true);
+  if (X.shadowsUsed && node.k === ELEMENT && !rootState(parent).host) slotsRemoved(node);
+  // (A script that gets text by a move does not run.)
+  if (parent.local !== 'script') childrenChanged(parent);
+  if (node.k === ELEMENT && (X.choices || parent.local === 'select' || parent.local === 'optgroup')) choicesArrived([node.id]);
   if (X.observing) {
+    if (oldParent !== parent.id) stillWatched(node, oldParent);
     queueTree(S(wrap(oldParent)), [], [node.self], wrap(previous), wrap(next));
     queueTree(parent, [node.self], [], wrap(newPrevious), wrap(before));
   }

@@ -181,6 +181,8 @@ struct Reading {
 pub(crate) struct Loader {
     /// The parser has stopped at a `<template for>`.
     patching: bool,
+    /// Pages made here around a text or a picture: they are never in quirks mode.
+    made: Vec<Node>,
     /// What was asked of the page engine, by number.
     asked: BTreeMap<u32, What>,
     arrived: VecDeque<(What, Option<Resource>)>,
@@ -632,6 +634,9 @@ impl<P: Pagina + 'static> Page<P> {
                 let doc = doc as Node;
                 let plain = !self.page().is_html_document(doc) || r.content_type.is_empty() || r.content_type == "text/html";
                 let body = if plain { r.body } else { format!("<pre>{}</pre>", r.body.replace('&', "&amp;").replace('<', "&lt;")) };
+                if !plain {
+                    self.loader.made.push(doc);
+                }
                 self.page_mut().open_document(doc, &body);
                 self.loader.readings.push(Reading { doc, parent: Some(parent), stage: Stage::Parse, blocked: None, ready: None, hungry: false, looked: String::new(), written: false, due: None });
             }
@@ -930,6 +935,10 @@ impl<P: Pagina + 'static> Page<P> {
                         }
                     }
                     ParserStop::End => {
+                        if let Some(i) = self.loader.made.iter().position(|d| *d == doc) {
+                            self.loader.made.swap_remove(i);
+                            self.page_mut().set_quirks(doc, false);
+                        }
                         if self.loader.declared {
                             self.loader.declared = self.hook("parsed", &[V::List(Vec::new()), V::Bool(true)]) == V::Bool(true);
                         }

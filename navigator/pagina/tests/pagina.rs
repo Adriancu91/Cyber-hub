@@ -504,7 +504,7 @@ fn custom_elements_and_forms() {
         const x = document.querySelector('x-camp'); l.push(new FormData(f).get('oras'), x.matches(':state(nou):defined:enabled')); s.disabled = true; l.push([...new FormData(f)].length, x.matches(':disabled'));\
         x.setAttribute('a', 1); const d = document.createElement('div'); d.innerHTML = '<x-camp a=2><b></b></x-camp>'; l.push('gata'); document.body.append(d); d.remove();\
         b.click(); l.push(document.querySelector('input:checked') === b); b.focus(); l.push(b.matches(':focus'), f.matches(':focus-within')); console.log(l.join());</script>");
-    assert_eq!(lines(&mut p), ["c0,f,Iași,true,true,0,true,anull1,gata,anull2,c1,true,true,true"]);
+    assert_eq!(lines(&mut p), ["c0,f,Iași,true,true,0,true,anull1,anull2,gata,c1,true,true,true"]);
 }
 
 /// Nodes and frames that nobody needs go away; those that a script still holds stay whole.
@@ -2619,7 +2619,8 @@ fn leaving_is_told_to_all() {
         let _ = p.run_script("lucru = false", "");
         assert!(p.may_leave());
         p.leave();
-        assert_eq!(lines(&mut p), ["cadru plecat", "pagehide", "ascuns", "unload"]);
+        // (The page first, then the frames in it: HTML, "unload a document and its descendants".)
+        assert_eq!(lines(&mut p), ["pagehide", "ascuns", "unload", "cadru plecat"]);
     });
 }
 
@@ -3680,5 +3681,48 @@ fn a_script_of_the_window_is_one() {
         let mut p = open("<p id=p></p>");
         p.run_script("p.addEventListener('x', () => console.log('x')); Promise.resolve().then(() => console.log('p')); p.dispatchEvent(new Event('x')); console.log('s')", "").unwrap();
         assert_eq!(lines(&mut p), ["x", "s", "p"]);
+    });
+}
+
+/// `<template for>`: its content goes to the place marked before, while it is still being read, and the marks go away at its end.
+#[test]
+fn content_that_comes_later_finds_its_place() {
+    run(|| {
+        let mut p = open(
+            r#"<div id=a><?start name="p"?><b>asteapta</b><?end?></div><p id=b>1 <?marker name="q"?> 3</p><svg><?marker name="s"?></svg>
+            <template for=p><i>gata<script>console.log(a.querySelector('b') === null, document.querySelector('template') === null)</script></i></template>
+            <script>console.log(a.childNodes.length, a.firstChild.localName)</script><template for=q>2</template><template for=nimic>x</template><template for=s>y</template>
+            <script>console.log(b.textContent, b.childNodes.length, document.querySelectorAll('template').length)</script>
+            <script>const d = document.createElement('div'); d.innerHTML = '<u><?start name="z"?>vechi</u><template for=z>nou</template>'; console.log(d.innerHTML)</script>"#,
+        );
+        assert_eq!(lines(&mut p), ["true true", "1 i", "1 2 3 2 2", "<u>nou</u>"]);
+    });
+}
+
+/// The attributes written in a processing instruction; the numbers of the frames belong to the window, and so does its prototype.
+#[test]
+fn instructions_and_the_window_itself() {
+    run(|| {
+        let mut p = open(
+            r#"<iframe name=n></iframe><script>const x = document.createProcessingInstruction('t', 'a="1" b="&lt;"');
+            x.setAttribute('c', '"'); x.removeAttribute('a'); console.log(x.data, x.getAttribute('b'), x.getAttributeNames().join()); x.data = 'a=1'; console.log(x.hasAttributes());
+            const no = (f) => { try { f(); return false } catch (e) { return e.name } };
+            console.log(no(() => { 'use strict'; Object.defineProperty(window, 0, { value: 1 }) }), no(() => Object.setPrototypeOf(window, {})), no(() => Object.preventExtensions(window)), delete window[0], delete window[1], window[0] === frames.n);
+            const f = window[0]; document.querySelector('iframe').remove(); console.log(f.parent, f.top, 0 in window)</script>"#,
+        );
+        assert_eq!(lines(&mut p), [r#"b="&lt;" c="&quot;" < b,c"#, "false", "TypeError TypeError TypeError false true true", "null null false"]);
+    });
+}
+
+/// `list[i]` and `list.length` answer at once, and still see every change of the tree and what scripts put in front of them.
+#[test]
+fn lists_read_in_a_loop() {
+    run(|| {
+        let mut p = open(
+            "<ul id=u><li>a<li>b</ul><script>const live = u.children, all = u.querySelectorAll('li'), t = (l) => { let s = l.length + ':'; for (let i = 0; i < l.length; i++) s += l[i].textContent; return s + l[9] };\
+            console.log(t(live), t(all)); u.append(document.createElement('li')); u.lastChild.textContent = 'c'; console.log(t(live), t(all)); u.firstChild.remove(); console.log(t(live), t(all));\
+            Object.defineProperty(all, 'length', { value: 1 }); console.log(t(all)); Object.defineProperty(HTMLCollection.prototype, 'length', { get() { return 0 } }); console.log(live.length)</script>",
+        );
+        assert_eq!(lines(&mut p), ["2:abundefined 2:abundefined", "3:abcundefined 2:abundefined", "2:bcundefined 2:abundefined", "1:aundefined", "0"]);
     });
 }

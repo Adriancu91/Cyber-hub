@@ -266,5 +266,16 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **Oprite acum de legătură** (nu mai ajung la `request`): adresele care au înghițit o bucată de pagină (rând nou și `<`), numele și parola puse în adresa unei poze sau a unui cadru.
 - `cyber_js` **s-a schimbat** puțin: `Engine::has_jobs`, `Engine::run_first_job` și unealta `place` a preludiului (unde e scrisă o funcție). Se iau împreună.
 
+### Sesiunea 38 (21 dec 2026)
+- **Un script care nu se mai termină** (bucla fără sfârșit) e oprit fără să strice pagina: `catch` și `finally` ale paginii nu-l țin în viață, dar evenimentul ajunge și la ceilalți ascultători, promisiunile celorlalte scripturi rulează, iar pagina primește o eroare („the script ran for too long”). Înainte, după o astfel de oprire, legătura credea că un script e încă la lucru și promisiunile rămâneau pe loc. A doua oară în aceeași sarcină se oprește tot, ca până acum. Se poate da fără grijă un `max_steps` mai mic.
+- **`<template for>`** (nou, în `src/html.rs`): conținut care vine mai târziu în pagină și se așază singur în locul marcat cu `<?start name="x"?>…<?end?>` sau `<?marker name="x"?>`. **Merge singur dacă pagina e citită cu analizorul nostru** (`html::Parser`): atunci `parser_resume` și `parser_write` pot întoarce `ParserStop::Script` și pentru un `<template>`, nu numai pentru un script; dă-l legăturii, ca pe orice script. Cu analizorul tău, șabloanele rămân șabloane.
+- **`<body onload="…">` scris după ce pagina a început fără el** (un text sau un `<p>` înainte de `<body>`): `onload` nu pornea niciodată. Dacă citești cu analizorul nostru, după fiecare `run` și `write` pune în lista dată de `parser_inserted` și ce întoarce `Parser::merged()` (nou).
+- **`Page::run_script` și `run_module`**: promisiunile așteaptă sfârșitul scriptului dat, ca la orice script al paginii. Înainte rulau la primul eveniment trimis din el.
+- **La plecarea de pe o pagină** (`leave`), pagina aude întâi, apoi cadrele din ea (era invers), iar un cadru nu mai poate deschide ferestre din ultimele lui evenimente.
+- **Pagina făcută dintr-un text simplu sau dintr-o poză** nu mai e în modul vechi: legătura cheamă `set_quirks(document, false)` la sfârșitul citirii. Dacă ai nevoie de asta la așezare, scrie `set_quirks`.
+- **HTML-ul scris înapoi** (`innerHTML`): instrucțiunile se închid cu `?>`; elementele fără conținut (`<br>`, `<img>`) nu mai scriu ce a pus un script în ele.
+- **Mai repede:** listele de noduri citite într-o buclă (`lista[i]`, `lista.length`) de vreo 13 ori; evenimentele cu vreo 20 %.
+- `cyber_js` **s-a schimbat** (`vm.rs`, `lib.rs`, `object.rs`, `proxy.rs`): se iau amândouă dosarele.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

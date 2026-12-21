@@ -78,6 +78,7 @@ pub struct Parser {
     marks: Option<(Node, BTreeMap<String, Vec<Node>>)>,
     /// Nodes taken out of the tree here: nobody needs them.
     gone: Vec<Node>,
+    merged: Vec<Node>,
 }
 
 /// `<template for="name">`: its content replaces what is between `<?start name="name"?>` and its `<?end?>` (or the end of the parent), or
@@ -439,7 +440,7 @@ impl Parser {
             src: src.to_vec(), pos: 0, doc: 0, ctx: None, stack: Vec::new(), active: Vec::new(), mode: Mode::Initial, templates: Vec::new(), head: None, form: None, frameset_ok: true,
             foster: false, scripting: true, done: false, open: false, cr: false, plain: false, raw: None, skip_lf: false, text: String::new(), script: None, script_at: (0, 1),
             points: Vec::new(), blocked: false, rules: None, ghosts: BTreeMap::new(), before: None, log: None, grown: Vec::new(), half: None, lost: false, plain_templates: Vec::new(), unfinished: Vec::new(), fields: Vec::new(),
-            patches: Vec::new(), due: None, marks: None, gone: Vec::new(),
+            patches: Vec::new(), due: None, marks: None, gone: Vec::new(), merged: Vec::new(),
         }
     }
 
@@ -1004,7 +1005,7 @@ impl Parser {
     }
 
     /// `<template for>` (`o`, not in the tree yet) in `scope`: the marks that it speaks of. `None` = there are none, it is a template like others.
-    fn patch_for<P: Pagina>(&mut self, p: &P, o: &Open, at: Place) -> Option<Patch> {
+    fn patch_for<P: Pagina>(&mut self, p: &mut P, o: &Open, at: Place) -> Option<Patch> {
         if self.ghosts.contains_key(&o.node) || attr(p, o.node, "shadowrootmode").is_some_and(|m| m.eq_ignore_ascii_case("open") || m.eq_ignore_ascii_case("closed")) {
             return None;
         }
@@ -1013,6 +1014,13 @@ impl Parser {
         let mut scope = at.0;
         if p.local_name(scope) == "body" && p.namespace(scope) == HTML_NS && !(self.ctx.is_some() && self.stack.first().is_some_and(|r| r.node == scope)) {
             scope = p.parent(scope).unwrap_or(scope);
+        }
+        // (What was read of a declarative shadow root may be already in it.)
+        if p.kind(scope) == Some(NodeKind::Fragment) {
+            let around: Vec<Node> = self.stack.iter().rev().filter(|t| t.is("template")).map(|t| t.node).collect();
+            if let Some(t) = around.into_iter().find(|t| p.template_content(*t) == Some(scope)) {
+                scope = attr(p, t, "patch-root").and_then(|r| r.parse().ok()).filter(|r| p.kind(*r) == Some(NodeKind::Fragment)).unwrap_or(scope);
+            }
         }
         let mut top = scope;
         while let Some(up) = p.parent(top) {
@@ -1098,9 +1106,10 @@ impl Parser {
         Some(last.node)
     }
 
-    /// Scripts may have run since the last piece (when a page has done its part and none has, it says so): the marks are looked for again.
+    /// Scripts may have run since the last piece: the marks are looked for again. (Not after a `<template for>` whose attribute is still there:
+    /// "done" = the page has done its part and no script has run, anything else = nobody has done anything.)
     fn look_again<P: Pagina>(&mut self, p: &P) {
-        if !self.due.is_some_and(|d| attr(p, d.0.node, "patch") == Some("done")) {
+        if !self.due.is_some_and(|d| attr(p, d.0.node, "patch").is_some()) {
             self.marks = None;
         }
     }
@@ -2427,8 +2436,16 @@ impl Parser {
         for (k, v) in attrs {
             if attr(p, o.node, k).is_none() && self.rules.as_ref().is_none_or(|r| r.attribute((HTML_NS, &o.name), "", k, v)) {
                 p.set_attr(o.node, "", "", k, v);
+                if k.starts_with("on") && self.merged.last() != Some(&o.node) {
+                    self.merged.push(o.node);
+                }
             }
         }
+    }
+    /// `<html>` and `<body>` that were already in the page and got a handler (`onload="…"`) from a tag that came later: to be told with the new
+    /// nodes (`Pagina::parser_inserted`).
+    pub fn merged(&mut self) -> Vec<Node> {
+        core::mem::take(&mut self.merged)
     }
 
     fn in_body<P: Pagina>(&mut self, p: &mut P, t: &Token) -> Flow {

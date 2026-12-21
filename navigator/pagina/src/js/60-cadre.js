@@ -39,6 +39,8 @@ const frameIds = (d) => (X.framed ? [...hByTag(d.id, 'iframe'), ...hByTag(d.id, 
 const isPlug = (s) => (s.local === 'object' || s.local === 'embed') && s.ns === HTML;
 /** The frames of a document that have a window (states of their elements). */
 const childFrames = (d) => frameIds(d).map((id) => S(wrap(id))).filter((s) => s.frame);
+/** The same in the order in which they came into the page: `window[0]`, `window[1]` … */
+const numberedFrames = (d) => childFrames(d).sort((a, b) => a.cameAt - b.cameAt);
 
 // ---- what scripts see of a window (HTML 7.2.3 "WindowProxy"). A frame or a tab gets a new window with every page, but
 // for scripts it is always the same object: `S(window).outer`, made by the engine, which stands for the window of now
@@ -62,6 +64,7 @@ const holderWaits = (s) => !!s.frame && (s.tab ? !s.gone : connected(s));
 /** Puts a new window in its holder. */
 function holdWindow(s, w) {
   const state = S(w);
+  if (!s.frame) s.cameAt = X.frameCame = (X.frameCame ?? 0) + 1;
   s.frame = w;
   s.stands = newRealm.outer(w, narrowWindow(w), s.stands);
   state.outer = s.stands;
@@ -145,7 +148,7 @@ function narrowWindow(w) {
   /** A frame of it by number or by name. */
   const frameAt = (k) => {
     if (typeof k !== 'string' || k === '') return undefined;
-    const l = childFrames(S(s.api.document)), f = /^\d+$/.test(k) ? l[k] : l.find((x) => holderName(x) === k && reaches(S(s.api.document), S(S(x.frame).api.document)));
+    const l = numberedFrames(S(s.api.document)), f = /^\d+$/.test(k) ? l[k] : l.find((x) => holderName(x) === k && reaches(S(s.api.document), S(S(x.frame).api.document)));
     return f ? other(f.frame) : undefined;
   };
   return seen;
@@ -187,7 +190,8 @@ function createFrame(s) {
   if (d.coep) S(S(w).api.document).endpoints = d.endpoints;
   if (!S(S(w).api.document).origin.startsWith('null:')) S(S(w).api.document).shares = d;
   givePermissions(s, S(S(w).api.document), null);
-  s.stands = s.targetName = undefined;
+  s.stands = undefined;
+  s.targetName = hAttr(s.id, 'name') ?? '';
   holdWindow(s, w);
   S(w).around = originsAround(s);
   S(w).initial = true;
@@ -219,10 +223,8 @@ function makeWindow(s, doc, url, contentType, loading, from = holderDoc(s)) {
 function refreshFrames(d) {
   const w = d.view;
   if (!w) return;
-  const n = childFrames(d).length, s = S(w);
-  for (let i = s.frameCount ?? 0; i < n; i++) {
-    oDefine(w, `${i}`, { get: () => { const f = childFrames(d)[i]; return f ? contentWindow(f) : undefined; }, enumerable: true, configurable: true });
-  }
+  const l = numberedFrames(d), n = l.length, s = S(w);
+  for (let i = 0; i < n; i++) oDefine(w, `${i}`, { value: contentWindow(l[i]) ?? undefined, writable: false, enumerable: true, configurable: true });
   for (let i = n; i < (s.frameCount ?? 0); i++) delete w[i];
   s.frameCount = n;
 }
@@ -295,7 +297,7 @@ function queueFrame(s, url, text, contentType, how = {}) {
   const stopped = !s.tab && !how.ready && ((X.policed && /^(?:data|blob):/.test(url) && policyStops(docState(s), { dest: s.local }, hUrlParse(url, null) ?? [], url))
     || (docState(s).coep !== undefined && !how.script && /^(?:data:|blob:|about:blank)/.test(url) && !embedsWell(docState(s), url.startsWith('blob:') ? blobAt(url)?.by?.coep : (how.by ?? docState(s)).coep, url, 'navigation')));
   if (stopped) text = '';
-  if (!S(s.frame).initial && !how.script) { s.leaving = true; try { askLeave(s.frame); } finally { s.leaving = false; } if (!holderWaits(s)) return; }
+  if ((!S(s.frame).initial || S(s.frame).listeners?.some((l) => l.type === 'beforeunload')) && !how.script) { s.leaving = true; try { askLeave(s.frame); } finally { s.leaving = false; } if (!holderWaits(s)) return; }
   // A newer address takes the place of one that has not come yet.
   if (s.going) { X.frames.delete(s.going.id); s.going.stop?.(); }
   const f = { id: ++X.frameId, s, url, text, contentType, around: s.tab ? [] : originsAround(s), box: s.tab ? s.box : sandboxFor(s), by: how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), method: how.method ?? 'GET', bytes: how.bytes ?? null, type: how.type, policy: how.policy ?? '', user: how.user ?? false, reload: how.reload ?? false, entry: how.entry ?? (how.reload ? s.entry : null), replace: how.replace ?? false, script: how.script ?? false, form: how.form ?? false, stopped, ready: how.ready, charset: how.charset, began: hNow() };
@@ -320,6 +322,8 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
     if (stays) {} else if (!f.entry && !f.replace) keepNested(s); else if (f.entry && !f.reload) keepNested(s);
     s.leaving = true;
     f.unloads = [hNow()];
+    const leaves = S(S(s.frame).api.document), again = address === leaves.url && !f.script && f.method === 'GET' && sameOrigin(f.by, leaves);
+    leaves.goesTo = ok && !answer?.crossed && (address.startsWith('about:') ? sameOrigin(f.by, leaves) : originOfUrl(address) === originOf(leaves)) ? { url: address, entry: f.entry, type: f.reload ? 'reload' : f.entry ? 'traverse' : f.replace || again ? 'replace' : 'push' } : null;
     try { unloadWindow(s.frame, stays); } finally { s.leaving = false; }
     f.unloads.push(hNow());
     // (Who waits for this navigation goes on waiting: it has not failed.)
@@ -424,7 +428,7 @@ function askLeave(w) {
   } finally { d.leaves--; }
   return free;
 }
-/** HTML 7.4.2.3 "unload a document": the last events, first in the frames inside. */
+/** HTML 7.4.2.3 "unload a document": the last events, here and then in the frames inside. */
 function unloadWindow(w, stays = false) {
   const s = S(w);
   if (s.dead || s.unloaded) return;
@@ -435,14 +439,15 @@ function unloadWindow(w, stays = false) {
 }
 function unloadSteps(w, s, stays) {
   if (!stays && !s.worker) keepFields(w);
-  for (const f of childFrames(S(s.api.document))) unloadWindow(f.frame, stays);
   const d = s.api.document, event = (name, type, init, target, ...over) => { if (s.dead) return; X.leaves = (X.leaves ?? 0) + 1; try { dispatch(S(target), target, s.api.event(name, type, init), ...over); } finally { X.leaves--; } };
   // (Told only to who listens: it was drawn for the last time.)
-  if (s.listeners?.some((l) => l.type === 'pageswap')) event('PageSwapEvent', 'pageswap', {}, w);
+  if (s.listeners?.some((l) => l.type === 'pageswap')) event('PageSwapEvent', 'pageswap', { activation: S(d).goesTo ? s.api.leavesFor(S(d).goesTo) : null }, w);
   event('PageTransitionEvent', 'pagehide', { bubbles: true, cancelable: true, persisted: stays }, w, d);
   s.gone = true;
   if (!tabOf(w).hidden) event('Event', 'visibilitychange', { bubbles: true }, d);
   if (!stays && permits(S(d), 'unload')) event('Event', 'unload', {}, w, d);
+  // The frames inside hear it after the page around them.
+  if (!s.dead) for (const f of childFrames(S(d))) unloadWindow(f.frame, stays);
   s.api.sendLater?.();
 }
 
@@ -514,6 +519,8 @@ function killWindow(w) {
   for (const x of [...X.sockets.values()]) if (x.window === w) { X.sockets.delete(x.socket); if (x.ready !== 3) hSocketClose(x.socket, 1001, ''); }
   newRealm.release(w);
   for (const f of childFrames(S(s.api.document))) { killWindow(f.frame); f.frame = null; }
+  for (let i = 0; i < (s.frameCount ?? 0); i++) delete w[i];
+  s.frameCount = 0;
   const d = S(s.api.document);
   d.view = null;
   d.oldRegistry = s.registry;

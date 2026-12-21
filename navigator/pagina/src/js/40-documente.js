@@ -16,7 +16,8 @@ function baseUrl(doc) {
   const now = X.version - X.attrs;
   if (doc.basesAt !== now) { doc.bases = hByTag(doc.id, 'base', HTML, true); doc.basesAt = now; }
   for (const id of doc.bases) { const h = hAttr(id, 'href'); if (h !== null) { const u = hResolve(h, own); return u === null || /^(?:data|javascript):/.test(u) || (X.policed && baseStops(doc, u)) ? own : u; } }
-  return own;
+  // (A copy of a document without a <base> has the address that the first one had then.)
+  return (doc.bases.length === 0 && doc.copiedBase) || own;
 }
 /** The elements that a document has as properties of its own (HTML 3.1.6): by name, some by `id` too. Like the other
  *  engines try to, we do not let them hide what a document always has (`document.forms`). */
@@ -148,7 +149,6 @@ class Document extends Node {
     if (n.k === DOCUMENT) fail('NotSupportedError', 'A document cannot be adopted');
     if (n.host) fail('HierarchyRequestError', 'A shadow root cannot be adopted');
     if (n.k === ATTRIBUTE) { if (n.el) dropAttr(n.el, n.ns, n.local); n.doc = this; return node; }
-    if (n.k === FRAGMENT && n.templateHost) return node;
     adoptInto(n, s.id);
     if (X.backup.length) settleReactions();
     return node;
@@ -409,6 +409,9 @@ function writeDocument(s, text) {
   s.writePoint = last;
 }
 
+/** What a method makes belongs to the page of its document, whoever has called it from another frame. */
+const homeApi = (d) => { const w = d.view; return w && w !== win && !S(w).dead ? S(w).api : null; };
+const newDocFor = (d, html) => (homeApi(d)?.newDoc ?? newDoc)(html);
 class DOMImplementation {
   constructor() { illegal(); }
   createDocumentType(name, publicId, systemId) {
@@ -421,7 +424,7 @@ class DOMImplementation {
     if (arguments.length < 2) few(2, arguments.length);
     const n = nsArg(ns), q = strNullEmpty(name), dt = nodeOrNull(doctype);
     if (dt && dt.k !== DOCTYPE) throw new TypeError('not a DocumentType');
-    const s = S(wrap(newDoc(false)));
+    const s = S(wrap(newDocFor(S(this).doc, false)));
     s.originOf = S(this).doc;
     let el = null;
     if (q !== '') { const [a, b, c] = extract(n, q, true); el = createElementIn(s.id, a, b, c, null, true); }
@@ -431,7 +434,7 @@ class DOMImplementation {
     return s.self;
   }
   createHTMLDocument(title = undefined) {
-    const s = S(wrap(newDoc(true))), make = (n) => hCreate(s.id, ELEMENT, HTML, '', n);
+    const s = S(wrap(newDocFor(S(this).doc, true))), make = (n) => hCreate(s.id, ELEMENT, HTML, '', n);
     s.originOf = S(this).doc;
     hInsert(s.id, hCreate(s.id, DOCTYPE, 'html', '', ''), null);
     const html = make('html'), head = make('head');

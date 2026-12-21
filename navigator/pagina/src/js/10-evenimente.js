@@ -467,17 +467,18 @@ function dispatchPlain(s, target, event, e, targetOverride) {
     if (activation !== null) undo = preActivation(activation, activation.self);
   }
   const legacy = e.trusted ? LEGACY_TYPES[type] : undefined;
-  // The steps where something is waiting for this event; looked for again only if a listener was added meanwhile.
-  const busy = waiting(wrappers, path, 'listeners');
+  // The steps where something is waiting for this event (4 × step, + 1 on the way down, + 2 on the way up); looked for again only if a
+  // listener was added meanwhile.
+  const busy = waiting(wrappers, path, 'listeners', type, legacy);
   if (busy.length !== 0) {
-    const before = X.added;
+    const before = X.added, w = s.id === undefined ? undefined : doc !== null ? doc.view : windowOf(s);
     let i = n;
-    for (let j = busy.length - 1; j >= 0 && !e.stop && X.added === before; j--) { i = busy[j]; plainStep(e, event, path, i, true, type, legacy); }
-    if (X.added !== before) while (--i >= 0 && !e.stop) plainStep(e, event, path, i, true, type, legacy);
+    for (let j = busy.length - 1; j >= 0 && !e.stop && X.added === before; j--) { const b = busy[j]; i = b >> 2; if (b & 1) plainStep(e, event, path, i, true, type, legacy, w); }
+    if (X.added !== before) while (--i >= 0 && !e.stop) plainStep(e, event, path, i, true, type, legacy, w);
     const end = e.bubbles ? n : 1;
     i = -1;
-    for (let j = 0; j < busy.length && busy[j] < end && !e.stop && X.added === before; j++) { i = busy[j]; plainStep(e, event, path, i, false, type, legacy); }
-    if (X.added !== before) while (++i < end && !e.stop) plainStep(e, event, path, i, false, type, legacy);
+    for (let j = 0; j < busy.length && !e.stop && X.added === before; j++) { const b = busy[j]; if (b >> 2 >= end) break; i = b >> 2; if (b & 2) plainStep(e, event, path, i, false, type, legacy, w); }
+    if (X.added !== before) while (++i < end && !e.stop) plainStep(e, event, path, i, false, type, legacy, w);
   }
   e.phase = NONE; e.current = null; e.path = EVENT_STATE.path;
   e.dispatching = false; e.plain = false; e.stop = false; e.stopNow = false;
@@ -487,7 +488,7 @@ function dispatchPlain(s, target, event, e, targetOverride) {
   }
   return !e.canceled;
 }
-function plainStep(e, event, path, i, capture, type, legacy) {
+function plainStep(e, event, path, i, capture, type, legacy, w) {
   const x = path[i], self = typeof x === 'number' ? wrappers[x] : x;
   if (self === undefined) return;
   const st = S(self), list = st.listeners;
@@ -496,8 +497,8 @@ function plainStep(e, event, path, i, capture, type, legacy) {
   e.phase = i === 0 ? AT_TARGET : capture ? CAPTURING_PHASE : BUBBLING_PHASE;
   e.current = self;
   const snapshot = list.length === 1 ? list : list.slice();
-  if (innerInvoke(e, event, snapshot, st, false, capture)) return;
-  if (legacy !== undefined) { e.type = legacy; innerInvoke(e, event, snapshot, st, false, capture); e.type = type; }
+  if (innerInvoke(e, event, snapshot, st, false, capture, w)) return;
+  if (legacy !== undefined) { e.type = legacy; innerInvoke(e, event, snapshot, st, false, capture, w); e.type = type; }
 }
 
 /** DOM "dispatch": false when the event was canceled. */
@@ -620,9 +621,10 @@ const cleanUp = () => { if (--X.depth === 0 && checkpoint()) endFresh(); };
 const endFresh = () => { const l = X.freshTxs; if (l) { X.freshTxs = null; for (const f of l) f(); } };
 /** The window of a function's own realm: errors in it are reported there. */
 const homeOf = (f, other = win) => { if (typeof f !== 'function') return other; const w = newRealm.home(f); return branded(w) && S(w).api !== undefined ? w : other; };
-function innerInvoke(e, event, list, state, inShadow, capture) {
+/** `w` = the window of the target, when it is known. */
+function innerInvoke(e, event, list, state, inShadow, capture, w = windowOf(state)) {
   let found = false;
-  const w = windowOf(state), ws = w ? S(w) : null;
+  const ws = w ? S(w) : null, before = ws?.event, { running } = X, top = X.depth === 0;
   // Scripts of a page that is gone do not run.
   if (ws !== null && ws.dead) return found;
   const { type } = e;
@@ -631,24 +633,24 @@ function innerInvoke(e, event, list, state, inShadow, capture) {
     if (l.type !== type || l.capture !== capture || l.removed) continue;
     found = true;
     if (l.once) removeListener(state, l);
-    const before = ws?.event, running = X.running;
     if (ws) { X.running = w; ws.event = inShadow ? undefined : event; }
     if (l.passive) e.passive = true;
-    const at = X.depth === 0 ? hWork(0) : 0;
+    const at = top ? hWork(0) : 0, { callback } = l;
     if (at !== 0 && X.input !== null && e.view !== undefined) sawInput(e);
     X.depth++;
     try {
-      if (l.handler) l.handler(event, e);
-      else if (typeof l.callback === 'function') rApply(l.callback, seenAs(e.current), [event]);
+      // (That of an `on…` handler is an object.)
+      if (typeof callback === 'function') rApply(callback, X.framed ? seenAs(e.current) : e.current, [event]);
+      else if (l.handler) l.handler(event, e);
       else {
         const f = l.callback.handleEvent;
         if (typeof f !== 'function') throw new TypeError('handleEvent is not a function');
         rApply(f, l.callback, [event]);
       }
     } catch (x) { X.listenerThrew = true; reportException(x, homeOf(l.handler ? state.handlers?.[l.name]?.value : l.callback, w ?? win)); }
-    cleanUp();
+    if (top) cleanUp(); else X.depth--;
     if (at !== 0) left(at, 'event-listener', e.current, l.handler ? state.handlers?.[l.name]?.value : typeof l.callback === 'function' ? l.callback : l.callback.handleEvent, w ?? win, e.type);
-    e.passive = false;
+    if (l.passive) e.passive = false;
     if (ws) { ws.event = before; X.running = running; }
     if (e.stopNow) return found;
   }

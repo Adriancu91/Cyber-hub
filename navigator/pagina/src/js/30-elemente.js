@@ -15,6 +15,7 @@ class Attr extends Node {
 idl(Attr);
 function A(o) { const s = S(o); if (s.k !== ATTRIBUTE) throw new TypeError('Illegal invocation'); return s; }
 function newAttr(doc, ns, prefix, local, value) {
+  if (X.framed && doc) { const h = homeApi(S(doc)); if (h) return h.newAttr(doc, ns, prefix, local, value); }
   const a = oCreate(Attr.prototype);
   return brand(a, { k: ATTRIBUTE, self: a, ns, prefix, local, value, el: null, doc, listeners: null });
 }
@@ -377,6 +378,7 @@ class Element extends Node {
     X.policyQuiet = content !== null;
     let f;
     try { f = parseFragment(s, t); } finally { X.policyQuiet = false; }
+    if (content === null) upgradeAway(f, s);
     replaceAll(f, content === null ? s : S(wrap(content)));
   }
   get outerHTML() { const s = E(this); return isHtmlDoc(s) ? htmlText(s.id, true) : xmlText(s.id, true); }
@@ -420,6 +422,8 @@ function parseFragment(context, text, place = context) {
   if (text.includes('<input') || text.includes('<select') || text.includes('<textarea')) for (const id of hByTags(f, 'form fieldset input button select textarea')) { const s = S(wrap(id)); if (s.ns === HTML) fieldMade(s); }
   return parsedFragment(f, place, text, false);
 }
+/** Elements of the page's own kinds are made at once also when the place (state) is not in the page: nothing else would tell them. */
+function upgradeAway(f, place) { if (X.customElementsUsed && !connected(place)) for (const id of customIn(f.id)) upgradeHere(id, place); }
 /** The end of it, whoever the parser was. */
 function parsedFragment(f, place, text, runScripts) {
   markParsed(f, !runScripts);
@@ -513,7 +517,7 @@ class ShadowRoot extends DocumentFragment {
   get serializable() { return S(this).serializable; }
   get customElementRegistry() { const r = registryOf(S(this)); return r ? registryObject(r) : null; }
   get innerHTML() { return htmlText(N(this).id, false); }
-  set innerHTML(v) { const s = N(this); replaceAll(parseFragment(S(s.host), strNullEmpty(v), s), s); }
+  set innerHTML(v) { const s = N(this), f = parseFragment(S(s.host), strNullEmpty(v), s); upgradeAway(f, s); replaceAll(f, s); }
   get activeElement() {
     const s = N(this), a = docState(s).active;
     if (!a || !connected(a)) return null;
@@ -578,6 +582,8 @@ function declareShadow(id, filled = false) {
   root.declarative = true;
   root.forInternals = true;
   hRemove(id);
+  // (html.rs, `patch_for`: where the marks of `<template for>` are now.)
+  hSetAttr(id, '', '', 'patch-root', `${root.id}`);
   if (content !== null) { moveInto(content, root); if (!filled) X.declared.push([content, root]); }
   return true;
 }
@@ -1566,7 +1572,6 @@ function formAttribute(el, local, old, value) {
   if (local === 'disabled' && el.local === 'optgroup' && X.mirrors) chosenAgain(lineList(el.id));
   if (el.local === 'select' && X.mirrors) { if (local === 'size') chosenAgain(el); else if (local === 'multiple' && (old === null) !== (value === null)) { if (value === null) showChosen(el); else showAllLines(el); } }
   if ((local === 'src' || local === 'srcdoc') && (el.local === 'iframe' || el.local === 'frame') && el.frame && !el.inserting && !(local === 'src' && hAttr(el.id, 'srcdoc') !== null)) navigateFrame(el, false);
-  if (local === 'name' && el.frame && !isPlug(el)) el.targetName = undefined;
   if ((local === 'type' || local === (el.local === 'object' ? 'data' : 'src')) && isPlug(el) && connected(el)) plugChanged(el);
   if (el.local === 'img' || el.local === 'source') imageAttribute(el, local, old, value);
   if (ALL && ((el.local === 'video' && local === 'poster') || (el.local === 'input' && local === 'src')) && connected(el)) otherPicture(el);

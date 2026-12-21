@@ -67,12 +67,12 @@ class BroadcastChannel extends EventTarget {
     const data = structuredClone(message), origin = originText(S(document));
     if (S(win).dead) return;
     X.channels = X.channels.filter((c) => c.open && !S(c.window).dead);
-    for (const c of X.channels) if (c !== s && c.name === s.name && c.origin === s.origin && c.part === s.part) addTimer(() => {
+    for (const c of X.channels) if (c !== s && c.name === s.name && c.origin === s.origin && c.part === s.part) S(c.window).api.task(() => {
       const give = () => { if (c.open && !S(c.window).dead) S(c.window).api.broadcast(c, data, origin); };
       // A page that was left does not hear it: it will be read again. Its workers hear it later.
       if (S(c.window).frozen && (S(c.window).worker ? heldFor(c.window, give) : evict(c.window))) return;
       give();
-    }, 0, false, []);
+    });
   }
   close() { S(this).open = false; }
 }

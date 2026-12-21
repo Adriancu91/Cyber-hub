@@ -6,7 +6,7 @@ lazy('Navigation NavigationHistoryEntry NavigationDestination NavigationTransiti
 
 const nav = { listeners: null, self: null, /* Entry of the history → its object: */ objs: new Map(), /* The event at work, with what it waits for: */ ongoing: null, /* What `navigate()` and `reload()` have asked: */ upcoming: null, /* The same for `traverseTo`, by key: */ travel: new Map(), transition: null };
 const stored = (v) => structuredClone(v, true), idOf = (e) => (e.id ??= uuid()), keyOf = (e) => (e.key ??= uuid());
-const alive = () => !S(win).dead && !S(win).unloaded && tabHolder(win)?.frame === win;
+const alive = () => !S(win).dead && !S(win).gone && tabHolder(win)?.frame === win;
 /** "Has entries and events disabled". */
 const disabled = () => !alive() || !!S(win).initial || originOf(S(document)).startsWith('null:');
 const originOfEntry = (e) => (e.doc === S(document).id ? originText(S(document)) : e.origin ?? originOfUrl(e.url));
@@ -345,6 +345,8 @@ idl(Navigation);
 nav.self = brand(oCreate(Navigation.prototype), nav);
 oDefine(win, 'navigation', { ...oGetDesc({ get navigation() { return nav.self; }, set navigation(v) { oDefine(win, 'navigation', { value: v, writable: true, enumerable: true, configurable: true }); } }, 'navigation'), enumerable: true, configurable: true });
 Object.assign(nav, { begin, goingTo, entered, prune, giveUp, whenAll, objOf });
+/** What a page on its way out is told of where it goes (`pageswap`). */
+nav.leavesFor = ({ url, entry, type }) => brand(oCreate(NavigationActivation.prototype), { from: current(), entry: objOf(entry ?? { url, doc: -1, origin: originOfUrl(url) }), type });
 S(win).nav = nav;
 S(win).ending.add(() => giveUp());
 X.navUsed = true;
