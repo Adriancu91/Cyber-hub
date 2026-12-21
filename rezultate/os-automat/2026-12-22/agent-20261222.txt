@@ -1,0 +1,20 @@
+2026-12-22 00:07 tura 131
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video (adunare q8, tinta 124.810 pasi, lot 6). Testul nu s-a terminat inca, iar jurnalul nu arata pasul curent, viteza sau pierderile. Nu exista alte lucrari in coada.
+
+**Placa video:** e incarcata 100%, memoria ei 69%. Are 66 °C, nucleul merge la 1920 MHz, memoria la 9501 MHz, in starea de performanta maxima (P0).
+
+**Putere:** consuma in medie aproximativ 280 W dintr-o limita de 290 W, deci aproape de plafon. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e de la temperatura.
+
+**Calculator:** e pornit de aproximativ 4 h 44 min. Foloseste aproximativ 7,2 GiB de memorie si mai are libera aproximativ 120 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Jurnalul are doar mesaje informative repetate de la placa video.
+
+2026-12-22 00:19 tura 136
+**Ruleaza acum:** pasul 5 din 6 al listei automate, testul pe placa video (adunare q8, lot 6, 124810 pasi tinta). Raportul se scrie in /usb/auto/raport-20261221-1924.txt. Nu sunt alte lucrari in /usb/lucrari.
+
+**Placa video:** 65,9 °C, nucleu la 1920 MHz, memorie la 9501 MHz, stare P0. Incarcarea nucleului e 99 (valoare bruta), a memoriei 70. Consuma 279 W din limita de 290 W.
+
+**Calculatorul:** pornit de aproximativ 4 h 55 min. Memoria folosita e ~7,2 GiB, cea libera ~120 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza un motiv de incetinire (cod 0x04), dar nu e cel de temperatura. Randurile noi nu contin cifre despre pasii parcursi, viteza sau pierderi, deci progresul testului nu se vede inca.
+
