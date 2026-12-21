@@ -431,3 +431,26 @@ Fara erori sau avertismente in randurile noi. Testul de la pasul 3 nu s-a termin
 
 **Jurnal:** placa video primeste in bucla aceleasi comenzi, la cateva sutimi de secunda distanta. Nu apar erori sau avertismente, doar mesaje obisnuite (INFO). Nu exista lucrari in /usb/lucrari.
 
+2026-12-21 22:50 tura 96
+**Ruleaza:** lista automata, pasul 5 din 6, testul placii (pas q8 cu adunare, lot 6, 124 810 pasi planificati). Jurnalul nu arata inca pasul atins, viteza sau pierderile. Nu e incarcata nicio lucrare din /usb/lucrari.
+**Placa video:** 65,6 °C, nucleu la 1920 MHz si incarcat 99%, memoria la 9501 MHz si incarcata 72%, stare de performanta maxima (P0).
+**Putere:** 280,3 W din limita de 290 W. Placa semnaleaza o incetinire cu codul 4, care nu e termica.
+**Calculator:** pornit de aproximativ 3 ore si 26 de minute. Memorie folosita aproximativ 7,2 GiB, libera aproximativ 120,5 GiB. Reteaua merge (100 Mb/s).
+**Abateri:** nicio eroare sau avertisment. Jurnalul repeta normal aceleasi scrieri catre placa, iar soneria canalului de lucru e marcata „scriere fara recitire” (nota informativa).
+
+2026-12-21 23:01 tura 101
+**Ce ruleaza:** lista automata e la pasul 5 din 6, testul placii video cu 124.810 pasi planificati. Jurnalul nou nu arata inca pasul curent, viteza sau pierderile. Nu exista alte lucrari in /usb/lucrari.
+
+**Placa video:** 65 °C, lucreaza la putere maxima (P0), nucleul la 1920 MHz si memoria la 9501 MHz. Incarcarea e de 99% la nucleu si 72% la memorie. Consuma ~280 W din limita de 290 W.
+
+**Calculator:** pornit de ~3 h 37 min. Foloseste ~7,2 GiB de memorie si mai are libera ~120 GiB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e de la temperatura. Testul 5/6 nu s-a terminat inca.
+
+2026-12-21 23:12 tura 106
+**Acum ruleaza:** lista automata, la pasul 5 din 6: un test pe placa video care are de facut 124.810 pasi (lot 6). Nu ruleaza nicio alta lucrare.
+
+**Cifre:** calculatorul e pornit de aproximativ 3 ore si 48 de minute. Memoria are 120 GiB libere si aproximativ 7,2 GiB folositi. Reteaua e conectata la 100 Mb/s. Randurile noi nu arata cati pasi s-au facut, viteza, pierderile sau temperatura.
+
+**Jurnal:** sunt doar mesaje obisnuite de la placa video, care se repeta la cateva sutimi de secunda. Nu apare nicio eroare si niciun avertisment. Testul 5/6 nu s-a terminat inca, iar raportul se scrie in /usb/auto/raport-20261221-1924.txt.
+
