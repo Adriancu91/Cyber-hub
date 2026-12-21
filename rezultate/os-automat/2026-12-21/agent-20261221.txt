@@ -1,0 +1,7 @@
+2026-12-21 14:01 tura 1
+- **Acum:** calculatorul e pornit de aproximativ 13 minute (768 s). Lista automata e in lucru, la pasul 3 din 3: un test pe placa (`test-placa`). Raportul se scrie in `raport-20261221-1359.txt`.
+- **Cifre:** nu exista inca pasi, viteza, pierderi sau temperatura, pentru ca testul n-a raportat nimic. Memoria e aproape toata libera: aproximativ 127 GiB liberi, aproximativ 166 MiB folositi. Reteaua merge la 100 Mb/s.
+- **Runda Q-11:** s-a incheiat la 339 s, cu 1 rulat, 0 refuzate. Insa testele pe placa pornite au fost **0**, deci testul propriu-zis nu a rulat in acea runda.
+- **Runda Q-12:** a pornit la 649 s si nu are inca rezultat.
+- **Abateri:** nu exista erori sau avertismente in jurnal. Toate programele care au rulat s-au oprit fara erori (cod 0).
+
