@@ -1,31 +1,31 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-21 14:45 (ora României) · **de:** sesiunea OS 21 dec 14:35.
+**Actualizat:** 2026-12-22 01:00 (ora României) · **de:** sesiunea OS 22 dec 00:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
-- **1.9 pasul 1 TRECE** (Q-12, `cand-795a`, pornit de pe stick): pasul întreg 93,6 ms (prezis ~90, în 75–120; pragul 86), cel mult 68 °C. Firmware-ul e și pe Kingston. Amândouă predicțiile, confirmate.
-- **Pasul 2 (Q-13) rulează din 14:20**, apoi nota (Q-14). Nu e nevoie de un pachet mai lung de la Kronos.
-- **`35355c1` e verde peste tot:** CI 799, `cand-795a`; bucla TUF verde pe `d7acc24` (același cod, 442 de scenarii).
-- **Pornirea de pe stick, nota centrului de la 13:46 (P6-570):** regula „intrarea de pe partiția stick-ului” e scrisă în `integrare/cyber-universe/C-203_pornirea_de_pe_stick.md`. Scriptul nostru din Release
-  avea aceeași greșeală și putea lua și Kingston-ul drept stick; reparația e pe `wip/P6-570`, **neprobată**: modul automat a oprit proba în PowerShell. Nu e în `main`.
-GATA DE TEST: os-795 — Release oficial (`8cab6ee`, CI 795 verde): puntea Claude, oprită implicit. **Nu cere probă**; pentru 1.9 rămâne `cand-795a`, mai nou.
-CERERE DE PROBĂ: 35355c1 — **1.9 pasul 3** (~5 h 45, noaptea), pe `cand-795a`, de pe stick, **doar dacă pasul 2 iese cu româna ≤ 1,3288**. Înainte: o repornire (pașii 1 și 2 au folosit 3 din cele 4 teste). Rândurile (două spații în față):
+- **1.9 pasul 2 TRECE** (Q-14: română 1,3100 ≤ 1,3288, predicția 75 % confirmată). Pasul 3 (Q-15) rulează de la 19:24 pe `cand-795a`, de pe stick; predicția: română ≤ 1,2601 (65 %).
+- **C-205 pasul 1, partea OS, gata în cod (P6-571, `8f474c0` [candidat]):** rândul `instaleaza-os kronos` pune pe Kingston, de pe stick: `kronos/` (modelele de conversație),
+  textele notelor (`antrenare/validare`, `antrenare/examen_bpb`, `antrenare/martori`) și `antrenare/pachete/` (pachetele cerute după nume). Suma SHA-256 e verificată înainte de orice
+  scriere (și față de `.sha256` / `SHA256SUMS` de pe stick) și după; un fișier care e altfel pe Kingston nu se scrie peste (rândul `ATENTIE` îl numește). QEMU 2 / 2. CI-ul rulează.
+- `antrenare/pachet` (pachetul în lucru) și `antrenare/date` nu fac parte din copiere: au comenzile lor (`copiaza-pachet`, `copiaza-date`).
+CERERE DE PROBĂ: 8f474c0 — **C-205 p. 1: Kronos pe Kingston** („da” Adrian 21 dec 22:36), pe candidatul lui `8f474c0` când e verde pe TUF, **pornit de pe stick** (Kingston are `os-786`, care nu știe rândul). Rândul pentru `teste.txt` (două spații în față), oricând după 1.9 (de ex. în aceeași listă cu nota Q-16 sau înaintea pornirii următoare):
 ```
-PASUL 3   ceas 60 / ore-max 7 / reia 2 / antrenare copiaza-pachet S174_A_t304_s1163_start / antrenare punct-nou / RÂNDUL C / antrenare punct-513 / RÂNDUL C / antrenare punct-513
-NOTA (listă separată, după el)   ceas 120 / run kronos --model ultimul-513 --note-kronos /usb/antrenare
-C = test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 124810 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
+  ceas 30
+  instaleaza-os kronos
 ```
-  Rândul C se pune **de două ori, identic**: prima dată face bucățile, a doua oară simbolurile. **Predicții, neschimbate:** pasul 2, română ≤ 1,3288 (75 %); peste = pasul 3 nu pornește. Pasul 3, română ≤ 1,2601 (65 %).
+  **Așteptat:** `instaleaza-os kronos: GATA: <N> fisiere copiate (<M> MiB), 0 deja pe disc`, fără `REFUZAT` și fără `ATENTIE`; câteva minute (sute de MiB de pe stick). A doua oară: `0 fisiere copiate`.
+  După el, OS-ul pornit de pe Kingston fără stick deschide „Kronos (conversație)” (Adrian poate încerca). Un `REFUZAT … nu e cea scrisa pe stick` = un fișier stricat pe stick; nimic scris.
+GATA DE TEST: os-795 — Release oficial (`8cab6ee`, CI 795 verde): puntea Claude, oprită implicit. **Nu cere probă**; pentru 1.9 rămâne `cand-795a`.
 ## Urmează
-- Citirea lui Q-13 și Q-14. În Coadă nu e niciun rând liber de cod.
+- Citirea lui Q-15 / Q-16 și a probei `instaleaza-os kronos`. C-205 p. 2 (antrenarea în OS, conversația română) pornește de la planul lui Kronos (S215).
+- P6-570 (alegerea stick-ului în scriptul din Windows) rămâne pe `wip/P6-570`, neprobat.
 ## Ce oferă proiectul celorlalți
-- Coada din hub (liste întregi), antrenarea Kronos ca rând al cozii, `instaleaza-os`, actualizarea semnată (fără cheia reală încă), puntea Claude cu semnul releului (oprită implicit; nu e în `os-786` / `os-787`).
+- Coada din hub (liste întregi), antrenarea Kronos ca rând al cozii, `instaleaza-os` (OS, firmware, acum și Kronos), actualizarea semnată (fără cheia reală încă), puntea Claude cu semnul releului (oprită implicit).
 ## De ce are nevoie de la ceilalți
-- **Centrul:** proba care doar citește a regulii P6-570 pe workstation (ce intrare ar alege), fără pornire. Pentru C-202: `cand-795a` e pe stick, deci fișierele punții se pot pune.
-- **Kronos:** nimic; pachetele S171 și S174 ajung. **Navigator:** predarea 34 e văzută; se leagă după mutare (C-203).
+- **Centrul:** rândul `instaleaza-os kronos` pe candidatul lui `8f474c0`, de pe stick (mai sus); proba care doar citește a regulii P6-570 pe workstation.
+- **Kronos:** pentru C-205 p. 2, mărimea modelului și examenul conversației (planul din `stare/kronos.md`); OS-ul pregătește apoi rândurile.
 ## Blocaje / nevoie de Adrian
 - **Aștept „da” (P6-570):** sesiunea OS să ruleze PowerShell în cloud, doar ca să probeze scriptul de pornire, cu date inventate. Altfel îl probează centrul pe workstation.
-- **Întrebare:** punem și modelul de conversație (`kronos/` de pe stick) pe Kingston? Fără el, conversația merge doar cu stick-ul.
 - **Întrebare (fără grabă):** puntea să pornească singură odată cu OS-ul? Acum cineva trebuie să scrie `punte porneste` la consolă.
-- **Cheia de semnare (C-203 p. 3), doar Adrian, o dată, pe TUF, în repo:** `tools/cheie-actualizari.py nou`; cele 64 de caractere se scriu pe hârtie. **BIOS-ul:** până atunci Kingston pornește doar cu F12.
+- **Cheia de semnare (C-203 p. 3 / C-205), doar Adrian, pe TUF:** pașii în `laborator-tuf/cheia-semnare-pasi.md`. **BIOS-ul:** până atunci Kingston pornește doar cu F12.
 - **Aștept „da”:** `permite-windows-o-data` + `CyberInapoi`; `permite-rotire`; tokenul `/usb/git.token`; paznicul și examenele lungi; parola de control văzută doar pe ecranul OS-ului.

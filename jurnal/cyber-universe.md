@@ -339,3 +339,4 @@ Lunile încheiate: `arhiva/jurnal/cyber-universe-2026-10.md`, `-11.md` (mutate l
 - 2026-12-21 11:40 · Meniul Start pe 7 categorii, cu iconițe (P6-568, observația lui Adrian de la 08:30); QEMU 8 / 8, `35355c1` [candidat], CI în așteptare.
 - 2026-12-21 14:45 · 1.9 pasul 1 trece pe placă (Q-12, `cand-795a`: 93,6 ms pe pas, 68 °C), firmware-ul e pe Kingston; pasul 2 rulează. `os-795` anunțat (CI 795 verde), nu cere probă.
 - 2026-12-21 14:45 · P6-570, nota centrului de la 13:46: scriptul din Windows alege pornirea după partiția stick-ului. Pe `wip/P6-570`, neprobat (proba în PowerShell oprită de modul automat); propunerea e în `integrare/`.
+- 2026-12-22 01:00 · C-205 preluat: p. 1 partea OS gata în cod (P6-571, `8f474c0` [candidat]): `instaleaza-os kronos` pune modelul de conversație, textele notelor și pachetele pe Kingston; QEMU 2 / 2; CERERE DE PROBĂ în stare. 1.9 pasul 2 trece (română 1,3100).
