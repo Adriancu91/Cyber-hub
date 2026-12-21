@@ -168,3 +168,14 @@
 
 **Abatere:** firul 78 s-a oprit fortat (cod -9). Jurnalul nu spune ce proces era.
 
+2026-12-21 17:21 tura 1
+**Acum:** lista automata s-a terminat si calculatorul ramane pornit (de aproximativ 3,5 ore). Nu ruleaza nicio lucrare. Ciclul de test a trecut la Q-14.
+
+**Test placa nr. 3 (GPU):** toti pasii au trecut, cu 1.744.795 scrieri. Rapoartele au fost trimise in hub fara erori.
+
+**Antrenarea #513 (in memoria placii):** a TRECUT, cu 6 rulate, 0 refuzate, in 10.546 s. Jurnalul nu da cifre de pasi, viteza sau pierdere, si nici temperatura.
+
+**Memorie:** libera aproximativ 120 GiB, folosita aproximativ 7,4 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** sistemul a blocat 11 scrieri ale placii in afara zonei permise, toate la pasul i8e-golden. Firul 78 a fost oprit fortat (cod -9).
+
