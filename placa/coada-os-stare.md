@@ -18,3 +18,4 @@ Q-8 · PORNIT 01:39 · os-786
 Q-8 · GATA 01:57 · REZULTAT: 1 rulate, 0 refuzate, 1104 s; teste pe placa pornite: 0
 Q-9 · ESUAT 09:33 · rand gresit: in lista: `instaleaza-os firmware`: nici rand `test-placa ...`, nici rand al listei automate: comanda nu e pe lista alba
 Q-10 · PORNIT 09:59 · cand-787a
+Q-10 · ESUAT 13:49 · CICLU ESUAT: lista nu a ajuns la capat (vezi rapoartele din auto/ de pe stick)
