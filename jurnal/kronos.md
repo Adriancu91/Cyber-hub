@@ -364,3 +364,4 @@
 - 2026-12-20 14:20 · K-1 (S209): antrenarea cerută de Kronos din OS s-a încheiat la buget (Q-6, pasul 33.085, cel mult 67 °C, sumele pachetului 4 / 4, modelul `36bbcecd…`). Nota la română vine din Q-7, pe la 14:45; niciun verdict până atunci.
 - 2026-12-20 17:20 · K-1 (S209) trece din prima: română 1,330877 ≤ 1,3503, recalculată; toate cele cinci note sub limite. Drumul „Kronos cere, OS-ul antrenează și trimite notele” e dovedit; rămâne verificarea modelului în Windows. S210 rămâne pe noaptea 20→21 dec.
 - 2026-12-20 20:20 · S210 rulează în Windows din 18:59 (minutul 76 din 304 la 20:15, cel mult 62 °C, fără erori), antrenarea gata ~00:03. Modelul K-1 lipsește încă din `kgr-din-os`, deci nota lui din Windows așteaptă centrul.
+- 2026-12-21 02:20 · S210 trece: română 1,2557 ≤ 1,2601 (recalculată), d5 pe cinci semințe 0,0023 → marja acoperă sămânța; pragurile K1 rămân. Q-8 în OS a scos modelul K-1 pe stick; nota lui din Windows (S209) urmează după repornire.
