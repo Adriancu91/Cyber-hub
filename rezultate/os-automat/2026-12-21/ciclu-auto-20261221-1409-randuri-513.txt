@@ -1,0 +1,764 @@
+gpu0: varianta I8 implicita: 1 (rpc-inainte)
+gpu0: optiune I9: c135 (C-135, SIMULARE testata; pe placa doar cu Adrian) - direct forma B; N: canal fara notificator de erori; F (doar daca jetonul lui N e refuzat): canal cu id ales de noi + jeton calculat
+gpu0: 65:00.0 GeForce RTX 3070 Ti (BAR0 0xd7000000), cyber-gpu e475dbb
+gpu0: FWSEC in VBIOS: descriptor v3 la PROM 0x41208, ucode_id 9, 3 semnaturi (masca 0x0007), 59904 octeti
+gpu0: siguranta FWSEC 0x8241e0: versiunea 2 -> semnatura 2 din VBIOS
+gpu0: VRAM 8192 MiB; FRTS 0x1ffe00000..0x1fff00000
+gpu0: WPR2 coborat (pornire rece): bun
+gpu0: criteriul I6-citire: TRECE
+gpu0: Bus Master pornit (COMMAND 0x0003 -> 0x0007)
+gpu0: pasul 2: FWSEC copiat din VBIOS in RAM cu semnatura 2 si comanda FRTS: 0xea00 octeti (234 blocuri de 256 B); nimic scris in placa
+gpu0: zona DMA: 0xea00 octeti la adresa fizica 0x21da000 (sub 4 GiB, recitita)
+gpu0: pas I6 FWSEC-FRTS: ok; WPR2 0x1ffe00000..0x1fff00000 (= regiunea FRTS)
+gpu0: WPR2 citit dupa I6: LO 0x01ffe000 HI 0x01ffee00 (capat: ultimul bloc de 128 KiB) = 0x1ffe00000..0x1fff00000
+gpu0: pas i6-wpr2-citit: WPR2 0x1ffe00000..0x1fff00000 = regiunea FRTS ceruta (capat: ultimul bloc de 128 KiB)
+gpu0: I7: cele 4 fisiere GSP 570.144 de pe stick verificate (SHA-256)
+gpu0: I7 pregatire: GSP-RM .fwimage 62052 KiB, semnatura 4096 B, bootloader 24576 B, Booter 60416 B (siguranta SEC2 ucode 3 = versiunea 1)
+gpu0: I7 pregatire (varianta C-108): SetSystemInfo + SetRegistry (2 intrari) puse in coada INAINTE de Booter; nimic scris in placa
+gpu0: I7 pregatire: zona DMA 62992 KiB la 0xda00000 (recitita); radix3 nivelul 0 la 0x11699000; GspFwWprMeta la 0x116c1000; Booter la 0x116c2000; nimic scris in placa
+gpu0: I7 pregatire: cozile GSP (516 KiB) la 0x11703000, argumentele LibOS la 0x116d1000 (RMARGS 0x11702000); nimic scris in placa
+gpu0: I7 (varianta C-108): soneria cozii de comenzi inainte de Booter
+gpu0: pas I7 GSP resetat in RISC-V + Booter: ok (GspFwWprMeta 0x116c1000; cutiile GSP = pagina LibOS 0x116d1000, recitite; versiunea 570144)
+gpu0: I7: cutia SEC2 0 = 0x00000000, cutia 1 = 0x00000000, GSP RISC-V ACTIV (CPUCTL 0x00000080) -> TRECE
+gpu0: I7: cutia SEC2 0 = 0x00000000, cutia 1 = 0x00000000, GSP RISC-V ACTIV (CPUCTL 0x00000080) -> TRECE
+gpu0: E10: jurnalele LibOS din RAM (doar citire, nimic din placa): LOGINIT cuvantul 0 0x0, 0 nenule; LOGINTR cuvantul 0 0x0, 0 nenule; LOGRM cuvantul 0 0x0, 0 nenule; coada de stare: 0 cuvinte nenule (cuvintele: in jurnal la finalul randului)
+gpu0: I8: in coada: SetSystemInfo (BAR0 0xd7000000, BAR1 0xc0000000, BAR3 0xd0000000, 10de:2482 sub 1043:8813 rev 0xa1) + SetRegistry (2 intrari) (puse la I7, inainte de Booter)
+gpu0: asteptat I8 antetul cozii de stare (de la sonerie): raspuns dupa 81239 us
+gpu0: pas I8 GSP init: ok (GSP_INIT_DONE; secventiator: 1 rulari, 420 comenzi; alte evenimente: 4)
+gpu0: golden: WPR2 dupa I7 0x1f4100000..0x1ffee0000
+gpu0: golden: WPR2 = cel cerut de GspFwWprMeta; ecranul in VRAM Some((0, 870000)); zona driverului 0x10000000-0x1f4000000 (restul protejat)
+gpu0: pas golden: ok (VRAM 0x10000000-0x1f4000000; 10 buffere GR; 11 mesaje RM, fiecare cu soneria GSP; 17946 cuvinte VRAM scrise si recitite)
+gpu0: I9 c135: 1 incercari; reusita: N (detalii: randurile i9 c135 din jurnal)
+gpu0: pas I9 canal de lucru: ok (SM 8.6; 13 mesaje RM)
+gpu0: kw tabloul inainte de cererea de viteza maxima (la 1517 ms): temperatura 43 grade C, ceasul nucleului 1785 MHz, stare P0; ceasul termic: continua; puterea 74.3 W din limita 290 W, motivele incetinirii 0x1 = repaus
+gpu0: ks: viteza maxima ceruta (doar in ciclu, 600 s): inainte P0, cererea acceptata, dupa P0; verdict 2 (NoEffect)
+gpu0: kw tabloul dupa cererea de viteza maxima (1 s) (la 2557 ms): temperatura 43 grade C, ceasul nucleului 1785 MHz, stare P0; ceasul termic: continua; puterea 74.3 W din limita 290 W, motivele incetinirii niciunul
+gpu0: kw viteza maxima vazuta pe tablou: era deja sus (P0 inainte) (starea P0 -> P0, ceasul nucleului 1785 -> 1785 MHz)
+gpu0: pas I10 add64: ok (64 rezultate identice bit cu bit cu procesorul; semafor 0x100000007; soneria canalului 0xbb0090 o data; 488 cuvinte VRAM scrise si recitite)
+gpu0: I10 cost lansare: 16 lansari, mediana 1440 ns, minim 1376 ns, maxim 1600 ns, total 23136 ns
+gpu0: pas I10 cost lansare: ok (mediana 1440 ns, masurata de ceasul placii)
+gpu0: i11: 8388608 octeti; RAM->VRAM 684736 ns (12250 MB/s); VRAM->RAM 622336 ns (13479 MB/s)
+gpu0: pas I11 copiere: ok (8388608 octeti RAM -> VRAM -> RAM identici bit cu bit; 3 cuvinte VRAM recitite; 25009 cuvinte VRAM scrise si recitite)
+gpu0: i12: TRECE in marja - 782 randuri difera de oracol (primul 4), toate in marja fata de procesor; de analizat
+gpu0: i12: durate (ceasul placii): copiere sus 219680 ns, inmultire 36768 ns (72187 MB/s din W), copiere jos 3040 ns
+gpu0: pas I12 q8 matvec: ok (3072x768 Q8_0, y comparat cu procesorul)
+gpu0: i13: strat E 768 / 12 capete: 8085504 octeti (greutati + spatiu de lucru) urcati cu o copiere in 660192 ns (12247 MB/s)
+gpu0: i13: pozitia 0: TRECE - abaterea maxima fata de procesor 1.9073486e-6 (toleranta 1e-4 + 1e-4*|x|); 16 lansari, 187648 ns in total (ceasul placii)
+gpu0: i13: pozitia 1: TRECE - abaterea maxima fata de procesor 1.1920929e-6 (toleranta 1e-4 + 1e-4*|x|); 16 lansari, 190144 ns in total (ceasul placii)
+gpu0: i13: pozitia 2: TRECE - abaterea maxima fata de procesor 1.0728836e-6 (toleranta 1e-4 + 1e-4*|x|); 16 lansari, 190240 ns in total (ceasul placii)
+gpu0: i13: pozitia 3: TRECE - abaterea maxima fata de procesor 1.66893e-6 (toleranta 1e-4 + 1e-4*|x|); 16 lansari, 192160 ns in total (ceasul placii)
+gpu0: pas I13 strat: ok (E 768, 12 capete, 4 pozitii x 16 lansari, comparat cu procesorul)
+gpu0: i14: modelul de control /usb/kronos/mic_q8_0.kgr (SHA-256 ca vectori.json; greutati la intamplare, NU #513): 2 straturi, E 32, 4 capete, vocabular 16384, context 64; 35 lansari pe simbol + 1 copiere a logit-urilor
+gpu0: i14: buget VRAM (2 straturi): 1.0 MiB = greutati+lucru 0.6 + cache-uri 0.2 + programe 0.0 + lansari 0.0 + tabele 0.1 MiB; VRAM liber 7707 MiB (cea mai lunga bucata 7707 MiB)
+gpu0: i14: limite (2 straturi): 36 lansari pe simbol (cu copierea logit-urilor in RAM)
+gpu0: i14: limite: comenzi pe simbol: 1472 B (o invalidare), 1760 B (invalidare inaintea fiecarei lansari), 712 B (pe straturi); zona de comenzi: cel putin 4 KiB (are 128 KiB)
+gpu0: i14: limite: pasul valorilor inregistrarilor pe sonerie: cel putin 0x25
+gpu0: i14: limite: urcarea greutatilor: cel mult 1 bucati de 8 MiB prin arena I11
+gpu0: i14: 692480 octeti (greutati + spatiu de lucru + logit-uri) urcati in 1 bucati in 60384 ns (11467 MB/s)
+gpu0: kronos --gpu: viteza (placa): urcarea pe procesor pe parti (1 bucati, 19186 us): copia in RAM 64 us (3 promile, 10820 MB/s), pregatirea comenzilor 9 us (0 promile), trimiterea + asteptarea 19113 us (996 promile); cea mai mare: trimiterea + asteptarea
+gpu0: i14 diagnostic: 35 lansari, o invalidare pe trimitere (ca in os-305): DATE VECHI: qkv = Wqkv * h (stratul 1, lansarea 1): abaterea fata de model 2.5557635e0 - IN AFARA; fata de intrarile placii 2.5557635e0 (NU urmeaza din ele); o parte din iesire e ce dau valorile VECHI ale intrarii (cele din stratul 0), restul urmeaza din intrarile de acum
+gpu0: i14: pozitia 0 (simbolul 65): argmax placa 5933, procesor 10337, vectori 10337; abaterea maxima a logit-urilor 6.316818e0 la 9017; 16364 in afara tolerantei; 0 nefinite; 0 nescrise; marja pe procesor 2.8487873e-1
+gpu0: i14 diagnostic: qkv = Wqkv * h (stratul 1, lansarea 1): abaterea fata de model 2.5557635e0 - IN AFARA; fata de intrarile placii 2.5557635e0 (NU urmeaza din ele); o parte din iesire e ce dau valorile VECHI ale intrarii (cele din stratul 0), restul urmeaza din intrarile de acum
+gpu0: i14 diagnostic: qkv + bqkv (stratul 1, lansarea 2): abaterea fata de model 2.5557635e0 - IN AFARA; fata de intrarile placii 0e0 (urmeaza din ele)
+gpu0: i14 diagnostic: copiere K in cache (stratul 1, lansarea 3): abaterea fata de model 2.0279007e0 - IN AFARA; fata de intrarile placii 0e0 (urmeaza din ele)
+gpu0: i14 diagnostic: copiere V in cache (stratul 1, lansarea 4): abaterea fata de model 2.1863616e0 - IN AFARA; fata de intrarile placii 0e0 (urmeaza din ele)
+gpu0: i14 diagnostic: atentie (stratul 1, lansarea 5): abaterea fata de model 2.1863616e0 - IN AFARA; fata de intrarile placii 0e0 (urmeaza din ele)
+gpu0: i14 diagnostic: o = Wout * att (stratul 1, lansarea 6): abaterea fata de model 3.5783606e0 - IN AFARA; fata de intrarile placii 2.760814e0 (NU urmeaza din ele)
+gpu0: i14 diagnostic: o + bout (stratul 1, lansarea 7): abaterea fata de model 3.5783606e0 - IN AFARA; fata de intrarile placii 0e0 (urmeaza din ele)
+gpu0: i14 diagnostic: x1 = x + ob (stratul 1, lansarea 8): abaterea fata de model 3.5783606e0 - IN AFARA
+gpu0: i14 diagnostic: normalizare 2 (stratul 1, lansarea 9): abaterea fata de model 2.3857343e0 - IN AFARA; fata de intrarile placii 2.3841858e-7 (urmeaza din ele)
+gpu0: i14 diagnostic: f = Wfc * h2 (stratul 1, lansarea 10): abaterea fata de model 2.6905918e0 - IN AFARA; fata de intrarile placii 2.1524823e0 (NU urmeaza din ele); o parte din iesire e ce dau valorile VECHI ale intrarii (cele din stratul 0), restul urmeaza din intrarile de acum
+gpu0: i14 diagnostic: f + bfc (stratul 1, lansarea 11): abaterea fata de model 2.6905918e0 - IN AFARA; fata de intrarile placii 0e0 (urmeaza din ele)
+gpu0: i14 diagnostic: gelu (stratul 1, lansarea 12): abaterea fata de model 2.007237e0 - IN AFARA; fata de intrarile placii 1.1920929e-7 (urmeaza din ele)
+gpu0: i14 diagnostic: p = Wproj * g (stratul 1, lansarea 13): abaterea fata de model 2.1832442e0 - IN AFARA; fata de intrarile placii 1.3773608e0 (NU urmeaza din ele); o parte din iesire e ce dau valorile VECHI ale intrarii (cele din stratul 0), restul urmeaza din intrarile de acum
+gpu0: i14 diagnostic: p + bproj (stratul 1, lansarea 14): abaterea fata de model 2.1832442e0 - IN AFARA; fata de intrarile placii 0e0 (urmeaza din ele)
+gpu0: i14 diagnostic: x = x1 + pb (stratul 1, lansarea 15): abaterea fata de model 3.774498e0 - IN AFARA; fata de intrarile placii 0e0 (urmeaza din ele)
+gpu0: i14 diagnostic: normalizare finala (dupa straturi): abaterea fata de model 2.2598898e0 - IN AFARA; fata de intrarile placii 0e0 (urmeaza din ele)
+gpu0: i14 diagnostic: logit-uri = Emb * h (dupa straturi): abaterea fata de model 6.3168173e0 - IN AFARA; fata de intrarile placii 4.7683716e-7 (urmeaza din ele)
+gpu0: i14 diagnostic: 35 lansari, invalidare inaintea fiecarei lansari: TRECE
+gpu0: i14: pozitia 0 (simbolul 65): argmax placa 10337, procesor 10337, vectori 10337; abaterea maxima a logit-urilor 2.6226044e-6 la 2133; 0 in afara tolerantei; 0 nefinite; 0 nescrise; marja pe procesor 2.8487873e-1
+gpu0: i14 diagnostic: textele ruleaza cu: invalidare inaintea fiecarei lansari
+gpu0: i14: "Ana are mere.": TRECE - 9 pozitii, argmax ca vectori.json pe fiecare pozitie, 5 simboluri greedy [4978, 3604, 4649, 13843, 3604] identice
+gpu0: i14: "Capitala Romaniei este": TRECE - 9 pozitii, argmax ca vectori.json pe fiecare pozitie, 5 simboluri greedy [3604, 3604, 3604, 13843, 3604] identice
+gpu0: i14: "def suma(a, b):": TRECE - 11 pozitii, argmax ca vectori.json pe fiecare pozitie, 5 simboluri greedy [8117, 8117, 3604, 3604, 3604] identice
+gpu0: i14: 29 simboluri pe placa in 31 trimiteri (36 lansari pe simbol), trimise cu: invalidare inaintea fiecarei lansari; abaterea maxima a logit-urilor fata de procesor 3.5762787e-6; durata mediana a unui simbol 196416 ns (ceasul placii)
+gpu0: pas I14 simbol: ok (modelul de control, 29 simboluri comparate cu procesorul si cu vectorii lui Kronos, trimise cu: invalidare inaintea fiecarei lansari; #513 prin kronos --gpu)
+gpu0: kronos --gpu: fisa modelului: 12 straturi, 12 capete, n_emb 768, context 512, vocabular 16384
+gpu0: kronos --gpu: pachet kronos-gpt-q8-generare v1: dovedit pe placa (#513, os-346 (22 nov 2026): 16 simboluri identice cu procesorul)
+gpu0: kronos --gpu: limitele din fisa (cu argmax pe placa): limite (12 straturi): 89 lansari pe simbol (cu copierea logit-urilor in RAM)
+gpu0: kronos --gpu: limitele din fisa (cu argmax pe placa): limite: comenzi pe simbol: 3592 B (o invalidare), 4304 B (invalidare inaintea fiecarei lansari), 352 B (pe straturi); zona de comenzi: cel putin 16 KiB
+gpu0: kronos --gpu: limitele din fisa (cu argmax pe placa): limite: pasul valorilor inregistrarilor pe sonerie: cel putin 0x5a
+gpu0: kronos --gpu: limitele din fisa (cu argmax pe placa): buget VRAM (12 straturi): 142.3 MiB = greutati+lucru 105.6 + cache-uri 36.0 + programe 0.0 + lansari 0.1 + tabele 0.4 MiB
+gpu0: kronos --gpu: limitele din fisa (cu argmax pe placa): limite: urcarea greutatilor: cel mult 14 bucati de 8 MiB prin arena I11
+gpu0: kronos --gpu: /usb/kronos/kronos_513_q8_0.kgr (12 straturi, E 768, vocabular 16384, context 512): 3 simboluri date, 16 de generat
+gpu0: i14: buget VRAM (12 straturi): 142.2 MiB = greutati+lucru 105.6 + cache-uri 36.0 + programe 0.0 + lansari 0.1 + tabele 0.4 MiB; VRAM liber 7706 MiB (cea mai lunga bucata 7706 MiB)
+gpu0: i14: limite (12 straturi): 88 lansari pe simbol (cu copierea logit-urilor in RAM)
+gpu0: i14: limite: comenzi pe simbol: 3552 B (o invalidare), 4256 B (invalidare inaintea fiecarei lansari), 352 B (pe straturi); zona de comenzi: cel putin 16 KiB (are 128 KiB)
+gpu0: i14: limite: pasul valorilor inregistrarilor pe sonerie: cel putin 0x59
+gpu0: i14: buget VRAM (12 straturi): 142.3 MiB = greutati+lucru 105.6 + cache-uri 36.0 + programe 0.0 + lansari 0.1 + tabele 0.4 MiB
+gpu0: i14: limite: urcarea greutatilor: cel mult 14 bucati de 8 MiB prin arena I11
+gpu0: i14: 110786560 octeti (greutati + spatiu de lucru + logit-uri) urcati in 14 bucati in 9059360 ns (12228 MB/s)
+gpu0: kronos --gpu: viteza (placa): urcarea pe procesor pe parti (14 bucati, 143360 us): copia in RAM 14259 us (99 promile, 7769 MB/s), pregatirea comenzilor 146 us (1 promile), trimiterea + asteptarea 128955 us (899 promile); cea mai mare: trimiterea + asteptarea
+gpu0: kronos --gpu (lista lipita-ln-32, toate inmultirile pe sferturi): generare (placa): 18 pozitii, 16 simboluri noi; 513.93 simboluri/s (ceasul placii, cu pauzele driverului), 939.36 simboluri/s doar lansarile; median 1067392 ns, cel mai lent 1145632 ns (toate simbolurile cerute)
+gpu0: kronos --gpu: kt incalzirea: pozitia 0 trimisa o data inainte de ceas pe 1 liste (10687 us in afara ceasului, 12687 cuvinte VRAM la prima)
+gpu0: kronos --gpu: abaterea maxima a logit-urilor fata de procesor 1.5974045e-5; durata mediana a unui simbol 1067392 ns (ceasul placii)
+gpu0: kronos --gpu: kt lista: lipita-ln-32 (LayerNorm nou + toate inmultirile pe sferturi) singura (88 lansari pe simbol, cu copierea logit-urilor; amprenta de referinta 0x6c8501f0)
+gpu0: kronos --gpu: viteza (placa): urcarea greutatilor: 110786560 octeti in 14 bucati; placa 9059 us (12228 MB/s), procesor 143360 us (772 MB/s)
+gpu0: kronos --gpu: viteza (placa): 18 simboluri; pe placa: median 1067 us lansarile, 1067 us prima-ultima inregistrare (cel mai lent 1145 us) = 939.36 simboluri/s
+gpu0: kronos --gpu: viteza (placa): cu driverul, jurnalul si ecranul: median 1871 us pe simbol = 526.56 simboluri/s
+gpu0: kronos --gpu: viteza: placa 939.36 simboluri/s (ceasul placii), cu driverul 526.56 simboluri/s; verificarea dupa placa (motorul rapid /bin/kronos) median 15467 us/pozitie = 63.09 pozitii/s; cu verificare 56.34 simboluri/s
+gpu0: kronos --gpu: jurnalul in generare: nicio scriere pe stick intre pozitii (randurile de rutina scrise la final); 0 randuri de rutina aruncate
+gpu0: kronos --gpu: pozitiile lente (placa): 0 din 18 peste 2 x mediana (1871 us); in plus 0 us; suma 34184 us = 526.56 simboluri/s in medie
+gpu0: kronos --gpu: umbra lansarilor: recitite la final, identice (placa nu rescrie sloturile)
+gpu0: kronos --gpu: timpul pe simbol (placa, median, 18 simboluri): placa 1067 us, driver 754 us, jurnal 57 us, ecran 0 us = 1871 us (534.47 simboluri/s)
+gpu0: kronos --gpu: verificarea pe procesor (placa): median 15467 us pe pozitie; cu ea 17372 us pe simbol (57.56 simboluri/s)
+gpu0: kronos --gpu: dieta driverului: PORNITA (pushbuffer prin umbra, inregistrari nezerorizate); cuvinte VRAM scrise pe simbol (median) 130; citirea logit-urilor 50 us, argmax 88 us (median)
+gpu0: kronos --gpu: logit-urile: amprenta 0x6c8501f0 (18 pozitii), abaterea maxima 0x37860000 (biti f32)
+gpu0: kronos --gpu: timpul pe fel de lansare (placa, median pe simbol, 18 simboluri; toate ~1068 us pe simbol):
+gpu0: kronos --gpu:   atentie          251 us pe simbol (12 lansari; una 20864 ns)
+gpu0: kronos --gpu:   fc               224 us pe simbol (12 lansari; una 18720 ns)
+gpu0: kronos --gpu:   qkv              175 us pe simbol (12 lansari; una 14624 ns)
+gpu0: kronos --gpu:   proj             143 us pe simbol (12 lansari; una 11904 ns)
+gpu0: kronos --gpu:   logit             88 us pe simbol (1 lansari; una 88128 ns)
+gpu0: kronos --gpu:   out               73 us pe simbol (12 lansari; una 6080 ns)
+gpu0: kronos --gpu:   ln1               49 us pe simbol (12 lansari; una 4032 ns)
+gpu0: kronos --gpu:   ln2               46 us pe simbol (12 lansari; una 3840 ns)
+gpu0: kronos --gpu:   copiere            7 us pe simbol (1 lansari; una 7360 ns)
+gpu0: kronos --gpu:   embed              5 us pe simbol (1 lansari; una 5184 ns)
+gpu0: kronos --gpu:   ln_final           4 us pe simbol (1 lansari; una 4320 ns)
+gpu0: kronos --gpu: jurnalul pe stick: 662 randuri de rutina tinute in memorie (nu pe ecran), scrise pe stick in 13 scrieri (in generare: doar dupa ultima pozitie, P6-112; in rest la 16 simboluri sau la o secunda; 25 goliri)
+gpu0: kronos --gpu: 16 simboluri generate pe placa, toate identice cu procesorul (niciun simbol diferit)
+gpu0: kronos --gpu: copierea VRAM -> VRAM: 65536 KiB x 3, cuvinte gresite 0 din 3; cea mai rapida 238 us, mediana 239 us = 280931 MB/s (561862 MB/s trafic, 924 promile din 608 GB/s)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM) (placa): modelul vocabular 16384, context 32, E 64, 4 capete, 2 straturi (1150720 greutati), lot 2 x 32, AdamW lr 1e-3, taiere 1,0; loturi sintetice (MT19937, samanta 0x164; in ciclul de pe placa datele reale nu se folosesc inca: verdictele sunt masurate pe loturile sintetice, C-168 p.2 vine separat); 13 programe (SHA-256 verificate), 75 lansari pe pas, cate o trimitere; arena 27072 KiB in VRAM (facuta o data), zona de control 40 KiB in RAM fixata; 10 pasi, oracolul pe procesor la fiecare pas (pierderea, norma), greutatile la sfarsit
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): octeti pe legatura: o data 17981 KiB sus; pe pas 1284 B sus / 260 B jos (drumul os-380: 17981 KiB sus / 13485 KiB jos pe pas); la sfarsit 13485 KiB jos
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): arena urcata o data RAM -> VRAM: 27072 KiB in 2255 us (placa)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): pasul 1: pierderea 9.7404 (oracolul 9.7404, abaterea 0.0e0), norma gradientului 2.4747 (oracolul 2.4747, abaterea 2.9e-7); placa 3617 us, pasul intreg 4889 us (lotul sus + placa + pierderile jos, fara oracol); bucatile: planul lotului 33 us, lotul sus 0 us, lista + zona de control 85 us, trimitere + asteptare 4704 us, pierderile + norma jos 67 us; trimiterea: pushbuffer 59 us, golirea in VRAM 832 us, TLB 21 us, soneria 7 us, asteptarea 3616 us, inregistrarile citite 164 us
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): pasul 2: pierderea 9.7012 (oracolul 9.7012, abaterea 0.0e0), norma gradientului 2.1035 (oracolul 2.1035, abaterea 0.0e0); placa 3610 us, pasul intreg 4303 us (lotul sus + placa + pierderile jos, fara oracol); bucatile: planul lotului 21 us, lotul sus 34 us, lista + zona de control 54 us, trimitere + asteptare 4130 us, pierderile + norma jos 64 us; trimiterea: pushbuffer 21 us, golirea in VRAM 305 us, TLB 21 us, soneria 8 us, asteptarea 3605 us, inregistrarile citite 164 us
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): pasul 3: pierderea 9.7155 (oracolul 9.7155, abaterea 0.0e0), norma gradientului 1.8865 (oracolul 1.8865, abaterea 2.5e-7); placa 3611 us, pasul intreg 4153 us (lotul sus + placa + pierderile jos, fara oracol); bucatile: planul lotului 21 us, lotul sus 34 us, lista + zona de control 54 us, trimitere + asteptare 3980 us, pierderile + norma jos 64 us; trimiterea: pushbuffer 21 us, golirea in VRAM 305 us, TLB 21 us, soneria 8 us, asteptarea 3607 us, inregistrarile citite 11 us
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): pasul 4: pierderea 9.7142 (oracolul 9.7142, abaterea 9.8e-8), norma gradientului 1.8326 (oracolul 1.8326, abaterea 3.9e-7); placa 3615 us, pasul intreg 4240 us (lotul sus + placa + pierderile jos, fara oracol); bucatile: planul lotului 20 us, lotul sus 33 us, lista + zona de control 54 us, trimitere + asteptare 4070 us, pierderile + norma jos 63 us; trimiterea: pushbuffer 21 us, golirea in VRAM 306 us, TLB 20 us, soneria 7 us, asteptarea 3697 us, inregistrarile citite 12 us
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): pasul 5: pierderea 9.7070 (oracolul 9.7070, abaterea 0.0e0), norma gradientului 1.7598 (oracolul 1.7598, abaterea 4.7e-7); placa 3615 us, pasul intreg 4157 us (lotul sus + placa + pierderile jos, fara oracol); bucatile: planul lotului 21 us, lotul sus 34 us, lista + zona de control 54 us, trimitere + asteptare 3984 us, pierderile + norma jos 64 us; trimiterea: pushbuffer 20 us, golirea in VRAM 306 us, TLB 20 us, soneria 8 us, asteptarea 3612 us, inregistrarile citite 11 us
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): pasul 6: pierderea 9.6729 (oracolul 9.6729, abaterea 9.9e-8), norma gradientului 1.6032 (oracolul 1.6032, abaterea 7.4e-8); placa 3610 us, pasul intreg 4152 us (lotul sus + placa + pierderile jos, fara oracol); bucatile: planul lotului 22 us, lotul sus 33 us, lista + zona de control 55 us, trimitere + asteptare 3978 us, pierderile + norma jos 64 us; trimiterea: pushbuffer 21 us, golirea in VRAM 304 us, TLB 21 us, soneria 7 us, asteptarea 3608 us, inregistrarile citite 11 us
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): pasul 7: pierderea 9.6693 (oracolul 9.6693, abaterea 0.0e0), norma gradientului 1.8129 (oracolul 1.8129, abaterea 1.3e-7); placa 3613 us, pasul intreg 4157 us (lotul sus + placa + pierderile jos, fara oracol); bucatile: planul lotului 20 us, lotul sus 34 us, lista + zona de control 55 us, trimitere + asteptare 3986 us, pierderile + norma jos 62 us; trimiterea: pushbuffer 21 us, golirea in VRAM 305 us, TLB 21 us, soneria 7 us, asteptarea 3613 us, inregistrarile citite 12 us
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): pasul 8: pierderea 9.7045 (oracolul 9.7045, abaterea 0.0e0), norma gradientului 1.6907 (oracolul 1.6907, abaterea 6.3e-7); placa 3612 us, pasul intreg 4152 us (lotul sus + placa + pierderile jos, fara oracol); bucatile: planul lotului 21 us, lotul sus 34 us, lista + zona de control 56 us, trimitere + asteptare 3978 us, pierderile + norma jos 63 us; trimiterea: pushbuffer 21 us, golirea in VRAM 304 us, TLB 22 us, soneria 6 us, asteptarea 3608 us, inregistrarile citite 11 us
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): pasul 9: pierderea 9.7271 (oracolul 9.7271, abaterea 0.0e0), norma gradientului 1.6522 (oracolul 1.6522, abaterea 5.1e-7); placa 3607 us, pasul intreg 4302 us (lotul sus + placa + pierderile jos, fara oracol); bucatile: planul lotului 22 us, lotul sus 34 us, lista + zona de control 54 us, trimitere + asteptare 4128 us, pierderile + norma jos 64 us; trimiterea: pushbuffer 21 us, golirea in VRAM 307 us, TLB 20 us, soneria 7 us, asteptarea 3603 us, inregistrarile citite 164 us
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): pasul 10: pierderea 9.7418 (oracolul 9.7418, abaterea 0.0e0), norma gradientului 1.5385 (oracolul 1.5385, abaterea 1.5e-7); placa 3616 us, pasul intreg 4164 us (lotul sus + placa + pierderile jos, fara oracol); bucatile: planul lotului 20 us, lotul sus 34 us, lista + zona de control 57 us, trimitere + asteptare 3989 us, pierderile + norma jos 64 us; trimiterea: pushbuffer 21 us, golirea in VRAM 307 us, TLB 21 us, soneria 7 us, asteptarea 3615 us, inregistrarile citite 13 us
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): taieturile pasului (P6-174): jurnalul in pasi 0 scrieri pe stick (802 us de jurnal, 0 randuri de rutina aruncate); pushbuffer prin umbra; inregistrarile pe zero o data, citite toate la 3 pasi, altfel prima + ultima (968 cuvinte citite in total); asteptarea planificata (894 citiri)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): profilul pasului (placa, median pe 3 pasi cititi intregi): 3610 us, 75 lansari
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):  pe etape:
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   inapoi                       2682 us ( 74.2 %, 48 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   inainte                       788 us ( 21.8 %, 23 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   opt                            75 us (  2.0 %, 3 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   eroarea                        63 us (  1.7 %, 1 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):  cele mai lungi 8 etichete:
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   inapoi:cap-dX                1789 us ( 49.5 %, 1 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   inainte:atentia               417 us ( 11.5 %, 2 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   inainte:logit                 192 us (  5.3 %, 1 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   inapoi:cap-dW                 182 us (  5.0 %, 1 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   inapoi:atentia-dS             180 us (  5.0 %, 2 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   eroarea                        63 us (  1.7 %, 1 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   inapoi:fc-dX                   58 us (  1.6 %, 2 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   inainte:proj                   57 us (  1.6 %, 2 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):  pe programe:
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   mm_train                     2512 us ( 69.5 %, 27 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   attn_fwd                      417 us ( 11.5 %, 2 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   attn_back                     215 us (  5.9 %, 4 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   colsum                        206 us (  5.7 %, 13 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   xent                           63 us (  1.7 %, 1 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   opt_step                       57 us (  1.5 %, 1 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   vadd                           30 us (  0.8 %, 8 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   ln_fwd                         27 us (  0.7 %, 5 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   ln_back                        26 us (  0.7 %, 5 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   gnorm                          17 us (  0.4 %, 2 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   gelu_tr                        16 us (  0.4 %, 4 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   emb_back                        9 us (  0.2 %, 2 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM):   emb_fwd                         7 us (  0.2 %, 1 lansari)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): arena adusa inapoi VRAM -> RAM la sfarsit in 2053 us (placa); greutatile dupa 10 pasi fata de oracol: 8.8e-6
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): pierderea la pornire 9.7404 (ghicit la intamplare: ln 16384 = 9.7041)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): timpul pe pas (median, 10 pasi): placa 3613 us = 17713 simboluri/s la antrenare (lot 2 x 32); pasul intreg 4164 us = 15369 simboluri/s (lotul sus, placa, pierderile + norma jos; fara oracol)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): pasul intreg pe bucati (median, 10 pasi): planul lotului 21 us, lotul sus 34 us, lista + zona de control 55 us, trimitere + asteptare 3989 us, pierderile + norma jos 64 us; cea mai mare: trimitere + asteptare (3989 us din 4164 us)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): trimiterea + asteptarea pe bucati (median, 10 pasi): pushbuffer 21 us, golirea in VRAM 306 us, TLB 21 us, soneria 7 us, asteptarea 3612 us, inregistrarile citite 12 us
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): lista placii (placa) fata de oracol: ACELEASI NUMERE — cea mai mare abatere a pierderii 9.9e-8, a normei 6.3e-7 in 10 pasi, a greutatilor la sfarsit 8.8e-6 (toleranta 1e-3)
+gpu0: kronos --gpu: antrenare mini pe placa (arena in VRAM): TRECE (antrenarea cu arena in VRAM = oracolul)
+gpu0: kronos --gpu: randul cere faza pe bucati (--faza-bucati, P6-519 pasul 5); acum: faza pe BUCATI (punctul de pe disc nu e al unei faze pe bucati incheiate)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): RAM contigua sub 4 GiB pentru lot si zona lansarilor (P6-289, E11) luata la inceput, inaintea greutatilor si a arenei: 98304 KiB, DA
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): lot 6 x 128 (--lot-513 6): arena 2119 MiB + zona lansarilor 1088 KiB + rezerva 256 MiB incap in cea mai lunga bucata libera de VRAM (7474 MiB; VRAM liber 7474 MiB)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): rata dupa ceasul retetei Kronos (--rata-kronos, P6-435, C-197 nota 08:20): reteta 1 (/disk/antrenare/pachet/reteta.json): varf 6e-4, incalzire 456 s, racire 2280 s, buget 9120 s; rata fiecarui pas = ClockLr::at(secundele de la pasul 1, bugetul), aritmetica lui Kronos (rata_dupa_ceas); in locul ratei constante 1e-3; restul retetei (startul, ferestrele, lotul, faza pe bucati) NU e inca al lui Kronos (P6-435 b-e)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): faza pe bucati (P6-519 pasul 3): tine cat reteta: 3648 s din 9120 s; ultimul pas pe bucati e cel inceput inainte de 3648 s
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): antrenare ferestre-bucati: pachetul /disk/antrenare/pachet: reteta 1, faza pe bucati 3648 s (trecerea e dupa ceas; pasul de aici e doar pentru verificare); acum pe bucati: 400 pasi x 4 loturi x 6 ferestre de 516 simboluri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): startul din pachetul Kronos /disk/antrenare/pachet (--start-pachet, P6-435 b): reteta 1 (SHA-256 = SHA256SUMS), start_f32.kgr 392361568 octeti, SHA-256 3b2b7c896f09da08... = SHA256SUMS, kronos_gpt F32, 148 tensori = forma #513 si a retetei, sursa „pachet_os: pasul 0, lucru/laborator/S171_A_t152, sămânța 1163”; in locul greutatilor #513 de pe stick
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): arena aleasa 2493 MiB (lot 6 x 128) + zona lansarilor 2956 KiB; VRAM liber 7474 MiB, cea mai lunga bucata 7474 MiB, rezerva pastrata >= 256 MiB (fara plafon fix; DECIZII 25 nov 11:52/11:55)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM) (placa): modelul vocabular 16384, context 512, E 768, 12 capete, 12 straturi (98032128 greutati), lot 6 x 128, AdamW lr 1e-3, taiere 1,0; datele din /disk/antrenare/date (index.json SHA-256 792e69dde8408f79... = W2, verificate ca la Kronos); ferestrele fazei pe bucati (P6-519), K = 4; atentia pe placi gen 3 (attn_fwd_tile3, attn_back_tile0_3, attn_back_tile_3; --placi3); inmultirile pe mm_tc (pasul mixt, S = 16384; --mixt-513 in locul lui mm_train_tile de la --mm-placi); colsum impartit pe randuri (colsum_part + colsum; zona de lucru 576 KiB dupa arena; --colsum-impartit); 18 programe (SHA-256 verificate), 852 lansari pe pas in 4 trimiteri (cel mult 255 lansari pe trimitere); arena 2493 MiB in VRAM (VRAM liber 7474 MiB), urcata o data pe bucati de 65536 KiB; 400 pasi; fara oracol (procesorul nu face pasul #513 in timp util): pierderea la pasul 1 ~ ln 16 384, apoi scade
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): reziduurile inapoi lipite in pasul rapid (--pas-rezidual-lipit, nota Cyber-GPU C-168_P5a): Plan::with_fused_back, pe fiecare strat ln_back_res in locul lui ln_back + vadd la ln2 si ln1; ln_back_res incarcat (SHA-256 verificat, acelasi binar ca os-415); 852 lansari pe pas (Cyber-GPU, DEDUS: 24 mai putin, 491 -> 467 pe placa; vadd 48 -> 24, ln_back 25 -> 1, ln_back_res 24; oracolul lot 2 ACELEASI NUMERE; castig 0,5-1,1 ms pe pas la lot 6)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): atentia inapoi pe circuitele f16 (--atentie-tc16, nota Cyber-GPU C-157_P2zm pasul 2): attn_back_tile_tc16 (48 registre, 16384 octeti partajati, SHA-256 verificat) in locul celor 12 lansari attn_back_tile_3 din pas
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): atentia inapoi pe attn_back_tile_tc16_v4 unde forma e aliniata (--atentie-v4, nota Cyber-GPU C-157_P2zv; castigatoarea os-465): 72 registre, citiri de 128 de biti, SHA-256 verificat; tc16 pe rest
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): dS al atentiei pe circuitele f16 (--atentie-ds, nota Cyber-GPU C-157_P2zu): attn_back_tile0_tc_v4 unde forma e aliniata, attn_back_tile0_tc pe rest (56 registre, 33792 octeti partajati, SHA-256 verificate) in locul celor 12 lansari attn_back_tile0_3 din pas
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): dS pe attn_back_tile0_tc_v5 in locul lui v4 (--pas-atentie-v5, C-173 A1, nota Cyber-GPU C-173_A1_attn0-v5): 56 registre, 33792 octeti partajati, SHA-256 verificat; fara zerourile din dreapta placii diagonale (12 scrieri de 128 de biti in loc de 16); in profil apare tot ca attn_back_tile0_tc_v4
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): inmultirile aliniate ale pasului pe mm_tc_v5 (--pas-v5, nota Cyber-GPU C-157_P2zzf; os-476: aceiasi biti, x1,41 fata de v4 la 64 KiB): 128 registre, 12288 octeti partajati, SHA-256 verificat; restul ca inainte (v4 / pf / tc)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): inmultirile aliniate ale pasului intai pe mm_tc_v6 (--pas-v6, nota Cyber-GPU C-157_P2zzh; scrierile f16 imperecheate): 128 registre, 12288 octeti partajati, SHA-256 verificat; mm_tc_v5 langa el, restul ca inainte
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): inmultirile aliniate ale pasului intai pe mm_tc_v7 (--pas-v7, nota Cyber-GPU C-157_P2zzr; randuri umplute in memoria partajata): 128 registre, 14336 octeti partajati, SHA-256 verificat; mm_tc_v6 si mm_tc_v5 langa el, restul ca inainte
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): inmultirile aliniate ale pasului pe mm_tc_v7 / mm_tc_v8 / mm_tc_v8n, alese pe forma de mm_tc_v8::pick (--pas-v8, nota Cyber-GPU C-168_P3b / P3c; vitezele masurate in os-500 v8 110 % / v8n 118 % fata de v7, 48 SM-uri): mm_tc_v8 128 registre 24576 octeti partajati, mm_tc_v8n 144 registre 18432 octeti partajati, SHA-256 verificate; restul ca inainte
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): produsele pe care regula le da lui mm_tc_v8 merg pe mm_tc_v8r (--pas-v8r, nota Cyber-GPU C-168_P3g): 120 registre, SHA-256 verificat (acelasi binar ca proba os-505), pack_mixed_fast_attn11; impartirea v7 / v8 / v8n neschimbata (Cyber-GPU, scris inainte: lot 2 24 lansari v8 -> v8r, 12 cu --pas-gelu-lipit, mm_tc_v8r 5,2-5,4 ms fata de mm_tc_v8 5,81 ms in os-507, pasul -0,4...-0,7 ms; lot 6 neschimbat, 0 v8)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-v9 cu --pas-100k (nota Cyber-GPU C-168_P3k; proba os-521 @100k: qkv mm_tc_v9n_nt 0,897 ms fata de v8r @64k 0,980, dX mm_tc_v9n_nn 0,829 ms fata de v8n @64k 0,940, aceiasi biti): produsele pe care regula le da lui mm_tc_v8n merg pe mm_tc_v9n_nn (168 registre) / mm_tc_v9n_nt (160 registre) dupa biti, SHA-256 verificate (aceleasi binare ca proba); dW si pe mm_tc_v9n_tn (--pas-dw-v9 / --pas-dw-lat, randul de mai jos)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-treapta: si mm_tc_v9_nt (128 registre, 128 x 128, SHA-256 verificat, acelasi binar ca proba os-517 / os-521) pentru produsele _nt unde regula valurilor castiga (v9_wide_nt_wins; in #513: capul)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-dw-lat / --pas-v9-nt-plin (nota Cyber-GPU C-168_P3n; randul scurt dW os-523: mm_tc_v9n_tn @100k 1,442 ms fata de mm_tc_v8n @64k 1,464, mm_tc_v9_tn @100k 1,371, aceiasi biti): produsele dW pe care regula le da lui mm_tc_v8n merg pe mm_tc_v9n_tn (160 registre); dW-ul capului pe mm_tc_v9_tn (128 registre, 128 x 128) unde regula valurilor castiga (v9_wide_tn_wins, V9TierWide { wide_tn: true }); Cyber-GPU (scris inainte): T5 lot 6 -0,2...-0,6 ms fata de capul dW ingust, SHA-256 verificate (aceleasi binare ca proba)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8-v10 (nota Cyber-GPU C-169_S4e_pas-q8-v10, q8_train::plan_v10_head + v10_step::finish, apoi q8_train::finish: doar capul legat si lnf): mm_tc_v10_nt (112 registre) si mm_tc_v10n_nt (136 registre) — aceleasi binare ca proba os-535 —, ln_fwd_h16 (24 registre), f16_copy (24 registre), SHA-256 verificate
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8-cap (capul f16 peste pasul pe 8 biti, nota Cyber-GPU C-169_F4q_pas-q8-cap-f16) (nota Cyber-GPU C-168_V10_F4c_cap, v10_head::plan + finish dupa v10_step::finish): mm_tc_v10_tn (112 registre) si mm_tc_v10n_nn_t2 (144 registre) — aceleasi binare ca proba os-539 —, SHA-256 verificate; f16_copy pe dlogits imediat dupa eroarea (xent)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): faza pe bucati (nota Cyber-GPU C-183_G2 §5.15, v10_xent_ko16::finish dupa v10_head::finish): xent_ko16 (20 registre), SHA-256 verificat; eroarea pe K tinte scrie doar copia f16 a lui dY; copia f16_copy a capului iese din pas
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8 --pas-q8-v3 (nota Cyber-GPU C-169_S4d_pas-q8, q8_train::plan + finish_cols_t_v3 peste zona P3p, in locul lui v10): q8_rows (24 registre), q8_colmax (24 registre), q8_cols_t (24 registre), ln_fwd_q8 (24 registre), mm_s8_v9n_nt_rs (128 registre), mm_s8_v9n_nt_rs_res (128 registre), mm_s8_v9n_nt_rs_geluf (128 registre), mm_s8_v9n_nt_rs_gelu (128 registre) — aceleasi binare ca os-542 / os-543, in afara de q8_cols_t_v3 (nou pe placa, SHA-256 18b73bac...f829) —, SHA-256 verificate
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8-wq (nota Cyber-GPU C-173_1b_q8-wq, q8_train::finish_wq): copiile int8 ale tuturor greutatilor in 3 lansari peste un tabel: q8_wmax (24 registre, 12480 B), q8_wscale (24 registre, 2960 B), q8_wq (32 registre, 9616 B) — noi pe placa, SHA-256 verificate (4a14f38e... / fc120442... / 3ae57565...)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8-cst (nota Cyber-GPU C-173_1a2_q8-cst, q8_train::finish_cst): a doua trecere a sumelor pe coloane intr-o singura lansare: colsum_tab (24 registre, 1520 B) — nou pe placa, SHA-256 verificat (ae2e021d...81f7c1c0)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8-pmax (nota Cyber-GPU C-169_S77_q8-pmax, q8_train::finish_pmax dupa -cst / -pp, inainte de -wsu / -rw): producatorii lui dY / X ai perechilor pe mm_s8_v9n_nt_rs_gelu_pm (128 registre, 42704 B) si mm_s8_v9n_nt_rs_geluf_pm (128 registre, 43904 B), care scriu si maximele partiale; perechile pe un tabel nou, q8_wscale -> q8_wscale_g (24 registre, 3072 B); lista neschimbata — noi pe placa, SHA-256 verificate (86473cbe...60f8, 002f6d06...15d8, b51d10ff...20af)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): treapta memoriei comune pe lansare (--pas-treapta, nota Cyber-GPU C-168_P3m; pack_mixed_fast_attn14_tiered, cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn14_tiered, V9Tier { step: PerLaunch, wide_nt: true }): 26 (100 KiB) doar in QMD-urile lansarilor v9, 17 (64 KiB) in rest (si copiile prin RAM); Cyber-GPU (scris inainte): oracolul lot 2 ACELEASI NUMERE, W7 lot 6 -0,5...-2 ms fata de --pas-100k, W8 capul lat -0,1...-0,3 ms
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul mixt rapid intreg la treapta de 100 KiB a memoriei comune (--pas-100k, nota Cyber-GPU C-168_P3k; pack_mixed_fast_attn14_ga10x, cu --lot-prin-ram batch_ram::pack_mixed_fast_via_ram_attn14_ga10x): MIN = TARGET = MAX = 26 in fiecare QMD, restul octet cu octet ca la 64 KiB; proba os-521: placa ia 26, aceiasi biti (Cyber-GPU, scris inainte: Z6 programele fara memorie comuna in +-3 %, Z7 pasul -5...-13 ms daca v9n castiga 10-25 %; oracolul lot 2 ACELEASI NUMERE)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): GELU' lipit in coada inmultirilor rapide (--pas-gelu-lipit, nota Cyber-GPU C-168_P5b): Plan::with_fused_gelu peste --pas-rezidual-lipit, proj-dX+gelu pe varianta GELU a programului ales (mm_tc_v7_gelu 128 / mm_tc_v8_gelu 128 / mm_tc_v8n_gelu 144 registre), SHA-256 verificate, pack_mixed_fast_attn10; 852 lansari pe pas (Cyber-GPU, scris inainte: 12 mai putin, 467 -> 455 pe placa, gelu_tr 24 -> 12; lot 6 12 x mm_tc_v8n_gelu, lot 2 12 x mm_tc_v8_gelu; oracolul lot 2 ACELEASI NUMERE; castig 1,0-1,8 ms pe pas la lot 6, sub 0,5 ms = RATAT)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): coada cu citirile pornite inainte (--pas-coada-pf, nota Cyber-GPU C-168_P5e): in locurile mm_tc_v7_gelu / mm_tc_v8_gelu / mm_tc_v8n_gelu programele mm_tc_v7_gelu_pf / mm_tc_v8_gelu_pf / mm_tc_v8n_gelu_pf (128 / 128 / 144 registre, aceleasi), SHA-256 verificate; aceleasi lansari si alegeri (Cyber-GPU, scris inainte: N7 oracolul lot 2 ACELEASI NUMERE; N5 lot 6 proj-dX+gelu 9,75 -> 7,6-8,2 ms, sub -0,8 ms = RATAT)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): GELU inainte lipit in coada lui fc (--pas-gelu-inainte-lipit, nota Cyber-GPU C-168_P5c): Plan::with_fused_gelu_fwd peste --pas-gelu-lipit, fc+gelu pe varianta geluf a programului ales (mm_tc_v7_geluf 128 / mm_tc_v8_geluf 128 / mm_tc_v8n_geluf 144 registre), SHA-256 verificate, pack_mixed_fast_attn12; 852 lansari pe pas (Cyber-GPU, scris inainte: 12 mai putin, 455 -> 443 pe placa, gelu_tr 12 -> 0; lot 6 12 x mm_tc_v8n_geluf, lot 2 12 x mm_tc_v8_geluf; oracolul lot 2 ACELEASI NUMERE; castig 0,6-1,1 ms pe pas la lot 6, sub 0,4 ms = RATAT)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): reziduurile inainte lipite in coada lui out / proj (--pas-rezidual-inainte-lipit, nota Cyber-GPU C-168_P5d): Plan::with_fused_res_fwd, out+rez / proj+rez pe varianta _res a programului ales (mm_tc_v7_res 128 / mm_tc_v8_res 128 / mm_tc_v8n_res 144 / mm_tc_v8r_res 120 registre), SHA-256 verificate, pack_mixed_fast_attn13; 852 lansari pe pas (Cyber-GPU, scris inainte: 24 mai putin, vadd inainte 24 -> 0; lot 6 24 x mm_tc_v8n_res, lot 2 24 x mm_tc_v7_res; oracolul lot 2 ACELEASI NUMERE; castig 0,5-1,1 ms pe pas la lot 6, 0,3-0,9 ms la lot 2, sub 0,3 ms la lot 6 = RATAT)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): coada cu citirile pornite inainte si la reziduu (--pas-coada-pf, nota Cyber-GPU C-168_P5e): in locurile _res programele mm_tc_v7_res_pf / mm_tc_v8_res_pf / mm_tc_v8n_res_pf / mm_tc_v8r_res_pf (128 / 128 / 144 / 120 registre, aceleasi), SHA-256 verificate (Cyber-GPU, scris inainte: N6 out+rez / proj+rez inca -0,5...-0,9 ms la lot 6 fata de _res)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): garda sumei lungi (--pas-v8-garda, nota Cyber-GPU C-168_P3e): produsele aliniate cu suma k >= 8192 inapoi pe mm_tc_v7 (pack_mixed_fast_attn8k; la #513 doar dX-ul capului); restul ca la --pas-v8
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): atentia inainte aliniata a pasului pe attn_fwd_tc (--pas-atentie-fwd-tc, nota Cyber-GPU C-168_P4b): 120 registre, 27648 octeti partajati, SHA-256 verificat (acelasi binar ca proba os-504); lansarile nealiniate raman pe attn_fwd_tile3
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul pe 8 biti pe lista pasului 1: 144 produse pe int8, 24 ln_fwd -> ln_fwd_q8, 48 Linear cu copiile greutatilor (144 lansari), 408 lansari adaugate pe pas, 0 produse raman pe programul P3p; zona 167 MiB in VRAM (din care copiile int8 ale greutatilor 162 MiB; VRAM liber inainte 4973 MiB) (Cyber-GPU, #513: 144, 24, 48, 144, 408, 0; ~181 MiB la lot 6, ~169 MiB la lot 2)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): capul pe v10 peste pasul pe 8 biti (--pas-q8-v10) pe lista pasului 1: 1 _nt pe mm_tc_v10* (inainte:logit), 1 ln_fwd -> ln_fwd_h16 (inainte:ln-final), 1 f16_copy la inceputul pasului, 0 _nt raman pe v9; copiile f16 26345472 B (25 MiB) in VRAM (Cyber-GPU, #513: 1 / 1 / 1, 0; 26 738 688 B la lot 2, 29 884 416 B la lot 6)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): capul f16 peste pasul pe 8 biti (--pas-q8-cap): copia f16 a lui dY 24 MiB in VRAM (Cyber-GPU, #513: 32 MiB la lot 2, 96 MiB la lot 6)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8-wq: tabelul + maximele partiale 7780 KiB in VRAM (Cyber-GPU, #513: tabel 3 KiB + ~8 MB)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8-wqa: zona perechilor dX / dW (tabele + copiile int8 ale lui dY si X) 4900 KiB in VRAM (Cyber-GPU, #513: ~20,0 MB la lot 6, 6,7 MB la lot 2)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8-cst: zona sumelor pe coloane (tabelul colsum_tab + partialele fiecarei sume) 11404 KiB in VRAM (Cyber-GPU, #513: ~26,7 MB la lot 6, 15,6 MB la lot 2)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8-pmax: zona maximelor producatorilor (tabelele noi ale perechilor + partialele) 3752 KiB in VRAM (Cyber-GPU, #513: 24 de perechi, 13 zone x 1 179 648 B = 15,34 MB la lot 6)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): adunarea N = 4 (--adunare-loturi-4, P6-447): zona acc 373 MiB in arena + 3 copii ale zonelor lantului, 249380 KiB fiecare, in VRAM (7 zone fiecare, fara suprapuneri; VRAM liber inainte 4729 MiB) + 6 zone de comenzi ale lanturilor A in RAM (2956 KiB fiecare) (Cyber-GPU Accum::micro_mixed: micro-lotul 0 pe g = acc, 1 … 2 pe g apoi acc = acc + g, ultimul pe g apoi g = acc + g si optimizatorul pe S x 4)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): punctele de control (--punct-513 200, P6-426): la fiecare 200 pasi si dupa ultimul in /disk/antrenare/punct-513/punct-proba.ck (1121 MiB fiecare: greutati + m + v); pornesc de la pasul 1 (punctul de pe disc e al altui rand (vocabular 16384 E 768 capete 12 straturi 12 context 512; pasi 8000; lot 6 x 512; date sintetice; mixt 1; F7 0)); proba: punctele ei stau separat, punct.ck neatins (C-201 p.1 b)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): arena urcata o data RAM -> VRAM: 2493 MiB in 39 bucati, 212 ms (placa)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul mixt (--mixt-513, nota Cyber-GPU C-165_pas-mixt-513): toate inmultirile modelului pe mm_tc (intrari f16, sume f32; SHA-256 verificat, mapat cu pagina de paza), scara erorii S = 16384 (LOSS_SCALE_513), 1/S scris o data la res + 16; norma citita = res[0] / S; m, v si greutatile raman f32
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): doua locuri de lot (--doua-locuri, nota Cyber-GPU C-157_P2zg pasul 2; Plan::with_batch_slots): locul 2 la capatul arenei (res = [0, 1] si 1/S scrise o data), fiecare loc cu jumatatea lui din bucata RAM pentru tranzit (32768 KiB), zona lui de lansari (2956 KiB) si inregistrarile lui (4 parti); pasul N+1 pregatit in celalalt loc cat placa lucreaza pasul N, partile lui trimise pe masura ce se termina partile pasului N (in bufferul de comenzi cel mult un pas)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): loturi diferite in adunare (--adunare-loturi-4, P6-447, PLAN-OS 1.4; ca Kronos --lot 12 --adunare 2 = aceleasi 24 ferestre pe pas): fiecare pas = 4 loturi de 6 x 128 trase unul dupa altul (24 ferestre pe pasul optimizatorului); micro-lotul 0 (lantul A0, g = acc), micro-loturile 1 … 2 (lanturile A1 … A2, g apoi acc = acc + g) pe zonele lor de lot (6 zone, cate una pe loc de lot si micro-lot, 52 KiB fiecare, dupa acc), micro-lotul 3 (lantul G) pe zona planului; pierderea pasului = media celor 3072 randuri; oracolul S141 / Q3 nu judeca (loturile lor sunt un singur lot)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): lotul si rezultatele prin RAM fixata (--lot-prin-ram, nota Cyber-GPU C-157_P2zg pasul 1): zona de tranzit 38400 B la inceputul bucatii RAM, la fiecare pas (si la pasul 1) lotul scris acolo si adus in arena de 4 copieri, pierderile + norma duse inapoi de 2 copieri, toate in aceeasi trimitere cu pasul, la treapta 100 KiB (pack_mixed_fast_via_ram; programul de copiere din os-397); fereastra VRAM neatinsa in timpul pasilor
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): seriile pe pas rezervate inaintea pasilor (P6-465, C-197): 400 pasi, 153 KiB (~392 o pe pas); profilul pasului pastreaza cel mult 2048 pasi intr-un bloc
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): comenzile unui pas: 94336 octeti (1960 lansari in 8 parti) din zona de comenzi de 128 KiB (P6-307); cu pasul urmator pregatit: 188672 octeti (al doilea pas asteapta locul)
+gpu0: kw tabloul sub sarcina in pasul #513 1 (inainte de partea 2) (la 258724 ms): ceasul nucleului 1785 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 79.3 W din limita 290 W, motivele incetinirii niciunul, temperatura 56 grade C; ceasul termic: continua; varsta valorii 0 ms (marca noua)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 1: pierderea 9.8388, norma gradientului 5.9778, rata 0.000000e0; placa 97178 us (4 trimiteri), pasul intreg 67752312 us
+gpu0: kw tabloul in timpul pasilor #513 (dupa pasul 1) (la 258751 ms): ceasul nucleului 1785 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 79.3 W din limita 290 W, motivele incetinirii niciunul, temperatura 56 grade C; ceasul termic: continua; varsta valorii 27 ms (marca neschimbata)
+gpu0: ks: viteza maxima ceruta (doar in ciclu, 600 s): inainte P0, cererea acceptata, dupa P0; verdict 2 (NoEffect)
+gpu0: kw tabloul sub sarcina in pasul #513 2 (inainte de partea 2) (la 258832 ms): ceasul nucleului 1785 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 79.3 W din limita 290 W, motivele incetinirii niciunul, temperatura 56 grade C; ceasul termic: continua; varsta valorii 108 ms (marca neschimbata)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 2: pierderea 9.8777, norma gradientului 6.8252, rata 8.904950e-5; placa 95353 us (4 trimiteri), pasul intreg 103810 us
+gpu0: kw tabloul in timpul pasilor #513 (dupa pasul 2) (la 258855 ms): ceasul nucleului 1935 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 79.3 W din limita 290 W, motivele incetinirii niciunul, temperatura 56 grade C; ceasul termic: continua; varsta valorii 131 ms (marca neschimbata)
+gpu0: kw tabloul sub sarcina in pasul #513 3 (inainte de partea 2) (la 258910 ms): ceasul nucleului 1935 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 79.3 W din limita 290 W, motivele incetinirii niciunul, temperatura 56 grade C; ceasul termic: continua; varsta valorii 186 ms (marca neschimbata)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 3: pierderea 9.0163, norma gradientului 3.8432, rata 8.919287e-5; placa 92649 us (4 trimiteri), pasul intreg 79015 us
+gpu0: kw tabloul in timpul pasilor #513 (dupa pasul 3) (la 258934 ms): ceasul nucleului 1935 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 79.3 W din limita 290 W, motivele incetinirii niciunul, temperatura 56 grade C; ceasul termic: continua; varsta valorii 210 ms (marca neschimbata)
+gpu0: kw tabloul sub sarcina in pasul #513 4 (inainte de partea 2) (la 258987 ms): ceasul nucleului 1935 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 109.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 56 grade C; ceasul termic: continua; varsta valorii 263 ms (marca neschimbata)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 4: pierderea 8.8634, norma gradientului 2.4011, rata 8.929929e-5; placa 92640 us (4 trimiteri), pasul intreg 88185 us
+gpu0: kw tabloul in timpul pasilor #513 (dupa pasul 4) (la 259022 ms): ceasul nucleului 1935 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 109.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 56 grade C; ceasul termic: continua; varsta valorii 298 ms (marca neschimbata)
+gpu0: kw tabloul sub sarcina in pasul #513 5 (inainte de partea 2) (la 259077 ms): ceasul nucleului 1935 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 109.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 56 grade C; ceasul termic: continua; varsta valorii 353 ms (marca neschimbata)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 5: pierderea 8.6548, norma gradientului 2.3216, rata 8.939878e-5; placa 92546 us (4 trimiteri), pasul intreg 92439 us
+gpu0: kw tabloul in timpul pasilor #513 (dupa pasul 5) (la 259114 ms): ceasul nucleului 1935 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 109.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 56 grade C; ceasul termic: continua; varsta valorii 390 ms (marca neschimbata)
+gpu0: kw tabloul sub sarcina in pasul #513 6 (inainte de partea 2) (la 259174 ms): ceasul nucleului 1935 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 109.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 63 grade C; ceasul termic: continua; varsta valorii 0 ms (marca noua)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 6: pierderea 8.6446, norma gradientului 1.9079, rata 8.951522e-5; placa 92536 us (4 trimiteri), pasul intreg 109917 us
+gpu0: kw tabloul in timpul pasilor #513 (dupa pasul 6) (la 259224 ms): ceasul nucleului 1935 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 109.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 63 grade C; ceasul termic: continua; varsta valorii 50 ms (marca neschimbata)
+gpu0: kw tabloul sub sarcina in pasul #513 7 (inainte de partea 2) (la 259280 ms): ceasul nucleului 1935 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 109.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 63 grade C; ceasul termic: continua; varsta valorii 106 ms (marca neschimbata)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 7: pierderea 8.5016, norma gradientului 1.7778, rata 8.964119e-5; placa 92488 us (4 trimiteri), pasul intreg 79111 us
+gpu0: kw tabloul in timpul pasilor #513 (dupa pasul 7) (la 259303 ms): ceasul nucleului 1935 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 109.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 63 grade C; ceasul termic: continua; varsta valorii 129 ms (marca neschimbata)
+gpu0: kw tabloul sub sarcina in pasul #513 8 (inainte de partea 2) (la 259362 ms): ceasul nucleului 1950 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 109.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 63 grade C; ceasul termic: continua; varsta valorii 188 ms (marca neschimbata)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 8: pierderea 8.5234, norma gradientului 1.6461, rata 8.978733e-5; placa 92622 us (4 trimiteri), pasul intreg 88508 us
+gpu0: kw tabloul in timpul pasilor #513 (dupa pasul 8) (la 259392 ms): ceasul nucleului 1950 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 109.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 63 grade C; ceasul termic: continua; varsta valorii 218 ms (marca neschimbata)
+gpu0: kw tabloul sub sarcina in pasul #513 9 (inainte de partea 2) (la 259448 ms): ceasul nucleului 1950 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 109.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 63 grade C; ceasul termic: continua; varsta valorii 274 ms (marca neschimbata)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 9: pierderea 8.3648, norma gradientului 1.5339, rata 8.988929e-5; placa 92522 us (4 trimiteri), pasul intreg 92719 us
+gpu0: kw tabloul in timpul pasilor #513 (dupa pasul 9) (la 259484 ms): ceasul nucleului 1950 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 190.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 63 grade C; ceasul termic: continua; varsta valorii 310 ms (marca neschimbata)
+gpu0: kw tabloul sub sarcina in pasul #513 10 (inainte de partea 2) (la 259542 ms): ceasul nucleului 1950 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 190.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 63 grade C; ceasul termic: continua; varsta valorii 368 ms (marca neschimbata)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 10: pierderea 8.2958, norma gradientului 1.7889, rata 9.000426e-5; placa 92683 us (4 trimiteri), pasul intreg 92337 us
+gpu0: kw tabloul in timpul pasilor #513 (dupa pasul 10) (la 259577 ms): ceasul nucleului 1950 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 99 % / memoriei 64 %, puterea 190.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 63 grade C; ceasul termic: continua; varsta valorii 403 ms (marca neschimbata)
+gpu0: kw tabloul sub sarcina in pasul #513 100 (inainte de partea 2) (la 267910 ms): ceasul nucleului 1935 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 99 % / memoriei 66 %, puterea 256.0 W din limita 290 W, motivele incetinirii niciunul, temperatura 67 grade C; ceasul termic: continua; varsta valorii 262 ms (marca neschimbata)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 100: pierderea 6.6443, norma gradientului 0.5502, rata 1.010190e-4; placa 92899 us (4 trimiteri), pasul intreg 92938 us
+gpu0: kw tabloul in timpul pasilor #513 (dupa pasul 100) (la 267948 ms): ceasul nucleului 1935 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 99 % / memoriei 66 %, puterea 258.3 W din limita 290 W, motivele incetinirii niciunul, temperatura 67 grade C; ceasul termic: continua; varsta valorii 300 ms (marca neschimbata)
+gpu0: kw tabloul sub sarcina in pasul #513 200 (inainte de partea 2) (la 277293 ms): ceasul nucleului 1935 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 99 % / memoriei 64 %, puterea 259.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 66 grade C; ceasul termic: continua; varsta valorii 144 ms (marca neschimbata)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 200: pierderea 6.2915, norma gradientului 0.6162, rata 1.134231e-4; placa 92839 us (4 trimiteri), pasul intreg 90853 us
+gpu0: kw tabloul in timpul pasilor #513 (dupa pasul 200) (la 326800 ms): ceasul nucleului 1785 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 75.6 W din limita 290 W, motivele incetinirii niciunul, temperatura 47 grade C; ceasul termic: continua; varsta valorii 0 ms (marca noua)
+gpu0: kw tabloul sub sarcina in pasul #513 300 (inainte de partea 2) (la 336112 ms): ceasul nucleului 1965 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 99 % / memoriei 67 %, puterea 255.5 W din limita 290 W, motivele incetinirii niciunul, temperatura 58 grade C; ceasul termic: continua; varsta valorii 0 ms (marca noua)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 300: pierderea 6.3683, norma gradientului 0.7089, rata 1.257219e-4; placa 92262 us (4 trimiteri), pasul intreg 92475 us
+gpu0: kw tabloul in timpul pasilor #513 (dupa pasul 300) (la 336150 ms): ceasul nucleului 1965 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 99 % / memoriei 67 %, puterea 255.5 W din limita 290 W, motivele incetinirii niciunul, temperatura 58 grade C; ceasul termic: continua; varsta valorii 38 ms (marca neschimbata)
+gpu0: kw tabloul sub sarcina in pasul #513 400 (inainte de partea 2) (la 345443 ms): ceasul nucleului 1965 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 99 % / memoriei 63 %, puterea 257.4 W din limita 290 W, motivele incetinirii niciunul, temperatura 60 grade C; ceasul termic: continua; varsta valorii 329 ms (marca neschimbata)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 400: pierderea 6.2191, norma gradientului 0.6556, rata 1.380569e-4; placa 92167 us (4 trimiteri), pasul intreg 90163 us
+gpu0: kw tabloul in timpul pasilor #513 (dupa pasul 400) (la 393518 ms): ceasul nucleului 1785 MHz, memoria 9501 MHz, stare P0, incarcarea nucleului 0 % / memoriei 0 %, puterea 75.2 W din limita 290 W, motivele incetinirii niciunul, temperatura 47 grade C; ceasul termic: continua; varsta valorii 0 ms (marca noua)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasi (P6-396): heap-ul inainte de pasi: folosit 2349 MiB din 4872 MiB mapati, 37 blocuri libere (cea mai lunga 1853440 KiB, libere 2481 MiB); dupa pasi: folosit 301 MiB din 4872 MiB mapati, 37 blocuri libere (cea mai lunga 3951673 KiB, libere 4522 MiB); in pasi alocatorul a parcurs 27658 noduri ale listei libere, heap-ul a crescut de 0 ori; blocuri mici pastrate pentru refolosire (P6-470): 3579 (49211 KiB), date inapoi listei de 2 ori de la pornire; cereri in lista ordonata de la pornire, pe marimi (<=4K, <=8K, ..., peste 4M): [177485, 114, 182, 47, 111, 45, 38, 13, 27, 50, 53, 155]
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): alocatorul pe pas (P6-477): pasii 2..400: mediana 0 noduri, cel mai mult 1773; listele pe marimi golite de 0 ori in pasi; pragul 10000 pe mediana: MERGE
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): randurile `procesorul in pasul` (P6-431, C-197 c): doar pasii 1-10, fiecare al 100-lea si ultimul (14 din 400)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasul 1 (us): pregatit aici 41883, partile lui trimise aici 67620808, pasul urmator pregatit 59897, asteptarea partilor 4364, partile urmatoare trimise 25251, tabloul sub sarcina 38, rezultatele + jurnalul + randul 56, tabloul dupa pas 33; alocatorul a parcurs 18276 noduri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasul 2 (us): pregatit aici 1, partile lui trimise aici 0, pasul urmator pregatit 52911, asteptarea partilor 4268, partile urmatoare trimise 21921, tabloul sub sarcina 37, rezultatele + jurnalul + randul 54, tabloul dupa pas 32; alocatorul a parcurs 380 noduri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasul 3 (us): pregatit aici 0, partile lui trimise aici 0, pasul urmator pregatit 52582, asteptarea partilor 4265, partile urmatoare trimise 22029, tabloul sub sarcina 38, rezultatele + jurnalul + randul 53, tabloul dupa pas 32; alocatorul a parcurs 180 noduri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasul 4 (us): pregatit aici 0, partile lui trimise aici 0, pasul urmator pregatit 49721, asteptarea partilor 16711, partile urmatoare trimise 21613, tabloul sub sarcina 38, rezultatele + jurnalul + randul 53, tabloul dupa pas 32; alocatorul a parcurs 240 noduri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasul 5 (us): pregatit aici 0, partile lui trimise aici 0, pasul urmator pregatit 52313, asteptarea partilor 18349, partile urmatoare trimise 21641, tabloul sub sarcina 36, rezultatele + jurnalul + randul 52, tabloul dupa pas 33; alocatorul a parcurs 120 noduri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasul 6 (us): pregatit aici 0, partile lui trimise aici 0, pasul urmator pregatit 56492, asteptarea partilor 4233, partile urmatoare trimise 49059, tabloul sub sarcina 36, rezultatele + jurnalul + randul 51, tabloul dupa pas 33; alocatorul a parcurs 240 noduri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasul 7 (us): pregatit aici 0, partile lui trimise aici 0, pasul urmator pregatit 52655, asteptarea partilor 4274, partile urmatoare trimise 22046, tabloul sub sarcina 36, rezultatele + jurnalul + randul 52, tabloul dupa pas 33; alocatorul a parcurs 140 noduri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasul 8 (us): pregatit aici 0, partile lui trimise aici 0, pasul urmator pregatit 55408, asteptarea partilor 11631, partile urmatoare trimise 21336, tabloul sub sarcina 35, rezultatele + jurnalul + randul 51, tabloul dupa pas 33; alocatorul a parcurs 100 noduri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasul 9 (us): pregatit aici 0, partile lui trimise aici 0, pasul urmator pregatit 53217, asteptarea partilor 17458, partile urmatoare trimise 21910, tabloul sub sarcina 36, rezultatele + jurnalul + randul 52, tabloul dupa pas 33; alocatorul a parcurs 140 noduri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasul 10 (us): pregatit aici 0, partile lui trimise aici 0, pasul urmator pregatit 54587, asteptarea partilor 15999, partile urmatoare trimise 21613, tabloul sub sarcina 35, rezultatele + jurnalul + randul 52, tabloul dupa pas 32; alocatorul a parcurs 140 noduri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasul 100 (us): pregatit aici 0, partile lui trimise aici 0, pasul urmator pregatit 51741, asteptarea partilor 19389, partile urmatoare trimise 21678, tabloul sub sarcina 35, rezultatele + jurnalul + randul 54, tabloul dupa pas 32; alocatorul a parcurs 0 noduri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasul 200 (us): pregatit aici 0, partile lui trimise aici 0, pasul urmator pregatit 0, asteptarea partilor 90731, partile urmatoare trimise 0, tabloul sub sarcina 32, rezultatele + jurnalul + randul 49427614, tabloul dupa pas 41; alocatorul a parcurs 1773 noduri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasul 300 (us): pregatit aici 0, partile lui trimise aici 0, pasul urmator pregatit 51320, asteptarea partilor 19169, partile urmatoare trimise 21858, tabloul sub sarcina 35, rezultatele + jurnalul + randul 53, tabloul dupa pas 32; alocatorul a parcurs 0 noduri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): procesorul in pasul 400 (us): pregatit aici 0, partile lui trimise aici 0, pasul urmator pregatit 0, asteptarea partilor 90041, partile urmatoare trimise 0, tabloul sub sarcina 31, rezultatele + jurnalul + randul 47996422, tabloul dupa pas 40; alocatorul a parcurs 1737 noduri
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul intreg pe pasii 2..400: media 93593 us, mediana 92444 us, cel mai scurt 76672 us, cel mai lung 220803 us (media = timpul real pe pas)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): loturile trase pe rand de pe disc (P6-427): 1600 citite, in total 16735 ms, media 10459 us pe lot, cel mai lung 31843 us (citirea se face cat placa lucreaza pasul dinainte)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): punct de control dupa pasul 200: 1121 MiB intr-un fisier, sha256 34f799d813a6e417, recitit; copia VRAM -> RAM 613 ms, scrierea 48486 ms (inceputul 3734, datele 28321, golirea 10, recitirea 16324, indexul si stergerea vechiului 95 ms)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): punct de control dupa pasul 400: 1121 MiB intr-un fisier, sha256 8bde1265f1e7cca1, recitit; copia VRAM -> RAM 597 ms, scrierea 47073 ms (inceputul 3687, datele 27495, golirea 9, recitirea 15799, indexul si stergerea vechiului 83 ms)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 1: pierderea 9.838817 norma 5.977837
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 2: pierderea 9.877705 norma 6.825186
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 3: pierderea 9.016298 norma 3.843194
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 4: pierderea 8.863399 norma 2.401103
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 5: pierderea 8.654809 norma 2.321649
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 6: pierderea 8.644575 norma 1.907929
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 7: pierderea 8.501553 norma 1.777782
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 8: pierderea 8.523437 norma 1.646110
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 9: pierderea 8.364813 norma 1.533885
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 10: pierderea 8.295761 norma 1.788858
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 11: pierderea 8.272116 norma 1.478600
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 12: pierderea 8.213838 norma 1.444434
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 13: pierderea 8.068949 norma 1.472493
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 14: pierderea 8.224085 norma 1.211254
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 15: pierderea 8.030214 norma 1.371170
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 16: pierderea 7.705723 norma 1.662775
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 17: pierderea 7.926778 norma 1.244498
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 18: pierderea 7.899813 norma 1.302461
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 19: pierderea 7.690521 norma 1.270686
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 20: pierderea 7.677616 norma 1.278246
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 21: pierderea 7.599931 norma 1.248956
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 22: pierderea 7.707121 norma 1.199762
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 23: pierderea 7.628557 norma 1.125361
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 24: pierderea 7.441849 norma 1.189882
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 25: pierderea 7.465412 norma 1.085420
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 26: pierderea 7.489190 norma 1.002906
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 27: pierderea 7.535338 norma 0.839501
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 28: pierderea 7.358549 norma 0.984531
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 29: pierderea 7.295915 norma 1.064966
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 30: pierderea 7.299226 norma 0.866321
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 31: pierderea 7.313902 norma 0.914958
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 32: pierderea 7.460950 norma 0.782793
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 33: pierderea 7.306555 norma 0.910598
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 34: pierderea 7.339100 norma 0.763029
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 35: pierderea 7.456374 norma 0.843890
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 36: pierderea 7.375662 norma 0.841959
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 37: pierderea 7.153052 norma 0.932402
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 38: pierderea 7.311765 norma 0.778363
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 39: pierderea 7.014825 norma 0.784930
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 40: pierderea 7.187756 norma 0.710574
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 41: pierderea 7.078284 norma 0.707602
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 42: pierderea 7.021496 norma 0.738744
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 43: pierderea 7.022009 norma 0.750550
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 44: pierderea 7.423765 norma 0.682941
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 45: pierderea 7.040437 norma 0.663759
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 46: pierderea 7.032350 norma 0.643956
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 47: pierderea 6.702790 norma 0.641602
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 48: pierderea 7.142785 norma 0.915681
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 49: pierderea 6.973081 norma 0.687009
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 50: pierderea 7.048054 norma 0.758789
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 51: pierderea 6.881200 norma 0.694410
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 52: pierderea 6.897652 norma 0.657476
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 53: pierderea 6.755982 norma 0.596863
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 54: pierderea 6.756291 norma 0.677833
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 55: pierderea 6.966533 norma 0.793238
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 56: pierderea 6.841587 norma 0.682131
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 57: pierderea 6.689427 norma 0.691111
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 58: pierderea 6.651940 norma 0.708305
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 59: pierderea 6.667803 norma 0.643977
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 60: pierderea 7.088056 norma 0.955001
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 61: pierderea 6.796562 norma 0.578803
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 62: pierderea 6.725261 norma 0.634079
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 63: pierderea 6.475450 norma 0.543619
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 64: pierderea 6.590759 norma 0.533849
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 65: pierderea 6.611102 norma 0.532962
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 66: pierderea 6.802684 norma 0.644519
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 67: pierderea 7.030363 norma 0.601128
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 68: pierderea 6.613435 norma 0.646422
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 69: pierderea 6.827399 norma 0.603863
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 70: pierderea 6.526029 norma 0.568893
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 71: pierderea 6.456998 norma 0.506224
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 72: pierderea 6.705093 norma 0.615421
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 73: pierderea 6.677114 norma 0.546315
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 74: pierderea 6.504142 norma 0.513857
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 75: pierderea 6.729166 norma 0.636661
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 76: pierderea 6.757556 norma 0.601431
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 77: pierderea 6.689831 norma 0.806240
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 78: pierderea 6.701741 norma 1.033415
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 79: pierderea 6.847360 norma 0.871524
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 80: pierderea 6.680298 norma 0.637513
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 81: pierderea 6.559427 norma 0.572725
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 82: pierderea 6.571417 norma 0.828544
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 83: pierderea 6.583837 norma 0.696933
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 84: pierderea 6.728185 norma 0.652808
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 85: pierderea 6.463050 norma 0.514321
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 86: pierderea 6.576458 norma 0.664536
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 87: pierderea 6.697278 norma 0.617128
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 88: pierderea 6.739124 norma 0.694916
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 89: pierderea 6.544484 norma 0.589489
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 90: pierderea 6.838527 norma 0.704975
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 91: pierderea 6.576833 norma 0.563118
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 92: pierderea 6.733896 norma 0.620977
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 93: pierderea 6.747117 norma 0.515894
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 94: pierderea 6.524188 norma 0.500197
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 95: pierderea 6.427221 norma 0.509503
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 96: pierderea 6.654791 norma 0.622450
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 97: pierderea 6.534131 norma 0.487717
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 98: pierderea 6.604579 norma 0.517434
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 99: pierderea 6.579123 norma 0.511434
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 100: pierderea 6.644274 norma 0.550203
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 101: pierderea 6.564845 norma 0.822627
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 102: pierderea 6.366813 norma 0.607421
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 103: pierderea 6.772049 norma 0.673314
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 104: pierderea 6.570402 norma 0.641502
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 105: pierderea 6.367869 norma 0.653237
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 106: pierderea 6.451277 norma 0.561303
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 107: pierderea 6.703866 norma 0.647148
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 108: pierderea 6.313644 norma 0.593192
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 109: pierderea 6.531156 norma 0.699332
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 110: pierderea 6.644224 norma 0.713982
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 111: pierderea 6.709955 norma 0.523105
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 112: pierderea 6.526035 norma 0.479266
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 113: pierderea 6.902563 norma 0.649822
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 114: pierderea 6.816933 norma 0.555708
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 115: pierderea 6.843559 norma 0.578054
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 116: pierderea 6.676359 norma 0.509199
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 117: pierderea 6.935084 norma 0.626126
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 118: pierderea 6.606827 norma 0.598805
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 119: pierderea 6.570961 norma 0.518766
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 120: pierderea 6.389818 norma 0.646327
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 121: pierderea 6.583385 norma 0.551454
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 122: pierderea 6.547244 norma 0.503621
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 123: pierderea 6.718880 norma 0.638674
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 124: pierderea 6.412302 norma 0.651775
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 125: pierderea 6.377386 norma 0.511743
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 126: pierderea 6.306021 norma 0.695679
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 127: pierderea 6.597826 norma 0.626498
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 128: pierderea 6.389306 norma 0.544594
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 129: pierderea 6.515229 norma 0.599573
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 130: pierderea 6.740101 norma 0.596133
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 131: pierderea 6.732732 norma 0.562866
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 132: pierderea 6.476937 norma 0.641675
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 133: pierderea 6.605602 norma 0.602087
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 134: pierderea 6.476740 norma 0.630022
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 135: pierderea 6.563892 norma 0.635539
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 136: pierderea 6.489629 norma 0.507901
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 137: pierderea 6.513729 norma 0.494435
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 138: pierderea 6.224364 norma 0.579307
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 139: pierderea 6.489740 norma 0.618148
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 140: pierderea 6.401722 norma 0.635978
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 141: pierderea 6.379784 norma 0.700072
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 142: pierderea 6.635491 norma 0.552109
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 143: pierderea 6.705684 norma 0.609131
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 144: pierderea 6.769019 norma 0.668058
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 145: pierderea 6.341336 norma 0.622980
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 146: pierderea 6.710522 norma 0.617528
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 147: pierderea 6.480068 norma 0.484436
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 148: pierderea 6.411078 norma 0.538669
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 149: pierderea 6.176406 norma 0.510993
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 150: pierderea 6.631074 norma 0.576083
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 151: pierderea 6.400672 norma 0.637742
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 152: pierderea 6.346000 norma 0.650651
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 153: pierderea 6.216044 norma 0.554020
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 154: pierderea 6.536167 norma 0.738209
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 155: pierderea 6.403744 norma 0.500984
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 156: pierderea 6.510844 norma 0.587974
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 157: pierderea 6.423340 norma 0.613531
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 158: pierderea 6.484235 norma 0.554256
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 159: pierderea 6.606132 norma 0.579061
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 160: pierderea 6.496721 norma 0.557797
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 161: pierderea 6.696112 norma 0.530249
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 162: pierderea 6.486835 norma 0.574578
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 163: pierderea 6.338681 norma 0.683730
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 164: pierderea 6.655897 norma 0.540404
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 165: pierderea 6.307228 norma 0.527439
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 166: pierderea 6.392937 norma 0.615290
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 167: pierderea 6.445983 norma 0.602837
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 168: pierderea 6.546553 norma 0.504734
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 169: pierderea 6.803656 norma 0.594317
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 170: pierderea 6.372952 norma 0.686791
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 171: pierderea 6.392301 norma 0.522251
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 172: pierderea 6.675745 norma 0.613210
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 173: pierderea 6.589389 norma 0.579251
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 174: pierderea 6.280578 norma 0.604641
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 175: pierderea 6.397740 norma 0.707778
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 176: pierderea 6.460061 norma 0.503112
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 177: pierderea 6.466694 norma 0.673524
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 178: pierderea 6.546092 norma 0.563388
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 179: pierderea 6.538059 norma 0.664011
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 180: pierderea 6.230085 norma 0.521684
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 181: pierderea 6.472351 norma 0.813753
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 182: pierderea 6.665284 norma 0.568138
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 183: pierderea 6.775689 norma 0.568192
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 184: pierderea 6.611364 norma 0.602415
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 185: pierderea 6.636954 norma 0.602775
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 186: pierderea 6.529785 norma 0.554607
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 187: pierderea 6.476130 norma 0.630869
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 188: pierderea 6.278858 norma 0.560635
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 189: pierderea 6.493484 norma 0.505152
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 190: pierderea 6.077691 norma 0.660248
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 191: pierderea 6.274683 norma 0.811707
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 192: pierderea 6.346278 norma 0.529462
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 193: pierderea 6.355928 norma 0.724940
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 194: pierderea 6.373074 norma 0.574711
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 195: pierderea 6.285250 norma 0.632384
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 196: pierderea 6.406919 norma 0.700202
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 197: pierderea 6.394620 norma 0.603476
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 198: pierderea 6.327936 norma 0.650867
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 199: pierderea 6.505180 norma 0.505620
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 200: pierderea 6.291479 norma 0.616176
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 201: pierderea 6.166202 norma 0.583053
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 202: pierderea 6.551764 norma 0.709836
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 203: pierderea 6.737550 norma 0.647452
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 204: pierderea 6.476369 norma 0.712844
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 205: pierderea 6.529755 norma 0.615818
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 206: pierderea 6.416924 norma 0.647578
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 207: pierderea 6.659744 norma 0.640747
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 208: pierderea 6.740806 norma 0.637062
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 209: pierderea 6.555570 norma 0.652015
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 210: pierderea 6.266882 norma 0.789052
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 211: pierderea 6.436181 norma 0.591851
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 212: pierderea 6.424745 norma 0.740504
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 213: pierderea 6.337767 norma 0.634352
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 214: pierderea 6.296869 norma 0.627335
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 215: pierderea 6.637386 norma 0.495414
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 216: pierderea 6.398100 norma 0.644942
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 217: pierderea 6.140242 norma 0.581709
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 218: pierderea 6.539252 norma 0.563095
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 219: pierderea 6.291128 norma 0.522752
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 220: pierderea 6.139934 norma 0.563174
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 221: pierderea 6.212413 norma 0.542779
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 222: pierderea 6.459075 norma 0.608001
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 223: pierderea 6.196983 norma 0.594442
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 224: pierderea 6.471833 norma 0.546895
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 225: pierderea 6.506899 norma 0.496172
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 226: pierderea 6.468724 norma 0.566783
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 227: pierderea 6.420976 norma 0.563316
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 228: pierderea 6.534954 norma 0.574070
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 229: pierderea 6.278784 norma 0.573186
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 230: pierderea 6.435776 norma 0.673291
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 231: pierderea 6.179340 norma 0.593751
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 232: pierderea 6.644747 norma 0.595613
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 233: pierderea 6.544131 norma 0.522991
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 234: pierderea 6.321516 norma 0.520758
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 235: pierderea 6.219462 norma 0.569529
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 236: pierderea 6.314704 norma 0.513861
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 237: pierderea 6.332987 norma 0.540868
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 238: pierderea 6.414534 norma 0.580724
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 239: pierderea 6.253023 norma 0.536207
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 240: pierderea 6.643742 norma 0.696567
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 241: pierderea 6.424990 norma 0.578776
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 242: pierderea 6.456055 norma 0.731271
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 243: pierderea 6.244249 norma 0.562860
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 244: pierderea 6.583306 norma 0.584754
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 245: pierderea 6.234893 norma 0.487977
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 246: pierderea 6.515603 norma 0.536974
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 247: pierderea 6.228802 norma 0.562226
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 248: pierderea 6.462871 norma 0.517088
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 249: pierderea 6.271997 norma 0.491873
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 250: pierderea 6.319327 norma 0.553737
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 251: pierderea 6.344187 norma 0.598439
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 252: pierderea 6.219397 norma 0.558272
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 253: pierderea 6.436100 norma 0.563546
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 254: pierderea 6.337692 norma 0.559773
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 255: pierderea 6.559721 norma 0.468295
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 256: pierderea 6.248761 norma 0.539974
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 257: pierderea 6.397846 norma 0.597717
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 258: pierderea 6.257851 norma 0.592141
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 259: pierderea 6.443928 norma 0.541266
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 260: pierderea 6.608804 norma 0.560674
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 261: pierderea 6.285082 norma 0.534439
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 262: pierderea 6.616959 norma 0.528735
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 263: pierderea 6.530553 norma 0.727785
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 264: pierderea 6.672417 norma 0.566811
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 265: pierderea 6.578923 norma 0.575242
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 266: pierderea 6.376100 norma 0.593970
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 267: pierderea 6.567072 norma 0.554884
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 268: pierderea 6.382588 norma 0.553230
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 269: pierderea 6.680079 norma 0.580820
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 270: pierderea 6.256616 norma 0.609372
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 271: pierderea 6.487604 norma 0.571418
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 272: pierderea 6.256107 norma 0.498767
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 273: pierderea 6.429895 norma 0.626142
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 274: pierderea 6.566681 norma 0.569395
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 275: pierderea 6.514488 norma 0.551852
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 276: pierderea 6.279101 norma 0.562118
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 277: pierderea 6.472590 norma 0.727300
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 278: pierderea 6.068439 norma 0.663492
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 279: pierderea 6.425796 norma 0.590289
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 280: pierderea 6.242423 norma 0.599947
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 281: pierderea 6.315881 norma 0.634462
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 282: pierderea 6.733226 norma 0.559626
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 283: pierderea 6.200451 norma 0.586332
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 284: pierderea 6.390370 norma 0.512584
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 285: pierderea 6.403855 norma 0.578802
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 286: pierderea 6.132216 norma 0.574673
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 287: pierderea 6.362739 norma 0.638044
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 288: pierderea 6.105256 norma 0.696640
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 289: pierderea 6.317246 norma 0.561918
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 290: pierderea 6.393867 norma 0.491846
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 291: pierderea 6.128148 norma 0.570097
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 292: pierderea 6.313739 norma 0.538457
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 293: pierderea 6.368656 norma 0.567335
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 294: pierderea 6.529339 norma 0.513661
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 295: pierderea 6.198275 norma 0.552197
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 296: pierderea 6.286742 norma 0.559599
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 297: pierderea 6.593747 norma 0.605046
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 298: pierderea 6.879130 norma 0.628530
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 299: pierderea 6.113870 norma 0.727671
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 300: pierderea 6.368310 norma 0.708907
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 301: pierderea 6.122151 norma 0.557476
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 302: pierderea 6.056225 norma 0.523644
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 303: pierderea 6.166435 norma 0.648520
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 304: pierderea 6.459813 norma 0.591976
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 305: pierderea 6.359052 norma 0.687506
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 306: pierderea 6.595852 norma 0.675587
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 307: pierderea 6.469938 norma 0.591590
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 308: pierderea 6.099195 norma 0.657983
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 309: pierderea 6.251678 norma 0.607079
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 310: pierderea 6.216622 norma 0.671976
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 311: pierderea 6.010691 norma 0.627703
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 312: pierderea 6.293617 norma 0.593995
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 313: pierderea 6.555122 norma 0.687665
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 314: pierderea 6.215345 norma 0.547865
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 315: pierderea 6.431237 norma 0.572024
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 316: pierderea 6.348568 norma 0.647432
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 317: pierderea 6.266406 norma 0.709896
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 318: pierderea 6.560948 norma 0.664842
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 319: pierderea 6.076622 norma 0.671135
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 320: pierderea 6.512434 norma 0.664156
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 321: pierderea 6.274107 norma 0.551081
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 322: pierderea 6.146793 norma 0.646184
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 323: pierderea 6.389698 norma 0.583223
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 324: pierderea 6.283888 norma 0.578097
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 325: pierderea 6.583549 norma 0.643207
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 326: pierderea 6.446230 norma 0.630846
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 327: pierderea 6.531126 norma 0.521124
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 328: pierderea 6.407666 norma 0.755206
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 329: pierderea 6.334381 norma 0.626822
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 330: pierderea 6.296061 norma 0.707931
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 331: pierderea 6.037491 norma 0.659643
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 332: pierderea 6.287238 norma 0.727311
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 333: pierderea 6.371556 norma 0.557942
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 334: pierderea 6.157055 norma 0.624630
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 335: pierderea 6.349058 norma 0.596502
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 336: pierderea 6.372941 norma 0.564370
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 337: pierderea 6.176329 norma 0.611757
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 338: pierderea 6.273946 norma 0.534983
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 339: pierderea 6.684589 norma 0.632820
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 340: pierderea 6.445978 norma 0.568681
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 341: pierderea 6.302073 norma 0.622971
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 342: pierderea 6.512659 norma 0.573615
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 343: pierderea 6.036930 norma 0.532748
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 344: pierderea 6.743752 norma 0.473617
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 345: pierderea 6.359749 norma 0.604936
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 346: pierderea 6.085989 norma 0.590906
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 347: pierderea 6.445251 norma 0.636743
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 348: pierderea 6.217933 norma 0.579638
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 349: pierderea 6.200766 norma 0.674229
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 350: pierderea 6.772225 norma 0.565532
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 351: pierderea 6.342414 norma 0.631544
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 352: pierderea 6.263127 norma 0.505566
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 353: pierderea 6.216665 norma 0.598972
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 354: pierderea 6.010869 norma 0.670516
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 355: pierderea 6.222992 norma 0.584611
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 356: pierderea 6.478566 norma 0.588942
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 357: pierderea 6.321781 norma 0.653160
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 358: pierderea 6.478711 norma 0.616355
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 359: pierderea 6.346928 norma 0.661282
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 360: pierderea 6.177742 norma 0.599950
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 361: pierderea 6.272478 norma 0.570739
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 362: pierderea 6.027765 norma 0.752924
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 363: pierderea 6.300283 norma 0.598019
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 364: pierderea 6.628774 norma 0.505686
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 365: pierderea 6.227038 norma 0.539273
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 366: pierderea 6.302148 norma 0.617123
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 367: pierderea 5.909047 norma 0.605179
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 368: pierderea 6.442142 norma 0.543999
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 369: pierderea 6.434160 norma 0.654902
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 370: pierderea 6.051357 norma 0.658353
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 371: pierderea 6.180843 norma 0.666926
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 372: pierderea 6.181485 norma 0.582567
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 373: pierderea 6.340533 norma 0.712935
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 374: pierderea 6.150465 norma 0.589095
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 375: pierderea 6.339223 norma 0.626266
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 376: pierderea 6.251491 norma 0.668507
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 377: pierderea 6.362998 norma 0.687915
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 378: pierderea 6.325047 norma 0.706021
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 379: pierderea 5.841564 norma 0.871352
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 380: pierderea 6.532329 norma 0.581034
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 381: pierderea 6.547299 norma 0.635113
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 382: pierderea 6.309401 norma 0.633654
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 383: pierderea 6.340080 norma 0.615142
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 384: pierderea 6.110389 norma 0.677289
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 385: pierderea 6.418704 norma 0.583347
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 386: pierderea 6.144436 norma 0.607184
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 387: pierderea 6.176727 norma 0.586092
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 388: pierderea 6.292195 norma 0.660686
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 389: pierderea 6.285018 norma 0.582900
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 390: pierderea 6.434581 norma 0.609599
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 391: pierderea 6.290570 norma 0.720956
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 392: pierderea 6.059758 norma 0.705726
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 393: pierderea 6.102407 norma 0.609995
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 394: pierderea 6.379745 norma 0.552175
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 395: pierderea 6.363180 norma 0.611842
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 396: pierderea 6.385211 norma 0.636057
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 397: pierderea 6.329034 norma 0.629018
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 398: pierderea 6.457528 norma 0.721441
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 399: pierderea 6.503592 norma 0.546195
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 400: pierderea 6.219052 norma 0.655632
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasii lungi (--pasi-513 400, P6-409): 400 pasi rulati din 400; pierderea medie pe ultimul sfert (pasii 301-400) 6.30705; pe ferestre de 50: 7.7303 6.6855 6.5533 6.4525 6.4068 6.3936 6.3319 6.2822; mediana normelor 0.61088; pierderea pasul 1 9.8388, ultimul 6.2191
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pierderea medie pe ferestre de 100 pasi (P6-431, C-197 b): prima (pasii 1-100) 7.2079, ultima (pasii 301-400) 6.3070, schimbarea -0.9008; toate: 1-100 7.2079, 101-200 6.5029, 201-300 6.4002, 301-400 6.3070
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): capatul fazei pe bucati (P6-519 pasul 3): NEATINS: toti cei 400 pasi ceruti au rulat pe bucati (ceasul 105.3 s, faza 3648 s); randul cere mai multi pasi
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): rata dupa ceas (--rata-kronos, P6-435): pasul 1 0.000000e0, cea mai mare 1.380569e-4 (pasul 400), pasul 400 1.380569e-4; ceasul la sfarsit 105.3 s din bugetul 9120 s
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): ceasul retetei fara punctele de control (P6-435 h): punctele acestei porniri 2, 97423 ms scosi din ceas (rata si bugetul = ale rularii fara puncte)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): regula LL (P6-409): martorul tinut minte pentru randul F7 din aceeasi pornire
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): tabloul de dupa fiecare pas tinut in jurnal cu scrierile rutinei (P2zzj, set_hold_values; scris pe stick la golire / la iesirea din rutina)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): doua locuri: 3184 parti ale pasilor 2..400 trimise cat placa lucra pasul dinainte (4 parti pe pas), 0 amanate (fara loc in bufferul de comenzi; trimise dupa pasul dinainte)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): faza pe bucati: 2 loc(uri) de lot, lotul prin RAM: pierderile, normele si greutatile SHA-256 cc580ff376a2eeef
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pierderea la pornire 9.8388 (ghicit la intamplare: ln 16384 = 9.7041), la ultimul pas 6.2191; greutatile la sfarsit: 98032128 citite, 0 care nu sunt numere
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): timpul pe pas (median, 400 pasi): placa 92483 us = 132867 simboluri/s la antrenare (lot 6 x 128; Windows / PyTorch ~39 300); pasul intreg 92446 us = 132920 simboluri/s
+gpu0: kt antrenare #513 pe placa (arena in VRAM) pasi in fereastra de viteza maxima 399 din 400 (cererea tine 600 s; ultimul pas s-a terminat la 86 s dupa cerere); pasii din afara NU sunt la viteza maxima (cu --viteza-1800 cererea tine 1 800 s)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): viteza tinuta (--viteza-513 cu --pasi-513, P6-425): 1 cereri, 1 acceptate, dupa pasii 1; apelul cel mai lung 24567 us
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): cererea de viteza tinuta (P6-425), verificata pe numere scrise: MERGE (dupa pasul 1, apoi la fiecare 480 s; 1 800 s de pasi de 70 ms = 4 cereri, niciuna dupa ultimul pas)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): ceasul de siguranta al listei (P6-425): impins de 400 ori (dupa fiecare pas, la 5 min de acum)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): numaratoarea pasilor in fereastra de viteza (P6-288), verificata pe numere scrise: MERGE (10 pasi de 110 ms de la 599,5 s: 4 in fereastra de 600 s, 6 in afara; toti 10 in 1 800 s)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): impartirea pasilor in jurul cererii din nou (P6-291), verificata pe numere scrise: MERGE (10 pasi, cererea dupa pasul 5: 5 inainte, pasul 6 la granita, 4 dupa; 109 / 100 ms = 917 promile)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): dW pe v9: 36 lansari pe mm_tc_v9n_tn, 1 pe mm_tc_v9_tn lat (Cyber-GPU, lot 6 pe modelul mare: 36 ingust + 1 lat, dW-ul capului)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul pe 8 biti (--pas-q8 --pas-q8-v3, nota Cyber-GPU C-169_S4d_pas-q8) pe pas: 144 produse pe mm_s8_v9n_nt_rs*, 3 copii ale greutatilor, 168 rotunjiri, 24 ln_fwd_q8, 0 produse ramase pe programul lor din P3p; 493 lansari pe pas cu copiile lotului (Cyber-GPU, #513: 144, 144, 264, 24, 0; Q5 820 + copiile lotului, prin RAM 827)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8-wq: copiile greutatilor in 3 lansari pe pas (q8_wmax, q8_wscale, q8_wq; 493 lansari pe pas cu copiile lotului; Cyber-GPU, #513: 3 in loc de 144, 820 -> 679)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8-cst: 98 lansari colsum (a doua trecere a sumelor pe coloane) inlocuite de o singura lansare colsum_tab inaintea primului gnorm (493 lansari pe pas cu copiile lotului; Cyber-GPU, #513: 98 sume, 687 -> 590, cu --pas-q8-wqa 591 -> 494)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8-pmax: 24 producatori pe _gelu_pm / _geluf_pm, 24 perechi pe tabelul nou (q8_wmax cu mai putine blocuri, q8_wscale -> q8_wscale_g); 493 lansari pe pas cu copiile lotului, aceleasi ca fara -pmax (Cyber-GPU, #513: 24 producatori, 24 perechi)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8-adunare-2: fiecare pas = 2 micro-loturi pe acelasi lot intr-o singura trimitere: lantul A (g = acc) 1461 lansari pana la optimizator + lantul G 487 + vadd (adunare:final) + optimizatorul 6 = 1960 lansari pe pas (cu copiile lotului); norma afisata = res[0] / (S x 2), bruta exact 2 x martorul (Cyber-GPU T419, SIMULARE: aceleasi pierderi ca martorul)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --adunare-loturi-4 (P6-447): de fapt 4 micro-loturi pe pas intr-o singura trimitere: lanturile A0 … A2 1461 lansari pana la optimizator in total (cu 2 vadd adunare:acc si copiile pierderilor) + lantul G 487 + vadd (adunare:final) + optimizatorul 6 = 1960 lansari pe pas; norma afisata = res[0] / (S x 4)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --adunare-loturi (P6-435 d): micro-lotul 0 pe lotul lui (nu pe acelasi lot; norma nu mai e 2 x un martor), urcat inaintea lantului A si cu o copie a pierderilor lui inapoi in RAM dupa el (in lista de mai sus, cand lotul trece prin RAM)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --pas-q8-wqa: 48 perechi dX / dW cu dY si X rotunjite pe q8_wmax / q8_wscale / q8_wq (493 lansari pe pas cu copiile lotului; Cyber-GPU, #513: 48 perechi, 7 -> 5 lansari pe pereche, 687 -> 591)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): capul pe v10 peste pasul pe 8 biti (--pas-q8-v10, nota Cyber-GPU C-169_S4e_pas-q8-v10) pe pas: 1 lansari pe mm_tc_v10_nt, 0 pe mm_tc_v10n_nt, 1 ln_fwd_h16, 1 f16_copy, 0 _nt ramase pe v9 (Cyber-GPU, #513: 1, 0, 1, 1, 0; 821 + copiile lotului); Cyber-GPU (scris inainte): W1 aceleasi pierderi ca --pas-q8 din aceeasi pornire, W2 net -0,1...-0,4 ms pe pas (media a 2 citiri), W3 inainte:logit 2,2-2,6 ms, f16_copy 0,15-0,30 ms
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): capul inapoi pe v10 (--pas-q8-cap, nota Cyber-GPU C-168_V10_F4c_cap) pe pas: 1 lansari pe mm_tc_v10_tn, 1 pe mm_tc_v10n_nn_t2, 1 f16_copy pe dlogits; 420 lansari pe pas cu copiile lotului (Cyber-GPU, #513: 1, 1, 1; 425 -> 426); Cyber-GPU (scris inainte): aceleasi pierderi si norme ca martorul --pas-v10, copia dY 0,6-0,8 ms, cap-dW 780-950 la mie din 3 118 us, net -1,5...+0,5 ms pe pas (incredere 25 %; peste -0,3 ms: copia e prea scumpa)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): faza pe bucati (P6-519 pasul 2, nota Cyber-GPU C-198_1.9): K = 4, 128 pozitii = 512 simboluri pe text; emb_fwd_k, xent_k, emb_back_k incarcate; eroarea pe xent_ko16: 1 lansare, 1 copie dY scoasa, 419 lansari pe pas; doua locuri de lot (with_batch_slots_patches); lotul prin RAM (via_ram_patches)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): P3p (--pas-v9-nt-plin, nota Cyber-GPU C-168_P3p): 13 lansari pe mm_tc_v9_nt lat (Cyber-GPU, #513 pe modelul mare: 13 V9Nt late, dW: doar capul pe mm_tc_v9_tn lat, 36 pe mm_tc_v9n_tn); Cyber-GPU (scris inainte): V5 lot 6 -0,1...-0,4 ms fata de P3n (--pas-dw-lat)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): treapta pe lansare: 50 lansari la 100 KiB (v9), restul la 64 KiB; 13 pe mm_tc_v9_nt lat (Cyber-GPU, lot 6 pe modelul mare: 49 la 26, capul lat)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul mixt: 99 lansari mm_tc pe pas (din 852), S = 16384
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): alegerile mm_tc pe pas (--mixt-513-rapid, pack_mixed_fast_attn, treapta memoriei comune pe lansare, 100 KiB doar pe v9, 64 KiB in rest): mm_tc_v9_nt 13, mm_tc_v9_tn 1, mm_tc_v9n_tn 36, mm_tc_v7 49, mm_tc_v8n_gelu 12, mm_tc_v8n_geluf 12, mm_tc_v7_res 24, attn_back_tile_tc16_v4 12, attn_back_tile0_tc_v4 12, attn_fwd_tc 12 (Cyber-GPU: 12 pe attn_fwd_tc, niciun attn_fwd_tile3; restul alegerilor neschimbat (lot 6 fara garda v7 12 / v8n 135, cu garda 13 / 134; lot 2 v7 73 / v8 24 / v8n 50); oracolul lot 2 ACELEASI NUMERE; placa 126-130 ms pe pas la lot 6, cu garda 121-126 (os-504: 140,5), DEDUS; atentia: 12 pe attn_back_tile_tc16_v4 asteptate (os-465: 0,52 ms fata de 0,87 ms pe lansare), aceiasi biti ca tc16)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): in afara placii (pasul intreg - placa, median): 0 us; pe bucati: lotul 30707 us, lista + impachetarea 12121 us, trimiterile (fara placa) 0 us, rezultatele 7 us; lot + rezultate prin RAM fixata (--lot-prin-ram)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): ceasurile: placa / pasul intreg = 1000 la mie (median; peste 1000 = un ceas gresit); ceasul procesorului: referinta PIT (8254); TSC la pornire 3002018 kHz (3 x 50 ms; in 10 ms 3107565 kHz); acum 3002134 kHz (median din 5 x 50 ms, pornire fata de acum +0 la mie); CPUID 3000000 kHz (pornire fata de CPUID +0 la mie)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): gpu0: kw tabloul in timpul pasilor #513 (rezumat, 400 citiri, mediana (min..max)): ceasul nucleului 1950 MHz (1785..1965), memoria 9501 MHz (9501..9501), incarcarea nucleului 99 % (0..99), puterea 256.3 W (75.2..260.2) din limita 290 W, stari P0 x400, motivele incetinirii vazute niciunul, temperatura 60 grade C (47..68)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): gpu0: kw tabloul in timpul pasilor #513: ceasul nucleului median 1950 MHz = 1101 la mie din ceasul de boost al RTX 3070 Ti (1 770 MHz, fisa publica NVIDIA)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pasi-513 citiri 400
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pasi-513 ceasul nucleului median MHz 1950
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pasi-513 ceasul memoriei median MHz 9501
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pasi-513 incarcarea nucleului mediana % 99
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pasi-513 puterea mediana mW 256359
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pasi-513 puterea maxima mW 260258
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pasi-513 temperatura maxima C 68
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pasi-513 motivele incetinirii (sau pe biti) 0
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): gpu0: kw tabloul in timpul pasilor #513: 30 din 400 citiri cu marca noua, varsta valorii mediana 220 ms (max 493 ms)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pasi-513 citiri cu marca noua 30
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pasi-513 varsta valorii mediana ms 220
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): gpu0: kw tabloul sub sarcina in pasii #513 (inainte de partea a doua) (rezumat, 400 citiri, mediana (min..max)): ceasul nucleului 1950 MHz (1785..1965), memoria 9501 MHz (9501..9501), incarcarea nucleului 99 % (0..99), puterea 256.3 W (75.6..260.2) din limita 290 W, stari P0 x400, motivele incetinirii vazute niciunul, temperatura 60 grade C (47..68)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): gpu0: kw tabloul sub sarcina in pasii #513 (inainte de partea a doua): ceasul nucleului median 1950 MHz = 1101 la mie din ceasul de boost al RTX 3070 Ti (1 770 MHz, fisa publica NVIDIA)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pas-513 sub-sarcina citiri 400
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pas-513 sub-sarcina ceasul nucleului median MHz 1950
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pas-513 sub-sarcina ceasul memoriei median MHz 9501
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pas-513 sub-sarcina incarcarea nucleului mediana % 99
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pas-513 sub-sarcina puterea mediana mW 256359
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pas-513 sub-sarcina puterea maxima mW 260258
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pas-513 sub-sarcina temperatura maxima C 68
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pas-513 sub-sarcina motivele incetinirii (sau pe biti) 0
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): gpu0: kw tabloul sub sarcina in pasii #513 (inainte de partea a doua): 47 din 400 citiri cu marca noua, varsta valorii mediana 238 ms (max 489 ms)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pas-513 sub-sarcina citiri cu marca noua 47
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): kt tablou pas-513 sub-sarcina varsta valorii mediana ms 238
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): profilul pasului mixt sarit: 493 lansari in profil, 1960 in lista (P6-226)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): banc antrenare: sistem OS commit 35355c191fa6c61b60989b00dc4828962d90a074 | model #513 | lot 6 x 128 | precizie mixt (f16 pe mm_tc, sume f32) | loturi datele din /disk/antrenare/date (index.json SHA-256 792e69dde8408f79... = W2, verificate ca la Kronos); ferestrele fazei pe bucati (P6-519), K = 4 | atentia pe placi gen 3 | pasi 400 | ms pe pas 92.446 | simb/s 8307 | placa ms pe pas 92.483 | pierderea 9.8388 9.8777 9.0163 8.8634 8.6548 8.6446 8.5016 8.5234 8.3648 8.2958 ... (+390 pasi in randurile `seria`) | norma 5.9778 6.8252 3.8432 2.4011 2.3216 1.9079 1.7778 1.6461 1.5339 1.7889 ... (+390 pasi in randurile `seria`)
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): banc rand tabel: | OS commit 35355c191fa6c61b60989b00dc4828962d90a074 | #513 | 6 x 128 | mixt (f16 pe mm_tc, sume f32) | datele din /disk/antrenare/date (index.json SHA-256 792e69dde8408f79... = W2, verificate ca la Kronos); ferestrele fazei pe bucati (P6-519), K = 4 | 400 | 92.446 | 8307 | 9.8388 -> 6.2191 |
+gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 cu arena in VRAM: pierderea porneste de la ln V si scade, toate numerele finite); rularea lunga (--pasi-513 400, P6-431): 400 / 400 pasi, toate pierderile si normele numere: DA; pierderea medie pe ferestre de 100: prima 7.2079, ultima 6.3070
