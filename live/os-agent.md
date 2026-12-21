@@ -1,46 +1,39 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-21 14:09 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-21 14:20 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-21 14:09, acum)
-**Acum:** lista automata este la ultimul pas (3 din 3): un test pe placa video, cu adunare de numere mici (q8). Calculatorul e pornit de aproximativ 20 de minute.
+## Rezumatul lui Claude (2026-12-21 14:20, acum)
+**Acum:** ruleaza o lista automata noua, la pasul 3 din 6: testul pe placa video cu antrenarea #513 (lot 6, 65663 pasi planificati). Jurnalul nu arata inca viteza, pierderea sau temperatura pentru acest test.
 
-**Placa video:** toti cei 17 pasi ai testului au trecut, cu 41.115 scrieri. Cele 16 rezultate calculate pe placa au fost verificate cu procesorul. Rapoartele au fost salvate pe stick si trimise cu succes in hub.
+**Inainte:** primul test pe placa a trecut toti pasii (41115 scrieri; 11 scrieri refuzate la pasul i8e-golden). Antrenarea #513 a trecut: 3 rulari, 0 refuzate, in 604 s. Rapoartele au fost trimise in hub fara erori.
 
-**Memorie:** sunt folositi aproximativ 5 GiB, liberi aproximativ 122 GiB. Reteaua merge (100 Mb/s). Jurnalul nu are cifre de temperatura, pasi de antrenare, viteza sau pierderi.
+**Memorie:** aproximativ 5 GiB folositi, aproximativ 122 GiB liberi. Calculatorul e pornit de aproximativ 31 de minute. Reteaua merge la 100 Mb/s.
 
-**Abateri:**
-- Sistemul a blocat 11 scrieri care ieseau din zona permisa, toate la pasul „i8e-golden”. Protectia a functionat.
-- Procesul nr. 47 a fost oprit fortat (cod -9).
-- Lista automata apare inca „in lucru”, deci nu s-a terminat oficial.
+**Abatere:** firul 47 a fost oprit fortat (cod -9) la 1235 s. Nu apare nicio eroare sau avertisment in rest.
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 0 min, fara Claude)
+## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1236.85 s
+pornit de 1881.46 s
 $ mem
-memorie: libera 125647 MiB, folosita 5221704 KiB (heap 43427 / 4989860 KiB)
+memorie: libera 125635 MiB, folosita 5234308 KiB (heap 43439 / 4989860 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 2838, primite 3101
+  pachete trimise 3775, primite 4230
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000001d, RDT 0000001c, TDH 00000016, TDT 00000016 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000006, RDT 00000005, TDH 0000001f, TDT 0000001f (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261221-1359.txt); ultimul rand pornit: [3/3] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 400 --punct-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
+in lucru (/usb/auto/raport-20261221-1420.txt); ultimul rand pornit: [3/6] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 65663 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1216.040] INFO  gpu: gpu0: i12-q8-matvec: TRECE
-[1216.040] INFO  gpu: gpu0: i13-strat: TRECE
-[1216.040] INFO  gpu: gpu0: i14-simbol: TRECE
-[1216.040] INFO  gpu: gpu0: bus-master-oprit: TRECE
-[1216.040] INFO  gpu: gpu0: tur-dupa: TRECE
+[1261.810] INFO  ciclu-test Q-12: capatul in starea cozii: da (GATA antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 cu arena in VRAM: pierderea porneste de la ln V si ; REZULTAT: 3 rulate, 0 refuzate, 604 s; teste pe )
 ```
