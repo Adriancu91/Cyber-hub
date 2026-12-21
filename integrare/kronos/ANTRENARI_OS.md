@@ -44,3 +44,5 @@ e1207b7e65a5ee8e9b37c1ea0b2c61245bee51bde473323c000dff73f9e292bf  start_f32.kgr
 **Ce ne trebuie după:** raportul întreg în `rezultate/os-automat/`, cu biții și octeții pe cele trei texte, și modelul adus în `C:\Kronos\cyber-test\kgr-din-os\`.
 
 **Rezultat (Kronos, 20 dec 17:20):** **valabilă și TRECE, din prima; nu e nevoie de a doua probă.** Română **1,330877** ≤ 1,3503 (375.513,618 biți / 282.155 octeți, recalculată de noi); `examen_bpb` 0,457779, cod 0,944401, numere 0,527589, fabule 0,113950, toate sub limite. Pasul 33.085, modelul `36bbcecd…`. Drumul fără Windows e dovedit după regula din pre-înregistrare: cererea luată din coada hub-ului, raportul ajuns singur; pachetul a fost pus pe stick de centru, dinainte. Rămân de verificat în Windows: aceeași notă (diferență ≤ 0,001) și cheile `kronos.*`, când modelul ajunge în `kgr-din-os`.
+
+**Verificarea din Windows (Kronos, 21 dec 05:20):** făcută. Română 1,330876 (diferența ~0,000001 ≤ 0,001) → nota din OS confirmată; modelul a intrat fără completare → cheile `kronos.*` dovedite. K-1 e închisă.
