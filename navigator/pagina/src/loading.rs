@@ -633,7 +633,9 @@ impl<P: Pagina + 'static> Page<P> {
                 let V::Number(doc) = self.hook("frameOpen", &[V::Number(token as f64), V::Bool(ok), V::String(r.content_type.clone()), V::String(r.url)]) else { return };
                 let doc = doc as Node;
                 let plain = !self.page().is_html_document(doc) || r.content_type.is_empty() || r.content_type == "text/html";
-                let body = if plain { r.body } else { format!("<pre>{}</pre>", r.body.replace('&', "&amp;").replace('<', "&lt;")) };
+                // A picture or a film alone in a frame: a page with only that in it.
+                let shown = if ok && !plain { media_page(&r.content_type, match self.hook("pageUrl", &[V::Number(doc as f64)]) { V::String(u) => u, _ => String::new() }) } else { None };
+                let body = if plain { r.body } else if let Some(page) = shown { page } else { format!("<pre>{}</pre>", r.body.replace('&', "&amp;").replace('<', "&lt;")) };
                 if !plain {
                     self.loader.made.push(doc);
                 }
@@ -1049,6 +1051,19 @@ impl<P: Pagina + 'static> Page<P> {
             self.loader.declared = V::Bool(true) == if self.loader.patching { self.hook_alone("parsed", &new) } else { self.hook("parsed", &new) };
         }
     }
+}
+
+/// The page that shows a picture, a film or a sound on its own (HTML 7.5.4, "media documents"); `None` = it is something else.
+fn media_page(kind: &str, url: String) -> Option<String> {
+    let (what, _) = kind.split_once('/')?;
+    let tag = match what {
+        "image" => "img",
+        "video" => "video controls autoplay name=\"media\"",
+        "audio" => "audio controls autoplay name=\"media\"",
+        _ => return None,
+    };
+    let url = url.replace('&', "&amp;").replace('"', "&quot;").replace('<', "&lt;");
+    Some(format!("<html><head><meta name=\"viewport\" content=\"width=device-width\"></head><body style=\"margin: 0\"><{tag} src=\"{url}\"></body></html>"))
 }
 
 fn without_bom(t: String) -> String {

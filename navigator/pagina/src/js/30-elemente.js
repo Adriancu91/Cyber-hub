@@ -1574,6 +1574,7 @@ function formAttribute(el, local, old, value) {
   if (local === 'disabled' && el.local === 'optgroup' && X.mirrors) chosenAgain(lineList(el.id));
   if (el.local === 'select' && X.mirrors) { if (local === 'size') chosenAgain(el); else if (local === 'multiple' && (old === null) !== (value === null)) { if (value === null) showChosen(el); else showAllLines(el); } }
   if ((local === 'src' || local === 'srcdoc') && (el.local === 'iframe' || el.local === 'frame') && el.frame && !el.inserting && !(local === 'src' && hAttr(el.id, 'srcdoc') !== null)) navigateFrame(el, false);
+  if (local === 'loading' && el.nearThen) notWaiting(el);
   if ((local === 'type' || local === (el.local === 'object' ? 'data' : 'src')) && isPlug(el) && connected(el)) plugChanged(el);
   if (el.local === 'img' || el.local === 'source') imageAttribute(el, local, old, value);
   if (ALL && ((el.local === 'video' && local === 'poster') || (el.local === 'input' && local === 'src')) && connected(el)) otherPicture(el);

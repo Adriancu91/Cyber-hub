@@ -29,7 +29,7 @@ function record(s, replace, url, doc, more) {
   // (While a page of the history is on its way, the new entry comes after the one that is seen; what lies after it is forgotten.)
   if (aim !== undefined) { if (aim > t.was) { eachHolder(t, (x) => { if (x.going?.entry && !x.going.reload) dropGoing(x); }); forgetTravel(t); } else t.at = t.was; }
   if (!replace) { cutForward(t); t.at++; }
-  const e = newEntry(replace ? s.entry.step : t.at, url, doc, more); if (replace) e.key = s.entry.key; const i = replace ? s.hist.indexOf(s.entry) : -1;
+  const e = newEntry(replace ? s.entry.step : t.at, url, doc, more); if (replace) e.key = s.entry.key; if (s.entry.doc === doc) e.restoration = s.entry.restoration; const i = replace ? s.hist.indexOf(s.entry) : -1;
   if (i >= 0) s.hist[i] = e; else s.hist.push(e);
   s.entry = e;
   if (aim !== undefined && t.was !== undefined) { t.was = t.at; t.at = aim; }
@@ -225,5 +225,6 @@ function comeBack(w) {
     if (!s.dead) dispatch(S(d), d, s.api.event('Event', 'resume', {}));
     if (!s.dead) dispatch(S(d), d, s.api.event('Event', 'visibilitychange', { bubbles: true }));
     if (!s.dead) dispatch(s, x, s.api.event('PageTransitionEvent', 'pageshow', { bubbles: true, cancelable: true, persisted: true }), d);
+    if (!s.dead && s.listeners?.some((l) => l.type === 'pagereveal')) { S(d).revealed = false; s.api.revealed(); }
   }
 }

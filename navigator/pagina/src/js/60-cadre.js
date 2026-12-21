@@ -195,6 +195,7 @@ function createFrame(s) {
   holdWindow(s, w);
   S(w).around = originsAround(s);
   S(w).initial = true;
+  S(S(w).api.document).planned = true;
   // (The empty page has come from the one that made it.)
   if (/^https?:/.test(referrerUrl(d))) S(S(w).api.document).referrer = referrerText(referrerUrl(d), policyOf(d), hUrlParse(referrerUrl(d), null) ?? []) ?? '';
   refreshFrames(d);
@@ -234,10 +235,24 @@ function refreshFrames(d) {
 function navigateFrame(s, first) {
   const srcdoc = s.local === 'iframe' ? hAttr(s.id, 'srcdoc') : null, src = hAttr(s.id, 'src');
   const said = lower(hAttr(s.id, 'referrerpolicy') ?? ''), how = { by: docState(s), replace: first || !loadedWhole(s), user: userActive(), policy: REFERRER_POLICIES.has(said) ? said : '' };
-  if (srcdoc !== null) { queueFrame(s, 'about:srcdoc', srcdoc, 'text/html', how); return; }
-  const url = src === null || src === '' ? 'about:blank' : docResolve(src, docState(s)) ?? 'about:blank';
-  goFrame(s, url, first, how);
+  s.near?.();
+  const url = srcdoc !== null ? 'about:srcdoc' : src === null || src === '' ? 'about:blank' : docResolve(src, docState(s)) ?? 'about:blank';
+  // A page is not shown again inside itself.
+  if (/^https?:/.test(url)) for (let w = docState(s).view; w; w = S(w).frame ? docState(S(w).frame).view : null) if (S(S(w).api.document).url.split('#')[0] === url.split('#')[0]) return;
+  const go = () => { if (srcdoc !== null) queueFrame(s, url, srcdoc, 'text/html', how); else goFrame(s, url, first, how); };
+  if (s.local !== 'iframe' || !isLazy(s) || (first && url === 'about:blank')) { go(); return; }
+  // `loading=lazy`: it is brought when it is near what is seen, and the page does not wait for it.
+  how.free = true;
+  waitNear(s, go);
 }
+/** Calls `then` when the frame `s` comes near what is seen; `s.near()` = it does not wait any more. */
+function waitNear(s, then) {
+  const view = S(docState(s).view).api.lazyWatch(), el = s.self, end = () => { if (s.near !== end) return false; s.near = s.nearThen = undefined; view.drop(el); return true; };
+  s.near = end; s.nearThen = then;
+  view.add(el, () => { if (end()) then(); });
+}
+/** `loading` does not say `lazy` any more. */
+function notWaiting(s) { const f = s.nearThen; if (f && !isLazy(s)) { s.near(); f(); } }
 /** Has the page of a holder ended its loading, events included ("completely loaded")? */
 const loadedWhole = (s) => S(S(s.frame).api.document).whole === true;
 /** `how` = { by: the document that sends it there, method, bytes, type, policy, user, replace: in the
@@ -261,7 +276,18 @@ function goFrame(s, url, first, how = {}) {
     if (X.policed && (goingStops(how.by, url, false, how.by === (s.tab ? null : docState(s)) ? s : null) || (inside !== how.by && !S(w).initial && goingStops(inside, url)))) return;
     const turn = s.going ?? (s.going = { script: true, left: 0 });
     if (turn.script) turn.left++;
-    addTimer(() => { if (s.going !== turn && turn.script) return; if (turn.script && --turn.left === 0) s.going = null; if (S(w).dead) return; const r = S(w).api.evaluate(code); if (typeof r === 'string') queueFrame(s, S(S(w).api.document).url, r, 'text/html', { ...how, replace: true, script: true }); }, 0, false, []);
+    // (The first address of a frame: the page waits for it, and the frame has its `load` even if the script gives no page.)
+    const go = first && !how.free ? holdLoad(s) : null;
+    addTimer(() => {
+      try {
+        if (s.going !== turn && turn.script) return;
+        if (turn.script && --turn.left === 0) s.going = null;
+        if (S(w).dead) return;
+        const r = S(w).api.evaluate(code);
+        if (typeof r === 'string') queueFrame(s, S(S(w).api.document).url, r, 'text/html', { ...how, replace: true, script: true });
+        else if (first && s.frame === w && s.going === null) dispatch(s, s.self, makeEvent(Event, 'load'));
+      } finally { go?.(); }
+    }, 0, false, []);
     return;
   }
   const shown = S(S(s.frame).api.document).url;
@@ -292,8 +318,15 @@ function goFrame(s, url, first, how = {}) {
 function queueFrame(s, url, text, contentType, how = {}) {
   // Nothing starts from the last events of a page on its way out.
   if (s.leaving) return;
+  // (A frame that waits to be seen is not loaded again; a page that it is sent to takes the place of the one it waits for.)
+  if (s.near) { if (how.reload) return; s.near(); }
   // (A form that was about to go there does not any more; `#` and `javascript:void(0)` do not come here.)
   if (s.sending && !how.script) { timers.delete(s.sending); s.sending = undefined; }
+  // (The history was asked first, and will take this frame somewhere else.)
+  if (!how.entry && !how.script) {
+    const { aim } = tabOfHolder(s), e = aim && !S(aim.w).dead ? entryAtStep(s.hist, aim.step) : null;
+    if (e !== null && e !== s.entry && e.doc !== S(S(s.frame).api.document).id) return;
+  }
   if (text === null && url.startsWith('about:blank')) { text = ''; contentType = 'text/html'; }
   // (Addresses that are not brought over the network do not come by `doFetch`.)
   const stopped = !s.tab && !how.ready && ((X.policed && /^(?:data|blob):/.test(url) && policyStops(docState(s), { dest: s.local }, hUrlParse(url, null) ?? [], url))
@@ -307,7 +340,7 @@ function queueFrame(s, url, text, contentType, how = {}) {
   if (s.tab && url.startsWith('about:')) s.from = S(S(caller()).api.document);
   s.going = f;
   X.frames.set(f.id, f);
-  hFrame(f.id, url, text, s.tab ? null : docState(s).id);
+  hFrame(f.id, url, text, s.tab || how.free ? null : docState(s).id);
 }
 /** bridge.rs asks: is this frame still waiting for what it asked? */
 const frameWaits = (f) => f !== undefined && f.s.going === f && holderWaits(f.s);
@@ -324,6 +357,7 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
     stays = !!s.tab && !f.replace && !f.reload && !f.script && mayKeep(s);
     if (stays) {} else if (!f.entry && !f.replace) keepNested(s); else if (f.entry && !f.reload) keepNested(s);
     s.leaving = true;
+    if (s.entry) s.entry.place = S(s.frame).api.placeNow();
     f.unloads = [hNow()];
     const leaves = S(S(s.frame).api.document), again = address === leaves.url && !f.script && f.method === 'GET' && sameOrigin(f.by, leaves);
     leaves.goesTo = ok && !answer?.crossed && (address.startsWith('about:') ? sameOrigin(f.by, leaves) : originOfUrl(address) === originOf(leaves)) ? { url: address, entry: f.entry, type: f.reload ? 'reload' : f.entry ? 'traverse' : f.replace || again ? 'replace' : 'push' } : null;
@@ -387,10 +421,17 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
     settleTravel(tabOfHolder(s));
     S(s.frame).api.remember(e.state);
     d.restored = !f.reload;
+    d.again = f.reload;
   } else record(s, first || f.replace || (address === S(S(old).api.document).url && !f.script && f.method === 'GET' && sameOrigin(f.by, S(S(old).api.document))), address, doc, { text: f.text ?? undefined, type: f.contentType ?? undefined, by: f.by, script: f.script });
   if (answer) { d.referrer = answer.referrer ?? ''; d.policy = headerPolicy(headerOf(answer.headers, 'referrer-policy')); d.modified = headerOf(answer.headers, 'last-modified'); d.refresh = headerOf(answer.headers, 'refresh'); d.keyed = ownCluster(d, s.frame, headerOf(answer.headers, 'origin-agent-cluster'), win.isSecureContext && /^(?:https:|http:\/\/(?:localhost|127\.|\[::1\]))/.test(address)); }
   else { d.keyed = ownCluster(d, s.frame, null, false); d.policy = policyOf(from); d.referrer = referrerText(referrerUrl(f.by), f.policy || policyOf(f.by), hUrlParse(/^https?:/.test(address) ? address : referrerUrl(f.by), null) ?? []) ?? ''; }
   d.cspBox = cspBox;
+  // A page of another site does not find the name that this one had given to the window; who comes back finds it again.
+  if (!S(old).initial && !sameOrigin(old0, d)) {
+    for (const x of s.hist) if (x.origin === oldEntry?.origin && x !== s.entry) x.name = s.targetName;
+    if (s.tab && !s.opener) s.targetName = '';
+    if (f.entry?.name !== undefined) s.targetName = f.entry.name;
+  }
   s.entry.origin = originText(d); s.entry.policy = d.policy;
   if (oldEntry !== null && s.entry !== oldEntry && s.entry.key === oldEntry.key && oldEntry.origin !== s.entry.origin) s.entry.key = undefined;
   d.activation = { entry: s.entry, from: oldEntry === s.entry ? (f.reload ? oldEntry : null) : oldEntry, type: f.reload ? 'reload' : f.entry ? 'traverse' : oldEntry !== null && !s.hist.includes(oldEntry) ? 'replace' : 'push' };
@@ -549,6 +590,7 @@ function framesRemoved(id) {
     const s = S(wrap(x));
     s.plug?.();
     s.plug = undefined;
+    s.near?.();
     if (s.frame) {
       const w = s.frame;
       if (!S(w).initial) unloadWindow(w);

@@ -299,12 +299,14 @@ idl(Origin);
 /** `location = …`: inside the document when only the fragment changes, else the frame or the page is left. */
 function navigate(v, replace = false, how = undefined) {
   if (S(win).dead || S(win).unloaded) return;
+  if (caller() !== win && S(S(caller()).api.document).sandbox && !mayMove(caller(), win)) fail('SecurityError', 'This frame may not take the page somewhere else');
   // (Addresses are read from where the script began, "entry settings"; who asks is the one that calls.)
   const doc = S(document), old = doc.url;
   let u = docResolve(usv(v), S(S(entryWindow()).api.document));
   if (u === null) fail('SyntaxError', `'${v}' is not a valid address`);
   if (X.handlers) u = handledBy(u);
   if (u.includes('#') && u.split('#')[0] === old.split('#')[0]) { toFragment(u, (replace || u === old) && !how?.push, how); return; }
+  if (tooMany()) return;
   if (tabHolder(win) !== X.tab) { goFrame(tabHolder(win), u, false, { by: S(S(caller()).api.document), ...how, replace: replace || how?.replace }); return; }
   const by = how?.by ?? S(S(caller()).api.document);
   if (X.trusting && u.startsWith('javascript:') && (u = trustedGoing(by, u)) === null) return;
@@ -323,6 +325,7 @@ function runScriptUrl(u) {
   addTimer(() => S(win).api.run(code), 0, false, []);
 }
 function toFragment(u, replace, how = undefined) {
+  if (tooMany()) return;
   const doc = S(document), old = doc.url, holder = tabHolder(win), before = holder.entry, { nav } = S(win);
   if (nav && !nav.goingTo({ type: replace ? 'replace' : 'push', url: u, same: true, state: before.navState, user: how?.user && !!X.trustedClick, source: sourceFor(how, doc) })) return;
   const from = nav ? nav.objOf(before) : null;
@@ -429,21 +432,29 @@ function openWindow(url, target, features) {
 }
 
 /** The state of `history`; when the page is gone nothing of it can be read. */
-const alone = (h) => { const s = S(h); if (S(win).dead) fail('SecurityError', 'The page is gone'); return s; };
+/** (A method taken from another window works on the history of its own.) */
+const alone = (h) => { const s = S(h); if (S(s.w).dead) fail('SecurityError', 'The page is gone'); return s; };
 class History {
   constructor() { illegal(); }
-  get length() { alone(this); const t = tabOf(win); return stepsOf(t).length + (t.tab ? 0 : hHistoryOthers()); }
+  get length() { const t = tabOf(alone(this).w); return stepsOf(t).length + (t.tab ? 0 : hHistoryOthers()); }
   get state() { return alone(this).state; }
-  get scrollRestoration() { return alone(this).restoration; }
-  set scrollRestoration(v) { const t = str(v), s = alone(this); if (t === 'auto' || t === 'manual') s.restoration = t; }
-  pushState(state, unused, url = null) { if (arguments.length < 2) few(2, arguments.length); changeEntry(S(this), state, url, false); }
-  replaceState(state, unused, url = null) { if (arguments.length < 2) few(2, arguments.length); changeEntry(S(this), state, url, true); }
-  back() { alone(this); traverse(-1); }
-  forward() { alone(this); traverse(1); }
-  go(d = 0) { alone(this); const n = d | 0; if (n === 0) location.reload(); else traverse(n); }
+  get scrollRestoration() { return tabHolder(alone(this).w).entry.restoration ?? 'auto'; }
+  set scrollRestoration(v) { const t = str(v), { w } = alone(this); if (t === 'auto' || t === 'manual') tabHolder(w).entry.restoration = t; }
+  pushState(state, unused, url = null) { if (arguments.length < 2) few(2, arguments.length); S(this).change(S(this), state, url, false); }
+  replaceState(state, unused, url = null) { if (arguments.length < 2) few(2, arguments.length); S(this).change(S(this), state, url, true); }
+  back() { alone(this).travel(-1); }
+  forward() { alone(this).travel(1); }
+  go(d = 0) { alone(this).travel(d | 0); }
 }
 idl(History);
-const history = brand(oCreate(History.prototype), { state: null, restoration: 'auto' });
+const history = brand(oCreate(History.prototype), { state: null, w: win, change: (...a) => changeEntry(...a), travel(n) { if (n !== 0) traverse(n); else if (!tooMany()) location.reload(); } });
+/** A page that goes somewhere again and again (a loop) would leave no time for anything else: more than 200 in 10 s are not done. */
+function tooMany() {
+  const s = S(win), now = hNow(), c = s.moves && now - s.moves.since < 10000 ? s.moves : (s.moves = { since: now, n: 0 });
+  if (++c.n <= 200) return false;
+  if (c.n === 201) hLog('the page goes somewhere too often: what is more than 200 times in 10 seconds is not done');
+  return true;
+}
 function changeEntry(h, state, url, replace) {
   if (S(win).dead) fail('SecurityError', 'The page is gone');
   const doc = S(document), data = structuredClone(state);
@@ -453,6 +464,7 @@ function changeEntry(h, state, url, replace) {
     if (p === null || [PROTOCOL, USERNAME, PASSWORD, HOST].some((i) => p[i] !== q[i]) || (!/^(https?|file):$/.test(p[PROTOCOL]) && p[HREF].split('#')[0] !== q[HREF].split('#')[0]) || (p[PROTOCOL] === 'file:' && p[PATHNAME] !== q[PATHNAME])) fail('SecurityError', `A history state object with URL '${str(url)}' cannot be created in a document with origin '${originText(doc)}' and URL '${doc.url}'.`);
     u = p[HREF];
   }
+  if (tooMany()) return;
   const s = tabHolder(win), { nav } = S(win), old = s.entry;
   if (nav && !nav.goingTo({ type: replace ? 'replace' : 'push', url: u, same: true, classic: { state: data }, state: replace ? old.navState : undefined })) return;
   const from = nav ? nav.objOf(old) : null;
@@ -466,10 +478,19 @@ function changeEntry(h, state, url, replace) {
   if (replace) e.key = old.key;
   if (nav) nav.entered(replace ? 'replace' : 'push', from);
 }
+/** Would that step change the pages around this frame, when its `sandbox` does not let it do that? */
+function movesOthers(t, step) {
+  const { sandbox } = S(document);
+  let out = false;
+  if (sandbox && !sandbox.has('allow-top-navigation')) eachHolder(t, (s) => { const x = entryAtStep(s.hist, step); if (x !== null && x !== s.entry) { let w = s.frame; while (w !== win && S(w).frame) w = docState(S(w).frame).view; if (w !== win) out = true; } });
+  return out;
+}
 /** `history.go`: each one starts from where the one before it, not done yet, is going to, not from what the page does meanwhile. */
 function traverse(d) {
-  if (tabHolder(win)?.leaving) return;
+  if (tabHolder(win)?.leaving || tooMany()) return;
   const t = tabOf(win), before = t.aim && !S(t.aim.w).dead ? t.aim : null, step = stepFrom(t, before?.step ?? t.at, d), aim = step === undefined ? null : (t.aim = { step, w: win });
+  // (A page that was on its way to a frame that this will change must not come first.)
+  if (aim !== null && !movesOthers(t, step)) eachHolder(t, (s) => { const e = entryAtStep(s.hist, step); if (e !== null && e !== s.entry && s.going && !s.going.entry && !s.going.script) dropGoing(s); });
   addTimer(() => {
     const more = aim !== null && t.aim !== aim && t.aim && !S(t.aim.w).dead;
     if (t.aim === aim) t.aim = undefined;
@@ -477,6 +498,7 @@ function traverse(d) {
     if (S(win).dead || (t.going?.entry && t.frame === win)) return;
     // (Another one is to come: the pages of the frames on the way there are not asked for.)
     if (more && bringsPages(t, step)) return;
+    if (aim !== null && movesOthers(t, step)) return;
     if (aim !== null) moveTo(t, step); else if (!moveBy(t, d) && !t.tab) hHistoryGo(d);
   }, 0, false, []);
 }
@@ -488,8 +510,8 @@ function movedTo(e, from, turn = undefined) {
   const state = S(history).state = structuredClone(e.state);
   findTarget(doc);
   if (nav) { nav.entered('traverse', nav.objOf(from)); if (S(win).dead) return; }
-  if (!turn || turn.state === 'none') backToPlace(e.place);
   dispatch(S(win), win, makeEvent(win.PopStateEvent, 'popstate', { state }));
+  if ((!turn || turn.state === 'none') && !S(win).dead && tabHolder(win).entry === e) backToPlace(e.place);
   if (!S(win).dead && from.url.split('#')[0] === e.url.split('#')[0] && from.url !== e.url) dispatch(S(win), win, makeEvent(HashChangeEvent, 'hashchange', { oldURL: from.url, newURL: e.url }));
 }
 // There are no plugins; pages still ask.
@@ -692,7 +714,7 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
     matchMedia,
     alert(...a) { askUser('alert', a.length ? str(a[0]) : ''); }, confirm(message = '') { return askUser('confirm', str(message)) !== null; }, prompt(message = '', defaultValue = '') { return askUser('prompt', str(message), str(defaultValue)); },
     scroll(...a) { return scrollPage(a, false); }, scrollTo(...a) { return scrollPage(a, false); }, scrollBy(...a) { return scrollPage(a, true); },
-    focus() { focusWindow(win, caller()); }, blur() {}, close() { const t = S(win).tab; if (t && t.tab && !S(win).dead) closeTab(t); }, stop() { if (!S(win).dead) stopLoading(win); }, print() { printPage(); }, moveTo() {}, moveBy() {}, resizeTo() {}, resizeBy() {},
+    focus() { focusWindow(win, caller()); }, blur() {}, close() { const t = S(win).tab; if (t && t.tab && !S(win).dead && mayMove(caller(), win)) closeTab(t); }, stop() { if (!S(win).dead) stopLoading(win); }, print() { printPage(); }, moveTo() {}, moveBy() {}, resizeTo() {}, resizeBy() {},
     open(url = '', target = '_blank', features = '') { return openWindow(usv(url), str(target), strNullEmpty(features)); },
     postMessage(message, target, transfer) {
       if (arguments.length < 1) few(1, arguments.length);
@@ -823,8 +845,10 @@ function findTarget(d) {
   const m = /#(.+)$/.exec(d.url);
   let e = null;
   if (m) {
-    e = firstById(d, m[1]);
-    if (!e) try { e = firstById(d, decodeURIComponent(m[1])); } catch { /* not an encoded name */ }
+    // An id, or (old pages) `<a name>`; as it is written, then with its %XX read.
+    const find = (t) => firstById(d, t) ?? hByAttr(d.id, 'name', t).map(wrap).find((x) => S(x).local === 'a' && S(x).ns === HTML) ?? null;
+    e = find(m[1]);
+    if (!e && m[1].includes('%')) e = find(hPercentDecode(m[1]));
   }
   hTarget(d.id, e ? S(e).id : null);
   return e;
@@ -833,6 +857,8 @@ function findTarget(d) {
 function showTarget(d) {
   const e = findTarget(d), m = /#(.*)$/.exec(d.url);
   if (e) d.hadTarget = true;
+  // The focus goes there too, or leaves what had it; the next Tab goes on from there.
+  if (e) { if (canFocus(S(e))) focusElement(S(e)); else { if (d.active) focusElement(null, d); d.lastAt = S(e); } }
   if (!m || !laidOut()) return;
   if (e) bringIntoView(S(e), { behavior: 'auto', block: 'start', container: 'all', inline: 'nearest' });
   else if (m[1] === '' || lower(m[1]) === 'top') { const r = d.self.documentElement; scrollTo_(pageKey(), { left: 0, top: 0 }, false, () => (r ? hStyle(S(r).id, 'scroll-behavior') : null)); }
@@ -878,7 +904,8 @@ function pageState(id, state) {
   if (state === 'interactive') {
     bringFonts(d);
     if (d.restored || d.fieldsBack) bringFields(d);
-    if (d.restored) findTarget(d); else showTarget(d);
+    const { entry } = tabHolder(w ?? win) ?? {}, back = d.restored || d.again;
+    if (back) { findTarget(d); if (entry?.place) { backToPlace(entry.place); d.placed = placeNow(); } } else showTarget(d);
     const time = (name) => { if (w && !S(w).dead) S(w).api.time(name); };
     time('domInteractive');
     d.readyState = 'interactive';
@@ -896,6 +923,8 @@ function pageState(id, state) {
     d.readyState = 'complete';
     fireOn(d.self, 'readystatechange');
     if (!w || S(w).dead) return;
+    // (The page may have been too short until now for the place where the user was.)
+    if (d.placed) { const p = placeNow(); if (p && p[0] === d.placed[0] && p[1] === d.placed[1]) backToPlace(tabHolder(w).entry.place); d.placed = undefined; }
     d.ends = hNow();
     S(w).api.time('loadEventStart');
     if (d.timedElements) smilBegins(d); else d.animates = true;
