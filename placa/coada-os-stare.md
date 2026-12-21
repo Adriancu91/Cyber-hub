@@ -17,3 +17,4 @@ Q-7 · GATA 14:45 · NOTE KRONOS: romana 1.330877; examen_bpb 0.457779; cod 0.94
 Q-8 · PORNIT 01:39 · os-786
 Q-8 · GATA 01:57 · REZULTAT: 1 rulate, 0 refuzate, 1104 s; teste pe placa pornite: 0
 Q-9 · ESUAT 09:33 · rand gresit: in lista: `instaleaza-os firmware`: nici rand `test-placa ...`, nici rand al listei automate: comanda nu e pe lista alba
+Q-10 · PORNIT 09:59 · cand-787a
