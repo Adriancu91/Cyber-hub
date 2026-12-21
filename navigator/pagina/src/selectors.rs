@@ -67,6 +67,9 @@ pub(crate) enum AttrOp {
     Contains,
 }
 
+/// Names with a dash that belong to SVG and MathML: never custom elements.
+const RESERVED: [&str; 8] = ["annotation-xml", "color-profile", "font-face", "font-face-src", "font-face-uri", "font-face-format", "font-face-name", "missing-glyph"];
+
 #[derive(Debug)]
 pub(crate) enum Simple {
     Universal(Ns),
@@ -1521,7 +1524,7 @@ impl Simple {
                 matches!(p.local_name(el), "input" | "textarea") && attr(p, el, "placeholder").is_some() && p.field_text(el).or_else(|| attr(p, el, "value")).is_none_or(str::is_empty)
             }
             Simple::Open => p.namespace(el) == HTML_NS && (matches!(p.local_name(el), "details" | "dialog") && attr(p, el, "open").is_some() || matches!(p.local_name(el), "select" | "input") && marked(p, el, "open")),
-            Simple::Defined => !(p.namespace(el) == HTML_NS && (p.local_name(el).contains('-') || attr(p, el, "is").is_some())) || marked(p, el, "defined"),
+            Simple::Defined => !(p.namespace(el) == HTML_NS && ((p.local_name(el).contains('-') && !RESERVED.contains(&p.local_name(el))) || attr(p, el, "is").is_some() || marked(p, el, "waits"))) || marked(p, el, "defined"),
             Simple::Hover => cx.focus.reaches(&cx.focus.over, el),
             Simple::Active => cx.focus.reaches(&cx.focus.pressed, el),
             Simple::Focus => cx.focus.at == Some(el) || cx.focus.hosts.contains(&(el, true)),

@@ -466,7 +466,20 @@ function changeEntry(h, state, url, replace) {
   if (replace) e.key = old.key;
   if (nav) nav.entered(replace ? 'replace' : 'push', from);
 }
-function traverse(d) { if (tabHolder(win)?.leaving) return; addTimer(() => { if (S(win).dead || tabHolder(win).going?.entry) return; const t = tabOf(win); if (!moveBy(t, d) && !t.tab) hHistoryGo(d); }, 0, false, []); }
+/** `history.go`: each one starts from where the one before it, not done yet, is going to, not from what the page does meanwhile. */
+function traverse(d) {
+  if (tabHolder(win)?.leaving) return;
+  const t = tabOf(win), before = t.aim && !S(t.aim.w).dead ? t.aim : null, step = stepFrom(t, before?.step ?? t.at, d), aim = step === undefined ? null : (t.aim = { step, w: win });
+  addTimer(() => {
+    const more = aim !== null && t.aim !== aim && t.aim && !S(t.aim.w).dead;
+    if (t.aim === aim) t.aim = undefined;
+    // (A page that is on its way out goes nowhere else.)
+    if (S(win).dead || (t.going?.entry && t.frame === win)) return;
+    // (Another one is to come: the pages of the frames on the way there are not asked for.)
+    if (more && bringsPages(t, step)) return;
+    if (aim !== null) moveTo(t, step); else if (!moveBy(t, d) && !t.tab) hHistoryGo(d);
+  }, 0, false, []);
+}
 /** The history has gone from an entry of this document (`from`) to another one. */
 function movedTo(e, from, turn = undefined) {
   const doc = S(document), { nav } = S(win);
@@ -610,7 +623,7 @@ oSetProto(win, Window.prototype);
 if (!frame?.worker) newRealm.fix(win, 2);
 brand(win, {
   listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, tab: frame ? frame.tab ?? null : (X.tab = { tab: 0, frame: win, targetName: '', group: 0, opener: null }), worker: frame?.worker ?? null, parent: frame?.parent ?? null, ending: new Set(), registry: globalRegistry,
-  api: {
+  api: { elementClass,
     transfer: (...a) => newTransfer(...a), newDoc, newAttr, leavesFor: (n) => { void win.navigation; return S(win).nav?.leavesFor(n) ?? null; },
     state: pageState, report: (e, at) => reportException(e, win, at), Function, now: performanceNow, timing: (t) => addTiming(t), begins: (t, began, type) => pageBegins(t, began, type), came: (size, waits) => pageCame(size, waits), time: (name, at) => { if (at !== undefined) pageTimes()[name] = Math.max(0, at - startTime); else pageTime(name); },
     /** A script of the page, as text: where it comes from (else this page), its line there. */
@@ -780,13 +793,14 @@ function parsed(ids, end) {
     if (X.observing) queueTree(S(wrap(p)), [wrap(id)], [], wrap(hPrev(id)), wrap(hNext(id)));
     if (hKind(id) !== ELEMENT) continue;
     const s = S(wrap(id));
-    parsedAttributes(s);
+    if (!s.parserMade) parsedAttributes(s);
     if (X.scopedUsed || hAttr(id, 'customelementregistry') !== null) {
       useScoped();
       // Until now the parser told only about some of the nodes: what is below this one has come with it.
       if (before) parsedRegistry(s, registryOf(S(wrap(p)))); else parsedSubtree(s, registryOf(S(wrap(p))));
     }
-    if (X.customElementsUsed && connected(s)) { X.parserMakes = true; try { upgradeIfDefined(id); } finally { X.parserMakes = false; } }
+    if (s.parserMade && s.custom) { if (connected(s)) { callReaction(s, 'connectedCallback', []); if (s.custom.face) watchFace(s); } }
+    else if (X.customElementsUsed && connected(s)) { X.parserMakes = true; try { upgradeIfDefined(id); } finally { X.parserMakes = false; } }
     if (X.policed || s.local === 'meta') policedElement(s);
     if (s.local === 'details' && s.ns === HTML) detailsArrived(s, true); else if (s.local === 'dialog') dialogArrived(s);
     if (s.local === 'style') styleLoads(s, true);
@@ -847,7 +861,8 @@ function planText(d, text) {
 function stopLoading(w) {
   const h = tabHolder(w), d = S(S(w).api.document);
   S(w).nav?.giveUp();
-  if (h.going) { X.frames.delete(h.going.id); h.going.stop?.(); h.going = null; }
+  dropGoing(h);
+  forgetTravel(tabOf(w));
   // What has come of the page is all of it.
   if (d.feed && !d.feed.over) { d.feed.drop(); hGotEnd(d.feed.id); d.feed = undefined; }
   // (Its own scripts had stopped the parser: nothing more is written into it.)
@@ -899,7 +914,7 @@ if (!frame) {
   on('prepare', (id, doc) => {
     X.version++;
     const s = S(wrap(id));
-    if (contentPatch(s)) return false;
+    if (contentPatch(s) || parserMakes(s)) return false;
     lookAtExpected(S(wrap(doc)));
     // (One that was taken to another document before its end was read never runs.)
     if (docState(s).id !== doc && connected(s)) { s.started = true; return false; }

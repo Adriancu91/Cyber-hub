@@ -10,7 +10,13 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (21 dec 2026, sesiunea 38)
+## Sesiunea 39 (21 dec 2026), în lucru
+Început (programul sesiunii 38, rulat azi): `html/browsers` 653 / 784, `custom-elements` 171 / 222, `html/semantics/forms` 443 / 533, `workers` 235 / 279, `fetch` 353 / 521, `svg` 756 / 827.
+- **Partea 129, elementele proprii făcute de analizor** (întâi clasa lor, apoi atributele, apoi pagina, apoi ce e în ele) și formularele cu ele. Ținta: `custom-elements` cel puțin 185 / 222. (Ținta e scrisă după primele încercări: la jumătatea lucrului, programul de probă dădea 187.)
+- **Partea 130, istoria și navigările care se suprapun** (Înapoi apăsat în timp ce se încarcă altceva), pozele și filmele deschise singure, restul din `html/browsers`. Ținta: cel puțin 675 / 784.
+- **Partea 131, dosarele nemăsurate** (`fetch`, `workers`, `svg`, `html/semantics/forms`): nicio scădere față de început, plus ce se poate repara; ținta: împreună cel puțin 15 fișiere în plus.
+
+## Măsurătoarea dinainte (21 dec 2026, sesiunea 38)
 Loturile și țintele, scrise înainte de cod:
 - **Partea 125, scriptul oprit și evenimentele:** un script care rulează prea mult e oprit fără să strice restul paginii (teste proprii noi, verzi); evenimentele cu cel puțin 5 % sub începutul sesiunii, totalul nu mai mare. **Atinsă:** evenimentele −28 %, totalul −10 %.
 - **Partea 126, `<template for>`** (conținut care vine mai târziu în pagină și se așază singur la locul lui, fără JavaScript): `the-template-element/template-for` de la 7 / 60 la cel puțin 45 / 60. **Atinsă: 51 / 60.**

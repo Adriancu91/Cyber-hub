@@ -100,6 +100,8 @@ function attributeChanged(el, ns, local, old, value) {
   if (ns !== null) return;
   if (el.refs && local.startsWith('aria-')) el.refs.delete(local);
   if (faces.size && (local === 'disabled' || local === 'form' || local === 'id')) X.facesDirty = true;
+  // (Those that are not in the page are not looked after all the time.)
+  if (X.customElementsUsed && local === 'disabled' && ns === null) { if (isFace(el)) watchFace(el); else if (el.local === 'fieldset' && el.ns === HTML && !connected(el)) for (const x of customIn(el.id)) if (isFaceId(x)) watchFace(S(wrappers[x])); }
   if (local === 'slot' || local === 'name') slotsChanged(el, local);
   if (local.length > 2 && local.startsWith('on')) handlerAttribute(el, local.slice(2), value);
   if (local === 'style') { if (X.policed) styleChanged(el, value); if (el.style && !el.styleWriting) el.style.map = null; }
@@ -1378,7 +1380,7 @@ member(G.HTMLLabelElement, {
     for (const id of hElements(s.id)) if (ok(wrap(id))) return wrap(id);
     return null;
   },
-  get form() { const c = this.control; return c ? c.form ?? null : null; },
+  get form() { const c = this.control; return c ? (isFace(S(c)) ? formOf(S(c)) : c.form ?? null) : null; },
 });
 const INPUT_TYPES = new Set(['hidden', 'text', 'search', 'tel', 'url', 'email', 'password', 'date', 'month', 'week', 'time', 'datetime-local', 'number', 'range', 'color', 'checkbox', 'radio', 'file', 'submit', 'image', 'reset', 'button']);
 const inputType = (s) => { const t = lower(hAttr(s.id, 'type') ?? ''); return INPUT_TYPES.has(t) ? t : 'text'; };
@@ -1826,7 +1828,7 @@ function activateNow(s, self, event) {
       if (!c || (t && (t === c || hContains(S(c).id, S(t).id)))) return;
       for (let x = t; x && x !== self; x = x.parentElement) if (interactive(S(x))) return;
       // (The mouse or a finger: what it names gets the focus too, as if it had been pressed itself.)
-      if (S(event).trusted && S(event).pointerId > 0 && canFocus(S(c))) { X.byKeys = false; focusElement(S(c)); }
+      if (S(event).trusted && S(event).pointerId > 0 && (canFocus(S(c)) || (S(c).shadow && S(S(c).shadow).delegatesFocus))) { X.byKeys = false; focusElement(S(c)); }
       clickElement(S(c), event);
       return;
     }

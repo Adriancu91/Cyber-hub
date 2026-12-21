@@ -361,16 +361,17 @@ const contentPatch = withReactions((t) => {
   if (X.observing === 0 && !out.some((n) => hKind(n) === ELEMENT && ((X.framed && (/^(?:i?frame|object|embed)$/.test(hName(n)[2]) || hByTags(n, 'iframe frame object embed').length > 0)) || (X.customElementsUsed && customIn(n).length > 0)))) hSetAttr(t.id, '', '', 'patch', 'done'); else hRemoveAttr(t.id, '', 'patch');
   return true;
 });
+const parsedNow = withReactions((r, end) => parsed(r, end));
 /** Goes on as long as the parser stops at scripts. `r` = its answer (`hWrite`); false = it cannot do this. */
 function readWritten(s, r, next = () => hWrite(s.id, null, 0)) {
   if (r === null) return false;
   for (;;) {
     const stop = r.shift();
     X.version++;
-    parsed(r, stop === null);
+    parsedNow(r, stop === null);
     if (stop === null) return true;
     const x = S(wrap(stop));
-    if (contentPatch(x)) { r = next(); if (r === null) return true; continue; }
+    if (contentPatch(x) || parserMakes(x)) { r = next(); if (r === null) return true; continue; }
     const how = prepareScript(x, true);
     // It runs when the script that writes is over; the parser waits for it.
     if (how === 'block') { if (s.opened) s.held = true; hWrite(s.id, null, 1); return true; }

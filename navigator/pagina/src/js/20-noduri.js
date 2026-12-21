@@ -879,7 +879,7 @@ function cloneNode(s, doc, deep, fallback = null) {
 function cloneSingle(s, d, fallback) {
   switch (s.k) {
     case ELEMENT: {
-      const e = createElementIn(d, s.ns, s.prefix, s.local, hAttr(s.id, 'is') ?? s.is ?? null, false, X.scopedUsed ? cloneRegistry(s, S(wrap(d)), fallback) : undefined);
+      const e = createElementIn(d, s.ns, s.prefix, s.local, s.is ?? hAttr(s.id, 'is'), false, X.scopedUsed ? cloneRegistry(s, S(wrap(d)), fallback) : undefined);
       if (s.regKept && e.reg === null) e.regKept = true;
       const a = hAttrs(s.id);
       for (let i = 0; i < a.length; i += 4) hSetAttr(e.id, a[i] ?? '', a[i + 1] ?? '', a[i + 2], a[i + 3]);

@@ -507,6 +507,15 @@ pub trait Pagina {
         None
     }
 
+    /// From now on the parser of `doc` also stops (`ParserStop::Script`) at the custom elements with this name (`<name>`, or `is="name"`):
+    /// once when the element is made, not in the tree yet, and once when it has come into the tree, before what is inside it. With our
+    /// parser: `html::Parser::watch`; it is told again to every new parser of the document. Without this, elements become custom ones after
+    /// what is around them has been read.
+    fn parser_watch(&mut self, _doc: Node, _name: &str) {}
+    /// The parser of `doc` has stopped at `el`, which is not in the tree yet: `instead` takes its place. With our parser:
+    /// `html::Parser::made`.
+    fn parser_made(&mut self, _doc: Node, _el: Node, _instead: Node) {}
+
     /// The line of the page (from 1) on which the text of an inline script begins, for the errors it shows. Asked while
     /// the parser is stopped at it.
     fn script_line(&self, _script: Node) -> u32 {

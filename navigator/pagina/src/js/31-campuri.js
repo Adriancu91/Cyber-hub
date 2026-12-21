@@ -285,7 +285,7 @@ function validWords(s) {
   if (s.ns !== HTML) return [];
   const out = [];
   if (s.local === 'form' || s.local === 'fieldset') {
-    const list = s.local === 'form' ? formControls(s, true) : hElements(s.id).filter((id) => hName(id)[0] === HTML && LISTED.has(hName(id)[2]));
+    const list = s.local === 'form' ? formControls(s, true) : hElements(s.id).filter((id) => hName(id)[0] === HTML && (LISTED.has(hName(id)[2]) || isFaceId(id)));
     out.push(list.some((id) => { const c = S(wrap(id)); return willValidate(c) && problems(c).length; }) ? 'invalid' : 'valid');
   } else if (CHECKED_FIELDS.has(s.local) && willValidate(s)) {
     const p = problems(s), k = numericOf(s);
@@ -311,6 +311,10 @@ function tellValid(s) {
   if (s.ns !== HTML) return;
   if (s.local === 'option') { s = selectOf(s); if (!s) return; }
   writeValid(s);
+  tellAround(s);
+}
+/** The form and the fieldsets around a field that has changed. */
+function tellAround(s) {
   const f = formOf(s);
   if (f) writeValid(S(f));
   for (let p = hParent(s.id); p !== null; p = hParent(p)) if (hKind(p) === ELEMENT && hName(p)[2] === 'fieldset') writeValid(S(wrap(p)));

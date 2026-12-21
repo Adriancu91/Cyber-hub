@@ -301,7 +301,8 @@ function queueFrame(s, url, text, contentType, how = {}) {
   if (stopped) text = '';
   if ((!S(s.frame).initial || S(s.frame).listeners?.some((l) => l.type === 'beforeunload')) && !how.script) { s.leaving = true; try { askLeave(s.frame); } finally { s.leaving = false; } if (!holderWaits(s)) return; }
   // A newer address takes the place of one that has not come yet.
-  if (s.going) { X.frames.delete(s.going.id); s.going.stop?.(); }
+  dropGoing(s);
+  if (!how.entry) forgetTravel(tabOfHolder(s));
   const f = { id: ++X.frameId, s, url, text, contentType, around: s.tab ? [] : originsAround(s), box: s.tab ? s.box : sandboxFor(s), by: how.by ?? (s.tab ? S(S(caller()).api.document) : docState(s)), method: how.method ?? 'GET', bytes: how.bytes ?? null, type: how.type, policy: how.policy ?? '', user: how.user ?? false, reload: how.reload ?? false, entry: how.entry ?? (how.reload ? s.entry : null), replace: how.replace ?? false, script: how.script ?? false, form: how.form ?? false, stopped, ready: how.ready, charset: how.charset, began: hNow() };
   if (s.tab && url.startsWith('about:')) s.from = S(S(caller()).api.document);
   s.going = f;
@@ -379,8 +380,11 @@ function openFrame(token, ok, contentType, url, charset = undefined) {
   d.charset = charset ?? f.charset ?? (address.startsWith('about:srcdoc') ? from.charset : 'UTF-8');
   if (f.entry) {
     // Back, Forward or again: the page finds the state it had.
-    const e = s.entry = f.entry;
+    const e = s.entry = f.entry, before = e.doc;
+    // (The entries around it were of the same page: they are of this one now.)
+    for (const x of s.hist) if (x.doc === before) x.doc = doc;
     Object.assign(e, { doc, url: address });
+    settleTravel(tabOfHolder(s));
     S(s.frame).api.remember(e.state);
     d.restored = !f.reload;
   } else record(s, first || f.replace || (address === S(S(old).api.document).url && !f.script && f.method === 'GET' && sameOrigin(f.by, S(S(old).api.document))), address, doc, { text: f.text ?? undefined, type: f.contentType ?? undefined, by: f.by, script: f.script });

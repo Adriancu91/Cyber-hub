@@ -164,6 +164,8 @@ pub struct Arbore {
     items: Vec<Rc<Item>>,
     /// Places of forgotten nodes.
     free: Vec<Node>,
+    /// The names of the custom elements defined in each document, for its parser.
+    customs: BTreeMap<Node, alloc::collections::BTreeSet<String>>,
     empty: Rc<str>,
     html_ns: Rc<str>,
     /// Documents being read.
@@ -210,7 +212,7 @@ impl Arbore {
 
     /// A page with an empty document (node 0).
     pub fn new(html: bool) -> Self {
-        let mut a = Arbore { items: Vec::new(), free: Vec::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), log: None, parsed: Vec::new(), fields: Vec::new(), later: Vec::new(), line: 1, random: 0x9E37_79B9_7F4A_7C15, styles: Styles::default(), homes: BTreeMap::new(), version: 0, layouts: BTreeMap::new(), moments: BTreeMap::new(), frames: Vec::new(), sizes: BTreeMap::new(), densities: BTreeMap::new(), world: World::default() };
+        let mut a = Arbore { items: Vec::new(), free: Vec::new(), customs: BTreeMap::new(), empty: "".into(), html_ns: HTML_NS.into(), parsers: Vec::new(), xml: Vec::new(), scripts: Vec::new(), log: None, parsed: Vec::new(), fields: Vec::new(), later: Vec::new(), line: 1, random: 0x9E37_79B9_7F4A_7C15, styles: Styles::default(), homes: BTreeMap::new(), version: 0, layouts: BTreeMap::new(), moments: BTreeMap::new(), frames: Vec::new(), sizes: BTreeMap::new(), densities: BTreeMap::new(), world: World::default() };
         a.new_document(html);
         a
     }
@@ -1070,7 +1072,11 @@ impl Pagina for Arbore {
     fn open_document(&mut self, doc: Node, text: &str) {
         self.parsers.retain(|x| x.0 != doc);
         if self.is_html_document(doc) {
-            self.parsers.push((doc, html::Parser::new(text, doc, None)));
+            let mut p = html::Parser::new(text, doc, None);
+            for name in self.customs.get(&doc).into_iter().flatten() {
+                p.watch(name);
+            }
+            self.parsers.push((doc, p));
         } else {
             self.xml.push((doc, text.to_string()));
         }
@@ -1088,6 +1094,19 @@ impl Pagina for Arbore {
     fn parser_feed(&mut self, doc: Node, text: &str, last: bool) {
         if let Some((_, p)) = self.parsers.iter_mut().find(|x| x.0 == doc) {
             p.feed(text, last);
+        }
+    }
+
+    fn parser_watch(&mut self, doc: Node, name: &str) {
+        self.customs.entry(doc).or_default().insert(name.to_string());
+        if let Some((_, p)) = self.parsers.iter_mut().find(|x| x.0 == doc) {
+            p.watch(name);
+        }
+    }
+
+    fn parser_made(&mut self, doc: Node, el: Node, instead: Node) {
+        if let Some((_, p)) = self.parsers.iter_mut().find(|x| x.0 == doc) {
+            p.made(el, instead);
         }
     }
 

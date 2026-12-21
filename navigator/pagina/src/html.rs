@@ -7,7 +7,7 @@ use crate::curat::{Fate, Rules};
 use crate::{encoding, entity_table};
 use crate::tree::*;
 use alloc::borrow::ToOwned;
-use alloc::collections::BTreeMap;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
 use alloc::rc::Rc;
 use alloc::string::{String, ToString};
@@ -79,6 +79,10 @@ pub struct Parser {
     /// Nodes taken out of the tree here: nobody needs them.
     gone: Vec<Node>,
     merged: Vec<Node>,
+    /// The names of the custom elements that the scripts have defined: the parser stops at them, so that they are made by their class.
+    customs: BTreeSet<String>,
+    /// The custom element that is being made: it goes into the tree when the parser goes on.
+    making: Option<(Open, Place)>,
 }
 
 /// `<template for="name">`: its content replaces what is between `<?start name="name"?>` and its `<?end?>` (or the end of the parent), or
@@ -440,7 +444,7 @@ impl Parser {
             src: src.to_vec(), pos: 0, doc: 0, ctx: None, stack: Vec::new(), active: Vec::new(), mode: Mode::Initial, templates: Vec::new(), head: None, form: None, frameset_ok: true,
             foster: false, scripting: true, done: false, open: false, cr: false, plain: false, raw: None, skip_lf: false, text: String::new(), script: None, script_at: (0, 1),
             points: Vec::new(), blocked: false, rules: None, ghosts: BTreeMap::new(), before: None, log: None, grown: Vec::new(), half: None, lost: false, plain_templates: Vec::new(), unfinished: Vec::new(), fields: Vec::new(),
-            patches: Vec::new(), due: None, marks: None, gone: Vec::new(), merged: Vec::new(),
+            patches: Vec::new(), due: None, marks: None, gone: Vec::new(), merged: Vec::new(), customs: BTreeSet::new(), making: None,
         }
     }
 
@@ -487,6 +491,29 @@ impl Parser {
             lost: core::mem::take(&mut self.lost),
             half: self.half.as_ref().and(self.stack.last()).map(|o| o.node),
         }
+    }
+
+    /// See `Pagina::parser_watch`.
+    pub fn watch(&mut self, name: &str) {
+        self.customs.insert(name.into());
+    }
+
+    /// The custom element `n`, that the parser has stopped at, is another node: the one that its class has made.
+    pub fn made(&mut self, n: Node, instead: Node) {
+        for o in self.stack.iter_mut().chain(self.making.as_mut().map(|m| &mut m.0)) {
+            if o.node == n {
+                o.node = instead;
+            }
+        }
+        self.gone.push(n);
+    }
+
+    /// The custom element that has been made goes into the tree; the parser stops once more, for what its class does about it.
+    fn next_made<P: Pagina>(&mut self, p: &mut P) -> Option<Node> {
+        let (o, at) = self.making.take()?;
+        self.put(p, o.node, at);
+        self.belongs(p, o.node, &o);
+        Some(o.node)
     }
 
     /// Templates with `shadowrootmode` that stay templates, and scripts that never run, since the last time.
@@ -541,7 +568,7 @@ impl Parser {
         self.blocked = false;
         self.look_again(p);
         loop {
-            if let Some(n) = self.next_patch(p) {
+            if let Some(n) = self.next_made(p).or_else(|| self.next_patch(p)) {
                 return ParserStop::Script(n);
             }
             if self.done {
@@ -616,7 +643,7 @@ impl Parser {
         let mut stop = ParserStop::End;
         self.look_again(p);
         loop {
-            let next = self.next_patch(p);
+            let next = self.next_made(p).or_else(|| self.next_patch(p));
             if next.is_none() && !self.whole() {
                 break;
             }
@@ -1351,6 +1378,12 @@ impl Parser {
         }
         if ns == HTML_NS && name == "template" && self.ctx.is_some() && (self.stack.len() == 1 || self.current().is_some_and(|o| self.ghosts.contains_key(&o.node))) && attr(p, n, "shadowrootmode").is_some() {
             self.plain_templates.push(n);
+        }
+        if ns == HTML_NS && !self.customs.is_empty() && self.ctx.is_none() && doc == self.doc && (!self.in_template() || !self.patches.is_empty()) && (self.customs.contains(name) || attrs.iter().any(|a| a.0 == "is" && self.customs.contains(&a.1))) {
+            self.making = Some((o.clone(), at));
+            self.stack.push(o);
+            self.script = Some(n);
+            return n;
         }
         self.put(p, n, at);
         self.belongs(p, n, &o);
