@@ -153,7 +153,7 @@ Scrisă de la zero, după specificațiile publice: RFC 6749, 7591, 7636, 8414, 8
   din claude.ai de Adrian — doar unelte de citire la început.
 
 ## Fișiere
-- `releu.py` — releul.
+- `releu.py` — releul. Cu `--semn <fișier>` (P6-567, 21 dec): doar `GET /os/<semn>` ia locul OS-ului; `/os` simplu și orice alt semn primesc 404, ca un străin.
 - `punte.py`, `proba-punte.py` — puntea Claude ↔ OS (C-202) și proba ei.
 - `proba-impreuna.py` — proba împreună: releul + TLS de probă + OS-ul adevărat în QEMU (`punte-tine`) + claude.ai de probă (`--repo`, după `tools/build.sh`).
 - `proba-releu.py` — proba locală a releului.

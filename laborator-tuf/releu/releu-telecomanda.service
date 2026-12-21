@@ -2,12 +2,17 @@
 #   systemctl --user daemon-reload && systemctl --user enable --now releu-telecomanda
 # Stop: systemctl --user disable --now releu-telecomanda
 # Listens only on 127.0.0.1 (OS port 8470, phone port 8471); Tailscale puts them in front (README, "Pornirea pe TUF").
+# Since 21 Dec 2026 (C-202, P6-567): the OS's secret sign and the Claude bridge. Their files are only on TUF, mode 600,
+# never in the hub: ~/releu/os.semn, ~/releu/punte.cheie, ~/releu/releu.env (PUNTE_PUBLIC=https://<name>, PUNTE_ACORD=
+# https://<name>:8443/authorize). Without the bridge: drop the --punte-* arguments.
 [Unit]
 Description=Releul telecomenzii Cyber Universe (laboratorul TUF)
 After=network-online.target
 
 [Service]
-ExecStart=/usr/bin/python3 -u %h/proiecte/cyber-hub/laborator-tuf/releu/releu.py
+EnvironmentFile=%h/releu/releu.env
+ExecStart=/usr/bin/python3 -u %h/proiecte/cyber-hub/laborator-tuf/releu/releu.py --semn %h/releu/os.semn \
+    --punte-cheie %h/releu/punte.cheie --punte-public ${PUNTE_PUBLIC} --punte-acord ${PUNTE_ACORD}
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=yes

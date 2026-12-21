@@ -222,6 +222,47 @@ async def run(osp, telp, tcpp, log):
     check("jurnalul nu are continut", hello.hex() not in text and "CYBER-ECRAN" not in text)
 
 
+def sign_probe(tmp):
+    """--semn (P6-567): only GET /os/<sign> takes the place; /os, a wrong sign or a longer one get 404; the sign is not logged."""
+    sign = base64.urlsafe_b64encode(os.urandom(24)).decode().rstrip("=")
+    sf, log = os.path.join(tmp, "os.semn"), os.path.join(tmp, "jurnal-semn.txt")
+    with open(sf, "w") as f:
+        f.write(sign + "\n")
+    osp, telp = free_port(), free_port()
+    relay = subprocess.Popen([sys.executable, os.path.join(HERE, "releu.py"), "--os-port", str(osp), "--telefon-port", str(telp),
+                              "--semn", sf, "--jurnal", log], stdout=subprocess.DEVNULL)
+
+    async def go():
+        for path in ("/os", "/os/" + sign[:-1] + ("A" if sign[-1] != "A" else "B"), "/os/" + sign + "x", "/os/"):
+            r, w, st = await os_dial(osp, path=path)
+            check(f"cu --semn, {'/os' if path == '/os' else 'alt semn'} -> 404", st.startswith("HTTP/1.1 404"), st)
+            w.close()
+        r, w, st = await os_dial(osp, path="/os/" + sign)
+        check("cu --semn, /os/<semn> -> 101", st.startswith("HTTP/1.1 101"), st)
+        check("cu --semn, apoi ASTEPT", await line(r) == "ASTEPT")
+        w.close()
+
+    try:
+        for _ in range(50):
+            try:
+                socket.create_connection(("127.0.0.1", osp), 0.2).close()
+                break
+            except OSError:
+                time.sleep(0.1)
+        asyncio.run(asyncio.wait_for(go(), 30))
+    except Exception as e:
+        check("proba semnului fara exceptii", False, repr(e))
+    finally:
+        relay.terminate()
+        relay.wait(5)
+    check("semnul nu apare in jurnal", sign not in open(log).read())
+    with open(sf, "w") as f:
+        f.write("scurt\n")
+    bad = subprocess.run([sys.executable, os.path.join(HERE, "releu.py"), "--os-port", str(free_port()), "--telefon-port", str(free_port()),
+                          "--semn", sf, "--jurnal", log], capture_output=True, timeout=10)
+    check("un semn prea scurt: releul nu porneste", bad.returncode != 0)
+
+
 def main():
     osp, telp, tcpp = free_port(), free_port(), free_port()
     tmp = tempfile.mkdtemp(prefix="proba-releu-")
@@ -243,6 +284,7 @@ def main():
     finally:
         relay.terminate()
         relay.wait(5)
+    sign_probe(tmp)
     print("proba-releu: " + ("OK" if ok_all else "GRESIT"), flush=True)
     print("proba-releu: jurnalul: " + log)
     sys.exit(0 if ok_all else 1)

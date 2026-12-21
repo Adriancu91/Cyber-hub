@@ -7,6 +7,7 @@ the OS and the phone): the relay never holds a key and never reads what it passe
 
 The OS side follows the OS session's form (hub `integrare/cyber-universe/C-198_2.2_telecomanda_os.md`, section 2):
   OS -> relay:  GET /os HTTP/1.1 / Upgrade: cyber-releu/1 / Connection: Upgrade
+                (with --semn: only GET /os/<sign>, P6-567; plain /os and a wrong sign get 404 like any stranger)
   relay -> OS:  HTTP/1.1 101 Switching Protocols, then text lines: ASTEPT, ping every 25 s (OS answers pong; an OS
                 ping gets a pong), and PERECHE when a phone joins. After PERECHE: raw bytes both ways.
   One OS place. A second GET /os: the relay pings the first one; it answers within 5 s -> the new one gets 409;
@@ -30,7 +31,9 @@ import argparse
 import asyncio
 import base64
 import hashlib
+import hmac
 import os
+import re
 import struct
 import time
 
@@ -250,6 +253,13 @@ class Relay:
         self.os_link = None
         self.sessions = 0
         self.bridge = None
+        self.sign = None
+        if args.semn:
+            with open(args.semn, "rb") as f:
+                sign = f.read().strip()
+            if not re.fullmatch(rb"[A-Za-z0-9_-]{16,64}", sign):
+                raise SystemExit("--semn: semnul are 16-64 de litere, cifre, - sau _")
+            self.sign = sign
         if args.punte_cheie:  # C-202 (P6-TUF-119): the Claude <-> OS bridge, off unless asked for
             if not (args.punte_public and args.punte_acord):
                 raise SystemExit("punte: --punte-cheie cere si --punte-public si --punte-acord")
@@ -261,6 +271,12 @@ class Relay:
 
     # ---- OS side ----------------------------------------------------------------------------------------------
 
+    def os_path_ok(self, path):
+        """GET /os, or with --semn only GET /os/<sign> (P6-567): whoever does not know the sign cannot even take the place."""
+        if self.sign is None:
+            return path == "/os"
+        return path.startswith("/os/") and hmac.compare_digest(path[4:].encode(), self.sign)
+
     async def on_os(self, reader, writer):
         got = await read_head(reader, 10)
         if not got:
@@ -271,7 +287,7 @@ class Relay:
         if self.bridge and len(parts) == 3 and parts[1].split("?")[0] in punte.Bridge.PUBLIC:
             await self.bridge.on_public(reader, writer, parts[0], parts[1].split("?")[0], head)
             return
-        if len(parts) != 3 or parts[0] != "GET" or parts[1] != "/os":
+        if len(parts) != 3 or parts[0] != "GET" or not self.os_path_ok(parts[1]):
             self.log(f"os: cerere refuzata ({parts[0] if parts else '?'}): 404")
             await answer(writer, "404 Not Found", "nu e aici")
             return
@@ -408,6 +424,7 @@ async def main():
     ap.add_argument("--preluare", type=float, default=5.0, help="cat asteapta pong-ul primului OS la un al doilea")
     ap.add_argument("--jurnal", default=os.path.expanduser("~/releu/jurnal.txt"))
     # C-202 (P6-TUF-119): the bridge. The addresses are given here, at run time, never written in the hub.
+    ap.add_argument("--semn", help="fisierul cu semnul secret al OS-ului (16-64 de litere, cifre, - sau _); cu el, doar GET /os/<semn>")
     ap.add_argument("--punte-cheie", help="fisierul punte.cheie (aceeasi cheie ca in OS); fara el, puntea e oprita")
     ap.add_argument("--punte-public", help="adresa publica (Funnel), de ex. https://NUME; /mcp e conectorul")
     ap.add_argument("--punte-acord", help="adresa paginii de acord in tailnet, de ex. https://NUME:PORT/authorize")
