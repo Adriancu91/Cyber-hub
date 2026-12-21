@@ -356,3 +356,28 @@ Nu am primit cifre despre pasi, viteza, pierderi sau temperatura. Nu apare nicio
 
 **Abateri:** nu sunt erori si nici avertismente, doar trimiteri repetate de lucru catre placa. Jurnalul nu arata inca pasul curent, viteza sau pierderile testului, deci testul 3 e inca in desfasurare.
 
+2026-12-21 21:11 tura 51
+**Acum ruleaza:** lista automata, pasul 3 din 6 (testul placii video, planificat la 124.810 pasi, lot 6). Calculatorul e pornit de aproximativ 1 h 48 min. Nu exista lucrari in /usb/lucrari.
+
+**Placa video:** 63 °C, incarcare 99%, ceas nucleu 1950 MHz, ceas memorie 9501 MHz. Consuma aproximativ 256 W din limita de 290 W. Nu e incetinita de temperatura. Toate citirile au reusit.
+
+**Memoria:** sunt folositi aproximativ 5,2 GiB si liberi aproximativ 122 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Randurile noi nu contin pasi facuti, viteza sau pierderi, asa ca progresul testului nu se vede inca.
+
+2026-12-21 21:22 tura 56
+Ruleaza lista automata, pasul 3 din 6: testul pe placa video (test-placa), programat pentru 124810 pasi. Raportul se scrie in /usb/auto/raport-20261221-1924.txt.
+Jurnalul nou arata doar scrieri repetate catre placa video. Nu apar inca pasul curent, viteza, pierderile sau temperatura, deci nu le pot raporta.
+Memorie: libera aprox. 122 GiB, folosita aprox. 5,2 GiB. Calculatorul e pornit de aprox. 1 ora si 58 de minute.
+Reteaua e conectata la 100 Mb/s. Nu e nicio lucrare in /usb/lucrari.
+Fara erori sau avertismente in randurile noi. Testul de la pasul 3 nu s-a terminat inca.
+
+2026-12-21 21:32 tura 61
+**Ce ruleaza:** lista automata e la pasul 3 din 6, un test pe placa video programat pentru 124.810 pasi. Nu sunt alte lucrari pornite. Calculatorul merge de aproximativ 2 ore si 8 minute.
+
+**Placa video:** e la aproximativ 62 °C si lucreaza la maxim (incarcare 99, memoria 64). Consuma cam 255 W din limita de 290 W. Nu incetineste din cauza caldurii.
+
+**Memoria:** sunt folositi aproximativ 5,2 GB si raman liberi aproximativ 122 GB.
+
+**Abateri:** nu apar erori sau avertismente, iar reteaua merge (100 Mb/s). In randurile noi nu exista cifre de viteza sau pierderi pentru test, asa ca nu se vede cat a avansat.
+
