@@ -26,3 +26,30 @@
 
 **Abatere:** firul 47 a fost oprit fortat (cod -9) la 1235 s. Nu apare nicio eroare sau avertisment in rest.
 
+2026-12-21 14:30 tura 6
+**Ruleaza acum:** lista automata, pasul 3 din 6 (test pe placa video, 65.663 de pasi planificati, lot 6). Nu apar cifre noi despre pasii facuti, viteza sau pierderi. Nu exista alte lucrari, iar calculatorul e pornit de aproximativ 42 de minute.
+
+**Placa video:** 65,5 °C, nucleul la 1950 MHz si incarcat 99%, memoria la 9501 MHz si incarcata 65%. Consuma 261 W din limita de 290 W si nu incetineste din cauza caldurii.
+
+**Memoria calculatorului:** 7,2 GB ocupati, aproximativ 120 GB liberi. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Jurnalul arata doar note tehnice obisnuite care se repeta.
+
+2026-12-21 14:41 tura 11
+**Acum:** lista automata e la testul 3 din 6 (`test-placa`, tinta 65663 pasi, lot 6), inca in lucru. Calculatorul merge de ~52 de minute. Nu e nicio lucrare in `/usb/lucrari`.
+
+**Placa video:** 65,8 °C, nucleu 1950 MHz, memorie 9501 MHz, stare P0 (performanta maxima). Incarcare bruta: nucleu 99, memorie 63. Putere ~261 W din limita de 290 W, fara incetinire.
+
+**Memoria:** ~120,5 GiB libera, ~7,2 GiB folosita (heap ~340 MiB din ~6,8 GiB). Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare sau avertisment. Jurnalul arata doar scrieri repetate in registrele placii, marcate ca normale. In randurile noi nu apar pasul curent, viteza sau pierderile testului.
+
+2026-12-21 14:51 tura 16
+**Ce ruleaza:** lista automata e la testul 3 din 6 (test pe placa video, 65.663 de pasi planificati). Raportul se scrie in `/usb/auto/raport-20261221-1420.txt`. Calculatorul e pornit de aproximativ 1 ora si 3 minute.
+
+**Placa video:** temperatura e de circa 65,8 °C, fara incetinire de la caldura. Nucleul merge la 1950 MHz, incarcat 99%, iar memoria la 9501 MHz, incarcata 63%. Consuma circa 263 W, sub limita de 290 W.
+
+**Memoria calculatorului:** sunt folositi circa 7,2 GiB si liberi circa 120,5 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente, doar mesaje normale. Randurile noi nu arata inca pasul atins, viteza sau pierderile testului, deci progresul nu se poate vedea de aici.
+
