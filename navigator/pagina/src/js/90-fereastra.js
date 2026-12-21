@@ -299,7 +299,8 @@ idl(Origin);
 /** `location = …`: inside the document when only the fragment changes, else the frame or the page is left. */
 function navigate(v, replace = false, how = undefined) {
   if (S(win).dead || S(win).unloaded) return;
-  if (caller() !== win && S(S(caller()).api.document).sandbox && !mayMove(caller(), win)) fail('SecurityError', 'This frame may not take the page somewhere else');
+  // (Whoever holds `navigation` of a page of its own site may use it.)
+  if (!how?.api && caller() !== win && S(S(caller()).api.document).sandbox && !mayMove(caller(), win)) fail('SecurityError', 'This frame may not take the page somewhere else');
   // (Addresses are read from where the script began, "entry settings"; who asks is the one that calls.)
   const doc = S(document), old = doc.url;
   let u = docResolve(usv(v), S(S(entryWindow()).api.document));

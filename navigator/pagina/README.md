@@ -277,5 +277,16 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **Mai repede:** listele de noduri citite într-o buclă (`lista[i]`, `lista.length`) de vreo 13 ori; evenimentele cu vreo 20 %.
 - `cyber_js` **s-a schimbat** (`vm.rs`, `lib.rs`, `object.rs`, `proxy.rs`): se iau amândouă dosarele.
 
+### Sesiunea 39 (21 dec 2026)
+- **Elementele proprii făcute chiar de analizor** (`src/html.rs`): dacă pagina e citită cu analizorul nostru, clasa unui element definit dinainte rulează întâi, apoi vin atributele, apoi elementul intră în pagină, apoi ce e în el. Două funcții noi în `Pagina`, amândouă cu variantă goală din fabrică: `parser_watch(doc, nume)` (numele de la care analizorul se oprește: `html::Parser::watch`; se spune din nou fiecărui analizor nou al aceluiași document) și `parser_made(doc, el, în_loc)` (`html::Parser::made`). Cine pune una o pune și pe cealaltă; modelul e în `src/arbore.rs`. Fără ele merge ca înainte: elementul se însuflețește după ce i s-a citit conținutul. `parser_resume` / `parser_write` pot întoarce deci `ParserStop::Script` și pentru un astfel de element; se dă legăturii la fel ca un script.
+- **`<iframe loading=lazy>`**: cadrul se cere abia când ajunge la 1 250 px de ce se vede (are nevoie de `rects` și de derulare de la gazdă, ca pozele leneșe), iar pagina nu-l mai așteaptă pentru `load`.
+- **O poză, un film sau un sunet deschis singur într-un cadru** e acum o pagină cu `<img>`, `<video>` sau `<audio>` în ea (înainte se vedea textul fișierului). Pentru o filă întreagă, gazda face la fel, dacă vrea.
+- **Înapoi și Înainte:** locul derulării se ține minte pentru fiecare pagină a unui cadru și se întoarce la Înapoi și la reîncărcare, afară de `history.scrollRestoration = 'manual'`, care aparține acum fiecărei intrări. `history_changed(2, …)` poate veni de două ori când drumul spre o pagină e oprit: a doua oară cu pasul întors.
+- **`window.stop()`** oprește citirea paginii cu totul: `readyState` ajunge `complete`, dar `load` și `DOMContentLoaded` nu mai vin.
+- **Legăturile spre `<a name="…">`** duc la locul lor (până acum doar `id`), iar focusul merge odată cu ele.
+- **Mai mult de 200 de schimbări de adresă în 10 secunde** (`pushState`, `location`) nu se mai fac, ca în celelalte navigatoare.
+- **Mai repede:** prima pagină cu ~28 %, un cadru nou cu ~27 %; expresiile regulate se pregătesc o singură dată.
+- `cyber_js` **s-a schimbat**: se iau amândouă dosarele.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

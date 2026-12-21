@@ -285,7 +285,7 @@ function goFrame(s, url, first, how = {}) {
         if (S(w).dead) return;
         const r = S(w).api.evaluate(code);
         if (typeof r === 'string') queueFrame(s, S(S(w).api.document).url, r, 'text/html', { ...how, replace: true, script: true });
-        else if (first && s.frame === w && s.going === null) dispatch(s, s.self, makeEvent(Event, 'load'));
+        else if (first && s.frame === w && s.going === null && !s.sending) dispatch(s, s.self, makeEvent(Event, 'load'));
       } finally { go?.(); }
     }, 0, false, []);
     return;
