@@ -12,6 +12,8 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 
 ## Lotul în lucru (21 dec 2026, sesiunea 37) — scris înainte de cod
 - **B6, partea 122 — cadrele lungi și sarcinile lungi:** `long-animation-frame` și `longtask` (`PerformanceLongAnimationFrameTiming`, `PerformanceScriptTiming`, `PerformanceLongTaskTiming`): cu ele site-urile mari (și uneltele lor de măsurat) află ce script a ținut pagina pe loc, cât și de unde. La început: `long-animation-frame` 0 / 55, `longtask-timing` 0 / 22. **Ținta:** cel puțin 30 / 55 și 15 / 22; pagina fără încetinire (`examples/viteza.rs`, sub +3 %).
+  *Făcut:* `long-animation-frame` 40 / 55, `longtask-timing` 20 / 22 (măsurate cu programul de pe parcurs).
+- **B6, partea 123 — textul ales (`selection`), 85 / 132 la început:** ce se copiază (fără bucățile cu `user-select: none`, cum sunt numerele de rând din codul de pe GitHub), mersul cu săgețile pe lângă bucăți needitabile (numele de oameni din editoare), alegerea prin umbre, evenimentele `selectionchange` ale câmpurilor. **Ținta:** cel puțin 100 / 132, fără nimic pierdut în `html/editing` și `shadow-dom`.
 - **Apoi:** dosarele nemăsurate cu programul final (`fetch`, `content-security-policy`, `selection`, `html/semantics` …) și ce pică acolo mai des.
 
 ## Ultima măsurătoare (21 dec 2026, sesiunea 36)
