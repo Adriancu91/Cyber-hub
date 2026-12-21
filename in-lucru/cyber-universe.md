@@ -1,1 +1,1 @@
-ocupat · început 2026-12-21 02:36 · sarcina: P6-563 (C-202: puntea primește și Mcp-Method cu versiunea 2025-11-25, găsit de laborator) · estimat gata: 03:46
+liber · terminat 2026-12-21 02:51 · următorul pas: CI-ul lui `8cab6ee` și Release-ul cu puntea; „da”-ul centrului pentru releu (C-202)
