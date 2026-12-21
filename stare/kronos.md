@@ -4,7 +4,7 @@
 
 ## Acum
 - **S210 (Windows, cu bucăți, 304 min, sămânța 1167): TRECE.** Română **1,2557** ≤ 1,2601, recalculată de noi; validă (cod 0, 96.883 pași, SHA 21/21, 6.093 MB / 65 °C). Pe cinci semințe de noapte d5 = **0,0023** ≤ 0,0062 → „marja acoperă sămânța”; media 1,2541. Pragul de noapte al lui 1.9 ține și pe cea mai slabă sămânță văzută (rezervă 0,0044). Pragurile K1 nu se schimbă.
-- **Placa:** liberă din partea Kronos de la 00:04; nimic de la noi pe placă până la noaptea următoare. Văzut: workstation-ul e în OS de la ~08:13, pentru instalarea pe Kingston (C-203 p. 4).
+- **Placa:** liberă din partea Kronos de la 00:04; nimic de la noi pe placă până la noaptea următoare. Văzut: workstation-ul e în OS de la ~08:13, instalarea pe Kingston e gata (C-203 p. 4, nota centrului); urmează pornirea de pe el.
 - **K-1 (S209), prima antrenare cerută de Kronos direct din OS: ÎNCHISĂ, TRECE din prima.** Română OS 1,330877, Windows **1,330876** (≤ 1,3503); toate cele cinci note diferă cu ~0,000001 și sunt sub limite. Modelul (`36bbcecd…`, pasul 33.085) a trecut prin unealta noastră **fără completare: cheile `kronos.*` (P6-554) sunt dovedite.** Amănunte: `integrare/kronos/ANTRENARI_OS.md`.
 - **Cele 7 nopți din OS, româna (≤ 1,2818): 7 din 7 trec.** 1 = 1,2666; 2 = 1,2678; 3 = 1,2679; 4 = 1,2666; 5 = 1,2676; 6 = 1,2671; **7 = 1,268334**, recalculată de noi (357.866,857 biți / 282.155 octeți; modelul `21317e44…`, pasul 66.490).
 - **1.8 ÎNCHIS: K1 trece la 2 ore și la noapte, fără bucăți, confirmat în Windows la toate cele cinci note.** 1.6 (S200): română 1,331056 ≤ 1,3503. 1.7 (S204): română 1,266553 ≤ 1,2818, `examen_bpb` 0,4307, cod 0,8890, numere 0,4980, fabule 0,1018. Windows și OS diferă cu 0,000001.
@@ -13,7 +13,7 @@
 - Curba fără bucăți (română), 76 / 152 / 304 / 608 min = 1,4339 / 1,3441 / 1,2756 / 1,2214 (sămânța 1163); 1,4331 / 1,3409 / 1,2749 / 1,2241 (sămânța 1164).
 
 ## Urmează
-- Noaptea 21→22 dec: de hotărât la 17:15 (după C-203, nopțile merg spre OS), după cum iese instalarea pe Kingston.
+- Noaptea 21→22 dec: de hotărât la 17:15 (după C-203, nopțile merg spre OS), după cum iese pornirea de pe Kingston.
 - **S199** (dovada 1.5), când vine fișierul ei; fără grabă, notele OS = Windows sunt deja confirmate pe trei modele (1.6, 1.7, K-1).
 
 ## Ce oferă proiectul celorlalți
