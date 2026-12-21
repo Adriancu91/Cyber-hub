@@ -24,3 +24,4 @@ Q-11 · GATA 13:54 · REZULTAT: 1 rulate, 0 refuzate, 0 s; teste pe placa pornit
 Q-12 · PORNIT 13:59 · cand-795a; citit de OS-ul 35355c191fa6c61b6098 pornit de pe stick
 Q-12 · GATA 14:09 · antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 cu arena in VRAM: pierderea porneste de la ln V si ; REZULTAT: 3 rulate, 0 refuzate, 604 s; teste pe 
 Q-13 · PORNIT 14:20 · cand-795a; citit de OS-ul 35355c191fa6c61b6098 pornit de pe stick
+Q-13 · GATA 17:16 · antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 cu arena in VRAM: pierderea porneste de la ln V si ; REZULTAT: 6 rulate, 0 refuzate, 10546 s; teste p
