@@ -408,3 +408,26 @@ Fara erori sau avertismente in randurile noi. Testul de la pasul 3 nu s-a termin
 
 **Calculatorul:** merge de aproximativ 2 h 41 min. Foloseste circa 7,2 GiB de memorie si mai are liberi circa 120 GiB. Reteaua e conectata la 100 Mb/s.
 
+2026-12-21 22:16 tura 81
+- **Ce rulează:** lista automată e la pasul 5 din 6, testul de placă video (`test-placa`, configurat pentru 124.810 pași). Raportul se scrie în `/usb/auto/raport-20261221-1924.txt`. Nu sunt alte lucrări pornite. Calculatorul e pornit de aproximativ 2 h 52 min.
+- **Placa video:** temperatura e 65,6 °C, nucleul merge la 1920 MHz și memoria la 9501 MHz, în starea de performanță maximă (P0). Nucleul e încărcat 100%, memoria plăcii 69%.
+- **Putere:** placa consumă în medie 282 W, aproape de limita de 290 W. Apare un motiv de încetinire (cod 4), dar nu e de la temperatură.
+- **Memoria calculatorului:** sunt folosiți circa 7,2 GiB și sunt liberi circa 120 GiB.
+- **Abateri:** jurnalul nu are erori sau avertismente, toate citirile plăcii au reușit. Lipsesc însă cifrele de progres (pași făcuți, viteză, pierderi), deci nu se vede cât a avansat testul. Rețeaua e conectată la 100 Mb/s.
+
+2026-12-21 22:27 tura 86
+**Ce ruleaza:** lista automata, la testul 5 din 6 (test pe placa video, tinta 124.810 pasi). Raportul se scrie in /usb/auto/raport-20261221-1924.txt. Nu sunt alte lucrari pornite.
+
+**Cifre:** calculatorul e pornit de circa 3 ore si 3 minute. Memorie: libera circa 120 GiB, folosita circa 7,2 GiB. Reteaua e conectata la 100 Mb/s (12.044 pachete trimise, 24.359 primite).
+
+**Lipsesc din date:** pasul la care a ajuns testul, viteza, pierderile si temperatura nu apar inca.
+
+**Abateri:** nu apar erori sau avertismente. Jurnalul arata doar scrieri repetate in registrele placii video, cu aceeasi nota „C-55 … fereastra cu Adrian (P6-42)”. Testul 5/6 nu e inca terminat.
+
+2026-12-21 22:38 tura 91
+**Acum ruleaza** lista automata, pasul 5 din 6: testul pe placa video (test-placa), programat pentru 124.810 pasi. Raportul se scrie in /usb/auto/raport-20261221-1924.txt.
+
+**Cifre:** calculatorul e pornit de aproximativ 3 ore si 15 minute. Memoria folosita este de circa 7,2 GiB, iar libera de circa 120 GiB. Reteaua merge la 100 Mb/s. In datele primite nu apar pasul curent, viteza, pierderile sau temperatura.
+
+**Jurnal:** placa video primeste in bucla aceleasi comenzi, la cateva sutimi de secunda distanta. Nu apar erori sau avertismente, doar mesaje obisnuite (INFO). Nu exista lucrari in /usb/lucrari.
+
