@@ -131,3 +131,31 @@
 
 **Abateri:** nu apar erori sau avertismente, toate citirile placii au reusit.
 
+2026-12-21 16:43 tura 66
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa grafica cu tinta de 65.663 pasi (raport in `/usb/auto/raport-20261221-1420.txt`). Nu exista alte lucrari pornite.
+
+**Cifre:** calculatorul merge de circa 2 ore si 54 de minute. Memoria e ocupata cam 7,2 GB si raman libere aproximativ 120 GB. Reteaua e conectata la 100 Mb/s.
+
+**Lipsa:** jurnalul nu arata pasii facuti, viteza, pierderile sau temperatura, deci nu se vede cat a avansat testul.
+
+**Jurnal:** placa grafica repeta aceleasi scrieri, toate marcate ca informatii obisnuite. Nu apare nicio eroare sau avertisment. O nota repetata spune ca semnalul de pornire a lucrului catre placa e trimis fara verificare. Alta nota mentioneaza o „fereastra cu Adrian (P6-42)”.
+
+2026-12-21 16:55 tura 71
+- **Ce ruleaza:** lista automata e la testul 5 din 6 (test-placa), planificat pentru 65.663 de pasi. Calculatorul e pornit de aproximativ 3 ore si 6 minute.
+- **Lipsa:** jurnalul nou nu arata pasul curent, viteza, pierderile sau temperatura. Contine doar scrieri repetate in placa video, cam la fiecare 40 ms, ceea ce arata ca testul lucreaza.
+- **Memoria:** folosit aproximativ 7,2 GB, liber aproximativ 120 GB.
+- **Reteaua:** conectata la 100 Mb/s.
+- **Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Apare doar nota repetata ca semnalul catre placa video se trimite fara verificare dupa scriere.
+- **Testul nu e terminat:** raportul /usb/auto/raport-20261221-1420.txt e inca in lucru.
+
+2026-12-21 17:06 tura 76
+**Ce ruleaza:** lista automata e la testul 5 din 6 (test-placa, tinta 65663 pasi, lot 6). Raport: /usb/auto/raport-20261221-1420.txt. Nu e nicio alta lucrare pornita.
+
+**Placa video:** 100% incarcare pe nucleu, 74% pe memorie, ceasuri 1920 MHz (nucleu) si 9501 MHz (memorie), stare de performanta maxima (P0).
+
+**Temperatura si putere:** 67,8 °C. Placa consuma 281 W din limita de 290 W.
+
+**Calculator:** pornit de aproximativ 3 h 17 min. Memoria folosita e 7,2 GiB, iar libera aproximativ 120 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Placa e usor incetinita (cod 0x4), dar nu din cauza caldurii. Pare sa fie din cauza limitei de putere. Jurnalul nou nu arata pasul curent, viteza sau pierderile, iar testul 5/6 nu s-a terminat inca.
+
