@@ -1,1 +1,1 @@
-ocupat · început 2026-12-21 18:21 · sarcina: N3b, B6 — istoria și navigările care se suprapun, elementele proprii făcute de analizor, dosarele nemăsurate · estimat gata: 21:11
+liber · terminat 2026-12-21 21:07 · următorul pas: N3b, B6 — pornirea paginilor (funcțiile legăturii făcute abia când sunt cerute), formularele mari (multipart-formdata), apoi dosarele nemăsurate (selection, streams, content-security-policy, css)
