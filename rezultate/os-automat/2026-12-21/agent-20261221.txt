@@ -301,3 +301,29 @@ Nu am primit cifre despre pasi, viteza, pierderi sau temperatura. Nu apare nicio
 
 **Altele:** reteaua e conectata (100 Mb/s). Nu exista lucrari in /usb/lucrari.
 
+2026-12-21 20:08 tura 21
+**Ce ruleaza:** lista automata e la pasul **3 din 6**, un test pe placa video programat pentru 124.810 pasi. Calculatorul e pornit de aproximativ 44 de minute.
+
+**Placa video:** **65 °C**, incarcata 99%, memoria ei 63%. Consuma circa **258 W** din limita de 290 W, nucleul la 1950 MHz. Nu incetineste din cauza caldurii.
+
+**Lipsesc din jurnal:** pasii facuti, viteza si pierderile (nu apar in randurile noi).
+
+**Memorie:** folositi circa 5,2 GiB, libera ~122 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Testul 3/6 nu s-a terminat inca.
+
+2026-12-21 20:18 tura 26
+**Ce ruleaza:** lista automata e la testul 3 din 6 (test pe placa video, 124.810 pasi, lot 6), pornit de ~55 de minute. Jurnalul nu arata inca pasi facuti, viteza sau pierderi, doar scrieri repetate catre placa video.
+
+**Placa video:** 64,8 °C, nucleu la 1950 MHz (incarcat 99%), memorie la 9501 MHz (63%), stare de performanta maxima. Consuma ~252 W din limita de 290 W, fara incetiniri.
+
+**Calculator:** memorie folosita ~5,2 GiB, libera ~122 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare sau avertisment. Notele „scriere fara recitire” si „fereastra cu Adrian (P6-42)” sunt doar informative.
+
+2026-12-21 20:29 tura 31
+**Ruleaza:** lista automata, testul 3 din 6 (test-placa, 124.810 pasi planificati, lot 6). Calculatorul e pornit de aproximativ 65 de minute. Nu ruleaza nicio lucrare separata.
+**Placa video:** 65 °C, nucleul la 1950 MHz si memoria la 9501 MHz, regim maxim (P0). Incarcarea e de 99% pe nucleu si 62% pe memorie. Consuma 258 W din limita de 290 W si nu incetineste.
+**Memorie:** aproximativ 5,2 GiB folositi, 122 GiB liberi. **Retea:** conectata la 100 Mb/s.
+**Abateri:** nu apar erori sau avertismente, doar note obisnuite despre placa video. Jurnalul nu arata inca pasul curent, viteza sau pierderile, iar testul 3/6 nu s-a terminat.
+
