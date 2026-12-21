@@ -5,3 +5,15 @@
 - **Runda Q-12:** a pornit la 649 s si nu are inca rezultat.
 - **Abateri:** nu exista erori sau avertismente in jurnal. Toate programele care au rulat s-au oprit fara erori (cod 0).
 
+2026-12-21 14:09 tura 1
+**Acum:** lista automata este la ultimul pas (3 din 3): un test pe placa video, cu adunare de numere mici (q8). Calculatorul e pornit de aproximativ 20 de minute.
+
+**Placa video:** toti cei 17 pasi ai testului au trecut, cu 41.115 scrieri. Cele 16 rezultate calculate pe placa au fost verificate cu procesorul. Rapoartele au fost salvate pe stick si trimise cu succes in hub.
+
+**Memorie:** sunt folositi aproximativ 5 GiB, liberi aproximativ 122 GiB. Reteaua merge (100 Mb/s). Jurnalul nu are cifre de temperatura, pasi de antrenare, viteza sau pierderi.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri care ieseau din zona permisa, toate la pasul „i8e-golden”. Protectia a functionat.
+- Procesul nr. 47 a fost oprit fortat (cod -9).
+- Lista automata apare inca „in lucru”, deci nu s-a terminat oficial.
+
