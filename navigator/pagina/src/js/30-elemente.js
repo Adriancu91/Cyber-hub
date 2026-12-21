@@ -1673,6 +1673,8 @@ function submitForm(s, submitter, events) {
     } finally { s.submitting = false; }
   }
   if (!connected(s) || !d.view || S(d.view).dead) return;
+  // (Submitted again while its entry list is being made, from a `formdata` listener: nothing happens.)
+  if (s.building) return;
   const charset = formCharset(s, d), list = formEntries(s, sub ? submitter : null, charset);
   // (Who hears of the list may have taken the form away.)
   if (!connected(s) || !d.view || S(d.view).dead) return;

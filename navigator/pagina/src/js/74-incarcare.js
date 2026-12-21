@@ -327,11 +327,11 @@ if (!frame) hOn('painted', (content) => {
 });
 
 /** What the policy wants to know of the element that asks for a file. */
-const scriptFacts = (s) => ({ wants: s.wanted ?? hAttr(s.id, 'integrity') ?? '', ...(X.policed ? { nonce: nonceOf(s), integrity: hAttr(s.id, 'integrity') ?? '', byParser: !!s.byParser } : {}) });
+const scriptFacts = (s) => ({ wants: s.wanted ?? hAttr(s.id, 'integrity') ?? '', ...(X.policed ? { nonce: nonceable(s) ? nonceOf(s) : '', integrity: hAttr(s.id, 'integrity') ?? '', byParser: !!s.byParser } : {}) });
 /** A script or a module at an address that does not go over the network (`data:`, `blob:`). */
 if (!frame) hOn('mayBring', (kind, url, a, b, el, tag) => {
   if (!X.policed || kind === 'frame') return true;
-  const outer = el === true ? S(a).worker : null, s = el === null || el === undefined || el === true ? null : S(wrap(el)), d = outer !== null ? S(S(S(a).parent).api.document) : kind === 'module' ? S(S(a).api.document) : docState(s);
+  const outer = el === true ? S(a).worker : null, s = el === null || el === undefined || el === true ? null : S(wrap(el)), d = outer !== null ? S(S(S(a).parent).api.document) : kind === 'module' ? S(S(a).worklet ? S(S(a).parent).api.document : S(a).api.document) : docState(s);
   return !policyStops(d, { dest: outer !== null && b === 0 ? (outer === 'shared' ? 'sharedworker' : 'worker') : kind !== 'module' ? 'script' : b === 1 ? 'json' : b === 5 ? 'style' : b === 2 ? 'text' : 'script', ...(s ? scriptFacts(s) : X.facts[tag] ?? {}) }, hUrlParse(url, null) ?? [], url);
 });
 /** What `import()` in a script takes from it ("descendant script fetch options"): a number in `X.facts`, 0 = nothing. */

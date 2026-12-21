@@ -143,7 +143,7 @@ function policyStops(d, r, p, first, hops = 0, only = undefined) {
     if ((only !== undefined && only !== x.report) || (r.early && earlyFits(x, p, hops))) continue;
     const dir = r.early ? ['default-src', x.dirs['default-src'] ?? []] : directiveFor(x, name);
     if (dir === null || (!r.early && requestFits(dir[0], dir[1], name, r, p, x.self, hops))) continue;
-    violated(d, x, r.early ? 'default-src' : name, dir[1], first);
+    violated(d, x, r.early ? 'default-src' : name, dir[1], first, null, '', undefined, r.at);
     if (!x.report) stop = true;
   }
   return stop;
@@ -162,6 +162,7 @@ const nonceOf = (s) => s.nonce ?? hAttr(s.id, 'nonce') ?? '';
 /** "Is element nonceable?": its tag may have swallowed another one. */
 function nonceable(s) {
   if (s.local !== 'script') return true;
+  if (s.byParser && hDoubled(s.id)) return false;
   const a = hAttrs(s.id);
   for (let i = 0; i < a.length; i += 4) if (/<(?:script|style|link)/i.test(a[i + 2]) || /<(?:script|style|link)/i.test(a[i + 3])) return false;
   return true;
@@ -343,12 +344,19 @@ function reportUrl(u) {
   if (p[PROTOCOL] !== 'http:' && p[PROTOCOL] !== 'https:' && p[PROTOCOL] !== 'ws:' && p[PROTOCOL] !== 'wss:') return p[PROTOCOL].slice(0, -1);
   return p[HREF].replace(/^ws/, 'http').replace(/#.*$/s, '').replace(/^([a-z]+:\/\/)[^/@]*@/, '$1');
 }
+/** The address of the script at fault, as a violation shows it: a scheme alone when it is not a web address, '' when it is no address. */
+function sourceUrl(u) {
+  const p = hUrlParse(u, null);
+  if (p === null) return '';
+  if (!/^(https?|wss?):$/.test(p[PROTOCOL])) return p[PROTOCOL].slice(0, -1);
+  return p[HREF].replace(/[?#].*$/s, '').replace(/^([a-z]+:\/\/)[^/@]*@/, '$1');
+}
 /** Policy `x` of document `d` was broken. `what` = 'inline', 'eval' or an address. */
-function violated(d, x, name, list, what, el = null, source = '', shown = undefined) {
-  const at = newRealm.where(undefined, true) ?? (what === 'inline' && el && el.local === 'script' && el.byParser && name === 'script-src-elem' ? `${hScriptLine(el.id)} 1 ${d.url}` : undefined), [, line, column, file] = /^(\d+) (\d+) (.*)$/s.exec(at ?? '') ?? [null, 0, 0, ''];
+function violated(d, x, name, list, what, el = null, source = '', shown = undefined, asked = undefined) {
+  const at = asked ?? newRealm.where(undefined, true) ?? (what === 'inline' && el && el.local === 'script' && el.byParser && name === 'script-src-elem' ? `${hScriptLine(el.id)} ${d.url}` : undefined), [, line, column, file] = /^(\d+) (\d+) (.*)$/s.exec(at ?? '') ?? [null, 0, 0, ''];
   const v = {
-    documentURI: reportUrl(d.url), referrer: d.referrer ?? (d.id === 0 ? hReferrer() : ''), blockedURI: what === 'inline' || what === 'eval' || what.startsWith('trusted-types-') ? what : reportUrl(what), violatedDirective: name, effectiveDirective: name, originalPolicy: x.text,
-    sourceFile: file === '' ? '' : reportUrl(file), sample: shown ?? (keyword(list, "'report-sample'") ? [...source.slice(0, 80)].slice(0, 40).join('') : ''), disposition: x.report ? 'report' : 'enforce', statusCode: d.status ?? (/^https?:/.test(d.url) ? 200 : 0), lineNumber: +line, columnNumber: +column,
+    documentURI: reportUrl(d.url), referrer: d.referrer ?? (d.id === 0 ? hReferrer() : ''), blockedURI: what === 'inline' || what === 'eval' || what.startsWith('trusted-types-') ? what : /^https?:\/\/[^/?#]*$/i.test(what) ? what : reportUrl(what), violatedDirective: name, effectiveDirective: name, originalPolicy: x.text,
+    sourceFile: file === '' ? '' : sourceUrl(file), sample: shown ?? (keyword(list, "'report-sample'") ? [...source.slice(0, 80)].slice(0, 40).join('') : ''), disposition: x.report ? 'report' : 'enforce', statusCode: d.status ?? (/^https?:/.test(d.url) ? 200 : 0), lineNumber: +line, columnNumber: +column,
   };
   hLog(`CSP${x.report ? ' (report only)' : ''}: ${name}: ${v.blockedURI}`);
   const w = d.view;

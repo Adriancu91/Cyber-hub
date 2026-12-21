@@ -48,6 +48,8 @@ pub struct Parser {
     script: Option<Node>,
     /// (place, line) of the text of the last script.
     script_at: (usize, u32),
+    /// The column (from 1) of `script_at`.
+    script_col: u32,
     /// Where `document.write` puts its text, counted from the end; one for each script that runs inside another's writing.
     points: Vec<usize>,
     /// A written script waits: nothing more is read.
@@ -70,6 +72,8 @@ pub struct Parser {
     unfinished: Vec<Node>,
     /// Fields that were put outside of the form they belong to (a form among the rows of a table): (field, form).
     fields: Vec<(Node, Node)>,
+    /// Scripts whose tag had an attribute twice: no nonce is believed of them (`Pagina::parser_doubled`).
+    doubled: Vec<Node>,
     /// `<template for>` open now: what is in them goes to a place marked before.
     patches: Vec<Patch>,
     /// What the page has to do now for one of them (`next_patch`); true = it has ended.
@@ -201,6 +205,8 @@ struct Tag {
     name: String,
     attrs: Vec<(String, String)>,
     self_closing: bool,
+    /// An attribute came twice (the second is dropped).
+    doubled: bool,
 }
 
 enum Token {
@@ -442,8 +448,8 @@ impl Parser {
     fn tokens(src: &[char]) -> Self {
         Parser {
             src: src.to_vec(), pos: 0, doc: 0, ctx: None, stack: Vec::new(), active: Vec::new(), mode: Mode::Initial, templates: Vec::new(), head: None, form: None, frameset_ok: true,
-            foster: false, scripting: true, done: false, open: false, cr: false, plain: false, raw: None, skip_lf: false, text: String::new(), script: None, script_at: (0, 1),
-            points: Vec::new(), blocked: false, rules: None, ghosts: BTreeMap::new(), before: None, log: None, grown: Vec::new(), half: None, lost: false, plain_templates: Vec::new(), unfinished: Vec::new(), fields: Vec::new(),
+            foster: false, scripting: true, done: false, open: false, cr: false, plain: false, raw: None, skip_lf: false, text: String::new(), script: None, script_at: (0, 1), script_col: 1,
+            points: Vec::new(), blocked: false, rules: None, ghosts: BTreeMap::new(), before: None, log: None, grown: Vec::new(), half: None, lost: false, plain_templates: Vec::new(), unfinished: Vec::new(), fields: Vec::new(), doubled: Vec::new(),
             patches: Vec::new(), due: None, marks: None, gone: Vec::new(), merged: Vec::new(), customs: BTreeSet::new(), making: None,
         }
     }
@@ -531,9 +537,10 @@ impl Parser {
         // What was read is not needed any more.
         if self.pos > 4096 && self.pos * 2 > self.src.len() && self.points.is_empty() {
             let (at, line) = self.script_at;
-            let lines = self.src[at.min(self.pos)..self.pos].iter().filter(|c| **c == '\n').count() as u32;
+            let (lines, col) = Self::moved(&self.src[at.min(self.pos)..self.pos], self.script_col);
             self.src.drain(..self.pos);
             self.script_at = (0, line + lines);
+            self.script_col = col;
             self.pos = 0;
         }
         let before = self.src.len();
@@ -560,6 +567,26 @@ impl Parser {
     /// The line on which the script that it has stopped at begins.
     pub fn script_line(&self) -> u32 {
         self.script_at.1
+    }
+    /// The column (from 1) at which the text of that script begins.
+    pub fn script_column(&self) -> u32 {
+        self.script_col
+    }
+    /// Lines passed over in `text`, and the column after it when it began at column `col`.
+    fn moved(text: &[char], col: u32) -> (u32, u32) {
+        let lines = text.iter().filter(|c| **c == '\n').count() as u32;
+        let col = match text.iter().rposition(|c| *c == '\n') {
+            Some(i) => (text.len() - i) as u32,
+            None => col.saturating_add(text.len() as u32),
+        };
+        (lines, col)
+    }
+    /// The text of a script begins here.
+    fn mark_script(&mut self) {
+        let (from, line, col) = if self.script_at.0 <= self.pos { (self.script_at.0, self.script_at.1, self.script_col) } else { (0, 1, 1) };
+        let (lines, col) = Self::moved(&self.src[from..self.pos], col);
+        self.script_at = (self.pos, line + lines);
+        self.script_col = col;
     }
 
     /// Reads until a script ends or the text does.
@@ -943,7 +970,7 @@ impl Parser {
             name.push(clean(c.to_ascii_lowercase()));
             self.pos += 1;
         }
-        let mut t = Tag { name, attrs: Vec::new(), self_closing: false };
+        let mut t = Tag { name, attrs: Vec::new(), self_closing: false, doubled: false };
         loop {
             let c = self.peek(0)?;
             if is_ascii_ws(c) {
@@ -997,6 +1024,8 @@ impl Parser {
                 }
                 if !t.attrs.iter().any(|(k, _)| *k == n) {
                     t.attrs.push((n, decode_entities(&v, true)));
+                } else {
+                    t.doubled = true;
                 }
             }
         }
@@ -1415,6 +1444,10 @@ impl Parser {
     pub fn fields(&mut self) -> Vec<(Node, Node)> {
         core::mem::take(&mut self.fields)
     }
+    /// The scripts found since the last time whose tag had an attribute twice (`Pagina::parser_doubled`).
+    pub fn doubled(&mut self) -> Vec<Node> {
+        core::mem::take(&mut self.doubled)
+    }
     fn open<P: Pagina>(&mut self, p: &mut P, name: &str, attrs: &[(String, String)]) -> Node {
         self.open_ns(p, HTML_NS, name, attrs)
     }
@@ -1427,9 +1460,8 @@ impl Parser {
 
     /// The element just opened has only text: up to its end tag.
     fn raw_text<P: Pagina>(&mut self, p: &mut P, name: &str, decode: bool) {
-        let (from, line) = if self.script_at.0 <= self.pos { self.script_at } else { (0, 1) };
         if name == "script" {
-            self.script_at = (self.pos, line + self.src[from..self.pos].iter().filter(|c| **c == '\n').count() as u32);
+            self.mark_script();
         }
         let start = self.pos;
         if self.log.is_some() && self.open {
@@ -1767,14 +1799,16 @@ impl Parser {
                 let ns = self.adjusted().map_or(SVG_NS, |o| o.ns);
                 let n = if ns == SVG_NS { svg_name(name) } else { name.to_string() };
                 let n = self.open_ns(p, ns, &n, &t.attrs);
+                if t.doubled && name == "script" {
+                    self.doubled.push(n);
+                }
                 if t.self_closing {
                     self.stack.pop();
                     if ns == SVG_NS && name == "script" && !self.ghosts.contains_key(&n) {
                         self.script = Some(n);
                     }
                 } else if name == "script" {
-                    let (from, line) = if self.script_at.0 <= self.pos { self.script_at } else { (0, 1) };
-                    self.script_at = (self.pos, line + self.src[from..self.pos].iter().filter(|c| **c == '\n').count() as u32);
+                    self.mark_script();
                 }
             }
             Token::End(name) => {
@@ -2318,7 +2352,10 @@ impl Parser {
                     return Done;
                 }
                 "noframes" | "style" | "script" => {
-                    self.open(p, &x.name, &x.attrs);
+                    let n = self.open(p, &x.name, &x.attrs);
+                    if x.doubled && x.name == "script" {
+                        self.doubled.push(n);
+                    }
                     self.raw_text(p, &x.name, false);
                     return Done;
                 }

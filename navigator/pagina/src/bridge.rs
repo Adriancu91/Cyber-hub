@@ -18,7 +18,7 @@ use crate::{brotli, comprimare, cripto, sha2};
 use crate::url::{self, Url};
 use crate::loading::{How, Loader, News};
 use alloc::boxed::Box;
-use alloc::collections::{BTreeMap, VecDeque};
+use alloc::collections::{BTreeMap, BTreeSet, VecDeque};
 use alloc::format;
 use alloc::rc::Rc;
 use alloc::string::{String, ToString};
@@ -129,7 +129,7 @@ ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
     url, resolve, index, on, isHtml, quirks, html, xml, validName, pseudoAttrs, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, crypto, pack, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
-    mediaTexts, mediaMatches, motion, motionStyle, animatedPseudo, place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn, hostOf, cleanRules, cleanParse, cleanPage, cleanOpen, cleanMore, cleanDrop, services, paintable, clearSite, pseudoStyle, pseudoRects, imageDensity, formOf, work, customName, madeCustom,
+    mediaTexts, mediaMatches, motion, motionStyle, animatedPseudo, place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn, hostOf, cleanRules, cleanParse, cleanPage, cleanOpen, cleanMore, cleanDrop, services, paintable, clearSite, pseudoStyle, pseudoRects, imageDensity, formOf, work, customName, madeCustom, doubled,
 );
 
 /// The parent of a document that is in a tab of its own.
@@ -194,6 +194,8 @@ pub struct Bridge<P: Pagina> {
     marked: Vec<Node>,
     /// Fields that belong to a form which is not around them, by the word of the parser: field → form.
     apart: BTreeMap<Node, Node>,
+    /// Scripts the parser made from a tag with an attribute twice (`Pagina::parser_doubled`).
+    doubled: BTreeSet<Node>,
     /// A document here has a Content Security Policy: the prelude looks at every style and nonce.
     policed: bool,
     pub(crate) work: Work,
@@ -1081,6 +1083,12 @@ impl<P: Pagina + 'static> Bridge<P> {
                 p.parser_watch(n, text(a, 1));
                 V::Undefined
             }
+            // Did the tag of script `n` have an attribute twice?
+            Op::doubled => {
+                let new = p.parser_doubled();
+                self.doubled.extend(new);
+                V::Bool(self.doubled.contains(&n))
+            }
             Op::madeCustom => {
                 if let (Some(el), Some(instead)) = (node(a, 1), node(a, 2)) {
                     p.parser_made(n, el, instead);
@@ -1414,6 +1422,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 let left = self.drop_unused(&dead);
                 let p = &self.page;
                 self.apart.retain(|field, form| p.kind(*field).is_some() && p.kind(*form).is_some());
+                self.doubled.retain(|n| p.kind(*n).is_some());
                 V::Number(left as f64)
             }
             Op::parseDoc => match p.parse_document(n, text(a, 1)) {
@@ -1953,7 +1962,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 }
                 list(out)
             }
-            Op::scriptLine => V::Number(p.script_line(n) as f64),
+            Op::scriptLine => V::String(format!("{} {}", p.script_line(n), p.script_column(n)).into()),
             Op::forbidStyle => {
                 p.forbid_style(n, flag(a, 1));
                 V::Undefined
@@ -2673,7 +2682,7 @@ impl<P: Pagina + 'static> Page<P> {
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
         let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(),
-            sounds: Sounds::default(), feeds: Default::default(), rules: Default::default(), streams: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), apart: BTreeMap::new(), policed: false, work: Work::default() }, limits);
+            sounds: Sounds::default(), feeds: Default::default(), rules: Default::default(), streams: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), apart: BTreeMap::new(), doubled: BTreeSet::new(), policed: false, work: Work::default() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
             None => cache.insert(engine.compile_prelude(&prelude())?).clone(),

@@ -1281,7 +1281,7 @@ impl Vm {
         };
         for p in trace.iter().flat_map(|t| t.iter()) {
             let (line, col) = p.src.line_col(p.pos);
-            let file = p.src.name.get().map_or("", |n| &**n);
+            let file = p.src.shown_name().unwrap_or("");
             let name = p.name.to_rust();
             out.push_str(&if name.is_empty() { alloc::format!("\n    at {file}:{line}:{col}") } else { alloc::format!("\n    at {name} ({file}:{line}:{col})") });
         }
@@ -6313,6 +6313,7 @@ impl Vm {
         prog.text.called(&self.running_name());
         prog.text.tag.set(self.running_tag());
         prog.text.evaluated.set(true);
+        prog.text.find_source_url();
         let global = flags & 2 != 0 && !prog.strict;
         let code = match crate::compiler::Compiler::new().compile_eval(&prog, global, flags & 64 != 0) {
             Ok(c) => c,
@@ -6372,6 +6373,7 @@ impl Vm {
         prog.text.called(&self.running_name());
         prog.text.tag.set(self.running_tag());
         prog.text.evaluated.set(true);
+        prog.text.find_source_url();
         let global = !prog.strict;
         let code = match crate::compiler::Compiler::new().compile_eval(&prog, global, false) {
             Ok(c) => c,
@@ -6399,6 +6401,7 @@ impl Vm {
         prog.text.called(&self.running_name());
         prog.text.tag.set(self.running_tag());
         prog.text.evaluated.set(true);
+        prog.text.find_source_url();
         self.run_program(&prog)
     }
 
@@ -7939,7 +7942,7 @@ pub fn where_thrown(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -
     Ok(match trace.as_ref().and_then(|t| t.first()) {
         Some(p) => {
             let (line, col) = p.src.line_col(p.pos);
-            Value::str(&alloc::format!("{line} {col} {}", p.src.name.get().map_or("", |n| &**n)))
+            Value::str(&alloc::format!("{line} {col} {}", p.src.shown_name().unwrap_or("")))
         }
         None => Value::Undefined,
     })

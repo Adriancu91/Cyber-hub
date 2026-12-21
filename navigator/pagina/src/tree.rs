@@ -500,6 +500,13 @@ pub trait Pagina {
         Vec::new()
     }
 
+    /// Scripts that the parser has made since the last time from a tag with an attribute written twice: their nonce is
+    /// not believed (CSP, "is element nonceable"), since such a tag may have swallowed the attributes of another one.
+    /// With our parser: `html::Parser::doubled`.
+    fn parser_doubled(&mut self) -> Vec<Node> {
+        Vec::new()
+    }
+
     /// `document.write` while the parser of `doc` is stopped at a script, or after `open_document(doc, "")`: reads what is
     /// written, as far as it makes whole pieces (half a tag waits for the rest), and stops at a script like
     /// `parser_resume`. `None` = not supported: the text is then read on its own, as a separate piece of HTML.
@@ -519,6 +526,11 @@ pub trait Pagina {
     /// The line of the page (from 1) on which the text of an inline script begins, for the errors it shows. Asked while
     /// the parser is stopped at it.
     fn script_line(&self, _script: Node) -> u32 {
+        1
+    }
+
+    /// The column of that line (from 1) at which the text of the script begins, for what the page's policy (CSP) reports.
+    fn script_column(&self, _script: Node) -> u32 {
         1
     }
 
