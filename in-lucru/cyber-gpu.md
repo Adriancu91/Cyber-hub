@@ -1,1 +1,1 @@
-ocupat · început 2026-12-22 09:12 · sarcina: C-205 p. 2, completare la cererea Kronos: cât cod nou în OS pentru 16 straturi și pasul · estimat gata: 10:45
+liber · terminat 2026-12-22 09:30 (sesiunea 479) · următorul pas: CI pe `0387067`; C-205: codul OS „zone comune” și mărimea nouă după „da”-ul lui Adrian; p. 3 / p. 5 la o limită de învățare semnalată
