@@ -22,6 +22,7 @@ Ideea: ce cere **atenție** face un program (`centru/unelte/control`); ce cere *
 | Placa liberă, nimic de măsurat | Întâi cererile de probă OS, apoi rezerva Kronos; dacă nu e nimic → notă la Kronos. Placa goală peste 6 h = îi spui lui Adrian dimineața. |
 | Workstation-ul nu răspunde | Probabil e în OS: vezi `placa/coada-os-stare.md`. Peste ora estimată + 60 min fără semn → `live/urgenta.md` doar dacă fluxul era aprobat; altfel Adrian. |
 | Puntea dă 503 | Normal cât workstation-ul e în Windows. Nu e defect. |
+| Un mesaj către o sesiune din cloud nu poate aștepta ora ei | Scrii mesajul în hub, apoi o pornești pe loc (`SABLOANE.md`, „Trezirea sesiunilor din cloud”); voie permanentă, 23 dec. Nu pentru lucruri care pot aștepta 2 ore. |
 | Sesiune „ocupat” de peste 3 h | Notă la comanda ei: „pare căzută, reia de la …”. |
 | Push refuzat / hub în urmă | `git pull --rebase`, apoi push. Nu citi și nu raporta nimic până nu e la zi. |
 | Două sesiuni vor același lucru (placa, un fișier) | Ordinea din `PLAN-OS.md` / `RESURSE.md`. Dacă planul nu spune → §4. |
