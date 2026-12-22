@@ -1,7 +1,7 @@
 # Cheia de semnare a actualizărilor — pașii lui Adrian pe TUF (C-203 p. 3, C-205)
 
 Doar Adrian face cheia. Niciun agent nu o vede. Durează 2 minute.
-Verificat de Laboratorul TUF (21 dec 23:50): unealta pornește, `gh` e logat, cheia și secretul nu există încă.
+**FĂCUTĂ de Adrian (22 dec ~10:10).** Partea publică: `wip/tuf-cheie-publica` (`7fee3c4`). Pașii de mai jos rămân pentru o cheie nouă (`din-hartie` reface aceeași cheie).
 
 1. Pe TUF, deschide un terminal și scrie:
    ```

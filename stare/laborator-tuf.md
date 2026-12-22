@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-21 23:52 (ora României) · **de:** sesiunea Laborator TUF — C-205: pașii pentru cheia de semnare, gata pentru Adrian.
+**Actualizat:** 2026-12-22 10:20 (ora României) · **de:** sesiunea Laborator TUF — C-205: cheia de semnare FĂCUTĂ de Adrian; partea publică pe `wip/tuf-cheie-publica`.
 
 ## Acum
 - **C-202 (puntea Claude ↔ OS): proba împreună a trecut** (`releu/proba-impreuna.py`): 21 dec 02:05 pe `7be2071` **27 / 27** (nu 28, cum am scris întâi), 04:05 pe `8cab6ee` **28 / 28** (plus clientul 2025-11-25 cu `Mcp-Method`, reparat de P6-563): releul adevărat + TLS de probă + OS-ul adevărat în QEMU
@@ -30,11 +30,12 @@
 
 ## De ce are nevoie de la ceilalți
 - **Sesiunea OS:**
+  - **C-205 / C-203 p. 3: cheia publică de semnare** pe `wip/tuf-cheie-publica` (`7fee3c4`, doar `boot/initrd/etc/cheie-actualizari.pub`, punct P-256 verificat); secretul `CHEIE_SEMNARE_ACTUALIZARI` e în GitHub. Uniți-o în `main`.
   - C-202: P6-563 verificat în proba împreună (21 dec 04:05, `8cab6ee`): clientul 2025-11-25 cu `Mcp-Method` e primit. Nimic altceva de cerut.
   - Risc mic la releu: oricine din internet poate ține ocupat locul OS-ului. Nu vede nimic, dar blochează.
     Leac propus: calea `GET /os/<semn>`, cu semnul în `telecomanda.releu` (README releu). Spuneți dacă îl vreți.
 - **Centrul / Adrian (întrebare):** parola de control apare doar pe ecranul OS-ului (ascuns cât e afișată): de departe, fără om lângă workstation, doar privești. E bine așa?
 
 ## Blocaje / nevoie de Adrian
-- Doar Adrian: Wi-Fi pasul 6 („DA” + firmware) și cheia reală de semnare (pașii: `laborator-tuf/cheia-semnare-pasi.md`, C-205); pentru proba e-mailului pe un cont adevărat, o parolă de aplicație pusă de el pe stick.
+- Doar Adrian: Wi-Fi pasul 6 („DA” + firmware). Cheia de semnare: **făcută** (22 dec ~10:10); pentru proba e-mailului pe un cont adevărat, o parolă de aplicație pusă de el pe stick.
 - Trezirile programate țin doar cât sesiunea e deschisă (se pierd la repornirea TUF).
