@@ -42,17 +42,16 @@ Sesiuni: centrul (chat), Kronos supraveghetor, Kronos executant (workstation), C
 | Alarmele | sesiune tăcută > X ore, placa liberă > 30 min, TUF căzut, temperatură mare | nimeni, sistematic |
 | Jurnalul zilei | adună rândurile zilei într-un rezumat | sesiunile |
 
-### 3.5 Panoul (pagina de pe telefon, doar în Tailscale) — este pasul 7 din C-203, lărgit
-Butoane:
-- **Stare** — toate sesiunile: activ / inactiv / blocat, de când, la ce lucrează.
-- **Trezește** — o sesiune sau toate.
-- **Mesaj** — scris de Adrian către o sesiune sau către grup.
-- **Placa** — cine o are; rezervă / eliberează.
-- **Pornește proba** — din listele aprobate.
-- **Repornește** — în OS sau în Windows (prin punte, C-206).
-- **Oprire de urgență** — oprește rularea curentă.
-- **Aprobări** — întrebările care îl așteaptă pe Adrian, cu Da / Nu; răspunsul se scrie singur în DECIZII.
-- **Rezultate** — ultimele note și recorduri.
+### 3.5 O singură intrare: Adrian → centrul → Dispecerul → sesiunile (corectat de Adrian, 22 dec 18:05)
+**Adrian scrie doar centrului, în chat. Nu există buton prin care Adrian scrie unei sesiuni** — altfel ordinele lui și planul centrului s-ar călca.
+- **Butoanele sunt ale centrului**: unelte ale Dispecerului, chemate de centru printr-un conector (ca puntea OS-ului), un apel scurt în loc de zece:
+  `stare` (toate sesiunile: activ / inactiv / blocat, de când, la ce lucrează) · `trezeste <sesiune>` · `trimite <sesiune> <mesaj>` ·
+  `placa` (cine o are; rezervă / eliberează) · `pune-versiunea <candidat>` · `porneste-proba <listă aprobată>` · `verdict <probă>` ·
+  `reporneste` / `opreste-urgent` (prin punte, C-206) · `rezultate`.
+- **Sesiunile primesc ordine doar de la centru.** Curierul livrează doar ce a scris centrul. O sesiune care are nevoie de altă sesiune
+  scrie cererea în cutia centrului; centrul hotărăște ordinea și o trimite mai departe. O singură coadă de ordine.
+- **Aprobările lui Adrian rămân în chat**, la centru; centrul le scrie în DECIZII.
+- **Pentru Adrian: o pagină doar de privit** (opțională, în Tailscale): starea sesiunilor, placa, ultimele rezultate. Fără butoane care schimbă ceva.
 
 ## 4. Ce rămâne la sesiuni (cu tokeni)
 Cod, planuri, cauza unei probe picate, orice hotărâre care nu e într-o regulă scrisă. Centrul rămâne locul unde Adrian vorbește;
@@ -72,10 +71,10 @@ se trezește la evenimente (verdict, eșec, întrebare), nu din 2 în 2 ore.
 
 ## 7. Etape (fiecare mică, probată, apoi următoarea)
 0. **Proba de trezire** — versiunile Claude Code pe TUF și workstation; un mesaj de probă TUF → Kronos.
-1. **Panou doar de citire** — Stare, Placa, Rezultate. Risc zero: nu schimbă nimic.
-2. **Poșta + Curierul + butoanele Trezește și Mesaj.**
+1. **Starea, doar de citire** — unealta `stare` pentru centru + pagina de privit pentru Adrian. Risc zero: nu schimbă nimic.
+2. **Poșta + Curierul + uneltele centrului `trezeste` și `trimite`.**
 3. **Automatele mecanice** — versiunea pe stick, pornirea probei, verdictul, lanțul.
-4. **Aprobări ca butoane + alarme pe telefon.**
+4. **Alarme către centru** (sesiune tăcută, placa liberă, TUF căzut) — centrul îi scrie lui Adrian doar ce contează.
 5. **Mutarea în Cyber Universe OS.**
 
 ## 8. Cum măsurăm câștigul
