@@ -89,6 +89,13 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 - rezultat (nr. 2, 2026-12-09 19:40): N2 predat: `wip/tuf-navigator-n2` `03bf0b4c` (cu `main` `84a857e`, fără conflicte), set țintit 8 / 8, rularea completă pe TUF verde (361 de scenarii); PREDARE → cyber-universe în `stare/laborator-tuf.md`.
 - rezultat (nota 18:33 + nr. 3, 2026-12-10 22:40): bucla CI #97 repornită 22:11 ca serviciul `cyber-ci-tuf` (pornește la boot), reia `wip/P6-396` `61b6b47`; bancul de candidați gata: `cyber-candidat.timer` (la 5 min, `[candidat]` pe `main` → setul plăcii → `cand-NNNx`), primul **`cand-656a`** = P6-429 (11 / 11, 13 min); roșu pe `main` → notă în `laborator-tuf/rosu-main.md`; întâietatea din `RESURSE.md` în `laborator-tuf/ci/README.md`.
 
+### C-209 · cyber-gpu, laborator-tuf, cyber-universe, examene (nou), centrul · LUCRU ÎN PARALEL după mutare
+- data: 2026-12-22 23:25 · de la: Adrian (22 dec 23:18 „Da pornește”, prin centrul de comandă)
+- stare: nou
+- ce: Mutarea (C-203) e făcută până la p.6; cât placa e ocupată cu antrenările, pornim ce nu are nevoie de ea. **cyber-gpu:** treci din 2 în 2 ore; pregătește **din timp** partea ta pentru modelul mai mare (C-205 p.3: 16–20 de straturi × E 768 pe 8 GB — zonele comune, memoria, verificările), **doar în simulare și oprit implicit**; pe placă ajunge abia la o limită de învățare semnalată de Kronos și cu „da”-ul lui Adrian. **laborator-tuf + cyber-universe:** **e-mailul în OS se reia** (`PLAN-OS.md` 5.6; era „oprit până după mutare”), după C-208 și C-206, fără să le întârzie. **examene (agent nou, cloud):** regulile în `examene/CLAUDE.md`, coada în `examene/COADA.md`. **centrul (pe Fable):** trei studii în `studiu/` — siguranța releului și a punții; harta de creștere a lui Kronos; cât mai scoatem din placa de azi (fără upgrade: `DECIZII.md`, principiul 4).
+- suita office: rămâne în afara hub-ului; centrul îi propune lui Adrian cum o reluăm.
+- rezultat:
+
 ### C-208 · laborator-tuf (gazda), toate sesiunile · DISPECERUL — etapa 2: poșta, trezirea, uneltele noi
 - data: 2026-12-22 22:58 · de la: Adrian (22 dec 22:54 „Da aprob… gândește profund ce ar putea să ne încurce”, prin centrul de comandă)
 - stare: nou · **laborator-tuf:** preluat (2026-12-22 23:30) · **kronos:** preluat (2026-12-22 23:20, supraveghetor) — după „etapa 2 pornită” citim `posta/kronos.md` + `posta/grup.md` la fiecare trecere; executantul în antrenare: doar `urgent`

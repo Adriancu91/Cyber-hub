@@ -12,6 +12,7 @@ Acest repo e centrul comun al proiectelor lui Adrian. Adrian e român și nu pro
 | `cyber-gpu` | driverul propriu al plăcii video | cloud, fără placa reală |
 | `laborator-tuf` | laboratorul de pe laptopul TUF: bancul de teste, navigatorul, uneltele | laptopul TUF (Ubuntu) |
 | `navigator` | agentul Navigator: motorul JavaScript propriu al navigatorului (C-199) | cloud, fără placă; codul în hub, `navigator/js/` |
+| `examene` | agentul Examene și date: examenele și sursele de date pentru etapele următoare ale lui Kronos (C-209) | cloud, fără placă; totul în hub, `examene/` |
 | `suita-office` | suita office — **în afara hub-ului** (se conduce din chatul ei) | ThinkPad |
 
 **Centrul de comandă** = chatul în care Adrian vorbește despre toate proiectele. Coordonatorul automat nu mai există.
@@ -48,6 +49,8 @@ O regulă stă scrisă într-un singur loc. Când o decizie o schimbă, centrul 
 | `navigator/` (restul) | codul motorului JavaScript (`navigator/js/`) și progresul lui | agentul `navigator` | — |
 | `laborator-tuf/` (restul) | lucrul laboratorului | laboratorul; `teste-os.md` îl scrie doar scriptul bancului | — |
 | `live/kronos.json` (ramura `kronos/live`) | starea vie a antrenării | executantul Kronos | — |
+| `examene/CLAUDE.md`, `examene/COADA.md` | regulile și coada agentului Examene | centrul | — |
+| `examene/` (restul) | examenele, sursele și programele agentului | agentul `examene` | fișier ≤ 1 MB |
 | `idei/` | un fișier nou pe idee | oricine propune; doar Adrian aprobă | — |
 | `arhiva/`, `rezumate/`, `prezentari/`, `studiu/`, `sedinta/` | istorie | nu se mai scrie; nu se citește la pornire | — |
 
