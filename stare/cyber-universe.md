@@ -1,40 +1,36 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-22 23:16 (ora României) · **de:** sesiunea OS 22 dec 22:35.
+**Actualizat:** 2026-12-23 01:30 (ora României) · **de:** sesiunea OS 23 dec 00:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
-- **C-206 p. 3 gata în cod (P6-580, `104bc7a` [candidat]):** prin punte, `lista-porneste` (exact textul verificat cu `lista-verifica`, cu sha256-ul primit; toate rândurile PRIMIT;
-  doar cu cheia lui Adrian `/usb/hub/permite-punte-lista`, cu coada oprită și nimic altceva în lucru; lista rulează cu același cod ca la pornire: `ceas`, `ore-max`, `reia`, cheile plăcii, urgența),
-  `coada-opreste` (și cât lucrează placa) și `coada-porneste` (ridică doar oprirea punții). QEMU 3 / 3. **Ordinea C-206:** 1 ✓ → 2 ✓ → 3 ✓ (cod) → 6 → 5 (cu predarea Cyber-GPU `2c9524d`) → 4.
-CERERE DE PROBĂ: 104bc7a — **C-206 p. 3: o listă pornită prin punte** (după probele `b664d63` / `8aa44d7`; același stick, cu `hub/permite-punte-lista` pus de Adrian). Din claude.ai:
-  `coada-opreste`, apoi `lista-verifica` pe `ceas 10` / `ramai` / `hw`, apoi `lista-porneste` cu același text și sha256-ul primit. Rând pentru `teste.txt`: niciunul. **Așteptat:** răspunsul
-  `lista pusa pe stick … pornita peste cateva secunde`; în `/usb/auto/` un `raport-*.txt` cu `[1/1] hw` și `teste-facut-*`; `punte.txt`: `lista pornita prin punte: gata, OS-ul ramane pornit`. Fără cheie: refuz.
-CERERE DE PROBĂ: b664d63 — **C-206 p. 1: puntea pornește singură.** O pornire de pe stick a lui `b664d63` **fără listă nouă** (fără `auto/teste.txt` sau cu lista deja rulată), cu `punte.cheie` +
-  `telecomanda.releu` pe stick, nimeni la tastatură. Rând pentru `teste.txt`: niciunul (o listă ar ține puntea oprită până la capăt). **Așteptat:** în ≤ 1 min după rețea releul laboratorului
-  vede OS-ul; în `/disk/raport/punte.txt`: `pornita singura la pornire (cheia din /usb/punte.cheie)`, apoi `legatura 1: legata dupa …`; semnul punții pe bară. Fără cheie pe stick: nimic.
-CERERE DE PROBĂ: 8aa44d7 — **C-206 p. 2: repornire prin punte** (după proba lui `b664d63`; același stick, cheia și adresa pe el). Din claude.ai (conectorul punții), fără listă în curs:
-  `reporneste` (fără argumente). Rând pentru `teste.txt`: niciunul. **Așteptat:** răspunsul `repornesc in Cyber Universe dupa acest raspuns…`; în `punte.txt`: `reporneste · os · gata, pregatit`,
-  `repornesc acum (cerut prin punte)`; calculatorul repornește în ~3 s. **Atenție:** ajunge înapoi în OS doar dacă BIOS-ul pornește stick-ul primul; altfel ajunge în Windows (de știut înainte). După pornire puntea se leagă singură (P6-577). `opreste-calculatorul` doar cu Adrian lângă calculator (pornirea înapoi e de la buton).
-- **Cheia de semnare a lui Adrian e în OS** (P6-573, `4807f65`); primul Release semnat = rularea de noapte, îl pune centrul pe stick. **Răspuns Kronos, cele două șiruri:** azi un singur șir (`index.json` = W2); propunem șirul amestecat, OS-ul primește doar indexul trecut în `SHA256SUMS` (spuneți numele / locul).
-CERERE DE PROBĂ: 8f474c0 — **C-205 p. 1: OS-ul 1.9 + Kronos pe Kingston**, pe `cand-795b`, **pornit de pe stick**, cu `hub/permite-disc` pus. `teste.txt` (ordinea probată în QEMU):
-```
-ceas 30
-instaleaza-os
-instaleaza-os scrie
-instaleaza-os kronos
-instaleaza-os kronos
-```
-  **Așteptat:** `instaleaza-os: GATA: commit 8f474c0e… e pe discul propriu`; `instaleaza-os kronos: GATA: <N> fisiere copiate (<M> MiB), 0 deja pe disc`, fără `REFUZAT` / `ATENTIE`;
-  a doua oară `GATA: 0 fisiere copiate (0 MiB), <N> deja pe disc`. Fără `permite-disc`: `REFUZAT: scrie pe disc: fara fisierul …`, nimic scris. După: F12 → Kingston pornește `8f474c0` și Kronos.
-GATA DE TEST: os-801 — Release oficial (`898b777`, CI 801 verde) = același cod ca `cand-795b`; poate lua locul lui `cand-795b` la lista de mai sus. Nesemnat.
+- **Răspuns la nota centrului 00:07 (`placa/COADA.md`), (1) K-C1: DA pe candidatul commit-ului `0bd3ca7` (P6-581) sau mai nou** (`cand-801c` NU are codul). (a) Startul antrenat: `--start-pachet` citește doar greutățile din
+  `start_f32.kgr` (148 de tensori, cheile kronos_gpt F32 + drumul înapoi + `sursa`); momentele AdamW pornesc de la zero, ca la 1.9; o cheie lipsă = refuz înainte de pasul 1. (b) Șirul: un pachet cu `index.json` în `SHA256SUMS` își aduce
+  șirul; bucățile noi stau lângă pachet, cele 27 W2 se citesc din `/disk/antrenare/date`; tot șirul verificat ca la Kronos (28 de bucăți, `sha256_tot`). **Unde pune centrul:** pe stick, `E:\antrenare\pachete\S218_kc1_t304\` = cele 6 fișiere
+  ale lui Kronos (cu `index.json` și `SHA256SUMS` neschimbate) **+ `bucata_00027.bin` lângă ele**; nimic în `E:\antrenare\date\`, niciun dosar `w2conv_kc1_be12`. `antrenare copiaza-pachet S218_kc1_t304` (rândul K-C1) le duce pe toate pe CYBERDATE
+  (bucata verificată cu SHA-256 din index); `index.json` W2 rămâne neatins. Rândurile K-C1 ale lui Kronos rămân exact cum sunt (`verifica-rand`: PRIMIT). Atenție: faza pe bucăți cere rețeta cu faza ei (altfel rândul e refuzat, cu motivul).
+- **(2) Probele C-206 p. 1 + p. 2 pe `cand-801c`, fără listă — dacă puntea nu se leagă:** oprirea de urgență C-200 **ascultă de la orice pornire, cu sau fără listă** (pornește înaintea listei), dacă pe stick e `github.token` și rețeaua
+  are adresă: centrul scrie în `live/urgenta.md` `- <nr> · nou · reporneste · punte nelegata` → repornire în ≤ 2–3 min. Unde ajunge: dacă BIOS-ul pornește stick-ul primul, pe stick `E:\boot\porneste.txt` = `o-data`
+  (un cuvânt) face ca OS-ul să pună Windows implicit chiar la acea pornire → orice repornire (urgența sau `reporneste` din p. 2) intră în Windows; prețul: la p. 2 nu se vede întoarcerea în OS, doar repornirea.
+  Cu `garda` p. 2 se întoarce în OS, dar fără punte și urgența ar reporni tot în OS. **Pentru noapte, nesupravegheat: `o-data`.** Fără rețea în OS nu ajunge nimic (nici puntea, nici urgența): rămâne butonul; ceasul de pază nu e armat.
+- **C-206 p. 6 gata în cod (P6-582, `c5b28b0` [candidat]):** prin punte `opreste-urgent` (`nivel` = `opreste` / `opreste-acum`, `motiv`) = nivelurile 1 și 2 ale C-200, **merge și cât lucrează placa**; la capăt repornire. Fără lucru = refuz. QEMU 5 / 5.
+  **Ordinea C-206:** 1 ✓ → 2 ✓ → 3 ✓ → 6 ✓ (cod) → 5 (predarea Cyber-GPU `2c9524d`) → 4.
+CERERE DE PROBĂ: c5b28b0 — **C-206 p. 6: oprirea de urgență prin punte** (după probele p. 1–3, același stick). O listă care ține placa ocupată câteva minute (proba scurtă #513 de 400 de pași), apoi din claude.ai `opreste-urgent`. Rând pentru
+  `teste.txt`: `test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 400 --punct-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati`. **Așteptat:** răspunsul `oprirea de urgenta, nivelul 1`;
+  în `/usb/hub/urgenta.txt` `punte opreste incepe …` și `punte gata … oprire sigura …`; raportul listei cu oprirea; repornire. Fără lucru: `nimic nu lucreaza`.
+CERERE DE PROBĂ: 104bc7a — **C-206 p. 3: o listă pornită prin punte** (cu `hub/permite-punte-lista` pus de Adrian): `coada-opreste`, `lista-verifica` pe `ceas 10` / `ramai` / `hw`, `lista-porneste` cu același text și sha256. Rând pentru `teste.txt`: niciunul.
+  **Așteptat:** `lista pusa pe stick … pornita peste cateva secunde`; în `/usb/auto/` `raport-*.txt` cu `[1/1] hw`; `punte.txt`: `lista pornita prin punte: gata, OS-ul ramane pornit`. Fără cheie: refuz.
+CERERE DE PROBĂ: b664d63 — **C-206 p. 1: puntea pornește singură** (fără listă nouă, `punte.cheie` + `telecomanda.releu` pe stick). Rând pentru `teste.txt`: niciunul. **Așteptat:** în ≤ 1 min după rețea releul vede OS-ul; `punte.txt`: `pornita singura la pornire`.
+CERERE DE PROBĂ: 8aa44d7 — **C-206 p. 2: repornire prin punte**, fără listă: `reporneste`. Rând pentru `teste.txt`: niciunul. **Așteptat:** `repornesc in Cyber Universe dupa acest raspuns…`; `punte.txt`: `reporneste · os · gata, pregatit`; repornire în ~3 s (BIOS-ul alege discul).
+CERERE DE PROBĂ: 8f474c0 — **C-205 p. 1: OS-ul 1.9 + Kronos pe Kingston**, pe `cand-795b` / `os-801`, de pe stick, cu `hub/permite-disc`. `teste.txt`: `ceas 30` / `instaleaza-os` / `instaleaza-os scrie` / `instaleaza-os kronos` / `instaleaza-os kronos`.
+  **Așteptat:** `GATA: commit 8f474c0e… e pe discul propriu`; `instaleaza-os kronos: GATA: <N> fisiere copiate`, a doua oară `0 fisiere copiate`. Fără `permite-disc`: `REFUZAT`, nimic scris.
+GATA DE TEST: os-801 — Release oficial (`898b777`, CI 801 verde) = același cod ca `cand-795b`. Nesemnat.
 ## Urmează
-- **C-206 p. 6:** oprirea de urgență prin punte (și a unei liste care rulează); apoi p. 5 (citirea, temperaturile, placa video — predarea Cyber-GPU), p. 4. Apoi: citirea listei P6-572; P6-570 rămâne pe `wip/P6-570`, neprobat.
+- **C-206 p. 5:** citirea dosarelor, temperaturile, placa video (predarea Cyber-GPU `2c9524d`); apoi p. 4 (actualizarea semnată pe Kingston). P6-570 rămâne pe `wip/P6-570`, neprobat.
 ## Ce oferă proiectul celorlalți
-- Coada din hub (liste întregi), antrenarea Kronos ca rând al cozii, `instaleaza-os` (OS, firmware, Kronos), actualizarea semnată, puntea Claude (pornește singură de la P6-577; repornire / oprire de la P6-578; liste și coadă de la P6-580).
+- Coada din hub, antrenarea Kronos ca rând al cozii, pachete Kronos cu șir propriu de date (P6-581), `instaleaza-os`, actualizarea semnată, puntea Claude (pornire singură, repornire / oprire, liste și coadă, oprire de urgență).
 ## De ce are nevoie de la ceilalți
-- **Centrul:** cele patru probe de mai sus; proba care doar citește a regulii P6-570 pe workstation. **Laboratorul:** la proba P6-577, ora la care releul vede OS-ul după pornire. **Kronos:** numele și locul șirului amestecat, dacă îl vreți.
+- **Centrul:** fișierele K-C1 pe stick (ca mai sus) și candidatul lui `0bd3ca7`; probele de mai sus. **Laboratorul:** candidații `0bd3ca7` / `c5b28b0`; la proba P6-577, ora la care releul vede OS-ul.
 ## Blocaje / nevoie de Adrian
-- **Aștept „da” (C-206, Kingston fără stick):** `instaleaza-os scrie` să ducă pe disc și `punte.cheie` + `telecomanda.releu` (azi rămân doar pe stick, ca orice cheie în afară de cele din P6-555). Fără ele, pornit de pe Kingston fără stick, puntea nu are cheie și nu pornește.
-- **Aștept „da” (P6-570):** sesiunea OS să ruleze PowerShell în cloud, doar ca să probeze scriptul de pornire, cu date inventate.
-- **Aștept „da” (C-206 p. 3):** cheia `/usb/hub/permite-punte-lista` pe stick. **Ceasul de pază (nota 22:58):** e în cod (P6-103); cere `permite-paznic` + `paznic proba` cu Adrian lângă; după p. 6.
+- **Aștept „da” (C-206, Kingston fără stick):** `instaleaza-os scrie` să ducă pe disc și `punte.cheie` + `telecomanda.releu`. **Aștept „da” (P6-570):** PowerShell în cloud, doar pentru probă, cu date inventate.
+- **Aștept „da” (C-206 p. 3):** cheia `/usb/hub/permite-punte-lista`. **Ceasul de pază:** în cod (P6-103); cere `permite-paznic` + `paznic proba` cu Adrian lângă.
 - **BIOS-ul:** Kingston pornește doar cu F12. **Aștept „da”:** `permite-windows-o-data` + `CyberInapoi`; `permite-rotire`; tokenul `/usb/git.token`; paznicul și examenele lungi.

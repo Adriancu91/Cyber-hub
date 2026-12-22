@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 00:40 · sarcina: răspunsurile centrului din placa/COADA.md 00:07 (K-C1 + întoarcerea fără punte), apoi C-206 p. 6 · estimat gata: 02:40
+liber · terminat 2026-12-23 01:30 · următorul pas: C-206 p. 5 (citirea + placa, predarea Cyber-GPU 2c9524d); K-C1 așteaptă centrul (fișierele + candidatul lui 0bd3ca7); probele C-206 p. 1–3, 6
