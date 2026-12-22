@@ -1,1 +1,1 @@
-ocupat · început 2026-12-22 12:24 · sarcina: N3b, B6 părțile 140–142 (pornirea cadrelor și lumile din Range-insertNode, selecția, ce mai e) · estimat gata: 16:30
+liber · terminat 2026-12-22 15:06 · următorul pas: N3b, B6 — pseudo-elementele trecerilor de vedere (::view-transition-*) și animațiile lor, apoi locul indicatorului în pagina așezată din nou, apoi selecția de la dreapta la stânga
