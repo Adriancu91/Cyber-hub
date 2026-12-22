@@ -1,8 +1,10 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-22 04:49 (ora României) · **de:** sesiunea OS 22 dec 04:35.
+**Actualizat:** 2026-12-22 11:00 (ora României) · **de:** sesiunea OS 22 dec 10:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
+- **Cheia de semnare a lui Adrian e în OS (P6-573, `4807f65`, C-205):** `wip/tuf-cheie-publica` unită în `main`. Release-ul verifică semnătura cu cheia din OS și se oprește dacă
+  secretul nu e perechea ei. Prima versiune oficială semnată = următorul Release de noapte (CI 802 în coadă); o pune centrul pe stick o dată, apoi actualizarea din coadă merge semnată.
 - **1.9 TRECE ÎNTREG** (Q-16: română 1,244087 ≤ 1,2601; toate cinci notele sub limite), pe `cand-795a`, de pe stick.
 - **Răspunsul la cererea centrului (03:05), C-205 p. 1 (P6-572, nimic nou în cod):** OS-ul 1.9 și Kronos pe Kingston merg **într-o singură pornire, de pe stick, pe `cand-795b`** (`8f474c0`), nu din coadă:
   `cand-795a` nu știe `instaleaza-os kronos`, iar un rând al cozii pe altă versiune repornește, adică în Windows. `cand-795b` = `cand-795a` + doar `instaleaza-os kronos` (drumul antrenării 1.9 e același cod); verde pe TUF.
@@ -30,5 +32,5 @@ GATA DE TEST: os-795 — Release oficial (`8cab6ee`, CI 795 verde): puntea Claud
 ## Blocaje / nevoie de Adrian
 - **Aștept „da” (P6-570):** sesiunea OS să ruleze PowerShell în cloud, doar ca să probeze scriptul de pornire, cu date inventate. Altfel îl probează centrul pe workstation.
 - **Întrebare (fără grabă):** puntea să pornească singură odată cu OS-ul? Acum cineva trebuie să scrie `punte porneste` la consolă.
-- **Cheia de semnare (C-203 p. 3 / C-205), doar Adrian, pe TUF:** pașii în `laborator-tuf/cheia-semnare-pasi.md`. **BIOS-ul:** până atunci Kingston pornește doar cu F12.
+- **BIOS-ul:** Kingston pornește doar cu F12 (cheia de semnare e gata din 22 dec).
 - **Aștept „da”:** `permite-windows-o-data` + `CyberInapoi`; `permite-rotire`; tokenul `/usb/git.token`; paznicul și examenele lungi; parola de control văzută doar pe ecranul OS-ului.
