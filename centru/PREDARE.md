@@ -1,6 +1,6 @@
 # Fișa centrului (predare) — o pagină, citită PRIMA după orice pierdere de context
 
-**Actualizat:** 2026-12-22 18:15 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
+**Actualizat:** 2026-12-22 21:06 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 ## Cine și cum
 - Adrian: nu programează; **scrie doar centrului, doar în română**; rapoarte doar pentru câștiguri / întrebări. Ordinele către sesiuni merg prin hub (`COMENZI.md`, `placa/COADA.md`), aprobările lui în `DECIZII.md`.
@@ -10,10 +10,10 @@
 ## Acum (22 dec)
 - **Mutarea în OS (C-203): gata p.1–6.** Kingston = OS 1.9 (`cand-795b`, 8f474c0) + firmware + Kronos (26 fișiere). Cheia de semnare făcută (10:16). Puntea merge (12:07), pornită de mână.
 - **1.9 TRECE ÎNTREG:** română 1,244087 (cea mai bună); pas mediu 93,6 ms.
-- **Placa:** workstation în Windows, la Kronos, și noaptea 22→23.
-- **C-205 p.2 (conversația română în OS):** Kronos are EC-1 (examen, 1.500 dialoguri), datele `conv_ec1_be12`, pragurile S218 propuse. Lipsesc: S218 fixat, pachetul pentru stick, rândurile cozii, confirmarea sesiunii OS. Cerute pentru 23 dec 12:00; țintă: noaptea 23→24.
-- **C-206 (control întreg prin punte):** cerut sesiunii OS; întâi pornirea automată + repornirea.
-- **C-207 (Dispecerul, etapele 0–1):** Laborator TUF; schița în `studiu/2026-12-22_dispecer/SCHITA.md`.
+- **Placa:** workstation în Windows; noaptea 22→23 fără rulare (K-C1 neconfirmat de OS la 21:00).
+- **K-C1 (prima antrenare de conversație în OS, C-205 p.2):** cererea Kronos în `integrare/kronos/ANTRENARI_OS.md` § K-C1 (rândurile cozii, praguri N1 ≤ 1,10 · N2 ≥ 26 · N4 ≥ 44 · română ≤ 1,2601). **Pachetul `S218_kc1_t304` e pe stick** (22 dec 21:05, sume bune). Lipsesc: confirmarea sesiunii OS (start din model antrenat + șir din indexul pachetului) și locul lui `bucata_00027.bin` (pe workstation: `C:\Kronos\cyberspace\lucru\bucati\w2conv_kc1_be12\`; W2 pe stick: `D:\antrenare\date\`). Cum vin → pornește (șablonul STICK dacă se schimbă versiunea, `unelte/coada`, porneste-test).
+- **C-206 (control întreg prin punte):** p.1 (puntea automată) gata în cod, `cand-801a` (b664d63), cerere de probă: o pornire de pe stick fără listă nouă. p.2 în lucru la sesiunea OS.
+- **C-207 (Dispecerul):** etapa 0 trecută (TUF → Kronos, trezit în < 1 min); etapa 1 pornită pe TUF 19:46. Centrul are nevoie de un **conector nou `/dispecer`** în claude.ai (îl leagă Adrian; adresa de la Laborator). Etapele 2–5 neaprobate.
 
 ## Așteaptă de la Adrian
 - Nimic urgent. Deschise, la alegerea lui: cele 3 sesiuni noi în cloud (lucru în paralel); „Always allow” la uneltele punții.
