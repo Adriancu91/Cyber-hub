@@ -172,6 +172,36 @@ function clearPseudos(t) {
   t.shown = null;
   styleMoves(t.d);
 }
+// ---- hit testing while a transition is seen (CSS View Transitions 1, 3.2: the pseudo-elements are hit as the element they
+// belong to; the elements of the transition are drawn only as pictures, so they are not hit)
+
+/** The box of a group, as its style now says (size and place; turns are left out), in the window. */
+function groupBox(scope, n, lift) {
+  const k = (p) => hPseudoStyle(scope.id, `::view-transition-group(${CSS.escape(n)})`, p);
+  const cs = getComputedStyle(scope.self, `::view-transition-group(${CSS.escape(n)})`);
+  const m = /matrix\(([^)]*)\)/.exec(cs.transform ?? '')?.[1].split(',').map(Number) ?? [1, 0, 0, 1, 0, 0];
+  return { x: lift[0] + (m[4] || 0), y: lift[1] + (m[5] || 0), w: parseFloat(cs.width) || 0, h: parseFloat(cs.height) || 0, events: k('pointer-events') ?? 'auto' };
+}
+transitionHits = (d, x, y) => {
+  const all = [...(d.transitions ?? [])].filter((t) => t.phase !== 'done' && t.shown && (t.phase === 'animating' || t.old !== undefined));
+  if (all.length === 0) return null;
+  const skip = new Set();
+  for (const t of all) {
+    const scope = t.shown;
+    if (!connected(scope)) continue;
+    // (While the page is being changed, everything goes to the root.)
+    const lift = t.holder === t.d ? [0, 0] : hRects(scope.id).slice(0, 2);
+    if (t.phase !== 'animating') { if (t.holder === t.d) return { only: [scope.self] }; continue; }
+    for (const c of t.now?.values() ?? []) for (const id of inclusiveDescendants(c.id)) if (id !== scope.id) skip.add(id);
+    const r = t.holder === t.d ? [0, 0, ...viewOfState(d)] : hRects(scope.id);
+    const inside = r.length >= 4 && x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3];
+    if (!inside) continue;
+    if ((hPseudoStyle(scope.id, '::view-transition', 'pointer-events') ?? 'auto') !== 'none') return { only: [scope.self] };
+    for (const n of t.now?.keys() ?? []) { const b = groupBox(scope, n, lift); if (b.events !== 'none' && x >= b.x && y >= b.y && x < b.x + b.w && y < b.y + b.h) return { only: [scope.self] }; }
+  }
+  return { skip };
+};
+
 /** `holder` = the document, or the element (state) of a transition on a part of the page only ("scoped"). */
 function startView(d, root, options, holder = d) {
   let update = null, types = [], shadows = null;

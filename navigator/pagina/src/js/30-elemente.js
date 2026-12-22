@@ -502,11 +502,16 @@ function areaAt(id, x, y) {
   return id;
 }
 /** The elements at a point, as the tree of `root` sees them: those inside other shadow trees are shown by their hosts. */
+/** (94-priviri.js) What the pseudo-elements of a view transition cover: { only: [elements] } or { skip: ids not hit }. */
+let transitionHits = null;
 function hitsFrom(root, x, y) {
   x = finite(x); y = finite(y);
   const out = [], [w, h] = viewOfState(root);
   if (x < 0 || y < 0 || x > w || y > h) return out;
-  for (const id of drawnHits(hHitIn(docState(root).id, x, y), x, y)) { const w = wrap(areaAt(id, x, y)), n = X.shadowsUsed ? retarget(w, root.self) : w; if (n !== null && branded(n) && S(n).k === ELEMENT && !out.includes(n) && !maybeInert(S(n))) out.push(n); }
+  const over = transitionHits?.(docState(root), x, y) ?? null;
+  if (over?.only) return over.only;
+  for (const id of drawnHits(hHitIn(docState(root).id, x, y), x, y)) {
+    if (over?.skip.has(id)) continue; const w = wrap(areaAt(id, x, y)), n = X.shadowsUsed ? retarget(w, root.self) : w; if (n !== null && branded(n) && S(n).k === ELEMENT && !out.includes(n) && !maybeInert(S(n))) out.push(n); }
   return out;
 }
 class ShadowRoot extends DocumentFragment {
