@@ -36,5 +36,5 @@ GATA DE TEST: os-801 — Release oficial (`898b777`, CI 801 verde) = același co
 ## Blocaje / nevoie de Adrian
 - **Aștept „da” (C-206, Kingston fără stick):** `instaleaza-os scrie` să ducă pe disc și `punte.cheie` + `telecomanda.releu` (azi rămân doar pe stick, ca orice cheie în afară de cele din P6-555). Fără ele, pornit de pe Kingston fără stick, puntea nu are cheie și nu pornește.
 - **Aștept „da” (P6-570):** sesiunea OS să ruleze PowerShell în cloud, doar ca să probeze scriptul de pornire, cu date inventate.
-- **Aștept „da” (C-206 p. 3):** cheia `/usb/hub/permite-punte-lista` pe stick (fără ea `lista-porneste` doar refuză).
+- **Aștept „da” (C-206 p. 3):** cheia `/usb/hub/permite-punte-lista` pe stick. **Ceasul de pază (nota 22:58):** e în cod (P6-103); cere `permite-paznic` + `paznic proba` cu Adrian lângă; după p. 6.
 - **BIOS-ul:** Kingston pornește doar cu F12. **Aștept „da”:** `permite-windows-o-data` + `CyberInapoi`; `permite-rotire`; tokenul `/usb/git.token`; paznicul și examenele lungi.
