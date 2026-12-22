@@ -1,1 +1,1 @@
-liber · terminat 2026-12-22 11:00 · următorul pas: CI 802 și primul Release semnat; rezultatul listei P6-572 (Kingston cu cand-795b + Kronos), apoi C-205 p. 2 după planul Kronos
+ocupat · început 2026-12-22 12:37 · sarcina: C-205 p. 2, cererile Kronos (pierderea pe minut la 5/30/120/240 în raport; răspunsul despre cele două șiruri) · estimat gata: 14:40
