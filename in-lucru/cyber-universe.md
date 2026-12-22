@@ -1,1 +1,1 @@
-liber · terminat 2026-12-22 14:25 · următorul pas: CI 803 (P6-574) și primul Release semnat; răspunsul Kronos la șirul amestecat, apoi indexul din SHA256SUMS; rezultatul listei P6-572
+ocupat · început 2026-12-22 14:41 · sarcina: anunțul Release-ului os-801 (GATA DE TEST, RELEASES_PASTRATE) · estimat gata: 15:10
