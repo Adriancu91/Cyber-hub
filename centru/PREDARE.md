@@ -1,6 +1,6 @@
 # Fișa centrului (predare) — o pagină, citită PRIMA după orice pierdere de context
 
-**Actualizat:** 2026-12-22 23:47 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
+**Actualizat:** 2026-12-23 00:40· de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 **După pierderea contextului sau pe Opus: citește `centru/JUDECATA.md` (cum hotărăști) și rulează `centru/unelte/stare` (face și `control`). Lucrurile grele se strâng în `centru/PENTRU_FABLE.md`.**
 
@@ -22,6 +22,8 @@
 - **Fără upgrade de hardware** deocamdată (Adrian, 22 dec 23:17; principiul 4).
 
 - **Analiza întregului proiect (22 dec, pe Fable): `studiu/2026-12-22_analiza-intreaga/ANALIZA.md`** — lipsurile pe grupe, ordinea propusă, hotărârile lui Adrian (§5) și ce face centrul pe Opus (§7). Dimineața: lista din §5 + cele 7 cereri `??`. **Depozitele rămân publice** (Adrian, 22 dec 23:46: „stăm pe gratuit”) → amănuntele studiului de siguranță NU se scriu în hub; i se spun lui Adrian în chat, iar în hub intră doar ce e de reparat, fără „cum se sparge”.
+
+- **23 dec 00:23–00:40:** DA la repornirea releului cu etapa 2 a Dispecerului (Laboratorul o face; apoi Adrian leagă conectorul de comenzi). Cele 7 cereri „aștept da”: răspunse (în `DECIZII.md`); `D:\hub\permite-punte-lista` pusă pe stick de centru (00:38). Centrul poate porni pe loc sesiunile din cloud (`SABLOANE.md`). **Pentru vizita la workstation:** BIOS (pornirea + după pană), ceasul de pază, tokenul git făcut de Adrian (centrul îi dă pașii), apoi „Windows o dată și înapoi”. Arhiva: un SSD de 2 TB, mai târziu (Adrian).
 
 ## Așteaptă de la Adrian
 - Suita office: cum o reluăm. „Always allow” la uneltele punții (la alegerea lui).
