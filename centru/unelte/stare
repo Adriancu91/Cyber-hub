@@ -1,7 +1,7 @@
 #!/bin/bash
 # Butonul „stare”: tot ce citește centrul la o trezire, într-un singur apel, scurt.
 H=/home/claude/cyber-hub; K=/home/claude/cyberspace
-cd "$H" && git pull -q 2>/dev/null
+cd "$H" && git pull -q --rebase || { echo "!!! PULL EȘUAT — hub-ul local e vechi, NU te baza pe ce urmează"; }
 echo "== hub, ultimele 8 =="; git log -8 --format="%ad %an · %s" --date=format:%d/%H:%M | cut -c1-120
 echo "== coada OS =="; tail -2 placa/coada-os-stare.md | cut -c1-260
 echo "== urgenta =="; tail -1 live/urgenta.md | cut -c1-140

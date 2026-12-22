@@ -18,6 +18,10 @@
 ## Așteaptă de la Adrian
 - Nimic urgent. Deschise, la alegerea lui: cele 3 sesiuni noi în cloud (lucru în paralel); „Always allow” la uneltele punții.
 
+## Lecție (22 dec): hub-ul a stat neîmpins 07:40–18:25
+- 15 commituri ale centrului n-au ajuns în hub (pull-ul eșua în tăcere, ramuri despărțite; erorile erau ascunse cu `2>/dev/null`). Centrul a citit o copie veche toată ziua.
+- De acum: **niciodată `2>/dev/null` pe git**; `git pull --rebase` (pus implicit), iar după fiecare push verifică `git status -sb` = fără „ahead”. Butoanele strigă „PULL/PUSH EȘUAT”.
+
 ## Butoane și șabloane (folosește-le, nu rescrie)
 - `centru/unelte/`: `stare` · `nota coada|decizie|urgenta "text"` · `candidat <tag>` · `verifica-stick <tag>` · `coada <candidat>`. Textele de trezire: `centru/SABLOANE.md`.
 - Regula lui Adrian (22 dec 18:16): ce se repetă a treia oară devine buton sau șablon.

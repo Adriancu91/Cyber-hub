@@ -1,6 +1,6 @@
 #!/bin/bash
 # Butonul „notă”: nota coada|decizie|urgenta "text"  → rând cu ora României, commit, push.
-H=/home/claude/cyber-hub; cd "$H" && git pull -q 2>/dev/null
+H=/home/claude/cyber-hub; cd "$H" && git pull -q --rebase || { echo "!!! PULL EȘUAT — hub-ul local e vechi, NU te baza pe ce urmează"; }
 T=$(TZ=Europe/Bucharest date +"%Y-%m-%d %H:%M")
 case "$1" in
   coada)   printf -- '- %s · centru · %s\n' "$T" "$2" >> placa/COADA.md ;;
@@ -8,4 +8,4 @@ case "$1" in
   urgenta) N=$(grep -c '^- [0-9]' live/urgenta.md); N=$((N+1)); printf -- '- %s · nou · reporneste · %s\n' "$N" "$2" >> live/urgenta.md; echo "urgenta rândul $N" ;;
   *) echo "folosire: nota coada|decizie|urgenta \"text\""; exit 1 ;;
 esac
-git add -A && git commit -qm "centru: $1 — $(echo "$2" | cut -c1-60)" && git push -q 2>/dev/null && echo "scris + împins ($1, $T)"
+git add -A && git commit -qm "centru: $1 — $(echo "$2" | cut -c1-60)" && git push -q || { echo "!!! PUSH EȘUAT — rândul NU a ajuns în hub"; exit 9; }; echo "scris + împins ($1, $T)"
