@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-22 18:45 (ora României) · **de:** sesiunea Laborator TUF — C-207 etapa 1: Dispecerul gata în cod, probat 28 / 28; aștept „da” pentru repornirea releului.
+**Actualizat:** 2026-12-22 19:50 (ora României) · **de:** sesiunea Laborator TUF — C-207 etapa 1 pornită: releul repornit cu --dispecer (19:46, cu „da”-ul lui Adrian).
 
 ## Acum
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
@@ -8,7 +8,7 @@
 - **E-mailul** e unit în `main` complet (până la agrafa din listă, P6-TUF-115 + P6-547); **oprit până după mutare** (C-203).
 - **Telecomanda MERGE pe TUF** (16 dec 11:29): Funnel PORNIT, un singur port (al OS-ului); pagina de telefon doar în tailnet.
   Oprire: `sudo tailscale funnel --https=443 off` (README releu).
-- **C-207 etapa 1 (Dispecerul, doar citire) gata în cod** (`5e2700a`, `laborator-tuf/dispecer/`): `stare.py` (sesiuni, placa, rezultate, TUF, alarme, jurnalul zilei, fișe `context`), ~1 s, fără Claude.
+- **C-207 etapa 1 (Dispecerul, doar citire) pornită pe TUF (22 dec 19:46)** (`5e2700a`, `laborator-tuf/dispecer/`): `stare.py` (sesiuni, placa, rezultate, TUF, alarme, jurnalul zilei, fișe `context`), ~1 s, fără Claude.
   Unealta MCP `/dispecer` (`stare`, `context`) pentru centru, cu OAuth-ul punții, tokenul legat de adresă; pagina lui Adrian doar în tailnet. `proba-dispecer` **28 / 28**.
   Pornește cu releul repornit cu `--dispecer` (aștept „da”-ul lui Adrian). „Cheamă centrul” nu poate trezi o conversație claude.ai: butonul o spune.
 - **C-207 etapa 0 (Dispecerul), proba de trezire, 22 dec 18:29:** TUF: Claude Code 2.1.334 (aplicația desktop), lista agenților merge: vede „Kronos” de pe workstation prin Remote Control.
