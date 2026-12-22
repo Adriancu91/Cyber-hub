@@ -1,1 +1,1 @@
-liber · terminat 2026-12-22 19:00 · următorul pas: proba P6-577 pe stick; apoi C-206 p. 2 (repornire / oprire prin punte); CI 806
+ocupat · început 2026-12-22 20:38 · sarcina: C-206 p. 2 (repornire / oprire prin punte, P6-578) · estimat gata: 22:20
