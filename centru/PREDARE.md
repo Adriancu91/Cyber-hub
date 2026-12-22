@@ -1,6 +1,6 @@
 # Fișa centrului (predare) — o pagină, citită PRIMA după orice pierdere de context
 
-**Actualizat:** 2026-12-22 22:58 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
+**Actualizat:** 2026-12-22 23:25 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 ## Cine și cum
 - Adrian: nu programează; **scrie doar centrului, doar în română**; rapoarte doar pentru câștiguri / întrebări. Ordinele către sesiuni merg prin hub (`COMENZI.md`, `placa/COADA.md`), aprobările lui în `DECIZII.md`.
@@ -15,8 +15,12 @@
 - **C-206 (control întreg prin punte):** p.1 (puntea automată) gata în cod, `cand-801a` (b664d63), cerere de probă: o pornire de pe stick fără listă nouă. p.2 în lucru la sesiunea OS.
 - **C-207 (Dispecerul):** etapa 0 trecută (TUF → Kronos, trezit în < 1 min); etapa 1 pornită pe TUF 19:46. Centrul are nevoie de un **conector nou `/dispecer`** în claude.ai (îl leagă Adrian; adresa de la Laborator). **Conectorul de citire e legat (22:47): `stare`, `context`.** Etapa 2 aprobată 22:54 → C-208. Etapele 3–5 neaprobate.
 
+- **C-209 (lucru în paralel, DA 22 dec 23:18):** Cyber-GPU trece din 2 în 2 ore (sarcina programată schimbată 23:21) și pregătește modelul mai mare în simulare; e-mailul în OS reluat (laborator + OS, după C-208 / C-206); agentul nou **`examene`** are regulile și coada în `examene/`, dar **sarcina lui programată NU e creată** (modul automat a oprit crearea la 23:21 — o aprobă Adrian); suita office: de propus lui Adrian cum o reluăm (e în afara hub-ului, pe ThinkPad).
+- **Studiile centrului pe Fable (C-209), în `studiu/`, câte unul pe trezire, fără mesaje noaptea:** (1) siguranța releului și a punții (cod: `laborator-tuf/releu/`, puntea din repo-ul OS); (2) harta de creștere a lui Kronos, cu praguri scrise dinainte; (3) cât mai scoatem din placa de azi (model pe 8 GB, viteză față de 46.016 simboluri/s, rețete). Niciunul început la 22 dec 23:25.
+- **Fără upgrade de hardware** deocamdată (Adrian, 22 dec 23:17; principiul 4).
+
 ## Așteaptă de la Adrian
-- Nimic urgent. Deschise, la alegerea lui: cele 3 sesiuni noi în cloud (lucru în paralel); „Always allow” la uneltele punții.
+- **„Da” pentru crearea sarcinii programate a agentului `examene`** (blocată de modul automat). Suita office: cum o reluăm. „Always allow” la uneltele punții (la alegerea lui).
 
 ## Datoriile centrului (`REGULI.md` §3 — recitește tabelul după orice pierdere de context)
 - Fișierele centrului și limitele lor: `ACUM.md` (40 de rânduri, un rând pe proiect + ce așteaptă Adrian) · `DECIZII.md` (sus „În vigoare acum”, 45 de rânduri; decizia nouă jos, cu „înlocuiește”) · `COMENZI.md` (doar comenzi deschise, 15 rânduri fiecare; notele vechi → arhivă) · `placa/COADA.md` (80 de rânduri) · `PLAN-OS.md`, `RESURSE.md`, `REGULI.md`, `PROIECTE.md`.
