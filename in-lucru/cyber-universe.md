@@ -1,1 +1,1 @@
-liber · terminat 2026-12-22 16:55 · următorul pas: CI 805 (P6-576 + P6-575); rezultatul listei P6-572 (cand-795b sau os-801); numele șirului amestecat de la Kronos
+ocupat · început 2026-12-22 18:40 · sarcina: C-206 pasul 1 (puntea pornește singură odată cu OS-ul) · estimat gata: 20:30
