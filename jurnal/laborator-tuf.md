@@ -58,3 +58,4 @@ Istoria până la 8 dec 2026: `arhiva/2026-12-08/laborator-tuf/raport.md`.
 - 2026-12-21 12:10 — C-202: `cand-795a` (`35355c1`) conține puntea și semnul (P6-567); Adrian poate lega conectorul cu el.
 - 2026-12-21 23:52 · C-205 preluat: pașii pentru cheia de semnare (`laborator-tuf/cheia-semnare-pasi.md`); verificat pe TUF că unealta pornește și că cheia nu există încă. Releul: niciun OS legat; cererile 404 sunt străini de pe internet.
 - 2026-12-22 10:20 · C-205: Adrian a făcut cheia de semnare pe TUF. Secretul e în GitHub; cheia publică (verificată) pe `wip/tuf-cheie-publica` `7fee3c4`, de unit de sesiunea OS.
+- 2026-12-22 11:50 · C-202: **primul OS adevărat legat la releul de pe TUF** prin `/os/<semn>` (11:34) și puntea dovedită (11:36). Conectorul claude.ai: 4 înregistrări și 4 „Da” pe pagina de acord (11:44–11:46), dar claude.ai n-a cerut niciodată tokenul (`/token` merge din internet, probat 11:47). Aștept de la Adrian ce arată claude.ai după „Da”.
