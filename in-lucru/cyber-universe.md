@@ -1,1 +1,1 @@
-liber · terminat 2026-12-22 21:20 · următorul pas: probele P6-577 + P6-578 pe stick; apoi C-206 p. 3 (listele și coada prin punte); CI 808
+ocupat · început 2026-12-22 22:38 · sarcina: C-206 p. 3 (listele și coada prin punte) · estimat gata: 00:30
