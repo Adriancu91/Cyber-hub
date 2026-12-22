@@ -12,7 +12,7 @@ Adus la zi: **22 dec 2026** (curățenia centrului; înainte: 8 dec). Data din p
 1. Totul de la zero, cel puțin 90 % propriu, modular, rapid pe hardware slab, în pași reversibili; niciun proiect nu modifică repo-ul altuia (principiile permanente).
 2. Kronos e un AI propriu, fără alt AI ca nucleu, profesor sau evaluator (22 oct 01:42). Claude stă lângă Kronos, nu în el (25 nov 09:55).
 3. Ordinea mare: **mutarea permanentă în OS întâi** (10 dec, C-197; 18 dec, C-203). După mutare **Kronos crește în OS**: conversația română, eventual model mai mare, apoi context → raționament → planificare → cod; rețetele și vitezele când învățarea încetinește (21 dec, C-205).
-4. „Versiunea 1” = hardware-ul de azi dus la maxim (23 nov 08:20). Hardware nou: decizia la jumătatea lui decembrie, cumpărarea pe 10–15 ian 2027 (23 nov 20:45).
+4. „Versiunea 1” = hardware-ul de azi dus la maxim (23 nov 08:20). **Deocamdată fără upgrade de hardware** (22 dec 23:17): cu cât scoatem mai mult din hardware-ul de azi, cu atât proiectul e mai valoros. Înlocuiește: „decizia la jumătatea lui decembrie, cumpărarea pe 10–15 ian 2027” (23 nov 20:45).
 
 **Cine hotărăște**
 5. Centrul aprobă singur ce se potrivește direcției (26 oct 17:45). Rămân la Adrian lucrurile din lista „da separat”, `REGULI.md` §7.
