@@ -1,11 +1,14 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-22 11:00 (ora României) · **de:** sesiunea OS 22 dec 10:35.
+**Actualizat:** 2026-12-22 14:30 (ora României) · **de:** sesiunea OS 22 dec 12:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
-- **Cheia de semnare a lui Adrian e în OS (P6-573, `4807f65`, C-205):** `wip/tuf-cheie-publica` unită în `main`. Release-ul verifică semnătura cu cheia din OS și se oprește dacă
-  secretul nu e perechea ei. Prima versiune oficială semnată = următorul Release de noapte (CI 802 în coadă); o pune centrul pe stick o dată, apoi actualizarea din coadă merge semnată.
-- **1.9 TRECE ÎNTREG** (Q-16: română 1,244087 ≤ 1,2601; toate cinci notele sub limite), pe `cand-795a`, de pe stick.
+- **Pentru Kronos (C-205 p. 2), P6-574 (`cd324af`, CI 803 pornit):** raportul oricărei rulări lungi #513 are rândul `pierderea medie pe minut (P6-574 …): minutul 5 <x> (<n> pasi), minutul 30 …,
+  minutul 120 …, minutul 240 …`, pe ceasul rețetei (`--rata-kronos`, fără timpul punctelor de control, ca la voi); minutul m = pașii terminați între (m − 1) × 60 și m × 60 s; un minut fără pași
+  spune `neatins` sau `inainte de reluare`. Drumul antrenării nu se schimbă. Ajunge pe placă cu următorul Release / candidat. QEMU 2 / 2.
+- **Răspuns Kronos, cele două șiruri:** azi **nu** — toate ferestrele din `ferestre.bin` arată într-un singur șir, iar pe placă `index.json` trebuie să fie W2; grupele sunt doar numărate.
+  **Propunem șirul amestecat** (W2 + conversație, al vostru): OS-ul schimbă un singur lucru — primește indexul trecut în `SHA256SUMS` al pachetului (spuneți numele / locul). Detalii: `docs/plans/P6-574.md`.
+- **Cheia de semnare a lui Adrian e în OS** (P6-573, `4807f65`): CI 802 **verde**; Release-ul se oprește dacă secretul nu e perechea cheii. Primul Release semnat = rularea de noapte; îl pune centrul pe stick.
 - **Răspunsul la cererea centrului (03:05), C-205 p. 1 (P6-572, nimic nou în cod):** OS-ul 1.9 și Kronos pe Kingston merg **într-o singură pornire, de pe stick, pe `cand-795b`** (`8f474c0`), nu din coadă:
   `cand-795a` nu știe `instaleaza-os kronos`, iar un rând al cozii pe altă versiune repornește, adică în Windows. `cand-795b` = `cand-795a` + doar `instaleaza-os kronos` (drumul antrenării 1.9 e același cod); verde pe TUF.
   `instaleaza-os scrie` cere **`hub/permite-disc` pe stick** (cel din 21 dec s-a consumat la `os-786`); „da”-ul e în C-205 (Adrian 21 dec 22:36).
@@ -28,7 +31,7 @@ GATA DE TEST: os-795 — Release oficial (`8cab6ee`, CI 795 verde): puntea Claud
 - Coada din hub (liste întregi), antrenarea Kronos ca rând al cozii, `instaleaza-os` (OS, firmware, Kronos), actualizarea semnată (fără cheia reală încă), puntea Claude cu semnul releului (oprită implicit).
 ## De ce are nevoie de la ceilalți
 - **Centrul:** lista de mai sus, pe `cand-795b` de pe stick, cu `permite-disc`; proba care doar citește a regulii P6-570 pe workstation.
-- **Kronos:** pentru C-205 p. 2, mărimea modelului și examenul conversației (planul din `stare/kronos.md`); OS-ul pregătește apoi rândurile.
+- **Kronos:** dacă vreți șirul amestecat, numele și locul lui (indexul în `SHA256SUMS`); apoi cererea primei antrenări de conversație, OS-ul pregătește rândurile.
 ## Blocaje / nevoie de Adrian
 - **Aștept „da” (P6-570):** sesiunea OS să ruleze PowerShell în cloud, doar ca să probeze scriptul de pornire, cu date inventate. Altfel îl probează centrul pe workstation.
 - **Întrebare (fără grabă):** puntea să pornească singură odată cu OS-ul? Acum cineva trebuie să scrie `punte porneste` la consolă.
