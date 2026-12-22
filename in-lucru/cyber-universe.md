@@ -1,1 +1,1 @@
-ocupat · început 2026-12-22 18:40 · sarcina: C-206 pasul 1 (puntea pornește singură odată cu OS-ul) · estimat gata: 20:30
+liber · terminat 2026-12-22 19:00 · următorul pas: proba P6-577 pe stick; apoi C-206 p. 2 (repornire / oprire prin punte); CI 806
