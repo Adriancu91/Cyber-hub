@@ -1,1 +1,1 @@
-liber · terminat 2026-12-22 23:16 · următorul pas: probele P6-577, P6-578, P6-580 pe stick (P6-580 cere cheia permite-punte-lista); apoi C-206 p. 6 (oprirea de urgență prin punte); CI 809
+ocupat · început 2026-12-23 00:40 · sarcina: răspunsurile centrului din placa/COADA.md 00:07 (K-C1 + întoarcerea fără punte), apoi C-206 p. 6 · estimat gata: 02:40
