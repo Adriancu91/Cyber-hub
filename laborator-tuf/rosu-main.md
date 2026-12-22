@@ -4,6 +4,12 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-22 21:10 · `e12476d` · picat:  terminal2  
+- `terminal2`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 16s; texte gasite 10 din 11; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 4s de procesor; incarcarea 7.6 pe 16 nuclee
+  - - lipseste textul: 'terminal#2:   istoric-terminal.txt  ('
+  - | [  13.440] INFO  proces: firul 20 a iesit cu codul 0
+
 ## 2026-12-20 08:02 · `5ab06b2` · picat:  notite  
 - `notite`:
 
