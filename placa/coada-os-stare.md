@@ -30,3 +30,4 @@ Q-14 · GATA 19:03 · NOTE KRONOS: romana 1.309995; examen_bpb 0.439786; cod 0.9
 Q-15 · PORNIT 19:24 · cand-795a; citit de OS-ul 35355c191fa6c61b6098 pornit de pe stick
 Q-15 · GATA 01:06 · antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 cu arena in VRAM: pierderea porneste de la ln V si ; REZULTAT: 6 rulate, 0 refuzate, 20510 s; teste p
 Q-16 · PORNIT 01:11 · cand-795a; citit de OS-ul 35355c191fa6c61b6098 pornit de pe stick
+Q-16 · GATA 02:53 · NOTE KRONOS: romana 1.244087; examen_bpb 0.414422; cod 0.873353; numere 0.484761; fabule 0.100134 (biti pe oct; REZULTAT: 1 rulate, 0 refuzate, 6135 s; teste pe
