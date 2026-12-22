@@ -457,12 +457,44 @@ for (const X of [win.HTMLStyleElement, win.HTMLLinkElement]) {
   idl(X, { name: X.name });
 }
 
-/** The object of a style sheet imported as a module (`with { type: 'css' }`). */
-S(win).api.sheetOf = (text, url) => {
+/** The CSS modules of this window: one sheet for each address. And the empty sheets of declarative shadow roots
+ *  that wait for one: address → [[root (state), sheet]]. */
+const cssModules = new Map(), cssWaiting = new Map();
+/** The object of a style sheet imported as a module (`with { type: 'css' }`): the same one for the same address. */
+function cssModule(text, url) {
+  const had = cssModules.get(url);
+  if (had) return had;
   const s = new CSSStyleSheet();
   // The addresses in it are relative to its own.
   s.replaceSync(wholeUrls(text, url));
+  if (cssModules.size < 4096) cssModules.set(url, s);
+  const w = cssWaiting.get(url);
+  if (w) {
+    cssWaiting.delete(url);
+    // (Only where the empty one still is: a script may have taken it away.)
+    for (const [root, empty] of w) if (root.adopted?.includes(empty)) { root.adopted.forEach((x, i) => { if (x === empty) root.adopted[i] = s; }); useSheets(root); }
+  }
   return s;
+}
+S(win).api.sheetOf = cssModule;
+/** `<template shadowrootadoptedstylesheets>`: the sheets named there, by the import map of this window; one that
+ *  has not come yet is an empty one, put in its place when it comes. */
+S(win).api.declaredSheets = (root, text, base) => {
+  const out = [];
+  for (const name of hTokens(text)) {
+    const url = hModuleUrl(win, name, base);
+    if (url === null) continue;
+    let s = cssModules.get(url);
+    if (!s && url.startsWith('data:')) { const d = readData(url); if (typeof d !== 'string' && d.mime?.essence === 'text/css') s = cssModule(utf8Text(new Uint8Array(d.data)), url); }
+    if (!s) {
+      s = new CSSStyleSheet();
+      const w = cssWaiting.get(url);
+      // (It is asked for once; whoever imports it later gets the same module.)
+      if (!w) { cssWaiting.set(url, [[root, s]]); import(url, { with: { type: 'css' } }).catch(() => {}); } else if (w.length < 1024) w.push([root, s]);
+    }
+    out.push(s);
+  }
+  return out;
 };
 
 // ---- `@import`: the sheets are brought here, with the rules of all requests, and the page engine gets one whole text

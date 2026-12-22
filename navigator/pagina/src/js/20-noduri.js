@@ -873,6 +873,7 @@ function cloneNode(s, doc, deep, fallback = null) {
     const r = S(s.shadow);
     const nr = attachShadow(copy, { mode: r.mode, clonable: true, serializable: r.serializable, delegatesFocus: r.delegatesFocus, slotAssignment: r.slotAssignment }, X.scopedUsed ? cloneRegistry(r, S(wrap(d)), fallback) : undefined, r.regKept);
     if (r.regKept && r.reg === null) fallback = null;
+    if (r.named !== undefined) declaredSheets(S(nr), r.named, S(wrap(d)));
     for (const c of hChildren(r.id)) if (!X.copying || !notCopied(c)) hInsert(S(nr).id, cloneNode(S(wrap(c)), d, true, fallback).id, null);
   }
   return copy;

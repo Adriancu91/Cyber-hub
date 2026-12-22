@@ -583,12 +583,24 @@ function declareShadow(id, filled = false) {
   const root = S(attachShadow(host, { mode, delegatesFocus: has('shadowrootdelegatesfocus'), slotAssignment: slots === 'manual' ? slots : 'named', clonable: has('shadowrootclonable'), serializable: has('shadowrootserializable') }, has('shadowrootcustomelementregistry') ? (useScoped(), null) : undefined, true));
   root.declarative = true;
   root.forInternals = true;
+  const named = hAttr(id, 'shadowrootadoptedstylesheets');
+  if (named !== null) declaredSheets(root, named, docState(host));
   hRemove(id);
   // (html.rs, `patch_for`: where the marks of `<template for>` are now.)
   hSetAttr(id, '', '', 'patch-root', `${root.id}`);
   if (content !== null) { moveInto(content, root); if (!filled) X.declared.push([content, root]); }
   return true;
 }
+/** `shadowrootadoptedstylesheets`: the root (state) takes the sheets named in `text`, as the document `d` (state) sees them. */
+function declaredSheets(root, text, d) {
+  root.named = text;
+  if (!d.view || S(d.view).dead) return;
+  const l = S(d.view).api.declaredSheets(root, text, baseUrl(d));
+  if (l.length === 0) return;
+  (root.adopted ??= []).push(...l);
+  useSheets(root);
+}
+const namedAttr = (t) => (t.named === undefined ? '' : ` shadowrootadoptedstylesheets="${t.named.replace(/&/g, '&amp;').replace(/\u00a0/g, '&nbsp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}"`);
 /** All of them in a tree that is complete. */
 function declareAll(id) {
   for (const t of hByTag(id, 'template', HTML, true)) {
@@ -609,7 +621,7 @@ function htmlWithShadows(s, options) {
       if (!r) continue;
       const t = S(r);
       if (!(all && t.serializable) && !given.includes(r)) continue;
-      list.push(x, t.id, `<template shadowrootmode="${t.mode}"${t.delegatesFocus ? ' shadowrootdelegatesfocus=""' : ''}${t.serializable ? ' shadowrootserializable=""' : ''}${t.slotAssignment === 'manual' ? ' shadowrootslotassignment="manual"' : ''}${t.clonable ? ' shadowrootclonable=""' : ''}${X.scopedUsed && otherRegistry(t) ? ' shadowrootcustomelementregistry=""' : ''}>`);
+      list.push(x, t.id, `<template shadowrootmode="${t.mode}"${t.delegatesFocus ? ' shadowrootdelegatesfocus=""' : ''}${t.serializable ? ' shadowrootserializable=""' : ''}${t.slotAssignment === 'manual' ? ' shadowrootslotassignment="manual"' : ''}${t.clonable ? ' shadowrootclonable=""' : ''}${X.scopedUsed && otherRegistry(t) ? ' shadowrootcustomelementregistry=""' : ''}${namedAttr(t)}>`);
       look(t.id);
     }
   };
@@ -1227,6 +1239,8 @@ reflect(HTMLTemplateElement, 'shadowRootDelegatesFocus? shadowRootClonable? shad
 member(HTMLTemplateElement, {
   get shadowRootMode() { const v = lower(hAttr(E(this).id, 'shadowrootmode') ?? ''); return v === 'open' || v === 'closed' ? v : ''; },
   set shadowRootMode(v) { changeAttr(E(this), null, null, 'shadowrootmode', str(v)); },
+  get shadowRootAdoptedStyleSheets() { return hAttr(E(this).id, 'shadowrootadoptedstylesheets') ?? ''; },
+  set shadowRootAdoptedStyleSheets(v) { changeAttr(E(this), null, null, 'shadowrootadoptedstylesheets', str(v)); },
   get shadowRootSlotAssignment() { return lower(hAttr(E(this).id, 'shadowrootslotassignment') ?? '') === 'manual' ? 'manual' : 'named'; },
   set shadowRootSlotAssignment(v) { changeAttr(E(this), null, null, 'shadowrootslotassignment', str(v)); },
 });

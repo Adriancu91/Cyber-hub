@@ -649,7 +649,13 @@ function preloadLink(s, d) {
   if (s.asked === k) return;
   s.asked = k;
   if (X.policed) r.nonce = nonceOf(s);
-  const e = askEarly(r), done = (x) => { if (s.asked === k) tell(earlyFine(r, x)); };
+  const e = askEarly(r), done = (x) => {
+    if (s.asked !== k) return;
+    const ok = earlyFine(r, x);
+    // A CSS module is made now: a declarative shadow root may name it (`shadowrootadoptedstylesheets`).
+    if (ok && r.module && r.dest === 'style' && d.view && !S(d.view).dead) S(d.view).api.sheetOf(utf8Text(x.bytes ?? new Uint8Array(0)), r.url);
+    tell(ok);
+  };
   if (e.x) addTimer(() => done(e.x), 0, false, []); else e.waiting.push(done);
 }
 /** The address of an `<image>` has changed: it is brought when the script is done with it, even for one that is not in the page. */

@@ -1,6 +1,7 @@
 // The window: timers, location, navigator, console, the hooks called by bridge.rs.
 
-function performanceNow(at = hNow()) { return at - startTime; }
+/** The time since the page began, coarsened to 5 µs (HR Time, "coarsen time"): no finer clock for timing attacks. */
+function performanceNow(at = hNow()) { return Math.floor((at - startTime) * 200) / 200; }
 
 class DOMRectReadOnly {
   constructor(x = 0, y = 0, width = 0, height = 0) { brand(this, { x: +x, y: +y, w: +width, h: +height }); }
@@ -646,7 +647,7 @@ oSetProto(win, Window.prototype);
 if (!frame?.worker) newRealm.fix(win, 2);
 brand(win, {
   listeners: null, self: win, event: undefined, dead: false, frame: frame?.element ?? null, tab: frame ? frame.tab ?? null : (X.tab = { tab: 0, frame: win, targetName: '', group: 0, opener: null }), worker: frame?.worker ?? null, parent: frame?.parent ?? null, ending: new Set(), registry: globalRegistry,
-  api: { elementClass,
+  api: { elementClass, typeError: (m) => new PlainTypeError(m),
     transfer: (...a) => newTransfer(...a), newDoc, newAttr, leavesFor: (n) => { void win.navigation; return S(win).nav?.leavesFor(n) ?? null; },
     state: pageState, report: (e, at) => reportException(e, win, at), Function, now: performanceNow, timing: (t) => addTiming(t), begins: (t, began, type) => pageBegins(t, began, type), came: (size, waits) => pageCame(size, waits), time: (name, at) => { if (at !== undefined) pageTimes()[name] = Math.max(0, at - startTime); else pageTime(name); },
     /** A script of the page, as text: where it comes from (else this page), its line there. */

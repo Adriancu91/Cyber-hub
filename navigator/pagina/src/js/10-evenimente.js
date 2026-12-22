@@ -621,19 +621,37 @@ const cleanUp = () => { if (--X.depth === 0 && checkpoint()) endFresh(); };
 const endFresh = () => { const l = X.freshTxs; if (l) { X.freshTxs = null; for (const f of l) f(); } };
 /** The window of a function's own realm: errors in it are reported there. */
 const homeOf = (f, other = win) => { if (typeof f !== 'function') return other; const w = newRealm.home(f); return branded(w) && S(w).api !== undefined ? w : other; };
+/** The same for a listener that is an object (`{ handleEvent }`): the realm of its `Object.prototype`. */
+function objectHome(o, other = win) {
+  if (typeof o === 'function') return homeOf(o, other);
+  try {
+    let p = o;
+    for (let i = 0; i < 64 && p !== null && (typeof p === 'object' || typeof p === 'function'); i++) {
+      const up = Reflect.getPrototypeOf(p);
+      if (up === null) { const c = Reflect.getOwnPropertyDescriptor(p, 'constructor')?.value; return typeof c === 'function' && p !== o ? homeOf(c, other) : other; }
+      p = up;
+    }
+  } catch { /* (a revoked proxy) */ }
+  return other;
+}
 /** `w` = the window of the target, when it is known. */
 function innerInvoke(e, event, list, state, inShadow, capture, w = windowOf(state)) {
   let found = false;
   const ws = w ? S(w) : null, before = ws?.event, { running } = X, top = X.depth === 0;
-  // Scripts of a page that is gone do not run.
-  if (ws !== null && ws.dead) return found;
+  // Scripts of a page that is gone do not run (DOM, "inner invoke": the target's document is not fully active), also once
+  // a listener has taken the page away.
+  const gone = () => (ws !== null && ws.dead) || (state.k !== undefined && !!docState(state).gone);
+  if (gone()) return found;
   const { type } = e;
   for (let i = 0, n = list.length; i < n; i++) {
     const l = list[i];
     if (l.type !== type || l.capture !== capture || l.removed) continue;
+    if (i > 0 && gone()) return found;
     found = true;
     if (l.once) removeListener(state, l);
-    if (ws) { X.running = w; ws.event = inShadow ? undefined : event; }
+    // (`window.event` is that of the realm of the listener's callback: DOM, "inner invoke".)
+    const fn = l.handler ? state.handlers?.[l.name]?.value : l.callback, gw = ws && fn !== null && (typeof fn === 'function' || typeof fn === 'object') ? objectHome(fn, w) : w, gs = ws ? S(gw) : null, was = gs?.event;
+    if (ws) { X.running = w; gs.event = inShadow ? undefined : event; }
     if (l.passive) e.passive = true;
     const at = top ? hWork(0) : 0, { callback } = l;
     if (at !== 0 && X.input !== null && e.view !== undefined) sawInput(e);
@@ -644,14 +662,15 @@ function innerInvoke(e, event, list, state, inShadow, capture, w = windowOf(stat
       else if (l.handler) l.handler(event, e);
       else {
         const f = l.callback.handleEvent;
-        if (typeof f !== 'function') throw new TypeError('handleEvent is not a function');
+        // (The error is one of the listener's realm.)
+        if (typeof f !== 'function') throw S(objectHome(l.callback, w ?? win)).api?.typeError?.('handleEvent is not a function') ?? new TypeError('handleEvent is not a function');
         rApply(f, l.callback, [event]);
       }
-    } catch (x) { X.listenerThrew = true; reportException(x, homeOf(l.handler ? state.handlers?.[l.name]?.value : l.callback, w ?? win)); }
+    } catch (x) { X.listenerThrew = true; reportException(x, objectHome(l.handler ? state.handlers?.[l.name]?.value : l.callback, w ?? win)); }
     if (top) cleanUp(); else X.depth--;
     if (at !== 0) left(at, 'event-listener', e.current, l.handler ? state.handlers?.[l.name]?.value : typeof l.callback === 'function' ? l.callback : l.callback.handleEvent, w ?? win, e.type);
     if (l.passive) e.passive = false;
-    if (ws) { ws.event = before; X.running = running; }
+    if (ws) { gs.event = was; X.running = running; }
     if (e.stopNow) return found;
   }
   return found;

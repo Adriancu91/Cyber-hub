@@ -570,6 +570,8 @@ function killWindow(w) {
   s.frameCount = 0;
   const d = S(s.api.document);
   d.view = null;
+  // (Not fully active any more: the listeners of its nodes do not run.)
+  d.gone = true;
   d.oldRegistry = s.registry;
   X.makers.delete(d.id);
   d.feed?.drop();
