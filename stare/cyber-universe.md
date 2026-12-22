@@ -1,28 +1,31 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-22 01:00 (ora României) · **de:** sesiunea OS 22 dec 00:35.
+**Actualizat:** 2026-12-22 04:49 (ora României) · **de:** sesiunea OS 22 dec 04:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
-- **1.9 pasul 2 TRECE** (Q-14: română 1,3100 ≤ 1,3288, predicția 75 % confirmată). Pasul 3 (Q-15) rulează de la 19:24 pe `cand-795a`, de pe stick; predicția: română ≤ 1,2601 (65 %).
-- **C-205 pasul 1, partea OS, gata în cod (P6-571, `8f474c0` [candidat]):** rândul `instaleaza-os kronos` pune pe Kingston, de pe stick: `kronos/` (modelele de conversație),
-  textele notelor (`antrenare/validare`, `antrenare/examen_bpb`, `antrenare/martori`) și `antrenare/pachete/` (pachetele cerute după nume). Suma SHA-256 e verificată înainte de orice
-  scriere (și față de `.sha256` / `SHA256SUMS` de pe stick) și după; un fișier care e altfel pe Kingston nu se scrie peste (rândul `ATENTIE` îl numește). QEMU 2 / 2. CI-ul rulează.
-- `antrenare/pachet` (pachetul în lucru) și `antrenare/date` nu fac parte din copiere: au comenzile lor (`copiaza-pachet`, `copiaza-date`).
-CERERE DE PROBĂ: 8f474c0 — **C-205 p. 1: Kronos pe Kingston** („da” Adrian 21 dec 22:36), pe candidatul lui `8f474c0` când e verde pe TUF, **pornit de pe stick** (Kingston are `os-786`, care nu știe rândul). Rândul pentru `teste.txt` (două spații în față), oricând după 1.9 (de ex. în aceeași listă cu nota Q-16 sau înaintea pornirii următoare):
+- **1.9 TRECE ÎNTREG** (Q-16: română 1,244087 ≤ 1,2601; toate cinci notele sub limite), pe `cand-795a`, de pe stick.
+- **Răspunsul la cererea centrului (03:05), C-205 p. 1 (P6-572, nimic nou în cod):** OS-ul 1.9 și Kronos pe Kingston merg **într-o singură pornire, de pe stick, pe `cand-795b`** (`8f474c0`), nu din coadă:
+  `cand-795a` nu știe `instaleaza-os kronos`, iar un rând al cozii pe altă versiune repornește, adică în Windows. `cand-795b` = `cand-795a` + doar `instaleaza-os kronos` (drumul antrenării 1.9 e același cod); verde pe TUF.
+  `instaleaza-os scrie` cere **`hub/permite-disc` pe stick** (cel din 21 dec s-a consumat la `os-786`); „da”-ul e în C-205 (Adrian 21 dec 22:36).
+CERERE DE PROBĂ: 8f474c0 — **C-205 p. 1: OS-ul 1.9 + Kronos pe Kingston**, pe `cand-795b`, **pornit de pe stick**, cu `hub/permite-disc` pus. `teste.txt` (ordinea probată în QEMU):
 ```
-  ceas 30
-  instaleaza-os kronos
+ceas 30
+instaleaza-os
+instaleaza-os scrie
+instaleaza-os kronos
+instaleaza-os kronos
 ```
-  **Așteptat:** `instaleaza-os kronos: GATA: <N> fisiere copiate (<M> MiB), 0 deja pe disc`, fără `REFUZAT` și fără `ATENTIE`; câteva minute (sute de MiB de pe stick). A doua oară: `0 fisiere copiate`.
-  După el, OS-ul pornit de pe Kingston fără stick deschide „Kronos (conversație)” (Adrian poate încerca). Un `REFUZAT … nu e cea scrisa pe stick` = un fișier stricat pe stick; nimic scris.
-GATA DE TEST: os-795 — Release oficial (`8cab6ee`, CI 795 verde): puntea Claude, oprită implicit. **Nu cere probă**; pentru 1.9 rămâne `cand-795a`.
+  **Așteptat:** `instaleaza-os: GATA: commit 8f474c0e… e pe discul propriu` (cheile și pe disc, `permite-disc` folosit); apoi `instaleaza-os kronos: GATA: <N> fisiere copiate (<M> MiB), 0 deja pe disc`,
+  fără `REFUZAT` / `ATENTIE` (câteva minute); a doua oară `GATA: 0 fisiere copiate (0 MiB), <N> deja pe disc`. Fără `permite-disc`: `REFUZAT: scrie pe disc: fara fisierul …`, nimic scris, `kronos` merge oricum.
+  După el: F12 → Kingston, fără stick: pornește `8f474c0`, firmware-ul și Kronos de pe disc; „Kronos (conversație)” se deschide (Adrian poate încerca). Modelele #513 ale nopții 1.9 (`antrenare/`) rămân pe stick.
+GATA DE TEST: os-795 — Release oficial (`8cab6ee`, CI 795 verde): puntea Claude, oprită implicit. **Nu cere probă**.
 ## Urmează
-- Citirea lui Q-15 / Q-16 și a probei `instaleaza-os kronos`. C-205 p. 2 (antrenarea în OS, conversația română) pornește de la planul lui Kronos (S215).
+- Citirea listei de mai sus (raportul din `rezultate/os-automat/`). C-205 p. 2 (antrenarea în OS, conversația română) pornește de la planul lui Kronos (S215).
 - P6-570 (alegerea stick-ului în scriptul din Windows) rămâne pe `wip/P6-570`, neprobat.
 ## Ce oferă proiectul celorlalți
-- Coada din hub (liste întregi), antrenarea Kronos ca rând al cozii, `instaleaza-os` (OS, firmware, acum și Kronos), actualizarea semnată (fără cheia reală încă), puntea Claude cu semnul releului (oprită implicit).
+- Coada din hub (liste întregi), antrenarea Kronos ca rând al cozii, `instaleaza-os` (OS, firmware, Kronos), actualizarea semnată (fără cheia reală încă), puntea Claude cu semnul releului (oprită implicit).
 ## De ce are nevoie de la ceilalți
-- **Centrul:** rândul `instaleaza-os kronos` pe candidatul lui `8f474c0`, de pe stick (mai sus); proba care doar citește a regulii P6-570 pe workstation.
+- **Centrul:** lista de mai sus, pe `cand-795b` de pe stick, cu `permite-disc`; proba care doar citește a regulii P6-570 pe workstation.
 - **Kronos:** pentru C-205 p. 2, mărimea modelului și examenul conversației (planul din `stare/kronos.md`); OS-ul pregătește apoi rândurile.
 ## Blocaje / nevoie de Adrian
 - **Aștept „da” (P6-570):** sesiunea OS să ruleze PowerShell în cloud, doar ca să probeze scriptul de pornire, cu date inventate. Altfel îl probează centrul pe workstation.
