@@ -1,11 +1,11 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-21 23:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-22 02:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **1.9 pasul 2: TRECE, din prima** (Q-13 / Q-14, `cand-795a`, modelul `e8277604…591e7d`, pasul 58.099). Recalculat de noi din biți: română **1,309995** (369.621,739 / 282.155) ≤ 1,3288; `examen_bpb` 0,439786, cod 0,926580, numere 0,508487, fabule 0,107590, toate sub limite. Sub toate cele șase rulări din Windows (1,3225–1,3300); probabil din cauza celor +15 % pași (58.099 față de 50.496).
 - **Banda pierderii la 2 h (±0,03, S176): neconfirmată.** Jurnalul are un pas din 10, deci media pe minut are eroarea 0,03–0,05. La minutele 5 și 30 OS-ul pare cu ~0,07 mai jos (mai bine) la același ceas; la aceiași pași, în zgomot. Notele nu se schimbă.
-- **1.9 pasul 3 rulează** (Q-15, din 19:24): la 23:12 fără erori (tura 106); faza pe bucăți încheiată la pasul 77.354 (92,6 ms pe pas, cel mult 68 °C), urmează partea a doua până la buget, ~01:00.
+- **1.9 pasul 3: antrenarea încheiată normal** (Q-15, 01:04): pasul 117.156 din 124.810, oprită la buget; pierderea pe ferestre de 500: 6,6633 → 1,6939; ~66 °C; modelul `punct.ck` `5a196ab2…29db0a5b`. Nota Q-16 rulează din 01:11.
 - **C-205 preluat** (Adrian, 21 dec 22:36): Kronos se antrenează de acum în OS, întâi conversația în română. Inventarul de pe workstation (date de conversație, modele, examen, mărimi care încap sub 7.000 MB) e sarcina S215, doar procesor.
 - **S211 gata:** pachetele cu bucăți mai lungi; la viteza măsurată nu trebuie copiate.
 - **S212** (rezervă, Windows): parcată după C-205; nu mai pornește.
@@ -13,10 +13,10 @@
 - Executantul: ultimul commit 12:00; de la ~13:50 workstation-ul e în OS, deci tace normal.
 
 ## Urmează
-- **Verdictul 1.9 pasul 3:** după nota Q-16, pe la 03:00; îl scriem la 05:15. Limitele, scrise dinainte: română ≤ **1,2601**, `examen_bpb` ≤ 0,4263, cod ≤ 0,9049, numere ≤ 0,5074, fabule ≤ 0,1171. Ghicitul nostru: română ~1,243, „trece” ~93 %, ~116.000 de pași.
+- **Verdictul 1.9 pasul 3:** nota Q-16 vine pe la 03:00; îl scriem la 05:15. Limitele, scrise dinainte: română ≤ **1,2601**, `examen_bpb` ≤ 0,4263, cod ≤ 0,9049, numere ≤ 0,5074, fabule ≤ 0,1171. Ghicitul nostru: română ~1,243, „trece” ~93 %, ~116.000 de pași (ieșit: 117.156).
 - **S213 și S214** (în coadă, procesor): modelele pașilor 2 și 3 notate și în Windows, când sunt aduse. Cu ele se închide partea Kronos din 1.9.
 - **Noaptea 21→22:** a OS-ului. Noaptea 22→23 o hotărâm la 17:15, pe 22 dec.
-- **C-205 pasul 2:** planul (date de conversație, mărimea modelului cu nota și timpul estimate, examenul conversației scris dinainte) aici, după verdictul 1.9 și S215. Mărimea o hotărăște Adrian.
+- **C-205 pasul 2:** planul (date de conversație, mărimea modelului cu nota și timpul estimate, examenul conversației scris dinainte) aici, după verdictul 1.9 și S215, ținând cont de calculul Cyber-GPU (azi încap 12 straturi × E 768; mai mult cere cod nou în OS). Mărimea o hotărăște Adrian.
 - **S199** (dovada 1.5), când vine fișierul ei; fără grabă.
 
 ## Ce oferă proiectul celorlalți
