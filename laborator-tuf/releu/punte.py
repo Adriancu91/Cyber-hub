@@ -252,6 +252,8 @@ class OAuth:
         self.resources = {self.mcp: "Cyber Universe OS (puntea)"}
         if dispatcher:  # C-207: the Dispatcher's read-only tools, same authorization server
             self.resources[self.public + "/dispecer"] = "Dispecerul proiectului (doar citire)"
+            # C-208: the commands are a separate resource, so a read token can never send a message
+            self.resources[self.public + "/dispecer-comenzi"] = "Dispecerul (comenzi)"
         self.consent_url = consent_url
         self.redirects = set(redirects)
         self.path = state_path
@@ -384,8 +386,13 @@ class OAuth:
                              "scope": q.get("scope", ""), "resource": resource, "exp": now + ASK_LIFE}
         name = html.escape(client["name"] or "(fara nume)")
         where = html.escape(urllib.parse.urlsplit(redirect).netloc)
-        what = ("<b>puntea OS-ului</b> (uneltele din OS: citire, scriere doar sub <code>/disk/punte</code>)" if resource == self.mcp
-                else f"<b>{html.escape(self.resources[resource])}</b> (starea proiectului; nu scrie nimic)")
+        if resource == self.mcp:
+            what = "<b>puntea OS-ului</b> (uneltele din OS: citire, scriere doar sub <code>/disk/punte</code>)"
+        elif resource.endswith("/dispecer-comenzi"):
+            what = (f"<b>{html.escape(self.resources[resource])}</b> (scrie mesaje în <code>posta/</code> din hub și trezește "
+                    "sesiunile; doar pentru centru; nu schimbă cod și nu aprobă nimic)")
+        else:
+            what = f"<b>{html.escape(self.resources[resource])}</b> (starea proiectului; nu scrie nimic)"
         body = (f"<p>Un client cere acces la {what}.</p><p>Clientul: <b>{name}</b><br>Se intoarce la: <b>{where}</b></p>"
                 f"<p>Dati „Da” doar daca tocmai ati legat conectorul in claude.ai.</p>"
                 f"<form method=post action=\"/authorize\"><input type=hidden name=cerere value=\"{ask_id}\">"
@@ -494,7 +501,9 @@ class Bridge:
 
     PUBLIC = ("/punte", "/mcp", "/token", "/register", "/.well-known/oauth-protected-resource",
               "/.well-known/oauth-protected-resource/mcp", "/.well-known/oauth-authorization-server",
-              "/dispecer", "/.well-known/oauth-protected-resource/dispecer")
+              "/dispecer", "/.well-known/oauth-protected-resource/dispecer",
+              "/dispecer-comenzi", "/.well-known/oauth-protected-resource/dispecer-comenzi")
+    DISPATCH = {"/dispecer": ("dispecer", "answer"), "/dispecer-comenzi": ("dispecer-comenzi", "answer_commands")}
 
     # ---- the public port (Funnel) -----------------------------------------------------------------------------
 
@@ -518,18 +527,22 @@ class Bridge:
             return await self.on_mcp(reader, writer, method, head)
         if self.dispatcher is None:
             return await send(writer, response("404 Not Found"))
-        if path == "/.well-known/oauth-protected-resource/dispecer":
-            return await send(writer, response("200 OK", self.oauth.resource_metadata(self.oauth.public + "/dispecer")))
-        if path == "/dispecer":
-            return await self.on_dispatcher(reader, writer, method, head)
+        prefix = "/.well-known/oauth-protected-resource"
+        if path.startswith(prefix + "/") and path[len(prefix):] in self.DISPATCH:
+            return await send(writer, response("200 OK", self.oauth.resource_metadata(self.oauth.public + path[len(prefix):])))
+        if path in self.DISPATCH:
+            return await self.on_dispatcher(reader, writer, method, head, path)
+        return await send(writer, response("404 Not Found"))
 
-    async def on_dispatcher(self, reader, writer, method, head):
-        """C-207: the Dispatcher's read-only tools, answered here on TUF (nothing goes to the OS)."""
+    async def on_dispatcher(self, reader, writer, method, head, path="/dispecer"):
+        """C-207 / C-208: the Dispatcher, answered here on TUF (nothing goes to the OS). `/dispecer` only reads;
+        `/dispecer-comenzi` writes only to posta/ in the hub, behind its own token."""
         t0 = time.monotonic()
-        resource = self.oauth.public + "/dispecer"
+        name, fn = self.DISPATCH[path]
+        resource = self.oauth.public + path
         client, error = self.oauth.check(head, resource)
         if client is None:
-            self.log("dispecer: fara token bun: 401")
+            self.log(f"{name}: fara token bun: 401")
             return await send(writer, response("401 Unauthorized", {"error": error or "invalid_request"},
                                                extra=(self.oauth.challenge(error, resource),)))
         if method != "POST":
@@ -537,9 +550,9 @@ class Bridge:
         body = await read_body(reader, head, 64 * 1024)
         if body is None:
             return await send(writer, response("413 Payload Too Large"))
-        status, out = await self.dispatcher.answer(head, body)
+        status, out = await getattr(self.dispatcher, fn)(head, body)
         what = head.get("mcp-name", "")[:40] or head.get("mcp-method", "")[:40] or "?"
-        self.log(f"dispecer: {what}: {status}, {time.monotonic() - t0:.1f} s")
+        self.log(f"{name}: {what}: {status}, {time.monotonic() - t0:.1f} s")
         return await send(writer, response(STATUS.get(status, f"{status} Raspuns"), out if out is not None else b""))
 
     async def on_mcp(self, reader, writer, method, head):

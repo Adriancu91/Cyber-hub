@@ -1,15 +1,16 @@
 """Adrian's Dispatcher page (C-207 stage 1): only in the tailnet, served by the relay on the phone port at /dispecer.
 
-Every button is a plain link (GET), and every view only reads: none writes to a session or starts anything on the
-board. The text comes from `stare.py`, the same as the centre's `stare` tool, so both always say the same thing."""
+Every button is a plain link (GET), and every view only reads: none writes to a session, sends a message (C-208: only
+the centre sends, through its own connector) or starts anything on the board. The text comes from `stare.py`, the same as the centre's `stare` tool, so both always say the same thing."""
 import html
+import time
 import urllib.parse
 
 from mcp_dispecer import CATEGORIES, run_state
 
-VIEWS = [("stare", "Stare", []), ("placa", "Placa", ["placa"]), ("rezultate", "Rezultate", ["rezultate"]),
-         ("jurnal", "Jurnalul zilei", ["jurnal"]), ("alarme", "Alarme", ["alarme"]), ("context", "Context", None),
-         ("centrul", "Cheamă centrul", None)]
+VIEWS = [("stare", "Stare", []), ("nou", "Ce e nou (3 h)", "nou"), ("placa", "Placa", ["placa"]), ("rezultate", "Rezultate", ["rezultate"]),
+         ("jurnal", "Jurnalul zilei", ["jurnal"]), ("alarme", "Alarme", ["alarme"]), ("sanatate", "Sănătate", ["sanatate"]),
+         ("posta", "Poșta", ["posta"]), ("context", "Context", None), ("centrul", "Cheamă centrul", None)]
 CALL_CENTRE = ("Încă nu se poate din pagină. Centrul e o conversație în claude.ai: un program de pe TUF nu are cum s-o "
                "trezească (doar sesiunile Claude Code se pot trezi cu un mesaj; proba din etapa 0 a mers spre Kronos).\n\n"
                "Până atunci: scrie-i centrului în claude.ai „Adrian cere starea”. Centrul are unealta `stare` a Dispecerului "
@@ -34,6 +35,9 @@ async def render(query, runner=run_state):
             body = text or err
         else:
             body = "Alege o categorie de mai sus."
+    elif view == "nou":  # the last 3 hours; never moves the centre's own `ce-e-nou` mark
+        text, err = await runner(["ce-e-nou", f"{time.time() - 3 * 3600:.0f}"])
+        body = text or err
     else:
         args = next(v[2] for v in VIEWS if v[0] == view)
         text, err = await runner(args)

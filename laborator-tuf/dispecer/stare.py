@@ -9,6 +9,8 @@ and on TUF: the relay journal, the CI loop, the board-candidate log, the disk an
   stare.py context <category>  one sheet (C-207, the "Context" section): kronos, os, cyber-gpu, navigator, placa,
                                puntea, dispecer, laborator, reguli, aprobari
   stare.py jurnal | alarme | placa | rezultate     one part only
+  C-208:  ce-e-nou <epoch> · cauta <text> · fisier <path> [N-M] · sanatate · verdict Q-N <threshold> [field] · posta [box]
+          and the sheets centru, adrian, invatare, siguranta
 
 Clean-room, written for this project; the idea of one status page over many workers is generic (any CI dashboard)."""
 import json
@@ -55,7 +57,18 @@ CONTEXT = {
     "dispecer": {"sesiune": None, "cuvinte": ["dispecer", "C-207"]},
     "reguli": {"sesiune": None, "cuvinte": ["regul"]},
     "aprobari": {"sesiune": None, "cuvinte": ["DA", "„da”", "aprob"]},
+    # C-208: whole files or tables, not keyword sheets
+    "centru": {"fisier": "centru/PREDARE.md"},
+    "adrian": {"fisier": "ACUM.md"},
+    "invatare": {"tabel": "note"},
+    "siguranta": {"fisier": "REGULI.md", "sectiune": "7."},
 }
+# The hub's size limits (REGULI.md §3), checked by `sanatate`: path -> (lines, what is counted).
+LIMITS = [("REGULI.md", 130, None), ("DECIZII.md", 45, "În vigoare acum"), ("RESURSE.md", 60, None), ("ACUM.md", 40, None),
+          ("PLAN-OS.md", 160, None), ("placa/COADA.md", 80, None), ("laborator-tuf/COADA-UNELTE.md", 100, None),
+          ("centru/PREDARE.md", 70, None)]
+POSTA_IDS = ["centru", "cyber-universe", "kronos", "kronos-exec", "navigator", "cyber-gpu", "laborator-tuf", "grup"]
+NOTE_RE = re.compile(r"^\+?(Q-\d+) · GATA (\d\d:\d\d) · NOTE KRONOS: (.*?) \(")
 
 
 def run(*cmd, cwd=None, timeout=30):
@@ -360,6 +373,8 @@ def context(category):
         return {"eroare": f"categorie necunoscută; sunt: {', '.join(CONTEXT)}"}
     fetch()
     now = time.time()
+    if "fisier" in c or "tabel" in c:
+        return whole_sheet(category, c, now)
     rows = commits(days=14)
     s = next((x for x in SESSIONS if x["id"] == c["sesiune"]), None)
     sheet = {"categorie": category, "scris": datetime.fromtimestamp(now).strftime("%Y-%m-%d %H:%M"),
@@ -381,6 +396,244 @@ def context(category):
     mine = [x for x in rows if (s and owner(x) == s["id"]) or (not s and any(w.lower() in x["titlu"].lower() for w in c["cuvinte"]))]
     sheet["ultimii_pasi"] = [f"{hhmm(x['t'])} · {x['titlu'][:140]}" for x in mine if not any(n in x["titlu"] for n in NOISE)][:5]
     return sheet
+
+
+def whole_sheet(category, c, now):
+    """C-208 categories: one hub file (or one of its sections) as it is, or the table of all Kronos notes."""
+    sheet = {"categorie": category, "scris": datetime.fromtimestamp(now).strftime("%Y-%m-%d %H:%M")}
+    if "tabel" in c:
+        sheet["sursa"] = "hub origin/main, istoria lui placa/coada-os-stare.md (notele date de OS-ul de pe placă)"
+        sheet["text"] = notes_table()
+        return sheet
+    body = show(c["fisier"])
+    if c.get("sectiune"):
+        lines, inside = [], False
+        for line in body.splitlines():
+            if line.startswith("## "):
+                inside = line[3:].strip().startswith(c["sectiune"])
+            if inside:
+                lines.append(line)
+        body = "\n".join(lines)
+    t = git("log", "-1", "--format=%at", REF, "--", c["fisier"]).strip()
+    sheet["sursa"] = f"hub origin/main:{c['fisier']}" + (f", schimbat ultima oară {hhmm(int(t))}" if t.isdigit() else "")
+    if t.isdigit() and now - int(t) > 48 * 3600:
+        sheet["sursa"] += "  [VECHI: peste 48 h]"
+    sheet["text"] = body.strip()[:20000] or "(fișierul lipsește)"
+    return sheet
+
+
+def notes_table():
+    """Every Kronos note the OS on the board has written, oldest first (one row per Q-N), from the file's history."""
+    out = git("log", "--reverse", "-p", "--format=@%at", REF, "--", "placa/coada-os-stare.md")
+    seen, rows, when = set(), [], None
+    for line in out.splitlines():
+        if line.startswith("@") and line[1:].isdigit():
+            when = int(line[1:])
+            continue
+        m = NOTE_RE.match(line)
+        if m and m.group(1) not in seen:
+            seen.add(m.group(1))
+            notes = dict(re.findall(r"(\w+) (\d+\.\d+)", m.group(3)))
+            rows.append((when, m.group(1), notes))
+    if not rows:
+        return "Nicio notă Kronos scrisă încă de OS-ul de pe placă."
+    keys = []
+    for _, _, n in rows:
+        keys += [k for k in n if k not in keys]
+    head = "| când | proba | " + " | ".join(keys) + " | română față de rândul de sus |"
+    lines = [head, "|" + "---|" * (len(keys) + 3)]
+    prev = None
+    for when, q, n in rows:
+        ro = float(n["romana"]) if "romana" in n else None
+        delta = f"{ro - prev:+.6f}" if ro is not None and prev is not None else ""
+        prev = ro if ro is not None else prev
+        lines.append(f"| {hhmm(when) if when else '?'} | {q} | " + " | ".join(n.get(k, "") for k in keys) + f" | {delta} |")
+    lines.append("")
+    lines.append("Biți pe octet: mai mic = mai bine. Notele din Windows (înainte de mutare) stau în repo-ul Kronos, nu în hub.")
+    return "\n".join(lines)
+
+
+# ---- C-208: the new read tools ------------------------------------------------------------------------------
+
+def since_text(since, now=None):
+    """`ce-e-nou`: only what changed in the hub since `since` (epoch), in a few lines; 'nimic nou' in one line."""
+    fresh = fetch()
+    now = now or time.time()
+    rows = [c for c in commits(days=max(1, int((now - since) // 86400) + 1)) if c["t"] > since]
+    head = f"CE E NOU de la {hhmm(since)} până la {hhmm(now)}" + ("" if fresh else " (hub NEÎMPROSPĂTAT: git fetch a eșuat)")
+    groups = {}
+    auto = 0
+    for c in reversed(rows):
+        who = owner(c) or ("dispecer" if c["autor"] == "Dispecerul" else "altii")
+        if who == "os-masina" or any(n in c["titlu"] for n in NOISE):
+            auto += 1
+            continue
+        groups.setdefault(who, []).append(f"{datetime.fromtimestamp(c['t']).strftime('%H:%M')} {c['titlu'][:150]}")
+    t = tuf()
+    st_alarms = alarms(sessions(commits(), now), t, board(commits(), now, t["releu"]), now)
+    mail = [m for m in mailbox() if m["t"] and m["t"] > since]
+    if not groups and not mail:
+        extra = [f"{auto} rapoarte automate"] if auto else []
+        extra += [f"alarme: {'; '.join(st_alarms)}"] if st_alarms else []
+        return f"nimic nou de la {hhmm(since)}" + (f" ({' · '.join(extra)})" if extra else "") + "\n"
+    out = [head]
+    for who, items in groups.items():
+        out += ["", f"{who}:"] + [f"- {x}" for x in items[-12:]]
+    if mail:
+        out += ["", "Poșta:"] + [f"- {m['rand'][2:200]}" for m in mail[-10:]]
+    if auto:
+        out += ["", f"Rapoarte automate: {auto}"]
+    out += ["", "Alarme acum:"] + ([f"- {a}" for a in st_alarms] or ["- niciuna"])
+    return "\n".join(out) + "\n"
+
+
+def search(words, limit=40):
+    """`cauta`: plain text (not a pattern), any case, in origin/main; the archive and history last."""
+    words = words.strip()
+    if not 3 <= len(words) <= 200:
+        return "textul de căutat: între 3 și 200 de caractere\n"
+    fetch()
+    out = git("grep", "-n", "-i", "-F", "-I", "-e", words, REF, "--")
+    hits = []
+    for line in out.splitlines():
+        line = line[len(REF) + 1:] if line.startswith(REF + ":") else line
+        hits.append(line)
+    old = ("arhiva/", "rezumate/", "studiu/", "sedinta/", "prezentari/")
+    hits.sort(key=lambda h: h.startswith(old))
+    if not hits:
+        return f"„{words}”: nimic în hub\n"
+    shown = [h[:240] for h in hits[:limit]]
+    more = f"\n… încă {len(hits) - limit} rânduri; caută mai precis" if len(hits) > limit else ""
+    return f"„{words}”: {len(hits)} rânduri\n" + "\n".join(shown) + more + "\n"
+
+
+SAFE_PATH = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9._/ -]{0,200}$")
+
+
+def read_file(path, lines=None, max_lines=300):
+    """`fisier`: one hub file from origin/main, numbered, at most 300 lines a call."""
+    path = path.strip()
+    if not SAFE_PATH.match(path) or ".." in path.split("/") or path.endswith("/"):
+        return "cale nepermisă (doar un fișier din hub, fără „..”)\n"
+    fetch()
+    if not git("cat-file", "-t", f"{REF}:{path}").strip() == "blob":
+        return f"{path}: nu e un fișier în hub\n"
+    body = show(path)
+    if "\x00" in body[:4096]:
+        return f"{path}: fișier binar, nu se arată\n"
+    all_lines = body.splitlines()
+    a, b = 1, min(len(all_lines), max_lines)
+    if lines:
+        m = re.match(r"^(\d+)(?:-(\d+))?$", lines.strip())
+        if not m:
+            return "rânduri: „N” sau „N-M”\n"
+        a = max(1, int(m.group(1)))
+        b = int(m.group(2)) if m.group(2) else a + max_lines - 1
+        b = min(b, a + max_lines - 1, len(all_lines))
+    out = [f"{path} · rândurile {a}-{b} din {len(all_lines)}"]
+    out += [f"{i:5}  {all_lines[i - 1][:400]}" for i in range(a, b + 1)]
+    if b < len(all_lines):
+        out.append(f"… urmează: rânduri {b + 1}-{min(b + max_lines, len(all_lines))}")
+    return "\n".join(out) + "\n"
+
+
+def health():
+    """`sanatate`: what has gone over a limit or gone quiet (REGULI.md §3, the schedules), and TUF."""
+    fetch()
+    now = time.time()
+    out = []
+    for path, limit, sec in LIMITS:
+        n = len(section(path, sec)) if sec else len(show(path).splitlines())
+        if n > limit:
+            out.append(f"{path}{' (' + sec + ')' if sec else ''}: {n} rânduri, limita {limit}")
+    for s in SESSIONS:
+        if s.get("stare"):
+            n = len(show(s["stare"]).splitlines())
+            if n > 40:
+                out.append(f"{s['stare']}: {n} rânduri, limita 40")
+    text = show("COMENZI.md")
+    for block in re.split(r"\n(?=### C-)", text):
+        if block.startswith("### C-"):
+            n = len([l for l in block.splitlines() if l.strip()])
+            if n > 15:
+                out.append(f"COMENZI.md {block.split()[1]}: {n} rânduri, limita 15")
+    rows = commits()
+    sess = sessions(rows, now)
+    t = tuf()
+    for s in sess:
+        st_path = next((x.get("stare") for x in SESSIONS if x["id"] == s["id"]), None)
+        quiet = next((x["quiet_h"] for x in SESSIONS if x["id"] == s["id"]), None)
+        if st_path and quiet:
+            when, _ = updated(st_path)
+            if when is None or (datetime.now() - when) > timedelta(hours=quiet):
+                out.append(f"{st_path}: neactualizat de {'?' if when is None else ago((datetime.now() - when).total_seconds()).replace('acum ', '')}"
+                           f" (orarul: cel mult {quiet} h)")
+    out += alarms(sess, t, board(rows, now, t["releu"]), now)
+    for m in mailbox():
+        if m["stare"] in ("nou", "livrat") and m["t"] and now - m["t"] > 6 * 3600:
+            out.append(f"poșta: {m['id']} către {m['catre']} stă „{m['stare']}” de {ago(now - m['t']).replace('acum ', '')}")
+    rl = t["releu"]
+    head = (f"SĂNĂTATE · {datetime.fromtimestamp(now).strftime('%Y-%m-%d %H:%M')} · releu {'activ' if rl['activ'] else 'OPRIT'}, "
+            f"OS legat {'da' if rl['os_legat'] else 'nu'}, bucla de teste {'rulează' if t['ci_viu'] else 'OPRITĂ'}, {t['liber_gb']} GB liberi")
+    return head + "\n" + ("\n".join(f"- {x}" for x in out) if out else "- totul în limite") + "\n"
+
+
+def verdict(q, prag, field="romana"):
+    """`verdict`: the note of Q-N (from coada-os-stare) against a threshold written before the run (DECIZII 27)."""
+    if not re.match(r"^Q-\d{1,5}$", q or ""):
+        return "proba: „Q-<număr>”\n"
+    try:
+        limit = float(str(prag).replace(",", "."))
+    except ValueError:
+        return "pragul: un număr (biți pe octet)\n"
+    fetch()
+    found = None
+    for line in show("placa/coada-os-stare.md").splitlines():
+        m = NOTE_RE.match(line)
+        if m and m.group(1) == q:
+            found = (m.group(2), dict(re.findall(r"(\w+) (\d+\.\d+)", m.group(3))))
+    if not found:
+        return f"{q}: nicio notă Kronos în placa/coada-os-stare.md (încă nu e GATA, sau nu e o probă de note)\n"
+    at, notes = found
+    if field not in notes:
+        return f"{q}: nu are nota „{field}”; are: {', '.join(notes)}\n"
+    v = float(notes[field])
+    if v <= limit:
+        word = "TRECE"
+    elif v <= limit + 0.0062:
+        word = "LA LIMITĂ: a doua probă, nu „picat” (DECIZII 27: cel mult 0,0062 peste prag)"
+    else:
+        word = "NU TRECE"
+    return f"{q} (GATA {at}) · {field} {v:.6f} față de pragul {limit:.6f} ({v - limit:+.6f}): {word}\n"
+
+
+def mailbox(box=None):
+    """The post (C-208), read from origin/main: one dict per message row."""
+    out = []
+    for b in ([box] if box else POSTA_IDS):
+        for line in show(f"posta/{b}.md").splitlines():
+            m = re.match(r"^- (M-\d+) · (\d{4}-\d\d-\d\d \d\d:\d\d) · (\S+) → (\S+) · (\w+) · \*\*(\w+)", line)
+            if m:
+                t = datetime.strptime(m.group(2), "%Y-%m-%d %H:%M").timestamp()
+                out.append({"id": m.group(1), "t": t, "de_la": m.group(3), "catre": m.group(4), "fel": m.group(5),
+                            "stare": m.group(6), "cutie": b, "rand": line})
+    out.sort(key=lambda m: int(m["id"][2:]))
+    return out
+
+
+def mailbox_text(box=None):
+    fetch()
+    if box and box not in POSTA_IDS:
+        return f"cutie necunoscută; sunt: {', '.join(POSTA_IDS)}\n"
+    mail = mailbox(box)
+    if not mail:
+        return ("Poșta e goală" + (f" la {box}" if box else "") + ".\n")
+    counts = {}
+    for m in mail:
+        counts[m["stare"]] = counts.get(m["stare"], 0) + 1
+    out = [f"POȘTA{' · ' + box if box else ''} · " + ", ".join(f"{k} {v}" for k, v in counts.items())]
+    out += [m["rand"][2:600] for m in mail[-30:]]
+    return "\n".join(out) + "\n"
 
 
 # ---- text -----------------------------------------------------------------------------------------------------
@@ -426,6 +679,8 @@ def context_text(sheet):
     if "eroare" in sheet:
         return sheet["eroare"] + "\n"
     out = [f"CONTEXT · {sheet['categorie']} · scris {sheet['scris']} ({sheet['sursa']})"]
+    if "text" in sheet:
+        return "\n".join(out + ["", sheet["text"]]) + "\n"
     if sheet.get("actualizat"):
         out.append(sheet["actualizat"])
     for key, title in (("acum", "Acum"), ("urmeaza", "Urmează"), ("ordine_deschise", "Ordine deschise"),
@@ -436,6 +691,26 @@ def context_text(sheet):
 
 
 def main(argv):
+    cmd = argv[0] if argv else ""
+    if cmd == "ce-e-nou":
+        since = float(argv[1]) if len(argv) > 1 and re.match(r"^\d+(\.\d+)?$", argv[1]) else time.time() - 3 * 3600
+        print(since_text(since), end="")
+        return
+    if cmd == "cauta":
+        print(search(" ".join(argv[1:])), end="")
+        return
+    if cmd == "fisier":
+        print(read_file(argv[1] if len(argv) > 1 else "", argv[2] if len(argv) > 2 else None), end="")
+        return
+    if cmd == "sanatate":
+        print(health(), end="")
+        return
+    if cmd == "verdict":
+        print(verdict(argv[1] if len(argv) > 1 else "", argv[2] if len(argv) > 2 else "", argv[3] if len(argv) > 3 else "romana"), end="")
+        return
+    if cmd == "posta":
+        print(mailbox_text(argv[1] if len(argv) > 1 else None), end="")
+        return
     if argv[:1] == ["context"]:
         sheet = context(argv[1] if len(argv) > 1 else "")
         print(json.dumps(sheet, ensure_ascii=False, indent=1) if "--json" in argv else context_text(sheet), end="")

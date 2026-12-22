@@ -144,7 +144,7 @@ def run(pub, phone, public):
     check(st == 202 and not b, f"notifications/initialized: 202 ({st})")
     st, r = rpc(pub, access, "tools/list")
     names = [t["name"] for t in r["result"]["tools"]]
-    check(names == ["stare", "context"] and all(t["annotations"]["readOnlyHint"] for t in r["result"]["tools"]),
+    check(names == ["stare", "ce-e-nou", "cauta", "fisier", "sanatate", "verdict", "context"] and all(t["annotations"]["readOnlyHint"] for t in r["result"]["tools"]),
           f"tools/list: {names}, doar citire")
     t0 = time.time()
     st, r = rpc(pub, access, "tools/call", {"name": "stare", "arguments": {}})

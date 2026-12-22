@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-22 20:00 (ora României) · **de:** sesiunea Laborator TUF — C-207 etapa 1 pornită: releul repornit cu --dispecer (19:46, cu „da”-ul lui Adrian).
+**Actualizat:** 2026-12-22 23:35 (ora României) · **de:** sesiunea Laborator TUF — C-208 (Dispecerul etapa 2) gata în cod, probat 30 / 30; pornește după „da”-ul lui Adrian pentru repornirea releului (cerut după 07:00).
 
 ## Acum
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
@@ -8,12 +8,10 @@
 - **E-mailul** e unit în `main` complet (până la agrafa din listă, P6-TUF-115 + P6-547); **oprit până după mutare** (C-203).
 - **Telecomanda MERGE pe TUF** (16 dec 11:29): Funnel PORNIT, un singur port (al OS-ului); pagina de telefon doar în tailnet.
   Oprire: `sudo tailscale funnel --https=443 off` (README releu).
-- **C-207 etapa 1 (Dispecerul, doar citire) pornită pe TUF (22 dec 19:46)** (`5e2700a`, `laborator-tuf/dispecer/`): `stare.py` (sesiuni, placa, rezultate, TUF, alarme, jurnalul zilei, fișe `context`), ~1 s, fără Claude.
-  Unealta MCP `/dispecer` (`stare`, `context`) pentru centru, cu OAuth-ul punții, tokenul legat de adresă; pagina lui Adrian doar în tailnet. `proba-dispecer` **28 / 28**.
-  Repornit 19:46; după repornire puntea merge ca înainte (resursa `/mcp`, OAuth 200, `/mcp` fără token 401, `/os/<semn>` greșit 404). **Centrul leagă `/dispecer` cu un conector NOU în claude.ai** (adresa de la Adrian), „Da” pe pagina de acord; tokenul punții nu merge acolo. „Cheamă centrul” nu poate trezi o conversație claude.ai: butonul o spune.
-- **C-207 etapa 0 (Dispecerul), proba de trezire, 22 dec 18:29:** TUF: Claude Code 2.1.334 (aplicația desktop), lista agenților merge: vede „Kronos” de pe workstation prin Remote Control.
-  Workstation (spus de executant): DESKTOP, Claude Code **2.1.355**. Mesajul de probă **a ajuns și a trezit sesiunea**: răspuns înapoi prin mesaj în **sub 1 min**.
-  Ce a lipsit: executantul n-a scris în `stare/kronos.md` — regula lui (CLAUDE.md Kronos: în hub scrie doar `live/kronos.json`). Corect; răspunsul prin mesaj ajunge. Nicio setare schimbată.
+- **C-208 (Dispecerul etapa 2) gata în cod, 22 dec 23:35** (`laborator-tuf/dispecer/README.md`, „Etapa 2”): poșta în hub (`posta/<sesiune>.md`, `grup`, `centru` pentru răspunsuri), scrisă de `posta.py` din clona lui, întâi în hub, apoi livrată;
+  conectorul separat `/dispecer-comenzi` (`trimite`, `trezeste`, `posta`), cu token propriu; la citire: `ce-e-nou`, `cauta`, `fisier`, `sanatate`, `verdict`, fișele `centru`, `adrian`, `invatare`, `siguranta`. Toate pazele §10 probate: `proba-dispecer2` **30 / 30**.
+  **Curierul = sesiunea Laborator TUF** (un program nu poate trezi o sesiune: Claude Code de pe TUF nu e logat în afara aplicației). De pe TUF se trezește doar executantul Kronos; sesiunile din cloud (OS, Kronos supraveghetor, Cyber-GPU, Navigator) nu se văd: își citesc poșta la pornire.
+- **C-207 etapa 1 pornită (22 dec 19:46):** `stare.py` + unealta `/dispecer` + pagina lui Adrian în tailnet; conectorul centrului legat (Adrian, 22:47). Etapa 0: TUF → Kronos (workstation) trezit și răspuns în < 1 min.
 
 ## Urmează (ordinea C-203, apoi coada C-198)
 1. **C-202 MERGE (22 dec 12:04):** OS-ul lui Adrian legat la releul de pe TUF prin `/os/<semn>`; conectorul claude.ai legat (OAuth, token, `tools/list`, 6 unelte).
@@ -21,7 +19,7 @@
 2. Candidatul `02b8f7a` (1.9): `cand-787a` publicat (11 / 11). `e0221df` (20 dec) nepublicat (HTTP 401), înlocuit de `os-786`.
 3. Candidații fiecărei `CERERE DE PROBĂ` sub 1 h; bancul `banc-actualizare.sh` la fiecare versiune nouă (stick, SATA, NVMe, `--kingston`).
 4. 3.1 de pe SSD: cheile sunt pe SSD de la P6-555; proba cozii de pe disc, dacă centrul o cere.
-5. După mutare: e-mailul (webmail după N3b), rândurile 8 (D4), 9 și 11 (Navigatorul), 12 („DA” + firmware).
+5. E-mailul în OS se reia (C-209), după C-208 și C-206; apoi rândurile 8 (D4), 9 și 11 (Navigatorul), 12 („DA” + firmware).
 
 ## Ce oferă proiectul celorlalți
 - Bancul de pe TUF (`cand-NNNx`, `teste-os.md`, `rosu-main.md`, bucla #97); `std` complet (pașii 1–6); modulele K.G.B. de documente în OS (foi cu formule, `.docx`, PDF cu ștampile și formulare); vederea `.pptx`; e-mailul (IMAP + SMTP cu TLS); releul telecomenzii pornit pe TUF (Funnel) și pagina de telefon din tailnet.
