@@ -141,3 +141,4 @@ Adus la zi: 8 dec 2026, după ședința C-190. Data din paranteză e decizia de 
 - 2026-12-22 12:13 · Adrian · DA: buton de repornire în punte; „adaugă cât mai multe funcții ca să ai control la orice din OS, să nu depindem de Windows, niciun blocaj, să nu mai fie nevoie să vin aici” (C-206).
 - 2026-12-22 18:05 · Adrian · Regulă pentru Dispecer (și în general): „Eu îți scriu doar ție aici. Tot trebuie să treacă prin tine.” Adrian nu scrie direct sesiunilor; centrul ține ordinea și trimite ordinele.
 - 2026-12-22 18:08 · Adrian · DA: Dispecerul, etapele 0 (proba de trezire) și 1 (starea doar de citire), pe TUF. Pentru el: butoane de stare și tot ce nu încurcă sesiunile (C-207).
+- 2026-12-22 19:07 · Adrian · DA: repornirea releului de pe TUF cu Dispecerul inclus (`--dispecer`), C-207 etapa 1.
