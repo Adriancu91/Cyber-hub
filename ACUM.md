@@ -19,5 +19,5 @@
 Workstation în Windows, placa liberă. Următoarea rulare: K-C1 în OS, cum confirmă sesiunea OS. Recordul de viteză: `placa/record.json`.
 
 ## De nu uitat
-- Încărcătorul TUF cade la ~2 zile: cu TUF căzut nu merg releul, puntea și Dispecerul; totul continuă prin hub.
+- Încărcătorul TUF cădea doar când Adrian mai lucra separat pe laptop la putere maximă, ore în șir (spus 22 dec); doar cu proiectul nu se forțează. Fără limită de putere. Cu TUF căzut: totul continuă prin hub.
 - Ceasul de pază hardware al OS-ului nu e pornit: un OS înghețat cere butonul (cerut sesiunii OS, C-206).
