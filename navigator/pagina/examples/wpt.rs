@@ -128,6 +128,8 @@ const VENDOR: &str = r#"
   const again = (p) => { if (!p.el || p.hit === undefined) return; const now = at(p.x, p.y); if (now === p.hit) return; p.hit = p.el = now; I.mouse('stay', now, p.x, p.y, 0); };
   d.action_sequence = async (sources) => {
     await soon();
+    // (Each list of actions is a new gesture: a new wheel transaction.)
+    I.wheelDone();
     // (A pointer stays where the last actions have left it.)
     const n = Math.max(0, ...sources.map((s) => s.actions.length)), state = (d.places ??= new Map());
     // (Their numbers grow from one list of actions to the next: the first pointer is the first pointer.)

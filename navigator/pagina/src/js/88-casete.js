@@ -124,6 +124,34 @@ function scrollKey(s) {
 }
 function scrolledBy(s, i) { const k = scrollKey(s); return k === undefined || (k === s.id && laidOut() && hRects(s.id).length === 0) ? 0 : hScroll(k)[i]; }
 
+// ---- scrolling by the user: the wheel
+
+/** Can `s` (an element; the root for the window) still move by (dx, dy) on an axis that the user may scroll? */
+function canMoveBy(s, dx, dy, win_) {
+  const free = (k) => win_ || /auto|scroll|overlay/.test(hStyle(s.id, k) ?? '');
+  const room = (i, d) => { if (d === 0) return false; const at = scrolledBy(s, i), most = scrollSizeOf(s, i) - clientSize(s, i); return d > 0 ? at < most - 0.5 : at > 0.5; };
+  return (free('overflow-x') && room(0, dx)) || (free('overflow-y') && room(1, dy));
+}
+/** The default action of a wheel turned over `s` (state) by (dx, dy) pixels: the nearest box around it, in the flat tree,
+ *  that the user may scroll and that can still move that way takes it; else the window, else the page around the frame
+ *  (CSSOM View, "scroll chaining"). For a page engine that does not choose itself. */
+function wheelScroll(s, dx, dy) {
+  // (A target that has left the page: its window.)
+  let x = s.k !== DOCUMENT && !connected(s) ? rootState_(docState(s)) : s;
+  for (let n = 0; x && n < 4096; n++) {
+    const d = docState(x);
+    if (!alive_(d)) return;
+    if (x.k === ELEMENT && !isWindow(x) && scrollsInside(x) && canMoveBy(x, dx, dy, false)) { scrollTo_(x.id, { left: dx, top: dy, behavior: 'instant' }, true, () => null); return; }
+    const p = x.k !== DOCUMENT && hParent(x.id) !== null || x.host ? eventParentNode(wrap(x.id)) : null;
+    if (p !== null && p !== undefined && S(p).k !== DOCUMENT) { x = S(p); continue; }
+    // The window of this page, then the frame in the page around it.
+    const root = rootState_(d);
+    if (root !== null && canMoveBy(root, dx, dy, true)) { scrollTo_(S(d.view).api.pageKey(), { left: dx, top: dy, behavior: 'instant' }, true, () => null); return; }
+    // (The element of the frame, as a state.)
+    x = S(d.view).frame ?? null;
+  }
+}
+
 // ---- scrolling by scripts
 
 const BEHAVIORS = ['auto', 'instant', 'smooth'], PLACES = ['start', 'center', 'end', 'nearest'];

@@ -300,5 +300,12 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **`<iframe csp>`:** cererea pentru un cadru cu atributul `csp` are antetul nou `Sec-Required-CSP`. Rețeaua gazdei trebuie să-l trimită mai departe ca pe celelalte anteturi ale cererii și să dea înapoi toate anteturile răspunsului (`Allow-CSP-From`, `Content-Security-Policy`). Un cadru care nu primește politica cerută primește în locul paginii o pagină goală `data:` (alt site, de necitit din pagina de deasupra), ca în Chromium.
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 42 (22 dec 2026)
+- **O funcție nouă în `Page`:** `wheel_scroll(țintă, dx, dy)`, de chemat după `wheel` care a spus „da”, pentru o gazdă care nu alege singură ce se derulează: legătura mută cutia cea mai apropiată din jurul țintei pe care omul o poate derula și care mai are loc în direcția aceea, altfel fereastra, altfel pagina din jurul cadrului, cu evenimentele `scroll` și `scrollend`. Cine își derulează singur cutiile nu are nimic de schimbat. Rotița ține acum o „tranzacție”: rotirile care vin una după alta (cel mult 500 ms între ele) merg la prima țintă cât timp ea se vede și nu e mutată.
+- **`<template shadowrootadoptedstylesheets="…">`:** un arbore din umbră scris în HTML ia foile de stil din modulele CSS numite acolo (prin harta de importuri). Cele care n-au venit se cer singure, ca un `import(…, { with: { type: 'css' } })`: rețeaua gazdei primește deci cereri de module CSS (`dest: style`, `mode: cors`) și din pagini care nu au niciun script de modul. `<link rel=modulepreload as=style>` face și el modulul.
+- **`performance.now()` și ora evenimentelor** sunt rotunjite la 5 µs (HR Time): un ceas mai fin ar ajuta atacurile de măsurare a timpului.
+- **Evenimentele:** `window.event` și erorile unui ascultător merg în fereastra funcției lui; ascultătorii nodurilor unui document scos (cadru închis sau plecat) nu mai rulează, nici dacă documentul e scos chiar de un ascultător.
+- `cyber_js` **nu s-a schimbat** în sesiunea asta.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

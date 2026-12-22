@@ -384,12 +384,25 @@ function inputTouch(type, node, x, y, id) {
 /** Returns true when the page engine should scroll. */
 function inputWheel(node, x, y, deltaX, deltaY) {
   if (X.lock) { node = X.lock.s.self; ({ x, y } = X.lock); }
+  // A "wheel transaction": the turns that follow one another go to the first target while it is shown (UI Events).
+  const tx = X.wheelTx, now = hNow();
+  // (It ends when the pointer has gone elsewhere: off the target, unless it stands where it was.)
+  const still = (r) => { if (Math.abs(x - tx.x) <= 1 && Math.abs(y - tx.y) <= 1) return true; for (let i = 0; i + 3 < r.length; i += 4) if (x >= r[i] && x < r[i] + r[i + 2] && y >= r[i + 1] && y < r[i + 1] + r[i + 3]) return true; return false; };
+  if (tx && now - tx.at < WHEEL_TX && connected(S(tx.target))) { const r = hRects(S(tx.target).id); if (r.length > 0 && still(r)) node = tx.target; }
   const target = inputTarget(node), cancelable = stoppable(target, 'wheel') || stoppable(target, 'mousewheel');
+  X.wheelTx = { target: tx && node === tx.target ? tx.target : target, at: now, x, y };
   const e = inputEvent(win.WheelEvent, 'wheel', mouseInit(x, y, { deltaX, deltaY, cancelable }));
   S(e).notch = true;
   return dispatch(S(target), target, e);
 }
 
+/** After a wheel that the page has not stopped: the box it scrolls is moved (that of the transaction, else under the pointer `n`). */
+function wheelDefault(n, dx, dy) {
+  const t = X.wheelTx?.target, at = t && connected(S(t)) ? t : n ?? document.documentElement;
+  if (at) wheelScroll(S(at), dx, dy);
+}
+/** How long a wheel transaction lasts after the last turn, in ms. */
+const WHEEL_TX = 500;
 const KEY_CODES = { Backspace: 8, Tab: 9, Clear: 12, Enter: 13, Shift: 16, Control: 17, Alt: 18, Pause: 19, CapsLock: 20, Escape: 27, PrintScreen: 44, Insert: 45, ContextMenu: 93, NumLock: 144, ScrollLock: 145, AltGraph: 225, AudioVolumeMute: 173, AudioVolumeDown: 174, AudioVolumeUp: 175,
   MediaTrackNext: 176, MediaTrackPrevious: 177, MediaStop: 178, MediaPlayPause: 179, ' ': 32, PageUp: 33, PageDown: 34, End: 35, Home: 36, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Delete: 46, Meta: 91 };
 /** Is the key a sign (also one of two units, as an emoji)? */
@@ -627,6 +640,7 @@ if (!frame) {
   hOn('comeIn', byUser((back) => comeIn(back)));
   hOn('touch', byUser(timed((type, node, x, y, id) => inputTouch(type, wrap(node), x, y, id))));
   hOn('wheel', (node, x, y, dx, dy) => inputWheel(wrap(node), x, y, dx, dy));
+  hOn('wheelScroll', (node, dx, dy) => wheelDefault(node === null ? null : wrap(node), dx, dy));
   hOn('key', byUser(timed((type, key, code) => { const taken = type === 'down' && keyTaken(key); return inputKey(type, key, code) !== false && !taken; })));
   hOn('mouseBy', byUser((dx, dy) => { if (X.lock) inputMouse('move', null, mouse.x + dx, mouse.y + dy, 0); }));
   hOn('giveBack', (what) => { if (what === 'mouse') freeMouse(); else { const d = S(document); for (const x of [d, ...X.tabs.filter((t) => t.frame && !S(t.frame).dead).map((t) => S(S(t.frame).api.document))]) if (alive_(x)) leaveAllFull(x); } });
@@ -644,7 +658,7 @@ if (!frame) {
     if (what === 'title') return { title: `${{ signin: 'Sign in to', signup: 'Sign up to', use: 'Use', continue: 'Continue to' }[r.context]} ${page}` };
     if (what === 'list') return r.list.map((a) => ({ accountId: a.id, name: a.name, email: a.email, idpConfigUrl: a.p.said }));
     return S(r.w).api.accountSaid(what, i);
-  }, mouse: asTask(timed(under(inputMouse))), touch: asTask(timed(under(inputTouch))), at: deepHit, pen: usePen, inside: (el, n) => { for (let x = n; x !== null; ) { if (x === el) return true; x = eventParentNode(x) ?? frameOf(docState(S(x)))?.self ?? null; } return S(el).local === 'img' && S(n).local === 'area'; }, wheel: inputWheel, files: (el, list) => filesChosen(S(el), list), get keys() { return X.testKeys; }, heard: (x, deep) => heardForTests(x, deep), report: (w, message) => { const d = S(S(w).api.document); S(w).api.reportOf('test', { message }, d.endpoints?.get('default')); }, idOf: (x) => `n${S(x).id}`, key: asTask(timed((...a) => { const t = tabOf(caller() ?? win); if (t && t !== (X.focusTab ?? X.tab)) switchTab(t); return inputKey(...a); })) }; oDefine(win, '__intrare', { value: X.testInput }); });
+  }, mouse: asTask(timed(under(inputMouse))), touch: asTask(timed(under(inputTouch))), at: deepHit, pen: usePen, inside: (el, n) => { for (let x = n; x !== null; ) { if (x === el) return true; x = eventParentNode(x) ?? frameOf(docState(S(x)))?.self ?? null; } return S(el).local === 'img' && S(n).local === 'area'; }, wheelDone: () => { X.wheelTx = null; }, wheel: (n, x, y, dx, dy) => { const go = inputWheel(n, x, y, dx, dy); if (go) wheelDefault(n, dx, dy); return go; }, files: (el, list) => filesChosen(S(el), list), get keys() { return X.testKeys; }, heard: (x, deep) => heardForTests(x, deep), report: (w, message) => { const d = S(S(w).api.document); S(w).api.reportOf('test', { message }, d.endpoints?.get('default')); }, idOf: (x) => `n${S(x).id}`, key: asTask(timed((...a) => { const t = tabOf(caller() ?? win); if (t && t !== (X.focusTab ?? X.tab)) switchTab(t); return inputKey(...a); })) }; oDefine(win, '__intrare', { value: X.testInput }); });
 }
 if (frame && !frame.worker && X.testInput) {
   oDefine(win, '__intrare', { value: X.testInput });

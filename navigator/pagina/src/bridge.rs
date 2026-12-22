@@ -3154,6 +3154,15 @@ impl<P: Pagina + 'static> Page<P> {
         r != V::Bool(false)
     }
 
+    /// After [`Page::wheel`] said yes, for a host that does not choose itself: the bridge moves the box that the wheel scrolls
+    /// (the nearest one around the target that the user may scroll and that can still move that way, then the window, then the
+    /// page around the frame), with its `scroll` and `scrollend` events.
+    pub fn wheel_scroll(&mut self, target: Option<Node>, dx: f64, dy: f64) {
+        self.engine.new_task();
+        self.hook("wheelScroll", &[some(target), V::Number(dx), V::Number(dy)]);
+        self.settle();
+    }
+
     /// The user (not a script) scrolled the page (`None`) or a box in it: the `scroll` events.
     pub fn scrolled(&mut self, el: Option<Node>) {
         self.engine.new_task();

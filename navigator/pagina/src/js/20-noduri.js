@@ -317,6 +317,8 @@ function focusGone() { const d = focusedDoc(), a = d.active; if (a && !connected
 function focusMoved(node) { const d = focusedDoc(), a = d.active; if (a && includesShadow(node, a)) { d.active = null; hFocus(null, false); } }
 /** "Remove" a node (state) from its parent. */
 function removeNode(node, silent) {
+  // (A wheel transaction ends when its target leaves its place.)
+  if (X.wheelTx && hContains(node.id, S(X.wheelTx.target).id)) X.wheelTx = null;
   // (When the keys are used again, they go on from where the one that had the focus was.)
   if (X.focusCount && node.k === ELEMENT) {
     const d = focusedDoc(), a = d.active;
