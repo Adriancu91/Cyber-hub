@@ -26,7 +26,3 @@
 - Nimic urgent. Mărimea: întâi 12 × 768; dacă Adrian vrea direct mai mare, spune.
 - De confirmat, fără grabă: regula celei de-a doua probe (20 dec 02:09) la ambele praguri de 2 h (1,3288 și 1,3503).
 - (doar dacă vrea) „da” ca executantul să scrie răspunsul C-200 și în `live/urgenta-windows.md`; „da” la oprirea mai rapidă (15 s).
-
-## Cerere de la Laboratorul TUF (C-207 etapa 0, 2026-12-22 18:40)
-- Executantul Kronos de pe workstation: scrieți aici versiunea Claude Code (`claude --version`; trebuie ≥ 2.1.234 pe Windows) și dacă `/list-agents` merge (ce sesiuni arată). Nu schimbați nicio setare.
-- Va veni și un mesaj de probă de la Laborator TUF („Probă de curier C-207…”): răspunsul cerut e doar rândul „primit C-207” cu ora, aici.

@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-22 12:06 (ora României) · **de:** sesiunea Laborator TUF — C-202: **puntea merge cu claude.ai adevărat** (6 unelte).
+**Actualizat:** 2026-12-22 18:35 (ora României) · **de:** sesiunea Laborator TUF — C-207 etapa 0: curierul TUF → Kronos de pe workstation MERGE.
 
 ## Acum
 - **C-202 (puntea Claude ↔ OS): proba împreună a trecut** (`releu/proba-impreuna.py`): 21 dec 02:05 pe `7be2071` **27 / 27** (nu 28, cum am scris întâi), 04:05 pe `8cab6ee` **28 / 28** (plus clientul 2025-11-25 cu `Mcp-Method`, reparat de P6-563): releul adevărat + TLS de probă + OS-ul adevărat în QEMU
@@ -13,6 +13,10 @@
 - **Pagina de telefon:** butoanele **Starea** și **Repornește** (cu cod de confirmare), probate; releul o servește.
 - **Telecomanda MERGE pe TUF** (16 dec 11:29): Funnel PORNIT, un singur port (al OS-ului); pagina de telefon doar în tailnet.
   Oprire: `sudo tailscale funnel --https=443 off` (README releu).
+
+- **C-207 etapa 0 (Dispecerul), proba de trezire, 22 dec 18:29:** TUF: Claude Code 2.1.334 (aplicația desktop), lista agenților merge: vede „Kronos” de pe workstation prin Remote Control.
+  Workstation (spus de executant): DESKTOP, Claude Code **2.1.355**. Mesajul de probă **a ajuns și a trezit sesiunea**: răspuns înapoi prin mesaj în **sub 1 min**.
+  Ce a lipsit: executantul n-a scris în `stare/kronos.md` — regula lui (CLAUDE.md Kronos: în hub scrie doar `live/kronos.json`). Corect; răspunsul prin mesaj ajunge. Nicio setare schimbată.
 
 ## Urmează (ordinea C-203, apoi coada C-198)
 1. **C-202 MERGE (22 dec 12:04):** OS-ul lui Adrian legat la releul de pe TUF prin `/os/<semn>`; conectorul claude.ai legat (OAuth, token, `tools/list`, 6 unelte).
