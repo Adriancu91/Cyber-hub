@@ -1,6 +1,6 @@
 # Fișa centrului (predare) — o pagină, citită PRIMA după orice pierdere de context
 
-**Actualizat:** 2026-12-22 23:35 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
+**Actualizat:** 2026-12-23 00:10 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 **După pierderea contextului sau pe Opus: citește `centru/JUDECATA.md` (cum hotărăști) și rulează `centru/unelte/stare` (face și `control`). Lucrurile grele se strâng în `centru/PENTRU_FABLE.md`.**
 
@@ -20,6 +20,8 @@
 - **C-209 (lucru în paralel, DA 22 dec 23:18):** Cyber-GPU trece din 2 în 2 ore (sarcina programată schimbată 23:21) și pregătește modelul mai mare în simulare; e-mailul în OS reluat (laborator + OS, după C-208 / C-206); agentul nou **`examene`** are regulile și coada în `examene/`, sarcina programată creată 22 dec 23:23 cu „da”-ul lui Adrian (`trig_017EZSgnh9EQkZWS7CcqwqCY`, din 4 în 4 ore la :23, pe Opus (Adrian 23:25), aprobare automată; prima pornire 23 dec 00:23); suita office: de propus lui Adrian cum o reluăm (e în afara hub-ului, pe ThinkPad).
 - **Studiile centrului pe Fable (C-209), în `studiu/`, câte unul pe trezire, fără mesaje noaptea:** (1) siguranța releului și a punții (cod: `laborator-tuf/releu/`, puntea din repo-ul OS); (2) harta de creștere a lui Kronos, cu praguri scrise dinainte; (3) cât mai scoatem din placa de azi (model pe 8 GB, viteză față de 46.016 simboluri/s, rețete). Niciunul început la 22 dec 23:25.
 - **Fără upgrade de hardware** deocamdată (Adrian, 22 dec 23:17; principiul 4).
+
+- **Analiza întregului proiect (22 dec, pe Fable): `studiu/2026-12-22_analiza-intreaga/ANALIZA.md`** — lipsurile pe grupe, ordinea propusă, hotărârile lui Adrian (§5) și ce face centrul pe Opus (§7). Dimineața: lista din §5 + cele 7 cereri `??`. **Depozitele sunt publice** → amănuntele studiului de siguranță nu se scriu în hub până nu hotărăște Adrian.
 
 ## Așteaptă de la Adrian
 - Suita office: cum o reluăm. „Always allow” la uneltele punții (la alegerea lui).
