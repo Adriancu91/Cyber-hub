@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+# Butonul „control”: verifică mecanic datoriile centrului, ca să nu depindă de atenția modelului.
+# Nu schimbă nimic. „!!” = de făcut acum; „??” = cerere nouă a unei sesiuni; „··” = de știut. `control --vazut` = am citit cererile. Regulile: centru/JUDECATA.md.
+import os, re, subprocess, time, glob, sys, hashlib
+from datetime import datetime, timedelta, timezone
+H = '/home/claude/cyber-hub'; os.chdir(H)
+def sh(c):
+    r = subprocess.run(c, shell=True, capture_output=True, text=True); return r.returncode, (r.stdout + r.stderr).strip()
+VAZ = 'centru/vazute.txt'
+vazute = set(open(VAZ).read().split()) if os.path.exists(VAZ) else set(); cereri = []; vechi = [0]
+def cerere(cine, text):
+    k = hashlib.sha1((cine + text[:70]).encode()).hexdigest()[:12]; cereri.append(k)
+    if k in vazute: vechi[0] += 1
+    else: adrian.append(f'{cine}: {text[:170]}')
+adrian = []
+RO = timezone(timedelta(hours=2)); acum = datetime.now(RO); bad = []; info = []
+def linii(p):
+    try: return open(p, encoding='utf-8').read().split('\n')
+    except Exception: return None
+# 1. hub-ul: la zi și împins
+rc, out = sh('git fetch -q origin')
+if rc: bad.append('FETCH EȘUAT — hub-ul local poate fi vechi: ' + out[:120])
+rc, out = sh('git rev-list --left-right --count HEAD...origin/main')
+if rc == 0 and out:
+    a, b = out.split()
+    if a != '0': bad.append(f'{a} commit-uri ale centrului NEÎMPINSE — git pull --rebase && git push')
+    if b != '0': bad.append(f'hub-ul local e în urmă cu {b} commit-uri — git pull --rebase')
+rc, out = sh('git status --porcelain')
+if out: bad.append('schimbări necomise în hub: ' + ', '.join(l[3:] for l in out.split('\n')[:5]))
+# 2. limitele din REGULI §3
+for p, lim in (('ACUM.md', 40), ('placa/COADA.md', 80), ('REGULI.md', 130), ('centru/PREDARE.md', 60), ('centru/JUDECATA.md', 90)):
+    L = linii(p)
+    if L is None: bad.append(f'{p} lipsește'); continue
+    if len(L) - 1 > lim: bad.append(f'{p}: {len(L)-1} rânduri, limita {lim} — arhivare după REGULI §9')
+D = linii('DECIZII.md') or []
+try:
+    i = next(k for k, l in enumerate(D) if l.startswith('## În vigoare')); j = next(k for k, l in enumerate(D) if k > i and l.startswith('## '))
+    if j - i - 1 > 45: bad.append(f'DECIZII „În vigoare acum”: {j-i-1} rânduri, limita 45')
+    if len(D) - j > 60: info.append(f'DECIZII „noi”: {len(D)-j} rânduri — la peste 80 mută cele vechi în arhivă')
+except StopIteration: bad.append('DECIZII.md: nu găsesc „În vigoare acum”')
+C = open('COMENZI.md', encoding='utf-8').read()
+if len(C) > 80000: bad.append(f'COMENZI.md are {len(C)//1000} KB (peste 80) — arhivează notele vechi')
+lungi = [m.group(1) for m in re.finditer(r'^### (C-\d+)[^\n]*\n((?:(?!^### ).*\n?)*)', C, re.M) if m.group(2).count('\n') > 25]
+if lungi: info.append('comenzi lungi (peste 25 de rânduri): ' + ', '.join(lungi))
+# 3. fișa centrului e proaspătă?
+P = '\n'.join(linii('centru/PREDARE.md') or [])
+m = re.search(r'Actualizat:\*\*\s*(\d{4}-\d\d-\d\d \d\d:\d\d)', P)
+if m:
+    v = (acum - datetime.strptime(m.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=RO)).total_seconds() / 3600
+    if v > 12: bad.append(f'centru/PREDARE.md e veche de {v:.0f} h — adu-o la zi')
+va = (time.time() - os.path.getmtime('ACUM.md')) / 3600
+rc, out = sh('git log -1 --format=%ct -- ACUM.md')
+if out.isdigit() and (time.time() - int(out)) / 3600 > 48: bad.append(f'ACUM.md neschimbat de {(time.time()-int(out))/3600:.0f} h — rescrie-l')
+# 4. sesiunile: căzute, tăcute, ce cer
+for f in sorted(glob.glob('in-lucru/*.md')):
+    n = os.path.basename(f)[:-3]
+    if n == 'README': continue
+    t = (linii(f) or [''])[0]
+    rc, out = sh(f'git log -1 --format=%ct -- stare/{n}.md jurnal/{n}.md in-lucru/{n}.md')
+    varsta = (time.time() - int(out)) / 3600 if out.isdigit() else -1
+    m = re.search(r'(\d{4}-\d\d-\d\d \d\d:\d\d)', t)
+    if re.match(r'\s*(ocupat|lucrez)', t) and m:
+        h = (acum - datetime.strptime(m.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=RO)).total_seconds() / 3600
+        if h > 3: bad.append(f'{n}: „ocupat” de {h:.1f} h — sesiune căzută? notă la comanda ei')
+        else: info.append(f'{n}: lucrează de {h:.1f} h · {t[:90]}')
+    else: info.append(f'{n}: liber · ultimul semn acum {varsta:.1f} h')
+cer = re.compile(r'aștept centrul|aștept nota centrului|întrebare pentru centru|→ centru|AM NEVOIE|aștept „?da|OPRIT:', re.I)
+for f in sorted(glob.glob('stare/*.md')):
+    if f.endswith('_SABLON.md'): continue
+    for l in (linii(f) or []):
+        if cer.search(l): cerere(os.path.basename(f)[:-3], l.strip())
+rc, out = sh("grep -n 'stare: întrebare\\|stare: blocat' COMENZI.md | head -5")
+for l in (out.split('\n') if out else []): cerere('COMENZI', l)
+# 5. cheile de lucru, calculate (nu din memorie)
+q = re.findall(r'^- Q-(\d+)', open('placa/coada-os.md', encoding='utf-8').read(), re.M)
+u = re.findall(r'^(?:[-|]\s*)?(\d+)\b', open('live/urgenta.md', encoding='utf-8').read(), re.M)
+info.append(f"următorul rând de coadă: Q-{max(map(int, q))+1 if q else '?'} · următoarea urgență: {max(map(int, u))+1 if u else '?'}")
+info.append(f"ora României {acum:%d %b %H:%M} — " + ('poți scrie lui Adrian (câștig / problemă / întrebare)' if 7 <= acum.hour < 23 else 'NOAPTE: lui Adrian doar ca răspuns la mesajul lui'))
+info.append('trezirea următoare e pusă? (nu se vede de aici — verifică înainte să închei)')
+if '--vazut' in sys.argv:
+    open(VAZ, 'w').write('\n'.join(sorted(set(cereri))) + '\n'); print(f'{len(cereri)} cereri trecute ca văzute (centru/vazute.txt) — comite fișierul'); sys.exit(0)
+for b in bad: print('!! ' + b)
+for a in adrian: print('?? NOU, cere centrul sau „da”-ul lui Adrian · ' + a)
+if vechi[0]: info.append(f'{vechi[0]} cereri mai vechi, deja văzute (lista: grep „Aștept” în stare/*.md)')
+for i in info: print('·· ' + i)
+print(f'CONTROL: {len(bad)} de făcut, {len(adrian)} cereri noi' if (bad or adrian) else 'CONTROL: în ordine')

@@ -15,3 +15,4 @@
 
 ## Regula
 Când centrul scrie a treia oară aceeași comandă sau același text: îl face buton sau șablon aici.
+- **Butonul `control`** (22 dec): verifică singur datoriile centrului (hub împins, limite de rânduri, sesiuni căzute, cereri noi `??`, Q-N și urgența următoare, ora). `control --vazut` după ce ai tratat cererile. Regulile de hotărâre: `centru/JUDECATA.md`.
