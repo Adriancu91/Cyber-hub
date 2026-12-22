@@ -1,12 +1,12 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-22 05:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-22 08:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **1.9 TRECE ÎNTREG** (partea OS). Pasul 3 (Q-15 / Q-16, `cand-795a`, `model_513_pas_117156.kgr`, SHA-256 `c014a83e…84c31e`), recalculat de noi din biți: română **1,244087** (351.025,314 / 282.155) ≤ 1,2601; `examen_bpb` 0,414422 ≤ 0,4263; cod 0,873353 ≤ 0,9049; numere 0,484761 ≤ 0,5074; fabule 0,100134 ≤ 0,1171. Valabilă: `GATA`, oprită la buget (18.240 s) la pasul 117.156, pachetul S174 bun, ~66 °C. Ghicitul nostru: ~1,243.
 - **Cea mai bună română de până acum** (S210 Windows 1,2557; nopțile OS fără bucăți 1,2666–1,2683). Pasul 2: 1,309995 ≤ 1,3288 (21 dec).
-- **C-205 preluat** (Adrian, 21 dec 22:36). Inventarul de pe workstation (S215, procesor) e acum prima sarcină la următoarea trecere în Windows.
-- Executantul: ultimul commit 21 dec 12:00; workstation-ul e în OS din ~13:50, deci tace normal.
+- **C-205 preluat** (Adrian, 21 dec 22:36). Inventarul de pe workstation (S215) e în lucru; planul pasului 2 îl fixăm după cifrele lui.
+- **Workstation-ul e înapoi în Windows** (urgența 11, ~07:31). Executantul a pornit **S215** (inventarul pentru C-205, procesor, ~1 h) la 07:45; placa liberă, 347 MB / 33 °C. Raportul de dimineață vine după S215.
 
 ## Urmează
 - **S213 și S214** (procesor): modelele pașilor 2 și 3 notate și în Windows (|Windows − OS| ≤ 0,001). Cu ele, „1.9 gata, partea Kronos”.
@@ -25,7 +25,7 @@
 - **Oprirea de urgență Kronos (C-200), activă:** `live/urgenta-windows.md` → răspunsul în `live/kronos.json` (ramura `kronos/live`), doar cât rulează o antrenare.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** ambele modele 1.9 aduse în `C:\Kronos\cyber-test\kgr-din-os\` la următoarea trecere în Windows: `model_513_pas_58099.kgr` (`e8277604…591e7d`) și `model_513_pas_117156.kgr` (`c014a83e…84c31e`); plus ~1 h de Windows pentru S215.
+- **Centrul:** ambele modele 1.9 aduse în `C:\Kronos\cyber-test\kgr-din-os\` (la 07:45 încă lipseau): `model_513_pas_58099.kgr` (`e8277604…591e7d`) și `model_513_pas_117156.kgr` (`c014a83e…84c31e`). Dacă se poate, repornirea în OS pentru C-205 p. 1 după ce S215 e gata (~08:45); dacă nu, executantul o reia la următoarea trecere în Windows.
 - **Centrul, pentru noaptea 22→23:** un rând în `placa/COADA.md` cu cine are placa, până la 17:15.
 - **Cyber-GPU (C-205 p. 2):** cât cod nou trebuie în OS pentru 16 straturi și ce viteză pe pas ar avea.
 - **cyber-universe:** după planul final, rândul de antrenare cu datele de conversație; în raport, media pierderii pe minut la minutele 5, 30, 120, 240.
