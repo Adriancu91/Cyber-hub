@@ -334,6 +334,16 @@ S(win).api.outboundCapture = (t) => {
   skipView(t, newError(names === null ? 'InvalidStateError' : 'AbortError', names === null ? 'Two elements have the same view-transition-name' : 'The page has been left'));
   return params;
 };
+/** A frame is drawn now, out of turn: the callbacks of `requestAnimationFrame` asked for until now run (before the page that is left is
+ *  taken for a transition to the next one: CSS View Transitions 2, in "update the rendering"). */
+S(win).api.framesNow = () => {
+  const due = [...timers.values()].filter((t) => t.frame && t.win === win);
+  for (const t of due) { t.at = -Infinity; planTimer(-Infinity, t); }
+  for (let i = 0; i <= due.length; i++) { const t = nextTimer(); if (t === null || !due.includes(t)) break; runTimer(); }
+  // (Those left, held back by the page: at their place again.)
+  const next = (Math.floor(hNow() / 16) + 1) * 16;
+  for (const t of due) if (timers.get(t.id) === t && t.at === -Infinity) { t.at = next; planTimer(next, t); }
+};
 /** "Resolve inbound cross-document view-transition", when the page is shown for the first time. */
 function inboundView(d) {
   const p = d.inbound;

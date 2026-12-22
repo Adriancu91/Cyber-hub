@@ -494,6 +494,7 @@ function unloadSteps(w, s, stays) {
   // (A transition to the next page of the same site, when this one asks for it in its CSS: CSS View Transitions 2.)
   const goes = S(d).goesTo, vt = goes ? s.api.outboundView?.(goes) ?? null : null;
   if (vt || s.listeners?.some((l) => l.type === 'pageswap')) event('PageSwapEvent', 'pageswap', { activation: goes ? s.api.leavesFor(goes) : null, viewTransition: vt?.self ?? null }, w);
+  if (vt && goes && !s.dead && vt.phase !== 'done') s.api.framesNow?.();
   if (vt && goes && !s.dead) goes.params = s.api.outboundCapture(vt);
   event('PageTransitionEvent', 'pagehide', { bubbles: true, cancelable: true, persisted: stays }, w, d);
   s.gone = true;
