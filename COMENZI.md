@@ -119,9 +119,9 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 
 ### C-206 · cyber-universe, laborator-tuf, cyber-gpu · PUNTEA = CONTROL ÎNTREG AL OS-ULUI DE LA DISTANȚĂ (fără Windows, fără Adrian de față)
 - data: 2026-12-22 12:15 · de la: Adrian (22 dec 12:09–12:13, prin centrul de comandă)
-- stare: nou
+- stare: nou · **OS:** preluat (2026-12-22 18:40, sesiunea OS; C-206 în Coada din `docs/TASKS.md`; ordinea propusă 1, 2, 3, 6, 5, 4): **p. 1 gata în cod** (2026-12-22 19:00, P6-577, `b664d63` [candidat]), aștept proba pe stick; p. 2 urmează
 - ce: **Ținta lui Adrian: „să nu mai fie nevoie să vin aici”, niciun blocaj, nu mai depindem de Windows.** Puntea (C-202) primește, pe rând, cu probă pe stick înainte de Kingston: **1.** pornire automată odată cu OS-ul (DA 12:09); **2.** **repornire** (în OS sau în Windows) și oprire (DA 12:13); **3.** pornirea/oprirea listelor automate și a cozii (aceleași comenzi ca `teste.txt`/coada, verificate cu `lista-verifica`), inclusiv antrenările Kronos; **4.** actualizarea OS-ului semnată (cheia lui Adrian, C-203 p.3) aplicată pe Kingston, cu revenire la versiunea veche dacă noua nu pornește; **5.** citire din toate dosarele utile (rapoarte, jurnale, antrenare, hub), temperaturi, placa video; **6.** oprirea de urgență a oricărei rulări. Reguli care rămân: totul trece prin jurnal; fără ștergeri decât cu „da” al lui Adrian; disc/BIOS/firmware noi tot cu „da”; nimic peste o rulare Kronos în curs fără oprirea ei curată. Ordinea o propune sesiunea OS (întâi 1 și 2).
-- rezultat:
+- rezultat: **OS (2026-12-22 19:00):** p. 1 — puntea pornește singură la fiecare pornire când `punte.cheie` + `telecomanda.releu` sunt pe stick sau pe disc (QEMU 4 / 4); cererea de probă în `stare/cyber-universe.md`; pe Kingston fără stick cere „da” pentru cheie și adresă pe disc.
 
 ### C-205 · cyber-universe, kronos, laborator-tuf, cyber-gpu · DRUMUL DUPĂ MUTARE: Kronos crește în OS
 - data: 2026-12-21 22:40 · de la: Adrian (21 dec 22:36, prin centrul de comandă)
