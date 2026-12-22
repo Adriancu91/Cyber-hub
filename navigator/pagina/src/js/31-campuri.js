@@ -150,6 +150,7 @@ const fieldValue = (s) => s.value ?? sanitize(s, hAttr(s.id, 'value') ?? '');
 function setFieldValue(s, t) {
   const old = fieldValue(s), v = sanitize(s, t);
   s.value = v; s.typed = false; s.raw = undefined; s.badInput = false;
+  if (v !== old) fieldEdited(s);
   if (v !== old) { s.selection = [v.length, v.length, 'none']; fieldMoved(s); }
   showField(s);
 }
@@ -234,6 +235,7 @@ function stepField(s, times, dir) {
 function typeChanged(s, old) {
   const was = lower(old ?? ''), before = INPUT_TYPES.has(was) ? was : 'text', type = inputType(s);
   if (before === type) return;
+  fieldTypeChanged(s);
   const from = modeOf(before), to = modeOf(type);
   if (from === 'value' && (to === 'default' || to === 'on')) {
     const v = s.value ?? sanitize(s, hAttr(s.id, 'value') ?? '', before);
@@ -373,6 +375,7 @@ const textSelection = {
     if (n === 1) [a, b] = old; else if (a > b) fail('IndexSizeError', 'The start is after the end');
     a = Math.min(a, v.length); b = Math.min(b, v.length);
     s.value = v.slice(0, a) + x + v.slice(b); s.typed = false;
+    fieldEdited(s, a, b - a, x.length);
     const end = a + x.length;
     let [start, stop] = [end, end];
     if (mode === 'select') start = a; else if (mode === 'start') start = stop = a;
@@ -392,6 +395,7 @@ member(G.HTMLTextAreaElement, {
   set value(v) {
     const s = E(this), old = this.value;
     s.value = strNullEmpty(v).replace(/\r\n?/g, '\n'); s.typed = false;
+    if (s.value !== old) fieldEdited(s);
     if (s.value !== old) { s.selection = [s.value.length, s.value.length, 'none']; fieldMoved(s); }
     showField(s);
   },

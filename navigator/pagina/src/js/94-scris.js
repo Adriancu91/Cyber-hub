@@ -522,6 +522,7 @@ function fieldCommand(d, s, name, v) {
   const put = (text, type, from = a, to = b, data = text) => {
     keepPast(s, type, data);
     s.value = s.local === 'input' ? sanitize(s, old.slice(0, from) + text + old.slice(to)) : old.slice(0, from) + text + old.slice(to);
+    fieldEdited(s, from, to - from, text.length);
     s.typed = true; s.selection = [from + text.length, from + text.length, 'none']; keptPast(s); showField(s);
     dispatch(s, self, inputEvent(InputEvent, 'input', { bubbles: true, composed: true, inputType: type, data }));
     return true;
@@ -663,6 +664,7 @@ function changeField(s, type, text, data, transfer = null) {
   if (s.typedFrom === undefined) s.typedFrom = old;
   keepPast(s, type, data);
   s.value = s.local === 'input' ? sanitize(s, old.slice(0, a) + x + old.slice(b)) : old.slice(0, a) + x + old.slice(b);
+  fieldEdited(s, a, b - a, x.length);
   s.typed = true; s.selection = [a + x.length, a + x.length, 'none']; keptPast(s); showField(s); fieldMoved(s);
   dispatch(s, s.self, inputEvent(InputEvent, 'input', { bubbles: true, composed: true, inputType: type, data, dataTransfer: transfer }));
 }

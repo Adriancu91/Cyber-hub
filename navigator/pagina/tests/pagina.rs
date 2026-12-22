@@ -3774,3 +3774,25 @@ fn places_and_stops() {
         assert_eq!(lines(&mut p), ["interactive", "complete", "null"]);
     });
 }
+
+/// A range on the text of a field moves with the edits, forgets the field when it leaves the page, and says where it is.
+#[test]
+fn ranges_on_field_text() {
+    run(|| {
+        let mut p = open(
+            "<input id=i value=ABCDE><textarea id=t>Hello\nWorld</textarea><script>
+            const i = document.getElementById('i'), r = i.createValueRange(1, 4);
+            i.setRangeText('Q', 0, 0); console.log(r.startOffset, r.endOffset, r instanceof AbstractRange, r instanceof Range, r.startContainer);
+            i.value = i.value; console.log(r.startOffset, r.endOffset);
+            i.value = 'xy'; console.log(r.startOffset, r.endOffset, r.collapsed);
+            const t = document.getElementById('t'), a = t.createValueRange(3, 8), b = t.createValueRange(9, 9);
+            console.log(a.getClientRects().length, b.getClientRects().length, b.getBoundingClientRect().width);
+            try { t.createValueRange(0, 99) } catch (e) { console.log(e.name) }
+            try { document.createElement('input').createValueRange.call(document.body, 0, 0) } catch (e) { console.log(e.name) }
+            i.type = 'checkbox'; try { i.createValueRange(0, 0) } catch (e) { console.log(e.name) }
+            t.remove(); console.log(a.startOffset, a.endOffset); a.disconnect();</script>",
+        );
+        // (This tree is not laid out: no boxes; WPT `dom/ranges/tentative` checks them with the layout.)
+        assert_eq!(lines(&mut p), ["2 5 true false undefined", "2 5", "0 0 true", "0 0 0", "IndexSizeError", "TypeError", "NotSupportedError", "0 0"]);
+    });
+}

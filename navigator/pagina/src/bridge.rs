@@ -46,6 +46,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/40-documente.js"),
     include_str!("js/45-xpath.js"),
     include_str!("js/50-intervale.js"),
+    include_str!("js/51-intervale-campuri.js"),
     include_str!("js/60-cadre.js"),
     include_str!("js/61-istoric.js"),
     include_str!("js/61-campuri.js"),

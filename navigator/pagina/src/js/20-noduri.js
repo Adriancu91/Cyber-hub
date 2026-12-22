@@ -323,6 +323,7 @@ function removeNode(node, silent) {
     if (a && a.k === ELEMENT && includesShadow(node, a)) { const p = hPrev(node.id); X.lostAt = [d, S(wrap(p === null ? hParent(node.id) : hNodesIn(p).at(-1) ?? p))]; }
   }
   const { id } = node;
+  if (X.opaqueFields?.size && connected(node)) fieldsGone(id);
   if (quiet(node, true)) {
     const p = hRemove(id);
     if (p === null) return;

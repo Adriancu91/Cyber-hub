@@ -145,7 +145,7 @@ if (!frame?.worker) {
   };
   const SET = { ...Object.fromEntries(['add', 'delete', 'clear', 'has'].map((k) => [k, Set.prototype[k]])) }, MAP = { ...Object.fromEntries(['get', 'set', 'delete', 'clear', 'has'].map((k) => [k, Map.prototype[k]])) };
   /** The page engine paints them: it hears of every change, once before the next frame. */
-  const changed = () => { const r = S(highlights); if (r.planned || S(win).dead) return; r.planned = true; beforeFrame(() => { r.planned = false; if (S(win).dead) return; const out = []; let n = 0; for (const [name, h] of r.map) { const s = S(h); out.push(name, s.type, s.priority, n++, s.set.size); for (const x of s.set) { const at = (n) => S(n).id; out.push(at(x.startContainer), x.startOffset, at(x.endContainer), x.endOffset); } } hFull('highlights', S(document).id, ...out); }); };
+  const changed = () => { const r = S(highlights); if (r.planned || S(win).dead) return; r.planned = true; beforeFrame(() => { r.planned = false; if (S(win).dead) return; const out = []; let n = 0; for (const [name, h] of r.map) { const s = S(h); const l = [...s.set].filter((x) => !isOpaque(x)); out.push(name, s.type, s.priority, n++, l.length); for (const x of l) { const at = (n) => S(n).id; out.push(at(x.startContainer), x.startOffset, at(x.endContainer), x.endOffset); } } hFull('highlights', S(document).id, ...out); }); };
   class Highlight {
     constructor(...initialRanges) { const set = new Set(initialRanges.map(rangeArg)); brand(this, { set, priority: 0, type: 'highlight' }); }
     add(value) { if (arguments.length < 1) few(1, arguments.length); rApply(SET.add, S(this).set, [rangeArg(value)]); changed(); return this; }
@@ -166,11 +166,14 @@ if (!frame?.worker) {
     highlightsFromPoint(x, y, options = undefined) {
       if (arguments.length < 2) few(2, arguments.length);
       const s = S(this), px = CONVERT.double(x), py = CONVERT.double(y), out = [];
-      dict(options);
+      const d = dict(options), roots = d.shadowRoots === undefined ? [] : [...d.shadowRoots];
       if (px < 0 || py < 0 || document.elementFromPoint(px, py) === null) return out;
+      // (What is in a shadow tree counts only when the caller names its root, and the roots around it.)
+      const named = (id) => { for (let root = hRootOf(id); hKind(root) === FRAGMENT; root = hRootOf(id)) { const w = wrap(root), host = S(w).host; if (!host) return true; if (!roots.includes(w)) return false; id = S(host).id; } return true; };
+      const nodeOf = (r) => { try { return isOpaque(r) ? S(r).el?.id : S(r.startContainer).id; } catch { return undefined; } };
       let n = 0;
       for (const [, h] of s.map) {
-        const ranges = [...S(h).set].filter((r) => { const l = r instanceof Range ? r : (() => { const q = new Range(); try { q.setStart(r.startContainer, r.startOffset); q.setEnd(r.endContainer, r.endOffset); return q; } catch { return null; } })(); return l !== null && !l.collapsed && [...l.getClientRects()].some((b) => px >= b.left && px < b.right && py >= b.top && py < b.bottom); });
+        const ranges = [...S(h).set].filter((r) => { const at = nodeOf(r); if (at !== undefined && X.shadowsUsed && !named(at)) return false; const l = r instanceof Range || isOpaque(r) ? r : (() => { const q = new Range(); try { q.setStart(r.startContainer, r.startOffset); q.setEnd(r.endContainer, r.endOffset); return q; } catch { return null; } })(); return l !== null && !l.collapsed && [...l.getClientRects()].some((b) => px >= b.left && px < b.right && py >= b.top && py < b.bottom); });
         if (ranges.length) out.push({ highlight: h, ranges, n: n++ });
       }
       return out.sort((a, b) => S(b.highlight).priority - S(a.highlight).priority || b.n - a.n).map(({ highlight, ranges }) => ({ highlight, ranges }));

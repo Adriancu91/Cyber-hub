@@ -530,6 +530,7 @@ function keyDefault(s, self, key) {
   if (s.typedFrom === undefined) s.typedFrom = value;
   keepPast(s, kind, data);
   if (s.local === 'input') { s.value = sanitize(s, next); s.raw = s.value === next ? undefined : next; if (number) { if (s.value === '' && /^-?\d+\.$/.test(next)) s.value = next.slice(0, -1); s.badInput = next !== '' && s.value === ''; } } else s.value = next;
+  if (s.opaque) fieldChanged(s, value, a, b);
   s.typed = true; s.selection = [at, at]; keptPast(s); showField(s); if (a !== at || b !== at) fieldMoved(s);
   dispatch(s, self, inputEvent(InputEvent, 'input', { bubbles: true, composed: true, inputType: kind, data }));
 }
