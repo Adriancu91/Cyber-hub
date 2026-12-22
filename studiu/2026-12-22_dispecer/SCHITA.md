@@ -53,6 +53,16 @@ Sesiuni: centrul (chat), Kronos supraveghetor, Kronos executant (workstation), C
 - **Aprobările lui Adrian rămân în chat**, la centru; centrul le scrie în DECIZII.
 - **Pentru Adrian: o pagină în Tailscale cu butoane care nu ating sesiunile** (cerut 22 dec 18:08): Stare, Placa, Rezultate, Jurnalul zilei, Alarme, Cheamă centrul. Niciun buton nu scrie unei sesiuni de proiect și nu pornește nimic pe placă.
 
+### 3.6 Rubrica „Context” (cerută de Adrian, 22 dec 18:12) — context mare, citit ieftin
+Scop: nicio sesiune să nu mai recitească tot hub-ul; centrul să-și revină într-o pagină când i se umple contextul.
+- **Fișe pe categorii**, fiecare de cel mult o pagină: Kronos · OS · Cyber-GPU · Placa și probele · Puntea · Dispecerul · Regulile lui Adrian · Aprobări deschise.
+  Fiecare fișă are aceleași rubrici: **Acum** · **Urmează** · **Decizii în vigoare** · **Ultimii pași** (5 rânduri) · **Chei de lucru** (căi, nume, numere).
+- **Partea mecanică o scrie programul** (ultimele rezultate, cine are placa, ordine deschise, ultimele decizii), cu dată și sursă pe fiecare rând.
+  Sesiunile adaugă doar rânduri scurte de „ce s-a schimbat”. Istoria rămâne în git; fișa ține doar starea.
+- **Fișa centrului** (`centru/PREDARE.md`, există din 22 dec): prima citită după orice pierdere de context. Centrul o ține la zi la fiecare eveniment important.
+- Unealta `context <categorie>` (pentru centru și sesiuni) întoarce doar fișa cerută. Pe pagina lui Adrian: butonul **Context**, doar de citit.
+- Pază: o fișă veche e mai rea decât niciuna — programul marchează cu roșu orice rând mai vechi de 48 h neconfirmat.
+
 ## 4. Ce rămâne la sesiuni (cu tokeni)
 Cod, planuri, cauza unei probe picate, orice hotărâre care nu e într-o regulă scrisă. Centrul rămâne locul unde Adrian vorbește;
 se trezește la evenimente (verdict, eșec, întrebare), nu din 2 în 2 ore.
