@@ -161,6 +161,50 @@ function bringFile(r, done) {
     else done({ ...a, bytes: a.bytes ?? new Uint8Array(0) });
   });
 }
+// ---- the policy a page asks of a frame (CSP Embedded Enforcement, W3C draft): `<iframe csp>`, `Sec-Required-CSP`
+
+/** A policy that may be asked of a frame ("serialized-policy" with known kinds of directives, no reports), or null. */
+function askablePolicy(t) {
+  if (t === null || t.length > 4096 || /[^\t -~]/.test(t) || t.includes(',')) return null;
+  let any = false;
+  for (const part of t.split(';')) {
+    const w = asciiTrim(part);
+    if (w === '') continue;
+    const name = lower(w.split(/[\t ]+/)[0]);
+    if (!/^[a-z0-9-]+$/.test(name) || name === 'report-uri' || name === 'report-to') return null;
+    any = true;
+  }
+  return any ? asciiTrim(t) : null;
+}
+/** Is a source list `a` at least as strict as `b` (every place `a` lets in, `b` lets in too)? A simple, careful check. */
+function listWithin(a, b) {
+  const wa = (a ?? []).map(lower).filter((w) => w !== "'none'" && w !== "'report-sample'"), wb = new Set((b ?? []).map(lower));
+  if (wa.length === 0) return true;
+  if (wb.has("'none'") && wb.size === 1) return false;
+  const star = wb.has('*');
+  return wa.every((w) => wb.has(w) || (star && !w.startsWith("'") && !/^(?:data|blob|filesystem):$/.test(w) && w !== '*') || (/^https?:\/\//.test(w) && wb.has(w.split(':')[0] + ':')) || (w.startsWith('https:') && wb.has('http:' + w.slice(6))));
+}
+/** Is the policy `a` (text) at least as strict as `b` (text), directive by directive? */
+function policyWithin(a, b) {
+  const [pa] = parsePolicies(a, false, ''), [pb] = parsePolicies(b, false, '');
+  if (!pb) return true;
+  if (!pa) return false;
+  return Object.keys(pb.dirs).every((k) => { const f = (FALLBACKS[k] ?? [k]).find((n) => pa.dirs[n] !== undefined); return f !== undefined && listWithin(pa.dirs[f], pb.dirs[k]); });
+}
+/** The policy a frame element asks of what it shows: its own, unless the frame around asks for something stricter. */
+function requiredOf(s) {
+  if (s.local !== 'iframe' || s.ns !== HTML) return null;
+  const own = askablePolicy(hAttr(s.id, 'csp')), d = docState(s), around = d.view ? S(d.view).frame?.sentCsp ?? null : null;
+  if (around === null) return own;
+  return own !== null && policyWithin(own, around) ? own : around;
+}
+/** The headers of the request for a frame, with the policy it asks for. */
+function requiredHeader(s, headers) {
+  const p = s.tab ? null : requiredOf(s);
+  s.sentCsp = p;
+  return p === null ? headers : [...headers, ['Sec-Required-CSP', p]];
+}
+
 /** May this answer be shown inside the pages around it (`frame-ancestors`, what the page around wants, `X-Frame-Options`)? */
 function frameAllowed(a, s) {
   const self = originOfUrl(a.url), around = [];
@@ -203,7 +247,7 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el, tag, by) => {
       hop: s.tab ? (x, u, ref) => partAtAnswer(s, f, x, u, ref) : undefined,
       inner: true, redirect: 'follow', credentials: 'include',
       cache: f.reload ? 'no-cache' : 'default',
-      url, mode: 'navigate', dest: s.tab ? 'document' : s.local, method: f.method, headers: f.type ? [['Content-Type', f.type]] : [], bytes: f.bytes, doc: f.by, top: !!s.tab, inside: s.tab ? undefined : docState(s), keeps: f.keeps = keptAccess(s, f.by),
+      url, mode: 'navigate', dest: s.tab ? 'document' : s.local, method: f.method, headers: requiredHeader(s, f.type ? [['Content-Type', f.type]] : []), bytes: f.bytes, doc: f.by, top: !!s.tab, inside: s.tab ? undefined : docState(s), keeps: f.keeps = keptAccess(s, f.by),
       referrerPolicy: f.policy, user: f.user, origin: originText(f.by), form: f.form, reload: f.reload, box: f.box,
     }, (x) => {
       // (No content, or a file to keep: the old page stays.)

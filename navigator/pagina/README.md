@@ -295,5 +295,10 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **Pornirea unei pagini noi** cu ~19 % mai puțină muncă: clasele SVG și ordinea proprietăților CSS se pregătesc abia la nevoie. Măsura: `cargo run --release --example pornire`.
 - `cyber_js` **s-a schimbat** (`//# sourceURL=` în codul făcut din text): se iau amândouă dosarele.
 
+### Sesiunea 41 (22 dec 2026)
+- **Nimic nou în `Pagina`.** Un fișier nou al legăturii, `src/js/51-intervale-campuri.js`: intervalele pe textul unei casete (`input.createValueRange()`, `OpaqueRange`, o propunere Chromium), cu locul literelor socotit din dreptunghiul casetei, `padding`, `border`, `font-*`, `line-height`, `white-space` și măsurarea textului (aceeași ca la `<canvas>`). Dacă `computed_style` nu dă aceste valori, locurile ies aproximative. Colorarea lor cu `CSS.highlights` nu se trimite încă gazdei.
+- **`<iframe csp>`:** cererea pentru un cadru cu atributul `csp` are antetul nou `Sec-Required-CSP`. Rețeaua gazdei trebuie să-l trimită mai departe ca pe celelalte anteturi ale cererii. Oprirea cadrului care nu se supune politicii lipsește încă.
+- `cyber_js` **nu s-a schimbat** în sesiunea asta.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

@@ -1127,7 +1127,7 @@ Mod:ins del:cite@ dateTime
 Picture:picture:
 Source:source:src@ type srcset sizes media width+ height+
 Image:img:alt src@ srcset sizes crossOrigin! useMap isMap? decoding! loading! fetchPriority! referrerPolicy! name align hspace+ vspace+ longDesc@ border~ lowsrc@
-IFrame:iframe:src@ srcdoc name allow allowFullscreen? width height loading! referrerPolicy! align scrolling frameBorder longDesc@ marginHeight~ marginWidth~
+IFrame:iframe:src@ srcdoc name csp allow allowFullscreen? width height loading! referrerPolicy! align scrolling frameBorder longDesc@ marginHeight~ marginWidth~
 Embed:embed:src@ type width height align name
 Object:object:data@ type name useMap width height align archive code declare? hspace+ standby vspace+ codeBase@ codeType border~
 Video:video:width+ height+ poster@ playsInline? loading!
