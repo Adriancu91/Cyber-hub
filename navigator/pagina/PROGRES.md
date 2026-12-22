@@ -10,7 +10,31 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (22 dec 2026, sesiunea 41)
+## Ultima măsurătoare (22 dec 2026, sesiunea 42)
+Loturile și țintele (rândurile lor în „Loturile”; la 140 și 144 ținta a fost scrisă după primele încercări, deci nu e o predicție curată):
+- **Partea 140, `<template shadowrootadoptedstylesheets>`:** `shadow-dom/declarative/tentative/shadowrootadoptedstylesheets` cel puțin 30 / 37. **Atinsă: 37.**
+- **Partea 141, `dom/events` fără derulare:** cel puțin 146 / 182. **Atinsă: 148** (155 cu partea 142).
+- **Partea 142, rotița și derularea:** `dom/events/scrolling` cel puțin 18 / 39. **Atinsă: 19.**
+- **Partea 143, `element.startViewTransition`:** `css/css-view-transitions` cel puțin 66 / 183. **Atinsă: 68.**
+- **Partea 144, ORB și `keepalive`:** `fetch` cel puțin 362 / 521. **Neatinsă: 360** (programul de la începutul sesiunii, rulat azi separat, dă 351: +9 fișiere, niciunul pierdut).
+
+Cu serverul WPT, doar local, în cloud. 0 căderi ale motorului. „Început” = programul sesiunii 41, construit din nou azi și rulat pe aceleași dosare.
+
+| Ce | Început de sesiune | Acum |
+|---|---|---|
+| `shadow-dom` | 212 / 351 = 60,4 % | **247 / 351 = 70,4 %** |
+| `dom/events` | 140 / 182 = 76,9 % | **155 / 182 = 85,2 %** |
+| `fetch` | 351 / 521 = 67,4 % | **360 / 521 = 69,1 %** |
+| `css/css-view-transitions` | 56 / 183 = 30,6 % | **68 / 183 = 37,2 %** |
+| `pointerevents` | 114 / 188 = 60,6 % | **122 / 188 = 64,9 %** (derularea cu rotița) |
+| `uievents`, `html/webappapis`, `content-security-policy` | 63 / 70, 323 / 346, 797 / 931 | 63 / 70, 323 / 346, 796 / 931 (un fișier care depășește timpul doar cu mașina ocupată) |
+| `html/semantics/scripting-1` | 519 / 560 | 518 / 560 (`modulepreload-referrerpolicy` trece rulat singur) |
+| `dom/nodes`, `dom/ranges`, `the-img-element`, `hr-time`, `user-timing`, `event-timing`, `html/dom` | 391 / 419, 63 / 68, 87 / 130, 10 / 17, 34 / 36, 69 / 74, 209 / 244 (măsurate cu programul nou) | la fel |
+
+**Căutarea scăderilor.** Fișierele picate puse lângă cele ale programului de la început, la `uievents`, `html/webappapis`, `pointerevents`, `long-animation-frame`, `content-security-policy`, `html/semantics/scripting-1`, `fetch`. Găsite și reparate înainte de predare: tranzacția rotiței ținea și când omul muta indicatorul pe alt element (`uievents/.../wheel-basic`); un font cerut dinainte fără CORS era oprit de ORB; un modul CSS cerut prin redirecționare și ținta lui primeau aceeași foaie.
+**Rămase:** fișierele cu variante (`wheel-event-transactions-*`) trec doar pe bucăți, cum le rulează navigatoarele; mutarea țintei rotiței cere ca locul indicatorului să fie căutat în pagina așezată din nou, nu în ultimul cadru desenat. Trecerile de vedere cer pseudo-elementele `::view-transition-*` și animațiile lor. La ORB: scriptul UTF-16 fără BOM cu `charset` pe element tot nu rulează (era așa și înainte).
+
+## Măsurătoarea dinainte (22 dec 2026, sesiunea 41)
 Loturile și țintele (scrise înainte de cod, rândurile lor în „Loturile”):
 - **Partea 137, intervalele din câmpurile de scris (`createValueRange`, `OpaqueRange`):** `dom/ranges` cel puțin 58 / 68. **Atinsă: 63.**
 - **Partea 138, `<iframe csp>` (prima jumătate: atributul și antetul `Sec-Required-CSP`, moștenit de cadrele din cadre):** `content-security-policy/embedded-enforcement` cel puțin 8 / 23. **Atinsă: 8.**
@@ -419,6 +443,8 @@ Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, de
 | 2026-12-22 | B6, partea 140 (`<template shadowrootadoptedstylesheets>`: foile de stil din module, numite de un arbore din umbră scris în HTML) | site-urile făcute din componente (Lit, cele scrise pe server) pot spune direct în HTML ce foi de stil ia fiecare componentă, după numele din harta de importuri; foaia care n-a venit încă stă goală la locul ei și se umple când vine. Măsurat azi cu programul de la început: `shadow-dom/declarative/tentative/shadowrootadoptedstylesheets` **2 / 37**. Ținta, scrisă **după primele încercări** (lucrul a început înainte să fie trecut aici, deci nu e o predicție curată): cel puțin 30 / 37, fără scăderi în `shadow-dom` | gata: **37 / 37**; `shadow-dom` 212 → 246 din 351 (un fișier greu, `declarative/gethtml.html`, depășește timpul doar cu mașina ocupată) |
 | 2026-12-22 | B6, partea 141 (`dom/events`, ce nu e derulare: evenimentele între lumi, ascultătorii din paginile care nu mai sunt active, `relatedTarget` din umbră, ora evenimentului) | măsurat azi cu programul de la început: `dom/events` **140 / 182 = 76,9 %** (27 din cele 42 picate sunt derularea, partea 142). Ținta, scrisă înainte de cod: cel puțin 146 / 182, câștigate în afara dosarului `scrolling` | gata: **148 / 182** (`window.event` și erorile ascultătorilor merg în lumea funcției, ascultătorii unei pagini scoase nu mai rulează, ora evenimentelor rotunjită la 5 µs) |
 | 2026-12-22 | B6, partea 142 (derularea făcută de om: rotița, tastele, sfârșitul derulării `scrollend`) | `dom/events/scrolling` azi **12 / 39** (programul de la început). Ținta, scrisă înainte de cod: cel puțin 18 / 39 | gata: **19 / 39** (tranzacția rotiței, cutia aleasă de legătură pentru derulare: `Page::wheel_scroll`, folosită și de rulatorul de teste ca gazdă); `dom/events` întreg 155 / 182, `pointerevents` 114 → 122 / 188 |
+| 2026-12-22 | B6, partea 143 (trecerile de vedere pe o singură parte a paginii: `element.startViewTransition`) | forma nouă a „view transitions” (Chromium) lasă o bucată din pagină (o listă, un panou) să-și facă singură trecerea, fără să oprească restul paginii. Măsurat azi cu programul de dinaintea părții: `css/css-view-transitions` **56 / 183 = 30,6 %**. Ținta, scrisă înainte de cod: cel puțin 66 / 183 | gata: **68 / 183** (`Element.startViewTransition`, `activeViewTransition` pe element, trecerea sărită cu `InvalidStateError` când elementul pleacă din pagină sau în alt document, ajunge rădăcina, nu se mai vede, e o bucată de rând sau o parte internă a unui tabel). Restul cere pseudo-elementele trecerii și animațiile lor, pe altă sesiune |
+| 2026-12-22 | B6, partea 144 (`fetch`: ce o pagină poate lua de pe alt site fără CORS: „opaque response blocking”, ORB; și cota cererilor `keepalive`) | o pagină rea poate cere, ca „poză” sau „script”, un document cu date al altui site (JSON, HTML, PDF) ca să-l aibă în memoria ei, de unde atacurile de tip Spectre îl pot citi; ORB nu-l mai dă. Măsurat azi cu programul de dinaintea părții: `fetch` **355 / 521 = 68,1 %** (sesiunea 39: 357; de văzut dacă e o scădere adevărată). Ținta, scrisă după primul lucru (cota `keepalive`, un fișier), înainte de ORB: cel puțin 362 / 521, fără scăderi | gata, ținta **neatinsă: 360** (programul de la început, rulat azi separat: 351; cifra dosarului sare cu câteva fișiere de la o rulare la alta); `fetch/orb` 4 → 8 din 13 |
 
 Lipsesc, știut: la WebGL, netezirea marginilor (`antialias`) și placa video (desenăm cu procesorul); la sunet, sunetul din jurul capului (HRTF) și microfonul; la filme, sursele din workeri, DRM (`MediaKeys`), înregistrarea (`MediaRecorder`), iar decodarea MP4 / WebM / MP3 / Ogg e a gazdei; din `WebAssembly` memoria împărțită între fire, obiectele cu curățare automată și modulele aduse cu `import`, din `ServiceWorker` pagina principală adusă de el (deci pornirea fără internet), `addRoutes` și notificările push, în criptare Ed448 / X448 și algoritmii propuși (ML-KEM, ML-DSA, SHA-3…), atributul `csp` al cadrelor, „worklet”-urile, `WebTransport`. Un worker rulează pe rând cu pagina, nu în paralel cu ea.
 

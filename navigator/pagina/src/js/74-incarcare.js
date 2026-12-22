@@ -396,6 +396,8 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el, tag, by) => {
   if (kind === 'module') Object.assign(r, { module: true, wants: (s && url === docResolve(scriptSource(s) ?? '', r.doc) ? r.wants : '') || (outer === null && hExpectedHash(r.doc.view, url)) || '', mode: 'cors', dest: b === 1 ? 'json' : b === 5 ? 'style' : b === 2 ? 'text' : 'script', credentials: cors !== null && lower(cors) === 'use-credentials' ? 'include' : 'same-origin' });
   else Object.assign(r, { mode: cors === null ? 'no-cors' : 'cors', dest: 'script', credentials: credentialsOf(s, cors) });
   r.blocking = s !== null && isBlocking(s, docState(s));
+  // (For ORB: how to read a script of another site that does not say its encoding.)
+  if (s !== null && kind !== 'module') r.hint = hAttr(s.id, 'charset');
   // (Workers have no style sheets.)
   if (b === 5 && outer !== null) { give(false); return; }
   // A module that another one imports: that one asks for it, with the policy with which it came.
@@ -426,7 +428,9 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el, tag, by) => {
     if (x.error === undefined && kind === 'module' && type === '' && b !== 2) x = { error: 'a module without a type' };
     if (keep && x.error === undefined) keep(x);
     if (kind === 'module' && x.error === undefined) { const p = headerPolicy(headerOf(x.headers, 'referrer-policy')) || r.referrerPolicy; if (p) (X.modulePolicies ??= new Map()).set(x.url, p); }
-    give(x.error === undefined, x, kind !== 'module' && s ? hEncoding(lower((hAttr(s.id, 'charset') ?? '').trim())) ?? r.doc.charset : '');
+    // (The encoding named by the answer comes before that of the element: HTML, "fetch a classic script".)
+    const named = x.error === undefined ? typeOf(x.headers)?.params.get('charset') : undefined;
+    give(x.error === undefined, x, kind !== 'module' && s ? (named ? hEncoding(lower(named.trim())) : null) ?? hEncoding(lower((hAttr(s.id, 'charset') ?? '').trim())) ?? r.doc.charset : '');
   });
 });
 
@@ -617,7 +621,7 @@ if (!frame) hOn('ahead', (id, items) => {
         const src = tag === 'script' ? a('src') : a('href') ?? a('xlink:href'), type = a('type'), t = type === null ? (a('language') ? `text/${lower(a('language'))}` : '') : lower(asciiTrim(type)), module = t === 'module';
         if (!src || !allows(d, 'allow-scripts') || (!module && (!JS_TYPES.has(t) || (a('nomodule') !== null && tag === 'script')))) break;
         const url = hResolve(src, base, d.charset);
-        if (url !== null) ask({ ...common, url, dest: 'script', by: 'script', blocking: head && (hTokens(lower(a('blocking') ?? '')).includes('render') || (!module && a('async') === null && a('defer') === null)), ...(module ? { mode: 'cors', credentials: cors !== null && lower(cors) === 'use-credentials' ? 'include' : 'same-origin' } : { mode: cors === null ? 'no-cors' : 'cors', credentials: credentialsOf(null, cors) }) });
+        if (url !== null) ask({ ...common, url, dest: 'script', by: 'script', blocking: head && (hTokens(lower(a('blocking') ?? '')).includes('render') || (!module && a('async') === null && a('defer') === null)), ...(module ? { mode: 'cors', credentials: cors !== null && lower(cors) === 'use-credentials' ? 'include' : 'same-origin' } : { mode: cors === null ? 'no-cors' : 'cors', credentials: credentialsOf(null, cors), hint: a('charset') }) });
         break;
       }
       case 'link': {
@@ -653,7 +657,7 @@ function preloadLink(s, d) {
     if (s.asked !== k) return;
     const ok = earlyFine(r, x);
     // A CSS module is made now: a declarative shadow root may name it (`shadowrootadoptedstylesheets`).
-    if (ok && r.module && r.dest === 'style' && d.view && !S(d.view).dead) S(d.view).api.sheetOf(utf8Text(x.bytes ?? new Uint8Array(0)), r.url);
+    if (ok && r.module && r.dest === 'style' && d.view && !S(d.view).dead) S(d.view).api.earlySheet(utf8Text(x.bytes ?? new Uint8Array(0)), r.url);
     tell(ok);
   };
   if (e.x) addTimer(() => done(e.x), 0, false, []); else e.waiting.push(done);

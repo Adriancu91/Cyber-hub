@@ -2869,7 +2869,9 @@ fn only_what_has_asked_to_come_in() {
             open_net(own, html, |r: &Request| {
                 Some(match r.url.as_str() {
                     "https://alt.ro/liber" => (vec![("Cross-Origin-Resource-Policy", "cross-origin")], "da"),
-                    "https://alt.ro/tacut" | "https://alt.ro/cadru" | "https://exemplu.ro/cadru" => (vec![("Content-Type", "text/html")], "<p>da"),
+                    // (A style sheet: ORB lets it come without CORS, an HTML page not.)
+                    "https://alt.ro/tacut" => (vec![("Content-Type", "text/css")], "p {}"),
+                    "https://alt.ro/cadru" | "https://exemplu.ro/cadru" => (vec![("Content-Type", "text/html")], "<p>da"),
                     "https://exemplu.ro/bun" => (vec![("Content-Type", "text/html"), ("Cross-Origin-Embedder-Policy", "require-corp")], "<script>fetch('https://alt.ro/tacut', { mode: 'no-cors' }).catch(() => top.postMessage('in cadru nu', '*'))</script>"),
                     "https://exemplu.ro/rapoarte" => (vec![], ""),
                     _ => return None,
@@ -3794,5 +3796,44 @@ fn ranges_on_field_text() {
         );
         // (This tree is not laid out: no boxes; WPT `dom/ranges/tentative` checks them with the layout.)
         assert_eq!(lines(&mut p), ["2 5 true false undefined", "2 5", "0 0 true", "0 0 0", "IndexSizeError", "TypeError", "NotSupportedError", "0 0"]);
+    });
+}
+
+/// `<template shadowrootadoptedstylesheets>` (CSS modules named through the import map) and the wheel: its transaction and the box it scrolls.
+#[test]
+fn declared_sheets_and_the_wheel() {
+    run(|| {
+        let mut p = open("<script type=importmap>{ \"imports\": { \"blue\": \"data:text/css,b { color: blue }\" } }</script>\
+            <div id=h><template shadowrootmode=open shadowrootserializable shadowrootadoptedstylesheets='blue blue nowhere'><b>x</b></template></div>\
+            <script>const r = document.getElementById('h').shadowRoot; console.log(r.adoptedStyleSheets.length, r.adoptedStyleSheets[0].cssRules[0].cssText);\
+            console.log(document.getElementById('h').getHTML({ serializableShadowRoots: true }).includes('shadowrootadoptedstylesheets=\"blue blue nowhere\"'), document.createElement('template').shadowRootAdoptedStyleSheets === '');\
+            const c = document.getElementById('h').cloneNode(true); console.log(c.shadowRoot === null);\
+            const e1 = new Event('a'), e2 = new Event('b'); console.log(Math.round(e1.timeStamp * 1000) % 5, Math.round(e2.timeStamp * 1000) % 5);</script>");
+        assert_eq!(lines(&mut p), ["1 b { color: blue; }", "true true", "true", "0 0"]);
+        // (Nothing is laid out here: the wheel only goes to its target, and nothing breaks.)
+        let h = by_id(&p, "h");
+        assert!(p.wheel(Some(h), 5.0, 5.0, 0.0, 30.0));
+        p.wheel_scroll(Some(h), 0.0, 30.0);
+        p.wheel_scroll(None, 0.0, -30.0);
+        assert!(lines(&mut p).is_empty());
+    });
+}
+
+/// ORB: without CORS, a page of another site gets scripts, sheets and pictures, never its data.
+#[test]
+fn opaque_answers_that_are_blocked() {
+    run(|| {
+        let (l, _) = open_net(&[], "<script>const g = (u) => fetch(u, { mode: 'no-cors' }).then((r) => r.type, (e) => e.name);\
+            (async () => { console.log(await g('https://alt.ro/date.json'), await g('https://alt.ro/s.js'), await g('https://alt.ro/text'), await g('https://alt.ro/pdf'), await g('https://alt.ro/lipsa')) })()</script>", |r: &Request| {
+            Some(match r.url.as_str() {
+                "https://alt.ro/date.json" => (vec![("Content-Type", "application/json")], "{\"a\": 1}"),
+                "https://alt.ro/s.js" => (vec![("Content-Type", "application/json")], "var a = 1; a++;"),
+                "https://alt.ro/text" => (vec![("Content-Type", "text/plain")], "hello, world!"),
+                "https://alt.ro/pdf" => (vec![("Content-Type", "application/pdf")], "%PDF-1.4"),
+                "https://alt.ro/lipsa" => (vec![], "{}"),
+                _ => return None,
+            })
+        });
+        assert_eq!(l, ["TypeError opaque TypeError TypeError opaque"]);
     });
 }

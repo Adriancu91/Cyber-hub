@@ -995,7 +995,13 @@ function doFetch(r, end) {
         if (empty) a.feed?.drop();
         fin({ status: a.status, text: a.text, headers: h, bytes: empty || a.feed ? null : a.bytes, feed: empty ? undefined : a.feed, url, redirected: hops > 0, crossed: hops > 0 && urls.some((x) => originOfUrl(x) !== originOfUrl(urls[0])), type, referrer: ref, noBody: NULL_BODY.has(a.status), checked: r.wants, signers: a.signers });
         };
-        if (nav) given(a); else checkAnswer(a, r, url, method, type, (a) => { if (!stopped) given(a); else a.feed?.drop(); }, (error) => { if (!stopped) refuse({ error }); });
+        const pass = (a) => { if (nav) given(a); else checkAnswer(a, r, url, method, type, (a) => { if (!stopped) given(a); else a.feed?.drop(); }, (error) => { if (!stopped) refuse({ error }); }); };
+        // (A font asked for early without CORS is let through, as in Chromium: its page would read it with CORS anyway.)
+        if (type !== 'opaque' || nav || r.mode !== 'no-cors' || r.own || r.dest === 'font') { pass(a); return; }
+        const head = orbHead(a), blocked = () => refuse({ error: 'the other site does not give this to pages of other sites (ORB)' });
+        if (head === true) pass(a); else if (head === false) { a.feed?.drop(); blocked(); }
+        else if (!a.feed) { if (orbBody(a, a.bytes ?? new Uint8Array(0), r.hint)) pass(a); else blocked(); }
+        else gather(a.feed, (bytes, error) => { if (stopped) return; if (error !== null) { refuse({ error }); return; } const whole = { ...a, feed: undefined, bytes }; if (orbBody(whole, bytes, r.hint)) pass(whole); else blocked(); });
       });
     };
     const key = preflight ? asKey(origin, url, credentials, partitionOf(r.doc)) : '';
@@ -1042,6 +1048,7 @@ function doFetch(r, end) {
   step();
   return () => { stopped = true; stop(); };
 }
+const KEEPALIVE_QUOTA = 65536;
 function fetch(input, init = undefined) {
   const p = Promise.withResolvers(), from = new Error();
   let r;
@@ -1051,21 +1058,32 @@ function fetch(input, init = undefined) {
   let stop = () => {}, response = null;
   addAbort(signal, () => {
     stop();
+    release();
     p.reject(signal.reason);
     if (response && response.body && !bodyUsed(response)) { response.body.error = signal.reason; const b = response.bodyStream ?? response.body.stream; if (b) streamError(S(b), signal.reason); } else if (response?.body?.stream) streamError(S(response.body.stream), signal.reason);
   });
+  // `keepalive`: the bodies of such requests still on the way, for all the page, are at most 64 KiB (Fetch, "fetch" step 4).
+  let kept = 0;
+  const release = () => { if (kept) { S(document).keptBytes -= kept; kept = 0; } };
   const go = (bytes) => {
     if (signal.aborted) return;
+    if (s.keepalive && bytes && bytes.length) {
+      const d = S(document), used = d.keptBytes ?? 0;
+      if (bytes.length > KEEPALIVE_QUOTA - used) { p.reject(new TypeError('Failed to fetch: the bodies of keepalive requests are over 64 KiB')); return; }
+      d.keptBytes = used + bytes.length; kept = bytes.length;
+    }
     stop = doFetch({
       method: s.method, url: s.url, dangling: s.dangling, blob: s.blob, headers: S(s.headers).list, bytes, streamed: !!s.body?.stream, mode: s.mode, credentials: s.credentials, redirect: s.redirect, origin: originText(S(document)), referrer: s.referrer, referrerPolicy: s.referrerPolicy, cache: s.cache, wants: s.integrity.trim(), whole: S(win).whole, kept: s.keepalive, first: s.first, navigates: s.mode === 'navigate',
     }, answer);
   };
   const answer = (a) => {
+      if (a.error !== undefined) release();
       if (a.error !== undefined) { settling('Window.fetch', false, from); p.reject(a.stopped ? new DOMException('The page was stopped', 'AbortError') : networkError(a.error)); return; }
       const wants = s.integrity.trim();
       if (a.checked === wants) ; else if (a.feed && wants !== '') { gather(a.feed, (bytes, error) => (error === null ? answer({ ...a, feed: undefined, bytes }) : p.reject(networkError(error)))); return; }
       if (a.checked !== wants && wants !== '' && !fitsWants(wants, a)) { p.reject(networkError('the content is not the expected one (integrity)')); return; }
-      response = { hidden: a.hidden, type: a.type, url: a.url, redirected: a.redirected, status: a.status, statusText: a.text, headers: newHeaders('immutable', a.headers), body: a.feed ? { stream: feedStream(a.feed) } : a.bytes === null ? null : { bytes: a.bytes }, used: false };
+      response = { hidden: a.hidden, type: a.type, url: a.url, redirected: a.redirected, status: a.status, statusText: a.text, headers: newHeaders('immutable', a.headers), body: a.feed ? { stream: feedStream(a.feed, kept ? release : null) } : a.bytes === null ? null : { bytes: a.bytes }, used: false };
+      if (!a.feed) release();
       settling('Window.fetch', true, from);
       p.resolve(brand(oCreate(Response.prototype), response));
   };
@@ -1116,12 +1134,63 @@ if (!frame?.worker) idl(FetchLaterResult);
 function sendLater(w) { for (const x of [...S(laterOwner(w)).later ?? []]) if (x.win === w) x.send(); }
 
 /** Waits for the whole answer. */
+// ---- "opaque response blocking" (ORB, the Fetch proposal that follows CORB): what a page asks for without CORS from another site
+// is given to it only if it is a picture, a sound, a film, a script or a style sheet; documents and data (HTML, JSON, PDF…) never.
+
+const ORB_SAFE = new Set(['text/css', 'image/svg+xml']);
+/** HTML, JSON and XML: never with `nosniff`, whatever the bytes look like. */
+const orbBlocklisted = (e) => e === 'text/html' || e === 'application/json' || e === 'text/json' || e.endsWith('+json') || e === 'text/xml' || e === 'application/xml' || e.endsWith('+xml');
+const ORB_NEVER = new Set(['application/gzip', 'application/msexcel', 'application/mspowerpoint', 'application/msword', 'application/msword-template', 'application/pdf',
+  'application/vnd.ces-quickpoint', 'application/vnd.ces-quicksheet', 'application/vnd.ces-quickword', 'application/vnd.ms-excel', 'application/vnd.ms-excel.sheet.macroenabled.12',
+  'application/vnd.ms-powerpoint', 'application/vnd.ms-powerpoint.presentation.macroenabled.12', 'application/vnd.ms-word', 'application/vnd.ms-word.document.12',
+  'application/vnd.ms-word.document.macroenabled.12', 'application/vnd.msword', 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'application/vnd.openxmlformats-officedocument.presentationml.template', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.template', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.template', 'application/vnd.presentation-openxml', 'application/vnd.presentation-openxmlm',
+  'application/vnd.spreadsheet-openxml', 'application/vnd.wordprocessing-openxml', 'application/x-gzip', 'application/x-protobuf', 'application/x-protobuffer', 'application/zip',
+  'multipart/byteranges', 'multipart/signed', 'text/event-stream', 'text/csv', 'text/vtt', 'audio/mpegurl', 'application/vnd.apple.mpegurl', 'application/dash+xml']);
+/** The first bytes are those of a picture, a sound or a film (MIME Sniffing 6.1 and 6.2, the patterns only). */
+function mediaBytes(b) {
+  const at = (i, ...x) => x.every((v, j) => v === null || b[i + j] === v), ascii = (i, s) => [...s].every((c, j) => b[i + j] === c.charCodeAt(0));
+  if (at(0, 0, 0, 1, 0) || at(0, 0, 0, 2, 0) || ascii(0, 'BM') || ascii(0, 'GIF87a') || ascii(0, 'GIF89a') || at(0, 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a) || at(0, 0xff, 0xd8, 0xff)) return true;
+  if (ascii(0, 'RIFF') && (ascii(8, 'WEBPVP') || ascii(8, 'WAVE') || ascii(8, 'AVI '))) return true;
+  if (ascii(4, 'ftyp') || at(0, 0x1a, 0x45, 0xdf, 0xa3) || ascii(0, 'OggS\0') || ascii(0, 'ID3') || ascii(0, 'fLaC') || ascii(0, 'FORM') || ascii(0, '.snd') || ascii(0, 'MThd')) return true;
+  // (An MP3 frame without a header: the sync bits.)
+  return b.length > 1 && b[0] === 0xff && (b[1] & 0xe0) === 0xe0 && (b[1] & 0x06) !== 0;
+}
+/** Does ORB give this answer `a` (with its whole body) to the page? `head` = what can be said from the headers only (undefined = it needs the body). */
+function orbHead(a) {
+  const m = typeOf(a.headers), sniffless = nosniff(a.headers), e = m?.essence ?? null;
+  if (e !== null && (SCRIPT_TYPES.has(e) || ORB_SAFE.has(e))) return true;
+  if (e !== null && ORB_NEVER.has(e)) return false;
+  if (e !== null && sniffless && orbBlocklisted(e)) return false;
+  if (a.status === 206) { const r = /^\s*bytes\s+(\d+)\s*-/i.exec(headerOf(a.headers, 'content-range') ?? ''); if (r && +r[1] !== 0) return false; }
+  // (Films and sounds are not held back to be looked at: they come as they are read.)
+  if (e !== null && /^(?:audio|video)\//.test(e) && !sniffless) return true;
+  return undefined;
+}
+function orbBody(a, bytes, hint = null) {
+  const m = typeOf(a.headers), e = m?.essence ?? null;
+  if (mediaBytes(bytes.subarray(0, 1024))) return true;
+  if (nosniff(a.headers)) return false;
+  if (e === null) return true;
+  // (An error page of the server is let through, as in Chromium: what it says is not the data asked for.)
+  if (a.status >= 400) return true;
+  if (a.status < 200 || a.status > 299) return false;
+  if (/^(?:image|audio|video)\//.test(e)) return false;
+  // (The encoding: the answer's, else that which the element asks for, as for its script.)
+  const charset = m.params.get('charset') ?? hint;
+  const text = bytes[0] === 0xfe && bytes[1] === 0xff ? hDecode('utf-16be', bytes.slice().buffer, true) ?? '' : bytes[0] === 0xff && bytes[1] === 0xfe ? hDecode('utf-16le', bytes.slice().buffer, true) ?? '' : charset ? hDecode(hEncoding(lower(charset)) ?? 'utf-8', bytes.slice().buffer, true) ?? '' : utf8Text(bytes);
+  // Data, not a script.
+  try { JSON.parse(text); return false; } catch { /* not JSON */ }
+  return newRealm.parses(text);
+}
 function gather(feed, then) { const list = []; feed.read((b) => { list.push(b); }, (error) => then(concat(list), error)); }
 /** The body of a Response whose bytes are still coming. */
-function feedStream(feed) {
+function feedStream(feed, done = null) {
   const o = oCreate(ReadableStream.prototype);
-  const st = newStream(o, { __proto__: null, cancel: () => feed.drop(), mark: 0, bytes: true, started: true });
-  feed.read((b) => { if (b.length) byteEnqueue(st.c, b); }, (error) => { if (error !== null) streamError(st, networkError(error)); else endReadable(st); });
+  const st = newStream(o, { __proto__: null, cancel: () => { feed.drop(); done?.(); }, mark: 0, bytes: true, started: true });
+  feed.read((b) => { if (b.length) byteEnqueue(st.c, b); }, (error) => { done?.(); if (error !== null) streamError(st, networkError(error)); else endReadable(st); });
   return o;
 }
 // ---- XMLHttpRequest

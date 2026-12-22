@@ -8004,6 +8004,12 @@ pub fn nested_script(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) 
     r
 }
 
+/// `parses(text)` of the prelude: does the text parse as a Script, early errors included? Nothing of it runs.
+pub fn parses(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let src = vm.to_string(args.first().unwrap_or(&Value::Undefined))?;
+    Ok(Value::Bool(crate::parser::parse_program(src.units(), false, vm.limits.max_nesting).is_ok()))
+}
+
 /// `enumerable(class)`: what Web IDL wants of the members of an interface, on the class and on its prototype.
 pub fn enumerable(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     if let Some(c) = args.first().and_then(slot_obj) {

@@ -460,14 +460,18 @@ for (const X of [win.HTMLStyleElement, win.HTMLLinkElement]) {
 /** The CSS modules of this window: one sheet for each address. And the empty sheets of declarative shadow roots
  *  that wait for one: address → [[root (state), sheet]]. */
 const cssModules = new Map(), cssWaiting = new Map();
-/** The object of a style sheet imported as a module (`with { type: 'css' }`): the same one for the same address. */
-function cssModule(text, url) {
-  const had = cssModules.get(url);
-  if (had) return had;
+/** Sheets made here before the engine has a module for them (`data:`, `modulepreload`): the engine takes them when it makes it. */
+const cssEarly = new Map();
+/** The object of a style sheet imported as a module (`with { type: 'css' }`). Each module of the engine has its own (a redirect
+ *  and its target are two); `early` = made here, not by the engine. */
+function cssModule(text, url, early = false) {
+  const had = early ? cssModules.get(url) : cssEarly.get(url);
+  if (had) { if (!early) cssEarly.delete(url); return had; }
   const s = new CSSStyleSheet();
   // The addresses in it are relative to its own.
   s.replaceSync(wholeUrls(text, url));
-  if (cssModules.size < 4096) cssModules.set(url, s);
+  if (early && cssEarly.size < 4096) cssEarly.set(url, s);
+  if (!cssModules.has(url) && cssModules.size < 4096) cssModules.set(url, s);
   const w = cssWaiting.get(url);
   if (w) {
     cssWaiting.delete(url);
@@ -476,7 +480,8 @@ function cssModule(text, url) {
   }
   return s;
 }
-S(win).api.sheetOf = cssModule;
+S(win).api.sheetOf = (text, url) => cssModule(text, url);
+S(win).api.earlySheet = (text, url) => cssModule(text, url, true);
 /** `<template shadowrootadoptedstylesheets>`: the sheets named there, by the import map of this window; one that
  *  has not come yet is an empty one, put in its place when it comes. */
 S(win).api.declaredSheets = (root, text, base) => {
@@ -485,7 +490,7 @@ S(win).api.declaredSheets = (root, text, base) => {
     const url = hModuleUrl(win, name, base);
     if (url === null) continue;
     let s = cssModules.get(url);
-    if (!s && url.startsWith('data:')) { const d = readData(url); if (typeof d !== 'string' && d.mime?.essence === 'text/css') s = cssModule(utf8Text(new Uint8Array(d.data)), url); }
+    if (!s && url.startsWith('data:')) { const d = readData(url); if (typeof d !== 'string' && d.mime?.essence === 'text/css') s = cssModule(utf8Text(new Uint8Array(d.data)), url, true); }
     if (!s) {
       s = new CSSStyleSheet();
       const w = cssWaiting.get(url);
