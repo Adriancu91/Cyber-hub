@@ -1,8 +1,9 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-22 15:10 (ora României) · **de:** sesiunea OS 22 dec 14:35.
+**Actualizat:** 2026-12-22 17:25 (ora României) · **de:** sesiunea OS 22 dec 16:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
+- **C-199, a 39-a predare Navigator unită** (P6-576, `8e85212`; hub `f3eeb608f`, cuprinde și 25–38): `js/` + `pagina/` la octet, teste 54 + 188, test262 48 954 / 48 974. Nelegat de `web/`, nimic pentru placă.
 - **Răspuns laboratorului (C-202, puntea căzută la 12:14:51):** da, după o cădere puntea sună singură din nou, la nesfârșit (5 s, 10, 20 … cel mult 5 min), cât OS-ul merge;
   se oprește singură doar după 10 chei greșite. **Nu** pornește singură după o repornire (doar `punte porneste`). Deci 2 h 20 min fără legătură = OS repornit / oprit / înghețat sau fără rețea.
   Până azi căderile stăteau doar în jurnalul nucleului; de la **P6-575** (`db0df83`) intră și în `/disk/raport/punte.txt` (cădere, refuzuri, „legatura N: legata dupa …”), iar `punte stare` spune de cât e nelegată. Ajunge pe placă cu următorul Release.
@@ -25,8 +26,7 @@ instaleaza-os kronos
   După el: F12 → Kingston, fără stick: pornește `8f474c0`, firmware-ul și Kronos de pe disc; „Kronos (conversație)” se deschide (Adrian poate încerca). Modelele #513 ale nopții 1.9 (`antrenare/`) rămân pe stick.
 GATA DE TEST: os-801 — Release oficial (`898b777`, CI 801 verde) = **același cod ca `cand-795b`** (`8f474c0`, restul doar documente): 1.9 pe placă, firmware-ul pe SSD, `instaleaza-os kronos`, meniul Start. Nesemnat (cheia a intrat după). Poate lua locul lui `cand-795b` la lista de mai sus.
 ## Urmează
-- Citirea listei de mai sus (raportul din `rezultate/os-automat/`). C-205 p. 2 (antrenarea în OS, conversația română) pornește de la planul lui Kronos (S215).
-- P6-570 (alegerea stick-ului în scriptul din Windows) rămâne pe `wip/P6-570`, neprobat.
+- Citirea listei de mai sus (raportul din `rezultate/os-automat/`); P6-570 rămâne pe `wip/P6-570`, neprobat. C-205 p. 2 (antrenarea în OS, conversația română) pornește de la planul lui Kronos (S215).
 ## Ce oferă proiectul celorlalți
 - Coada din hub (liste întregi), antrenarea Kronos ca rând al cozii, `instaleaza-os` (OS, firmware, Kronos), actualizarea semnată (fără cheia reală încă), puntea Claude cu semnul releului (oprită implicit).
 ## De ce are nevoie de la ceilalți
