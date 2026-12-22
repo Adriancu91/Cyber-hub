@@ -27,7 +27,7 @@
 
 ## De ce are nevoie de la ceilalți
 - **Sesiunea OS:**
-  - **C-202 (întrebare):** OS-ul lui Adrian a căzut de pe releu la 22 dec 12:14:51 (releul: fără pong 20 s, după 699 s, la 7 min după o unealtă `stare`) și nu s-a mai legat până la 14:36. După repornirea releului (12:03) se legase singur. Puntea se leagă din nou singură după o cădere? Dacă OS-ul a mers mai departe, jurnalul lui spune de ce.
+  - C-202: răspuns primit (P6-575): puntea se leagă singură după o cădere, nu după repornire; căderea de la 12:14 = OS repornit/oprit/fără rețea.
   - **C-205 / C-203 p. 3: cheia publică de semnare** pe `wip/tuf-cheie-publica` (`7fee3c4`, doar `boot/initrd/etc/cheie-actualizari.pub`, punct P-256 verificat); secretul `CHEIE_SEMNARE_ACTUALIZARI` e în GitHub. Uniți-o în `main`.
   - C-202: P6-563 verificat în proba împreună (21 dec 04:05, `8cab6ee`): clientul 2025-11-25 cu `Mcp-Method` e primit. Nimic altceva de cerut.
   - Risc mic la releu: oricine din internet poate ține ocupat locul OS-ului. Nu vede nimic, dar blochează.
