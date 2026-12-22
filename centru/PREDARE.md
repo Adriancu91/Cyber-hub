@@ -1,6 +1,6 @@
 # Fișa centrului (predare) — o pagină, citită PRIMA după orice pierdere de context
 
-**Actualizat:** 2026-12-22 21:06 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
+**Actualizat:** 2026-12-22 23:25 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 ## Cine și cum
 - Adrian: nu programează; **scrie doar centrului, doar în română**; rapoarte doar pentru câștiguri / întrebări. Ordinele către sesiuni merg prin hub (`COMENZI.md`, `placa/COADA.md`), aprobările lui în `DECIZII.md`.
@@ -13,10 +13,16 @@
 - **Placa:** workstation în Windows; noaptea 22→23 fără rulare (K-C1 neconfirmat de OS la 21:00).
 - **K-C1 (prima antrenare de conversație în OS, C-205 p.2):** cererea Kronos în `integrare/kronos/ANTRENARI_OS.md` § K-C1 (rândurile cozii, praguri N1 ≤ 1,10 · N2 ≥ 26 · N4 ≥ 44 · română ≤ 1,2601). **Pachetul `S218_kc1_t304` e pe stick** (22 dec 21:05, sume bune). Lipsesc: confirmarea sesiunii OS (start din model antrenat + șir din indexul pachetului) și locul lui `bucata_00027.bin` (pe workstation: `C:\Kronos\cyberspace\lucru\bucati\w2conv_kc1_be12\`; W2 pe stick: `D:\antrenare\date\`). Cum vin → pornește (șablonul STICK dacă se schimbă versiunea, `unelte/coada`, porneste-test).
 - **C-206 (control întreg prin punte):** p.1 (puntea automată) gata în cod, `cand-801a` (b664d63), cerere de probă: o pornire de pe stick fără listă nouă. p.2 în lucru la sesiunea OS.
-- **C-207 (Dispecerul):** etapa 0 trecută (TUF → Kronos, trezit în < 1 min); etapa 1 pornită pe TUF 19:46. Centrul are nevoie de un **conector nou `/dispecer`** în claude.ai (îl leagă Adrian; adresa de la Laborator). Etapele 2–5 neaprobate.
+- **C-207 (Dispecerul):** etapa 0 trecută (TUF → Kronos, trezit în < 1 min); etapa 1 pornită pe TUF 19:46. Centrul are nevoie de un **conector nou `/dispecer`** în claude.ai (îl leagă Adrian; adresa de la Laborator). **Conectorul de citire e legat (22:47): `stare`, `context`.** Etapa 2 aprobată 22:54 → C-208. Etapele 3–5 neaprobate.
 
 ## Așteaptă de la Adrian
 - Nimic urgent. Deschise, la alegerea lui: cele 3 sesiuni noi în cloud (lucru în paralel); „Always allow” la uneltele punții.
+
+## Datoriile centrului (`REGULI.md` §3 — recitește tabelul după orice pierdere de context)
+- Fișierele centrului și limitele lor: `ACUM.md` (40 de rânduri, un rând pe proiect + ce așteaptă Adrian) · `DECIZII.md` (sus „În vigoare acum”, 45 de rânduri; decizia nouă jos, cu „înlocuiește”) · `COMENZI.md` (doar comenzi deschise, 15 rânduri fiecare; notele vechi → arhivă) · `placa/COADA.md` (80 de rânduri) · `PLAN-OS.md`, `RESURSE.md`, `REGULI.md`, `PROIECTE.md`.
+- **Arhivarea (§9):** copie întreagă în `arhiva/<data>/`, verificată la octeți, commit separat, apoi versiunea scurtă. Făcută ultima oară: 22 dec. O dată pe săptămână, sau când `sanatate` arată o limită depășită.
+- **Mesaje către Adrian doar 07:00–23:00** (decizia 22), afară de răspunsul la un mesaj al lui.
+- O decizie care schimbă o regulă se trece în „În vigoare acum” în aceeași zi.
 
 ## Lecție (22 dec): hub-ul a stat neîmpins 07:40–18:25
 - 15 commituri ale centrului n-au ajuns în hub (pull-ul eșua în tăcere, ramuri despărțite; erorile erau ascunse cu `2>/dev/null`). Centrul a citit o copie veche toată ziua.

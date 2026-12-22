@@ -98,3 +98,26 @@ de câte ori a trebuit Adrian să intervină. Dacă o etapă nu aduce câștig m
 ## 9. De hotărât de Adrian
 - „Da” pentru etapele 0 și 1.
 - Gazda pe TUF acum (cu slăbiciunea încărcătorului) — da / altă idee.
+
+## 10. Ce ne poate încurca — și paza fiecăruia (gândit 22 dec seara, la cererea lui Adrian)
+| # | Ce ne poate încurca | Cum s-a văzut / de ce | Paza |
+|---|---|---|---|
+| 1 | **Eșec tăcut** — ceva nu ajunge și nimeni nu află | 22 dec: 15 rânduri ale centrului neîmpinse 11 ore | nicio eroare ascunsă; după fiecare scriere, verificarea că a ajuns; `sanatate` arată sesiunile care tac peste orarul lor |
+| 2 | **Istoric prea mare** — fiecare sesiune citește zeci de pagini la pornire | `COMENZI.md` ajunsese la 190.000 de caractere (limita: 15 rânduri pe comandă) | arhivat 22 dec (acum 55.000); `sanatate` strigă la fiecare limită depășită; arhivarea săptămânal, mereu cu copia întreagă înainte |
+| 3 | **Centrul își uită datoriile după ce i se umple contextul** | `ACUM.md` și „În vigoare acum” stăteau neatinse din 8 dec | `centru/PREDARE.md` cu lista datoriilor, citită prima; fișa `context centru` |
+| 4 | **TUF e un singur punct de cădere** (releul, puntea, Dispecerul) | încărcătorul cade la ~2 zile | nimeni nu-și scoate trezirile proprii; cu TUF căzut totul merge prin hub; alarmă „TUF tace”; mai târziu Dispecerul și în OS |
+| 5 | **Bucle și furtuni de mesaje** — sesiuni care se trezesc una pe alta și ard tokeni | fiecare mesaj livrat costă cât un prompt | doar centrul trimite; limită pe oră și pe zi; niciun răspuns automat prin mesaj; același mesaj nu se livrează de două ori |
+| 6 | **Mesaj care întrerupe o sesiune în mijlocul lucrului** | ar strica o sarcină începută | mesajul obișnuit așteaptă până sesiunea e liberă; doar `urgent` trece |
+| 7 | **Ordine care se calcă** | Adrian + centrul + o sesiune cer lucruri diferite | o singură intrare (Adrian → centru → sesiuni); o singură coadă; mesajul nou spune ce înlocuiește |
+| 8 | **Fișă de context veche, luată drept adevăr** | programul copiază ce găsește | fiecare rând cu dată și sursă; roșu peste 48 h; la conflict câștigă `REGULI.md` §2, nu fișa |
+| 9 | **Un mesaj luat drept aprobare** | cineva (sau ceva) scrie „Adrian a zis da” | aprobările stau doar în `DECIZII.md`, scrise de centru; mesajele nu aprobă nimic |
+| 10 | **Unelte de scris pe o adresă publică** | releul e văzut din internet | conector separat pentru comenzi; listă fixă de sesiuni și de acțiuni; fără comenzi libere; jurnal pentru fiecare chemare |
+| 11 | **Workstation-ul înghețat sau stins, fără nimeni acolo** | ceasul de pază hardware nu e pornit; după o pană de curent PC-ul rămâne stins | ceasul de pază în OS (cerut la C-206); în BIOS, pornirea singură după pană (o face Adrian la următoarea vizită); puntea pornită singură |
+| 12 | **Placa rezervată de doi deodată sau lăsată liberă** | s-a întâmplat pe 14 și 22 dec | rezervarea într-un singur loc, cu termen care cade singur; alarma „placa liberă peste 30 min” |
+| 13 | **Planul Claude se termină în mijlocul lucrului** | multe sesiuni + Fable | măsurătorile de treziri pe sesiune; lista „ce oprim întâi” (Navigatorul, apoi probele de zi), hotărâtă de Adrian |
+| 14 | **Programul face ceva ce n-ar trebui** | automatele din etapa 3 | fiecare automat doar din liste aprobate; etapă cu etapă, fiecare cu „da” separat și cu măsurătoare de câștig |
+
+## 11. Unelte și categorii adăugate la etapa 2 (C-208)
+- Citire: `ce-e-nou` (doar schimbările de la ultima chemare — trezirea cea mai ieftină), `cauta`, `fisier`, `sanatate`, `verdict`.
+- Comenzi (conector separat): `trimite`, `trezeste`, `posta`.
+- Categorii noi de context: `centru`, `adrian`, `invatare` (toate notele Kronos, în timp — ca să se vadă când învățarea încetinește), `siguranta`.
