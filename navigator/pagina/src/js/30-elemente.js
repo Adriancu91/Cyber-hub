@@ -753,7 +753,7 @@ function pseudoName(t) {
   const m = /^::?(before|after|first-line|first-letter)$/i.exec(p);
   if (m !== null) return `::${lower(m[1])}`;
   // (The name of a view transition is said as it is written.)
-  const n = /^::(view-transition-(?:group|image-pair|old|new))\(\s*(\*|-?-?[a-zA-Z_][\w-]*)\s*\)$/i.exec(p);
+  const n = /^::(view-transition-(?:group|image-pair|old|new))\(\s*(\*|(?:-?-?(?:[a-zA-Z_]|\\.)(?:[\w-]|\\.)*))\s*\)$/i.exec(p);
   if (n !== null) return `::${lower(n[1])}(${n[2]})`;
   return /^::(?:marker|backdrop|selection|placeholder|file-selector-button|target-text|spelling-error|grammar-error|checkmark|picker-icon|details-content|cue|scroll-marker(?:-group)?|-webkit-[a-z-]+|search-text|view-transition|picker\(\s*select\s*\)|highlight\(\s*-?-?[a-z_][\w-]*\s*\)|view-transition-(?:group|image-pair|old|new)\(\s*(?:\*|-?-?[a-z_][\w-]*)\s*\))$/i.test(p) ? lower(p).replace(/\s+/g, '') : '';
 }
@@ -775,6 +775,8 @@ function pseudoValue(s, k) {
 /** (What the page engine leaves as a calculation is worked out here.) */
 function computedValue(el, k) {
   let v = computedText(el, k);
+  // (While an element has a transition of its own, it keeps its names to itself: CSS View Transitions 2.)
+  if (k === 'view-transition-scope' && el.viewing && el.viewing.phase !== 'done' && (v === 'none' || v === '')) return 'all';
   if (typeof v === 'string' && v !== '') {
     if (k === 'line-height' && /^[\d.]+$/.test(v)) v = `${+(+v * (parseFloat(styleAsNow(el, 'font-size')) || 16)).toPrecision(6)}px`;
     else if (/^stroke-(?:dash|width)/.test(k) && /\d(?![\w.%])/.test(v) && !v.includes('(')) v = v.replace(/(^|[\s,])([+-]?[\d.]+)(?=$|[\s,])/g, '$1$2px');

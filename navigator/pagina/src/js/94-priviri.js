@@ -83,7 +83,9 @@ function activateView(t) {
     if (visibilityOf(t.d) === 'hidden') { skipView(t, newError('InvalidStateError', 'The page is not seen')); return; }
     if ([...(t.now?.values() ?? [])].some((c) => undrawn(c.id))) { skipView(t, newError('InvalidStateError', 'An element of the transition is not drawn')); return; }
     const busy = t.waits > 0 || t.d.self.getAnimations().some((a) => (a.playState === 'running' || a.playState === 'paused' || a.pending) && /^::view-transition/.test(a.effect?.pseudoElement ?? ''));
-    if (busy) { addTimer(() => beforeFrame(look), 0, false, []); return; }
+    if (busy) { t.ending = false; addTimer(() => beforeFrame(look), 0, false, []); return; }
+    // (The pseudo-elements are still drawn in the frame where their animations end; they go in the next one.)
+    if (!t.ending) { t.ending = true; addTimer(() => beforeFrame(look), 0, false, []); return; }
     t.phase = 'done';
     if (t.holder.viewing === t) t.holder.viewing = null;
     clearPseudos(t);
@@ -103,7 +105,14 @@ function captureNames(t) {
   const scope = scopeOf(t), out = new Map();
   if (!scope) return out;
   const [lx, ly] = t.holder === t.d ? [0, 0] : (() => { const r = hRects(scope.id); return r.length ? [r[0], r[1]] : [0, 0]; })();
-  for (const id of inclusiveDescendants(scope.id)) {
+  // (In tree order; an element with its own `view-transition-scope` keeps itself and what is in it to itself.)
+  const ids = [], walk = (id) => {
+    if (id !== scope.id && !/^(?:none|)$/.test(hStyle(id, 'view-transition-scope') ?? '')) return;
+    ids.push(id);
+    for (let c = hFirst(id); c !== null; c = hNext(c)) if (hKind(c) === ELEMENT) walk(c);
+  };
+  walk(scope.id);
+  for (const id of ids) {
     const r = hRects(id);
     if (r.length === 0) continue;
     let name = hStyle(id, 'view-transition-name') ?? 'none';
@@ -111,6 +120,8 @@ function captureNames(t) {
     if (name === 'none' || name === '') continue;
     if (name === 'auto' || name === 'match-element') name = `-ua-${name}-${id}`;
     if (out.has(name)) return null;
+    // (An element is in one transition only: CSS View Transitions 2, scoped transitions.)
+    for (const o of t.d.transitions ?? []) if (o !== t && o.phase !== 'done' && [...(o.now ?? o.old ?? new Map()).values()].some((c) => c.id === id)) return null;
     const look = {};
     for (const k of GROUP_STYLES) look[k] = hStyle(id, k) || GROUP_FIRST[k];
     const classes = (hStyle(id, 'view-transition-class') ?? 'none').split(/\s+/).filter((c) => c && c !== 'none');
@@ -131,7 +142,7 @@ function setupPseudos(t) {
   let css = '', frames = UA_FRAMES, lines = '';
   for (const n of names) {
     const o = t.old?.get(n), c = t.now.get(n), e = CSS.escape(n), last = c ?? o;
-    lines += `${n}\t${last.classes.join(' ')}\t${o ? 1 : 0}\t${c ? 1 : 0}\n`;
+    lines += `${e}\t${last.classes.join(' ')}\t${o ? 1 : 0}\t${c ? 1 : 0}\n`;
     css += `:root::view-transition-group(${e}) { width: ${px(last.w)}; height: ${px(last.h)}; transform: ${at2(last)}; ${GROUP_STYLES.map((k) => `${k}: ${last.look[k]};`).join(' ')} }\n`;
     if (o && c) {
       frames += ` @keyframes -ua-view-transition-group-anim-${e} { from { transform: ${at2(o)}; width: ${px(o.w)}; height: ${px(o.h)}; backdrop-filter: ${o.look['backdrop-filter']}; } }`;
@@ -145,11 +156,16 @@ function setupPseudos(t) {
   const kept = new Map();
   for (const x of rulesIn(S(sheet))) if (x.type === 7) kept.set(x.name, x);
   t.d.uaFrames = kept;
+  // (The order of the pseudo-elements, for `getAnimations()`.)
+  let i = 0;
+  scope.transitionOrder = new Map([['::view-transition', i++]]);
+  for (const n of names) for (const k of ['group', 'image-pair', 'old', 'new']) scope.transitionOrder.set(`::view-transition-${k}(${CSS.escape(n)})`, i++);
   t.shown = scope;
   hViewTransition(scope.id, lines === '' ? '\n' : lines, css);
   styleMoves(t.d);
 }
 function clearPseudos(t) {
+  t.d.transitions?.delete(t);
   if (!t.shown) return;
   hViewTransition(t.shown.id, '', '');
   t.shown = null;
@@ -166,7 +182,10 @@ function startView(d, root, options, holder = d) {
   }
   const t = { d, holder, root, update, called: false, phase: 'waiting', waits: 0, updated: Promise.withResolvers(), ready: Promise.withResolvers(), finished: Promise.withResolvers(), types: brand(oCreate(ViewTransitionTypeSet.prototype), { set: new Set(types) }) };
   t.self = brand(oCreate(ViewTransition.prototype), t);
-  if (!alive_(d) || visibilityOf(d) === 'hidden') { skipView(t, newError('InvalidStateError', 'The page is not seen')); return t.self; }
+  (d.transitions ??= new Set()).add(t);
+  // (A document no longer in its window has nothing to pass between: as in Chromium, an AbortError.)
+  if (!alive_(d)) { skipView(t, newError('AbortError', 'The document is not active')); return t.self; }
+  if (visibilityOf(d) === 'hidden') { skipView(t, newError('InvalidStateError', 'The page is not seen')); return t.self; }
   // (A part of the page that is not in it, or not shown: nothing to pass from.)
   if (scopeGone(t)) { skipView(t, newError('InvalidStateError', 'The element cannot have a transition')); return t.self; }
   if (holder.viewing) skipView(holder.viewing, newError('AbortError', 'Another transition has begun'));

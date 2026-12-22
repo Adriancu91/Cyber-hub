@@ -258,7 +258,7 @@ function defineGrammar() {
   says('align-tracks justify-tracks box-shadow color-scheme content cursor dynamic-range-limit font-family font-feature-settings font-variation-settings grid-template-columns grid-template-rows initial-letter ' +
     'mask-border mask-position object-position offset-anchor offset-position perspective-origin position-anchor position-area position-try-fallbacks position-try-order reading-flow row-rule-break ' +
     'scroll-initial-target scroll-marker-group scroll-target-group scroll-timeline-axis scroll-timeline-name scrollbar-color text-box-edge text-shadow transform-origin view-timeline-axis ' +
-    'view-timeline-inset view-timeline-name view-transition-class view-transition-name view-transition-group -webkit-box-align -webkit-box-direction -webkit-box-flex -webkit-box-ordinal-group ' +
+    'view-timeline-inset view-timeline-name view-transition-class view-transition-name view-transition-group view-transition-scope -webkit-box-align -webkit-box-direction -webkit-box-flex -webkit-box-ordinal-group ' +
     '-webkit-box-orient -webkit-box-pack -webkit-box-reflect -webkit-font-smoothing -webkit-locale -webkit-mask-box-image -webkit-mask-box-image-outset -webkit-mask-box-image-repeat -webkit-mask-box-image-slice -webkit-mask-box-image-source -webkit-mask-box-image-width -webkit-rtl-ordering -webkit-text-combine ' +
     '-webkit-text-orientation -webkit-text-security -webkit-user-drag -webkit-user-modify -webkit-app-region app-region', 'any');
 }

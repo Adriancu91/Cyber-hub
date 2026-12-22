@@ -792,6 +792,14 @@ impl Styles {
             Some(v) => Some(value(property, &v)),
             None if inherits => up(self),
             None if property == "display" => Some("block".into()),
+            // (Its resolved size: over the whole window while there is a transition, `inset: 0`.)
+            None if level == 0 && (property == "width" || property == "height") => Some(match self.transitions.get(&el) {
+                Some(_) => {
+                    let v = p.viewport();
+                    format!("{}px", if property == "width" { v.0 } else { v.1 })
+                }
+                None => "auto".into(),
+            }),
             None => initial(p, el, property),
         }
     }
