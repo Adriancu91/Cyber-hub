@@ -1,1 +1,1 @@
-liber · terminat 2026-12-22 02:06 · următorul pas: N3b, B6 — clasele elementelor HTML la pornire (o treime din muncă), apoi CSP Embedded Enforcement (`<iframe csp>`), apoi selecția de la dreapta la stânga
+ocupat · început 2026-12-22 06:23 · sarcina: N3b, lotul B6 (ce cer site-urile), părțile 137+ · estimat gata: 09:05
