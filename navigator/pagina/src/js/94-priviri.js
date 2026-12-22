@@ -109,6 +109,8 @@ function captureNames(t) {
   const ids = [], walk = (id) => {
     if (id !== scope.id && !/^(?:none|)$/.test(hStyle(id, 'view-transition-scope') ?? '')) return;
     ids.push(id);
+    const sr = t.shadows === null ? undefined : S(wrap(id)).shadow;
+    if (sr && t.shadows.has(sr)) for (let c = hFirst(S(sr).id); c !== null; c = hNext(c)) if (hKind(c) === ELEMENT) walk(c);
     for (let c = hFirst(id); c !== null; c = hNext(c)) if (hKind(c) === ELEMENT) walk(c);
   };
   walk(scope.id);
@@ -116,7 +118,6 @@ function captureNames(t) {
     const r = hRects(id);
     if (r.length === 0) continue;
     let name = hStyle(id, 'view-transition-name') ?? 'none';
-    if (id === scope.id && t.holder !== t.d && (name === 'none' || name === 'root')) name = 'root';
     if (name === 'none' || name === '') continue;
     if (name === 'auto' || name === 'match-element') name = `-ua-${name}-${id}`;
     if (out.has(name)) return null;
@@ -173,14 +174,21 @@ function clearPseudos(t) {
 }
 /** `holder` = the document, or the element (state) of a transition on a part of the page only ("scoped"). */
 function startView(d, root, options, holder = d) {
-  let update = null, types = [];
+  let update = null, types = [], shadows = null;
   if (typeof options === 'function') update = options; else if (options !== undefined && options !== null) {
     if (typeof options !== 'object') throw new TypeError('not a function');
     const o = dict(options);
     if (o.update !== undefined && o.update !== null) { if (typeof o.update !== 'function') throw new TypeError('`update` is not a function'); update = o.update; }
     if (o.types !== undefined && o.types !== null) types = Array.from(o.types, str);
+    // (The shadow trees whose names take part too: CSS View Transitions 2, proposed.)
+    if (o.shadowRoots !== undefined) {
+      if (o.shadowRoots === null || (typeof o.shadowRoots !== 'object' && typeof o.shadowRoots !== 'function') || typeof o.shadowRoots[Symbol.iterator] !== 'function') throw new TypeError('`shadowRoots` is not a sequence');
+      // (Any shadow root, also of another document: those that are not in this one simply give nothing.)
+      const isRoot = (r) => { try { const x = S(r); return x?.k === FRAGMENT && x.host !== undefined && x.host !== null; } catch { return false; } };
+      shadows = new Set(Array.from(o.shadowRoots, (r) => { if (!isRoot(r)) throw new TypeError('Not a ShadowRoot'); return r; }));
+    }
   }
-  const t = { d, holder, root, update, called: false, phase: 'waiting', waits: 0, updated: Promise.withResolvers(), ready: Promise.withResolvers(), finished: Promise.withResolvers(), types: brand(oCreate(ViewTransitionTypeSet.prototype), { set: new Set(types) }) };
+  const t = { d, holder, root, update, shadows, called: false, phase: 'waiting', waits: 0, updated: Promise.withResolvers(), ready: Promise.withResolvers(), finished: Promise.withResolvers(), types: brand(oCreate(ViewTransitionTypeSet.prototype), { set: new Set(types) }) };
   t.self = brand(oCreate(ViewTransition.prototype), t);
   (d.transitions ??= new Set()).add(t);
   // (A document no longer in its window has nothing to pass between: as in Chromium, an AbortError.)
@@ -190,6 +198,9 @@ function startView(d, root, options, holder = d) {
   if (scopeGone(t)) { skipView(t, newError('InvalidStateError', 'The element cannot have a transition')); return t.self; }
   if (holder.viewing) skipView(holder.viewing, newError('AbortError', 'Another transition has begun'));
   holder.viewing = t;
+  // (From now on the element of a transition on a part of the page is named "root" by the browser's sheet, unless the page names it.)
+  const scope = scopeOf(t);
+  if (scope) { t.shown = scope; hViewTransition(scope.id, '-', ''); }
   // (The picture of before is taken when the next frame is drawn; then the page changes.)
   beforeFrame(() => {
     if (t.phase !== 'waiting') return;

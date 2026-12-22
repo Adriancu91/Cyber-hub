@@ -1012,6 +1012,8 @@ impl Styles {
                 }
                 None if inherits => {}
                 None if above => return initial(p, x, property),
+                // (The sheet of the browser names the element of a transition "root": CSS View Transitions 2, as in Chromium.)
+                None if property == "view-transition-name" && self.transitions.contains_key(&el) => return Some("root".into()),
                 None => return initial(p, el, property),
             }
             at = self.up(p, x);

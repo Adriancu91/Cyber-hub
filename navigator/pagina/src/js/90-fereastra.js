@@ -83,7 +83,7 @@ function beforeFrame(f) {
   if (t) { t.at = at; planTimer(at, t); }
 }
 /** The page of a view transition is not drawn while its function changes it ("rendering suppression", CSS View Transitions 1). */
-const changing = (d) => { const v = d.viewing; return v !== undefined && v !== null && v.phase === 'waiting' && v.called === true && v.result === undefined; };
+const changing = (d) => { const v = d.viewing; return v !== undefined && v !== null && v.phase === 'waiting' && v.old !== undefined && v.result === undefined; };
 function runTimer() {
   const t = nextTimer(), now = hNow();
   if (t === null || t.at > now) return false;

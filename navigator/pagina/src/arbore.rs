@@ -1206,6 +1206,8 @@ impl Pagina for Arbore {
             self.styles.transitions.remove(&scope);
             return;
         }
+        // ("-": it has begun, nothing is captured yet.)
+        let names = if names == "-" { "" } else { names };
         let l = names.lines().filter_map(|x| {
             let mut f = x.split('\t');
             let n = f.next().filter(|n| !n.is_empty())?.to_string();
