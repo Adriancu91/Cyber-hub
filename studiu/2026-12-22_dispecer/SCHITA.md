@@ -1,6 +1,6 @@
 # Dispecerul — schiță (22 dec 2026, centrul, pe Fable)
 
-**Stare: SCHIȚĂ. Neaprobată. Nimeni nu construiește nimic până la „da”-ul lui Adrian.**
+**Stare: etapele 0 și 1 APROBATE (Adrian, 22 dec 18:08) — ordinul C-207. Etapele 2–5 neaprobate.**
 Cerut de Adrian (22 dec 18:01): un program care leagă sesiunile, face în locul lor lucrurile simple, are butoane
 (stare, trezire și altele) și scade consumul de tokeni. Scris ca sesiunile să-l poată duce pe Opus.
 
@@ -51,7 +51,7 @@ Sesiuni: centrul (chat), Kronos supraveghetor, Kronos executant (workstation), C
 - **Sesiunile primesc ordine doar de la centru.** Curierul livrează doar ce a scris centrul. O sesiune care are nevoie de altă sesiune
   scrie cererea în cutia centrului; centrul hotărăște ordinea și o trimite mai departe. O singură coadă de ordine.
 - **Aprobările lui Adrian rămân în chat**, la centru; centrul le scrie în DECIZII.
-- **Pentru Adrian: o pagină doar de privit** (opțională, în Tailscale): starea sesiunilor, placa, ultimele rezultate. Fără butoane care schimbă ceva.
+- **Pentru Adrian: o pagină în Tailscale cu butoane care nu ating sesiunile** (cerut 22 dec 18:08): Stare, Placa, Rezultate, Jurnalul zilei, Alarme, Cheamă centrul. Niciun buton nu scrie unei sesiuni de proiect și nu pornește nimic pe placă.
 
 ## 4. Ce rămâne la sesiuni (cu tokeni)
 Cod, planuri, cauza unei probe picate, orice hotărâre care nu e într-o regulă scrisă. Centrul rămâne locul unde Adrian vorbește;
