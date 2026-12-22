@@ -16,3 +16,5 @@
 ## Regula
 Când centrul scrie a treia oară aceeași comandă sau același text: îl face buton sau șablon aici.
 - **Butonul `control`** (22 dec): verifică singur datoriile centrului (hub împins, limite de rânduri, sesiuni căzute, cereri noi `??`, Q-N și urgența următoare, ora). `control --vazut` după ce ai tratat cererile. Regulile de hotărâre: `centru/JUDECATA.md`.
+- **Trezirea sesiunilor din cloud de către centru** (verificat 23 dec 00:25): centrul pornește pe loc o sesiune programată, cu un mesaj lipit la sfârșitul ordinului ei (`fire_trigger`, câmpul `text`). Merge pentru: OS `trig_013Cz8UqeQ5pTGWmwtzpacJb` · Cyber-GPU `trig_01CGHouV7JD5VqEn1ujYTBu4` · Navigator `trig_01DdKocQAZmcixrxf31zHxeD` · Examene `trig_017EZSgnh9EQkZWS7CcqwqCY` · supraveghetorul Kronos `trig_012SAxoeV5CX1vCdUpAzCvbT`. NU merge pentru Laboratorul TUF și executantul Kronos (sesiuni de pe calculatoare: pe ele le trezește Dispecerul). Fiecare pornire e o sesiune nouă, care își citește hub-ul; dacă una lucrează deja, cea nouă se oprește singură. **Folosit doar cu voia lui Adrian** (întrebat 23 dec 00:26; răspunsul în `DECIZII.md`).
+
