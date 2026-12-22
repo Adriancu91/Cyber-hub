@@ -35,6 +35,7 @@ function skipView(t, reason) {
   if (!t.called) addTimer(() => updateView(t), 0, false, []);
   if (t.holder.viewing === t) t.holder.viewing = null;
   t.phase = 'done';
+  clearPseudos(t);
   t.ready.reject(reason);
   // The end is when the page has been changed.
   const end = ([bad, x]) => { if (bad) { quietly(t.finished.promise); t.finished.reject(x); } else t.finished.resolve(); };
@@ -70,18 +71,89 @@ function activateView(t) {
   if (t.phase === 'done') return;
   if (scopeGone(t)) { skipView(t, newError('InvalidStateError', 'The element cannot have a transition')); return; }
   if (visibilityOf(t.d) === 'hidden') { skipView(t, newError('InvalidStateError', 'The page is not seen')); return; }
+  t.now = captureNames(t);
+  if (t.now === null) { skipView(t, newError('InvalidStateError', 'Two elements have the same view-transition-name')); return; }
+  setupPseudos(t);
   t.phase = 'animating';
   t.ready.resolve();
   const look = () => {
     if (t.phase === 'done') return;
     if (S(win).dead) return;
+    // (A page not seen any more, or a new element not drawn any more: the transition is skipped.)
+    if (visibilityOf(t.d) === 'hidden') { skipView(t, newError('InvalidStateError', 'The page is not seen')); return; }
+    if ([...(t.now?.values() ?? [])].some((c) => undrawn(c.id))) { skipView(t, newError('InvalidStateError', 'An element of the transition is not drawn')); return; }
     const busy = t.waits > 0 || t.d.self.getAnimations().some((a) => (a.playState === 'running' || a.playState === 'paused' || a.pending) && /^::view-transition/.test(a.effect?.pseudoElement ?? ''));
     if (busy) { addTimer(() => beforeFrame(look), 0, false, []); return; }
     t.phase = 'done';
     if (t.holder.viewing === t) t.holder.viewing = null;
+    clearPseudos(t);
     t.finished.resolve();
   };
   addTimer(() => beforeFrame(look), 0, false, []);
+}
+// ---- the named elements and the pseudo-elements of a transition (CSS View Transitions 1, 7.3 "capture the old state",
+// "capture the new state", "setup transition pseudo-elements", "update pseudo-element styles")
+
+/** The element whose pseudo-elements these are: the root element, or the element of a transition on a part of the page. */
+const scopeOf = (t) => (t.holder === t.d ? t.d.self.documentElement && E(t.d.self.documentElement) : t.holder);
+const GROUP_STYLES = ['writing-mode', 'direction', 'text-orientation', 'mix-blend-mode', 'backdrop-filter', 'color-scheme'];
+const GROUP_FIRST = { 'writing-mode': 'horizontal-tb', direction: 'ltr', 'text-orientation': 'mixed', 'mix-blend-mode': 'normal', 'backdrop-filter': 'none', 'color-scheme': 'normal' };
+/** Name → what is kept of its element; null = two elements have the same name. */
+function captureNames(t) {
+  const scope = scopeOf(t), out = new Map();
+  if (!scope) return out;
+  const [lx, ly] = t.holder === t.d ? [0, 0] : (() => { const r = hRects(scope.id); return r.length ? [r[0], r[1]] : [0, 0]; })();
+  for (const id of inclusiveDescendants(scope.id)) {
+    const r = hRects(id);
+    if (r.length === 0) continue;
+    let name = hStyle(id, 'view-transition-name') ?? 'none';
+    if (id === scope.id && t.holder !== t.d && (name === 'none' || name === 'root')) name = 'root';
+    if (name === 'none' || name === '') continue;
+    if (name === 'auto' || name === 'match-element') name = `-ua-${name}-${id}`;
+    if (out.has(name)) return null;
+    const look = {};
+    for (const k of GROUP_STYLES) look[k] = hStyle(id, k) || GROUP_FIRST[k];
+    const classes = (hStyle(id, 'view-transition-class') ?? 'none').split(/\s+/).filter((c) => c && c !== 'none');
+    out.set(name, { id, x: r[0] - lx, y: r[1] - ly, w: r[2], h: r[3], look, classes });
+  }
+  return out;
+}
+/** Not drawn: no box, or under an element whose content is skipped. */
+const undrawn = (id) => { if (hRects(id).length === 0) return true; for (let x = hParent(id); x !== null && hKind(x) === ELEMENT; x = hParent(x)) if (hStyle(x, 'content-visibility') === 'hidden') return true; return false; };
+const px = (n) => `${+(+n).toFixed(6)}px`;
+const at2 = (c) => `matrix(1, 0, 0, 1, ${+(+c.x).toFixed(6)}, ${+(+c.y).toFixed(6)})`;
+/** The keyframes of the browser that never change. */
+const UA_FRAMES = '@keyframes -ua-view-transition-fade-out { to { opacity: 0; } } @keyframes -ua-view-transition-fade-in { from { opacity: 0; } } @keyframes -ua-mix-blend-mode-plus-lighter { from { mix-blend-mode: plus-lighter } to { mix-blend-mode: plus-lighter } }';
+function setupPseudos(t) {
+  const scope = scopeOf(t);
+  if (!scope) return;
+  const names = [...new Set([...(t.old?.keys() ?? []), ...t.now.keys()])];
+  let css = '', frames = UA_FRAMES, lines = '';
+  for (const n of names) {
+    const o = t.old?.get(n), c = t.now.get(n), e = CSS.escape(n), last = c ?? o;
+    lines += `${n}\t${last.classes.join(' ')}\t${o ? 1 : 0}\t${c ? 1 : 0}\n`;
+    css += `:root::view-transition-group(${e}) { width: ${px(last.w)}; height: ${px(last.h)}; transform: ${at2(last)}; ${GROUP_STYLES.map((k) => `${k}: ${last.look[k]};`).join(' ')} }\n`;
+    if (o && c) {
+      frames += ` @keyframes -ua-view-transition-group-anim-${e} { from { transform: ${at2(o)}; width: ${px(o.w)}; height: ${px(o.h)}; backdrop-filter: ${o.look['backdrop-filter']}; } }`;
+      css += `:root::view-transition-group(${e}) { animation-name: -ua-view-transition-group-anim-${e}; }\n:root::view-transition-image-pair(${e}) { isolation: isolate; }\n`;
+      css += `:root::view-transition-old(${e}) { animation-name: -ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter; }\n:root::view-transition-new(${e}) { animation-name: -ua-view-transition-fade-in, -ua-mix-blend-mode-plus-lighter; }\n`;
+    } else if (c) css += `:root::view-transition-new(${e}) { animation-name: -ua-view-transition-fade-in; }\n`;
+    else css += `:root::view-transition-old(${e}) { animation-name: -ua-view-transition-fade-out; }\n`;
+  }
+  const sheet = new win.CSSStyleSheet();
+  try { sheet.replaceSync(frames); } catch {}
+  const kept = new Map();
+  for (const x of rulesIn(S(sheet))) if (x.type === 7) kept.set(x.name, x);
+  t.d.uaFrames = kept;
+  t.shown = scope;
+  hViewTransition(scope.id, lines === '' ? '\n' : lines, css);
+  styleMoves(t.d);
+}
+function clearPseudos(t) {
+  if (!t.shown) return;
+  hViewTransition(t.shown.id, '', '');
+  t.shown = null;
+  styleMoves(t.d);
 }
 /** `holder` = the document, or the element (state) of a transition on a part of the page only ("scoped"). */
 function startView(d, root, options, holder = d) {
@@ -100,7 +172,13 @@ function startView(d, root, options, holder = d) {
   if (holder.viewing) skipView(holder.viewing, newError('AbortError', 'Another transition has begun'));
   holder.viewing = t;
   // (The picture of before is taken when the next frame is drawn; then the page changes.)
-  beforeFrame(() => { if (t.phase !== 'waiting') return; if (scopeGone(t)) skipView(t, newError('InvalidStateError', 'The element cannot have a transition')); else addTimer(() => updateView(t), 0, false, []); });
+  beforeFrame(() => {
+    if (t.phase !== 'waiting') return;
+    if (scopeGone(t)) { skipView(t, newError('InvalidStateError', 'The element cannot have a transition')); return; }
+    t.old = captureNames(t);
+    if (t.old === null) { skipView(t, newError('InvalidStateError', 'Two elements have the same view-transition-name')); return; }
+    addTimer(() => updateView(t), 0, false, []);
+  });
   return t.self;
 }
 /** The window has another size: the passage ends at once. */
