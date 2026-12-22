@@ -1,0 +1,5 @@
+#!/bin/bash
+# Butonul „verifică stick”: verifica-stick <tag>  → după re-stage din D:, compară octet cu octet.
+[ -z "$1" ] && { echo "folosire: verifica-stick <tag>"; exit 1; }
+U=/mnt/user-data/uploads/d; D=/mnt/user-data/outputs/$1
+cmp "$U/BOOT/kernel" "$D/kernel-gpu-scrie" && cmp "$U/BOOT/initrd.tar" "$D/initrd.tar" && cmp "$U/VERSIUNE" "$D/VERSIUNE" && echo "STICK = $1 (cmp OK)"

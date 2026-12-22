@@ -63,6 +63,10 @@ Scop: nicio sesiune să nu mai recitească tot hub-ul; centrul să-și revină �
 - Unealta `context <categorie>` (pentru centru și sesiuni) întoarce doar fișa cerută. Pe pagina lui Adrian: butonul **Context**, doar de citit.
 - Pază: o fișă veche e mai rea decât niciuna — programul marchează cu roșu orice rând mai vechi de 48 h neconfirmat.
 
+### 3.7 Butoane rapide și prompturi gata făcute (cerut de Adrian, 22 dec 18:16)
+Orice comandă sau text scris a treia oară devine buton (script) sau șablon, chemat prin nume. Primele, ale centrului, există din 22 dec:
+`centru/unelte/` și `centru/SABLOANE.md`. Fiecare sesiune își ține la fel propriile butoane și șabloane; Dispecerul le va arăta într-un singur loc.
+
 ## 4. Ce rămâne la sesiuni (cu tokeni)
 Cod, planuri, cauza unei probe picate, orice hotărâre care nu e într-o regulă scrisă. Centrul rămâne locul unde Adrian vorbește;
 se trezește la evenimente (verdict, eșec, întrebare), nu din 2 în 2 ore.

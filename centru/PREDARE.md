@@ -18,6 +18,10 @@
 ## Așteaptă de la Adrian
 - Nimic urgent. Deschise, la alegerea lui: cele 3 sesiuni noi în cloud (lucru în paralel); „Always allow” la uneltele punții.
 
+## Butoane și șabloane (folosește-le, nu rescrie)
+- `centru/unelte/`: `stare` · `nota coada|decizie|urgenta "text"` · `candidat <tag>` · `verifica-stick <tag>` · `coada <candidat>`. Textele de trezire: `centru/SABLOANE.md`.
+- Regula lui Adrian (22 dec 18:16): ce se repetă a treia oară devine buton sau șablon.
+
 ## Chei de lucru (ca să nu le caut)
 - Hub: `/home/claude/cyber-hub` (remote `Adriancu91/Cyber-hub`). Kronos, doar citire: `/home/claude/cyberspace`.
 - Stick = `D:` pe workstation: `D:\BOOT\kernel`, `D:\BOOT\initrd.tar`, `D:\VERSIUNE`, `D:\auto\teste.txt`, rapoarte `D:\auto\raport-*`. Pe stick acum: `cand-795b`.

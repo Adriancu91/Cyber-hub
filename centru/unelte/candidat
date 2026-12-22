@@ -1,0 +1,9 @@
+#!/bin/bash
+# Butonul „candidat”: candidat <tag>  → descarcă versiunea OS, verifică sumele, spune ce are.
+[ -z "$1" ] && { echo "folosire: candidat <tag>"; exit 1; }
+D=/mnt/user-data/outputs/$1; mkdir -p "$D" && cd "$D" || exit 1
+for f in kernel-gpu-scrie initrd.tar VERSIUNE SHA256SUMS; do
+  curl -sfL -o "$f" "https://github.com/Adriancu91/cyber-universe/releases/download/$1/$f" || { echo "LIPSEȘTE $f"; exit 2; }
+done
+grep -E " (kernel-gpu-scrie|initrd.tar|VERSIUNE)$" SHA256SUMS | sha256sum -c || { echo "SUME GREȘITE"; exit 3; }
+cat VERSIUNE; echo "gata în $D (kernel + initrd: SendUserFile → fileUuid; VERSIUNE: stagedPath)"

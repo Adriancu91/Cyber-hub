@@ -1,0 +1,11 @@
+#!/bin/bash
+# Butonul „stare”: tot ce citește centrul la o trezire, într-un singur apel, scurt.
+H=/home/claude/cyber-hub; K=/home/claude/cyberspace
+cd "$H" && git pull -q 2>/dev/null
+echo "== hub, ultimele 8 =="; git log -8 --format="%ad %an · %s" --date=format:%d/%H:%M | cut -c1-120
+echo "== coada OS =="; tail -2 placa/coada-os-stare.md | cut -c1-260
+echo "== urgenta =="; tail -1 live/urgenta.md | cut -c1-140
+echo "== cerere de probă OS =="; grep -m2 -n "CERERE DE PROB\|GATA DE TEST" stare/cyber-universe.md | cut -c1-220
+echo "== kronos, acum =="; sed -n '/^## Acum/,/^## Urm/p' stare/kronos.md | sed -n 2,4p | cut -c1-240
+echo "== tuf =="; sed -n 3p stare/laborator-tuf.md | cut -c1-200
+if cd "$K" 2>/dev/null; then git fetch -q 2>/dev/null; echo "== repo kronos, ultimele 3 =="; git log --all -3 --format="%ad %an · %s" --date=format:%d/%H:%M | cut -c1-140; fi
