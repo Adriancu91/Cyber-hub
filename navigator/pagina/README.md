@@ -297,7 +297,7 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 
 ### Sesiunea 41 (22 dec 2026)
 - **Nimic nou în `Pagina`.** Un fișier nou al legăturii, `src/js/51-intervale-campuri.js`: intervalele pe textul unei casete (`input.createValueRange()`, `OpaqueRange`, o propunere Chromium), cu locul literelor socotit din dreptunghiul casetei, `padding`, `border`, `font-*`, `line-height`, `white-space` și măsurarea textului (aceeași ca la `<canvas>`). Dacă `computed_style` nu dă aceste valori, locurile ies aproximative. Colorarea lor cu `CSS.highlights` nu se trimite încă gazdei.
-- **`<iframe csp>`:** cererea pentru un cadru cu atributul `csp` are antetul nou `Sec-Required-CSP`. Rețeaua gazdei trebuie să-l trimită mai departe ca pe celelalte anteturi ale cererii. Oprirea cadrului care nu se supune politicii lipsește încă.
+- **`<iframe csp>`:** cererea pentru un cadru cu atributul `csp` are antetul nou `Sec-Required-CSP`. Rețeaua gazdei trebuie să-l trimită mai departe ca pe celelalte anteturi ale cererii și să dea înapoi toate anteturile răspunsului (`Allow-CSP-From`, `Content-Security-Policy`). Un cadru care nu primește politica cerută primește în locul paginii o pagină goală `data:` (alt site, de necitit din pagina de deasupra), ca în Chromium.
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
 ## Construire și teste

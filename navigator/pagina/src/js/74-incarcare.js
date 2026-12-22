@@ -176,20 +176,127 @@ function askablePolicy(t) {
   }
   return any ? asciiTrim(t) : null;
 }
-/** Is a source list `a` at least as strict as `b` (every place `a` lets in, `b` lets in too)? A simple, careful check. */
-function listWithin(a, b) {
-  const wa = (a ?? []).map(lower).filter((w) => w !== "'none'" && w !== "'report-sample'"), wb = new Set((b ?? []).map(lower));
-  if (wa.length === 0) return true;
-  if (wb.has("'none'") && wb.size === 1) return false;
-  const star = wb.has('*');
-  return wa.every((w) => wb.has(w) || (star && !w.startsWith("'") && !/^(?:data|blob|filesystem):$/.test(w) && w !== '*') || (/^https?:\/\//.test(w) && wb.has(w.split(':')[0] + ':')) || (w.startsWith('https:') && wb.has('http:' + w.slice(6))));
+/** A host-source split: [scheme or '', host, port or '', path or ''], or null. */
+function hostSource(w) {
+  const m = /^(?:([a-z][a-z0-9+.-]*):\/\/)?(\*|(?:\*\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*)(?::(\d+|\*))?(\/[^?#]*)?$/i.exec(w);
+  return m ? [lower(m[1] ?? ''), lower(m[2]), m[3] ?? '', m[4] ?? ''] : null;
 }
-/** Is the policy `a` (text) at least as strict as `b` (text), directive by directive? */
-function policyWithin(a, b) {
-  const [pa] = parsePolicies(a, false, ''), [pb] = parsePolicies(b, false, '');
+const DEFAULT_PORTS = { http: '80', https: '443', ws: '80', wss: '443', ftp: '21' };
+const portOf = (port, scheme) => (port === '' ? DEFAULT_PORTS[scheme || 'http'] ?? '' : port);
+/** May a thing of scheme `x` be let in by a rule that names scheme `y` ('' = http and https)? */
+const schemeIn = (x, y) => y === '' ? x === '' || x === 'http' || x === 'https' : x === y || (y === 'http' && (x === '' || x === 'https')) || (y === 'ws' && x === 'wss');
+const hostIn = (x, y) => (y === '*' ? true : y.startsWith('*.') ? x.endsWith(y.slice(1)) : x === y);
+const isKeyword = (w) => w.startsWith("'");
+const SCHEME_ONLY = /^([a-z][a-z0-9+.-]*):$/;
+const unsafeScheme = (s) => s === 'data' || s === 'blob' || s === 'filesystem';
+/** Does the expression `w` let in only what the expression `v` lets in too? */
+function expressionWithin(w, v) {
+  if (w === v) return true;
+  if (isKeyword(w) || isKeyword(v)) return false;
+  const sw = SCHEME_ONLY.exec(w)?.[1], sv = SCHEME_ONLY.exec(v)?.[1];
+  if (v === '*') return w !== '*' && !(sw !== undefined && unsafeScheme(sw));
+  if (w === '*') return false;
+  if (sv !== undefined) { const s = sw ?? hostSource(w)?.[0]; return s !== undefined && s !== '' && schemeIn(s, sv); }
+  if (sw !== undefined) return false;
+  const x = hostSource(w), y = hostSource(v);
+  if (!x || !y || !schemeIn(x[0], y[0]) || !hostIn(x[1], y[1])) return false;
+  if (y[2] !== '*' && (x[2] === '*' || portOf(x[2], x[0]) !== portOf(y[2], y[0] || x[0]))) {
+    // (Both the usual ports of their schemes: http://a:80 and https://a:443.)
+    if (!(portOf(x[2], x[0]) === DEFAULT_PORTS[x[0] || 'http'] && portOf(y[2], y[0] || x[0]) === DEFAULT_PORTS[y[0] || 'http'])) return false;
+  }
+  if (y[3] !== '' && y[3] !== '/' && (y[3].endsWith('/') ? !x[3].startsWith(y[3]) : x[3] !== y[3])) return false;
+  return true;
+}
+/** What two expressions both let in, as one expression, or null. */
+function bothExpression(a, b) {
+  if (a === b) return a;
+  if (a === '*') return b === '*' || !(SCHEME_ONLY.test(b) && unsafeScheme(b.slice(0, -1))) ? b : null;
+  if (b === '*') return bothExpression(b, a);
+  if (expressionWithin(a, b)) return a;
+  if (expressionWithin(b, a)) return b;
+  const x = hostSource(a), y = hostSource(b);
+  if (!x || !y) return null;
+  const s = x[0] === y[0] ? x[0] : schemeIn(x[0], y[0]) ? x[0] : schemeIn(y[0], x[0]) ? y[0] : null;
+  const h = hostIn(x[1], y[1]) ? x[1] : hostIn(y[1], x[1]) ? y[1] : null;
+  const port = x[2] === '*' ? y[2] : y[2] === '*' || x[2] === y[2] ? x[2] : portOf(x[2], x[0]) === portOf(y[2], y[0]) ? x[2] || y[2] : null;
+  const path = x[3] === '' || x[3] === '/' ? y[3] : y[3] === '' || y[3] === '/' ? x[3] : x[3].endsWith('/') && y[3].startsWith(x[3]) ? y[3] : y[3].endsWith('/') && x[3].startsWith(y[3]) ? x[3] : x[3] === y[3] ? x[3] : null;
+  if (s === null || h === null || port === null || path === null) return null;
+  return `${s ? s + '://' : ''}${h}${port ? ':' + port : ''}${path}`;
+}
+const MARK = /^'(?:nonce|sha256|sha384|sha512)-/;
+/** The words of a directive as they count: 'self' as the origin, 'none' as nothing, what has no effect taken out. */
+function effectiveWords(words, k, self) {
+  let l = words.map((w) => (lower(w) === "'self'" ? self : /^'(?:nonce|sha\d+)-/i.test(w) ? w : lower(w))).filter((w) => w !== "'report-sample'" && w !== null);
+  if (l.length === 1 && l[0] === "'none'") return [];
+  l = l.filter((w) => w !== "'none'");
+  if (l.some((w) => MARK.test(w))) l = l.filter((w) => w !== "'unsafe-inline'");
+  const script = k === 'default-src' || k.startsWith('script-src') || k === 'worker-src';
+  if (!script) l = l.filter((w) => w !== "'strict-dynamic'");
+  else if (l.includes("'strict-dynamic'")) l = l.filter((w) => isKeyword(w) && w !== "'unsafe-inline'" && w !== "'self'");
+  return l;
+}
+/** What two lists both let in. */
+function bothLists(a, b) {
+  const out = [];
+  for (const w of a) {
+    if (isKeyword(w)) { if (b.includes(w)) out.push(w); continue; }
+    for (const v of b) { if (isKeyword(v)) continue; const c = bothExpression(w, v); if (c !== null && !out.includes(c)) out.push(c); }
+  }
+  return out;
+}
+/** Is a list `wa` (effective words) at least as strict as `wb` (effective words)? */
+function listWithin(wa, wb) {
+  if (wa.length === 0) return true;
+  if (wb.length === 0) return false;
+  // ('unsafe-inline' does not count next to a nonce or a hash.)
+  const marks = (l) => l.some((w) => MARK.test(w)), inline = (l) => l.includes("'unsafe-inline'") && !marks(l);
+  if (inline(wa) && !inline(wb)) return false;
+  return wa.every((w) => {
+    if (w === "'unsafe-inline'") return marks(wa) || inline(wb);
+    if (/^'nonce-/.test(w)) return wb.some((v) => /^'nonce-/.test(v));
+    if (isKeyword(w)) return wb.includes(w);
+    if (w === '*' && wb.includes('http:') && wb.includes('ws:')) return true;
+    return wb.some((v) => !isKeyword(v) && expressionWithin(w, v));
+  });
+}
+/** The directives that the comparison knows; others in the policy asked for are not looked at. */
+const KNOWN_DIRECTIVES = new Set([...Object.keys(FALLBACKS), 'default-src', 'script-src', 'style-src', 'child-src']);
+/** Are the policies `list` (parsed, all kept) together at least as strict as the policy `b` (text), directive by directive? `self` = the
+ * origin of the frame's answer. */
+function policiesWithin(list, b, self = null) {
+  const [pb] = parsePolicies(b, false, '');
   if (!pb) return true;
-  if (!pa) return false;
-  return Object.keys(pb.dirs).every((k) => { const f = (FALLBACKS[k] ?? [k]).find((n) => pa.dirs[n] !== undefined); return f !== undefined && listWithin(pa.dirs[f], pb.dirs[k]); });
+  return Object.entries(pb.dirs).every(([k, words]) => {
+    if (k === 'require-trusted-types-for') return list.some((pa) => (pa.dirs[k] ?? []).some((w) => lower(w) === "'script'"));
+    if (k === 'trusted-types') {
+      // Names are kept as written; the frame may allow only names that are asked for.
+      const names = (l) => l.filter((w) => w !== "'none'"), asked = names(words);
+      const given = list.filter((pa) => pa.dirs[k] !== undefined).map((pa) => names(pa.dirs[k]));
+      if (given.length === 0) return false;
+      const both = given.reduce((a, l) => (a.includes('*') ? l : l.includes('*') ? a : a.filter((w) => l.includes(w))));
+      return asked.includes('*') ? !both.includes("'allow-duplicates'") || asked.includes("'allow-duplicates'") : both.every((w) => asked.includes(w));
+    }
+    if (!KNOWN_DIRECTIVES.has(k)) return true;
+    let eff = null;
+    for (const pa of list) {
+      const f = (FALLBACKS[k] ?? [k]).find((n) => pa.dirs[n] !== undefined);
+      if (f === undefined) continue;
+      const l = effectiveWords(pa.dirs[f], k, self);
+      eff = eff === null ? l : bothLists(eff, l);
+    }
+    return eff !== null && listWithin(eff, effectiveWords(words, k, self));
+  });
+}
+const policyWithin = (a, b) => policiesWithin(parsePolicies(a, false, ''), b);
+/** The answer for a frame that asked for a policy: null = it is not shown; else the answer, with the policy kept by the page in it
+ * when the server took it as it is (`Allow-CSP-From`). */
+function embeddedAnswer(x, s) {
+  const p = s.sentCsp;
+  if (!p) return x;
+  const from = headerOf(x.headers, 'allow-csp-from'), around = originOf(docState(s));
+  const t = from === null ? '' : asciiTrim(from);
+  if (t === '*' || (t !== '' && (t === around || originOfUrl(t) === around))) return { ...x, headers: [...x.headers, ['Content-Security-Policy', p]] };
+  return policiesWithin(policiesFrom(x.headers, x.url).filter((q) => !q.report), p, originOfUrl(x.url)) ? x : null;
 }
 /** The policy a frame element asks of what it shows: its own, unless the frame around asks for something stricter. */
 function requiredOf(s) {
@@ -251,9 +358,14 @@ if (!frame) hOn('bring', (id, kind, url, a, b, el, tag, by) => {
       referrerPolicy: f.policy, user: f.user, origin: originText(f.by), form: f.form, reload: f.reload, box: f.box,
     }, (x) => {
       // (No content, or a file to keep: the old page stays.)
-      const { feed } = x;
+      let { feed } = x;
       if (notShown(x)) { X.frames.delete(a); if (s.going === f) s.going = null; feed?.drop(); give(false); return; }
       if (x.error === undefined && !s.tab && !frameAllowed(x, s)) x = { error: 'the page does not let itself be shown in a frame' };
+      if (x.error === undefined && !s.tab && s.sentCsp) {
+        const y = embeddedAnswer(x, s);
+        // (Not shown: an empty page of no site, which the page around cannot read.)
+        if (y === null) { hLog(`${url}: the frame does not take the policy asked of it (csp)`); feed?.drop(); feed = undefined; x = { ...x, url: 'data:text/html,', headers: [['Content-Type', 'text/html']], feed: undefined, bytes: new Uint8Array(0) }; } else x = y;
+      }
       if (x.error !== undefined) feed?.drop();
       if (x.error === undefined) f.answer = { crossed: x.crossed, headers: x.headers, referrer: x.referrer, status: x.status, times: x.times, service: x.service, next: x.times.r.next }; else hLog(`${url}: ${x.error}`);
       const up = s.tab ? null : docState(s), of = x.error === undefined ? typeOf(x.headers)?.essence ?? 'text/html' : '';
