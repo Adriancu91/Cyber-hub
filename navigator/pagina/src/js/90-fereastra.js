@@ -927,7 +927,7 @@ function pageState(id, state) {
     fireOn(d.self, 'DOMContentLoaded', { bubbles: true });
     if (w && !S(w).dead) S(w).api.time('domContentLoadedEventEnd');
     if (w && !S(w).dead) addTimer(() => firstFocus(d), 0, false, []);
-    if (w && !S(w).dead && (S(w).listeners?.some((l) => l.type === 'pagereveal'))) beforeFrame(() => S(w).api.revealed());
+    if (w && !S(w).dead && (d.inbound || S(w).listeners?.some((l) => l.type === 'pagereveal'))) beforeFrame(() => S(w).api.revealed());
   }
   else {
     if (w && !S(w).dead) S(w).api.time('domComplete');

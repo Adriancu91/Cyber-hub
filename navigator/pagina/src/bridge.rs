@@ -3385,7 +3385,7 @@ impl<P: Pagina + 'static> Page<P> {
     }
 
     /// The user sees the page now, or (`false`) he does not: another tab is in front, the window is small or covered. `tab` = 0 for the
-    /// page itself, else the number of the tab that it has opened (`Pagina::open_tab`). Pages stop their films and animations;
+    /// page itself, else the number of the tab that it has opened (`Pagina::open_tab`); `u32::MAX` = the tab that is in front. Pages stop their films and animations;
     /// callbacks of `requestAnimationFrame` wait until it is seen again. A new page counts as seen.
     pub fn visible(&mut self, tab: u32, on: bool) {
         self.engine.new_task();

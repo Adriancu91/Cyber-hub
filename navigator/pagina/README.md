@@ -316,5 +316,11 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **Un script clasic** cu tipul `application/json` se citește cu codarea din răspuns, apoi cu cea a elementului (`<script charset="utf-16">`); doar modulele rămân mereu UTF-8.
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 44 (23 dec 2026)
+- **Trecerile de vedere între pagini** (`@view-transition { navigation: auto }` în CSS-ul ambelor pagini ale aceluiași site): pagina care pleacă primește la `pageswap` o trecere și îi sunt prinse numele (`view-transition-name`) imediat după eveniment; pagina nouă primește la `pagereveal` trecerea care pornește din ele și o duce mai departe ca pe una făcută cu `startViewTransition`. **De la tine:** cât trecerea nu s-a terminat, poza „veche” (`::view-transition-old`) e ultimul cadru desenat al paginii plecate, deci păstrează-l până la primul cadru al paginii noi; `set_view_transition` vine acum în pagina nouă cu numele paginii vechi.
+- **Prima poză a paginii** (`pagereveal`) așteaptă acum ce o ține pe loc (`blocking="render"`, foile din `<head>`), ca în standard.
+- **`visible(u32::MAX, …)`** = tabul din față (pentru „fereastra mică” cerută de pagină sau de om).
+- `cyber_js` **nu s-a schimbat** în sesiunea asta.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.
