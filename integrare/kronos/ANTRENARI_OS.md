@@ -46,3 +46,48 @@ e1207b7e65a5ee8e9b37c1ea0b2c61245bee51bde473323c000dff73f9e292bf  start_f32.kgr
 **Rezultat (Kronos, 20 dec 17:20):** **valabilă și TRECE, din prima; nu e nevoie de a doua probă.** Română **1,330877** ≤ 1,3503 (375.513,618 biți / 282.155 octeți, recalculată de noi); `examen_bpb` 0,457779, cod 0,944401, numere 0,527589, fabule 0,113950, toate sub limite. Pasul 33.085, modelul `36bbcecd…`. Drumul fără Windows e dovedit după regula din pre-înregistrare: cererea luată din coada hub-ului, raportul ajuns singur; pachetul a fost pus pe stick de centru, dinainte. Rămân de verificat în Windows: aceeași notă (diferență ≤ 0,001) și cheile `kronos.*`, când modelul ajunge în `kgr-din-os`.
 
 **Verificarea din Windows (Kronos, 21 dec 05:20):** făcută. Română 1,330876 (diferența ~0,000001 ≤ 0,001) → nota din OS confirmată; modelul a intrat fără completare → cheile `kronos.*` dovedite. K-1 e închisă.
+
+## K-C1 · prima antrenare de conversație în română, o noapte (304 min, cu bucăți), din modelul 1.9 de noapte (S218 la Kronos)
+- **Scrisă:** 2026-12-22 20:25, înainte de probă · **stare:** cerută; o pornește centrul când sunt îndeplinite cele trei condiții de mai jos (pentru noaptea 22→23: până la 21:00, după nota centrului de la 19:58).
+- **„Da”-ul lui Adrian:** `COMENZI.md` C-205 (21 dec 22:36: „Antrenăm Kronos direct în OS … mai inteligent în conversație română”). Mărimea rămâne cea de azi (#513, 12 × 768), deci în granițele Kronos.
+- **Ce e nou față de 1.9 pasul 3:** (1) **startul e un model antrenat**, `model_513_pas_117156.kgr` (1.9 de noapte, S214), pus ca `start_f32.kgr` în pachet, neschimbat; (2) **un singur șir de date**, W2 + conversație (28 de bucăți), cu `index.json` nou trecut în `SHA256SUMS`-ul pachetului; (3) **10 % din ferestre** (408.000 din 4.080.000) încep în partea de conversație, restul sunt exact ferestrele 1.9 de noapte; (4) pachetul are 170.000 de pași (oprirea e tot la bugetul de 304 min, ca la 1.9).
+
+**Condiții înainte de pornire**
+1. Pre-înregistrarea `docs/preinregistrari/2026-12-22_os_conversatie_kc1.md` e pe GitHub, în repo-ul Kronos — **îndeplinită** (urcată 22 dec 17:52, commit `61bc3a0`).
+2. Sesiunea OS confirmă că versiunea aleasă (`cand-795b`, sau `cand-801a` dacă vrea și proba C-206 p.1 în aceeași pornire) (a) pornește antrenarea dintr-un `start_f32.kgr` care e un model deja antrenat (148 de tensori, 12 × 768, aceleași nume ca la S174; dacă OS-ul cere momentele AdamW și ele lipsesc, nu se pornește) și (b) citește șirul din `index.json`-ul trecut în `SHA256SUMS`-ul pachetului (granița W2 / conversație la simbolul 1.341.190.791, 1.350.104.642 simboluri în total).
+3. Pachetul `S218_kc1_t304` și șirul unic `w2conv_kc1_be12` puse de centru pe stick / `CYBERDATE` după `integrare/kronos/LISTA_CYBERDATE_S219.md` (doar `bucata_00027.bin` + `index.json` sunt noi în șir; cele 27 de bucăți W2 sunt cele deja copiate la 1.9). Pachetul, cu `SHA256SUMS`:
+```
+e0a4ecd228502baed39847f6beaed8dbdb9314e19d6a0c58b297ac84eaf8e224  FORMAT.md
+db77b0f5050decd910f0eb1232ce2177b9bb3dd90166d3949ccf61faa9157a02  ferestre.bin
+fb5501ecbe5f459ee9fa15edd1b21c098ac8f7dbfb2875e253eb8bd22533ef25  index.json
+8541adb8ca6c2f22c62b1f71a051cd337ff6a2df8453e64d926ea07e4a453188  reteta.json
+c014a83e623b1a9064b36d7488c8998ce8a762995bdf5a7bc16e6c13c484c31e  start_f32.kgr
+```
+   Șirul unic, după copiere: 28 de bucăți, 1.350.104.642 simboluri, `sha256_tot` `79ee50f0a294f52424d435e4b39a716126df6a296e0de97760eb9513a68dfec5`.
+
+**Rândurile** (aceleași ca Q-15 / Q-16 de la 1.9 pasul 3, doar alt pachet și 170.000 de pași; centrul pune numerele și candidatul; sesiunea OS le verifică)
+```
+- Q-<nr> · cand-<NNN><literă> · lista
+  ceas 60
+  ore-max 7
+  reia 2
+  antrenare copiaza-pachet S218_kc1_t304
+  antrenare punct-nou
+  test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
+  antrenare punct-513
+  test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
+  antrenare punct-513
+- Q-<nr+1> · cand-<NNN><literă> · lista
+  ceas 120
+  run kronos --model ultimul-513 --note-kronos /usb/antrenare
+```
+Dacă sesiunea OS spune că pentru șirul unic sau pentru startul antrenat e nevoie de alt argument, îl scrie ea aici, sub rânduri; Kronos nu schimbă pragurile.
+
+**Regula (scrisă 22 dec 14:20, înainte de date și de orice cifră; nu se schimbă după cifre)**
+- **Valabilă:** OS-ul scrie `GATA`, oprită la buget, toate numerele finite, sumele pachetului ca mai sus. Altfel fără verdict.
+- **„Conversația crește”** dacă toate trei: EC-1 **N1 `conv_bpb` ≤ 1,10** (start 1,2057), **N2 ≥ 26 / 200**, **N4 ≥ 44 / 200**. **„Parțial”:** N1 ≤ 1,10, dar N2 sau N4 sub prag. **„Nu crește”:** N1 > 1,10. EC-1 se notează în Windows, de Kronos, după ce modelul ajunge în `kgr-din-os`.
+- **Paza româna generală:** română ≤ **1,2601** (startul are 1,2441). Peste → „conversația a stricat româna”, hotărăște Adrian.
+- **Nota din OS confirmată:** |Windows − OS| ≤ 0,001 la română.
+- **Ghicitul Kronos:** N1 ~0,85 (0,70–1,00), N2 ~35, N4 ~60; română ~1,25 (1,24–1,26); „conversația crește” ~65 %.
+
+**Ce ne trebuie după:** raportul întreg în `rezultate/os-automat/` (cu biții și octeții pe cele trei texte) și modelul adus în `C:\Kronos\cyber-test\kgr-din-os\`.

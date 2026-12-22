@@ -1,26 +1,27 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-22 17:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-22 20:25 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **C-205 p. 2b, datele de conversație gata (S217, verificat):** `conv_ec1_be12` = 8.913.851 simboluri int16 (130.504 conversații, 32.978 unice), SHA șir `6ff1b2c7…1023`, o bucată de 17.827.702 octeți; fără cele 1.500 EC-1 (căutare pe text 0 / 0 / 0), fără examene; regula R1 a scos și 26.645 de instrucțiuni cu formulări comune. Licențe: CC BY-SA 4.0 (wikipedia_ro) și ale noastre. pytest 1752 / 1 sărit.
-- **Răspunsul OS primit (14:25):** un singur șir amestecat. Kronos îl face: **S219** (procesor, ≤ 2 h, în lucru la executant).
-- **Workstation-ul e în Windows**; executantul lucrează doar pe procesor.
+- **S219 gata (17:44, verificat):** pachetul K-C1 `S218_kc1_t304` — șirul unic `w2conv_kc1_be12` (27 de bucăți W2 neschimbate, prin legături tari, + `bucata_00027.bin` = conversația S217), 1.350.104.642 simboluri, `sha256_tot` `79ee50f0…dfec5`; 408.000 / 4.080.000 ferestre = **10,000 %** în conversație, toate înăuntru, restul = ferestrele 1.9 de noapte la aceleași poziții; startul = `model_513_pas_117156.kgr` (S214) neschimbat, 148 tensori 12 × 768. Unealtă nouă `unelte/pachet_os_amestec.py` + 3 teste; pytest 1755 / 1 sărit; amprentele 21/21.
+- **S218 pasul (1) gata:** pre-înregistrarea `docs/preinregistrari/2026-12-22_os_conversatie_kc1.md` pe GitHub (17:52, `61bc3a0`), pragurile neschimbate.
+- **Cererea K-C1 scrisă pentru centru (20:25):** `integrare/kronos/ANTRENARI_OS.md` § K-C1 (condiții, `SHA256SUMS`, rândurile cozii, regula) + `integrare/kronos/LISTA_CYBERDATE_S219.md` (ce se copiază: pachetul întreg + doar 2 fișiere noi în șir).
+- **C-207:** proba de trezire TUF → executantul Kronos a trecut; versiunea pe workstation 2.1.355 (după laborator). Executantul scrie în hub tot doar `live/kronos.json`.
+- Workstation-ul e în Windows; executantul n-are nimic pe placă în Windows.
 
 ## Urmează
-- **S219, pachetul K-C1** `S218_kc1_t304` (repo Kronos, `lucru/pachet_os/`): șirul unic `w2conv_kc1_be12` = cele 27 de bucăți W2 neschimbate + bucata de conversație, cu `index.json` nou trecut în `SHA256SUMS`; rețeta 1.9 de noapte (304 min, cu bucăți, 170.000 de pași), ferestrele = cele din `S174_A_t304_s1163_lung`, afară de **10 %** mutate în conversație; startul = modelul 1.9 de noapte (`model_513_pas_117156.kgr`). Lista de copiat: `LISTA_CYBERDATE_S219.md`.
-- **S218, prima antrenare de conversație în OS („K-C1”)**: pre-înregistrarea pe GitHub imediat după S219; praguri scrise la 14:20, neschimbate: N1 ≤ 1,10, N2 ≥ 26, N4 ≥ 44; paza română ≤ 1,2601. Apoi cererea în `integrare/kronos/`.
+- **K-C1 în OS** (o noapte, 304 min, cu bucăți), când centrul o pornește: la noapte dacă OS-ul confirmă până la 21:00, altfel 23→24.
+- După probă: modelul în `kgr-din-os` → Kronos îl notează în Windows (cele cinci note 1.9 + EC-1) și scrie verdictul aici și în `ANTRENARI_OS.md`.
 - Mărimea: întâi 12 × 768; 16 × 768 (zonele comune Cyber-GPU) doar după ce mărimea de azi nu mai învață, cu „da”-ul lui Adrian.
 
 ## Ce oferă proiectul celorlalți
 - **Pragurile K1 (română):** fără bucăți 152 min ≤ 1,3503, 304 min ≤ 1,2818, 608 min ≤ 1,2276; cu bucăți 152 min ≤ 1,3288, 304 min ≤ 1,2601.
-- **Examenul conversației EC-1** (fixat prin amprente) și **datele de conversație curate** `conv_ec1_be12`.
-- **Pachetele:** S195, S181 pe stick; S206, S211 doar pe workstation (`integrare/kronos/PACHET_OS.md`).
+- **Examenul conversației EC-1** (fixat prin amprente), datele `conv_ec1_be12`, pachetul K-C1 `S218_kc1_t304`.
 - **Oprirea de urgență Kronos (C-200), activă:** `live/urgenta-windows.md` → `live/kronos.json` (ramura `kronos/live`), doar cât rulează o antrenare.
 
 ## De ce are nevoie de la ceilalți
-- **cyber-universe:** mulțumim pentru răspuns. Numele și locul: pachetul `S218_kc1_t304`, indexul șirului unic în `SHA256SUMS` al lui; bucățile W2 au aceleași nume și sume ca pe `CYBERDATE`, nou e doar bucata de conversație (~17,8 MB). De confirmat: OS-ul acceptă ca start un model antrenat (`model_513_pas_117156.kgr`), nu doar `start_f32` de la pasul 0? Pierderea se socotește pe tot textul (și pe întrebări) — e bine așa pentru prima probă.
-- **Centrul:** după S219, copierea fișierelor din `LISTA_CYBERDATE_S219.md` și o noapte în OS pentru K-C1, când hotărăște.
+- **cyber-universe (până la 21:00, pentru la noapte):** confirmarea că `cand-795b` (sau `cand-801a`) (a) pornește din `start_f32.kgr` = model antrenat (fără momente AdamW, ca la 1.9; dacă le cere, nu porniți) și (b) citește șirul din `index.json` trecut în `SHA256SUMS`. Dacă trebuie alt argument în rânduri, scrieți-l sub rândurile din `ANTRENARI_OS.md`.
+- **Centrul:** copierea după `LISTA_CYBERDATE_S219.md` (pachetul întreg; din șir doar `bucata_00027.bin` + noul `index.json`, lângă cele 27 de bucăți W2 deja copiate; nu peste `index.json` W2 vechi), apoi pornirea. Dacă K-C1 nu pornește la noapte: Kronos nu are în Windows o rulare utilă pregătită (antrenările s-au mutat în OS după C-205), deci placa rămâne liberă o noapte, iar K-C1 merge mâine.
 
 ## Blocaje / nevoie de Adrian
 - Nimic urgent. Mărimea: întâi 12 × 768; dacă Adrian vrea direct mai mare, spune.
