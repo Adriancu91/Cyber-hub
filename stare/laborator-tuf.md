@@ -1,17 +1,16 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-22 18:35 (ora României) · **de:** sesiunea Laborator TUF — C-207 etapa 0: curierul TUF → Kronos de pe workstation MERGE.
+**Actualizat:** 2026-12-22 18:45 (ora României) · **de:** sesiunea Laborator TUF — C-207 etapa 1: Dispecerul gata în cod, probat 28 / 28; aștept „da” pentru repornirea releului.
 
 ## Acum
-- **C-202 (puntea Claude ↔ OS): proba împreună a trecut** (`releu/proba-impreuna.py`): 21 dec 02:05 pe `7be2071` **27 / 27** (nu 28, cum am scris întâi), 04:05 pe `8cab6ee` **28 / 28** (plus clientul 2025-11-25 cu `Mcp-Method`, reparat de P6-563): releul adevărat + TLS de probă + OS-ul adevărat în QEMU
-  (`punte-tine`, `7be2071`) + un claude.ai de probă: OAuth, apoi `stare`, `listeaza`, `scrie`, `citeste`, `copiaza` (și revizia 2026-07-28), 185 s ținută, închisă curat de OS.
-  Partea releului: `releu/punte.py` + `proba-punte.py` (**48 / 48**). Oprită implicit; releul de pe TUF NU e repornit cu ea.
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
 - **C-203:** băncile 3.4 / 3.5 unite în `main` (stick, SATA, NVMe, 126 MiB, `--kingston`: trec). `cand-766c` publicat după un HTTP 408; `candidat-ceas.sh` reia singur încărcarea.
 - **E-mailul** e unit în `main` complet (până la agrafa din listă, P6-TUF-115 + P6-547); **oprit până după mutare** (C-203).
 - **Telecomanda MERGE pe TUF** (16 dec 11:29): Funnel PORNIT, un singur port (al OS-ului); pagina de telefon doar în tailnet.
   Oprire: `sudo tailscale funnel --https=443 off` (README releu).
-
+- **C-207 etapa 1 (Dispecerul, doar citire) gata în cod** (`5e2700a`, `laborator-tuf/dispecer/`): `stare.py` (sesiuni, placa, rezultate, TUF, alarme, jurnalul zilei, fișe `context`), ~1 s, fără Claude.
+  Unealta MCP `/dispecer` (`stare`, `context`) pentru centru, cu OAuth-ul punții, tokenul legat de adresă; pagina lui Adrian doar în tailnet. `proba-dispecer` **28 / 28**.
+  Pornește cu releul repornit cu `--dispecer` (aștept „da”-ul lui Adrian). „Cheamă centrul” nu poate trezi o conversație claude.ai: butonul o spune.
 - **C-207 etapa 0 (Dispecerul), proba de trezire, 22 dec 18:29:** TUF: Claude Code 2.1.334 (aplicația desktop), lista agenților merge: vede „Kronos” de pe workstation prin Remote Control.
   Workstation (spus de executant): DESKTOP, Claude Code **2.1.355**. Mesajul de probă **a ajuns și a trezit sesiunea**: răspuns înapoi prin mesaj în **sub 1 min**.
   Ce a lipsit: executantul n-a scris în `stare/kronos.md` — regula lui (CLAUDE.md Kronos: în hub scrie doar `live/kronos.json`). Corect; răspunsul prin mesaj ajunge. Nicio setare schimbată.
