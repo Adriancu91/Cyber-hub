@@ -1,1 +1,1 @@
-ocupat · început 2026-12-22 06:23 · sarcina: N3b, lotul B6 (ce cer site-urile), părțile 137+ · estimat gata: 09:05
+liber · terminat 2026-12-22 07:46 · următorul pas: N3b, B6 — de unde vin lumile noi în `Range-insertNode` („prea multe lumi”), apoi selecția de la dreapta la stânga, apoi pornirea paginii (clasele HTML)
