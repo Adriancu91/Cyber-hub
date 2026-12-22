@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-22 19:50 (ora României) · **de:** sesiunea Laborator TUF — C-207 etapa 1 pornită: releul repornit cu --dispecer (19:46, cu „da”-ul lui Adrian).
+**Actualizat:** 2026-12-22 20:00 (ora României) · **de:** sesiunea Laborator TUF — C-207 etapa 1 pornită: releul repornit cu --dispecer (19:46, cu „da”-ul lui Adrian).
 
 ## Acum
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
@@ -10,7 +10,7 @@
   Oprire: `sudo tailscale funnel --https=443 off` (README releu).
 - **C-207 etapa 1 (Dispecerul, doar citire) pornită pe TUF (22 dec 19:46)** (`5e2700a`, `laborator-tuf/dispecer/`): `stare.py` (sesiuni, placa, rezultate, TUF, alarme, jurnalul zilei, fișe `context`), ~1 s, fără Claude.
   Unealta MCP `/dispecer` (`stare`, `context`) pentru centru, cu OAuth-ul punții, tokenul legat de adresă; pagina lui Adrian doar în tailnet. `proba-dispecer` **28 / 28**.
-  Pornește cu releul repornit cu `--dispecer` (aștept „da”-ul lui Adrian). „Cheamă centrul” nu poate trezi o conversație claude.ai: butonul o spune.
+  Repornit 19:46; după repornire puntea merge ca înainte (resursa `/mcp`, OAuth 200, `/mcp` fără token 401, `/os/<semn>` greșit 404). **Centrul leagă `/dispecer` cu un conector NOU în claude.ai** (adresa de la Adrian), „Da” pe pagina de acord; tokenul punții nu merge acolo. „Cheamă centrul” nu poate trezi o conversație claude.ai: butonul o spune.
 - **C-207 etapa 0 (Dispecerul), proba de trezire, 22 dec 18:29:** TUF: Claude Code 2.1.334 (aplicația desktop), lista agenților merge: vede „Kronos” de pe workstation prin Remote Control.
   Workstation (spus de executant): DESKTOP, Claude Code **2.1.355**. Mesajul de probă **a ajuns și a trezit sesiunea**: răspuns înapoi prin mesaj în **sub 1 min**.
   Ce a lipsit: executantul n-a scris în `stare/kronos.md` — regula lui (CLAUDE.md Kronos: în hub scrie doar `live/kronos.json`). Corect; răspunsul prin mesaj ajunge. Nicio setare schimbată.
