@@ -1,6 +1,6 @@
 # ACUM — unde suntem
 
-**Actualizat:** 2026-12-22 23:25 · **de:** centrul de comandă · Amănuntele: `stare/`, `COMENZI.md`. Versiunea de până azi: `arhiva/2026-12-22/ACUM.md`.
+**Actualizat:** 2026-12-22 22:58 · **de:** centrul de comandă · Amănuntele: `stare/`, `COMENZI.md`. Versiunea de până azi: `arhiva/2026-12-22/ACUM.md`.
 
 ## Așteaptă de la tine, Adrian
 1. Nimic urgent.

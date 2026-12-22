@@ -1,6 +1,6 @@
 # Fișa centrului (predare) — o pagină, citită PRIMA după orice pierdere de context
 
-**Actualizat:** 2026-12-22 23:25 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
+**Actualizat:** 2026-12-22 22:58 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 ## Cine și cum
 - Adrian: nu programează; **scrie doar centrului, doar în română**; rapoarte doar pentru câștiguri / întrebări. Ordinele către sesiuni merg prin hub (`COMENZI.md`, `placa/COADA.md`), aprobările lui în `DECIZII.md`.
