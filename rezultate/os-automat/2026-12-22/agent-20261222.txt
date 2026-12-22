@@ -99,3 +99,25 @@ Calculatorul merge de circa 5 ore si 42 de minute. Memorie folosita: aproximativ
 
 **Jurnalul:** nu are erori sau avertismente. Programul gh-ia a cerut acces la tokenul GitHub (`/usb/github.token`), iar un proces intern s-a incheiat normal.
 
+2026-12-22 01:53 tura 21
+- **Ce ruleaza:** lista automata e in lucru cu un singur rand pornit, antrenarea Kronos pe modelul „ultimul-513” (raport in /usb/auto/raport-20261222-0111.txt). Nu exista lucrari in /usb/lucrari.
+- **Pasi, viteza, pierderi, temperatura:** nu apar in datele primite.
+- **Calculatorul:** merge de circa 6 ore si 29 de minute. Memoria are liberi circa 120 GiB, iar circa 7,5 GiB sunt folositi.
+- **Reteaua:** conectata la 100 Mb/s, cu 24.989 de pachete trimise si 46.203 primite.
+- **Jurnal:** „gh-ia” a cerut tokenul GitHub, iar firul 243 s-a incheiat normal (cod 0).
+- **Abateri:** nicio eroare si niciun avertisment.
+
+2026-12-22 02:04 tura 26
+- **Ce ruleaza:** lista automata executa antrenarea Kronos pe modelul „ultimul-513” (pasul 1 din 1). Raportul se scrie in /usb/auto/raport-20261222-0111.txt. Nu exista alte lucrari in /usb/lucrari.
+- **Cifrele antrenarii:** pasii, viteza si pierderile nu apar inca in datele primite. Nu am nici temperatura.
+- **Memoria:** sunt ocupati aproximativ 7,5 GB si raman liberi aproximativ 120 GB.
+- **Calculatorul si reteaua:** calculatorul merge de aproximativ 6 ore si 40 de minute. Reteaua este conectata la 100 Mb/s.
+- **Jurnal:** programul „gh-ia” a cerut cheia de GitHub, iar un fir de lucru s-a incheiat normal (codul 0). Nu apar erori sau avertismente.
+
+2026-12-22 02:14 tura 31
+Calculatorul merge de aproximativ 6 ore si 50 de minute. Acum ruleaza lista automata: Kronos cu modelul „ultimul-513” (pasul 1 din 1), iar raportul se scrie in /usb/auto/raport-20261222-0111.txt.
+Pasii, viteza, pierderile si temperatura nu apar in datele primite.
+Memoria: libera aproximativ 120 GiB, folosita aproximativ 7,5 GiB.
+Reteaua e conectata la 100 Mb/s: 25933 pachete trimise, 48543 primite.
+In jurnal nu sunt erori: programul gh-ia a cerut cheia GitHub, iar firul 254 s-a incheiat normal, cu codul 0. In /usb/lucrari nu e nicio lucrare.
+
