@@ -1,6 +1,6 @@
 # Analiza întregului proiect — ce avem, ce lipsește, ce am omis, ce urmează
 
-**De la:** centrul de comandă, pe Fable, 22 dec 2026 23:35–00:10, la cererea lui Adrian („analizează tot proiectul, absolut tot… ce ne mai lipsește, ce am omis și ce urmează”).
+**De la:** centrul de comandă, pe Fable, 22 dec 2026 23:35–23:45, la cererea lui Adrian („analizează tot proiectul, absolut tot… ce ne mai lipsește, ce am omis și ce urmează”).
 **Citit pentru ea:** `PLAN-OS.md`, `DECIZII.md`, `COMENZI.md`, toate `stare/*.md`, `idei/` (46 de fișe), `PROIECTE.md`, `AMINTIRI.md`; depozitele Kronos și OS (planuri, sarcini, blocaje, surse de date, pre-înregistrări); discuțiile vechi despre „coding în OS”.
 **Stare:** propunere. Nimic din ea nu pornește fără „da”-ul lui Adrian, afară de ce e deja aprobat. Scrisă ca s-o poată duce centrul pe Opus (§7).
 
@@ -66,7 +66,7 @@ Există în plan din 4 noiembrie („coding direct în OS”) și e ținta Ț4: 
 6. **Copiile de siguranță** în afara workstation-ului.
 
 ## 5. Hotărârile care îl așteaptă pe Adrian (pe scurt; lista întreagă dimineața)
-1. Depozitele publice: rămân așa sau le facem private?
+1. ~~Depozitele publice~~ — **hotărât 22 dec 23:46: „Deocamdată stăm pe gratuit”** (rămân publice). Urmarea: nimic sensibil în ele (regula 20), iar amănuntele studiului de siguranță nu se scriu în hub.
 2. Memoria cu căutare imediat după conversație — da / nu.
 3. Spațiul de lucru pentru cod pornit acum, în paralel — da / nu.
 4. Copia modelelor: pe TUF prin rețea sau pe disc la vizită.

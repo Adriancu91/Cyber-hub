@@ -1,6 +1,6 @@
 # Fișa centrului (predare) — o pagină, citită PRIMA după orice pierdere de context
 
-**Actualizat:** 2026-12-23 00:10 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
+**Actualizat:** 2026-12-22 23:47 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 **După pierderea contextului sau pe Opus: citește `centru/JUDECATA.md` (cum hotărăști) și rulează `centru/unelte/stare` (face și `control`). Lucrurile grele se strâng în `centru/PENTRU_FABLE.md`.**
 
@@ -21,7 +21,7 @@
 - **Studiile centrului pe Fable (C-209), în `studiu/`, câte unul pe trezire, fără mesaje noaptea:** (1) siguranța releului și a punții (cod: `laborator-tuf/releu/`, puntea din repo-ul OS); (2) harta de creștere a lui Kronos, cu praguri scrise dinainte; (3) cât mai scoatem din placa de azi (model pe 8 GB, viteză față de 46.016 simboluri/s, rețete). Niciunul început la 22 dec 23:25.
 - **Fără upgrade de hardware** deocamdată (Adrian, 22 dec 23:17; principiul 4).
 
-- **Analiza întregului proiect (22 dec, pe Fable): `studiu/2026-12-22_analiza-intreaga/ANALIZA.md`** — lipsurile pe grupe, ordinea propusă, hotărârile lui Adrian (§5) și ce face centrul pe Opus (§7). Dimineața: lista din §5 + cele 7 cereri `??`. **Depozitele sunt publice** → amănuntele studiului de siguranță nu se scriu în hub până nu hotărăște Adrian.
+- **Analiza întregului proiect (22 dec, pe Fable): `studiu/2026-12-22_analiza-intreaga/ANALIZA.md`** — lipsurile pe grupe, ordinea propusă, hotărârile lui Adrian (§5) și ce face centrul pe Opus (§7). Dimineața: lista din §5 + cele 7 cereri `??`. **Depozitele rămân publice** (Adrian, 22 dec 23:46: „stăm pe gratuit”) → amănuntele studiului de siguranță NU se scriu în hub; i se spun lui Adrian în chat, iar în hub intră doar ce e de reparat, fără „cum se sparge”.
 
 ## Așteaptă de la Adrian
 - Suita office: cum o reluăm. „Always allow” la uneltele punții (la alegerea lui).
