@@ -251,6 +251,8 @@ function makeRule([head, body], sheet, parent, place = '') {
   if (name === 'media') { const t = mediaText(head.slice(at.length + 1)); s.head = `@media ${t}`; }
   if (GROUPS.has(name) && body !== null) {
     if (name === 'layer' && /,/.test(rest)) return null;
+    // (`@starting-style` has nothing before its block: CSS Transitions 2.)
+    if (name === 'starting-style' && rest !== '') return null;
     is(ruleClasses[name]);
     if (place === 'style') nestedBody(s, body, declarations); else inside('group');
     return s;

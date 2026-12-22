@@ -320,6 +320,7 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **Trecerile de vedere între pagini** (`@view-transition { navigation: auto }` în CSS-ul ambelor pagini ale aceluiași site): pagina care pleacă primește la `pageswap` o trecere și îi sunt prinse numele (`view-transition-name`) imediat după eveniment; pagina nouă primește la `pagereveal` trecerea care pornește din ele și o duce mai departe ca pe una făcută cu `startViewTransition`. **De la tine:** cât trecerea nu s-a terminat, poza „veche” (`::view-transition-old`) e ultimul cadru desenat al paginii plecate, deci păstrează-l până la primul cadru al paginii noi; `set_view_transition` vine acum în pagina nouă cu numele paginii vechi.
 - **Prima poză a paginii** (`pagereveal`) așteaptă acum ce o ține pe loc (`blocking="render"`, foile din `<head>`), ca în standard.
 - **`visible(u32::MAX, …)`** = tabul din față (pentru „fereastra mică” cerută de pagină sau de om).
+- **Trecerile CSS:** chiar înainte de `load`, legătura îți cere o dată `css_motion` (stilul „de dinainte”, ca într-un navigator care a desenat deja pagina), deci o schimbare făcută la `load` pornește trecerea. `@starting-style` cu text după nume e refuzat.
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
 ## Construire și teste

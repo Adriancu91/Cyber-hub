@@ -328,7 +328,7 @@ function cssEvents(a, events) {
     if (duration > 0 && active === whole && n === e.timing.iterations && iteration > 0 && Number.isInteger(n + e.timing.iterationStart)) iteration--;
   }
   if (phase === 'idle' && was === 'idle') return;
-  const when = (t) => (a.start === null || a.rate === 0 ? -Infinity : a.start + t / a.rate), from = Math.max(0, Math.min(-delay, whole)), to = whole, put = (kind, x, t) => tell(a, kind, x, when(t), events);
+  const when = (t) => (a.start === null || a.rate === 0 ? -Infinity : a.start + t / a.rate), from = Math.max(0, Math.min(-delay, whole)), to = Math.max(0, Math.min(whole + (e?.timing.endDelay ?? 0), whole)), put = (kind, x, t) => tell(a, kind, x, when(t), events);
   c.phase = phase;
   const last = c.iteration, lived = c.active;
   c.iteration = iteration; c.active = active;
