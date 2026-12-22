@@ -220,6 +220,9 @@ def run(pub, phone, key, public, work):
     page = b.decode()
     check(st == 200 and "Da, leaga" in page and "&lt;script&gt;" in page and "<script>" not in page and "frame-ancestors 'none'" in h.get("content-security-policy", ""),
           "pagina de acord: butonul, numele clientului scapat, fara rame")
+    csp = h.get("content-security-policy", "")
+    check(f"form-action 'self' https://claude.ai" in csp and csp.count("Content-Security-Policy") == 0 and "default-src 'none'" in csp,
+          "pagina de acord: formularul poate trimite inapoi la claude.ai (altfel „Da” nu face nimic)")
     ask = page.split('name=cerere value="')[1].split('"')[0]
     st, h, b = http(phone, "POST", "/authorize", f"cerere={ask}&raspuns=nu".encode(), {"Content-Type": "application/x-www-form-urlencoded"})
     check(st == 302 and "error=access_denied" in h["location"] and "state=st-1" in h["location"], "„Nu” pe pagina de acord: access_denied")

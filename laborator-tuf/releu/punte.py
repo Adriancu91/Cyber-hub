@@ -382,7 +382,7 @@ class OAuth:
                 f"<p>Dati „Da” doar daca tocmai ati legat conectorul in claude.ai.</p>"
                 f"<form method=post action=\"/authorize\"><input type=hidden name=cerere value=\"{ask_id}\">"
                 f"<button name=raspuns value=da>Da, leaga</button> <button name=raspuns value=nu>Nu</button></form>")
-        return 200, page("Puntea Claude - OS", body), ()
+        return 200, page("Puntea Claude - OS", body), (form_policy(redirect),)
 
     def answer(self, body):
         """POST /authorize from the consent page."""
@@ -459,8 +459,15 @@ def page(title, body):
             f"<h1>{title}</h1>{body}").encode()
 
 
-PAGE_HEADERS = ("Cache-Control: no-store", "X-Frame-Options: DENY", "Referrer-Policy: no-referrer",
-                "Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'")
+PAGE_CSP = "Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'"
+PAGE_HEADERS = ("Cache-Control: no-store", "X-Frame-Options: DENY", "Referrer-Policy: no-referrer")
+
+
+def form_policy(redirect):
+    """The consent form posts to us, and we answer with a redirect to the client. Browsers apply form-action to that
+    redirect too, so the client's origin must be allowed, or "Da" silently does nothing (seen 22 Dec on a phone)."""
+    parts = urllib.parse.urlsplit(redirect)
+    return f"{PAGE_CSP}; form-action 'self' {parts.scheme}://{parts.netloc}"
 
 
 class Bridge:
@@ -579,6 +586,8 @@ class Bridge:
         else:
             return await send(writer, response("405 Method Not Allowed", extra=("Allow: GET, POST",)))
         kind = "text/html; charset=utf-8" if body else None
+        if not any(e.startswith("Content-Security-Policy:") for e in extra):
+            extra = (PAGE_CSP + "; form-action 'none'",) + tuple(extra)
         await send(writer, response(STATUS.get(status, f"{status} Error"), body, kind, PAGE_HEADERS + tuple(extra)))
 
 
