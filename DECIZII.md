@@ -65,3 +65,4 @@ Istoria 8–18 dec (întreagă, cu răspunsurile ședinței SG-1 … SG-15): `ar
 - 2026-12-22 18:08 · Adrian · DA: Dispecerul, etapele 0 (proba de trezire) și 1 (starea doar de citire), pe TUF. Pentru el: butoane de stare și tot ce nu încurcă sesiunile (C-207).
 - 2026-12-22 19:07 · Adrian · DA: repornirea releului de pe TUF cu Dispecerul inclus (`--dispecer`), C-207 etapa 1.
 - 2026-12-22 22:56 · Adrian · DA: Dispecerul etapa 2 (poșta în hub + uneltele centrului „trezește” și „trimite”). „Vezi ce se mai poate adăuga… gândește profund ce ar putea să ne încurce… arhivezi ce nu mai e util… gândește, caută, studiază, implementează.”
+- 2026-12-22 23:17 · Adrian · Deocamdată fără upgrade de hardware: „vreau să văd cât putem stoarce din hardware-ul ăsta; cu cât scoatem mai mult fără upgrade, cu atât devine mai valoros proiectul”. Înlocuiește: decizia de cumpărare pe 10–15 ian 2027 (23 nov 20:45). Trecut în „În vigoare acum”, principiul 4.
