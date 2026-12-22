@@ -1,23 +1,22 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 2026-12-22 21:40 (ora României) · **de:** sesiunea Cyber-GPU 480 (cloud, fără placă) — C-206 p. 5, placa video în punte
+**Actualizat:** 2026-12-23 00:25 (ora României) · **de:** sesiunea Cyber-GPU 481 (cloud, fără placă) — C-209, modelul mai mare pregătit din timp
 
 ## Acum
 - **Lanțul implicit** (pe placă, MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Cifra martor** os-630 (lot 6, date
   reale): **70,334 ms pe pas = 43 675 simb/s**; forma lui Kronos (lot 6 × 4): **273,3 ms pe pas** (noaptea 7). Recordul: doar `placa/record.json`.
-- **C-205 p. 2 (CALCUL / SIMULARE, la Kronos):** azi încape doar 12 straturi × E 768 (~670 MiB peste rezervă); 16 straturi cer zonele
-  comune (`Accum::micro_mixed_shared` + `first_copy`, T495 4/4: aceleași greutăți la bit; cod OS ~60–120 de rânduri, cu „da”) → ~300 MiB
-  liberi, pas ~356 ms (DEDUS); 20 de straturi și cu 3 × 8, pas ~501 ms. Note: `integrare/cyber-gpu/C-205/` (`8929894`, `0387067`).
-- **C-206 preluată (p. 5, partea noastră gata, SIMULARE):** `gsp::card_view` — ce poate spune puntea despre placă, doar din copia în RAM
-  a ultimei citiri a tabloului (nicio comandă, niciun registru): **LUCREAZA** (MASURAT, valoarea de cel mult 10 s), **TABLOU MUT**, **ODIHNA**
-  (fără lucrare temperatura de acum nu se vede), **LIPSESTE**. T496 9 / 9. Nota OS (~30–50 de rânduri): `integrare/cyber-gpu/C-206/`.
-- **Nopți cu verdict: 7 din 7, toate bune** (ținta 3.8 atinsă; nu și poarta 3.10). CI: verde pe `0387067`; pe `2c9524d` pornit 21:13, ~3 h.
+- **C-209 (partea noastră gata, SIMULARE, oprit implicit):** `model_mare` — memoria unei forme (= T494), poarta **INCAPE / LA LIMITĂ
+  (sub 512 MiB) / NU ÎNCAPE** cu liberul măsurat de OS, alegerea formei; zonele comune la bit și la n = 8 și la 8 / 16 straturi (T497 6/6).
+  **16 și 20 de straturi × E 768 încap la 3 × 8 cu zonele comune** (+2 424 / +1 382 MiB, pas ~411 / ~504 ms, DEDUS); 16 la 6 × 4: doar probă scurtă.
+- **C-206 p. 5 (gata la noi, SIMULARE):** `gsp::card_view` (LUCREAZA / TABLOU MUT / ODIHNA / LIPSESTE), T496 9 / 9; așteaptă legarea în OS.
+- **Nopți cu verdict: 7 din 7, toate bune** (ținta 3.8 atinsă; nu și poarta 3.10). CI: verde pe `0387067`; `2c9524d` în lucru; `151bad4` (C-209) pornit 00:21.
 
-## Predări deschise (copii la octet: `integrare/cyber-gpu/C-198/`, `C-201/`, `C-205/`, `C-206/`)
+## Predări deschise (copii la octet: `integrare/cyber-gpu/C-198/`, `C-201/`, `C-205/`, `C-206/`, `C-209/`)
 | Către | Ce | Nota | Commit | Nou pentru placă | Predicția și regula |
 |---|---|---|---|---|---|
 | PREDARE → kronos: | **C-205 p. 2:** ce mărimi încap pe placă în forma lui Kronos și cât ține pasul | `integrare/cyber-gpu/C-205/nota-Kronos_C-205_marimea_pe_placa.md` | `8929894` | nimic (socoteli) | nicio probă cerută; dacă Adrian alege o mărime nouă, scriem predicția și regula înaintea primei cifre |
 | PREDARE → cyber-universe: | **C-206 p. 5, placa video în punte:** `card_view` + legarea propusă (copia la `read_at`, unealta `placa`) | `integrare/cyber-gpu/C-206/C-206_placa_in_punte.md` | `2c9524d` | nimic (copia se face la citirile de azi) | P1 LUCREAZA ±2 °C de `kw tabloul`; P2 ODIHNA fără MASURAT; P3 pasul ±1 % — trece doar cu toate DA |
+| PREDARE → cyber-universe: (și kronos) | **C-209, modelul mare:** `model_mare` (poarta înaintea mapării) + zonele comune la n = 8 | `integrare/cyber-gpu/C-209/C-209_model_mare.md` | `151bad4` | nimic acum; doar la limita lui Kronos + „da” | M1–M6 DA în SIMULARE; la prima probă: predicția și regula înaintea cifrei |
 | PREDARE → kronos: (și OS, la „da”) | **C-205 p. 2, zone comune:** cât cod OS pentru 16 straturi (~60–120 de rânduri) și pasul (~356 ms) | `integrare/cyber-gpu/C-205/nota-Kronos_C-205_zone_comune.md` | `0387067` | nimic (copia e programul din 1.9) | Z1–Z4 DA în SIMULARE; la o probă: predicția și regula înaintea cifrei |
 
 ## Închise — nu se reiau
@@ -31,8 +30,8 @@ Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`,
 
 ## Ce urmează și ce aștept
 - **C-206 p. 5:** legarea în OS (după p. 3 și 6, ordinea OS), apoi proba → verdictul P1–P3.
-- **C-205 p. 3 / p. 5** (rețete și viteze la o limită de învățare): aștept semnalul Kronos / centrului. **Mărime nouă:** alegerea lui Adrian;
-  16 straturi cere întâi codul OS „zone comune” (al OS-ului, cu „da”).
+- **C-205 p. 3 / p. 5, C-209** (modelul mare, rețete, viteze): aștept limita de învățare semnalată de Kronos și „da”-ul lui Adrian;
+  atunci: zonele comune + n = 8 în OS (cu „da”), apoi predicția și regula probei scurte.
 - **De știut, pentru OS (fără grabă):** la a doua antrenare din aceeași pornire, lista liberă mai fărâmițată (1 364 de blocuri față de 32); fără efect pe pas.
 - **Aștept:** primul E10 pe placă (N4); vitezele, după poarta 3.10. **De la centru:** tag-ul `stabil-2026-12-08` pe `89632df`.
 - **Blocaje:** niciuna la mine.

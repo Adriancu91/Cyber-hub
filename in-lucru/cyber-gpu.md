@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 00:08 · sarcina: C-209 (cyber-gpu) — pregătirea în SIMULARE pentru modelul mai mare (16–20 × E 768 pe 8 GB) · estimat gata: 02:30
+liber · terminat 2026-12-23 00:25 (sesiunea 481) · următorul pas: CI pe `2c9524d` și `151bad4`; C-209 / C-205 p. 3: la limita de învățare semnalată de Kronos + „da”, predicția și regula probei scurte; C-206 p. 5: verdictul P1–P3 după legarea în OS
