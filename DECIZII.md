@@ -71,3 +71,4 @@ Istoria 8–18 dec (întreagă, cu răspunsurile ședinței SG-1 … SG-15): `ar
 - 2026-12-22 23:26 · Adrian · Adrian (23:25): sesiunile programate rămân pe Opus; Fable doar la ce e mai greu și la centru, cât avem plan mai mult. Sarcina `examene` mutată pe Opus.
 - 2026-12-22 23:30 · Adrian · Adrian (23:28): centrul își face de pe acum unealta cu care să lucreze pe Opus aproape ca pe Fable, cu economie. Făcut: `centru/JUDECATA.md`, butonul `centru/unelte/control`, `centru/PENTRU_FABLE.md`.
 - 2026-12-22 23:46 · Adrian · Adrian (23:46): „Deocamdată stăm pe gratuit” — cele patru depozite (hub, Kronos, OS, Cyber-GPU) rămân publice. Urmarea: regula 20 se ține strict (nicio cheie, parolă, adresă de releu); amănuntele studiului de siguranță nu se scriu în hub.
+- 2026-12-23 00:23 · Adrian · Adrian (00:23): „Da aprob” — repornirea releului de pe TUF cu etapa 2 a Dispecerului (C-208), acum.
