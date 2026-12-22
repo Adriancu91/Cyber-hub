@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-22 02:18 (ceasul OS-ului) · tura 33 · fara abateri noi
+**Actualizat:** 2026-12-22 02:20 (ceasul OS-ului) · tura 34 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-22 02:14; urmatorul la abatere sau la ~10 min)
 Calculatorul merge de aproximativ 6 ore si 50 de minute. Acum ruleaza lista automata: Kronos cu modelul „ultimul-513” (pasul 1 din 1), iar raportul se scrie in /usb/auto/raport-20261222-0111.txt.
@@ -15,7 +15,7 @@ In jurnal nu sunt erori: programul gh-ia a cerut cheia GitHub, iar firul 254 s-a
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 24880.33 s
+pornit de 25003.19 s
 $ mem
 memorie: libera 123106 MiB, folosita 7823672 KiB (heap 44496 / 7113364 KiB)
 $ lucrare stare
@@ -23,9 +23,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 26218, primite 48911
+  pachete trimise 26307, primite 49055
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000000f, RDT 0000000e, TDH 0000000a, TDT 0000000a (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000001f, RDT 0000001e, TDH 00000003, TDT 00000003 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261222-0111.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
@@ -33,9 +33,9 @@ in lucru (/usb/auto/raport-20261222-0111.txt); ultimul rand pornit: [1/1] run kr
 
 ## Ultimele randuri importante din jurnal
 ```
-[24583.260] INFO  proces: firul 254 a iesit cu codul 0
-[24703.690] INFO  drepturi: gh-ia a cerut /usb/github.token
 [24704.120] INFO  proces: firul 255 a iesit cu codul 0
 [24824.510] INFO  drepturi: gh-ia a cerut /usb/github.token
 [24824.920] INFO  proces: firul 256 a iesit cu codul 0
+[24945.320] INFO  drepturi: gh-ia a cerut /usb/github.token
+[24945.750] INFO  proces: firul 257 a iesit cu codul 0
 ```
