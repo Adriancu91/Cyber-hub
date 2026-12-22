@@ -1,0 +1,87 @@
+# Dispecerul — schiță (22 dec 2026, centrul, pe Fable)
+
+**Stare: SCHIȚĂ. Neaprobată. Nimeni nu construiește nimic până la „da”-ul lui Adrian.**
+Cerut de Adrian (22 dec 18:01): un program care leagă sesiunile, face în locul lor lucrurile simple, are butoane
+(stare, trezire și altele) și scade consumul de tokeni. Scris ca sesiunile să-l poată duce pe Opus.
+
+## 1. Ideea într-o frază
+Tot ce e mecanic îl face un program, fără tokeni. O sesiune Claude e trezită doar când e ceva de gândit,
+și primește exact mesajul ei, nu tot hub-ul.
+
+## 2. Ce pierdem azi (din jurnalul 19–22 dec)
+- Multe treziri ale centrului se termină cu „nimic nou, mă uit iar peste X”. Fiecare costă tokeni.
+- O sesiune află de un mesaj abia la următoarea ei trezire (ore). 22 dec: lista antrenării de conversație n-a fost gata la 17:15, o noapte pierdută.
+- Pași pur mecanici făcuți de Claude cu multe apeluri: descarcă versiunea, verifică sumele, pune pe stick, compară, scrie fișierul de pornire, citește nota și o compară cu pragul.
+- Adrian duce uneori mesaje de mână între sesiuni.
+
+## 3. Piesele
+### 3.1 Registrul de sesiuni (un fișier)
+Pentru fiecare sesiune: numele, unde rulează (TUF / workstation / cloud), cum se trezește, ce ține (placa, un repo), ultima activitate.
+Sesiuni: centrul (chat), Kronos supraveghetor, Kronos executant (workstation), Cyber Universe OS, Laborator TUF, Navigator, Cyber-GPU.
+
+### 3.2 Poșta (în hub, git rămâne sursa și istoria)
+- `posta/<sesiune>.md` — cutia fiecărei sesiuni: de la cine, ce, cât de urgent, stare (nou / citit / făcut).
+- `posta/grup.md` — ce privește pe toți: cine are placa, decizii, schimbări.
+- Regulă: o sesiune trezită citește doar cutia ei + grupul. Restul hub-ului doar dacă mesajul o cere.
+
+### 3.3 Curierul (trezirea)
+- Sesiuni Claude Code de pe același calculator: mesaj direct în sesiune (funcția „mesaje între sesiuni” din Claude Code; un script poate scrie în cutia sesiunii). Cere Claude Code ≥ 2.1.224 (Linux) / 2.1.234 (Windows). **De probat.**
+- Sesiuni de pe alt calculator: prin Remote Control. **De probat.**
+- Sesiuni programate din cloud: pornite pe loc de centru (are unealta). Dacă Dispecerul le poate porni singur — **de aflat**.
+- Dacă trezirea nu merge la o sesiune: aceea rămâne pe trezirile ei de azi. Nimic nu se strică.
+
+### 3.4 Automatele (fără tokeni) — doar din liste aprobate
+| Automat | Ce face | Azi cine face |
+|---|---|---|
+| Starea | citește hub-ul, `laborator-ocupat`, `coada-os-stare`, puntea; arată activ / inactiv / blocat | centrul, la fiecare trezire |
+| Placa | cine o are, de când, până când; rezervarea cade singură dacă proba n-a pornit | centrul, în COADA |
+| Versiunea pe stick | descarcă versiunea cerută, verifică sumele, pune pe stick, compară octet cu octet | centrul, ~10 apeluri |
+| Pornirea probei | scrie lista de probe (doar una aprobată) și fișierul de pornire; verifică discul de pornire | centrul |
+| Verdictul | citește notele, le compară cu pragurile scrise dinainte, scrie TRECE / NU TRECE | centrul + Kronos |
+| Lanțul | „când pasul N e GATA și TRECE, pornește pasul N+1” (din listă aprobată) | centrul, cu treziri |
+| Alarmele | sesiune tăcută > X ore, placa liberă > 30 min, TUF căzut, temperatură mare | nimeni, sistematic |
+| Jurnalul zilei | adună rândurile zilei într-un rezumat | sesiunile |
+
+### 3.5 Panoul (pagina de pe telefon, doar în Tailscale) — este pasul 7 din C-203, lărgit
+Butoane:
+- **Stare** — toate sesiunile: activ / inactiv / blocat, de când, la ce lucrează.
+- **Trezește** — o sesiune sau toate.
+- **Mesaj** — scris de Adrian către o sesiune sau către grup.
+- **Placa** — cine o are; rezervă / eliberează.
+- **Pornește proba** — din listele aprobate.
+- **Repornește** — în OS sau în Windows (prin punte, C-206).
+- **Oprire de urgență** — oprește rularea curentă.
+- **Aprobări** — întrebările care îl așteaptă pe Adrian, cu Da / Nu; răspunsul se scrie singur în DECIZII.
+- **Rezultate** — ultimele note și recorduri.
+
+## 4. Ce rămâne la sesiuni (cu tokeni)
+Cod, planuri, cauza unei probe picate, orice hotărâre care nu e într-o regulă scrisă. Centrul rămâne locul unde Adrian vorbește;
+se trezește la evenimente (verdict, eșec, întrebare), nu din 2 în 2 ore.
+
+## 5. Unde rulează
+- **Acum: pe TUF**, lângă releu (singurul calculator mereu pornit, cu Linux). Slăbiciune cunoscută: încărcătorul TUF cade la ~2 zile.
+  Când Dispecerul tace, centrul revine singur la trezirile de azi (plasă de siguranță).
+- **O bucată mică pe workstation, în Windows** (lângă `paznic-test.ps1`): stick-ul și fișierul de pornire.
+- **Mai târziu: în Cyber Universe OS**, ca aplicație proprie, când OS-ul poate găzdui un serviciu permanent.
+
+## 6. Siguranță (neschimbat față de azi)
+- Dispecerul face doar acțiuni dintr-o listă fixă; nu rulează comenzi libere.
+- Disc, ștergeri, BIOS, firmware nou: doar cu „da” al lui Adrian (butonul Aprobări sau chat).
+- Niciodată peste o rulare Kronos în curs. Totul în jurnal. Secretele nu intră în hub. Panoul doar în Tailscale.
+- Un mesaj între sesiuni nu poate aproba nimic în locul lui Adrian.
+
+## 7. Etape (fiecare mică, probată, apoi următoarea)
+0. **Proba de trezire** — versiunile Claude Code pe TUF și workstation; un mesaj de probă TUF → Kronos.
+1. **Panou doar de citire** — Stare, Placa, Rezultate. Risc zero: nu schimbă nimic.
+2. **Poșta + Curierul + butoanele Trezește și Mesaj.**
+3. **Automatele mecanice** — versiunea pe stick, pornirea probei, verdictul, lanțul.
+4. **Aprobări ca butoane + alarme pe telefon.**
+5. **Mutarea în Cyber Universe OS.**
+
+## 8. Cum măsurăm câștigul
+Înainte și după, pe o săptămână: câte treziri „nimic nou” are centrul; cât stă un mesaj până e citit; cât stă placa liberă;
+de câte ori a trebuit Adrian să intervină. Dacă o etapă nu aduce câștig măsurat, nu trecem la următoarea.
+
+## 9. De hotărât de Adrian
+- „Da” pentru etapele 0 și 1.
+- Gazda pe TUF acum (cu slăbiciunea încărcătorului) — da / altă idee.
