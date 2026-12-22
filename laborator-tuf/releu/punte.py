@@ -245,9 +245,13 @@ class Link:
 class OAuth:
     """The authorization server and the token check of the MCP address."""
 
-    def __init__(self, public, consent_url, redirects, state_path, log):
+    def __init__(self, public, consent_url, redirects, state_path, log, dispatcher=False):
         self.public = public.rstrip("/")
         self.mcp = self.public + "/mcp"
+        # Each protected address (RFC 9728) and its name; a token is good only for the one it was given for.
+        self.resources = {self.mcp: "Cyber Universe OS (puntea)"}
+        if dispatcher:  # C-207: the Dispatcher's read-only tools, same authorization server
+            self.resources[self.public + "/dispecer"] = "Dispecerul proiectului (doar citire)"
         self.consent_url = consent_url
         self.redirects = set(redirects)
         self.path = state_path
@@ -283,9 +287,10 @@ class OAuth:
 
     # ---- metadata ---------------------------------------------------------------------------------------------
 
-    def resource_metadata(self):
-        return {"resource": self.mcp, "authorization_servers": [self.public], "scopes_supported": SCOPES,
-                "bearer_methods_supported": ["header"], "resource_name": "Cyber Universe OS (puntea)"}
+    def resource_metadata(self, resource=None):
+        resource = resource or self.mcp
+        return {"resource": resource, "authorization_servers": [self.public], "scopes_supported": SCOPES,
+                "bearer_methods_supported": ["header"], "resource_name": self.resources[resource]}
 
     def server_metadata(self):
         return {"issuer": self.public, "authorization_endpoint": self.consent_url,
@@ -294,15 +299,16 @@ class OAuth:
                 "code_challenge_methods_supported": ["S256"], "token_endpoint_auth_methods_supported": ["none"],
                 "scopes_supported": SCOPES}
 
-    def challenge(self, error=None):
-        words = f'Bearer resource_metadata="{self.public}/.well-known/oauth-protected-resource/mcp"'
+    def challenge(self, error=None, resource=None):
+        path = (resource or self.mcp)[len(self.public):]
+        words = f'Bearer resource_metadata="{self.public}/.well-known/oauth-protected-resource{path}"'
         if error:
             words += f', error="{error}"'
         return f"WWW-Authenticate: {words}"
 
     # ---- the token of an MCP request --------------------------------------------------------------------------
 
-    def check(self, head):
+    def check(self, head, resource=None):
         """-> (client id or None, error word for WWW-Authenticate or None)."""
         auth = head.get("authorization", "")
         if not auth:
@@ -311,7 +317,7 @@ class OAuth:
         if kind.lower() != "bearer" or not token.strip():
             return None, "invalid_request"
         grant = self.state["access"].get(digest(token.strip()))
-        if not grant or grant["exp"] <= time.time() or grant["resource"] != self.mcp:
+        if not grant or grant["exp"] <= time.time() or grant["resource"] != (resource or self.mcp):
             return None, "invalid_token"
         return grant["client"], None
 
@@ -366,7 +372,8 @@ class OAuth:
         if q.get("response_type") != "code" or q.get("code_challenge_method") != "S256" \
                 or not 43 <= len(challenge) <= 128 or any(c not in URLSAFE for c in challenge):
             return back("invalid_request")
-        if q.get("resource", self.mcp) != self.mcp:
+        resource = q.get("resource", self.mcp)
+        if resource not in self.resources:
             return back("invalid_target")
         now = time.monotonic()
         self.asks = {k: v for k, v in self.asks.items() if v["exp"] > now}
@@ -374,11 +381,12 @@ class OAuth:
             return back("temporarily_unavailable")
         ask_id = secrets.token_urlsafe(24)
         self.asks[ask_id] = {"client": q["client_id"], "redirect": redirect, "state": state, "challenge": challenge,
-                             "scope": q.get("scope", ""), "exp": now + ASK_LIFE}
+                             "scope": q.get("scope", ""), "resource": resource, "exp": now + ASK_LIFE}
         name = html.escape(client["name"] or "(fara nume)")
         where = html.escape(urllib.parse.urlsplit(redirect).netloc)
-        body = (f"<p>Un client cere acces la <b>puntea OS-ului</b> (uneltele din OS: citire, scriere doar sub "
-                f"<code>/disk/punte</code>).</p><p>Clientul: <b>{name}</b><br>Se intoarce la: <b>{where}</b></p>"
+        what = ("<b>puntea OS-ului</b> (uneltele din OS: citire, scriere doar sub <code>/disk/punte</code>)" if resource == self.mcp
+                else f"<b>{html.escape(self.resources[resource])}</b> (starea proiectului; nu scrie nimic)")
+        body = (f"<p>Un client cere acces la {what}.</p><p>Clientul: <b>{name}</b><br>Se intoarce la: <b>{where}</b></p>"
                 f"<p>Dati „Da” doar daca tocmai ati legat conectorul in claude.ai.</p>"
                 f"<form method=post action=\"/authorize\"><input type=hidden name=cerere value=\"{ask_id}\">"
                 f"<button name=raspuns value=da>Da, leaga</button> <button name=raspuns value=nu>Nu</button></form>")
@@ -396,7 +404,7 @@ class OAuth:
         code = secrets.token_urlsafe(32)
         self.codes = {k: v for k, v in self.codes.items() if v["exp"] > time.time()}
         self.codes[digest(code)] = {"client": ask["client"], "redirect": ask["redirect"], "challenge": ask["challenge"],
-                                    "scope": ask["scope"], "exp": time.time() + CODE_LIFE}
+                                    "scope": ask["scope"], "resource": ask["resource"], "exp": time.time() + CODE_LIFE}
         self.log("punte: acces dat pe pagina de acord (cod pentru 60 s)")
         return 302, b"", (f"Location: {join(ask['redirect'], code=code, state=ask['state'], iss=self.public)}",)
 
@@ -408,7 +416,7 @@ class OAuth:
         f = {k: v[0] for k, v in urllib.parse.parse_qs(body.decode("latin-1")).items()}
         kind = f.get("grant_type")
         client = f.get("client_id", "")
-        if f.get("resource", self.mcp) != self.mcp:
+        if f.get("resource", self.mcp) not in self.resources:
             return 400, {"error": "invalid_target"}
         if kind == "authorization_code":
             grant = self.codes.pop(digest(f.get("code", "")), None)
@@ -420,22 +428,26 @@ class OAuth:
                     b64url(hashlib.sha256(verifier.encode()).digest()), grant["challenge"]):
                 self.log("punte: cod refuzat (PKCE)")
                 return 400, {"error": "invalid_grant"}
-            scope = grant["scope"]
+            scope, resource = grant["scope"], grant.get("resource", self.mcp)
         elif kind == "refresh_token":
             # Checked before it is used up: someone else's client id must not burn the real client's refresh token.
             old = self.state["refresh"].get(digest(f.get("refresh_token", "")))
             if not old or old["exp"] <= time.time() or old["client"] != client:
                 self.log("punte: reinnoire refuzata")
                 return 400, {"error": "invalid_grant"}
+            scope, resource = old["scope"], old.get("resource", self.mcp)
+            if f.get("resource", resource) != resource:  # refused before it is used up, like a wrong client id
+                return 400, {"error": "invalid_target"}
             del self.state["refresh"][digest(f.get("refresh_token", ""))]
-            scope = old["scope"]
         else:
             return 400, {"error": "unsupported_grant_type"}
         if client not in self.state["clients"]:
             return 400, {"error": "invalid_client"}
+        if f.get("resource", resource) != resource:  # a token is only ever for the address it was granted for
+            return 400, {"error": "invalid_target"}
         access, refresh, now = secrets.token_urlsafe(32), secrets.token_urlsafe(32), time.time()
-        self.state["access"][digest(access)] = {"client": client, "exp": now + ACCESS_LIFE, "resource": self.mcp}
-        self.state["refresh"][digest(refresh)] = {"client": client, "exp": now + REFRESH_LIFE, "scope": scope}
+        self.state["access"][digest(access)] = {"client": client, "exp": now + ACCESS_LIFE, "resource": resource}
+        self.state["refresh"][digest(refresh)] = {"client": client, "exp": now + REFRESH_LIFE, "scope": scope, "resource": resource}
         self.save()
         self.log(f"punte: token dat ({'cod' if kind == 'authorization_code' else 'reinnoire'})")
         out = {"access_token": access, "token_type": "Bearer", "expires_in": ACCESS_LIFE, "refresh_token": refresh}
@@ -473,14 +485,16 @@ def form_policy(redirect):
 class Bridge:
     """Everything of C-202 in the relay: the /punte link, the OAuth endpoints, /mcp and the consent page."""
 
-    def __init__(self, key, oauth, log, ping=25.0, no_pong=20.0, take_wait=5.0):
+    def __init__(self, key, oauth, log, ping=25.0, no_pong=20.0, take_wait=5.0, dispatcher=None):
         self.key, self.oauth, self.log = key, oauth, log
+        self.dispatcher = dispatcher  # C-207: the module mcp_dispecer, or None
         self.ping, self.no_pong, self.take_wait = ping, no_pong, take_wait
         self.link = None
         self.number = 0
 
     PUBLIC = ("/punte", "/mcp", "/token", "/register", "/.well-known/oauth-protected-resource",
-              "/.well-known/oauth-protected-resource/mcp", "/.well-known/oauth-authorization-server")
+              "/.well-known/oauth-protected-resource/mcp", "/.well-known/oauth-authorization-server",
+              "/dispecer", "/.well-known/oauth-protected-resource/dispecer")
 
     # ---- the public port (Funnel) -----------------------------------------------------------------------------
 
@@ -502,6 +516,31 @@ class Bridge:
                                                extra=("Cache-Control: no-store", "Pragma: no-cache")))
         if path == "/mcp":
             return await self.on_mcp(reader, writer, method, head)
+        if self.dispatcher is None:
+            return await send(writer, response("404 Not Found"))
+        if path == "/.well-known/oauth-protected-resource/dispecer":
+            return await send(writer, response("200 OK", self.oauth.resource_metadata(self.oauth.public + "/dispecer")))
+        if path == "/dispecer":
+            return await self.on_dispatcher(reader, writer, method, head)
+
+    async def on_dispatcher(self, reader, writer, method, head):
+        """C-207: the Dispatcher's read-only tools, answered here on TUF (nothing goes to the OS)."""
+        t0 = time.monotonic()
+        resource = self.oauth.public + "/dispecer"
+        client, error = self.oauth.check(head, resource)
+        if client is None:
+            self.log("dispecer: fara token bun: 401")
+            return await send(writer, response("401 Unauthorized", {"error": error or "invalid_request"},
+                                               extra=(self.oauth.challenge(error, resource),)))
+        if method != "POST":
+            return await send(writer, response("405 Method Not Allowed", extra=("Allow: POST",)))
+        body = await read_body(reader, head, 64 * 1024)
+        if body is None:
+            return await send(writer, response("413 Payload Too Large"))
+        status, out = await self.dispatcher.answer(head, body)
+        what = head.get("mcp-name", "")[:40] or head.get("mcp-method", "")[:40] or "?"
+        self.log(f"dispecer: {what}: {status}, {time.monotonic() - t0:.1f} s")
+        return await send(writer, response(STATUS.get(status, f"{status} Raspuns"), out if out is not None else b""))
 
     async def on_mcp(self, reader, writer, method, head):
         t0 = time.monotonic()

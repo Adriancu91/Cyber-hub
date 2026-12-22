@@ -11,8 +11,9 @@ After=network-online.target
 
 [Service]
 EnvironmentFile=%h/releu/releu.env
+Environment=PYTHONDONTWRITEBYTECODE=1
 ExecStart=/usr/bin/python3 -u %h/proiecte/cyber-hub/laborator-tuf/releu/releu.py --semn %h/releu/os.semn \
-    --punte-cheie %h/releu/punte.cheie --punte-public ${PUNTE_PUBLIC} --punte-acord ${PUNTE_ACORD}
+    --punte-cheie %h/releu/punte.cheie --punte-public ${PUNTE_PUBLIC} --punte-acord ${PUNTE_ACORD} --dispecer
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=yes

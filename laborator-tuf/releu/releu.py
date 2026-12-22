@@ -35,6 +35,7 @@ import hmac
 import os
 import re
 import struct
+import sys
 import time
 
 import punte
@@ -103,6 +104,18 @@ PAGE_FILES = {
     "/proba.js": ("proba.js", "text/javascript; charset=utf-8"),
     "/proba.html": ("proba.html", "text/html; charset=utf-8"),
 }
+
+
+async def send_page(writer, status, body, extra):
+    """A page made in memory (the Dispatcher's, C-207), with the headers it asks for."""
+    head = [f"HTTP/1.1 {status} {'OK' if status == 200 else 'Eroare'}", "Content-Type: text/html; charset=utf-8",
+            f"Content-Length: {len(body)}", *extra, "Connection: close"]
+    writer.write(("\r\n".join(head) + "\r\n\r\n").encode() + body)
+    try:
+        await writer.drain()
+    except ConnectionError:
+        pass
+    close(writer)
 
 
 async def serve_page_file(writer, path):
@@ -253,6 +266,7 @@ class Relay:
         self.os_link = None
         self.sessions = 0
         self.bridge = None
+        self.dispatcher = self.page = None
         self.sign = None
         if args.semn:
             with open(args.semn, "rb") as f:
@@ -263,11 +277,16 @@ class Relay:
         if args.punte_cheie:  # C-202 (P6-TUF-119): the Claude <-> OS bridge, off unless asked for
             if not (args.punte_public and args.punte_acord):
                 raise SystemExit("punte: --punte-cheie cere si --punte-public si --punte-acord")
+            if args.dispecer:  # C-207 stage 1: read-only state, tool /dispecer for the centre, page for Adrian
+                sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dispecer"))
+                import mcp_dispecer
+                import pagina
+                self.dispatcher, self.page = mcp_dispecer, pagina
             oauth = punte.OAuth(args.punte_public, args.punte_acord,
                                 args.punte_intoarcere or ["https://claude.ai/api/mcp/auth_callback"],
-                                args.punte_stare, self.log)
+                                args.punte_stare, self.log, dispatcher=bool(args.dispecer))
             self.bridge = punte.Bridge(punte.load_key(args.punte_cheie), oauth, self.log, args.ping, args.fara_pong,
-                                       args.preluare)
+                                       args.preluare, dispatcher=self.dispatcher)
 
     # ---- OS side ----------------------------------------------------------------------------------------------
 
@@ -325,6 +344,10 @@ class Relay:
         parts = first.split(" ")
         if self.bridge and len(parts) == 3 and parts[1].split("?")[0] == "/authorize":
             await self.bridge.on_consent(reader, writer, parts[0], parts[1], head)
+            return
+        if self.bridge and self.page and len(parts) == 3 and parts[0] == "GET" and parts[1].split("?")[0] == "/dispecer":
+            status, body, extra = await self.page.render(parts[1].partition("?")[2])
+            await send_page(writer, status, body, extra)
             return
         if len(parts) == 3 and parts[0] == "GET" and parts[1].split("?")[0] in PAGE_FILES:
             await serve_page_file(writer, parts[1].split("?")[0])
@@ -430,6 +453,8 @@ async def main():
     ap.add_argument("--punte-acord", help="adresa paginii de acord in tailnet, de ex. https://NUME:PORT/authorize")
     ap.add_argument("--punte-intoarcere", action="append", help="adresa de intoarcere permisa (implicit a claude.ai)")
     ap.add_argument("--punte-stare", default=os.path.expanduser("~/releu/punte-oauth.json"))
+    ap.add_argument("--dispecer", action="store_true",
+                    help="C-207: Dispecerul (doar citire): /dispecer public cu OAuth pentru centru, pagina /dispecer in tailnet")
     args = ap.parse_args()
     relay = Relay(args)
     servers = [await asyncio.start_server(relay.on_os, args.os_host, args.os_port),
