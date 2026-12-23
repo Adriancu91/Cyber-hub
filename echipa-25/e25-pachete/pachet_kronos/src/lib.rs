@@ -33,6 +33,7 @@ pub mod harta;
 pub mod json;
 pub mod kfe1;
 pub mod numere;
+pub mod ortografie;
 pub mod pyjson;
 pub mod pyrandom;
 pub mod reteta;

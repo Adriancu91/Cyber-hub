@@ -464,3 +464,23 @@ al răspunsului, fără alte alfabete) — **fără** bucățile interzise / fol
 rare scrise de noi (`tests/aur/wiki/rare.json`) și cele 4.081 de articole (sumele lui `normalizat`, ale bucăților de 8
 și 3, `text_din`, `_STRAINE`, filtrul): **toate identice**; 24 de articole trec filtrul. Stricări: fără tabelul ASCII
 pică, semnele combinante → spațiu pică, `lower()` după NFKD pică (rândul pe punctele de cod).
+**A treia bucată din C2** (runda a șasea): filtrul de ortografie `unelte/ortografie_ro.py` → `pachet_kronos::ortografie`.
+- `construieste(surse, minim=3, bucata=64 Mi)`: fiecare sursă citită ca text pe bucăți de `bucata` **caractere**; în
+  fiecare bucată, cuvintele `[A-Za-zĂÂÎȘȚăâîșțÁÉÍÓÚÜÖáéíóúüöÇçÑñ]+`, cu `lower()`; rămân cele cu cel puțin `minim`
+  apariții. **De știut (sigur, arătat de probă):** un cuvânt tăiat de marginea unei bucăți se numără ca două cuvinte
+  (la 64 Mi caractere, câteva pe Wikipedia întreagă). Lista se scrie `sorted`, `cuvânt\tn\n`, cu `write_text` fără
+  `newline=` (pe Windows: `\r\n`). `SURSE` = Wikipedia + Wikisource curățate (veriga 2, deja în crate).
+- `citeste_lista`: `splitlines()` (și separatorii Unicode), `partition("\t")`, `int(n or 1)`; `Cunoscute`: formele fără
+  diacritice (`ăâîșț` → `aaist`) cu cea mai deasă formă cu diacritice de **cel puțin** 20 de ori mai deasă nu se socotesc
+  cunoscute (de ex. „si” față de „și”).
+- `citeste_exceptii`: rândurile nevide care nu încep cu `#`, `strip().lower()`; fișierul lipsă = mulțime goală.
+- `necunoscute(text)`: propozițiile (`(?<=[.!?…:])\s+|\n+`), în fiecare cuvintele; un cuvânt cu literă mare care nu e
+  primul din propoziție e nume propriu (sărit); necunoscut = forma mică nu e cunoscută și nu e excepție; în ordine, fără
+  repetări (după forma scrisă).
+**Proba** (`tests/ortografie.rs`, `proba/valori_ortografie.py`): listele pe (bucata, minim) = (64 Mi, 3), (997, 1),
+(50, 2) din articolele hub-ului + `sursa_ortografie.txt` (scris de noi), excepțiile, o listă cu rânduri ciudate și
+`necunoscute` pe 6.526 de texte: **6.531 / 6.531 de rânduri identice**. Stricări: citirea fără bucăți, `>` în loc de
+`>=` la raport, numele proprii nesărite — toate pică.
+**Ce lipsește ca C2 să meargă cap-coadă doar cu crate-ul:** mulțimile de bucăți interzise (citesc examenele și
+validările: `INTERZISE_JSON`, `INTERZISE_TEXT`, `bucati_examene`, `texte_folosite`, plus `lucru/romana_raspunsuri_r2`,
+care nu e în Git), apoi faptele, șabloanele și `Random(1126)`.

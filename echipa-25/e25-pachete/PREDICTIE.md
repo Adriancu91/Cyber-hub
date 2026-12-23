@@ -357,3 +357,21 @@ descompun diferit decât caracterul luat singur (tabelul e pe caracterul de dup�
   **pică**; (3) `lower()` după NFKD nu se poate face în crate fără alt tabel, așa că am măsurat-o direct în Python pe
   unealta Kronos: 492 de puncte de cod dau alt rezultat (de ex. U+1D2C `ᴬ`), deci rândul „u” al probei o prinde.
   Predicția („identic din prima”) a ieșit; toate 3 stricările pică.
+
+## Runda a șasea, a treia bucată — filtrul de ortografie (`unelte/ortografie_ro.py`), scrisă ÎNAINTE de cod și de probă (22:2x)
+Ce portez: `construieste` (lista cuvintelor din textele curățate, citite pe bucăți de `bucata` caractere, ca unealta —
+deci și cu cuvintele tăiate la marginea unei bucăți), scrierea listei (`sorted`, `cuvânt\tn`), `citeste_lista`
+(`splitlines`, `partition`, `int(n or 1)`), `Cunoscute` (formele fără diacritice de 20 de ori mai rare ies),
+`citeste_exceptii`, `necunoscute`. Lista reală (`date/conversatie/cuvinte_ro.txt`) nu e în Git, dar se face
+determinist din Wikipedia + Wikisource curățate, pe care crate-ul le face deja (veriga 2).
+Ce rulez: `proba/valori_ortografie.py`: listele din articolele hub-ului + un text scris de noi (`sursa_ortografie.txt`:
+„și”/„si”, „mănâncă”/„mananca”, cratime, nume proprii), cu (bucata, minim) = (64 Mi, 3), (997, 1), (50, 2); suma
+fișierului listei și a mulțimii „fără diacritice greșit”; `necunoscute` pe cele 2.441 de propoziții și pe începutul
+celor 4.081 de articole, cu excepții scrise de noi.
+**Pragul:** toate rândurile identice; stricări care trebuie să pice: (1) fără tăierea pe bucăți (citire întreagă) la
+bucata 50, (2) raportul 20 comparat cu `>` în loc de `>=`, (3) numele proprii nesărite.
+Ce cred că iese: identic din prima; riscuri: `splitlines` (separatorii Unicode), ordinea `sorted`, cuvintele tăiate.
+
+### Rezultatul celei de-a treia bucăți (scris după probă, 22:2x)
+- Prima rulare: **6.531 / 6.531 de rânduri identice** (predicția a ieșit). Stricările: fără bucăți 2 rânduri diferite,
+  `>` în loc de `>=` 1 rând (lista rară: „si” 1 față de „și” 20), numele proprii nesărite 3.144 — toate 3 pică.
