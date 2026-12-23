@@ -54,6 +54,8 @@ Fable, la rândul lui, **lasă mereu pași pentru Opus**: orice studiu se termin
 - **Cereri „aștept da” îngropate în stările sesiunilor** (găsite 7 la prima rulare a lui `control`). → rândurile `??`.
 - **Cifre spuse din memorie.** → §3 punctul 2.
 
+- **Lista sarcinilor programate umple contextul** (23 dec): `list_triggers` varsă toate textele sarcinilor. ID-urile sunt în `centru/SABLOANE.md`; pornești direct cu `fire_trigger`, fără listă.
+
 ## 6. Economia (aceeași pe orice model)
 - Un apel în loc de zece: `stare` + `control`; Dispecerul (`stare`, `context <categorie>`) în loc de citit fișiere întregi.
 - Nu reciti ce n-a fost schimbat (`git log -3 -- fișier` întâi). Din fișierele mari iei doar bucata (`grep -n`, `sed -n`).
