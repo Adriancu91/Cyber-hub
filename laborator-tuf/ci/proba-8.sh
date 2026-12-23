@@ -20,7 +20,7 @@ for i in $(seq 1 10); do
         [[ $(cat /sys/class/power_supply/ACAD/online) == 1 && $(cat /sys/class/power_supply/BAT1/status) != Discharging ]] || bad=1
         sleep 5
     done
-    freq=$(awk '/MHz/{s+=$4;n++; if($4>m)m=$4} END{printf "%d/%d", s/n, m}' /proc/cpuinfo)
+    freq=$(awk '/MHz/{s+=$4;n++; if($4+0>m+0)m=$4+0} END{printf "%d/%d", s/n, m}' /proc/cpuinfo)
     q=$(pgrep -c qemu-system)
     echo "$(date +%H:%M) | $hot | $freq | $q | $(cat /sys/class/power_supply/ACAD/online) | $(cat /sys/class/power_supply/BAT1/capacity) % $(cat /sys/class/power_supply/BAT1/status) | $(nvidia-smi --query-gpu=power.draw --format=csv,noheader,nounits)" >> "$OUT"
     if (( bad )); then echo "# OPRIT: trecere pe baterie" >> "$OUT"; break; fi
