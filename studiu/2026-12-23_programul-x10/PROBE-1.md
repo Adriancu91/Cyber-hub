@@ -61,3 +61,9 @@
 - Mărunt: forma 26 × 768 cu starea pe placă apare „REFUZATĂ (argument invalid: 1 … 24 de straturi)” în loc de „nu încape”.
 
 **G-1 — SIMULARE (Cyber-GPU, 23 dec):** mărirea 12 → 16 × 768 („Spread”) dă aceleași ieșiri la bit. G-1a (Kronos, S221, pe procesor) și G-1 pe placă: încă nerulate.
+
+**SIMULĂRI MICI ale Echipei 25 (23 dec, model 4 × 256, Wikipedia 8 MB, procesor; nu sunt probele de mai sus și nu le schimbă pragurile):**
+- **Harta greutății (pârghia E), `echipa-25/e25-sim-a/sim1/REZULTAT.md`: nu trece** — pas cu pas e la egalitate cu rețeta simplă, dar pierde costul hărții (+0,0147 / +0,0085 față de bază la același buget). E-1 rămâne amânat după Kronos-ul mărit.
+- **Mărit din mers, `sim2/REZULTAT.md`:** mărirea păstrează ieșirile (diferență 0), dar **la timp egal modelul mărit iese mai slab decât cel lăsat mic (0,035)** și mai bun decât unul mare pornit de la zero (0,043). Limită: modelul mic era departe de saturat. Urmează SIM-2b în regim saturat, la T și 2T, cu două feluri de pornire a optimizatorului.
+- **Paritatea rețetei, `echipa-25/e25-revizie-motor/PARITATE.md`:** din 23 de parametri, singura diferență care contează între motorul din OS și rețeta lui Kronos e K1 (tăierea normei la 0,5 în loc de 1,0), în reparație.
+
