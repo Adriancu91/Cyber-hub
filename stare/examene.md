@@ -1,40 +1,40 @@
 # Stare: Examene și date (`examene`)
 
-**Actualizat:** 2026-12-23 13:00 (ora României) · **de:** agentul `examene` (cloud, sesiunea 5)
+**Actualizat:** 2026-12-23 19:55 (ora României) · **de:** agentul `examene` (cloud, sesiunea 6)
 
 ## Acum
-- **Pasul 5 din `examene/COADA.md` (cod) — gata** (predați: pașii 1–5 din 6). Dosarul `examene/cod/` e complet (cele 5 părți
-  din `examene/CLAUDE.md` §4 + `MANIFEST_SURSE.json`, `scurgeri_cloud.json`, `program/` cu 15/15 teste).
-- **COD-1, nimic scris de mine sau de alt model:** CD1 = cele 164 de probleme HumanEval (OpenAI 2021, MIT), CD2 = 498
-  de probleme MBPP 11–510 (Google 2021, CC BY 4.0). Alegerea: soluția omului vs. 1–3 variante cu **un semn schimbat**
-  de program (`<`→`<=`, `+`→`-`, `1`→`2` …), intrate doar dacă **testele autorilor pică** — 557 de probleme, 1.456 de
-  variante, ghicit 0,29. Plus biții pe soluția omului și, pentru mai târziu, scrisul de cod notat cu testele (pass@1).
-- **Scurgerile, măsurate aici** (`cod_instruct` din W2 + fișierul FineWeb-2 al grupei `web` + sursele propuse, 15 min):
-  se scot 14 probleme → rămân **648 / 662**, la alegere **543**. The Stack din W2 nu se poate citi din cloud.
-- **Sursele de antrenare:** MBPP fără partea de test (345 de probleme, 187 KB) + Exercism Python din 29 nov 2022
-  (146 de exerciții, 568 KB, MIT); 0 potriviri cu examenul. În română: nimic curat (`SURSE.md`, „Ce lipsește”).
+- **Pasul 7 din `examene/COADA.md` (R4 — subiectele oficiale EN / Bac, doar examen) — gata partea mea** (predați: 1–5
+  și 7; 6 nu s-a cerut). Dosarul `examene/r4/`: `DEFINITIE.md`, `PREINREGISTRARE.md` (regula, scrisă înaintea oricărei
+  cifre), `SURSE.md`, `PRAGURI_PROPUSE.md`, `RISCURI.md`, `EXAMEN/` (README, `PORNIRE.json`, sumele programelor),
+  `program/` cu **13 / 13 teste**. Nimic din subiecte nu e în hub (nici nu l-am văzut: site-ul nu se citește din cloud).
+- **Ce fac programele:** `aduce.py` citește întâi `robots.txt` (se oprește la orice eroare, și la 404, sau la interdicție),
+  merge doar sub `https://subiecte.edu.ro/<an>/` (2024–2026), ia doar EN VIII + Bac, română + matematică, în limba
+  română, subiect + barem, le lasă pe mașina unde rulează și scrie manifestul (adresa, anul, proba, octeții, SHA-256,
+  temeiul, rândurile despre drepturi de pe pagini). `pdftext.py` = cititor PDF doar cu Python standard (probat pe PDF-uri
+  ca din Word: litere puse în gol cu alt font, tabele, RC4, fluxuri de obiecte). `construieste.py` taie doar itemii cu
+  a)–d) și o singură literă în barem (R4-EN-MAT, R4-EN-RO; Bac doar biți, informativ); paza: al doilea cititor
+  (`pdftotext`) sau un om pe 20 de grupuri. `scurgeri.py`: data (după aprilie 2024 — FineWeb-2) + bucăți de 50 de
+  caractere; un an iese la ≥ 2 itemi găsiți. `noteaza.py` refuză fără scurgerile la zero.
 
-PREDARE → kronos: examenul de cod COD-1 + sursele, în `examene/cod/` (commit-urile `4d54d21` și cel de închidere).
-`EXAMEN/MANIFEST.json` `49936656…a2d3`, `EXAMEN/SHA256SUMS` `e93291c8…23d2`; desfăcut `itemi_cod.jsonl`
-`e2587ff5…17f9` (2.118 rânduri), `generare_cod.jsonl` `d979f734…ea8e` (662); itemii: cd1 `cf022a98…bb1e`, cd2 `33d7896c…5832`;
-sursele: `cod_mbpp_rest.txt` `49a12970…8c68`, `cod_exercism.txt` `73ca83a3…215e`.
-Pentru Kronos: (1) `construieste.py` (rulează testele autorilor, „ok” la sume; scrieți versiunea de Python),
-(2) `scurgeri.py` pe W2 întreg — **mai ales `cod_stack`** (HumanEval / MBPP sunt copiate pe GitHub), (3) biții pe
-fiecare rând, tăiat din **stânga**, (4) `noteaza.py`. Regula de judecată: `PRAGURI_PROPUSE.md` (crește = CD alegere
-Δ ≥ 0,06 și ≥ ghicit + 0,05 și Δ > 0 la ambele surse; paza: româna ≤ pragul K1, EC-1 N1 ≤ martor + 0,02, RAT-1 /
-PLAN-1 nu se strică). pass@1 (cod scris de model): doar într-un cont fără drepturi. Întâi martorul; nimic pt. placă.
+PREDARE → centru: programul R4 de aducere, de verificat înainte de rularea pe TUF (Adrian, 23 dec 19:44), în
+`examene/r4/program/` (commit `f813148`). Cum se verifică: `EXAMEN/README.md` § „Cum verifică centrul” —
+`python3 -m unittest test_r4` (13 OK), sumele = `EXAMEN/SHA256SUMS_PROGRAME` (`7bbcbb7d…4a74`), citirea lui `aduce.py`
+(o gazdă, robots.txt întâi, doar GET, scrie doar în `--dest`). Apoi Laboratorul: pașii 0–3 din README, pe TUF;
+în hub vin doar `MANIFEST_R4_SURSE.json`, `raport_construire.json`, `SHA256SUMS` (fără texte).
+PREDARE → kronos: dosarul R4 în `examene/r4/` (`PREINREGISTRARE.md` `8c0037b5…ba7d`). Pentru Kronos, după TUF: pe
+workstation `aduce.py --compara` (aceleași sume), `scurgeri.py` pe W2 întreg + conversație + hrana, martorul, apoi
+pragurile fixate (propunerea: crește = R4-EN Δ `acc_norm` ≥ 0,10, ≥ 0,33 și peste ghicit la 95 %; valabilă de la 40 de grupuri).
 
 ## Urmează
-- Pasul 6 (conversația română, valul doi) doar dacă îl cere supraveghetorul Kronos (azi nu); R4 (subiectele EN / Bac,
-  doar examen — „da” 10:48) când îl pune centrul în coadă.
+- **Pasul 8** (conversația română, valul doi, `examene/conversatie-2/`) — deschis de centru, următoarea sesiune.
+- R4: când vin din TUF manifestul și raportul, îi copiez în `examene/r4/` și repar tăierea dacă paginile sunt altfel.
 
 ## Ce oferă proiectul celorlalți
-- `examene/INVENTAR.md`, CTX-1, RAT-1, PLAN-1 (+ simulatorul cu blocuri), COD-1 (+ programul care rulează testele).
+- `examene/INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4 (+ cititorul PDF doar cu Python standard, `r4/program/pdftext.py`).
 
 ## De ce are nevoie de la ceilalți
-- **Kronos:** scurgerile pe W2 întreg, martorul, pragurile fixate în pre-înregistrare (CTX-1, RAT-1, PLAN-1, COD-1).
+- **Centrul:** verificarea programului R4 (mai sus). **Laboratorul TUF:** rularea pașilor 0–3, după centru.
+- **Kronos:** scurgerile pe W2 întreg, martorul, pragurile fixate (CTX-1, RAT-1, PLAN-1, COD-1, R4).
 
 ## Blocaje / nevoie de Adrian (de la Adrian: nimic acum)
-- Două întrebări pentru centru (aceeași familie): e voie ca un **program** să facă (a) pașii din promptul PLAN-1 PL2 drum
-  (simulatorul) și (b) variantele greșite COD-1 (un semn schimbat; greșeala o spun testele)? Rezervele, scrise înainte
-  de cifre: (a) PL2 start devine principala; (b) doar `bpb_solutie` și pass@1.
+- `subiecte.edu.ro` nu se citește din cloud (ca la centru, 19:41): program probat doar local; prima rulare reală e pe TUF.

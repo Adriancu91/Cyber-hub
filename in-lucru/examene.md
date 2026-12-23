@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 19:25 · sarcina: pasul 7 din coadă (R4 — subiectele oficiale EN / Bac, doar examen) · estimat gata: 23:00
+liber · terminat 2026-12-23 19:56 · următorul pas: 8, conversația română valul doi (examene/conversatie-2/)
