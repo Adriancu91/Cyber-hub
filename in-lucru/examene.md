@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 01:25 · sarcina: pasul 7 (R4) — căutarea reparată după HARTA_R4.json · estimat gata: 03:30
+liber · terminat 2026-12-24 01:40 · următorul pas: aștept verificarea R4 1.5 și noua aducere de pe TUF, apoi număr fișierele și grupurile
