@@ -23,5 +23,11 @@ Codul din `pachet_kronos/` e scris de noi în această sesiune. Nu e copiat și 
 | `tests/aur/pachet_intreg/*` | ieșirile uneltelor Kronos neschimbate (`proba/proba_aur_2.py`) pe texte ale proiectului (din hub: `integrare/kronos/PACHET_OS.md`, `format_greutati.md`, `echipa-25/REGULI.md`) și pe hărți / rulări inventate | date de probă; nu se antrenează nimic pe ele |
 | `tests/aur/tokenizer.jsonl` | simbolurile date de `module/tokenizer_bpe.py`; textele: ale proiectului (hub, depozitul Kronos) și șiruri la întâmplare | date de probă |
 | `tests/aur/pachete/*` | ieșirile unealtei `pachet_os.py` (rulată neschimbată de `proba/proba_aur.py`) pe hărți mici inventate | date de probă |
+| `src/curatare.rs` | citirea codului Kronos `unelte/curata_date_ws.py` (`Adriancu91/cyberspace`, commit `b57b202f`) | aceleași reguli, scrise în Rust din descriere (`LANT-DATE.md` §3) |
+| `src/text_py.rs` | standardul Unicode: UAX #15 (forma NFC: descompunere, ordinea canonică, compunere, silabele Hangul) și regula sigmei finale (Unicode §3.13); documentația Python 3.12 (`str.lower`, `isalpha`, `isspace`, `strip`, `split`, `unicodedata.normalize`) | scris din standard; verificat pe Python (fiecare caracter + 1.500 de șiruri, `tests/aur/text_py.txt`) |
+| `src/unicode_nfc.rs` | **date** scoase din Python 3.12.3 (Unicode 15.0) de `proba/tabel_curatare.py` | tabel generat, nu cod |
+| `src/blake2b.rs` | RFC 7693 (BLAKE2b), ca standard public | scris din standard; verificat pe vectorii publici ai autorilor (`github.com/BLAKE2/BLAKE2`, `testvectors/blake2-kat.json`, CC0, SHA-256 `5031ac14…`; cele 256 fără cheie, în `tests/aur/blake2b_kat.txt`) și pe `hashlib` |
+| `tests/aur/curatare/wikipedia_ro/intrare.jsonl` | 28 de texte scrise de noi + 127 de articole din Wikipedia în română (`wikimedia/wikipedia`, revizia `b04c8d1ceb`, `20231101.ro/train-00000-of-00002.parquet`, SHA-256 `3caae45c692dfa9b…`); textul articolelor e al contribuitorilor Wikipedia în română (ro.wikipedia.org), **CC BY-SA 3.0 + GFDL**; aici e redistribuit sub aceeași licență, doar ca date de probă | date de probă; nu se antrenează nimic pe ele |
+| `tests/aur/curatare/*/antrenare.txt`, `validare.txt`, `info.json` | ieșirile unealtei `curata_date_ws.py` (neschimbată, `proba/proba_aur_3.py`) pe intrarea de mai sus; cele din Wikipedia păstrează licența CC BY-SA | date de probă |
 
-Textele sunt doar ale proiectului; nicio sursă de text public, niciun alt AI.
+Textele sunt ale proiectului, în afară de bucata de probă din Wikipedia (text scris de oameni, licența de mai sus). Niciun alt AI.

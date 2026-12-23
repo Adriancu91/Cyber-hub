@@ -1,27 +1,20 @@
 GATA
 # Stare: e25-pachete (unealta care face pachetul de antrenare Kronos, fără Python și fără Windows)
-**Actualizat:** 2026-12-23 18:20 (ora României) · a doua sesiune: pașii 6–8 făcuți (după nota centrului de la 17:31). Totul e SIMULARE pe procesor / citire de cod.
+**Actualizat:** 2026-12-23 19:26 (ora României) · a treia sesiune: runda a treia (pașii 9–11, după nota centrului de la 18:39). Totul e SIMULARE pe procesor / citire de cod.
 
 ## Ce e predat și unde (`echipa-25/e25-pachete/`)
-- `FORMAT.md` — §1–§10 ca înainte, plus §11 șirul pe bucăți (`bucata_NNNNN.bin` + `index.json`), §12 `reteta.json` scrisă de crate, §13 pachetul S219 (șirul unic W2 + conversație, generatorul lui Python), §14 proba; întrebările în §7 (Î4, Î7 închisă, Î8 nouă).
-- `pachet_kronos/` — crate Rust `no_std + alloc`, fără dependențe (se construiește și pentru `x86_64-unknown-none`). Nou: `bucati` (pasul 6), `s219` + `pyrandom` (pasul 7), `reteta::pachet_os` (pasul 8), `pyjson` (JSON și numerele scrise exact ca Python 3.12).
-- `proba/proba_aur_2.py` (uneltele Kronos neschimbate, pe o copie a clonei) și `proba/valori_python.py` (vectori din Python 3.12).
-- **Linia de sosire:** 3 texte ale proiectului → tokenizer → bucăți → 3 pachete `pachet_os` (uniform, amestec, natural) → șirul unic → 3 pachete S219, **doar cu crate-ul**: 63 / 63 de fișiere identice la octet cu uneltele Kronos (`tests/pachet_intreg.rs`). Din Python se iau doar câmpurile de ceas / mașină (Î8).
-- Generatorul lui Python (`random.Random`: `getrandbits`, `randint`, `sample` pe ambele drumuri) refăcut exact: 160 / 160 de rânduri; `repr` / `%g` pe ~950 de numere reale identice.
-- `cargo test`: 35 de teste verzi.
+- `LANT-DATE.md` (pasul 9) — inventarul lanțului din fața pachetului, de la sursa brută la șirul de simboluri: 9 verigi W2 (descărcare, curățare, TinyStories, numere, amestec, tokenizer, codificare, bucăți, hartă) și 4 de conversație, cu intrări, ieșiri, reguli, rândurile din cod, ce e determinist; întrebările Î9–Î12.
+- `pachet_kronos/` (pasul 10) — veriga 2 portată: `curatare` (curățarea lui `unelte/curata_date_ws.py` pentru Wikipedia, Wikisource, FineWeb-2, fabule, cod instruct), cu `text_py` (NFC, `lower()` ca Python, scrise de noi), `unicode_nfc` (date din Python 3.12) și `blake2b` (RFC 7693). Tot `no_std`, fără dependențe.
+- Proba de aur: unealta Kronos neschimbată pe 155 de texte (28 ale noastre + 127 de articole Wikipedia, CC BY-SA) și 8 rânduri de cod → `antrenare.txt`, `validare.txt`, `info.json` **identice la octet** (`tests/curatare.rs`, `FORMAT.md` §15). NFC / `lower()` identice cu Python pe tot Unicode-ul; BLAKE2b pe cei 256 de vectori publici.
+- `PREDICTIE.md` (pasul 11) scrisă înainte de probă; rezultatul dedesubt. `cargo test`: 40 de teste verzi.
 
-## Ce am aflat
-- Î7: pachetele S219 se pot face fără Python fără nicio schimbare la Kronos (generatorul lui Python se reface exact).
-- OS-ul citește azi din `reteta.json` doar `comanda_windows`; crate-ul o scrie identic (ordinea parserului, `str()` ca Python).
-- Greșeala mea prinsă de probă: `repr` alegea uneori altă ultimă cifră când există două șiruri la fel de scurte; reparat (PREDICTIE.md).
-
-PREDARE → cyber-universe: crate-ul `echipa-25/e25-pachete/pachet_kronos` — acum și `bucati::scrie_sir` / `citeste_index` / `verifica`, `reteta::pachet_os`, `s219::leaga_sir` / `pachet` (de legat lângă `antrenare copiaza-pachet`); verificare: `cargo test` acolo; în OS, aceleași sume ca uneltele Python pe aceleași intrări (FORMAT.md §11–§14).
-PREDARE → kronos: confirmarea §11–§13 din `FORMAT.md` și răspunsurile la Î3, Î4, Î6, Î8; proba pe un pachet real (Î3): cu `rezultat.json` + harta lui S160_A_t38, crate-ul trebuie să dea `ferestre.bin` = `324c1e68…` și aceeași `reteta.json`.
+PREDARE → cyber-universe: `curatare::Curatare` / `curatare::curata` în crate (textele brute date pe rând → `antrenare.txt`, `validare.txt`, `info.json`); verificare: `cd echipa-25/e25-pachete/pachet_kronos && cargo test --test curatare`. Lipsește în OS doar cititorul de parquet (LANT-DATE.md §3).
+PREDARE → kronos: `LANT-DATE.md` de confirmat (mai ales §1 rândul 3 și §2 C4) și răspunsurile la Î9–Î12; plus cele vechi Î3, Î4, Î6, Î8.
 
 ## Ce urmează (dacă centrul cere)
-- După răspunsurile lui Kronos: rețeta pentru o rulare pregătită direct în OS (Î4), rândurile pachetelor noi (Î6), câmpurile de ceas (Î8).
-- Neacoperit: `start_f32.kgr` (placa, Î5) și `--start` la S219 (copierea modelului după verificarea formei KGR1).
+- Verigile deterministe următoare: perechile OPUS și The Stack (curățarea), numerele (`numere_ws`, sămânța 0), amestecul (`scrie_amestecul`); apoi conversația C1–C3.
+- După răspunsurile lui Kronos: Î3, Î4, Î6, Î8 (pachetul), Î9 (`\r\n`), Î10 (`pas.py` S217).
 
 ## Blocaje
-- Aștept centrul: Î3 — harta W2 și `rezultat.json` ale rulărilor nu sunt publice; proba pe un pachet real n-o pot face aici.
-- Aștept centrul: Î4 (rețeta fără rulare din Windows), Î6 (`\r\n` sau `\n`), Î8 (cine scrie `scris_la`, `secunde`, `ram_varf_mb`, `sursa.octeti` în OS).
+- Aștept centrul: Î3, Î4, Î6, Î8 (de la runda a doua, trimise la Kronos).
+- Aștept centrul: Î9 (aceleași SHA-256 ale textelor ca pe Windows sau doar aceleași simboluri?), Î10 (`lucru/cascada/S217_proba/pas.py` nu e în Git), Î11 (`conversatie_simpla.json` scris de un asistent AI), Î12 (manifestul surselor brute nu e public) — detaliile în LANT-DATE.md §5.

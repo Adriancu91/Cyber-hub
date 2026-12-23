@@ -12,6 +12,8 @@
 //! - [`reteta::pachet_os`]: pachetul întreg cu `reteta.json` (`unelte/pachet_os.py --fara-start`);
 //! - [`s219`]: șirul unic W2 + conversație și pachetul lui (`unelte/pachet_os_amestec.py`), cu generatorul lui Python
 //!   ([`pyrandom`]); [`pyjson`]: JSON și numerele scrise exact ca Python.
+//! - [`curatare`]: textul brut → text curat (`unelte/curata_date_ws.py`, proză și cod simplu), cu NFC, `lower()`
+//!   ([`text_py`]) și BLAKE2b ([`blake2b`]) scrise de noi.
 //!
 //! Nu face: `start_f32.kgr` (greutățile de start se trag pe placă, cu generatorul plăcii; vezi `../FORMAT.md` §7, Î5).
 //! Fără `std`, fără dependențe: se poate lega în nucleul OS-ului.
@@ -20,7 +22,9 @@
 
 extern crate alloc;
 
+pub mod blake2b;
 pub mod bucati;
+pub mod curatare;
 pub mod generator;
 pub mod json;
 pub mod kfe1;
@@ -30,8 +34,10 @@ pub mod reteta;
 pub mod s219;
 pub mod sha256;
 pub mod tokenizer;
+pub mod text_py;
 pub mod tragere;
 pub mod unicode_clase;
+pub mod unicode_nfc;
 
 use alloc::format;
 use alloc::string::String;

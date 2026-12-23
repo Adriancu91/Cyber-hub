@@ -237,3 +237,19 @@ fără sumele datelor) → șirul unic (12 bucăți) → 3 pachete S219 (10 % / 
 sămânță negativă). `tests/pachet_intreg.rs` face tot lanțul **doar cu crate-ul, din text**: toate cele 63 de fișiere
 de ieșire (32 de bucăți, 4 `index.json`, 27 de fișiere în cele 6 pachete) sunt **identice la octet**. Din Python se iau doar câmpurile Î8.
 `tests/python.rs`: `repr` și `%g` pe ~950 de numere reale, `json.dumps` pe texte și structuri, generatorul pe 160 de rânduri.
+
+## 15. Curățarea textului brut (runda a treia, pasul 10; `unelte/curata_date_ws.py`, din cod și măsurat)
+Lanțul întreg din fața pachetului e în `LANT-DATE.md`; regulile curățării, cu rândurile, în `LANT-DATE.md` §3.
+Crate: `curatare::Curatare` (texte date pe rând, în ordinea unealtei) / `curatare::curata` (tot, în memorie), pentru
+sursele `wikipedia_ro`, `wikisource_ro`, `fineweb2_ro` (cu limita de 3 GB), `fabule_ro`, `cod_instruct`. Ies exact
+`antrenare.txt`, `validare.txt` și `info.json` (ora `curatat` o dă cine cheamă; `info.json` cu `\n`, ca pe Linux — pe
+Windows unealta scrie `\r\n`, Î9). Pentru asta crate-ul are, scrise de noi: forma NFC (`text_py::nfc`, UAX #15, datele
+din Python 3.12 = Unicode 15.0), `lower()` / `isalpha()` / `isspace()` / `strip()` / `split()` ca Python (`text_py`) și
+BLAKE2b (`blake2b`, RFC 7693).
+
+**Proba (pragul din `PREDICTIE.md`, neschimbat):** unealta neschimbată (SHA-256 `2383adcb…`), Python 3.12.3 + pyarrow
+25.0.1, pe 155 de texte `wikipedia_ro` (28 scrise de noi pentru cazurile rare + 127 de articole Wikipedia; 17 prea scurte,
+4 stricate, 2 duplicate, 13 sedile, 130 antrenare, 2 validare) și 7 rânduri `cod_instruct` (+1 sărit, cu `None`):
+`antrenare.txt`, `validare.txt`, `info.json` **identice la octet** (`tests/curatare.rs`; sumele în
+`tests/aur/curatare/SUME.sha256`). În plus: NFC și `lower()` identice cu Python pe fiecare caracter Unicode și pe 1.500 de
+șiruri amestecate; BLAKE2b identic pe cei 256 de vectori publici fără cheie și pe `hashlib` cu 8 octeți.

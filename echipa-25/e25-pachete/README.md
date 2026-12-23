@@ -5,7 +5,7 @@
   citește `ferestre.bin` (KFE1 v1), scrie `FORMAT.md`, scrie și verifică `SHA256SUMS` (SHA-256 al nostru), codează textul în simboluri cu tokenizerul W2 (`tokenizer::Tokenizer`).
   Din pașii 6–8: scrie șirul pe bucăți (`bucati`), pachetul întreg cu `reteta.json` (`reteta::pachet_os`) și pachetul S219
   pe șirul unic W2 + conversație (`s219`), cu generatorul lui Python (`pyrandom`) și JSON-ul scris ca Python (`pyjson`).
-  Verificare: `cd pachet_kronos && cargo test` (35 de teste; proba de aur în `tests/aur.rs` și `tests/pachet_intreg.rs`
+  Verificare: `cd pachet_kronos && cargo test` (40 de teste; proba de aur în `tests/aur.rs` și `tests/pachet_intreg.rs`
   — text → pachet întreg —, tokenizerul în `tests/tokenizer.rs`, Python în `tests/python.rs`; testele citesc și
   `integrare/kronos/vectori/` din hub).
 - `proba/` — programele Python care au scos datele de aur din PyTorch 2.14.1+cpu și din unealta `unelte/pachet_os.py`:
@@ -13,6 +13,10 @@
   de la indexul CPU al PyTorch); `python3.12 -I tabel_unicode.py`, `python3.12 -I valori_tokenizer.py <clona cyberspace> <hub>`;
   `python3.12 -I valori_python.py` (doar biblioteca standard), `python3.12 -I proba_aur_2.py <clona cyberspace> <hub>
   <dosar gol>` (cu torch; rulează uneltele pe o copie a clonei).
+- `LANT-DATE.md` (runda a treia) — inventarul lanțului din fața pachetului: de la sursa publică brută la șirul de simboluri,
+  unealtă cu unealtă, cu rândurile, ce e determinist și ce nu, întrebările Î9–Î12. Prima verigă (curățarea textului brut,
+  `unelte/curata_date_ws.py`) e portată: `pachet_kronos::curatare`, cu proba în `tests/curatare.rs` (`proba/proba_aur_3.py`,
+  `proba/valori_curatare.py`, `proba/tabel_curatare.py`; cer pyarrow==25.0.1 și fișierul Wikipedia, vezi `PROVENIENTA.md`).
 - `PREDICTIE.md`, `PROVENIENTA.md`.
 
 Folosire din Rust (ce ar face OS-ul):

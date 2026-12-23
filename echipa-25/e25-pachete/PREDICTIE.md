@@ -60,3 +60,34 @@ mine (un text mic al proiectului → tokenizer → șir). Apoi crate-ul cu acele
   n-a fost schimbat.
 - **Pasul 8:** `reteta.json` identic în toate cele 3 cazuri `pachet_os` (și în cele 3 S219, care o rescriu). Ca în predicție.
 - **Linia de sosire:** text → pachet întreg doar cu crate-ul: 63 / 63 de fișiere identice la octet.
+
+## Runda a treia, pasul 10: curățarea textului brut (scrisă ÎNAINTE de probă, 23 dec 2026 19:2x)
+Ce rulez: `unelte/curata_date_ws.py --doar <sursa>` din `Adriancu91/cyberspace` (neschimbat), Python 3.12.3 + pyarrow
+25.0.1 (versiunea din `requirements.txt`), într-un dosar de lucru gol, pe un `date/ws/brut/<sursa>/` făcut de mine din:
+(a) primele articole din fișierul Wikipedia în română pe care l-a folosit Kronos (același SHA-256 `3caae45c…` ca în
+`docs/DATE_surse.md`), (b) texte mici scrise de mine pentru cazurile rare (sedile, `\r\n`, caractere de control,
+`<|endoftext|>` în text, litere în formă descompusă, „�”, codificare greșită, duplicate cu alte spații / litere mari,
+texte prea scurte, greacă cu sigma finală, coreeană). Apoi crate-ul (`curatare`) pe aceleași texte.
+
+**Pragul (nu se schimbă):** proba trece doar dacă `antrenare.txt` și `validare.txt` din crate au același SHA-256 ca
+cele din unealtă și toate numărătorile din `info.json` sunt egale (în afară de `curatat`, ora rulării), pe toate cazurile.
+
+Ce cred că iese:
+- Identic la octet pe Wikipedia și pe textele mele. Cele mai mari riscuri, în ordine: (1) forma compusă NFC (scrisă de
+  mine, cu tabele scoase din Python 3.12 = Unicode 15.0) — mai ales reordonarea semnelor diacritice și coreeana;
+  (2) `str.lower()` din amprentă (sigma finală, „İ” → două caractere); (3) BLAKE2b cu ieșire de 8 octeți (scris de mine);
+  (4) `strip()` / `split()` cu spațiile Unicode ale lui Python.
+- Cred că pe primele articole Wikipedia nu apare niciun duplicat și cel mult 1–2 texte merg în validare; de aceea pun și
+  texte făcute anume să cadă în validare.
+- Ce NU portez în pasul ăsta (rămâne la inventar): citirea fișierelor parquet / zip, regulile pentru The Stack
+  (`cod_fisiere`) și perechile OPUS; ora din `info.json`.
+
+## Rezultatul pasului 10 (scris după probă, 19:3x)
+- `antrenare.txt`, `validare.txt` și `info.json` (fără `curatat`, luat din fișierul unealtei) **identice la octet**, din
+  prima rulare, pe `wikipedia_ro` (155 de texte) și `cod_instruct` (8 rânduri). Ca în predicție; niciunul din cele 4
+  riscuri nu s-a văzut.
+- Diferit de predicție: din primele 15 articole Wikipedia (lungi) nu intra niciunul scurt; am schimbat **intrarea**
+  (articolele de cel mult 6.000 de octeți, ca să fie mai multe texte), nu pragul. Validare: 2 texte (unul ales de mine și un articol
+  Wikipedia; al doilea text ales de mine n-a căzut în validare, probabil pentru că amprenta mea de alegere nu înlocuia sedilele).
+- Ca să mă asigur că testul chiar prinde greșeli, am stricat de două ori codul, pe rând (blocarea la compunere `<` → `<=`;
+  sigma finală scoasă): testele au căzut de fiecare dată, apoi am pus codul la loc.

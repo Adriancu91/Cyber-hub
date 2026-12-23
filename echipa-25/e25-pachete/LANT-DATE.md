@@ -1,0 +1,113 @@
+# LANT-DATE — de la sursa publică brută la șirul de simboluri (runda a treia, pasul 9)
+
+Inventar scris de `e25-pachete`, 23 dec 2026, din depozitul Kronos `Adriancu91/cyberspace` (doar citire, commit
+`b57b202f`). Rândurile (`fișier:rând`) sunt cele citite. Coloana „verificat”: **sigur** = drum urmărit de două ori (citit
+și refăcut în crate cu probă de aur); **citit** = citit o dată, fără probă (deci „probabil”). Totul e citire de cod și
+SIMULARE pe procesor; datele lui Kronos (`date/`, `lucru/`) nu sunt în Git și nu le-am văzut.
+
+## 0. Lanțul pe scurt
+
+```
+W2 (textul liniei, 1.341.190.791 simboluri):
+  internet ─descarca_date_ws.py─▶ date/ws/brut/<sursa>/  ─curata_date_ws.py─▶ date/ws/curat/<sursa>/antrenare.txt
+  internet ─module/date_tinystories.py (prin pregateste_tinystories_tot.py)─▶ date/tinystories_tot/antrenare.txt
+  numere_ws.text_numere (sămânța 0) ─antreneaza_tokenizer_ws.scrie_numere─▶ date/ws/curat/numere/antrenare.txt
+       └──────────── pregateste_amestec_ws.scrie_amestecul ───────────▶ date/ws/amestec/antrenare.txt + info.json
+  antreneaza_tokenizer_ws.py (pe felii din aceleași surse) ─▶ date/ws/bpe_16384.json (tokenizerul, SHA-256 2fcb9937…)
+  amestec + tokenizer ─pregateste_amestec_ws.py (read_text, codificare)─▶ lucru/cache/simboluri_be12c6d88276d79d.pt
+       ─date_bucati.py scrie --marime 50000000─▶ lucru/bucati/w2_amestec_be12/ (27 bucăți + index.json)
+       ─harta_surse_w2.py─▶ lucru/laborator/harta_surse_w2.json (intervalele surselor, `parte_reala`)
+
+Conversația (8.913.851 simboluri):
+  date/ws/curat/wikipedia_ro + șabloane scrise de noi ─romana_raspunsuri.py / conversatie_tipuri.py / conversatie_chat.py
+       ─▶ lucru/conversatie_chat6/antrenare.jsonl (S131)  ─lucru/cascada/S217_proba/pas.py (NU e în Git)─▶
+       lucru/cache/simboluri_conv_ec1_s217.pt ─date_bucati.py scrie─▶ lucru/bucati/conv_ec1_be12/
+Apoi: pachet_os_amestec.py sir (W2 + conversație) → pachetul S219 (făcut deja fără Python: FORMAT.md §13).
+```
+
+## 1. Veriga cu veriga — W2
+
+| # | Unealta (rânduri) | Intră | Iese | Ce face | Determinist? | Verificat |
+|---|---|---|---|---|---|---|
+| 1 | `unelte/descarca_date_ws.py` (tabelul `SURSE` 43–108) | rețeaua: Hugging Face (Wikipedia `20231101.ro`, Wikisource `20231201.ro`, FineWeb-2 `ron_Latn`, fabule, cod instruct, The Stack smol/dedup) și OPUS (Tatoeba v2023-04-12, Europarl v8) | `date/ws/brut/<sursa>/`, `date/ws/brut/surse.json` (licența, revizia, mărimea, SHA-256 per fișier) | citește licența de pe fișă (`HfApi().dataset_info`, 128–129), refuză seturile închise sau cu altă licență (139–142), descarcă la revizia de atunci (`revision=fisa["revizie"]`, 170) | **nu** (rețea; revizia nu e fixată în cod, doar notată; ora în `surse.json`) | citit |
+| 2 | `unelte/curata_date_ws.py` (333 rânduri) | `date/ws/brut/<sursa>/*.parquet` (pyarrow, în ordinea `sorted(rglob)`, pe grupe de rânduri, 97–106), `*.zip` OPUS (109–119), The Stack `*.json` / parquet (139–176) | `date/ws/curat/<sursa>/antrenare.txt`, `validare.txt`, `info.json`; `date/ws/brut/cod_stack_atribuiri.jsonl`; `docs/DATE_surse.md` (`--raport`) | regulile din §3 | **da** (în afară de `curatat`, ora din `info.json`); depinde de versiunea Unicode a lui Python (NFC, `lower`, `isalpha`): 3.12 = Unicode 15.0 | **sigur** (proză + cod simplu: portat în crate, proba de aur §4) |
+| 3 | `module/date_tinystories.py` prin `unelte/pregateste_tinystories_tot.py` (config `laptop_antrenare_lunga_2.toml:33`: 2.230 MB, validarea din `date/tinystories_r2`) | rețeaua: `TinyStoriesV2-GPT4-train.txt` (`resolve/main`, fără revizie, 37; citire pe intervale de octeți, 43–59) | `date/tinystories_tot/antrenare.txt`, `validare.txt` (copiată octet cu octet din `tinystories_r2`), `info.json` | taie la `<|endoftext|>`, `strip()` pe fiecare poveste, aruncă prima și ultima bucată (pot fi tăiate) (64–67); scoate poveștile identice cu cele din validare (100–104); scrie `"\n<|endoftext|>\n".join(...) + "\n"` cu `write_text` **fără `newline=`** (70–75) | da, dacă fișierul de pe internet nu s-a schimbat (fără revizie fixată) | citit |
+| 4 | `unelte/numere_ws.py` `text_numere(octeti, samanta=0)` (309–320) | nimic | textul cu numere (bucăți de 6–30 de rânduri, despărțite de `<|endoftext|>`) | 6 feluri de rânduri cu ponderi (303–306); `random.Random(0)`; `scrie_numere` îl scrie o dată, 260.000.000 de octeți (`antreneaza_tokenizer_ws.py:46, 52–58`) | **da** (sămânță fixă, fără ceas) | citit |
+| 5 | `unelte/pregateste_amestec_ws.py` `scrie_amestecul` (52–82) | `AMESTEC` (`antreneaza_tokenizer_ws.py:38–44`): 45 % TinyStories (întreg), 35 % română (Wikipedia .30, FineWeb-2 .30, fabule .20, Wikisource .10, Europarl .08, Tatoeba .02), 15 % cod (The Stack .90, cod instruct .10), 5 % numere | `date/ws/amestec/antrenare.txt` + `info.json` (octeții și `parte_reala` pe surse) | mărimea totală = mărimea TinyStories / 0,45; din fiecare altă sursă ia **începutul**, `int(total × parte × parte_sursă)` octeți, tăiat după ultimul `<|endoftext|>\n` întreg (`inceputul`, 38–49); pune `\n` și `<|endoftext|>\n` la capăt dacă lipsesc (68–71); octeții se lipesc neschimbați (`read_bytes`) | **da** | citit |
+| 6 | `unelte/antreneaza_tokenizer_ws.py` | felii de 8 MB din aceleași surse (≤ 400 MB / sursă, 45–47, 65–70) | `date/ws/bpe_16384.json` | numărare în paralel (ordinea păstrată), BPE cu egalitățile rupte după (-n, pereche) | lipirile da; **fișierul nu** (are ora și secundele în `info`, 227–231) → alt nume de cache | citit |
+| 7 | `pregateste_amestec_ws.py` `main` (164–186) + `module/model_continuu.py` `cale_simboluri` (53–62) | amestecul (citit cu `read_text`: `\r\n` → `\n`), tokenizerul | `lucru/cache/simboluri_<SHA-1[:16] din text + octeții tokenizerului>.pt` (int16) | codificare în bucăți tăiate după un `<|endoftext|>` (`bucati_intre_texte`, 107–118), în paralel, în ordine | **da** (simbolurile) | simbolurile: **sigur** (tokenizerul portat în runda 1, 1.539 / 1.539) |
+| 8 | `unelte/date_bucati.py scrie` | `.pt` | `bucata_NNNNN.bin` + `index.json` | FORMAT.md §11 | bucățile da; `index.json` are ora / mașina | **sigur** (runda 2) |
+| 9 | `unelte/harta_surse_w2.py` | bucățile W2, amestecul, `info.json` al amestecului, tokenizerul | `harta_surse_w2.json` | granițele surselor = octeții din `info.json` minus `\r\n`-urile fiecărei surse (9–10, 186–194), căutate exact în suma octeților simbolurilor; cinci verificări (202–245) | da (în afară de `secunde`) | citit |
+
+**De știut (probabil, din cod, fără date):** amestecul are `\r\n` doar pentru că unele fișiere de intrare au fost scrise pe
+Windows cu `write_text` fără `newline=` (de ex. TinyStories, rândul 3); de aceea harta scade `\r\n`-urile. Pe Linux
+aceleași unelte ar scrie `\n`: **simbolurile ies la fel** (codificarea vede textul după `read_text`), dar octeții din
+`info.json` și SHA-256 ale fișierelor de text diferă. Întrebarea Î9 (§5).
+
+`unelte/hrana_fineweb_rest.py` **nu** e parte din W2: face „hrana” separată (restul FineWeb-2 după tăietura din veriga 5,
+fără textele care seamănă cu examenele), alt cache (`simboluri_091ad4c5d9a38ff3.pt`).
+
+## 2. Veriga cu veriga — conversația
+
+| # | Unealta (rânduri) | Intră | Iese | Ce face | Determinist? | Verificat |
+|---|---|---|---|---|---|---|
+| C1 | `unelte/romana_raspunsuri.py construieste` (S76a) + `unelte/conversatie_tipuri.py antrenare` (705–727) | `date/ws/curat/wikipedia_ro/antrenare.txt`, `docs/conversatie/conversatie_simpla.json` | `lucru/romana_raspunsuri_r2/antrenare.jsonl` | perechi după reguli din primele paragrafe Wikipedia (răspunsul = propoziții ale articolului) + șabloane; amestec cu `Random(109)` (712–717) | da (semințe fixe) | citit |
+| C2 | `unelte/conversatie_chat.py` (pașii `perechi`, S116: `Random(1126)`, 1556–1569) | Wikipedia curată (`conversatie_wikipedia.SURSA`, 284–293), șabloane din cod (61–80, 452–508) | `lucru/conversatie_chat/perechi.jsonl` | fapte și dialoguri scoase cu expresii regulate din Wikipedia, puse în șabloane | da | citit |
+| C3 | `unelte/conversatie_chat.py formulari4` (`DOSAR6`, `SAMANTA_FORMULARI4 = 1131`, `ORI_R2_6 = 3`: 1342–1345; `_pas_amestec_s129` 1362–1466) | C1 × 3, C2 (chat) × 5, calcule generate × 4 | `lucru/conversatie_chat6/antrenare.jsonl` (166.475 înregistrări) | scoate bucățile comune cu examenele (6 / 8 cuvinte, 1395–1414), amestecă cu `Random(1131)` | da | citit |
+| C4 | `lucru/cascada/S217_proba/pas.py` — **nu e în Git** | `conversatie_chat6`, setul EC-1, examenele, R1 | `simboluri_conv_ec1_s217.pt` → `conv_ec1_be12` | scoate 35.971 de înregistrări (rețeta în `docs/integrare_kronos/DATE_CONVERSATIE_OS.md`), forma `prompt + " " + raspuns.strip() + "\n<|endoftext|>\n"` | nu se poate spune (codul lipsește) | — |
+
+În lanțul C1–C3 nu intră niciun alt AI (nici profesorul Qwen, nici traducerea automată): `genereaza_conversatie.py`
+(Qwen), `traduce_conversatie.py` (traducere automată) și `nu_stiu_ro.py` scriu în `date/conversatie/`, pe care C3 nu-l
+citește (C3 folosește din `genereaza_conversatie` doar funcții mici: `bucati`, `normalizat`). Excepție de notat:
+`conversatie_simpla.json` (intră în C1, 525 de înregistrări rămase după S217) e marcat „scris de Claude Code” —
+nu e text scris de oameni; întrebarea Î11.
+
+## 3. Regulile curățării (veriga 2), cum le-a portat crate-ul (`pachet_kronos/src/curatare.rs`)
+
+Pentru fiecare text (în ordinea fișierelor, `curata` 187–236):
+1. **Textul unui rând parquet:** valorile coloanelor, fiecare cu `strip()`, unite cu `\n\n`; rândul se sare dacă o valoare
+   nu e text (`texte_parquet`, 97–106). Coloanele: `text` (Wikipedia, Wikisource, FineWeb-2), `fable` (fabule),
+   `instruction` + `response` (cod instruct) (`SURSE`, 63–74). → `curatare::din_coloane`.
+2. **`normalizeaza`** (76–81), în ordinea asta: `\r\n` → `\n`, `\r` → `\n`; forma compusă NFC; se numără `ş ţ Ş Ţ` (cu
+   sedilă); se înlocuiesc cu `ș ț Ș Ț`; se scot caracterele de control `\x00–\x08 \x0b \x0c \x0e–\x1f \x7f`, U+200B, U+FEFF
+   (`CONTROL`, 48); se scoate `<|endoftext|>` (o trecere, de la stânga); spațiile / tab-urile dinaintea unui `\n` se scot
+   (`SPATII_LA_CAPAT`, 50); 3 sau mai multe `\n` → `\n\n` (`RANDURI_GOALE`, 49); `strip()`. → `curatare::normalizeaza`,
+   cu NFC și `strip` din `text_py`.
+3. **Prea scurt:** sub `minim` caractere (300 Wikipedia / FineWeb-2, 200 Wikisource / fabule, 80 cod instruct).
+4. **Stricat** (`e_stricat`, 84–90): are „�”; sau potrivirile `STRICATE` (52: `Ã` + un caracter U+0080–U+00BF, `Ä` + `ƒ‚`,
+   `È` + `™›˜š`, `Å` + `£Ÿžş`, `â€` + `œžš™˜¦”`) × 500 > lungime; la proză și: printre primele 5.000 de caractere, cele cu
+   `isalpha()` sau `isspace()` sunt sub 75 %. → `curatare::e_stricat`.
+5. **Duplicat:** amprenta = BLAKE2b de 8 octeți peste `" ".join(text.lower().split())` (93–94), deja văzută. →
+   `curatare::amprenta` (cu `lower()` al lui Python: sigma finală, „İ” → două caractere).
+6. **Validare:** primii 4 octeți ai amprentei (big-endian) % 100 == 0 (223), altfel antrenare. Se scrie
+   `text + "\n<|endoftext|>\n"` (fișiere deschise cu `newline="\n"`, 201–202); octeții numărați = UTF-8 + 15 (228).
+7. **Limita:** după ce antrenare + validare ajung la `limita_gb × 1e9` (FineWeb-2: 3,0; The Stack: 0,68) se oprește (197, 229–230).
+8. **`info.json`** (235–238): numărătorile, `minim_caractere`, `limita_gb`, SHA-256 ale celor două fișiere, ora `curatat`;
+   `write_text` fără `newline=` (pe Windows: `\r\n`).
+
+**Neportate (veriga următoare):** citirea parquet / zip (formate binare; în OS le-ar citi altă unealtă sau ar veni ca text
+deja scos), perechile OPUS (`texte_perechi`: `strip`, raportul lungimilor 0,3–3,3, `EN: …\nRO: …`) și The Stack (licențele
+permisive, mărimea 200–100.000 de octeți, rândurile, „generat automat”, fără înlocuirea sedilelor, atribuirile).
+
+## 4. Proba de aur a verigii portate
+
+`proba/proba_aur_3.py` rulează `unelte/curata_date_ws.py` (SHA-256 `2383adcb…`) neschimbat, Python 3.12.3 + pyarrow 25.0.1,
+pe: 28 de texte scrise de noi pentru cazurile rare + 127 de articole din fișierul Wikipedia folosit de Kronos
+(`20231101.ro/train-00000-of-00002.parquet`, SHA-256 `3caae45c…`, același ca în `docs/DATE_surse.md`; primele articole de
+cel mult 6.000 de octeți) și 8 rânduri de cod instruct scrise de noi. Rezultatul: `PREDICTIE.md`, `FORMAT.md` §15.
+
+## 5. Ce e determinist și ce nu; întrebările noi
+
+- **Deterministe** (se pot reface exact fără Python, dacă ai intrarea): 2, 4, 5, 7, 8, 9, C1–C3 (semințe fixe, ordine fixă).
+- **Nedeterministe sau nefixate:** 1 și 3 (rețeaua; TinyStories fără revizie fixată), 6 (fișierul tokenizerului are ora),
+  câmpurile de ceas din `info.json` / `index.json` / hartă, C4 (codul lipsește).
+- **Î9** — capetele de rând: fișierele de text de pe Windows (TinyStories, poate și altele) au `\r\n`; dacă lanțul se
+  reface pe Linux / în OS, Kronos vrea aceleași SHA-256 ale textelor (atunci crate-ul scrie `\r\n` ca Windows) sau doar
+  aceleași simboluri (atunci `\n` e mai simplu, iar harta nu mai are de scăzut nimic)?
+- **Î10** — `lucru/cascada/S217_proba/pas.py` (veriga C4) nu e în Git: fără el, șirul de conversație nu se poate reface
+  din sursă. Se poate pune în Git?
+- **Î11** — `docs/conversatie/conversatie_simpla.json` e scris de un asistent AI, nu de oameni: rămâne în conversația
+  pentru OS (legea lui Kronos)?
+- **Î12** — `date/ws/brut/surse.json` (reviziile întregi și sumele tuturor fișierelor brute) nu e public; în
+  `docs/DATE_surse.md` sunt doar primele 10 cifre ale reviziei și suma primului fișier. Pentru refacere în OS ar trebui
+  publicat manifestul (adresă, revizie, mărime, SHA-256, licență).
