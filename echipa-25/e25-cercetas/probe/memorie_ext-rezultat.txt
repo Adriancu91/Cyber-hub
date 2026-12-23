@@ -1,0 +1,47 @@
+SIMULARE/MASURARE pe procesorul din cloud; text UD_Romanian-RRT (CC BY-SA 4.0), cuvinte, nu simbolurile lui Kronos
+referinta: 8043 propozitii, 185106 cuvinte; text nevazut: 729 propozitii, 16311 cuvinte
+
+== referinta 25 % (48140 simboluri cu separatori)
+  acord (P(cuvantul adevarat) > 0,5): 5.4 %
+  „rar” (un singur urmas posibil):    19.9 %  ·  acord cand e rar: 20.1 %
+  P = 0 pentru cuvantul adevarat:     74.6 %  (de aici, singur, tabelul ar da „imposibil”)
+  n efectiv mediu: 2.21
+    n=1: 20.2 % din cuvinte, acord 0.0 %
+    n=2: 49.5 % din cuvinte, acord 3.5 %
+    n=3: 22.9 % din cuvinte, acord 8.6 %
+    n=4: 5.4 % din cuvinte, acord 18.1 %
+    n=5: 1.2 % din cuvinte, acord 23.8 %
+    n>=6: 0.8 % din cuvinte, acord 52.3 %
+  timp: tablou 0.1 s, cautari 1.3 s (0.08 ms/cuvant, Python curat)
+
+== referinta 50 % (96547 simboluri cu separatori)
+  acord (P(cuvantul adevarat) > 0,5): 6.5 %
+  „rar” (un singur urmas posibil):    21.4 %  ·  acord cand e rar: 22.0 %
+  P = 0 pentru cuvantul adevarat:     69.9 %  (de aici, singur, tabelul ar da „imposibil”)
+  n efectiv mediu: 2.40
+    n=1: 14.6 % din cuvinte, acord 0.0 %
+    n=2: 48.0 % din cuvinte, acord 3.6 %
+    n=3: 26.9 % din cuvinte, acord 8.4 %
+    n=4: 7.3 % din cuvinte, acord 17.8 %
+    n=5: 1.9 % din cuvinte, acord 24.2 %
+    n>=6: 1.3 % din cuvinte, acord 56.0 %
+  timp: tablou 0.3 s, cautari 3.0 s (0.19 ms/cuvant, Python curat)
+
+== referinta 100 % (193150 simboluri cu separatori)
+  acord (P(cuvantul adevarat) > 0,5): 7.9 %
+  „rar” (un singur urmas posibil):    22.3 %  ·  acord cand e rar: 26.1 %
+  P = 0 pentru cuvantul adevarat:     65.3 %  (de aici, singur, tabelul ar da „imposibil”)
+  n efectiv mediu: 2.61
+    n=1: 10.5 % din cuvinte, acord 0.0 %
+    n=2: 44.9 % din cuvinte, acord 3.4 %
+    n=3: 30.1 % din cuvinte, acord 8.5 %
+    n=4: 9.4 % din cuvinte, acord 17.2 %
+    n=5: 2.7 % din cuvinte, acord 27.2 %
+    n>=6: 2.5 % din cuvinte, acord 60.6 %
+  timp: tablou 0.9 s, cautari 7.4 s (0.45 ms/cuvant, Python curat)
+
+SOCOTEALA: cat incape in 100 GB de RAM
+  tablou de sufixe, 7 octeti/simbol (lucrarea ∞-gram): 14.29 mld. simboluri
+  vecini: cheie 768 x 16 biti + simbol 2 octeti: 0.07 mld. simboluri
+  vecini: cheie 768 x 8 biti + simbol: 0.13 mld. simboluri
+  vecini: cheie comprimata la 64 octeti (ca la kNN-LM) + simbol: 1.52 mld. simboluri

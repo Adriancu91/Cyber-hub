@@ -78,3 +78,23 @@ real ar fi mai mic (la lucrări, ceasul a dat 14–26 % din 33 % teoretic).
   Acoperirea capului (70–90 %) aproape nu contează: costul rămas e chiar capul de 2.048.
 - Straturi sărite: pasul **−23,5 %** (prezis 20–24 % ✓); simboluri sărite: **−24,5 %** la 12 straturi (prezis 25–30 % ✗,
   puțin sub), −28,7 % la 24.
+
+## P-A1 · Cât „știe” un tabel de șiruri fără limită pe text românesc nevăzut + cât încape în RAM — 2026-12-23 21:30 (scrisă ÎNAINTE de rulare)
+**Ce rulez:** `probe/memorie_ext.py`, pe procesorul din cloud (nu placa, nu mașina lui Adrian). (1) MĂSURARE mică: din textul
+public UD_Romanian-RRT (CC BY-SA 4.0; `train` ca referință, `test` ca text nevăzut; cuvinte, nu simbolurile lui Kronos) fac un
+tablou de sufixe scris de noi și, pentru fiecare cuvânt din `test`, caut cel mai lung șir de dinainte găsit în referință
+(„n efectiv”). Notez: cât de des tabelul dă cuvântului adevărat peste 50 % („acord”), cât de des răspunsul e unic („rar”), media
+lui n, la 25 %, 50 % și 100 % din referință (tendința pe mărime). (2) SOCOTEALĂ: câte simboluri încap în 100 GB de RAM ca tablou de
+sufixe (7 octeți pe simbol, cifra lucrării) și ca magazie de vecini (cheie 768 pe 16 biți / pe 64 de octeți + simbolul).
+**Ce cred că iese:** acordul pe tot textul ~15–25 %; „rar” ~20–35 % din cuvinte; media lui n ~2–3; acordul crește cu ~2–4 puncte
+la fiecare dublare a referinței; în 100 GB încap ~14 mld. de simboluri ca tablou de sufixe, ~65 mil. ca vecini pe 16 biți și
+~1,5 mld. ca vecini comprimați la 64 de octeți.
+
+### Ce a ieșit (2026-12-23 21:40, `probe/memorie_ext-rezultat.txt`; MĂSURARE mică pe procesorul din cloud + SOCOTEALĂ)
+- Acordul pe tot textul: **7,9 %** la referința întreagă (185 mii de cuvinte) (prezis 15–25 % ✗, mult sub). „Rar”: **22,3 %**
+  (prezis 20–35 % ✓). n mediu: **2,61** (prezis 2–3 ✓). Creșterea la dublare: **+1,1 și +1,4 puncte** (prezis 2–4 ✗, sub).
+- Cuvântul adevărat primește 0 la 65 % din cuvinte (tabelul singur ar fi inutilizabil); acolo unde șirul găsit are ≥ 6 cuvinte,
+  acordul e 61 %, dar asta e doar 2,5 % din text. Cu text puțin, tabelul nu știe aproape nimic.
+- SOCOTEALĂ în 100 GB: 14,3 mld. ca tablou de sufixe ✓; 0,07 mld. ca vecini pe 16 biți ✓; 1,52 mld. comprimați ✓.
+- Limite: cuvinte întregi, nu simbolurile lui Kronos (pe bucăți de cuvânt acordul ar fi mai mare: continuarea unui cuvânt început
+  e ușoară); referința e de ~100.000 de ori mai mică decât textul mare propus.

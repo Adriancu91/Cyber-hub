@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 21:15 · sarcina: tema 5 (A, memorie în afara modelului) · estimat gata: 22:15
+liber · terminat 2026-12-23 21:45 · următorul pas: tema 6 (R, rețete pentru modele mici)
