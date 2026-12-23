@@ -1,11 +1,12 @@
 # ACUM — unde suntem
 
-**Actualizat:** 2026-12-22 22:58 · **de:** centrul de comandă · Amănuntele: `stare/`, `COMENZI.md`. Versiunea de până azi: `arhiva/2026-12-22/ACUM.md`.
+**Actualizat:** 2026-12-23 05:07 · **de:** centrul de comandă · Amănuntele: `stare/`, `COMENZI.md`. Versiunea de până azi: `arhiva/2026-12-22/ACUM.md`.
 
 ## Așteaptă de la tine, Adrian
-1. Nimic urgent.
-2. La alegerea ta: cele 3 sesiuni noi în cloud pentru lucru în paralel (propuse 22 dec).
-3. La următoarea vizită la workstation: în BIOS, pornirea singură după o pană de curent și stick-ul primul la pornire.
+1. Nimic urgent. **Repornirea releului cu partea a doua a Dispecerului e aprobată** (23 dec 00:23, `DECIZII.md`; nota la C-208) — Laboratorul o face fără să mai întrebe.
+2. După repornire: legi conectorul de comenzi al Dispecerului (pașii ți-i arată Laboratorul).
+3. La următoarea vizită la workstation: BIOS-ul (pornirea singură după o pană de curent + ordinea de pornire), ceasul de pază (probă cu tine lângă), tokenul de GitHub pentru stick (pașii ți-i dă centrul).
+4. De hotărât când vrei: ideea ta „Data Pool” ca experiment la Kronos (prima simulare: `studiu/2026-12-23_data-pool/`); restul hotărârilor din `studiu/2026-12-22_analiza-intreaga/ANALIZA.md` §5.
 
 ## Proiectele, un rând fiecare
 - **Kronos:** 1.9 trecut întreg (română **1,2441**, 22 dec). Pregătit K-C1, prima antrenare de conversație română în OS (pachet pe stick; praguri scrise).
