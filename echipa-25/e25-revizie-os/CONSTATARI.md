@@ -294,7 +294,54 @@ locul din `kernel/src/drivers/gpu_i14.rs:19215-19250` unde rularea #513 își sc
 - **Proba în QEMU:** `antrenare model-513` de două ori pe același punct de test: a doua oară zero scrieri pe disc
   (contorul de comenzi SATA, ca în P6-442).
 
-## Primele 10 (provizoriu: zonele 1–4 parcurse din 6)
+## Zona 5 — rapoartele: ce se pierde la o oprire bruscă — parcursă 23 dec 2026
+
+Citit: `kernel/src/shell/auto.rs` (`Report`, `progress`), `kernel/src/shell/randuri.rs` (`save`, `copy_pending`),
+`kernel/src/drivers/gpu_i14.rs:20570-20592` (capătul rulării #513), `kernel/src/drivers/gpu_i6.rs:327-357`
+(`panic_flush`), `kernel/src/main.rs:11455-11500` (panica), `kernel/src/log.rs` (inelul din memorie), începutul lui
+`kernel/src/shell/raport.rs`.
+
+**Ce rămâne după o oprire bruscă (sigur):** raportul listei până la ultimul `add` (fiecare bucată e scrisă și golită pe
+loc), rândurile „pe parcurs” (la fiecare punct de control), pierderile ferestrelor (KPF1, P6-587, la fiecare punct),
+jurnalul `gpu` (rândurile ținute se scriu și la panică, dacă discurile sunt libere). **Ce se pierde:** vezi mai jos.
+
+### Z5-1 · Rândurile unei rulări lungi stau în memorie până la capătul ei
+- **Unde:** `kernel/src/drivers/gpu_i14.rs:20586` (`randuri::save(board, lines)` doar după ultimul pas); `lines` se
+  umple pe toată rularea (745 de locuri `lines.push` în fișier); `kernel/src/shell/randuri.rs:76` (`save` scrie tot o dată).
+- **Ce se întâmplă:** o rulare #513 de 6 ore oprită de paznic, de o panică, de ceasul listei sau de o pană → se pierd
+  toate rândurile pașilor; rămân doar rezumatele de la punctele de control. La 1.6 s-au pierdut 5 010 rânduri la scrierea
+  de la capăt (nota `C-201_jurnalul_gol`); P6-510 a păzit acel moment, nu orele dinainte.
+- **Gravitate:** pierdere de date (rândurile de diagnostic ale nopții). **Sigur.**
+- **Reparația:** rândurile adăugate pe parcurs în fișierul de pe discul propriu (de exemplu la fiecare 100 de rânduri sau la
+  fiecare punct de control, în același fișier `…-randuri-513.txt`), iar `save` de la capăt doar completează și copiază pe
+  stick.
+- **Proba în QEMU:** rularea de simulare `test-placa-sim --sim-randuri` tăiată de ceas în mijloc (`ceas-test-secunde`): la
+  pornirea următoare fișierul de rânduri există pe disc și are rândurile până la tăiere.
+
+### Z5-2 · O singură scriere nereușită a raportului oprește tot restul raportului listei
+- **Unde:** `kernel/src/shell/auto.rs:1145-1151` (`Report::add`: la prima eroare `ok = false`; toate `add`-urile de după,
+  până la `REZULTAT`, nu mai scriu nimic, fără reîncercare).
+- **Ce se întâmplă:** o comandă USB refuzată o singură dată în mijlocul unei liste de 6 ore → raportul de
+  pe stick (care intră și în raportul ciclului din hub) se oprește acolo; restul rândurilor și `REZULTAT` apar doar pe ecran.
+  Rândurile „pe parcurs” încă se scriu (alt `Report` la fiecare apel), deci raportul arată că lista a mers, dar nu ce a dat.
+- **Gravitate:** pierdere de date (raportul). **Sigur.**
+- **Reparația:** la eroare, o reîncercare la `add`-ul următor (nu oprire definitivă); după două la rând, raportul continuă pe
+  discul propriu (`/disk/raport`), cu un rând care spune unde.
+- **Proba în QEMU:** scenariul `auto` cu `test_refuse_writes(true)` pentru o singură scriere a raportului, apoi oprit: rândul
+  `REZULTAT` trebuie să fie în raport.
+
+### Z5-3 · Motivul unei panici pe placă nu ajunge în niciun fișier
+- **Unde:** `kernel/src/main.rs:11477-11498` (mesajul doar în inel și pe portul serial; `raport.rs:9-10` spune de ce nu se
+  scrie raport); `kernel/src/drivers/gpu_i6.rs:327-340` (`panic_flush` scrie deja, fără să aștepte vreo încuietoare, rândurile
+  ținute ale jurnalului `gpu`, dar nu și rândul „PANIC …”).
+- **Ce se întâmplă:** o panică în lista nesupravegheată → repornire după câteva secunde → raportul spune doar „INTRERUPT”,
+  fără fișierul și rândul panicii; pe placă nu se vede ecranul, deci cauza se pierde.
+- **Gravitate:** mărunt (diagnostic pierdut). **Probabil** (nu am urmărit dacă rândurile `error!` intră și în jurnalul `gpu`).
+- **Reparația:** pe același drum fără încuietori ca `panic_flush` (doar când `vfs::idle()`), încă un rând: mesajul panicii și
+  locul ei, în jurnalul `gpu` sau într-un fișier mic `auto/panica.txt` citit la pornirea următoare.
+- **Proba în QEMU:** scenariul `auto` cu `test-panica` (există): după repornire, raportul are rândul panicii.
+
+## Primele 10 (provizoriu: zonele 1–5 parcurse din 6)
 1. Z4-1 — punctul de control recitit după ștergerea celui vechi: la o scriere greșită nu mai rămâne niciun punct bun
    (pierdere de date, sigur; e drumul rulării #513).
 2. Z2-1 — versiunea lipsă de pe GitHub / o pană de rețea = eșec de ciclu, două opresc coada (blocaj, sigur, văzut la Q-19).
