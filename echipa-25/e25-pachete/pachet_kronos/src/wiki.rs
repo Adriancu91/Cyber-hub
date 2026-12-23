@@ -22,6 +22,7 @@ use crate::json::Json;
 use crate::rex::{Regex, I, S};
 use crate::text_py::{cuvinte, e_spatiu, mici, strip};
 use crate::unicode_clase::DECIMAL;
+use crate::unicode_ascii::{ASCII, GOL};
 use crate::unicode_sus::SUS;
 
 fn in_intervale(t: &[(u32, u32)], c: u32) -> bool {
@@ -226,6 +227,8 @@ pub struct Filtru {
     lista_si: Regex,
     lista_inceput: Regex,
     cuvant_mic: Regex,
+    paranteza_rupta: Regex,
+    straine: Regex,
 }
 
 fn re(t: &str, f: u32) -> Regex {
@@ -298,6 +301,8 @@ impl Filtru {
             lista_si: re(r" (?:și|sau) ", 0),
             lista_inceput: re(r"^\S+(?: \S+){0,2} (?:și|sau) ", 0),
             cuvant_mic: re(r"\b[a-zăâîșț]+\b", 0),
+            paranteza_rupta: re(r"\s*\((?:[^()]*\bîn\s*,[^()]*|[^()]*\s)\)", 0),
+            straine: re("[^\\x00-ɏ„”“–—’‘…²³°•·×]", 0),
         }
     }
 
@@ -431,6 +436,41 @@ impl Filtru {
         let unu = self.spatii_multe.sub_cu(&ch(&curat), |_, _| String::from(" "));
         let doi = self.spatiu_semn.sub_cu(&ch(&unu), |m, t| m.text(1, t).unwrap_or_default());
         Some(String::from(strip(&doi)))
+    }
+
+    /// `text_din(articol)` (`unelte/conversatie_text.py`): primul paragraf cu spațiile strânse, fără parantezele rupte,
+    /// până la prima propoziție ruptă.
+    pub fn text_din(&self, articol: &str) -> String {
+        let primul = strip(articol).split('\n').next().unwrap_or("");
+        let strans: Vec<&str> = cuvinte(primul).collect();
+        let paragraf = self.paranteza_rupta.sub_cu(&ch(&strans.join(" ")), |_, _| String::new());
+        let mut bune: Vec<String> = Vec::new();
+        for p in self.propozitii.split(&ch(&paragraf)) {
+            let p = p.unwrap_or_default();
+            if self.propozitie_rupta(&p).is_some() || Self::cauta(&self.rupt, &p) || !p.ends_with(['.', '!', '?']) {
+                break;
+            }
+            bune.push(p);
+        }
+        bune.join(" ")
+    }
+
+    /// `_STRAINE.search(text)`: un caracter din alt alfabet (în afara lui U+0000–U+024F și a câtorva semne).
+    pub fn are_straine(&self, text: &str) -> bool {
+        Self::cauta(&self.straine, text)
+    }
+
+    /// Filtrul pe articol din `conversatie_chat.candidati`, fără mulțimile de bucăți și fără ortografie (cer fișiere):
+    /// perechea și textul, sau motivul (aceleași cuvinte ca unealta).
+    pub fn articol_bun(&self, articol: &str) -> Result<(Pereche, String), &'static str> {
+        let p = self.pereche_din(articol, 60, 30).ok_or("început necurat")?;
+        let text = self.text_din(articol);
+        let n = lungime(&text);
+        let primul = cuvinte(&p.raspuns).next().unwrap_or("");
+        if !(150..=700).contains(&n) || !text.starts_with(primul) || self.are_straine(&text) {
+            return Err("textul prea scurt, prea lung sau rupt");
+        }
+        Ok((p, text))
     }
 
     /// `pereche_din(articol, paranteza_max, max_cuvinte)` (implicit 60 și 30).
@@ -596,4 +636,45 @@ pub fn articole(text: &str) -> Vec<String> {
         parti.push(ultima);
     }
     parti
+}
+
+/// `normalizat(text)` (`unelte/genereaza_conversatie.py`): litere mici, NFKD, fără semnele combinante, doar
+/// `[a-z0-9 ]`, cu spațiile strânse. Se face caracter cu caracter după `lower()`, cu tabelul `unicode_ascii.rs`.
+pub fn normalizat(text: &str) -> String {
+    let mut s = String::new();
+    for c in mici(text).chars() {
+        let u = c as u32;
+        if in_intervale(&GOL, u) {
+            continue;
+        }
+        match ASCII.binary_search_by_key(&u, |&(x, _)| x) {
+            Ok(i) => s.push_str(ASCII[i].1),
+            Err(_) => s.push(if c.is_ascii_lowercase() || c.is_ascii_digit() || c == ' ' { c } else { ' ' }),
+        }
+    }
+    let v: Vec<&str> = s.split(' ').filter(|x| !x.is_empty()).collect();
+    v.join(" ")
+}
+
+/// `cheie_subiect(x)` (`conversatie_chat.py`) = `normalizat(x)`.
+pub fn cheie_subiect(x: &str) -> String {
+    normalizat(x)
+}
+
+/// `bucati(text, n)`: toate șirurile de `n` cuvinte la rând din `normalizat(text)` (implicit n = 8, `FRAGMENT`).
+pub fn bucati(text: &str, n: usize) -> BTreeSet<String> {
+    let t = normalizat(text);
+    let w: Vec<&str> = t.split(' ').filter(|x| !x.is_empty()).collect();
+    let mut out = BTreeSet::new();
+    if n == 0 {
+        // range(len + 1) de șiruri goale: Python dă {""}
+        out.insert(String::new());
+        return out;
+    }
+    if w.len() >= n {
+        for i in 0..=w.len() - n {
+            out.insert(w[i..i + n].join(" "));
+        }
+    }
+    out
 }

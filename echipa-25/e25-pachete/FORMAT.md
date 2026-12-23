@@ -447,3 +447,20 @@ alt paragraf primul, 2.362 de propoziții ca articole, 79 scrise de noi) × 3 se
 × 2, plus 2.441 de propoziții prin filtre (cu `greseala_de_tipar` pe 3 praguri) și `oamenii_dupa_prenume` (minim 1–3):
 **6.525 / 6.525 de rânduri identice**, SHA-256 `79cfa213…`. 133 de perechi (97 „ce”, 26 „om”, 10 „loc”).
 **Neportat încă din C2:** `text_din`, `cheie_subiect`, `bucati`, `necunoscute` (ortografia), faptele, șabloanele, `Random(1126)`.
+**A doua bucată din C2** (tot runda a șasea): `normalizat` / `bucati` (`unelte/genereaza_conversatie.py`),
+`cheie_subiect` (`conversatie_chat.py`), `text_din` și `_STRAINE` (`unelte/conversatie_text.py`), plus filtrul pe articol
+din `conversatie_chat.candidati` (`Filtru::articol_bun`: pereche, text de 150–700 caractere care începe cu primul cuvânt
+al răspunsului, fără alte alfabete) — **fără** bucățile interzise / folosite și fără ortografie (cer fișiere care nu sunt în Git).
+- `normalizat(t)` = `lower()`, NFKD, fără semnele cu `combining() ≠ 0`, tot ce nu e `[a-z0-9 ]` → spațiu, spațiile
+  strânse. Pentru că la capăt rămân doar litere ASCII, crate-ul nu face NFKD întreg: un tabel (`src/unicode_ascii.rs`,
+  `proba/tabel_ascii.py`) spune, pentru fiecare caracter de după `lower()`, ce bucată ASCII lasă (1.128 de caractere) sau
+  că dispare (191 de intervale de semne combinante); restul: el însuși dacă e în `[a-z0-9 ]`, altfel spațiu.
+  Ordinea `lower()` → NFKD contează (măsurat în Python: invers, 492 de caractere dau altceva, de ex. `ᴬ`).
+- `bucati(t, n=8)`: mulțimea șirurilor de n cuvinte la rând din `normalizat(t)`.
+- `text_din`: primul rând al lui `articol.strip()`, cu `" ".join(split())`, fără parantezele rupte
+  (`\s*\((?:[^()]*\bîn\s*,[^()]*|[^()]*\s)\)`), propozițiile până la prima ruptă (`propozitie_rupta`, `_RUPT`, sau fără
+  `. ! ?` la capăt), unite cu un spațiu.
+**Proba** (`tests/wiki2.rs`, `proba/valori_wiki2.py`): `normalizat` pe **fiecare** punct de cod (o sumă), 24 de șiruri
+rare scrise de noi (`tests/aur/wiki/rare.json`) și cele 4.081 de articole (sumele lui `normalizat`, ale bucăților de 8
+și 3, `text_din`, `_STRAINE`, filtrul): **toate identice**; 24 de articole trec filtrul. Stricări: fără tabelul ASCII
+pică, semnele combinante → spațiu pică, `lower()` după NFKD pică (rândul pe punctele de cod).

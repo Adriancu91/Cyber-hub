@@ -134,7 +134,7 @@ nici el în Git) + `docs/conversatie/chat_deoparte_titluri.json` și `examen_cha
 poate face pe candidați scriși de noi în forma lui `candidati.jsonl` (sau pe candidații scoși din cele 127 de articole).
 
 ## 7. Runda a șasea: C2, prima bucată
-`pereche_din` și filtrele lui (`unelte/conversatie_wikipedia.py`) sunt portate în `pachet_kronos::wiki` și dovedite
-identice cu unealta pe 6.525 de rânduri (FORMAT.md §23). Rândul C2 rămâne „citit” până se portează restul:
-`text_din` (`conversatie_text.py`), `cheie_subiect`, `bucati` / `bucati_interzise` / `bucati_examene`, `necunoscute`
+`pereche_din` și filtrele lui (`unelte/conversatie_wikipedia.py`), apoi `normalizat`, `bucati`, `text_din` și filtrul pe articol din `candidati` sunt portate în `pachet_kronos::wiki` și dovedite
+identice cu uneltele Kronos (6.525 de rânduri la prima bucată; fiecare punct de cod și 4.081 de articole la a doua; FORMAT.md §23). Rândul C2 rămâne „citit” până se portează restul:
+mulțimile `bucati_interzise` / `bucati_examene` / `texte_folosite` (citesc fișiere de examene și validări), `necunoscute`
 (`ortografie_ro.py`, cere lista de cuvinte), apoi faptele și șabloanele cu `Random(1126)`.

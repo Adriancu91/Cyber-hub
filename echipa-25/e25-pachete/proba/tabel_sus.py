@@ -6,6 +6,7 @@ Rulat: python3.12 -I tabel_sus.py (Python 3.12 = Unicode 15.0, versiunea lui Kro
 import sys
 import unicodedata
 
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from tabel_unicode_util import intervale, tabel
 
 for a, b in intervale(str.isdecimal):

@@ -333,3 +333,27 @@ atunci adaug intrări cu ele.
   - (4) și (5) **nu pot pica**, cu nicio intrare: sunt reguli fără efect în unealtă (FORMAT.md §23; drumul urmărit de
     două ori). Predicția mea că toate 5 pică a fost greșită aici; pragul rămâne cum a fost scris, iar rezultatul e
     notat așa: 3 / 5 stricări pică, 2 / 5 sunt echivalente cu codul corect.
+
+## Runda a șasea, a doua bucată — `normalizat`, `bucati`, `text_din` (scrisă ÎNAINTE de cod și de probă, 22:2x)
+Ce portez: `normalizat` și `bucati` (`unelte/genereaza_conversatie.py`: `lower()`, NFKD, fără semnele combinante, doar
+`[a-z0-9 ]`), `cheie_subiect` (= `normalizat`), `text_din` și testul `_STRAINE` (`unelte/conversatie_text.py`), adică
+filtrul pe articol din `conversatie_chat.candidati` fără mulțimile de bucăți interzise / folosite și fără ortografie
+(cer fișiere care nu sunt în Git). Ideea: după `[^a-z0-9 ]` → spațiu, NFKD contează doar prin ce litere ASCII lasă,
+deci un tabel caracter → bucata rămasă (scos din Python) ajunge; ordinea canonică a semnelor nu mai contează, pentru că
+semnele combinante ies toate.
+Ce rulez: `proba/valori_wiki2.py`: (a) `normalizat(chr(c))` pentru **fiecare** punct de cod (în afară de jumătățile de
+pereche), (b) `normalizat`, `bucati` (n = 8 și 3), `text_din`, `_STRAINE.search` și filtrul pe articol pe aceleași 4.081
+de articole ca la prima bucată, plus șiruri cu litere combinate pe mai multe caractere („a” + U+0301 + U+0326, „İ”,
+ligaturi, cifre încercuite, Hangul).
+**Pragul:** toate rândurile identice. Stricări care trebuie să pice: (1) NFC în loc de NFKD (ligaturile, `²`),
+(2) semnele combinante înlocuite cu spațiu în loc să iasă, (3) `lower()` după NFKD în loc de înainte (`İ`, `Ⅷ`).
+Ce cred că iese: identic din prima; riscul principal: un caracter a cărui formă mică are mai multe caractere care se
+descompun diferit decât caracterul luat singur (tabelul e pe caracterul de după `lower()`, deci ar trebui să fie bine).
+
+### Rezultatul celei de-a doua bucăți (scris după probă, 22:2x)
+- Prima rulare: **identic** pe toate (suma pe fiecare punct de cod, 24 de șiruri rare, 4.081 de articole). 24 de articole
+  trec filtrul pe articol (cel puțin 20, cum scrisesem în test înainte de rulare).
+- Stricările: (1) fără descompunerile de compatibilitate (tabelul ASCII gol) **pică**, (2) semnele combinante → spațiu
+  **pică**; (3) `lower()` după NFKD nu se poate face în crate fără alt tabel, așa că am măsurat-o direct în Python pe
+  unealta Kronos: 492 de puncte de cod dau alt rezultat (de ex. U+1D2C `ᴬ`), deci rândul „u” al probei o prinde.
+  Predicția („identic din prima”) a ieșit; toate 3 stricările pică.

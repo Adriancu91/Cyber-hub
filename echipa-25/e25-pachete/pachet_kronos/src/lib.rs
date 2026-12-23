@@ -47,6 +47,7 @@ pub mod text_py;
 pub mod tragere;
 pub mod unicode_clase;
 pub mod unicode_nfc;
+pub mod unicode_ascii;
 pub mod unicode_sus;
 pub mod wiki;
 
