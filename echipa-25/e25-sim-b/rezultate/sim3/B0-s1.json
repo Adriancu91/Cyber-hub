@@ -1,0 +1,96 @@
+{
+ "proba": "SIM-3",
+ "brat": "B0",
+ "samanta": 1,
+ "pasi": 1500,
+ "lot": 16,
+ "fereastra": 128,
+ "model": "4x256, vocab 4096, cap legat",
+ "lr": 0.001,
+ "qa": 0.1,
+ "scos": null,
+ "perechi_antrenare": 7666,
+ "perechi_proba_nevazute": 600,
+ "bpo_raspuns_pasaj_bun": 1.8367,
+ "bpo_raspuns_fara_pasaj": 1.7567,
+ "bpo_raspuns_pasaj_intamplare": 1.8636,
+ "bpo_text_obisnuit": 2.1822,
+ "sec_antrenare": 598.0,
+ "istoric": [
+  {
+   "pas": 100,
+   "pierdere_antr": 6.4623,
+   "sec": 38.4
+  },
+  {
+   "pas": 200,
+   "pierdere_antr": 6.033,
+   "sec": 77.9
+  },
+  {
+   "pas": 300,
+   "pierdere_antr": 5.2372,
+   "sec": 114.3
+  },
+  {
+   "pas": 400,
+   "pierdere_antr": 5.2867,
+   "sec": 159.7
+  },
+  {
+   "pas": 500,
+   "pierdere_antr": 5.1429,
+   "sec": 204.5
+  },
+  {
+   "pas": 600,
+   "pierdere_antr": 5.1706,
+   "sec": 246.2
+  },
+  {
+   "pas": 700,
+   "pierdere_antr": 5.056,
+   "sec": 284.9
+  },
+  {
+   "pas": 800,
+   "pierdere_antr": 4.8803,
+   "sec": 324.0
+  },
+  {
+   "pas": 900,
+   "pierdere_antr": 4.9785,
+   "sec": 362.0
+  },
+  {
+   "pas": 1000,
+   "pierdere_antr": 4.5233,
+   "sec": 400.0
+  },
+  {
+   "pas": 1100,
+   "pierdere_antr": 4.6737,
+   "sec": 438.8
+  },
+  {
+   "pas": 1200,
+   "pierdere_antr": 4.5853,
+   "sec": 477.0
+  },
+  {
+   "pas": 1300,
+   "pierdere_antr": 4.5141,
+   "sec": 513.4
+  },
+  {
+   "pas": 1400,
+   "pierdere_antr": 4.3903,
+   "sec": 554.5
+  },
+  {
+   "pas": 1500,
+   "pierdere_antr": 4.5637,
+   "sec": 598.0
+  }
+ ]
+}
