@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 08:58 · următorul pas: probele C-206 p. 1–6 și C-209 `email proba` așteaptă centrul / contul lui Adrian; legarea `cyber_pagina` de `web/` la N3b
+ocupat · început 2026-12-23 09:40 · sarcina: C-210 (OS): jurnalul pierderii pe fereastră în antrenarea din OS · estimat gata: 11:40
