@@ -10,6 +10,6 @@ Scrisă de centrul de comandă (C-199, 13 dec 2026). Stăpân: centrul. Agentul 
 | J3 | Limbajul întreg + obiectele de bază: clase, destructurare, iteratori, generatoare, `Promise` și coada de sarcini, `async` / `await`, module; `Object`, `Function`, `Array`, `String`, `Number`, `Boolean`, `Symbol`, erorile, `Math`, `JSON`, `Map` / `Set` | total ≥ 50 % → **prima predare** | după J2 |
 | J4 | `RegExp` (motor propriu, cu Unicode), `Date`, `ArrayBuffer` / tablourile tipate / `DataView`, `Proxy` / `Reflect`, `BigInt`, `WeakMap` / `WeakSet` / `WeakRef`, restul lui `test/annexB` | total ≥ 75 % → **a doua predare**; testul de viteză fixat | după J3 |
 | J5 | Ce a rămas, în ordinea numărului de teste (`Temporal`, `Atomics`, …); viteza | total ≥ 90 % → **a treia predare** | după J4 |
-| N3b | Legarea de pagină: DOM din JavaScript, evenimente, cereri de rețea, cookie-uri, stocare locală (împreună cu laboratorul, stăpânul lui `web/`) | planul îl scrie centrul | **așteaptă nota centrului** (nu înainte de prima predare) |
+| N3b | Legarea de pagină: DOM din JavaScript, evenimente, cereri de rețea, cookie-uri, stocare locală (împreună cu laboratorul, stăpânul lui `web/`) | planul: `navigator/js/docs/PLAN-N3b.md` | **în lucru — deblocat de centru pe 15 dec 18:30** (nota e în arhivă; rândul acesta e cel viu) |
 
 Reguli de ordine: o treaptă începe când cea dinainte și-a atins pragul; în interiorul unei trepte, loturile le alege agentul (cele mai multe teste câștigate întâi). Pragurile nu se schimbă după ce se văd cifrele.

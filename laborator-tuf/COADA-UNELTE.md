@@ -32,7 +32,7 @@ Bancul și candidații merg mereu primii, ca până acum.
 | L6 | **Constatările reviziei OS** (`echipa-25/e25-revizie-os/CONSTATARI.md`, când apar) care cad în uneltele tale (`user/`, aplicații, `web/`): le repari pe ramura ta; restul sunt ale sesiunii OS. | — |
 
 **Rezervă (doar dacă L1–L6 sunt toate blocate):** imprimarea prin rețea fără model anume (partea de aplicație: butonul „Imprimă”, pagina de tipar → PDF); căutarea în pagină, zoomul și istoricul navigatorului.
-**Nu intră acum:** copiile modelelor pe TUF (Adrian vrea un SSD de arhivă mai târziu); Wi-Fi pe placa reală (cere „DA”); orice încărcare grea și lungă a plăcii video a laptopului (cere „da”-ul lui Adrian).
+**Nu intră acum:** copiile modelelor pe TUF (Adrian vrea un SSD de arhivă mai târziu); Wi-Fi pe placa reală (cere „DA”); placa video a laptopului: doar după regulile G0–G3 de sus (`DECIZII.md` 23 dec 17:05).
 **Cum afli de o schimbare:** centrul îți trimite un mesaj prin Dispecer ori de câte ori scrie aici.
 
 ## Cum lucrezi

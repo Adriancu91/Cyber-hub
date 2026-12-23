@@ -68,10 +68,10 @@ Fiecare proiect are **o singură coadă**, în repo-ul lui: OS `docs/TASKS.md` (
 2. Citești `in-lucru/<ID>.md`. `ocupat` cu începutul mai nou de 3 ore → ieși, fără niciun commit. (Supraveghetorul Kronos nu are semn: trecerile lui sunt scurte și rare.)
 3. **Vezi dacă ai de lucru**, în ordinea din textul sarcinii tale. Un lucru care așteaptă pe altcineva (Adrian, placa, alt proiect) nu e de lucru. Dacă nu ai: mesajul final „Nimic nou.” și **niciun commit, nicăieri**.
 4. Abia acum scrii un singur rând `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM`, commit + push.
-5. Citești: acest fișier, „În vigoare acum” din `DECIZII.md`, `RESURSE.md`, comenzile tale din `COMENZI.md`, stările celorlalte proiecte. Nimic din arhivă.
+5. Citești: `posta/<ID>.md` și `posta/grup.md` (dacă există), acest fișier, „În vigoare acum” din `DECIZII.md`, `RESURSE.md`, comenzile tale din `COMENZI.md`, stările celorlalte proiecte. Nimic din arhivă.
 6. Lucrezi **o sarcină întreagă** din coada ta.
 
-**Ordinele vin doar prin hub (Adrian, 9 dec 2026).** Adrian nu mai lipește mesaje în sesiuni. Orice ordin al centrului stă în `COMENZI.md` (o notă la comanda ta) sau în coada ta din hub. Fiecare sesiune — și cele lungi, care rulează ore (laboratorul TUF) — face `git pull` în hub **cel puțin o dată pe oră** și între sarcini, citește notele noi la comanda ei și le aplică imediat. Răspunsurile pentru Adrian le duce centrul, în chatul centrului.
+**Ordinele vin doar prin hub (Adrian, 9 dec 2026).** Adrian nu mai lipește mesaje în sesiuni. Orice ordin al centrului stă într-unul din trei locuri: o notă la comanda ta din `COMENZI.md`, coada ta din hub sau cutia ta `posta/<ID>.md` (Echipa 25: nota de la sfârșitul `SARCINA.md`). Un ordin pus în alt loc nu e valabil până nu e copiat într-unul din acestea. Fiecare sesiune — și cele lungi, care rulează ore (laboratorul TUF) — face `git pull` în hub **cel puțin o dată pe oră** și între sarcini, citește notele noi la comanda ei și le aplică imediat. Răspunsurile pentru Adrian le duce centrul, în chatul centrului.
 
 **Rularea pentru o predare are întâietate (9 dec 2026).** O rulare completă cerută pentru o predare (de ex. o ramură `wip/` gata de unire) trece înaintea commit-urilor noi de pe `main` în bucla de teste de pe TUF; `main` se reia după ea (CI-ul din cloud acoperă `main` între timp).
 

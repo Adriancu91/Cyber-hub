@@ -22,7 +22,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 
 ### C-190 · toate proiectele · Ședința generală — pauză de la 8 dec 2026, 12:00
 - data: 2026-12-08 09:35 · de la: Adrian (8 dec 09:24–09:27)
-- stare: pauză în vigoare (lipsește rândul „ÎNCHEIAT”)
+- stare: gata — **ÎNCHEIAT** (centrul, 23 dec 2026): pauza s-a terminat pe 9 dec, după ultimul `REPORNIT`; **nicio sesiune nu se mai oprește din cauza acestei comenzi** (nici cele fără rând `REPORNIT`: navigator, examene, suita-os, Echipa 25).
 - ce: **O sesiune care pornește și nu găsește mai jos rândul ei `REPORNIT: <proiect>` se oprește imediat** — fără cod, fără commit, cu mesajul final „Pauză: ședința generală C-190.”. Nimeni nu șterge nimic. Fără probe OS pe placă până la primul `REPORNIT`. Repornirea se face doar cu „da”-ul lui Adrian, proiect cu proiect, în ordinea OS → Cyber-GPU → laboratorul → Kronos. Prima sesiune a fiecăruia face doar curățenia din comanda lui (C-191 … C-194) și se oprește până scrie centrul acolo `verificat`.
 - excepția Kronos: executantul face doar S171 (noaptea 8→9, de la 19:00) și raportul de dimineață.
 - `VEGHE: supraveghetorul Kronos, 2026-12-08 11:50` — pornit doar ca să vegheze S171 [SG-15, „da” la 11:44]: nu aprobă nimic nou, nu face curățenie, nu preia C-194. Starea și jurnalul lui din hub le scrie ca de obicei.

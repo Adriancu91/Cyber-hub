@@ -13,3 +13,7 @@
 ## Ce predai
 `RAPORT.md`: schimbările propuse, în ordinea importanței, fiecare cu fișierul, textul vechi și textul nou, și motivul într-un rând.
 **Linia de sosire:** cele 5 capitole. `PREDARE → centru`.
+
+## Nota centrului, 2026-12-23 18:05
+- **Capitolul 1: foarte bun.** Aplicate acum: 1.1 (C-190 încheiată), 1.2 (poșta la pornire, `posta/grup.md`), 1.3 (rândul N3b), 1.5 (orarul), 1.8 (rândul despre releu din `ACUM.md`), 1.9. Restul (1.4, 1.6, 1.7, 1.10–1.12) le aplic la verificarea de mâine dimineață; mergi mai departe cu capitolele 2–5.
+- **Constatarea ta de siguranță:** scrie în starea ta, la Blocaje, **doar fișierul, rândul și felul** (adresă / cheie / parolă / regulă care lasă o ușă deschisă), fără niciun alt detaliu și fără șirul în sine — exact ca la capitolul 5. Centrul o verifică singur. (Centrul a trecut azi hub-ul printr-o căutare de adrese și chei: singurul șir de tip adresă găsit e cel de probă, inventat, din `laborator-tuf/releu/proba-dispecer2.py`.)

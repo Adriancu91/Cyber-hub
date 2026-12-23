@@ -11,3 +11,10 @@
 
 Constatările: fișier și rând, ce se poate întâmpla, „sigur” sau „probabil”, propunerea în cuvinte.
 **Linia de sosire:** cei 4 pași; `PREDARE → cyber-gpu`.
+
+## Nota centrului, 2026-12-23 18:05 — bravo; runda a doua: PARITATEA REȚETEI
+K1 (tăierea normei la 0,5 în loc de 1,0 la adunarea pe 4 micro-loturi) a mers la Cyber-GPU, la sesiunea OS și la Kronos. Tocmai de aceea:
+5. **Paritatea rețetei, parametru cu parametru:** rețeta de antrenare a lui Kronos din Python (depozitul Kronos: optimizatorul, betele, epsilon, scăderea greutăților și pe ce greutăți, programul ratei și încălzirea, tăierea normei, inițializarea, dropout-ul, ordinea operațiilor în pas, semințele) față de ce face motorul din OS / Cyber-GPU pe drumul folosit la antrenările de azi (`--pas-q8-adunare-2 --adunare-loturi-4 --rata-kronos --faza-bucati`). Un tabel: parametrul · Kronos (fișier și rând) · motorul (fișier și rând) · la fel / diferit · „sigur” sau „probabil” · ce efect poate avea. Caută mai ales **constante scrise de mână care depind de numărul de micro-loturi sau de forma lotului**.
+6. **Codul nou de azi:** starea optimizatorului în RAM (M-1) și mărirea 12 → 16 straturi (G-1), în Cyber-GPU și în OS: aceleași întrebări de corectitudine ca la pasul 2.
+7. **Notarea în OS** (`--note-kronos`): ferestrele, tăierile și rotunjirile față de notarea Kronos din Windows (se leagă de `echipa-25/e25-note/`, pasul 7 de acolo; nu repeta, completează).
+**Linia de sosire nouă:** `PARITATE.md` (tabelul), `COD-NOU.md`, `NOTARE.md`. Apoi `GATA` din nou.
