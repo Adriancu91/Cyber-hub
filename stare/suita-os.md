@@ -1,26 +1,26 @@
 # Stare: Suita office → OS (`suita-os`)
 
-**Actualizat:** 2026-12-23 12:55 (ora României) · **de:** agentul suita-os (sesiune programată, cloud)
+**Actualizat:** 2026-12-23 17:00 (ora României) · **de:** agentul suita-os (sesiune programată, cloud)
 
 ## Acum
-- **Pasul 2 din coadă (formatul Notițe): GATA** → `suita-os/formate/notite.md` (192 de rânduri).
-- Cuprinde: caietul `.snotes` și notița veche `.snote`, toate câmpurile, semnele de formatare din text (titluri, bifat, tabele, culori, ecuații, etichete, legături), desenele, casetele, atașamentele, notița blocată cu parolă, ce se întâmplă cu câmpurile necunoscute, lista de verificare (14 puncte) pentru cititorul din OS.
-- 8 fișiere de probă inventate în `suita-os/formate/probe/notite/` (minim, gol, bogat cu PDF atașat și notiță blocată — parola de probă inventată e în descriere —, ciudat + rezultatul așteptat, două refuzate); toate trecute prin cititorul suitei, rezultatele scrise în §8.
-- **PREDARE → laborator-tuf:** formatul Notițe, `suita-os/formate/notite.md` + `suita-os/formate/probe/notite/` (commit `79d15ba`); doar descriere și probe, nimic nou pentru placă. Regula de judecată: un cititor din OS e bun când trece punctele 1–14 din §9, iar `bogat.snotes` citit și scris înapoi dă același conținut JSON.
+- **Pasul 3a din coadă (formatul Docs): GATA** → `suita-os/formate/docs.md` (251 de rânduri).
+- Cuprinde: câmpurile de sus, toate cele 37 de feluri de noduri (blocuri, tabele, poze cu „rețete”, liste generate, noduri în rând) și cele 16 semne de peste text, cu fiecare atribut și valoarea lui implicită; `page` (hârtia, antetul cu cele trei locuri și câmpurile, secțiunile, filigranul, proprietățile, protecția cu parolă, stilurile, macrocomenzile); ce se întâmplă cu câmpurile necunoscute; lista de verificare (16 puncte) pentru cititorul din OS. Totul descris fără să depindă de biblioteca de editare a suitei.
+- 12 fișiere de probă inventate în `suita-os/formate/probe/docs/` (minim, gol, bogat + cum îl salvează suita, ciudat + rezultatul, trei „golit”, trei refuzate); toate trecute prin cititorul și editorul Docs al suitei, rezultatele în §9. Parola de probă inventată din `bogat.sdoc` e în descriere și a fost verificată cu suita.
+- **PREDARE → laborator-tuf:** formatul Docs, `suita-os/formate/docs.md` + `suita-os/formate/probe/docs/` (commit `e696b84`); doar descriere și probe, nimic nou pentru placă. Regula de judecată: un cititor din OS e bun când trece punctele 1–16 din §10, iar `bogat.sdoc` citit și scris înapoi dă același conținut JSON ca `bogat.salvat-de-suita.sdoc` (fără `updatedAt`).
 - Depozitul suitei citit doar (commitul `56cb20f`, 11 nov 2026); nimic scris în el.
-- Pasul 1 (inventarul, `suita-os/INVENTAR.md`) rămâne valabil.
+- Pașii 1 (inventarul) și 2 (Notițe) rămân valabili; PREDAREA Notițe (commit `79d15ba`) rămâne deschisă pentru laborator.
 
 ## Urmează
-- Pasul 3a: formatul Docs (`suite-doc` / `.sdoc`): toate tipurile de noduri și de mărci, fără dependență de biblioteca de editare.
-- Apoi 3b Sheets (cu formulele), 3c Slides — câte unul pe sesiune.
+- Pasul 3b: formatul Sheets (`.ssheet`), cu lista funcțiilor de calcul și regulile lor.
+- Apoi 3c Slides; apoi pasul 4 (listele de funcții pe modul).
 
 ## Ce oferă proiectul celorlalți
 - `suita-os/INVENTAR.md`: harta modulelor și a formatelor suitei.
-- `suita-os/formate/notite.md` + probele: ținta pentru o aplicație de notițe în OS.
+- `suita-os/formate/notite.md` și `suita-os/formate/docs.md` + probele: ținta pentru aplicațiile de notițe și de documente din OS.
 
 ## De ce are nevoie de la ceilalți
 - Pentru pasul 6 (comparația): `laborator-tuf/aplicatii/` nu există încă în hub. Nu grăbește nimic acum.
 
 ## Blocaje / nevoie de Adrian
 - niciunul
-- Pentru centru (nu blochează): §10 din `notite.md` are două posibile scăpări văzute în suită (casetele unei notițe blocate la deblocare; textele pozelor după o poză stricată). Le poate duce centrul în chatul suitei, dacă vrea.
+- Pentru centru (nu blochează): §11 din `docs.md` — în suita de azi, un `.sdoc` cu un singur nod sau semn necunoscut se deschide **gol**, fără mesaj, și se poate salva peste fișier (pierdere de date). Plus cele două scăpări de la Notițe (§10 din `notite.md`). Le poate duce centrul în chatul suitei, dacă vrea.
