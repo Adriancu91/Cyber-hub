@@ -357,3 +357,24 @@ BLAKE2b (`blake2b`, RFC 7693).
   `simboluri::ca_int16`, `simboluri::nume_cache(text, octeti_tokenizer)`; SHA-1 în `sha1`. Fișierul `.pt` nu se scrie
   (veriga 8 face bucățile din simboluri; câmpul `sursa.octeti` din `index.json` rămâne dat de cine cheamă, §11).
 - **Proba de aur** (`tests/simboluri.rs`, `tests/aur/valori_simboluri.py`): identic pe toate cele 20 de rânduri.
+
+## 21. Harta surselor W2 (runda a patra, veriga 9; `unelte/harta_surse_w2.py` `construieste`, din cod și măsurat)
+- Intră: `info.json` al amestecului (ordinea și octeții surselor), `antrenare.txt`, bucățile int16 (`index.json`: `tip`,
+  `ordine_octeti`, `bucati[].fisier / inceput / simboluri`, `sha256_tot`), tokenizerul (lungimea în octeți a fiecărui
+  simbol, speciale ca text) și începutul fișierului fiecărei surse.
+- Granițele: octeții cumulați din `info.json` minus `\r\n`-urile fiecărei surse (numărate în felia ei din amestec; un
+  `\r\n` rupt între două surse nu se numără), căutate **exact** între simboluri (căutare binară la stânga în începuturile
+  simbolurilor; o graniță chiar la capăt = numărul total de simboluri).
+- Verificările (toate trebuie să fie adevărate ca harta să se scrie): totalurile (`octeti` din `info.json` = mărimea
+  fișierului = suma surselor; octeții simbolurilor = mărimea minus `\r\n`); niciun `\r` singur; ordinea surselor = ordinea
+  din `AMESTEC`; granițe exacte; începutul fiecărei surse (200 de caractere) la fel în trei locuri: simbolurile decodate
+  („replace”), fișierul sursei (402 caractere citite fără traducere, apoi traduse) și amestecul (1.608 octeți „replace”,
+  traduși); suma părților (cu `sum()` din Python 3.12, adunare **compensată Neumaier**) la 1e-12 de 1; toate sursele într-o
+  grupă (`GRUPE`).
+- **De știut:** (a) o sursă care lipsește (`"lipseste": true` în `info.json`) face unealta să se oprească cu eroare (vrea
+  să-i citească fișierul); (b) o sursă care intră cu sub 200 de caractere în amestec face harta să pice (începutul ei
+  include deja sursa următoare); (c) o sursă care ar începe cu spații ar rupe un simbol la graniță. Niciuna nu apare la
+  W2-ul real (sursele sunt de megaocteți și curățate cu `strip()`).
+- Crate: `harta::construieste(&Intrare)` → (JSON-ul hărții, `toate_ok`), `harta::scrie` (`indent=1`); `secunde` (ora
+  rulării) îl adaugă doar `main`. Căile din JSON sunt cele implicite ale unealtei (`BUCATI`, `AMESTEC_TXT`, `INFO`, `TOKENIZER`).
+- **Proba de aur** (`tests/harta.rs`, `tests/aur/proba_aur_7.py`, numpy 2.5.2): identic la octet pe cele 5 cazuri.

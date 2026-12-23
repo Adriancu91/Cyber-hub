@@ -226,3 +226,32 @@ simbol special) — o verific separat, în Python.
   import își rulează tot programul și și-a rescris fișierul de aur — identic (verificat cu `git status`); am copiat în
   script doar funcția mică de citire și am rulat din nou proba: același rezultat.
 - Stricări de probă (indicele în octeți în loc de caractere; o constantă SHA-1): testul a căzut de fiecare dată.
+
+## Veriga 9 (harta surselor W2) (scrisă ÎNAINTE de cod și de probă, 20:3x)
+Ce rulez: `construieste` din `unelte/harta_surse_w2.py` (neschimbat, importat), Python 3.12.3 + numpy 2.5.2, cu
+`radacina` = un dosar de lucru în care pun: amestecul „complet” din veriga 5 (și varianta lui cu `\r\n`, cum e pe
+Windows), `info.json` al lui, bucățile int16 + `index.json` scrise de crate (veriga 8, dovedită în runda 2) din
+simbolurile amestecului (veriga 7), tokenizerul din `mic_f32.kgr` ca fișier JSON și fișierele surselor. Plus un caz în
+care harta trebuie să pice (un `\r` singur). Apoi crate-ul.
+
+**Pragul (nu se schimbă):** JSON-ul întreg al hărții (`json.dumps(indent=1, ensure_ascii=False)`, fără `secunde`, pe care
+`construieste` nu-l pune) identic la octet, pe toate cazurile, inclusiv cel care pică.
+
+Ce cred că iese: identic. Riscurile: (1) `sum()` pe numere reale în Python 3.12 e adunare compensată (Neumaier, măsurat:
+`sum([0.1]*10) == 1.0`), deci `suma_partilor` cere același algoritm; (2) `repr` al rapoartelor (`parte_reala`,
+`parte_octeti`); (3) `inceput_fisier` citește `2·200 + 2` caractere fără traducere și abia apoi traduce;
+`text_din_amestec` decodează `200·8 + 8` octeți cu „replace” (o literă tăiată la capăt dă „�”, dar se taie la 200);
+(4) cheile care apar doar uneori (`inceput_sursa`, `inceput_amestec` doar la început greșit; `simboluri`, `parte_*` doar cu
+granițe exacte) și `toate_sursele_in_grupe` care lipsește când granițele nu sunt exacte.
+
+## Rezultatul verigii 9 (scris după probă, 20:5x)
+- JSON-ul hărții **identic la octet** cu al unealtei pe 5 cazuri (Linux și Windows trec; `\r` singur, graniță în mijlocul
+  unui simbol și sursă rescrisă după amestec pică, ca la unealtă), tot W2-ul în miniatură refăcut doar cu crate-ul
+  (amestec, simboluri, bucăți); `sum()` compensat identic pe 2.000 de liste. Ca în predicție.
+- Diferit de așteptarea mea, **la intrare** (nu la crate): prima rulare a probei a dat `toate_ok = false` chiar pe Linux,
+  pentru că sursele mele erau prea mici (unele aveau sub 200 de caractere în amestec, deci verificarea începutului vedea
+  deja sursa următoare). Am mărit sursele, nu am schimbat pragul. E și o constatare: harta pică dacă o sursă intră cu
+  mai puțin de 200 de caractere în amestec (FORMAT.md §21).
+- **O slăbiciune a probei, prinsă de o stricare:** scoaterea cheii `inceput_amestec` trecea testul (niciun caz n-avea un
+  început greșit pe o graniță găsită); am adăugat cazul „sursă rescrisă după amestec”, apoi stricarea a picat. Cealaltă
+  stricare (adunarea simplă în loc de cea compensată) a picat de la început.

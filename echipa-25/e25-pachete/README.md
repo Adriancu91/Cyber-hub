@@ -5,7 +5,7 @@
   citește `ferestre.bin` (KFE1 v1), scrie `FORMAT.md`, scrie și verifică `SHA256SUMS` (SHA-256 al nostru), codează textul în simboluri cu tokenizerul W2 (`tokenizer::Tokenizer`).
   Din pașii 6–8: scrie șirul pe bucăți (`bucati`), pachetul întreg cu `reteta.json` (`reteta::pachet_os`) și pachetul S219
   pe șirul unic W2 + conversație (`s219`), cu generatorul lui Python (`pyrandom`) și JSON-ul scris ca Python (`pyjson`).
-  Verificare: `cd pachet_kronos && cargo test` (55 de teste, unul doar cu `--include-ignored`; proba de aur în `tests/aur.rs` și `tests/pachet_intreg.rs`
+  Verificare: `cd pachet_kronos && cargo test` (57 de teste, unul doar cu `--include-ignored`; proba de aur în `tests/aur.rs` și `tests/pachet_intreg.rs`
   — text → pachet întreg —, tokenizerul în `tests/tokenizer.rs`, Python în `tests/python.rs`; testele citesc și
   `integrare/kronos/vectori/` din hub).
 - `proba/` — programele Python care au scos datele de aur din PyTorch 2.14.1+cpu și din unealta `unelte/pachet_os.py`:
@@ -25,7 +25,8 @@
   Stack) → `curatare::perechi`, `curatare::curata_cod`, proba în `tests/curatare_r4.rs` (`tests/aur/proba_aur_6.py`, cere
   pyarrow 25.0.1). Veriga 7 (amestecul → simboluri, numele din cache, SHA-1) → `pachet_kronos::simboluri`, proba în
   `tests/simboluri.rs` (`tests/aur/valori_simboluri.py`). Veriga 6 (antrenarea tokenizerului) e doar măsurată
-  (`proba/ordine_set_bpe.py`, Î14). Celelalte probe cer doar biblioteca standard a lui Python 3.12.
+  (`proba/ordine_set_bpe.py`, Î14). Veriga 9 (harta surselor) → `pachet_kronos::harta`, proba în `tests/harta.rs`
+  (`tests/aur/proba_aur_7.py`, cere numpy 2.5.2). Celelalte probe cer doar biblioteca standard a lui Python 3.12.
 - `PREDICTIE.md`, `PROVENIENTA.md`.
 
 Folosire din Rust (ce ar face OS-ul):

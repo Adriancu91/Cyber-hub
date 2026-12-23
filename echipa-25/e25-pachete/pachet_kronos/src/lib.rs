@@ -27,6 +27,7 @@ pub mod blake2b;
 pub mod bucati;
 pub mod curatare;
 pub mod generator;
+pub mod harta;
 pub mod json;
 pub mod kfe1;
 pub mod numere;
