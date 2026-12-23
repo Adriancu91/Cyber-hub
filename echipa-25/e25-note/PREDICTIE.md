@@ -66,3 +66,16 @@ nu cade niciodată exact la jumătate între două valori `f64`; (2) variantele 
 depinde de ordinea variantelor. Pe drum, două mutații trecuseră la început („grup de cod cu o singură variantă” și „PL1 cu
 două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `singura`, `doua_corecte` și `c2_gol` în
 `fa_vectori_examene.py` (doar vectorii, nu crate-ul), iar crate-ul neschimbat dă tot identic. Toate sunt SIMULARE pe procesor.
+
+## Runda a patra — `construieste.py` în Rust (`desface_examene/`), scrisă 2026-12-23 20:40, înaintea probelor de mai jos
+- **Notă de cinste:** proba de aur la raționament (sumele din `MANIFEST.json`) a rulat la 20:38, *înainte* de rândurile
+  acestea; a ieșit identică din prima. Predicțiile de mai jos sunt pentru ce n-a rulat încă.
+- Proba de aur (fișierele adevărate din `examene/<examen>/EXAMEN/`, sumele din `MANIFEST.json` → `desfacute`):
+  planificare — cred că iese identic din prima sau după o reparație mică (simulatorul cu blocuri e partea cu cele mai multe
+  reguli); C1 din context — cred că **nu** iese din prima: amestecarea `random.Random` (semănarea + `shuffle`) e cel mai
+  ușor de greșit, aștept 1–2 reparații; cod (`itemi_cod.jsonl` + `generare_cod.jsonl`) — identic din prima.
+- Vectorii (≥ 200 de examene mici făcute de un program, cu diacritice, spații și cifre Unicode, ghilimele și semne de control,
+  mutanți pe caractere de mai mulți octeți, refuzuri): cred că 95–100 % identice la prima rulare; ce pică va fi la margini
+  (indici negativi în Python, `\s`/`\d` Unicode, `repr` în mesajele de refuz).
+- C2/C3 (fără parquet, pe texte de probă): cred că ies identice după cel mult o reparație (`\b` și căutarea înapoi la
+  numele reapărute).
