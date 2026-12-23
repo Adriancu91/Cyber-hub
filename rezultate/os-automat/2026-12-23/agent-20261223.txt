@@ -419,3 +419,32 @@ Jurnalul nu conține cifre de viteză, pierderi sau temperatură.
 - **De observat:** Ultimul rand din jurnal e taiat, asa ca nu se vad toate optiunile testului. Mai devreme, la 7 secunde, jurnalul spunea ca lista automata s-a terminat, dar acum lista apare din nou in lucru.
   abatere: [   9.860] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)
 
+2026-12-23 21:56 tura 6
+**Acum ruleaza:** lista automata, pasul 3 din 6, un test pe placa video planificat la 170.000 de pasi. Calculatorul e pornit de aproximativ 12,5 minute.
+
+**Placa video:** temperatura 65 °C, incarcare 99%, consum aproximativ 261 W din limita de 290 W. Placa merge la viteza maxima (nucleu 1950 MHz, memorie 9501 MHz) si nu se incetineste din cauza caldurii.
+
+**Memoria calculatorului:** sunt folositi aproximativ 5,2 GB, iar liberi aproximativ 122 GB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** in jurnal nu apare nicio eroare si niciun avertisment. Randurile noi nu arata insa progresul testului (pasul curent, viteza, pierderea), asa ca nu pot spune cat a avansat.
+
+2026-12-23 22:07 tura 11
+**Acum ruleaza** lista automata, testul 3 din 6 (test pe placa video, 170.000 pasi planificati). Calculatorul e pornit de circa 23 de minute.
+
+**Pasi, viteza, pierderi:** jurnalul nou nu arata inca aceste cifre, doar scrieri de rutina catre placa video.
+
+**Placa video:** 65,7 °C, lucreaza la 99% si memoria ei la 63%. Consuma circa 260 W din limita de 290 W, la viteza maxima (1950 MHz nucleul, 9501 MHz memoria) si fara incetinire din cauza caldurii.
+
+**Memoria calculatorului:** circa 5,2 GB folositi, circa 122 GB liberi. Reteaua e conectata (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Toate valorile placii s-au citit fara probleme.
+
+2026-12-23 22:17 tura 16
+**Ce ruleaza:** lista automata e la testul 3 din 6 pe placa video (test de 170000 de pasi). Calculatorul e pornit de aproximativ 34 de minute. Nu ruleaza nicio alta lucrare.
+
+**Placa video:** 65,5 °C, ceas 1950 MHz (memorie 9501 MHz), la performanta maxima. Incarcarea e 67 la nucleu si 44 la memorie (valori brute). Consuma 260 W din limita de 290 W.
+
+**Memoria calculatorului:** sunt folositi 5,2 GiB, iar liberi raman aproximativ 122 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nu apar erori sau avertismente, iar placa nu incetineste din cauza caldurii. Randurile noi nu contin inca pasi, viteza sau pierderi, asa ca nu se poate spune cat a avansat testul.
+
