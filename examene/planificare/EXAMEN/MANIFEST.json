@@ -1,0 +1,93 @@
+{
+ "nume": "PLAN-1 (planificare: PL1 pașii rețetelor Wikibooks, PL2 lumea cu blocuri din PlanBench)",
+ "scris": "2026-12-23",
+ "de": "agentul examene (pasul 4 din examene/COADA.md)",
+ "samanta": 20261223,
+ "fisiere": {
+  "pl1_retete.jsonl": {
+   "sha256": "e7ea63a7dd69265ebafd1df95f56f8fef65dde6615d06cfe05b3573ce621ca90",
+   "octeti": 643440
+  },
+  "pl2_blocuri.jsonl": {
+   "sha256": "313ddeea65dedc2b52f8f3cc40446e2e1c14285ab31a394dc580d37fdab09b0a",
+   "octeti": 893536
+  },
+  "PROVENIENTA.json": {
+   "sha256": "c77ee830f1f3ab7415673ba58236908939b0012ddef433dfd85b671821959f9d",
+   "octeti": 2136
+  },
+  "README.md": {
+   "sha256": "b428d942d5ee7530b8a2e77e79501929e7355eece33066a7abca147a980b6404",
+   "octeti": 4249
+  },
+  "LICENTE.md": {
+   "sha256": "8be80d32af2999c0d8306a26bd55d02d95410ca5c795a96f18414200be1ef7a2",
+   "octeti": 2147
+  }
+ },
+ "programe": {
+  "../program/comun.py": {
+   "sha256": "f9916c9f313823729145ab44fc37a241d17c0054859fe7bf3857064aaabf4e03",
+   "octeti": 13744
+  },
+  "../program/aduna.py": {
+   "sha256": "5068e7b13ac25f296461e051087c82d42ae1461b9a933e1ad93c15427fb80eb5",
+   "octeti": 10076
+  },
+  "../program/construieste.py": {
+   "sha256": "9623ec758601a832a1b57282e4942ebcc03cbd8fc742cfde2194da52fa1c88d3",
+   "octeti": 5679
+  },
+  "../program/noteaza.py": {
+   "sha256": "05638a42553d48ce5d328e9d75c8d98c3026b81c6c2bbd66a116df76c65052bd",
+   "octeti": 6370
+  },
+  "../program/scurgeri.py": {
+   "sha256": "485042c959e735ec59a33c922237630e5d8e848cfc94768a64bc2d70ca9588e8",
+   "octeti": 7093
+  },
+  "../program/aduna_surse.py": {
+   "sha256": "8057f6157834cd36b975695f30c4fbd1cba79e578afa4f8bf27258f147234d16",
+   "octeti": 3349
+  },
+  "../program/sume.py": {
+   "sha256": "646a4c16362e342c9f38685517a5c1928eaa8a42c8978e40f5e9711c07bb12a7",
+   "octeti": 4359
+  },
+  "../program/test_planificare.py": {
+   "sha256": "b9e6c2ccb906eccd2d905c96ed9e511421dad325b969d4392390db77e2356d4b",
+   "octeti": 7057
+  }
+ },
+ "desfacute": {
+  "itemi_plan.jsonl": {
+   "sha256": "321622e926f5139e08260fc4132c1fcb3df124d7cee7ac8206e25fdf84c411a0",
+   "octeti": 20882629,
+   "randuri": 24602
+  }
+ },
+ "regula": {
+  "alegere": "varianta cu cei mai puțini biți pe octet (acc_norm) sau în total (acc_brut); la egalitate creditul = partea corectă dintre variantele la egalitate",
+  "principala": {
+   "PL1-urmator": "acc_norm",
+   "PL1-ordine": "acc_brut",
+   "PL1-pasi": "bpb_pasi",
+   "PL2-drum": "acc_norm",
+   "PL2-start": "acc_norm"
+  },
+  "PL1_retete": "500 rețete curate din copia Wikibooks din 1 mai 2022 (revizii dinainte de 2022-11-30), alese după SHA-256(sămânță|titlu); doar rețete ale căror pași nu se repetă în altă rețetă",
+  "PL1_urmator": "pasul K al omului + până la 3 pași de mai încolo din aceeași rețetă",
+  "PL1_ordine": "ordinea omului + până la 3 ordini cu doi pași vecini inversați",
+  "PL2_actiune": "acțiunile posibile acum (simulatorul, domeniul PDDL PlanBench cu 4 acțiuni); corecte = cele după care distanța cea mai scurtă până la țintă scade cu 1; drumul din prompt = la fiecare pas prima acțiune corectă în ordinea fixă; doar deciziile cu măcar o variantă corectă și una greșită"
+ },
+ "format_prompt": {
+  "PL1": "{titlu}\\n\\nIngredients\\n* …\\n\\nProcedure\\n1. …\\nK. ",
+  "PL2": "[STATEMENT]\\n{enunț PlanBench}\\n\\nMy plan is as follows:\\n\\n[PLAN]\\n{pașii}"
+ },
+ "regula_taiere": "dacă promptul + răspunsul nu încap în context, se taie din STÂNGA promptului",
+ "nu_intra_in_antrenare": [
+  "paginile Wikibooks Cookbook din pl1_retete.jsonl (orice revizie)",
+  "PlanBench: tot dosarul plan-bench/ (prompts, instances, responses, results) și orice text Blocksworld din alt set (IPC, PDDL)"
+ ],
+ "note": "Niciun text scris de un model: itemi din surse publice scrise de oameni (vezi README.md); acțiunile corecte la PL2 le spune simulatorul, determinist."
+}

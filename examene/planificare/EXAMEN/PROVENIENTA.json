@@ -1,0 +1,34 @@
+{
+ "planbench_bw": {
+  "autor": "Valmeekam, Marquez, Olmo, Sreedharan, Kambhampati, „PlanBench” (NeurIPS 2023); stările din generatorul bwstates (Slaney și Thiébaux)",
+  "data_accesarii": "2026-12-23",
+  "licenta": "MIT (Copyright (c) 2024 Valmeekam Karthik; textul în EXAMEN/LICENTE.md)",
+  "octeti": 1409326,
+  "sha256": "8dd4ce10bf082b580720a91001ae77b4cdc611e79122760fa6673186b28a3e21",
+  "url": "https://raw.githubusercontent.com/karthikv792/LLMs-Planning/fc638a1aff7df3fe7a1a1d289fa2c04cc24dc284/plan-bench/prompts/blocksworld/task_1_plan_generation.json"
+ },
+ "planbench_config": {
+  "autor": "autorii PlanBench (șabloanele propozițiilor: acțiunile și faptele)",
+  "data_accesarii": "2026-12-23",
+  "licenta": "MIT (la fel)",
+  "octeti": 3967,
+  "sha256": "9ac6efafe7be5088b63e62be2d57ad722bc5d36c41af6bbffd8785468d97525e",
+  "url": "https://raw.githubusercontent.com/karthikv792/LLMs-Planning/fc638a1aff7df3fe7a1a1d289fa2c04cc24dc284/plan-bench/configs/blocksworld.yaml"
+ },
+ "planbench_licenta": {
+  "autor": "Valmeekam Karthik",
+  "data_accesarii": "2026-12-23",
+  "licenta": "MIT (textul licenței însuși)",
+  "octeti": 1074,
+  "sha256": "8ceb8602ab71baf5ef0fc42184aabf51104496b2f2bfb874aed6ca41473f4cfa",
+  "url": "https://raw.githubusercontent.com/karthikv792/LLMs-Planning/fc638a1aff7df3fe7a1a1d289fa2c04cc24dc284/LICENSE"
+ },
+ "wikibooks_2022": {
+  "autor": "Contribuitorii Wikibooks, cartea „Cookbook” (copia Wikimedia din 1 mai 2022, păstrată de Internet Archive; md5 d7bae272… și sha1 27a03a26… = cele publicate de Wikimedia)",
+  "data_accesarii": "2026-12-23",
+  "licenta": "CC BY-SA 3.0 + GFDL (fișa copiei la Internet Archive: „Attribution-Share Alike 3.0”); azi Wikimedia publică textul sub CC BY-SA 4.0 + GFDL (dumps.wikimedia.org/legal.html, citit 23 dec 2026). Atribuirea: autorii paginii, istoria pe en.wikibooks.org; schimbările noastre: doar scos marcajul wiki",
+  "octeti": 182901765,
+  "sha256": "e223099d81463fe1d7efc954dc4d2088097ff5d45f0130f1da5b75c6aaca9fab",
+  "url": "https://archive.org/download/enwikibooks-20220501/enwikibooks-20220501-pages-articles.xml.bz2"
+ }
+}
