@@ -38,3 +38,16 @@ D8-lr = 8 × 256 cu lr 5e-4.
 L8-s1 dus până la 3.000 de pași (aceeași rețetă, în două bucăți de 1.500, cu stare salvată): cred că L8 trece sub S4 între pașii
 2.000 și 3.000 și ajunge la 3.000 la **1,975–2,000** (S4: 2,0062). Șansa să fie sub S4 la 3.000: ~60 %. Asta n-ar schimba paza scrisă;
 ar spune doar dacă modelul mare e mai bun „mai târziu”.
+
+## Verificarea de după — ce a ieșit (2026-12-23 21:45; `rezultate/sim5/paza/L8-s1-3000.json`)
+| pas | 1.500 | 1.800 | 2.100 | 2.400 | 2.700 | 3.000 |
+|---|---|---|---|---|---|---|
+| S4-s1 (4 × 256) | 2,1684 | 2,1197 | 2,0819 | 2,0529 | 2,0267 | 2,0062 |
+| L8-s1 (8 × 256) | 2,1945 | 2,1405 | 2,0942 | 2,0541 | 2,0316 | **1,9989** |
+- Modelul mare trece sub cel mic **abia între pașii 2.700 și 3.000** (la 3.000: −0,0073). Predicția (1,975–2,000, trecere între 2.000 și
+  3.000) a fost corectă. Deci modelul mare învață cum trebuie, doar mai încet la început; la bugetul fișei (L8 = 1.675 de pași) e încă în
+  partea lentă.
+- Ce înseamnă pentru SIM-5 (**probabil**, nemăsurat): comparația dintre felurile de mărire (Gs, Gsr, Gz între ele) nu e atinsă de asta;
+  comparația cu L8 la 1.675 de pași măsoară tocmai pornirea lentă a modelului mare (ce vrea mărirea să ocolească), deci un câștig al
+  mărite­lor față de L8 ar putea fi mai mare decât la un buget mai lung.
+- Aștept centrul să hotărască: (1) rulez Gs, Gsr, Gz la bugetul fișei, cu paza notată ca picată; sau (2) alt buget, scris dinainte.
