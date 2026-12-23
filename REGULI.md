@@ -13,6 +13,7 @@ Acest repo e centrul comun al proiectelor lui Adrian. Adrian e român și nu pro
 | `laborator-tuf` | laboratorul de pe laptopul TUF: bancul de teste, navigatorul, uneltele | laptopul TUF (Ubuntu) |
 | `navigator` | agentul Navigator: motorul JavaScript propriu al navigatorului (C-199) | cloud, fără placă; codul în hub, `navigator/js/` |
 | `examene` | agentul Examene și date: examenele și sursele de date pentru etapele următoare ale lui Kronos (C-209) | cloud, fără placă; totul în hub, `examene/` |
+| `suita-os` | agentul Suita → OS: formatele, lista de funcții și cerințele paginii web a suitei, pentru OS și Navigator (C-209) | cloud; citește depozitul suitei, scrie doar în hub, `suita-os/` |
 | `suita-office` | suita office — **în afara hub-ului** (se conduce din chatul ei) | ThinkPad |
 
 **Centrul de comandă** = chatul în care Adrian vorbește despre toate proiectele. Coordonatorul automat nu mai există.
@@ -51,6 +52,8 @@ O regulă stă scrisă într-un singur loc. Când o decizie o schimbă, centrul 
 | `live/kronos.json` (ramura `kronos/live`) | starea vie a antrenării | executantul Kronos | — |
 | `examene/CLAUDE.md`, `examene/COADA.md` | regulile și coada agentului Examene | centrul | — |
 | `examene/` (restul) | examenele, sursele și programele agentului | agentul `examene` | fișier ≤ 1 MB |
+| `suita-os/CLAUDE.md`, `suita-os/COADA.md` | regulile și coada agentului Suita → OS | centrul | — |
+| `suita-os/` (restul) | descrierile, listele și fișierele de probă | agentul `suita-os` | fișier ≤ 1 MB |
 | `idei/` | un fișier nou pe idee | oricine propune; doar Adrian aprobă | — |
 | `arhiva/`, `rezumate/`, `prezentari/`, `studiu/`, `sedinta/` | istorie | nu se mai scrie; nu se citește la pornire | — |
 

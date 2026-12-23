@@ -37,7 +37,7 @@ Adus la zi: **22 dec 2026** (curățenia centrului; înainte: 8 dec). Data din p
 20. Cheile, tokenurile, parolele și adresele releului nu ajung niciodată în repo sau în hub; `push --force` e interzis (23 oct). Cheile de pe stick stau și pe Kingston (19 dec).
 
 **Lucrul**
-21. O singură sesiune pe proiect, cu semnul `in-lucru` (21 nov 08:01). Orarul: OS la 2 ore, Cyber-GPU la 2 ore (22 dec; înainte 3), Examene la 4 ore (22 dec), Kronos neschimbat.
+21. O singură sesiune pe proiect, cu semnul `in-lucru` (21 nov 08:01). Orarul (23 dec): OS din oră în oră, Cyber-GPU la 2 ore, Navigator la 3 ore, Examene la 2 ore, Suita → OS la 4 ore, Kronos neschimbat; dacă bancul de pe TUF face coadă, OS revine la 2 ore.
 22. **Adrian scrie doar centrului; ordinele către sesiuni merg doar prin centru și prin hub** (9 dec 15:16; 22 dec 18:05). Mesajele către Adrian: doar între 07:00 și 23:00 (30 nov), doar la câștig, problemă sau întrebare.
 23. „Fără raft”: aplicații proprii, de la zero (5 dec 07:57). Bibliotecile din `office/vendor/` sunt permise cu licența notată (SG-12, 8 dec).
 24. Suita office nu se dirijează prin hub (20 oct 19:50) și nu se vinde încă (3 nov 13:39). Din COS și K.G.B. intră în OS doar ce e curat; nimic din Suran (5 dec 20:49).
