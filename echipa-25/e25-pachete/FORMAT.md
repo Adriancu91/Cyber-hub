@@ -378,3 +378,39 @@ BLAKE2b (`blake2b`, RFC 7693).
 - Crate: `harta::construieste(&Intrare)` → (JSON-ul hărții, `toate_ok`), `harta::scrie` (`indent=1`); `secunde` (ora
   rulării) îl adaugă doar `main`. Căile din JSON sunt cele implicite ale unealtei (`BUCATI`, `AMESTEC_TXT`, `INFO`, `TOKENIZER`).
 - **Proba de aur** (`tests/harta.rs`, `tests/aur/proba_aur_7.py`, numpy 2.5.2): identic la octet pe cele 5 cazuri.
+
+## 22. Expresiile regulate ale lanțului de conversație (runda a cincea, înaintea verigilor C2–C3; din documentația `re` și măsurat)
+**De ce:** `conversatie_chat.py` și cele 6 unelte pe care le importă (`conversatie_wikipedia`, `conversatie_text`,
+`conversatie_tipuri`, `romana_raspunsuri`, `genereaza_conversatie`, `ortografie_ro`; plus `module/model_conversatie`)
+scot faptele din Wikipedia aproape numai cu `re`. Inventarul (`proba/inventar_re.py`, Kronos commit `8414767`, fișierele
+neschimbate de la `dbe6d26`; ieșirea în `inventar_re.json`): 139 de tipare scrise întregi în apeluri, 100 compilate la
+nivel de modul, 45 construite din bucăți (44 rezolvate; rămâne `regula_sablonului` din `romana_raspunsuri.py:810`,
+făcut din `re.escape` pe un șablon, folosit la S76c, nu în C2) → **176 de tipare diferite**. Steagurile: fără (166),
+`I` (7), `S` (1), `M` (1), `I|M` (1). Apelurile: `search` (~120), `compile` (112), `sub` (22), `findall` (20),
+`finditer` (8), `match` (9), `fullmatch` (5), `split` (prin tipar, câteva).
+**Piesele folosite** (după analizorul lui Python): litere, `.`, clase cu intervale / negare / `\d \s \w \S \D`, `^ $ \b`,
+alternări, grupuri cu captură (și cu nume, `(?P<x>…)`), repetări lacome (`MAX_REPEAT`) și leneșe (`MIN_REPEAT`),
+privirile înainte și înapoi, pozitive și negative. **Nu apar:** trimiteri înapoi, grupuri atomice, repetări posesive,
+`(?(1)…)`, steagurile `X` / `A`.
+
+**Motorul `pachet_kronos::rex`** (scris de noi; `Regex::nou(tipar, steaguri)`; indicii în caractere, ca Python):
+- întoarcere (backtracking) cu stivă proprie, ordinea variantelor ca în `_sre`: stânga întâi, lacom = mai mult întâi;
+- `\w` = `isalnum() or "_"`, `\d` = `isdecimal()`, `\s` = `isspace()` (tabelele Unicode 15.0 din runda 1);
+- `$` = la capăt sau înaintea unui `\n` final; cu `M`, înaintea oricărui `\n`; `^` cu `M`, după `\n`; `.` fără `S` nu ia `\n`;
+- `\b`, `\B` sunt false pe textul gol (ca `_sre`);
+- `I`: litera mică simplă a caracterului (U+0130 → `i`) se compară cu a tiparului, plus cele 50 de excepții ale lui
+  Python (`ı`/`i`, `ſ`/`s`, `σ`/`ς`, …; `proba/tabel_rex.py`); clasele trec la litere mici ca la `_compile_charset`;
+- o repetare al cărei corp poate fi gol: o trecere goală e primită, dar după ea repetarea se oprește (ca `MAX_UNTIL` /
+  `MIN_UNTIL`); prima variantă (trecerea goală respinsă) dădea alte grupuri pe `(a*)*b`, `(\s*)+$`;
+- `finditer`, `sub`, `split`: după o potrivire goală, următoarea care începe în același loc nu are voie să fie goală
+  („must_advance”, Python 3.7+);
+- șablonul lui `sub`: `\1`–`\99`, `\g<n>`, `\g<nume>`, `\n \t \r \\`; un grup absent dă "";
+- refuză (eroare) ce nu e în subset: trimiteri înapoi, `(?>…)`, `*+`, steaguri globale care nu sunt la început,
+  privire înapoi de lățime variabilă.
+**Proba** (`tests/rex.rs`, date din `proba/valori_rex.py`, Python 3.12.3, doar biblioteca standard): cele 176 de tipare
++ 40 de tipare de stres scrise de noi, pe 835 de texte (articolele Wikipedia din `tests/aur/curatare/wikipedia_ro`,
+primul lor paragraf, propozițiile, paragraful cu `\n` la capăt și cu litere mari, plus 47 de texte rare): pentru
+fiecare pereche, toate potrivirile `finditer` cu toate grupurile, `match`, `fullmatch`, `sub` (`[\g<0>]` și `<\1>`),
+`split` → o sumă SHA-256 pe tipar. **216 / 216 identice.** 127 din cele 176 de tipare reale au potriviri în texte.
+Stricările de probă: 8 stricări ale motorului, toate pică după întărirea probei (§ PREDICTIE.md, runda a cincea).
+**Neportat încă:** C2 însuși (faptele, șabloanele, `Random(1126)`); urmează pe acest motor.

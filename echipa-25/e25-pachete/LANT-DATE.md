@@ -120,3 +120,15 @@ cel mult 6.000 de octeți) și 8 rânduri de cod instruct scrise de noi. Rezulta
   doar din ordinea `set`-ului; cu frecvențe întregi, niciunul. Pentru un tokenizer nou reproductibil, Kronos ar putea
   (a) parcurge `sorted(unde.pop(pereche, set()))`, sau (b) rotunji frecvențele la întregi înainte de învățare. Vreți una
   dintre ele? Tokenizerul W2 existent nu e atins (e un fișier fix).
+
+## 6. Runda a cincea: expresiile regulate (pregătirea pentru C2–C3)
+Inventarul tiparelor `re` din C1–C3 e în `inventar_re.json` (făcut de `proba/inventar_re.py`, Kronos `8414767`): 176 de
+tipare diferite, subsetul de limbaj și steagurile în FORMAT.md §22. Motorul `pachet_kronos::rex` le dă pe toate exact
+ca `re` din Python 3.12.3 (216 / 216 sume identice, cu tiparele de stres). Ce mai cere C2, din citirea codului
+(„citit”, nu „sigur”): `intrebari_din_text` (`conversatie_text.py`), `extrage` + `GENERATOR` (`conversatie_tipuri.py`),
+`substantiv`, `scurtata`, `valoare_cheie`, `norm`, `contine` (`romana_raspunsuri.py`), `bucati`, `normalizat`
+(`genereaza_conversatie.py`), `intrebarea` (`module/model_conversatie.py`), `Random(1126)` (`shuffle`, `choice`: deja în
+`pyrandom`), JSON-ul scris cu `ensure_ascii=False` (deja în `pyjson`). Intrarea lui C2 e `lucru/conversatie_chat/candidati.jsonl`
+(nu e în Git; se face din toată Wikipedia, pasul `candidati`, care mai cere `lucru/romana_raspunsuri_r2/antrenare.jsonl`,
+nici el în Git) + `docs/conversatie/chat_deoparte_titluri.json` și `examen_chat.json` (în Git). Proba de aur a lui C2 se
+poate face pe candidați scriși de noi în forma lui `candidati.jsonl` (sau pe candidații scoși din cele 127 de articole).

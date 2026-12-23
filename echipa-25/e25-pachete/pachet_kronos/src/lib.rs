@@ -34,6 +34,7 @@ pub mod numere;
 pub mod pyjson;
 pub mod pyrandom;
 pub mod reteta;
+pub mod rex;
 pub mod s219;
 pub mod sha1;
 pub mod sha256;

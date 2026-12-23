@@ -1,0 +1,3734 @@
+{
+ "python": "3.12.3",
+ "fisiere": [
+  "unelte/conversatie_wikipedia.py",
+  "unelte/conversatie_text.py",
+  "unelte/conversatie_tipuri.py",
+  "unelte/romana_raspunsuri.py",
+  "unelte/genereaza_conversatie.py",
+  "unelte/ortografie_ro.py",
+  "unelte/conversatie_chat.py",
+  "module/model_conversatie.py"
+ ],
+ "tipare_scrise": 139,
+ "tipare_dinamice": 45,
+ "apeluri": {
+  "<compilat>.findall": 13,
+  "<compilat>.finditer": 7,
+  "<compilat>.fullmatch": 2,
+  "<compilat>.match": 4,
+  "<compilat>.search": 81,
+  "<compilat>.split": 80,
+  "<compilat>.sub": 7,
+  "re.compile": 112,
+  "re.escape": 1,
+  "re.findall": 7,
+  "re.finditer": 1,
+  "re.fullmatch": 3,
+  "re.match": 5,
+  "re.search": 40,
+  "re.split": 1,
+  "re.sub": 15
+ },
+ "steaguri": {
+  "0": 131,
+  "re.IGNORECASE": 5,
+  "re.MULTILINE": 1,
+  "re.IGNORECASE|re.MULTILINE": 1,
+  "re.DOTALL": 1
+ },
+ "piese": {
+  "ANY": 12,
+  "ASSERT:inainte": 5,
+  "ASSERT:inapoi": 4,
+  "ASSERT_NOT:inainte": 1,
+  "ASSERT_NOT:inapoi": 1,
+  "AT:AT_BEGINNING": 16,
+  "AT:AT_BOUNDARY": 69,
+  "AT:AT_END": 17,
+  "BRANCH": 90,
+  "IN:CATEGORY:CATEGORY_DIGIT": 22,
+  "IN:CATEGORY:CATEGORY_NOT_DIGIT": 1,
+  "IN:CATEGORY:CATEGORY_NOT_SPACE": 3,
+  "IN:CATEGORY:CATEGORY_SPACE": 27,
+  "IN:CATEGORY:CATEGORY_WORD": 14,
+  "IN:LITERAL": 58,
+  "IN:NEGATE": 14,
+  "IN:RANGE": 28,
+  "LITERAL": 117,
+  "MAX_REPEAT": 83,
+  "MIN_REPEAT": 6,
+  "NOT_LITERAL": 6,
+  "SUBPATTERN:captura": 53
+ },
+ "tipare": [
+  {
+   "loc": "unelte/conversatie_wikipedia.py:101",
+   "functie": "compile",
+   "tipar": "\\([^()]*?\\b(?:n\\.|d\\.)\\s*(?:\\d|[a-zăâîșț]+\\s+\\d)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:102",
+   "functie": "compile",
+   "tipar": "[^(]{1,80}\\(\\s*(?:\\d{1,2}\\s+\\w+\\s+)?\\d{3,4}\\s*[–-]\\s*(?:\\d{1,2}\\s+\\w+\\s+)?\\d{3,4}[^)]*\\)\\s*(?:este|a fost)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "NOT_LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:104",
+   "functie": "compile",
+   "tipar": "\\b(?:născut|născută|decedat|decedată)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:111",
+   "functie": "compile",
+   "tipar": "\\b(douăzeci|treizeci|patruzeci|cincizeci|șaizeci|șaptezeci|optzeci|nouăzeci|sute|sută|mii|mie|milioane|milion|miliarde|miliard)\\s+([a-zăâîșț]+)\\b",
+   "steaguri": 2,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 2
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:116",
+   "functie": "compile",
+   "tipar": "\\bcel de-al \\S+ [a-zăâîșț]+ a (?:celei|celui|unei|unui|lui)\\b|\\bcea de-a \\S+ [a-zăâîșț]+ al (?:celei|celui|unei|unui|lui)\\b|\\b[a-zăâîșț]+ul a (?:celei|celui|unei|unui)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_NOT_SPACE",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:160",
+   "functie": "compile",
+   "tipar": "[a-zăâîșț][A-ZĂÂÎȘȚ]",
+   "steaguri": 0,
+   "piese": [
+    "IN:LITERAL",
+    "IN:RANGE"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:161",
+   "functie": "compile",
+   "tipar": "(?i)\\b(de|din|la|cu|în|pe|lui|al|ale|ai|după|pentru|prin|către|despre|între|și|sau|ca|decât|iar)\\s*[.,;:!?)]",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 2
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:163",
+   "functie": "compile",
+   "tipar": "\\b(de|din|la|cu|în|pe|după|pentru|prin|către|despre|între)\\s+(și|sau|iar)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:164",
+   "functie": "compile",
+   "tipar": "\\(\\s*\\)|„\\s*”|\\\"\\s*\\\"|«\\s*»",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:165",
+   "functie": "compile",
+   "tipar": "\\ba lui\\s*[.,;:]",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:166",
+   "functie": "compile",
+   "tipar": "\\b(este|sunt|era|erau|fost|fi|fie|are|au|avea|aveau|a|s-a|s-au|se|și-a|și-au|poate|pot|putea|devine|face|fac|\\w+ează|\\w+ește|\\w+esc|\\w+ază|\\w+at|\\w+ată|\\w+ați|\\w+ate|\\w+it|\\w+ită|\\w+iți|\\w+ite|\\w+ut|\\w+ută|\\w+uți|\\w+ute|\\w+ât|\\w+ește)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:204",
+   "functie": "compile",
+   "tipar": "(?i)\\b(circa de|aproximativ de|peste de|cu din|de de|la de|în de|din de|cu de|populație de locuitori|la,|are locuitori|avea locuitori|cu locuitori|cu sediul,|— sau —|—\\s*—|de din|de în|de la,|de pe,)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 2
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:205",
+   "functie": "compile",
+   "tipar": "^(?P<x>[A-ZĂÂÎȘȚ][^,;:]{1,60}?) (?P<verb>este|sunt|a fost|au fost) (?P<rest>\\S.*)$",
+   "steaguri": 16,
+   "piese": [
+    "ANY",
+    "AT:AT_BEGINNING",
+    "AT:AT_END",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_NOT_SPACE",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 16
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:206",
+   "functie": "compile",
+   "tipar": "(?<=[.!?])\\s+(?=[A-ZĂÂÎȘȚ„])",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT:inainte",
+    "ASSERT:inapoi",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:207",
+   "functie": "compile",
+   "tipar": "\\s*\\(([^()]*)\\)",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:208",
+   "functie": "compile",
+   "tipar": "(?:\\b[A-ZĂÂÎȘȚa-z]\\.|\\b(?:n|d|sec|etc|cca|aprox|nr|lb|î\\.Hr|d\\.Hr)\\.)$",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "AT:AT_END",
+    "BRANCH",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:148",
+   "functie": "finditer",
+   "tipar": "(?<![\\d.,–-])\\b(\\d+)\\s+([a-zăâîșț]+)\\b",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT_NOT:inapoi",
+    "AT:AT_BOUNDARY",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:193",
+   "functie": "findall",
+   "tipar": "\\b[a-zăâîșț]+\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:179",
+   "functie": "search",
+   "tipar": ":\\s*[.;]",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:216",
+   "functie": "search",
+   "tipar": "\\([^()]*\\(",
+   "steaguri": 0,
+   "piese": [
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:136",
+   "functie": "match",
+   "tipar": "^\\S+(?: \\S+){0,2} (?:și|sau) ",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BEGINNING",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_NOT_SPACE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:221",
+   "functie": "sub",
+   "tipar": "\\s+([,.;:])",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:285",
+   "functie": "search",
+   "tipar": "\\b(din|în|situat|situată)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:130",
+   "functie": "search",
+   "tipar": " (?:și|sau) ",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:221",
+   "functie": "sub",
+   "tipar": "\\s{2,}",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_wikipedia.py:254",
+   "functie": "match",
+   "tipar": "[^(]{1,80}\\((?:n\\.|născut|născută|\\d{3,4}\\s*[–-]\\s*\\d{3,4})[^)]*\\)\\s*(este|a fost)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "NOT_LITERAL",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:74",
+   "functie": "compile",
+   "tipar": "\\b(\\d{1,3}(?:\\.\\d{3})*|\\d+) (?:de )?locuitori\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:75",
+   "functie": "compile",
+   "tipar": "\\s*\\([^()]*\\)",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:77",
+   "functie": "compile",
+   "tipar": "\\s*\\((?:[^()]*\\bîn\\s*,[^()]*|[^()]*\\s)\\)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:78",
+   "functie": "compile",
+   "tipar": "[^\\x00-ɏ„”“–—’‘…²³°•·×]",
+   "steaguri": 0,
+   "piese": [
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "IN:RANGE"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:82",
+   "functie": "compile",
+   "tipar": "\\bsuprafață (?:totală )?de (?:aproximativ )?(\\d[\\d.,]* (?:km²|ha))",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:296",
+   "functie": "compile",
+   "tipar": "\\bțar[aăi]|\\btrup[aăe]|\\bformați|\\bclub|\\bechip|\\bevolue|\\bjoac[ăa]\\b|s-a născut|\\bnaștere|științific|\\bzeu|dedicat|\\bfirm[aăe]|\\blansat|\\bprodus|\\bmedali|\\bprofesor|\\breședinț|\\bmar(?:e|ea)\\b|scufund|\\blocuri\\b|\\bmembri|\\bmeseri|\\bocupați",
+   "steaguri": 2,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:LITERAL",
+    "LITERAL"
+   ],
+   "steaguri_efective": 2
+  },
+  {
+   "loc": "unelte/conversatie_text.py:303",
+   "functie": "compile",
+   "tipar": "\\b(?:este|e) (?:un |o )?(?:râu|fluviu|pârâu|curs de apă|afluent)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:306",
+   "functie": "compile",
+   "tipar": "\\b(?:are|având|cu|în) (?:o )?lungime(?:a)? (?:totală )?de (?:aproximativ |circa )?(\\d[\\d.,]* km)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:307",
+   "functie": "compile",
+   "tipar": "\\bfamilia ([A-Z][a-z]+(?:idae|aceae|inae))\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:308",
+   "functie": "compile",
+   "tipar": "\\bdin genul ([A-Z][a-z]+)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:311",
+   "functie": "compile",
+   "tipar": "\\b(?:este|sunt|e) (?:o |un |singura |unica )?(?:specie|gen)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:396",
+   "functie": "fullmatch",
+   "tipar": "[A-ZĂÂÎȘȚ][a-zăâîșț]+(?:ia|ea|ua|ca|ga|ta|ra|na|la|sa|da|za|ța|șa)",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:398",
+   "functie": "fullmatch",
+   "tipar": "[A-ZĂÂÎȘȚ][a-zăâîșț]+(?:ul|le)",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:365",
+   "functie": "search",
+   "tipar": "\\b(?:este|e) (?:o |singura |unica )?specie\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:417",
+   "functie": "search",
+   "tipar": "\\b(?:este|e) (?:o |singura |unica )?specie\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:430",
+   "functie": "search",
+   "tipar": "\\b(sat|oraș|comună|localitate)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:433",
+   "functie": "search",
+   "tipar": "Republica Moldova|Ucraina",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:433",
+   "functie": "search",
+   "tipar": "\\b(sat|oraș|comună|localitate|așezare)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:415",
+   "functie": "search",
+   "tipar": "afluen|se varsă|vărsându|vărsare|tributar|confluen|se unește|formează|braț|curge (?:spre|în)",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:418",
+   "functie": "search",
+   "tipar": "\\w(?:idae|aceae|inae)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:430",
+   "functie": "search",
+   "tipar": "râu|fluvi|\\bmal|pârâ|dunăr|prut|nistru|lac|vale|apa|curs",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:438",
+   "functie": "search",
+   "tipar": "\\d|\\b(?:în|la|din) (?:în|la|din|,|\\.)|\\b[IVX]{2,}\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:438",
+   "functie": "search",
+   "tipar": "secol|sec\\.|mileni|epoc|perioad|domni|antic|mediev|î\\.\\s?hr",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:441",
+   "functie": "search",
+   "tipar": "\\b(fondat|fondată|înființat|înființată)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:443",
+   "functie": "search",
+   "tipar": "\\ba fost (construit|construită)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:611",
+   "functie": "search",
+   "tipar": "\\b(murit|decedat|decedată|d\\.)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:614",
+   "functie": "search",
+   "tipar": "\\b(fiul|fiica|tatăl|mama|părinț|soți|soția|soțul|căsător)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:624",
+   "functie": "search",
+   "tipar": "\\bfilm\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:626",
+   "functie": "search",
+   "tipar": "\\b(fondat|înființat|creat|fondator|inventat|construit|scris|realizat|dezvoltat)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:165",
+   "functie": "match",
+   "tipar": "([\\d.]+) ((?:de )?locuitori)",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:425",
+   "functie": "search",
+   "tipar": "\\b[A-Z]{2,}\\b|[A-Z]\\.[A-Z]",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:425",
+   "functie": "search",
+   "tipar": "partid|pe listele|din partea|ales|liberal|democrat|comunist|țărănist|socialist|legionar|naționalist|conservator|membr",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:466",
+   "functie": "findall",
+   "tipar": "[\\w'’]+",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_text.py:619",
+   "functie": "search",
+   "tipar": "\\d m\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:71",
+   "functie": "compile",
+   "tipar": "\\b(?:comun|oraș|sat|localitat|munte|munți|râu|lac|insul|parc|pod|palat|catedral|biseric|mănăstir|castel|muze|stadion|aeroport|peșter|cetat|templ|monument|clădir|regiun|provinci|district|comitat|departament|universitat|școal|liceu|club|cartier|zon|rezervați|port|gar[aă]|piaț|strad|bulevard|cascad|vulcan|deal|vârf|câmpi|golf|peninsul|arhipelag|mină|baraj|far|hotel|teatru|sală|arenă)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:LITERAL",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:79",
+   "functie": "compile",
+   "tipar": "\\b(?:câștigat|obținut|cucerit|câștigă|obține|cucerește)\\w* (?:și )?(medalia de (?:aur|argint|bronz))\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:80",
+   "functie": "compile",
+   "tipar": "\\b(?:câștigat|obținut|primit|câștigă|obține|primește)\\w* (?:și )?((?:[Pp]remiul|[Tt]rofeul) [^,.;()]{2,60}?)(?= la | în | pentru | cu | din | al | acordat|[,.;]|$)",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT:inainte",
+    "AT:AT_BOUNDARY",
+    "AT:AT_END",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:82",
+   "functie": "compile",
+   "tipar": "(?:[Rr]olurile principale (?:au fost |sunt )?(?:interpretate|jucate) de(?: către)?(?: actorii| actori)?|[Îî]n rolurile principale(?: (?:joacă|apar|au jucat|i-au avut pe|îi are pe))?(?: actorii)?|[Cc]u actorii|[Ii]nterpretat\\w* de actorii|[Îî]n distribuție (?:se află |apar |sunt )?(?:actorii )?) ([^.;()]+)",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:86",
+   "functie": "compile",
+   "tipar": "\\b(este|era|a fost) (?:un|o) (?:(?:fost|fostă|celebru|celebră|renumit|renumită|mare|cunoscut|cunoscută|important|importantă) )?([\\wăâîșț-]+)(?: și ([\\wăâîșț-]+))?",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:93",
+   "functie": "compile",
+   "tipar": "\\b(?:pictur|tablou|portret|frescă|acuarel)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:107",
+   "functie": "compile",
+   "tipar": "\\b(?:serial|emisiun|show|desen|program|telenovel|sitcom|reality|documentar|talk)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:119",
+   "functie": "compile",
+   "tipar": "\\b(?:ediți|turul|cursa|campionat|cupa|competiți|turneu|maraton|grand prix|marele premiu|concurs|finala|sezonul)",
+   "steaguri": 2,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 2
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:134",
+   "functie": "compile",
+   "tipar": "([A-ZĂÂÎȘȚ][\\w'’-]+|\\bcare|\\bce) (?:a|au|și-a) (?:mai )?$",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "AT:AT_END",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:332",
+   "functie": "compile",
+   "tipar": "județ|raion|comitat|regiun|provinci|\\bland|canton|departament|țar|stat|uniun|imperi|regat",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:333",
+   "functie": "compile",
+   "tipar": "premi|medali|trofe|distin|câștig|laureat|oscar|glob|nominaliz|decor|ordin|onoare|titl|campion|cucer",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:334",
+   "functie": "compile",
+   "tipar": "rol|actor|actriț|interpret|distribuți|joacă|jucat|vedet|star|regizat|regia|regizor",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:336",
+   "functie": "compile",
+   "tipar": "pictor|artist|autor|maestr|realizat|pictat|creat|lucrare a",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:337",
+   "functie": "compile",
+   "tipar": "produ|studio|compani|casa|firm|label|realizat|regizat|regia|regizor",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:339",
+   "functie": "compile",
+   "tipar": "canal|post|rețea|televiziun|difuz|premier|transmis|rulat|netflix|hbo|youtube|online",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:340",
+   "functie": "compile",
+   "tipar": "rol|personaj|interpret|jucat|joacă|apar|film|serial|teatr",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:341",
+   "functie": "compile",
+   "tipar": "câștig|învin|campion|cucer|victori|locul|impus|trofeu|titlu|medali|final|clasament|primul",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:342",
+   "functie": "compile",
+   "tipar": "căsător|soț|soți|văduv|nunt|partener|logodn|divorț|cuplu|iubit",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:393",
+   "functie": "compile",
+   "tipar": "\\b(este|era|a fost) (?:un|o) (?:(?:fost|fostă|celebru|celebră|renumit|renumită|mare|cunoscut|cunoscută|important|importantă) )?([\\wăâîșț-]+)(?: și [\\wăâîșț-]+)? ([a-zăâîșț-]+)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:395",
+   "functie": "compile",
+   "tipar": "\\b(?:din|în) (Europa|Asia|Africa|America de Nord|America de Sud|America Centrală|Oceania|Antarctica)\\b(?! de | Centrală| Mică)",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT_NOT:inainte",
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:397",
+   "functie": "compile",
+   "tipar": "\\ba absolvit (?:cursurile )?((?:Universitatea|Facultatea|Academia|Conservatorul|Institutul|Colegiul|Școala|Liceul)\\b[^,.;()]{3,70}?)(?=[,.;]| în (?:anul )?\\d| din \\d| la \\d| unde | cu |$)",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT:inainte",
+    "AT:AT_BOUNDARY",
+    "AT:AT_END",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:399",
+   "functie": "compile",
+   "tipar": "\\b(?:ziar|revist|publicați|cotidian|săptămânal|post de radio|film|carte|roman|cântec|album|poezi|serial|imn|enciclopedi|dicționar)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:401",
+   "functie": "compile",
+   "tipar": "\\b(?:în|de) limb(?:a|ă) ([a-zăâîșț]+)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:402",
+   "functie": "compile",
+   "tipar": "\\b(?:formați|trup|grup|cântăreț|cântăreaț|muzician|compozitor|rapper|interpret|album|single|cântec)\\w* (?:[a-zăâîșț-]+ )?(?:de )?(?:muzică )?(rock|pop|jazz|heavy metal|punk|hip hop|hip-hop|folk|blues|country|reggae|soul|funk|disco|techno|trance|manele|muzică populară|muzică ușoară|gospel|indie)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:405",
+   "functie": "compile",
+   "tipar": "\\bcânt(?:ă|a|at|ând) (?:\\w+ )?la (pian|vioară|chitară bas|chitară|violoncel|orgă|flaut|tobe|saxofon|trompetă|clarinet|nai|țambal|acordeon|harpă|contrabas|oboi|fagot|trombon|baterie)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:407",
+   "functie": "compile",
+   "tipar": "\\b(?:jucător|jucătoare|campion|campioană|sportiv|sportivă|antrenor|antrenoare)(?: [a-zăâîșț-]+)? de (tenis de masă|tenis|fotbal|handbal|baschet|volei|șah|polo pe apă|rugby|hochei pe gheață|hochei|golf|badminton|snooker|biliard|squash|baseball|cricket|bowling|darts)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:245",
+   "functie": "match",
+   "tipar": ", | și |, și ",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:357",
+   "functie": "search",
+   "tipar": "\\bfilm\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:360",
+   "functie": "search",
+   "tipar": "fotbalist|handbalist|jucător|jucătoare|baschetbalist|voleibalist|hocheist",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:366",
+   "functie": "search",
+   "tipar": "\\b(?:film|album|serial|joc video|single)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:369",
+   "functie": "search",
+   "tipar": "politician|diplomat|om politic",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:353",
+   "functie": "search",
+   "tipar": "\\b(?:în|din|la) [A-ZĂÂÎȘȚ]",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:358",
+   "functie": "search",
+   "tipar": "\\bcu [A-ZĂÂÎȘȚ]",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:364",
+   "functie": "search",
+   "tipar": "\\b(?:de|lui|al|a) [A-ZĂÂÎȘȚ]",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:373",
+   "functie": "search",
+   "tipar": "\\b[A-Z]{2,}\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "IN:RANGE",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:375",
+   "functie": "search",
+   "tipar": "\\b(actor|actriță)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:267",
+   "functie": "search",
+   "tipar": "\\b(?:satul|comuna|comunei|ieșirea|lângă)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:275",
+   "functie": "search",
+   "tipar": " (?:la|de|din|al|a|pentru)$| la ",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_END",
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:438",
+   "functie": "search",
+   "tipar": "\\b(?:tradus|dublat|traducere)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:274",
+   "functie": "findall",
+   "tipar": "[Pp]remi",
+   "steaguri": 0,
+   "piese": [
+    "IN:LITERAL",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:113",
+   "functie": "compile",
+   "tipar": "\\b(?:este|era|e|a fost|sunt|au fost)\\s+(?:(?:un|o|unul|una|cel|cea|niște)\\s+)?([^\\s,.;()]+)(?:\\s+([^\\s,.;()]+))?",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:553",
+   "functie": "compile",
+   "tipar": "[A-Za-zĂÂÎȘȚăâîșțÀ-ÖØ-öø-ÿ'’-]+|\\d+(?:[.,]\\d+)*",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:554",
+   "functie": "compile",
+   "tipar": "\\b(nu scrie|nu se spune|nu apare|nu este scris|nu e scris|nu stiu|nu sunt sigur)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:681",
+   "functie": "compile",
+   "tipar": "\\d+(?:[.,]\\d+)*",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:682",
+   "functie": "compile",
+   "tipar": "(\\d+(?:[.,]\\d+)*)\\s+(?:de\\s+)?locuitori",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:95",
+   "functie": "sub",
+   "tipar": "(?<=\\d)[.\\s](?=\\d{3}\\b)",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT:inainte",
+    "ASSERT:inapoi",
+    "AT:AT_BOUNDARY",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:96",
+   "functie": "sub",
+   "tipar": "(?<=\\d),(?=\\d)",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT:inainte",
+    "ASSERT:inapoi",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:108",
+   "functie": "findall",
+   "tipar": "[\\wăâîșțĂÂÎȘȚ'-]+",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:133",
+   "functie": "sub",
+   "tipar": "\\s+,",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:150",
+   "functie": "match",
+   "tipar": "^(?:La |În |Din )?(\\d[\\d.,]*)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BEGINNING",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:691",
+   "functie": "split",
+   "tipar": "[.,]",
+   "steaguri": 0,
+   "piese": [
+    "IN:LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:711",
+   "functie": "sub",
+   "tipar": "\\D",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_NOT_DIGIT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:108",
+   "functie": "sub",
+   "tipar": "\\([^)]*\\)",
+   "steaguri": 0,
+   "piese": [
+    "LITERAL",
+    "MAX_REPEAT",
+    "NOT_LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:121",
+   "functie": "sub",
+   "tipar": "\\([^)]*\\)",
+   "steaguri": 0,
+   "piese": [
+    "LITERAL",
+    "MAX_REPEAT",
+    "NOT_LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:689",
+   "functie": "fullmatch",
+   "tipar": "\\d+(?:[.,]\\d+)*",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:772",
+   "functie": "compile",
+   "tipar": "^Spune într-o propoziție (?P<cine>cine|ce) (?P<verb>este|a fost) (?P<x>.+)\\.$",
+   "steaguri": 0,
+   "piese": [
+    "ANY",
+    "AT:AT_BEGINNING",
+    "AT:AT_END",
+    "BRANCH",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:773",
+   "functie": "compile",
+   "tipar": "^Rezumă textul într-o propoziție\\.$",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BEGINNING",
+    "AT:AT_END",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:774",
+   "functie": "compile",
+   "tipar": "^Scrie doar anul în care (?P<rest>.+)\\.$",
+   "steaguri": 0,
+   "piese": [
+    "ANY",
+    "AT:AT_BEGINNING",
+    "AT:AT_END",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:775",
+   "functie": "compile",
+   "tipar": "^Scrie numele capitalei pentru (?P<x>.+)\\.$",
+   "steaguri": 0,
+   "piese": [
+    "ANY",
+    "AT:AT_BEGINNING",
+    "AT:AT_END",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:776",
+   "functie": "compile",
+   "tipar": "^Scrie numele celui care (?P<rest>.+)\\.$",
+   "steaguri": 0,
+   "piese": [
+    "ANY",
+    "AT:AT_BEGINNING",
+    "AT:AT_END",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:777",
+   "functie": "compile",
+   "tipar": "^Scrie doar numărul de locuitori din (?P<x>.+)\\.$",
+   "steaguri": 0,
+   "piese": [
+    "ANY",
+    "AT:AT_BEGINNING",
+    "AT:AT_END",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:778",
+   "functie": "compile",
+   "tipar": "^Scrie doar suprafața pe care o are (?P<x>.+)\\.$",
+   "steaguri": 0,
+   "piese": [
+    "ANY",
+    "AT:AT_BEGINNING",
+    "AT:AT_END",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:779",
+   "functie": "compile",
+   "tipar": "^Spune în ce (?P<unitate>județ|raion) se află (?P<x>.+) și din ce țară face parte\\.$",
+   "steaguri": 0,
+   "piese": [
+    "ANY",
+    "AT:AT_BEGINNING",
+    "AT:AT_END",
+    "BRANCH",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:780",
+   "functie": "compile",
+   "tipar": "^Răspunde cu da sau nu: (?P<q>.+)$",
+   "steaguri": 0,
+   "piese": [
+    "ANY",
+    "AT:AT_BEGINNING",
+    "AT:AT_END",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:97",
+   "functie": "sub",
+   "tipar": "[^a-z0-9_ ]+",
+   "steaguri": 0,
+   "piese": [
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "IN:RANGE",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:223",
+   "functie": "search",
+   "tipar": "^[^,]*?\\ba fost\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BEGINNING",
+    "AT:AT_BOUNDARY",
+    "LITERAL",
+    "MIN_REPEAT",
+    "NOT_LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:311",
+   "functie": "findall",
+   "tipar": "[\\wăâîșțĂÂÎȘȚ]+",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:223",
+   "functie": "sub",
+   "tipar": "\\([^)]*\\)",
+   "steaguri": 0,
+   "piese": [
+    "LITERAL",
+    "MAX_REPEAT",
+    "NOT_LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:132",
+   "functie": "sub",
+   "tipar": "\\s*\\([^()]*\\)",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/genereaza_conversatie.py:98",
+   "functie": "compile",
+   "tipar": "^\\s*(?:\\d+[.)]\\s*)?(Î|I|Q|Întrebare|Question)\\s*:\\s*(.+?)\\s*\\n\\s*(R|A|Răspuns|Answer)\\s*:\\s*(.+?)\\s*$",
+   "steaguri": 10,
+   "piese": [
+    "ANY",
+    "AT:AT_BEGINNING",
+    "AT:AT_END",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 10
+  },
+  {
+   "loc": "unelte/genereaza_conversatie.py:100",
+   "functie": "compile",
+   "tipar": "(?:GRADE|NOTA|NOTĂ)\\s*:\\s*(\\d+)",
+   "steaguri": 2,
+   "piese": [
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 2
+  },
+  {
+   "loc": "unelte/genereaza_conversatie.py:101",
+   "functie": "compile",
+   "tipar": "(?:REASON|MOTIV)\\s*:\\s*(.+)",
+   "steaguri": 2,
+   "piese": [
+    "ANY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 2
+  },
+  {
+   "loc": "unelte/genereaza_conversatie.py:323",
+   "functie": "findall",
+   "tipar": "^- Întrebare: (.+)$",
+   "steaguri": 8,
+   "piese": [
+    "ANY",
+    "AT:AT_BEGINNING",
+    "AT:AT_END",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ],
+   "steaguri_efective": 8
+  },
+  {
+   "loc": "unelte/genereaza_conversatie.py:178",
+   "functie": "sub",
+   "tipar": "[^a-z0-9 ]+",
+   "steaguri": 0,
+   "piese": [
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "IN:RANGE",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/ortografie_ro.py:33",
+   "functie": "compile",
+   "tipar": "[A-Za-zĂÂÎȘȚăâîșțÁÉÍÓÚÜÖáéíóúüöÇçÑñ]+",
+   "steaguri": 0,
+   "piese": [
+    "IN:LITERAL",
+    "IN:RANGE",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/ortografie_ro.py:34",
+   "functie": "compile",
+   "tipar": "(?<=[.!?…:])\\s+|\\n+",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT:inapoi",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_chat.py:574",
+   "functie": "findall",
+   "tipar": "\\d+",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_chat.py:360",
+   "functie": "sub",
+   "tipar": "^În (?:județul|comuna|regiunea) ",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BEGINNING",
+    "BRANCH",
+    "LITERAL"
+   ],
+   "steaguri_efective": 0
+  },
+  {
+   "loc": "unelte/conversatie_chat.py:211",
+   "functie": "sub",
+   "tipar": "\\d+",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "MAX_REPEAT"
+   ],
+   "steaguri_efective": 0
+  }
+ ],
+ "dinamice": [
+  {
+   "loc": "unelte/conversatie_text.py:63",
+   "functie": "compile",
+   "cod": "rf\"\\bjudețul ({_MARE}(?:[- ]{_MARE})?)\"",
+   "steaguri": 0,
+   "tipar": "\\bjudețul ([A-ZĂÂÎȘȚ][\\w-]*(?:[- ][A-ZĂÂÎȘȚ][\\w-]*)?)"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:64",
+   "functie": "compile",
+   "cod": "rf\"\\bcomuna ({_MARE}(?: {_MARE})?)\"",
+   "steaguri": 0,
+   "tipar": "\\bcomuna ([A-ZĂÂÎȘȚ][\\w-]*(?: [A-ZĂÂÎȘȚ][\\w-]*)?)"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:71",
+   "functie": "compile",
+   "cod": "rf\"\\(n\\. (?:\\d{{1,2}} [a-zăâîșț]+ )?{_AN}\\b\"",
+   "steaguri": 0,
+   "tipar": "\\(n\\. (?:\\d{1,2} [a-zăâîșț]+ )?(1[0-9]{3}|20[0-2][0-9])\\b"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:72",
+   "functie": "compile",
+   "cod": "rf\"\\bd\\. (?:\\d{{1,2}} [a-zăâîșț]+ )?{_AN}\\b\"",
+   "steaguri": 0,
+   "tipar": "\\bd\\. (?:\\d{1,2} [a-zăâîșț]+ )?(1[0-9]{3}|20[0-2][0-9])\\b"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:73",
+   "functie": "compile",
+   "cod": "rf\"^[^.]*?\\b(?:film|album|joc video|roman|serial|cântec|single)\\b[^.]*?\\bdin {_AN}\\b\"",
+   "steaguri": 0,
+   "tipar": "^[^.]*?\\b(?:film|album|joc video|roman|serial|cântec|single)\\b[^.]*?\\bdin (1[0-9]{3}|20[0-2][0-9])\\b"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:79",
+   "functie": "compile",
+   "cod": "rf\"\\bîn regiunea ({_MARE}(?:[- ]{_MARE})?)\"",
+   "steaguri": 0,
+   "tipar": "\\bîn regiunea ([A-ZĂÂÎȘȚ][\\w-]*(?:[- ][A-ZĂÂÎȘȚ][\\w-]*)?)"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:80",
+   "functie": "compile",
+   "cod": "rf\"\\b(?:cu capitala (?:la|în)|[Aa]re capitala în orașul|[Cc]apitala (?:sa|lui|ei) este(?: orașul)?) \"\n                       rf\"({_MARE}(?:[- ]{_MARE})?)\"",
+   "steaguri": 0,
+   "tipar": "\\b(?:cu capitala (?:la|în)|[Aa]re capitala în orașul|[Cc]apitala (?:sa|lui|ei) este(?: orașul)?) ([A-ZĂÂÎȘȚ][\\w-]*(?:[- ][A-ZĂÂÎȘȚ][\\w-]*)?)"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:83",
+   "functie": "compile",
+   "cod": "rf\"\\bla (?:aproximativ |circa )?(\\d+ km) (?:(?:spre )?(?:nord|sud|est|vest)(?:-(?:est|vest))? )?\"\n                       rf\"de ({_MARE}(?:[- ]{_MARE})?)\"",
+   "steaguri": 0,
+   "tipar": "\\bla (?:aproximativ |circa )?(\\d+ km) (?:(?:spre )?(?:nord|sud|est|vest)(?:-(?:est|vest))? )?de ([A-ZĂÂÎȘȚ][\\w-]*(?:[- ][A-ZĂÂÎȘȚ][\\w-]*)?)"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:304",
+   "functie": "compile",
+   "cod": "rf\"\\bafluent (?:de (?:dreapta|stânga) )?al (râului|fluviului) ({_RAU})\"",
+   "steaguri": 0,
+   "tipar": "\\bafluent (?:de (?:dreapta|stânga) )?al (râului|fluviului) ([A-ZĂÂÎȘȚ][\\w-]*(?: (?:de |lui )?[A-ZĂÂÎȘȚ][\\w-]*){0,2})"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:305",
+   "functie": "compile",
+   "cod": "rf\"\\bdin bazinul (?:hidrografic al )?(râului|fluviului) ({_RAU})\"",
+   "steaguri": 0,
+   "tipar": "\\bdin bazinul (?:hidrografic al )?(râului|fluviului) ([A-ZĂÂÎȘȚ][\\w-]*(?: (?:de |lui )?[A-ZĂÂÎȘȚ][\\w-]*){0,2})"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:312",
+   "functie": "compile",
+   "cod": "rf\"\\b(descris|descrisă) (?:pentru prima (?:dată|oară) |prima dată )?de ({_AUTOR})\"\n                      rf\"(?:,? (?:în )?(?:anul )?{_AN}\\b)?\"",
+   "steaguri": 0,
+   "tipar": "\\b(descris|descrisă) (?:pentru prima (?:dată|oară) |prima dată )?de ([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){0,4}(?:(?:, | și | & )[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){0,4})*)(?:,? (?:în )?(?:anul )?(1[0-9]{3}|20[0-2][0-9])\\b)?"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:315",
+   "functie": "compile",
+   "cod": "rf\"\\b({_ROL})\\b(?:(?!{_ROL})[^.]){{0,90}}?\\bîn legislatura (\\d{{4}} ?[-–] ?\\d{{4}})\"",
+   "steaguri": 0,
+   "tipar": "\\b(deputat|deputată|senator|senatoare)\\b(?:(?!deputat|deputată|senator|senatoare)[^.]){0,90}?\\bîn legislatura (\\d{4} ?[-–] ?\\d{4})"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:316",
+   "functie": "compile",
+   "cod": "rf\"\\bpe listele ((?:partidului |Partidului |formațiunii )?({_MARE}(?: {_MARE}){{0,5}}))\"",
+   "steaguri": 0,
+   "tipar": "\\bpe listele ((?:partidului |Partidului |formațiunii )?([A-ZĂÂÎȘȚ][\\w-]*(?: [A-ZĂÂÎȘȚ][\\w-]*){0,5}))"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:317",
+   "functie": "compile",
+   "cod": "rf\"\\b(pe (?:malul (?:(?:stâng|drept|de (?:est|vest|nord|sud)) )?(?:al )?)?(?:râului|fluviului|râul|\"\n                     rf\"fluviul) ({_RAU}))\"",
+   "steaguri": 0,
+   "tipar": "\\b(pe (?:malul (?:(?:stâng|drept|de (?:est|vest|nord|sud)) )?(?:al )?)?(?:râului|fluviului|râul|fluviul) ([A-ZĂÂÎȘȚ][\\w-]*(?: (?:de |lui )?[A-ZĂÂÎȘȚ][\\w-]*){0,2}))"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:319",
+   "functie": "compile",
+   "cod": "rf\"\\braionul ({_MARE}(?:[- ]{_MARE})?)\"",
+   "steaguri": 0,
+   "tipar": "\\braionul ([A-ZĂÂÎȘȚ][\\w-]*(?:[- ][A-ZĂÂÎȘȚ][\\w-]*)?)"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:320",
+   "functie": "compile",
+   "cod": "rf\"\\b(fondat|fondată|înființat|înființată) (?:în|la)(?: \\d{{1,2}} [a-zăâîșț]+)? (?:anul )?{_AN}\\b\"\n                        rf\"(?!\\s*[-–])\"",
+   "steaguri": 0,
+   "tipar": "\\b(fondat|fondată|înființat|înființată) (?:în|la)(?: \\d{1,2} [a-zăâîșț]+)? (?:anul )?(1[0-9]{3}|20[0-2][0-9])\\b(?!\\s*[-–])"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:322",
+   "functie": "compile",
+   "cod": "rf\"\\b(construit|construită|ridicat|ridicată) (?:în|la)(?: \\d{{1,2}} [a-zăâîșț]+)? (?:anul )?\"\n                           rf\"{_AN}\\b(?!\\s*[-–])\"",
+   "steaguri": 0,
+   "tipar": "\\b(construit|construită|ridicat|ridicată) (?:în|la)(?: \\d{1,2} [a-zăâîșț]+)? (?:anul )?(1[0-9]{3}|20[0-2][0-9])\\b(?!\\s*[-–])"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:66",
+   "functie": "compile",
+   "cod": "rf\"\\bregizat(?:ă)? de ({_NUME})\"",
+   "steaguri": 0,
+   "tipar": "\\bregizat(?:ă)? de ([A-ZĂÂÎȘȚ][\\w-]*(?: [A-ZĂÂÎȘȚ][\\w-]*){1,2})"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:67",
+   "functie": "compile",
+   "cod": "rf\"\\bscris(?:ă)? de ({_NUME})\"",
+   "steaguri": 0,
+   "tipar": "\\bscris(?:ă)? de ([A-ZĂÂÎȘȚ][\\w-]*(?: [A-ZĂÂÎȘȚ][\\w-]*){1,2})"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:68",
+   "functie": "compile",
+   "cod": "rf\"\\b(?:fondat|fondată|înființat|înființată) de ({_NUME})\"",
+   "steaguri": 0,
+   "tipar": "\\b(?:fondat|fondată|înființat|înființată) de ([A-ZĂÂÎȘȚ][\\w-]*(?: [A-ZĂÂÎȘȚ][\\w-]*){1,2})"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:69",
+   "functie": "compile",
+   "cod": "rf\"\\bdezvoltat de ({_NUME})\"",
+   "steaguri": 0,
+   "tipar": "\\bdezvoltat de ([A-ZĂÂÎȘȚ][\\w-]*(?: [A-ZĂÂÎȘȚ][\\w-]*){1,2})"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:606",
+   "functie": "search",
+   "cod": "_AN",
+   "steaguri": 0,
+   "tipar": "(1[0-9]{3}|20[0-2][0-9])"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:420",
+   "functie": "search",
+   "cod": "_AN",
+   "steaguri": 0,
+   "tipar": "(1[0-9]{3}|20[0-2][0-9])"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:422",
+   "functie": "search",
+   "cod": "rf\"\\b({_ROL})\\b\"",
+   "steaguri": 0,
+   "tipar": "\\b(deputat|deputată|senator|senatoare)\\b"
+  },
+  {
+   "loc": "unelte/conversatie_text.py:423",
+   "functie": "search",
+   "cod": "_AN",
+   "steaguri": 0,
+   "tipar": "(1[0-9]{3}|20[0-2][0-9])"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:68",
+   "functie": "compile",
+   "cod": "rf\"\\b(?:din|în) (?:țara )?({TARI})\\b(?! de )\"",
+   "steaguri": 0,
+   "tipar": "\\b(?:din|în) (?:țara )?(România|Republica Moldova|Ucraina|Rusia|Franța|Germania|Italia|Spania|Portugalia|Grecia|Turcia|Bulgaria|Serbia|Ungaria|Austria|Elveția|Olanda|Țările de Jos|Belgia|Polonia|Cehia|Slovacia|Croația|Slovenia|Bosnia și Herțegovina|Muntenegru|Albania|Macedonia de Nord|Suedia|Norvegia|Finlanda|Danemarca|Islanda|Irlanda|Regatul Unit|Marea Britanie|Anglia|Scoția|Țara Galilor|Statele Unite ale Americii|Statele Unite|SUA|Canada|Mexic|Brazilia|Argentina|Chile|Peru|Columbia|Venezuela|Cuba|China|Japonia|Coreea de Sud|Coreea de Nord|India|Pakistan|Iran|Irak|Israel|Egipt|Maroc|Algeria|Tunisia|Nigeria|Africa de Sud|Kenya|Etiopia|Australia|Noua Zeelandă|Indonezia|Filipine|Vietnam|Thailanda|Belarus|Lituania|Letonia|Estonia|Armenia|Azerbaidjan|Kazahstan|Uzbekistan|Luxemburg|Liechtenstein|Monaco|Malta|Cipru|Arabia Saudită|Siria|Liban|Iordania|Afganistan|Bangladesh|Nepal|Mongolia|Bolivia|Ecuador|Uruguay|Paraguay|Ghana|Senegal|Camerun|Angola|Mozambic|Madagascar|Tanzania)\\b(?! de )"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:69",
+   "functie": "compile",
+   "cod": "rf\"\\b({TARI})\\b\"",
+   "steaguri": 0,
+   "tipar": "\\b(România|Republica Moldova|Ucraina|Rusia|Franța|Germania|Italia|Spania|Portugalia|Grecia|Turcia|Bulgaria|Serbia|Ungaria|Austria|Elveția|Olanda|Țările de Jos|Belgia|Polonia|Cehia|Slovacia|Croația|Slovenia|Bosnia și Herțegovina|Muntenegru|Albania|Macedonia de Nord|Suedia|Norvegia|Finlanda|Danemarca|Islanda|Irlanda|Regatul Unit|Marea Britanie|Anglia|Scoția|Țara Galilor|Statele Unite ale Americii|Statele Unite|SUA|Canada|Mexic|Brazilia|Argentina|Chile|Peru|Columbia|Venezuela|Cuba|China|Japonia|Coreea de Sud|Coreea de Nord|India|Pakistan|Iran|Irak|Israel|Egipt|Maroc|Algeria|Tunisia|Nigeria|Africa de Sud|Kenya|Etiopia|Australia|Noua Zeelandă|Indonezia|Filipine|Vietnam|Thailanda|Belarus|Lituania|Letonia|Estonia|Armenia|Azerbaidjan|Kazahstan|Uzbekistan|Luxemburg|Liechtenstein|Monaco|Malta|Cipru|Arabia Saudită|Siria|Liban|Iordania|Afganistan|Bangladesh|Nepal|Mongolia|Bolivia|Ecuador|Uruguay|Paraguay|Ghana|Senegal|Camerun|Angola|Mozambic|Madagascar|Tanzania)\\b"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:76",
+   "functie": "compile",
+   "cod": "rf\"\\bsediul (?:central |principal |social )?(?:se află |este |își are |e |în )?(?:în|la) \"\n                    rf\"(?:orașul |municipiul )?({_ORAS_NUME})\"",
+   "steaguri": 0,
+   "tipar": "\\bsediul (?:central |principal |social )?(?:se află |este |își are |e |în )?(?:în|la) (?:orașul |municipiul )?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?:[- ](?:de |pe |la )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){0,2})"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:78",
+   "functie": "compile",
+   "cod": "rf\"\\b(?:din|în) (?:orașul|municipiul) ({_ORAS_NUME})\"",
+   "steaguri": 0,
+   "tipar": "\\b(?:din|în) (?:orașul|municipiul) ([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?:[- ](?:de |pe |la )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){0,2})"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:90",
+   "functie": "compile",
+   "cod": "rf\"\\b(joacă|evoluează|juca|evolua|a jucat|a evoluat|activează|activa|a activat) (?:pe (?:postul|poziția) \"\n                   rf\"de|ca|pe post de) ((?:{_POSTURI",
+   "steaguri": 0,
+   "tipar": "\\b(joacă|evoluează|juca|evolua|a jucat|a evoluat|activează|activa|a activat) (?:pe (?:postul|poziția) de|ca|pe post de) ((?:fundaș central|fundaș stânga|fundaș dreapta|fundaș|portar|mijlocaș|atacant|extremă|inter|vârf|pivot|coordonator|intermediar|aripă|libero|centru|conducător de joc)(?: (?:central|centrală|dreapta|stânga|defensiv|ofensiv|lateral|de bandă|de margine))?)\\b"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:94",
+   "functie": "compile",
+   "cod": "rf\"\\b(?:pictat\\w*|realizat\\w*|executat\\w*|creat\\w*) de (?:către )?(?:(?:pictorul|artistul|pictorița) \"\n                     rf\"(?:{_MIC} ){{0,2}})?({_NUME})|\\b(",
+   "steaguri": 0,
+   "tipar": "\\b(?:pictat\\w*|realizat\\w*|executat\\w*|creat\\w*) de (?:către )?(?:(?:pictorul|artistul|pictorița) (?:[a-zăâîșț-]+ ){0,2})?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3})|\\b(?:pictur[ăa]|tablou\\w*|portret\\w*|frescă) (?:[^.]{0,60}? )?(?:a|al) (?:pictorului |artistului )(?:[a-zăâîșț-]+ ){0,2}([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3})|\\bde pictorul (?:[a-zăâîșț-]+ ){0,2}([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3})"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:98",
+   "functie": "compile",
+   "cod": "rf\"\\bprodus\\w* de (?:către )?(?:(?:compania|studioul|studiourile|casa de producție|casa de discuri|\"\n                     rf\"firma|producătorul|producătoarea) )",
+   "steaguri": 0,
+   "tipar": "\\bprodus\\w* de (?:către )?(?:(?:compania|studioul|studiourile|casa de producție|casa de discuri|firma|producătorul|producătoarea) )?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?:[ -](?:(?:of|de|and|&|the|for|du|des) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){0,4})"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:103",
+   "functie": "compile",
+   "cod": "rf\"\\b(a fost|este|era|a deținut funcția de|a ocupat funcția de|a îndeplinit funcția de|\"\n                      rf\"deține funcția de|ocupă funcția de|a ocupat po",
+   "steaguri": 0,
+   "tipar": "\\b(a fost|este|era|a deținut funcția de|a ocupat funcția de|a îndeplinit funcția de|deține funcția de|ocupă funcția de|a ocupat postul de|a servit ca) (?:în funcția de |ca )?((?:prim-ministru|prim-ministrul|ministru|ministrul|președinte|președintele|primar|primarul|guvernator|guvernatorul|ambasador|ambasadorul|prefect|prefectul|rector|rectorul|cancelar|cancelarul|vicepreședinte|vicepreședintele|premier|director|directorul|secretar general|secretarul general|consul|consulul)\\b[^,.;()]{3,80}?)(?= în (?:perioada |anii |anul |timpul )?\\d| între \\d| din \\d| până | sub | în guvernul| în cabinetul| în mandatul|[,.;]|$)"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:108",
+   "functie": "compile",
+   "cod": "rf\"\\b(?:difuzat\\w*|transmis\\w*|premiera|rulat\\w*) (?:în premieră |inițial |original |\"\n                    rf\"pentru prima dată )?(?:pe|de) (?:canalul |postul |",
+   "steaguri": 0,
+   "tipar": "\\b(?:difuzat\\w*|transmis\\w*|premiera|rulat\\w*) (?:în premieră |inițial |original |pentru prima dată )?(?:pe|de) (?:canalul |postul |rețeaua |televiziunea |postul de televiziune |canalul de televiziune )?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?:[ -](?:[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*|\\d{1,2}\\b)){0,3})"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:114",
+   "functie": "compile",
+   "cod": "rf\"\\b(?:rolul|personajul) (?:lui |ei |principal al lui |principal, )?({_NUME})\\b,? (?:din|în) \"\n                       rf\"(?:serialul |filmul |filmele |sitcomul",
+   "steaguri": 0,
+   "tipar": "\\b(?:rolul|personajul) (?:lui |ei |principal al lui |principal, )?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3})\\b,? (?:din|în) (?:serialul |filmul |filmele |sitcomul |telenovela |serialul de televiziune |producția )?(?:„([^”]{2,50})”|([A-ZĂÂÎȘȚ0-9][^,.;()]{1,50}?)(?=[,.;(]| și | pentru | alături | unde |$))"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:117",
+   "functie": "compile",
+   "cod": "rf\"\\b(cunoscut|cunoscută) (?:mai ales |în special |mai ales )?(?:pentru|prin) rolul \"\n                           rf\"(?:lui |ei |său |sau )?({_NUME})\"",
+   "steaguri": 0,
+   "tipar": "\\b(cunoscut|cunoscută) (?:mai ales |în special |mai ales )?(?:pentru|prin) rolul (?:lui |ei |său |sau )?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3})"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:122",
+   "functie": "compile",
+   "cod": "rf\"\\b(?:câștigat\\w*|cucerit\\w*) de (?:către )?(?:{_ROLURI_CASTIG} (?:{_MIC} )?)?({_ORG})\"",
+   "steaguri": 0,
+   "tipar": "\\b(?:câștigat\\w*|cucerit\\w*) de (?:către )?(?:(?:ciclistul|echipa|clubul|jucătorul|jucătoarea|pilotul|tenismanul|sportivul|sportiva|formația|selecționata) (?:[a-zăâîșț-]+ )?)?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?:[ -](?:(?:of|de|and|&|the|for|du|des) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){0,4})"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:123",
+   "functie": "compile",
+   "cod": "rf\"\\bcâștigător(?:ul|ii)?(?: [^.]{{0,40}}?)? (?:a fost|este|au fost|e) (?:{_ROLURI_CASTIG} \"\n                         rf\"(?:{_MIC} )?)?({_ORG})\"",
+   "steaguri": 0,
+   "tipar": "\\bcâștigător(?:ul|ii)?(?: [^.]{0,40}?)? (?:a fost|este|au fost|e) (?:(?:ciclistul|echipa|clubul|jucătorul|jucătoarea|pilotul|tenismanul|sportivul|sportiva|formația|selecționata) (?:[a-zăâîșț-]+ )?)?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?:[ -](?:(?:of|de|and|&|the|for|du|des) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){0,4})"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:126",
+   "functie": "compile",
+   "cod": "rf\"\\b(căsătorit|căsătorită|s-a căsătorit|se căsătorește) (?:(?:în |din )(?:\\d{{1,2}} {_MIC} )?\"\n                        rf\"\\d{{4}},? )?cu ({_SOT_NUME})\"",
+   "steaguri": 0,
+   "tipar": "\\b(căsătorit|căsătorită|s-a căsătorit|se căsătorește) (?:(?:în |din )(?:\\d{1,2} [a-zăâîșț-]+ )?\\d{4},? )?cu ([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3}(?: (?:al |a )?[IVX]+(?:-lea)?)?)"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:129",
+   "functie": "compile",
+   "cod": "rf\"\\b(?:a fost|este|era|fiind) (?:a doua |prima )?soția (?:lui |regelui |împăratului |prințului |\"\n                        rf\"ducelui )({_SOT_NUME})\"",
+   "steaguri": 0,
+   "tipar": "\\b(?:a fost|este|era|fiind) (?:a doua |prima )?soția (?:lui |regelui |împăratului |prințului |ducelui )([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3}(?: (?:al |a )?[IVX]+(?:-lea)?)?)"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:335",
+   "functie": "compile",
+   "cod": "rf\"\\b(?:{_POSTURI})|post|pozi\"",
+   "steaguri": 0,
+   "tipar": "\\b(?:fundaș central|fundaș stânga|fundaș dreapta|fundaș|portar|mijlocaș|atacant|extremă|inter|vârf|pivot|coordonator|intermediar|aripă|libero|centru|conducător de joc)|post|pozi"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:338",
+   "functie": "compile",
+   "cod": "rf\"\\b(?:{_FUNCTII})|funcți|mandat|ales|numit|deputat|senator|consilier|lider|șef|conduc|membru\"",
+   "steaguri": 0,
+   "tipar": "\\b(?:prim-ministru|prim-ministrul|ministru|ministrul|președinte|președintele|primar|primarul|guvernator|guvernatorul|ambasador|ambasadorul|prefect|prefectul|rector|rectorul|cancelar|cancelarul|vicepreședinte|vicepreședintele|premier|director|directorul|secretar general|secretarul general|consul|consulul)|funcți|mandat|ales|numit|deputat|senator|consilier|lider|șef|conduc|membru"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:236",
+   "functie": "compile",
+   "cod": "rf\"{_NUME}\"",
+   "steaguri": 0,
+   "tipar": "[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3}"
+  },
+  {
+   "loc": "unelte/conversatie_tipuri.py:309",
+   "functie": "sub",
+   "cod": "rf\"(?: {_MIC_TITLU})+$\"",
+   "steaguri": 0,
+   "tipar": "(?: (?:de|din|la|și|of|the|and|în|cu|pe|a|al|le|la))+$"
+  },
+  {
+   "loc": "unelte/romana_raspunsuri.py:810",
+   "functie": "compile",
+   "cod": "\"\".join(parti)",
+   "steaguri": 2,
+   "tipar": null,
+   "eroare": "NameError"
+  }
+ ],
+ "compilate_la_modul": 100,
+ "piese_compilate": {
+  "ANY": 3,
+  "ASSERT:inainte": 5,
+  "ASSERT:inapoi": 2,
+  "ASSERT_NOT:inainte": 5,
+  "AT:AT_BEGINNING": 3,
+  "AT:AT_BOUNDARY": 73,
+  "AT:AT_END": 8,
+  "BRANCH": 83,
+  "IN:CATEGORY:CATEGORY_DIGIT": 20,
+  "IN:CATEGORY:CATEGORY_NOT_SPACE": 2,
+  "IN:CATEGORY:CATEGORY_SPACE": 21,
+  "IN:CATEGORY:CATEGORY_WORD": 32,
+  "IN:LITERAL": 64,
+  "IN:NEGATE": 14,
+  "IN:RANGE": 45,
+  "LITERAL": 92,
+  "MAX_REPEAT": 74,
+  "MIN_REPEAT": 11,
+  "NOT_LITERAL": 6,
+  "SUBPATTERN:captura": 62
+ },
+ "steaguri_compilate": {
+  "re.NOFLAG": 90,
+  "re.IGNORECASE": 7,
+  "re.DOTALL": 1,
+  "re.IGNORECASE|re.MULTILINE": 1
+ },
+ "compilate": [
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_SEMNE_OM_PARANTEZA",
+   "tipar": "\\([^()]*?\\b(?:n\\.|d\\.)\\s*(?:\\d|[a-zăâîșț]+\\s+\\d)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_ANII_DUPA_SUBIECT",
+   "tipar": "[^(]{1,80}\\(\\s*(?:\\d{1,2}\\s+\\w+\\s+)?\\d{3,4}\\s*[–-]\\s*(?:\\d{1,2}\\s+\\w+\\s+)?\\d{3,4}[^)]*\\)\\s*(?:este|a fost)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "NOT_LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_NASCUT",
+   "tipar": "\\b(?:născut|născută|decedat|decedată)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_NUMERALE_LITERE",
+   "tipar": "\\b(douăzeci|treizeci|patruzeci|cincizeci|șaizeci|șaptezeci|optzeci|nouăzeci|sute|sută|mii|mie|milioane|milion|miliarde|miliard)\\s+([a-zăâîșț]+)\\b",
+   "steaguri": 2,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_ACORD",
+   "tipar": "\\bcel de-al \\S+ [a-zăâîșț]+ a (?:celei|celui|unei|unui|lui)\\b|\\bcea de-a \\S+ [a-zăâîșț]+ al (?:celei|celui|unei|unui|lui)\\b|\\b[a-zăâîșț]+ul a (?:celei|celui|unei|unui)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_NOT_SPACE",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_LIPITE",
+   "tipar": "[a-zăâîșț][A-ZĂÂÎȘȚ]",
+   "steaguri": 0,
+   "piese": [
+    "IN:LITERAL",
+    "IN:RANGE"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_PREP_SEMN",
+   "tipar": "(?i)\\b(de|din|la|cu|în|pe|lui|al|ale|ai|după|pentru|prin|către|despre|între|și|sau|ca|decât|iar)\\s*[.,;:!?)]",
+   "steaguri": 2,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_PREP_SI",
+   "tipar": "\\b(de|din|la|cu|în|pe|după|pentru|prin|către|despre|între)\\s+(și|sau|iar)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_GOALE",
+   "tipar": "\\(\\s*\\)|„\\s*”|\\\"\\s*\\\"|«\\s*»",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_A_LUI",
+   "tipar": "\\ba lui\\s*[.,;:]",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_VERB",
+   "tipar": "\\b(este|sunt|era|erau|fost|fi|fie|are|au|avea|aveau|a|s-a|s-au|se|și-a|și-au|poate|pot|putea|devine|face|fac|\\w+ează|\\w+ește|\\w+esc|\\w+ază|\\w+at|\\w+ată|\\w+ați|\\w+ate|\\w+it|\\w+ită|\\w+iți|\\w+ite|\\w+ut|\\w+ută|\\w+uți|\\w+ute|\\w+ât|\\w+ește)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_RUPT",
+   "tipar": "(?i)\\b(circa de|aproximativ de|peste de|cu din|de de|la de|în de|din de|cu de|populație de locuitori|la,|are locuitori|avea locuitori|cu locuitori|cu sediul,|— sau —|—\\s*—|de din|de în|de la,|de pe,)\\b",
+   "steaguri": 2,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_PREFIX",
+   "tipar": "^(?P<x>[A-ZĂÂÎȘȚ][^,;:]{1,60}?) (?P<verb>este|sunt|a fost|au fost) (?P<rest>\\S.*)$",
+   "steaguri": 16,
+   "piese": [
+    "ANY",
+    "AT:AT_BEGINNING",
+    "AT:AT_END",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_NOT_SPACE",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_PROPOZITII",
+   "tipar": "(?<=[.!?])\\s+(?=[A-ZĂÂÎȘȚ„])",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT:inainte",
+    "ASSERT:inapoi",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "MAX_REPEAT"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_PARANTEZA",
+   "tipar": "\\s*\\(([^()]*)\\)",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_wikipedia.py",
+   "nume": "_PRESCURTARE",
+   "tipar": "(?:\\b[A-ZĂÂÎȘȚa-z]\\.|\\b(?:n|d|sec|etc|cca|aprox|nr|lb|î\\.Hr|d\\.Hr)\\.)$",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "AT:AT_END",
+    "BRANCH",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_JUDET",
+   "tipar": "\\bjudețul ([A-ZĂÂÎȘȚ][\\w-]*(?:[- ][A-ZĂÂÎȘȚ][\\w-]*)?)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_COMUNA",
+   "tipar": "\\bcomuna ([A-ZĂÂÎȘȚ][\\w-]*(?: [A-ZĂÂÎȘȚ][\\w-]*)?)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_NASCUT",
+   "tipar": "\\(n\\. (?:\\d{1,2} [a-zăâîșț]+ )?(1[0-9]{3}|20[0-2][0-9])\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_MURIT",
+   "tipar": "\\bd\\. (?:\\d{1,2} [a-zăâîșț]+ )?(1[0-9]{3}|20[0-2][0-9])\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_OPERA",
+   "tipar": "^[^.]*?\\b(?:film|album|joc video|roman|serial|cântec|single)\\b[^.]*?\\bdin (1[0-9]{3}|20[0-2][0-9])\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BEGINNING",
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT",
+    "NOT_LITERAL",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_LOCUITORI",
+   "tipar": "\\b(\\d{1,3}(?:\\.\\d{3})*|\\d+) (?:de )?locuitori\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_PARANTEZA",
+   "tipar": "\\s*\\([^()]*\\)",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_PARANTEZA_RUPTA",
+   "tipar": "\\s*\\((?:[^()]*\\bîn\\s*,[^()]*|[^()]*\\s)\\)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_STRAINE",
+   "tipar": "[^\\x00-ɏ„”“–—’‘…²³°•·×]",
+   "steaguri": 0,
+   "piese": [
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "IN:RANGE"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_REGIUNE",
+   "tipar": "\\bîn regiunea ([A-ZĂÂÎȘȚ][\\w-]*(?:[- ][A-ZĂÂÎȘȚ][\\w-]*)?)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_CAPITALA",
+   "tipar": "\\b(?:cu capitala (?:la|în)|[Aa]re capitala în orașul|[Cc]apitala (?:sa|lui|ei) este(?: orașul)?) ([A-ZĂÂÎȘȚ][\\w-]*(?:[- ][A-ZĂÂÎȘȚ][\\w-]*)?)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_SUPRAFATA",
+   "tipar": "\\bsuprafață (?:totală )?de (?:aproximativ )?(\\d[\\d.,]* (?:km²|ha))",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_DISTANTA",
+   "tipar": "\\bla (?:aproximativ |circa )?(\\d+ km) (?:(?:spre )?(?:nord|sud|est|vest)(?:-(?:est|vest))? )?de ([A-ZĂÂÎȘȚ][\\w-]*(?:[- ][A-ZĂÂÎȘȚ][\\w-]*)?)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "INTERZISE_S4_B",
+   "tipar": "\\bțar[aăi]|\\btrup[aăe]|\\bformați|\\bclub|\\bechip|\\bevolue|\\bjoac[ăa]\\b|s-a născut|\\bnaștere|științific|\\bzeu|dedicat|\\bfirm[aăe]|\\blansat|\\bprodus|\\bmedali|\\bprofesor|\\breședinț|\\bmar(?:e|ea)\\b|scufund|\\blocuri\\b|\\bmembri|\\bmeseri|\\bocupați",
+   "steaguri": 2,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:LITERAL",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_ESTE_RAU",
+   "tipar": "\\b(?:este|e) (?:un |o )?(?:râu|fluviu|pârâu|curs de apă|afluent)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "MAX_REPEAT"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_AFLUENT",
+   "tipar": "\\bafluent (?:de (?:dreapta|stânga) )?al (râului|fluviului) ([A-ZĂÂÎȘȚ][\\w-]*(?: (?:de |lui )?[A-ZĂÂÎȘȚ][\\w-]*){0,2})",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_BAZIN",
+   "tipar": "\\bdin bazinul (?:hidrografic al )?(râului|fluviului) ([A-ZĂÂÎȘȚ][\\w-]*(?: (?:de |lui )?[A-ZĂÂÎȘȚ][\\w-]*){0,2})",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_LUNGIME",
+   "tipar": "\\b(?:are|având|cu|în) (?:o )?lungime(?:a)? (?:totală )?de (?:aproximativ |circa )?(\\d[\\d.,]* km)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_FAMILIE",
+   "tipar": "\\bfamilia ([A-Z][a-z]+(?:idae|aceae|inae))\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_GEN",
+   "tipar": "\\bdin genul ([A-Z][a-z]+)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_E_SPECIE",
+   "tipar": "\\b(?:este|sunt|e) (?:o |un |singura |unica )?(?:specie|gen)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "MAX_REPEAT"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_DESCRIS",
+   "tipar": "\\b(descris|descrisă) (?:pentru prima (?:dată|oară) |prima dată )?de ([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){0,4}(?:(?:, | și | & )[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){0,4})*)(?:,? (?:în )?(?:anul )?(1[0-9]{3}|20[0-2][0-9])\\b)?",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_LEGISLATURA",
+   "tipar": "\\b(deputat|deputată|senator|senatoare)\\b(?:(?!deputat|deputată|senator|senatoare)[^.]){0,90}?\\bîn legislatura (\\d{4} ?[-–] ?\\d{4})",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT_NOT:inainte",
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT",
+    "NOT_LITERAL",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_PARTID",
+   "tipar": "\\bpe listele ((?:partidului |Partidului |formațiunii )?([A-ZĂÂÎȘȚ][\\w-]*(?: [A-ZĂÂÎȘȚ][\\w-]*){0,5}))",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_PE_RAU",
+   "tipar": "\\b(pe (?:malul (?:(?:stâng|drept|de (?:est|vest|nord|sud)) )?(?:al )?)?(?:râului|fluviului|râul|fluviul) ([A-ZĂÂÎȘȚ][\\w-]*(?: (?:de |lui )?[A-ZĂÂÎȘȚ][\\w-]*){0,2}))",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_RAION",
+   "tipar": "\\braionul ([A-ZĂÂÎȘȚ][\\w-]*(?:[- ][A-ZĂÂÎȘȚ][\\w-]*)?)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_FONDAT_AN",
+   "tipar": "\\b(fondat|fondată|înființat|înființată) (?:în|la)(?: \\d{1,2} [a-zăâîșț]+)? (?:anul )?(1[0-9]{3}|20[0-2][0-9])\\b(?!\\s*[-–])",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT_NOT:inainte",
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_text.py",
+   "nume": "_CONSTRUIT_AN",
+   "tipar": "\\b(construit|construită|ridicat|ridicată) (?:în|la)(?: \\d{1,2} [a-zăâîșț]+)? (?:anul )?(1[0-9]{3}|20[0-2][0-9])\\b(?!\\s*[-–])",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT_NOT:inainte",
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_PARANTEZA",
+   "tipar": "\\s*\\([^()]*\\)",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_STRAINE",
+   "tipar": "[^\\x00-ɏ„”“–—’‘…²³°•·×]",
+   "steaguri": 0,
+   "piese": [
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "IN:RANGE"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_TARA",
+   "tipar": "\\b(?:din|în) (?:țara )?(România|Republica Moldova|Ucraina|Rusia|Franța|Germania|Italia|Spania|Portugalia|Grecia|Turcia|Bulgaria|Serbia|Ungaria|Austria|Elveția|Olanda|Țările de Jos|Belgia|Polonia|Cehia|Slovacia|Croația|Slovenia|Bosnia și Herțegovina|Muntenegru|Albania|Macedonia de Nord|Suedia|Norvegia|Finlanda|Danemarca|Islanda|Irlanda|Regatul Unit|Marea Britanie|Anglia|Scoția|Țara Galilor|Statele Unite ale Americii|Statele Unite|SUA|Canada|Mexic|Brazilia|Argentina|Chile|Peru|Columbia|Venezuela|Cuba|China|Japonia|Coreea de Sud|Coreea de Nord|India|Pakistan|Iran|Irak|Israel|Egipt|Maroc|Algeria|Tunisia|Nigeria|Africa de Sud|Kenya|Etiopia|Australia|Noua Zeelandă|Indonezia|Filipine|Vietnam|Thailanda|Belarus|Lituania|Letonia|Estonia|Armenia|Azerbaidjan|Kazahstan|Uzbekistan|Luxemburg|Liechtenstein|Monaco|Malta|Cipru|Arabia Saudită|Siria|Liban|Iordania|Afganistan|Bangladesh|Nepal|Mongolia|Bolivia|Ecuador|Uruguay|Paraguay|Ghana|Senegal|Camerun|Angola|Mozambic|Madagascar|Tanzania)\\b(?! de )",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT_NOT:inainte",
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_TOATE_TARILE",
+   "tipar": "\\b(România|Republica Moldova|Ucraina|Rusia|Franța|Germania|Italia|Spania|Portugalia|Grecia|Turcia|Bulgaria|Serbia|Ungaria|Austria|Elveția|Olanda|Țările de Jos|Belgia|Polonia|Cehia|Slovacia|Croația|Slovenia|Bosnia și Herțegovina|Muntenegru|Albania|Macedonia de Nord|Suedia|Norvegia|Finlanda|Danemarca|Islanda|Irlanda|Regatul Unit|Marea Britanie|Anglia|Scoția|Țara Galilor|Statele Unite ale Americii|Statele Unite|SUA|Canada|Mexic|Brazilia|Argentina|Chile|Peru|Columbia|Venezuela|Cuba|China|Japonia|Coreea de Sud|Coreea de Nord|India|Pakistan|Iran|Irak|Israel|Egipt|Maroc|Algeria|Tunisia|Nigeria|Africa de Sud|Kenya|Etiopia|Australia|Noua Zeelandă|Indonezia|Filipine|Vietnam|Thailanda|Belarus|Lituania|Letonia|Estonia|Armenia|Azerbaidjan|Kazahstan|Uzbekistan|Luxemburg|Liechtenstein|Monaco|Malta|Cipru|Arabia Saudită|Siria|Liban|Iordania|Afganistan|Bangladesh|Nepal|Mongolia|Bolivia|Ecuador|Uruguay|Paraguay|Ghana|Senegal|Camerun|Angola|Mozambic|Madagascar|Tanzania)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_E_LOC",
+   "tipar": "\\b(?:comun|oraș|sat|localitat|munte|munți|râu|lac|insul|parc|pod|palat|catedral|biseric|mănăstir|castel|muze|stadion|aeroport|peșter|cetat|templ|monument|clădir|regiun|provinci|district|comitat|departament|universitat|școal|liceu|club|cartier|zon|rezervați|port|gar[aă]|piaț|strad|bulevard|cascad|vulcan|deal|vârf|câmpi|golf|peninsul|arhipelag|mină|baraj|far|hotel|teatru|sală|arenă)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:LITERAL",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_SEDIU",
+   "tipar": "\\bsediul (?:central |principal |social )?(?:se află |este |își are |e |în )?(?:în|la) (?:orașul |municipiul )?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?:[- ](?:de |pe |la )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){0,2})",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_IN_ORAS",
+   "tipar": "\\b(?:din|în) (?:orașul|municipiul) ([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?:[- ](?:de |pe |la )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){0,2})",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_MEDALIE",
+   "tipar": "\\b(?:câștigat|obținut|cucerit|câștigă|obține|cucerește)\\w* (?:și )?(medalia de (?:aur|argint|bronz))\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_PREMIU",
+   "tipar": "\\b(?:câștigat|obținut|primit|câștigă|obține|primește)\\w* (?:și )?((?:[Pp]remiul|[Tt]rofeul) [^,.;()]{2,60}?)(?= la | în | pentru | cu | din | al | acordat|[,.;]|$)",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT:inainte",
+    "AT:AT_BOUNDARY",
+    "AT:AT_END",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_ACTORI",
+   "tipar": "(?:[Rr]olurile principale (?:au fost |sunt )?(?:interpretate|jucate) de(?: către)?(?: actorii| actori)?|[Îî]n rolurile principale(?: (?:joacă|apar|au jucat|i-au avut pe|îi are pe))?(?: actorii)?|[Cc]u actorii|[Ii]nterpretat\\w* de actorii|[Îî]n distribuție (?:se află |apar |sunt )?(?:actorii )?) ([^.;()]+)",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_PROF_FRAZA",
+   "tipar": "\\b(este|era|a fost) (?:un|o) (?:(?:fost|fostă|celebru|celebră|renumit|renumită|mare|cunoscut|cunoscută|important|importantă) )?([\\wăâîșț-]+)(?: și ([\\wăâîșț-]+))?",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_POST",
+   "tipar": "\\b(joacă|evoluează|juca|evolua|a jucat|a evoluat|activează|activa|a activat) (?:pe (?:postul|poziția) de|ca|pe post de) ((?:fundaș central|fundaș stânga|fundaș dreapta|fundaș|portar|mijlocaș|atacant|extremă|inter|vârf|pivot|coordonator|intermediar|aripă|libero|centru|conducător de joc)(?: (?:central|centrală|dreapta|stânga|defensiv|ofensiv|lateral|de bandă|de margine))?)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_E_PICTURA",
+   "tipar": "\\b(?:pictur|tablou|portret|frescă|acuarel)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_PICTOR",
+   "tipar": "\\b(?:pictat\\w*|realizat\\w*|executat\\w*|creat\\w*) de (?:către )?(?:(?:pictorul|artistul|pictorița) (?:[a-zăâîșț-]+ ){0,2})?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3})|\\b(?:pictur[ăa]|tablou\\w*|portret\\w*|frescă) (?:[^.]{0,60}? )?(?:a|al) (?:pictorului |artistului )(?:[a-zăâîșț-]+ ){0,2}([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3})|\\bde pictorul (?:[a-zăâîșț-]+ ){0,2}([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3})",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT",
+    "NOT_LITERAL",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_PRODUS",
+   "tipar": "\\bprodus\\w* de (?:către )?(?:(?:compania|studioul|studiourile|casa de producție|casa de discuri|firma|producătorul|producătoarea) )?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?:[ -](?:(?:of|de|and|&|the|for|du|des) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){0,4})",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_FUNCTIE",
+   "tipar": "\\b(a fost|este|era|a deținut funcția de|a ocupat funcția de|a îndeplinit funcția de|deține funcția de|ocupă funcția de|a ocupat postul de|a servit ca) (?:în funcția de |ca )?((?:prim-ministru|prim-ministrul|ministru|ministrul|președinte|președintele|primar|primarul|guvernator|guvernatorul|ambasador|ambasadorul|prefect|prefectul|rector|rectorul|cancelar|cancelarul|vicepreședinte|vicepreședintele|premier|director|directorul|secretar general|secretarul general|consul|consulul)\\b[^,.;()]{3,80}?)(?= în (?:perioada |anii |anul |timpul )?\\d| între \\d| din \\d| până | sub | în guvernul| în cabinetul| în mandatul|[,.;]|$)",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT:inainte",
+    "AT:AT_BOUNDARY",
+    "AT:AT_END",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_E_EMISIUNE",
+   "tipar": "\\b(?:serial|emisiun|show|desen|program|telenovel|sitcom|reality|documentar|talk)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_CANAL",
+   "tipar": "\\b(?:difuzat\\w*|transmis\\w*|premiera|rulat\\w*) (?:în premieră |inițial |original |pentru prima dată )?(?:pe|de) (?:canalul |postul |rețeaua |televiziunea |postul de televiziune |canalul de televiziune )?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?:[ -](?:[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*|\\d{1,2}\\b)){0,3})",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_ROL_FILM",
+   "tipar": "\\b(?:rolul|personajul) (?:lui |ei |principal al lui |principal, )?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3})\\b,? (?:din|în) (?:serialul |filmul |filmele |sitcomul |telenovela |serialul de televiziune |producția )?(?:„([^”]{2,50})”|([A-ZĂÂÎȘȚ0-9][^,.;()]{1,50}?)(?=[,.;(]| și | pentru | alături | unde |$))",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT:inainte",
+    "AT:AT_BOUNDARY",
+    "AT:AT_END",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT",
+    "NOT_LITERAL",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_ROL_CUNOSCUT",
+   "tipar": "\\b(cunoscut|cunoscută) (?:mai ales |în special |mai ales )?(?:pentru|prin) rolul (?:lui |ei |său |sau )?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3})",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_E_COMPETITIE",
+   "tipar": "\\b(?:ediți|turul|cursa|campionat|cupa|competiți|turneu|maraton|grand prix|marele premiu|concurs|finala|sezonul)",
+   "steaguri": 2,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_CASTIGAT_DE",
+   "tipar": "\\b(?:câștigat\\w*|cucerit\\w*) de (?:către )?(?:(?:ciclistul|echipa|clubul|jucătorul|jucătoarea|pilotul|tenismanul|sportivul|sportiva|formația|selecționata) (?:[a-zăâîșț-]+ )?)?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?:[ -](?:(?:of|de|and|&|the|for|du|des) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){0,4})",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_CASTIGATOR",
+   "tipar": "\\bcâștigător(?:ul|ii)?(?: [^.]{0,40}?)? (?:a fost|este|au fost|e) (?:(?:ciclistul|echipa|clubul|jucătorul|jucătoarea|pilotul|tenismanul|sportivul|sportiva|formația|selecționata) (?:[a-zăâîșț-]+ )?)?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?:[ -](?:(?:of|de|and|&|the|for|du|des) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){0,4})",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT",
+    "NOT_LITERAL",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_CASATORIT",
+   "tipar": "\\b(căsătorit|căsătorită|s-a căsătorit|se căsătorește) (?:(?:în |din )(?:\\d{1,2} [a-zăâîșț-]+ )?\\d{4},? )?cu ([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3}(?: (?:al |a )?[IVX]+(?:-lea)?)?)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_SOTIA_LUI",
+   "tipar": "\\b(?:a fost|este|era|fiind) (?:a doua |prima )?soția (?:lui |regelui |împăratului |prințului |ducelui )([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3}(?: (?:al |a )?[IVX]+(?:-lea)?)?)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_ALT_SUBIECT",
+   "tipar": "([A-ZĂÂÎȘȚ][\\w'’-]+|\\bcare|\\bce) (?:a|au|și-a) (?:mai )?$",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "AT:AT_END",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_NU_TARA",
+   "tipar": "județ|raion|comitat|regiun|provinci|\\bland|canton|departament|țar|stat|uniun|imperi|regat",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_NU_PREMIU",
+   "tipar": "premi|medali|trofe|distin|câștig|laureat|oscar|glob|nominaliz|decor|ordin|onoare|titl|campion|cucer",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_NU_ACTORI",
+   "tipar": "rol|actor|actriț|interpret|distribuți|joacă|jucat|vedet|star|regizat|regia|regizor",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_NU_POST",
+   "tipar": "\\b(?:fundaș central|fundaș stânga|fundaș dreapta|fundaș|portar|mijlocaș|atacant|extremă|inter|vârf|pivot|coordonator|intermediar|aripă|libero|centru|conducător de joc)|post|pozi",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_NU_PICTOR",
+   "tipar": "pictor|artist|autor|maestr|realizat|pictat|creat|lucrare a",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_NU_PRODUCATOR",
+   "tipar": "produ|studio|compani|casa|firm|label|realizat|regizat|regia|regizor",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_NU_FUNCTIE",
+   "tipar": "\\b(?:prim-ministru|prim-ministrul|ministru|ministrul|președinte|președintele|primar|primarul|guvernator|guvernatorul|ambasador|ambasadorul|prefect|prefectul|rector|rectorul|cancelar|cancelarul|vicepreședinte|vicepreședintele|premier|director|directorul|secretar general|secretarul general|consul|consulul)|funcți|mandat|ales|numit|deputat|senator|consilier|lider|șef|conduc|membru",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_NU_CANAL",
+   "tipar": "canal|post|rețea|televiziun|difuz|premier|transmis|rulat|netflix|hbo|youtube|online",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_NU_PERSONAJ",
+   "tipar": "rol|personaj|interpret|jucat|joacă|apar|film|serial|teatr",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_NU_CASTIG",
+   "tipar": "câștig|învin|campion|cucer|victori|locul|impus|trofeu|titlu|medali|final|clasament|primul",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_NU_SOT",
+   "tipar": "căsător|soț|soți|văduv|nunt|partener|logodn|divorț|cuplu|iubit",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_NAT",
+   "tipar": "\\b(este|era|a fost) (?:un|o) (?:(?:fost|fostă|celebru|celebră|renumit|renumită|mare|cunoscut|cunoscută|important|importantă) )?([\\wăâîșț-]+)(?: și [\\wăâîșț-]+)? ([a-zăâîșț-]+)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_CONTINENT",
+   "tipar": "\\b(?:din|în) (Europa|Asia|Africa|America de Nord|America de Sud|America Centrală|Oceania|Antarctica)\\b(?! de | Centrală| Mică)",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT_NOT:inainte",
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_ABSOLVIT",
+   "tipar": "\\ba absolvit (?:cursurile )?((?:Universitatea|Facultatea|Academia|Conservatorul|Institutul|Colegiul|Școala|Liceul)\\b[^,.;()]{3,70}?)(?=[,.;]| în (?:anul )?\\d| din \\d| la \\d| unde | cu |$)",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT:inainte",
+    "AT:AT_BOUNDARY",
+    "AT:AT_END",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_E_PUBLICATIE",
+   "tipar": "\\b(?:ziar|revist|publicați|cotidian|săptămânal|post de radio|film|carte|roman|cântec|album|poezi|serial|imn|enciclopedi|dicționar)",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_LIMBA",
+   "tipar": "\\b(?:în|de) limb(?:a|ă) ([a-zăâîșț]+)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_GEN",
+   "tipar": "\\b(?:formați|trup|grup|cântăreț|cântăreaț|muzician|compozitor|rapper|interpret|album|single|cântec)\\w* (?:[a-zăâîșț-]+ )?(?:de )?(?:muzică )?(rock|pop|jazz|heavy metal|punk|hip hop|hip-hop|folk|blues|country|reggae|soul|funk|disco|techno|trance|manele|muzică populară|muzică ușoară|gospel|indie)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_INSTRUMENT",
+   "tipar": "\\bcânt(?:ă|a|at|ând) (?:\\w+ )?la (pian|vioară|chitară bas|chitară|violoncel|orgă|flaut|tobe|saxofon|trompetă|clarinet|nai|țambal|acordeon|harpă|contrabas|oboi|fagot|trombon|baterie)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_WORD",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/conversatie_tipuri.py",
+   "nume": "_SPORT",
+   "tipar": "\\b(?:jucător|jucătoare|campion|campioană|sportiv|sportivă|antrenor|antrenoare)(?: [a-zăâîșț-]+)? de (tenis de masă|tenis|fotbal|handbal|baschet|volei|șah|polo pe apă|rugby|hochei pe gheață|hochei|golf|badminton|snooker|biliard|squash|baseball|cricket|bowling|darts)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/romana_raspunsuri.py",
+   "nume": "_COPULA",
+   "tipar": "\\b(?:este|era|e|a fost|sunt|au fost)\\s+(?:(?:un|o|unul|una|cel|cea|niște)\\s+)?([^\\s,.;()]+)(?:\\s+([^\\s,.;()]+))?",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "IN:NEGATE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/romana_raspunsuri.py",
+   "nume": "_CUVANT",
+   "tipar": "[A-Za-zĂÂÎȘȚăâîșțÀ-ÖØ-öø-ÿ'’-]+|\\d+(?:[.,]\\d+)*",
+   "steaguri": 0,
+   "piese": [
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "IN:RANGE",
+    "MAX_REPEAT"
+   ]
+  },
+  {
+   "modul": "unelte/romana_raspunsuri.py",
+   "nume": "_NU_SCRIE",
+   "tipar": "\\b(nu scrie|nu se spune|nu apare|nu este scris|nu e scris|nu stiu|nu sunt sigur)\\b",
+   "steaguri": 0,
+   "piese": [
+    "AT:AT_BOUNDARY",
+    "BRANCH",
+    "LITERAL",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/romana_raspunsuri.py",
+   "nume": "_NUMAR_TOT",
+   "tipar": "\\d+(?:[.,]\\d+)*",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:LITERAL",
+    "MAX_REPEAT"
+   ]
+  },
+  {
+   "modul": "unelte/romana_raspunsuri.py",
+   "nume": "_LOCUITORI",
+   "tipar": "(\\d+(?:[.,]\\d+)*)\\s+(?:de\\s+)?locuitori",
+   "steaguri": 0,
+   "piese": [
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/genereaza_conversatie.py",
+   "nume": "_PERECHE",
+   "tipar": "^\\s*(?:\\d+[.)]\\s*)?(Î|I|Q|Întrebare|Question)\\s*:\\s*(.+?)\\s*\\n\\s*(R|A|Răspuns|Answer)\\s*:\\s*(.+?)\\s*$",
+   "steaguri": 10,
+   "piese": [
+    "ANY",
+    "AT:AT_BEGINNING",
+    "AT:AT_END",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT",
+    "MIN_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/genereaza_conversatie.py",
+   "nume": "_NOTA",
+   "tipar": "(?:GRADE|NOTA|NOTĂ)\\s*:\\s*(\\d+)",
+   "steaguri": 2,
+   "piese": [
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_DIGIT",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/genereaza_conversatie.py",
+   "nume": "_MOTIV",
+   "tipar": "(?:REASON|MOTIV)\\s*:\\s*(.+)",
+   "steaguri": 2,
+   "piese": [
+    "ANY",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "LITERAL",
+    "MAX_REPEAT",
+    "SUBPATTERN:captura"
+   ]
+  },
+  {
+   "modul": "unelte/ortografie_ro.py",
+   "nume": "_CUVANT",
+   "tipar": "[A-Za-zĂÂÎȘȚăâîșțÁÉÍÓÚÜÖáéíóúüöÇçÑñ]+",
+   "steaguri": 0,
+   "piese": [
+    "IN:LITERAL",
+    "IN:RANGE",
+    "MAX_REPEAT"
+   ]
+  },
+  {
+   "modul": "unelte/ortografie_ro.py",
+   "nume": "_PROPOZITIE",
+   "tipar": "(?<=[.!?…:])\\s+|\\n+",
+   "steaguri": 0,
+   "piese": [
+    "ASSERT:inapoi",
+    "BRANCH",
+    "IN:CATEGORY:CATEGORY_SPACE",
+    "IN:LITERAL",
+    "LITERAL",
+    "MAX_REPEAT"
+   ]
+  },
+  {
+   "modul": "module/model_conversatie.py",
+   "neimportat": "No module named 'torch'"
+  }
+ ]
+}

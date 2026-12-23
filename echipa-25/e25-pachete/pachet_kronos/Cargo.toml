@@ -10,3 +10,7 @@ publish = false
 path = "src/lib.rs"
 
 [dependencies]
+
+# rex (runda a cincea): proba de aur are 216 tipare x 835 de texte; fără optimizare durează ~2 minute
+[profile.test]
+opt-level = 2

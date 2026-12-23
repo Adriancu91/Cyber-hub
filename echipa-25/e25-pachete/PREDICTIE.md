@@ -255,3 +255,44 @@ granițe exacte) și `toate_sursele_in_grupe` care lipsește când granițele nu
 - **O slăbiciune a probei, prinsă de o stricare:** scoaterea cheii `inceput_amestec` trecea testul (niciun caz n-avea un
   început greșit pe o graniță găsită); am adăugat cazul „sursă rescrisă după amestec”, apoi stricarea a picat. Cealaltă
   stricare (adunarea simplă în loc de cea compensată) a picat de la început.
+
+## Runda a cincea — motorul de expresii regulate (`rex`), înainte de C2 (scrisă ÎNAINTE de cod și de probă, 21:0x)
+De ce: C2–C3 (`conversatie_chat.py` și cele 6 unelte pe care le importă) au ~240 de tipare `re`; fără un motor care dă
+exact ce dă `re` din Python 3.12, nicio verigă de conversație nu poate fi identică la octet. Inventarul (`proba/inventar_re.py`,
+citit cu `ast` și cu analizorul lui Python) arată subsetul: litere, `.`, clase (cu intervale, negare, `\d \s \w \S`),
+`^ $ \b`, alternări, grupuri cu și fără captură (și cu nume), repetări lacome și leneșe, privirile înainte / înapoi
+(pozitive și negative), steagurile `I`, `S`, `M`. Fără trimiteri înapoi, fără grupuri atomice.
+Ce rulez: `proba/valori_rex.py` (doar biblioteca standard a lui Python 3.12.3) pe fiecare tipar din inventar (cele scrise
+întregi + cele compilate la nivel de modul, inclusiv cele dinamice), peste un set de texte: articolele Wikipedia din
+`tests/aur/curatare/wikipedia_ro` (CC BY-SA 3.0 + GFDL, deja în hub), primul paragraf și propozițiile lor, plus cazuri rare
+scrise de noi. Pentru fiecare pereche (tipar, text): toate potrivirile `finditer` cu intervalele tuturor grupurilor,
+`match`, `fullmatch`, `sub` cu `[\g<0>]` (și `<\1>` când are grupuri), `split`. Suma SHA-256 pe tipar.
+
+**Pragul (nu se schimbă):** sumele identice pe toate tiparele care se pot analiza; un tipar pe care motorul îl refuză
+contează ca „diferit”. Cel puțin jumătate din tipare trebuie să aibă măcar o potrivire în texte (altfel proba e prea slabă).
+Ce cred că iese: identic pe aproape toate; riscurile, în ordine: (1) `IGNORECASE` cu literele care au mai multe forme
+(tabelul de excepții al lui Python, `ı`, `ſ`, `K`), (2) potrivirile goale în `finditer` / `sub` / `split` (regula
+„must_advance” din 3.7), (3) repetările unui grup care poate fi gol, (4) `\b` și `\B` pe textul gol, `$` înaintea
+ultimului `\n`. Dacă ies diferențe, le scriu aici întâi și abia apoi repar motorul (nu pragul).
+
+### Prima rulare (21:1x) și stricările de probă
+- Prima rulare: **176 / 176 identice** (ca în predicție). Apoi stricările (motorul stricat intenționat, pe rând):
+  lacom → leneș la `{m,n}` a picat (1 tipar), `\w` = `isalpha` în loc de `isalnum` a picat (14 tipare); dar **patru
+  stricări au trecut**: `$` fără regula „înaintea ultimului `\n`”, fără regula „must_advance”, fără tabelul de excepții
+  `IGNORECASE`, `\b` adevărat pe textul gol. Deci proba era prea slabă exact la riscurile (1), (2), (4) din predicție.
+- Repararea (la intrări, nu la prag): fiecare paragraf intră și cu `\n` la capăt și cu litere mari; texte rare noi cu
+  `ı ſ K`; plus un set de tipare de stres scrise de noi (`proba/valori_rex.py`, `STRES`) pentru potrivirile goale,
+  repetările grupurilor goale, `$`, `\b`/`\B`, `IGNORECASE`, privirile. Pragul rămâne: toate sumele identice, iar
+  fiecare stricare de mai sus trebuie să pice.
+
+### Rezultatul (scris după probă, 21:2x)
+- Cu proba întărită (835 de texte, 176 + 40 de tipare): prima rulare a dat **2 diferite**, amândouă din tiparele de stres,
+  exact riscul (3): `(a*)*b` și `(\s*)+$`. Motorul meu respingea trecerea goală prin corpul repetării; `_sre` o primește
+  și abia apoi oprește repetarea (grupul ia intervalul gol). Am reparat motorul (instrucțiunea `Progres` sare la ieșire),
+  nu pragul → **216 / 216 identice**. Niciun tipar real al lui Kronos n-a fost diferit, nici înainte, nici după.
+- Stricările, după întărire: `$` fără `\n` final (6 diferite), fără „must_advance” (bucla nu se mai termină: `finditer`
+  pe o potrivire goală rămâne pe loc; testul nu trece), fără excepțiile `IGNORECASE` (3), `\b` adevărat pe textul gol (1),
+  trecerea goală respinsă ca înainte (2), privirea negativă tratată ca pozitivă (6); din prima rundă: lacom → leneș (1),
+  `\w` = `isalpha` (14). Toate 8 pică.
+- Timpul: proba durează ~17 s optimizată, ~110 s fără; am pus `[profile.test] opt-level = 2` în `Cargo.toml`, ca
+  `cargo test` întreg să rămână sub un minut (35 s aici).
