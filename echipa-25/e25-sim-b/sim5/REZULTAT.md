@@ -21,8 +21,8 @@ L8-s1 la T (1.675 de pași, bugetul fișei): **2,1596**. L8-s2 (zgomotul) nu s-a
    mari) e încă în partea lentă (+0,023 față de 4 straturi la 1.650).
 3. **Nu e de vină tăierea gradientului** (fără ea: mult mai rău) **și nici lr-ul prea mare** (5e-4: mai rău). Ambele predicții ale mele
    despre cauză au fost greșite.
-4. **Probabil (nemăsurat):** la fel și la SIM-2 al lui e25-sim-a — acolo 6 × 256 la 1.075 de pași (2,2934) e mai slab decât 4 × 256 la
-   1.050 (2,2721), citit din json-urile lor. Deci câștigul „G mai bun decât L” din SIM-2 poate măsura în parte pornirea lentă a lui L.
+4. **Probabil (nemăsurat):** la fel și la SIM-2 al lui e25-sim-a — acolo, la 1.050 de pași, 6 × 256 (2,3006) e mai slab decât 4 × 256
+   (2,2721), iar la 1.650 tot (2,1491 față de 2,1400), citit din json-urile lor. Deci câștigul „G mai bun decât L” din SIM-2 poate măsura în parte pornirea lentă a lui L.
 5. Viteza pe mașina asta (din rulări): 4 straturi 0,325 s/pas, 8 straturi 0,685 s/pas (raport 2,11; o probă scurtă de 60 de pași
    dăduse 1,78; socoteala cercetașului: 1,79). Bugetele în pași ale fișei au rămas neschimbate.
 
