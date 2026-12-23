@@ -1,0 +1,34 @@
+{
+ "arc_challenge_test": {
+  "autor": "Clark et al., „Think you have Solved Question Answering? Try ARC” (2018)",
+  "data_accesarii": "2026-12-23",
+  "licenta": "CC BY-SA 4.0 (fișa setului, Allen Institute for AI)",
+  "octeti": 203808,
+  "sha256": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+  "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet"
+ },
+ "arc_easy_test": {
+  "autor": "Clark et al., „Think you have Solved Question Answering? Try ARC” (2018)",
+  "data_accesarii": "2026-12-23",
+  "licenta": "CC BY-SA 4.0 (fișa setului, Allen Institute for AI)",
+  "octeti": 346257,
+  "sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+  "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Easy/test-00000-of-00001.parquet"
+ },
+ "gsm8k_test": {
+  "autor": "Cobbe et al., „Training Verifiers to Solve Math Word Problems” (2021), scrise de oameni",
+  "data_accesarii": "2026-12-23",
+  "licenta": "MIT (Copyright (c) 2021 OpenAI; textul licenței în EXAMEN/LICENTE.md)",
+  "octeti": 419088,
+  "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+  "url": "https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/main/test-00000-of-00001.parquet"
+ },
+ "piqa_ron": {
+  "autor": "Chang et al., „Global PIQA” (2025), grupurile 0006 și 0143 (vorbitori nativi de română)",
+  "data_accesarii": "2026-12-23",
+  "licenta": "CC BY-SA 4.0 (fișa setului; folosire doar pentru evaluare, fără antrenare pe el)",
+  "octeti": 106406,
+  "sha256": "fd3257d9846db8f2f768e7c5df2289377af245c3f4157aec521fbc0948a7a4cb",
+  "url": "https://huggingface.co/datasets/mrlbenchmarks/global-piqa-nonparallel/resolve/7394a871c9257746234b2f189bc585734862aa18/data/nonparallel_ron_latn.tsv"
+ }
+}
