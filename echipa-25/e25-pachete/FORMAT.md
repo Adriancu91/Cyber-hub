@@ -16,7 +16,7 @@ există deja.
 |---|---|---|
 | `ferestre.bin` | începutul și grupa fiecărei ferestre (§2–§4) | **crate-ul** (identic la octet, §9) |
 | `FORMAT.md` | text fix din unealtă (`pachet_os.FORMAT_MD`) | **crate-ul** (identic la octet) |
-| `reteta.json` | setările rulării + sumele (§5) | nu încă (§7, Î4) |
+| `reteta.json` | setările rulării + sumele (§5, §12) | **crate-ul** (identic la octet, din `rezultat.json` al rulării, §12) |
 | `start_f32.kgr` | greutățile de la pasul 0, KGR1 F32 (`integrare/kronos/format_greutati.md`), lipsește cu `--fara-start` | nu (se trag pe placă, §7, Î5) |
 | `SHA256SUMS` | suma fiecărui fișier de mai sus | **crate-ul** (din fișierele date) |
 
@@ -89,7 +89,7 @@ Unealta mai refuză: `--amestec-2` (tragere schimbată după ceas), `--ferestre-
    Consumă exact n numere de 64 de biți. **Cu n = 1 PyTorch ia alt drum** (măsurat: 108 din 200 de semințe dau altă
    grupă decât prima tragere cu n = 2), deci lot 1 cu amestec e refuzat de crate.
 
-## 5. `reteta.json` (din cod; crate-ul nu-l scrie încă)
+## 5. `reteta.json` (din cod; crate-ul îl scrie din pasul 8, §12)
 
 `json.dumps(…, ensure_ascii=False, indent=1)`. Cheile, în ordine: `ce_este`, `din_rulare`, `samanta`, `argumente` (toate
 argumentele `laborator_date` ale rulării, din `rezultat.json`, cu sămânța schimbată), `comanda_windows`, `setari_model`
@@ -118,14 +118,19 @@ citire (început, versiune, mărime, nume ne-UTF-8), sume greșite sau lipsă î
 - **Î3 — proba pe un pachet real.** Harta `lucru/laborator/harta_surse_w2.json` și `rezultat.json` ale rulărilor nu sunt în
   depozitele publice. Cu ele, crate-ul trebuie să dea `ferestre.bin` cu suma `324c1e68…` (S160, 1163) — de făcut de
   Kronos / OS acolo unde stau fișierele.
-- **Î4 — `reteta.json` fără Windows.** Azi rețeta se ia dintr-o rulare din Windows (`--din-rulare`). O rulare pregătită
-  direct în OS n-are de unde. Cine hotărăște ce conține atunci (centrul / Kronos)? Până atunci crate-ul face doar ferestrele.
+- **Î4 — `reteta.json` fără Windows (deschisă, la Kronos).** Crate-ul scrie acum rețeta exact ca `pachet_os.py` (§12),
+  dar tot pornind de la `rezultat.json` al unei rulări din Windows (`--din-rulare`). O rulare pregătită direct în OS n-are
+  `rezultat.json`: ce pune atunci în `argumente`, `referinta` (pașii de referință) și `versiuni` rămâne de hotărât.
 - **Î5 — `start_f32.kgr`.** Încorporările se trag cu generatorul plăcii (CUDA): nu se poate repeta pe procesor. Rămâne
   pe Windows sau se copiază din pachetul vechi (cum face `pachet_os_amestec.py`).
 - **Î6 — rândurile `\r\n`.** Pachetele noi făcute în OS: `\r\n` (aceleași sume ca până acum) sau `\n`? Crate-ul face
   implicit cum ceri; cititorul crate-ului primește ambele.
-- **Î7 — `pachet_os_amestec.py` (S219).** A doua unealtă (șirul unic W2 + conversație, a 8-a grupă `conversatie`, alegerea
-  cu `random.Random(samanta).sample` din Python) nu e acoperită aici; ar cere și generatorul lui Python.
+- **Î7 — (închisă) `pachet_os_amestec.py` (S219).** Generatorul lui Python se reface exact (§13): Kronos nu trebuie să
+  schimbe nimic ca pachetele S219 să se poată face fără Python. Rămâne doar startul copiat (`--start`, vezi Î5 și §13).
+- **Î8 — câmpurile de ceas și de mașină.** `index.json` (§11) și șirul unic (§13) au `scris_la`, `secunde`,
+  `ram_varf_mb`, `sursa.octeti` (mărimea fișierului `.pt`) și `legare`: nu vin din date, deci nimeni nu le poate reface.
+  Proba „identic” le ia din ieșirea Python. Pentru pachetele făcute în OS: le scrie OS-ul cu ceasul lui (propunere), sau
+  Kronos le scoate din formatul care se compară?
 
 ## 8. Ce citește OS-ul (doar ca să știm granița)
 
@@ -158,3 +163,77 @@ bucăți (`bucata_NNNNN.bin` + `index.json`, `unelte/date_bucati.py scrie`) — 
 (b) harta grupelor (`harta_surse_w2.json`: intervalele și `parte_reala`) — o face `unelte/harta_surse_w2.py` din surse;
 (c) sursele W2 și curățarea lor (descărcare, filtrare, amestec), care nu sunt în depozitele publice ca text.
 Regulile `cod` (versiunea 3, `BUCATI_COD`) și `gpt2` (versiunea 1) nu sunt făcute: crate-ul le refuză.
+
+## 11. Șirul de simboluri pe bucăți (pasul 6; `unelte/date_bucati.py scrie`, din cod)
+
+`date_bucati.py scrie --sursa lucru/cache/simboluri_<cheie>.pt --iesire <dosar> [--marime 50000000] [--tokenizer …]
+[--minim-liber-gb 20]`. Sursa e un tensor 1D `int16` sau `int32` (`torch.save`). În dosar:
+- `bucata_NNNNN.bin` (5 cifre, de la 0): câte `marime` simboluri, ultima cu restul; doar octeții little-endian ai
+  tipului, fără antet. Bucata i începe la simbolul i × `marime`.
+- `index.json`: `json.dumps(…, indent=1, ensure_ascii=False)`, fără rând nou la sfârșit (`\r\n` pe Windows), cheile în
+  ordinea: `versiune` (1), `tip` (`int16` / `int32`), `ordine_octeti` (`little`), `marime_bucata`, `simboluri_total` (cele
+  scrise), `simboluri_sursa`, `partial`, `sha256_tot` (SHA-256 pe toate bucățile la rând), `sursa` {`fisier` = calea
+  `.pt` cum a fost dată, cu `/`; `octeti` = mărimea ei}, `tokenizer` ({`fisier`, `sha256`} sau `null`), `bucati` (listă de
+  {`fisier`, `inceput`, `simboluri`, `sha256`}), `scris_la` (`%Y-%m-%dT%H:%M:%S`, ora locală), `secunde` (rotunjit la
+  2 zecimale), `ram_varf_mb` (Windows: întreg; altfel `null`), și doar dacă e parțial `nota_partial`
+  („scrise k/n bucăți: restul ar fi lăsat discul sub X GB liberi”).
+- **Parțial:** dacă discul ar coborî sub `--minim-liber-gb`, se scriu doar primele bucăți care încap. Crate-ul primește
+  „câte încap” (`Metadate::doar_primele`), nu se uită la disc.
+- **Ce nu vine din date (Î8):** `sursa.fisier`, `sursa.octeti`, `scris_la`, `secunde`, `ram_varf_mb`. Crate-ul le
+  primește în `bucati::Metadate`; cu ele, `index.json` e identic la octet.
+- Citirea (`CititorBucati`): refuză altă versiune decât 1; tipul din index. `verifica`: SHA-ul fiecărei bucăți și al
+  șirului întreg. Crate-ul: `bucati::citeste_index`, `bucati::verifica` (plus mărimea și începutul fiecărei bucăți).
+
+## 12. `reteta.json` scrisă de crate (pasul 8; `pachet_os.main`, din cod și măsurat)
+
+`reteta::pachet_os` face tot dosarul (`FORMAT.md`, `ferestre.bin`, `reteta.json`, `SHA256SUMS`) ca unealta cu
+`--fara-start`. Ce contează la octet (fiecare verificat pe probă):
+- **`argumente`:** în ordinea parserului `laborator_date.parser()` (27 de chei, de la `reteta` la `qk_norm`); din
+  `rezultat.json` se iau doar cheile parserului (cele în plus cad), cu valorile **așa cum sunt** (un `1` rămâne `1`, nu
+  `1.0`); lipsă una → refuz. Refuzuri ca unealta: rețeta 1 cu k < 2 sau `minute_bucati` ≤ 0, `amestec_2`, `ferestre_trepte`.
+- **`comanda_windows`:** `python -X utf8 unelte/laborator_date.py --reteta <r>` + fiecare argument diferit de implicit
+  (egalitatea Python: `60 == 60.0`, `True == 1`), plus mereu `--iesire`; adevărat → doar `--opțiune`; `None` → nimic;
+  altfel `--opțiune str(v)` (`1e-05`, `38.0`). **Asta citește OS-ul azi** (`antrenare_reteta::comanda_windows`, refuză `\`).
+- **`setari_model`:** `laborator_trepte.setari_model` (`incalzire_secunde` = minute × 60.0 etc.; `k_bucata` = `k` la
+  rețeta 1, altfel 1; `minute_bucati` = al rulării la rețeta 1, altfel 0.0), cu `cale_tokenizer` = `date/ws/bpe_16384.json`.
+- **Numerele reale** ca `repr` din Python (cel mai scurt, iar dintre cele mai scurte cel mai apropiat; `1e-08`, `1e+16`);
+  `rezerva_fata_de_cea_mai_lunga` = pași ÷ pașii celei mai lungi; `pasi_ceruti` = ⌈1,3 × cea mai lungă⌉ (în virgulă mobilă).
+- **`referinta.rulari[].dosar`** = `Path(d).as_posix()` (`/` de la sfârșit tăiat); `versiuni` = `null` dacă lipsește.
+- **`date`** (fără `--fara-sume-date`): sumele tuturor fișierelor din `lucru/bucati/w2_amestec_be12` (și `index.json`),
+  în ordinea numelor, plus harta și tokenizerul, cu căile fixe din unealtă (nu cele ale rulării).
+- **Ce nu face:** `start_f32.kgr` (placa, Î5); cu start, `reteta.start` ar avea `parametri` și `init_pe`.
+- Pe Windows, `sorted` pe căi nu ține cont de litere mari / mici; numele de azi sunt toate mici, deci nu contează.
+
+## 13. Pachetul S219 pe șirul unic (pasul 7; `unelte/pachet_os_amestec.py`, din cod și măsurat)
+
+**`sir`:** bucățile surselor, în ordine; numele primei surse rămân, un nume deja folosit devine `bucata_<nr>` cu nr =
+1 + cel mai mare număr de până atunci. `index.json` nou: ca §11, dar `sursa` = {`fel`: „șir unic (S219)”, `surse`
+(granițele: `sursa`, `inceput`, `simboluri`, `sha256_tot`), `legare`: `hard link` / `copiere`}, fiecare bucată are și `din`,
+fără `ram_varf_mb`, `tokenizer` = al primei surse (toate trebuie să aibă același tip și tokenizer). Crate: `s219::leaga_sir`.
+
+**`pachet`:** din pachetul vechi (`ferestre.bin`, `reteta.json`): N ferestre, m = `round(N × procent / 100)` (rotunjire la
+par); `rng = random.Random(samanta)`; indicii = `sorted(rng.sample(range(N), m))`; apoi m × `rng.randint(lo, hi)`, cu
+lo = începutul ultimei surse, hi = lo + simbolurile ei − (context + K). Ferestrele alese primesc începuturile noi, în ordinea
+indicilor, și grupa 7 = `conversatie` (a 8-a). `FORMAT.md` = textul fix al unealtei S219; `index.json` = copia celui al
+șirului; `reteta.json` = cea veche cu `ce_este`, `ferestre`, `start`, `sha256` (și `date`) schimbate pe loc și
+`din_pachet`, `amestec_conversatie`, `sir` adăugate la sfârșit (`%g` pentru procent: `12.5`, `87.5`). Crate: `s219::pachet`.
+
+**Generatorul lui Python, exact** (`pyrandom.rs`, verificat pe 10 semințe, și negative și peste 2^64):
+1. pornirea: MT19937 cu „init_by_array” pe cuvintele de 32 de biți ale lui |samanta| (de jos în sus; 0 → [0]);
+2. `getrandbits(k)`: cuvinte de 32 de biți, primul = partea de jos, ultimul tăiat la biții de sus de care e nevoie;
+3. `_randbelow(n)`: `getrandbits(n.bit_length())` până iese < n; `randint(a, b)` = a + `_randbelow(b − a + 1)`;
+4. `sample(range(n), k)`: drumul „listă” dacă n ≤ 21 + (4^⌈log₄ 3k⌉ dacă k > 5), altfel drumul „mulțime” (trage din nou
+   cât iese un indice deja ales). Logaritmul e socotit pe întregi (3k nu e niciodată o putere a lui 4); crate-ul refuză
+   k > 2^40, unde virgula mobilă a lui Python ar putea alege altfel.
+
+**Ce nu face:** `--start` (copierea modelului antrenat după verificarea formei KGR1); `reteta.start` rămâne `null`.
+
+## 14. Proba de aur a pașilor 6–8 (rezultat)
+
+`proba/proba_aur_2.py` rulează uneltele neschimbate pe o copie a clonei Kronos (Python 3.12.3, PyTorch 2.14.1+cpu): 3 texte
+ale proiectului (6.000 / 2.500 / 1.200 de caractere) → tokenizerul W2 (din `mic_f32.kgr`) → 3 șiruri pe bucăți (int16 cu
+7 și 5 bucăți, int32 cu 8) → 3 pachete `pachet_os` (uniform, amestec text cu `--samanta` și `--pasi`, „natural”; cu și
+fără sumele datelor) → șirul unic (12 bucăți) → 3 pachete S219 (10 % / 50 % / 12,5 %; drumul „mulțime” și drumul „listă”;
+sămânță negativă). `tests/pachet_intreg.rs` face tot lanțul **doar cu crate-ul, din text**: toate cele 63 de fișiere
+de ieșire (32 de bucăți, 4 `index.json`, 27 de fișiere în cele 6 pachete) sunt **identice la octet**. Din Python se iau doar câmpurile Î8.
+`tests/python.rs`: `repr` și `%g` pe ~950 de numere reale, `json.dumps` pe texte și structuri, generatorul pe 160 de rânduri.

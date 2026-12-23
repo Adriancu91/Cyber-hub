@@ -15,6 +15,12 @@ Codul din `pachet_kronos/` e scris de noi în această sesiune. Nu e copiat și 
 | `src/tokenizer.rs` | descrierea din hub `integrare/kronos/format_greutati.md` → „Tokenizerul” (a proiectului) | scris din descriere; verificat față de `module/tokenizer_bpe.py` |
 | `src/unicode_clase.rs` | **date** scoase din Python 3.12.3 (Unicode 15.0): `str.isalnum/isdecimal/isspace` pe tot Unicode-ul (`proba/tabel_unicode.py`) | tabel generat, nu cod |
 | `src/json.rs` | RFC 8259 (JSON) | scris din standard |
+| `src/pyjson.rs` | documentația Python 3.12: modulul `json` (`dumps`, `indent`, `ensure_ascii`), `float.__repr__`, „Format Specification Mini-Language” (`g`), `pathlib.PurePosixPath` | scris din descriere; verificat pe valori scoase din Python 3.12 (`proba/valori_python.py` → `tests/aur/python.txt`) |
+| `src/generator.rs`, `din_cheie` | algoritmul „init_by_array” al autorilor MT19937 (Matsumoto & Nishimura, definiția de referință din 2002) | scris din descrierea algoritmului; verificat prin valorile `random.Random` din Python 3.12 |
+| `src/pyrandom.rs` | documentația Python 3.12, modulul `random` (`getrandbits`, `randint`, `sample`) și **comportamentul măsurat** al lui (`tests/aur/python.txt`) | nicio linie din Python; regulile sunt verificate pe 160 de rânduri de aur |
+| `src/bucati.rs`, `src/reteta.rs`, `src/s219.rs` | citirea codului Kronos `unelte/date_bucati.py`, `unelte/pachet_os.py`, `unelte/pachet_os_amestec.py`, `unelte/laborator_date.py` (`parser`), `unelte/laborator_trepte.py` (`setari_model`) (depozitul `Adriancu91/cyberspace`, al proiectului) | aceleași reguli, scrise în Rust din descriere (`FORMAT.md` §11–§13) |
+| `src/FORMAT_S219.md` | **textul** `pachet_os_amestec.FORMAT_MD` scris de unealta S219 în fiecare pachet | dată, nu cod: trebuie să fie identic la octet |
+| `tests/aur/pachet_intreg/*` | ieșirile uneltelor Kronos neschimbate (`proba/proba_aur_2.py`) pe texte ale proiectului (din hub: `integrare/kronos/PACHET_OS.md`, `format_greutati.md`, `echipa-25/REGULI.md`) și pe hărți / rulări inventate | date de probă; nu se antrenează nimic pe ele |
 | `tests/aur/tokenizer.jsonl` | simbolurile date de `module/tokenizer_bpe.py`; textele: ale proiectului (hub, depozitul Kronos) și șiruri la întâmplare | date de probă |
 | `tests/aur/pachete/*` | ieșirile unealtei `pachet_os.py` (rulată neschimbată de `proba/proba_aur.py`) pe hărți mici inventate | date de probă |
 

@@ -7,10 +7,14 @@
 //! - [`kfe1::Ferestre`]: `ferestre.bin` (KFE1 v1), scris și citit;
 //! - [`format_md`]: `FORMAT.md`, textul fix pe care îl scrie unealta;
 //! - [`sha256sums`] / [`verifica_sume`]: `SHA256SUMS` (SHA-256 scris de noi, [`sha256`]);
-//! - [`tokenizer::Tokenizer`]: textul → simboluri (BPE, regulile `ws` ale datelor W2) și înapoi.
+//! - [`tokenizer::Tokenizer`]: textul → simboluri (BPE, regulile `ws` ale datelor W2) și înapoi;
+//! - [`bucati`]: șirul de simboluri pe bucăți, `bucata_NNNNN.bin` + `index.json` (`unelte/date_bucati.py`);
+//! - [`reteta::pachet_os`]: pachetul întreg cu `reteta.json` (`unelte/pachet_os.py --fara-start`);
+//! - [`s219`]: șirul unic W2 + conversație și pachetul lui (`unelte/pachet_os_amestec.py`), cu generatorul lui Python
+//!   ([`pyrandom`]); [`pyjson`]: JSON și numerele scrise exact ca Python.
 //!
-//! Nu face: `start_f32.kgr` (greutățile de start se trag pe placă, cu generatorul plăcii) și `reteta.json` (vezi
-//! `../FORMAT.md` §5 și §7). Fără `std`, fără dependențe: se poate lega în nucleul OS-ului.
+//! Nu face: `start_f32.kgr` (greutățile de start se trag pe placă, cu generatorul plăcii; vezi `../FORMAT.md` §7, Î5).
+//! Fără `std`, fără dependențe: se poate lega în nucleul OS-ului.
 
 #![no_std]
 

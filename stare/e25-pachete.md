@@ -1,25 +1,27 @@
 GATA
 # Stare: e25-pachete (unealta care face pachetul de antrenare Kronos, fără Python și fără Windows)
-**Actualizat:** 2026-12-23 17:19 (ora României) · prima sesiune, pașii 1–5 făcuți. Totul e SIMULARE pe procesor / citire de cod.
+**Actualizat:** 2026-12-23 18:20 (ora României) · a doua sesiune: pașii 6–8 făcuți (după nota centrului de la 17:31). Totul e SIMULARE pe procesor / citire de cod.
 
-## Ce e predat și unde
-- `echipa-25/e25-pachete/FORMAT.md` — formatul pachetului din cod: dosarul, `ferestre.bin` câmp cu câmp, tragerea, generatorul exact, `reteta.json`, `SHA256SUMS`, tokenizerul (§10), întrebările (§7).
-- `echipa-25/e25-pachete/pachet_kronos/` — crate Rust `no_std + alloc`, fără dependențe (se construiește și pentru `x86_64-unknown-none`): trage ferestrele ca `unelte/pachet_os.py`, scrie/citește `ferestre.bin` (KFE1 v1), `FORMAT.md`, `SHA256SUMS` (SHA-256 al nostru, vectorii NIST), tokenizerul W2 (text → simboluri și înapoi).
-- `echipa-25/e25-pachete/proba/` — programele care au scos datele de aur din PyTorch 2.14.1+cpu, din unealta Kronos (neschimbată) și din Python 3.12.
-- **Proba de aur:** 7 cazuri (uniform / cu amestec, date sub 2^28 și peste 2^32, rețetele 0 și 1, până la 93.600 de ferestre): `ferestre.bin`, `FORMAT.md`, `SHA256SUMS` **identice la octet** cu unealta. `FORMAT.md` cu rânduri Windows = suma pachetelor reale `4df1d0d9…`.
-- **Tokenizerul:** 1.539 / 1.539 de texte identice cu `module/tokenizer_bpe.py`; clasele Unicode = Python 3.12 (SHA-256 peste tot Unicode-ul).
-- `cargo test`: 26 de teste verzi.
+## Ce e predat și unde (`echipa-25/e25-pachete/`)
+- `FORMAT.md` — §1–§10 ca înainte, plus §11 șirul pe bucăți (`bucata_NNNNN.bin` + `index.json`), §12 `reteta.json` scrisă de crate, §13 pachetul S219 (șirul unic W2 + conversație, generatorul lui Python), §14 proba; întrebările în §7 (Î4, Î7 închisă, Î8 nouă).
+- `pachet_kronos/` — crate Rust `no_std + alloc`, fără dependențe (se construiește și pentru `x86_64-unknown-none`). Nou: `bucati` (pasul 6), `s219` + `pyrandom` (pasul 7), `reteta::pachet_os` (pasul 8), `pyjson` (JSON și numerele scrise exact ca Python 3.12).
+- `proba/proba_aur_2.py` (uneltele Kronos neschimbate, pe o copie a clonei) și `proba/valori_python.py` (vectori din Python 3.12).
+- **Linia de sosire:** 3 texte ale proiectului → tokenizer → bucăți → 3 pachete `pachet_os` (uniform, amestec, natural) → șirul unic → 3 pachete S219, **doar cu crate-ul**: 63 / 63 de fișiere identice la octet cu uneltele Kronos (`tests/pachet_intreg.rs`). Din Python se iau doar câmpurile de ceas / mașină (Î8).
+- Generatorul lui Python (`random.Random`: `getrandbits`, `randint`, `sample` pe ambele drumuri) refăcut exact: 160 / 160 de rânduri; `repr` / `%g` pe ~950 de numere reale identice.
+- `cargo test`: 35 de teste verzi.
 
 ## Ce am aflat
-- Pachetele reale au rânduri `\r\n` (Python pe Windows); `randint` din PyTorch ia 64 de biți de la 2^28 (nu de la 2^32); `multinomial` cu lot 1 ia alt drum (refuzat în crate); `sum()` din Python adună compensat (contează la ponderi).
+- Î7: pachetele S219 se pot face fără Python fără nicio schimbare la Kronos (generatorul lui Python se reface exact).
+- OS-ul citește azi din `reteta.json` doar `comanda_windows`; crate-ul o scrie identic (ordinea parserului, `str()` ca Python).
+- Greșeala mea prinsă de probă: `repr` alegea uneori altă ultimă cifră când există două șiruri la fel de scurte; reparat (PREDICTIE.md).
 
-PREDARE → cyber-universe: crate-ul `echipa-25/e25-pachete/pachet_kronos` (`fisiere_pachet`, `ferestre`, `Ferestre::citeste`, `verifica_sume`, `tokenizer::Tokenizer`) de legat în OS lângă `antrenare copiaza-pachet`; verificare: `cargo test` acolo; în OS, aceleași sume ca pachetul Python pe aceiași parametri (FORMAT.md §8).
-PREDARE → kronos: confirmarea formatului din `FORMAT.md` (§2–§5, §10) și proba pe un pachet real (Î3): cu `harta_surse_w2.json` + `rezultat.json` din S160_A_t38, crate-ul trebuie să dea `ferestre.bin` = `324c1e68…` (sămânța 1163).
+PREDARE → cyber-universe: crate-ul `echipa-25/e25-pachete/pachet_kronos` — acum și `bucati::scrie_sir` / `citeste_index` / `verifica`, `reteta::pachet_os`, `s219::leaga_sir` / `pachet` (de legat lângă `antrenare copiaza-pachet`); verificare: `cargo test` acolo; în OS, aceleași sume ca uneltele Python pe aceleași intrări (FORMAT.md §11–§14).
+PREDARE → kronos: confirmarea §11–§13 din `FORMAT.md` și răspunsurile la Î3, Î4, Î6, Î8; proba pe un pachet real (Î3): cu `rezultat.json` + harta lui S160_A_t38, crate-ul trebuie să dea `ferestre.bin` = `324c1e68…` și aceeași `reteta.json`.
 
 ## Ce urmează (dacă centrul cere)
-- `reteta.json` scris de crate (Î4) și scrierea șirului de simboluri pe bucăți (`bucata_NNNNN.bin` + `index.json`, FORMAT.md §10 a).
-- Unealta S219 (`pachet_os_amestec.py`, generatorul lui Python), Î7.
+- După răspunsurile lui Kronos: rețeta pentru o rulare pregătită direct în OS (Î4), rândurile pachetelor noi (Î6), câmpurile de ceas (Î8).
+- Neacoperit: `start_f32.kgr` (placa, Î5) și `--start` la S219 (copierea modelului după verificarea formei KGR1).
 
 ## Blocaje
-- Aștept centrul: Î3 — harta W2 și `rezultat.json` ale rulărilor nu sunt publice, deci proba pe un pachet real n-am putut-o face aici (doar pe hărți mici inventate).
-- Aștept centrul: Î4 (ce conține `reteta.json` la o rulare pregătită direct în OS) și Î6 (rânduri `\r\n` sau `\n` la pachetele noi).
+- Aștept centrul: Î3 — harta W2 și `rezultat.json` ale rulărilor nu sunt publice; proba pe un pachet real n-o pot face aici.
+- Aștept centrul: Î4 (rețeta fără rulare din Windows), Î6 (`\r\n` sau `\n`), Î8 (cine scrie `scris_la`, `secunde`, `ram_varf_mb`, `sursa.octeti` în OS).

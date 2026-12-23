@@ -50,3 +50,13 @@ mine (un text mic al proiectului → tokenizer → șir). Apoi crate-ul cu acele
   numere reale), `Path.as_posix`, `math.ceil(1.3 × pași)`.
 - **Linia de sosire (text mic → pachet întreg):** cred că iese identic la toate fișierele, în afară de câmpurile de ceas
   și de mașină de mai sus, care se dau crate-ului ca intrare.
+
+## Rezultatul pașilor 6–8 (scris după probă, 18:4x)
+- **Pasul 6:** bucățile identice; `index.json` identic cu cele 5 câmpuri de ceas / mașină luate din Python. Ca în predicție.
+- **Pasul 7:** generatorul lui Python refăcut exact (cele 160 de rânduri de probă, apoi cele 3 pachete): `ferestre.bin`,
+  `index.json`, `reteta.json`, `SHA256SUMS` identice. Ca în predicție. **O greșeală de-a mea, prinsă de probă:** primul meu
+  `repr` (cel mai scurt șir dat de Rust) alegea uneori altă ultimă cifră decât Python când există două șiruri la fel de
+  scurte (ex. `…484.3` față de `…484.2`; Python îl ia pe cel mai apropiat). Reparat înainte de proba pachetelor; pragul
+  n-a fost schimbat.
+- **Pasul 8:** `reteta.json` identic în toate cele 3 cazuri `pachet_os` (și în cele 3 S219, care o rescriu). Ca în predicție.
+- **Linia de sosire:** text → pachet întreg doar cu crate-ul: 63 / 63 de fișiere identice la octet.
