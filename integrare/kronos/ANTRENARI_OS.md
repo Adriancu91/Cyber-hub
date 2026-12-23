@@ -91,3 +91,45 @@ Dacă sesiunea OS spune că pentru șirul unic sau pentru startul antrenat e nev
 - **Ghicitul Kronos:** N1 ~0,85 (0,70–1,00), N2 ~35, N4 ~60; română ~1,25 (1,24–1,26); „conversația crește” ~65 %.
 
 **Ce ne trebuie după:** raportul întreg în `rezultate/os-automat/` (cu biții și octeții pe cele trei texte) și modelul adus în `C:\Kronos\cyber-test\kgr-din-os\`.
+
+## M-A · MĂRIREA, brațul A: 12 × 768 din modelul K-C1, o noapte (304 min, cu bucăți), pe candidatul cu K1 reparat (S224 la Kronos)
+- **Scrisă:** 2026-12-23 19:15, înainte de probă · **stare:** cerută pentru noaptea 23→24; o pornește centrul când sunt îndeplinite condițiile de mai jos (ultima pornire ~00:00, ca antrenarea + notele să se termine până la 07:00).
+- **„Da”-ul lui Adrian:** `COMENZI.md` C-205 (nota centrului 23 dec 10:40: mărirea la 16 × 768, cu comparația mărit / nemărit la același timp de placă). Brațul A e mărimea de azi (#513, 12 × 768), deci și în granițele Kronos.
+- **Pre-înregistrarea (regula A / B, scrisă înainte de orice cifră):** `docs/preinregistrari/2026-12-23_marire_16x768.md` (S222, 18:25) în repo-ul Kronos, cu nota „înainte de pornirea brațului A” adăugată la S224.
+- **Ce e nou față de K-C1:** (1) **startul = modelul K-C1** `model_513_pas_117204.kgr` (`cf929935…291d2e`), doar greutățile → AdamW și încălzirea de la zero, ca la K-C1; (2) **K1 reparat** (tăierea normei la 1,0, nu 0,5) — la fel va rula și brațul B; (3) restul la octet ca K-C1: aceleași `ferestre.bin`, `index.json`, `FORMAT.md`, același șir unic `w2conv_kc1_be12`, aceeași sămânță.
+- **Răspunsul la nota centrului (18:25):** da, A pe candidatul cu K1 reparat, nu pe tăierea veche — comparația A / B cere aceeași tăiere, iar 1,0 e cea din rețeta Kronos.
+
+**Condiții înainte de pornire**
+1. Pre-înregistrarea S222 e pe GitHub — **îndeplinită** (`bed0c4e`, 18:06); nota S224 adăugată înainte de pornire.
+2. **S221 (G-1a) `gata`** în `plan/coada.md` (nu se repornește calculatorul peste ea); brațul A nu depinde de verdictul G-1a (nu folosește mărirea), brațul B da.
+3. **S224 `gata`**: pachetul `S224_A_kc1_t304`; cele două fișiere noi (`start_f32.kgr`, `reteta.json`) + `SHA256SUMS` sunt în `C:\Kronos\cyber-test\pentru-centru\S224_A_kc1_t304\` (copii obișnuite); celelalte trei se iau din `S218_kc1_t304` de pe stick. Sumele așteptate:
+```
+e0a4ecd228502baed39847f6beaed8dbdb9314e19d6a0c58b297ac84eaf8e224  FORMAT.md
+db77b0f5050decd910f0eb1232ce2177b9bb3dd90166d3949ccf61faa9157a02  ferestre.bin
+fb5501ecbe5f459ee9fa15edd1b21c098ac8f7dbfb2875e253eb8bd22533ef25  index.json
+<o scrie executantul la S224>                                        reteta.json
+cf929935833db11547016f61364e93ed2b6d4d849fed680c69c0ed84bf291d2e  start_f32.kgr
+```
+4. Un candidat OS verde cu **K1 reparat** (sesiunea OS, estimat 20:20).
+
+**Rândurile** (cele ale K-C1, doar alt pachet; centrul pune numerele și candidatul; sesiunea OS le verifică)
+```
+- Q-<nr> · cand-<NNN><literă> · lista
+  ceas 60
+  ore-max 7
+  reia 2
+  antrenare copiaza-pachet S224_A_kc1_t304
+  antrenare punct-nou
+  test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
+  antrenare punct-513
+  test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
+  antrenare punct-513
+- Q-<nr+1> · cand-<NNN><literă> · lista
+  ceas 120
+  run kronos --model ultimul-513 --note-kronos /usb/antrenare
+```
+Fără `--pierderi-ferestre` la noapte: un singur lucru nou pe noapte (K1), iar E-1 e amânată de Adrian (09:11).
+
+**Regula:** cea din pre-înregistrarea S222 (A singur nu are verdict; verdictul vine după B). Valabilă: `GATA`, oprită la buget, numere finite, sumele de mai sus. Paza, doar ca informație până la B: română ≤ 1,2601. Notele (cele cinci + EC-1) le dă Kronos în Windows, după ce modelul ajunge în `kgr-din-os` cu suma scrisă în poșta `kronos-exec`.
+
+**Pentru brațul B (nu la noapte), de lămurit de centru / Cyber-GPU înainte:** (a) vârful de memorie al lui 12 × 768 la 3 × 8 în OS (B = el + 2.424 MiB trebuie să rămână sub 7.000 MB; dacă B cere alt lot × adunare, A se reface cu același); (b) 273,4 ms / pas (raportul 11:15) față de 18.240 s ÷ 117.204 = 155,6 ms / pas la K-C1: aceeași definiție ca la cei ~411 ms ai lui 16 × 768? Pașii lui B pre-înregistrați: ~77.965 (sau ~44.380 dacă 411 ms e media pe buget).

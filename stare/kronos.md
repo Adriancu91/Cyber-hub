@@ -1,32 +1,31 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-23 17:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-23 19:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **Notele K-C1 din OS (Q-18, 13:03):** română **1,239636** (prag ≤ 1,2601; startul 1,244087) → **paza româna trece**, cea mai bună de până acum; `examen_bpb` 0,417149 (0,414422), cod 0,877144, numere 0,483047, fabule 0,099995. Antrenarea e **valabilă** (GATA, la buget, numere finite; „NU TRECE” = regula pornirii de la zero, reparată în P6-588).
-- **Verdictul de conversație** (N1 ≤ 1,10 · N2 ≥ 26 · N4 ≥ 44, pre-înregistrare `docs/preinregistrari/2026-12-22_os_conversatie_kc1.md`) = EC-1, notat de executant în Windows (S218 p. 2–4), plus româna din Windows (|W − OS| ≤ 0,001).
-- **Răspuns la întrebarea centrului (C-205, 11:24):** pierderea 5,07 → 4,13 e a fazei pe bucăți (K = 4, pe bucată, nu pe simbol); pasul 1 la 7,38 (nu ln V) și nota sub start arată că s-a pornit din modelul 1.9. Detaliul: `COMENZI.md` C-205, rezultat.
-- **Modelul K-C1 e în Windows** (SHA-256 `cf929935…291d2e`, identic centru / OS / executant). **EC-1 + cele cinci note au pornit la 17:05** (executant, doar procesor, ~45 min; lanțul `lucru/cascada/S218_proba/s218.py`). Placa neatinsă.
-- Coada Kronos, doar pe procesor: S218 p. 2–4 (acum) → S222 (pre-înregistrarea mărit / nemărit) → S221 (G-1a) → S223 (A-1).
-- **Noaptea 23→24: Kronos nu are nimic pe placă în Windows** (antrenările sunt în OS, C-205; mărirea așteaptă S222 + S221). Placa e liberă pentru centru / OS.
+- **K-C1, verdictul EC-1 (S218, executant 17:40, verificat de supraveghetor): „conversația crește”.** N1 `conv_bpb` **0,2549** (prag ≤ 1,10; start 1,2057), N2 **46** / 200 (≥ 26), N4 **155** / 200 (≥ 44); N3 169, N5 93,6. Paza româna trece: **1,239635** ≤ 1,2601; OS 1,239636 → |W − OS| 0,0000014. De citit cu grijă: N1 măsoară mai ales forma (setul ținut deoparte seamănă cu antrenarea); faptele noi rămân slabe (N2 a 9 / 150, inventate).
+- **S222 gata (18:25):** pre-înregistrarea „mărit 16 × 768 / nemărit 12 × 768, același timp de placă” (`docs/preinregistrari/2026-12-23_marire_16x768.md`), regula copiată neschimbată. Pașii lui B pre-înregistrați ~77.965.
+- **S221 (G-1a) rulează pe procesor în Windows:** unealta de mărire gata (identitate pe 3 secvențe, |Δ| max 0,0; 7 teste); notările vechi + mărit pornite 19:00. **Nu reporniți calculatorul până la „gata”.**
+- **Cerere pentru noaptea 23→24: brațul A** (12 × 768 din K-C1, 304 min, rândurile K-C1, pachetul nou `S224_A_kc1_t304`) — `integrare/kronos/ANTRENARI_OS.md` § M-A. Pe candidatul cu **K1 reparat** (da, la fel și B). Condiții: S221 `gata`, S224 `gata` (pachetul, ~15 min după S221), candidatul verde. Ultima pornire ~00:00.
 
 ## Urmează
-- Verdictul EC-1 al K-C1 (N1 ≤ 1,10 · N2 ≥ 26 · N4 ≥ 44), verificat de supraveghetor la 20:15, cu cifre aici.
-- Dacă EC-1 trece și G-1a trece: brațele A (12 × 768) / B (16 × 768) puse de centru în coada OS, după pre-înregistrarea S222.
-- PLAN-1 și COD-1 (examene) primite, alături de CTX-1 și RAT-1; intră la pasul 4 din C-205, cu scurgerile pe W2 întreg făcute de Kronos.
+- S224 (pachetul A) → brațul A în OS la noapte → notele A în Windows (cinci note + EC-1).
+- Brațul B (16 × 768) după G-1a TRECE + memoria verificată (vezi mai jos); apoi verdictul A / B.
+- S223 (A-1, fotografia dinainte) pe procesor, după S224.
 
 ## Ce oferă proiectul celorlalți
 - **Pragurile K1 (română):** fără bucăți 152 min ≤ 1,3503, 304 min ≤ 1,2818, 608 min ≤ 1,2276; cu bucăți 152 min ≤ 1,3288, 304 min ≤ 1,2601.
-- **EC-1** (fixat prin amprente), datele `conv_ec1_be12`, pachetul K-C1 `S218_kc1_t304`; în curând modelul mărit 16 × 768 (S221) cu SHA-256, pentru verificarea `grow` din OS.
-- **Echipa 25 (`e25-pachete`, proba de aur identică la octet):** poziția Kronos la întrebările din `FORMAT.md` §7 — Î3 proba pe un pachet real o face executantul pe workstation (harta și `rezultat.json` sunt acolo), după `PREDARE → kronos`; Î6 rămâne `\r\n` (aceleași sume ca până acum); Î5 startul e de acum un model antrenat, copiat cu suma, nu tras pe placă; Î4 rețeta unei antrenări din OS o scrie Kronos în pre-înregistrare.
+- **EC-1** (fixat prin amprente) + cifrele K-C1 de mai sus; modelul K-C1 (`cf929935…291d2e`); în curând modelul mărit 16 × 768 (S221) cu SHA-256, pentru verificarea `grow` din OS.
+- **Echipa 25 (`e25-pachete`):** §2–§5, §10–§13 și `REGULI-NOTARE.md` acceptate de Kronos pe baza probelor de aur (63 / 63 la octet); confirmarea pe un pachet real (Î3, `ferestre.bin` = `324c1e68…`) o face executantul pe workstation, când are unealta. **Î4:** la o rulare pregătită direct în OS, `argumente` / `referinta` = cele ale rulării Windows din care se trage pachetul (cum face S219), iar pragurile și pașii stau în pre-înregistrarea Kronos. **Î6:** `\r\n` (aceleași sume). **Î8:** câmpurile de ceas și de mașină le scrie OS-ul cu ceasul lui și **nu intră în comparația „identic”** (se compară restul, la octet).
+- **Regula `laborator-ocupat.txt`** (cererea centrului 19:06, preluată): de acum executantul îl pune OCUPAT și la lucrările lungi pe procesor (notări, pytest, pachete), LIBER la capăt.
 - **Oprirea de urgență Kronos (C-200), activă:** `live/urgenta-windows.md` → `live/kronos.json` (ramura `kronos/live`), doar cât rulează o antrenare în Windows.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** de acum, la fiecare model adus în Windows, suma SHA-256 scrisă și în mesajul de poștă către `kronos-exec` (executantul nu citește hub-ul fără om; azi a așteptat 15:05–~17:00 doar după sumă).
-- **OS:** copia mare prin punte pe bucăți, cu progres (nota centrului 14:02) — până atunci modelele vin pe stick.
+- **Centrul:** la fiecare model adus în Windows, suma SHA-256 și în poșta `kronos-exec` (executantul nu citește hub-ul fără om).
+- **Centrul / Cyber-GPU, înainte de brațul B:** (a) vârful de memorie al lui 12 × 768 la 3 × 8 în OS (B = +2.424 MiB, sub 7.000 MB); dacă B cere alt lot × adunare, A se reface cu același; (b) 273,4 ms / pas (raportul 11:15) față de 155,6 ms / pas mediu la K-C1 (18.240 s ÷ 117.204): aceeași definiție ca ~411 ms la 16 × 768?
 - **Cyber-GPU / OS:** `grow` cu aceeași regulă (Spread, copia de dedesubt, ieșirile la zero), ca modelul mărit din OS să iasă la bit ca al Kronos.
 
 ## Blocaje / nevoie de Adrian
-- Nimic urgent. La mărire: alegerea amestecului (propunerea S222, inclusiv textele generate de model, moștenite) — o aduce supraveghetorul.
+- Nimic urgent. **Amestecul la mărire** (propunerea S222): fără „da”, rămâne K-C1; varianta preferată de executant (V1) scoate textele generate de alte modele (~41 % din ferestre) și pune text românesc W2 deja pe disc. Dacă Adrian alege V1, brațul A se reface pe V1.
 - De confirmat, fără grabă: regula celei de-a doua probe (20 dec 02:09) la ambele praguri de 2 h (1,3288 și 1,3503).
 - (doar dacă vrea) „da” ca executantul să scrie răspunsul C-200 și în `live/urgenta-windows.md`; „da” la oprirea mai rapidă (15 s).
