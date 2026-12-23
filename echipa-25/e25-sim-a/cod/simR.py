@@ -143,5 +143,7 @@ while pas < PASI:
         noteaza()
 
 scrie_rezultat(True)
+# modelul final rămâne (în afara hub-ului), pentru notarea pe ferestrele comune (cod/comunR.py)
+torch.save(model.state_dict(), a.stare.replace(".pt", "-final.pt"))
 if os.path.exists(a.stare):
     os.remove(a.stare)
