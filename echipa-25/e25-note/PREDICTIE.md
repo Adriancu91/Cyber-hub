@@ -43,3 +43,14 @@ cuvânt, `splitlines` fără `\x85`/`\u2028`, `|` nescăpat în tabel, pragul no
 „fără diacritice e greșeală” (vectorii nu aveau cuvinte ca „si”, „buna”). Am adăugat astfel de răspunsuri în
 `fa_raport.py` (doar vectorii, nu crate-ul), am refăcut vectorii; acum mutația e prinsă, iar crate-ul (neschimbat) dă tot
 identic. Toate sunt SIMULARE pe procesor, în cloud; nimic pe placă.
+
+## Runda a treia — notarea examenelor noi (pașii 8–10), scris 23 dec 2026, 19:20, ÎNAINTE de orice rulare
+Ce probez: crate-ul `note_examene` dă **același `nota.json`, identic la octet**, ca `noteaza.noteaza` din
+`examene/<examen>/program/noteaza.py` (rațional → planificare → context → cod), pe răspunsuri de probă făcute de un program
+(biți și octeți inventați, inclusiv egalități, NaN, negative, id lipsă / în plus / dublu, grupuri fără variantă corectă),
+plus o probă locală pe structura reală a itemilor (id-uri, grupuri, condiții; fără text în hub).
+Pragul (nu se schimbă): **100 %** din vectori identici la octet (nota) sau cu același refuz (același mesaj), la toate 4.
+Ce cred că iese din prima: raționament și planificare ~70 % șanse fără nicio greșeală; cel mai probabil loc de greșeală:
+rădăcina pătrată fără `std` (intervalul Wilson, a 4-a zecimală la jumătate), ordinea cheilor la context (fără `sort_keys`:
+„k1000”, „k10000”, „k4000” în ordinea textului) și creditul la egalitate (`m + 1e-12`). Șansa ca toate 4 să iasă
+identic din prima: ~35 %. După reparare (doar în crate): 100 %.
