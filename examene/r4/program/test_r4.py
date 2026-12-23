@@ -8,6 +8,7 @@ nu intră nicăieri în afară de aceste teste. Subiectele adevărate nu sunt î
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import subprocess
@@ -399,6 +400,62 @@ class TestViteza(unittest.TestCase):
         self.assertEqual(aduce.Client(2).viteza, 250_000)            # implicit 250 kB/s
         with self.assertRaises(ValueError):
             aduce.Client(2, viteza_max_kb=0)
+
+
+class TestRobotsLipsa(unittest.TestCase):
+    """Hotărârea lui Adrian (23 dec 23:09): robots.txt 404 / 410 = fără restricții; orice altceva rămâne oprire."""
+
+    PDF = b"%PDF-1.4 proba robots"
+    PAGINA = b'<a href="ENVIII_Matematica_2025_Test_01_LRO.pdf">1</a>'
+
+    def _rute(self, robots=None):
+        rute = {"/2025/": (200, {"Content-Type": "text/html"}, self.PAGINA),
+                "/2025/ENVIII_Matematica_2025_Test_01_LRO.pdf": (200, {}, self.PDF)}
+        if robots is not None:
+            rute["/robots.txt"] = robots
+        return rute
+
+    def test_404_si_410_continua(self):
+        for cod, robots in ((404, None), (410, (410, {}, b""))):    # fără rută: serverul de probă dă 404
+            s = _Server(self._rute(robots))
+            try:
+                with tempfile.TemporaryDirectory() as d:
+                    r = _ruleaza_aduce(Path(d), s.baza)
+                    self.assertEqual(r.returncode, 0, r.stderr)
+                    man = json.loads((Path(d) / "MANIFEST_R4_SURSE.json").read_text(encoding="utf-8"))
+                    asteptat = f"lipsește ({cod}): fără restricții, hotărârea lui Adrian 23 dec 23:09"
+                    self.assertEqual(man["robots"], asteptat)
+                    self.assertIn(f"robots.txt {asteptat}", man["jurnal"])
+                    self.assertEqual(len(man["fisiere"]), 1)
+                    self.assertEqual(man["fisiere"][0]["sha256"], hashlib.sha256(self.PDF).hexdigest())
+            finally:
+                s.opreste()
+
+    def test_500_oprit_si_interdictia_oprita(self):
+        for robots, mesaj in (((500, {}, b"eroare"), "OPRIT: robots.txt nu se poate citi (HTTP 500)"),
+                              ((403, {}, b""), "OPRIT: robots.txt nu se poate citi (HTTP 403)"),
+                              ((200, {}, b"User-agent: *\nDisallow: /\n"), "OPRIT: robots.txt nu dă voie")):
+            s = _Server(self._rute(robots))
+            try:
+                with tempfile.TemporaryDirectory() as d:
+                    r = _ruleaza_aduce(Path(d), s.baza)
+                    self.assertNotEqual(r.returncode, 0)
+                    self.assertIn(mesaj, r.stderr)
+                    self.assertFalse((Path(d) / "MANIFEST_R4_SURSE.json").exists())
+                    self.assertEqual(list((Path(d) / "fisiere").iterdir()), [])     # nimic descărcat
+            finally:
+                s.opreste()
+
+    def test_robots_citit_scris_in_manifest(self):
+        s = _Server(self._rute((200, {}, b"User-agent: *\nAllow: /\n")))
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                r = _ruleaza_aduce(Path(d), s.baza)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                man = json.loads((Path(d) / "MANIFEST_R4_SURSE.json").read_text(encoding="utf-8"))
+                self.assertEqual(man["robots"], "citit (23 caractere)")
+        finally:
+            s.opreste()
 
 
 if __name__ == "__main__":

@@ -5,6 +5,10 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
 ## 1. Subiectele nu se pot citi din cloud (cel mai mare)
 - `subiecte.edu.ro` e refuzat de ocolul cloud-ului (https: conexiune închisă; http: 503 de la ocol) și de unealta de
   citit pagini („robots.txt nu se poate citi”). Deci: **n-am văzut niciun subiect și nicio pagină de listă.**
+- Pe TUF (L7, 23 dec 22:38): site-ul **nu are `robots.txt`** (404); programul s-a oprit corect, 0 fișiere. Adrian
+  (23 dec 23:09): lipsa = fără restricții. Din `aduce.py` 1.3, **doar 404 / 410** trec (scris în jurnal și în manifest);
+  orice altă eroare sau un fișier care interzice rămâne oprire. Risc rămas: dacă site-ul pune mai târziu un
+  `robots.txt` care interzice, programul se oprește singur — cum trebuie.
 - Urmarea: programul de aducere merge pe legăturile paginilor fără să știe dinainte numele fișierelor (le clasifică
   după nume: `ENVIII_…`, `E_a_romana_…`, `E_c_matematica_…`, `_bar_` / `_var_` / `Test`, `_LRO`); tăierea itemilor e
   probată doar pe PDF-uri de probă făcute aici (LibreOffice, ca Word: litere puse în gol cu alt font, tabele, criptare

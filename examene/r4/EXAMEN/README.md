@@ -2,7 +2,9 @@
 
 **Regula lui Adrian (23 dec 2026 10:48): doar examen, niciodată text de învățare; textele nu intră în hub.**
 **Rularea pe TUF (Adrian, 23 dec 19:44):** de Laborator, abia după ce centrul a verificat programul; date publice;
-programul citește `robots.txt` și se oprește dacă nu-l poate citi sau dacă interzice; fișierele rămân pe TUF; fără să
+programul citește `robots.txt` și se oprește dacă interzice sau la orice eroare, **în afară de 404 / 410** („nu
+există” = fără restricții, hotărârea lui Adrian 23 dec 23:09, scrisă în jurnal și în manifest la `"robots"`, din
+versiunea 1.3); fișierele rămân pe TUF; fără să
 încurce bancul și simulările (cel mult o cerere la 2 s, câteva zeci de fișiere mici).
 **Pazele cerute de centru (23 dec 20:22), în `aduce.py` de la versiunea 1.1:** nicio redirecționare spre altă gazdă
 (se refuză, rând în jurnal); cel mult **50 MB pe fișier** (`--max-fisier-mb`) și **3 000 MB în total** descărcați și
@@ -43,9 +45,11 @@ Din `scurgeri_r4.json` merg în hub doar numerele (`pe_parte`, `ani_scosi`, `mot
 `url_barem`, `sha256_subiect`, `sha256_barem`, `temei`.
 
 ## Cum verifică centrul programul (înainte de rularea pe TUF)
-1. `python3 -m unittest test_r4` → 17 „OK” (`TestPaze` — redirecționarea, plafoanele; `TestViteza` — limita de viteză,
-   centrul 23 dec 22:02); sumele programelor = `EXAMEN/SHA256SUMS_PROGRAME`.
-2. Citirea codului `aduce.py`: o singură gazdă (`subiecte.edu.ro`); `robots.txt` citit întâi, oprire la orice eroare
+1. `python3 -m unittest test_r4` → 20 „OK”, ~50 s (`TestPaze` — redirecționarea, plafoanele; `TestViteza` — limita de
+   viteză, centrul 23 dec 22:02; `TestRobotsLipsa` — 404 și 410 → continuă, 500 / 403 / „Disallow” → oprit, nimic
+   descărcat, Adrian 23 dec 23:09); sumele programelor = `EXAMEN/SHA256SUMS_PROGRAME`.
+2. Citirea codului `aduce.py`: o singură gazdă (`subiecte.edu.ro`); `robots.txt` citit întâi; 404 / 410 = fără restricții
+   (`ROBOTS_LIPSA`, rândul `"robots"` în manifest); oprire la orice altă eroare
    (`OPRIT: robots.txt nu se poate citi`) sau la interdicție (`robots.txt nu dă voie`); doar adrese sub
    `https://subiecte.edu.ro/<an>/`; doar `.pdf` / `.zip` cu nume de română / matematică; pauză ≥ 2 s între cereri;
    redirecționările doar pe aceeași gazdă (`_DoarAceeasiGazda` + a doua pază după răspuns); plafoanele (`Client._citeste`,

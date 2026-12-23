@@ -7,8 +7,10 @@
                                                                 # cu manifestul altei mașini (TUF → workstation)
 
 Ce face, pe rând (doar Python standard; nu instalează nimic):
-1. citește `robots.txt` al gazdei și respectă ce cere; dacă nu-l poate citi (orice eroare, și 404) sau dacă
-   interzice, se oprește fără să descarce nimic și scrie de ce;
+1. citește `robots.txt` al gazdei și respectă ce cere; dacă interzice, se oprește fără să descarce nimic și scrie
+   de ce. **Dacă nu există (HTTP 404 sau 410)** = fără restricții, cum spune standardul → continuă și scrie asta
+   în jurnal și în manifest (hotărârea lui Adrian, 23 dec 2026 23:09). **Orice altă eroare** (alt cod HTTP, lipsa
+   răspunsului, redirecționare spre altă gazdă) = oprire, nimic descărcat;
 2. pornește de la `https://subiecte.edu.ro/<an>/` pentru fiecare an și merge pe legăturile paginilor **doar sub
    acea adresă** (cel mult `--pagini` pagini, adâncime 4), adunând legăturile spre .pdf și .zip;
 3. păstrează doar ce trebuie (`comun.clasifica`): Evaluarea Națională clasa a VIII-a și Bacalaureatul, română și
@@ -50,7 +52,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comun import ANI_IMPLICITI, GAZDA, TEMEI, clasifica, sha256_fisier, sha256_octeti  # noqa: E402
 
-AGENT = "Kronos-examene-R4/1.2 (descarcare unica, doar examen; fara antrenare)"
+AGENT = "Kronos-examene-R4/1.3 (descarcare unica, doar examen; fara antrenare)"
 MANIFEST = "MANIFEST_R4_SURSE.json"
 _TERMENI = re.compile(r"(?i)drept(?:ul|urile)? de autor|licen[țţt]|copyright|reproduc|condi[țţ]ii de utilizare")
 
@@ -58,6 +60,8 @@ _TERMENI = re.compile(r"(?i)drept(?:ul|urile)? de autor|licen[țţt]|copyright|r
 MB = 1024 * 1024
 PAUZA_MINIMA = 2.0          # regula dată Laboratorului: cel mult o cerere la 2 secunde
 VITEZA_IMPLICITA_KB = 250   # centrul, 23 dec 22:02: o urcare mare a ocupat legătura TUF; și descărcarea are limită
+ROBOTS_LIPSA = (404, 410)   # Adrian, 23 dec 23:09: fișierul de reguli lipsește = fără restricții; orice alt cod = oprire
+ROBOTS_LIPSA_TEXT = "lipsește ({cod}): fără restricții, hotărârea lui Adrian 23 dec 23:09"
 
 
 class RedirectionareRefuzata(Exception):
@@ -355,12 +359,20 @@ def main() -> None:
     try:
         text_robots = client.ia(f"{a.baza}/robots.txt").decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
-        raise SystemExit(f"OPRIT: robots.txt nu se poate citi (HTTP {e.code}); nu descarc nimic. Condiția de rulare "
-                         f"(Adrian, 23 dec 19:44): fără regulile site-ului citite, nu se aduce nimic.")
+        if e.code not in ROBOTS_LIPSA:
+            raise SystemExit(f"OPRIT: robots.txt nu se poate citi (HTTP {e.code}); nu descarc nimic. Doar „nu există” "
+                             f"(404 / 410) înseamnă fără restricții (Adrian, 23 dec 23:09); orice altă eroare = oprire.")
+        text_robots = None
+        stare_robots = ROBOTS_LIPSA_TEXT.format(cod=e.code)
+        robots.parse([])
+        robots.allow_all = True
+        jurnal(f"robots.txt {stare_robots}")
     except Exception as e:  # noqa: BLE001
         raise SystemExit(f"OPRIT: robots.txt nu se poate citi ({type(e).__name__}: {e}); nu descarc nimic")
-    robots.parse(text_robots.splitlines())
-    jurnal(f"robots.txt citit ({len(text_robots)} caractere)")
+    if text_robots is not None:
+        robots.parse(text_robots.splitlines())
+        stare_robots = f"citit ({len(text_robots)} caractere)"
+        jurnal(f"robots.txt {stare_robots}")
     if not robots.can_fetch(AGENT, f"{a.baza}/{a.ani[0]}/"):
         raise SystemExit("OPRIT: robots.txt nu dă voie la paginile de subiecte; nu descarc nimic")
     acum = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -397,7 +409,7 @@ def main() -> None:
             jurnal(f"nu s-a descărcat: {url} ({type(e).__name__}: {e})")
         respinse += info.pop("respinse_zip", 0)
     man = {"nume": "R4 — subiectele oficiale EN VIII și Bacalaureat (doar examen)", "gazda": GAZDA,
-           "data_descarcarii": acum, "ani": a.ani, "pagini_citite": len(citite), "cereri": client.cereri,
+           "data_descarcarii": acum, "robots": stare_robots, "ani": a.ani, "pagini_citite": len(citite), "cereri": client.cereri,
            "octeti_descarcati": client.descarcat, "octeti_scrisi": client.scris, "oprit": oprit,
            "plafoane": {"pe_fisier": client.max_fisier, "total": client.max_total, "pauza_s": client.pauza,
                         "viteza_max_octeti_pe_s": client.viteza},
