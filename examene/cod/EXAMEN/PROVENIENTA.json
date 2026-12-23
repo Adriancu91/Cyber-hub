@@ -1,0 +1,43 @@
+{
+ "data_accesarii": "2026-12-23",
+ "surse": {
+  "humaneval": {
+   "url": "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+   "sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+   "octeti": 44877,
+   "licenta": "MIT (Copyright (c) OpenAI; fișierul LICENSE din depozit, citit 23 dec 2026; textul în EXAMEN/LICENTE.md)",
+   "autor": "Chen et al., „Evaluating Large Language Models Trained on Code” (OpenAI, iulie 2021): 164 de probleme scrise de mână (enunț, soluție, teste)"
+  },
+  "humaneval_licenta": {
+   "url": "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/LICENSE",
+   "sha256": "bcba3de214851cce46ed5af42d6698044616eeace887c3231bc7a20474ab639e",
+   "octeti": 1083,
+   "licenta": "MIT (textul licenței însuși)",
+   "autor": "OpenAI"
+  },
+  "mbpp": {
+   "url": "https://raw.githubusercontent.com/google-research/google-research/b58316bfe718ba898b4a6f332624186b17140061/mbpp/mbpp.jsonl",
+   "sha256": "ccf64ceae9c5403bf50a044cb6d505bfd2a2963ee58338ba268fd65beab92a9f",
+   "octeti": 563743,
+   "licenta": "CC BY 4.0 (fișa setului la Google pe Hugging Face, google-research-datasets/mbpp, revizia 4bb6404fdc: „license: cc-by-4.0”); depozitul google-research în întregime: Apache-2.0 (LICENSE din rădăcină). Ambele citite 23 dec 2026; ambele permit folosirea cu atribuire",
+   "autor": "Austin et al., „Program Synthesis with Large Language Models” (Google, august 2021): 974 de probleme scrise de oameni (crowdsourcing), fiecare cu soluție și 3 teste"
+  },
+  "mbpp_readme": {
+   "url": "https://raw.githubusercontent.com/google-research/google-research/b58316bfe718ba898b4a6f332624186b17140061/mbpp/README.md",
+   "sha256": "02d63a4ffdad806c3c87b5ea2aa91e946f6eec0c2869643b09831650883f41be",
+   "octeti": 1422,
+   "licenta": "Apache-2.0 (depozitul google-research)",
+   "autor": "autorii MBPP (împărțirea: 11–510 test, 1–10 exemple, 511–600 validare, 601–974 antrenare; formatul promptului din articol)"
+  }
+ },
+ "respinse": [
+  {
+   "id_sursa": 123,
+   "respins": "soluția omului nu trece testele"
+  },
+  {
+   "id_sursa": 367,
+   "respins": "soluția omului nu trece testele"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "scris": "2026-12-23",
+ "de": "agentul examene (pasul 5)",
+ "regula": "orice text cu măcar un 13-gram (≥ 4 semne cu litere) comun cu COD-1 se aruncă",
+ "surse": {
+  "cod_mbpp_rest": {
+   "texte": 345,
+   "aruncate_atinge_examenul": 129,
+   "octeti": 187168,
+   "sha256": "49a12970c1080dcbc22d9383f2e2e569934af1b4d9d80c8915d129e5c46c8c68",
+   "url": "https://raw.githubusercontent.com/google-research/google-research/b58316bfe718ba898b4a6f332624186b17140061/mbpp/mbpp.jsonl",
+   "sha256_sursa": "ccf64ceae9c5403bf50a044cb6d505bfd2a2963ee58338ba268fd65beab92a9f",
+   "licenta": "CC BY 4.0 (fișa setului la Google pe Hugging Face, google-research-datasets/mbpp, revizia 4bb6404fdc: „license: cc-by-4.0”); depozitul google-research în întregime: Apache-2.0 (LICENSE din rădăcină). Ambele citite 23 dec 2026; ambele permit folosirea cu atribuire",
+   "autor": "Austin et al., „Program Synthesis with Large Language Models” (Google, august 2021): 974 de probleme scrise de oameni (crowdsourcing), fiecare cu soluție și 3 teste",
+   "ce": "MBPP: problemele 1–10 și 511–974 (exemple, validare, antrenare), în formatul autorilor (cerința + 3 teste + [BEGIN] cod [DONE])",
+   "data": "2026-12-23"
+  },
+  "cod_exercism": {
+   "texte": 146,
+   "aruncate_atinge_examenul": 2,
+   "octeti": 567720,
+   "sha256": "73ca83a33fc82b6f9b200dc973508c1f532fb0342588ff9c92452dc22e16215e",
+   "url": "https://github.com/exercism/python",
+   "revizie": "9f7befe39cd81564a69f6b47980fd9d4654853fe",
+   "data_reviziei": "2022-11-29 10:54 -0800",
+   "licenta": "MIT (Copyright (c) 2021 Exercism; LICENSE din depozit la această revizie, citit 23 dec 2026)",
+   "autor": "contribuitorii Exercism (pista Python)",
+   "ce": "pentru fiecare exercițiu (practice + concept): introducerea și cerința (.docs/*.md) + soluția model a autorilor (.meta/example.py sau exemplar.py); fără testele generate din șabloane",
+   "data": "2026-12-23"
+  }
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "nume": "COD-1 (cod: CD1 HumanEval, CD2 MBPP partea de test)",
+ "scris": "2026-12-23",
+ "de": "agentul examene (pasul 5 din examene/COADA.md)",
+ "samanta": 20261223,
+ "fisiere": {
+  "cd1_humaneval.jsonl": {
+   "sha256": "cf022a9841b0b0180ca7813d7fb43ff1caa613a92293e586f69f5bd592a7bb1e",
+   "octeti": 267073
+  },
+  "cd2_mbpp.jsonl": {
+   "sha256": "33d7896c4e60d51f1f9950f1911b847852e928d16c182583e5da579ebc8e5832",
+   "octeti": 417020
+  },
+  "PROVENIENTA.json": {
+   "sha256": "da5a3d13d89cd1167586e24b9a7d3af9567582f958d017dcfa161f189d8bf035",
+   "octeti": 2273
+  },
+  "README.md": {
+   "sha256": "bd1262abbc074b363a31b5d93f9672f76199d56f9070caf8b63cda39278b2500",
+   "octeti": 4586
+  },
+  "LICENTE.md": {
+   "sha256": "8afcf05ddafa7eb5f0ae287e593b28c5c5d38de7a7e3f53bbeda0f417d291c89",
+   "octeti": 2794
+  }
+ },
+ "programe": {
+  "../program/comun.py": {
+   "sha256": "e474efdb82a9968d5f73387d88a36965664484107dde69aba3d5c353b0699c1f",
+   "octeti": 10096
+  },
+  "../program/aduna.py": {
+   "sha256": "02d9443377ec365d170cc4d011c48b4236c94fd4ab4c8f0bd91c52dbcebbe4d0",
+   "octeti": 6473
+  },
+  "../program/construieste.py": {
+   "sha256": "972274ab9a23e4ed5a4a26d5cfb4f620b958caf8700c971ca27b222cdc242ff3",
+   "octeti": 4911
+  },
+  "../program/noteaza.py": {
+   "sha256": "199081a82d6c8ee566daa6b970724f7c9b66fe20fec1d59d67ab0917a0512caa",
+   "octeti": 6129
+  },
+  "../program/ruleaza_teste.py": {
+   "sha256": "9c327233fafa9d3943ea8f556251c5a5ad530fd2d5efea82b4dd5ee55b0a0c55",
+   "octeti": 4513
+  },
+  "../program/scurgeri.py": {
+   "sha256": "8d5e29904921eff9b07a830d57cd77bec3d694684f9465befaa0fedf042b2026",
+   "octeti": 8563
+  },
+  "../program/aduna_surse.py": {
+   "sha256": "fcaf60219db2f1f97609b014bd8f41e4ff0bdeacb1176684278460fea1923454",
+   "octeti": 6136
+  },
+  "../program/sume.py": {
+   "sha256": "5c1a6a60434fef58d909bbb8fab2f13702d878165ad30a5385dfde0a3ad9ac70",
+   "octeti": 4654
+  },
+  "../program/test_cod.py": {
+   "sha256": "7ff029f26635a5a547795a0ad3cde40ac51bd9fc57b4703e9c1891548af11d52",
+   "octeti": 7981
+  }
+ },
+ "desfacute": {
+  "itemi_cod.jsonl": {
+   "sha256": "e2587ff5d2036a54212e4ce5f9b2a7123ac3edd241ee60837688b1b0296d17f9",
+   "octeti": 1582155,
+   "randuri": 2118
+  },
+  "generare_cod.jsonl": {
+   "sha256": "d979f7344771ba5da196210a09e756eecf82a083ca22174e50992487f5f3ea8e",
+   "octeti": 321263,
+   "randuri": 662
+  }
+ },
+ "regula": {
+  "alegere": "varianta cu cei mai puțini biți pe octet (acc_norm) sau în total (acc_brut); la egalitate creditul = partea corectă dintre variantele la egalitate",
+  "principala": {
+   "CD-alegere": "acc_norm",
+   "CD1-alegere": "acc_norm",
+   "CD2-alegere": "acc_norm",
+   "CD-solutie": "bpb_solutie",
+   "CD1-solutie": "bpb_solutie",
+   "CD2-solutie": "bpb_solutie"
+  },
+  "corect": "soluția omului (v0), care trece testele autorilor",
+  "gresit": "până la 3 mutanți: o singură schimbare de semn în soluția omului (operatori [('!=', '=='), ('%', '//'), ('*', '+'), ('+', '-'), ('+=', '-='), ('-', '+'), ('-=', '+='), ('/', '//'), ('//', '/'), ('<', '<='), ('<=', '<'), ('==', '!='), ('>', '>='), ('>=', '>')], nume [('False', 'True'), ('True', 'False'), ('and', 'or'), ('max', 'min'), ('min', 'max'), ('or', 'and')], `not` scos, un număr întreg n → n + 1), aleși în ordine fixă (sămânța + id), câte unul din fiecare fel întâi; intră doar dacă testele autorilor PICĂ în cel mult 10.0 s",
+  "scris": "pass@1: completarea modelului, tăiată la prima oprire, trece testele autorilor",
+  "surse": "HumanEval (2021) și MBPP 11–510 (2021), dinainte de 2022-11-30"
+ },
+ "format_prompt": {
+  "CD1": "enunțul HumanEval (importurile + semnătura + docstring-ul), neschimbat",
+  "CD2": "You are an expert Python programmer, and here is your task: {text} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n"
+ },
+ "opriri": {
+  "CD1": [
+   "\nclass",
+   "\ndef",
+   "\n#",
+   "\nif",
+   "\nprint"
+  ],
+  "CD2": [
+   "[DONE]"
+  ]
+ },
+ "regula_taiere": "dacă promptul + răspunsul nu încap în context, se taie din STÂNGA promptului",
+ "nu_intra_in_antrenare": [
+  "HumanEval: toate cele 164 de probleme (orice copie, inclusiv traduceri ca HumanEval-X / MultiPL-E / HumanEval+)",
+  "MBPP: problemele 11–510 (orice copie, inclusiv „sanitized” și MBPP+)"
+ ],
+ "note": "Niciun text scris de un model: enunțurile, soluțiile și testele sunt ale autorilor (README.md); variantele greșite sunt soluția omului cu un semn schimbat de program, iar „greșit” îl spun testele autorilor."
+}
