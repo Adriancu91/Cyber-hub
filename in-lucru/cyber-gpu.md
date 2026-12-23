@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 00:35 (sesiunea 490) · următorul pas: COADA nr. 21b pasul (4) (alegerea A / B, planul fără `g`, cererea de probă); CI pe `05cd07d` … `5717db2`; M-1 / M-2, VITEZA nr. 4, K2, K5: legarea în OS
+ocupat · început 2026-12-24 01:09 · sarcina: verdictul K1 (R-K1a / R-K1b) pe raportul M-A faza 1 (ciclu-auto-20261224-0007, cand-801k) · estimat gata: 01:59
