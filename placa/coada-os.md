@@ -52,3 +52,14 @@ Q-1…Q-8: GATA. Q-9 ESUAT, Q-10 rămas PORNIT (au rulat pe os-786 de pe Kingsto
 - Q-16 · cand-795a · lista
   ceas 120
   run kronos --model ultimul-513 --note-kronos /usb/antrenare
+
+- Q-17 · cand-801d · lista
+  ceas 60
+  ore-max 7
+  reia 2
+  antrenare copiaza-pachet S218_kc1_t304
+  antrenare punct-nou
+  test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
+  antrenare punct-513
+  test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
+  antrenare punct-513
