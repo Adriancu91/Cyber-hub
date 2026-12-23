@@ -32,6 +32,42 @@ impl Mt19937 {
         Mt19937 { stare, i: N }
     }
 
+    /// Pornirea cu o cheie de mai multe cuvinte de 32 de biți („init_by_array” din definiția de referință a autorilor,
+    /// 2002): întâi pornirea cu 19650218, apoi două treceri care amestecă cheia în stare. Așa își pornește Python
+    /// `random.Random(n)`: cheia = cuvintele de 32 de biți ale lui |n|, de jos în sus (cel puțin unul).
+    pub fn din_cheie(cheie: &[u32]) -> Self {
+        let mut g = Mt19937::new(19_650_218);
+        let s = &mut g.stare;
+        let lung = cheie.len().max(1);
+        let (mut i, mut j) = (1usize, 0usize);
+        for _ in 0..N.max(lung) {
+            let x = s[i - 1] ^ (s[i - 1] >> 30);
+            let c = cheie.get(j).copied().unwrap_or(0);
+            s[i] = (s[i] ^ x.wrapping_mul(1_664_525)).wrapping_add(c).wrapping_add(j as u32);
+            i += 1;
+            j += 1;
+            if i >= N {
+                s[0] = s[N - 1];
+                i = 1;
+            }
+            if j >= lung {
+                j = 0;
+            }
+        }
+        for _ in 0..N - 1 {
+            let x = s[i - 1] ^ (s[i - 1] >> 30);
+            s[i] = (s[i] ^ x.wrapping_mul(1_566_083_941)).wrapping_sub(i as u32);
+            i += 1;
+            if i >= N {
+                s[0] = s[N - 1];
+                i = 1;
+            }
+        }
+        s[0] = 0x8000_0000;
+        g.i = N;
+        g
+    }
+
     fn rasuceste(&mut self) {
         for k in 0..N {
             let y = (self.stare[k] & SUS) | (self.stare[(k + 1) % N] & JOS);

@@ -27,3 +27,26 @@ cazurile de probă. Orice diferență = proba a căzut (se scrie ca atare).
 ## Pasul 4 (tokenizerul) — notă de cinste
 Predicția pentru tokenizer **n-am scris-o înainte** de probă (greșeala mea față de REGULI §3). Proba a ieșit: 1.539 / 1.539
 texte identice cu `module/tokenizer_bpe.py`, clasele Unicode identice cu Python 3.12. Pragul „identic” n-a fost schimbat.
+
+---
+# PREDICTIE — pașii 6–8 (a doua sesiune, scrisă înainte de cod și de probe, 23 dec 2026 18:2x)
+
+Ce rulez: din `Adriancu91/cyberspace` (neschimbate) `unelte/date_bucati.py scrie`, `unelte/pachet_os.py` și
+`unelte/pachet_os_amestec.py sir` + `pachet`, pe procesor, Python 3.12.3 + PyTorch 2.14.1+cpu, pe intrări mici făcute de
+mine (un text mic al proiectului → tokenizer → șir). Apoi crate-ul cu aceleași intrări.
+
+**Pragul (nu se schimbă):** un fișier trece doar dacă SHA-256 al lui din crate = cel din unealta Python, pe toate cazurile.
+
+- **Pasul 6 (`bucata_NNNNN.bin` + `index.json`):** bucățile identice (sunt doar octeții little-endian). `index.json`
+  identic **numai dacă primesc de la unealtă câmpurile care țin de mașină și de ceas** (`scris_la`, `secunde`,
+  `ram_varf_mb`, `sursa.octeti` = mărimea fișierului `.pt`): acestea nu se pot reface din simboluri, oricine le-ar scrie.
+  Risc: felul în care Python scrie numerele reale (`repr`) și textele (`ensure_ascii=False`).
+- **Pasul 7 (amestecul S219):** generatorul lui Python (`random.Random(samanta)`: MT19937 cu `init_by_array`,
+  `getrandbits`, `_randbelow`, cele două drumuri din `sample`) cred că se poate reface **exact** în Rust: `ferestre.bin`
+  identic. Cel mai mare risc: alegerea drumului din `sample` (se socotește cu logaritm în virgulă mobilă); apoi
+  `index.json` (copiat), `reteta.json` (rescris din cea veche: ordinea cheilor, `%g` din `f"{procent:g}"`).
+- **Pasul 8 (`reteta.json`):** identic în toate cazurile, cu `--fara-start` (fără placă nu există `start_f32.kgr`) și
+  cu / fără `--fara-sume-date`. Risc: ordinea cheilor din `argumente` (ordinea parserului), `comanda_windows` (`str` pe
+  numere reale), `Path.as_posix`, `math.ceil(1.3 × pași)`.
+- **Linia de sosire (text mic → pachet întreg):** cred că iese identic la toate fișierele, în afară de câmpurile de ceas
+  și de mașină de mai sus, care se dau crate-ului ca intrare.

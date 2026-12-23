@@ -16,9 +16,14 @@
 
 extern crate alloc;
 
+pub mod bucati;
 pub mod generator;
 pub mod json;
 pub mod kfe1;
+pub mod pyjson;
+pub mod pyrandom;
+pub mod reteta;
+pub mod s219;
 pub mod sha256;
 pub mod tokenizer;
 pub mod tragere;
@@ -42,7 +47,7 @@ pub enum Randuri {
     Linux,
 }
 
-fn cu_randuri(text: &str, r: Randuri) -> Vec<u8> {
+pub(crate) fn cu_randuri(text: &str, r: Randuri) -> Vec<u8> {
     match r {
         Randuri::Linux => text.as_bytes().to_vec(),
         Randuri::Windows => {
