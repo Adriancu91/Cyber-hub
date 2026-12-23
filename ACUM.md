@@ -5,7 +5,7 @@
 ## Așteaptă de la tine, Adrian
 1. Nimic urgent. **Repornirea releului cu partea a doua a Dispecerului e aprobată** (23 dec 00:23, `DECIZII.md`; nota la C-208) — Laboratorul o face fără să mai întrebe.
 2. După repornire: legi conectorul de comenzi al Dispecerului (pașii ți-i arată Laboratorul).
-3. La următoarea vizită la workstation: BIOS-ul (pornirea singură după o pană de curent + ordinea de pornire), ceasul de pază (probă cu tine lângă), tokenul de GitHub pentru stick (pașii ți-i dă centrul).
+3. La următoarea vizită la workstation: BIOS-ul (pornirea singură după o pană de curent + ordinea de pornire), ceasul de pază (probă cu tine lângă), tokenul pentru stick (pașii ți-i dă centrul), contul de e-mail pentru OS (ce cont + o parolă de aplicație, puse de tine pe stick).
 4. De hotărât când vrei: ideea ta „Data Pool” ca experiment la Kronos (prima simulare: `studiu/2026-12-23_data-pool/`); restul hotărârilor din `studiu/2026-12-22_analiza-intreaga/ANALIZA.md` §5.
 
 ## Proiectele, un rând fiecare
