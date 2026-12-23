@@ -249,6 +249,22 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                     add(&format!("border-{corner}-radius"), &if x == y { x.to_string() } else { format!("{x} {y}") });
                 }
             }
+            // (CSS Gaps 1: lists of rules, with repeats; `rule` is both gaps, `rule-width` and its like both of one kind.)
+            "column-rule" | "row-rule" | "rule" => {
+                if let Some([w, st, c]) = gap_rule(v) {
+                    for g in ["column", "row"] {
+                        if k == "rule" || k.starts_with(g) {
+                            add(&format!("{g}-rule-width"), &w);
+                            add(&format!("{g}-rule-style"), &st);
+                            add(&format!("{g}-rule-color"), &c);
+                        }
+                    }
+                }
+            }
+            "rule-width" | "rule-style" | "rule-color" => {
+                add(&format!("column-{k}"), v);
+                add(&format!("row-{k}"), v);
+            }
             "outline" => {
                 let (mut width, mut style, mut ink) = ("medium", "none", "currentcolor");
                 for w in cut(v, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()) {
@@ -985,6 +1001,10 @@ impl Styles {
 
     /// What an element has because of its own animations is left out, what those above it have is not.
     pub fn computed<P: Pagina>(&mut self, p: &P, el: Node, property: &str) -> Option<String> {
+        // (Shorthands of the rules in gaps are put together by the bridge, from their lists.)
+        if matches!(property, "column-rule" | "row-rule" | "rule" | "rule-width" | "rule-style" | "rule-color") {
+            return None;
+        }
         // The ring around what has the focus (HTML 15.3, "focus").
         if property == "outline-style" && self.pointed.visible && self.pointed.at == Some(el) && !self.found(p, el, property).iter().any(|f| f.1[f.2].decls.iter().any(|d| d.0 == property)) && !attr(p, el, "style").is_some_and(|t| t.contains("outline")) {
             return Some("auto".into());
@@ -1118,7 +1138,90 @@ fn text_of<P: Pagina>(p: &P, el: Node) -> String {
     t
 }
 
+/// `<width> || <style> || <color>`, as a list with repeats (CSS Gaps 1) → the three lists.
+fn gap_rule(v: &str) -> Option<[String; 3]> {
+    fn one(t: &str) -> [String; 3] {
+        let (mut width, mut style, mut ink) = ("medium", "none", "currentcolor");
+        for w in cut(t, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()) {
+            match w.to_ascii_lowercase().as_str() {
+                "none" | "hidden" | "dotted" | "dashed" | "solid" | "double" | "groove" | "ridge" | "inset" | "outset" => style = w,
+                "thin" | "medium" | "thick" => width = w,
+                _ if w.starts_with(|c: char| c.is_ascii_digit() || c == '.') || w.starts_with("calc(") => width = w,
+                _ => ink = w,
+            }
+        }
+        [width.into(), style.into(), ink.into()]
+    }
+    let mut out: [Vec<String>; 3] = Default::default();
+    for item in cut(v, ',').into_iter().map(str::trim) {
+        let inner = item.get(..7).filter(|h| h.eq_ignore_ascii_case("repeat(")).and_then(|_| item[7..].strip_suffix(')'));
+        match inner {
+            Some(inner) => {
+                let l: Vec<&str> = cut(inner, ',').into_iter().map(str::trim).collect();
+                let (n, rest) = l.split_first()?;
+                let parts: Vec<[String; 3]> = rest.iter().map(|t| one(t)).collect();
+                for (i, o) in out.iter_mut().enumerate() {
+                    o.push(format!("repeat({n}, {})", parts.iter().map(|x| x[i].as_str()).collect::<Vec<_>>().join(", ")));
+                }
+            }
+            None => {
+                for (o, x) in out.iter_mut().zip(one(item)) {
+                    o.push(x);
+                }
+            }
+        }
+    }
+    Some(out.map(|l| l.join(", ")))
+}
+
+/// A list of the rules in gaps (CSS Gaps 1), each item as computed; `None` = it is a single value.
+fn gap_list(property: &str, v: &str) -> Option<String> {
+    if !matches!(property, "column-rule-width" | "row-rule-width" | "column-rule-color" | "row-rule-color" | "column-rule-style" | "row-rule-style") {
+        return None;
+    }
+    let items = cut(v, ',');
+    if items.len() == 1 && !v.trim_start().get(..7).is_some_and(|h| h.eq_ignore_ascii_case("repeat(")) {
+        return None;
+    }
+    let leaf = |t: &str| {
+        let t = t.trim();
+        if property.ends_with("width") {
+            match t.to_ascii_lowercase().as_str() {
+                "thin" => return "1px".to_string(),
+                "medium" => return "3px".to_string(),
+                "thick" => return "5px".to_string(),
+                _ => {}
+            }
+        }
+        value(property, t)
+    };
+    let mut out = Vec::new();
+    for item in items.into_iter().map(str::trim) {
+        match item.get(..7).filter(|h| h.eq_ignore_ascii_case("repeat(")).and_then(|_| item[7..].strip_suffix(')')) {
+            Some(inner) => {
+                let l: Vec<&str> = cut(inner, ',').into_iter().map(str::trim).collect();
+                let (n, rest) = l.split_first()?;
+                out.push(format!("repeat({}, {})", n.to_ascii_lowercase(), rest.iter().map(|t| leaf(t)).collect::<Vec<_>>().join(", ")));
+            }
+            None => out.push(leaf(item)),
+        }
+    }
+    Some(out.join(", "))
+}
+
 fn value(property: &str, v: &str) -> String {
+    if let Some(t) = gap_list(property, v) {
+        return t;
+    }
+    // (The width of a rule in a gap is a length: CSS Gaps 1, as `border-width`.)
+    if matches!(property, "column-rule-width" | "row-rule-width") {
+        match v.trim().to_ascii_lowercase().as_str() {
+            "thin" => return "1px".into(),
+            "medium" => return "3px".into(),
+            "thick" => return "5px".into(),
+            _ => {}
+        }
+    }
     if matches!(property, "transform-origin" | "perspective-origin") {
         if let Some(t) = origin_computed(v) {
             return t;

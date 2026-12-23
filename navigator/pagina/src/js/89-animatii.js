@@ -604,8 +604,70 @@ function layersBetween(prop, a, b, k) {
   for (let i = 0; i < n; i++) { const v = smooth(prop, asciiTrim(x[i % x.length]), asciiTrim(y[i % y.length]), k); if (v === null || v === undefined) return null; out.push(v); }
   return out.join(', ');
 }
+/** CSS Gaps 1: the lists of the rules in gaps. Repeats with a number are said out; without `repeat(auto, …)` the two
+ * lists are said again to their least common multiple (a „repeatable list”); with one on both sides, the items before it
+ * and after it must be as many, and the insides of the two auto repeats go to their least common multiple. */
+const GAP_MIX = /^(?:column|row)-rule-(?:width|color)$/;
+function gapTree(t) {
+  const items = gapItems(t);
+  if (items === null) return null;
+  const out = { lead: [], auto: null, trail: [] };
+  for (const item of items) {
+    const r = gapRepeat(item);
+    if (r === undefined) return null;
+    const side = out.auto === null ? out.lead : out.trail;
+    if (r === null) { if (item.length !== 1) return null; side.push(item[0]); continue; }
+    const l = r[1].map((x) => (x.length === 1 ? x[0] : null));
+    if (l.includes(null)) return null;
+    if (r[0] === 'auto') { if (out.auto !== null) return null; out.auto = l; continue; }
+    const n = +r[0];
+    if (!(n >= 1) || n * l.length > 1024) return null;
+    for (let i = 0; i < n; i++) side.push(...l);
+  }
+  return out;
+}
+/** Each item of a list of the rules in gaps through `f`, repeats kept; null = it is not such a list. */
+function gapMap(t, f) {
+  const items = gapItems(t);
+  if (items === null) return null;
+  const out = [];
+  for (const item of items) {
+    const r = gapRepeat(item);
+    if (r === undefined || (r === null && item.length !== 1)) return null;
+    if (r === null) { out.push(f(item[0])); continue; }
+    if (r[1].some((x) => x.length !== 1)) return null;
+    out.push(`repeat(${r[0]}, ${r[1].map((x) => f(x[0])).join(', ')})`);
+  }
+  return out.join(', ');
+}
+const gapGcd = (p, q) => (q === 0 ? p : gapGcd(q, p % q));
+/** Two lists item by item to their least common multiple; null = one of them does not go. */
+function gapPairs(x, y, one) {
+  if (x.length === 0 || y.length === 0) return x.length === y.length ? [] : null;
+  const n = (x.length * y.length) / gapGcd(x.length, y.length), out = [];
+  if (n > 4096) return null;
+  for (let i = 0; i < n; i++) { const v = one(x[i % x.length], y[i % y.length]); if (v === null || v === undefined) return null; out.push(v); }
+  return out;
+}
+/** A width of a rule snapped as a border is (CSS Backgrounds 4): under one pixel it is one, above it whole pixels. */
+const snapped = (v) => { const m = /^(-?[\d.]+(?:e[+-]?\d+)?)px$/i.exec(v); if (m === null) return v; const n = +m[1]; return `${n <= 0 ? 0 : n < 1 ? 1 : Math.floor(n + 1e-9)}px`; };
+/** undefined = two single values (the usual way); null = they do not go together. */
+function gapMix(prop, a, b, one) {
+  const single = (t) => !/,|repeat\(/i.test(t.replace(/\([^()]*\)/g, ''));
+  const plain = single(a) && single(b) && !/^repeat\(/i.test(a) && !/^repeat\(/i.test(b);
+  if (plain && prop !== 'row-rule-width') return undefined;
+  const x = gapTree(a), y = gapTree(b);
+  if (x === null || y === null) return null;
+  const width = prop.endsWith('width'), item = (p, q) => { const v = one(p, q); return v === null || v === undefined ? null : width ? snapped(v) : v; };
+  if ((x.auto === null) !== (y.auto === null)) return null;
+  if (x.auto === null) { const l = gapPairs(x.lead, y.lead, item); return l === null ? null : l.join(', '); }
+  if (x.lead.length !== y.lead.length || x.trail.length !== y.trail.length) return null;
+  const lead = gapPairs(x.lead, y.lead, item), inner = gapPairs(x.auto, y.auto, item), trail = gapPairs(x.trail, y.trail, item);
+  return lead === null || inner === null || trail === null ? null : [...lead, `repeat(auto, ${inner.join(', ')})`, ...trail].join(', ');
+}
 function smooth(prop, a, b, k) {
   if (a === b) return b;
+  if (GAP_MIX.test(prop)) { const v = gapMix(prop, a, b, (p, q) => (p === q ? p : between(p, q, k))); if (v !== undefined) return v; }
   if (LAYERED.test(prop)) { const v = layersBetween(prop, a, b, k); if (v !== undefined) return v; }
   // (Images do not move by their numbers: a gradient goes to another one at once, CSS Images 3, 2.)
   if (/^(?:background-image|border-image-source|mask-border-source|mask-image|list-style-image)$/.test(prop)) return null;
@@ -688,6 +750,7 @@ function matrixOnTop(a, b) {
   return m.is2D && n.is2D ? `matrix(${[0, 1, 4, 5, 12, 13].map((i) => t(r[i])).join(', ')})` : `matrix3d(${r.map(t).join(', ')})`;
 }
 function onTop(prop, under, v, how = 'add') {
+  if (GAP_MIX.test(prop) && under !== '') { const x = gapMix(prop, under, v, (p, q) => between(p, q, 0, true)); if (x !== undefined) return x ?? v; }
   if (prop.startsWith('--')) return under === '' ? v : ownBetween(prop, under, v, 0, how) ?? v;
   if (/^(?:box|text)-shadow$/.test(prop)) { const n = prop === 'box-shadow' ? 4 : 3, x = how === 'accumulate' ? shadowBetween(under, v, 1, n, true) : null, l = x === null ? [...(shadowsOf(under || 'none') ?? []), ...(shadowsOf(v) ?? [])] : []; return x ?? (l.length === 0 ? 'none' : l.map((s) => shadowText(s, n)).join(', ')); }
   if (prop === 'vertical-align') { if (lower(under) === 'baseline' || under === '') under = '0px'; if (lower(v) === 'baseline') v = '0px'; }
@@ -1078,6 +1141,7 @@ function computedOne(el, prop, v, base) {
   if (word === 'initial' || word === 'unset') { const x = FIRST[prop] ?? INITIAL.get(prop) ?? firstWord(el, prop); if (x !== undefined) return x; }
   if (word === 'currentcolor') { if (prop !== 'color') return styleOf(el, 'color'); const p = hParent(el.id); return p === null || hKind(p) !== ELEMENT ? 'rgb(0, 0, 0)' : styleOf(S(wrap(p)), 'color'); }
   if (prop === 'font-size' && Object.hasOwn(SIZE_WORDS, word)) { const p = hParent(el.id), k = SIZE_WORDS[word]; return k > 2 ? `${k}px` : `${short(k * (p === null || hKind(p) !== ELEMENT ? 16 : parseFloat(styleOf(S(wrap(p)), 'font-size')) || 16))}px`; }
+  if (GAP_MIX.test(prop) && (/,/.test(v.replace(/\([^()]*\)/g, '')) || /^\s*repeat\(/i.test(v))) { const x = gapMap(v, (t) => computedOne(el, prop, t, base)); if (x !== null) return x; }
   if (/color$|^(?:fill|stroke)$/.test(prop)) { const cur = /currentcolor/i.test(v) ? currentOf(el, prop) : [0, 0, 0, 1], c = hCColor(v, cur[0], cur[1], cur[2], cur[3]); return c === null ? v : c.at(-1)[0] === '#' ? colorText(c) : c.at(-1); }
   if (prop === 'offset-rotate' && /\d\S*\s+(?:auto|reverse)$/.test(word)) { const p = word.split(/\s+/); return `${p[1]} ${p[0]}`; }
   if (prop === 'font-weight') { if (word === 'normal') return '400'; if (word === 'bold') return '700'; if (word === 'bolder' || word === 'lighter') { const p = hParent(el.id), w = p === null || hKind(p) !== ELEMENT ? 400 : +(styleOf(S(wrap(p)), prop) || 400) || 400; return word === 'bolder' ? (w < 350 ? '400' : w < 550 ? '700' : '900') : w < 550 ? '100' : w < 750 ? '400' : '700'; } }

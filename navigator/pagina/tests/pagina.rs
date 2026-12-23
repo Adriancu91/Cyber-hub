@@ -3881,3 +3881,33 @@ fn opaque_answers_that_are_blocked() {
         assert_eq!(l, ["TypeError opaque TypeError TypeError opaque"]);
     });
 }
+
+/// CSS Gaps 1: the rules in gaps as lists, with repeats; read, written back, computed and moved.
+#[test]
+fn lists_of_rules_in_gaps() {
+    let mut tree = Arbore::new(true);
+    tree.world.url = "https://exemplu.ro/pagina.html".into();
+    tree.world.now_ms = Some(now);
+    tree.world.styled = true;
+    tree.open("<div id=d></div><script>\
+        const t = (p, v) => { d.style.cssText = ''; d.style.setProperty(p, v); return d.style.getPropertyValue(p); };\
+        console.log(t('row-rule-width', 'repeat(2, thin, 10px), 5px'), '|', t('column-rule-color', 'red, repeat(auto, blue)'), '|', t('row-rule-width', 'repeat(auto, 1px), repeat(auto, 2px)'), '|', t('row-rule-width', 'repeat(0, 1px)'), '|', t('column-rule-width', '10px,,20px'));\
+        console.log(t('rule', 'repeat(2, 5px solid red), dotted'), '|', d.style.rowRuleStyle, '|', t('rule-width', '1px, 2px'), d.style.columnRuleWidth);\
+        d.style.cssText = 'column-rule-style: solid; column-rule-color: red, blue'; console.log(getComputedStyle(d).columnRuleColor);\
+        d.style.cssText = 'column-rule-style: solid; column-rule-width: repeat(auto, 10px, 20px)';\
+        const a = d.animate([{ columnRuleWidth: 'repeat(auto, 30px)' }, { columnRuleWidth: 'repeat(auto, 50px)' }], { duration: 1000, composite: 'accumulate' }); a.pause(); a.currentTime = 500;\
+        console.log(getComputedStyle(d).columnRuleWidth); a.cancel();\
+        const b = d.animate([{ columnRuleWidth: 'repeat(2, 10px)' }, { columnRuleWidth: '25px' }], 1000); b.pause(); b.currentTime = 500; console.log(getComputedStyle(d).columnRuleWidth);</script>");
+    let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+    p.load();
+    assert_eq!(
+        lines(&mut p),
+        [
+            "repeat(2, thin, 10px), 5px | red, repeat(auto, blue) |  |  | ",
+            "repeat(2, 5px solid red), dotted | repeat(2, solid), dotted | 1px, 2px 1px, 2px",
+            "rgb(255, 0, 0), rgb(0, 0, 255)",
+            "repeat(auto, 50px, 60px)",
+            "17px, 17px",
+        ]
+    );
+}

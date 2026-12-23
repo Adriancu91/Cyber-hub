@@ -802,10 +802,89 @@ function takePart(g, t) {
   if (type === 'colorfn' || t[0] === '#') return w.has('color') ? cssColor(t) : null;
   return w.has(type) || (type === 'image' && w.has('fn')) ? text : null;
 }
+/** CSS Gaps 1: the rules in gaps take lists, `[ <one> | repeat( <integer [1,∞]> , <one># ) ]#`, with at most one
+ * `repeat( auto , <one># )` among them. */
+const GAP_LIST = /^(?:column|row)-rule-(?:width|color|style)$/;
+/** The items of a list cut at its commas, as parts; null = an item is empty. */
+function gapItems(v) {
+  const parts = cssParts(v);
+  if (parts === null) return null;
+  const out = [[]];
+  for (const p of parts) { if (p === ',') out.push([]); else out.at(-1).push(p); }
+  return out.some((x) => x.length === 0) ? null : out;
+}
+/** `repeat( n , … )` → [count, its items as parts]; null when the item is not one. */
+function gapRepeat(item) {
+  if (item.length !== 1 || !/^repeat\(/i.test(item[0]) || !item[0].endsWith(')')) return null;
+  const inner = gapItems(item[0].slice(7, -1));
+  if (inner === null || inner.length < 2 || inner[0].length !== 1) return undefined;
+  let n = lower(inner[0][0]);
+  if (n !== 'auto') {
+    if (/^\+?\d+$/.test(n)) n = `${+n}`;
+    else if (MATH.test(n)) { const x = mathInside(n, true, ''); if (x === null || !/^\d+$/.test(x)) return undefined; if (+x < 1) return undefined; n = mathInside(n) ?? n; return [n, inner.slice(1)]; }
+    else return undefined;
+    if (+n < 1) return undefined;
+  }
+  return [n, inner.slice(1)];
+}
+/** A list of the rules in gaps as it is read back; undefined = a single value (the usual way), null = not one. */
+function gapListValue(k, v) {
+  const items = gapItems(v);
+  if (items === null) return null;
+  if (items.length === 1 && gapRepeat(items[0]) === null) return undefined;
+  const one = (x) => { if (x.length !== 1 || /^repeat\(/i.test(x[0])) return null; const t = longhandValue(k, x[0]); return t === null || WIDE.has(t) ? null : t; };
+  let autos = 0;
+  const out = [];
+  for (const item of items) {
+    const r = gapRepeat(item);
+    if (r === undefined) return null;
+    if (r === null) { const t = one(item); if (t === null) return null; out.push(t); continue; }
+    if (r[0] === 'auto' && ++autos > 1) return null;
+    const l = r[1].map(one);
+    if (l.includes(null)) return null;
+    out.push(`repeat(${r[0]}, ${l.join(', ')})`);
+  }
+  return out.join(', ');
+}
+/** `column-rule`, `row-rule`: a list of `<width> || <style> || <color>`, with repeats as in the longhands → [width, style, color]. */
+function gapRuleRead(parts, v) {
+  const items = gapItems(v);
+  if (items === null) return null;
+  const P = ['column-rule-width', 'column-rule-style', 'column-rule-color'], out = [[], [], []];
+  const rule = (x) => { if (x.some((t) => WIDE.has(lower(t)) || /^repeat\(/i.test(t))) return null; const l = readMixed(P, x); return l === null || l.includes(null) || l.includes(undefined) ? null : l; };
+  let autos = 0;
+  for (const item of items) {
+    const r = gapRepeat(item);
+    if (r === undefined) return null;
+    if (r === null) { const l = rule(item); if (l === null) return null; l.forEach((t, i) => out[i].push(t)); continue; }
+    if (r[0] === 'auto' && ++autos > 1) return null;
+    const l = r[1].map(rule);
+    if (l.includes(null)) return null;
+    for (let i = 0; i < 3; i++) out[i].push(`repeat(${r[0]}, ${l.map((x) => x[i]).join(', ')})`);
+  }
+  return out.map((x) => x.join(', '));
+}
+/** The three longhands put back together; '' when their lists are not alike. */
+function gapRuleWrite([w, s, c]) {
+  const P = ['column-rule-width', 'column-rule-style', 'column-rule-color'];
+  const tree = (t) => { const items = gapItems(t); if (items === null) return null; const out = []; for (const item of items) { const r = gapRepeat(item); if (r === undefined) return null; out.push(r === null ? (item.length === 1 ? item[0] : null) : [r[0], r[1].map((x) => (x.length === 1 ? x[0] : null))]); } return out; };
+  const [a, b, d] = [w, s, c].map(tree);
+  if (a === null || b === null || d === null || a.length !== b.length || a.length !== d.length) return '';
+  const leaf = (x, y, z) => { const l = [x, y, z], kept = l.filter((t, i) => t !== INITIAL.get(P[i])); return kept.length ? kept.join(' ') : x; };
+  const out = [];
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i], y = b[i], z = d[i];
+    if (typeof x === 'string' && typeof y === 'string' && typeof z === 'string') { out.push(leaf(x, y, z)); continue; }
+    if (!Array.isArray(x) || !Array.isArray(y) || !Array.isArray(z) || x[0] !== y[0] || x[0] !== z[0] || x[1].length !== y[1].length || x[1].length !== z[1].length) return '';
+    out.push(`repeat(${x[0]}, ${x[1].map((t, j) => leaf(t, y[1][j], z[1][j])).join(', ')})`);
+  }
+  return out.join(', ');
+}
 /** The value of a longhand as it is read back, or null when it is not one. */
 function longhandValue(k, v) {
   const l = lower(v);
   if (WIDE.has(l)) return l;
+  if (GAP_LIST.test(k)) { const x = gapListValue(k, v); if (x !== undefined) return x; }
   const g = grammarOf(k);
   if (POSITIONED.has(k)) return placeValue(k, l, v);
   if (k === 'box-shadow' || k === 'text-shadow') { const s = l === 'none' ? null : cssParts(v); return s === null ? (l === 'none' ? l : null) : /\b(?:var|env)\(/.test(l) ? anyValue(k, v) : shadowText(s, k === 'box-shadow' ? 4 : 3, k === 'box-shadow'); }
@@ -1118,7 +1197,7 @@ function layered(name, parts, order, none) {
 function defineShorthands() {
   for (const x of ('background-image:none background-position-x:0% background-position-y:0% background-size:auto background-repeat:repeat background-attachment:scroll background-origin:padding-box background-clip:border-box background-color:transparent ' +
     'border-image-source:none border-image-slice:100% border-image-width:1 border-image-outset:0 border-image-repeat:stretch mask-border-source:none mask-border-slice:0 mask-border-width:auto mask-border-outset:0 mask-border-repeat:stretch mask-border-mode:alpha outline-width:medium outline-style:none outline-color:auto list-style-position:outside list-style-image:none list-style-type:disc ' +
-    'column-rule-width:medium column-rule-style:none column-rule-color:currentcolor column-rule-inset-cap-start:0px column-rule-inset-cap-end:0px row-rule-inset-cap-start:0px row-rule-inset-cap-end:0px column-rule-inset-junction-start:0% column-rule-inset-junction-end:0% row-rule-inset-junction-start:0% row-rule-inset-junction-end:0% flex-direction:row flex-wrap:nowrap text-decoration-line:none text-decoration-thickness:auto text-decoration-style:solid text-decoration-color:currentcolor ' +
+    'column-rule-width:medium column-rule-style:none column-rule-color:currentcolor row-rule-width:medium row-rule-style:none row-rule-color:currentcolor column-rule-inset-cap-start:0px column-rule-inset-cap-end:0px row-rule-inset-cap-start:0px row-rule-inset-cap-end:0px column-rule-inset-junction-start:0% column-rule-inset-junction-end:0% row-rule-inset-junction-start:0% row-rule-inset-junction-end:0% flex-direction:row flex-wrap:nowrap text-decoration-line:none text-decoration-thickness:auto text-decoration-style:solid text-decoration-color:currentcolor ' +
     'text-emphasis-style:none text-emphasis-color:currentcolor column-width:auto column-count:auto font-style:normal font-variant-ligatures:normal font-variant-caps:normal font-variant-alternates:normal font-variant-numeric:normal ' +
     'font-variant-east-asian:normal font-variant-position:normal font-variant-emoji:normal font-weight:normal font-stretch:normal line-height:normal font-size-adjust:none font-kerning:auto font-optical-sizing:auto font-feature-settings:normal font-language-override:normal ' +
     'font-variation-settings:normal transition-property:all transition-duration:0s transition-timing-function:ease transition-delay:0s transition-behavior:normal animation-duration:auto animation-timing-function:ease animation-delay:0s animation-iteration-count:1 ' +
@@ -1163,7 +1242,11 @@ function defineShorthands() {
   two('overflow', 'overflow-x', 'overflow-y'); two('overscroll-behavior', 'overscroll-behavior-x', 'overscroll-behavior-y');
   two('gap', 'row-gap', 'column-gap'); two('contain-intrinsic-size', 'contain-intrinsic-width', 'contain-intrinsic-height');
   anyOrder('outline', ['outline-width', 'outline-style', 'outline-color'], 1, 1);
-  anyOrder('column-rule', ['column-rule-width', 'column-rule-style', 'column-rule-color']);
+  // (CSS Gaps 1: the rules of both gaps, each a list; `rule` is both, `rule-width` and its like both of one kind.)
+  for (const g of ['column', 'row']) short(`${g}-rule`, [`${g}-rule-width`, `${g}-rule-style`, `${g}-rule-color`], gapRuleRead, gapRuleWrite);
+  short('rule', ['column-rule-width', 'column-rule-style', 'column-rule-color', 'row-rule-width', 'row-rule-style', 'row-rule-color'], (l, v) => { const x = gapRuleRead(l, v); return x === null ? null : [...x, ...x]; },
+    (v) => (v.slice(0, 3).every((x, i) => x === v[i + 3]) ? gapRuleWrite(v.slice(0, 3)) : ''));
+  for (const w of ['width', 'style', 'color']) short(`rule-${w}`, [`column-rule-${w}`, `row-rule-${w}`], (l, v) => { const x = longhandValue(`column-rule-${w}`, v); return x === null || WIDE.has(x) ? null : [x, x]; }, ([a, b]) => (a === b ? a : ''));
   anyOrder('-webkit-text-stroke', ['-webkit-text-stroke-width', '-webkit-text-stroke-color']);
   anyOrder('flex-flow', ['flex-direction', 'flex-wrap']);
   anyOrder('text-decoration', ['text-decoration-line', 'text-decoration-thickness', 'text-decoration-style', 'text-decoration-color'], 4);
