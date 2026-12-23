@@ -212,3 +212,26 @@ Nicio eroare si niciun avertisment. Jurnalul contine doar note de rutina ale pla
 
 **Abateri:** nicio eroare si niciun avertisment. Apar doar note repetate din jurnalul placii (scriere fara recitire, „fereastra cu Adrian (P6-42)”). Nu e nicio lucrare in /usb/lucrari.
 
+2026-12-23 09:33 tura 111
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video planificat pentru 170.000 de pasi, cu salvare la fiecare 4.000. Nu exista alte lucrari pornite.
+
+**Cifre:** calculatorul e pornit de aproximativ 3 ore si 59 de minute. Memoria e folosita in proportie mica: cam 7,2 GB ocupati si cam 120 GB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Jurnal:** placa video primeste lucru in mod repetat si constant, la cateva sutimi de secunda. Nu apar erori si nici avertismente.
+
+**Lipsesc:** randurile noi nu arata pasul curent, viteza, pierderile sau temperatura, asa ca nu pot spune cat a avansat testul.
+
+2026-12-23 09:44 tura 116
+**Acum ruleaza:** lista automata, pasul 5 din 6: un test pe placa video, planificat la 170.000 de pasi. Raportul se scrie in /usb/auto/raport-20261223-0534-2.txt. Nu exista alte lucrari in asteptare.
+
+**Cifre:** calculatorul e pornit de aproximativ 4 ore si 10 minute. Memoria folosita e de circa 7,2 GiB, iar cea libera de circa 120 GiB. Reteaua merge la 100 Mb/s. Jurnalul nu arata la ce pas a ajuns testul, viteza, pierderile sau temperatura.
+
+**Abateri:** niciuna. Jurnalul are doar mesaje informative de la placa video, care se repeta la fiecare 20-30 ms. Nu apar erori sau avertismente.
+
+2026-12-23 09:55 tura 121
+- **Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video programat pentru 170.000 de pasi. Nu exista alte lucrari in asteptare.
+- **Progres:** jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura. Contine doar scrieri repetate catre placa video, cam la fiecare 20-40 ms, deci testul pare activ.
+- **Memorie:** aproximativ 120 GB liberi si 7,2 GB folositi. Calculatorul e pornit de circa 4 ore si 21 de minute.
+- **Retea:** conectata la 100 Mb/s, cu 19.278 pachete trimise si 33.479 primite.
+- **Abateri:** nicio eroare sau avertisment. Jurnalul noteaza doar ca semnalul catre placa video e trimis fara verificare ulterioara, ceea ce e informativ, nu o problema.
+
