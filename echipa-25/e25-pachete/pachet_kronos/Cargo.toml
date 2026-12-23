@@ -1,0 +1,12 @@
+[package]
+name = "pachet_kronos"
+version = "0.1.0"
+edition = "2021"
+description = "Scrie si verifica pachetul de antrenare Kronos (ferestre.bin KFE1 v1, FORMAT.md, SHA256SUMS), fara Python"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

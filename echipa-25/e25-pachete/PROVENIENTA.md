@@ -1,0 +1,17 @@
+# PROVENIENTA — e25-pachete
+
+Codul din `pachet_kronos/` e scris de noi în această sesiune. Nu e copiat și nici tradus din altă implementare.
+
+| ce | după ce | cum |
+|---|---|---|
+| `src/sha256.rs` | FIPS 180-4 (NIST, 2015), „Secure Hash Standard”: §4.1.2, §4.2.2, §5.1.1, §5.3.3, §6.2.2 | scris din standard; vectorii din FIPS 180-2 anexa B și exemplele NIST (`tests/sha256.rs`) |
+| `src/generator.rs`, MT19937 | Matsumoto & Nishimura, ACM TOMACS 8(1), 1998; definiția `std::mt19937` din standardul C++ (ISO/IEC 14882, [rand.eng.mers], [rand.predef] pentru a 10.000-a valoare 4123659995) | scris din definiție |
+| `src/generator.rs`, `randint` / `rand` / regulile de 64 de biți | **comportamentul măsurat** al PyTorch 2.14.1+cpu (licență BSD-3), prin `proba/valori_generator.py` → `tests/aur/generator.txt` | nicio linie din PyTorch; regulile sunt ipoteze verificate pe valorile scoase |
+| `src/tragere.rs`, multinomial | comportamentul măsurat al PyTorch (ca mai sus); ideea „sumă cumulată + căutare binară” e cea cunoscută din documentația metodei | verificat pe 105 rânduri de aur |
+| `src/tragere.rs`, tragerea pe grupe, `citeste_amestec` | citirea codului Kronos `unelte/laborator_date.py` (`TragereGrupe`, `citeste_amestec`) și `unelte/pachet_os.py` (depozitul `Adriancu91/cyberspace`, al proiectului) | aceeași regulă, scrisă din descriere în Rust (`FORMAT.md` §3) |
+| `suma_python` | documentația Python 3.12, `sum()`: adunare compensată (Neumaier, 1974) | scris din descriere |
+| `src/kfe1.rs` | `FORMAT.md` §2 (formatul KFE1 al lui Kronos) | — |
+| `src/FORMAT_KFE1.md` | **textul** scris de unealta Kronos în fiecare pachet (`pachet_os.FORMAT_MD`), scos rulând unealta | dată, nu cod: trebuie să fie identic la octet |
+| `tests/aur/pachete/*` | ieșirile unealtei `pachet_os.py` (rulată neschimbată de `proba/proba_aur.py`) pe hărți mici inventate | date de probă |
+
+Textele sunt doar ale proiectului; nicio sursă de text public, niciun alt AI.
