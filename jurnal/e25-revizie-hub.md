@@ -1,0 +1,1 @@
+- 2026-12-23 17:47 · prima sesiune: capitolul 1 (contraziceri) gata — 11 propuneri + 5 mărunțișuri în `echipa-25/e25-revizie-hub/RAPORT.md`; cea mai gravă: pauza C-190 oprește, pe litera ei, sesiunile fără `REPORNIT`.
