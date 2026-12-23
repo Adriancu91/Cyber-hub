@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 22:40 · sarcina: C-210 M-1 reluat + M-2 (PREDARE Cyber-GPU 253b531) · estimat gata: 00:40
+liber · terminat 2026-12-24 00:05 · următorul pas: M-2 „P comun” (a patra formă a probei --stare-ram, PREDAREA 253b531), apoi cele 4 ramuri ale Laboratorului, apoi drumul DP (6fd4dce)
