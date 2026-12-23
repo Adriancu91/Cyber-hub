@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 15:24 · sarcina: N3b, B6 — ce mai cer css/css-transitions și css/css-animations (WPT) · estimat gata: 18:00
+liber · terminat 2026-12-23 17:31 · următorul pas: N3b, B6 — restul celor 359 de fișiere de mișcare (mask-border-*, column-rule-inset, background-position cu straturi, translate cu trei lungimi, transform ca matrice), apoi ce mai cer css/css-transitions
