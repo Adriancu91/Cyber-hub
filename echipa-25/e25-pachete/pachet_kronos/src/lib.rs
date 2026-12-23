@@ -16,7 +16,8 @@
 //!   ([`text_py`]) și BLAKE2b ([`blake2b`]) scrise de noi.
 //! - [`rex`]: expresiile regulate ale uneltelor Kronos (ca `re` din Python 3.12); [`wiki`]: filtrul articolelor Wikipedia
 //!   al conversației (`unelte/conversatie_wikipedia.py`, `pereche_din`); [`fapte`]: faptele și perechile de chat C2
-//!   (`unelte/conversatie_chat.py` `fapte_din` și pasul `perechi`, cu `Random(1126)`).
+//!   (`unelte/conversatie_chat.py` `fapte_din` și pasul `perechi`, cu `Random(1126)`); [`formulari`]: C3, generatoarele
+//!   și amestecul pasului `formulari4` (cu `Random(1131)`), cu examenele date ca mulțimi.
 //!
 //! Nu face: `start_f32.kgr` (greutățile de start se trag pe placă, cu generatorul plăcii; vezi `../FORMAT.md` §7, Î5).
 //! Fără `std`, fără dependențe: se poate lega în nucleul OS-ului.
@@ -30,6 +31,8 @@ pub mod blake2b;
 pub mod bucati;
 pub mod curatare;
 pub mod fapte;
+pub mod formulari;
+mod formulari_date;
 mod fapte_date;
 pub mod generator;
 pub mod harta;

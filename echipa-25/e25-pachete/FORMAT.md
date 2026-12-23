@@ -530,3 +530,47 @@ noi × 3, `tests/aur/fapte/sintetice.json`): 873 de șiruri prin ajutoare, `fapt
 titluri deoparte): **2.430 / 2.430 de rânduri identice**, inclusiv `perechi.jsonl` și `perechi_info.json` identice la octet
 (1.530, 1.500 și 2.497 de perechi). Stricări de probă: `norm` fără lipirea miilor, `shuffle` în sensul celălalt, dialogul cu
 `k % 2`, NFKD doar cu descompunerile canonice — **toate 4 pică**.
+
+## 25. C3 fără examene: generatoarele și amestecul `formulari4` (runda a opta; `unelte/conversatie_chat.py`, din cod și măsurat)
+Unealta (Kronos `c9c3aa4`): `pas_formulari4` (S131, `Random(1131)`, r2 × 3, `id` cu „6”) și `pas_formulari3` (S129,
+`Random(1129)`, r2 × 2, „5”), corpul comun `_pas_amestec_s129`. Crate-ul: `pachet_kronos::formulari` (`pas_amestec`);
+listele de la nivelul modulului (șabloanele S120 / S124 / S127, răspunsurile, semnele, prefixele, cotele, semințele) sunt
+copiate neschimbate de `proba/tabel_formulari.py` în `src/formulari_date.rs`; listele din interiorul lui `sociale_s124`
+sunt scrise în `formulari.rs` și dovedite de probă.
+- **Examenele intră doar ca mulțimi** (`FiltruExamene`, nota centrului 23:39): formele de calcul de scos (`f_calc`, din
+  `sabloane_calcule` + `FORMULARI_NOI`), întrebările sociale (`f_soc`, din perechile „social” + `EXAMEN_SOCIAL`), perechile
+  de numere interzise (`interzise` + `interzise_examen`, gata făcute), apoi, pentru scurgeri: bucățile de 8 / 6 cuvinte
+  ale întrebărilor de formulări, întrebările lor după `norm`, perechile lor (a, b, operația); `bucati_examen(examen_chat)`
+  ∪ bucățile întrebărilor de calcule; întrebările de chat (a) / (b) după `norm`; întrebările de calcule cu litere mici și
+  spațiile strânse; perechile de calcule; bucățile de 6 cuvinte din **toate** textele celor trei examene
+  (`texte_din_json`). `FiltruExamene::din_examene` le face exact ca unealta, dar se rulează de Kronos, pe fișierele lui.
+- **`formulare_fara_numere(q)`** = `norm(q)`, `_` → spațiu, fiecare șir de cifre → ` N `, spațiile strânse, `N` → `n`
+  (după `norm` rămân doar `[a-z0-9_ ]`). Șabloanele au doar `{a}`, `{b}` (`{r}`, `{s}` la răspunsuri; `{E}` se înlocuiește
+  la construire), deci `format` = înlocuire. `_unice` păstrează prima apariție a cheii: la calcule forma cu a = 3, b = 7,
+  la sociale `norm`. S124 = vechile S120 + cadre × expresii (bucla pe expresii afară, pe cadre înăuntru) + cele în cuvinte;
+  S127 = S124 + (cadrele S124 + cadrele noi) × expresiile noi + fiecare formulare nouă în cuvinte cu cele 5 prefixe
+  (`_cu_prefix`: litera mică după prefix, în afară de `{…}` și de numele „Ana / Ion / Maria / Dan”).
+- **Ordinea lui `Random`** (o singură dată): `perechi_calcule_s124` pe operații în ordinea cotelor (800 fiecare): la
+  înmulțire lista celor 144 de perechi fără cele interzise, `shuffle`, apoi pe rând; la celelalte `numere_calcul` (plafonul
+  20 / 100 / 1.000 după `k % 3`, `k` crește la fiecare încercare, și la cele interzise); pe pereche `choice` al
+  șablonului, `random() < 0.7` **doar dacă** primul caracter nu e cifră (atunci `upper()` pe el), `choice` al răspunsului.
+  Apoi `perechi_sociale_s124`: pe intenție (ordinea `SOCIAL_INTREBARI`) `shuffle` al întrebărilor și
+  `max(câte, 15 × întrebările vechi)` perechi cu câte un `choice` al răspunsului; apoi 170 de lipituri salut + „ce faci”
+  (patru `choice`). La sfârșit `shuffle` al tuturor rândurilor.
+- **Ce se scoate:** perechile de chat (s116 fără `chat_social` + sociale noi), de calcule și rândurile r2 cu o scurgere
+  (reuniunea celor trei reguli; `p["intrebare"]` și `p["raspuns"]` sunt cerute la fiecare pereche). Verificări care opresc
+  pasul: „nu scrie in text” la începutul răspunsului (după `norm`), adunare + scădere + împărțire sub 2/3.
+- **Fișierele:** `perechi_calcule.jsonl` (cheile `fel, tip, prompt, intrebare, raspuns, cheie, subiect, numere, id`),
+  `perechi_sociale.jsonl` (`…, subiect, id`), `antrenare.jsonl` = `"\n".join(rânduri) + "\n"`, rândurile r2 neschimbate
+  (octeții decodați, `str.splitlines()` al lui Python, fără cele goale după `strip()`), celelalte `json.dumps(ensure_ascii=False)`.
+- **Ce nu face crate-ul:** `antrenare_info.json` (cere sumele examenelor și numărarea simbolurilor; tokenizerul e deja în
+  crate, deci se poate adăuga) și verificarea finală pe tot fișierul (ar mai cere bucățile de 8 din toate textele
+  examenelor); codul uneltei întoarce 1 dacă găsește scurgeri, după ce a scris fișierele.
+**Proba** (`tests/formulari.rs`, `proba/valori_formulari.py`): pașii întregi ai uneltei, rulați pe o rădăcină temporară
+cu s116 = pasul `perechi` pe candidații scriși de noi (153 de rânduri), r2 de formă (62 de rânduri, cu `\r\n`, un rând gol
+și unul cu spații), tokenizerul W2 public, și în locul examenelor: (1) fișiere goale; (2) un filtru de probă făcut din
+ieșirile generatorului (`tests/aur/formulari/filtru_proba.json`), cu `unelte.examen_calcule` / `examen_formulari` /
+`EXAMEN_SOCIAL` înlocuite în memorie, ca să nu fie citite; (3) același filtru cu `formulari3`. Rezultat: listele de
+șabloane identice (15 liste: S124 47 / 45 / 81 / 44, S127 341 / 334 / 129 / 284, 7 intenții sociale), formele pe 12 texte rare identice și cele trei fișiere
+identice la octet pe toate trei variantele (20.620 / 20.538 / 20.484 de rânduri; scoase 8 + 3 + 10 și 8 + 4 + 10). 4
+stricări de probă pică (`PREDICTIE.md`).

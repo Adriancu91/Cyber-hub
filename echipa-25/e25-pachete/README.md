@@ -33,6 +33,9 @@
 - Rundele a șasea și a șaptea: conversația C2 — `pachet_kronos::wiki` (filtrul articolelor), `ortografie`, `fapte`
   (faptele și pasul `perechi` cu `Random(1126)`); probele în `tests/wiki.rs`, `tests/wiki2.rs`, `tests/ortografie.rs`,
   `tests/fapte.rs` (`proba/valori_wiki*.py`, `valori_ortografie.py`, `valori_fapte.py`); FORMAT.md §23–§24.
+- Runda a opta: conversația C3 fără examene — `pachet_kronos::formulari` (șabloanele S124 / S127, generatoarele cu
+  `Random(1131)`, filtrele de scurgeri pe mulțimi date, amestecul `formulari4` / `formulari3`); proba în `tests/formulari.rs`
+  (`proba/valori_formulari.py`, `proba/tabel_formulari.py`, doar biblioteca standard + tokenizerul public); FORMAT.md §25.
 - `PREDICTIE.md`, `PROVENIENTA.md`.
 
 Folosire din Rust (ce ar face OS-ul):

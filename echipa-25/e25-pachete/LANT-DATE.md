@@ -53,7 +53,7 @@ fără textele care seamănă cu examenele), alt cache (`simboluri_091ad4c5d9a38
 |---|---|---|---|---|---|---|
 | C1 | `unelte/romana_raspunsuri.py construieste` (S76a) + `unelte/conversatie_tipuri.py antrenare` (705–727) | `date/ws/curat/wikipedia_ro/antrenare.txt`, `docs/conversatie/conversatie_simpla.json` | `lucru/romana_raspunsuri_r2/antrenare.jsonl` | perechi după reguli din primele paragrafe Wikipedia (răspunsul = propoziții ale articolului) + șabloane; amestec cu `Random(109)` (712–717) | da (semințe fixe) | citit |
 | C2 | `unelte/conversatie_chat.py` (pașii `perechi`, S116: `Random(1126)`, 1556–1569) | Wikipedia curată (`conversatie_wikipedia.SURSA`, 284–293), șabloane din cod (61–80, 452–508) | `lucru/conversatie_chat/perechi.jsonl` | fapte și dialoguri scoase cu expresii regulate din Wikipedia, puse în șabloane | da | **sigur** în afară de bucățile interzise și examen (rundele 6–7: filtrul pe articol, ortografia, faptele, pasul `perechi` portate și dovedite, FORMAT.md §23–§24); bucățile interzise: de făcut de Kronos (§8) |
-| C3 | `unelte/conversatie_chat.py formulari4` (`DOSAR6`, `SAMANTA_FORMULARI4 = 1131`, `ORI_R2_6 = 3`: 1342–1345; `_pas_amestec_s129` 1362–1466) | C1 × 3, C2 (chat) × 5, calcule generate × 4 | `lucru/conversatie_chat6/antrenare.jsonl` (166.475 înregistrări) | scoate bucățile comune cu examenele (6 / 8 cuvinte, 1395–1414), amestecă cu `Random(1131)` | da | citit |
+| C3 | `unelte/conversatie_chat.py formulari4` (`DOSAR6`, `SAMANTA_FORMULARI4 = 1131`, `ORI_R2_6 = 3`: 1342–1345; `_pas_amestec_s129` 1362–1466) | C1 × 3, C2 (chat) × 5, calcule generate × 4 | `lucru/conversatie_chat6/antrenare.jsonl` (166.475 înregistrări) | scoate bucățile comune cu examenele (6 / 8 cuvinte, 1395–1414), amestecă cu `Random(1131)` | da | **sigur** cu examenele date ca mulțimi (runda a opta: generatoarele, filtrele și amestecul portate și dovedite pe un filtru de probă, FORMAT.md §25); proba cu examenele adevărate: de făcut de Kronos (§9) |
 | C4 | `lucru/cascada/S217_proba/pas.py` — **nu e în Git** | `conversatie_chat6`, setul EC-1, examenele, R1 | `simboluri_conv_ec1_s217.pt` → `conv_ec1_be12` | scoate 35.971 de înregistrări (rețeta în `docs/integrare_kronos/DATE_CONVERSATIE_OS.md`), forma `prompt + " " + raspuns.strip() + "\n<|endoftext|>\n"` | nu se poate spune (codul lipsește) | — |
 
 În lanțul C1–C3 nu intră niciun alt AI (nici profesorul Qwen, nici traducerea automată): `genereaza_conversatie.py`
@@ -99,6 +99,8 @@ cel mult 6.000 de octeți) și 8 rânduri de cod instruct scrise de noi. Rezulta
 ## 5. Ce e determinist și ce nu; întrebările noi
 
 - **Deterministe** (se pot reface exact fără Python, dacă ai intrarea): 2, 4, 5, 7, 8, 9, C1–C3 (semințe fixe, ordine fixă).
+  Portate și dovedite: 2, 3, 4, 5, 7, 8, 9, C2 (fără bucățile interzise), C3 (cu examenele ca mulțimi). Rămân: C1 (Î11 și
+  examenele vechi + setul „ascuns”, vezi §9), C4 (Î10).
 - **Nedeterministe sau nefixate:** 1 și 3 (rețeaua; TinyStories fără revizie fixată), 6 (fișierul tokenizerului are ora),
   câmpurile de ceas din `info.json` / `index.json` / hartă, C4 (codul lipsește).
 - **Î9** — capetele de rând: fișierele de text de pe Windows (TinyStories, poate și altele) au `\r\n`; dacă lanțul se
@@ -176,3 +178,28 @@ singure (`perechi_calcule_s124` cu `Random(1131)`, `perechi_sociale_s124`) se po
 dar ieșirea depinde de examene încă de la primul `rng`. Aceeași regulă ca la Î15: proba întreagă o face Kronos (sumele
 fișierelor `perechi_calcule.jsonl`, `perechi_sociale.jsonl`, `antrenare.jsonl` din `lucru/conversatie_chat6/`, față de
 crate cu examenele lui pe mașina lui). Î16 (§5).
+
+## 9. Runda a opta: C3 cu examenele ca intrare (Î16)
+**Portat și dovedit** (FORMAT.md §25, `pachet_kronos::formulari`, `tests/formulari.rs`): tot pasul `formulari4` (și
+`formulari3`), în afară de citirea examenelor: șabloanele S124 / S127 / sociale, `Random(1131)` pentru calcule, sociale și
+amestec, cele trei reguli de scurgeri și cele trei fișiere, identice la octet cu unealta neschimbată. Examenele intră ca
+`FiltruExamene` (mulțimi). Proba s-a făcut fără examene: fișiere goale și un filtru de probă făcut din ieșirile
+generatorului (nu din examene), cu modulele examenelor înlocuite în memorie ca să nu fie citite.
+
+**De făcut de Kronos, cu fișierele lui** (nota centrului 23:39, ca la Î15). Proba e scurtă:
+1. Pe mașina lui, cu Python 3.12 și uneltele neschimbate, Kronos are deja ieșirea S131 în `lucru/conversatie_chat6/`
+   (`perechi_calcule.jsonl`, `perechi_sociale.jsonl`, `antrenare.jsonl`): păstrează SHA-256 ale celor trei (și
+   `perechi_total`, `scoase_pentru_scurgeri` din `antrenare_info.json`) — sumele nu spun nimic din examene, pot veni în hub.
+2. Crate-ul, rulat tot pe mașina lui: `FiltruExamene::din_examene(&Fapte::nou(), examen_formulari.json (întreg),
+   examen_calcule.json["perechi"], examen_chat.json["perechi"], FORMULARI_NOI, EXAMEN_SOCIAL, interzise)` unde
+   `FORMULARI_NOI` / `EXAMEN_SOCIAL` sunt cele din cod scrise ca JSON și `interzise` = `interzise(examen_calcule) |
+   interzise_examen(examen_formulari)` scris ca listă de [a, b, operația]; apoi `formulari::pas_amestec` cu s116 =
+   `lucru/conversatie_chat/perechi.jsonl`, r2 = `lucru/romana_raspunsuri_r2/antrenare.jsonl`, sămânța 1131, r2 × 3, „6”.
+   Proba trece dacă cele trei sume sunt identice cu cele de la (1).
+3. Dacă nu sunt: întâi se compară `sabloane_scoase_fiindca_sunt_in_examene` și numărul de scoase pe listă (spun care
+   mulțime de examen e citită altfel), apoi s116 / r2 (trebuie să fie exact fișierele din S131: sumele lor sunt în
+   `antrenare_info.json`, la `sha256`).
+
+**C1 nu se poate face aici** (citit, nu portat): `romana_raspunsuri.construieste` citește examenele vechi
+(`EXAMENE_VECHI`, 61–65) și face el însuși un set „ascuns” ținut deoparte (`alege_ascuns`, 437) — probabil tot un examen (citit o dată); plus
+Î11. Rămâne la Kronos și la Adrian.

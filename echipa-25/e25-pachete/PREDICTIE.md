@@ -404,3 +404,33 @@ Ce cred că iese: identic după cel mult două reparații (risc: `islower`/`uppe
   canonic (2.963 de intrări rămase din 6.775) 4 — **toate 4 pică**.
 - Ce nu acoperă proba (notat): tipurile rare au puține fapte în date (`actori`, `canal`, `castigator`, `pictor` câte 1);
   tipul „personaj” nu e portat; examenul nu e portat.
+
+## Runda a opta — C3 fără examene (generatoarele și amestecul `formulari4`), scrisă ÎNAINTE de cod și de probă (00:1x)
+Nota centrului 23:39 (Î16): examenele din `docs/conversatie/` nu le ating. Ce portez din `unelte/conversatie_chat.py`
+(Kronos `c9c3aa4`), cu tot ce vine din examene dat **ca intrare** (mulțimi gata făcute): `formulare_fara_numere`,
+`_unice`, `formulari_calcule_s124` / `_s127`, `sociale_s124`, filtrul `scoate_sabloane_examen` (cu formele de scos date),
+`interzise_s127`, `numere_calcul`, `perechi_calcule_s124` și `perechi_sociale_s124` cu `Random(1131)`, filtrele de scurgeri
+(`scurgeri_formulari`, `indici_scurgeri_calcule`, `indici_bucati_s127`) pe mulțimi date, `are_nu_scrie`, verificarea 2/3,
+`randuri_amestec_s129` (r2 × 3 + chat × 5 + calcule × 4), `shuffle` și scrierea celor trei fișiere
+(`perechi_calcule.jsonl`, `perechi_sociale.jsonl`, `antrenare.jsonl`). **Nu** portez: `antrenare_info.json` (cere sumele
+examenelor și numărarea simbolurilor), `interzise` / `interzise_examen` / `FORMULARI_NOI` / `EXAMEN_SOCIAL` (sunt ale examenelor).
+Ce rulez: `proba/valori_formulari.py` cheamă funcțiile Kronos neschimbate; în locul examenelor pune un **filtru de probă
+făcut din ieșirile generatorului însuși** (câteva șabloane, întrebări sociale, perechi de numere și perechi generate), nu
+din examene; `unelte.examen_calcule` și `EXAMEN_SOCIAL` sunt înlocuite în memorie cu liste goale / de probă, ca să nu fie
+citite. Intrările s116 și r2: din pasul `perechi` al rundei a șaptea (Kronos, pe candidații scriși de noi) + rânduri r2 de formă.
+**Pragul:** listele de șabloane identice (sumă pe fiecare operație / intenție) și cele trei fișiere identice la octet pe
+3 variante (fără filtru; cu filtrul de probă; altă sămânță). Stricări care trebuie să pice: (1) `_unice` după textul
+brut, nu după formă; (2) `interzise_s127` fără perechile întoarse; (3) amestecul cu r2 × 2; (4) `numere_calcul` cu
+plafonul ales după `k % 2`.
+Ce cred că iese: identic după cel mult două reparații (riscuri: `str.splitlines` al lui Python pe r2, ordinea cheilor
+`numere` / `id`, `q[0].upper()` pe litere românești, ordinea intențiilor sociale).
+
+### Rezultatul rundei a opta (scris după probă, 00:2x)
+- Prima rulare: **identic din prima** — cele 15 liste de șabloane, formele celor 12 texte și cele trei fișiere
+  (`perechi_calcule.jsonl`, `perechi_sociale.jsonl`, `antrenare.jsonl`) identice la octet pe toate trei variantele
+  (gol 20.620 de rânduri; filtrul de probă 20.538, scoase 8 / 3 / 10; `formulari3` 20.484, scoase 8 / 4 / 10; 17
+  șabloane scoase). Predicția spunea „după cel mult două reparații”: a ieșit mai bine. Pragul nu s-a schimbat.
+- Stricările: (1) `_unice` după textul brut (la S124) — pică testul listelor (pasul rămâne la fel, fiindcă S127 refiltrează
+  după formă: notat); (2) fără perechile întoarse — pică 2 teste; (3) r2 × 2 — pică pasul; (4) plafonul după `k % 2` —
+  pică pasul. **Toate 4 pică.**
+- Ce nu acoperă proba (notat): examenele adevărate (proba aceea e a lui Kronos), `antrenare_info.json`, verificarea finală.
