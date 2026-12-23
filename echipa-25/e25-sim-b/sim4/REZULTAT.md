@@ -23,6 +23,9 @@ Codul: `cod/sim4.py`, `cod/tabel.py`; rezultatele brute: `rezultate/sim4/*.json`
 - Pierderea pe candidați a fost cea „goală”, fără corectură pentru faptul că rândurile la întâmplare țin locul multor rânduri necalculate (așa e formulată proba). O corectură simplă e cunoscută ca idee publică; am adăugat **după** verdict un braț de diagnostic, **C1k** (vezi mai jos). El nu schimbă verdictul.
 - O singură sămânță la C1 și C2 (cum cere sarcina). Diferențele sunt însă mult peste zgomot.
 
+## Brațul de diagnostic C1k (adăugat după verdict; fără prag, nu schimbă nimic)
+C1k = C1 + corectura simplă: logiții celor 256 luați la întâmplare primesc + log((4.096 − 65) / 256), ca fiecare să țină locul mai multor rânduri necalculate. Rezultat: **2,6100** (+18,9 % față de media F), adică **mai rău** decât C1 (2,5398). Predicția mea (+4 %) a fost greșită. Deci, la acest model, corectura asta simplă nu repară decalajul; motivul nu l-am aflat (nemăsurat).
+
 ## Ce NU spune proba
 - Nimic despre timpul pe placă (la noi, pe procesor, un pas C2 a durat ~0,37 s față de ~0,43 s la F, iar C1 ~0,60 s din cauza căutării în tabel, făcută aici în Python, nu înainte de pas). **Nu se trage nicio concluzie despre viteză.**
 - Nimic despre Kronos: model mic, puțin text, puțini pași. Cu alt lr, mai mulți pași sau alt număr de candidați, diferența poate fi alta.

@@ -1,0 +1,1 @@
+- 2026-12-23 19:33 · SIM-4 și SIM-3 rulate (SIMULARE pe procesor, 4 × 256): SIM-4 pică (C1 +15,7 % față de F; C2 +27,1 %; C1k +18,9 %); SIM-3 (a) pică (pasajul −0,7 %), (b) trece. Predat centrului: `echipa-25/e25-sim-b/sim{3,4}/REZULTAT.md`. Stare GATA.
