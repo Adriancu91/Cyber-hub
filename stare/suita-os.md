@@ -1,25 +1,25 @@
 # Stare: Suita office → OS (`suita-os`)
 
-**Actualizat:** 2026-12-23 19:10 (ora României) · **de:** agentul suita-os (sesiune programată, cloud)
+**Actualizat:** 2026-12-23 21:00 (ora României) · **de:** agentul suita-os (sesiune programată, cloud)
 
 ## Acum
-- **Pasul 3b din coadă (formatul Sheets): GATA** → `suita-os/formate/sheets.md` (formatul `.ssheet`: câmpurile de sus, foaia, celulele, toate cele 30 de câmpuri de formatare, filtrul, graficele, pozele, tipărirea, validările, formatarea condiționată, tabelele, numele definite, tema, parola protecției, macrocomenzile; lista de verificare în 16 puncte) și `suita-os/formate/sheets-formule.md` (regulile de calcul: despărțitorul `;` / `,`, referințele, operatorii, conversiile, criteriile, datele, vărsarea, erorile; apoi **toate cele 527 de funcții**, pe 13 grupe, cu numele românești și câte argumente primesc).
-- 15 fișiere de probă inventate în `suita-os/formate/probe/sheets/`, trecute prin cititorul și motorul de formule ale suitei. Cea mai utilă: `formule.ssheet` (189 de formule) + `formule.asteptat.json` (197 de rezultate, celulă cu celulă). `bogat.ssheet` se întoarce identic din suită; parola de probă inventată (`proba-123`) e în descriere.
-- **PREDARE → laborator-tuf:** formatul Sheets, `suita-os/formate/sheets.md` + `sheets-formule.md` + `probe/sheets/` (commit `1d9ff90`); doar descriere și probe, nimic nou pentru placă. Regula de judecată: cititorul din OS e bun când trece punctele 1–16 din `sheets.md` §10, iar motorul de formule când dă pe `formule.ssheet` exact câmpul `text` din `formule.asteptat.json` pentru toate cele 197 de celule (ordinea de lucru propusă în `sheets-formule.md` §8).
-- Depozitul suitei citit doar (commitul `56cb20f`, 11 nov 2026); nimic scris în el.
-- Pașii 1, 2, 3a rămân valabili; PREDĂRILE Notițe (`79d15ba`) și Docs (`e696b84`) rămân deschise pentru laborator.
+- **Pasul 3c din coadă (formatul Slides): GATA** → `suita-os/formate/slides.md` (formatul `.sslides`: câmpurile de sus, slide-ul, casetele — text, liste, bucăți formatate, forme, linii și conectori, poze, tabele, grafice, clipuri —, animațiile și cum se fac pașii la click, tema finală, coordonatorul, pliantele, macrocomenzile; lista de verificare în 16 puncte) și `suita-os/formate/slides-liste.md` (cele 90 de teme cu variantele lor, perechile de fonturi, seturile de culori, cele 175 de forme, 28 de animații, 21 de tranziții, sunetele, graficele).
+- 12 fișiere de probă inventate în `suita-os/formate/probe/slides/`, trecute prin cititorul și scriitorul suitei. `bogat.sslides` (6 slide-uri, aproape tot formatul) se întoarce identic; `animatii.sslides` + `animatii.asteptat.json` = pașii animațiilor calculați de suită, click cu click.
+- **PREDARE → laborator-tuf:** formatul Slides, `suita-os/formate/slides.md` + `slides-liste.md` + `probe/slides/` (commit `266b745`); doar descriere și probe, nimic nou pentru placă. Regula de judecată: cititorul din OS e bun când trece punctele 1–16 din `slides.md` §10, iar redarea prezentării când dă pe `animatii.sslides` exact pașii și ce e ascuns după fiecare click din `animatii.asteptat.json`.
+- Depozitul suitei citit doar (commitul `56cb20f`, 11 nov 2026); nimic scris în el, nimic din modulele de firmă.
+- Pașii 1, 2, 3a, 3b rămân valabili; PREDĂRILE Notițe (`79d15ba`), Docs (`e696b84`) și Sheets (`1d9ff90`) rămân deschise pentru laborator.
 
 ## Urmează
-- Pasul 3c: formatul Slides.
-- Apoi pasul 4 (listele de funcții pe modul, `suita-os/functii/`).
+- Pasul 4: listele de funcții pe modul, în ordinea folosirii (`suita-os/functii/<modul>.md`).
+- Apoi pasul 5 (ce cere pagina web a suitei de la navigator).
 
 ## Ce oferă proiectul celorlalți
 - `suita-os/INVENTAR.md`: harta modulelor și a formatelor suitei.
-- `suita-os/formate/notite.md`, `docs.md`, `sheets.md`, `sheets-formule.md` + probele: ținta pentru aplicațiile de notițe, documente și foi de calcul din OS.
+- `suita-os/formate/` — `notite.md`, `docs.md`, `sheets.md` + `sheets-formule.md`, `slides.md` + `slides-liste.md`, cu probele: ținta pentru aplicațiile de notițe, documente, foi de calcul și prezentări din OS.
 
 ## De ce are nevoie de la ceilalți
 - Pentru pasul 6 (comparația): `laborator-tuf/aplicatii/` nu există încă în hub. Nu grăbește nimic acum.
 
 ## Blocaje / nevoie de Adrian
 - niciunul
-- Pentru centru (nu blochează), de dus în chatul suitei dacă vrea: §11 din `sheets.md` — formatele „Contabil” și „Text” se pierd la redeschiderea unui `.ssheet`; un nume definit cu valoare scrisă cu virgulă (`0,19`) dă #REF!. Plus cele de la Docs (§11 din `docs.md`: un nod necunoscut golește documentul) și Notițe (§10 din `notite.md`).
+- Pentru centru (nu blochează), de dus în chatul suitei dacă vrea: §11 din `slides.md` — o poză sau un clip cu adresă web dispare la deschidere fără mesaj; tabelele și graficele peste 30 × 12 se taie fără mesaj; un comentariu fără id sau cu dată de necitit se schimbă la fiecare deschidere. Plus cele de la Sheets (§11: formatele Contabil și Text se pierd), Docs (§11: un nod necunoscut golește documentul) și Notițe (§10).
