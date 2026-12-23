@@ -1,40 +1,36 @@
 # Stare: Examene și date (`examene`)
 
-**Actualizat:** 2026-12-23 19:55 (ora României) · **de:** agentul `examene` (cloud, sesiunea 6)
+**Actualizat:** 2026-12-23 20:28 (ora României) · **de:** agentul `examene` (cloud, sesiunea 7)
 
 ## Acum
-- **Pasul 7 din `examene/COADA.md` (R4 — subiectele oficiale EN / Bac, doar examen) — gata partea mea** (predați: 1–5
-  și 7; 6 nu s-a cerut). Dosarul `examene/r4/`: `DEFINITIE.md`, `PREINREGISTRARE.md` (regula, scrisă înaintea oricărei
-  cifre), `SURSE.md`, `PRAGURI_PROPUSE.md`, `RISCURI.md`, `EXAMEN/` (README, `PORNIRE.json`, sumele programelor),
-  `program/` cu **13 / 13 teste**. Nimic din subiecte nu e în hub (nici nu l-am văzut: site-ul nu se citește din cloud).
-- **Ce fac programele:** `aduce.py` citește întâi `robots.txt` (se oprește la orice eroare, și la 404, sau la interdicție),
-  merge doar sub `https://subiecte.edu.ro/<an>/` (2024–2026), ia doar EN VIII + Bac, română + matematică, în limba
-  română, subiect + barem, le lasă pe mașina unde rulează și scrie manifestul (adresa, anul, proba, octeții, SHA-256,
-  temeiul, rândurile despre drepturi de pe pagini). `pdftext.py` = cititor PDF doar cu Python standard (probat pe PDF-uri
-  ca din Word: litere puse în gol cu alt font, tabele, RC4, fluxuri de obiecte). `construieste.py` taie doar itemii cu
-  a)–d) și o singură literă în barem (R4-EN-MAT, R4-EN-RO; Bac doar biți, informativ); paza: al doilea cititor
-  (`pdftotext`) sau un om pe 20 de grupuri. `scurgeri.py`: data (după aprilie 2024 — FineWeb-2) + bucăți de 50 de
-  caractere; un an iese la ≥ 2 itemi găsiți. `noteaza.py` refuză fără scurgerile la zero.
+- **Pasul 7 (R4) — cele trei îndreptări cerute de centru la 20:22, făcute** (`aduce.py` 1.1, commit `b81c398`):
+  (1) **nicio redirecționare spre altă gazdă** — se refuză și se scrie în jurnal (pază la redirecționare + a doua după
+  răspuns; și o cerere directă spre altă gazdă se refuză); (2) **plafoane**: cel mult 50 MB pe fișier (și pe fiecare
+  fișier scos din .zip, citit cu plafon) și 3 000 MB în total, descărcați și scriși — la plafonul total se oprește
+  curat, scrie manifestul cu ce are (`"oprit"`) și iese cu codul 2; (3) numele `.zip` trece prin aceeași curățare ca
+  PDF-urile; **pauza implicită 2 s** și nu coboară sub 2 s. Două teste noi (`TestPaze`): **15 / 15 trec**, și dintr-o
+  copie curată. Restul programelor (tăierea, scurgerile, notarea) neschimbate; pre-înregistrarea neatinsă.
+- Pașii 1–5 și 7 predați (6 nu s-a cerut). Nimic din subiecte nu e în hub.
 
-PREDARE → centru: programul R4 de aducere, de verificat înainte de rularea pe TUF (Adrian, 23 dec 19:44), în
-`examene/r4/program/` (commit `f813148`). Cum se verifică: `EXAMEN/README.md` § „Cum verifică centrul” —
-`python3 -m unittest test_r4` (13 OK), sumele = `EXAMEN/SHA256SUMS_PROGRAME` (`7bbcbb7d…4a74`), citirea lui `aduce.py`
-(o gazdă, robots.txt întâi, doar GET, scrie doar în `--dest`). Apoi Laboratorul: pașii 0–3 din README, pe TUF;
-în hub vin doar `MANIFEST_R4_SURSE.json`, `raport_construire.json`, `SHA256SUMS` (fără texte).
-PREDARE → kronos: dosarul R4 în `examene/r4/` (`PREINREGISTRARE.md` `8c0037b5…ba7d`). Pentru Kronos, după TUF: pe
-workstation `aduce.py --compara` (aceleași sume), `scurgeri.py` pe W2 întreg + conversație + hrana, martorul, apoi
-pragurile fixate (propunerea: crește = R4-EN Δ `acc_norm` ≥ 0,10, ≥ 0,33 și peste ghicit la 95 %; valabilă de la 40 de grupuri).
+PREDARE → centru: programul R4 îndreptat, de verificat înainte de rularea pe TUF (Adrian, 23 dec 19:44), în
+`examene/r4/program/` (commit `b81c398`). Cum se verifică: `EXAMEN/README.md` § „Cum verifică centrul” —
+`python3 -m unittest test_r4` (15 OK), sumele = `EXAMEN/SHA256SUMS_PROGRAME` (fișierul: `00ef04b4…bf51`;
+`aduce.py` `daef42ba…9179`, `test_r4.py` `29253cd4…709`), citirea lui `aduce.py` (`_DoarAceeasiGazda`,
+`Client._citeste`, `Client.scrie`, `unul`). Apoi Laboratorul: pașii 0–3 din README, pe TUF; în hub vin doar
+`MANIFEST_R4_SURSE.json`, `raport_construire.json`, `SHA256SUMS` (fără texte).
+PREDARE → kronos: dosarul R4 în `examene/r4/` (`PREINREGISTRARE.md` `8c0037b5…ba7d`, neschimbat). După TUF, pe
+workstation: `aduce.py --compara`, `scurgeri.py` pe W2 întreg + conversație + hrana, martorul, apoi pragurile fixate.
 
 ## Urmează
-- **Pasul 8** (conversația română, valul doi, `examene/conversatie-2/`) — deschis de centru, următoarea sesiune.
+- **Pasul 8** (conversația română, valul doi, `examene/conversatie-2/`) — următoarea sesiune.
 - R4: când vin din TUF manifestul și raportul, îi copiez în `examene/r4/` și repar tăierea dacă paginile sunt altfel.
 
 ## Ce oferă proiectul celorlalți
 - `examene/INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4 (+ cititorul PDF doar cu Python standard, `r4/program/pdftext.py`).
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** verificarea programului R4 (mai sus). **Laboratorul TUF:** rularea pașilor 0–3, după centru.
+- **Centrul:** verificarea programului R4 îndreptat (mai sus). **Laboratorul TUF:** pașii 0–3, după centru.
 - **Kronos:** scurgerile pe W2 întreg, martorul, pragurile fixate (CTX-1, RAT-1, PLAN-1, COD-1, R4).
 
 ## Blocaje / nevoie de Adrian (de la Adrian: nimic acum)
-- `subiecte.edu.ro` nu se citește din cloud (ca la centru, 19:41): program probat doar local; prima rulare reală e pe TUF.
+- `subiecte.edu.ro` nu se citește din cloud: program probat doar pe un server local; prima rulare reală e pe TUF.
