@@ -1,0 +1,44 @@
+# Programul ×10 — primele trei probe (pre-înregistrare)
+
+**Scris de centru la 2026-12-23 09:10, înaintea oricărui cod și a oricărei cifre.** Aprobat de Adrian: 23 dec 09:06 („Da”). Comanda: **C-210**. După ce o probă a început, pragurile ei nu se mai schimbă; la sfârșit se adaugă doar „Ce a ieșit” și „Verdictul”. Kronos își copiază pragurile neschimbate în pre-înregistrarea lui.
+**Placa:** întâi antrenările de conversație (C-205). Probele intră **între ele**, când nu așteaptă nimic al lui Kronos. Nimic nu oprește o antrenare în mers.
+
+## M-1 · Încape un Kronos de două ori mai mare în aceeași placă? (cyber-gpu + cyber-universe)
+**Întrebarea:** dacă starea de antrenare (memoria optimizatorului) stă în RAM, nu pe placă, se antrenează pe cei 8 GB un model cu **cel puțin 196 de milioane de parametri** (de 2 ori cei 98 de azi)?
+**Pașii:** (1) Cyber-GPU, în simulare, oprit implicit: varianta „starea în RAM” în `model_mare`; alege mecanismul și scrie de ce (de încercat, în ordinea asta: actualizare la fiecare N pași adunați, cu starea în RAM; starea pe 8 sau 16 biți pe placă; actualizare pe rând, pe straturi). (2) Sesiunea OS: proba scurtă în `test-placa`, candidat nou. (3) Centrul: rândul în coadă, **cel mult 30 de minute de placă**.
+**Ce se măsoară, în aceeași probă:** la 12 × 768, cu starea pe placă (referința) și cu starea în RAM: simboluri pe secundă și pierderea după 200 de pași; apoi forma cea mai mare de ≥ 196 de milioane: memoria liberă pe placă, milisecunde pe pas, pierderea pe 200 de pași.
+**Pragurile:**
+- **M-1a (corect):** la 12 × 768, pierderea după 200 de pași cu starea în RAM diferă de referință cu cel mult 0,002. Dacă Cyber-GPU are o toleranță mai strictă a lui, o scrie înainte de probă și aceea e pragul.
+- **M-1b (ieftin):** viteza cu starea în RAM ≥ 75 % din viteza de referință.
+- **M-1c (încape):** forma de ≥ 196 de milioane face 200 de pași cu ≥ 300 MiB liberi pe placă și cu pierderea în scădere.
+**Verdictul:** toate trei → „încape ×2”. M-1a pică → greșeală, se oprește. M-1c trece și M-1b pică → „încape, dar scump”: cifra în tabel, următorul mecanism.
+**Ce NU spune proba:** că un Kronos mai mare învață mai bine. De aceea **nu schimbă K**. Antrenarea adevărată a unui model mai mare rămâne cum e în C-205 p.3: la propunerea lui Kronos, cu „da”-ul lui Adrian.
+**Ce cred eu dinainte:** M-1a trece; M-1b trece doar cu actualizarea la N pași adunați (în jur de 85–90 %), cu mutare la fiecare pas ar pica (55–65 %); M-1c trece la 24 de straturi × 768.
+
+## E-1 · Aceeași notă în mai puțin timp, dacă sărim peste textul deja învățat? (kronos; motorul rămâne neschimbat)
+**Ideea** (fișa din 24 nov, `idei/2026-11-24-centru-idei-din-chatul-simulatorului.md`, rândul 1): o „hartă a greutății” spune cât de greu e fiecare bucată de text pentru modelul de azi; ferestrele de antrenare se aleg mai des din ce e greu și mai rar din ce e deja știut. Se schimbă doar alegerea ferestrelor din pachet (`ferestre.bin`), nu motorul și nu modelul.
+**Reguli:** harta o face doar modelul Kronos (niciun alt AI); din textul „știut” rămâne cel puțin 20 %, ca să nu-l uite; **timpul hărții se numără** în timpul variantei B și nu trece de 10 % din el; notele se dau pe textul ținut deoparte, **nealese de hartă**.
+**Proba:** două antrenări de **152 de minute**, de la același model de start, cu aceeași sămânță: A = rețeta de azi, B = cu harta. Dacă există deja o antrenare A făcută în exact aceleași condiții, se folosește aceea.
+**Pragurile:**
+- **E-1a:** româna la B ≤ româna la A − 0,010. Dacă Kronos are măsurat zgomotul dintre două antrenări la fel, pragul e de două ori zgomotul, scris de el înaintea probei.
+- **E-1b (paza):** nicio notă din cele cinci 1.9 și nicio notă de conversație nu e mai slabă la B decât la A peste zgomot.
+**Verdictul:** ambele → E trece; câștigul intră în tabelul K ca timp (la ce pas ajunge B la nota finală a lui A, împărțit la pașii lui A) și se confirmă o dată la 304 minute. Altfel: cifra rămâne în tabel ca „încercat”, fără câștig.
+**Unde mă aștept să muște întâi:** la conversație. K-C1 trece de vreo 16 ori pe noapte prin aceleași ~33.000 de conversații; harta arată care sunt deja știute. Pe textul mare, modelul e încă departe de „știut”, deci câștigul poate ieși sub prag (cred 5–15 % din timp).
+**Întrebare pentru sesiunea OS, fără grabă:** poate motorul să scrie pierderea pe fiecare fereastră în timpul antrenării? Atunci harta iese gratis din noaptea dinainte.
+
+## A-1 · Același Kronos, cu lista scurtă din rezerva de date și fără ea (centrul dă materialul, kronos notează; **fără placă**, pe procesor)
+**Regulile lui Adrian (23 dec 07:56):** rezerva e un ajutor, nu înlocuiește nimic; Kronos merge și fără ea; primește doar ce e mai relevant, cu contextul amestecat.
+**Materialul:** `studiu/2026-12-23_data-pool/proba3/intrebari.jsonl` (247 de întrebări ținute deoparte; SHA-256 `a8fa3add…b915780`). Plafon: pasajul bun e în listă la 81,8 %, pe locul 1 la 66,4 %.
+**Trei variante, pe aceleași întrebări:** (0) fără listă, exact întrebarea de azi; (1) lista în față (câte pasaje încap în fereastră, primul obligatoriu); (2) control: pasaje la întâmplare în față. Forma textului cu listă o alege Kronos și o scrie **înainte** să vadă vreo cifră.
+**Modelele:** K-C1 (după notarea de azi) și modelul 1.9 de noapte.
+**Ce se măsoară:** (a) cât de „așteptat” e răspunsul bun (bpb pe răspuns, ca la N1); (b) cheia în răspunsul scris de model (regula de la N2).
+**Pragurile:**
+- **A-1a („citește lista”):** bpb pe răspuns scade cu ≥ 10 % la varianta 1 față de varianta 0 **și** față de control.
+- **A-1b („răspunde mai bine”):** cheia apare în răspuns la cu ≥ 10 puncte procentuale mai multe întrebări la varianta 1 decât la 0 **și** decât la control.
+- **Paza:** varianta 0 nu se schimbă cu nimic (modelul e același).
+**Verdictul:** A-1b → ajutorul e dovedit pe Kronos de azi; intră în tabelul K ca notă, nu ca timp. Doar A-1a → „Kronos vede lista, dar nu știe încă să răspundă din ea”. Niciuna → „nu știe încă să citească lista”; asta nu judecă ideea, ci arată că trebuie învățat s-o folosească.
+**Pasul următor dacă nu trece A-1b (cere „da”-ul lui Adrian, fiindcă adaugă date):** exemple de conversație în care răspunsul se află într-un pasaj dat, din text public scris de oameni, în cel mult 10 % din ferestre, cu notele fără listă drept pază.
+**Ce cred eu dinainte:** A-1a trece (scade 10–25 %; controlul se mișcă sub 3 %); A-1b nu trece încă (sub 10 puncte), pentru că modelul de azi mai mult repetă întrebarea.
+
+## Ce a ieșit
+(se completează după fiecare probă: data, cifrele din raport, dovada)

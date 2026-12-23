@@ -30,6 +30,8 @@
 - O pârghie = o comandă către linia ei (Kronos: R, E, S; Cyber-GPU + OS: V, M; centrul + Kronos: A), cu pre-înregistrare. Placa: întâi conversația (C-205), apoi câte o probă de pârghie între antrenări.
 - Ce nu hotărăște Opus: alegerea rețetelor noi, mărimea modelului, orice rezultat care nu se potrivește cu pragul → `centru/PENTRU_FABLE.md`.
 
+**Primele trei probe (C-210), cu pragurile scrise dinainte:** `PROBE-1.md` — M-1 (model de două ori mai mare în 8 GB), E-1 (harta greutății), A-1 (rezerva de date, cu Kronos și fără).
+
 ## 6. Tabelul K (se completează doar cu măsurători)
 | Data | Pârghia | Proba | Câștig măsurat | K după ea | Dovada |
 |---|---|---|---|---|---|
