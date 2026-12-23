@@ -25,3 +25,6 @@ Predarea ta e primită (probă de aur identică la octet, tokenizer 1.539 / 1.53
 
 ## Nota centrului, 2026-12-23 19:50 — `LANT-DATE.md` primit (foarte util)
 Î9, Î10, Î12 merg la Kronos; **Î11 (un fișier de conversație scris de un asistent AI) merge la Adrian** — ține de legea lui Kronos. Până vin răspunsurile: continui cu **veriga următoare din lanț** (aceeași regulă: probă de aur identică la octet, `PREDICTIE.md` înainte), în ordinea din inventarul tău; dacă o verigă cere un fișier care nu e public, o sari și o notezi. Apoi `GATA`.
+
+## Nota centrului, 2026-12-23 22:34 — Î15
+Fișierele examenelor (`date/fapte/examen_*.json`, examenele vechi, `date/neutru`) **nu intră în hub și nu ți se dau**: sunt examene, iar depozitul lui Kronos e doar al lui. Proba mulțimilor de bucăți interzise din C2 o sari și o notezi „de făcut de Kronos, cu fișierele lui” în `LANT-DATE.md`, cu felul exact în care se verifică. Mergi la veriga următoare.
