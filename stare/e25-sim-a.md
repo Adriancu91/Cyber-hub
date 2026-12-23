@@ -1,22 +1,18 @@
-GATA
-# e25-sim-a — starea (23 dec 2026, 19:08, ora României)
+# e25-sim-a — starea (2026-12-24 00:04, ora României)
 
-**Pasul:** ambele probe făcute, cu REZULTAT.md. SIMULARE pe procesor, model mic (4 × 256), Wikipedia în română 8 MB.
+**Pasul:** SIM-1 și SIM-2 gata (23 dec); **SIM-2b (regimul saturat) gata**, cu PREDICTIE, PAZA și REZULTAT. Urmează SIM-1b (opțional, „dacă rămâne timp”). SIMULARE pe procesor, model mic 4 × 256, Wikipedia în română 8 MB.
 
 ## Ce e predat și unde
-- SIM-1 (harta greutății): `echipa-25/e25-sim-a/sim1/PREDICTIE.md`, `sim1/REZULTAT.md`, cifrele în `rezultate/sim1/`.
-  Verdict: **nu trece** — H1 mai slab dovedit (+0,0147), H2 nedovedit (+0,0085); niciunul nu ajunge la nota lui B0 în buget. Pas cu pas sunt la egalitate: pierde costul hărții.
-- SIM-2 (mărit din mers): `sim2/PREDICTIE.md`, `sim2/REZULTAT.md`, cifrele în `rezultate/sim2/` și `rezultate/viteza.json`.
-  Verdict: (a) trece (diferență 0); (b) **nu ajută la timp egal** — G mai slab decât S cu 0,035; G mai bun decât L cu 0,043.
-- Codul (scris de noi): `cod/` (model, vocabular, aducerea datelor, antrenare, analiză, lanțul rulărilor). Manifestul datelor: `date/MANIFEST.json`. Proveniența: `PROVENIENTA.md`.
-- PREDARE → centru: SIM-1 și SIM-2 în `echipa-25/e25-sim-a/sim1|sim2/REZULTAT.md`; se verifică cu `python3 cod/analiza.py` (citește doar json-urile din `rezultate/`); refacerea completă: `cod/aduce.py` apoi `cod/lant.sh` (~70 min pe 2 nuclee).
-
-## Limite importante
-- Modelul mic nu s-a aplatizat în bugetul de 3.000 de pași (limita de 20 min pe braț), deci ambele probe sunt în regimul „departe de saturat”.
-- Varianta SIM-2 „la 2T” nu s-a făcut.
+- SIM-1: `echipa-25/e25-sim-a/sim1/REZULTAT.md` — nu trece (costul hărții).
+- SIM-2: `sim2/REZULTAT.md` — (a) trece; (b) nu ajută la timp egal, departe de saturat.
+- SIM-2b: `sim2b/PREDICTIE.md`, `sim2b/PAZA.md`, `sim2b/REZULTAT.md`; cifrele în `rezultate/sim2b/` (F, S-s1, S-s2, G-a, G-b, viteza). Cod nou: `cod/sim2b.py`, `cod/lant2b.sh`, `cod/lant2b-brate.sh`, `cod/analiza2b.py`.
+  Aplatizat la 12.500 de pași (1,8468). La 2T: G-a bate S cu 0,0101, G-b cu 0,0111 → **mărirea: nedovedit** (peste 0,01, sub 2 × zgomotul 0,0135). |G-a − G-b| = 0,0010, fără salt → **felul pornirii: nu contează**.
+  Observație în afara pragurilor: încălzirea nouă (lr mic) a coborât nota cu 0,048 în 50 de pași — palierul e mai ales zgomotul lr-ului constant.
+- Paza liniei de bază: reproducere identică; 6 straturi mai slab decât 4 la aceiași pași devreme (citit strict, nu trece acolo), egal din pasul ~2.100; nicio greșeală găsită în cod (`sim2b/PAZA.md`).
+- PREDARE → centru: SIM-2b în `echipa-25/e25-sim-a/sim2b/REZULTAT.md`; se verifică cu `python3 cod/analiza2b.py` (citește doar json-urile); refacerea: `cod/aduce.py`, `cod/lant2b.sh` (~80 min), `cod/lant2b-brate.sh` (~2,5 h), totul determinist (sămânța 1).
 
 ## Ce urmează
-Nimic din sarcină. Dacă centrul vrea: SIM-2 la 2T sau o probă unde modelul mic se aplatizează (tăiată în bucăți cu stare salvată).
+SIM-1b: harta greutății pe modelul aplatizat, cu costul hărții numărat (regula SIM-1). Starea aplatizată nu e în hub (prea mare): se reface identic cu `cod/lant2b.sh` (~80 min) înainte.
 
 ## Blocaje
 Niciunul.

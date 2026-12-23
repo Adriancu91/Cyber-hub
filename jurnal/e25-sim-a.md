@@ -1,1 +1,2 @@
 - 2026-12-23 19:08: SIM-1 (harta greutății) și SIM-2 (mărit din mers) rulate pe procesor, cu PREDICTIE și REZULTAT; ambele: nu ajută în simulare. Predat centrului.
+- 2026-12-24 00:04: SIM-2b (regimul saturat) gata: aplatizat la 12.500 de pași; mărirea la 2T +0,010/+0,011 = nedovedit; felul pornirii nu contează; lr mic a dat −0,048. Predat centrului.
