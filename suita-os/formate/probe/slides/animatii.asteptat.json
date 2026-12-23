@@ -1,0 +1,301 @@
+{
+ "descriere": "Pașii animațiilor din animatii.sslides, cum îi calculează suita (secunde: at = când pornește în pas, dur = cât ține). Scris de agentul suita-os.",
+ "slide_uri": [
+  {
+   "slide": "n1",
+   "clickuri": 3,
+   "pasi": [
+    {
+     "auto": false,
+     "items": [
+      {
+       "cheie": "x1",
+       "anim": "fade",
+       "at": 0,
+       "dur": 0.5,
+       "start": "click"
+      },
+      {
+       "cheie": "x2",
+       "anim": "rise",
+       "at": 0,
+       "dur": 1,
+       "start": "with"
+      },
+      {
+       "cheie": "x3",
+       "anim": "wheel",
+       "at": 1.5,
+       "dur": 1,
+       "start": "after"
+      }
+     ]
+    },
+    {
+     "auto": false,
+     "items": [
+      {
+       "cheie": "x4",
+       "anim": "appear",
+       "at": 0,
+       "dur": 0,
+       "start": "click"
+      }
+     ]
+    },
+    {
+     "auto": false,
+     "items": [
+      {
+       "cheie": "x5",
+       "anim": "exitFade",
+       "at": 0,
+       "dur": 0.5,
+       "start": "click"
+      }
+     ]
+    }
+   ],
+   "declansatoare": {},
+   "dupa_fiecare_click": [
+    {
+     "clic": 0,
+     "ascunse": [
+      "x1",
+      "x2",
+      "x3",
+      "x4"
+     ],
+     "plecate_sau_in_miscare": []
+    },
+    {
+     "clic": 1,
+     "ascunse": [
+      "x4"
+     ],
+     "plecate_sau_in_miscare": []
+    },
+    {
+     "clic": 2,
+     "ascunse": [],
+     "plecate_sau_in_miscare": []
+    },
+    {
+     "clic": 3,
+     "ascunse": [],
+     "plecate_sau_in_miscare": [
+      "x5"
+     ]
+    }
+   ]
+  },
+  {
+   "slide": "n2",
+   "clickuri": 2,
+   "pasi": [
+    {
+     "auto": true,
+     "items": [
+      {
+       "cheie": "y1",
+       "anim": "fly",
+       "at": 0,
+       "dur": 0.5,
+       "start": "after"
+      }
+     ]
+    },
+    {
+     "auto": false,
+     "items": [
+      {
+       "cheie": "y3",
+       "anim": "pathCircle",
+       "at": 0,
+       "dur": 2,
+       "start": "click"
+      }
+     ]
+    },
+    {
+     "auto": false,
+     "items": [
+      {
+       "cheie": "y2",
+       "anim": "spin",
+       "at": 0,
+       "dur": 2,
+       "start": "click"
+      }
+     ]
+    }
+   ],
+   "declansatoare": {},
+   "dupa_fiecare_click": [
+    {
+     "clic": 0,
+     "ascunse": [],
+     "plecate_sau_in_miscare": []
+    },
+    {
+     "clic": 1,
+     "ascunse": [],
+     "plecate_sau_in_miscare": [
+      "y3"
+     ]
+    },
+    {
+     "clic": 2,
+     "ascunse": [],
+     "plecate_sau_in_miscare": [
+      "y2",
+      "y3"
+     ]
+    }
+   ]
+  },
+  {
+   "slide": "n3",
+   "clickuri": 3,
+   "pasi": [
+    {
+     "auto": false,
+     "items": [
+      {
+       "cheie": "z2#0",
+       "anim": "wipe",
+       "at": 0.25,
+       "dur": 0.5,
+       "start": "click"
+      }
+     ]
+    },
+    {
+     "auto": false,
+     "items": [
+      {
+       "cheie": "z2#1",
+       "anim": "wipe",
+       "at": 0,
+       "dur": 0.5,
+       "start": "click"
+      }
+     ]
+    },
+    {
+     "auto": false,
+     "items": [
+      {
+       "cheie": "z2#2",
+       "anim": "wipe",
+       "at": 0,
+       "dur": 0.5,
+       "start": "click"
+      }
+     ]
+    }
+   ],
+   "declansatoare": {},
+   "dupa_fiecare_click": [
+    {
+     "clic": 0,
+     "ascunse": [
+      "z2#0",
+      "z2#1",
+      "z2#2"
+     ],
+     "plecate_sau_in_miscare": []
+    },
+    {
+     "clic": 1,
+     "ascunse": [
+      "z2#1",
+      "z2#2"
+     ],
+     "plecate_sau_in_miscare": []
+    },
+    {
+     "clic": 2,
+     "ascunse": [
+      "z2#2"
+     ],
+     "plecate_sau_in_miscare": []
+    },
+    {
+     "clic": 3,
+     "ascunse": [],
+     "plecate_sau_in_miscare": []
+    }
+   ]
+  },
+  {
+   "slide": "n4",
+   "clickuri": 1,
+   "pasi": [
+    {
+     "auto": false,
+     "items": [
+      {
+       "cheie": "w1",
+       "anim": "zoom",
+       "at": 0,
+       "dur": 0.5,
+       "start": "click"
+      },
+      {
+       "cheie": "w1~1",
+       "anim": "pulse",
+       "at": 0.5,
+       "dur": 0.5,
+       "start": "with"
+      },
+      {
+       "cheie": "w1~2",
+       "anim": "exit",
+       "at": 1,
+       "dur": 0,
+       "start": "after"
+      }
+     ]
+    }
+   ],
+   "declansatoare": {
+    "w2": [
+     {
+      "cheie": "w3",
+      "anim": "fade",
+      "at": 0,
+      "dur": 0.5,
+      "start": "click"
+     },
+     {
+      "cheie": "w4",
+      "anim": "grow",
+      "at": 0.5,
+      "dur": 1,
+      "start": "after"
+     }
+    ]
+   },
+   "dupa_fiecare_click": [
+    {
+     "clic": 0,
+     "ascunse": [
+      "w1",
+      "w3"
+     ],
+     "plecate_sau_in_miscare": []
+    },
+    {
+     "clic": 1,
+     "ascunse": [
+      "w3"
+     ],
+     "plecate_sau_in_miscare": [
+      "w1"
+     ]
+    }
+   ]
+  }
+ ]
+}
