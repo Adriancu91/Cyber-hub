@@ -1,0 +1,1 @@
+- 2026-12-23 17:25: pașii 1–4 gata: REGULI-NOTARE.md (N1, N2, N4 din cod), crate-ul note_ec1 (no_std), 420 de răspunsuri de probă cu potrivire 100 % față de unealta Python; PREDARE → cyber-universe și → kronos. GATA.
