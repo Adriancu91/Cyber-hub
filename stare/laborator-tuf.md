@@ -1,9 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-23 20:23 (ora României) · **de:** sesiunea Laborator TUF — **L1 p. 1–3 și L2 gata** (`wip/tuf-sdoc`, `wip/tuf-foi`, `wip/tuf-docx`, `wip/tuf-pdf-adnotari`, de unit de OS); L3 (rețeaua navigatorului): **gata** pe `wip/tuf-nav-retea` (compresie, cache, TLS 1.2, HTTP/2; de unit de OS); PASUL-1b oprit de paza încărcătorului
+**Actualizat:** 2026-12-23 20:29 (ora României) · **de:** sesiunea Laborator TUF — **L1 p. 1–3 și L2 gata** (`wip/tuf-sdoc`, `wip/tuf-foi`, `wip/tuf-docx`, `wip/tuf-pdf-adnotari`, de unit de OS); L3 (rețeaua navigatorului): **gata** pe `wip/tuf-nav-retea` (compresie, cache, TLS 1.2, HTTP/2; de unit de OS); simulările oprite (ordinul de 20:25)
 
 ## Acum
-- **ALARMĂ: laptopul e pe baterie** (23 dec 20:11 și 20:16, câteva secunde, la vârfuri de putere: bancul pe 6 locuri la schimbarea trecerii, apoi T2 pornit pe placă). Încărcătorul e în priză (98 %); paznicul a oprit simularea, cum cere regula. Nu o repornesc fără centru (posta/centru.md).
+- **Laptopul înainte de orice (ordinul centrului 20:25, Adrian 20:23):** bancul pe cel mult 4 locuri (`~/laborator-ci/locuri`); **paza bancului** `ci/paza-banc.py` pornită 20:26: la orice trecere pe baterie îngheață bancul (SIGSTOP), reia după 10 min pe priză pe 2 locuri, coboară un loc la 5 min peste 88 °C, ALARMĂ în `posta/centru.md`. Simulările pe placă: oprite. (Alarme: 20:11, 20:16, câteva secunde.)
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
 - **C-203:** băncile 3.4 / 3.5 unite în `main` (stick, SATA, NVMe, 126 MiB, `--kingston`: trec). `cand-766c` publicat după un HTTP 408; `candidat-ceas.sh` reia singur încărcarea.
 - **E-mailul** e unit în `main` complet (până la agrafa din listă, P6-TUF-115 + P6-547); **oprit până după mutare** (C-203).
@@ -35,4 +35,4 @@
 
 ## Blocaje / nevoie de Adrian
 - Doar Adrian: Wi-Fi pasul 6 („DA” + firmware). Cheia de semnare: **făcută** (22 dec ~10:10); pentru proba e-mailului pe un cont adevărat, o parolă de aplicație pusă de el pe stick.
-- Aștept centrul: PASUL-1b, treapta de 20 de minute: 0 minute de lucru (pauză cât bancul a fost pe 6 locuri, apoi oprită de paza încărcătorului). Reiau doar la răspunsul centrului. Trezirile programate țin doar cât sesiunea e deschisă.
+- Aștept Adrian: un „da” nou pentru simulările pe placa video (PASUL-1b stă). Paza bancului ține doar cât rulează procesul ei (nu pornește singură după o repornire). Trezirile programate țin doar cât sesiunea e deschisă.

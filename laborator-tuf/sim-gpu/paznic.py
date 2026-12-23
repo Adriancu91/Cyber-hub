@@ -125,11 +125,16 @@ def main(argv):
     if not on_mains():
         say("NU PORNESC: laptopul e pe baterie")
         return 3
-    SLOTS_FILE.write_text(f"{BENCH_SLOTS}\n")
+    # Since 23 Dec 20:25 the bench guard (ci/paza-banc.py) owns the slots file: the bench stays at 4 or fewer, so
+    # this guard only lowers it while it runs and puts back what was there.
+    before = SLOTS_FILE.read_text() if SLOTS_FILE.exists() else None
+    if before is None or int(before.strip() or 6) > BENCH_SLOTS:
+        SLOTS_FILE.write_text(f"{BENCH_SLOTS}\n")
     try:
         return guard(name, cmd, limit, say)
     finally:
-        SLOTS_FILE.unlink(missing_ok=True)  # the bench goes back to 6 slots at its next pass
+        if before is not None:
+            SLOTS_FILE.write_text(before)
 
 
 def guard(name, cmd, limit, say):
@@ -166,7 +171,7 @@ def guard(name, cmd, limit, say):
         busy = bench_busy()
         if now >= next_queue:
             waiting, next_queue = bench_waiting(), now + 300
-            if waiting > 1 and SLOTS_FILE.exists():
+            if False and waiting > 1 and SLOTS_FILE.exists():  # never back to 6 (order of 23 Dec 20:25)
                 SLOTS_FILE.unlink()
                 say(f"bancul are {waiting} commituri la coada: inapoi la 6 locuri, simularea asteapta")
             elif waiting <= 1 and not SLOTS_FILE.exists():
