@@ -332,6 +332,13 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - Locurile din `@keyframes` pot fi scrise cu `calc()` (`calc(10%)`, `entry calc(10%)`).
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 47 (23 dec 2026)
+- **Întrebare nouă pentru gazdă (important):** `Pagina::important(el, pseudo, proprietate) -> bool` — vine valoarea dintr-o declarație `!important` (a paginii, a omului sau a foii browserului)? Legătura lasă atunci proprietatea afară din ce trimite prin `set_animated_style` / `set_animated_pseudo` pentru animațiile CSS și cele din scripturi; trecerile o schimbă în continuare (CSS Cascade 5, 6.1). Fără răspuns (`false`, cum e implicit) totul merge ca înainte. Pseudo = "" pentru elementul însuși. E întrebată la fiecare cadru, pentru fiecare proprietate animată: răspunsul trebuie să fie repede.
+- Ieșirile hexazecimale în valori (`x\79 z` = `xyz`, până la șase cifre și un spațiu după ele) nu mai rup valoarea în două; **pentru gazdă**, dacă taie singură scurtătura `animation`: la fel.
+- La aceeași clipă, `animationcancel` / `transitioncancel` vin înaintea celorlalte: un element mutat în alt loc își pierde animația, apoi primește una nouă. O animație sau o trecere lăsată de element și pornită din nou de un script nu mai trimite evenimente (doar anularea ei).
+- `getComputedStyle(el).getPropertyValue('--x')` după `el.style.setProperty('--x', 'unset')`, fără nimic deasupra: `""`, nu `unset`.
+- `cyber_js` **nu s-a schimbat** în sesiunea asta.
+
 ### Sesiunea 46 (23 dec 2026)
 - **`animation-duration: auto`** (CSS Animations 2): valoarea de început a duratei e acum `auto`, nu `0s`. Scurtătura `animation` scrisă de scripturi pune `animation-duration: auto` în stil. **De la tine:** gazda trebuie să citească `auto` ca 0 s pentru o animație pe timpul paginii (și ca „cât ține derularea” pentru una legată de derulare); `getComputedStyle` dă `0s` cât `animation-timeline` e `auto`, altfel `auto`.
 - `getComputedStyle(el).animation` și `.transition` se fac acum din părțile lor calculate; gazda nu mai trebuie să răspundă pentru scurtături. Timpii cu `calc()` și unități de container (`2cqw`) se socotesc în legătură.

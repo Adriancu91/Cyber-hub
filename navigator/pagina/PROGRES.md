@@ -10,7 +10,28 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (23 dec 2026, sesiunea 46)
+## Ultima măsurătoare (23 dec 2026, sesiunea 47)
+Loturile și țintele (rândurile lor în „Loturile”; la 166 și 167 ținta a fost scrisă după prima încercare, deci nu e o predicție curată):
+- **Partea 164, `!important` peste animații:** `animation-important-001` și `animation-important-with-transition` trec. **Atinsă.**
+- **Partea 165, greșelile mici ale animațiilor CSS:** cel puțin 2 din 4 fișiere. **Atinsă: 3 din 4.**
+- **Partea 166, `animationcancel` înaintea lui `animationstart` la aceeași clipă:** `cancel-events-on-remove` trece rulat singur. **Atinsă.**
+- **Partea 167, `--x: unset` dintr-un script, trecerile lăsate de element:** `unregistered-custom-property-transition` trece. **Atinsă.**
+
+Cu serverul WPT, doar local, în cloud. 0 căderi ale motorului. „Început” = programul sesiunii 46, construit din nou azi și rulat pe aceleași dosare.
+
+| Ce | Început de sesiune | Acum |
+|---|---|---|
+| `css/css-animations` | 120 / 135 (119 în sesiunea 46; un fișier depinde de cât de ocupată e mașina) | **125 / 135** |
+| `css/css-transitions` | 101 / 130 | **102 / 130** |
+| `web-animations` | 113 / 144 | 114 / 144 (`copy-constructor` trece acum; sare și înainte) |
+| `css/css-variables`, `css/css-properties-values-api` | 32 / 65, 63 / 112 | 33 / 65, 63 / 112 |
+| `scroll-animations`, `css/css-view-transitions`, `css/cssom` | 79 / 233, 159 / 183, 197 / 276 (sesiunea 46) | la fel |
+
+**Căutarea scăderilor.** Fișierele picate puse lângă cele ale programului de la început, pe toate dosarele de mai sus: nimic pierdut. Au picat o dată, cu mașina ocupată, și trec rulate singure, cu ambele programe: `text-shadow-interpolation`, `onremove`; `variable-exponential-blowup` a fost oprit o dată din lipsă de memorie (programul de la început) și trece rulat singur.
+**Viteza:** setul fix al paginii, cel mai bun din trei, rulate pe rând: 2 953 ms (programul de la început) → 2 874 ms: nicio încetinire (mașina de azi e mai încărcată; cifrele sar ±30 %).
+**Rămase la animațiile CSS (10):** `rem` și variabilele care urmează o valoare animată (le socotește gazda), `revert-rule` (propunere), pagini în cadre, `translate(100px, 0)` scris cu `0` în `getKeyframes()`, `text-decoration-inset`.
+
+## Măsurătoarea dinainte (23 dec 2026, sesiunea 46)
 Loturile și țintele (rândurile lor în „Loturile”; la 162 ținta a fost scrisă după prima încercare, deci nu e o predicție curată):
 - **Partea 158, `animation-duration: auto` și unitățile de container în timpi:** cele patru fișiere din `parsing/` trec. **Atinsă** (și `keyframes-allowed-properties`).
 - **Partea 159, numele care seamănă cu un cuvânt al scurtăturii:** `style-animation-parsing` și `computed-style-animation-parsing` trec. **Atinsă.**
@@ -557,6 +578,7 @@ Viteza paginii (`examples/viteza.rs`), varianta veche și cea nouă pe rând, de
 | 2026-12-23 | B6, partea 164 (`!important` peste animații: o declarație `!important` a paginii bate animațiile CSS și pe cele din scripturi, dar nu trecerile; CSS Cascade 5, 6.1) | până acum o animație acoperea orice, și `!important`. Gazda primește o întrebare nouă, `important(el, pseudo, proprietate)`: vine valoarea dintr-o declarație `!important`? Măsurat azi cu programul sesiunii 46: `css/css-animations` **120 / 135**, `css/css-transitions` **101 / 130**, `web-animations` **113 / 144**. Ținta, scrisă înainte de cod: `animation-important-001` și `animation-important-with-transition` trec, fără scăderi pe cele trei dosare | gata, ținta atinsă: ambele trec; `css/css-animations` 120 → **125 / 135** (cu partea 165), `css/css-transitions` 101 și `web-animations` 113: aceleași fișiere picate (`text-shadow-interpolation` și `onremove` au picat o dată cu mașina ocupată și trec rulate singure, cu ambele programe). Gazda are o întrebare nouă, `Pagina::important` |
 | 2026-12-23 | B6, partea 165 (greșelile mici rămase la animațiile CSS: numele cu `\` în `animationName`, ordinea animațiilor „libere” în `document.getAnimations()`, `getKeyframes()` după ce un efect e mutat la altă animație, `var()` în funcția de mers a unui cadru) | Măsurat azi: `CSSAnimation-animationName.tentative` 2 / 3, `Document-getAnimations.tentative` 17 / 18, `KeyframeEffect-getKeyframes-non-css-animation` 4 / 5, `KeyframeEffect-getKeyframes.tentative` 26 / 32. Ținta, scrisă înainte de cod: cel puțin **2 din cele 4** fișiere trec, fără scăderi la `css/css-animations` și `web-animations` | gata, ținta depășită: **3 din 4** trec (`animationName` cu `\79 `, ordinea animațiilor libere, `getKeyframes()` după mutarea efectului); `KeyframeEffect-getKeyframes.tentative` 26 → 27 / 32 (`var()` în funcția de mers a cadrului); rămase acolo: `translate(100px, 0)` scris cu `0` și scurtăturile cu `var()` în cadre. Același defect de citire (`\79 `) era și în arborele de probă |
 | 2026-12-23 | B6, partea 166 (la aceeași clipă, `animationcancel` vine înaintea lui `animationstart`: un element mutat în alt loc își pierde animația, apoi primește una nouă) | găsită la căutarea scăderilor (`cancel-events-on-remove` trecea doar cu mașina ocupată, cu ambele programe), deci fără predicție curată. Ținta: `cancel-events-on-remove` trece rulat singur, de două ori din două, fără scăderi la `css/css-animations`, `css/css-transitions`, `web-animations` | gata: trece de două ori din două; fără scăderi |
+| 2026-12-23 | B6, partea 167 (proprietățile proprii `--x` puse pe `unset` dintr-un script; o trecere lăsată de element și pornită din nou de un script nu mai spune `transitionstart`) | ținta scrisă după prima încercare, deci nu e o predicție curată: `css/css-transitions/unregistered-custom-property-transition` trece, fără scăderi la `css/css-transitions`, `css/css-animations`, `web-animations`, `css/css-variables` (32 / 65 cu programul de la început), `css/css-properties-values-api` (63 / 112) | gata: trece; `css/css-transitions` 101 → **102 / 130**; `css/css-variables` 32 → 33 (`variable-exponential-blowup` a fost oprit o dată din lipsă de memorie cu programul de la început și trece rulat singur, cu ambele), `css/css-properties-values-api` 63 la fel |
 
 Lipsesc, știut: la WebGL, netezirea marginilor (`antialias`) și placa video (desenăm cu procesorul); la sunet, sunetul din jurul capului (HRTF) și microfonul; la filme, sursele din workeri, DRM (`MediaKeys`), înregistrarea (`MediaRecorder`), iar decodarea MP4 / WebM / MP3 / Ogg e a gazdei; din `WebAssembly` memoria împărțită între fire, obiectele cu curățare automată și modulele aduse cu `import`, din `ServiceWorker` pagina principală adusă de el (deci pornirea fără internet), `addRoutes` și notificările push, în criptare Ed448 / X448 și algoritmii propuși (ML-KEM, ML-DSA, SHA-3…), atributul `csp` al cadrelor, „worklet”-urile, `WebTransport`. Un worker rulează pe rând cu pagina, nu în paralel cu ea.
 

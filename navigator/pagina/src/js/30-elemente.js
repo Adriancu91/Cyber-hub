@@ -796,7 +796,8 @@ const SIZED_NOW = new Set(['width', 'height', 'line-height']);
 /** (94-toate.js) */
 let computedOwn = (el, k, said) => said;
 function computedText(el, k) {
-  if (k.startsWith('--')) return computedOwn(el, k, el.animated?.(el, k).get(k) ?? hStyle(el.id, k) ?? (el.style ? styleMap(el.style).get(k)?.[0] : undefined)) ?? '';
+  // (What the element says itself only if the page engine knows nothing of it; `unset` or `inherit` with nothing above is nothing.)
+  if (k.startsWith('--')) return computedOwn(el, k, el.animated?.(el, k).get(k) ?? hStyle(el.id, k) ?? (el.style ? [styleMap(el.style).get(k)?.[0]].find((v) => v !== undefined && !WIDE.has(lower(asciiTrim(v)))) : undefined)) ?? '';
   let moved = el.animated?.(el, k).get(k);
   // (What a script reads of a size is how large it is, of a line how high.)
   if (moved !== undefined && moved.includes('%') && /^(?:margin|padding)-/.test(k)) { const p = hParent(el.id), w = p === null ? NaN : parseFloat(hStyle(p, 'width') ?? ''); if (w - w === 0) { const t = moved.replace(/([+-]?[\d.]+)%/g, (_, n) => `${+n * w / 100}px`); moved = t.includes('(') ? mathInside(t, true, k) ?? moved : t; } }
