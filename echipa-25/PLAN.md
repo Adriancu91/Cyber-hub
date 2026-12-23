@@ -31,13 +31,13 @@
 ## ID-urile sarcinilor programate (pentru închidere: `update_trigger enabled=false`; orarul lor: minutul M, din oră în oră, doar 23–25 dec)
 | Sesiunea | ID | Minutul | Model |
 |---|---|---|---|
-| e25-pachete | trig_01KiFfMGzgFPfLh3w2t7Cq3b | :02 | Opus (pus) |
-| e25-note | trig_017w6mHBYbYfTnH7ndM9dMJc | :09 | de pus pe Opus |
-| e25-cercetas | trig_01Rs7ZrwqXx5WEotmz4wr7wp | :13 | de pus pe Opus |
-| e25-revizie-os | trig_016ufNkn3R86ZUpsixmktDGL | :27 | de pus pe Opus |
-| e25-revizie-motor | trig_01YcSZuvMX7WzoXrganzPBr6 | :31 | de pus pe Opus |
-| e25-revizie-hub | trig_01JMHusDnXsAcFxoct3DxDCy | :39 | de pus pe Opus |
-| e25-sim-a | trig_01RvP727YjSiWoHKnvmN8dYg | :43 | de pus pe Opus |
-| e25-sim-b | trig_018aFnoVNy567W3sWPorvpjb | :51 | de pus pe Opus |
+| e25-pachete | trig_01KiFfMGzgFPfLh3w2t7Cq3b | :02 | Opus |
+| e25-note | trig_017w6mHBYbYfTnH7ndM9dMJc | :09 | Opus |
+| e25-cercetas | trig_01Rs7ZrwqXx5WEotmz4wr7wp | :13 | Opus |
+| e25-revizie-os | trig_016ufNkn3R86ZUpsixmktDGL | :27 | Opus |
+| e25-revizie-motor | trig_01YcSZuvMX7WzoXrganzPBr6 | :31 | Opus |
+| e25-revizie-hub | trig_01JMHusDnXsAcFxoct3DxDCy | :39 | Opus |
+| e25-sim-a | trig_01RvP727YjSiWoHKnvmN8dYg | :43 | Opus |
+| e25-sim-b | trig_018aFnoVNy567W3sWPorvpjb | :51 | Opus |
 
 **Orarul vechi, de pus la loc pe 25 dec:** Navigator `trig_01DdKocQAZmcixrxf31zHxeD` → `17 */3 * * *`; Cyber-GPU `trig_01CGHouV7JD5VqEn1ujYTBu4` → `5 */2 * * *`; Examene `trig_017EZSgnh9EQkZWS7CcqwqCY` → `23 */2 * * *`; Suita → OS `trig_01UMGkuX6n3VEVAP4MSdZrAq` → `47 */4 * * *` (toate cu `CRON_TZ=Europe/Bucharest`). Acum: din oră în oră, Suita la 2 ore (schimbat 23 dec 16:51).

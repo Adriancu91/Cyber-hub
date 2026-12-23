@@ -1,6 +1,6 @@
 # Fișa centrului (predare) — o pagină, citită PRIMA după orice pierdere de context
 
-**Actualizat:** 2026-12-23 16:40 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
+**Actualizat:** 2026-12-23 17:00 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 **După pierderea contextului sau pe Opus: citește `centru/JUDECATA.md` (cum hotărăști) și rulează `centru/unelte/stare` (face și `control`). Lucrurile grele se strâng în `centru/PENTRU_FABLE.md`.**
 
@@ -28,6 +28,8 @@
 - **Idee nouă (Adrian, 14:17): „Memoria numărată”** — `idei/2026-12-23-adrian-memoria-numarata/` (pachet + părerea centrului; pârghia A). **În plan (DA 14:22)**; pasul 1 îl face proiectul lui de studii după `PASUL-1.md`; rezultatul îl aduce Adrian aici → centrul îl trece la „Ce a ieșit”.
 
 - **Probe scurte care așteaptă placa (după notarea K-C1, înaintea antrenării de noapte), pe `cand-801i` sau mai nou (candidat nou pe stick: descarcă, sume, scrie, cmp):** (1) M-1 p.2a `test-placa --ram-vram --stare-ram` (câteva minute); (2) `copiaza` prin punte reparat (P6-TUF-120 / C-206): răspunde „în lucru”, `stare` merge cât copiază — de probat pe un fișier mare în `/usb/punte/<nume nou>`; (3) jurnalul pierderii pe fereastră. Cererile exacte: `stare/cyber-universe.md` rândurile „CERERE DE PROBĂ”.
+
+- **ECHIPA 25 (cererea lui Adrian, 23 dec 16:44): 8 sesiuni temporare în cloud, din oră în oră, doar 23–25 dec, pe Opus** — planul, ID-urile și orarul vechi de pus la loc: `echipa-25/PLAN.md`; regulile: `echipa-25/REGULI.md`. Centrul: la fiecare tură `control` (blocaje „Aștept centrul:” → răspuns ca notă la sfârșitul `echipa-25/<id>/SARCINA.md`); verificări mari 24 dec dimineața și seara; **25 dec 09:00 ÎNCHIDEREA** (trezire pusă): `update_trigger enabled=false` la cele 8, orarul vechi la Navigator / Cyber-GPU / Examene / Suita, predările citite și trecute la cine le preia, raport scurt lui Adrian. Memento pe telefonul lui: 24 dec 22:00, resetarea gratuită. **Restanțele centrului pe Fable:** planul „notarea lui Kronos în OS” (se sprijină pe `e25-note` și `e25-pachete`), studiul de siguranță (detalii NU în hub), răspunsurile la cele 9 fișe de idei.
 
 ## Așteaptă de la Adrian
 - Suita office: cum o reluăm. „Always allow” la uneltele punții (la alegerea lui).
