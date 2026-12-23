@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 06:45 · sarcina: C-209 e-mailul în OS — email proba (citit și trimis un mesaj, PLAN-OS 5.6) · estimat gata: 08:30
+liber · terminat 2026-12-23 07:10 · următorul pas: C-209 proba email proba pe workstation (contul lui Adrian pe stick); probele C-206 p. 1–6 așteaptă centrul; P6-570 așteaptă proba centrului
