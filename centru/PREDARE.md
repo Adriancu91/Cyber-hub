@@ -45,7 +45,7 @@
 
 ## Chei de lucru (ca să nu le caut)
 - Hub: `/home/claude/cyber-hub` (remote `Adriancu91/Cyber-hub`). Kronos, doar citire: `/home/claude/cyberspace`.
-- Stick = `D:` pe workstation: `D:\BOOT\kernel`, `D:\BOOT\initrd.tar`, `D:\VERSIUNE`, `D:\auto\teste.txt`, rapoarte `D:\auto\raport-*`. Pe stick acum: `cand-801d`.
+- Stick = `D:` pe workstation: `D:\BOOT\kernel`, `D:\BOOT\initrd.tar`, `D:\VERSIUNE`, `D:\auto\teste.txt`, rapoarte `D:\auto\raport-*`. Pe stick acum: `cand-801j` (23 dec 18:30).
 - Pornirea probei din Windows: `C:\Kronos\cyber-test\porneste-test.txt`; `laborator-ocupat.txt` trebuie LIBER. `paznic-test.ps1` pornește doar intrarea stickului `{f4b9932c-…}` (se schimbă dacă stickul e scos/pus → vezi `intrari-firmware.txt`).
 - Versiuni OS: `github.com/Adriancu91/cyber-universe/releases/download/<tag>/{kernel-gpu-scrie,initrd.tar,VERSIUNE,SHA256SUMS}`. Mereu: sume verificate, apoi `cmp` după scriere.
 - Fișiere mari spre workstation: SendUserFile → fileUuid → device_commit_files. Cât e în OS, uneltele remote-devices dispar; puntea (`Cyber_Universe_OS_puntea`) merge doar cu OS-ul pornit și `punte porneste`.
