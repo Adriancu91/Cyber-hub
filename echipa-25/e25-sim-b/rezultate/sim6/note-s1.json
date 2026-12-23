@@ -1,0 +1,58 @@
+{
+ "samanta": 1,
+ "pozitii_proba": 20480,
+ "pozitii_reglaj": 6144,
+ "fara_magazie_proba_640": 2.0062110925037593,
+ "context_vazut_procent": 4.99,
+ "fara_magazie": {
+  "tot": 2.0282872871229514,
+  "context_vazut": 1.5104224113247133,
+  "context_nevazut": 2.0529337070063365
+ },
+ "a_doar_A": {
+  "ales_pe_reglaj": {
+   "k": 64,
+   "tau_ori_mediana": 0.25,
+   "tau": 11.340621948242188,
+   "lambda": 0.3,
+   "reglaj_bpb": 1.8278719120824494,
+   "reglaj_fara_magazie": 1.9438823480199459
+  },
+  "proba": {
+   "tot": 1.8710069051163292,
+   "context_vazut": 0.8794132255106297,
+   "context_nevazut": 1.918199204349989
+  },
+  "paza_lambda0_identic": true,
+  "mediana_d1_reglaj": 45.36248779296875,
+  "acord_vecin1_proba_procent": 23.73,
+  "castig_procent": {
+   "tot": -7.754,
+   "context_vazut": -41.777,
+   "context_nevazut": -6.563
+  }
+ },
+ "b_A_plus_B": {
+  "ales_pe_reglaj": {
+   "k": 64,
+   "tau_ori_mediana": 0.25,
+   "tau": 9.464649200439453,
+   "lambda": 0.4,
+   "reglaj_bpb": 1.7273851731826904,
+   "reglaj_fara_magazie": 1.9438823480199459
+  },
+  "proba": {
+   "tot": 1.7439600735219047,
+   "context_vazut": 0.6743751647819533,
+   "context_nevazut": 1.7948641606568028
+  },
+  "paza_lambda0_identic": true,
+  "mediana_d1_reglaj": 37.85859680175781,
+  "acord_vecin1_proba_procent": 28.3,
+  "castig_procent": {
+   "tot": -14.018,
+   "context_vazut": -55.352,
+   "context_nevazut": -12.571
+  }
+ }
+}

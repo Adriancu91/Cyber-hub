@@ -1,0 +1,27 @@
+{
+ "samanta": 1,
+ "procente": {
+  "tot": 100.0,
+  "vazut_in_A_sau_B": 8.33,
+  "doar_in_B": 3.34,
+  "nevazut_nicaieri": 91.67
+ },
+ "fara_magazie": {
+  "tot": 2.0282872871229514,
+  "vazut_in_A_sau_B": 1.8244772869840025,
+  "doar_in_B": 2.3249210463771,
+  "nevazut_nicaieri": 2.044560247229138
+ },
+ "a_doar_A": {
+  "tot": -7.754,
+  "vazut_in_A_sau_B": -26.952,
+  "doar_in_B": -11.605,
+  "nevazut_nicaieri": -6.387
+ },
+ "b_A_plus_B": {
+  "tot": -14.018,
+  "vazut_in_A_sau_B": -56.063,
+  "doar_in_B": -56.799,
+  "nevazut_nicaieri": -11.022
+ }
+}
