@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 00:10 · sarcina: COADA nr. 21b pasul (3) (cap-dW + regula tabelului de simboluri, VITEZA nr. 5) · estimat gata: 01:40
+liber · terminat 2026-12-24 00:35 (sesiunea 490) · următorul pas: COADA nr. 21b pasul (4) (alegerea A / B, planul fără `g`, cererea de probă); CI pe `05cd07d` … `5717db2`; M-1 / M-2, VITEZA nr. 4, K2, K5: legarea în OS
