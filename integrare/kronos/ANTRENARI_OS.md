@@ -92,7 +92,8 @@ Dacă sesiunea OS spune că pentru șirul unic sau pentru startul antrenat e nev
 
 **Ce ne trebuie după:** raportul întreg în `rezultate/os-automat/` (cu biții și octeții pe cele trei texte) și modelul adus în `C:\Kronos\cyber-test\kgr-din-os\`.
 
-## M-A · MĂRIREA, brațul A: 12 × 768 din modelul K-C1, o noapte (304 min, cu bucăți), pe candidatul cu K1 reparat (S224 la Kronos)
+## M-A · MĂRIREA, brațul A: 12 × 768 din modelul K-C1, o noapte (304 min, cu bucăți), pe candidatul cu K1 reparat, pe DATELE V1 (S225 la Kronos)
+- **Schimbat 2026-12-23 20:05 (supraveghetor), după „da”-ul lui Adrian pe Varianta 1 (`DECIZII.md` 19:54):** pachetul e **`S225_A_v1_t304`** (nu S224, oprită). Ferestrele care ating TinyStories / `fabule_ro` / `cod_instruct` (~40,6 %) sunt trase din nou în wiki / web / cărți (45,7 / 42,8 / 11,5 %); restul ferestrelor = K-C1 la poziție; **același șir `w2conv_kc1_be12`** (nimic șters, textele scoase rămân pe disc). Deci **`ferestre.bin` e nou** și merge pe stick, alături de `reteta.json`, `SHA256SUMS`, `start_f32.kgr`; `FORMAT.md` / `index.json` le dă tot executantul (același `index.json` `fb5501ec…`). Brațul B se face din aceleași ferestre S225. Mai jos, unde scrie S224, se citește S225.
 - **Scrisă:** 2026-12-23 19:15, înainte de probă · **stare:** cerută pentru noaptea 23→24; o pornește centrul când sunt îndeplinite condițiile de mai jos (ultima pornire ~00:00, ca antrenarea + notele să se termine până la 07:00).
 - **„Da”-ul lui Adrian:** `COMENZI.md` C-205 (nota centrului 23 dec 10:40: mărirea la 16 × 768, cu comparația mărit / nemărit la același timp de placă). Brațul A e mărimea de azi (#513, 12 × 768), deci și în granițele Kronos.
 - **Pre-înregistrarea (regula A / B, scrisă înainte de orice cifră):** `docs/preinregistrari/2026-12-23_marire_16x768.md` (S222, 18:25) în repo-ul Kronos, cu nota „înainte de pornirea brațului A” adăugată la S224.
@@ -105,7 +106,7 @@ Dacă sesiunea OS spune că pentru șirul unic sau pentru startul antrenat e nev
 **Condiții înainte de pornire**
 1. Pre-înregistrarea S222 e pe GitHub — **îndeplinită** (`bed0c4e`, 18:06); nota S224 adăugată înainte de pornire.
 2. **S221 (G-1a) `gata`** în `plan/coada.md` (nu se repornește calculatorul peste ea); brațul A nu depinde de verdictul G-1a (nu folosește mărirea), brațul B da.
-3. **S224 `gata`**: pachetul `S224_A_kc1_t304`; cele două fișiere noi (`start_f32.kgr`, `reteta.json`) + `SHA256SUMS` sunt în `C:\Kronos\cyber-test\pentru-centru\S224_A_kc1_t304\` (copii obișnuite); celelalte trei se iau din `S218_kc1_t304` de pe stick. Sumele așteptate:
+3. **S225 `gata`** (înlocuiește S224): pachetul `S225_A_v1_t304`; **toate cinci fișiere + `SHA256SUMS`** în `C:\Kronos\cyber-test\pentru-centru\S225_A_v1_t304\` (copii obișnuite), cu sumele scrise de executant în `plan/coada.md` S225. Dacă S225 nu e `gata` până la ~23:45, brațul A nu pornește la noapte (nu pe amestecul vechi). Sumele vechi ale S224, doar ca reper (`ferestre.bin` va fi altul):
 ```
 e0a4ecd228502baed39847f6beaed8dbdb9314e19d6a0c58b297ac84eaf8e224  FORMAT.md
 db77b0f5050decd910f0eb1232ce2177b9bb3dd90166d3949ccf61faa9157a02  ferestre.bin
@@ -121,7 +122,7 @@ cf929935833db11547016f61364e93ed2b6d4d849fed680c69c0ed84bf291d2e  start_f32.kgr
   ceas 60
   ore-max 7
   reia 2
-  antrenare copiaza-pachet S224_A_kc1_t304
+  antrenare copiaza-pachet S225_A_v1_t304
   antrenare punct-nou
   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
   antrenare punct-513
