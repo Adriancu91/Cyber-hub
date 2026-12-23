@@ -448,3 +448,30 @@ Jurnalul nu conține cifre de viteză, pierderi sau temperatură.
 
 **Abateri:** nu apar erori sau avertismente, iar placa nu incetineste din cauza caldurii. Randurile noi nu contin inca pasi, viteza sau pierderi, asa ca nu se poate spune cat a avansat testul.
 
+2026-12-23 22:28 tura 21
+**Ce ruleaza:** lista automata este la testul 3 din 6 (test pe placa video, 170.000 de pasi planificati). Raportul se scrie in /usb/auto/raport-20261223-2144.txt. Nu exista alte lucrari in asteptare.
+
+**Pasi, viteza, pierderi:** jurnalul nu arata inca aceste cifre. Contin doar scrieri repetate in registrele placii video, toate marcate INFO.
+
+**Temperatura:** nu apare in datele primite.
+
+**Memoria si reteaua:** sunt folositi aproximativ 5,2 GB si raman liberi aproximativ 122 GB. Reteaua este conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori si nu sunt avertismente. Calculatorul e pornit de aproximativ 44 de minute, iar testul 3 este inca in lucru.
+
+2026-12-23 22:39 tura 26
+**Ce ruleaza:** lista automata e la pasul 3 din 6, un test pe placa video care are de facut **170.000 de pasi** (lot 6, salvare la fiecare 4.000 de pasi). Calculatorul e pornit de **circa 55 de minute**.
+
+**Cifre:** in randurile noi nu apar inca pasi facuti, viteza, pierderi sau temperatura, ci doar scrieri repetate in registrele placii video. Memoria e in regula: **libera circa 122 GiB**, folosita circa 5,2 GiB. Reteaua merge la **100 Mb/s**. In /usb/lucrari nu e nicio lucrare.
+
+**Abateri:** fara erori sau avertismente. Soneria placii video e scrisa fara recitire, dar jurnalul o noteaza ca fiind asa intentionat.
+
+2026-12-23 22:49 tura 31
+**Ce ruleaza:** lista automata e la pasul 3 din 6, un test pe placa video programat pentru 170.000 de pasi. Jurnalul nu arata inca pasul curent, viteza sau pierderile. Nu ruleaza nicio alta lucrare.
+
+**Placa video:** 65 °C, incarcare 99%, ceas 1950 MHz (memoria 9501 MHz), consum 258 W din limita de 290 W. Nu incetineste din cauza caldurii.
+
+**Calculatorul:** pornit de aproximativ 1 ora si 5 minute. Foloseste 5,2 GiB de memorie si mai are liberi 122 GiB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Notele repetate din jurnal sunt doar informative.
+
