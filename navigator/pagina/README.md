@@ -332,6 +332,16 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - Locurile din `@keyframes` pot fi scrise cu `calc()` (`calc(10%)`, `entry calc(10%)`).
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 48 (23 dec 2026)
+- **`cubic-bezier()` cu toate cifrele:** valoarea se scrie înapoi cu șase cifre (`1.83333`), dar mișcarea folosește numerele citite (cum face un navigator). Legătura le ține minte singură; **pentru gazdă**, dacă socotește singură funcțiile de mers: la fel, din textul scris de pagină, nu din cel scris înapoi.
+- Întregii (`z-index`, `order`) se rotunjesc în sus la jumătate și cu o mică toleranță; o lungime care merge spre un procent dă `calc(0% + 40px)` la început (CSS Values 4).
+- **`getComputedStyle(el).margin`** (și orice scurtătură) se face din părțile ei cât una din ele e animată; altfel întreabă gazda, ca înainte.
+- Lățimile liniilor (`border-*-width`, `outline-width`, `column-rule-width`): `thin` / `medium` / `thick` sunt 1 / 3 / 5 px în cadre și în treceri; `inherit` ia lungimea părintelui chiar dacă acolo nu se desenează linia. **De la tine (important):** valoarea *calculată* a lățimii e lungimea scrisă, iar cea citită de `getComputedStyle` e 0 fără linie (CSS Backgrounds 3); legătura întreabă `motion_style(…, Now)` pentru valoarea calculată, deci acolo trebuie să vină lungimea, nu 0.
+- Colțurile (`border-*-radius`) și `border-spacing` cu o lungime se mișcă drept două; un colț cu două la fel se scrie cu una. `initial` al marginilor, al spațiilor și al colțurilor e `0px` în cadre; cuvintele de început ale gazdei (`auto`, `none`) sunt luate ca atare, dar nu o lungime sau o culoare socotită din `auto`.
+- În arborele de probă: `border-radius` se desface în cele patru colțuri (cu `/`); încă 31 de proprietăți moștenite (`border-spacing`, `caret-color`, `accent-color`, `font-stretch`, `quotes`, `tab-size` …); `initial` al colțurilor și al lui `border-spacing` e `0px`.
+- Rulatorul WPT: `ALL=1` scrie toate testele mici picate.
+- `cyber_js` **nu s-a schimbat** în sesiunea asta.
+
 ### Sesiunea 47 (23 dec 2026)
 - **Întrebare nouă pentru gazdă (important):** `Pagina::important(el, pseudo, proprietate) -> bool` — vine valoarea dintr-o declarație `!important` (a paginii, a omului sau a foii browserului)? Legătura lasă atunci proprietatea afară din ce trimite prin `set_animated_style` / `set_animated_pseudo` pentru animațiile CSS și cele din scripturi; trecerile o schimbă în continuare (CSS Cascade 5, 6.1). Fără răspuns (`false`, cum e implicit) totul merge ca înainte. Pseudo = "" pentru elementul însuși. E întrebată la fiecare cadru, pentru fiecare proprietate animată: răspunsul trebuie să fie repede.
 - Ieșirile hexazecimale în valori (`x\79 z` = `xyz`, până la șase cifre și un spațiu după ele) nu mai rup valoarea în două; **pentru gazdă**, dacă taie singură scurtătura `animation`: la fel.

@@ -956,13 +956,15 @@ fn result(json: &str, verbose: bool) {
         _ => &empty,
     };
     let mut passed = 0;
+    // (`ALL=1`: every failed test in the list, not only the first ones.)
+    let most = if std::env::var_os("ALL").is_some() { usize::MAX } else { 600 };
     let mut why = if status == 0.0 { String::new() } else { format!("harness {status}: {message} ") };
     for t in tests {
         let J::List(t) = t else { continue };
         let ok = t.get(1).map_or(1.0, J::num) == 0.0;
         passed += ok as usize;
         let (name, msg) = (t.first().map_or("", J::text), t.get(2).map_or("", J::text));
-        if !ok && why.len() < 600 {
+        if !ok && why.len() < most {
             why.push_str(&format!("[{name}: {msg}] "));
         }
         if verbose {
@@ -970,7 +972,7 @@ fn result(json: &str, verbose: bool) {
         }
     }
     let ok = status == 0.0 && passed == tests.len() && !tests.is_empty();
-    let why: String = why.replace(['\n', '\t'], " ").chars().take(700).collect();
+    let why: String = why.replace(['\n', '\t'], " ").chars().take(most.saturating_add(100)).collect();
     println!("RESULT\t{}\t{passed}\t{}\t{why}", if ok { "ok" } else { "fail" }, tests.len());
 }
 

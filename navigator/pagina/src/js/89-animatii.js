@@ -50,7 +50,8 @@ function parseEasing(v) {
     if (a.length !== 4 || !a.every((x) => NUMBER.test(x))) bad();
     const n = a.map(Number);
     if (n[0] < 0 || n[0] > 1 || n[2] < 0 || n[2] > 1) bad();
-    return { text: `cubic-bezier(${n.join(', ')})`, at: bezier(...n) };
+    const e = EXACT_EASINGS.get(`cubic-bezier(${n.join(',')})`), exact = e !== undefined && e.every((x, i) => +cssNumber(`${x}`) === n[i]) ? e : n;
+    return { text: `cubic-bezier(${n.join(', ')})`, at: bezier(...exact) };
   }
   if (m[1] === 'steps') {
     if (a.length < 1 || a.length > 2 || !/^\+?\d+$/.test(a[0])) bad();
@@ -214,7 +215,9 @@ function between(a, b, k, add = false) {
     else if (p.sum || q.sum || (p.u !== q.u && /^(?:px|%)$/.test(p.u) && /^(?:px|%)$/.test(q.u))) {
       const l = (z) => z.sum ?? (z.u === 'px' ? [z.n, 0, 0] : z.u === '%' ? [0, z.n, 0] : z.u === '' && z.n === 0 ? [0, 0, 0] : null), c = l(p), d = l(q);
       if (c === null || d === null) return null;
-      out += linearText(c.map((z, j) => (add ? z + d[j] : z + (d[j] - z) * k)));
+      const v = c.map((z, j) => (add ? z + d[j] : z + (d[j] - z) * k));
+      // (A length moving to a percentage keeps both parts: at the start it is `calc(0% + 40px)`, CSS Values 4, 10.)
+      out += !add && v[2] === 0 && v[1] === 0 && v[0] !== 0 && (c[1] !== 0 || d[1] !== 0) ? `calc(0% + ${short(v[0])}px)` : linearText(v);
     } else {
       let { u } = q, from = p.n, to = q.n;
       if (p.u !== u) { if (p.n === 0 && p.u === '') from = 0; else if (q.n === 0 && u === '') u = p.u; else return null; }
@@ -361,6 +364,11 @@ function pathBetween(a, b, k) {
 /** null = there is nothing between them. */
 function smooth(prop, a, b, k) {
   if (a === b) return b;
+  // (A corner and `border-spacing` have two lengths; one said is both, and a corner with the same two says one.)
+  if (prop === 'border-spacing' || /^border-(?:top|bottom|start|end)-(?:left|right|start|end)-radius$/.test(prop)) {
+    const two = (t) => { const l = asciiTrim(t).split(/\s+(?![^()]*\))/); return l.length === 1 ? `${l[0]} ${l[0]}` : t; }, x = two(a), y = two(b);
+    if (x !== a || y !== b || prop !== 'border-spacing') { const v = smooth(prop === 'border-spacing' ? prop : 'border-radius-pair', x, y, k); if (v === null) return null; const l = v.split(/\s+(?![^()]*\))/); return prop !== 'border-spacing' && l.length === 2 && l[0] === l[1] ? l[0] : v; }
+  }
   if (prop === 'transform') { const v = transformBetween(a, b, k); if (v !== null) return v; }
   else if (prop === 'd') return pathBetween(a, b, k);
   else if (prop.startsWith('--')) return ownBetween(prop, a, b, k);
@@ -378,10 +386,10 @@ function smooth(prop, a, b, k) {
     let v = between(a, b, k);
     if (v !== null) {
       if (prop === 'opacity') v = short(Math.max(0, Math.min(1, /%$/.test(v) ? parseFloat(v) / 100 : +v)));
-      else if (/^(?:width|height|min-|max-|padding|border.*(?:width|radius)|font-size|line-height)/.test(prop)) v = v.replace(/(^|\s)-[\d.]+(px|%|)/g, '$10$2');
+      else if (/^(?:width|height|min-|max-|padding|border.*(?:width|radius|pair)|border-spacing|font-size|line-height)/.test(prop)) v = v.replace(/(^|\s)-[\d.]+(?:e-?\d+)?(px|%|)/g, '$10$2');
       return v;
     }
-  } else if (prop === 'z-index' || prop === 'order') { if (NUMBER.test(a) && NUMBER.test(b)) return `${Math.round(+a + (+b - +a) * k)}`; }
+  } else if (prop === 'z-index' || prop === 'order') { if (NUMBER.test(a) && NUMBER.test(b)) return `${Math.floor(+a + (+b - +a) * k + 0.5 + 1e-7)}`; }
   return null;
 }
 function onTop(prop, under, v, how = 'add') {
@@ -735,16 +743,37 @@ function byProperty(e) {
   });
   return (e.byProperty = out);
 }
+const LINE_WIDTH = /^(?:border-(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end)-width|outline-width|column-rule-width|row-rule-width)$/, LINE_WORDS = { thin: '1px', medium: '3px', thick: '5px' };
+/** The initial value as computed, where the start value of the page engine is it: its words (`auto`, `none`), the lengths of
+ * margins, paddings and corners, black for `fill`; not a length or a colour worked out from `auto` (`min-width`, `caret-color`). */
+function firstWord(el, prop) {
+  if (/^(?:margin|padding)-(?:top|right|bottom|left)$|^border-(?:top|bottom)-(?:left|right)-radius$/.test(prop)) return '0px';
+  const v = startValue(el, prop);
+  return v !== '' && (/^[a-z-]+$/i.test(v) || prop === 'fill') ? v : undefined;
+}
 const SIZE_WORDS = { 'xx-small': 9, 'x-small': 10, small: 13, medium: 16, large: 18, 'x-large': 24, 'xx-large': 32, 'xxx-large': 48, larger: 1.2, smaller: 1 / 1.2 };
 /** Of a length that cannot be negative. */
 const notLess = (prop, v) => { if (!v.startsWith('-')) return v; const w = grammarOf(prop)?.words; return w?.has('len+') && !w.has('len') && /^-[\d.]+(?:e[+-]?\d+)?px$/i.test(v) ? '0px' : v; };
 /** A value of a keyframe as a computed one: lengths in px, `inherit` and the like as what they mean for the element. */
 function computedOf(el, prop, v, base) {
+  const x = computedOne(el, prop, v, base);
+  // (Both ways of `border-spacing` are said, even when they are the same.)
+  if (prop === 'border-spacing' && typeof x === 'string' && /^\S+$/.test(asciiTrim(x)) && /\d/.test(x)) return `${asciiTrim(x)} ${asciiTrim(x)}`;
+  return x;
+}
+function computedOne(el, prop, v, base) {
   if (/\bvar\(/i.test(v)) { v = withVariables(el, v, null); if (v === null) return base(); }
   const word = lower(v);
+  // (The width of a line: its words are lengths, and what is inherited is the length even where no line is drawn,
+  // CSS Backgrounds 3, `border-width`.)
+  if (LINE_WIDTH.test(prop)) {
+    if (Object.hasOwn(LINE_WORDS, word)) return LINE_WORDS[word];
+    if (word === 'initial' || word === 'unset') return '3px';
+    if (word === 'inherit') { const p = hParent(el.id), x = p === null || hKind(p) !== ELEMENT ? '3px' : (S(wrap(p)).animated?.(S(wrap(p)), prop).get(prop) ?? hMotionStyle(p, '', prop, 0) ?? '3px'); return Object.hasOwn(LINE_WORDS, lower(x)) ? LINE_WORDS[lower(x)] : x; }
+  }
   if (word === 'inherit' || (word === 'unset' && /^(?:color|visibility|cursor|direction|font|letter-spacing|line-height|text-align|text-indent|text-shadow|text-transform|white-space|word-spacing|list-style|border-spacing|border-collapse|fill|stroke|accent-color|caret-color|quotes)/.test(prop))) { const p = hParent(el.id); const x = p === null || hKind(p) !== ELEMENT ? '' : styleOf(S(wrap(p)), prop); if (prop === 'offset-rotate' && /\d\S*\s+(?:auto|reverse)$/.test(x)) { const l = x.split(/\s+/); return `${l[1]} ${l[0]}`; } return /(?:opacity|threshold)$/.test(prop) && NUMBER.test(x) ? short(Math.max(0, Math.min(1, +x))) : x; }
   if (word === 'revert' || word === 'revert-layer') return base();
-  if (word === 'initial' || word === 'unset') { const x = FIRST[prop] ?? INITIAL.get(prop); if (x !== undefined) return x; }
+  if (word === 'initial' || word === 'unset') { const x = FIRST[prop] ?? INITIAL.get(prop) ?? firstWord(el, prop); if (x !== undefined) return x; }
   if (word === 'currentcolor') { if (prop !== 'color') return styleOf(el, 'color'); const p = hParent(el.id); return p === null || hKind(p) !== ELEMENT ? 'rgb(0, 0, 0)' : styleOf(S(wrap(p)), 'color'); }
   if (prop === 'font-size' && Object.hasOwn(SIZE_WORDS, word)) { const p = hParent(el.id), k = SIZE_WORDS[word]; return k > 2 ? `${k}px` : `${short(k * (p === null || hKind(p) !== ELEMENT ? 16 : parseFloat(styleOf(S(wrap(p)), 'font-size')) || 16))}px`; }
   if (/color$|^(?:fill|stroke)$/.test(prop)) { const cur = /currentcolor/i.test(v) ? currentOf(el, prop) : [0, 0, 0, 1], c = hCColor(v, cur[0], cur[1], cur[2], cur[3]); return c === null ? v : c.at(-1)[0] === '#' ? colorText(c) : c.at(-1); }

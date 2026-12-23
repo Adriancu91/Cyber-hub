@@ -231,6 +231,22 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                     }
                 }
             }
+            "border-radius" => {
+                // (Up to four corners across, `/`, up to four down; a corner with the same two says one.)
+                let (a, b) = v.split_once('/').map_or((v, None), |(a, b)| (a, Some(b)));
+                fn words(t: &str) -> Vec<&str> {
+                    cut(t, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()).collect()
+                }
+                fn at<'a>(p: &[&'a str], i: usize) -> &'a str {
+                    p.get(i).or(if i == 3 { p.get(1) } else { p.get(i.saturating_sub(2)) }).or(p.first()).copied().unwrap_or("0")
+                }
+                let (h, w) = (words(a), b.map(words));
+                for (i, corner) in ["top-left", "top-right", "bottom-right", "bottom-left"].iter().enumerate() {
+                    let x = at(&h, i);
+                    let y = w.as_ref().map_or(x, |w| at(w, i));
+                    add(&format!("border-{corner}-radius"), &if x == y { x.to_string() } else { format!("{x} {y}") });
+                }
+            }
             "outline" => {
                 let (mut width, mut style, mut ink) = ("medium", "none", "currentcolor");
                 for w in cut(v, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()) {
@@ -467,7 +483,11 @@ const TRANSITION_SHEET: &str = ":root::view-transition { position: absolute; ins
 const INHERITED: &[&str] = &[
     "clip-rule", "color-interpolation", "dominant-baseline", "fill", "fill-opacity", "fill-rule", "image-rendering", "marker-end", "marker-mid", "marker-start", "paint-order", "shape-rendering",
     "stroke", "stroke-dasharray", "stroke-dashoffset", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "stroke-opacity", "stroke-width", "text-anchor", "text-rendering", "word-spacing", "writing-mode",
-    "color", "visibility", "cursor", "direction", "font-family", "font-size", "font-style", "font-weight", "letter-spacing", "line-height", "list-style-type", "pointer-events", "text-align", "text-indent", "text-transform", "white-space", "word-spacing", "text-shadow"];
+    "color", "visibility", "cursor", "direction", "font-family", "font-size", "font-style", "font-weight", "letter-spacing", "line-height", "list-style-type", "pointer-events", "text-align", "text-indent", "text-transform", "white-space", "word-spacing", "text-shadow",
+    // (Also inherited, CSS 2 and the CSS modules: what the tests of animations ask for.)
+    "border-spacing", "border-collapse", "caption-side", "empty-cells", "quotes", "tab-size", "orphans", "widows", "hyphens", "list-style-position", "list-style-image",
+    "font-stretch", "font-size-adjust", "font-variation-settings", "font-feature-settings", "font-kerning", "accent-color", "caret-color", "text-underline-offset",
+    "text-decoration-skip-ink", "text-align-last", "word-break", "overflow-wrap", "line-break", "hyphenate-character", "text-emphasis-color", "color-scheme"];
 
 impl Styles {
     fn sheet(&mut self, t: &str, view: (f64, f64)) -> Rc<Vec<Rule>> {
@@ -1160,6 +1180,7 @@ pub(crate) fn initial<P: Pagina>(p: &P, el: Node, property: &str) -> Option<Stri
                 _ => "0px",
             },
             _ if property.starts_with("margin-") || property.starts_with("padding-") => "0px",
+            "border-top-left-radius" | "border-top-right-radius" | "border-bottom-right-radius" | "border-bottom-left-radius" | "border-spacing" => "0px",
             _ => return None,
         }
         .into(),

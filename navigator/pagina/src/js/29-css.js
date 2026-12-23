@@ -722,6 +722,15 @@ const shorter = (name, t) => {
   if (name.endsWith('linear-gradient') && /^(?:180deg|to bottom)$/.test(l[0])) l.shift();
   return `${name}(${l.join(', ')})`;
 };
+/** A `cubic-bezier()` is written with six digits, but it moves with all of them (as a browser keeps the numbers it read):
+ * the written text → the numbers as they came. */
+const EXACT_EASINGS = new Map();
+function keepExact(t, text) {
+  const n = /^cubic-bezier\(([^()]*)\)$/i.exec(t)?.[1].split(',').map((x) => +asciiTrim(x));
+  if (n === undefined || n.length !== 4 || !n.every(Number.isFinite) || n.every((x) => `${x}` === cssNumber(`${x}`))) return;
+  if (EXACT_EASINGS.size > 256) EXACT_EASINGS.clear();
+  EXACT_EASINGS.set(lower(text).replace(/\s+/g, ''), n);
+}
 function cssPart(t) {
   const c = t[0];
   if (c === '"' || c === "'") return ['string', c === '"' && !t.includes('\\') ? t : cssString(unquoted(t))];
@@ -740,6 +749,7 @@ function cssPart(t) {
   if (t.endsWith(')')) {
     if (MATH.test(t)) { const x = mathText(t); return x === null ? ['wrong', t] : ['math', x]; }
     const l = lower(t.slice(0, t.indexOf('('))), name = Object.hasOwn(FUNCTION_NAMES, l) ? FUNCTION_NAMES[l] : l, text = shorter(l, numbersIn(zerosIn(l, tidyCss(`${l}${t.slice(l.length)}`)))).replace(l, name);
+    if (l === 'cubic-bezier') keepExact(t, text);
     return [IMAGE_FN.test(t) ? 'image' : COLOR_FN.test(t) ? 'colorfn' : 'fn', text];
   }
   return [/^-?-?[a-z_\u0080-\uffff\\][\w\u0080-\uffff\\-]*$/i.test(t) || /\\/.test(t) ? 'ident' : 'other', t];
