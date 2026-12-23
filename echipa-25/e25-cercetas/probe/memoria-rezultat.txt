@@ -1,0 +1,28 @@
+MODEL pe procesor (socoteala, nu masurare). E 768, T 512, H 12, V 16384; prag M-1c = 300 MiB.
+Greutati: 12 str. 98.0 M, 26 str. 197.2 M
+Verificare: V in RAM la 26 str., 3x8: +573 MiB (Cyber-GPU: +523)
+Pe strat, la B=3: P 36.0 MiB, activari 72.0 MiB; la B=6: P 72.0, activari 144.0
+
+== 3x8 zone pe rand (micro-lot 3) ==
+idee                               marja@12   marja@26   max str.   greut. max
+nimic (baza)                          +3466       -180         24         183M
+(a) P comun refacut                   +3862       +720         27         204M
+(a') selectiv: P + att                +3912       +833         28         211M
+(b) strat intreg refacut              +4605      +2408         39         289M
+(c) Adam-mini (v pe bloc)             +3840       +573         27         204M
+(d) Mesa: activari pe 8 biti          +4357      +1751         33         247M
+(a) + (c)                             +4236      +1473         31         233M
+(b) + (c)                             +4979      +3161         48         353M
+(a) + (d) fara P dublat               +4429      +1949         35         261M
+
+== 6x4 zone de azi (micro-lot 6) ==
+idee                               marja@12   marja@26   max str.   greut. max
+nimic (baza)                           +671      -5496         12          98M
+(a) P comun refacut                   +1463      -3696         15         119M
+(a') selectiv: P + att                +1562      -3471         15         119M
+(b) strat intreg refacut              +2949       -320         23         176M
+(c) Adam-mini (v pe bloc)             +1045      -4744         13         105M
+(d) Mesa: activari pe 8 biti          +2453      -1635         19         148M
+(a) + (c)                             +1837      -2944         16         126M
+(b) + (c)                             +3322       +433         26         197M
+(a) + (d) fara P dublat               +2597      -1239         20         155M

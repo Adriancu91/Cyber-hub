@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 18:15 · sarcina: tema 2 (M) — modele mai mari în aceeași memorie · estimat gata: 19:05
+liber · terminat 2026-12-23 18:28 · următorul pas: tema 3 (creșterea din mers)

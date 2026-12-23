@@ -19,3 +19,29 @@ Formele: micro-lotul 6 × 512 = 3 072 simboluri și 3 × 512 = 1 536; 1 sau 2 bl
 - Cu **2 blocuri de 128 × 128 pe unitate** (ocuparea spre care merge motorul): **77 %**, câștig **19–20 %** la ambele forme → peste predicție.
 - Cele mai pierdute: dW la `proj` (36 de blocuri) și `qkv` (108), cum am prezis; capul: fără pierdere, cum am prezis.
 - Blocuri de 64 × 64: aproape fără pierdere în model, dar modelul nu socotește că blocurile mici sunt mai lente pe iterație.
+
+## P-M1 · Calculatorul de memorie pentru ideile temei M — 2026-12-23 18:22 (scrisă ÎNAINTE de rulare)
+**Ce rulez:** `probe/memoria.py`, un MODEL pe procesor (socoteală, nu măsurare). Pornește de la marjele CALCULATE de Cyber-GPU
+(`integrare/cyber-gpu/C-205/nota-Kronos_C-205_marimea_pe_placa.md`, tabelele 2; E 768), întinse liniar pe straturi, și scade
+ce ar elibera fiecare idee, după mărimile buferelor din `Plan::build_cap` (depozitul cyber-gpu, `train_step.rs`):
+(a) P comun refăcut la întoarcere (ideea „selectivă”); (b) stratul întreg refăcut (`with_recompute`); (c) un singur v pe bloc
+(Adam-mini); (d) activările păstrate pe 8 biți doar pentru întoarcere (Mesa); și combinațiile. Pragul de „încape” = cel din M-1c:
+≥ 300 MiB peste rezervă. Formele: 3 × 8 cu zonele pe rând (baza drumului de mărire) și 6 × 4 cu zonele de azi.
+**Ce cred că iese (3 × 8, zonele pe rând; azi încap cel mult 24 de straturi):**
+- verificarea: modelul meu dă V-ul din M-1 la 26 de straturi la ±30 MiB de +523 (cifra Cyber-GPU);
+- (a) P comun: cel mai mare model 27–29 de straturi (~200 M) → 26 × 768 încape **fără** nimic în RAM;
+- (b) stratul întreg refăcut: 36–44 de straturi (~270–320 M);
+- (c) Adam-mini singur: 25–27 de straturi (cât V în RAM);
+- (b) + (c): 42–52 de straturi; (d) singur: între (a) și (b), 30–34.
+**La 6 × 4 cu zonele de azi** (azi doar 12): (a) 14–16 straturi; (b) 18–22.
+**Ce NU spune:** viteza (doar socotită din surse și din notele Cyber-GPU), nici nota modelului; zonele de după arenă rămân cum le
+dă C-205 (nu scad cu ideile), deci cifrele sunt mai degrabă prudente.
+
+### Ce a ieșit (2026-12-23 18:24, `probe/memoria-rezultat.txt`; MODEL, nu măsurare)
+- Verificarea: V în RAM la 26 de straturi, 3 × 8 → **+573 MiB** față de +523 la Cyber-GPU: diferența 50 MiB > ±30 prezis → **pică
+  puțin**. Probabil Cyber-GPU ține pe placă și o zonă de trecere pentru v (≈ 2 straturi × 27 MiB); nu am urmărit-o în cod. Toate
+  cifrele de mai jos pot fi deci cu ~50 MiB prea optimiste.
+- 3 × 8, zonele pe rând (azi 24 de straturi): (a) P comun **27** (prezis 27–29 ✓), (a') P + att 28; (b) stratul întreg **39**
+  (36–44 ✓); (c) Adam-mini **27** (25–27 ✓); (d) Mesa **33** (30–34 ✓); (b) + (c) **48** (42–52 ✓), ~353 M greutăți.
+- 26 × 768 (197 M, ținta M-1): încape cu (a) +720 MiB, (c) +573, (b) +2 408 — **fără nimic mutat în RAM** la (a) și (b).
+- 6 × 4, zonele de azi (azi 12): (a) **15** (14–16 ✓); (b) **23** (prezis 18–22 ✗, puțin peste); (b) + (c) 26.
