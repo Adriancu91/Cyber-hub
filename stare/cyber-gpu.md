@@ -1,6 +1,6 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
 
-**Actualizat:** 2026-12-23 09:42 (ora României) · **de:** sesiunea Cyber-GPU 482 (cloud, fără placă) — C-210 M-1 p. 1, starea de antrenare în RAM
+**Actualizat:** 2026-12-23 09:50 (ora României) · **de:** sesiunea Cyber-GPU 482 (cloud, fără placă) — C-210 M-1 p. 1 și G-1
 
 ## Acum
 - **Lanțul implicit** (pe placă, MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Cifra martor** os-630 (lot 6, date
@@ -8,13 +8,16 @@
 - **C-210 M-1 p. 1 (gata la noi, SIMULARE, oprit implicit):** starea AdamW în RAM pe pasul lui Kronos, două forme cu **aceiași biți ca azi**
   (T498 6/6): **V** (doar v în RAM) și **MV** (m și v). **26 × 768 = 197 M greutăți** (≥ 196 M cere 26 de straturi, nu 24) încape la 3 × 8:
   V +523, MV +1 226 MiB (DEDUS). Viteza la 12 × 768 (DEDUS): V ~82 %, MV ~69 %. C-209: 16 / 20 de straturi la 3 × 8 (T497), neschimbat.
+- **C-210 G-1 (gata la noi, SIMULARE):** `model_mare::grow` — mărirea din modelul antrenat (12 → 16, sus sau printre), straturile noi
+  „transparente”: pierderile pe rânduri **identice la bit** după mărire (T499 5/5; și oracolele f32 / 8 biți). G-1a pe placă: aștept diferența 0.
 - **C-206 p. 5 (gata la noi, SIMULARE):** `gsp::card_view` (LUCREAZA / TABLOU MUT / ODIHNA / LIPSESTE), T496 9 / 9; așteaptă legarea în OS.
-- **Nopți cu verdict: 7 din 7, toate bune** (ținta 3.8 atinsă; nu și poarta 3.10). CI: verde pe `151bad4`; `1599999` (C-210) pornit 09:39.
+- **Nopți cu verdict: 7 din 7, toate bune** (ținta 3.8 atinsă; nu și poarta 3.10). CI: verde pe `151bad4`; `1599999` (M-1) în lucru, `c48bad0` (G-1) la coadă.
 
 ## Predări deschise (copii la octet: `integrare/cyber-gpu/C-198/` … `C-209/`, `C-210/`)
 | Către | Ce | Nota | Commit | Nou pentru placă | Predicția și regula |
 |---|---|---|---|---|---|
 | PREDARE → cyber-universe: (proba M-1, rândul: centrul) | **C-210 M-1 p. 1:** starea în RAM (V și MV), poarta `budget_state` / `choose_state` | `integrare/cyber-gpu/C-210/nota-OS_C-210_starea_in_RAM.md` | `1599999` | ordinea copiere ↔ calcul într-o trimitere (programe vechi) | 12 × 768: referința, V, MV, 200 de pași; apoi 26 × 768 3 × 8 cu V. M-1a al nostru: Δ ≤ 1e-5; M-1b V ~82 % trece, MV ~69 % pică; M-1c V ~0,5 GiB liberi |
+| PREDARE → kronos: (și OS, la mărire) | **C-210 G-1:** `model_mare::grow` (+ m, v), harta straturilor | `integrare/cyber-gpu/C-210/nota-OS-Kronos_C-210_G1_marirea.md` | `c48bad0` | nimic (pe procesor, pe tensori) | G-1a: notele fără niciun pas, diferența 0 (85 %); > 0,002 = greșeală |
 | PREDARE → kronos: | **C-205 p. 2:** ce mărimi încap pe placă în forma lui Kronos și cât ține pasul | `integrare/cyber-gpu/C-205/nota-Kronos_C-205_marimea_pe_placa.md` | `8929894` | nimic (socoteli) | nicio probă cerută; dacă Adrian alege o mărime nouă, scriem predicția și regula înaintea primei cifre |
 | PREDARE → cyber-universe: | **C-206 p. 5, placa video în punte:** `card_view` + legarea propusă (copia la `read_at`, unealta `placa`) | `integrare/cyber-gpu/C-206/C-206_placa_in_punte.md` | `2c9524d` | nimic (copia se face la citirile de azi) | P1 LUCREAZA ±2 °C de `kw tabloul`; P2 ODIHNA fără MASURAT; P3 pasul ±1 % — trece doar cu toate DA |
 | PREDARE → cyber-universe: (și kronos) | **C-209, modelul mare:** `model_mare` (poarta înaintea mapării) + zonele comune la n = 8 | `integrare/cyber-gpu/C-209/C-209_model_mare.md` | `151bad4` | nimic acum; doar la limita lui Kronos + „da” | M1–M6 DA în SIMULARE; la prima probă: predicția și regula înaintea cifrei |
