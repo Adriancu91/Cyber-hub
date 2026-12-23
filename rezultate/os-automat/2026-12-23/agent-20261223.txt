@@ -321,3 +321,22 @@ Nu apar erori. Testul e inca in lucru.
 
 Jurnalul nu conține cifre de viteză, pierderi sau temperatură.
 
+2026-12-23 11:31 tura 6
+**Ce ruleaza:** lista automata executa `kronos` pe modelul „ultimul-513”, cu notele din /usb/antrenare. Raportul se scrie in /usb/auto/raport-20261223-1120.txt. Nu sunt lucrari separate in /usb/lucrari.
+**Cifre:** calculatorul e pornit de aproape 6 ore. Memoria are 123 GB liberi si aproape 8 GB folositi. Nu am primit date despre pasi, viteza, pierderi sau temperatura.
+**Retea:** cablul e conectat la 100 Mb/s. S-au trimis 28.499 de pachete si s-au primit 44.488.
+**Jurnal:** „gh-ia” a cerut acces la cheia GitHub de pe stick, iar firul 229 s-a incheiat normal (cod 0). Nu apar erori sau avertismente.
+
+2026-12-23 11:41 tura 11
+**Acum ruleaza** lista automata: antrenarea „kronos” cu modelul ultimul-513 (raport in /usb/auto/raport-20261223-1120.txt). Nu exista alte lucrari in asteptare.
+**Cifre:** calculatorul e pornit de circa 6 ore si 8 minute. Memoria libera e de aproximativ 120 GiB, iar cea folosita de circa 7,5 GiB. Datele primite nu contin pasi, viteza, pierderi sau temperatura.
+**Retea:** cablul e conectat la 100 Mb/s. S-au trimis 29.150 de pachete si s-au primit 45.532.
+**Jurnal:** programul gh-ia a cerut acces la cheia GitHub, iar un fir de lucru s-a incheiat normal, cu codul 0. Nu apar erori sau avertismente.
+
+2026-12-23 11:52 tura 16
+**Acum ruleaza:** lista automata, cu comanda `kronos` pe modelul „ultimul-513” (pasul 1 din 1). Raportul se scrie in `/usb/auto/raport-20261223-1120.txt`.
+**Cifre:** calculatorul e pornit de aproximativ 6 ore si 18 minute. Memorie: ~120 GiB libera, ~7,5 GiB folosita. Nu am date despre pasi, viteza, pierderi sau temperatura.
+**Retea:** conectata la 100 Mb/s, cu ~29.800 de pachete trimise si ~46.500 primite.
+**Jurnal:** programul gh-ia a cerut acces la tokenul GitHub. Un proces s-a incheiat normal (cod 0).
+**Abateri:** nu apar erori sau avertismente. Nu exista lucrari in asteptare.
+
