@@ -1,6 +1,6 @@
 """Aduce subiectele și baremele oficiale R4 de pe pagina ministerului (subiecte.edu.ro) și scrie manifestul.
 
-    python aduce.py --dest D:/kronos/examene_r4 [--ani 2024 2025 2026] [--pauza 1.5]
+    python aduce.py --dest D:/kronos/examene_r4 [--ani 2024 2025 2026] [--pauza 2] [--max-fisier-mb 50] [--max-total-mb 3000]
     python aduce.py --dest D:/kronos/examene_r4 --verifica      # doar verifică sumele fișierelor deja aduse
     python aduce.py --dest D:/kronos/examene_r4 --compara MANIFEST_R4_SURSE.json   # aduce din nou și compară
                                                                 # cu manifestul altei mașini (TUF → workstation)
@@ -15,7 +15,11 @@ Ce face, pe rând (doar Python standard; nu instalează nimic):
 4. le descarcă **o singură dată** (cu pauză între cereri), le desface pe cele .zip, și scrie pentru fiecare fișier:
    adresa, numele, anul, examenul, proba, sesiunea, felul (subiect / barem), octeții, SHA-256, data descărcării,
    pagina pe care a fost legătura și textul legăturii, temeiul („text oficial; licență neverificată; doar examen”);
-5. caută pe paginile citite rânduri despre drepturi („drept de autor”, „licență”, „copyright”, „reproducere”) și le
+5. pazele (centrul, 23 dec 20:22): **nicio redirecționare spre altă gazdă** (se refuză și se scrie în jurnal);
+   **plafoane de mărime** — cel mult `--max-fisier-mb` (50 MB) pe un răspuns sau pe un fișier scos din .zip, și cel
+   mult `--max-total-mb` (3 000 MB) descărcați și tot atât scriși pe disc; la plafonul total se oprește curat:
+   nu mai cere nimic, scrie manifestul cu ce are (`oprit`) și iese cu codul 2; **o cerere la cel mult 2 secunde**;
+6. caută pe paginile citite rânduri despre drepturi („drept de autor”, „licență”, „copyright”, „reproducere”) și le
    scrie întocmai în manifest (`termeni_gasiti`), ca temeiul să fie citit la sursă, nu ghicit.
 
 Fișierele rămân în `--dest`, pe mașina unde rulează (întâi TUF, de Laborator — Adrian, 23 dec 19:44; apoi
@@ -43,9 +47,46 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comun import ANI_IMPLICITI, GAZDA, TEMEI, clasifica, sha256_fisier, sha256_octeti  # noqa: E402
 
-AGENT = "Kronos-examene-R4/1.0 (descarcare unica, doar examen; fara antrenare)"
+AGENT = "Kronos-examene-R4/1.1 (descarcare unica, doar examen; fara antrenare)"
 MANIFEST = "MANIFEST_R4_SURSE.json"
 _TERMENI = re.compile(r"(?i)drept(?:ul|urile)? de autor|licen[țţt]|copyright|reproduc|condi[țţ]ii de utilizare")
+
+
+MB = 1024 * 1024
+PAUZA_MINIMA = 2.0          # regula dată Laboratorului: cel mult o cerere la 2 secunde
+
+
+class RedirectionareRefuzata(Exception):
+    """Serverul a trimis spre altă gazdă: nu se urmează."""
+
+
+class PreaMare(Exception):
+    """Un singur răspuns (sau un fișier din .zip) trece de plafonul pe fișier: se sare peste el."""
+
+
+class PlafonTotal(Exception):
+    """S-a atins plafonul total (descărcat sau scris pe disc): rularea se oprește curat."""
+
+
+def nume_sigur(nume: str) -> str:
+    """Aceeași curățare pentru orice nume scris pe disc (.pdf și .zip): doar litere latine, cifre, _ . -"""
+    return re.sub(r"[^A-Za-z0-9_.-]", "_", nume) or "_"
+
+
+def gazda_de(url: str) -> str:
+    return urllib.parse.urlsplit(url).netloc.lower().removeprefix("www.")
+
+
+class _DoarAceeasiGazda(urllib.request.HTTPRedirectHandler):
+    def __init__(self, gazda: str, jurnal):
+        self.gazda, self.jurnal = gazda, jurnal
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        newurl = urllib.parse.urljoin(req.full_url, newurl)
+        if gazda_de(newurl) != self.gazda:
+            self.jurnal(f"redirecționare refuzată (altă gazdă): {req.full_url} → {newurl}")
+            raise RedirectionareRefuzata(f"{req.full_url} → {newurl}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 class Legaturi(HTMLParser):
@@ -96,12 +137,46 @@ def sub_prefix(url: str, prefix: str) -> bool:
 
 
 class Client:
-    def __init__(self, pauza: float):
-        self.pauza = pauza
+    def __init__(self, pauza: float, baza: str = f"https://{GAZDA}", max_fisier: int = 50 * MB,
+                 max_total: int = 3000 * MB, jurnal=print):
+        self.pauza = max(pauza, PAUZA_MINIMA)
         self.ultima = 0.0
         self.cereri = 0
+        self.max_fisier, self.max_total = max_fisier, max_total
+        self.descarcat = 0          # octeți primiți, toate cererile
+        self.scris = 0              # octeți scriși pe disc (prin `scrie`)
+        self.jurnal = jurnal
+        self.gazda = gazda_de(baza)
+        self.opener = urllib.request.build_opener(_DoarAceeasiGazda(self.gazda, jurnal))
+
+    def scrie(self, tinta: Path, continut: bytes) -> None:
+        """Scrie pe disc doar dacă plafonul total rămâne respectat."""
+        if self.scris + len(continut) > self.max_total:
+            raise PlafonTotal(f"scris pe disc {self.scris + len(continut)} > {self.max_total} octeți")
+        tinta.write_bytes(continut)
+        self.scris += len(continut)
+
+    def _citeste(self, r, url: str) -> bytes:
+        lung = r.headers.get("Content-Length")
+        if lung and lung.isdigit() and int(lung) > self.max_fisier:
+            raise PreaMare(f"{url}: anunțat {lung} > {self.max_fisier} octeți")
+        buc, n = [], 0
+        while True:
+            b = r.read(64 * 1024)
+            if not b:
+                break
+            n += len(b)
+            if n > self.max_fisier:
+                raise PreaMare(f"{url}: peste {self.max_fisier} octeți")
+            if self.descarcat + n > self.max_total:
+                raise PlafonTotal(f"descărcat {self.descarcat + n} > {self.max_total} octeți")
+            buc.append(b)
+        self.descarcat += n
+        return b"".join(buc)
 
     def ia(self, url: str, incercari: int = 3) -> bytes:
+        if gazda_de(url) != self.gazda:
+            raise RedirectionareRefuzata(f"altă gazdă: {url}")
         for k in range(incercari):
             astept = self.pauza - (time.monotonic() - self.ultima)
             if astept > 0:
@@ -110,8 +185,10 @@ class Client:
             self.cereri += 1
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": AGENT})
-                with urllib.request.urlopen(req, timeout=60) as r:
-                    return r.read()
+                with self.opener.open(req, timeout=60) as r:
+                    if gazda_de(r.geturl()) != self.gazda:          # a doua pază, după ce s-a răspuns
+                        raise RedirectionareRefuzata(f"{url} → {r.geturl()}")
+                    return self._citeste(r, url)
             except urllib.error.HTTPError as e:
                 if e.code in (403, 404, 410):
                     raise
@@ -153,6 +230,8 @@ def cauta(client: Client, robots, ani, max_pagini: int, jurnal, baza: str = f"ht
                 continue
             try:
                 html_b = client.ia(url)
+            except PlafonTotal:
+                raise
             except Exception as e:  # noqa: BLE001
                 jurnal(f"pagina nu s-a citit: {url} ({type(e).__name__}: {e})")
                 if adanc == 0 and url.startswith("https://"):
@@ -179,22 +258,60 @@ def cauta(client: Client, robots, ani, max_pagini: int, jurnal, baza: str = f"ht
     return fisiere, termeni, citite
 
 
-def adauga(intrari: list, dest: Path, continut: bytes, url: str, nume: str, membru: str | None, info: dict,
-           cls: dict, acum: str) -> None:
+def adauga(client: Client, intrari: list, dest: Path, continut: bytes, url: str, nume: str, membru: str | None,
+           info: dict, cls: dict, acum: str) -> None:
     sha = sha256_octeti(continut)
-    tinta = dest / "fisiere" / f"{sha[:16]}_{re.sub(r'[^A-Za-z0-9_.-]', '_', nume)}"
+    tinta = dest / "fisiere" / f"{sha[:16]}_{nume_sigur(nume)}"
     if not tinta.exists():
-        tinta.write_bytes(continut)
+        client.scrie(tinta, continut)
     intrari.append({"url": url, "membru_zip": membru, "nume": nume, **cls, "octeti": len(continut), "sha256": sha,
                     "fisier_local": str(tinta.relative_to(dest)).replace("\\", "/"), "data_descarcarii": acum,
                     "pagina": info["pagina"], "text_legatura": info["text_legatura"], "temei": TEMEI})
+
+
+def unul(client: Client, intrari: list, dest: Path, url: str, nume: str, info: dict, cls: dict | None, acum: str,
+         jurnal) -> None:
+    """Aduce un fișier (.pdf sau .zip) și îl scrie; PlafonTotal urcă mai sus, restul erorilor le prinde `main`."""
+    continut = client.ia(url)
+    if info["ext"] == ".pdf":
+        adauga(client, intrari, dest, continut, url, nume, None, info, cls, acum)
+        return
+    try:
+        z = zipfile.ZipFile(io.BytesIO(continut))
+    except zipfile.BadZipFile:
+        jurnal(f"zip stricat: {url}")
+        return
+    (dest / "fisiere" / "zip").mkdir(exist_ok=True)
+    tz = dest / "fisiere" / "zip" / f"{sha256_octeti(continut)[:16]}_{nume_sigur(nume)}"
+    if not tz.exists():
+        client.scrie(tz, continut)
+    for zi in z.infolist():
+        m = zi.filename
+        if not m.lower().endswith(".pdf"):
+            continue
+        mn = m.rsplit("/", 1)[-1]
+        c2 = clasifica(url.rsplit("/", 1)[0] + "/" + m, mn)
+        if c2 is None:
+            info["respinse_zip"] = info.get("respinse_zip", 0) + 1
+            continue
+        if zi.file_size > client.max_fisier:
+            jurnal(f"prea mare în zip, sărit: {url} :: {m} ({zi.file_size} octeți)")
+            continue
+        with z.open(zi) as f:                       # citit cu plafon, nu după ce spune arhiva
+            date_ = f.read(client.max_fisier + 1)
+        if len(date_) > client.max_fisier:
+            jurnal(f"prea mare în zip, sărit: {url} :: {m}")
+            continue
+        adauga(client, intrari, dest, date_, url, mn, m, info, c2, acum)
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--dest", type=Path, required=True, help="dosarul local (în afara hub-ului și a datelor de antrenare)")
     p.add_argument("--ani", type=int, nargs="+", default=list(ANI_IMPLICITI))
-    p.add_argument("--pauza", type=float, default=1.5, help="secunde între două cereri")
+    p.add_argument("--pauza", type=float, default=PAUZA_MINIMA, help="secunde între două cereri (cel puțin 2)")
+    p.add_argument("--max-fisier-mb", type=float, default=50, help="cel mult atâția MB pe un fișier")
+    p.add_argument("--max-total-mb", type=float, default=3000, help="cel mult atâția MB descărcați și scriși, în total")
     p.add_argument("--pagini", type=int, default=300, help="cel mult atâtea pagini citite")
     p.add_argument("--verifica", action="store_true")
     p.add_argument("--compara", type=Path, help="manifestul altei rulări: după aducere, aceleași adrese → aceleași sume?")
@@ -214,7 +331,9 @@ def main() -> None:
         jurnal_l.append(t)
         print(t, flush=True)
 
-    client = Client(a.pauza)
+    client = Client(a.pauza, a.baza, int(a.max_fisier_mb * MB), int(a.max_total_mb * MB), jurnal)
+    jurnal(f"pauza {client.pauza:g} s; plafoane: {client.max_fisier} octeți pe fișier, {client.max_total} în total; "
+           f"doar gazda {client.gazda}")
     robots = urllib.robotparser.RobotFileParser()
     try:
         text_robots = client.ia(f"{a.baza}/robots.txt").decode("utf-8", "replace")
@@ -228,11 +347,19 @@ def main() -> None:
     if not robots.can_fetch(AGENT, f"{a.baza}/{a.ani[0]}/"):
         raise SystemExit("OPRIT: robots.txt nu dă voie la paginile de subiecte; nu descarc nimic")
     acum = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    fisiere, termeni, citite = cauta(client, robots, a.ani, a.pagini, jurnal, a.baza)
+    oprit = None
+    try:
+        fisiere, termeni, citite = cauta(client, robots, a.ani, a.pagini, jurnal, a.baza)
+    except PlafonTotal as e:
+        oprit = f"plafonul total atins la căutarea paginilor ({e})"
+        jurnal(f"OPRIT CURAT: {oprit}")
+        fisiere, termeni, citite = {}, [], []
     jurnal(f"pagini citite: {len(citite)}; legături spre fișiere: {len(fisiere)}")
     intrari: list[dict] = []
     respinse = 0
     for url, info in sorted(fisiere.items()):
+        if oprit:
+            break
         nume = urllib.parse.unquote(url.rsplit("/", 1)[-1])
         cls = clasifica(url, nume)
         if info["ext"] == ".pdf" and cls is None:
@@ -245,31 +372,17 @@ def main() -> None:
             jurnal(f"robots.txt nu dă voie: {url}")
             continue
         try:
-            continut = client.ia(url)
+            unul(client, intrari, dest, url, nume, info, cls, acum, jurnal)
+        except PlafonTotal as e:
+            oprit = f"plafonul total atins la {url} ({e})"
+            jurnal(f"OPRIT CURAT: {oprit}; nu mai cer nimic, scriu manifestul cu ce am")
         except Exception as e:  # noqa: BLE001
             jurnal(f"nu s-a descărcat: {url} ({type(e).__name__}: {e})")
-            continue
-        if info["ext"] == ".pdf":
-            adauga(intrari, dest, continut, url, nume, None, info, cls, acum)
-            continue
-        try:
-            z = zipfile.ZipFile(io.BytesIO(continut))
-        except zipfile.BadZipFile:
-            jurnal(f"zip stricat: {url}")
-            continue
-        (dest / "fisiere" / "zip").mkdir(exist_ok=True)
-        (dest / "fisiere" / "zip" / f"{sha256_octeti(continut)[:16]}_{nume}").write_bytes(continut)
-        for m in z.namelist():
-            if not m.lower().endswith(".pdf"):
-                continue
-            mn = m.rsplit("/", 1)[-1]
-            c2 = clasifica(url.rsplit("/", 1)[0] + "/" + m, mn)
-            if c2 is None:
-                respinse += 1
-                continue
-            adauga(intrari, dest, z.read(m), url, mn, m, info, c2, acum)
+        respinse += info.pop("respinse_zip", 0)
     man = {"nume": "R4 — subiectele oficiale EN VIII și Bacalaureat (doar examen)", "gazda": GAZDA,
            "data_descarcarii": acum, "ani": a.ani, "pagini_citite": len(citite), "cereri": client.cereri,
+           "octeti_descarcati": client.descarcat, "octeti_scrisi": client.scris, "oprit": oprit,
+           "plafoane": {"pe_fisier": client.max_fisier, "total": client.max_total, "pauza_s": client.pauza},
            "respinse_la_clasificare": respinse, "termeni_gasiti": termeni[:50], "jurnal": jurnal_l[-200:],
            "regula": "doar ca examen, niciodată ca text de învățare; textele nu intră în hub (Adrian, 23 dec 2026 10:48)",
            "fisiere": sorted(intrari, key=lambda f: (f["examen"], f["an"] or 0, f["sesiune"], f["proba"], f["nume"]))}
@@ -281,6 +394,9 @@ def main() -> None:
     for k, v in sorted(pe.items()):
         print(f"  {k}: {v}")
     print(f"MANIFEST: {dest / MANIFEST} — {len(intrari)} fișiere, SHA-256 {sha256_fisier(dest / MANIFEST)}")
+    if oprit:
+        print(f"OPRIT CURAT: {oprit}")
+        sys.exit(2)
     if a.compara:
         alt = {(f["url"], f.get("membru_zip")): f["sha256"]
                for f in json.loads(a.compara.read_text(encoding="utf-8"))["fisiere"]}

@@ -231,5 +231,126 @@ class TestCapLaCap(unittest.TestCase):
                 noteaza.noteaza(itemi, {k: v for k, v in list(biti.items())[1:]}, set())
 
 
+class _Server:
+    """Un server local (127.0.0.1), pornit doar în teste: robots.txt, o pagină de an și fișiere de probă."""
+
+    def __init__(self, rute: dict):
+        import http.server
+        import threading
+        rute_ = rute
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):  # noqa: N802
+                r = rute_.get(self.path)
+                if r is None:
+                    self.send_response(404)
+                    self.end_headers()
+                    return
+                cod, antete, corp = r
+                self.send_response(cod)
+                for k, v in antete.items():
+                    self.send_header(k, v)
+                self.send_header("Content-Length", str(len(corp)))
+                self.end_headers()
+                self.wfile.write(corp)
+
+            def log_message(self, *a):
+                pass
+
+        self.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        self.port = self.srv.server_address[1]
+        self.baza = f"http://127.0.0.1:{self.port}"
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+
+    def opreste(self):
+        self.srv.shutdown()
+        self.srv.server_close()
+
+
+def _ruleaza_aduce(dest: Path, baza: str, *extra: str) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, "-I", str(Path(aduce.__file__)), "--dest", str(dest), "--ani", "2025",
+                           "--baza", baza, "--pauza", "0", *extra], capture_output=True, text=True, timeout=120)
+
+
+class TestPaze(unittest.TestCase):
+    """Cele trei îndreptări ale centrului (23 dec 20:22): redirecționări, plafoane, numele .zip; pauza ≥ 2 s."""
+
+    def test_redirectionare_spre_alta_gazda_refuzata(self):
+        pdf = b"%PDF-1.4 proba"
+        s = _Server({"/x.pdf": (200, {}, pdf),
+                     "/aici.pdf": (302, {"Location": "/x.pdf"}, b""),
+                     "/afara.pdf": (302, {"Location": "http://localhost:1/x.pdf"}, b"")})
+        try:
+            jur = []
+            c = aduce.Client(0, s.baza, jurnal=jur.append)
+            c.pauza = 0                                   # doar în test: fără așteptare
+            self.assertEqual(c.ia(s.baza + "/aici.pdf"), pdf)        # aceeași gazdă: se urmează
+            with self.assertRaises(aduce.RedirectionareRefuzata):
+                c.ia(s.baza + "/afara.pdf")
+            self.assertTrue(any("redirecționare refuzată" in j and "localhost:1" in j for j in jur))
+            with self.assertRaises(aduce.RedirectionareRefuzata):
+                c.ia("http://localhost:1/x.pdf")                     # nici cerută direct
+            # cap la cap: robots.txt redirecționat afară → oprire, nimic descărcat
+            s2 = _Server({"/robots.txt": (301, {"Location": "http://localhost:1/robots.txt"}, b"")})
+            try:
+                with tempfile.TemporaryDirectory() as d:
+                    r = _ruleaza_aduce(Path(d), s2.baza)
+                    self.assertNotEqual(r.returncode, 0)
+                    self.assertIn("OPRIT: robots.txt nu se poate citi (RedirectionareRefuzata", r.stderr)
+                    self.assertFalse((Path(d) / "MANIFEST_R4_SURSE.json").exists())
+            finally:
+                s2.opreste()
+        finally:
+            s.opreste()
+        self.assertEqual(aduce.Client(0.5).pauza, 2.0)               # pauza: niciodată sub 2 s
+
+    def test_plafoane_pe_fisier_si_total(self):
+        import io as _io
+        import zipfile as _zf
+        mare = b"%PDF-1.4 " + b"x" * 3000
+        mic1, mic2 = b"%PDF-1.4 " + b"a" * 600, b"%PDF-1.4 " + b"b" * 600
+        zb = _io.BytesIO()
+        with _zf.ZipFile(zb, "w") as z:
+            z.writestr("Bac 2025/E_c_matematica_M_mate-info_2025_var_01_LRO.pdf", mic1)
+        nume_zip = "Bac 2025 (matematică) ș#&.zip"
+        import urllib.parse as up
+        pagina = ('<a href="ENVIII_Matematica_2025_Test_01_LRO.pdf">1</a>'
+                  '<a href="ENVIII_Matematica_2025_Test_02_LRO.pdf">2</a>'
+                  '<a href="ENVIII_Matematica_2025_Test_03_LRO.pdf">3</a>'
+                  f'<a href="{up.quote(nume_zip)}">zip</a>').encode()
+        rute = {"/robots.txt": (200, {}, b"User-agent: *\nAllow: /\n"),
+                "/2025/": (200, {"Content-Type": "text/html"}, pagina),
+                "/2025/ENVIII_Matematica_2025_Test_01_LRO.pdf": (200, {}, mare),
+                "/2025/ENVIII_Matematica_2025_Test_02_LRO.pdf": (200, {}, mic1),
+                "/2025/ENVIII_Matematica_2025_Test_03_LRO.pdf": (200, {}, mic2),
+                "/2025/" + up.quote(nume_zip): (200, {}, zb.getvalue())}
+        s = _Server(rute)
+        try:
+            # (a) plafonul pe fișier: cel mare e sărit, celelalte vin; numele .zip curățat ca la PDF
+            with tempfile.TemporaryDirectory() as d:
+                r = _ruleaza_aduce(Path(d), s.baza, "--max-fisier-mb", str(2000 / aduce.MB))
+                self.assertEqual(r.returncode, 0, r.stderr)
+                man = json.loads((Path(d) / "MANIFEST_R4_SURSE.json").read_text(encoding="utf-8"))
+                self.assertIsNone(man["oprit"])
+                self.assertTrue(any("PreaMare" in j and "Test_01" in j for j in man["jurnal"]))
+                self.assertEqual(len(man["fisiere"]), 3)                  # Test_02, Test_03, membrul din zip
+                zipuri = [x.name for x in (Path(d) / "fisiere" / "zip").iterdir()]
+                self.assertEqual(len(zipuri), 1)
+                self.assertRegex(zipuri[0], r"^[0-9a-f]{16}_[A-Za-z0-9_.-]+\.zip$")
+            # (b) plafonul total: oprire curată, manifest scris, codul 2
+            with tempfile.TemporaryDirectory() as d:
+                r = _ruleaza_aduce(Path(d), s.baza, "--max-total-mb", str(1500 / aduce.MB))
+                self.assertEqual(r.returncode, 2, r.stderr)
+                man = json.loads((Path(d) / "MANIFEST_R4_SURSE.json").read_text(encoding="utf-8"))
+                self.assertIn("plafonul total", man["oprit"])
+                self.assertLessEqual(man["octeti_scrisi"], 1500)
+                self.assertLessEqual(man["octeti_descarcati"], 1500)
+                scrise = sum(f.stat().st_size for f in (Path(d) / "fisiere").rglob("*") if f.is_file())
+                self.assertLessEqual(scrise, 1500)
+                self.assertIn("OPRIT CURAT", r.stdout)
+        finally:
+            s.opreste()
+
+
 if __name__ == "__main__":
     unittest.main()

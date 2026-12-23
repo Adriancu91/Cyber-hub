@@ -3,7 +3,11 @@
 **Regula lui Adrian (23 dec 2026 10:48): doar examen, niciodată text de învățare; textele nu intră în hub.**
 **Rularea pe TUF (Adrian, 23 dec 19:44):** de Laborator, abia după ce centrul a verificat programul; date publice;
 programul citește `robots.txt` și se oprește dacă nu-l poate citi sau dacă interzice; fișierele rămân pe TUF; fără să
-încurce bancul și simulările (o cerere la 1,5 s, câteva zeci de fișiere mici).
+încurce bancul și simulările (cel mult o cerere la 2 s, câteva zeci de fișiere mici).
+**Pazele cerute de centru (23 dec 20:22), în `aduce.py` de la versiunea 1.1:** nicio redirecționare spre altă gazdă
+(se refuză, rând în jurnal); cel mult **50 MB pe fișier** (`--max-fisier-mb`) și **3 000 MB în total** descărcați și
+scriși (`--max-total-mb`) — la plafonul total se oprește curat, scrie manifestul cu ce are (`"oprit"`) și iese cu
+codul 2; numele `.zip` trec prin aceeași curățare a caracterelor ca PDF-urile; pauza nu coboară sub 2 s.
 `DEST` = un dosar în afara hub-ului și în afara datelor de antrenare (TUF: de ex. `~/kronos-r4`; workstation:
 `D:/kronos/examene_r4`). Programele sunt doar Python standard; `scurgeri.py` cere numpy, la `.parquet` și pyarrow.
 Nu se instalează nimic.
@@ -11,7 +15,7 @@ Nu se instalează nimic.
 ## Pe TUF (Laboratorul)
 | pas | comanda (din `examene/r4/program/`) | ce iese | durata |
 |---|---|---|---|
-| 0 | `python3 -m unittest test_r4` | 13 teste „OK” (unul se sare fără `qpdf`) | secunde |
+| 0 | `python3 -m unittest test_r4` | 15 teste „OK” (unul se sare fără `qpdf`) | secunde |
 | 1 | `python3 aduce.py --dest DEST` | `DEST/fisiere/*.pdf`, `DEST/MANIFEST_R4_SURSE.json` | ~10–30 min |
 | 2 | `python3 aduce.py --dest DEST --verifica` | „N / N ok” | secunde |
 | 3 | `python3 construieste.py --dest DEST --al-doilea pdftotext` (fără `--al-doilea` dacă lipsește `pdftotext`) | `itemi_r4.jsonl`, `raport_construire.json`, `previzualizare.txt`, `MANIFEST.json`, `SHA256SUMS` | minute |
@@ -39,10 +43,12 @@ Din `scurgeri_r4.json` merg în hub doar numerele (`pe_parte`, `ani_scosi`, `mot
 `url_barem`, `sha256_subiect`, `sha256_barem`, `temei`.
 
 ## Cum verifică centrul programul (înainte de rularea pe TUF)
-1. `python3 -m unittest test_r4` → 13 „OK”; sumele programelor = `EXAMEN/SHA256SUMS_PROGRAME`.
+1. `python3 -m unittest test_r4` → 15 „OK” (2 noi: `TestPaze` — redirecționarea, plafoanele); sumele programelor = `EXAMEN/SHA256SUMS_PROGRAME`.
 2. Citirea codului `aduce.py`: o singură gazdă (`subiecte.edu.ro`); `robots.txt` citit întâi, oprire la orice eroare
    (`OPRIT: robots.txt nu se poate citi`) sau la interdicție (`robots.txt nu dă voie`); doar adrese sub
-   `https://subiecte.edu.ro/<an>/`; doar `.pdf` / `.zip` cu nume de română / matematică; pauză între cereri;
+   `https://subiecte.edu.ro/<an>/`; doar `.pdf` / `.zip` cu nume de română / matematică; pauză ≥ 2 s între cereri;
+   redirecționările doar pe aceeași gazdă (`_DoarAceeasiGazda` + a doua pază după răspuns); plafoanele (`Client._citeste`,
+   `Client.scrie`, membrii din `.zip` citiți cu plafon);
    nicio scriere în afara lui `--dest`; nimic trimis nicăieri (doar cereri GET).
 3. Proba pe un server local (cum am făcut aici): `aduce.py` are o opțiune ascunsă `--baza http://127.0.0.1:PORT`,
    doar pentru probe; pe TUF nu se folosește.
