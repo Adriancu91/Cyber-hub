@@ -32,6 +32,10 @@ while read -r c; do
     break
 done < <(git -C "$T" log origin/main --since="2 days ago" --grep='[candidat]' --fixed-strings --format=%H)
 [[ -n $sha ]] || exit 0
+# Adrian's decision of 23 Dec 22:05: the candidate is built alone; the CI loop's pass waits (SIGSTOP) while it runs,
+# and goes on after it, whatever the way out (the trap).
+python3 "$HUB/laborator-tuf/ci/banc-asteapta.py" stop
+trap 'python3 "$HUB/laborator-tuf/ci/banc-asteapta.py" cont' EXIT
 short=${sha:0:7}; when=$(date '+%d.%m %H:%M'); t0=$(date +%s)
 echo "[candidat-ceas $(date '+%m-%d %H:%M')] main $short: setul placii"
 CYBER_NET=1 CYBER_CANDIDAT_DIR="$HOME/cyber-candidat" CYBER_CANDIDAT_URL="$URL" nice -n 5 \
