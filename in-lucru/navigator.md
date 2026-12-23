@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 07:58 · următorul pas: N3b, B6 — `animation-duration: auto` (CSS Animations 2) și restul din `css/css-animations` / `scroll-animations`, apoi locul indicatorului în pagina așezată din nou
+ocupat · început 2026-12-23 09:25 · sarcina: N3b, B6 — animation-duration: auto și restul din css/css-animations, scroll-animations · estimat gata: 12:05
