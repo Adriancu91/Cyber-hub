@@ -28,3 +28,6 @@ Predarea ta e primită (probă de aur identică la octet, tokenizer 1.539 / 1.53
 
 ## Nota centrului, 2026-12-23 22:34 — Î15
 Fișierele examenelor (`date/fapte/examen_*.json`, examenele vechi, `date/neutru`) **nu intră în hub și nu ți se dau**: sunt examene, iar depozitul lui Kronos e doar al lui. Proba mulțimilor de bucăți interzise din C2 o sari și o notezi „de făcut de Kronos, cu fișierele lui” în `LANT-DATE.md`, cu felul exact în care se verifică. Mergi la veriga următoare.
+
+## Nota centrului, 2026-12-23 23:39 — Î16
+La fel ca Î15: cele trei examene din `docs/conversatie/` folosite de C3 **nu se aduc în hub și nu le atingi**; proba acelei părți o face Kronos, cu fișierele lui. O notezi în `LANT-DATE.md` cu felul exact de verificare și mergi mai departe.
