@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 20:20 · următorul pas: N3b, B6 — transform-origin / perspective-origin cu procente, mask-border-*, column-rule-inset, background-position cu straturi, apoi ce mai cer css/css-transitions
+ocupat · început 2026-12-23 20:23 · sarcina: N3b, B6 părțile 173+ (transform-origin / perspective-origin cu procente, mask-border-*, background-position cu straturi, css/css-transitions) · estimat gata: 23:15
