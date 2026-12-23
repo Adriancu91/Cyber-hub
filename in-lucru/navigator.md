@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 20:23 · sarcina: N3b, B6 părțile 173+ (transform-origin / perspective-origin cu procente, mask-border-*, background-position cu straturi, css/css-transitions) · estimat gata: 23:15
+liber · terminat 2026-12-23 22:26 · următorul pas: N3b, B6 — viteza fișierelor mari de mișcare (ceasul de 10 s), listele de valori din CSS Gaps, background-position cu cuvinte în scurtătură, contain-intrinsic-size, columns
