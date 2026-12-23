@@ -123,3 +123,30 @@ Nu apar erori sau avertismente, doar mesaje obisnuite de functionare.
 
 **Abateri:** nu apar erori sau avertismente, doar note obisnuite de functionare. Nu e nicio lucrare in coada.
 
+2026-12-23 07:53 tura 66
+Ruleaza testul 3 din 6 pe placa video (170.000 de pasi, lot de 6); jurnalul nu arata inca pasii facuti, viteza sau pierderile. Calculatorul e pornit de aproximativ 2 ore si 19 minute.
+Placa video: 64,5 °C, incarcare 99%, memorie video folosita 68%, ceas 1950 MHz (memoria 9501 MHz), consum 255 W din limita de 290 W, fara incetinire din cauza caldurii.
+Memoria calculatorului: aproximativ 5,2 GiB folosite, 125.419 MiB libere.
+Reteaua merge la 100 Mb/s. Nu e nicio lucrare in coada.
+Nicio eroare si niciun avertisment. Jurnalul contine doar note de rutina ale placii video, inclusiv nota repetata „C-55 fereastra cu Adrian (P6-42)”.
+
+2026-12-23 08:04 tura 71
+**Acum ruleaza** lista automata, pasul 5 din 6: testul pe placa video (planificat la 170.000 de pasi). Calculatorul e pornit de circa 2 ore si 30 de minute.
+
+**Placa video:** 65 °C, incarcare 100%, memoria placii 75%, ceas 1920 MHz (memorie 9501 MHz), putere 277,6 W din limita de 289,5 W.
+
+**Abatere:** placa raporteaza o incetinire cu codul 0x4. Nu e din cauza temperaturii. Puterea e aproape de limita.
+
+**Calculatorul:** memorie folosita 7,2 GiB, libera circa 120 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Lipsesc din jurnal:** pasii facuti, viteza si pierderile. Nu apar erori sau avertismente, doar mesaje obisnuite de lucru ale placii.
+
+2026-12-23 08:15 tura 76
+**Ce ruleaza:** lista automata e la pasul 5 din 6, testul pe placa video (`test-placa`), cu 170.000 de pasi planificati in loturi de 6. Raportul se scrie in `raport-20261223-0534-2.txt`.
+
+**Cifre:** calculatorul merge de circa 2 ore si 41 de minute. Memoria folosita e de circa 7,2 GiB, iar liberi sunt circa 120 GiB. Reteaua merge la 100 Mb/s. Jurnalul nu arata inca pasul atins, viteza, pierderile sau temperatura.
+
+**Jurnal:** placa video primeste aceleasi comenzi, care se repeta cam la fiecare 20 ms. Nu apar erori sau avertismente, doar note informative. Una dintre ele spune ca un semnal de pornire catre placa nu e verificat dupa trimitere, dar e marcata ca informatie, nu ca problema.
+
+**Altele:** in folderul de lucrari nu e nicio lucrare in asteptare.
+
