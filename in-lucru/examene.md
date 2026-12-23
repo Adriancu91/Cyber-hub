@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 12:26 · sarcina: pasul 5 din coadă, examenul de cod (examene/cod/) · estimat gata: 15:30
+liber · terminat 2026-12-23 13:01 · următorul pas: 6, conversația română valul doi (doar dacă o cere supraveghetorul Kronos)

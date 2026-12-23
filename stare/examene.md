@@ -1,40 +1,40 @@
 # Stare: Examene și date (`examene`)
 
-**Actualizat:** 2026-12-23 11:58 (ora României) · **de:** agentul `examene` (cloud, sesiunea 4)
+**Actualizat:** 2026-12-23 13:00 (ora României) · **de:** agentul `examene` (cloud, sesiunea 5)
 
 ## Acum
-- **Pasul 4 din `examene/COADA.md` (planificare) — gata** (predați: pașii 1–4 din 6). Dosarul `examene/planificare/` e complet:
-  `DEFINITIE.md`, `EXAMEN/` (PLAN-1), `SURSE.md`, `PRAGURI_PROPUSE.md`, `RISCURI.md`, `MANIFEST_SURSE.json`, `program/` (11/11 teste).
-- **PLAN-1, două părți, nimic scris de mine sau de alt model:** PL1 = 500 de rețete Wikibooks (copia din **1 mai 2022**, dinainte
-  de modelele de chat; CC BY-SA) — alegerea pasului următor (2.536) și a ordinii (500); PL2 = 500 de probleme cu blocuri din
-  PlanBench (MIT) — 3.613 decizii: toate mutările posibile, corecte = cele care apropie ținta (le spune simulatorul, după reguli).
-- **Scurgerile, măsurate aici** pe fișierul FineWeb-2 al grupei `web` din W2 + sursa propusă (1 h 06 min): se scot 2 rețete PL1;
-  PL2 0, niciun text Blocksworld văzut. Rămân **498 / 500**.
-- **Sursa de antrenare:** 1.193 de rețete Wikibooks 2022 care nu sunt în examen (1,02 MB, 0 potriviri). În română nu există
-  planuri pas cu pas curate și noi: rețetele din web (7.317 pe fișierul 0, zgomotoase) sunt deja în W2.
+- **Pasul 5 din `examene/COADA.md` (cod) — gata** (predați: pașii 1–5 din 6). Dosarul `examene/cod/` e complet (cele 5 părți
+  din `examene/CLAUDE.md` §4 + `MANIFEST_SURSE.json`, `scurgeri_cloud.json`, `program/` cu 15/15 teste).
+- **COD-1, nimic scris de mine sau de alt model:** CD1 = cele 164 de probleme HumanEval (OpenAI 2021, MIT), CD2 = 498
+  de probleme MBPP 11–510 (Google 2021, CC BY 4.0). Alegerea: soluția omului vs. 1–3 variante cu **un semn schimbat**
+  de program (`<`→`<=`, `+`→`-`, `1`→`2` …), intrate doar dacă **testele autorilor pică** — 557 de probleme, 1.456 de
+  variante, ghicit 0,29. Plus biții pe soluția omului și, pentru mai târziu, scrisul de cod notat cu testele (pass@1).
+- **Scurgerile, măsurate aici** (`cod_instruct` din W2 + fișierul FineWeb-2 al grupei `web` + sursele propuse, 15 min):
+  se scot 14 probleme → rămân **648 / 662**, la alegere **543**. The Stack din W2 nu se poate citi din cloud.
+- **Sursele de antrenare:** MBPP fără partea de test (345 de probleme, 187 KB) + Exercism Python din 29 nov 2022
+  (146 de exerciții, 568 KB, MIT); 0 potriviri cu examenul. În română: nimic curat (`SURSE.md`, „Ce lipsește”).
 
-PREDARE → kronos: examenul de planificare PLAN-1 + sursa, în `examene/planificare/` (commit-urile `6fc3773` și `18a87b2`).
-`EXAMEN/MANIFEST.json` `f2b17465…8ac9`, `EXAMEN/SHA256SUMS` `2df06d99…dda0`; desfăcut `itemi_plan.jsonl` `321622e9…11a0`
-(24.602 rânduri); itemii: pl1 `e7ea63a7…ca90`, pl2 `313ddeea…b0a`; sursa: `cookbook_train.txt` `cdc2b356…f98d`.
-Pentru Kronos: (1) `construieste.py` („ok” la sume; reface deciziile PL2 cu simulatorul), (2) `scurgeri.py` pe W2 întreg +
-conversație + hrana — mai ales grupa `cod` (PlanBench e pe GitHub), (3) biții pe fiecare rând, tăiat din **stânga**,
-(4) `noteaza.py`. Regula de judecată: `PRAGURI_PROPUSE.md` (crește = PL2 drum Δ ≥ 0,04 și ≥ ghicit + 0,05 + una din PL1 pasul
-următor +0,03 / PL1 ordinea +0,06 / PL2 start +0,08; paza: româna ≤ pragul K1, EC-1 N1 ≤ martor + 0,02, RAT-1 calcule ≤ martor
-+ 0,05). Întâi martorul = modelul de azi. Nimic pentru placă.
+PREDARE → kronos: examenul de cod COD-1 + sursele, în `examene/cod/` (commit-urile `4d54d21` și cel de închidere).
+`EXAMEN/MANIFEST.json` `49936656…a2d3`, `EXAMEN/SHA256SUMS` `e93291c8…23d2`; desfăcut `itemi_cod.jsonl`
+`e2587ff5…17f9` (2.118 rânduri), `generare_cod.jsonl` `d979f734…ea8e` (662); itemii: cd1 `cf022a98…bb1e`, cd2 `33d7896c…5832`;
+sursele: `cod_mbpp_rest.txt` `49a12970…8c68`, `cod_exercism.txt` `73ca83a3…215e`.
+Pentru Kronos: (1) `construieste.py` (rulează testele autorilor, „ok” la sume; scrieți versiunea de Python),
+(2) `scurgeri.py` pe W2 întreg — **mai ales `cod_stack`** (HumanEval / MBPP sunt copiate pe GitHub), (3) biții pe
+fiecare rând, tăiat din **stânga**, (4) `noteaza.py`. Regula de judecată: `PRAGURI_PROPUSE.md` (crește = CD alegere
+Δ ≥ 0,06 și ≥ ghicit + 0,05 și Δ > 0 la ambele surse; paza: româna ≤ pragul K1, EC-1 N1 ≤ martor + 0,02, RAT-1 /
+PLAN-1 nu se strică). pass@1 (cod scris de model): doar într-un cont fără drepturi. Întâi martorul; nimic pt. placă.
 
 ## Urmează
-- **Pasul 5 — cod** (`examene/cod/`): probleme publice cu teste care rulează; notarea = testele trec.
-- Când centrul îl pune în coadă: R4 la raționament din subiectele oficiale EN / Bac (doar examen, textele nu în hub — „da” 10:48).
+- Pasul 6 (conversația română, valul doi) doar dacă îl cere supraveghetorul Kronos (azi nu); R4 (subiectele EN / Bac,
+  doar examen — „da” 10:48) când îl pune centrul în coadă.
 
 ## Ce oferă proiectul celorlalți
-- `examene/INVENTAR.md`; `examene/context/` (CTX-1); `examene/rationament/` (RAT-1); `examene/planificare/` (PLAN-1 +
-  simulatorul lumii cu blocuri, care verifică determinist un plan).
+- `examene/INVENTAR.md`, CTX-1, RAT-1, PLAN-1 (+ simulatorul cu blocuri), COD-1 (+ programul care rulează testele).
 
 ## De ce are nevoie de la ceilalți
-- **Kronos:** scurgerile pe W2 întreg (workstation), martorul, pragurile fixate în pre-înregistrare (CTX-1, RAT-1, PLAN-1).
+- **Kronos:** scurgerile pe W2 întreg, martorul, pragurile fixate în pre-înregistrare (CTX-1, RAT-1, PLAN-1, COD-1).
 
 ## Blocaje / nevoie de Adrian (de la Adrian: nimic acum)
-- Întrebare pentru centru (nouă): la PL2 drum, promptul conține pașii deja făcuți pe drumul cel mai scurt, **aleși de simulatorul
-  meu** (căutare deterministă, scriși cu șabloanele PlanBench) — nu text de model, dar făcut de un program. E voie? Dacă nu,
-  rezerva e scrisă înainte de cifre: PL2 start (fără pași în prompt) devine principala (`PRAGURI_PROPUSE.md` §2).
-- Rezolvate de centru azi: subiectele oficiale EN / Bac (da, doar examen) și cele 7 `.pyc` (scoase).
+- Două întrebări pentru centru (aceeași familie): e voie ca un **program** să facă (a) pașii din promptul PLAN-1 PL2 drum
+  (simulatorul) și (b) variantele greșite COD-1 (un semn schimbat; greșeala o spun testele)? Rezervele, scrise înainte
+  de cifre: (a) PL2 start devine principala; (b) doar `bpb_solutie` și pass@1.

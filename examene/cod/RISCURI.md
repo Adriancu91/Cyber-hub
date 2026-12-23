@@ -20,6 +20,7 @@ Scris 23 dec 2026. Ce e încă deschis are „DE FĂCUT” sau „ÎNTREBARE”.
   de 13-grame) și HumanEval/18 (soluția: 24 din 31). Regula rămâne strictă: câteva scoateri sunt tot întâmplătoare
   (lista de vocale „a , e , i , o”, numerele „five , six , seven , eight”) — prefer să pierd o problemă decât să țin
   una văzută.
+- **Cifrele din cloud (toate cele 4 fișiere, 11,3 miliarde de caractere, ~15 min):** se scot **14** probleme (CD1 11, CD2 3): 9 pentru enunț, 2 pentru teste, 6 pentru soluție; FineWeb-2 adaugă una singură (HumanEval/78). Rămân **648 / 662**; la alegere **543** (CD1 140, CD2 403), ghicit 0,295. 118 probleme au câte un 13-gram atins, dar sub regulă (rămân).
 - **13-gramele „de șablon”** (în două sau mai multe probleme: „write a function to find the … of the given”) nu scot
   pe nimeni; se raportează (`sablon_gasit`, cu exemple).
 - **Sursele propuse vs. examen:** `aduna_surse.py` aruncă orice text cu un 13-gram comun cu COD-1 (orice parte, și
