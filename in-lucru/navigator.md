@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 13:50 · următorul pas: N3b, B6 — ce mai cer `css/css-transitions` (dialogul care se închide cu `overlay`, `z-index` la 1,5), `getKeyframes()` cu scurtături și `var()`, apoi locul indicatorului în pagina așezată din nou
+ocupat · început 2026-12-23 15:24 · sarcina: N3b, B6 — ce mai cer css/css-transitions și css/css-animations (WPT) · estimat gata: 18:00
