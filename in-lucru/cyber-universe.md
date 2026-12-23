@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 18:40 · sarcina: C-210 K1 (tăierea normei la adunarea pe micro-loturi, gpu_i14.rs) + K4 · estimat gata: 20:20
+liber · terminat 2026-12-23 20:55 · următorul pas: Z4-2, Z5-1, Z5-2 (e25-revizie-os, înaintea nopții următoare), apoi cele 4 ramuri ale Laboratorului, apoi drumul DP (6fd4dce)
