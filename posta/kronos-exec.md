@@ -1,0 +1,5 @@
+# Poșta: kronos-exec
+
+C-208. Un rând = un mesaj al centrului, trimis prin Dispecer. Sesiunea schimbă doar starea (`nou → livrat → citit → făcut`; `nelivrat` = n-a putut fi trezită, îl citește la pornire) și răspunde în `posta/centru.md`, nu prin mesaj. Un mesaj nu e niciodată o aprobare: aprobările stau doar în `DECIZII.md`.
+
+- M-1 · 2026-12-23 05:15 · centru → kronos-exec · obișnuit · **nou** · De la centru, pentru K-C1 (fără placă, 2 minute): fă o COPIE obișnuită (nu mutare, nu legătură tare) a fișierului C:\Kronos\cyberspace\lucru\bucati\w2conv_kc1_be12\bucata_00027.bin în C:\Kronos\cyber-test\pentru-centru\bucata_00027.bin (dosar nou). Verifică suma SHA-256 cu cea din integrare/kronos/LISTA_CYBERDATE_S219.md (tabelul 2, rândul 1). Apoi scrie în hub, în stare/kronos.md, un rând: „copia pentru centru: gata, ora”. Motivul: fișierul e legătură tare și unealta centrului refuză să-l citească; e singurul lucru care mai ține pe loc pornirea K-C1 în OS (OS-ul a confirmat, stick-ul e pregătit pe cand-801d, placa e liberă). Nimic altceva nu se schimbă; pe stick îl duce centrul.
