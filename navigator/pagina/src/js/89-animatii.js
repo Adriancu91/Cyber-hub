@@ -229,31 +229,125 @@ function between(a, b, k, add = false) {
 }
 const functionsOf = (t) => (lower(t) === 'none' ? [] : [...t.matchAll(/([a-z0-9]+)\(([^()]*(?:\([^()]*\)[^()]*)*)\)/gi)].map((m) => [lower(m[1]), m[2].split(',').map(asciiTrim)]));
 const SAME_FUNCTION = { scale: '1', scalex: '1', scaley: '1', scalez: '1', scale3d: '1' }, TRANSFORM_CASE = { translatex: 'translateX', translatey: 'translateY', translatez: 'translateZ', scalex: 'scaleX', scaley: 'scaleY', scalez: 'scaleZ', rotatex: 'rotateX', rotatey: 'rotateY', rotatez: 'rotateZ', skewx: 'skewX', skewy: 'skewY' };
-/** Two lists of transforms: function by function when they are alike, else by their matrices. */
+/** The function of the same kind that changes nothing. */
+const sameFunction = ([name, args]) => [name, name === 'perspective' ? ['none'] : name === 'matrix' ? ['1', '0', '0', '1', '0', '0'] : name === 'matrix3d' ? UNIT().map(String) : args.map((v) => SAME_FUNCTION[name] ?? (/^calc\(/i.test(v) ? '0px' : v.replace(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i, '0')))];
+/** Two lists of transforms: function by function while they are alike, the rest by their matrices (CSS Transforms 2, 11). */
 function transformBetween(a, b, k) {
   const x = functionsOf(a), y = functionsOf(b), out = [];
-  const nothing = ([name, args]) => [name, args.map((v) => SAME_FUNCTION[name] ?? v.replace(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i, '0'))];
+  const nothing = sameFunction;
+  const rest = (l, from) => l.slice(from).map(functionText).join(' ') || 'none';
   for (let i = 0; i < Math.max(x.length, y.length); i++) {
-    let p = x[i] ?? nothing(y[i]), q = y[i] ?? nothing(x[i]);
-    if (/^matrix/.test(p[0]) || /^matrix/.test(q[0])) return matrixBetween(a, b, k);
-    // The shapes with fewer arguments are said with more.
-    const wide = ([n, g]) => (n === 'translatex' ? ['translate', [g[0], '0px']] : n === 'translatey' ? ['translate', ['0px', g[0]]] : n === 'translate' && g.length === 1 ? ['translate', [g[0], '0px']] : n === 'scalex' ? ['scale', [g[0], '1']] : n === 'scaley' ? ['scale', ['1', g[0]]] : n === 'scale' && g.length === 1 ? ['scale', [g[0], g[0]]] : [n, g]);
-    if (p[0] !== q[0] || p[1].length !== q[1].length) { p = wide(p); q = wide(q); }
-    if (p[0] !== q[0] || p[1].length !== q[1].length) return matrixBetween(a, b, k);
-    const l = [];
-    for (let j = 0; j < p[1].length; j++) { const v = between(p[1][j], q[1][j], k); if (v === null) return matrixBetween(a, b, k); l.push(v); }
-    out.push(`${TRANSFORM_CASE[p[0]] ?? p[0]}(${l.join(', ')})`);
+    const p = x[i] ?? nothing(y[i]), q = y[i] ?? nothing(x[i]), mat = /^matrix/.test(p[0]) + /^matrix/.test(q[0]);
+    // (Two matrices are alike: they move between them as matrices, and the list goes on.)
+    const v = mat === 2 ? matrixBetween(functionText(p), functionText(q), k) : mat === 1 ? null : functionBetween(p, q, k);
+    if (v === null) { const m = matrixBetween(rest(x, i), rest(y, i), k); if (m === null) return null; out.push(m); break; }
+    out.push(v);
   }
   return out.length === 0 ? 'none' : out.join(' ');
 }
+const functionText = ([n, g]) => `${TRANSFORM_CASE[n] ?? n}(${g.join(', ')})`;
+/** The shapes with fewer arguments said with more: first in the plane, then in space. */
+const wideFunction = ([n, g]) => (n === 'translatex' ? ['translate', [g[0], '0px']] : n === 'translatey' ? ['translate', ['0px', g[0]]] : n === 'translate' && g.length === 1 ? ['translate', [g[0], '0px']] : n === 'scalex' ? ['scale', [g[0], '1']] : n === 'scaley' ? ['scale', ['1', g[0]]] : n === 'scale' && g.length === 1 ? ['scale', [g[0], g[0]]] : n === 'skew' && g.length === 1 ? ['skew', [g[0], '0deg']] : [n, g]);
+function deepFunction(f) {
+  const [n, g] = wideFunction(f);
+  return n === 'translate' ? ['translate3d', [g[0], g[1], '0px']] : n === 'translatez' ? ['translate3d', ['0px', '0px', g[0]]] : n === 'scale' ? ['scale3d', [g[0], g[1], '1']] : n === 'scalez' ? ['scale3d', ['1', '1', g[0]]]
+    : n === 'rotate' || n === 'rotatez' ? ['rotate3d', ['0', '0', '1', g[0]]] : n === 'rotatex' ? ['rotate3d', ['1', '0', '0', g[0]]] : n === 'rotatey' ? ['rotate3d', ['0', '1', '0', g[0]]] : [n, g];
+}
+/** Two functions of a list; null = they have nothing in common. */
+function functionBetween(p, q, k) {
+  const alike = () => p[0] === q[0] && p[1].length === q[1].length;
+  if (!alike()) { p = wideFunction(p); q = wideFunction(q); }
+  if (!alike()) { p = deepFunction(p); q = deepFunction(q); }
+  if (!alike()) return null;
+  if (p[0] === 'perspective') {
+    // (By how much it bends: one over the distance, which is at least 1px; `none` bends nothing.)
+    const bend = (t) => { if (lower(t) === 'none') return 0; const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)px$/i.exec(t); return m === null ? null : 1 / Math.max(1, +m[1]); };
+    const u = bend(p[1][0]), w = bend(q[1][0]);
+    if (u === null || w === null || !Number.isFinite(u) || !Number.isFinite(w)) return null;
+    const v = u + (w - u) * k;
+    return `perspective(${v <= 0 ? 'none' : `${short(1 / v)}px`})`;
+  }
+  if (p[0] === 'rotate3d') {
+    const turn = (g) => { const n = g.slice(0, 3).map(Number), a = turnOf(g[3]); return n.some(Number.isNaN) || !a ? undefined : { axis: n, angle: a.angle }; };
+    const t = turnMix(turn(p[1]), turn(q[1]), k);
+    return t === null ? null : `rotate3d(${t.axis.map(six).join(', ')}, ${six(t.angle)}deg)`;
+  }
+  const l = [];
+  for (let j = 0; j < p[1].length; j++) { const v = between(p[1][j], q[1][j], k); if (v === null) return null; l.push(v); }
+  // (What changes nothing at the end is not said.)
+  if ((p[0] === 'translate' && l[1] === '0px') || (p[0] === 'scale' && l[0] === l[1])) l.pop();
+  return functionText([p[0], l]);
+}
 /** The element whose values are mixed now: percentages are of its box. */
 let mixing = null;
+const SPACE_ALWAYS = true;
+// (Matrices of space as 16 numbers, column after column: [i * 4 + j] is m(i+1)(j+1) of DOMMatrix.)
+const UNIT = () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+/** `a` after `b` (a.multiply(b) of DOMMatrix). */
+function times(a, b) { const o = []; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let v = 0; for (let n = 0; n < 4; n++) v += a[n * 4 + j] * b[i * 4 + n]; o.push(v); } return o; }
+const det3 = (a, b, c, d, e, f, g, h, i) => a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g);
+function minor(m, r, c) { const l = []; for (let i = 0; i < 4; i++) if (i !== r) for (let j = 0; j < 4; j++) if (j !== c) l.push(m[i * 4 + j]); return det3(...l); }
+const det4 = (m) => [0, 1, 2, 3].reduce((s, c) => s + (c % 2 ? -1 : 1) * m[c] * minor(m, 0, c), 0);
+function inverse4(m) { const d = det4(m); if (d === 0) return null; const o = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) o.push(((r + c) % 2 ? -1 : 1) * minor(m, c, r) / d); return o; }
+/** CSS Transforms 2, 13.1.1: a matrix of space cut into its bending, move, sizes, leanings and turn (a quaternion). */
+function cutSpace(src) {
+  if (src[15] === 0) return null;
+  const m = src.map((v) => v / src[15]), bent = [...m];
+  bent[3] = 0; bent[7] = 0; bent[11] = 0; bent[15] = 1;
+  if (det4(bent) === 0) return null;
+  let perspective = [0, 0, 0, 1];
+  if (m[3] !== 0 || m[7] !== 0 || m[11] !== 0) { const r = [m[3], m[7], m[11], m[15]], t = inverse4(bent); perspective = [0, 1, 2, 3].map((j) => t[j * 4] * r[0] + t[j * 4 + 1] * r[1] + t[j * 4 + 2] * r[2] + t[j * 4 + 3] * r[3]); }
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], size = (a) => Math.hypot(a[0], a[1], a[2]), mix = (a, b, s, t) => a.map((v, i) => v * s + b[i] * t);
+  const row = [0, 1, 2].map((i) => [m[i * 4], m[i * 4 + 1], m[i * 4 + 2]]), scale = [0, 0, 0], skew = [0, 0, 0];
+  scale[0] = size(row[0]);
+  if (scale[0] === 0) return null;
+  row[0] = row[0].map((v) => v / scale[0]);
+  skew[0] = dot(row[0], row[1]); row[1] = mix(row[1], row[0], 1, -skew[0]);
+  scale[1] = size(row[1]);
+  if (scale[1] === 0) return null;
+  row[1] = row[1].map((v) => v / scale[1]); skew[0] /= scale[1];
+  skew[1] = dot(row[0], row[2]); row[2] = mix(row[2], row[0], 1, -skew[1]);
+  skew[2] = dot(row[1], row[2]); row[2] = mix(row[2], row[1], 1, -skew[2]);
+  scale[2] = size(row[2]);
+  if (scale[2] === 0) return null;
+  row[2] = row[2].map((v) => v / scale[2]); skew[1] /= scale[2]; skew[2] /= scale[2];
+  const [r1, r2] = [row[1], row[2]], across = [r1[1] * r2[2] - r1[2] * r2[1], r1[2] * r2[0] - r1[0] * r2[2], r1[0] * r2[1] - r1[1] * r2[0]];
+  if (dot(row[0], across) < 0) for (let i = 0; i < 3; i++) { scale[i] = -scale[i]; row[i] = row[i].map((v) => -v); }
+  const q = [1 + row[0][0] - row[1][1] - row[2][2], 1 - row[0][0] + row[1][1] - row[2][2], 1 - row[0][0] - row[1][1] + row[2][2], 1 + row[0][0] + row[1][1] + row[2][2]].map((v) => 0.5 * Math.sqrt(Math.max(v, 0)));
+  if (row[2][1] > row[1][2]) q[0] = -q[0];
+  if (row[0][2] > row[2][0]) q[1] = -q[1];
+  if (row[1][0] > row[0][1]) q[2] = -q[2];
+  return { perspective, translate: [m[12], m[13], m[14]], scale, skew, q };
+}
+/** CSS Transforms 2, 13.1.3: the parts put back together. */
+function joinSpace(d) {
+  let m = UNIT();
+  for (let i = 0; i < 4; i++) m[i * 4 + 3] = d.perspective[i];
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) m[12 + i] += d.translate[j] * m[j * 4 + i];
+  const [x, y, z, w] = d.q, r = UNIT();
+  [[1 - 2 * (y * y + z * z), 2 * (x * y + z * w), 2 * (x * z - y * w)], [2 * (x * y - z * w), 1 - 2 * (x * x + z * z), 2 * (y * z + x * w)], [2 * (x * z + y * w), 2 * (y * z - x * w), 1 - 2 * (x * x + y * y)]].forEach((l, i) => l.forEach((v, j) => { r[i * 4 + j] = v; }));
+  m = times(m, r);
+  for (const [n, at] of [[2, 9], [1, 8], [0, 4]]) if (d.skew[n]) { const t = UNIT(); t[at] = d.skew[n]; m = times(m, t); }
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) m[i * 4 + j] *= d.scale[i];
+  return m;
+}
+/** Two matrices of space, part by part; the turn along the sphere of quaternions. null = one cannot be cut. */
+function spaceBetween(a, b, k) {
+  const p = cutSpace(a), q = cutSpace(b), w = (u, v) => u + (v - u) * k;
+  if (p === null || q === null) return null;
+  const dot = Math.max(-1, Math.min(1, p.q.reduce((s, c, i) => s + c * q.q[i], 0)));
+  let turn = p.q;
+  if (Math.abs(dot) < 1 - 1e-12) { const theta = Math.acos(dot), f = Math.sin(k * theta) / Math.sqrt(1 - dot * dot), g = Math.cos(k * theta) - dot * f; turn = p.q.map((c, i) => c * g + q.q[i] * f); }
+  const m = joinSpace({ perspective: p.perspective.map((v, i) => w(v, q.perspective[i])), translate: p.translate.map((v, i) => w(v, q.translate[i])), scale: p.scale.map((v, i) => w(v, q.scale[i])), skew: p.skew.map((v, i) => w(v, q.skew[i])), q: turn });
+  return `matrix3d(${m.map((v) => `${+v.toPrecision(15) + 0}`).join(', ')})`;
+}
 /** CSS Transforms 1, 12.2: a flat matrix is cut into how far it moves, scales, turns and leans. */
 function matrixBetween(a, b, k) {
   let m, n;
   if (mixing !== null) { a = flatTransform(mixing, a); b = flatTransform(mixing, b); }
   try { m = new win.DOMMatrix(a); n = new win.DOMMatrix(b); } catch { return null; }
-  if (!m.is2D || !n.is2D) { const p = m.toFloat64Array(), q = n.toFloat64Array(); return `matrix3d(${Array.from(p, (v, i) => short(v + (q[i] - v) * k)).join(', ')})`; }
+  // (Flat ones are cut as matrices of space too, so that their leaning moves: as browsers do.)
+  if (!m.is2D || !n.is2D || SPACE_ALWAYS) { const v = spaceBetween(Array.from(m.toFloat64Array()), Array.from(n.toFloat64Array()), k); if (v === null || !m.is2D || !n.is2D) return v; const l = v.slice(9, -1).split(', '); return `matrix(${[0, 1, 4, 5, 12, 13].map((i) => l[i]).join(', ')})`; }
   const cut = (x) => {
     let [a1, b1, c1, d1] = [x.a, x.b, x.c, x.d];
     const det = a1 * d1 - b1 * c1;
@@ -271,6 +365,127 @@ function matrixBetween(a, b, k) {
   if (Math.abs(p.angle - q.angle) > 180) { if (p.angle > q.angle) p.angle -= 360; else q.angle -= 360; }
   const r = w(p.angle, q.angle) * Math.PI / 180, l = p.m.map((v, i) => w(v, q.m[i])), s = Math.sin(r), c = Math.cos(r), sx = w(p.sx, q.sx), sy = w(p.sy, q.sy);
   return `matrix(${[(l[0] * c - l[1] * s) * sx, (l[0] * s + l[1] * c) * sx, (l[2] * c - l[3] * s) * sy, (l[2] * s + l[3] * c) * sy, w(p.e, q.e), w(p.f, q.f)].map(short).join(', ')})`;
+}
+// ---- the transforms of their own: `translate`, `scale`, `rotate` (CSS Transforms 2, 8 and 9)
+
+/** `translate` as three lengths; `none` is no move. */
+function movesOf(t) {
+  const w = asciiTrim(t);
+  if (w === '' || lower(w) === 'none') return ['0px', '0px', '0px'];
+  const l = cssList(w, ' ');
+  return l.length < 1 || l.length > 3 ? null : [l[0], l[1] ?? '0px', l[2] ?? '0px'];
+}
+/** The last ones that are nothing are not said. */
+function movesText(l) {
+  const zero = (v) => v === '0px' || v === '0', out = [...l];
+  if (zero(out[2])) { out.pop(); if (zero(out[1])) out.pop(); }
+  return out.join(' ');
+}
+/** `scale` as three numbers; `none` is 1 1 1. */
+function sizesOf(t) {
+  const w = asciiTrim(t);
+  if (w === '' || lower(w) === 'none') return [1, 1, 1];
+  const l = cssList(w, ' ').map((v) => (/%$/.test(v) ? parseFloat(v) / 100 : NUMBER.test(v) ? +v : NaN));
+  if (l.length < 1 || l.length > 3 || l.some((n) => Number.isNaN(n))) return null;
+  return [l[0], l[1] ?? l[0], l[2] ?? 1];
+}
+function sizesText(l) {
+  const [x, y, z] = l.map(short);
+  return z !== '1' ? `${x} ${y} ${z}` : x === y ? x : `${x} ${y}`;
+}
+const ANGLES = { deg: 1, rad: 180 / Math.PI, grad: 0.9, turn: 360 };
+/** `rotate` as an axis and an angle in degrees; null for `none`. */
+function turnOf(t) {
+  const w = lower(asciiTrim(t));
+  if (w === '' || w === 'none') return null;
+  let axis = [0, 0, 1], angle = null;
+  const nums = [];
+  for (const v of cssList(w, ' ')) {
+    const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)$/.exec(v);
+    if (m !== null) angle = +m[1] * ANGLES[m[2]];
+    else if (v === 'x') axis = [1, 0, 0];
+    else if (v === 'y') axis = [0, 1, 0];
+    else if (v === 'z') axis = [0, 0, 1];
+    else if (NUMBER.test(v)) nums.push(+v);
+    else if (v === '0') angle = 0;
+    else return undefined;
+  }
+  if (nums.length === 3) axis = nums;
+  else if (nums.length !== 0) return undefined;
+  return angle === null ? undefined : { axis, angle };
+}
+const unit = (v) => { const n = Math.hypot(v[0], v[1], v[2]); return n === 0 ? [0, 0, 1] : v.map((x) => x / n); };
+/** (Six figures, as a browser writes a computed value back.) */
+const six = (n) => `${Math.abs(n) < 1e-9 ? 0 : +n.toPrecision(6)}`;
+function turnText({ axis, angle }) {
+  const a = axis.map(six);
+  return a[0] === '0' && a[1] === '0' && a[2] === '1' ? `${six(angle)}deg` : `${a.join(' ')} ${six(angle)}deg`;
+}
+/** A turn as a quaternion (x, y, z, w). */
+function quaternionOf({ axis, angle }) {
+  const [x, y, z] = unit(axis), h = angle * Math.PI / 360, s = Math.sin(h);
+  return [x * s, y * s, z * s, Math.cos(h)];
+}
+function turnOfQuaternion(q) {
+  const n = Math.hypot(q[0], q[1], q[2]);
+  if (n < 1e-12) return { axis: [0, 0, 1], angle: 0 };
+  return { axis: [q[0] / n, q[1] / n, q[2] / n], angle: 2 * Math.atan2(n, q[3]) * 180 / Math.PI };
+}
+/** Two turns: about the same axis by their angles, else along the sphere of quaternions (CSS Transforms 2, 13.1.3). */
+function turnBetween(a, b, k) {
+  const p = turnOf(a), q = turnOf(b);
+  if (p === undefined || q === undefined) return null;
+  if (p === null && q === null) return 'none';
+  const t = turnMix(p ?? { axis: q.axis, angle: 0 }, q ?? { axis: p.axis, angle: 0 }, k);
+  return t === null ? null : turnText(t);
+}
+function turnMix(p, q, k) {
+  if (!p || !q) return null;
+  if (p.angle === 0) p = { axis: q.axis, angle: 0 };
+  if (q.angle === 0) q = { axis: p.axis, angle: 0 };
+  const u = unit(p.axis), v = unit(q.axis);
+  if (u.every((x, i) => Math.abs(x - v[i]) < 1e-9)) return { axis: v, angle: p.angle + (q.angle - p.angle) * k };
+  let x = quaternionOf(p);
+  const y = quaternionOf(q);
+  // (The shorter way round: q and -q are the same turn; a whole turn about another axis is no turn.)
+  if (x.reduce((s, c, i) => s + c * y[i], 0) < 0) x = x.map((c) => -c);
+  const dot = Math.max(-1, Math.min(1, x.reduce((s, c, i) => s + c * y[i], 0))), theta = Math.acos(dot);
+  if (Math.abs(1 - dot * dot) < 1e-12) return turnOfQuaternion(k < 0.5 ? x : y);
+  const w = Math.sin(k * theta) / Math.sqrt(1 - dot * dot), c = Math.cos(k * theta) - dot * w;
+  return turnOfQuaternion(x.map((e, i) => e * c + y[i] * w));
+}
+/** One turn after another: the angles added about the same axis, else the quaternions multiplied. */
+function turnOnTop(under, v, how = 'add') {
+  const p = turnOf(under), q = turnOf(v);
+  if (p === undefined || q === undefined) return null;
+  if (p === null) return q === null ? 'none' : turnText({ axis: unit(q.axis), angle: q.angle });
+  if (q === null) return turnText({ axis: unit(p.axis), angle: p.angle });
+  return turnText(turnAdd(p, q));
+}
+function turnAdd(p, q) {
+  if (p.angle === 0) p = { axis: q.axis, angle: 0 };
+  if (q.angle === 0) q = { axis: p.axis, angle: 0 };
+  const u = unit(p.axis), w = unit(q.axis);
+  if (u.every((x, i) => Math.abs(x - w[i]) < 1e-9)) return { axis: w, angle: p.angle + q.angle };
+  return turnOfQuaternion(quaternionTimes(quaternionOf(p), quaternionOf(q)));
+}
+/** The turn `b`, then `a` (as `a` then `b` in a list of transforms). */
+const quaternionTimes = ([x1, y1, z1, w1], [x2, y2, z2, w2]) => [w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2, w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2, w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2, w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2];
+/** `translate`, `scale`, `rotate` between `a` and `b`; with `add`, `b` on top of `a`. */
+function ownTransformBetween(prop, a, b, k, add = false, how = 'add') {
+  if (prop === 'rotate') return add ? turnOnTop(a, b, how) : turnBetween(a, b, k);
+  if (prop === 'scale') {
+    const x = sizesOf(a), y = sizesOf(b);
+    if (x === null || y === null) return null;
+    if (lower(asciiTrim(a)) === 'none' && lower(asciiTrim(b)) === 'none') return 'none';
+    return sizesText(x.map((n, i) => (!add ? n + (y[i] - n) * k : how === 'accumulate' ? n + y[i] - 1 : n * y[i])));
+  }
+  const x = movesOf(a), y = movesOf(b);
+  if (x === null || y === null) return null;
+  if (lower(asciiTrim(a)) === 'none' && lower(asciiTrim(b)) === 'none') return 'none';
+  // (Nothing moved between a length and a percentage is said as a percentage.)
+  const l = x.map((v, i) => { const r = between(v, y[i], k, add); return r === '0px' && (/%/.test(v) || /%/.test(y[i])) ? '0%' : r; });
+  return l.includes(null) ? null : movesText(l);
 }
 /** A value that only jumps from one to the other: in the middle, but what is shown or not is shown all the way. */
 function jump(prop, a, b, k) {
@@ -370,6 +585,7 @@ function smooth(prop, a, b, k) {
     if (x !== a || y !== b || prop !== 'border-spacing') { const v = smooth(prop === 'border-spacing' ? prop : 'border-radius-pair', x, y, k); if (v === null) return null; const l = v.split(/\s+(?![^()]*\))/); return prop !== 'border-spacing' && l.length === 2 && l[0] === l[1] ? l[0] : v; }
   }
   if (prop === 'transform') { const v = transformBetween(a, b, k); if (v !== null) return v; }
+  else if (prop === 'translate' || prop === 'scale' || prop === 'rotate') return ownTransformBetween(prop, a, b, k);
   else if (prop === 'd') return pathBetween(a, b, k);
   else if (prop.startsWith('--')) return ownBetween(prop, a, b, k);
   else if (prop === 'filter' || prop === 'backdrop-filter') return filterBetween(a, b, k);
@@ -392,11 +608,59 @@ function smooth(prop, a, b, k) {
   } else if (prop === 'z-index' || prop === 'order') { if (NUMBER.test(a) && NUMBER.test(b)) return `${Math.floor(+a + (+b - +a) * k + 0.5 + 1e-7)}`; }
   return null;
 }
+/** CSS Transforms 2, 16: `v` accumulated on `under`, function by function while they are alike (the shorter list is
+ * made long with functions that change nothing), the rest by their matrices. null = it cannot be done. */
+function transformOnTop(under, v) {
+  const x = functionsOf(under), y = functionsOf(v), out = [];
+  const nothing = sameFunction;
+  const rest = (l, from) => l.slice(from).map(functionText).join(' ') || 'none';
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const p = x[i] ?? nothing(y[i]), q = y[i] ?? nothing(x[i]), f = /^matrix/.test(p[0]) || /^matrix/.test(q[0]) ? null : functionOnTop(p, q);
+    if (f === null) { const m = matrixOnTop(rest(x, i), rest(y, i)); if (m === null) return null; out.push(m); break; }
+    out.push(f);
+  }
+  return out.join(' ');
+}
+function functionOnTop(p, q) {
+  const alike = () => p[0] === q[0] && p[1].length === q[1].length;
+  if (!alike()) { p = wideFunction(p); q = wideFunction(q); }
+  if (!alike()) { p = deepFunction(p); q = deepFunction(q); }
+  if (!alike()) return null;
+  if (p[0] === 'perspective') {
+    const bend = (t) => { if (lower(t) === 'none') return 0; const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)px$/i.exec(t); return m === null || +m[1] <= 0 ? null : 1 / +m[1]; };
+    const u = bend(p[1][0]), w = bend(q[1][0]);
+    return u === null || w === null ? null : `perspective(${u + w <= 0 ? 'none' : `${short(1 / (u + w))}px`})`;
+  }
+  if (p[0] === 'rotate3d') {
+    const turn = (g) => { const n = g.slice(0, 3).map(Number), a = turnOf(g[3]); return n.some(Number.isNaN) || !a ? null : { axis: n, angle: a.angle }; };
+    const a = turn(p[1]), b = turn(q[1]);
+    if (a === null || b === null) return null;
+    const t = turnAdd(a, b);
+    return `rotate3d(${t.axis.map(six).join(', ')}, ${six(t.angle)}deg)`;
+  }
+  const sized = /^scale/.test(p[0]), l = [];
+  for (let j = 0; j < p[1].length; j++) { const v = between(p[1][j], q[1][j], 0, true); if (v === null) return null; l.push(sized ? `${+v - 1}` : v); }
+  return functionText([p[0], l]);
+}
+/** Two matrices accumulated by their parts: moves, leanings and bending added, sizes as a + b - 1, the turns one after the other. */
+function matrixOnTop(a, b) {
+  let m, n;
+  if (mixing !== null) { a = flatTransform(mixing, a); b = flatTransform(mixing, b); }
+  try { m = new win.DOMMatrix(a); n = new win.DOMMatrix(b); } catch { return null; }
+  const p = cutSpace(Array.from(m.toFloat64Array())), q = cutSpace(Array.from(n.toFloat64Array()));
+  if (p === null || q === null) return null;
+  const add = (u, v) => u.map((c, i) => c + v[i]);
+  const r = joinSpace({ perspective: [...add(p.perspective, q.perspective).slice(0, 3), p.perspective[3] + q.perspective[3] - 1], translate: add(p.translate, q.translate), scale: p.scale.map((c, i) => c + q.scale[i] - 1), skew: add(p.skew, q.skew), q: quaternionTimes(p.q, q.q) });
+  const t = (v) => `${+v.toPrecision(15) + 0}`;
+  return m.is2D && n.is2D ? `matrix(${[0, 1, 4, 5, 12, 13].map((i) => t(r[i])).join(', ')})` : `matrix3d(${r.map(t).join(', ')})`;
+}
 function onTop(prop, under, v, how = 'add') {
   if (prop.startsWith('--')) return under === '' ? v : ownBetween(prop, under, v, 0, how) ?? v;
   if (/^(?:box|text)-shadow$/.test(prop)) { const n = prop === 'box-shadow' ? 4 : 3, x = how === 'accumulate' ? shadowBetween(under, v, 1, n, true) : null, l = x === null ? [...(shadowsOf(under || 'none') ?? []), ...(shadowsOf(v) ?? [])] : []; return x ?? (l.length === 0 ? 'none' : l.map((s) => shadowText(s, n)).join(', ')); }
   if (prop === 'vertical-align') { if (lower(under) === 'baseline' || under === '') under = '0px'; if (lower(v) === 'baseline') v = '0px'; }
-  if (/^(?:transform|filter|backdrop-filter)$/.test(prop) && how === 'accumulate' && under !== '' && under !== 'none' && v !== 'none') {
+  // (What cannot be cut into its parts is not accumulated: the value stays as it is.)
+  if (prop === 'transform' && how === 'accumulate' && under !== '' && under !== 'none' && v !== 'none') return transformOnTop(under, v) ?? v;
+  if (/^(?:filter|backdrop-filter)$/.test(prop) && how === 'accumulate' && under !== '' && under !== 'none' && v !== 'none') {
     const x = functionsOf(under), y = functionsOf(v);
     if (x.length === y.length && x.every((f, i) => f[0] === y[i][0] && f[1].length === y[i][1].length) && !/matrix/.test(under)) {
       const one = /^(?:scale|brightness|contrast|opacity|saturate)/;
@@ -404,6 +668,7 @@ function onTop(prop, under, v, how = 'add') {
       if (!l.includes(null)) return l.join(' ');
     }
   }
+  if (prop === 'translate' || prop === 'scale' || prop === 'rotate') return under === '' ? v : ownTransformBetween(prop, under, v, 0, true, how) ?? v;
   if (prop === 'transform' || prop === 'filter' || prop === 'backdrop-filter') return under === 'none' || under === '' ? v : v === 'none' ? under : `${under} ${v}`;
   return under === '' ? v : between(under, v, 0, true) ?? v;
 }

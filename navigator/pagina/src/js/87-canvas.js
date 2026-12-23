@@ -110,6 +110,8 @@ function matrixFromText(t) {
     const x = re.exec(text);
     if (!x) bad();
     const name = lower(x[1]), parts = x[2].split(',').map((p) => {
+      // (`perspective(none)` bends nothing.)
+      if (name === 'perspective' && lower(asciiTrim(p)) === 'none') return { v: Infinity, u: 'px' };
       const n = /^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(px|deg|rad|grad|turn|in|cm|mm|pt|pc|q)?\s*$/i.exec(p);
       if (!n) bad();
       return { v: +n[1], u: lower(n[2] ?? '') };
@@ -140,7 +142,7 @@ function matrixFromText(t) {
       case 'skew': count(1, 2); n = flat([1, tan(angle(1)), tan(angle(0)), 1, 0, 0]); break;
       case 'skewx': count(1); n = flat([1, 0, tan(angle(0)), 1, 0, 0]); break;
       case 'skewy': count(1); n = flat([1, tan(angle(0)), 0, 1, 0, 0]); break;
-      case 'perspective': count(1); n = unitMatrix(); n[11] = len(0) > 0 ? -1 / len(0) : 0; is2D = false; break;
+      case 'perspective': count(1); n = unitMatrix(); n[11] = len(0) > 0 && len(0) < Infinity ? -1 / len(0) : 0; is2D = false; break;
       default: bad();
     }
     m = product(m, n);

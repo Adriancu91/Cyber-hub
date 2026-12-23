@@ -747,7 +747,7 @@ function setStyle(s, k, value, p) {
   if (s.descriptors && !KNOWN_CSS.has(k) && DESCRIPTORS.has(k)) { const x = anyValue(k, v); if (x !== null) { styleMap(s).set(k, [x, false]); writeStyle(s); } return; }
   if (declare(styleMap(s), k, v, p === 'important')) writeStyle(s);
 }
-const styleValue = (s, k) => { if (!s.computed) return declaredValue(styleMap(s), k); styleMoves(docState(s.computed)); return s.pseudo === null ? computedValue(s.computed, k) : pseudoValue(s, k); };
+const styleValue = (s, k) => { if (!s.computed) return declaredValue(styleMap(s), k); styleMoves(docState(s.computed)); if (s.pseudo !== null) return pseudoValue(s, k); const v = computedValue(s.computed, k); return k === 'transform' && typeof v === 'string' && v !== '' && v !== 'none' ? matrixText(s.computed, v) : v; };
 /** Transitions and animations of the style sheets begin when a style is looked at (89-miscari.js). */
 const styleMoves = (d) => { if (!X.motionless && d.view) S(d.view).api.styleMoves?.(); };
 /** A pseudo-element as it is asked for: `::before`, null = that of the element itself, '' = there is no such thing. */
@@ -861,13 +861,22 @@ function drawnSize(e, k, v) {
   const px = v.replace(/([+-]?[\d.]+)%/g, (_, n) => `${+n * viewportOf(e)[k === 'width' ? 0 : 1] / 100}px`);
   return px.includes('(') ? mathInside(px, true, k) ?? v : px;
 }
-/** What an animation makes of `transform`, as one matrix; percentages are of the box. */
-function matrixText(el, v) { v = flatTransform(el, v); try { return `${new win.DOMMatrix(v)}`; } catch { return v; } }
+/** `transform` as `getComputedStyle` says it (its resolved value, CSSOM): one matrix; percentages are of the box. */
+function matrixText(el, v) {
+  v = flatTransform(el, v);
+  try {
+    const m = new win.DOMMatrix(v);
+    // (A matrix whose numbers move only in the plane is said as a flat one; what is left of reckoning is not a move.)
+    const no = (v, n = 0) => Math.abs(v - n) < 1e-12, flat = no(m.m13) && no(m.m14) && no(m.m23) && no(m.m24) && no(m.m31) && no(m.m32) && no(m.m33, 1) && no(m.m34) && no(m.m43) && no(m.m44, 1);
+    return flat && !m.is2D ? `${new win.DOMMatrix([m.a, m.b, m.c, m.d, m.e, m.f])}` : `${m}`;
+  } catch { return v; }
+}
 /** The same transform with every percentage worked out. */
 function flatTransform(el, v) {
   const r = v.includes('%') ? [parseFloat(hStyle(el.id, 'width')) || 0, parseFloat(hStyle(el.id, 'height')) || 0] : null;
   const px = (t, i) => t.replace(/([+-]?[\d.]+)%/g, (_, n) => `${+n * r[i] / 100}px`), plain = r === null ? v : v.replace(/(translate(?:3d|x|y)?)\(([^()]*(?:\([^()]*\)[^()]*)*)\)/gi, (_, f, a) => `${f}(${a.split(',').map((x, i) => px(x, /y$/i.test(f) ? 1 : Math.min(i, 1))).join(',')})`);
-  return plain.replace(/calc\(([+-]?[\d.]+)px \+ ([+-]?[\d.]+)px\)/g, (_, a, b) => `${+a + +b}px`);
+  // (A bending nearer than 1px is 1px when it is used: CSS Transforms 2, `perspective()`.)
+  return plain.replace(/perspective\(\s*([+-]?[\d.]+(?:e[+-]?\d+)?)px\s*\)/gi, (all, n) => (+n < 1 ? 'perspective(1px)' : all)).replace(/calc\(([+-]?[\d.]+(?:e[+-]?\d+)?)px ([+-]) ([+-]?[\d.]+(?:e[+-]?\d+)?)px\)/gi, (_, a, o, b) => `${o === '+' ? +a + +b : +a - +b}px`);
 }
 idl(CSSStyleDeclaration);
 oDefine(CSSStyleDeclaration.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true });

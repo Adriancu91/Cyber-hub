@@ -332,6 +332,13 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - Locurile din `@keyframes` pot fi scrise cu `calc()` (`calc(10%)`, `entry calc(10%)`).
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 49 (23 dec 2026)
+- **`translate`, `scale`, `rotate` (CSS Transforms 2) în mișcare:** trei lungimi / trei numere, `none` = nimic mutat (1 la `scale`); întoarcerile pe axe diferite merg prin cuaternioni, cu axa scrisă unitară; adunarea a două întoarceri: aceeași axă = unghiurile adunate, altfel una după alta. **De la tine (important):** valoarea *calculată* a lor în forma scurtă — la `translate` fără `0px` la sfârșit, la `scale` fără `1` la sfârșit și cu un singur număr când primele două sunt egale, la `rotate` `x` / `y` scrise ca `1 0 0` / `0 1 0` și axa `z` doar cu unghiul; valoarea de început `none`, și la `perspective`.
+- **`transform` în spațiu:** matricea de spațiu se desface în mutare, mărimi, înclinări, aplecare și întoarcere și se pune la loc (CSS Transforms 2, 13), și pentru cele plane (ca înclinarea să se miște, cum fac navigatoarele); funcțiile se potrivesc pereche cu pereche până la prima care nu se potrivește, restul merge ca matrice; două matrice se potrivesc între ele; `perspective()` se mișcă prin unu supra distanță, iar sub 1px e 1px când e folosit; `skewX` și `skewY` nu se potrivesc între ele.
+- **`getComputedStyle(el).transform` dă mereu o matrice** (valoarea citită din CSSOM), `matrix()` când numerele rămân în plan, chiar dacă vin din funcții de spațiu. Legătura o face singură din ce dă gazda. **De la tine:** în `transform`, unghiurile (`rad`, `grad`, `turn`) să nu fie rotunjite la șase cifre când sunt aduse în grade (altfel `skewX(30rad)` iese greșit); în arborele de probă nu se mai aduc deloc.
+- Acumularea (`composite: accumulate`) pe `transform`: funcție cu funcție (mărimile ca a + b − 1, aplecarea prin unu supra distanță), altfel pe părțile matricei; o matrice care nu se poate desface (de ex. `matrix(1, 1, 0, 0, 0, 100)`) nu se acumulează.
+- `cyber_js` **nu s-a schimbat** în sesiunea asta.
+
 ### Sesiunea 48 (23 dec 2026)
 - **`cubic-bezier()` cu toate cifrele:** valoarea se scrie înapoi cu șase cifre (`1.83333`), dar mișcarea folosește numerele citite (cum face un navigator). Legătura le ține minte singură; **pentru gazdă**, dacă socotește singură funcțiile de mers: la fel, din textul scris de pagină, nu din cel scris înapoi.
 - Întregii (`z-index`, `order`) se rotunjesc în sus la jumătate și cu o mică toleranță; o lungime care merge spre un procent dă `calc(0% + 40px)` la început (CSS Values 4).

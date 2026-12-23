@@ -906,7 +906,8 @@ impl Styles {
     }
 
     /// `em` and the like as `px`, by the size of the letters of the element.
-    fn in_px<P: Pagina>(&mut self, p: &P, el: Node, v: &str) -> Option<String> {
+    /// `angles`: in degrees too (in a `transform`, which is read as a matrix, they keep all their figures).
+    fn in_px<P: Pagina>(&mut self, p: &P, el: Node, v: &str, angles: bool) -> Option<String> {
         let b = v.as_bytes();
         let (mut out, mut from, mut i) = (String::new(), 0, 0);
         let sign = |i: usize| i > 0 && matches!(b[i - 1], b'-' | b'+') && (i < 2 || matches!(b[i - 2], b' ' | b'(' | b','));
@@ -936,6 +937,7 @@ impl Styles {
                         "in" => (96.0, "px"),
                         "pt" => (4.0 / 3.0, "px"),
                         "pc" => (16.0, "px"),
+                        "grad" | "rad" | "turn" if !angles => continue,
                         "grad" => (0.9, "deg"),
                         "rad" => (180.0 / core::f64::consts::PI, "deg"),
                         "turn" => (360.0, "deg"),
@@ -1054,7 +1056,7 @@ impl Styles {
                     return Some(n.to_string());
                 }
                 Some(v) => {
-                    let v = if asked.starts_with("--") { None } else { self.in_px(p, x, v) }.unwrap_or_else(|| v.to_string());
+                    let v = if asked.starts_with("--") { None } else { self.in_px(p, x, v, asked != "transform") }.unwrap_or_else(|| v.to_string());
                     if property.ends_with("color") && v.len() > 12 && v.to_ascii_lowercase().contains("currentcolor") {
                         let up = if asked == "color" { self.up(p, x) } else { Some(x) };
                         let c = up.and_then(|u| self.look(p, u, "color", false)).unwrap_or_else(|| "rgb(0, 0, 0)".into());
@@ -1102,6 +1104,11 @@ fn text_of<P: Pagina>(p: &P, el: Node) -> String {
 }
 
 fn value(property: &str, v: &str) -> String {
+    if matches!(property, "translate" | "scale" | "rotate") {
+        if let Some(t) = own_transform(property, &v.to_ascii_lowercase()) {
+            return t;
+        }
+    }
     if property.ends_with("color") || matches!(property, "fill" | "stroke") {
         if let Some(c) = color(v) {
             return c;
@@ -1116,6 +1123,51 @@ fn value(property: &str, v: &str) -> String {
     if property.starts_with("--") || matches!(property, "font-family" | "animation-name" | "transition-property") || v.contains(['"', '\'', '(']) { v.to_string() } else { v.to_ascii_lowercase() }
 }
 
+/// `translate`, `scale`, `rotate` as computed (CSS Transforms 2): the last parts that change nothing are not said,
+/// a turn about a named axis says it with numbers and one about z says only its angle.
+fn own_transform(property: &str, v: &str) -> Option<String> {
+    let mut l: Vec<String> = cut(v.trim(), ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()).map(String::from).collect();
+    if l.is_empty() || l.len() == 1 && l[0] == "none" {
+        return None;
+    }
+    match property {
+        "translate" => {
+            let zero = |w: &str| w == "0" || w == "0px";
+            if l.len() == 3 && zero(&l[2]) {
+                l.pop();
+            }
+            if l.len() == 2 && zero(&l[1]) {
+                l.pop();
+            }
+        }
+        "scale" => {
+            for w in l.iter_mut() {
+                if let Some(n) = w.strip_suffix('%').and_then(|n| n.parse::<f64>().ok()) {
+                    *w = format!("{}", six(n / 100.0));
+                }
+            }
+            if l.len() == 3 && l[2].parse::<f64>().ok() == Some(1.0) {
+                l.pop();
+            }
+            if l.len() == 2 && l[0].parse::<f64>().ok().is_some() && l[0].parse::<f64>().ok() == l[1].parse::<f64>().ok() {
+                l.pop();
+            }
+        }
+        _ => {
+            let (angle, axis): (Vec<String>, Vec<String>) = l.into_iter().partition(|w| w.ends_with("deg") || w.ends_with("rad") || w.ends_with("turn"));
+            let axis: Vec<String> = match axis.iter().map(String::as_str).collect::<Vec<_>>().as_slice() {
+                ["x"] => alloc::vec!["1".into(), "0".into(), "0".into()],
+                ["y"] => alloc::vec!["0".into(), "1".into(), "0".into()],
+                [] | ["z"] => Vec::new(),
+                [a, b, c] if a.parse::<f64>().ok() == Some(0.0) && b.parse::<f64>().ok() == Some(0.0) && c.parse::<f64>().is_ok_and(|n| n > 0.0) => Vec::new(),
+                _ => axis,
+            };
+            l = axis.into_iter().chain(angle).collect();
+        }
+    }
+    Some(l.join(" "))
+}
+
 /// Without any rule: the first values, and what the browser's own sheet says of `display`.
 pub(crate) fn initial<P: Pagina>(p: &P, el: Node, property: &str) -> Option<String> {
     let name = p.local_name(el);
@@ -1125,7 +1177,7 @@ pub(crate) fn initial<P: Pagina>(p: &P, el: Node, property: &str) -> Option<Stri
             // (The sheet of the browser: `:root { view-transition-name: root }`.)
             "view-transition-name" if p.parent(el).and_then(|d| p.kind(d)) == Some(NodeKind::Document) => "root",
             "background-color" => "rgba(0, 0, 0, 0)",
-            "background-image" | "transform" | "float" => "none",
+            "background-image" | "transform" | "float" | "translate" | "scale" | "rotate" | "perspective" => "none",
             "direction" => if selectors::right_to_left(p, el) { "rtl" } else { "ltr" },
             "visibility" => "visible",
             // (A drawing is cut at its edges.)
