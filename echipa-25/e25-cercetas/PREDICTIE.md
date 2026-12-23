@@ -98,3 +98,24 @@ la fiecare dublare a referinței; în 100 GB încap ~14 mld. de simboluri ca tab
 - SOCOTEALĂ în 100 GB: 14,3 mld. ca tablou de sufixe ✓; 0,07 mld. ca vecini pe 16 biți ✓; 1,52 mld. comprimați ✓.
 - Limite: cuvinte întregi, nu simbolurile lui Kronos (pe bucăți de cuvânt acordul ar fi mai mare: continuarea unui cuvânt început
   e ușoară); referința e de ~100.000 de ori mai mică decât textul mare propus.
+
+## P-R1 · Cât text repetă Kronos, cât valorează repetarea și ce schimbă programul ratei — 2026-12-23 22:40 (scrisă ÎNAINTE de rulare)
+**Ce rulez:** `probe/retete.py`, o SOCOTEALĂ pe procesor (nu antrenare, nu placă). (1) Din K-C1 (`stare/kronos.md`: 117.204 pași în
+18.240 s; lot 24 × 512 = 12.288 simboluri pe pas, `e25-revizie-motor/PARITATE.md` r. 14–15) și textul unic de ~1,34 mld. de simboluri
+(cifra din `idei/2026-11-24-centru-antrenarea-in-trepte.md`; amestecul V1 poate fi altul): câte treceri prin text face o noapte de
+304 min și, cu formula datelor repetate (Muennighoff 2023, Ec. 5, R*_D ≈ 15, rescrisă de noi), cât „text nou echivalent” rămâne după
+1–16 nopți la rând pe același text. (2) Programul ratei: aria ratei (cât „învață”) la o noapte de azi (încălzire 5 %, palier, răcire
+liniară 25 %) față de răcirea 1-√ (Hägele 2024) și față de „lanțul” de nopți care continuă din punctul de dinaintea răcirii.
+(3) Media ultimelor k puncte (LAWA) ținută în RAM: memoria și timpul de copiere la 11.780 MB/s (măsurat de OS, `PROBE-1.md`).
+**Ce cred că iese:** o noapte ≈ 1,4 mld. de simboluri ≈ 1,0–1,1 treceri; după 4 nopți la rând textul echivalent e 90–95 % din cel
+nominal, după 8 nopți 75–85 %, după 16 nopți 55–65 %; răcirea 1-√ scade aria ratei pe noapte cu 3–5 %; în lanț (răcirea doar pe o
+ramură de 10 %), partea de noapte la rata de vârf urcă de la 70 % la 85–95 %; LAWA cu k = 5: ~2 GB de RAM, copierea ~30–40 ms / punct.
+
+### Ce a ieșit (2026-12-23 22:47, `probe/retete-rezultat.txt`; SOCOTEALĂ, nu măsurare)
+- O noapte = **1,440 mld.** de simboluri = **1,07 treceri** prin 1,34 mld. (prezis 1,4 / 1,0–1,1 ✓).
+- Text echivalent după formula datelor repetate: 4 nopți **92,1 %** (prezis 90–95 ✓), 8 nopți **81,0 %** (75–85 ✓), 16 nopți
+  **63,4 %** (55–65 ✓). Câștigul unei nopți în plus față de o noapte pe text nou: 80 % după 4 nopți, **60 % după 8**, 34 % după 16.
+- Răcirea 1-√: aria ratei **−4,9 %** (prezis 3–5 %, la margine ✓). Lanțul cu ramura de 10 %: **90 %** din noapte la vârf (85–95 ✓).
+- LAWA k = 5: **1,83 GiB** de RAM, **~32 ms** pe punct (✓). Toate în predicție — de spus cinstit: sunt socoteli simple, predicția a
+  fost ușoară; ce nu se știe (dacă formula, potrivită pe C4 în engleză cu un singur program cosinus, ține pentru nopți la rând pe
+  text românesc) rămâne de măsurat (proba din `fise/R-repetare.md`).

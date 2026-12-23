@@ -3,3 +3,4 @@
 - 2026-12-23 19:22 — sesiunea 3: tema „Creșterea din mers” gata (stiva întreagă încercăm, rampa 0→1 încercăm al doilea, lățimea clonată mai târziu) + bugetele probei 4 → 8 la timp egal. Urmează tema E.
 - 2026-12-23 20:18 — sesiunea 4: tema E gata (straturi sărite încercăm, simboluri sărite mai târziu, ieșirea în trepte nu: ieșirea e doar 12 % din pas) + socoteala FLOP la forma lui Kronos. Urmează tema A.
 - 2026-12-23 21:21 — sesiunea 5: tema A gata (vecinii din RAM încercăm, șirurile nelimitate mai târziu, antrenat cu memorie mai târziu) + tablou de sufixe pe text românesc: cu text puțin tabelul știe aproape nimic (acord 7,9 %). Urmează tema R.
+- 2026-12-23 22:52 — sesiunea 6: tema R gata (textul repetat încercăm, lanțul de nopți încercăm al doilea, media punctelor mai târziu) + socoteala: o noapte = 1,07 treceri prin text, după 8 nopți una în plus valorează ~0,6. Urmează tema S.

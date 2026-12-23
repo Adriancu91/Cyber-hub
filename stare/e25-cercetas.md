@@ -1,28 +1,29 @@
 # Stare: e25-cercetas (studii pe internet pentru Programul ×10)
-**Actualizat:** 2026-12-23 21:21 (ora României) · sesiunea 5 (cloud, fără placă)
+**Actualizat:** 2026-12-23 22:52 (ora României) · sesiunea 6 (cloud, fără placă)
 
 ## Pasul
-- Temele 1 (**V**), 2 (**M**), 3 (**Creșterea din mers**), 4 (**E**): GATA (sesiunile 1–4). Tema 5 (**A**, memorie în afara
-  modelului): **GATA** — 3 fișe + o măsurare mică pe procesor.
-- Temele 6–8: neîncepute. `CLASAMENT.md`: după tema 8.
+- Temele 1 (**V**), 2 (**M**), 3 (**Creșterea din mers**), 4 (**E**), 5 (**A**): GATA (sesiunile 1–5). Tema 6 (**R**, rețete pentru
+  modele mici cu text puțin): **GATA** — 3 fișe + o socoteală pe procesor.
+- Temele 7–8: neîncepute. `CLASAMENT.md`: după tema 8.
 
 ## Ce e predat și unde
-- `echipa-25/e25-cercetas/fise/A-vecini.md` — vecinii din RAM la ieșire (kNN-LM, 247 M): −5 % din pierdere; model pe 100 M +
-  magazie de 3 mld. mai bun decât același antrenat pe 3 mld.; nu atinge antrenarea, Kronos merge și fără: **ÎNCERCĂM**, primul la A.
-- `echipa-25/e25-cercetas/fise/A-siruri-nelimitate.md` — cel mai lung șir găsit, din tabloul de sufixe (Infini-gram, CC BY):
-  măsurat azi pe text românesc puțin = aproape nul (acord 7,9 %); doar cu textul mare: **MAI TÂRZIU** (poate servi și „Memoria
-  numărată” din aceeași structură — probabil, necercetat).
-- `echipa-25/e25-cercetas/fise/A-antrenat-cu-memorie.md` — Kronos învățat la antrenare să-și folosească memoria (TRIME): −1,8 %
-  local, −6,6 % cu magazie; schimbă pierderea din motor: **MAI TÂRZIU**, doar dacă vecinii trec.
-- `echipa-25/e25-cercetas/probe/memorie_ext.py` + `memorie_ext-rezultat.txt` — tablou de sufixe scris de noi, pe UD_Romanian-RRT
-  (adus de program, nu în hub) + SOCOTEALA RAM; predicția și ce a ieșit în `PREDICTIE.md` (P-A1). Se verifică cu
-  `python3 probe/memorie_ext.py <dosarul UD_Romanian-RRT>` (~15 s).
-- PREDARE → centru: proba propusă „vecini la 4 × 256: fără magazie / magazie A / magazie A + B (≥ 3 × A)”, pragul în fișă ((b) ≥ 3 %
-  mai bun în biți pe octet, peste 2 × zgomotul; λ = 0 = nota fără magazie); se poate rula pe mașina și textul lui e25-sim-a.
-- Surse: `echipa-25/e25-cercetas/PROVENIENTA.md` (3 lucrări deschise + textul probei + fișierele hub-ului citite).
+- `echipa-25/e25-cercetas/fise/R-repetare.md` — cât valorează textul repetat (Muennighoff 2023): o noapte K-C1 = 1,07 treceri prin
+  text; după 8 nopți pe același text, o noapte în plus valorează ~0,6 dintr-una pe text nou; cu text puțin, „mai mult text” bate
+  „mai mare”: **ÎNCERCĂM**, primul la R (fără placă, fără cod în motor).
+- `echipa-25/e25-cercetas/fise/R-lant-nopti.md` — nopțile continuă din punctul dinaintea răcirii, răcirea doar pe o ramură de 10 %
+  (+ forma 1-√; Hägele 2024): 90 % din noapte la vârf față de 70 %, fără reîncălzire: **ÎNCERCĂM**, al doilea (1-√ singură = în zgomot).
+- `echipa-25/e25-cercetas/fise/R-media-punctelor.md` — media ultimelor 5 puncte în RAM (LAWA): 1,83 GiB, ~32 ms pe punct; câștigul
+  se stinge când rata coboară la 0: **MAI TÂRZIU**, doar cu lanțul de nopți.
+- `echipa-25/e25-cercetas/probe/retete.py` + `retete-rezultat.txt` — SOCOTEALĂ (treceri, text echivalent, aria ratei, RAM-ul mediei);
+  predicția și ce a ieșit în `PREDICTIE.md` (P-R1, toate în predicție). Se verifică cu `python3 probe/retete.py [text_unic]` (< 1 s).
+- PREDARE → centru: probele mici propuse (pragurile în fișe): repetarea 1 / 4 / 16 treceri la același număr de simboluri și lanțul
+  de nopți A / B / C, ambele pe 4 × 256 pe procesor (mașina lui e25-sim-a); media punctelor doar pe puncte de palier, notate pe procesor.
+- Nu am reluat (deja încercate): Muon (închis S31, S99, S100), lot × rată (C-171), β₂ 0,95 și scăderea 0,05 (S150), WSD 20 % față
+  de 25 % (L1), ferestre scurte întâi (L3), QK-norm (L5d), ideile TUF (#90–#93).
+- Surse: `echipa-25/e25-cercetas/PROVENIENTA.md` (3 lucrări deschise + fișierele hub-ului citite).
 
 ## Ce urmează
-- Sesiunea 6: tema **R** (rețete pentru modele mici antrenate de la zero cu text puțin).
+- Sesiunea 7: tema **S** (răspunsuri din șabloane și structură, la modele mici).
 
 ## Blocaje
-- Niciunul.
+- Niciunul. (De știut pentru fișa R-repetare: câte treceri cumulate are modelul de azi pe amestecul V1 — o cifră pe care o are Kronos.)
