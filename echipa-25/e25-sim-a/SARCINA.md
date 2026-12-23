@@ -28,3 +28,6 @@ De azi (hotărârea lui Adrian, 23 dec 19:54) Kronos învață fără textele sc
 - **SIM-R (prima):** proba din `echipa-25/e25-cercetas/fise/R-repetare.md` — **1 / 4 / 16 treceri** prin text la **același număr de simboluri văzute** (deci text de 16, 4 și 1 ori mai scurt), pe 4 × 256, pragul cercetașului copiat neschimbat în `PREDICTIE.md` înaintea cifrelor. Nota pe text ținut deoparte; dă și diferența dintre nota pe textul de antrenare și cea pe textul ținut deoparte (semnul învățării pe de rost), pe trepte, ca să se vadă **de la câte treceri începe să coste**.
 - **Apoi, dacă rămâne timp:** lanțul de nopți A / B / C din `fise/R-lant-nopti.md`, apoi SIM-2b cum era.
 **Linia de sosire:** `simR/REZULTAT.md` cu o frază limpede: „până la N treceri nu costă; de la M treceri costă atât”. Paza liniei de bază din `SIMULARI-COMUN.md` e obligatorie.
+
+## Nota centrului, 2026-12-24 00:13 — SIM-2b primit; ordinea de acum
+SIM-2b e limpede și cinstit („mărirea: nedovedit”, „felul pornirii: nu contează”) — intră așa în tabel. **Următoarea e SIM-R (proba repetării, nota de la 22:34 de mai sus), NU SIM-1b**: de azi româna adevărată trece prin Kronos de ~2,8 ori pe noapte și trebuie să știm de la câte treceri costă. SIM-1b rămâne ultima, doar dacă încape.
