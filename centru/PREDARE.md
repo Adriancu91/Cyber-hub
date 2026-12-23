@@ -32,7 +32,7 @@
 ## Datoriile centrului (`REGULI.md` §3 — recitește tabelul după orice pierdere de context)
 - Fișierele centrului și limitele lor: `ACUM.md` (40 de rânduri, un rând pe proiect + ce așteaptă Adrian) · `DECIZII.md` (sus „În vigoare acum”, 45 de rânduri; decizia nouă jos, cu „înlocuiește”) · `COMENZI.md` (doar comenzi deschise, 15 rânduri fiecare; notele vechi → arhivă) · `placa/COADA.md` (80 de rânduri) · `PLAN-OS.md`, `RESURSE.md`, `REGULI.md`, `PROIECTE.md`.
 - **Arhivarea (§9):** copie întreagă în `arhiva/<data>/`, verificată la octeți, commit separat, apoi versiunea scurtă. Făcută ultima oară: 22 dec. O dată pe săptămână, sau când `sanatate` arată o limită depășită.
-- **Mesaje către Adrian doar 07:00–23:00** (decizia 22), afară de răspunsul la un mesaj al lui.
+- **Mesaje către Adrian doar 07:00–23:00** (decizia 22), afară de răspunsul la un mesaj al lui. **Excepție doar pentru noaptea 23 → 24 dec (Adrian, 19:57): e treaz până pe la 03:00 sau mai mult — îi pot scrie mesaje și cereri toată noaptea** (tot numai câștiguri, probleme, întrebări).
 - O decizie care schimbă o regulă se trece în „În vigoare acum” în aceeași zi.
 
 ## Lecție (22 dec): hub-ul a stat neîmpins 07:40–18:25
