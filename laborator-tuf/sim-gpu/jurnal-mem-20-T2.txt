@@ -1,0 +1,11 @@
+2026-12-23 20:11:06 pornit: /home/adrian/laborator-sim/venv/bin/python -I antrenare.py --date date/wiki-prep --nume mem-20-T2 --brat T2 --marime 8x512 --seed 1 --pasi 600 (pid 846117; limite 70 W, 78 C, procesor 85 C, 4 fire)
+2026-12-23 20:11:12 PAUZA: bancul pe 6 locuri
+2026-12-23 20:11:12 pauza (0 min de lucru): placa 65 C, 12 W (medie 12 W), procesorul 69 C, bancul da, 6 locuri, 1 la coada, pauze 1
+2026-12-23 20:12:12 pauza (0 min de lucru): placa 63 C, 12 W (medie 12 W), procesorul 94 C, bancul da, 6 locuri, 1 la coada, pauze 1
+2026-12-23 20:13:13 pauza (0 min de lucru): placa 59 C, 12 W (medie 12 W), procesorul 70 C, bancul da, 6 locuri, 1 la coada, pauze 1
+2026-12-23 20:14:14 pauza (0 min de lucru): placa 60 C, 12 W (medie 12 W), procesorul 93 C, bancul da, 6 locuri, 1 la coada, pauze 1
+2026-12-23 20:15:14 pauza (0 min de lucru): placa 60 C, 12 W (medie 12 W), procesorul 95 C, bancul da, 4 locuri, 1 la coada, pauze 1
+2026-12-23 20:15:24 RELUAT dupa 253 s (bancul pe 6 locuri)
+2026-12-23 20:15:34 PAUZA: procesorul 96 C (limita 92)
+2026-12-23 20:15:55 RELUAT dupa 20 s (procesorul 96 C (limita 92))
+2026-12-23 20:16:05 ALARMA: laptopul e pe baterie; simularea oprita
