@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 18:47 · următorul pas: capitolul 3 (fișiere vechi sau peste limite)
+ocupat · început 2026-12-23 19:41 · sarcina: capitolul 3 (fișiere vechi / peste limite), apoi 4–5 dacă e timp · estimat gata: 20:40
