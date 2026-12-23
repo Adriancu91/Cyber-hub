@@ -272,6 +272,18 @@ fn builtin_exec(vm: &mut Vm, r: ObjId, s: &JsStr) -> Res<Value> {
     }
     let len = s.len() as f64;
     let caps = loop {
+        // (Places where the expression cannot begin are passed over: they would fail all the same.)
+        if prog.first == 1 && last > 0.0 {
+            last = len + 1.0;
+        } else if prog.first == 2 && !sticky {
+            let u = s.units();
+            while last < len && u[last as usize] != prog.lit {
+                last = advance(u, last, full_unicode);
+            }
+            if last >= len {
+                last = len + 1.0;
+            }
+        }
         if last > len {
             if global || sticky {
                 vm.put(&Value::Obj(r), vm.keys.last_index.clone(), Value::Num(0.0), true)?;

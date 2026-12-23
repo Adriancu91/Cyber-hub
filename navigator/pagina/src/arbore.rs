@@ -482,7 +482,7 @@ impl Arbore {
         Some(p.unbent.unwrap_or((r.w, r.h)))
     }
     fn used(&mut self, el: Node, property: &str) -> Option<String> {
-        if !matches!(property, "width" | "height" | "margin-top" | "margin-right" | "margin-bottom" | "margin-left") && !property.starts_with("border-") && !property.starts_with("padding-") && !matches!(property, "overflow-x" | "overflow-y" | "overflow") {
+        if !matches!(property, "width" | "height" | "margin-top" | "margin-right" | "margin-bottom" | "margin-left") && !matches!(property, "border-top-width" | "border-right-width" | "border-bottom-width" | "border-left-width" | "padding-top" | "padding-right" | "padding-bottom" | "padding-left" | "overflow-x" | "overflow-y" | "overflow") {
             return None;
         }
         // (`auto` margins: what they came to.)

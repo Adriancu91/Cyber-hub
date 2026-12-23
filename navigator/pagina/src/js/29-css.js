@@ -148,6 +148,8 @@ function defineGrammar() {
   says('animation-timeline', 'auto none ident fn #');
   says('baseline-shift', 'baseline sub super top center bottom len pct');
   says('baseline-source', 'auto first last');
+  // (CSS Gaps 1: how far a rule stops before its ends and its crossings.)
+  says('column-rule-inset-cap-start column-rule-inset-cap-end column-rule-inset-junction-start column-rule-inset-junction-end row-rule-inset-cap-start row-rule-inset-cap-end row-rule-inset-junction-start row-rule-inset-junction-end', 'len pct');
   says('border-image-outset mask-border-outset', 'len+ num+ {1,4}');
   says('border-image-slice mask-border-slice', 'num+ pct+ fill {1,5}');
   says('border-image-width mask-border-width', 'auto len+ pct+ num+ {1,4}');
@@ -1116,7 +1118,7 @@ function layered(name, parts, order, none) {
 function defineShorthands() {
   for (const x of ('background-image:none background-position-x:0% background-position-y:0% background-size:auto background-repeat:repeat background-attachment:scroll background-origin:padding-box background-clip:border-box background-color:transparent ' +
     'border-image-source:none border-image-slice:100% border-image-width:1 border-image-outset:0 border-image-repeat:stretch mask-border-source:none mask-border-slice:0 mask-border-width:auto mask-border-outset:0 mask-border-repeat:stretch mask-border-mode:alpha outline-width:medium outline-style:none outline-color:auto list-style-position:outside list-style-image:none list-style-type:disc ' +
-    'column-rule-width:medium column-rule-style:none column-rule-color:currentcolor flex-direction:row flex-wrap:nowrap text-decoration-line:none text-decoration-thickness:auto text-decoration-style:solid text-decoration-color:currentcolor ' +
+    'column-rule-width:medium column-rule-style:none column-rule-color:currentcolor column-rule-inset-cap-start:0px column-rule-inset-cap-end:0px row-rule-inset-cap-start:0px row-rule-inset-cap-end:0px column-rule-inset-junction-start:0% column-rule-inset-junction-end:0% row-rule-inset-junction-start:0% row-rule-inset-junction-end:0% flex-direction:row flex-wrap:nowrap text-decoration-line:none text-decoration-thickness:auto text-decoration-style:solid text-decoration-color:currentcolor ' +
     'text-emphasis-style:none text-emphasis-color:currentcolor column-width:auto column-count:auto font-style:normal font-variant-ligatures:normal font-variant-caps:normal font-variant-alternates:normal font-variant-numeric:normal ' +
     'font-variant-east-asian:normal font-variant-position:normal font-variant-emoji:normal font-weight:normal font-stretch:normal line-height:normal font-size-adjust:none font-kerning:auto font-optical-sizing:auto font-feature-settings:normal font-language-override:normal ' +
     'font-variation-settings:normal transition-property:all transition-duration:0s transition-timing-function:ease transition-delay:0s transition-behavior:normal animation-duration:auto animation-timing-function:ease animation-delay:0s animation-iteration-count:1 ' +
