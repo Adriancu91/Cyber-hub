@@ -103,11 +103,92 @@ Ce a rămas e comanda USB de 4 KiB: ~96 000 de scrieri × ~10 ms. Cu scrieri de 
 - **Reparația:** o încuietoare pe controler; în așteptare, după primele ~100 µs, `yield_now` / somn scurt.
 - **Proba în QEMU:** stick cu limită de comenzi (ca la Z1-1) + tastatura QEMU: întârzierea tastelor cât merge copia.
 
-## Primele 10 (provizoriu: doar zona 1 parcursă)
-1. Z1-1 — scrieri de 4 KiB pe comandă (lent; cauza principală rămasă).
-2. Z1-2 — așteptarea greșită după P6-592 (lent; copia mare tot ~17 min).
-3. Z1-5 — citirea mare probată, dar oprită (lent).
-4. Z1-3 — 6 scrieri mici la fiecare bucată (lent).
-5. Z1-4 — căutarea căii la fiecare bucată (lent).
-6. Z1-7 — așteptarea USB care învârte procesorul și ține toate controlerele (mărunt).
-7. Z1-6 — locul liber / prima căutare de clustere (mărunt).
+## Zona 2 — `actualizeaza` și coada din hub — parcursă 23 dec 2026
+
+Citit: `kernel/src/shell/coada.rs` (tot), `ciclu.rs` (`begin`, `resume`, `decide`, `report`), `user/src/bin/actualizeaza.rs`
+(`main`, `run`, `repair`, mutarea fișierelor; **fără** partea de semnături și chei), `gh-ia.rs` (`--hub-ia`, coduri 404),
+`kernel/src/versiune.rs`, `boot/limine/limine.conf`; în hub `placa/coada-os.md` și `placa/coada-os-stare.md`.
+
+### Z2-1 · Versiunea cerută e întrebată pe GitHub înainte să se vadă că e deja pe stick; o lipsă sau o pană de rețea = eșec de ciclu
+- **Unde:** `user/src/bin/actualizeaza.rs:555` (`run`: întâi `releases/tags/<tag>`, abia la `:653` comparația cu
+  `VERSIUNE` de pe stick; fără nicio reluare la o eroare de rețea) → `kernel/src/shell/ciclu.rs:1481-1486` (`begin`:
+  cod ≠ 0 → „CICLU OPRIT la actualizare”) → `coada.rs:287` (`end_of`: ESUAT) → `coada.rs:242-253` (`failures_in_a_row`:
+  e numărat ca eșec, nu ca „rand gresit”).
+- **Ce se întâmplă:** candidatul de pe stick, cu care OS-ul chiar rulează, e scos de pe GitHub (Q-19, 23 dec 13:18) sau
+  GitHub nu răspunde o dată → rândul e ESUAT fără să fi rulat nimic; două astfel de rânduri la rând opresc toată coada
+  („2 esecuri la rand”) până la Adrian. Partea de ștergere a fost păzită de laborator (P6-TUF-120), dar OS-ul pică la fel
+  la orice altă lipsă (o versiune ștearsă de mână, o pană de rețea, limita de cereri 403).
+- **Gravitate:** blocaj. **Sigur** (urmărit de două ori; se potrivește cu rândul Q-19 din `coada-os-stare.md`).
+- **Reparația:** (a) înainte de GitHub: dacă rândul cere versiunea pe care o arată deja stick-ul (eticheta ținută minte
+  de `actualizeaza` la ultima punere reușită, lângă `VERSIUNE`), testul pornește fără descărcare; (b) 2–3 reluări cu
+  pauză la erorile de rețea; (c) un ESUAT „la actualizare, nimic rulat” numărat ca rând neajuns, nu ca eșec de ciclu.
+- **Proba în QEMU:** scenariul cozii cu serverul de proba (cel din `update` / `ghpush`) care dă 404 la
+  `releases/tags/<tag>` pentru versiunea deja pe imagine: rândul trebuie să ruleze; cu două 404 la rând coada nu se oprește.
+
+### Z2-2 · Dacă fișierul de stare din hub dispare sau e scurtat, rândurile vechi din coadă pornesc din nou
+- **Unde:** `kernel/src/shell/coada.rs:554` (`round`: starea lipsă = text gol) și `:391` (`append_state`: starea
+  lipsă = fișier nou, doar antetul + rândul de acum, trimis peste cel din hub); `coada.rs:265-270` (`next`: un rând fără
+  capăt în stare e „de pornit”). `gh-ia --hub-ia` dă codul 4 la orice 404 (`user/src/bin/gh-ia.rs:108-112`).
+- **Ce se întâmplă:** starea are capetele Q-9…Q-19, iar `coada-os.md` păstrează rândurile Q-9…Q-19. Dacă starea e mutată,
+  redenumită, arhivată sau scurtată (curățenia unui fișier lung, `REGULI.md` §9) cât coada păstrează rândurile vechi →
+  la runda următoare OS-ul ia Q-9, apoi Q-10 (`cand-787a`, o listă de antrenare de ore): pune pe stick un candidat vechi și
+  rulează din nou pe placă; iar `append_state` rescrie starea din hub doar cu rândul nou.
+- **Gravitate:** blocaj (ore de placă pe o versiune veche; posibil și rezultate amestecate). **Sigur** pentru drum;
+  declanșarea e **probabilă** (ține de o mișcare a centrului).
+- **Reparația:** OS-ul ține pe stick lista capetelor lui (`Q-<nr>` + capăt), le adună cu cele din hub (oricare spune
+  „terminat” = terminat) și nu rescrie niciodată starea din hub de la zero când are o copie locală; la starea lipsă cu
+  capete locale: „coada: OPRITA (starea din hub a dispărut)” în loc de pornire.
+- **Proba în QEMU:** testul de sine al cozii cu starea golită după GATA: `next` trebuie să dea `Empty` din copia locală;
+  scenariul cozii cu serverul de probă care dă 404 la `coada-os-stare.md` după ce a primit capete: niciun rând repornit.
+
+### Z2-3 · Pe stick există o clipă în care `boot/kernel` (sau `BOOTX64.EFI`, `limine.conf`) lipsește
+- **Unde:** `user/src/bin/actualizeaza.rs:755-771` (pentru fiecare fișier: vechiul → `.vechi`, apoi `.nou` → numele lui;
+  între cele două redenumiri numele nu există); `boot/limine/limine.conf` are o singură intrare, `boot():/boot/kernel`,
+  `timeout: 0` (fără intrare spre `boot/vechi/`).
+- **Ce se întâmplă:** o pană de curent sau o repornire forțată exact între cele două redenumiri ale aceluiași fișier
+  (câteva comenzi USB, zeci de ms, de 5 ori la o actualizare) → la pornire Limine nu găsește nucleul / configurația /
+  nu există deloc încărcătorul → OS-ul nu mai pornește, deci nici `repair` și nici revenirea nu rulează; placa rămâne în
+  Windows până repară cineva de mână.
+- **Gravitate:** blocaj (rar). **Sigur** pentru fereastră; **probabil** pentru ce face Limine fără fișier.
+- **Reparația:** o operație de „înlocuire” în FAT32: intrarea din dosar a numelui vechi primește dintr-o singură scriere de
+  sector primul cluster și mărimea fișierului `.nou`, apoi se șterge intrarea `.nou` și se eliberează lanțul vechi (numele
+  există tot timpul); sau, pe stick, o a doua intrare Limine spre `boot/vechi/`.
+- **Proba în QEMU:** `actualizeaza` pe imaginea de stick cu oprirea forțată a mașinii (ca P6-512, „scrierile nu se mai
+  întorc”) după prima redenumire a lui `boot/kernel`; imaginea trebuie să pornească din nou.
+
+### Z2-4 · Un rând de test pornește pe versiunea care rulează, chiar dacă pe stick e alta
+- **Unde:** `kernel/src/shell/ciclu.rs:1495` (repornirea în versiunea de pe stick se cere doar pentru rândul `actualizare`
+  sau când stick-ul e „în încercare”); `kernel/src/versiune.rs:33-37` (`restart_needed`).
+- **Ce se întâmplă:** stick-ul are deja versiunea cerută (pusă de mână, sau confirmată), dar OS-ul pornit e alta (de pe
+  discul propriu, sau din `boot/vechi/`) → `actualizeaza` spune „deja aceasta versiune”, testul rulează imediat pe
+  nucleul vechi, iar rezultatul intră în hub sub numele versiunii cerute (cum au fost Q-9 / Q-10 pe os-786, nota din
+  `placa/coada-os.md`). P6-569 doar scrie în stare ce OS a citit rândul.
+- **Gravitate:** mărunt (rezultat pus pe altă versiune). **Probabil** (depinde de ce citește `record_at_boot` la pornirea
+  de pe discul propriu).
+- **Reparația:** pentru orice rând, nu doar `actualizare`: dacă `restart_needed()` spune altă versiune, repornire în cea de
+  pe stick (cu cheia `coada-reporneste`), altfel ASTEAPTA.
+- **Proba în QEMU:** imagine de stick cu `VERSIUNE` schimbat față de cel de la pornire și un rând `uptime`: rândul nu trebuie
+  să ruleze pe loc.
+
+### Z2-5 · Un rând nou cu un număr deja folosit e sărit fără niciun semn
+- **Unde:** `kernel/src/shell/coada.rs:265-273` (`next`: un `Q-<nr>` care are capăt în stare e sărit; capetele nu țin data).
+- **Ce se întâmplă:** centrul curăță rândurile vechi din `coada-os.md` și refolosește un număr (de exemplu un nou Q-5) →
+  starea are deja „Q-5 · GATA” din altă zi → rândul nu rulează niciodată și coada spune „nimic de făcut”.
+- **Gravitate:** mărunt. **Sigur.**
+- **Reparația:** OS-ul scrie în stare, o dată, „Q-<nr> sărit: are capăt de la <ora>” când un rând cu capăt are alt text
+  decât cel cu care a pornit (textul rândului ținut lângă capăt, prescurtat).
+- **Proba în QEMU:** testul de sine al cozii: rând schimbat sub un număr cu GATA → `next` dă o notă, nu `Empty` mut.
+
+## Primele 10 (provizoriu: zonele 1 și 2 parcurse din 6)
+1. Z2-1 — versiunea lipsă de pe GitHub / o pană de rețea = eșec de ciclu, două opresc coada (blocaj, sigur, văzut la Q-19).
+2. Z2-2 — starea din hub dispărută sau scurtată = rândurile vechi pornesc din nou (blocaj, sigur ca drum).
+3. Z2-3 — clipa în care nucleul / încărcătorul lipsește de pe stick la actualizare (blocaj rar).
+4. Z1-1 — scrieri de 4 KiB pe comandă: cauza principală rămasă a încetinelii pe stick (lent).
+5. Z1-2 — după P6-592 copia mare tot ~17 min, nu câteva minute (lent; așteptare greșită).
+6. Z1-5 — citirea mare probată pe placă, dar tot oprită (lent).
+7. Z1-3 — 6 scrieri mici la fiecare bucată scrisă (lent).
+8. Z2-4 — test rulat pe altă versiune decât cea cerută (mărunt).
+9. Z1-4 — căutarea căii la fiecare bucată (lent, mic).
+10. Z1-7 — așteptarea USB care învârte procesorul și ține toate controlerele (mărunt).
+
+În afara listei: Z1-6, Z2-5 (mărunte).
