@@ -1,6 +1,6 @@
 # Fișa centrului (predare) — o pagină, citită PRIMA după orice pierdere de context
 
-**Actualizat:** 2026-12-23 05:00· de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
+**Actualizat:** 2026-12-23 05:33· de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 **După pierderea contextului sau pe Opus: citește `centru/JUDECATA.md` (cum hotărăști) și rulează `centru/unelte/stare` (face și `control`). Lucrurile grele se strâng în `centru/PENTRU_FABLE.md`.**
 
@@ -25,7 +25,8 @@
 
 - **23 dec 00:23–00:40:** DA la repornirea releului cu etapa 2 a Dispecerului (Laboratorul o face; apoi Adrian leagă conectorul de comenzi). Cele 7 cereri „aștept da”: răspunse (în `DECIZII.md`); `D:\hub\permite-punte-lista` pusă pe stick de centru (00:38). Centrul poate porni pe loc sesiunile din cloud (`SABLOANE.md`). **Pentru vizita la workstation:** BIOS (pornirea + după pană), ceasul de pază, tokenul git făcut de Adrian (centrul îi dă pașii), apoi „Windows o dată și înapoi”. Arhiva: un SSD de 2 TB, mai târziu (Adrian).
 
-- **K-C1, 23 dec 05:00:** OS-ul a confirmat (DA pe `cand-801d`); **stick-ul = `cand-801d` (cmp OK)**; coada are Q-17 (antrenarea) + Q-18 (nota). Lipsește doar `bucata_00027.bin` lângă pachet (`D:\antrenare\pachete\S218_kc1_t304\`): e legătură tare, puntea refuză s-o citească → am cerut executantului Kronos o copie obișnuită în `C:\Kronos\cyber-test\pentru-centru\` (supraveghetorul pornit pe loc 04:52). Când apare: stage + commit pe stick (17,8 MB, sha `6ff1b2c7…`), `D:\auto\teste.txt` = `ceas 10` / `paznic` / `ramai`, `porneste-test.txt`. **NU lista `C:\Kronos\cyber-test` și `D:\auto` (sute de fișiere, umplu contextul): cere doar fișierul anume.**
+- **K-C1 PORNITĂ 23 dec 05:32** (`porneste-test.txt`; Q-17 + Q-18 pe `cand-801d`). De urmărit `placa/coada-os-stare.md`: PORNIT ~05:45, GATA ~10:45, nota ~12:45; apoi modelul în `C:\Kronos\cyber-test\kgr-din-os\`, Kronos notează EC-1 în Windows; `teste.txt` înapoi pe `paznic`. Dispecerul (comenzi) e legat (05:14): `trimite` / `trezeste` / `posta`.
+- (istoric) **K-C1, 23 dec 05:00:** OS-ul a confirmat (DA pe `cand-801d`); **stick-ul = `cand-801d` (cmp OK)**; coada are Q-17 (antrenarea) + Q-18 (nota). Lipsește doar `bucata_00027.bin` lângă pachet (`D:\antrenare\pachete\S218_kc1_t304\`): e legătură tare, puntea refuză s-o citească → am cerut executantului Kronos o copie obișnuită în `C:\Kronos\cyber-test\pentru-centru\` (supraveghetorul pornit pe loc 04:52). Când apare: stage + commit pe stick (17,8 MB, sha `6ff1b2c7…`), `D:\auto\teste.txt` = `ceas 10` / `paznic` / `ramai`, `porneste-test.txt`. **NU lista `C:\Kronos\cyber-test` și `D:\auto` (sute de fișiere, umplu contextul): cere doar fișierul anume.**
 - **Ideea lui Adrian „Data Pool” (23 dec):** prima simulare în `studiu/2026-12-23_data-pool/` (învățarea în graf trece, fluxul singur nu); l-am întrebat dacă o trec ca experiment la Kronos — fără răspuns încă.
 
 ## Așteaptă de la Adrian
