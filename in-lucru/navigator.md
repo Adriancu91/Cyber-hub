@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 10:45 · următorul pas: N3b, B6 — `!important` peste animații și ce mai cer `css/css-animations` / `css/css-transitions` (dialogul care se închide cu `overlay`), apoi locul indicatorului în pagina așezată din nou
+ocupat · început 2026-12-23 12:25 · sarcina: N3b, B6 părțile 164+ (`!important` peste animații, ce mai cer `css/css-animations` / `css/css-transitions`) · estimat gata: 15:00
