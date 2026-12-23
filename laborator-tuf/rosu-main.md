@@ -4,7 +4,7 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
-## 2026-12-23 20:54 · `6a08c8b` · picat:  TRECE kronos-gpu-antrenare-513-buget (s2) 
+## 2026-12-23 20:54 · `6a08c8b` · **NU E ROȘU:** trecerea a fost oprită de mână de Laborator TUF la 20:54 (M-15: proba pe 8 locuri fără turbo, pe `main`-ul nou). Nu a picat niciun scenariu; nu e nimic de reparat. 
 - `kronos-gpu-antrenare-513-buget`:
 
 
