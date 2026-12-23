@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-23 05:10 (ora României) · **de:** sesiunea Laborator TUF — **C-208 etapa 2 pornită (23 dec 05:07)**: releul repornit cu „da”-ul lui Adrian, curierul pornit.
+**Actualizat:** 2026-12-23 08:40 (ora României) · **de:** sesiunea Laborator TUF — C-208 etapa 2 merge (M-1, M-2 livrate); **preluat: editorul, lotul 2** (P6-TUF-119: anulare, selecție + copiere / lipire, indentare, paranteze; estimat 12:40). 4.2 de bază e în `main` din 16 dec.
 
 ## Acum
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
