@@ -33,9 +33,8 @@ EC-1 N1 ≤ martor + 0,02). Întâi martorul = modelul de azi. Nimic pentru plac
 ## De ce are nevoie de la ceilalți
 - **Kronos:** scurgerile pe W2 întreg (workstation), martorul, pragurile fixate în pre-înregistrare (CTX-1 și RAT-1).
 
-## Blocaje / nevoie de Adrian
+## Blocaje / nevoie de Adrian (de la Adrian: nimic acum)
 - Întrebare pentru centru (nouă): avem voie să folosim subiectele și baremele oficiale de Evaluare Națională / Bacalaureat (PDF-urile
   Ministerului, fără model)? Statutul lor de licență nu e clar, deci nu le-am folosit; ar fi singura sursă românească de probleme rezolvate.
 - Întrebare pentru centru (din sesiunea 1): textul generat de alte modele deja aflat în W2 (TinyStories, fabule_ro, cod_instruct).
 - Pentru centru: 7 fișiere `.pyc` intrate din greșeală în `b89f53d` (`examene/context/program/__pycache__/`); nu le șterg fără „da”.
-- Nimic de la Adrian acum.
