@@ -27,4 +27,5 @@ T2: −12…−18 % la 2 × 128, −4…−8 % la 6 × 384; T1 (același text): 
 Un singur fișier: tabelul cu cifrele pe mărimi și brațe, zgomotul, verdictul pe P1 / P2, costurile și ce n-a mers. Centrul îl pune aici, sub „Ce a ieșit”.
 
 ## Ce a ieșit
+- **Parțial, 23 dec 16:26 (din proiectul de studii, adus de Adrian ca imagine): mărimea 2 × 128, 4.000 de pași, zgomot B0 0,2 %.** T2 (tabel din A + B): **−36 %** față de B0; rulat fără tabel: **−8 %**. T1 (tabel doar din A): **−30 %**; fără tabel: −8 %. Față de ce credea centrul dinainte (T2 −12…−18 %; câștigul aproape tot din textul în plus): **mai bine decât prezis, și centrul s-a înșelat la sursă** — la modelul mic, cea mai mare parte vine din mecanism (T1), iar textul în plus adaugă ~6 puncte. Nu e încă verdictul: se judecă la 6 × 384 (așteptat ~22:00).
 (se completează după rulare)
