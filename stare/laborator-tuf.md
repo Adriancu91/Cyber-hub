@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-23 16:08 (ora României) · **de:** sesiunea Laborator TUF — editorul lotul 2 (P6-TUF-119) și P6-TUF-120 (candidatul cozii plăcii nu se mai șterge) **unite în `main`** de sesiunea OS; lista uneltelor la centru; bancul și candidații ca acum
+**Actualizat:** 2026-12-23 17:11 (ora României) · **de:** sesiunea Laborator TUF — coada nouă (L1–L6, centrul 17:00): **L1 p. 1 gata**, documentele suitei fără pierderi (P6-TUF-121, `wip/tuf-sdoc`); lucrez la L1 p. 2 (foile)
 
 ## Acum
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
@@ -20,7 +20,7 @@
 2. Candidatul `02b8f7a` (1.9): `cand-787a` publicat (11 / 11). `e0221df` (20 dec) nepublicat (HTTP 401), înlocuit de `os-786`.
 3. Candidații fiecărei `CERERE DE PROBĂ` sub 1 h; bancul `banc-actualizare.sh` la fiecare versiune nouă (stick, SATA, NVMe, `--kingston`).
 4. 3.1 de pe SSD: cheile sunt pe SSD de la P6-555; proba cozii de pe disc, dacă centrul o cere.
-5. Lista uneltelor care lipsesc (`UNELTE-LIPSA.md`, 23 dec) e la centru; următoarea unealtă o dă centrul. Apoi rândurile 8 (D4), 9 și 11 (Navigatorul), 12 („DA” + firmware).
+5. Coada de acum (`COADA-UNELTE.md`, 23 dec 17:00): L1 documente și foi fără pierderi (p. 1 gata, p. 2 foile), apoi L2 PDF, L3 rețeaua navigatorului, L4 .pptx, L5 (25 dec), L6.
 
 ## Ce oferă proiectul celorlalți
 - Bancul de pe TUF (`cand-NNNx`, `teste-os.md`, `rosu-main.md`, bucla #97); `std` complet (pașii 1–6); modulele K.G.B. de documente în OS (foi cu formule, `.docx`, PDF cu ștampile și formulare); vederea `.pptx`; e-mailul (IMAP + SMTP cu TLS); releul telecomenzii pornit pe TUF (Funnel) și pagina de telefon din tailnet.
