@@ -1,5 +1,5 @@
 # Stare: e25-cercetas (studii pe internet pentru Programul ×10)
-**Actualizat:** 2026-12-23 19:50 (ora României) · sesiunea 3 (cloud, fără placă)
+**Actualizat:** 2026-12-23 19:22 (ora României) · sesiunea 3 (cloud, fără placă)
 
 ## Pasul
 - Tema 1 (**V**) și tema 2 (**M**): GATA (sesiunile 1–2). Tema 3 (**Creșterea din mers**): **GATA** — 3 fișe + socoteala bugetelor.

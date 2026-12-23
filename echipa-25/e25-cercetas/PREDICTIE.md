@@ -46,7 +46,7 @@ dă C-205 (nu scad cu ideile), deci cifrele sunt mai degrabă prudente.
 - 26 × 768 (197 M, ținta M-1): încape cu (a) +720 MiB, (c) +573, (b) +2 408 — **fără nimic mutat în RAM** la (a) și (b).
 - 6 × 4, zonele de azi (azi 12): (a) **15** (14–16 ✓); (b) **23** (prezis 18–22 ✗, puțin peste); (b) + (c) 26.
 
-## P-C1 · Bugetele la timp egal pentru probele temei „Creșterea din mers” — 2026-12-23 19:40 (scrisă ÎNAINTE de rulare)
+## P-C1 · Bugetele la timp egal pentru probele temei „Creșterea din mers” — 2026-12-23 19:17 (scrisă ÎNAINTE de rulare)
 **Ce rulez:** `probe/crestere.py`, o SOCOTEALĂ pe procesor (nu antrenare). Din vitezele măsurate de e25-sim-a
 (`echipa-25/e25-sim-a/rezultate/viteza.json`: 4 straturi ~0,243 s/pas, 6 straturi ~0,339 s/pas) presupun costul pe pas liniar
 în numărul de straturi și scot: câți pași are fiecare braț al probelor propuse (mărire 4 → 8 × 256) la același timp T = 3.000 de
@@ -56,7 +56,7 @@ mărimi intră azi pe placă după `probe/memoria-rezultat.txt` (12 → 24 cu g 
 mărit la 10 % are cu ~5–10 % mai puțini pași mari decât cel de la zero; 12 → 24 încape azi fără nicio idee din tema M (la limită),
 12 → 48 doar cu (b) + (c).
 
-### Ce a ieșit (2026-12-23 19:42, `probe/crestere-rezultat.txt`; SOCOTEALĂ, nu măsurare)
+### Ce a ieșit (2026-12-23 19:18, `probe/crestere-rezultat.txt`; SOCOTEALĂ, nu măsurare)
 - Un pas de 8 straturi = **1,79** pași de 4 (prezis 1,7–1,9 ✓); L8 are **1.675** de pași (prezis 1.600–1.750 ✓).
 - Mărit la 10 % din T: 1.507 pași mari, **10,0 %** mai puțini decât L8 (prezis 5–10 %, la margine). De notat cinstit: cifra e
   chiar fracția aleasă (costul modelului mic = f × T), deci n-a fost o predicție adevărată.
