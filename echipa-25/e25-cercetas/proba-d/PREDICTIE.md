@@ -30,3 +30,15 @@ să fie mare (≥ 80 %) la (a) — altfel modelul n-a ținut minte nici ce a vă
 - verdictul la prag: **TRECE**, cu încredere ~65 %. Cel mai probabil eșec: (a) iese deja mare (> 40 %) datorită numelui întreg
   și a celor 5 formulări împărțite între oameni, deci (b) nu mai poate face de 2 ori.
 - pe atribute: orașul firmei cel mai ușor la toate brațele (ține de firmă); data nașterii cea mai grea (trei bucăți).
+
+## Adaos 2026-12-24 02:10 — runda a doua, bugetul mai lung (scris ÎNAINTEA cifrelor ei; pragul NU se schimbă)
+**De ce:** după (a1) și (b1) la bugetul întâi (2.400 + 400 de pași): paza trece la (a) (memoria biografiilor 86 %, nota pe
+jumătatea văzută 81 %, pierderea scade lin), dar la (b) **memoria e doar 22 %**: cu aceleași simboluri, cele 5 formulări n-au
+apucat să fie ținute minte, deci (b1) nu spune nimic despre extragere. Ca la regula centrului despre încrucișarea târzie,
+lungesc bugetul dinainte și nu judec runda întâi drept verdict al ideii (o păstrez și o raportez separat, cu verdictul ei la prag).
+**Runda a doua:** (a) și (b), semințele 1 și 2, **7.200 + 400 de pași** (de 3 ori pregătirea; programul ratei întins pe 7.200),
+tăiați în bucăți de 2.400 de pași (~13–15 minute), cu starea păstrată local între bucăți și memoria măsurată la capătul fiecărei
+bucăți (fișier mic în `rezultate/`). Paza: memoria la (b) ≥ 80 % la capăt; dacă nu, verdictul se scrie „nedovedit: (b) n-a
+stocat faptele nici la bugetul lung”, nu „nu merge”. (c) rămâne doar în runda întâi (o sămânță), informativ.
+**Ce cred că iese în runda a doua:** memoria (b) 60–85 %; nota nevăzută (a) 3–8 % (mai mult antrenament nu ajută extragerea),
+(b) 10–40 %; verdict TRECE cu încredere ~50 %.
