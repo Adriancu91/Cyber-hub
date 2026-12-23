@@ -23,6 +23,8 @@ ap.add_argument("--qa", type=float, default=0.10)
 ap.add_argument("--scos", type=float, default=0.30)
 ap.add_argument("--date", default="/home/claude/simb-date")
 ap.add_argument("--iesire", default="../rezultate/sim3")
+ap.add_argument("--nume", default="", help="(SIM-3b) numele brațului în fișierul de ieșire, ex. L1b")
+ap.add_argument("--note_drum", default="", help="(SIM-3b) pașii la care se notează răspunsul pe drum, ex. 500,1000")
 ap.add_argument("--doar_perechi", action="store_true", help="arată câteva perechi și numărul lor, apoi iese")
 a = ap.parse_args()
 
@@ -159,6 +161,11 @@ for p in range(a.pasi):
     if (p + 1) % 100 == 0:
         istoric.append({"pas": p + 1, "pierdere_antr": round(loss.item(), 4), "sec": round(time.time() - t1, 1)})
         print(istoric[-1], flush=True)
+    if a.note_drum and str(p + 1) in a.note_drum.split(","):
+        ts = time.time()
+        istoric.append({"pas": p + 1, "drum_bun": round(nota_raspuns("bun"), 4), "drum_fara": round(nota_raspuns("fara"), 4)})
+        print(istoric[-1], flush=True)
+        t1 += time.time() - ts          # timpul notelor de pe drum nu intră în timpul de antrenare
 t_antr = time.time() - t1
 rez = {"proba": "SIM-3", "brat": a.brat, "samanta": a.samanta, "pasi": a.pasi, "lot": a.lot, "fereastra": T,
        "model": "4x256, vocab 4096, cap legat", "lr": a.lr, "qa": a.qa, "scos": a.scos if a.brat == "L1" else None,
@@ -169,6 +176,6 @@ rez = {"proba": "SIM-3", "brat": a.brat, "samanta": a.samanta, "pasi": a.pasi, "
        "bpo_text_obisnuit": round(nota_text(), 4),
        "sec_antrenare": round(t_antr, 1), "istoric": istoric}
 os.makedirs(a.iesire, exist_ok=True)
-with open(os.path.join(a.iesire, "%s-s%d.json" % (a.brat, a.samanta)), "w") as f:
+with open(os.path.join(a.iesire, "%s-s%d.json" % (a.nume or a.brat, a.samanta)), "w") as f:
     json.dump(rez, f, ensure_ascii=False, indent=1)
 print(json.dumps({k: v for k, v in rez.items() if k != "istoric"}, ensure_ascii=False))

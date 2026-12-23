@@ -1,4 +1,4 @@
-# SIM-3b · „Citește pasajul” cu mai multe exemple și mai mulți pași — PREDICȚIE și PRAG (scrise 2026-12-23 20:08, înaintea oricărei rulări SIM-3b)
+# SIM-3b · „Citește pasajul” cu mai multe exemple și mai mulți pași — PREDICȚIE și PRAG (scrise 2026-12-23 ~20:00, înaintea oricărei rulări SIM-3b)
 
 SIMULARE pe procesor. Același cod, aceleași perechi (făcute de program, după tipar), aceleași 600 de perechi de probă din articole
 nevăzute și aceeași notă ca SIM-3 (`cod/sim3.py`, `sim3/REZULTAT.md`). Se schimbă doar două lucruri (cerute de centru):
