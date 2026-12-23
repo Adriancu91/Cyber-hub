@@ -93,6 +93,7 @@ Fiecare proiect are **o singură coadă**, în repo-ul lui: OS `docs/TASKS.md` (
 - Doar centrul pune versiunea pe stick și pornește proba, după `placa/GHID_OPUS.md`. Cheile de pe stick și butonul STOP sunt ale lui Adrian.
 
 ## 7. Ce cere „da” separat al lui Adrian
+- **„Da”-ul lui Adrian adus de centru (Adrian, 23 dec 2026, 17:38; scris de el și Laboratorului):** un „da” al lui trecut de centru în `DECIZII.md`, **cu vorbele și ora lui**, are aceeași valoare ca unul scris direct în sesiune, pentru: descărcări de date publice, simulări în limitele termice, schimbări la banc și la ordinea de lucru. **Tot doar de la Adrian, direct în sesiunea Laboratorului:** repornirea laptopului sau a releului, instalări în sistem, chei și parole, ștergeri, Wi-Fi sau firmware pe laptop. „Da”-ul propriu al centrului, fără Adrian, rămâne doar ordinea de lucru în hotărârile deja luate.
 Scrieri pe discurile workstation-ului (formatarea doar prin comanda semnată + cheia `hub/permite-disc`); orice lucru nou trimis la placă în afara pachetelor aprobate; BIOS-ul; pornirea unei antrenări lungi în OS; schimbarea pragurilor de siguranță; `kronos/`, examenul și paznicul; linie nouă de model, descărcări, instalări; scrieri pe placa laptopului (driver sau Wi-Fi); ștergeri de orice fel; chei, conturi, bani; orice risc juridic.
 Pentru acestea pregătești (cod oprit implicit, SIMULARE, QEMU), scrii „aștept da” la Blocaje și treci mai departe.
 
