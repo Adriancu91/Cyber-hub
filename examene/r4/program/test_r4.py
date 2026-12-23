@@ -239,9 +239,12 @@ class _Server:
         import http.server
         import threading
         rute_ = rute
+        self.cereri: list[str] = []
+        cereri_ = self.cereri
 
         class H(http.server.BaseHTTPRequestHandler):
             def do_GET(self):  # noqa: N802
+                cereri_.append(self.path)
                 r = rute_.get(self.path)
                 if r is None:
                     self.send_response(404)
@@ -454,6 +457,115 @@ class TestRobotsLipsa(unittest.TestCase):
                 self.assertEqual(r.returncode, 0, r.stderr)
                 man = json.loads((Path(d) / "MANIFEST_R4_SURSE.json").read_text(encoding="utf-8"))
                 self.assertEqual(man["robots"], "citit (23 caractere)")
+        finally:
+            s.opreste()
+
+
+class TestHarta(unittest.TestCase):
+    """Centrul, 24 dec 00:12: rularea de pe TUF a adus 0 fișiere; modul `--harta` culege doar adresele și textele
+    legăturilor (pornirea, paginile anilor, primul nivel), fără să descarce vreun fișier."""
+
+    HTML = {"Content-Type": "text/html; charset=utf-8"}
+
+    def test_base_href_si_meta_refresh(self):
+        html = ('<html><head><title> Subiecte  2025 </title><base href="/2025/Subiecte/">'
+                '<meta http-equiv="refresh" content="0; url=\'/2025/nou/\'"></head>'
+                '<a href="E_a_romana_2025_bar_01_LRO.pdf">Barem</a><a href="mailto:x@y">m</a></html>')
+        a = aduce.analiza(html, "https://subiecte.edu.ro/2025/")
+        self.assertEqual(a["base"], "/2025/Subiecte/")
+        self.assertEqual(a["titlu"], "Subiecte 2025")
+        self.assertEqual(a["refresh"], "/2025/nou/")
+        urls = {x["url"]: x for x in a["legaturi"]}
+        self.assertIn("https://subiecte.edu.ro/2025/Subiecte/E_a_romana_2025_bar_01_LRO.pdf", urls)  # după <base>
+        self.assertEqual(urls["https://subiecte.edu.ro/2025/Subiecte/E_a_romana_2025_bar_01_LRO.pdf"]["href"],
+                         "E_a_romana_2025_bar_01_LRO.pdf")
+        self.assertIn("https://subiecte.edu.ro/2025/nou/", urls)
+        self.assertFalse(any(u.startswith("mailto:") for u in urls))
+
+    def _rute(self):
+        h = self.HTML
+        return {
+            "/": (200, h, b'<title>Acasa</title><a href="/2025/">Anul 2025</a> <a href="/despre">Despre</a> '
+                          b'<a href="x.pdf">Un PDF</a> <a href="http://alta.example/2025/Bac.zip">Alt site</a> '
+                          b'<a href="/fisier_fara_extensie">Descarca</a>'),
+            "/2025/": (200, h, b'<a href="evaluarenationala/">EN VIII</a> <a href="/despre">Despre</a> '
+                               b'<a href="ENVIII_Matematica_2025_Test_01_LRO.pdf">Test 1</a>'),
+            "/2025/evaluarenationala/": (200, h, b'<a href="Subiecte/A.zip">Arhiva</a> <a href="adanc/">Mai jos</a>'),
+            "/2025/evaluarenationala/adanc/": (200, h, b'<a href="B.pdf">B</a>'),
+            "/despre": (200, h, b"<p>despre</p>"),
+            "/fisier_fara_extensie": (200, {"Content-Type": "application/pdf"}, b"%PDF" + b"0" * 50000),
+            "/x.pdf": (200, {}, b"%PDF-1.4"),
+            "/2025/ENVIII_Matematica_2025_Test_01_LRO.pdf": (200, {}, b"%PDF-1.4"),
+        }
+
+    def test_harta_fara_fisiere(self):
+        for adancime in ("1", "2"):
+            s = _Server(self._rute())
+            try:
+                with tempfile.TemporaryDirectory() as d:
+                    r = _ruleaza_aduce(Path(d), s.baza, "--harta", "--adancime", adancime)
+                    self.assertEqual(r.returncode, 0, r.stderr)
+                    h = json.loads((Path(d) / "HARTA_R4.json").read_text(encoding="utf-8"))
+                    self.assertFalse((Path(d) / "fisiere").exists())
+                    self.assertFalse(any(c.endswith((".pdf", ".zip")) for c in s.cereri), s.cereri)   # niciun fișier
+                    pag = {p["url"].replace(s.baza, ""): p for p in h["pagini"]}
+                    self.assertEqual(pag["/"]["titlu"], "Acasa")
+                    self.assertTrue(pag["/fisier_fara_extensie"]["stare"].startswith("nu e pagină HTML"))
+                    self.assertLess(h["octeti_descarcati"], 50000)                     # corpul lui necitit
+                    leg = {x["text"]: x for p in h["pagini"] for x in p.get("legaturi", [])}
+                    self.assertEqual(leg["Alt site"]["fel"], "alta_gazda")
+                    self.assertEqual(leg["Un PDF"]["fel"], "fisier")
+                    self.assertEqual(leg["Arhiva"]["href"], "Subiecte/A.zip")
+                    self.assertEqual(h["fisiere_pe_gazda"]["alta.example"], 1)
+                    self.assertGreaterEqual(pag["/2025/"]["legaturi_repetate"], 1)    # „Despre” scris o dată
+                    self.assertNotIn("/robots.txt", pag)
+                    if adancime == "1":
+                        self.assertNotIn("/2025/evaluarenationala/adanc/", s.cereri)
+                        self.assertNotIn("B", leg)
+                    else:
+                        self.assertIn("/2025/evaluarenationala/adanc/", s.cereri)
+                        self.assertEqual(leg["B"]["fel"], "fisier")
+            finally:
+                s.opreste()
+
+    def test_harta_robots_500_oprita(self):
+        rute = self._rute()
+        rute["/robots.txt"] = (500, {}, b"eroare")
+        s = _Server(rute)
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                r = _ruleaza_aduce(Path(d), s.baza, "--harta")
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn("OPRIT: robots.txt nu se poate citi (HTTP 500)", r.stderr)
+                self.assertFalse((Path(d) / "HARTA_R4.json").exists())
+                self.assertEqual(set(s.cereri), {"/robots.txt"})        # 500: 3 încercări, nimic altceva
+        finally:
+            s.opreste()
+
+    def test_harta_taiata_sub_900_kb(self):
+        h = {"pagini": [{"url": f"p{i}", "legaturi": [{"href": "h" * 250, "url": "u" * 250, "text": "t" * 150,
+                                                         "fel": "pagina"} for _ in range(400)]} for i in range(20)]}
+        with tempfile.TemporaryDirectory() as d:
+            t = aduce.scrie_harta(Path(d), h)
+            self.assertLessEqual(t.stat().st_size, aduce.HARTA_MAX_OCTETI)
+            self.assertGreater(json.loads(t.read_text(encoding="utf-8"))["legaturi_taiate_pentru_marime"], 0)
+
+    def test_manifest_scrie_paginile_si_legaturile_negasite(self):
+        h = self.HTML
+        s = _Server({"/2025/": (200, h, b'<a href="EN_VIII_2025_Matematica.zip">Matematica</a> <a href="lipsa/">x</a>')})
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                r = _ruleaza_aduce(Path(d), s.baza)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                man = json.loads((Path(d) / "MANIFEST_R4_SURSE.json").read_text(encoding="utf-8"))
+                stari = {p["url"].replace(s.baza, ""): p["stare"] for p in man["pagini"]}
+                self.assertEqual(stari["/2025/"], "citit")
+                self.assertIn("404", stari["/2025/lipsa/"])
+                ng = man["legaturi_negasite"]
+                self.assertEqual(len(ng), 1)
+                self.assertEqual(ng[0]["href"], "EN_VIII_2025_Matematica.zip")
+                self.assertEqual(ng[0]["text_legatura"], "Matematica")
+                self.assertTrue(ng[0]["pagina"].endswith("/2025/"))
         finally:
             s.opreste()
 

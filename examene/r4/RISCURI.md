@@ -9,6 +9,12 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
   (23 dec 23:09): lipsa = fără restricții. Din `aduce.py` 1.3, **doar 404 / 410** trec (scris în jurnal și în manifest);
   orice altă eroare sau un fișier care interzice rămâne oprire. Risc rămas: dacă site-ul pune mai târziu un
   `robots.txt` care interzice, programul se oprește singur — cum trebuie.
+- Pe TUF (23 dec 23:43–23:52), cu 1.3: **0 fișiere de examen** — `/2024/`, `/2025/` 404 (și pe http), `/2026/` doar pe
+  http, 34 de pagini citite, cele 21 de legături .zip ale lui 2026 (EN VIII, Bac, simulări) dau 404; manifestul nu
+  spunea ce era scris în `href`, deci drumul nu se vede. **Nu ghicesc adresele.** Din 1.4: modul `--harta` (doar
+  adresele și textele legăturilor, niciun fișier) + manifestul scrie paginile și legăturile negăsite, cu `href`
+  întocmai + `<base href>` respectat. Risc rămas: dacă subiectele anilor stau pe altă gazdă, trebuie o hotărâre a
+  centrului (o gazdă în plus, aceleași paze); dacă legăturile se fac din JavaScript, harta le arată lipsă.
 - Urmarea: programul de aducere merge pe legăturile paginilor fără să știe dinainte numele fișierelor (le clasifică
   după nume: `ENVIII_…`, `E_a_romana_…`, `E_c_matematica_…`, `_bar_` / `_var_` / `Test`, `_LRO`); tăierea itemilor e
   probată doar pe PDF-uri de probă făcute aici (LibreOffice, ca Word: litere puse în gol cu alt font, tabele, criptare

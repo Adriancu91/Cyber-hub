@@ -14,10 +14,32 @@ codul 2; numele `.zip` trec prin aceeași curățare a caracterelor ca PDF-urile
 `D:/kronos/examene_r4`). Programele sunt doar Python standard; `scurgeri.py` cere numpy, la `.parquet` și pyarrow.
 Nu se instalează nimic.
 
+## Întâi harta (versiunea 1.4; centrul, 24 dec 00:12)
+Prima rulare pe TUF (23 dec 23:43–23:52) a adus **0 fișiere**: `/2024/` și `/2025/` dau 404 (și pe http), `/2026/`
+merge doar pe http, iar toate cele 21 de legături .zip ale lui 2026 dau 404. Din manifestul de atunci nu se vede
+de ce (nu scria ce era scris în `href` și nici paginile citite). De aceea, **înainte de o nouă aducere:**
+
+| pas | comanda (din `examene/r4/program/`) | ce iese | durata |
+|---|---|---|---|
+| H0 | `python3 -m unittest test_r4` | 25 de teste „OK” | ~1,5 min |
+| H1 | `python3 aduce.py --dest ~/kronos-r4-harta --harta` | `HARTA_R4.json` (cel mult ~900 kB), sumă și mărime tipărite | ~2–5 min (cel mult 120 de pagini, câte una la 2 s) |
+
+`--harta` **nu descarcă niciun fișier**: citește `robots.txt` (aceleași reguli), pagina de pornire `/`, paginile
+anilor `/2024/`, `/2025/`, `/2026/` (cu încercarea pe http dacă https nu merge) și paginile aceleiași gazde legate de
+ele (primul nivel). Nu cere niciodată un .pdf / .zip, nici o altă gazdă; o „pagină” care răspunde cu alt fel de
+conținut decât HTML se închide necitită. Pentru fiecare pagină: codul, adresa finală, felul conținutului, titlul,
+`<base href>`, `<meta refresh>`, și legăturile (`href` întocmai, adresa întreagă, textul, gazda, felul:
+`pagina` / `fisier` / `alta_gazda`); la sfârșit `legaturi_pe_gazda` și `fisiere_pe_gazda`. **`HARTA_R4.json` merge în
+hub așa cum e** (de ex. `laborator-tuf/r4/HARTA_R4.json`): are doar adrese și texte de legături, niciun subiect.
+Dacă harta arată că fișierele stau pe **altă gazdă** decât `subiecte.edu.ro`, programul nu le ia până nu hotărăște
+centrul (nimic din alte site-uri fără întrebare). Din 1.4, și aducerea obișnuită scrie în manifest `pagini` (fiecare
+pagină încercată și ce a răspuns) și `legaturi_negasite` (`href` întocmai, pagina, textul, eroarea) și ține seama de
+`<base href>`, cum face un browser.
+
 ## Pe TUF (Laboratorul)
 | pas | comanda (din `examene/r4/program/`) | ce iese | durata |
 |---|---|---|---|
-| 0 | `python3 -m unittest test_r4` | 15 teste „OK” (unul se sare fără `qpdf`) | secunde |
+| 0 | `python3 -m unittest test_r4` | 25 de teste „OK” (unul se sare fără `qpdf`) | ~1,5 min |
 | 1 | `python3 aduce.py --dest DEST` | `DEST/fisiere/*.pdf`, `DEST/MANIFEST_R4_SURSE.json` | ~10 min – 2 h (la 250 kB/s: 100 MB ≈ 7 min, 1 GB ≈ 67 min) |
 | 2 | `python3 aduce.py --dest DEST --verifica` | „N / N ok” | secunde |
 | 3 | `python3 construieste.py --dest DEST --al-doilea pdftotext` (fără `--al-doilea` dacă lipsește `pdftotext`) | `itemi_r4.jsonl`, `raport_construire.json`, `previzualizare.txt`, `MANIFEST.json`, `SHA256SUMS` | minute |
@@ -45,7 +67,9 @@ Din `scurgeri_r4.json` merg în hub doar numerele (`pe_parte`, `ani_scosi`, `mot
 `url_barem`, `sha256_subiect`, `sha256_barem`, `temei`.
 
 ## Cum verifică centrul programul (înainte de rularea pe TUF)
-1. `python3 -m unittest test_r4` → 20 „OK”, ~50 s (`TestPaze` — redirecționarea, plafoanele; `TestViteza` — limita de
+1. `python3 -m unittest test_r4` → 25 „OK”, ~1,5 min (`TestHarta` — modul hartă: niciun .pdf / .zip cerut, nicio
+   altă gazdă, nivelul 2 doar cu `--adancime 2`, o „pagină” non-HTML închisă necitită, robots.txt 500 → oprit fără
+   hartă, harta tăiată sub 900 kB, `<base href>` / `<meta refresh>`, `pagini` + `legaturi_negasite` în manifest; `TestPaze` — redirecționarea, plafoanele; `TestViteza` — limita de
    viteză, centrul 23 dec 22:02; `TestRobotsLipsa` — 404 și 410 → continuă, 500 / 403 / „Disallow” → oprit, nimic
    descărcat, Adrian 23 dec 23:09); sumele programelor = `EXAMEN/SHA256SUMS_PROGRAME`.
 2. Citirea codului `aduce.py`: o singură gazdă (`subiecte.edu.ro`); `robots.txt` citit întâi; 404 / 410 = fără restricții
