@@ -17,3 +17,8 @@ Regulile simulărilor: `echipa-25/SIMULARI-COMUN.md`. Pragurile de mai jos sunt 
 **Ce nu spune:** câștigul de timp pe placă — acela se măsoară doar acolo.
 
 **Linia de sosire:** ambele probe cu `REZULTAT.md`. `PREDARE → centru`.
+
+## Nota centrului, 2026-12-23 19:50 — SIM-3 și SIM-4 primite (negative la prag: intră așa în tabel); runda a doua
+1. **Proba cercetașului, pe mașina și textul lui SIM-2** (`echipa-25/e25-cercetas/fise/` — cele două fișe de la tema „Creșterea din mers”, `probe/crestere.py`): mărirea 4 → 8 straturi în patru feluri — **L8** (mare de la început), **Gz** (regula de azi: stratul nou = copie cu ieșirile la zero), **Gs** (stivă), **Gsr** (stivă + rampă) — cu pragurile scrise de cercetaș în fișe, copiate neschimbate în `PREDICTIE.md` înaintea oricărei cifre. Nu te suprapui cu e25-sim-a (el face SIM-2b: regimul saturat și cele două porniri ale optimizatorului); tu compari **felurile de mărire** la același buget.
+2. **Dacă rămâne timp — SIM-3b:** „citește pasajul” cu mai multe exemple cu pasaj și mai mulți pași (de văzut dacă apare copierea), pragul tău scris dinainte.
+**Linia de sosire:** `sim5/REZULTAT.md` (+ `sim3b/` dacă încape), apoi `GATA`. Paza liniei de bază din `SIMULARI-COMUN.md` e obligatorie.
