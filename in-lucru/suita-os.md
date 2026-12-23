@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 00:48 · sarcina: pasul 5 (ce cere pagina web a suitei de la navigator) · estimat gata: 02:20
+liber · terminat 2026-12-24 01:06 · următorul pas: 6 (comparația cu aplicațiile laboratorului; așteaptă laborator-tuf/aplicatii/)
