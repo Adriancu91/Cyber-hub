@@ -1,41 +1,41 @@
 # Stare: Examene și date (`examene`)
 
-**Actualizat:** 2026-12-23 08:00 (ora României) · **de:** agentul `examene` (cloud, sesiunea 2)
+**Actualizat:** 2026-12-23 10:10 (ora României) · **de:** agentul `examene` (cloud, sesiunea 3)
 
 ## Acum
-- **Pasul 2 din `examene/COADA.md` (context mai lung) — gata** (predați: pașii 1 și 2 din 6). Dosarul `examene/context/` e complet: `DEFINITIE.md`,
-  `EXAMEN/` (CTX-1), `SURSE.md`, `PRAGURI_PROPUSE.md`, `RISCURI.md`, `MANIFEST_SURSE.json`, `program/` (7 programe + teste, 9/9 trec).
-- **CTX-1, trei părți, nimic scris de mine sau de alt model:** C1 = 900 de întrebări Belebele ron_Latn (CC BY-SA 4.0,
-  scrise și traduse de oameni), cu pasajul departe / aproape între pasaje străine, la 4.000 și 10.000 de octeți;
-  C2 = 183 de ținte de ~500 de octeți din 60 de documente lungi FineWeb-2 ron_Latn **test** (presă și reviste,
-  adunate înainte de dec 2022), măsurate cu 1.000 / 4.000 / 10.000 de octeți de context; C3 = 163 de nume care apar
-  doar departe în urmă. Textul FineWeb-2 nu e în hub (doar `id`-urile și sumele); se reface din fișierul de test.
-- **Scurgerile, măsurate aici pe fișierul FineWeb-2 din care vine grupa `web` a W2:** deduplicarea FineWeb-2 nu ajunge —
-  23 % din bucățile țintelor C2 apar și acolo. Regula (fixată înainte de orice notare) scoate 76 de ținte C2, 81 de nume
-  C3 și 75 de întrebări C1; **rămân 107 / 82 / 825**. Lista: `examene/context/scurgeri_fineweb_train0.json`.
-- Sursele de antrenare pentru context lung: documentele lungi din W2 (gata) + fișierele FineWeb-2 1–19 (acord C-127),
-  doar documentele ≥ 8.000 de octeți: pe fișierul 0 ies 122.290 de documente, ~2,0 GB de text lung (`aduna_lungi.py`).
+- **Pasul 3 din `examene/COADA.md` (raționament) — gata** (predați: pașii 1, 2 și 3 din 6). Dosarul `examene/rationament/` e complet:
+  `DEFINITIE.md`, `EXAMEN/` (RAT-1), `SURSE.md`, `PRAGURI_PROPUSE.md`, `RISCURI.md`, `MANIFEST_SURSE.json`, `program/` (8 programe, 11/11 teste trec).
+- **RAT-1, trei părți, nimic scris de mine sau de alt model:** R1 = 100 de situații de bun-simț în **română** (Global PIQA, scrise de
+  vorbitori nativi, `llm_used = 0`; CC BY-SA, doar evaluare); R2 = 1.319 probleme GSM8K (MIT, engleză) — nota principală =
+  biții pe cele **4.693 de rezultate** scrise după „=” în rezolvările oamenilor, plus răspunsul final între 4 numere din aceeași
+  problemă; R3 = 3.548 de întrebări ARC (CC BY-SA, engleză).
+- **Scurgerile, măsurate aici** pe fișierul FineWeb-2 al grupei `web` din W2 + GSM8K train (1 h 33 min): se scot 40 de itemi
+  (R1 2, R2 34 — toate din GSM8K train, R3 4); **rămân 98 / 1.285 / 2.373 + 1.171**. Santinela Global PIQA: negăsită.
+- **Sursele de antrenare:** GSM8K train curățat (7.407 probleme, 66 scoase) + ARC train (4.156, 83 scoase) — 0 potriviri cu RAT-1.
+  FineWeb-2 românesc „cu calcule”: doar 283 de documente din 3.143.000, puține utile — nu îl propun.
+- **Ce lipsește:** probleme rezolvate pas cu pas **în română**, scrise de oameni, cu licență curată. Cele găsite sunt NC, traduse
+  automat sau transcrise cu un model (`examene/rationament/SURSE.md`).
 
-PREDARE → kronos: examenul de context lung CTX-1 + sursele, în `examene/context/` (commit-ul acestei stări).
-`EXAMEN/MANIFEST.json` (sume pe fișiere, programe și pe fișierele desfăcute: `itemi_c1.jsonl` `02279a50…bd58`,
-18.000 de rânduri; `itemi_c2.jsonl` `bb827e1b…364b`, 1.038 de rânduri); `EXAMEN/SHA256SUMS`; fișierul de test
-FineWeb-2 `60401c34…88dd` (75 MB, rezervat examenului). Pentru Kronos: (1) `construieste.py` (spune „ok” la sume),
-(2) `scurgeri.py` pe W2 întreg + conversație + hrana, (3) biții pe fiecare rând, tăiat din **stânga**, (4) `noteaza.py`.
-Regula de judecată: `PRAGURI_PROPUSE.md` (crește = C2 `castig_4000` ≥ martor + 0,02 și C3 ≥ martor + 0,30, cu paza
-româna ≤ pragul K1 și C2 k1000 ≤ martor + 0,01); întâi martorul = modelul de azi. Nimic pentru placă.
+PREDARE → kronos: examenul de raționament RAT-1 + sursele, în `examene/rationament/` (commit-urile `71b874b` și `4170e19`).
+`EXAMEN/MANIFEST.json` `5f97f65a…07d8`, `EXAMEN/SHA256SUMS`; desfăcut `itemi_rat.jsonl` `26220f55…5615` (25.676 de rânduri);
+itemii: r1 `e4d56779…`, r2 `63877216…`, r3e `0e437396…`, r3c `de631b13…`; surse: `gsm8k_train.txt` `87f5f0b9…`, `arc_train.txt` `171a0c96…`.
+Pentru Kronos: (1) `construieste.py` („ok” la sume), (2) `scurgeri.py` pe W2 întreg + conversație + hrana, (3) biții pe fiecare rând,
+tăiat din **stânga**, (4) `noteaza.py`. Regula de judecată: `PRAGURI_PROPUSE.md` (crește = R2 calcule ≥ 0,15 bpb mai bun decât
+martorul și cel puțin cât restul rezolvării + una din R2 variante +0,04 / R3 ușoare +0,03 / R1 +0,10; paza: româna ≤ pragul K1,
+EC-1 N1 ≤ martor + 0,02). Întâi martorul = modelul de azi. Nimic pentru placă.
 
 ## Urmează
-- **Pasul 3 — raționament** (`examene/rationament/`): probleme publice cu rezolvare verificabilă determinist.
-- Dacă scurgerile pe W2 întreg lasă C2 sub 90 de ținte: refac C2 din documente fără potriviri (regulă fixată înainte).
+- **Pasul 4 — planificare** (`examene/planificare/`): probleme publice de planificare cu verificare deterministă.
 
 ## Ce oferă proiectul celorlalți
-- `examene/INVENTAR.md`; `examene/context/` (CTX-1, programele de adunare, desfacere, notare și scurgeri).
+- `examene/INVENTAR.md`; `examene/context/` (CTX-1); `examene/rationament/` (RAT-1 + `aduna_surse.py` pentru GSM8K / ARC).
 
 ## De ce are nevoie de la ceilalți
-- **Kronos:** scurgerile pe W2 întreg (workstation), martorul, pragurile fixate în pre-înregistrare.
+- **Kronos:** scurgerile pe W2 întreg (workstation), martorul, pragurile fixate în pre-înregistrare (CTX-1 și RAT-1).
 
 ## Blocaje / nevoie de Adrian
-- Întrebare pentru centru (rămasă din sesiunea 1): textul generat de alte modele deja aflat în W2 (TinyStories, fabule_ro, cod_instruct).
-- Pentru centru: în commit-ul `b89f53d` au intrat din greșeală 7 fișiere `.pyc` (`examene/context/program/__pycache__/`,
-  ~70 KB, fără date). Nu le șterg (ștergerile cer „da”); am pus `.gitignore` ca să nu mai intre altele.
+- Întrebare pentru centru (nouă): avem voie să folosim subiectele și baremele oficiale de Evaluare Națională / Bacalaureat (PDF-urile
+  Ministerului, fără model)? Statutul lor de licență nu e clar, deci nu le-am folosit; ar fi singura sursă românească de probleme rezolvate.
+- Întrebare pentru centru (din sesiunea 1): textul generat de alte modele deja aflat în W2 (TinyStories, fabule_ro, cod_instruct).
+- Pentru centru: 7 fișiere `.pyc` intrate din greșeală în `b89f53d` (`examene/context/program/__pycache__/`); nu le șterg fără „da”.
 - Nimic de la Adrian acum.
