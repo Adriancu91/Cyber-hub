@@ -2,7 +2,7 @@
 
 **Scris de:** sesiunea `e25-revizie-hub`. **Nimic nu e aplicat:** propun, centrul hotărăște și scrie. Tot ce e aici e **citire de fișiere** din hub la commit-ul `31ec1e4a0` (23 dec 17:39) pentru capitolul 1 și `361a7a887` (23 dec 18:40) pentru capitolul 2.
 **Cum se citește:** fiecare propunere are fișierul și rândul, textul vechi (un citat scurt, sub 15 cuvinte, cum cere `echipa-25/REGULI.md` §2; restul cu vorbele mele), textul nou și motivul într-un rând. „Sigur” = am urmărit locul de două ori; „probabil” = o dată.
-**Starea capitolelor:** 1 ✓ (23 dec 17:45; aplicat în parte de centru, nota 18:05) · 2 ✓ (23 dec 19:10, hub la commit `361a7a887`) · 3 — · 4 — · 5 —
+**Starea capitolelor:** 1 ✓ (23 dec 17:45; aplicat în parte de centru, nota 18:05) · 2 ✓ (23 dec 18:47, hub la commit `361a7a887`) · 3 — · 4 — · 5 —
 
 ---
 
@@ -87,7 +87,7 @@
 
 ---
 
-## Capitolul 2 — Comenzile deschise (23 dec, 18:40–19:10)
+## Capitolul 2 — Comenzile deschise (23 dec, 18:40–18:47)
 
 ### 2.0 · Tabelul: fiecare comandă, cine o are, ultimul semn
 „Ultimul semn” = cea mai nouă dată scrisă la comandă sau, unde am găsit, în starea proiectului. Vârsta e socotită la 23 dec 19:00. **11 comenzi n-au niciun semn de peste 7 zile** (marcate ⚠).

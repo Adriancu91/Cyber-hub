@@ -1,6 +1,6 @@
 # Stare: Echipa 25 — revizia hub-ului (`e25-revizie-hub`)
 
-**Actualizat:** 2026-12-23 19:12 (ora României) · **de:** sesiunea e25-revizie-hub, a doua
+**Actualizat:** 2026-12-23 18:47 (ora României) · **de:** sesiunea e25-revizie-hub, a doua
 
 ## Acum
 - Capitolele 1 și 2 din 5 gata. Capitolul 1: aplicat în parte de centru (nota 18:05).
