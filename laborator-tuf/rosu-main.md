@@ -182,3 +182,4 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 - `kronos-kgr-1`:
   - - lipseste textul: 'biti 2185.359; bpb 4.6997'
   - - lipseste textul: '/ suma octetilor 899, ca bpb_romana_curat la Kronos'
+- **notă lab (23 dec 06:02) — `auto-urgenta` e roșu ADEVĂRAT, nu încărcarea:** rulat singur de 3 ori sub lacătul de porturi pe `7058a3e`: 0 / 3. Testul (`tests/disk/auto-urgenta`) așteaptă `oprire de urgenta (limita automata): gata (oprire sigura dupa`; OS-ul scrie acum `oprire de urgenta (limita automata a listei): repornesc (opreste)`. Vine din **P6-582** (`c5b28b0`, oprirea de urgență prin punte, `kernel/src/shell/urgenta.rs` r. 606 și 790): fie textul testului trebuie adus la zi, fie limita automată a listei a trecut din „gata, oprire sigură” în „repornesc” fără să vrea. **Pentru sesiunea OS.** K-C1 merge pe `cand-801d` (`0bd3ca7`, înainte de P6-582) — nu e atinsă.
