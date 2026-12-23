@@ -19,4 +19,4 @@ PY
      set -- "comanda $2" "$3" ;;
   *) echo "folosire: nota coada|decizie|urgenta \"text\""; exit 1 ;;
 esac
-git add -A && git commit -qm "centru: $1 — $(printf "%s" "$2" | LC_ALL=C.UTF-8 cut -c1-60)" && git push -q || { echo "!!! PUSH EȘUAT — rândul NU a ajuns în hub"; exit 9; }; echo "scris + împins ($1, $T)"
+git add -A && git commit -qm "centru: $1 — $(printf "%s" "$2" | LC_ALL=C.UTF-8 cut -c1-60)" || { echo "!!! COMMIT EȘUAT"; exit 8; }; for i in 1 2 3 4; do git push -q 2>/tmp/nota-push.err && break; git pull -q --rebase || true; [ $i = 4 ] && { cat /tmp/nota-push.err; echo "!!! PUSH EȘUAT de 4 ori — rândul NU a ajuns în hub"; exit 9; }; done; echo "scris + împins ($1, $T)"
