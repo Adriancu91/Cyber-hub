@@ -4,6 +4,13 @@
 
 **Stare:** idee de evaluat; o singură simulare mică, făcută de centru în mediul lui (procesor, ~40 s pe rulare). Nimic comandat nimănui.
 
+## Regulile lui Adrian pentru folosirea ideii (23 dec 07:56 — au întâietate față de orice de mai jos)
+„Nu trebuie să înlocuiască ceva la Kronos. Kronos să poată funcționa și fără. Ideea vine ca un ajutor pentru el. Nu îi dă variantele absolute, doar i le dă pe cele mai relevante: așa caută mai puțin, și în cele mai relevante se amestecă și contextul.”
+1. **Ajutor, nu înlocuitor.** Kronos rămâne întreg; rezerva e un modul care se poate scoate oricând. Orice probă se face **cu și fără** ea, pe același model și același examen.
+2. **Nu dă răspunsul.** Dă o listă scurtă cu datele cele mai relevante; Kronos alege și răspunde cu vorbele lui.
+3. **Contextul stă în aceeași listă** cu datele relevante, ca modelul să caute în puțin, nu în tot.
+Urmarea pentru măsurat: „ajută” = Kronos cu rezerva e cel puțin la fel de bun ca Kronos singur și mai bun unde îi lipsea informația; „lista scurtă” e bună dacă data potrivită e în ea (prima simulare: în 80–83 % din cazuri e în primele 3 din 412.495).
+
 ## Ce s-a măsurat
 - **Rezerva:** Wikipedia în română (copia din 1 nov 2023, aceeași ca la Kronos), 412.495 de articole, un pasaj pe articol (titlul + primele 600 de caractere).
 - **Întrebările:** faptele din `ec1/conv_tinut_deoparte.jsonl` cu articolul-sursă găsit (494 din 600), împărțite la întâmplare jumătate pentru învățare, jumătate nevăzute; 6 împărțiri diferite. Plus `examen_tipuri_noi.json` (126) ca probă pe feluri noi de întrebări.
