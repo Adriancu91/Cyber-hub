@@ -16,6 +16,9 @@ T="$CI/candidat-unelte"
 exec 6>"$CI/candidat-ceas.lock"
 flock -n 6 || exit 0
 [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
+# M-17 (23 Dec): every upload with a speed limit, so the relay always has room (gh-lent/gh: `release create` and
+# `release upload` go through curl --limit-rate, CYBER_UPLOAD_LIMIT, default 250k; every other gh command is the real one).
+export PATH="$HUB/laborator-tuf/ci/gh-lent:$PATH"
 touch "$CI/candidati.txt"
 mkdir -p "$HOME/cyber-candidat/locks" "$CI/lucru/locks"
 [[ -e "$HOME/cyber-candidat/locks/ports.lock" ]] || ln -s "$CI/lucru/locks/ports.lock" "$HOME/cyber-candidat/locks/ports.lock"

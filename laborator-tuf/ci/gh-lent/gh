@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""A `gh` in front of the real one, for the TUF candidate clock only (candidat-ceas.sh puts this folder first in PATH).
+On 23 Dec 21:19-21:32 the upload of cand-801k (243 MB) filled the laptop's upload link and the relay did not answer
+for 8 minutes (the centre's M-17). So `gh release create <tag> ... <files>` and `gh release upload <tag> <files>` send
+their files through curl with a speed limit (CYBER_UPLOAD_LIMIT, curl's form, default 250k = ~2 Mbit/s, about half of the link measured on 23 Dec), one at a time:
+  create: the release is made as a draft without files, every file goes up (3 tries each), then the draft becomes the
+          release it was asked to be (prerelease, title, notes as given); a failed file leaves the draft for the
+          clock's own recovery (it fills a draft's missing files with `gh release upload`);
+  upload: --clobber deletes an asset of the same name first.
+Everything else goes to the real gh unchanged. The token is read from `gh auth token` and given to curl on its
+standard input (-K -), never on a command line. CYBER_GH_LENT_PROBA=1: print what would be done, do nothing.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import urllib.parse
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+LIMIT = os.environ.get("CYBER_UPLOAD_LIMIT", "250k")
+DRY = os.environ.get("CYBER_GH_LENT_PROBA") == "1"
+
+
+def real_gh():
+    path = [p for p in os.environ.get("PATH", "").split(os.pathsep) if os.path.realpath(p) != HERE]
+    gh = shutil.which("gh", path=os.pathsep.join(path))
+    if not gh:
+        sys.exit("gh-lent: nu gasesc gh-ul adevarat")
+    return gh
+
+
+GH = real_gh()
+
+
+def gh(*args, capture=True):
+    if DRY and args[:2] != ("auth", "token") and args[0] != "api":
+        print("PROBA gh", " ".join(args))
+        return ""
+    r = subprocess.run([GH, *args], capture_output=capture, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"gh {' '.join(args[:3])}: {(r.stderr or '').strip()[:300]}")
+    return r.stdout
+
+
+def parse(args, with_values):
+    """Splits `release create|upload` arguments: (positionals, {flag: value or True})."""
+    pos, flags, i = [], {}, 0
+    while i < len(args):
+        a = args[i]
+        if a.startswith("--") and "=" in a:
+            k, v = a.split("=", 1)
+            flags[k] = v
+        elif a.startswith("-"):
+            if a in with_values:
+                flags[a] = args[i + 1]
+                i += 1
+            else:
+                flags[a] = True
+        else:
+            pos.append(a)
+        i += 1
+    return pos, flags
+
+
+def send(repo, rel_id, path):
+    name = os.path.basename(path)
+    url = f"https://uploads.github.com/repos/{repo}/releases/{rel_id}/assets?name={urllib.parse.quote(name)}"
+    if DRY:
+        print(f"PROBA curl --limit-rate {LIMIT} {name} ({os.path.getsize(path)} octeti)")
+        return True
+    token = gh("auth", "token").strip()
+    config = f'header = "Authorization: Bearer {token}"\n'
+    for attempt in range(3):
+        if attempt:
+            time.sleep(20)
+            # A half-sent asset stays behind with state "starter"; it is removed before the next try.
+            drop(repo, rel_id, name)
+        r = subprocess.run(["curl", "-sS", "--fail-with-body", "-K", "-", "--limit-rate", LIMIT, "--retry", "0",
+                            "-H", "Accept: application/vnd.github+json", "-H", "Content-Type: application/octet-stream",
+                            "--data-binary", f"@{path}", "-o", "/dev/null", "-w", "%{http_code}", url],
+                           input=config, capture_output=True, text=True)
+        if r.returncode == 0 and r.stdout.strip() in ("200", "201"):
+            return True
+        print(f"gh-lent: {name}: incercarea {attempt + 1} a picat ({r.stdout.strip()} {r.stderr.strip()[:200]})", file=sys.stderr)
+    return False
+
+
+def drop(repo, rel_id, name):
+    try:
+        assets = json.loads(gh("api", f"repos/{repo}/releases/{rel_id}/assets?per_page=100"))
+    except (RuntimeError, ValueError):
+        return
+    for a in assets:
+        if a.get("name") == name:
+            gh("api", "-X", "DELETE", f"repos/{repo}/releases/assets/{a['id']}")
+
+
+def release_id(repo, tag):
+    # A draft has no tag yet for `releases/tags/<tag>`: look it up in the list.
+    for r in json.loads(gh("api", f"repos/{repo}/releases?per_page=100")):
+        if r.get("tag_name") == tag:
+            return r["id"]
+    raise RuntimeError(f"nu gasesc release-ul {tag}")
+
+
+def create(args):
+    pos, f = parse(args, {"--repo", "-R", "--target", "--title", "-t", "--notes", "-n", "--notes-file", "-F"})
+    tag, files = pos[0], pos[1:]
+    repo = f.get("--repo") or f.get("-R")
+    if not files or not repo:
+        return os.execv(GH, [GH, "release", "create", *args])
+    keep = [a for a in args if a not in files]
+    gh("release", "create", *keep, "--draft")
+    rel = 0 if DRY else release_id(repo, tag)
+    for p in files:
+        if not send(repo, rel, p):
+            print(f"gh-lent: {tag} ramane ciorna (fisierul {os.path.basename(p)} n-a urcat)", file=sys.stderr)
+            return 1
+    edit = ["release", "edit", tag, "--repo", repo, "--draft=false"]
+    if f.get("--prerelease"):
+        edit.append("--prerelease")
+    gh(*edit)
+    print(f"https://github.com/{repo}/releases/tag/{tag}")
+    return 0
+
+
+def upload(args):
+    pos, f = parse(args, {"--repo", "-R"})
+    tag, files = pos[0], pos[1:]
+    repo = f.get("--repo") or f.get("-R")
+    if not files or not repo:
+        return os.execv(GH, [GH, "release", "upload", *args])
+    rel = 0 if DRY else release_id(repo, tag)
+    for p in files:
+        if f.get("--clobber") and not DRY:
+            drop(repo, rel, os.path.basename(p))
+        if not send(repo, rel, p):
+            return 1
+    return 0
+
+
+def main():
+    a = sys.argv[1:]
+    try:
+        if a[:2] == ["release", "create"]:
+            return create(a[2:])
+        if a[:2] == ["release", "upload"]:
+            return upload(a[2:])
+    except RuntimeError as e:
+        print(f"gh-lent: {e}", file=sys.stderr)
+        return 1
+    os.execv(GH, [GH, *a])
+
+
+if __name__ == "__main__":
+    sys.exit(main())
