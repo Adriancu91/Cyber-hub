@@ -36,4 +36,4 @@
 
 ## Blocaje / nevoie de Adrian
 - Doar Adrian: Wi-Fi pasul 6 („DA” + firmware). Cheia de semnare: **făcută** (22 dec ~10:10); pentru proba e-mailului pe un cont adevărat, o parolă de aplicație pusă de el pe stick.
-- Trezirile programate țin doar cât sesiunea e deschisă (se pierd la repornirea TUF).
+- Aștept centrul: simulările pe placa laptopului (G1) stau în pauză cât bancul ține procesorul la 88–95 °C (regula de 85 °C); propus în posta/centru.md. Aștept Adrian: „da” la descărcarea Wikipedia RO (760 MiB) pentru PASUL-1b. Trezirile programate țin doar cât sesiunea e deschisă.

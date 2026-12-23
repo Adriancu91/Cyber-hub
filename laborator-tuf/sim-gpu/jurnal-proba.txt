@@ -1,0 +1,5 @@
+2026-12-23 17:13:37 pornit: /home/adrian/laborator-sim/venv/bin/python /tmp/claude-1000/s/145040642437/scratchpad/sarcina.py (pid 325016; limite 70 W, 78 C, procesor 85 C, 4 fire)
+2026-12-23 17:13:42 merge: placa 66 C, 80 W (medie 80 W), procesorul 66 C, bancul da
+2026-12-23 17:13:47 PAUZA: procesorul 88 C
+2026-12-23 17:14:42 pauza: placa 65 C, 26 W (medie 30 W), procesorul 95 C, bancul da
+2026-12-23 17:15:38 OPRIT la limita de 2 minute
