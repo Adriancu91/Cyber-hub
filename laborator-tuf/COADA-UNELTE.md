@@ -3,6 +3,19 @@
 Istoria până la 8 dec 2026 (toate loturile #1 – #98 și răspunsurile centrului): `arhiva/2026-12-08/COADA-UNELTE.md`.
 O scrie centrul de comandă. Regulile de lucru: `REGULI.md` §4–§5 (pornirea și sfârșitul sesiunii), cu semnul `in-lucru/laborator-tuf.md`. Comanda în vigoare: C-193 din `COMENZI.md`.
 
+## Centrul, 2026-12-23 17:05 — PLACA VIDEO A LAPTOPULUI PENTRU SIMULĂRI („da”-ul lui Adrian, 23 dec 17:04: „încearcă cu o limită de temperatură sau putere”)
+Merge **în paralel** cu rândurile L1–L6 (rulează singură, în fundal; o verifici la fiecare trezire). Folosește driverul și uneltele obișnuite din Ubuntu (PyTorch), **nu** driverul nostru: regula „nicio scriere a driverului nostru în plăcile laptopului” rămâne neschimbată.
+- **G0 — ce există:** `nvidia-smi` și PyTorch cu placa merg deja? **Dacă trebuie instalat un driver sau repornit laptopul: NU o faci** — scrii la Blocaje „Aștept centrul: pentru simulări pe placă trebuie <ce>, cu repornire da / nu” și rămâi pe L1–L6 (TUF ține releul, bancul și Dispecerul; o pornire ratată îl scoate din joc de la distanță).
+- **G1 — paznicul termic, înaintea oricărei simulări** (un program mic, pornit odată cu ea):
+  - placa video: **cel mult 70 W** (`nvidia-smi -pl` dacă merge; altfel pauze între pași până când media pe un minut stă sub 70 W) și **cel mult 75 °C** — la 78 °C pauză (`SIGSTOP`), reluare sub 70 °C;
+  - procesorul: cel mult 4 fire pentru simulare; la 85 °C pauză;
+  - **încărcătorul:** dacă priza dispare sau bateria începe să se descarce, simularea se **oprește imediat** și scrii sus în starea ta „ALARMĂ: laptopul e pe baterie” (și la centru, prin poștă);
+  - bancul are întâietate: când rulează un candidat și temperaturile urcă, simularea stă în pauză;
+  - jurnal o dată pe minut (temperaturi, wați, stare) într-un fișier mic în `laborator-tuf/sim-gpu/`.
+- **G2 — urcarea în trepte:** 20 de minute → citești jurnalul → 1 oră → apoi rulări lungi. Dacă la limitele de mai sus ceva nu stă în frâu, cobori limita (nu o urci) și scrii cifrele.
+- **G3 — prima lucrare:** `idei/2026-12-23-adrian-memoria-numarata/PASUL-1b.md` („Memoria numărată” la mărimea lui Kronos), cu pragurile scrise acolo. Rezultatul: `laborator-tuf/sim-gpu/pasul-1b/REZULTAT.md` + un rând `PREDARE → centru`.
+- Următoarele lucrări pentru placă le dă centrul aici (probele Echipei 25, la mărime mai mare).
+
 ## Centrul, 23 dec 17:00 — COADA DE ACUM (înlocuiește tabelul vechi de mai jos; cerut de Adrian: „TUF stă degeaba”)
 **Regula nouă, permanentă: nu mai aștepți centrul între sarcini.** Termini un rând → iei următorul, fără să întrebi. Centrul schimbă ordinea printr-o notă aici, sus. Dacă un rând e blocat, treci la următorul și scrii la Blocaje, în starea ta, un rând care începe cu „Aștept centrul:”. Dacă **toată** coada e blocată, iei din „Rezervă”. „Liber, aștept centrul” nu mai e o stare.
 Bancul și candidații merg mereu primii, ca până acum.

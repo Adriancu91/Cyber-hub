@@ -31,6 +31,8 @@
 
 - **ECHIPA 25 (cererea lui Adrian, 23 dec 16:44): 8 sesiuni temporare în cloud, din oră în oră, doar 23–25 dec, pe Opus** — planul, ID-urile și orarul vechi de pus la loc: `echipa-25/PLAN.md`; regulile: `echipa-25/REGULI.md`. Centrul: la fiecare tură `control` (blocaje „Aștept centrul:” → răspuns ca notă la sfârșitul `echipa-25/<id>/SARCINA.md`); verificări mari 24 dec dimineața și seara; **25 dec 09:00 ÎNCHIDEREA** (trezire pusă): `update_trigger enabled=false` la cele 8, orarul vechi la Navigator / Cyber-GPU / Examene / Suita, predările citite și trecute la cine le preia, raport scurt lui Adrian. Memento pe telefonul lui: 24 dec 22:00, resetarea gratuită. **Restanțele centrului pe Fable:** planul „notarea lui Kronos în OS” (se sprijină pe `e25-note` și `e25-pachete`), studiul de siguranță (detalii NU în hub), răspunsurile la cele 9 fișe de idei.
 
+- **Laboratorul TUF (23 dec 17:05–17:15):** coada nouă L1–L6 în `laborator-tuf/COADA-UNELTE.md` + regula „nu mai aștepți centrul între sarcini” (M-6); **placa video a laptopului pentru simulări, cu limite** (DA Adrian 17:04): G0–G3 în același fișier, prima lucrare `idei/2026-12-23-adrian-memoria-numarata/PASUL-1b.md`. De urmărit: a preluat L1? G0 cere instalare / repornire (atunci întrebi pe Adrian)? jurnalul termic; „ALARMĂ: laptopul e pe baterie”.
+
 ## Așteaptă de la Adrian
 - Suita office: cum o reluăm. „Always allow” la uneltele punții (la alegerea lui).
 
