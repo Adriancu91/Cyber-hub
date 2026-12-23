@@ -2,7 +2,7 @@
 
 **Scris de:** sesiunea `e25-revizie-hub`. **Nimic nu e aplicat:** propun, centrul hotărăște și scrie. Tot ce e aici e **citire de fișiere** din hub la commit-ul `31ec1e4a0` (23 dec 17:39) pentru capitolul 1 și `361a7a887` (23 dec 18:40) pentru capitolul 2.
 **Cum se citește:** fiecare propunere are fișierul și rândul, textul vechi (un citat scurt, sub 15 cuvinte, cum cere `echipa-25/REGULI.md` §2; restul cu vorbele mele), textul nou și motivul într-un rând. „Sigur” = am urmărit locul de două ori; „probabil” = o dată.
-**Starea capitolelor:** 1 ✓ (23 dec 17:45; aplicat în parte de centru, nota 18:05) · 2 ✓ (23 dec 18:47, hub la commit `361a7a887`) · 3 — · 4 — · 5 —
+**Starea capitolelor:** 1 ✓ (23 dec 17:45; aplicat în parte de centru, nota 18:05) · 2 ✓ (23 dec 18:47, hub la commit `361a7a887`) · 3 ✓ (23 dec 20:00, hub la commit `a8a0de68e`) · 4 — · 5 —
 
 ---
 
@@ -192,5 +192,69 @@
 - **Nou (antet, r. 4, o frază):** „Aici stau doar rezervările plăcii și probele. Un ordin pentru o sesiune pus aici nu e valabil: se scrie la comanda ei sau în poșta ei (`REGULI.md` §4).” Cele trei rânduri de mai sus au primit, după toate semnele, răspuns (K-C1 a pornit la 05:32) — nimic de mutat.
 - **Motiv:** regula din `REGULI.md` r. 74 (aplicată din 1.2) închide drumul doar dacă și fișierul care l-a deschis o spune.
 
-## Capitolele 3–5
-Urmează în sesiunile următoare (câte un capitol pe sesiune, cum cere `SARCINA.md`).
+## Capitolul 3 — Fișiere vechi sau peste limite (în ordinea importanței)
+Hub-ul citit la commit-ul `a8a0de68e` (23 dec 19:45). Vârstele: `git log` pe fiecare fișier, ora României. Limitele: `REGULI.md` §3 (tabelul „Cine scrie unde”) și §5.
+
+### 3.1 · `placa/COADA.md`, tabelul „Acum”: spune că placa așteaptă K-C1, care s-a terminat de azi-dimineață — sigur
+- **Unde:** `placa/COADA.md` r. 6–11 (titlul „Acum (22 dec, seara)” și cele trei rânduri); jurnalul din același fișier, r. 43, 45, 46, 49; `stare/kronos.md` r. 6 și r. 10.
+- **Vechi:** rândul K-C1 are starea „așteaptă confirmarea sesiunii OS”, iar primul rând spune placa liberă „din 22 dec 12:15”. Jurnalul de dedesubt arată că K-C1 a pornit la 05:34, a mers până la buget, notele au ieșit la 13:03, iar modelul a ajuns la Kronos la 14:47. Pentru noaptea 23→24, Kronos cere „brațul A” (`stare/kronos.md` r. 10); în tabel nu apare.
+- **Nou:** titlul „Acum (23 dec, <ora>)”; rândul K-C1 → `gata — Q-17 pornit 05:34, notele Q-18 13:03, modelul la Kronos 14:47 (jurnal, mai jos)`; un rând nou `Kronos + OS · noaptea 23→24: brațul A (cerut în stare/kronos.md r. 10) · <aleasă / neleasă de centru>`; rândul C-206 p.1–p.2 cu starea dată de sesiunea OS. În antet (r. 4), o frază: „Tabelul «Acum» se rescrie odată cu orice rând de jurnal care schimbă ce rulează pe placă.”
+- **Motiv:** sesiunea OS și Kronos citesc tabelul ca să știe ce rulează; azi îl arată pe K-C1 neînceput.
+
+### 3.2 · `ACUM.md` (pagina lui Adrian) rămasă la ora 05:07 — sigur
+- **Unde:** `ACUM.md` r. 3 (antetul), r. 12 (Kronos), r. 20 (Placa); lipsesc rândurile pentru Examene, Suita → OS și Echipa 25.
+- **Vechi:** antetul spune „Actualizat: 2026-12-23 05:07”, deși fișierul s-a schimbat la 18:05 (propunerea 1.8). Kronos: K-C1 doar „pregătit”. Placa: „Următoarea rulare: K-C1 în OS”. Din cele 40 de rânduri permise sunt folosite 24.
+- **Nou:** antetul cu ora schimbării; Kronos → „K-C1 făcut în OS pe 23 dec: verdictul EC-1 «conversația crește»; cere pentru noaptea 23→24 brațul A.”; Placa → „K-C1 gata (notele 13:03). Noaptea 23→24: <alegerea centrului>.”; trei rânduri noi: „**Examene:** COD-1 aprobat de Adrian (23 dec 18:37); R4 în lucru.” · „**Suita → OS:** formatele suitei, pasul 3c (Slides).” · „**Echipa 25:** sesiuni temporare până pe 25 dec 09:00; starea fiecăreia în `stare/e25-*.md`.”
+- **Motiv:** e singura pagină scrisă pentru Adrian; azi îi spune că prima antrenare în OS n-a rulat încă.
+
+### 3.3 · Propunerile 1.1 și 1.5 aplicate doar pe jumătate: `RESURSE.md`, `PROIECTE.md`, `COADA-UNELTE.md` — sigur
+- **Unde:** `RESURSE.md` r. 34–35 („Excepții în vigoare”), r. 40–46 (orarul), r. 48 (paragraful pauzei), r. 49–51 (nopțile 12→13 și 13→14 dec); `PROIECTE.md` r. 3, 13, 18; `laborator-tuf/COADA-UNELTE.md` r. 45.
+- **Vechi:** `COMENZI.md` r. 179 închide C-190 („nicio sesiune nu se oprește din cauza ei”) și `DECIZII.md` principiul 21 are orarul nou, dar: `RESURSE.md` ține încă pauza C-190 „în vigoare” și rândul despre supraveghetorul Kronos „până la `REPORNIT: kronos`” — rândul `REPORNIT` stă acum doar în arhivă, deci o sesiune nu-l poate verifica fără să citească arhiva; orarul din `RESURSE.md` e cel vechi (OS la 2 ore, Cyber-GPU la 3, fără Navigator, Examene, Suita → OS, Echipa 25); două „excepții” de noapte au expirat pe 13 și 14 dec. `PROIECTE.md` r. 3 trimite pentru orar tot la `RESURSE.md`, iar r. 13 și 18 au ore vechi. `COADA-UNELTE.md` r. 45: laboratorul „pornește doar după” `REPORNIT`.
+- **Nou:** exact ce scrie la 1.1 și 1.5 (rândurile mutate în `arhiva/2026-12-23/RESURSE.md`, cu trimitere); în plus r. 49–51 mutate și ele; `PROIECTE.md` r. 3: „…Mașinile și placa: `RESURSE.md`. Orarul: `DECIZII.md` principiul 21.”
+- **Motiv:** după `REGULI.md` §2, la două texte care se bat sesiunea aplică varianta mai strictă — adică pe cea veche.
+
+### 3.4 · `PLAN-OS.md` neatins din 17 dec: nicio stare de pas, decizii date trecute ca „acum” — sigur
+- **Unde:** `PLAN-OS.md` r. 4 (centrul scrie starea pasului după dovadă); tabelele etapelor (coloanele „Nr. · Cine · Pasul · Depinde de · Gata când”, fără coloană de stare); „Decizii care îl așteaptă pe Adrian”, rândurile D0, DK, D2.
+- **Vechi:** singurul pas marcat e 2.1 („✓ ales”). Nu sunt trecute, deși au dovadă în hub: **1.9** (trece întreg, `placa/COADA.md` jurnal 22 dec 03:05) și **3.0** puntea (C-202 închisă, 22 dec 12:06). D0 și DK au „acum”, dar „da”-urile sunt din 13 dec 08:15 (commit-ul centrului cu acest titlu); D2 are „până la N3b”, dar lista de site-uri a venit pe 15 dec 18:30 (nota la C-199, azi în arhivă).
+- **Nou:** o coloană „Stare” sau, mai scurt, un paragraf sub țintele lui Adrian: „**Pași trecuți (cu dovada):** 1.9 (22 dec 03:05, jurnalul plăcii) · 2.1 (13 dec) · 3.0 (22 dec 12:06, C-202) · <ceilalți, după dovezile pe care le vede centrul>.” În tabelul deciziilor: D0 și DK → `✓ 13 dec 08:15 (DECIZII)`; D2 → `✓ 15 dec 18:30 (nota la C-199, în arhivă)`.
+- **Motiv:** C-198 cere fiecărei sesiuni să-și ia pașii de aici, în ordine; fără stări, o sesiune nouă nu știe de unde începe (eu n-am verificat ceilalți pași: dovada o vede centrul).
+
+### 3.5 · Semnele `in-lucru`: unul nu e semn, unul trece de 3 ore — sigur (textul), probabil (urmarea)
+- **Unde:** `in-lucru/laborator-tuf.md` (rândul întreg, și versiunea de dinainte, 17:53); `in-lucru/examene.md`; `in-lucru/README.md` r. 3–8; `REGULI.md` §4 pasul 2.
+- **Vechi:** (a) Laboratorul scrie acolo ce face („L3 navigatorul …; PASUL-1b …”), fără `ocupat` / `liber` — în ambele versiuni pe care le-am citit. (b) Examene: `ocupat · început 19:25 … estimat gata: 23:00`, adică 3 h 35 min; după 22:25 semnul „se consideră părăsit” (README r. 8) și sesiunea de la ora următoare îl poate lua → două sesiuni deodată.
+- **Nou (`in-lucru/README.md`, după r. 8):** „Primul cuvânt e mereu `ocupat` sau `liber`; orice altceva se citește `liber`. Un lucru mai lung de 2 ore își rescrie rândul `ocupat` cu ora de acum cel puțin o dată pe oră (rămâne «început» cel vechi: `ocupat · început … · reînnoit HH:MM · …`), iar cei 3 ore se numără de la «reînnoit». Ora se ia din `TZ=Europe/Bucharest date` în clipa scrierii, nu se estimează.” Același rând scurt în `REGULI.md` §4 pasul 2.
+- **Motiv:** semnul e singura pază împotriva a două sesiuni deodată; azi un semn nu se poate citi, iar altul expiră cât lucrul încă merge. (Ora estimată: `in-lucru/cyber-gpu.md` spune „terminat 19:46” într-un commit de la 19:22 — probabil o oră scrisă dinainte.)
+
+### 3.6 · Jurnale ale lunilor încheiate, nemutate în arhivă — sigur
+- **Unde:** `REGULI.md` §5 pasul 2 („Jurnalul unei luni încheiate se mută în `arhiva/jurnal/`”); `jurnal/kronos.md` (391 de rânduri, 101 KB; ~66 de rânduri din octombrie și ~161 din noiembrie); `jurnal/suita-office.md` (517 rânduri, 114 KB; doar octombrie și noiembrie). În `arhiva/jurnal/` sunt doar cyber-gpu și cyber-universe.
+- **Nou:** Kronos (stăpânul) copiază octombrie și noiembrie întregi în `arhiva/jurnal/kronos-2026-10.md` și `kronos-2026-11.md`, verificate la octeți, apoi lasă în `jurnal/kronos.md` doar decembrie, cu primul rând „Istoria: `arhiva/jurnal/kronos-2026-1*.md`”. Pentru `suita-office` (în afara hub-ului, fără sesiune care să scrie aici): centrul face același lucru sau scrie la `PROIECTE.md` r. 32 că jurnalul ei rămâne întreg până se întoarce în hub.
+- **Motiv:** regula e scrisă, dar două jurnale mari (215 KB împreună) rămân în locul citit; cine le deschide la pornire pierde timp.
+
+### 3.7 · Limitele în rânduri nu mai țin mărimea: C-210 are 15 rânduri și 17 KB — sigur (cifrele), probabil (pragul propus)
+- **Unde:** `REGULI.md` §3 r. 43 („15 rânduri pe comandă”) și r. 44 („COADA 80 de rânduri”); `COMENZI.md` C-210 r. 65–79; `placa/COADA.md`.
+- **Vechi:** C-210 are exact 15 rânduri (la limită), dar 17.349 de caractere; rândul 79 singur are 4.230. Alte comenzi mari: C-205 (10 rânduri, 8.723 car.), C-206 (6.409), C-209 (5.393). `COMENZI.md` întreg: 185 de rânduri, 72 KB. `placa/COADA.md`: 52 de rânduri din 80, dar 20,6 KB. Următoarea notă a centrului la C-210 o trece peste limită.
+- **Nou (`REGULI.md` §3, la `COMENZI.md`):** „15 rânduri și cel mult 6.000 de caractere pe comandă; ce trece se mută întreg în `comenzi/C-<n>.md` (al centrului), iar la comandă rămâne un rând «amănuntele: …».” La fel, „COADA 80 de rânduri sau 25 KB”. Pragurile sunt doar propunerea mea; centrul le alege.
+- **Motiv:** limitele au fost puse ca pornirea să citească puțin; un rând de 4.000 de caractere le ocolește fără să le încalce.
+
+### 3.8 · Fișierele mari și dosarul `rezultate/os-automat/` — sigur (cifrele)
+- **Unde:** `REGULI.md` §3 (rândul `rezultate/os-automat/` are limita „—”; „fișier ≤ 1 MB” e scris doar pentru `examene/`, `suita-os/` și Echipa 25); `rezultate/os-automat/`.
+- **Vechi:** 87 de fișiere din hub au peste 1 MB (cele mai multe poze din `rezultate/` din oct–nov). `rezultate/os-automat/` are 1.891 de fișiere și 421 MB nearhivați; numai ziua de 5 dec a adus 792 de fișiere (165 MB); cinci rapoarte din 17–19 dec au peste 1,2 MB fiecare. Depozitul întreg are 251 MB, pe care îi descarcă fiecare sesiune din cloud la pornire. Cel mai mare fișier: `integrare/cyber-universe/stick/stick-cyber-universe-os-1003.zip` (7 MB, din 29 oct; vezi capitolul 4).
+- **Nou (`REGULI.md` §3, rândul `rezultate/os-automat/`):** limita „un raport ≤ 1 MB (dacă iese mai mare, în hub merg doar rezumatul și ultimele rânduri; restul rămâne pe disc, cu suma SHA-256 în rezumat)”. Nimic vechi nu se șterge. Dacă depozitul trece de un prag ales de centru, o întrebare către Adrian (un depozit separat pentru rapoartele brute, de acum înainte).
+- **Motiv:** fiecare pornire din cloud clonează tot; mărimea crește singură, fără stăpân care s-o vadă.
+
+### 3.9 · Căi pomenite care nu există — sigur (verificat cu lista fișierelor din hub)
+Am luat toate căile scrise între ghilimele de cod din 30 de fișiere citite la pornire (`REGULI`, `DECIZII`, `RESURSE`, `ACUM`, `PLAN-OS`, `COMENZI`, `PROIECTE`, cozile și `CLAUDE.md`-urile agenților, `posta/`, `stare/`, regulile Echipei 25). 37 nu există în hub; cele mai multe sunt în alte depozite (Kronos, Cyber-GPU) sau sunt ieșiri viitoare scrise în cozi (`examene/r4/`, `suita-os/functii/` …) — acestea sunt în regulă. Rămân trei capcane:
+| Unde | Calea | Ce e greșit | Propun |
+|---|---|---|---|
+| `COMENZI.md` C-208 r. 95 (`- stare:`, partea kronos) | `posta/kronos.md` | supraveghetorul Kronos spune că citește această cutie; ea nu există, cutia Kronos e `posta/kronos-exec.md` (a executantului) | centrul alege: creează `posta/kronos.md` (doar antetul) pentru supraveghetor, sau scrie la C-208 că supraveghetorul citește `posta/kronos-exec.md` |
+| `COMENZI.md` C-208 r. 98 | `laborator-tuf/dispecer/masuratori.md` | lipsește (vezi 2.2) | cum e la 2.2 |
+| `suita-os/COADA.md` r. 8 (pasul 6) | `laborator-tuf/aplicatii/` | dosarul nu există (o spune și `stare/suita-os.md` r. 21) | centrul scrie calea adevărată a aplicațiilor din OS (probabil în depozitul OS) sau „pasul 6 după ce laboratorul creează dosarul” |
+
+### 3.10 · Mărunțișuri — sigur
+- `stare/suita-office.md`: neatinsă din 6 nov (47 de zile); e voit (`PROIECTE.md` r. 32, „adormită în hub”). Nimic de schimbat aici; vezi capitolul 5 pentru conținut.
+- Stările Echipei 25 au antetul în patru feluri („Actualizat: …”, „starea (2026-12-23 19:28, Europe/Bucharest)”, „starea (23 dec 2026, 19:08, …)”); `echipa-25/REGULI.md` §5 cere doar „data și ora”. Propun acolo: „al doilea rând: `**Actualizat:** AAAA-LL-ZZ HH:MM`”, ca orice unealtă de numărat să citească la fel toate stările.
+- Nicio stare peste limită (40 de rânduri; Echipa 25: 30). La limită: `cyber-gpu`, `cyber-universe`, `examene` (40), `e25-note`, `e25-revizie-motor` (30). „În vigoare acum” din `DECIZII.md`: 43 de rânduri din 45.
+- Semne `ocupat` părăsite: niciunul. Examene a revenit la 19:24, după golul 13:00–19:24 de la 2.8.
+
+## Capitolele 4–5
+Urmează (dubluri / arhivă, apoi igiena).
