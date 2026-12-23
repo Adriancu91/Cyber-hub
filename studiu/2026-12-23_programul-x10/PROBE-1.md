@@ -60,7 +60,9 @@
 - **Piedica:** „nu am 752 MiB RAM **sub 4 GiB** pentru stare (bucăți de 16 MiB); nimic trimis”. Starea în RAM e cerută azi doar din memoria de sub 4 GiB și acolo nu e loc; nici modelul mic, nici 12 × 768 n-au mai rulat. M-1a / M-1b / M-1c: **nemăsurate**. Pragurile rămân neschimbate; proba se reia după reparație.
 - Mărunt: forma 26 × 768 cu starea pe placă apare „REFUZATĂ (argument invalid: 1 … 24 de straturi)” în loc de „nu încape”.
 
-**G-1 — SIMULARE (Cyber-GPU, 23 dec):** mărirea 12 → 16 × 768 („Spread”) dă aceleași ieșiri la bit. G-1a (Kronos, S221, pe procesor) și G-1 pe placă: încă nerulate.
+**G-1 — SIMULARE (Cyber-GPU, 23 dec):** mărirea 12 → 16 × 768 („Spread”) dă aceleași ieșiri la bit. G-1 pe placă: încă nerulat.
+
+**G-1a — Kronos, S221, pe procesor, 23 dec 20:30 (`docs/rapoarte/2026-12-23_2030_S221_G1a_marire.md` în depozitul Kronos): TRECE.** Modelul 1.9 de noapte mărit de la 12 la 16 × 768 („Spread”: straturi noi după 2, 5, 8, 11, copii cu ieșirile la zero; unealta scrisă de Kronos, nu copiată), fără niciun pas de antrenare: **română 1,2440858759 = vechi (Δ 0), N1 1,2057056 (Δ 0), N2 6 = 6, N4 7 = 7**; la fel `examen_bpb`, cod, fabule, europarl, numere, N3, N5; |Δ| maxim pe ieșiri 0,0 (prag 1e-5). Parametri 98.032.128 → 126.383.616. Pragul centrului (≤ 0,002 la română și N1, aceleași numere la N2 și N4): îndeplinit cu diferență zero. Notarea pe procesor a modelului mărit e cu ~30 % mai lentă.
 
 **SIMULĂRI MICI ale Echipei 25 (23 dec, model 4 × 256, Wikipedia 8 MB, procesor; nu sunt probele de mai sus și nu le schimbă pragurile):**
 - **Harta greutății (pârghia E), `echipa-25/e25-sim-a/sim1/REZULTAT.md`: nu trece** — pas cu pas e la egalitate cu rețeta simplă, dar pierde costul hărții (+0,0147 / +0,0085 față de bază la același buget). E-1 rămâne amânat după Kronos-ul mărit.
