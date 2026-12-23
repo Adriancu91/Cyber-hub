@@ -99,7 +99,7 @@ la fiecare dublare a referinței; în 100 GB încap ~14 mld. de simboluri ca tab
 - Limite: cuvinte întregi, nu simbolurile lui Kronos (pe bucăți de cuvânt acordul ar fi mai mare: continuarea unui cuvânt început
   e ușoară); referința e de ~100.000 de ori mai mică decât textul mare propus.
 
-## P-R1 · Cât text repetă Kronos, cât valorează repetarea și ce schimbă programul ratei — 2026-12-23 22:40 (scrisă ÎNAINTE de rulare)
+## P-R1 · Cât text repetă Kronos, cât valorează repetarea și ce schimbă programul ratei — 2026-12-23 ~22:16 (scrisă ÎNAINTE de rulare)
 **Ce rulez:** `probe/retete.py`, o SOCOTEALĂ pe procesor (nu antrenare, nu placă). (1) Din K-C1 (`stare/kronos.md`: 117.204 pași în
 18.240 s; lot 24 × 512 = 12.288 simboluri pe pas, `e25-revizie-motor/PARITATE.md` r. 14–15) și textul unic de ~1,34 mld. de simboluri
 (cifra din `idei/2026-11-24-centru-antrenarea-in-trepte.md`; amestecul V1 poate fi altul): câte treceri prin text face o noapte de
@@ -111,7 +111,7 @@ liniară 25 %) față de răcirea 1-√ (Hägele 2024) și față de „lanțul�
 nominal, după 8 nopți 75–85 %, după 16 nopți 55–65 %; răcirea 1-√ scade aria ratei pe noapte cu 3–5 %; în lanț (răcirea doar pe o
 ramură de 10 %), partea de noapte la rata de vârf urcă de la 70 % la 85–95 %; LAWA cu k = 5: ~2 GB de RAM, copierea ~30–40 ms / punct.
 
-### Ce a ieșit (2026-12-23 22:47, `probe/retete-rezultat.txt`; SOCOTEALĂ, nu măsurare)
+### Ce a ieșit (2026-12-23 ~22:17, `probe/retete-rezultat.txt`; SOCOTEALĂ, nu măsurare)
 - O noapte = **1,440 mld.** de simboluri = **1,07 treceri** prin 1,34 mld. (prezis 1,4 / 1,0–1,1 ✓).
 - Text echivalent după formula datelor repetate: 4 nopți **92,1 %** (prezis 90–95 ✓), 8 nopți **81,0 %** (75–85 ✓), 16 nopți
   **63,4 %** (55–65 ✓). Câștigul unei nopți în plus față de o noapte pe text nou: 80 % după 4 nopți, **60 % după 8**, 34 % după 16.
