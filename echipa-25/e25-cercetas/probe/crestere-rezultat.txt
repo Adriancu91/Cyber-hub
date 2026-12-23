@@ -1,0 +1,14 @@
+SOCOTEALA (nu masurare). t4=0.2426 s/pas, t6=0.3385, pe strat 0.0480, fix 0.0507
+T = 727.7 s (3.000 pasi x 4 straturi)
+   4 straturi: 0.2426 s/pas = 1.00 pasi de 4; pasi in T: 3000
+   6 straturi: 0.3385 s/pas = 1.40 pasi de 4; pasi in T: 2149
+   8 straturi: 0.4344 s/pas = 1.79 pasi de 4; pasi in T: 1675
+  16 straturi: 0.8181 s/pas = 3.37 pasi de 4; pasi in T: 889
+Bratele probei 4 -> 8 (timp egal T):
+  L8 de la zero: 1675 pasi de 8
+  marit la 10% din T:  300 pasi de 4, apoi 1507 pasi de 8 (10.0% mai putini pasi mari decat L8)
+  marit la 25% din T:  750 pasi de 4, apoi 1256 pasi de 8 (25.0% mai putini pasi mari decat L8)
+  marit la 50% din T: 1500 pasi de 4, apoi  837 pasi de 8 (50.0% mai putini pasi mari decat L8)
+Kronos (din probe/memoria-rezultat.txt, 3x8 zonele pe rand; MODEL):
+  12 -> 24 (g=2): incape cu nimic, (a) P comun, (b) strat refacut, (b)+(c)
+  12 -> 48 (g=4): incape cu (b)+(c)

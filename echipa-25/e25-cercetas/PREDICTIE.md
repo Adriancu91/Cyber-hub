@@ -45,3 +45,20 @@ dă C-205 (nu scad cu ideile), deci cifrele sunt mai degrabă prudente.
   (36–44 ✓); (c) Adam-mini **27** (25–27 ✓); (d) Mesa **33** (30–34 ✓); (b) + (c) **48** (42–52 ✓), ~353 M greutăți.
 - 26 × 768 (197 M, ținta M-1): încape cu (a) +720 MiB, (c) +573, (b) +2 408 — **fără nimic mutat în RAM** la (a) și (b).
 - 6 × 4, zonele de azi (azi 12): (a) **15** (14–16 ✓); (b) **23** (prezis 18–22 ✗, puțin peste); (b) + (c) 26.
+
+## P-C1 · Bugetele la timp egal pentru probele temei „Creșterea din mers” — 2026-12-23 19:40 (scrisă ÎNAINTE de rulare)
+**Ce rulez:** `probe/crestere.py`, o SOCOTEALĂ pe procesor (nu antrenare). Din vitezele măsurate de e25-sim-a
+(`echipa-25/e25-sim-a/rezultate/viteza.json`: 4 straturi ~0,243 s/pas, 6 straturi ~0,339 s/pas) presupun costul pe pas liniar
+în numărul de straturi și scot: câți pași are fiecare braț al probelor propuse (mărire 4 → 8 × 256) la același timp T = 3.000 de
+pași ai modelului 4 × 256; cât din T costă modelul mic dacă mărirea se face la 10 % față de 50 % din T; și, pentru Kronos, ce
+mărimi intră azi pe placă după `probe/memoria-rezultat.txt` (12 → 24 cu g = 2; 12 → 48 cu g = 4).
+**Ce cred că iese:** un pas de 8 straturi costă ~1,7–1,9 pași de 4; brațul mare de la zero are ~1.600–1.750 de pași; brațul
+mărit la 10 % are cu ~5–10 % mai puțini pași mari decât cel de la zero; 12 → 24 încape azi fără nicio idee din tema M (la limită),
+12 → 48 doar cu (b) + (c).
+
+### Ce a ieșit (2026-12-23 19:42, `probe/crestere-rezultat.txt`; SOCOTEALĂ, nu măsurare)
+- Un pas de 8 straturi = **1,79** pași de 4 (prezis 1,7–1,9 ✓); L8 are **1.675** de pași (prezis 1.600–1.750 ✓).
+- Mărit la 10 % din T: 1.507 pași mari, **10,0 %** mai puțini decât L8 (prezis 5–10 %, la margine). De notat cinstit: cifra e
+  chiar fracția aleasă (costul modelului mic = f × T), deci n-a fost o predicție adevărată.
+- Kronos: 12 → 24 (g = 2) încape **azi, fără nicio idee din tema M** (la limită: 24 e maximul modelului); 12 → 48 (g = 4) doar cu
+  (b) + (c) ✓.

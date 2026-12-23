@@ -1,26 +1,26 @@
 # Stare: e25-cercetas (studii pe internet pentru Programul ×10)
-**Actualizat:** 2026-12-23 18:28 (ora României) · sesiunea 2 (cloud, fără placă)
+**Actualizat:** 2026-12-23 19:50 (ora României) · sesiunea 3 (cloud, fără placă)
 
 ## Pasul
-- Tema 1 (**V**): GATA (sesiunea 1). Tema 2 (**M**, modele mai mari în aceeași memorie): **GATA** — 3 fișe + modelul de memorie.
-- Temele 3–8: neîncepute. `CLASAMENT.md`: după tema 8.
+- Tema 1 (**V**) și tema 2 (**M**): GATA (sesiunile 1–2). Tema 3 (**Creșterea din mers**): **GATA** — 3 fișe + socoteala bugetelor.
+- Temele 4–8: neîncepute. `CLASAMENT.md`: după tema 8.
 
 ## Ce e predat și unde
-- `echipa-25/e25-cercetas/fise/M-recalcul-selectiv.md` — P-ul atenției refăcut la întoarcere (apoi stratul întreg): **ÎNCERCĂM**,
-  primul la M. Codul există deja în SIMULARE în cyber-gpu (`new_p_only_tiles3`, `with_recompute`), nu l-am găsit rulat pe placă
-  și nu e între variantele C-205 / M-1 (probabil).
-- `echipa-25/e25-cercetas/fise/M-adam-mini.md` — un singur v pe bloc: **ÎNCERCĂM**, al doilea (schimbă rețeta → probă de notă).
-- `echipa-25/e25-cercetas/fise/M-activari-8biti.md` — activările pe 8 biți la întoarcere (Mesa): **MAI TÂRZIU**.
-- `echipa-25/e25-cercetas/probe/memoria.py` + `memoria-rezultat.txt` — MODEL pe procesor (socoteală pe marjele C-205): la 3 × 8 cu
-  zonele pe rând, azi ≤ 24 de straturi; cu P comun **27**, cu stratul refăcut **39**, + Adam-mini **48**. 26 × 768 încape cu P
-  comun la +720 MiB, fără nimic în RAM. Verificarea față de Cyber-GPU: abatere 50 MiB (peste ±30 prezis, notat în `PREDICTIE.md`).
-- PREDARE → centru: (pentru M-1, linia cyber-gpu) mecanismul „P comun refăcut” ca alternativă la „V în RAM”, cu pragul propus în
-  `fise/M-recalcul-selectiv.md`; se verifică rulând `python3 probe/memoria.py`.
-- Surse: `echipa-25/e25-cercetas/PROVENIENTA.md` (3 lucrări deschise + depozitul cyber-gpu citit).
+- `echipa-25/e25-cercetas/fise/C-stiva-intreaga.md` — modelul pus de 2–4 ori peste el însuși, copii întregi, mărit devreme:
+  **ÎNCERCĂM**, primul la C. Explică probabil de ce SIM-2 n-a câștigat (acolo: g = 1,5, ieșiri la zero, la T/2). 12 → 24 × 768
+  încape azi fără nimic din tema M. Pică G-1a prin construcție → se leagă cu rampa.
+- `echipa-25/e25-cercetas/fise/C-rampa-masca.md` — un număr c de la 0 la 1 pe stratul nou: note identice la mărire cu orice
+  pornire: **ÎNCERCĂM**, al doilea (în aceeași probă, un braț în plus).
+- `echipa-25/e25-cercetas/fise/C-latime-clonata.md` — lățimea dublată prin clonare: **MAI TÂRZIU** (lățime nouă în tot motorul,
+  text puțin, uitare la început).
+- `echipa-25/e25-cercetas/probe/crestere.py` + `crestere-rezultat.txt` — SOCOTEALĂ: bugetele la timp egal pentru proba 4 → 8 × 256
+  (L8 1.675 de pași; mărit la 10 %: 300 mici + 1.507 mari). Predicția și ce a ieșit în `PREDICTIE.md` (P-C1).
+- PREDARE → centru: proba propusă „mărirea 4 → 8: L8 / Gz (regula de azi) / Gs (stivă) / Gsr (stivă + rampă)”, cu pragurile scrise
+  în cele două fișe; se poate rula pe mașina și textul lui SIM-2. Se verifică socoteala cu `python3 probe/crestere.py`.
+- Surse: `echipa-25/e25-cercetas/PROVENIENTA.md` (3 lucrări deschise + fișierele hub-ului citite).
 
 ## Ce urmează
-- Sesiunea 3: tema **Creșterea din mers** (adâncime și lățime adăugate), fără să repete G-1 (`PROBE-1.md`) și `model_mare::grow`.
-- De ținut: ieșirea fără matricea întreagă de 16.384 (tema E).
+- Sesiunea 4: tema **E** (calcule evitate), fără să repete E-1 / SIM-1 (harta greutății); de ținut: ieșirea ieftină la 16.384.
 
 ## Blocaje
 - Niciunul.

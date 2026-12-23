@@ -1,2 +1,3 @@
 - 2026-12-23 17:55 — sesiunea 1: tema V gata (3 fișe: Stream-K încercăm, curgerea pe 8 biți mai târziu, 4 biți nu) + modelul valurilor pe procesor (~12 % ideal la forma 3 × 8). Urmează tema M.
 - 2026-12-23 18:28 — sesiunea 2: tema M gata (3 fișe: P refăcut încercăm, Adam-mini încercăm al doilea, activări pe 8 biți mai târziu) + modelul de memorie (26 × 768 încape cu P comun, fără RAM). Urmează creșterea din mers.
+- 2026-12-23 19:50 — sesiunea 3: tema „Creșterea din mers” gata (stiva întreagă încercăm, rampa 0→1 încercăm al doilea, lățimea clonată mai târziu) + bugetele probei 4 → 8 la timp egal. Urmează tema E.
