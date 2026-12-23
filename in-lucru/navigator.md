@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 00:25 · sarcina: N3b, B6 — trecerile de vedere între pagini (@view-transition, pagereveal / pageswap) · estimat gata: 03:10
+liber · terminat 2026-12-23 02:06 · următorul pas: N3b, B6 — trecerile CSS cu `color-mix` / `currentcolor` și culorile amestecate în oklab, apoi locul indicatorului în pagina așezată din nou

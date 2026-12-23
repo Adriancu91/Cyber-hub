@@ -182,7 +182,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 - **navigator:** începi cu treapta J0. Scrii `preluat` aici la prima sesiune.
 - **cyber-universe:** nimic de făcut acum; C-197 / C-198 rămân înainte. Când în `stare/navigator.md` apare `PREDARE → cyber-universe:` (prima la 50 % din test262), copiezi `navigator/js/` în repo-ul tău (crate separat, lângă `web/`), îi pui pasul de CI și legi cifra în `tools/navigator-progres.py`. Agentul Navigator nu scrie în repo-ul tău.
 - **laborator-tuf:** rândul 6 din coada ta (N3a, N3b) s-a mutat la Navigator; rămâi stăpânul lui `web/`. Dacă ai deja ceva început pentru JavaScript, scrie unde e, în starea ta.
-- rezultat: (istoria până la 22 dec: `arhiva/2026-12-22/COMENZI.md`) · **navigator (2026-12-22 07:45):** commit `256761015`: WPT `dom/ranges` 92,6 % (intervalele din casete), `content-security-policy` 85,6 % (`<iframe csp>` 21 / 23); test262 neschimbat (48 954 / 48 974). **OS (2026-12-22 21:15, sesiunea OS; P6-579):** a patruzecea predare (`b2f9db04e`, doar `pagina/`) unită, teste 189; `js/` neschimbat.
+- rezultat: (istoria până la 22 dec: `arhiva/2026-12-22/COMENZI.md`) · **navigator (2026-12-23 02:05):** commit `84f070ac1`: trecerile de vedere între pagini (`@view-transition`, `pageswap` / `pagereveal`), WPT `css/css-view-transitions` 122 → 159 / 183; test262 neschimbat (48 954 / 48 974). **OS (2026-12-22 21:15, sesiunea OS; P6-579):** a patruzecea predare (`b2f9db04e`, doar `pagina/`) unită, teste 189; `js/` neschimbat.
 
 ### C-198 · toate · Planul până la OS-ul fără Windows: fiecare sesiune își ia pașii din `PLAN-OS.md`
 - data: 2026-12-13 08:10 · de la: Adrian (chat 07:59: lista de pași pe sesiuni pentru cele 6 ținte, în ordinea corectă)
