@@ -4,8 +4,10 @@
 no other brake than the emergency one at 98 C.
 
 Runs by itself, every 5 seconds:
-- SURVIVAL MODE at the first moment on battery (no mains, or discharging with the charger in) or with the battery
-  under 98 % (under the level it had when the last survival ended, if that was lower):
+- SURVIVAL MODE (centre's correction of 24 Dec 00:16, M-24) when the battery shows 97 % or less (under the level it had
+  when the last survival ended, if that was lower), or when the mains are missing for more than 60 seconds without a
+  break. A short dip on battery with the percentage unchanged is only counted (~/laborator-ci/paza-baterie.log);
+  an ALARM goes to the centre at once only if they pass 10 in an hour or one lasts more than 30 seconds:
   (1) all heavy work frozen (SIGSTOP): everything under the CI loop (ci-tuf.sh) and the candidate clock
       (candidat-ceas.sh), and the R4 exam download (aduce.py); nothing is killed;
   (2) the power profile "power-saver" (powerprofilesctl, no administrator rights);
@@ -14,7 +16,8 @@ Runs by itself, every 5 seconds:
   (4) the relay, the Dispatcher and the sessions are not touched;
   (5) an ALARM line in posta/centru.md of the hub with the time and the battery, one line for every 10 % lost and
       one when the mains come back;
-  (6) back to normal (the profile and the brightness from before, SIGCONT) after 10 minutes on mains without a break.
+  (6) back to normal (the profile and the brightness from before, SIGCONT) after 10 minutes on mains without a break
+      and the battery no longer falling.
 - the emergency brake: the processor above 98 C for a minute -> one slot less (down to 2) from the next pass; a slot
   taken so is given back after an hour without heat, up to the count it had.
 - the slots live in ~/laborator-ci/locuri, which ci-tuf.sh reads at the start of each pass;
@@ -38,6 +41,8 @@ HUB = Path(__file__).resolve().parents[2]
 TICK, CALM_S, HOT_C, HOT_S, RAISE_S = 5, 600, 98.0, 60, 3600
 MAX_SLOTS, MIN_SLOTS = 8, 2
 LOW_PCT = 98
+OFF_S, DIP_LONG_S, DIPS_PER_H = 60, 30, 10
+DIPS = CI / "paza-baterie.log"
 ROOTS = ("ci-tuf.sh", "candidat-ceas.sh", "examene/r4/program/aduce.py")
 
 
@@ -210,13 +215,15 @@ def main():
     except OSError:
         print("paza-banc: ruleaza deja", file=sys.stderr)
         return 1
-    say(f"pornit (pid {os.getpid()}): supravietuire la baterie sau sub {LOW_PCT} %, frana {HOT_C:g} C, "
+    say(f"pornit (pid {os.getpid()}): supravietuire sub {LOW_PCT} % sau {OFF_S} s fara priza; treceri scurte doar numarate, frana {HOT_C:g} C, "
         f"{CALM_S // 60} min pe priza pana la reluare, locuri {slots()}")
     frozen_at, mains_since = None, time.time()
     hot_since, last_change, next_note = None, time.time(), time.time()
     worst, low_mark, floor = 0.0, None, LOW_PCT
     saved_profile, saved_bright = None, None
     taken = 0       # slots taken by the heat brake: only those are given back
+    off_since, off_pct, dips, warned = None, None, [], 0.0
+    pct_at_mains = None
     while True:
         time.sleep(TICK)
         now = time.time()
@@ -226,17 +233,35 @@ def main():
         low = pct is not None and pct < floor
         if c is not None and frozen_at is not None:
             worst = max(worst, c)
-        if frozen_at is None and (not mains or low):
+        # A dip on battery: counted while it lasts; survival only past OFF_S.
+        if not mains and off_since is None:
+            off_since, off_pct = now, pct
+        if mains and off_since is not None:
+            took = now - off_since
+            dips = [t for t in dips if now - t < 3600] + [off_since]
+            with DIPS.open("a", encoding="utf-8") as f:
+                f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(off_since))} pe baterie {took:.0f} s, "
+                        f"bateria {off_pct} -> {pct} %\n")
+            if frozen_at is None and (took > DIP_LONG_S or (len(dips) > DIPS_PER_H and now - warned > 3600)):
+                warned = now if len(dips) > DIPS_PER_H else warned
+                alarm(f"**ALARMĂ {time.strftime('%H:%M')}: treceri scurte pe baterie** — ultima {took:.0f} s, "
+                      f"{len(dips)} în ultima oră, bateria {pct} % (fără oprire: modul de supraviețuire pornește doar sub "
+                      f"{LOW_PCT} % sau după {OFF_S} s fără priză).")
+            off_since = None
+        long_off = off_since is not None and now - off_since > OFF_S
+        if frozen_at is None and (long_off or low):
             n = signal_all(signal.SIGSTOP)
             frozen_at, worst, low_mark, mains_since = now, c or 0.0, pct, (now if mains else None)
+            pct_at_mains = pct
             saved_profile, saved_bright = profile(), brightness()
             profile("power-saver")
             brightness(0)
-            why = "e pe baterie" if not mains else f"bateria a scăzut sub {floor} % pe priză"
+            why = (f"e pe baterie de peste {OFF_S} s" if long_off else f"bateria a scăzut sub {floor} %")
             alarm(f"**ALARMĂ {time.strftime('%H:%M')}: laptopul {why}, bateria {battery()} %** (procesorul {c or 0:.0f} C, "
                   f"placa {gpu_temp() or 0:.0f} C). **Modul de supraviețuire:** munca grea oprită (SIGSTOP la {n} procese: "
                   f"bancul, candidatul, descărcarea R4), profilul „putere mică”, ecranul la minimum, fără suspendare; "
-                  f"releul, Dispecerul și sesiunile merg. Revin la normal după {CALM_S // 60} minute neîntrerupte pe priză.")
+                  f"releul, Dispecerul și sesiunile merg. Revin la normal după {CALM_S // 60} minute neîntrerupte pe priză, "
+                  f"cu bateria care nu mai scade.")
             continue
         if frozen_at is None:
             pass
@@ -250,9 +275,11 @@ def main():
             continue
         else:
             if mains_since is None:
-                mains_since = now
+                mains_since, pct_at_mains = now, pct
                 alarm(f"{time.strftime('%H:%M')}: **priza a revenit**, bateria {battery()} %; revin la normal după "
-                      f"{CALM_S // 60} minute neîntrerupte.")
+                      f"{CALM_S // 60} minute neîntrerupte, cu bateria care nu mai scade.")
+            if pct is not None and pct_at_mains is not None and pct < pct_at_mains:
+                mains_since, pct_at_mains = now, pct       # still falling on mains: the 10 minutes start again
             if now - mains_since < CALM_S:
                 continue
             n = signal_all(signal.SIGCONT)
