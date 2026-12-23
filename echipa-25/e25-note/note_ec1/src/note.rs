@@ -22,6 +22,11 @@ pub struct Pereche {
     pub a: Option<i64>,
     pub b: Option<i64>,
     pub rezultat: Option<i64>,
+    /// N3: `operatie` (adunare / scadere / …) și `formulare` (noua / generator).
+    pub operatie: String,
+    pub formulare: String,
+    /// Textul întrebării (intră în raport și în fișierul celor 20 de răspunsuri).
+    pub intrebare: String,
 }
 
 /// Un examen: perechile, în ordinea din fișier, și `cuvinte_cheie` (categorie → expresii).
@@ -135,9 +140,9 @@ pub struct NotaFormulari {
 }
 
 impl NotaFormulari {
-    /// `procent = round(100 · total / total_din, 2)`; la 200 de perechi e exact (jumătăți), fără rotunjire.
+    /// `procent = round(100 * total / total_din, 2)` (împărțirea lui Python pe întregi e rotunjită corect, ca în f64).
     pub fn procent(&self) -> f64 {
-        100.0 * self.total as f64 / self.total_din as f64
+        crate::pyfmt::round_py((100 * self.total) as f64 / self.total_din as f64, 2)
     }
 }
 

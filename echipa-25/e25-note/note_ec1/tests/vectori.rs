@@ -123,6 +123,7 @@ fn examen(j: &J) -> Examen {
             a: opt_i("a"),
             b: opt_i("b"),
             rezultat: opt_i("rezultat"),
+            ..Default::default()
         });
     }
     ex
@@ -180,7 +181,7 @@ fn nota_n4() {
             && n.sociale_din as i64 == py.get("sociale_din").i()
             && n.pe_categorie == pe_categorie_py(py.get("pe_categorie"))
             && n.nu_scrie_in_text as i64 == py.get("nu_scrie_in_text").i()
-            && (n.procent() * 100.0).round() / 100.0 == py.get("procent").f();
+            && n.procent() == py.get("procent").f();
         b.verifica(la_fel, || format!("nota N4 {:?} vs {:?}", n, py));
     }
     b.gata();

@@ -16,3 +16,19 @@ verdictele Python; `cargo test` le compară cu crate-ul `note_ec1`.
 cuvânt” la pasul 3 din `norm` → 2.863/2.940; fără revenirea la grupa `.ddd` anterioară → 2.075/2.100; fără `\x1c`–`\x1f` ca
 spații → 2.066/2.100.
 Toate sunt SIMULARE pe procesor, în cloud; nimic pe placă.
+
+---
+
+# PREDICTIE — pașii 5–6 (scrisă 23 dec 2026, 18:13, înainte de orice rulare a probelor noi)
+
+**Proba 5 (N3 + N5):** un program nou (`vectori/fa_raport.py`, Python 3.12.10, funcțiile uneltei Kronos neschimbate) face
+examene de probă (calcule, R1) și răspunsuri de probă; crate-ul trebuie să dea aceleași note (toate câmpurile).
+**Proba 6 (fișierele):** același program rulează `examen_ec1.noteaza` adevărat (doar modelul, rețeaua și ceasul înlocuite
+cu unele de probă) pe dosare de probă; crate-ul scrie raportul JSON și fișierul celor 20 de răspunsuri, care trebuie să fie
+**identice la octet**. Pragul (din SARCINA, nu se schimbă): 100 % la fel, identic la octet.
+
+**Ce cred că iese la prima rulare:** N3 100 % (potrivirea numerelor e deja verificată); N5 1–5 nepotriviri (clasa de
+cuvinte a notei de limbă, `isupper`, lista de cuvinte fără diacritice, rotunjirea la 2 zecimale); raportul: 1–3 diferențe de
+octet (scrierea numerelor cu virgulă ca Python — „1e-05”, „50.0” —, rotunjirea secundelor, ordinea cheilor); cele 20 de
+răspunsuri: alegerea la întâmplare (generatorul lui Python) iese bine din prima cu ~60 %. După reparare (doar în crate), 100 %.
+Șansa ca totul să iasă identic din prima: ~15 %.

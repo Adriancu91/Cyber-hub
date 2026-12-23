@@ -1,4 +1,4 @@
-//! `note_ec1` — logica notelor de conversație ale lui Kronos (examenul EC-1: N1, N2, N4), scrisă de noi după regulile
+//! `note_ec1` — logica notelor de conversație ale lui Kronos (examenul EC-1: N1–N5 și fișierele de rezultat), scrisă de noi după regulile
 //! citite din unealta Python a lui Kronos (vezi `REGULI-NOTARE.md`, alături). Modelul stă în spatele trăsăturii
 //! [`Model`]: crate-ul construiește textul dat modelului, taie răspunsul, potrivește cheile, numără și face biții pe octet
 //! din nații primiți de la model.
@@ -10,11 +10,16 @@
 
 extern crate alloc;
 
+pub mod aleator;
 pub mod model;
 pub mod n1;
+pub mod n3;
+pub mod n5;
 pub mod note;
 pub mod numere;
 pub mod potrivire;
+pub mod pyfmt;
+pub mod raport;
 #[allow(clippy::all)]
 mod tabele;
 pub mod text;
@@ -26,6 +31,12 @@ pub use note::{noteaza_chat, noteaza_formulari, Examen, NotaChat, NotaFormulari,
 pub use numere::{corect_calcul, numere_din, Numar};
 pub use potrivire::{contine, norm};
 pub use text::{gata_randul, intrebarea, strip, taie};
+pub use n3::{noteaza_calcule, NotaCalcule};
+pub use n5::{noteaza_r1, Cunoscute, NotaR1, PerecheR1};
+pub use raport::{alege_20, cale_douazeci, raport_json, rezultate, tabel_20, Antet, Fel, Note, Rezultat, Secunde};
+
+/// Câte simboluri scrie modelul la N5 (`SIMBOLURI_R1` din `examen_ec1.py`; promptul e câmpul `prompt` al setului R1).
+pub const SIMBOLURI_R1: usize = 64;
 
 /// Versiunea Unicode a tabelelor (trebuie să fie cea a lui Python-ului care rulează EC-1 în Windows).
 pub const VERSIUNE_UNICODE: &str = tabele::VERSIUNE_UNICODE;
