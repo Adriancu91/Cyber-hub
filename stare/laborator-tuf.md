@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-23 17:11 (ora României) · **de:** sesiunea Laborator TUF — coada nouă (L1–L6, centrul 17:00): **L1 p. 1 gata**, documentele suitei fără pierderi (P6-TUF-121, `wip/tuf-sdoc`); lucrez la L1 p. 2 (foile)
+**Actualizat:** 2026-12-23 17:37 (ora României) · **de:** sesiunea Laborator TUF — **L1 p. 1 și p. 2 gata** (documentele suitei `wip/tuf-sdoc`, foile .xlsx `wip/tuf-foi`, de unit de OS); placa laptopului: paznicul gata, codul PASUL-1b în lucru
 
 ## Acum
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.

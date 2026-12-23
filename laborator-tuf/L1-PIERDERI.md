@@ -14,5 +14,11 @@ Scrisă pentru rândul L1 din `COADA-UNELTE.md`. Se ține la zi la fiecare lot. 
 | Completarea atributelor implicite (proba §10 p. 16) | nu se face; fișierul rămâne exact cum a venit | motivat: mai strict pentru „fără pierderi” |
 | Semnul „·” | apare ca pătrat | litera lipsește din fontul OS-ului |
 
-## Foile (`.xlsx`, foile suitei) în Tabele — partea 2, urmează
+## Foile `.xlsx` — P6-TUF-122, `wip/tuf-foi`
+**Proba e verde:** cele 6 foi bune de probă K.G.B. (`office/kgb/testdata/etapa3/files/xlsx`) ies la fel după salvarea prin modulul `kgb-sheets`, în OS: foile, fiecare valoare, fiecare formulă și părțile fișierului. Cele 4 stricate sunt refuzate și nu se scrie nimic pentru ele.
+| Ce | Azi | De ce / când |
+|---|---|---|
+| `.xlsx` deschis în fereastra Tabele | nu încă: Tabele deschide doar CSV | lotul următor de la foi |
+| Foile suitei (format propriu) | formatul nu e încă descris de `suita-os` | când apare `suita-os/formate/` |
+| Stilurile celulelor (culori, fonturi) | nu sunt în comparație | modulul le păstrează; de adăugat la probă |
 ## `.docx` — partea 3, după foi
