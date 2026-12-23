@@ -41,7 +41,7 @@ Doar citire și socoteli. Nu am scris și nu am copiat cod. Nu am folosit nicio 
 - Socotelile N1 (raportul pașilor AdamW) și N2 (S/(V·N)) sunt făcute cu Python, cifrele sunt scrise în `COD-NOU.md`.
 - Nimic copiat sau tradus din alte implementări. Nicio sursă din afara proiectului, în afară de datele Unicode.
 
-## Runda a treia (pașii 8–9, 23 dec 19:33–20:30)
+## Runda a treia (pașii 8–9, 23 dec 19:33–19:41)
 - **OS** (`main` la `6a08c8b`): `kernel/src/drivers/gpu_i14.rs`, `kernel/src/shell/{antrenare_mini,antrenare_ferestre,
   antrenare_model513,antrenare_copiaza_pachet,reluare,coada_lista,auto,ciclu}.rs`, `user/src/kgr.rs`, `kernel/Cargo.toml`.
 - **Cyber-GPU** (`g0-g2-fundatie` la `2a59e80`): doar ordinea commit-urilor (`git merge-base`) și `train_step.rs:3909-3913`.

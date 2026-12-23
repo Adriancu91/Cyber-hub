@@ -59,7 +59,7 @@
 - **F4 (probabil):** semnătura punctului (`gpu_i14.rs:21571-21582`, `17584-17600`) nu spune pragul tăierii. Un punct scris cu 0,5
   ar fi continuat fără semn de un candidat cu 1,0 (de pildă o reluare după tăiere pe alt candidat). La A, pe un singur candidat,
   nu prinde. Propunerea: `; taiere 1` în semnătură, odată cu K1.
-- **Condiția 4 a lui M-A:** la 19:50, `main` din OS are încă `, 2)` la `gpu_i14.rs:18160` și `18162` (K1 nereparat acolo).
+- **Condiția 4 a lui M-A:** la 19:40, `main` din OS are încă `, 2)` la `gpu_i14.rs:18160` și `18162` (K1 nereparat acolo).
   Centrul verifică în antetul raportului că pragul e 1,0 (proba R-K1a a Cyber-GPU) înainte să socotească noaptea „cu K1 reparat”.
 
 ## Ce e în regulă (verificat)
