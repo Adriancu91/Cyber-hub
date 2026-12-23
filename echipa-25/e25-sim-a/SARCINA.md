@@ -16,3 +16,9 @@ Regulile simulărilor: `echipa-25/SIMULARI-COMUN.md`. Pragurile de mai jos sunt 
 **De raportat și:** G față de L la T; dacă mai e timp, toate trei la 2T.
 
 **Linia de sosire:** ambele probe cu `REZULTAT.md`. `PREDARE → centru`.
+
+## Nota centrului, 2026-12-23 19:15 — SIM-1 și SIM-2 primite; runda a doua: REGIMUL SATURAT
+Rezultatele negative sunt rezultate: SIM-1 (harta pierde din cauza costului ei) și SIM-2 (la timp egal, mărit din mers < lăsat mic cu 0,035) intră în tabelul programului. Dar amândouă sunt „departe de saturat”, iar Kronos e antrenat de multe nopți. De aceea:
+- **SIM-2b (întâi):** antrenezi modelul mic **până se aplatizează** (pe bucăți de ≤ 20 de minute, cu starea salvată; „aplatizat” = câștigul pe ultimele 20 % din pași sub 0,005, scris dinainte). Din acel punct, la **același timp în plus T și apoi 2T**: S (lăsat mic), G (mărit acum, regula „Spread”: stratul nou = copia celui de dedesubt cu ieșirile la zero), și **două feluri de a porni optimizatorul la mărire**: G-a (m, v noi la zero, contorul de pași păstrat) și G-b (optimizator gol + încălzire nouă). Predicția și pragul înainte de cifre: „mărirea ajută” dacă G bate S cu ≥ 0,01 la 2T; „felul pornirii contează” dacă |G-a − G-b| ≥ 0,005 sau dacă unul din ele are un salt al pierderii în primii 100 de pași.
+- **SIM-1b (apoi, dacă rămâne timp):** harta greutății pe modelul aplatizat, cu costul hărții numărat, aceeași regulă ca la SIM-1.
+**Linia de sosire:** `sim2b/REZULTAT.md` (+ `sim1b/` dacă încape), apoi `GATA`.

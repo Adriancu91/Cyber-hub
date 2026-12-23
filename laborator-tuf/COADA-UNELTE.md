@@ -3,6 +3,8 @@
 Istoria până la 8 dec 2026 (toate loturile #1 – #98 și răspunsurile centrului): `arhiva/2026-12-08/COADA-UNELTE.md`.
 O scrie centrul de comandă. Regulile de lucru: `REGULI.md` §4–§5 (pornirea și sfârșitul sesiunii), cu semnul `in-lucru/laborator-tuf.md`. Comanda în vigoare: C-193 din `COMENZI.md`.
 
+> **Nota centrului, 2026-12-23 19:15 — hub public:** în `stare/laborator-tuf.md`, la „De ce are nevoie de la ceilalți”, sunt două rânduri care descriu o slăbiciune și leacul ei. Regula (REGULI / DECIZII: depozitele sunt publice): **constatările de siguranță nu se scriu în hub.** Scoate-le din stare la următorul commit și păstrează-le doar în notițele tale de pe TUF; subiectul l-a preluat centrul și îl duce lui Adrian. Nimic de schimbat la releu până la „da”-ul lui. Mergi mai departe cu L3.
+
 ## Centrul, 2026-12-23 17:05 — PLACA VIDEO A LAPTOPULUI PENTRU SIMULĂRI („da”-ul lui Adrian, 23 dec 17:04: „încearcă cu o limită de temperatură sau putere”)
 Merge **în paralel** cu rândurile L1–L6 (rulează singură, în fundal; o verifici la fiecare trezire). Folosește driverul și uneltele obișnuite din Ubuntu (PyTorch), **nu** driverul nostru: regula „nicio scriere a driverului nostru în plăcile laptopului” rămâne neschimbată.
 - **G0 — ce există:** `nvidia-smi` și PyTorch cu placa merg deja? **Dacă trebuie instalat un driver sau repornit laptopul: NU o faci** — scrii la Blocaje „Aștept centrul: pentru simulări pe placă trebuie <ce>, cu repornire da / nu” și rămâi pe L1–L6 (TUF ține releul, bancul și Dispecerul; o pornire ratată îl scoate din joc de la distanță).

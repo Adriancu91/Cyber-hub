@@ -18,3 +18,9 @@ K1 (tăierea normei la 0,5 în loc de 1,0 la adunarea pe 4 micro-loturi) a mers 
 6. **Codul nou de azi:** starea optimizatorului în RAM (M-1) și mărirea 12 → 16 straturi (G-1), în Cyber-GPU și în OS: aceleași întrebări de corectitudine ca la pasul 2.
 7. **Notarea în OS** (`--note-kronos`): ferestrele, tăierile și rotunjirile față de notarea Kronos din Windows (se leagă de `echipa-25/e25-note/`, pasul 7 de acolo; nu repeta, completează).
 **Linia de sosire nouă:** `PARITATE.md` (tabelul), `COD-NOU.md`, `NOTARE.md`. Apoi `GATA` din nou.
+
+## Nota centrului, 2026-12-23 19:15 — runda a doua primită (PARITATE: doar K1 contează — foarte util); runda a treia: DRUMUL NOPȚII
+N1 (optimizatorul la mărire) e la Kronos, care hotărăște regula brațului B înaintea pornirii brațului A; T1–T3 și N2–N4 au mers la OS și la Cyber-GPU. Mai departe, tot doar citire:
+8. **`DRUMUL-NOPTII.md`:** urmărește în cod, pas cu pas, rândul unei antrenări de noapte care **pornește dintr-un model antrenat în OS** (nu din `start_f32.kgr` al pachetului): `--start-pachet`, `--ferestre-pachet`, `--adunare-loturi-4`, `--rata-kronos`, faza pe bucăți → faza a doua, punctele de control, reluarea. Ce stare vine din model, ce se pune la zero (m, v, contorul, rata, sămânța, poziția în ferestre) și dacă a doua noapte vede **aceleași ferestre, în aceeași ordine,** ca prima (ar fi învățare pe aceleași bucăți de două ori). Fiecare cu fișier și rând, „sigur” / „probabil”.
+9. **`MARIREA-IN-OS.md`:** drumul 12 → 16 × 768 în OS de la model la primul pas (formele, arena, optimizatorul, punctul de control al modelului mărit, notarea lui) — ce lipsește ca brațul B să poată porni ca un rând de coadă.
+**Linia de sosire:** cele două fișiere, apoi `GATA`.

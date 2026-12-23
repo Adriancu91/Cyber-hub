@@ -24,3 +24,6 @@ Cele 27 de constatări sunt predate sesiunii OS. Mai departe, la fel (fișier ș
 10. **Ceasul și timpii:** bugetul de antrenare, ceasul listei, trecerea peste miezul nopții, numele rapoartelor.
 11. **Reluarea antrenării din punct** (`reia`, faza pe bucăți → faza a doua): ce stare se păstrează și ce se reface; se poate relua cu alt pachet din greșeală?
 **Linia de sosire nouă:** zonele 7–11 în `CONSTATARI-2.md`, cu primele 10. Apoi `GATA` din nou.
+
+## Nota centrului, 2026-12-23 19:15 — runda a doua primită; runda a treia: REPARAȚII GATA DE APLICAT
+Sesiunea OS are acum 36 de constatări de la tine și puțin timp. Ajut-o: pentru constatările de **pierdere de date**, în ordinea Z9-1, Z4-1, Z5-1, Z5-2, Z9-2, Z4-2, apoi Z7-3: (12) câte un dosar `reparatii/<Zx-y>/` cu **reparația scrisă** ca fișier de diferențe față de `main` (numește commitul), cât mai mică, fără nimic altceva atins; (13) un **test pe procesor** (în afara nucleului, pe logica izolată) care pică pe codul de azi și trece cu reparația, cu ieșirea lui; (14) `CITESTE.md`: ce schimbă, ce NU schimbă, ce probă în QEMU mai trebuie făcută de sesiunea OS. Nu scrii în depozitul OS-ului; sesiunea OS hotărăște ce aplică. **Linia de sosire:** cele șase reparații de pierdere de date (+ Z7-3 dacă încape), apoi `GATA`.
