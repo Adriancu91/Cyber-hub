@@ -32,3 +32,14 @@ cuvinte a notei de limbă, `isupper`, lista de cuvinte fără diacritice, rotunj
 octet (scrierea numerelor cu virgulă ca Python — „1e-05”, „50.0” —, rotunjirea secundelor, ordinea cheilor); cele 20 de
 răspunsuri: alegerea la întâmplare (generatorul lui Python) iese bine din prima cu ~60 %. După reparare (doar în crate), 100 %.
 Șansa ca totul să iasă identic din prima: ~15 %.
+
+## Ce a ieșit (23 dec 2026, ~18:20; textul de mai sus neschimbat)
+**Identic la octet din prima rulare**, fără nicio reparare în crate: 5 probe (200 de perechi N3, 600 de răspunsuri R1,
+400 N2 + N4, 136 N1); raportul JSON și fișierul celor 20, SHA-256 și lungime, la fel la toate 5. Alegerea celor 20 dă și
+pe fișierul real `20_raspunsuri_S218_kc1.md` aceiași 20 de identificatori. Predicția mea (~15 % șansă) a fost prea pesimistă.
+**Proba de mutație** (o greșeală pusă în crate, apoi codul pus la loc): prag 0,9 → 0,8, majuscula socotită și la primul
+cuvânt, `splitlines` fără `\x85`/`\u2028`, `|` nescăpat în tabel, pragul notației cu exponent, secundele nerotunjite, N3
+`pe_formulare` greșit, altă ramură în `sample`, apostroful nescos → toate prinse. **Una NU a fost prinsă la început:** regula
+„fără diacritice e greșeală” (vectorii nu aveau cuvinte ca „si”, „buna”). Am adăugat astfel de răspunsuri în
+`fa_raport.py` (doar vectorii, nu crate-ul), am refăcut vectorii; acum mutația e prinsă, iar crate-ul (neschimbat) dă tot
+identic. Toate sunt SIMULARE pe procesor, în cloud; nimic pe placă.

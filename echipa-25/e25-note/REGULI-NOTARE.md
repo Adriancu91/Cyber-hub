@@ -1,4 +1,4 @@
-# EC-1: cum se calculează exact N1, N2 și N4 (citit din cod)
+# EC-1: cum se calculează exact N1–N5 și fișierele de rezultat (citit din cod)
 
 Scris de `e25-note`, 23 dec 2026, din depozitul Kronos (`Adriancu91/cyberspace`, commit `8e5cefbc`), doar citit:
 `unelte/examen_ec1.py`, `unelte/examen_chat.py`, `unelte/examen_formulari.py`, `unelte/examen_calcule.py`,
@@ -89,3 +89,80 @@ de Python (3.12.10 la Kronos: compensarea din `sum()`, Unicode 15.0 — crate-ul
 
 ## 9. Verificarea
 Vectorii din `vectori/vectori.json` (Python 3.12.10, unealta neschimbată) dau același verdict cu crate-ul `note_ec1` la toți (vezi `PREDICTIE.md`, „Ce a ieșit”): `cargo test` în `note_ec1/`.
+
+---
+
+*Secțiunile 10–12 adăugate pe 23 dec 2026, 18:25 (pașii 5–6), din Kronos commit `bed0c4e` (față de `8e5cefbc` s-a schimbat
+doar un fișier de 20 de răspunsuri în `docs/`; uneltele sunt aceleași): `unelte/examen_calcule.py`, `unelte/romana_raspunsuri.py`
+(`taie`, `spune_nu_scrie`, `nota_*`, `noteaza`, `numere`, `numar_intreg`, `cuvant_principal`), `unelte/ortografie_ro.py`
+(`citeste_lista`, `citeste_exceptii`, `Cunoscute`), `unelte/examen_ec1.py` (`noteaza`, `tabel_20`).*
+
+## 10. N3 (examenul de calcule, din 200)
+- Răspunsul: ca la N2 (80 de simboluri, `intrebarea(p["intrebare"])`, oprirea și tăierea de la §2–§3). (sigur)
+- Corect = `examen_calcule.corect` (§7, aceeași funcție). (sigur)
+- Nota: `pe_operatie` și `pe_formulare` = `"<corecte>/<toate>"` pe câmpurile `operatie` / `formulare`, **în ordinea primei
+  apariții** (nesortate, spre deosebire de N2 / N4); `total` = suma corectelor, `total_din` = nr. perechilor;
+  `nu_scrie_in_text` = câte răspunsuri au „nu scrie” după `lower()`; `fara_niciun_numar` = câte răspunsuri nu au niciun
+  număr (`numere_din` gol). Răspunsul lipsă = `""`. (sigur)
+
+## 11. N5 (R1 pe setul ascuns de 500)
+- Răspunsul: promptul e câmpul `prompt` al perechii, **întocmai**; cel mult **64** de simboluri, aceeași oprire devreme;
+  tăierea o face `noteaza` (`romana_raspunsuri.taie`, aceeași regulă ca §3). (sigur)
+- **Corect** (`nota_corect`), în ordinea asta: `fel` în (`da_nu`, `instr_da_nu`) → primul cuvânt din `norm(r)` = `norm(cheie[0])`;
+  `fel` în (`nu_scrie`, `instr_nu_scrie`) → `contine(r, "Nu scrie în text.")`; perechea are `numar` → `numar` e printre
+  `numere(r)` și nu „spune că nu scrie”; altfel toate bucățile din `cheie` apar (`contine`) și nu „spune că nu scrie”. (sigur)
+- „Spune că nu scrie” = una din „nu scrie”, „nu se spune”, „nu apare”, „nu este scris”, „nu e scris”, „nu stiu”, „nu sunt
+  sigur”, ca cuvinte întregi în `norm(r)`. (sigur)
+- `numere(r)`: pe textul ne-normalizat, `\d+(?:[.,]\d+)*` (cifre Unicode) de la stânga; o bucată fără `.`/`,` e un întreg;
+  cu `.`/`,`: dacă prima grupă are 1–3 cifre și toate celelalte exact 3, cifrele lipite („1,091” = „1.091” = 1091),
+  altfel nu e număr („2,5”). (sigur)
+- **În temă** (`nota_in_tema`): refuz → „spune că nu scrie”; are `numar` și numărul apare → da; altfel una din: `subiect`,
+  `cuvant_principal(subiect)` (dacă subiectul nu e gol), bucățile din `cheie` apare (`contine`). `cuvant_principal`: se scot
+  `(...)` (de la `(` la primul `)`), cuvintele `[\w'-]+`, dintre cele de ≥ 3 caractere (dacă există) cel mai lung, primul la
+  egalitate. (sigur)
+- **Limbă curată** (`nota_limba`): nu are `<|` sau `|>`; cuvintele = `[A-Za-zĂÂÎȘȚăâîșțÀ-ÖØ-öø-ÿ'’-]+` sau
+  `\d+(?:[.,]\d+)*`; între `minim` și 60 de cuvinte, unde `minim` = min(2, câte cuvinte are referința `raspuns`); cel
+  puțin 90 % (`stiute < 0.9 · n` → nu) sunt „știute”: număr, sau `lower()` fără `'’-` la margini e în lista de cuvinte
+  cunoscute sau în excepții sau (`lower()` întreg) printre cuvintele promptului, sau e un cuvânt cu majusculă care nu e
+  primul; niciun cuvânt (cu litere mici) de 3 ori la rând. `limba_curata_min2` = aceeași cu `minim` = 2. (sigur)
+- **Lista de cuvinte** (`citeste_lista`, `date/conversatie/cuvinte_ro.txt`): rândurile lui `splitlines()` (rupe și la `\r`,
+  `\v`, `\f`, `\x1c`–`\x1e`, `\x85`, `\u2028`, `\u2029`), cele ne-goale; `cuvânt<TAB>număr` (număr lipsă = 1, citit cu
+  `int()`). Un cuvânt fără diacritice **nu** e cunoscut dacă aceeași formă cu diacritice (ă/â→a, î→i, ș→s, ț→t) are un număr
+  ≥ 20 × numărul lui. **Excepțiile** (`date/conversatie/exceptii_ortografie.txt`; lipsă = niciuna): rândurile ne-goale care nu
+  încep cu `#`, fără spații la margini, cu litere mici. (sigur)
+- Nota: pe toate, pe instrucțiuni (cele 8 feluri `instr_*`), pe „vechi” (restul) și pe fiecare fel (sortat):
+  `n` și procentele corect / în temă / limbă curată / limbă curată min. 2 = `round(100 · corecte / n, 2)` (0,0 la `n` = 0),
+  `R1` = `round((corect + în temă + limbă) / 3, 2)`; `scor_R1` = `R1` pe toate. (sigur)
+
+## 12. Fișierele de rezultat
+- **Raportul** (`--iesire`): `json.dumps(rez, ensure_ascii=False, indent=1, default=str)`, scris ca octeți UTF-8, **fără rând
+  nou la sfârșit**. Cheile, în ordine: `model`, `fisier_model`, `sha256_model_inainte`, `sha256_model_dupa`, `dispozitiv`,
+  `manifest_sha256`, `N1` (`conv_bpb`, `octeti`, `inregistrari`, `pe_fel`), `N2` (doar `a`, `b`, `total`, `total_din`,
+  `pe_categorie`), `N3` (toată nota, §10), `N4` (toată nota, cu `procent`), `N5` (`toate`, `instructiuni`, `vechi`,
+  `pe_fel`, `scor_R1`; fiecare cu `n`, `corect`, `in_tema`, `limba_curata`, `limba_curata_min2`, `R1`), `secunde` (`N1`…`N5`,
+  `total`, fiecare `round(…, 1)`), `douazeci`, `raspunsuri` (`N2`/`N3`/`N4`: `examen`, `id`, `intrebare`, `raspuns`,
+  `corect` — la N2 partea `c` are `null`; `N5`: `id`, `raspuns` tăiat, `corect`, `in_tema`, `limba_curata`). (sigur)
+- Numerele cu virgulă se scriu ca `repr()` din Python („50.0”, „1e-05”, „1.961240664710072e-05”, „1e+16”); șirurile scapă
+  doar `"`, `\` și caracterele sub 0x20 (`\n`, `\t`, …, restul `\u00XX`), restul rămân ca atare. (sigur)
+- `fisier_model` = `str(Path)` și `douazeci` = `str(cale relativă)`: **în Windows cu `\`** (de exemplu
+  `docs\conversatie\ec1\20_raspunsuri_S218_kc1.md`, în JSON cu `\\`). `model` = numărul experimentului sau numele
+  dosarului fișierului `.pt`. (sigur pentru cod; forma cu `\` din Windows: probabil, n-am văzut un raport `--iesire` real)
+- **Cele 20** (`docs/conversatie/ec1/20_raspunsuri_<model>.md`, scris doar dacă nu există): `random.Random(2216).sample(
+  rezultate N2 + rezultate N4, 20)` (Mersenne Twister și `sample` din Python 3.12: la peste 21 + 4^⌈log₄ 60⌉ = 85 de rezultate,
+  cu mulțimea celor aleși); tabelul are titlul, o notă, capul de tabel și 20 de rânduri
+  `| nr | examen | id | întrebare | răspuns | corect/greșit |  |`, cu `|` → `\|` și rând nou → ` ⏎ ` doar în întrebare și
+  răspuns; `None` la N2 `c` se scrie „greșit”; rândurile cu `\n`, unul la sfârșit. (sigur; alegerea verificată și pe
+  fișierul real `20_raspunsuri_S218_kc1.md`: aceiași 20 de identificatori)
+- Pe ecran unealta mai scrie un rând JSON cu N1 rotunjit la 4 zecimale; nu e fișier, nu intră în probă.
+
+## 13. Nepotriviri găsite la pașii 5–6
+- **N5 citește două fișiere care nu sunt în `MANIFEST.json`**: lista de cuvinte `date/conversatie/cuvinte_ro.txt` și
+  excepțiile `date/conversatie/exceptii_ortografie.txt` (prin `romana_raspunsuri.noteaza` → `ortografie_ro`). Docstring-ul
+  uneltei spune că manifestul are „SHA-256 pentru tot ce citește examenul”; pentru N5 nu e așa (o listă schimbată schimbă
+  „limbă curată” fără refuz). Pre-înregistrarea K-C1 dă N5 „doar notat, fără prag”, deci nu atinge verdictul K-C1. Scris la
+  Blocaje; la Kronos nu repar nimic.
+
+## 14. Verificarea pașilor 5–6
+`vectori/fa_raport.py` rulează `examen_ec1.noteaza` adevărat pe 5 dosare de probă (200 de perechi N3, 600 R1, 400 N2 + N4,
+136 N1); `cargo test` (`tests/raport.rs`) refă raportul și cele 20 din aceleași intrări: **identice la octet** (SHA-256 și
+lungimea) la toate 5. Vezi `PREDICTIE.md`.

@@ -1,1 +1,2 @@
 - 2026-12-23 17:25: pașii 1–4 gata: REGULI-NOTARE.md (N1, N2, N4 din cod), crate-ul note_ec1 (no_std), 420 de răspunsuri de probă cu potrivire 100 % față de unealta Python; PREDARE → cyber-universe și → kronos. GATA.
+- 2026-12-23 18:28: pașii 5–7 gata: N3, N5 și fișierele de rezultat în crate (raportul și cele 20 identice la octet pe 5 probe, față de examen_ec1.noteaza adevărat), CINCI-NOTE.md; PREDARE → cyber-universe și → kronos. GATA.

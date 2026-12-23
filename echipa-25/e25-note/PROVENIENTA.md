@@ -12,3 +12,19 @@
   (cuvinte, numere, semne); verdictele le dau funcțiile uneltei Kronos importate neschimbate. Nicio întrebare și nicio cheie din
   examenele lui Kronos; nu sunt date de antrenare și nici examen.
 - Unelte: Python 3.12.10 (adus cu `uv`), Rust nightly 1.103 (doar `core` + `alloc`).
+
+## Pașii 5–7 (23 dec 2026)
+- **N3, N5, fișierele de rezultat** (`REGULI-NOTARE.md` §10–§12): citite din Kronos commit `bed0c4e` (`unelte/examen_calcule.py`,
+  `unelte/romana_raspunsuri.py`, `unelte/ortografie_ro.py`, `unelte/examen_ec1.py`), doar citire; codul Rust (`n3.rs`, `n5.rs`,
+  `raport.rs`, `pyfmt.rs`) scris de noi după reguli.
+- **`aleator.rs`**: Mersenne Twister MT19937 după articolul public al lui Matsumoto și Nishimura (1998); semănarea
+  (`init_by_array`) și `sample` / `_randbelow` după comportamentul documentat al lui Python 3.12, verificat pe vectori și pe
+  identificatorii fișierului real `20_raspunsuri_S218_kc1.md`.
+- **`pyfmt.rs`**: forma lui `repr(float)` și `round()` după documentația Python (cifrele cele mai scurte vin din formatarea
+  Rust `{:e}`); scrierea JSON după documentația modulului `json`.
+- **SHA-256 din `tests/raport.rs`**: după standardul public FIPS 180-4 (doar pentru teste).
+- **Vectorii** (`vectori/raport.json`): scriși de `vectori/fa_raport.py` cu `random.Random(2626)`, din bucăți inventate de noi;
+  notele și fișierele le scrie `examen_ec1.noteaza` neschimbat. Din fișierele reale ale lui Kronos intră doar 20 de
+  identificatori (`chat_…`, `form_…`) și numărul perechilor; nicio întrebare, niciun răspuns.
+- **`CINCI-NOTE.md`**: citit din Kronos `bed0c4e` și OS `6a08c8b1` (fișierele numite în antet).
+- Unelte: Python 3.12.10 (adus cu `uv`), Rust stabil 1.97.0 (doar `core` + `alloc`).
