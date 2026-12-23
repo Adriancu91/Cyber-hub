@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 00:30 · următorul pas: 2, context mai lung (examene/context/)
+ocupat · început 2026-12-23 04:25 · sarcina: pasul 2 din examene/COADA.md — context mai lung (examene/context/) · estimat gata: 07:00
