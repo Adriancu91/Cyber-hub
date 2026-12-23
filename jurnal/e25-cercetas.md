@@ -1,0 +1,1 @@
+- 2026-12-23 17:55 — sesiunea 1: tema V gata (3 fișe: Stream-K încercăm, curgerea pe 8 biți mai târziu, 4 biți nu) + modelul valurilor pe procesor (~12 % ideal la forma 3 × 8). Urmează tema M.

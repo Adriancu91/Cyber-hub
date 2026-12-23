@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 17:15 · sarcina: tema 1 (V) — pasul de antrenare mai rapid · estimat gata: 18:15
+liber · terminat 2026-12-23 17:55 · următorul pas: tema 2 (M) — modele mai mari în aceeași memorie

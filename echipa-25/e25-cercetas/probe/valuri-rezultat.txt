@@ -1,0 +1,9 @@
+forma | bloc | blocuri/unitate | folosirea DP | castig Stream-K (din timpul inmultirilor) | cele mai pierdute
+3072 simb | 128x128 | 1 | 96.9 % | 2.9 % | qkv.dW 108 bl 75%, proj.dW 36 bl 75%, qkv.inainte 432 bl 100%
+3072 simb | 128x128 | 2 | 77.6 % | 20.3 % | proj.dW 36 bl 38%, qkv.dW 108 bl 56%, qkv.dX 144 bl 75%
+3072 simb | 64x64 | 1 | 100.0 % | 0.0 % | qkv.inainte 1728 bl 100%, qkv.dX 576 bl 100%, qkv.dW 432 bl 100%
+3072 simb | 64x64 | 2 | 98.4 % | 1.5 % | proj.dW 144 bl 75%, qkv.dW 432 bl 90%, qkv.inainte 1728 bl 100%
+1536 simb | 128x128 | 1 | 86.2 % | 11.9 % | qkv.dX 72 bl 75%, qkv.dW 108 bl 75%, proj.inainte 72 bl 75%
+1536 simb | 128x128 | 2 | 76.6 % | 19.2 % | proj.dW 36 bl 38%, qkv.dW 108 bl 56%, qkv.inainte 216 bl 75%
+1536 simb | 64x64 | 1 | 100.0 % | 0.0 % | qkv.inainte 864 bl 100%, qkv.dX 288 bl 100%, qkv.dW 432 bl 100%
+1536 simb | 64x64 | 2 | 98.4 % | 1.3 % | proj.dW 144 bl 75%, qkv.dW 432 bl 90%, qkv.inainte 864 bl 100%
