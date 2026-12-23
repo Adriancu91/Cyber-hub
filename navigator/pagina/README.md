@@ -332,5 +332,16 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - Locurile din `@keyframes` pot fi scrise cu `calc()` (`calc(10%)`, `entry calc(10%)`).
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 46 (23 dec 2026)
+- **`animation-duration: auto`** (CSS Animations 2): valoarea de început a duratei e acum `auto`, nu `0s`. Scurtătura `animation` scrisă de scripturi pune `animation-duration: auto` în stil. **De la tine:** gazda trebuie să citească `auto` ca 0 s pentru o animație pe timpul paginii (și ca „cât ține derularea” pentru una legată de derulare); `getComputedStyle` dă `0s` cât `animation-timeline` e `auto`, altfel `auto`.
+- `getComputedStyle(el).animation` și `.transition` se fac acum din părțile lor calculate; gazda nu mai trebuie să răspundă pentru scurtături. Timpii cu `calc()` și unități de container (`2cqw`) se socotesc în legătură.
+- Numele unei animații care seamănă cu un cuvânt (`reverse`, `forwards`, `ease`, `infinite`) iese înapoi din scurtătură împreună cu partea care altfel l-ar lua (`normal reverse`).
+- Cadrele din `@keyframes` nu mai iau `animation-name`, `animation-duration` … (doar `animation-timing-function` și `animation-composition`) și nici `!important`. **Pentru gazdă**, dacă rulează singură animațiile: la fel.
+- Funcțiile de mers: `linear(…)` se scrie înapoi cum a fost scris (`linear(0, 1)`) și se desface doar în stilul calculat (`linear(0 0%, 1 100%)`); `steps()` cu `sibling-index()` sau `sign()` e adus la cel puțin 1 pas (2 la `jump-none`); `cubic-bezier()` cu `calc()` are x între 0 și 1 în stilul calculat; `steps(calc(0/0))` e refuzat.
+- **`css_motion`, de la tine (important):** un element ținut pe ecran doar de o trecere a lui `display` spre `none` nu trebuie dat ca „abia apărut” (`fresh`) la întrebarea următoare, altfel trecerea i se oprește. În arborele de probă: „văzut înainte” = și ce are `display` dat de `set_animated_style`.
+- **`focus()`** nu mai dă focusul unui element care nu se vede: sub `display: none`, într-un dialog închis, sub `hidden`, ori într-un element care trece spre `display: none` (acela e inert, CSS Display 4).
+- În arborele de probă: scurtătura `animation` dă fiecare cuvânt primei părți care îl poate lua, numele își păstrează literele.
+- `cyber_js` **nu s-a schimbat** în sesiunea asta.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.

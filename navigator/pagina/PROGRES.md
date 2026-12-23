@@ -10,7 +10,31 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (23 dec 2026, sesiunea 45)
+## Ultima măsurătoare (23 dec 2026, sesiunea 46)
+Loturile și țintele (rândurile lor în „Loturile”; la 162 ținta a fost scrisă după prima încercare, deci nu e o predicție curată):
+- **Partea 158, `animation-duration: auto` și unitățile de container în timpi:** cele patru fișiere din `parsing/` trec. **Atinsă** (și `keyframes-allowed-properties`).
+- **Partea 159, numele care seamănă cu un cuvânt al scurtăturii:** `style-animation-parsing` și `computed-style-animation-parsing` trec. **Atinsă.**
+- **Partea 160, `steps()` cu `sibling-index()` / `sign()`:** cele două fișiere `transition-timing-function-*` trec; pe sesiune `css/css-animations` ≥ 116 și `css/css-transitions` ≥ 100. **Atinsă: 119 și 101.**
+- **Partea 161, CSS Easing:** `css/css-easing` ≥ 11 / 13, `linear-timing-functions-syntax` ≥ 30 / 35. **Atinsă: 12 / 13, 34 / 35.**
+- **Partea 162, trecerea lui `display` spre `none`:** `display-interpolation` trece. **Atinsă.**
+- **Partea 163, `focus()` doar pe ce se vede:** `inert-while-transitioning-to-display-none` trece, fără scăderi la focus. **Atinsă.**
+
+Cu serverul WPT, doar local, în cloud. 0 căderi ale motorului. „Început” = programul sesiunii 45, construit din nou azi și rulat pe aceleași dosare.
+
+| Ce | Început de sesiune | Acum |
+|---|---|---|
+| `css/css-animations` | 110 / 135 | **119 / 135** |
+| `scroll-animations` | 69 / 233 (teste mici 930) | **79 / 233** (973) |
+| `css/css-transitions` | 98 / 130 | **101 / 130** |
+| `css/css-easing` | 9 / 13 (măsurat după partea 160) | **12 / 13** |
+| `web-animations`, `css/cssom`, `css/css-view-transitions` | 113 / 144, 197 / 276, 159 / 183 | la fel |
+| `html/interaction/focus`, `html/semantics/interactive-elements`, `shadow-dom/focus`, `html/semantics/popovers`, `selection`, `html/editing` | 190 / 206, 77 / 105, 33 / 38, 67 / 89, 105 / 132, 123 / 142 | la fel |
+
+**Căutarea scăderilor.** Fișierele picate puse lângă cele ale programului de dinainte, pe toate dosarele de mai sus: nimic pierdut. `HTMLLinkElement-load-event-002` sare și cu programul de la început (știut); `editing-0/autocapitalization/autocapitalize` a picat o dată cu mașina ocupată (8 / 8 teste mici, oprit de timp) și trece rulat singur, de două ori din două.
+**Viteza:** setul fix al paginii, cel mai bun din patru, rulate pe rând: 2 206 ms (programul de la început) → 1 889 ms: nicio încetinire (mașina a fost mai încărcată azi decât ieri; cifrele sar ±30 %).
+**Rămase la animațiile CSS (16):** `!important` peste animații (cere gazda să spună de unde vine valoarea), `rem` și variabilele care urmează o valoare animată (le socotește gazda), `revert-rule` (propunere), pagini în cadre.
+
+## Măsurătoarea dinainte (23 dec 2026, sesiunea 45)
 Loturile și țintele (rândurile lor în „Loturile”; la 156 ținta a fost scrisă după prima încercare, deci nu e o predicție curată):
 - **Partea 156, culorile în treceri și animații (Oklab, `color-mix()` cu `currentcolor`):** `animate-with-color-mix`, `-variadic` și `currentcolor-animation-001` trec. **Atinsă.**
 - **Partea 157, `animation-range`:** cele patru fișiere `-valid` / `-invalid` și `shorthand-end-zero-offset` trec, `shorthand` cel puțin 100 / 133. **Atinsă: toate opt trec, `shorthand` 133 / 133.**
