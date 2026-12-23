@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 13:01 · următorul pas: 6, conversația română valul doi (doar dacă o cere supraveghetorul Kronos)
+ocupat · început 2026-12-23 19:25 · sarcina: pasul 7 din coadă (R4 — subiectele oficiale EN / Bac, doar examen) · estimat gata: 23:00
