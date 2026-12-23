@@ -1,0 +1,8 @@
+2026-12-23 05:35 tura 1 ABATERE
+**Acum:** testul pe placa tocmai a pornit (la 118 s de la pornire), pasul 3 din 6 al listei automate. Inca nu sunt cifre de pasi, viteza sau pierderi, iar temperatura nu apare in datele primite.
+**Memorie:** libera aproape toata (~130.500 MiB), folosita doar ~209 MiB.
+**Retea si legaturi:** internet bun (100 Mb/s). Telecomanda si puntea sunt legate.
+**Atentie:** verificarea de sanatate are 1 avertisment. Nu sunt caderi de la pornire, dar exista rapoarte vechi de la kronos (15.12.2026).
+**Nepotrivire:** jurnalul a scris la 6,6 s ca lista automata s-a terminat, dar acum lista apare tot in lucru, cu testul nou pornit. Ultimul rand despre test e taiat.
+  abatere: [   8.920] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)
+
