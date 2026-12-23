@@ -27,7 +27,4 @@ verifică refăcând vectorii cu `python3.12 -I vectori/fa_vectori_examene.py <h
 - Aștept centrul: regula exactă a biților la examenele noi (cum se despart simbolurile promptului de ale răspunsului, cum se taie
   din stânga peste context) nu e în programele examenelor, ci în unealta Kronos care dă biții; în Kronos `5ae9247` n-am găsit-o
   (`LEGARE-EXAMENE.md`, punctul 3). Notarea nu depinde de ea.
-- Aștept centrul (de știut, nu o greșeală): la context, dacă `itemi_c2.jsonl` lipsește, C2/C3 ies goale fără refuz
-  (`REGULI-EXAMENE.md` §9).
-- Rămân de la runda a doua (duse de centru la Kronos / OS): N5 cu lista de cuvinte în afara manifestului; sumele celor
-  3 validări și martorul europarl la cele cinci note.
+- Aștept centrul (de știut, nu o greșeală): la context, fără `itemi_c2.jsonl`, C2/C3 ies goale fără refuz (`REGULI-EXAMENE.md` §9).
