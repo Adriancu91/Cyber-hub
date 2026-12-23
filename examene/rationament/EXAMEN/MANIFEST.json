@@ -1,0 +1,100 @@
+{
+ "nume": "RAT-1 (raționament: R1 bun-simț în română, R2 aritmetică în pași, R3 întrebări de știință)",
+ "scris": "2026-12-23",
+ "de": "agentul examene (pasul 3 din examene/COADA.md)",
+ "samanta": 20261223,
+ "fisiere": {
+  "r1_piqa_ron.jsonl": {
+   "sha256": "e4d56779a9ef3713aad7d47ad4c1d66f2c7fd3d0f9ef42817ebcd324db4e7152",
+   "octeti": 38075
+  },
+  "r2_gsm8k.jsonl": {
+   "sha256": "6387721602f84acd3daf760c12d09ddccb945825f21aa12ca2b8d8cc3a71ab7b",
+   "octeti": 992720
+  },
+  "r3_arc_easy.jsonl": {
+   "sha256": "0e437396e3d44d05d3a57de09c9c7393052f70ba3e43020a2495419391564a3e",
+   "octeti": 888036
+  },
+  "r3_arc_challenge.jsonl": {
+   "sha256": "de631b130b1dc1179bc220ecdc742fc860d71ae889fed153cd42acd2f3a2bf1d",
+   "octeti": 500950
+  },
+  "PROVENIENTA.json": {
+   "sha256": "680a1bbb62ffbf0449f956793e18ce0a824dbc09bff7bab34b2530a73f83b1f4",
+   "octeti": 1948
+  },
+  "README.md": {
+   "sha256": "816f5df6d29b7ee456f788b8b915a93ee388420695b18cdd08d4e2c8da1f62c3",
+   "octeti": 4157
+  },
+  "LICENTE.md": {
+   "sha256": "6be29c13727e9b0e3ca4715e5d97d8fce9f23cb5f188edf5e403b329d4a27cf0",
+   "octeti": 2712
+  }
+ },
+ "programe": {
+  "../program/comun.py": {
+   "sha256": "b88d77ba90ab60ee0def445b113c710cff2d3a76516bba5d95b79994b195c97b",
+   "octeti": 5618
+  },
+  "../program/aduna.py": {
+   "sha256": "8735401a0f470c0d211aad42e2f85265768e3cd99b798243f896e16508cf1014",
+   "octeti": 5905
+  },
+  "../program/construieste.py": {
+   "sha256": "762abfda60349ccd4da5478471f0110732ea2cc5929605679d67ce4b028853b4",
+   "octeti": 4440
+  },
+  "../program/noteaza.py": {
+   "sha256": "8c9dd80ebb3fe4028432355234f6e9a88676e9ee6dab55b7b38cbcb22daecdb8",
+   "octeti": 6074
+  },
+  "../program/scurgeri.py": {
+   "sha256": "edb6ab8a02cc7eb64d93e15582629dacb198b1c2a21752504b4bb4c86878bfac",
+   "octeti": 6289
+  },
+  "../program/aduna_surse.py": {
+   "sha256": "8cdbb817b068a7590df1f26e0b6f2bf4629addac786ba4a3e1d8a6da8be8c64e",
+   "octeti": 8929
+  },
+  "../program/sume.py": {
+   "sha256": "84b29474c0ca1fa8eebfe95fc040eb3270bc02d740485b6dcb5114572edbb892",
+   "octeti": 3501
+  },
+  "../program/test_rationament.py": {
+   "sha256": "7da222d7fd1c4c0b876c7d6e74032d1e5a25bd625678f293a98d9154c8789dd2",
+   "octeti": 6945
+  }
+ },
+ "desfacute": {
+  "itemi_rat.jsonl": {
+   "sha256": "26220f551c4d12036b4fa0016094aa30eb3cf6eb9bf85c00e12210f9f98a5615",
+   "octeti": 10504290,
+   "randuri": 25676
+  }
+ },
+ "regula": {
+  "alegere": "varianta cu cei mai puțini biți pe octet (acc_norm) sau în total (acc_brut); la egalitate creditul se împarte",
+  "principala": {
+   "R1": "acc_norm",
+   "R2": "bpb_calcule",
+   "R2-variante": "acc_brut",
+   "R3-easy": "acc_norm",
+   "R3-challenge": "acc_norm"
+  },
+  "R2_variante": "răspunsul corect + 3 numere din aceeași problemă: întâi rezultate intermediare din rezolvarea omului, apoi numere din enunț, apoi răspunsurile altor probleme",
+  "R2_calcule": "fiecare număr scris imediat după „=” în rezolvarea omului; promptul = enunțul + rezolvarea până la „=” inclusiv"
+ },
+ "format_prompt": {
+  "intrebare": "Întrebare: {intrebare}\\nRăspuns:",
+  "brut": "propoziția R1, fără șablon"
+ },
+ "regula_taiere": "dacă promptul + răspunsul nu încap în context, se taie din STÂNGA promptului",
+ "nu_intra_in_antrenare": [
+  "Global PIQA (toate limbile, ambele părți; santinela fa79314b-967a-47f1-884a-ce768a1970be)",
+  "GSM8K test (main și socratic)",
+  "ARC-Easy și ARC-Challenge test"
+ ],
+ "note": "Niciun text scris de un model: itemi din surse publice scrise de oameni (vezi README.md)."
+}

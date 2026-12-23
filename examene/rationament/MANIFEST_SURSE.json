@@ -1,0 +1,96 @@
+{
+ "scris": "2026-12-23, agentul examene (pasul 3); sumele = SHA-256 al fișierului (oid-urile LFS de pe Hugging Face), verificate la descărcare",
+ "antrenare": {
+  "gsm8k_train": {
+   "url": "https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/main/train-00000-of-00001.parquet",
+   "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+   "octeti": 2306545,
+   "licenta": "MIT (Copyright (c) 2021 OpenAI)",
+   "data_accesarii": "2026-12-23",
+   "program": "program/aduna_surse.py gsm8k",
+   "iesire": {
+    "fisier": "gsm8k_train.txt",
+    "documente": 7407,
+    "octeti": 3748073,
+    "sha256": "87f5f0b963a15f81eef7c3e2524e69c8c5302d7870f1cb7325be13d08b7bdd6c",
+    "scoase_ca_seamana_cu_RAT1": 66
+   }
+  },
+  "arc_train_validation": {
+   "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/",
+   "fisiere": {
+    "ARC-Easy/train-00000-of-00001.parquet": {
+     "sha256": "b315db8a4be597dc7daa50a4e70d48dd7c990c32085629e6ccd8c926beaa80b5",
+     "octeti": 330598
+    },
+    "ARC-Easy/validation-00000-of-00001.parquet": {
+     "sha256": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74",
+     "octeti": 86080
+    },
+    "ARC-Challenge/train-00000-of-00001.parquet": {
+     "sha256": "e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb",
+     "octeti": 189909
+    },
+    "ARC-Challenge/validation-00000-of-00001.parquet": {
+     "sha256": "395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05",
+     "octeti": 55743
+    }
+   },
+   "licenta": "CC BY-SA 4.0 (AI2)",
+   "data_accesarii": "2026-12-23",
+   "program": "program/aduna_surse.py arc",
+   "iesire": {
+    "fisier": "arc_train.txt",
+    "documente": 4156,
+    "octeti": 689457,
+    "sha256": "171a0c966766dc2b253957367de5bbacb9a366ea11b582674ce1e06dd4da94ef",
+    "scoase_ca_seamana_cu_RAT1": 83
+   }
+  },
+  "fineweb2_ron_rationament_MASURAT_NU_PROPUS": {
+   "regula": "document ≥ 500 octeți, cu ≥ 3 calcule scrise cu rezultat („a op b = c”) și ≥ 3 cuvinte de rezolvare (rezolvare, soluție, demonstrație, problemă, exercițiu, calcul, rezultă, deci, aflați, determinați, verificare); ș/ț cu sedilă → cu virgulă",
+   "masurat_pe": [
+    {
+     "fisier": "000_00000.parquet",
+     "documente_citite": 3143000,
+     "alese": 283,
+     "octeti": 15577002
+    }
+   ],
+   "octeti_iesire": 15577002,
+   "sha256_iesire": "cf9d872f9810f22e296cfd8efc81509bf19c6fbfac1ee85872345bbc6bf0401a",
+   "licenta": "ODC-By 1.0 (setul); textele rămân ale site-urilor",
+   "nota": "fișierul 0 e deja în W2 (grupa web); fișierele 1–19 doar dacă supraveghetorul cere"
+  }
+ },
+ "examen_REZERVAT_nu_intra_in_antrenare": {
+  "piqa_ron": {
+   "url": "https://huggingface.co/datasets/mrlbenchmarks/global-piqa-nonparallel/resolve/7394a871c9257746234b2f189bc585734862aa18/data/nonparallel_ron_latn.tsv",
+   "sha256": "fd3257d9846db8f2f768e7c5df2289377af245c3f4157aec521fbc0948a7a4cb",
+   "octeti": 106406,
+   "licenta": "CC BY-SA 4.0 (fișa setului; folosire doar pentru evaluare, fără antrenare pe el)",
+   "autor": "Chang et al., „Global PIQA” (2025), grupurile 0006 și 0143 (vorbitori nativi de română)"
+  },
+  "gsm8k_test": {
+   "url": "https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/main/test-00000-of-00001.parquet",
+   "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+   "octeti": 419088,
+   "licenta": "MIT (Copyright (c) 2021 OpenAI; textul licenței în EXAMEN/LICENTE.md)",
+   "autor": "Cobbe et al., „Training Verifiers to Solve Math Word Problems” (2021), scrise de oameni"
+  },
+  "arc_easy_test": {
+   "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Easy/test-00000-of-00001.parquet",
+   "sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+   "octeti": 346257,
+   "licenta": "CC BY-SA 4.0 (fișa setului, Allen Institute for AI)",
+   "autor": "Clark et al., „Think you have Solved Question Answering? Try ARC” (2018)"
+  },
+  "arc_challenge_test": {
+   "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet",
+   "sha256": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+   "octeti": 203808,
+   "licenta": "CC BY-SA 4.0 (fișa setului, Allen Institute for AI)",
+   "autor": "Clark et al., „Think you have Solved Question Answering? Try ARC” (2018)"
+  }
+ }
+}
