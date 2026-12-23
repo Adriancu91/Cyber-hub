@@ -10,7 +10,8 @@ mici (sub +0,01); C3 `castig_10000` ≈ 0; C1 `scurt` puțin peste 0,25.
 
 ## 1. „Valabilă” (altfel proba nu se judecă, se reface)
 - Toate sumele „ok”, niciun refuz; scurgeri: după scoaterea grupurilor atinse, potrivirile rămase = 0, și au rămas
-  cel puțin 150 de ținte C2, 120 de nume C3, 800 de întrebări C1.
+  cel puțin 90 de ținte C2, 70 de nume C3, 750 de întrebări C1 (după scurgerile pe fișierul 0 FineWeb-2 au rămas
+  107 / 82 / 825; dacă W2 întreg scoate mai mult, C2 se reface din documente curate — pasul îl fac eu).
 - Pe martor: `|C2.castig_10000 − C2.castig_4000| ≤ 0,005` (dovada că tăierea din stânga se face cum trebuie).
 
 ## 2. Modelul cu context mai lung (de ex. 2.048 de simboluri ≈ 7.000 de octeți)

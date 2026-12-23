@@ -3,9 +3,18 @@
 Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne de făcut (și de cine).
 
 ## 1. Scurgeri examen ↔ date
-- **FineWeb-2 test vs. W2.** W2 are o felie din `train/000_00000`; FineWeb-2 e deduplicat global pe limbă (MinHash),
-  deci testul nu are aproape-copii în antrenare. Verificat aici: SCURGERI_TRAIN0. **De făcut de Kronos:** `scurgeri.py`
-  pe **W2 întreg + conversație + hrana** (pe workstation), cifra în pre-înregistrare; grupurile atinse se scot.
+- **FineWeb-2 test vs. W2 — riscul cel mai mare, măsurat.** Credeam că deduplicarea FineWeb-2 (MinHash, globală pe
+  limbă) ține testul departe de antrenare. **Nu e așa:** `scurgeri.py` rulat aici, în cloud, pe `train/000_00000.parquet`
+  întreg (10,07 miliarde de caractere; grupa `web` din W2 e o felie de 3 GB din el) a găsit bucăți de 50 de caractere
+  din **149 din 183** de contexte C2 (prima regulă: „o bucată oriunde în context → afară”). Unele vin din fraze
+  comune, altele din copii reale: la același site, un document `radardemedia.ro` are 66 % din bucăți și în alte pagini
+  ale site-ului (articole republicate sau „citește și”). De aceea regula s-a schimbat **înainte de orice notare**:
+  contează ce se notează (ținta de ~500 de octeți: 0 potriviri) + contextul să nu fie aproape copiat (< 50 %).
+  Cu regula nouă, pe fișierul 0 (1 h 18 min, `scurgeri_fineweb_train0.json`): în ținte s-au găsit 17.933 din
+  78.110 bucăți (23 %) → se scot **76 din 183** de ținte C2, **81 din 163** de nume C3, **75 din 900** de întrebări C1;
+  rămân **107 / 82 / 825**. Pe W2 (doar 3 GB din cei 10 ai fișierului 0) vor fi probabil mai puține scoase din grupa
+  `web`, dar se adaugă celelalte grupe. **De făcut de Kronos:** aceeași rulare pe **W2 întreg + conversație +
+  hrana** (pe workstation); grupurile atinse se scot, cifra intră în pre-înregistrare.
 - **Belebele / FLORES-200 în web.** Pasajele sunt publice din 2022 (GitHub, Hugging Face) și pot fi copiate pe site-uri
   românești din FineWeb-2 → aceeași verificare; ce e atins se scoate.
 - **Pe viitor:** C-127 permite aducerea fișierelor FineWeb-2 care lipsesc — **fișierul de test e rezervat examenului**

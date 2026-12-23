@@ -43,8 +43,8 @@
    "octeti": 6092
   },
   "../program/scurgeri.py": {
-   "sha256": "e026d4eafc59cf0037ca8d4a24f07883cf0dc83f326d254f260cca23cc9b42b0",
-   "octeti": 5551
+   "sha256": "8fee88be9c60cc59aa3495b67409f00a4cb778354cdfafb85d61fd968568834d",
+   "octeti": 7875
   },
   "../program/aduna_lungi.py": {
    "sha256": "8417272a6295273b8c3db0d77a35309af4341573e96eeb29a2bac3755c57b53c",
@@ -55,8 +55,8 @@
    "octeti": 3137
   },
   "../program/test_context.py": {
-   "sha256": "2112ae2d43fa0145ac758fc6ba4607540aa00f7d75168d855a9ca4268df600eb",
-   "octeti": 8743
+   "sha256": "af864d0271864a437cdf9a5a7c5965c7e1b8fa13bd48ecf651d034f190500c2d",
+   "octeti": 8727
   }
  },
  "desfacute": {

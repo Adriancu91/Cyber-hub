@@ -13,6 +13,9 @@ textul scurt. Se măsoară în trei feluri, toate automate, fără alt AI, din b
 | **C3** nume de departe | 163 de nume (cuvinte cu literă mare, nu la început de propoziție) din ținte, care apar **doar departe** în urmă: între 1.000 și 10.000 de octeți înainte, nu în ultimii 1.000 | biți pe octet pe nume, la aceleași 3 contexte | `castig_10000` crește (modelul „își amintește” numele) |
 | **C1** dovada departe | 900 de întrebări Belebele (4 variante, scrise și traduse de oameni) despre un pasaj; pasajul pus **la început** (departe) sau **la sfârșit** (aproape), între alte pasaje străine, până la 4.000 / 10.000 de octeți | partea de întrebări unde varianta corectă are cei mai puțini biți pe octet (ghicitul = 25 %) | `departe_K` se apropie de `aproape_K` (`pierdere_K` scade spre 0) |
 
+**Scurgerile scot o parte:** pe fișierul FineWeb-2 din care vine grupa `web` a W2 rămân 107 ținte C2, 82 de nume
+C3 și 825 de întrebări C1 (`RISCURI.md` §1); cifra finală o dă rularea pe W2 întreg, la Kronos.
+
 De ce în octeți, nu în simboluri: tokenizerul e al lui Kronos și se poate schimba; 1.000 de octeți (~280 de simboluri
 pe W2) încap sigur azi, 4.000 și 10.000 nu. Dacă promptul nu încape, unealta Kronos **taie din stânga** (păstrează
 sfârșitul). Așa, pe modelul de azi `castig_4000` ≈ `castig_10000` (amândouă tăiate la fel) — e și verificarea că

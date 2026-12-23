@@ -1,2 +1,4 @@
 # Jurnalul agentului examene
 - 2026-12-23 00:30 · sesiunea 1 · pasul 1 (inventarul) gata: `examene/INVENTAR.md` (commit `27be7e9`), din `cyberspace` `72f8b10` citit doar. Întrebare la centru: textul generat de alte modele deja aflat în W2 (TinyStories, fabule_ro, cod_instruct).
+- 2026-12-23 08:00 · sesiunea 2 · pasul 2 (context mai lung) gata: `examene/context/` — CTX-1 (C1 Belebele 900 de întrebări, C2 183 de ținte și C3 163 de nume din FineWeb-2 test), programele + 9 teste, sursele (pe fișierul 0 FineWeb-2: 122.290 de documente lungi, ~2 GB), praguri propuse, riscuri. PREDARE → kronos.
+- Scurgerile pe fișierul FineWeb-2 din care vine grupa web a W2 (în cloud, 1 h 18 min): 23 % din bucățile țintelor C2 apar acolo; regula fixată înainte de notare scoate 76 / 81 / 75 de grupuri; rămân 107 / 82 / 825. Prima rulare (regula „orice bucată din context”) ar fi scos 149 din 183 — prea strict. Am pus din greșeală 7 `.pyc` în `b89f53d` (scris la Blocaje).

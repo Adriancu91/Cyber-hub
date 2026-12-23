@@ -1,22 +1,41 @@
 # Stare: Examene și date (`examene`)
 
-**Actualizat:** 2026-12-23 00:30 (ora României) · **de:** agentul `examene` (cloud, sesiunea 1)
+**Actualizat:** 2026-12-23 08:00 (ora României) · **de:** agentul `examene` (cloud, sesiunea 2)
 
 ## Acum
-- **Pasul 1 din `examene/COADA.md` (inventarul) — gata.** `examene/INVENTAR.md`: ce examene are Kronos azi (`examen_bpb`, română, EC-1, R1, cod, scurgeri), ce date a văzut deja (W2 pe grupe, conversația), limitele modelului (context 512 simboluri, poziții învățate, ~3,64 octeți pe simbol pe W2) și cele 6 formate pe care le respect (itemi JSONL ca EC-1, `MANIFEST.json` + `SHA256SUMS`, notare pe procesor care refuză sume greșite, praguri în forma pre-înregistrărilor, scurgeri ca `scurgeri_examen.py`, dosar mic și complet).
-- Citit din `cyberspace` la commit `72f8b10`, doar citire; nimic schimbat în afara hub-ului.
-- Pașii predați: 1 din 6. Niciun dosar de etapă complet încă (deci nicio PREDARE).
+- **Pasul 2 din `examene/COADA.md` (context mai lung) — gata** (predați: pașii 1 și 2 din 6). Dosarul `examene/context/` e complet: `DEFINITIE.md`,
+  `EXAMEN/` (CTX-1), `SURSE.md`, `PRAGURI_PROPUSE.md`, `RISCURI.md`, `MANIFEST_SURSE.json`, `program/` (7 programe + teste, 9/9 trec).
+- **CTX-1, trei părți, nimic scris de mine sau de alt model:** C1 = 900 de întrebări Belebele ron_Latn (CC BY-SA 4.0,
+  scrise și traduse de oameni), cu pasajul departe / aproape între pasaje străine, la 4.000 și 10.000 de octeți;
+  C2 = 183 de ținte de ~500 de octeți din 60 de documente lungi FineWeb-2 ron_Latn **test** (presă și reviste,
+  adunate înainte de dec 2022), măsurate cu 1.000 / 4.000 / 10.000 de octeți de context; C3 = 163 de nume care apar
+  doar departe în urmă. Textul FineWeb-2 nu e în hub (doar `id`-urile și sumele); se reface din fișierul de test.
+- **Scurgerile, măsurate aici pe fișierul FineWeb-2 din care vine grupa `web` a W2:** deduplicarea FineWeb-2 nu ajunge —
+  23 % din bucățile țintelor C2 apar și acolo. Regula (fixată înainte de orice notare) scoate 76 de ținte C2, 81 de nume
+  C3 și 75 de întrebări C1; **rămân 107 / 82 / 825**. Lista: `examene/context/scurgeri_fineweb_train0.json`.
+- Sursele de antrenare pentru context lung: documentele lungi din W2 (gata) + fișierele FineWeb-2 1–19 (acord C-127),
+  doar documentele ≥ 8.000 de octeți: pe fișierul 0 ies 122.290 de documente, ~2,0 GB de text lung (`aduna_lungi.py`).
+
+PREDARE → kronos: examenul de context lung CTX-1 + sursele, în `examene/context/` (commit-ul acestei stări).
+`EXAMEN/MANIFEST.json` (sume pe fișiere, programe și pe fișierele desfăcute: `itemi_c1.jsonl` `02279a50…bd58`,
+18.000 de rânduri; `itemi_c2.jsonl` `bb827e1b…364b`, 1.038 de rânduri); `EXAMEN/SHA256SUMS`; fișierul de test
+FineWeb-2 `60401c34…88dd` (75 MB, rezervat examenului). Pentru Kronos: (1) `construieste.py` (spune „ok” la sume),
+(2) `scurgeri.py` pe W2 întreg + conversație + hrana, (3) biții pe fiecare rând, tăiat din **stânga**, (4) `noteaza.py`.
+Regula de judecată: `PRAGURI_PROPUSE.md` (crește = C2 `castig_4000` ≥ martor + 0,02 și C3 ≥ martor + 0,30, cu paza
+româna ≤ pragul K1 și C2 k1000 ≤ martor + 0,01); întâi martorul = modelul de azi. Nimic pentru placă.
 
 ## Urmează
-- **Pasul 2 — context mai lung** (`examene/context/`): texte lungi în română din surse publice scrise de oameni, cu licența verificată la sursă; întrebările luate din surse publice (nu scrise de mine); examenul pe trepte de lungime (sub 512 simboluri și peste), ca să meargă și înainte, și după lărgirea contextului.
-- Apoi pasul 3 (raționament), 4 (planificare), 5 (cod).
+- **Pasul 3 — raționament** (`examene/rationament/`): probleme publice cu rezolvare verificabilă determinist.
+- Dacă scurgerile pe W2 întreg lasă C2 sub 90 de ținte: refac C2 din documente fără potriviri (regulă fixată înainte).
 
 ## Ce oferă proiectul celorlalți
-- `examene/INVENTAR.md` — harta examenelor și a datelor Kronos de azi și formatele de predare (pentru supraveghetorul Kronos și centru).
+- `examene/INVENTAR.md`; `examene/context/` (CTX-1, programele de adunare, desfacere, notare și scurgeri).
 
 ## De ce are nevoie de la ceilalți
-- **Supraveghetorul Kronos:** la predări, verificarea de scurgeri pe W2 întreg se rulează pe workstation (W2 nu e în cloud) — programul îl dau eu, cifra o scrie Kronos.
+- **Kronos:** scurgerile pe W2 întreg (workstation), martorul, pragurile fixate în pre-înregistrare.
 
 ## Blocaje / nevoie de Adrian
-- Întrebare pentru centru (nu oprește lucrul): în datele de azi ale lui Kronos e deja text generat de alte modele — TinyStories (grupa `en`), fabule_ro, cod_instruct (`INVENTAR.md` §5). Eu nu le folosesc în nimic din ce predau; pentru datele vechi hotărăște centrul (sau Adrian).
+- Întrebare pentru centru (rămasă din sesiunea 1): textul generat de alte modele deja aflat în W2 (TinyStories, fabule_ro, cod_instruct).
+- Pentru centru: în commit-ul `b89f53d` au intrat din greșeală 7 fișiere `.pyc` (`examene/context/program/__pycache__/`,
+  ~70 KB, fără date). Nu le șterg (ștergerile cer „da”); am pus `.gitignore` ca să nu mai intre altele.
 - Nimic de la Adrian acum.

@@ -1,0 +1,2464 @@
+{
+"lungime": 50,
+"antrenare": [
+"FineWeb-2 ron_Latn train/000_00000.parquet (sha256 fc26165cfa257590…, sursa grupei web din W2), rulat în cloud 23 dec 2026"
+],
+"caractere_citite": 10068742216,
+"regula": "C1: se scoate întrebarea dacă măcar o bucată din pasaj + întrebare + variante e găsită. C2: se scoate ținta dacă măcar o bucată din ea (ce se notează) e găsită, sau dacă contextul ei de 10.000 de octeți e acoperit în proporție de ≥ 50 % (aproape copiat). C3: ca ținta C2 din care face parte, plus același prag de 50 % pe contextul lui. După scoatere, potrivirile rămase în ce se notează = 0.",
+"pe_examen": {
+"C1": {
+"grupuri": 900,
+"bucati": 639229,
+"bucati_gasite": 651,
+"grupuri_scoase": 75
+},
+"C2": {
+"grupuri": 183,
+"bucati": 1799858,
+"bucati_gasite": 301055,
+"grupuri_scoase": 76
+},
+"C2_TINTE": {
+"grupuri": 183,
+"bucati": 78110,
+"bucati_gasite": 17933,
+"grupuri_scoase": 0
+},
+"C3": {
+"grupuri": 163,
+"bucati": 1521961,
+"bucati_gasite": 293764,
+"grupuri_scoase": 81
+}
+},
+"pe_grup": {
+"c1-0001": {
+"gasite": 7,
+"din": 775,
+"acoperire": 0.009
+},
+"c1-0010": {
+"gasite": 7,
+"din": 840,
+"acoperire": 0.0083
+},
+"c1-0011": {
+"gasite": 7,
+"din": 738,
+"acoperire": 0.0095
+},
+"c1-0016": {
+"gasite": 1,
+"din": 767,
+"acoperire": 0.0013
+},
+"c1-0017": {
+"gasite": 1,
+"din": 642,
+"acoperire": 0.0016
+},
+"c1-0037": {
+"gasite": 1,
+"din": 747,
+"acoperire": 0.0013
+},
+"c1-0056": {
+"gasite": 19,
+"din": 660,
+"acoperire": 0.0288
+},
+"c1-0057": {
+"gasite": 19,
+"din": 568,
+"acoperire": 0.0335
+},
+"c1-0058": {
+"gasite": 14,
+"din": 911,
+"acoperire": 0.0154
+},
+"c1-0059": {
+"gasite": 14,
+"din": 917,
+"acoperire": 0.0153
+},
+"c1-0086": {
+"gasite": 1,
+"din": 830,
+"acoperire": 0.0012
+},
+"c1-0087": {
+"gasite": 1,
+"din": 673,
+"acoperire": 0.0015
+},
+"c1-0098": {
+"gasite": 14,
+"din": 1066,
+"acoperire": 0.0131
+},
+"c1-0099": {
+"gasite": 14,
+"din": 995,
+"acoperire": 0.0141
+},
+"c1-0125": {
+"gasite": 15,
+"din": 747,
+"acoperire": 0.0201
+},
+"c1-0126": {
+"gasite": 15,
+"din": 790,
+"acoperire": 0.019
+},
+"c1-0136": {
+"gasite": 17,
+"din": 904,
+"acoperire": 0.0188
+},
+"c1-0137": {
+"gasite": 17,
+"din": 899,
+"acoperire": 0.0189
+},
+"c1-0178": {
+"gasite": 7,
+"din": 692,
+"acoperire": 0.0101
+},
+"c1-0191": {
+"gasite": 23,
+"din": 508,
+"acoperire": 0.0453
+},
+"c1-0192": {
+"gasite": 23,
+"din": 506,
+"acoperire": 0.0455
+},
+"c1-0207": {
+"gasite": 8,
+"din": 580,
+"acoperire": 0.0138
+},
+"c1-0208": {
+"gasite": 8,
+"din": 506,
+"acoperire": 0.0158
+},
+"c1-0353": {
+"gasite": 6,
+"din": 976,
+"acoperire": 0.0061
+},
+"c1-0354": {
+"gasite": 6,
+"din": 924,
+"acoperire": 0.0065
+},
+"c1-0355": {
+"gasite": 2,
+"din": 1049,
+"acoperire": 0.0019
+},
+"c1-0356": {
+"gasite": 2,
+"din": 999,
+"acoperire": 0.002
+},
+"c1-0401": {
+"gasite": 4,
+"din": 947,
+"acoperire": 0.0042
+},
+"c1-0402": {
+"gasite": 4,
+"din": 971,
+"acoperire": 0.0041
+},
+"c1-0405": {
+"gasite": 5,
+"din": 1030,
+"acoperire": 0.0049
+},
+"c1-0406": {
+"gasite": 5,
+"din": 959,
+"acoperire": 0.0052
+},
+"c1-0432": {
+"gasite": 9,
+"din": 826,
+"acoperire": 0.0109
+},
+"c1-0439": {
+"gasite": 2,
+"din": 785,
+"acoperire": 0.0025
+},
+"c1-0440": {
+"gasite": 2,
+"din": 685,
+"acoperire": 0.0029
+},
+"c1-0494": {
+"gasite": 1,
+"din": 640,
+"acoperire": 0.0016
+},
+"c1-0499": {
+"gasite": 1,
+"din": 618,
+"acoperire": 0.0016
+},
+"c1-0500": {
+"gasite": 1,
+"din": 616,
+"acoperire": 0.0016
+},
+"c1-0513": {
+"gasite": 10,
+"din": 603,
+"acoperire": 0.0166
+},
+"c1-0514": {
+"gasite": 10,
+"din": 703,
+"acoperire": 0.0142
+},
+"c1-0515": {
+"gasite": 15,
+"din": 632,
+"acoperire": 0.0237
+},
+"c1-0516": {
+"gasite": 15,
+"din": 526,
+"acoperire": 0.0285
+},
+"c1-0517": {
+"gasite": 7,
+"din": 815,
+"acoperire": 0.0086
+},
+"c1-0518": {
+"gasite": 7,
+"din": 836,
+"acoperire": 0.0084
+},
+"c1-0586": {
+"gasite": 2,
+"din": 740,
+"acoperire": 0.0027
+},
+"c1-0587": {
+"gasite": 2,
+"din": 861,
+"acoperire": 0.0023
+},
+"c1-0592": {
+"gasite": 4,
+"din": 993,
+"acoperire": 0.004
+},
+"c1-0593": {
+"gasite": 4,
+"din": 878,
+"acoperire": 0.0046
+},
+"c1-0631": {
+"gasite": 14,
+"din": 769,
+"acoperire": 0.0182
+},
+"c1-0632": {
+"gasite": 14,
+"din": 850,
+"acoperire": 0.0165
+},
+"c1-0633": {
+"gasite": 17,
+"din": 743,
+"acoperire": 0.0229
+},
+"c1-0634": {
+"gasite": 19,
+"din": 918,
+"acoperire": 0.0207
+},
+"c1-0709": {
+"gasite": 3,
+"din": 623,
+"acoperire": 0.0048
+},
+"c1-0710": {
+"gasite": 3,
+"din": 593,
+"acoperire": 0.0051
+},
+"c1-0734": {
+"gasite": 3,
+"din": 678,
+"acoperire": 0.0044
+},
+"c1-0735": {
+"gasite": 3,
+"din": 578,
+"acoperire": 0.0052
+},
+"c1-0750": {
+"gasite": 1,
+"din": 807,
+"acoperire": 0.0012
+},
+"c1-0751": {
+"gasite": 1,
+"din": 817,
+"acoperire": 0.0012
+},
+"c1-0768": {
+"gasite": 26,
+"din": 522,
+"acoperire": 0.0498
+},
+"c1-0779": {
+"gasite": 1,
+"din": 517,
+"acoperire": 0.0019
+},
+"c1-0780": {
+"gasite": 20,
+"din": 690,
+"acoperire": 0.029
+},
+"c1-0781": {
+"gasite": 20,
+"din": 813,
+"acoperire": 0.0246
+},
+"c1-0786": {
+"gasite": 11,
+"din": 629,
+"acoperire": 0.0175
+},
+"c1-0787": {
+"gasite": 11,
+"din": 677,
+"acoperire": 0.0162
+},
+"c1-0790": {
+"gasite": 12,
+"din": 666,
+"acoperire": 0.018
+},
+"c1-0791": {
+"gasite": 12,
+"din": 668,
+"acoperire": 0.018
+},
+"c1-0815": {
+"gasite": 2,
+"din": 677,
+"acoperire": 0.003
+},
+"c1-0850": {
+"gasite": 5,
+"din": 702,
+"acoperire": 0.0071
+},
+"c1-0851": {
+"gasite": 5,
+"din": 689,
+"acoperire": 0.0073
+},
+"c1-0852": {
+"gasite": 2,
+"din": 839,
+"acoperire": 0.0024
+},
+"c1-0853": {
+"gasite": 2,
+"din": 840,
+"acoperire": 0.0024
+},
+"c1-0893": {
+"gasite": 8,
+"din": 821,
+"acoperire": 0.0097
+},
+"c1-0894": {
+"gasite": 8,
+"din": 670,
+"acoperire": 0.0119
+},
+"c1-0895": {
+"gasite": 12,
+"din": 478,
+"acoperire": 0.0251
+},
+"c1-0896": {
+"gasite": 12,
+"din": 551,
+"acoperire": 0.0218
+},
+"c1-0900": {
+"gasite": 25,
+"din": 821,
+"acoperire": 0.0305
+},
+"c2-02-0": {
+"gasite": 3187,
+"din": 9960,
+"acoperire": 0.32
+},
+"c2-02-0-tinta": {
+"gasite": 25,
+"din": 439,
+"acoperire": 0.0569
+},
+"c2-02-1": {
+"gasite": 4391,
+"din": 9850,
+"acoperire": 0.4458
+},
+"c2-02-1-tinta": {
+"gasite": 437,
+"din": 437,
+"acoperire": 1.0
+},
+"c2-03-0": {
+"gasite": 5173,
+"din": 10163,
+"acoperire": 0.509
+},
+"c2-03-1": {
+"gasite": 6161,
+"din": 10179,
+"acoperire": 0.6053
+},
+"c2-03-1-tinta": {
+"gasite": 427,
+"din": 427,
+"acoperire": 1.0
+},
+"c2-03-2": {
+"gasite": 6576,
+"din": 10045,
+"acoperire": 0.6547
+},
+"c2-03-2-tinta": {
+"gasite": 356,
+"din": 356,
+"acoperire": 1.0
+},
+"c2-03-3": {
+"gasite": 6109,
+"din": 9670,
+"acoperire": 0.6317
+},
+"c2-03-3-tinta": {
+"gasite": 440,
+"din": 440,
+"acoperire": 1.0
+},
+"c2-04-0": {
+"gasite": 21,
+"din": 9896,
+"acoperire": 0.0021
+},
+"c2-04-1": {
+"gasite": 20,
+"din": 9889,
+"acoperire": 0.002
+},
+"c2-05-0": {
+"gasite": 2439,
+"din": 9857,
+"acoperire": 0.2474
+},
+"c2-05-0-tinta": {
+"gasite": 430,
+"din": 430,
+"acoperire": 1.0
+},
+"c2-05-1": {
+"gasite": 4328,
+"din": 9846,
+"acoperire": 0.4396
+},
+"c2-05-1-tinta": {
+"gasite": 427,
+"din": 427,
+"acoperire": 1.0
+},
+"c2-05-2": {
+"gasite": 5648,
+"din": 9743,
+"acoperire": 0.5797
+},
+"c2-05-2-tinta": {
+"gasite": 30,
+"din": 416,
+"acoperire": 0.0721
+},
+"c2-06-0": {
+"gasite": 13,
+"din": 9881,
+"acoperire": 0.0013
+},
+"c2-06-1": {
+"gasite": 13,
+"din": 9858,
+"acoperire": 0.0013
+},
+"c2-06-2": {
+"gasite": 19,
+"din": 9833,
+"acoperire": 0.0019
+},
+"c2-06-2-tinta": {
+"gasite": 19,
+"din": 407,
+"acoperire": 0.0467
+},
+"c2-07-0": {
+"gasite": 273,
+"din": 9793,
+"acoperire": 0.0279
+},
+"c2-07-1": {
+"gasite": 2003,
+"din": 9803,
+"acoperire": 0.2043
+},
+"c2-07-1-tinta": {
+"gasite": 381,
+"din": 432,
+"acoperire": 0.8819
+},
+"c2-09-0": {
+"gasite": 2738,
+"din": 9897,
+"acoperire": 0.2766
+},
+"c2-09-1": {
+"gasite": 2742,
+"din": 9874,
+"acoperire": 0.2777
+},
+"c2-09-1-tinta": {
+"gasite": 4,
+"din": 424,
+"acoperire": 0.0094
+},
+"c2-09-2": {
+"gasite": 2374,
+"din": 9903,
+"acoperire": 0.2397
+},
+"c2-09-2-tinta": {
+"gasite": 102,
+"din": 436,
+"acoperire": 0.2339
+},
+"c2-09-3": {
+"gasite": 1875,
+"din": 9939,
+"acoperire": 0.1887
+},
+"c2-09-3-tinta": {
+"gasite": 4,
+"din": 429,
+"acoperire": 0.0093
+},
+"c2-10-0": {
+"gasite": 1463,
+"din": 9848,
+"acoperire": 0.1486
+},
+"c2-10-1": {
+"gasite": 97,
+"din": 9842,
+"acoperire": 0.0099
+},
+"c2-10-2": {
+"gasite": 97,
+"din": 9831,
+"acoperire": 0.0099
+},
+"c2-11-0": {
+"gasite": 2383,
+"din": 9946,
+"acoperire": 0.2396
+},
+"c2-11-1": {
+"gasite": 950,
+"din": 9899,
+"acoperire": 0.096
+},
+"c2-11-1-tinta": {
+"gasite": 26,
+"din": 420,
+"acoperire": 0.0619
+},
+"c2-11-2": {
+"gasite": 54,
+"din": 9886,
+"acoperire": 0.0055
+},
+"c2-11-3": {
+"gasite": 1818,
+"din": 9900,
+"acoperire": 0.1836
+},
+"c2-11-3-tinta": {
+"gasite": 434,
+"din": 434,
+"acoperire": 1.0
+},
+"c2-13-0": {
+"gasite": 98,
+"din": 9801,
+"acoperire": 0.01
+},
+"c2-14-0": {
+"gasite": 843,
+"din": 9751,
+"acoperire": 0.0865
+},
+"c2-14-1": {
+"gasite": 854,
+"din": 9715,
+"acoperire": 0.0879
+},
+"c2-14-2": {
+"gasite": 1289,
+"din": 9696,
+"acoperire": 0.1329
+},
+"c2-14-2-tinta": {
+"gasite": 8,
+"din": 421,
+"acoperire": 0.019
+},
+"c2-14-3": {
+"gasite": 1342,
+"din": 9734,
+"acoperire": 0.1379
+},
+"c2-14-3-tinta": {
+"gasite": 1,
+"din": 443,
+"acoperire": 0.0023
+},
+"c2-15-0": {
+"gasite": 11,
+"din": 10024,
+"acoperire": 0.0011
+},
+"c2-15-1": {
+"gasite": 4,
+"din": 10029,
+"acoperire": 0.0004
+},
+"c2-15-2": {
+"gasite": 4,
+"din": 10038,
+"acoperire": 0.0004
+},
+"c2-16-0": {
+"gasite": 5,
+"din": 9820,
+"acoperire": 0.0005
+},
+"c2-16-1": {
+"gasite": 5,
+"din": 9821,
+"acoperire": 0.0005
+},
+"c2-16-2": {
+"gasite": 5,
+"din": 9801,
+"acoperire": 0.0005
+},
+"c2-16-3": {
+"gasite": 5,
+"din": 9793,
+"acoperire": 0.0005
+},
+"c2-17-0": {
+"gasite": 71,
+"din": 9892,
+"acoperire": 0.0072
+},
+"c2-17-1": {
+"gasite": 80,
+"din": 9899,
+"acoperire": 0.0081
+},
+"c2-17-2": {
+"gasite": 75,
+"din": 9891,
+"acoperire": 0.0076
+},
+"c2-17-3": {
+"gasite": 42,
+"din": 9910,
+"acoperire": 0.0042
+},
+"c2-18-0": {
+"gasite": 416,
+"din": 9824,
+"acoperire": 0.0423
+},
+"c2-18-0-tinta": {
+"gasite": 251,
+"din": 443,
+"acoperire": 0.5666
+},
+"c2-19-0": {
+"gasite": 161,
+"din": 9606,
+"acoperire": 0.0168
+},
+"c2-19-1": {
+"gasite": 161,
+"din": 9630,
+"acoperire": 0.0167
+},
+"c2-19-2": {
+"gasite": 161,
+"din": 9633,
+"acoperire": 0.0167
+},
+"c2-19-3": {
+"gasite": 257,
+"din": 9651,
+"acoperire": 0.0266
+},
+"c2-19-3-tinta": {
+"gasite": 34,
+"din": 411,
+"acoperire": 0.0827
+},
+"c2-20-0": {
+"gasite": 1835,
+"din": 10006,
+"acoperire": 0.1834
+},
+"c2-20-0-tinta": {
+"gasite": 63,
+"din": 432,
+"acoperire": 0.1458
+},
+"c2-20-1": {
+"gasite": 2158,
+"din": 9937,
+"acoperire": 0.2172
+},
+"c2-20-1-tinta": {
+"gasite": 293,
+"din": 428,
+"acoperire": 0.6846
+},
+"c2-20-2": {
+"gasite": 3051,
+"din": 9948,
+"acoperire": 0.3067
+},
+"c2-20-2-tinta": {
+"gasite": 309,
+"din": 438,
+"acoperire": 0.7055
+},
+"c2-20-3": {
+"gasite": 4456,
+"din": 9897,
+"acoperire": 0.4502
+},
+"c2-20-3-tinta": {
+"gasite": 408,
+"din": 408,
+"acoperire": 1.0
+},
+"c2-21-0": {
+"gasite": 9,
+"din": 9886,
+"acoperire": 0.0009
+},
+"c2-21-1": {
+"gasite": 13,
+"din": 9902,
+"acoperire": 0.0013
+},
+"c2-21-2": {
+"gasite": 13,
+"din": 9914,
+"acoperire": 0.0013
+},
+"c2-21-3": {
+"gasite": 4,
+"din": 9899,
+"acoperire": 0.0004
+},
+"c2-22-0": {
+"gasite": 9500,
+"din": 9940,
+"acoperire": 0.9557
+},
+"c2-22-0-tinta": {
+"gasite": 441,
+"din": 441,
+"acoperire": 1.0
+},
+"c2-22-1": {
+"gasite": 9620,
+"din": 10010,
+"acoperire": 0.961
+},
+"c2-22-1-tinta": {
+"gasite": 438,
+"din": 438,
+"acoperire": 1.0
+},
+"c2-22-2": {
+"gasite": 9923,
+"din": 10013,
+"acoperire": 0.991
+},
+"c2-22-2-tinta": {
+"gasite": 432,
+"din": 432,
+"acoperire": 1.0
+},
+"c2-22-3": {
+"gasite": 9781,
+"din": 9781,
+"acoperire": 1.0
+},
+"c2-22-3-tinta": {
+"gasite": 427,
+"din": 427,
+"acoperire": 1.0
+},
+"c2-23-0": {
+"gasite": 1007,
+"din": 8776,
+"acoperire": 0.1147
+},
+"c2-23-1": {
+"gasite": 1113,
+"din": 9812,
+"acoperire": 0.1134
+},
+"c2-23-1-tinta": {
+"gasite": 67,
+"din": 430,
+"acoperire": 0.1558
+},
+"c2-23-2": {
+"gasite": 815,
+"din": 9832,
+"acoperire": 0.0829
+},
+"c2-23-2-tinta": {
+"gasite": 175,
+"din": 427,
+"acoperire": 0.4098
+},
+"c2-23-3": {
+"gasite": 788,
+"din": 9852,
+"acoperire": 0.08
+},
+"c2-23-3-tinta": {
+"gasite": 356,
+"din": 429,
+"acoperire": 0.8298
+},
+"c2-24-0": {
+"gasite": 276,
+"din": 9978,
+"acoperire": 0.0277
+},
+"c2-24-1": {
+"gasite": 114,
+"din": 9925,
+"acoperire": 0.0115
+},
+"c2-24-2": {
+"gasite": 126,
+"din": 9852,
+"acoperire": 0.0128
+},
+"c2-24-3": {
+"gasite": 120,
+"din": 9810,
+"acoperire": 0.0122
+},
+"c2-25-0": {
+"gasite": 420,
+"din": 9980,
+"acoperire": 0.0421
+},
+"c2-25-0-tinta": {
+"gasite": 1,
+"din": 420,
+"acoperire": 0.0024
+},
+"c2-26-0": {
+"gasite": 943,
+"din": 9778,
+"acoperire": 0.0964
+},
+"c2-26-0-tinta": {
+"gasite": 8,
+"din": 430,
+"acoperire": 0.0186
+},
+"c2-26-1": {
+"gasite": 1596,
+"din": 9717,
+"acoperire": 0.1642
+},
+"c2-26-1-tinta": {
+"gasite": 375,
+"din": 423,
+"acoperire": 0.8865
+},
+"c2-26-2": {
+"gasite": 3357,
+"din": 9671,
+"acoperire": 0.3471
+},
+"c2-26-2-tinta": {
+"gasite": 435,
+"din": 435,
+"acoperire": 1.0
+},
+"c2-26-3": {
+"gasite": 4564,
+"din": 9702,
+"acoperire": 0.4704
+},
+"c2-26-3-tinta": {
+"gasite": 433,
+"din": 433,
+"acoperire": 1.0
+},
+"c2-27-0": {
+"gasite": 3229,
+"din": 10154,
+"acoperire": 0.318
+},
+"c2-27-1": {
+"gasite": 4191,
+"din": 9807,
+"acoperire": 0.4273
+},
+"c2-27-1-tinta": {
+"gasite": 424,
+"din": 424,
+"acoperire": 1.0
+},
+"c2-27-2": {
+"gasite": 5953,
+"din": 9620,
+"acoperire": 0.6188
+},
+"c2-27-2-tinta": {
+"gasite": 418,
+"din": 418,
+"acoperire": 1.0
+},
+"c2-28-0": {
+"gasite": 93,
+"din": 9734,
+"acoperire": 0.0096
+},
+"c2-29-0": {
+"gasite": 51,
+"din": 9757,
+"acoperire": 0.0052
+},
+"c2-30-0": {
+"gasite": 1203,
+"din": 9837,
+"acoperire": 0.1223
+},
+"c2-30-1": {
+"gasite": 1334,
+"din": 9847,
+"acoperire": 0.1355
+},
+"c2-30-1-tinta": {
+"gasite": 200,
+"din": 437,
+"acoperire": 0.4577
+},
+"c2-30-2": {
+"gasite": 1249,
+"din": 9827,
+"acoperire": 0.1271
+},
+"c2-30-3": {
+"gasite": 1249,
+"din": 9875,
+"acoperire": 0.1265
+},
+"c2-31-0": {
+"gasite": 1773,
+"din": 9839,
+"acoperire": 0.1802
+},
+"c2-31-0-tinta": {
+"gasite": 262,
+"din": 418,
+"acoperire": 0.6268
+},
+"c2-31-1": {
+"gasite": 2600,
+"din": 9800,
+"acoperire": 0.2653
+},
+"c2-31-1-tinta": {
+"gasite": 191,
+"din": 422,
+"acoperire": 0.4526
+},
+"c2-31-2": {
+"gasite": 3581,
+"din": 9788,
+"acoperire": 0.3659
+},
+"c2-31-2-tinta": {
+"gasite": 207,
+"din": 435,
+"acoperire": 0.4759
+},
+"c2-31-3": {
+"gasite": 4661,
+"din": 9787,
+"acoperire": 0.4762
+},
+"c2-31-3-tinta": {
+"gasite": 374,
+"din": 422,
+"acoperire": 0.8863
+},
+"c2-32-0": {
+"gasite": 36,
+"din": 9888,
+"acoperire": 0.0036
+},
+"c2-32-1": {
+"gasite": 20,
+"din": 9886,
+"acoperire": 0.002
+},
+"c2-32-2": {
+"gasite": 31,
+"din": 9923,
+"acoperire": 0.0031
+},
+"c2-32-3": {
+"gasite": 248,
+"din": 9866,
+"acoperire": 0.0251
+},
+"c2-32-3-tinta": {
+"gasite": 32,
+"din": 440,
+"acoperire": 0.0727
+},
+"c2-33-0": {
+"gasite": 212,
+"din": 9783,
+"acoperire": 0.0217
+},
+"c2-34-0": {
+"gasite": 431,
+"din": 9804,
+"acoperire": 0.044
+},
+"c2-34-1": {
+"gasite": 1507,
+"din": 9929,
+"acoperire": 0.1518
+},
+"c2-34-1-tinta": {
+"gasite": 395,
+"din": 442,
+"acoperire": 0.8937
+},
+"c2-34-2": {
+"gasite": 2115,
+"din": 9936,
+"acoperire": 0.2129
+},
+"c2-34-2-tinta": {
+"gasite": 98,
+"din": 420,
+"acoperire": 0.2333
+},
+"c2-35-0": {
+"gasite": 9839,
+"din": 9887,
+"acoperire": 0.9951
+},
+"c2-35-0-tinta": {
+"gasite": 431,
+"din": 431,
+"acoperire": 1.0
+},
+"c2-35-1": {
+"gasite": 9816,
+"din": 9864,
+"acoperire": 0.9951
+},
+"c2-35-1-tinta": {
+"gasite": 422,
+"din": 422,
+"acoperire": 1.0
+},
+"c2-36-0": {
+"gasite": 2307,
+"din": 9956,
+"acoperire": 0.2317
+},
+"c2-36-0-tinta": {
+"gasite": 378,
+"din": 442,
+"acoperire": 0.8552
+},
+"c2-36-1": {
+"gasite": 3432,
+"din": 9995,
+"acoperire": 0.3434
+},
+"c2-36-1-tinta": {
+"gasite": 75,
+"din": 432,
+"acoperire": 0.1736
+},
+"c2-37-0": {
+"gasite": 120,
+"din": 9927,
+"acoperire": 0.0121
+},
+"c2-37-1": {
+"gasite": 98,
+"din": 9894,
+"acoperire": 0.0099
+},
+"c2-37-1-tinta": {
+"gasite": 33,
+"din": 424,
+"acoperire": 0.0778
+},
+"c2-38-0": {
+"gasite": 254,
+"din": 9944,
+"acoperire": 0.0255
+},
+"c2-38-1": {
+"gasite": 257,
+"din": 9861,
+"acoperire": 0.0261
+},
+"c2-38-1-tinta": {
+"gasite": 62,
+"din": 426,
+"acoperire": 0.1455
+},
+"c2-39-0": {
+"gasite": 4323,
+"din": 9652,
+"acoperire": 0.4479
+},
+"c2-39-0-tinta": {
+"gasite": 16,
+"din": 414,
+"acoperire": 0.0386
+},
+"c2-39-1": {
+"gasite": 5182,
+"din": 9649,
+"acoperire": 0.5371
+},
+"c2-39-1-tinta": {
+"gasite": 420,
+"din": 420,
+"acoperire": 1.0
+},
+"c2-39-2": {
+"gasite": 6928,
+"din": 9674,
+"acoperire": 0.7161
+},
+"c2-39-2-tinta": {
+"gasite": 436,
+"din": 436,
+"acoperire": 1.0
+},
+"c2-39-3": {
+"gasite": 6654,
+"din": 9666,
+"acoperire": 0.6884
+},
+"c2-40-0": {
+"gasite": 2261,
+"din": 9832,
+"acoperire": 0.23
+},
+"c2-40-0-tinta": {
+"gasite": 93,
+"din": 428,
+"acoperire": 0.2173
+},
+"c2-41-0": {
+"gasite": 1967,
+"din": 9701,
+"acoperire": 0.2028
+},
+"c2-41-0-tinta": {
+"gasite": 374,
+"din": 422,
+"acoperire": 0.8863
+},
+"c2-41-1": {
+"gasite": 3583,
+"din": 9525,
+"acoperire": 0.3762
+},
+"c2-41-1-tinta": {
+"gasite": 349,
+"din": 422,
+"acoperire": 0.827
+},
+"c2-42-3": {
+"gasite": 145,
+"din": 9826,
+"acoperire": 0.0148
+},
+"c2-42-3-tinta": {
+"gasite": 109,
+"din": 421,
+"acoperire": 0.2589
+},
+"c2-45-0": {
+"gasite": 1016,
+"din": 9707,
+"acoperire": 0.1047
+},
+"c2-45-1": {
+"gasite": 793,
+"din": 9672,
+"acoperire": 0.082
+},
+"c2-45-2": {
+"gasite": 969,
+"din": 9698,
+"acoperire": 0.0999
+},
+"c2-45-2-tinta": {
+"gasite": 5,
+"din": 432,
+"acoperire": 0.0116
+},
+"c2-47-0": {
+"gasite": 2107,
+"din": 9433,
+"acoperire": 0.2234
+},
+"c2-47-0-tinta": {
+"gasite": 431,
+"din": 431,
+"acoperire": 1.0
+},
+"c2-47-1": {
+"gasite": 3859,
+"din": 9699,
+"acoperire": 0.3979
+},
+"c2-47-1-tinta": {
+"gasite": 418,
+"din": 418,
+"acoperire": 1.0
+},
+"c2-48-0": {
+"gasite": 760,
+"din": 9816,
+"acoperire": 0.0774
+},
+"c2-48-1": {
+"gasite": 760,
+"din": 9803,
+"acoperire": 0.0775
+},
+"c2-48-2": {
+"gasite": 760,
+"din": 9778,
+"acoperire": 0.0777
+},
+"c2-50-0": {
+"gasite": 73,
+"din": 9615,
+"acoperire": 0.0076
+},
+"c2-50-1": {
+"gasite": 112,
+"din": 9685,
+"acoperire": 0.0116
+},
+"c2-50-1-tinta": {
+"gasite": 22,
+"din": 419,
+"acoperire": 0.0525
+},
+"c2-51-0": {
+"gasite": 5,
+"din": 9753,
+"acoperire": 0.0005
+},
+"c2-52-0": {
+"gasite": 33,
+"din": 10019,
+"acoperire": 0.0033
+},
+"c2-52-1": {
+"gasite": 14,
+"din": 10016,
+"acoperire": 0.0014
+},
+"c2-52-2": {
+"gasite": 14,
+"din": 10002,
+"acoperire": 0.0014
+},
+"c2-52-3": {
+"gasite": 14,
+"din": 9989,
+"acoperire": 0.0014
+},
+"c2-53-0": {
+"gasite": 622,
+"din": 9920,
+"acoperire": 0.0627
+},
+"c2-53-0-tinta": {
+"gasite": 13,
+"din": 428,
+"acoperire": 0.0304
+},
+"c2-53-1": {
+"gasite": 764,
+"din": 9921,
+"acoperire": 0.077
+},
+"c2-53-2": {
+"gasite": 700,
+"din": 9941,
+"acoperire": 0.0704
+},
+"c2-54-0": {
+"gasite": 6039,
+"din": 9695,
+"acoperire": 0.6229
+},
+"c2-54-0-tinta": {
+"gasite": 424,
+"din": 424,
+"acoperire": 1.0
+},
+"c2-54-1": {
+"gasite": 7397,
+"din": 9776,
+"acoperire": 0.7566
+},
+"c2-54-1-tinta": {
+"gasite": 417,
+"din": 417,
+"acoperire": 1.0
+},
+"c2-54-2": {
+"gasite": 8523,
+"din": 9764,
+"acoperire": 0.8729
+},
+"c2-54-2-tinta": {
+"gasite": 427,
+"din": 427,
+"acoperire": 1.0
+},
+"c2-54-3": {
+"gasite": 9668,
+"din": 9790,
+"acoperire": 0.9875
+},
+"c2-54-3-tinta": {
+"gasite": 441,
+"din": 441,
+"acoperire": 1.0
+},
+"c2-56-0": {
+"gasite": 631,
+"din": 9735,
+"acoperire": 0.0648
+},
+"c2-56-0-tinta": {
+"gasite": 59,
+"din": 426,
+"acoperire": 0.1385
+},
+"c2-56-1": {
+"gasite": 638,
+"din": 9747,
+"acoperire": 0.0655
+},
+"c2-56-2": {
+"gasite": 1126,
+"din": 9775,
+"acoperire": 0.1152
+},
+"c2-56-2-tinta": {
+"gasite": 387,
+"din": 437,
+"acoperire": 0.8856
+},
+"c2-56-3": {
+"gasite": 1145,
+"din": 9803,
+"acoperire": 0.1168
+},
+"c2-57-0": {
+"gasite": 1973,
+"din": 9753,
+"acoperire": 0.2023
+},
+"c2-57-1": {
+"gasite": 1973,
+"din": 9738,
+"acoperire": 0.2026
+},
+"c2-57-2": {
+"gasite": 1766,
+"din": 9763,
+"acoperire": 0.1809
+},
+"c2-57-3": {
+"gasite": 1254,
+"din": 9741,
+"acoperire": 0.1287
+},
+"c2-58-0": {
+"gasite": 54,
+"din": 9915,
+"acoperire": 0.0054
+},
+"c2-58-0-tinta": {
+"gasite": 5,
+"din": 419,
+"acoperire": 0.0119
+},
+"c2-58-1": {
+"gasite": 12,
+"din": 9906,
+"acoperire": 0.0012
+},
+"c2-58-2": {
+"gasite": 11,
+"din": 9876,
+"acoperire": 0.0011
+},
+"c2-58-3": {
+"gasite": 13,
+"din": 9861,
+"acoperire": 0.0013
+},
+"c2-59-0": {
+"gasite": 5657,
+"din": 9628,
+"acoperire": 0.5876
+},
+"c2-59-0-tinta": {
+"gasite": 424,
+"din": 424,
+"acoperire": 1.0
+},
+"c2-59-1": {
+"gasite": 5887,
+"din": 9837,
+"acoperire": 0.5985
+},
+"c2-59-1-tinta": {
+"gasite": 7,
+"din": 418,
+"acoperire": 0.0167
+},
+"c2-59-2": {
+"gasite": 6093,
+"din": 9825,
+"acoperire": 0.6202
+},
+"c2-59-2-tinta": {
+"gasite": 155,
+"din": 429,
+"acoperire": 0.3613
+},
+"c2-60-0": {
+"gasite": 250,
+"din": 9949,
+"acoperire": 0.0251
+},
+"c2-60-1": {
+"gasite": 181,
+"din": 9976,
+"acoperire": 0.0181
+},
+"c2-60-1-tinta": {
+"gasite": 2,
+"din": 430,
+"acoperire": 0.0047
+},
+"c3-02-0-0": {
+"gasite": 3126,
+"din": 9495,
+"acoperire": 0.3292
+},
+"c3-02-1-0": {
+"gasite": 4066,
+"din": 9373,
+"acoperire": 0.4338
+},
+"c3-02-1-1": {
+"gasite": 4240,
+"din": 9372,
+"acoperire": 0.4524
+},
+"c3-02-1-2": {
+"gasite": 4255,
+"din": 9378,
+"acoperire": 0.4537
+},
+"c3-03-0-0": {
+"gasite": 5171,
+"din": 9690,
+"acoperire": 0.5336
+},
+"c3-03-3-0": {
+"gasite": 5673,
+"din": 9234,
+"acoperire": 0.6144
+},
+"c3-03-3-1": {
+"gasite": 5668,
+"din": 9229,
+"acoperire": 0.6142
+},
+"c3-03-3-2": {
+"gasite": 5663,
+"din": 9224,
+"acoperire": 0.6139
+},
+"c3-04-0-0": {
+"gasite": 21,
+"din": 9425,
+"acoperire": 0.0022
+},
+"c3-05-1-0": {
+"gasite": 4000,
+"din": 9378,
+"acoperire": 0.4265
+},
+"c3-05-1-1": {
+"gasite": 4009,
+"din": 9384,
+"acoperire": 0.4272
+},
+"c3-05-2-0": {
+"gasite": 5635,
+"din": 9433,
+"acoperire": 0.5974
+},
+"c3-05-2-1": {
+"gasite": 5642,
+"din": 9432,
+"acoperire": 0.5982
+},
+"c3-05-2-2": {
+"gasite": 5647,
+"din": 9394,
+"acoperire": 0.6011
+},
+"c3-06-0-0": {
+"gasite": 13,
+"din": 9408,
+"acoperire": 0.0014
+},
+"c3-06-0-1": {
+"gasite": 13,
+"din": 9406,
+"acoperire": 0.0014
+},
+"c3-06-0-2": {
+"gasite": 13,
+"din": 9409,
+"acoperire": 0.0014
+},
+"c3-06-1-0": {
+"gasite": 13,
+"din": 9400,
+"acoperire": 0.0014
+},
+"c3-06-1-1": {
+"gasite": 13,
+"din": 9398,
+"acoperire": 0.0014
+},
+"c3-07-1-0": {
+"gasite": 1592,
+"din": 9332,
+"acoperire": 0.1706
+},
+"c3-07-1-1": {
+"gasite": 1598,
+"din": 9327,
+"acoperire": 0.1713
+},
+"c3-07-1-2": {
+"gasite": 1604,
+"din": 9324,
+"acoperire": 0.172
+},
+"c3-09-1-0": {
+"gasite": 2716,
+"din": 9407,
+"acoperire": 0.2887
+},
+"c3-11-3-0": {
+"gasite": 1632,
+"din": 9424,
+"acoperire": 0.1732
+},
+"c3-11-3-1": {
+"gasite": 1697,
+"din": 9424,
+"acoperire": 0.1801
+},
+"c3-13-0-0": {
+"gasite": 82,
+"din": 9399,
+"acoperire": 0.0087
+},
+"c3-14-2-0": {
+"gasite": 1289,
+"din": 9229,
+"acoperire": 0.1397
+},
+"c3-14-3-0": {
+"gasite": 1341,
+"din": 9246,
+"acoperire": 0.145
+},
+"c3-15-1-0": {
+"gasite": 4,
+"din": 9570,
+"acoperire": 0.0004
+},
+"c3-15-2-0": {
+"gasite": 4,
+"din": 9567,
+"acoperire": 0.0004
+},
+"c3-16-3-0": {
+"gasite": 5,
+"din": 9334,
+"acoperire": 0.0005
+},
+"c3-16-3-1": {
+"gasite": 5,
+"din": 9340,
+"acoperire": 0.0005
+},
+"c3-17-1-0": {
+"gasite": 80,
+"din": 9433,
+"acoperire": 0.0085
+},
+"c3-17-1-1": {
+"gasite": 80,
+"din": 9433,
+"acoperire": 0.0085
+},
+"c3-17-1-2": {
+"gasite": 80,
+"din": 9419,
+"acoperire": 0.0085
+},
+"c3-17-2-0": {
+"gasite": 75,
+"din": 9424,
+"acoperire": 0.008
+},
+"c3-18-0-0": {
+"gasite": 165,
+"din": 9330,
+"acoperire": 0.0177
+},
+"c3-18-0-1": {
+"gasite": 325,
+"din": 9334,
+"acoperire": 0.0348
+},
+"c3-19-0-0": {
+"gasite": 161,
+"din": 9166,
+"acoperire": 0.0176
+},
+"c3-19-2-0": {
+"gasite": 161,
+"din": 9166,
+"acoperire": 0.0176
+},
+"c3-19-2-1": {
+"gasite": 157,
+"din": 9182,
+"acoperire": 0.0171
+},
+"c3-19-2-2": {
+"gasite": 157,
+"din": 9180,
+"acoperire": 0.0171
+},
+"c3-19-3-0": {
+"gasite": 149,
+"din": 9197,
+"acoperire": 0.0162
+},
+"c3-19-3-1": {
+"gasite": 134,
+"din": 9188,
+"acoperire": 0.0146
+},
+"c3-20-0-0": {
+"gasite": 1772,
+"din": 9534,
+"acoperire": 0.1859
+},
+"c3-20-2-0": {
+"gasite": 2740,
+"din": 9473,
+"acoperire": 0.2892
+},
+"c3-20-2-1": {
+"gasite": 2746,
+"din": 9469,
+"acoperire": 0.29
+},
+"c3-20-2-2": {
+"gasite": 3049,
+"din": 9476,
+"acoperire": 0.3218
+},
+"c3-21-1-0": {
+"gasite": 13,
+"din": 9434,
+"acoperire": 0.0014
+},
+"c3-21-1-1": {
+"gasite": 13,
+"din": 9441,
+"acoperire": 0.0014
+},
+"c3-21-1-2": {
+"gasite": 13,
+"din": 9436,
+"acoperire": 0.0014
+},
+"c3-21-2-0": {
+"gasite": 13,
+"din": 9451,
+"acoperire": 0.0014
+},
+"c3-21-3-0": {
+"gasite": 4,
+"din": 9419,
+"acoperire": 0.0004
+},
+"c3-21-3-1": {
+"gasite": 4,
+"din": 9430,
+"acoperire": 0.0004
+},
+"c3-21-3-2": {
+"gasite": 4,
+"din": 9426,
+"acoperire": 0.0004
+},
+"c3-22-0-0": {
+"gasite": 9016,
+"din": 9456,
+"acoperire": 0.9535
+},
+"c3-22-1-0": {
+"gasite": 9143,
+"din": 9533,
+"acoperire": 0.9591
+},
+"c3-22-1-1": {
+"gasite": 9141,
+"din": 9531,
+"acoperire": 0.9591
+},
+"c3-22-1-2": {
+"gasite": 9139,
+"din": 9529,
+"acoperire": 0.9591
+},
+"c3-22-2-0": {
+"gasite": 9450,
+"din": 9540,
+"acoperire": 0.9906
+},
+"c3-22-2-1": {
+"gasite": 9451,
+"din": 9541,
+"acoperire": 0.9906
+},
+"c3-22-2-2": {
+"gasite": 9449,
+"din": 9539,
+"acoperire": 0.9906
+},
+"c3-22-3-0": {
+"gasite": 9310,
+"din": 9310,
+"acoperire": 1.0
+},
+"c3-22-3-1": {
+"gasite": 9321,
+"din": 9321,
+"acoperire": 1.0
+},
+"c3-23-0-0": {
+"gasite": 1007,
+"din": 8304,
+"acoperire": 0.1213
+},
+"c3-23-0-1": {
+"gasite": 1007,
+"din": 8312,
+"acoperire": 0.1212
+},
+"c3-23-0-2": {
+"gasite": 1007,
+"din": 8302,
+"acoperire": 0.1213
+},
+"c3-23-2-0": {
+"gasite": 506,
+"din": 9365,
+"acoperire": 0.054
+},
+"c3-23-2-1": {
+"gasite": 456,
+"din": 9357,
+"acoperire": 0.0487
+},
+"c3-23-2-2": {
+"gasite": 443,
+"din": 9379,
+"acoperire": 0.0472
+},
+"c3-23-3-0": {
+"gasite": 399,
+"din": 9387,
+"acoperire": 0.0425
+},
+"c3-23-3-1": {
+"gasite": 406,
+"din": 9380,
+"acoperire": 0.0433
+},
+"c3-23-3-2": {
+"gasite": 504,
+"din": 9393,
+"acoperire": 0.0537
+},
+"c3-24-0-0": {
+"gasite": 276,
+"din": 9506,
+"acoperire": 0.029
+},
+"c3-24-1-0": {
+"gasite": 114,
+"din": 9448,
+"acoperire": 0.0121
+},
+"c3-24-2-0": {
+"gasite": 125,
+"din": 9376,
+"acoperire": 0.0133
+},
+"c3-24-3-0": {
+"gasite": 120,
+"din": 9344,
+"acoperire": 0.0128
+},
+"c3-24-3-1": {
+"gasite": 120,
+"din": 9346,
+"acoperire": 0.0128
+},
+"c3-24-3-2": {
+"gasite": 120,
+"din": 9342,
+"acoperire": 0.0128
+},
+"c3-25-0-0": {
+"gasite": 419,
+"din": 9516,
+"acoperire": 0.044
+},
+"c3-25-0-1": {
+"gasite": 419,
+"din": 9516,
+"acoperire": 0.044
+},
+"c3-26-0-0": {
+"gasite": 943,
+"din": 9309,
+"acoperire": 0.1013
+},
+"c3-26-0-1": {
+"gasite": 943,
+"din": 9301,
+"acoperire": 0.1014
+},
+"c3-26-3-0": {
+"gasite": 4212,
+"din": 9238,
+"acoperire": 0.4559
+},
+"c3-26-3-1": {
+"gasite": 4337,
+"din": 9248,
+"acoperire": 0.469
+},
+"c3-27-1-0": {
+"gasite": 3794,
+"din": 9382,
+"acoperire": 0.4044
+},
+"c3-27-1-1": {
+"gasite": 3794,
+"din": 9370,
+"acoperire": 0.4049
+},
+"c3-28-0-0": {
+"gasite": 93,
+"din": 9284,
+"acoperire": 0.01
+},
+"c3-28-0-1": {
+"gasite": 93,
+"din": 9281,
+"acoperire": 0.01
+},
+"c3-29-0-0": {
+"gasite": 51,
+"din": 9300,
+"acoperire": 0.0055
+},
+"c3-29-0-1": {
+"gasite": 46,
+"din": 9299,
+"acoperire": 0.0049
+},
+"c3-30-0-0": {
+"gasite": 1203,
+"din": 9374,
+"acoperire": 0.1283
+},
+"c3-30-2-0": {
+"gasite": 1249,
+"din": 9363,
+"acoperire": 0.1334
+},
+"c3-31-0-0": {
+"gasite": 1445,
+"din": 9375,
+"acoperire": 0.1541
+},
+"c3-31-1-0": {
+"gasite": 2409,
+"din": 9337,
+"acoperire": 0.258
+},
+"c3-32-0-0": {
+"gasite": 36,
+"din": 9422,
+"acoperire": 0.0038
+},
+"c3-32-2-0": {
+"gasite": 31,
+"din": 9447,
+"acoperire": 0.0033
+},
+"c3-32-2-1": {
+"gasite": 31,
+"din": 9449,
+"acoperire": 0.0033
+},
+"c3-33-0-0": {
+"gasite": 212,
+"din": 9317,
+"acoperire": 0.0228
+},
+"c3-36-0-0": {
+"gasite": 1925,
+"din": 9476,
+"acoperire": 0.2031
+},
+"c3-36-0-1": {
+"gasite": 2228,
+"din": 9475,
+"acoperire": 0.2351
+},
+"c3-36-1-0": {
+"gasite": 3360,
+"din": 9527,
+"acoperire": 0.3527
+},
+"c3-37-1-0": {
+"gasite": 65,
+"din": 9433,
+"acoperire": 0.0069
+},
+"c3-37-1-1": {
+"gasite": 65,
+"din": 9422,
+"acoperire": 0.0069
+},
+"c3-37-1-2": {
+"gasite": 65,
+"din": 9428,
+"acoperire": 0.0069
+},
+"c3-39-0-0": {
+"gasite": 4290,
+"din": 9201,
+"acoperire": 0.4663
+},
+"c3-39-0-1": {
+"gasite": 4323,
+"din": 9194,
+"acoperire": 0.4702
+},
+"c3-39-2-0": {
+"gasite": 6709,
+"din": 9202,
+"acoperire": 0.7291
+},
+"c3-39-3-0": {
+"gasite": 6286,
+"din": 9222,
+"acoperire": 0.6816
+},
+"c3-41-1-0": {
+"gasite": 3434,
+"din": 9144,
+"acoperire": 0.3755
+},
+"c3-41-1-1": {
+"gasite": 3496,
+"din": 9077,
+"acoperire": 0.3851
+},
+"c3-41-1-2": {
+"gasite": 3496,
+"din": 9081,
+"acoperire": 0.385
+},
+"c3-45-0-0": {
+"gasite": 1016,
+"din": 9250,
+"acoperire": 0.1098
+},
+"c3-45-0-1": {
+"gasite": 836,
+"din": 9245,
+"acoperire": 0.0904
+},
+"c3-45-0-2": {
+"gasite": 771,
+"din": 9243,
+"acoperire": 0.0834
+},
+"c3-45-1-0": {
+"gasite": 793,
+"din": 9212,
+"acoperire": 0.0861
+},
+"c3-45-1-1": {
+"gasite": 793,
+"din": 9206,
+"acoperire": 0.0861
+},
+"c3-45-1-2": {
+"gasite": 793,
+"din": 9205,
+"acoperire": 0.0861
+},
+"c3-47-0-0": {
+"gasite": 1977,
+"din": 9195,
+"acoperire": 0.215
+},
+"c3-47-1-0": {
+"gasite": 3443,
+"din": 9241,
+"acoperire": 0.3726
+},
+"c3-47-1-1": {
+"gasite": 3843,
+"din": 9234,
+"acoperire": 0.4162
+},
+"c3-48-0-0": {
+"gasite": 760,
+"din": 9345,
+"acoperire": 0.0813
+},
+"c3-48-2-0": {
+"gasite": 760,
+"din": 9319,
+"acoperire": 0.0816
+},
+"c3-48-2-1": {
+"gasite": 760,
+"din": 9316,
+"acoperire": 0.0816
+},
+"c3-50-0-0": {
+"gasite": 73,
+"din": 9165,
+"acoperire": 0.008
+},
+"c3-50-0-1": {
+"gasite": 73,
+"din": 9184,
+"acoperire": 0.0079
+},
+"c3-50-0-2": {
+"gasite": 73,
+"din": 9192,
+"acoperire": 0.0079
+},
+"c3-53-0-0": {
+"gasite": 595,
+"din": 9453,
+"acoperire": 0.0629
+},
+"c3-53-0-1": {
+"gasite": 595,
+"din": 9459,
+"acoperire": 0.0629
+},
+"c3-53-0-2": {
+"gasite": 595,
+"din": 9456,
+"acoperire": 0.0629
+},
+"c3-53-1-0": {
+"gasite": 696,
+"din": 9433,
+"acoperire": 0.0738
+},
+"c3-53-2-0": {
+"gasite": 700,
+"din": 9456,
+"acoperire": 0.074
+},
+"c3-54-2-0": {
+"gasite": 8073,
+"din": 9295,
+"acoperire": 0.8685
+},
+"c3-54-2-1": {
+"gasite": 8064,
+"din": 9286,
+"acoperire": 0.8684
+},
+"c3-56-0-0": {
+"gasite": 572,
+"din": 9297,
+"acoperire": 0.0615
+},
+"c3-56-0-1": {
+"gasite": 572,
+"din": 9300,
+"acoperire": 0.0615
+},
+"c3-56-0-2": {
+"gasite": 572,
+"din": 9298,
+"acoperire": 0.0615
+},
+"c3-58-3-0": {
+"gasite": 13,
+"din": 9397,
+"acoperire": 0.0014
+},
+"c3-59-2-0": {
+"gasite": 5938,
+"din": 9349,
+"acoperire": 0.6351
+},
+"c3-59-2-1": {
+"gasite": 5938,
+"din": 9352,
+"acoperire": 0.6349
+}
+},
+"excluse": [
+"c1-0001",
+"c1-0010",
+"c1-0011",
+"c1-0016",
+"c1-0017",
+"c1-0037",
+"c1-0056",
+"c1-0057",
+"c1-0058",
+"c1-0059",
+"c1-0086",
+"c1-0087",
+"c1-0098",
+"c1-0099",
+"c1-0125",
+"c1-0126",
+"c1-0136",
+"c1-0137",
+"c1-0178",
+"c1-0191",
+"c1-0192",
+"c1-0207",
+"c1-0208",
+"c1-0353",
+"c1-0354",
+"c1-0355",
+"c1-0356",
+"c1-0401",
+"c1-0402",
+"c1-0405",
+"c1-0406",
+"c1-0432",
+"c1-0439",
+"c1-0440",
+"c1-0494",
+"c1-0499",
+"c1-0500",
+"c1-0513",
+"c1-0514",
+"c1-0515",
+"c1-0516",
+"c1-0517",
+"c1-0518",
+"c1-0586",
+"c1-0587",
+"c1-0592",
+"c1-0593",
+"c1-0631",
+"c1-0632",
+"c1-0633",
+"c1-0634",
+"c1-0709",
+"c1-0710",
+"c1-0734",
+"c1-0735",
+"c1-0750",
+"c1-0751",
+"c1-0768",
+"c1-0779",
+"c1-0780",
+"c1-0781",
+"c1-0786",
+"c1-0787",
+"c1-0790",
+"c1-0791",
+"c1-0815",
+"c1-0850",
+"c1-0851",
+"c1-0852",
+"c1-0853",
+"c1-0893",
+"c1-0894",
+"c1-0895",
+"c1-0896",
+"c1-0900",
+"c2-02-0",
+"c2-02-1",
+"c2-03-0",
+"c2-03-1",
+"c2-03-2",
+"c2-03-3",
+"c2-05-0",
+"c2-05-1",
+"c2-05-2",
+"c2-06-2",
+"c2-07-1",
+"c2-09-1",
+"c2-09-2",
+"c2-09-3",
+"c2-11-1",
+"c2-11-3",
+"c2-14-2",
+"c2-14-3",
+"c2-18-0",
+"c2-19-3",
+"c2-20-0",
+"c2-20-1",
+"c2-20-2",
+"c2-20-3",
+"c2-22-0",
+"c2-22-1",
+"c2-22-2",
+"c2-22-3",
+"c2-23-1",
+"c2-23-2",
+"c2-23-3",
+"c2-25-0",
+"c2-26-0",
+"c2-26-1",
+"c2-26-2",
+"c2-26-3",
+"c2-27-1",
+"c2-27-2",
+"c2-30-1",
+"c2-31-0",
+"c2-31-1",
+"c2-31-2",
+"c2-31-3",
+"c2-32-3",
+"c2-34-1",
+"c2-34-2",
+"c2-35-0",
+"c2-35-1",
+"c2-36-0",
+"c2-36-1",
+"c2-37-1",
+"c2-38-1",
+"c2-39-0",
+"c2-39-1",
+"c2-39-2",
+"c2-39-3",
+"c2-40-0",
+"c2-41-0",
+"c2-41-1",
+"c2-42-3",
+"c2-45-2",
+"c2-47-0",
+"c2-47-1",
+"c2-50-1",
+"c2-53-0",
+"c2-54-0",
+"c2-54-1",
+"c2-54-2",
+"c2-54-3",
+"c2-56-0",
+"c2-56-2",
+"c2-58-0",
+"c2-59-0",
+"c2-59-1",
+"c2-59-2",
+"c2-60-1",
+"c3-02-0-0",
+"c3-02-1-0",
+"c3-02-1-1",
+"c3-02-1-2",
+"c3-03-0-0",
+"c3-03-3-0",
+"c3-03-3-1",
+"c3-03-3-2",
+"c3-05-1-0",
+"c3-05-1-1",
+"c3-05-2-0",
+"c3-05-2-1",
+"c3-05-2-2",
+"c3-06-2-0",
+"c3-07-1-0",
+"c3-07-1-1",
+"c3-07-1-2",
+"c3-09-1-0",
+"c3-11-3-0",
+"c3-11-3-1",
+"c3-14-2-0",
+"c3-14-3-0",
+"c3-18-0-0",
+"c3-18-0-1",
+"c3-19-3-0",
+"c3-19-3-1",
+"c3-20-0-0",
+"c3-20-2-0",
+"c3-20-2-1",
+"c3-20-2-2",
+"c3-22-0-0",
+"c3-22-1-0",
+"c3-22-1-1",
+"c3-22-1-2",
+"c3-22-2-0",
+"c3-22-2-1",
+"c3-22-2-2",
+"c3-22-3-0",
+"c3-22-3-1",
+"c3-23-2-0",
+"c3-23-2-1",
+"c3-23-2-2",
+"c3-23-3-0",
+"c3-23-3-1",
+"c3-23-3-2",
+"c3-25-0-0",
+"c3-25-0-1",
+"c3-26-0-0",
+"c3-26-0-1",
+"c3-26-3-0",
+"c3-26-3-1",
+"c3-27-1-0",
+"c3-27-1-1",
+"c3-31-0-0",
+"c3-31-1-0",
+"c3-36-0-0",
+"c3-36-0-1",
+"c3-36-1-0",
+"c3-37-1-0",
+"c3-37-1-1",
+"c3-37-1-2",
+"c3-39-0-0",
+"c3-39-0-1",
+"c3-39-2-0",
+"c3-39-3-0",
+"c3-41-1-0",
+"c3-41-1-1",
+"c3-41-1-2",
+"c3-47-0-0",
+"c3-47-1-0",
+"c3-47-1-1",
+"c3-53-0-0",
+"c3-53-0-1",
+"c3-53-0-2",
+"c3-54-2-0",
+"c3-54-2-1",
+"c3-56-0-0",
+"c3-56-0-1",
+"c3-56-0-2",
+"c3-59-2-0",
+"c3-59-2-1"
+],
+"itemi": {
+"itemi_c1.jsonl": "02279a50b494cd72e4b199a6d04bbbe8b124db5b6f42f2ee2ae8b354ad53bd58",
+"itemi_c2.jsonl": "bb827e1b88d42b8e13ed7da95c758955d9e888ec83eba8244dfe4c766966364b"
+}
+}
