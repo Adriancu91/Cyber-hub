@@ -21,4 +21,11 @@ Scrisă pentru rândul L1 din `COADA-UNELTE.md`. Se ține la zi la fiecare lot. 
 | `.xlsx` deschis în fereastra Tabele | nu încă: Tabele deschide doar CSV | lotul următor de la foi |
 | Foile suitei (format propriu) | formatul nu e încă descris de `suita-os` | când apare `suita-os/formate/` |
 | Stilurile celulelor (culori, fonturi) | nu sunt în comparație | modulul le păstrează; de adăugat la probă |
-## `.docx` — partea 3, după foi
+## `.docx` în Documente — P6-TUF-123, `wip/tuf-docx` (făcută din `wip/tuf-sdoc`)
+**Proba e verde:** cele 5 modele Word din K.G.B. ies la fel după salvare: toate părțile pachetului, octet cu octet. Cele 2 fișiere stricate sunt refuzate și rămân nescrise. O editare schimbă doar paragraful ei.
+| Ce | Azi | De ce / când |
+|---|---|---|
+| Paragrafe simple (un singur fel de literă, cu aldin) | se scriu; alinierea și mărimea literei rămân | — |
+| Tabele, câmpuri, poze, legături, paragrafe cu mai multe feluri de literă | se văd cu gri, rămân exact cum erau | editarea lor e un lot nou |
+| Liste Word | nu se pot face în `.docx` | numerotarea Word e un lot nou |
+| Export PDF | nu e făcut | coada de rezervă (butonul „tipărește în PDF”) |
