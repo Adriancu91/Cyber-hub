@@ -167,6 +167,8 @@ def main():
     frozen_at, mains_since = None, time.time()
     hot_since, last_change, next_note = None, time.time(), time.time()
     worst = 0.0
+    # Slots this guard took away (battery, heat): only those it gives back; a lower count set by hand stays.
+    taken = 0
     while True:
         time.sleep(TICK)
         now = time.time()
@@ -179,6 +181,7 @@ def main():
             if frozen_at is None:
                 n = signal_all(signal.SIGSTOP)
                 frozen_at, worst = now, c or 0.0
+                taken += max(0, slots() - MIN_SLOTS)
                 set_slots(MIN_SLOTS, "trecere pe baterie")
                 alarm(f"**ALARMĂ: laptopul e pe baterie** (bateria {battery()} %, procesorul {c or 0:.0f} C, placa {gpu_temp() or 0:.0f} C): "
                       f"munca grea a bancului oprită pe loc (SIGSTOP la {n} procese); releul, Dispecerul și sesiunile merg. Reiau după 10 minute pe priză, pe 2 locuri.")
@@ -200,12 +203,14 @@ def main():
         if c is not None and c > HOT_C:
             hot_since = hot_since or now
             if now - hot_since >= HOT_S and slots() > MIN_SLOTS:
+                taken += 1
                 set_slots(slots() - 1, f"procesorul peste {HOT_C:g} C de {HOT_S // 60} minute")
                 hot_since, last_change = None, now
         else:
             hot_since = None
         # Back up, one slot an hour of quiet.
-        if slots() < MAX_SLOTS and now - last_change >= RAISE_S and hot_since is None:
+        if taken > 0 and slots() < MAX_SLOTS and now - last_change >= RAISE_S and hot_since is None:
+            taken -= 1
             set_slots(slots() + 1, "o ora fara baterie si fara caldura prelungita")
             last_change = now
         if now >= next_note:

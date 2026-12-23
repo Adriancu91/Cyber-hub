@@ -7,6 +7,7 @@ their files through curl with a speed limit (CYBER_UPLOAD_LIMIT, curl's form, de
           release it was asked to be (prerelease, title, notes as given); a failed file leaves the draft for the
           clock's own recovery (it fills a draft's missing files with `gh release upload`);
   upload: --clobber deletes an asset of the same name first.
+Before uploading, the bench's pass that waits for the candidate goes on (the upload needs no processor).
 Everything else goes to the real gh unchanged. The token is read from `gh auth token` and given to curl on its
 standard input (-K -), never on a command line. CYBER_GH_LENT_PROBA=1: print what would be done, do nothing.
 """
@@ -98,11 +99,22 @@ def drop(repo, rel_id, name):
 
 
 def release_id(repo, tag):
-    # A draft has no tag yet for `releases/tags/<tag>`: look it up in the list.
-    for r in json.loads(gh("api", f"repos/{repo}/releases?per_page=100")):
-        if r.get("tag_name") == tag:
-            return r["id"]
+    # A draft has no tag yet for `releases/tags/<tag>`: look it up in the list. A draft just made may take a few seconds
+    # to show there (on 23 Dec 22:53 it was not listed at once): up to 6 tries, 5 s apart.
+    for attempt in range(6):
+        if attempt:
+            time.sleep(5)
+        for r in json.loads(gh("api", f"repos/{repo}/releases?per_page=100")):
+            if r.get("tag_name") == tag:
+                return r["id"]
     raise RuntimeError(f"nu gasesc release-ul {tag}")
+
+
+def bench_goes_on():
+    """The upload only uses the network: the bench, waiting since the candidate began (banc-asteapta.py), goes on now."""
+    helper = os.path.join(os.path.dirname(HERE), "banc-asteapta.py")
+    if not DRY and os.path.exists(helper):
+        subprocess.run([sys.executable, helper, "cont"], capture_output=True)
 
 
 def create(args):
@@ -112,6 +124,7 @@ def create(args):
     if not files or not repo:
         return os.execv(GH, [GH, "release", "create", *args])
     keep = [a for a in args if a not in files]
+    bench_goes_on()
     gh("release", "create", *keep, "--draft")
     rel = 0 if DRY else release_id(repo, tag)
     for p in files:
@@ -132,6 +145,7 @@ def upload(args):
     repo = f.get("--repo") or f.get("-R")
     if not files or not repo:
         return os.execv(GH, [GH, "release", "upload", *args])
+    bench_goes_on()
     rel = 0 if DRY else release_id(repo, tag)
     for p in files:
         if f.get("--clobber") and not DRY:

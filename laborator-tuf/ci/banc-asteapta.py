@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """The bench waits while the board candidate is built (Adrian's decision of 23 Dec 22:05, the centre's order of 22:06:
 power-saver for good, the bench on 8 slots, the candidate built alone). Called by candidat-ceas.sh:
-  banc-asteapta.py stop    SIGSTOP to every process under the CI loop (ci-tuf.sh itself waits for them), at a moment when
-                           none of them holds the `ports` lock (else the candidate's tests on fixed ports would wait for
-                           a frozen holder); tries again every 3 s, up to 10 minutes
-  banc-asteapta.py cont    SIGCONT to the same tree
+  banc-asteapta.py stop    SIGSTOP to the bench's launchers only (see `schedulers`): the tests already running end
+                           by themselves (a few minutes at most) and free their slots and the `ports` lock
+  banc-asteapta.py cont    SIGCONT to every process under the CI loop
 Nothing is killed; the relay, the Dispatcher, the sessions and the candidate are not under the loop and are not touched.
 """
 import os, signal, sys, time
@@ -28,27 +27,20 @@ def tree():
         for p, (pp, _) in P.items():
             if pp == x and p not in out: out.add(p); todo.append(p)
     return out
-def holds_ports(pids):
-    for p in pids:
-        try:
-            for fd in os.listdir(f"/proc/{p}/fd"):
-                if os.readlink(f"/proc/{p}/fd/{fd}").endswith("ports.lock"): return p
-        except OSError: pass
-    return None
+def schedulers():
+    """The bench's own launchers (the copies of tools/candidat.sh under the CI loop): stopped, they start no new test and
+    no new build, while the tests already running finish within their own time limits. Freezing those tests too (the
+    first version, 23 Dec 22:34) made 7 of them fail on time when they went on: their clock had kept going."""
+    P = procs()
+    return [p for p in tree() if "/tools/candidat.sh" in P.get(p, (0, ""))[1]]
+
+
 sig = signal.SIGSTOP if sys.argv[1] == "stop" else signal.SIGCONT
-for attempt in range(200):
-    t = tree()
-    for _ in range(2):
-        for p in tree():
-            try: os.kill(p, sig)
-            except OSError: pass
-    if sig == signal.SIGCONT: print("reluat", len(t)); break
-    h = holds_ports(tree())
-    # A process of the bench with the lock file open is taken as holding it (the tests open it only to hold it).
-    if h is None: print("inghetat", len(tree()), "procese, nimeni nu tine portul"); break
-    for p in tree():
-        try: os.kill(p, signal.SIGCONT)
-        except OSError: pass
-    time.sleep(3)
-else:
-    print("nu am gasit o clipa fara portul tinut; bancul merge mai departe")
+pids = schedulers() if sig == signal.SIGSTOP else list(tree())
+for _ in range(2):
+    for p in (schedulers() if sig == signal.SIGSTOP else tree()):
+        try:
+            os.kill(p, sig)
+        except OSError:
+            pass
+print(("bancul nu mai porneste teste noi" if sig == signal.SIGSTOP else "reluat"), len(pids), "procese")
