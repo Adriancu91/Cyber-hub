@@ -15,7 +15,7 @@ GATA
   `PROVENIENTA.md` la zi. Totul e SIMULARE pe procesor / citire de cod; nimic pe placă.
 
 PREDARE → cyber-universe: `note_ec1/` (N1–N5, `raport_json`, `tabel_20`, `alege_20`, `cale_douazeci`) + `LEGARE.md`
-„Adăugat la pașii 5–6”; se verifică cu `cargo test` în `note_ec1/` (16 teste, toate verzi).
+„Adăugat la pașii 5–6”; se verifică cu `cargo test` în `note_ec1/` (15 teste, toate verzi).
 PREDARE → kronos: `REGULI-NOTARE.md` §10–§13 de confirmat (citit din `bed0c4e`) și `CINCI-NOTE.md` (diferențele Windows ↔ OS
 la cele cinci note); se verifică rulând `vectori/fa_raport.py <clona Kronos> <iesire>` cu Python 3.12.10 (aceeași ieșire
 ca `vectori/raport.json`) și `cargo test`.
