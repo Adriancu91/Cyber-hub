@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 22:54 · sarcina: pasul 3 (SIM-6, proba vecinilor la 4 × 256) · estimat gata: 00:40
+liber · terminat 2026-12-24 00:45 · următorul pas: SIM-5 brațele Gs/Gsr/Gz doar după hotărârea centrului (stare OPRIT: aștept centrul)
