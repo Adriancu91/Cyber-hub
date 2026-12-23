@@ -28,3 +28,18 @@
   identificatori (`chat_…`, `form_…`) și numărul perechilor; nicio întrebare, niciun răspuns.
 - **`CINCI-NOTE.md`**: citit din Kronos `bed0c4e` și OS `6a08c8b1` (fișierele numite în antet).
 - Unelte: Python 3.12.10 (adus cu `uv`), Rust stabil 1.97.0 (doar `core` + `alloc`).
+
+## Runda a treia — `note_examene` (23 dec 2026)
+- **Regulile** (`REGULI-EXAMENE.md`): citite din hub, `examene/{rationament,planificare,context,cod}/program/noteaza.py`
+  (sumele în `REGULI-EXAMENE.md`) și README-urile din `EXAMEN/`; doar citire. Codul Rust scris de noi după reguli.
+- **`pyfmt.rs`**: luat din crate-ul nostru `note_ec1` (scris tot de `e25-note`), cu `sorteaza` (`sort_keys`) și `repr` pentru
+  texte și liste adăugate după documentația Python.
+- **`radical.rs`**: rădăcina pătrată pe întregi (metoda cifră cu cifră în baza 4, din manuale), rotunjită după regula
+  IEEE 754 (cea mai apropiată valoare, la egalitate cifra pară); probată față de `f64::sqrt` din `std`.
+- **Vectorii** (`vectori/examen_*.json`): scriși de `vectori/fa_vectori_examene.py` cu `random.Random(2727)`; itemii sunt doar
+  structură inventată (id-uri, grupuri) cu răspunsuri din litere la întâmplare; notele le scrie `main()` neschimbat al
+  fiecărui program. Niciun text din examene; nu sunt date de antrenare și nici examen.
+- **Proba pe structura reală** (`vectori/fa_real.py`): rulează local pe fișierele desfăcute adevărate; în hub nu intră nimic
+  din ele (nici itemi, nici biți, nici note).
+- Kronos `5ae9247` citit doar ca să caut unealta care dă biții pentru examenele noi (n-am găsit-o).
+- Unelte: Python 3.12.10 (adus cu `uv`), Rust stabil 1.97.0 (doar `core` + `alloc`).

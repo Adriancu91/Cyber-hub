@@ -54,3 +54,15 @@ Ce cred că iese din prima: raționament și planificare ~70 % șanse fără nic
 rădăcina pătrată fără `std` (intervalul Wilson, a 4-a zecimală la jumătate), ordinea cheilor la context (fără `sort_keys`:
 „k1000”, „k10000”, „k4000” în ordinea textului) și creditul la egalitate (`m + 1e-12`). Șansa ca toate 4 să iasă
 identic din prima: ~35 %. După reparare (doar în crate): 100 %.
+
+## Ce a ieșit la runda a treia (23 dec 2026, ~19:25; textul de mai sus neschimbat)
+**Identic din prima rulare la toate patru**, fără nicio reparare în crate: 4 × 132 de probe (RAT-1 67 de note întregi,
+PLAN-1 59, context 87, COD-1 63; restul refuzuri cu același mesaj sau aceeași excepție Python), plus proba locală pe
+structura reală a celor patru fișiere desfăcute (25.676 / 24.602 / 18.000 / 2.118 rânduri, 10 % din grupuri scoase):
+`nota.json` identic la octet. Predicția mea (~35 % pentru toate patru din prima) a fost din nou prea pesimistă.
+**Proba de mutație** (25 de greșeli puse pe rând în crate, apoi codul pus la loc): 23 prinse. Două trec, și am verificat
+că sunt **echivalente** (nu pot schimba nimic): (1) la rădăcina pătrată, „jumătatea în sus” în loc de „la par” — o rădăcină
+nu cade niciodată exact la jumătate între două valori `f64`; (2) variantele sortate ca text în loc de număr — creditul nu
+depinde de ordinea variantelor. Pe drum, două mutații trecuseră la început („grup de cod cu o singură variantă” și „PL1 cu
+două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `singura`, `doua_corecte` și `c2_gol` în
+`fa_vectori_examene.py` (doar vectorii, nu crate-ul), iar crate-ul neschimbat dă tot identic. Toate sunt SIMULARE pe procesor.
