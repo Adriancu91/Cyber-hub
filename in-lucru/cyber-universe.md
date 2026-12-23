@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 14:38 · sarcina: P6-591 (C-206 note 13:51 / 14:02: copiaza prin punte pe bucăți, puntea răspunde cât copiază; actualizeaza sare peste versiunea pornită) · estimat gata: 16:15
+liber · terminat 2026-12-23 15:06 · următorul pas: unirea wip/tuf-candidat-coada (P6-TUF-120) + wip/tuf-editor-cod2, apoi P6-589 pasul 2b (C-210 M-1)
