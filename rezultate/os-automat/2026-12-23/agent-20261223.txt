@@ -260,3 +260,34 @@ Nicio eroare si niciun avertisment. Jurnalul contine doar note de rutina ale pla
 
 **Lipsesc:** in randurile noi nu apar pasul curent, viteza, pierderea sau temperatura, asa ca deocamdata nu se vede cat a avansat testul.
 
+2026-12-23 10:39 tura 141
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video cu 170.000 de pasi tinta si lot de 6 (raport: raport-20261223-0534-2.txt). Jurnalul nu arata inca pasul curent, viteza sau pierderile.
+
+**Placa video:** 67,6 °C, nucleu la 1905 MHz, memorie la 9501 MHz, incarcare 100% pe nucleu si 72% pe memorie. Consuma 280 W din limita de 290 W.
+
+**Incetinire:** placa raporteaza codul 0x04, care nu e de la temperatura. Probabil e de la limita de putere, fiindca e aproape de ea.
+
+**Calculatorul:** pornit de circa 5 ore si 5 minute, 7,2 GiB memorie folosita si circa 120 GiB libera. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Apar doar note informative repetate ("scriere fara recitire", "C-55 gpu lant: fereastra cu Adrian (P6-42)").
+
+2026-12-23 10:50 tura 146
+**Acum ruleaza** pasul 5 din 6 al listei automate: un test pe placa video, programat la 170.000 de pasi. Jurnalul nu arata inca cati pasi s-au facut, viteza sau pierderile. Calculatorul e pornit de circa 5 ore si 17 minute.
+
+**Placa video:** 68 °C, ocupata 100%, memoria ei ocupata 69%, nucleul la 1920 MHz. Consuma 280 W din limita de 290 W.
+
+**Abatere:** placa raporteaza un motiv de incetinire (cod 0x4) care nu e de la caldura. Pare legat de limita de putere, fiind aproape de ea.
+
+**Memoria calculatorului:** aproximativ 7,2 GB folositi, 120 GB liberi. Reteaua e conectata la 100 Mb/s.
+
+Nu apar erori. Testul e inca in lucru.
+
+2026-12-23 11:02 tura 151
+**Acum ruleaza:** pasul 5 din 6 din lista automata, un test pe placa video programat la 170.000 de pasi. Jurnalul nu arata inca pasul curent, viteza sau pierderile. Raportul se scrie in /usb/auto/raport-20261223-0534-2.txt.
+
+**Placa video:** 67,6 °C, nucleul la 1920 MHz si memoria la 9501 MHz, in starea de performanta maxima (P0). Nucleul e incarcat 100%, memoria 69%. Consuma aproximativ 280 W dintr-o limita de 290 W.
+
+**Calculatorul:** pornit de aproximativ 5 ore si 28 de minute. Foloseste 7,2 GiB de memorie si mai are libere aproximativ 120 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare. Placa e incetinita usor (cod 4), dar nu din cauza temperaturii.
+
