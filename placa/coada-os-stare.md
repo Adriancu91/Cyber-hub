@@ -34,3 +34,4 @@ Q-16 · GATA 02:53 · NOTE KRONOS: romana 1.244087; examen_bpb 0.414422; cod 0.8
 Q-17 · PORNIT 05:34 · cand-801d; citit de OS-ul 0bd3ca7e2d966efaf255 pornit de pe stick
 Q-17 · ESUAT 11:15 · CICLU ESUAT: antrenare #513 pe placa (arena in VRAM): NU TRECE (vezi randurile de mai sus); rularea lunga (--pasi-513 17000; REZULTAT: 6 rulate, 0 refuzate, 204
 Q-18 · PORNIT 11:20 · cand-801d; citit de OS-ul 0bd3ca7e2d966efaf255 pornit de pe stick
+Q-18 · GATA 13:03 · NOTE KRONOS: romana 1.239636; examen_bpb 0.417149; cod 0.877144; numere 0.483047; fabule 0.099995 (biti pe oct; REZULTAT: 1 rulate, 0 refuzate, 6154 s; teste pe
