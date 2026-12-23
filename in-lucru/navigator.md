@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 18:23 · sarcina: N3b, B6 partea 171+ (restul fișierelor WPT de mișcare: background-position cu straturi, translate, transform ca matrice, mask-border) · estimat gata: 20:55
+liber · terminat 2026-12-23 20:20 · următorul pas: N3b, B6 — transform-origin / perspective-origin cu procente, mask-border-*, column-rule-inset, background-position cu straturi, apoi ce mai cer css/css-transitions
