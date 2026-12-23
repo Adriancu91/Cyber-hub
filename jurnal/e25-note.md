@@ -1,3 +1,4 @@
 - 2026-12-23 17:25: pașii 1–4 gata: REGULI-NOTARE.md (N1, N2, N4 din cod), crate-ul note_ec1 (no_std), 420 de răspunsuri de probă cu potrivire 100 % față de unealta Python; PREDARE → cyber-universe și → kronos. GATA.
 - 2026-12-23 18:28: pașii 5–7 gata: N3, N5 și fișierele de rezultat în crate (raportul și cele 20 identice la octet pe 5 probe, față de examen_ec1.noteaza adevărat), CINCI-NOTE.md; PREDARE → cyber-universe și → kronos. GATA.
 - 2026-12-23 19:28: runda a treia gata: crate-ul note_examene (RAT-1, PLAN-1, context, COD-1) dă nota.json identic la octet cu programele Python pe 4 × 132 de probe și pe structura reală; REGULI-EXAMENE.md, LEGARE-EXAMENE.md; PREDARE → cyber-universe și → kronos. GATA.
+- 2026-12-23 21:40: construieste.py în Rust (desface_examene): cele patru examene desfăcute identic la octet cu sumele din MANIFEST.json, din prima; 266/266 vectori identici; PREDARE → cyber-universe și → kronos. GATA, rămân închis.

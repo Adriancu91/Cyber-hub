@@ -79,3 +79,22 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   (indici negativi în Python, `\s`/`\d` Unicode, `repr` în mesajele de refuz).
 - C2/C3 (fără parquet, pe texte de probă): cred că ies identice după cel mult o reparație (`\b` și căutarea înapoi la
   numele reapărute).
+
+## Ce a ieșit la runda a patra (23 dec 2026, ~21:35; textul de mai sus neschimbat)
+- **Proba de aur: identic la octet la toate patru, din prima**, fără nicio reparare: `itemi_rat.jsonl` (25.676 de rânduri),
+  `itemi_plan.jsonl` (24.602), `itemi_c1.jsonl` (18.000, 113.719.278 de octeți), `itemi_cod.jsonl` (2.118) +
+  `generare_cod.jsonl` (662) au sumele din `MANIFEST.json`; textul de pe ecran e același; `cmp` pe fișierele scrise pe disc
+  față de cele scrise de Python: identice. Am greșit la C1 (credeam că amestecarea `random` cere 1–2 reparații: n-a cerut).
+- **Vectorii: 266 din 266 identici la prima rulare** (raționament 76, planificare 70, context 60 — dintre care 43 cu C2/C3 pe
+  texte de probă: 219 rânduri C2 și 105 C3 —, cod 60; aproape jumătate sunt refuzuri sau excepții, cu același text/nume).
+- **Proba de mutație** (26 de greșeli puse pe rând în crate, apoi codul pus la loc): la prima rundă de vectori doar 13 prinse;
+  am întărit **vectorii** (nu crate-ul: spațiile ASCII `\x1c`–`\x1f`, `repr` cu ghilimele, nume rare plantate pentru C3,
+  spații de mai mulți octeți la tăiere) → **19 din 26 prinse**. Cele 7 rămase sunt echivalente (nu pot schimba ieșirea):
+  (1) tabelul `\s` ne-ASCII față de `char::is_whitespace` — mulțimile sunt aceleași (verificat cu un program, Unicode 15.0);
+  (2) la cod, capătul tăieturii după mutant: dacă semnul vechi s-a potrivit, cele două forme dau același indice;
+  (3)–(4) planificare, separatorul „My goal” căutat primul / ultimul și „ and ” căutat primul / ultimul: o bucată care conține
+  separatorul nu se potrivește niciunui fapt, deci ambele forme dau `ValueError`; (5) „corect = distanța d−1” față de „≤ d−1”:
+  un vecin nu poate fi mai aproape de țintă decât d−1; (6) `\r\n` citit ca două capete de rând: rândul gol dintre ele se
+  sare oricum; (7) C3, condiția „numele n-a apărut mai devreme în țintă”: ținta are cel mult ~500 de octeți până la nume,
+  deci orice apariție a lui e și în fereastra „aproape” de 1.000 de octeți (probabil echivalentă; am urmărit drumul o dată).
+  Totul e SIMULARE pe procesor.

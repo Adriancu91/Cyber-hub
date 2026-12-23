@@ -43,3 +43,15 @@
   din ele (nici itemi, nici biți, nici note).
 - Kronos `5ae9247` citit doar ca să caut unealta care dă biții pentru examenele noi (n-am găsit-o).
 - Unelte: Python 3.12.10 (adus cu `uv`), Rust stabil 1.97.0 (doar `core` + `alloc`).
+
+## Runda a patra (23 dec 2026): `desface_examene/`
+- **Regulile**: citite din hub, `examene/{rationament,planificare,context,cod}/program/construieste.py` + `comun.py`
+  (+ `planificare/program/aduna.py`, funcția `decizii`), la commitul hub-ului `ff431bb6e`, doar citire. Codul Rust e scris
+  de noi după aceste reguli; nimic copiat sau tradus rând cu rând.
+- **`clase.rs`**: generat de `unelte/gen_clase.py` cu Python 3.12.3 (Unicode 15.0.0, aceeași versiune Unicode ca 3.12.10 al
+  lui Kronos): clasele `\d`, `\s`, `\w` ale modulului `re` și `str.isprintable()`, măsurate caracter cu caracter.
+- **`sha256.rs`**: standardul public FIPS 180-4. **`mt.rs`**: MT19937 (Matsumoto și Nishimura, 1998) + semănarea și
+  `shuffle` / `_randbelow` după comportamentul documentat al lui Python 3.12. **`json.rs`**: după documentația modulului `json`.
+- **Vectorii** (`vectori/desfacere.json`, 924 KB): scriși de `vectori/fa_vectori_desfacere.py` cu `random.Random(2929)`, din
+  bucăți inventate de noi; ieșirile le dă `main()` adevărat al fiecărui `construieste.py`, importat neschimbat. Nimic din
+  fișierele adevărate ale examenelor; acelea le citește doar `tests/aur.rs`, din hub, fără să le copieze.
