@@ -786,6 +786,8 @@ function computedValue(el, k) {
     if (k === 'line-height' && /^[\d.]+$/.test(v)) v = `${+(+v * (parseFloat(styleAsNow(el, 'font-size')) || 16)).toPrecision(6)}px`;
     else if (/^stroke-(?:dash|width)/.test(k) && /\d(?![\w.%])/.test(v) && !v.includes('(')) v = v.replace(/(^|[\s,])([+-]?[\d.]+)(?=$|[\s,])/g, '$1$2px');
     else if (k === 'paint-order' && v !== 'normal') v = longhandValue(k, v) ?? 'normal';
+    // (CSSOM, "resolved value": the origins in pixels of the box, also while they move.)
+    else if (k === 'transform-origin' || k === 'perspective-origin') { const [w, h] = unbentSize(el); v = originPx(v, w, h) ?? v; }
     else if (k === 'd' && v.startsWith('path(')) { const s = absolutePath(pathSteps(unquoted(v.slice(5, -1).trim()))); v = s.length === 0 ? 'none' : `path("${pathText(s)}")`; }
     // (An address as it was written: the page engine may leave it so.)
     else if (v.includes('url(') && !k.startsWith('--')) v = v.replace(/url\("([^"\\]*)"\)/g, (all, u) => { if (u === '' || u[0] === '#' || /^[a-z][a-z\d+.-]*:/i.test(u)) return all; const full = hResolve(u, baseUrl(docState(el))); return full ? `url("${full}")` : all; });
@@ -1958,3 +1960,40 @@ function focusInside(s) {
   return first;
 }
 const canFocus = (s) => (focusable(s) || (s.local === 'option' && openListOf(s) !== null && !optionOff(s.id)) || (tabPlace(s) !== null && !isDisabled(s)) || (s.ns === HTML && hAttr(s.id, 'contenteditable') !== null && editWord(s.id) !== 'false' && editWord(s.id) !== null)) && (s.ns !== SVG || !svgHidden(s)) && !(s.local === 'button' && isListButton(s));
+
+/** A point of the box (`transform-origin`, `perspective-origin`) as computed: across, then down, words as percentages. null = not such. */
+function originComputed(v) {
+  const l = lower(asciiTrim(v)).split(/\s+(?![^()]*\))/);
+  if (l.length === 4) {
+    // (An edge and how far from it, twice: `top 20% left 40%`.)
+    const edge = (k, o) => { const m = /^([+-]?(?:\d+\.?\d*|\.\d+))(%|px)$/.exec(o); if (m === null && o !== '0') return null; if (k === 'left' || k === 'top') return o === '0' ? '0px' : o; if (o === '0') return '100%'; return m[2] === '%' ? `${+(100 - +m[1]).toFixed(4)}%` : `calc(100% - ${o})`; };
+    const [a, b] = l[0] === 'top' || l[0] === 'bottom' ? [[l[2], l[3]], [l[0], l[1]]] : [[l[0], l[1]], [l[2], l[3]]];
+    if (!['left', 'right'].includes(a[0]) || !['top', 'bottom'].includes(b[0])) return null;
+    const x = edge(...a), y = edge(...b);
+    return x === null || y === null ? null : `${x} ${y}`;
+  }
+  if (l.length === 0 || l.length > 3 || l[0] === '') return null;
+  const up = (t) => t === 'top' || t === 'bottom', side = (t) => t === 'left' || t === 'right';
+  const [x, y] = l.length === 1 ? (up(l[0]) ? ['center', l[0]] : [l[0], 'center']) : up(l[0]) || side(l[1]) ? [l[1], l[0]] : [l[0], l[1]];
+  const word = (t) => ({ left: '0%', top: '0%', center: '50%', right: '100%', bottom: '100%', 0: '0px' })[t] ?? t;
+  if ([x, y].some((t) => /^(?:initial|inherit|unset|revert|revert-layer)$/.test(t))) return null;
+  return [word(x), word(y), ...(l.length === 3 ? [word(l[2])] : [])].join(' ');
+}
+/** The same point in pixels of a box `w` × `h`; the third part only when it is not 0. null = it cannot be worked out. */
+function originPx(v, w, h) {
+  const c = originComputed(v);
+  if (c === null) return null;
+  const l = c.split(/\s+(?![^()]*\))/);
+  const one = (t, size) => {
+    const inner = /^calc\(.*\)$/i.test(t) ? t.slice(5, -1) : t;
+    let sum = 0, sign = 1, any = false;
+    for (const term of inner.split(/\s+/)) {
+      if (term === '+') sign = 1; else if (term === '-') sign = -1;
+      else { const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(%|px)?$/i.exec(term); if (m === null || (m[2] === undefined && +m[1] !== 0)) return null; sum += sign * (m[2] === '%' ? (+m[1] * size) / 100 : +m[1]); sign = 1; any = true; }
+    }
+    return any ? sum : null;
+  };
+  const px = (n) => `${+(Math.round(n * 10000) / 10000).toFixed(4) || 0}px`;
+  const x = one(l[0], w), y = one(l[1], h), z = l.length === 3 ? one(l[2], 0) : 0;
+  return x === null || y === null || z === null ? null : `${px(x)} ${px(y)}${z !== 0 ? ` ${px(z)}` : ''}`;
+}

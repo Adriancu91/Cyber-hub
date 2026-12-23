@@ -473,6 +473,14 @@ impl Arbore {
         by
     }
     /// Sizes as they came out ("used values").
+    /// The width and height of the border box, before it is transformed.
+    fn box_size(&mut self, el: Node) -> Option<(f64, f64)> {
+        let doc = self.owner_document(el);
+        let l = self.layout(doc)?;
+        let p = l.places.get(&el)?;
+        let r = p.around();
+        Some(p.unbent.unwrap_or((r.w, r.h)))
+    }
     fn used(&mut self, el: Node, property: &str) -> Option<String> {
         if !matches!(property, "width" | "height" | "margin-top" | "margin-right" | "margin-bottom" | "margin-left") && !property.starts_with("border-") && !property.starts_with("padding-") && !matches!(property, "overflow-x" | "overflow-y" | "overflow") {
             return None;
@@ -1272,6 +1280,14 @@ impl Pagina for Arbore {
         let v = s.computed(self, el, property);
         s.fresh = false;
         self.styles = s;
+        // (The origins are read in pixels of the box: CSSOM, "resolved value", for `transform-origin` and `perspective-origin`.)
+        if matches!(property, "transform-origin" | "perspective-origin") && self.world.laid {
+            if let (Some(t), Some((w, h))) = (v.as_deref(), self.box_size(el)) {
+                if let Some(r) = origin_px(t, w, h) {
+                    return Some(r);
+                }
+            }
+        }
         v
     }
 
@@ -1599,4 +1615,69 @@ impl Pagina for Arbore {
     fn load(&mut self, url: &str) -> Option<Resource> {
         self.world.load.and_then(|f| f(url))
     }
+}
+
+/// A point of the box (`transform-origin`, `perspective-origin`) in pixels: words, percentages and `calc()` of a length and a
+/// percentage; the third part, a length, stays (said only when it is not 0). None = it is not such a point.
+fn origin_px(v: &str, w: f64, h: f64) -> Option<String> {
+    let mut parts: Vec<String> = Vec::new();
+    let (mut depth, mut cur) = (0i32, String::new());
+    for c in v.trim().chars() {
+        match c {
+            '(' => { depth += 1; cur.push(c); }
+            ')' => { depth -= 1; cur.push(c); }
+            c if c.is_whitespace() && depth == 0 => { if !cur.is_empty() { parts.push(core::mem::take(&mut cur)); } }
+            c => cur.push(c),
+        }
+    }
+    if !cur.is_empty() {
+        parts.push(cur);
+    }
+    if parts.is_empty() || parts.len() > 3 {
+        return None;
+    }
+    let low: Vec<String> = parts.iter().map(|p| p.to_ascii_lowercase()).collect();
+    let vertical = |t: &str| matches!(t, "top" | "bottom");
+    let horizontal = |t: &str| matches!(t, "left" | "right");
+    let (x, y) = match low.len() {
+        1 if vertical(&low[0]) => ("center", low[0].as_str()),
+        1 => (low[0].as_str(), "center"),
+        _ if vertical(&low[0]) || horizontal(&low[1]) => (low[1].as_str(), low[0].as_str()),
+        _ => (low[0].as_str(), low[1].as_str()),
+    };
+    let one = |t: &str, size: f64| -> Option<f64> {
+        match t {
+            "left" | "top" => return Some(0.0),
+            "center" => return Some(size / 2.0),
+            "right" | "bottom" => return Some(size),
+            _ => {}
+        }
+        let inner = t.strip_prefix("calc(").and_then(|r| r.strip_suffix(')')).unwrap_or(t);
+        let mut sum = 0.0;
+        let mut sign = 1.0;
+        let mut any = false;
+        for term in inner.split_whitespace() {
+            match term {
+                "+" => sign = 1.0,
+                "-" => sign = -1.0,
+                _ => {
+                    let n = if let Some(n) = term.strip_suffix('%') { n.parse::<f64>().ok()? * size / 100.0 } else if let Some(n) = term.strip_suffix("px") { n.parse::<f64>().ok()? } else if term == "0" { 0.0 } else { return None };
+                    sum += sign * n;
+                    sign = 1.0;
+                    any = true;
+                }
+            }
+        }
+        any.then_some(sum)
+    };
+    let px = |n: f64| { let r = (n * 10000.0 + if n < 0.0 { -0.5 } else { 0.5 }) as i64 as f64 / 10000.0; format!("{}px", if r == 0.0 { 0.0 } else { r }) };
+    let mut out = format!("{} {}", px(one(x, w)?), px(one(y, h)?));
+    if let Some(z) = low.get(2) {
+        let n = z.strip_suffix("px").and_then(|n| n.parse::<f64>().ok()).or_else(|| (z == "0").then_some(0.0))?;
+        if n != 0.0 {
+            out.push(' ');
+            out.push_str(&px(n));
+        }
+    }
+    Some(out)
 }

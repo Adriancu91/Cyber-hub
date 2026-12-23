@@ -87,7 +87,7 @@ function defineGrammar() {
   says('text-orientation', 'mixed upright sideways sideways-right');
   says('vertical-align', 'baseline sub super text-top text-bottom middle top bottom -webkit-baseline-middle len pct');
   says('list-style-position', 'inside outside');
-  says('list-style-image border-image-source', 'none url image');
+  says('list-style-image border-image-source mask-border-source', 'none url image');
   says('table-layout', 'auto fixed');
   says('border-collapse', 'collapse separate');
   says('empty-cells', 'show hide');
@@ -148,10 +148,11 @@ function defineGrammar() {
   says('animation-timeline', 'auto none ident fn #');
   says('baseline-shift', 'baseline sub super top center bottom len pct');
   says('baseline-source', 'auto first last');
-  says('border-image-outset', 'len+ num+ {1,4}');
-  says('border-image-slice', 'num+ pct+ fill {1,5}');
-  says('border-image-width', 'auto len+ pct+ num+ {1,4}');
-  says('border-image-repeat', 'stretch repeat round space {1,2}');
+  says('border-image-outset mask-border-outset', 'len+ num+ {1,4}');
+  says('border-image-slice mask-border-slice', 'num+ pct+ fill {1,5}');
+  says('border-image-width mask-border-width', 'auto len+ pct+ num+ {1,4}');
+  says('border-image-repeat mask-border-repeat', 'stretch repeat round space {1,2}');
+  says('mask-border-mode', 'luminance alpha');
   says('border-spacing', 'len+ {1,2}');
   says('box-decoration-break -webkit-box-decoration-break', 'slice clone');
   says('buffered-rendering', 'auto dynamic static');
@@ -256,7 +257,7 @@ function defineGrammar() {
   says('column-wrap', 'auto nowrap wrap');
   // Those whose values are only looked at as a whole.
   says('align-tracks justify-tracks box-shadow color-scheme content cursor dynamic-range-limit font-family font-feature-settings font-variation-settings grid-template-columns grid-template-rows initial-letter ' +
-    'mask-border mask-position object-position offset-anchor offset-position perspective-origin position-anchor position-area position-try-fallbacks position-try-order reading-flow row-rule-break ' +
+    'mask-position object-position offset-anchor offset-position perspective-origin position-anchor position-area position-try-fallbacks position-try-order reading-flow row-rule-break ' +
     'scroll-initial-target scroll-marker-group scroll-target-group scroll-timeline-axis scroll-timeline-name scrollbar-color text-box-edge text-shadow transform-origin view-timeline-axis ' +
     'view-timeline-inset view-timeline-name view-transition-class view-transition-name view-transition-group view-transition-scope -webkit-box-align -webkit-box-direction -webkit-box-flex -webkit-box-ordinal-group ' +
     '-webkit-box-orient -webkit-box-pack -webkit-box-reflect -webkit-font-smoothing -webkit-locale -webkit-mask-box-image -webkit-mask-box-image-outset -webkit-mask-box-image-repeat -webkit-mask-box-image-slice -webkit-mask-box-image-source -webkit-mask-box-image-width -webkit-rtl-ordering -webkit-text-combine ' +
@@ -918,7 +919,7 @@ function placeValue(k, l, v) {
   return x === null ? null : x.join(' ');
 }
 const SHARE = /opacity$|^shape-image-threshold$/;
-const AUTO_IN_LIST = /^(?:background-size|mask-size|border-image-width|contain-intrinsic-|grid-auto-|offset-rotate|hyphenate-limit-chars|text-decoration-inset)/;
+const AUTO_IN_LIST = /^(?:background-size|mask-size|border-image-width|mask-border-width|contain-intrinsic-|grid-auto-|offset-rotate|hyphenate-limit-chars|text-decoration-inset)/;
 const MOVING = /^(?:transition-property|animation-name|(?:transition|animation)-timing-function)$/;
 /** The lists of transitions and animations: what their grammar does not say; null = wrong. */
 function movingParts(k, l) {
@@ -1114,7 +1115,7 @@ function layered(name, parts, order, none) {
 }
 function defineShorthands() {
   for (const x of ('background-image:none background-position-x:0% background-position-y:0% background-size:auto background-repeat:repeat background-attachment:scroll background-origin:padding-box background-clip:border-box background-color:transparent ' +
-    'border-image-source:none border-image-slice:100% border-image-width:1 border-image-outset:0 border-image-repeat:stretch outline-width:medium outline-style:none outline-color:auto list-style-position:outside list-style-image:none list-style-type:disc ' +
+    'border-image-source:none border-image-slice:100% border-image-width:1 border-image-outset:0 border-image-repeat:stretch mask-border-source:none mask-border-slice:0 mask-border-width:auto mask-border-outset:0 mask-border-repeat:stretch mask-border-mode:alpha outline-width:medium outline-style:none outline-color:auto list-style-position:outside list-style-image:none list-style-type:disc ' +
     'column-rule-width:medium column-rule-style:none column-rule-color:currentcolor flex-direction:row flex-wrap:nowrap text-decoration-line:none text-decoration-thickness:auto text-decoration-style:solid text-decoration-color:currentcolor ' +
     'text-emphasis-style:none text-emphasis-color:currentcolor column-width:auto column-count:auto font-style:normal font-variant-ligatures:normal font-variant-caps:normal font-variant-alternates:normal font-variant-numeric:normal ' +
     'font-variant-east-asian:normal font-variant-position:normal font-variant-emoji:normal font-weight:normal font-stretch:normal line-height:normal font-size-adjust:none font-kerning:auto font-optical-sizing:auto font-feature-settings:normal font-language-override:normal ' +
@@ -1127,16 +1128,17 @@ function defineShorthands() {
     (l) => { const v = l.length ? readMixed(edge('top'), l) : null; return v && [...v.flatMap((x) => [x, x, x, x]), ...IMAGE_PARTS.map((k) => INITIAL.get(k))]; },
     (v) => (IMAGE_PARTS.every((k, i) => v[12 + i] === INITIAL.get(k)) && [0, 4, 8].every((i) => v.slice(i, i + 4).every((x) => x === v[i])) ? SHORTHANDS.get('border-top').write([v[0], v[4], v[8]]) : ''));
   for (const w of ['width', 'style', 'color']) four(`border-${w}`, BOX_SIDES.map((s) => `border-${s}-${w}`));
-  short('border-image', IMAGE_PARTS, (l) => {
-    const i = l.findIndex((p) => /^none$/i.test(p) || ['url', 'image'].includes(cssPart(p)[0])), rest = l.filter((p, j) => j !== i), out = IMAGE_PARTS.map((k) => INITIAL.get(k)), seen = [[], [], []];
-    if (i >= 0) out[0] = longhandValue(IMAGE_PARTS[0], l[i]);
+  // (`mask-border` is said as `border-image`, CSS Masking 1, 8.7.)
+  for (const [name, PARTS] of [['border-image', IMAGE_PARTS], ['mask-border', IMAGE_PARTS.map((k) => k.replace('border-image', 'mask-border'))]]) short(name, PARTS, (l) => {
+    const i = l.findIndex((p) => /^none$/i.test(p) || ['url', 'image'].includes(cssPart(p)[0])), rest = l.filter((p, j) => j !== i), out = PARTS.map((k) => INITIAL.get(k)), seen = [[], [], []];
+    if (i >= 0) out[0] = longhandValue(PARTS[0], l[i]);
     let at = 0; const repeat = [];
     for (const p of rest) { if (p === '/') { if (++at > 2) return null; } else if (/^(?:stretch|repeat|round|space)$/i.test(p)) repeat.push(lower(p)); else if (/^(?:fill|auto)$/i.test(p) || ['num', 'pct', 'len', 'math'].includes(cssPart(p)[0])) seen[at].push(cssPart(p)[1]); else return null; }
     seen.forEach((x, j) => { if (x.length) out[j + 1] = x.join(' '); });
     if (repeat.length) out[4] = repeat.join(' ');
     return l.length ? out : null;
   }, (v) => {
-    const d = IMAGE_PARTS.map((k) => INITIAL.get(k)), out = v[0] === d[0] ? [] : [v[0]];
+    const d = PARTS.map((k) => INITIAL.get(k)), out = v[0] === d[0] ? [] : [v[0]];
     if (v[1] !== d[1] || v[2] !== d[2] || v[3] !== d[3]) out.push(v[1] + (v[2] !== d[2] || v[3] !== d[3] ? ` / ${v[2] === d[2] && v[3] !== d[3] ? '' : `${v[2]} `}${v[3] !== d[3] ? `/ ${v[3]}` : ''}`.trimEnd() : ''));
     if (v[4] !== d[4]) out.push(v[4]);
     return out.join(' ') || 'none';

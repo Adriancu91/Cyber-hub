@@ -78,6 +78,8 @@ pub(crate) struct Styles {
     deep: u32,
     /// `Pagina::set_view_transition`: for each element that has one, its names with their classes, and the dynamic sheet.
     pub transitions: BTreeMap<Node, (Vec<(String, Vec<String>, bool, bool)>, String)>,
+    /// `style` attributes already cut into their declarations, by their text (the same text is asked for again and again).
+    inline: BTreeMap<String, Rc<Vec<Decl>>>,
 }
 
 /// Cuts at `at` outside quotes, brackets and comments; with `blocks`, `{…}` counts as a bracket.
@@ -682,8 +684,8 @@ impl Styles {
                 }
             }
         }
-        let inline = if self.forbidden.contains(&el) { Vec::new() } else { attr(p, el, "style").map(|t| declarations(&without_comments(t))).unwrap_or_default() };
-        for d in &inline {
+        let inline = if self.forbidden.contains(&el) { Rc::default() } else { attr(p, el, "style").map(|t| self.inline_of(t)).unwrap_or_default() };
+        for d in inline.iter() {
             let w = (d.2, true, (0, 0, 0));
             if best.get(d.0.as_str()).is_none_or(|b| w >= b.0) {
                 best.insert(&d.0, (w, &d.1));
@@ -707,7 +709,7 @@ impl Styles {
         if !found.is_empty() {
             return true;
         }
-        pseudo.is_empty() && !self.forbidden.contains(&el) && attr(p, el, "style").is_some_and(|t| declarations(&without_comments(t)).iter().any(|d| d.2 && d.0 == property))
+        pseudo.is_empty() && !self.forbidden.contains(&el) && attr(p, el, "style").is_some_and(|t| self.inline_of(t).iter().any(|d| d.2 && d.0 == property))
     }
 
     /// The style of a pseudo-element, `None` = no rule makes it.
@@ -892,6 +894,19 @@ impl Styles {
     }
 
     /// Every property that something in this tree says, and whether any of it may move.
+    /// The declarations of a `style` attribute, cut once for each text.
+    fn inline_of(&mut self, t: &str) -> Rc<Vec<Decl>> {
+        if let Some(d) = self.inline.get(t) {
+            return d.clone();
+        }
+        if self.inline.len() > 4096 {
+            self.inline.clear();
+        }
+        let d = Rc::new(declarations(&without_comments(t)));
+        self.inline.insert(t.to_string(), d.clone());
+        d
+    }
+
     pub fn names<P: Pagina>(&mut self, p: &P, root: Node, out: &mut BTreeSet<String>) {
         for r in self.sheets(p, root).iter().flat_map(|s| s.iter()) {
             out.extend(r.decls.iter().map(|d| d.0.clone()));
@@ -899,7 +914,7 @@ impl Styles {
         let mut n = next_in_tree(p, root, root);
         while let Some(x) = n {
             if let Some(t) = attr(p, x, "style") {
-                out.extend(declarations(&without_comments(t)).into_iter().map(|d| d.0));
+                out.extend(self.inline_of(t).iter().map(|d| d.0.clone()));
             }
             n = next_in_tree(p, x, root);
         }
@@ -1000,7 +1015,7 @@ impl Styles {
                     }
                 }
             }
-            let inline = if self.forbidden.contains(&x) { Vec::new() } else { attr(p, x, "style").map(|t| declarations(&without_comments(t))).unwrap_or_default() };
+            let inline = if self.forbidden.contains(&x) { Rc::default() } else { attr(p, x, "style").map(|t| self.inline_of(t)).unwrap_or_default() };
             for d in inline.iter().filter(|d| d.0 == asked) {
                 let w = (d.2, true, (0, 0, 0));
                 if best.as_ref().is_none_or(|b| w >= b.0) {
@@ -1104,6 +1119,11 @@ fn text_of<P: Pagina>(p: &P, el: Node) -> String {
 }
 
 fn value(property: &str, v: &str) -> String {
+    if matches!(property, "transform-origin" | "perspective-origin") {
+        if let Some(t) = origin_computed(v) {
+            return t;
+        }
+    }
     if matches!(property, "translate" | "scale" | "rotate") {
         if let Some(t) = own_transform(property, &v.to_ascii_lowercase()) {
             return t;
@@ -1178,6 +1198,7 @@ pub(crate) fn initial<P: Pagina>(p: &P, el: Node, property: &str) -> Option<Stri
             "view-transition-name" if p.parent(el).and_then(|d| p.kind(d)) == Some(NodeKind::Document) => "root",
             "background-color" => "rgba(0, 0, 0, 0)",
             "background-image" | "transform" | "float" | "translate" | "scale" | "rotate" | "perspective" => "none",
+            "transform-origin" | "perspective-origin" => "50% 50%",
             "direction" => if selectors::right_to_left(p, el) { "rtl" } else { "ltr" },
             "visibility" => "visible",
             // (A drawing is cut at its edges.)
@@ -1242,4 +1263,56 @@ pub(crate) fn initial<P: Pagina>(p: &P, el: Node, property: &str) -> Option<Stri
 /// A colour as `getComputedStyle` writes it.
 fn color(v: &str) -> Option<String> {
     crate::culoare::computed(v)
+}
+
+/// A point of the box as computed (CSS Transforms 1, `transform-origin`): across, then down, words as percentages.
+pub(crate) fn origin_computed(v: &str) -> Option<String> {
+    let l: Vec<String> = cut(v.trim(), ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()).map(|w| w.to_ascii_lowercase()).collect();
+    if l.len() == 4 {
+        // (An edge and how far from it, twice: `top 20% left 40%`.)
+        let (a, b) = if matches!(l[0].as_str(), "top" | "bottom") { ((&l[2], &l[3]), (&l[0], &l[1])) } else { ((&l[0], &l[1]), (&l[2], &l[3])) };
+        if !matches!(a.0.as_str(), "left" | "right") || !matches!(b.0.as_str(), "top" | "bottom") {
+            return None;
+        }
+        let edge = |k: &str, o: &str| -> Option<String> {
+            if matches!(k, "left" | "top") {
+                return Some(if o == "0" { "0px".into() } else { o.to_string() });
+            }
+            if o == "0" {
+                return Some("100%".into());
+            }
+            if let Some(n) = o.strip_suffix('%').and_then(|n| n.parse::<f64>().ok()) {
+                return Some(format!("{}%", 100.0 - n));
+            }
+            o.ends_with("px").then(|| format!("calc(100% - {o})"))
+        };
+        return Some(format!("{} {}", edge(a.0, a.1)?, edge(b.0, b.1)?));
+    }
+    if l.is_empty() || l.len() > 3 {
+        return None;
+    }
+    let vertical = |t: &str| matches!(t, "top" | "bottom");
+    let horizontal = |t: &str| matches!(t, "left" | "right");
+    let (x, y) = match l.len() {
+        1 if vertical(&l[0]) => ("center", l[0].as_str()),
+        1 => (l[0].as_str(), "center"),
+        _ if vertical(&l[0]) || horizontal(&l[1]) => (l[1].as_str(), l[0].as_str()),
+        _ => (l[0].as_str(), l[1].as_str()),
+    };
+    let word = |t: &str| match t {
+        "left" | "top" => "0%".to_string(),
+        "center" => "50%".to_string(),
+        "right" | "bottom" => "100%".to_string(),
+        "0" => "0px".to_string(),
+        t => t.to_string(),
+    };
+    if [x, y].iter().any(|t| matches!(*t, "initial" | "inherit" | "unset" | "revert" | "revert-layer")) {
+        return None;
+    }
+    let mut out = format!("{} {}", word(x), word(y));
+    if let Some(z) = l.get(2) {
+        out.push(' ');
+        out.push_str(&word(z));
+    }
+    Some(out)
 }

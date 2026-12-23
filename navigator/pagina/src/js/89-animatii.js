@@ -577,8 +577,29 @@ function pathBetween(a, b, k) {
   return `path("${pathText(x.map((s, i) => ({ type: s.type, values: s.values.map((v, j) => { const n = v + (y[i].values[j] - v) * k; return s.type === 'A' && (j === 3 || j === 4) ? (n > 0 ? 1 : 0) : n; }) })))}")`;
 }
 /** null = there is nothing between them. */
+/** The four sides of `border-image-*` and `mask-border-*`, each one a number, a length or a percentage. */
+const BOX_NUMBERS = /^(?:border-image|mask-border)-(?:outset|slice|width)$/;
+/** Four sides said as few as they can be (CSSOM, the shorthands of four): `0 0 0 0` is `0`; `fill` stays at the end. */
+function boxShort(v) {
+  const l = asciiTrim(v).split(/\s+(?![^()]*\))/), fill = l.filter((t) => lower(t) === 'fill'), n = l.filter((t) => lower(t) !== 'fill');
+  if (n.length === 0 || n.length > 4) return v;
+  const [a, b = a, c = a, d = b] = n, out = [a, b, c, d];
+  if (d === b) { out.pop(); if (c === a) { out.pop(); if (b === a) out.pop(); } }
+  return [...out, ...fill].join(' ');
+}
+/** The four sides said all four (and `fill` at the end); the value itself if it is not such. */
+function boxFour(v) {
+  const l = asciiTrim(v).split(/\s+(?![^()]*\))/), fill = l.filter((t) => lower(t) === 'fill'), n = l.filter((t) => lower(t) !== 'fill');
+  if (n.length === 0 || n.length > 4) return v;
+  const [a, b = a, c = a, d = b] = n;
+  return [a, b, c, d, ...fill].join(' ');
+}
 function smooth(prop, a, b, k) {
   if (a === b) return b;
+  // (Images do not move by their numbers: a gradient goes to another one at once, CSS Images 3, 2.)
+  if (/^(?:background-image|border-image-source|mask-border-source|mask-image|list-style-image)$/.test(prop)) return null;
+  if ((prop === 'transform-origin' || prop === 'perspective-origin') && a.split(/\s+(?![^()]*\))/).length !== b.split(/\s+(?![^()]*\))/).length) { const z = (t) => (t.split(/\s+(?![^()]*\))/).length === 2 ? `${t} 0px` : t); a = z(a); b = z(b); }
+  if (BOX_NUMBERS.test(prop) && (boxFour(a) !== a || boxFour(b) !== b)) { a = boxFour(a); b = boxFour(b); if (/fill/i.test(a) !== /fill/i.test(b)) return null; }
   // (A corner and `border-spacing` have two lengths; one said is both, and a corner with the same two says one.)
   if (prop === 'border-spacing' || /^border-(?:top|bottom|start|end)-(?:left|right|start|end)-radius$/.test(prop)) {
     const two = (t) => { const l = asciiTrim(t).split(/\s+(?![^()]*\))/); return l.length === 1 ? `${l[0]} ${l[0]}` : t; }, x = two(a), y = two(b);
@@ -602,7 +623,8 @@ function smooth(prop, a, b, k) {
     let v = between(a, b, k);
     if (v !== null) {
       if (prop === 'opacity') v = short(Math.max(0, Math.min(1, /%$/.test(v) ? parseFloat(v) / 100 : +v)));
-      else if (/^(?:width|height|min-|max-|padding|border.*(?:width|radius|pair)|border-spacing|font-size|line-height)/.test(prop)) v = v.replace(/(^|\s)-[\d.]+(?:e-?\d+)?(px|%|)/g, '$10$2');
+      else if (/^(?:width|height|min-|max-|padding|border.*(?:width|radius|pair)|border-spacing|font-size|line-height|border-image-(?:outset|slice)|mask-border-(?:outset|slice|width))/.test(prop)) v = v.replace(/(^|\s)-[\d.]+(?:e-?\d+)?(px|%|)/g, '$10$2');
+      if (BOX_NUMBERS.test(prop)) v = boxShort(v);
       return v;
     }
   } else if (prop === 'z-index' || prop === 'order') { if (NUMBER.test(a) && NUMBER.test(b)) return `${Math.floor(+a + (+b - +a) * k + 0.5 + 1e-7)}`; }
@@ -658,6 +680,8 @@ function onTop(prop, under, v, how = 'add') {
   if (prop.startsWith('--')) return under === '' ? v : ownBetween(prop, under, v, 0, how) ?? v;
   if (/^(?:box|text)-shadow$/.test(prop)) { const n = prop === 'box-shadow' ? 4 : 3, x = how === 'accumulate' ? shadowBetween(under, v, 1, n, true) : null, l = x === null ? [...(shadowsOf(under || 'none') ?? []), ...(shadowsOf(v) ?? [])] : []; return x ?? (l.length === 0 ? 'none' : l.map((s) => shadowText(s, n)).join(', ')); }
   if (prop === 'vertical-align') { if (lower(under) === 'baseline' || under === '') under = '0px'; if (lower(v) === 'baseline') v = '0px'; }
+  if ((prop === 'transform-origin' || prop === 'perspective-origin') && under !== '') { const n = (t) => t.split(/\s+(?![^()]*\))/).length, z = (t) => (n(t) === 2 ? `${t} 0px` : t); if (n(under) !== n(v)) { under = z(under); v = z(v); } }
+  if (BOX_NUMBERS.test(prop) && under !== '') { const x = boxFour(under), y = boxFour(v); if (/fill/i.test(x) !== /fill/i.test(y)) return v; const t = between(x.replace(/\s*fill/i, ''), y.replace(/\s*fill/i, ''), 0, true); return t === null ? v : boxShort(t + (/fill/i.test(y) ? ' fill' : '')); }
   // (What cannot be cut into its parts is not accumulated: the value stays as it is.)
   if (prop === 'transform' && how === 'accumulate' && under !== '' && under !== 'none' && v !== 'none') return transformOnTop(under, v) ?? v;
   if (/^(?:filter|backdrop-filter)$/.test(prop) && how === 'accumulate' && under !== '' && under !== 'none' && v !== 'none') {
@@ -1038,6 +1062,7 @@ function computedOne(el, prop, v, base) {
   }
   if (word === 'inherit' || (word === 'unset' && /^(?:color|visibility|cursor|direction|font|letter-spacing|line-height|text-align|text-indent|text-shadow|text-transform|white-space|word-spacing|list-style|border-spacing|border-collapse|fill|stroke|accent-color|caret-color|quotes)/.test(prop))) { const p = hParent(el.id); const x = p === null || hKind(p) !== ELEMENT ? '' : styleOf(S(wrap(p)), prop); if (prop === 'offset-rotate' && /\d\S*\s+(?:auto|reverse)$/.test(x)) { const l = x.split(/\s+/); return `${l[1]} ${l[0]}`; } return /(?:opacity|threshold)$/.test(prop) && NUMBER.test(x) ? short(Math.max(0, Math.min(1, +x))) : x; }
   if (word === 'revert' || word === 'revert-layer') return base();
+  if (prop === 'transform-origin' || prop === 'perspective-origin') { if (word === 'initial' || word === 'unset') return '50% 50%'; const o = originComputed(v); if (o !== null) v = o; }
   if (word === 'initial' || word === 'unset') { const x = FIRST[prop] ?? INITIAL.get(prop) ?? firstWord(el, prop); if (x !== undefined) return x; }
   if (word === 'currentcolor') { if (prop !== 'color') return styleOf(el, 'color'); const p = hParent(el.id); return p === null || hKind(p) !== ELEMENT ? 'rgb(0, 0, 0)' : styleOf(S(wrap(p)), 'color'); }
   if (prop === 'font-size' && Object.hasOwn(SIZE_WORDS, word)) { const p = hParent(el.id), k = SIZE_WORDS[word]; return k > 2 ? `${k}px` : `${short(k * (p === null || hKind(p) !== ELEMENT ? 16 : parseFloat(styleOf(S(wrap(p)), 'font-size')) || 16))}px`; }
@@ -1045,6 +1070,8 @@ function computedOne(el, prop, v, base) {
   if (prop === 'offset-rotate' && /\d\S*\s+(?:auto|reverse)$/.test(word)) { const p = word.split(/\s+/); return `${p[1]} ${p[0]}`; }
   if (prop === 'font-weight') { if (word === 'normal') return '400'; if (word === 'bold') return '700'; if (word === 'bolder' || word === 'lighter') { const p = hParent(el.id), w = p === null || hKind(p) !== ELEMENT ? 400 : +(styleOf(S(wrap(p)), prop) || 400) || 400; return word === 'bolder' ? (w < 350 ? '400' : w < 550 ? '700' : '900') : w < 550 ? '100' : w < 750 ? '400' : '700'; } }
   if (prop.startsWith('--')) return described(prop) === null ? v : computedOwn(el, prop, v);
+  // (An address is computed whole, against the document: keyframes of a script have no sheet of their own.)
+  if (/\burl\(/i.test(v)) return v.replace(/\burl\(\s*(?:"([^"\n]*)"|'([^'\n]*)'|([^"'()\s]+))\s*\)/gi, (all, x, y, z) => { const u = x ?? y ?? z; if (u === '' || u[0] === '#') return all; const full = /^[a-z][a-z\d+.-]*:/i.test(u) ? u : docResolve(u, docState(el)); return full ? `url("${full}")` : all; });
   if (!/\d(?:r?em|r?ex|r?ch|r?lh|v[wh]|vmin|vmax)\b/i.test(v)) return /\bcalc\(/i.test(v) ? worked(v) : v;
   const size = (x) => parseFloat(x === null ? '16' : styleOf(x, 'font-size')) || 16;
   // (The font size itself is measured with that of the parent.)
