@@ -85,7 +85,11 @@ const ruleClasses = {
 };
 /** `from`, `to` and percentages, or null. */
 function keyTexts(t) {
-  const l = t.split(',').map((x) => { const k = lower(x.trim()); if (k === 'from') return '0%'; if (k === 'to') return '100%'; const m = /^(?:(entry|exit|cover|contain|entry-crossing|exit-crossing)\s+)?([+-]?(?:\d+\.?\d*|\.\d+))%$/.exec(k); return m === null || (m[1] === undefined && (+m[2] < 0 || +m[2] > 100)) ? null : `${m[1] ? `${m[1]} ` : ''}${+m[2]}%`; });
+  const l = t.split(',').map((x) => { const k = lower(x.trim()); if (k === 'from') return '0%'; if (k === 'to') return '100%'; const m = /^(?:(entry|exit|cover|contain|entry-crossing|exit-crossing)\s+)?([+-]?(?:\d+\.?\d*|\.\d+))%$/.exec(k);
+    // (A sum that gives a percentage, CSS Animations 2: worked out when the animation is made.)
+    const c = m === null ? /^(?:(entry|exit|cover|contain|entry-crossing|exit-crossing)\s+)?(calc\(.*\))$/.exec(k) : null;
+    if (c !== null) { const x = mathText(c[2]); return x === null || !x.includes('%') ? null : `${c[1] ? `${c[1]} ` : ''}${x}`; }
+    return m === null || (m[1] === undefined && (+m[2] < 0 || +m[2] > 100)) ? null : `${m[1] ? `${m[1]} ` : ''}${+m[2]}%`; });
   return l.includes(null) ? null : l.join(', ');
 }
 class CSSKeyframeRule extends CSSRule { get keyText() { return S(this).head; } set keyText(v) { const s = S(this), t = keyTexts(str(v)); if (t === null) fail('SyntaxError', 'not a place in an animation'); s.head = t; ruleTouched(s); } }

@@ -176,7 +176,7 @@ function framesOfRule(rule, easing) {
   for (const x of rule.rules) {
     const map = styleMap(x.decl), own = map.get('animation-timing-function')?.[0], how = map.get('animation-composition')?.[0], text = own === undefined ? easing : commas(own)[0], ease = easingOf(text), composite = how === undefined || !['replace', 'add', 'accumulate'].includes(lower(how)) ? 'auto' : lower(how);
     for (const t of x.head.split(',')) {
-      const offset = parseFloat(t) / 100;
+      const sum = /^\s*calc\(/i.test(t) ? mathOf(t.trim()) : null, offset = sum !== null ? (sum[1] === '%' ? sum[0] / 100 : NaN) : parseFloat(t) / 100;
       if (!(offset >= 0 && offset <= 1)) continue;
       let f = out.find((y) => y.offset === offset && y.ease.text === ease.text && y.composite === composite);
       if (f === undefined) out.push((f = { offset, easing: ease.text, ease, composite, values: new Map() }));
