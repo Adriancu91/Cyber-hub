@@ -143,3 +143,4 @@ Testul vechi de viteză (`--example viteza`, fixat la J4): 1 342 → ≈ 600–8
 | 2026-12-23 | N3b: B6, părțile 171–172 (`translate` / `scale` / `rotate` în mișcare, `transform` în spațiu desfăcut în părți, `transform` citit ca matrice); motorul neschimbat — sesiunea 49 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-23 | N3b: B6, părțile 173–177 (`border-image-*` / `mask-border-*` în mișcare, `transform-origin` / `perspective-origin` în pixeli, CSS Gaps `*-rule-inset-*`, arborele de probă mai repede, `background-position-x` / `-y`); motorul neschimbat — sesiunea 50 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-24 | N3b: B6, părțile 178–179 (liniile dintre coloane și rânduri ca liste, cu `repeat()`, mișcate și adunate; toate scurtăturile din CSS Gaps); motorul neschimbat — sesiunea 51 | 48 954 / 48 974 | 100,0 % |
+| 2026-12-24 | N3b: B6, partea 181 (viteza expresiilor regulate: căutarea sare peste pozițiile unde potrivirea nu poate începe) — sesiunea 52 | în lucru | |
