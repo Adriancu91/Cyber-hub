@@ -46,6 +46,25 @@ legăturii, gazda și felul (pagină / fișier / altă gazdă). **Nu cere niciod
 pe altă gazdă (le scrie doar ca adrese); o „pagină” care se dovedește a nu fi HTML (felul conținutului) se închide
 fără să fie citită. Ieșirea: `HARTA_R4.json` în `--dest`, cel mult ~900 kB (legăturile repetate de pe mai multe pagini
 se scriu o singură dată), ca Laboratorul să o pună în hub fără nicio prelucrare.
+
+**Versiunea 1.5** (centrul, 24 dec 01:20, după `laborator-tuf/r4/HARTA_R4.json`). Harta a arătat de ce rularea din
+23 dec a adus 0 fișiere: paginile de examen leagă dosare **fără bară la capăt** (`Subiecte_si_bareme`,
+`modeledesubiecte`, `simulare_en_VIII`), iar căutarea desfăcea legăturile lor față de adresa cerută, nu față de
+adresa la care a ajuns de fapt (după redirecționarea serverului spre `…/Subiecte_si_bareme/`). Așa
+`EN_VIII_2026_Matematica.zip` ajungea la `…/evaluarenationala/EN_VIII_2026_Matematica.zip` (404) în loc de
+`…/evaluarenationala/Subiecte_si_bareme/EN_VIII_2026_Matematica.zip`. Ce s-a schimbat:
+- legăturile unei pagini se desfac față de **adresa finală** (cum face un browser), nu față de cea cerută;
+- dacă o pagină pare un dosar fără bară la capăt (ultimul segment fără punct, fără `<base href>`) și o legătură a ei
+  dă **404**, se încearcă **o singură dată** aceeași legătură citită ca în dosar (`…/Subiecte_si_bareme/<href>`):
+  aceeași gazdă, același `href` scris în pagină, nimic inventat; în manifest: `citita_ca_dosar`;
+- sub pagina anului se coboară **doar pe ramurile examenelor R4** (`RAMURI`: `evaluarenationala`, `bacalaureat`,
+  `simulare`; nu olimpiade, nu EN II / IV / VI, nu titularizare; nici paginile `legislatie`) — rularea din 23 dec a
+  citit 34 de pagini și a descărcat 96 MB de arhive de olimpiadă care apoi au fost respinse;
+- o arhivă .zip pe care clasificarea nu o recunoaște se mai descarcă doar dacă stă pe una din aceste ramuri;
+- adâncimea căutării: 5 (anul → examenul → „Subiecte și bareme” → sesiunea → proba); la `--harta`, `--adancime` până la 3;
+- în `pagini` se scrie și adresa finală, când diferă de cea cerută.
+Site-ul ține azi doar anul curent: `/2024/` și `/2025/` dau 404 (și pe http), `/2026/` merge doar pe http. Anii
+rămân cei din `PREINREGISTRARE.md` (2024–2026); un an care lipsește se scrie în jurnal, nu se caută în altă parte.
 """
 
 from __future__ import annotations
@@ -68,7 +87,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comun import ANI_IMPLICITI, GAZDA, TEMEI, clasifica, sha256_fisier, sha256_octeti  # noqa: E402
 
-AGENT = "Kronos-examene-R4/1.4 (descarcare unica, doar examen; fara antrenare)"
+AGENT = "Kronos-examene-R4/1.5 (descarcare unica, doar examen; fara antrenare)"
 MANIFEST = "MANIFEST_R4_SURSE.json"
 HARTA = "HARTA_R4.json"
 HARTA_MAX_OCTETI = 900_000      # să intre în hub (un fișier ≤ 1 MB, REGULI.md §3)
@@ -80,6 +99,9 @@ PAUZA_MINIMA = 2.0          # regula dată Laboratorului: cel mult o cerere la 2
 VITEZA_IMPLICITA_KB = 250   # centrul, 23 dec 22:02: o urcare mare a ocupat legătura TUF; și descărcarea are limită
 ROBOTS_LIPSA = (404, 410)   # Adrian, 23 dec 23:09: fișierul de reguli lipsește = fără restricții; orice alt cod = oprire
 ROBOTS_LIPSA_TEXT = "lipsește ({cod}): fără restricții, hotărârea lui Adrian 23 dec 23:09"
+RAMURI = ("evaluarenationala", "bacalaureat", "simulare")   # ramurile de sub pagina anului (centrul, 24 dec 01:20)
+SARITE = ("legislatie",)                                     # pagini fără subiecte, nu se citesc
+ADANCIME_CAUTARE = 5
 
 
 class RedirectionareRefuzata(Exception):
@@ -170,12 +192,23 @@ def analiza(html: str, pagina: str) -> dict:
     p = Legaturi()
     p.feed(html)
     baza = urllib.parse.urljoin(pagina, p.base) if p.base else pagina
+    dosar = None                       # pagina pare un dosar fără bară la capăt: a doua citire posibilă a legăturilor
+    if not p.base:
+        cale = urllib.parse.urlsplit(baza).path
+        ultim = cale.rsplit("/", 1)[-1]
+        if cale and not cale.endswith("/") and ultim and "." not in ultim:
+            dosar = baza.split("#")[0].split("?")[0] + "/"
     leg = []
     for href, text in p.legaturi:
         h = href.strip()
         if not h or h.startswith(("mailto:", "javascript:", "#", "tel:")):
             continue
-        leg.append({"href": h, "url": urllib.parse.urljoin(baza, h).split("#")[0], "text": text})
+        x = {"href": h, "url": urllib.parse.urljoin(baza, h).split("#")[0], "text": text}
+        if dosar:
+            alt = urllib.parse.urljoin(dosar, h).split("#")[0]
+            if alt != x["url"]:
+                x["url_dosar"] = alt
+        leg.append(x)
     return {"legaturi": leg, "base": p.base, "refresh": p.refresh, "titlu": " ".join(p.titlu.split()),
             "text": " ".join("".join(p.text).split())}
 
@@ -190,6 +223,17 @@ def sub_prefix(url: str, prefix: str) -> bool:
     gazda_u = u.netloc.lower().removeprefix("www.")
     gazda_p = p.netloc.lower().removeprefix("www.")
     return gazda_u == gazda_p and u.path.startswith(p.path)
+
+
+def pe_ramura(url: str, start: str) -> bool:
+    """Sub pagina anului (`start`), doar ramurile examenelor R4 (`RAMURI`) și fără paginile `SARITE`."""
+    rest = urllib.parse.urlsplit(url).path[len(urllib.parse.urlsplit(start).path):]
+    seg = [s for s in rest.split("/") if s]
+    if not seg:
+        return False
+    if any(s.lower() in SARITE for s in seg):
+        return False
+    return seg[0].lower() in RAMURI
 
 
 class Client:
@@ -291,54 +335,69 @@ def e_pagina(url: str) -> bool:
 
 def cauta(client: Client, robots, ani, max_pagini: int, jurnal, baza: str = f"https://{GAZDA}",
           incercate: list | None = None) -> tuple[dict, list, list]:
-    """Întoarce (fisiere: url → {pagina, text, href}, termeni, pagini_citite). În `incercate` (dacă e dată) se
-    adaugă fiecare pagină cerută: {"url", "stare"}."""
+    """Întoarce (fisiere: url → {pagina, text, href, alt}, termeni, pagini_citite). În `incercate` (dacă e dată) se
+    adaugă fiecare pagină cerută: {"url", "stare"} (+ `url_final` când serverul a dus în altă parte)."""
     incercate = incercate if incercate is not None else []
     fisiere: dict[str, dict] = {}
     termeni: list[dict] = []
     citite: list[str] = []
     for an in ani:
         start = f"{baza}/{an}/"
-        coada = [(start, 0)]
+        coada: list[tuple[str, int, str | None]] = [(start, 0, None)]
         vazute = {start}
         while coada and len(citite) < max_pagini:
-            url, adanc = coada.pop(0)
+            url, adanc, alt = coada.pop(0)
             if not robots.can_fetch(AGENT, url):
                 jurnal(f"robots.txt nu dă voie: {url}")
                 incercate.append({"url": url, "stare": "robots.txt nu dă voie"})
                 continue
             try:
-                html_b = client.ia(url)
+                html_b, info = client.ia_info(url)
             except PlafonTotal:
                 raise
             except Exception as e:  # noqa: BLE001
                 jurnal(f"pagina nu s-a citit: {url} ({type(e).__name__}: {e})")
                 incercate.append({"url": url, "stare": f"{type(e).__name__}: {e}"})
                 if adanc == 0 and url.startswith("https://"):
-                    alt = "http://" + url[len("https://"):]          # anii vechi răspund uneori doar pe http
-                    if alt not in vazute:
-                        vazute.add(alt)
-                        coada.append((alt, 0))
+                    alt0 = "http://" + url[len("https://"):]          # anii vechi răspund uneori doar pe http
+                    if alt0 not in vazute:
+                        vazute.add(alt0)
+                        coada.append((alt0, 0, None))
+                elif alt and isinstance(e, urllib.error.HTTPError) and e.code == 404 and alt not in vazute:
+                    vazute.add(alt)
+                    jurnal(f"a doua citire a legăturii, ca în dosar: {alt}")
+                    coada.append((alt, adanc, None))
                 continue
+            final = info.get("url_final") or url
+            if gazda_de(final) != client.gazda:          # nu se ajunge aici (pazele din Client), dar fără îndoială
+                continue
+            vazute.add(final)
             citite.append(url)
             html = html_b.decode("utf-8", errors="replace")
-            an_ = analiza(html, url)
+            an_ = analiza(html, final)                       # față de adresa finală, ca un browser (1.5)
             text = an_["text"]
-            incercate.append({"url": url, "stare": "citit", "legaturi": len(an_["legaturi"]),
-                              **({"base": an_["base"]} if an_["base"] else {})})
+            rec = {"url": url, "stare": "citit", "legaturi": len(an_["legaturi"])}
+            if final != url:
+                rec["url_final"] = final
+            if an_["base"]:
+                rec["base"] = an_["base"]
+            incercate.append(rec)
             for m in _TERMENI.finditer(text):
                 a, b = max(0, m.start() - 160), min(len(text), m.end() + 160)
                 termeni.append({"pagina": url, "text": text[a:b]})
             for x in an_["legaturi"]:
-                leg, ttext = x["url"], x["text"]
+                leg, ttext, alt_l = x["url"], x["text"], x.get("url_dosar")
+                if alt_l and not sub_prefix(alt_l, start):
+                    alt_l = None
                 ext = e_fisier(leg)
                 if ext:
                     if sub_prefix(leg, f"{baza}/") and leg not in fisiere:
-                        fisiere[leg] = {"pagina": url, "text_legatura": ttext, "ext": ext, "href": x["href"]}
-                elif adanc < 4 and e_pagina(leg) and sub_prefix(leg, url if adanc == 0 else start) \
-                        and sub_prefix(leg, start) and leg not in vazute:
+                        fisiere[leg] = {"pagina": url, "text_legatura": ttext, "ext": ext, "href": x["href"],
+                                        **({"alt": alt_l} if alt_l and alt_l not in fisiere else {})}
+                elif adanc < ADANCIME_CAUTARE and e_pagina(leg) and sub_prefix(leg, start) \
+                        and pe_ramura(leg, start) and leg not in vazute:
                     vazute.add(leg)
-                    coada.append((leg, adanc + 1))
+                    coada.append((leg, adanc + 1, alt_l if alt_l and pe_ramura(alt_l, start) else None))
     return fisiere, termeni, citite
 
 
@@ -530,7 +589,7 @@ def main() -> None:
     p.add_argument("--verifica", action="store_true")
     p.add_argument("--harta", action="store_true",
                    help="doar harta legăturilor (pornirea, paginile anilor și primul nivel), fără niciun fișier descărcat")
-    p.add_argument("--adancime", type=int, default=1, choices=(1, 2),
+    p.add_argument("--adancime", type=int, default=1, choices=(1, 2, 3),
                    help="la --harta: câte niveluri sub paginile de pornire (implicit 1)")
     p.add_argument("--compara", type=Path, help="manifestul altei rulări: după aducere, aceleași adrese → aceleași sume?")
     p.add_argument("--baza", default=f"https://{GAZDA}", help=argparse.SUPPRESS)   # doar pentru teste
@@ -600,21 +659,35 @@ def main() -> None:
         if info["ext"] == ".pdf" and cls is None:
             respinse += 1
             continue
-        if info["ext"] == ".zip" and cls is None and not re.search(r"(?i)roman|matemat|e_[ac]_", nume):
-            respinse += 1
+        if info["ext"] == ".zip" and cls is None and not (
+                re.search(r"(?i)roman|matemat|e_[ac]_", nume)
+                and any(sg.lower() in RAMURI for sg in urllib.parse.urlsplit(url).path.split("/"))):
+            respinse += 1                                   # 1.5: arhivele de olimpiadă nu se mai descarcă
             continue
         if not robots.can_fetch(AGENT, url):
             jurnal(f"robots.txt nu dă voie: {url}")
             continue
         try:
-            unul(client, intrari, dest, url, nume, info, cls, acum, jurnal)
+            try:
+                unul(client, intrari, dest, url, nume, info, cls, acum, jurnal)
+            except urllib.error.HTTPError as e:
+                alt = info.get("alt")
+                if e.code != 404 or not alt or not robots.can_fetch(AGENT, alt):
+                    raise
+                jurnal(f"nu s-a găsit: {url} (404); a doua citire a legăturii, ca în dosar: {alt}")
+                n0 = len(intrari)
+                unul(client, intrari, dest, alt, nume, info, (clasifica(alt, nume) or cls), acum, jurnal)
+                for f in intrari[n0:]:
+                    f["citita_ca_dosar"] = True
+                    f["href"] = info.get("href")
         except PlafonTotal as e:
             oprit = f"plafonul total atins la {url} ({e})"
             jurnal(f"OPRIT CURAT: {oprit}; nu mai cer nimic, scriu manifestul cu ce am")
         except Exception as e:  # noqa: BLE001
             jurnal(f"nu s-a descărcat: {url} ({type(e).__name__}: {e})")
             negasite.append({"url": url, "href": info.get("href"), "pagina": info["pagina"],
-                             "text_legatura": info["text_legatura"], "eroare": f"{type(e).__name__}: {e}"})
+                             "text_legatura": info["text_legatura"], "eroare": f"{type(e).__name__}: {e}",
+                             **({"incercat_si": info["alt"]} if info.get("alt") else {})})
         respinse += info.pop("respinse_zip", 0)
     man = {"nume": "R4 — subiectele oficiale EN VIII și Bacalaureat (doar examen)", "gazda": GAZDA,
            "data_descarcarii": acum, "robots": stare_robots, "ani": a.ani, "pagini_citite": len(citite), "cereri": client.cereri,

@@ -42,5 +42,5 @@ sau desen necitit, variante lipsă, mai multe litere în barem) **nu intră** ș
 
 ## Unde e restul
 `EXAMEN/README.md` (cum se rulează: TUF, apoi workstation), `EXAMEN/PORNIRE.json` (paginile oficiale de unde pornește
-programul), `program/` (aducere, cititorul PDF, tăierea, scurgerile, notarea, 15 teste), `PREINREGISTRARE.md` (regula,
+programul), `program/` (aducere, cititorul PDF, tăierea, scurgerile, notarea, 28 de teste), `PREINREGISTRARE.md` (regula,
 scrisă înaintea oricărei cifre), `SURSE.md`, `PRAGURI_PROPUSE.md`, `RISCURI.md`.

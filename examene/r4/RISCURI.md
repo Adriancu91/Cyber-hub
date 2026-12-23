@@ -15,6 +15,13 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
   adresele și textele legăturilor, niciun fișier) + manifestul scrie paginile și legăturile negăsite, cu `href`
   întocmai + `<base href>` respectat. Risc rămas: dacă subiectele anilor stau pe altă gazdă, trebuie o hotărâre a
   centrului (o gazdă în plus, aceleași paze); dacă legăturile se fac din JavaScript, harta le arată lipsă.
+- Harta (24 dec 00:51) a arătat cauza: dosarele `Subiecte_si_bareme` / `modeledesubiecte` / `simulare_en_VIII` sunt
+  legate **fără bară la capăt**, iar căutarea desfăcea legăturile față de adresa cerută, nu față de cea finală. Toate
+  legăturile spre fișiere sunt pe `subiecte.edu.ro` (nicio altă gazdă). Din 1.5: baza = adresa finală, a doua citire
+  „ca în dosar” la 404 (o dată), doar ramurile EN / Bac / simulare. **Risc nou: un singur an.** Site-ul ține doar
+  anul curent (`/2024/`, `/2025/` = 404); 2026 doar pe http. Cu un singur an, R4-EN poate ieși sub 40 de grupuri →
+  după `PREINREGISTRARE.md` §5 R4 doar se scrie. Nu caut anii vechi pe alte site-uri sau arhive (centrul, 24 dec
+  01:20); o altă sursă pentru anii vechi o hotărăște Adrian, prin centru.
 - Urmarea: programul de aducere merge pe legăturile paginilor fără să știe dinainte numele fișierelor (le clasifică
   după nume: `ENVIII_…`, `E_a_romana_…`, `E_c_matematica_…`, `_bar_` / `_var_` / `Test`, `_LRO`); tăierea itemilor e
   probată doar pe PDF-uri de probă făcute aici (LibreOffice, ca Word: litere puse în gol cu alt font, tabele, criptare

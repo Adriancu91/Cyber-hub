@@ -552,7 +552,8 @@ class TestHarta(unittest.TestCase):
 
     def test_manifest_scrie_paginile_si_legaturile_negasite(self):
         h = self.HTML
-        s = _Server({"/2025/": (200, h, b'<a href="EN_VIII_2025_Matematica.zip">Matematica</a> <a href="lipsa/">x</a>')})
+        s = _Server({"/2025/": (200, h, b'<a href="EN_VIII_2025_Matematica.zip">Matematica</a> '
+                                       b'<a href="bacalaureat/lipsa/">x</a>')})      # 1.5: doar ramurile R4
         try:
             with tempfile.TemporaryDirectory() as d:
                 r = _ruleaza_aduce(Path(d), s.baza)
@@ -560,7 +561,7 @@ class TestHarta(unittest.TestCase):
                 man = json.loads((Path(d) / "MANIFEST_R4_SURSE.json").read_text(encoding="utf-8"))
                 stari = {p["url"].replace(s.baza, ""): p["stare"] for p in man["pagini"]}
                 self.assertEqual(stari["/2025/"], "citit")
-                self.assertIn("404", stari["/2025/lipsa/"])
+                self.assertIn("404", stari["/2025/bacalaureat/lipsa/"])
                 ng = man["legaturi_negasite"]
                 self.assertEqual(len(ng), 1)
                 self.assertEqual(ng[0]["href"], "EN_VIII_2025_Matematica.zip")
@@ -568,6 +569,134 @@ class TestHarta(unittest.TestCase):
                 self.assertTrue(ng[0]["pagina"].endswith("/2025/"))
         finally:
             s.opreste()
+
+
+def _zip_cu(*membri: tuple[str, bytes]) -> bytes:
+    import io as _io
+    import zipfile as _zf
+    zb = _io.BytesIO()
+    with _zf.ZipFile(zb, "w") as z:
+        for n, c in membri:
+            z.writestr(n, c)
+    return zb.getvalue()
+
+
+class TestCautare15(unittest.TestCase):
+    """Versiunea 1.5 (centrul, 24 dec 01:20, după HARTA_R4.json): dosarele legate fără bară la capăt
+    (`Subiecte_si_bareme`), adresa finală ca bază, a doua citire „ca în dosar” la 404 și doar ramurile R4."""
+
+    HTML = {"Content-Type": "text/html; charset=utf-8"}
+    PDF = b"%PDF-1.4 matematica 2025"
+
+    def _man(self, d):
+        return json.loads((Path(d) / "MANIFEST_R4_SURSE.json").read_text(encoding="utf-8"))
+
+    def test_dosar_fara_bara_redirectionat_de_server(self):
+        h = self.HTML
+        z = _zip_cu(("EN_VIII_2025_Matematica_Test_01_LRO.pdf", self.PDF))
+        s = _Server({
+            "/2025/": (200, h, b'<a href="evaluarenationala/index.html">EN VIII</a>'),
+            "/2025/evaluarenationala/index.html": (200, h, b'<a href="Subiecte_si_bareme">Subiecte si bareme</a>'),
+            "/2025/evaluarenationala/Subiecte_si_bareme":
+                (301, {"Location": "/2025/evaluarenationala/Subiecte_si_bareme/"}, b""),
+            "/2025/evaluarenationala/Subiecte_si_bareme/": (200, h, b'<a href="EN_VIII_2025_Matematica.zip">Mate</a>'),
+            "/2025/evaluarenationala/Subiecte_si_bareme/EN_VIII_2025_Matematica.zip": (200, {}, z),
+            "/2025/evaluarenationala/EN_VIII_2025_Matematica.zip": (200, {}, b"NU: adresa gresita din 1.4"),
+        })
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                r = _ruleaza_aduce(Path(d), s.baza)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                man = self._man(d)
+                self.assertEqual(len(man["fisiere"]), 1, man["jurnal"])
+                f = man["fisiere"][0]
+                self.assertTrue(f["url"].endswith("/2025/evaluarenationala/Subiecte_si_bareme/EN_VIII_2025_Matematica.zip"))
+                self.assertEqual(f["sha256"], hashlib.sha256(self.PDF).hexdigest())
+                self.assertNotIn("citita_ca_dosar", f)                      # bază corectă din prima
+                self.assertNotIn("/2025/evaluarenationala/EN_VIII_2025_Matematica.zip", s.cereri)
+                pag = {p["url"].replace(s.baza, ""): p for p in man["pagini"]}
+                self.assertTrue(pag["/2025/evaluarenationala/Subiecte_si_bareme"]["url_final"].endswith(
+                    "/Subiecte_si_bareme/"))
+                self.assertEqual(man["legaturi_negasite"], [])
+        finally:
+            s.opreste()
+
+    def test_dosar_fara_bara_fara_redirectionare_a_doua_citire(self):
+        h = self.HTML
+        z = _zip_cu(("E_c_matematica_M_mate-info_2025_bar_01_LRO.pdf", self.PDF))
+        s = _Server({
+            "/2025/": (200, h, b'<a href="bacalaureat/index.html">Bac</a>'),
+            "/2025/bacalaureat/index.html": (200, h, b'<a href="Subiecte_si_bareme">Subiecte si bareme</a>'),
+            # serverul dă pagina dosarului la adresa fără bară (fără redirecționare)
+            "/2025/bacalaureat/Subiecte_si_bareme": (200, h, b'<a href="probescrise">Probe scrise</a> '
+                                                              b'<a href="E_a_romana_2025_bar_01_LRO.pdf">Barem</a>'),
+            "/2025/bacalaureat/Subiecte_si_bareme/probescrise": (200, h, b'<a href="E_c_2025.zip">E.c</a>'),
+            "/2025/bacalaureat/Subiecte_si_bareme/probescrise/E_c_2025.zip": (200, {}, z),
+            "/2025/bacalaureat/Subiecte_si_bareme/E_a_romana_2025_bar_01_LRO.pdf": (200, {}, b"%PDF-1.4 romana"),
+        })
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                r = _ruleaza_aduce(Path(d), s.baza)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                man = self._man(d)
+                self.assertEqual(len(man["fisiere"]), 2, man["jurnal"])
+                self.assertTrue(all(f["citita_ca_dosar"] for f in man["fisiere"]))
+                urls = sorted(f["url"].replace(s.baza, "") for f in man["fisiere"])
+                self.assertEqual(urls, ["/2025/bacalaureat/Subiecte_si_bareme/E_a_romana_2025_bar_01_LRO.pdf",
+                                        "/2025/bacalaureat/Subiecte_si_bareme/probescrise/E_c_2025.zip"])
+                self.assertTrue(any("a doua citire a legăturii, ca în dosar" in j for j in man["jurnal"]))
+                # întâi adresa „ca browserul” (404), apoi o singură dată cea „ca în dosar”
+                self.assertEqual(s.cereri.count("/2025/bacalaureat/E_a_romana_2025_bar_01_LRO.pdf"), 1)
+                self.assertEqual(s.cereri.count("/2025/bacalaureat/probescrise"), 1)
+                self.assertEqual(man["legaturi_negasite"], [])
+        finally:
+            s.opreste()
+
+    def test_doar_ramurile_r4(self):
+        h = self.HTML
+        oj = _zip_cu(("OJ_2025_Matematica_clasa_a_VIII-a.pdf", b"%PDF-1.4 oj"))
+        s = _Server({
+            "/2025/": (200, h, b'<a href="olimpiade/index.html">Olimpiade</a> '
+                               b'<a href="evaluarenationala4/index.html">EN IV</a> '
+                               b'<a href="titularizare/index.html">Titularizare</a> '
+                               b'<a href="bacalaureat/index.html">Bac</a> <a href="simulare/index.html">Simulare</a>'),
+            "/2025/olimpiade/index.html": (200, h, b'<a href="OJ_2025_Matematica.zip">Mate</a>'),
+            "/2025/olimpiade/OJ_2025_Matematica.zip": (200, {}, oj),
+            "/2025/evaluarenationala4/index.html": (200, h, b'<a href="x.pdf">x</a>'),
+            "/2025/titularizare/index.html": (200, h, b'<a href="y.pdf">y</a>'),
+            "/2025/bacalaureat/index.html": (200, h, b'<a href="legislatie">Legislatie</a> '
+                                                    b'<a href="/2025/Matematica_diverse.zip">alt</a>'),
+            "/2025/simulare/index.html": (200, h, b'<a href="simulare_en_VIII">Simulare EN VIII</a>'),
+            "/2025/simulare/simulare_en_VIII": (301, {"Location": "/2025/simulare/simulare_en_VIII/"}, b""),
+            "/2025/simulare/simulare_en_VIII/": (200, h, b'<a href="EN_VIII_2025_Matematica_Simulare.zip">M</a>'),
+            "/2025/simulare/simulare_en_VIII/EN_VIII_2025_Matematica_Simulare.zip":
+                (200, {}, _zip_cu(("EN_VIII_2025_Matematica_Simulare_Test_LRO.pdf", self.PDF))),
+            "/2025/Matematica_diverse.zip": (200, {}, oj),
+        })
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                r = _ruleaza_aduce(Path(d), s.baza)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                man = self._man(d)
+                for nu in ("/2025/olimpiade/index.html", "/2025/olimpiade/OJ_2025_Matematica.zip",
+                           "/2025/evaluarenationala4/index.html", "/2025/titularizare/index.html",
+                           "/2025/bacalaureat/legislatie", "/2025/Matematica_diverse.zip"):
+                    self.assertNotIn(nu, s.cereri)
+                self.assertEqual(len(man["fisiere"]), 1)
+                self.assertEqual(man["fisiere"][0]["sesiune"], "simulare")
+        finally:
+            s.opreste()
+        st = "https://subiecte.edu.ro/2026/"
+        self.assertTrue(aduce.pe_ramura(st + "evaluarenationala/Subiecte_si_bareme", st))
+        self.assertFalse(aduce.pe_ramura(st + "evaluarenationala2/index.html", st))
+        self.assertFalse(aduce.pe_ramura(st + "bacalaureat/legislatie", st))
+        self.assertFalse(aduce.pe_ramura(st, st))
+        a = aduce.analiza('<a href="EN.zip">x</a>', "http://subiecte.edu.ro/2026/evaluarenationala/Subiecte_si_bareme")
+        self.assertEqual(a["legaturi"][0]["url"], "http://subiecte.edu.ro/2026/evaluarenationala/EN.zip")
+        self.assertEqual(a["legaturi"][0]["url_dosar"],
+                         "http://subiecte.edu.ro/2026/evaluarenationala/Subiecte_si_bareme/EN.zip")
+        a = aduce.analiza('<a href="EN.zip">x</a>', "http://subiecte.edu.ro/2026/evaluarenationala/index.html")
+        self.assertNotIn("url_dosar", a["legaturi"][0])
 
 
 if __name__ == "__main__":

@@ -21,7 +21,7 @@ de ce (nu scria ce era scris în `href` și nici paginile citite). De aceea, **�
 
 | pas | comanda (din `examene/r4/program/`) | ce iese | durata |
 |---|---|---|---|
-| H0 | `python3 -m unittest test_r4` | 25 de teste „OK” | ~1,5 min |
+| H0 | `python3 -m unittest test_r4` | 28 de teste „OK” | ~2,5 min |
 | H1 | `python3 aduce.py --dest ~/kronos-r4-harta --harta` | `HARTA_R4.json` (cel mult ~900 kB), sumă și mărime tipărite | ~2–5 min (cel mult 120 de pagini, câte una la 2 s) |
 
 `--harta` **nu descarcă niciun fișier**: citește `robots.txt` (aceleași reguli), pagina de pornire `/`, paginile
@@ -36,11 +36,39 @@ centrul (nimic din alte site-uri fără întrebare). Din 1.4, și aducerea obiș
 pagină încercată și ce a răspuns) și `legaturi_negasite` (`href` întocmai, pagina, textul, eroarea) și ține seama de
 `<base href>`, cum face un browser.
 
+## Ce a arătat harta și ce s-a reparat (versiunea 1.5; centrul, 24 dec 01:20)
+Harta (`laborator-tuf/r4/HARTA_R4.json`, Laboratorul 24 dec 00:51, 20 de cereri, niciun fișier) arată:
+- toate cele 36 de legături spre fișiere sunt pe `subiecte.edu.ro` — **nu trebuie altă gazdă**;
+- `/2024/` și `/2025/` dau 404 pe https și pe http; `/2026/` merge **doar pe http**; pornirea `/` trimite la `/2027/`
+  (anul școlar curent, care nu e în `PREINREGISTRARE.md` și nu se ia);
+- pagina EN VIII (`…/2026/evaluarenationala/index.html`) și cea de Bac leagă `legislatie`, `modeledesubiecte` și
+  `Subiecte_si_bareme` — **dosare legate fără bară la capăt**; simularea leagă `simulare_en_VIII` și `simulare_bac_XII`.
+**De ce 0 fișiere:** căutarea desfăcea legăturile unei astfel de pagini față de adresa cerută (`…/Subiecte_si_bareme`),
+nu față de cea la care a dus serverul (`…/Subiecte_si_bareme/`); așa `EN_VIII_2026_Matematica.zip` ajungea la
+`…/evaluarenationala/EN_VIII_2026_Matematica.zip` (404). La fel `bacalaureat/probescrise` (404). Paginile `index.html`
+(olimpiadele) au mers — de aici cei 96 MB de arhive de olimpiadă, toate respinse apoi la clasificare.
+**Ce face 1.5:** (1) baza legăturilor = adresa finală, ca la un browser; (2) dacă pagina pare un dosar fără bară
+(fără `<base href>`) și o legătură dă 404, o singură încercare a aceleiași legături citite „ca în dosar” (aceeași gazdă,
+același `href`; în manifest `citita_ca_dosar`, în jurnal „a doua citire a legăturii”); (3) sub pagina anului doar
+ramurile `evaluarenationala`, `bacalaureat`, `simulare`, fără `legislatie` (`RAMURI`, `pe_ramura`); (4) o arhivă
+nerecunoscută de clasificare se descarcă doar pe aceste ramuri; (5) adâncimea 5; `--harta --adancime` până la 3;
+(6) `pagini` scrie și `url_final`.
+
+**Predicția, scrisă înainte de rulare** (după legăturile pe care rularea din 23 dec le-a găsit, dar le-a desfăcut greșit):
+la rularea 1.5 pe TUF, pentru 2026 se găsesc **cel puțin 16 arhive .zip** pe ramurile EN / Bac / simulare (EN VIII:
+română, română rezervă, română modele, matematică, matematică rezervă, matematică model; simulări: 4 EN + E.a + E.c;
+Bac august: E.a, E.a rezervă, E.c, E.c rezervă) și **0 legături negăsite** la ele; 2024 și 2025: 404, scris în jurnal.
+Mai puțin de 16 = căutarea e tot greșită → manifestul (fără texte) vine în hub și repar din nou, fără să ghicesc.
+**Mărimea examenului:** cu un singur an (2026), R4-EN are cel mult ~5 documente pe probă (examen, rezervă, model,
+2 simulări). La matematică Subiectul I are 6 întrebări cu a)–d) → ~30 de grupuri; la română numărul de întrebări cu
+literă nu îl știu (nu am văzut niciun subiect). Pragul de valabilitate din `PREINREGISTRARE.md` §5 rămâne **neschimbat**:
+sub 40 de grupuri după scoatere, R4 doar se scrie și nu judecă nimic. Cifra adevărată o dă `raport_construire.json`.
+
 ## Pe TUF (Laboratorul)
 | pas | comanda (din `examene/r4/program/`) | ce iese | durata |
 |---|---|---|---|
-| 0 | `python3 -m unittest test_r4` | 25 de teste „OK” (unul se sare fără `qpdf`) | ~1,5 min |
-| 1 | `python3 aduce.py --dest DEST` | `DEST/fisiere/*.pdf`, `DEST/MANIFEST_R4_SURSE.json` | ~10 min – 2 h (la 250 kB/s: 100 MB ≈ 7 min, 1 GB ≈ 67 min) |
+| 0 | `python3 -m unittest test_r4` | 28 de teste „OK” (unul se sare fără `qpdf`) | ~2,5 min |
+| 1 | `python3 aduce.py --dest DEST` | `DEST/fisiere/*.pdf`, `DEST/MANIFEST_R4_SURSE.json` | ~10 min – 1 h (la 250 kB/s: 100 MB ≈ 7 min; în 1.5 fără arhivele de olimpiadă) |
 | 2 | `python3 aduce.py --dest DEST --verifica` | „N / N ok” | secunde |
 | 3 | `python3 construieste.py --dest DEST --al-doilea pdftotext` (fără `--al-doilea` dacă lipsește `pdftotext`) | `itemi_r4.jsonl`, `raport_construire.json`, `previzualizare.txt`, `MANIFEST.json`, `SHA256SUMS` | minute |
 
@@ -67,7 +95,10 @@ Din `scurgeri_r4.json` merg în hub doar numerele (`pe_parte`, `ani_scosi`, `mot
 `url_barem`, `sha256_subiect`, `sha256_barem`, `temei`.
 
 ## Cum verifică centrul programul (înainte de rularea pe TUF)
-1. `python3 -m unittest test_r4` → 25 „OK”, ~1,5 min (`TestHarta` — modul hartă: niciun .pdf / .zip cerut, nicio
+1. `python3 -m unittest test_r4` → 28 „OK”, ~2,5 min (`TestCautare15` — 1.5: dosarul fără bară redirecționat de
+   server → fișierul găsit din prima, fără a doua citire; dosarul fără bară fără redirecționare → a doua citire, o
+   singură dată, pentru fișiere și pagini; doar ramurile R4: olimpiade, EN IV, titularizare, `legislatie` necerute;
+   `TestHarta` — modul hartă: niciun .pdf / .zip cerut, nicio
    altă gazdă, nivelul 2 doar cu `--adancime 2`, o „pagină” non-HTML închisă necitită, robots.txt 500 → oprit fără
    hartă, harta tăiată sub 900 kB, `<base href>` / `<meta refresh>`, `pagini` + `legaturi_negasite` în manifest; `TestPaze` — redirecționarea, plafoanele; `TestViteza` — limita de
    viteză, centrul 23 dec 22:02; `TestRobotsLipsa` — 404 și 410 → continuă, 500 / 403 / „Disallow” → oprit, nimic
@@ -75,7 +106,8 @@ Din `scurgeri_r4.json` merg în hub doar numerele (`pe_parte`, `ani_scosi`, `mot
 2. Citirea codului `aduce.py`: o singură gazdă (`subiecte.edu.ro`); `robots.txt` citit întâi; 404 / 410 = fără restricții
    (`ROBOTS_LIPSA`, rândul `"robots"` în manifest); oprire la orice altă eroare
    (`OPRIT: robots.txt nu se poate citi`) sau la interdicție (`robots.txt nu dă voie`); doar adrese sub
-   `https://subiecte.edu.ro/<an>/`; doar `.pdf` / `.zip` cu nume de română / matematică; pauză ≥ 2 s între cereri;
+   `https://subiecte.edu.ro/<an>/` (sau `http://`) și doar pe ramurile `RAMURI` (`pe_ramura`); baza legăturilor = adresa
+   finală (`cauta`, `analiza`); a doua citire „ca în dosar” doar la 404 și doar o dată (`url_dosar`, `alt`); doar `.pdf` / `.zip` cu nume de română / matematică; pauză ≥ 2 s între cereri;
    redirecționările doar pe aceeași gazdă (`_DoarAceeasiGazda` + a doua pază după răspuns); plafoanele (`Client._citeste`,
    `Client.scrie`, membrii din `.zip` citiți cu plafon); limita de viteză `--viteza-max-kb` (implicit 250 kB/s, media pe
    fiecare răspuns: `Client._citeste` citește bucăți de cel mult 64 KB și doarme cât trebuie; 0 sau mai puțin = refuz);
