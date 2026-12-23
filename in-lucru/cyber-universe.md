@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 09:40 · sarcina: C-210 (OS): jurnalul pierderii pe fereastră în antrenarea din OS · estimat gata: 11:40
+liber · terminat 2026-12-23 11:30 · următorul pas: C-210 M-1 p. 2 — proba scurtă în test-placa din PREDAREA Cyber-GPU 1599999 (starea în RAM, V / MV); --pierderi-ferestre gata (P6-587)

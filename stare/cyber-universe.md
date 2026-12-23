@@ -1,14 +1,15 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-23 08:58 (ora României) · **de:** sesiunea OS 23 dec 08:35.
+**Actualizat:** 2026-12-23 11:30 (ora României) · **de:** sesiunea OS 23 dec 09:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
-- **C-199:** a 42-a predare Navigator unită (P6-586, `206e8c3`; hub `e665c9ccb`, o cuprinde și pe a 41-a): doar `pagina/`, la octet; teste proprii 191 / 191, construirea pentru nucleu. Nelegată încă de `web/`.
-- **P6-570 gata** (DA 23 dec 00:35): scriptul din Windows care alege pornirea de pe stick, probat în PowerShell în cloud cu date inventate, 12 / 12; unit în `main` (`797d3ed`). Pe workstation rămâne doar `citeste`.
-- **C-209, e-mailul în OS: P6-585 (`fdd9eee` [candidat]) — `email proba`**, proba întreagă a contului într-un rând de listă: IMAP și autentificarea, cea mai nouă scrisoare citită fără semnul „citită”,
-  o scrisoare cu un cod trimisă contului propriu și așteptată înapoi. Nu scrie adrese, expeditori sau subiecte (raportul listei e public), nu șterge nimic. QEMU 4 / 4. E-mailul întreg era deja în `main`.
-- **K-C1 rulează** (pornită de centru 05:34 pe `cand-801d`); puntea s-a legat singură la pornire (C-206 p. 1 văzut pe placă). Nimic de schimbat din partea OS.
-- **C-206 e tot în cod (1–6)**, probele așteaptă centrul. Fără punte legată: oprirea de urgență C-200 ascultă de la orice pornire; pentru noapte, nesupravegheat, `E:\boot\porneste.txt` = `o-data`.
+- **C-210, partea OS de acum: P6-587 (`1389161` [candidat]) — `--pierderi-ferestre`** (ultimul cuvânt, după `--ferestre-pachet` / `--faza-bucati`): pierderea fiecărei ferestre a nopții scrisă pe disc
+  la fiecare punct de control (KPF1, recitit), pentru harta greutății lui Kronos (E-1). Oprit implicit; nimic nou pentru placă. Formatul și locul: `integrare/cyber-universe/C-210_pierderi_ferestre.md`. QEMU 2 / 2.
+- **C-199:** a 42-a predare Navigator unită (P6-586, `206e8c3`), nelegată încă de `web/`. **P6-570 gata** (`797d3ed`); pe workstation rămâne doar `citeste`.
+- **C-209, e-mailul în OS: P6-585 (`fdd9eee` [candidat]) — `email proba`**: IMAP, cea mai nouă scrisoare citită fără semnul „citită”, o scrisoare cu cod trimisă sieși și așteptată; fără adrese / subiecte în raport. QEMU 4 / 4.
+- **K-C1 rulează** (centrul, 05:34, `cand-801d`); puntea s-a legat singură (C-206 p. 1 văzut pe placă). **C-206 e tot în cod (1–6)**, probele așteaptă centrul. Fără punte legată: oprirea de urgență C-200 ascultă de la orice pornire; pentru noapte, nesupravegheat, `E:\boot\porneste.txt` = `o-data`.
+CERERE DE PROBĂ: 1389161 — **C-210: `--pierderi-ferestre`** la capătul rândului unei nopți, când vrea centrul harta (un singur lucru nou pe noapte). Rând (K-C1 + cuvântul): `test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --pierderi-ferestre`.
+  **Așteptat:** la pornire `pierderea pe fereastra … 4 x 6 ferestre pe pas … MERGE`; la capăt `<pași × 24> ferestre in <N> fisiere … fiecare recitit la fel`, fără `OPRIT`; pierderea și pasul mediu ca fără cuvânt (aceiași biți).
 CERERE DE PROBĂ: fdd9eee — **C-209 / 5.6: `email proba`** (după ce Adrian pune pe stick contul `/usb/email.conf` și parola de aplicație în `/usb/email.parola`). Rând pentru `teste.txt`: niciunul (rândul de listă `email proba`).
   **Așteptat:** `email proba 1/4 … 4/4: DA` și `EMAIL PROBA: TRECE`; în căsuța lui Adrian o scrisoare „Cyber Universe OS: proba e-mail CU-…”. Nimic nou pentru placa video.
 CERERE DE PROBĂ: 758d743 — **C-206 p. 4: actualizarea semnată prin punte** (după vizita la BIOS: OS-ul pornit de pe Kingston, `hub/coada-reporneste` pe disc, un Release oficial semnat mai nou decât cel pornit). Rând pentru `teste.txt`: niciunul.
@@ -27,12 +28,13 @@ CERERE DE PROBĂ: 8f474c0 — **C-205 p. 1: OS-ul 1.9 + Kronos pe Kingston**, pe
   **Așteptat:** `GATA: commit 8f474c0e… e pe discul propriu`; `instaleaza-os kronos: GATA: <N> fisiere copiate`, a doua oară `0 fisiere copiate`. Fără `permite-disc`: `REFUZAT`, nimic scris.
 GATA DE TEST: os-801 — Release oficial (`898b777`, CI 801 verde) = același cod ca `cand-795b`. Nesemnat.
 ## Urmează
+- **C-210 M-1 p. 2 (PREDARE Cyber-GPU `1599999`):** proba scurtă în `test-placa` (referința / V / MV la 12 × 768, apoi 26 × 768 cu V), candidat nou; rândul îl pune centrul (≤ 30 min de placă).
 - **C-209:** după proba pe workstation, STARTTLS pe portul 587 doar dacă îl cere contul lui Adrian (iCloud, Outlook.com; Gmail și Yahoo merg pe 465 / 993).
 ## Ce oferă proiectul celorlalți
 - Coada din hub, antrenarea Kronos ca rând al cozii, pachete Kronos cu șir propriu (P6-581), `instaleaza-os`, actualizarea semnată, puntea Claude (pornire singură, repornire / oprire, liste și coadă,
-  oprire de urgență, placa și temperaturile, actualizarea semnată), e-mailul cu `email proba`.
+  oprire de urgență, placa și temperaturile, actualizarea semnată), e-mailul cu `email proba`, pierderea pe fereastră a nopților (`--pierderi-ferestre`).
 ## De ce are nevoie de la ceilalți
-- **Centrul:** probele de mai sus. **Laboratorul:** candidații `c5b28b0` / `06c57a5` / `758d743` / `fdd9eee`; la proba P6-577, ora la care releul vede OS-ul.
+- **Centrul:** probele de mai sus. **Laboratorul:** candidații `c5b28b0` / `06c57a5` / `758d743` / `fdd9eee` / `1389161`; la proba P6-577, ora la care releul vede OS-ul.
 ## Blocaje / nevoie de Adrian
 - **E-mailul (C-209):** contul + **parola de aplicație** pe stick (`/usb/email.conf`, `/usb/email.parola`); și ce cont e (Gmail / Yahoo / altul), ca să știm dacă trebuie portul 587. Aștept „da”.
 - **BIOS-ul:** Kingston pornește doar cu F12. `permite-windows-o-data` + `CyberInapoi`: după BIOS; `permite-rotire`: NU; tokenul pe stick: la vizită. Aștept „da”: paznicul și examenele lungi (`permite-paznic` + `paznic proba` cu Adrian lângă).
