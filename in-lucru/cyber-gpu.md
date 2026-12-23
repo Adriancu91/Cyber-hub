@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 19:46 (sesiunea 485) · următorul pas: CI pe `f4cc9ec` / `2a59e80`; K1, K2, K5: legarea în OS; la noi COADA nr. 21 (vitezele fără risc din VITEZA.md), apoi nr. 22 (nota 18:40: motorul M-1 și M-2)
+ocupat · început 2026-12-23 20:08 · sarcina: COADA nr. 21 (VITEZA.md: cele două viteze fără risc, SIMULARE) · estimat gata: 21:40
