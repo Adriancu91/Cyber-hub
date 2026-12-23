@@ -1,0 +1,19 @@
+{
+ "format": "suite-sheet",
+ "version": 1,
+ "title": "",
+ "sheets": [
+  {
+   "name": "Foaia 1",
+   "cells": {
+    "A1": "Bună ziua!",
+    "A2": "2",
+    "A3": "3",
+    "A4": "=A2+A3"
+   },
+   "styles": {},
+   "colW": {}
+  }
+ ],
+ "updatedAt": "2026-12-23T18:00:00.000Z"
+}

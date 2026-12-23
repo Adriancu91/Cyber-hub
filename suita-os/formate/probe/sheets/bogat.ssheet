@@ -1,0 +1,547 @@
+{
+ "format": "suite-sheet",
+ "version": 1,
+ "title": "Bugetul cercului de șah (inventat)",
+ "props": {
+  "subject": "Probă pentru OS",
+  "author": "Agentul suita-os",
+  "keywords": "probă, buget",
+  "label": "general"
+ },
+ "sheets": [
+  {
+   "name": "Buget",
+   "cells": {
+    "A1": "Bugetul cercului de șah",
+    "A3": "Lună",
+    "B3": "Venituri",
+    "C3": "Cheltuieli",
+    "D3": "Sold",
+    "E3": "Plătit",
+    "F3": "Note",
+    "A4": "46023",
+    "B4": "1200",
+    "C4": "950,5",
+    "D4": "=B4-C4",
+    "E4": "ADEVĂRAT",
+    "A5": "46054",
+    "B5": "1350",
+    "C5": "1100",
+    "D5": "=B5-C5",
+    "E5": "FALS",
+    "A6": "46082",
+    "B6": "980",
+    "C6": "1020",
+    "D6": "=B6-C6",
+    "E6": "FALS",
+    "A7": "Total",
+    "B7": "=SUMA(B4:B6)",
+    "C7": "=SUMA(C4:C6)",
+    "D7": "=B7-C7",
+    "G3": "Tabla nouă",
+    "G4": "2",
+    "H3": "Preț",
+    "H4": "150",
+    "I3": "Cost",
+    "I4": "=G4*H4",
+    "A9": "Cod",
+    "B9": "'00123",
+    "A10": "Pagina",
+    "B10": "cercul de șah",
+    "A11": "Rotit",
+    "B11": "sus"
+   },
+   "styles": {
+    "A1": {
+     "b": true,
+     "sz": 16,
+     "color": "#1f4e78",
+     "align": "across"
+    },
+    "B1": {
+     "align": "across"
+    },
+    "C1": {
+     "align": "across"
+    },
+    "D1": {
+     "align": "across"
+    },
+    "A3": {
+     "b": true,
+     "bg": "#ddebf7",
+     "bd": "tblr",
+     "bdStyle": "medium",
+     "bdColor": "#1f4e78"
+    },
+    "B3": {
+     "b": true,
+     "bg": "#ddebf7",
+     "bd": "tblr"
+    },
+    "C3": {
+     "b": true,
+     "bg": "#ddebf7",
+     "bd": "tblr"
+    },
+    "D3": {
+     "b": true,
+     "bg": "#ddebf7",
+     "bd": "tblr"
+    },
+    "E3": {
+     "b": true,
+     "bg": "#ddebf7",
+     "bd": "tblr",
+     "wrap": true
+    },
+    "F3": {
+     "b": true,
+     "i": true,
+     "u": true
+    },
+    "A4": {
+     "fmt": "date"
+    },
+    "A5": {
+     "fmt": "datelong"
+    },
+    "A6": {
+     "code": "mmmm yyyy"
+    },
+    "B4": {
+     "fmt": "lei",
+     "dec": 2
+    },
+    "B5": {
+     "fmt": "lei",
+     "dec": 2
+    },
+    "B6": {
+     "fmt": "lei",
+     "dec": 2
+    },
+    "C4": {
+     "fmt": "number",
+     "dec": 1
+    },
+    "C5": {
+     "fmt": "eur"
+    },
+    "C6": {
+     "fmt": "percent",
+     "dec": 1
+    },
+    "D4": {
+     "code": "#,##0.00 \"lei\";[Red]-#,##0.00 \"lei\""
+    },
+    "D7": {
+     "b": true,
+     "s": true,
+     "pos": "sup",
+     "font": "Georgia"
+    },
+    "E4": {
+     "chk": true
+    },
+    "E5": {
+     "chk": true
+    },
+    "E6": {
+     "chk": true
+    },
+    "G4": {
+     "spin": {
+      "min": 0,
+      "max": 10,
+      "step": 1
+     }
+    },
+    "H4": {
+     "opt": {
+      "items": [
+       "100",
+       "150",
+       "200"
+      ],
+      "combo": true
+     },
+     "unlock": true
+    },
+    "I4": {
+     "btn": {
+      "macro": "Rotunjește",
+      "label": "Rotunjește"
+     }
+    },
+    "B9": {
+     "ign": true,
+     "va": "top",
+     "ind": 2
+    },
+    "B10": {
+     "link": "https://exemplu.ro/cerc"
+    },
+    "B11": {
+     "rot": 45,
+     "sty": "Evidențiat"
+    },
+    "A7": {
+     "note": "Totalul pe trei luni.",
+     "cmt": [
+      {
+       "a": "Ana",
+       "t": "2026-12-20T10:00:00.000Z",
+       "x": "Verificăm luna martie?"
+      },
+      {
+       "a": "Dan",
+       "t": "2026-12-21T09:30:00.000Z",
+       "x": "Da, e bine."
+      }
+     ],
+     "cdone": true
+    }
+   },
+   "colW": {
+    "A": 120,
+    "F": 200
+   },
+   "rowH": {
+    "1": 40
+   },
+   "hideRows": [
+    12
+   ],
+   "hideCols": [
+    10
+   ],
+   "rowLvl": {
+    "4": 1,
+    "5": 1,
+    "6": 1
+   },
+   "merges": [
+    "A1:D1"
+   ],
+   "freeze": 3,
+   "freezeCol": 1,
+   "tab": "#63be7b",
+   "noZero": true,
+   "filter": {
+    "r": 2,
+    "c0": 0,
+    "c1": 4,
+    "hidden": {
+     "E": [
+      "FALS"
+     ]
+    },
+    "cond": {
+     "B": {
+      "op": "gt",
+      "v1": "1000"
+     }
+    }
+   },
+   "charts": [
+    {
+     "id": "g1",
+     "type": "col",
+     "range": "A3:C6",
+     "title": "Venituri și cheltuieli",
+     "xTitle": "Luna",
+     "yTitle": "Lei",
+     "legend": "t",
+     "labels": true,
+     "at": {
+      "r": 13,
+      "c": 0,
+      "dx": 4,
+      "dy": 4,
+      "w": 480,
+      "h": 280
+     }
+    }
+   ],
+   "pics": [
+    {
+     "id": "p1",
+     "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+     "r": 13,
+     "c": 7,
+     "dx": 0,
+     "dy": 0,
+     "w": 40,
+     "h": 40,
+     "alt": "Un punct verde (poză de probă)"
+    }
+   ],
+   "print": {
+    "area": "A1:F7",
+    "landscape": true,
+    "fit": true,
+    "head": true,
+    "headRows": 3,
+    "grid": true,
+    "paper": "A4",
+    "margin": "narrow",
+    "header": "[Foaie] · [Data]",
+    "footer": "Cercul de șah",
+    "numbers": true,
+    "breaks": [
+     20
+    ]
+   },
+   "lists": [
+    {
+     "range": "F4:F6",
+     "values": [
+      "bun",
+      "de verificat",
+      "greșit"
+     ],
+     "prompt": {
+      "title": "Notă",
+      "text": "Alege din listă."
+     },
+     "error": {
+      "style": "warning",
+      "text": "Doar valorile din listă."
+     }
+    },
+    {
+     "range": "B4:C6",
+     "values": [],
+     "rule": {
+      "type": "decimal",
+      "op": "between",
+      "a": 0,
+      "b": 100000
+     },
+     "error": {
+      "style": "stop",
+      "title": "Sumă greșită",
+      "text": "Între 0 și 100.000."
+     }
+    }
+   ],
+   "rules": [
+    {
+     "range": "D4:D6",
+     "op": "lt",
+     "v1": "0",
+     "look": "red"
+    },
+    {
+     "range": "B4:B6",
+     "op": "databar",
+     "v1": "",
+     "look": "green"
+    },
+    {
+     "range": "C4:C6",
+     "op": "formula",
+     "v1": "=$C4>1000",
+     "look": "bold"
+    }
+   ],
+   "sparks": [
+    {
+     "at": "F7",
+     "range": "B4:B6",
+     "kind": "line",
+     "color": "#c00000"
+    }
+   ],
+   "scenarios": [
+    {
+     "name": "Optimist",
+     "cells": {
+      "B4": "1500",
+      "B5": "1600"
+     },
+     "note": "Dacă vin sponsorii."
+    }
+   ],
+   "dataTables": [
+    {
+     "zone": "G6:H9",
+     "col": "G4"
+    }
+   ],
+   "solver": {
+    "obj": "I4",
+    "goal": "max",
+    "target": "",
+    "vars": "G4",
+    "cons": [
+     {
+      "l": "I4",
+      "op": "<=",
+      "r": "900"
+     },
+     {
+      "l": "G4",
+      "op": "int",
+      "r": ""
+     }
+    ],
+    "nonneg": true
+   },
+   "protect": true,
+   "protectPw": {
+    "alg": "SHA-512",
+    "hash": "jjYlOA8gZ/6OTAPzztWsI0f3W+1J/EIPOaiyHSjotmmsN43RchMqekut1Ojk5NZYkqz/tsWooXBZRp3u3bbR8A==",
+    "salt": "BwcHBwcHBwcHBwcHBwcHBw==",
+    "spin": 1000
+   }
+  },
+  {
+   "name": "Membri",
+   "cells": {
+    "A1": "Nume",
+    "B1": "Grupa",
+    "C1": "Cotizație",
+    "A2": "Ana",
+    "B2": "A",
+    "C2": "50",
+    "A3": "Dan",
+    "B3": "B",
+    "C3": "40",
+    "A4": "Elena",
+    "B4": "A",
+    "C4": "50",
+    "A5": "Total",
+    "C5": "=SUBTOTAL(109;C2:C4)"
+   },
+   "styles": {
+    "C2": {
+     "fmt": "lei"
+    },
+    "C3": {
+     "fmt": "lei"
+    },
+    "C4": {
+     "fmt": "lei"
+    }
+   },
+   "colW": {},
+   "tables": [
+    {
+     "name": "Membri",
+     "r0": 0,
+     "c0": 0,
+     "r1": 4,
+     "c1": 2,
+     "theme": "green",
+     "opts": {
+      "head": true,
+      "bandRows": true,
+      "bandCols": false,
+      "firstCol": false,
+      "lastCol": false,
+      "total": true,
+      "filter": true
+     }
+    }
+   ],
+   "noGrid": true,
+   "slicers": [
+    "B"
+   ]
+  },
+  {
+   "name": "Ascunsă",
+   "cells": {
+    "A1": "0,19"
+   },
+   "styles": {},
+   "colW": {},
+   "hidden": true
+  }
+ ],
+ "names": [
+  {
+   "name": "Cotă",
+   "ref": "Ascunsă!$A$1"
+  },
+  {
+   "name": "Venituri",
+   "ref": "Buget!$B$4:$B$6"
+  },
+  {
+   "name": "Local",
+   "ref": "0.5",
+   "sheet": "Membri"
+  }
+ ],
+ "iter": {
+  "max": 50,
+  "delta": 0.01
+ },
+ "cellStyles": [
+  {
+   "name": "Evidențiat",
+   "st": {
+    "b": true,
+    "bg": "#fff2cc",
+    "color": "#7f6000"
+   }
+  }
+ ],
+ "theme": {
+  "name": "Tema cercului",
+  "colors": [
+   "ffffff",
+   "000000",
+   "eeece1",
+   "1f497d",
+   "4f81bd",
+   "c0504d",
+   "9bbb59",
+   "8064a2",
+   "4bacc6",
+   "f79646",
+   "0000ff",
+   "800080"
+  ],
+  "fonts": {
+   "major": "Georgia",
+   "minor": "Verdana"
+  }
+ },
+ "changes": [
+  {
+   "t": 1766484000000,
+   "who": "Ana",
+   "sheet": "Buget",
+   "id": "B4",
+   "o": "1100",
+   "n": "1200"
+  }
+ ],
+ "rels": [
+  {
+   "from": "Membri",
+   "col": "Grupa",
+   "to": "Grupe",
+   "col2": "Grupa"
+  }
+ ],
+ "macros": [
+  {
+   "name": "Rotunjește",
+   "rel": false,
+   "from": "I4",
+   "steps": [
+    {
+     "cells": {
+      "I4": "=ROUND(G4*H4;-2)"
+     }
+    }
+   ]
+  }
+ ],
+ "updatedAt": "2026-12-23T18:00:00.000Z"
+}

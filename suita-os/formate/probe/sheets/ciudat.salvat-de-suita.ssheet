@@ -1,0 +1,64 @@
+{
+  "format": "suite-sheet",
+  "version": 1,
+  "title": "42",
+  "sheets": [
+    {
+      "name": "Toate ascunse",
+      "cells": {
+        "A1": "5",
+        "C1": "true",
+        "ZZZZ1": "patru litere",
+        "D1": "=SUMA(A1;1)"
+      },
+      "styles": {
+        "A1": {
+          "i": true,
+          "bg": "#FFEEDD"
+        }
+      },
+      "colW": {
+        "C": 150
+      },
+      "rowH": {
+        "3": 50
+      },
+      "freeze": 100,
+      "charts": [
+        {
+          "id": "g1",
+          "type": "col",
+          "range": "A1:B2",
+          "title": ""
+        }
+      ],
+      "merges": [
+        "A1:B2"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "Foaia 2",
+      "cells": {
+        "A1": "fără nume"
+      },
+      "styles": {},
+      "colW": {},
+      "hidden": true
+    },
+    {
+      "name": "Foaia 3",
+      "cells": {},
+      "styles": {},
+      "colW": {}
+    }
+  ],
+  "updatedAt": "2026-12-23T17:06:21.310Z",
+  "names": [
+    {
+      "name": "Bun",
+      "ref": "A1"
+    }
+  ],
+  "calc": "manual"
+}

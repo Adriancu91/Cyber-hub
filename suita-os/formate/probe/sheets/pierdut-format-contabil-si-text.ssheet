@@ -1,0 +1,29 @@
+{
+ "format": "suite-sheet",
+ "version": 1,
+ "title": "",
+ "sheets": [
+  {
+   "name": "Foaia 1",
+   "cells": {
+    "A1": "0",
+    "A2": "'00123",
+    "B1": "1250"
+   },
+   "styles": {
+    "A1": {
+     "fmt": "acct"
+    },
+    "A2": {
+     "fmt": "text"
+    },
+    "B1": {
+     "fmt": "acct",
+     "dec": 2
+    }
+   },
+   "colW": {}
+  }
+ ],
+ "updatedAt": "2026-12-23T18:00:00.000Z"
+}

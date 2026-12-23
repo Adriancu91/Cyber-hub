@@ -1,0 +1,752 @@
+{
+ "despre": "Rezultatele asteptate pentru formule.ssheet, calculate de motorul suitei (commit 56cb20f). text = ce arata celula; value = numarul; err = eroarea; varsat = celula goala in fisier, umpluta de rezultatul unei formule de deasupra sau din stanga; spill = cat ocupa rezultatul.",
+ "rezultate": {
+  "Calcule!C3": {
+   "text": "4",
+   "value": 4
+  },
+  "Calcule!C4": {
+   "text": "64",
+   "value": 64
+  },
+  "Calcule!C5": {
+   "text": "33"
+  },
+  "Calcule!C6": {
+   "text": "0,5",
+   "value": 0.5
+  },
+  "Calcule!C7": {
+   "text": "ADEVĂRAT"
+  },
+  "Calcule!C8": {
+   "text": "ADEVĂRAT"
+  },
+  "Calcule!C9": {
+   "text": "ADEVĂRAT"
+  },
+  "Calcule!C10": {
+   "text": "#DIV/0!",
+   "err": "#DIV/0!"
+  },
+  "Calcule!C11": {
+   "text": "3",
+   "value": 3
+  },
+  "Calcule!C12": {
+   "text": "3",
+   "value": 3
+  },
+  "Calcule!C13": {
+   "text": "0,3333333333",
+   "value": 0.3333333333333333
+  },
+  "Calcule!C14": {
+   "text": "0,3",
+   "value": 0.30000000000000004
+  },
+  "Calcule!C16": {
+   "text": "1",
+   "value": 1
+  },
+  "Calcule!C17": {
+   "text": "x"
+  },
+  "Calcule!C18": {
+   "text": "124",
+   "value": 124
+  },
+  "Calcule!C19": {
+   "text": "#VALUE!",
+   "err": "#VALUE!"
+  },
+  "Calcule!C20": {
+   "text": "2",
+   "value": 2
+  },
+  "Calcule!C21": {
+   "text": "#N/A",
+   "err": "#N/A"
+  },
+  "Calcule!C22": {
+   "text": "350",
+   "value": 350
+  },
+  "Calcule!C23": {
+   "text": "#VALUE!",
+   "err": "#VALUE!"
+  },
+  "Calcule!C24": {
+   "text": "3",
+   "value": 3
+  },
+  "Calcule!C25": {
+   "text": "46379",
+   "value": 46379
+  },
+  "Calcule!C27": {
+   "text": "100",
+   "value": 100
+  },
+  "Calcule!C28": {
+   "text": "7",
+   "value": 7
+  },
+  "Calcule!C29": {
+   "text": "#REF!",
+   "err": "#REF!"
+  },
+  "Calcule!C30": {
+   "text": "900",
+   "value": 900
+  },
+  "Calcule!C31": {
+   "text": "7",
+   "value": 7
+  },
+  "Calcule!C32": {
+   "text": "19",
+   "value": 19
+  },
+  "Calcule!C33": {
+   "text": "900",
+   "value": 900
+  },
+  "Calcule!C34": {
+   "text": "#NAME?",
+   "err": "#NAME?"
+  },
+  "Calcule!C35": {
+   "text": "#NAME?",
+   "err": "#NAME?"
+  },
+  "Calcule!C36": {
+   "text": "175",
+   "value": 175
+  },
+  "Calcule!C37": {
+   "text": "0",
+   "value": 0
+  },
+  "Calcule!C39": {
+   "text": "225",
+   "value": 225
+  },
+  "Calcule!C40": {
+   "text": "3",
+   "value": 3
+  },
+  "Calcule!C41": {
+   "text": "3",
+   "value": 3
+  },
+  "Calcule!C42": {
+   "text": "3",
+   "value": 3
+  },
+  "Calcule!C43": {
+   "text": "1",
+   "value": 1
+  },
+  "Calcule!C44": {
+   "text": "175",
+   "value": 175
+  },
+  "Calcule!C45": {
+   "text": "187,5",
+   "value": 187.5
+  },
+  "Calcule!C47": {
+   "text": "900",
+   "value": 900
+  },
+  "Calcule!C48": {
+   "text": "2,35",
+   "value": 2.35
+  },
+  "Calcule!C49": {
+   "text": "2,35",
+   "value": 2.35
+  },
+  "Calcule!C50": {
+   "text": "-2,34",
+   "value": -2.34
+  },
+  "Calcule!C51": {
+   "text": "-3",
+   "value": -3
+  },
+  "Calcule!C52": {
+   "text": "#N/A",
+   "err": "#N/A"
+  },
+  "Calcule!C53": {
+   "text": "-2",
+   "value": -2
+  },
+  "Calcule!C54": {
+   "text": "2",
+   "value": 2
+  },
+  "Calcule!C55": {
+   "text": "24",
+   "value": 24
+  },
+  "Calcule!C56": {
+   "text": "32",
+   "value": 32
+  },
+  "Calcule!C57": {
+   "text": "1024",
+   "value": 1024
+  },
+  "Calcule!C58": {
+   "text": "#NUM!",
+   "err": "#NUM!"
+  },
+  "Calcule!C59": {
+   "text": "10",
+   "value": 10
+  },
+  "Calcule!C60": {
+   "text": "5",
+   "value": 5
+  },
+  "Calcule!C61": {
+   "text": "5",
+   "value": 5
+  },
+  "Calcule!C62": {
+   "text": "6/12"
+  },
+  "Calcule!C63": {
+   "text": "120",
+   "value": 120
+  },
+  "Calcule!C64": {
+   "text": "10",
+   "value": 10
+  },
+  "Calcule!C65": {
+   "text": "MMXXVI 2026"
+  },
+  "Calcule!C66": {
+   "text": "3,141593",
+   "value": 3.141593
+  },
+  "Calcule!C67": {
+   "text": "1",
+   "value": 1
+  },
+  "Calcule!C68": {
+   "text": "2",
+   "value": 2
+  },
+  "Calcule!C69": {
+   "text": "3",
+   "value": 2.9999999999999996
+  },
+  "Calcule!C70": {
+   "text": "900",
+   "value": 900
+  },
+  "Calcule!C71": {
+   "text": "300",
+   "value": 300
+  },
+  "Calcule!C73": {
+   "text": "150",
+   "value": 150
+  },
+  "Calcule!C74": {
+   "text": "112,5",
+   "value": 112.5
+  },
+  "Calcule!C75": {
+   "text": "250",
+   "value": 250
+  },
+  "Calcule!C76": {
+   "text": "6",
+   "value": 6
+  },
+  "Calcule!C77": {
+   "text": "21",
+   "value": 21
+  },
+  "Calcule!C78": {
+   "text": "7",
+   "value": 7
+  },
+  "Calcule!C79": {
+   "text": "250",
+   "value": 250
+  },
+  "Calcule!C80": {
+   "text": "75",
+   "value": 75
+  },
+  "Calcule!C81": {
+   "text": "2",
+   "value": 2
+  },
+  "Calcule!C82": {
+   "text": "101,2423",
+   "value": 101.2423
+  },
+  "Calcule!C83": {
+   "text": "92,4211",
+   "value": 92.4211
+  },
+  "Calcule!C84": {
+   "text": "10250",
+   "value": 10250
+  },
+  "Calcule!C85": {
+   "text": "81,25",
+   "value": 81.25
+  },
+  "Calcule!C86": {
+   "text": "218,75",
+   "value": 218.75
+  },
+  "Calcule!C87": {
+   "text": "2",
+   "value": 2
+  },
+  "Calcule!C88": {
+   "text": "0,9944",
+   "value": 0.9944
+  },
+  "Calcule!C89": {
+   "text": "0,841345",
+   "value": 0.841345
+  },
+  "Calcule!C90": {
+   "text": "100",
+   "value": 100
+  },
+  "Calcule!C92": {
+   "text": "6",
+   "value": 6
+  },
+  "Calcule!C93": {
+   "text": "ȘTEFAN"
+  },
+  "Calcule!C94": {
+   "text": "ștefan"
+  },
+  "Calcule!C95": {
+   "text": "Ștefan Cel Mare"
+  },
+  "Calcule!C96": {
+   "text": "mere și pere"
+  },
+  "Calcule!C97": {
+   "text": "abefcd"
+  },
+  "Calcule!C98": {
+   "text": "6",
+   "value": 6
+  },
+  "Calcule!C99": {
+   "text": "1",
+   "value": 1
+  },
+  "Calcule!C100": {
+   "text": "a+b+c"
+  },
+  "Calcule!C101": {
+   "text": "aXef"
+  },
+  "Calcule!C102": {
+   "text": "ababab"
+  },
+  "Calcule!C103": {
+   "text": "1.234,50"
+  },
+  "Calcule!C104": {
+   "text": "23.12.2026"
+  },
+  "Calcule!C105": {
+   "text": "13,5",
+   "value": 13.5
+  },
+  "Calcule!C106": {
+   "text": "abc"
+  },
+  "Calcule!C107": {
+   "text": "a, b"
+  },
+  "Calcule!C108": {
+   "text": "FALS"
+  },
+  "Calcule!C109": {
+   "text": "A97"
+  },
+  "Calcule!C110": {
+   "text": "nume|site.ro"
+  },
+  "Calcule!C111": {
+   "text": "ADEVĂRAT"
+  },
+  "Calcule!C112": {
+   "text": "1234,5",
+   "value": 1234.5
+  },
+  "Calcule!C113": {
+   "text": "1.234,6"
+  },
+  "Calcule!C115": {
+   "text": "46379",
+   "value": 46379
+  },
+  "Calcule!C116": {
+   "text": "2",
+   "value": 2
+  },
+  "Calcule!C117": {
+   "text": "2026-12-23"
+  },
+  "Calcule!C118": {
+   "text": "4",
+   "value": 4
+  },
+  "Calcule!C119": {
+   "text": "3",
+   "value": 3
+  },
+  "Calcule!C120": {
+   "text": "46441",
+   "value": 46441
+  },
+  "Calcule!C121": {
+   "text": "46387",
+   "value": 46387
+  },
+  "Calcule!C122": {
+   "text": "11",
+   "value": 11
+  },
+  "Calcule!C123": {
+   "text": "356",
+   "value": 356
+  },
+  "Calcule!C124": {
+   "text": "22",
+   "value": 22
+  },
+  "Calcule!C125": {
+   "text": "46386",
+   "value": 46386
+  },
+  "Calcule!C126": {
+   "text": "0,5",
+   "value": 0.5
+  },
+  "Calcule!C127": {
+   "text": "18:0"
+  },
+  "Calcule!C128": {
+   "text": "46379",
+   "value": 46379
+  },
+  "Calcule!C129": {
+   "text": "52",
+   "value": 52
+  },
+  "Calcule!C130": {
+   "text": "1",
+   "value": 1
+  },
+  "Calcule!C131": {
+   "text": "46117",
+   "value": 46117
+  },
+  "Calcule!C133": {
+   "text": "da"
+  },
+  "Calcule!C134": {
+   "text": "FALS"
+  },
+  "Calcule!C135": {
+   "text": "ADEVĂRATFALSADEVĂRAT"
+  },
+  "Calcule!C136": {
+   "text": "eroare"
+  },
+  "Calcule!C137": {
+   "text": "lipsă"
+  },
+  "Calcule!C138": {
+   "text": "b"
+  },
+  "Calcule!C139": {
+   "text": "doi"
+  },
+  "Calcule!C140": {
+   "text": "FALS"
+  },
+  "Calcule!C141": {
+   "text": "17",
+   "value": 17
+  },
+  "Calcule!C142": {
+   "text": "#EROARE!",
+   "err": "#EROARE!"
+  },
+  "Calcule!C143": {
+   "text": "42",
+   "value": 42
+  },
+  "Calcule!C145": {
+   "text": "300",
+   "value": 300
+  },
+  "Calcule!C146": {
+   "text": "#N/A",
+   "err": "#N/A"
+  },
+  "Calcule!C147": {
+   "text": "mediu"
+  },
+  "Calcule!C148": {
+   "text": "100",
+   "value": 100
+  },
+  "Calcule!C149": {
+   "text": "nu e"
+  },
+  "Calcule!C150": {
+   "text": "5",
+   "value": 5
+  },
+  "Calcule!C151": {
+   "text": "Dan"
+  },
+  "Calcule!C152": {
+   "text": "125",
+   "value": 125
+  },
+  "Calcule!C153": {
+   "text": "b"
+  },
+  "Calcule!C154": {
+   "text": "325",
+   "value": 325
+  },
+  "Calcule!C155": {
+   "text": "300",
+   "value": 300
+  },
+  "Calcule!C156": {
+   "text": "$B$3"
+  },
+  "Calcule!C157": {
+   "text": "5,3"
+  },
+  "Calcule!C158": {
+   "text": "18",
+   "value": 18
+  },
+  "Calcule!C159": {
+   "text": "b"
+  },
+  "Calcule!C161": {
+   "text": "300",
+   "value": 300
+  },
+  "Calcule!C162": {
+   "text": "3",
+   "value": 3
+  },
+  "Calcule!C163": {
+   "text": "225",
+   "value": 225
+  },
+  "Calcule!C164": {
+   "text": "#CALC!",
+   "err": "#CALC!"
+  },
+  "Calcule!C165": {
+   "text": "10",
+   "value": 10
+  },
+  "Calcule!C166": {
+   "text": "Sumă"
+  },
+  "Calcule!C167": {
+   "text": "b"
+  },
+  "Calcule!C168": {
+   "text": "10",
+   "value": 10
+  },
+  "Calcule!C169": {
+   "text": "14",
+   "value": 14
+  },
+  "Calcule!C170": {
+   "text": "10",
+   "value": 10
+  },
+  "Calcule!C172": {
+   "text": "85,61",
+   "value": 85.61
+  },
+  "Calcule!C173": {
+   "text": "1257,79",
+   "value": 1257.79
+  },
+  "Calcule!C174": {
+   "text": "772,17",
+   "value": 772.17
+  },
+  "Calcule!C175": {
+   "text": "248,69",
+   "value": 248.69
+  },
+  "Calcule!C176": {
+   "text": "0,088963",
+   "value": 0.088963
+  },
+  "Calcule!C177": {
+   "text": "0,029229",
+   "value": 0.029229
+  },
+  "Calcule!C178": {
+   "text": "10,5886",
+   "value": 10.5886
+  },
+  "Calcule!C179": {
+   "text": "1800",
+   "value": 1800
+  },
+  "Calcule!C180": {
+   "text": "4000",
+   "value": 4000
+  },
+  "Calcule!C181": {
+   "text": "0,126825",
+   "value": 0.126825
+  },
+  "Calcule!C183": {
+   "text": "1010 10"
+  },
+  "Calcule!C184": {
+   "text": "FF"
+  },
+  "Calcule!C185": {
+   "text": "1000",
+   "value": 1000
+  },
+  "Calcule!C186": {
+   "text": "4+i"
+  },
+  "Calcule!C187": {
+   "text": "8",
+   "value": 8
+  },
+  "Calcule!C188": {
+   "text": "ADEVĂRATFALSADEVĂRAT"
+  },
+  "Calcule!C189": {
+   "text": "ADEVĂRAT"
+  },
+  "Calcule!C190": {
+   "text": "2",
+   "value": 2
+  },
+  "Calcule!C191": {
+   "text": "2",
+   "value": 2
+  },
+  "Calcule!C192": {
+   "text": "1",
+   "value": 1
+  },
+  "Calcule!C193": {
+   "text": "2/4"
+  },
+  "Calcule!C195": {
+   "text": "FALS"
+  },
+  "Calcule!C196": {
+   "text": "ADEVĂRAT"
+  },
+  "Calcule!C197": {
+   "text": "o mie două sute treizeci și patru de lei și cincizeci de bani"
+  },
+  "Calcule!C198": {
+   "text": "douăzeci și unu"
+  },
+  "Calcule!C200": {
+   "text": "#CIRC!",
+   "err": "#CIRC!"
+  },
+  "Vărsare!A1": {
+   "text": "50",
+   "value": 50,
+   "spill": {
+    "rows": 6,
+    "cols": 1
+   }
+  },
+  "Vărsare!C1": {
+   "text": "100",
+   "value": 100
+  },
+  "Vărsare!C2": {
+   "text": "900",
+   "value": 900
+  },
+  "Vărsare!E1": {
+   "text": "#SPILL!",
+   "err": "#SPILL!"
+  },
+  "Vărsare!G1": {
+   "text": "Nume",
+   "spill": {
+    "rows": 4,
+    "cols": 1
+   }
+  },
+  "Vărsare!A2": {
+   "varsat": true,
+   "text": "75",
+   "value": 75
+  },
+  "Vărsare!A3": {
+   "varsat": true,
+   "text": "100",
+   "value": 100
+  },
+  "Vărsare!A4": {
+   "varsat": true,
+   "text": "125",
+   "value": 125
+  },
+  "Vărsare!A5": {
+   "varsat": true,
+   "text": "250",
+   "value": 250
+  },
+  "Vărsare!A6": {
+   "varsat": true,
+   "text": "300",
+   "value": 300
+  },
+  "Vărsare!G2": {
+   "varsat": true,
+   "text": "Zonă"
+  },
+  "Vărsare!G3": {
+   "varsat": true,
+   "text": "Sumă"
+  },
+  "Vărsare!G4": {
+   "varsat": true,
+   "text": "Data"
+  }
+ }
+}

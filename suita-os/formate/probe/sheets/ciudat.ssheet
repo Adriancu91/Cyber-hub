@@ -1,0 +1,92 @@
+{
+ "format": "suite-sheet",
+ "version": 7,
+ "title": 42,
+ "câmpNou": {
+  "a": 1
+ },
+ "sheets": [
+  {
+   "name": "Toate ascunse",
+   "hidden": true,
+   "cells": {
+    "A1": 5,
+    "a2": "litere mici",
+    "A0": "rândul zero",
+    "B1": "",
+    "B2": null,
+    "C1": true,
+    "ZZZZ1": "patru litere",
+    "D1": "=SUMA(A1;1)"
+   },
+   "styles": {
+    "A1": {
+     "b": "da",
+     "i": true,
+     "sz": 200,
+     "color": "rosu",
+     "bg": "#FFEEDD",
+     "fmt": "acct"
+    },
+    "B1": {
+     "fmt": "text",
+     "dec": 20
+    },
+    "C1": {
+     "necunoscut": 1
+    }
+   },
+   "colW": {
+    "A": 5,
+    "B": 900,
+    "C": 150,
+    "c": 150
+   },
+   "rowH": {
+    "0": 30,
+    "2": 10,
+    "3": 50
+   },
+   "freeze": 500,
+   "freezeCol": -2,
+   "charts": [
+    {
+     "type": "necunoscut",
+     "range": "A1:B2"
+    },
+    {
+     "type": "pie",
+     "range": "A:B"
+    }
+   ],
+   "merges": [
+    "A1:B2",
+    "B2:C3"
+   ],
+   "tab": "verde",
+   "protect": "da"
+  },
+  {
+   "cells": {
+    "A1": "fără nume"
+   },
+   "hidden": true
+  },
+  "nu e obiect"
+ ],
+ "names": [
+  {
+   "name": "Bun",
+   "ref": "A1"
+  },
+  {
+   "name": "",
+   "ref": "A1"
+  },
+  {
+   "name": "FărăRef"
+  }
+ ],
+ "calc": "manual",
+ "updatedAt": "nu e dată"
+}
