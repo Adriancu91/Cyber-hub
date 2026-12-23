@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 09:43 (sesiunea 482) · următorul pas: CI pe `1599999`; C-210 M-1: verdictul după proba scurtă a OS-ului (rândul centrului); C-209 / C-205 p. 3: la limita lui Kronos + „da”; C-206 p. 5: verdictul P1–P3 după legarea în OS
+ocupat · început 2026-12-23 09:42 · sarcina: C-210 G-1 — mărirea 12 → 16 × 768 care păstrează notele (SIMULARE, oprit implicit) · estimat gata: 11:30
