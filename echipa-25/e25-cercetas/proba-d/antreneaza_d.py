@@ -113,6 +113,42 @@ for pas in range(pasi_faza1):
         print(json.dumps(istoric[-1]), flush=True)
         suma, n_s = 0.0, 0
 
+@torch.no_grad()
+def memorie(oameni):
+    """Paza: a ținut minte biografiile? Pe biografia văzută la pregătire (prima, la (b)), textul până la valoare
+    → valoarea, aleasă lacom. Nu e extragere: e doar „a stocat faptul”. Se sare valoarea din prima propoziție
+    când stă înaintea numelui (n-are de unde ști al cui e)."""
+    model.eval()
+    grupe, bune, tot = {}, 0, 0
+    for i in oameni:
+        bio = lume["bio1"][i] if a.brat in "ac" else lume["bio5"][i][0]
+        om = lume["oameni"][i]
+        for t in ("data", "oras", "univ", "spec", "firma", "oras_f"):
+            v = " " + om[t]
+            k = bio.find(v + ".") if bio.find(v + ".") >= 0 else bio.find(v + ",")
+            if k < 0 or (om["nume"] not in bio[:k]):
+                continue
+            ids = cod.codeaza(bio[:k])[-FER:]
+            grupe.setdefault(len(ids), []).append((ids, v))
+    for L, el in grupe.items():
+        x = torch.tensor([ids for ids, _ in el])
+        out = [[] for _ in el]
+        for _ in range(12):
+            nxt = model(x[:, -FER:])[:, -1].argmax(-1)
+            for j, tk in enumerate(nxt.tolist()):
+                out[j].append(tk)
+            x = torch.cat([x, nxt[:, None]], 1)
+        for j, (_, v) in enumerate(el):
+            s = cod.decodeaza(out[j])
+            ok = s.startswith(v) and (len(s) == len(v) or not s[len(v)].isalnum())
+            bune += ok; tot += 1
+    model.train()
+    return {"exact": round(bune / tot, 4), "n": tot}
+
+
+memorie_dupa_pregatire = memorie(prb[:500])
+print(json.dumps({"memorie_proba_dupa_pregatire": memorie_dupa_pregatire}), flush=True)
+
 if a.brat in "ab":
     opt = optimizator(model, a.lr_qa)
     gq = flux_qa()
@@ -175,7 +211,7 @@ def nota(oameni):
 rez = {"brat": a.brat, "samanta": a.samanta, "pasi_pre": a.pasi_pre, "pasi_qa": a.pasi_qa, "lot": a.lot,
        "fereastra": FER, "vocab": V, "lr": a.lr, "lr_qa": a.lr_qa, "treceri_pregatire": treceri,
        "intrari_pregatire": len(bios) + (len(qa_inv) if a.brat == "c" else 0),
-       "nota_proba": nota(prb), "nota_invatare": nota(inv), "istoric": istoric,
+       "memorie_dupa_pregatire": memorie_dupa_pregatire, "nota_proba": nota(prb), "nota_invatare": nota(inv), "istoric": istoric,
        "sec_total": round(time.time() - t0, 1), "fire": a.fire, "SIMULARE": "procesor, model 4 x 256"}
 print(json.dumps({k: rez[k] for k in ("brat", "samanta", "nota_proba", "nota_invatare", "sec_total")}), flush=True)
 os.makedirs(os.path.dirname(os.path.abspath(a.iesire)), exist_ok=True)
