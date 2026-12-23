@@ -4,6 +4,7 @@ Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârfu
 
 | Când | Ramura | Commit | Rezultat | Ce a picat | Durata |
 |---|---|---|---|---|---|
+| 23.12 20:15 | `main` | `6a08c8b` | **roșu** (10 trecute) | TRECE kronos-gpu-antrenare-513-buget (s2) | 0 h 39 min |
 | 23.12 17:09 | `main` | `eea0836` | **verde** (448 scenarii) | — | 3 h 5 min |
 | 23.12 18:03 | `main` [candidat] | `d662d34` | **candidat bun** `cand-801j` (11 scenarii) | — | 22 min |
 | 23.12 14:09 | `main` | `8dfbe6e` | **verde** (447 scenarii) | — | 3 h 0 min |

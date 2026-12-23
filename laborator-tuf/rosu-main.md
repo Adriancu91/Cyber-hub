@@ -4,6 +4,10 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-23 20:54 · `6a08c8b` · picat:  TRECE kronos-gpu-antrenare-513-buget (s2) 
+- `kronos-gpu-antrenare-513-buget`:
+
+
 ## 2026-12-23 14:08 · `aa7d5bf` · picat:  auto-urgenta  
 - `auto-urgenta`:
   - - MOTIV: QEMU a iesit cum trebuia dupa 9s; texte gasite 8 din 9; ultimul rand: '[   7.360] INFO  reboot: incerc ACPI RESET_REG (io 0xcf9 <- 0x0f)'; liniste pe serial 0s; QEMU a avut 4s de procesor; incarcarea 7.7 pe 16 nuclee
