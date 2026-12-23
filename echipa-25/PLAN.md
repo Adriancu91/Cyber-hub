@@ -1,0 +1,29 @@
+# Echipa 25 — planul (scris de centru, 2026-12-23 16:50)
+
+**Cererea lui Adrian (23 dec 16:44):** „mai fă sesiuni noi […] care fac unelte, studii pe net, studii și reparații la noi, implementări noi […] pentru lucruri care le finalizăm până pe 25 dec, ca apoi să le închidem […]. Fă un plan ordonat și fii focusat să nu greșești.”
+**De ce acum:** planul are loc mult până la resetarea gratuită (expiră 25 dec 09:59). **Ce nu se schimbă:** placa face tot o singură antrenare pe noapte; echipa lucrează doar în cloud și predă piese gata de legat, cu probe.
+
+| # | Sesiunea | Felul | Ce predă până pe 25 dec 09:00 | Cine preia |
+|---|---|---|---|---|
+| 1 | `e25-pachete` | unealtă | pachetul de antrenare făcut fără Python / Windows, identic la octet | OS + Kronos |
+| 2 | `e25-note` | unealtă | regulile și logica notelor de conversație (EC-1), potrivire 100 % cu unealta de azi | OS + Kronos |
+| 3 | `e25-cercetas` | studii pe net | 8 teme, cel mult 3 idei pe temă, clasamentul primelor 5 | centrul |
+| 4 | `e25-revizie-os` | studiu și reparații | 6 zone de risc din OS, primele 10 constatări | sesiunea OS |
+| 5 | `e25-revizie-motor` | studiu și reparații | harta pasului, primele 5 locuri de viteză, zonele de risc | Cyber-GPU |
+| 6 | `e25-revizie-hub` | studiu și reparații | schimbările propuse în hub, gata de aplicat | centrul |
+| 7 | `e25-sim-a` | implementare / simulare | SIM-1 harta greutății · SIM-2 mărit din mers la timp egal | centrul → Kronos |
+| 8 | `e25-sim-b` | implementare / simulare | SIM-3 cititul listei · SIM-4 ieșirea ieftină | centrul → Kronos |
+
+**Liniile vechi, mai des până pe 25 dimineața:** Navigator, Cyber-GPU și Examene din oră în oră; Suita → OS la 2 ore; OS din oră în oră (neschimbat).
+**Regulile echipei:** `echipa-25/REGULI.md`; simulările: `echipa-25/SIMULARI-COMUN.md`. Toate pe Opus (regula lui Adrian din 22 dec), fără notificări pe telefon; pornesc doar pe 23–25 decembrie.
+
+## Cum dirijează centrul
+1. La fiecare tură: `centru/unelte/control` (vede stările, blocajele „Aștept centrul:” și sesiunile căzute). Răspunsurile se scriu ca **notă la sfârșitul `SARCINA.md`** a sesiunii.
+2. Verificări mari: 24 dec dimineața și seara (ce e predat, ce bate pasul pe loc → se oprește), **25 dec 09:00 închiderea**.
+3. La închidere: sesiunile echipei oprite; orarul vechi pus la loc; fiecare predare citită și trecută la cine o preia (comandă nouă sau notă); un raport scurt pentru Adrian: ce a ieșit, ce intră în plan, ce se aruncă.
+4. Nimic din echipă nu ajunge pe placă sau în depozitele proiectelor fără drumul obișnuit (sesiunea proiectului, bancul TUF, „da”-ul lui Adrian unde se cere).
+
+## Riscuri ținute sub control
+- Sesiunile noi moștenesc legăturile centrului (puntea, Dispecerul): regula le interzice; bariera adevărată e în setările fiecărei sarcini (le poate scoate doar Adrian).
+- Hub public: fără secrete și fără constatări de siguranță; acestea rămân la centru.
+- Prea multe predări deodată pentru sesiunea OS: se ordonează la închidere, nu se varsă toate în coada ei.
