@@ -21,5 +21,9 @@
   "marime": 4096,
   "din_octeti": 3001856,
   "contopiri": 3840
+ },
+ "extra": {
+  "articole": 30000,
+  "folosit": "doar perechi de antrenare SIM-3 (primii 1.500 de caractere)"
  }
 }

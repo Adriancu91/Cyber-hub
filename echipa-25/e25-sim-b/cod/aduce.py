@@ -73,6 +73,14 @@ man = {"sursa": URL,
 with open(os.path.join(DOSAR, "rest.jsonl"), "w") as f:
     for ti, tx in rest:
         f.write(json.dumps({"titlu": ti, "text": tx}, ensure_ascii=False) + "\n")
+# încă 30.000 de articole (doar începutul), numai pentru perechile de antrenare din SIM-3;
+# nu se suprapun cu proba, cu „rest” sau cu textul de antrenare
+k0 = len(antr) + len(proba) + 4000
+extra = [art[i] for i in idx[k0:k0 + 30000]]
+with open(os.path.join(DOSAR, "extra.jsonl"), "w") as f:
+    for ti, tx in extra:
+        f.write(json.dumps({"titlu": ti, "text": tx[:1500]}, ensure_ascii=False) + "\n")
+man["extra"] = {"articole": len(extra), "folosit": "doar perechi de antrenare SIM-3 (primii 1.500 de caractere)"}
 with open(os.path.join(DOSAR, "contopiri.json"), "w") as f:
     json.dump(contopiri, f)
 print(json.dumps(man, ensure_ascii=False, indent=1))
