@@ -502,3 +502,32 @@ Nu sunt erori sau avertismente, doar note obisnuite de functionare.
 
 **Abateri:** nicio eroare si niciun avertisment.
 
+2026-12-23 23:32 tura 51
+**Acum:** lista automata ruleaza pasul 3 din 6, un test pe placa video planificat la 170000 de pasi (lot 6, salvare la fiecare 4000). Calculatorul e pornit de aproximativ 1 ora si 48 de minute.
+
+**Cifre:** jurnalul arata doar scrieri in registrele placii video, repetate in bucla. Nu apar pasul curent, viteza, pierderile sau temperatura.
+
+**Memorie:** 5,2 GiB folositi, aproximativ 122 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Nu exista lucrari in coada din /usb/lucrari.
+
+2026-12-23 23:42 tura 56
+**Ce ruleaza:** lista automata e la testul 3 din 6 (`test-placa`, plan de 170000 de pasi, lot 6, punct de control la 4000). Jurnalul nu arata inca pasul curent, viteza sau pierderile. Calculatorul e pornit de aproximativ 1 h 59 min.
+
+**Placa video:** are 64,9 °C, merge la turatie maxima (P0) si nu incetineste din cauza caldurii. Nucleul e ocupat 99% la 1950 MHz, iar memoria 63% la 9501 MHz. Consuma 258,8 W din limita de 290 W.
+
+**Memorie si retea:** sunt folosiți circa 5,2 GiB si mai sunt liberi aproximativ 122,5 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente, doar mesaje obisnuite de lucru ale placii. Testul 3/6 e inca in curs.
+
+2026-12-23 23:53 tura 61
+**Ce ruleaza:** lista automata e la testul 3 din 6 (test pe placa video, planificat la 170.000 de pasi). Calculatorul e pornit de aproximativ 2 ore si 9 minute.
+
+**Cifre:** jurnalul nou nu arata inca pasi, viteza sau pierderi pentru acest test.
+
+**Placa video:** 65 °C, lucreaza aproape la maximum (nucleu 99%, memorie 63%), la ceas complet (1950 MHz). Consuma 259 W din limita de 290 W, fara incetinire din cauza caldurii.
+
+**Memoria calculatorului:** folositi aproximativ 5,2 GB, liberi aproximativ 122 GB. Reteaua e conectata (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Testul 3/6 nu s-a terminat inca.
+
