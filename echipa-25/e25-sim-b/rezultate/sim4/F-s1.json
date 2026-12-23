@@ -1,0 +1,96 @@
+{
+ "proba": "SIM-4",
+ "brat": "F",
+ "samanta": 1,
+ "pasi": 1500,
+ "lot": 16,
+ "fereastra": 128,
+ "model": "4x256, vocab 4096, cap legat",
+ "lr": 0.001,
+ "bpo_proba_iesire_intreaga": 2.1922,
+ "randuri_iesire_pe_pozitie": 4096,
+ "fractie_randuri": 1.0,
+ "sec_antrenare": 671.0,
+ "sec_tabel": 0.0,
+ "istoric": [
+  {
+   "pas": 100,
+   "pierdere_antr": 6.4909,
+   "sec": 38.6
+  },
+  {
+   "pas": 200,
+   "pierdere_antr": 6.1605,
+   "sec": 82.2
+  },
+  {
+   "pas": 300,
+   "pierdere_antr": 5.6773,
+   "sec": 141.9
+  },
+  {
+   "pas": 400,
+   "pierdere_antr": 5.534,
+   "sec": 224.3
+  },
+  {
+   "pas": 500,
+   "pierdere_antr": 5.0442,
+   "sec": 264.2
+  },
+  {
+   "pas": 600,
+   "pierdere_antr": 5.0504,
+   "sec": 297.7
+  },
+  {
+   "pas": 700,
+   "pierdere_antr": 5.1533,
+   "sec": 340.1
+  },
+  {
+   "pas": 750,
+   "bpo_proba": 2.3713
+  },
+  {
+   "pas": 800,
+   "pierdere_antr": 5.0466,
+   "sec": 388.5
+  },
+  {
+   "pas": 900,
+   "pierdere_antr": 4.7959,
+   "sec": 430.8
+  },
+  {
+   "pas": 1000,
+   "pierdere_antr": 4.79,
+   "sec": 467.8
+  },
+  {
+   "pas": 1100,
+   "pierdere_antr": 4.8522,
+   "sec": 507.3
+  },
+  {
+   "pas": 1200,
+   "pierdere_antr": 4.7473,
+   "sec": 552.2
+  },
+  {
+   "pas": 1300,
+   "pierdere_antr": 4.7675,
+   "sec": 588.4
+  },
+  {
+   "pas": 1400,
+   "pierdere_antr": 4.6233,
+   "sec": 628.4
+  },
+  {
+   "pas": 1500,
+   "pierdere_antr": 4.5189,
+   "sec": 671.0
+  }
+ ]
+}
