@@ -1,0 +1,1 @@
+- 2026-12-23 17:53: revizia motorului, toți 4 pașii (harta pasului, corectitudine, viteză, memorie), doar citire. Găsit K1 (sigur): la adunarea pe 4 tăierea normei e la 0,5 în loc de 1,0. PREDARE → cyber-gpu; GATA.
