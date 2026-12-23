@@ -1,0 +1,24 @@
+{
+ "B": {
+  "articole": 6456,
+  "octeti": 24415812,
+  "simboluri": 8026835,
+  "fata_de_A": 3.051,
+  "pozitii_in_amestec": [
+   2203,
+   8659
+  ]
+ },
+ "reglaj": {
+  "articole": 77,
+  "octeti": 301895,
+  "simboluri": 98148,
+  "pozitii_in_amestec": [
+   8659,
+   8736
+  ]
+ },
+ "nota": "proba + A = pozițiile [0, 2203) din amestec; B și reglajul urmează, fără suprapunere",
+ "sursa": "același fișier ca date/MANIFEST.json (sha256 3caae45c…653a), CC BY-SA 4.0",
+ "program": "cod/aduce6.py"
+}
