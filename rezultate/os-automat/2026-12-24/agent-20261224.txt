@@ -56,3 +56,32 @@ Nu apar erori sau avertismente. Jurnalul nu arata inca pasii parcursi, viteza sa
 
 **Abateri:** fara erori sau avertismente, toate citirile placii au reusit. Singura nota repetata: comanda de pornire a lucrului pe placa este trimisa fara verificare ulterioara.
 
+2026-12-24 01:10 tura 96
+**Ce ruleaza:** lista automata, pasul 5 din 6: testul placii video (test-placa), planificat la 170.000 de pasi. In jurnal nu apar inca numarul pasului curent, viteza sau pierderile. Nu e nicio alta lucrare in /usb/lucrari.
+
+**Placa video:** 67,5 °C, ruleaza la incarcare maxima (nucleu 100%, ceas 1935 MHz, memorie 9501 MHz). Consuma 280 W din limita de 290 W, deci incetineste usor din cauza limitei de putere, nu din cauza temperaturii.
+
+**Calculatorul:** pornit de aproximativ 3 ore si 26 de minute. Memorie folosita aproximativ 7,2 GiB, libera aproximativ 120 GiB. Reteaua e conectata (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Notele repetate din jurnal sunt doar informative.
+
+2026-12-24 01:21 tura 101
+**Acum ruleaza:** lista automata, pasul 5 din 6 (test-placa, tinta 170000 de pasi, lot 6). Calculatorul e pornit de aproximativ 3 ore si 37 de minute. Nu exista lucrari separate in coada.
+
+**Pasi, viteza, pierderi:** randurile noi nu arata cati pasi s-au facut, viteza sau pierderile. Contin doar scrieri catre placa video.
+
+**Placa video:** 67 °C, incarcare 100%, ceasul nucleului 1920 MHz, ceasul memoriei 9501 MHz, stare P0. Consuma 279 W, aproape de limita de 290 W. Apare un cod de incetinire 0x4, care nu e termic. Toate sectiunile s-au citit fara blocaje.
+
+**Memoria:** 7,2 GiB folositi si aproximativ 120 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Apar doar note informative repetate: „sonerie fara recitire” si „C-55 fereastra cu Adrian (P6-42)”.
+
+2026-12-24 01:32 tura 106
+**Acum ruleaza** lista automata, pasul 5 din 6: un test pe placa video care isi propune **170.000 de pasi**. Raportul se scrie in /usb/auto/raport-20261223-2144.txt. Nu exista alte lucrari in asteptare.
+
+**Cifre:** calculatorul e pornit de aproximativ 3 ore si 48 de minute. Memoria folosita e de circa 7,2 GiB, iar cea libera de circa 120 GiB. Reteaua merge (100 Mb/s).
+
+**Lipsesc din randurile noi:** pasul la care a ajuns testul, viteza, pierderile si temperatura.
+
+**Jurnalul:** contine doar mesaje obisnuite de la placa video, care se repeta (scrieri in registre, „soneria” canalului de lucru). Apare des si nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”. Nu sunt erori si nici avertismente.
+
