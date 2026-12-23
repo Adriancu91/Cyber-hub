@@ -315,3 +315,30 @@ BLAKE2b (`blake2b`, RFC 7693).
 - **Proba de aur** (`tests/tinystories.rs`, `tests/aur/proba_aur_5.py`): 3 cazuri pe **texte de umplutură** în formatul
   TinyStories (nu TinyStories, vezi Î13): identice la octet; pe Windows crate-ul scrie aceleași texte cu `\r\n`
   (nedovedit pe Windows: aici nu e Windows).
+
+## 19. Curățarea perechilor OPUS și a codului din The Stack (runda a patra, restul verigii 2; din cod și măsurat)
+- **Perechile** (`tatoeba_en_ro`, minim 3; `europarl_en_ro`, minim 15; `texte_perechi`): pentru fiecare arhivă `*.zip`
+  (în ordinea numelor), primul membru `*.en` și primul `*.ro`, citite rând cu rând ca octeți (tăiate după `\n`), până la
+  cel mai scurt (`zip`); fiecare rând `decode("utf-8", "replace")` + `strip()`; se păstrează doar dacă ambele sunt nevide și
+  `0,3 < len(en) / len(ro) < 3,3` (caractere, strict); textul e `EN: <en>\nRO: <ro>` și merge apoi pe drumul obișnuit
+  (`normalizeaza` cu sedile, stricat fără verificarea literelor, amprentă, validare 1 %). Crate: `curatare::perechi(en, ro)`
+  → texte pentru `Curatare::adauga`.
+- **Codul** (`cod_stack`, minim 200, limita 0,68 GB; `fisiere_cod` + `de_ce_nu_cod`): rândurile din
+  `cod_stack_smol/**/*.json` (JSON pe rând, fără `surse.json`, rândurile goale sărite), apoi din `cod_stack_dedup/**/*.parquet`
+  (coloanele `content`, `max_stars_repo_licenses`, `max_stars_repo_name`, `max_stars_repo_path`, `hexsha`). Fiecare rând se
+  numără la `citite`; conținutul care nu e text se sare fără motiv; apoi, în ordine, motivele: `fara_licenta_permisiva`
+  (nicio licență sau vreuna din afara celor 11), `marime_nepotrivita` (sub 200 sau peste 100.000 de octeți UTF-8),
+  `randuri_prea_lungi` (un rând peste 1.000 de caractere sau media peste 100 de octeți pe rând), `generat_automat`
+  (`GENERAT` cu `re.IGNORECASE` în primele 8 rânduri; în Python 3.12 „i” prinde și „İ”, „ı”), `prea_putine_litere`
+  (`isalnum()` sub 25 % din primele 5.000 de caractere). Cele bune: NFC, fără caractere de control și `<|endoftext|>`,
+  fără spațiile de la capăt de rând, cel mult un rând gol, `strip()` — **fără** înlocuirea sedilelor; apoi minim,
+  stricat, amprentă, validare 1 %, ca la celelalte. Pentru fiecare păstrat, un rând în
+  `date/ws/brut/cod_stack_atribuiri.jsonl`: `{"sursa", "depozit", "cale", "licente", "amprenta", "in"}`
+  (`json.dumps` fără `indent`, `ensure_ascii=False`).
+- `info.json` la cod: `citite` = toate fișierele văzute (nu doar cele bune), iar după `octeti_validare` vine
+  `aruncate_cod` (motivele în ordinea primei apariții). Crate: `curatare::curata_cod(sursa, &[FisierCod])` →
+  `antrenare`, `validare`, atribuirile și `Curatare` (pentru `info_json`). Citirea arhivelor zip, a JSON-ului pe rând și
+  a parquet-ului rămâne în afara crate-ului (crate-ul primește membrii `.en` / `.ro` și rândurile gata scoase).
+- Limită cunoscută: un `content` cu surogate singure (posibile în JSON prin `\ud800`) nu se poate da crate-ului ca text
+  Rust; unealta le-ar număra ca `?` la mărime. Nu apare în proba noastră; necunoscut dacă apare în The Stack.
+- **Proba de aur** (`tests/curatare_r4.rs`, `tests/aur/proba_aur_6.py`, pyarrow 25.0.1): identice la octet pe cele 3 surse.

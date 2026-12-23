@@ -184,6 +184,41 @@ pub fn scrie(v: &Json) -> String {
     scrie_cu_indent(v, 1)
 }
 
+/// `json.dumps(v, ensure_ascii=False)` (fără `indent`: separatorii `", "` și `": "`).
+pub fn scrie_pe_rand(v: &Json) -> String {
+    let mut out = String::new();
+    pe_rand(v, &mut out);
+    out
+}
+
+fn pe_rand(v: &Json, out: &mut String) {
+    match v {
+        Json::Lista(xs) => {
+            out.push('[');
+            for (i, x) in xs.iter().enumerate() {
+                if i > 0 {
+                    out.push_str(", ");
+                }
+                pe_rand(x, out);
+            }
+            out.push(']');
+        }
+        Json::Obiect(kv) => {
+            out.push('{');
+            for (i, (k, x)) in kv.iter().enumerate() {
+                if i > 0 {
+                    out.push_str(", ");
+                }
+                text(k, out);
+                out.push_str(": ");
+                pe_rand(x, out);
+            }
+            out.push('}');
+        }
+        _ => valoare(v, 0, 1, out),
+    }
+}
+
 /// `json.dumps(v, ensure_ascii=False, indent=pas)`, fără rând nou la sfârșit (pas ≥ 1).
 pub fn scrie_cu_indent(v: &Json, pas: usize) -> String {
     let mut out = String::new();

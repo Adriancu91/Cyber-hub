@@ -5,7 +5,7 @@
   citește `ferestre.bin` (KFE1 v1), scrie `FORMAT.md`, scrie și verifică `SHA256SUMS` (SHA-256 al nostru), codează textul în simboluri cu tokenizerul W2 (`tokenizer::Tokenizer`).
   Din pașii 6–8: scrie șirul pe bucăți (`bucati`), pachetul întreg cu `reteta.json` (`reteta::pachet_os`) și pachetul S219
   pe șirul unic W2 + conversație (`s219`), cu generatorul lui Python (`pyrandom`) și JSON-ul scris ca Python (`pyjson`).
-  Verificare: `cd pachet_kronos && cargo test` (49 de teste, unul doar cu `--include-ignored`; proba de aur în `tests/aur.rs` și `tests/pachet_intreg.rs`
+  Verificare: `cd pachet_kronos && cargo test` (53 de teste, unul doar cu `--include-ignored`; proba de aur în `tests/aur.rs` și `tests/pachet_intreg.rs`
   — text → pachet întreg —, tokenizerul în `tests/tokenizer.rs`, Python în `tests/python.rs`; testele citesc și
   `integrare/kronos/vectori/` din hub).
 - `proba/` — programele Python care au scos datele de aur din PyTorch 2.14.1+cpu și din unealta `unelte/pachet_os.py`:
@@ -21,7 +21,9 @@
   (`tests/aur/valori_numere.py`; cazul de 260 MB cu `cargo test --release --test numere -- --include-ignored`); veriga 5
   (amestecul W2, `scrie_amestecul`) → `pachet_kronos::amestec`, proba în `tests/amestec.rs` (`tests/aur/proba_aur_4.py`).
   Veriga 3 (pregătirea TinyStories, `module/date_tinystories.py`) → `pachet_kronos::tinystories`, proba în
-  `tests/tinystories.rs` (`tests/aur/proba_aur_5.py`, pe text de umplutură). Doar biblioteca standard a lui Python 3.12.
+  `tests/tinystories.rs` (`tests/aur/proba_aur_5.py`, pe text de umplutură). Restul verigii 2 (perechile OPUS, codul din The
+  Stack) → `curatare::perechi`, `curatare::curata_cod`, proba în `tests/curatare_r4.rs` (`tests/aur/proba_aur_6.py`, cere
+  pyarrow 25.0.1); celelalte probe cer doar biblioteca standard a lui Python 3.12.
 - `PREDICTIE.md`, `PROVENIENTA.md`.
 
 Folosire din Rust (ce ar face OS-ul):

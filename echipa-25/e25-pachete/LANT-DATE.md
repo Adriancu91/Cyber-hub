@@ -85,7 +85,7 @@ Pentru fiecare text (în ordinea fișierelor, `curata` 187–236):
 8. **`info.json`** (235–238): numărătorile, `minim_caractere`, `limita_gb`, SHA-256 ale celor două fișiere, ora `curatat`;
    `write_text` fără `newline=` (pe Windows: `\r\n`).
 
-**Neportate (veriga următoare):** citirea parquet / zip (formate binare; în OS le-ar citi altă unealtă sau ar veni ca text
+**Portate în runda a patra (FORMAT.md §19):** perechile OPUS și The Stack, de mai jos. **Neportate:** doar citirea zip / JSON pe rând / parquet. Ce scria aici înainte: citirea parquet / zip (formate binare; în OS le-ar citi altă unealtă sau ar veni ca text
 deja scos), perechile OPUS (`texte_perechi`: `strip`, raportul lungimilor 0,3–3,3, `EN: …\nRO: …`) și The Stack (licențele
 permisive, mărimea 200–100.000 de octeți, rândurile, „generat automat”, fără înlocuirea sedilelor, atribuirile).
 

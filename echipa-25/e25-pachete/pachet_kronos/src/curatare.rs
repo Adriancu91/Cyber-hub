@@ -7,12 +7,14 @@
 //! numărătorile din `info.json` ([`Curatare::info_json`]; ora `curatat` o dă cine cheamă).
 
 use alloc::collections::BTreeSet;
+use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
 
 use crate::blake2b::blake2b_8;
 use crate::json::Json;
 use crate::text_py::{cuvinte, e_litera, e_spatiu, mici, nfc, strip};
+use crate::unicode_clase::ALNUM;
 
 pub const SEPARATOR: &str = "<|endoftext|>";
 
@@ -23,6 +25,10 @@ pub enum Fel {
     Proza,
     /// cod din perechi sarcină–cod (`cod_instruct`): fără verificarea literelor
     Cod,
+    /// perechi engleză–română OPUS (`texte_perechi`): fără verificarea literelor
+    Perechi,
+    /// fișiere de cod din The Stack (`fisiere_cod`): alt drum de curățare, cu atribuiri
+    CodFisiere,
 }
 
 impl Fel {
@@ -30,6 +36,8 @@ impl Fel {
         match self {
             Fel::Proza => "proza",
             Fel::Cod => "cod",
+            Fel::Perechi => "perechi",
+            Fel::CodFisiere => "cod_fisiere",
         }
     }
 }
@@ -48,12 +56,16 @@ pub struct Sursa {
 }
 
 /// Sursele de proză și cod simplu, cu valorile din `SURSE` (`unelte/curata_date_ws.py`, rândurile 63–74).
-pub const SURSE: [Sursa; 5] = [
+pub const SURSE: [Sursa; 8] = [
     Sursa { nume: "wikipedia_ro", fel: Fel::Proza, minim: 300, limita_gb: None, coloane: &["text"] },
     Sursa { nume: "wikisource_ro", fel: Fel::Proza, minim: 200, limita_gb: None, coloane: &["text"] },
     Sursa { nume: "fineweb2_ro", fel: Fel::Proza, minim: 300, limita_gb: Some(3.0), coloane: &["text"] },
     Sursa { nume: "fabule_ro", fel: Fel::Proza, minim: 200, limita_gb: None, coloane: &["fable"] },
     Sursa { nume: "cod_instruct", fel: Fel::Cod, minim: 80, limita_gb: None, coloane: &["instruction", "response"] },
+    // runda a patra: restul tabelului
+    Sursa { nume: "cod_stack", fel: Fel::CodFisiere, minim: COD_MINIM, limita_gb: Some(0.68), coloane: &[] },
+    Sursa { nume: "tatoeba_en_ro", fel: Fel::Perechi, minim: 3, limita_gb: None, coloane: &[] },
+    Sursa { nume: "europarl_en_ro", fel: Fel::Perechi, minim: 15, limita_gb: None, coloane: &[] },
 ];
 
 pub fn sursa(nume: &str) -> Option<&'static Sursa> {
@@ -136,6 +148,13 @@ pub fn normalizeaza(text: &str) -> (String, u64) {
     }
     let u = u.replace(SEPARATOR, "");
     (randuri(&u), sedile)
+}
+
+/// Curățarea unui fișier de cod (`curata`, ramura cu atribuire): ca [`normalizeaza`], dar fără înlocuirea sedilelor.
+pub fn normalizeaza_cod(text: &str) -> String {
+    let t = nfc(&text.replace("\r\n", "\n").replace('\r', "\n"));
+    let u: String = t.chars().filter(|c| !e_control(*c)).collect();
+    randuri(&u.replace(SEPARATOR, ""))
 }
 
 /// Câte potriviri are `STRICATE` (urmele unei codificări greșite), fără suprapuneri, de la stânga la dreapta.
@@ -225,11 +244,16 @@ pub struct Curatare {
     pub n: Numaratori,
     vazute: BTreeSet<[u8; 8]>,
     oprita: bool,
+    /// The Stack: `aruncate["citite"]` (toate fișierele văzute; `None` până la primul)
+    cod_citite: Option<u64>,
+    /// The Stack: motivele de aruncare, în ordinea primei apariții
+    cod_aruncate: Vec<(&'static str, u64)>,
 }
 
 impl Curatare {
     pub fn noua(sursa: &Sursa) -> Self {
-        Curatare { sursa: sursa.clone(), n: Numaratori::default(), vazute: BTreeSet::new(), oprita: false }
+        Curatare { sursa: sursa.clone(), n: Numaratori::default(), vazute: BTreeSet::new(), oprita: false, cod_citite: None,
+            cod_aruncate: Vec::new() }
     }
 
     /// Adevărat după ce s-a atins `limita_gb`: unealta se oprește (`break`) și nu mai citește alt text.
@@ -244,6 +268,11 @@ impl Curatare {
         }
         self.n.citite += 1;
         let (text, sedile) = normalizeaza(brut);
+        self.accepta(text, sedile)
+    }
+
+    /// Restul buclei din `curata`, după normalizare: prea scurt, stricat, duplicat, validare / antrenare, limita.
+    fn accepta(&mut self, text: String, sedile: u64) -> Option<Rezultat> {
         if text.chars().count() < self.sursa.minim {
             self.n.prea_scurte += 1;
             return Some(Rezultat::PreaScurt);
@@ -286,11 +315,14 @@ impl Curatare {
     pub fn info_json(&self, curatat: &str, sha256_antrenare: &str, sha256_validare: &str) -> String {
         let n = &self.n;
         let i = |x: u64| Json::Int(x as i64);
-        let v = Json::obiect(alloc::vec![
+        let e_cod = self.sursa.fel == Fel::CodFisiere;
+        // The Stack: `n["citite"] = aruncate_cod.pop("citite", n["citite"])`, apoi `n["aruncate_cod"]` la coada lui `n`
+        let citite = if e_cod { self.cod_citite.unwrap_or(n.citite) } else { n.citite };
+        let mut v = Json::obiect(alloc::vec![
             ("sursa", Json::text(self.sursa.nume)),
             ("fel", Json::text(self.sursa.fel.nume())),
             ("curatat", Json::text(curatat)),
-            ("citite", i(n.citite)),
+            ("citite", i(citite)),
             ("prea_scurte", i(n.prea_scurte)),
             ("stricate", i(n.stricate)),
             ("duplicate", i(n.duplicate)),
@@ -299,11 +331,14 @@ impl Curatare {
             ("texte_validare", i(n.texte_validare)),
             ("octeti_antrenare", i(n.octeti_antrenare)),
             ("octeti_validare", i(n.octeti_validare)),
-            ("minim_caractere", i(self.sursa.minim as u64)),
-            ("limita_gb", match self.sursa.limita_gb { Some(x) => Json::Real(x), None => Json::Nul }),
-            ("sha256_antrenare", Json::text(sha256_antrenare)),
-            ("sha256_validare", Json::text(sha256_validare)),
         ]);
+        if e_cod {
+            v.pune("aruncate_cod", Json::Obiect(self.cod_aruncate.iter().map(|(k, x)| (String::from(*k), i(*x))).collect()));
+        }
+        v.pune("minim_caractere", i(self.sursa.minim as u64));
+        v.pune("limita_gb", match self.sursa.limita_gb { Some(x) => Json::Real(x), None => Json::Nul });
+        v.pune("sha256_antrenare", Json::text(sha256_antrenare));
+        v.pune("sha256_validare", Json::text(sha256_validare));
         crate::pyjson::scrie(&v)
     }
 }
@@ -325,3 +360,192 @@ pub fn curata(sursa: &Sursa, texte: &[&str]) -> (Vec<u8>, Vec<u8>, Numaratori) {
     }
     (a, v, c.n)
 }
+
+// --- runda a patra: perechile OPUS și fișierele de cod din The Stack -------------------------------------------
+
+/// Licențele permisive acceptate pentru cod (`LICENTE_PERMISIVE`).
+pub const LICENTE_PERMISIVE: [&str; 11] = ["MIT", "Apache-2.0", "BSD-3-Clause", "BSD-2-Clause", "ISC", "Unlicense",
+    "CC0-1.0", "0BSD", "Zlib", "BSD-3-Clause-Clear", "MIT-0"];
+pub const COD_MINIM: usize = 200;
+pub const COD_MAXIM: usize = 100_000;
+pub const RAND_MAXIM: usize = 1000;
+pub const RAND_MEDIU_MAXIM: usize = 100;
+
+fn e_alnum(c: char) -> bool {
+    let c = c as u32;
+    let (mut lo, mut hi) = (0usize, ALNUM.len());
+    while lo < hi {
+        let m = (lo + hi) / 2;
+        if ALNUM[m].1 < c {
+            lo = m + 1;
+        } else {
+            hi = m;
+        }
+    }
+    lo < ALNUM.len() && ALNUM[lo].0 <= c
+}
+
+/// `bytes.decode("utf-8", "replace")`: un „�” pentru fiecare subparte maximală greșită (regula Unicode).
+pub fn utf8_inlocuit(b: &[u8]) -> String {
+    String::from_utf8_lossy(b).into_owned()
+}
+
+/// O pereche OPUS din două rânduri (cu sfârșitul de rând, ca la citirea unui fișier binar): `EN: …\nRO: …`, sau `None`
+/// dacă una e goală sau raportul lungimilor (în caractere) nu e strict între 0,3 și 3,3.
+pub fn pereche(rand_en: &[u8], rand_ro: &[u8]) -> Option<String> {
+    let (a, b) = (utf8_inlocuit(rand_en), utf8_inlocuit(rand_ro));
+    let (a, b) = (strip(&a), strip(&b));
+    if a.is_empty() || b.is_empty() {
+        return None;
+    }
+    let r = a.chars().count() as f64 / b.chars().count() as f64;
+    if 0.3 < r && r < 3.3 { Some(format!("EN: {}\nRO: {}", a, b)) } else { None }
+}
+
+/// Rândurile unui fișier citit binar (`for rand in f`): tăiate după fiecare `\n`, păstrându-l.
+pub fn randuri_binare(b: &[u8]) -> Vec<&[u8]> {
+    let mut v = Vec::new();
+    let mut start = 0;
+    for (i, &x) in b.iter().enumerate() {
+        if x == b'\n' {
+            v.push(&b[start..=i]);
+            start = i + 1;
+        }
+    }
+    if start < b.len() {
+        v.push(&b[start..]);
+    }
+    v
+}
+
+/// `texte_perechi` pentru o arhivă: perechile din fișierele `.en` și `.ro` (cât ține cel mai scurt, ca `zip`).
+pub fn perechi(en: &[u8], ro: &[u8]) -> Vec<String> {
+    randuri_binare(en).into_iter().zip(randuri_binare(ro)).filter_map(|(a, b)| pereche(a, b)).collect()
+}
+
+/// `GENERAT.search(...)` cu `re.IGNORECASE`: litera din tipar (mică, ASCII) față de una din text. Măsurat în Python
+/// 3.12: pentru literele acestui tipar se potrivesc doar mica și mare ASCII, iar la „i” și „İ”, „ı”.
+fn la_fel(tipar: char, c: char) -> bool {
+    c == tipar || c.to_ascii_lowercase() == tipar && c.is_ascii() || (tipar == 'i' && (c == '\u{130}' || c == '\u{131}'))
+}
+
+fn potrivire_la(v: &[char], i: usize, tipar: &str) -> bool {
+    let t: Vec<char> = tipar.chars().collect();
+    i + t.len() <= v.len() && t.iter().enumerate().all(|(k, &p)| la_fel(p, v[i + k]))
+}
+
+/// `GENERAT`: auto-?generated | automatically generated | generated by | do not edit | @generated | autogenerated.
+pub fn e_generat(text: &str) -> bool {
+    let v: Vec<char> = text.chars().collect();
+    (0..v.len()).any(|i| {
+        potrivire_la(&v, i, "auto-generated") || potrivire_la(&v, i, "autogenerated")
+            || potrivire_la(&v, i, "automatically generated") || potrivire_la(&v, i, "generated by")
+            || potrivire_la(&v, i, "do not edit") || potrivire_la(&v, i, "@generated")
+    })
+}
+
+/// `de_ce_nu_cod(continut, licente)`: motivul pentru care un fișier de cod se aruncă, sau `None`.
+pub fn de_ce_nu_cod(continut: &str, licente: &[String]) -> Option<&'static str> {
+    if licente.is_empty() || licente.iter().any(|l| !LICENTE_PERMISIVE.contains(&l.as_str())) {
+        return Some("fara_licenta_permisiva");
+    }
+    let marime = continut.len(); // UTF-8 (un text Rust nu are surogate singure, deci `errors="replace"` nu schimbă nimic)
+    if marime < COD_MINIM || marime > COD_MAXIM {
+        return Some("marime_nepotrivita");
+    }
+    let randuri: Vec<&str> = continut.split('\n').collect();
+    let mai_lung = randuri.iter().map(|x| x.chars().count()).max().unwrap_or(0);
+    if mai_lung > RAND_MAXIM || marime > RAND_MEDIU_MAXIM * randuri.len() {
+        return Some("randuri_prea_lungi");
+    }
+    if e_generat(&randuri[..randuri.len().min(8)].join("\n")) {
+        return Some("generat_automat");
+    }
+    let m = continut.chars().count().min(5000);
+    let alnum = continut.chars().take(5000).filter(|c| e_alnum(*c)).count();
+    if alnum * 4 < m {
+        return Some("prea_putine_litere");
+    }
+    None
+}
+
+/// Un rând din The Stack, cum îl dă `fisiere_cod` lui `unul` (`content`, licențele, depozitul, calea, `hexsha`).
+#[derive(Clone, Debug)]
+pub struct FisierCod {
+    /// `None` = valoarea nu e text (se numără la `citite` și se sare, fără motiv)
+    pub continut: Option<String>,
+    pub licente: Vec<String>,
+    pub depozit: Json,
+    pub cale: Json,
+    pub amprenta: Json,
+    /// `cod_stack_smol` sau `cod_stack_dedup`
+    pub sursa: String,
+}
+
+impl Curatare {
+    /// Un fișier de cod din The Stack (doar pentru `Fel::CodFisiere`): (ce s-a întâmplat, rândul de atribuire de scris
+    /// în `cod_stack_atribuiri.jsonl` dacă fișierul a intrat). `None` după oprire (unealta nu mai citește).
+    pub fn adauga_fisier_cod(&mut self, f: &FisierCod) -> Option<(Option<Rezultat>, Option<String>)> {
+        if self.oprita {
+            return None;
+        }
+        *self.cod_citite.get_or_insert(0) += 1;
+        let continut = match &f.continut {
+            None => return Some((None, None)),
+            Some(c) => c,
+        };
+        if let Some(motiv) = de_ce_nu_cod(continut, &f.licente) {
+            match self.cod_aruncate.iter_mut().find(|(k, _)| *k == motiv) {
+                Some(p) => p.1 += 1,
+                None => self.cod_aruncate.push((motiv, 1)),
+            }
+            return Some((None, None));
+        }
+        self.n.citite += 1;
+        let text = normalizeaza_cod(continut);
+        let r = self.accepta(text, 0);
+        let care = match &r {
+            Some(Rezultat::Antrenare(_)) => "antrenare",
+            Some(Rezultat::Validare(_)) => "validare",
+            _ => return Some((r, None)),
+        };
+        let atribuire = Json::obiect(alloc::vec![
+            ("sursa", Json::text(&f.sursa)),
+            ("depozit", f.depozit.clone()),
+            ("cale", f.cale.clone()),
+            ("licente", Json::Lista(f.licente.iter().map(|l| Json::text(l)).collect())),
+            ("amprenta", f.amprenta.clone()),
+            ("in", Json::text(care)),
+        ]);
+        let mut rand = crate::pyjson::scrie_pe_rand(&atribuire);
+        rand.push('\n');
+        Some((r, Some(rand)))
+    }
+}
+
+/// Curățarea întreagă a surselor de cod din The Stack, în memorie: (`antrenare.txt`, `validare.txt`,
+/// `cod_stack_atribuiri.jsonl`, curățarea, pentru `info_json`).
+pub fn curata_cod(sursa: &Sursa, fisiere: &[FisierCod]) -> (Vec<u8>, Vec<u8>, Vec<u8>, Curatare) {
+    let mut c = Curatare::noua(sursa);
+    let (mut a, mut v, mut atr) = (Vec::new(), Vec::new(), Vec::new());
+    for f in fisiere {
+        match c.adauga_fisier_cod(f) {
+            None => break,
+            Some((r, rand)) => {
+                if let Some(rand) = rand {
+                    atr.extend_from_slice(rand.as_bytes());
+                }
+                match r {
+                    Some(Rezultat::Antrenare(o)) => a.extend_from_slice(&o),
+                    Some(Rezultat::Validare(o)) => v.extend_from_slice(&o),
+                    _ => {}
+                }
+            }
+        }
+        if c.oprita() {
+            break;
+        }
+    }
+    (a, v, atr, c)
+}
+
