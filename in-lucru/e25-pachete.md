@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 22:27 · următorul pas: C2 — bucățile interzise (Î15), apoi faptele și șabloanele cu Random(1126); aștept Î3, Î4, Î6, Î8–Î15
+ocupat · început 2026-12-23 23:04 · sarcina: C2 — notarea Î15 în LANT-DATE.md, apoi faptele/șabloanele cu Random(1126) · estimat gata: 00:10
