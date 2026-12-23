@@ -1,0 +1,182 @@
+# e25-cercetas, proba D: un braț. SIMULARE pe procesor, model mic 4 × 256, motorul comun (e25-sim-a/cod/model.py, bpe.py).
+#   python3 antreneaza_d.py --brat a|b|c --samanta 1 --pasi-pre 3000 --pasi-qa 600 --iesire rez/a1.json
+# (a) o biografie pe om, apoi întrebările jumătății „învățare”; (b) 5 biografii pe om, ordinea amestecată, apoi aceleași
+# întrebări; (c) o biografie + întrebările amestecate în pregătire, fără pasul separat. Toate brațele: aceiași pași totali,
+# același lot (16 × 128), deci același număr de poziții de simbol. Nota: întrebările celeilalte jumătăți, potrivire exactă.
+import argparse, json, math, os, random, sys, time
+import torch
+import torch.nn.functional as F
+
+AICI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(AICI, "..", "..", "e25-sim-a", "cod"))
+from model import Model, optimizator  # noqa: E402
+import bpe  # noqa: E402
+
+p = argparse.ArgumentParser()
+p.add_argument("--brat", required=True, choices=["a", "b", "c"])
+p.add_argument("--samanta", type=int, default=1)
+p.add_argument("--pasi-pre", type=int, default=3000)
+p.add_argument("--pasi-qa", type=int, default=600)
+p.add_argument("--lot", type=int, default=16)
+p.add_argument("--lr", type=float, default=1e-3)
+p.add_argument("--lr-qa", type=float, default=3e-4)
+p.add_argument("--vocab", type=int, default=4096)
+p.add_argument("--date", default="/home/claude/proba-d-date")
+p.add_argument("--fire", type=int, default=2)
+p.add_argument("--iesire", required=True)
+a = p.parse_args()
+torch.set_num_threads(a.fire)
+torch.manual_seed(a.samanta)
+R = random.Random(a.samanta)
+FER = 128
+t0 = time.time()
+
+lume = json.load(open(os.path.join(a.date, "lume.json")))
+# vocabularul: o singură dată, din tot textul lumii, același pentru toate brațele
+cale_v = os.path.join(a.date, f"contopiri-{a.vocab}.json")
+if not os.path.exists(cale_v):
+    tot = "\n".join(lume["bio1"] + [b for bs in lume["bio5"] for b in bs] +
+                    [q["q"] + q["r"] for qs in lume["qa"] for q in qs])
+    json.dump(bpe.antreneaza(tot, a.vocab), open(cale_v, "w"))
+cod = bpe.Codor(json.load(open(cale_v)))
+NL = cod.codeaza("\n")
+assert NL == [10]
+V = 256 + len(cod.rang)
+
+inv, prb = lume["invatare"], lume["proba"]
+bios = [cod.codeaza(b) for b in lume["bio1"]] if a.brat in "ac" else \
+       [cod.codeaza(b) for bs in lume["bio5"] for b in bs]
+
+
+def qa_intrare(q):
+    iq, ir = cod.codeaza(q["q"]), cod.codeaza(q["r"]) + NL
+    return iq, ir
+
+
+qa_inv = [qa_intrare(q) for i in inv for q in lume["qa"][i]]
+
+
+def flux_pre():
+    """Ferestre de 129 de simboluri dintr-un șir: intrările amestecate la fiecare trecere, legate cu „\\n”."""
+    intrari = [b + NL for b in bios]
+    if a.brat == "c":
+        intrari += [iq + ir for iq, ir in qa_inv]
+    buf, treceri = [], 0
+    while True:
+        R.shuffle(intrari)
+        treceri += 1
+        for e in intrari:
+            buf.extend(e)
+            while len(buf) >= FER + 1:
+                yield buf[:FER + 1], treceri
+                buf = buf[FER + 1:]
+
+
+def flux_qa():
+    """Întrebările jumătății „învățare”, câte mai multe într-o fereastră; pierderea doar pe răspuns."""
+    while True:
+        R.shuffle(qa_inv)
+        x, m = [], []
+        for iq, ir in qa_inv:
+            if len(x) + len(iq) + len(ir) > FER + 1:
+                yield x + [0] * (FER + 1 - len(x)), m + [0] * (FER + 1 - len(m))
+                x, m = [], []
+            x += iq + ir
+            m += [0] * len(iq) + [1] * len(ir)
+
+
+model = Model(vocab=V, d=256, straturi=4, capete=4, fereastra=FER)
+opt = optimizator(model, a.lr)
+istoric, pas_total = [], a.pasi_pre + a.pasi_qa
+pasi_faza1 = pas_total if a.brat == "c" else a.pasi_pre
+gen, treceri = flux_pre(), 0
+suma, n_s = 0.0, 0
+for pas in range(pasi_faza1):
+    lr = a.lr * min(1.0, (pas + 1) / 100) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * pas / pasi_faza1)))
+    for g in opt.param_groups:
+        g["lr"] = lr
+    xs = []
+    for _ in range(a.lot):
+        w, treceri = next(gen)
+        xs.append(w)
+    x = torch.tensor(xs)
+    y = model(x[:, :-1])
+    loss = F.cross_entropy(y.reshape(-1, V), x[:, 1:].reshape(-1))
+    opt.zero_grad(set_to_none=True)
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+    opt.step()
+    suma += loss.item(); n_s += 1
+    if (pas + 1) % 100 == 0:
+        istoric.append({"faza": "pre", "pas": pas + 1, "pierdere": round(suma / n_s, 4), "treceri": treceri,
+                        "sec": round(time.time() - t0, 1)})
+        print(json.dumps(istoric[-1]), flush=True)
+        suma, n_s = 0.0, 0
+
+if a.brat in "ab":
+    opt = optimizator(model, a.lr_qa)
+    gq = flux_qa()
+    for pas in range(a.pasi_qa):
+        for g in opt.param_groups:
+            g["lr"] = a.lr_qa * min(1.0, (pas + 1) / 20)
+        xs, ms = zip(*[next(gq) for _ in range(a.lot)])
+        x, m = torch.tensor(xs), torch.tensor(ms, dtype=torch.float32)[:, 1:]
+        y = model(x[:, :-1])
+        l = F.cross_entropy(y.reshape(-1, V), x[:, 1:].reshape(-1), reduction="none")
+        loss = (l * m.reshape(-1)).sum() / m.sum()
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step()
+        suma += loss.item(); n_s += 1
+        if (pas + 1) % 100 == 0:
+            istoric.append({"faza": "qa", "pas": a.pasi_pre + pas + 1, "pierdere_raspuns": round(suma / n_s, 4),
+                            "sec": round(time.time() - t0, 1)})
+            print(json.dumps(istoric[-1]), flush=True)
+            suma, n_s = 0.0, 0
+
+
+@torch.no_grad()
+def nota(oameni):
+    """Potrivire exactă: răspunsul ales lacom (argmax), până la „\\n”, cel mult 16 simboluri."""
+    model.eval()
+    pe_atr, bune, tot = {}, 0, 0
+    grupe = {}
+    for i in oameni:
+        for q in lume["qa"][i]:
+            iq = cod.codeaza(q["q"])
+            grupe.setdefault(len(iq), []).append((iq, q))
+    for L, el in grupe.items():
+        for k in range(0, len(el), 256):
+            bucata = el[k:k + 256]
+            x = torch.tensor([iq for iq, _ in bucata])
+            gata = [None] * len(bucata)
+            gen_ = [[] for _ in bucata]
+            for _ in range(16):
+                nxt = model(x[:, -FER:])[:, -1].argmax(-1)
+                for j, t in enumerate(nxt.tolist()):
+                    if gata[j] is None:
+                        if t == 10:
+                            gata[j] = True
+                        else:
+                            gen_[j].append(t)
+                if all(g is not None for g in gata):
+                    break
+                x = torch.cat([x, nxt[:, None]], 1)
+            for j, (_, q) in enumerate(bucata):
+                ok = gata[j] is not None and cod.decodeaza(gen_[j]).strip() == q["r"].strip()
+                s = pe_atr.setdefault(q["atr"], [0, 0])
+                s[0] += ok; s[1] += 1
+                bune += ok; tot += 1
+    model.train()
+    return {"exact": round(bune / tot, 4), "pe_atribut": {k: round(v[0] / v[1], 4) for k, v in pe_atr.items()}}
+
+
+rez = {"brat": a.brat, "samanta": a.samanta, "pasi_pre": a.pasi_pre, "pasi_qa": a.pasi_qa, "lot": a.lot,
+       "fereastra": FER, "vocab": V, "lr": a.lr, "lr_qa": a.lr_qa, "treceri_pregatire": treceri,
+       "intrari_pregatire": len(bios) + (len(qa_inv) if a.brat == "c" else 0),
+       "nota_proba": nota(prb), "nota_invatare": nota(inv), "istoric": istoric,
+       "sec_total": round(time.time() - t0, 1), "fire": a.fire, "SIMULARE": "procesor, model 4 x 256"}
+print(json.dumps({k: rez[k] for k in ("brat", "samanta", "nota_proba", "nota_invatare", "sec_total")}), flush=True)
+os.makedirs(os.path.dirname(os.path.abspath(a.iesire)), exist_ok=True)
+json.dump(rez, open(a.iesire, "w"), indent=1, ensure_ascii=False)
