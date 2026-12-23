@@ -11,7 +11,7 @@ Doar descriere, scrisă de noi; niciun rând de cod din suită. Modulele de firm
 ## Modulele
 | Modul | Mărime (fișiere / rânduri) | Ce face | Fișierul propriu | Citește și din | Scrie și în | Acoperire măsurată* |
 |---|---|---|---|---|---|---|
-| Notițe | 39 / ≈ 10.100 | caiete, secțiuni, notițe cu formatare, liste de bifat, etichete, desene, mementouri | `.snotes` (caietul), `.snote` (o notiță) | e-mail, .md, pagini web lipite | .docx, .odt, .html, .mht, .md, .ics | ≈ 84 % |
+| Notițe | 39 / ≈ 10.100 | caiete, secțiuni, notițe cu formatare, liste de bifat, etichete, desene, mementouri | `.snotes` (caietul), `.snote` (o notiță) | e-mail, pagini web lipite, exporturile altor aplicații de notițe | .docx, .odt, .html, .mht, .md, .ics | ≈ 84 % |
 | Docs | 155 / ≈ 30.400 | documente: stiluri, tabele, imagini, comentarii, modificări urmărite, cuprins, note de subsol | `.sdoc` | .docx, .doc, .odt, .rtf, .txt, .eml | .docx, .odt, PDF | ≈ 91 % |
 | Sheets | 100 / ≈ 42.600 | foi de calcul: motor de formule propriu (≈ 500 de funcții cu nume românești), filtre, grafice, tabele pivot | `.ssheet` | .xlsx, .xls, .ods, .csv, .tsv | .xlsx, .ods, .csv, PDF | ≈ 92 % (formulele ≈ 82 %) |
 | Slides | 71 / ≈ 23.100 | prezentări: teme, forme, animații, tranziții, prezentare pe ecran, note | `.sslides` | .pptx, .ppt, .odp | .pptx, .ppsx, .potx, .odp, PDF, poze | ≈ 92 % |
