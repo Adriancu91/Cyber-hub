@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-23 11:41 (ceasul OS-ului) · tura 11 · fara abateri noi
+**Actualizat:** 2026-12-23 11:44 (ceasul OS-ului) · tura 12 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-23 11:41, acum)
+## Rezumatul lui Claude (2026-12-23 11:41; urmatorul la abatere sau la ~10 min)
 **Acum ruleaza** lista automata: antrenarea „kronos” cu modelul ultimul-513 (raport in /usb/auto/raport-20261223-1120.txt). Nu exista alte lucrari in asteptare.
 **Cifre:** calculatorul e pornit de circa 6 ore si 8 minute. Memoria libera e de aproximativ 120 GiB, iar cea folosita de circa 7,5 GiB. Datele primite nu contin pasi, viteza, pierderi sau temperatura.
 **Retea:** cablul e conectat la 100 Mb/s. S-au trimis 29.150 de pachete si s-au primit 45.532.
@@ -14,7 +14,7 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 22059.08 s
+pornit de 22195.34 s
 $ mem
 memorie: libera 123098 MiB, folosita 7832000 KiB (heap 44794 / 7121676 KiB)
 $ lucrare stare
@@ -22,9 +22,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 29150, primite 45532
+  pachete trimise 29293, primite 45739
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000001c, RDT 0000001b, TDH 0000001e, TDT 0000001e (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000000b, RDT 0000000a, TDH 0000000d, TDT 0000000d (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261223-1120.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
