@@ -81,6 +81,42 @@ impl PyRandom {
         Ok((a as i128 + self.randbelow(latime) as i128) as i64)
     }
 
+    /// `random()`: un număr real în [0, 1) din două cuvinte (`a >> 5`, `b >> 6`), ca `genrand_res53` din Python.
+    pub fn random(&mut self) -> f64 {
+        let a = (self.mt.u32() >> 5) as f64;
+        let b = (self.mt.u32() >> 6) as f64;
+        (a * 67108864.0 + b) * (1.0 / 9007199254740992.0)
+    }
+
+    /// `randrange(n)`, n > 0 (= `_randbelow(n)`).
+    pub fn randrange(&mut self, n: u64) -> u64 {
+        self.randbelow(n as u128) as u64
+    }
+
+    /// `choice(seq)` pentru o listă de lungime `n`: indicele ales (= `_randbelow(n)`).
+    pub fn choice(&mut self, n: usize) -> usize {
+        self.randbelow(n as u128) as usize
+    }
+
+    /// `choices(populatie, greutati)[0]`, cu sumele cumulate `cumulate` (făcute ca `itertools.accumulate`, de la stânga):
+    /// `bisect_right(cumulate, random() * total, 0, n − 1)`, unde `total = cumulate[n − 1] + 0.0`.
+    pub fn choices_unu(&mut self, cumulate: &[f64]) -> usize {
+        let n = cumulate.len();
+        assert!(n > 0);
+        let total = cumulate[n - 1] + 0.0;
+        let x = self.random() * total;
+        let (mut lo, mut hi) = (0usize, n - 1);
+        while lo < hi {
+            let mij = (lo + hi) / 2;
+            if x < cumulate[mij] {
+                hi = mij;
+            } else {
+                lo = mij + 1;
+            }
+        }
+        lo
+    }
+
     /// `sample(range(n), k)`.
     pub fn sample(&mut self, n: u64, k: u64) -> Result<Vec<u64>, String> {
         if k > n {

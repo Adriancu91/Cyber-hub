@@ -91,3 +91,35 @@ Ce cred că iese:
   Wikipedia; al doilea text ales de mine n-a căzut în validare, probabil pentru că amprenta mea de alegere nu înlocuia sedilele).
 - Ca să mă asigur că testul chiar prinde greșeli, am stricat de două ori codul, pe rând (blocarea la compunere `<` → `<=`;
   sigma finală scoasă): testele au căzut de fiecare dată, apoi am pus codul la loc.
+
+---
+# PREDICTIE — runda a patra (nota centrului 19:50), veriga 4 și veriga 5 (scrisă ÎNAINTE de cod și de probe, 23 dec 2026 20:1x)
+
+## Veriga 4: textul cu numere (`unelte/numere_ws.py` `text_numere`)
+Ce rulez: `text_numere(octeti, samanta)` din `Adriancu91/cyberspace` (neschimbat, commit `7bad548`), Python 3.12.3, pe
+procesor; apoi crate-ul (modulul nou `numere`) cu aceiași parametri. Cazurile: octeti = 1, 1.000, 100.000, 10.000.000
+cu sămânța 0, câteva alte semințe (1, 7, 2^40 + 3) și **cazul real: 260.000.000 de octeți, sămânța 0** (cât scrie
+`scrie_numere`, fișierul `date/ws/curat/numere/antrenare.txt`, prin `write_text(..., newline="\n")`).
+
+**Pragul (nu se schimbă):** proba trece doar dacă SHA-256 al textului din crate (UTF-8) = cel din Python, pe toate cazurile.
+
+Ce cred că iese: **identic la octet** pe toate cazurile, inclusiv cel de 260 MB. Riscurile, în ordine:
+(1) `choices(functii, greutati)`: Python face sumele cumulate în virgulă mobilă (0,30 + 0,14 + …) și caută cu `bisect`
+    pe `random() * total`; dacă greșesc o margine (`bisect_right`) sau `random()` (53 de biți din două cuvinte),
+    textul se desparte devreme; (2) ordinea în care Python cere numerele la întâmplare în f-șiruri și în expresiile
+    `x if r.random() < 0.5 else y` (condiția întâi); (3) `sample(NUME, 4)` (drumul „listă”) și `sample(range(1000), k)`
+    (drumul „mulțime”); (4) calendarul (`date(1900,1,1) + timedelta`, ziua săptămânii) și `f"{n:,}"`;
+    (5) `str.capitalize()` (litera „ș” din „șase”). Cred că pe cazul de 260 MB nu apare nimic care să nu apară deja la 10 MB.
+
+## Veriga 5: amestecul (`unelte/pregateste_amestec_ws.py` `scrie_amestecul`)
+Ce rulez: `scrie_amestecul` neschimbat, într-un dosar de lucru gol (căile lui sunt relative), cu surse mici scrise de
+mine în locul celor reale (aceleași nume de fișiere; textele cu `<|endoftext|>\n` între ele, unele fără `\n` la capăt,
+una lipsă, una mai mică decât partea ei) și cu fișierul de numere adevărat de 260 MB (din veriga 4). Apoi crate-ul.
+
+**Pragul (nu se schimbă):** `antrenare.txt` și `info.json` din crate au același SHA-256 ca cele din unealtă, pe toate cazurile.
+
+Ce cred că iese: identic la octet. Riscurile: `round(x, 4)` al lui Python și `repr` în `info.json` (`indent=1`,
+`ensure_ascii=False`); `inceputul` (căutarea cu `rfind(..., 0, octeti)`: despărțitorul trebuie să *înceapă* înainte de
+`octeti`, nu să se termine); `total` e număr real (`mărime / 0,45`), iar `int(total × parte × parte_sursă)` cu ordinea
+înmulțirilor de la stânga la dreapta. Pe Windows `info.json` ar avea `\r\n` (`write_text` fără `newline=`); aici, pe
+Linux, are `\n` — notez, nu e o diferență a crate-ului.

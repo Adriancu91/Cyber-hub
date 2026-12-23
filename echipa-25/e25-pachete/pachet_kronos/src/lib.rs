@@ -28,6 +28,7 @@ pub mod curatare;
 pub mod generator;
 pub mod json;
 pub mod kfe1;
+pub mod numere;
 pub mod pyjson;
 pub mod pyrandom;
 pub mod reteta;
