@@ -1,21 +1,27 @@
 #!/usr/bin/env python3
-"""The bench guard of the TUF laptop (centre's order of 23 Dec 20:25, from Adrian's words at 20:23: "so that we never
-lose the relay or the laptop; if the laptop shuts down it does not come back on without me").
+"""The guard of the TUF laptop: one guard, on the battery (Adrian, 23 Dec 23:42-23:43, DECIZII.md; centre's orders of
+23:44 and 23:46): "so that the laptop does not run out of charge". On mains with the battery not falling: full power,
+no other brake than the emergency one at 98 C.
 
 Runs by itself, every 5 seconds:
-- the charger: at ANY moment on battery (no mains, or the battery discharging with the charger in) all heavy work is
-  frozen at once: every process under the CI loop (ci-tuf.sh: candidat.sh, its builds and QEMU) and under the
-  candidate clock (candidat-ceas.sh) gets SIGSTOP. Nothing is killed; the relay, the Dispatcher and the sessions are
-  not touched. After 10 minutes on mains without a break everything gets SIGCONT, and the bench goes to 2 slots
-  (from its next pass), then up one slot per hour of quiet, to at most 8;
-- the heat: if the processor stays above 95 C for more than a minute, one slot less (down to 2), from the next pass
-  (order of 23 Dec 20:45, from Adrian's decision at 20:43: 8 slots, turbo off);
+- SURVIVAL MODE at the first moment on battery (no mains, or discharging with the charger in) or with the battery
+  under 98 % (under the level it had when the last survival ended, if that was lower):
+  (1) all heavy work frozen (SIGSTOP): everything under the CI loop (ci-tuf.sh) and the candidate clock
+      (candidat-ceas.sh), and the R4 exam download (aduce.py); nothing is killed;
+  (2) the power profile "power-saver" (powerprofilesctl, no administrator rights);
+  (3) the screen at its lowest brightness (GNOME's own setting over D-Bus); never a suspend (the sleep inhibitor
+      stays);
+  (4) the relay, the Dispatcher and the sessions are not touched;
+  (5) an ALARM line in posta/centru.md of the hub with the time and the battery, one line for every 10 % lost and
+      one when the mains come back;
+  (6) back to normal (the profile and the brightness from before, SIGCONT) after 10 minutes on mains without a break.
+- the emergency brake: the processor above 98 C for a minute -> one slot less (down to 2) from the next pass; a slot
+  taken so is given back after an hour without heat, up to the count it had.
 - the slots live in ~/laborator-ci/locuri, which ci-tuf.sh reads at the start of each pass;
-- every battery event is an ALARM line in posta/centru.md of the hub (committed and pushed), and in the log
-  ~/laborator-ci/paza-banc.log (also one line every 10 minutes with the temperature and the state).
+- the log ~/laborator-ci/paza-banc.log (also one line every 10 minutes with the temperature and the state).
 
   paza-banc.py            run (one copy: a lock in ~/laborator-ci/lucru/locks/paza-banc.lock)
-Reads only /sys and /proc; changes nothing in the system.
+Reads /sys and /proc; changes only the user-level power profile and screen brightness.
 """
 import fcntl
 import os
@@ -29,9 +35,10 @@ CI = Path.home() / "laborator-ci"
 SLOTS = CI / "locuri"
 LOG = CI / "paza-banc.log"
 HUB = Path(__file__).resolve().parents[2]
-TICK, CALM_S, HOT_C, HOT_S, RAISE_S = 5, 600, 95.0, 60, 3600
+TICK, CALM_S, HOT_C, HOT_S, RAISE_S = 5, 600, 98.0, 60, 3600
 MAX_SLOTS, MIN_SLOTS = 8, 2
-ROOTS = ("ci-tuf.sh", "candidat-ceas.sh")
+LOW_PCT = 98
+ROOTS = ("ci-tuf.sh", "candidat-ceas.sh", "examene/r4/program/aduce.py")
 
 
 def say(line):
@@ -54,6 +61,44 @@ def on_mains():
 
 def battery():
     return read("/sys/class/power_supply/BAT1/capacity") or "?"
+
+
+def capacity():
+    try:
+        return int(battery())
+    except ValueError:
+        return None
+
+
+def profile(name=None):
+    """Reads (no name) or sets the power profile; user level, no password."""
+    try:
+        if name is None:
+            return subprocess.run(["powerprofilesctl", "get"], capture_output=True, text=True, timeout=20).stdout.strip()
+        subprocess.run(["powerprofilesctl", "set", name], capture_output=True, timeout=20, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return name
+
+
+BRIGHT = ["gdbus", "call", "--session", "--dest", "org.gnome.SettingsDaemon.Power", "--object-path",
+          "/org/gnome/SettingsDaemon/Power", "--method"]
+IFACE = ["org.gnome.SettingsDaemon.Power.Screen", "Brightness"]
+
+
+def brightness(value=None):
+    env = dict(os.environ, DISPLAY=os.environ.get("DISPLAY", ":1"),
+               DBUS_SESSION_BUS_ADDRESS=os.environ.get("DBUS_SESSION_BUS_ADDRESS", f"unix:path=/run/user/{os.getuid()}/bus"))
+    try:
+        if value is None:
+            out = subprocess.run(BRIGHT + ["org.freedesktop.DBus.Properties.Get"] + IFACE, capture_output=True,
+                                 text=True, timeout=20, env=env).stdout
+            return int("".join(ch for ch in out if ch.isdigit()) or -1)
+        subprocess.run(BRIGHT + ["org.freedesktop.DBus.Properties.Set"] + IFACE + [f"<{value}>"],
+                       capture_output=True, timeout=20, env=env)
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+    return value
 
 
 def cpu_temp():
@@ -93,6 +138,8 @@ def heavy():
     """The pids under the bench's roots (not the roots themselves: the loop only waits for its children)."""
     procs = processes()
     roots = {p for p, (_, cmd) in procs.items() if any(r in cmd for r in ROOTS) and "paza-banc" not in cmd}
+    # The download has no children to wait for it: it is frozen itself.
+    own = {p for p in roots if "aduce.py" in procs[p][1] and procs[p][1].startswith(("python", "/usr/bin/python"))}
     children = {}
     for p, (pp, _) in procs.items():
         children.setdefault(pp, []).append(p)
@@ -102,7 +149,7 @@ def heavy():
             if c not in out:
                 out.add(c)
                 todo.append(c)
-    return out - {os.getpid()}
+    return (out | own) - {os.getpid()}
 
 
 def signal_all(sig):
@@ -163,60 +210,82 @@ def main():
     except OSError:
         print("paza-banc: ruleaza deja", file=sys.stderr)
         return 1
-    say(f"pornit (pid {os.getpid()}): prag {HOT_C:g} C, {CALM_S // 60} min pe priza pana la reluare, locuri {slots()}")
+    say(f"pornit (pid {os.getpid()}): supravietuire la baterie sau sub {LOW_PCT} %, frana {HOT_C:g} C, "
+        f"{CALM_S // 60} min pe priza pana la reluare, locuri {slots()}")
     frozen_at, mains_since = None, time.time()
     hot_since, last_change, next_note = None, time.time(), time.time()
-    worst = 0.0
-    # Slots this guard took away (battery, heat): only those it gives back; a lower count set by hand stays.
-    taken = 0
+    worst, low_mark, floor = 0.0, None, LOW_PCT
+    saved_profile, saved_bright = None, None
+    taken = 0       # slots taken by the heat brake: only those are given back
     while True:
         time.sleep(TICK)
         now = time.time()
         c = cpu_temp()
         mains = on_mains()
+        pct = capacity()
+        low = pct is not None and pct < floor
         if c is not None and frozen_at is not None:
             worst = max(worst, c)
-        if not mains:
-            mains_since = None
-            if frozen_at is None:
-                n = signal_all(signal.SIGSTOP)
-                frozen_at, worst = now, c or 0.0
-                taken += max(0, slots() - MIN_SLOTS)
-                set_slots(MIN_SLOTS, "trecere pe baterie")
-                alarm(f"**ALARMĂ: laptopul e pe baterie** (bateria {battery()} %, procesorul {c or 0:.0f} C, placa {gpu_temp() or 0:.0f} C): "
-                      f"munca grea a bancului oprită pe loc (SIGSTOP la {n} procese); releul, Dispecerul și sesiunile merg. Reiau după 10 minute pe priză, pe 2 locuri.")
+        if frozen_at is None and (not mains or low):
+            n = signal_all(signal.SIGSTOP)
+            frozen_at, worst, low_mark, mains_since = now, c or 0.0, pct, (now if mains else None)
+            saved_profile, saved_bright = profile(), brightness()
+            profile("power-saver")
+            brightness(0)
+            why = "e pe baterie" if not mains else f"bateria a scăzut sub {floor} % pe priză"
+            alarm(f"**ALARMĂ {time.strftime('%H:%M')}: laptopul {why}, bateria {battery()} %** (procesorul {c or 0:.0f} C, "
+                  f"placa {gpu_temp() or 0:.0f} C). **Modul de supraviețuire:** munca grea oprită (SIGSTOP la {n} procese: "
+                  f"bancul, candidatul, descărcarea R4), profilul „putere mică”, ecranul la minimum, fără suspendare; "
+                  f"releul, Dispecerul și sesiunile merg. Revin la normal după {CALM_S // 60} minute neîntrerupte pe priză.")
             continue
-        if mains_since is None:
-            mains_since = now
-            if frozen_at is not None:
-                say(f"din nou pe priza (bateria {battery()} %); astept {CALM_S // 60} minute")
-        if frozen_at is not None and now - mains_since >= CALM_S:
+        if frozen_at is None:
+            pass
+        elif not mains:
+            if mains_since is not None:
+                alarm(f"{time.strftime('%H:%M')}: iar pe baterie, {battery()} % (modul de supraviețuire rămâne).")
+            mains_since = None
+            if pct is not None and low_mark is not None and pct <= low_mark - 10:
+                low_mark = pct
+                alarm(f"{time.strftime('%H:%M')}: tot pe baterie, **{pct} %** (modul de supraviețuire).")
+            continue
+        else:
+            if mains_since is None:
+                mains_since = now
+                alarm(f"{time.strftime('%H:%M')}: **priza a revenit**, bateria {battery()} %; revin la normal după "
+                      f"{CALM_S // 60} minute neîntrerupte.")
+            if now - mains_since < CALM_S:
+                continue
             n = signal_all(signal.SIGCONT)
-            alarm(f"**ALARMA s-a încheiat:** bancul reluat (SIGCONT la {n} procese) după {(now - frozen_at) / 60:.0f} min oprit, "
-                  f"{CALM_S // 60} min neîntrerupte pe priză; bateria {battery()} %, procesorul cel mult {worst:.0f} C cât a stat. "
-                  f"Testele în lucru la oprire pot ieși roșii din cauza timpului (le reia trecerea următoare).")
+            if saved_profile:
+                profile(saved_profile)
+            if saved_bright is not None and saved_bright >= 0:
+                brightness(saved_bright)
+            # A battery that stays lower on mains (it does not charge above its limit) must not start it again.
+            floor = min(LOW_PCT, pct if pct is not None else LOW_PCT)
+            alarm(f"**ALARMA s-a încheiat {time.strftime('%H:%M')}:** {CALM_S // 60} min neîntrerupte pe priză; munca "
+                  f"reluată (SIGCONT la {n} procese) după {(now - frozen_at) / 60:.0f} min, profilul „{saved_profile}”, "
+                  f"bateria {battery()} %, procesorul cel mult {worst:.0f} C. Testele oprite la mijloc pot ieși roșii "
+                  f"din cauza timpului (nu sunt roșii adevărate).")
             frozen_at, last_change = None, now
             continue
-        if frozen_at is not None:
-            continue
-        # The heat: 5 minutes above the threshold -> one slot less.
+        if pct is not None and pct >= LOW_PCT:
+            floor = LOW_PCT
+        # The emergency brake: a minute above the threshold -> one slot less.
         if c is not None and c > HOT_C:
             hot_since = hot_since or now
             if now - hot_since >= HOT_S and slots() > MIN_SLOTS:
                 taken += 1
-                set_slots(slots() - 1, f"procesorul peste {HOT_C:g} C de {HOT_S // 60} minute")
+                set_slots(slots() - 1, f"frana: procesorul peste {HOT_C:g} C de un minut")
                 hot_since, last_change = None, now
         else:
             hot_since = None
-        # Back up, one slot an hour of quiet.
-        if taken > 0 and slots() < MAX_SLOTS and now - last_change >= RAISE_S and hot_since is None:
+        if taken > 0 and now - last_change >= RAISE_S and hot_since is None:
             taken -= 1
-            set_slots(slots() + 1, "o ora fara baterie si fara caldura prelungita")
+            set_slots(slots() + 1, "o ora fara caldura peste prag (locul luat de frana, inapoi)")
             last_change = now
         if now >= next_note:
-            say(f"priza, procesorul {c or 0:.0f} C, bancul pe {slots()} locuri (fisierul)")
+            say(f"priza, bateria {battery()} %, procesorul {c or 0:.0f} C, profil {profile()}, bancul pe {slots()} locuri")
             next_note = now + 600
-
 
 if __name__ == "__main__":
     sys.exit(main())
