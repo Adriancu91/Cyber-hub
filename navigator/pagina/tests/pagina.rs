@@ -3910,4 +3910,12 @@ fn lists_of_rules_in_gaps() {
             "17px, 17px",
         ]
     );
+    // (Where the rules stop, and the shorthands of both gaps.)
+    let mut tree = Arbore::new(true);
+    tree.world.url = "https://exemplu.ro/pagina.html".into();
+    tree.world.styled = true;
+    tree.open("<div id=d></div><script>        const t = (p, v, q = p) => { d.style.cssText = ''; d.style.setProperty(p, v); return d.style.getPropertyValue(q); };        console.log(t('rule-inset', '10px 20px'), '|', t('column-rule-inset', '10px / 20px', 'column-rule-inset-junction'), '|', t('row-rule-inset', 'overlap-join 10px 20px'), '|', t('rule-inset-start', 'overlap-join', 'row-rule-inset-junction-start'), '|', t('rule-break', 'intersection', 'rule-break'));        d.style.cssText = 'rule-inset: 5% 10% / 15%; rule-visibility-items: around'; const s = getComputedStyle(d); console.log(s.rowRuleInset, '|', s.ruleInsetEnd, '|', s.columnRuleInsetJunctionStart, '|', s.ruleVisibilityItems);</script>");
+    let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+    p.load();
+    assert_eq!(lines(&mut p), ["10px 20px / 10px 20px | 20px |  | overlap-join | intersection", "5% 10% / 15% 15% |  | 15% | around"]);
 }

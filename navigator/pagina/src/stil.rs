@@ -261,9 +261,37 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                     }
                 }
             }
-            "rule-width" | "rule-style" | "rule-color" => {
+            "rule-width" | "rule-style" | "rule-color" | "rule-break" | "rule-visibility-items" => {
                 add(&format!("column-{k}"), v);
                 add(&format!("row-{k}"), v);
+            }
+            // (Where the rules stop: `cap-start cap-end / junction-start junction-end`; `start`, `end` say both of their side.)
+            _ if k.contains("rule-inset") && !k.ends_with("-cap-start") && !k.ends_with("-cap-end") && !k.ends_with("-junction-start") && !k.ends_with("-junction-end") => {
+                let (gaps, what) = match k.split_once("rule-inset") {
+                    Some(("", w)) => (&["column", "row"][..], w),
+                    Some(("column-", w)) => (&["column"][..], w),
+                    Some(("row-", w)) => (&["row"][..], w),
+                    _ => (&[][..], ""),
+                };
+                let groups: Vec<Vec<&str>> = v.split('/').map(|g| cut(g, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()).collect()).collect();
+                fn pair<'a>(g: &[&'a str]) -> (&'a str, &'a str) {
+                    (g.first().copied().unwrap_or("0px"), g.get(1).or(g.first()).copied().unwrap_or("0px"))
+                }
+                let first = groups.first().map(|g| pair(g)).unwrap_or(("0px", "0px"));
+                let second = groups.get(1).map_or(first, |g| pair(g));
+                let sides: &[(&str, &str)] = match what {
+                    "" => &[("cap-start", first.0), ("cap-end", first.1), ("junction-start", second.0), ("junction-end", second.1)],
+                    "-cap" => &[("cap-start", first.0), ("cap-end", first.1)],
+                    "-junction" => &[("junction-start", first.0), ("junction-end", first.1)],
+                    "-start" => &[("cap-start", v), ("junction-start", v)],
+                    "-end" => &[("cap-end", v), ("junction-end", v)],
+                    _ => &[],
+                };
+                for g in gaps {
+                    for (side, x) in sides {
+                        add(&format!("{g}-rule-inset-{side}"), x);
+                    }
+                }
             }
             "outline" => {
                 let (mut width, mut style, mut ink) = ("medium", "none", "currentcolor");
@@ -1002,7 +1030,9 @@ impl Styles {
     /// What an element has because of its own animations is left out, what those above it have is not.
     pub fn computed<P: Pagina>(&mut self, p: &P, el: Node, property: &str) -> Option<String> {
         // (Shorthands of the rules in gaps are put together by the bridge, from their lists.)
-        if matches!(property, "column-rule" | "row-rule" | "rule" | "rule-width" | "rule-style" | "rule-color") {
+        if matches!(property, "column-rule" | "row-rule" | "rule" | "rule-width" | "rule-style" | "rule-color" | "rule-break" | "rule-visibility-items")
+            || property.contains("rule-inset") && !property.ends_with("-cap-start") && !property.ends_with("-cap-end") && !property.ends_with("-junction-start") && !property.ends_with("-junction-end")
+        {
             return None;
         }
         // The ring around what has the focus (HTML 15.3, "focus").

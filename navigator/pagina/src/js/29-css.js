@@ -149,7 +149,10 @@ function defineGrammar() {
   says('baseline-shift', 'baseline sub super top center bottom len pct');
   says('baseline-source', 'auto first last');
   // (CSS Gaps 1: how far a rule stops before its ends and its crossings.)
-  says('column-rule-inset-cap-start column-rule-inset-cap-end column-rule-inset-junction-start column-rule-inset-junction-end row-rule-inset-cap-start row-rule-inset-cap-end row-rule-inset-junction-start row-rule-inset-junction-end', 'len pct');
+  says('column-rule-inset-cap-start column-rule-inset-cap-end column-rule-inset-junction-start column-rule-inset-junction-end row-rule-inset-cap-start row-rule-inset-cap-end row-rule-inset-junction-start row-rule-inset-junction-end', 'len pct overlap-join');
+  says('column-rule-break row-rule-break', 'none normal intersection');
+  says('column-rule-visibility-items row-rule-visibility-items', 'all around between normal');
+  says('rule-overlap', 'row-over-column column-over-row');
   says('border-image-outset mask-border-outset', 'len+ num+ {1,4}');
   says('border-image-slice mask-border-slice', 'num+ pct+ fill {1,5}');
   says('border-image-width mask-border-width', 'auto len+ pct+ num+ {1,4}');
@@ -259,7 +262,7 @@ function defineGrammar() {
   says('column-wrap', 'auto nowrap wrap');
   // Those whose values are only looked at as a whole.
   says('align-tracks justify-tracks box-shadow color-scheme content cursor dynamic-range-limit font-family font-feature-settings font-variation-settings grid-template-columns grid-template-rows initial-letter ' +
-    'mask-position object-position offset-anchor offset-position perspective-origin position-anchor position-area position-try-fallbacks position-try-order reading-flow row-rule-break ' +
+    'mask-position object-position offset-anchor offset-position perspective-origin position-anchor position-area position-try-fallbacks position-try-order reading-flow ' +
     'scroll-initial-target scroll-marker-group scroll-target-group scroll-timeline-axis scroll-timeline-name scrollbar-color text-box-edge text-shadow transform-origin view-timeline-axis ' +
     'view-timeline-inset view-timeline-name view-transition-class view-transition-name view-transition-group view-transition-scope -webkit-box-align -webkit-box-direction -webkit-box-flex -webkit-box-ordinal-group ' +
     '-webkit-box-orient -webkit-box-pack -webkit-box-reflect -webkit-font-smoothing -webkit-locale -webkit-mask-box-image -webkit-mask-box-image-outset -webkit-mask-box-image-repeat -webkit-mask-box-image-slice -webkit-mask-box-image-source -webkit-mask-box-image-width -webkit-rtl-ordering -webkit-text-combine ' +
@@ -1246,6 +1249,35 @@ function defineShorthands() {
   for (const g of ['column', 'row']) short(`${g}-rule`, [`${g}-rule-width`, `${g}-rule-style`, `${g}-rule-color`], gapRuleRead, gapRuleWrite);
   short('rule', ['column-rule-width', 'column-rule-style', 'column-rule-color', 'row-rule-width', 'row-rule-style', 'row-rule-color'], (l, v) => { const x = gapRuleRead(l, v); return x === null ? null : [...x, ...x]; },
     (v) => (v.slice(0, 3).every((x, i) => x === v[i + 3]) ? gapRuleWrite(v.slice(0, 3)) : ''));
+  // (Where the rules stop: `cap` at the ends, `junction` at the crossings; `start` and `end` each say both.)
+  const sameAll = (name, parts) => short(name, parts, (l, v) => { if (l.length !== 1) return null; const x = longhandValue(parts[0], l[0]); return x === null || WIDE.has(x) ? null : parts.map(() => x); }, (v) => (v.every((x) => x === v[0]) ? v[0] : ''));
+  const insetRead = (l) => {
+    const groups = [[]];
+    for (const t of l) { if (t === '/') groups.push([]); else groups.at(-1).push(t); }
+    if (groups.length > 2 || groups.some((g) => g.length < 1 || g.length > 2)) return null;
+    const v = groups.map((g) => g.map((t) => { const x = longhandValue('column-rule-inset-cap-start', t); return x === null || WIDE.has(x) ? null : x; }));
+    if (v.flat().includes(null)) return null;
+    const cap = [v[0][0], v[0][1] ?? v[0][0]], junction = v[1] ? [v[1][0], v[1][1] ?? v[1][0]] : cap;
+    return [...cap, ...junction];
+  };
+  const insetWrite = (v) => (v.every((x) => x === v[0]) ? v[0] : `${v[0]} ${v[1]} / ${v[2]} ${v[3]}`);
+  const both = (name, parts, read, write) => short(name, parts, (l, v) => { const x = read(l, v); return x === null ? null : [...x, ...x]; }, (v) => { const n = v.length / 2; return v.slice(0, n).every((x, i) => x === v[i + n]) ? write(v.slice(0, n)) : ''; });
+  const pairRead = (part) => (l) => { if (l.length < 1 || l.length > 2) return null; const x = l.map((t) => longhandValue(part, t)); return x.some((t) => t === null || WIDE.has(t)) ? null : [x[0], x[1] ?? x[0]]; }, pairWrite = ([x, y]) => (x === y ? x : `${x} ${y}`);
+  const R = (g, p) => `${g}-rule-inset-${p}`;
+  for (const g of ['column', 'row']) {
+    two(`${g}-rule-inset-cap`, R(g, 'cap-start'), R(g, 'cap-end'));
+    two(`${g}-rule-inset-junction`, R(g, 'junction-start'), R(g, 'junction-end'));
+    sameAll(`${g}-rule-inset-start`, [R(g, 'cap-start'), R(g, 'junction-start')]);
+    sameAll(`${g}-rule-inset-end`, [R(g, 'cap-end'), R(g, 'junction-end')]);
+    short(`${g}-rule-inset`, ['cap-start', 'cap-end', 'junction-start', 'junction-end'].map((p) => R(g, p)), insetRead, insetWrite);
+  }
+  both('rule-inset-cap', [R('column', 'cap-start'), R('column', 'cap-end'), R('row', 'cap-start'), R('row', 'cap-end')], pairRead(R('column', 'cap-start')), pairWrite);
+  both('rule-inset-junction', [R('column', 'junction-start'), R('column', 'junction-end'), R('row', 'junction-start'), R('row', 'junction-end')], pairRead(R('column', 'junction-start')), pairWrite);
+  sameAll('rule-inset-start', [R('column', 'cap-start'), R('column', 'junction-start'), R('row', 'cap-start'), R('row', 'junction-start')]);
+  sameAll('rule-inset-end', [R('column', 'cap-end'), R('column', 'junction-end'), R('row', 'cap-end'), R('row', 'junction-end')]);
+  both('rule-inset', ['column', 'row'].flatMap((g) => ['cap-start', 'cap-end', 'junction-start', 'junction-end'].map((p) => R(g, p))), insetRead, insetWrite);
+  sameAll('rule-break', ['column-rule-break', 'row-rule-break']);
+  sameAll('rule-visibility-items', ['column-rule-visibility-items', 'row-rule-visibility-items']);
   for (const w of ['width', 'style', 'color']) short(`rule-${w}`, [`column-rule-${w}`, `row-rule-${w}`], (l, v) => { const x = longhandValue(`column-rule-${w}`, v); return x === null || WIDE.has(x) ? null : [x, x]; }, ([a, b]) => (a === b ? a : ''));
   anyOrder('-webkit-text-stroke', ['-webkit-text-stroke-width', '-webkit-text-stroke-color']);
   anyOrder('flex-flow', ['flex-direction', 'flex-wrap']);
