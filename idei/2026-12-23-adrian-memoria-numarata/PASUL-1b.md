@@ -24,3 +24,8 @@ Modelul e antrenat doar câteva ore, deci e mult mai „crud” decât Kronos; u
 
 ## Ce a ieșit
 (se completează după rulare)
+
+## Paza liniei de bază (adăugată de centru, 23 dec 19:25, după greșeala găsită la pasul 1)
+- **Pornirea greutăților e cea a lui Kronos, luată din codul lui (doar citire), nu din memorie** — mai ales pozițiile: la pasul 1 o pornire a pozițiilor de ~50 de ori prea mare a făcut ca linia de bază să nu învețe la mărimea mare și a umflat câștigul tabelului.
+- **Înaintea oricărui braț cu tabel:** B0 la 8 × 512 trebuie să învețe normal (pierderea scade lin) și să fie **mai bun** decât un B0 de 4 × 256 la aceiași pași. Dacă nu: te oprești, cauți greșeala, scrii ce ai găsit. Un câștig al tabelului față de o linie de bază stricată nu se raportează.
+

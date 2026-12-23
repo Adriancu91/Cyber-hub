@@ -6,3 +6,5 @@
 - **Timp egal:** brațele se compară la același buget (pași sau secunde, cum scrie proba), pe aceeași mașină, pe rând.
 - Fiecare braț: cel mult 20 de minute; după fiecare, rezultatul în `rezultate/<proba>/<brat>.json` (mic) și commit.
 - Înaintea fiecărei probe: `PREDICTIE.md`. După: `REZULTAT.md` — tabelul, zgomotul, verdictul după pragul scris, ce n-a mers, **ce nu spune proba**. Totul e SIMULARE pe un model mic: nu promite nimic pentru Kronos.
+- **Paza liniei de bază (centru, 23 dec 19:25):** înaintea oricărei comparații, arată că linia de bază învață cum trebuie — pierderea scade lin și, dacă ai două mărimi, cea mare nu iese mai slabă decât cea mică la aceiași pași. Altfel te oprești și cauți greșeala (azi, într-un studiu al lui Adrian, o pornire a pozițiilor de ~50 de ori prea mare a umflat un câștig). Dacă ai găsit o greșeală după ce ai dat cifre: spui limpede că cifrele vechi nu mai sunt valabile, notezi abaterea înaintea rezultatelor noi și păstrezi rulările vechi separat.
+
