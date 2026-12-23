@@ -1,4 +1,4 @@
-# SIM-3 — predicția (scrisă 2026-12-23 18:25, înainte de orice rulare a SIM-3)
+# SIM-3 — predicția (scrisă 2026-12-23 17:59 (commitul c19eafdd6), înainte de orice rulare a SIM-3)
 
 **Pragurile (din SARCINA.md, neschimbate):** (a) „citește”: la L1, cu pasajul bun, biții răspunsului cu cel puțin 20 % mai puțini decât fără pasaj **și** decât cu pasaj la întâmplare; (b) „merge și fără”: L1 fără pasaj nu e mai slab decât B0 cu mai mult de două ori zgomotul, nici la răspunsuri, nici la textul obișnuit.
 

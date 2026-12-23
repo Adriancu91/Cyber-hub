@@ -3,6 +3,9 @@
 #   F  : ieșirea întreagă (4.096 de rânduri)
 #   C1 : ținta + primele 64 din tabelul numărat (istoria ≤ 3) + 256 la întâmplare (aceleași în tot lotul)
 #   C2 : ținta + 320 la întâmplare (martor)
+#   C1k: ca C1, plus corectura simplă pentru eșantion: logiții celor 256 luați la întâmplare primesc
+#        + log((4096 - 65) / 256), adică fiecare ține locul mai multor rânduri necalculate
+#        (braț de diagnostic, adăugat după ce C1 a picat; fără prag)
 #   python3 sim4.py --brat C1 --samanta 1 --pasi 1200 --date /home/claude/simb-date --iesire ../rezultate/sim4
 import argparse, json, math, os, time
 import numpy as np
@@ -12,7 +15,7 @@ from model import Model, optimizator
 from tabel import Tabel
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--brat", required=True, choices=["F", "C1", "C2"])
+ap.add_argument("--brat", required=True, choices=["F", "C1", "C2", "C1k"])
 ap.add_argument("--samanta", type=int, default=1)
 ap.add_argument("--pasi", type=int, default=1200)
 ap.add_argument("--lot", type=int, default=16)
@@ -34,7 +37,7 @@ for x, y in contopiri:
 lung = np.array(lung)
 
 t0 = time.time()
-tabel = Tabel(antr, H=3, K=64) if a.brat == "C1" else None
+tabel = Tabel(antr, H=3, K=64) if a.brat in ("C1", "C1k") else None
 t_tabel = time.time() - t0
 
 model = Model(vocab=V, d=256, straturi=4, capete=4, fereastra=T)
@@ -62,7 +65,7 @@ def pierdere(x, y):
     if a.brat == "F":
         return F_.cross_entropy(h @ E.t(), tg), V
     N = tg.shape[0]
-    if a.brat == "C1":
+    if a.brat in ("C1", "C1k"):
         cand = torch.cat([tabel.candidati(rr) for rr in x.numpy()], 0)               # [N, 64]
         poz = torch.cat([tg[:, None], cand], 1)                                      # [N, 65]
         nr_rnd = 256
@@ -81,6 +84,8 @@ def pierdere(x, y):
         mem = torch.zeros(N, V, dtype=torch.bool)
         mem.scatter_(1, cand, True)
         dubla |= mem[:, rnd]
+    if a.brat == "C1k":
+        lr_ = lr_ + math.log((V - 65) / nr_rnd)
     lr_ = lr_.masked_fill(dubla, float("-inf"))
     logits = torch.cat([lp, lr_], 1)
     return F_.cross_entropy(logits, torch.zeros(N, dtype=torch.int64)), poz.shape[1] + nr_rnd

@@ -1,4 +1,4 @@
-# SIM-4 — predicția (scrisă 2026-12-23 18:10, înainte de orice rulare lungă)
+# SIM-4 — predicția (scrisă 2026-12-23 17:57 (commitul 7601d8a67), înainte de orice rulare lungă)
 
 **Pragul (din SARCINA.md, neschimbat):** C1 la cel mult 1 % de F (sau sub de două ori zgomotul), calculând cel mult 10 % din rândurile ieșirii. C2 fără prag.
 
@@ -10,3 +10,6 @@
 - Ținta e printre cei 64 din tabel în ~70 % din pozițiile probei.
 - Zgomotul F între semințe: ~0,5–1 %.
 - Rezultatul poate ieși negativ; se scrie așa cum iese.
+
+## Adăugat 2026-12-23 ~18:30, după C1 (+15,9 % față de F s1, adică pragul pică) și înainte de brațul de diagnostic C1k
+C1k = C1 + corectura simplă a eșantionului (`cod/sim4.py`). E doar diagnostic: **nu schimbă verdictul** după pragul scris. Predicția mea: C1k la **+4 %** de F (între +1 % și +8 %), adică mult mai aproape decât C1, dar tot peste 1 %.
