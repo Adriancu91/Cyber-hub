@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Proba cerințelor suitei</title>
+<style>
+  body { font: 14px/1.4 sans-serif; margin: 16px; }
+  li.nu { color: #b00020; } li.da { color: #1b5e20; }
+  #sus { font-weight: bold; }
+</style>
+</head>
+<body>
+<!-- Scrisă de la zero de agentul suita-os (24 dec 2026), pentru Navigator. Nu conține nimic din suită:
+     doar întreabă navigatorul dacă are părțile platformei web pe care le folosește pagina web a suitei
+     (lista și numerele din suita-os/navigator/CERINTE.md). Cheile (A01 …) sunt cele din CERINTE.md.
+     Rezultatul: în pagină și ca JSON în <pre id="rezultat"> (pentru rulatorul Navigatorului). -->
+<p id="sus">Se verifică…</p>
+<ol id="lista"></ol>
+<pre id="rezultat"></pre>
+<script>
+'use strict';
+const P = (o, n) => o != null && n in o;
+const F = (x) => typeof x === 'function';
+const proto = (C, n) => typeof C === 'function' && n in C.prototype;
+const ctx = () => document.createElement('canvas').getContext('2d');
+const C2D = () => (typeof CanvasRenderingContext2D === 'function' ? CanvasRenderingContext2D.prototype : null);
+// [cheie, ce, obligatoriu (1) / se poate lipsi (0), verificarea]
+const V = [
+  ['A01', 'createElement / createElementNS', 1, () => F(document.createElement) && F(document.createElementNS)],
+  ['A02', 'querySelector / querySelectorAll', 1, () => F(document.querySelector) && F(document.querySelectorAll)],
+  ['A03', 'getElementById', 1, () => F(document.getElementById)],
+  ['A04', 'innerHTML / outerHTML', 1, () => proto(Element, 'innerHTML') && proto(Element, 'outerHTML')],
+  ['A05', 'DOMParser (XML)', 1, () => F(window.DOMParser) && new DOMParser().parseFromString('<w:a xmlns:w="u"><w:b/></w:a>', 'application/xml').documentElement.localName === 'a'],
+  ['A06', 'XMLSerializer', 1, () => F(window.XMLSerializer)],
+  ['A07', 'TreeWalker', 1, () => F(document.createTreeWalker)],
+  ['A08', 'XPath (document.evaluate)', 1, () => F(document.evaluate) && typeof XPathResult !== 'undefined'],
+  ['A09', 'getBoundingClientRect', 1, () => proto(Element, 'getBoundingClientRect')],
+  ['A10', 'getClientRects (și pe Range)', 1, () => proto(Element, 'getClientRects') && proto(window.Range, 'getClientRects')],
+  ['A11', 'offsetWidth / scrollHeight', 1, () => proto(HTMLElement, 'offsetWidth') && proto(Element, 'scrollHeight')],
+  ['A12', 'scrollIntoView / scrollTo', 1, () => proto(Element, 'scrollIntoView') && proto(Element, 'scrollTo')],
+  ['A13', 'elementFromPoint / elementsFromPoint', 1, () => F(document.elementFromPoint) && F(document.elementsFromPoint)],
+  ['A14', 'caretRangeFromPoint sau caretPositionFromPoint', 1, () => F(document.caretRangeFromPoint) || F(document.caretPositionFromPoint)],
+  ['A15', 'MutationObserver', 1, () => F(window.MutationObserver)],
+  ['A16', 'ResizeObserver', 1, () => F(window.ResizeObserver)],
+  ['A17', 'IntersectionObserver', 1, () => F(window.IntersectionObserver)],
+  ['A18', 'dataset', 1, () => proto(HTMLElement, 'dataset')],
+  ['A19', 'classList', 1, () => proto(Element, 'classList')],
+  ['B01', 'contentEditable', 1, () => proto(HTMLElement, 'contentEditable') && proto(HTMLElement, 'isContentEditable')],
+  ['B02', 'getSelection / Selection', 1, () => F(window.getSelection) && F(window.Selection)],
+  ['B03', 'Range', 1, () => F(document.createRange) && F(window.Range)],
+  ['B04', 'execCommand', 1, () => F(document.execCommand)],
+  ['B05', 'InputEvent (inputType, getTargetRanges)', 1, () => proto(window.InputEvent, 'inputType') && proto(window.InputEvent, 'getTargetRanges')],
+  ['B06', 'setSelectionRange (câmpuri)', 1, () => proto(HTMLInputElement, 'setSelectionRange') && proto(HTMLTextAreaElement, 'setSelectionRange')],
+  ['B07', 'focus / activeElement', 1, () => proto(HTMLElement, 'focus') && 'activeElement' in document],
+  ['B08', 'CompositionEvent (scrisul cu IME; bibliotecile)', 1, () => F(window.CompositionEvent)],
+  ['C01', 'KeyboardEvent (key, code)', 1, () => proto(window.KeyboardEvent, 'key') && proto(window.KeyboardEvent, 'code')],
+  ['C02', 'PointerEvent', 1, () => F(window.PointerEvent)],
+  ['C03', 'setPointerCapture', 1, () => proto(Element, 'setPointerCapture')],
+  ['C04', 'MouseEvent', 1, () => F(window.MouseEvent)],
+  ['C05', 'WheelEvent', 1, () => F(window.WheelEvent)],
+  ['C06', 'DragEvent / DataTransfer', 1, () => F(window.DragEvent) && F(window.DataTransfer)],
+  ['C07', 'beforeunload', 1, () => 'onbeforeunload' in window],
+  ['C08', 'CustomEvent', 1, () => F(window.CustomEvent)],
+  ['D01', 'ClipboardEvent', 1, () => F(window.ClipboardEvent)],
+  ['D02', 'clipboard.readText / writeText', 1, () => P(navigator.clipboard, 'readText') && P(navigator.clipboard, 'writeText')],
+  ['D03', 'clipboard.read / write + ClipboardItem', 1, () => F(window.ClipboardItem) && P(navigator.clipboard, 'read') && P(navigator.clipboard, 'write')],
+  ['E01', 'matchMedia', 1, () => F(window.matchMedia)],
+  ['E02', 'getComputedStyle', 1, () => F(window.getComputedStyle)],
+  ['E03', 'variabile CSS din script', 1, () => { const d = document.createElement('div'); d.style.setProperty('--proba', '7'); return d.style.getPropertyValue('--proba').trim() === '7'; }],
+  ['E04', 'FontFace / document.fonts', 1, () => F(window.FontFace) && 'fonts' in document],
+  ['E05', 'queryLocalFonts', 0, () => 'queryLocalFonts' in window],
+  ['E06', 'requestAnimationFrame', 1, () => F(window.requestAnimationFrame)],
+  ['E07', 'element.animate', 1, () => proto(Element, 'animate')],
+  ['F01', 'canvas 2D', 1, () => !!ctx()],
+  ['F02', 'getImageData / putImageData / ImageData', 1, () => F(window.ImageData) && !!C2D() && 'getImageData' in C2D() && 'putImageData' in C2D()],
+  ['F03', 'drawImage', 1, () => !!C2D() && 'drawImage' in C2D()],
+  ['F04', 'Path2D', 1, () => F(window.Path2D)],
+  ['F05', 'globalCompositeOperation', 1, () => !!C2D() && 'globalCompositeOperation' in C2D()],
+  ['F06', 'filter pe canvas', 1, () => !!C2D() && 'filter' in C2D()],
+  ['F07', 'gradiente și modele', 1, () => !!C2D() && ['createLinearGradient', 'createRadialGradient', 'createConicGradient', 'createPattern'].every((n) => n in C2D())],
+  ['F08', 'measureText', 1, () => !!C2D() && 'measureText' in C2D()],
+  ['F09', 'toBlob în JPEG (nu doar PNG)', 1, () => new Promise((ok) => { const c = document.createElement('canvas'); c.width = c.height = 2; if (!F(c.toBlob)) return ok(false); c.toBlob((b) => ok(!!b && b.type === 'image/jpeg'), 'image/jpeg', 0.9); })],
+  ['F10', 'createImageBitmap', 1, () => F(window.createImageBitmap)],
+  ['F11', 'Image / decode()', 1, () => F(window.Image) && proto(HTMLImageElement, 'decode')],
+  ['F12', 'SVG din script (getBBox)', 1, () => proto(window.SVGGraphicsElement, 'getBBox')],
+  ['F13', 'SVG foreignObject', 1, () => F(window.SVGForeignObjectElement)],
+  ['F14', 'EyeDropper', 0, () => 'EyeDropper' in window],
+  ['F15', 'OffscreenCanvas (bibliotecile PDF și OCR)', 1, () => F(window.OffscreenCanvas)],
+  ['F16', 'DOMMatrix (biblioteca PDF)', 1, () => F(window.DOMMatrix)],
+  ['G01', 'Blob / File', 1, () => F(window.Blob) && F(window.File)],
+  ['G02', 'URL.createObjectURL', 1, () => F(URL.createObjectURL) && F(URL.revokeObjectURL)],
+  ['G03', 'FileReader', 1, () => F(window.FileReader)],
+  ['G04', 'Blob.arrayBuffer / text', 1, () => proto(window.Blob, 'arrayBuffer') && proto(window.Blob, 'text')],
+  ['G05', '<input type=file>', 1, () => { const i = document.createElement('input'); i.type = 'file'; return i.type === 'file' && 'files' in i; }],
+  ['G06', '<a download>', 1, () => proto(HTMLAnchorElement, 'download')],
+  ['G07', 'showOpenFilePicker / showSaveFilePicker', 0, () => F(window.showOpenFilePicker) && F(window.showSaveFilePicker)],
+  ['G08', 'showDirectoryPicker + dosarul', 0, () => F(window.showDirectoryPicker) && proto(window.FileSystemDirectoryHandle, 'values') && proto(window.FileSystemDirectoryHandle, 'getFileHandle')],
+  ['G09', 'createWritable', 0, () => proto(window.FileSystemFileHandle, 'createWritable')],
+  ['G10', 'queryPermission / requestPermission', 0, () => proto(window.FileSystemHandle, 'queryPermission') && proto(window.FileSystemHandle, 'requestPermission')],
+  ['G11', 'IndexedDB', 1, () => typeof indexedDB === 'object' && indexedDB !== null],
+  ['G12', 'localStorage', 1, () => { try { localStorage.setItem('suita-proba', '1'); const ok = localStorage.getItem('suita-proba') === '1'; localStorage.removeItem('suita-proba'); return ok; } catch { return false; } }],
+  ['G13', 'navigator.storage.persist', 0, () => P(navigator.storage, 'persist')],
+  ['G14', 'CompressionStream / DecompressionStream', 1, () => F(window.CompressionStream) && F(window.DecompressionStream)],
+  ['G15', 'TextEncoder / TextDecoder (și windows-1250)', 1, () => F(window.TextEncoder) && F(window.TextDecoder) && new TextDecoder('windows-1250').decode(new Uint8Array([0xBA])) === 'ş'],
+  ['G16', 'crypto.subtle', 1, () => typeof crypto === 'object' && !!crypto.subtle && F(crypto.subtle.digest)],
+  ['G17', 'getRandomValues / randomUUID', 1, () => F(crypto.getRandomValues) && F(crypto.randomUUID)],
+  ['G18', 'structuredClone', 1, () => F(window.structuredClone)],
+  ['G19', 'fetch', 1, () => F(window.fetch)],
+  ['G20', 'URL / URLSearchParams', 1, () => F(window.URL) && F(window.URLSearchParams)],
+  ['G21', 'ReadableStream (biblioteca PDF)', 1, () => F(window.ReadableStream)],
+  ['H01', 'setTimeout / setInterval / queueMicrotask', 1, () => F(window.setTimeout) && F(window.setInterval) && F(window.queueMicrotask)],
+  ['H02', 'performance.now', 1, () => typeof performance === 'object' && F(performance.now)],
+  ['H03', 'Worker (și de tip module)', 1, () => F(window.Worker)],
+  ['H04', 'MessageChannel', 1, () => F(window.MessageChannel)],
+  ['H05', 'WebAssembly cu SIMD (OCR)', 1, () => typeof WebAssembly === 'object' && WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]))],
+  ['H06', 'Promise.withResolvers (biblioteca PDF)', 1, () => F(Promise.withResolvers)],
+  ['I01', '<video> cu .webm (VP8)', 1, () => F(window.HTMLVideoElement) && document.createElement('video').canPlayType('video/webm; codecs="vp8, vorbis"') !== ''],
+  ['I02', '<audio> cu .mp3', 1, () => F(window.HTMLAudioElement) && document.createElement('audio').canPlayType('audio/mpeg') !== ''],
+  ['I03', 'AudioContext / OfflineAudioContext', 1, () => F(window.AudioContext) && F(window.OfflineAudioContext) && proto(window.BaseAudioContext || window.AudioContext, 'decodeAudioData')],
+  ['I04', 'MediaRecorder cu .webm (VP8 + Opus)', 1, () => F(window.MediaRecorder) && MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')],
+  ['I05', 'getUserMedia', 1, () => P(navigator.mediaDevices, 'getUserMedia')],
+  ['I06', 'getDisplayMedia', 0, () => P(navigator.mediaDevices, 'getDisplayMedia')],
+  ['I07', 'captureStream pe canvas', 1, () => proto(window.HTMLCanvasElement, 'captureStream')],
+  ['I08', 'VideoFrame + MediaStreamTrackProcessor', 0, () => F(window.VideoFrame) && 'MediaStreamTrackProcessor' in window],
+  ['I09', 'speechSynthesis', 1, () => typeof speechSynthesis === 'object' && F(window.SpeechSynthesisUtterance)],
+  ['J01', 'requestFullscreen', 1, () => proto(Element, 'requestFullscreen')],
+  ['J02', 'print', 1, () => F(window.print)],
+  ['J03', 'window.open', 1, () => F(window.open)],
+  ['J04', 'navigator.userAgent', 0, () => typeof navigator.userAgent === 'string'],
+  ['J05', 'history.pushState', 1, () => F(history.pushState)],
+  ['J06', 'screen / devicePixelRatio', 1, () => typeof screen === 'object' && typeof devicePixelRatio === 'number'],
+  ['K01', 'Intl.DateTimeFormat în română', 1, () => new Intl.DateTimeFormat('ro-RO', { month: 'long' }).format(new Date(2026, 11, 24)) === 'decembrie'],
+  ['K02', 'Intl.NumberFormat în română', 1, () => new Intl.NumberFormat('ro-RO').format(1234.5) === '1.234,5'],
+  ['K03', 'Intl.Collator în română', 1, () => ['ț', 'ș', 't', 's', 'a', 'ă'].sort(new Intl.Collator('ro').compare).join('') === 'aăsștț'],
+  ['K04', 'String.normalize', 1, () => 'ș'.normalize('NFD').length === 2],
+  ['K05', 'expresii regulate cu \\p{…}', 1, () => /^\p{L}+$/u.test('ăîșț')],
+];
+(async () => {
+  const out = [];
+  for (const [k, ce, ob, f] of V) {
+    let da = false, eroare = null;
+    try { da = !!(await f()); } catch (e) { eroare = String(e && e.message || e); }
+    out.push({ k, ce, ob: !!ob, da, eroare });
+    const li = document.createElement('li');
+    li.className = da ? 'da' : 'nu';
+    li.textContent = `${k} ${da ? 'DA' : 'NU'} — ${ce}${ob ? '' : ' (se poate lipsi)'}${eroare ? ' — eroare: ' + eroare : ''}`;
+    document.getElementById('lista').appendChild(li);
+  }
+  const ob = out.filter((x) => x.ob), da = out.filter((x) => x.da).length, dob = ob.filter((x) => x.da).length;
+  const sus = `Toate: ${da} / ${out.length} · obligatorii: ${dob} / ${ob.length}`;
+  document.getElementById('sus').textContent = sus;
+  const json = JSON.stringify({ proba: 'suita-os/navigator 1', toate: [da, out.length], obligatorii: [dob, ob.length], lipsa: out.filter((x) => !x.da).map((x) => x.k) });
+  document.getElementById('rezultat').textContent = json;
+  console.log(json);
+  document.title = sus;
+})();
+</script>
+</body>
+</html>
