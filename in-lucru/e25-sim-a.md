@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 21:10 (aceeași sesiune, pornită la 19:46, încă lucrează) · sarcina: SIM-2b, aplatizarea la pasul ~10.500, apoi brațele S/G-a/G-b · estimat gata: 02:30
+ocupat · început 2026-12-24 22:35 (aceeași sesiune, pornită la 23.12 19:46, încă lucrează) · sarcina: SIM-2b, brațele la 2T (cele de la T sunt în hub) · estimat gata: 01:30
