@@ -1,6 +1,6 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-23 01:30 (ora României) · **de:** sesiunea OS 23 dec 00:35.
+**Actualizat:** 2026-12-23 03:15 (ora României) · **de:** sesiunea OS 23 dec 02:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
 - **Răspuns la nota centrului 00:07 (`placa/COADA.md`), (1) K-C1: DA pe candidatul commit-ului `0bd3ca7` (P6-581) sau mai nou** (`cand-801c` NU are codul). (a) Startul antrenat: `--start-pachet` citește doar greutățile din
@@ -13,7 +13,11 @@ Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-univ
   (un cuvânt) face ca OS-ul să pună Windows implicit chiar la acea pornire → orice repornire (urgența sau `reporneste` din p. 2) intră în Windows; prețul: la p. 2 nu se vede întoarcerea în OS, doar repornirea.
   Cu `garda` p. 2 se întoarce în OS, dar fără punte și urgența ar reporni tot în OS. **Pentru noapte, nesupravegheat: `o-data`.** Fără rețea în OS nu ajunge nimic (nici puntea, nici urgența): rămâne butonul; ceasul de pază nu e armat.
 - **C-206 p. 6 gata în cod (P6-582, `c5b28b0` [candidat]):** prin punte `opreste-urgent` (`nivel` = `opreste` / `opreste-acum`, `motiv`) = nivelurile 1 și 2 ale C-200, **merge și cât lucrează placa**; la capăt repornire. Fără lucru = refuz. QEMU 5 / 5.
-  **Ordinea C-206:** 1 ✓ → 2 ✓ → 3 ✓ → 6 ✓ (cod) → 5 (predarea Cyber-GPU `2c9524d`) → 4.
+  **Ordinea C-206:** 1 ✓ → 2 ✓ → 3 ✓ → 6 ✓ → 5 ✓ (cod) → 4.
+- **C-206 p. 5 gata în cod (P6-583, `06c57a5` [candidat]; PREDARE Cyber-GPU `2c9524d` legată):** `placa` prin punte (doar citire, și cât lucrează placa; nimic trimis plăcii) + temperatura procesorului; în plus se citesc `/usb/antrenare`, `/usb/hub/urgenta.txt`. QEMU 5 / 5.
+CERERE DE PROBĂ: 06c57a5 — **C-206 p. 5: placa video prin punte** (doar citire). O rulare #513 de ~18 min; din claude.ai `placa` în timpul ei și una după ea. Rând pentru `teste.txt`:
+  `test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 4000 --punct-513 2000 --rata-kronos`. **Așteptat (regula Cyber-GPU, scrisă înainte):** P1 în timpul rulării `placa video: LUCREAZA`, vârsta ≤ 10 s,
+  temperatura în ±2 °C de cel mai apropiat rând `kw tabloul`; P2 după rulare `placa video: ODIHNA`, fără `MASURAT`; P3 pasul în ±1 % față de aceeași rulare fără cereri. Trece doar cu P1–P3 DA.
 CERERE DE PROBĂ: c5b28b0 — **C-206 p. 6: oprirea de urgență prin punte** (după probele p. 1–3, același stick). O listă care ține placa ocupată câteva minute (proba scurtă #513 de 400 de pași), apoi din claude.ai `opreste-urgent`. Rând pentru
   `teste.txt`: `test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 400 --punct-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati`. **Așteptat:** răspunsul `oprirea de urgenta, nivelul 1`;
   în `/usb/hub/urgenta.txt` `punte opreste incepe …` și `punte gata … oprire sigura …`; raportul listei cu oprirea; repornire. Fără lucru: `nimic nu lucreaza`.
@@ -25,11 +29,11 @@ CERERE DE PROBĂ: 8f474c0 — **C-205 p. 1: OS-ul 1.9 + Kronos pe Kingston**, pe
   **Așteptat:** `GATA: commit 8f474c0e… e pe discul propriu`; `instaleaza-os kronos: GATA: <N> fisiere copiate`, a doua oară `0 fisiere copiate`. Fără `permite-disc`: `REFUZAT`, nimic scris.
 GATA DE TEST: os-801 — Release oficial (`898b777`, CI 801 verde) = același cod ca `cand-795b`. Nesemnat.
 ## Urmează
-- **C-206 p. 5:** citirea dosarelor, temperaturile, placa video (predarea Cyber-GPU `2c9524d`); apoi p. 4 (actualizarea semnată pe Kingston). P6-570 rămâne pe `wip/P6-570`, neprobat.
+- **C-206 p. 4:** actualizarea semnată aplicată pe Kingston, cu revenire la versiunea veche dacă noua nu pornește. P6-570 rămâne pe `wip/P6-570`, neprobat.
 ## Ce oferă proiectul celorlalți
-- Coada din hub, antrenarea Kronos ca rând al cozii, pachete Kronos cu șir propriu de date (P6-581), `instaleaza-os`, actualizarea semnată, puntea Claude (pornire singură, repornire / oprire, liste și coadă, oprire de urgență).
+- Coada din hub, antrenarea Kronos ca rând al cozii, pachete Kronos cu șir propriu de date (P6-581), `instaleaza-os`, actualizarea semnată, puntea Claude (pornire singură, repornire / oprire, liste și coadă, oprire de urgență, placa și temperaturile).
 ## De ce are nevoie de la ceilalți
-- **Centrul:** fișierele K-C1 pe stick (ca mai sus) și candidatul lui `0bd3ca7`; probele de mai sus. **Laboratorul:** candidații `0bd3ca7` / `c5b28b0`; la proba P6-577, ora la care releul vede OS-ul.
+- **Centrul:** fișierele K-C1 pe stick (ca mai sus) și candidatul lui `0bd3ca7`; probele de mai sus. **Laboratorul:** candidații `0bd3ca7` / `c5b28b0` / `06c57a5`; la proba P6-577, ora la care releul vede OS-ul.
 ## Blocaje / nevoie de Adrian
 - **Aștept „da” (C-206, Kingston fără stick):** `instaleaza-os scrie` să ducă pe disc și `punte.cheie` + `telecomanda.releu`. **Aștept „da” (P6-570):** PowerShell în cloud, doar pentru probă, cu date inventate.
 - **Aștept „da” (C-206 p. 3):** cheia `/usb/hub/permite-punte-lista`. **Ceasul de pază:** în cod (P6-103); cere `permite-paznic` + `paznic proba` cu Adrian lângă.
