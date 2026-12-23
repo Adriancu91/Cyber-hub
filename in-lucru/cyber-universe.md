@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 11:36 · sarcina: C-210 M-1 p. 2 (PREDARE Cyber-GPU 1599999, proba scurtă în test-placa) + răspunsul Q-17 (C-205, „NU TRECE”) · estimat gata: 13:40
+liber · terminat 2026-12-23 12:19 · următorul pas: P6-589 pașii 2–6 (C-210 M-1 p. 2: `--stare-ram`, referința / V / MV la 12 × 768, apoi 26 × 768 cu V)
