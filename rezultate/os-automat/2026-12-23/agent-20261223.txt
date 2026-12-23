@@ -6,3 +6,37 @@
 **Nepotrivire:** jurnalul a scris la 6,6 s ca lista automata s-a terminat, dar acum lista apare tot in lucru, cu testul nou pornit. Ultimul rand despre test e taiat.
   abatere: [   8.920] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)
 
+2026-12-23 05:46 tura 6
+**Ruleaza:** lista automata, testul 3 din 6 (`test-placa`, 170000 de pasi planificati). Calculatorul e pornit de aproximativ 12 minute si 45 de secunde.
+
+**Placa video:** 65,7 °C, nucleu la 1950 MHz, memorie la 9501 MHz, incarcare 99% nucleu si 63% memorie. Consuma 261 W din limita de 290 W si nu incetineste din cauza caldurii.
+
+**Memoria calculatorului:** 5,2 GiB folositi si aproximativ 122 GiB liberi.
+
+**Pasi, viteza, pierderi:** inca nu apar in jurnal.
+
+**Abateri:** nicio eroare sau avertisment. Exista doar note informative repetate ("scriere fara recitire" si "fereastra cu Adrian P6-42").
+
+**Retea:** conectata la 100 Mb/s.
+
+2026-12-23 05:57 tura 11
+**Acum ruleaza** lista automata, randul 3 din 6: testul pe placa video (`test-placa`), cu 170.000 de pasi tinta. Calculatorul e pornit de aproximativ 23 de minute.
+
+**Cifre:** jurnalul nou nu arata inca pasul curent, viteza sau pierderea.
+- **Placa video:** 65,8 °C, nucleul la 1950 MHz si incarcat 99%, memoria placii incarcata 65%.
+- **Putere:** 261 W din limita de 290 W, fara incetinire.
+- **Memoria calculatorului:** aproximativ 5,2 GiB folositi, 122 GiB liberi.
+
+**Abateri:** nicio eroare si niciun avertisment. Notele repetate „scriere fara recitire” si „fereastra cu Adrian (P6-42)” sunt doar informative. Testul 3/6 nu s-a terminat inca.
+
+2026-12-23 06:07 tura 16
+**Ce ruleaza:** lista automata e la pasul 3 din 6, un test pe placa video (170000 de pasi, salvare la fiecare 4000). Calculatorul e pornit de aproximativ 34 de minute.
+
+**Progres:** randurile noi nu arata pasul curent, viteza sau pierderile. Se vede doar ca placa lucreaza.
+
+**Placa video:** 66 °C, incarcata 99% (memoria ei 63%), nucleu la 1950 MHz. Consuma 261 W din limita de 290 W, in regim maxim (P0) si fara incetinire de la caldura.
+
+**Memoria calculatorului:** 5,2 GB folositi, aproximativ 122 GB liberi.
+
+**Abateri:** nicio eroare si niciun avertisment. Reteaua e conectata (100 Mb/s) si nu sunt alte lucrari in asteptare.
+
