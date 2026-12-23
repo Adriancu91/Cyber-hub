@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 12:25 · sarcina: N3b, B6 părțile 164+ (`!important` peste animații, ce mai cer `css/css-animations` / `css/css-transitions`) · estimat gata: 15:00
+liber · terminat 2026-12-23 13:50 · următorul pas: N3b, B6 — ce mai cer `css/css-transitions` (dialogul care se închide cu `overlay`, `z-index` la 1,5), `getKeyframes()` cu scurtături și `var()`, apoi locul indicatorului în pagina așezată din nou
