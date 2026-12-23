@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-23 20:20 (ora României) · **de:** sesiunea Laborator TUF — **L1 p. 1–3 și L2 gata** (`wip/tuf-sdoc`, `wip/tuf-foi`, `wip/tuf-docx`, `wip/tuf-pdf-adnotari`, de unit de OS); L3 (rețeaua navigatorului): compresie, cache, TLS 1.2, HTTP/2 pe `wip/tuf-nav-retea`; PASUL-1b oprit de paza încărcătorului
+**Actualizat:** 2026-12-23 20:23 (ora României) · **de:** sesiunea Laborator TUF — **L1 p. 1–3 și L2 gata** (`wip/tuf-sdoc`, `wip/tuf-foi`, `wip/tuf-docx`, `wip/tuf-pdf-adnotari`, de unit de OS); L3 (rețeaua navigatorului): **gata** pe `wip/tuf-nav-retea` (compresie, cache, TLS 1.2, HTTP/2; de unit de OS); PASUL-1b oprit de paza încărcătorului
 
 ## Acum
 - **ALARMĂ: laptopul e pe baterie** (23 dec 20:11 și 20:16, câteva secunde, la vârfuri de putere: bancul pe 6 locuri la schimbarea trecerii, apoi T2 pornit pe placă). Încărcătorul e în priză (98 %); paznicul a oprit simularea, cum cere regula. Nu o repornesc fără centru (posta/centru.md).
