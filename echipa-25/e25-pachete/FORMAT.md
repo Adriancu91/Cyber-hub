@@ -414,3 +414,36 @@ fiecare pereche, toate potrivirile `finditer` cu toate grupurile, `match`, `full
 `split` → o sumă SHA-256 pe tipar. **216 / 216 identice.** 127 din cele 176 de tipare reale au potriviri în texte.
 Stricările de probă: 8 stricări ale motorului, toate pică după întărirea probei (§ PREDICTIE.md, runda a cincea).
 **Neportat încă:** C2 însuși (faptele, șabloanele, `Random(1126)`); urmează pe acest motor.
+
+## 23. Filtrul articolelor Wikipedia (runda a șasea, C2 prima bucată; `unelte/conversatie_wikipedia.py` v3, din cod și măsurat)
+Unealta (Kronos `09d1022`, fișierul neschimbat față de `8414767`) e folosită de C2 (`conversatie_chat.candidati`), de
+`conversatie_text.py` și de `conversatie_tipuri.py`. Crate-ul: `pachet_kronos::wiki` (`Filtru::nou()` compilează o dată
+cele 30 de tipare și listele de cuvinte, copiate neschimbate ca date).
+- **`articole`**: fișierul citit ca text (rânduri universale: `\r\n`, `\r` → `\n`), tăiat la `<|endoftext|>`; ultima
+  bucată intră doar dacă nu e goală după `strip()`. Citirea pe bucăți de 64 Mi caractere dă același rezultat.
+- **`curata_inceputul(articol, paranteza_max=60)`**: primul rând al lui `articol.strip()`, cu `strip()`; refuzat dacă
+  e gol, dacă primul caracter nu e `isupper()` (tabel nou, `src/unicode_sus.rs`, scos din Python 3.12 de
+  `proba/tabel_sus.py`; include literele „Other_Uppercase”: `Ⅷ`, `Ⓐ`), dacă are unul din `= | { } [ ] < > # * •`,
+  paranteze neîmperecheate sau una în alta, sau o paranteză cu mai mult de `paranteza_max` caractere înăuntru. Altfel:
+  parantezele (cu spațiile dinainte) scoase, `\s{2,}` → un spațiu, spațiile dinaintea `, . ; :` scoase, `strip()`.
+- **`pereche_din(articol, 60, 30)`**: prima propoziție (tăierea `_PROPOZITII`), cu `_PREFIX` „X este / sunt / a fost /
+  au fost …”, nu ruptă (`propozitie_rupta`: 7 reguli, în ordine), X nu începe cu „Un, O, În, La, …” (18 cuvinte),
+  40–350 de caractere, terminată în `. ! ?`, cel mult 30 de cuvinte, fără „ǎ”, fără `_RUPT`, liste (`are_lista`),
+  numerale fără „de” (`numeral_fara_de`, cu `int()` pe cifrele oricărui alfabet) și acord greșit. Apoi felul: „om”
+  (6 reguli: paranteza cu anii / „n.”, meseria, „fiul / fiica”, naționalitatea, `PERSOANE_IN_PLUS`, „născut / decedat”,
+  „un fost / o fostă”; anulat de un loc sau de `NEPERSOANE_IN_PLUS`), „loc” (cu „din / în / situat”), altfel „ce”;
+  `mic` (sate, sportivi), `poate_om` (2–4 cuvinte cu literă mare). Ordinea cheilor din dicționar: `tip, intrebare,
+  raspuns, mic, lungime, x, verb, poate_om` (`lungime` = `len(articol)`, în caractere).
+- **De știut, din cod (sigur: urmărit de două ori și arătat de probă):** `corp = articol[len(paragraf):]` taie din
+  articolul **ne**curățat cu lungimea paragrafului curățat: la articolele care încep cu `\n` (toate, în afară de primul
+  din fișier), `corp` începe cu ultimele caractere ale primului paragraf. Crate-ul face la fel (proba o prinde).
+- **Două reguli care nu pot schimba nimic** (sigur: drumul urmărit de două ori, iar stricarea lor trece proba):
+  (a) „prescurtare și sub 40 de caractere” (`rstrip(".!?")`): răspunsul are aceeași lungime ca prima propoziție, iar
+  pragul de 40 îl refuză oricum; (b) `x[0].lower()`: X începe mereu cu `[A-ZĂÂÎȘȚ]` (tiparul `_PREFIX`), unde litera
+  mică simplă și cea întreagă coincid. Nu sunt greșeli: doar cod fără efect.
+- **`greseala_de_tipar`**, **`oamenii_dupa_prenume`**: ca în unealtă (numărătorile se dau ca `BTreeMap`).
+**Proba** (`tests/wiki.rs`, date din `proba/valori_wiki.py`): 4.081 de articole (cele 131 din hub, 1.509 variante cu
+alt paragraf primul, 2.362 de propoziții ca articole, 79 scrise de noi) × 3 seturi de parametri + `curata_inceputul`
+× 2, plus 2.441 de propoziții prin filtre (cu `greseala_de_tipar` pe 3 praguri) și `oamenii_dupa_prenume` (minim 1–3):
+**6.525 / 6.525 de rânduri identice**, SHA-256 `79cfa213…`. 133 de perechi (97 „ce”, 26 „om”, 10 „loc”).
+**Neportat încă din C2:** `text_din`, `cheie_subiect`, `bucati`, `necunoscute` (ortografia), faptele, șabloanele, `Random(1126)`.

@@ -296,3 +296,40 @@ ultimului `\n`. Dacă ies diferențe, le scriu aici întâi și abia apoi repar 
   `\w` = `isalpha` (14). Toate 8 pică.
 - Timpul: proba durează ~17 s optimizată, ~110 s fără; am pus `[profile.test] opt-level = 2` în `Cargo.toml`, ca
   `cargo test` întreg să rămână sub un minut (35 s aici).
+
+## Runda a șasea — C2, prima bucată: `pereche_din` (filtrul articolelor), scrisă ÎNAINTE de cod și de probă (22:1x)
+Ce portez: din `unelte/conversatie_wikipedia.py` (Kronos `09d1022`, fișierul neschimbat față de `8414767`):
+`articole`, `curata_inceputul`, `pereche_din`, `propozitie_rupta`, `are_lista`, `numeral_fara_de`, `greseala_de_tipar`,
+`oamenii_dupa_prenume`, în `pachet_kronos::wiki`, pe motorul `rex`.
+Ce rulez: `proba/valori_wiki.py` (Python 3.12, doar biblioteca standard) importă unealta Kronos **neschimbată** și scrie,
+rând cu rând, ce dă fiecare funcție pe: (a) articolele din `tests/aur/curatare/wikipedia_ro/antrenare.txt` (prin
+`articole`); (b) aceleași articole, cu fiecare paragraf pus pe rând primul (text scris de oameni, multe începuturi noi);
+(c) fiecare propoziție a lor ca articol de un paragraf; (d) ~50 de articole scrise de noi pentru ramurile rare (oameni cu
+„(n. …)”, ani, meserii, naționalități, „fiul / fiica”, locuri cu „din / în”, liste, numerale, acordul, propoziții rupte,
+cuvinte lipite, prescurtări, „ǎ”, paranteze lungi / una în alta, semne interzise, cifre din alte alfabete, „İ”).
+Plus `greseala_de_tipar` cu numărătorile cuvintelor din aceleași texte (trei perechi raport / maxim) și
+`oamenii_dupa_prenume` pe toți candidații (minim 1, 2, 3).
+
+**Pragul (nu se schimbă):** fiecare rând identic (și suma SHA-256 a întregului fișier). Ca proba să nu fie prea slabă:
+cel puțin 30 de intrări dau o pereche, fiecare fel („om”, „loc”, „ce”) apare de cel puțin 3 ori, cel puțin o pereche e
+schimbată de `oamenii_dupa_prenume`; iar 5 stricări de probă ale crate-ului trebuie să pice toate: (1) `corp` tăiat din
+textul fără `strip()` (adică fără decalajul lui Python), (2) `isupper` = doar categoria Lu, (3) prioritatea `or` / `and`
+din `numeral_fara_de` schimbată, (4) fără `rstrip(".!?")` la prescurtare, (5) `x[0].lower()` cu litera mică simplă în
+loc de `lower()`. Dacă acoperirea nu ajunge, întăresc intrările, nu pragul.
+Ce cred că iese: identic pe toate după cel mult o reparație; riscurile, în ordine: (1) decalajul `articol[len(paragraf):]`
+(paragraful vine din `articol.strip()`, dar se taie din `articol`, care începe cu `\n`); (2) `isupper` pe litere în afara
+ASCII (tabel nou scos din Python); (3) `int()` pe cifre din alte alfabete și numere foarte mari; (4) `split()` al lui
+Python (spațiile `\x1c–\x1f`); (5) stricarea (2) și (5) ar putea trece (textele românești au puține litere ciudate) —
+atunci adaug intrări cu ele.
+
+### Rezultatul (scris după probă, 22:1x)
+- Prima rulare: **6.521 / 6.521 de rânduri identice** (fără nicio reparație; riscurile (1)–(4) n-au dat diferențe).
+  Acoperirea a trecut pragul: 131 de perechi (95 „ce”, 26 „om”, 10 „loc”), 1 schimbare din `oamenii_dupa_prenume`.
+- Stricările: (2) `isupper` = doar Lu **pică** (2 rânduri), (3) prioritatea `or` / `and` **pică** (13 rânduri);
+  **trei au trecut**: (1) decalajul `corp`, (4) fără `rstrip`, (5) litera mică simplă.
+  - (1): proba era prea slabă (niciun articol nu avea mai multe rânduri goale la început). Întărită la intrări: 2 articole
+    scrise de noi care încep cu 7 rânduri goale și se termină în „… fagul” / „… Fagul ” → acum (1) **pică** (5 rânduri).
+    După întărire: **6.525 / 6.525 identice**, SHA-256 `79cfa213…`; 133 de perechi (97 / 26 / 10).
+  - (4) și (5) **nu pot pica**, cu nicio intrare: sunt reguli fără efect în unealtă (FORMAT.md §23; drumul urmărit de
+    două ori). Predicția mea că toate 5 pică a fost greșită aici; pragul rămâne cum a fost scris, iar rezultatul e
+    notat așa: 3 / 5 stricări pică, 2 / 5 sunt echivalente cu codul corect.

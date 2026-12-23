@@ -132,3 +132,9 @@ ca `re` din Python 3.12.3 (216 / 216 sume identice, cu tiparele de stres). Ce ma
 (nu e în Git; se face din toată Wikipedia, pasul `candidati`, care mai cere `lucru/romana_raspunsuri_r2/antrenare.jsonl`,
 nici el în Git) + `docs/conversatie/chat_deoparte_titluri.json` și `examen_chat.json` (în Git). Proba de aur a lui C2 se
 poate face pe candidați scriși de noi în forma lui `candidati.jsonl` (sau pe candidații scoși din cele 127 de articole).
+
+## 7. Runda a șasea: C2, prima bucată
+`pereche_din` și filtrele lui (`unelte/conversatie_wikipedia.py`) sunt portate în `pachet_kronos::wiki` și dovedite
+identice cu unealta pe 6.525 de rânduri (FORMAT.md §23). Rândul C2 rămâne „citit” până se portează restul:
+`text_din` (`conversatie_text.py`), `cheie_subiect`, `bucati` / `bucati_interzise` / `bucati_examene`, `necunoscute`
+(`ortografie_ro.py`, cere lista de cuvinte), apoi faptele și șabloanele cu `Random(1126)`.

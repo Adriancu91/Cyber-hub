@@ -14,6 +14,8 @@
 //!   ([`pyrandom`]); [`pyjson`]: JSON și numerele scrise exact ca Python.
 //! - [`curatare`]: textul brut → text curat (`unelte/curata_date_ws.py`, proză și cod simplu), cu NFC, `lower()`
 //!   ([`text_py`]) și BLAKE2b ([`blake2b`]) scrise de noi.
+//! - [`rex`]: expresiile regulate ale uneltelor Kronos (ca `re` din Python 3.12); [`wiki`]: filtrul articolelor Wikipedia
+//!   al conversației (`unelte/conversatie_wikipedia.py`, `pereche_din`).
 //!
 //! Nu face: `start_f32.kgr` (greutățile de start se trag pe placă, cu generatorul plăcii; vezi `../FORMAT.md` §7, Î5).
 //! Fără `std`, fără dependențe: se poate lega în nucleul OS-ului.
@@ -45,6 +47,8 @@ pub mod text_py;
 pub mod tragere;
 pub mod unicode_clase;
 pub mod unicode_nfc;
+pub mod unicode_sus;
+pub mod wiki;
 
 use alloc::format;
 use alloc::string::String;
