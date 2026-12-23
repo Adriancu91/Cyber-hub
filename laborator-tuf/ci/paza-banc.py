@@ -7,8 +7,9 @@ Runs by itself, every 5 seconds:
   frozen at once: every process under the CI loop (ci-tuf.sh: candidat.sh, its builds and QEMU) and under the
   candidate clock (candidat-ceas.sh) gets SIGSTOP. Nothing is killed; the relay, the Dispatcher and the sessions are
   not touched. After 10 minutes on mains without a break everything gets SIGCONT, and the bench goes to 2 slots
-  (from its next pass), then up one slot per hour of quiet, to at most 4;
-- the heat: if the processor stays above 88 C for 5 minutes, one slot less (down to 2), from the next pass;
+  (from its next pass), then up one slot per hour of quiet, to at most 8;
+- the heat: if the processor stays above 95 C for more than a minute, one slot less (down to 2), from the next pass
+  (order of 23 Dec 20:45, from Adrian's decision at 20:43: 8 slots, turbo off);
 - the slots live in ~/laborator-ci/locuri, which ci-tuf.sh reads at the start of each pass;
 - every battery event is an ALARM line in posta/centru.md of the hub (committed and pushed), and in the log
   ~/laborator-ci/paza-banc.log (also one line every 10 minutes with the temperature and the state).
@@ -28,8 +29,8 @@ CI = Path.home() / "laborator-ci"
 SLOTS = CI / "locuri"
 LOG = CI / "paza-banc.log"
 HUB = Path(__file__).resolve().parents[2]
-TICK, CALM_S, HOT_C, HOT_S, RAISE_S = 5, 600, 88.0, 300, 3600
-MAX_SLOTS, MIN_SLOTS = 4, 2
+TICK, CALM_S, HOT_C, HOT_S, RAISE_S = 5, 600, 95.0, 60, 3600
+MAX_SLOTS, MIN_SLOTS = 8, 2
 ROOTS = ("ci-tuf.sh", "candidat-ceas.sh")
 
 

@@ -1,9 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-23 20:29 (ora României) · **de:** sesiunea Laborator TUF — **L1 p. 1–3 și L2 gata** (`wip/tuf-sdoc`, `wip/tuf-foi`, `wip/tuf-docx`, `wip/tuf-pdf-adnotari`, de unit de OS); L3 (rețeaua navigatorului): **gata** pe `wip/tuf-nav-retea` (compresie, cache, TLS 1.2, HTTP/2; de unit de OS); simulările oprite (ordinul de 20:25)
+**Actualizat:** 2026-12-23 20:47 (ora României) · **de:** sesiunea Laborator TUF — **L1 p. 1–3 și L2 gata** (`wip/tuf-sdoc`, `wip/tuf-foi`, `wip/tuf-docx`, `wip/tuf-pdf-adnotari`, de unit de OS); L3 (rețeaua navigatorului): **gata** pe `wip/tuf-nav-retea` (compresie, cache, TLS 1.2, HTTP/2; de unit de OS); simulările oprite (ordinul de 20:25)
 
 ## Acum
-- **Laptopul înainte de orice (ordinul centrului 20:25, Adrian 20:23):** bancul pe cel mult 4 locuri (`~/laborator-ci/locuri`); **paza bancului** `ci/paza-banc.py` pornită 20:26: la orice trecere pe baterie îngheață bancul (SIGSTOP), reia după 10 min pe priză pe 2 locuri, coboară un loc la 5 min peste 88 °C, ALARMĂ în `posta/centru.md`. Simulările pe placă: oprite. (Alarme: 20:11, 20:16, câteva secunde.)
+- **Bancul: 8 locuri fără turbo, în probă (Adrian 20:43, ordinul centrului 20:45):** profilul de putere `power-saver` pus 20:46 fără parolă (procesorul ~1,8 GHz; la loc: `powerprofilesctl set performance`); `~/laborator-ci/locuri` = 8, de la trecerea următoare (~23:15; cea de acum, pornită 20:15, e pe 4). **Paza bancului** `ci/paza-banc.py`: la orice trecere pe baterie îngheață bancul, reia după 10 min pe priză; peste 95 °C un minut → un loc mai puțin. Proba: `ci/proba-8.sh`, 10 citiri din 2 în 2 minute, apoi verdictul la centru.
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
 - **C-203:** băncile 3.4 / 3.5 unite în `main` (stick, SATA, NVMe, 126 MiB, `--kingston`: trec). `cand-766c` publicat după un HTTP 408; `candidat-ceas.sh` reia singur încărcarea.
 - **E-mailul** e unit în `main` complet (până la agrafa din listă, P6-TUF-115 + P6-547); **oprit până după mutare** (C-203).
