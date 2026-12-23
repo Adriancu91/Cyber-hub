@@ -410,3 +410,12 @@ Jurnalul nu conține cifre de viteză, pierderi sau temperatură.
 **Memorie:** libera 129748 MiB, folosita aproximativ 1 GiB. Reteaua e conectata la 100 Mb/s. Jurnalul nu da temperatura, viteza sau pierderi.
 **Abateri:** sistemul a refuzat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Firul 9 s-a oprit cu codul -9, adica a fost oprit fortat, nu a iesit normal.
 
+2026-12-23 21:45 tura 1 ABATERE
+- **Ce ruleaza:** Calculatorul e pornit de aproape 2 minute. Lista automata e la pasul 3 din 6: testul pe placa tocmai a pornit. Testul are 170.000 de pasi, cu un lot de 6.
+- **Cifre:** Inca nu exista pasi facuti, viteza sau pierderi raportate. Temperatura nu apare in date.
+- **Memoria:** sunt libere circa 130 GB, iar folosite circa 209 MB.
+- **Legaturi:** Reteaua merge la 100 Mb/s. Telecomanda si puntea sunt legate.
+- **Abatere:** Verificarea de sanatate are un avertisment. Exista un raport vechi de cadere „kronos” din 15.12.2026, dar de la pornire nu a fost nicio cadere.
+- **De observat:** Ultimul rand din jurnal e taiat, asa ca nu se vad toate optiunile testului. Mai devreme, la 7 secunde, jurnalul spunea ca lista automata s-a terminat, dar acum lista apare din nou in lucru.
+  abatere: [   9.860] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)
+
