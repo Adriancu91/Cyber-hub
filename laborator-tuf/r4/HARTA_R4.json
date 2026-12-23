@@ -1,0 +1,741 @@
+{
+ "nume": "R4 — harta legăturilor de pe subiecte.edu.ro (fără fișiere descărcate)",
+ "gazda": "subiecte.edu.ro",
+ "data": "2026-12-23T22:51:43Z",
+ "versiune_program": "Kronos-examene-R4/1.4 (descarcare unica, doar examen; fara antrenare)",
+ "robots": "lipsește (404): fără restricții, hotărârea lui Adrian 23 dec 23:09",
+ "ani": [
+  2024,
+  2025,
+  2026
+ ],
+ "adancime": 1,
+ "cereri": 20,
+ "octeti_descarcati": 62369,
+ "oprit": null,
+ "pagini": [
+  {
+   "url": "https://subiecte.edu.ro/",
+   "nivel": 0,
+   "stare": "citit (HTTP 200)",
+   "url_final": "https://subiecte.edu.ro/",
+   "fel_continut": "text/html;charset=utf-8",
+   "octeti": 123,
+   "titlu": "",
+   "meta_refresh": "2027/",
+   "legaturi": [
+    {
+     "href": "2027/",
+     "url": "https://subiecte.edu.ro/2027/",
+     "text": "(meta refresh)",
+     "fel": "pagina"
+    }
+   ],
+   "legaturi_repetate": 1
+  },
+  {
+   "url": "https://subiecte.edu.ro/2024/",
+   "nivel": 0,
+   "stare": "HTTP 404"
+  },
+  {
+   "url": "https://subiecte.edu.ro/2025/",
+   "nivel": 0,
+   "stare": "HTTP 404"
+  },
+  {
+   "url": "https://subiecte.edu.ro/2026/",
+   "nivel": 0,
+   "stare": "HTTP 404"
+  },
+  {
+   "url": "https://subiecte.edu.ro/2027/",
+   "nivel": 1,
+   "stare": "citit (HTTP 200)",
+   "url_final": "https://subiecte.edu.ro/2027/",
+   "fel_continut": "text/html;charset=utf-8",
+   "octeti": 5933,
+   "titlu": "SUBIECTE EXAMENE NAŢIONALE 2027",
+   "legaturi": [
+    {
+     "href": "http://subiecte.edu.ro",
+     "url": "http://subiecte.edu.ro",
+     "text": "",
+     "fel": "pagina"
+    },
+    {
+     "href": "http://www.edu.ro",
+     "url": "http://www.edu.ro",
+     "text": "",
+     "fel": "alta_gazda"
+    },
+    {
+     "href": "clasapregatitoare/index.html",
+     "url": "https://subiecte.edu.ro/2027/clasapregatitoare/index.html",
+     "text": "Clasa pregătitoare",
+     "fel": "pagina"
+    },
+    {
+     "href": "simulare/index.html",
+     "url": "https://subiecte.edu.ro/2027/simulare/index.html",
+     "text": "Simulare",
+     "fel": "pagina"
+    },
+    {
+     "href": "olimpiade/index.html",
+     "url": "https://subiecte.edu.ro/2027/olimpiade/index.html",
+     "text": "Olimpiade - faza județeană",
+     "fel": "pagina"
+    },
+    {
+     "href": "evaluarenationala2/index.html",
+     "url": "https://subiecte.edu.ro/2027/evaluarenationala2/index.html",
+     "text": "Evaluarea naţională pentru clasa a II-a",
+     "fel": "pagina"
+    },
+    {
+     "href": "evaluarenationala4/index.html",
+     "url": "https://subiecte.edu.ro/2027/evaluarenationala4/index.html",
+     "text": "Evaluarea naţională pentru clasa a IV-a",
+     "fel": "pagina"
+    },
+    {
+     "href": "evaluarenationala6/index.html",
+     "url": "https://subiecte.edu.ro/2027/evaluarenationala6/index.html",
+     "text": "Evaluarea naţională pentru clasa a VI-a",
+     "fel": "pagina"
+    },
+    {
+     "href": "evaluarenationala/index.html",
+     "url": "https://subiecte.edu.ro/2027/evaluarenationala/index.html",
+     "text": "Evaluarea naţională pentru absolvenţii clasei a VIII-a",
+     "fel": "pagina"
+    },
+    {
+     "href": "bacalaureat/index.html",
+     "url": "https://subiecte.edu.ro/2027/bacalaureat/index.html",
+     "text": "Bacalaureat",
+     "fel": "pagina"
+    },
+    {
+     "href": "titularizare/index.html",
+     "url": "https://subiecte.edu.ro/2027/titularizare/index.html",
+     "text": "Titularizare",
+     "fel": "pagina"
+    },
+    {
+     "href": "definitivare/index.html",
+     "url": "https://subiecte.edu.ro/2027/definitivare/index.html",
+     "text": "Definitivare",
+     "fel": "pagina"
+    },
+    {
+     "href": "concursdirectori/index.html",
+     "url": "https://subiecte.edu.ro/2027/concursdirectori/index.html",
+     "text": "Concurs Directori și Directori adjuncți",
+     "fel": "pagina"
+    }
+   ],
+   "legaturi_repetate": 0
+  },
+  {
+   "url": "http://subiecte.edu.ro/2024/",
+   "nivel": 0,
+   "stare": "HTTP 404"
+  },
+  {
+   "url": "http://subiecte.edu.ro/2025/",
+   "nivel": 0,
+   "stare": "HTTP 404"
+  },
+  {
+   "url": "http://subiecte.edu.ro/2026/",
+   "nivel": 0,
+   "stare": "citit (HTTP 200)",
+   "url_final": "http://subiecte.edu.ro/2026/",
+   "fel_continut": "text/html;charset=utf-8",
+   "octeti": 5933,
+   "titlu": "SUBIECTE EXAMENE NAŢIONALE 2026",
+   "legaturi": [
+    {
+     "href": "clasapregatitoare/index.html",
+     "url": "http://subiecte.edu.ro/2026/clasapregatitoare/index.html",
+     "text": "Clasa pregătitoare",
+     "fel": "pagina"
+    },
+    {
+     "href": "simulare/index.html",
+     "url": "http://subiecte.edu.ro/2026/simulare/index.html",
+     "text": "Simulare",
+     "fel": "pagina"
+    },
+    {
+     "href": "olimpiade/index.html",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/index.html",
+     "text": "Olimpiade - faza județeană",
+     "fel": "pagina"
+    },
+    {
+     "href": "evaluarenationala2/index.html",
+     "url": "http://subiecte.edu.ro/2026/evaluarenationala2/index.html",
+     "text": "Evaluarea naţională pentru clasa a II-a",
+     "fel": "pagina"
+    },
+    {
+     "href": "evaluarenationala4/index.html",
+     "url": "http://subiecte.edu.ro/2026/evaluarenationala4/index.html",
+     "text": "Evaluarea naţională pentru clasa a IV-a",
+     "fel": "pagina"
+    },
+    {
+     "href": "evaluarenationala6/index.html",
+     "url": "http://subiecte.edu.ro/2026/evaluarenationala6/index.html",
+     "text": "Evaluarea naţională pentru clasa a VI-a",
+     "fel": "pagina"
+    },
+    {
+     "href": "evaluarenationala/index.html",
+     "url": "http://subiecte.edu.ro/2026/evaluarenationala/index.html",
+     "text": "Evaluarea naţională pentru absolvenţii clasei a VIII-a",
+     "fel": "pagina"
+    },
+    {
+     "href": "bacalaureat/index.html",
+     "url": "http://subiecte.edu.ro/2026/bacalaureat/index.html",
+     "text": "Bacalaureat",
+     "fel": "pagina"
+    },
+    {
+     "href": "titularizare/index.html",
+     "url": "http://subiecte.edu.ro/2026/titularizare/index.html",
+     "text": "Titularizare",
+     "fel": "pagina"
+    },
+    {
+     "href": "definitivare/index.html",
+     "url": "http://subiecte.edu.ro/2026/definitivare/index.html",
+     "text": "Definitivare",
+     "fel": "pagina"
+    },
+    {
+     "href": "concursdirectori/index.html",
+     "url": "http://subiecte.edu.ro/2026/concursdirectori/index.html",
+     "text": "Concurs Directori și Directori adjuncți",
+     "fel": "pagina"
+    }
+   ],
+   "legaturi_repetate": 2
+  },
+  {
+   "url": "http://subiecte.edu.ro/2026/clasapregatitoare/index.html",
+   "nivel": 1,
+   "stare": "citit (HTTP 200)",
+   "url_final": "http://subiecte.edu.ro/2026/clasapregatitoare/index.html",
+   "fel_continut": "text/html;charset=utf-8",
+   "octeti": 3931,
+   "titlu": "SUBIECTE EXAMENE NAŢIONALE 2026",
+   "legaturi": [
+    {
+     "href": "https://subiecte.edu.ro",
+     "url": "https://subiecte.edu.ro",
+     "text": "",
+     "fel": "pagina"
+    },
+    {
+     "href": "/",
+     "url": "http://subiecte.edu.ro/",
+     "text": "Prima pagină",
+     "fel": "pagina"
+    }
+   ],
+   "legaturi_repetate": 1
+  },
+  {
+   "url": "http://subiecte.edu.ro/2026/simulare/index.html",
+   "nivel": 1,
+   "stare": "citit (HTTP 200)",
+   "url_final": "http://subiecte.edu.ro/2026/simulare/index.html",
+   "fel_continut": "text/html;charset=utf-8",
+   "octeti": 4029,
+   "titlu": "SUBIECTE EXAMENE NAŢIONALE 2026 - Simulare",
+   "legaturi": [
+    {
+     "href": "../",
+     "url": "http://subiecte.edu.ro/2026/",
+     "text": "Prima pagina",
+     "fel": "pagina"
+    },
+    {
+     "href": "legislatie/",
+     "url": "http://subiecte.edu.ro/2026/simulare/legislatie/",
+     "text": "Legislatie",
+     "fel": "pagina"
+    },
+    {
+     "href": "simulare_en_VIII",
+     "url": "http://subiecte.edu.ro/2026/simulare/simulare_en_VIII",
+     "text": "Simulare EN VIII",
+     "fel": "pagina"
+    },
+    {
+     "href": "simulare_bac_XII",
+     "url": "http://subiecte.edu.ro/2026/simulare/simulare_bac_XII",
+     "text": "Simulare BAC XII",
+     "fel": "pagina"
+    }
+   ],
+   "legaturi_repetate": 2
+  },
+  {
+   "url": "http://subiecte.edu.ro/2026/olimpiade/index.html",
+   "nivel": 1,
+   "stare": "citit (HTTP 200)",
+   "url_final": "http://subiecte.edu.ro/2026/olimpiade/index.html",
+   "fel_continut": "text/html;charset=utf-8",
+   "octeti": 9724,
+   "titlu": "OLIMPIADE - FAZA JUDEȚEANĂ 2026",
+   "legaturi": [
+    {
+     "href": "OJ_2026_Limbi_Clasice.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Limbi_Clasice.zip",
+     "text": "Limbi_clasice",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Stiintele_Pamantului.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Stiintele_Pamantului.zip",
+     "text": "Stiintele_Pamantului",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Matematica_in_limba_maghiara.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Matematica_in_limba_maghiara.zip",
+     "text": "Matematica_lb_maghiara",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Fizica.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Fizica.zip",
+     "text": "Fizica",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Lb_romanice.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Lb_romanice.zip",
+     "text": "Limbi_romanice",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Socio_Umane.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Socio_Umane.zip",
+     "text": "Socio-umane",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Discipline_Tehnice.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Discipline_Tehnice.zip",
+     "text": "Discipline_Tehnice",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Limba_si_literatura_romana.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Limba_si_literatura_romana.zip",
+     "text": "Limba_si_literatura_romana",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Lb_Franceza.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Lb_Franceza.zip",
+     "text": "Limba_franceza",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Lb_Engleza.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Lb_Engleza.zip",
+     "text": "Limba_Engleza",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Religie_Cult_Reformat_Evanghelic_Unitarian.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Religie_Cult_Reformat_Evanghelic_Unitarian.zip",
+     "text": "Religie_Cultul_Reformat_Evanghelic_Unitarian",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Geografie.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Geografie.zip",
+     "text": "Geografie",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Istorie.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Istorie.zip",
+     "text": "Istorie",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Religie_Romano_Catolica_de_limba_Maghiara.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Religie_Romano_Catolica_de_limba_Maghiara.zip",
+     "text": "Religie_Romano_catolica_de_limba_maghiara",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Istoria_si_traditiile_minoritatii_maghiare.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Istoria_si_traditiile_minoritatii_maghiare.zip",
+     "text": "Istoria_si_traditiile_min_maghiare",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Religii.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Religii.zip",
+     "text": "Religii",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Pedagogie_Psihologie.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Pedagogie_Psihologie.zip",
+     "text": "Discipline_pedagogice",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Chimie.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Chimie.zip",
+     "text": "Chimie",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Tehnologia_informatiei.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Tehnologia_informatiei.zip",
+     "text": "Tehnologia_informatiei",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Cultura_Spiritualitate_Romaneasca.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Cultura_Spiritualitate_Romaneasca.zip",
+     "text": "Cultura_si_Spiritualitate_Romaneasca",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Pregatire_sportiva_teoretica.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Pregatire_sportiva_teoretica.zip",
+     "text": "Pregatire_sportiva_teoretica",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Biologie.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Biologie.zip",
+     "text": "Biologie",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Geografie-Terra_Mica.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Geografie-Terra_Mica.zip",
+     "text": "Geografie - Terra Mica",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Astronomie_Astrofizica.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Astronomie_Astrofizica.zip",
+     "text": "Astronomie_si_astrofizica",
+     "fel": "fisier"
+    },
+    {
+     "href": "Concurs_2026_A_Haimovici.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/Concurs_2026_A_Haimovici.zip",
+     "text": "Concurs_Haimovici_2026",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Lb_Ucraineana_materna.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Lb_Ucraineana_materna.zip",
+     "text": "Lb_Ucraineana_materna",
+     "fel": "fisier"
+    },
+    {
+     "href": "2026_Biologie_George_Emil_PALADE.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/2026_Biologie_George_Emil_PALADE.zip",
+     "text": "Biologie pt gimnaziu - George Emil Palade",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_OLAV.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_OLAV.zip",
+     "text": "Lectura_ca_abilitate_de_viata",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Lb_slave_materne.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Lb_slave_materne.zip",
+     "text": "Limbi_slave_materne",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Lb_Turca_moderna.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Lb_Turca_moderna.zip",
+     "text": "Lb_Turca_moderna",
+     "fel": "fisier"
+    },
+    {
+     "href": "Concurs_2026_Chimie_Petru_Poni.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/Concurs_2026_Chimie_Petru_Poni.zip",
+     "text": "Concurs Chimie - Petru Poni",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Religie_Adventista.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Religie_Adventista.zip",
+     "text": "Religie_Adventista",
+     "fel": "fisier"
+    },
+    {
+     "href": "Concurs_2026_etapa_jud_PEDAGOGIA_Matematicii.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/Concurs_2026_etapa_jud_PEDAGOGIA_Matematicii.zip",
+     "text": "Concurs_Pedagogia_Matematicii",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Lingvistica_Solomon_Marcus.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Lingvistica_Solomon_Marcus.zip",
+     "text": "Lingvistica_Solomon_Marcus",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Matematica.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Matematica.zip",
+     "text": "Matematica",
+     "fel": "fisier"
+    },
+    {
+     "href": "OJ_2026_Limba_Rromani_materna.zip",
+     "url": "http://subiecte.edu.ro/2026/olimpiade/OJ_2026_Limba_Rromani_materna.zip",
+     "text": "Lb_Rromani_materna",
+     "fel": "fisier"
+    }
+   ],
+   "legaturi_repetate": 3
+  },
+  {
+   "url": "http://subiecte.edu.ro/2026/evaluarenationala2/index.html",
+   "nivel": 1,
+   "stare": "citit (HTTP 200)",
+   "url_final": "http://subiecte.edu.ro/2026/evaluarenationala2/index.html",
+   "fel_continut": "text/html;charset=utf-8",
+   "octeti": 3976,
+   "titlu": "SUBIECTE EXAMENE NAŢIONALE 2026 - Evaluare clasa a II-a",
+   "legaturi": [
+    {
+     "href": "modeleteste",
+     "url": "http://subiecte.edu.ro/2026/evaluarenationala2/modeleteste",
+     "text": "Exemple",
+     "fel": "pagina"
+    },
+    {
+     "href": "teste",
+     "url": "http://subiecte.edu.ro/2026/evaluarenationala2/teste",
+     "text": "Teste",
+     "fel": "pagina"
+    }
+   ],
+   "legaturi_repetate": 3
+  },
+  {
+   "url": "http://subiecte.edu.ro/2026/evaluarenationala4/index.html",
+   "nivel": 1,
+   "stare": "citit (HTTP 200)",
+   "url_final": "http://subiecte.edu.ro/2026/evaluarenationala4/index.html",
+   "fel_continut": "text/html;charset=utf-8",
+   "octeti": 3984,
+   "titlu": "SUBIECTE EXAMENE NAŢIONALE 2026 - Evaluare clasa a IV-a",
+   "legaturi": [
+    {
+     "href": "modeleteste",
+     "url": "http://subiecte.edu.ro/2026/evaluarenationala4/modeleteste",
+     "text": "Exemple",
+     "fel": "pagina"
+    },
+    {
+     "href": "teste",
+     "url": "http://subiecte.edu.ro/2026/evaluarenationala4/teste",
+     "text": "Teste",
+     "fel": "pagina"
+    }
+   ],
+   "legaturi_repetate": 3
+  },
+  {
+   "url": "http://subiecte.edu.ro/2026/evaluarenationala6/index.html",
+   "nivel": 1,
+   "stare": "citit (HTTP 200)",
+   "url_final": "http://subiecte.edu.ro/2026/evaluarenationala6/index.html",
+   "fel_continut": "text/html;charset=utf-8",
+   "octeti": 3992,
+   "titlu": "SUBIECTE EXAMENE NAŢIONALE 2026 - Evaluare clasa a VI-a",
+   "legaturi": [
+    {
+     "href": "modeleteste",
+     "url": "http://subiecte.edu.ro/2026/evaluarenationala6/modeleteste",
+     "text": "Exemple",
+     "fel": "pagina"
+    },
+    {
+     "href": "teste",
+     "url": "http://subiecte.edu.ro/2026/evaluarenationala6/teste",
+     "text": "Teste",
+     "fel": "pagina"
+    }
+   ],
+   "legaturi_repetate": 3
+  },
+  {
+   "url": "http://subiecte.edu.ro/2026/evaluarenationala/index.html",
+   "nivel": 1,
+   "stare": "citit (HTTP 200)",
+   "url_final": "http://subiecte.edu.ro/2026/evaluarenationala/index.html",
+   "fel_continut": "text/html;charset=utf-8",
+   "octeti": 3677,
+   "titlu": "SUBIECTE EXAMENE NAŢIONALE 2026",
+   "legaturi": [
+    {
+     "href": "legislatie",
+     "url": "http://subiecte.edu.ro/2026/evaluarenationala/legislatie",
+     "text": "Legislaţie",
+     "fel": "pagina"
+    },
+    {
+     "href": "modeledesubiecte",
+     "url": "http://subiecte.edu.ro/2026/evaluarenationala/modeledesubiecte",
+     "text": "Modele de subiecte",
+     "fel": "pagina"
+    },
+    {
+     "href": "Subiecte_si_bareme",
+     "url": "http://subiecte.edu.ro/2026/evaluarenationala/Subiecte_si_bareme",
+     "text": "Subiecte si bareme",
+     "fel": "pagina"
+    }
+   ],
+   "legaturi_repetate": 3
+  },
+  {
+   "url": "http://subiecte.edu.ro/2026/bacalaureat/index.html",
+   "nivel": 1,
+   "stare": "citit (HTTP 200)",
+   "url_final": "http://subiecte.edu.ro/2026/bacalaureat/index.html",
+   "fel_continut": "text/html;charset=utf-8",
+   "octeti": 5321,
+   "titlu": "SUBIECTE EXAMENE NAŢIONALE 2026",
+   "legaturi": [
+    {
+     "href": "legislatie",
+     "url": "http://subiecte.edu.ro/2026/bacalaureat/legislatie",
+     "text": "Legislaţie",
+     "fel": "pagina"
+    },
+    {
+     "href": "modeledesubiecte",
+     "url": "http://subiecte.edu.ro/2026/bacalaureat/modeledesubiecte",
+     "text": "Modele de subiecte",
+     "fel": "pagina"
+    },
+    {
+     "href": "Subiecte_si_bareme",
+     "url": "http://subiecte.edu.ro/2026/bacalaureat/Subiecte_si_bareme",
+     "text": "Subiecte si bareme",
+     "fel": "pagina"
+    }
+   ],
+   "legaturi_repetate": 3
+  },
+  {
+   "url": "http://subiecte.edu.ro/2026/titularizare/index.html",
+   "nivel": 1,
+   "stare": "citit (HTTP 200)",
+   "url_final": "http://subiecte.edu.ro/2026/titularizare/index.html",
+   "fel_continut": "text/html;charset=utf-8",
+   "octeti": 3864,
+   "titlu": "SUBIECTE EXAMENE NAŢIONALE 2026 - Titularizare",
+   "legaturi": [
+    {
+     "href": "legislatie",
+     "url": "http://subiecte.edu.ro/2026/titularizare/legislatie",
+     "text": "Legislaţie",
+     "fel": "pagina"
+    },
+    {
+     "href": "modeledesubiecte",
+     "url": "http://subiecte.edu.ro/2026/titularizare/modeledesubiecte",
+     "text": "Modele de subiecte",
+     "fel": "pagina"
+    },
+    {
+     "href": "Subiecte_si_bareme",
+     "url": "http://subiecte.edu.ro/2026/titularizare/Subiecte_si_bareme",
+     "text": "Subiecte si bareme",
+     "fel": "pagina"
+    }
+   ],
+   "legaturi_repetate": 3
+  },
+  {
+   "url": "http://subiecte.edu.ro/2026/definitivare/index.html",
+   "nivel": 1,
+   "stare": "citit (HTTP 200)",
+   "url_final": "http://subiecte.edu.ro/2026/definitivare/index.html",
+   "fel_continut": "text/html;charset=utf-8",
+   "octeti": 4235,
+   "titlu": "SUBIECTE EXAMENE NAŢIONALE 2026",
+   "legaturi": [
+    {
+     "href": "legislatie",
+     "url": "http://subiecte.edu.ro/2026/definitivare/legislatie",
+     "text": "Legislaţie",
+     "fel": "pagina"
+    },
+    {
+     "href": "modeledesubiecte",
+     "url": "http://subiecte.edu.ro/2026/definitivare/modeledesubiecte",
+     "text": "Modele de subiecte",
+     "fel": "pagina"
+    },
+    {
+     "href": "Subiecte_si_bareme",
+     "url": "http://subiecte.edu.ro/2026/definitivare/Subiecte_si_bareme",
+     "text": "Subiecte si bareme",
+     "fel": "pagina"
+    }
+   ],
+   "legaturi_repetate": 3
+  },
+  {
+   "url": "http://subiecte.edu.ro/2026/concursdirectori/index.html",
+   "nivel": 1,
+   "stare": "citit (HTTP 200)",
+   "url_final": "http://subiecte.edu.ro/2026/concursdirectori/index.html",
+   "fel_continut": "text/html;charset=utf-8",
+   "octeti": 3647,
+   "titlu": "SUBIECTE EXAMENE NAŢIONALE 2016",
+   "legaturi": [],
+   "legaturi_repetate": 3
+  }
+ ],
+ "pagini_citite": 14,
+ "nevizitate_in_coada": 0,
+ "legaturi_pe_gazda": {
+  "subiecte.edu.ro": 84,
+  "www.edu.ro": 1
+ },
+ "fisiere_pe_gazda": {
+  "subiecte.edu.ro": 36
+ },
+ "jurnal": [
+  "pauza 2 s; viteza cel mult 250 kB/s; plafoane: 52428800 octeți pe fișier, 3145728000 în total; doar gazda subiecte.edu.ro",
+  "robots.txt lipsește (404): fără restricții, hotărârea lui Adrian 23 dec 23:09",
+  "pagina nu s-a citit: https://subiecte.edu.ro/2024/ (HTTP 404)",
+  "pagina nu s-a citit: https://subiecte.edu.ro/2025/ (HTTP 404)",
+  "pagina nu s-a citit: https://subiecte.edu.ro/2026/ (HTTP 404)",
+  "pagina nu s-a citit: http://subiecte.edu.ro/2024/ (HTTP 404)",
+  "pagina nu s-a citit: http://subiecte.edu.ro/2025/ (HTTP 404)"
+ ],
+ "regula": "doar adrese și textele legăturilor; niciun subiect sau barem descărcat; nicio altă gazdă cerută",
+ "legaturi_taiate_pentru_marime": 0
+}
