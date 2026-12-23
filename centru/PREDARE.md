@@ -1,6 +1,6 @@
 # Fișa centrului (predare) — o pagină, citită PRIMA după orice pierdere de context
 
-**Actualizat:** 2026-12-23 17:12 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
+**Actualizat:** 2026-12-23 18:10 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 **După pierderea contextului sau pe Opus: citește `centru/JUDECATA.md` (cum hotărăști) și rulează `centru/unelte/stare` (face și `control`). Lucrurile grele se strâng în `centru/PENTRU_FABLE.md`.**
 
@@ -23,6 +23,8 @@
 - **Probe scurte care așteaptă placa (după notarea K-C1, înaintea antrenării de noapte), pe `cand-801i` sau mai nou (candidat nou pe stick: descarcă, sume, scrie, cmp):** (1) M-1 p.2a `test-placa --ram-vram --stare-ram` (câteva minute); (2) `copiaza` prin punte reparat (P6-TUF-120 / C-206): răspunde „în lucru”, `stare` merge cât copiază — de probat pe un fișier mare în `/usb/punte/<nume nou>`; (3) jurnalul pierderii pe fereastră. Cererile exacte: `stare/cyber-universe.md` rândurile „CERERE DE PROBĂ”.
 - **ECHIPA 25 (cererea lui Adrian, 23 dec 16:44): 8 sesiuni temporare în cloud, din oră în oră, doar 23–25 dec, pe Opus** — planul, ID-urile și orarul vechi de pus la loc: `echipa-25/PLAN.md`; regulile: `echipa-25/REGULI.md`. Centrul: la fiecare tură `control` (blocaje „Aștept centrul:” → răspuns ca notă la sfârșitul `echipa-25/<id>/SARCINA.md`); verificări mari 24 dec dimineața și seara; **25 dec 09:00 ÎNCHIDEREA** (trezire pusă): `update_trigger enabled=false` la cele 8, orarul vechi la Navigator / Cyber-GPU / Examene / Suita, predările citite și trecute la cine le preia, raport scurt lui Adrian. Memento pe telefonul lui: 24 dec 22:00, resetarea gratuită. **Restanțele centrului pe Fable:** planul „notarea lui Kronos în OS” (se sprijină pe `e25-note` și `e25-pachete`), studiul de siguranță (detalii NU în hub), răspunsurile la cele 9 fișe de idei.
 - **Laboratorul TUF (23 dec 17:05–17:15):** coada nouă L1–L6 în `laborator-tuf/COADA-UNELTE.md` + regula „nu mai aștepți centrul între sarcini” (M-6); **placa video a laptopului pentru simulări, cu limite** (DA Adrian 17:04): G0–G3 în același fișier, prima lucrare `idei/2026-12-23-adrian-memoria-numarata/PASUL-1b.md`. De urmărit: a preluat L1? G0 cere instalare / repornire (atunci întrebi pe Adrian)? jurnalul termic; „ALARMĂ: laptopul e pe baterie”.
+- **POȘTA (23 dec 17:40): lanț de treziri din 30 în 30 de minute până pe 25 dec 09:00** — `centru/unelte/posta` (rânduri noi în `posta/centru.md`, cereri, alarme, `OPRIT`/`GATA` în Echipa 25) → răspuns în granițe → `posta --vazut` → **următoarea trezire de poștă (lanțul se reînnoadă de mână, de fiecare dată)**.
+- **Echipa 25, 18:05:** pachete + note `GATA` → pașii de continuare dați 17:31; revizie-os (27 de constatări) și revizie-motor (K1: tăierea normei la 0,5 în loc de 1,0, verificat de centru pe `main`) `GATA` → **runda a doua** dată (zonele 7–11; paritatea rețetei); ordinele către OS / Cyber-GPU / Kronos: nota C-210 de la 18:06. Revizia hub-ului: cap. 1 aplicat în parte (1.1, 1.2, 1.3, 1.5, 1.8, 1.9); **rămân 1.4, 1.6, 1.7, 1.10–1.12** + constatarea ei de siguranță (i-am cerut doar fișier, rând și fel; amănuntele NU în hub).
 
 ## Așteaptă de la Adrian
 - Suita office: cum o reluăm. „Always allow” la uneltele punții (la alegerea lui).
@@ -47,6 +49,6 @@
 - Pornirea probei din Windows: `C:\Kronos\cyber-test\porneste-test.txt`; `laborator-ocupat.txt` trebuie LIBER. `paznic-test.ps1` pornește doar intrarea stickului `{f4b9932c-…}` (se schimbă dacă stickul e scos/pus → vezi `intrari-firmware.txt`).
 - Versiuni OS: `github.com/Adriancu91/cyber-universe/releases/download/<tag>/{kernel-gpu-scrie,initrd.tar,VERSIUNE,SHA256SUMS}`. Mereu: sume verificate, apoi `cmp` după scriere.
 - Fișiere mari spre workstation: SendUserFile → fileUuid → device_commit_files. Cât e în OS, uneltele remote-devices dispar; puntea (`Cyber_Universe_OS_puntea`) merge doar cu OS-ul pornit și `punte porneste`.
-- Coada OS: `placa/coada-os.md` (următorul: **Q-19**), starea în `placa/coada-os-stare.md`; `teste.txt` = `ceas 10 / paznic / ramai`. Un rând pe altă versiune decât cea pornită repornește în Windows.
-- Repornire de urgență din OS: rând nou în `live/urgenta.md` (următorul: **12**).
+- Coada OS: `placa/coada-os.md` (următorul: **Q-20**), starea în `placa/coada-os-stare.md`; `teste.txt` = `ceas 10 / paznic / ramai`. Un rând pe altă versiune decât cea pornită repornește în Windows.
+- Repornire de urgență din OS: rând nou în `live/urgenta.md` (următorul: **13**).
 - Praguri K1 cu bucăți: 152 min ≤ 1,3288; 304 min ≤ 1,2601.
