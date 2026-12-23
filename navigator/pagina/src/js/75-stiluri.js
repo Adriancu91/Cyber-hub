@@ -238,7 +238,7 @@ function makeRule([head, body], sheet, parent, place = '') {
   if (place === 'keyframes') {
     const k = at === undefined && body !== null ? keyTexts(head) : null;
     if (k === null) return null;
-    s.head = k; s.type = 8; s.decl = declarations(body); is(CSSKeyframeRule);
+    s.head = k; s.type = 8; s.decl = declarations(body, { descriptors: 'keyframe' }); is(CSSKeyframeRule);
     return s;
   }
   if (name === undefined) {

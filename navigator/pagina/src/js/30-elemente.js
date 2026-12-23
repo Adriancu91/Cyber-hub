@@ -801,8 +801,9 @@ function computedText(el, k) {
   // (What a script reads of a size is how large it is, of a line how high.)
   if (moved !== undefined && moved.includes('%') && /^(?:margin|padding)-/.test(k)) { const p = hParent(el.id), w = p === null ? NaN : parseFloat(hStyle(p, 'width') ?? ''); if (w - w === 0) { const t = moved.replace(/([+-]?[\d.]+)%/g, (_, n) => `${+n * w / 100}px`); moved = t.includes('(') ? mathInside(t, true, k) ?? moved : t; } }
   else if (moved !== undefined && SIZED_NOW.has(k) && !/^[\d.]+px$/.test(moved)) { const now = hStyle(el.id, k); if (/^-?[\d.]+px$/.test(now ?? '')) moved = now; }
-  const v = moved ?? el.smilCss?.get(k) ?? (el.smil?.has(k) ? shapeStyle(el, k) : null) ?? hStyle(el.id, k) ?? (el.ns === SVG ? shapeStyle(el, k) : null);
-  if (/^(?:transition|animation)-/.test(k)) return computedMotion(k, v);
+  // (`animation` and `transition` are put together from their longhands, as they are resolved.)
+  const v = k === 'animation' || k === 'transition' ? null : moved ?? el.smilCss?.get(k) ?? (el.smil?.has(k) ? shapeStyle(el, k) : null) ?? hStyle(el.id, k) ?? (el.ns === SVG ? shapeStyle(el, k) : null);
+  if (/^(?:transition|animation)-/.test(k)) return motionStyle(el, k, v);
   if (el.ns === SVG && (k === 'width' || k === 'height') && DRAWN_SIZE.has(el.local) && v !== null && v !== undefined && !/^[\d.]+px$/.test(v) && rendered(el) && !svgHidden(el)) return drawnSize(el, k, v);
   if (el.ns === SVG && k === 'transform' && (v === null || v === undefined || v === 'none')) { const t = hAttr(el.id, TRANSFORM_ATTR[el.local] ?? 'transform'), l = t === null || (el.style && styleMap(el.style).has('transform')) ? null : transformsOf(t); if (l !== null && l.length > 0) return `matrix(${l.reduce((a, r) => mulMatrix(a, r.m), SAME_MATRIX).map((n) => `${+n.toPrecision(6) + 0}`).join(', ')})`; }
   if (el.ns === SVG && (k === 'width' || k === 'height') && (v === null || v === undefined || (el.local === 'svg' && svgAbove(el) !== null && !(el.style && styleMap(el.style).has(k)))) && !DRAWN_SIZE.has(el.local)) return 'auto';
@@ -811,9 +812,44 @@ function computedText(el, k) {
   const s = SHORTHANDS.get(k);
   // (What the element itself says, if the page engine does not know the property.)
   if (s === undefined) { const own = el.style ? styleMap(el.style).get(k)?.[0] : undefined; return own && !WIDE.has(lower(own)) && !HAS_VAR.test(own) ? own : startValue(el, k); }
-  const l = s.parts.map((p) => (/^(?:transition|animation)$/.test(k) ? computedMotion(p, hStyle(el.id, p)) : el.animated?.(el, p).get(p) ?? hStyle(el.id, p) ?? (startValue(el, p) || INITIAL.get(p)) ?? '')).map((x, i) => (x.includes('(') && HAS_MATH.test(x) ? mathInside(x, true, s.parts[i]) ?? x : x));
+  const l = s.parts.map((p) => (/^(?:transition|animation)$/.test(k) ? motionStyle(el, p, hStyle(el.id, p)) : el.animated?.(el, p).get(p) ?? hStyle(el.id, p) ?? (startValue(el, p) || INITIAL.get(p)) ?? '')).map((x, i) => (x.includes('(') && HAS_MATH.test(x) ? mathInside(x, true, s.parts[i]) ?? x : x));
   if (k === 'text-decoration') { const i = s.parts.indexOf('text-decoration-color'); if (i >= 0 && l[i] === hStyle(el.id, 'color')) l[i] = 'currentcolor'; }
   return l.includes('') ? '' : s.write(l);
+}
+/** A longhand of transitions and animations as `getComputedStyle` gives it: container units worked out, and `auto` as a
+ * duration said `0s` while the animation goes with the time of the page (CSS Animations 2, the resolved value). */
+function motionStyle(el, k, v) {
+  const timed = /-(?:duration|delay|iteration-count)$/.test(k);
+  if (timed && typeof v === 'string' && /\dcq(?:w|h|i|b|min|max)\b/i.test(v)) v = containerUnits(el, v);
+  let t = computedMotion(k, v);
+  if (timed && t.includes('(') && HAS_MATH.test(t)) t = mathInside(t, true, k) ?? t;
+  if (/-timing-function$/.test(k) && /steps\(/i.test(t) && /\(.*\(/.test(t)) t = workedSteps(el, t);
+  if (k === 'animation-duration' && /\bauto\b/.test(t) && motionStyle(el, 'animation-timeline', hStyle(el.id, 'animation-timeline')) === 'auto') t = t.split(/\s*,\s*/).map((x) => (x === 'auto' ? '0s' : x)).join(', ');
+  return t;
+}
+/** `steps()` with a sum for its number: worked out for the element, rounded, and at least 1 (2 for `jump-none`). */
+function workedSteps(el, t) {
+  const count = (back) => { let n = 1; for (let c = back ? hPrev(el.id) : hNext(el.id); c !== null; c = back ? hPrev(c) : hNext(c)) if (hKind(c) === ELEMENT) n++; return n; };
+  if (/sibling-(?:index|count)\(/i.test(t)) { const i = count(true); t = t.replace(/sibling-index\(\s*\)/gi, `${i}`).replace(/sibling-count\(\s*\)/gi, () => `${i + count(false) - 1}`); }
+  const v = mathInside(t, true, '') ?? t;
+  return v.replace(/steps\(\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)\s*(?:,\s*([a-z-]+)\s*)?\)/gi, (all, n, how) => {
+    const c = Math.max(how !== undefined && lower(how) === 'jump-none' ? 2 : 1, Math.round(+n));
+    try { return parseEasing(`steps(${c}${how === undefined ? '' : `, ${how}`})`).text; } catch { return all; }
+  });
+}
+/** Lengths in container units (`2cqw`) as pixels: of the nearest container that has that side, else of the small viewport. */
+function containerUnits(el, v) {
+  const box = (both) => {
+    for (let p = hParent(el.id); p !== null && hKind(p) === ELEMENT; p = hParent(p)) {
+      const c = lower(hStyle(p, 'container-type') ?? '');
+      if (c.split(/\s+/).includes('size') || (!both && c.split(/\s+/).includes('inline-size'))) return [parseFloat(hStyle(p, 'width') ?? '') || 0, parseFloat(hStyle(p, 'height') ?? '') || 0];
+    }
+    return hViewport();
+  };
+  return v.replace(/([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)cq(w|h|i|b|min|max)\b/gi, (_, n, u) => {
+    const t = lower(u), [w, h] = box(t !== 'w' && t !== 'i'), s = t === 'w' || t === 'i' ? w : t === 'h' || t === 'b' ? h : t === 'min' ? Math.min(w, h) : Math.max(w, h);
+    return `${+(n * s / 100).toPrecision(6)}px`;
+  });
 }
 const DRAWN_SIZE = new Set(['rect', 'image', 'foreignObject']), TRANSFORM_ATTR = { pattern: 'patternTransform', linearGradient: 'gradientTransform', radialGradient: 'gradientTransform' };
 /** The side of a shape as it is drawn ("resolved value"): `auto` and percentages are worked out. */

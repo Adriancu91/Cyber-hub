@@ -125,7 +125,7 @@ fn without_comments(t: &str) -> String {
 fn motion(transition: bool, v: &str) -> Vec<(&'static str, String)> {
     const TRANSITION: [(&str, &str); 5] = [("transition-property", "all"), ("transition-duration", "0s"), ("transition-timing-function", "ease"), ("transition-delay", "0s"), ("transition-behavior", "normal")];
     const ANIMATION: [(&str, &str); 8] = [
-        ("animation-name", "none"), ("animation-duration", "0s"), ("animation-timing-function", "ease"), ("animation-delay", "0s"), ("animation-iteration-count", "1"), ("animation-direction", "normal"),
+        ("animation-name", "none"), ("animation-duration", "auto"), ("animation-timing-function", "ease"), ("animation-delay", "0s"), ("animation-iteration-count", "1"), ("animation-direction", "normal"),
         ("animation-fill-mode", "none"), ("animation-play-state", "running"),
     ];
     let of: &[(&'static str, &str)] = if transition { &TRANSITION } else { &ANIMATION };
@@ -138,22 +138,29 @@ fn motion(transition: bool, v: &str) -> Vec<(&'static str, String)> {
     }
     let mut out: Vec<Vec<String>> = of.iter().map(|_| Vec::new()).collect();
     for layer in cut(v, ',') {
-        let mut l: Vec<Option<&str>> = of.iter().map(|_| None).collect();
+        let mut l: Vec<Option<String>> = of.iter().map(|_| None).collect();
         for w in cut(layer.trim(), ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()) {
             let k = w.to_ascii_lowercase();
             let time = k.trim_end_matches('s').trim_end_matches('m').parse::<f64>().is_ok() && k.ends_with('s');
-            let at = if time || k.starts_with("calc(") { if l[1].is_none() { 1 } else { 3 } }
-                else if matches!(k.as_str(), "ease" | "linear" | "ease-in" | "ease-out" | "ease-in-out" | "step-start" | "step-end") && l[2].is_none() || k.starts_with("cubic-bezier(") || k.starts_with("steps(") || k.starts_with("linear(") { 2 }
-                else if transition { if matches!(k.as_str(), "normal" | "allow-discrete") { 4 } else { 0 } }
-                else if k == "infinite" || k.parse::<f64>().is_ok() { 4 }
-                else if matches!(k.as_str(), "normal" | "reverse" | "alternate" | "alternate-reverse") && l[5].is_none() { 5 }
-                else if matches!(k.as_str(), "forwards" | "backwards" | "both") && l[6].is_none() { 6 }
-                else if matches!(k.as_str(), "running" | "paused") && l[7].is_none() { 7 }
-                else { 0 };
-            l[at] = Some(w);
+            let easing = matches!(k.as_str(), "ease" | "linear" | "ease-in" | "ease-out" | "ease-in-out" | "step-start" | "step-end") || k.starts_with("cubic-bezier(") || k.starts_with("steps(") || k.starts_with("linear(");
+            // Each word goes to the first part that can take it and has nothing yet; the name takes what is left
+            // (CSS Animations 1, the `animation` shorthand), so `none forwards` is an animation named "forwards".
+            let takes = |i: usize| match (transition, i) {
+                (_, 1) => time || k.starts_with("calc(") || (!transition && k == "auto"),
+                (_, 2) => easing,
+                (_, 3) => time || k.starts_with("calc("),
+                (true, 4) => matches!(k.as_str(), "normal" | "allow-discrete"),
+                (false, 4) => k == "infinite" || k.parse::<f64>().is_ok(),
+                (false, 5) => matches!(k.as_str(), "normal" | "reverse" | "alternate" | "alternate-reverse"),
+                (false, 6) => matches!(k.as_str(), "none" | "forwards" | "backwards" | "both"),
+                (false, 7) => matches!(k.as_str(), "running" | "paused"),
+                _ => false,
+            };
+            let at = (1..of.len()).find(|&i| l[i].is_none() && takes(i)).unwrap_or(0);
+            l[at] = Some(if at == 0 { w.to_string() } else { k });
         }
         for (i, x) in l.into_iter().enumerate() {
-            out[i].push(x.unwrap_or(of[i].1).to_string());
+            out[i].push(x.unwrap_or_else(|| of[i].1.to_string()));
         }
     }
     of.iter().zip(out).map(|(x, l)| (x.0, l.join(", "))).collect()

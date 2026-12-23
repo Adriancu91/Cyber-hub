@@ -910,7 +910,7 @@ function movingParts(k, l) {
     const out = l.map((x) => (x[0] !== '"' ? (lower(x) === 'default' || WIDE.has(lower(x)) ? null : x) : ((n) => (n === '' ? null : /^(?:none|default|initial|inherit|unset|revert|revert-layer)$/i.test(n) ? x : win.CSS.escape(n)))(unquoted(x).replace(/\\([0-9a-f]{1,6})\s?/gi, (_, h) => String.fromCodePoint(Math.min(0x10ffff, parseInt(h, 16)))))));
     return out.includes(null) ? null : out;
   }
-  const out = l.map((x) => { if (/calc|var\(|sign|min\(|max\(|clamp/i.test(x)) return x; try { return parseEasing(x).text; } catch { return null; } });
+  const out = l.map((x) => { if (/calc|var\(|sign|min\(|max\(|clamp|sibling-(?:index|count)\(/i.test(x)) return x; try { return parseEasing(x).text; } catch { return null; } });
   return out.includes(null) ? null : out;
 }
 /** A sum of numbers or times (`calc(2 * 3s)`) → [number, "" or "s"]; null = we cannot tell. */
@@ -1038,7 +1038,7 @@ function layered(name, parts, order, none) {
     for (const g of layers) {
       const got = parts.map(() => null);
       for (const p of g) {
-        const i = order.find((j) => got[j] === null && longhandValue(parts[j], p) !== null && !(parts[j].endsWith('-duration') && /^auto$/i.test(p)));
+        const i = order.find((j) => got[j] === null && longhandValue(parts[j], p) !== null && !(parts[j] === 'transition-duration' && /^auto$/i.test(p)));
         if (i === undefined || WIDE.has(lower(p))) return null;
         got[i] = longhandValue(parts[i], p);
       }
@@ -1051,7 +1051,10 @@ function layered(name, parts, order, none) {
     if (cols.some((c) => c.length !== n)) return '';
     return cols[0].map((_, i) => {
       const x = cols.map((c) => c[i]), dur = parts.findIndex((k) => k.endsWith('-duration')), del = parts.findIndex((k) => k.endsWith('-delay'));
-      return x.filter((t, j) => t !== INITIAL.get(parts[j]) || (j === dur && x[del] !== '0s')).join(' ') || (none === undefined ? 'none' : INITIAL.get(parts[none]));
+      // (A name that another part could take as its word, `reverse`, `ease`, comes back only after that part is said: else it would be read as it.)
+      const last = order[order.length - 1], word = /^-?[a-z][\w-]*$/i.test(x[last]) && lower(x[last]) !== 'none' ? x[last] : null, said = new Set();
+      if (word !== null) parts.forEach((k, j) => { if (j !== last && longhandValue(k, word) !== null) said.add(j); });
+      return x.filter((t, j) => said.has(j) || (t !== INITIAL.get(parts[j]) && !(j === dur && t === '0s')) || (j === dur && x[del] !== '0s')).join(' ') || (none === undefined ? 'none' : INITIAL.get(parts[none]));
     }).join(', ');
   });
 }
@@ -1061,7 +1064,7 @@ function defineShorthands() {
     'column-rule-width:medium column-rule-style:none column-rule-color:currentcolor flex-direction:row flex-wrap:nowrap text-decoration-line:none text-decoration-thickness:auto text-decoration-style:solid text-decoration-color:currentcolor ' +
     'text-emphasis-style:none text-emphasis-color:currentcolor column-width:auto column-count:auto font-style:normal font-variant-ligatures:normal font-variant-caps:normal font-variant-alternates:normal font-variant-numeric:normal ' +
     'font-variant-east-asian:normal font-variant-position:normal font-variant-emoji:normal font-weight:normal font-stretch:normal line-height:normal font-size-adjust:none font-kerning:auto font-optical-sizing:auto font-feature-settings:normal font-language-override:normal ' +
-    'font-variation-settings:normal transition-property:all transition-duration:0s transition-timing-function:ease transition-delay:0s transition-behavior:normal animation-duration:0s animation-timing-function:ease animation-delay:0s animation-iteration-count:1 ' +
+    'font-variation-settings:normal transition-property:all transition-duration:0s transition-timing-function:ease transition-delay:0s transition-behavior:normal animation-duration:auto animation-timing-function:ease animation-delay:0s animation-iteration-count:1 ' +
     'animation-direction:normal animation-fill-mode:none animation-play-state:running animation-name:none animation-timeline:auto -webkit-text-stroke-width:0px -webkit-text-stroke-color:currentcolor').split(' ')) { const i = x.indexOf(':'); INITIAL.set(x.slice(0, i), x.slice(i + 1)); }
   for (const f of [...BOX_SIDES, ...FLOWS]) { INITIAL.set(`border-${f}-width`, 'medium'); INITIAL.set(`border-${f}-style`, 'none'); INITIAL.set(`border-${f}-color`, 'currentcolor'); }
   const edge = (side) => [`border-${side}-width`, `border-${side}-style`, `border-${side}-color`];
@@ -1336,7 +1339,8 @@ function readDeclarations(t, descriptors = false) {
     if (m) { important = true; v = v.slice(0, m.index); }
     if (v === '' && !k.startsWith('--')) return;
     if (!/^(?:-?[a-z_]|--|\\)/i.test(k) || /[\s(){}]/.test(k.replace(/\\./g, ''))) return;
-    if (descriptors && (DESCRIPTORS.has(k) || !KNOWN_CSS.has(k))) { const x = anyValue(k, v); if (x !== null) { map.delete(k); map.set(k, [x, false]); } return; }
+    // (A keyframe takes no `!important` and of the animation properties only how it goes on and how it adds up: CSS Animations 1, 3.)
+    if (descriptors === 'keyframe') { if (important || (/^animation(?:-|$)/.test(k) && k !== 'animation-timing-function' && k !== 'animation-composition')) return; } else if (descriptors && (DESCRIPTORS.has(k) || !KNOWN_CSS.has(k))) { const x = anyValue(k, v); if (x !== null) { map.delete(k); map.set(k, [x, false]); } return; }
     declare(map, k, v, important, true);
   };
   for (let i = 0; i < t.length; i++) {
