@@ -341,17 +341,78 @@ jurnalul `gpu` (rândurile ținute se scriu și la panică, dacă discurile sunt
   locul ei, în jurnalul `gpu` sau într-un fișier mic `auto/panica.txt` citit la pornirea următoare.
 - **Proba în QEMU:** scenariul `auto` cu `test-panica` (există): după repornire, raportul are rândul panicii.
 
-## Primele 10 (provizoriu: zonele 1–5 parcurse din 6)
-1. Z4-1 — punctul de control recitit după ștergerea celui vechi: la o scriere greșită nu mai rămâne niciun punct bun
-   (pierdere de date, sigur; e drumul rulării #513).
-2. Z2-1 — versiunea lipsă de pe GitHub / o pană de rețea = eșec de ciclu, două opresc coada (blocaj, sigur, văzut la Q-19).
-3. Z4-2 — rularea lungă nu verifică locul pentru punctele ei (pierdere de date, probabil).
-4. Z2-2 — starea din hub dispărută sau scurtată = rândurile vechi pornesc din nou (blocaj, sigur ca drum).
-5. Z3-2 — marcajul listei nescris = lista rulează din nou la fiecare repornire (blocaj, sigur ca drum).
-6. Z3-1 — notarea Kronos nu împinge ceasul listei și e deja la 87 % din maxim (blocaj probabil).
-7. Z2-3 — clipa în care nucleul / încărcătorul lipsește de pe stick la actualizare (blocaj rar).
-8. Z1-1 — scrieri de 4 KiB pe comandă: cauza principală rămasă a încetinelii pe stick (lent).
-9. Z1-2 — după P6-592 copia mare tot ~17 min, nu câteva minute (lent; așteptare greșită).
-10. Z4-3 — punctul într-un fișier ține de 2–3 ori mărimea lui în memorie (blocaj la modele mai mari).
+## Zona 6 — `antrenare model-pe-stick` și `antrenare copiaza-pachet` — parcursă 23 dec 2026
 
-În afara listei: Z1-3, Z1-4, Z1-5, Z1-6, Z1-7, Z2-4, Z2-5, Z3-3, Z3-4, Z4-4.
+Citit: `kernel/src/shell/antrenare_pe_stick.rs` (tot), `kernel/src/shell/antrenare_copiaza_pachet.rs` (tot),
+`antrenare_pachet.rs` (`check`: recalculează SHA-256 al fiecărui fișier de pe disc). Ce e bine și rămâne: ambele scriu
+printr-un nume provizoriu (`.part` / `.tmp`), recitesc sau verifică înainte să spună „bun” și nu scriu peste un fișier
+altfel decât prin redenumire; `copiaza-pachet` scoate întâi `SHA256SUMS`, ca o copie tăiată să nu fie luată drept pachet.
+
+### Z6-1 · `model-pe-stick` nu verifică modelul de pe disc față de suma din momentul scrierii lui
+- **Unde:** `kernel/src/shell/antrenare_pe_stick.rs:136-138` (suma sursei se calculează din ce se citește acum, iar copia e
+  comparată doar cu ea); suma de la scriere există doar ca text în raportul rulării
+  (`kernel/src/shell/antrenare_model513.rs:546`, „modelul KGR1 F32 scris: … SHA-256 …”), niciun fișier lângă model.
+- **Ce se întâmplă:** un model stricat pe discul propriu după scriere (un sector, sau rescris ca la Z4-4) → e copiat pe stick,
+  rândul spune „COPIAT SI RECITIT … ACEIASI OCTETI”, iar centrul îl duce la Kronos cu `cmp OK` (care compară tot cu stick-ul).
+- **Gravitate:** mărunt (rar; dar ajunge la notare). **Sigur** pentru drum.
+- **Reparația:** `write_model` scrie lângă model un `<model>.sha256` (o linie); `model-pe-stick` compară sursa cu el înainte de
+  copie și trece suma în rândul lui, ca centrul să o poată pune în `placa/COADA.md`.
+- **Proba în QEMU:** scenariul `antrenare-model-pe-stick` cu un octet schimbat în modelul de test după scriere: rândul trebuie
+  să spună REFUZAT.
+
+### Z6-2 · `model-pe-stick` ține 13–18 minute pe model (Z1 în practică)
+- **Unde:** `kernel/src/shell/antrenare_pe_stick.rs:84-107` (`pass`: bucăți de 1 MiB scrise pe stick, apoi recitite), cu
+  driverul de la Z1-1 / Z1-5.
+- **Ce se întâmplă:** măsurat pe placă: 778 s, 938 s, 1 102 s pentru 392 MB; fără numere de pași (`antrenare model-pe-stick`)
+  copiază toate modelele din `punct-513`, adică N × ~17 minute de listă. Modelul (Z1) spune ~1 000 s și pe `main`.
+- **Gravitate:** lent. **Sigur** (măsurat).
+- **Reparația:** cea de la Z1-1 (scrieri mari) și Z1-5 (citiri mari); până atunci, în listele centrului doar cu pașii ceruți.
+- **Proba în QEMU:** cea de la Z1-1 (discul de stick cu limită de comenzi).
+
+### Z6-3 · `copiaza-pachet` nu împinge ceasul listei
+- **Unde:** `kernel/src/shell/antrenare_copiaza_pachet.rs:97-147` (`copy_file`) și verificarea de la capăt (`pk::check`, toate
+  fișierele recitite): niciun `push_safety_clock` (`model-pe-stick` îl are, `:103`).
+- **Ce se întâmplă:** copia vine de pe stick cu ~5 MB/s (citiri de 4 KiB, Z1-5), apoi se recitește tot de pe disc; un pachet de
+  câțiva GB (bucăți de date pe lângă cei 392 MB ai startului) mănâncă din ceasul întregii liste înainte de primul test pe placă
+  (care împinge ceasul doar de la pornirea lui) → o listă cu `ceas 30` poate fi tăiată chiar la copie.
+- **Gravitate:** mărunt. **Sigur** pentru lipsă, **probabil** pentru tăiere (depinde de mărimea pachetului).
+- **Reparația:** `push_safety_clock` la fiecare bucată, în copie și în recitire, ca la `model-pe-stick`.
+- **Proba în QEMU:** scenariul `antrenare-copiaza-pachet` cu `ceas-test-secunde` mai scurt decât copia: azi INTRERUPT, după
+  reparație se termină.
+
+### Z6-4 · Locul liber cerut de `copiaza-pachet` nu numără fișierul vechi care stă până la redenumire
+- **Unde:** `kernel/src/shell/antrenare_copiaza_pachet.rs:195-217` (`need` și `kept`: doar fișierele identice sunt scăzute);
+  `copy_file` șterge fișierul vechi de același nume abia după ce `.tmp` e scris întreg (`:139-143`).
+- **Ce se întâmplă:** alt pachet pe disc, cu un `start_f32.kgr` diferit (392 MB), și loc „la limită” → `SHA256SUMS` vechi e
+  scos (`:226`), apoi copia startului dă „disc plin” → pe disc nu mai e niciun pachet bun (nici cel vechi, nici cel nou),
+  iar antrenarea refuză până la o nouă copie. Sigur, nu greșit, dar pachetul vechi e pierdut fără nevoie.
+- **Gravitate:** mărunt. **Sigur.**
+- **Reparația:** după scoaterea `SHA256SUMS` vechi, fișierele vechi cu alt conținut nu mai valorează nimic: șterse înainte de
+  copie (eliberează locul), sau numărate în `need`.
+- **Proba în QEMU:** discul de test cu un pachet vechi și loc pentru un singur start: copia trebuie să reușească.
+
+## Primele 10 (toate cele 6 zone parcurse), în ordinea gravității
+Ordinea: pierdere de date, apoi blocaj, apoi lent; în aceeași treaptă, „sigur” înaintea lui „probabil”.
+1. **Z4-1** — punctul de control #513 (un singur fișier) e recitit după ștergerea celui vechi: la o scriere greșită nu mai
+   rămâne niciun punct bun, deși rândul spune „punctul vechi ramane” (pierdere de date, sigur).
+2. **Z4-2** — rularea lungă nu verifică locul pentru punctele ei; pe un disc plin merge ore fără niciun punct (pierdere de
+   date, probabil).
+3. **Z5-1** — rândurile rulării #513 stau în memorie până la capăt; o oprire în timpul nopții le pierde pe toate (pierdere
+   de date, sigur).
+4. **Z5-2** — o singură scriere refuzată a raportului listei oprește tot restul raportului, cu `REZULTAT` cu tot (pierdere
+   de date, sigur).
+5. **Z2-1** — versiunea lipsă de pe GitHub / o pană de rețea = eșec de ciclu fără nimic rulat; două la rând opresc coada
+   (blocaj, sigur, s-a întâmplat la Q-19).
+6. **Z2-2** — starea cozii din hub mutată / scurtată = rândurile vechi (candidați vechi, antrenări de ore) pornesc din nou
+   (blocaj, sigur ca drum).
+7. **Z3-2** — marcajul listei nescris (stick plin) = lista rulează din nou la fiecare repornire (blocaj, sigur ca drum).
+8. **Z3-1** — notarea Kronos nu poate împinge ceasul listei și e deja la 87 % din maximul de 120 de minute (blocaj, probabil).
+9. **Z2-3** — la actualizare, o clipă în care nucleul / încărcătorul / configurația lipsesc de pe stick (blocaj rar).
+10. **Z1-1** — scrierile pe stick merg câte 4 KiB pe comandă: cauza principală a încetinelii care a rămas după P6-592
+    (lent, sigur ca număr de comenzi; împreună cu Z1-2: copia de 392 MB tot ~17 minute pe `main`).
+
+În afara listei, în ordine: Z4-3 (memorie la modele mai mari), Z1-2, Z1-5, Z6-2, Z1-3, Z1-4, Z2-4, Z6-1, Z6-3, Z6-4, Z3-3,
+Z3-4, Z4-4, Z5-3, Z1-7, Z1-6, Z2-5.
+
+Ce nu am făcut: partea de siguranță (punte, chei, semnături, TLS, releu) — a centrului, sărită cu bună știință. Nimic nu
+e probat pe placă; probele propuse sunt pentru QEMU.

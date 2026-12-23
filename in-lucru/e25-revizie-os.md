@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 17:28 · sarcina: revizie OS, zona 1 (scrierea pe stick FAT) · estimat gata: 18:45
+liber · terminat 2026-12-23 17:50 · următorul pas: niciunul (GATA)

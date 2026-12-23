@@ -1,0 +1,1 @@
+- 2026-12-23 17:50 · revizie OS, doar citire: toate 6 zonele, 27 de constatari + primele 10 (); modelul copiei pe stick: P6-592 ajuta putin, raman scrierile USB de 4 KiB. GATA, PREDARE → cyber-universe.
