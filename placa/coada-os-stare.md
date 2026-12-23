@@ -37,3 +37,4 @@ Q-18 · PORNIT 11:20 · cand-801d; citit de OS-ul 0bd3ca7e2d966efaf255 pornit de
 Q-18 · GATA 13:03 · NOTE KRONOS: romana 1.239636; examen_bpb 0.417149; cod 0.877144; numere 0.483047; fabule 0.099995 (biti pe oct; REZULTAT: 1 rulate, 0 refuzate, 6154 s; teste pe
 Q-19 · PORNIT 13:18 · cand-801d; citit de OS-ul 0bd3ca7e2d966efaf255 pornit de pe stick
 Q-19 · ESUAT 13:18 · CICLU OPRIT la actualizare: versiunea de pe stick a ramas cea veche; nicio scriere in placa
+Q-20 · PORNIT 21:44 · cand-801k; citit de OS-ul 36dee321e76127b8abdb pornit de pe stick
