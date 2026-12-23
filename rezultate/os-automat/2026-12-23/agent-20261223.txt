@@ -40,3 +40,34 @@
 
 **Abateri:** nicio eroare si niciun avertisment. Reteaua e conectata (100 Mb/s) si nu sunt alte lucrari in asteptare.
 
+2026-12-23 06:18 tura 21
+**Ce ruleaza:** lista automata, pasul 3 din 6: testul pe placa video (170.000 de pasi). Calculatorul e pornit de circa 44 de minute.
+
+**Placa video:** 65,5 °C, ceas 1950 MHz (memorie 9501 MHz), incarcare 99%. Consuma circa 261 W din limita de 290 W. Nu incetineste din cauza caldurii.
+
+**Memoria:** 5,2 GiB folositi, circa 122 GiB liberi.
+
+**Pasi, viteza, pierderi:** aceste randuri nu le contin, sunt doar scrieri de rutina catre placa.
+
+**Abateri:** nicio eroare si niciun avertisment. Reteaua merge la 100 Mb/s. Nu e nicio lucrare in /usb/lucrari.
+
+2026-12-23 06:28 tura 26
+**Acum ruleaza:** lista automata, pasul 3 din 6: testul pe placa video (antrenare de proba, 170.000 de pasi). Calculatorul e pornit de circa 55 de minute.
+
+**Placa video:** 65,5 °C, incarcare 99% pe nucleu si 63% pe memorie. Ceasuri de 1950 MHz (nucleu) si 9501 MHz (memorie). Consuma ~259 W din limita de 290 W, fara incetinire din cauza caldurii.
+
+**Memorie:** folosita ~5,2 GB, libera ~122 GB. Reteaua e conectata la 100 Mb/s.
+
+**Antrenarea:** in randurile noi nu apar inca pasul curent, viteza sau pierderile, ci doar scrieri catre placa, care se repeta normal.
+
+**Abateri:** nicio eroare sau avertisment. Nota „scriere fara recitire” e doar informativa.
+
+2026-12-23 06:39 tura 31
+**Acum ruleaza:** pasul 3 din 6 al listei automate, un test pe placa video cu 170.000 de pasi planificati. Calculatorul e pornit de circa 65 de minute.
+
+**Placa video:** 65,5 °C, incarcare 99% pe nucleu si 67% pe memorie. Consuma circa 260 W din limita de 290 W, la ceas de 1950 MHz (memoria la 9501 MHz). Nu incetineste din cauza caldurii.
+
+**Memoria calculatorului:** circa 5,2 GiB folosita, circa 122 GiB libera. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Jurnalul nu arata inca pasii parcursi sau pierderile, iar testul curent nu s-a terminat.
+
