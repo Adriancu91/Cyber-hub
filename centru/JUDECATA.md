@@ -56,6 +56,7 @@ Fable, la rândul lui, **lasă mereu pași pentru Opus**: orice studiu se termin
 
 - **Lista sarcinilor programate umple contextul** (23 dec): `list_triggers` varsă toate textele sarcinilor. ID-urile sunt în `centru/SABLOANE.md`; pornești direct cu `fire_trigger`, fără listă.
 - **Un „da” fără obiect nu e o aprobare** (23 dec 10:45): Adrian a scris „Am dat da” despre cererile de aprobare din aplicație; centrul l-a trecut ca „da” la două întrebări deschise și a scos fișiere. Regula: dacă „da”-ul nu răspunde la o singură întrebare pusă în mesajul dinainte, întrebi „la ce?” înainte de orice scriere în `DECIZII.md`.
+- **O sesiune fără coadă stă degeaba** (23 dec 17:00, văzut de Adrian la Laborator): centrul a cerut o listă, a primit-o și n-a dat rândul următor ~2 ore. Regula: fiecare linie are mereu **cel puțin 3 rânduri de luat fără să întrebe**; la fiecare tură verifici „ce ia fiecare după sarcina de acum?”; când scrii ceva pentru Laborator sau Kronos, **trimiți și mesaj prin Dispecer** (ei citesc hub-ul doar la trezire).
 
 ## 6. Economia (aceeași pe orice model)
 - Un apel în loc de zece: `stare` + `control`; Dispecerul (`stare`, `context <categorie>`) în loc de citit fișiere întregi.
