@@ -1,0 +1,561 @@
+{
+ "sursa": "FineWeb-2 ron_Latn, test/000_00000.parquet",
+ "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/test/000_00000.parquet",
+ "sha256_parquet": "60401c344d627f037349ad66539185d9146106fcc9025c6c70491fbb4b2588dd",
+ "licenta": "ODC-By 1.0 (setul FineWeb-2); textele rămân ale site-urilor (termenii Common Crawl)",
+ "data_accesarii": "2026-12-23",
+ "regula": "(fixată înainte de orice notare, nu se schimbă după cifre):\n  1. adunat de Common Crawl cel târziu în CC-MAIN-2022-40 (înainte de 30 nov 2022, deci înainte de ChatGPT);\n  2. domeniul în lista de publicații editoriale de mai jos (presă, reviste culturale, biserici, instituții);\n     scoase: Wikipedia și copiile ei (sunt deja în W2), depozitele de documente (scribd, issuu, muhaz…);\n  3. 12.000–60.000 de octeți după normalizare; fără adrese de e-mail și fără numere de telefon;\n  4. cel puțin 2 % litere românești (ă â î ș ț) din litere; rândurile au în medie cel puțin 80 de caractere;\n     language_score ≥ 0,90; cel mult 1 % cuvinte englezești uzuale (pagini sparte cu reclame în engleză);\n     scoase și site-urile cu hotărâri judecătorești (nume de persoane private în procese)\n  5. cel mult 2 documente pe domeniu; ordinea = SHA-256(sămânța|id); se iau primele 60.",
+ "respinse_si_potrivite": {
+  "domeniu": 33242,
+  "mărime": 2296,
+  "engleză": 10,
+  "dump prea nou": 10022,
+  "fără diacritice": 60,
+  "rânduri scurte (meniuri, liste)": 2,
+  "e-mail/telefon": 8,
+  "limba": 1,
+  "potrivite": 142
+ },
+ "documente": [
+  {
+   "id": "<urn:uuid:daaa394d-5710-45a8-a8dc-afb55ee9c566>",
+   "url": "https://www.convorbiri-literare.ro/copy-of-selectia-20",
+   "domeniu": "convorbiri-literare.ro",
+   "dump": "CC-MAIN-2021-49",
+   "data": "2021-12-06T07:55:26Z",
+   "octeti": 15006,
+   "sha256": "8a6705d750c8b31482660e724e126f2555dcd113d2cfc4cf0117eca84783269a"
+  },
+  {
+   "id": "<urn:uuid:968c3864-229d-4e7f-ab83-69c2b8178a2f>",
+   "url": "https://www.caleaeuropeana.ro/fortele-aeriene-romane-vor-fi-dotate-cu-inca-trei-sisteme-patriot-de-ultima-generatie-mapn-a-efectuat-plata-catre-guvernul-sua-pentru-cele-trei-sisteme-de-aparare-antiaeriana/",
+   "domeniu": "caleaeuropeana.ro",
+   "dump": "CC-MAIN-2019-22",
+   "data": "2019-05-21T04:28:30Z",
+   "octeti": 13110,
+   "sha256": "d34d86470317c99ee445cbf132d2797b2168c5da5834e075cfa3907278e047fd"
+  },
+  {
+   "id": "<urn:uuid:50c6de41-5f48-4724-8951-ed39aab1557e>",
+   "url": "http://www.radardemedia.ro/studiu-peste-90-utilizeaza-internetul-in-timp-ce-se-uita-la-televizor/",
+   "domeniu": "radardemedia.ro",
+   "dump": "CC-MAIN-2018-26",
+   "data": "2018-06-23T02:56:59Z",
+   "octeti": 17688,
+   "sha256": "41548b21e7c2bf248b0158c409b3854f8ae846f0edc7367476b7a0f43193fb1c"
+  },
+  {
+   "id": "<urn:uuid:9da1a1e1-f48c-4118-b86c-1d7deebd3a86>",
+   "url": "https://www.newmoney.ro/horia-cardos-fondatorul-agroland-prevede-ca-businessurile-din-zona-agroalimentara-vor-genera-in-urmatorii-doi-ani-multe-oportunitati-de-afaceri-si-profituri-pe-masura/",
+   "domeniu": "newmoney.ro",
+   "dump": "CC-MAIN-2022-27",
+   "data": "2022-07-07T00:47:20Z",
+   "octeti": 14464,
+   "sha256": "d9d6a270cb54c4185b02f9f5ebeb142b73f1d4ed9159c524a26352d46999e271"
+  },
+  {
+   "id": "<urn:uuid:cb52563c-8468-4149-a2ba-5b00a3447317>",
+   "url": "https://www.caleaeuropeana.ro/criza-in-marea-britanie-parlamentul-de-la-londra-a-respins-din-nou-toate-cele-patru-solutii-privind-brexit-partidul-conservator-al-premierului-theresa-may-vinovat-de-mentinerea-posibilitatii-alarma/",
+   "domeniu": "caleaeuropeana.ro",
+   "dump": "CC-MAIN-2019-51",
+   "data": "2019-12-09T14:00:08Z",
+   "octeti": 16199,
+   "sha256": "594e82f32900fa112c205fe29f661a159866aec5236d4a2b0eb782f1bd2d7d5e"
+  },
+  {
+   "id": "<urn:uuid:e8cbb4a3-ee79-4681-967a-f1f24fc9f8a6>",
+   "url": "https://vox.publika.md/politica/sua-si-politica-dusmanului-extern-505448.html",
+   "domeniu": "vox.publika.md",
+   "dump": "CC-MAIN-2019-51",
+   "data": "2019-12-16T09:41:50Z",
+   "octeti": 14997,
+   "sha256": "b19cc6961e6a041346dd6a72951aa9c1dc5fc6cd8280cf6f1e02c8a1f5cec7f7"
+  },
+  {
+   "id": "<urn:uuid:42caaffe-7c7e-455a-af91-83d51ba35be8>",
+   "url": "https://crisana.ro/stiri/reportaj-26/un-pelerinaj-la-sfantul-munte-athos-un-ideal-stravechi-dar-si-actual-kalos-thanatos-o-moarte-frumoasa-162025.html",
+   "domeniu": "crisana.ro",
+   "dump": "CC-MAIN-2019-39",
+   "data": "2019-09-19T02:42:27Z",
+   "octeti": 13618,
+   "sha256": "a1883a1997575c70a3683ac590bd418124fbac4872b82d313d432d0a4079c120"
+  },
+  {
+   "id": "<urn:uuid:f6967a66-3999-4a25-bb41-a7cb77862fc9>",
+   "url": "https://hartaiasului.ro/uo3or4txd.html",
+   "domeniu": "hartaiasului.ro",
+   "dump": "CC-MAIN-2022-27",
+   "data": "2022-07-02T18:02:16Z",
+   "octeti": 14199,
+   "sha256": "2b79ca648c00052a69ff548647eae27b6c495e56627b098c17dc0b9d21dcc59e"
+  },
+  {
+   "id": "<urn:uuid:5a1f2260-2914-4f37-9866-3e8d07d6b15e>",
+   "url": "https://www.tribuna.ro/stiri/actualitate/intern-extern-2-august-2019-145899.html",
+   "domeniu": "tribuna.ro",
+   "dump": "CC-MAIN-2020-34",
+   "data": "2020-08-11T15:14:04Z",
+   "octeti": 18733,
+   "sha256": "fa214dce17522d88986267be395f66d6288d07a1d971d5233fc00ecd9108c466"
+  },
+  {
+   "id": "<urn:uuid:932802c7-e7e9-4a7d-a8da-1dccc144ddba>",
+   "url": "https://atelier.liternet.ro/articol/18866/Ayelet-Gundar-Goshen-Any-Shilon/Trezirea-leilor.html",
+   "domeniu": "atelier.liternet.ro",
+   "dump": "CC-MAIN-2022-33",
+   "data": "2022-08-10T20:57:31Z",
+   "octeti": 31630,
+   "sha256": "b5fa81b00a76c52750c55fe663a4fd4bf871acfc1db10436299be738ee0c0e6d"
+  },
+  {
+   "id": "<urn:uuid:c31ad7d7-e819-4325-adaa-3823ed6047e5>",
+   "url": "https://www.ebihoreanul.ro/foto_bihoreanul/7",
+   "domeniu": "ebihoreanul.ro",
+   "dump": "CC-MAIN-2019-43",
+   "data": "2019-10-17T06:19:30Z",
+   "octeti": 27121,
+   "sha256": "d17e60cf4762c1875d0565cc2ba1edcd85be0825e14cff4d55a475ec818dac6f"
+  },
+  {
+   "id": "<urn:uuid:7145c6ed-d06a-4a14-9c08-3fdfbc8543a8>",
+   "url": "https://hartaiasului.ro/bv7uy1ze.html",
+   "domeniu": "hartaiasului.ro",
+   "dump": "CC-MAIN-2022-33",
+   "data": "2022-08-10T14:15:55Z",
+   "octeti": 19504,
+   "sha256": "50c69de1125efc0bb1087d4f37e2cde965b518950f4370194ce2fff2f7f0d396"
+  },
+  {
+   "id": "<urn:uuid:4a23b756-cd81-4d97-9094-bb949b5d1a5e>",
+   "url": "http://revistapolis.ro/recenzie-ganditori-sau-sofisti-retori-sau-limbuti-despre-elita-intelectuala-autohtona/",
+   "domeniu": "revistapolis.ro",
+   "dump": "CC-MAIN-2019-18",
+   "data": "2019-04-20T14:41:46Z",
+   "octeti": 15524,
+   "sha256": "b83130b86d2e654b36834d6ae03f07c887af9e2024dd96a141a93e3022fd3f34"
+  },
+  {
+   "id": "<urn:uuid:147f4006-d327-45d5-aaeb-b2fb92b2369b>",
+   "url": "https://monitorulneamt.ro/parintii-nu-vor-sa-auda-de-profu-cu-hartuirea-sexuala/",
+   "domeniu": "monitorulneamt.ro",
+   "dump": "CC-MAIN-2021-10",
+   "data": "2021-03-02T20:30:19Z",
+   "octeti": 21039,
+   "sha256": "8f282c86ff0fbee33c2aa32c2d753c99acc64bba07922e7412e30f9590bb3e9e"
+  },
+  {
+   "id": "<urn:uuid:4c245804-dce2-41f8-86bb-9460c67e5176>",
+   "url": "http://convorbiri-literare.dntis.ro/FLORESCUaug9.html",
+   "domeniu": "convorbiri-literare.dntis.ro",
+   "dump": "CC-MAIN-2015-40",
+   "data": "2015-10-09T23:56:31Z",
+   "octeti": 25487,
+   "sha256": "388cd936a3920a0a8a0d194600125918535dde41af11ed46ce98ec56cddbf18d"
+  },
+  {
+   "id": "<urn:uuid:6978c704-786b-439b-9a9d-17998edfdcbc>",
+   "url": "https://m.adevarul.ro/international/europa/de-falsifica-budapesta-statisticile-numarul-romanilor-ungaria-ii-1_62af51af5163ec4271c48619/index.html",
+   "domeniu": "adevarul.ro",
+   "dump": "CC-MAIN-2022-27",
+   "data": "2022-06-29T09:49:21Z",
+   "octeti": 25959,
+   "sha256": "587f8dc303b62a010a28f0f1146d31e69e6e98bf657b0fc4299d4ddf4f48e351"
+  },
+  {
+   "id": "<urn:uuid:08c4019a-64eb-4399-9b4c-76e650e8f08d>",
+   "url": "https://alephnews.ro/justitie/off-on-the-record-23-mai-2021-invitat-lucian-netejoru-inspectorul-sef-al-inspectiei-judiciare/",
+   "domeniu": "alephnews.ro",
+   "dump": "CC-MAIN-2021-25",
+   "data": "2021-06-17T08:31:04Z",
+   "octeti": 16885,
+   "sha256": "ed37bb6fd399616a419103871200dff41d7a4a029cad60b567c77a9422cc21f0"
+  },
+  {
+   "id": "<urn:uuid:6346561c-dcf4-45cd-b6db-56e8a4994ab2>",
+   "url": "http://www.ziuanews.ro/revista-presei/corneliu-coposu-ce-i-trebuie-romaniei-585432",
+   "domeniu": "ziuanews.ro",
+   "dump": "CC-MAIN-2017-17",
+   "data": "2017-04-24T07:27:14Z",
+   "octeti": 12068,
+   "sha256": "0b35afed35705f8eae504b66ec300efbb7f9bda851953aa97630630c0a7e6579"
+  },
+  {
+   "id": "<urn:uuid:d957efec-7208-44ef-97e5-0c4e63f8bbd7>",
+   "url": "http://www.ortodoxia.md/2015/09/predica-la-praznicul-nasterii-maicii-domnului/",
+   "domeniu": "ortodoxia.md",
+   "dump": "CC-MAIN-2019-13",
+   "data": "2019-03-25T21:11:49Z",
+   "octeti": 17018,
+   "sha256": "1d5615f2c092de6df4ed37cce6d73ac82d827abc32bb31c9097cbe769a086196"
+  },
+  {
+   "id": "<urn:uuid:2070bb56-e018-472c-8aaf-f2625cba6f91>",
+   "url": "http://monitorulneamt.ro/neamt-dosarul-giga-tv-toti-au-contestat-sentinta/",
+   "domeniu": "monitorulneamt.ro",
+   "dump": "CC-MAIN-2020-10",
+   "data": "2020-02-19T23:32:02Z",
+   "octeti": 16688,
+   "sha256": "40b2e9aec7c5cc98913805710259acaa10f831ed61c521407107347bf19d4163"
+  },
+  {
+   "id": "<urn:uuid:e57e5370-7093-4775-8cc5-69eec8171a65>",
+   "url": "https://limbaromana.md/index.php?go=articole&n=3943",
+   "domeniu": "limbaromana.md",
+   "dump": "CC-MAIN-2021-04",
+   "data": "2021-01-28T05:09:06Z",
+   "octeti": 35542,
+   "sha256": "af457ffc4f6442f77373f7f449584ad692a9400d7d8b0cdcfc82fd2c001ea4cc"
+  },
+  {
+   "id": "<urn:uuid:a7fb74dd-29ba-491d-a303-1a0cb72f75b8>",
+   "url": "http://www.radardemedia.ro/dumbrava-vlasiei-lanseaza-un-concurs-unic-pentru-tinerii-arhitecti/",
+   "domeniu": "radardemedia.ro",
+   "dump": "CC-MAIN-2018-22",
+   "data": "2018-05-25T09:10:12Z",
+   "octeti": 18324,
+   "sha256": "d4e65dc3a754d3b9b19f2df956fa04955dd352c91e8ae94a15864bfda01e4eed"
+  },
+  {
+   "id": "<urn:uuid:e497590a-487b-4fc3-8d78-7bcebe5169c4>",
+   "url": "http://www.cuvantul-ortodox.ro/recomandari/razboiul-pentru-rosia-montana-faza-pe-comisie-manevre-amanari-si-schimbari-la-legea-exploatarii/",
+   "domeniu": "cuvantul-ortodox.ro",
+   "dump": "CC-MAIN-2022-27",
+   "data": "2022-07-07T02:09:52Z",
+   "octeti": 38686,
+   "sha256": "1054894b87ee1030e8c8752f3e2f9c9b78b987a67a5db1b2ddfb329c51cbfe20"
+  },
+  {
+   "id": "<urn:uuid:3c89d772-af9d-471d-ab79-c6a8423f8632>",
+   "url": "https://www.ordinea.ro/olandezi-belgieni-chinezi-cine-sunt-gigantii-care-se-bat-pentru-consolidarea-plajelor-romanesti/",
+   "domeniu": "ordinea.ro",
+   "dump": "CC-MAIN-2018-39",
+   "data": "2018-09-24T09:40:47Z",
+   "octeti": 24568,
+   "sha256": "8ec3dacae664a34ca5cab45edb5e3294991769134820aa5b9dbcc1b0c0ab76b9"
+  },
+  {
+   "id": "<urn:uuid:bbaad2bd-5b65-460b-a069-d3b69e0062ad>",
+   "url": "https://stirileprotv.ro/romania-te-iubesc/manfred-weber-si-frans-timmermans-vor-sefia-comisiei-europene-mesajele-lor-pentru-romani.html",
+   "domeniu": "stirileprotv.ro",
+   "dump": "CC-MAIN-2019-51",
+   "data": "2019-12-06T06:11:47Z",
+   "octeti": 12322,
+   "sha256": "96d5563e8fff1fdf48a617b0c4d3726c853a2f0a8f5f750e306ca6b8b3c3c64b"
+  },
+  {
+   "id": "<urn:uuid:36c32d5e-f76c-4b2e-8f07-f2cff5916e91>",
+   "url": "https://www.ziarulprofit.ro/index.php/piata-imobiliara-din-arges-s-a-revigorat-apartamentele-se-vand-ca-painea-calda-acum-e-momentul-sa-vinzi/",
+   "domeniu": "ziarulprofit.ro",
+   "dump": "CC-MAIN-2020-45",
+   "data": "2020-10-24T15:27:11Z",
+   "octeti": 17265,
+   "sha256": "3d843aead8976d4294e4f87db3369b867e3b58f5b6da53901b75dc89915586b3"
+  },
+  {
+   "id": "<urn:uuid:28734d80-feff-4350-87b9-edb2d804203a>",
+   "url": "https://www.prahovamea.ro/2018/08/29/omul-lui-adrian-vaida-fostul-politist-local-ce-facea-video-chat-incercand-sa-agate-fel-de-fel-de-femei-in-camasa-de-politist-national-si-in-chiloti-se-vrea-din-nou-la-poli/",
+   "domeniu": "prahovamea.ro",
+   "dump": "CC-MAIN-2019-26",
+   "data": "2019-06-25T02:11:53Z",
+   "octeti": 15247,
+   "sha256": "0ae6447ba7f2f5a0ffca81f84249b225d8ec8dd625943e0c2b1d14fb25140066"
+  },
+  {
+   "id": "<urn:uuid:abcea87f-fa55-4bc0-a0f4-ea1cb6875540>",
+   "url": "http://www.ziarulnatiunea.ro/2019/03/24/lucian-blaga-lirosoful-romaniei-unite-1/",
+   "domeniu": "ziarulnatiunea.ro",
+   "dump": "CC-MAIN-2019-51",
+   "data": "2019-12-11T14:06:08Z",
+   "octeti": 12499,
+   "sha256": "692380ee2f27e9b2e5b2c6f69356db29e25fb54f16310674435ac004c28934c6"
+  },
+  {
+   "id": "<urn:uuid:67898fff-ae0b-4ace-9a22-0c9214dd872c>",
+   "url": "https://moldova.europalibera.org/a/v%C3%A2rsta-un-factor-care-explic%C4%83-op%C8%9Biunile-politice-ale-diasporei-(dan-alexe-bruxelles)/30931631.html",
+   "domeniu": "moldova.europalibera.org",
+   "dump": "CC-MAIN-2021-39",
+   "data": "2021-09-24T18:23:51Z",
+   "octeti": 14687,
+   "sha256": "b1531c5be17e562332b0505feb31dee02f41734fd4aeaf574131c6a76e294cee"
+  },
+  {
+   "id": "<urn:uuid:b827dfc3-9ff1-4398-9d5e-5103a121c6b9>",
+   "url": "http://www.historia.ro/exclusiv_web/general/articol/dacomania-cum-mai-falsificam-istoria",
+   "domeniu": "historia.ro",
+   "dump": "CC-MAIN-2013-20",
+   "data": "2013-05-24T06:02:41Z",
+   "octeti": 18989,
+   "sha256": "f861811091002031c45762c541b1a65438b811951151131858fdefe13cbaf3e4"
+  },
+  {
+   "id": "<urn:uuid:e57d74c8-09bc-470c-9612-0c25ff3fdd62>",
+   "url": "https://evz.ro/iosif-din-arimateea-sfetnic-al-soborului-horoscopul-lui-dom-profesor.html",
+   "domeniu": "evz.ro",
+   "dump": "CC-MAIN-2021-21",
+   "data": "2021-05-11T20:35:10Z",
+   "octeti": 18561,
+   "sha256": "499a02bdea7d343d052cb7ce4cee8177817d5502b1f24d22c15d2cd595186a7c"
+  },
+  {
+   "id": "<urn:uuid:5a8489f3-6e83-47e1-a093-3ca51ac03ca9>",
+   "url": "https://www.ziarulnatiunea.ro/2018/11/26/interveniti-va-rog-aveti-acest-drept-si-mai-ales-datoria-sa-nu-stati-nepasatori/",
+   "domeniu": "ziarulnatiunea.ro",
+   "dump": "CC-MAIN-2019-26",
+   "data": "2019-06-20T14:13:39Z",
+   "octeti": 16577,
+   "sha256": "acbc2d186ec428f3c855eaf14d727e3204b4255c78b597285b7f425c5d9d314d"
+  },
+  {
+   "id": "<urn:uuid:56324c60-f1cc-4836-b2df-44a4ad10d840>",
+   "url": "http://lumea.catholica.ro/2007/09/loreto-papa-in-dialog-cu-tinerii/",
+   "domeniu": "lumea.catholica.ro",
+   "dump": "CC-MAIN-2019-13",
+   "data": "2019-03-20T11:40:21Z",
+   "octeti": 12083,
+   "sha256": "fceca972b9d3d53ea1a76af8ee6d9bc391082f32e15d734902573814115e062b"
+  },
+  {
+   "id": "<urn:uuid:2b2a332e-78f9-479c-a151-d903e581a528>",
+   "url": "http://scientia.ro/?start=279",
+   "domeniu": "scientia.ro",
+   "dump": "CC-MAIN-2017-17",
+   "data": "2017-04-23T17:56:05Z",
+   "octeti": 14959,
+   "sha256": "a5abe9aee2284df3091deeebf0833096446e63052f52e477c339e3ad33e4be50"
+  },
+  {
+   "id": "<urn:uuid:03c57dc1-2b0a-4a2d-b778-90e81c0ff891>",
+   "url": "https://www.timpul.md/articol/beneficiile-secrete-ale-consumului-de-branza--vei-manca-in-fiecare-zi-115779.html",
+   "domeniu": "timpul.md",
+   "dump": "CC-MAIN-2019-04",
+   "data": "2019-01-19T21:28:59Z",
+   "octeti": 13162,
+   "sha256": "34bada92dba2a124ada09cf510252d1e3051e19090b6922296b67c56571ef2d0"
+  },
+  {
+   "id": "<urn:uuid:2d4bbc19-3f8a-4e12-8171-5d6fc5bd7832>",
+   "url": "http://www.cotidianul.ro/creatiile-lui-gigi-caciuleanu-din-nou-pe-marile-scene-europene-281739/",
+   "domeniu": "cotidianul.ro",
+   "dump": "CC-MAIN-2017-17",
+   "data": "2017-04-29T21:22:31Z",
+   "octeti": 12640,
+   "sha256": "7e2d362d6784e153af3ccaa5ba6d33f62d80ec7053ec11e70098a5148a57de33"
+  },
+  {
+   "id": "<urn:uuid:a1e8b2a8-e629-4afb-8963-ad65782cba40>",
+   "url": "https://adevarul.ro/news/eveniment/peste-150000-persoane-printre-presedintele-ungariei-asteptate-pelerinajul-rusalii-Sumuleu-1_5392be730d133766a85ea6f1/index.html",
+   "domeniu": "adevarul.ro",
+   "dump": "CC-MAIN-2021-49",
+   "data": "2021-12-08T22:55:23Z",
+   "octeti": 14246,
+   "sha256": "53a3d3ef3dfe638b1886ae5ca4010614823b88007f485b2c5e379bc457f48a98"
+  },
+  {
+   "id": "<urn:uuid:7d1568d8-3b65-4ff3-b88a-f5c91e013e6e>",
+   "url": "http://www.investigatii.md/ro/investigatii/coruptie/coruptia-si-secretizarea-ilegala-a-informatiilor-merg-mana-in-mana-i",
+   "domeniu": "investigatii.md",
+   "dump": "CC-MAIN-2018-13",
+   "data": "2018-03-20T04:18:25Z",
+   "octeti": 14247,
+   "sha256": "0e74675e73aeb9d0ee67fdfedf6426438cf659d896e388f3fff0418ac131a0cd"
+  },
+  {
+   "id": "<urn:uuid:e8b32150-c9a3-4041-bd20-754eba38bb88>",
+   "url": "https://ortodox.md/vreau-sa-l-descopar-si-sa-ma-apropii-mai-mult-de-dumnezeu-raspunsuri-la-intrebari-ale-tinerilor-de-azi/",
+   "domeniu": "ortodox.md",
+   "dump": "CC-MAIN-2022-21",
+   "data": "2022-05-18T22:45:35Z",
+   "octeti": 19251,
+   "sha256": "0f806e602f5702cbf11610b2fc35417f4211064cfe7b5c4deb805d7e1574eb84"
+  },
+  {
+   "id": "<urn:uuid:77136d24-7d76-43df-9c65-9c50b9b047b9>",
+   "url": "https://www.ziuaveche.ro/revista-presei/revista-presei-deputatii-mai-dau-un-bonus-bugetarilor-289351.html",
+   "domeniu": "ziuaveche.ro",
+   "dump": "CC-MAIN-2020-40",
+   "data": "2020-09-29T13:49:49Z",
+   "octeti": 12389,
+   "sha256": "6afae88b52ce6a826281a3da7ebe59815f549c1162821e4a8b931be99a3d4237"
+  },
+  {
+   "id": "<urn:uuid:f88cf729-2bf3-4aff-b0d8-d6a394160a85>",
+   "url": "https://www.ziarulprofit.ro/index.php/dupa-ce-a-desfiintat-apocalipsa-covid-profesorul-vasile-astarastoae-ataca-un-alt-subiect-delicat-sunt-pro/",
+   "domeniu": "ziarulprofit.ro",
+   "dump": "CC-MAIN-2020-50",
+   "data": "2020-12-01T01:47:43Z",
+   "octeti": 13079,
+   "sha256": "988ac1cee168c8f8a616bebc1ab04268e80902a066dc97bdd6aad21d05b2604a"
+  },
+  {
+   "id": "<urn:uuid:d7836679-41da-4381-8aa8-a5266b8179c2>",
+   "url": "http://enciclopediaromaniei.ro/wiki/Istoria_Sibiului",
+   "domeniu": "enciclopediaromaniei.ro",
+   "dump": "CC-MAIN-2019-22",
+   "data": "2019-05-23T12:43:07Z",
+   "octeti": 18706,
+   "sha256": "4de752797048e3dcb68ae62f8b603bd39908166d4daaf68c6eacfdf669ff5a4a"
+  },
+  {
+   "id": "<urn:uuid:ce042eb5-8fb6-485c-9660-e22ae11143b4>",
+   "url": "https://atelier.liternet.ro/articol/10474/Manu-Anghelescu/La-catarat-tridimensional-intr-o-utopie.html",
+   "domeniu": "atelier.liternet.ro",
+   "dump": "CC-MAIN-2021-25",
+   "data": "2021-06-19T19:47:39Z",
+   "octeti": 15878,
+   "sha256": "1562263cd57b59b237138e5cda7818757b7b47335a28d5b61d16b5314810d9f2"
+  },
+  {
+   "id": "<urn:uuid:395ab8b1-7925-46a5-937e-18b92a6c52c5>",
+   "url": "https://studentpress.ro/2020/06/copilaria-uitata-20-de-desene-animate-ce-erau-difuzate-pe-minimax/",
+   "domeniu": "studentpress.ro",
+   "dump": "CC-MAIN-2022-21",
+   "data": "2022-05-24T21:16:50Z",
+   "octeti": 15863,
+   "sha256": "7ccf31c89237c4eca7a883ecf97c0018c2561f5db9a892dcc85ce351196446ab"
+  },
+  {
+   "id": "<urn:uuid:d259c245-1933-402e-8a79-60abac355583>",
+   "url": "https://mitropoliaolteniei.ro/2013/12/24/pastorala-la-nasterea-domnului-iisus-hristos/",
+   "domeniu": "mitropoliaolteniei.ro",
+   "dump": "CC-MAIN-2021-10",
+   "data": "2021-03-03T20:09:35Z",
+   "octeti": 14983,
+   "sha256": "ef5290f61442eaba8f299b4308425796e06b8c7c13676f2681dcabae2faccf99"
+  },
+  {
+   "id": "<urn:uuid:a461ba5a-da08-443c-9e28-6ef37bd06a07>",
+   "url": "https://www.iqads.ro/articol/55484/milena-ene-kooperativa-2-0-itinerariul-unui-internship-cu-destinatia-job-full",
+   "domeniu": "iqads.ro",
+   "dump": "CC-MAIN-2021-39",
+   "data": "2021-09-17T10:58:11Z",
+   "octeti": 12100,
+   "sha256": "c49dc1eb0577b5331a688d415936c397871c74a975360560d44b6a069d700cbd"
+  },
+  {
+   "id": "<urn:uuid:fe191b3d-0ddf-4a12-be7a-d32aee23af1d>",
+   "url": "https://www.timpul.md/articol/mihai-eminescu-cel-anonim-i-neiubit--75951.html",
+   "domeniu": "timpul.md",
+   "dump": "CC-MAIN-2020-10",
+   "data": "2020-02-22T10:03:07Z",
+   "octeti": 13532,
+   "sha256": "30029a3b92765e83b4f90f44fc05ebbe87f4d4a3d9c9856ece1c6093753252ec"
+  },
+  {
+   "id": "<urn:uuid:7f81a672-4e18-4fc5-bbb5-802f672d00a7>",
+   "url": "http://confluente.ro/angela_dina_1437888382.html",
+   "domeniu": "confluente.ro",
+   "dump": "CC-MAIN-2017-22",
+   "data": "2017-05-28T20:31:51Z",
+   "octeti": 16440,
+   "sha256": "085834efe2ab349f2e299d0d0b07a2a42340bc3aa09d4d4f3eb35f9760744e7e"
+  },
+  {
+   "id": "<urn:uuid:f565d839-47b6-4be2-87c4-87e184479a0f>",
+   "url": "http://www.formula-as.ro/2014/1111/zodiac-43/zodiacul-lunii-aprilie-17538",
+   "domeniu": "formula-as.ro",
+   "dump": "CC-MAIN-2019-04",
+   "data": "2019-01-17T00:25:33Z",
+   "octeti": 17706,
+   "sha256": "0aa8ac01a133d5eccf8cd9120a4b2da3524c1a13dbec389b25a833371fc8d6f6"
+  },
+  {
+   "id": "<urn:uuid:67fa7748-ebe2-4da4-ace3-0dd5675c5e86>",
+   "url": "https://www.ziaruldevrancea.ro/actualitatea/stiri-locale/apartamentul-unui-tanar-din-odobesti-transformat-in-bordel-de-catre-un-peste-din-braila",
+   "domeniu": "ziaruldevrancea.ro",
+   "dump": "CC-MAIN-2020-34",
+   "data": "2020-08-08T17:18:48Z",
+   "octeti": 13991,
+   "sha256": "9928ba1a8093b5e80c6b9b4bfd50f833e264aa5820969f663e650c7d561a033f"
+  },
+  {
+   "id": "<urn:uuid:479934a9-5765-44b8-8b80-925d4f5ec56d>",
+   "url": "https://www.turnulsfatului.ro/2019/12/05/profesorul-care-a-facut-din-anticipatia-stiintifica-o-pasiune-pentru-170-de-copii-cristian-serafin-bdquo-cercul-este-copilul-meu-rdquo-159474",
+   "domeniu": "turnulsfatului.ro",
+   "dump": "CC-MAIN-2020-29",
+   "data": "2020-07-15T04:58:20Z",
+   "octeti": 13375,
+   "sha256": "bc9d2b236171f7e96a66a79144154ebca0b0ca00a722f36369eda7dd0d9581cb"
+  },
+  {
+   "id": "<urn:uuid:6365a6a0-f05d-401d-940a-780e8db2ef40>",
+   "url": "https://financialintelligence.ro/dezvoltarea-finantarilor-verzi-ar-putea-fi-o-sansa-pentru-cresterea-rolului-economic-al-sectorului-financiar-nebancar/",
+   "domeniu": "financialintelligence.ro",
+   "dump": "CC-MAIN-2021-39",
+   "data": "2021-09-27T01:57:50Z",
+   "octeti": 21378,
+   "sha256": "23aa0bedc9a51ca3d36cbf5b237ab51548b7f036095242f69cf7ca6f7f554a20"
+  },
+  {
+   "id": "<urn:uuid:5eb74f60-fbec-41ec-918e-af1e841b8b7c>",
+   "url": "http://www.news-mehedinti.ro/administratie",
+   "domeniu": "news-mehedinti.ro",
+   "dump": "CC-MAIN-2019-39",
+   "data": "2019-09-17T17:14:50Z",
+   "octeti": 15377,
+   "sha256": "3fcd2080b006f976111fcff71af4f378021ce5c65ab92a932698bd9c01e3e554"
+  },
+  {
+   "id": "<urn:uuid:ba3e7ec5-ecf9-4809-b4d8-30bb0353f9fa>",
+   "url": "https://alba24.ro/bacalaureat-2018-modele-de-subiecte-pentru-probele-de-competente-examenele-incep-in-februarie-625217.html",
+   "domeniu": "alba24.ro",
+   "dump": "CC-MAIN-2022-05",
+   "data": "2022-01-17T23:01:52Z",
+   "octeti": 23663,
+   "sha256": "fa29a520ead55fcb2ccd9e7e3826f30779e43986ad9b597f00dfb0f36428d0c7"
+  },
+  {
+   "id": "<urn:uuid:d36a7c85-1c21-442b-bbe5-daaaac4fd5c0>",
+   "url": "http://ortodox.md/colacii-si-sarea/",
+   "domeniu": "ortodox.md",
+   "dump": "CC-MAIN-2017-47",
+   "data": "2017-11-21T15:29:29Z",
+   "octeti": 31699,
+   "sha256": "53c23c8d755a2a12c94de2f814b013d35c5a678352b535c4e39a907555f04bf8"
+  },
+  {
+   "id": "<urn:uuid:ace63ea9-d908-4ecb-985e-1f592d8aad8b>",
+   "url": "https://revistafermierului.ro/romania-agricola/stiri-interne/itemlist/tag/Sorin%20Minea.html",
+   "domeniu": "revistafermierului.ro",
+   "dump": "CC-MAIN-2019-47",
+   "data": "2019-11-23T02:42:20Z",
+   "octeti": 41023,
+   "sha256": "87383902d3791e7e7de2a2153cbcf28bb15ab4d3d69de8e54cea1da48e3f5222"
+  },
+  {
+   "id": "<urn:uuid:2ad05621-b080-4977-b46e-df96a66deabe>",
+   "url": "https://culturadesambata.ro/constantin-ciuca-regele-cu-pene/",
+   "domeniu": "culturadesambata.ro",
+   "dump": "CC-MAIN-2018-26",
+   "data": "2018-06-19T15:47:54Z",
+   "octeti": 18555,
+   "sha256": "7f6d55c7cf47037f7a78a1a687f8640595a4482b9fbafe7f7d6d698d45f2789b"
+  },
+  {
+   "id": "<urn:uuid:0fb7c3e8-4218-42f6-8e58-4c2987d9c1e8>",
+   "url": "http://energie.gov.ro/principalele-declaratii-ale-ministrului-energiei-victor-grigorescu-la-rfi-romania/",
+   "domeniu": "energie.gov.ro",
+   "dump": "CC-MAIN-2019-22",
+   "data": "2019-05-24T13:49:13Z",
+   "octeti": 21057,
+   "sha256": "5916f347c771dc93f618c65a09c59536f971d5363fb483ec5aee787892120fb3"
+  },
+  {
+   "id": "<urn:uuid:6d905b1a-9f05-496d-aa50-da9c3015cd2e>",
+   "url": "https://alba24.ro/document-compensarea-facturilor-la-energie-electrica-si-gaz-care-este-procedura-cu-exemple-de-calcul-876087.html",
+   "domeniu": "alba24.ro",
+   "dump": "CC-MAIN-2021-43",
+   "data": "2021-10-25T15:48:30Z",
+   "octeti": 14668,
+   "sha256": "49a3abf54647f45fb3f68ea253addb9d477b5b96c5c8acbd2016f3ae092579b6"
+  },
+  {
+   "id": "<urn:uuid:d415ad8d-5deb-4a04-bda7-4ed80852e9ad>",
+   "url": "https://www.uab.ro/facultate/6-scoala-doctorala/postari/180-iosud-sustii-examene-si-rapoarte-anuale/",
+   "domeniu": "uab.ro",
+   "dump": "CC-MAIN-2022-27",
+   "data": "2022-06-26T05:17:40Z",
+   "octeti": 13071,
+   "sha256": "9107fc1a163ac65ad8a50e2c786990f806eba37a24a7dbc6c01598c397533e32"
+  }
+ ]
+}

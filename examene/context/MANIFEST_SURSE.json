@@ -1,0 +1,146 @@
+{
+ "scris": "2026-12-23, agentul examene (pasul 2); sumele = oid-urile LFS de pe Hugging Face (SHA-256 al fișierului), citite la sursă",
+ "fineweb2_ron_train": {
+  "set": "HuggingFaceFW/fineweb-2",
+  "revizia": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+  "licenta": "ODC-By 1.0 (fișa setului: license: odc-by); textele rămân ale site-urilor (termenii Common Crawl)",
+  "data_accesarii": "2026-12-23",
+  "pe_disc_la_kronos": "doar train/000_00000.parquet (sursa grupei web din W2)",
+  "fisiere": [
+   {
+    "cale": "data/ron_Latn/train/000_00000.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/000_00000.parquet",
+    "octeti": 4845242371,
+    "sha256": "fc26165cfa257590291823dd21edec873e77a189d14bee5348732553f98703b8"
+   },
+   {
+    "cale": "data/ron_Latn/train/000_00001.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/000_00001.parquet",
+    "octeti": 4844966021,
+    "sha256": "48db7d1890a389dac7ca6828537ba7b5a750b09ab4563716628c77132ac9d970"
+   },
+   {
+    "cale": "data/ron_Latn/train/000_00002.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/000_00002.parquet",
+    "octeti": 4844646943,
+    "sha256": "4586628847a1e4dc7ee511e718a87ff1f780b59867a0d97ef266992d4883ec36"
+   },
+   {
+    "cale": "data/ron_Latn/train/000_00003.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/000_00003.parquet",
+    "octeti": 4845246006,
+    "sha256": "8137b28e8e232392d5f5a61fa9da501cc2c643795ae1a01525624187e9f59e6c"
+   },
+   {
+    "cale": "data/ron_Latn/train/001_00000.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/001_00000.parquet",
+    "octeti": 4845013937,
+    "sha256": "85af06f0a8d5be5f00e335caeebd5efafbc2941130aa95093531c7fee9e82d7b"
+   },
+   {
+    "cale": "data/ron_Latn/train/001_00001.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/001_00001.parquet",
+    "octeti": 4844807542,
+    "sha256": "460e2d0d3d74b707e1462b5c40ff2d86791c71bba61e4a452c715f7d5f6b4941"
+   },
+   {
+    "cale": "data/ron_Latn/train/001_00002.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/001_00002.parquet",
+    "octeti": 4845413560,
+    "sha256": "148545f42ae975c12ed266fa214ce5efeb5686559cf7d79c3bfcddf19acb013a"
+   },
+   {
+    "cale": "data/ron_Latn/train/001_00003.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/001_00003.parquet",
+    "octeti": 4845948018,
+    "sha256": "8475783a017cfba6c03634f31ecafd31bfd6c7aa30a09f752c5f385e2b82f8d7"
+   },
+   {
+    "cale": "data/ron_Latn/train/002_00000.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/002_00000.parquet",
+    "octeti": 4845408748,
+    "sha256": "036482e310d61d35a504a8639bb0d8eca38e77aa76a73b50bdd2a7ac4e4aec7d"
+   },
+   {
+    "cale": "data/ron_Latn/train/002_00001.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/002_00001.parquet",
+    "octeti": 4844222230,
+    "sha256": "ead03409aec167d9dd4260610bbb5b4c15bb1b1d0c6b8af51518a0172bb8bbaa"
+   },
+   {
+    "cale": "data/ron_Latn/train/002_00002.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/002_00002.parquet",
+    "octeti": 4844513442,
+    "sha256": "ca09580d45176cbc925b6cabe39ac9d5cda87bf23d65eaf25892077cfeef1999"
+   },
+   {
+    "cale": "data/ron_Latn/train/002_00003.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/002_00003.parquet",
+    "octeti": 4844919817,
+    "sha256": "933d0fde4b96b537a346c4ef3de4355d988a1f13850a82c1ddb2c8113075f8fd"
+   },
+   {
+    "cale": "data/ron_Latn/train/003_00000.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/003_00000.parquet",
+    "octeti": 4845530483,
+    "sha256": "621623b8a8a306f185c4eeb31c4fd1286dbe082b8f634ead573cac7853386ca7"
+   },
+   {
+    "cale": "data/ron_Latn/train/003_00001.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/003_00001.parquet",
+    "octeti": 4844821323,
+    "sha256": "d1cd984f8dd38dca031f427ac2092c1a21a9bf7cf980d6457138853f9db232fb"
+   },
+   {
+    "cale": "data/ron_Latn/train/003_00002.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/003_00002.parquet",
+    "octeti": 4845345102,
+    "sha256": "a1acb3c9d4d22e839ec72c86fee02c3d4eb8d7de99441a10e40bb4ffb3178741"
+   },
+   {
+    "cale": "data/ron_Latn/train/003_00003.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/003_00003.parquet",
+    "octeti": 4844251280,
+    "sha256": "516f5c1b16061ff01fe14435039f452874de193653eb0d099ff6e75862b63dc6"
+   },
+   {
+    "cale": "data/ron_Latn/train/004_00000.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/004_00000.parquet",
+    "octeti": 3709320610,
+    "sha256": "6b321355442ecdf186786919a2afa462e64fb1a00c24b3fe60117799a7b2100a"
+   },
+   {
+    "cale": "data/ron_Latn/train/004_00001.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/004_00001.parquet",
+    "octeti": 3561715472,
+    "sha256": "2a63213dd59cbb8b17fe3b9dee1435618a73df007e35e3028a8c44a1ddf95d2a"
+   },
+   {
+    "cale": "data/ron_Latn/train/004_00002.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/004_00002.parquet",
+    "octeti": 3490343634,
+    "sha256": "dc97a578e66fcb04f4e6549bd622c62054c00f2b472cd49ea7e66ba8eff179b7"
+   },
+   {
+    "cale": "data/ron_Latn/train/004_00003.parquet",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/004_00003.parquet",
+    "octeti": 3388915564,
+    "sha256": "850e6365175419d2c1ed334faf0dff28af43c1371e58d41430771b8124ea7d59"
+   }
+  ]
+ },
+ "fineweb2_ron_test_REZERVAT_EXAMEN": {
+  "cale": "data/ron_Latn/test/000_00000.parquet",
+  "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/test/000_00000.parquet",
+  "octeti": 75137198,
+  "sha256": "60401c344d627f037349ad66539185d9146106fcc9025c6c70491fbb4b2588dd",
+  "nota": "NU intră în antrenare: din el vin C2 și C3."
+ },
+ "belebele_ron_Latn_REZERVAT_EXAMEN": {
+  "url": "https://huggingface.co/datasets/facebook/belebele/resolve/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data/ron_Latn.jsonl",
+  "octeti": 1067100,
+  "sha256": "9b3ad5203ed2c88f01aeb0e2cbb123a4c13719f3e28b1cbdf8e542ddb9d1a1bf",
+  "licenta": "CC BY-SA 4.0",
+  "nota": "NU intră în antrenare (nici FLORES-200 ron_Latn, din care vin pasajele): din el vine C1."
+ }
+}

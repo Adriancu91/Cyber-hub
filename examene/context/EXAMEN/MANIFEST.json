@@ -1,0 +1,98 @@
+{
+ "nume": "CTX-1 (context lung: C1 Belebele, C2 text lung, C3 nume de departe)",
+ "scris": "2026-12-23",
+ "de": "agentul examene (pasul 2 din examene/COADA.md)",
+ "samanta": 20261223,
+ "fisiere": {
+  "c1_pasaje.jsonl": {
+   "sha256": "92b87a80164dc8d2f9701c3f0615eb98fef254f3881fda8f821c69f1b62a344e",
+   "octeti": 530133
+  },
+  "c1_intrebari.jsonl": {
+   "sha256": "f61320e76250ac2d1e94be49a2a221f2228e8a21b0d6ad11b1a9319447e54b2f",
+   "octeti": 647305
+  },
+  "c2_documente.json": {
+   "sha256": "c59cf736c7aba11c361c944c6a8dbd944ec0e72fb74f7bc715f8bd5fb9fe2348",
+   "octeti": 24692
+  },
+  "README.md": {
+   "sha256": "d88b524d620cf12cb8c12bcfe8036d5aa83c03a1bcc8b356383d64ae7d4fd213",
+   "octeti": 3720
+  }
+ },
+ "programe": {
+  "../program/comun.py": {
+   "sha256": "27b66d332d9c2089c8e4a5771f3bd946ddf9c5c54a26da81854874b647bb8c83",
+   "octeti": 2979
+  },
+  "../program/aduna_belebele.py": {
+   "sha256": "5847346b65588371c9c39c91561625414cef15ce4c9ff6f05f0eae6d3d3bcde4",
+   "octeti": 3315
+  },
+  "../program/alege_fineweb.py": {
+   "sha256": "2e9b96a960332929240cdee2862db75c99376832a2cc5ea59231bc06dca0225e",
+   "octeti": 7142
+  },
+  "../program/construieste.py": {
+   "sha256": "30bc888c2ca5c5d213a177af970d341ff77f44a1f9991565c4cdcc004b65f7e7",
+   "octeti": 7959
+  },
+  "../program/noteaza.py": {
+   "sha256": "c278d1b4046edb4f8d5e4bf7ab96b343fa0d773d538fa6f3779f28d28260467e",
+   "octeti": 6092
+  },
+  "../program/scurgeri.py": {
+   "sha256": "e026d4eafc59cf0037ca8d4a24f07883cf0dc83f326d254f260cca23cc9b42b0",
+   "octeti": 5551
+  },
+  "../program/aduna_lungi.py": {
+   "sha256": "8417272a6295273b8c3db0d77a35309af4341573e96eeb29a2bac3755c57b53c",
+   "octeti": 4308
+  },
+  "../program/sume.py": {
+   "sha256": "e80b0300e4092f4d51a3ffd37b2b55ee63b2a0cb0b981c7b877e21b285d345e9",
+   "octeti": 3137
+  },
+  "../program/test_context.py": {
+   "sha256": "2112ae2d43fa0145ac758fc6ba4607540aa00f7d75168d855a9ca4268df600eb",
+   "octeti": 8743
+  }
+ },
+ "desfacute": {
+  "itemi_c1.jsonl": {
+   "sha256": "02279a50b494cd72e4b199a6d04bbbe8b124db5b6f42f2ee2ae8b354ad53bd58",
+   "octeti": 113719278,
+   "randuri": 18000
+  },
+  "itemi_c2.jsonl": {
+   "sha256": "bb827e1b88d42b8e13ed7da95c758955d9e888ec83eba8244dfe4c766966364b",
+   "octeti": 5683441,
+   "randuri": 1038
+  }
+ },
+ "regula": {
+  "C1_lungimi_octeti": [
+   4000,
+   10000
+  ],
+  "C2_contexte_octeti": [
+   1000,
+   4000,
+   10000
+  ],
+  "C2_tinta_octeti": 500,
+  "C1_alegere": "varianta cu cei mai puțini biți pe octet; egalitate → indicele mai mic",
+  "C2_C3_nota": "biți pe octet pe răspuns; castig_K = bpb(k1000) − bpb(kK)"
+ },
+ "format_prompt": {
+  "intrebare": "Text: {context}\\nÎntrebare: {intrebare}\\nRăspuns:",
+  "brut": "textul, fără șablon"
+ },
+ "regula_taiere": "dacă promptul + răspunsul nu încap în context, se taie din STÂNGA promptului",
+ "nu_intra_in_antrenare": [
+  "Belebele (toate limbile) și FLORES-200 ron_Latn",
+  "FineWeb-2 ron_Latn data/ron_Latn/test/000_00000.parquet"
+ ],
+ "note": "Niciun text scris de un model: întrebări, variante și texte din surse publice scrise de oameni (vezi README.md)."
+}
