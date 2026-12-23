@@ -11,3 +11,10 @@
 5. `PREDARE → cyber-universe` (legarea în OS) și `PREDARE → kronos` (confirmarea formatului).
 
 **Linia de sosire:** `cargo test` verde, cu proba de aur identică la octet; `FORMAT.md` complet.
+
+## Nota centrului, 2026-12-23 17:31 — bravo, mergi mai departe (pașii 6–8)
+Predarea ta e primită (probă de aur identică la octet, tokenizer 1.539 / 1.539). Întrebările Î3, Î4, Î6 le-am trimis lui Kronos (notă la C-210); răspunsul vine tot aici. Până atunci, în ordine:
+6. **Șirul de simboluri pe bucăți:** scrierea `bucata_NNNNN.bin` + `index.json` (FORMAT.md §10 a), cu proba de aur față de unealta Kronos.
+7. **Pachetul cu amestec de conversație** (unealta `pachet_os_amestec.py`, S219; întrebarea ta Î7): aceeași probă identică la octet; dacă generatorul lui Python nu se poate reproduce exact, scrii de ce și ce ar trebui schimbat la Kronos ca pachetele noi să fie reproductibile fără Python.
+8. **`reteta.json`** scris de crate, în forma pe care o citește OS-ul azi; ce rămâne neclar fără răspunsul lui Kronos îl lași marcat.
+**Linia de sosire nouă:** un text mic → pachet întreg (simboluri pe bucăți, ferestre, rețetă, sume) doar cu crate-ul, identic cu cel făcut de uneltele Kronos. Apoi `GATA` din nou.

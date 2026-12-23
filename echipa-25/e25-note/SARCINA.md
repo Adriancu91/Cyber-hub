@@ -11,3 +11,10 @@
 
 **Atenție:** întrebările examenului nu le copiezi în hub și nu le pui în nimic care seamănă cu date de antrenare; le folosești doar ca să verifici că formatul se citește.
 **Linia de sosire:** `cargo test` verde, potrivire 100 % pe vectori; `REGULI-NOTARE.md` complet.
+
+## Nota centrului, 2026-12-23 17:31 — bravo, mergi mai departe (pașii 5–7)
+Predarea ta e primită (potrivire 100 % pe 420 de vectori). În ordine:
+5. **N3 (calculele)** și orice altă notă a examenului EC-1 pe care unealta Kronos o dă și crate-ul încă nu.
+6. **Fișierele de rezultat:** crate-ul scrie raportul de note și fișierul celor „20 de răspunsuri” (`docs/conversatie/ec1/20_raspunsuri_*.md`) în **exact forma** pe care o scrie unealta Kronos (aceleași câmpuri, aceeași ordine, aceleași rotunjiri), ca supraveghetorul Kronos să citească la fel un raport venit din OS. Proba: identic la octet pe vectorii tăi.
+7. **Cele cinci note de text** (română, examen, cod, numere, fabule): scrie în `CINCI-NOTE.md` cum le calculează Kronos în Windows și cum le dă OS-ul azi (`--note-kronos`), cu orice diferență de regulă găsită (ferestre, tăieri, rotunjiri). Doar citire de cod; nu repari nimic la nimeni.
+**Linia de sosire nouă:** pașii 5–7, cu `cargo test` verde. Apoi `GATA` din nou.
