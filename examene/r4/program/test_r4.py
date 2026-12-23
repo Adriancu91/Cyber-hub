@@ -352,5 +352,54 @@ class TestPaze(unittest.TestCase):
             s.opreste()
 
 
+class TestViteza(unittest.TestCase):
+    """Limita de viteză a centrului (23 dec 22:02): media pe un răspuns nu trece de `--viteza-max-kb`."""
+
+    class _Rasp:
+        def __init__(self, n):
+            self.date, self.poz, self.headers = b"z" * n, 0, {}
+
+        def read(self, k):
+            b = self.date[self.poz:self.poz + k]
+            self.poz += len(b)
+            return b
+
+    def test_media_sub_limita_cu_ceas_falsificat(self):
+        t = [0.0]
+        c = aduce.Client(0, max_fisier=50 * aduce.MB, viteza_max_kb=250,
+                         ceas=lambda: t[0], dormi=lambda s: t.__setitem__(0, t[0] + s))
+        r = self._Rasp(1_000_000)
+        puncte = []
+        citeste_orig = r.read
+
+        def read(k):
+            b = citeste_orig(k)
+            puncte.append((r.poz, t[0]))
+            return b
+        r.read = read
+        self.assertEqual(len(c._citeste(r, "u")), 1_000_000)
+        self.assertGreaterEqual(t[0], 4.0 - 1e-9)                    # 1 MB la 250 kB/s = cel puțin 4 s
+        self.assertLessEqual(c.bucata, 64 * 1024)
+        # după somnul fiecărei bucăți (= momentul citirii următoare), media de până atunci ≤ limita
+        for (n, _), (_, timp) in zip(puncte, puncte[1:]):
+            self.assertLessEqual(n / timp, 250_000 * 1.0001)
+
+    def test_pe_server_local_si_implicit(self):
+        corp = b"%PDF-1.4 " + b"v" * 15_000
+        s = _Server({"/v.pdf": (200, {}, corp)})
+        try:
+            c = aduce.Client(0, s.baza, viteza_max_kb=10)
+            c.pauza = 0
+            import time as _t
+            t0 = _t.monotonic()
+            self.assertEqual(c.ia(s.baza + "/v.pdf"), corp)
+            self.assertGreaterEqual(_t.monotonic() - t0, 1.4)       # 15 kB la 10 kB/s ≈ 1,5 s
+        finally:
+            s.opreste()
+        self.assertEqual(aduce.Client(2).viteza, 250_000)            # implicit 250 kB/s
+        with self.assertRaises(ValueError):
+            aduce.Client(2, viteza_max_kb=0)
+
+
 if __name__ == "__main__":
     unittest.main()

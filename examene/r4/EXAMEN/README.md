@@ -16,7 +16,7 @@ Nu se instalează nimic.
 | pas | comanda (din `examene/r4/program/`) | ce iese | durata |
 |---|---|---|---|
 | 0 | `python3 -m unittest test_r4` | 15 teste „OK” (unul se sare fără `qpdf`) | secunde |
-| 1 | `python3 aduce.py --dest DEST` | `DEST/fisiere/*.pdf`, `DEST/MANIFEST_R4_SURSE.json` | ~10–30 min |
+| 1 | `python3 aduce.py --dest DEST` | `DEST/fisiere/*.pdf`, `DEST/MANIFEST_R4_SURSE.json` | ~10 min – 2 h (la 250 kB/s: 100 MB ≈ 7 min, 1 GB ≈ 67 min) |
 | 2 | `python3 aduce.py --dest DEST --verifica` | „N / N ok” | secunde |
 | 3 | `python3 construieste.py --dest DEST --al-doilea pdftotext` (fără `--al-doilea` dacă lipsește `pdftotext`) | `itemi_r4.jsonl`, `raport_construire.json`, `previzualizare.txt`, `MANIFEST.json`, `SHA256SUMS` | minute |
 
@@ -43,12 +43,14 @@ Din `scurgeri_r4.json` merg în hub doar numerele (`pe_parte`, `ani_scosi`, `mot
 `url_barem`, `sha256_subiect`, `sha256_barem`, `temei`.
 
 ## Cum verifică centrul programul (înainte de rularea pe TUF)
-1. `python3 -m unittest test_r4` → 15 „OK” (2 noi: `TestPaze` — redirecționarea, plafoanele); sumele programelor = `EXAMEN/SHA256SUMS_PROGRAME`.
+1. `python3 -m unittest test_r4` → 17 „OK” (`TestPaze` — redirecționarea, plafoanele; `TestViteza` — limita de viteză,
+   centrul 23 dec 22:02); sumele programelor = `EXAMEN/SHA256SUMS_PROGRAME`.
 2. Citirea codului `aduce.py`: o singură gazdă (`subiecte.edu.ro`); `robots.txt` citit întâi, oprire la orice eroare
    (`OPRIT: robots.txt nu se poate citi`) sau la interdicție (`robots.txt nu dă voie`); doar adrese sub
    `https://subiecte.edu.ro/<an>/`; doar `.pdf` / `.zip` cu nume de română / matematică; pauză ≥ 2 s între cereri;
    redirecționările doar pe aceeași gazdă (`_DoarAceeasiGazda` + a doua pază după răspuns); plafoanele (`Client._citeste`,
-   `Client.scrie`, membrii din `.zip` citiți cu plafon);
+   `Client.scrie`, membrii din `.zip` citiți cu plafon); limita de viteză `--viteza-max-kb` (implicit 250 kB/s, media pe
+   fiecare răspuns: `Client._citeste` citește bucăți de cel mult 64 KB și doarme cât trebuie; 0 sau mai puțin = refuz);
    nicio scriere în afara lui `--dest`; nimic trimis nicăieri (doar cereri GET).
 3. Proba pe un server local (cum am făcut aici): `aduce.py` are o opțiune ascunsă `--baza http://127.0.0.1:PORT`,
    doar pentru probe; pe TUF nu se folosește.

@@ -1,6 +1,7 @@
 """Aduce subiectele și baremele oficiale R4 de pe pagina ministerului (subiecte.edu.ro) și scrie manifestul.
 
     python aduce.py --dest D:/kronos/examene_r4 [--ani 2024 2025 2026] [--pauza 2] [--max-fisier-mb 50] [--max-total-mb 3000]
+                    [--viteza-max-kb 250]
     python aduce.py --dest D:/kronos/examene_r4 --verifica      # doar verifică sumele fișierelor deja aduse
     python aduce.py --dest D:/kronos/examene_r4 --compara MANIFEST_R4_SURSE.json   # aduce din nou și compară
                                                                 # cu manifestul altei mașini (TUF → workstation)
@@ -19,6 +20,8 @@ Ce face, pe rând (doar Python standard; nu instalează nimic):
    **plafoane de mărime** — cel mult `--max-fisier-mb` (50 MB) pe un răspuns sau pe un fișier scos din .zip, și cel
    mult `--max-total-mb` (3 000 MB) descărcați și tot atât scriși pe disc; la plafonul total se oprește curat:
    nu mai cere nimic, scrie manifestul cu ce are (`oprit`) și iese cu codul 2; **o cerere la cel mult 2 secunde**;
+   **limita de viteză** (centrul, 23 dec 22:02): cel mult `--viteza-max-kb` (implicit 250) kB pe secundă, în medie,
+   pe fiecare răspuns (1 kB = 1.000 de octeți): citirea pe bucăți mici doarme cât trebuie ca media să nu treacă de limită;
 6. caută pe paginile citite rânduri despre drepturi („drept de autor”, „licență”, „copyright”, „reproducere”) și le
    scrie întocmai în manifest (`termeni_gasiti`), ca temeiul să fie citit la sursă, nu ghicit.
 
@@ -47,13 +50,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comun import ANI_IMPLICITI, GAZDA, TEMEI, clasifica, sha256_fisier, sha256_octeti  # noqa: E402
 
-AGENT = "Kronos-examene-R4/1.1 (descarcare unica, doar examen; fara antrenare)"
+AGENT = "Kronos-examene-R4/1.2 (descarcare unica, doar examen; fara antrenare)"
 MANIFEST = "MANIFEST_R4_SURSE.json"
 _TERMENI = re.compile(r"(?i)drept(?:ul|urile)? de autor|licen[țţt]|copyright|reproduc|condi[țţ]ii de utilizare")
 
 
 MB = 1024 * 1024
 PAUZA_MINIMA = 2.0          # regula dată Laboratorului: cel mult o cerere la 2 secunde
+VITEZA_IMPLICITA_KB = 250   # centrul, 23 dec 22:02: o urcare mare a ocupat legătura TUF; și descărcarea are limită
 
 
 class RedirectionareRefuzata(Exception):
@@ -138,7 +142,13 @@ def sub_prefix(url: str, prefix: str) -> bool:
 
 class Client:
     def __init__(self, pauza: float, baza: str = f"https://{GAZDA}", max_fisier: int = 50 * MB,
-                 max_total: int = 3000 * MB, jurnal=print):
+                 max_total: int = 3000 * MB, jurnal=print, viteza_max_kb: float = VITEZA_IMPLICITA_KB,
+                 ceas=time.monotonic, dormi=time.sleep):
+        if not viteza_max_kb or viteza_max_kb <= 0:
+            raise ValueError("--viteza-max-kb trebuie să fie mai mare ca 0")
+        self.viteza = viteza_max_kb * 1000.0      # octeți pe secundă
+        self.bucata = max(1024, min(64 * 1024, int(self.viteza / 8)))   # ~8 bucăți pe secundă: fără rafale mari
+        self.ceas, self.dormi = ceas, dormi
         self.pauza = max(pauza, PAUZA_MINIMA)
         self.ultima = 0.0
         self.cereri = 0
@@ -161,11 +171,15 @@ class Client:
         if lung and lung.isdigit() and int(lung) > self.max_fisier:
             raise PreaMare(f"{url}: anunțat {lung} > {self.max_fisier} octeți")
         buc, n = [], 0
+        start = self.ceas()
         while True:
-            b = r.read(64 * 1024)
+            b = r.read(self.bucata)
             if not b:
                 break
             n += len(b)
+            astept = n / self.viteza - (self.ceas() - start)    # cât trebuia să dureze până aici, la limită
+            if astept > 0:
+                self.dormi(astept)
             if n > self.max_fisier:
                 raise PreaMare(f"{url}: peste {self.max_fisier} octeți")
             if self.descarcat + n > self.max_total:
@@ -312,6 +326,8 @@ def main() -> None:
     p.add_argument("--pauza", type=float, default=PAUZA_MINIMA, help="secunde între două cereri (cel puțin 2)")
     p.add_argument("--max-fisier-mb", type=float, default=50, help="cel mult atâția MB pe un fișier")
     p.add_argument("--max-total-mb", type=float, default=3000, help="cel mult atâția MB descărcați și scriși, în total")
+    p.add_argument("--viteza-max-kb", type=float, default=VITEZA_IMPLICITA_KB,
+                   help="cel mult atâția kB pe secundă, în medie, pe un răspuns (implicit 250)")
     p.add_argument("--pagini", type=int, default=300, help="cel mult atâtea pagini citite")
     p.add_argument("--verifica", action="store_true")
     p.add_argument("--compara", type=Path, help="manifestul altei rulări: după aducere, aceleași adrese → aceleași sume?")
@@ -331,8 +347,9 @@ def main() -> None:
         jurnal_l.append(t)
         print(t, flush=True)
 
-    client = Client(a.pauza, a.baza, int(a.max_fisier_mb * MB), int(a.max_total_mb * MB), jurnal)
-    jurnal(f"pauza {client.pauza:g} s; plafoane: {client.max_fisier} octeți pe fișier, {client.max_total} în total; "
+    client = Client(a.pauza, a.baza, int(a.max_fisier_mb * MB), int(a.max_total_mb * MB), jurnal, a.viteza_max_kb)
+    jurnal(f"pauza {client.pauza:g} s; viteza cel mult {client.viteza / 1000:g} kB/s; "
+           f"plafoane: {client.max_fisier} octeți pe fișier, {client.max_total} în total; "
            f"doar gazda {client.gazda}")
     robots = urllib.robotparser.RobotFileParser()
     try:
@@ -382,7 +399,8 @@ def main() -> None:
     man = {"nume": "R4 — subiectele oficiale EN VIII și Bacalaureat (doar examen)", "gazda": GAZDA,
            "data_descarcarii": acum, "ani": a.ani, "pagini_citite": len(citite), "cereri": client.cereri,
            "octeti_descarcati": client.descarcat, "octeti_scrisi": client.scris, "oprit": oprit,
-           "plafoane": {"pe_fisier": client.max_fisier, "total": client.max_total, "pauza_s": client.pauza},
+           "plafoane": {"pe_fisier": client.max_fisier, "total": client.max_total, "pauza_s": client.pauza,
+                        "viteza_max_octeti_pe_s": client.viteza},
            "respinse_la_clasificare": respinse, "termeni_gasiti": termeni[:50], "jurnal": jurnal_l[-200:],
            "regula": "doar ca examen, niciodată ca text de învățare; textele nu intră în hub (Adrian, 23 dec 2026 10:48)",
            "fisiere": sorted(intrari, key=lambda f: (f["examen"], f["an"] or 0, f["sesiune"], f["proba"], f["nume"]))}
