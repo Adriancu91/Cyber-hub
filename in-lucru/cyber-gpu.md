@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 19:08 · sarcina: COADA nr. 20 (nota centrului 18:06 la C-210: K2, K5, K3) · estimat gata: 20:40
+liber · terminat 2026-12-23 19:46 (sesiunea 485) · următorul pas: CI pe `f4cc9ec` / `2a59e80`; K1, K2, K5: legarea în OS; la noi COADA nr. 21 (vitezele fără risc din VITEZA.md), apoi nr. 22 (nota 18:40: motorul M-1 și M-2)
