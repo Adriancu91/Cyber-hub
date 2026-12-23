@@ -1,0 +1,1 @@
+- 2026-12-23 17:19 — prima sesiune: FORMAT.md, crate pachet_kronos (no_std), proba de aur identică la octet cu pachet_os.py (7 cazuri), tokenizerul W2 identic pe 1.539 de texte; 26 de teste verzi. GATA, cu PREDARE către cyber-universe și kronos.
