@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 12:56 · următorul pas: 3a (formatul Docs)
+ocupat · început 2026-12-23 16:50 · sarcina: pasul 3a, formatul Docs (.sdoc) · estimat gata: 18:40
