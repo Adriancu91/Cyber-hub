@@ -391,3 +391,15 @@ Jurnalul nu conține cifre de viteză, pierderi sau temperatură.
 - **Activitate obisnuita:** cam la fiecare 2 minute, „gh-ia” cere cheia GitHub, apoi procesul se incheie fara eroare (firele 248–275).
 - **Abatere:** la 26923 s, firul 222 s-a oprit cu codul -9, adica a fost oprit fortat, nu s-a terminat singur. Imediat dupa, firul 224 s-a incheiat normal, iar „agent” a cerut cheia GitHub si cheia Claude. Jurnalul nu spune daca firul oprit tine de antrenarea Kronos.
 
+2026-12-23 18:34 tura 1
+**Acum:** calculatorul a pornit de câteva secunde și rulează lista automată: testul de placă video (memoria RAM și VRAM), pornit chiar acum, pasul 1 din 1. Rezultatul va fi în /usb/auto/raport-20261223-1834.txt.
+
+**Cifre:** nu rulează nicio lucrare de antrenare, deci nu există pași, viteză sau pierderi. Temperatura nu apare în date. Memoria liberă e de aproximativ 128 GB, iar sistemul folosește doar circa 51 MB.
+
+**Restul:** au fost găsite mouse-ul, tastatura, stick-ul /usb (30 GB) și discurile, toate în regulă. Internetul merge (adresă primită), dar doar la 100 Mb/s.
+
+**Abateri:**
+- Placa de rețea a raportat la pornire „LAN_INIT_DONE nu a venit”. Legătura funcționează totuși.
+- Cititorul de carduri e gol și a fost sărit, ceea ce nu e o eroare.
+- Nu apar erori sau teste neterminate, doar testul de placă aflat în desfășurare.
+
