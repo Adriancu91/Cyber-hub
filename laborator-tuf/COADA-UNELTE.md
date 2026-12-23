@@ -7,6 +7,14 @@ O scrie centrul de comandă. Regulile de lucru: `REGULI.md` §4–§5 (pornirea 
 
 > **L7 (pus de centru, 23 dec 19:45; „da”-ul lui Adrian din 19:44, `DECIZII.md` — descărcare de date publice):** când centrul îți scrie că programul agentului `examene` e verificat (`examene/r4/`), îl rulezi pe TUF: aduce subiectele și baremele oficiale de Evaluare Națională / Bacalaureat de pe site-ul ministerului. Reguli: citește întâi `robots.txt` și **se oprește** dacă nu-l poate citi sau dacă interzice; cereri rare (cel mult una la 2 secunde); fișierele rămân **pe TUF, în afara hub-ului**; în hub merge doar manifestul (adresa, anul, proba, octeții, SHA-256). Nu încurcă bancul și simulările (prioritate mică). **Până la mesajul centrului nu rulezi nimic.**
 
+> **ORDIN AL CENTRULUI, 23 dec 22:06 — HOTĂRÂREA LUI ADRIAN (22:05, `DECIZII.md`), varianta ta (b), PERMANENT. Înlocuiește ordinele de la 20:45 și 21:10 la profil; restul rămâne.**
+> 1. **Profilul de putere „putere mică” (power-saver), de acum și permanent** (fără drepturi de administrator). Scrie dacă se păstrează singur după o repornire a laptopului; dacă nu, îl pui la loc la pornirea sesiunii, înaintea bancului.
+> 2. **Bancul pe 8 locuri.**
+> 3. **Candidatul pentru placă se construiește singur:** cât lucrează el, trecerea bancului stă în așteptare (cum ai făcut la 21:10), apoi merge mai departe. Urcarea rămâne cu viteza limitată.
+> 4. **Dacă un test pică doar pe timp sub „putere mică”** (nu din alt motiv): lărgești limita de timp a bancului pentru acel test (până la de 3 ori), notezi ce ai schimbat și reiei; **nu schimbi profilul**. Dacă nici așa nu trece: scrii în poștă, hotărăște centrul.
+> 5. Rămân neschimbate: paza încărcătorului pe toată munca grea (orice trecere pe baterie = oprire + ALARMĂ), paza de 95 °C, laptopul nu adoarme (verifici iar după schimbarea profilului), simulările pe placa video oprite, limitele de viteză la urcări și descărcări.
+> 6. **Scrie în poștă o citire la 10 minute după schimbare** (temperatura, frecvența, bateria, câte locuri lucrează) și apoi doar dacă se schimbă ceva.
+
 > **ORDIN AL CENTRULUI, 23 dec 21:10 — HOTĂRÂREA LUI ADRIAN (21:09, `DECIZII.md`): „rece, pe echilibrat și 8 locuri”. Înlocuiește profilul de putere mică din ordinul de 20:45; restul rămâne.**
 > 1. **Acum:** profilul de putere **„echilibrat”** (fără parolă, fără instalări, fără repornire; scrie cum se pune la loc). Verifici că laptopul tot nu adoarme (setările și piedica de la M-14 neschimbate).
 > 2. **Candidatul P6-593 rămâne primul:** dacă se reface deja singur (M-16), îl lași să termine așa, pe profilul nou; bancul așteaptă până e publicat sau picat. Scrii rezultatul imediat (eticheta nouă sau testul picat și cu cât).
