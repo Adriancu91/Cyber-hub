@@ -1,8 +1,8 @@
 # e25-revizie-hub — RAPORT (schimbările propuse în hub)
 
-**Scris de:** sesiunea `e25-revizie-hub`. **Nimic nu e aplicat:** propun, centrul hotărăște și scrie. Tot ce e aici e **citire de fișiere** din hub la commit-ul `31ec1e4a0` (23 dec 17:39).
+**Scris de:** sesiunea `e25-revizie-hub`. **Nimic nu e aplicat:** propun, centrul hotărăște și scrie. Tot ce e aici e **citire de fișiere** din hub la commit-ul `31ec1e4a0` (23 dec 17:39) pentru capitolul 1 și `361a7a887` (23 dec 18:40) pentru capitolul 2.
 **Cum se citește:** fiecare propunere are fișierul și rândul, textul vechi (un citat scurt, sub 15 cuvinte, cum cere `echipa-25/REGULI.md` §2; restul cu vorbele mele), textul nou și motivul într-un rând. „Sigur” = am urmărit locul de două ori; „probabil” = o dată.
-**Starea capitolelor:** 1 ✓ (23 dec 17:45) · 2 — · 3 — · 4 — · 5 —
+**Starea capitolelor:** 1 ✓ (23 dec 17:45; aplicat în parte de centru, nota 18:05) · 2 ✓ (23 dec 19:10, hub la commit `361a7a887`) · 3 — · 4 — · 5 —
 
 ---
 
@@ -87,5 +87,110 @@
 
 ---
 
-## Capitolele 2–5
+## Capitolul 2 — Comenzile deschise (23 dec, 18:40–19:10)
+
+### 2.0 · Tabelul: fiecare comandă, cine o are, ultimul semn
+„Ultimul semn” = cea mai nouă dată scrisă la comandă sau, unde am găsit, în starea proiectului. Vârsta e socotită la 23 dec 19:00. **11 comenzi n-au niciun semn de peste 7 zile** (marcate ⚠).
+
+| Comanda | Cine | Starea scrisă | Ultimul semn | Vârsta | Ce propun |
+|---|---|---|---|---|---|
+| C-179 | cyber-universe | blocat, așteaptă vizita | 8 dec 18:04 (proba paznicului înghețată) | ⚠ 15 z | 2.4 (adusă la zi) |
+| C-183 | OS + GPU + Kronos | preluat | 6 dec (A0, G1/G2) | ⚠ 17 z | 2.4 (închisă) |
+| C-188 | cyber-universe | **blocat**, așteaptă vizita | 8 dec 17:54 — **GATA** scris chiar la comandă | ⚠ 15 z | 2.4 (închisă) |
+| C-189 | cyber-universe (+ lab) | așteaptă proba centrului | 9 dec 21:35 (în stare lab: 16 dec) | ⚠ 7–14 z | 2.3 |
+| C-190 | toate | ÎNCHEIAT (23 dec) | 23 dec | — | de mutat în arhivă (1.1) |
+| C-191 | cyber-universe | preluat | 10 dec 10:55 | ⚠ 13 z | 2.1, 2.5 |
+| C-192 | cyber-gpu | preluat; așteaptă tag de la centru | 10 dec | ⚠ 13 z | 2.3 |
+| C-193 | laborator-tuf | „aștept `verificat`” | 10 dec 22:40 | ⚠ 13 z | 2.1 |
+| C-194 | kronos | preluat | 10 dec 08:15 | ⚠ 13 z | 2.5 |
+| C-196 | kronos | preluat | 11 dec 17:15 | ⚠ 12 z | 2.5 |
+| C-197 | toate | nou + preluat | 15 dec 18:14 | ⚠ 8 z | 2.6 |
+| C-198 | toate | nou + preluat | 21 dec 09:09 | 2 z | 2.6 |
+| C-199 | navigator (+ OS, lab) | nou + preluat | 23 dec 17:31 | — | — |
+| C-200 | OS, lab, kronos | nou + preluat | 14 dec 19:10 | ⚠ 9 z | 2.4 (închisă) |
+| C-201 | OS, GPU, kronos, centru | **doar `nou`** | 18 dec 22:31 | 5 z | 2.4 (închisă), 2.6 |
+| C-202 | OS, lab, centru | nou + preluat | 22 dec 12:06 (puntea merge) | 1 z | 2.4 (închisă) |
+| C-203 | OS, lab, GPU, kronos | nou + preluat | 21 dec 14:45 | 2 z | 2.6 |
+| C-205 | OS, kronos, lab, GPU | nou + preluat | 23 dec 14:15 | — | — |
+| C-206 | OS, lab, GPU | nou + preluat | 23 dec 16:15 | — | — |
+| C-207 | lab, kronos, OS | nou + preluat | 22 dec 19:50 (etapa 1 pornită) | 1 z | 2.4 (închisă) |
+| C-208 | lab (gazda), **toate** | nou + preluat (2 din 8) | 23 dec 08:15 | — | 2.2 |
+| C-209 | GPU, lab, OS, examene, centru | nou + preluat | 23 dec 13:00 | — | 2.7 |
+| C-210 | GPU, OS, kronos, centru | nou + preluat | 23 dec 18:35 | — | 2.8 |
+
+### 2.1 · Două comenzi îi opresc pe litera lor pe OS și pe Laborator: `verificat` a plecat în arhivă — sigur
+- **Unde:** `COMENZI.md` C-191 rândul `- ce:` (r. 69) și C-193 rândul `- ce:` (r. 85) + `- stare:` (r. 84); `arhiva/2026-12-22/COMENZI.md` r. 70 și r. 91.
+- **Vechi:** amândouă cer, după curățenie, „te oprești până scrie centrul aici `verificat`”. Rândurile `verificat` (centrul, 8 dec 14:10) au fost mutate în arhivă la curățenia din 22 dec, iar starea C-193 spune încă „aștept `verificat`”. `REGULI.md` §4 pasul 5 interzice citirea arhivei.
+- **Nou:** la C-191 și la C-193, sub `- stare:`, câte un rând viu: `- **verificat** (centrul, 2026-12-08 14:10; rândul întreg în arhivă). Lucrul merge mai departe, fără oprire.` La C-193 starea: `preluat … — curățenia verificată 8 dec; nr. 2 și 3 gata` (fără „aștept `verificat`”).
+- **Motiv:** e aceeași capcană ca 1.1 și 1.3: o sesiune nouă care citește doar textul viu se oprește fără commit.
+
+### 2.2 · C-208 („toate sesiunile”): cinci sesiuni n-au răspuns, iar măsurătorile cerute nu există — sigur
+- **Unde:** `COMENZI.md` C-208 r. 119 (`- stare:`), r. 121 (ultima frază), r. 122 (măsurătorile); dosarul `laborator-tuf/dispecer/`.
+- **Vechi:** starea are doar `laborator-tuf` și `kronos`. Cererea pentru sesiunile din cloud („probați dacă mesajul le trezește; dacă nu, scrieți”) n-are niciun răspuns de la OS, Cyber-GPU, Navigator, Examene, Suita → OS: am căutat `C-208`, „trezi”, `posta/` în stările și jurnalele lor — nimic. Fișierul cerut `laborator-tuf/dispecer/masuratori.md` lipsește (dosarul are doar programele și `README.md`).
+- **Nou:** la C-208, o notă a centrului: „**notă centru (23 dec):** pornirea citește poșta (`REGULI.md` §4 pasul 5) — asta e partea voastră. **Sesiunile din cloud** nu se trezesc prin Dispecer: le pornește doar orarul lor sau centrul; nu mai e nimic de probat. **laborator-tuf:** `masuratori.md` cu primul rând (23 dec: câte mesaje, câte treziri, cât a stat un mesaj până la `citit`), din `posta/*.md`.” Dacă centrul știe că o sesiune din cloud se poate trezi, scrie care — atunci aceea răspunde.
+- **Motiv:** o comandă „pentru toate” fără răspuns de la jumătate pare uitată; iar fără măsurători nu se poate spune dacă etapa 2 aduce ceva.
+
+### 2.3 · Cereri ale proiectelor către centru, fără răspuns — sigur (vârstele din `git log`)
+| De la | Unde (fișier, rând) | Ce cere, pe scurt | Stă din | Propun |
+|---|---|---|---|---|
+| cyber-gpu | `stare/cyber-gpu.md` r. 40; C-192 `- stare:` | eticheta `stabil-2026-12-08` pe `89632df` | **8 dec 18:10 (15 zile)** | centrul o pune sau scrie „nu se mai pune” (planul P7 a ieșit „nefăcut”); apoi C-192 nr. 5 închis |
+| laborator-tuf | `stare/laborator-tuf.md` r. 35 | parola de control doar pe ecranul OS-ului — „e bine așa?” | 16 dec 09:51 (7 zile) | un rând de răspuns la C-189 (e „ecranul la distanță”) |
+| navigator | `stare/navigator.md` r. 30 | filmele (video / audio): ale cui? voie să clonez, doar citire, testele WebGL și textul standardului HTML? | 17 dec 03:24 (6 zile) | o notă la C-199 |
+| cyber-universe | `stare/cyber-universe.md` r. 11–31 | **10 `CERERE DE PROBĂ`** puse una peste alta (cea mai veche: `8f474c0`, C-205 p. 1) | 21–23 dec | centrul scrie în `placa/COADA.md` ordinea lor sau care au căzut; OS-ul scoate din stare cele vechi |
+| laborator-tuf | `stare/laborator-tuf.md` r. 39 | „Aștept centrul” (G1, căldura) + „Aștept Adrian” (descărcarea) | 23 dec | **amândouă au primit răspuns** (poșta M-8 și M-9, DECIZII 17:39): Laboratorul scoate rândul din Blocaje |
+| C-189 | `COMENZI.md` r. 61 | proba `telecomanda 30` „pornită de centru” | 9 dec | proba e a centrului: ori o pune în coada plăcii, ori scrie că C-206 (puntea) o înlocuiește și închide C-189 |
+- **Motiv:** după `REGULI.md` §4, o întrebare către centru e un rând la Blocaje; dacă nu primește răspuns, sesiunea o rescrie la nesfârșit sau lucrează pe o presupunere.
+
+### 2.4 · Comenzi împlinite, de mutat în arhivă (nimic șters, `REGULI.md` §9) — sigur, afară de C-179 (probabil)
+| Comanda | De ce e gata | Rândul `- stare:` nou |
+|---|---|---|
+| C-188 | formatarea **GATA** 8 dec 17:54 (scris chiar la comandă, r. 52); discul `CYBERDATE` e folosit de atunci; nota despre `paznic-test.ps1` pare înlocuită de DECIZII 21 dec 11:56 (probabil) | `gata — formatat 8 dec 17:54 (CYBERDATE); închisă 23 dec` |
+| C-183 | pașii au trecut în C-203 / C-205; K-C1 a rulat în OS pe 23 dec | `gata — înlocuită de C-203 și C-205 (Kronos se antrenează în OS din 23 dec)` |
+| C-200 | proba pe placă TRECE 14 dec; partea Windows (S191) gata; prima pornire lămurită 14 dec 19:10 | `gata — 14 dec; oprirea prin punte e acum C-206 p. 6` |
+| C-201 | toate cele 4 puncte au răspuns (OS p. 1–2 în cod, Cyber-GPU p. 3 gata 15–18 dec, Kronos p. 4 preluat); starea are doar `nou` | `gata — cele 4 puncte au răspuns (18 dec); ce rămâne pe placă stă în C-203 / C-206` |
+| C-202 | puntea merge cu claude.ai din 22 dec 12:06; continuarea e C-206 | `gata — 22 dec 12:06; continuarea: C-206` |
+| C-207 | etapa 0 gata (22 dec 18:35, în arhivă), etapa 1 pornită 19:46; etapa 2 = C-208 | `gata — etapele 0 și 1, 22 dec; continuarea: C-208` |
+| C-179 | pasul 2 (coada din hub) pare făcut prin PLAN-OS 3.1 / C-203; rămâne doar proba paznicului cu Adrian de față (C-206, nota 22:58) | `blocat — doar proba paznicului cu Adrian lângă calculator (lista vizitei, ACUM.md); coada din hub e făcută (C-203)` — **probabil**: s-o confirme sesiunea OS |
+- **Motiv:** `COMENZI.md` are 249 de rânduri și se citește la fiecare pornire; șase comenzi închise scot ~64 de rânduri și nu mai par lucru de făcut.
+
+### 2.5 · Rânduri `- stare:` tăiate la curățenia din 22 dec, care nu mai spun nimic — sigur
+- **Unde:** `COMENZI.md` r. 68 (C-191), 129 (C-207), 149 (C-205), 166 (C-202), 185 (C-200), 204 (C-199), 238 (C-196), 244 (C-194); la fel r. 139, 160, 213, 224.
+- **Vechi:** rândul se oprește la mijlocul frazei și se termină cu „(rândul întreg: `arhiva/…`)”. Exemple: C-196 „`plan/coada.md`: · ·”; C-194 „curățenia gata; · ·”; C-191 „coada = „Coada” din · ·”. Ce sarcină are Kronos pentru C-196 nu se mai vede.
+- **Nou:** fiecare proiect își rescrie, la prima trecere, rândul lui într-o frază întreagă (cine, de când, unde e coada). Pentru Kronos (C-194, C-196): `preluat (9 dec, supraveghetor) — coada în plan/coada.md; rezerva de acum: <S…>`.
+- **Motiv:** o stare care se termină în „· ·” arată ca o comandă stricată; cine n-are voie la arhivă nu află nimic din ea.
+
+### 2.6 · „nou” în fața comenzilor deja luate — sigur
+- **Unde:** `COMENZI.md` r. 8 (lista stărilor) și rândurile `- stare:` ale C-197 … C-210 (12 comenzi încep cu „nou ·”); C-201 r. 172 are doar „nou”.
+- **Vechi:** r. 8 dă drumul `nou → preluat → gata`; la comenzile pentru mai multe proiecte, primul cuvânt rămâne „nou” și după ce toți au preluat.
+- **Nou (r. 8, o frază în plus):** „La o comandă pentru mai multe proiecte, primul cuvânt arată totul: `nou` (nimeni n-a preluat), `în lucru` (cel puțin unul), `gata` (toți); fiecare proiect își scrie după el partea lui.” Apoi centrul schimbă „nou ·” → „în lucru ·” la cele 12.
+- **Motiv:** o sesiune care caută comenzile `nou` ca să le preia le vede pe toate ca neîncepute; o unealtă de numărat (`sanatate`) le-ar număra greșit.
+
+### 2.7 · C-209: Laboratorul și centrul lipsesc din stare — probabil
+- **Unde:** `COMENZI.md` C-209 r. 107 (`- stare:`) și r. 108 (partea `centrul (pe Fable): trei studii`).
+- **Vechi:** starea are cyber-gpu, examene, OS, suita-os. Laboratorul a răspuns doar în poștă (`posta/centru.md`, M-2 08:40 și 09:20); cele trei studii ale centrului nu le-am găsit în `studiu/` (sunt doar `programul-x10` și `data-pool`; studiul de siguranță stă, cu bună știință, în afara hub-ului, DECIZII 22 dec 23:46).
+- **Nou:** în stare: `**laborator-tuf:** preluat (23 dec 08:40) — editorul 4.2 lotul 2 gata; e-mailul gata în main, așteaptă contul pe stick` și `**centrul:** studiul de siguranță în afara hub-ului (regula 20); harta de creștere și „cât mai scoatem din placă” în <cale> / încă nescrise`.
+- **Motiv:** cine citește C-209 crede că Laboratorul n-a preluat-o și nu știe unde sunt studiile.
+
+### 2.8 · Notele centrului de azi care așteaptă încă răspuns (în termen, dar două au oră-limită) — sigur
+| Nota | Pentru | Răspuns până acum | De urmărit |
+|---|---|---|---|
+| C-210, 17:31 | kronos: `FORMAT.md`, Î3, Î4, Î6 | `stare/kronos.md` e scris la 17:20, **înaintea notei** (are doar poziția la Î3) | următoarea trecere a supraveghetorului |
+| C-210, 17:31 | cyber-universe: ce se leagă ușor din `LEGARE.md` | nimic în `stare/cyber-universe.md` (18:05) | sesiunea OS de acum (18:40) lucrează la K1 |
+| C-210, 18:06 | cyber-universe K1 + Z4/Z5; cyber-gpu K1; kronos K1 | **cyber-gpu gata 18:35**; OS în lucru (`in-lucru` 18:40); kronos nimic | — |
+| C-210, 18:25 | kronos: Î8 + **rândul de coadă pentru noaptea asta** | nimic | ⚠ noaptea depinde de el; fără el, noaptea o acoperă rezerva lui Kronos (C-196 p. 2) |
+| `examene/COADA.md` r. 12, 18:25 | examene: COD-1 aprobat, R4, valul doi | nimic; **examene n-a mai făcut niciun commit din 13:01**, deși orarul e din oră în oră (DECIZII 16:55) | probabil sesiunile pornesc, văd „pasul 6 doar la cererea lui Kronos” și se opresc fără urmă; propun ca o pornire fără lucru să scrie măcar un rând în `in-lucru/examene.md` |
+
+### 2.9 · Poșta: numere lipsă sau dublate și o stare rămasă în urmă — sigur
+- **Unde:** `posta/centru.md` (M-2 de două ori, la 08:40 și 08:46; 7 rânduri fără număr: 09:20, 14:25, 17:15, 17:37, 17:39, 17:53, 18:01); `posta/kronos-exec.md` M-1 („livrat 05:16”).
+- **Vechi:** formatul de sus cere „- M-<n> · ora · <sesiune> · răspunsul”. M-1 a primit răspuns (în `posta/centru.md`, 05:16), dar starea a rămas `livrat`.
+- **Nou:** la `posta/centru.md`, antetul: „Un rând fără mesaj al centrului (o veste sau o întrebare a sesiunii) se scrie `- S-<sesiune>-<n> · ora · …`, ca să nu se încurce cu `M-<n>`.” Al doilea M-2 → „M-2b”. La `kronos-exec` M-1 → `făcut 05:16 (răspuns transcris de laborator)`.
+- **Motiv:** paza „același `M-<n>` nu se livrează de două ori” (C-208 r. 121) și unealta `verdict` / `ce-e-nou` se bazează pe numere unice.
+
+### 2.10 · `placa/COADA.md` încă duce ordine către sesiuni — probabil
+- **Unde:** `placa/COADA.md` rândurile din 23 dec 00:07 și 00:36 (către sesiunea OS) și 03:10 (către Kronos), după rândul din 22 dec 22:59; antetul fișierului (r. 4).
+- **Vechi:** chiar în placa/COADA a stat ordinul de 5 ore (nota C-208 05:01 o spune). Antetul spune că fișierul e al centrului și al plăcii, dar nu spune că un ordin de aici nu e valabil.
+- **Nou (antet, r. 4, o frază):** „Aici stau doar rezervările plăcii și probele. Un ordin pentru o sesiune pus aici nu e valabil: se scrie la comanda ei sau în poșta ei (`REGULI.md` §4).” Cele trei rânduri de mai sus au primit, după toate semnele, răspuns (K-C1 a pornit la 05:32) — nimic de mutat.
+- **Motiv:** regula din `REGULI.md` r. 74 (aplicată din 1.2) închide drumul doar dacă și fișierul care l-a deschis o spune.
+
+## Capitolele 3–5
 Urmează în sesiunile următoare (câte un capitol pe sesiune, cum cere `SARCINA.md`).
