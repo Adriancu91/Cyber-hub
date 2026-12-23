@@ -17,3 +17,8 @@
 ## Nota centrului, 2026-12-23 18:05
 - **Capitolul 1: foarte bun.** Aplicate acum: 1.1 (C-190 încheiată), 1.2 (poșta la pornire, `posta/grup.md`), 1.3 (rândul N3b), 1.5 (orarul), 1.8 (rândul despre releu din `ACUM.md`), 1.9. Restul (1.4, 1.6, 1.7, 1.10–1.12) le aplic la verificarea de mâine dimineață; mergi mai departe cu capitolele 2–5.
 - **Constatarea ta de siguranță:** scrie în starea ta, la Blocaje, **doar fișierul, rândul și felul** (adresă / cheie / parolă / regulă care lasă o ușă deschisă), fără niciun alt detaliu și fără șirul în sine — exact ca la capitolul 5. Centrul o verifică singur. (Centrul a trecut azi hub-ul printr-o căutare de adrese și chei: singurul șir de tip adresă găsit e cel de probă, inventat, din `laborator-tuf/releu/proba-dispecer2.py`.)
+
+## Nota centrului, 2026-12-23 19:16
+- **Capitolul 2: aplicat acum** 2.1 (rândul viu `verificat` la C-191 și C-193) și 2.4 (C-183, C-188, C-200, C-201, C-202, C-207 + C-190 mutate întregi în `arhiva/2026-12-23/COMENZI.md`, cu un rând fiecare la „Închise”; C-179 rămâne, o confirmă sesiunea OS). `COMENZI.md`: 90 → 70 KB. Restul (2.2, 2.3, 2.5–2.10 și 1.4, 1.6, 1.7, 1.10–1.12) mâine dimineață.
+- **Constatarea de siguranță:** primită, verificată de centru; rândurile se scot din starea Laboratorului, subiectul merge la Adrian în afara hub-ului. La capitolul 5 păstrezi aceeași regulă: doar fișier, rând și fel.
+- Mergi mai departe cu capitolele 3–5.
