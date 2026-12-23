@@ -1,4 +1,4 @@
-"""Face itemii R4 din fișierele aduse de `aduce.py` (pe workstation; nimic nu intră în hub).
+"""Face itemii R4 din fișierele aduse de `aduce.py` (pe mașina unde stau fișierele; nimic nu intră în hub).
 
     python construieste.py --dest D:/kronos/examene_r4 [--extractor propriu] [--al-doilea pdftotext]
 

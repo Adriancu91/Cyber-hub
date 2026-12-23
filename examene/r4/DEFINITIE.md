@@ -41,6 +41,6 @@ sau desen necitit, variante lipsă, mai multe litere în barem) **nu intră** ș
 - Nu înlocuiește `examen_bpb`, româna (K1), EC-1, CTX-1, RAT-1, PLAN-1, COD-1: le stă alături.
 
 ## Unde e restul
-`EXAMEN/README.md` (cum se rulează, pe workstation), `EXAMEN/PORNIRE.json` (paginile oficiale de unde pornește
+`EXAMEN/README.md` (cum se rulează: TUF, apoi workstation), `EXAMEN/PORNIRE.json` (paginile oficiale de unde pornește
 programul), `program/` (aducere, cititorul PDF, tăierea, scurgerile, notarea, 13 teste), `PREINREGISTRARE.md` (regula,
 scrisă înaintea oricărei cifre), `SURSE.md`, `PRAGURI_PROPUSE.md`, `RISCURI.md`.

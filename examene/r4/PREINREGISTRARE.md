@@ -12,7 +12,8 @@ supraveghetorul Kronos în pre-înregistrarea lui, tot înainte de cifre. Progra
 - Doar EN clasa a VIII-a și Bacalaureat; doar română (EN: limba și literatura română; Bac: E.a) și matematică
   (EN; Bac: E.c, toate profilurile); doar fișierele în limba română (`_LRO` sau fără semn de limbă); subiect +
   barem, legate prin nume (`comun.cheie_pereche`). Sesiunile: examen (inclusiv rezerva și toamna), simulare, model.
-- Fiecare fișier: adresa, octeții, SHA-256 în `MANIFEST_R4_SURSE.json` (făcut la prima rulare, pe workstation).
+- Fiecare fișier: adresa, octeții, SHA-256 în `MANIFEST_R4_SURSE.json` (făcut la prima rulare, pe TUF, de Laborator —
+  Adrian, 23 dec 19:44; pe workstation fișierele se aduc din nou cu `--compara` și trebuie să aibă aceleași sume).
 
 ## 2. Scurgerile — ce iese din examen (`program/scurgeri.py`, aceeași regulă scrisă și în cod)
 1. **Data:** un document intră doar dacă e publicat **după** cea mai nouă sursă din antrenarea lui Kronos.
@@ -36,7 +37,7 @@ supraveghetorul Kronos în pre-înregistrarea lui, tot înainte de cifre. Progra
 - Cititorul PDF: **`propriu`** (doar Python standard, același text pe orice mașină). Un item intră doar dacă trece
   toate verificările din `taie_variante` și `litera_din_barem` (patru variante a)–d) în ordine, nevide, diferite,
   fără semne necitite, enunț ≥ 10 caractere, exact o literă la acel item în barem).
-- **Paza tăierii:** dacă pe workstation există `pdftotext`, se rulează `--al-doilea pdftotext` și rămân doar grupurile
+- **Paza tăierii:** dacă pe mașina unde se taie există `pdftotext`, se rulează `--al-doilea pdftotext` și rămân doar grupurile
   la care ambii cititori dau același text (fără spații) și aceeași literă corectă. Dacă nu există, **un om**
   (executantul sau Adrian) compară cu PDF-ul primele 20 de grupuri în ordinea `sha256(grup + "r4")`: la **≥ 3**
   greșeli tăierea e „nevalidă” și se repară programul înainte de orice notare (nu se scot itemi pe gustul cuiva).
@@ -56,6 +57,6 @@ supraveghetorul Kronos în pre-înregistrarea lui, tot înainte de cifre. Progra
 - Se notează întâi **martorul** (modelul de azi) — cifra lui intră în pre-înregistrarea Kronos ca bază.
 
 ## 6. Sumele care se fixează înainte de martor
-După prima rulare pe workstation, supraveghetorul scrie în pre-înregistrarea Kronos SHA-256 pentru:
+După prima rulare (TUF) și aducerea pe workstation (sume identice), supraveghetorul scrie în pre-înregistrarea Kronos SHA-256 pentru:
 `MANIFEST_R4_SURSE.json`, `itemi_r4.jsonl`, `MANIFEST.json`, `scurgeri_r4.json`, și versiunea de Python. De atunci
 orice schimbare a lor face proba „nevalidă”.

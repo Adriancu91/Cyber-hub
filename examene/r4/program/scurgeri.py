@@ -1,5 +1,6 @@
 """Scurgeri R4 ↔ datele de antrenare ale lui Kronos: ce itemi și ce ani se scot din examen (regula din
-`PREINREGISTRARE.md`, scrisă înainte de orice cifră). Pe workstation, unde sunt și datele, și subiectele.
+`PREINREGISTRARE.md`, scrisă înainte de orice cifră). Pe workstation, unde sunt datele (subiectele aduse acolo cu
+`aduce.py --compara`, aceleași sume ca pe TUF).
 
     python scurgeri.py --dest D:/kronos/examene_r4 --antrenare date/ws/amestec/antrenare.txt [alte .txt / .parquet]
                        [--data-surse 2024-04-30] --iesire scurgeri_r4.json

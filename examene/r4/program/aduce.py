@@ -2,9 +2,12 @@
 
     python aduce.py --dest D:/kronos/examene_r4 [--ani 2024 2025 2026] [--pauza 1.5]
     python aduce.py --dest D:/kronos/examene_r4 --verifica      # doar verifică sumele fișierelor deja aduse
+    python aduce.py --dest D:/kronos/examene_r4 --compara MANIFEST_R4_SURSE.json   # aduce din nou și compară
+                                                                # cu manifestul altei mașini (TUF → workstation)
 
 Ce face, pe rând (doar Python standard; nu instalează nimic):
-1. citește `robots.txt` al gazdei și respectă ce cere (dacă interzice, se oprește și scrie de ce);
+1. citește `robots.txt` al gazdei și respectă ce cere; dacă nu-l poate citi (orice eroare, și 404) sau dacă
+   interzice, se oprește fără să descarce nimic și scrie de ce;
 2. pornește de la `https://subiecte.edu.ro/<an>/` pentru fiecare an și merge pe legăturile paginilor **doar sub
    acea adresă** (cel mult `--pagini` pagini, adâncime 4), adunând legăturile spre .pdf și .zip;
 3. păstrează doar ce trebuie (`comun.clasifica`): Evaluarea Națională clasa a VIII-a și Bacalaureatul, română și
@@ -15,7 +18,8 @@ Ce face, pe rând (doar Python standard; nu instalează nimic):
 5. caută pe paginile citite rânduri despre drepturi („drept de autor”, „licență”, „copyright”, „reproducere”) și le
    scrie întocmai în manifest (`termeni_gasiti`), ca temeiul să fie citit la sursă, nu ghicit.
 
-Fișierele rămân în `--dest` (pe workstation). **Nu intră în hub și nu intră în nicio antrenare.**
+Fișierele rămân în `--dest`, pe mașina unde rulează (întâi TUF, de Laborator — Adrian, 23 dec 19:44; apoi
+workstation-ul, unde sunt datele lui Kronos, cu `--compara`). **Nu intră în hub și nu intră în nicio antrenare.**
 În hub poate intra doar `MANIFEST_R4_SURSE.json` (adrese și sume, fără texte).
 """
 
@@ -144,7 +148,7 @@ def cauta(client: Client, robots, ani, max_pagini: int, jurnal, baza: str = f"ht
         vazute = {start}
         while coada and len(citite) < max_pagini:
             url, adanc = coada.pop(0)
-            if robots is not None and not robots.can_fetch(AGENT, url):
+            if not robots.can_fetch(AGENT, url):
                 jurnal(f"robots.txt nu dă voie: {url}")
                 continue
             try:
@@ -188,12 +192,12 @@ def adauga(intrari: list, dest: Path, continut: bytes, url: str, nume: str, memb
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--dest", type=Path, required=True, help="dosarul de pe workstation (în afara hub-ului)")
+    p.add_argument("--dest", type=Path, required=True, help="dosarul local (în afara hub-ului și a datelor de antrenare)")
     p.add_argument("--ani", type=int, nargs="+", default=list(ANI_IMPLICITI))
     p.add_argument("--pauza", type=float, default=1.5, help="secunde între două cereri")
     p.add_argument("--pagini", type=int, default=300, help="cel mult atâtea pagini citite")
-    p.add_argument("--fara-robots", action="store_true", help="NU folosiți: doar dacă robots.txt lipsește (404)")
     p.add_argument("--verifica", action="store_true")
+    p.add_argument("--compara", type=Path, help="manifestul altei rulări: după aducere, aceleași adrese → aceleași sume?")
     p.add_argument("--baza", default=f"https://{GAZDA}", help=argparse.SUPPRESS)   # doar pentru teste
     a = p.parse_args()
     dest: Path = a.dest
@@ -213,17 +217,16 @@ def main() -> None:
     client = Client(a.pauza)
     robots = urllib.robotparser.RobotFileParser()
     try:
-        robots.parse(client.ia(f"{a.baza}/robots.txt").decode("utf-8", "replace").splitlines())
+        text_robots = client.ia(f"{a.baza}/robots.txt").decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
-        if e.code == 404:
-            robots = None                                  # fără robots.txt = fără restricții
-            jurnal("robots.txt: 404 (fără restricții)")
-        else:
-            raise SystemExit(f"OPRIT: robots.txt nu se poate citi ({e}); nu descarc nimic")
+        raise SystemExit(f"OPRIT: robots.txt nu se poate citi (HTTP {e.code}); nu descarc nimic. Condiția de rulare "
+                         f"(Adrian, 23 dec 19:44): fără regulile site-ului citite, nu se aduce nimic.")
     except Exception as e:  # noqa: BLE001
-        if not a.fara_robots:
-            raise SystemExit(f"OPRIT: robots.txt nu se poate citi ({type(e).__name__}: {e}); nu descarc nimic")
-        robots = None
+        raise SystemExit(f"OPRIT: robots.txt nu se poate citi ({type(e).__name__}: {e}); nu descarc nimic")
+    robots.parse(text_robots.splitlines())
+    jurnal(f"robots.txt citit ({len(text_robots)} caractere)")
+    if not robots.can_fetch(AGENT, f"{a.baza}/{a.ani[0]}/"):
+        raise SystemExit("OPRIT: robots.txt nu dă voie la paginile de subiecte; nu descarc nimic")
     acum = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     fisiere, termeni, citite = cauta(client, robots, a.ani, a.pagini, jurnal, a.baza)
     jurnal(f"pagini citite: {len(citite)}; legături spre fișiere: {len(fisiere)}")
@@ -237,6 +240,9 @@ def main() -> None:
             continue
         if info["ext"] == ".zip" and cls is None and not re.search(r"(?i)roman|matemat|e_[ac]_", nume):
             respinse += 1
+            continue
+        if not robots.can_fetch(AGENT, url):
+            jurnal(f"robots.txt nu dă voie: {url}")
             continue
         try:
             continut = client.ia(url)
@@ -275,6 +281,14 @@ def main() -> None:
     for k, v in sorted(pe.items()):
         print(f"  {k}: {v}")
     print(f"MANIFEST: {dest / MANIFEST} — {len(intrari)} fișiere, SHA-256 {sha256_fisier(dest / MANIFEST)}")
+    if a.compara:
+        alt = {(f["url"], f.get("membru_zip")): f["sha256"]
+               for f in json.loads(a.compara.read_text(encoding="utf-8"))["fisiere"]}
+        aici = {(f["url"], f.get("membru_zip")): f["sha256"] for f in intrari}
+        dif = sorted(str(k) for k in set(alt) | set(aici) if alt.get(k) != aici.get(k))
+        print(f"COMPARARE cu {a.compara.name}: {len(set(alt) & set(aici)) - len([k for k in set(alt) & set(aici) if alt[k] != aici[k]])}"
+              f" la fel, {len(dif)} diferite sau lipsă" + (f": {dif[:10]}" if dif else ""))
+        sys.exit(1 if dif else 0)
 
 
 if __name__ == "__main__":

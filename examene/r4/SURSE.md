@@ -13,7 +13,7 @@ asemănătoare”, nici culegeri. Datele pentru etapele lui Kronos stau în cele
 Ce am verificat azi, din cloud: paginile de pornire există (căutare pe web, 23 dec 2026, cu adresele găsite pe
 `subiecte.edu.ro` pentru 2020–2026), dar **gazda nu se poate citi de aici** — ocolul cloud-ului o refuză, iar unealta
 de citit pagini spune „robots.txt nu se poate citi”. Nu am folosit copii de pe alte site-uri (edupedu.ro, protv.ro):
-condiția e „de pe pagina ministerului”, iar o copie poate fi schimbată. Totul se aduce pe workstation, la prima rulare.
+condiția e „de pe pagina ministerului”, iar o copie poate fi schimbată. Totul se aduce pe TUF (Laboratorul, „da” 19:44), apoi pe workstation.
 
 ## Respinse
 - Copiile subiectelor de pe site-urile de știri și de pe edupedu.ro: nu sunt sursa oficială (pot diferi).

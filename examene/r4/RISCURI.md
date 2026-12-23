@@ -12,7 +12,8 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
 - Ce am făcut: programul **refuză în loc să ghicească** — un item cu tăiere nesigură nu intră, iar motivul se
   numără în `raport_construire.json`; paza cu al doilea cititor (`pdftotext`) sau verificarea de om pe 20 de grupuri
   (`PREINREGISTRARE.md` §3); `previzualizare.txt` arată primii itemi.
-- **De făcut, pe workstation (executantul Kronos, cu „da”-ul de la 10:48):** `aduce.py`, apoi `construieste.py`;
+- **De făcut:** întâi centrul verifică programul; apoi Laboratorul îl rulează pe TUF (Adrian, 23 dec 19:44):
+  `aduce.py`, `construieste.py`; pe workstation, executantul Kronos îl aduce din nou cu `--compara` și face scurgerile;
   dacă paginile nu au structura așteptată (0 fișiere, sau perechi lipsă), se scrie înapoi (manifestul + raportul,
   fără texte) și repar eu programul la sesiunea următoare.
 
@@ -32,7 +33,7 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
 - Paginile ministerului nu le-am putut citi, deci **nu știu ce scrie despre drepturi**. Adrian a hotărât folosirea
   doar ca examen, fără ca textele să fie puse în hub (care e public) și fără antrenare. Programul scrie în manifest
   rândurile găsite pe pagini despre drepturi.
-- Fragmentele literare din subiectele de română au autori (unii în viață). Folosirea rămâne pe workstation, ca
+- Fragmentele literare din subiectele de română au autori (unii în viață). Folosirea rămâne pe TUF și pe workstation, ca
   examen, fără publicare: riscul e mic, dar nu zero; intră în verificarea avocatului dinaintea investitorilor
   (`DECIZII.md`, principiul 19).
 
@@ -41,7 +42,7 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
   „variantă goală” sau intră cu o variantă stricată (de ex. „√2” citit „2”). Paza cu al doilea cititor prinde o parte;
   verificarea de om, restul. Itemii de geometrie cu desen intră doar dacă enunțul are tot în text.
 - PDF-urile criptate cu AES nu se pot citi cu cititorul propriu (doar RC4) → se scrie „criptat AES” în raport; dacă
-  sunt multe, se folosește `pdftotext` (dacă există pe workstation) — o schimbare care se pre-înregistrează înainte.
+  sunt multe, se folosește `pdftotext` (dacă există pe mașina unde se taie) — o schimbare care se pre-înregistrează înainte.
 - Textele de la română pot trece de 512 simboluri; promptul se taie din stânga (vezi `DEFINITIE.md`).
 
 ## 5. Părtiniri
