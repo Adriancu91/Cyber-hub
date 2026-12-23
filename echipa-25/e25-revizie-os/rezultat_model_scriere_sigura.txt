@@ -1,0 +1,24 @@
+SIMULARE pe procesor: write_safe + recover la o oprire brusca (model scris de noi; main 6a08c8b1)
+
+1. Disc care scrie in ordine: taiere dupa fiecare scriere, apoi recover
+   0 dupa: (inainte de prima scriere)                    -> versiunea VECHE
+   1 dupa: creez intrarea .nou (cluster 0, marime 0)     -> versiunea VECHE
+   2 dupa: alloc_run: lantul nou in FAT                  -> versiunea VECHE
+   3 dupa: datele noi in clustere                        -> versiunea VECHE
+   4 dupa: update_entry .nou (cluster, marime)           -> versiunea VECHE
+   5 dupa: rename 1: add_entry .vechi (marime 0)         -> ARATA SPRE CLUSTERE ELIBERATE (nicio versiune; se va amesteca)   <-- PIERDERE
+   6 dupa: rename 1: update_entry .vechi                 -> ARATA SPRE CLUSTERE ELIBERATE (nicio versiune; se va amesteca)   <-- PIERDERE
+   7 dupa: rename 1: E5 pe intrarea path                 -> versiunea VECHE
+   8 dupa: rename 2: add_entry path (marime 0)           -> GOL (marime 0; nicio versiune)   <-- PIERDERE
+   9 dupa: rename 2: update_entry path                   -> ARATA SPRE CLUSTERE ELIBERATE (nicio versiune; se va amesteca)   <-- PIERDERE
+  10 dupa: rename 2: E5 pe intrarea .nou                 -> versiunea NOUA
+  11 dupa: remove .vechi: E5 pe intrare                  -> versiunea NOUA
+  12 dupa: remove .vechi: lantul eliberat in FAT         -> versiunea NOUA
+  cazuri fara nicio versiune buna: 4
+
+2. Disc cu cache volatil (orice submultime a scrierilor de dupa ultima golire), apoi recover
+    51 / 162  ARATA SPRE CLUSTERE ELIBERATE (nicio versiune; se va amesteca)
+    47 / 162  versiunea VECHE
+    37 / 162  GOL (marime 0; nicio versiune)
+    22 / 162  versiunea NOUA
+     5 / 162  LIPSESTE (nicio versiune)

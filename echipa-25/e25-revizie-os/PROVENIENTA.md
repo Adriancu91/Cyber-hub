@@ -20,3 +20,21 @@
   `placa/COADA.md` (23 dec 14:01, 14:48), `placa/coada-os.md`, `placa/coada-os-stare.md`, `posta/centru.md` (M-4),
   `COMENZI.md` (notele centrului 23 dec 13:51, 14:02), `stare/cyber-universe.md`, `centru/PREDARE.md`.
 - `model_stick.py`: scris de noi, de la zero; numără comenzile după codul citit mai sus. Nicio sursă de pe internet.
+
+## Runda a doua (zonele 7–11, `CONSTATARI-2.md`), 23 dec 2026
+- Codul citit (doar citire, nimic copiat): `Adriancu91/cyber-universe`, `main` la `6a08c8b1`:
+  - zona 7: `kernel/src/mem/{heap,frame}.rs`, `kernel/src/drivers/gpu_i14.rs` (alocările mari, `state_ram_pages`,
+    proba `ram-513`), `kernel/src/main.rs` (panica), `kernel/src/proc/mod.rs` (`on_exit`), `user/src/heap.rs` (începutul),
+    `user/src/kgr.rs` (`forward`, `forward_rows`), `user/src/bin/kronos.rs` (`read_all`, `verify`, `verify_vectors`,
+    `NOTE_FILES`), `kernel/src/shell/antrenare_model513.rs` (`ref_sequences`, `kref`), `docs/plans/P6-481.md`, `P6-589.md`;
+  - zona 8: `kernel/src/shell/auto.rs` (`run_if_present`, `parse`, `interrupted_why`, `close_list`), `kernel/src/pornire.rs`,
+    `kernel/src/revenire.rs` (`write_file`), `punte/src/lib.rs` (`CopyJob`, `store`, `room`), `kernel/src/net/punte.rs`
+    (doar `rename` / `remove_unfinished`, nimic de acces);
+  - zona 9: `kernel/src/fs/{fat32,bucati,mod,pregatire}.rs`, `kernel/src/drivers/nvme.rs` (doar golirea);
+  - zona 10: `kernel/src/time.rs`, `kernel/src/drivers/rtc.rs`, `kernel/src/arch/x86_64/apic.rs` (numărarea bătăilor),
+    `kernel/src/shell/{ciclu,coada,lucrare,urgenta}.rs` (timpii), `kernel/src/planificate.rs`;
+  - zona 11: `kernel/src/shell/reluare.rs`, `kernel/src/drivers/gpu_i14.rs` (`ckpt_513_signature`, `ckpt_513_checkpoint`,
+    `ckpt_513_find`, sursa loturilor, `run_secs`).
+- `model_scriere_sigura.py`: scris de noi, de la zero; ordinea scrierilor e cea citită în `bucati.rs` și `fat32.rs`
+  de mai sus. Nicio sursă de pe internet. Regula „fără golire, un SSD cu cache volatil poate pune pe disc orice parte din
+  scrierile de după ultima golire” e citită în comentariul codului (`nvme.rs:53`, bitul VWC), nu dintr-o sursă externă.

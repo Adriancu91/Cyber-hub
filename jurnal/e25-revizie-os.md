@@ -1,1 +1,2 @@
 - 2026-12-23 17:50 · revizie OS, doar citire: toate 6 zonele, 27 de constatari + primele 10 (`echipa-25/e25-revizie-os/CONSTATARI.md`); modelul copiei pe stick: P6-592 ajuta putin, raman scrierile USB de 4 KiB. GATA, PREDARE → cyber-universe.
+- 2026-12-23 18:41 · runda a doua, zonele 7–11: 15 constatari + primele 10 (`echipa-25/e25-revizie-os/CONSTATARI-2.md`); cel mai grav Z9-1: `recover` dupa o redenumire taiata sterge ambele versiuni ale punctului de control (SIMULARE: 4 din 13 taieri). GATA, PREDARE → cyber-universe.
