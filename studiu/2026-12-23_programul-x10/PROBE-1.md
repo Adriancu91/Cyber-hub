@@ -51,3 +51,13 @@
 
 ## Ce a ieșit
 (se completează după fiecare probă: data, cifrele din raport, dovada)
+
+**M-1 — SIMULARE (Cyber-GPU, 23 dec, `integrare/cyber-gpu/C-210/`; nu e placă):** 26 × 768 (197 M) la 3 × 8 încape cu v în RAM (+523 MiB) și cu m, v în RAM (+1.226 MiB); starea în RAM = starea pe placă la bit; viteza DEDUSĂ ~82 % (v) / ~69 % (m, v).
+
+**M-1 — PE PLACĂ, 23 dec 18:35 (`cand-801j`, `rezultate/os-automat/2026-12-23/ciclu-auto-20261223-1835.txt`): NU A RULAT — niciun prag notat.**
+- Proba RAM ↔ VRAM (motorul de copiere): **TRECE** — sus 11.780 MB/s (prezis 11.000–13.000), jos 13.529 MB/s (prezis 11.000–13.500).
+- Poarta, cu VRAM-ul liber adevărat (7.372 MiB; DEDUS): 12 × 768 la 6 × 4 încape în toate trei felurile (5.430 / 5.106 / 4.781 MiB pe placă); 26 × 768 la 3 × 8: cu v în RAM **la limită** (6.695 MiB pe placă, +421 MiB peste rezervă), cu m, v în RAM **încape** (5.992 MiB pe placă, 1.504 MiB în RAM, +1.124 MiB).
+- **Piedica:** „nu am 752 MiB RAM **sub 4 GiB** pentru stare (bucăți de 16 MiB); nimic trimis”. Starea în RAM e cerută azi doar din memoria de sub 4 GiB și acolo nu e loc; nici modelul mic, nici 12 × 768 n-au mai rulat. M-1a / M-1b / M-1c: **nemăsurate**. Pragurile rămân neschimbate; proba se reia după reparație.
+- Mărunt: forma 26 × 768 cu starea pe placă apare „REFUZATĂ (argument invalid: 1 … 24 de straturi)” în loc de „nu încape”.
+
+**G-1 — SIMULARE (Cyber-GPU, 23 dec):** mărirea 12 → 16 × 768 („Spread”) dă aceleași ieșiri la bit. G-1a (Kronos, S221, pe procesor) și G-1 pe placă: încă nerulate.
