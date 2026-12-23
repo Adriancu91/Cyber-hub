@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-23 17:53 (ora României) · **de:** sesiunea Laborator TUF — **L1 p. 1–3 gata** (documentele suitei, foile .xlsx, documentele Word: `wip/tuf-sdoc`, `wip/tuf-foi`, `wip/tuf-docx`, de unit de OS); PASUL-1b: Wikipedia RO descărcată, textul în pregătire
+**Actualizat:** 2026-12-23 18:01 (ora României) · **de:** sesiunea Laborator TUF — **L1 p. 1–3 și L2 gata** (`wip/tuf-sdoc`, `wip/tuf-foi`, `wip/tuf-docx`, `wip/tuf-pdf-adnotari`, de unit de OS); PASUL-1b: textul din Wikipedia în pregătire
 
 ## Acum
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
