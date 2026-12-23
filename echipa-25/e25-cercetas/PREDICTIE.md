@@ -120,7 +120,7 @@ ramură de 10 %), partea de noapte la rata de vârf urcă de la 70 % la 85–95 
   fost ușoară; ce nu se știe (dacă formula, potrivită pe C4 în engleză cu un singur program cosinus, ține pentru nopți la rând pe
   text românesc) rămâne de măsurat (proba din `fise/R-repetare.md`).
 
-## P-S1 · Câte simboluri pe pas ar da ciornele luate din text (din rezervă și din propria conversație) + cât costă masca de formă — 2026-12-23 23:27 (scrisă ÎNAINTE de rulare)
+## P-S1 · Câte simboluri pe pas ar da ciornele luate din text (din rezervă și din propria conversație) + cât costă masca de formă — 2026-12-23 ~23:18 (scrisă ÎNAINTE de rulare)
 **Ce rulez:** `probe/sabloane.py`, pe procesorul din cloud (nu placa, nu mașina lui Adrian). (1) MĂSURARE mică, pe cuvinte, pe
 textul public UD_Romanian-RRT (CC BY-SA 4.0, același commit ca la P-A1): pentru fiecare loc din `test`, o ciornă de cel mult 10
 cuvinte, luată după cel mai lung șir de dinainte (2–16 cuvinte) găsit (a) în rezervă = `train`, (b) în textul de dinainte al
@@ -132,7 +132,7 @@ viteza = M / (costul verificării relativ la un pas), la 1,0 / 1,2 / 1,5; și co
 (b) 1,05–1,15, (c) 1,15–1,25; deci la verificare cu cost 1,0 câștigul e 10–25 %, iar la cost 1,5 e pierdere; masca: 2 KiB pe
 stare, sub 0,01 % din calculul unui simbol al lui Kronos (2 × 98 mil. operații).
 
-### Ce a ieșit (2026-12-23 ~23:33, `probe/sabloane-rezultat.txt`; MĂSURARE mică pe procesorul din cloud + SOCOTEALĂ)
+### Ce a ieșit (2026-12-23 ~23:19, `probe/sabloane-rezultat.txt`; MĂSURARE mică pe procesorul din cloud + SOCOTEALĂ)
 - Ciornă oferită: din rezervă la **43,1 %** din pași (prezis 25–35 % ✗, peste); din conversația proprie **12,1 %** (10–20 % ✓).
 - M: rezervă **1,117** (1,10–1,20 ✓); proprie **1,035** (1,05–1,15 ✗, sub); amândouă **1,128** (1,15–1,25 ✗, sub). Ciorna se
   oferă des, dar se primește puțin: 0,27–0,29 cuvinte pe ciornă oferită.

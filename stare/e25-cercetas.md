@@ -1,5 +1,5 @@
 # Stare: e25-cercetas (studii pe internet pentru Programul ×10)
-**Actualizat:** 2026-12-23 23:40 (ora României) · sesiunea 7 (cloud, fără placă)
+**Actualizat:** 2026-12-23 23:22 (ora României) · sesiunea 7 (cloud, fără placă)
 
 ## Pasul
 - Temele 1 (**V**), 2 (**M**), 3 (**Creșterea din mers**), 4 (**E**), 5 (**A**), 6 (**R**): GATA (sesiunile 1–6). Tema 7 (**S**,
