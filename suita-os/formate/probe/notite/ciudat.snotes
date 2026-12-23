@@ -1,0 +1,123 @@
+{
+ "format": "suite-notes",
+ "version": 2,
+ "extra": "câmp necunoscut de sus",
+ "notes": [
+  null,
+  "un text în loc de notiță",
+  {
+   "id": "nc1",
+   "title": 42,
+   "body": "Valori greșite peste tot.",
+   "created": "2026-12-20T10:00:00.000Z",
+   "updated": "2026-12-20T11:00:00.000Z",
+   "color": "turcoaz",
+   "bg": "spatiu",
+   "pinned": "da",
+   "font": "Comic",
+   "repeat": "zilnic",
+   "stele": 5,
+   "archived": 1,
+   "section": "   Prea    multe   spații   ",
+   "parent": "nc1",
+   "imageSize": "m",
+   "paper": "puncte",
+   "pos": "sus"
+  },
+  {
+   "id": "nc2",
+   "title": "Poze și casete stricate",
+   "body": "",
+   "created": "2026-12-20T10:00:00.000Z",
+   "updated": "2026-12-20T10:00:00.000Z",
+   "remind": "mâine",
+   "images": [
+    "https://example.com/poza.png",
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAG0lEQVR4nGP4/7FMNPUAJsmAVfT/xzKGQakDAE8rdAGVZUE6AAAAAElFTkSuQmCC"
+   ],
+   "imageText": [
+    "text",
+    "în plus",
+    "și mai mult"
+   ],
+   "files": [
+    {
+     "id": "../secret.pdf",
+     "name": "rău.pdf",
+     "size": 1
+    },
+    {
+     "id": "abc1.pdf",
+     "name": "bun.pdf",
+     "size": "zece"
+    }
+   ],
+   "boxes": [
+    {
+     "x": -50,
+     "y": 9000,
+     "w": 5000,
+     "text": "fără id",
+     "group": "singur"
+    },
+    {
+     "id": "B-MARE",
+     "x": 1.6,
+     "y": 2.4,
+     "w": 10,
+     "text": "id cu litere mari"
+    },
+    {
+     "id": "b9",
+     "x": 0,
+     "y": 0,
+     "w": 200
+    }
+   ]
+  },
+  {
+   "id": "nc3",
+   "title": "Secțiune foarte lungă",
+   "body": "",
+   "created": "2026-12-20T10:00:00.000Z",
+   "updated": "2026-12-20T10:00:00.000Z",
+   "section": "O secțiune cu un nume mult prea lung, peste patruzeci de litere",
+   "book": "Proiecte"
+  }
+ ],
+ "sections": [
+  "A",
+  "A",
+  "",
+  42,
+  "  B  "
+ ],
+ "sectionColors": {
+  "A": "mov",
+  "Necunoscută": "verde",
+  "B": "curcubeu"
+ },
+ "sectionGroups": {
+  "A": "  Grup  ",
+  "Fantomă": "G"
+ },
+ "trash": [
+  {
+   "id": "nc9",
+   "title": "Foarte veche",
+   "body": "",
+   "created": "2020-01-01T00:00:00.000Z",
+   "updated": "2020-01-01T00:00:00.000Z",
+   "deleted": "2020-01-02T00:00:00.000Z"
+  }
+ ],
+ "books": [
+  "Caietul meu",
+  "Școală",
+  "Școală"
+ ],
+ "bookColors": {
+  "": "rosu",
+  "Inexistent": "verde"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "format": "suite-notes",
+ "version": 1,
+ "notes": [
+  {
+   "id": "n1",
+   "title": "Prima notiță",
+   "body": "Salut!",
+   "created": "2026-12-23T10:00:00.000Z",
+   "updated": "2026-12-23T10:00:00.000Z"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "format": "suite-notes",
+ "version": 1,
+ "notes": [
+  {
+   "id": "nc1",
+   "title": "42",
+   "body": "Valori greșite peste tot.",
+   "created": "2026-12-20T10:00:00.000Z",
+   "updated": "2026-12-20T11:00:00.000Z",
+   "section": "Prea multe spații"
+  },
+  {
+   "id": "nc2",
+   "title": "Poze și casete stricate",
+   "body": "",
+   "created": "2026-12-20T10:00:00.000Z",
+   "updated": "2026-12-20T10:00:00.000Z",
+   "images": [
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAG0lEQVR4nGP4/7FMNPUAJsmAVfT/xzKGQakDAE8rdAGVZUE6AAAAAElFTkSuQmCC"
+   ],
+   "imageText": [
+    "text"
+   ],
+   "files": [
+    {
+     "id": "abc1.pdf",
+     "name": "bun.pdf",
+     "size": 0
+    }
+   ],
+   "boxes": [
+    {
+     "id": "b0",
+     "x": 0,
+     "y": 6000,
+     "w": 900,
+     "text": "fără id"
+    },
+    {
+     "id": "b1",
+     "x": 2,
+     "y": 2,
+     "w": 120,
+     "text": "id cu litere mari"
+    }
+   ]
+  },
+  {
+   "id": "nc3",
+   "title": "Secțiune foarte lungă",
+   "body": "",
+   "created": "2026-12-20T10:00:00.000Z",
+   "updated": "2026-12-20T10:00:00.000Z",
+   "section": "O secțiune cu un nume mult prea lung, pe",
+   "book": "Proiecte"
+  }
+ ],
+ "sections": [
+  "A",
+  "B",
+  "Prea multe spații",
+  "O secțiune cu un nume mult prea lung, pe"
+ ],
+ "sectionColors": {
+  "A": "mov"
+ },
+ "sectionGroups": {
+  "A": "Grup"
+ },
+ "books": [
+  "Școală",
+  "Proiecte"
+ ],
+ "bookColors": {
+  "": "rosu"
+ }
+}

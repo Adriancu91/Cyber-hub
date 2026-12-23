@@ -1,0 +1,172 @@
+{
+ "format": "suite-notes",
+ "version": 1,
+ "notes": [
+  {
+   "id": "nmj1cump01",
+   "title": "Lista de cumpărături",
+   "body": "☐ pâine\n☑ lapte\n    ☐ lapte fără lactoză\n☐ mere #casa\n\nMagazinul de la colț închide la 21.",
+   "created": "2026-12-20T07:30:00.000Z",
+   "updated": "2026-12-22T18:05:10.000Z",
+   "pinned": true,
+   "color": "galben",
+   "bg": "cumparaturi",
+   "pos": 0,
+   "remind": "2027-01-05T08:00:00.000Z",
+   "repeat": "saptamanal"
+  },
+  {
+   "id": "nmj1sed002",
+   "title": "Ședința de luni #sedinta",
+   "section": "Lucru",
+   "body": "# Ordinea de zi\n\n{la centru:**Proiectul nou** — pornim în ianuarie}\n\n⭐ Termenul e *vineri*.\n❓ Cine ~~scrie~~ ++verifică++ raportul?\n\n## Cifre\n\n| Lună | Cheltuieli |\n| --- | --- |\n| Ian | 1.200 |\n| Feb | 950 |\n\nAria: {ecuație:a/b + x^2}\n\nText {roșu:roșu}, {fundal galben:evidențiat galben}, ==evidențiat==, {mare:mare}, {font Georgia:alt font}.\n{gri:*Un citat scurt.*}\n\nVezi și [[Lista de cumpărături]] și https://www.example.com/articol.",
+   "created": "2026-12-21T09:00:00.000Z",
+   "updated": "2026-12-21T11:42:00.000Z",
+   "pos": 1,
+   "previews": [
+    {
+     "url": "https://www.example.com/articol",
+     "title": "Un articol de probă",
+     "desc": "Descriere inventată pentru fișa legăturii.",
+     "site": "example.com"
+    }
+   ]
+  },
+  {
+   "id": "nmj1anx003",
+   "title": "Anexe la ședință",
+   "body": "PDF-ul atașat e inventat.",
+   "section": "Lucru",
+   "parent": "nmj1sed002",
+   "created": "2026-12-21T11:50:00.000Z",
+   "updated": "2026-12-21T11:51:00.000Z",
+   "files": [
+    {
+     "id": "mk7an3x01.pdf",
+     "name": "Anexa 1.pdf",
+     "size": 605,
+     "text": "Anexa de proba - text inventat"
+    }
+   ]
+  },
+  {
+   "id": "nmj1mat004",
+   "title": "Formule de arii",
+   "body": "Poza de mai jos e un desen de mână.",
+   "book": "Școală",
+   "section": "Matematică",
+   "created": "2026-12-19T15:00:00.000Z",
+   "updated": "2026-12-19T15:20:00.000Z",
+   "images": [
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAG0lEQVR4nGP4/7FMNPUAJsmAVfT/xzKGQakDAE8rdAGVZUE6AAAAAElFTkSuQmCC"
+   ],
+   "imageText": [
+    "arie = l × L"
+   ],
+   "imageInk": [
+    "{\"v\":1,\"paper\":\"grid\",\"strokes\":[{\"tool\":\"pen\",\"color\":\"#1565c0\",\"size\":4,\"pts\":[[100,100,0.5],[220,160,0.6],[340,120,0.55]]},{\"tool\":\"rect\",\"color\":\"#d32f2f\",\"size\":3,\"pts\":[[500,300,1],[800,500,1]]},{\"tool\":\"erase\",\"color\":\"#000000\",\"size\":20,\"pts\":[[210,150,1],[230,170,1]]}]}"
+   ],
+   "imageSize": "l",
+   "paper": "grid",
+   "font": "Georgia"
+  },
+  {
+   "id": "nmj1pnz005",
+   "title": "Pânză liberă",
+   "body": "",
+   "created": "2026-12-18T10:00:00.000Z",
+   "updated": "2026-12-18T10:30:00.000Z",
+   "color": "albastru",
+   "boxes": [
+    {
+     "id": "b1",
+     "x": 20,
+     "y": 30,
+     "w": 240,
+     "text": "Caseta din stânga",
+     "group": "g1"
+    },
+    {
+     "id": "b2",
+     "x": 300,
+     "y": 40,
+     "w": 200,
+     "text": "Caseta din dreapta (același rând)",
+     "group": "g1"
+    },
+    {
+     "id": "b3",
+     "x": 40,
+     "y": 260,
+     "w": 320,
+     "text": "Sub poză: o linie de marker",
+     "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFElEQVR4nGPQqzWCo/9IgGFoSQAAj/p7QaL9BToAAAAASUVORK5CYII=",
+     "ink": "{\"v\":1,\"paper\":\"blank\",\"h\":400,\"strokes\":[{\"tool\":\"marker\",\"color\":\"#fff176\",\"size\":6,\"pts\":[[50,50,1],[600,60,1]],\"round\":true}]}"
+    }
+   ]
+  },
+  {
+   "id": "nmj1arh006",
+   "title": "Idei vechi",
+   "body": "Notiță arhivată.",
+   "archived": true,
+   "created": "2026-12-01T08:00:00.000Z",
+   "updated": "2026-12-02T08:00:00.000Z"
+  },
+  {
+   "id": "nmj1blc007",
+   "title": "Jurnal (blocat)",
+   "body": "",
+   "secret": {
+    "v": 1,
+    "salt": "AAECAwQFBgcICQoLDA0ODw==",
+    "iv": "oKGio6Slpqeoqaqr",
+    "data": "Z7o+oPIlHT7ci96MWncz02M9oqd8CrO7X5ry+v9cEo5mWxJmDf+4/XuyxWb6t9OlZpejPaE/lYGzRmvvdThw2oQhJLrmihKH2qZrnI0cRpgmSrk7xYCSBp5Mp8QawJ7xr7T7cWWx0V5FbQuriWbow8JCeO943GGWPRStPlUva92EtPw0LM68oW/lacMskJxxuJlxMlXW9fvmEXuOL7XrIwsYQNOYrR4LtGMNbFhkVwa38OZ/4tfc6enjQ5xr5PmEQZPQ/u0/feGSM8ZlNqK0xB+/iakOPkfn0Abdgdi4we0A9WodYxAmZzZd"
+   },
+   "created": "2026-12-22T21:00:00.000Z",
+   "updated": "2026-12-22T21:05:00.000Z"
+  },
+  {
+   "id": "nmj1foa008",
+   "title": "Buget din foaie",
+   "body": "| Lună | Total |\n| --- | --- |\n| Ianuarie | 2.150 |",
+   "created": "2026-12-17T12:00:00.000Z",
+   "updated": "2026-12-17T12:00:00.000Z",
+   "sheetLinks": [
+    {
+     "path": "D:\\Probe\\buget.ssheet",
+     "sheet": "Ianuarie",
+     "text": "| Lună | Total |\n| --- | --- |\n| Ianuarie | 2.150 |"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  "Lucru",
+  "Matematică",
+  "Goală"
+ ],
+ "sectionColors": {
+  "Lucru": "albastru"
+ },
+ "sectionGroups": {
+  "Matematică": "Anul 1"
+ },
+ "trash": [
+  {
+   "id": "nmj1cos009",
+   "title": "Ștearsă ieri",
+   "body": "Stă în coș 30 de zile.",
+   "created": "2026-12-10T10:00:00.000Z",
+   "updated": "2026-12-10T10:00:00.000Z",
+   "deleted": "2026-12-22T10:00:00.000Z"
+  }
+ ],
+ "books": [
+  "Școală"
+ ],
+ "bookColors": {
+  "": "verde",
+  "Școală": "mov"
+ }
+}
