@@ -1,6 +1,6 @@
 # Fișa centrului (predare) — o pagină, citită PRIMA după orice pierdere de context
 
-**Actualizat:** 2026-12-23 05:33· de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
+**Actualizat:** 2026-12-23 08:12· de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 **După pierderea contextului sau pe Opus: citește `centru/JUDECATA.md` (cum hotărăști) și rulează `centru/unelte/stare` (face și `control`). Lucrurile grele se strâng în `centru/PENTRU_FABLE.md`.**
 
@@ -28,6 +28,8 @@
 - **K-C1 PORNITĂ 23 dec 05:32** (`porneste-test.txt`; Q-17 + Q-18 pe `cand-801d`). De urmărit `placa/coada-os-stare.md`: PORNIT ~05:45, GATA ~10:45, nota ~12:45; apoi modelul în `C:\Kronos\cyber-test\kgr-din-os\`, Kronos notează EC-1 în Windows; `teste.txt` înapoi pe `paznic`. Dispecerul (comenzi) e legat (05:14): `trimite` / `trezeste` / `posta`.
 - (istoric) **K-C1, 23 dec 05:00:** OS-ul a confirmat (DA pe `cand-801d`); **stick-ul = `cand-801d` (cmp OK)**; coada are Q-17 (antrenarea) + Q-18 (nota). Lipsește doar `bucata_00027.bin` lângă pachet (`D:\antrenare\pachete\S218_kc1_t304\`): e legătură tare, puntea refuză s-o citească → am cerut executantului Kronos o copie obișnuită în `C:\Kronos\cyber-test\pentru-centru\` (supraveghetorul pornit pe loc 04:52). Când apare: stage + commit pe stick (17,8 MB, sha `6ff1b2c7…`), `D:\auto\teste.txt` = `ceas 10` / `paznic` / `ramai`, `porneste-test.txt`. **NU lista `C:\Kronos\cyber-test` și `D:\auto` (sute de fișiere, umplu contextul): cere doar fișierul anume.**
 - **Ideea lui Adrian „Data Pool” (23 dec):** prima simulare în `studiu/2026-12-23_data-pool/` (învățarea în graf trece, fluxul singur nu); l-am întrebat dacă o trec ca experiment la Kronos — fără răspuns încă.
+
+- **Pachetul 2 (DA Adrian 23 dec 08:06):** făcut — OS din oră în oră, Navigator la 3 h, Examene la 2 h (sarcinile schimbate 08:07); ordinul pentru editorul de cod (notă la C-209); agentul `suita-os` are regulile și coada în `suita-os/` — **sarcina lui programată NU e creată** (modul automat a oprit crearea; cere „da”-ul lui Adrian: din 4 în 4 ore la :47, Opus). Depozitul suitei e clonat aici, doar citire: `/home/claude/cyber-office-studio` (Electron + React + TS, ~200.000 de rânduri; are și pagină web). **Rămas centrului pe Fable, în ordine:** (1) „Data Pool” pașii 2–3 (întrebări în doi pași; întrebări repetate cu alte vorbe; după notele K-C1: Kronos cu / fără listă) — codul în `/home/claude/sim` și `studiu/2026-12-23_data-pool/`; (2) studiul de siguranță (amănuntele NU în hub); (3) harta de creștere a lui Kronos; (4) răspuns la cele 9 fișe „propus” din `idei/` (întâi `2026-12-03-adrian-copiere-progresiva.md`).
 
 ## Așteaptă de la Adrian
 - Suita office: cum o reluăm. „Always allow” la uneltele punții (la alegerea lui).
