@@ -79,7 +79,7 @@ real ar fi mai mic (la lucrări, ceasul a dat 14–26 % din 33 % teoretic).
 - Straturi sărite: pasul **−23,5 %** (prezis 20–24 % ✓); simboluri sărite: **−24,5 %** la 12 straturi (prezis 25–30 % ✗,
   puțin sub), −28,7 % la 24.
 
-## P-A1 · Cât „știe” un tabel de șiruri fără limită pe text românesc nevăzut + cât încape în RAM — 2026-12-23 21:30 (scrisă ÎNAINTE de rulare)
+## P-A1 · Cât „știe” un tabel de șiruri fără limită pe text românesc nevăzut + cât încape în RAM — 2026-12-23 21:17 (scrisă ÎNAINTE de rulare)
 **Ce rulez:** `probe/memorie_ext.py`, pe procesorul din cloud (nu placa, nu mașina lui Adrian). (1) MĂSURARE mică: din textul
 public UD_Romanian-RRT (CC BY-SA 4.0; `train` ca referință, `test` ca text nevăzut; cuvinte, nu simbolurile lui Kronos) fac un
 tablou de sufixe scris de noi și, pentru fiecare cuvânt din `test`, caut cel mai lung șir de dinainte găsit în referință
@@ -90,7 +90,7 @@ sufixe (7 octeți pe simbol, cifra lucrării) și ca magazie de vecini (cheie 76
 la fiecare dublare a referinței; în 100 GB încap ~14 mld. de simboluri ca tablou de sufixe, ~65 mil. ca vecini pe 16 biți și
 ~1,5 mld. ca vecini comprimați la 64 de octeți.
 
-### Ce a ieșit (2026-12-23 21:40, `probe/memorie_ext-rezultat.txt`; MĂSURARE mică pe procesorul din cloud + SOCOTEALĂ)
+### Ce a ieșit (2026-12-23 21:19, `probe/memorie_ext-rezultat.txt`; MĂSURARE mică pe procesorul din cloud + SOCOTEALĂ)
 - Acordul pe tot textul: **7,9 %** la referința întreagă (185 mii de cuvinte) (prezis 15–25 % ✗, mult sub). „Rar”: **22,3 %**
   (prezis 20–35 % ✓). n mediu: **2,61** (prezis 2–3 ✓). Creșterea la dublare: **+1,1 și +1,4 puncte** (prezis 2–4 ✗, sub).
 - Cuvântul adevărat primește 0 la 65 % din cuvinte (tabelul singur ar fi inutilizabil); acolo unde șirul găsit are ≥ 6 cuvinte,
