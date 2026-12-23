@@ -40,3 +40,13 @@ Doar citire și socoteli. Nu am scris și nu am copiat cod. Nu am folosit nicio 
   tabelele din `user/src/unicode.rs`. Datele Unicode sunt publice (Unicode License v3). Programul nu e în hub: doar compară mulțimi.
 - Socotelile N1 (raportul pașilor AdamW) și N2 (S/(V·N)) sunt făcute cu Python, cifrele sunt scrise în `COD-NOU.md`.
 - Nimic copiat sau tradus din alte implementări. Nicio sursă din afara proiectului, în afară de datele Unicode.
+
+## Runda a treia (pașii 8–9, 23 dec 19:33–20:30)
+- **OS** (`main` la `6a08c8b`): `kernel/src/drivers/gpu_i14.rs`, `kernel/src/shell/{antrenare_mini,antrenare_ferestre,
+  antrenare_model513,antrenare_copiaza_pachet,reluare,coada_lista,auto,ciclu}.rs`, `user/src/kgr.rs`, `kernel/Cargo.toml`.
+- **Cyber-GPU** (`g0-g2-fundatie` la `2a59e80`): doar ordinea commit-urilor (`git merge-base`) și `train_step.rs:3909-3913`.
+- **Kronos** (`cyberspace` la `5ae9247`): `unelte/pachet_os_amestec.py` (descrierea și `amesteca`), `plan/coada.md` (S211, S224).
+- **Hub:** `integrare/kronos/ANTRENARI_OS.md` (K-C1, M-A), `placa/coada-os.md` (Q-15), `integrare/cyber-gpu/C-210/
+  nota-OS-Kronos_C-210_drumul_marit_pe_placa.md`, rapoartele `rezultate/os-automat/2026-12-23/ciclu-auto-20261223-0757.txt`,
+  `ciclu-20261223-1115.txt`, `ciclu-20261223-1303.txt`.
+- Socotelile din `MARIREA-IN-OS.md` (greutăți, raportul 1,29) sunt făcute cu Python, scrise acolo. Nimic copiat.
