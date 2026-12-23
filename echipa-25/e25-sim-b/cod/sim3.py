@@ -25,6 +25,7 @@ ap.add_argument("--date", default="/home/claude/simb-date")
 ap.add_argument("--iesire", default="../rezultate/sim3")
 ap.add_argument("--nume", default="", help="(SIM-3b) numele brațului în fișierul de ieșire, ex. L1b")
 ap.add_argument("--note_drum", default="", help="(SIM-3b) pașii la care se notează răspunsul pe drum, ex. 500,1000")
+ap.add_argument("--extra", action="store_true", help="(SIM-3b, nota 23:07) și pasajul pe jumătate bun și pasajul bun pus nu la început")
 ap.add_argument("--doar_perechi", action="store_true", help="arată câteva perechi și numărul lor, apoi iese")
 a = ap.parse_args()
 
@@ -55,6 +56,10 @@ def pereche(titlu, text):
     iq = cod.codeaza("Întrebare: Ce este " + titlu + "?\nRăspuns:")
     if len(ip) + len(iq) + len(ir) > T + 1:
         return None
+    if a.extra:   # (SIM-3b) pasajul „pe jumătate bun”: același articol, fără propoziția-răspuns
+        rest = text[text.find(rasp) + len(rasp):].lstrip() if rasp in text else text[len(rasp):]
+        ih = cod.codeaza("Pasaj: " + rest[:1200])[:MAX_P] + cod.codeaza("\n")
+        return ip, iq, ir, len((" " + rasp + "\n\n").encode("utf-8")), ih
     return ip, iq, ir, len((" " + rasp + "\n\n").encode("utf-8"))
 
 
@@ -87,7 +92,7 @@ def lr_la(p):
 
 
 def fereastra_qa():
-    ip, iq, ir, _ = per_antr[rng.integers(len(per_antr))]
+    ip, iq, ir, _ = per_antr[rng.integers(len(per_antr))][:4]
     cu_pasaj = a.brat == "L1" and rng.random() >= a.scos
     s = (ip if cu_pasaj else []) + iq + ir
     # restul ferestrei: text obișnuit, ca toate ferestrele să aibă aceeași lungime
@@ -121,22 +126,37 @@ def nota_text():
     return nats / math.log(2) / octeti
 
 
+deplasari = []   # (mutat) dacă propoziția-răspuns a rămas întreagă în pasajul bun tăiat
+MUTA, CAP = 24, len(cod.codeaza("Pasaj: "))
+
+
 @torch.no_grad()
 def nota_raspuns(fel):
-    """biți pe octet ai răspunsului bun; fel = 'bun' | 'fara' | 'intamplare'"""
+    """biți pe octet ai răspunsului bun; fel = 'bun' | 'fara' | 'intamplare' | 'jumatate' | 'mutat'
+    (jumatate = același articol fără propoziția-răspuns; mutat = pasajul bun precedat de începutul pasajului străin)"""
     model.eval()
     r2 = np.random.default_rng(99)           # același pasaj la întâmplare pentru toate brațele
     alt = r2.permutation(len(per_prob))
     alt = np.where(alt == np.arange(len(per_prob)), (alt + 1) % len(per_prob), alt)
     nats, octeti = 0.0, 0
+    deplasari.clear()
     for i0 in range(0, len(per_prob), 32):
         sec, masti = [], []
         for i in range(i0, min(len(per_prob), i0 + 32)):
-            ip, iq, ir, nb = per_prob[i]
+            ip, iq, ir, nb = per_prob[i][:4]
             alt_p = per_prob[alt[i]][0]
+            if fel == "jumatate":
+                h = per_prob[i][4]
+                ip = h if len(h) <= len(ip) else h[:len(ip) - 1] + h[-1:]
+            if fel == "mutat":   # 24 de simboluri din pasajul străin (fără „Pasaj:”), apoi pasajul bun tăiat la coadă
+                pre_alt = alt_p[CAP:CAP + MUTA]
+                loc = T + 1 - MUTA - len(iq) - len(ir)
+                bun = ip[:loc - 1] + ip[-1:] if len(ip) > loc else ip
+                ip = pre_alt + bun
+                deplasari.append(cod.decodeaza(ir).strip() in cod.decodeaza(bun))
             if len(alt_p) > len(ip):        # pasajul străin nu e mai lung decât cel bun
                 alt_p = alt_p[:len(ip) - 1] + alt_p[-1:]
-            pre = {"bun": ip, "fara": [], "intamplare": alt_p}[fel] + iq
+            pre = {"bun": ip, "fara": [], "intamplare": alt_p, "jumatate": ip, "mutat": ip}[fel] + iq
             s = (pre + ir)[:T + 1]
             m = [0] * (len(pre) - 1) + [1] * (len(s) - len(pre))
             s, m = s + [0] * (T + 1 - len(s)), m + [0] * (T + 1 - len(s) - 0)
@@ -175,6 +195,10 @@ rez = {"proba": "SIM-3", "brat": a.brat, "samanta": a.samanta, "pasi": a.pasi, "
        "bpo_raspuns_pasaj_intamplare": round(nota_raspuns("intamplare"), 4),
        "bpo_text_obisnuit": round(nota_text(), 4),
        "sec_antrenare": round(t_antr, 1), "istoric": istoric}
+if a.extra:
+    rez["bpo_raspuns_pasaj_jumatate"] = round(nota_raspuns("jumatate"), 4)
+    rez["bpo_raspuns_pasaj_mutat"] = round(nota_raspuns("mutat"), 4)
+    rez["mutat"] = {"deplasare_simboluri": MUTA, "raspuns_intreg_in_pasaj_procent": round(100 * float(np.mean(deplasari)), 1)}
 os.makedirs(a.iesire, exist_ok=True)
 with open(os.path.join(a.iesire, "%s-s%d.json" % (a.nume or a.brat, a.samanta)), "w") as f:
     json.dump(rez, f, ensure_ascii=False, indent=1)
