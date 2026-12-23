@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-23 08:40 (ora României) · **de:** sesiunea Laborator TUF — C-208 etapa 2 merge (M-1, M-2 livrate); **preluat: editorul, lotul 2** (P6-TUF-119: anulare, selecție + copiere / lipire, indentare, paranteze; estimat 12:40). 4.2 de bază e în `main` din 16 dec.
+**Actualizat:** 2026-12-23 08:46 (ora României) · **de:** sesiunea Laborator TUF — **editorul, lotul 2 gata** (P6-TUF-119, `wip/tuf-editor-cod2`, QEMU 4 / 4), de unit de OS; urmează e-mailul (C-209).
 
 ## Acum
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
@@ -8,6 +8,7 @@
 - **E-mailul** e unit în `main` complet (până la agrafa din listă, P6-TUF-115 + P6-547); **oprit până după mutare** (C-203).
 - **Telecomanda MERGE pe TUF** (16 dec 11:29): Funnel PORNIT, un singur port (al OS-ului); pagina de telefon doar în tailnet.
   Oprire: `sudo tailscale funnel --https=443 off` (README releu).
+- **Editorul, lotul 2 (P6-TUF-119) gata 08:46** pe `wip/tuf-editor-cod2` (`b04acd9`): anulare / refacere, selecție + memoria de copiere, Tab / Ctrl+U, indentare, perechea parantezei, TOML / JSON; QEMU `editor-anulare`, `editor-cod`, `editor2`, `ajutor` 4 / 4.
 - **C-208 (Dispecerul etapa 2) PORNITĂ 23 dec 05:07** (releul repornit cu „da”-ul lui Adrian; `/dispecer-comenzi` 200 / 401). Lui Adrian (05:03): starea hub-ului + cererea de repornire; el: „Da”. Gata în cod 22 dec 23:35 (`laborator-tuf/dispecer/README.md`, „Etapa 2”): poșta în hub (`posta/<sesiune>.md`, `grup`, `centru` pentru răspunsuri), scrisă de `posta.py` din clona lui, întâi în hub, apoi livrată;
   conectorul separat `/dispecer-comenzi` (`trimite`, `trezeste`, `posta`), cu token propriu; la citire: `ce-e-nou`, `cauta`, `fisier`, `sanatate`, `verdict`, fișele `centru`, `adrian`, `invatare`, `siguranta`. Toate pazele §10 probate: `proba-dispecer2` **30 / 30**.
   **Curierul = sesiunea Laborator TUF** (un program nu poate trezi o sesiune: Claude Code de pe TUF nu e logat în afara aplicației). De pe TUF se trezește doar executantul Kronos; sesiunile din cloud (OS, Kronos supraveghetor, Cyber-GPU, Navigator) nu se văd: își citesc poșta la pornire.
