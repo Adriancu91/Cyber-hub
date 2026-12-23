@@ -140,3 +140,16 @@ stare, sub 0,01 % din calculul unui simbol al lui Kronos (2 × 98 mil. operații
 - Masca: 5 stări × 2 KiB = 10 KiB, **0,008 %** din calculul unui simbol (✓).
 - Limite: cuvinte întregi, nu simbolurile lui Kronos; textul omenesc ține locul modelului — răspunsurile lui Kronos (argmax) sunt
   probabil mult mai previzibile, deci cifra de aici e mai degrabă o margine de jos; ciornă pe un singur drum, fără arbore.
+
+## P-C1 · Câtă conversație românească scrisă de oameni există liber + cât din ea ar vedea răcirea — 2026-12-24 ~00:40 (scrisă ÎNAINTE de rulare)
+**Ce rulez:** `probe/conversatie.py`, pe procesorul din cloud (nu placa, nu mașina lui Adrian). (1) MĂSURARE: prin serverul public
+de citire al Hugging Face (fără descărcarea seturilor), câte rânduri în română au (a) setul Aya (scris de oameni, Apache 2.0) și
+(b) OpenAssistant oasst1 / oasst2 (mesaje scrise de oameni; licența o citesc din fișa setului), câte caractere au, câte sunt
+replici ale „asistentului” (scrise tot de oameni) și câte conversații întregi (≥ 2 replici) ies în română. (2) SOCOTEALĂ: la o
+noapte K-C1 (1,440 mld. simboluri, `PREDICTIE.md` P-R1), cu răcirea pe ultimele 25 % și felia de conversație 10 % (8,91 mil.
+simboluri, `e25-pachete/LANT-DATE.md`), câte treceri prin conversație face răcirea azi și câte dacă felia urcă la 30 % doar în
+răcire (ideea MiniCPM), cu textul echivalent după formula datelor repetate (R*_D ≈ 15, ca la P-R1).
+**Ce cred că iese:** Aya: română fie lipsește, fie are 0–1.000 de rânduri; oasst1: 0–300 de mesaje în română, oasst2: 100–1.000;
+în total < 0,5 mil. de simboluri scrise de oameni (sub 6 % din felia de azi) — adică sursa e prea mică să schimbe singură
+conversația. Răcirea azi: ~36 mil. simboluri de conversație ≈ 4 treceri; la 30 %: ~108 mil. ≈ 12 treceri, iar textul echivalent
+scade sub 60 % din cel nominal, deci câștigul se cumpără mai ales prin text nou, nu prin repetare.
