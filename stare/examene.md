@@ -16,7 +16,7 @@
   „mai puțin inventat”.
 - **R4: îndreptarea centrului de la 22:02 făcută** (`aduce.py` 1.2, commit `8aad0a1`): `--viteza-max-kb`, implicit
   250 kB/s, media pe fiecare răspuns; 2 teste noi (`TestViteza`), **17 / 17 trec**, și dintr-o copie curată.
-- Pașii 1–5, 7 și 8 predați (6 nu s-a cerut). Nimic din subiectele R4 și niciun text de antrenare nu e în hub.
+- Pașii 1–5, 7 și 8 predați (6 nu s-a cerut). Niciun text R4 și niciun text de antrenare nu e în hub.
 
 PREDARE → centru: R4 cu limita de viteză, de verificat înainte de L7: `examene/r4/program/` (`8aad0a1`);
 `python3 -m unittest test_r4` → 17 OK; sumele = `EXAMEN/SHA256SUMS_PROGRAME` (fișierul `c9fee674…d355`;
@@ -27,17 +27,15 @@ PREDARE → kronos: dosarul `examene/conversatie-2/` (`05c60a7`): `SURSE.md`, `P
 PREDARE → kronos (rămas): dosarul R4 în `examene/r4/` (`PREINREGISTRARE.md` `8c0037b5…ba7d`, neschimbat).
 
 ## Urmează
-- Coada mea e golită (pasul 6 doar la cererea Kronos). Aștept: verificarea R4 de la centru, manifestul R4 de pe TUF,
-  răspunsul supraveghetorului la amestec.
+- Coada golită (pasul 6 doar la cererea Kronos). Aștept: verificarea R4, manifestul R4 de pe TUF, răspunsul la amestec.
 
 ## Ce oferă proiectul celorlalți
 - `examene/INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4, conversatie-2 (sursele + programele de adus și curățat).
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** verificarea R4 1.2 (mai sus), apoi L7 pe TUF. **Kronos:** amestecul (hotărârea lui), scurgerile pe
-  workstation (W2 întreg, R1 ascuns), pragurile fixate pentru CTX-1, RAT-1, PLAN-1, COD-1, R4.
+- **Centrul:** verificarea R4 1.2, apoi L7 pe TUF. **Kronos:** amestecul, scurgerile pe workstation, pragurile fixate.
 
 ## Blocaje / nevoie de Adrian
-- **Aștept „da”-ul lui Adrian** pentru descărcarea pe workstation a surselor conversatie-2 (~0,84 GB, dintre care
-  copia Wikipedia 0,80 GB; `REGULI.md` §7) — doar dacă supraveghetorul Kronos vrea amestecul.
+- **Aștept „da”-ul lui Adrian** pentru descărcarea pe workstation a surselor conversatie-2 (~0,84 GB; `REGULI.md` §7),
+  doar dacă supraveghetorul Kronos vrea amestecul.
 - `subiecte.edu.ro` nu se citește din cloud: prima rulare reală R4 e pe TUF (L7).
