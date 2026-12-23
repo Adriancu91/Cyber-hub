@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 00:25 (sesiunea 481) · următorul pas: CI pe `2c9524d` și `151bad4`; C-209 / C-205 p. 3: la limita de învățare semnalată de Kronos + „da”, predicția și regula probei scurte; C-206 p. 5: verdictul P1–P3 după legarea în OS
+ocupat · început 2026-12-23 09:14 · sarcina: C-210 M-1 p.1 — starea de antrenare în RAM în model_mare (SIMULARE, oprit implicit) · estimat gata: 11:00
