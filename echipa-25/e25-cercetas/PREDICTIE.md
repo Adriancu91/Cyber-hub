@@ -141,7 +141,7 @@ stare, sub 0,01 % din calculul unui simbol al lui Kronos (2 × 98 mil. operații
 - Limite: cuvinte întregi, nu simbolurile lui Kronos; textul omenesc ține locul modelului — răspunsurile lui Kronos (argmax) sunt
   probabil mult mai previzibile, deci cifra de aici e mai degrabă o margine de jos; ciornă pe un singur drum, fără arbore.
 
-## P-C1 · Câtă conversație românească scrisă de oameni există liber + cât din ea ar vedea răcirea — 2026-12-24 ~00:40 (scrisă ÎNAINTE de rulare)
+## P-C1 · Câtă conversație românească scrisă de oameni există liber + cât din ea ar vedea răcirea — 2026-12-24 00:19 (scrisă ÎNAINTE de rulare; ora corectată, scrisesem greșit „~00:40”)
 **Ce rulez:** `probe/conversatie.py`, pe procesorul din cloud (nu placa, nu mașina lui Adrian). (1) MĂSURARE: prin serverul public
 de citire al Hugging Face (fără descărcarea seturilor), câte rânduri în română au (a) setul Aya (scris de oameni, Apache 2.0) și
 (b) OpenAssistant oasst1 / oasst2 (mesaje scrise de oameni; licența o citesc din fișa setului), câte caractere au, câte sunt
@@ -153,3 +153,11 @@ răcire (ideea MiniCPM), cu textul echivalent după formula datelor repetate (R*
 în total < 0,5 mil. de simboluri scrise de oameni (sub 6 % din felia de azi) — adică sursa e prea mică să schimbe singură
 conversația. Răcirea azi: ~36 mil. simboluri de conversație ≈ 4 treceri; la 30 %: ~108 mil. ≈ 12 treceri, iar textul echivalent
 scade sub 60 % din cel nominal, deci câștigul se cumpără mai ales prin text nou, nu prin repetare.
+
+### Ce a ieșit (2026-12-24 ~00:25, `probe/conversatie-rezultat.txt`; MĂSURARE pe statisticile publice + SOCOTEALĂ)
+- Română: **0** rânduri în Aya (train 202.362, test 1.750; 70 de limbi), **0** în oasst1 (84.437 + 4.401), **0** în oasst2 (128.575 +
+  6.599). Prezis: Aya 0–1.000 ✓ (la margine), oasst1 0–300 ✓, oasst2 100–1.000 ✗ (sub). Total 0 < 0,5 mil. ✓. Licențele: Apache 2.0.
+- Răcirea azi: **36,0 mil.** simboluri de conversație = **4,04 treceri** (✓); la 30 %: **108 mil.** = 12,1 treceri (✓). Ce n-am prezis:
+  noaptea întreagă trece deja de **16,15** ori prin felie (la fel cu `PROBE-1.md`); la 30 % în răcire ar fi 24,2 treceri și textul
+  echivalent 52,9 % (prezis „sub 60 %” ✓). Deci varianta de probat e cu aceleași simboluri pe noapte, doar mutate (6,7 % / 20 %).
+- Limite: statisticile serverului sunt pe coloana de limbă pusă de autori; un mesaj românesc etichetat greșit nu se vede.

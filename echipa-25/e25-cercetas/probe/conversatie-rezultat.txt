@@ -1,0 +1,29 @@
+== (1) MASURARE: romana in seturile scrise de oameni
+CohereLabs/aya_dataset: commit f9ea04583f02a8f86404ff6c58bf75fe637df8a2, licenta apache-2.0
+  default/test: 1750 randuri, 7 limbi, romana = 0 (statistici partiale: False)
+    limbi romanice prezente: {'por': 250}
+    cele mai mici 5: [('tur', 250), ('eng', 250), ('arb', 250), ('yor', 250), ('tel', 250)]
+  default/train: 202362 randuri, 70 limbi, romana = 0 (statistici partiale: False)
+    limbi romanice prezente: {'spa': 3854, 'fra': 1422, 'ita': 738, 'por': 8997}
+    cele mai mici 5: [('hat', 106), ('hun', 98), ('dan', 97), ('ajp', 81), ('ckb', 79)]
+  demographics/train: 1456 randuri, 0 limbi, romana = 0 (statistici partiale: False)
+    limbi romanice prezente: {}
+    cele mai mici 5: []
+OpenAssistant/oasst1: commit fdf72ae0827c1cda404aff25b6603abec9e3399b, licenta apache-2.0
+  default/train: 84437 randuri, 24 limbi, romana = 0 (statistici partiale: False)
+    limbi romanice prezente: {'pt-BR': 1165, 'ca': 1158, 'es': 22763, 'fr': 2474, 'it': 554}
+    cele mai mici 5: [('ko', 24), ('fi', 18), ('id', 12), ('cs', 12), ('sv', 1)]
+  default/validation: 4401 randuri, 16 limbi, romana = 0 (statistici partiale: False)
+    limbi romanice prezente: {'it': 16, 'pt-BR': 38, 'es': 1212, 'fr': 179, 'ca': 80}
+    cele mai mici 5: [('ja', 16), ('eu', 16), ('hu', 12), ('vi', 8), ('bn', 1)]
+OpenAssistant/oasst2: commit 179dd21fc55192153d94adb0e0ce8f69e222bf75, licenta apache-2.0
+  default/train: 128575 randuri, 28 limbi, romana = 0 (statistici partiale: False)
+    limbi romanice prezente: {'fr': 3686, 'ca': 1194, 'es': 26811, 'pt-BR': 2581, 'it': 899}
+    cele mai mici 5: [('ko', 20), ('id', 12), ('cs', 12), ('bn', 1), ('sv', 1)]
+  default/validation: 6599 randuri, 19 limbi, romana = 0 (statistici partiale: False)
+    limbi romanice prezente: {'ca': 89, 'fr': 194, 'pt-BR': 118, 'es': 1388, 'it': 44}
+    cele mai mici 5: [('pl', 4), ('da', 4), ('ko', 4), ('ar', 4), ('vi', 4)]
+== (2) SOCOTEALA: racirea si felia de conversatie
+  felia in racire 10%:   36.0 mil. simboluri in racire =  4.04 treceri; toata noaptea 16.15 treceri; text echivalent 65.2% din nominal
+  felia in racire 20%:   72.0 mil. simboluri in racire =  8.08 treceri; toata noaptea 20.19 treceri; text echivalent 58.6% din nominal
+  felia in racire 30%:  108.0 mil. simboluri in racire = 12.12 treceri; toata noaptea 24.23 treceri; text echivalent 52.9% din nominal
