@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-23 08:46 (ora României) · **de:** sesiunea Laborator TUF — **editorul, lotul 2 gata** (P6-TUF-119, `wip/tuf-editor-cod2`, QEMU 4 / 4), de unit de OS; urmează e-mailul (C-209).
+**Actualizat:** 2026-12-23 10:48 (ora României) · **de:** sesiunea Laborator TUF — **lista uneltelor care lipsesc** (`UNELTE-LIPSA.md`, C-210 / M-3) dată centrului; editorul lotul 2 așteaptă unirea; bancul și candidații ca acum
 
 ## Acum
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
@@ -20,7 +20,7 @@
 2. Candidatul `02b8f7a` (1.9): `cand-787a` publicat (11 / 11). `e0221df` (20 dec) nepublicat (HTTP 401), înlocuit de `os-786`.
 3. Candidații fiecărei `CERERE DE PROBĂ` sub 1 h; bancul `banc-actualizare.sh` la fiecare versiune nouă (stick, SATA, NVMe, `--kingston`).
 4. 3.1 de pe SSD: cheile sunt pe SSD de la P6-555; proba cozii de pe disc, dacă centrul o cere.
-5. E-mailul în OS se reia (C-209), după C-208 și C-206; apoi rândurile 8 (D4), 9 și 11 (Navigatorul), 12 („DA” + firmware).
+5. Lista uneltelor care lipsesc (`UNELTE-LIPSA.md`, 23 dec) e la centru; următoarea unealtă o dă centrul. Apoi rândurile 8 (D4), 9 și 11 (Navigatorul), 12 („DA” + firmware).
 
 ## Ce oferă proiectul celorlalți
 - Bancul de pe TUF (`cand-NNNx`, `teste-os.md`, `rosu-main.md`, bucla #97); `std` complet (pașii 1–6); modulele K.G.B. de documente în OS (foi cu formule, `.docx`, PDF cu ștampile și formulare); vederea `.pptx`; e-mailul (IMAP + SMTP cu TLS); releul telecomenzii pornit pe TUF (Funnel) și pagina de telefon din tailnet.
