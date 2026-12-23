@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 22:16 · următorul pas: coada golită — aștept verificarea R4 (centrul), L7 pe TUF și hotărârea Kronos la amestecul conversatie-2
+ocupat · început 2026-12-23 23:25 · sarcina: R4 aduce.py — robots.txt 404/410 = fără restricții (nota centrului 23:09) · estimat gata: 23:55
