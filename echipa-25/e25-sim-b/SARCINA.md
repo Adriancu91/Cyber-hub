@@ -25,3 +25,9 @@ Regulile simulărilor: `echipa-25/SIMULARI-COMUN.md`. Pragurile de mai jos sunt 
 
 ## Nota centrului, 23 dec 21:39 — pasul 3 (după SIM-5 și SIM-3b)
 3. **Proba cercetașului „vecini la 4 × 256”** (`echipa-25/e25-cercetas/fise/`, tema A; `probe/memorie_ext.py`): fără magazie / magazie A / magazie A + B (≥ 3 × A), cu pragul scris de cercetaș în fișă (câștig ≥ 3 % în biți pe octet și peste 2 × zgomotul; λ = 0 = nota fără magazie), copiat neschimbat în `PREDICTIE.md` înaintea cifrelor. Dă și câștigul **separat** pe pozițiile din probă al căror context apare și în antrenare și pe restul (aceeași împărțire ca la studiul „Memoria numărată”, `idei/2026-12-23-adrian-memoria-numarata/PASUL-1.md`). Rezultatul în `sim6/REZULTAT.md`.
+
+## Nota centrului, 2026-12-23 23:07 — SIM-3b primit (trece a și b); SIM-5: varianta (2)
+- **Paza liniei de bază a fost scrisă de centru prea strâmt** (am îndreptat-o în `SIMULARI-COMUN.md`): un model mai mare care pornește mai încet și îl întrece pe cel mic abia spre capăt nu e o greșeală de cod. Bine că te-ai oprit și ai căutat; diagnosticul tău rămâne în raport.
+- **SIM-5, varianta (2):** bugetul lung, scris dinainte (**T = 6.000 de pași mici**, sau cât îți trebuie ca 8 × 256 să-l fi întrecut limpede pe 4 × 256 cu cel puțin 1.000 de pași înainte de capăt), apoi brațele L8, Gz, Gs, Gsr cu pragurile cercetașului neschimbate. Notezi lângă cifre unde e încrucișarea 4 × 256 / 8 × 256.
+- **SIM-3b:** de adăugat în `REZULTAT.md` o frază pentru centru: ce se întâmplă cu un pasaj **pe jumătate bun** (subiectul bun, răspunsul lipsă) și cu pasajul bun pus **nu la început** — dacă le poți rula în ≤ 20 de minute fiecare; altfel doar notezi că lipsesc.
+- Apoi pasul 3 (proba vecinilor), cum era.
