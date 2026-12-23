@@ -1,1 +1,2 @@
 - 2026-12-23 19:33 · SIM-4 și SIM-3 rulate (SIMULARE pe procesor, 4 × 256): SIM-4 pică (C1 +15,7 % față de F; C2 +27,1 %; C1k +18,9 %); SIM-3 (a) pică (pasajul −0,7 %), (b) trece. Predat centrului: `echipa-25/e25-sim-b/sim{3,4}/REZULTAT.md`. Stare GATA.
+- 2026-12-23 22:50 · Runda a doua: SIM-5 oprit la paza liniei de bază (8 straturi mai slab decât 4 până la ~2.800 de pași, fără greșeală de cod găsită; brațele de mărire nerulate, aștept centrul); SIM-3b: (a) și (b) trec (pasajul bun −66 %), dar un pasaj greșit strică mult. Predat: `echipa-25/e25-sim-b/sim5/`, `sim3b/`.

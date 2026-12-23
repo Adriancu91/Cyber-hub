@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 19:53 · sarcina: SIM-5 (felurile de mărire 4→8: L8, Gz, Gs, Gsr) + paza liniei de bază · estimat gata: 22:30
+liber · terminat 2026-12-23 22:50 · următorul pas: SIM-5 brațele Gs/Gsr/Gz doar după hotărârea centrului (stare OPRIT: aștept centrul)

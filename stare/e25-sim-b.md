@@ -1,17 +1,21 @@
-GATA
-# e25-sim-b — starea (2026-12-23 19:33, ora României)
+OPRIT: aștept centrul — SIM-5 oprit la paza liniei de bază (fără greșeală de cod găsită); SIM-3b gata
+# e25-sim-b — starea (2026-12-23 22:50, ora României)
 
-**Pasul:** ambele probe din `SARCINA.md` rulate, cu `PREDICTIE.md` înainte și `REZULTAT.md` după. Totul e SIMULARE pe procesor, model mic (4 × 256), Wikipedia RO (CC BY-SA).
+**Pasul:** runda a doua (nota centrului de la 19:50). Totul e SIMULARE pe procesor, model mic, Wikipedia RO (CC BY-SA 4.0), aceleași date ca SIM-2.
 
 ## Ce e predat și unde
-- **SIM-4 (ieșirea ieftină):** `echipa-25/e25-sim-b/sim4/REZULTAT.md` — **pragul PICĂ**: C1 (ținta + 64 din tabel + 256 la întâmplare, 7,8 % din rânduri) e cu +15,7 % mai slab decât F (zgomotul 0,23 %). Martorul C2 (+27,1 %) arată că tabelul ajută, dar nu destul. Diagnostic după verdict, C1k (cu corectura simplă): +18,9 %, tot mai rău.
-- **SIM-3 (cititul pasajului):** `echipa-25/e25-sim-b/sim3/REZULTAT.md` — **(a) „citește” PICĂ** (pasajul bun scade biții răspunsului doar cu 0,7 %, sub zgomot; pragul cerea 20 %); **(b) „merge și fără” TRECE**, dar fără greutate, pentru că modelul aproape nu folosește pasajul.
-- Codul: `echipa-25/e25-sim-b/cod/` (`aduce.py`, `tabel.py`, `sim4.py`, `sim3.py`, `raport.py`; `bpe.py`, `model.py` preluate de la e25-sim-a). Rezultatele brute: `echipa-25/e25-sim-b/rezultate/`. Datele: `echipa-25/e25-sim-b/date/MANIFEST.json` (același fișier și aceeași împărțire ca la e25-sim-a). Proveniența: `echipa-25/e25-sim-b/PROVENIENTA.md`.
+- **SIM-5 (felurile de mărire 4 → 8):** `echipa-25/e25-sim-b/sim5/REZULTAT.md`, cu `PREDICTIE.md` (pragurile fișelor copiate neschimbat) și `PAZA.md`.
+  **Paza liniei de bază pică:** 8 × 256 e mai slab decât 4 × 256 la aceiași pași până la ~2.800 (la 1.650: 2,1636 față de 2,1400); îl întrece abia la 3.000 (1,9989 față de 2,0062).
+  Diagnostic: datele și codul refac la bit SIM-2; tăierea gradientului ajută; lr 5e-4 e mai rău → nicio greșeală de cod găsită. **Brațele Gs, Gsr, Gz NU s-au rulat.**
+  Probabil la fel la SIM-2 al lui e25-sim-a (6 × 256 mai slab decât 4 × 256 la aceiași pași), deci „G mai bun decât L” de acolo poate măsura pornirea lentă a lui L.
+- **SIM-3b (citește pasajul, 30 % exemple, 3.000 de pași):** `echipa-25/e25-sim-b/sim3b/REZULTAT.md` — **(a) TRECE** (pasajul bun: −66 % biți față de fără pasaj, −85 % față de unul la întâmplare); **(b) TRECE**.
+  Atenție: un pasaj greșit strică mult (2,52 față de 1,13 fără pasaj): modelul copiază din orice pasaj. Pasajul începe cu răspunsul (copiere ușoară).
+- Codul: `echipa-25/e25-sim-b/cod/` (`sim5.py`, `diag5.py`, `raport5.py`, `lant5.sh`, `lant3b.sh`, `sim3.py` cu note pe drum). Cifrele: `rezultate/sim5/`, `rezultate/sim5/paza/`, `rezultate/sim3b/`.
 
-PREDARE → centru: SIM-3 și SIM-4, ambele rezultate negative la pragul scris; în `echipa-25/e25-sim-b/sim3/REZULTAT.md` și `sim4/REZULTAT.md`; se verifică cu `python3 cod/raport.py` (din `echipa-25/e25-sim-b/`) pe `rezultate/*.json`, sau se reface totul cu `cod/aduce.py`, apoi `cod/sim4.py` / `cod/sim3.py` (~10–15 min pe braț, 2 nuclee).
+PREDARE → centru: SIM-3b (trece a și b) în `echipa-25/e25-sim-b/sim3b/REZULTAT.md`, se verifică cu `python3 cod/raport.py` (din `echipa-25/e25-sim-b/`); SIM-5 oprit la pază, în `sim5/REZULTAT.md` + `PAZA.md`, se verifică cu `python3 cod/raport5.py`.
 
 ## Ce urmează
-Nimic din sarcină. Dacă centrul vrea: SIM-3 cu mai mulți pași sau mai multe exemple cu pasaj (de văzut dacă apare copierea); SIM-4 cu mai mulți candidați. Ambele doar cu notă nouă în `SARCINA.md` și cu praguri scrise înainte.
+Doar după o notă nouă a centrului în `SARCINA.md`. Pentru SIM-5 (~55–75 min): `cod/lant5.sh` rulează ce lipsește (Gs, Gsr, Gz, L8-s2); datele se refac cu `cod/aduce.py`.
 
 ## Blocaje
-- niciunul
+- Aștept centrul: SIM-5 — (1) rulez Gs, Gsr, Gz la bugetul fișei, cu paza notată „picată, fără greșeală de cod” lângă cifre, sau (2) un buget mai lung (de ex. T = 6.000 de pași mici), scris dinainte?
