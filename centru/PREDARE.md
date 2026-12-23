@@ -1,6 +1,6 @@
 # Fișa centrului (predare) — o pagină, citită PRIMA după orice pierdere de context
 
-**Actualizat:** 2026-12-23 08:12· de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
+**Actualizat:** 2026-12-23 09:10· de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 **După pierderea contextului sau pe Opus: citește `centru/JUDECATA.md` (cum hotărăști) și rulează `centru/unelte/stare` (face și `control`). Lucrurile grele se strâng în `centru/PENTRU_FABLE.md`.**
 
@@ -30,6 +30,8 @@
 - **Ideea lui Adrian „Data Pool” (23 dec):** prima simulare în `studiu/2026-12-23_data-pool/` (învățarea în graf trece, fluxul singur nu); l-am întrebat dacă o trec ca experiment la Kronos — fără răspuns încă.
 
 - **Pachetul 2 (DA Adrian 23 dec 08:06):** făcut — OS din oră în oră, Navigator la 3 h, Examene la 2 h (sarcinile schimbate 08:07); ordinul pentru editorul de cod (notă la C-209); agentul `suita-os` are regulile și coada în `suita-os/` — sarcina creată 08:12 cu „da”-ul lui Adrian (`trig_01UMGkuX6n3VEVAP4MSdZrAq`, din 4 în 4 ore la :47, Opus). **De siguranță:** sarcinile create din chatul ăsta (`examene`, `suita-os`) moștenesc conectorii punții și ai Dispecerului (comenzi) — le-am interzis prin regulă în `CLAUDE.md`-urile lor; de scos și din setările sarcinilor (Adrian) și de trecut în studiul de siguranță. Depozitul suitei e clonat aici, doar citire: `/home/claude/cyber-office-studio` (Electron + React + TS, ~200.000 de rânduri; are și pagină web). **Rămas centrului pe Fable, în ordine:** (1) „Data Pool” pașii 2–3 (întrebări în doi pași; întrebări repetate cu alte vorbe; după notele K-C1: Kronos cu / fără listă) — codul în `/home/claude/sim` și `studiu/2026-12-23_data-pool/`; (2) studiul de siguranță (amănuntele NU în hub); (3) harta de creștere a lui Kronos; (4) răspuns la cele 9 fișe „propus” din `idei/` (întâi `2026-12-03-adrian-copiere-progresiva.md`).
+
+- **DIRECȚIA lui Adrian (23 dec 09:02): `studiu/2026-12-23_programul-x10/PROGRAM.md`** — întâi uneltele (să nu depindem de nimeni), apoi șase pârghii (viteză, model mai mare în aceeași placă, RAM + procesor în ajutor, rețete, calcule evitate, șabloane de răspuns) cu măsura „factorul K” (azi 1,18; trepte 2 / 5 / 10). Înlocuiește „harta de creștere” și „maximul din placa de azi” din restanțele centrului. A respins ținta „mai bun doar pe sarcinile lui”: vrea drumul spre AI general prin eficiență. Prezentările de azi: `/home/claude/prez/gen.py` (PDF-uri de telefon; pagina „În direct” se schimbă după notele K-C1).
 
 ## Așteaptă de la Adrian
 - Suita office: cum o reluăm. „Always allow” la uneltele punții (la alegerea lui).
