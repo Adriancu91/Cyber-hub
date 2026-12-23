@@ -1,0 +1,25 @@
+MASURARE pe procesorul din cloud; text UD_Romanian-RRT (CC BY-SA 4.0); cuvinte, nu simbolurile lui Kronos;
+textul adevarat tine locul modelului (o ciorna e „primita” daca se potriveste cu textul).
+rezerva: 193149 simboluri (cu sfarsiturile de propozitie); text de proba: 17040
+indexuri: 1.5 s
+
+== ciorna din rezerva: M = 1.117 simboluri pe pas · ciorna oferita la 43.1 % din pasi · primite pe ciorna oferita 0.27 · 0.6 s
+
+== ciorna din propria: M = 1.035 simboluri pe pas · ciorna oferita la 12.1 % din pasi · primite pe ciorna oferita 0.29 · 0.1 s
+
+== ciorna din amandoua: M = 1.128 simboluri pe pas · ciorna oferita la 44.0 % din pasi · primite pe ciorna oferita 0.29 · 0.3 s
+
+SOCOTEALA: viteza = M / costul pasului de verificare (relativ la un pas obisnuit; regasirea inclusa in cost)
+  rezerva: cost 1.0 -> 1.12x · cost 1.1 -> 1.02x · cost 1.2 -> 0.93x · cost 1.5 -> 0.74x
+  propria: cost 1.0 -> 1.03x · cost 1.1 -> 0.94x · cost 1.2 -> 0.86x · cost 1.5 -> 0.69x
+  amandoua: cost 1.0 -> 1.13x · cost 1.1 -> 1.03x · cost 1.2 -> 0.94x · cost 1.5 -> 0.75x
+  (referinta, din lucrarea REST, rezumat: M 1,96-2,65 la cod cu rezerve de 0,9-27 GB, modele de 7 mld.)
+
+SOCOTEALA masca de forma „numar” pe un vocabular-inlocuitor de 16384 (cele mai dese cuvinte, nu al lui Kronos):
+  starea 0: 302 simboluri permise
+  starea 1: 300 simboluri permise
+  starea 2 (se poate opri): 301 simboluri permise
+  starea 3: 278 simboluri permise
+  starea 4 (se poate opri): 278 simboluri permise
+  index ca masti de biti: 5 stari x 2.048 octeti = 10240 octeti; construit o data in 0.01 s (Python curat)
+  la un pas: o masca de 16.384 de comparatii ~ 0.0084 % din ~196 mil. operatii ale unui simbol Kronos (12 x 768)

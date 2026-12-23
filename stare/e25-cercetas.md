@@ -1,29 +1,29 @@
 # Stare: e25-cercetas (studii pe internet pentru Programul ×10)
-**Actualizat:** 2026-12-23 22:20 (ora României) · sesiunea 6 (cloud, fără placă)
+**Actualizat:** 2026-12-23 23:40 (ora României) · sesiunea 7 (cloud, fără placă)
 
 ## Pasul
-- Temele 1 (**V**), 2 (**M**), 3 (**Creșterea din mers**), 4 (**E**), 5 (**A**): GATA (sesiunile 1–5). Tema 6 (**R**, rețete pentru
-  modele mici cu text puțin): **GATA** — 3 fișe + o socoteală pe procesor.
-- Temele 7–8: neîncepute. `CLASAMENT.md`: după tema 8.
+- Temele 1 (**V**), 2 (**M**), 3 (**Creșterea din mers**), 4 (**E**), 5 (**A**), 6 (**R**): GATA (sesiunile 1–6). Tema 7 (**S**,
+  răspunsuri din șabloane și structură): **GATA** — 3 fișe + o măsurare mică pe procesor.
+- Tema 8 (**Conversație fără profesor**): neîncepută. `CLASAMENT.md`: după tema 8.
 
 ## Ce e predat și unde
-- `echipa-25/e25-cercetas/fise/R-repetare.md` — cât valorează textul repetat (Muennighoff 2023): o noapte K-C1 = 1,07 treceri prin
-  text; după 8 nopți pe același text, o noapte în plus valorează ~0,6 dintr-una pe text nou; cu text puțin, „mai mult text” bate
-  „mai mare”: **ÎNCERCĂM**, primul la R (fără placă, fără cod în motor).
-- `echipa-25/e25-cercetas/fise/R-lant-nopti.md` — nopțile continuă din punctul dinaintea răcirii, răcirea doar pe o ramură de 10 %
-  (+ forma 1-√; Hägele 2024): 90 % din noapte la vârf față de 70 %, fără reîncălzire: **ÎNCERCĂM**, al doilea (1-√ singură = în zgomot).
-- `echipa-25/e25-cercetas/fise/R-media-punctelor.md` — media ultimelor 5 puncte în RAM (LAWA): 1,83 GiB, ~32 ms pe punct; câștigul
-  se stinge când rata coboară la 0: **MAI TÂRZIU**, doar cu lanțul de nopți.
-- `echipa-25/e25-cercetas/probe/retete.py` + `retete-rezultat.txt` — SOCOTEALĂ (treceri, text echivalent, aria ratei, RAM-ul mediei);
-  predicția și ce a ieșit în `PREDICTIE.md` (P-R1, toate în predicție). Se verifică cu `python3 probe/retete.py [text_unic]` (< 1 s).
-- PREDARE → centru: probele mici propuse (pragurile în fișe): repetarea 1 / 4 / 16 treceri la același număr de simboluri și lanțul
-  de nopți A / B / C, ambele pe 4 × 256 pe procesor (mașina lui e25-sim-a); media punctelor doar pe puncte de palier, notate pe procesor.
-- Nu am reluat (deja încercate): Muon (închis S31, S99, S100), lot × rată (C-171), β₂ 0,95 și scăderea 0,05 (S150), WSD 20 % față
-  de 25 % (L1), ferestre scurte întâi (L3), QK-norm (L5d), ideile TUF (#90–#93).
-- Surse: `echipa-25/e25-cercetas/PROVENIENTA.md` (3 lucrări deschise + fișierele hub-ului citite).
+- `echipa-25/e25-cercetas/fise/S-ciorne-din-text.md` — ciorne luate din rezervă și din conversație, verificate de Kronos într-o
+  trecere (REST, He 2023): răspuns identic, 1,62–2,36 × la modele de 7–13 mld.; la noi, pe text omenesc puțin, doar M = 1,13:
+  **ÎNCERCĂM**, primul la S (proba pe răspunsurile K-C1 deja scrise, fără model; prag M ≥ 1,5).
+- `echipa-25/e25-cercetas/fise/S-forma-impusa.md` — automat finit + mască înainte de argmax (Willard & Louf 2023): forma „număr” =
+  10 KiB, 0,008 % din calculul unui simbol: **ÎNCERCĂM**, al doilea (prag pe N3 + N4-calcul: fără răspunsuri fără număr și ≥ +4 / 320).
+- `echipa-25/e25-cercetas/fise/S-fraze-copiate.md` — fraze întregi copiate din rezervă (CoG, Lan 2023): cere un al doilea model și
+  se judecă printr-o notă dată de alt model: **MAI TÂRZIU**, după A-vecini.
+- `echipa-25/e25-cercetas/probe/sabloane.py` + `sabloane-rezultat.txt` — MĂSURARE mică pe UD_Romanian-RRT (cuvinte, textul adevărat
+  în locul modelului) + SOCOTEALĂ; predicția și ce a ieșit în `PREDICTIE.md` (P-S1: 3 din 7 în afara predicției). Se verifică cu
+  `python3 probe/sabloane.py <dosarul UD_Romanian-RRT>` (~3 s).
+- PREDARE → centru: probele propuse (pragurile în fișe): ciornele pe răspunsurile EC-1 ale lui K-C1 cu rezerva V1 (doar fișiere,
+  la Kronos); forma impusă la notarea N3 / N4-calcul a lui K-C1 pe procesor, raportată alături de EC-1, nu în locul ei.
+- Surse: `echipa-25/e25-cercetas/PROVENIENTA.md` (3 lucrări deschise + textul + fișierele hub-ului citite).
 
 ## Ce urmează
-- Sesiunea 7: tema **S** (răspunsuri din șabloane și structură, la modele mici).
+- Sesiunea 8: tema **Conversație fără profesor**, apoi `CLASAMENT.md` (primele 5 idei din toate temele) și `PREDARE → centru`.
 
 ## Blocaje
-- Niciunul. (De știut pentru fișa R-repetare: câte treceri cumulate are modelul de azi pe amestecul V1 — o cifră pe care o are Kronos.)
+- Niciunul. (De știut pentru S-ciorne: dacă răspunsul se face azi prin trecerea întreagă a ferestrei la fiecare simbol — așa
+  citesc `REGULI-NOTARE.md` §2, probabil — verificarea ciornei e aproape gratis; o cifră pe care o are Kronos.)

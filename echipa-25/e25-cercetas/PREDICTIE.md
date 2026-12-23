@@ -119,3 +119,24 @@ ramură de 10 %), partea de noapte la rata de vârf urcă de la 70 % la 85–95 
 - LAWA k = 5: **1,83 GiB** de RAM, **~32 ms** pe punct (✓). Toate în predicție — de spus cinstit: sunt socoteli simple, predicția a
   fost ușoară; ce nu se știe (dacă formula, potrivită pe C4 în engleză cu un singur program cosinus, ține pentru nopți la rând pe
   text românesc) rămâne de măsurat (proba din `fise/R-repetare.md`).
+
+## P-S1 · Câte simboluri pe pas ar da ciornele luate din text (din rezervă și din propria conversație) + cât costă masca de formă — 2026-12-23 23:27 (scrisă ÎNAINTE de rulare)
+**Ce rulez:** `probe/sabloane.py`, pe procesorul din cloud (nu placa, nu mașina lui Adrian). (1) MĂSURARE mică, pe cuvinte, pe
+textul public UD_Romanian-RRT (CC BY-SA 4.0, același commit ca la P-A1): pentru fiecare loc din `test`, o ciornă de cel mult 10
+cuvinte, luată după cel mai lung șir de dinainte (2–16 cuvinte) găsit (a) în rezervă = `train`, (b) în textul de dinainte al
+aceluiași fișier (ultimele 1.024 de cuvinte, „propria conversație”), (c) din amândouă, cea cu potrivirea mai lungă. Pe ramuri
+alegem urmașul cel mai des. Câte cuvinte din ciornă se potrivesc la rând cu textul adevărat = câte ar fi primite dacă modelul ar
+scrie exact textul (înlocuitor pentru model; marcat așa). M = 1 + cuvintele primite, media pe pas de verificare. (2) SOCOTEALĂ:
+viteza = M / (costul verificării relativ la un pas), la 1,0 / 1,2 / 1,5; și costul măștii de formă la vocabularul de 16.384.
+**Ce cred că iese:** ciornă oferită (potrivire ≥ 2 cuvinte) la 25–35 % din locuri cu (a), 10–20 % cu (b); M: (a) 1,10–1,20,
+(b) 1,05–1,15, (c) 1,15–1,25; deci la verificare cu cost 1,0 câștigul e 10–25 %, iar la cost 1,5 e pierdere; masca: 2 KiB pe
+stare, sub 0,01 % din calculul unui simbol al lui Kronos (2 × 98 mil. operații).
+
+### Ce a ieșit (2026-12-23 ~23:33, `probe/sabloane-rezultat.txt`; MĂSURARE mică pe procesorul din cloud + SOCOTEALĂ)
+- Ciornă oferită: din rezervă la **43,1 %** din pași (prezis 25–35 % ✗, peste); din conversația proprie **12,1 %** (10–20 % ✓).
+- M: rezervă **1,117** (1,10–1,20 ✓); proprie **1,035** (1,05–1,15 ✗, sub); amândouă **1,128** (1,15–1,25 ✗, sub). Ciorna se
+  oferă des, dar se primește puțin: 0,27–0,29 cuvinte pe ciornă oferită.
+- Viteza: la verificare cu cost 1,0 → 1,12–1,13 × (✓, în 10–25 %); la cost 1,2 deja pierdere (0,93 ×), la 1,5 → 0,74 × (✓).
+- Masca: 5 stări × 2 KiB = 10 KiB, **0,008 %** din calculul unui simbol (✓).
+- Limite: cuvinte întregi, nu simbolurile lui Kronos; textul omenesc ține locul modelului — răspunsurile lui Kronos (argmax) sunt
+  probabil mult mai previzibile, deci cifra de aici e mai degrabă o margine de jos; ciornă pe un singur drum, fără arbore.
