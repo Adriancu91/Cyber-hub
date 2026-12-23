@@ -4,6 +4,78 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-24 01:44 · `ca4b498` · picat:  kronos-gpu-antrenare-513-coada-pf kronos-gpu-antrenare-513-treapta-lansare kronos-gpu-antrenare-513-v9-nt-plin kronos-gpu-antrenare-513-bucati-fereastra kronos-gpu-antrenare-513-v9-plin kronos-gpu-antrenare-513-dw-lat kronos-gpu-antrenare-513-100k kronos-gpu gpu-viteza-1800 kronos-gpu-mm-tc128-v4 punte kronos-gpu-bariera kronos-gpu-strica kronos-gpu-argmax-top kronos-kgr  
+- `kronos-gpu-antrenare-513-coada-pf`:
+  - - MOTIV: timp depasit, oprit dupa 2773s; texte gasite 16 din 66; ultimul rand: '[  91.110] INFO  gpu: jurnal: valoare kt antrenare-mini urcarea arenei o data (us, placa) = 0x00000004'; liniste pe serial 2678s; QEMU a avut 77s de procesor; incarcarea 0.5 pe 16 nuclee
+  - - lipseste textul: 'kt antrenare-513 rezidual lipit in pas rapid (1/0) = 0x00000001'
+  - - lipseste textul: 'kt antrenare-513 gelu lipit in pas rapid (1/0) = 0x00000001'
+  - - lipseste textul: 'kt antrenare-513 gelu inainte lipit in pas rapid (1/0) = 0x00000001'
+- `kronos-gpu-antrenare-513-treapta-lansare`:
+  - - MOTIV: timp depasit, oprit dupa 2987s; texte gasite 80 din 81; ultimul rand: 'cyber> gpu pas-v8'; liniste pe serial 2632s; QEMU a avut 267s de procesor; incarcarea 0.5 pe 16 nuclee
+  - - lipseste textul: 'TEST READY'
+  - | [ 335.250] INFO  proces: firul 20 a iesit cu codul 0
+- `kronos-gpu-antrenare-513-v9-nt-plin`:
+  - - MOTIV: timp depasit, oprit dupa 3024s; texte gasite 90 din 91; ultimul rand: 'cyber> gpu pas-coada-pf'; liniste pe serial 2632s; QEMU a avut 268s de procesor; incarcarea 0.5 pe 16 nuclee
+  - - lipseste textul: 'TEST READY'
+- `kronos-gpu-antrenare-513-bucati-fereastra`:
+  - - MOTIV: timp depasit, oprit dupa 7750s; texte gasite 5 din 15; ultimul rand: 'cyber>'; liniste pe serial 6307s; QEMU a avut 19s de procesor; incarcarea 0.5 pe 16 nuclee
+  - - lipseste textul: 'SIMULARE pe modelul mic): faza pe bucati (P6-519 pasul 2; SIMULARE: ferestre.bin facut in memorie, samanta 1163): 2 pasi x 2 loturi x 2 ferestre de 260 simboluri (64 pozitii x K 4 + bucata tinta); refuzate: K 1, prea putini pasi'
+  - - lipseste textul: 'identice octet cu octet'
+  - - lipseste textul: 'SIMULARE pe modelul mic): pasul 2: pierderea'
+- `kronos-gpu-antrenare-513-v9-plin`:
+  - - MOTIV: timp depasit, oprit dupa 3037s; texte gasite 90 din 91; ultimul rand: 'cyber> gpu pas-dw-sim of'; liniste pe serial 2632s; QEMU a avut 268s de procesor; incarcarea 0.5 pe 16 nuclee
+  - - lipseste textul: 'TEST READY'
+- `kronos-gpu-antrenare-513-dw-lat`:
+  - - MOTIV: timp depasit, oprit dupa 2951s; texte gasite 34 din 88; ultimul rand: '[ 221.090] INFO  gpu: jurnal: valoare kt antrenare-513 urcarea arenei pe bucati (ms, placa) = 0x00000000'; liniste pe serial 2726s; QEMU a avut 243s de procesor; incarcarea 0.5 pe 16 nuclee
+  - - lipseste textul: 'antrenare mini pe placa (arena in VRAM): TRECE (antrenarea cu arena in VRAM = oracolul)'
+  - - lipseste textul: 'antrenare #513 pe placa (arena in VRAM; SIMULARE pe modelul mic) (SIMULARE): modelul vocabular 16384'
+  - - lipseste textul: 'inmultirile pe mm_tc (pasul mixt, S = 16384; --mixt-513 in locul lui mm_train_tile de la --mm-placi)'
+- `kronos-gpu-antrenare-513-100k`:
+  - - MOTIV: timp depasit, oprit dupa 2700s; texte gasite 18 din 73; ultimul rand: '[  59.600] INFO  gpu: jurnal: valoare kt antrenare-mini urcarea arenei o data (us, placa) = 0x00000004'; liniste pe serial 4s; QEMU a avut 37s de procesor; incarcarea 2.0 pe 16 nuclee
+  - - lipseste textul: 'kt antrenare-513 rezidual lipit in pas rapid (1/0) = 0x00000001'
+  - - lipseste textul: 'kt antrenare-513 gelu lipit in pas rapid (1/0) = 0x00000001'
+  - - lipseste textul: 'kt antrenare-513 gelu inainte lipit in pas rapid (1/0) = 0x00000001'
+- `kronos-gpu`:
+  - - MOTIV: timp depasit, oprit dupa 766s; texte gasite 11 din 59; ultimul rand: 'cyber> run kronos --gpu-sim --model /disk/kronos/mic_q8_0.kgr --n 5 Ana'; liniste pe serial 710s; QEMU a avut 8s de procesor; incarcarea 0.5 pe 16 nuclee
+  - - lipseste textul: 'Scrie DA (litere mari)'
+  - - lipseste textul: 'gpu: kronos --gpu: confirmat cu DA'
+  - - lipseste textul: 'kronos: --gpu (SIMULARE): lantul ferestrei porneste, apoi 5 simboluri pe placa'
+- `gpu-viteza-1800`:
+  - - MOTIV: timp depasit, oprit dupa 855s; texte gasite 9 din 13; ultimul rand: 'cyber> g'; liniste pe serial 742s; QEMU a avut 45s de procesor; incarcarea 0.5 pe 16 nuclee
+  - - lipseste textul: 'cyber> gpu lant --sim --viteza-1800'
+  - - lipseste textul: 'gpu lant: --viteza-1800 exista doar cu --sim --ciclu-viteza'
+  - - lipseste textul: 'cyber> test-gata'
+- `kronos-gpu-mm-tc128-v4`:
+  - - MOTIV: timp depasit, oprit dupa 742s; texte gasite 4 din 12; ultimul rand: '[  27.750] INFO  gpu: jurnal: bar0 w 0x001700: 0x00001094 <- 0x00000000 => 0x00000000'; liniste pe serial 710s; QEMU a avut 17s de procesor; incarcarea 0.5 pe 16 nuclee
+  - - lipseste textul: 'proba mm_tc128_v4 (SIMULARE): programul mm_tc128_v4 (47120 octeti, SHA-256 8bd6361b65a29758..., 168 registre, blocuri de 256, 24 KiB partajati)'
+  - - lipseste textul: 'proba mm_tc_v4: TRECE: 4 / 4 seturi cu aceiasi biti ca mm_tc, 1 sarite (nealiniate)'
+  - - lipseste textul: 'mm_tc128_v4 set 70x130x33-tb-bias (SIMULARE): nealiniat'
+- `punte`:
+  - - MOTIV: timp depasit, oprit dupa 521s; texte gasite 11 din 28; ultimul rand: '[ 113.040] INFO  punte: actualizeaza · os-999 · REFUZAT: refuzat: lipseste /usb/hub/coada-reporneste (o repornire ar duce in Windows cat BIOS-ul nu porneste int'; liniste pe serial 380s; QEMU a avut 11s de procesor; incarcarea 0.8 pe 16 nuclee
+  - - lipseste textul: 'REFUZAT: refuzat: lipseste cheia lui Adrian'
+  - - lipseste textul: 'auto: lista pornita prin punte'
+  - - lipseste textul: 'auto: dupa lista: OS-ul ramane pornit (ramai)'
+- `kronos-gpu-bariera`:
+  - - MOTIV: timp depasit, oprit dupa 407s; texte gasite 2 din 14; ultimul rand: 'cyber> run kronos'; liniste pe serial 378s; QEMU a avut 10s de procesor; incarcarea 0.8 pe 16 nuclee
+  - - lipseste textul: 'Scrie DA (litere mari)'
+  - - lipseste textul: 'gpu: kronos --gpu: confirmat cu DA'
+  - - lipseste textul: 'proba barierei (SIMULARE): programul grid_barrier (1968 octeti, SHA-256 535f353705579f16..., 19 registre, blocuri de 32), 48 SM-uri active (24 TPC x 2 SM; maximele de proiect 6 GPC x 4 TPC x 2 SM), R = 1 apoi 1001'
+- `kronos-gpu-strica`:
+  - - MOTIV: timp depasit, oprit dupa 387s; texte gasite 1 din 16; ultimul rand: 'cyber> run kronos --gp'; liniste pe serial 378s; QEMU a avut 6s de procesor; incarcarea 0.8 pe 16 nuclee
+  - - lipseste textul: 'Scrie DA (litere mari)'
+  - - lipseste textul: 'gpu: kronos --gpu: confirmat cu DA'
+  - - lipseste textul: 'kronos: --gpu (SIMULARE): lantul ferestrei porneste, apoi 5 simboluri pe placa'
+- `kronos-gpu-argmax-top`:
+  - - MOTIV: timp depasit, oprit dupa 400s; texte gasite 6 din 16; ultimul rand: '[  17.380] INFO  gpu: jurnal: bar0 w 0xb830b0: 0x00000000 <- 0x80000001 => 0x00000000'; liniste pe serial 0s; QEMU a avut 15s de procesor; incarcarea 6.4 pe 16 nuclee
+  - - lipseste textul: 'kronos --gpu (lista lipita, LayerNorm nou):'
+  - - lipseste textul: 'kt argmax fara copie: simbolul placii = procesorului: 9/9'
+  - - lipseste textul: 'kt median citirea rezultatului (us):'
+- `kronos-kgr`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 27s, asteptat succes (33); texte gasite 1 din 118; panica: '[  12.420] ERR   PANIC: temporizator: [130, 134, 165] intreruperi intr-o secunda la 3 masuratori (asteptat 100)'; liniste pe serial 0s; QEMU a avut 16s de procesor; incarcarea 16.1 pe 16 nuclee
+  - - lipseste textul: 'test: consola: un bloc de randuri = aceeasi imagine ca rand cu rand'
+  - - lipseste textul: 'kronos: SHA-256 638e12c898247e0bbbac8d3b8244235694065f24ef54a3c180020c804cf014df = suma asteptata'
+  - - lipseste textul: 'kronos: /disk/kronos/mini-f32.kgr (f32, 0 MiB, citit in'
+
 ## 2026-12-23 20:54 · `6a08c8b` · **NU E ROȘU:** trecerea a fost oprită de mână de Laborator TUF la 20:54 (M-15: proba pe 8 locuri fără turbo, pe `main`-ul nou). Nu a picat niciun scenariu; nu e nimic de reparat. 
 - `kronos-gpu-antrenare-513-buget`:
 
