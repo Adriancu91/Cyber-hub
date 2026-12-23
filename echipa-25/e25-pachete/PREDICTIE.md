@@ -177,3 +177,24 @@ cheilor în `aruncate_cod` (ordinea primei apariții, după ce `citite` e scos) 
   am rulat din nou unealta Python și testul: acum ambele stricări (doar ASCII; `is_alphanumeric` din Rust) pică testul.
   Pragul n-a fost schimbat. Celelalte stricări (fără „İ”/„ı” în căutarea `GENERAT`; margini nestricte la raport) au
   picat de la început.
+
+## Veriga 6 (antrenarea tokenizerului): contează ordinea din `set`? (scrisă ÎNAINTE de măsurare, 20:2x)
+Ce rulez: `antreneaza_din_frecvente` din `module/tokenizer_bpe.py` (neschimbată, importată) și o **copie** a ei, în
+dosarul de lucru, în care singura schimbare e `for i in sorted(unde.pop(pereche, set()))` (ordinea crescătoare în locul
+ordinii lui `set`), pe 200 de tabele mici de frecvențe la întâmplare (bucăți din litere puține, ca să apară multe
+perechi), (a) cu numere reale ca în `numara_amestecul` (`n × greutate`, greutăți ca `parte / octeti × 1e9`), (b) cu
+numere întregi. Compar listele de lipiri.
+
+Ce cred că iese: (b) întregi: **0 / 200** diferențe (sumele de întregi nu depind de ordine). (a) reale: **câteva**
+tabele din 200 (cred 1–20) cu lipiri diferite, pentru că rotunjirea sumelor depinde de ordine și o egalitate exactă
+sau o comparație strânsă se poate răsturna. Dacă (a) iese 0 / 200, nu dovedește că ordinea nu contează, doar că n-am
+prins-o; atunci portez cu ordinea lui `set` refăcută oricum.
+
+## Rezultatul măsurării pentru veriga 6 (scris după, 20:3x)
+- Reale: **14 / 200** tabele au alte lipiri doar pentru că `unde.pop(pereche)` e parcurs în altă ordine; întregi: **0 / 200**.
+  Ca în predicție (intervalul meu era 1–20).
+- Concluzie: antrenarea tokenizerului (`antreneaza_din_frecvente` cu frecvențele reale din `numara_amestecul`) **depinde de
+  ordinea internă a `set`-urilor din CPython** (nu e promisă de limbaj și se poate schimba între versiuni). Nu o portez
+  orbește: ar însemna să copiez un comportament intern, nu o regulă. Ce ar trebui schimbat la Kronos ca un tokenizer nou
+  să se poată reface fără Python: parcurgerea în ordine fixă (`sorted(...)`) **sau** frecvențe întregi (ex. rotunjite)
+  — LANT-DATE.md, Î14. Tokenizerul W2 de azi e oricum un fișier fix (SHA-256 `2fcb9937…`): lanțul nu are nevoie să-l refacă.
