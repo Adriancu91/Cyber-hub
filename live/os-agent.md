@@ -1,41 +1,45 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-22 02:53 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-23 05:35 (ceasul OS-ului) · tura 1 · ABATERE
 
-## Rezumatul lui Claude (2026-12-22 02:53, acum)
-**Acum ruleaza:** lista automata, cu antrenarea „kronos” pe modelul ultimul-513 (raport: /usb/auto/raport-20261222-0111.txt). Nu exista alte lucrari active.
-**Cifre:** calculatorul e pornit de circa 7 ore si jumatate. Memoria e ocupata cam 7 GiB si libera circa 120 GiB. Pasii, viteza, pierderile si temperatura nu apar in datele primite.
-**Retea:** conectata la 100 Mb/s, cu 27.912 pachete trimise si 51.497 primite. Adresa a fost reinnoita normal (DHCP).
-**Abatere:** firul 221 s-a oprit cu codul -9, adica a fost oprit fortat, chiar la final. Toate celelalte fire s-au incheiat normal (cod 0).
-**Altele:** „gh-ia” cere cheia GitHub cam la fiecare 2 minute, constant, fara erori. La final, agentul a cerut cheia GitHub si cheia Claude.
+## Rezumatul lui Claude (2026-12-23 05:35, acum)
+**Acum:** testul pe placa tocmai a pornit (la 118 s de la pornire), pasul 3 din 6 al listei automate. Inca nu sunt cifre de pasi, viteza sau pierderi, iar temperatura nu apare in datele primite.
+**Memorie:** libera aproape toata (~130.500 MiB), folosita doar ~209 MiB.
+**Retea si legaturi:** internet bun (100 Mb/s). Telecomanda si puntea sunt legate.
+**Atentie:** verificarea de sanatate are 1 avertisment. Nu sunt caderi de la pornire, dar exista rapoarte vechi de la kronos (15.12.2026).
+**Nepotrivire:** jurnalul a scris la 6,6 s ca lista automata s-a terminat, dar acum lista apare tot in lucru, cu testul nou pornit. Ultimul rand despre test e taiat.
 
 ## Abateri noi
-- niciuna
+- `[   8.920] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)`
 
-## Cifrele brute (la fiecare 0 min, fara Claude)
+## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 26960.72 s
+pornit de 118.50 s
 $ mem
-memorie: libera 123570 MiB, folosita 7349368 KiB (heap 44473 / 7113364 KiB)
+memorie: libera 130538 MiB, folosita 213732 KiB (heap 43754 / 186420 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 27912, primite 51497
+  pachete trimise 383, primite 384
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000009, RDT 00000008, TDH 00000008, TDT 00000008 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000000, RDT 0000001f, TDH 0000001f, TDT 0000001f (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261222-0111.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
+in lucru (/usb/auto/raport-20261223-0534-2.txt); ultimul rand pornit: [3/6] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[26878.900] INFO  proces: firul 273 a iesit cu codul 0
-[26958.460] INFO  proces: firul 222 a iesit cu codul 0
-[26958.900] INFO  proces: firul 221 a iesit cu codul -9
-[26959.130] INFO  drepturi: agent a cerut /usb/github.token
-[26960.270] INFO  drepturi: agent a cerut /usb/claude.cheie
+[   8.920] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)
+```
+
+## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
+```
+2026-12-22 11:36:04 · pornita de la consola (cheia din /usb/punte.cheie)
+2026-12-22 12:07:18 · stare · - · gata
+2026-12-23 05:34:07 · pornita singura la pornire (cheia din /usb/punte.cheie)
+2026-12-23 05:34:10 · legatura 1: legata dupa 2 s fara releu
 ```
