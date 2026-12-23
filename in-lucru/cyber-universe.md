@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 07:10 · următorul pas: C-209 proba email proba pe workstation (contul lui Adrian pe stick); probele C-206 p. 1–6 așteaptă centrul; P6-570 așteaptă proba centrului
+ocupat · început 2026-12-23 08:40 · sarcina: P6-586 (C-199) a patruzeci și doua predare Navigator (`cyber_pagina`, hub `e665c9ccb`) · estimat gata: 09:30
