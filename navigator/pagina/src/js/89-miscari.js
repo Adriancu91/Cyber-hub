@@ -46,7 +46,7 @@ function recOf(el, pseudo) {
 }
 const commas = (t) => { const out = []; let d = 0, from = 0; for (let i = 0; i <= t.length; i++) { const c = t[i]; if (c === '(') d++; else if (c === ')') d--; else if (i === t.length || (c === ',' && d === 0)) { out.push(asciiTrim(t.slice(from, i))); from = i + 1; } } return out; };
 /** The first value of a property: what the page engine does not say. */
-const firstOf = (p) => K.FIRST[p] ?? INITIAL.get(p) ?? (/^(?:margin|padding|min-|scroll-)/.test(p) ? '0px' : /^(?:top|right|bottom|left|width|height)$/.test(p) ? 'auto' : /^max-|shadow$/.test(p) ? 'none' : '');
+const firstOf = (p) => K.FIRST[p] ?? INITIAL.get(p) ?? START_VALUES.get(p) ?? (/^(?:margin|padding|min-|scroll-)/.test(p) ? '0px' : /^(?:top|right|bottom|left|width|height)$/.test(p) ? 'auto' : /^max-|shadow$/.test(p) ? 'none' : '');
 const NOW = 0, BEFORE = 1, STARTING = 2, SAID = 3;
 const ask = (r, p, when = NOW) => hMotionStyle(r.el.id, r.pseudo, p, when) ?? firstOf(p);
 const valued = (r, p, when = NOW) => { const v = ask(r, p, when); return p.startsWith('--') ? asciiTrim(computedOwn(r.el, p, v) ?? '') : K.computedOf(r.el, p, v, () => v); };

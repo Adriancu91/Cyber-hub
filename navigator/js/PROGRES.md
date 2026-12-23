@@ -4,8 +4,8 @@ Măsura: `navigator/CLAUDE.md` §5 — test262 `e4a5a93b`, `test/language` + `te
 Comanda: `cargo run --release --example test262 -- <copia test262>` (din `navigator/js/`).
 
 ## Ultima măsurătoare
-2026-12-23 · **48 954 / 48 974 = 100,0 %** · language 23 959 / 23 979 (99,9 %) · built-ins 23 909 / 23 909 (100,0 %) · annexB 1 086 / 1 086 (100,0 %)
-(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou întreagă în sesiunea 50, cu motorul neschimbat; 308 s)
+2026-12-24 · **48 954 / 48 974 = 100,0 %** · language 23 959 / 23 979 (99,9 %) · built-ins 23 909 / 23 909 (100,0 %) · annexB 1 086 / 1 086 (100,0 %)
+(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou întreagă în sesiunea 51, cu motorul neschimbat; 587 s, cu mașina ocupată de testele proprii)
 (ce lipsește, 20 de teste: toate cer decoratorii `@nume`, o propunere care nu e în standard)
 Separat, nenumărat: `test/intl402/Temporal` 204 / 2 066 — cele picate cer `Intl` sau alte calendare; dintre cele care țin doar de fusuri pică unul, unde baza IANA 2026f spune altceva decât testul (`CST6CDT`).
 
@@ -142,3 +142,4 @@ Testul vechi de viteză (`--example viteza`, fixat la J4): 1 342 → ≈ 600–8
 | 2026-12-23 | N3b: B6, părțile 168–170 (mișcarea pe proprietăți: `cubic-bezier()` cu toate cifrele, scurtăturile din părțile animate, lățimile liniilor, colțurile, `border-spacing`); motorul neschimbat — sesiunea 48 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-23 | N3b: B6, părțile 171–172 (`translate` / `scale` / `rotate` în mișcare, `transform` în spațiu desfăcut în părți, `transform` citit ca matrice); motorul neschimbat — sesiunea 49 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-23 | N3b: B6, părțile 173–177 (`border-image-*` / `mask-border-*` în mișcare, `transform-origin` / `perspective-origin` în pixeli, CSS Gaps `*-rule-inset-*`, arborele de probă mai repede, `background-position-x` / `-y`); motorul neschimbat — sesiunea 50 | 48 954 / 48 974 | 100,0 % |
+| 2026-12-24 | N3b: B6, părțile 178–179 (liniile dintre coloane și rânduri ca liste, cu `repeat()`, mișcate și adunate; toate scurtăturile din CSS Gaps); motorul neschimbat — sesiunea 51 | 48 954 / 48 974 | 100,0 % |
