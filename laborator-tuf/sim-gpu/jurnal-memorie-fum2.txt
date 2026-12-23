@@ -1,0 +1,4 @@
+2026-12-23 17:45:47 pornit: /home/adrian/laborator-sim/memorie/proba-fum.sh (pid 352191; limite 70 W, 78 C, procesor 85 C, 4 fire)
+2026-12-23 17:45:52 PAUZA: bancul pe 6 locuri
+2026-12-23 17:45:52 pauza: placa 65 C, 70 W (medie 70 W), procesorul 71 C, bancul da, 6 locuri, 1 la coada, pauze 1
+2026-12-23 17:46:48 OPRIT la limita de 1 minute
