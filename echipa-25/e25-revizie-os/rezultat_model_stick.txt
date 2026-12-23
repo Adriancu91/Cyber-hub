@@ -1,0 +1,17 @@
+Masuratoarea 1 (model-pe-stick, 1 MiB, inainte de P6-592): scrieri date 96000, scrieri mici 2250, citiri 128183
+Masuratoarea 2 (copiaza, 64 KiB, cand-801d, 344 MB):         scrieri date 84096, scrieri mici 31536, citiri 339261
+  potrivire cu  778 s: t_w = 4.47 ms pe scriere, t_r = 2.64 ms pe citire
+  potrivire cu  938 s: t_w = 7.41 ms pe scriere, t_r = 1.64 ms pe citire
+  potrivire cu 1102 s: t_w = 10.41 ms pe scriere, t_r = 0.62 ms pe citire
+Ales: t_r = 0.80 ms (masurat), t_w = 9.87 ms (din masuratoarea 2); verificare: model-pe-stick ar lua 1073 s (masurat 778-1102 s)
+
+Copia de 392 MB pe stick (scriere + recitire; fara SHA-256-ul sursei de pe /disk):
+  A  cand-801d: copiaza in bucati de 64 KiB, lantul parcurs  scrieri  95792 + 35922 mici, citiri 612319 -> ~1790 s (~29.8 min, 0.22 MB/s, x1.0)
+  B  doar P6-591: bucati de 1 MiB, lantul parcurs            scrieri  96000 +  2250 mici, citiri 128183 -> ~1073 s (~17.9 min, 0.37 MB/s, x1.7)
+  C  main acum (P6-591 + P6-592)                             scrieri  96000 +  2250 mici, citiri 110886 -> ~1059 s (~17.6 min, 0.37 MB/s, x1.7)
+  D  C + metadate o data pe bucata + lookup tinut minte      scrieri  96000 +   750 mici, citiri  97386 -> ~1033 s (~17.2 min, 0.38 MB/s, x1.7)
+  E  D + citiri de 64 KiB (`usb citire mare`)                scrieri  96000 +   750 mici, citiri   7581 -> ~ 961 s (~16.0 min, 0.41 MB/s, x1.9)
+  F  E + scrieri de 64 KiB, daca timpul unei scrieri e mai ales pe comanda (64 KiB ~ 1,5 x t_w) -> ~ 102 s (~ 1.7 min, 3.83 MB/s, x17.5)
+  F  E + scrieri de 64 KiB, daca timpul e mai ales pe octet (64 KiB ~ 16 x t_w, fara castig) -> ~ 961 s (~16.0 min, 0.41 MB/s, x1.9)
+
+La A, unde se duce timpul: scrieri de date 53 %, scrieri mici (FAT/FSInfo/intrare) 20 %, parcurgerea lantului 12 %, celelalte citiri 15 %
