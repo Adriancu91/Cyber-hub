@@ -8,14 +8,14 @@
 #
 #   ci-tuf.sh              forever (service ci/cyber-ci-tuf.service)
 #   ci-tuf.sh --o-data     one pass, then exit
-# Work folder: ~/laborator-ci. No secrets; pushes use gh's login.                        
+# Work folder: ~/laborator-ci. No secrets; pushes use gh's login.
 #--
 set -uo pipefail
 export LC_ALL=C.UTF-8
 HUB="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 CI="$HOME/laborator-ci"
 URL="https://github.com/Adriancu91/cyber-universe.git"
-SLOTS="${CI_LOCURI:-6}"
+SLOTS=$(cat "$CI/locuri" 2>/dev/null || echo 6)
 mkdir -p "$CI"
 touch "$CI/testate.txt"
 log() { echo "[ci-tuf $(date '+%m-%d %H:%M')] $*" | tee -a "$CI/ci-tuf.log"; }

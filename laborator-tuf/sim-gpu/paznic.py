@@ -6,7 +6,10 @@ Runs one simulation as its child and keeps it inside Adrian's limits (23 Dec 17:
   (SIGSTOP to its whole process group) and resumed below 70 C, after at least 20 s, with the last 20 s under 70 W;
 - processor: the child gets at most 4 cores (taskset 0-3, 4 threads); at 85 C package temperature it is paused;
 - charger: if the laptop leaves the mains the child is stopped at once, an alarm line is written, exit code 3;
-- the TUF test bench comes first: while QEMU runs and the card is at 70 C or more, the child stays paused;
+- the TUF test bench comes first (centre's answer, 23 Dec 17:30): with the bench idle the limits above; while it runs,
+  the simulation may run only with the bench on 4 slots (the guard writes ~/laborator-ci/locuri = 4, read by ci-tuf.sh
+  at the start of each pass) and at most one commit waiting for it, with the processor up to 92 C and the card up to
+  60 W; more than one commit waiting -> the bench goes back to 6 slots and the simulation waits;
 - a log line every minute (temperatures, watts, state) in laborator-tuf/sim-gpu/jurnal-<name>.txt.
 
   paznic.py <name> [--minute N] -- <command...>       N = stop the child after N minutes (the 20 min / 1 h steps)
@@ -22,6 +25,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 GPU_W, GPU_HOT, GPU_RESUME, CPU_HOT = 70.0, 78.0, 70.0, 85.0
+BENCH_W, BENCH_CPU_HOT, BENCH_SLOTS = 60.0, 92.0, 4
+CI = Path.home() / "laborator-ci"
+SLOTS_FILE = CI / "locuri"
 TICK, AVG_S, MIN_PAUSE = 5, 60, 20
 
 
@@ -61,6 +67,45 @@ def bench_busy():
     return subprocess.run(["pgrep", "-f", "qemu-system-x86_64"], capture_output=True).returncode == 0
 
 
+def bench_slots():
+    """The slots of the bench's running pass (its last "<n> locuri" line), or None."""
+    try:
+        lines = (CI / "ci-tuf.out").read_text(errors="replace").splitlines()[-200:]
+    except OSError:
+        return None
+    for line in reversed(lines):
+        words = line.split()
+        if len(words) >= 2 and words[-1] == "locuri" and words[-2].isdigit():
+            return int(words[-2])
+    return None
+
+
+def bench_waiting():
+    """How many commits wait for the bench: tips of main / wip/* in its clone, not tested, not merged, not older than 2
+    days (what ci/alege-ramura.sh would still pick). Read-only on the bench's clone."""
+    git = ["git", "-C", str(CI / "unelte")]
+    try:
+        refs = subprocess.run(git + ["for-each-ref", "--format=%(objectname) %(committerdate:unix) %(refname)",
+                                     "refs/remotes/origin/main", "refs/remotes/origin/wip/"],
+                              capture_output=True, text=True, timeout=30).stdout.split("\n")
+        tested = (CI / "testate.txt").read_text()
+    except (OSError, subprocess.TimeoutExpired):
+        return 0
+    old = time.time() - 2 * 86400
+    n = 0
+    for r in refs:
+        w = r.split()
+        if len(w) != 3 or w[0] in tested:
+            continue
+        if w[2].endswith("/main"):
+            n += 1
+            continue
+        merged = subprocess.run(git + ["merge-base", "--is-ancestor", w[0], "refs/remotes/origin/main"]).returncode == 0
+        if not merged and int(w[1]) >= old:
+            n += 1
+    return n
+
+
 def main(argv):
     if "--" not in argv or not argv or argv[0].startswith("-"):
         print(__doc__, file=sys.stderr)
@@ -79,6 +124,14 @@ def main(argv):
     if not on_mains():
         say("NU PORNESC: laptopul e pe baterie")
         return 3
+    SLOTS_FILE.write_text(f"{BENCH_SLOTS}\n")
+    try:
+        return guard(name, cmd, limit, say)
+    finally:
+        SLOTS_FILE.unlink(missing_ok=True)  # the bench goes back to 6 slots at its next pass
+
+
+def guard(name, cmd, limit, say):
     env = dict(os.environ, OMP_NUM_THREADS="4", MKL_NUM_THREADS="4")
     child = subprocess.Popen(["taskset", "-c", "0-3", *cmd], env=env, start_new_session=True)
     say(f"pornit: {' '.join(cmd)} (pid {child.pid}; limite {GPU_W:g} W, {GPU_HOT:g} C, procesor {CPU_HOT:g} C, 4 fire)")
@@ -86,6 +139,8 @@ def main(argv):
     watts = []  # (time, W) of the last minute
     paused_at, why = None, ""
     next_log = start
+    waiting, next_queue = 0, start
+    pauses = 0
     code = None
     while code is None:
         time.sleep(TICK)
@@ -103,22 +158,35 @@ def main(argv):
             say("ALARMA: laptopul e pe baterie; simularea oprita")
             child.wait()
             return 3
+        busy = bench_busy()
+        if now >= next_queue:
+            waiting, next_queue = bench_waiting(), now + 300
+            if waiting > 1 and SLOTS_FILE.exists():
+                SLOTS_FILE.unlink()
+                say(f"bancul are {waiting} commituri la coada: inapoi la 6 locuri, simularea asteapta")
+            elif waiting <= 1 and not SLOTS_FILE.exists():
+                SLOTS_FILE.write_text(f"{BENCH_SLOTS}\n")
+        slots = bench_slots() if busy else None
+        w_max, cpu_hot = (BENCH_W, BENCH_CPU_HOT) if busy else (GPU_W, CPU_HOT)
         reasons = []
         if t is not None and t >= GPU_HOT:
             reasons.append(f"placa {t:.0f} C")
-        if len(watts) >= AVG_S // TICK - 1 and avg > GPU_W:
-            reasons.append(f"placa {avg:.0f} W in medie")
-        if c is not None and c >= CPU_HOT:
-            reasons.append(f"procesorul {c:.0f} C")
-        if bench_busy() and t is not None and t >= GPU_RESUME:
-            reasons.append("bancul ruleaza")
+        if len(watts) >= AVG_S // TICK - 1 and avg > w_max:
+            reasons.append(f"placa {avg:.0f} W in medie (limita {w_max:g})")
+        if c is not None and c >= cpu_hot:
+            reasons.append(f"procesorul {c:.0f} C (limita {cpu_hot:g})")
+        if busy and slots is not None and slots > BENCH_SLOTS:
+            reasons.append(f"bancul pe {slots} locuri")
+        if busy and waiting > 1:
+            reasons.append(f"{waiting} commituri asteapta bancul")
         if paused_at is None and reasons:
             os.killpg(child.pid, signal.SIGSTOP)
             paused_at, why = now, ", ".join(reasons)
+            pauses += 1
             say(f"PAUZA: {why}")
         elif paused_at is not None and now - paused_at >= MIN_PAUSE:
-            cool = (t is None or t < GPU_RESUME) and (c is None or c < CPU_HOT - 5)
-            calm = all(v <= GPU_W for v in recent) and not (bench_busy() and t is not None and t >= GPU_RESUME)
+            cool = (t is None or t < GPU_RESUME) and (c is None or c < cpu_hot - 5)
+            calm = all(v <= w_max for v in recent) and not (busy and ((slots or 0) > BENCH_SLOTS or waiting > 1))
             if cool and calm:
                 os.killpg(child.pid, signal.SIGCONT)
                 say(f"RELUAT dupa {now - paused_at:.0f} s ({why})")
@@ -126,8 +194,9 @@ def main(argv):
         if now >= next_log:
             state = "pauza" if paused_at is not None else "merge"
             fmt = lambda v, u: "?" if v is None else f"{v:.0f} {u}"
+            bench = f"da, {slots} locuri, {waiting} la coada" if busy else "nu"
             say(f"{state}: placa {fmt(t, 'C')}, {fmt(w, 'W')} (medie {avg:.0f} W), procesorul {fmt(c, 'C')}, "
-                f"bancul {'da' if bench_busy() else 'nu'}")
+                f"bancul {bench}, pauze {pauses}")
             next_log = now + 60
         if limit is not None and now - start >= limit:
             os.killpg(child.pid, signal.SIGCONT)
@@ -136,7 +205,7 @@ def main(argv):
             child.wait()
             return 4
         code = child.poll()
-    say(f"gata: cod {code}, {(time.time() - start) / 60:.1f} minute")
+    say(f"gata: cod {code}, {(time.time() - start) / 60:.1f} minute, pauze {pauses}")
     return code
 
 
