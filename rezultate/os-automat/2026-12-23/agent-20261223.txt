@@ -98,3 +98,28 @@ Memoria calculatorului: 5,2 GiB folosita, circa 122 GiB libera. Pornit de aproxi
 Reteaua e conectata (100 Mb/s). Nu exista alte lucrari in asteptare.
 Nu apar erori sau avertismente, doar mesaje obisnuite de functionare.
 
+2026-12-23 07:21 tura 51
+**Ce ruleaza:** lista automata e la testul 3 din 6 (test pe placa video, 170.000 de pasi planificati). Calculatorul e pornit de aproximativ 1 ora si 48 de minute. Nu exista alte lucrari in asteptare.
+
+**Placa video:** 64,5 °C, lucreaza la capacitate maxima (incarcare 99%, memoria placii 63%), la 253 W din limita de 290 W. Nu e incetinita de caldura.
+
+**Memoria calculatorului:** folosit aproximativ 5,2 GiB, liber aproximativ 122 GiB. Reteaua merge normal (100 Mb/s).
+
+**Abateri:** nu apar erori sau avertismente. Jurnalul nu arata inca pasul la care a ajuns testul, viteza sau pierderile.
+
+2026-12-23 07:32 tura 56
+**Ce rulează:** testul automat 3 din 6 (`test-placa`, 170.000 de pași). Calculatorul e pornit de aproximativ 1 oră și 58 de minute.
+**Progres:** jurnalul nou nu arată încă pași, viteză sau pierderi. Apar doar scrieri obișnuite către placa video, deci nu se vede cât a avansat testul.
+**Placa video:** 65 °C, încărcare 99%, memoria plăcii 62%. Consumă aproximativ 260 W din limita de 290 W. Ceasurile sunt 1950 MHz (nucleu) și 9501 MHz (memorie), iar placa merge la putere maximă și nu încetinește din cauza căldurii.
+**Memoria calculatorului:** aproximativ 5,2 GiB folosiți și 122 GiB liberi. Rețeaua e conectată la 100 Mb/s.
+**Abateri:** nicio eroare și niciun avertisment. Notele „scriere fără recitire” sunt doar informative.
+
+2026-12-23 07:42 tura 61
+**Ce ruleaza:** lista automata e la testul 3 din 6 (test pe placa video, 170.000 de pasi). Jurnalul nu arata inca pasul curent, viteza sau pierderile.
+
+**Placa video:** 65 °C, fara incetinire, la performanta maxima. Nucleul e la 1950 MHz si incarcat 99%, memoria la 9501 MHz si incarcata 63%. Consuma 260 W din limita de 290 W.
+
+**Calculatorul:** pornit de aproximativ 2 ore si 9 minute. Foloseste 5,2 GiB de memorie si mai are libere circa 122 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente, doar note obisnuite de functionare. Nu e nicio lucrare in coada.
+
