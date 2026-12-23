@@ -4,6 +4,16 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-23 08:33 · `5a945d7` · picat:  raport-lung auto-urgenta  
+- `raport-lung`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 14s, asteptat succes (33); texte gasite 8 din 10; panica: '[  11.250] ERR   PANIC: test: raport-lung: consola nu ajunge la celelalte fire (11 randuri de asteptat)'; liniste pe serial 0s; QEMU a avut 14s de procesor; incarcarea 9.7 pe 16 nuclee
+  - - lipseste textul: 'test: raport-lung: consola ajunge la toate firele'
+  - - lipseste textul: 'TEST READY'
+  - | [  11.250] ERR   PANIC: test: raport-lung: consola nu ajunge la celelalte fire (11 randuri de asteptat)
+- `auto-urgenta`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 9s; texte gasite 8 din 9; ultimul rand: '[   7.590] INFO  reboot: incerc ACPI RESET_REG (io 0xcf9 <- 0x0f)'; liniste pe serial 0s; QEMU a avut 5s de procesor; incarcarea 11.4 pe 16 nuclee
+  - - lipseste textul: 'oprire de urgenta (limita automata): gata (oprire sigura dupa'
+
 ## 2026-12-23 05:37 · `7058a3e` · picat:  auto-urgenta  
 - `auto-urgenta`:
   - - MOTIV: QEMU a iesit cum trebuia dupa 9s; texte gasite 8 din 9; ultimul rand: '[   7.390] INFO  reboot: incerc ACPI RESET_REG (io 0xcf9 <- 0x0f)'; liniste pe serial 0s; QEMU a avut 4s de procesor; incarcarea 9.4 pe 16 nuclee
