@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 12:10 · sarcina: C-210 nota 10:40 — drumul de mărire pe placă (16 × 768 din modelul antrenat): forma, memoria, proba scurtă cu predicția și regula, SIMULARE · estimat gata: 13:40
+liber · terminat 2026-12-23 12:27 (sesiunea 483) · următorul pas: CI pe `1599999`, `c48bad0`, `6fd4dce`; drumul de mărire: verdictul DP după legarea în OS și proba centrului; C-210 M-1: verdictul după proba scurtă a OS-ului; G-1: verdictul după notele lui Kronos (S221)
