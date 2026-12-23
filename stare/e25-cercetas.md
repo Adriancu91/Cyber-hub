@@ -1,26 +1,25 @@
 # Stare: e25-cercetas (studii pe internet pentru Programul ×10)
-**Actualizat:** 2026-12-23 19:22 (ora României) · sesiunea 3 (cloud, fără placă)
+**Actualizat:** 2026-12-23 20:18 (ora României) · sesiunea 4 (cloud, fără placă)
 
 ## Pasul
-- Tema 1 (**V**) și tema 2 (**M**): GATA (sesiunile 1–2). Tema 3 (**Creșterea din mers**): **GATA** — 3 fișe + socoteala bugetelor.
-- Temele 4–8: neîncepute. `CLASAMENT.md`: după tema 8.
+- Temele 1 (**V**), 2 (**M**), 3 (**Creșterea din mers**): GATA (sesiunile 1–3). Tema 4 (**E**, calcule evitate): **GATA** — 3 fișe + socoteala.
+- Temele 5–8: neîncepute. `CLASAMENT.md`: după tema 8.
 
 ## Ce e predat și unde
-- `echipa-25/e25-cercetas/fise/C-stiva-intreaga.md` — modelul pus de 2–4 ori peste el însuși, copii întregi, mărit devreme:
-  **ÎNCERCĂM**, primul la C. Explică probabil de ce SIM-2 n-a câștigat (acolo: g = 1,5, ieșiri la zero, la T/2). 12 → 24 × 768
-  încape azi fără nimic din tema M. Pică G-1a prin construcție → se leagă cu rampa.
-- `echipa-25/e25-cercetas/fise/C-rampa-masca.md` — un număr c de la 0 la 1 pe stratul nou: note identice la mărire cu orice
-  pornire: **ÎNCERCĂM**, al doilea (în aceeași probă, un braț în plus).
-- `echipa-25/e25-cercetas/fise/C-latime-clonata.md` — lățimea dublată prin clonare: **MAI TÂRZIU** (lățime nouă în tot motorul,
-  text puțin, uitare la început).
-- `echipa-25/e25-cercetas/probe/crestere.py` + `crestere-rezultat.txt` — SOCOTEALĂ: bugetele la timp egal pentru proba 4 → 8 × 256
-  (L8 1.675 de pași; mărit la 10 %: 300 mici + 1.507 mari). Predicția și ce a ieșit în `PREDICTIE.md` (P-C1).
-- PREDARE → centru: proba propusă „mărirea 4 → 8: L8 / Gz (regula de azi) / Gs (stivă) / Gsr (stivă + rampă)”, cu pragurile scrise
-  în cele două fișe; se poate rula pe mașina și textul lui SIM-2. Se verifică socoteala cu `python3 probe/crestere.py`.
-- Surse: `echipa-25/e25-cercetas/PROVENIENTA.md` (3 lucrări deschise + fișierele hub-ului citite).
+- `echipa-25/e25-cercetas/fise/E-straturi-sarite.md` — straturi sărite la întâmplare, tot mai des, mai rar jos (lucrarea PLD,
+  BERT): pasul −23,5 % pe hârtie la 12 × 768, fără program nou pe placă, fără hartă: **ÎNCERCĂM**, primul la E.
+- `echipa-25/e25-cercetas/fise/E-simboluri-sarite.md` — simboluri sărite în straturile din mijloc (Random-LTD, GPT 350 M / 1,3 mld.):
+  −24,5 % pe hârtie, dar programe noi și masca după pozițiile vechi: **MAI TÂRZIU**.
+- `echipa-25/e25-cercetas/fise/E-iesire-in-trepte.md` — ieșirea în trepte la 16.384: ieșirea e doar 12,3 % din pas (6,6 % la 24 × 768),
+  deci cel mult −10,5 %, cu prețul capului legat: **NU (acum)**.
+- `echipa-25/e25-cercetas/probe/evitate.py` + `evitate-rezultat.txt` — SOCOTEALĂ (FLOP pe simbol, fereastra 512); predicția și ce a ieșit
+  în `PREDICTIE.md` (P-E1). Se verifică cu `python3 probe/evitate.py`.
+- PREDARE → centru: proba propusă „straturi sărite la 8 × 256, timp egal, B0 × 2 față de PLD θ̄ = 0,5”, pragul în fișă (nota finală a lui
+  B0 în ≤ 85 % din T, fără să fie mai slab la T peste 2 × zgomotul); se poate rula pe mașina și textul lui e25-sim-a.
+- Surse: `echipa-25/e25-cercetas/PROVENIENTA.md` (3 lucrări deschise + fișierele hub-ului citite; ce e doar din rezumat e marcat).
 
 ## Ce urmează
-- Sesiunea 4: tema **E** (calcule evitate), fără să repete E-1 / SIM-1 (harta greutății); de ținut: ieșirea ieftină la 16.384.
+- Sesiunea 5: tema **A** (memorie în afara modelului), fără să repete „Memoria numărată” și A-1 (rezerva de date).
 
 ## Blocaje
 - Niciunul.

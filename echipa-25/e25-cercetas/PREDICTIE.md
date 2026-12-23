@@ -62,3 +62,19 @@ mărit la 10 % are cu ~5–10 % mai puțini pași mari decât cel de la zero; 12
   chiar fracția aleasă (costul modelului mic = f × T), deci n-a fost o predicție adevărată.
 - Kronos: 12 → 24 (g = 2) încape **azi, fără nicio idee din tema M** (la limită: 24 e maximul modelului); 12 → 48 (g = 4) doar cu
   (b) + (c) ✓.
+
+## P-E1 · Cât din pasul lui Kronos se poate evita, pe hârtie — 2026-12-23 20:16 (scrisă ÎNAINTE de rulare)
+**Ce rulez:** `probe/evitate.py`, o SOCOTEALĂ pe procesor (nu antrenare, nu placă). Număr înmulțirile (FLOP) dintr-un pas, pe
+simbol, pentru 12 × 768 și 24 × 768, fereastra 512 (din „lot 9 × 512”), vocabular 16.384, cap legat: straturile, atenția,
+ieșirea. Apoi cât ar tăia, teoretic, fiecare idee din fișele E: (1) ieșirea în trepte (cap de 2.048 + coadă cu d/4), (2) straturi
+sărite progresiv (θ̄ = 0,5, mai rar jos), (3) simboluri sărite în straturile din mijloc (o treime din simbol-straturi).
+**Ce cred că iese:** ieșirea e ~10–13 % din pas la 12 × 768 și ~6–8 % la 24 × 768; ieșirea în trepte taie cel mult ~7–9 % din
+pas la 12 × 768 (și mai puțin la 24); straturile sărite taie ~20–24 % din pas; simbolurile sărite ~25–30 %. Pe placă câștigul
+real ar fi mai mic (la lucrări, ceasul a dat 14–26 % din 33 % teoretic).
+
+### Ce a ieșit (2026-12-23 20:17, `probe/evitate-rezultat.txt`; SOCOTEALĂ, nu măsurare)
+- Ieșirea = **12,3 %** din pas la 12 × 768 (prezis 10–13 % ✓), **6,6 %** la 24 × 768 (prezis 6–8 % ✓).
+- Ieșirea în trepte: pasul **−10,5 %** la 12 × 768 (prezis cel mult 7–9 % ✗, puțin peste), −8,2 % la 16, −5,7 % la 24.
+  Acoperirea capului (70–90 %) aproape nu contează: costul rămas e chiar capul de 2.048.
+- Straturi sărite: pasul **−23,5 %** (prezis 20–24 % ✓); simboluri sărite: **−24,5 %** la 12 straturi (prezis 25–30 % ✗,
+  puțin sub), −28,7 % la 24.

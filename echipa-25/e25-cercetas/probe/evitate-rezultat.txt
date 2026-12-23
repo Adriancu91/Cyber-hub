@@ -1,0 +1,24 @@
+SOCOTEALA (nu masurare). FLOP inainte pe simbol; fereastra 512, vocabular 16384, cap legat
+
+12 x 768: straturi 169.9 M, atentie 9.4 M, iesire 25.2 M  ->  iesirea = 12.3% din pas
+  (1) iesire in trepte, capul acopera 70%: iesirea 3.6 M (-86%), pasul -10.5%
+  (1) iesire in trepte, capul acopera 80%: iesirea 3.5 M (-86%), pasul -10.6%
+  (1) iesire in trepte, capul acopera 90%: iesirea 3.3 M (-87%), pasul -10.7%
+  (2) straturi sarite (theta=0,5): 73.2% din strat-simboluri calculate -> pasul -23.5%
+  (3) simboluri sarite in 10 straturi din mijloc: liniar 67.2%, atentie 54.9% calculate -> pasul -24.5%
+
+16 x 768: straturi 226.5 M, atentie 12.6 M, iesire 25.2 M  ->  iesirea = 9.5% din pas
+  (1) iesire in trepte, capul acopera 70%: iesirea 3.6 M (-86%), pasul -8.2%
+  (1) iesire in trepte, capul acopera 80%: iesirea 3.5 M (-86%), pasul -8.2%
+  (1) iesire in trepte, capul acopera 90%: iesirea 3.3 M (-87%), pasul -8.3%
+  (2) straturi sarite (theta=0,5): 73.7% din strat-simboluri calculate -> pasul -23.8%
+  (3) simboluri sarite in 14 straturi din mijloc: liniar 67.2%, atentie 54.9% calculate -> pasul -26.5%
+
+24 x 768: straturi 339.7 M, atentie 18.9 M, iesire 25.2 M  ->  iesirea = 6.6% din pas
+  (1) iesire in trepte, capul acopera 70%: iesirea 3.6 M (-86%), pasul -5.6%
+  (1) iesire in trepte, capul acopera 80%: iesirea 3.5 M (-86%), pasul -5.7%
+  (1) iesire in trepte, capul acopera 90%: iesirea 3.3 M (-87%), pasul -5.7%
+  (2) straturi sarite (theta=0,5): 74.2% din strat-simboluri calculate -> pasul -24.1%
+  (3) simboluri sarite in 22 straturi din mijloc: liniar 67.2%, atentie 54.9% calculate -> pasul -28.7%
+
+Atentie: e teorie. La lucrari, ceasul a dat 14,3% (350 M) si 25,6% (1,3 mld.) din 33,3% teoretic (simboluri sarite).
