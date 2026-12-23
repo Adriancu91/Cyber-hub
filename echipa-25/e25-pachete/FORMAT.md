@@ -484,3 +484,49 @@ pică, semnele combinante → spațiu pică, `lower()` după NFKD pică (rândul
 **Ce lipsește ca C2 să meargă cap-coadă doar cu crate-ul:** mulțimile de bucăți interzise (citesc examenele și
 validările: `INTERZISE_JSON`, `INTERZISE_TEXT`, `bucati_examene`, `texte_folosite`, plus `lucru/romana_raspunsuri_r2`,
 care nu e în Git), apoi faptele, șabloanele și `Random(1126)`.
+
+## 24. Faptele C2 și perechile de chat (runda a șaptea; `unelte/conversatie_chat.py` `fapte_din` + pasul `perechi`, din cod și măsurat)
+Uneltele (Kronos `09d1022`): `conversatie_chat.py` (`fapte_din`, `_formulari_definitie`, `_intrebare`, `alege_deoparte`,
+`perechi_fapte`, `perechi_sociale`, `perechi_dialog`, `scoate_scurgeri`, `verifica_scurgeri`, ramura `perechi` din `main`),
+`conversatie_text.py` (`intrebari_din_text`), `conversatie_tipuri.py` (`extrage`, `_unic`, `_in_propozitie_despre_x`,
+`_lista_nume`, `cap`), `romana_raspunsuri.py` (`fara_diacritice`, `norm`, `contine`, `substantiv`, `scurtata`,
+`valoare_cheie`), `module/model_conversatie.py` (`intrebarea`). Crate-ul: `pachet_kronos::fapte` (`Fapte::nou()`
+compilează o dată cele 39 de tipare; datele — tiparele, listele, șabloanele — sunt copiate neschimbate de
+`proba/tabel_fapte.py` în `src/fapte_date.rs`).
+- **`norm(s)`** = `lower()`, apoi `fara_diacritice` (NFKD, fără caracterele cu `combining() ≠ 0`), apoi mii lipite
+  (`(?<=\d)[.\s](?=\d{3}\b)` → nimic), virgula zecimală → `_`, tot ce nu e `[a-z0-9_ ]` → spațiu, spațiile strânse. Spre
+  deosebire de `normalizat` (§23), aici contează și ce e între pași (cifrele Unicode, `\s`, `\b`), deci crate-ul face NFKD
+  întreg: tabelul `src/unicode_fapte.rs` (`FARA`, 6.775 de caractere) + silabele Hangul după algoritmul public din standard.
+  Se poate face caracter cu caracter: NFKD reordonează doar semnele combinante, care oricum dispar.
+- **`substantiv`**: `_COPULA` pe propoziția fără `(...)`; sare un adjectiv din `ADJECTIVE_INAINTE` dacă are al doilea
+  cuvânt; bun doar cu ≥ 3 caractere, `isalpha()` și `islower()` (tabelele `MIC`, `MT` din Python: `islower` = cel puțin o
+  literă mică și nicio literă mare / „titlu”).
+- **`scurtata(p, max, la_virgula)`**, **`valoare_cheie`**: ca în unealtă (tăierea la prima virgulă de după al 6-lea cuvânt;
+  „În / La / Din” + număr, altfel de la primul cuvânt cu literă mare care nu e primul).
+- **`intrebari_din_text`**: ordinea faptelor: definiția, apoi (loc) județ, comună, locuitori, distanța; (loc, ce) regiune,
+  capitală, suprafață; (om) născut, murit (doar cu „(n.” în text); (ce) regizat, scris, fondat, dezvoltat, an. Distanța nu
+  are răspuns în `RASPUNS`, deci `fapte_din` o sare (crate-ul o calculează la fel, fără efect).
+- **`extrage`**: 12 tipuri în ordinea lui `GENERATOR`; „personaj” nu e portat (`fapte_din` îl sare). `_unic` compară
+  mulțimea valorilor grupului (cu `None`); `_in_propozitie_despre_x` caută în propozițiile `_PROPOZITII.split`, poziția
+  potrivirii e în propoziție; `_lista_nume` potrivește de la poziție (felia e echivalentă: tiparul nu privește înapoi).
+  Regula de la capăt: cheia are ≥ 2 caractere, e în text, nu e în X și X nu e în ea.
+- **`fapte_din`**: valoarea trebuie să fie în textul normalizat ca **subșir** (`norm(v) in norm(text)`, nu cuvânt întreg);
+  la sfârșit ies faptele (în afară de definiție) a căror cheie normalizată e subșir în X normalizat; `categorie` se pune
+  ultima în dicționar.
+- **Pasul `perechi`**: `Random(1126)` o singură dată, în ordinea: `perechi_fapte` (tipurile `sorted`, fiecare listă
+  `shuffle`, apoi câte un `choice` al formulării pe pereche, cel mult 1.000 pe tip), `perechi_sociale` (fiecare întrebare
+  de 15 ori cu un `choice` al răspunsului; apoi salut × „ce faci” cu două `choice`), `perechi_dialog` (`len(fapte) // 10`,
+  cinci `choice` pe dialog, felul = `k % 3`), `scoate_scurgeri`, `shuffle`, `id` = `chat_NNNNNN`. `shuffle` e cel din
+  Python 3.12 (de la capăt spre început, `_randbelow(i + 1)`). `perechi.jsonl`: `json.dumps(ensure_ascii=False)` + `\n`
+  pe fiecare; cheile `fel, tip, prompt, intrebare, raspuns, cheie (listă), subiect, id`. `perechi_info.json` cu
+  `indent=1`, `pe_fel` / `pe_tip` în ordinea primei apariții (`Counter`), `exemple_random_1160` = `Random(1160).sample`;
+  crate-ul lasă afară doar `secunde` (ceasul). `alege_deoparte`: `round()` cu jumătatea spre par.
+- **Ce nu se poate face aici:** examenul (`construieste_examen`) nu e portat — ar face întrebări de examen (legea lui
+  Kronos); mulțimile de bucăți interzise așteaptă fișierele lui Kronos (nota centrului 22:34, `LANT-DATE.md` §8).
+**Proba** (`tests/fapte.rs`, `proba/valori_fapte.py`): 1.554 de candidați în forma lui `candidati.jsonl` (cele 127 de
+articole din hub cu pereche × `text_din` și primele 16 paragrafe × felurile om / loc / ce, plus 22 de candidați scriși de
+noi × 3, `tests/aur/fapte/sintetice.json`): 873 de șiruri prin ajutoare, `fapte_din` pe fiecare candidat, titlurile
+`alege_deoparte` și pasul `perechi` întreg pe trei variante (examen gol; examen de formă fără întrebări de examen; fără
+titluri deoparte): **2.430 / 2.430 de rânduri identice**, inclusiv `perechi.jsonl` și `perechi_info.json` identice la octet
+(1.530, 1.500 și 2.497 de perechi). Stricări de probă: `norm` fără lipirea miilor, `shuffle` în sensul celălalt, dialogul cu
+`k % 2`, NFKD doar cu descompunerile canonice — **toate 4 pică**.

@@ -15,7 +15,8 @@
 //! - [`curatare`]: textul brut → text curat (`unelte/curata_date_ws.py`, proză și cod simplu), cu NFC, `lower()`
 //!   ([`text_py`]) și BLAKE2b ([`blake2b`]) scrise de noi.
 //! - [`rex`]: expresiile regulate ale uneltelor Kronos (ca `re` din Python 3.12); [`wiki`]: filtrul articolelor Wikipedia
-//!   al conversației (`unelte/conversatie_wikipedia.py`, `pereche_din`).
+//!   al conversației (`unelte/conversatie_wikipedia.py`, `pereche_din`); [`fapte`]: faptele și perechile de chat C2
+//!   (`unelte/conversatie_chat.py` `fapte_din` și pasul `perechi`, cu `Random(1126)`).
 //!
 //! Nu face: `start_f32.kgr` (greutățile de start se trag pe placă, cu generatorul plăcii; vezi `../FORMAT.md` §7, Î5).
 //! Fără `std`, fără dependențe: se poate lega în nucleul OS-ului.
@@ -28,6 +29,8 @@ pub mod amestec;
 pub mod blake2b;
 pub mod bucati;
 pub mod curatare;
+pub mod fapte;
+mod fapte_date;
 pub mod generator;
 pub mod harta;
 pub mod json;
@@ -49,6 +52,7 @@ pub mod tragere;
 pub mod unicode_clase;
 pub mod unicode_nfc;
 pub mod unicode_ascii;
+mod unicode_fapte;
 pub mod unicode_sus;
 pub mod wiki;
 

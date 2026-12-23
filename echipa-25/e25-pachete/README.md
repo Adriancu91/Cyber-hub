@@ -30,6 +30,9 @@
 - Runda a cincea: motorul de expresii regulate `pachet_kronos::rex` (ca `re` din Python 3.12, pe subsetul folosit de
   lanțul conversației), cu inventarul tiparelor în `inventar_re.json` (`proba/inventar_re.py`) și proba în `tests/rex.rs`
   (`proba/valori_rex.py`, doar biblioteca standard; 216 tipare × 835 de texte); FORMAT.md §22.
+- Rundele a șasea și a șaptea: conversația C2 — `pachet_kronos::wiki` (filtrul articolelor), `ortografie`, `fapte`
+  (faptele și pasul `perechi` cu `Random(1126)`); probele în `tests/wiki.rs`, `tests/wiki2.rs`, `tests/ortografie.rs`,
+  `tests/fapte.rs` (`proba/valori_wiki*.py`, `valori_ortografie.py`, `valori_fapte.py`); FORMAT.md §23–§24.
 - `PREDICTIE.md`, `PROVENIENTA.md`.
 
 Folosire din Rust (ce ar face OS-ul):

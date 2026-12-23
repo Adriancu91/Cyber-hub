@@ -375,3 +375,32 @@ Ce cred că iese: identic din prima; riscuri: `splitlines` (separatorii Unicode)
 ### Rezultatul celei de-a treia bucăți (scris după probă, 22:2x)
 - Prima rulare: **6.531 / 6.531 de rânduri identice** (predicția a ieșit). Stricările: fără bucăți 2 rânduri diferite,
   `>` în loc de `>=` 1 rând (lista rară: „si” 1 față de „și” 20), numele proprii nesărite 3.144 — toate 3 pică.
+
+## Runda a șaptea — faptele C2 și perechile cu `Random(1126)`, scrisă ÎNAINTE de cod și de probă (23:2x)
+Ce portez (din `unelte/conversatie_chat.py`, `conversatie_text.py`, `conversatie_tipuri.py`, `romana_raspunsuri.py`,
+Kronos `09d1022`): `norm`, `contine`, `substantiv`, `scurtata`, `valoare_cheie`, `intrebari_din_text`, `extrage` (12 tipuri;
+„personaj” nu, `fapte_din` îl sare), `fapte_din`, apoi `alege_deoparte` (`Random(126)`), `perechi_fapte`, `perechi_sociale`,
+`perechi_dialog`, `scoate_scurgeri` / `verifica_scurgeri`, `shuffle` și scrierea `perechi.jsonl` (pasul `perechi`, fără
+`secunde`). **Nu** portez `construieste_examen` (ar face întrebări de examen: legea lui Kronos) și nici bucățile
+interzise (Î15, nota centrului 22:34).
+Ce rulez: `proba/valori_fapte.py`: candidați în forma lui `candidati.jsonl` făcuți din cele 127 de articole din hub
+(perechea fiecărui articol × fiecare paragraf × cele trei feluri „om / loc / ce”) + candidați scriși de noi, câte unul
+sau doi pe fiecare tipar; `fapte_din` pe fiecare (o sumă pe rând) și pasul `perechi` întreg pe toată lista, cu
+„deoparte” ales de `alege_deoparte` și cu un examen de formă (doar `text_sursa` = texte Wikipedia din candidați și o
+întrebare socială a generatorului, „parte b”), ca să lucreze și ramurile `scoate_scurgeri`; plus examenul gol.
+**Pragul:** fiecare rând identic (fapte_din) și `perechi.jsonl` identic la octet (ambele examene); stricări care trebuie să
+pice: (1) `norm` fără lipirea miilor, (2) `shuffle` cu alt sens al buclei, (3) `perechi_dialog` cu `fel = k % 2`,
+(4) `NFKD` fără descompunerile de compatibilitate (doar cele canonice).
+Ce cred că iese: identic după cel mult două reparații (risc: `islower`/`upper` Unicode, `_unic` cu mulțimea de grupuri,
+`_in_propozitie_despre_x` cu `split` care dă și grupuri, ordinea cheilor JSON).
+
+### Rezultatul rundei a șaptea (scris după probă, 23:1x)
+- Prima rulare: **2.430 / 2.430 de rânduri identice**, cu `perechi.jsonl` și `perechi_info.json` identice la octet pe
+  toate trei variantele (1.530, 1.500, 2.497 de perechi). Predicția spunea „după cel mult două reparații”: a ieșit mai
+  bine, din prima. Am adăugat, înainte de prima rulare a crate-ului, a treia variantă („fără titluri deoparte”), pentru
+  că la prima rulare a lui Python `alege_deoparte` scotea aproape toate subiectele (pool-ul are dubluri) și rămâneau doar
+  119 fapte; pragul nu s-a schimbat.
+- Stricările: (1) `norm` fără mii 22 de rânduri diferite, (2) `shuffle` invers 3, (3) dialogul cu `k % 2` 3, (4) NFKD doar
+  canonic (2.963 de intrări rămase din 6.775) 4 — **toate 4 pică**.
+- Ce nu acoperă proba (notat): tipurile rare au puține fapte în date (`actori`, `canal`, `castigator`, `pictor` câte 1);
+  tipul „personaj” nu e portat; examenul nu e portat.
