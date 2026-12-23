@@ -910,8 +910,45 @@ function movingParts(k, l) {
     const out = l.map((x) => (x[0] !== '"' ? (lower(x) === 'default' || WIDE.has(lower(x)) ? null : x) : ((n) => (n === '' ? null : /^(?:none|default|initial|inherit|unset|revert|revert-layer)$/i.test(n) ? x : win.CSS.escape(n)))(unquoted(x).replace(/\\([0-9a-f]{1,6})\s?/gi, (_, h) => String.fromCodePoint(Math.min(0x10ffff, parseInt(h, 16)))))));
     return out.includes(null) ? null : out;
   }
-  const out = l.map((x) => { if (/calc|var\(|sign|min\(|max\(|clamp|sibling-(?:index|count)\(/i.test(x)) return x; try { return parseEasing(x).text; } catch { return null; } });
+  const out = l.map((x) => {
+    if (/^linear\(/i.test(x)) return linearSaid(x);
+    if (/calc|var\(|sign|min\(|max\(|clamp|sibling-(?:index|count)\(/i.test(x)) return /^steps\(/i.test(x) && !/var\(|sibling-/i.test(x) && /NaN/.test(mathInside(x, false) ?? '') ? null : x;
+    try { return parseEasing(x).text; } catch { return null; }
+  });
   return out.includes(null) ? null : out;
+}
+/** `linear(…)` as it is said (CSS Easing 2): each stop as written, its number first, sums of percentages made short; null = wrong. */
+function linearSaid(x) {
+  const m = /^linear\((.*)\)$/is.exec(asciiTrim(x)), stops = m === null ? null : layersOf(cssParts(m[1]) ?? []);
+  if (stops === null || stops.length < 2) return null;
+  const said = [], worked = [];
+  for (const g of stops) {
+    const n = g.findIndex((t) => NUMBER_TEXT.test(t) || (MATH.test(t) && /^-?[\d.e+-]+$/i.test(mathInside(t, true) ?? ''))), at = g.filter((_, i) => i !== n);
+    if (n < 0 || at.length > 2 || (n !== 0 && n !== g.length - 1)) return null;
+    const pct = at.map((t) => { const w = MATH.test(t) ? mathInside(t, true) : t; return w !== null && /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?%$/i.test(w) ? [MATH.test(t) ? mathInside(t, false) ?? t : `${+w.slice(0, -1)}%`, w] : null; });
+    if (pct.includes(null)) return null;
+    const num = NUMBER_TEXT.test(g[n]) ? `${+g[n]}` : mathInside(g[n], false) ?? g[n], v = NUMBER_TEXT.test(g[n]) ? num : mathInside(g[n], true);
+    said.push([num, ...pct.map((p) => p[0])].join(' '));
+    worked.push([v, ...pct.map((p) => p[1])].join(' '));
+  }
+  let e;
+  try { e = parseEasing(`linear(${worked.join(', ')})`); } catch { return null; }
+  // (A sum that is not a number, `calc(0/0)`, is 0, and the stops are said placed.)
+  return /NaN/.test(said.join()) ? e.text : `linear(${said.join(', ')})`;
+}
+const NUMBER_TEXT = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+/** A list of easings as computed: `linear(…)` with every stop placed, sums worked out, the x of `cubic-bezier()` kept between 0 and 1. */
+function easingsWorked(t) {
+  if (!/(?:linear|cubic-bezier)\(/i.test(t)) return t;
+  return listOf(t).map((x) => {
+    const w = MATH.test(x) || HAS_MATH.test(x) ? mathInside(x, true) ?? x : x;
+    try {
+      if (/^linear\(/i.test(w)) return parseEasing(w).text;
+      const c = /^cubic-bezier\((.*)\)$/i.exec(w), n = c === null ? null : c[1].split(',').map((y) => +asciiTrim(y));
+      if (n !== null && n.length === 4 && n.every((y) => y - y === 0)) { n[0] = Math.min(1, Math.max(0, n[0])); n[2] = Math.min(1, Math.max(0, n[2])); return parseEasing(`cubic-bezier(${n.join(', ')})`).text; }
+    } catch { /* as it is */ }
+    return x;
+  }).join(', ');
 }
 /** A sum of numbers or times (`calc(2 * 3s)`) → [number, "" or "s"]; null = we cannot tell. */
 function mathOf(t) {

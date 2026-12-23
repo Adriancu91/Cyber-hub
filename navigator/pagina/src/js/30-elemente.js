@@ -823,7 +823,7 @@ function motionStyle(el, k, v) {
   if (timed && typeof v === 'string' && /\dcq(?:w|h|i|b|min|max)\b/i.test(v)) v = containerUnits(el, v);
   let t = computedMotion(k, v);
   if (timed && t.includes('(') && HAS_MATH.test(t)) t = mathInside(t, true, k) ?? t;
-  if (/-timing-function$/.test(k) && /steps\(/i.test(t) && /\(.*\(/.test(t)) t = workedSteps(el, t);
+  if (/-timing-function$/.test(k)) { if (/steps\(/i.test(t) && /\(.*\(/.test(t)) t = workedSteps(el, t); t = easingsWorked(t); }
   if (k === 'animation-duration' && /\bauto\b/.test(t) && motionStyle(el, 'animation-timeline', hStyle(el.id, 'animation-timeline')) === 'auto') t = t.split(/\s*,\s*/).map((x) => (x === 'auto' ? '0s' : x)).join(', ');
   return t;
 }

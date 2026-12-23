@@ -1301,7 +1301,9 @@ impl Pagina for Arbore {
             names.extend(["animation-name", "animation-duration", "animation-delay", "animation-fill-mode", "animation-timing-function", "animation-iteration-count", "animation-direction", "animation-play-state"].map(String::from));
         }
         if names.iter().any(|n| n.starts_with("transition") || n.starts_with("animation")) {
-            let seen: BTreeSet<Node> = before.as_mut().map(|b| b.shown(doc).into_iter().filter(|x| b.motion_value(*x, "", "display", false).as_deref() != Some("none")).collect()).unwrap_or_default();
+            // (Shown before: also what only a transition or an animation of `display` kept on the screen.)
+            let kept: BTreeSet<Node> = self.styles.animated.iter().filter(|(_, l)| l.iter().any(|d| d.0 == "display" && d.1 != "none")).map(|(n, _)| *n).collect();
+            let seen: BTreeSet<Node> = before.as_mut().map(|b| b.shown(doc).into_iter().filter(|x| kept.contains(x) || b.motion_value(*x, "", "display", false).as_deref() != Some("none")).collect()).unwrap_or_default();
             let moves = |a: &mut Arbore, el: Node, pseudo: &str| {
                 let some = |v: Option<String>| v.is_some_and(|v| v.split(',').any(|t| t.trim().trim_start_matches('-').chars().any(|c| ('1'..='9').contains(&c))));
                 some(a.motion_value(el, pseudo, "transition-duration", false)) || some(a.motion_value(el, pseudo, "transition-delay", false)) || a.motion_value(el, pseudo, "animation-name", false).is_some_and(|v| v != "none")

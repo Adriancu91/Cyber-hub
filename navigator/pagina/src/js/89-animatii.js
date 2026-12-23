@@ -70,7 +70,7 @@ function parseEasing(v) {
     let most = -Infinity;
     for (const x of l) if (x[1] !== null) x[1] = most = Math.max(most, x[1]);
     for (let i = 1; i < l.length; i++) if (l[i][1] === null) { let j = i; while (l[j][1] === null) j++; const from = l[i - 1][1], n = j - i + 1; for (let k = i; k < j; k++) l[k][1] = from + (l[j][1] - from) * (k - i + 1) / n; }
-    return { text: `linear(${l.map(([v, q]) => `${v} ${+(q * 100).toFixed(4)}%`).join(', ')})`, at: (p) => {
+    return { text: `linear(${l.map(([v, q]) => `${v} ${+(q * 100).toFixed(6)}%`).join(', ')})`, at: (p) => {
       let i = l.findLastIndex((x) => x[1] <= p);
       i = Math.max(0, Math.min(l.length - 2, i));
       const [a1, b1] = l[i], [a2, b2] = l[i + 1];
