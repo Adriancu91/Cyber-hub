@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 18:06 · sarcina: PREDAREA e25-revizie-motor (K1 tăierea normei la adunare, K4 copia acc = g) — verificare în SIMULARE, paza în cod, nota OS · estimat gata: 19:45
+liber · terminat 2026-12-23 18:36 (sesiunea 484) · următorul pas: CI pe `f4cc9ec`; K1: reparația în OS, înaintea următoarei antrenări; la noi COADA nr. 20 (K2, K5, K3), apoi nr. 21 (vitezele fără risc din VITEZA.md)
