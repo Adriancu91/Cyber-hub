@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-23 11:54 (ceasul OS-ului) · tura 17 · fara abateri noi
+**Actualizat:** 2026-12-23 11:56 (ceasul OS-ului) · tura 18 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-23 11:52; urmatorul la abatere sau la ~10 min)
 **Acum ruleaza:** lista automata, cu comanda `kronos` pe modelul „ultimul-513” (pasul 1 din 1). Raportul se scrie in `/usb/auto/raport-20261223-1120.txt`.
@@ -15,7 +15,7 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 22828.50 s
+pornit de 22951.88 s
 $ mem
 memorie: libera 123098 MiB, folosita 7832000 KiB (heap 44795 / 7121676 KiB)
 $ lucrare stare
@@ -23,9 +23,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 30046, primite 46853
+  pachete trimise 30168, primite 47027
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000005, RDT 00000004, TDH 0000001e, TDT 0000001e (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000013, RDT 00000012, TDH 00000018, TDT 00000018 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261223-1120.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
@@ -33,7 +33,11 @@ in lucru (/usb/auto/raport-20261223-1120.txt); ultimul rand pornit: [1/1] run kr
 
 ## Ultimele randuri importante din jurnal
 ```
-[20481.700] INFO  ciclu-test Q-17: capatul in starea cozii: da (ESUAT CICLU ESUAT: antrenare #513 pe placa (arena in VRAM): NU TRECE (vezi randurile de mai sus); rularea lunga (--pasi-513 17000; REZULTAT: 6 rulate, 0 refuzate, 204)
+[22651.230] INFO  proces: firul 240 a iesit cu codul 0
+[22771.690] INFO  drepturi: gh-ia a cerut /usb/github.token
+[22772.160] INFO  proces: firul 241 a iesit cu codul 0
+[22892.610] INFO  drepturi: gh-ia a cerut /usb/github.token
+[22893.050] INFO  proces: firul 242 a iesit cu codul 0
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
