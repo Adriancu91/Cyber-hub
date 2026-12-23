@@ -23,3 +23,6 @@ Trei produse, în ordinea din `suita-os/COADA.md`:
 - Când un pas e gata: rândul `PREDARE → laborator-tuf:` (formate, funcții) sau `PREDARE → navigator:` (cerințele paginii) în `stare/suita-os.md`.
 - Pornirea și sfârșitul: `REGULI.md` §4 și §5, cu ID-ul `suita-os`. Commit-uri `suita-os: <ce>`, autorul „Adriancu91 <adriancu91@users.noreply.github.com>”; `push --force` interzis.
 - Dacă nu poți clona depozitul suitei (e privat): scrii la Blocaje „n-am acces la depozitul suitei” și te oprești, fără alt lucru. Trei sesiuni la rând fără niciun pas terminat: „OPRIT: necesită analiza centrului”.
+
+## Conectorii (regulă de la centru, 23 dec)
+Sesiunea ta poate vedea în lista de unelte conectorii „Cyber Universe OS (puntea)” și „Dispecerul (comenzi)”. **Nu îi folosești niciodată**: prin punte lucrează doar centrul de comandă, iar mesaje către sesiuni trimite doar centrul. „Dispecerul (doar citire)” e permis.

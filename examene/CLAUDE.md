@@ -32,3 +32,6 @@ Când un dosar e complet: rândul `PREDARE → kronos:` în `stare/examene.md` (
 - Pornirea și sfârșitul sesiunii: `REGULI.md` §4 și §5, cu ID-ul `examene`. Commit-uri mici, mesajul `examene: <ce>`, autorul „Adriancu91 <adriancu91@users.noreply.github.com>”; la refuz `git pull --rebase`, de cel mult 3 ori; `push --force` interzis.
 - Întrebările pentru centru: un rând la Blocaje în starea ta, apoi lucrezi la ce nu e atins de întrebare. Ce cere „da”-ul lui Adrian (`REGULI.md` §7) doar se scrie la Blocaje.
 - **Oprirea de siguranță:** dacă trei sesiuni la rând nu termină niciun pas, scrii „OPRIT: necesită analiza centrului” la Blocaje și nu mai începi lucru nou.
+
+## Conectorii (regulă de la centru, 23 dec)
+Sesiunea ta poate vedea în lista de unelte conectorii „Cyber Universe OS (puntea)” și „Dispecerul (comenzi)”. **Nu îi folosești niciodată**: prin punte lucrează doar centrul de comandă, iar mesaje către sesiuni trimite doar centrul. „Dispecerul (doar citire)” e permis.
