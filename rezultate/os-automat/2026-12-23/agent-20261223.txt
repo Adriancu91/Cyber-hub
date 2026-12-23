@@ -71,3 +71,30 @@
 
 **Abateri:** nu apar erori sau avertismente. Jurnalul nu arata inca pasii parcursi sau pierderile, iar testul curent nu s-a terminat.
 
+2026-12-23 06:49 tura 36
+**Ce ruleaza:** lista automata e la testul 3 din 6 (test-placa, planificat la 170.000 de pasi). Jurnalul nu arata inca pasii facuti, viteza sau pierderile. Nu e nicio lucrare in /usb/lucrari.
+
+**Placa video:** 64 °C, nucleu la 1950 MHz incarcat 99%, memorie la 9501 MHz incarcata 66%. Consuma cam 260 W din limita de 290 W, fara incetinire.
+
+**Calculatorul:** pornit de aproximativ 1 h 16 min. Memorie folosita 5,2 GiB, libera 122,5 GiB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Notele repetate din jurnal („scriere fara recitire”, „C-55 … P6-42”) sunt doar informative.
+
+2026-12-23 07:00 tura 41
+**Ce ruleaza:** lista automata, randul 3 din 6: un test pe placa video, programat la 170.000 de pasi (lot 6, salvare la fiecare 4.000). Calculatorul e pornit de aproximativ 1 ora si 26 de minute.
+
+**Progres:** randurile noi nu arata pasul curent, viteza sau pierderile.
+
+**Placa video:** 64,7 °C, incarcata 99%. Merge la viteza maxima (P0), nucleul la 1950 MHz, memoria la 9501 MHz. Consuma aproximativ 250 W, din limita de 290 W, si nu incetineste din cauza caldurii.
+
+**Memoria calculatorului:** aproximativ 5,2 GiB folositi, aproximativ 122 GiB liberi. Reteaua e conectata (100 Mb/s).
+
+**Abateri:** nu apar erori sau avertismente, doar note obisnuite ale placii video. Nu exista lucrari in /usb/lucrari.
+
+2026-12-23 07:11 tura 46
+Ruleaza lista automata, testul 3 din 6: antrenament pe placa video, planificat la 170.000 de pasi (lot 6, salvare la fiecare 4.000). In jurnal nu apar inca pasul curent, viteza sau pierderea.
+Placa video: 65 °C, lucreaza la 99%, memoria ei la 63%, 260 W din limita de 290 W, ceas 1950 MHz. Nu incetineste din cauza caldurii.
+Memoria calculatorului: 5,2 GiB folosita, circa 122 GiB libera. Pornit de aproximativ 1 ora si 37 de minute.
+Reteaua e conectata (100 Mb/s). Nu exista alte lucrari in asteptare.
+Nu apar erori sau avertismente, doar mesaje obisnuite de functionare.
+
