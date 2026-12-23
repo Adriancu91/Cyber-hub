@@ -135,7 +135,7 @@ fn indent(n: usize, out: &mut String) {
     }
 }
 
-fn valoare(v: &Json, nivel: usize, out: &mut String) {
+fn valoare(v: &Json, nivel: usize, pas: usize, out: &mut String) {
     match v {
         Json::Nul => out.push_str("null"),
         Json::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
@@ -152,10 +152,10 @@ fn valoare(v: &Json, nivel: usize, out: &mut String) {
                 if i > 0 {
                     out.push(',');
                 }
-                indent(nivel + 1, out);
-                valoare(x, nivel + 1, out);
+                indent((nivel + 1) * pas, out);
+                valoare(x, nivel + 1, pas, out);
             }
-            indent(nivel, out);
+            indent(nivel * pas, out);
             out.push(']');
         }
         Json::Obiect(kv) => {
@@ -168,12 +168,12 @@ fn valoare(v: &Json, nivel: usize, out: &mut String) {
                 if i > 0 {
                     out.push(',');
                 }
-                indent(nivel + 1, out);
+                indent((nivel + 1) * pas, out);
                 text(k, out);
                 out.push_str(": ");
-                valoare(x, nivel + 1, out);
+                valoare(x, nivel + 1, pas, out);
             }
-            indent(nivel, out);
+            indent(nivel * pas, out);
             out.push('}');
         }
     }
@@ -181,8 +181,13 @@ fn valoare(v: &Json, nivel: usize, out: &mut String) {
 
 /// `json.dumps(v, ensure_ascii=False, indent=1)`, fără rând nou la sfârșit.
 pub fn scrie(v: &Json) -> String {
+    scrie_cu_indent(v, 1)
+}
+
+/// `json.dumps(v, ensure_ascii=False, indent=pas)`, fără rând nou la sfârșit (pas ≥ 1).
+pub fn scrie_cu_indent(v: &Json, pas: usize) -> String {
     let mut out = String::new();
-    valoare(v, 0, &mut out);
+    valoare(v, 0, pas, &mut out);
     out
 }
 

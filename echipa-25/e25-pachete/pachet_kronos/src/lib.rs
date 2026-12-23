@@ -35,6 +35,7 @@ pub mod pyrandom;
 pub mod reteta;
 pub mod s219;
 pub mod sha256;
+pub mod tinystories;
 pub mod tokenizer;
 pub mod text_py;
 pub mod tragere;

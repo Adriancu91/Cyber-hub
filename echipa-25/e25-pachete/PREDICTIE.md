@@ -137,3 +137,13 @@ Linux, are `\n` — notez, nu e o diferență a crate-ului.
   E invers: `rfind(ac, 0, octeti)` caută în felia `[0, octeti)`, deci potrivirea trebuie să se *termine* până la
   `octeti`. Codul îl scrisesem după unealtă (corect); proba a arătat-o, iar varianta din predicție e chiar stricarea
   care pică testul. Pragul n-a fost schimbat.
+
+## Veriga 3 (TinyStories) — notă de cinste
+Predicția pentru veriga 3 **n-am scris-o înainte** de probă (greșeala mea față de REGULI §3: predicția de la 20:1x
+acoperea doar verigile 4 și 5). Pragul a fost cel de la celelalte verigi și nu s-a schimbat: `antrenare.txt`,
+`validare.txt` și `info.json` din crate identice la octet cu ale unealtei, pe toate cazurile. Rezultatul: identice pe
+cele 3 cazuri (cu `validare_din` ca în configurarea reală; cu bucată de validare; cu decalaje și `fara_povestile_din`),
+plus `_povesti_intregi` pe 5.001 de lungimi și eroarea „nu are destule povești” în aceeași situație. Două încercări
+ale probei au căzut **în Python** (eroarea unealtei, intrarea mea alesă prost: totul era deja în setul „bucata”); am
+schimbat intrarea, nu pragul, și am păstrat situația ca test de eroare. Stricări de probă (ultima bucată păstrată;
+`read_text` fără traducerea rândurilor): testul a căzut de fiecare dată.

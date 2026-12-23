@@ -291,3 +291,27 @@ BLAKE2b (`blake2b`, RFC 7693).
 - Neportat (încă): codificarea amestecului în simboluri e deja în crate (`tokenizer`), dar unealta îl citește cu
   `read_text` (`\r\n` → `\n`) și îl taie în bucăți după `<|endoftext|>` (`bucati_intre_texte`) — simbolurile ies la fel
   ca pe textul întreg (despărțitorul e simbol special); nedovedit încă pe amestec întreg.
+
+## 18. Pregătirea TinyStories (runda a patra, veriga 3; `module/date_tinystories.py` `pregateste`, din cod și măsurat)
+- Configurarea reală (`config/laptop_antrenare_lunga_2.toml:33`): `director = "date/tinystories_tot"`, `megaocteti =
+  2230.0` (≥ tot fișierul de 2.227,8 MB), `procent_validare = 0.011`, `validare_din = "date/tinystories_r2"`. Cu
+  `validare_din`, `p = 0`: se citesc `int(2230e6)` octeți de la începutul fișierului de antrenare (adică tot).
+- Bucata descărcată: UTF-8 cu `errors="ignore"`, tăiată la `<|endoftext|>`, **fără prima și ultima bucată** (chiar
+  dacă fișierul e citit întreg), `strip()` (spațiile Unicode ale lui Python), fără cele goale.
+- Validarea: cu `validare_din`, `validare.txt` de acolo copiat octet cu octet (`shutil.copyfile`), iar poveștile lui
+  citite cu `read_text` (`\r\n` → `\n`); fără, o bucată `int(total · p)` din fișierul oficial de validare.
+- Se scot din antrenare poveștile din `fara_povestile_din` și cele care apar identic în validare
+  (`scoase_ca_in_validare`); fără `validare_din`, din validare cele din antrenare și din `fara_povestile_din`. Poveștile
+  repetate în antrenare rămân (nu se scot duplicatele între ele).
+- Se scrie `"\n<|endoftext|>\n".join(povesti) + "\n"` cu `write_text` **fără `newline=`**: pe Windows fiecare `\n` devine
+  `\r\n` (de aici `\r\n`-urile din amestec, §17), iar `octeti_antrenare` numără textul **dinainte** (deci pe Windows
+  fișierul e mai mare decât `octeti_antrenare`). `octeti_validare` (cu `validare_din`) = mărimea după `read_text`.
+- `info.json`: cheile din `cerute` (`versiune`, `megaocteti`, `procent_validare`, `url_antrenare`, `url_validare`,
+  [`decalaj_antrenare_mo`, `decalaj_validare_mo`, `fara_povestile_din`], [`validare_din`]), apoi `sursa`,
+  `povesti_antrenare`, `povesti_validare`, `scoase_din_antrenare`, `scoase_din_validare`, `octeti_antrenare`,
+  `octeti_validare`, [`scoase_ca_in_validare`]; `json.dumps(indent=2, ensure_ascii=False)`, fără `newline=`.
+- Crate: `tinystories::pregateste(&Cerute, &Intrare { bucățile de octeți }, Randuri)`; `Cerute::bucata_antrenare()` spune
+  ce octeți ar descărca unealta, `felie` îi taie dintr-un fișier local. Descărcarea rămâne în afara crate-ului.
+- **Proba de aur** (`tests/tinystories.rs`, `tests/aur/proba_aur_5.py`): 3 cazuri pe **texte de umplutură** în formatul
+  TinyStories (nu TinyStories, vezi Î13): identice la octet; pe Windows crate-ul scrie aceleași texte cu `\r\n`
+  (nedovedit pe Windows: aici nu e Windows).
