@@ -43,3 +43,25 @@ Pe felurile noi de întrebări: V0 88,9 % → V1 86,2 % → V2 85,8 % (scade). C
 
 ## Dacă se merge mai departe (pentru centru pe Opus)
 Nimic nu pornește fără „da”-ul lui Adrian. Pașii propuși, ca modul de memorie al lui Kronos, pe procesor: (1) aceeași probă pe toate întrebările de examen cu sursă, la Kronos, cu indexul lui (E3); (2) întrebări în doi pași, ca să vedem dacă fluxul are rost; (3) întărirea legăturilor spre date la întrebări repetate cu alte vorbe; (4) abia apoi legarea de model. Fiecare cu prag scris dinainte.
+
+## Proba 2 (23 dec, 08:35–09:00) — după regulile lui Adrian: rezerva ca ajutor, lista scurtă
+Predicția și regulile, scrise dinainte: `PREDICTIE2.md`. Cod: `pas3.py`, `pas4.py`. Aceeași rezervă (412.495 de pasaje).
+
+**A. Lucruri deja întâlnite, întrebate cu alte vorbe.** La învățare: 247 de întrebări din examen; unde răspunsul a fost găsit, țeava de la cuvintele întrebării la pasajul bun s-a lărgit. La măsurat: o întrebare nouă despre același subiect („Ce poți să-mi spui despre X?”, făcută după șablon, doar pentru simulare).
+| | data bună în primele 3 | pe locul 1 |
+|---|---|---|
+| subiecte întâlnite — căutarea simplă | 64,4 % | 53,8 % |
+| subiecte întâlnite — cu țevile învățate | **80,6 %** | **80,6 %** |
+| subiecte niciodată întâlnite — simplă → cu țevi | 70,4 % → 70,4 % | 57,9 % → 56,3 % |
+Verdict: **TRECE** (+16,2 puncte, pragul era 8; nimic pierdut în primele 3 la subiectele noi; 1,6 puncte pierdute pe locul 1, de urmărit). Am ghicit mult prea jos (+0…3).
+
+**B. Întrebări în doi pași** (97, după șablon: „Ce populație are comuna din care face parte X?” — trebuie găsit articolul comunei, care nu e numită). Fluxul prin cuvinte nu face al doilea pas deloc (0–4 %). Fluxul pe **relații între date** (pasajul X pomenește titlul articolului Y → țeavă X→Y), pe jumătatea ținută deoparte (49 de întrebări):
+| | doi pași | întrebări obișnuite |
+|---|---|---|
+| căutarea simplă | 4,1 % | 81,0 % |
+| flux pe relații, folosit mereu | 16,3 % | 14,2 % (le strică) |
+| flux + **învățat când** să fie folosit | 12,2 % | 81,0 % (neatinse) |
+Verdict: **fluxul NU s-a dovedit încă** (+8,1 puncte, pragul era 10; ghicisem 35–60 %). Dar **învățarea lui „când” merge**: întrebările obișnuite rămân neatinse, iar cuvintele care au învățat să ceară al doilea pas sunt cele bune („reședința”, „județului”, „țării”, „capitala”). Ce lipsește fluxului: relații cu fel (comună-a-satului, țara-orașului), nu doar „e pomenit în text”.
+
+**Ce rămâne în picioare din idee, după două probe:** (1) țevile spre date care au dus la răspunsuri bune — câștig mare la lucruri reîntâlnite; (2) țevile cuvânt → cuvânt — câștig mic și la lucruri noi (+3); (3) învățarea lui „când” — protejează ce mergea; (4) fluxul în mai mulți pași — încă nedovedit. Toate fără reantrenarea vreunui model, câteva zeci de secunde pe procesor.
+**Urmează (după notele K-C1):** Kronos cu lista scurtă și fără ea, pe aceleași întrebări — singura măsură care contează după regula 1 a lui Adrian.
