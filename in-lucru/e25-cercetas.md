@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 00:22 · următorul pas: niciunul (GATA, PREDARE → centru)
+ocupat · început 2026-12-24 01:15 · sarcina: proba-d (formulări, 4 × 256, simulare pe procesor) · estimat gata: 02:15
