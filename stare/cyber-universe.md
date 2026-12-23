@@ -1,8 +1,10 @@
 # Stare: Cyber Universe OS (`cyber-universe`)
 
-**Actualizat:** 2026-12-23 07:10 (ora României) · **de:** sesiunea OS 23 dec 06:35.
+**Actualizat:** 2026-12-23 08:58 (ora României) · **de:** sesiunea OS 23 dec 08:35.
 Istoria până la 2026-12-08: `arhiva/2026-12-08/cyber-universe/stare-cyber-universe.md`. Cererile vechi: istoria git.
 ## Acum
+- **C-199:** a 42-a predare Navigator unită (P6-586, `206e8c3`; hub `e665c9ccb`, o cuprinde și pe a 41-a): doar `pagina/`, la octet; teste proprii 191 / 191, construirea pentru nucleu. Nelegată încă de `web/`.
+- **P6-570 gata** (DA 23 dec 00:35): scriptul din Windows care alege pornirea de pe stick, probat în PowerShell în cloud cu date inventate, 12 / 12; unit în `main` (`797d3ed`). Pe workstation rămâne doar `citeste`.
 - **C-209, e-mailul în OS: P6-585 (`fdd9eee` [candidat]) — `email proba`**, proba întreagă a contului într-un rând de listă: IMAP și autentificarea, cea mai nouă scrisoare citită fără semnul „citită”,
   o scrisoare cu un cod trimisă contului propriu și așteptată înapoi. Nu scrie adrese, expeditori sau subiecte (raportul listei e public), nu șterge nimic. QEMU 4 / 4. E-mailul întreg era deja în `main`.
 - **K-C1 rulează** (pornită de centru 05:34 pe `cand-801d`); puntea s-a legat singură la pornire (C-206 p. 1 văzut pe placă). Nimic de schimbat din partea OS.
@@ -25,7 +27,7 @@ CERERE DE PROBĂ: 8f474c0 — **C-205 p. 1: OS-ul 1.9 + Kronos pe Kingston**, pe
   **Așteptat:** `GATA: commit 8f474c0e… e pe discul propriu`; `instaleaza-os kronos: GATA: <N> fisiere copiate`, a doua oară `0 fisiere copiate`. Fără `permite-disc`: `REFUZAT`, nimic scris.
 GATA DE TEST: os-801 — Release oficial (`898b777`, CI 801 verde) = același cod ca `cand-795b`. Nesemnat.
 ## Urmează
-- **C-209:** după proba pe workstation, STARTTLS pe portul 587 doar dacă îl cere contul lui Adrian (iCloud, Outlook.com; Gmail și Yahoo merg pe 465 / 993). P6-570 rămâne pe `wip/P6-570`, neprobat (PowerShell oprit de modul automat al sesiunii).
+- **C-209:** după proba pe workstation, STARTTLS pe portul 587 doar dacă îl cere contul lui Adrian (iCloud, Outlook.com; Gmail și Yahoo merg pe 465 / 993).
 ## Ce oferă proiectul celorlalți
 - Coada din hub, antrenarea Kronos ca rând al cozii, pachete Kronos cu șir propriu (P6-581), `instaleaza-os`, actualizarea semnată, puntea Claude (pornire singură, repornire / oprire, liste și coadă,
   oprire de urgență, placa și temperaturile, actualizarea semnată), e-mailul cu `email proba`.
