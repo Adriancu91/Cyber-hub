@@ -1,5 +1,4 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
-
 **Actualizat:** 2026-12-23 09:50 (ora României) · **de:** sesiunea Cyber-GPU 482 (cloud, fără placă) — C-210 M-1 p. 1 și G-1
 
 ## Acum
@@ -37,6 +36,5 @@ Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`,
 - **C-206 p. 5:** legarea în OS, apoi proba → verdictul P1–P3.
 - **C-205 p. 3 / p. 5, C-209** (modelul mare, rețete, viteze): aștept limita de învățare semnalată de Kronos și „da”-ul lui Adrian;
   atunci: zonele comune + n = 8 în OS (cu „da”), apoi predicția și regula probei scurte.
-- **De știut, pentru OS (fără grabă):** la a doua antrenare din aceeași pornire, lista liberă mai fărâmițată (1 364 de blocuri față de 32); fără efect pe pas.
 - **Aștept:** primul E10 pe placă (N4); vitezele, după poarta 3.10. **De la centru:** tag-ul `stabil-2026-12-08` pe `89632df`.
-- **Blocaje:** niciuna la mine.
+- **Blocaje:** niciuna la mine. (De știut pentru OS: la a doua antrenare din aceeași pornire lista liberă e mai fărâmițată, fără efect pe pas.)
