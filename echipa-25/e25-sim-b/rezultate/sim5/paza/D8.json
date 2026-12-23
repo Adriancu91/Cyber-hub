@@ -1,0 +1,63 @@
+{
+ "straturi": 8,
+ "pasi": 600,
+ "clip": 1.0,
+ "lr": 0.001,
+ "samanta": 1,
+ "note": [
+  {
+   "pas": 150,
+   "bpb": 2.9039231941687884
+  },
+  {
+   "pas": 300,
+   "bpb": 2.7090453234028353
+  },
+  {
+   "pas": 450,
+   "bpb": 2.5873058415861965
+  },
+  {
+   "pas": 600,
+   "bpb": 2.5134953848325727
+  }
+ ],
+ "norma_gradientului": [
+  {
+   "pasi": "0-100",
+   "mediana": 0.924,
+   "max": 4.323,
+   "partea_taiata": 0.4
+  },
+  {
+   "pasi": "100-200",
+   "mediana": 0.951,
+   "max": 1.708,
+   "partea_taiata": 0.36
+  },
+  {
+   "pasi": "200-300",
+   "mediana": 0.907,
+   "max": 1.481,
+   "partea_taiata": 0.21
+  },
+  {
+   "pasi": "300-400",
+   "mediana": 0.914,
+   "max": 1.517,
+   "partea_taiata": 0.1
+  },
+  {
+   "pasi": "400-500",
+   "mediana": 0.911,
+   "max": 1.248,
+   "partea_taiata": 0.15
+  },
+  {
+   "pasi": "500-600",
+   "mediana": 0.933,
+   "max": 1.218,
+   "partea_taiata": 0.24
+  }
+ ]
+}
