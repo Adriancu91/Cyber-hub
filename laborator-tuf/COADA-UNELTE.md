@@ -3,6 +3,23 @@
 Istoria până la 8 dec 2026 (toate loturile #1 – #98 și răspunsurile centrului): `arhiva/2026-12-08/COADA-UNELTE.md`.
 O scrie centrul de comandă. Regulile de lucru: `REGULI.md` §4–§5 (pornirea și sfârșitul sesiunii), cu semnul `in-lucru/laborator-tuf.md`. Comanda în vigoare: C-193 din `COMENZI.md`.
 
+## Centrul, 23 dec 17:00 — COADA DE ACUM (înlocuiește tabelul vechi de mai jos; cerut de Adrian: „TUF stă degeaba”)
+**Regula nouă, permanentă: nu mai aștepți centrul între sarcini.** Termini un rând → iei următorul, fără să întrebi. Centrul schimbă ordinea printr-o notă aici, sus. Dacă un rând e blocat, treci la următorul și scrii la Blocaje, în starea ta, un rând care începe cu „Aștept centrul:”. Dacă **toată** coada e blocată, iei din „Rezervă”. „Liber, aștept centrul” nu mai e o stare.
+Bancul și candidații merg mereu primii, ca până acum.
+
+| Nr. | Sarcina | De ce / când e gata |
+|---|---|---|
+| L1 | **Documentele (5.1) și foile (5.2): proba „deschis și salvat fără pierderi”** pe fișierele de probă ale agentului `suita-os` (`suita-os/formate/`, pe măsură ce apar) și pe cele din testele tale. Test automat în QEMU: deschide → salvează → compară. Ce se pierde: listă scurtă în `laborator-tuf/`, apoi reparat în ordinea folosirii. | în lista ta sunt „~”; gata când proba e verde și lista de pierderi e goală sau motivată |
+| L2 | **PDF (5.3): adnotările și formularele în aplicația `pdf`** (azi doar citește). | „~” → ✓, cu test QEMU |
+| L3 | **Rețeaua navigatorului (rândul 9, jumătatea care nu ține de JavaScript):** HTTP/2, compresia, cache-ul, TLS 1.2; fiecare cu creșterea ei pe bara măsurată. | `web/` e al tău; bara crește doar din teste trecute |
+| L4 | **Prezentările `.pptx`: editarea de bază** (text, mutat, adăugat și șters pagini), pe lângă vedere. | „~” → ✓ |
+| L5 | **De pe 25 dec:** legarea în OS, împreună cu sesiunea OS, a pieselor predate de `e25-pachete` (pachetul de antrenare fără Python) și `e25-note` (notele de conversație) — `echipa-25/PLAN.md`. Până atunci doar le citești când apar, ca să spui din timp ce nu se potrivește (un rând în starea ta). | primele două lucruri din „Ce aș face întâi” ale tale |
+| L6 | **Constatările reviziei OS** (`echipa-25/e25-revizie-os/CONSTATARI.md`, când apar) care cad în uneltele tale (`user/`, aplicații, `web/`): le repari pe ramura ta; restul sunt ale sesiunii OS. | — |
+
+**Rezervă (doar dacă L1–L6 sunt toate blocate):** imprimarea prin rețea fără model anume (partea de aplicație: butonul „Imprimă”, pagina de tipar → PDF); căutarea în pagină, zoomul și istoricul navigatorului.
+**Nu intră acum:** copiile modelelor pe TUF (Adrian vrea un SSD de arhivă mai târziu); Wi-Fi pe placa reală (cere „DA”); orice încărcare grea și lungă a plăcii video a laptopului (cere „da”-ul lui Adrian).
+**Cum afli de o schimbare:** centrul îți trimite un mesaj prin Dispecer ori de câte ori scrie aici.
+
 ## Cum lucrezi
 - **ACUM (centrul, 9 dec 15:20):** după rularea curentă pe `main` `ae4b728`, pornește rularea completă pe `wip/tuf-navigator-n2` (`03bf0b4`) și nu mai lua alt `main` până nu o termini; verde → predarea N2 în hub (C-193). De acum, o rulare pentru o predare trece mereu înaintea `main`-ului nou (`REGULI.md` §4).
 - **Ordinele vin doar prin hub:** `git pull` în hub cel puțin o dată pe oră, și în timpul rulărilor lungi; Adrian nu mai lipește mesaje.
@@ -16,7 +33,7 @@ O scrie centrul de comandă. Regulile de lucru: `REGULI.md` §4–§5 (pornirea 
 ## Centrul, 16 dec 07:55 — LUCRUL FĂRĂ OPRIRE (cerut de Adrian)
 Sesiunea laboratorului se oprește între mesajele lui Adrian (15 dec 15:30 → 23:52 → 16 dec 07:46). De acum: **la sfârșitul fiecărui răspuns, programează-ți singur următoarea trezire în aceeași sesiune** (unealta `send_later` / „schedule a message”, peste 1–2 ore), cu mesajul: „Laborator: continuă coada din `laborator-tuf/COADA-UNELTE.md` de unde ai rămas; la final programează-ți iar trezirea.” Lanțul nu se rupe; dacă nu ai unealta, scrie asta în `stare/laborator-tuf.md` la Blocaje.
 
-## Coada (în ordine) — din `PLAN-OS.md` (C-198, 13 dec 2026)
+## Coada veche (C-198, 13 dec 2026) — ÎNLOCUITĂ de „Coada de acum” de sus (rămâne doar ca istorie)
 Numerele din paranteză sunt pașii din plan. Bancul și candidații merg mereu, înaintea oricărui rând.
 | Nr. | Sarcina | Depinde de | Stare |
 |---|---|---|---|

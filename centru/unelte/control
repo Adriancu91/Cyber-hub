@@ -64,7 +64,7 @@ for f in sorted(glob.glob('in-lucru/*.md')):
         if h > 3: bad.append(f'{n}: „ocupat” de {h:.1f} h — sesiune căzută? notă la comanda ei')
         else: info.append(f'{n}: lucrează de {h:.1f} h · {t[:90]}')
     else: info.append(f'{n}: liber · ultimul semn acum {varsta:.1f} h')
-cer = re.compile(r'aștept centrul|aștept nota centrului|întrebare pentru centru|→ centru|AM NEVOIE|aștept „?da|OPRIT:', re.I)
+cer = re.compile(r'aștept centrul|o dă centrul|centrul nu mi-a dat|aștept nota centrului|întrebare pentru centru|→ centru|AM NEVOIE|aștept „?da|OPRIT:', re.I)
 for f in sorted(glob.glob('stare/*.md')):
     if f.endswith('_SABLON.md'): continue
     for l in (linii(f) or []):
