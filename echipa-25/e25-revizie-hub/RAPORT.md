@@ -1,8 +1,8 @@
 # e25-revizie-hub — RAPORT (schimbările propuse în hub)
 
-**Scris de:** sesiunea `e25-revizie-hub`. **Nimic nu e aplicat:** propun, centrul hotărăște și scrie. Tot ce e aici e **citire de fișiere** din hub la commit-ul `31ec1e4a0` (23 dec 17:39) pentru capitolul 1 și `361a7a887` (23 dec 18:40) pentru capitolul 2.
+**Scris de:** sesiunea `e25-revizie-hub` (trei sesiuni, 23 dec). **Nimic nu e aplicat:** propun, centrul hotărăște și scrie. Tot ce e aici e **citire de fișiere** din hub la commit-ul `31ec1e4a0` (23 dec 17:39) pentru capitolul 1 și `361a7a887` (23 dec 18:40) pentru capitolul 2.
 **Cum se citește:** fiecare propunere are fișierul și rândul, textul vechi (un citat scurt, sub 15 cuvinte, cum cere `echipa-25/REGULI.md` §2; restul cu vorbele mele), textul nou și motivul într-un rând. „Sigur” = am urmărit locul de două ori; „probabil” = o dată.
-**Starea capitolelor:** 1 ✓ (23 dec 17:45; aplicat în parte de centru, nota 18:05) · 2 ✓ (23 dec 18:47, hub la commit `361a7a887`) · 3 ✓ (23 dec 20:00, hub la commit `a8a0de68e`) · 4 — · 5 —
+**Starea capitolelor:** 1 ✓ (23 dec 17:45; aplicat în parte de centru, nota 18:05) · 2 ✓ (23 dec 18:47, hub la commit `361a7a887`) · 3 ✓ (23 dec 19:47, hub la commit `a8a0de68e`) · 4 ✓ (23 dec 19:52) · 5 ✓ (23 dec 19:56, hub la commit `f57bee52d`) — **toate cele 5 gata**
 
 ---
 
@@ -256,5 +256,77 @@ Am luat toate căile scrise între ghilimele de cod din 30 de fișiere citite la
 - Nicio stare peste limită (40 de rânduri; Echipa 25: 30). La limită: `cyber-gpu`, `cyber-universe`, `examene` (40), `e25-note`, `e25-revizie-motor` (30). „În vigoare acum” din `DECIZII.md`: 43 de rânduri din 45.
 - Semne `ocupat` părăsite: niciunul. Examene a revenit la 19:24, după golul 13:00–19:24 de la 2.8.
 
-## Capitolele 4–5
-Urmează (dubluri / arhivă, apoi igiena).
+## Capitolul 4 — Dubluri și documente depășite (ce s-ar putea muta în arhivă; nimic nu se șterge)
+Hub-ul la commit-ul `f57bee52d`. Mutarea, peste tot, după `REGULI.md` §9: copia întreagă în `arhiva/2026-12-24/<cale>` (verificată la octeți, commit separat), apoi în locul vechi o trimitere de un rând, unde mai trimite cineva. „Trimiteri” = de câte ori e pomenit fișierul în textele vii (fără arhivă, jurnale, ședințe, rezumate).
+
+### 4.1 · `PLAN-15DEC.md`: plan de tură depășit, dar cu patru reguli ale centrului care nu stau în altă parte — sigur
+- **Unde:** `PLAN-15DEC.md` (40 de rânduri, neatins din 16 dec, **0 trimiteri** în textele vii); tabelul „Decizii care îl așteaptă pe Adrian” din `PLAN-OS.md`.
+- **Vechi:** „Unde suntem (15 dec 17:00)” și pașii A1–A12 cu date 15–19 dec; azi lucrul merge după C-203, C-205, C-210. Dar „Regulile turei de control (rutina centrului)” (4 reguli: placa niciodată goală; un `ocupat` de peste 3 ore = sesiune căzută → notă; ordinea rândurilor; lui Adrian doar rezultate, în română) nu le-am găsit în `REGULI.md`, `RESURSE.md`, `DECIZII.md` sau `centru/`. Și se bate cu `PLAN-OS.md`: aici D2 și D5 sunt „✓” (15 dec), acolo D2 și D5 sunt încă deschise.
+- **Nou:** cele 4 reguli mutate (cuvânt cu cuvânt) în `centru/PREDARE.md`, sub un titlu „Tura de control”; D2 și D5 trecute „✓” în `PLAN-OS.md` (D2 15 dec 18:24, D5 „ambele variante”, cum scrie aici; vezi și 3.4); apoi `PLAN-15DEC.md` întreg în arhivă.
+- **Motiv:** e un plan vechi în rădăcină, lângă cel valabil; o sesiune care îl găsește poate lua pașii A1–A12 drept încă deschiși.
+
+### 4.2 · `README.md` (prima pagină a depozitului) și `PANOU.md` — sigur
+- **Unde:** `README.md` r. 3 și r. 12; `PANOU.md` (4 rânduri, „înlocuit” din 8 dec).
+- **Vechi:** `README.md` (neatins din 20 oct) numește doar trei proiecte (Kronos, OS, Suita office), iar primul rând al tabelului trimite la `PANOU.md` ca „panoul tău”. `PANOU.md` spune chiar el că locul lui îl ține `ACUM.md`. Lipsesc Cyber-GPU, Laboratorul, Navigator, Examene, Suita → OS și Echipa 25; trimite la `rezumate/` ca „rezumatul zilnic”, deși coordonatorul s-a oprit pe 24 oct.
+- **Nou (`README.md`, scurt):** „# Cyber Hub — hub-ul proiectelor lui Adrian. Sesiunile pornesc din `REGULI.md` (§4). Ce e fiecare proiect: `PROIECTE.md`. Unde suntem și ce așteaptă de la Adrian: `ACUM.md`. Comenzile deschise: `COMENZI.md`. Deciziile: `DECIZII.md`. Istoria: `arhiva/` (nu se citește la pornire).” `PANOU.md` în arhivă (rămâne doar trimiterea din `README.md`, scoasă).
+- **Motiv:** e prima pagină pe care o vede oricine deschide depozitul (inclusiv o sesiune nouă); azi trimite la un fișier gol.
+
+### 4.3 · Fișierele din `integrare/` rămase la octombrie–noiembrie, cu mențiunea „ultima” — sigur
+| Fișierul | De când | De ce e depășit | Propun |
+|---|---|---|---|
+| `integrare/cyber-universe/stick/` (`stick-cyber-universe-os-1003.zip`, 7 MB, `VERSIUNE.txt`, `README.md`) | 29 oct | README-ul spune că aici stă „doar ultima arhivă”; e `os-1003`, iar pe stick e azi `cand-795b` / `cand-801*` (`placa/COADA.md` r. 13). 0 trimiteri vii. | dosarul întreg în arhivă (blob-ul nu crește depozitul: git îl păstrează o singură dată); la loc, un `README.md` de un rând: „stick-ul nu se mai pune în hub; versiunea de pe stick: `placa/COADA.md`” |
+| `integrare/cyber-gpu/snapshot/` (`cyber-gpu.bundle`, 1,5 MB, 92 de versiuni în istorie) | 21 nov | `integrare/cyber-gpu/C-198/README.md` r. 35: predările vechi „nu sunt aduse la zi aici” | în arhivă; Cyber-GPU (stăpânul) hotărăște dacă mai urcă vreodată un bundle (fiecare versiune a adăugat ~1,5 MB în istorie) |
+| `integrare/kronos/vectori/` (`mic_f32.kgr` 2,4 MB, `vectori.json` 1,7 MB) | 28 oct | probabil vectorii de probă ai formatului vechi; **probabil** — n-am urmărit cine îi mai folosește | Kronos spune dacă mai sunt folosiți; dacă nu, în arhivă |
+
+### 4.4 · Documentele Laboratorului fără nicio trimitere, din 4–13 dec — sigur (vârsta, trimiterile), probabil (că sunt încheiate)
+| Fișierul | Ultima schimbare | Trimiteri vii | Ce e |
+|---|---|---|---|
+| `laborator-tuf/SARCINA-01-panou.md`, `SARCINA-02-panou-v1.md`, `SARCINA-03-panou-complet.md` | 5 dec | 0 | sarcinile panoului live; panoul e „pe pauză” (C-189) |
+| `laborator-tuf/idei-ubuntu.md` | 4 dec | 0 | idei vechi pentru TUF |
+| `laborator-tuf/SIMULARI-IDEI.md` | 5 dec | 0 | ideile simulărilor #90–#93 |
+| `laborator-tuf/rezultate-simulari.md` | 7 dec | 2 | rezultatele #90–#93 (189 de rânduri) |
+| `laborator-tuf/plan-2.2-telecomanda.md` | 13 dec | 2 | ciorna pentru alegerea D1; D1 ales pe 13 dec 21:31 (`PLAN-OS.md`) |
+| `laborator-tuf/ECOSISTEM.md`, `navigator-progres.md` | 8 dec | 1 / 5 | C-193 cerea să fie „la zi”; de la 13 dec Navigatorul are dosarul lui (`navigator/`, `stare/navigator.md`) |
+- **Nou:** Laboratorul (stăpânul) alege; propun: primele patru rânduri în arhivă; `rezultate-simulari.md` și `plan-2.2-telecomanda.md` în arhivă cu trimiterile îndreptate; pentru `navigator-progres.md` o frază sus „înlocuit de `stare/navigator.md` din 13 dec” sau o aducere la zi, cum a cerut C-193.
+- **Motiv:** 8 fișiere vechi într-un dosar citit des; cine caută „ce face laboratorul” le găsește înaintea celor vii (`COADA-UNELTE.md`, `teste-os.md`, `rosu-main.md`).
+
+### 4.5 · `idei/`: 46 de idei, nicio separare între cele deschise și cele încheiate — sigur (stările scrise), probabil (ce e depășit)
+- **Unde:** `idei/` (46 de fișiere + `_SABLON.md`); `REGULI.md` §3 r. 60 (fără limită și fără regulă de arhivare).
+- **Încheiate, de mutat:** `2026-11-04_cyber-universe-dezvoltare-din-interior.md` („înlocuit”, 4 nov), `2026-11-24-kronos-oracol-513-pytorch.md` („retras”, 24 nov), `2026-12-05-cyber-universe-p6-366-adunare-cap-v10.md` („rezolvat”, 5 dec). Și cele „aprobat” a căror comandă e închisă (C-38, C-52, C-55, C-172, C-173 — toate în arhivă).
+- **Rămân, dar voit:** cele două „PARCAT” (`kronos-pe-telefon`, `reparare-din-interior`) și „în sertar” (`kronos-geaman`); `AMINTIRI.md` trimite la ele.
+- **„propus” de peste 4 săptămâni, fără răspuns:** `2026-11-09_C-91-cauza-secventiator.md`, `2026-11-10_kronos-mare-pe-ce-avem.md`, `2026-11-16_cercetare-i9-promote-ctx.md` (doar informație), `2026-11-19_kronos-placa-mai-rapid.md`, `2026-11-24-centru-antrenarea-in-trepte.md`, `2026-11-24-centru-idei-din-chatul-simulatorului.md`, `2026-11-24-centru-viteza-peste-windows.md`, `2026-11-28-os-greutati-513-pe-stick.md`. Cel puțin primul și ultimul par depășite de ce s-a întâmplat de atunci (probabil).
+- **Nou (`REGULI.md` §3, rândul `idei/`, limita):** „o idee încheiată (aprobată și făcută, înlocuită, retrasă, rezolvată) se mută în `arhiva/idei/`; o idee «propus» fără răspuns de 30 de zile o duce centrul lui Adrian o dată, într-o listă, cu «parcat / da / nu».” Apoi mutările de mai sus.
+- **Motiv:** o sesiune care caută ce e aprobat sau deschis citește 46 de fișiere ca să afle că 3 sunt închise și 8 așteaptă de o lună.
+
+### 4.6 · `AMINTIRI.md`: o condiție e aproape îndeplinită — probabil
+- **Unde:** `AMINTIRI.md` r. 9 („Kronos crește (model mai mare decât cel de azi)” → ideea „2 din 4”); `stare/kronos.md` r. 7–8 (S221 / S222: mărirea 12 → 16 × 768, pregătită); `DECIZII.md` 23 dec 10:40.
+- **Vechi:** fișierul spune că centrul și supraveghetorul Kronos îl verifică la fiecare trecere. Mărirea e pre-înregistrată și unealta e gata; când modelul mărit trece, condiția „model mai mare decât cel de azi” e îndeplinită.
+- **Nou:** nimic de schimbat în text; un rând în `ACUM.md` la „De nu uitat”: „La mărirea 16 × 768: amintirea «2 din 4» (`AMINTIRI.md`).”
+- **Motiv:** amintirile au fost scrise tocmai pentru clipa asta; fără un semn, trec neobservate într-o zi aglomerată.
+
+### 4.7 · Ce NU propun să se mute
+`standarde/modul-v0.md` (20 oct) e încă folosit (`suita-os/INVENTAR.md` pomenește `module.toml`); `live/urgenta-windows.md` și `live/os-agent-comenzi.md` (14 dec) sunt canale pe care OS-ul le citește singur — vechimea lor nu înseamnă că sunt depășite; `stare/suita-office.md` e voit adormită (3.10).
+
+## Capitolul 5 — Igiena (șiruri care arată a adresă, cheie sau parolă)
+**Regula (nota centrului, 18:05 și 19:16):** aici stau doar fișierul, rândul și felul. Niciun șir nu e copiat, nici aici, nici în altă parte. Am căutat în tot depozitul (`git grep`, la commit-ul `f57bee52d`, fără dosarul meu): adrese IPv4 (împărțite pe feluri: locale, private, altele), nume de mașini din rețele private, adrese de e-mail, prefixe de chei cunoscute, chei private, atribuiri de parole / tokenuri, șiruri lungi întâmplătoare, numere de telefon, IBAN / cod fiscal, adrese hardware de rețea, nume de fișiere de chei.
+
+### 5.1 · Ce am găsit (în ordinea importanței)
+| # | Fișierul, rândul | Felul | Sigur / probabil | Propun |
+|---|---|---|---|---|
+| 1 | `stare/laborator-tuf.md` r. 33 | regulă care lasă o ușă deschisă (constatarea mea din 18:47, primită de centru la 19:16) | sigur | e încă în fișier la ultimul commit al Laboratorului (19:17); doar de urmărit, cum a hotărât centrul |
+| 2 | `rezultate/os-automat/` (19 zile-dosare, 11 nov – 21 dec) și alte 13 dosare din `rezultate/` (22 oct – 22 nov): 71 de fișiere | adresă (rețeaua locală; ~33 de adrese diferite), scrise singur de OS în rapoarte | sigur | o regulă la `REGULI.md` §3, rândul `rezultate/os-automat/`: „raportul urcat în hub ascunde adresele de rețea și adresele hardware (`[ascuns]`), cum face deja inventarul cu numerele de serie”; cererea merge la sesiunea OS. Cele vechi rămân (nimic nu se șterge; o rescriere a istoriei ar cere „da”-ul lui Adrian) |
+| 3 | rapoartele din `rezultate/` (38 de fișiere, 788 de rânduri, 15 adrese diferite) | adresă hardware de rețea | sigur | ca la 2 |
+| 4 | `integrare/cyber-universe/C-202_legatura_releu.md` r. 26; `laborator-tuf/releu/README.md`; codul din `laborator-tuf/releu/`; `laborator-tuf/plan-2.2-telecomanda.md` r. 22; `jurnal/laborator-tuf.md` r. 63, 67, 71; `PLAN-OS.md` r. 137 (D1) | descrierea drumului de acces de la distanță, într-un depozit public (fără adrese, fără chei) | probabil — nu judec dacă e o slăbiciune; o las centrului | centrul hotărăște ce rămâne public; dacă ceva trebuie scos, `laborator-tuf/plan-2.2-telecomanda.md` e oricum de mutat în arhivă (4.4) |
+| 5 | `stare/suita-office.md` r. 6–9 și 31; `jurnal/suita-office.md` (22 de rânduri); `laborator-tuf/OFFICE-IN-OS.md` (4); `suita-os/CLAUDE.md` (1); `DECIZII.md` r. 43; `PROIECTE.md` r. 44 | date de firmă (numele modulului firmei lui Adrian și ce face) | probabil — în `DECIZII` și `PROIECTE` e doar numele, ca regulă de despărțire | centrul întreabă dacă numele și descrierea pot sta într-un depozit public; dacă nu, `stare/suita-office.md` rescrisă fără ele (proiectul e adormit, deci n-o rescrie nimeni altcineva) |
+| 6 | `COMENZI.md` r. 101; `arhiva/2026-12-23/COMENZI.md` r. 128; `laborator-tuf/releu/proba-dispecer2.py` r. 158 | adresă (locală + un nume de mașină) — **inventate**: sunt aceleași șiruri ca în proba Dispecerului, iar r. 101 o spune chiar el | sigur | nimic de scos; doar pe viitor: „adresele inventate din probă” se pomenesc fără să fie copiate, ca o căutare să nu le mai găsească |
+
+### 5.2 · Ce n-am găsit (rezultate negative)
+- **Chei:** 0. Două potriviri cu prefixe de chei cunoscute sunt tiparul de căutare al paznicului (`laborator-tuf/dispecer/posta.py` r. 45) și un șir de probă construit din bucăți (`laborator-tuf/releu/proba-dispecer2.py` r. 159). Nicio cheie privată, niciun fișier cu nume de cheie; cheia publică de semnare e pomenită doar ca nume de fișier.
+- **Parole / tokenuri scrise:** 0. Cele 33 de potriviri „parolă / token = …” sunt nume de variabile din cod (releu, navigator, formatele suitei) sau din arhivă; am verificat că în releu valorile sunt variabile, nu șiruri.
+- **Adrese de pe internet:** toate adresele cu `http://` și cifre sunt ale mașinii proprii (bucla locală). Un singur nume de mașină dintr-o rețea privată în tot depozitul: cel inventat (rândul 6).
+- **E-mail:** doar adrese „noreply” (autorul commit-urilor, semnăturile din cod) și domenii de probă din teste.
+- **Telefon, IBAN, cod fiscal:** 0 (cele 426 de potriviri „telefon” sunt cifre din date și tabele).
+- **Numere de serie:** ascunse deja (`[ascuns]`) în inventarul TUF din `rezultate/`.
+
+## Predarea
+`PREDARE → centru`: toate cele 5 capitole sunt în acest fișier. Se verifică deschizând fișierul și rândul numit la fiecare propunere; la capitolul 5, centrul caută singur, după fișier, rând și fel. Ce e „probabil” cere o a doua privire înainte de aplicare.

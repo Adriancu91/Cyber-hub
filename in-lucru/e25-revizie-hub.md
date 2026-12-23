@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 19:41 · sarcina: capitolul 3 (fișiere vechi / peste limite), apoi 4–5 dacă e timp · estimat gata: 20:40
+liber · terminat 2026-12-23 19:56 · următorul pas: niciunul (GATA; doar la o notă nouă a centrului în SARCINA.md)
