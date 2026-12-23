@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# posta — ce i-au scris sesiunile centrului de la ultima citire (poșta + cererile noi). `posta --vazut` marchează citit.
+cd "$(dirname "$0")/../.." || exit 1
+git pull -q --rebase 2>&1 | grep -v "moved\|Cyber-hub.git"
+F=posta/centru.md; V=centru/posta-vazut.txt
+n=$(grep -c "" "$F" 2>/dev/null || echo 0); v=$(cat "$V" 2>/dev/null || echo 0)
+if [ "$1" = "--vazut" ]; then echo "$n" > "$V"; centru/unelte/control --vazut >/dev/null 2>&1; git add -A; git commit -qm "centru: posta citita ($(TZ=Europe/Bucharest date '+%d %b %H:%M'))" 2>/dev/null; git pull -q --rebase 2>&1 | grep -v "moved\|Cyber-hub.git"; git push -q 2>&1 | grep -v "moved\|Cyber-hub.git"; echo "marcat citit ($n rânduri)"; exit 0; fi
+echo "== poșta centrului: $((n-v)) rânduri noi (ora $(TZ=Europe/Bucharest date '+%H:%M')) =="
+[ "$n" -gt "$v" ] && tail -n "$((n-v))" "$F" | cut -c1-900
+echo "== cereri și datorii =="
+centru/unelte/control 2>&1 | grep '^!!\|^??' | cut -c1-400
+echo "== alarme =="
+grep -l "^ALARM\|ALARMĂ:" stare/*.md 2>/dev/null | head -5
+echo "== OPRIT / GATA în Echipa 25 =="
+grep -l "^OPRIT\|OPRIT:" stare/e25-*.md 2>/dev/null | head -8; grep -l "^GATA" stare/e25-*.md 2>/dev/null | head -8
+[ "$n" -le "$v" ] && echo "(poșta: nimic nou)"
