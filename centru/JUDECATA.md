@@ -55,6 +55,7 @@ Fable, la rândul lui, **lasă mereu pași pentru Opus**: orice studiu se termin
 - **Cifre spuse din memorie.** → §3 punctul 2.
 
 - **Lista sarcinilor programate umple contextul** (23 dec): `list_triggers` varsă toate textele sarcinilor. ID-urile sunt în `centru/SABLOANE.md`; pornești direct cu `fire_trigger`, fără listă.
+- **Un „da” fără obiect nu e o aprobare** (23 dec 10:45): Adrian a scris „Am dat da” despre cererile de aprobare din aplicație; centrul l-a trecut ca „da” la două întrebări deschise și a scos fișiere. Regula: dacă „da”-ul nu răspunde la o singură întrebare pusă în mesajul dinainte, întrebi „la ce?” înainte de orice scriere în `DECIZII.md`.
 
 ## 6. Economia (aceeași pe orice model)
 - Un apel în loc de zece: `stare` + `control`; Dispecerul (`stare`, `context <categorie>`) în loc de citit fișiere întregi.
