@@ -1,45 +1,48 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-23 11:15 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-23 11:20 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-23 11:15, acum)
-- **Ce ruleaza acum:** lista automata a ajuns la ultimul pas, **[6/6] antrenare punct-513**, si e inca in lucru. Calculatorul e pornit de aproximativ 5 ore si 41 de minute. Nu exista lucrari in coada.
-- **Testul pe placa video (nr. 2):** toti pasii au trecut, cu 3.509.429 scrieri. Rapoartele au fost trimise in hub cu succes.
-- **Abateri:**
-  - Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi.
-  - Firul 28 s-a oprit fortat (cod -9), iar jurnalul nu spune de ce.
-- **Memorie:** folositi aproximativ 7 GiB, liberi aproximativ 120 GiB. Reteaua merge (100 Mb/s).
-- **Lipsesc din date:** nu am primit pasi, viteza, pierderi sau temperatura pentru antrenare.
+## Rezumatul lui Claude (2026-12-23 11:20, acum)
+**Acum:** calculatorul e pornit de aproximativ 5 ore și 47 de minute. Lista automată s-a terminat, iar sistemul a rămas pornit. Ultima pornire a fost `kronos` cu modelul 513. A început ciclul de test Q-18 (lista cozii pe cand-801d). Nu rulează nicio lucrare. Memoria e liberă în mare parte: ~120 GiB liberi, ~7 GiB folosiți.
+
+**Testul pe placa video nr. 2** a trecut toți pașii (3.509.429 scrieri). 11 scrieri au fost refuzate pentru că erau în afara zonei permise, toate la pasul `i8e-golden`. Rapoartele au fost trimise în hub fără eroare.
+
+**Abateri:**
+- **Ciclul Q-17 a EȘUAT:** antrenarea #513 pe placă (în memoria plăcii video) NU TRECE. Din rularea lungă de 17.000 de pași s-au rulat doar 6.
+- **Firul 28 a fost oprit forțat** (cod -9).
+- Starea listei automate arată încă „în lucru”, deși jurnalul spune că lista s-a terminat.
+
+Jurnalul nu conține cifre de viteză, pierderi sau temperatură.
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 0 min, fara Claude)
+## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 20450.45 s
+pornit de 20791.82 s
 $ mem
-memorie: libera 123561 MiB, folosita 7357696 KiB (heap 44791 / 7121676 KiB)
+memorie: libera 123561 MiB, folosita 7357696 KiB (heap 44787 / 7121676 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 26570, primite 42284
+  pachete trimise 27742, primite 43497
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000000c, RDT 0000000b, TDH 0000000a, TDT 0000000a (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000009, RDT 00000008, TDH 0000001e, TDT 0000001e (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261223-0534-2.txt); ultimul rand pornit: [6/6] antrenare punct-513
+in lucru (/usb/auto/raport-20261223-1120.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[20411.220] INFO  gpu: gpu0: i12-q8-matvec: TRECE
 [20411.220] INFO  gpu: gpu0: i13-strat: TRECE
 [20411.220] INFO  gpu: gpu0: i14-simbol: TRECE
 [20411.220] INFO  gpu: gpu0: bus-master-oprit: TRECE
 [20411.220] INFO  gpu: gpu0: tur-dupa: TRECE
+[20481.700] INFO  ciclu-test Q-17: capatul in starea cozii: da (ESUAT CICLU ESUAT: antrenare #513 pe placa (arena in VRAM): NU TRECE (vezi randurile de mai sus); rularea lunga (--pasi-513 17000; REZULTAT: 6 rulate, 0 refuzate, 204)
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
