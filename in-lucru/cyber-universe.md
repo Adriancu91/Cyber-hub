@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 00:37 · sarcina: C-210 M-2 „P comun” (a patra formă a probei --stare-ram, PREDAREA 253b531) · estimat gata: 01:40
+liber · terminat 2026-12-24 01:10 · următorul pas: cele 4 ramuri ale Laboratorului (wip/tuf-sdoc, -foi, -docx, -pdf-adnotari), apoi restul „Primele 10” e25-revizie-os, apoi drumul DP (6fd4dce)
