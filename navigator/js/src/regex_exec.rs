@@ -62,10 +62,6 @@ pub struct Prog {
     ncounters: u32,
     unicode: bool,
     vmode: bool,
-    /// What a match must begin with, so that the places where it cannot begin are passed over: 0 = anything,
-    /// 1 = only the start of the text (`^` without `m`), 2 = the code unit `lit` (a plain character of the BMP, no `i`).
-    pub first: u8,
-    pub lit: u16,
 }
 
 #[derive(Debug)]
@@ -525,13 +521,7 @@ pub fn compile(p: &Pattern, flags: &str) -> Result<Prog, CompileError> {
     c.node(&p.root, &cx)?;
     c.emit(I::Save(1));
     c.emit(I::Match);
-    // (Every match runs the code from its start, in order, until the first instruction that is not a `Save`.)
-    let (first, lit) = match c.code.iter().find(|i| !matches!(i, I::Save(_))) {
-        Some(I::Start { multi: false }) => (1, 0),
-        Some(I::Char { c, icase: false, back: false }) if *c < 0xD800 => (2, *c as u16),
-        _ => (0, 0),
-    };
-    Ok(Prog { code: c.code, classes: c.classes, backrefs: c.backrefs, ncap: p.group_count, ncounters: c.counters, unicode, vmode: flags.contains('v'), first, lit })
+    Ok(Prog { code: c.code, classes: c.classes, backrefs: c.backrefs, ncap: p.group_count, ncounters: c.counters, unicode, vmode: flags.contains('v') })
 }
 
 enum Bt {

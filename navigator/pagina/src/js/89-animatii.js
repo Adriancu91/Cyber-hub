@@ -594,8 +594,19 @@ function boxFour(v) {
   const [a, b = a, c = a, d = b] = n;
   return [a, b, c, d, ...fill].join(' ');
 }
+/** The layers of a value of many layers (CSS Backgrounds 3, „repeatable list”): when there are not as many on both sides,
+ * each list is said again until both have the least common multiple. */
+const LAYERED = /^(?:background-position(?:-[xy])?|mask-position(?:-[xy])?|background-size|mask-size)$/;
+function layersBetween(prop, a, b, k) {
+  const x = cssList(a, ','), y = cssList(b, ',');
+  if (x.length === y.length || x.length === 0 || y.length === 0 || x.length * y.length > 1024) return undefined;
+  const gcd = (p, q) => (q === 0 ? p : gcd(q, p % q)), n = (x.length * y.length) / gcd(x.length, y.length), out = [];
+  for (let i = 0; i < n; i++) { const v = smooth(prop, asciiTrim(x[i % x.length]), asciiTrim(y[i % y.length]), k); if (v === null || v === undefined) return null; out.push(v); }
+  return out.join(', ');
+}
 function smooth(prop, a, b, k) {
   if (a === b) return b;
+  if (LAYERED.test(prop)) { const v = layersBetween(prop, a, b, k); if (v !== undefined) return v; }
   // (Images do not move by their numbers: a gradient goes to another one at once, CSS Images 3, 2.)
   if (/^(?:background-image|border-image-source|mask-border-source|mask-image|list-style-image)$/.test(prop)) return null;
   if ((prop === 'transform-origin' || prop === 'perspective-origin') && a.split(/\s+(?![^()]*\))/).length !== b.split(/\s+(?![^()]*\))/).length) { const z = (t) => (t.split(/\s+(?![^()]*\))/).length === 2 ? `${t} 0px` : t); a = z(a); b = z(b); }
@@ -1063,6 +1074,7 @@ function computedOne(el, prop, v, base) {
   if (word === 'inherit' || (word === 'unset' && /^(?:color|visibility|cursor|direction|font|letter-spacing|line-height|text-align|text-indent|text-shadow|text-transform|white-space|word-spacing|list-style|border-spacing|border-collapse|fill|stroke|accent-color|caret-color|quotes)/.test(prop))) { const p = hParent(el.id); const x = p === null || hKind(p) !== ELEMENT ? '' : styleOf(S(wrap(p)), prop); if (prop === 'offset-rotate' && /\d\S*\s+(?:auto|reverse)$/.test(x)) { const l = x.split(/\s+/); return `${l[1]} ${l[0]}`; } return /(?:opacity|threshold)$/.test(prop) && NUMBER.test(x) ? short(Math.max(0, Math.min(1, +x))) : x; }
   if (word === 'revert' || word === 'revert-layer') return base();
   if (prop === 'transform-origin' || prop === 'perspective-origin') { if (word === 'initial' || word === 'unset') return '50% 50%'; const o = originComputed(v); if (o !== null) v = o; }
+  if (/^(?:background|mask)-position-[xy]$/.test(prop) && /[a-z]{3}/i.test(v) && !/\(/.test(v)) { const o = axisComputed(v); if (o !== null) v = o; }
   if (word === 'initial' || word === 'unset') { const x = FIRST[prop] ?? INITIAL.get(prop) ?? firstWord(el, prop); if (x !== undefined) return x; }
   if (word === 'currentcolor') { if (prop !== 'color') return styleOf(el, 'color'); const p = hParent(el.id); return p === null || hKind(p) !== ELEMENT ? 'rgb(0, 0, 0)' : styleOf(S(wrap(p)), 'color'); }
   if (prop === 'font-size' && Object.hasOwn(SIZE_WORDS, word)) { const p = hParent(el.id), k = SIZE_WORDS[word]; return k > 2 ? `${k}px` : `${short(k * (p === null || hKind(p) !== ELEMENT ? 16 : parseFloat(styleOf(S(wrap(p)), 'font-size')) || 16))}px`; }

@@ -1124,6 +1124,11 @@ fn value(property: &str, v: &str) -> String {
             return t;
         }
     }
+    if matches!(property, "background-position-x" | "background-position-y" | "mask-position-x" | "mask-position-y") && !v.contains('(') {
+        if let Some(t) = axis_computed(v) {
+            return t;
+        }
+    }
     if matches!(property, "translate" | "scale" | "rotate") {
         if let Some(t) = own_transform(property, &v.to_ascii_lowercase()) {
             return t;
@@ -1315,4 +1320,29 @@ pub(crate) fn origin_computed(v: &str) -> Option<String> {
         out.push_str(&word(z));
     }
     Some(out)
+}
+
+/// `background-position-x` / `-y` as computed: in each layer the words as percentages, `right 10px` as `calc(100% - 10px)`.
+pub(crate) fn axis_computed(v: &str) -> Option<String> {
+    let mut out = Vec::new();
+    for layer in v.split(',') {
+        let l: Vec<String> = layer.split_whitespace().map(|w| w.to_ascii_lowercase()).collect();
+        let far = |t: &str| match t { "left" | "top" => Some(0.0), "center" => Some(50.0), "right" | "bottom" => Some(100.0), _ => None };
+        match l.as_slice() {
+            [a] => out.push(far(a).map(|n| format!("{n}%")).unwrap_or_else(|| a.clone())),
+            [a, o] if far(a).is_some_and(|n| n != 50.0) => {
+                if far(a) == Some(0.0) {
+                    out.push(o.clone());
+                } else if let Some(n) = o.strip_suffix('%').and_then(|n| n.parse::<f64>().ok()) {
+                    out.push(format!("{}%", 100.0 - n));
+                } else if o.ends_with("px") {
+                    out.push(format!("calc(100% - {o})"));
+                } else {
+                    return None;
+                }
+            }
+            _ => return None,
+        }
+    }
+    Some(out.join(", "))
 }

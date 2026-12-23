@@ -1997,3 +1997,19 @@ function originPx(v, w, h) {
   const x = one(l[0], w), y = one(l[1], h), z = l.length === 3 ? one(l[2], 0) : 0;
   return x === null || y === null || z === null ? null : `${px(x)} ${px(y)}${z !== 0 ? ` ${px(z)}` : ''}`;
 }
+
+/** `background-position-x` / `-y` as computed: in each layer the words as percentages, `right 10px` as `calc(100% - 10px)`. */
+function axisComputed(v) {
+  const out = [];
+  for (const layer of v.split(',')) {
+    const l = lower(asciiTrim(layer)).split(/\s+/), far = { left: 0, top: 0, center: 50, right: 100, bottom: 100 };
+    if (l.length === 1) out.push(Object.hasOwn(far, l[0]) ? `${far[l[0]]}%` : l[0]);
+    else if (l.length === 2 && Object.hasOwn(far, l[0]) && l[0] !== 'center') {
+      const m = /^([+-]?(?:\d+\.?\d*|\.\d+))(%|px)$/.exec(l[1]);
+      if (m === null) return null;
+      if (far[l[0]] === 0) out.push(l[1]);
+      else out.push(m[2] === '%' ? `${+(100 - +m[1]).toFixed(4)}%` : `calc(100% - ${l[1]})`);
+    } else return null;
+  }
+  return out.join(', ');
+}
