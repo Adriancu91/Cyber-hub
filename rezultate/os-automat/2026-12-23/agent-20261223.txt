@@ -150,3 +150,34 @@ Nicio eroare si niciun avertisment. Jurnalul contine doar note de rutina ale pla
 
 **Altele:** in folderul de lucrari nu e nicio lucrare in asteptare.
 
+2026-12-23 08:26 tura 81
+**Acum:** lista automata e la pasul 5 din 6, un test pe placa video de 170.000 de pasi (raport: raport-20261223-0534-2.txt). Nu exista lucrari separate.
+
+**Cifre:** calculatorul merge de ~2 h 52 min. Memorie folosita ~7,2 GiB, libera ~120 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Lipsesc:** jurnalul nou nu arata cati pasi s-au facut, viteza, pierderile sau temperatura.
+
+**Abateri:** nicio eroare sau avertisment. Jurnalul are doar mesaje obisnuite ale placii video, care se repeta la fiecare ~20–40 ms. Testul 5/6 inca nu s-a terminat.
+
+2026-12-23 08:37 tura 86
+**Ce ruleaza:** lista automata e la testul 5 din 6 (test-placa, planificat la 170.000 de pasi). Jurnalul nu arata inca pasi facuti, viteza sau pierderi. Calculatorul e pornit de circa 3 ore.
+
+**Placa video:** 67,4 °C, incarcata 100% (memoria ei 74%). Ceasul nucleului e 1935 MHz, al memoriei 9501 MHz, in starea de performanta maxima (P0).
+
+**Putere:** placa consuma in medie circa 278 W, din limita de 290 W. Exista o incetinire (cod 0x4), dar nu e din cauza temperaturii.
+
+**Memoria calculatorului:** circa 7,2 GiB folositi, circa 120 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente, toate citirile placii au reusit. Jurnalul are doar note obisnuite despre lucrul placii video. Nu sunt lucrari in coada.
+
+2026-12-23 08:48 tura 91
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video de 170.000 de pasi (lot 6, salvare la fiecare 4.000). Jurnalul nou nu arata inca pasul atins, viteza sau pierderile.
+
+**Placa video:** 66 °C, incarcare 100%, memoria placii la 69%, nucleu la 1920 MHz, memorie la 9501 MHz, la performanta maxima (P0).
+
+**Putere:** 279 W din limita de 290 W. Placa e franata usor (cod 0x04, probabil limita de putere), nu din cauza temperaturii.
+
+**Calculatorul:** pornit de aproximativ 3 ore si 14 minute. Memorie folosita aproximativ 7,2 GiB, libera aproximativ 120 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare sau avertisment. Nu e nicio lucrare in /usb/lucrari.
+
