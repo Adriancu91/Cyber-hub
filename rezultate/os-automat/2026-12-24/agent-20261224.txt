@@ -1,0 +1,25 @@
+2026-12-24 00:03 tura 66
+Ruleaza lista automata, pasul 3 din 6: testul de placa cu 170000 de pasi planificati. Calculatorul e pornit de aproximativ 2 ore si 20 de minute.
+Placa video: 64,7 °C, nucleul la 1950 MHz incarcat 99%, memoria la 9501 MHz incarcata 65%, stare de performanta maxima (P0).
+Consum: intre 252 si 259 W, sub limita de 290 W. Nu exista incetinire termica.
+Memoria calculatorului: aproximativ 5,2 GiB folositi si 125421 MiB liberi. Reteaua e conectata la 100 Mb/s.
+Nu apar erori sau avertismente. Jurnalul nu arata inca pasii parcursi, viteza sau pierderile pentru testul in curs.
+
+2026-12-24 00:14 tura 71
+**Acum:** lista automata e la testul 5 din 6 (test-placa, tinta 170.000 de pasi, punct de salvare la fiecare 4.000). Calculatorul merge de circa 2 ore si 30 de minute.
+
+**Cifre:** jurnalul nou nu arata pasii facuti, viteza, pierderile sau temperatura. Memoria e libera aproape toata: circa 120 GiB liberi, circa 7,2 GiB folositi. Reteaua e conectata la 100 Mb/s.
+
+**Jurnalul:** contine doar scrieri repetate in registrele placii video, nivel INFO, fara erori sau avertismente. Nota repetata „sonerie scrisa fara recitire” e informativa.
+
+**De urmarit:** testul 5/6 nu s-a terminat inca, iar raportul se scrie in /usb/auto/raport-20261223-2144.txt. Nu e nicio lucrare in coada.
+
+2026-12-24 00:25 tura 76
+**Acum ruleaza:** lista automata, pasul 5 din 6, un test pe placa video de 170.000 de pasi. Raportul se scrie in /usb/auto/raport-20261223-2144.txt.
+
+**Progres:** jurnalul nou nu arata inca pasul atins, viteza, pierderile sau temperatura. Contine doar scrieri repetate in registrele placii video, la cateva sutimi de secunda distanta.
+
+**Calculatorul:** pornit de aproximativ 2 ore si 41 de minute. Memorie libera circa 120 GiB, folosita circa 7,2 GiB. Reteaua merge (100 Mb/s). Nu exista lucrari in coada.
+
+**Abateri:** nicio eroare si niciun avertisment. Toate randurile sunt informative, inclusiv nota repetata despre soneria canalului „scriere fara recitire”.
+
