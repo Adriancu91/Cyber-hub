@@ -382,3 +382,4 @@
 - 2026-12-22 23:20 · K-C1 amânată (OS n-a confirmat la 21:00; pachetul e pe stick, 5 / 5 sume); placa în Windows fără rulare Kronos la noapte. C-208 preluat (poșta, după etapa 2).
 - 2026-12-23 02:20 · OS-ul a confirmat K-C1 (DA pe `0bd3ca7`+, `cand-801d`); pornirea o hotărăște centrul (23 dec ziua sau 23→24). Nimic pe placă în Windows; nicio comandă nouă pentru Kronos.
 - 2026-12-23 05:00 · Cererea centrului (03:10) pentru K-C1: copia obișnuită a lui `bucata_00027.bin` în `C:\Kronos\cyber-test\pentru-centru\` pusă în coada executantului (S220, aprobat, doar disc); confirmarea apare în cyberspace `plan/coada.md`. Nicio comandă nouă.
+- 2026-12-23 08:15 · S220 verificată (copia `bucata_00027.bin`, suma bună); K-C1 rulează în OS din 05:34 (GATA ~10:45, nota ~12:45). Poșta C-208: M-1 făcut. CTX-1 de la examene primit, pentru pasul 4 din C-205. Nicio comandă nouă pentru Kronos.
