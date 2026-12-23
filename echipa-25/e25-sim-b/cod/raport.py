@@ -56,3 +56,33 @@ if l1 and b1 and b2:
         print("(b) %s: L1 %.4f, B0 media %.4f, zgomot %.4f, diferența %+.4f (%+.2f %%), 2× zgomot %.4f → %s" %
               (nume, l1[k], bm, zg, d, pct(l1[k], bm), 2 * zg, "trece" if t else "pică"))
     print("(b) în total:", "TRECE" if ok else "PICĂ")
+
+print("== SIM-3b ==")
+lb, bb1, bb2 = (citeste("sim3b", n) for n in ("L1b-s1", "B0b-s1", "B0b-s2"))
+for nume, r in (("B0b s1", bb1), ("B0b s2", bb2), ("L1b s1", lb)):
+    if r:
+        print("%s  bun %.4f  fără %.4f  la întâmplare %.4f  text %.4f" % (
+            nume, r["bpo_raspuns_pasaj_bun"], r["bpo_raspuns_fara_pasaj"], r["bpo_raspuns_pasaj_intamplare"],
+            r["bpo_text_obisnuit"]))
+if lb:
+    for h in lb["istoric"]:
+        if "drum_bun" in h:
+            print("  pe drum, pasul %d: bun %.4f, fără %.4f → %+.1f %%" % (h["pas"], h["drum_bun"], h["drum_fara"],
+                                                                         pct(h["drum_bun"], h["drum_fara"])))
+    bun, fara, intp = lb["bpo_raspuns_pasaj_bun"], lb["bpo_raspuns_fara_pasaj"], lb["bpo_raspuns_pasaj_intamplare"]
+    a_ = bun <= 0.8 * fara and bun <= 0.8 * intp
+    print("(a) bun față de fără: %+.1f %%, față de la întâmplare: %+.1f %% →" % (pct(bun, fara), pct(bun, intp)),
+          "TRECE" if a_ else "PICĂ")
+if lb and bb1:
+    ok = True
+    for k, nume, zg3 in (("bpo_raspuns_fara_pasaj", "răspunsuri fără pasaj", 0.0107), ("bpo_text_obisnuit", "text obișnuit", 0.0024)):
+        if bb2:
+            bm, zg, de_unde = (bb1[k] + bb2[k]) / 2, abs(bb1[k] - bb2[k]), "B0b s1/s2"
+        else:
+            bm, zg, de_unde = bb1[k], zg3, "din SIM-3 (B0b are o singură sămânță)"
+        d = lb[k] - bm
+        t = d <= 2 * zg
+        ok &= t
+        print("(b) %s: L1b %.4f, B0b %.4f, zgomot %.4f (%s), diferența %+.4f, 2× zgomot %.4f → %s" %
+              (nume, lb[k], bm, zg, de_unde, d, 2 * zg, "trece" if t else "pică"))
+    print("(b) în total:", "TRECE" if ok else "PICĂ")
