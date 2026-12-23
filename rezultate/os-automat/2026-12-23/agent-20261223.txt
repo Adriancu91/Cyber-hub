@@ -235,3 +235,28 @@ Nicio eroare si niciun avertisment. Jurnalul contine doar note de rutina ale pla
 - **Retea:** conectata la 100 Mb/s, cu 19.278 pachete trimise si 33.479 primite.
 - **Abateri:** nicio eroare sau avertisment. Jurnalul noteaza doar ca semnalul catre placa video e trimis fara verificare ulterioara, ceea ce e informativ, nu o problema.
 
+2026-12-23 10:06 tura 126
+**Ruleaza:** lista automata, pasul 5 din 6: testul placii cu 170000 de pasi planificati. Calculatorul e pornit de circa 4 ore si 32 de minute. Jurnalul nu arata inca pasi facuti, viteza sau pierderi.
+
+**Placa video:** 67,6 °C, incarcare 100%, ceas 1920 MHz (memoria 9501 MHz), in starea de performanta maxima. Consuma 280 W din limita de 290 W.
+
+**Memorie:** 7,2 GiB folosite, 120 GiB libere. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare sau avertisment. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e de la temperatura; probabil e legat de consumul apropiat de limita. Notele repetate din jurnal ("scriere fara recitire", "fereastra cu Adrian P6-42") sunt doar informative.
+
+2026-12-23 10:17 tura 131
+**Ce ruleaza:** lista automata, pasul 5 din 6: testul placii video cu 170000 de pasi (raport in /usb/auto/raport-20261223-0534-2.txt). Nu exista lucrari separate in curs.
+**Cifre:** jurnalul nu arata inca pasii parcursi, viteza sau pierderile. Placa merge la 99% incarcare (memoria ei 73%), ceas 1920 MHz, memorie 9501 MHz, regim maxim (P0).
+**Temperatura si putere:** placa are ~67,7 °C. Consuma ~280 W din limita de 290 W.
+**Memoria calculatorului:** ~7,2 GiB folositi, ~120 GiB liberi. Calculatorul e pornit de ~4 h 43 min, iar reteaua e conectata (100 Mb/s).
+**Abateri:** nicio eroare. Placa semnaleaza o incetinire cu codul 0x4, care nu e de la caldura; probabil e legata de limita de putere.
+
+2026-12-23 10:28 tura 136
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video cu 170.000 de pasi planificati, loturi de 6 si salvare la fiecare 4.000 de pasi. Raportul se scrie in /usb/auto/raport-20261223-0534-2.txt.
+
+**Calculatorul:** pornit de aproximativ 4 ore si 54 de minute. Memorie folosita circa 7,2 GiB, libera circa 120 GiB. Reteaua merge la 100 Mb/s. Nu sunt lucrari in asteptare.
+
+**Jurnalul:** contine doar scrieri de rutina in placa video, repetate la cateva sutimi de secunda, toate marcate INFO. Nu apar erori sau avertismente.
+
+**Lipsesc:** in randurile noi nu apar pasul curent, viteza, pierderea sau temperatura, asa ca deocamdata nu se vede cat a avansat testul.
+
