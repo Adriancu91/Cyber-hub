@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-23 11:20 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-23 11:23 (ceasul OS-ului) · tura 2 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-23 11:20, acum)
+## Rezumatul lui Claude (2026-12-23 11:20; urmatorul la abatere sau la ~10 min)
 **Acum:** calculatorul e pornit de aproximativ 5 ore și 47 de minute. Lista automată s-a terminat, iar sistemul a rămas pornit. Ultima pornire a fost `kronos` cu modelul 513. A început ciclul de test Q-18 (lista cozii pe cand-801d). Nu rulează nicio lucrare. Memoria e liberă în mare parte: ~120 GiB liberi, ~7 GiB folosiți.
 
 **Testul pe placa video nr. 2** a trecut toți pașii (3.509.429 scrieri). 11 scrieri au fost refuzate pentru că erau în afara zonei permise, toate la pasul `i8e-golden`. Rapoartele au fost trimise în hub fără eroare.
@@ -20,17 +20,17 @@ Jurnalul nu conține cifre de viteză, pierderi sau temperatură.
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 20791.82 s
+pornit de 20934.06 s
 $ mem
-memorie: libera 123561 MiB, folosita 7357696 KiB (heap 44787 / 7121676 KiB)
+memorie: libera 123098 MiB, folosita 7832000 KiB (heap 44791 / 7121676 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 27742, primite 43497
+  pachete trimise 28011, primite 43809
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000009, RDT 00000008, TDH 0000001e, TDT 0000001e (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000001, RDT 00000000, TDH 0000000b, TDT 0000000b (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261223-1120.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
