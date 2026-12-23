@@ -181,3 +181,34 @@ Nicio eroare si niciun avertisment. Jurnalul contine doar note de rutina ale pla
 
 **Abateri:** nicio eroare sau avertisment. Nu e nicio lucrare in /usb/lucrari.
 
+2026-12-23 08:59 tura 96
+**Acum ruleaza:** lista automata, pasul 5 din 6: testul placii video, programat pentru 170.000 de pasi. Jurnalul nu arata inca pasul curent, viteza sau pierderile. Calculatorul e pornit de aproximativ 3 ore si 25 de minute. In dosarul de lucrari nu e nimic.
+
+**Placa video:** temperatura 67,3–67,4 °C, incarcare 100%, memoria placii folosita 70%. Ceasurile sunt 1935 MHz (nucleu) si 9501 MHz (memorie), in starea de performanta maxima (P0).
+
+**Putere:** placa trage in medie 280,5 W dintr-o limita de 290 W. Placa e franata usor pentru ca a atins limita de putere, nu din cauza caldurii.
+
+**Memoria calculatorului:** 7,2 GiB folositi, aproximativ 120 GiB liberi. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Toate citirile placii au reusit.
+
+2026-12-23 09:10 tura 101
+**Ce ruleaza:** lista automata, testul 5 din 6 (test-placa, adunare q8, lot 6, 170.000 de pasi). Raportul e in /usb/auto/raport-20261223-0534-2.txt. Jurnalul nou nu arata pasii facuti, viteza sau pierderile.
+
+**Placa video:** 67,4 °C, ceas nucleu 1920 MHz, ceas memorie 9501 MHz, stare P0. Nucleul e incarcat 99%, memoria placii 71%. Consuma 279 W, aproape de limita de 290 W.
+
+**Abateri:** apare un motiv de incetinire cu codul 0x04, dar nu e de la temperatura. Notele „scriere fara recitire” sunt doar informative. Nu sunt erori sau avertismente.
+
+**Calculator:** pornit de aproximativ 3 h 36 min. Memorie folosita 7,2 GiB, libera aproximativ 120 GiB. Reteaua merge (100 Mb/s). Nu sunt alte lucrari in asteptare.
+
+2026-12-23 09:21 tura 106
+**Ce ruleaza:** lista automata e la pasul 5 din 6, testul placii video cu 170000 de pasi. Jurnalul nu arata inca pasul curent, viteza sau pierderile. Calculatorul merge de circa 3 ore si 48 de minute.
+
+**Placa video:** 67 °C, lucreaza la 100%, memoria ei la 70%. Ceasul nucleului e 1920 MHz, al memoriei 9501 MHz, in starea de performanta maxima (P0).
+
+**Putere:** placa trage circa 281 W, aproape de limita de 290 W. Exista un motiv de incetinire (cod 0x4), dar nu e de la temperatura.
+
+**Memorie si retea:** folositi circa 7,2 GiB, liberi circa 120 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Apar doar note repetate din jurnalul placii (scriere fara recitire, „fereastra cu Adrian (P6-42)”). Nu e nicio lucrare in /usb/lucrari.
+
