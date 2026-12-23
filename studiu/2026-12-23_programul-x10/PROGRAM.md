@@ -7,6 +7,23 @@
 1. **Întâi uneltele: să nu mai depindem de nimeni.** Țintele Ț1–Ț6 din `PLAN-OS.md` (în lucru). Ce mai ținem azi de la alții, cinstit: Windows (aproape scos: notarea și pornirea), programele obișnuite de antrenare (scoase în OS), driverul producătorului (scos), **firmware-ul plăcii (rămâne al producătorului)**, locul unde ținem codul și testele din cloud, agenții care scriu codul. Ultimele două se scot ultimele (Ț4, apoi Kronos-Cod).
 2. **Apoi cele șase pârghii** de mai jos, fiecare cu măsura ei.
 
+## 1b. Ordinea drumului (Adrian, 23 dec 09:11; analiza centrului, 2026-12-23 09:13)
+**Vorbele lui:** „Unele teste și implementări merită să le încercăm când avem pe Kronos un pic mai mare și deja antrenat, ca să vedem diferențele mai bine.”
+**Regula de sortare:** (1) ce ține de **mecanică** (încape? cât de repede? rămân notele la fel după mărire?) nu depinde de cât de deștept e modelul → se face **acum**; (2) ce **nu costă placa** se face acum ca „fotografie dinainte” și se repetă, pe același fișier, la fiecare model nou; (3) ce **costă ore de placă și are nevoie de un model care știe deja ceva** (harta greutății, rezerva de date învățată, șabloanele, rețetele noi) → **după** Kronos mai mare și antrenat.
+
+| Pasul | Ce | De ce aici | Placa |
+|---|---|---|---|
+| 0 (acum, în paralel) | uneltele (Ț1–Ț6); M-1 în simulare; **G-1** în simulare (mărirea păstrează notele); A-1 ca fotografie dinainte; jurnalul pierderii pe fereastră (harta se strânge singură, din mers) | nu cer placa și nu depind de model | — |
+| 1 | conversația până trece examenul EC-1 (K-C1, apoi K-C2 dacă e nevoie) | un Kronos care răspunde e instrumentul cu care măsurăm tot restul | nopțile |
+| 2 | M-1 și G-1 pe placă | aflăm cât de mare încape și că mărirea nu strică nimic | ≤ 1 oră |
+| 3 | **mărirea**: din modelul antrenat, nu de la zero; mărimea o propune Kronos (C-205 p.3), cu „da”-ul lui Adrian; odată cu ea, **mai multe date** (sursele le pregătește `examene`) | un model mai mare fără date mai multe câștigă puțin | — |
+| 4 | antrenarea Kronos-ului mărit cu rețeta de azi = **linia de bază** | fără linie de bază curată nu se vede nicio diferență | nopți |
+| 5 | viteza (V), pe **forma mărită**, nu pe cea veche | altfel reglăm viteza de două ori | probe scurte |
+| 6 | pe rând, fiecare față de linia de bază: E-1 (harta) → A (rezerva de date, cu învățatul listei) → R (rețete) → S (șabloane) | aici diferențele se văd; câte una, ca să știm de la care vine câștigul | 2 × 152 min fiecare |
+| 7 | tabelul K după fiecare; apoi următoarea mărire | — | — |
+
+**Ce se schimbă în C-210:** E-1 se **amână** la pasul 6 (pragurile rămân cele scrise); A-1 rămâne acum, dar ca fotografie dinainte, repetată la fiecare model nou; M-1 rămâne acum; se adaugă G-1.
+
 ## 2. Măsura: „factorul K”
 **K = de câte ori mai puternic ar trebui să fie un calculator obișnuit (Windows + programele obișnuite) ca să scoată același rezultat ca al nostru, în același timp.** Azi, dovedit: **K = 1,18** (doar viteza: 46.016 față de 39.115 simboluri pe secundă, `placa/record.json`). Trepte: **K = 2**, **K = 5**, **K = 10**. K se înmulțește din pârghii; fiecare se măsoară separat, pe aceeași placă, cu prag scris dinainte.
 

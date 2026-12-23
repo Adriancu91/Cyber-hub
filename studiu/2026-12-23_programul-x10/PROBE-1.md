@@ -40,5 +40,14 @@
 **Pasul următor dacă nu trece A-1b (cere „da”-ul lui Adrian, fiindcă adaugă date):** exemple de conversație în care răspunsul se află într-un pasaj dat, din text public scris de oameni, în cel mult 10 % din ferestre, cu notele fără listă drept pază.
 **Ce cred eu dinainte:** A-1a trece (scade 10–25 %; controlul se mișcă sub 3 %); A-1b nu trece încă (sub 10 puncte), pentru că modelul de azi mai mult repetă întrebarea.
 
+## G-1 · Mărirea păstrează ce a învățat Kronos? (cyber-gpu + cyber-universe; nota o dă kronos) — adăugată 2026-12-23 09:13, înaintea oricărui cod
+**Întrebarea:** dacă adăugăm straturi la modelul antrenat (12 → 16 × 768), fără niciun pas de antrenare, rămân notele la fel? (straturile noi pornesc „transparente”: nu schimbă nimic până nu învață)
+**Pragul G-1a:** imediat după mărire, româna și N1 diferă de notele modelului nemărit cu cel mult 0,002, iar N2 și N4 sunt aceleași numere.
+**Verdictul:** trece → Kronos se poate mări din mers, fără reluare de la zero. Nu trece → greșeală în mărire; nu se antrenează nimic mărit până nu trece.
+**Ce NU spune:** că modelul mărit învață mai bine. Comparația aceea (mărit față de nemărit, același timp de placă) o pre-înregistrează Kronos când propune mărimea, cu „da”-ul lui Adrian (C-205 p.3).
+**Ce cred eu dinainte:** trece la bit sau aproape (diferență sub 0,0005).
+
+**Ordinea (Adrian, 23 dec 09:11):** E-1 se face după ce Kronos e mai mare și antrenat (`PROGRAM.md` §1b, pasul 6); pragurile ei rămân neschimbate. A-1 se face acum ca fotografie dinainte și se repetă, pe același fișier, la fiecare model nou.
+
 ## Ce a ieșit
 (se completează după fiecare probă: data, cifrele din raport, dovada)
