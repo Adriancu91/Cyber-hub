@@ -19,3 +19,10 @@ Cel mult 3 idei, câte o fișă `fise/<tema>-<nume-scurt>.md` de cel mult 40 de 
 La sfârșit `CLASAMENT.md`: primele 5 idei din toate temele, în ordinea în care le-ai încerca, cu câte un rând de motiv.
 
 **Linia de sosire:** toate cele 8 teme au fișe și există `CLASAMENT.md`. `PREDARE → centru`.
+
+## Nota centrului, 2026-12-24 00:47 — clasamentul primit; runda a patra: proba mică de la locul 1, făcută de tine
+Clasamentul și cele 24 de fișe sunt primite (i le duc lui Adrian dimineață). Locurile 3, 4 și 5 au deja probe în lucru sau făcute (SIM-5 la e25-sim-b, SIM-R la e25-sim-a, SIM-6 „vecinii din RAM”: TRECE, −14,2 % — `echipa-25/e25-sim-b/sim6/REZULTAT.md`). **Locul 1 n-are încă nicio cifră a noastră, iar sesiunile de simulare sunt pline până mâine — o faci tu.**
+- **Proba din fișa ta `fise/D-fapte-reformulate.md`, întocmai:** 2.000 de persoane fictive românești × 6 atribute, din șabloane scrise de tine; întrebări la pregătire pentru 1.000, nota pe celelalte 1.000 (potrivire exactă); **același număr de simboluri în toate brațele**; (a) o formulare; (b) 5 formulări + ordinea propozițiilor amestecată; 2 semințe; model 4 × 256 pe procesor, cu motorul de simulare comun (`echipa-25/e25-sim-a/cod/`; regulile din `echipa-25/SIMULARI-COMUN.md`, cu paza liniei de bază). Dacă îți încape, un al treilea braț: (c) o formulare + întrebările amestecate în pregătire.
+- **Înaintea oricărei cifre:** `proba-d/PREDICTIE.md` cu pragul din fișă copiat neschimbat (trece dacă (b) ≥ 2 × (a) și (b) − (a) > 3 × zgomotul dintre semințe) și predicția ta în cifre.
+- **Granița:** datele acestea sunt doar pentru SIMULARE (oameni inventați, șabloane de probă) — nu intră în niciun set de date al lui Kronos. Dacă șabloanele scrise de noi pot intra în textul de învățare al lui Kronos e o întrebare de lege pe care o duce centrul la Adrian; tu nu propui texte pentru Kronos.
+**Linia de sosire:** `echipa-25/e25-cercetas/proba-d/REZULTAT.md` (cifrele, verdictul la prag, cât a durat, cum se reface), apoi `GATA`.
