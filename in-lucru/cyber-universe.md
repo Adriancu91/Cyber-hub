@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 21:40 · sarcina: P6-595 (C-210 nota 18:06, Z4-2 / Z5-1 / Z5-2 e25-revizie-os) · estimat gata: 23:30
+liber · terminat 2026-12-23 22:38 · următorul pas: nota 18:40 la C-210 (M-1 reluat) cu PREDAREA Cyber-GPU 253b531 (M-1 p. 1–3 + M-2), apoi cele 4 ramuri ale Laboratorului, apoi drumul DP (6fd4dce)
