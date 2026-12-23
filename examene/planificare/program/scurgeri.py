@@ -34,8 +34,9 @@ _SPATII = re.compile(r"\s+")
 SEDILA = str.maketrans({"ş": "ș", "ţ": "ț", "Ş": "Ș", "Ţ": "Ț"})
 REGULA = ("Un item se scoate dacă măcar o bucată de 50 de caractere la rând din textul lui (PL1: titlul + "
           "ingredientele + pașii; PL2: enunțul), după normalizare, apare în antrenare — numărând doar bucățile care "
-          "apar într-un singur item al examenului. Bucățile din doi sau mai mulți itemi sunt de șablon: nu scot pe "
-          "nimeni, se raportează (`sablon_gasit`). Itemii fără nicio bucată proprie se numără separat "
+          "apar într-un singur item al examenului. Bucățile din doi sau mai mulți itemi ai aceleiași părți sunt de "
+          "șablon: nu scot pe nimeni, se raportează pe parte (`sablon_gasit`: PL1 = fraze comune de bucătărie, PL2 = "
+          "propoziții Blocksworld), cu exemple (`sablon_exemple`). Itemii fără nicio bucată proprie se numără separat "
           "(`fara_bucati_proprii`). După scoatere, potrivirile proprii rămase = 0.")
 
 
@@ -98,11 +99,17 @@ def bucati_text(texte: list[str]) -> Iterator[str]:
 
 
 def proprii_si_sablon(examen: dict[str, str]) -> tuple[dict[str, np.ndarray], np.ndarray]:
+    """Pe fiecare parte (PL1, PL2): bucățile proprii ale fiecărui item și bucățile de șablon (în ≥ 2 itemi)."""
     pe_item = {g: np.unique(amprente(normal(t))) for g, t in examen.items()}
-    toate = np.concatenate([a for a in pe_item.values() if len(a)] or [np.zeros(0, np.uint64)])
-    val, cate = np.unique(toate, return_counts=True)
-    sablon = val[cate > 1]
-    return {g: a[~np.isin(a, sablon)] for g, a in pe_item.items()}, sablon
+    proprii, sabloane = {}, []
+    for parte in sorted({g.split("-")[0] for g in pe_item}):
+        ai = {g: a for g, a in pe_item.items() if g.split("-")[0] == parte}
+        toate = np.concatenate([a for a in ai.values() if len(a)] or [np.zeros(0, np.uint64)])
+        val, cate = np.unique(toate, return_counts=True)
+        sablon = val[cate > 1]
+        sabloane.append(sablon)
+        proprii.update({g: a[~np.isin(a, sablon)] for g, a in ai.items()})
+    return proprii, np.unique(np.concatenate(sabloane))
 
 
 def cauta(examen: dict[str, str], antrenare: list, caractere: int = 10_000_000, spune=print) -> dict:
@@ -123,11 +130,19 @@ def cauta(examen: dict[str, str], antrenare: list, caractere: int = 10_000_000, 
         if not isinstance(cale, list):
             spune(f"  {cale.name}: {citite / 1e9:.2f} miliarde de caractere, {time.monotonic() - inceput:.0f} s",
                   flush=True)
+    return rezumat(examen, gasite, citite, [("<texte>" if isinstance(c, list) else str(c)) for c in antrenare])
+
+
+def rezumat(examen: dict[str, str], gasite: np.ndarray, citite: int, fisiere: list[str]) -> dict:
+    """Din amprentele găsite → ce se scoate și ce s-a văzut din șabloane (se poate reface din `amprente_gasite`)."""
+    gasite = np.asarray(gasite, dtype=np.uint64)
+    proprii, _ = proprii_si_sablon(examen)
     excluse, pe_examen = [], {}
     for g, a in proprii.items():
         ex = g.split("-")[0].upper()
         s = pe_examen.setdefault(ex, {"itemi": 0, "cu_potriviri": 0, "bucati_proprii": 0, "bucati_gasite": 0,
-                                      "fara_bucati_proprii": 0})
+                                      "fara_bucati_proprii": 0, "sablon_bucati": 0, "sablon_gasit": 0,
+                                      "sablon_exemple": []})
         s["itemi"] += 1
         s["bucati_proprii"] += int(len(a))
         if len(a) == 0:
@@ -138,11 +153,20 @@ def cauta(examen: dict[str, str], antrenare: list, caractere: int = 10_000_000, 
         if k:
             s["cu_potriviri"] += 1
             excluse.append(g)
-    return {"regula": REGULA, "caractere_citite": citite,
-            "fisiere": [("<texte>" if isinstance(c, list) else str(c)) for c in antrenare],
-            "pe_examen": pe_examen, "bucati_sablon": int(len(sablon)),
-            "sablon_gasit": int(np.isin(sablon, gasite).sum()), "excluse": sorted(excluse),
-            "amprente_gasite": [int(x) for x in gasite]}
+    for parte in sorted({g.split("-")[0] for g in examen}):
+        ai = {g: t for g, t in examen.items() if g.split("-")[0] == parte}
+        _, sablon = proprii_si_sablon(ai)
+        vazut = set(int(x) for x in sablon[np.isin(sablon, gasite)])
+        s = pe_examen[parte.upper()]
+        s["sablon_bucati"], s["sablon_gasit"] = int(len(sablon)), len(vazut)
+        for t in ai.values():                              # exemple de text, ca să le vadă un om
+            tn = normal(t)
+            for i, x in enumerate(amprente(tn)):
+                if int(x) in vazut and len(s["sablon_exemple"]) < 10 and tn[i:i + LUNGIME] not in s["sablon_exemple"]:
+                    s["sablon_exemple"].append(tn[i:i + LUNGIME])
+                    vazut.discard(int(x))
+    return {"regula": REGULA, "caractere_citite": citite, "fisiere": fisiere, "pe_examen": pe_examen,
+            "excluse": sorted(excluse), "amprente_gasite": [int(x) for x in gasite]}
 
 
 def main() -> None:

@@ -14,9 +14,12 @@ Scris 23 dec 2026. Ce e încă deschis are „DE FĂCUT” sau „ÎNTREBARE”.
 - **Sursa de antrenare vs. examen:** `aduna_surse.py` scoate rețetele examenului și pe cele cu o bucată proprie comună
   cu PL1 (123 de rețete scoase, 1.193 rămase) → 0 potriviri, verificat.
 - Enunțurile PL2 sunt din aceleași șabloane: bucățile comune între itemi („the hand is empty, the red block is on top
-  of the …”) **nu** scot pe nimeni (altfel orice text Blocksworld ar goli examenul); se raportează ca `sablon_gasit`,
-  iar pragurile spun ce se întâmplă peste 100 (`PRAGURI_PROPUSE.md` §1). Itemii PL2 fără nicio bucată proprie nu se
-  pot verifica pe text — numărul lor e în `scurgeri_cloud.json` (`fara_bucati_proprii`).
+  of the …”) **nu** scot pe nimeni (altfel orice text Blocksworld ar goli examenul); se raportează pe parte
+  (`pe_examen.PL2.sablon_gasit`, cu exemple). **462 din 500** de enunțuri nu au nicio bucată proprie, deci nu se pot
+  verifica unul câte unul — garanția e ca antrenarea să nu aibă **deloc** propoziții Blocksworld (`sablon_gasit` = 0;
+  regula în `PRAGURI_PROPUSE.md` §1). În cloud: PL2 0 / 0, niciun șablon văzut; PL1 2 rețete scoase (Shakshouka,
+  ~70 de caractere la rând comune cu o pagină din web; Oatmeal Stout Brownies, o frază comună), 31 de bucăți de șablon
+  PL1 văzute (fraze de bucătărie: „… with salt and freshly ground black pepper”) — nu scot pe nimeni.
 
 ## 2. Textul generat de modele (legea lui Kronos)
 - **Wikibooks după 2022:** copia de azi (1 dec 2026) are **3.711 din 5.188** pagini Cookbook schimbate ultima dată în 2025, fără să pot

@@ -1,0 +1,54 @@
+{
+ "scris": "2026-12-23, agentul examene (pasul 4); sumele = SHA-256 al fișierului, verificate la descărcare",
+ "antrenare": {
+  "wikibooks_cookbook_2022": {
+   "url": "https://archive.org/download/enwikibooks-20220501/enwikibooks-20220501-pages-articles.xml.bz2",
+   "sha256": "e223099d81463fe1d7efc954dc4d2088097ff5d45f0130f1da5b75c6aaca9fab",
+   "octeti": 182901765,
+   "md5_sha1_wikimedia": [
+    "d7bae272325bdc829663ab30f21a7446",
+    "27a03a261f89d2c8697deaeb42dee167218ce8ae"
+   ],
+   "licenta": "CC BY-SA 3.0 + GFDL (fișa Internet Archive); azi Wikimedia: CC BY-SA 4.0 + GFDL",
+   "data_accesarii": "2026-12-23",
+   "program": "program/aduna.py apoi program/aduna_surse.py",
+   "iesire": {
+    "fisier": "cookbook_train.txt",
+    "retete": 1193,
+    "octeti": 1020040,
+    "sha256": "cdc2b35650b26c11a86d29070881229d202884e879fbf24c0b6aa980dacbf98d",
+    "scoase_fiind_in_PL1": 500,
+    "scoase_ca_seamana_cu_PL1": 123
+   }
+  }
+ },
+ "examen": {
+  "wikibooks_2022": "aceeași copie ca mai sus (500 de rețete în pl1_retete.jsonl)",
+  "planbench_bw": {
+   "url": "https://raw.githubusercontent.com/karthikv792/LLMs-Planning/fc638a1aff7df3fe7a1a1d289fa2c04cc24dc284/plan-bench/prompts/blocksworld/task_1_plan_generation.json",
+   "sha256": "8dd4ce10bf082b580720a91001ae77b4cdc611e79122760fa6673186b28a3e21",
+   "octeti": 1409326,
+   "licenta": "MIT"
+  }
+ },
+ "masurat_nu_propus": {
+  "fineweb2_ron_retete": {
+   "fisier": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ron_Latn/train/000_00000.parquet",
+   "sha256": "fc26165cfa257590291823dd21edec873e77a189d14bee5348732553f98703b8",
+   "documente": 3143000,
+   "cu_ingrediente_si_preparare": 118776,
+   "si_cu_3_randuri_numerotate": 7317,
+   "octeti": 86856907,
+   "licenta": "ODC-By 1.0; textele rămân ale site-urilor",
+   "nota": "deja în W2 (grupa web); zgomot mare"
+  }
+ },
+ "respinse": {
+  "ro.wikibooks.org (copia 20261201, sha256 137eaede…9976, 2.082.981 o)": "nu are carte de bucate / manuale «cum se face»",
+  "wikiHow": "CC BY-NC-SA",
+  "proScript": "licență nescrisă pe pagina setului",
+  "DeScript/InScript": "pagina de date nu s-a putut citi",
+  "CoScript, TravelPlanner": "generate cu modele",
+  "Wikibooks Cookbook copia 20261201": "3.711 din 5.188 pagini schimbate în 2025 — nu se poate vedea ce; se folosește copia din mai 2022"
+ }
+}

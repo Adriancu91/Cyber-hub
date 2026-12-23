@@ -152,7 +152,7 @@ class Examen(unittest.TestCase):
         if len(it1["pasi"][0]) >= 50:
             self.assertIn(it1["id"], rez["excluse"])
         self.assertFalse(any(g.startswith("pl2-") for g in rez["excluse"]))     # șablonul nu scoate pe nimeni
-        self.assertGreater(rez["sablon_gasit"], 0)
+        self.assertGreater(rez["pe_examen"]["PL2"]["sablon_gasit"], 0)
 
 
 if __name__ == "__main__":

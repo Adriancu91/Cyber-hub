@@ -14,8 +14,11 @@ PL1 ordinea 0,26–0,40 (ghicit 0,260); PL1 `bpb_pasi` 1,8–2,8 (engleză, pent
 ## 1. „Valabilă” (altfel proba nu se judecă, se reface)
 - Toate sumele „ok”, `construieste.py` a refăcut deciziile PL2 fără refuz; scurgeri: după scoaterea itemilor atinși,
   potrivirile proprii rămase = 0, și au rămas cel puțin **450** de rețete PL1 și **450** de probleme PL2.
-- Dacă `sablon_gasit` > 0 (antrenarea a văzut propoziții Blocksworld), se scrie lângă cifră; dacă e peste **100** de
-  bucăți, PL2 se raportează, dar nu intră în verdict (modelul a văzut forma problemelor, poate și rezolvări).
+- **PL2 și șabloanele:** 462 din 500 de enunțuri PL2 nu au nicio bucată proprie (sunt făcute din aceleași șabloane),
+  deci nu se pot verifica unul câte unul. Garanția e alta: `pe_examen.PL2.sablon_gasit` = **0** (antrenarea n-a văzut
+  deloc propoziții Blocksworld). Dacă iese 1–20, supraveghetorul citește `sablon_exemple` și scrie dacă e text
+  Blocksworld; dacă e peste **20** sau e text Blocksworld, PL2 se raportează, dar **nu intră în verdict** (modelul a
+  văzut forma problemelor, poate și rezolvări). `PL1.sablon_gasit` (fraze comune de bucătărie) doar se scrie.
 - Antrenarea care se judecă nu a folosit nimic din `MANIFEST.json` → `nu_intra_in_antrenare`.
 
 ## 2. Modelul antrenat pentru planificare
