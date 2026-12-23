@@ -1,40 +1,33 @@
 # Stare: Examene și date (`examene`)
 
-**Actualizat:** 2026-12-23 22:15 (ora României) · **de:** agentul `examene` (cloud, sesiunea 8)
+**Actualizat:** 2026-12-23 23:40 (ora României) · **de:** agentul `examene` (cloud, sesiunea 9)
 
 ## Acum
-- **Pasul 8 (conversația română, valul doi) — gata**, în `examene/conversatie-2/` (commit `05c60a7`). Surse scrise de
-  oameni, licența citită la sursă azi: **Oracolul Wikipedia** (întrebări de cultură generală puse și răspunse de oameni;
-  358 de fire după EC-1), **XQuAD ro** (1.069 de întrebări cu răspunsul în text, traduse de profesioniști, CC BY-SA 4.0),
-  **Cafeneaua Wikipedia** (5.308 fire de dialog real), **Tatoeba** (42.478 de propoziții; 9.940 fără traducere engleză),
-  **MASSIVE ro-RO** (16.493 de cereri, fără răspunsuri → propun 0 în amestec). Respinse cu motiv: 9 (oasst2 și Aya au 0
-  rânduri în română, OpenLLM-Ro e tradus automat din GPT, ParlaMint-RO n-are ședințe, „Știați că” n-are arhivă etc.).
-- Suprapunerea cu EC-1 măsurată (`SUPRAPUNERE_EC1.json`): tot ce atinge o bucată de 6 cuvinte, 50 de litere, un titlu
-  ținut deoparte sau un subiect EC-1 se scoate (ex. XQuAD 121 din 1.190, Cafenea 1.301 din 6.609). Propunerea de
-  amestec: ~2,7 M simboluri noi lângă cele 8,9 M, conversația tot 10 % din ferestre (`PROPUNERE_AMESTEC.md`).
-  Spus cinstit: faptele noi (9 / 150) nu le aduce nicio sursă — le-am scos dinadins; câștigul poate veni doar din
-  „mai puțin inventat”.
-- **R4: îndreptarea centrului de la 22:02 făcută** (`aduce.py` 1.2, commit `8aad0a1`): `--viteza-max-kb`, implicit
-  250 kB/s, media pe fiecare răspuns; 2 teste noi (`TestViteza`), **17 / 17 trec**, și dintr-o copie curată.
+- **Pasul 7 (R4): îndreptarea centrului de la 23:09 făcută** (`aduce.py` 1.3, commit `704beae`), după hotărârea lui
+  Adrian (23:09, `DECIZII.md`): `robots.txt` care **nu există (404 sau 410) = fără restricții** → programul continuă și
+  scrie asta în jurnal și în manifest (`"robots": "lipsește (404): fără restricții, hotărârea lui Adrian 23 dec 23:09"`).
+  **Orice altceva rămâne oprire**: alt cod (500, 403…), lipsa răspunsului, redirecționare spre altă gazdă, un fișier care
+  interzice. Când fișierul există, manifestul scrie `"robots": "citit (N caractere)"`.
+- 3 teste noi (`TestRobotsLipsa`): 404 și 410 → continuă și aduce fișierul; 500, 403 și „Disallow: /” → oprit, nimic
+  descărcat, niciun manifest; rândul `"robots"` când fișierul e citit. **20 / 20 trec** (~50 s), și dintr-o copie curată.
 - Pașii 1–5, 7 și 8 predați (6 nu s-a cerut). Niciun text R4 și niciun text de antrenare nu e în hub.
 
-PREDARE → centru: R4 cu limita de viteză, de verificat înainte de L7: `examene/r4/program/` (`8aad0a1`);
-`python3 -m unittest test_r4` → 17 OK; sumele = `EXAMEN/SHA256SUMS_PROGRAME` (fișierul `c9fee674…d355`;
-`aduce.py` `a0b3187f…c5e8a6`, `test_r4.py` `77827fb1…7e079`); de citit `Client.__init__` și `Client._citeste`.
-PREDARE → kronos: dosarul `examene/conversatie-2/` (`05c60a7`): `SURSE.md`, `PROPUNERE_AMESTEC.md`, `RISCURI.md`,
-`SUPRAPUNERE_EC1.json` (`c96d8b33…`, cu sumele ieșirilor), programele (`surse_lista.json` `4dc888c5…`, 15 teste);
-`SHA256SUMS` = `4fadc9c8…`. Pe workstation: aduna → extrage → suprapunere + scurgerile față de R1 ascuns și W2.
+PREDARE → centru: R4 1.3, de verificat înainte de L7: `examene/r4/program/` (`704beae`);
+`python3 -m unittest test_r4` → 20 OK; sumele = `EXAMEN/SHA256SUMS_PROGRAME` (fișierul `db2a42ed…4122`;
+`aduce.py` `4ec03b36…`, `test_r4.py` `dd376ed5…`, restul neschimbate); de citit în `main()` blocul `robots`
+(`ROBOTS_LIPSA = (404, 410)`) și `TestRobotsLipsa`. `PREINREGISTRARE.md` neschimbată (`8c0037b5…`).
+PREDARE → kronos (neschimbat): dosarul `examene/conversatie-2/` (`05c60a7`), `SHA256SUMS` = `4fadc9c8…`.
 
 ## Urmează
-- Coada golită (pasul 6 doar la cererea Kronos). Aștept: verificarea R4, manifestul R4 de pe TUF, răspunsul la amestec.
+- Coada golită (pasul 6 doar la cererea Kronos). Aștept: verificarea R4 1.3, L7 pe TUF (manifestul), răspunsul la amestec.
 
 ## Ce oferă proiectul celorlalți
-- `examene/INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4 (`PREINREGISTRARE.md` `8c0037b5…`, neschimbată), conversatie-2.
+- `examene/INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4 (`PREINREGISTRARE.md` `8c0037b5…`), conversatie-2.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** verificarea R4 1.2, apoi L7 pe TUF. **Kronos:** amestecul, scurgerile pe workstation, pragurile fixate.
+- **Centrul:** verificarea R4 1.3, apoi L7 pe TUF. **Kronos:** amestecul conversatie-2, scurgerile pe workstation, pragurile.
 
 ## Blocaje / nevoie de Adrian
 - **Aștept „da”-ul lui Adrian** pentru descărcarea pe workstation a surselor conversatie-2 (~0,84 GB; `REGULI.md` §7),
-  doar dacă supraveghetorul Kronos vrea amestecul.
+  doar dacă supraveghetorul Kronos vrea amestecul (centrul o cere dimineață).
 - `subiecte.edu.ro` nu se citește din cloud: prima rulare reală R4 e pe TUF (L7).
