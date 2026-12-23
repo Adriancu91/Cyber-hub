@@ -291,3 +291,21 @@ Nu apar erori. Testul e inca in lucru.
 
 **Abateri:** nicio eroare. Placa e incetinita usor (cod 4), dar nu din cauza temperaturii.
 
+2026-12-23 11:13 tura 156
+**Acum ruleaza** pasul 5 din 6 al listei automate: un test pe placa video, planificat la 170.000 de pasi (raport: /usb/auto/raport-20261223-0534-2.txt). In folderul de lucrari nu e nicio lucrare.
+
+**Jurnalul nou** arata doar placa video primind comenzi la fiecare 20-30 de milisecunde, in acelasi tipar care se repeta. Nu apar inca pasi facuti, viteza, pierderi sau temperatura, deci nu se vede cat a avansat testul.
+
+**Calculatorul** e pornit de aproximativ 5 ore si 39 de minute. Memoria folosita e de circa 7,2 GB, iar libera de circa 120 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Nota „scriere fara recitire” de la placa video e doar informativa.
+
+2026-12-23 11:15 tura 1
+- **Ce ruleaza acum:** lista automata a ajuns la ultimul pas, **[6/6] antrenare punct-513**, si e inca in lucru. Calculatorul e pornit de aproximativ 5 ore si 41 de minute. Nu exista lucrari in coada.
+- **Testul pe placa video (nr. 2):** toti pasii au trecut, cu 3.509.429 scrieri. Rapoartele au fost trimise in hub cu succes.
+- **Abateri:**
+  - Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi.
+  - Firul 28 s-a oprit fortat (cod -9), iar jurnalul nu spune de ce.
+- **Memorie:** folositi aproximativ 7 GiB, liberi aproximativ 120 GiB. Reteaua merge (100 Mb/s).
+- **Lipsesc din date:** nu am primit pasi, viteza, pierderi sau temperatura pentru antrenare.
+
