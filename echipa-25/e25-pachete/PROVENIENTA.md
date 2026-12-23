@@ -12,6 +12,10 @@ Codul din `pachet_kronos/` e scris de noi în această sesiune. Nu e copiat și 
 | `suma_python` | documentația Python 3.12, `sum()`: adunare compensată (Neumaier, 1974) | scris din descriere |
 | `src/kfe1.rs` | `FORMAT.md` §2 (formatul KFE1 al lui Kronos) | — |
 | `src/FORMAT_KFE1.md` | **textul** scris de unealta Kronos în fiecare pachet (`pachet_os.FORMAT_MD`), scos rulând unealta | dată, nu cod: trebuie să fie identic la octet |
+| `src/tokenizer.rs` | descrierea din hub `integrare/kronos/format_greutati.md` → „Tokenizerul” (a proiectului) | scris din descriere; verificat față de `module/tokenizer_bpe.py` |
+| `src/unicode_clase.rs` | **date** scoase din Python 3.12.3 (Unicode 15.0): `str.isalnum/isdecimal/isspace` pe tot Unicode-ul (`proba/tabel_unicode.py`) | tabel generat, nu cod |
+| `src/json.rs` | RFC 8259 (JSON) | scris din standard |
+| `tests/aur/tokenizer.jsonl` | simbolurile date de `module/tokenizer_bpe.py`; textele: ale proiectului (hub, depozitul Kronos) și șiruri la întâmplare | date de probă |
 | `tests/aur/pachete/*` | ieșirile unealtei `pachet_os.py` (rulată neschimbată de `proba/proba_aur.py`) pe hărți mici inventate | date de probă |
 
 Textele sunt doar ale proiectului; nicio sursă de text public, niciun alt AI.

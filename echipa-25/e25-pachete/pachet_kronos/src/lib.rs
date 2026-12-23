@@ -6,7 +6,8 @@
 //!   ordine a tragerilor);
 //! - [`kfe1::Ferestre`]: `ferestre.bin` (KFE1 v1), scris și citit;
 //! - [`format_md`]: `FORMAT.md`, textul fix pe care îl scrie unealta;
-//! - [`sha256sums`] / [`verifica_sume`]: `SHA256SUMS` (SHA-256 scris de noi, [`sha256`]).
+//! - [`sha256sums`] / [`verifica_sume`]: `SHA256SUMS` (SHA-256 scris de noi, [`sha256`]);
+//! - [`tokenizer::Tokenizer`]: textul → simboluri (BPE, regulile `ws` ale datelor W2) și înapoi.
 //!
 //! Nu face: `start_f32.kgr` (greutățile de start se trag pe placă, cu generatorul plăcii) și `reteta.json` (vezi
 //! `../FORMAT.md` §5 și §7). Fără `std`, fără dependențe: se poate lega în nucleul OS-ului.
@@ -16,9 +17,12 @@
 extern crate alloc;
 
 pub mod generator;
+pub mod json;
 pub mod kfe1;
 pub mod sha256;
+pub mod tokenizer;
 pub mod tragere;
+pub mod unicode_clase;
 
 use alloc::format;
 use alloc::string::String;

@@ -16,3 +16,14 @@ Ce cred că iese:
 
 Prag (nu se schimbă): proba trece doar dacă SHA-256 al `ferestre.bin` din crate = cel din unealta Python, pe toate
 cazurile de probă. Orice diferență = proba a căzut (se scrie ca atare).
+
+## Rezultatul (scris după probă, 17:1x)
+- `ferestre.bin`: identic la octet în toate cele 7 cazuri (5 păstrate întregi, 2 lungi doar ca SHA-256). Ca în predicție.
+- `FORMAT.md`: identic; în plus s-a văzut că pachetele reale au rânduri `\r\n` (Windows) — nu prezisesem asta.
+- `SHA256SUMS`: identic (din aceleași 3 fișiere, cu `reteta.json` al unealtei). `reteta.json` nu e făcut de crate (ca în predicție).
+- Pragul `randint` e 2^28, nu 2^32 cum credeam la început (măsurat înainte de proba de aur, pe valorile din generator).
+- Lot 1 cu amestec: alt drum în PyTorch (108 / 200 de semințe diferă), refuzat. Ca în predicție.
+
+## Pasul 4 (tokenizerul) — notă de cinste
+Predicția pentru tokenizer **n-am scris-o înainte** de probă (greșeala mea față de REGULI §3). Proba a ieșit: 1.539 / 1.539
+texte identice cu `module/tokenizer_bpe.py`, clasele Unicode identice cu Python 3.12. Pragul „identic” n-a fost schimbat.

@@ -138,3 +138,23 @@ citire (început, versiune, mărime, nume ne-UTF-8), sume greșite sau lipsă î
 7 cazuri (uniform și cu amestec; date mici sub 2^28 și mari peste 2^32; rețetele 0 și 1; lot 3 și 12; până la 93.600 de
 ferestre): `ferestre.bin`, `FORMAT.md` și `SHA256SUMS` scrise de crate sunt **identice la octet** cu cele ale unealtei.
 Detalii și cifre: `stare/e25-pachete.md`, `pachet_kronos/tests/aur/pachete/REZUMAT.json`.
+
+## 10. Tokenizarea textului (pasul 4)
+
+Tokenizerul și vocabularul **sunt publice**: lipirile liniei W2 (`date/ws/bpe_16384.json`: 16.127 de lipiri + `<|endoftext|>`
+= 16.384 de simboluri) stau în cheia `tokenizer.bpe` a fișierului din hub `integrare/kronos/vectori/mic_f32.kgr`, iar
+regula e descrisă complet în `integrare/kronos/format_greutati.md` → „Tokenizerul”. Crate-ul are `tokenizer::Tokenizer`
+(scris după acea descriere): speciale → tăierea în bucăți (cele 6 variante) → grupele de 1–3 cifre ASCII direct → lipirile
+BPE; decodarea cu U+FFFD. Clasele de caractere (`isalnum`, `isdecimal`, `isspace`) vin din tabele scoase din **Python 3.12
+(Unicode 15.0)**, versiunea lui Kronos; Python 3.13 (Unicode 15.1) ar da altfel pe cele 622 de semne CJK „Extensia I”
+(U+2EBF0–U+2EE5D).
+
+Măsurat: pe 1.539 de texte (cele de control, bucăți din textele proiectului, 1.500 de șiruri grele la întâmplare)
+simbolurile crate-ului = cele ale `module/tokenizer_bpe.py`; clasa fiecărui caracter Unicode = cea din Python 3.12 (SHA-256
+peste toate); cele 3 texte din `vectori.json` dau aceleași simboluri.
+
+**Ce lipsește ca OS-ul să facă singur datele W2 din text** (nu e în sarcina asta): (a) scrierea șirului de simboluri pe
+bucăți (`bucata_NNNNN.bin` + `index.json`, `unelte/date_bucati.py scrie`) — formatul se poate scrie din cod, ca §2;
+(b) harta grupelor (`harta_surse_w2.json`: intervalele și `parte_reala`) — o face `unelte/harta_surse_w2.py` din surse;
+(c) sursele W2 și curățarea lor (descărcare, filtrare, amestec), care nu sunt în depozitele publice ca text.
+Regulile `cod` (versiunea 3, `BUCATI_COD`) și `gpt2` (versiunea 1) nu sunt făcute: crate-ul le refuză.
