@@ -1,0 +1,86 @@
+diff --git a/kernel/src/fs/bucati.rs b/kernel/src/fs/bucati.rs
+index ef347d7e..395906a0 100644
+--- a/kernel/src/fs/bucati.rs
++++ b/kernel/src/fs/bucati.rs
+@@ -131,6 +131,16 @@ pub fn write_safe(path: &str, data: &[u8]) -> Result<(), FsError> {
+ /// P6-442: `write_safe`, saying where the time went (ms): [0] the new content written, [1] its flush + the renames +
+ /// their flush, [2] the old version removed + the last flush (0 when the clock gives nothing).
+ pub fn write_safe_parts(path: &str, data: &[u8]) -> Result<[u64; 3], FsError> {
++    write_safe_inner(path, data, None)
++}
++
++/// Z4-1 (e25-revizie-os): `write_safe_parts` with `check` run on the new file (`path.nou`) after its flush and before
++/// the renames. When it says no, `.nou` is removed, the old version stays at `path` and the answer is `FsError::Io`.
++pub fn write_safe_checked(path: &str, data: &[u8], check: &mut dyn FnMut(&str) -> bool) -> Result<[u64; 3], FsError> {
++    write_safe_inner(path, data, Some(check))
++}
++
++fn write_safe_inner(path: &str, data: &[u8], check: Option<&mut dyn FnMut(&str) -> bool>) -> Result<[u64; 3], FsError> {
+     let mut ms = [0u64; 3];
+     let mut mark = crate::time::since_boot_us();
+     let mut lap = |i: usize, ms: &mut [u64; 3]| {
+@@ -149,6 +159,13 @@ pub fn write_safe_parts(path: &str, data: &[u8]) -> Result<[u64; 3], FsError> {
+     }
+     lap(0, &mut ms);
+     super::flush(&new)?;
++    if let Some(check) = check {
++        if !check(&new) {
++            let _ = super::remove(&new);
++            let _ = super::flush(path);
++            return Err(FsError::Io);
++        }
++    }
+     let had_old = super::kind(path).is_ok();
+     if had_old {
+         super::rename(path, &old)?;
+diff --git a/kernel/src/shell/punct_control.rs b/kernel/src/shell/punct_control.rs
+index bff1e61a..280c9fcd 100644
+--- a/kernel/src/shell/punct_control.rs
++++ b/kernel/src/shell/punct_control.rs
+@@ -354,7 +354,15 @@ fn save_inner(path: &str, c: &Checkpoint, chunk: u64, cut: Option<Cut>) -> Resul
+             bytes.extend_from_slice(b);
+             Ok(())
+         })?;
+-        let w = bucati::write_safe_parts(path, &bytes).map_err(|e| fe("scrierea", e))?;
++        // Z4-1 (e25-revizie-os): the new file is read back (its SHA-256, in pieces) before the old version is moved aside;
++        // a bad copy on the disk leaves the old checkpoint whole.
++        let mut differs = false;
++        let w = bucati::write_safe_checked(path, &bytes, &mut |p| {
++            let ok = same_sha(p, total, &whole);
++            differs = !ok;
++            ok
++        })
++        .map_err(|e| if differs { format!("{}: recitit inainte de inlocuire, dar diferit de ce s-a scris; punctul vechi ramane", path) } else { fe("scrierea", e) })?;
+         drop(bytes);
+         let (m1, t) = ms_since(t);
+         // The data = encoding + SHA-256 + the write; the flush (+ renames); the old version removed counts with the end.
+@@ -453,6 +461,29 @@ fn save_inner(path: &str, c: &Checkpoint, chunk: u64, cut: Option<Cut>) -> Resul
+     Ok(Saved { bytes: total, sha: hex(&sha), chunks: count as usize, generation: new_gen, ms })
+ }
+ 
++/// Z4-1 (e25-revizie-os): whether the file `p` has exactly `total` bytes whose SHA-256 is `sha` (read in 16 MiB pieces).
++fn same_sha(p: &str, total: u64, sha: &[u8; 32]) -> bool {
++    use cyber_crypto::{sha2::Sha256, Digest};
++    if crate::fs::size(p) != Ok(total) {
++        return false;
++    }
++    let mut h = Sha256::new();
++    let mut buf = alloc::vec![0u8; core::cmp::min(total as usize, 16 << 20).max(1)];
++    let mut off = 0u64;
++    while off < total {
++        match crate::fs::read(p, off, &mut buf) {
++            Ok(0) | Err(_) => return false,
++            Ok(n) => {
++                h.update(&buf[..n]);
++                off += n as u64;
++            }
++        }
++    }
++    let mut back = [0u8; 32];
++    h.finish_into(&mut back);
++    back == *sha
++}
++
+ /// Reads a checkpoint (after putting a cut rewrite back in order): one `CYBKCK01` file, or (P6-419) a `CYBKIX01`
+ /// index and its generation's chunks.
+ pub fn load(path: &str) -> Result<Checkpoint, String> {

@@ -1,0 +1,34 @@
+== Z9-1 / Z9-2: recover dupa o pana in timpul lui write_safe (stari rele / stari)
+  Z9-1 nu Z9-2 nu disc in ordine: 4 din 20 stari fara nicio versiune buna
+  Z9-1 nu Z9-2 nu disc cu cache volatil: 42 din 1097 stari fara nicio versiune buna
+  Z9-1 da Z9-2 nu disc in ordine: 0 din 20 stari fara nicio versiune buna
+  Z9-1 da Z9-2 nu disc cu cache volatil: 12 din 1097 stari fara nicio versiune buna
+  Z9-1 nu Z9-2 da disc in ordine: 4 din 20 stari fara nicio versiune buna
+  Z9-1 nu Z9-2 da disc cu cache volatil: 8 din 1044 stari fara nicio versiune buna
+  Z9-1 da Z9-2 da disc in ordine: 0 din 20 stari fara nicio versiune buna
+  Z9-1 da Z9-2 da disc cu cache volatil: 0 din 1044 stari fara nicio versiune buna
+Z9-1 (disc in ordine): azi pica = true, cu reparatia merge = true -> TRECE
+Z9-2 (cache volatil, impreuna cu Z9-1): azi pica = true, cu reparatia merge = true -> TRECE
+== Z4-1: un octet stricat la scrierea punctului nou
+  azi: recitit, dar diferit; punctul vechi intreg = false
+  reparat: refuzat inainte de inlocuire (Io); punctul vechi intreg = true
+Z4-1: azi pica = true, cu reparatia merge = true -> TRECE
+== Z5-1: rulare lunga taiata dupa al 2-lea din 3 puncte de control (300 de pasi)
+  azi: pe disc {}
+  reparat: pe disc {"ciclu-auto-X-randuri-513-pe-parcurs.txt": 200}
+Z5-1: azi pica = true, cu reparatia merge = true -> TRECE
+== Z5-2: raportul listei cand stick-ul refuza scrierea a 2-a
+  azi: "randul 1\n"
+  reparat: "randul 1\nrandul 2\nrandul 3\nrandul 4\nREZULTAT: toti pasii au trecut\n"
+  stick mort de la scrierea a 2-a: incercari azi 2, reparat 4 (raportul: "randul 1\n")
+Z5-2: azi pica = true, cu reparatia merge = true -> TRECE
+== Z4-2: rulare #513 (92 M parametri, punct de ~1,1 GB, ca in CONSTATARI Z4-1) pe un disc cu 2 GiB liberi, 6 puncte de control
+  azi: porneste = true, puncte de control nereusite = 5 din 6
+  reparat: porneste = false, puncte de control nereusite = 0
+  reparat, disc cu 4 GiB liberi: porneste = true, nereusite = 0
+Z4-2: azi pica = true, cu reparatia merge = true -> TRECE
+== Z7-3: un tampon de 128 MiB cand alocatorul refuza peste 64 MiB
+  azi (vec![0u8; n]): programul s-a oprit brusc = true (signal: 6 (SIGABRT))
+  reparat (zeroed): Err("OutOfMemory { requested: 134217728 }"); un tampon mic merge: Ok(1048576)
+Z7-3: azi pica = true, cu reparatia merge = true -> TRECE
+REZULTAT: TOATE TREC

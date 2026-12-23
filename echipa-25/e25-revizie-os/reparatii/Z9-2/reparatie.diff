@@ -1,0 +1,28 @@
+diff --git a/kernel/src/fs/fat32.rs b/kernel/src/fs/fat32.rs
+index 1cdfdf8a..15b75795 100644
+--- a/kernel/src/fs/fat32.rs
++++ b/kernel/src/fs/fat32.rs
+@@ -992,6 +992,9 @@ impl FileSystem for Fat32 {
+         for &(c, off) in &e.slots {
+             self.write_slot(c, off, &[0xE5])?;
+         }
++        // Z9-2 (e25-revizie-os): a disk with a volatile cache may keep any order of the writes since the last flush; the
++        // freed entry must be on the disk before its clusters are free for the next file.
++        self.dev.flush().map_err(io)?;
+         if e.cluster != 0 {
+             self.free_chain(e.cluster)?;
+         }
+@@ -1019,9 +1022,13 @@ impl FileSystem for Fat32 {
+         self.add_entry(&dir, name, attr, e.cluster)?;
+         let new = self.lookup(to)?;
+         self.update_entry(&new, e.cluster, if e.is_dir { 0 } else { e.size })?;
++        // Z9-2 (e25-revizie-os): the new name on the disk before the old one goes, and the old one gone before the next
++        // change (a disk with a volatile cache may keep any order of the writes since the last flush).
++        self.dev.flush().map_err(io)?;
+         for &(c, off) in &e.slots {
+             self.write_slot(c, off, &[0xE5])?;
+         }
++        self.dev.flush().map_err(io)?;
+         // A folder moved to another parent: its ".." entry points at the new parent (cluster 0 = the root).
+         if e.is_dir && e.cluster != 0 && old_parent != dir.cluster {
+             let mut first = vec![0u8; self.cluster_bytes()];

@@ -38,3 +38,9 @@
 - `model_scriere_sigura.py`: scris de noi, de la zero; ordinea scrierilor e cea citită în `bucati.rs` și `fat32.rs`
   de mai sus. Nicio sursă de pe internet. Regula „fără golire, un SSD cu cache volatil poate pune pe disc orice parte din
   scrierile de după ultima golire” e citită în comentariul codului (`nvme.rs:53`, bitul VWC), nu dintr-o sursă externă.
+- Runda a treia (23 dec 2026, reparațiile din `reparatii/`): codul citit și schimbat doar într-o copie locală a lui
+  `Adriancu91/cyber-universe` `main` la `6a08c8b1` (nimic trimis în depozit): `kernel/src/fs/{bucati,fat32,vfs,mod}.rs`,
+  `kernel/src/shell/{punct_control,randuri,auto}.rs`, `kernel/src/drivers/gpu_i14.rs` (locurile din CITESTE),
+  `kernel/src/mem/heap.rs` (drumul `null`), `gpu-core` `error.rs` din dependențe (doar tipul `OutOfMemory { requested: u64 }`).
+  Reparațiile și testele (`reparatii/teste/`) sunt scrise de mine, după logica acelui cod; nimic copiat din alte proiecte.
+  Unelte: Rust nightly (`cargo check`, ținta `x86_64-unknown-none`) și Rust stabil pentru teste; fără dependențe externe.

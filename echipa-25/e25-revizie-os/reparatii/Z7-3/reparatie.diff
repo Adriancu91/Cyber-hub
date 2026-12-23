@@ -1,0 +1,56 @@
+diff --git a/kernel/src/drivers/gpu_i14.rs b/kernel/src/drivers/gpu_i14.rs
+index e1a24326..87d9fdea 100644
+--- a/kernel/src/drivers/gpu_i14.rs
++++ b/kernel/src/drivers/gpu_i14.rs
+@@ -47,6 +47,15 @@ use super::gpu_golden::GpuState;
+ use super::gpu_i10::{put_bytes, Launched, WAIT_US};
+ use super::gpu_i11::{arena_pages, f32_bytes, map_vram, ram_read, ram_read_at, ram_write, ram_write_at, run_records, submit_records, wait_records, wait_records_within, Bell, Sent, I11_BOARD_BYTES, PAGE};
+ 
++/// Z7-3 (e25-revizie-os): `n` zero bytes, or `OutOfMemory` (the row's usual error, the list goes on) instead of the
++/// kernel's panic when the heap has no room for a buffer this big.
++fn zeroed(n: u64) -> GpuResult<Vec<u8>> {
++    let mut v = Vec::new();
++    v.try_reserve_exact(n as usize).map_err(|_| GpuError::OutOfMemory { requested: n })?;
++    v.resize(n as usize, 0);
++    Ok(v)
++}
++
+ /// Where I14 looks for the control model on the board's stick, and on the test disk in SIMULATION.
+ pub(super) const MIC_BOARD: &str = "/usb/kronos/mic_q8_0.kgr";
+ #[cfg(feature = "test-gpu-sim")]
+@@ -3980,7 +3989,7 @@ fn adam_ram_probe<V: Mmio + ?Sized, K: Clock + ?Sized>(
+     let prog_va = |want: ts::Prog| progs.iter().find(|(q, _)| *q == want).map_or(0, |(_, pm)| pm.va);
+     let read_f32s = |va: u64, n: usize| ts::f32s(&ram_read_at(&arena, va - arena.va, 4 * n as u64));
+     let upload = |plan: &Plan| -> GpuResult<()> {
+-        let mut image = alloc::vec![0u8; arena_bytes as usize];
++        let mut image = zeroed(arena_bytes)?; // Z7-3
+         for (va, bytes) in plan.uploads(&data.initial, &data.inputs, &data.targets)? {
+             let at = (va - arena.va) as usize;
+             image[at..at + bytes.len()].copy_from_slice(&bytes);
+@@ -4040,7 +4049,7 @@ fn adam_ram_probe<V: Mmio + ?Sized, K: Clock + ?Sized>(
+     let rm = RamMv::new(&ram_plan, mv.va, stage.va, sync_va)?;
+     if stopped.is_none() {
+         upload(&ram_plan)?;
+-        ram_write(&mv, &alloc::vec![0u8; mv_bytes as usize]);
++        ram_write(&mv, &zeroed(mv_bytes)?); // Z7-3
+         let opt = AdamW::recipe_513(&data.initial);
+         for step in 1..=STEPS {
+             let (before, args) = ram_plan.step_until_opt(&opt, step)?;
+@@ -13337,7 +13346,7 @@ fn golden_probe<V: Mmio + ?Sized, K: Clock + ?Sized>(
+     for (recipe, name, refs) in [(Recipe::Sgd, "sgd", &data.sgd), (Recipe::AdamW513, "adamw_513", &data.adamw)] {
+         let plan = Plan::new(train::MIC, 2, 32, &data.inputs, arena.va)?;
+         // The uploads, once, from zero: one image of the whole arena (zeros between the pieces).
+-        let mut image = alloc::vec![0u8; arena_bytes as usize];
++        let mut image = zeroed(arena_bytes)?; // Z7-3
+         for (va, bytes) in plan.uploads(&data.initial, &data.inputs, &data.targets)? {
+             let at = (va - arena.va) as usize;
+             image[at..at + bytes.len()].copy_from_slice(&bytes);
+@@ -17677,7 +17686,7 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+     let reference: Option<Vec<u8>> = if board {
+         None
+     } else {
+-        let mut img = alloc::vec![0u8; arena_bytes as usize];
++        let mut img = zeroed(arena_bytes)?; // Z7-3
+         for (va, bytes) in if patch_k > 0 { plan0.uploads_patches(&params0, x0)? } else { plan0.uploads(&params0, x0, y0)? } {
+             let at = (va - varena.va) as usize;
+             img[at..at + bytes.len()].copy_from_slice(&bytes);

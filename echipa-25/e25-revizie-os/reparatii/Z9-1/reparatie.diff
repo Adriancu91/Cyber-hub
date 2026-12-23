@@ -1,0 +1,102 @@
+diff --git a/kernel/src/fs/bucati.rs b/kernel/src/fs/bucati.rs
+index ef347d7e..624b7e42 100644
+--- a/kernel/src/fs/bucati.rs
++++ b/kernel/src/fs/bucati.rs
+@@ -184,17 +184,31 @@ pub fn recover(path: &str) -> Result<Recovered, FsError> {
+     let mut what = Recovered::Clean;
+     if has(&old) {
+         if has(path) {
+-            super::remove(&old)?;
+-            what = Recovered::OldRemoved;
++            // Z9-1 (e25-revizie-os): the first rename cut in the middle leaves `path` and `.vechi` as one file: only the
++            // extra name goes (removing it would free the data `path` still points at).
++            if super::drop_name_if_shared(&old, path)? {
++                what = Recovered::OldBack;
++            } else {
++                super::remove(&old)?;
++                what = Recovered::OldRemoved;
++            }
+         } else {
+             super::rename(&old, path)?;
+             what = Recovered::OldBack;
+         }
+     }
+     if has(&new) {
+-        super::remove(&new)?;
+-        if what == Recovered::Clean {
+-            what = Recovered::NewDropped;
++        // Z9-1: the second rename cut in the middle leaves `path` and `.nou` as one file (whose size `path` may not have
++        // yet): the name `path` goes and the rename is done again, whole. `.nou` is whole here: it was flushed before the
++        // first rename.
++        if has(path) && super::drop_name_if_shared(path, &new)? {
++            super::rename(&new, path)?;
++            what = Recovered::OldRemoved;
++        } else {
++            super::remove(&new)?;
++            if what == Recovered::Clean {
++                what = Recovered::NewDropped;
++            }
+         }
+     }
+     if what != Recovered::Clean {
+diff --git a/kernel/src/fs/fat32.rs b/kernel/src/fs/fat32.rs
+index 1cdfdf8a..c60809ef 100644
+--- a/kernel/src/fs/fat32.rs
++++ b/kernel/src/fs/fat32.rs
+@@ -1036,6 +1036,20 @@ impl FileSystem for Fat32 {
+         Ok(())
+     }
+ 
++    /// Z9-1 (e25-revizie-os): only the directory entries of `name` are marked free when it and `other` are files with the
++    /// same first cluster (never the chain, which `other` still uses).
++    fn drop_name_if_shared(&self, name: &[&str], other: &[&str]) -> Result<bool, FsError> {
++        self.check_writable()?;
++        let (a, b) = (self.lookup(name)?, self.lookup(other)?);
++        if a.is_dir || b.is_dir || a.cluster == 0 || a.cluster != b.cluster || a.slots == b.slots {
++            return Ok(false);
++        }
++        for &(c, off) in &a.slots {
++            self.write_slot(c, off, &[0xE5])?;
++        }
++        Ok(true)
++    }
++
+     fn flush(&self) -> Result<(), FsError> {
+         self.dev.flush().map_err(io)
+     }
+diff --git a/kernel/src/fs/mod.rs b/kernel/src/fs/mod.rs
+index ba5e82a0..9fed571f 100644
+--- a/kernel/src/fs/mod.rs
++++ b/kernel/src/fs/mod.rs
+@@ -492,6 +492,14 @@ pub fn rename(from: &str, to: &str) -> Result<(), FsError> {
+     vfs::with_fs2(from, to, |fs, a, b| fs.rename(a, b))
+ }
+ 
++/// Z9-1 (e25-revizie-os): removes only the name `name` when it and `other` are one file under two names (a rename cut in
++/// the middle); returns whether it did.
++pub fn drop_name_if_shared(name: &str, other: &str) -> Result<bool, FsError> {
++    crate::acasa::check(name)?;
++    crate::acasa::check(other)?;
++    vfs::with_fs2(name, other, |fs, a, b| fs.drop_name_if_shared(a, b))
++}
++
+ /// P6-TUF-14: (total bytes, free bytes) of the volume that holds `path`; `None` when it has no fixed size.
+ pub fn space(path: &str) -> Result<Option<(u64, u64)>, FsError> {
+     vfs::with_fs(path, |fs, _| Ok(fs.space()))
+diff --git a/kernel/src/fs/vfs.rs b/kernel/src/fs/vfs.rs
+index 3d3e1fd7..0102472b 100644
+--- a/kernel/src/fs/vfs.rs
++++ b/kernel/src/fs/vfs.rs
+@@ -73,6 +73,12 @@ pub trait FileSystem: Send + Sync {
+     fn writable(&self) -> bool {
+         true
+     }
++    /// Z9-1 (e25-revizie-os): when the files `name` and `other` share their data (a rename cut in the middle leaves one
++    /// file with two names), removes only the name `name` and returns true; otherwise changes nothing and returns false.
++    /// File systems whose rename cannot leave two names keep this default.
++    fn drop_name_if_shared(&self, _name: &[&str], _other: &[&str]) -> Result<bool, FsError> {
++        Ok(false)
++    }
+ }
+ 
+ /// Splits an absolute path into components, resolving `.` and `..`.

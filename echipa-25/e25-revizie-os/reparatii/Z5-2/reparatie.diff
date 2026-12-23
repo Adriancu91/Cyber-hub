@@ -1,0 +1,59 @@
+diff --git a/kernel/src/shell/auto.rs b/kernel/src/shell/auto.rs
+index 19943ded..cee4b3b4 100644
+--- a/kernel/src/shell/auto.rs
++++ b/kernel/src/shell/auto.rs
+@@ -1117,20 +1117,27 @@ pub(super) struct Report {
+     path: String,
+     offset: u64,
+     ok: bool,
++    /// Z5-2 (e25-revizie-os): the text a failed write left out; the next `add` writes it first.
++    pending: Vec<u8>,
++    /// Z5-2: failed writes in a row (at `REPORT_FAILS_MAX` the report stops, as a dead stick would only make every row wait).
++    fails: u8,
+ }
+ 
++/// Z5-2 (e25-revizie-os): after this many failed writes in a row the report gives up (before: after the first one).
++const REPORT_FAILS_MAX: u8 = 3;
++
+ impl Report {
+     pub(super) fn create(path: &str) -> Report {
+         let ok = fs::create(path, Kind::File).is_ok();
+         if !ok {
+             say(&format!("auto: raportul {} nu s-a putut crea (stick doar citire? lipseste cyber.rw)\n", path));
+         }
+-        Report { path: String::from(path), offset: 0, ok }
++        Report { path: String::from(path), offset: 0, ok, pending: Vec::new(), fails: 0 }
+     }
+ 
+     pub(super) fn open(path: &str) -> Report {
+         match fs::size(path) {
+-            Ok(n) => Report { path: String::from(path), offset: n, ok: true },
++            Ok(n) => Report { path: String::from(path), offset: n, ok: true, pending: Vec::new(), fails: 0 },
+             Err(_) => Report::create(path),
+         }
+     }
+@@ -1142,11 +1149,20 @@ impl Report {
+         let clean = raport::hide_secrets(text, &raport::secrets());
+         // P6-444: always at the end of the file — `progress` may have added `pe parcurs` rows since the last `add`.
+         self.offset = fs::size(&self.path).unwrap_or(self.offset).max(self.offset);
+-        match fs::write(&self.path, self.offset, clean.as_bytes()) {
+-            Ok(n) => self.offset += n as u64,
++        self.pending.extend_from_slice(clean.as_bytes());
++        match fs::write(&self.path, self.offset, &self.pending) {
++            Ok(n) => {
++                self.offset += n as u64;
++                self.pending.drain(..n.min(self.pending.len()));
++                self.fails = 0;
++            }
+             Err(e) => {
+-                say(&format!("auto: scrierea raportului a esuat: {}\n", e.message()));
+-                self.ok = false;
++                // Z5-2: the text waits for the next row; only several failures in a row stop the report.
++                self.fails += 1;
++                say(&format!("auto: scrierea raportului a esuat ({} din {}): {}\n", self.fails, REPORT_FAILS_MAX, e.message()));
++                if self.fails >= REPORT_FAILS_MAX {
++                    self.ok = false;
++                }
+                 return;
+             }
+         }
