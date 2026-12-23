@@ -1,9 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-23 21:54 (ora României) · **de:** sesiunea Laborator TUF — **L1 p. 1–3 și L2 gata** (`wip/tuf-sdoc`, `wip/tuf-foi`, `wip/tuf-docx`, `wip/tuf-pdf-adnotari`, de unit de OS); L3 (rețeaua navigatorului): **gata** pe `wip/tuf-nav-retea` (compresie, cache, TLS 1.2, HTTP/2; de unit de OS); L4 (.pptx editare) scris pe `wip/tuf-pptx-edit`, QEMU de rulat; simulările oprite
+**Actualizat:** 2026-12-23 22:07 (ora României) · **de:** sesiunea Laborator TUF — **L1 p. 1–3 și L2 gata** (`wip/tuf-sdoc`, `wip/tuf-foi`, `wip/tuf-docx`, `wip/tuf-pdf-adnotari`, de unit de OS); L3 (rețeaua navigatorului): **gata** pe `wip/tuf-nav-retea` (compresie, cache, TLS 1.2, HTTP/2; de unit de OS); L4 (.pptx editare) scris pe `wip/tuf-pptx-edit`, QEMU de rulat; simulările oprite
 
 ## Acum
-- **Bancul: 8 locuri pe „echilibrat” (Adrian 21:09, ordinul 21:10):** proba de 20 min (21:33–21:53) **nu ține la căldură** (95–96 °C; priza și testele țin), cifrele la centru, aștept hotărârea. La loc: `powerprofilesctl set …`. Laptopul nu adoarme (piedica „Laborator TUF”, capacul pe „nimic”). Urcările candidatului cu viteză limitată (`ci/gh-lent`, 250k). **Paza bancului** `ci/paza-banc.py`: baterie → îngheață bancul; peste 95 °C un minut → un loc mai puțin.
+- **Bancul: „putere mică” permanent, 8 locuri (Adrian 22:05, ordinul 22:06):** profilul se păstrează după repornire (`state.ini`); candidatul pentru placă se construiește singur, bancul așteaptă (`ci/banc-asteapta.py` din `candidat-ceas.sh`); urcări limitate (`ci/gh-lent`, 250k). Laptopul nu adoarme (piedica „Laborator TUF”, capacul pe „nimic”). **Paza bancului** `ci/paza-banc.py`: baterie → îngheață bancul; peste 95 °C un minut → un loc mai puțin.
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
 - **C-203:** băncile 3.4 / 3.5 unite în `main` (stick, SATA, NVMe, 126 MiB, `--kingston`: trec). `cand-766c` publicat după un HTTP 408; `candidat-ceas.sh` reia singur încărcarea.
 - **E-mailul** e unit în `main` complet (până la agrafa din listă, P6-TUF-115 + P6-547); **oprit până după mutare** (C-203).
@@ -36,4 +36,4 @@
 ## Blocaje / nevoie de Adrian
 - Doar Adrian: Wi-Fi pasul 6 („DA” + firmware). Cheia de semnare: **făcută** (22 dec ~10:10); pentru proba e-mailului pe un cont adevărat, o parolă de aplicație pusă de el pe stick.
 - Aștept Adrian: un „da” nou pentru simulările pe placa video (PASUL-1b stă). Paza bancului ține doar cât rulează procesul ei (nu pornește singură după o repornire). Trezirile programate țin doar cât sesiunea e deschisă.
-- Aștept centrul: hotărârea după proba pe 8 locuri; QEMU `diapozitive-editare` (L4) intră ca un loc al bancului (varianta b).
+- Aștept centrul: când rulez QEMU `diapozitive-editare` (L4), acum că bancul e iar pe 8.
