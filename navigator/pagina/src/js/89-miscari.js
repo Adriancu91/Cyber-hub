@@ -47,7 +47,7 @@ function recOf(el, pseudo) {
 const commas = (t) => { const out = []; let d = 0, from = 0; for (let i = 0; i <= t.length; i++) { const c = t[i]; if (c === '(') d++; else if (c === ')') d--; else if (i === t.length || (c === ',' && d === 0)) { out.push(asciiTrim(t.slice(from, i))); from = i + 1; } } return out; };
 /** The first value of a property: what the page engine does not say. */
 const firstOf = (p) => K.FIRST[p] ?? INITIAL.get(p) ?? (/^(?:margin|padding|min-|scroll-)/.test(p) ? '0px' : /^(?:top|right|bottom|left|width|height)$/.test(p) ? 'auto' : /^max-|shadow$/.test(p) ? 'none' : '');
-const NOW = 0, BEFORE = 1, STARTING = 2;
+const NOW = 0, BEFORE = 1, STARTING = 2, SAID = 3;
 const ask = (r, p, when = NOW) => hMotionStyle(r.el.id, r.pseudo, p, when) ?? firstOf(p);
 const valued = (r, p, when = NOW) => { const v = ask(r, p, when); return p.startsWith('--') ? asciiTrim(computedOwn(r.el, p, v) ?? '') : K.computedOf(r.el, p, v, () => v); };
 /** A time in milliseconds. */
@@ -98,8 +98,12 @@ function stop(a) { K.cancel(a); K.freeCss(a); }
 function valueNow(r, a) {
   if (a.css.own.has('keyframes') || a.effect === null) return K.styleFor(r.el, a.css.name, r.pseudo || null).get(a.css.name) ?? a.css.end;
   const { progress } = K.computed(a.effect);
-  return progress === null ? a.css.end : K.mix(a.css.name, a.css.from, a.css.end, progress);
+  return progress === null ? a.css.end : K.mix(a.css.name, a.css.from, a.css.end, progress, r.el);
 }
+/** `currentcolor` before and after: its computed value is the word, which has not changed, though the colour has
+ * (CSS Color 4, "resolving `<color>` values"). The host says the word only for now: before, it is taken to be the word
+ * when the value was the colour of the element. */
+const followsColor = (r, prop, before, fresh) => !fresh && prop !== 'color' && /color$|^(?:fill|stroke)$/.test(prop) && lower(asciiTrim(hMotionStyle(r.el.id, r.pseudo, prop, SAID) ?? '')) === 'currentcolor' && valued(r, 'color', BEFORE) === before;
 /** Is the property given by an animation (not by a transition)? Then the changes below it are not seen. */
 const covered = (r, prop) => [...K.live].some((a) => a.css?.rank !== 0 && a.effect?.target === r.el && (a.effect.pseudo ?? '') === r.pseudo && K.computed(a.effect).progress !== null && K.byProperty(a.effect).has(prop));
 function transitions(r, fresh, changed, hidden) {
@@ -121,7 +125,7 @@ function transitions(r, fresh, changed, hidden) {
       if (ended !== undefined && ended !== after) r.done.delete(prop);
       if (still || !changed.has(prop) || time <= 0 || ended === after) continue;
       const before = valued(r, prop, fresh ? STARTING : BEFORE);
-      if (goes(prop, before, after, m) && !covered(r, prop)) startTransition(r, prop, before, after, m);
+      if (goes(prop, before, after, m) && !covered(r, prop) && !followsColor(r, prop, before, fresh)) startTransition(r, prop, before, after, m);
       continue;
     }
     if (a.css.end === after) continue;

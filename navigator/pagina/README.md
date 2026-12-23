@@ -324,5 +324,11 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - **Trecerile CSS:** chiar înainte de `load`, legătura îți cere o dată `css_motion` (stilul „de dinainte”, ca într-un navigator care a desenat deja pagina), deci o schimbare făcută la `load` pornește trecerea. `@starting-style` cu text după nume e refuzat.
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 45 (23 dec 2026)
+- **Culorile în treceri și animații** (CSS Color 4, 12.1): două culori scrise „vechi” (`rgb()`, `hsl()`, `hwb()`, nume, `#…`) se amestecă tot în sRGB și vin ca `rgb()`; dacă una din ele e scrisă nou (`color()`, `lab()`, `oklab()`, `oklch()`, `color-mix()` …), se amestecă în Oklab și `set_animated_style` dă **`oklab(L a b / A)`**. **De la tine:** gazda trebuie să citească `oklab()` în stilul animat (altfel culoarea animată nu se vede). O trecere spre sau dinspre `color-mix(… currentcolor)` pornește acum (înainte nu pornea deloc).
+- **`currentcolor`:** când o culoare care nu e `color` (fundalul, marginea, `fill` …) se schimbă, legătura întreabă și `motion_style(…, Moment::Said)`: dacă acolo spui cuvântul `currentcolor`, o schimbare a lui `color` nu mai pornește trecerea fundalului (ca în standard: valoarea lui e cuvântul, care nu s-a schimbat). Cine dă la `Said` același răspuns ca la `Now` nu are nimic de schimbat: merge ca înainte.
+- `font-style` se mișcă între `normal` și `oblique …deg`; `counter-increment` / `-reset` / `-set` doar sar (ca în standard).
+- `cyber_js` **nu s-a schimbat** în sesiunea asta.
+
 ## Construire și teste
 `cargo test` · `cargo build --release --lib --target x86_64-unknown-none` · `cargo run --release --example pagina -- pagina.html` · analizorul de HTML față de html5lib: `cargo run --release --example html5lib -- <copia WPT>/html/syntax/parsing/resources` · măsurătoarea WPT: `PROGRES.md`.
