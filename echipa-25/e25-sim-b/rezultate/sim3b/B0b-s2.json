@@ -1,0 +1,171 @@
+{
+ "proba": "SIM-3",
+ "brat": "B0",
+ "samanta": 2,
+ "pasi": 3000,
+ "lot": 16,
+ "fereastra": 128,
+ "model": "4x256, vocab 4096, cap legat",
+ "lr": 0.001,
+ "qa": 0.3,
+ "scos": null,
+ "perechi_antrenare": 7666,
+ "perechi_proba_nevazute": 600,
+ "bpo_raspuns_pasaj_bun": 1.4673,
+ "bpo_raspuns_fara_pasaj": 1.221,
+ "bpo_raspuns_pasaj_intamplare": 1.5402,
+ "bpo_text_obisnuit": 1.9801,
+ "sec_antrenare": 1210.4,
+ "istoric": [
+  {
+   "pas": 100,
+   "pierdere_antr": 6.1507,
+   "sec": 32.5
+  },
+  {
+   "pas": 200,
+   "pierdere_antr": 5.9525,
+   "sec": 68.3
+  },
+  {
+   "pas": 300,
+   "pierdere_antr": 5.3498,
+   "sec": 107.4
+  },
+  {
+   "pas": 400,
+   "pierdere_antr": 5.0804,
+   "sec": 149.9
+  },
+  {
+   "pas": 500,
+   "pierdere_antr": 5.2188,
+   "sec": 191.2
+  },
+  {
+   "pas": 600,
+   "pierdere_antr": 5.0045,
+   "sec": 228.4
+  },
+  {
+   "pas": 700,
+   "pierdere_antr": 4.6924,
+   "sec": 263.6
+  },
+  {
+   "pas": 800,
+   "pierdere_antr": 4.7402,
+   "sec": 300.3
+  },
+  {
+   "pas": 900,
+   "pierdere_antr": 4.7146,
+   "sec": 339.3
+  },
+  {
+   "pas": 1000,
+   "pierdere_antr": 4.5053,
+   "sec": 373.3
+  },
+  {
+   "pas": 1100,
+   "pierdere_antr": 4.536,
+   "sec": 406.3
+  },
+  {
+   "pas": 1200,
+   "pierdere_antr": 4.4454,
+   "sec": 437.7
+  },
+  {
+   "pas": 1300,
+   "pierdere_antr": 4.7866,
+   "sec": 473.0
+  },
+  {
+   "pas": 1400,
+   "pierdere_antr": 4.1903,
+   "sec": 512.7
+  },
+  {
+   "pas": 1500,
+   "pierdere_antr": 4.2816,
+   "sec": 553.2
+  },
+  {
+   "pas": 1600,
+   "pierdere_antr": 4.3944,
+   "sec": 590.1
+  },
+  {
+   "pas": 1700,
+   "pierdere_antr": 4.03,
+   "sec": 625.9
+  },
+  {
+   "pas": 1800,
+   "pierdere_antr": 4.0103,
+   "sec": 667.5
+  },
+  {
+   "pas": 1900,
+   "pierdere_antr": 4.252,
+   "sec": 706.7
+  },
+  {
+   "pas": 2000,
+   "pierdere_antr": 4.2027,
+   "sec": 744.3
+  },
+  {
+   "pas": 2100,
+   "pierdere_antr": 4.1425,
+   "sec": 782.5
+  },
+  {
+   "pas": 2200,
+   "pierdere_antr": 3.9415,
+   "sec": 833.7
+  },
+  {
+   "pas": 2300,
+   "pierdere_antr": 4.0615,
+   "sec": 888.9
+  },
+  {
+   "pas": 2400,
+   "pierdere_antr": 3.93,
+   "sec": 930.6
+  },
+  {
+   "pas": 2500,
+   "pierdere_antr": 3.7638,
+   "sec": 966.0
+  },
+  {
+   "pas": 2600,
+   "pierdere_antr": 3.6673,
+   "sec": 1017.2
+  },
+  {
+   "pas": 2700,
+   "pierdere_antr": 3.6194,
+   "sec": 1071.5
+  },
+  {
+   "pas": 2800,
+   "pierdere_antr": 3.6593,
+   "sec": 1125.8
+  },
+  {
+   "pas": 2900,
+   "pierdere_antr": 3.725,
+   "sec": 1172.5
+  },
+  {
+   "pas": 3000,
+   "pierdere_antr": 3.5186,
+   "sec": 1210.4
+  }
+ ]
+}
