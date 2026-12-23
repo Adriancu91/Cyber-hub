@@ -12,11 +12,9 @@
 - **Ce face 1.5:** (1) adresele se socotesc față de adresa finală, ca într-un browser; (2) dacă tot dă 404, o singură
   încercare „ca în dosar” (aceeași gazdă, același nume scris în pagină, nimic inventat; scris în manifest); (3) coboară
   doar pe ramurile EN VIII, Bac și simulare (nu mai descarcă cei 96 MB de arhive de olimpiadă de data trecută).
-  3 teste noi, **28 / 28 trec** (~2,5 min), și dintr-o copie curată.
-- **Predicția, scrisă înainte de rulare:** pentru 2026, cel puțin **16 arhive .zip** găsite, 0 legături negăsite la ele.
-- **Mărimea examenului (cum a cerut centrul):** rămâne un singur an (2026). Cifra exactă n-o știu până la rulare (n-am
-  văzut niciun subiect). Socoteala: ~5 documente pe probă; la matematică ~30 de grupuri; la română nu știu. Pragul din
-  `PREINREGISTRARE.md` §5 rămâne neschimbat: sub 40 de grupuri, R4 doar se scrie și nu judecă nimic.
+  3 teste noi, **28 / 28 trec**. **Predicția, înainte de rulare:** pentru 2026, cel puțin **16 arhive .zip**, 0 negăsite.
+- **Mărimea (cum a cerut centrul):** un singur an (2026); cifra exactă vine abia la rulare. Socoteala: ~30 de grupuri la
+  matematică, la română nu știu. Pragul `PREINREGISTRARE.md` §5 rămâne: sub 40 de grupuri, R4 doar se scrie.
 
 PREDARE → centru: R4 1.5, de verificat, apoi rulat de Laborator pe TUF:
 `cd examene/r4/program && python3 -m unittest test_r4` → 28 OK; `python3 aduce.py --dest ~/kronos-r4` (~10–60 min),
