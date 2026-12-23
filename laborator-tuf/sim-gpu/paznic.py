@@ -12,7 +12,8 @@ Runs one simulation as its child and keeps it inside Adrian's limits (23 Dec 17:
   60 W; more than one commit waiting -> the bench goes back to 6 slots and the simulation waits;
 - a log line every minute (temperatures, watts, state) in laborator-tuf/sim-gpu/jurnal-<name>.txt.
 
-  paznic.py <name> [--minute N] -- <command...>       N = stop the child after N minutes (the 20 min / 1 h steps)
+  paznic.py <name> [--minute N] -- <command...>       N = stop the child after N minutes of running (paused time is
+                                                     not counted: the 20 min / 1 h steps are 20 min / 1 h of work)
 Exit code: the child's, 3 = stopped by the charger rule, 4 = stopped at the time limit.
 Uses only nvidia-smi and /sys; changes no setting of the card.
 """
@@ -141,6 +142,7 @@ def guard(name, cmd, limit, say):
     next_log = start
     waiting, next_queue = 0, start
     pauses = 0
+    ran, last = 0.0, start
     code = None
     while code is None:
         time.sleep(TICK)
@@ -158,6 +160,9 @@ def guard(name, cmd, limit, say):
             say("ALARMA: laptopul e pe baterie; simularea oprita")
             child.wait()
             return 3
+        if paused_at is None:
+            ran += now - last
+        last = now
         busy = bench_busy()
         if now >= next_queue:
             waiting, next_queue = bench_waiting(), now + 300
@@ -195,17 +200,17 @@ def guard(name, cmd, limit, say):
             state = "pauza" if paused_at is not None else "merge"
             fmt = lambda v, u: "?" if v is None else f"{v:.0f} {u}"
             bench = f"da, {slots} locuri, {waiting} la coada" if busy else "nu"
-            say(f"{state}: placa {fmt(t, 'C')}, {fmt(w, 'W')} (medie {avg:.0f} W), procesorul {fmt(c, 'C')}, "
+            say(f"{state} ({ran / 60:.0f} min de lucru): placa {fmt(t, 'C')}, {fmt(w, 'W')} (medie {avg:.0f} W), procesorul {fmt(c, 'C')}, "
                 f"bancul {bench}, pauze {pauses}")
             next_log = now + 60
-        if limit is not None and now - start >= limit:
+        if limit is not None and ran >= limit:
             os.killpg(child.pid, signal.SIGCONT)
             os.killpg(child.pid, signal.SIGTERM)
-            say(f"OPRIT la limita de {limit / 60:.0f} minute")
+            say(f"OPRIT dupa {limit / 60:.0f} minute de lucru ({(now - start) / 60:.0f} cu pauzele), pauze {pauses}")
             child.wait()
             return 4
         code = child.poll()
-    say(f"gata: cod {code}, {(time.time() - start) / 60:.1f} minute, pauze {pauses}")
+    say(f"gata: cod {code}, {ran / 60:.1f} minute de lucru din {(time.time() - start) / 60:.1f}, pauze {pauses}")
     return code
 
 
