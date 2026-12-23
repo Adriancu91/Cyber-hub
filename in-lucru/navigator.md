@@ -1,1 +1,1 @@
-liber · terminat 2026-12-23 02:06 · următorul pas: N3b, B6 — trecerile CSS cu `color-mix` / `currentcolor` și culorile amestecate în oklab, apoi locul indicatorului în pagina așezată din nou
+ocupat · început 2026-12-23 06:23 · sarcina: N3b, B6 — trecerile CSS cu color-mix / currentcolor, culorile amestecate în oklab · estimat gata: 08:50
