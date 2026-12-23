@@ -171,10 +171,11 @@ function keyframesFor(el, name) {
   return name.startsWith('-ua-') ? docState(el).uaFrames?.get(name) ?? null : null;
 }
 /** The keyframes of a rule, in order. */
+/** (A keyframe whose easing has a `var()` takes that of the animation, as all the browsers do.) */
 function framesOfRule(rule, easing) {
   const out = [];
   for (const x of rule.rules) {
-    const map = styleMap(x.decl), own = map.get('animation-timing-function')?.[0], how = map.get('animation-composition')?.[0], text = own === undefined ? easing : commas(own)[0], ease = easingOf(text), composite = how === undefined || !['replace', 'add', 'accumulate'].includes(lower(how)) ? 'auto' : lower(how);
+    const map = styleMap(x.decl), said = map.get('animation-timing-function')?.[0], own = said !== undefined && /\bvar\(/i.test(said) ? undefined : said, how = map.get('animation-composition')?.[0], text = own === undefined ? easing : commas(own)[0], ease = easingOf(text), composite = how === undefined || !['replace', 'add', 'accumulate'].includes(lower(how)) ? 'auto' : lower(how);
     for (const t of x.head.split(',')) {
       const sum = /^\s*calc\(/i.test(t) ? mathOf(t.trim()) : null, offset = sum !== null ? (sum[1] === '%' ? sum[0] / 100 : NaN) : parseFloat(t) / 100;
       if (!(offset >= 0 && offset <= 1)) continue;

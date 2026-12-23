@@ -586,7 +586,14 @@ function cssParts(v) {
   const stack = [];
   for (; i < v.length; i++) {
     const c = v[i];
-    if (c === '\\') { if (start < 0) start = i; i++; continue; }
+    if (c === '\\') {
+      if (start < 0) start = i;
+      // (A hex escape takes up to six digits and the one space after them: CSS Syntax 3, 4.3.7.)
+      let n = 0;
+      while (n < 6 && /[0-9a-f]/i.test(v[i + 1] ?? '')) { i++; n++; }
+      if (n === 0) i++; else if (/[ \t\n\f]/.test(v[i + 1] ?? '')) i++; else if (v[i + 1] === '\r') i += v[i + 2] === '\n' ? 2 : 1;
+      continue;
+    }
     if (c === '"' || c === "'") {
       if (start < 0) start = i;
       for (i++; i < v.length && v[i] !== c; i++) { if (v[i] === '\n') return null; if (v[i] === '\\') i++; }

@@ -815,11 +815,13 @@ const under = (x, s) => { for (let id = x.id; id !== null; id = hParent(id)) if 
 
 /** The style that all the animations of an element make together now (`only` = of one property; `upTo` = without those after this one). */
 function animatedStyle(el, only = undefined, pseudo = null, upTo = null) {
-  const out = new Map();
+  const out = new Map(), strong = new Map();
+  // (What `!important` gives is over the animations, not over transitions: CSS Cascade 5, 6.1.)
+  const important = (prop) => { let v = strong.get(prop); if (v === undefined) strong.set(prop, (v = hImportant(el.id, pseudo ?? '', prop) === true)); return v; };
   for (const a of [...live].filter((a) => a.effect?.target === el && a.effect.pseudo === pseudo && a.replace !== 'removed' && (upTo === null || a === upTo || order(a, upTo) < 0)).sort(order)) {
     const e = a.effect, c = computed(e);
     if (c.progress === null) continue;
-    for (const [prop, frames] of byProperty(e)) if (only === undefined || only === prop) out.set(prop, valueAt(e, prop, frames, c.progress, c.iteration, () => out.get(prop) ?? (pseudo === null ? (prop.startsWith('--') ? computedOwn(el, prop, hStyle(el.id, prop)) : hStyle(el.id, prop) ?? startValue(el, prop)) : hPseudoStyle(el.id, pseudo, prop)) ?? ''));
+    for (const [prop, frames] of byProperty(e)) if ((only === undefined || only === prop) && (a.css?.rank === 0 || !important(prop))) out.set(prop, valueAt(e, prop, frames, c.progress, c.iteration, () => out.get(prop) ?? (pseudo === null ? (prop.startsWith('--') ? computedOwn(el, prop, hStyle(el.id, prop)) : hStyle(el.id, prop) ?? startValue(el, prop)) : hPseudoStyle(el.id, pseudo, prop)) ?? ''));
   }
   return out;
 }
@@ -891,7 +893,9 @@ function tellFinish(a) {
 }
 function tellEvent(a, type, time, at) { events.push({ a, type, time, at, told: timeOf(a.timeline) }); tickSoon(); }
 function play(a, rewind) {
-  if (a.css && !a.owner && stateOf(a) === 'idle') a.number = nextNumber();
+  // (A CSS animation let go by its element takes its place among the others when it is first played again; played
+  // again after a cancel, it keeps it.)
+  if (a.css && !a.owner && !a.freeNumber && stateOf(a) === 'idle') { a.number = nextNumber(); a.freeNumber = true; }
   if (a.timeline?.scroll && rewind) {
     // (Its beginning is put where the range begins, when the next frame comes.)
     if (rateOf(a) < 0 && endOf(a.effect) === Infinity) fail('InvalidStateError', 'The animation has no end');
@@ -980,7 +984,9 @@ function tickNow() {
   again = false;
   for (const el of shown) showStyle(el);
   checkpoint();
-  const list = events.splice(0).sort((x, y) => (x.at === y.at ? order(x.a, y.a) : x.at - y.at));
+  // (At the same time, what was cancelled is told before what begins: an element put elsewhere loses its animation, then gets a new one.)
+  const gone = (x) => (x.css && /cancel$/.test(x.type) ? 0 : 1);
+  const list = events.splice(0).sort((x, y) => (x.at === y.at ? gone(x) - gone(y) || order(x.a, y.a) : x.at - y.at));
   for (const { a, type, time, css, told } of list) { if (css) { css(type, time); checkpoint(); continue; } const e = makeEvent(AnimationPlaybackEvent, type); Object.assign(S(e), { currentTime: time, timelineTime: told }); dispatch(a, a.self, e); checkpoint(); }
 }
 /** "Remove replaced animations": a finished one that others, finished too, cover whole is dropped. */
@@ -1006,7 +1012,7 @@ class Animation extends EventTarget {
   }
   get id() { return An(this).label; } set id(v) { An(this).label = str(v); }
   get effect() { return An(this).effect?.self ?? null; }
-  set effect(v) { const s = An(this), old = s.effect; setEffect(s, v); if (old && old !== s.effect && old.target) showStyle(old.target, old.pseudo); updateFinished(s, false, false); }
+  set effect(v) { const s = An(this), old = s.effect; setEffect(s, v); if (s.css && old && old !== s.effect && s.css.effect === old) { s.css.effect = null; old.cssFrames = undefined; } if (old && old !== s.effect && old.target) showStyle(old.target, old.pseudo); updateFinished(s, false, false); }
   get timeline() { return An(this).timeline?.self ?? null; }
   set timeline(v) { const s = An(this), t = timelineArg(v); if (t === s.timeline) return; if (s.css) s.css.own.add('timeline'); if (t?.scroll || s.timeline?.scroll) { otherTimeline(s, t); return; } const now = nowOf(s); if (s.css && now !== null && s.effect) s.css.active = Math.max(0, Math.min(now - s.effect.timing.delay, activeOf(s.effect.timing))); s.timeline = t; if (s.start !== null) s.hold = null; updateFinished(s, false, false); }
   get startTime() { const s = An(this); return told(s.timeline, s.start); }

@@ -82,14 +82,28 @@ pub(crate) struct Styles {
 
 /// Cuts at `at` outside quotes, brackets and comments; with `blocks`, `{…}` counts as a bracket.
 fn cut(t: &str, at: char) -> Vec<&str> {
-    let (mut out, mut start, mut depth, mut quote, mut skip) = (Vec::new(), 0, 0i32, None, false);
+    // `esc`: after a `\`, how many hex digits came (a hex escape takes up to six and one space after them).
+    let (mut out, mut start, mut depth, mut quote, mut esc) = (Vec::new(), 0, 0i32, None, None::<u8>);
     for (i, c) in t.char_indices() {
-        if skip {
-            skip = false;
-            continue;
+        match esc {
+            Some(0) => {
+                esc = c.is_ascii_hexdigit().then_some(1);
+                continue;
+            }
+            Some(n) => {
+                esc = None;
+                if c.is_ascii_hexdigit() && n < 6 {
+                    esc = Some(n + 1);
+                    continue;
+                }
+                if c.is_ascii_whitespace() {
+                    continue;
+                }
+            }
+            None => {}
         }
         match (quote, c) {
-            (_, '\\') => skip = true,
+            (_, '\\') => esc = Some(0),
             (Some(q), c) if c == q => quote = None,
             (Some(_), _) => {}
             (None, '"' | '\'') => quote = Some(c),
@@ -663,6 +677,17 @@ impl Styles {
         let best: Vec<(String, String)> = best.into_iter().map(|(k, v)| (k.to_string(), v.1.to_string())).collect();
         let best = best.iter().map(|(k, v)| (k.as_str(), ((), v.as_str())));
         best.into_iter().map(|(k, v)| (k.to_string(), if v.1.contains("var(") { self.computed(p, el, k).unwrap_or_default() } else if k.starts_with("--") { v.1.to_string() } else { v.1.trim().to_ascii_lowercase() })).collect()
+    }
+
+    /// Does an `!important` declaration give the value of `property` (`pseudo` = "" for the element itself)? Then it is
+    /// stronger than the animations, though not than transitions (CSS Cascade 5, 6.1).
+    pub fn important<P: Pagina>(&mut self, p: &P, el: Node, pseudo: &str, property: &str) -> bool {
+        let starting = self.starting == Some(el);
+        let found = self.matching(p, el, &|r: &Rule| r.pseudo == pseudo && (!r.starting || starting) && r.decls.iter().any(|d| d.2 && d.0 == property));
+        if !found.is_empty() {
+            return true;
+        }
+        pseudo.is_empty() && !self.forbidden.contains(&el) && attr(p, el, "style").is_some_and(|t| declarations(&without_comments(t)).iter().any(|d| d.2 && d.0 == property))
     }
 
     /// The style of a pseudo-element, `None` = no rule makes it.

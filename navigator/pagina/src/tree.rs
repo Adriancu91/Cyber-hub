@@ -603,6 +603,13 @@ pub trait Pagina {
     /// attribute (`opacity: 0.4; transform: translate(3px, 0px)`); "" = none any more. It is stronger than all the sheets
     /// and the attribute, but not than `!important`. `computed_style` answers without it.
     fn set_animated_style(&mut self, _el: Node, _style: &str) {}
+    /// Does the value of `property` for `el` (`pseudo` = "" for the element itself, else `::before` …) come from a
+    /// declaration with `!important` (of the page, of the user or of the browser's own sheet)? Then animations do not
+    /// change it, though transitions still do (CSS Cascade 5, 6.1); the bridge leaves it out of what it gives through
+    /// `set_animated_style`. `false` = as before: animations are over everything.
+    fn important(&mut self, _el: Node, _pseudo: &str, _property: &str) -> bool {
+        false
+    }
     /// What the animations written in SVG (`<animate>`, `<animateTransform>`, `<animateMotion>`) make of an attribute in this
     /// moment (`width` = "12.5", `transform` = "matrix(…) rotate(3)"): the element is drawn with it, though `attr` goes on
     /// giving the old one; `None` = none any more. Properties of CSS come through `set_animated_style`.

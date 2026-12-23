@@ -1244,6 +1244,17 @@ impl Pagina for Arbore {
         self.styles = styles;
         v
     }
+    fn important(&mut self, el: Node, pseudo: &str, property: &str) -> bool {
+        if !self.world.styled {
+            return false;
+        }
+        let mut styles = core::mem::take(&mut self.styles);
+        styles.keep(self, el, self.version);
+        let v = styles.important(self, el, pseudo, property);
+        styles.fresh = false;
+        self.styles = styles;
+        v
+    }
     fn computed_style(&mut self, el: Node, property: &str) -> Option<String> {
         if !self.world.styled {
             return None;

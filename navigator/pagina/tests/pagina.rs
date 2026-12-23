@@ -1173,6 +1173,25 @@ fn animations_of_scripts() {
     assert_eq!(shown.last().map(String::as_str), Some("opacity: 1; transform: translateX(100px)"));
 }
 
+/// `!important` is over animations, not over transitions; a hex escape in a name; what was cancelled is told first.
+#[test]
+fn important_over_animations() {
+    let mut tree = Arbore::new(true);
+    tree.world.url = "https://exemplu.ro/pagina.html".into();
+    tree.world.now_ms = Some(now);
+    tree.world.styled = true;
+    tree.open("<style>@keyframes xyz { to { left: 5px } } #d { color: rgb(0, 128, 0) !important; background-color: white }</style><div id=d></div><div id=c></div><script>\
+        const s = getComputedStyle(d), a = d.animate([{ color: 'red', backgroundColor: 'black' }, { color: 'blue', backgroundColor: 'black' }], 100000);\
+        console.log(s.color, s.backgroundColor); a.effect.setKeyframes([{ color: 'red' }, { color: 'red' }]); console.log(s.color, s.backgroundColor);\
+        c.style.animation = 'x\\\\79 z 100s paused'; console.log(c.getAnimations()[0]?.animationName);\
+        const told = []; for (const t of ['animationstart', 'animationcancel']) c.addEventListener(t, () => told.push(t));\
+        requestAnimationFrame(() => requestAnimationFrame(() => { d.append(c); setTimeout(() => console.log(told.slice(0, 2).join()), 200); }));</script>");
+    let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+    p.load();
+    assert_eq!(lines(&mut p), ["rgb(0, 128, 0) rgb(0, 0, 0)", "rgb(0, 128, 0) rgb(255, 255, 255)", "xyz", "animationstart,animationcancel"]);
+    assert!(!p.page_mut().world.animated.iter().any(|x| x.1.split(';').any(|d| d.trim().starts_with("color:"))));
+}
+
 /// View transitions: the names in the style, the pseudo-elements with the sheet of the browser, their animations, the end.
 #[test]
 fn view_transitions() {
