@@ -23,3 +23,20 @@ Doar citire și socoteli. Nu am scris și nu am copiat cod. Nu am folosit nicio 
   că nu calculează nimic în afară de sume.
 - La căutarea locurilor în cod m-au ajutat agenți de citire (tot Claude). Am verificat eu însumi constatările marcate „sigur”, cap la
   cap. Restul sunt marcate „probabil”.
+
+## Runda a doua (23 dec 2026, 18:33–19:00): PARITATE, COD-NOU, NOTARE
+- **Kronos** (`Adriancu91/cyberspace`, `main`): `module/model_trepte.py`, `module/model_gpt.py`, `module/tokenizer_bpe.py`,
+  `unelte/laborator_date.py`, `unelte/laborator_trepte.py`, `unelte/pachet_os.py`, `unelte/creste_model.py`,
+  `docs/integrare_kronos/{PAS_DE_AUR,VITEZA_513_WINDOWS}.md`.
+- **Cyber-GPU** (`g0-g2-fundatie` la `58ba2a9`; `1599999`, `c48bad0`, `6fd4dce`, `f4cc9ec`): `crates/nvidia-ga104/src/{adam_ram,grad_accum,
+  model_mare,train_step,opt_step,xent_k,ram_vram}.rs`, `crates/gpu-compute/src/{train,run_loop}.rs`, `tools/nak/gelu.comp`,
+  `docs/C-210_*.md`, `integration/cyber-universe/C-210_G1_marirea.md`.
+- **OS** (`Adriancu91/cyber-universe`, `main` la `6a08c8b`): `kernel/src/drivers/gpu_i14.rs`, `kernel/src/shell/{antrenare_ferestre,
+  antrenare_reteta}.rs`, `kernel/src/shell/date_reteta/reteta_fixtura.json`, `user/src/bin/kronos.rs`, `user/src/kgr.rs`, `user/src/unicode.rs`.
+- **Hub:** `rezultate/os-automat/2026-12-23/ciclu-auto-20261223-1114.txt`, `ciclu-20261223-1303.txt`; `echipa-25/e25-note/CINCI-NOTE.md`,
+  `note_ec1/src/tabele.rs`; `studiu/2026-12-23_programul-x10/PROBE-1.md`.
+- **Măsurătoarea T1** (`NOTARE.md`): un program Python de ~20 de rânduri, scris de noi, rulat local cu Python 3.13.18 și 3.12.13
+  (adus cu `uv`). Trece prin toate punctele de cod și compară clasele `isalnum`/`isdecimal`/`isspace` și `re` `\w \d \s`, apoi
+  tabelele din `user/src/unicode.rs`. Datele Unicode sunt publice (Unicode License v3). Programul nu e în hub: doar compară mulțimi.
+- Socotelile N1 (raportul pașilor AdamW) și N2 (S/(V·N)) sunt făcute cu Python, cifrele sunt scrise în `COD-NOU.md`.
+- Nimic copiat sau tradus din alte implementări. Nicio sursă din afara proiectului, în afară de datele Unicode.

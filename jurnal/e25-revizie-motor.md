@@ -1,1 +1,2 @@
 - 2026-12-23 17:53: revizia motorului, toți 4 pașii (harta pasului, corectitudine, viteză, memorie), doar citire. Găsit K1 (sigur): la adunarea pe 4 tăierea normei e la 0,5 în loc de 1,0. PREDARE → cyber-gpu; GATA.
+- 2026-12-23 18:48: runda 2 (pașii 5–7): PARITATE (doar K1 diferă de rețeta Kronos, încă în OS), COD-NOU (N1: la mărirea G-1 contorul AdamW păstrat, altfel decât Kronos), NOTARE (T1: Unicode 15.1 în OS față de 15.0 la Kronos, 622 de litere). GATA.

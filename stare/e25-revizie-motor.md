@@ -1,25 +1,30 @@
 GATA
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-23 17:53 (ora României) · sesiunea 1 (cloud, fără placă; doar citire de cod și socoteli)
+**Actualizat:** 2026-12-23 18:48 (ora României) · sesiunea 2 (cloud, fără placă; citire de cod, socoteli, o măsurătoare pe procesor)
 
-## Pașii (toți 4 gata)
-1. `echipa-25/e25-revizie-motor/HARTA-PAS.md` — pasul la lot 6 (70,5 ms, profilul MĂSURAT din 19 dec): înmulțiri 8 biți 32 %,
-   atenție 21 % (la ~20 % din plafon), rotunjiri 8 biți 17 %, cap 12 %, optimizator 8 %, LayerNorm 5 %, sume pe coloane 5 %.
-   Forma lui Kronos 6 × 4 (273,4 ms): ~5 % muncă ocolibilă (greutăți rotunjite de 4 ori, adunările gradientului); procesorul e ascuns.
-2. `…/CORECTITUDINE.md` — 8 constatări. Cea mai importantă, **K1 (sigur)**: la adunarea pe 4 micro-loturi tăierea normei e la 0,5,
-   nu la 1,0 ca la Kronos (`gpu_i14.rs:17856`, un 2 scris de mână; raportul scrie „tăiere 1,0”). K2 (sigur): punctul de control se
-   scrie și cu NaN. K3 (probabil): rotunjirea pe 8 biți ascunde NaN. K4 (sigur): copia `acc = g` a zonelor comune e în afara listei.
-   K5 (sigur): reluarea nu verifică amprenta datelor.
-3. `…/VITEZA.md` — 5 locuri: F7 cu qkv pe f16 (−9 %, doar cu comandă), scara din micro-lotul trecut (−9…−11 %, risc mare),
-   dY în f16 (−3…−4 %), greutățile rotunjite o dată pe pas (−2 %, aceiași biți), adunarea în coada produselor (−1,6 %, −374 MiB).
-4. `…/MEMORIA.md` — harta VRAM la 12 × 768 6 × 4 (arena 5 064, copiile lanțului 1 117, liber ~907 MiB) și ce se mută; legătura cu M-1.
+## Runda 1 (pașii 1–4, sesiunea 1): `HARTA-PAS.md`, `CORECTITUDINE.md` (K1–K8), `VITEZA.md`, `MEMORIA.md`, predate 17:53.
 
-PREDARE → cyber-gpu: revizia motorului, `echipa-25/e25-revizie-motor/` (HARTA-PAS, CORECTITUDINE, VITEZA, MEMORIA, PROVENIENTA).
-Se verifică: K1 = `gpu_i14.rs:17856` (OS) + `train_step.rs:3447` / `grad_accum.rs:225-230` (Cyber-GPU `1599999`); profilul =
-`rezultate/os-automat/2026-12-19/ciclu-20261219-1123.txt` r. 815–860. K1 privește și OS-ul (rândul e în `gpu_i14.rs`).
+## Runda 2 (nota centrului 18:05, pașii 5–7), toți gata, în `echipa-25/e25-revizie-motor/`
+5. `PARITATE.md`: 23 de parametri Kronos ↔ motor. **O singură diferență de rețetă care contează: K1** (tăierea la 0,5). E tot
+   în OS: `gpu_i14.rs:18162` / `18160` are încă `, 2)` la `6a08c8b`, cu Cyber-GPU pe `1599999`. Prinde și faza pe bucăți.
+   Restul e la fel (AdamW, β, ε, wd pe toți, rata după ceas, ferestrele, semințele, pierderea pe bucăți) sau diferă neglijabil
+   (rata citită cu un pas mai devreme). K6 din runda 1 se închide: curba ratei e a lui Kronos.
+6. `COD-NOU.md`: **N1 (sigur):** nota de legare G-1 (Cyber-GPU `C-210_G1_marirea.md:13`) păstrează contorul AdamW la mărire.
+   Kronos (`creste_model.py:15, 99`) pornește cu AdamW gol și o nouă încălzire. Straturile noi ar lua pași de 3–6,5 ori mai mari
+   în primii ~100 de pași (CALCUL). **N2:** proba M-1 merge cu S = 1 024 (nu 16 384) și cu tăierea corectă, deci nu e pasul de azi.
+   N3–N4 (probabil): ordinea calcul → copia lui v; punctul de control cu v în RAM.
+7. `NOTARE.md` (completează `e25-note`): **T1 (sigur, MĂSURAT):** tokenizer-ul OS e pe Unicode 15.1, Kronos pe 15.0. Diferă
+   622 de litere (U+2EBF0–U+2EE5D). **T2:** modelul antrenat pe pachet poartă eticheta „date sintetice”. **T3:** numărul de
+   parametri afișat la notare e cu 9 216 prea mic (doar afișarea). T5: notarea merge pe 1 fir, 6 154 s.
+
+PREDARE → cyber-gpu: `PARITATE.md`, `COD-NOU.md` (N1, N2, N3). Se verifică: N1 = `integration/cyber-universe/C-210_G1_marirea.md:13`
+față de Kronos `unelte/creste_model.py:15, 99`; N2 = OS `gpu_i14.rs:4473`.
+PREDARE → cyber-universe (prin centru): K1 încă în `gpu_i14.rs:18162`; `NOTARE.md` T1–T3 (`user/src/unicode.rs:1-5`,
+`gpu_i14.rs:21571-21581`, `user/src/kgr.rs:1498-1503`); `COD-NOU.md` N2, N4.
+PREDARE → kronos (prin centru): `PARITATE.md` (rețeta e la fel, afară de K1) și T1 (versiunea Unicode de pe care se ia regula).
 
 ## Ce urmează
-- Nimic de la mine: sarcina e gata. Centrul alege dacă K1 intră înaintea probelor M-1 / DP (forma 3 × 8 ar tăia la 0,25).
+- Nimic de la mine. Centrul alege: K1 în OS înaintea probelor M-1 / DP; la G-1, AdamW gol ca la Kronos (N1).
 
 ## Blocaje
 - Niciunul.
