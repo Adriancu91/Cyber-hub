@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 20:04 · sarcina: veriga 5 (amestecul), după veriga 4 gata · estimat gata: 21:30
+liber · terminat 2026-12-23 20:36 · următorul pas: conversația C2–C3 (întâi inventarul expresiilor re și un motor mic compatibil); aștept Î3, Î4, Î6, Î8–Î14

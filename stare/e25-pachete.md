@@ -1,20 +1,23 @@
-GATA
-# Stare: e25-pachete (unealta care face pachetul de antrenare Kronos, fără Python și fără Windows)
-**Actualizat:** 2026-12-23 19:26 (ora României) · a treia sesiune: runda a treia (pașii 9–11, după nota centrului de la 18:39). Totul e SIMULARE pe procesor / citire de cod.
+# Stare: e25-pachete (pachetul de antrenare Kronos și lanțul din fața lui, fără Python și fără Windows)
+**Actualizat:** 2026-12-23 20:36 (ora României) · a patra sesiune (nota centrului 19:50: verigile următoare din `LANT-DATE.md`). Totul e SIMULARE pe procesor / citire de cod.
 
-## Ce e predat și unde (`echipa-25/e25-pachete/`)
-- `LANT-DATE.md` (pasul 9) — inventarul lanțului din fața pachetului, de la sursa brută la șirul de simboluri: 9 verigi W2 (descărcare, curățare, TinyStories, numere, amestec, tokenizer, codificare, bucăți, hartă) și 4 de conversație, cu intrări, ieșiri, reguli, rândurile din cod, ce e determinist; întrebările Î9–Î12.
-- `pachet_kronos/` (pasul 10) — veriga 2 portată: `curatare` (curățarea lui `unelte/curata_date_ws.py` pentru Wikipedia, Wikisource, FineWeb-2, fabule, cod instruct), cu `text_py` (NFC, `lower()` ca Python, scrise de noi), `unicode_nfc` (date din Python 3.12) și `blake2b` (RFC 7693). Tot `no_std`, fără dependențe.
-- Proba de aur: unealta Kronos neschimbată pe 155 de texte (28 ale noastre + 127 de articole Wikipedia, CC BY-SA) și 8 rânduri de cod → `antrenare.txt`, `validare.txt`, `info.json` **identice la octet** (`tests/curatare.rs`, `FORMAT.md` §15). NFC / `lower()` identice cu Python pe tot Unicode-ul; BLAKE2b pe cei 256 de vectori publici.
-- `PREDICTIE.md` (pasul 11) scrisă înainte de probă; rezultatul dedesubt. `cargo test`: 40 de teste verzi.
+## Ce e predat și unde (`echipa-25/e25-pachete/`, în crate-ul `pachet_kronos/`)
+- Veriga 2, restul: perechile OPUS și codul The Stack (`curatare::perechi`, `curatare::curata_cod`, cu atribuirile) — FORMAT.md §19, `tests/curatare_r4.rs`.
+- Veriga 3: pregătirea TinyStories (`tinystories`) — §18, `tests/tinystories.rs` (pe text de umplutură, nu pe TinyStories).
+- Veriga 4: textul cu numere (`numere`) — §16, `tests/numere.rs`; cazul real de 260 MB identic (`cargo test --release --test numere -- --include-ignored`).
+- Veriga 5: amestecul W2 + `info.json` (`amestec`) — §17, `tests/amestec.rs`.
+- Veriga 6: doar măsurată — antrenarea tokenizerului depinde de ordinea internă a `set`-urilor CPython (14 / 200 de tabele mici), `proba/ordine_set_bpe.py`; neportată (Î14).
+- Veriga 7: amestec → simboluri, numele din cache, SHA-1 al nostru (`simboluri`, `sha1`) — §20, `tests/simboluri.rs`.
+- Veriga 9: harta surselor W2 (`harta`, cu `sum()` compensat ca Python 3.12) — §21, `tests/harta.rs`.
+- Toate probele: uneltele Kronos neschimbate (commit `7bad548`) → ieșiri **identice la octet** cu ale crate-ului. `cargo test`: 56 verzi + 1 doar la cerere (260 MB). `PREDICTIE.md` scrisă înainte de fiecare probă, cu o excepție notată (veriga 3) și cu stricările de probă care au arătat două slăbiciuni ale intrărilor mele (reparate prin intrări noi, nu prin praguri).
 
-PREDARE → cyber-universe: `curatare::Curatare` / `curatare::curata` în crate (textele brute date pe rând → `antrenare.txt`, `validare.txt`, `info.json`); verificare: `cd echipa-25/e25-pachete/pachet_kronos && cargo test --test curatare`. Lipsește în OS doar cititorul de parquet (LANT-DATE.md §3).
-PREDARE → kronos: `LANT-DATE.md` de confirmat (mai ales §1 rândul 3 și §2 C4) și răspunsurile la Î9–Î12; plus cele vechi Î3, Î4, Î6, Î8.
+PREDARE → cyber-universe: lanțul W2 de la textele brute deja scoase din fișiere (parquet / zip / JSON pe rând) până la harta surselor se face acum doar cu crate-ul: `curatare` → `tinystories` → `numere` → `amestec` → `simboluri` → `bucati` → `harta` (+ pachetul din rundele 1–3). Verificare: `cd echipa-25/e25-pachete/pachet_kronos && cargo test`. Lipsesc în OS: descărcarea și cititoarele de parquet / zip.
+PREDARE → kronos: de confirmat FORMAT.md §16–§21 și LANT-DATE.md (rândurile 3–9 sunt acum „sigur”); întrebările noi Î13, Î14.
 
-## Ce urmează (dacă centrul cere)
-- Verigile deterministe următoare: perechile OPUS și The Stack (curățarea), numerele (`numere_ws`, sămânța 0), amestecul (`scrie_amestecul`); apoi conversația C1–C3.
-- După răspunsurile lui Kronos: Î3, Î4, Î6, Î8 (pachetul), Î9 (`\r\n`), Î10 (`pas.py` S217).
+## Ce urmează
+- Conversația: C2, apoi C3 (`unelte/conversatie_chat.py`, `conversatie_wikipedia.py`: ~2.000 de rânduri cu expresii regulate). Întâi un inventar al expresiilor `re` folosite și un motor mic, compatibil cu `re` pe acel subset, în crate; abia apoi C2. Mai multe sesiuni. C1 așteaptă Î11; C4 așteaptă Î10.
 
 ## Blocaje
-- Aștept centrul: Î3, Î4, Î6, Î8 (de la runda a doua, trimise la Kronos).
-- Aștept centrul: Î9 (aceleași SHA-256 ale textelor ca pe Windows sau doar aceleași simboluri?), Î10 (`lucru/cascada/S217_proba/pas.py` nu e în Git), Î11 (`conversatie_simpla.json` scris de un asistent AI), Î12 (manifestul surselor brute nu e public) — detaliile în LANT-DATE.md §5.
+- Aștept centrul: Î3, Î4, Î6, Î8 (pachetul), Î9–Î12 (lanțul; Î11 la Adrian) — detaliile în LANT-DATE.md §5.
+- Aștept centrul: Î13 — TinyStories (45 % din W2) e scris de alt AI (fișierul `TinyStoriesV2-GPT4-train.txt`); e compatibil cu legea lui Kronos? Ca Î11, dar pentru partea cea mai mare.
+- Aștept centrul: Î14 — pentru un tokenizer nou reproductibil fără Python, Kronos ar trebui să parcurgă `sorted(...)` sau să folosească frecvențe întregi; tokenizerul W2 de azi nu e atins.
