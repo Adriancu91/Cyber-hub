@@ -342,3 +342,18 @@ BLAKE2b (`blake2b`, RFC 7693).
 - Limită cunoscută: un `content` cu surogate singure (posibile în JSON prin `\ud800`) nu se poate da crate-ului ca text
   Rust; unealta le-ar număra ca `?` la mărime. Nu apare în proba noastră; necunoscut dacă apare în The Stack.
 - **Proba de aur** (`tests/curatare_r4.rs`, `tests/aur/proba_aur_6.py`, pyarrow 25.0.1): identice la octet pe cele 3 surse.
+
+## 20. Amestecul → simboluri și numele din cache (runda a patra, veriga 7; din cod și măsurat)
+- `pregateste_amestec_ws.main`: textul amestecului se citește cu `read_text` (UTF-8 strict, `\r\n` și `\r` → `\n`), deci
+  simbolurile nu depind de `\r\n`-urile lăsate de Windows (§17, §18). Se taie cu `bucati_intre_texte(text, 8_000_000)`:
+  de la `start`, bucata se termină imediat după primul `<|endoftext|>` care începe la `start + 8.000.000` sau mai departe
+  (indici în **caractere**), sau la capătul textului. Fiecare bucată se codifică separat (`_codifica`, int16
+  little-endian), iar `torch.cat` le pune cap la cap. Măsurat: identic cu codificarea textului întreg.
+- Numele din cache (`module/model_continuu.py:53–62`): `simboluri_` + primele 16 cifre hex ale SHA-1 peste textul UTF-8
+  (după `read_text`) urmat de octeții fișierului tokenizerului + `.pt`. Pentru W2 (`simboluri_be12c6d88276d79d.pt`) trebuie
+  exact octeții lui `date/ws/bpe_16384.json` (cu `info`-ul lui), care nu sunt publici (Î12); cu tokenizerul din
+  `mic_f32.kgr` numele iese altul.
+- Crate: `simboluri::read_text`, `simboluri::bucati_intre_texte(text, marime)`, `simboluri::simboluri(&tok, text, marime)`,
+  `simboluri::ca_int16`, `simboluri::nume_cache(text, octeti_tokenizer)`; SHA-1 în `sha1`. Fișierul `.pt` nu se scrie
+  (veriga 8 face bucățile din simboluri; câmpul `sursa.octeti` din `index.json` rămâne dat de cine cheamă, §11).
+- **Proba de aur** (`tests/simboluri.rs`, `tests/aur/valori_simboluri.py`): identic pe toate cele 20 de rânduri.

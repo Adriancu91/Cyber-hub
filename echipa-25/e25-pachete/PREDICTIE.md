@@ -198,3 +198,31 @@ prins-o; atunci portez cu ordinea lui `set` refăcută oricum.
   orbește: ar însemna să copiez un comportament intern, nu o regulă. Ce ar trebui schimbat la Kronos ca un tokenizer nou
   să se poată reface fără Python: parcurgerea în ordine fixă (`sorted(...)`) **sau** frecvențe întregi (ex. rotunjite)
   — LANT-DATE.md, Î14. Tokenizerul W2 de azi e oricum un fișier fix (SHA-256 `2fcb9937…`): lanțul nu are nevoie să-l refacă.
+
+## Veriga 7 (amestecul → simboluri, numele fișierului din cache) (scrisă ÎNAINTE de cod și de probă, 20:3x)
+Ce rulez: din `unelte/pregateste_amestec_ws.py` (neschimbat) `bucati_intre_texte`, `_porneste` + `_codifica` (simbolurile
+int16 ale fiecărei bucăți, ce face `simboluri_in_paralel` fără PyTorch), cu tokenizerul W2 din `mic_f32.kgr`; din
+`module/model_continuu.py` funcțiile `amprenta` și `cale_simboluri`, executate din textul fișierului (modulul cere PyTorch
+la import). Intrarea: amestecul „complet” din veriga 5 (scris de unealtă), același cu `\r\n` în loc de `\n` (cum e pe
+Windows) și un text cu litere de mai mulți octeți lângă tăieturi; tăieturile la 8.000.000 de caractere (cea reală) și
+la mărimi mici (ca să fie multe bucăți). Apoi crate-ul (`read_text`, `bucati_intre_texte` pe caractere, tokenizerul,
+SHA-1 scris de noi).
+
+**Pragul (nu se schimbă):** octeții int16 ai simbolurilor (toate bucățile, cap la cap) și numele `simboluri_<16 cifre>.pt`
+identice cu ale unealtei, pe toate cazurile; plus aceleași lungimi ale bucăților.
+
+Ce cred că iese: identic. Riscurile: (1) indicii lui `str.find` sunt în caractere, nu în octeți — dacă greșesc
+conversia, tăieturile se mută; (2) SHA-1 scris de mine (îl verific întâi pe vectorii clasici, cu `hashlib`);
+(3) `read_text` și `\r` singur. Cred că simbolurile pe bucăți ies egale cu cele ale textului întreg (despărțitorul e
+simbol special) — o verific separat, în Python.
+
+## Rezultatul verigii 7 (scris după probă, 20:4x)
+- Simbolurile (int16, toate bucățile cap la cap), lungimile bucăților și numele din cache **identice** cu ale unealtei, pe
+  cele 4 cazuri × 4 mărimi de tăiere (8.000.000, 997, 50, 1) + textul întreg; SHA-1 identic cu `hashlib` pe cei 5
+  vectori. Ca în predicție. Și: simbolurile pe bucăți = simbolurile textului întreg în toate cele 16 situații (măsurat în
+  Python), iar cu `\r\n` (Windows) simbolurile și numele din cache sunt aceleași ca cu `\n` (`read_text` le face la fel).
+- Două greșeli ale mele, niciuna în crate: (1) primul test Rust al SHA-1 citea greșit rândul șirului gol (două spații la
+  rând); am reparat **citirea testului**, nu pragul; (2) scriptul de probă importa `proba/valori_tokenizer.py`, care la
+  import își rulează tot programul și și-a rescris fișierul de aur — identic (verificat cu `git status`); am copiat în
+  script doar funcția mică de citire și am rulat din nou proba: același rezultat.
+- Stricări de probă (indicele în octeți în loc de caractere; o constantă SHA-1): testul a căzut de fiecare dată.
