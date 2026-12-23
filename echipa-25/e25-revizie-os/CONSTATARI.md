@@ -179,16 +179,71 @@ Citit: `kernel/src/shell/coada.rs` (tot), `ciclu.rs` (`begin`, `resume`, `decide
   decât cel cu care a pornit (textul rândului ținut lângă capăt, prescurtat).
 - **Proba în QEMU:** testul de sine al cozii: rând schimbat sub un număr cu GATA → `next` dă o notă, nu `Empty` mut.
 
-## Primele 10 (provizoriu: zonele 1 și 2 parcurse din 6)
+## Zona 3 — lista automată — parcursă 23 dec 2026
+
+Citit: `kernel/src/shell/auto.rs` (tot: `run_if_present`, `parse`, `allowed`, ceasul, `stay_on`, `finish`, `close_list`,
+`Report`), cine împinge ceasul (`grep push_safety_clock / keep_alive` în tot nucleul); în hub rândurile Q-7, Q-14, Q-16,
+Q-18 din `placa/coada-os-stare.md` (duratele notărilor).
+
+### Z3-1 · Notarea Kronos (`run kronos … --note-kronos`) nu poate împinge ceasul listei, iar ține deja 87 % din maximul lui
+- **Unde:** `kernel/src/shell/auto.rs:38` (`MAX_MINUTES` = 120), `:202` (ceasul pus o dată, pentru toată lista), `:1052`
+  / `:1064` (`keep_alive`, `push_safety_clock`): îl împing doar testul pe placă, `live`, `lucrare`,
+  `antrenare model-513` / `model-pe-stick`, `instaleaza-os` și pasii #513 din nucleu; un program din `/bin` (`kronos`)
+  rulat prin `dispatch` (`:387`) nu are cum.
+- **Ce se întâmplă:** rândurile de note au ținut 6 135–6 219 s (102–104 min; Q-7, Q-14, Q-16, Q-18) într-o listă cu
+  `ceas 120`. O notare cu ~16 minute mai lungă (alt model, mai multe texte, procesorul ocupat de altceva) → ceasul
+  repornește calculatorul în mijlocul notării → INTRERUPT, notele pierdute, ~2 h de placă de refăcut; o listă cu note
+  după un rând lung nu are deloc loc.
+- **Gravitate:** blocaj (o rulare pierdută). **Sigur** pentru mecanism; depășirea e **probabilă**.
+- **Reparația:** ceasul împins și de progresul unui program din listă (de exemplu la fiecare rând nou scris de program,
+  cum face deja paznicul cu `mark_alive`), cu o limită pe rând; sau `kronos --note-kronos` lăsat să-și împingă ceasul la
+  fiecare text notat.
+- **Proba în QEMU:** scenariul `auto` cu `ceas-test-secunde 5` și un rând de program care scrie câte un rând pe secundă
+  timp de 10 s: azi lista e tăiată (INTRERUPT); după reparație se termină.
+
+### Z3-2 · Dacă marcajul `in-lucru.txt` nu se poate scrie, lista pornește din nou la fiecare repornire
+- **Unde:** `kernel/src/shell/auto.rs:203-204` (crearea marcajului: rezultatul e ignorat, `let _ = …`); paza „lista nu
+  rulează de două ori” (`:163-193`) se bazează doar pe marcaj.
+- **Ce se întâmplă:** stick-ul plin (de exemplu după copii parțiale de sute de MB) sau o scriere refuzată → marcajul nu
+  există → un rând care blochează sau ceasul de siguranță repornește mașina → la pornire `teste.txt` e tot acolo, fără
+  marcaj → lista rulează iar de la început (inclusiv `test-placa`), din nou și din nou.
+- **Gravitate:** blocaj (bucle de reporniri; teste pe placă repetate). **Sigur** pentru drum, **probabil** pentru
+  declanșare (cere un stick plin sau o eroare de scriere).
+- **Reparația:** dacă marcajul nu se scrie și nu se recitește, lista nu pornește: se redenumește (sau se șterge, ca în
+  `close_list`) și rândul spune de ce; cel puțin rândurile `test-placa` refuzate.
+- **Proba în QEMU:** scenariul `auto` cu stick-ul care refuză scrierile (`test_refuse_writes`, există) înainte de marcaj,
+  plus `test-blocheaza`: după repornire lista nu trebuie să ruleze a doua oară.
+
+### Z3-3 · Un `ceas` peste 120 (sau greșit) taie lista la 10 minute
+- **Unde:** `kernel/src/shell/auto.rs:533-540` (`parse`: în afara 1–120 rămâne limita de dinainte, implicit 10 min, doar cu
+  un rând „atentie” în raport).
+- **Ce se întâmplă:** o listă pusă de mână în `teste.txt` cu `ceas 180` (de exemplu pentru două notări) → ceasul rămâne la
+  10 minute → repornire după 10 minute, INTRERUPT. Rândurile cozii sunt păzite (`check_row` refuză orice „atentie”), dar
+  lista de pe stick nu.
+- **Gravitate:** mărunt (o rulare pierdută). **Sigur.**
+- **Reparația:** o listă cu un rând de setare greșit nu pornește deloc (redenumită, cu motivul în raport), ca la coadă.
+- **Proba în QEMU:** scenariul `auto` cu `ceas 500`: lista trebuie refuzată întreagă, nu rulată cu 10 minute.
+
+### Z3-4 · Repornirea ceasului de siguranță nu golește discurile
+- **Unde:** `kernel/src/shell/auto.rs:1108-1110` (ramura „lista nu a terminat la timp”: `reboot` fără `fs::flush_all()`;
+  ramura `telecomanda` de la `:1105` îl are).
+- **Ce se întâmplă:** ce se scria în acel moment pe discul propriu sau pe stick (un punct de control, rândurile unei rulări
+  lungi) poate rămâne doar în memoria discului; după P6-512 `flush_all` nu mai așteaptă o încuietoare ocupată, deci nu
+  e un risc să-l chemi aici.
+- **Gravitate:** mărunt. **Probabil** (depinde dacă discul își golește singur memoria la repornire).
+- **Reparația:** `let _ = fs::flush_all();` înainte de `reboot` și în această ramură.
+- **Proba în QEMU:** scenariul `auto` cu ceasul depășit: în log apare rândul „golirea discurilor” înainte de repornire.
+
+## Primele 10 (provizoriu: zonele 1–3 parcurse din 6)
 1. Z2-1 — versiunea lipsă de pe GitHub / o pană de rețea = eșec de ciclu, două opresc coada (blocaj, sigur, văzut la Q-19).
 2. Z2-2 — starea din hub dispărută sau scurtată = rândurile vechi pornesc din nou (blocaj, sigur ca drum).
-3. Z2-3 — clipa în care nucleul / încărcătorul lipsește de pe stick la actualizare (blocaj rar).
-4. Z1-1 — scrieri de 4 KiB pe comandă: cauza principală rămasă a încetinelii pe stick (lent).
-5. Z1-2 — după P6-592 copia mare tot ~17 min, nu câteva minute (lent; așteptare greșită).
-6. Z1-5 — citirea mare probată pe placă, dar tot oprită (lent).
-7. Z1-3 — 6 scrieri mici la fiecare bucată scrisă (lent).
-8. Z2-4 — test rulat pe altă versiune decât cea cerută (mărunt).
-9. Z1-4 — căutarea căii la fiecare bucată (lent, mic).
-10. Z1-7 — așteptarea USB care învârte procesorul și ține toate controlerele (mărunt).
+3. Z3-2 — marcajul listei nescris = lista rulează din nou la fiecare repornire (blocaj, sigur ca drum).
+4. Z3-1 — notarea Kronos nu împinge ceasul listei și e deja la 87 % din maxim (blocaj probabil).
+5. Z2-3 — clipa în care nucleul / încărcătorul lipsește de pe stick la actualizare (blocaj rar).
+6. Z1-1 — scrieri de 4 KiB pe comandă: cauza principală rămasă a încetinelii pe stick (lent).
+7. Z1-2 — după P6-592 copia mare tot ~17 min, nu câteva minute (lent; așteptare greșită).
+8. Z1-5 — citirea mare probată pe placă, dar tot oprită (lent).
+9. Z1-3 — 6 scrieri mici la fiecare bucată scrisă (lent).
+10. Z2-4 — test rulat pe altă versiune decât cea cerută (mărunt).
 
-În afara listei: Z1-6, Z2-5 (mărunte).
+În afara listei: Z1-4, Z1-6, Z1-7, Z2-5, Z3-3, Z3-4.
