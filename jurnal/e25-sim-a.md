@@ -1,0 +1,1 @@
+- 2026-12-23 19:08: SIM-1 (harta greutății) și SIM-2 (mărit din mers) rulate pe procesor, cu PREDICTIE și REZULTAT; ambele: nu ajută în simulare. Predat centrului.

@@ -1,1 +1,1 @@
-ocupat · început 2026-12-23 17:46 · sarcina: SIM-1 harta greutății (pregătire text + model + B0) · estimat gata: 18:45
+liber · terminat 2026-12-23 19:08 · următorul pas: niciunul (GATA); opțional SIM-2 la 2T, dacă cere centrul
