@@ -340,3 +340,23 @@ Jurnalul nu conține cifre de viteză, pierderi sau temperatură.
 **Jurnal:** programul gh-ia a cerut acces la tokenul GitHub. Un proces s-a incheiat normal (cod 0).
 **Abateri:** nu apar erori sau avertismente. Nu exista lucrari in asteptare.
 
+2026-12-23 12:02 tura 21
+**Ce ruleaza:** lista automata ruleaza pasul unic [1/1], antrenarea Kronos pe modelul „ultimul-513”, cu notele in /usb/antrenare. Raportul se scrie in /usb/auto/raport-20261223-1120.txt. Nu e nicio alta lucrare in asteptare.
+
+**Cifre:** calculatorul e pornit de circa 6 ore si 29 de minute. Memoria folosita e de circa 7,5 GB, iar libera de circa 120 GB. Reteaua merge la 100 Mb/s, cu 30.526 de pachete trimise si 47.714 primite. Pasii, viteza, pierderile si temperatura nu apar in datele primite.
+
+**Abateri:** nu sunt erori sau avertismente. Jurnalul arata ca programul gh-ia a cerut acces la cheia GitHub de pe stick si ca firul 245 s-a incheiat normal (cod 0).
+
+2026-12-23 12:13 tura 26
+**Acum ruleaza:** lista automata, cu Kronos pe modelul „ultimul-513” (raport in /usb/auto/raport-20261223-1120.txt). Nu exista alte lucrari in /usb/lucrari.
+**Cifre:** calculatorul e pornit de circa 6 ore si 39 de minute. Memorie libera circa 120 GiB, folosita circa 7,5 GiB. Datele primite nu arata pasii, viteza, pierderile sau temperatura.
+**Retea:** functioneaza la 100 Mb/s, cu 31157 pachete trimise si 48934 primite.
+**Jurnal:** asistentul gh-ia a cerut acces la tokenul GitHub, iar un proces s-a incheiat normal (cod 0). Nu apar erori sau avertismente.
+
+2026-12-23 12:23 tura 31
+- **Ce ruleaza:** lista automata ruleaza Kronos cu modelul „ultimul-513”, pe datele din /usb/antrenare. Raportul se scrie in /usb/auto/raport-20261223-1120.txt. Nu e nicio alta lucrare in coada.
+- **Cifre:** calculatorul e pornit de aproximativ 6 ore si 49 de minute. Memoria folosita e de circa 7,5 GiB, iar libere sunt circa 120 GiB. Pasii, viteza, pierderile si temperatura nu apar inca in date.
+- **Retea:** legatura merge la 100 Mb/s. S-au trimis 31.768 pachete si s-au primit 50.083.
+- **Jurnal:** programul gh-ia a cerut acces la fisierul cu cheia GitHub (/usb/github.token). Firul 255 s-a incheiat normal, cu codul 0.
+- **Abateri:** nu apar erori sau avertismente.
+
