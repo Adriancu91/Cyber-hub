@@ -36,3 +36,4 @@
 ## Blocaje / nevoie de Adrian
 - Doar Adrian: Wi-Fi pasul 6 („DA” + firmware). Cheia de semnare: **făcută** (22 dec ~10:10); pentru proba e-mailului pe un cont adevărat, o parolă de aplicație pusă de el pe stick.
 - Aștept Adrian: un „da” nou pentru simulările pe placa video (PASUL-1b stă). Paza bancului ține doar cât rulează procesul ei (nu pornește singură după o repornire). Trezirile programate țin doar cât sesiunea e deschisă.
+- Aștept centrul: când pot construi și proba (L4 .pptx): ordinul de 20:25 nu lasă construiri cât merge o trecere a bancului.
