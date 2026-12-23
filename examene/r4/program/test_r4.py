@@ -1,0 +1,235 @@
+"""Testele programelor R4. Rulează de la zero, doar cu Python standard (+ numpy pentru scurgeri):
+
+    python -m unittest test_r4 -v
+
+Textele din teste sunt **probe de tăiere făcute de mână** („Enunț de probă …”, „alfa / beta …”), nu itemi de examen:
+nu intră nicăieri în afară de aceste teste. Subiectele adevărate nu sunt în hub.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+import zlib
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import aduce  # noqa: E402
+import construieste as cz  # noqa: E402
+import noteaza  # noqa: E402
+import pdftext  # noqa: E402
+from comun import cheie_pereche, clasifica, sha256_fisier  # noqa: E402
+
+
+def pdf_simplu(randuri: list[str], cu_tounicode: bool = True, flux_extra: bytes = b"") -> bytes:
+    """Un PDF de o pagină, scris de mână: font simplu, codurile 1–5 duse prin /ToUnicode la ă â î ș ț."""
+    speciale = {"ă": 1, "â": 2, "î": 3, "ș": 4, "ț": 5}
+
+    def cod(s: str) -> bytes:
+        out = bytearray()
+        for ch in s:
+            if ch in speciale:
+                out.append(speciale[ch])
+            else:
+                out += ch.encode("cp1252")
+        return bytes(out).replace(b"\\", b"\\\\").replace(b"(", b"\\(").replace(b")", b"\\)")
+
+    flux = b"BT /F1 11 Tf 50 800 Td 14 TL\n"
+    for k, r in enumerate(randuri):
+        flux += (b"T* " if k else b"") + b"(" + cod(r) + b") Tj\n"
+    flux += b"ET\n" + flux_extra
+    comp = zlib.compress(flux)
+    cmap = (b"/CIDInit /ProcSet findresource begin 12 dict begin begincmap\n1 begincodespacerange <00> <FF> "
+            b"endcodespacerange\n5 beginbfchar\n<01> <0103>\n<02> <00E2>\n<03> <00EE>\n<04> <0219>\n<05> <021B>\n"
+            b"endbfchar\nendcmap CMapName currentdict /CMap defineresource pop end end\n")
+    ob = [b"<< /Type /Catalog /Pages 2 0 R >>",
+          b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+          b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R "
+          b"/Resources << /Font << /F1 5 0 R /F2 5 0 R >> >> >>",
+          b"<< /Length %d /Filter /FlateDecode >>\nstream\n" % len(comp) + comp + b"\nendstream",
+          b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding"
+          + (b" /ToUnicode 6 0 R" if cu_tounicode else b"") + b" >>",
+          b"<< /Length %d >>\nstream\n" % len(cmap) + cmap + b"endstream"]
+    out = bytearray(b"%PDF-1.4\n")
+    poz = []
+    for i, o in enumerate(ob, 1):
+        poz.append(len(out))
+        out += b"%d 0 obj\n" % i + o + b"\nendobj\n"
+    x = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(ob) + 1)
+    for p in poz:
+        out += b"%010d 00000 n \n" % p
+    out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(ob) + 1, x)
+    return bytes(out)
+
+
+SUBIECT_MAT = ["Probă scrisă de probă", "SUBIECTUL I", "Încercuiește litera corespunzătoare răspunsului corect.",
+               "5p 1. Enunț de probă numărul unu, pentru cititor.", "a) alfa b) beta c) gama d) delta",
+               "5p 2. Enunț de probă numărul doi, tot pentru cititor.", "a) 10 b) 20 c) 30 d) 40",
+               "5p 3. Enunț de probă trei, cu variante goale.", "a) b) c) d)",
+               "SUBIECTUL al II-lea", "5p 1. Enunț de probă din partea a doua.", "a) unu b) doi c) trei d) patru",
+               "SUBIECTUL al III-lea", "1. Scrie rezolvarea completă.", "Pagina 1 din 3"]
+BAREM_MAT = ["SUBIECTUL I", "1. c) 5p", "2. a) 5p", "3. b) 5p", "SUBIECTUL al II-lea", "1. d) 5p",
+             "SUBIECTUL al III-lea", "1. ceva 2p"]
+
+
+class TestPdf(unittest.TestCase):
+    def test_citeste_pdf_propriu(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = Path(d) / "a.pdf"
+            c.write_bytes(pdf_simplu(["Primul rând: ă â î ș ț.", "a) alfa b) beta"]))
+            t, cine = pdftext.text_pdf(c, "propriu")
+            self.assertEqual(cine, "propriu")
+            self.assertIn("Primul rând: ă â î ș ț.", t)
+            self.assertIn("a) alfa b) beta", t)
+
+    def test_litera_pusa_in_gol_cu_alt_font(self):
+        # ca LibreOffice / Word: „Educa” + gol + „iei” cu primul font, apoi „ț” pus în gol cu al doilea font
+        extra = b"BT /F1 11 Tf 1 0 0 1 50 700 Tm [(Educa) -400 (iei)] TJ 1 0 0 1 78 700 Tm /F2 11 Tf <05> Tj ET\n"
+        with tempfile.TemporaryDirectory() as d:
+            c = Path(d) / "a.pdf"
+            c.write_bytes(pdf_simplu(["Rândul de sus."], flux_extra=extra))
+            t, _ = pdftext.text_pdf(c, "propriu")
+            self.assertEqual(t.split("\n"), ["Rândul de sus.", "Educației"])
+
+    def test_fara_tounicode_cade_pe_cp1252(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = Path(d) / "a.pdf"
+            c.write_bytes(pdf_simplu(["Text simplu (cu paranteze)."], cu_tounicode=False))
+            t, _ = pdftext.text_pdf(c, "propriu")
+            self.assertIn("Text simplu (cu paranteze).", t)
+
+    def test_rc4(self):
+        cheie = b"\x01\x02\x03\x04\x05"
+        self.assertEqual(pdftext.rc4(cheie, pdftext.rc4(cheie, b"text de proba")), b"text de proba")
+
+    @unittest.skipUnless(shutil.which("qpdf"), "qpdf lipsește (proba de criptare se face doar unde există)")
+    def test_criptat_rc4_si_flux_de_obiecte(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = Path(d) / "a.pdf", Path(d) / "b.pdf"
+            a.write_bytes(pdf_simplu(["Rând criptat: ș ț."]))
+            r = subprocess.run(["qpdf", "--allow-weak-crypto", "--object-streams=generate", "--encrypt", "", "x",
+                                "128", "--use-aes=n", "--", str(a), str(b)], capture_output=True)
+            if r.returncode != 0:
+                self.skipTest("qpdf nu a putut cripta")
+            t, _ = pdftext.text_pdf(b, "propriu")
+            self.assertIn("Rând criptat: ș ț.", t)
+
+
+class TestTaiere(unittest.TestCase):
+    def test_variante(self):
+        r = cz.taie_variante("Enunț de probă, destul de lung. a) alfa b) beta c) gama d) delta\n")
+        self.assertEqual(r, ("Enunț de probă, destul de lung.", ["alfa", "beta", "gama", "delta"]))
+        self.assertEqual(cz.taie_variante("Enunț de probă fără variante."), "fără variante a)–d)")
+        self.assertEqual(cz.taie_variante("Enunț de probă lung. a) b) c) d)"),
+                         "variantă goală (probabil formulă sau desen)")
+        self.assertEqual(cz.taie_variante("Enunț de probă lung. a) x b) y c) x d) y"), "variante identice după tăiere")
+
+    def test_sectiuni_si_barem(self):
+        text = cz.curata("\n".join(BAREM_MAT))
+        s = cz.sectiuni(text)
+        self.assertEqual(sorted(s), ["I", "II", "III"])
+        self.assertEqual(cz.litera_din_barem(s["I"], 1), "c")
+        self.assertEqual(cz.litera_din_barem(s["II"], 1), "d")
+        self.assertIsNone(cz.litera_din_barem(s["I"], 9))
+
+    def test_subsol_scos(self):
+        self.assertNotIn("Pagina 1 din 3", cz.curata("\n".join(SUBIECT_MAT)))
+
+
+class TestClasificare(unittest.TestCase):
+    def test_nume(self):
+        u = "https://subiecte.edu.ro/2025/evaluarenationala/Subiecte_si_bareme/"
+        c = clasifica(u + "ENVIII_Matematica_2025_bar_02_LRO.pdf", "ENVIII_Matematica_2025_bar_02_LRO.pdf")
+        self.assertEqual(c, {"examen": "EN", "proba": "matematica", "sesiune": "examen", "fel": "barem", "an": 2025})
+        self.assertIsNone(clasifica(u + "ENVIII_Matematica_2025_bar_02_LMA.pdf", "ENVIII_Matematica_2025_bar_02_LMA.pdf"))
+        self.assertIsNone(clasifica(u + "ENVIII_Limba_materna_maghiara_2025.pdf", "ENVIII_Limba_materna_maghiara_2025.pdf"))
+        b = "https://subiecte.edu.ro/2025/bacalaureat/Subiecte_si_bareme/"
+        c = clasifica(b + "E_a_romana_real_tehn_2025_var_04.pdf", "E_a_romana_real_tehn_2025_var_04.pdf")
+        self.assertEqual((c["examen"], c["proba"], c["fel"]), ("BAC", "romana", "subiect"))
+        self.assertIsNone(clasifica(b + "E_d_fizica_2025_var_01.pdf", "E_d_fizica_2025_var_01.pdf"))
+        self.assertIsNone(clasifica("https://subiecte.edu.ro/2025/evaluarenationala4/x.pdf", "Matematica_EN_IV.pdf"))
+
+    def test_data_publicarii_si_sesiunea(self):
+        import scurgeri
+        u = "https://subiecte.edu.ro/2024/evaluarenationala/modeledesubiecte/"
+        c = clasifica(u + "ENVIII_Matematica_2024_Model_LRO.pdf", "ENVIII_Matematica_2024_Model_LRO.pdf")
+        self.assertEqual(c["sesiune"], "model")
+        self.assertEqual(scurgeri.data_publicarii(2024, "model"), date(2023, 10, 1))      # înainte de apr 2024: iese
+        self.assertEqual(scurgeri.data_publicarii(2024, "simulare"), date(2024, 3, 1))     # iese
+        self.assertEqual(scurgeri.data_publicarii(2024, "examen"), date(2024, 6, 1))       # rămâne
+        s = clasifica("https://subiecte.edu.ro/2026/simulare/simulare_bac_XII/E_c_matematica_M_st-nat_2026_var_01_LRO.pdf",
+                      "E_c_matematica_M_st-nat_2026_var_01_LRO.pdf")
+        self.assertEqual((s["examen"], s["sesiune"], s["proba"], s["an"]), ("BAC", "simulare", "matematica", 2026))
+
+    def test_pereche(self):
+        self.assertEqual(cheie_pereche("E_c_matematica_M_mate-info_2025_var_02_LRO.pdf"),
+                         cheie_pereche("E_c_matematica_M_mate-info_2025_bar_02_LRO.pdf"))
+        self.assertNotEqual(cheie_pereche("ENVIII_Matematica_2025_Test_02_LRO.pdf"),
+                            cheie_pereche("ENVIII_Matematica_2025_Test_03_LRO.pdf"))
+
+    def test_legaturi(self):
+        html = '<a href="Subiecte/ENVIII_Matematica_2025_bar_02_LRO.pdf">Barem</a> <a href="../alt/">x</a>'
+        leg, _ = aduce.legaturi_din(html, "https://subiecte.edu.ro/2025/evaluarenationala/")
+        self.assertIn(("https://subiecte.edu.ro/2025/evaluarenationala/Subiecte/ENVIII_Matematica_2025_bar_02_LRO.pdf",
+                       "Barem"), leg)
+        self.assertTrue(aduce.sub_prefix("http://www.subiecte.edu.ro/2025/a/", "https://subiecte.edu.ro/2025/"))
+        self.assertFalse(aduce.sub_prefix("https://subiecte.edu.ro/2024/a/", "https://subiecte.edu.ro/2025/"))
+
+
+class TestCapLaCap(unittest.TestCase):
+    def test_construieste_scurgeri_noteaza(self):
+        import numpy as np
+        import scurgeri
+        with tempfile.TemporaryDirectory() as d:
+            dest = Path(d)
+            (dest / "fisiere").mkdir()
+            fis = []
+            for nume, rand, fel in (("ENVIII_Matematica_2025_Test_01_LRO.pdf", SUBIECT_MAT, "subiect"),
+                                    ("ENVIII_Matematica_2025_bar_01_LRO.pdf", BAREM_MAT, "barem")):
+                c = dest / "fisiere" / nume
+                c.write_bytes(pdf_simplu(rand))
+                fis.append({"url": "https://subiecte.edu.ro/2025/evaluarenationala/" + nume, "nume": nume,
+                            "examen": "EN", "proba": "matematica", "sesiune": "examen", "fel": fel, "an": 2025,
+                            "octeti": c.stat().st_size, "sha256": sha256_fisier(c),
+                            "fisier_local": "fisiere/" + nume})
+            (dest / "MANIFEST_R4_SURSE.json").write_text(json.dumps({"fisiere": fis}), encoding="utf-8")
+            r = cz.construieste(dest, "propriu")
+            self.assertEqual(r["itemi_pe_parte"], {"R4-EN-MAT": 3})
+            itemi = [json.loads(x) for x in (dest / "itemi_r4.jsonl").read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(len(itemi), 12)
+            g1 = [x for x in itemi if x["grup"].endswith("sI-01")]
+            self.assertEqual([x["corect"] for x in g1], [False, False, True, False])
+            self.assertEqual(g1[2]["raspuns"], " gama")
+            self.assertTrue(g1[0]["prompt"].startswith("Întrebare: Enunț de probă numărul unu"))
+            motive = r["fisiere"][0]["motive"]
+            self.assertEqual(motive.get("variantă goală (probabil formulă sau desen)"), 1)
+            # scurgeri: o bucată din itemul 2 „găsită” → doar el iese
+            grup2 = [x for x in itemi if x["grup"].endswith("sI-02")]
+            intr, _p, _m = scurgeri.texte_examen(itemi)
+            amp = scurgeri.amprente(scurgeri.normal(intr[grup2[0]["grup"]]))[:1]
+            j = scurgeri.judeca(itemi, np.asarray(amp, dtype=np.uint64), date(2024, 4, 30))
+            self.assertEqual(j["excluse"], [grup2[0]["grup"]])
+            self.assertEqual(j["potriviri_ramase_in_ce_se_noteaza"], 0)
+            j2 = scurgeri.judeca(itemi, np.zeros(0, np.uint64), date(2025, 7, 1))
+            self.assertEqual(len(j2["excluse"]), 3)                 # publicat înainte de sursă → tot anul iese
+            # notarea: modelul „preferă” varianta corectă la toate
+            biti = {}
+            for x in itemi:
+                o = len(x["raspuns"].encode("utf-8"))
+                biti[x["id"]] = {"id": x["id"], "biti": o * (1.0 if x["corect"] else 2.0), "octeti": o}
+            n = noteaza.noteaza(itemi, biti, set(j["excluse"]))
+            self.assertEqual(n["R4-EN-MAT"]["n"], 2)
+            self.assertEqual(n["R4-EN-MAT"]["acc_norm"], 1.0)
+            self.assertEqual(n["R4-EN"]["sansa"], 0.25)
+            with self.assertRaises(SystemExit):
+                noteaza.noteaza(itemi, {k: v for k, v in list(biti.items())[1:]}, set())
+
+
+if __name__ == "__main__":
+    unittest.main()

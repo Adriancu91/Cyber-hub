@@ -1,0 +1,50 @@
+# Riscurile — R4 (pasul 7)
+
+Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne de făcut (și de cine).
+
+## 1. Subiectele nu se pot citi din cloud (cel mai mare)
+- `subiecte.edu.ro` e refuzat de ocolul cloud-ului (https: conexiune închisă; http: 503 de la ocol) și de unealta de
+  citit pagini („robots.txt nu se poate citi”). Deci: **n-am văzut niciun subiect și nicio pagină de listă.**
+- Urmarea: programul de aducere merge pe legăturile paginilor fără să știe dinainte numele fișierelor (le clasifică
+  după nume: `ENVIII_…`, `E_a_romana_…`, `E_c_matematica_…`, `_bar_` / `_var_` / `Test`, `_LRO`); tăierea itemilor e
+  probată doar pe PDF-uri de probă făcute aici (LibreOffice, ca Word: litere puse în gol cu alt font, tabele, criptare
+  RC4, fluxuri de obiecte), nu pe subiectele adevărate.
+- Ce am făcut: programul **refuză în loc să ghicească** — un item cu tăiere nesigură nu intră, iar motivul se
+  numără în `raport_construire.json`; paza cu al doilea cititor (`pdftotext`) sau verificarea de om pe 20 de grupuri
+  (`PREINREGISTRARE.md` §3); `previzualizare.txt` arată primii itemi.
+- **De făcut, pe workstation (executantul Kronos, cu „da”-ul de la 10:48):** `aduce.py`, apoi `construieste.py`;
+  dacă paginile nu au structura așteptată (0 fișiere, sau perechi lipsă), se scrie înapoi (manifestul + raportul,
+  fără texte) și repar eu programul la sesiunea următoare.
+
+## 2. Scurgeri examen ↔ date
+- Subiectele sunt copiate peste tot (site-uri de știri, edupedu.ro, culegeri, forumuri) → orice subiect publicat
+  înainte de cea mai nouă copie web din antrenare poate fi în W2 (FineWeb-2 merge până în aprilie 2024). Regula datei
+  le scoate pe toate dinainte (`PREINREGISTRARE.md` §2), iar regula textului le prinde pe celelalte.
+- Textele de citit de la română sunt adesea fragmente din cărți (unele clasice, deci posibil în Wikisource RO din
+  W2): pasajul găsit ≥ 50 % scoate itemul; o bucată găsită din enunț + variante îl scoate oricum.
+- Enunțurile foarte scurte de matematică („Rezultatul calculului … este”) pot avea bucăți de 50 de caractere comune
+  cu orice culegere; regula e strictă și le scoate — mai bine un item scos decât unul scurs.
+- Pe viitor: orice sursă nouă (inclusiv conversația, valul doi, pasul 8) se verifică față de R4 înainte de antrenare.
+  Eu verific la pasul 8 sursele mele față de ce se poate vedea (nu am textele R4 → regula pe adrese: nimic de pe
+  `subiecte.edu.ro`, edupedu.ro sau pagini cu „subiecte” / „barem” în adresă).
+
+## 3. Temeiul (licența)
+- Paginile ministerului nu le-am putut citi, deci **nu știu ce scrie despre drepturi**. Adrian a hotărât folosirea
+  doar ca examen, fără ca textele să fie puse în hub (care e public) și fără antrenare. Programul scrie în manifest
+  rândurile găsite pe pagini despre drepturi.
+- Fragmentele literare din subiectele de română au autori (unii în viață). Folosirea rămâne pe workstation, ca
+  examen, fără publicare: riscul e mic, dar nu zero; intră în verificarea avocatului dinaintea investitorilor
+  (`DECIZII.md`, principiul 19).
+
+## 4. Tăierea textului din PDF
+- Formulele (fracții, radicali, puteri) pot ieși din PDF ca semne fără sens sau pe rânduri separate → itemul pică la
+  „variantă goală” sau intră cu o variantă stricată (de ex. „√2” citit „2”). Paza cu al doilea cititor prinde o parte;
+  verificarea de om, restul. Itemii de geometrie cu desen intră doar dacă enunțul are tot în text.
+- PDF-urile criptate cu AES nu se pot citi cu cititorul propriu (doar RC4) → se scrie „criptat AES” în raport; dacă
+  sunt multe, se folosește `pdftotext` (dacă există pe workstation) — o schimbare care se pre-înregistrează înainte.
+- Textele de la română pot trece de 512 simboluri; promptul se taie din stânga (vezi `DEFINITIE.md`).
+
+## 5. Părtiniri
+- Matematica de clasa a VIII-a are un fel anume de a scrie numerele și unitățile; româna are texte alese pentru
+  elevi. R4 măsoară „ce știe un elev român”, nu „cunoașterea generală”.
+- Puțini itemi → intervale late; un singur an cu probleme ușoare poate muta media. Notarea scrie și pe părți.

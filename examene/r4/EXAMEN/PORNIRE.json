@@ -1,0 +1,29 @@
+{
+ "scop": "paginile oficiale de la care pornește program/aduce.py (R4, doar examen)",
+ "gasite_la": "căutare pe web, 23 dec 2026 (rezultate pe subiecte.edu.ro); din cloud gazda nu se poate citi",
+ "pornire_program": [
+  "https://subiecte.edu.ro/2024/",
+  "https://subiecte.edu.ro/2025/",
+  "https://subiecte.edu.ro/2026/"
+ ],
+ "pagini_vazute_in_cautare": [
+  "http://subiecte.edu.ro/2024/evaluarenationala/Subiecte_si_bareme/",
+  "http://subiecte.edu.ro/2024/bacalaureat/Subiecte_si_bareme/",
+  "http://subiecte.edu.ro/2024/evaluarenationala/modeledesubiecte/",
+  "https://subiecte.edu.ro/2025/evaluarenationala/Subiecte_si_bareme/",
+  "https://subiecte.edu.ro/2025/evaluarenationala/index.html",
+  "https://www.subiecte.edu.ro/2025/evaluarenationala/modeledesubiecte/",
+  "https://subiecte.edu.ro/2025/bacalaureat/Subiecte_si_bareme/",
+  "https://subiecte.edu.ro/2025/bacalaureat/",
+  "https://subiecte.edu.ro/2026/evaluarenationala/index.html",
+  "https://subiecte.edu.ro/2026/bacalaureat/Subiecte_si_bareme/",
+  "https://subiecte.edu.ro/2026/bacalaureat/index.html",
+  "https://subiecte.edu.ro/2026/simulare/simulare_bac_XII/"
+ ],
+ "ani_fixati": [
+  2024,
+  2025,
+  2026
+ ],
+ "nota": "Un an nou intră doar printr-o pre-înregistrare nouă (PREINREGISTRARE.md §1)."
+}
