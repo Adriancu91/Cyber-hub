@@ -234,16 +234,77 @@ Q-18 din `placa/coada-os-stare.md` (duratele notărilor).
 - **Reparația:** `let _ = fs::flush_all();` înainte de `reboot` și în această ramură.
 - **Proba în QEMU:** scenariul `auto` cu ceasul depășit: în log apare rândul „golirea discurilor” înainte de repornire.
 
-## Primele 10 (provizoriu: zonele 1–3 parcurse din 6)
-1. Z2-1 — versiunea lipsă de pe GitHub / o pană de rețea = eșec de ciclu, două opresc coada (blocaj, sigur, văzut la Q-19).
-2. Z2-2 — starea din hub dispărută sau scurtată = rândurile vechi pornesc din nou (blocaj, sigur ca drum).
-3. Z3-2 — marcajul listei nescris = lista rulează din nou la fiecare repornire (blocaj, sigur ca drum).
-4. Z3-1 — notarea Kronos nu împinge ceasul listei și e deja la 87 % din maxim (blocaj probabil).
-5. Z2-3 — clipa în care nucleul / încărcătorul lipsește de pe stick la actualizare (blocaj rar).
-6. Z1-1 — scrieri de 4 KiB pe comandă: cauza principală rămasă a încetinelii pe stick (lent).
-7. Z1-2 — după P6-592 copia mare tot ~17 min, nu câteva minute (lent; așteptare greșită).
-8. Z1-5 — citirea mare probată pe placă, dar tot oprită (lent).
-9. Z1-3 — 6 scrieri mici la fiecare bucată scrisă (lent).
-10. Z2-4 — test rulat pe altă versiune decât cea cerută (mărunt).
+## Zona 4 — punctele de control și modelele pe discul propriu — parcursă 23 dec 2026
 
-În afara listei: Z1-4, Z1-6, Z1-7, Z2-5, Z3-3, Z3-4.
+Citit: `kernel/src/shell/punct_control.rs` (`save_inner`, `load`), `kernel/src/fs/bucati.rs` (tot: `write_safe`,
+`recover`, bucățile), `kernel/src/shell/antrenare_model513.rs` (`write_atomic`, `write_model_with`, `model_path`),
+locul din `kernel/src/drivers/gpu_i14.rs:19215-19250` unde rularea #513 își scrie punctul și modelul; căutat
+`fs::space` în tot nucleul.
+
+### Z4-1 · Punctul de control într-un singur fișier e recitit abia după ce versiunea veche a fost ștearsă
+- **Unde:** `kernel/src/shell/punct_control.rs:357` (`write_safe_parts`: `.nou` scris, apoi vechiul → `.vechi`, `.nou` →
+  numele, `.vechi` șters — `kernel/src/fs/bucati.rs:146-162`), abia apoi `:364-367` (`load` + `same_bits`). Rularea #513
+  merge pe acest drum: `gpu_i14.rs:19232` cheamă `save_with(…, CHUNK_MAX)`, iar 1,1 GB < `CHUNK_MAX` (4 GiB).
+- **Ce se întâmplă:** o scriere care iese greșită pe disc (un sector stricat, o eroare de memorie, o scriere tăiată fără
+  eroare) → recitirea spune „recitit, dar diferit” sau SHA-256 greșit → **punctul bun de dinainte e deja șters**, pe disc
+  rămâne doar cel stricat; rândul din raport spune totuși „pasii continua; punctul vechi ramane” (`gpu_i14.rs:19247`),
+  iar o reluare după o pană (`reia`) nu mai are de unde porni: orele de până atunci sunt pierdute.
+- **Gravitate:** pierdere de date. **Sigur** (drumul urmărit de două ori; la forma în bucăți recitirea e corect înaintea
+  indexului, `:415-444`).
+- **Reparația:** la un singur fișier, recitirea (SHA-256 pe bucăți, ca la forma în bucăți) se face pe `.nou`, după golire
+  și **înainte** de redenumiri; abia dacă e bun, vechiul iese.
+- **Proba în QEMU:** `proba_bucati` / testul punctului de control cu o scriere stricată la octet după `write` (un comutator
+  de test ca `test_refuse_writes`, care schimbă un octet): după eroare, vechiul punct trebuie să se încarce întreg.
+
+### Z4-2 · O rulare lungă nu verifică dacă are loc pentru punctele ei de control
+- **Unde:** niciun `fs::space` pe drumul rulării #513 (`gpu_i14.rs`, `punct_control.rs`; singurele verificări de loc
+  sunt la copierile de date / pachete / modele pe stick). Un punct într-un fișier cere loc pentru vechi + nou (2 × 1,1 GB),
+  modelele de la capăt se adună (`model_path`, până la `MODELS_MAX` pe pas), iar ștergerea lor cere cheia lui Adrian.
+- **Ce se întâmplă:** discul propriu aproape plin → fiecare punct de control dă „EROARE la scriere … pasii continua” timp de
+  ore → la o pană nu există punct nou de unde să se reia; la capăt, dacă și modelul dă „disc plin”, greutățile există doar
+  în memorie și se pierd la repornire.
+- **Gravitate:** pierdere de date (o rulare de ore). **Sigur** că verificarea lipsește; **probabil** că discul se umple
+  (nu știu mărimea discului).
+- **Reparația:** la pornirea rulării lungi: loc ≥ 2 × mărimea punctului + modelul + o rezervă, altfel rândul refuzat cu
+  motivul (nimic scris în placă); la primul punct de control nereușit, un rând „pe parcurs” vizibil și oprirea la un loc
+  sigur în loc de ore fără punct.
+- **Proba în QEMU:** discul de test umplut până aproape de capăt și o rulare #513 de simulare: trebuie refuzată la început.
+
+### Z4-3 · Un singur fișier de punct de control ține de 2–3 ori mărimea lui în memorie
+- **Unde:** `kernel/src/shell/punct_control.rs:352-367` (tot fișierul în `bytes`, cât încă există punctul `c`; apoi `load`
+  citește din nou tot fișierul și îl decodează într-un al doilea punct, pentru `same_bits`); `HEAP_MAX` = 8 GiB
+  (`kernel/src/mem/heap.rs:33`).
+- **Ce se întâmplă:** la 1,1 GB: ~2,2 GB la scriere și ~3,3 GB la recitire, pe lângă greutățile rulării; un model de ~2,5
+  ori mai mare ar trece de 8 GiB la recitire → alocarea pică → panică → repornire în mijlocul rulării. Forma în bucăți
+  (`:380-444`) merge deja pe bucăți, fără copia întreagă.
+- **Gravitate:** blocaj la modele mai mari (azi încape). **Sigur** pentru copii; pragul e un calcul.
+- **Reparația:** și la un singur fișier, `encode_stream` direct în `.nou` și recitirea cu SHA-256 pe bucăți (merge împreună
+  cu Z4-1).
+- **Proba în QEMU:** rândul `heap` al listei înainte și după un punct de control mare de simulare: vârful trebuie să scadă.
+
+### Z4-4 · Modelul cu aceleași greutăți e rescris, cu o clipă în care lipsește
+- **Unde:** `kernel/src/shell/antrenare_model513.rs:483-488` (`model_path` întoarce fișierul existent când greutățile
+  sunt aceleași) → `:533` (`write_atomic` îl rescrie oricum) → `:173-176` (vechiul șters, apoi `.part` → numele);
+  `:150-151` (un `.part` rămas e șters la scrierea următoare, nu pus la loc).
+- **Ce se întâmplă:** `antrenare model-513` rulat a doua oară pe același punct rescrie ~392 MB fără nevoie; o pană exact
+  între ștergere și redenumire lasă modelul doar ca `.part`, pe care scrierea următoare îl șterge.
+- **Gravitate:** mărunt. **Sigur.**
+- **Reparația:** aceleași greutăți (și aceleași chei) → nimic de scris; altfel înlocuirea dintr-o scriere (ca la Z2-3) sau
+  un `.part` complet pus la loc la pornire.
+- **Proba în QEMU:** `antrenare model-513` de două ori pe același punct de test: a doua oară zero scrieri pe disc
+  (contorul de comenzi SATA, ca în P6-442).
+
+## Primele 10 (provizoriu: zonele 1–4 parcurse din 6)
+1. Z4-1 — punctul de control recitit după ștergerea celui vechi: la o scriere greșită nu mai rămâne niciun punct bun
+   (pierdere de date, sigur; e drumul rulării #513).
+2. Z2-1 — versiunea lipsă de pe GitHub / o pană de rețea = eșec de ciclu, două opresc coada (blocaj, sigur, văzut la Q-19).
+3. Z4-2 — rularea lungă nu verifică locul pentru punctele ei (pierdere de date, probabil).
+4. Z2-2 — starea din hub dispărută sau scurtată = rândurile vechi pornesc din nou (blocaj, sigur ca drum).
+5. Z3-2 — marcajul listei nescris = lista rulează din nou la fiecare repornire (blocaj, sigur ca drum).
+6. Z3-1 — notarea Kronos nu împinge ceasul listei și e deja la 87 % din maxim (blocaj probabil).
+7. Z2-3 — clipa în care nucleul / încărcătorul lipsește de pe stick la actualizare (blocaj rar).
+8. Z1-1 — scrieri de 4 KiB pe comandă: cauza principală rămasă a încetinelii pe stick (lent).
+9. Z1-2 — după P6-592 copia mare tot ~17 min, nu câteva minute (lent; așteptare greșită).
+10. Z4-3 — punctul într-un fișier ține de 2–3 ori mărimea lui în memorie (blocaj la modele mai mari).
+
+În afara listei: Z1-3, Z1-4, Z1-5, Z1-6, Z1-7, Z2-4, Z2-5, Z3-3, Z3-4, Z4-4.
