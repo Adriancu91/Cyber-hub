@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-23 10:48 (ora României) · **de:** sesiunea Laborator TUF — **lista uneltelor care lipsesc** (`UNELTE-LIPSA.md`, C-210 / M-3) dată centrului; editorul lotul 2 așteaptă unirea; bancul și candidații ca acum
+**Actualizat:** 2026-12-23 14:25 (ora României) · **de:** sesiunea Laborator TUF — **P6-TUF-120** (`wip/tuf-candidat-coada` `302021a`): candidatul folosit de coada plăcii nu se mai șterge (cand-801d, Q-19); de unit de OS, ca și editorul lotul 2 (`wip/tuf-editor-cod2`)
 
 ## Acum
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
