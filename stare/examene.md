@@ -24,13 +24,12 @@ PREDARE → centru: R4 cu limita de viteză, de verificat înainte de L7: `exame
 PREDARE → kronos: dosarul `examene/conversatie-2/` (`05c60a7`): `SURSE.md`, `PROPUNERE_AMESTEC.md`, `RISCURI.md`,
 `SUPRAPUNERE_EC1.json` (`c96d8b33…`, cu sumele ieșirilor), programele (`surse_lista.json` `4dc888c5…`, 15 teste);
 `SHA256SUMS` = `4fadc9c8…`. Pe workstation: aduna → extrage → suprapunere + scurgerile față de R1 ascuns și W2.
-PREDARE → kronos (rămas): dosarul R4 în `examene/r4/` (`PREINREGISTRARE.md` `8c0037b5…ba7d`, neschimbat).
 
 ## Urmează
 - Coada golită (pasul 6 doar la cererea Kronos). Aștept: verificarea R4, manifestul R4 de pe TUF, răspunsul la amestec.
 
 ## Ce oferă proiectul celorlalți
-- `examene/INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4, conversatie-2 (sursele + programele de adus și curățat).
+- `examene/INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4 (`PREINREGISTRARE.md` `8c0037b5…`, neschimbată), conversatie-2.
 
 ## De ce are nevoie de la ceilalți
 - **Centrul:** verificarea R4 1.2, apoi L7 pe TUF. **Kronos:** amestecul, scurgerile pe workstation, pragurile fixate.
