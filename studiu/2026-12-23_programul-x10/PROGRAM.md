@@ -24,6 +24,8 @@
 
 **Ce se schimbă în C-210:** E-1 se **amână** la pasul 6 (pragurile rămân cele scrise); A-1 rămâne acum, dar ca fotografie dinainte, repetată la fiecare model nou; M-1 rămâne acum; se adaugă G-1.
 
+**Adăugat la pârghia A (Adrian, 23 dec 14:22): „Memoria numărată”** — `idei/2026-12-23-adrian-memoria-numarata/`. Pasul 1 (verificarea la scară, pe procesor) se face în proiectul lui de studii, după `PASUL-1.md`; dacă trece: tabelul mare (cu „da” pentru descărcare) și motorul, în simulare; prima antrenare cu tabel la pasul 6 al drumului, față de linia de bază, împreună cu rezerva de date.
+
 ## 2. Măsura: „factorul K”
 **K = de câte ori mai puternic ar trebui să fie un calculator obișnuit (Windows + programele obișnuite) ca să scoată același rezultat ca al nostru, în același timp.** Azi, dovedit: **K = 1,18** (doar viteza: 46.016 față de 39.115 simboluri pe secundă, `placa/record.json`). Trepte: **K = 2**, **K = 5**, **K = 10**. K se înmulțește din pârghii; fiecare se măsoară separat, pe aceeași placă, cu prag scris dinainte.
 

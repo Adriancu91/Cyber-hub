@@ -1,6 +1,6 @@
 # „Memoria numărată” — fișă de idee (Adrian, 23 dec 2026, 14:17)
 
-**Stare: propus — așteaptă hotărârea lui Adrian.** Nu e o comandă; nimeni nu lucrează la ea din fișa asta.
+**Stare: ÎN PLAN (Adrian, 23 dec 14:22, „Da”)** — pârghia A din Programul ×10. **Pasul 1 se face în proiectul de studii al lui Adrian**, după `PASUL-1.md`. Nicio sesiune din hub nu lucrează la ea până nu trece pasul 1.
 **De unde vine:** proiectul de studii al lui Adrian („Studii idei plan”). Pachetul întreg, neschimbat: `PACHET.md`.
 **Pe scurt:** procesorul numără o singură dată ce simboluri urmează după șiruri scurte, într-un text mult mai mare decât poate citi placa; tabelul stă în RAM; Kronos primește la intrare un indiciu făcut din propria lui matrice de cuvinte. Pe placă nu se adaugă parametri mari. Intră la pârghia **A** din `studiu/2026-12-23_programul-x10/PROGRAM.md`.
 

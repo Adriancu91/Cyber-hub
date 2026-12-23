@@ -1,0 +1,30 @@
+# „Memoria numărată” — pasul 1: verificarea la scară, pe procesor (sarcină pentru proiectul de studii)
+
+**Scris de centru la 2026-12-23 14:23, înaintea oricărei rulări.** Aprobat de Adrian: 23 dec 14:22 („Da”). Pragurile de mai jos nu se schimbă după ce se văd cifrele. Pachetul de la care pornește: `PACHET.md` (același dosar).
+**Întrebarea:** mai rămâne câștigul când modelul crește și e antrenat până la capăt, și de unde vine el?
+
+## Ce se rulează
+- **Trei mărimi de model:** 2 × 128, 4 × 256, 6 × 384 (aceeași formă ca în pachet). Dacă procesorul permite, și o a patra, mai mare.
+- **Textul:** română publică, scrisă de oameni, cu licența notată (de exemplu Wikipedia în română), destul cât modelul cel mai mare să nu rămână fără text. Împărțit în: **A** = ce citește modelul; **B** = text în plus, de cel puțin 3 ori cât A, pe care îl vede doar tabelul; **probă** = text nevăzut nici de model, nici de tabel.
+- **Brațele, la fiecare mărime:**
+  - **B0** — fără tabel, 2 rulări cu semințe diferite (din ele iese zgomotul);
+  - **T1** — tabel numărat **doar pe A**, cu „fără propria apariție” **și** scos la întâmplare 30 %, împreună;
+  - **T2** — tabel numărat pe **A + B**, cu aceleași două piese împreună.
+- **Cât se antrenează:** linia de bază B0 merge până când nota pe probă scade cu mai puțin de 0,5 % în ultimii 1.000 de pași (cu o limită de pași scrisă dinainte). T1 și T2 primesc **exact același număr de pași** ca B0 de aceeași mărime.
+- **Ce se notează:** biți pe octet pe probă, la T1 și T2 **cu tabel și fără tabel**; timpul pe pas; mărimea tabelului; la ce pas ajunge fiecare braț la nota finală a lui B0.
+- **Fără alt AI** în nicio verificare (proba cu Haiku rămâne în afara acestui pas).
+
+## Pragurile (la modelul cel mai mare)
+- **P1 (ajută):** T2 cu tabel e mai bun decât B0 cu **cel puțin 2 %** și cu cel puțin de două ori zgomotul dintre cele două rulări B0.
+- **P2 (merge și fără):** T2 rulat fără tabel e cel mult **1 %** mai slab decât B0.
+- **Verdictul:** P1 și P2 → ideea merge mai departe (tabelul mare și motorul, în simulare). P1 pică → ideea se oprește aici. P1 trece și P2 pică → se mai încearcă o dată cu 50 % scos; dacă tot pică, se oprește.
+- **De raportat, fără prag:** T1 față de T2 (cât din câștig vine din textul în plus) și cum se schimbă câștigul de la o mărime la alta (tendința, cu cifrele).
+
+## Ce cred dinainte (centrul)
+T2: −12…−18 % la 2 × 128, −4…−8 % la 6 × 384; T1 (același text): aproape de zero la modelul mare, sub 2 %; fără tabel, T2 între −2 % și +1 % față de B0.
+
+## Ce se aduce înapoi la centru
+Un singur fișier: tabelul cu cifrele pe mărimi și brațe, zgomotul, verdictul pe P1 / P2, costurile și ce n-a mers. Centrul îl pune aici, sub „Ce a ieșit”.
+
+## Ce a ieșit
+(se completează după rulare)
