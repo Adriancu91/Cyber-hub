@@ -1,0 +1,236 @@
+{
+ "brat": "a",
+ "samanta": 1,
+ "pasi_pre": 2400,
+ "pasi_qa": 400,
+ "lot": 16,
+ "fereastra": 128,
+ "vocab": 1776,
+ "lr": 0.001,
+ "lr_qa": 0.0003,
+ "treceri_pregatire": 42,
+ "intrari_pregatire": 2000,
+ "memorie_dupa_pregatire": {
+  "exact": 0.8615,
+  "n": 2701
+ },
+ "nota_proba": {
+  "exact": 0.0408,
+  "pe_atribut": {
+   "data": 0.0,
+   "univ": 0.065,
+   "oras": 0.033,
+   "spec": 0.031,
+   "firma": 0.074,
+   "oras_f": 0.042
+  }
+ },
+ "nota_invatare": {
+  "exact": 0.8138,
+  "pe_atribut": {
+   "data": 0.534,
+   "univ": 0.855,
+   "oras": 0.833,
+   "spec": 0.878,
+   "firma": 0.992,
+   "oras_f": 0.791
+  }
+ },
+ "istoric": [
+  {
+   "faza": "pre",
+   "pas": 100,
+   "pierdere": 4.0081,
+   "treceri": 2,
+   "sec": 27.5
+  },
+  {
+   "faza": "pre",
+   "pas": 200,
+   "pierdere": 1.7286,
+   "treceri": 4,
+   "sec": 55.8
+  },
+  {
+   "faza": "pre",
+   "pas": 300,
+   "pierdere": 1.2663,
+   "treceri": 6,
+   "sec": 86.6
+  },
+  {
+   "faza": "pre",
+   "pas": 400,
+   "pierdere": 0.9338,
+   "treceri": 7,
+   "sec": 115.0
+  },
+  {
+   "faza": "pre",
+   "pas": 500,
+   "pierdere": 0.8643,
+   "treceri": 9,
+   "sec": 142.1
+  },
+  {
+   "faza": "pre",
+   "pas": 600,
+   "pierdere": 0.845,
+   "treceri": 11,
+   "sec": 172.9
+  },
+  {
+   "faza": "pre",
+   "pas": 700,
+   "pierdere": 0.8332,
+   "treceri": 12,
+   "sec": 203.8
+  },
+  {
+   "faza": "pre",
+   "pas": 800,
+   "pierdere": 0.8183,
+   "treceri": 14,
+   "sec": 230.9
+  },
+  {
+   "faza": "pre",
+   "pas": 900,
+   "pierdere": 0.8045,
+   "treceri": 16,
+   "sec": 257.5
+  },
+  {
+   "faza": "pre",
+   "pas": 1000,
+   "pierdere": 0.7886,
+   "treceri": 18,
+   "sec": 286.1
+  },
+  {
+   "faza": "pre",
+   "pas": 1100,
+   "pierdere": 0.7683,
+   "treceri": 19,
+   "sec": 313.5
+  },
+  {
+   "faza": "pre",
+   "pas": 1200,
+   "pierdere": 0.7395,
+   "treceri": 21,
+   "sec": 342.4
+  },
+  {
+   "faza": "pre",
+   "pas": 1300,
+   "pierdere": 0.7161,
+   "treceri": 23,
+   "sec": 371.3
+  },
+  {
+   "faza": "pre",
+   "pas": 1400,
+   "pierdere": 0.678,
+   "treceri": 24,
+   "sec": 398.7
+  },
+  {
+   "faza": "pre",
+   "pas": 1500,
+   "pierdere": 0.6292,
+   "treceri": 26,
+   "sec": 425.5
+  },
+  {
+   "faza": "pre",
+   "pas": 1600,
+   "pierdere": 0.5869,
+   "treceri": 28,
+   "sec": 452.0
+  },
+  {
+   "faza": "pre",
+   "pas": 1700,
+   "pierdere": 0.5454,
+   "treceri": 30,
+   "sec": 479.3
+  },
+  {
+   "faza": "pre",
+   "pas": 1800,
+   "pierdere": 0.4999,
+   "treceri": 31,
+   "sec": 506.3
+  },
+  {
+   "faza": "pre",
+   "pas": 1900,
+   "pierdere": 0.461,
+   "treceri": 33,
+   "sec": 535.3
+  },
+  {
+   "faza": "pre",
+   "pas": 2000,
+   "pierdere": 0.4293,
+   "treceri": 35,
+   "sec": 562.9
+  },
+  {
+   "faza": "pre",
+   "pas": 2100,
+   "pierdere": 0.4009,
+   "treceri": 36,
+   "sec": 591.1
+  },
+  {
+   "faza": "pre",
+   "pas": 2200,
+   "pierdere": 0.3758,
+   "treceri": 38,
+   "sec": 621.0
+  },
+  {
+   "faza": "pre",
+   "pas": 2300,
+   "pierdere": 0.3621,
+   "treceri": 40,
+   "sec": 649.6
+  },
+  {
+   "faza": "pre",
+   "pas": 2400,
+   "pierdere": 0.349,
+   "treceri": 42,
+   "sec": 677.2
+  },
+  {
+   "faza": "qa",
+   "pas": 2500,
+   "pierdere_raspuns": 1.9875,
+   "sec": 754.5
+  },
+  {
+   "faza": "qa",
+   "pas": 2600,
+   "pierdere_raspuns": 1.1709,
+   "sec": 782.8
+  },
+  {
+   "faza": "qa",
+   "pas": 2700,
+   "pierdere_raspuns": 0.8386,
+   "sec": 809.8
+  },
+  {
+   "faza": "qa",
+   "pas": 2800,
+   "pierdere_raspuns": 0.5434,
+   "sec": 840.7
+  }
+ ],
+ "sec_total": 884.0,
+ "fire": 2,
+ "SIMULARE": "procesor, model 4 x 256"
+}
