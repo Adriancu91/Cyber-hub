@@ -17,6 +17,10 @@
   unealtă cu unealtă, cu rândurile, ce e determinist și ce nu, întrebările Î9–Î12. Prima verigă (curățarea textului brut,
   `unelte/curata_date_ws.py`) e portată: `pachet_kronos::curatare`, cu proba în `tests/curatare.rs` (`proba/proba_aur_3.py`,
   `proba/valori_curatare.py`, `proba/tabel_curatare.py`; cer pyarrow==25.0.1 și fișierul Wikipedia, vezi `PROVENIENTA.md`).
+- Runda a patra: veriga 4 (textul cu numere, `unelte/numere_ws.py`) → `pachet_kronos::numere`, proba în `tests/numere.rs`
+  (`tests/aur/valori_numere.py`; cazul de 260 MB cu `cargo test --release --test numere -- --include-ignored`); veriga 5
+  (amestecul W2, `scrie_amestecul`) → `pachet_kronos::amestec`, proba în `tests/amestec.rs` (`tests/aur/proba_aur_4.py`).
+  Doar biblioteca standard a lui Python 3.12.
 - `PREDICTIE.md`, `PROVENIENTA.md`.
 
 Folosire din Rust (ce ar face OS-ul):

@@ -123,3 +123,17 @@ Ce cred că iese: identic la octet. Riscurile: `round(x, 4)` al lui Python și `
 `octeti`, nu să se termine); `total` e număr real (`mărime / 0,45`), iar `int(total × parte × parte_sursă)` cu ordinea
 înmulțirilor de la stânga la dreapta. Pe Windows `info.json` ar avea `\r\n` (`write_text` fără `newline=`); aici, pe
 Linux, are `\n` — notez, nu e o diferență a crate-ului.
+
+## Rezultatul verigilor 4 și 5 (scris după probă, 20:1x)
+- **Veriga 4 (numerele):** textul din crate **identic la octet** cu `text_numere` pe toate cele 10 cazuri, din prima
+  rulare, **inclusiv cazul real de 260.001.094 octeți** (sămânța 0, SHA-256 `263097d3…`). Ca în predicție; niciunul din
+  cele 5 riscuri nu s-a văzut. Am stricat codul de două ori, pe rând (ziua săptămânii cu o zi decalată; par / impar
+  inversat): testul a căzut de fiecare dată, apoi codul a fost pus la loc.
+- **Veriga 5 (amestecul):** `antrenare.txt` și `info.json` **identice la octet** pe cele 3 cazuri, din prima rulare;
+  `inceputul` identic pe toate cele 1.861 de tăieturi ale celor 3 texte mici; `round(x, 4)` identic pe 3.012 valori.
+  Fișierul de numere scris de unealtă (`scrie_numere`) are aceeași sumă ca în veriga 4. Stricări de probă: marginea
+  lui `rfind` (potrivirea doar să înceapă înainte de limită) și `int` → rotunjire: testul a căzut de fiecare dată.
+- **O greșeală în predicția mea (nu în cod):** am scris că despărțitorul trebuie doar să *înceapă* înainte de `octeti`.
+  E invers: `rfind(ac, 0, octeti)` caută în felia `[0, octeti)`, deci potrivirea trebuie să se *termine* până la
+  `octeti`. Codul îl scrisesem după unealtă (corect); proba a arătat-o, iar varianta din predicție e chiar stricarea
+  care pică testul. Pragul n-a fost schimbat.

@@ -22,6 +22,7 @@
 
 extern crate alloc;
 
+pub mod amestec;
 pub mod blake2b;
 pub mod bucati;
 pub mod curatare;

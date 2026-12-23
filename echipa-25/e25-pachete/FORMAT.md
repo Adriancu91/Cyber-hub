@@ -253,3 +253,41 @@ BLAKE2b (`blake2b`, RFC 7693).
 `antrenare.txt`, `validare.txt`, `info.json` **identice la octet** (`tests/curatare.rs`; sumele în
 `tests/aur/curatare/SUME.sha256`). În plus: NFC și `lower()` identice cu Python pe fiecare caracter Unicode și pe 1.500 de
 șiruri amestecate; BLAKE2b identic pe cei 256 de vectori publici fără cheie și pe `hashlib` cu 8 octeți.
+
+## 16. Textul cu numere (runda a patra, veriga 4; `unelte/numere_ws.py` `text_numere`, din cod și măsurat)
+- Ce face (`text_numere(octeti, samanta=0)`): `random.Random(samanta)`; cât timp textul are sub `octeti` octeți UTF-8,
+  o bucată: `randint(6, 30)` rânduri, fiecare ales cu `choices` din 6 feluri (greutăți 0,30 / 0,14 / 0,12 / 0,14 /
+  0,14 / 0,16: calcule, date, prețuri, măsuri, ordine, propoziții), unite cu `\n`, plus `\n<|endoftext|>\n`. Iese deci
+  puțin peste `octeti` (ex. 260.000.000 → 260.001.094).
+- Fișierul real: `date/ws/curat/numere/antrenare.txt` = `text_numere(260_000_000)` (`NUMERE_OCTETI`), scris cu
+  `newline="\n"` (deci la fel pe Windows și pe Linux); refăcut doar dacă lipsește, e mai mic sau nu are
+  `<|endoftext|>` în primii 200.000 de octeți (`scrie_numere`).
+- Ce a cerut crate-ul în plus față de generatorul din pasul 7: `random()` (53 de biți: `(a >> 5) · 2^26 + (b >> 6)`),
+  `choices` (sume cumulate de la stânga, `bisect_right` pe `random() · total`), `choice`, `randrange`, `sample` pe o listă
+  de 14 nume (drumul „listă”); calendarul gregorian de la 1 ianuarie 1900 (o zi de luni), `f"{n:,}"`, `capitalize`.
+- Crate: `numere::text_numere(octeti, samanta)` sau `numere::Numere` (bucată cu bucată, pentru fișierul mare).
+- **Proba de aur** (`tests/numere.rs`, date `tests/aur/numere.txt` din `tests/aur/valori_numere.py`): 10 cazuri (semințe
+  0, 1, 7, −5, 2^40 + 3, 123.456.789; 1 octet … 10 MB) și cazul real de 260 MB, sămânța 0 (SHA-256
+  `263097d3dd98c71e50289a1421efcf54bd6bb27ac6b96a527da3ddf4e035a8a4`): **identice la octet**. Cazul mare rulează cu
+  `cargo test --release --test numere -- --include-ignored` (~4 s).
+
+## 17. Amestecul W2 (runda a patra, veriga 5; `unelte/pregateste_amestec_ws.py` `scrie_amestecul`, din cod și măsurat)
+- Intră: fișierele de antrenare ale celor 10 surse din `AMESTEC` (`unelte/antreneaza_tokenizer_ws.py:38–44`), citite ca
+  octeți, plus numerele (§16). `total = mărimea(TinyStories) / 0,45` (număr real); pentru fiecare sursă, în ordinea
+  dicționarului: `dorit = int(total · parte · parte_sursă)` (înmulțirile de la stânga, tăiat spre zero).
+- TinyStories intră întreg; celelalte prin `inceputul`: dacă fișierul are cel mult `dorit` octeți, tot; altfel ultimul
+  `<|endoftext|>\n` aflat **în întregime** în primii `dorit` octeți (`rfind(..., 0, dorit)`), tăiat după el; fără el, după
+  ultimul `\n`; fără niciun `\n`, gol. Apoi `\n` la capăt dacă lipsește și `<|endoftext|>\n` dacă textul fără spațiile
+  ASCII de la coadă nu se termină cu despărțitorul. Octeții se lipesc neschimbați (deci și `\r\n`-urile din surse).
+- `info.json`: `{"surse": {<sursa>: {categorie, octeti, octeti_doriti, toata_sursa, parte_reala}}, "octeti",
+  "parti_pe_categorii"}` (sursă lipsă: `{categorie, octeti: 0, lipseste: true, parte_reala: 0.0}`), cu `parte_reala =
+  round(octeti / scris, 4)`; `json.dumps(indent=1, ensure_ascii=False)`, fără rând nou la sfârșit, scris cu `write_text`
+  **fără `newline=`** — pe Windows are `\r\n`, pe Linux `\n` (aceeași întrebare ca Î9).
+- Crate: `amestec::scrie_amestecul(&|cale| octeții fișierului sau None)` → `antrenare` + `info_json`.
+- **Proba de aur** (`tests/amestec.rs`, date `tests/aur/amestec/` din `tests/aur/proba_aur_4.py`): 3 cazuri cu surse de
+  umplutură (toate sursele; cazuri rare: fără `\n` la capăt, fără despărțitoare, `\r\n`, fișier gol, despărțitor urmat
+  de spații, surse lipsă; TinyStories minuscul) și fișierul de numere adevărat: `antrenare.txt` și `info.json`
+  **identice la octet**; `inceputul` pe 1.861 de tăieturi și `round(x, 4)` pe 3.012 valori, identice.
+- Neportat (încă): codificarea amestecului în simboluri e deja în crate (`tokenizer`), dar unealta îl citește cu
+  `read_text` (`\r\n` → `\n`) și îl taie în bucăți după `<|endoftext|>` (`bucati_intre_texte`) — simbolurile ies la fel
+  ca pe textul întreg (despărțitorul e simbol special); nedovedit încă pe amestec întreg.
