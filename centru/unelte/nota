@@ -1,11 +1,22 @@
 #!/bin/bash
-# Butonul „notă”: nota coada|decizie|urgenta "text"  → rând cu ora României, commit, push.
+# Butonul „notă”: nota coada|decizie|urgenta "text" · nota comanda C-NNN "text"  → rând cu ora României, commit, push.
+# ORDINELE către o sesiune merg cu `nota comanda` (sesiunile citesc notele de la comanda lor, REGULI §4); `coada` e doar jurnalul plăcii.
 H=/home/claude/cyber-hub; cd "$H" && git pull -q --rebase || { echo "!!! PULL EȘUAT — hub-ul local e vechi, NU te baza pe ce urmează"; }
 T=$(TZ=Europe/Bucharest date +"%Y-%m-%d %H:%M")
 case "$1" in
   coada)   printf -- '- %s · centru · %s\n' "$T" "$2" >> placa/COADA.md ;;
   decizie) printf -- '- %s · Adrian · %s\n' "$T" "$2" >> DECIZII.md ;;
   urgenta) N=$(grep -c '^- [0-9]' live/urgenta.md); N=$((N+1)); printf -- '- %s · nou · reporneste · %s\n' "$N" "$2" >> live/urgenta.md; echo "urgenta rândul $N" ;;
+  comanda) python3 - "$2" "$3" "$T" <<'PY' || exit 1
+import sys
+c,txt,T=sys.argv[1:4]; p='COMENZI.md'; s=open(p).read()
+i=s.find('### '+c+' ')
+if i<0: print('!!! nu găsesc comanda',c); sys.exit(1)
+j=s.find('- rezultat:',i); k=s.find('\n### ',i+5)
+if j<0 or (k>0 and j>k): j=k+1 if k>0 else len(s)
+s=s[:j]+f'- **notă centru ({T}):** {txt}\n'+s[j:]; open(p,'w').write(s)
+PY
+     set -- "comanda $2" "$3" ;;
   *) echo "folosire: nota coada|decizie|urgenta \"text\""; exit 1 ;;
 esac
 git add -A && git commit -qm "centru: $1 — $(echo "$2" | cut -c1-60)" && git push -q || { echo "!!! PUSH EȘUAT — rândul NU a ajuns în hub"; exit 9; }; echo "scris + împins ($1, $T)"

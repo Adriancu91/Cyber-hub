@@ -50,6 +50,7 @@ Fable, la rândul lui, **lasă mereu pași pentru Opus**: orice studiu se termin
 - **Proba a pornit de pe discul greșit** (21 dec). → paznicul pornește doar ID-ul stick-ului; ID-ul se schimbă dacă stick-ul e scos.
 - **Datoriile uitate după pierderea contextului** (fișiere de 5 ori peste limită). → `control` numără rândurile.
 - **Mesaje noaptea.** → §3 punctul 1. **Ore scrise din memorie.** → ora o dă `date`, prin `nota`.
+- **Ordine scrise unde sesiunea nu se uită** (23 dec: „da”-ul pentru releu a stat 5 ore necitit în `placa/COADA.md`; Laboratorul citește doar notele de la comanda lui). → orice ordin către o sesiune: `nota comanda C-NNN "…"`; `nota coada` e doar jurnalul plăcii. După un ordin, la trezirea următoare verifici că sesiunea l-a preluat.
 - **Cereri „aștept da” îngropate în stările sesiunilor** (găsite 7 la prima rulare a lui `control`). → rândurile `??`.
 - **Cifre spuse din memorie.** → §3 punctul 2.
 
