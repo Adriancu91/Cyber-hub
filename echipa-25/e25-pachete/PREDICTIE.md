@@ -459,3 +459,28 @@ cu b8 pe toate textele examenelor).
   negativ notat; `round_python` are proba lui în `tests/amestec.rs` (valori scoase din Python).
 - C1 și C4: C1 citește examenele vechi și face un set „ascuns” (LANT-DATE §9, Î11), C4 nu e în Git (Î10): nu se pot porta
   fără examene / fără cod. Rămân la Kronos.
+
+## Runda a noua, partea 2 — bucata nouă de Wikipedia (`pachet_kronos::wiki_nou`), scrisă ÎNAINTE de cod și de probă (09:0x)
+Nu există o unealtă Kronos pentru asta, deci proba de aur e: aceeași regulă scrisă de două ori — o dată în crate, o dată
+în Python (`proba/valori_wiki_nou.py`) **cu funcțiile Kronos neschimbate** pentru curățare (`normalizeaza`, `e_stricat`,
+`amprenta` din `curata_date_ws.py`), pentru ferestrele de ferit (`amprente`, `coduri` din `scurgeri_examen.py`) și
+pentru simboluri (`TokenizerBPE`). Regula (WIKI-NOU.md §3): pe rând, în ordinea arhivei: id în W2 → sar; titlu în W2 →
+sar; titlu ținut deoparte → sar; curățare ca `wikipedia_ro` (prea scurt < 300, stricat, amprentă la fel ca un text W2,
+dublură în bucată); o fereastră de 50 de litere comună cu textele de ferit → scos; validare = amprenta % 100 == 0.
+Bucata: 3 fluxuri din arhiva de azi (1 dec 2026; 153 de articole: vechi, la granița W2, cele mai noi) + 7 cazuri scrise de
+noi, cu un extractor simplu de wikitext (doar pentru probă). **Pragul:** `antrenare.txt`, `validare.txt` și
+`manifest.json` identice la octet; numărul de simboluri al bucății = simbolurile fișierului întreg codificat o dată.
+Stricări care trebuie să pice: (1) fără verificarea titlului în W2; (2) fereastra de 49; (3) amprenta W2 nefolosită;
+(4) ferestrele fără `+1` la cod.
+Ce cred că iese: identic după cel mult o reparație (riscuri: `texte_validare` cu `strip("\n")`, ordinea cheilor din
+manifest, ferestrele pe texte sub 50 de litere).
+
+### Rezultatul părții 2 (scris după probă, 08:2x)
+- **Identic din prima:** `manifest.json` al programului `wiki_nou` identic la octet cu cel al regulii scrise în Python peste
+  funcțiile Kronos (161 de articole, fiecare ramură atinsă cel puțin o dată, 59 + 1 texte scrise); simbolurile pe texte =
+  fișierul întreg. Predicția spunea „după cel mult o reparație”: a ieșit mai bine. Pragul nu s-a schimbat.
+- Stricările: (1) fără titlul W2 — pică; (2) fereastra de 49 — pică; (3) fără amprentele W2 — pică; (4) fără `+1` — **pică
+  doar testul ferestrelor** (cel cu valorile uneltei Kronos), nu și programul: potrivirea textelor rămâne aceeași când
+  ambele părți se schimbă la fel. Rezultat negativ notat; de aceea testul ferestrelor compară valorile Kronos.
+- Partea 3 (fără prag, doar măsură): sămânța nouă → 0 ferestre la același indice; acoperirea comună a două nopți 0,439
+  (teoria 0,437).

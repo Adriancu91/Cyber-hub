@@ -597,3 +597,13 @@ stricări de probă pică (`PREDICTIE.md`).
 `antrenare_info.json` **identice la octet din prima** (cu `secunde` luat din fișierul uneltei); plus verificarea finală pe
 fișierul variantei „gol” față de filtrul de probă (numărători ne-nule: 110 / 63 / 21 / 0 / 16 / 8 / 30 / 58 / 24 / 4 / 0),
 identică. Stricări: 3 din 4 pică; `round` naiv nu pică pe aceste 9 fracții (`round_python` e dovedit în `tests/amestec.rs`).
+
+## 27. Bucata nouă de Wikipedia (runda a noua; `pachet_kronos::wiki_nou`, programul `wiki_nou`; regula noastră, WIKI-NOU.md §3)
+- **Intrări:** `articole.jsonl` (`{"id", "title", "text"}` pe rând, în ordinea arhivei; textul deja desfăcut din wikitext),
+  `w2_id_titlu.tsv` („id⇥titlu”), fișierele curățate W2 (amprentele lor), titlurile deoparte (unul pe rând), textele de
+  ferit (text cu `<|endoftext|>` ca `texte_validare` — `split(SEPARATOR)`, `strip("\n")`, fără cele goale — sau JSON).
+- **Ferestrele de ferit** = `scurgeri_examen.amprente(coduri(t), 50)`: `h = Σ (c + 1) · 1 000 003^(49−k)` mod 2⁶⁴ peste
+  codurile Unicode (UTF-32), calculat glisant; mulțimea e un vector sortat, căutat binar.
+- **Ieșiri:** `antrenare.txt`, `validare.txt` (`text\n<|endoftext|>\n`), `manifest.json` (indent 1, cheile în WIKI-NOU.md §3).
+**Proba:** `tests/wiki_nou.rs` (`proba/bucata_wiki_nou.py`, `proba/valori_wiki_nou.py`): manifest identic la octet pe
+161 de articole (153 din arhiva din 1 dec 2026 + 8 scrise de noi); ferestrele identice cu ale uneltei Kronos.

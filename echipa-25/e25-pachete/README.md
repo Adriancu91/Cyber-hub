@@ -36,6 +36,11 @@
 - Runda a opta: conversația C3 fără examene — `pachet_kronos::formulari` (șabloanele S124 / S127, generatoarele cu
   `Random(1131)`, filtrele de scurgeri pe mulțimi date, amestecul `formulari4` / `formulari3`); proba în `tests/formulari.rs`
   (`proba/valori_formulari.py`, `proba/tabel_formulari.py`, doar biblioteca standard + tokenizerul public); FORMAT.md §25.
+- Runda a noua: `antrenare_info.json` al lui C3 (`formulari::antrenare_info`, cu verificarea finală; FORMAT.md §26,
+  `proba/valori_formulari_info.py`); **`WIKI-NOU.md`** — drumul Wikipediei noi, cu `pachet_kronos::wiki_nou` și programul
+  `cargo run --release --bin wiki_nou` (FORMAT.md §27; proba în `tests/wiki_nou.rs`, `proba/bucata_wiki_nou.py`,
+  `proba/valori_wiki_nou.py`, `proba/masura_wiki_nou.py`); **`FERESTRE-NOI.md`** — nota pentru a doua noapte pe ferestre
+  noi (`tests/ferestre_noi.rs`).
 - `PREDICTIE.md`, `PROVENIENTA.md`.
 
 Folosire din Rust (ce ar face OS-ul):

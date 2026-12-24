@@ -58,6 +58,7 @@ pub mod unicode_ascii;
 mod unicode_fapte;
 pub mod unicode_sus;
 pub mod wiki;
+pub mod wiki_nou;
 
 use alloc::format;
 use alloc::string::String;
