@@ -716,3 +716,25 @@ In jurnal apar doar mesaje normale, fara erori sau avertismente. Placa video rep
 
 **Abateri:** nu exista erori sau avertismente. Singura nota este ca placa de retea nu a confirmat initializarea memoriei ei (LAN_INIT_DONE), dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o problema.
 
+2026-12-24 21:45 tura 6
+**Acum:** lista automata ruleaza pasul 3 din 5, un test pe placa video. Calculatorul e pornit de aproximativ 11 minute.
+
+**Testul pe placa video (nr. 2 in aceasta pornire):** toti cei 17 pasi au trecut, cu 22.915 scrieri. Rapoartele au fost copiate pe stick si trimise in hub fara eroare.
+
+**Abatere:** sistemul a refuzat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi.
+
+**Memorie:** libere aproximativ 123.600 MiB, folosite aproximativ 7 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Lipsesc din date:** viteza, pierderile si temperatura nu apar in aceste randuri.
+
+2026-12-24 21:50 tura 1
+**Acum:** lista automata ruleaza ultimul pas, [5/5] antrenarea punct-513. In jurnal nu apar inca pasi, viteza sau pierderi pentru ea. Calculatorul e pornit de aproximativ 17 minute.
+
+**Testul placii video nr. 3:** s-a terminat si toti cei 17 pasi au trecut (22915 scrieri). Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden.
+
+**Rapoarte:** au fost salvate pe stick si trimise in hub fara erori.
+
+**Abatere:** firul 9 a fost oprit fortat (cod -9). Jurnalul nu spune care program era.
+
+**Memorie:** libera aproximativ 121 GiB, folosita aproximativ 7 GiB. Temperatura nu apare in date. Reteaua merge, la 100 Mb/s.
+
