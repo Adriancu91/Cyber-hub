@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 18:58 · următorul pas: după răspunsurile lui Adrian la IMPERECHERE.md §6, aprinderea împerecherii; altfel ce cer probele din QEMU și de pe workstation (PROBA-T6.md)
+ocupat · început 2026-12-24 20:35 · sarcina: controlul cu placa ocupată, cu avertizare (nota centrului 19:46): propunerea și simulatorul, oprit · estimat gata: 22:35
