@@ -72,6 +72,11 @@ pub fn start(l: u64, h: u64, e: u64, ctx: u64, v: u64, nan: bool) -> Vec<u8> {
 
 pub fn reteta_mica(j: &mut Json, l: i64, h: i64, e: i64, lot: Option<i64>) {
     let mut a = j.cheie("argumente").unwrap().clone();
+    // intrarea probei din runda a doua avea „en=0.4, wiki=…” (cu spațiu): comanda lipită cu spații ar avea un cuvânt
+    // pe care OS-ul nu-l știe; în pachetul bun îl scoatem (stricarea „amestec_cu_spatiu” din tests/noapte.rs îl pune la loc)
+    if let Some(t) = a.cheie("amestec").and_then(|x| x.ca_text()).map(|t| t.replace(' ', "")) {
+        a.pune("amestec", Json::Text(t));
+    }
     a.pune("straturi", Json::Int(l));
     a.pune("capete", Json::Int(h));
     a.pune("n_emb", Json::Int(e));

@@ -112,15 +112,35 @@ pub fn tipareste(r: &Raport) {
     for b in &r.bune {
         println!("  bun    {}", b);
     }
+    for b in &r.atentie {
+        println!("  ATENȚIE {}", b);
+    }
     for b in &r.refuzuri {
         println!("  REFUZ  {}", b);
     }
 }
 
-/// `--minute M` și `--forma LxE` din argumente.
+/// Așteptările nopții din argumente: `--minute M`, `--forma LxE`, `--vocabular V` (implicit 16.384, al plăcii; `0` = nu
+/// se cere), `--start <sha>`, `--ferestre <sha>` (sumele hotărâte, ≥ 8 cifre hex), `--pasi N` (pașii rândului).
 pub fn asteptari(a: &[String]) -> Result<Asteptari, String> {
     let arg = |n: &str| a.iter().position(|x| x == n).and_then(|i| a.get(i + 1)).cloned();
-    let mut ast = Asteptari::default();
+    let mut ast = Asteptari { vocabular: Some(noapte::VOCABULAR_PLACA), ..Asteptari::default() };
+    if let Some(v) = arg("--vocabular") {
+        let v: u64 = v.parse().map_err(|_| "--vocabular: aștept un număr întreg")?;
+        ast.vocabular = if v == 0 { None } else { Some(v) };
+    }
+    for (o, loc) in [("--start", &mut ast.start), ("--ferestre", &mut ast.ferestre)] {
+        if let Some(v) = arg(o) {
+            let c = v.trim().trim_end_matches('…');
+            if c.len() < 8 || !c.bytes().all(|b| b.is_ascii_hexdigit()) {
+                return Err(format!("{}: aștept suma hotărâtă, cel puțin 8 cifre hex (de ex. 98c154eb)", o));
+            }
+            *loc = Some(c.to_string());
+        }
+    }
+    if let Some(p) = arg("--pasi") {
+        ast.pasi = Some(p.parse().map_err(|_| "--pasi: aștept un număr întreg")?);
+    }
     if let Some(m) = arg("--minute") {
         ast.minute = Some(m.parse::<f64>().map_err(|_| "--minute: aștept un număr")?);
     }

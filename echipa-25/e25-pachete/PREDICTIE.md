@@ -733,3 +733,11 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
 - **Proba pe fișierul adevărat** (nu era în predicție, adăugată ca să acopere ce lipsește): FineWeb-2 `ron_Latn/000_00000.parquet`
   (ZSTD, 4,8 GB; doar coada + 4 grupuri de rânduri aduse): coloanele `text` (4.000 de valori, 16.710.956 octeți) și `url` —
   **aceeași sumă ca pyarrow** pe amândouă.
+
+- **(3) `verifica_noapte` adus la zi după `e25-revizie-motor/VERIFICA-NOAPTE.md`** — **predicția n-am scris-o înainte** (am trecut
+  direct de la cod la probe, ca la `verifica_noapte` în runda a treisprezecea; o scriu aici, după, ca să se vadă). Ce s-a
+  întâmplat la prima rulare: pachetul bun al probelor (din `a2/jumatate`, făcut de unealta Kronos pe intrarea noastră din runda
+  a doua) a fost **refuzat** de regula nouă „comanda citită ca OS-ul”: `--amestec en=0.4, wiki=…` are un spațiu, iar comanda
+  lipită cu spații dă un cuvânt `wiki=…` pe care OS-ul nu-l știe. E un refuz adevărat (OS-ul l-ar fi refuzat la copiere), nu
+  o greșeală a uneltei; în pachetul bun al probelor am scos spațiul, iar cazul cu spațiu a devenit o stricare a probei.
+  Rulările adevărate ale lui Kronos (`plan/coada.md`, `docs/preinregistrari/`) au amestecul fără spații.

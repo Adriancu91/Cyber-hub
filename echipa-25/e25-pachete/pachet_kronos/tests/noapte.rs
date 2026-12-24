@@ -14,7 +14,9 @@ use pachet_kronos::noapte::{parametri_gpt, tensori_asteptati};
 use pachet_kronos::pyjson;
 
 fn ruleaza(d: &Path, extra: &[&str]) -> (i32, String) {
-    let o = Command::new(env!("CARGO_BIN_EXE_verifica_noapte")).arg(d).args(extra).output().unwrap();
+    // modelele probei au vocabularul 64 (nu al plăcii, 16.384)
+    let voc: &[&str] = if extra.contains(&"--vocabular") { &[] } else { &["--vocabular", "64"] };
+    let o = Command::new(env!("CARGO_BIN_EXE_verifica_noapte")).arg(d).args(extra).args(voc).output().unwrap();
     (o.status.code().unwrap_or(-1), String::from_utf8_lossy(&o.stdout).into_owned())
 }
 
@@ -50,6 +52,16 @@ fn pachetul_bun_trece() {
     assert!(out.contains("toate numerele finite"), "{}", out);
     let (c, out) = ruleaza(&d, &["--minute", "60", "--forma", "2x32"]);
     assert_eq!(c, 0, "{}", out);
+    // perechea hotărâtă (sumele întregi sau primele 8 cifre), pașii rândului; forma ≠ 12 × 768 dă o ATENȚIE, nu un refuz
+    let s_start = pachet_kronos::sha256::sha256_hex(&std::fs::read(d.join("start_f32.kgr")).unwrap());
+    let s_fe = pachet_kronos::sha256::sha256_hex(&std::fs::read(d.join("ferestre.bin")).unwrap());
+    let (c, out) = ruleaza(&d, &["--start", &s_start, "--ferestre", &s_fe[..8], "--pasi", "30"]);
+    assert_eq!(c, 0, "{}", out);
+    assert!(out.contains("start_f32.kgr: suma") && out.contains("e cea hotărâtă"), "{}", out);
+    assert!(out.contains("ATENȚIE rețeta e 2 × 32: OS-ul de azi"), "{}", out);
+    assert!(out.contains("citește cele 1 ATENȚIE"), "{}", out);
+    // o sumă prea scurtă nu e primită ca argument
+    assert_eq!(ruleaza(&d, &["--start", "98c1"]).0, 1);
     // și sumele scrise cu „ *” (sha256sum -b) sunt primite
     let s = std::fs::read_to_string(d.join("SHA256SUMS")).unwrap().replace("  ", " *");
     std::fs::write(d.join("SHA256SUMS"), s).unwrap();
@@ -160,6 +172,38 @@ fn pachetele_stricate_sunt_refuzate() {
             refa_sume(d, &[]);
             vec![]
         }, "faze.buget_secunde = 18240, iar minute × 60 = 3600"),
+        ("amestec_cu_spatiu", |d| {
+            // ca intrarea probei din runda a doua: OS-ul desparte comanda la spații și nu știe cuvântul „wiki=…”
+            let mut r = citeste_json(&d.join("reteta.json"));
+            let mut a = r.cheie("argumente").unwrap().clone();
+            a.pune("amestec", Json::text("en=0.4, wiki=0.1,web=0.1,carti=0.1,cod=0.2,numere=0.1"));
+            r.pune("comanda_windows", Json::Text(format!("python -X utf8 unelte/laborator_date.py {}", pachet_kronos::reteta::argv_din(&a).join(" "))));
+            r.pune("argumente", a);
+            std::fs::write(d.join("reteta.json"), pyjson::scrie(&r)).unwrap();
+            refa_sume(d, &[]);
+            vec![]
+        }, "OS-ul ar refuza comanda_windows: cuvântul „wiki=0.1,web=0.1,carti=0.1,cod=0.2,numere=0.1” nu e cunoscut de OS"),
+        ("amestec_dupa_ceas", |d| {
+            let mut r = citeste_json(&d.join("reteta.json"));
+            let c = r.cheie("comanda_windows").unwrap().ca_text().unwrap().to_string() + " --amestec-2 en=1.0";
+            r.pune("comanda_windows", Json::Text(c));
+            std::fs::write(d.join("reteta.json"), pyjson::scrie(&r)).unwrap();
+            refa_sume(d, &[]);
+            vec![]
+        }, "--amestec-2: amestecul după ceas nu e primit de OS"),
+        ("reteta_0", |d| {
+            let mut r = citeste_json(&d.join("reteta.json"));
+            let mut a = r.cheie("argumente").unwrap().clone();
+            a.pune("reteta", Json::Int(0));
+            r.pune("argumente", a);
+            std::fs::write(d.join("reteta.json"), pyjson::scrie(&r)).unwrap();
+            refa_sume(d, &[]);
+            vec![]
+        }, "noaptea (--faza-bucati) cere rețeta 1"),
+        ("vocabular_placa", |_| vec!["--vocabular", "16384"], "vocabularul 64, placa pornește doar cu 16384"),
+        ("start_nehotarat", |_| vec!["--start", "98c154eb"], "start_f32.kgr: suma"),
+        ("ferestre_nehotarate", |_| vec!["--ferestre", "a9e175fd04181477"], "nu e cea hotărâtă (a9e175fd04181477)"),
+        ("pasi_putini", |_| vec!["--pasi", "31"], "ferestre.bin: 30 pași, rândul nopții cere 31"),
         ("subdosar", |d| {
             std::fs::create_dir(d.join("vechi")).unwrap();
             vec![]

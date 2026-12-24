@@ -744,6 +744,17 @@ tabele refăcute în Rust cu același generator (`Random(1411)`); funcția Krono
   V·E + ctx·E + L·(12E² + 13E) + 2E (probat pe `integrare/kronos/vectori/mic_f32.kgr`: 551.808). La 12 × 768 (V 16.384,
   context 512): 98.032.128 de parametri = 392.128.512 octeți fără antet (K-C1 are 392.361.792, deci un antet de 233.280 = 32 × 7.290);
   la 16 × 768: 126.383.616 de parametri = 505.534.464 octeți fără antet. Numerele nefinite din start se numără din mers: 0.
+- **Adus la zi în runda a paisprezecea** (după `echipa-25/e25-revizie-motor/VERIFICA-NOAPTE.md`, rândurile din paranteză):
+  `--start <sha>` / `--ferestre <sha>` = perechea hotărâtă (suma întreagă sau primele ≥ 8 cifre; r. 29); `--pasi N` = pașii
+  rândului, lista trebuie să aibă cel puțin atâția (r. 19); `--vocabular V`, **implicit 16.384** (al plăcii; `0` = nu se cere; r. 24);
+  `comanda_windows` citită **cu regulile OS-ului** (`noapte::comanda_os`, după `KronosArgs::from_command` din Cyber-GPU, citit:
+  cuvintele despărțite de spații, opțiunile cunoscute, cele ignorate, `--amestec-2` / `--minut-schimb` refuzate, orice alt cuvânt
+  refuzat, `--reteta` obligatoriu, rețeta 1 cu K ≥ 2 și minute pe bucăți > 0, mărimile > 0) și comparată cu `argumente` (r. 14);
+  faza pe bucăți a nopții: rețeta 1, K de la 2 la 4 care împarte contextul (r. 17; ca `antrenare_ferestre.rs`). **Atenționări**
+  (rândul `ATENȚIE`, nu schimbă codul 0): forma rețetei ≠ 12 × 768 („OS-ul de azi pornește din pachet doar 12 × 768”, r. 23,
+  până la L2) și K ≠ 4 („un rând cu `--rata-kronos` cere K = 4”). Rândurile 9, 18, 20, 30–32 rămân ale OS-ului / ale omului.
+  Probe noi: 7 stricări (amestec cu spațiu, `--amestec-2`, rețeta 0, vocabularul plăcii pe un start de 64, start / ferestre
+  nehotărâte, pași prea puțini) + perechea hotărâtă primită (întreagă și pe 8 cifre) + ATENȚIA la 2 × 32.
 - **Ce nu verifică:** conținutul lui `FORMAT.md` (diferă de la o unealtă la alta: S219 are alt text), modelul ca model
   (doar forma și finitudinea), bucățile șirului care nu stau în dosar (sunt pe disc, în dosarul de date).
 - **Probe** (`tests/noapte.rs`): un pachet bun (dosarul `a2/jumatate` al uneltei Kronos, cu rețeta mutată pe 2 × 32 ca unealta

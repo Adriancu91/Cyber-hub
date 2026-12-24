@@ -69,7 +69,8 @@ fn pereche(nume: &str) -> Pereche {
 }
 
 fn ruleaza(p: &Pereche, extra: &[&str]) -> (i32, String) {
-    let o = Command::new(env!("CARGO_BIN_EXE_aduna_pachet")).arg(&p.vechi).arg(&p.nou).arg(&p.iesire).args(extra).output().unwrap();
+    let voc: &[&str] = if extra.contains(&"--vocabular") { &[] } else { &["--vocabular", "64"] };
+    let o = Command::new(env!("CARGO_BIN_EXE_aduna_pachet")).arg(&p.vechi).arg(&p.nou).arg(&p.iesire).args(extra).args(voc).output().unwrap();
     (o.status.code().unwrap_or(-1), String::from_utf8_lossy(&o.stdout).into_owned())
 }
 
@@ -94,7 +95,7 @@ fn perechea_buna_da_pachetul_intreg_la_octet() {
     assert_eq!(sume(&p.iesire), sume(&p.intreg));
     assert_eq!((sume(&p.vechi), sume(&p.nou)), (inainte_v, inainte_n), "intrările nu se ating");
     // ieșirea trece și `verifica_noapte`
-    let o = Command::new(env!("CARGO_BIN_EXE_verifica_noapte")).arg(&p.iesire).args(["--forma", "3x32"]).output().unwrap();
+    let o = Command::new(env!("CARGO_BIN_EXE_verifica_noapte")).arg(&p.iesire).args(["--forma", "3x32", "--vocabular", "64"]).output().unwrap();
     assert_eq!(o.status.code(), Some(0), "{}", String::from_utf8_lossy(&o.stdout));
     // a doua oară, în aceeași ieșire: refuzat, nimic schimbat
     let dupa = sume(&p.iesire);

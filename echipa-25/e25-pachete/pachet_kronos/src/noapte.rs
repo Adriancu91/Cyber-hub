@@ -41,12 +41,107 @@ pub struct Fisier {
 }
 
 /// Ce se cere din afară (de centru, pentru noaptea aceea).
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Clone, Debug, Default)]
 pub struct Asteptari {
     /// Bugetul nopții, în minute (ex. 304).
     pub minute: Option<f64>,
     /// Forma startului (straturi, lățime), ex. (12, 768) sau (16, 768); fără ea: cea din rețetă.
     pub forma: Option<(u64, u64)>,
+    /// Vocabularul startului (OS-ul pornește doar cu al plăcii, 16.384; [`VOCABULAR_PLACA`]); `None` = nu se cere.
+    pub vocabular: Option<u64>,
+    /// Suma hotărâtă a startului / a lui `ferestre.bin` (hex, întreagă sau primele ≥ 8 cifre), din `DECIZII.md`.
+    pub start: Option<String>,
+    pub ferestre: Option<String>,
+    /// Pașii rândului de noapte (`--pasi-513`): lista trebuie să aibă cel puțin atâția.
+    pub pasi: Option<u64>,
+}
+
+/// Vocabularul plăcii (tokenizerul W2): OS-ul îl cere startului la `--start-pachet` (`VERIFICA-NOAPTE.md` r. 24).
+pub const VOCABULAR_PLACA: u64 = 16384;
+/// Forma pe care o pornește din pachet OS-ul de azi (`cand-801k` și `main`, `train::M513`; `VERIFICA-NOAPTE.md` r. 23).
+pub const FORMA_PLACA: (u64, u64) = (12, 768);
+
+/// Ce citește OS-ul din `comanda_windows` (după `KronosArgs::from_command` din Cyber-GPU, `run_recipe.rs`, citit; scris de noi).
+#[derive(Clone, Debug, PartialEq)]
+pub struct ComandaOs {
+    pub reteta: i64,
+    pub minute: f64,
+    pub k: i64,
+    pub minute_bucati: f64,
+    pub straturi: i64,
+    pub capete: i64,
+    pub n_emb: i64,
+    pub context: i64,
+    pub lot: i64,
+    pub adunare: i64,
+}
+
+/// Comanda citită cu regulile OS-ului: cuvintele după `…laborator_date.py`, despărțite de spații; opțiunile cunoscute cu
+/// valoare (ultima valoare câștigă), cele care nu schimbă bucla (`--iesire`, `--harta`, `--amestec`, `--samanta`,
+/// `--dispozitiv`, `--memorie-max-gb` cu valoare; `--martori`, `--fara-r1`, `--fara-examene` fără), amestecul după ceas
+/// (`--amestec-2`, `--minut-schimb`) refuzat, orice alt cuvânt refuzat; `--reteta` obligatoriu, 0 sau 1; rețeta 1 cere
+/// K ≥ 2 și minute pe bucăți > 0; mărimile > 0, minutele ≥ 0. Implicitele sunt ale lui `laborator_date`.
+pub fn comanda_os(text: &str) -> Result<ComandaOs, String> {
+    let cuv: Vec<&str> = text.split_whitespace().collect();
+    let de_la = cuv.iter().position(|w| w.ends_with("laborator_date.py")).map_or(0, |i| i + 1);
+    let mut c = ComandaOs { reteta: -1, minute: 60.0, k: 4, minute_bucati: 40.0, straturi: 12, capete: 12, n_emb: 768, context: 512,
+                            lot: 12, adunare: 8 };
+    let mut it = cuv[de_la..].iter().copied();
+    let intreg = |v: Option<&str>, o: &str| -> Result<i64, String> {
+        let v = v.ok_or_else(|| format!("{} fără valoare", o))?;
+        v.parse::<u64>().map(|x| x as i64).map_err(|_| format!("{} {}: nu e un număr întreg", o, v))
+    };
+    let numar = |v: Option<&str>, o: &str| -> Result<f64, String> {
+        let v = v.ok_or_else(|| format!("{} fără valoare", o))?;
+        v.parse::<f64>().ok().filter(|x| x.is_finite()).ok_or_else(|| format!("{} {}: nu e un număr", o, v))
+    };
+    while let Some(w) = it.next() {
+        match w {
+            "--reteta" => {
+                c.reteta = intreg(it.next(), w)?;
+                if c.reteta > 1 {
+                    return Err(String::from("--reteta trebuie să fie 0 sau 1"));
+                }
+            }
+            "--minute" => c.minute = numar(it.next(), w)?,
+            "--k" => c.k = intreg(it.next(), w)?,
+            "--minute-bucati" => c.minute_bucati = numar(it.next(), w)?,
+            "--straturi" => c.straturi = intreg(it.next(), w)?,
+            "--capete" => c.capete = intreg(it.next(), w)?,
+            "--n-emb" => c.n_emb = intreg(it.next(), w)?,
+            "--context" => c.context = intreg(it.next(), w)?,
+            "--lot" => c.lot = intreg(it.next(), w)?,
+            "--adunare" => c.adunare = intreg(it.next(), w)?,
+            "--rata" | "--incalzire-minute" | "--racire-minute" | "--secunde-intre-randuri" => {
+                numar(it.next(), w)?;
+            }
+            "--iesire" | "--harta" | "--amestec" | "--samanta" | "--dispozitiv" | "--memorie-max-gb" => {
+                it.next().ok_or_else(|| format!("{} fără valoare", w))?;
+            }
+            "--martori" | "--fara-r1" | "--fara-examene" => {}
+            "--amestec-2" | "--minut-schimb" => return Err(format!("{}: amestecul după ceas nu e primit de OS", w)),
+            _ => return Err(format!("cuvântul „{}” nu e cunoscut de OS", w)),
+        }
+    }
+    if c.reteta < 0 {
+        return Err(String::from("lipsește --reteta"));
+    }
+    if c.reteta == 1 && (c.k < 2 || c.minute_bucati <= 0.0) {
+        return Err(String::from("rețeta 1 cere --k ≥ 2 și --minute-bucati > 0"));
+    }
+    if [c.straturi, c.capete, c.n_emb, c.context, c.lot, c.adunare].contains(&0) {
+        return Err(String::from("o mărime e 0"));
+    }
+    if c.minute < 0.0 || c.minute_bucati < 0.0 {
+        return Err(String::from("minute negative"));
+    }
+    Ok(c)
+}
+
+/// Suma dată pe linia de comandă (hex, ≥ 8 cifre) se potrivește cu suma fișierului?
+pub fn suma_potrivita(ceruta: &str, a_fisierului: &str) -> bool {
+    let c = ceruta.trim().trim_end_matches('…').to_ascii_lowercase();
+    c.len() >= 8 && c.bytes().all(|b| b.is_ascii_hexdigit()) && a_fisierului.to_ascii_lowercase().starts_with(&c)
 }
 
 /// Ce a citit programul.
@@ -67,10 +162,11 @@ pub struct Intrare<'a> {
     pub asteptari: Asteptari,
 }
 
-/// Rezultatul: rândurile bune și refuzurile.
+/// Rezultatul: rândurile bune, atenționările (nu schimbă verdictul) și refuzurile.
 #[derive(Clone, Debug, Default)]
 pub struct Raport {
     pub bune: Vec<String>,
+    pub atentie: Vec<String>,
     pub refuzuri: Vec<String>,
 }
 
@@ -202,6 +298,16 @@ pub fn verifica(i: &Intrare) -> Raport {
             r.nu(format!("lipsește {} din dosar", f));
         }
     }
+    // perechea hotărâtă (VERIFICA-NOAPTE.md r. 29): startul și ferestrele sunt chiar cele cerute
+    for (n, ceruta) in [("start_f32.kgr", &i.asteptari.start), ("ferestre.bin", &i.asteptari.ferestre)] {
+        if let (Some(c), Some(s)) = (ceruta, suma_de(n)) {
+            if suma_potrivita(c, &s) {
+                r.ok(format!("{}: suma {}… e cea hotărâtă", n, &s[..16]));
+            } else {
+                r.nu(format!("{}: suma {}… nu e cea hotărâtă ({})", n, &s[..16], c));
+            }
+        }
+    }
     // 2. index.json și ferestre.bin
     let ix = match i.index.map(bucati::citeste_index) {
         Some(Ok(ix)) => {
@@ -302,7 +408,7 @@ pub fn verifica(i: &Intrare) -> Raport {
     let mut forma: Option<(u64, u64, u64, u64)> = None; // straturi, capete, n_emb, context
     if let Some(j) = &ret {
         let n0 = r.refuzuri.len();
-        if let Err(e) = verifica_reteta(j, fe.as_ref(), ix.as_ref(), &i.fisiere, i.asteptari, &mut r, &mut forma) {
+        if let Err(e) = verifica_reteta(j, fe.as_ref(), ix.as_ref(), &i.fisiere, &i.asteptari, &mut r, &mut forma) {
             r.nu(e);
         }
         if r.refuzuri.len() == n0 {
@@ -324,13 +430,20 @@ pub fn verifica(i: &Intrare) -> Raport {
             (None, Some((l, e))) => (Some(l), Some(e)),
             _ => (None, None),
         };
-        verifica_start(b, marime, fl, fe_, forma.map(|f| f.1), forma.map(|f| f.3), i.start_nefinite, &mut r);
+        verifica_start(b, marime, fl, fe_, forma.map(|f| f.1), forma.map(|f| f.3), i.asteptari.vocabular, i.start_nefinite, &mut r);
+    }
+    // forma pe care o pornește OS-ul de azi (VERIFICA-NOAPTE.md r. 23): doar atenționare
+    if let Some((l, _, e, _)) = forma {
+        if (l, e) != FORMA_PLACA {
+            r.atentie.push(format!("rețeta e {} × {}: OS-ul de azi (main / cand-801k) pornește din pachet (--start-pachet) doar {} × {}; \
+                                    BUN aici nu înseamnă că noaptea pornește — trebuie candidatul care ia forma din rețetă (L2)", l, e, FORMA_PLACA.0, FORMA_PLACA.1));
+        }
     }
     r
 }
 
 #[allow(clippy::too_many_arguments)]
-fn verifica_reteta(j: &Json, fe: Option<&Ferestre>, ix: Option<&bucati::Index>, fisiere: &[Fisier], ast: Asteptari,
+fn verifica_reteta(j: &Json, fe: Option<&Ferestre>, ix: Option<&bucati::Index>, fisiere: &[Fisier], ast: &Asteptari,
                    r: &mut Raport, forma: &mut Option<(u64, u64, u64, u64)>) -> Result<(), String> {
     let a = j.cheie("argumente").ok_or("reteta.json: lipsește argumente")?;
     if !matches!(a, Json::Obiect(_)) {
@@ -345,6 +458,14 @@ fn verifica_reteta(j: &Json, fe: Option<&Ferestre>, ix: Option<&bucati::Index>, 
     if cmd.contains('\\') {
         r.nu(String::from("reteta.json: comanda_windows are „\\” (OS-ul o refuză)"));
     }
+    // comanda citită cum o citește OS-ul (VERIFICA-NOAPTE.md r. 14): cuvinte necunoscute, amestecul după ceas
+    let os = match comanda_os(cmd) {
+        Ok(c) => Some(c),
+        Err(e) => {
+            r.nu(format!("reteta.json: OS-ul ar refuza comanda_windows: {}", e));
+            None
+        }
+    };
     let rt = int(a, "reteta")?;
     if rt != 0 && rt != 1 {
         r.nu(format!("reteta.json: rețeta {} (știu 0 și 1)", rt));
@@ -353,6 +474,21 @@ fn verifica_reteta(j: &Json, fe: Option<&Ferestre>, ix: Option<&bucati::Index>, 
     let (lot, ad) = (int(a, "lot")?, int(a, "adunare")?);
     let minute = real(a, "minute")?;
     let kb = if rt == 1 { int(a, "k")? } else { 1 };
+    if let Some(o) = &os {
+        let din_arg = ComandaOs { reteta: rt, minute, k: if rt == 1 { kb } else { o.k }, minute_bucati: if rt == 1 { real(a, "minute_bucati")? } else { o.minute_bucati },
+                                  straturi: l, capete: h, n_emb: e, context: c, lot, adunare: ad };
+        if *o != din_arg {
+            r.nu(format!("reteta.json: OS-ul citește din comandă {:?}, argumentele spun {:?}", o, din_arg));
+        }
+    }
+    // faza pe bucăți a nopții (`--faza-bucati`, VERIFICA-NOAPTE.md r. 17): rețeta 1, K de la 2 la 4 care împarte contextul
+    if rt != 1 {
+        r.nu(format!("reteta.json: rețeta {}: noaptea (--faza-bucati) cere rețeta 1, cu faza pe bucăți", rt));
+    } else if !(2..=4).contains(&kb) || c <= 0 || c % kb != 0 {
+        r.nu(format!("reteta.json: K = {} la context {}: faza pe bucăți cere K de la 2 la 4, care împarte contextul", kb, c));
+    } else if kb != 4 {
+        r.atentie.push(format!("reteta.json: K = {}; un rând cu --rata-kronos cere K = 4", kb));
+    }
     for (n, v) in [("straturi", l), ("capete", h), ("n_emb", e), ("context", c), ("lot", lot), ("adunare", ad)] {
         if v <= 0 {
             r.nu(format!("reteta.json: argumente.{} = {} (trebuie > 0)", n, v));
@@ -434,6 +570,11 @@ fn verifica_reteta(j: &Json, fe: Option<&Ferestre>, ix: Option<&bucati::Index>, 
                 if fj.cheie("fisier").and_then(|x| x.ca_text()) != Some("ferestre.bin") {
                     r.nu(String::from("reteta.json: ferestre.fisier nu e „ferestre.bin”"));
                 }
+                if let Some(p) = ast.pasi {
+                    if (fe.pasi as u64) < p {
+                        r.nu(format!("ferestre.bin: {} pași, rândul nopții cere {} (--pasi-513)", fe.pasi, p));
+                    }
+                }
                 if int(j, "ferestre.pasi")? != fe.pasi as i64 {
                     r.nu(format!("reteta.json: ferestre.pasi = {}, ferestre.bin are {}", int(j, "ferestre.pasi")?, fe.pasi));
                 }
@@ -491,7 +632,7 @@ fn verifica_reteta(j: &Json, fe: Option<&Ferestre>, ix: Option<&bucati::Index>, 
 
 #[allow(clippy::too_many_arguments)]
 fn verifica_start(b: &[u8], marime: u64, straturi: Option<u64>, n_emb: Option<u64>, capete: Option<u64>, context: Option<u64>,
-                  nefinite: Option<u64>, r: &mut Raport) {
+                  vocabular: Option<u64>, nefinite: Option<u64>, r: &mut Raport) {
     let k = match Kgr::citeste_antet(b, marime) {
         Ok(k) => k,
         Err(e) => {
@@ -524,6 +665,11 @@ fn verifica_start(b: &[u8], marime: u64, straturi: Option<u64>, n_emb: Option<u6
             0
         }
     };
+    if let Some(v) = vocabular {
+        if voc != 0 && voc != v {
+            r.nu(format!("start_f32.kgr: vocabularul {}, placa pornește doar cu {} (alt tokenizer?)", voc, v));
+        }
+    }
     let (sl, se, sc) = (intc("n_straturi").unwrap_or(0) as u64, intc("n_emb").unwrap_or(0) as u64, intc("context").unwrap_or(0) as u64);
     let ast = tensori_asteptati(sl, se, voc, sc);
     let par = parametri_gpt(sl, se, voc, sc);

@@ -73,3 +73,9 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   `MASURA-NUMARA.md`); **`verifica_noapte <dosar>`** — e bun pachetul de pus pe stick pentru o noapte (cod 0 / 1;
   `pachet_kronos::noapte`, FORMAT.md §34, `tests/noapte.rs`).
   Și veriga **C4** a conversației (`pachet_kronos::c4`, programul `c4`; identic cu `unelte/s217_conversatie_pas.py`, LANT-DATE §10).
+- Runda a paisprezecea: **`aduna_pachet`** (pachetul unei nopți din dosarul vechi + cele 3 fișiere noi ale lui Kronos, la octet,
+  verificat înainte și după copiere, fără să scrie peste ceva; FORMAT.md §37, `tests/aduna.rs`); **cititorul Parquet întregit**
+  cu DELTA_LENGTH_BYTE_ARRAY / DELTA_BYTE_ARRAY, GZIP (`inflate`, Flate-ul lui e25-note + gzip) și **ZSTD scris de noi**
+  (`zstd`, RFC 8878), probat și pe FineWeb-2 adevărat (FORMAT.md §38, `tests/parquet.rs`, `tests/zstd.rs`); **`verifica_noapte`
+  adus la zi** după `VERIFICA-NOAPTE.md` (`--start`, `--ferestre`, `--pasi`, vocabularul plăcii, comanda citită ca OS-ul, faza pe
+  bucăți, atenționările; FORMAT.md §34).

@@ -1,7 +1,8 @@
 //! `aduna_pachet`: pachetul unei nopți din dosarul vechi + fișierele noi ale lui Kronos (FORMAT.md §37, `pachet_kronos::aduna`).
 //!
 //! ```text
-//! aduna_pachet <dosar_vechi> <dosar_nou> <iesire> [--minute 304] [--forma 16x768]
+//! aduna_pachet <dosar_vechi> <dosar_nou> <iesire> [--minute 304] [--forma 16x768] [--start <sha>] [--ferestre <sha>]
+//!              [--pasi N] [--vocabular 16384]
 //! ```
 //! 1. Citește cele două dosare (doar citire) și hotărăște ce fișier se ia de unde (`SHA256SUMS` cel nou decide).
 //! 2. Judecă pachetul **înainte de a scrie ceva**, cu toate verificările lui `verifica_noapte` (forma cerută: implicit
@@ -132,9 +133,9 @@ fn ruleaza(a: &[String]) -> Result<bool, String> {
         println!("REFUZAT: {} motive (mai sus). N-am scris nimic.", plan.refuzuri.len() + refuz_iesire.len());
         return Ok(false);
     }
-    let (f, l) = ast.forma.unwrap();
+    let (f, l) = ast.forma.unwrap_or((0, 0));
     println!("Verificarea pachetului, înainte de copiere (forma cerută {} × {}):", f, l);
-    let r = judeca(&alese, Vec::new(), ast);
+    let r = judeca(&alese, Vec::new(), ast.clone());
     tipareste(&r);
     if !r.bun() {
         println!("REFUZAT: {} motive (mai sus). N-am scris nimic.", r.refuzuri.len());
@@ -164,7 +165,7 @@ fn ruleaza(a: &[String]) -> Result<bool, String> {
     // a doua judecată, de pe disc
     println!("Verificarea dosarului scris ({}):", di.display());
     let (scrise, sub) = listeaza(di)?;
-    let r2 = judeca(&scrise, sub, ast);
+    let r2 = judeca(&scrise, sub, ast.clone());
     tipareste(&r2);
     let la_fel = scrise.len() == alese.len()
         && scrise.iter().zip(&alese).all(|(x, y)| x.f.nume == y.f.nume && x.f.sha256 == y.f.sha256 && x.f.marime == y.f.marime);
