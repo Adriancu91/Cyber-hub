@@ -7,6 +7,8 @@
 | `retete/discutii-en/martor/*` | martori Python ai probei B5 (indicii Reference desk, bucățile bz2, curățarea de probă, PEP-urile) | sesiunea `biblioteca`, 24 dec 2026 | formatul public al arhivelor Wikimedia (multistream + index) și `peps.python.org/api/peps.json`; doar pentru probă |
 | `unelte/sita_intern/` | sita firelor `INTERN` (Î23): reguli 1–5, JSON citit de noi (RFC 8259), teste pe fire inventate | sesiunea `biblioteca`, 24 dec 2026 | formatul `fire.jsonl` din `echipa-25/e25-pachete/DISCUTII.md` §3 și rândul `verdicte` din `CITITOR.md`; fără cod luat de altundeva |
 | `unelte/latex_text/` | cititorul LaTeX → text al manualelor (B6): regulile R0–R7 și R4b din `rafturi/manuale.md` §4 și §4b; comentarii, grupuri și medii după regulile publice ale limbajului TeX; JSON după RFC 8259; teste pe fragmente inventate | sesiunea `biblioteca`, 24 dec 2026 | fără cod luat de altundeva; martorul Python al probei: `retete/manuale-en/martor/proba_model.py` |
+| `unelte/doc_text/` | cititorul HTML / Markdown → text (B7): regulile D0–D9 din `rafturi/programare.md` §2; etichetele, comentariile și entitățile după regulile publice ale HTML, Markdown-ul de bază, șabloanele `{{…}}` după felul în care le scrie site-ul Go; JSON după RFC 8259; 18 teste pe fragmente inventate | sesiunea `biblioteca`, 24 dec 2026 | fără cod luat de altundeva |
+| `retete/programare-en/glife-sicp.tsv` | tabelul celor 14 glife SICP (imagine → caracter) | sesiunea `biblioteca`, 24 dec 2026 | văzute de mine, cu contextul lor din carte |
 
 Programele folosite, neschimbate: `echipa-25/e25-pachete/pachet_kronos` (`categorii`, `raft`). Fără cod luat din alte proiecte.
 Martorii în Python (citirea tabelului `category`, tăierea probei la granița unui flux bz2) au rămas în afara hub-ului.

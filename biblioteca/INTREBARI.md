@@ -287,3 +287,12 @@ grijă: **ArchWiki are doar GFDL 1.3**, care cere ca textul licenței să mearg�
 licenței stau în fișa raftului și în manifestul setului, lângă date); GFDL singură doar catalogată; (b) se primesc și
 GFDL; (c) doar CC / domeniu public. **Recomand (a).** La toate: copia de la 31 dec 2022 (din git sau arhiva versiunii
 din 2022), ca la Î10 / Î12 / Î28. Go (CC BY 4.0) și SICP (CC BY-SA 4.0) nu așteaptă răspunsul.
+
+## Î32 (părere, punctul 1) — SICP: paginile cărții au semnul „noindex” (B7, `retete/programare-en/RETETA.md`)
+Licența e limpede (CC BY-SA 4.0, pe pagina cărții de la MIT Press) și `robots.txt` lipsește. Dar fiecare pagină a cărții
+are în antet `<meta name=robots content="noindex,follow">`: îi cere unui motor de căutare să nu pună pagina în rezultatele
+lui (și îi dă voie să urmeze legăturile). Nu spune nimic despre citire, copiere sau antrenare — acelea le hotărăște
+licența. **Variante:** (a) îl citim ca pe un semn doar pentru motoarele de căutare și aducem cele 30 de pagini (una la
+2 secunde, o singură dată); (b) îl citim ca „nu aduna” și SICP rămâne doar catalogată. **Recomand (a)**: nu e o
+rezervare față de antrenare (ca `ai-train=no` la Î6 / Î20), iar editura a pus chiar ea licența liberă pe carte.
+Până la răspuns, partea A a rețetei nu se rulează; partea B (Go) nu ține de întrebare.
