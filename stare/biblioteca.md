@@ -1,5 +1,4 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-
 **Actualizat:** 2026-12-24 21:58 (ora României) · **de:** sesiunea biblioteca (tura a șasea)
 
 ## Acum
