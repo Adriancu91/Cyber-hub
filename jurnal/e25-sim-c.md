@@ -1,0 +1,1 @@
+- 2026-12-24 08:30–11:20: SIM-L gata (lanțul nu trece, +0,027; A′ pe ferestre noi −0,007; 1-√ −0,003); media punctelor gata (trece, −0,059). SIM-E pornit (B0-s1).
