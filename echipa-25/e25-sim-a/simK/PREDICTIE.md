@@ -1,4 +1,4 @@
-# SIM-K — predicția (scrisă 2026-12-24 21:55, ora României, înaintea oricărei cifre)
+# SIM-K — predicția (scrisă 2026-12-24 21:50, ora României, înaintea oricărei cifre)
 
 SIMULARE pe procesor (2 fire), model mic scris de noi. Pragul e al centrului (nota din 24 dec 21:26), copiat neschimbat:
 **trece dacă simbolurile sunt aceleași și (1) e de cel puțin 3 ori mai rapid la 200 de simboluri.**
@@ -31,3 +31,7 @@ SIMULARE pe procesor (2 fire), model mic scris de noi. Pragul e al centrului (no
 6. **Fereastra plină:** (0-a) e exact „fereastra alunecă”, dar costă o trecere de 512 pe simbol; (1-j) e de ~×10 mai rapid,
    dar fiecare simbol vede doar 256–511 simboluri în loc de 511, deci nota e puțin mai slabă: **+0,005 … +0,02 biți/octet**.
    Cu poziții învățate (absolute), memoria nu se poate păstra când fereastra alunecă: toate pozițiile se schimbă.
+
+**Notă 21:55 (înaintea cifrelor de viteză):** ora din titlu era scrisă greșit „21:55”; fișierul a urcat în hub la 21:50.
+Antrenarea modelului: 900 de pași (lot 8 × 512), nu „~15 minute” cu mai mulți pași: 1.500 de pași ar fi ținut ~30 de minute,
+peste bucata de 20 de minute. Nimic din predicție sau din prag nu se schimbă.
